@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382336;
-	b=pPD/KVu4duw87t0APAcexIsb8W76XNue+kpvmx8UMvqrnb233N+/n0v8O3eR+XKUrL78
-	 xwCcrhbize4j1smSVe5bgWgciiMB1c7joAsYACI6GQUTM0YRUz81UScKxqO5Bgh58Mk7F
-	 98sPqU2Vdl3hhLe4K3pgPJxPeS4biG61Xf6BTBYB6Nv56SdZm5vvopUEUpWZ6ywhWc8Ji
-	 ELYwvPAWlFr0S0sTlTQUSgRMFWZmYYJrWliyZGczwzyGUz0ZsPOuZEhf17a3ABybJ/HNP
-	 Fh/kht6TNLuuWbloYOLkjnE3KbgxAxJYGEdo3z7fNt3VgObxUJTbraC0di4HyOTeR4A==
+	t=1796382338;
+	b=yzV3+cUWvM9EDsgpAWhfnzXr9AQ9ifPaK3K8sdpUuNwzzdTT3T/5LdoUe421wqX3WD83
+	 XG5e79Jh07hGWKYcBFfHQExNbeLzDUPX+JPndiuYXrp9oIs0lXNKFeTbPwB+EA6mvZWMN
+	 IJCgqFgJW0c62fnYd3LNcQoCGfmzJniw65DFq9aOFgiiNDUx1XeWDkiNvnE0CrlMvp/0l
+	 rC4JAe4/prATJlyohDzGrOeSX9xtnGz5kjEzxfynyI34nd6JsJon5fRhPs/Qjot/JPsjB
+	 ZxjONqDB4TddJirFg79e7Gu1xpaBIHcIUd28oQElx0Jk7JM6Ne3wPOhWJ4tIQ1zoTcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382336;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382338;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=xyqEbZEiZAt0381pm6cnKHIGxYFp79bbT7KSmxGW9YM=;
-	b=33PvuinayKQiBFDZnh/9ehmMX+abPzoRW1XkmCN4fbLMRby5Reu2UznjbwNzLdBj03tX
-	 BDw2ARiZYL32K3ETTEXT59JSU8W8QHV88rbVu0NpuZM+ONCMnmr4txPZmHkkQG2Ye4JH/
-	 GuflSinhWGJcscgPID6YzQUk3KxAkSNIllL0B8g/1K6q7qY5dtaYa2DswZcNr5fP7I5KF
-	 brYEHfXq2cjnBwUONy5AwrvykBFBXrMrkQDaaq1quLUW0Jujqjs+wAMt5F+QRVSjknDmQ
-	 E+8jksMj6HhCcBb4UMdOeq4Vh5Dald5an5YnwSAv54+gID+wUyl4o1F6lT/Z5Zuwirg==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=I/BF2kH5aGzmSyS6v+NtWnCixJtsA00226Nn3PfEgvA=;
+	b=175QN6FwYkOdqxg7AT/jsSR0+Kfx41oQHG15xfqQrVgkvPBE2Ms4lpumCspScdp6piUC
+	 gHnTTx1Ld82TPUIyB2q646IHCfiirM7QqWHAneWd61LdYdt0Z+CZ+FjFWj599AKx3XysC
+	 Ap78vrw6xVdZWFA5lBuF/NCjlrX3EgM16uy6sEi5aG2K54dEovLp9M2BHRzwPksh/OJoL
+	 MxmwPVA2Y0HU4vw0mq++yUrTDPQjEL71ZcQZPxxN3tuWC5uK0p9cnXK3SX+qleJbJQboB
+	 7aIxtYAeBlz/LWtIi7Nf/ADcDzOZhPGuvrVJXUXED7rSjSpG35bUSfW66WCtHOkcIJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bEgBF4Te;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wIXJeWYV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1863606A682;
-	Fri,  4 Dec 2026 11:05:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2A7A606A337;
+	Fri,  4 Dec 2026 11:05:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bEgBF4Te
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D80CF1F0092C;
-	Fri,  4 Dec 2026 11:05:35 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wIXJeWYV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 14F141F000C2;
+	Fri,  4 Dec 2026 11:05:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382336;
-	bh=xyqEbZEiZAt0381pm6cnKHIGxYFp79bbT7KSmxGW9YM=;
+	s=korg; t=1796382338;
+	bh=I/BF2kH5aGzmSyS6v+NtWnCixJtsA00226Nn3PfEgvA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bEgBF4TeW7DVgAJh3Y3na8+aZ3dvq8SZCdCIieBcbRu9Vg9BbyrozseiBAKDr9d7X
-	 Dw+EzOGZnHEmCGnirqni69rOqGHm/wyNdb+fwi68iLVuCBoElUgI5KkEinxkiM+oYj
-	 uisNUYuJ1PTu3mtFzEVHXdFmx4vVDBz75ywpGAj8=
+	b=wIXJeWYVAHe35J1uc0xzpvkhSlgF5qdrh9NlEcR++UtGm/yYKzaQYm/TvhXockBBc
+	 gsjxzPqMPpWTpUu9MZpSxLNBqtJcbQoNZOWPtPWt9cmzzG84Cj+pYOnAEJ3D8wmqik
+	 df2xCXxIci5+LrHyJj+uGXSmniPw9ijLZ9vXIIUA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Iago Toral Quiroga <itoral@igalia.com>,
-	=?UTF-8?q?Ma=C3=ADra=20Canal?= <mcanal@igalia.com>
-Subject: [PATCH 6.18 369/703] drm/vc4: Clear the slice caches before resetting a stalled GPU
-Date: Fri,  4 Dec 2026 19:04:28 +0900
-Message-ID: <20261204100637.624925584@linuxfoundation.org>
+	Alex Deucher <alexander.deucher@amd.com>,
+	Jiaming Fan <fan.jiaming@hotmail.com>
+Subject: [PATCH 6.18 360/703] drm/amdgpu: only unregister the ATPX handler if we registered it
+Date: Fri,  4 Dec 2026 19:04:19 +0900
+Message-ID: <20261204100637.388894271@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -61,104 +61,78 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Maíra Canal <mcanal@igalia.com>
+From: Jiaming Fan <fan.jiaming@hotmail.com>
 
-commit af1cf92e8617a7f7aa24b415596cbf64b76a12e7 upstream.
+commit 53fc1be11892a8e695937fdbc24db2699d23dabf upstream.
 
-Starting shader code at varying offsets makes the GFXH-16 icache livelock
-unlikely, but not impossible. When the livelock happens, the QPUs make no
-progress and the hangcheck resets the GPU, losing the job.
+amdgpu_register_atpx_handler() registers the ATPX handler with
+vga_switcheroo only when ATPX is detected, and ignores the result:
+vga_switcheroo has a single handler slot and refuses a second handler
+with -EINVAL. amdgpu_unregister_atpx_handler() calls
+vga_switcheroo_unregister_handler() in either case, and that clears the
+slot no matter who set it.
 
-When the hangcheck finds no progress, clear the slice instruction and
-uniforms caches and check again before resetting. If the stall is a
-livelock, clearing the caches can break it and let the job continue.
+So unloading amdgpu removes a handler registered by another driver, such
+as apple-gmux. No AMD GPU is needed for this; loading and unloading
+amdgpu is enough. Afterwards vga_switcheroo can no longer switch outputs,
+and a client that uses the vga_switcheroo runtime PM domain, such as
+nouveau on a non-Optimus machine with a v1 DSM, can dereference the now
+NULL handler during runtime suspend.
 
-Drop round_jiffies_up() from the hangcheck timer, so checks run every
-100 ms instead of at the next whole second. This shortens the screen
-freeze before the caches are cleared. Long jobs are unaffected: while the
-control lists advance, the hangcheck won't clear the caches or reset the
-GPU.
+Record whether the registration succeeded and unregister only in that
+case.
 
+Fixes: d38ceaf99ed0 ("drm/amdgpu: add core driver (v4)")
+Reviewed-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Jiaming Fan <fan.jiaming@hotmail.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit fbb6ebeff9d5327e8d06a83a3f7daa88422c9127)
 Cc: stable@vger.kernel.org
-Fixes: d5b1a78a772f ("drm/vc4: Add support for drawing 3D frames.")
-Closes: https://gitlab.freedesktop.org/mesa/mesa/-/issues/16652
-Reviewed-by: Iago Toral Quiroga <itoral@igalia.com>
-Link: https://patch.msgid.link/20261118-vc4-icache-workaround-v1-4-5b8adc2c84fe@igalia.com
-Signed-off-by: Maíra Canal <mcanal@igalia.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/vc4/vc4_drv.h |    5 +++++
- drivers/gpu/drm/vc4/vc4_gem.c |   20 ++++++++++++++++++--
- 2 files changed, 23 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_atpx_handler.c |   13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
---- a/drivers/gpu/drm/vc4/vc4_drv.h
-+++ b/drivers/gpu/drm/vc4/vc4_drv.h
-@@ -223,6 +223,11 @@ struct vc4_dev {
- 	struct {
- 		struct timer_list timer;
- 		struct work_struct reset_work;
-+
-+		/* The instruction and uniforms caches were cleared at the
-+		 * last check that found no progress.
-+		 */
-+		bool caches_cleared;
- 	} hangcheck;
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_atpx_handler.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_atpx_handler.c
+@@ -45,6 +45,7 @@ struct amdgpu_atpx {
+ static struct amdgpu_atpx_priv {
+ 	bool atpx_detected;
+ 	bool bridge_pm_usable;
++	bool handler_registered;
+ 	unsigned int quirks;
+ 	/* handle for device - and atpx */
+ 	acpi_handle dhandle;
+@@ -663,7 +664,8 @@ void amdgpu_register_atpx_handler(void)
+ 	if (!r)
+ 		return;
  
- 	struct drm_modeset_lock ctm_state_lock;
---- a/drivers/gpu/drm/vc4/vc4_gem.c
-+++ b/drivers/gpu/drm/vc4/vc4_gem.c
-@@ -42,8 +42,7 @@ vc4_queue_hangcheck(struct drm_device *d
- {
- 	struct vc4_dev *vc4 = to_vc4_dev(dev);
- 
--	mod_timer(&vc4->hangcheck.timer,
--		  round_jiffies_up(jiffies + msecs_to_jiffies(100)));
-+	mod_timer(&vc4->hangcheck.timer, jiffies + msecs_to_jiffies(100));
+-	vga_switcheroo_register_handler(&amdgpu_atpx_handler, handler_flags);
++	if (!vga_switcheroo_register_handler(&amdgpu_atpx_handler, handler_flags))
++		amdgpu_atpx_priv.handler_registered = true;
  }
  
- struct vc4_hang_state {
-@@ -342,6 +341,7 @@ vc4_hangcheck_elapsed(struct timer_list
- 
- 	/* If idle, we can stop watching for hangs. */
- 	if (!bin_exec && !render_exec) {
-+		vc4->hangcheck.caches_cleared = false;
- 		spin_unlock_irqrestore(&vc4->job_lock, irqflags);
- 		return;
- 	}
-@@ -358,11 +358,27 @@ vc4_hangcheck_elapsed(struct timer_list
- 			bin_exec->last_ct0ca = ct0ca;
- 		if (render_exec)
- 			render_exec->last_ct1ca = ct1ca;
-+
-+		vc4->hangcheck.caches_cleared = false;
-+
- 		spin_unlock_irqrestore(&vc4->job_lock, irqflags);
- 		vc4_queue_hangcheck(dev);
- 		return;
- 	}
- 
-+	/* Clear the slice caches to workaround GFXH-16 */
-+	if (!vc4->hangcheck.caches_cleared) {
-+		V3D_WRITE(V3D_SLCACTL, VC4_SET_FIELD(0xf, V3D_SLCACTL_ICC) |
-+			  VC4_SET_FIELD(0xf, V3D_SLCACTL_UCC));
-+
-+		vc4->hangcheck.caches_cleared = true;
-+		spin_unlock_irqrestore(&vc4->job_lock, irqflags);
-+		vc4_queue_hangcheck(dev);
+ /**
+@@ -673,5 +675,14 @@ void amdgpu_register_atpx_handler(void)
+  */
+ void amdgpu_unregister_atpx_handler(void)
+ {
++	/*
++	 * vga_switcheroo has a single handler slot and unregistering clears it
++	 * no matter who set it, so leave a handler registered by another
++	 * driver, such as apple-gmux, in place.
++	 */
++	if (!amdgpu_atpx_priv.handler_registered)
 +		return;
-+	}
 +
-+	vc4->hangcheck.caches_cleared = false;
-+
- 	spin_unlock_irqrestore(&vc4->job_lock, irqflags);
- 
- 	/* We've gone too long with no progress, reset.  This has to
+ 	vga_switcheroo_unregister_handler();
++	amdgpu_atpx_priv.handler_registered = false;
+ }
 
 
