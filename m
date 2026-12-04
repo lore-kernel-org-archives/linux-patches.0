@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387977;
-	b=W4Rw1IsRjrTlcxSDn+bEn5nWkYIuvTd29D5U2mdwswnljr1JdA3lLif+S7prkEymp+bq
-	 VPNSrGwkGvgukg7d28KxnMP0mrsnorOP/gMvQqYRbibBgXyeyt5tKnu4RENtpI4kQlbP6
-	 rBqg8iR1873RC9bsN/toXdn2JptvIWFkoSmf3J+2olps1HfLrDS5dj6VNYS5VTioag7cl
-	 jHVrwO2cx0uG96AlC5zuSVbO8wJ5ktIbN8wHCzSe39xd3ZBlSA4Kd9ns6FW5xD0SvKbu/
-	 8eCpklSgr7to0Hxa9/cJlVVkUf2zc5SlHfT0ga38ufV1HYcMRIYYO3sagi81x+stEiw==
+	t=1796387979;
+	b=J1WIkt7SVAbwJALxWUnQiIx9/qC7uRDFSTH1GBT3iwGIBpc6hjAPpnQXQ7BWNMCNALgL
+	 8dkkJudC6mhPc/2qgs59Wx2sfPFVumyEvJJHNaoL8fGDNItoUNfy1jg/HMVRUVd0e0a0L
+	 YDv07EZyMbBH8xuuqV+OIW0LsyPbFb5X1qLqKJrVdTWH2L1Ls2iQT1Z/syFPr8kDQlLUY
+	 O9fCEiZwyq2FLuuc41F+EEal0XjS/FwDueLtek4hh+oTA063U2aGI2hMa/6Dqbczaz55c
+	 AYlOsRyd6wfMdEPauFPdujMpBqlKosz32mWJmn1TCrAZLicJUW96vO4V60Ygj2yIyGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387977;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387979;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=qGUR1VcxASxzCcPS1UFrGhRySmtOB0ph9HhFXRdYT80=;
-	b=MXDNfo72M+QfJhIVrMKjES2zZQDQ/cv7/154XrMOm5b+T8iTUNGmAO5e+4y0/bNwxD7X
-	 CcPoh5Aq0C7VDjxHtXojZS/5wxr94OzyEDKY5mM7GXfNnpcVf418uZT5Z+TKPdmqyOuPz
-	 RZfalWk2aIyLmEIQFJNGQ4+xHjySJ9SFIN6DsOhvs6I7Q5e4Up1uWYKBrzRmNTX9hha9X
-	 ZS2fYoDenwW5nOoNwkK+MWJk0FTgnQEFZZHS6pxlQA7cNfi/4gsJQ9uL9xvoQbFXdQR6p
-	 lOD4f63EIWmyu3OAqolrWHl/atwQYv3q1J2nKoApsLbDfuL1J1FJcLP6McqpTpzbVVA==
+	bh=qMG+DCm2xyj2qIRIcU5dv6BV32njgm8zUFtMx7oyYMQ=;
+	b=WrBPmn8tiK2dpKMMAvbqkd3EA/TR6e1yRy8hVJCFrB1ic0WJMTPDtDpT45pGGz/31LBo
+	 FHsgrsw/P0C8qKk/HjGwoyGOaMwKtoZRcYY5aijYaKLPQe7GLgm5+HmTEyn0D0CTebTSm
+	 EL6HumsHni2XRuTia3Em14RvEvEVuiQ+k36pfptHBG5D3PCKeMtx7ENWuSbbvjZDzcDLy
+	 0Mof41murHTEu7dCMQDhsm8gxS9tfuB5luFvyNgkpsYQSg7e/B1TMJXTa5EZ3IO5ITYPN
+	 28/zaMNKN5Gh5Uiyvi62+wnlBBoAZSRWN1hW4ArXbUCLzl36LlcNkMOGJ0agyZI72eA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sf6USuie;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bZ0XM9Wp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84061606A32D;
-	Fri,  4 Dec 2026 12:39:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C01EA606A33E;
+	Fri,  4 Dec 2026 12:39:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sf6USuie
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F13B81F00897;
-	Fri,  4 Dec 2026 12:39:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bZ0XM9Wp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C5201F000CE;
+	Fri,  4 Dec 2026 12:39:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387977;
-	bh=qGUR1VcxASxzCcPS1UFrGhRySmtOB0ph9HhFXRdYT80=;
+	s=korg; t=1796387979;
+	bh=qMG+DCm2xyj2qIRIcU5dv6BV32njgm8zUFtMx7oyYMQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=sf6USuie+C2ReQ3klzJ3iP0Qd4KnDR3RrDQSoRYbbh/TSzp4R6Wq+RJ2X53A0nSRd
-	 Q/jYmrCZ3PbJgwtg//+DBbA9qcYgisR3Xixg5ThR1bU57QGBAy2EZtoTZolVB+yL5X
-	 vCmJEcqzLZABmXAagVAaUDkWsPKFlvbXlDAYMKc0=
+	b=bZ0XM9WpJURrxfSHeLH/2pCzGcv+zR/MUGI81ICXAMgs96+MN3dYt+k4Dvm41xG0+
+	 LSHFDn4dsPGHNFzQjtxGIztD4EtBKa24EAvSBTQfBv7u2E4ltJCYNmN+1UQNhfVv5w
+	 xq/+Dv67I8IWKs69JTmr35ErJTCn8Kmnz2f0U5S0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sasha Levin <sashal@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Shuah Khan <shuah@kernel.org>,
-	Alexey Dobriyan <adobriyan@gmail.com>
-Subject: [PATCH 6.1 0435/1059] selftests/proc: proc-pid-vm: fix unused variable warning on non-x86
-Date: Fri,  4 Dec 2026 18:59:26 +0900
-Message-ID: <20261204100655.587854001@linuxfoundation.org>
+	Willem de Bruijn <willemb@google.com>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1 0436/1059] virtio-net: fix frag overflow in big packets receive
+Date: Fri,  4 Dec 2026 18:59:27 +0900
+Message-ID: <20261204100655.611709582@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,52 +69,64 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-[ Upstream commit c4d9005e7e1ee6ce277f47cf53d44fc5b90b287b ]
+From: Willem de Bruijn <willemb@google.com>
 
-g_vsyscall is only used by the x86_64 test, so clang builds for other
-architectures get:
+[ Upstream commit b0e4ea3a0cd42eccad9cc4153afcad555480b9e6 ]
 
-  proc-pid-vm.c:224:21: warning: unused variable 'g_vsyscall' [-Wunused-variable]
+In big packets mode with guest GSO, add_recvbuf_big() posts a chain of
+MAX_SKB_FRAGS + 1 pages. page_to_skb() copies only ETH_HLEN of the
+first page into the linear area and adds the rest of that page as a
+frag, then one frag per remaining page. A device that fills the entire
+buffer therefore causes MAX_SKB_FRAGS + 1 frags, writing one
+skb_frag_t past the end of skb_shinfo(skb)->frags[].
 
-The vsyscall strings next to it had the same problem and were marked
-__maybe_unused for it. Move all of the vsyscall variables into the
-__x86_64__ block that uses them instead, and drop those annotations
-along with the local __maybe_unused fallback that was added for them.
+Post one page less. The buffer still fits a maximal GSO packet. A well
+behaved device does not trigger this, as GSO packets are at most 64KB.
 
-Link: https://lore.kernel.org/20261012115330.3777115-1-sashal@kernel.org
-Fixes: 17415606f9d8 ("tools/testing/selftests/proc/proc-pid-vm.c: test with vsyscall in mind")
-Signed-off-by: Sasha Levin <sashal@kernel.org>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Suggested-by: Andrew Morton <akpm@linux-foundation.org>
-Assisted-by: LLM
-Cc: Shuah Khan <shuah@kernel.org>
-Cc: Alexey Dobriyan <adobriyan@gmail.com>
-[ sashal: Dropped the #endif after make_exe() and the #ifdef __x86_64__ before the vsyscall variables; the include-block conflict was resolved by keeping this tree's own includes. ]
+Also check the frag count in page_to_skb() before adding any frag as
+defense in depth.
+
+Fixes: 9ab86bbcf8be ("virtio_net: Defer skb allocation in receive path Date: Wed, 13 Jan 2010 12:53:38 -0800")
+Signed-off-by: Willem de Bruijn <willemb@google.com>
+Acked-by: Michael S. Tsirkin <mst@redhat.com>
+Link: https://patch.msgid.link/20261020032108.81879-1-willemdebruijn.kernel@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+[ sashal: Changed the %d in the pr_debug() format string to %lu because MAX_SKB_FRAGS is unsigned long in this tree. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- tools/testing/selftests/proc/proc-pid-vm.c | 2 --
- 1 file changed, 2 deletions(-)
+ drivers/net/virtio_net.c | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/tools/testing/selftests/proc/proc-pid-vm.c b/tools/testing/selftests/proc/proc-pid-vm.c
-index cacbd2a4aec91..fb4b4b648240a 100644
---- a/tools/testing/selftests/proc/proc-pid-vm.c
-+++ b/tools/testing/selftests/proc/proc-pid-vm.c
-@@ -209,7 +209,6 @@ static int make_exe(const uint8_t *payload, size_t len)
+diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
+index 9773a64c5dba8..09cf03613704f 100644
+--- a/drivers/net/virtio_net.c
++++ b/drivers/net/virtio_net.c
+@@ -544,6 +544,15 @@ static struct sk_buff *page_to_skb(struct virtnet_info *vi,
+ 	}
  
- 	return fd1;
+ 	BUG_ON(offset >= PAGE_SIZE);
++
++	/* The first frag starts at offset, each next frag is a full page. */
++	if (unlikely(DIV_ROUND_UP(offset + len, PAGE_SIZE) > MAX_SKB_FRAGS)) {
++		pr_debug("%s: rx error: len %u needs more than %lu frags\n",
++			 vi->dev->name, len, MAX_SKB_FRAGS);
++		kfree_skb(skb);
++		return NULL;
++	}
++
+ 	while (len) {
+ 		unsigned int frag_size = min((unsigned)PAGE_SIZE - offset, len);
+ 		skb_add_rx_frag(skb, skb_shinfo(skb)->nr_frags, page, offset,
+@@ -3833,7 +3842,8 @@ static void virtnet_set_big_packets(struct virtnet_info *vi, const int mtu)
+ 	 */
+ 	if (mtu > ETH_DATA_LEN || guest_gso) {
+ 		vi->big_packets = true;
+-		vi->big_packets_num_skbfrags = guest_gso ? MAX_SKB_FRAGS : DIV_ROUND_UP(mtu, PAGE_SIZE);
++		vi->big_packets_num_skbfrags = guest_gso ? MAX_SKB_FRAGS - 1 :
++							   DIV_ROUND_UP(mtu, PAGE_SIZE);
+ 	}
  }
--#endif
  
- /*
-  * 0: vsyscall VMA doesn't exist	vsyscall=none
-@@ -225,7 +224,6 @@ static const char str_vsyscall_1[] =
- static const char str_vsyscall_2[] =
- "ffffffffff600000-ffffffffff601000 r-xp 00000000 00:00 0                  [vsyscall]\n";
- 
--#ifdef __x86_64__
- static void sigaction_SIGSEGV(int _, siginfo_t *__, void *___)
- {
- 	_exit(g_vsyscall);
 -- 
 2.53.0
 
