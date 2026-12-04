@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389186;
-	b=t+7w/EWujKqQfQVOc97Bx4wSkWCFZBqm4L+/C+T7KCUy4S06Cvczo1mTISrqDgBJwhEq
-	 4cyaUu4oCZIDxuePGXR2TJnFPz2WBpfrd999wGGKfLgZ4MJt/ZhMlMFSGDP2M0q8Ef+nF
-	 8PU8yDqSvpZyrpqW8Sfmkd9KTbpr/qJ36j2EvG1/WGSeA+ISGS5mPwWuWzuYNDVMAcBfv
-	 OLsci6tYzC7T5KN/kycvmCa7Gu2IJoZnmmFNJ++fPKbl09VclPj4eKxvwKO5ntb9z/wqy
-	 YYXsONnu5lMvZAgKK9ft9d6nn2ll4Sdz5QC2uWzjy7KByNUxt8iglhLNTCFT8Etlelg==
+	t=1796389189;
+	b=W5W1BRwuQLBFMIFjjqaqnyi95p3gIzSHaDowNSMFiEPLceQi5f8IbzgJ5aUejGxh6Iqj
+	 hSZoEXt6HGNofw4Z4bDcW6JfPhFNT8nTrGukrBriwrZbZiHl71mS/daTBNjDxKex/ntpy
+	 Z769E9ox2cmN0/oLP7JH9kxHhs5wqFRP8b+G951EQuly1ERgjszSIp7mIgfMs4z47+RKR
+	 Qo4m6VvhFcdP2zGznOmC1JKSuWtLf/I5qZhF7Agua2EKmm+bJoyrXv53ScqenJZEsR8Hj
+	 3TNNycPNNesAq1cvXuRZHOci0diU/bLdL5Z54C8b4tt8Eh6QXXlmrjlTo+ervKYD0oQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389186;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389189;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=KwkHtoDhrQ1lwcCc35scUk2BVbJUHiwHJjM0qaQ8zR4=;
-	b=ZGoSfuRQjJOe7rF2MxFYtbeKtQm2FT5VDvAqQfzpGUCcNGMlJ7yGK+i0EBYjq8gUskTV
-	 j5vv5j5kzMs6F7p9qwi3hHi46eryrntRrjbEj59/R0vcPQoJXlQ+1ttJtIZVlHBpAAm5v
-	 tx3TB0RARMPyw3VLlHffwRwa/VZV1KS3ZtXcEmw1y16NF8YcjpvMIgHlXAF5h+Cy7KBTU
-	 2kOlQRRLSc+3ZrKQPFbeOAGvxA/lJ34UQtslzTK0H787JpoNk7ASENXO8n9p6xfApAllM
-	 5S+kbqcxOkdU/guLSXnBQeEMiZ6aPuko2PzV5QQq8rXAXcHPuXUMc+gEdd5RhHJ9JVQ==
+	bh=rzEWM0uERtbQUzXsHeMgSwo2Vs+kYf/287lD+lVU5o8=;
+	b=FSxY68OzhAHi3XMTHMslryi/y176OJq1JJeeljJ0cNgXXq1RyREHd6QVXFTX9XcFlaWy
+	 bCdLjbrDwcYfrjk9kmvZjmhPgtKgsH2vAYdG25dCyXnQZ57eHVvXLdDQHySZRA3Q90zJ3
+	 Zs1yJI/k5BJY3V2Rj3UQJjLVs/SKeuVSEg+kayu132zz71UzpttVFkjIbh9XJdYhh6F6x
+	 wJNFOLITxkAh8xtFvfkZ008M6WlODZb6gp1ZpBK54zZEH3c1jRUhmMCS060UMugRy/twe
+	 UCVVU5x3YGq6GV/sDgV/tUhJVu0swYnYau6aQkT/jWxRiRu6FXtG58COF7OuLu4awuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="uS/y7s0Z";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2dJx9gur;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60218606A32F;
-	Fri,  4 Dec 2026 12:59:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07840606A330;
+	Fri,  4 Dec 2026 12:59:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uS/y7s0Z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BA811F0092C;
-	Fri,  4 Dec 2026 12:59:45 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2dJx9gur
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 212171F000CE;
+	Fri,  4 Dec 2026 12:59:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796389185;
-	bh=KwkHtoDhrQ1lwcCc35scUk2BVbJUHiwHJjM0qaQ8zR4=;
+	s=korg; t=1796389188;
+	bh=rzEWM0uERtbQUzXsHeMgSwo2Vs+kYf/287lD+lVU5o8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=uS/y7s0ZSkBXveMgD6ei76EbEEOi+U3ubuSrQuyn+W3O6bnRv6IJJiPqU6NSjVlCc
-	 tr3DLZWW9UAOYDxL+zsb6ntBLW0N+cgkapYTr6ba9q5ZzUE2X0jJhxoK0Rn63TJt6P
-	 cHUpU2k6N72tzBecwrTWK3J0pIpdhSZlwOGIvK/Q=
+	b=2dJx9gurfslagjJKW1tRpnQ+5nf9ivUdJODGev/Z9MdiedGzYeuimomFWCLN8THg9
+	 eVDJiBfzPf7dtkcgxKgAGgvGH44qk63yWg7qy3MrUbc3Y3kqTq/k1oWfKjq8WtLQ4p
+	 fpvAQxUbTi4tVMiQTA1aPNkWkQolZyf2LP7xDvgY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Alex Deucher <alexander.deucher@amd.com>,
-	Jiaming Fan <fan.jiaming@hotmail.com>
-Subject: [PATCH 6.1 0897/1059] drm/radeon: only unregister the ATPX handler if we registered it
-Date: Fri,  4 Dec 2026 19:07:08 +0900
-Message-ID: <20261204100707.248024715@linuxfoundation.org>
+	Joshua Horne <hornejd@etsu.edu>
+Subject: [PATCH 6.1 0898/1059] drm/amd/pm: send smu8 sclk level indices, not the level mask
+Date: Fri,  4 Dec 2026 19:07:09 +0900
+Message-ID: <20261204100707.274193281@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -67,74 +67,62 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jiaming Fan <fan.jiaming@hotmail.com>
+From: Joshua Horne <hornejd@etsu.edu>
 
-commit 83876755d089321e426a58f365a31b27b2c77f3b upstream.
+commit 535f6852652e3239c8688491ccd0ed4b6e09d14f upstream.
 
-radeon_register_atpx_handler() registers the ATPX handler with
-vga_switcheroo only when ATPX is detected, and ignores the result:
-vga_switcheroo has a single handler slot and refuses a second handler
-with -EINVAL. radeon_unregister_atpx_handler() calls
-vga_switcheroo_unregister_handler() in either case, and that clears the
-slot no matter who set it.
+smu8_force_clock_level() passes the pp_dpm_sclk level mask straight to
+PPSMC_MSG_SetSclkSoftMin and PPSMC_MSG_SetSclkSoftMax, which take a
+level index, as the other smu8 callers do through smu8_get_sclk_level().
+In manual mode, "echo 0 > pp_dpm_sclk" thus selects level 1, "echo 2"
+selects level 4, and masks above the highest level index are out of
+range for the SMU, so e.g. "echo 3", "echo 7" or "echo 0 1 2 3 4 5 6 7"
+do not select the requested levels. The original single level version
+sent 1 << level and had the same problem.
 
-So unloading radeon removes a handler registered by another driver, such
-as apple-gmux. No Radeon GPU is needed for this; loading and unloading
-radeon is enough. amdgpu is another such driver: when radeon and amdgpu
-are both loaded and both detect ATPX, only the first one gets the slot,
-and unloading the other one clears it. Afterwards vga_switcheroo can no
-longer switch outputs, and a client that uses the vga_switcheroo runtime
-PM domain, such as nouveau on a non-Optimus machine with a v1 DSM, can
-dereference the now NULL handler during runtime suspend.
+Send the lowest and highest level in the mask, as smu10 does, and reject
+levels above those the SMU has enabled, as smu10 and vega20 do.
 
-Record whether the registration succeeded and unregister only in that
-case. amdgpu has the same problem and gets the same fix.
-
-Fixes: 6a9ee8af344e ("vga_switcheroo: initial implementation (v15)")
+Fixes: d7341ef66870 ("drm/amd/powerplay: add some hwmgr functions for sysfs interface on Carrizo")
 Reviewed-by: Alex Deucher <alexander.deucher@amd.com>
-Signed-off-by: Jiaming Fan <fan.jiaming@hotmail.com>
+Signed-off-by: Joshua Horne <hornejd@etsu.edu>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit f90ef5de500fa47d8e2371d429700f0275e0b88d)
+(cherry picked from commit 8ff6b368360adb24ccf145047b0261dfae77f28a)
 Cc: stable@vger.kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/radeon/radeon_atpx_handler.c |   13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.c |   14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
---- a/drivers/gpu/drm/radeon/radeon_atpx_handler.c
-+++ b/drivers/gpu/drm/radeon/radeon_atpx_handler.c
-@@ -34,6 +34,7 @@ struct radeon_atpx {
- static struct radeon_atpx_priv {
- 	bool atpx_detected;
- 	bool bridge_pm_usable;
-+	bool handler_registered;
- 	/* handle for device - and atpx */
- 	acpi_handle dhandle;
- 	struct radeon_atpx atpx;
-@@ -601,7 +602,8 @@ void radeon_register_atpx_handler(void)
- 	if (!r)
- 		return;
- 
--	vga_switcheroo_register_handler(&radeon_atpx_handler, handler_flags);
-+	if (!vga_switcheroo_register_handler(&radeon_atpx_handler, handler_flags))
-+		radeon_atpx_priv.handler_registered = true;
- }
- 
- /**
-@@ -611,5 +613,14 @@ void radeon_register_atpx_handler(void)
-  */
- void radeon_unregister_atpx_handler(void)
+--- a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.c
++++ b/drivers/gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.c
+@@ -1546,15 +1546,25 @@ static int smu8_get_dal_power_level(stru
+ static int smu8_force_clock_level(struct pp_hwmgr *hwmgr,
+ 		enum pp_clock_type type, uint32_t mask)
  {
-+	/*
-+	 * vga_switcheroo has a single handler slot and unregistering clears it
-+	 * no matter who set it, so leave a handler registered by another
-+	 * driver, such as amdgpu or apple-gmux, in place.
-+	 */
-+	if (!radeon_atpx_priv.handler_registered)
-+		return;
++	struct phm_clock_voltage_dependency_table *table =
++				hwmgr->dyn_state.vddc_dependency_on_sclk;
++	uint32_t low, high;
 +
- 	vga_switcheroo_unregister_handler();
-+	radeon_atpx_priv.handler_registered = false;
- }
+ 	switch (type) {
+ 	case PP_SCLK:
++		/* the SMU takes level indices, not a mask of levels */
++		low = mask ? (ffs(mask) - 1) : 0;
++		high = mask ? (fls(mask) - 1) : 0;
++		if (high >= min(table->count, smu8_get_max_sclk_level(hwmgr)))
++			return -EINVAL;
++
+ 		smum_send_msg_to_smc_with_parameter(hwmgr,
+ 				PPSMC_MSG_SetSclkSoftMin,
+-				mask,
++				low,
+ 				NULL);
+ 		smum_send_msg_to_smc_with_parameter(hwmgr,
+ 				PPSMC_MSG_SetSclkSoftMax,
+-				mask,
++				high,
+ 				NULL);
+ 		break;
+ 	default:
 
 
