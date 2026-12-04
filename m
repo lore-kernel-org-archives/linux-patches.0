@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382166;
-	b=DPABgDU+n1iiFQebemsZ7o5QfWoK0M9ETb7o5XPDJxpUJpl8Odpvcspefnd1Yy+8dzjy
-	 ENfhY0RWGRFVF+eMLK7gRffcLiCS4nXZZE//UWelxDsf9M0iGCEaSWFGxwpAuJjqkSMex
-	 MMqB9/Emp3ctqFeLXoEuHihDr9F28hJw4FXwmneRQ6fMxCvU2Ju3UV2s+5lUYi1LedJ6R
-	 hRdfHduv/cVcLB+zsMjMlRjh4xvff2hQ9xnQ8ERE94mDlzUNrUi+oI4ZcjNvfg8ccrVX8
-	 ZuIoOzJiJqNMSIo9Qnk/SbP4QbMmLLfVc/oPWltd+rQPaU18joQL9YcR9COoNf3Ddrg==
+	t=1796382168;
+	b=qQ27S2KZ2M8wsyZ63qmAAg0RmxxNn5xwEiNtFAbEA9b5fVWBraMM1N/sxwMqJwT6yfU1
+	 PW9GwkBF08+ydsG+8oPSOynLJHYNH9fGeAGpb2p8zSIx80vCTRS0k+VkDzN/5KLV50m+t
+	 T27SiR6dECPXE/4mMDoPtIInJ7oa5nN1w1n+YDLVPTPxJv+x5D6bI3yPBXm+C1AYwtGEk
+	 jF1Bj7U7YITxaIlTPT63s6RiUGG2Cyoa00YyF0+Jgtj+MlqSjG2cloiv5ro2I9fjfnJoU
+	 ypJwPF9zR0by+Z0v/nvXxExgIYkLE4X+kmi+egxu9q9FfXMMsmpSENKfATA58ymKopg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382166;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382168;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=evBy9JHfLUNyytRW1tLBgO7Qo0UfhycQLqYfzATX9I4=;
-	b=2bf3oh8CrUtiCWpYAGeqbU/0LnHYaTtkzg5g50JmZ61VreAYhL2n7Sd+wrsswJSzsUN0
-	 9E3ll8wFpRHI0VJOzhps0h8qsf4U16Ix0c/B/X9KRG9ZWrG+oj9jYCGde+XvwRdnHtcgn
-	 FT5IWu4bNsNxQ2I2uqAcnqfKdQfOjDQ3Q67VAkUU3l73+B4e9D1rqLxVup9hxGKnws7q3
-	 5jc/Jfymq1Dfmkls+su1MbniD0W1W2cqy+EOPtHzcBj6tu472O5rXH7fOSUiTvjjaclZv
-	 t3cy1EiSa81ksdQh16Ji3avXHGagjYmvlICR95Dy89cnBNxeDC5TXhrXcgUQdxowung==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=68ijIVWCD3xHtSGaiS6gAiAsgQF1byswcE5GhAyKMjg=;
+	b=KUorz+6DEEb6PKj0+xcM0DqZAJpFNQkV10dG74wJlUnowziC4UTCfGzr85q9WXDjteoa
+	 fFzdfGwdDI4CWBvX6V8fo2Zr+hTWoM5cnT7HHDdharfOuaxHsg2MXKJsIbtNAniSfxZlv
+	 aq3jsjR+b/cozgvz4lkaDbRY4GouvO3W7oiWyRLYFFUdZgmG5nCrxAdILtfzuNBNIGP1H
+	 Ld1Ph8cUNGraSRtwwc2dtkAHZF08JNdmRGnu8cKm9xhuD46n39zG5MtG8DiHrv5Wumm1K
+	 072ib0z7M8YRMosPQ2wkQ6uSLTU8zCF+p/nKT0zw3BCXZz+LyNp8kW+uangxoLlgsYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=slxa1732;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="1/UyTDq1";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAAF0606A322;
-	Fri,  4 Dec 2026 11:02:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3637D606A322;
+	Fri,  4 Dec 2026 11:02:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=slxa1732
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E5491F000C2;
-	Fri,  4 Dec 2026 11:02:45 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1/UyTDq1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A52E71F000C2;
+	Fri,  4 Dec 2026 11:02:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382165;
-	bh=evBy9JHfLUNyytRW1tLBgO7Qo0UfhycQLqYfzATX9I4=;
+	s=korg; t=1796382168;
+	bh=68ijIVWCD3xHtSGaiS6gAiAsgQF1byswcE5GhAyKMjg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=slxa1732pHe2GGdq8QETzuIDaWBD2ZN0XqerH0v66pWlpYjFXr8uMoqF57iuxncG3
-	 wyOmRA5tWJD7CyICd1FbQ0pUPBBiSd8a+fcJsm5B0/zqzB2jLtwbZPxleD78pxgurc
-	 RlR2SFo2AzYoJX36zYYPq9rh3V90h2ORr2zO4YWs=
+	b=1/UyTDq1Vr7AbWTKzS8m9LFZG5nCvHBcjV28z/c9t2UfTD46QI5xq5fma8cnnoybb
+	 n9mJMXr68qBpQY4viM2YlV+hsT1KIH2IN3LUbqCQQu5gi/98VKp7C5VqSkgGCLMJbb
+	 iJ3TlG5U1JedrBqQa27BLuBUXbgZwzauPYn4/52o=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>,
-	YuanZhe Liu <25031212351@stu.xidian.edu.cn>,
-	Ruben Wauters <rubenru09@aol.com>
-Subject: [PATCH 6.18 337/703] drm/gud: avoid divide error in gud_stats_debugfs
-Date: Fri,  4 Dec 2026 19:03:56 +0900
-Message-ID: <20261204100636.748833732@linuxfoundation.org>
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	=?UTF-8?q?Jouni=20H=C3=B6gander?= <jouni.hogander@intel.com>,
+	Mika Kahola <mika.kahola@intel.com>,
+	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
+Subject: [PATCH 6.18 338/703] drm/i915/display: Flush the fbdev frontbuffer
+Date: Fri,  4 Dec 2026 19:03:57 +0900
+Message-ID: <20261204100636.775790047@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -63,64 +63,86 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+From: Jouni Högander <jouni.hogander@intel.com>
 
-commit 431c2dffd2b7c1240a6e579f0c74104cd2e17329 upstream.
+commit f1f5942c3fdac3bb553d0019f60d11ca35f9b836 upstream.
 
-gud_stats_debugfs() computes the compression ratio by dividing the
-accumulated uncompressed length by stats_actual_length. That counter is
-zero until the first framebuffer flush has completed, so reading the
-stats debugfs file on a display which negotiates LZ4 compression raises
-a divide error before any frame has been sent. The wrap-around reset in
-gud_flush_rect() also clears the counter for a moment, which a
-concurrent read can observe.
+fbdev invalidates on set_par, blank, pan_display and restore, but never
+flushes. On i915, unrelated rendering may clear the bits; Xe has no
+ORIGIN_CS invalidation, so PSR and FBC can remain disabled indefinitely.
 
-Copy the counter into a local variable and skip the ratio computation
-when it is zero.
+Flush after these operations; they are already complete.
 
-Fixes: 40e1a70b4aed ("drm: Add GUD USB Display driver")
-Cc: stable@vger.kernel.org
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-Acked-by: Ruben Wauters <rubenru09@aol.com>
-Link: https://patch.msgid.link/20261029073311.14556-1-25031212351@stu.xidian.edu.cn
-Signed-off-by: Ruben Wauters <rubenru09@aol.com>
+Fixes: 44e694958b95 ("drm/xe/display: Implement display support")
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+Cc: <stable@vger.kernel.org> # v6.8+
+Signed-off-by: Jouni Högander <jouni.hogander@intel.com>
+Reviewed-by: Mika Kahola <mika.kahola@intel.com>
+Link: https://patch.msgid.link/20261102100051.272137-5-jouni.hogander@intel.com
+(cherry picked from commit ab965cbc781e4f4f8f81e48d01e0a0d78c94d369)
+Signed-off-by: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/gud/gud_drv.c |   13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ drivers/gpu/drm/i915/display/intel_fbdev.c |   13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
---- a/drivers/gpu/drm/gud/gud_drv.c
-+++ b/drivers/gpu/drm/gud/gud_drv.c
-@@ -329,10 +329,17 @@ static int gud_stats_debugfs(struct seq_
- 	seq_puts(m, "\n");
+--- a/drivers/gpu/drm/i915/display/intel_fbdev.c
++++ b/drivers/gpu/drm/i915/display/intel_fbdev.c
+@@ -76,9 +76,10 @@ static struct intel_frontbuffer *to_fron
+ 	return ifbdev->fb->frontbuffer;
+ }
  
- 	if (gdrm->compression) {
-+		u64 actual_length = gdrm->stats_actual_length;
- 		u64 remainder;
--		u64 ratio = div64_u64_rem(gdrm->stats_length, gdrm->stats_actual_length,
--					  &remainder);
--		u64 ratio_frac = div64_u64(remainder * 10, gdrm->stats_actual_length);
-+		u64 ratio, ratio_frac;
-+
-+		if (!actual_length) {
-+			seq_puts(m, "Compression ratio: n/a\n");
-+			return 0;
-+		}
-+
-+		ratio = div64_u64_rem(gdrm->stats_length, actual_length, &remainder);
-+		ratio_frac = div64_u64(remainder * 10, actual_length);
+-static void intel_fbdev_invalidate(struct intel_fbdev *ifbdev)
++/* The console operation has already completed, hence flush not invalidate. */
++static void intel_fbdev_flush(struct intel_fbdev *ifbdev)
+ {
+-	intel_frontbuffer_invalidate(to_frontbuffer(ifbdev), ORIGIN_CPU);
++	intel_frontbuffer_flush(to_frontbuffer(ifbdev), ORIGIN_CPU);
+ }
  
- 		seq_printf(m, "Compression ratio: %llu.%llu\n", ratio, ratio_frac);
- 	}
+ FB_GEN_DEFAULT_DEFERRED_IOMEM_OPS(intel_fbdev,
+@@ -92,7 +93,7 @@ static int intel_fbdev_set_par(struct fb
+ 
+ 	ret = drm_fb_helper_set_par(info);
+ 	if (ret == 0)
+-		intel_fbdev_invalidate(ifbdev);
++		intel_fbdev_flush(ifbdev);
+ 
+ 	return ret;
+ }
+@@ -104,7 +105,7 @@ static int intel_fbdev_blank(int blank,
+ 
+ 	ret = drm_fb_helper_blank(blank, info);
+ 	if (ret == 0)
+-		intel_fbdev_invalidate(ifbdev);
++		intel_fbdev_flush(ifbdev);
+ 
+ 	return ret;
+ }
+@@ -117,7 +118,7 @@ static int intel_fbdev_pan_display(struc
+ 
+ 	ret = drm_fb_helper_pan_display(var, info);
+ 	if (ret == 0)
+-		intel_fbdev_invalidate(ifbdev);
++		intel_fbdev_flush(ifbdev);
+ 
+ 	return ret;
+ }
+@@ -182,7 +183,7 @@ static void intelfb_restore(struct drm_f
+ {
+ 	struct intel_fbdev *ifbdev = to_intel_fbdev(fb_helper);
+ 
+-	intel_fbdev_invalidate(ifbdev);
++	intel_fbdev_flush(ifbdev);
+ }
+ 
+ static void intelfb_set_suspend(struct drm_fb_helper *fb_helper, bool suspend)
 
 
