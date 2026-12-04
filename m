@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381895;
-	b=1tYia+w+FnEkH7g7kwyA30X6skqAvatrca+H+mxA6Ur96VRuMzkJSleI/epqSfBbAeig
-	 RyqnWu8TRAyapfTc3jsT95hmmKj84PKToUklpPrUI3BA7dKsxc7DriIbQSGElJh1mDJW3
-	 IC5lEZfGlf06bZmP/jR/HdsRcmCpLL1T6oBMyIlA8bOF5VfN3cnoOTflBcYsT/65B0PM7
-	 xKbhuluZfds7gkCFm5jauxo1VVFjmAIxyHUmreterNOmnr3bhFWPGi0xriLVM9al6CD/D
-	 St5VILdXysSDTZdRnCWOVfnPS090NTbdmXQwj8u+U30OVOqvqt5rQl2aBpzSu3UnFOg==
+	t=1796381897;
+	b=QqyvySWhr9M62WuERMRQK/fPA6Ywb+vhrVIIm8MnK+/f6/0sLEUtA2YWwqPO+NLfOcOT
+	 er+Xn27xnc3mZVgZ9NkmAMor1mqnfHItfm5YvnGuzJv1X2QzhK3v2AydN436o2mSUT9kZ
+	 dej8mBcu5sB2vspndyM+C9tthkeVNQWAXzFn7pXP+iu0BHCPxPpRu/nSckXuqHdLAZSlZ
+	 JcAaid1dKsxX97xBYU9PV7753L51/Ufj8WnwCeOIdZlXJkM6ZUiLqLA3XdAuyi269VzFR
+	 KXzw06FnDp++v9OCf/XCQHFfSUKPKekuk3UiVJj3ekr4IAjmOn5s0gGIxyHS1ArXoYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381895;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381897;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=H6RBG/q70INMXSsy/WVU944BXvd0RQ1RkjDTJx5Tt9g=;
-	b=EY6DE6apd/+oz0S2GleKAh4ob/1qabdhNZ/lLKSo/ji86wGv4vX5GcFtGbLjgR7Y7UNG
-	 ctVDSNiS/P0CbxXtsyAU/UqiT5YacrWxd9wUlEKMRTgRanYDKwNZOxAa416AWbnTscV+O
-	 bM5GYaNVh7PhyT+beii0wnv3Yn789DunkgXti9qqJnRrYfDotJY8XiQQ2chLF+TbJP9hP
-	 Rd1QnQLOy999GgnlkKrl7vND20K3Ztan5nL+pKANU53dhVX1Mg2hRComrCoGh+UkN3Jlt
-	 qgBR3t5/CWNK4YAhoLTXpk3QstzFQAOwkuLChu5kCYqBCU2awwy26BUde0mF8T8Cp4w==
+	bh=3L4HDr36fYF2AMgi1E8dbVi6suYliovT6CK7GMnA2/M=;
+	b=4lSOjO9koe6HZ4sZFhcTwtZiYOYojm5aP4CAS2KB6/3IlYKyBVf3kODdOBv+nvGcLaX8
+	 5yhPPvp1nDAS8AUiVrulOs52ksx7LrXW7QtgE1GZtNc+ELU/dFbdt0GLVNGiv1LN0wQBm
+	 kVX3m/Mx1tEDPVS+0OmVce4j3NgO17Nq2o3jPGmmpqjCmX8l6lJEaeeKD2stSs0UWCnoV
+	 fS3nfXk9U1qQeKw/kEqzX0pYKyTRQ73lEs8aLaqKymYRgclVMUOJnMLdPoog2OPcyPRG0
+	 dWtPY9K96lLhAJFqTBrtn793PnHaqlcdjQIF1JUbLFbNWqQqUuufLj9/zNmgUyu37UA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=S7hxivD9;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1ObXVh8N;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B270606A330;
-	Fri,  4 Dec 2026 10:58:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FB94606A337;
+	Fri,  4 Dec 2026 10:58:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=S7hxivD9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C644A1F000C2;
-	Fri,  4 Dec 2026 10:58:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1ObXVh8N
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 127081F00935;
+	Fri,  4 Dec 2026 10:58:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381895;
-	bh=H6RBG/q70INMXSsy/WVU944BXvd0RQ1RkjDTJx5Tt9g=;
+	s=korg; t=1796381897;
+	bh=3L4HDr36fYF2AMgi1E8dbVi6suYliovT6CK7GMnA2/M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=S7hxivD9BBzuqBQDh9gzUsmSwpbZuDIyv+0kCAe+oeu8dYyZtT7PTIHEu6V07SRT8
-	 oXX11yca6E825fAfvNjv6FXF0PLP0sjLBWWY38Y60vMh0BXwmcNNTKSQYGlS2soMUX
-	 /IboPPeXzGvretDJ707FPhgCuFziyvto2Nahf37o=
+	b=1ObXVh8NxmDp8Q+JX75zNS/WjSG7wxWwN5WRCfi/PevJ2xsCzRM26tft0eHS59O42
+	 YQPYlvYE1dPRbJbKtPiPDMGioFrzHYSO01Y89Fjr5pWDQ+8zJTEkCrNTmVebbSZ2jA
+	 yYvpzviYuFS4xqnYt3ve++8KIiBqlVcKa5DEo1TY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Piyus Kedia <piyus@iiitd.ac.in>,
-	Kapil Vaswani <kapil@presceralabs.ai>,
-	Eric Dumazet <edumazet@kernel.org>,
+	Yevgeny Kliteynik <kliteyn@nvidia.com>,
+	Alex Vesker <valex@nvidia.com>,
+	Erez Shitrit <erezsh@nvidia.com>,
+	Tariq Toukan <tariqt@nvidia.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 219/703] net: clear skb->mac_len in skb_unset_mac_header()
-Date: Fri,  4 Dec 2026 19:01:58 +0900
-Message-ID: <20261204100633.661438258@linuxfoundation.org>
+Subject: [PATCH 6.18 220/703] net/mlx5: HWS, Handle NULL in vport destination action creation
+Date: Fri,  4 Dec 2026 19:01:59 +0900
+Message-ID: <20261204100633.687610105@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -70,105 +71,45 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Eric Dumazet <edumazet@kernel.org>
+From: Yevgeny Kliteynik <kliteyn@nvidia.com>
 
-[ Upstream commit 7a505bb0168a132c2a3ab4efff4c6d6474ca3aa1 ]
+[ Upstream commit c0ec15a586556c11583d8e336c3963c231c379c3 ]
 
-skb_unset_mac_header() marks the mac header as unset but leaves
-skb->mac_len alone, so an skb can end up with no mac header and a
-non-zero mac_len. Code that uses mac_len to decide whether a mac
-header is present is then misled.
+mlx5hws_action_create_dest_vport() can return NULL. If this
+happens, xa_insert() will insert a NULL entry into the xarray.
+The next mlx5hws_action_create_dest_vport() failure will try to
+insert NULL again, but xa_insert() will return -EBUSY, because
+we already have NULL entry. In such case the code will go into
+error flow of action creation, and eventually will cause NULL
+dereference at hws_action_destroy_hws().
 
-end_dt_vrf_rcv() (SRv6 End.DT4/End.DT6) unsets the mac header of the
-decapsulated packet so that the VRF device can rebuild it. The VRF
-device only does so when a packet sniffer is attached, so without one
-the skb continues up the stack with mac_len == 14. In
-xfrm4_remove_tunnel_encap() and xfrm6_remove_tunnel_encap(),
-skb_mac_header_rebuild() is a no-op for such an skb, and the following
+The issue was discovered by code inspection.
 
-        if (skb->mac_len)
-                eth_hdr(skb)->h_proto = skb->protocol;
-
-writes two bytes at skb->head + 0xffff + offsetof(struct ethhdr, h_proto):
-
-  BUG: KASAN: slab-out-of-bounds in xfrm4_remove_tunnel_encap+0x17d/0x220
-  Write of size 2 at addr ffff88805f85800b by task syz-executor/10831
-   xfrm4_remove_tunnel_encap
-   xfrm_input
-   xfrm4_esp_rcv
-   ip_protocol_deliver_rcu
-   ip_local_deliver_finish
-   seg6_local_input_core
-   lwtunnel_input
-   __netif_receive_skb
-   netif_receive_skb
-   tun_rx_batched
-   tun_get_user
-
-__input_process_payload() in net/xfrm/xfrm_iptfs.c has the same three
-lines and reported as a use-after-free rather than an out-of-bounds. The
-address written is fixed relative to skb->head, so what it lands in is
-whatever the allocator placed sixteen pages past the skb: a live object
-gives slab-out-of-bounds, a freed one or a page back on the buddy free
-list gives use-after-free, and a different live object gives no report at
-all. Clearing mac_len at the source makes the guard false at all three
-sites.
-
-Clear mac_len in skb_unset_mac_header() so that all callers leave the
-skb in a consistent state, and remove the now redundant assignment in
-skb_carve_reset_headers(). The other callers are on egress paths
-(__bpf_redirect_neigh(), bpf_lwt_push_ip_encap()) or only reach the
-helper when the mac header was already unset (bpf_update_srh_state()),
-and do not read mac_len afterwards. vrf_prepare_mac_header(), the rebuild
-end_dt_vrf_rcv() unsets the header for, pushes ETH_HLEN and then calls
-skb_reset_mac_header() and skb_reset_mac_len(), so it recomputes mac_len
-itself and never reads the stale value.
-
-The issue was reported on the list by Piyus Kedia and Kapil Vaswani,
-who found it by fuzzing with AI assistance and reproduced the KASAN
-splat on v7.4-rc3. Their reproducer was not published.
-
-Fixes: 664d6f86868b ("seg6: add support for the SRv6 End.DT4 behavior")
-Reported-by: Piyus Kedia <piyus@iiitd.ac.in>
-Reported-by: Kapil Vaswani <kapil@presceralabs.ai>
-Closes: https://lore.kernel.org/netdev/20261116174531.2540348-2-piyus@iiitd.ac.in/
-Suggested-by: Kapil Vaswani <kapil@presceralabs.ai>
-Suggested-by: Piyus Kedia <piyus@iiitd.ac.in>
-Tested-by: Piyus Kedia <piyus@iiitd.ac.in>
-Signed-off-by: Eric Dumazet <edumazet@kernel.org>
-Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
-Link: https://patch.msgid.link/20261117143612.95112-1-piyus@iiitd.ac.in
+Fixes: 8e2e08a6d1e0 ("net/mlx5: fs, add support for dest vport HWS action")
+Signed-off-by: Yevgeny Kliteynik <kliteyn@nvidia.com>
+Signed-off-by: Alex Vesker <valex@nvidia.com>
+Reviewed-by: Erez Shitrit <erezsh@nvidia.com>
+Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
+Link: https://patch.msgid.link/20261118173227.1957670-2-tariqt@nvidia.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/linux/skbuff.h | 1 +
- net/core/skbuff.c      | 1 -
- 2 files changed, 1 insertion(+), 1 deletion(-)
+ drivers/net/ethernet/mellanox/mlx5/core/steering/hws/fs_hws.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/include/linux/skbuff.h b/include/linux/skbuff.h
-index 1ce81b7028928..dd5ae7a373851 100644
---- a/include/linux/skbuff.h
-+++ b/include/linux/skbuff.h
-@@ -3163,6 +3163,7 @@ static inline u32 skb_mac_header_len(const struct sk_buff *skb)
- static inline void skb_unset_mac_header(struct sk_buff *skb)
- {
- 	skb->mac_header = (typeof(skb->mac_header))~0U;
-+	skb->mac_len = 0;
- }
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/steering/hws/fs_hws.c b/drivers/net/ethernet/mellanox/mlx5/core/steering/hws/fs_hws.c
+index 7b677653be5bd..543f12f51e3fc 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/steering/hws/fs_hws.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/steering/hws/fs_hws.c
+@@ -441,6 +441,8 @@ mlx5_fs_get_dest_action_vport(struct mlx5_fs_hws_context *fs_ctx,
  
- static inline void skb_reset_mac_header(struct sk_buff *skb)
-diff --git a/net/core/skbuff.c b/net/core/skbuff.c
-index 60eb8b4328f89..27eb14c2b330f 100644
---- a/net/core/skbuff.c
-+++ b/net/core/skbuff.c
-@@ -6813,7 +6813,6 @@ static void skb_carve_reset_headers(struct sk_buff *skb)
- 	skb_unset_mac_header(skb);
- 	skb_unset_transport_header(skb);
- 	skb_reset_network_header(skb);
--	skb->mac_len = 0;
+ 	dest = mlx5hws_action_create_dest_vport(ctx, vport_num,	vhca_id_valid,
+ 						dest_attr->vport.vhca_id, flags);
++	if (!dest)
++		return NULL;
  
- 	/* Inner offsets have no "unset" marker, zero them so that
- 	 * skb_inner_network_header_was_set() becomes false and no
+ 	err = xa_insert(dests_xa, idx, dest, GFP_KERNEL);
+ 	if (err) {
 -- 
 2.53.0
 
