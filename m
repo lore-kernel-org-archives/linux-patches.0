@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381165;
-	b=PWE7CX+fJfnEmDbqlc8riE/lW8JZcDx0ov2ztnCZjdka1jND07Ch0okSQO2C1f9ZEuOO
-	 zeh7AcbpOTD2KI2abtqrfs6bWcbrrDtl1YyOuYya+T3Q5IEChYVq8zS4Si/WEYuvEemOZ
-	 QMULLz2eakcFrNf9QUr8lOPeuonsmOVIuq7QjMMCTge+ddJ/46savCzSGvqPq1f6Qwb+3
-	 DeJCq9WxMKb1PCnoVjX3i9QU2yMkXv9wlll2/UllXq2dG+MNbqr7ohHs/mdY4hsXRW89h
-	 kyAa8twnHdOMgBPNuLyvU+1zGnweFfNGROaRsyfRF6N47cjbWBGujxWN0mEw1v+Yd2g==
+	t=1796381168;
+	b=n50K5yQlqigP5iVf1uD0zVuizjG1nkYVqg1AUjoMpFzujAVEQJ8MQHRzHjq10h1iUCiK
+	 tcCTHg5t1cb+qQOAyZcrmZk1+aonHx5RfijbL4UdeHD8QGgpZKhJcZkv1cqs38xN6zcWy
+	 QU3fuGWXsyuWHVDRPV4tTKVW/nyPkfMFfc56fOG7UeZt6Bir2P86W+B/ui9a7Czs5/2DQ
+	 pUNswgdqTXttPvpkB7cIk5NksMUDZRdIJ4IQOmtPT1gndj07vYlKokkkA11R+5kqL30v7
+	 d01H8EBKe8y2eVM90wfxKvpWzIVLPlGS1ZHYz/NmGdj+qXDN1TslxMnutRZuw0B/1uA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381165;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381168;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=8JrgFXlJ4eXCXKlhgSxU6futBdP9fdEJy3OOQ/AtQ0w=;
-	b=yACn+amgZVofDkGIeXI3TuQtm96P/I5SrtO+RLOxjYLqsdKEcqioZRgFjv+57mr8hEiA
-	 avzLzF4jMEeisdKrtVYF4/caDAiy1ZzJlPMFJytYGSV4yc4zO6xeLKQaAyGk7+WFTTp+F
-	 QgrDywpT6K7qsQtgWnjy3cEaVUplWQMrxiJtTlT5Ti/Fs8hRz36A+u7P4vqA58SNTEvAV
-	 wx1XULCE9ULhG1zsY0h+sekTZtY/RAAmSOrXpkrdpPwjPVWABH8SOB2QDuOzJ8Yx0AlBx
-	 AuYH02eZYXLpgh1dhXYQhHOdW+8nzcfokvW3ec+KkR31WN8YHSeEbNcog7ASv+Lj00A==
+	bh=Lru4DroI43HbOndFUZVigeftCVMhAspHbN8dFKky0N8=;
+	b=t4z42O7j0DJSAxI3YI0D2QZ966xZrUYO5E7RVKZSJGOFzoFSNRkehzuv2VjEjWKuodtA
+	 t2wJlZR7AOOWSoEOZyoxeU9bUm3U99q+hcB18qfZzOwgVgq2eTYxfkQh/Yt8hUUPvpohP
+	 szh/hyD68z/BzS3Kv4wDqoh0Kxj6mnyd8GYSXaGCgA9QQe0U5PyHCgMtAR6Zj5cwA5xt2
+	 QxGHyIppojD9T/s0cOh0qpCMHXsj/358hJwGOJ0EOhm5X8Goe6GdysQ83ymgtKPA0ikGX
+	 2N+vHTMrfN6f3X/UHQOE2lY1XWI6Hbp5CyjZDNhGVfQOa50ED38OZpjYCSWasKHsHKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bglCO9AL;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iBpNIYbb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBF8D606A32F;
-	Fri,  4 Dec 2026 10:46:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15940606A322;
+	Fri,  4 Dec 2026 10:46:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bglCO9AL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4266D1F000C2;
-	Fri,  4 Dec 2026 10:46:05 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iBpNIYbb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83C9A1F000C2;
+	Fri,  4 Dec 2026 10:46:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381165;
-	bh=8JrgFXlJ4eXCXKlhgSxU6futBdP9fdEJy3OOQ/AtQ0w=;
+	s=korg; t=1796381167;
+	bh=Lru4DroI43HbOndFUZVigeftCVMhAspHbN8dFKky0N8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bglCO9AL6i6PHfuIjT2AricMPDY4YAeRdMEMtMYUEqW6kE7sb7yITpI6u9XkTiH/Y
-	 7KVQ/ONZsqjGW6Lc7vod/PM3Ntz1mtmRndlO0ApU4Sv90YT60GvTcyyHc78eLi3NA6
-	 4T+0pnpxipu2QqCXDfMURYYEsf6GlN7bp2E3kAL8=
+	b=iBpNIYbbWg5sw+zosCNdjfOZQ4md2cH0J1/KeQiP+/xFUZAtPrH9zFnjbklE5G2ec
+	 N8wyuPRBb9r7NzHjAriCf9UUfY8kp5q87H6b+gBiJPYpM9vW0fYXQx942lyo512Sok
+	 rDZ1hzrSRBMbEhbOPh8QzAR4VeA+OJc4I/UJhbN0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Karl Mehltretter <kmehltretter@gmail.com>,
-	Helge Deller <deller@gmx.de>
-Subject: [PATCH 7.3 588/742] parisc: irq: Trace hardirq state in do_cpu_irq_mask()
-Date: Fri,  4 Dec 2026 19:07:32 +0900
-Message-ID: <20261204100650.746335565@linuxfoundation.org>
+	Josh Poimboeuf <jpoimboe@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Gary Guo <gary@garyguo.net>,
+	Miguel Ojeda <ojeda@kernel.org>
+Subject: [PATCH 7.3 589/742] objtool/rust: add more `noreturn` Rust functions for Rust 1.101.0
+Date: Fri,  4 Dec 2026 19:07:33 +0900
+Message-ID: <20261204100650.774199205@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -67,48 +69,64 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Karl Mehltretter <kmehltretter@gmail.com>
+From: Miguel Ojeda <ojeda@kernel.org>
 
-commit a739c9192173c0437ed3c76f87f5a39532ef9fe1 upstream.
+commit 1846c049cfe325abe0be8d1ea50eda16aa02d1a8 upstream.
 
-intr_extint calls do_cpu_irq_mask() with PSW[I] already clear. Since
-commit 044d0d6de9f5 ("lockdep: Only trace IRQ edges"), its
-local_irq_disable() then skips trace_hardirqs_off(), and lockdep
-assertions fail in the timer tick:
+Starting with Rust 1.101.0 (expected 2026-12-24), `objtool` may report:
 
-  WARNING: kernel/rcu/tree.c:2739 at rcu_sched_clock_irq+0x618/0x1f84
+    rust/kernel.o: warning: objtool: _R..._6kernel3pci2ioINtB7_6DeviceNtNtB9_6device5BoundE8cfg_size()
+    falls through to next function _R..._6kernel3oppNtB5_3OPP18from_raw_opp_owned()
 
-The return to a context with PSW[I] set has not been annotated since
-TRACE_IRQFLAGS_SUPPORT was enabled. Annotate both transitions.
+(and others) due to calls to the `noreturn` symbol:
 
-Fixes: 366dd4ea9d5f ("parisc: Fix ftrace function tracer")
-Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
-Cc: stable@vger.kernel.org # v5.9+
-Signed-off-by: Helge Deller <deller@gmx.de>
+    core::panicking::unreachable_default_msg
+
+Rust now outlines the constant messages of the panicking macros [1],
+thus `unreachable!()` (i.e. without arguments) calls that new function
+instead of `core::panicking::panic`, which is already in the list.
+
+The same change introduced the equivalent `noreturn` functions for
+`panic!()`, `todo!()` and `unimplemented!()`, which lead to the same
+warning when those are used:
+
+    core::panicking::panic_default_msg
+    core::panicking::todo_default_msg
+    core::panicking::unimplemented_default_msg
+
+Thus add the mangled ones to the list so that `objtool` knows they are
+actually `noreturn`.
+
+See commit 56d680dd23c3 ("objtool/rust: list `noreturn` Rust functions")
+for more details.
+
+Cc: stable@vger.kernel.org # 6.12.x (Rust is pinned in older LTSs)
+Cc: Josh Poimboeuf <jpoimboe@kernel.org>
+Cc: Peter Zijlstra <peterz@infradead.org>
+Link: https://github.com/rust-lang/rust/pull/163766 [1]
+Reviewed-by: Gary Guo <gary@garyguo.net>
+Link: https://patch.msgid.link/20261114001708.80599-1-ojeda@kernel.org
+Signed-off-by: Miguel Ojeda <ojeda@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/parisc/kernel/irq.c |    4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ tools/objtool/check.c |    4 ++++
+ 1 file changed, 4 insertions(+)
 
---- a/arch/parisc/kernel/irq.c
-+++ b/arch/parisc/kernel/irq.c
-@@ -497,7 +497,7 @@ asmlinkage void do_cpu_irq_mask(struct p
- #endif
- 
- 	old_regs = set_irq_regs(regs);
--	local_irq_disable();
-+	trace_hardirqs_off();
- 	irq_enter_rcu();
- 
- 	eirr_val = mfctl(23) & cpu_eiem & per_cpu(local_ack_eiem, cpu);
-@@ -535,6 +535,8 @@ asmlinkage void do_cpu_irq_mask(struct p
-  out:
- 	irq_exit_rcu();
- 	set_irq_regs(old_regs);
-+	if (!irqs_disabled_flags(regs->gr[0]))
-+		trace_hardirqs_on();
- 	return;
- 
-  set_out:
+--- a/tools/objtool/check.c
++++ b/tools/objtool/check.c
+@@ -206,9 +206,13 @@ static bool is_rust_noreturn(const struc
+ 	       str_ends_with(func->name, "_4core9panicking9panic_fmt")					||
+ 	       str_ends_with(func->name, "_4core9panicking14panic_explicit")				||
+ 	       str_ends_with(func->name, "_4core9panicking14panic_nounwind")				||
++	       str_ends_with(func->name, "_4core9panicking16todo_default_msg")				||
++	       str_ends_with(func->name, "_4core9panicking17panic_default_msg")				||
+ 	       str_ends_with(func->name, "_4core9panicking18panic_bounds_check")			||
+ 	       str_ends_with(func->name, "_4core9panicking18panic_nounwind_fmt")			||
+ 	       str_ends_with(func->name, "_4core9panicking19assert_failed_inner")			||
++	       str_ends_with(func->name, "_4core9panicking23unreachable_default_msg")			||
++	       str_ends_with(func->name, "_4core9panicking25unimplemented_default_msg")			||
+ 	       str_ends_with(func->name, "_4core9panicking30panic_null_pointer_dereference")		||
+ 	       str_ends_with(func->name, "_4core9panicking32panic_null_reference_constructed")		||
+ 	       str_ends_with(func->name, "_4core9panicking36panic_misaligned_pointer_dereference")	||
 
 
