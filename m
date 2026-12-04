@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387966;
-	b=NjWelh0O4FTk2tw//iqeV/lNXonGrZBNcDCrgF6okXScTg2YGrOf4q52IXH82A+m8oe1
-	 NNdUJSfqv6LUbC1e//l/vVIzRi+V68AbhVPXpkZA/wCjhtXRs7yYOcO7LOgEOIvYxsYD4
-	 A7iZhUAdqAR8xUyBvX+wfzwLighW3y98A+/OghYetohpst9tH/PT3Wu1jkifui3QDfLKj
-	 QoutF4UAP4KM0+g6ZjqZLCL3qkfwe2rri/JrgCsnXIv3GeTa/nKMg69+g6avbgkiSkGfJ
-	 ydlkbDJ8dF3Q3essT9/Qtzi3+RGXpsHKO7G/MifxR7L/f9gp378PyWqNItc3wz9nS+w==
+	t=1796387968;
+	b=aMIenr5k9524TUhYLVRcO4oM17Pl8VLcvxiTPkTL7PkI/Uug5FyLLshvtAv+zL6ATqBw
+	 q5vsRNPk0wbjdzAlrjYbSOIsKemIkWK+bXxc1M/O0SuyEQUa561nGqEDzcdf6xvp3+QOi
+	 rhWxAmsd13JFbv2dmST9wGvLyU/fIHTuOzC07mC0ym/kW1Vwhiw9Ko0vqTSeT+qa2havo
+	 nIKPuz4x4bliubHVl91JQl8UYLGICT+jIWMYKvOZTFpUCj5LmNr3s27KM7OOYMGIviGjz
+	 cTVAQFCR0PP5obg4CA3n77QdSki4ufEmNWorMy0a63cpSN5bxWYVTOqyGExBfzhs6bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387966;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387968;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=H/QM3FRN083iRLO70mtrQxCz4ehJUyBiPsB/P5pC/4g=;
-	b=DwJy7GPDTi5SyCg9JujGdlAd3kv3rp14RKvV6VgeLIrlTMtOVKpe8vXNmcLYJyfAnhQg
-	 rdlUSWtPnuWx5s6Op9uujj06wrrQMFbMDbSEkuoDyvZ6I1lAFBO/ojpS5hrNoY1IkgVGK
-	 Q1gF3SKj+A3MHfjCswmN4Nw2oEb7Uz0yf+SDSZSmCtJ8q5XIGsC4d3jB87SycpdcPJROh
-	 PFQObIusJmleaddaL7NFaBPpgxE/W6N0TiVgy5FoeQCXF+MMX92HqIFFlt1BA9pzc1tpl
-	 KgeL9aWhE67xsazWzhAj7DoIVoE+G6CA+/yPgTMrvO2kcV7fKJT2C4GMbejF91mT3GQ==
+	bh=FRkYWfPg5iG/GwSbqZqG8hGTmX1OoQ4LQsj0t3+7TP8=;
+	b=pQC8Cqg9SC0xSh4IQn3lnQSbQtp2x5TgA2ik1QVyJA75sj3+lDF3uR24/bUiVkwMwPNl
+	 gcLQSQuhZ541UqDV8khzD7+7CpICoa8v5mRQCY70osgbxuzFbNRyQ0t6qcSKa+8Q43Yhf
+	 Zozh1c3+ddeIDJfd0LAoiVsrb2smGpOmmQHIdwHqe4e5i6KwbKBBqttFlmC83Yhl8Vphx
+	 lyOrbljVaH2XtXeRDYo2zVWqwnIIruSky2CheMFTE0uiiXeIN56+qgrgsaJAipmJbJpOu
+	 BzhbffHSwhA7l+gB4WlScOc5gICuRZ79//F7OYusdzcvhqS98iLM/sKiyalbgQOt6VA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZccvNeQs;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="F/ph2PpS";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2687F606A32C;
-	Fri,  4 Dec 2026 12:39:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36625606A32F;
+	Fri,  4 Dec 2026 12:39:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZccvNeQs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 511A01F000C2;
-	Fri,  4 Dec 2026 12:39:25 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=F/ph2PpS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1D501F000C2;
+	Fri,  4 Dec 2026 12:39:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387965;
-	bh=H/QM3FRN083iRLO70mtrQxCz4ehJUyBiPsB/P5pC/4g=;
+	s=korg; t=1796387968;
+	bh=FRkYWfPg5iG/GwSbqZqG8hGTmX1OoQ4LQsj0t3+7TP8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZccvNeQs7ScEHNQcJ1pxBULtbMNsMVwzy2RoqfIhqMpYYt1zBomvucmzwOsi0T08l
-	 4KNnWFm4wa39P8xDbt6iflqeRTkUdDYe9ZZcyF7QK0hzcMiqnPIsaBvhJe2/xOWPB8
-	 utg7oedi+UZoJMf073+immlg6v19W2YF9KKtqCZA=
+	b=F/ph2PpSMoe7zoq3S9vGENESM8cbxqVaxQib9b0SKTlXaYtGZiJ0XuDFa/fiy1SCa
+	 nq67uzRSh0ZPLYvoAjTRH4DDrEOhmMbgSvbmAWdw3nytDdmXy2Xk06vaqFXZkPmX41
+	 fOyxgHv1YFnI/ejbEKM6aOg5vnUTl85/Y2ljzJcg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ovidiu Panait <ovidiu.panait.rb@renesas.com>,
-	Maxime Chevallier <maxime.chevallier@bootlin.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Sashiko <sashiko-bot+sashiko@kernel.org>,
+	Henry Hu <huhai@kylinos.cn>,
+	Namjae Jeon <linkinjeon@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0431/1059] net: stmmac: Track the TX DMA threshold per queue
-Date: Fri,  4 Dec 2026 18:59:22 +0900
-Message-ID: <20261204100655.488367545@linuxfoundation.org>
+Subject: [PATCH 6.1 0432/1059] ksmbd: fix iface_list use-after-free during server reset
+Date: Fri,  4 Dec 2026 18:59:23 +0900
+Message-ID: <20261204100655.513320224@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,139 +69,69 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ovidiu Panait <ovidiu.panait.rb@renesas.com>
+From: Henry Hu <huhai@kylinos.cn>
 
-[ Upstream commit 9dd53418781900f02897c805eed397555cf98417 ]
+[ Upstream commit d34d38ab0c62fe4eb9e746420c554e6d0e6f54db ]
 
-Commit 3a6c12a0c6c3 ("net: stmmac: bump tc when get underflow error from
-DMA descriptor") made dwmac4 raise the DMA threshold of the queues that
-report TX underflows. This is done by incrementing a module global
-parameter 'tc' by 64 on each underflow.
+ksmbd_find_netdev_name_iface_list() walks iface_list for
+fsctl_query_iface_info_ioctl(), which holds RTNL. But during server
+reset, ksmbd_tcp_destroy() unlinks and frees the entries without RTNL,
+and queued SMB requests can still be running at that point. So an
+FSCTL_QUERY_NETWORK_INTERFACE_INFO request can therefore race with
+interface destruction and dereference a freed entry. With debug-only
+instrumentation to make the race deterministic, KASAN reports:
 
-This leads to inconsistent TX DMA thresholds between queues and causes
-issues on platforms with multiple stmmac controllers, as 'tc' is shared
-by all of them. Once 'tc' goes over 256 the bumping stops, and queues
-that did not underflow before are left at the initial threshold.
+   BUG: KASAN: slab-use-after-free in
+   ksmbd_find_netdev_name_iface_list
 
-On the Renesas RZ/V2H platform, which has two dwmac4 controllers, we
-observed sporadic iperf3 TCP TX failures:
+   ksmbd_find_netdev_name_iface_list
+   fsctl_query_iface_info_ioctl
+   smb2_ioctl
+   handle_ksmbd_work
 
-  iperf3 -c <server> -t5 --bind-dev end1
-  ...
-  [  5]   0.00-5.00   sec  1.00 MBytes  1.68 Mbits/sec   87       sender
-  [  5]   0.00-5.00   sec   768 KBytes  1.26 Mbits/sec            receiver
+   Freed by:
+   kfree
+   ksmbd_tcp_destroy
+   ksmbd_conn_transport_destroy
+   kill_server_store
 
-This happens because the TX queues of end1 were underflowing on a large
-fraction of the packets, but the DMA TX threshold was never raised from
-the default of 64 bytes. The threshold was not raised because end0
-had underflowed first and had already pushed 'tc' past 256. Which
-controller is affected depends on which one underflows first.
+The fix is to detach iface_list to a temporary list under RTNL, then drop
+RTNL before cleanup because the following cleanup may block and hold RTNL
+for a long time.
 
-To fix this, make the TX DMA threshold per queue instead of global.
-Each time an underflow happens on a queue, its TX DMA threshold gets
-incremented, without affecting other queues or controllers. With this
-change, 'tc' is only used as the initial value, and the RX threshold
-is no longer bumped together with the TX one, as TX underflows have
-nothing to do with the RX side.
-
-Fixes: 3a6c12a0c6c3 ("net: stmmac: bump tc when get underflow error from DMA descriptor")
-Signed-off-by: Ovidiu Panait <ovidiu.panait.rb@renesas.com>
-Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Link: https://patch.msgid.link/20261013114503.57487-2-ovidiu.panait.rb@renesas.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ sashal: Replaced per-queue context in the hunks for the TX threshold tracking; code changes are otherwise identical to upstream, with only surrounding context lines adjusted. ]
+Fixes: b2d99376c5d6 ("ksmbd: browse interfaces list on FSCTL_QUERY_INTERFACE_INFO IOCTL")
+Reported-by: Sashiko <sashiko-bot+sashiko@kernel.org>
+Link: https://sashiko.dev/#/patchset/20260911163516.6403-1-15815827059%40163.com
+Assisted-by: LLM
+Signed-off-by: Henry Hu <huhai@kylinos.cn>
+Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
+[ sashal: Dropped the ksmbd_tcp_stop_listener() call from the free loop, since the older tree's loop never had that call or function. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/stmicro/stmmac/stmmac.h  |  1 +
- .../net/ethernet/stmicro/stmmac/stmmac_main.c | 33 +++++++++++--------
- 2 files changed, 21 insertions(+), 13 deletions(-)
+ fs/smb/server/transport_tcp.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac.h b/drivers/net/ethernet/stmicro/stmmac/stmmac.h
-index 7c7ed92094d11..103e5caca3c40 100644
---- a/drivers/net/ethernet/stmicro/stmmac/stmmac.h
-+++ b/drivers/net/ethernet/stmicro/stmmac/stmmac.h
-@@ -218,6 +218,7 @@ struct stmmac_priv {
- 
- 	unsigned int rx_copybreak;
- 	u32 rx_riwt[MTL_MAX_TX_QUEUES];
-+	u32 tx_threshold[MTL_MAX_TX_QUEUES];
- 	int hwts_rx_en;
- 
- 	void __iomem *ioaddr;
-diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-index c469a800fabb6..944779b0f511b 100644
---- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-@@ -2376,7 +2376,6 @@ static void stmmac_dma_operation_mode(struct stmmac_priv *priv)
- 	txfifosz /= tx_channels_count;
- 
- 	if (priv->plat->force_thresh_dma_mode) {
--		txmode = tc;
- 		rxmode = tc;
- 	} else if (priv->plat->force_sf_dma_mode || priv->plat->tx_coe) {
- 		/*
-@@ -2390,7 +2389,6 @@ static void stmmac_dma_operation_mode(struct stmmac_priv *priv)
- 		rxmode = SF_DMA_MODE;
- 		priv->xstats.threshold = SF_DMA_MODE;
- 	} else {
--		txmode = tc;
- 		rxmode = SF_DMA_MODE;
- 	}
- 
-@@ -2419,8 +2417,11 @@ static void stmmac_dma_operation_mode(struct stmmac_priv *priv)
- 	for (chan = 0; chan < tx_channels_count; chan++) {
- 		qmode = priv->plat->tx_queues_cfg[chan].mode_to_use;
- 
--		stmmac_dma_tx_mode(priv, priv->ioaddr, txmode, chan,
--				txfifosz, qmode);
-+		if (txmode == SF_DMA_MODE)
-+			priv->tx_threshold[chan] = SF_DMA_MODE;
-+
-+		stmmac_dma_tx_mode(priv, priv->ioaddr, priv->tx_threshold[chan],
-+				   chan, txfifosz, qmode);
- 	}
- }
- 
-@@ -2524,17 +2525,20 @@ static bool stmmac_xdp_xmit_zc(struct stmmac_priv *priv, u32 queue, u32 budget)
- 
- static void stmmac_bump_dma_threshold(struct stmmac_priv *priv, u32 chan)
+diff --git a/fs/smb/server/transport_tcp.c b/fs/smb/server/transport_tcp.c
+index 7b06fff60d6b7..0d31a26da9642 100644
+--- a/fs/smb/server/transport_tcp.c
++++ b/fs/smb/server/transport_tcp.c
+@@ -652,10 +652,15 @@ static void tcp_stop_kthread(struct task_struct *kthread)
+ void ksmbd_tcp_destroy(void)
  {
--	if (unlikely(priv->xstats.threshold != SF_DMA_MODE) && tc <= 256) {
--		tc += 64;
-+	u32 thresh = priv->tx_threshold[chan];
+ 	struct interface *iface, *tmp;
++	LIST_HEAD(iface_list_to_free);
  
--		if (priv->plat->force_thresh_dma_mode)
--			stmmac_set_dma_operation_mode(priv, tc, tc, chan);
--		else
--			stmmac_set_dma_operation_mode(priv, tc, SF_DMA_MODE,
--						      chan);
-+	if (unlikely(thresh == SF_DMA_MODE) || thresh > 256)
-+		return;
+ 	unregister_netdevice_notifier(&ksmbd_netdev_notifier);
  
--		priv->xstats.threshold = tc;
--	}
-+	thresh += 64;
+-	list_for_each_entry_safe(iface, tmp, &iface_list, entry) {
++	rtnl_lock();
++	list_splice_init(&iface_list, &iface_list_to_free);
++	rtnl_unlock();
 +
-+	if (priv->plat->force_thresh_dma_mode)
-+		stmmac_set_dma_operation_mode(priv, thresh, tc, chan);
-+	else
-+		stmmac_set_dma_operation_mode(priv, thresh, SF_DMA_MODE, chan);
-+
-+	priv->tx_threshold[chan] = thresh;
-+	priv->xstats.threshold = thresh;
- }
- 
- /**
-@@ -7446,6 +7450,9 @@ int stmmac_dvr_probe(struct device *device,
- 
- 	priv->xstats.threshold = tc;
- 
-+	for (i = 0; i < MTL_MAX_TX_QUEUES; i++)
-+		priv->tx_threshold[i] = tc;
-+
- 	/* Initialize RSS */
- 	rxq = priv->plat->rx_queues_to_use;
- 	netdev_rss_key_fill(priv->rss.key, sizeof(priv->rss.key));
++	list_for_each_entry_safe(iface, tmp, &iface_list_to_free, entry) {
+ 		list_del(&iface->entry);
+ 		kfree(iface->name);
+ 		kfree(iface);
 -- 
 2.53.0
 
