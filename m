@@ -1,57 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379593;
-	b=rBdT/cbkDeNERRLPwf4UpCvdcM94yPeYcVh2NfZ9OzhuK9YghjSHekJqf3MkyEMChx+B
-	 rqe+0PLAJQhQr2uBS3SiGXtqSLRzFu6z+ndXSulR/mhdUNxGogQg7ekO8M78NGH+aw4PU
-	 VVOPkgHIt8Pubvd1gJOh3436N27+2XBZfXmsMAOFKQEHRJ0Kc2BYeF4szYBbTWx0bfTCe
-	 Zsa6xaTGQfYxzvdD4+zsxWWgzqsZBGRM2z+W3ABddNN1e8qAAsS40IDqm9457i07Wui+8
-	 BQ2dU49MnB+Nbo6fJ7yRHQc39FKOhc0v4+BFM1oE4HGJtdhAhvv3ER1NADwl8RkkHqg==
+	t=1796379595;
+	b=x7SUGCMXvTv3vzMLMFWz5CLZmZ5ecCp34GuILFY39mghRvH8qyo4ssErT8CrQ7AV8xqV
+	 GSGQH632Gs7jd/niU1jtdHNOZhYCCc0IUjou2D170ZJGaFsfSAn+JNCmXcuf4A0nX0a4u
+	 /opJqQ3TZTP3d8V9jGRBARBuHFPDXiBDg5ZnGTmJ359g2/FXTFVyuaKvnagGblqn7p5X3
+	 b0LkIGNMo+CWOCJsrlMP2qxjQljj/o6b4SZWPdbujmhMeKmgMSbZ69jhLUN510okJzCyv
+	 Khx+rbZQq5YZ2xAjnCE0IINBkjBP4LzR1hI7Du76j+dJH4QjkL6rNUSZXq6fLkFkHQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379593;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379595;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=rEvZnPoSqp56PvVh2f0tB6Obs6I/nPtlzUx6TiFFxMc=;
-	b=D6E7my5lTITQH3KrqgSe0eRh7bV02tt6G0OoFzMVwEXWsGY51S9awycugkUSuhOJqNd3
-	 mzuLtt6DaMnXah9VxWtjATfzVzPH7wFyUneoC3a8ROuwqHwdTkMX/Y3VWvzFGQXiOgSDa
-	 WK+qQNZSz8sqS36twcbyRDp8ejQb5SoMmOOr4gsCF3FE+HPul9TXoZ/6Lcx7Jo8ShKAcY
-	 d/Asg8nxG9ApL8URLbUdamJl+McvSxVG9PMIENg/HIrnQkeBOAd32ynVa/JNJtmy8Qooo
-	 jarC6D7nYPxDwJJQnh2zsfYqOkaa3Fk3UrpIQ89acAx3PpwRVD+x1Ym8xHeC9WpvlYw==
+	bh=oqASUjgz5lEeJHq0yNUTR5sNhMaQw50XzItQ9zcilyU=;
+	b=DLw5vpDHVfci7GK3UZBGzRtjFWqazrptwruo8CB2RdIGOmz+wvjkg1uvXJwtFIxewAUG
+	 ZSvMUgQ+LRZf0adO877tZN17jGDexH/mU1MT4Pn4bO4eodkcvvU2SywbFW/4cUxw0wqw1
+	 YL1mppJ3v2XL9c/5dwOgZ5KaDkKT3PKSmj3yuAQvzZnDc3ZjyMJNXFrHwotrHz8cbkrBp
+	 wEGqPaBSM5v2nJwN7HYeHhvARgnwGNDDMw3kiE/K6o1GV2vw/Ng4Q30/3Wwq8HRIxf9ng
+	 ElQN90hT1FloDcERVKM3G0JusBXUcG83uLiUI9Vqyp6B48BJ00LUlplLYXbL1+J4S3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c04IYP8h;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XXCbObcq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BD97606A6BD;
-	Fri,  4 Dec 2026 10:19:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C1E4606A69C;
+	Fri,  4 Dec 2026 10:19:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c04IYP8h
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 786BB1F00A0C;
-	Fri,  4 Dec 2026 10:19:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XXCbObcq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E7DDE1F00A26;
+	Fri,  4 Dec 2026 10:19:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379593;
-	bh=rEvZnPoSqp56PvVh2f0tB6Obs6I/nPtlzUx6TiFFxMc=;
+	s=korg; t=1796379595;
+	bh=oqASUjgz5lEeJHq0yNUTR5sNhMaQw50XzItQ9zcilyU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=c04IYP8hjYLgQ/YQJH+bZJKkYMEGHgF6q5HgAuZEiNHKoA7zuVNrPLljl3b5tqbJC
-	 2qRNaXqJfCZiRAE6OHGMFPiaApdX+9pOnRdZFTMRbsgi/lLpaZ0kbDWUtRFyP/xHuX
-	 Fp1oa814PhCqQ3pGIX5QXecUbmK97hPrRODA2iIM=
+	b=XXCbObcqn6nyQZ8zeoMi667pYNWVU/nSpTb5ltGRwkC7W8HM1txEzD3aqOMuYIGYf
+	 QznmwSeAlQ7Yp+tDTR3eEjGwNX24cgWCqpjUY1WwmqgBjo9eQpcrtfZTukH21CNUiC
+	 GKrwMFxLqouGXd5c6tAHYzKQvnbed1yW2JL2dnJs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Mason <mason@kernel.org>,
-	Pedro Falcato <pfalcato@suse.de>,
-	"Gregory Price (Meta)" <gourry@gourry.net>,
-	Muhammad Usama Anjum <usama.anjum@arm.com>,
-	Lance Yang <lance.yang@linux.dev>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	"David Hildenbrand (Arm)" <david@kernel.org>,
+	Gideon Heinz <gideonheinz02@gmail.com>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0004/1059] mm/khugepaged: preserve dirty bits when collapsing PTE-mapped THPs
-Date: Fri,  4 Dec 2026 18:52:15 +0900
-Message-ID: <20261204100644.109424149@linuxfoundation.org>
+Subject: [PATCH 6.1 0022/1059] Input: destroy force-feedback device on input unregistration
+Date: Fri,  4 Dec 2026 18:52:33 +0900
+Message-ID: <20261204100644.608405019@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -73,69 +68,72 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chris Mason <mason@kernel.org>
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 
-[ Upstream commit fe2817e3d5ea347214342c9a5cd8bcbff20c0574 ]
+[ Upstream commit 2ae35f090d029d2d8491b0a7f98a04c5c05d0a44 ]
 
-try_collapse_pte_mapped_thp() clears PTEs without transferring their dirty
-bits to the folio. A shmem read fault can map a clean folio writable, so
-a later store only dirties the PTE. Losing that dirty bit allows reclaim
-to discard modified data.
+When an input device is unregistered while userspace holds an open file
+descriptor to its event node, input_dev_release() is deferred until the
+last file descriptor is closed. Because input_ff_destroy() was only
+called from input_dev_release(), force-feedback teardown (ff->destroy
+and freeing ff->private) could run after the parent driver had already
+unbound, freed its device state, or even been unloaded via rmmod,
+causing use-after-free errors or page faults in unmapped module text.
 
-The assumption that regular files are read-only is also obsolete since
-commit 1b6444331bebb ("mm/khugepaged: enable clean pagecache folio collapse
-for writable files"). In any case, transferring PTE dirty bits to the folio
-when removing mappings (and while the folio is still mapped) is the right
-thing to do.
+Commit ef166ce08801 ("Input: stop force-feedback timer when
+unregistering input devices") added a separate ff->stop callback for
+ff-memless, but left ff->destroy invoked from input_dev_release().
 
-Use get_and_clear_ptes() to collect the dirty bits and mark the folio
-dirty before unmapping it. Update the comment.
+Once __input_unregister_device() has disconnected all input handlers
+(which flushes effects, closes the device, and marks evdev dead) and
+deleted the device from sysfs, nothing accesses dev->ff anymore. Call
+input_ff_destroy() directly in __input_unregister_device() so that
+ff->destroy() always runs synchronously while the driver and its module
+are still active, and remove the now-redundant ff->stop callback. Keep
+input_ff_destroy() in input_dev_release() (where it is a no-op once
+dev->ff is NULL) to handle input_free_device() on devices that were
+never registered.
 
-This was reproduced with shmem using MADV_COLLAPSE followed by
-MADV_PAGEOUT.
-
-Fix generated by an LLM and sent by Chris Mason in private.
-
-Fixes: 27e1f8273113 ("khugepaged: enable collapse pmd for pte-mapped THP")
-Fixes: 1b6444331bebb ("mm/khugepaged: enable clean pagecache folio collapse for writable files")
+Fixes: 509ca1a93836 ("Input: implement new force feedback interface")
+Reported-by: Gideon Heinz <gideonheinz02@gmail.com>
+Closes: https://lore.kernel.org/r/CAPb1+K2BxnfQ7VUQ15td5f9pVhn-ARSM9EjfOU8WuW72o+cvPg@mail.gmail.com
+Tested-by: Gideon Heinz <gideonheinz02@gmail.com>
+Link: https://patch.msgid.link/2f722967b6db0692d4dd4164aff39b62@gmail.com
 Cc: stable@vger.kernel.org
-Signed-off-by: Chris Mason <mason@kernel.org>
-[ david: adjust comment; simplify description; cover file-thp as well ]
-Reviewed-by: Pedro Falcato <pfalcato@suse.de>
-Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
-Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-Tested-by: Muhammad Usama Anjum <usama.anjum@arm.com>
-Link: https://patch.msgid.link/20261031-fixes_core-v3-17-d6437171ecc3@kernel.org
-Reviewed-by: Lance Yang <lance.yang@linux.dev>
-Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-[ sashal: adapted batched PTE and folio handling to the existing per-PTE loop using ptep_get_and_clear() and set_page_dirty() ]
+Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+[ sashal: Dropped the upstream hunks that remove the ff->stop infrastructure (including ml_ff_stop()), since it doesn't exist in this tree, and adjusted context in input.c and ff-core.c. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- mm/khugepaged.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/input/ff-core.c | 2 +-
+ drivers/input/input.c   | 2 ++
+ 2 files changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/mm/khugepaged.c b/mm/khugepaged.c
-index c9ee735a2b1d9..ba41de673bc15 100644
---- a/mm/khugepaged.c
-+++ b/mm/khugepaged.c
-@@ -1562,12 +1562,16 @@ int collapse_pte_mapped_thp(struct mm_struct *mm, unsigned long addr,
- 	for (i = 0, addr = haddr, pte = start_pte;
- 	     i < HPAGE_PMD_NR; i++, addr += PAGE_SIZE, pte++) {
- 		struct page *page;
-+		pte_t ptent;
+diff --git a/drivers/input/ff-core.c b/drivers/input/ff-core.c
+index 609a5f01761bd..624f8defa5432 100644
+--- a/drivers/input/ff-core.c
++++ b/drivers/input/ff-core.c
+@@ -358,7 +358,7 @@ EXPORT_SYMBOL_GPL(input_ff_create);
+  *
+  * This function is only needed in error path as input core will
+  * automatically free force feedback structures when device is
+- * destroyed.
++ * unregistered or destroyed.
+  */
+ void input_ff_destroy(struct input_dev *dev)
+ {
+diff --git a/drivers/input/input.c b/drivers/input/input.c
+index 78be582b5766d..ef029c3c96c58 100644
+--- a/drivers/input/input.c
++++ b/drivers/input/input.c
+@@ -2304,6 +2304,8 @@ static void __input_unregister_device(struct input_dev *dev)
+ 	mutex_unlock(&input_mutex);
  
- 		if (pte_none(*pte))
- 			continue;
- 		page = vm_normal_page(vma, addr, *pte);
- 		if (WARN_ON_ONCE(page && is_zone_device_page(page)))
- 			goto abort;
-+		ptent = ptep_get_and_clear(mm, addr, pte);
-+		if (pte_dirty(ptent))
-+			set_page_dirty(hpage);
- 		page_remove_rmap(page, vma, false);
- 	}
+ 	device_del(&dev->dev);
++
++	input_ff_destroy(dev);
+ }
  
+ static void devm_input_device_unregister(struct device *dev, void *res)
 -- 
 2.53.0
 
