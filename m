@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381101;
-	b=omKkpQpiGfqfUi7VZ5RhDHWpYCoZDS94yGjhS9PEKLdV8I2uWbsJvm/6k4klVlFxFHwv
-	 P5WfupKLI8ZR0DkcOqzplNkgTOvc3rhBShvHqxs+H6MRfpdE8wV1vieeecMJf+jbC3F0O
-	 P+t0YE2S7w08yEtn3x/bkl8taWtzkeN8nLh7v6//spHiEG34VxFKhZlE/DgL0lXwOnijm
-	 wIef3iDSA6ofdZ0EU5E01RAJN6TfUx9KVVi5x7wzdhGSs1ky3tLqDnunhvrOQI0yuXnXn
-	 2rL42Av8wPlW7QPdi/tM19qCfXst4LG4afo3Qoba2aAItBGPtLUXprMwRhO2JlRd3/A==
+	t=1796381104;
+	b=U7cSfk5WT00z3KIN/38r0TYcHOYMKHj6lI/v2xAylWTe/vT1EGKGxaUn+FathZAANo0e
+	 TjgJjuZrHh/e/eoMjNVlRc2kl7dfDTtAbLJk9qI8DUta9u05hXaS67M5pQHbekamjQIKF
+	 JT4yEHgxzp0c6SgETNBKhPMVE0v/RtNYmy/RLtWTjdIW3vmzNITydjYe0moVgsG9wwF8I
+	 6A2YkvicpNwNdihvuEk4t9XHBtRqfGJoJxMOhHamR5NHNS5MKgGM/UcP6lZUdxaM2ldsW
+	 +jTA7zSzW8V+47GESKsmdnfcF3FxT13kK9wdQAM+gSsiVbsNLkuu88H/9TCsOURa+Ag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381101;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381104;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=yslU4pYMTUIJMd5YQh3Bjkir65n3cQ1Y0qOZJ3yad4s=;
-	b=KPipnDit4l9rzgCCDCHnDdkfoX5mPF7IeHTazt1e0CT2xCALk+gc8x7iFB3a0BpieG6j
-	 WCMA+suMc+mIWm2z4goKmmSzsDMFFQtrdEM8v+4HYPWFQIvpFp0YK3NDQRzzNzZRyTL5N
-	 Vq3PHzdYkhbZAYTgjN6DOZeXikJgxePjGrKyLGBwcP5/6wvqYMhq8zFGxXfd6Z7ZFW3Gk
-	 m4FVM+OQNiOj3lDd10CucawHxBLpbf8JXXlnrJ43M1JG1EDZztJ/R5tWuqV5oNJZ/I+xU
-	 GpN44ttAdhrsIXS/00JxFc8FX4LFjlIwUjlB1IXgTwyEyvMN83vHzTBfQIvWbpPEy2Q==
+	bh=J7+ftGbqFvoftqvwVz89ztmViut1+OmuyLhlsQOLCis=;
+	b=YQ+So+rJi3MHXec2vsY49pg5sK4FQqqJnsH7bkEzr3bASPavQJs9EGxcyYcnhJhmM9ZY
+	 Z04Nm6xbpFfa7Uwoefv3LJKnQEz0/EkRmzVZK/tHvZWf6myNAqay0DPwpIkGG8b4OHvZm
+	 zUOrNvQ6kaBzny3LeMMs6HVT/5LEUycmuR8m6akQtt/Ch/U4ApC/oTJxag905zDBZ6ZWn
+	 3kjjVnCo3sgZfCHn1KfHxVsU8EU7M6WDZCLnHRsqf1p+1IhtxRqusjCfe8QyU9gz99XMJ
+	 Gr7hRy6tlw8B04f58EsryDLUlIm/VrNM+arawF1Ugoksx6Q8lskB/UHicnKcz12nuyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c0D3bnzQ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kSQthPVt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6C22606A336;
-	Fri,  4 Dec 2026 10:45:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18465606A680;
+	Fri,  4 Dec 2026 10:45:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c0D3bnzQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C0371F0092C;
-	Fri,  4 Dec 2026 10:45:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kSQthPVt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7EB341F000C2;
+	Fri,  4 Dec 2026 10:45:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381101;
-	bh=yslU4pYMTUIJMd5YQh3Bjkir65n3cQ1Y0qOZJ3yad4s=;
+	s=korg; t=1796381103;
+	bh=J7+ftGbqFvoftqvwVz89ztmViut1+OmuyLhlsQOLCis=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=c0D3bnzQD2z+nSbL9ykvFn2FGTQPMR1e1oRf3SeKvIQxlLTsLrrZm39zBJZw/OS/9
-	 9FHqmu06tqiY5Qdk0+T6M+1j2cj82x2icpBLxz212hFdczw+RknlBbd2nORpU6iS9Z
-	 a8TXJjec4Wc8equ4aU2YSshW/QGtsnEHkocGs/6s=
+	b=kSQthPVt0kZs6aqCxoisaP45JgEx8BbxTZ3qDa+llgqY9v4Vy2h8dqlW9l2k7YeXn
+	 q4W35gMX8DtdkWqKQ2eFW0k7Qfrda9dQRfjqkA7m9IEsny0YHECFbjaEKt9yiMQr7D
+	 lMEqdkiDPRcu0zlU/ITIQdvEb0UaNDwpv/yjje+I=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Nathan Chancellor <nathan@kernel.org>,
-	Stefan Wahren <wahrenst@gmx.net>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Jakub Kicinski <kuba@kernel.org>
-Subject: [PATCH 7.3 558/742] qca_spi: Avoid unsequenced accesses to jiffies in qcaspi_netdev_tx_timeout()
-Date: Fri,  4 Dec 2026 19:07:02 +0900
-Message-ID: <20261204100649.974371078@linuxfoundation.org>
+	Joel Fernandes <jfern@kernel.org>
+Subject: [PATCH 7.3 559/742] rcu/nocb: Avoid unsequenced accesses to jiffies in show_rcu_nocb_state()
+Date: Fri,  4 Dec 2026 19:07:03 +0900
+Message-ID: <20261204100649.998211303@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -71,16 +69,18 @@ Content-Transfer-Encoding: 8bit
 
 From: Nathan Chancellor <nathan@kernel.org>
 
-commit 695d0824cb6b27ff1a1cdeabb2d5138f00b15251 upstream.
+commit c3f98ff6309a29979e1867bc3c9d4172755ca122 upstream.
 
 After a recent improvement in clang to warn on unsequenced accesses to
-volatile variables [1], an instance appears in
-qcaspi_netdev_tx_timeout(), which can break the build with
-CONFIG_WERROR=y / W=e:
+volatile variables [1], an instance appears in show_rcu_nocb_state(),
+which can break the build with CONFIG_WERROR=y / W=e:
 
-  drivers/net/ethernet/qualcomm/qca_spi.c:805:16: error: unsequenced accesses to volatile qualified 'jiffies' [-Werror,-Wunsequenced]
-    805 |                     jiffies, jiffies - dev_trans_start(dev));
-        |                     ~~~~~~~  ^
+  In file included from kernel/rcu/tree.c:5123:
+  kernel/rcu/tree_nocb.h:1651:3: error: unsequenced accesses to volatile qualified 'jiffies' [-Werror,-Wunsequenced]
+   1650 |                 jiffies - rdp->nocb_bypass_first,
+        |                 ~~~~~~~
+   1651 |                 jiffies - rdp->nocb_nobypass_last,
+        |                 ^
 
 Per C11 5.1.2.3.2, accessing a volatile object is a side effect. Per C11
 6.5.2, unsequenced side effects on the same scalar object are undefined
@@ -88,35 +88,50 @@ behavior. Per C11 6.5.2.2.10/12, the evaluation of arguments in a
 function call is indeterminately sequenced, meaning any side effects in
 the arguments are unsequenced.
 
-Printing jiffies on its own is not that useful for debugging transmit
-timeouts, so get rid of it to clear up the warning.
+Add a local variable to hold the value of jiffies before the function
+call so that there are no unsequenced side effects, clearing up the
+warning.
 
 Cc: stable@vger.kernel.org
-Fixes: 291ab06ecf67 ("net: qualcomm: new Ethernet over SPI driver for QCA7000")
-Closes: https://github.com/ClangBuiltLinux/linux/issues/2197
+Fixes: f7a81b12d6af ("rcu/nocb: Print no-CBs diagnostics when rcutorture writer unduly delayed")
+Closes: https://github.com/ClangBuiltLinux/linux/issues/2192
 Link: https://github.com/llvm/llvm-project/commit/955715460eaf9188c241c74750637fc82dfcc423 [1]
 Signed-off-by: Nathan Chancellor <nathan@kernel.org>
-Acked-by: Stefan Wahren <wahrenst@gmx.net>
-Reviewed-by: Nick Desaulniers <ndesaulniers@google.com>
-Link: https://patch.msgid.link/20261115-qca_spi-wunsequenced-v2-1-8cf32f12d546@kernel.org
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Reviewed-by: Joel Fernandes <jfern@kernel.org>
+Signed-off-by: Joel Fernandes <jfern@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/net/ethernet/qualcomm/qca_spi.c |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ kernel/rcu/tree_nocb.h |    6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
---- a/drivers/net/ethernet/qualcomm/qca_spi.c
-+++ b/drivers/net/ethernet/qualcomm/qca_spi.c
-@@ -801,8 +801,8 @@ qcaspi_netdev_tx_timeout(struct net_devi
- {
- 	struct qcaspi *qca = netdev_priv(dev);
+--- a/kernel/rcu/tree_nocb.h
++++ b/kernel/rcu/tree_nocb.h
+@@ -1618,6 +1618,7 @@ static void show_rcu_nocb_state(struct r
+ 	struct rcu_segcblist *rsclp = &rdp->cblist;
+ 	bool waslocked;
+ 	bool wassleep;
++	unsigned long j;
  
--	netdev_info(qca->net_dev, "Transmit timeout at %ld, latency %ld\n",
--		    jiffies, jiffies - dev_trans_start(dev));
-+	netdev_info(qca->net_dev, "Transmit timeout, latency %ld\n",
-+		    jiffies - dev_trans_start(dev));
- 	qca->net_dev->stats.tx_errors++;
- 	/* Trigger tx queue flush and QCA7000 reset */
- 	set_bit(SPI_RESET, &qca->flags);
+ 	if (rdp->nocb_gp_rdp == rdp)
+ 		show_rcu_nocb_gp_state(rdp);
+@@ -1639,6 +1640,7 @@ static void show_rcu_nocb_state(struct r
+ 		rsclp->gp_seq[RCU_NEXT_READY_TAIL].exp);
+ 	sprintf(bufn, "%ld", rsclp->seglen[RCU_NEXT_TAIL]);
+ 	sprintf(bufb, "%ld", rcu_cblist_n_cbs(&rdp->nocb_bypass));
++	j = jiffies;
+ 	pr_info("   CB %d^%d->%d %c%c%c%c%c F%ld L%ld C%d %c%s%c%s%c%s%c%s%c%s q%ld %c CPU %d%s\n",
+ 		rdp->cpu, rdp->nocb_gp_rdp->cpu,
+ 		nocb_next_rdp ? nocb_next_rdp->cpu : -1,
+@@ -1647,8 +1649,8 @@ static void show_rcu_nocb_state(struct r
+ 		"lL"[raw_spin_is_locked(&rdp->nocb_lock)],
+ 		"sS"[!!rdp->nocb_cb_sleep],
+ 		".W"[swait_active(&rdp->nocb_cb_wq)],
+-		jiffies - rdp->nocb_bypass_first,
+-		jiffies - rdp->nocb_nobypass_last,
++		j - rdp->nocb_bypass_first,
++		j - rdp->nocb_nobypass_last,
+ 		rdp->nocb_nobypass_count,
+ 		".D"[rcu_segcblist_ready_cbs(rsclp)],
+ 		rcu_segcblist_segempty(rsclp, RCU_DONE_TAIL) ? "" : bufd,
 
 
