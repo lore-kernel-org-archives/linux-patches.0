@@ -1,54 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389037;
-	b=aoXNSZN2wN6L4EV3N+TACXB5sSKSYXyDDIq7BtTl29uAg6wOkLT6NRzJKe66PDBuuZ9w
-	 IG1sY6huOcD4t65SH+wCocyrSTYnpSZpbIkrA6eNRzynRHjc3D1gqObuL6BotY726Tg8A
-	 SbtUed+I0Oszb4xyE+1vs0FbTIN1UufUqJ0X0rAqBZjLr76vXcuC2y0hkANSF9Gm8z5Oy
-	 463FgdkacZxul5/d1efRTzRGSEFxkN47y3UuLWJWQL2OuluRR/Tfq3na9+vVFT8VRZzi/
-	 GIlwAaxgOAAsBOOuTyV6RdYTOFpFawUdQ/8/mT1oCTiGMXCVI8pzTZ92UXEeK0441FA==
+	t=1796389040;
+	b=2M5DCAJoJgDCSw/7awUsWTMq39M0fNfDQ1lX0Y/97VVMK9aKs9dI6N7gA0Puo5bKbd0Z
+	 l8irI2iuLx2s9BY6EBeMcfJtIMVqFCHE1NsMSKix9EWudFaCjB5vnyw5XmJ0rvGJ6myE9
+	 4EVAWA0Auokd2ITSyCLtyNDUQsIbd/faeIXF37zqHwf8mBjDfthFRlIIXQXMZK7cpDeiD
+	 Z46gA5zXNahdpbV8o37TGhLlzy0sBKbUOYvLWTf4GV+D4DZZrd5mdYG3SdNw4xuQJ9XjI
+	 lJ29zJ5dO5GLL8Gs+U//7YiQAo+0vvXTLneuWMFwGF68b9UZd8hSygEQaVOu9TYgpsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389037;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389040;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=xdD0yjMbrP6U/5ni4VTkC9tg+8fGc7ORvKaKPwC1+0w=;
-	b=DUWCLubZPq/vLlYAlo2uPLBuaWJRFowPNOChwnRSMH/07+I4DWhuHAhKd1Z0p00sRn0Z
-	 leKLecArKqc73Z1EQH3qQ5y9bvyfIOgVo/fr2ggBFcN5s44cO+r+7s00ts//M9n5K9dg5
-	 PMJ/5vRxvcvPtrjM5/cckDE0xsTZ4z208euXNFR69hWwKJaSt28qKE1RdUHcOtkdmM87O
-	 FgJSYvEIwCg9um108Ef3ZOF7cFuFkCjzkRNHh+URmozChXi3CPA0AwWBlu5ojfImqOms8
-	 pEI72FrXlo9dX30AEw/eSLF7TSGl4LMjbwWknNGBmc4SDxntm0eUxGqbDBw7mqXkODA==
+	bh=ufKlOroFIYt4z7Ri0kZoDLbecZviWPixZBXzJwQ94FQ=;
+	b=BBemKtUQnOGFHMOGjiZxexg9IV9zctIryeiZAKYdLS3yD8985ZCbxtEQuavaNO3ZKe8V
+	 VUQfhwI3n4UHtsLCnDx8VJDBmYLKWo06Gic/KbzV/epNSAx4rNCL5gL7Y6UdL5Q9KKY9s
+	 UUUpEOgAfwV/yK4TjCCY5HJGUmBU13RQ7tr70h3c0WN05WCW3EGzYW5GhoNFC2rGiweKj
+	 auQdTL/xLEPGaERoA0G/NyUi7VFcdj75H66ZvTUjjgRlbqnRHgGmcfbu8Is6UzQEewsiA
+	 5g+dfzfnosRE19MeL2sa6OupE0vQFjcAOY2TPfPVg2dob2y6sPwoNGcLCIWCptGFslg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ii0qyzDW;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MrWSoBEQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44532606A335;
-	Fri,  4 Dec 2026 12:57:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27E0B606A322;
+	Fri,  4 Dec 2026 12:57:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ii0qyzDW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 91D151F00934;
-	Fri,  4 Dec 2026 12:57:16 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MrWSoBEQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60E7B1F000C2;
+	Fri,  4 Dec 2026 12:57:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796389037;
-	bh=xdD0yjMbrP6U/5ni4VTkC9tg+8fGc7ORvKaKPwC1+0w=;
+	s=korg; t=1796389039;
+	bh=ufKlOroFIYt4z7Ri0kZoDLbecZviWPixZBXzJwQ94FQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Ii0qyzDWY+RqttI74Q4OciSjhhbTdqtHjqj9fCq/E1rzjNo/qBDQJT7q2IRLFUO3L
-	 FRqkvfOea0hu2vfMesl7Xee9qUfygLspgrbFBOzS1P2Xh2vo4acJcMIwbgowfjz8Tb
-	 V6FDVO43065k2jH/sadL2rtEjDUJP7xkO+AF7yF4=
+	b=MrWSoBEQLye51D6c4+l7k8SVifeIi4OeK750C8GXsGA8nBhnBsL0hGPHZKxtKC8EZ
+	 za/0tct8mcsD8t6JaI+nN9BeisLCPgrO/BWJ0M2NwdTNs8MKO3w6pnsJ79PFoVRBE+
+	 eQDCZZAYtsyPQYSQaD506+/jO7fgUTMiMMbWxvHE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	ChanWoo Lee <cw9316.lee@samsung.com>,
-	Stanley Chu <stanley.chu@mediatek.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	"Martin K. Petersen" <martin.petersen@oracle.com>,
+	Semyon Maryasin <simeon@maryasin.name>,
+	Joshua Crofts <crofts@kernel.org>,
+	Zhang Lixu <lixu.zhang@intel.com>,
+	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
+	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
+	Jiri Kosina <jkosina@suse.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0841/1059] scsi: ufs: ufs-mediatek: Remove unneeded code
-Date: Fri,  4 Dec 2026 19:06:12 +0900
-Message-ID: <20261204100705.809840040@linuxfoundation.org>
+Subject: [PATCH 6.1 0804/1059] HID: sensor: custom: Disable sensor before hub close on removal
+Date: Fri,  4 Dec 2026 19:05:35 +0900
+Message-ID: <20261204100704.853920402@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -70,36 +72,46 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: ChanWoo Lee <cw9316.lee@samsung.com>
+From: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
 
-[ Upstream commit 541555285339313e831f8e446c03a7994c604d65 ]
+[ Upstream commit 6e66d69837cf07a00cbcdeb6198e08332b422b6c ]
 
-Remove unnecessary if/goto code.
+When removing an enabled sensor, set its power and reporting states to
+off before closing the hub. Keep the field descriptors alive until the
+state update has completed, and release the hub's open reference.
 
-Signed-off-by: ChanWoo Lee <cw9316.lee@samsung.com>
-Link: https://lore.kernel.org/r/20221118044136.921-1-cw9316.lee@samsung.com
-Reviewed-by: Stanley Chu <stanley.chu@mediatek.com>
-Reviewed-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
-Stable-dep-of: 71b5da0b45fb ("scsi: ufs-mediatek: Restore the M-PHY power state when va09 disable fails")
+Fixes: 4a7de0519df5 ("HID: sensor: Custom and Generic sensor support")
+Reported-by: Semyon Maryasin <simeon@maryasin.name>
+Closes: https://lore.kernel.org/all/CAM2dg7ewfVJSP4rFyhkCB1Rmd1+X56sAg=eUdbPthG2xrLqwQQ@mail.gmail.com/
+Reviewed-by: Joshua Crofts <crofts@kernel.org>
+Tested-by: Semyon Maryasin <simeon@maryasin.name>
+Tested-by: Zhang Lixu <lixu.zhang@intel.com>
+Signed-off-by: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Signed-off-by: Jiri Kosina <jkosina@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/ufs/host/ufs-mediatek.c | 2 --
- 1 file changed, 2 deletions(-)
+ drivers/hid/hid-sensor-custom.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/drivers/ufs/host/ufs-mediatek.c b/drivers/ufs/host/ufs-mediatek.c
-index 3dbcb30e610fc..e4fc86ed537ec 100644
---- a/drivers/ufs/host/ufs-mediatek.c
-+++ b/drivers/ufs/host/ufs-mediatek.c
-@@ -441,8 +441,6 @@ static int ufs_mtk_mphy_power_on(struct ufs_hba *hba, bool on)
- 		if (ufs_mtk_is_va09_supported(hba)) {
- 			ufs_mtk_va09_pwr_ctrl(res, 0);
- 			ret = regulator_disable(host->reg_va09);
--			if (ret < 0)
--				goto out;
- 		}
- 	}
- out:
+diff --git a/drivers/hid/hid-sensor-custom.c b/drivers/hid/hid-sensor-custom.c
+index 23f99a76077eb..5042a70649907 100644
+--- a/drivers/hid/hid-sensor-custom.c
++++ b/drivers/hid/hid-sensor-custom.c
+@@ -958,6 +958,13 @@ static int hid_sensor_custom_remove(struct platform_device *pdev)
+ 	/* Remove enable_sensor first as it uses fields via power_state/report_state. */
+ 	sysfs_remove_group(&sensor_inst->pdev->dev.kobj,
+ 			   &enable_sensor_attr_group);
++	mutex_lock(&sensor_inst->mutex);
++	if (sensor_inst->enable) {
++		set_power_report_state(sensor_inst, false);
++		sensor_hub_device_close(hsdev);
++		sensor_inst->enable = false;
++	}
++	mutex_unlock(&sensor_inst->mutex);
+ 	hid_sensor_custom_remove_attributes(sensor_inst);
+ 	sensor_hub_remove_callback(hsdev, hsdev->usage);
+ 
 -- 
 2.53.0
 
