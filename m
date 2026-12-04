@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384276;
-	b=pcTEsjK98kG+LyLqjI4A53NcD337a1wlfshxoffrgGbML2QXCmajFfIuPf0P9u8s93CU
-	 IaNaJueLYXTDt48L7Kl3+d5c5IbTuqwy/+1K1PnqSrjjcBJmIocnd7zbVILHBPNcY/j5B
-	 I9XJFM/QW5/27rbsIRQaioRoUMEXN9jCdeC7HHZc3683jVQui/qE/8Z1E7X5bzxP+jFr8
-	 prTnYtzlwlmsB7gVPuRg2x5qzB30KnjCYuuNoFzV1Znu9qlaycZUuvnjGv2Lvk0+TCxS9
-	 x5EnUzAIoDs4tGCnVubfLc8+Afr8I2m4i6SiPwUGs0c755mk3ZUEnv2/MYQJet4nMZw==
+	t=1796384279;
+	b=It/hRjOH4Pxo2DK1K6yvlfM/gswT1/ju/vEc0rvwO2sqt0x6kQW5TLaiq07Z9BUlzKEH
+	 m3jyRHkzhO6rypiGtnRhEKVwOsChBQDgoeUWrMsKOIDzaAzEHG8U2dWRnMaFVHHtHP6Lf
+	 Cpd0gcDbq1Vjw4c5BZiFpPVkF5cJkvCeRIQ+9No2gVWDHuZhryAi43SGBoeF5H4vjWwmH
+	 EH6i0F9B1Ay7jmpLVDSjE3kfaedUDprM+IXzbE67fa1EmN+/EDxoVZUW+1GBpEYto5ZWW
+	 e7nb+hSL3UY4ke3lM7kalACgH1uxWN117gm7mTWxIyTE8HJE4xuyS9ubO7ZVSoMa7RQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384276;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384279;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ohakEvw6LM+B4sMjut/mOuQtpWxzT36bJnWhKIpISyM=;
-	b=EsRxYBS4bEBqzsIjawLHDIQe+f1+E1HBE7YveemRfFFVKgqHi4mpLOlyDaS2A2KhZy+5
-	 AS3eWtkGW5y1yhyh6ENyADweevluYLtm7RoyUVXxDQGCSF37aSIMISWdPhnNH/XmP2Xnz
-	 X2sNlqOVwQae0psO05h/wBKSNnWDp/1aWOH8hJTYIIv/HhWVj4Ot430JwhYGr7K/m/yc8
-	 jEtM6DZS7LOUUDBlhwoO7Y6TRwfe6v37aGsuCsYYKklp3bWBprBSxKorWqUW51CMCqu2o
-	 xyEbYtxFVCCyzsPwZTm4embW4tp+wopaYL6sghgj7MTB7clkkEfO/BUcQXoLBOCXQQQ==
+	bh=QNWh5KdZ6IzeP9E/pgJMNX3r70nUWTF4zzNUzHQZsys=;
+	b=OSXyjY0K+YrsIv6CPpQo/iT+NEkyysuwr035OW/2cqth8RTNOV9Aw944mKAnAZhqv3vL
+	 jr6/jSdZoO2amLD5LnCAXii0Riuo1R+Ewkt2IORt+junwLjRCYtr7y5Ykc7djG8JvsihJ
+	 +NbSm81EPOuUj+0UzjgbZYn5A0XBd7nut+qEpeMIwc89CB/RkQSPu4vzHOBj53QpkSRGf
+	 9yRPYyDN3Bh77DMbFJU2xJ3tTC0P3skyBBn6QzEBu37vBAeHIttlzN1WyPazCodwA1Noc
+	 ZjCzAxxt5mvb2l6+l9Nrdzj/IUTAs68OJK9xrUmqO7qPo8pwZX/jCm8H+E1GIQ7wdQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=C76Oj08J;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Tc9cpkTO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2B1C606A32C;
-	Fri,  4 Dec 2026 11:37:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09B54606A33D;
+	Fri,  4 Dec 2026 11:37:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=C76Oj08J
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 30AE61F000C2;
-	Fri,  4 Dec 2026 11:37:56 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Tc9cpkTO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6CDD31F00897;
+	Fri,  4 Dec 2026 11:37:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384276;
-	bh=ohakEvw6LM+B4sMjut/mOuQtpWxzT36bJnWhKIpISyM=;
+	s=korg; t=1796384278;
+	bh=QNWh5KdZ6IzeP9E/pgJMNX3r70nUWTF4zzNUzHQZsys=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=C76Oj08JwplXuQ0LIyvz1nzYN1Wvn6HAUNEUAZRAo9d26obi6F6S02WFrUKbH2N7v
-	 Oi2SXK4GXK5hMcSdlJKjfGIZ9805H5DZai6Yj8paALv63odd/FMBQoNnFsg3djfFBI
-	 2uH+Zp+IGa45mwyJ7RXMccro8kIAQm0xh9Sm6LW0=
+	b=Tc9cpkTOp1B7ppxCdT3cWiMY7BvrOAoK86+eyUtGjuIhTqRiGYD90k/XsFLtlnZ4r
+	 /CjlkumAtfZ0bHysDKl2C8LCreu6hPoD8li3dPPL1ay8xQhUatTm0Bqk1skCQvFHnP
+	 FyNs6DnWsn7B0qhhER4GCuskhsd649oSlZdg/xPE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Eric Dumazet <edumazet@kernel.org>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Octavian Purdila <tavip@google.com>,
-	Dave Miller <davem@davem-thinkpadp1gen8.ibmlond.csb>,
+	Igor Pylypiv <ipylypiv@google.com>,
+	Niklas Cassel <cassel@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0083/1167] tcp: do not let tcp_collapse() drive sk_forward_alloc negative
-Date: Fri,  4 Dec 2026 18:51:50 +0900
-Message-ID: <20261204100704.249624413@linuxfoundation.org>
+Subject: [PATCH 6.6 0084/1167] ata: libata-sata: allow re-enabling NCQ with the same queue_depth
+Date: Fri,  4 Dec 2026 18:51:51 +0900
+Message-ID: <20261204100704.276790752@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -70,49 +68,50 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Eric Dumazet <edumazet@kernel.org>
+From: Igor Pylypiv <ipylypiv@google.com>
 
-[ Upstream commit 031c403d13e5046750e2abebd4e770631e7c4627 ]
+[ Upstream commit d7c5cc8cc21c1264cce07feb4a51be158688280e ]
 
-tcp_collapse() charges each newly allocated skb with skb_set_owner_r()
-before the skbs it replaces are freed, without scheduling memory first.
+When ata_eh_speed_down() disables NCQ due to excessive errors, it sets
+ATA_DFLAG_NCQ_OFF without changing sdev->queue_depth. Userspace can
+re-enable NCQ by writing a queue depth > 1 to the sysfs queue_depth
+attribute, which invokes ata_change_queue_depth() to clear
+ATA_DFLAG_NCQ_OFF.
 
-Since sk_mem_uncharge() reclaims eagerly, sk->sk_forward_alloc has no
-cushion and can become negative. This can be durable when the collapsed
-skbs had a high payload/truesize ratio or were partially read, because
-the new skbs can have a bigger total truesize than the old ones.
+However, ata_change_queue_depth() returns early if the requested
+queue_depth is equal to sdev->queue_depth before clearing
+ATA_DFLAG_NCQ_OFF. As a result, writing a different queue depth > 1
+re-enables NCQ, whereas writing the current sdev->queue_depth value
+leaves ATA_DFLAG_NCQ_OFF set.
 
-A negative sk_forward_alloc then confuses tcp_wmem_schedule(), which
-can return a negative length to tcp_sendmsg_locked(), triggering
-a WARN_ON_ONCE(bytes > INT_MAX) in check_copy_size().
+Since ata_change_queue_depth() already checks whether queue_depth equals
+sdev->queue_depth before calling scsi_change_queue_depth(), remove the
+early check so that writing the current queue_depth > 1 clears
+ATA_DFLAG_NCQ_OFF and re-enables NCQ.
 
-Call sk_forced_mem_schedule() before charging nskb.
-
-Fixes: 4890b686f408 ("net: keep sk->sk_forward_alloc as small as possible")
-Signed-off-by: Eric Dumazet <edumazet@kernel.org>
-Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
-Signed-off-by: Octavian Purdila <tavip@google.com>
-Signed-off-by: Dave Miller <davem@davem-thinkpadp1gen8.ibmlond.csb>
+Fixes: 45623d33bfc0 ("ata: libata-sata: Improve ata_change_queue_depth()")
+Signed-off-by: Igor Pylypiv <ipylypiv@google.com>
+Reviewed-by: Niklas Cassel <cassel@kernel.org>
+Link: https://lore.kernel.org/r/20261029184445.1615717-1-ipylypiv@google.com
+Signed-off-by: Niklas Cassel <cassel@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv4/tcp_input.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/ata/libata-sata.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
-index e911ad30d9a75..87a721a5b70d4 100644
---- a/net/ipv4/tcp_input.c
-+++ b/net/ipv4/tcp_input.c
-@@ -5422,6 +5422,10 @@ tcp_collapse(struct sock *sk, struct sk_buff_head *list, struct rb_root *root,
- 			__skb_queue_before(list, skb, nskb);
- 		else
- 			__skb_queue_tail(&tmp, nskb); /* defer rbtree insertion */
-+		/* nskb is charged before the skbs it replaces are freed.
-+		 * Make sure sk->sk_forward_alloc can not become negative.
-+		 */
-+		sk_forced_mem_schedule(sk, nskb->truesize);
- 		skb_set_owner_r(nskb, sk);
- 		mptcp_skb_ext_move(nskb, skb);
+diff --git a/drivers/ata/libata-sata.c b/drivers/ata/libata-sata.c
+index 9e0a820d6961d..bb796ce0b456c 100644
+--- a/drivers/ata/libata-sata.c
++++ b/drivers/ata/libata-sata.c
+@@ -1067,7 +1067,7 @@ int ata_change_queue_depth(struct ata_port *ap, struct scsi_device *sdev,
+ 	spin_lock_irqsave(ap->lock, flags);
  
+ 	dev = ata_scsi_find_dev(ap, sdev);
+-	if (!dev || queue_depth < 1 || queue_depth == sdev->queue_depth) {
++	if (!dev || queue_depth < 1) {
+ 		spin_unlock_irqrestore(ap->lock, flags);
+ 		return sdev->queue_depth;
+ 	}
 -- 
 2.53.0
 
