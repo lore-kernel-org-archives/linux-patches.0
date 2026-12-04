@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384977;
-	b=Is6ruRVWeivC6WkiCJNy1FbsPvCowuRPGaFvOoTorMrrWHY49F+6atgPlI3SknWwzBQa
-	 zUqD5a1w4emkC6Zh/0IAaHgk27OifldifU9usUeWPdXbTRovdHw+/FO3yZvKa6jr0sDaz
-	 BHwywVaSMvqoFYG9nN51SXXu1KET5mxbpYIdhmo2ZrCCVqlRNyYF78+TFpk6TyF2ukIe9
-	 vMzdAQmBmyQLRIkaSoxWeHwGfhzT+rsxIgA4S/OJRSuA93mD5CSY5ZI1BiSIT/Q6D/Q2D
-	 9On71PVJKNHpBvJhUGVT9fBY//KG8/F4I0snDXQ95IkQGHwYWrAob1WwisxSUDfGN5Q==
+	t=1796384980;
+	b=I1mEjzUypGubxhzyl0ENZM7G6eByf5QHumoMhwkwPbrMa2Yo9BsTuK5EQQzBpXhnbCo3
+	 vyzCiL8CDJFz8jEsgU0Xn1V3EU3Y9NEWX3aKAMOaj86CS5SEXuK0JdiwEt5z+ywdY3roQ
+	 8rJenI1ATvCUalRAr46rUxOHG7ExhSWP98gK0+UadVu1bufSSUzD5gP7WjPb+hZEYyjGu
+	 4iX73Dq820joNdCSWiNRcsOaQsZRq6ILnnekeO6hN09tHoQOIrme4vlUqWQD7oKXnNVdo
+	 5ZST11jOIsXyUgrjm5tbpt1kFNRyY+3RvJLH6arQ8QxHy1J1gH4LQbAMf2ryfBZCSmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384977;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384980;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=yODfSNGrl+4THyDN4LrCZYh2x5Jf2QGARcQuImGCBvw=;
-	b=zHH8h7pTi8h0JITe9zgTrdPZmNY+0Sf27eNyZpUGwCJB0hpT7PcokkFsbTGMe6ab+Qca
-	 XY0nxhNn4siJhrCwhwxuTHmd9RgwfxlU2F9UaUlpaB1r8p6OP0io/dhtraHy4Yhd5uYnn
-	 V4Qny9UDZFzom4xAnYy2UKMXFEPvzynUrXsJOWA+BmPY+kw5qEnkoWR6fGims0HddVBtS
-	 3pVmXSe1GHGufeZl146DTXdwefq66ADBmvyS33Qs1+B1fH4nSsGAdxkjyzM3xNlAh7S8b
-	 cHy1IapueocAx1qwrwPigDttguVb5u6VGyY4Vp5AEdewqz1TSHfDJxwBSQTiD078gLg==
+	bh=1/ZmLXndyUiTE9aNOEJK+h5XwHNgya820erjn8MKFhY=;
+	b=VtBUuC7SIVISFDdwLgTlRK9yncotWTg0or9Y0o87nEJHz8Bgj/J2BRcZ4TCsfvPWprgM
+	 hrgCfzoX2bM4YDrribGUv2ntKoOzA7PtaQRgiCHKJjN9VbZpsUaU5oUk3EQA/Dn96L4FB
+	 loEwD+j/ZIRt6AYFrDIC7gdxdowOpTmX42Syc9ZkTos+e1glkaM1gOFqWxQmcCLjzPy8G
+	 /my1aJORT9zXYJGk3cHVXbBiRft+snk6MGXiyTHMNSDX9Zc1W3b/npsb904a8S9ZjB6se
+	 Al37abzhzcORZhNqnlf9aCZD27COifRq6RvpWKs1Z5JfGu4Lf1d8q3BGeSe1K8lEnWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cYEIaBcM;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yUmfUjjg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02C68606A332;
-	Fri,  4 Dec 2026 11:49:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59BCC606A330;
+	Fri,  4 Dec 2026 11:49:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cYEIaBcM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 652631F0092C;
-	Fri,  4 Dec 2026 11:49:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yUmfUjjg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61E781F00A05;
+	Fri,  4 Dec 2026 11:49:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384976;
-	bh=yODfSNGrl+4THyDN4LrCZYh2x5Jf2QGARcQuImGCBvw=;
+	s=korg; t=1796384979;
+	bh=1/ZmLXndyUiTE9aNOEJK+h5XwHNgya820erjn8MKFhY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cYEIaBcMKYTOE8oknN2JdK0n7WyxG+KE4t5kq3o+zw8VCvAj2Dl3NFAyTFcli8hKT
-	 8h2IPOeNZ1p0VO6HDgS1g9VrYDGZzAqYUZN4UZxBwVgrjYAbGHYUVlkan6o9LRF0cF
-	 W09d26zkpZBBc1XckZKcWDjFuzZl4LjAVHXfkwNo=
+	b=yUmfUjjgaYcuZquWewCRxJYaJKPKQgx8LVTSaFeCqioiNhuZq0AsJA59yRYAO0Q73
+	 wfWUGERpqiL8n37FmC2zs1T0LtkbP1oei8NFoSusqRuoOVNyW/lMmV9NBIwSeohgRb
+	 1QX/+LKsc/GX/NTnuzqAtJ8VvPt1i9x2eCGnzC5Q=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Tejun Heo <tj@kernel.org>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>,
+	Guixin Liu <kanie@linux.alibaba.com>,
+	Richard Cheng <icheng@nvidia.com>,
+	Li Ming <ming.li@zohomail.com>,
+	Dave Jiang <dave.jiang@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0328/1167] kernfs: dont repeat or skip an entry when readdir resumes
-Date: Fri,  4 Dec 2026 18:55:55 +0900
-Message-ID: <20261204100710.548069266@linuxfoundation.org>
+Subject: [PATCH 6.6 0329/1167] cxl/region: Unregister the pmem region when the bridge is unbound
+Date: Fri,  4 Dec 2026 18:55:56 +0900
+Message-ID: <20261204100710.574674685@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,132 +70,58 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Shakeel Butt <shakeel.butt@linux.dev>
+From: Guixin Liu <kanie@linux.alibaba.com>
 
-[ Upstream commit 5ebcb578adeec7407dd501108ab2f423ca8e3e55 ]
+[ Upstream commit bb26797c08d408ea7e8d3625045f0fe28714a425 ]
 
-readdir keeps its place as a name hash in ctx->pos and pins the entry in
-file->private_data.  If that entry is gone when the listing comes back,
-kernfs_dir_pos() searches the rbtree for the hash and keeps whatever
-node the descent stopped on.  That is the entry before or after the
-missing one, depending on the shape of the tree.
+Removing cxl_acpi unbinds the nvdimm bridge before the regions it
+serves. A region probe can therefore register its cxl_pmem_region and
+only then find the bridge unbound, which leaves the new device with
+nothing to remove it.
 
-Landing before it repeats an entry the previous getdents(2) call already
-reported.  Landing after it, kernfs_dir_next_pos() calls rb_next() and
-steps over an unreported entry.
+The orphan outlives the teardown and pins its region and its memdevs, so
+a later cxl_acpi bind renumbers the root port, ports, endpoints,
+decoders and the memdev.
 
-With children A(10), B(20), C(30):
+Unregister the cxl_pmem_region when the bridge is unbound.
 
-  report A, ctx->pos = 10
-                                    A removed
-  kernfs_dir_next_pos(10, A)
-    A is gone, the search for 10 stops at B
-    rb_next(B) -> C, so B is never reported
+Found by code inspection. Racing a cxl_region bind against a cxl_acpi
+unbind leaked a pmem_region device on 12 of 12 attempts, and none with
+this patch.
 
-Only the repeat happens today, between two getdents(2) calls.  The skip
-needs the pinned entry to go away inside one call, which the next patch
-allows when it drops kernfs_rwsem around dir_emit().
-
-Before the commit 4e4d6d860b93 the descent kept a node only on the way
-left, which is a search for the first entry at or after the hash.  That
-commit moved the assignment to the top of the loop, where it runs on
-right turns too.  Restore that search, and step forward only when the
-pinned entry is still there rather than when the hash matches, since two
-entries in one directory can share a hash.
-
-While here, kernfs_dir_next_pos() called the hash @ino.  It is never an
-inode number, so name it @hash.
-
-Fixes: 4e4d6d860b93 ("sysfs: Add s_hash to sysfs_dirent and order directory entries by hash")
-Acked-by: Tejun Heo <tj@kernel.org>
-Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
-Link: https://patch.msgid.link/20260911182815.1992483-2-shakeel.butt@linux.dev
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
-[ sashal: Replaced the exact-match rbtree descent in the readdir position lookup with a first-entry-at-or-after-hash search, adapting the ns type to const void * and parent/name to the older non-RCU fields. ]
+Fixes: f17b558d6663 ("cxl/pmem: Refactor nvdimm device registration, delete the workqueue")
+Signed-off-by: Guixin Liu <kanie@linux.alibaba.com>
+Reviewed-by: Richard Cheng <icheng@nvidia.com>
+Reviewed-by: Li Ming <ming.li@zohomail.com>
+Reviewed-by: Dave Jiang <dave.jiang@intel.com>
+Link: https://patch.msgid.link/20260831061120.200790-1-kanie@linux.alibaba.com
+Signed-off-by: Dave Jiang <dave.jiang@intel.com>
+[ sashal: Moved the fix from the split-out pmem region file into region.c and kept the existing device_lock()/device_unlock() calls instead of scoped_guard(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/kernfs/dir.c | 38 ++++++++++++++++++++++++++++----------
- 1 file changed, 28 insertions(+), 10 deletions(-)
+ drivers/cxl/core/region.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/fs/kernfs/dir.c b/fs/kernfs/dir.c
-index 96213e3c30d85..188453a79c14a 100644
---- a/fs/kernfs/dir.c
-+++ b/fs/kernfs/dir.c
-@@ -1796,27 +1796,42 @@ static int kernfs_dir_fop_release(struct inode *inode, struct file *filp)
- 	return 0;
- }
+diff --git a/drivers/cxl/core/region.c b/drivers/cxl/core/region.c
+index 873ee24a34317..f93e5f03d60db 100644
+--- a/drivers/cxl/core/region.c
++++ b/drivers/cxl/core/region.c
+@@ -2872,11 +2872,13 @@ static int devm_cxl_add_pmem_region(struct cxl_region *cxlr)
+ 		dev_name(dev));
  
-+/*
-+ * Find where a listing left off.  @resumed says whether @pos is still that
-+ * entry; if not, the first entry at or after @hash is returned instead.
-+ */
- static struct kernfs_node *kernfs_dir_pos(const void *ns,
--	struct kernfs_node *parent, loff_t hash, struct kernfs_node *pos)
-+	struct kernfs_node *parent, loff_t hash, struct kernfs_node *pos,
-+	bool *resumed)
- {
-+	if (resumed)
-+		*resumed = false;
- 	if (pos) {
- 		int valid = kernfs_active(pos) &&
- 			pos->parent == parent && hash == pos->hash;
- 		kernfs_put(pos);
- 		if (!valid)
- 			pos = NULL;
-+		else if (resumed)
-+			*resumed = true;
- 	}
- 	if (!pos && (hash > 1) && (hash < INT_MAX)) {
- 		struct rb_node *node = parent->dir.children.rb_node;
-+
-+		/*
-+		 * Keep a node only on the way left, so the search ends on the
-+		 * first entry at or after @hash.  The empty name sorts before
-+		 * every entry sharing the hash, so it lands on the first.
-+		 */
- 		while (node) {
--			pos = rb_to_kn(node);
-+			struct kernfs_node *kn = rb_to_kn(node);
+ 	device_lock(&cxl_nvb->dev);
+-	if (cxl_nvb->dev.driver)
++	if (cxl_nvb->dev.driver) {
+ 		rc = devm_add_action_or_reset(&cxl_nvb->dev,
+ 					      cxlr_pmem_unregister, cxlr_pmem);
+-	else
++	} else {
+ 		rc = -ENXIO;
++		cxlr_pmem_unregister(cxlr_pmem);
++	}
+ 	device_unlock(&cxl_nvb->dev);
  
--			if (hash < pos->hash)
-+			if (kernfs_name_compare(hash, "", ns, kn) < 0) {
-+				pos = kn;
- 				node = node->rb_left;
--			else if (hash > pos->hash)
-+			} else {
- 				node = node->rb_right;
--			else
--				break;
-+			}
- 		}
- 	}
- 	/* Skip over entries which are dying/dead or in the wrong namespace */
-@@ -1831,10 +1846,13 @@ static struct kernfs_node *kernfs_dir_pos(const void *ns,
- }
- 
- static struct kernfs_node *kernfs_dir_next_pos(const void *ns,
--	struct kernfs_node *parent, ino_t ino, struct kernfs_node *pos)
-+	struct kernfs_node *parent, loff_t hash, struct kernfs_node *pos)
- {
--	pos = kernfs_dir_pos(ns, parent, ino, pos);
--	if (pos) {
-+	bool resumed;
-+
-+	pos = kernfs_dir_pos(ns, parent, hash, pos, &resumed);
-+	/* Step over @pos only if it survived; two entries can share a hash. */
-+	if (pos && resumed) {
- 		do {
- 			struct rb_node *node = rb_next(&pos->rb);
- 			if (!node)
-@@ -1863,7 +1881,7 @@ static int kernfs_fop_readdir(struct file *file, struct dir_context *ctx)
- 	if (kernfs_ns_enabled(parent))
- 		ns = kernfs_info(dentry->d_sb)->ns;
- 
--	for (pos = kernfs_dir_pos(ns, parent, ctx->pos, pos);
-+	for (pos = kernfs_dir_pos(ns, parent, ctx->pos, pos, NULL);
- 	     pos;
- 	     pos = kernfs_dir_next_pos(ns, parent, ctx->pos, pos)) {
- 		const char *name = pos->name;
+ 	if (rc)
 -- 
 2.53.0
 
