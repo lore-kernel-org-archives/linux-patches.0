@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387333;
-	b=tKJ7FtvuZ+h3DbSvCgMqXmcEaFLuXVoUxOpDWJUaQrwTbTCP9MYpkXM0QNlFebqdAeq9
-	 +a5VRN+6IkQVtFRvR1fHA4JtnOcBadSJ+O8sW0a6y6JY8peHwFsoZsxoGMe9anytBw60j
-	 qZcPtoCJi++cRcAtbaeXzuV22ak1YMkUNhVcKtAOOIqcgF2dHrM/4BacbWYwty7RdWjW9
-	 x8k9jOPHLCOYZb6ybL6lVRodXa7A8vITIDRUmAvZvFLcH4XtoCI4HJ+MUdq+Jwg8zIqXZ
-	 dGFxTCvVSaSLpXyCIVMZzEheAOAb4c7xLTLy9ElSApQzuf5UOVA38P6uVwVt3OJ92tQ==
+	t=1796387335;
+	b=W87NofDclajORVij7pWPwFgbNMp67l3u+d7jyqUKSCI4IMTQPqOH5EUhJaajwPXmGjc+
+	 6K5ad88VpA8SVc7Joj917CvxckIm1B7jl0GSSnPYl3lABUC7vgMduG1n1pvEbJRCftcHf
+	 oIf7spU1M/W3YTt+TRunf9dzoN+ZqGEjvFJjFYzum4OlJ3kC+HEdF0X+T16BOcRl/45vQ
+	 Mz6YinCh0jxO+9RbUT6mpmLx081T5xS4ra13rJe2ecyljI+jOgMeBkUfF4NG2Ps5zIRIZ
+	 IxTeMskPz5x3C7PgMEDPSqaojrq/YXAtqLbJxllUg6rqnixJl6xzOOsy44C/M5fo49A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387333;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387335;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Y+ooCG3qQ+PTDmkPAitJL//DAAfXcZv6Hos1NRkzz+k=;
-	b=fhRxv3cHz/xzqRt0FDePePk8ssWdJ8LJXGhmplWa+tfQhZzeZNkXxEpSOfmCXsNdJOSd
-	 KATmbhRXV8RJgWJOXIc9YxPNoVNy0jL6Fm60Is1OqfMK38gK/xUrrXu0ybQCcIVyjSyW0
-	 GESwvR6qNYyrbZQ6CSvvnl7f+RkBn2iTtgY4ZZCm6q80HvPihahoshXC8rlKi/Z/KuVqy
-	 zu1MlMadxmHxiiPAertmrWpzoZoNgcX13rHTKEfW+FYCCY3O3g/bjI0jHcoAByHXxMX0b
-	 qFbfaAjbFXNvgZ5uzGo0P83HsIWMCTdik6hfTSz20SuXd4BfoQ+Irb5nGJEhZMgK0QQ==
+	bh=a3OUwsDBhUsOnI8K5+0+1rr5wCDxl8kwDULiEtRhe+Y=;
+	b=wRPT6h8bOKfYg/+YtI+h7nPWXOSmizbsh5EBAVHsUyii3gBCa4oKgDNzZYsShjvzqxLI
+	 1prAF1fHRgb4wxfTDkK3Qf69BQmAC/4VIwo4JFbCQ1l4vMOXFBVQbjqvRdv6E1DzmpjUd
+	 EWMplvCE2xYPIwyVv6x9DJ8KjWwCiCPmQDtOv3HzVnMKr6Lox6bCxguelEinW/HqQF/ck
+	 WmPP1cm85BRJznV1kA2t9Q8jmXRRLo9Od4aK/CzccsDElgpTZqgPBBZ6AprDec7rpoTWB
+	 +9KceKpAxkyNRiU+9fhr0lHemzA/K+YNa03zxiP8X5dq45LFyUea1YWVzr2sOaa8+NQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="K/s4ViZ7";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xtyMNdFj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A187606A322;
-	Fri,  4 Dec 2026 12:28:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D3F3606A322;
+	Fri,  4 Dec 2026 12:28:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=K/s4ViZ7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A38C1F000CE;
-	Fri,  4 Dec 2026 12:28:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xtyMNdFj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA8101F000C2;
+	Fri,  4 Dec 2026 12:28:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387332;
-	bh=Y+ooCG3qQ+PTDmkPAitJL//DAAfXcZv6Hos1NRkzz+k=;
+	s=korg; t=1796387335;
+	bh=a3OUwsDBhUsOnI8K5+0+1rr5wCDxl8kwDULiEtRhe+Y=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=K/s4ViZ7RO8p5k9FIZzLfIwWK/ruu0Fk1/OeeOF81FG65BTn4HQU5nXUYL+L8fDTt
-	 1G8jZX0vNw2Tmv5xHTuTfVYQo/0Jn/vcaq+IrS7ZX2bmVXy+YyFKlyN3Yxd8NCrdy9
-	 K4TgQyeRft9Sa4xPJMrPPAm8YA1kx5tIfzsgueCg=
+	b=xtyMNdFjGsURNCRZLJYZmK1A8bTcNvKEyHZf64wktsS5rD9W4CF65amrmxi6v6Zh/
+	 RgDh2vQ/u6ah5bONo5ktLFihtf/DiFLgeT8yuiaKBr6G/bawmEBYXZawlXxUFZGXPV
+	 eWoqwtgnkiLx3DDHCvejJH5ZNDfvIZnnivagXs5U=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	syzbot+1994e2ecf323ed90f255@syzkaller.appspotmail.com,
-	Jiahao Xu <xujiahao@cmss.chinamobile.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Wenwen Fu <wenwfu@qti.qualcomm.com>,
+	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0202/1059] net: usb: cdc_ncm: dont underflow the NDP room check
-Date: Fri,  4 Dec 2026 18:55:33 +0900
-Message-ID: <20261204100649.513279088@linuxfoundation.org>
+Subject: [PATCH 6.1 0203/1059] tracing: skip boot kprobe setup when no events were requested
+Date: Fri,  4 Dec 2026 18:55:34 +0900
+Message-ID: <20261204100649.538688070@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,87 +68,48 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jiahao Xu <xujiahao@cmss.chinamobile.com>
+From: Wenwen Fu <wenwfu@qti.qualcomm.com>
 
-[ Upstream commit b507828c7b6135ff7a4b69eba6e33502b4839fb9 ]
+[ Upstream commit 2388a673e9276de30c7e917fce50830e497d46cc ]
 
-cdc_ncm_ndp16() and cdc_ncm_ndp32() verify that the new NDP and the
-datagram fit into the NTB with an unsigned subtraction:
+setup_boot_kprobe_events() calls enable_boot_kprobe_events() even when
+the kprobe_event= boot parameter was not supplied. That call takes
+event_mutex without any command-line probes to enable.
 
-	if ((ctx->tx_curr_size - skb->len - reserve) < ctx->max_ndp_size)
-		return NULL;
+Asynchronous eval-map updates also hold event_mutex. A normal boot can
+therefore wait in init_kprobe_trace() for this background work despite
+having no boot probes to set up.
 
-Nothing guarantees that skb->len plus the reserve stays below
-tx_curr_size, and when it does not the subtraction wraps around to a
-huge value, the check passes, and the skb_put_zero() of max_ndp_size
-bytes that follows overruns the NTB:
+Return early when the boot-event buffer is empty. Keep the mutex
+protection in trace_event_update_all() and retain setup for explicit
+kprobe_event= parameters. Bootconfig handles its own probe enablement,
+and the existing trace_eval_sync() still waits for background work
+before init memory is freed.
 
-  skbuff: skb_over_panic: text:ffff80000db33558 len:428 put:172
-  head:ffff0000c2c66100 tail:0x1ac end:0x140
-  kernel BUG at net/core/skbuff.c:200
-  skb_put_zero include/linux/skbuff.h:2595 [inline]
-  cdc_ncm_ndp16 drivers/net/usb/cdc_ncm.c:1132 [inline]
-  cdc_ncm_fill_tx_frame+0xdf0/0x30e0 drivers/net/usb/cdc_ncm.c:1309
+Link: https://lore.kernel.org/all/20261106021457.2648231-1-wenwfu@qti.qualcomm.com/
 
-Here tx_curr_size is 0x140 = 320, skb->len is already 256 and the
-skb_put_zero() wants another 172 bytes.
-
-Two device controlled settings make this reachable:
-
-  - dwNtbOutMaxSize = 320 caps tx_max at 320.  The lower bound computed
-    in cdc_ncm_check_tx_max() is max_datagram_size + max_ndp_size + the
-    NTH header, but cdc_ncm_setup() clamps tx_max before
-    cdc_ncm_set_dgram_size() runs, so max_datagram_size is still 0 and
-    the bound is only max_ndp_size + the NTH header.  It does not
-    reserve room for one datagram plus one NDP.
-
-  - wNdpOutAlignment = 256 is accepted by cdc_ncm_fix_modulus() as long
-    as it is smaller than tx_max, and cdc_ncm_align_tail() then pads the
-    12 byte NTH header up to 256 bytes right before this check.
-
-An NDP can also be added to an NTB that already holds datagrams through
-cdc_mbim_tx_fixup(), which uses a different signature per MBIM session.
-On plain cdc_ncm the chain lookup in cdc_ncm_ndp16() returns the
-existing NDP for the single signature, so there the create path is
-normally reached for the first datagram of each NTB.
-
-Rewrite the test as an addition, which cannot underflow and gives the
-same answer whenever the original subtraction did not wrap.
-
-Fixes: c78b7c586657 ("net: cdc_ncm: refactoring for tx multiplexing")
-Fixes: 0fa81b304a79 ("cdc_ncm: Implement the 32-bit version of NCM Transfer Block")
-Reported-by: syzbot+1994e2ecf323ed90f255@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=1994e2ecf323ed90f255
-Signed-off-by: Jiahao Xu <xujiahao@cmss.chinamobile.com>
-Link: https://patch.msgid.link/20261111124156.637661-1-xujiahao@cmss.chinamobile.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Fixes: 970988e19eb0 ("tracing/kprobe: Add kprobe_event= boot parameter")
+Signed-off-by: Wenwen Fu <wenwfu@qti.qualcomm.com>
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/usb/cdc_ncm.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ kernel/trace/trace_kprobe.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/net/usb/cdc_ncm.c b/drivers/net/usb/cdc_ncm.c
-index 76687d57adb97..5713fac98d02a 100644
---- a/drivers/net/usb/cdc_ncm.c
-+++ b/drivers/net/usb/cdc_ncm.c
-@@ -1124,7 +1124,7 @@ static struct usb_cdc_ncm_ndp16 *cdc_ncm_ndp16(struct cdc_ncm_ctx *ctx, struct s
- 		cdc_ncm_align_tail(skb, ctx->tx_ndp_modulus, 0, ctx->tx_curr_size);
+diff --git a/kernel/trace/trace_kprobe.c b/kernel/trace/trace_kprobe.c
+index a87e9eb7f37b9..4dbc2d8bc69c8 100644
+--- a/kernel/trace/trace_kprobe.c
++++ b/kernel/trace/trace_kprobe.c
+@@ -1913,6 +1913,9 @@ static __init void setup_boot_kprobe_events(void)
+ 	char *p, *cmd = kprobe_boot_events_buf;
+ 	int ret;
  
- 	/* verify that there is room for the NDP and the datagram (reserve) */
--	if ((ctx->tx_curr_size - skb->len - reserve) < ctx->max_ndp_size)
-+	if (skb->len + reserve + ctx->max_ndp_size > ctx->tx_curr_size)
- 		return NULL;
++	if (!kprobe_boot_events_buf[0])
++		return;
++
+ 	strreplace(kprobe_boot_events_buf, ',', ' ');
  
- 	/* link to it */
-@@ -1179,7 +1179,7 @@ static struct usb_cdc_ncm_ndp32 *cdc_ncm_ndp32(struct cdc_ncm_ctx *ctx, struct s
- 		cdc_ncm_align_tail(skb, ctx->tx_ndp_modulus, 0, ctx->tx_curr_size);
- 
- 	/* verify that there is room for the NDP and the datagram (reserve) */
--	if ((ctx->tx_curr_size - skb->len - reserve) < ctx->max_ndp_size)
-+	if (skb->len + reserve + ctx->max_ndp_size > ctx->tx_curr_size)
- 		return NULL;
- 
- 	/* link to it */
+ 	while (cmd && *cmd != '\0') {
 -- 
 2.53.0
 
