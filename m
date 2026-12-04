@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387885;
-	b=n17pxohtaDjT+Czs7vwrqLSToGNkKJjNYr5j1j2KUaKH4bCyD5SaqvHEktmNNU+T+2Tt
-	 2t4pe45q6EH8l4k3Ct6ZVDkYpC3Cr+G6haeI73hkeKzGpCThSxIraENbtJGkZJn2VXcta
-	 xvpVM0nrRkfQWjlmT/WRJHKfAUFBmeXbRJyJTiq/kwd3jQjwcxk3T7piZ5P8tyZhFIKqW
-	 nvYg4d7alJOBhfdFCUGyPVPn35PUEa0Lq+Cbni1idxoxh3lTv+sJAbBg1JZkY27fVVGcJ
-	 YHsQBDpFfppLtgrJ+/orMSMkzZcjRlAGBb0gnvSUMX5vAV3B14oPYzCrpQ/sVdkVZFQ==
+	t=1796387887;
+	b=rLj78DYtQbcdNTAbT+l8ibh8ZCE40GXID5GELu76XnRSPD7UMDMyx9lmfUB+3LwzYBzC
+	 UzsMS8bttkHtE+dhzdUi6eeV2i6w0GJiT7ylbMLbvk5lfSS64OGY5bCaO/j0xahz4s25E
+	 VdqSkwwG9bKYgwVd+E86E3gfOyDwk1h0xsWO9LiF0i/5pS7sKsFDaNaSvUYG6MVtPh9ht
+	 pSKTFQqkeZSUD+95T7PK5E4nxzeKVa0HHOfa20QucKqRXJ6v2/ZJuuPJhWwk2gRVDebGD
+	 LZolaelVPpd4nC8yV/YsgbRwo93fmM2Uiu7pZTdc0nCSLZiBnwJZ4J9KT5ag7u1FcOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387885;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387887;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=LxrustMMLG8zZsH2SMBDrfWp2gMy9RsGwVfdS3nb4nc=;
-	b=Ml6YihC3yPi8ujqArrCwDURk7GhaTEzCX0ftfDvC+kaYF+fdxMV9XMkRsMJhufvRgtHP
-	 jp5m4q/bFh+yRK6w5/y4L4nCnNV8dueeAkZ2bKXWqr1SXVNjBy+JJgSUgL9DKQDb+cFEH
-	 sSuBv5Jw411R1FaDzsCIJC/nezdK5v9rlLYQsiLrJd5q+wMOz3mKYXLWbLVlP0dfh8t5W
-	 k1MQ5fgg5pDwOTy8T3MjUEsABznoveghK0SKwL7p85DPFJd1sTPVAetWjG/Qjh0gmRvUk
-	 KgZaMzjrHxWDmdtEQTcRrfXR8ASJId4pOjHys+zloInAcfx9YVu+wONIHTfGMumUERg==
+	bh=rJ3mo7RyQJfy4vL6ioH/054vLrVPGw3ITTo2QscbcnQ=;
+	b=I92QlvGSKx5MafczZIED9LgBkBGQPiySQUC3be4Z7LC4plODgpmyoYbUbM0pqUd7oAfl
+	 fXBPh+SEiB5urhW18ly+sVA/avlgmVlgaDywDRlUhWLy6ZMARTIVcFh1WiGAFzsTNNihZ
+	 lt55DTiRoqBeZsqQeTvSXHgPBEFI98I5W2cXOSC8KSjadvIV/1TgW63GH/rKxKp+behFr
+	 BG/+MUJFKffO1g2W8l0BXaHaXmk8386i75tHBwqFGnfUeWoqxyn8BdAr38P0Wb1blyflf
+	 iqFO5NuYdwY/ouFsBjLPXjaEEt+9B3Lqn3hnDTIH4an4sosL4Fhijal758j2c8/pdDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tY2nIhBD;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hXJxyQR3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E663A606A322;
-	Fri,  4 Dec 2026 12:38:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40E7E606A322;
+	Fri,  4 Dec 2026 12:38:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tY2nIhBD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5EE7E1F000C2;
-	Fri,  4 Dec 2026 12:38:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hXJxyQR3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FAAE1F00897;
+	Fri,  4 Dec 2026 12:38:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387884;
-	bh=LxrustMMLG8zZsH2SMBDrfWp2gMy9RsGwVfdS3nb4nc=;
+	s=korg; t=1796387887;
+	bh=rJ3mo7RyQJfy4vL6ioH/054vLrVPGw3ITTo2QscbcnQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=tY2nIhBDbweNahhULQJpg7QHdv7GjUeLNHs29XVrMmRB7/DJ98+f+VSe3W0+Sazl4
-	 P6fa/LXdz6zKj1ei8jXjLKmJ5nVIoM1yx7b+orj7Pm/z+HFqso9lNGwGZl2uW1cu8D
-	 gW/zC1xOpwCj5lyjQJbhXAPf0p2IrKZc9j/Ni8HE=
+	b=hXJxyQR3bUdG7qMTXNj4jENbw+6cpNOYUPnK3RL9MGM5PiaTsYiYLJGkAlL9Te5dH
+	 2LLhSsgOcFzm26q/ZbrjbRZYIFOhFfSmf6Q5hov7Xbo5Lwua6z33v1fBgrJhfpo8gN
+	 pEdlAjMdGVq9+H1rU+7o4vhEl2odqRvyTRTEbhjo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sahaj Chaudhari <sahaj123.sc@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
+	Honggang LI <honggangli@163.com>,
+	Leon Romanovsky <leon@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0397/1059] spi: omap2-mcspi: handle DMA setup failures
-Date: Fri,  4 Dec 2026 18:58:48 +0900
-Message-ID: <20261204100654.611001776@linuxfoundation.org>
+Subject: [PATCH 6.1 0398/1059] RDMA/rxe: Fix out-of-range unsigned-to-signed conversion for RDMA message in 2GiB size
+Date: Fri,  4 Dec 2026 18:58:49 +0900
+Message-ID: <20261204100654.638629649@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,451 +68,162 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Sahaj Chaudhari <sahaj123.sc@gmail.com>
+From: Honggang LI <honggangli@163.com>
 
-[ Upstream commit c126e07bde21c518f1356937ac240500d1bc81c0 ]
+[ Upstream commit 56a27df6cedd4f3918969d61c7b9d3cc177b2d1b ]
 
-The DMA paths ignore failures from dmaengine_slave_config(), descriptor
-preparation and dmaengine_submit(), and carry FIXME comments about
-falling back to PIO. A failed setup can leave a half-started transfer
-or wait for a completion that never arrives.
+When RDMA READ request for 2GiB in single WR, res->read.resid is u32
+0x80000000, which is INT_MIN (-2147483648).
 
-Check each step and clean up with dmaengine_terminate_sync() on error.
-Prepare both descriptors before issuing either channel. Fall back to
-PIO only for host-mode transfers that have a TX buffer, when no DMA has
-been started and cleanup succeeded. RX-only and target-mode transfers
-return the error instead, since the bus may already be clocking.
+    payload = min_t(int, res->read.resid, mtu);
 
-The FIFO is enabled before the DMA attempt, but the PIO path polls
-per-word TXS/RXS and does not expect FIFO mode. Disable the FIFO, with
-the channel off while its bits change, before falling back.
+The `min_t` function will return -2147483648 for payload. The wrong
+size is propagated through call chain, `read_reply` -> `prepare_ack_packet`
+-> `rxe_init_packet` -> `alloc_skb` . `alloc_skb` failed because of
+invalid size. The passive side failed to emit response packet for RDMA
+READ request.
 
-Tested on an AM642 board with a TI 6.12.57 vendor kernel built with
-this patch and booted from RAM. On a McSPI bus using DMA, 200
-iterations of 4096-byte TX and 1024-byte RX spidev transfers completed
-with no errors, timeouts or kernel warnings. With a temporary change
-that fails every DMA-sized TX setup, 60 spidev writes fell back to PIO
-with no errors or timeouts. That test used a bus with no device
-attached and did not show a difference with and without the FIFO
-disable, which is based on reading the code.
+After fixed it, the active side of RDMA READ failed with error code
+"IB_WC_LOC_PROT_ERR". When RDMA_READ_RESPONSE_FIRST packet recived by
+the active side, `do_read` call `copy_data`. dma->resid is u32 0x80000000.
 
-Fixes: 53741ed8f0a3 ("spi: omap2-mcspi: add DMA engine support")
-Link: https://lore.kernel.org/r/20250914022132.319227-1-alex.t.tran@gmail.com
-Signed-off-by: Sahaj Chaudhari <sahaj123.sc@gmail.com>
-Link: https://patch.msgid.link/20261015064341.1100422-1-sahaj123.sc@gmail.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
-[ sashal: Adapted to the older SPI API names (slave/master, spi->chip_select, cur_msg_mapped && can_dma) in place of the newer target/ctlr/spi_get_chipselect/spi_xfer_is_dma_mapped helpers. ]
+   int resid	= dma->resid;
+
+This conversion set resid to -2147483648. `copy_data` abort as length
+greater than resid.
+
+RDMA SEND and WRITE 2GiB message works too, after fixed these two bugs.
+
+Fixes: 8700e3e7c485 ("Soft RoCE driver")
+Signed-off-by: Honggang LI <honggangli@163.com>
+Link: https://patch.msgid.link/20261002142250.657151-1-honggangli@163.com
+Signed-off-by: Leon Romanovsky <leon@kernel.org>
+[ sashal: Adjusted two rxe_loc.h prototype hunks to this tree's surrounding declarations, applying only the u32 type changes for copy_data() and rxe_init_packet(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/spi/spi-omap2-mcspi.c | 236 ++++++++++++++++++++++++----------
- 1 file changed, 167 insertions(+), 69 deletions(-)
+ drivers/infiniband/sw/rxe/rxe_loc.h  |  4 ++--
+ drivers/infiniband/sw/rxe/rxe_mr.c   |  8 ++++----
+ drivers/infiniband/sw/rxe/rxe_net.c  |  2 +-
+ drivers/infiniband/sw/rxe/rxe_resp.c | 17 +++++++++--------
+ 4 files changed, 16 insertions(+), 15 deletions(-)
 
-diff --git a/drivers/spi/spi-omap2-mcspi.c b/drivers/spi/spi-omap2-mcspi.c
-index 16109ff1ba728..aeb3628bbbd29 100644
---- a/drivers/spi/spi-omap2-mcspi.c
-+++ b/drivers/spi/spi-omap2-mcspi.c
-@@ -399,10 +399,11 @@ static void omap2_mcspi_tx_callback(void *data)
- 	complete(&mcspi_dma->dma_tx_completion);
+diff --git a/drivers/infiniband/sw/rxe/rxe_loc.h b/drivers/infiniband/sw/rxe/rxe_loc.h
+index ab638db78594b..5505df192f0aa 100644
+--- a/drivers/infiniband/sw/rxe/rxe_loc.h
++++ b/drivers/infiniband/sw/rxe/rxe_loc.h
+@@ -71,7 +71,7 @@ int rxe_mr_init_fast(int max_pages, struct rxe_mr *mr);
+ int rxe_mr_copy(struct rxe_mr *mr, u64 iova, void *addr, int length,
+ 		enum rxe_mr_copy_dir dir);
+ int copy_data(struct rxe_pd *pd, int access, struct rxe_dma_info *dma,
+-	      void *addr, int length, enum rxe_mr_copy_dir dir);
++	      void *addr, u32 length, enum rxe_mr_copy_dir dir);
+ void *iova_to_vaddr(struct rxe_mr *mr, u64 iova, int length);
+ struct rxe_mr *lookup_mr(struct rxe_pd *pd, int access, u32 key,
+ 			 enum rxe_mr_lookup_type type);
+@@ -92,7 +92,7 @@ void rxe_mw_cleanup(struct rxe_pool_elem *elem);
+ 
+ /* rxe_net.c */
+ struct sk_buff *rxe_init_packet(struct rxe_dev *rxe, struct rxe_av *av,
+-				int paylen, struct rxe_pkt_info *pkt);
++				u32 paylen, struct rxe_pkt_info *pkt);
+ int rxe_prepare(struct rxe_av *av, struct rxe_pkt_info *pkt,
+ 		struct sk_buff *skb);
+ int rxe_xmit_packet(struct rxe_qp *qp, struct rxe_pkt_info *pkt,
+diff --git a/drivers/infiniband/sw/rxe/rxe_mr.c b/drivers/infiniband/sw/rxe/rxe_mr.c
+index 86f65c17e9b2f..d49e43c64e602 100644
+--- a/drivers/infiniband/sw/rxe/rxe_mr.c
++++ b/drivers/infiniband/sw/rxe/rxe_mr.c
+@@ -366,13 +366,13 @@ int copy_data(
+ 	int			access,
+ 	struct rxe_dma_info	*dma,
+ 	void			*addr,
+-	int			length,
++	u32			length,
+ 	enum rxe_mr_copy_dir	dir)
+ {
+-	int			bytes;
++	u32			bytes;
+ 	struct rxe_sge		*sge	= &dma->sge[dma->cur_sge];
+-	int			offset	= dma->sge_offset;
+-	int			resid	= dma->resid;
++	u32			offset	= dma->sge_offset;
++	u32			resid	= dma->resid;
+ 	struct rxe_mr		*mr	= NULL;
+ 	u64			iova;
+ 	int			err;
+diff --git a/drivers/infiniband/sw/rxe/rxe_net.c b/drivers/infiniband/sw/rxe/rxe_net.c
+index 779cd547ce839..c75b7d39106f0 100644
+--- a/drivers/infiniband/sw/rxe/rxe_net.c
++++ b/drivers/infiniband/sw/rxe/rxe_net.c
+@@ -445,7 +445,7 @@ int rxe_xmit_packet(struct rxe_qp *qp, struct rxe_pkt_info *pkt,
  }
  
--static void omap2_mcspi_tx_dma(struct spi_device *spi,
--				struct spi_transfer *xfer,
--				struct dma_slave_config cfg)
-+static int omap2_mcspi_tx_dma(struct spi_device *spi,
-+			      struct spi_transfer *xfer,
-+			      struct dma_slave_config cfg)
+ struct sk_buff *rxe_init_packet(struct rxe_dev *rxe, struct rxe_av *av,
+-				int paylen, struct rxe_pkt_info *pkt)
++				u32 paylen, struct rxe_pkt_info *pkt)
  {
-+	int ret;
- 	struct omap2_mcspi	*mcspi;
- 	struct omap2_mcspi_dma  *mcspi_dma;
- 	struct dma_async_tx_descriptor *tx;
-@@ -410,31 +411,31 @@ static void omap2_mcspi_tx_dma(struct spi_device *spi,
- 	mcspi = spi_master_get_devdata(spi->master);
- 	mcspi_dma = &mcspi->dma_channels[spi->chip_select];
- 
--	dmaengine_slave_config(mcspi_dma->dma_tx, &cfg);
-+	ret = dmaengine_slave_config(mcspi_dma->dma_tx, &cfg);
-+	if (ret)
-+		return ret;
- 
- 	tx = dmaengine_prep_slave_sg(mcspi_dma->dma_tx, xfer->tx_sg.sgl,
- 				     xfer->tx_sg.nents,
- 				     DMA_MEM_TO_DEV,
- 				     DMA_PREP_INTERRUPT | DMA_CTRL_ACK);
--	if (tx) {
--		tx->callback = omap2_mcspi_tx_callback;
--		tx->callback_param = spi;
--		dmaengine_submit(tx);
--	} else {
--		/* FIXME: fall back to PIO? */
--	}
--	dma_async_issue_pending(mcspi_dma->dma_tx);
--	omap2_mcspi_set_dma_req(spi, 0, 1);
-+	if (!tx)
-+		return -EIO;
-+
-+	tx->callback = omap2_mcspi_tx_callback;
-+	tx->callback_param = spi;
-+
-+	return dma_submit_error(dmaengine_submit(tx));
+ 	unsigned int hdr_len;
+ 	struct sk_buff *skb = NULL;
+diff --git a/drivers/infiniband/sw/rxe/rxe_resp.c b/drivers/infiniband/sw/rxe/rxe_resp.c
+index 3cf214a7b715c..276886687a5d7 100644
+--- a/drivers/infiniband/sw/rxe/rxe_resp.c
++++ b/drivers/infiniband/sw/rxe/rxe_resp.c
+@@ -548,7 +548,7 @@ static enum resp_states check_rkey(struct rxe_qp *qp,
  }
  
--static unsigned
-+static int
- omap2_mcspi_rx_dma(struct spi_device *spi, struct spi_transfer *xfer,
--				struct dma_slave_config cfg,
--				unsigned es)
-+		   struct dma_slave_config cfg, unsigned int es,
-+		   unsigned int *count, bool *rx_submitted, bool *dma_started)
+ static enum resp_states send_data_in(struct rxe_qp *qp, void *data_addr,
+-				     int data_len)
++				     u32 data_len)
  {
- 	struct omap2_mcspi	*mcspi;
- 	struct omap2_mcspi_dma  *mcspi_dma;
--	unsigned int		count, transfer_reduction = 0;
-+	unsigned int		transfer_reduction = 0;
- 	struct scatterlist	*sg_out[2];
- 	int			nb_sizes = 0, out_mapped_nents[2], ret, x;
- 	size_t			sizes[2];
-@@ -447,7 +448,8 @@ omap2_mcspi_rx_dma(struct spi_device *spi, struct spi_transfer *xfer,
+ 	int err;
  
- 	mcspi = spi_master_get_devdata(spi->master);
- 	mcspi_dma = &mcspi->dma_channels[spi->chip_select];
--	count = xfer->len;
-+	*count = xfer->len;
-+	*rx_submitted = false;
+@@ -684,20 +684,21 @@ static enum resp_states atomic_reply(struct rxe_qp *qp,
+ static struct sk_buff *prepare_ack_packet(struct rxe_qp *qp,
+ 					  struct rxe_pkt_info *ack,
+ 					  int opcode,
+-					  int payload,
++					  u32 payload,
+ 					  u32 psn,
+ 					  u8 syndrome)
+ {
+ 	struct rxe_dev *rxe = to_rdev(qp->ibqp.device);
+ 	struct sk_buff *skb;
+-	int paylen;
+-	int pad;
++	u32 paylen;
++	u32 pad = 0;
+ 	int err;
  
  	/*
- 	 *  In the "End-of-Transfer Procedure" section for DMA RX in OMAP35x TRM
-@@ -461,14 +463,16 @@ omap2_mcspi_rx_dma(struct spi_device *spi, struct spi_transfer *xfer,
- 	l = mcspi_cached_chconf0(spi);
+ 	 * allocate packet
+ 	 */
+-	pad = (-payload) & 0x3;
++	if (payload % 4)
++		pad = 4 - payload % 4;
+ 	paylen = rxe_opcode[opcode].length + payload + pad + RXE_ICRC_SIZE;
  
- 	if (word_len <= 8)
--		element_count = count;
-+		element_count = *count;
- 	else if (word_len <= 16)
--		element_count = count >> 1;
-+		element_count = *count >> 1;
- 	else /* word_len <= 32 */
--		element_count = count >> 2;
-+		element_count = *count >> 2;
- 
- 
--	dmaengine_slave_config(mcspi_dma->dma_rx, &cfg);
-+	ret = dmaengine_slave_config(mcspi_dma->dma_rx, &cfg);
-+	if (ret)
-+		return ret;
- 
- 	/*
- 	 *  Reduce DMA transfer length by one more if McSPI is
-@@ -479,7 +483,7 @@ omap2_mcspi_rx_dma(struct spi_device *spi, struct spi_transfer *xfer,
- 
- 	if (transfer_reduction) {
- 		/* Split sgl into two. The second sgl won't be used. */
--		sizes[0] = count - transfer_reduction;
-+		sizes[0] = *count - transfer_reduction;
- 		sizes[1] = transfer_reduction;
- 		nb_sizes = 2;
- 	} else {
-@@ -487,44 +491,56 @@ omap2_mcspi_rx_dma(struct spi_device *spi, struct spi_transfer *xfer,
- 		 * Don't bother splitting the sgl. This essentially
- 		 * clones the original sgl.
- 		 */
--		sizes[0] = count;
-+		sizes[0] = *count;
- 		nb_sizes = 1;
- 	}
- 
- 	ret = sg_split(xfer->rx_sg.sgl, xfer->rx_sg.nents, 0, nb_sizes,
- 		       sizes, sg_out, out_mapped_nents, GFP_KERNEL);
- 
--	if (ret < 0) {
-+	if (ret) {
- 		dev_err(&spi->dev, "sg_split failed\n");
--		return 0;
-+		return ret;
- 	}
- 
- 	tx = dmaengine_prep_slave_sg(mcspi_dma->dma_rx, sg_out[0],
- 				     out_mapped_nents[0], DMA_DEV_TO_MEM,
- 				     DMA_PREP_INTERRUPT | DMA_CTRL_ACK);
--	if (tx) {
--		tx->callback = omap2_mcspi_rx_callback;
--		tx->callback_param = spi;
--		dmaengine_submit(tx);
--	} else {
--		/* FIXME: fall back to PIO? */
-+	if (!tx) {
-+		ret = -EIO;
-+		goto out_free_sg;
- 	}
- 
-+	tx->callback = omap2_mcspi_rx_callback;
-+	tx->callback_param = spi;
-+	ret = dma_submit_error(dmaengine_submit(tx));
-+	if (ret)
-+		goto out_free_sg;
-+
-+	*rx_submitted = true;
-+	if (mcspi->slave_aborted) {
-+		ret = -EINTR;
-+		goto out_free_sg;
-+	}
-+	*dma_started = true;
-+	if (xfer->tx_buf) {
-+		if (spi_controller_is_slave(mcspi->master))
-+			mcspi_write_reg(mcspi->master, OMAP2_MCSPI_IRQENABLE,
-+					OMAP2_MCSPI_IRQSTATUS_EOW);
-+		dma_async_issue_pending(mcspi_dma->dma_tx);
-+		omap2_mcspi_set_dma_req(spi, 0, 1);
-+	}
- 	dma_async_issue_pending(mcspi_dma->dma_rx);
- 	omap2_mcspi_set_dma_req(spi, 1, 1);
--
- 	ret = mcspi_wait_for_completion(mcspi, &mcspi_dma->dma_rx_completion);
--	if (ret || mcspi->slave_aborted) {
--		dmaengine_terminate_sync(mcspi_dma->dma_rx);
--		omap2_mcspi_set_dma_req(spi, 1, 0);
--		return 0;
--	}
-+	if (ret || mcspi->slave_aborted)
-+		goto out_free_sg;
- 
- 	for (x = 0; x < nb_sizes; x++)
- 		kfree(sg_out[x]);
- 
- 	if (mcspi->fifo_depth > 0)
--		return count;
-+		return 0;
- 
- 	/*
- 	 *  Due to the DMA transfer length reduction the missing bytes must
-@@ -551,9 +567,9 @@ omap2_mcspi_rx_dma(struct spi_device *spi, struct spi_transfer *xfer,
- 		} else {
- 			int bytes_per_word = mcspi_bytes_per_word(word_len);
- 			dev_err(&spi->dev, "DMA RX penultimate word empty\n");
--			count -= (bytes_per_word << 1);
-+			*count -= (bytes_per_word << 1);
- 			omap2_mcspi_set_enable(spi, 1);
--			return count;
-+			return 0;
- 		}
- 	}
- 	if (!mcspi_wait_for_reg_bit(chstat_reg, OMAP2_MCSPI_CHSTAT_RXS)) {
-@@ -568,19 +584,27 @@ omap2_mcspi_rx_dma(struct spi_device *spi, struct spi_transfer *xfer,
- 			((u32 *)xfer->rx_buf)[elements] = w;
- 	} else {
- 		dev_err(&spi->dev, "DMA RX last word empty\n");
--		count -= mcspi_bytes_per_word(word_len);
-+		*count -= mcspi_bytes_per_word(word_len);
- 	}
- 	omap2_mcspi_set_enable(spi, 1);
--	return count;
-+	return 0;
-+
-+out_free_sg:
-+	if (!ret)
-+		ret = -EINTR;
-+	for (x = 0; x < nb_sizes; x++)
-+		kfree(sg_out[x]);
-+	return ret;
- }
- 
--static unsigned
--omap2_mcspi_txrx_dma(struct spi_device *spi, struct spi_transfer *xfer)
-+static int omap2_mcspi_txrx_dma(struct spi_device *spi,
-+				struct spi_transfer *xfer,
-+				unsigned int *count,
-+				bool *pio_fallback)
+ 	skb = rxe_init_packet(rxe, &qp->pri_av, paylen, ack);
+@@ -791,9 +792,9 @@ static enum resp_states read_reply(struct rxe_qp *qp,
  {
- 	struct omap2_mcspi	*mcspi;
- 	struct omap2_mcspi_cs	*cs = spi->controller_state;
- 	struct omap2_mcspi_dma  *mcspi_dma;
--	unsigned int		count;
- 	u8			*rx;
- 	const u8		*tx;
- 	struct dma_slave_config	cfg;
-@@ -588,10 +612,13 @@ omap2_mcspi_txrx_dma(struct spi_device *spi, struct spi_transfer *xfer)
- 	unsigned es;
- 	void __iomem		*chstat_reg;
- 	void __iomem            *irqstat_reg;
--	int			wait_res;
-+	bool			tx_submitted = false, rx_submitted = false;
-+	bool			dma_started = false, terminate_failed = false;
-+	int			ret, wait_res;
+ 	struct rxe_pkt_info ack_pkt;
+ 	struct sk_buff *skb;
+-	int mtu = qp->mtu;
++	u32 mtu = qp->mtu;
+ 	enum resp_states state;
+-	int payload;
++	u32 payload;
+ 	int opcode;
+ 	int err;
+ 	struct resp_res *res = qp->resp.res;
+@@ -831,7 +832,7 @@ static enum resp_states read_reply(struct rxe_qp *qp,
  
- 	mcspi = spi_master_get_devdata(spi->master);
- 	mcspi_dma = &mcspi->dma_channels[spi->chip_select];
-+	*pio_fallback = false;
+ 	res->state = rdatm_res_state_next;
  
- 	if (cs->word_len <= 8) {
- 		width = DMA_SLAVE_BUSWIDTH_1_BYTE;
-@@ -604,7 +631,7 @@ omap2_mcspi_txrx_dma(struct spi_device *spi, struct spi_transfer *xfer)
- 		es = 4;
- 	}
+-	payload = min_t(int, res->read.resid, mtu);
++	payload = min(res->read.resid, mtu);
  
--	count = xfer->len;
-+	*count = xfer->len;
- 
- 	memset(&cfg, 0, sizeof(cfg));
- 	cfg.src_addr = cs->phys + OMAP2_MCSPI_RX0;
-@@ -622,31 +649,39 @@ omap2_mcspi_txrx_dma(struct spi_device *spi, struct spi_transfer *xfer)
- 	reinit_completion(&mcspi_dma->dma_rx_completion);
- 	reinit_completion(&mcspi->txdone);
- 	if (tx) {
--		/* Enable EOW IRQ to know end of tx in slave mode */
-+		ret = omap2_mcspi_tx_dma(spi, xfer, cfg);
-+		if (ret)
-+			goto out;
-+		tx_submitted = true;
-+	}
-+
-+	if (rx) {
-+		ret = omap2_mcspi_rx_dma(spi, xfer, cfg, es, count,
-+					 &rx_submitted, &dma_started);
-+		if (ret)
-+			goto out;
-+	} else if (tx) {
-+		if (mcspi->slave_aborted) {
-+			ret = -EINTR;
-+			goto out;
-+		}
- 		if (spi_controller_is_slave(spi->master))
--			mcspi_write_reg(spi->master,
--					OMAP2_MCSPI_IRQENABLE,
-+			mcspi_write_reg(spi->master, OMAP2_MCSPI_IRQENABLE,
- 					OMAP2_MCSPI_IRQSTATUS_EOW);
--		omap2_mcspi_tx_dma(spi, xfer, cfg);
-+		dma_started = true;
-+		dma_async_issue_pending(mcspi_dma->dma_tx);
-+		omap2_mcspi_set_dma_req(spi, 0, 1);
- 	}
- 
--	if (rx != NULL)
--		count = omap2_mcspi_rx_dma(spi, xfer, cfg, es);
--
--	if (tx != NULL) {
--		int ret;
--
-+	if (tx) {
- 		ret = mcspi_wait_for_completion(mcspi, &mcspi_dma->dma_tx_completion);
--		if (ret || mcspi->slave_aborted) {
--			dmaengine_terminate_sync(mcspi_dma->dma_tx);
--			omap2_mcspi_set_dma_req(spi, 0, 0);
--			return 0;
--		}
-+		if (ret || mcspi->slave_aborted)
-+			goto out;
- 
- 		if (spi_controller_is_slave(mcspi->master)) {
- 			ret = mcspi_wait_for_completion(mcspi, &mcspi->txdone);
- 			if (ret || mcspi->slave_aborted)
--				return 0;
-+				goto out;
- 		}
- 
- 		if (mcspi->fifo_depth > 0) {
-@@ -680,7 +715,43 @@ omap2_mcspi_txrx_dma(struct spi_device *spi, struct spi_transfer *xfer)
- 				dev_err(&spi->dev, "EOT timed out\n");
- 		}
- 	}
--	return count;
-+	return 0;
-+
-+out:
-+	if (!ret)
-+		ret = -EINTR;
-+	if (rx_submitted) {
-+		wait_res = dmaengine_terminate_sync(mcspi_dma->dma_rx);
-+		if (wait_res) {
-+			dev_err(&spi->dev, "failed to terminate RX DMA: %d\n",
-+				wait_res);
-+			terminate_failed = true;
-+			ret = wait_res;
-+		}
-+		omap2_mcspi_set_dma_req(spi, 1, 0);
-+	}
-+	if (tx_submitted) {
-+		wait_res = dmaengine_terminate_sync(mcspi_dma->dma_tx);
-+		if (wait_res) {
-+			dev_err(&spi->dev, "failed to terminate TX DMA: %d\n",
-+				wait_res);
-+			terminate_failed = true;
-+			ret = wait_res;
-+		}
-+		omap2_mcspi_set_dma_req(spi, 0, 0);
-+	}
-+	if (spi_controller_is_slave(mcspi->master))
-+		mcspi_write_reg(mcspi->master, OMAP2_MCSPI_IRQENABLE, 0);
-+
-+	*pio_fallback = !dma_started && !terminate_failed;
-+	return ret;
-+}
-+
-+static bool omap2_mcspi_can_pio_fallback(bool cleanup_ok,
-+					 const struct spi_transfer *xfer,
-+					 bool is_target)
-+{
-+	return cleanup_ok && xfer->tx_buf && !is_target;
- }
- 
- static unsigned
-@@ -1199,6 +1270,8 @@ static int omap2_mcspi_transfer_one(struct spi_master *master,
- 
- 	if (t->len) {
- 		unsigned	count;
-+		bool		pio_fallback;
-+		int		ret;
- 
- 		if ((mcspi_dma->dma_rx && mcspi_dma->dma_tx) &&
- 		    master->cur_msg_mapped &&
-@@ -1214,10 +1287,31 @@ static int omap2_mcspi_transfer_one(struct spi_master *master,
- 
- 		if ((mcspi_dma->dma_rx && mcspi_dma->dma_tx) &&
- 		    master->cur_msg_mapped &&
--		    master->can_dma(master, spi, t))
--			count = omap2_mcspi_txrx_dma(spi, t);
--		else
-+		    master->can_dma(master, spi, t)) {
-+			ret = omap2_mcspi_txrx_dma(spi, t, &count,
-+						   &pio_fallback);
-+			if (ret) {
-+				bool is_target = spi_controller_is_slave(master);
-+				bool fallback;
-+
-+				fallback = omap2_mcspi_can_pio_fallback(pio_fallback, t,
-+									is_target);
-+				if (!fallback) {
-+					status = ret;
-+					goto out;
-+				}
-+
-+				dev_warn(&spi->dev,
-+					 "DMA setup failed, falling back to PIO\n");
-+				/* PIO does not use the FIFO enabled for DMA */
-+				omap2_mcspi_set_enable(spi, 0);
-+				omap2_mcspi_set_fifo(spi, t, 0);
-+				omap2_mcspi_set_enable(spi, 1);
-+				count = omap2_mcspi_txrx_pio(spi, t);
-+			}
-+		} else {
- 			count = omap2_mcspi_txrx_pio(spi, t);
-+		}
- 
- 		if (count != t->len) {
- 			status = -EIO;
-@@ -1233,8 +1327,12 @@ static int omap2_mcspi_transfer_one(struct spi_master *master,
- out:
- 	/* Restore defaults if they were overriden */
- 	if (par_override) {
-+		int restore_status;
-+
- 		par_override = 0;
--		status = omap2_mcspi_setup_transfer(spi, NULL);
-+		restore_status = omap2_mcspi_setup_transfer(spi, NULL);
-+		if (!status)
-+			status = restore_status;
- 	}
- 
- 	if (cd && cd->cs_per_word) {
+ 	skb = prepare_ack_packet(qp, &ack_pkt, opcode, payload,
+ 				 res->cur_psn, AETH_ACK_UNLIMITED);
 -- 
 2.53.0
 
