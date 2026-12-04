@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384317;
-	b=X6htvFniGDkq4jWD7ldpT0FAd/dNfPMToMkyOKARCKCUYk+Cq5f7Fe1gqYGVupRvmeJ3
-	 8NaZs9FZ7SlHklsqJaffRy24ewXyalT9r83jCocUJHLcEowzI21y4aWXU+c+nxb4rN7bp
-	 4YK9TjOCa5lzOCLnigE7sMka781W4O9j9zEhq9FgZIf2EsWk083ZI0Hsj1IXFobzZs/z4
-	 awhyrASP8l1yxOp88QPtxvD+wqqQdaymX+yWryGhucZztSpPPSQFg5Vq2fm+66m3Fk7ua
-	 smuGK7IIok99IFQ4Z32YPT9liTLGj+NJR7XBBVA412ctq1T2FTUeFalBRCw/WrvQylg==
+	t=1796384320;
+	b=o0z8uOEuyVmuVWeRIG4Y16ZdJpNPvQwvGdkH9uAokK10JMcG5RydsrVZlYicBjHEyAk4
+	 eZMWqZO89sha0AT9nZKvRiEyf11mq1YtOIicN7DOkveNSLT71laoOIhZJdRWUN9xQvWnY
+	 wSKHNRjprlUoR4JyvRxEwbIhkTJGNDKvhWExZgpIXBmrZWWfmR/wS6PdkcnOGFUr923UH
+	 lYn+3U1dcp8pSafKJyUNJetG4SyJdU2rhiQwXs/Giv7MsIXOrmdPjgOxHEJPIcYfiTXRX
+	 OQcFW6CFMwkw2eEma3EeFrZZ68KAjvnvsdIntCPNAKVdpwldSZen6d65vftukBJLVRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384317;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384320;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=33U9YfzVb49CM2gaQKwYat5llpHpoe7sUyQtIAJ3M4s=;
-	b=jDVnNG2uz0C2ibH3beOvXFL0Pp6fXAmqlfpRJnU2qUuLZitxycOwQqG0hW5/QOpLJdm2
-	 y9im9sLzkXLdLcJZMX2Jq9Txn0P1nGsLio+KxVJ23Svu1HLpYAX7rEfVs2a4J6tGQjz3a
-	 jE8mMto9khp/Eiw51vOKTmv99vcm2Z5EkTUoAyjswf1Tdsv7TTwwp3CZRUrV3SnecFaxj
-	 IDiaIPLle4INqltgJQ7reRVWhPDnLyS75SthF2R4+FHaoHI9+rvgeP8+uQ4GqH22qLi6v
-	 FsZt6PW72CXDbsKJCzz24ufEB+k/02sKFqvOM9iDOe6BBk3bmCQvGNb5jY8pla+T8Nw==
+	bh=hdSojpA1gK2KtxWPWIrxKx5AYeuLH2R3gad6A19306k=;
+	b=jbNx/rgdIEBWb5N0Hf70Vtmbx5NNgmMow7hBwBzCo6AK8TCKWm4QqtpPZ2S+wg/fqK2+
+	 AlHrLFxVDsf9JprVGuN2iSyiZC8gFiZYIyqXPrsSECwCO8vplU1V/Gp8borNWF8OViSw0
+	 4+Ui+JfnK87wDnMyPAC/PO3DKt68Th9GTizM53f31OnpN+ivZjFixkhOwYiWIa0Vu6tjQ
+	 +cwtCjZbqTOw4847TcxQ+3BWucf395jO3npvaHtfXmG9fzYHCuKn0XYCzMoN81wPUhiL5
+	 McaHGcb8iKykHfjE+wbZFScZddgekIK2W2zfj8nY3WeUUwvhfdIAqEoJ/BdZUyxjCSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="y/cWjQHB";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Fb1o+k2R;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4555606A32D;
-	Fri,  4 Dec 2026 11:38:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAA31606A32D;
+	Fri,  4 Dec 2026 11:38:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=y/cWjQHB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A8361F000C2;
-	Fri,  4 Dec 2026 11:38:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Fb1o+k2R
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 632381F00897;
+	Fri,  4 Dec 2026 11:38:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384317;
-	bh=33U9YfzVb49CM2gaQKwYat5llpHpoe7sUyQtIAJ3M4s=;
+	s=korg; t=1796384319;
+	bh=hdSojpA1gK2KtxWPWIrxKx5AYeuLH2R3gad6A19306k=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=y/cWjQHBPDrFHteym/mKYu0BzdieAhXSu0fEQJCXU0O8X3ZSFBvJ1zcmie77M85CA
-	 hVoNjxy2UQERKXg3W809XmBbtrkXOr61zifpt8DFOcMOUubSERiPIBZD1HxW9Zbtwk
-	 Yb90YzsTQTWiLMg2CU4ROUH4dNgkylG0Ww4XTuwk=
+	b=Fb1o+k2RvB5WSsx2YjRn14aI1vQ/izI7RGLhbrssP4MezfzrpnX3iSeLfPvb0tvVd
+	 uw0sRS11gj+1N172T3WhLg2275p2d05+UaMHj33o/rKkl+Aknm0MgumKl1HInukcvy
+	 DsAnlUBwjJqC4DWO7AfA95BXfJS42BazlilLC0MM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Linfeng Sun <linfeng.sun.dev@gmail.com>,
+	Kevin Tian <kevin.tian@intel.com>,
 	"Michael S. Tsirkin" <mst@redhat.com>,
+	Alex Williamson <alex.williamson@redhat.com>,
+	Sean Christopherson <seanjc@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0099/1167] vhost: reject invalid IOTLB update permissions
-Date: Fri,  4 Dec 2026 18:52:06 +0900
-Message-ID: <20261204100704.674334122@linuxfoundation.org>
+Subject: [PATCH 6.6 0100/1167] irqbypass: Take ownership of producer/consumer token tracking
+Date: Fri,  4 Dec 2026 18:52:07 +0900
+Message-ID: <20261204100704.700987193@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,40 +70,382 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Linfeng Sun <linfeng.sun.dev@gmail.com>
+From: Sean Christopherson <seanjc@google.com>
 
-[ Upstream commit b179f21d2d8a60ede29a00472bffdefb0284ef39 ]
+[ Upstream commit 2b521d86ee80a436a92445b8206d38d75aeb39ea ]
 
-vhost_chr_write_iter() validates the type and size of an IOTLB update, but
-does not validate its permission field. An invalid permission can therefore
-reach perm_to_iommu_flags() and trigger its warning in vhost_vdpa_map().
+Move ownership of IRQ bypass token tracking into irqbypass.ko, and
+explicitly require callers to pass an eventfd_ctx structure instead of a
+completely opaque token.  Relying on producers and consumers to set the
+token appropriately is error prone, and hiding the fact that the token must
+be an eventfd_ctx pointer (for all intents and purposes) unnecessarily
+obfuscates the code and makes it more brittle.
 
-Reject IOTLB UPDATE messages whose permission field is empty or contains
-bits outside VHOST_ACCESS_RW before dispatching them to a backend.
-
-Fixes: 4c8cf31885f6 ("vhost: introduce vDPA-based backend")
-Signed-off-by: Linfeng Sun <linfeng.sun.dev@gmail.com>
-Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
-Message-ID: <20260913-fix-vhost_chr_write_iter-v1-1-76bf1f436cfe@gmail.com>
+Reviewed-by: Kevin Tian <kevin.tian@intel.com>
+Acked-by: Michael S. Tsirkin <mst@redhat.com>
+Reviewed-by: Alex Williamson <alex.williamson@redhat.com>
+Link: https://lore.kernel.org/r/20250516230734.2564775-4-seanjc@google.com
+Signed-off-by: Sean Christopherson <seanjc@google.com>
+Stable-dep-of: c9c1c1b7b31f ("vhost-vdpa: drop the parent's vq callback before the call fd is released")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/vhost/vhost.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ arch/x86/kvm/x86.c                |  4 +--
+ drivers/vfio/pci/vfio_pci_intrs.c |  9 +++----
+ drivers/vhost/vdpa.c              |  8 +++---
+ include/linux/irqbypass.h         | 35 +++++++++++++-----------
+ virt/kvm/eventfd.c                |  7 +++--
+ virt/lib/irqbypass.c              | 44 ++++++++++++++++++++-----------
+ 6 files changed, 58 insertions(+), 49 deletions(-)
 
-diff --git a/drivers/vhost/vhost.c b/drivers/vhost/vhost.c
-index 7e7f80cb5dabb..8fc9bf3783c8b 100644
---- a/drivers/vhost/vhost.c
-+++ b/drivers/vhost/vhost.c
-@@ -1569,7 +1569,8 @@ ssize_t vhost_chr_write_iter(struct vhost_dev *dev,
- 		goto done;
+diff --git a/arch/x86/kvm/x86.c b/arch/x86/kvm/x86.c
+index cc50327a0f137..08db68c29ffad 100644
+--- a/arch/x86/kvm/x86.c
++++ b/arch/x86/kvm/x86.c
+@@ -13460,8 +13460,8 @@ void kvm_arch_irq_bypass_del_producer(struct irq_bypass_consumer *cons,
+ 
+ 	ret = static_call(kvm_x86_pi_update_irte)(irqfd->kvm, prod->irq, irqfd->gsi, 0);
+ 	if (ret)
+-		printk(KERN_INFO "irq bypass consumer (token %p) unregistration"
+-		       " fails: %d\n", irqfd->consumer.token, ret);
++		printk(KERN_INFO "irq bypass consumer (eventfd %p) unregistration"
++		       " fails: %d\n", irqfd->consumer.eventfd, ret);
+ 
+ 	spin_unlock_irq(&kvm->irqfds.lock);
+ 
+diff --git a/drivers/vfio/pci/vfio_pci_intrs.c b/drivers/vfio/pci/vfio_pci_intrs.c
+index b05620236f708..f0d34a483cd43 100644
+--- a/drivers/vfio/pci/vfio_pci_intrs.c
++++ b/drivers/vfio/pci/vfio_pci_intrs.c
+@@ -514,15 +514,12 @@ static int vfio_msi_set_vector_signal(struct vfio_pci_core_device *vdev,
+ 	if (ret)
+ 		goto out_put_eventfd_ctx;
+ 
+-	ctx->producer.token = trigger;
+ 	ctx->producer.irq = irq;
+-	ret = irq_bypass_register_producer(&ctx->producer);
++	ret = irq_bypass_register_producer(&ctx->producer, trigger);
+ 	if (unlikely(ret)) {
+ 		dev_info(&pdev->dev,
+-		"irq bypass producer (token %p) registration fails: %d\n",
+-		ctx->producer.token, ret);
+-
+-		ctx->producer.token = NULL;
++		"irq bypass producer (eventfd %p) registration fails: %d\n",
++		trigger, ret);
+ 	}
+ 	ctx->trigger = trigger;
+ 
+diff --git a/drivers/vhost/vdpa.c b/drivers/vhost/vdpa.c
+index f0d63e3b5f176..9a4f33b0ccf7a 100644
+--- a/drivers/vhost/vdpa.c
++++ b/drivers/vhost/vdpa.c
+@@ -207,10 +207,10 @@ static void vhost_vdpa_setup_vq_irq(struct vhost_vdpa *v, u16 qid)
+ 		return;
+ 
+ 	vq->call_ctx.producer.irq = irq;
+-	ret = irq_bypass_register_producer(&vq->call_ctx.producer);
++	ret = irq_bypass_register_producer(&vq->call_ctx.producer, vq->call_ctx.ctx);
+ 	if (unlikely(ret))
+-		dev_info(&v->dev, "vq %u, irq bypass producer (token %p) registration fails, ret =  %d\n",
+-			 qid, vq->call_ctx.producer.token, ret);
++		dev_info(&v->dev, "vq %u, irq bypass producer (eventfd %p) registration fails, ret =  %d\n",
++			 qid, vq->call_ctx.ctx, ret);
+ }
+ 
+ static void vhost_vdpa_unsetup_vq_irq(struct vhost_vdpa *v, u16 qid)
+@@ -711,7 +711,6 @@ static long vhost_vdpa_vring_ioctl(struct vhost_vdpa *v, unsigned int cmd,
+ 			if (ops->get_status(vdpa) &
+ 			    VIRTIO_CONFIG_S_DRIVER_OK)
+ 				vhost_vdpa_unsetup_vq_irq(v, idx);
+-			vq->call_ctx.producer.token = NULL;
+ 		}
+ 		break;
+ 	}
+@@ -746,7 +745,6 @@ static long vhost_vdpa_vring_ioctl(struct vhost_vdpa *v, unsigned int cmd,
+ 			cb.callback = vhost_vdpa_virtqueue_cb;
+ 			cb.private = vq;
+ 			cb.trigger = vq->call_ctx.ctx;
+-			vq->call_ctx.producer.token = vq->call_ctx.ctx;
+ 			if (ops->get_status(vdpa) &
+ 			    VIRTIO_CONFIG_S_DRIVER_OK)
+ 				vhost_vdpa_setup_vq_irq(v, idx);
+diff --git a/include/linux/irqbypass.h b/include/linux/irqbypass.h
+index 9bdb2a7818418..1b57d15ac4cf2 100644
+--- a/include/linux/irqbypass.h
++++ b/include/linux/irqbypass.h
+@@ -10,6 +10,7 @@
+ 
+ #include <linux/list.h>
+ 
++struct eventfd_ctx;
+ struct irq_bypass_consumer;
+ 
+ /*
+@@ -18,20 +19,20 @@ struct irq_bypass_consumer;
+  * The IRQ bypass manager is a simple set of lists and callbacks that allows
+  * IRQ producers (ex. physical interrupt sources) to be matched to IRQ
+  * consumers (ex. virtualization hardware that allows IRQ bypass or offload)
+- * via a shared token (ex. eventfd_ctx).  Producers and consumers register
+- * independently.  When a token match is found, the optional @stop callback
+- * will be called for each participant.  The pair will then be connected via
+- * the @add_* callbacks, and finally the optional @start callback will allow
+- * any final coordination.  When either participant is unregistered, the
+- * process is repeated using the @del_* callbacks in place of the @add_*
+- * callbacks.  Match tokens must be unique per producer/consumer, 1:N pairings
+- * are not supported.
++ * via a shared eventfd_ctx.  Producers and consumers register independently.
++ * When a producer and consumer are paired, i.e. an eventfd match is found, the
++ * optional @stop callback will be called for each participant.  The pair will
++ * then be connected via the @add_* callbacks, and finally the optional @start
++ * callback will allow any final coordination.  When either participant is
++ * unregistered, the process is repeated using the @del_* callbacks in place of
++ * the @add_* callbacks.  eventfds must be unique per producer/consumer, 1:N
++ * pairings are not supported.
+  */
+ 
+ /**
+  * struct irq_bypass_producer - IRQ bypass producer definition
+  * @node: IRQ bypass manager private list management
+- * @token: opaque token to match between producer and consumer (non-NULL)
++ * @eventfd: eventfd context used to match producers and consumers
+  * @irq: Linux IRQ number for the producer device
+  * @add_consumer: Connect the IRQ producer to an IRQ consumer (optional)
+  * @del_consumer: Disconnect the IRQ producer from an IRQ consumer (optional)
+@@ -44,7 +45,7 @@ struct irq_bypass_consumer;
+  */
+ struct irq_bypass_producer {
+ 	struct list_head node;
+-	void *token;
++	struct eventfd_ctx *eventfd;
+ 	int irq;
+ 	int (*add_consumer)(struct irq_bypass_producer *,
+ 			    struct irq_bypass_consumer *);
+@@ -57,7 +58,7 @@ struct irq_bypass_producer {
+ /**
+  * struct irq_bypass_consumer - IRQ bypass consumer definition
+  * @node: IRQ bypass manager private list management
+- * @token: opaque token to match between producer and consumer (non-NULL)
++ * @eventfd: eventfd context used to match producers and consumers
+  * @add_producer: Connect the IRQ consumer to an IRQ producer
+  * @del_producer: Disconnect the IRQ consumer from an IRQ producer
+  * @stop: Perform any quiesce operations necessary prior to add/del (optional)
+@@ -70,7 +71,7 @@ struct irq_bypass_producer {
+  */
+ struct irq_bypass_consumer {
+ 	struct list_head node;
+-	void *token;
++	struct eventfd_ctx *eventfd;
+ 	int (*add_producer)(struct irq_bypass_consumer *,
+ 			    struct irq_bypass_producer *);
+ 	void (*del_producer)(struct irq_bypass_consumer *,
+@@ -79,9 +80,11 @@ struct irq_bypass_consumer {
+ 	void (*start)(struct irq_bypass_consumer *);
+ };
+ 
+-int irq_bypass_register_producer(struct irq_bypass_producer *);
+-void irq_bypass_unregister_producer(struct irq_bypass_producer *);
+-int irq_bypass_register_consumer(struct irq_bypass_consumer *);
+-void irq_bypass_unregister_consumer(struct irq_bypass_consumer *);
++int irq_bypass_register_producer(struct irq_bypass_producer *producer,
++				 struct eventfd_ctx *eventfd);
++void irq_bypass_unregister_producer(struct irq_bypass_producer *producer);
++int irq_bypass_register_consumer(struct irq_bypass_consumer *consumer,
++				 struct eventfd_ctx *eventfd);
++void irq_bypass_unregister_consumer(struct irq_bypass_consumer *consumer);
+ 
+ #endif /* IRQBYPASS_H */
+diff --git a/virt/kvm/eventfd.c b/virt/kvm/eventfd.c
+index c0a8fa1aa9d6d..a8a0b78981f17 100644
+--- a/virt/kvm/eventfd.c
++++ b/virt/kvm/eventfd.c
+@@ -441,15 +441,14 @@ kvm_irqfd_assign(struct kvm *kvm, struct kvm_irqfd *args)
+ 
+ #ifdef CONFIG_HAVE_KVM_IRQ_BYPASS
+ 	if (kvm_arch_has_irq_bypass()) {
+-		irqfd->consumer.token = (void *)irqfd->eventfd;
+ 		irqfd->consumer.add_producer = kvm_arch_irq_bypass_add_producer;
+ 		irqfd->consumer.del_producer = kvm_arch_irq_bypass_del_producer;
+ 		irqfd->consumer.stop = kvm_arch_irq_bypass_stop;
+ 		irqfd->consumer.start = kvm_arch_irq_bypass_start;
+-		ret = irq_bypass_register_consumer(&irqfd->consumer);
++		ret = irq_bypass_register_consumer(&irqfd->consumer, irqfd->eventfd);
+ 		if (ret)
+-			pr_info("irq bypass consumer (token %p) registration fails: %d\n",
+-				irqfd->consumer.token, ret);
++			pr_info("irq bypass consumer (eventfd %p) registration fails: %d\n",
++				irqfd->eventfd, ret);
+ 	}
+ #endif
+ 
+diff --git a/virt/lib/irqbypass.c b/virt/lib/irqbypass.c
+index 28fda42e471bb..cce0111b1fd4e 100644
+--- a/virt/lib/irqbypass.c
++++ b/virt/lib/irqbypass.c
+@@ -77,17 +77,19 @@ static void __disconnect(struct irq_bypass_producer *prod,
+ /**
+  * irq_bypass_register_producer - register IRQ bypass producer
+  * @producer: pointer to producer structure
++ * @eventfd: pointer to the eventfd context associated with the producer
+  *
+  * Add the provided IRQ producer to the list of producers and connect
+- * with any matching token found on the IRQ consumers list.
++ * with any matching eventfd found on the IRQ consumers list.
+  */
+-int irq_bypass_register_producer(struct irq_bypass_producer *producer)
++int irq_bypass_register_producer(struct irq_bypass_producer *producer,
++				 struct eventfd_ctx *eventfd)
+ {
+ 	struct irq_bypass_producer *tmp;
+ 	struct irq_bypass_consumer *consumer;
+ 	int ret;
+ 
+-	if (!producer->token)
++	if (WARN_ON_ONCE(producer->eventfd))
+ 		return -EINVAL;
+ 
+ 	might_sleep();
+@@ -98,14 +100,14 @@ int irq_bypass_register_producer(struct irq_bypass_producer *producer)
+ 	mutex_lock(&lock);
+ 
+ 	list_for_each_entry(tmp, &producers, node) {
+-		if (tmp->token == producer->token) {
++		if (tmp->eventfd == eventfd) {
+ 			ret = -EBUSY;
+ 			goto out_err;
+ 		}
  	}
  
--	if (msg.type == VHOST_IOTLB_UPDATE && msg.size == 0) {
-+	if (msg.type == VHOST_IOTLB_UPDATE &&
-+	    (!msg.size || !msg.perm || (msg.perm & ~VHOST_ACCESS_RW))) {
- 		ret = -EINVAL;
- 		goto done;
+ 	list_for_each_entry(consumer, &consumers, node) {
+-		if (consumer->token == producer->token) {
++		if (consumer->eventfd == eventfd) {
+ 			ret = __connect(producer, consumer);
+ 			if (ret)
+ 				goto out_err;
+@@ -113,6 +115,7 @@ int irq_bypass_register_producer(struct irq_bypass_producer *producer)
+ 		}
  	}
+ 
++	producer->eventfd = eventfd;
+ 	list_add(&producer->node, &producers);
+ 
+ 	mutex_unlock(&lock);
+@@ -137,7 +140,7 @@ void irq_bypass_unregister_producer(struct irq_bypass_producer *producer)
+ 	struct irq_bypass_producer *tmp;
+ 	struct irq_bypass_consumer *consumer;
+ 
+-	if (!producer->token)
++	if (!producer->eventfd)
+ 		return;
+ 
+ 	might_sleep();
+@@ -148,21 +151,23 @@ void irq_bypass_unregister_producer(struct irq_bypass_producer *producer)
+ 	mutex_lock(&lock);
+ 
+ 	list_for_each_entry(tmp, &producers, node) {
+-		if (tmp->token != producer->token)
++		if (tmp->eventfd != producer->eventfd)
+ 			continue;
+ 
+ 		list_for_each_entry(consumer, &consumers, node) {
+-			if (consumer->token == producer->token) {
++			if (consumer->eventfd == producer->eventfd) {
+ 				__disconnect(producer, consumer);
+ 				break;
+ 			}
+ 		}
+ 
++		producer->eventfd = NULL;
+ 		list_del(&producer->node);
+ 		module_put(THIS_MODULE);
+ 		break;
+ 	}
+ 
++	WARN_ON_ONCE(producer->eventfd);
+ 	mutex_unlock(&lock);
+ 
+ 	module_put(THIS_MODULE);
+@@ -172,18 +177,22 @@ EXPORT_SYMBOL_GPL(irq_bypass_unregister_producer);
+ /**
+  * irq_bypass_register_consumer - register IRQ bypass consumer
+  * @consumer: pointer to consumer structure
++ * @eventfd: pointer to the eventfd context associated with the consumer
+  *
+  * Add the provided IRQ consumer to the list of consumers and connect
+- * with any matching token found on the IRQ producer list.
++ * with any matching eventfd found on the IRQ producer list.
+  */
+-int irq_bypass_register_consumer(struct irq_bypass_consumer *consumer)
++int irq_bypass_register_consumer(struct irq_bypass_consumer *consumer,
++				 struct eventfd_ctx *eventfd)
+ {
+ 	struct irq_bypass_consumer *tmp;
+ 	struct irq_bypass_producer *producer;
+ 	int ret;
+ 
+-	if (!consumer->token ||
+-	    !consumer->add_producer || !consumer->del_producer)
++	if (WARN_ON_ONCE(consumer->eventfd))
++		return -EINVAL;
++
++	if (!consumer->add_producer || !consumer->del_producer)
+ 		return -EINVAL;
+ 
+ 	might_sleep();
+@@ -194,14 +203,14 @@ int irq_bypass_register_consumer(struct irq_bypass_consumer *consumer)
+ 	mutex_lock(&lock);
+ 
+ 	list_for_each_entry(tmp, &consumers, node) {
+-		if (tmp->token == consumer->token || tmp == consumer) {
++		if (tmp->eventfd == eventfd) {
+ 			ret = -EBUSY;
+ 			goto out_err;
+ 		}
+ 	}
+ 
+ 	list_for_each_entry(producer, &producers, node) {
+-		if (producer->token == consumer->token) {
++		if (producer->eventfd == eventfd) {
+ 			ret = __connect(producer, consumer);
+ 			if (ret)
+ 				goto out_err;
+@@ -209,6 +218,7 @@ int irq_bypass_register_consumer(struct irq_bypass_consumer *consumer)
+ 		}
+ 	}
+ 
++	consumer->eventfd = eventfd;
+ 	list_add(&consumer->node, &consumers);
+ 
+ 	mutex_unlock(&lock);
+@@ -233,7 +243,7 @@ void irq_bypass_unregister_consumer(struct irq_bypass_consumer *consumer)
+ 	struct irq_bypass_consumer *tmp;
+ 	struct irq_bypass_producer *producer;
+ 
+-	if (!consumer->token)
++	if (!consumer->eventfd)
+ 		return;
+ 
+ 	might_sleep();
+@@ -248,17 +258,19 @@ void irq_bypass_unregister_consumer(struct irq_bypass_consumer *consumer)
+ 			continue;
+ 
+ 		list_for_each_entry(producer, &producers, node) {
+-			if (producer->token == consumer->token) {
++			if (producer->eventfd == consumer->eventfd) {
+ 				__disconnect(producer, consumer);
+ 				break;
+ 			}
+ 		}
+ 
++		consumer->eventfd = NULL;
+ 		list_del(&consumer->node);
+ 		module_put(THIS_MODULE);
+ 		break;
+ 	}
+ 
++	WARN_ON_ONCE(consumer->eventfd);
+ 	mutex_unlock(&lock);
+ 
+ 	module_put(THIS_MODULE);
 -- 
 2.53.0
 
