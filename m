@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381534;
-	b=tOV1diRcJnPYoeEkCcgF5Ys9LS1Nta6CSJ3ERhvfZ2mtc9MRqmcml8UHAhi1A0ZA+SZA
-	 6TBh/wXpAtyseNIaxsAC+biZnTcr46I6hEi8W7CPD0Uk6qlpQMjwaBsctn+s24JSikoKs
-	 GbMzmvMXDuV7rUkwCaAQv2N2+BotIWHsIduAv+ulDX47jDkpGpyFk+DizgdVvQKMsaww/
-	 lbTVxr4f+JuxEO8y98C8SE08b6ChsvAsWA/GAwrXY76LgGjb/YjJatvxkIcnL4W5r7ETG
-	 EYbJS7dfVH360qWiiXpMWcy3lEE+QTD+Px65J+uCE9E4dyvBXGS/jmp3aSKRami8S5A==
+	t=1796381536;
+	b=ytRBT0lKaqKPDJAcmYDd52KoqigQQ6q/q6kyEbDf5Q5b9Bdi1Npf+x/wUaAwEaoR6LQi
+	 ylS/ijqZHYc+2v7AIFno01jExhGETP+GID1/gvteZyPvb/FKwgbIpRrYRZRleNjZU4I2b
+	 nCHVutLJkFHP++RmtOiZgDpWuPjnYMTCd+io0gtKBVDIxc/+GTxGUZZcK6zNxTkc5WfIA
+	 eSSM01VGlAOVMNUe3p2WQdIsfH3pubOqXYNp3prU7ZyS18u9AhSsb3RYXQvPo3G6FvFFR
+	 DNkrBGKJTvZA09rHvyhw+Jz5BaXAv51eMZHIX16myEOoRAsbMV/SFMXJ5r2oxZ3jwng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381534;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381536;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=v4CWue5eLYhO8tWIBPEtkNCsVeXcOihTsCDacv4McrY=;
-	b=waT7prSyrZRtnreF975s4L3DvWY8T1soQR9CENqNtveF2PsMIpd7KpoeyvHJ+oSJwOx9
-	 4Emo8OnkaK4d7c/aWJqQhJah/RgUY8E5P1kiDUy4wvnI2x1BhBVemQYM4UxgrSYNxa1xC
-	 aszwXgWOYGK1MYDTAcbwn1v4R4w38qAxytvqdL4btFjCggSV5VobFCqiTrML/qgQTAv1T
-	 eSANcbHE0KFaZ0HyTU2FHQYHuarB9ilfhl6SPPokkTIo94zxj8oxIC9dssCKR8lyiy0pu
-	 yVV/hj+McMFxhpxKWZ/V3ruNCwN0wJbZ+N6FyMAkJGHQd9/b1JsV5sEO3yRuYD8NZcw==
+	bh=GYvyIuxQPSRDN42l+GQNsnTZYIts+9C+bYQ21QjFg+k=;
+	b=Rz/5y4lC5iq67c/4J+itFcBo1t33Prg5q0btg2gnkeNPQ+RidsVBUxKZkOlmXsnEVINb
+	 uvSy7aoe19wmamTDPZJcipCB3NjvakxXWX9ps9xFxSkDs9agN/iV5a9Cl9Haj7Jd31e7N
+	 vrdT2SXtYOJUt4l67OKr8pwVKyr8T7RmdDaRyQAb0uwYutooJKrSIn6Q9TKjsCOaHkzza
+	 aIJSISG1NM/gYruuqCid30fr68n8tzOFG88pi9CuwerIMSWTbgyTTcDAXSbT6klvycE2G
+	 UBuHhjZ/Vmk4qje0duPG/zk0MnD1yXKW++94j/+he4t4JliHebBP8Do9IFzDK76koLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=e0IC0LOX;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XyjBkVoN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A2AE606A683;
-	Fri,  4 Dec 2026 10:52:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3A00606A681;
+	Fri,  4 Dec 2026 10:52:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=e0IC0LOX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C97081F000C2;
-	Fri,  4 Dec 2026 10:52:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XyjBkVoN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27F171F000CE;
+	Fri,  4 Dec 2026 10:52:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381534;
-	bh=v4CWue5eLYhO8tWIBPEtkNCsVeXcOihTsCDacv4McrY=;
+	s=korg; t=1796381536;
+	bh=GYvyIuxQPSRDN42l+GQNsnTZYIts+9C+bYQ21QjFg+k=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=e0IC0LOXOYUNZ69fF5AD92uzYjs2ii5m4NFUQ1IO4MBvzHwqpmZJ6aMJnCB0k6yzS
-	 LqMdcvCo5eX0tiXM7Vmy5PTi6FgYS1XaqnUEwUPU5zRAtkQXlvE/mqLWDESfQlrtOn
-	 SNbF8fcAoEsvKFyQPJpjwFubVb5SZwjbDJU80pLg=
+	b=XyjBkVoNQXpTnmqBkFqMXxZE+sptt1LTOAto1VA1m7F+S88+Jo0kCDZFBVGxfpK3F
+	 uRHX6ewjjIQR48q3SF075nYW2PDMD/QS9OmfsEIFAyayOTqukKGrOPF4tNv1qJpO7S
+	 DihabjxQ058Q/EmFgXLty0A4cVRwrM23l6JikMBc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Henry Martin <bsdhenrymartin@gmail.com>,
-	Jarkko Sakkinen <jarkko@kernel.org>,
-	Guicai Ma <maguicai@kylinos.cn>
-Subject: [PATCH 7.3 706/742] KEYS: Fix crash on big_key read
-Date: Fri,  4 Dec 2026 19:09:30 +0900
-Message-ID: <20261204100653.811332859@linuxfoundation.org>
+	Guicai Ma <maguicai@kylinos.cn>,
+	Jarkko Sakkinen <jarkko@kernel.org>
+Subject: [PATCH 7.3 707/742] KEYS: Fix userspace buffer overflow in keyctl_pkey_e_d_s()
+Date: Fri,  4 Dec 2026 19:09:31 +0900
+Message-ID: <20261204100653.839336391@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -68,71 +67,92 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Henry Martin <bsdhenrymartin@gmail.com>
+From: Guicai Ma <maguicai@kylinos.cn>
 
-commit 1bcff832c48d83c5132662bec83bda37f566d8a2 upstream.
+commit 484dc27f031229b374446cf038fa9c7a84d0f725 upstream.
 
-big_key_update() reserves quota with the raw payload length and then
-destroys the old payload before instantiating the new one.  For a payload
-of N < 16 bytes that reserve releases 16-N bytes, so the reserve of 16
-done by generic_key_instantiate() charges them again and can fail with
--EDQUOT once the payload is already destroyed.  big_key_destroy() keeps
-payload->length but clears path and data, so the key stays positive with
-a stale length that KEYCTL_READ and KEYCTL_REVOKE then follow:
+Commit cb481e59ea6c ("KEYS: fix overflow in keyctl_pkey_params_get_2()")
+changed keyctl_pkey_params_get_2() to set params->out_len to the maximum
+output size of the operation instead of uparams.out_len, so that the
+kernel buffer allocated in keyctl_pkey_e_d_s() is large enough.
 
-kernel BUG at fs/open.c:1145!
-Oops: invalid opcode: 0000 [#1] SMP KASAN NOPTI
-RIP: 0010:dentry_open+0x7b/0x90
- big_key_read+0x141/0x280
+Because uparams.out_len is no longer kept, keyctl_pkey_e_d_s() copies
+ret bytes to _out without checking whether the result fits in the
+caller's buffer. If a smaller out_len was passed, copy_to_user() writes
+past the end of _out instead of failing with -EOVERFLOW.
 
-Instantiate the new payload first and destroy the old one only on success;
-a positive key's reservation is already 16 bytes, so it cannot fail.
+uparams.out_len cannot simply be required to be at least the maximum
+output size in keyctl_pkey_params_get_2(), since KEYCTL_PKEY_DECRYPT
+with enc=pkcs1 can return a plaintext shorter than max_dec_size into a
+matching smaller buffer.
 
-This issue was discovered by Tencent CodeBuddy Security.
+Pass uparams.out_len back to keyctl_pkey_e_d_s() and return -EOVERFLOW
+before copy_to_user() if ret exceeds it.
 
-Cc: stable@vger.kernel.org
-Fixes: b6f61c314649 ("keys: Implement update for the big_key type")
-Signed-off-by: Henry Martin <bsdhenrymartin@gmail.com>
+Cc: stable@vger.kernel.org # v7.2+
+Fixes: cb481e59ea6c ("KEYS: fix overflow in keyctl_pkey_params_get_2()")
+Signed-off-by: Guicai Ma <maguicai@kylinos.cn>
 Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
-Reviewed-by: Guicai Ma <maguicai@kylinos.cn>
-Tested-by: Guicai Ma <maguicai@kylinos.cn>
-Link: https://lore.kernel.org/r/20261124025759.39344-1-bsdhenrymartin@gmail.com
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- security/keys/big_key.c |   16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
+ security/keys/keyctl_pkey.c |   15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
 
---- a/security/keys/big_key.c
-+++ b/security/keys/big_key.c
-@@ -193,16 +193,24 @@ void big_key_destroy(struct key *key)
-  */
- int big_key_update(struct key *key, struct key_preparsed_payload *prep)
+--- a/security/keys/keyctl_pkey.c
++++ b/security/keys/keyctl_pkey.c
+@@ -113,7 +113,8 @@ static int keyctl_pkey_params_get(key_se
+ static int keyctl_pkey_params_get_2(const struct keyctl_pkey_params __user *_params,
+ 				    const char __user *_info,
+ 				    int op,
+-				    struct kernel_pkey_params *params)
++				    struct kernel_pkey_params *params,
++				    u32 *user_out_len)
  {
-+	struct big_key_payload old = { };
-+	bool positive = key_is_positive(key);
- 	int ret;
+ 	struct keyctl_pkey_params uparams;
+ 	struct kernel_pkey_query info;
+@@ -183,6 +184,8 @@ static int keyctl_pkey_params_get_2(cons
+ 	}
  
--	ret = key_payload_reserve(key, prep->datalen);
-+	if (positive)
-+		old = *to_big_key_payload(key->payload);
-+
-+	ret = generic_key_instantiate(key, prep);
+ 	params->in_len  = uparams.in_len;
++	if (user_out_len)
++		*user_out_len = uparams.out_len;
+ 
+ 	switch (op) {
+ 	case KEYCTL_PKEY_VERIFY:
+@@ -264,10 +267,12 @@ long keyctl_pkey_e_d_s(int op,
+ 		       void __user *_out)
+ {
+ 	struct kernel_pkey_params params;
++	u32 user_out_len;
+ 	void *in, *out;
+ 	long ret;
+ 
+-	ret = keyctl_pkey_params_get_2(_params, _info, op, &params);
++	ret = keyctl_pkey_params_get_2(_params, _info, op, &params,
++				       &user_out_len);
  	if (ret < 0)
- 		return ret;
+ 		goto error_params;
  
--	if (key_is_positive(key))
--		big_key_destroy(key);
-+	if (positive) {
-+		if (old.length > BIG_KEY_FILE_THRESHOLD)
-+			path_put(&old.path);
-+		kfree_sensitive(old.data);
+@@ -310,6 +315,10 @@ out_up_key_sem:
+ 	if (ret < 0)
+ 		goto error_out;
+ 
++	if (ret > user_out_len) {
++		ret = -EOVERFLOW;
++		goto error_out;
 +	}
+ 	if (copy_to_user(_out, out, ret) != 0)
+ 		ret = -EFAULT;
  
--	return generic_key_instantiate(key, prep);
-+	return 0;
- }
+@@ -349,7 +358,7 @@ long keyctl_pkey_verify(const struct key
+ 	long ret;
  
- /*
+ 	ret = keyctl_pkey_params_get_2(_params, _info, KEYCTL_PKEY_VERIFY,
+-				       &params);
++				       &params, NULL);
+ 	if (ret < 0)
+ 		goto out_free_params;
+ 
 
 
