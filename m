@@ -1,53 +1,86 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379540;
-	b=DTwQAF2mUIg/oTuM2a+ri0E+oAlNfWMIvPhEkhRQKaH531rMVM0D/9yaG62eHBqb0SM0
-	 NADbaaxdfTWxHxn+EZmAn2fE4P0KS+tD5WErgzb6iMhsOLQBieRn4IV3GgrUk1A6se9Eb
-	 h0ZwrExN6sEQAP42UYjWJ8VzmKZVXpbxu3tWLwhhmNW7Zq/ACunjJV+nBNctvsF6Imo30
-	 XqbIgBo79rumFLVkGyfSU8id8wrpvaEfXBIRNF5ByTyqtcMv7jWz7jWg5VctQHfVNUto+
-	 9ZOtXTiQhF2lhBqaT8AtkE1KqxHuSwF7xpmOAWp39ESpFW1Pmg7PpKCqoZi1IOmyzdg==
+	t=1796379543;
+	b=iFJZAmYFxB48os9j0zH3+NP/y+MUKRzUR/Hn02+2Tc/sRFABMyYwrSi1XdtK/eTIwFY1
+	 GEOQZsaHhf3h92c8t9xETWbF0HxJ2+9VP80+krOIg3IjOfDJaMayoW6vpx1OXZdoBvmFy
+	 kN/yCizyyL4Ee6yY3gm9tTLLqYs4347ZVK7a2Z1K6NX5VLpfovsr0TMqYUHj5ozdcz5rm
+	 ChGW5zbGmOaPkmYQ8OGrET3J3ubHjnBfO0sKkcay8A6pvYjpeiQWjiVea7W/zQvGhJJzK
+	 SsOjxEvJ/JGB62JXn+W7WTiS0qtgDUG9i2dfbITDEPwvCNRCz2uOjV0voOavcemZpEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379540;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379543;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Nu+qJPh+Ei90jAEkQE4na83Sv/2iIAAcLyrwnJTGWF0=;
-	b=icD6K3P5VzbG84OJD1nmdDug072dbK6YOS4tOLVGNCh8542dVZJ1Ks8vkgvkFh4SUBml
-	 V0TK9esJ9woGZhnx1hWCfo6igGE6GCC18rXP059X/P+WUT093HfjXVwNmiZVQRbmDksYe
-	 mR4S47wGOaF0YqP42vgmCn15GORhexxTtlkHWx7np5uIRl43+66VwdCdFPlxZbkcgNcuU
-	 8dIY2+i1CmQc/yxp87ZRldsj2b2r3QJJ9sk+YTfbZDNR2WF1g+VqMZv/MeE/qBky8GUjn
-	 BlE4QLw3s/TNYDqqMwvYF+H3rwHkNe/zFkx+L64sWVmcVH1G3N5mT5e48BLy6DlqN3g==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=a6rv3+VYBGkySFsfuO4vLTWMY7NTSAwypW1o2PyHNwg=;
+	b=UUr0/ecUMVAww4kS/ANAxdyUtkbZpXrql6bWgyUIDV/4iRgJaBZUEXuVsTMYHWn7bxDx
+	 3TZU+EbXVqe1da7ZmQ+gSJCCvT8JgDcL6EqXb3JCITXQ9HSz00VWphxb9DiA8l3aftVik
+	 fV62WrOK9X8ZCYCcvOVqJELYzV8/4wKy7VZi/c0f/5TzX1c31mOSlOnEo5iAs3hqFezci
+	 lXdCFXRMOI0pdujzZKjLkqmc2zC90xWwh0+0JnDp/WQGajh+D+liaCwSVQm0gcdo/kCTs
+	 ImLnF9lYSm+sy/2qjVkejpETUG4srRdpMVaCZ50A2dpfWt/sPmi0ej/7iIU06yC/uUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="YtC/g6PN";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VBItJc13;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C18E0606A322;
-	Fri,  4 Dec 2026 10:19:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0FB6606A322;
+	Fri,  4 Dec 2026 10:19:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YtC/g6PN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3AD4D1F000CE;
-	Fri,  4 Dec 2026 10:19:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VBItJc13
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 519771F000C2;
+	Fri,  4 Dec 2026 10:19:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379540;
-	bh=Nu+qJPh+Ei90jAEkQE4na83Sv/2iIAAcLyrwnJTGWF0=;
+	s=korg; t=1796379542;
+	bh=a6rv3+VYBGkySFsfuO4vLTWMY7NTSAwypW1o2PyHNwg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YtC/g6PN/rYaZuI1nNy0o5pUNA2Cy/6cjEz8Yt2i3etm2xVhg7M++9T26HZlQZEda
-	 rZmO62xog1lUeUmF/6z4c1cI2SwdMzca8dIppdzR9aKqYtM4y/b68prHLAJcqddHU9
-	 lR2Ga7FJHau8oNoSZQt4ogXJuqBq53nd2Xdf80Fg=
+	b=VBItJc13y/UQvtyH63L3Lavg9MuFdaUyRzNssTHBrnKkVYc7DImx2eNjPizsydKes
+	 icHn+Fr0OdpSnyC8rPQq6C+9pHMzoMFINu5MXZspe0x8o+q8FLKWcKBwXHdQIBbvYz
+	 7VhMaqtwm2LzXgJtL6HbfQbtrnxlrsMZD5QTPRiQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Nikolai Kalinin <nikolai@kalinidze.me>,
-	Vladimir Petrzhikovskii <vladimir@dfb.sh>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Samarth Narang <samarth.colleges@gmail.com>,
+	Lance Yang <lance.yang@linux.dev>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+	"Kiryl Shutsemau (Meta)" <kas@kernel.org>,
+	"David Hildenbrand (Arm)" <david@kernel.org>,
+	Mel Gorman <mgorman@techsingularity.net>,
+	Xu Xin <xu.xin@linux.dev>,
+	Chengming Zhou <chengming.zhou@linux.dev>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>,
+	=?UTF-8?q?J=C3=A9r=C3=B4me=20Glisse?= <jglisse@redhat.com>,
+	Andrea Arcangeli <aarcange@redhat.com>,
+	Peter Xu <peterx@redhat.com>,
+	Bobby Powers <bobbypowers@gmail.com>,
+	Brian Geffon <bgeffon@google.com>,
+	Denis Plotnikov <dplotnikov@virtuozzo.com>,
+	Doug Gilbert <dgilbert@interlog.com>,
+	Hugh Dickins <hughd@google.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Martin Cracauer <cracauer@cons.org>,
+	Marty McFadden <mcfadden8@llnl.gov>,
+	Maya Gokhale <gokhale2@llnl.gov>,
+	Pavel Emelyanov <xemul@openvz.org>,
+	Rik van Riel <riel@surriel.com>,
+	Shaohua Li <shli@fb.com>,
+	James Houghton <jthoughton@google.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sean Christopherson <seanjc@google.com>,
+	SJ Park <sj@kernel.org>,
+	Zi Yan <ziy@nvidia.com>,
+	Mohammed EL Kadiri <med08elkadiri@gmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0012/1167] virtio_net: check RX buffer length before DMA sync
-Date: Fri,  4 Dec 2026 18:50:39 +0900
-Message-ID: <20261204100702.366047091@linuxfoundation.org>
+Subject: [PATCH 6.6 0013/1167] mm/ksm: fix userfaultfd protection during merge and unmerge
+Date: Fri,  4 Dec 2026 18:50:40 +0900
+Message-ID: <20261204100702.394118106@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -63,162 +96,105 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.6-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Vladimir Petrzhikovskii <vladimir@dfb.sh>
+From: Lance Yang <lance.yang@linux.dev>
 
-[ Upstream commit 29dfa436bc488056a84ee423ba82336db453e2a6 ]
+[ Upstream commit 990d6c2194a938a19a8cf94c6cfd75171345089b ]
 
-An RX queue that uses the DMA API (rq->use_page_pool_dma, for example
-with VIRTIO_F_ACCESS_PLATFORM) syncs each received buffer with
-page_pool_dma_sync_for_cpu() using the length the device wrote to the
-used ring, and checks that length against the posted buffer only after
-the sync.
+KSM loses userfaultfd protection when replace_page() builds a new PTE from
+vma->vm_page_prot.  Dropping its uffd bit lets a subsequent write go
+through ordinary COW instead of userfaultfd write protection handling.
+For RWP, a merged page also becomes readable without faulting.
 
-With SWIOTLB bouncing (swiotlb=force, or a confidential-computing
-guest), the sync copies from the shared bounce buffer into the guest's
-private page, so an oversized length also copies the bytes the device
-wrote past the posted buffer over the neighbouring page pool fragments.
-The later check drops the packet, but the copy has already happened. A
-malicious device, such as a host the confidential guest does not
-trust, can overwrite guest kernel memory next to an RX buffer with
-bytes it chooses, which is enough to take an unprivileged guest
-process to root.
+Keeping the uffd bit and restoring PAGE_NONE fixes merging, but we also
+have to handle unmerging.  An existing KSM page can be protected with RWP
+before MADV_UNMERGEABLE, so unmerging already needs fixing independently
+of preserving RWP during merging.
 
-Check the length before the sync in the per-fragment loops.
-receive_buf() has to sync the header before the length check, because
-the mergeable error path reads num_buffers from it, so limit that sync
-to the posted length. A device that reports correct lengths sees no
-change.
+Unsharing replaces a shared page with a private one and should leave
+userfaultfd protection in place, as do_wp_page() already does for write
+protection.  Currently, an unshare fault reaches do_uffd_rwp() before it
+can proceed to do_wp_page().
 
-The driver has synced with the device's length since
-commit 295525e29a5b ("virtio_net: merge dma operations when filling
-mergeable buffers"), at first in virtnet_rq_unmap(). Commit 24fbd3967f3f
-("virtio_net: add page_pool support for buffer allocation") moved the
-sync to the page_pool call sites that this patch changes, so the patch
-applies to v7.1 and later. Older kernels need a separate backport that
-limits the sync in virtnet_rq_unmap().
+- With synchronous RWP, handle_userfault() returns VM_FAULT_SIGBUS.
+  break_ksm() then reports success with a KSM page still merged.
 
-Found by an LLM code review agent auditing users of the DMA API; the
-fix and this changelog were also written with an LLM coding assistant
-and reviewed by us. Reproduced in QEMU with swiotlb=force and
-iommu_platform=on, a test-only device change that reports a used length
-64 bytes past the posted buffer and writes a marker there, and a guest
-kprobe module that reads the buffer after the sync: without this patch
-the marker reaches the guest page for small and mergeable buffers; with
-it the packets are dropped and counted in rx_length_errors. The
-virtio_net selftest basic_features.sh passes with and without mergeable
-buffers.
+- With asynchronous RWP, protection is cleared before unsharing.
 
-Fixes: 295525e29a5b ("virtio_net: merge dma operations when filling mergeable buffers")
-Cc: stable@vger.kernel.org
-Co-developed-by: Nikolai Kalinin <nikolai@kalinidze.me>
-Signed-off-by: Nikolai Kalinin <nikolai@kalinidze.me>
-Signed-off-by: Vladimir Petrzhikovskii <vladimir@dfb.sh>
-Link: https://patch.msgid.link/20261110-b4-virtionet-rxlen-v2-1-6ec5aa0edf9f@dfb.sh
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ vladimir: 6.6.y has no page_pool RX buffers. A queue in premapped
-  mode (rq->do_dma) syncs small and mergeable RX buffers in
-  virtnet_rq_get_buf() with the length from the used ring, before any
-  length check. Limit that sync to the length of the posted buffer; the
-  existing checks then drop the packet. Tested with the reproducer
-  described above: without this patch the marker reaches the guest page
-  for small and mergeable buffers; with it the sync stops at the posted
-  length and the packets are counted in rx_length_errors. ]
-Signed-off-by: Vladimir Petrzhikovskii <vladimir@dfb.sh>
+Preserve the uffd bit when merging, and restore PAGE_NONE for RWP.  Let
+FAULT_FLAG_UNSHARE skip RWP fault handling and keep PAGE_NONE on each
+private copy as well.  Unsharing can then complete with RWP still armed
+for a subsequent access.
+
+Link: https://lore.kernel.org/20261026130054.91461-1-lance.yang@linux.dev
+Link: https://lore.kernel.org/all/20261019010934.697895-1-samarth.colleges@gmail.com/
+Link: https://lore.kernel.org/all/20261020055518.36087-1-lance.yang@linux.dev/
+Fixes: 63b2d4174c4a ("userfaultfd: wp: add the writeprotect API to userfaultfd ioctl")
+Fixes: 2d427bb01639 ("mm/userfaultfd: add RWP fault delivery and expose UFFDIO_REGISTER_MODE_RWP")
+Signed-off-by: Samarth Narang <samarth.colleges@gmail.com>
+Signed-off-by: Lance Yang <lance.yang@linux.dev>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Co-developed-by: Samarth Narang <samarth.colleges@gmail.com>
+Acked-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Reviewed-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
+Acked-by: David Hildenbrand (Arm) <david@kernel.org>
+Cc: Mel Gorman <mgorman@techsingularity.net>
+Cc: Xu Xin <xu.xin@linux.dev>
+Cc: Chengming Zhou <chengming.zhou@linux.dev>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Suren Baghdasaryan <surenb@google.com>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: Jérôme Glisse <jglisse@redhat.com>
+Cc: Andrea Arcangeli <aarcange@redhat.com>
+Cc: Peter Xu <peterx@redhat.com>
+Cc: Bobby Powers <bobbypowers@gmail.com>
+Cc: Brian Geffon <bgeffon@google.com>
+Cc: Denis Plotnikov <dplotnikov@virtuozzo.com>
+Cc: Doug Gilbert <dgilbert@interlog.com>
+Cc: Hugh Dickins <hughd@google.com>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Martin Cracauer <cracauer@cons.org>
+Cc: Marty McFadden <mcfadden8@llnl.gov>
+Cc: Maya Gokhale <gokhale2@llnl.gov>
+Cc: Pavel Emelyanov <xemul@openvz.org>
+Cc: Rik van Riel <riel@surriel.com>
+Cc: Shaohua Li <shli@fb.com>
+Cc: James Houghton <jthoughton@google.com>
+Cc: Jonathan Corbet <corbet@lwn.net>
+Cc: Paolo Bonzini <pbonzini@redhat.com>
+Cc: Sean Christopherson <seanjc@google.com>
+Cc: SJ Park <sj@kernel.org>
+Cc: Zi Yan <ziy@nvidia.com>
+Cc: Mohammed EL Kadiri <med08elkadiri@gmail.com>
+Cc: <stable@vger.kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/virtio_net.c | 51 +++++++++++++++++++++++++++++++---------
- 1 file changed, 40 insertions(+), 11 deletions(-)
+ mm/ksm.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-index b8a966f03ef65..acc6b5cdd7927 100644
---- a/drivers/net/virtio_net.c
-+++ b/drivers/net/virtio_net.c
-@@ -488,19 +488,32 @@ static unsigned int mergeable_ctx_to_truesize(void *mrg_ctx)
- 	return (unsigned long)mrg_ctx & ((1 << MRG_CTX_HEADER_SHIFT) - 1);
- }
+diff --git a/mm/ksm.c b/mm/ksm.c
+index cd68f44754af1..13208e214d234 100644
+--- a/mm/ksm.c
++++ b/mm/ksm.c
+@@ -1258,6 +1258,10 @@ static int replace_page(struct vm_area_struct *vma, struct page *page,
+ 	if (pte_soft_dirty(orig_pte))
+ 		newpte = pte_mksoft_dirty(newpte);
  
--static int check_mergeable_len(struct net_device *dev, void *mrg_ctx,
--			       unsigned int len)
-+/* Length of the mergeable buffer that add_recvbuf_mergeable() posted. */
-+static unsigned int mergeable_ctx_to_buflen(void *mrg_ctx)
- {
--	unsigned int headroom, tailroom, room, truesize;
-+	unsigned int headroom, tailroom, room;
- 
--	truesize = mergeable_ctx_to_truesize(mrg_ctx);
- 	headroom = mergeable_ctx_to_headroom(mrg_ctx);
- 	tailroom = headroom ? sizeof(struct skb_shared_info) : 0;
- 	room = SKB_DATA_ALIGN(headroom + tailroom);
- 
--	if (len > truesize - room) {
--		pr_debug("%s: rx error: len %u exceeds truesize %lu\n",
--			 dev->name, len, (unsigned long)(truesize - room));
-+	return mergeable_ctx_to_truesize(mrg_ctx) - room;
-+}
++	/* Preserve uffd-wp when replacing the page. */
++	if (pte_uffd_wp(orig_pte))
++		newpte = pte_mkuffd_wp(newpte);
 +
-+/* Length of the small buffer that add_recvbuf_small() posts. */
-+static unsigned int small_buflen(const struct virtnet_info *vi)
-+{
-+	return vi->hdr_len + GOOD_PACKET_LEN;
-+}
-+
-+static int check_mergeable_len(struct net_device *dev, void *mrg_ctx,
-+			       unsigned int len)
-+{
-+	unsigned int buflen = mergeable_ctx_to_buflen(mrg_ctx);
-+
-+	if (len > buflen) {
-+		pr_debug("%s: rx error: len %u exceeds buffer length %u\n",
-+			 dev->name, len, buflen);
- 		DEV_STATS_INC(dev, rx_length_errors);
- 		return -1;
- 	}
-@@ -654,11 +667,27 @@ static void virtnet_rq_unmap(struct receive_queue *rq, void *buf, u32 len)
- 
- static void *virtnet_rq_get_buf(struct receive_queue *rq, u32 *len, void **ctx)
- {
-+	struct virtnet_info *vi = rq->vq->vdev->priv;
-+	void *buf_ctx;
-+	u32 buflen;
- 	void *buf;
- 
--	buf = virtqueue_get_buf_ctx(rq->vq, len, ctx);
--	if (buf && rq->do_dma)
--		virtnet_rq_unmap(rq, buf, *len);
-+	if (!rq->do_dma)
-+		return virtqueue_get_buf_ctx(rq->vq, len, ctx);
-+
-+	buf = virtqueue_get_buf_ctx(rq->vq, len, &buf_ctx);
-+	if (!buf)
-+		return NULL;
-+
-+	/* The device chooses *len. Sync only the buffer that was posted, so
-+	 * that a larger *len cannot copy over the buffers next to it.
-+	 */
-+	buflen = vi->mergeable_rx_bufs ? mergeable_ctx_to_buflen(buf_ctx) :
-+					 small_buflen(vi);
-+	virtnet_rq_unmap(rq, buf, min(*len, buflen));
-+
-+	if (ctx)
-+		*ctx = buf_ctx;
- 
- 	return buf;
- }
-@@ -1914,7 +1943,7 @@ static int add_recvbuf_small(struct virtnet_info *vi, struct receive_queue *rq,
- 
- 	buf += VIRTNET_RX_PAD + xdp_headroom;
- 
--	virtnet_rq_init_one_sg(rq, buf, vi->hdr_len + GOOD_PACKET_LEN);
-+	virtnet_rq_init_one_sg(rq, buf, small_buflen(vi));
- 
- 	err = virtqueue_add_inbuf_ctx(rq->vq, rq->sg, 1, buf, ctx, gfp);
- 	if (err < 0) {
+ 	flush_cache_page(vma, addr, pte_pfn(ptep_get(ptep)));
+ 	/*
+ 	 * No need to notify as we are replacing a read only page with another
 -- 
 2.53.0
 
