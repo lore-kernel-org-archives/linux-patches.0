@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379473;
-	b=QJ2/tdOhlapjq/d2nI8O2LlA47hgvY46tagpxSGTFaosFUojnDHgMK7exJU385uUCbPP
-	 nLxuwQLhiO+LFjkOEvoGrnoQ9zmGOsVktfgQ/qDT2oZEW3fcipmC3VVa6QEN0HDdRIgGp
-	 YwBADM2TLEC2kFyRokI4qlWCJjQTbFiWelkCWvt85kQCNLw1nWgU2lFZv3l18JQR1aSl3
-	 lnroTif0jS9wU/sZhJMZjjMZyqZPtC8k+1AKgC0K301qPm3PclOEM9lz9UUukqXzsYo9z
-	 cI1T+jxhknrM/Xx/acCRe7anjp86g2Av98fimiHOz4AFo0m2PjzCSE34Yilp8O6d0qQ==
+	t=1796379475;
+	b=Um384vOvjIDbZBRPabAD2LEs3QibZSize3zvVRkBACa0DNEMzhc/9IwU9Mf8QtzRweCr
+	 D00+5l+KDgFk+A/T/dBjxBghVx87AcsMWjcOsLWHEGHs8jeu9tQjDoJimMZHpPo56LfCT
+	 BM/m7rAQ88syNH9lbMX5/NOZOZLN6GE2Z154re68XlnqFFjT/3hYvIYZ0XGvzPGUaFIQj
+	 MiF/Rrs17PVk1t1hWvECch7vfSt36PWqx8guVjCiQereg7Gu/jVV0n1EPv/kWXPw3qZws
+	 biSETHubU2JtrBkB39SxHEOfG0lbMKwvEKHhFPQTKL+INyT6rdqoer1U7AHoGuS6RKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379473;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379475;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=cJtSzA/1rJRO5n3KNN0eSZNfENp8ORRWaouitUV/Hk4=;
-	b=b7FiCA/ZLd5by2cY13GS2anMgV9Puzt/ZXCLO+VJNhickhpJPCMWmspqRI4/X5wsluzN
-	 VgotYEca1fuTeuQXdtzcOQh25XO0kBn9AXFjOIqn3NbSpoXioSWrHKU60lnJniBrLuZvg
-	 1mCttA5H2MSbmDr75pjU7qScdwd5+Q41PWunzZpuPknpuoKr2lqu6+mX8m3A90rkme1z3
-	 0yh/PE0ruc1fHVM201D7WWmIVzZeISTpsBfzy9Iu0D3SSDhN3RINAJV10XvN1lUOWPdoe
-	 uBtZehMdb09LDLQi9douMqXpu3U7Qhc1wgpRhkOtJrIOGaUr6jYU5eHpUvaY/SWYp7g==
+	bh=HQXq0nHodUSv218dZvZSyNKLowcAAGq/oB8fckGqlrA=;
+	b=XUeTkheFB+Pa4b2wB8Kzkx74I/4mvq/hmFCQdAlKJp9MFSy9RYBLgy7mhhR3vEs+EwP1
+	 Hqj/QfVsBNfluCmzMMcb4Pgd54mPqQWVkU+H3qZ3lGrnMlMEVNf2l/PfqBOzG3mU0o4Bo
+	 DPMR65+QelWnKqoYJklX33bBixP410yBZzX9Wgo1wmtyqu42zDy3Duki/ADlYFex5GA75
+	 UXa4zSeR5TOCSyBf9SK3nSIgvafNPoIKrjdL8drNFYv/2HDRgtKVqd4/FXYPks2Jn1gAh
+	 dSIajaSC1Z5fKN9OuACQAs4Ad3Fpg9kB05XMe4LVnU2H+TxzbdAa9DyJ54J6SC000GQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="0E3iPp/l";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bSddsYJa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AD80606A322;
-	Fri,  4 Dec 2026 10:17:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84047606A322;
+	Fri,  4 Dec 2026 10:17:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0E3iPp/l
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 91BB61F00897;
-	Fri,  4 Dec 2026 10:17:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bSddsYJa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC1611F0092C;
+	Fri,  4 Dec 2026 10:17:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379473;
-	bh=cJtSzA/1rJRO5n3KNN0eSZNfENp8ORRWaouitUV/Hk4=;
+	s=korg; t=1796379475;
+	bh=HQXq0nHodUSv218dZvZSyNKLowcAAGq/oB8fckGqlrA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=0E3iPp/lDhnF3fRM1ljI5wIr/lXYP56CwJXkDL4sFik1GZAnrC3IDdcsmpndRAH4d
-	 ThGO6/EkpqOQ/B+YN/CS/mOjJ4aPHGtt8R9aKgRVRtT+cvhx2/VA2GxKIdagXRGQFS
-	 V+4OkpzORnP1bZ9iSzRYRn/rZAySZqtbvOxb7MWw=
+	b=bSddsYJaavO+m0nA6kc5eX/bhrZBk23ebYtXJZzNmXuAXh+mj0QwglVcL3LHPRZVQ
+	 eqoduUsnu23e82pDTGiv8XmemC+0sHO9fCq/+hjYrfCyRiYSEZNqCv/NA4iQa1sAPP
+	 IZ7oWH/jwdfwTqDc/d6L1thGxEk5qyhOWH9Jb9wQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Anfernee Cao <anferneemelokc5@gmail.com>,
-	Ulf Hansson <ulfh@kernel.org>,
+	Zijun Hu <quic_zijuhu@quicinc.com>,
+	Jeff Layton <jlayton@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 024/555] mmc: sunxi: fix clock and runtime PM leaks on probe failure
-Date: Fri,  4 Dec 2026 19:01:07 +0900
-Message-ID: <20261204100605.472010555@linuxfoundation.org>
+Subject: [PATCH 6.12 025/555] errseq: eliminate special limitation for macro MAX_ERRNO
+Date: Fri,  4 Dec 2026 19:01:08 +0900
+Message-ID: <20261204100605.622741351@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -68,103 +69,87 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Anfernee Cao <anferneemelokc5@gmail.com>
+From: Zijun Hu <quic_zijuhu@quicinc.com>
 
-[ Upstream commit e35e360bd66898a977c296ab71fe4bae17ddceb7 ]
+[ Upstream commit 3eff6a3e574c2f704f9be1f4867c3d0b3d804435 ]
 
-sunxi_mmc_resource_request() enables the bus, card, output and sample
-clocks before returning. Several failure paths later in
-sunxi_mmc_probe() leave them running:
+Current errseq implementation depends on a very special precondition that
+macro MAX_ERRNO must be (2^n - 1).
 
- - If devm_request_threaded_irq() fails, the clocks enabled by
-   sunxi_mmc_enable() are never disabled.
- - If dma_alloc_coherent(), mmc_of_parse() or sunxi_mmc_init_host()
-   fails, probe only frees the DMA buffer and the mmc_host.
- - If mmc_add_host() fails, runtime PM has already been enabled, but
-   pm_runtime_disable() is never called.
+Eliminate the limitation by
 
-Besides leaking the clocks, this leaves the clock enable counts
-unbalanced, so a reprobe (for example after -EPROBE_DEFER) calls
-clk_prepare_enable() on the same clocks again.
+- redefining macro ERRSEQ_SHIFT
+- defining a new macro ERRNO_MASK instead of MAX_ERRNO for errno mask.
 
-Disable the IRQ and the clocks in the probe error path, and disable
-runtime PM on the mmc_add_host() failure path. Also handle a failure of
-devm_request_threaded_irq() in sunxi_mmc_resource_request().
+There is no plan to change the value of MAX_ERRNO, but this makes the
+implementation more generic and eliminates the BUILD_BUG_ON().
 
-Tested with QEMU's orangepi-pc machine: with forced sunxi_mmc_init_host()
-and mmc_add_host() failures the MMC clocks stay disabled in clk_summary,
-and a normal probe with an emulated SD card still works.
-
-This issue was found by manual code inspection.
-
-Fixes: 3cbcb16095f9 ("mmc: sunxi: Add driver for SD/MMC hosts found on Allwinner sunxi SoCs")
-Fixes: 9a8e1e8cc2c0 ("mmc: sunxi: Add runtime_pm support")
-Cc: stable@vger.kernel.org # v4.18+
-Signed-off-by: Anfernee Cao <anferneemelokc5@gmail.com>
-Signed-off-by: Ulf Hansson <ulfh@kernel.org>
+Link: https://lkml.kernel.org/r/20250407-improve_errseq-v1-1-7b27cbeb8298@quicinc.com
+Signed-off-by: Zijun Hu <quic_zijuhu@quicinc.com>
+Reviewed-by: Jeff Layton <jlayton@kernel.org>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Stable-dep-of: 94defd41d80f ("errseq: don't let errseq_check_and_advance() hide later errors")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/mmc/host/sunxi-mmc.c | 24 ++++++++++++++++++------
- 1 file changed, 18 insertions(+), 6 deletions(-)
+ lib/errseq.c | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/mmc/host/sunxi-mmc.c b/drivers/mmc/host/sunxi-mmc.c
-index cc7c8594a6cac..785899eb9f868 100644
---- a/drivers/mmc/host/sunxi-mmc.c
-+++ b/drivers/mmc/host/sunxi-mmc.c
-@@ -1355,8 +1355,13 @@ static int sunxi_mmc_resource_request(struct sunxi_mmc_host *host,
- 		goto error_disable_mmc;
- 	}
+diff --git a/lib/errseq.c b/lib/errseq.c
+index 93e9b94358dc6..13a2581c5a878 100644
+--- a/lib/errseq.c
++++ b/lib/errseq.c
+@@ -34,11 +34,14 @@
+  */
  
--	return devm_request_threaded_irq(&pdev->dev, host->irq, sunxi_mmc_irq,
--			sunxi_mmc_handle_manual_stop, 0, "sunxi-mmc", host);
-+	ret = devm_request_threaded_irq(&pdev->dev, host->irq, sunxi_mmc_irq,
-+					sunxi_mmc_handle_manual_stop, 0,
-+					"sunxi-mmc", host);
-+	if (ret)
-+		goto error_disable_mmc;
+ /* The low bits are designated for error code (max of MAX_ERRNO) */
+-#define ERRSEQ_SHIFT		ilog2(MAX_ERRNO + 1)
++#define ERRSEQ_SHIFT		(ilog2(MAX_ERRNO) + 1)
+ 
+ /* This bit is used as a flag to indicate whether the value has been seen */
+ #define ERRSEQ_SEEN		(1 << ERRSEQ_SHIFT)
+ 
++/* Leverage macro ERRSEQ_SEEN to define errno mask macro here */
++#define ERRNO_MASK		(ERRSEQ_SEEN - 1)
 +
-+	return 0;
+ /* The lowest bit of the counter */
+ #define ERRSEQ_CTR_INC		(1 << (ERRSEQ_SHIFT + 1))
  
- error_disable_mmc:
- 	sunxi_mmc_disable(host);
-@@ -1386,9 +1391,11 @@ static int sunxi_mmc_probe(struct platform_device *pdev)
+@@ -60,8 +63,6 @@ errseq_t errseq_set(errseq_t *eseq, int err)
+ {
+ 	errseq_t cur, old;
  
- 	host->sg_cpu = dma_alloc_coherent(&pdev->dev, PAGE_SIZE,
- 					  &host->sg_dma, GFP_KERNEL);
--	if (!host->sg_cpu)
--		return dev_err_probe(&pdev->dev, -ENOMEM,
--				     "Failed to allocate DMA descriptor mem\n");
-+	if (!host->sg_cpu) {
-+		ret = dev_err_probe(&pdev->dev, -ENOMEM,
-+				    "Failed to allocate DMA descriptor mem\n");
-+		goto error_disable_mmc;
-+	}
+-	/* MAX_ERRNO must be able to serve as a mask */
+-	BUILD_BUG_ON_NOT_POWER_OF_2(MAX_ERRNO + 1);
  
- 	if (host->cfg->ccu_has_timings_switch) {
- 		/*
-@@ -1468,7 +1475,7 @@ static int sunxi_mmc_probe(struct platform_device *pdev)
+ 	/*
+ 	 * Ensure the error code actually fits where we want it to go. If it
+@@ -79,7 +80,7 @@ errseq_t errseq_set(errseq_t *eseq, int err)
+ 		errseq_t new;
  
- 	ret = mmc_add_host(mmc);
- 	if (ret)
--		goto error_free_dma;
-+		goto error_disable_rpm;
+ 		/* Clear out error bits and set new error */
+-		new = (old & ~(MAX_ERRNO|ERRSEQ_SEEN)) | -err;
++		new = (old & ~(ERRNO_MASK | ERRSEQ_SEEN)) | -err;
  
- 	dev_info(&pdev->dev, "initialized, max. request size: %u KB%s\n",
- 		 mmc->max_req_size >> 10,
-@@ -1476,8 +1483,13 @@ static int sunxi_mmc_probe(struct platform_device *pdev)
+ 		/* Only increment if someone has looked at it */
+ 		if (old & ERRSEQ_SEEN)
+@@ -148,7 +149,7 @@ int errseq_check(errseq_t *eseq, errseq_t since)
  
- 	return 0;
- 
-+error_disable_rpm:
-+	pm_runtime_disable(&pdev->dev);
- error_free_dma:
- 	dma_free_coherent(&pdev->dev, PAGE_SIZE, host->sg_cpu, host->sg_dma);
-+error_disable_mmc:
-+	disable_irq(host->irq);
-+	sunxi_mmc_disable(host);
- 	return ret;
+ 	if (likely(cur == since))
+ 		return 0;
+-	return -(cur & MAX_ERRNO);
++	return -(cur & ERRNO_MASK);
  }
+ EXPORT_SYMBOL(errseq_check);
  
+@@ -200,7 +201,7 @@ int errseq_check_and_advance(errseq_t *eseq, errseq_t *since)
+ 		if (new != old)
+ 			cmpxchg(eseq, old, new);
+ 		*since = new;
+-		err = -(new & MAX_ERRNO);
++		err = -(new & ERRNO_MASK);
+ 	}
+ 	return err;
+ }
 -- 
 2.53.0
 
