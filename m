@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387041;
-	b=ZBXd0bHTQ3owYBA/06EpXINJnl9cz20coIl9hpP4V7TyWuD8LACmUGQmmvzikU0ropQZ
-	 N+M/I+PHpnQ0aBlQFHp54s6LxCtR0TDhJpTuUMTdiU9mLXPLSJagQbxv7dEEuN1ykI8WW
-	 gVqG3jGMifaTsbcGNi4PuNoPHuLCwWpnAJaQWmpP+9rUOO81+LmPnoPYdAs6J0dGgvQIG
-	 iZS3is94zu1SU7woyIIgLx5Rodnltj8804BecfboPVxln5vDKZL9pbkeChXFCIdFNHd71
-	 KtuEVIdmW6rJ4xvsaiLYbfjcWH94jPVHSvBiiW3U4nftnA8GPZfY17XNxLhUkPCH61A==
+	t=1796387044;
+	b=vngm32+FVtQFybFORgm7VHOCzLd4Tp9R1MKDWpWqAgHp2lkCwi96xX+KgdZ2+LE/WLm4
+	 kdvhlNmdOLWNTU+R7fwNxU2+4PgQ2MBbNeVZ/RcXCdPqnQs5T2VQKDv0jfVbJK+E0W3FE
+	 HrEQ/i8VzeL5IKqyV/QLCSfLzQlp2oroIa3jnqthP96+U2FLZICz8Zou2x4wcYtb6lYo1
+	 O1qMnWxhQikhdZ+L9MblYFGeEWwSam8uYya25n66gRjQ5ovD3Bh0zDVHS4SKJNcQl3AQy
+	 dRRutm49id0tM0ofP99DZ33JMzeOeDs0WnMcE0FA8plt8JGJzjCTomMoN8A+5q3wHBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387041;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387044;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=yguLbDYQQaMaECasSKIy6va4i2gIigPPYcUh+P6qWvc=;
-	b=K1xM/mDNFlF+uF1ay+ZOMBT48vtfZz+xkOFfCtJRYLMDm6eo5K3fdFh0bTZECAjjLbLy
-	 vHjpq+UKwQ7c6TbZnN728KpwsCIOlMBa8CmE+NWLkqQQaDKZpvoTt9u2hC1BlgAUpjDL+
-	 jZQ+6et03ZdHO4uqU4CDqlo1uJhVZeoJHQ7nxj3QUtlAMgZ1yVpQsshtuGviODd+juahS
-	 3TROawEcpAAjCIuaC50xDDvivBCMnO0/Ul9wMjjHj7UEG6w7NxhLa9/W7xEW1ssc8oVjz
-	 9Dba3Jsahyny2rcRsaDazrO2UviI9aly5X1mOFvbDPuPj1Z8k4M0SMpKDLn2NjwcG1Q==
+	bh=U6cJLF6gSdJHAZ+CJ+ow91Q4MOStj6jjoeKRit6fxNk=;
+	b=2/AEhqArtSS73ixU1pt7zOb2Ue/1V5uMEVv0K+tXIcCAUDeLZX24SYvNgf+FCVoRG4Dm
+	 WtwP2ekfeWW1T9JtsWCrSJt3rRXSBQsWtw9fu/L52RWWGJg+QZxre/LJrIq1PCAMIcFC7
+	 zIpR59ydrTaBjkYRpks/cHKr04NFXEgZnwZaOIbQvznpEQzBHCagC0Bdn8qQnWYT+Bq5A
+	 cgL+mifwaw/IosDqJhRlt/nZuXc2HbnlluR0BO5NdHPYv6Dad6Lh+H4zu5cbkRpsEqu0q
+	 SLm+bQhjmhwafF6wi1UydEe4fyKgjEeZEL/MCpRVuP3uZ+imBfkzW+cWAsETQ5UGuzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QPfCfd4T;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=axmjcru6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA34D606A322;
-	Fri,  4 Dec 2026 12:24:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 380A8606A322;
+	Fri,  4 Dec 2026 12:24:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QPfCfd4T
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 535641F000C2;
-	Fri,  4 Dec 2026 12:24:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=axmjcru6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A50201F000C2;
+	Fri,  4 Dec 2026 12:24:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387041;
-	bh=yguLbDYQQaMaECasSKIy6va4i2gIigPPYcUh+P6qWvc=;
+	s=korg; t=1796387044;
+	bh=U6cJLF6gSdJHAZ+CJ+ow91Q4MOStj6jjoeKRit6fxNk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QPfCfd4TsezWil3W4gO1Obn+4sEHDlLesaDcekhg6PiIPIiXhbV1Yqn2Kt7TUvyj0
-	 DOIrNXiyC7l2z2l0a2rCL3CHqs5k3P2KWjog6WPImjwGl3PSpFiuMFP9IiM3vcbn7a
-	 YzUKBGaiBQ2ThuYJpUXgnJiAaFW3SdqMuSEvtKZI=
+	b=axmjcru64l+BnBRqMQ2Nxng5ADJpNjxyKkb88rjbpW5Ew7NsiGfgUXcv51s6V5G+v
+	 R0rX5bejfJNoeJPC3VwcA0+rX6c9xW1+9w48OoZRrk4Dp8VGIkc2S1N1d17YLnazhc
+	 uBPbxrub+KLaskVj4kuUwqez54ex1w0bWkitycHE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Christoph Hellwig <hch@lst.de>,
-	Sagi Grimberg <sagi@grimberg.me>,
-	Chaitanya Kulkarni <kch@nvidia.com>,
-	Chris Mason <mason@kernel.org>,
-	Jens Axboe <axboe@kernel.dk>,
-	Keith Busch <kbusch@kernel.org>,
+	Tom Williams <Tom.D.Williams@MorganStanley.com>,
+	Guillaume Nault <gnault@redhat.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Neal Cardwell <ncardwell@google.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0110/1059] nvmet-rdma: disconnect a queue on device removal
-Date: Fri,  4 Dec 2026 18:54:01 +0900
-Message-ID: <20261204100647.051871242@linuxfoundation.org>
+Subject: [PATCH 6.1 0111/1059] tcp: Fix dup-ack detection on non-SACK bidirectional data transfer.
+Date: Fri,  4 Dec 2026 18:54:02 +0900
+Message-ID: <20261204100647.085278714@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -72,76 +72,165 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chris Mason <mason@kernel.org>
+From: Guillaume Nault <gnault@redhat.com>
 
-[ Upstream commit a4387799d4228866dc1746b466cd17e1c638d050 ]
+[ Upstream commit 11140c51df12e594d6bf2c8d2af5dec63b0219ac ]
 
-cma_remove_one() sends DEVICE_REMOVAL to the owner of every cm_id on
-the device and then waits, without timeout, until they're all
-destroyed. nvmet_rdma_device_removal() does nothing for a queue cm_id
-and leaves the queues to nvmet_rdma_remove_one(), which only works if
-that runs first. As a module it does, nvmet-rdma registers after
-rdma_cm. Built in, both register at the same initcall level and
-drivers/Makefile lists nvme/ ahead of infiniband/, so cma_remove_one()
-runs first and waits for cm_ids that only the later callback would
-destroy. Since the RDMA CM drops all later events for a cm_id once it
-has sent DEVICE_REMOVAL, a peer closing its connection doesn't help
-either. One connection from anyone who can reach the port hangs "rdma
-link delete" until something else ends the queue.
+When receiving a pure ack from a peer that also sends data, we can
+have SEG.SEQ > SND.WL1, even though the segment contains no data. This
+makes tcp_may_update_window() return true (because of the
+"after(ack_seq, tp->snd_wl1)" condition), and tcp_ack_update_window()
+then adds FLAG_WIN_UPDATE to the segment set of flags, even when
+there's no window update.
 
-Call nvmet_rdma_queue_disconnect() for the queue. It unlists the queue
-and queues the release work, which destroys the cm_id. Don't wait for
-it, rdma_destroy_id() waits for the handler to return, which was the
-deadlock before commit f1d4ef7d8883.
+Since FLAG_WIN_UPDATE prevents the segment from being considered as
+dup-ack (as it's part of FLAG_NOT_DUP), this can inhibit fast
+retransmit on non-SACK connections, making recovery very slow as it
+now entirely relies on RTO.
 
-Fixes: f1d4ef7d8883 ("nvmet-rdma: register ib_client to not deadlock in device removal")
-Cc: Christoph Hellwig <hch@lst.de>
-Cc: Sagi Grimberg <sagi@grimberg.me>
-Cc: Chaitanya Kulkarni <kch@nvidia.com>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Chris Mason <mason@kernel.org>
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
-Signed-off-by: Keith Busch <kbusch@kernel.org>
+The "DUPLICATE ACKNOWLEDGMENT" definition of RFC 5681, section 2,
+says that lack of window update is a necessary condition for a dup ack:
+"(e) the advertised window in the incoming acknowledgment equals the
+advertised window in the last incoming acknowledgment.". Spurious
+window updates can thus prevent dup ack detection and, in the end, fast
+retransmit.
+
+Avoid this scenario by setting FLAG_WIN_UPDATE only when a window
+update actually occurs. Pure acks with SEG.SEQ > SND.WL1 can now
+be detected as dup-ack and trigger fast retransmission.
+
+Also, stop setting FLAG_WIN_UPDATE in tcp_ack()'s header prediction
+path. One of the conditions for header prediction to happen is that
+received segments don't trigger a window update. This flag update was
+thus wrong to begin with. Now that tcp_ack_update_window() sets
+FLAG_WIN_UPDATE only if a window update actually occurred, we need the
+header prediction path to stop reporting spurious window updates too.
+Otherwise BPF programs would get inconsistent window update information
+(CA_ACK_WIN_UPDATE) between fast an slow paths.
+
+Finally, add FLAG_SND_UNA_ADVANCED to the definition of FLAG_NOT_DUP.
+This is necessary for the case where an incoming segment acknowledges
+less than a full segment of the retransmit queue. Such segments were
+not considered dubious by tcp_ack_is_dubious() because of the spurious
+FLAG_WIN_UPDATE flag, which prevented the segment from being seen as a
+duplicate ack. Now that FLAG_WIN_UPDATE doesn't cover this scenario
+anymore, we need another way to mark these acks as non-duplicate.
+Adding FLAG_SND_UNA_ADVANCED to FLAG_NOT_DUP is the natural way of
+doing this, since, by definition, a segment advancing SND.UNA, even by
+a small amount, cannot be a duplicate ack.
+
+A side effect of this patch is that repeated zero window acks received
+from peer can now be considered duplicate acks (because of the the
+"|| !win" condition in tcp_may_update_window()). Therefore, they can
+now trigger fast retransmission and fast recovery, including congestion
+window reduction, when the peer is stalled. This is RFC compliant and
+shouldn't have any negative effect.
+
+Add packetdrill selftest. Before this patch, the 1001:2001 segment was
+retransmitted upon RTO, now it's sent right after reception of the
+third duplicate ack.
+
+Thanks to Tom Williams for the investigation help and initial
+reproducer.
+
+Reported-by: Tom Williams <Tom.D.Williams@MorganStanley.com>
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Signed-off-by: Guillaume Nault <gnault@redhat.com>
+Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
+Reviewed-by: Neal Cardwell <ncardwell@google.com>
+Reviewed-by: Eric Dumazet <edumazet@kernel.org>
+Link: https://patch.msgid.link/6426d558e45fc6ab724c40af62e4a8793215dd8a.1793219189.git.gnault@redhat.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/nvme/target/rdma.c | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
+ net/ipv4/tcp_input.c                          |  6 +--
+ .../tcp_bidir_fast_retransmit_nosack.pkt      | 42 +++++++++++++++++++
+ 2 files changed, 45 insertions(+), 3 deletions(-)
+ create mode 100644 tools/testing/selftests/net/packetdrill/tcp_bidir_fast_retransmit_nosack.pkt
 
-diff --git a/drivers/nvme/target/rdma.c b/drivers/nvme/target/rdma.c
-index 9bf61e7448e41..f3a4123b1d69b 100644
---- a/drivers/nvme/target/rdma.c
-+++ b/drivers/nvme/target/rdma.c
-@@ -1779,10 +1779,13 @@ static void nvmet_rdma_queue_connect_fail(struct rdma_cm_id *cm_id,
-  * queue cm_id and/or a device bound listener cm_id (where in this
-  * case queue will be null).
-  *
-- * We registered an ib_client to handle device removal for queues,
-- * so we only need to handle the listening port cm_ids. In this case
-- * we nullify the priv to prevent double cm_id destruction and destroying
-- * the cm_id implicitly by returning a non-zero rc to the callout.
-+ * The RDMA CM waits until each cm_id of the device is destroyed, so a queue
-+ * has to go now. Our ib_client also removes the queues, but it cannot be
-+ * relied on here: built in, it is called after the RDMA CM's client.
-+ *
-+ * For a listening port cm_id we nullify the priv to prevent double cm_id
-+ * destruction and destroying the cm_id implicitly by returning a non-zero
-+ * rc to the callout.
-  */
- static int nvmet_rdma_device_removal(struct rdma_cm_id *cm_id,
- 		struct nvmet_rdma_queue *queue)
-@@ -1790,11 +1793,7 @@ static int nvmet_rdma_device_removal(struct rdma_cm_id *cm_id,
- 	struct nvmet_rdma_port *port;
+diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
+index cdd918198d0e6..63fb1d5372030 100644
+--- a/net/ipv4/tcp_input.c
++++ b/net/ipv4/tcp_input.c
+@@ -103,7 +103,8 @@ int sysctl_tcp_max_orphans __read_mostly = NR_FILE;
+ #define FLAG_DSACK_TLP		0x20000 /* DSACK for tail loss probe */
  
- 	if (queue) {
--		/*
--		 * This is a queue cm_id. we have registered
--		 * an ib_client to handle queues removal
--		 * so don't interfere and just return.
--		 */
-+		nvmet_rdma_queue_disconnect(queue);
- 		return 0;
- 	}
+ #define FLAG_ACKED		(FLAG_DATA_ACKED|FLAG_SYN_ACKED)
+-#define FLAG_NOT_DUP		(FLAG_DATA|FLAG_WIN_UPDATE|FLAG_ACKED)
++#define FLAG_NOT_DUP		(FLAG_DATA|FLAG_WIN_UPDATE|FLAG_ACKED|	\
++				 FLAG_SND_UNA_ADVANCED)
+ #define FLAG_CA_ALERT		(FLAG_DATA_SACKED|FLAG_ECE|FLAG_DSACKING_ACK)
+ #define FLAG_FORWARD_PROGRESS	(FLAG_ACKED|FLAG_DATA_SACKED)
  
+@@ -3638,11 +3639,11 @@ static int tcp_ack_update_window(struct sock *sk, const struct sk_buff *skb, u32
+ 		nwin <<= tp->rx_opt.snd_wscale;
+ 
+ 	if (tcp_may_update_window(tp, ack, ack_seq, nwin)) {
+-		flag |= FLAG_WIN_UPDATE;
+ 		tcp_update_wl(tp, ack_seq);
+ 
+ 		if (tp->snd_wnd != nwin) {
+ 			tp->snd_wnd = nwin;
++			flag |= FLAG_WIN_UPDATE;
+ 
+ 			/* Note, it is the only place, where
+ 			 * fast path is recovered for sending TCP.
+@@ -3956,7 +3957,6 @@ static int tcp_ack(struct sock *sk, const struct sk_buff *skb, int flag)
+ 		 */
+ 		tcp_update_wl(tp, ack_seq);
+ 		tcp_snd_una_update(tp, ack);
+-		flag |= FLAG_WIN_UPDATE;
+ 
+ 		NET_INC_STATS(sock_net(sk), LINUX_MIB_TCPHPACKS);
+ 	} else {
+diff --git a/tools/testing/selftests/net/packetdrill/tcp_bidir_fast_retransmit_nosack.pkt b/tools/testing/selftests/net/packetdrill/tcp_bidir_fast_retransmit_nosack.pkt
+new file mode 100644
+index 0000000000000..5c66b7171d229
+--- /dev/null
++++ b/tools/testing/selftests/net/packetdrill/tcp_bidir_fast_retransmit_nosack.pkt
+@@ -0,0 +1,42 @@
++// SPDX-License-Identifier: GPL-2.0
++//
++// Verify that non-SACK connections properly detect duplicate acks when mixed
++// with other data segments from peer.
++
++`./defaults.sh`
++
++    0     socket(..., SOCK_STREAM, IPPROTO_TCP) = 4
++   +0...0 connect(4, ..., ...) = 0
++
++   // Three-way handshake, SACK not supported by peer
++   +0 > S  0:0(0) <mss 1460,sackOK,TS val 0 ecr 0,nop,wscale 8>
++   +0 < S. 0:0(0) ack 1 win 65535 <mss 1000>
++   +0 > .  1:1(0) ack 1
++
++   // Send 1000 bytes, peer acks everything
++   +0 send(4, ..., 1000, 0) = 1000
++   +0 > P. 1:1001(1000) ack 1
++   +0 < .  1:1(0) ack 1001 win 65535
++
++   // Send 4000 more bytes
++   +0 send(4, ..., 4000, 0) = 4000
++   +0 > P. 1001:5001(4000) ack 1
++
++   // Receive first dup-ack (considering segment 1001-2001 was lost)
++   +0 < .  1:1(0) ack 1001 win 65535
++
++   // Receive unrelated data segment from peer and ack it
++   +0 < P. 1:11(10) ack 1001 win 65535
++   +0 > .  5001:5001(0) ack 11
++
++   // Receive second dup-ack
++   +0 < .  11:11(0) ack 1001 win 65535
++
++   // Receive another data segment from peer and ack it
++   +0 < P. 11:21(10) ack 1001 win 65535
++   +0 > .  5001:5001(0) ack 21
++
++   // Receive third dup-ack, which should trigger fast retransmit (without
++   // waiting for RTO)
++   +0 < .  21:21(0) ack 1001 win 65535
++   +0 > .  1001:2001(1000) ack 21
 -- 
 2.53.0
 
