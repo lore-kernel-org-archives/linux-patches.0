@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384210;
-	b=OZVgV4Ay4wlDThOMf+YC3xZsROxlThFbWiw1rYiQXgJMhwt5wNTmp3lhPgVKnDJfAMAD
-	 E4L3pai7CDU5zzSKadws/0ZHI6kqvE0v1aHOt75O+Z+JGPMTTkGNs6ln96eLUCrADhEQ4
-	 afzbI4EIhYo364n48IsljSHr9H/yTkPTVhkJ0yXyj+4BLoeH+yiFMUipqpRhWo2+Bj4rp
-	 5C/RLBGQRhAX+l09/HHoteEnqvAWVMd8KqkwOIiag4wHYCCR9SHcStXc8kPiwNFdEl6yA
-	 KV+sTH3xUs/wlrk6mXKusPNvmUdjImLgm9WRPAsmo09/qsIuIEQL+ZLDd9iIl+7gxZQ==
+	t=1796384212;
+	b=XaaAsqhHU9Sux/hhVWgva1arv+JXWh/d8ZWGMsVqUw7oyirNg5U+sn77wTcKnmOGCfxc
+	 /fGzVXD+7S51cq85DsqAMb9m9pvEWA51iyiDVJZ8w11sda4TiizFOCnWdQCo3gZQbzcmF
+	 k5SWGnUJCf7/gTNWfXJFl1mVpzu7bOUK16bf5CXJ4oFZS/MHF/pioswEIvDcaZVDn6bF4
+	 Ur+33tRo11VC+v1iaHimrwqGY8AWILdFbQakBFJ2JruOdOod2ueJzanF03gnfUPJRU+T6
+	 NWaZDz/vj9PsYk6jLYCjLna05T9ym70Gw5T3iaUHYbN+lrabMpGslpzLzqKBYdA42Zw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384210;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384212;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=nmm08f/+xUuecLYDjDLUyD46UvTkUtzBJiIv/ggF8BU=;
-	b=f7zp3sgYsA/m0ZLCZD0hVypwy3YBXHXwKn8OGI9qymKj1b3Tno+iYtzfJDUo+qrv1hLW
-	 ItVT9QDjl6y8s15cCK+iOnzjzzOgR1MtdsvTb2S9QXoZhjR3FDcQCka5VeiSVKYMAZMOH
-	 W0uE0uHeDDwledMB+FH+rEL/2+JIoCP+f6dxmn0Ab/A7Yh2XMPI/FEXU03hQWNi+aoMU1
-	 y2gVAizz1Vvfa2p8yeXRWXT6tmICk8ENSVFoXLlb90b732MNwM9hJrCs+hrmL/WCQpzzP
-	 i7qVKiRs+EStaYzKUQ5IBAqasxO5x9/JZrpZwOuTS1DCoShmwm9TGeHPna9L1dK4hlA==
+	bh=Iw86WNcO+VOEpmRzZA9iL1unnp3RmJvxXKNU+52b+8A=;
+	b=JYHilAyKqTIURNTuRVexLBKamzksvIGJaU67+Zc1RH+Hdf14TPq4U0cV3aOKbYhxr9XN
+	 WQ/gPnZJCCTY1X2VBHbg7s+phUm/QDVjfM1wIDkDHWeMCxknJhdrMngxvpHT94gwa7aVS
+	 UdVWOttco4ddemUz3Od4638D0Cz8oZCSBxlR1nkbv3BBZb7eAdY6qn6sxpwEgaty9u52M
+	 BtEkB9qWwNkqzVlxPXUtKi553d+8bDY+UM23Au9VDesQg5OstvolBG8K2q+AItrl4uufS
+	 3pFmBzWI3Kvp9TMMJnGEHV66PwvqclHc1gioid2O+HG71KVUQDwM7G0Suh1C4zV093A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=M77ah3D+;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ambzgzmy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 139E8606A322;
-	Fri,  4 Dec 2026 11:36:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2D5C606A322;
+	Fri,  4 Dec 2026 11:36:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=M77ah3D+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 819221F000C2;
-	Fri,  4 Dec 2026 11:36:49 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ambzgzmy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE1C01F00897;
+	Fri,  4 Dec 2026 11:36:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384209;
-	bh=nmm08f/+xUuecLYDjDLUyD46UvTkUtzBJiIv/ggF8BU=;
+	s=korg; t=1796384212;
+	bh=Iw86WNcO+VOEpmRzZA9iL1unnp3RmJvxXKNU+52b+8A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=M77ah3D+aOceSpbZo+MvWZSmJedhnSy1j05bKdZeZ1EXdFiZRC1FYrigpafX1yO8X
-	 c6CcsN6tS6wRG5E5FbIep2hkwwb3uTVv/6KrTqHYOOYXUB89kVbN0OGZ7xv7VukKSB
-	 NhB77tZpc9SKJ+nB13j6a2QvfVrt1AEPRX5Jj3hE=
+	b=AmbzgzmybzMxx1SrF0bhYhGNP012k1PgxWAYjzbIbMg5xzCCOT7WOra+NJ2qd/BM/
+	 lk+LiTwjGowobWYm/uWOe9eNaxCWob4Qe1oYlx3dBtZ4bUVi9OIGDVJ97MwS7qgkGi
+	 qjypskmt/Mz7+SEvezqzwfMwCbJM6vCxVGiQIvrM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable@kernel.org,
-	Eric Dumazet <edumazet@kernel.org>,
-	Chris J Arges <carges@cloudflare.com>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Paolo Abeni <pabeni@redhat.com>,
+	Carlos Bilbao <carlos.bilbao@kernel.org>,
+	Dmitry Bogdanov <d.bogdanov@yadro.com>,
+	"Martin K. Petersen" <martin.petersen@oracle.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 541/555] net: prevent receive header offset overflow during decapsulation
-Date: Fri,  4 Dec 2026 19:09:44 +0900
-Message-ID: <20261204100629.247578691@linuxfoundation.org>
+Subject: [PATCH 6.12 542/555] scsi: target: iscsi: reject invalid size Extended CDB AHS
+Date: Fri,  4 Dec 2026 19:09:45 +0900
+Message-ID: <20261204100629.277747125@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -71,145 +69,80 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chris J Arges <carges@cloudflare.com>
+From: Carlos Bilbao <carlos.bilbao@kernel.org>
 
-[ Upstream commit b10c986f1769287270de248548476f6dc2275d59 ]
+[ Upstream commit 2f3835771dff512750205aa5f5f61aec0f2b8cb7 ]
 
-Repeated decapsulation can leave skb->data far from skb->head while
-the remaining packet data is still valid. Since the skb header positions
-are 16-bit offsets, a later header update can truncate and make header
-access use unrelated bytes and eventually crash.
+If ecdb_ahdr->ahslength is zero, two bugs follow:
 
-Limit receive headroom to 32 KiB. This is well beyond the headroom of
-normal packets while allowing the networking stack to pull enough
-headers in a single pass without overflowing 16-bit header offsets.
+  kmalloc(be16_to_cpu(ecdb_ahdr->ahslength) + 15, ...)
 
-Tunnel decapsulation re-enters __netif_receive_skb_core(), so its check
-protects nested IPIP and GRE. FOU and GUE bypass receive core, so check
-their IPv4 and IPv6 resubmission paths too. Together, these checks
-prevent 16-bit header-offset truncation in cases of repeated
-decapsulation.
+allocates 15 bytes, but the immediately following memcpy writes
+ISCSI_CDB_SIZE (16) bytes into it, a one-byte heap overflow. Also:
 
-Report these rejections with the SKB_RX_HEADROOM drop reason.
+  memcpy(cdb + ISCSI_CDB_SIZE, ecdb_ahdr->ecdb,
+           be16_to_cpu(ecdb_ahdr->ahslength) - 1);
 
-Fixes: 1a37e412a022 ("net: Use 16bits for *_headers fields of struct skbuff")
-Cc: stable@kernel.org
-Suggested-by: Eric Dumazet <edumazet@kernel.org>
-Signed-off-by: Chris J Arges <carges@cloudflare.com>
-Reviewed-by: Ido Schimmel <idosch@nvidia.com>
-Link: https://patch.msgid.link/20261118-prevent_rx_header_offset_overflow-v1-1-92a5be55f994@cloudflare.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-[ carges: add drop_reason variable to dev.c and adjust dropreason-core.h ]
-Signed-off-by: Chris J Arges <carges@cloudflare.com>
+(u16)0 - 1 promotes to (int)-1 which converts to SIZE_MAX as size_t,
+causing a massive out-of-bounds write.
+
+Reject ahslength == 0 with ISCSI_REASON_PROTOCOL_ERROR before the kmalloc.
+Also reject ahslength values that exceed the actual AHS buffer advertised.
+
+Fixes: 8f1f7d297bce ("scsi: target: iscsi: Add support for extended CDB AHS")
+Signed-off-by: Carlos Bilbao <carlos.bilbao@kernel.org>
+Reviewed-by: Dmitry Bogdanov <d.bogdanov@yadro.com>
+Link: https://patch.msgid.link/20260415040728.187680-1-carlos.bilbao@kernel.org
+Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/linux/skbuff.h        | 1 +
- include/net/dropreason-core.h | 6 ++++++
- net/core/dev.c                | 7 ++++++-
- net/ipv4/ip_input.c           | 6 ++++++
- net/ipv6/ip6_input.c          | 4 ++++
- 5 files changed, 23 insertions(+), 1 deletion(-)
+ drivers/target/iscsi/iscsi_target.c | 22 ++++++++++++++++++----
+ 1 file changed, 18 insertions(+), 4 deletions(-)
 
-diff --git a/include/linux/skbuff.h b/include/linux/skbuff.h
-index 7df799b751ceb..d1831da744815 100644
---- a/include/linux/skbuff.h
-+++ b/include/linux/skbuff.h
-@@ -267,6 +267,7 @@
- 	SKB_WITH_OVERHEAD((PAGE_SIZE << (ORDER)) - (X))
- #define SKB_MAX_HEAD(X)		(SKB_MAX_ORDER((X), 0))
- #define SKB_MAX_ALLOC		(SKB_MAX_ORDER(0, 2))
-+#define SKB_MAX_RX_HEADROOM	(U16_MAX / 2)
- 
- /* return minimum truesize of one skb containing X bytes of data */
- #define SKB_TRUESIZE(X) ((X) +						\
-diff --git a/include/net/dropreason-core.h b/include/net/dropreason-core.h
-index 31e0cc1b64ff1..ac4bf047d7b92 100644
---- a/include/net/dropreason-core.h
-+++ b/include/net/dropreason-core.h
-@@ -106,6 +106,7 @@
- 	FN(IP_TUNNEL_ECN)		\
- 	FN(TUNNEL_TXINFO)		\
- 	FN(LOCAL_MAC)			\
-+	FN(SKB_RX_HEADROOM)		\
- 	FNe(MAX)
- 
- /**
-@@ -488,6 +489,11 @@ enum skb_drop_reason {
- 	 * the MAC address of the local netdev.
- 	 */
- 	SKB_DROP_REASON_LOCAL_MAC,
-+	/**
-+	 * @SKB_DROP_REASON_SKB_RX_HEADROOM: accumulated receive headroom
-+	 * exceeds the header-offset budget.
-+	 */
-+	SKB_DROP_REASON_SKB_RX_HEADROOM,
- 	/**
- 	 * @SKB_DROP_REASON_MAX: the maximum of core drop reasons, which
- 	 * shouldn't be used as a real 'reason' - only for tracing code gen
-diff --git a/net/core/dev.c b/net/core/dev.c
-index 426f6d2e19524..1a9bd6a9eb454 100644
---- a/net/core/dev.c
-+++ b/net/core/dev.c
-@@ -5661,6 +5661,7 @@ static inline int nf_ingress(struct sk_buff *skb, struct packet_type **pt_prev,
- static int __netif_receive_skb_core(struct sk_buff **pskb, bool pfmemalloc,
- 				    struct packet_type **ppt_prev)
- {
-+	enum skb_drop_reason drop_reason = SKB_DROP_REASON_UNHANDLED_PROTO;
- 	struct packet_type *ptype, *pt_prev;
- 	rx_handler_func_t *rx_handler;
- 	struct sk_buff *skb = *pskb;
-@@ -5674,6 +5675,10 @@ static int __netif_receive_skb_core(struct sk_buff **pskb, bool pfmemalloc,
- 	trace_netif_receive_skb(skb);
- 
- 	orig_dev = skb->dev;
-+	if (unlikely(skb_headroom(skb) > SKB_MAX_RX_HEADROOM)) {
-+		drop_reason = SKB_DROP_REASON_SKB_RX_HEADROOM;
-+		goto drop;
-+	}
- 
- 	skb_reset_network_header(skb);
- 	if (!skb_transport_header_was_set(skb))
-@@ -5851,7 +5856,7 @@ static int __netif_receive_skb_core(struct sk_buff **pskb, bool pfmemalloc,
- 			dev_core_stats_rx_dropped_inc(skb->dev);
- 		else
- 			dev_core_stats_rx_nohandler_inc(skb->dev);
--		kfree_skb_reason(skb, SKB_DROP_REASON_UNHANDLED_PROTO);
-+		kfree_skb_reason(skb, drop_reason);
- 		/* Jamal, now you will not able to escape explaining
- 		 * me how you were going to use this. :-)
- 		 */
-diff --git a/net/ipv4/ip_input.c b/net/ipv4/ip_input.c
-index 9db51472c1e0f..29d7afaa1f583 100644
---- a/net/ipv4/ip_input.c
-+++ b/net/ipv4/ip_input.c
-@@ -205,6 +205,12 @@ void ip_protocol_deliver_rcu(struct net *net, struct sk_buff *skb, int protocol)
- 		ret = INDIRECT_CALL_2(ipprot->handler, tcp_v4_rcv, udp_rcv,
- 				      skb);
- 		if (ret < 0) {
-+			if (unlikely(skb_headroom(skb) > SKB_MAX_RX_HEADROOM)) {
-+				__IP_INC_STATS(net, IPSTATS_MIB_INDISCARDS);
-+				kfree_skb_reason(skb,
-+						 SKB_DROP_REASON_SKB_RX_HEADROOM);
-+				return;
-+			}
- 			protocol = -ret;
- 			goto resubmit;
+diff --git a/drivers/target/iscsi/iscsi_target.c b/drivers/target/iscsi/iscsi_target.c
+index a23553a3d279b..c12373146d4cf 100644
+--- a/drivers/target/iscsi/iscsi_target.c
++++ b/drivers/target/iscsi/iscsi_target.c
+@@ -1005,6 +1005,7 @@ int iscsit_setup_scsi_cmd(struct iscsit_conn *conn, struct iscsit_cmd *cmd,
+ 	int data_direction, payload_length;
+ 	struct iscsi_ecdb_ahdr *ecdb_ahdr;
+ 	struct iscsi_scsi_req *hdr;
++	u16 ahslength, cdb_length;
+ 	int iscsi_task_attr;
+ 	unsigned char *cdb;
+ 	int sam_task_attr;
+@@ -1118,14 +1119,27 @@ int iscsit_setup_scsi_cmd(struct iscsit_conn *conn, struct iscsit_cmd *cmd,
+ 				ISCSI_REASON_CMD_NOT_SUPPORTED, buf);
  		}
-diff --git a/net/ipv6/ip6_input.c b/net/ipv6/ip6_input.c
-index 54fc4b0eb57ba..e6e71f6f60b28 100644
---- a/net/ipv6/ip6_input.c
-+++ b/net/ipv6/ip6_input.c
-@@ -438,6 +438,10 @@ void ip6_protocol_deliver_rcu(struct net *net, struct sk_buff *skb, int nexthdr,
- 		ret = INDIRECT_CALL_2(ipprot->handler, tcp_v6_rcv, udpv6_rcv,
- 				      skb);
- 		if (ret > 0) {
-+			if (unlikely(skb_headroom(skb) > SKB_MAX_RX_HEADROOM)) {
-+				SKB_DR_SET(reason, SKB_RX_HEADROOM);
-+				goto discard;
-+			}
- 			if (ipprot->flags & INET6_PROTO_FINAL) {
- 				/* Not an extension header, most likely UDP
- 				 * encapsulation. Use return value as nexthdr
+ 
+-		cdb = kmalloc(be16_to_cpu(ecdb_ahdr->ahslength) + 15,
+-			      GFP_KERNEL);
++		ahslength = be16_to_cpu(ecdb_ahdr->ahslength);
++		if (!ahslength) {
++			pr_err("Extended CDB AHS with zero length, protocol error.\n");
++			return iscsit_add_reject_cmd(cmd,
++				ISCSI_REASON_PROTOCOL_ERROR, buf);
++		}
++		if (ahslength > (hdr->hlength * 4) - 3) {
++			pr_err("Extended CDB AHS length %u exceeds available PDU buffer.\n",
++			       ahslength);
++			return iscsit_add_reject_cmd(cmd,
++				ISCSI_REASON_PROTOCOL_ERROR, buf);
++		}
++
++		cdb_length = ahslength - 1 + ISCSI_CDB_SIZE;
++
++		cdb = kmalloc(cdb_length, GFP_KERNEL);
+ 		if (cdb == NULL)
+ 			return iscsit_add_reject_cmd(cmd,
+ 				ISCSI_REASON_BOOKMARK_NO_RESOURCES, buf);
+ 		memcpy(cdb, hdr->cdb, ISCSI_CDB_SIZE);
+-		memcpy(cdb + ISCSI_CDB_SIZE, ecdb_ahdr->ecdb,
+-		       be16_to_cpu(ecdb_ahdr->ahslength) - 1);
++		memcpy(cdb + ISCSI_CDB_SIZE, ecdb_ahdr->ecdb, cdb_length - ISCSI_CDB_SIZE);
+ 	}
+ 
+ 	data_direction = (hdr->flags & ISCSI_FLAG_CMD_WRITE) ? DMA_TO_DEVICE :
 -- 
 2.53.0
 
