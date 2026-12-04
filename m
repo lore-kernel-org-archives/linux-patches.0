@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381095;
-	b=Tr79Ax8b+Vxk00Sn2+rZ2KE2SIN1Q8EXALi5gMZh22P0YnclRT5mzZW6XIOmzH1okS7T
-	 Dl0XKd9THNZtKq1os/h70o1m3SXkLRuanpPByXgf5388ZepAdBql3GfIxxL9uiliK6oA8
-	 fdfmYknLeeMQPybbASJ+CJcBeYGLBL3VhfFF/fNvtDTnnbcw369cIytYpUXb0fycIsnUB
-	 1k2Nc4fBCYXUnHahsXm7xj4sDabYUhGrBif02djHsBeXQCBpNHlbt2zg+UuLyMoQRuBUy
-	 ADBfwZaAZc9KwCtJdXWsm67g5hK2nk67lk5sEFlDnXp77Dv2Yl9/51nxSUf91SMFGeQ==
+	t=1796381097;
+	b=y2H0y1GoG+TVs8reOdHCaDU+30jimleOM1DbtzyKFIhn6OKComjmmwRzHGlLNEjZdZkm
+	 IjPfP7ZhANvjqYnxo1laXsNqDTciVFljMDIuXjOSoxs6R9NU3DvsjwTmPis3+A8+drrSb
+	 I7SHqUOuxRWOveW/dC/G6P74mtaVekiDQv7ui/mTnxno0ItSfpXhj+vGqilkRflsJ+7XQ
+	 3sLQS5fNaeWjxYZCpoFNl/BvjAhrrdBGW1WnEmGctQGttUZFLLMdi7yPmuBZc0YSCJbUm
+	 G+dbk7al83Z8cEFo8+3FeMqae6kFCX5VEhkpwiB1mUJzKHnFZGOZ+h4nOOVrcvevV7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381095;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381097;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=9KPH9qBrcWv48LZS2aGWbNH7XCKIAmhZ1ikNfuxsjSk=;
-	b=BSm18EjtZnY3v+wX04d0Q15aMfhpzin/DfWVMosvZBS8IYb4rJ9T1cq15m4kL2e1Dvwr
-	 ZLrtA3vsQ0g0qmb+spPiZSnalaCHk5VWERMrKv29Hs6FHcbjF4wnFM9Naz0eKdysto6VW
-	 gfLwFSH8RFiwVM4/4I8+VB2iCZKYrqwLcU5cUufII35WHucssCXsdO0eTK/Y0Lo7eGcHR
-	 kHZLnWo7shdJEjoCWK0YOwwK7qJOvbfFJkIy1RZbMlyPswJwswmjYFlAvjngx/IwsP4jP
-	 cUX3bKRXhaIPX2HeGtl7c7FzTkK93P6KvOI0n8WOazOpvO9TqCDWGgSELiAcGOXap9A==
+	bh=aEp4pRj7mr0TLj3YYhG9XSg6W5bbKANg39kmJQAVJaQ=;
+	b=dkCMvADIaNFlqwtX9LaIkbjrHTXR4wzsx5c1xBigv6Xh58QwV1RV/TXgvQKeuKUnDM2B
+	 UncpD/5gsxNVJ62JEPi/d0o4hC188yAgAgW2Tm0OkNaLXBfUrzNGVHw+MVAt5/oSTmMsc
+	 O2MU6pSTz7yth/eHeps+JM2lwaAuouR3mj2YCAruLw7yR8vdbd+EIdJrvFX/QNg6LgKjh
+	 wXggoqbJvZECUC81yz52LV0KKFOqj97ckJV7rBe62sYB1M3eYpWJ7g6GU/hoGkKTn1cKn
+	 EC3KQvUDQeIVpKMoLFrAyMEfK6SCUjuCBkNsDpstPGWjWpIGaZeAJUIfj4zAuKsrltg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nUh3swxB;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IvBKoL1l;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C965606A32C;
-	Fri,  4 Dec 2026 10:44:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27458606A322;
+	Fri,  4 Dec 2026 10:44:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nUh3swxB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 540A71F000C2;
-	Fri,  4 Dec 2026 10:44:54 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IvBKoL1l
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96DBC1F000C2;
+	Fri,  4 Dec 2026 10:44:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381094;
-	bh=9KPH9qBrcWv48LZS2aGWbNH7XCKIAmhZ1ikNfuxsjSk=;
+	s=korg; t=1796381097;
+	bh=aEp4pRj7mr0TLj3YYhG9XSg6W5bbKANg39kmJQAVJaQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nUh3swxB7sWBtSCtY1lYpE+EEElRCHrQXK4lObu5MGaT3ejcior3TVxHO/6E6jz2g
-	 YZwPi3RgpzF1VFdzjaS0woU8Opji2jBzK4hh//q2NdPNDS4pV+yVHF3EK8vlnTP3tl
-	 NO6naAAVK/2LxBwMSWZ+W2ZlT7FljuOJsbBn408o=
+	b=IvBKoL1l2QKDOVihSJ4fGfSSMZZkv+uTTBE56q45w39glslmqHWvIWIlkFpAgOw5T
+	 mqQ/i35rO20zc+0V3IN2p1jeTSudwAVbOeLISrAF4Ytuy8kXlmMBd80tLQYp+wlkSe
+	 nRdsHvU8A+4jm+B3Bh9JbPX/F/wJUNwz4n5GdPZg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Mason <mason@kernel.org>,
-	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>,
-	Lance Yang <lance.yang@linux.dev>,
-	Pedro Falcato <pfalcato@suse.de>,
-	"David Hildenbrand (Arm)" <david@kernel.org>
-Subject: [PATCH 7.3 556/742] mm/mmu_gather: flush pending references early before the folio limit
-Date: Fri,  4 Dec 2026 19:07:00 +0900
-Message-ID: <20261204100649.918876417@linuxfoundation.org>
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Gautam Menghani <gautam@linux.ibm.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>
+Subject: [PATCH 7.3 530/742] KVM: PPC: Book3S HV: Ensure that calls to idr_alloc are synchronized
+Date: Fri,  4 Dec 2026 19:06:34 +0900
+Message-ID: <20261204100649.250340675@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -70,105 +68,97 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: David Hildenbrand (Arm) <david@kernel.org>
+From: Gautam Menghani <gautam@linux.ibm.com>
 
-commit 317bd7d28b248fd4d4e14614d7c30b17a36ef4d7 upstream.
+commit d8c6ab0aeeca7cc2adfcf0ce1f796c6a86314ec0 upstream.
 
-When a task zaps mappings (e.g., MADV_DONTNEED), it can drop the PT lock
-and defer dropping the folio references. In the meantime, page faults
-can refault pagecache folios, creating more references for the same
-folios. These deferred references can build up over multiple VMAs.
+Calls to idr_alloc() in __prealloc_nested() are not currently synchronized.
+According to the documentation [1], the caller should provide their own
+locking to prevent concurrent modifications to the idr to prevent bugs.
 
-Let's just request a flush after enqueueing folios whose refcount reached
-a certain threshold. Start flushing well before new references are refused,
-regardless of the caller's privileges.
+__prealloc_nested() calls idr_alloc() with GFP_KERNEL which can
+sleep and mmu_lock is a spinlock. So idr_alloc() cannot be moved under
+mmu_lock. In such cases the idr Documentation says:
+    If you need to take a lock while allocating a new ID from the IDR,
+    you may need to pass a restrictive set of GFP flags, which can lead
+    to the IDR being unable to allocate memory.  To work around this,
+    you can call idr_preload() before taking the lock, and then
+    idr_preload_end() after the allocation.
 
-When returning "true" from __tlb_remove_folio_pages_size(), PTE zapping
-will flush the TLB before dropping the PT lock, but drop the references
-afterwards. Refaults can still race with that, but flushing early reduces
-the risk of letting others hit the limit.
+Hence preload the idr memory with idr_preload() before taking mmu_lock,
+which allows us to use idr_alloc(..., GFP_NOWAIT) under the spinlock.
 
-This is a temporary measure until we have something better.
+This also allows to kill __prealloc_nested() and __add_nested(), as they
+are not needed anymore with idr_preload().
 
-Reported-by: Chris Mason <mason@kernel.org>
-Fixes: 800d8c63b2e9 ("shmem: add huge pages support")
-Fixes: 99cb0dbd47a1 ("mm,thp: add read-only THP support for (non-shmem) FS")
-Fixes: 793917d997df ("mm/readahead: Add large folio readahead")
-Cc: stable@vger.kernel.org
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-Reviewed-by: Lance Yang <lance.yang@linux.dev>
-Reviewed-by: Pedro Falcato <pfalcato@suse.de>
-Link: https://patch.msgid.link/20261112-refcount_overflow_stable-v4-3-ad3deef0bd23@kernel.org
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+[1]: lib/idr.c
+
+Fixes: c0f00a18e2a8 ("KVM: PPC: Book3S HV Nested: Change nested guest lookup to use idr")
+Cc: stable@vger.kernel.org # 5.19+
+Co-developed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+Signed-off-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+Signed-off-by: Gautam Menghani <gautam@linux.ibm.com>
+Signed-off-by: Madhavan Srinivasan <maddy@linux.ibm.com>
+Link: https://patch.msgid.link/20261012082922.218799-2-gautam@linux.ibm.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- include/asm-generic/tlb.h |    4 ++--
- include/linux/mm.h        |    1 +
- mm/memory.c               |    4 ++--
- mm/mmu_gather.c           |   10 ++++++----
- 4 files changed, 11 insertions(+), 8 deletions(-)
+ arch/powerpc/kvm/book3s_hv_nested.c |   34 ++++++++++------------------------
+ 1 file changed, 10 insertions(+), 24 deletions(-)
 
---- a/include/asm-generic/tlb.h
-+++ b/include/asm-generic/tlb.h
-@@ -78,8 +78,8 @@
-  *  - __tlb_remove_folio_pages_size()
-  *
-  *    __tlb_remove_folio_pages_size() is the basic primitive that queues pages
-- *    for freeing. It will return a boolean indicating if the queue is (now)
-- *    full and a call to tlb_flush_mmu() is required.
-+ *    for freeing. It returns true when a call to tlb_flush_mmu() is required,
-+ *    either because the queue is full or a folio is near its refcount limit.
-  *
-  *    tlb_remove_page() and tlb_remove_page_size() imply the call to
-  *    tlb_flush_mmu() when required and has no return value.
---- a/include/linux/mm.h
-+++ b/include/linux/mm.h
-@@ -2111,6 +2111,7 @@ vm_fault_t finish_fault(struct vm_fault
- /* Leave separate reserves for administrators and concurrent reference gains. */
- #define FOLIO_REF_COUNT_LIMIT		(INT_MAX - (1U << 26))
- #define FOLIO_REF_COUNT_ADMIN_LIMIT	(INT_MAX - (1U << 25))
-+#define FOLIO_REF_COUNT_FLUSH_LIMIT	(INT_MAX - (1U << 27))
+--- a/arch/powerpc/kvm/book3s_hv_nested.c
++++ b/arch/powerpc/kvm/book3s_hv_nested.c
+@@ -702,20 +702,6 @@ static struct kvm_nested_guest *__find_n
+ 	return idr_find(&kvm->arch.kvm_nested_guest_idr, lpid);
+ }
  
- bool folio_ref_count_over_limit_slowpath(const struct folio *folio,
- 		unsigned int ref_count);
---- a/mm/memory.c
-+++ b/mm/memory.c
-@@ -2113,8 +2113,8 @@ retry:
- 	pte_unmap_unlock(start_pte, ptl);
+-static bool __prealloc_nested(struct kvm *kvm, int lpid)
+-{
+-	if (idr_alloc(&kvm->arch.kvm_nested_guest_idr,
+-				NULL, lpid, lpid + 1, GFP_KERNEL) != lpid)
+-		return false;
+-	return true;
+-}
+-
+-static void __add_nested(struct kvm *kvm, int lpid, struct kvm_nested_guest *gp)
+-{
+-	if (idr_replace(&kvm->arch.kvm_nested_guest_idr, gp, lpid))
+-		WARN_ON(1);
+-}
+-
+ static void __remove_nested(struct kvm *kvm, int lpid)
+ {
+ 	idr_remove(&kvm->arch.kvm_nested_guest_idr, lpid);
+@@ -862,21 +848,21 @@ struct kvm_nested_guest *kvmhv_get_neste
+ 	if (!newgp)
+ 		return NULL;
  
- 	/*
--	 * If we forced a TLB flush (either due to running out of
--	 * batch buffers or because we needed to flush dirty TLB
-+	 * If we forced a TLB flush (either to release batched
-+	 * references or because we needed to flush dirty TLB
- 	 * entries before releasing the ptl), free the batched
- 	 * memory too. Come back again if we didn't do everything.
- 	 */
---- a/mm/mmu_gather.c
-+++ b/mm/mmu_gather.c
-@@ -179,10 +179,7 @@ static bool __tlb_remove_folio_pages_siz
- #endif
- 
- 	batch = tlb->active;
--	/*
--	 * Add the page and check if we are full. If so
--	 * force a flush.
--	 */
-+	/* Add the pages before deciding whether we need to flush. */
- 	if (likely(nr_pages == 1)) {
- 		batch->encoded_pages[batch->nr++] = encode_page(page, flags);
- 	} else {
-@@ -190,6 +187,11 @@ static bool __tlb_remove_folio_pages_siz
- 		batch->encoded_pages[batch->nr++] = encode_page(page, flags);
- 		batch->encoded_pages[batch->nr++] = encode_nr_pages(nr_pages);
+-	if (!__prealloc_nested(kvm, l1_lpid)) {
+-		kvmhv_release_nested(newgp);
+-		return NULL;
+-	}
+-
++	idr_preload(GFP_KERNEL);
+ 	spin_lock(&kvm->mmu_lock);
+ 	gp = __find_nested(kvm, l1_lpid);
+ 	if (!gp) {
+-		__add_nested(kvm, l1_lpid, newgp);
+-		++newgp->refcnt;
+-		gp = newgp;
+-		newgp = NULL;
++		if (idr_alloc(&kvm->arch.kvm_nested_guest_idr, newgp,
++			      l1_lpid, l1_lpid + 1, GFP_NOWAIT) >= 0) {
++			++newgp->refcnt;
++			gp = newgp;
++			newgp = NULL;
++		}
  	}
-+	/* Flush pending references well before new references are refused. */
-+	if (unlikely((unsigned int)folio_ref_count(page_folio(page)) >=
-+		     FOLIO_REF_COUNT_FLUSH_LIMIT))
-+		return true;
-+
- 	/*
- 	 * Make sure that we can always add another "page" + "nr_pages",
- 	 * requiring two entries instead of only a single one.
+-	++gp->refcnt;
++	if (gp)
++		++gp->refcnt;
+ 	spin_unlock(&kvm->mmu_lock);
++	idr_preload_end();
+ 
+ 	if (newgp)
+ 		kvmhv_release_nested(newgp);
 
 
