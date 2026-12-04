@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382281;
-	b=t8S8gm3XlvRNPjg8X/CttAJ+YeVi/rkBtr7IqnFNcKBtjI/kVhiREZIAb9tmZE4sNri9
-	 BfSI6BeHLPEI9cvlspma1N/3P3RxFiq14ZEjhuRewCaGJivaRIww7I96X97KARTwSjxKr
-	 vOKt3nDfaTJ2Cwvjy6k915nhK/jSt6x3Uu2GA5P9fb/kW5zFDfszfppv64q+gqUk+Gak2
-	 RB/G5GHnX2OQqX3JGDeEbuf0u6MMfQAnT7By35Ubx1VGORMl3brJ2IH7SGgFnwoPoOPFP
-	 3bvAN6AhwtPQPnvlWuH4gqqnytX8jf18uEHPBw4Kz4kkCXHD+QRv3YaIb4IOJ0iIwZQ==
+	t=1796382283;
+	b=w1WI+7XyZto9bP4PVZiuQotMmvN2r7gCxtDeThxgz/2hp/pBVRsT96OzkzBe0LHXWaWp
+	 Jh1WdvNMYUjJ7yFs5ArMRbOk/m5s0d9caKtQzVVIwTFGnaEmq65oU5apuW746kAZE7JHU
+	 ZZe4P8sseqNOo4u+5RI0xoFI2JHnPImDInvaFTnIY4ZW4Jsfl0Tt2i1FAuvoU+jw2AEGB
+	 tkcmtn8pUlU/9Q4MaHjC7wfRecpActspbt7CoPgSztES6NqP0WsFJEZaNVazdKQAbF1yV
+	 S82fhzhWome0C0dC2iTsS7gYcY29Kgb6jeX2XvuT5/Uzf/Z2nZQPa25wgFSFaED3Cvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382281;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382283;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=AE8UvyEV4SfzacZtar3mHzuR3dEdJKjZhNOaGRbYUYY=;
-	b=SI1wea1OuGR5j+qkCvuzrrWI50PUCNGvATsR+4me0J3TVL1UQBwxXMzzpjE02/Vyuq/2
-	 tK2stgrlWtt3ibSe/L0Ur6R/J/0AW57RTd8/ZW9GBFWIcB1dWZMEOaChzfowO03dilf0r
-	 rtOhwzzAsEsfD9rl873BD+UDVlHgT1i7P0rLphaFYOoq8c2Gzd33NtZ/wMBHj8e0d2Abc
-	 mBQSumVek5G9aIR8uRWfGMmdUu70bhHyByIfVqDB0bkbQeG164gR2OumfOH/c+BMNQfSS
-	 AhkHfxpFHOc0W1esQqfYZcH9UDOhANKIbtK9X6m2zfUEuFF7avc7PcdbT5MsPjZ25eA==
+	bh=SDedzo8ZnbKKIEp2eQtl9dGDfyQiapJZ/zdYUCqjrro=;
+	b=erQZz+jNqHO8pszOkLPVn+xv5T1FhjKP1Nh7SIn1Yf7pHH7Fnkfu4QE2l+R3j7+AVI5C
+	 SZK9rOOkNIz9WhShR3WQzRsVTIOvRl/Zm0geVilPlgi9CTuSeH9xcWYs2U3+w1wHZhp/2
+	 rv2IJo9+1LSYfCDHX5iZSfLRqwWskI2F3oP991iVU7hwJqWEzvlJAeARPbvFPHE9GxWdf
+	 NRa2UeGIGE1PjpjpYTARlzWo3dVYxZ33D2Ea5ynVMnxsJiKCRLJSmdDAu0nuuQTiBN9K2
+	 lgLcva6jkfyaP1EoaIKhoaD3+1PyLxS6xLDdX/Umwqq1m1NqRMOS7ieVAz6punQ3H9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=F1zsqUEC;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N9JdAAFy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E220606A32D;
-	Fri,  4 Dec 2026 11:04:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0650606A322;
+	Fri,  4 Dec 2026 11:04:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=F1zsqUEC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64B0F1F000C2;
-	Fri,  4 Dec 2026 11:04:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N9JdAAFy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A93C1F000CE;
+	Fri,  4 Dec 2026 11:04:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382281;
-	bh=AE8UvyEV4SfzacZtar3mHzuR3dEdJKjZhNOaGRbYUYY=;
+	s=korg; t=1796382283;
+	bh=SDedzo8ZnbKKIEp2eQtl9dGDfyQiapJZ/zdYUCqjrro=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=F1zsqUECs4U6QCXvTXqvwn49zXJZV/Rgq4TAJDL61/Qsl5cTTI0tqy6UFsv1K1gb9
-	 9BuXk7zK7gx17qywZ0JHTKvOif4LlH5KV25wu1Ox/mqTaUh+wgxQt7vLyTGDMGjgOi
-	 VB1NHv1QR9r1X3UzKFDvJ3juJqbTKdwx8BqynYiM=
+	b=N9JdAAFynJ/rC4GwCRHkUGDxM/pC0IO7+hXbWamMZHEwvWsa7ABL9zfMAwkN659dd
+	 qGQ95tNtO6NSXHhns/0AhYZOxhyfQCya9OL6m5JNWm+z0ftOAZ2UTvdgPTuyddeYcc
+	 8rXnF9USNgcYZi3ZaJ311HWIsgDCdujUW8+v+zWk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Yunfeng Li <yunfeng.li.nb@gmail.com>,
 	Zack Rusin <zack.rusin@broadcom.com>,
 	Maaz Mombasawala <maaz.mombasawala@broadcom.com>
-Subject: [PATCH 6.18 386/703] drm/vmwgfx: validate command body sizes before parsing
-Date: Fri,  4 Dec 2026 19:04:45 +0900
-Message-ID: <20261204100638.110047540@linuxfoundation.org>
+Subject: [PATCH 6.18 387/703] drm/vmwgfx: validate GB-only cursor command limits
+Date: Fri,  4 Dec 2026 19:04:46 +0900
+Message-ID: <20261204100638.135051333@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -69,659 +70,70 @@ Content-Transfer-Encoding: 8bit
 
 From: Zack Rusin <zack.rusin@broadcom.com>
 
-commit 06069d6d650dbef746eb933e2f4fbfc686b6d330 upstream.
+commit 6baeb251d709d5f31f2a0ae89ca5ca054d0e04e7 upstream.
 
-vmw_cmd_check verifies that a command's declared size fits in the
-submitted buffer, but handlers can access fields beyond the declared
-body. A truncated body can therefore cause relocations to target the
-next command. Applying those relocations after validation can change
-an already validated command ID and bypass command restrictions.
+Guest-backed devices without cursor MOB support define cursor images with
+SVGA_CMD_DEFINE_ALPHA_CURSOR. SVGA_REG_CURSOR_MAX_DIMENSION belongs to the
+cursor MOB register class and reads as zero on devices that do not expose
+that class. Applying this register to GB-only cursors rejects every
+nonempty image submitted by KMS clients, leaving Xorg without a hardware
+cursor.
 
-Legacy query conversion can also overwrite the next command, while
-texture-state parsing can access fields beyond a truncated final record.
+The submission transport also limits the command size. A 96x96 image fits
+the 40 KiB FIFO image limit, but exceeds the 32 KiB command-buffer limit
+and causes a device command error when submitted through that transport.
 
-Check each handler's minimum body size before accessing command fields.
-Use the common prefix for shared handlers to preserve shorter command
-variants, and reject texture-state arrays containing incomplete records.
+Validate GB-only images against SVGA_MAX_CURSOR_CMD_DIMENSION and
+SVGA_MAX_CURSOR_CMD_BYTES. For command-buffer submission, also bound the
+whole command by SVGA_CB_MAX_COMMAND_SIZE, including its header. Calculate
+the image byte count in 64 bits and keep the register-based dimension and
+MOB size checks for MOB cursors.
 
-Fixes: fb1d9738ca05 ("drm/vmwgfx: Add DRM driver for VMware Virtual GPU")
+Fixes: d5ed8749168a ("drm/vmwgfx: enforce cursor size limits for MOB cursors")
 Cc: stable@vger.kernel.org
+Reported-by: Yunfeng Li <yunfeng.li.nb@gmail.com>
+Closes: https://patch.msgid.link/20260830151619.2452307-1-yunfeng.li.nb@gmail.com
+Assisted-by: LLM
 Signed-off-by: Zack Rusin <zack.rusin@broadcom.com>
 Reviewed-by: Maaz Mombasawala <maaz.mombasawala@broadcom.com>
-Link: https://patch.msgid.link/20261111193836.3161904-1-zack.rusin@broadcom.com
+Tested-by: fausten <yunfeng.li.nb@gmail.com>
+Link: https://patch.msgid.link/20261027211729.646988-3-zack.rusin@broadcom.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c |  200 ++++++++++++++++++++++++++++++++
- 1 file changed, 200 insertions(+)
+ drivers/gpu/drm/vmwgfx/vmwgfx_cursor_plane.c |   23 +++++++++++++++++++++--
+ 1 file changed, 21 insertions(+), 2 deletions(-)
 
---- a/drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c
-+++ b/drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c
-@@ -565,6 +565,29 @@ static int vmw_cmd_ok(struct vmw_private
- }
- 
- /**
-+ * vmw_cmd_body_fits - Check that a command body covers what a handler reads
-+ *
-+ * @header: Pointer to the command header in the command stream.
-+ * @size: Number of body bytes that the command handler interprets.
-+ *
-+ * vmw_cmd_check() only verifies that @header->size fits into the submitted
-+ * command buffer. A handler that reads past the declared body reads the next
-+ * command, which is verified separately. A relocation recorded there would
-+ * rewrite the already verified command after verification has finished.
-+ *
-+ * Return: true if the body is at least @size bytes, false otherwise.
-+ */
-+static bool vmw_cmd_body_fits(const SVGA3dCmdHeader *header, size_t size)
-+{
-+	if (likely(header->size >= size))
-+		return true;
+--- a/drivers/gpu/drm/vmwgfx/vmwgfx_cursor_plane.c
++++ b/drivers/gpu/drm/vmwgfx/vmwgfx_cursor_plane.c
+@@ -785,8 +785,27 @@ int vmw_cursor_plane_atomic_check(struct
+ 				 "surface not suitable for cursor\n");
+ 			return -EINVAL;
+ 		}
+-	} else if (update_type == VMW_CURSOR_UPDATE_GB_ONLY ||
+-		   update_type == VMW_CURSOR_UPDATE_MOB) {
++	} else if (update_type == VMW_CURSOR_UPDATE_GB_ONLY) {
++		u64 image_size = (u64)new_state->crtc_w *
++				 new_state->crtc_h * sizeof(u32);
++		u32 max_size = SVGA_MAX_CURSOR_CMD_BYTES;
 +
-+	VMW_DEBUG_USER("SVGA3D command %u: body size %u is smaller than %zu.\n",
-+		       header->id, header->size, size);
-+	return false;
-+}
++		/* The command-buffer limit includes the define-cursor header. */
++		if (vmw->cman)
++			max_size = min_t(u32, max_size,
++					 SVGA_CB_MAX_COMMAND_SIZE -
++					 sizeof(struct vmw_svga_fifo_cmd_define_cursor));
 +
-+/**
-  * vmw_resources_reserve - Reserve all resources on the sw_context's resource
-  * list.
-  *
-@@ -810,6 +833,9 @@ static int vmw_cmd_cid_check(struct vmw_
- 	VMW_DECLARE_CMD_VAR(*cmd, uint32_t) =
- 		container_of(header, typeof(*cmd), header);
- 
-+	if (!vmw_cmd_body_fits(header, sizeof(cmd->body)))
-+		return -EINVAL;
-+
- 	return vmw_cmd_res_check(dev_priv, sw_context, vmw_res_context,
- 				 VMW_RES_DIRTY_SET, user_context_converter,
- 				 &cmd->body, NULL);
-@@ -853,6 +879,8 @@ static int vmw_cmd_set_render_target_che
- 	int ret;
- 
- 	cmd = container_of(header, typeof(*cmd), header);
-+	if (!vmw_cmd_body_fits(header, sizeof(cmd->body)))
-+		return -EINVAL;
- 
- 	if (cmd->body.type >= SVGA3D_RT_MAX) {
- 		VMW_DEBUG_USER("Illegal render target type %u.\n",
-@@ -898,6 +926,8 @@ static int vmw_cmd_surface_copy_check(st
- 	int ret;
- 
- 	cmd = container_of(header, typeof(*cmd), header);
-+	if (!vmw_cmd_body_fits(header, sizeof(cmd->body)))
-+		return -EINVAL;
- 
- 	ret = vmw_cmd_res_check(dev_priv, sw_context, vmw_res_surface,
- 				VMW_RES_DIRTY_NONE, user_surface_converter,
-@@ -918,6 +948,9 @@ static int vmw_cmd_buffer_copy_check(str
- 	int ret;
- 
- 	cmd = container_of(header, typeof(*cmd), header);
-+	if (!vmw_cmd_body_fits(header, sizeof(cmd->body)))
-+		return -EINVAL;
-+
- 	ret = vmw_cmd_res_check(dev_priv, sw_context, vmw_res_surface,
- 				VMW_RES_DIRTY_NONE, user_surface_converter,
- 				&cmd->body.src, NULL);
-@@ -937,6 +970,9 @@ static int vmw_cmd_pred_copy_check(struc
- 	int ret;
- 
- 	cmd = container_of(header, typeof(*cmd), header);
-+	if (!vmw_cmd_body_fits(header, sizeof(cmd->body)))
-+		return -EINVAL;
-+
- 	ret = vmw_cmd_res_check(dev_priv, sw_context, vmw_res_surface,
- 				VMW_RES_DIRTY_NONE, user_surface_converter,
- 				&cmd->body.srcSid, NULL);
-@@ -956,6 +992,9 @@ static int vmw_cmd_stretch_blt_check(str
- 	int ret;
- 
- 	cmd = container_of(header, typeof(*cmd), header);
-+	if (!vmw_cmd_body_fits(header, sizeof(cmd->body)))
-+		return -EINVAL;
-+
- 	ret = vmw_cmd_res_check(dev_priv, sw_context, vmw_res_surface,
- 				VMW_RES_DIRTY_NONE, user_surface_converter,
- 				&cmd->body.src.sid, NULL);
-@@ -974,6 +1013,9 @@ static int vmw_cmd_blt_surf_screen_check
- 	VMW_DECLARE_CMD_VAR(*cmd, SVGA3dCmdBlitSurfaceToScreen) =
- 		container_of(header, typeof(*cmd), header);
- 
-+	if (!vmw_cmd_body_fits(header, sizeof(cmd->body)))
-+		return -EINVAL;
-+
- 	return vmw_cmd_res_check(dev_priv, sw_context, vmw_res_surface,
- 				 VMW_RES_DIRTY_NONE, user_surface_converter,
- 				 &cmd->body.srcImage.sid, NULL);
-@@ -986,6 +1028,9 @@ static int vmw_cmd_present_check(struct
- 	VMW_DECLARE_CMD_VAR(*cmd, SVGA3dCmdPresent) =
- 		container_of(header, typeof(*cmd), header);
- 
-+	if (!vmw_cmd_body_fits(header, sizeof(cmd->body)))
-+		return -EINVAL;
-+
- 	return vmw_cmd_res_check(dev_priv, sw_context, vmw_res_surface,
- 				 VMW_RES_DIRTY_NONE, user_surface_converter,
- 				 &cmd->body.sid, NULL);
-@@ -1243,6 +1288,8 @@ static int vmw_cmd_dx_define_query(struc
- 		return -EINVAL;
- 
- 	cmd = container_of(header, typeof(*cmd), header);
-+	if (!vmw_cmd_body_fits(header, sizeof(cmd->body)))
-+		return -EINVAL;
- 
- 	if (cmd->body.type <  SVGA3D_QUERYTYPE_MIN ||
- 	    cmd->body.type >= SVGA3D_QUERYTYPE_MAX)
-@@ -1280,6 +1327,8 @@ static int vmw_cmd_dx_bind_query(struct
- 		return -EINVAL;
- 
- 	cmd = container_of(header, typeof(*cmd), header);
-+	if (!vmw_cmd_body_fits(header, sizeof(cmd->body)))
-+		return -EINVAL;
- 
- 	/*
- 	 * Look up the buffer pointed to by q.mobid, put it on the relocation
-@@ -1310,6 +1359,9 @@ static int vmw_cmd_begin_gb_query(struct
- 	VMW_DECLARE_CMD_VAR(*cmd, SVGA3dCmdBeginGBQuery) =
- 		container_of(header, typeof(*cmd), header);
- 
-+	if (!vmw_cmd_body_fits(header, sizeof(cmd->body)))
-+		return -EINVAL;
-+
- 	return vmw_cmd_res_check(dev_priv, sw_context, vmw_res_context,
- 				 VMW_RES_DIRTY_SET, user_context_converter,
- 				 &cmd->body.cid, NULL);
-@@ -1329,6 +1381,9 @@ static int vmw_cmd_begin_query(struct vm
- 	VMW_DECLARE_CMD_VAR(*cmd, SVGA3dCmdBeginQuery) =
- 		container_of(header, typeof(*cmd), header);
- 
-+	if (!vmw_cmd_body_fits(header, sizeof(cmd->body)))
-+		return -EINVAL;
-+
- 	if (unlikely(dev_priv->has_mob)) {
- 		VMW_DECLARE_CMD_VAR(gb_cmd, SVGA3dCmdBeginGBQuery);
- 
-@@ -1364,6 +1419,9 @@ static int vmw_cmd_end_gb_query(struct v
- 	int ret;
- 
- 	cmd = container_of(header, typeof(*cmd), header);
-+	if (!vmw_cmd_body_fits(header, sizeof(cmd->body)))
-+		return -EINVAL;
-+
- 	ret = vmw_cmd_cid_check(dev_priv, sw_context, header);
- 	if (unlikely(ret != 0))
- 		return ret;
-@@ -1394,6 +1452,9 @@ static int vmw_cmd_end_query(struct vmw_
- 	int ret;
- 
- 	cmd = container_of(header, typeof(*cmd), header);
-+	if (!vmw_cmd_body_fits(header, sizeof(cmd->body)))
-+		return -EINVAL;
-+
- 	if (dev_priv->has_mob) {
- 		VMW_DECLARE_CMD_VAR(gb_cmd, SVGA3dCmdEndGBQuery);
- 
-@@ -1440,6 +1501,9 @@ static int vmw_cmd_wait_gb_query(struct
- 	int ret;
- 
- 	cmd = container_of(header, typeof(*cmd), header);
-+	if (!vmw_cmd_body_fits(header, sizeof(cmd->body)))
-+		return -EINVAL;
-+
- 	ret = vmw_cmd_cid_check(dev_priv, sw_context, header);
- 	if (unlikely(ret != 0))
- 		return ret;
-@@ -1468,6 +1532,9 @@ static int vmw_cmd_wait_query(struct vmw
- 	int ret;
- 
- 	cmd = container_of(header, typeof(*cmd), header);
-+	if (!vmw_cmd_body_fits(header, sizeof(cmd->body)))
-+		return -EINVAL;
-+
- 	if (dev_priv->has_mob) {
- 		VMW_DECLARE_CMD_VAR(gb_cmd, SVGA3dCmdWaitForGBQuery);
- 
-@@ -1637,6 +1704,15 @@ static int vmw_cmd_tex_state(struct vmw_
- 	int ret;
- 
- 	cmd = container_of(header, typeof(*cmd), header);
-+	if (!vmw_cmd_body_fits(header, sizeof(cmd->body)))
-+		return -EINVAL;
-+
-+	/* The loop below must not read a truncated trailing state. */
-+	if ((header->size - sizeof(cmd->body)) % sizeof(*cur_state)) {
-+		VMW_DEBUG_USER("Invalid texture state size %u.\n",
-+			       header->size);
-+		return -EINVAL;
-+	}
- 
- 	ret = vmw_cmd_res_check(dev_priv, sw_context, vmw_res_context,
- 				VMW_RES_DIRTY_SET, user_context_converter,
-@@ -1782,6 +1858,9 @@ static int vmw_cmd_bind_gb_surface(struc
- 	VMW_DECLARE_CMD_VAR(*cmd, SVGA3dCmdBindGBSurface) =
- 		container_of(header, typeof(*cmd), header);
- 
-+	if (!vmw_cmd_body_fits(header, sizeof(cmd->body)))
-+		return -EINVAL;
-+
- 	return vmw_cmd_switch_backup(dev_priv, sw_context, vmw_res_surface,
- 				     user_surface_converter, &cmd->body.sid,
- 				     &cmd->body.mobid, 0);
-@@ -1801,6 +1880,9 @@ static int vmw_cmd_update_gb_image(struc
- 	VMW_DECLARE_CMD_VAR(*cmd, SVGA3dCmdUpdateGBImage) =
- 		container_of(header, typeof(*cmd), header);
- 
-+	if (!vmw_cmd_body_fits(header, sizeof(cmd->body)))
-+		return -EINVAL;
-+
- 	return vmw_cmd_res_check(dev_priv, sw_context, vmw_res_surface,
- 				 VMW_RES_DIRTY_NONE, user_surface_converter,
- 				 &cmd->body.image.sid, NULL);
-@@ -1820,6 +1902,9 @@ static int vmw_cmd_update_gb_surface(str
- 	VMW_DECLARE_CMD_VAR(*cmd, SVGA3dCmdUpdateGBSurface) =
- 		container_of(header, typeof(*cmd), header);
- 
-+	if (!vmw_cmd_body_fits(header, sizeof(cmd->body)))
-+		return -EINVAL;
-+
- 	return vmw_cmd_res_check(dev_priv, sw_context, vmw_res_surface,
- 				 VMW_RES_DIRTY_CLEAR, user_surface_converter,
- 				 &cmd->body.sid, NULL);
-@@ -1839,6 +1924,9 @@ static int vmw_cmd_readback_gb_image(str
- 	VMW_DECLARE_CMD_VAR(*cmd, SVGA3dCmdReadbackGBImage) =
- 		container_of(header, typeof(*cmd), header);
- 
-+	if (!vmw_cmd_body_fits(header, sizeof(cmd->body)))
-+		return -EINVAL;
-+
- 	return vmw_cmd_res_check(dev_priv, sw_context, vmw_res_surface,
- 				 VMW_RES_DIRTY_NONE, user_surface_converter,
- 				 &cmd->body.image.sid, NULL);
-@@ -1859,6 +1947,9 @@ static int vmw_cmd_readback_gb_surface(s
- 	VMW_DECLARE_CMD_VAR(*cmd, SVGA3dCmdReadbackGBSurface) =
- 		container_of(header, typeof(*cmd), header);
- 
-+	if (!vmw_cmd_body_fits(header, sizeof(cmd->body)))
-+		return -EINVAL;
-+
- 	return vmw_cmd_res_check(dev_priv, sw_context, vmw_res_surface,
- 				 VMW_RES_DIRTY_CLEAR, user_surface_converter,
- 				 &cmd->body.sid, NULL);
-@@ -1879,6 +1970,9 @@ static int vmw_cmd_invalidate_gb_image(s
- 	VMW_DECLARE_CMD_VAR(*cmd, SVGA3dCmdInvalidateGBImage) =
- 		container_of(header, typeof(*cmd), header);
- 
-+	if (!vmw_cmd_body_fits(header, sizeof(cmd->body)))
-+		return -EINVAL;
-+
- 	return vmw_cmd_res_check(dev_priv, sw_context, vmw_res_surface,
- 				 VMW_RES_DIRTY_NONE, user_surface_converter,
- 				 &cmd->body.image.sid, NULL);
-@@ -1899,6 +1993,9 @@ static int vmw_cmd_invalidate_gb_surface
- 	VMW_DECLARE_CMD_VAR(*cmd, SVGA3dCmdInvalidateGBSurface) =
- 		container_of(header, typeof(*cmd), header);
- 
-+	if (!vmw_cmd_body_fits(header, sizeof(cmd->body)))
-+		return -EINVAL;
-+
- 	return vmw_cmd_res_check(dev_priv, sw_context, vmw_res_surface,
- 				 VMW_RES_DIRTY_CLEAR, user_surface_converter,
- 				 &cmd->body.sid, NULL);
-@@ -1921,6 +2018,8 @@ static int vmw_cmd_shader_define(struct
- 	struct vmw_resource *ctx;
- 
- 	cmd = container_of(header, typeof(*cmd), header);
-+	if (!vmw_cmd_body_fits(header, sizeof(cmd->body)))
-+		return -EINVAL;
- 
- 	ret = vmw_cmd_res_check(dev_priv, sw_context, vmw_res_context,
- 				VMW_RES_DIRTY_SET, user_context_converter,
-@@ -1960,6 +2059,8 @@ static int vmw_cmd_shader_destroy(struct
- 	struct vmw_resource *ctx;
- 
- 	cmd = container_of(header, typeof(*cmd), header);
-+	if (!vmw_cmd_body_fits(header, sizeof(cmd->body)))
-+		return -EINVAL;
- 
- 	ret = vmw_cmd_res_check(dev_priv, sw_context, vmw_res_context,
- 				VMW_RES_DIRTY_SET, user_context_converter,
-@@ -1999,6 +2100,8 @@ static int vmw_cmd_set_shader(struct vmw
- 	int ret;
- 
- 	cmd = container_of(header, typeof(*cmd), header);
-+	if (!vmw_cmd_body_fits(header, sizeof(cmd->body)))
-+		return -EINVAL;
- 
- 	if (!vmw_shadertype_is_valid(VMW_SM_LEGACY, cmd->body.type)) {
- 		VMW_DEBUG_USER("Illegal shader type %u.\n",
-@@ -2077,6 +2180,8 @@ static int vmw_cmd_set_shader_const(stru
- 	int ret;
- 
- 	cmd = container_of(header, typeof(*cmd), header);
-+	if (!vmw_cmd_body_fits(header, sizeof(cmd->body)))
-+		return -EINVAL;
- 
- 	ret = vmw_cmd_res_check(dev_priv, sw_context, vmw_res_context,
- 				VMW_RES_DIRTY_SET, user_context_converter,
-@@ -2104,6 +2209,9 @@ static int vmw_cmd_bind_gb_shader(struct
- 	VMW_DECLARE_CMD_VAR(*cmd, SVGA3dCmdBindGBShader) =
- 		container_of(header, typeof(*cmd), header);
- 
-+	if (!vmw_cmd_body_fits(header, sizeof(cmd->body)))
-+		return -EINVAL;
-+
- 	return vmw_cmd_switch_backup(dev_priv, sw_context, vmw_res_shader,
- 				     user_shader_converter, &cmd->body.shid,
- 				     &cmd->body.mobid, cmd->body.offsetInBytes);
-@@ -2133,6 +2241,9 @@ vmw_cmd_dx_set_single_constant_buffer(st
- 		return -EINVAL;
- 
- 	cmd = container_of(header, typeof(*cmd), header);
-+	if (!vmw_cmd_body_fits(header, sizeof(cmd->body)))
-+		return -EINVAL;
-+
- 	ret = vmw_cmd_res_check(dev_priv, sw_context, vmw_res_surface,
- 				VMW_RES_DIRTY_NONE, user_surface_converter,
- 				&cmd->body.sid, &res);
-@@ -2186,6 +2297,9 @@ vmw_cmd_dx_set_constant_buffer_offset(st
- 		return -EINVAL;
- 
- 	cmd = container_of(header, typeof(*cmd), header);
-+	if (!vmw_cmd_body_fits(header, sizeof(cmd->body)))
-+		return -EINVAL;
-+
- 	if (cmd->body.slot >= SVGA3D_DX_MAX_CONSTBUFFERS) {
- 		VMW_DEBUG_USER("Illegal const buffer slot %u.\n",
- 			       (unsigned int) cmd->body.slot);
-@@ -2217,6 +2331,9 @@ static int vmw_cmd_dx_set_shader_res(str
- 	u32 num_sr_view = (cmd->header.size - sizeof(cmd->body)) /
- 		sizeof(SVGA3dShaderResourceViewId);
- 
-+	if (!vmw_cmd_body_fits(header, sizeof(cmd->body)))
-+		return -EINVAL;
-+
- 	if ((u64) cmd->body.startView + (u64) num_sr_view >
- 	    (u64) SVGA3D_DX_MAX_SRVIEWS ||
- 	    !vmw_shadertype_is_valid(dev_priv->sm_type, cmd->body.type)) {
-@@ -2252,6 +2369,8 @@ static int vmw_cmd_dx_set_shader(struct
- 		return -EINVAL;
- 
- 	cmd = container_of(header, typeof(*cmd), header);
-+	if (!vmw_cmd_body_fits(header, sizeof(cmd->body)))
-+		return -EINVAL;
- 
- 	if (!vmw_shadertype_is_valid(dev_priv->sm_type, cmd->body.type)) {
- 		VMW_DEBUG_USER("Illegal shader type %u.\n",
-@@ -2309,6 +2428,9 @@ static int vmw_cmd_dx_set_vertex_buffers
- 		return -EINVAL;
- 
- 	cmd = container_of(header, typeof(*cmd), header);
-+	if (!vmw_cmd_body_fits(header, sizeof(cmd->body)))
-+		return -EINVAL;
-+
- 	num = (cmd->header.size - sizeof(cmd->body)) /
- 		sizeof(SVGA3dVertexBuffer);
- 	if ((u64)num + (u64)cmd->body.startBuffer >
-@@ -2360,6 +2482,9 @@ static int vmw_cmd_dx_set_index_buffer(s
- 		return -EINVAL;
- 
- 	cmd = container_of(header, typeof(*cmd), header);
-+	if (!vmw_cmd_body_fits(header, sizeof(cmd->body)))
-+		return -EINVAL;
-+
- 	ret = vmw_cmd_res_check(dev_priv, sw_context, vmw_res_surface,
- 				VMW_RES_DIRTY_NONE, user_surface_converter,
- 				&cmd->body.sid, &res);
-@@ -2395,6 +2520,9 @@ static int vmw_cmd_dx_set_rendertargets(
- 		sizeof(SVGA3dRenderTargetViewId);
- 	int ret;
- 
-+	if (!vmw_cmd_body_fits(header, sizeof(cmd->body)))
-+		return -EINVAL;
-+
- 	if (num_rt_view > SVGA3D_DX_MAX_RENDER_TARGETS) {
- 		VMW_DEBUG_USER("Invalid DX Rendertarget binding.\n");
- 		return -EINVAL;
-@@ -2426,6 +2554,9 @@ static int vmw_cmd_dx_clear_rendertarget
- 		container_of(header, typeof(*cmd), header);
- 	struct vmw_resource *ret;
- 
-+	if (!vmw_cmd_body_fits(header, sizeof(cmd->body)))
-+		return -EINVAL;
-+
- 	ret = vmw_view_id_val_add(sw_context, vmw_view_rt,
- 				  cmd->body.renderTargetViewId);
- 
-@@ -2448,6 +2579,9 @@ static int vmw_cmd_dx_clear_depthstencil
- 		container_of(header, typeof(*cmd), header);
- 	struct vmw_resource *ret;
- 
-+	if (!vmw_cmd_body_fits(header, sizeof(cmd->body)))
-+		return -EINVAL;
-+
- 	ret = vmw_view_id_val_add(sw_context, vmw_view_ds,
- 				  cmd->body.depthStencilViewId);
- 
-@@ -2481,6 +2615,9 @@ static int vmw_cmd_dx_view_define(struct
- 		return -EINVAL;
- 
- 	cmd = container_of(header, typeof(*cmd), header);
-+	if (!vmw_cmd_body_fits(header, sizeof(*cmd) - sizeof(*header)))
-+		return -EINVAL;
-+
- 	if (unlikely(cmd->sid == SVGA3D_INVALID_ID)) {
- 		VMW_DEBUG_USER("Invalid surface id.\n");
- 		return -EINVAL;
-@@ -2529,6 +2666,9 @@ static int vmw_cmd_dx_set_so_targets(str
- 		return -EINVAL;
- 
- 	cmd = container_of(header, typeof(*cmd), header);
-+	if (!vmw_cmd_body_fits(header, sizeof(cmd->body)))
-+		return -EINVAL;
-+
- 	num = (cmd->header.size - sizeof(cmd->body)) / sizeof(SVGA3dSoTarget);
- 
- 	if (num > SVGA3D_DX_MAX_SOTARGETS) {
-@@ -2582,6 +2722,9 @@ static int vmw_cmd_dx_so_define(struct v
- 	if (IS_ERR_OR_NULL(res))
- 		return res ? PTR_ERR(res) : -EINVAL;
- 	cmd = container_of(header, typeof(*cmd), header);
-+	if (!vmw_cmd_body_fits(header, sizeof(*cmd) - sizeof(*header)))
-+		return -EINVAL;
-+
- 	ret = vmw_cotable_notify(res, cmd->defined_id);
- 
- 	return ret;
-@@ -2617,6 +2760,9 @@ static int vmw_cmd_dx_check_subresource(
- 		     offsetof(typeof(*cmd), sid));
- 
- 	cmd = container_of(header, typeof(*cmd), header);
-+	if (!vmw_cmd_body_fits(header, sizeof(cmd->sid)))
-+		return -EINVAL;
-+
- 	return vmw_cmd_res_check(dev_priv, sw_context, vmw_res_surface,
- 				 VMW_RES_DIRTY_NONE, user_surface_converter,
- 				 &cmd->sid, NULL);
-@@ -2658,6 +2804,9 @@ static int vmw_cmd_dx_view_remove(struct
- 	struct vmw_resource *view;
- 	int ret;
- 
-+	if (!vmw_cmd_body_fits(header, sizeof(cmd->body)))
-+		return -EINVAL;
-+
- 	if (!ctx_node)
- 		return -EINVAL;
- 
-@@ -2695,6 +2844,9 @@ static int vmw_cmd_dx_define_shader(stru
- 		container_of(header, typeof(*cmd), header);
- 	int ret;
- 
-+	if (!vmw_cmd_body_fits(header, sizeof(cmd->body)))
-+		return -EINVAL;
-+
- 	if (!ctx_node)
- 		return -EINVAL;
- 
-@@ -2726,6 +2878,9 @@ static int vmw_cmd_dx_destroy_shader(str
- 		container_of(header, typeof(*cmd), header);
- 	int ret;
- 
-+	if (!vmw_cmd_body_fits(header, sizeof(cmd->body)))
-+		return -EINVAL;
-+
- 	if (!ctx_node)
- 		return -EINVAL;
- 
-@@ -2752,6 +2907,9 @@ static int vmw_cmd_dx_bind_shader(struct
- 		container_of(header, typeof(*cmd), header);
- 	int ret;
- 
-+	if (!vmw_cmd_body_fits(header, sizeof(cmd->body)))
-+		return -EINVAL;
-+
- 	if (cmd->body.cid != SVGA3D_INVALID_ID) {
- 		ret = vmw_cmd_res_check(dev_priv, sw_context, vmw_res_context,
- 					VMW_RES_DIRTY_SET,
-@@ -2803,6 +2961,9 @@ static int vmw_cmd_dx_genmips(struct vmw
- 	struct vmw_resource *view;
- 	struct vmw_res_cache_entry *rcache;
- 
-+	if (!vmw_cmd_body_fits(header, sizeof(cmd->body)))
-+		return -EINVAL;
-+
- 	view = vmw_view_id_val_add(sw_context, vmw_view_sr,
- 				   cmd->body.shaderResourceViewId);
- 	if (IS_ERR(view))
-@@ -2836,6 +2997,9 @@ static int vmw_cmd_dx_transfer_from_buff
- 		container_of(header, typeof(*cmd), header);
- 	int ret;
- 
-+	if (!vmw_cmd_body_fits(header, sizeof(cmd->body)))
-+		return -EINVAL;
-+
- 	ret = vmw_cmd_res_check(dev_priv, sw_context, vmw_res_surface,
- 				VMW_RES_DIRTY_NONE, user_surface_converter,
- 				&cmd->body.srcSid, NULL);
-@@ -2861,6 +3025,9 @@ static int vmw_cmd_intra_surface_copy(st
- 	VMW_DECLARE_CMD_VAR(*cmd, SVGA3dCmdIntraSurfaceCopy) =
- 		container_of(header, typeof(*cmd), header);
- 
-+	if (!vmw_cmd_body_fits(header, sizeof(cmd->body)))
-+		return -EINVAL;
-+
- 	if (!(dev_priv->capabilities2 & SVGA_CAP2_INTRA_SURFACE_COPY))
- 		return -EINVAL;
- 
-@@ -2909,6 +3076,9 @@ static int vmw_cmd_clear_uav_uint(struct
- 	} *cmd = container_of(header, typeof(*cmd), header);
- 	struct vmw_resource *ret;
- 
-+	if (!vmw_cmd_body_fits(header, sizeof(cmd->body)))
-+		return -EINVAL;
-+
- 	if (!has_sm5_context(dev_priv))
- 		return -EINVAL;
- 
-@@ -2928,6 +3098,9 @@ static int vmw_cmd_clear_uav_float(struc
- 	} *cmd = container_of(header, typeof(*cmd), header);
- 	struct vmw_resource *ret;
- 
-+	if (!vmw_cmd_body_fits(header, sizeof(cmd->body)))
-+		return -EINVAL;
-+
- 	if (!has_sm5_context(dev_priv))
- 		return -EINVAL;
- 
-@@ -2949,6 +3122,9 @@ static int vmw_cmd_set_uav(struct vmw_pr
- 		sizeof(SVGA3dUAViewId);
- 	int ret;
- 
-+	if (!vmw_cmd_body_fits(header, sizeof(cmd->body)))
-+		return -EINVAL;
-+
- 	if (!has_sm5_context(dev_priv))
- 		return -EINVAL;
- 
-@@ -2981,6 +3157,9 @@ static int vmw_cmd_set_cs_uav(struct vmw
- 		sizeof(SVGA3dUAViewId);
- 	int ret;
- 
-+	if (!vmw_cmd_body_fits(header, sizeof(cmd->body)))
-+		return -EINVAL;
-+
- 	if (!has_sm5_context(dev_priv))
- 		return -EINVAL;
- 
-@@ -3013,6 +3192,9 @@ static int vmw_cmd_dx_define_streamoutpu
- 	} *cmd = container_of(header, typeof(*cmd), header);
- 	int ret;
- 
-+	if (!vmw_cmd_body_fits(header, sizeof(cmd->body)))
-+		return -EINVAL;
-+
- 	if (!has_sm5_context(dev_priv))
- 		return -EINVAL;
- 
-@@ -3044,6 +3226,9 @@ static int vmw_cmd_dx_destroy_streamoutp
- 		SVGA3dCmdDXDestroyStreamOutput body;
- 	} *cmd = container_of(header, typeof(*cmd), header);
- 
-+	if (!vmw_cmd_body_fits(header, sizeof(cmd->body)))
-+		return -EINVAL;
-+
- 	if (!ctx_node) {
- 		DRM_ERROR("DX Context not set.\n");
- 		return -EINVAL;
-@@ -3081,6 +3266,9 @@ static int vmw_cmd_dx_bind_streamoutput(
- 	} *cmd = container_of(header, typeof(*cmd), header);
- 	int ret;
- 
-+	if (!vmw_cmd_body_fits(header, sizeof(cmd->body)))
-+		return -EINVAL;
-+
- 	if (!has_sm5_context(dev_priv))
- 		return -EINVAL;
- 
-@@ -3123,6 +3311,9 @@ static int vmw_cmd_dx_set_streamoutput(s
- 	} *cmd = container_of(header, typeof(*cmd), header);
- 	int ret;
- 
-+	if (!vmw_cmd_body_fits(header, sizeof(cmd->body)))
-+		return -EINVAL;
-+
- 	if (!ctx_node) {
- 		DRM_ERROR("DX Context not set.\n");
- 		return -EINVAL;
-@@ -3175,6 +3366,9 @@ static int vmw_cmd_indexed_instanced_ind
- 		SVGA3dCmdDXDrawIndexedInstancedIndirect body;
- 	} *cmd = container_of(header, typeof(*cmd), header);
- 
-+	if (!vmw_cmd_body_fits(header, sizeof(cmd->body)))
-+		return -EINVAL;
-+
- 	if (!has_sm5_context(dev_priv))
- 		return -EINVAL;
- 
-@@ -3192,6 +3386,9 @@ static int vmw_cmd_instanced_indirect(st
- 		SVGA3dCmdDXDrawInstancedIndirect body;
- 	} *cmd = container_of(header, typeof(*cmd), header);
- 
-+	if (!vmw_cmd_body_fits(header, sizeof(cmd->body)))
-+		return -EINVAL;
-+
- 	if (!has_sm5_context(dev_priv))
- 		return -EINVAL;
- 
-@@ -3209,6 +3406,9 @@ static int vmw_cmd_dispatch_indirect(str
- 		SVGA3dCmdDXDispatchIndirect body;
- 	} *cmd = container_of(header, typeof(*cmd), header);
- 
-+	if (!vmw_cmd_body_fits(header, sizeof(cmd->body)))
-+		return -EINVAL;
-+
- 	if (!has_sm5_context(dev_priv))
- 		return -EINVAL;
++		if (!new_state->crtc_w || !new_state->crtc_h ||
++		    new_state->crtc_w > SVGA_MAX_CURSOR_CMD_DIMENSION ||
++		    new_state->crtc_h > SVGA_MAX_CURSOR_CMD_DIMENSION ||
++		    image_size > max_size) {
++			drm_dbg_kms(&vmw->drm,
++				    "Cursor dimensions (%u, %u) violate command limits\n",
++				    new_state->crtc_w, new_state->crtc_h);
++			return -EINVAL;
++		}
++	} else if (update_type == VMW_CURSOR_UPDATE_MOB) {
+ 		u32 cursor_max_dim =
+ 			vmw_read(vmw, SVGA_REG_CURSOR_MAX_DIMENSION);
  
 
 
