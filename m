@@ -1,52 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382433;
-	b=IPlUMvZwdXLiDsj1qXnzt9U4K2JBO6Kz5Jm9rE/41gxSFGuKBh/7I14Fqh8+PeNxG+tt
-	 cj2apr6woQd+i083iULYRGzn4AuHWU/YyNnGa2v1HEfn4D+DaeK5lwZdEOCR3d++H5H+o
-	 4LEJMzI57PfaXNhuU5C+v6NNjD13CkKUSDopjTuv39t7KmU+Cupeg7XkbxRtvpkbBgXV1
-	 mnF94doXPNkyc8lWspjvHYg1YY1vRaRqTeB32fryBl0K59cX55hFL9sFF+S8Swu4alyRc
-	 DsP++OzsaZUyhApoNUV7yqzplZm4TvPV2c+RDI23ES3mKSGBH0G5vqj+IE0pMIvgPLA==
+	t=1796382436;
+	b=Rm5gzTlsQj4dMcQaoeDEHZ00ZUnRHzihT/akUe6Ex69invXSWPiUjx+tNxZ6mct0PJtT
+	 31FmQrFLeep7nvuj9B2j8LTA2m7ggJksxYt/pjHZ+/Db4Et2SdE7VWQyJsxwiJ8Mk7QeJ
+	 9R9MDsEKEEbYRaCiiS9tMPkhF8VJknwBHovttzHTYLMbQimTBrCQjVDfpO4AxgtX5kykP
+	 gcRNabLtwDMf7SHC9rTy1xWFW3hCp6qFV8tlQi7pv44BT1XwuTOnZoFXzWUiQ2r7FXsiC
+	 ZjXmj406hKQQAI3eWx/nFwqrSzVBDw9C16pga2cy/KIMraohBqhIJoX5//+XeWyXvEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382433;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382436;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=82sN29N+3CBdt6O/Zz9lgDdQ/mKGc8MBpivEtqXTWAk=;
-	b=tPaWLLeobrqLshz9XNtr8Bxv2YbuCKnAQ0ypryxI1kR/zDeA8lojTadwELTwpjc5BWKL
-	 XzfGShYDrNFYIWMp4TU1fIccgS1lwLEIEOaTR3xvVJGbI4AFdJ6o6SNhx8U/KoxCxUuUW
-	 PhvgJzwxMmN76wXnsz8k6MnvtVoc5S1gRYguqxeaiDxrhr1M1Cm4bkJUKoJao3W5Q7wzo
-	 1E1acs/0fQt5MlXuTO2ouD7rNUMyMsMqhS8SodoCUUQtxgnQ5zWGsop1XtgZD6hhqCxYE
-	 uV6Sa1zNBLlbeYtfpuHhOwt1vEopClYUxUkAONejVmYVnT2S5gB70FRUbCdt0DJii7A==
+	bh=sUaKx9qFPDnKjFxDvjFSfnRGvIbJSP+rKEwODzBQCP0=;
+	b=zPh1jfHwQRk1SSjhbiqk76uG6IhOC+4lVBTxlfgh2fznU/rm3a0Ne4FXYCKWqkQmYYUo
+	 9jukR7s/c/25/kmSwZIoHYqUHoyOWJL+lnpIfde/Y/0snzqlGX4Rh/rikl15LtpEd8Tiv
+	 /2Qy4+VMgPzybosKeLRiyQjPynyiJ25yM2NmtGS46TsPGuzaETgO1JoxyRRwSGQh3vSdT
+	 lxJWPptKkcXnq1kvRLxfTkniDbAPszqTnsmeeopFsFKkiJstvTCi2T7GUJyP5I/79m53K
+	 qbmhRu7wssFHWefwtWsWr1vz8Zqi+2QajQfXTHrZ0ayhLTkg6KKliGJ8rkOUKwj97/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xvHIr936;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="FP6/DQIU";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B18EB606A330;
-	Fri,  4 Dec 2026 11:07:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07BE8606A33A;
+	Fri,  4 Dec 2026 11:07:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xvHIr936
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19C031F00897;
-	Fri,  4 Dec 2026 11:07:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FP6/DQIU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 741C91F00933;
+	Fri,  4 Dec 2026 11:07:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382433;
-	bh=82sN29N+3CBdt6O/Zz9lgDdQ/mKGc8MBpivEtqXTWAk=;
+	s=korg; t=1796382435;
+	bh=sUaKx9qFPDnKjFxDvjFSfnRGvIbJSP+rKEwODzBQCP0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=xvHIr936lGwxsoHgL9P62zmmgkzYLEJHyYF6TBj339sADdjLA8WiMlGrbh5Xncejv
-	 YKOoJ1El4VdTjpM4D6CE++zfukJvUQLnP0DKCfN8PQjd6O21Pql4RiYxKVTrkqYd2o
-	 jEFaunCxjqj496dKL8uu8LbvNH8ZIbs6hFwyTBOk=
+	b=FP6/DQIU2fx5sERiX0BRnWtVEGo4svb/4oC6ZpLZCWy3XqTJnEa+zsDZkdJcOzCSO
+	 UbvFQChfyeoITZrqzIUDC+fu3HbKpotI941VukOt4RRGEGxsod5aJbtuM4E8bTUStf
+	 4avdES1PbgwiZnjcg6A6Ov4OpXRY1MueLd39XQ3o=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
-	Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
-Subject: [PATCH 6.18 410/703] cpufreq: Skip inactive policies in cpufreq_driver_target()
-Date: Fri,  4 Dec 2026 19:05:09 +0900
-Message-ID: <20261204100638.739132922@linuxfoundation.org>
+	Marek Szyprowski <m.szyprowski@samsung.com>
+Subject: [PATCH 6.18 411/703] dma-coherent: serialize reserved memory pool initialization
+Date: Fri,  4 Dec 2026 19:05:10 +0900
+Message-ID: <20261204100638.767577783@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -68,70 +66,54 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
+From: Marek Szyprowski <m.szyprowski@samsung.com>
 
-commit c5bdb87573726d3a10c58bb3ae09daf017be2297 upstream.
+commit 494f40ffabcdc8d9fa4012b2c972690f25a0a40f upstream.
 
-A policy obtained with cpufreq_cpu_get() may become inactive before
-cpufreq_driver_target() acquires its rwsem, which may lead to a NULL
-pointer dereference:
+Multiple devices can share the same "shared-dma-pool" reserved memory
+region, in which case the dma_coherent_mem structure is created by the
+first device attached to it and stored in rmem->priv. To avoid the
+potential race, serialize the check and initialization of rmem->priv
+with a mutex.
 
-  CPU X                      CPU Y (last CPU in policy)
-  cpufreq_cpu_get()
-                             cpufreq_offline()
-                               __cpufreq_offline()
-                                 ->exit()  /* frees freq_table */
-                                 policy->freq_table = NULL
-  cpufreq_driver_target()
-    __cpufreq_driver_target()
-      __target_index()
-        policy->freq_table[index]  /* NULL dereference */
-
-Before commit 2372784542cb ("cpufreq: Drop 'freq_table' argument of
-__target_index()"), __cpufreq_driver_target() returned an error if
-policy->freq_table was NULL. Since the offline path clears it under the
-policy rwsem, which cpufreq_driver_target() also holds, that check was
-sufficient to prevent the crash.
-
-The race has been reachable in-tree since commit c210063b40ac
-("cpufreq: mediatek: Add opp notification support"), which added the
-first caller of cpufreq_driver_target() that can run concurrently with
-CPU offline.
-
-Address this by making cpufreq_driver_target() return -EBUSY if the
-policy is inactive after acquiring its rwsem, in analogy with the checks
-in cpufreq_get(), refresh_frequency_limits() and the sysfs show() and
-store() callbacks.
-
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/patchset/20261104153042.3987338-1-zhongqiu.han%40oss.qualcomm.com
-Fixes: 2372784542cb ("cpufreq: Drop 'freq_table' argument of __target_index()")
-Fixes: c210063b40ac ("cpufreq: mediatek: Add opp notification support")
-Cc: 5.19+ <stable@vger.kernel.org> # v5.19+
-Signed-off-by: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
-Link: https://patch.msgid.link/20261110135814.621355-1-zhongqiu.han@oss.qualcomm.com
-Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Fixes: 7bfa5ab6fa1b ("drivers: dma-coherent: add initialization from device tree")
+Cc: stable@vger.kernel.org
+Link: https://lore.kernel.org/r/20261026095423.966856-2-m.szyprowski@samsung.com
+Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/cpufreq/cpufreq.c |    8 ++++++++
- 1 file changed, 8 insertions(+)
+ kernel/dma/coherent.c |   11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
---- a/drivers/cpufreq/cpufreq.c
-+++ b/drivers/cpufreq/cpufreq.c
-@@ -2450,6 +2450,14 @@ int cpufreq_driver_target(struct cpufreq
+--- a/kernel/dma/coherent.c
++++ b/kernel/dma/coherent.c
+@@ -7,6 +7,7 @@
+ #include <linux/slab.h>
+ #include <linux/kernel.h>
+ #include <linux/module.h>
++#include <linux/mutex.h>
+ #include <linux/dma-direct.h>
+ #include <linux/dma-map-ops.h>
+ 
+@@ -334,10 +335,18 @@ static phys_addr_t dma_reserved_default_
+ static phys_addr_t dma_reserved_default_memory_size __initdata;
+ #endif
+ 
++static DEFINE_MUTEX(rmem_dma_mutex);
++
+ static int rmem_dma_device_init(struct reserved_mem *rmem, struct device *dev)
  {
- 	guard(cpufreq_policy_write)(policy);
+-	struct dma_coherent_mem *mem = rmem->priv;
++	struct dma_coherent_mem *mem;
  
 +	/*
-+	 * The last CPU in the policy may have gone offline after the caller
-+	 * obtained it, in which case the policy is inactive and must not be
-+	 * used for changing the frequency.
++	 * Multiple devices can share the same pool and may be probed
++	 * concurrently, so serialize the initialization of rmem->priv.
 +	 */
-+	if (unlikely(policy_is_inactive(policy)))
-+		return -EBUSY;
-+
- 	return __cpufreq_driver_target(policy, target_freq, relation);
- }
- EXPORT_SYMBOL_GPL(cpufreq_driver_target);
++	guard(mutex)(&rmem_dma_mutex);
++	mem = rmem->priv;
+ 	if (!mem) {
+ 		mem = dma_init_coherent_memory(rmem->base, rmem->base,
+ 					       rmem->size, true);
 
 
