@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386158;
-	b=iOxx6qutlfpQqepSdD9cFhnE5hz6he6HzvQM1Hjox6Joou/5kj2GJuD06Ydb5JJRWGqq
-	 hYvWxuvigL4jqWKmpBpPwpw/yFzcUELHwleLXHSV/Sl9ITiIQ8uIYo6frZhTJAomDe0ZL
-	 YUxTu5w+CJBYghQ7feqbC/T6wA11GhTFtKF3DFI+M3VCjNMTAEcQigHJdB6TBHTF4AnrD
-	 Z8d04mku4nHjkCfg2QY1f+CturxiwpmqMt+xf0BOVtkSHFV2DYkqdTWDxUyXDIOldbABb
-	 CCR0rEm0TP7NUVodeTm1qp5GmLxJR2zOxeXhmDQl9IjSZaP43p0ygxm6Lp/VQGz2IjA==
+	t=1796386161;
+	b=lCvTlNwu5APIb1cFOsma4NyPsOCxLCN/7kcbkucmYxVBxoSHUBO7p8xfQ+LGX65hIYhe
+	 OPzTmzpMrjJj3KYYBteZjOEbIyve3g6hZh8F+JZ3y7jRmUQviTSbP86Ht4SCEdN+pOpyx
+	 FXsN/8233EUuDBxJ5ZCfX3sYseRSDRkLeUb+/pKWbtgUNRfkaBKlwe/rNMltc9mtQX6js
+	 qyKyLzCziciQUJPuWNSiXXw8Y7Rh2FD9nf5ikX7uDAZatSftgS8Oo7oabVVUjdmcOg2Zb
+	 HAIQfmN/+XHW0JjPiGn5SfcFdNBX2ZQROLg02PZtm4njEgf+3T6iT5hoO7aCloZWMdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386158;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386161;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=OEI+REnha2aiCBjpbytgKxgUdsD5kv6cIKSd8B0AISI=;
-	b=EVvy/E6PXKh3y4wnEJhbIpcsLYM5dOGxrkzaXul2lY6Jw7FDuO0pzPSAFnA4YwBhzTGV
-	 IDuQI95GfZe/7aFEuO86RksqOywfkXis7rlXM0kwvRFpHg2MuAypeTCTSdYPjRHj4DBMS
-	 AlcU+iTOl1bUnq5lGcbu2lUoLCH/0/3c/Mp37U+qJrIGPpualug5eJOOM3WJtk6BS+gpq
-	 WTo5IrTA29P/dnxI6FC4tNrU6lUYyUu10Wepjorte/Rh68ZfENVRB1RYQPhBehs1/MlZM
-	 guC3THv4qjwGbuWct3Z3hRamKk7G1ujy5IbkSp9R+llk8Lib698M0IDyLkEeYWv3QoA==
+	bh=n0pnIY4Oo6EdBg3EXLVYiVAouChceX3b5k1CFxizbyc=;
+	b=cjRXQCt9xOmX1IgytT+E5rRd8MaZ3SuWp44xGrSNnqMY/otzmUcQu188J1ewzXaf8MGn
+	 qv/Ew+hdzDZi9SyTYRB+EmiOm5IppZiSU11oCIQUSFBwpa2qyjX/ZDBabHE9Xpx1i/Mvd
+	 Nby1bNoYJlse9c4UQyDx/GwkaanaXKIQJK65OgoLP7Fki+KZDVoKKGVECxO8qCFbrthN2
+	 4VUCtzkYf2hPmDhSbE0wat8/z4xEti8DoQ4o1OrZpLIzAQrmbywnOR7GCZU3EdiVxPdXy
+	 Qg8gTKrN20mt2Rte18ltyv7LovoAQBq2oksfGj738yGm6oa/Gau+u04NAcCNLjzRjWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D+O0a7LW;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dgvYKzwx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE915606A32C;
-	Fri,  4 Dec 2026 12:09:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B5FD606A32C;
+	Fri,  4 Dec 2026 12:09:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D+O0a7LW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E7F951F000C2;
-	Fri,  4 Dec 2026 12:09:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dgvYKzwx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 375621F00897;
+	Fri,  4 Dec 2026 12:09:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386158;
-	bh=OEI+REnha2aiCBjpbytgKxgUdsD5kv6cIKSd8B0AISI=;
+	s=korg; t=1796386160;
+	bh=n0pnIY4Oo6EdBg3EXLVYiVAouChceX3b5k1CFxizbyc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=D+O0a7LWGGOlzny1AUzWiFKP7X/0bGTjDffYGOk1a88qlXckt/hcw/J/XDVegql2b
-	 a5DhYb3SCuL9Y/AcETKxwEuY81ouYis72VSX2oFc0dlTxHf4+VRn7jDRcEargcoXkf
-	 c+YRnQvuzp7ZqSnEEHcEasF7u4HRSB0ASUso/MLU=
+	b=dgvYKzwx/KKQA/W2YCQnKdPw0dUzH5bH/tPkAweo8aurSFivFZ1oUXwccuZoqeLut
+	 52N1CXUJtRrLymPtDhqFXR6bKO4hZU79jpVehsUa9sWltJaFQVZ9lyWRhkBwBz7EwT
+	 X7W/3B2hSnd/eotLO2PdsuII1z5FDuGQjSOZhcVU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Christopher Hoover <ch@murgatroid.com>,
-	Joshua Crofts <joshua.crofts1@gmail.com>,
-	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
-	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
+	Alan Borzeszkowski <alan.borzeszkowski@linux.intel.com>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Mika Westerberg <mika.westerberg@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0810/1167] iio: temperature: hid-sensor-temperature: Use per-instance callbacks
-Date: Fri,  4 Dec 2026 19:03:57 +0900
-Message-ID: <20261204100723.224353002@linuxfoundation.org>
+Subject: [PATCH 6.6 0811/1167] ACPI: PM: Avoid initializing power management for absent devices
+Date: Fri,  4 Dec 2026 19:03:58 +0900
+Message-ID: <20261204100723.250788565@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -70,80 +69,108 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Christopher Hoover <ch@murgatroid.com>
+From: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 
-[ Upstream commit 36eeb26031e90eeb81bbac3d3acad61d23fcbdf3 ]
+[ Upstream commit b91ad39f29ceeee3e3d37eedff6b7c912855623c ]
 
-hid-sensor-temperature keeps a single static struct
-hid_sensor_hub_callbacks for all instances and overwrites its pdev in
-every probe.  With two temperature sensors, input reports for one are
-delivered with the other's platform device; once that device is
-removed, platform_get_drvdata() returns NULL and
-temperature_capture_sample() dereferences it:
+Commit 2f4ddf2bd1ba ("ACPI: scan: Stop calling acpi_bus_init_power()
+early") removed a device presence check from acpi_bus_init_power() which
+in some cases causes power management to be initialized for an ACPI
+device object and never used going forward.  That in turn may prevent
+power management from working as expected for other devices.
 
-  BUG: kernel NULL pointer dereference, address: 00000000000003a8
-  RIP: 0010:temperature_capture_sample+0xd/0x50 [hid_sensor_temperature]
+Namely, if a given ACPI device object is not enabled according to its
+_STA, find_child_checks() will return an error for it which will prevent
+it from being used as an ACPI companion for a PCI device.  Thus if
+acpi_device_init_power() initializes power management for it and its
+initial power state turns out to be different from D3cold, it may stay
+in that power state forever.  If it has power resources and they are
+"on" during the initialization, they may be reference-counted and never
+turned off.  If they are shared with other devices, they will prevent
+power from going down after attempting to put the other devices into
+low-power states.
 
-The oops happens in sensor_hub_raw_event() with the hub's spinlock
-held, so the hub's removal then hangs.  It reproduces with two uhid
-devices that each declare a temperature sensor, one destroyed while
-the other still sends input reports.
+To prevent that from happening, restore the device presence check in
+acpi_bus_init_power(), but also adjust find_child_checks() to return
+an error for absent devices (instead of doing that for disabled devices)
+in accordance with acpi_bus_init_power() and the existing check in
+acpi_bus_attach().
 
-Keep the callbacks in struct temperature_state, as the other HID
-sensor drivers (accel, gyro, als, ...) do.
-
-Fixes: 59d0f2da3569 ("iio: hid: Add temperature sensor support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Christopher Hoover <ch@murgatroid.com>
-Reviewed-by: Joshua Crofts <joshua.crofts1@gmail.com>
-Acked-by: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
-Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-[ sashal: adapted to older tree: aligned_s64 timestamp is u64 __aligned(8), and the sensor_hub_register_callback call had different argument indentation. ]
+Fixes: 2f4ddf2bd1ba ("ACPI: scan: Stop calling acpi_bus_init_power() early")
+Reported-by: Alan Borzeszkowski <alan.borzeszkowski@linux.intel.com>
+Tested-by: Alan Borzeszkowski <alan.borzeszkowski@linux.intel.com>
+Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Tested-by: Mika Westerberg <mika.westerberg@linux.intel.com>
+Reviewed-by: Mika Westerberg <mika.westerberg@linux.intel.com>
+Link: https://patch.msgid.link/13013440.O9o76ZdvQC@rafael.j.wysocki
+Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/iio/temperature/hid-sensor-temperature.c | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ drivers/acpi/device_pm.c | 15 +++++++++++++--
+ drivers/acpi/glue.c      |  8 ++------
+ 2 files changed, 15 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/iio/temperature/hid-sensor-temperature.c b/drivers/iio/temperature/hid-sensor-temperature.c
-index ba735d758cb44..a96d9a5e35790 100644
---- a/drivers/iio/temperature/hid-sensor-temperature.c
-+++ b/drivers/iio/temperature/hid-sensor-temperature.c
-@@ -16,6 +16,7 @@
- struct temperature_state {
- 	struct hid_sensor_common common_attributes;
- 	struct hid_sensor_hub_attribute_info temperature_attr;
-+	struct hid_sensor_hub_callbacks callbacks;
- 	struct {
- 		s32 temperature_data;
- 		u64 timestamp __aligned(8);
-@@ -181,11 +182,6 @@ static int temperature_parse_report(struct platform_device *pdev,
- 	return ret;
+diff --git a/drivers/acpi/device_pm.c b/drivers/acpi/device_pm.c
+index 368a495e6f5dc..7723cee100ec3 100644
+--- a/drivers/acpi/device_pm.c
++++ b/drivers/acpi/device_pm.c
+@@ -365,14 +365,25 @@ int acpi_bus_init_power(struct acpi_device *device)
+ 	 * fails, ACPI power management will not be used for the device going
+ 	 * forward.
+ 	 */
++	if (!acpi_device_is_present(device)) {
++		acpi_handle_debug(device->handle,
++				  "Device not present, ACPI PM disabled\n");
++		result = -ENXIO;
++		goto fail;
++	}
++
+ 	result = acpi_device_init_power(device);
+ 	if (result) {
+-		device->flags.power_manageable = 0;
+-		device->power.state = ACPI_D_STATE_INVALID;
+ 		acpi_handle_info(device->handle,
+ 				 "Initial power state undetermined, ACPI PM disabled\n");
++		goto fail;
+ 	}
+ 
++	return 0;
++
++fail:
++	device->flags.power_manageable = 0;
++	device->power.state = ACPI_D_STATE_INVALID;
+ 	return result;
  }
  
--static struct hid_sensor_hub_callbacks temperature_callbacks = {
--	.send_event = &temperature_proc_event,
--	.capture_sample = &temperature_capture_sample,
--};
--
- /* Function to initialize the processing for usage id */
- static int hid_temperature_probe(struct platform_device *pdev)
+diff --git a/drivers/acpi/glue.c b/drivers/acpi/glue.c
+index f915a7c0e7cca..d2c1f969cef27 100644
+--- a/drivers/acpi/glue.c
++++ b/drivers/acpi/glue.c
+@@ -105,14 +105,10 @@ static bool acpi_dev_has_children(struct acpi_device *adev)
+ 
+ static int find_child_checks(struct acpi_device *adev, bool check_children)
  {
-@@ -237,9 +233,13 @@ static int hid_temperature_probe(struct platform_device *pdev)
+-	unsigned long long sta;
+-	acpi_status status;
+-
+ 	if (check_children && !acpi_dev_has_children(adev))
+ 		return -ENODEV;
  
- 	platform_set_drvdata(pdev, indio_dev);
+-	status = acpi_evaluate_integer(adev->handle, "_STA", NULL, &sta);
+-	if (status == AE_NOT_FOUND) {
++	if (!acpi_has_method(adev->handle, METHOD_NAME__STA)) {
+ 		/*
+ 		 * Special case: backlight device objects without _STA are
+ 		 * preferred to other objects with the same _ADR value, because
+@@ -124,7 +120,7 @@ static int find_child_checks(struct acpi_device *adev, bool check_children)
+ 		return FIND_CHILD_MIN_SCORE;
+ 	}
  
--	temperature_callbacks.pdev = pdev;
-+	temp_st->callbacks = (struct hid_sensor_hub_callbacks) {
-+		.send_event = temperature_proc_event,
-+		.capture_sample = temperature_capture_sample,
-+		.pdev = pdev,
-+	};
- 	ret = sensor_hub_register_callback(hsdev, HID_USAGE_SENSOR_TEMPERATURE,
--					&temperature_callbacks);
-+					   &temp_st->callbacks);
- 	if (ret)
- 		goto error_remove_trigger;
+-	if (ACPI_FAILURE(status) || !(sta & ACPI_STA_DEVICE_ENABLED))
++	if (!acpi_device_is_present(adev))
+ 		return -ENODEV;
  
+ 	/*
 -- 
 2.53.0
 
