@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379745;
-	b=P81wgxEZbNvV3ZXgU1p2LHmQAUugKhGxsMgq68RrkHPGnuyNAr8S8YdQ8Fe3wzzTWsrB
-	 mxxkDmp0Ja5LPJ37Y8XPm1niG1nN0w1veK1qtnWW3MuWnVtYoF6n0qsJSsLT6iEzMLxOo
-	 tnIc4AGLiDiBbYbb4Sy0soRi+EopMNa0KuxZ6g4A/W+dlA7QvS/Y/1Qo/UJEBfwjcYRrd
-	 IDA4aHMaNM7oXVL9ypA+rvFAaSEnISmtmMJPtyWSKFaU5FN3pu1ZVIgnez+NDO7wsz+9a
-	 KU07ed/zkmYhtlWjiuHjjP4Up39mb4as3s9u7Wu+eO4yaOVI6Beg57eDdRaw4BIqbTw==
+	t=1796379747;
+	b=Why3v07CAjL9ex4Sjmdv0SyQeS9WV8dfvHpANs4ufgF7uZtQa6Yk205UHQjnbPIru7lU
+	 IH5zUOHVYTL0UAiQuuG1xr1Ig6qnn1xF5M8rqhYJVchcdCTR174/F3zsIPBcSV47FBy86
+	 DVVFoa6jm8wQcKpnJBB+SIyuzy4o51rvz1o+oJJolRNTp8mQNud0BOqvSnZqYKcMJqgeV
+	 2jSGfHL71K2rw7ZpCwi720Up7ElpA3jkUggirM9ojyI4D56RnBQSsfD9b+N2jJIEcR/3h
+	 xLLEKLGCRZ9EjDLREhMeChnSlmxvuKecegWPxLnamayu+pd5Yapky+b81cthGYOtoYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379745;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379747;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=wMotRcZrrOWqU/vSOJ1ERrBvzqZZbZGeDNOYlDGMNt0=;
-	b=ms+u+tVpkf9BDLloeUTzH0Sk1PVQqgQYI9oT1Dd7Ex2LrD0viWRiqCtR7Yus+lJFnwz4
-	 SnFthi+t6G/VqFdc46x422OiF/Zq6LVlIE4NbIh/q7DIpVGo3MIpfKUWUbqwyNhOB7ABD
-	 3VSe8HMdD2T0m8mFMcV1vZS6t3aSQm6EAD2kbpvlcxABd44Fe6/2FC3ewiCTPSlzPl4se
-	 Yt0AGR2kLqkG0phKO3GT+4a+3adzXh09y4GanGSLKYYrogOJfbqmXGRwdGa/Cd7xltto7
-	 n3WTkK7ynd1rKnXtYuuQRerEjLZuSTLUeEm1QOT0AtcDQVXP29jR5qhvdq8sXD/5u2g==
+	bh=1Ar0oR2pObW5vmOXTf+tIwbAU+My+b7O2jh2BKRZXHw=;
+	b=VLhc8x9UDAjNXRzfSwjd+vUH4Ceko+05NPUlvlcjNMXfQIwq1txiKfyBskjbcYonTpjP
+	 J7gpWWbcuWra3qB32PyC/2FCJfxdYnEtMXOdyksr1DaOW9GHxGVTSX3+6fWAIsBI/iXFy
+	 hclk6ND2Y46ohGjTA56nkBz76JZ4bGwBUH6RQ1a92Ydhc2RHRUboqAj/LLFL9MFaTNrw2
+	 T3AQLyX6EwUdT4TpeyvWYPaHOCA368B+32lOJv6kKm+kqMkpo43Bm1C25UU8/Uh1VQYzc
+	 DuHqiFbNi0k72JLTFPFsJNAj0NXLKvo87RtIwjn/Ms/4IikN7vHhKn6Ufkdabck035w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rKvwZu5G;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RqAUqCLv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BFF9606A332;
-	Fri,  4 Dec 2026 10:22:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 846F6606A333;
+	Fri,  4 Dec 2026 10:22:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rKvwZu5G
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B55921F000C2;
-	Fri,  4 Dec 2026 10:22:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RqAUqCLv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0263F1F000CE;
+	Fri,  4 Dec 2026 10:22:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379745;
-	bh=wMotRcZrrOWqU/vSOJ1ERrBvzqZZbZGeDNOYlDGMNt0=;
+	s=korg; t=1796379747;
+	bh=1Ar0oR2pObW5vmOXTf+tIwbAU+My+b7O2jh2BKRZXHw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=rKvwZu5GqSA+a2hoQn5wV4HbYOZYGN1TDfz4RY+UMYj1zZVbwJWyjCqN2M/hW7iNC
-	 2GTbRaf7ySMj3arh7ii9cReR4/EoJueqyvjB9K2Rcak4gfJHWAG3f+sGUXfRiS4B+T
-	 t8DXSAdKb7OEDiTt03CBKzdRu6Tzbp8FJ9ViRfx4=
+	b=RqAUqCLvurXlBmJiavqB81qcRfBENaPc2d80P+GM6GWSaYbiCes1ypRwjAFSLZ1/N
+	 efbNlItTq6wwofdsEpDDaL+16sdbPLnL6gqI5OH7vNk95HaFo2UzSzThd/1wJWqFIs
+	 9G7HuK1bbzRq1ccAt3YX6qCfpsWJRspacwjXtUIo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Imre Kaloz <kaloz@kernel.org>,
+	Laurence Oberman <loberman@redhat.com>,
+	Matthew Whitehead <tedheadster@gmail.com>,
 	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0044/1167] scsi: aic7xxx: Fix REQUEST SENSE allocation length on big-endian hosts
-Date: Fri,  4 Dec 2026 18:51:11 +0900
-Message-ID: <20261204100703.208654932@linuxfoundation.org>
+Subject: [PATCH 6.6 0045/1167] scsi: aha1542: Remove unneeded scsi_dma_unmap() call
+Date: Fri,  4 Dec 2026 18:51:12 +0900
+Message-ID: <20261204100703.233567602@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,39 +69,52 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Imre Kaloz <kaloz@kernel.org>
+From: Matthew Whitehead <tedheadster@gmail.com>
 
-[ Upstream commit 9a2690eb4bbea8d7fbc3dfe478fca75fe956abb4 ]
+[ Upstream commit 9ec6671b137de06f0345962fb8091466b7d56a96 ]
 
-The REQUEST SENSE length was taken from sg->len after the AHC_DMA_LAST_SEG
-flag was or-ed in and the value converted to little-endian, so the 8-bit
-field is 0x80 on big-endian hosts and the target is asked for 128 bytes
-into a 32-byte buffer. Use the buffer size, as aic79xx does. On an SGI O2
-with a Fujitsu MAX3147NC, the sense data of its CHECK CONDITIONs during
-probe was lost.
+aha1542 never DMA maps the command's scatterlist. Data is bounced
+through a per-command buffer allocated with dma_alloc_coherent() in
+aha1542_init_cmd_priv(), the adapter is programmed with
+acmd->data_buffer_handle, and the payload is copied to and from the
+request segments in aha1542_queuecommand() and aha1542_free_cmd().
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Signed-off-by: Imre Kaloz <kaloz@kernel.org>
-Link: https://patch.msgid.link/20261013094253.2956-1-kaloz@kernel.org
+The scsi_dma_unmap() call left in aha1542_free_cmd() therefore unmaps
+a scatterlist that was never mapped. With CONFIG_DMA_API_DEBUG enabled
+this results in:
+
+  device driver tries to free DMA memory it has not allocated
+    [device address=0x0000000000000000] [size=0 bytes]
+
+Remove the call.
+
+Verified by testing on real hardware.
+
+Fixes: 2f2fef022c3e ("aha1542: use a local bounce buffer")
+Suggested-by: Laurence Oberman <loberman@redhat.com>
+Assisted-by: LLM
+Signed-off-by: Matthew Whitehead <tedheadster@gmail.com>
+Reviewed-by: Laurence Oberman <loberman@redhat.com>
+Link: https://patch.msgid.link/20260929144528.7061-1-tedheadster@gmail.com
 Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/scsi/aic7xxx/aic7xxx_core.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/scsi/aha1542.c | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/drivers/scsi/aic7xxx/aic7xxx_core.c b/drivers/scsi/aic7xxx/aic7xxx_core.c
-index d747d0b72a13a..989e8c9bda4ac 100644
---- a/drivers/scsi/aic7xxx/aic7xxx_core.c
-+++ b/drivers/scsi/aic7xxx/aic7xxx_core.c
-@@ -1097,7 +1097,7 @@ ahc_handle_seqint(struct ahc_softc *ahc, u_int intstat)
- 				sc->byte2 = SCB_GET_LUN(scb) << 5;
- 			sc->unused[0] = 0;
- 			sc->unused[1] = 0;
--			sc->length = sg->len;
-+			sc->length = ahc_get_sense_bufsize(ahc, scb);
- 			sc->control = 0;
+diff --git a/drivers/scsi/aha1542.c b/drivers/scsi/aha1542.c
+index 9503996c63256..8661056a920ee 100644
+--- a/drivers/scsi/aha1542.c
++++ b/drivers/scsi/aha1542.c
+@@ -271,8 +271,6 @@ static void aha1542_free_cmd(struct scsi_cmnd *cmd)
+ 			buf += bv.bv_len;
+ 		}
+ 	}
+-
+-	scsi_dma_unmap(cmd);
+ }
  
- 			/*
+ static irqreturn_t aha1542_interrupt(int irq, void *dev_id)
 -- 
 2.53.0
 
