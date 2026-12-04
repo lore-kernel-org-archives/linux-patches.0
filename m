@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387292;
-	b=WkSHz+MyTftsL8gPJtGLKRBCkInBJ5x8JvC+PBtzW0p6Xw3YsSlXpvfHDZL8KBGtQvxU
-	 R7NIlyR03yW4nvHwbUQqJnswwO3eDvc23EsoI5xrI269JQiJADMFO0CCTyzDdPdE3lpNt
-	 bSeqi9n6tweWGTPG9i8s+aR2DKZzul7pTnPus5tTerEc6pK0DTwaB/nwDVuVwbgASYqI3
-	 TbngvYNRamtHuK5nPgvhCrr7aWMuwkZGQM1e6gZKWjVkMK/fmj/TrJILucHxSP96AY12A
-	 coW3wc5UXVAfzqFW9qn+BqE0oCLZoeiugKFHiLXGXY5glUxsD9SvemNujV5VsltA1kQ==
+	t=1796387294;
+	b=KqneWiU9ubX3pv2uKwlL2Lz4tJdewbHfv38yyT3BWfOnurWvcHHAf5SC33s3Wb4kgcl0
+	 bZsefkQPdcUCdhUj5nPeV8lKXUlE6kQyfiIpAkAiDIdPjV1VoY3XBxoxk2puQQhG9HXYC
+	 MMx1rESjOi25wnA5APw2gqpOaFQwTL7s+czlkkFMJk+lg63j3USFG2N+7Tgk0kWEz80aP
+	 gnmnRaOtF2SMSdNJI/1Ctn+vVgtstf9bPuDG4gggYMBCdsB+A+Ycm7ovhHJklbgpo9Xe+
+	 EdVnZdCuoKTX59e3noP9VZsOVFS7gm88EU2VjoJpaNGHR7hbpIh+wp2eibqQp5M8zsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387292;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387294;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=9zZ4HNUeoO4IIVPGl3iNqdVlAizBm0Mm9NaYTXV56lc=;
-	b=LSpnlnN3jFiCArPSjQhSHcPLFjEd5yTx04A22QrYrnK4tV9VI3tUrkQ6BK7DbxglFWcE
-	 SvSw9JXOaCiCD+qLzNxvKazkK8Zn4QBGawwl71+VfIEDzIu8FAG8oVeHT8qtUqL07mRGE
-	 xJyV4krU33geh3B+OkxlNdKl1VGH6nAH1jOKJUjvqxLhF5DbSHd5OaQtkKuceQdBrCrXs
-	 FxhzxwQeiEMU3nwjijeWlRCNTjXrN0pTmFpceLQOGKZZldtYhAeY8Ig5DH2pYHT5aUTK6
-	 /68/L4vK+pv6LnUOhW0aXCy9Rf5ilpkpLDJnTIS7VmwZzOC8VhRKI6Ew2dqL+sqpMiw==
+	bh=Sk/ZveKS67bTr0Ks41nAQO9gyFy06m40MW59t0X1Rdg=;
+	b=DVi8pw045srE3Zhs1cTUdHzh9ZlFVy3kjCKQQR7aC482iMRZppt45W9MRQ43CPi5a95v
+	 uQZwBG+Wq89oWzaVL9rRwnLPOw4nJ8uDPL3tRI2zbWKxY1l9F424tQervdptjXWL5M/UN
+	 0RnUnKdXEMB0FaYAxN3eHHHueORAbijVbOOI7Xf0L+N9Jq05pu+jnBAPdr3noebRdGCoS
+	 nbg1FxozOqgUHKp4/0M/ur13034hca+SEBKcAqj4EPyIsmaDxZUofvuaf/oUeFNXdDaN+
+	 HC2fX9kHyyIUBAe5yWcRV0mCDXmw4GRFu0ZmRtiogodBwqftg4jq5CgD20lllVl5qNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fd3d4Sup;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Xp2pOikQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AC0B606A322;
-	Fri,  4 Dec 2026 12:28:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A398D606A322;
+	Fri,  4 Dec 2026 12:28:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fd3d4Sup
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 964031F000C2;
-	Fri,  4 Dec 2026 12:28:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Xp2pOikQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CDF621F000CE;
+	Fri,  4 Dec 2026 12:28:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387292;
-	bh=9zZ4HNUeoO4IIVPGl3iNqdVlAizBm0Mm9NaYTXV56lc=;
+	s=korg; t=1796387294;
+	bh=Sk/ZveKS67bTr0Ks41nAQO9gyFy06m40MW59t0X1Rdg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fd3d4Supml/uPQTdSs+gXmgJFT0QNaxzjtKggq68Qt5436QKYq5+h5o/WO3jSB2qc
-	 8zh4ANEV8zzIAf4acedr6XfbShUgtn2W4cbXrGmYktFuuBQbr7oNfKm2zXzWDjWaqQ
-	 6l/gvD4au8OTuru/2YDUOxlj0qryqlrammHYdfGc=
+	b=Xp2pOikQVrIxoU0zCxoC0Np5+Gj7JXyXT/P3BlNqZhLnjykEC0UAqATsF+gyZuEXx
+	 lcFaNnibA9jqknckrYiXuv7zgxHP+F3JOggaagyLbrprxd8Iiuw/4IwfNeBh88oPMw
+	 vLpuOdVVHwyCPcsH6F1VuVEha2kTgWc2KQPnRhoo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sandipan Das <sandipan.das@amd.com>,
-	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
+	Yuho Choi <oss.patchbox@gmail.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0147/1059] perf/x86/amd/uncore: Move discovery and registration
-Date: Fri,  4 Dec 2026 18:54:38 +0900
-Message-ID: <20261204100648.021863613@linuxfoundation.org>
+Subject: [PATCH 6.1 0183/1059] ptp: kvm: x86: Leak clock_pair page if changing its encryption fails
+Date: Fri,  4 Dec 2026 18:55:14 +0900
+Message-ID: <20261204100649.019855355@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,779 +68,58 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Sandipan Das <sandipan.das@amd.com>
+From: Yuho Choi <oss.patchbox@gmail.com>
 
-[ Upstream commit 07888daa056e809de0b6b234116b575c11f9f99d ]
+[ Upstream commit 6a01fb125ba6474cb97f14b68fe5435d3cdd08e5 ]
 
-Uncore PMUs have traditionally been registered in the module init path.
-This is fine for the existing DF and L3 PMUs since the CPUID information
-does not vary across CPUs but not for the memory controller (UMC) PMUs
-since information like active memory channels can vary for each socket
-depending on how the DIMMs have been physically populated.
+In a confidential guest, kvm_arch_ptp_init() shares the clock_pair page
+with the host using set_memory_decrypted(), and kvm_arch_ptp_exit()
+makes it private again with set_memory_encrypted() before freeing it.
 
-To overcome this, the discovery of PMU information using CPUID is moved
-to the startup of UNCORE_STARTING. This cannot be done in the startup of
-UNCORE_PREP since the hotplug callback does not run on the CPU that is
-being brought online.
+The untrusted host can make either call fail and leave the page shared.
+Both paths still free the page: the init error path with __free_page(),
+and kvm_arch_ptp_exit() after only a WARN_ON(). The page allocator can
+then hand a page the host can still access to an unrelated user.
 
-Previously, the startup of UNCORE_PREP was used for allocating uncore
-contexts following which, the startup of UNCORE_STARTING was used to
-find and reuse an existing sibling context, if possible. Any unused
-contexts were added to a list for reclaimation later during the startup
-of UNCORE_ONLINE.
+Leak the page in both cases instead, as was done for the same situation
+in commit b9fa16949d18 ("dma-direct: Leak pages on dma_set_decrypted()
+failure") and commit 03f5a999adba ("Drivers: hv: vmbus: Leak pages if
+set_memory_encrypted() fails").
 
-Since all required CPUID info is now available only after the startup of
-UNCORE_STARTING has completed, context allocation has been moved to the
-startup of UNCORE_ONLINE. Before allocating contexts, the first CPU that
-comes online has to take up the additional responsibility of registering
-the PMUs. This is a one-time process though. Since sibling discovery now
-happens prior to deciding whether a new context is required, there is no
-longer a need to track and free up unused contexts.
-
-The teardown of UNCORE_ONLINE and UNCORE_PREP functionally remain the
-same.
-
-Overall, the flow of control described above is achieved using the
-following handlers for managing uncore PMUs. It is mandatory to define
-them for each type of uncore PMU.
-
-  * scan() runs during startup of UNCORE_STARTING and collects PMU info
-    using CPUID.
-
-  * init() runs during startup of UNCORE_ONLINE, registers PMUs and sets
-    up uncore contexts.
-
-  * move() runs during teardown of UNCORE_ONLINE and migrates uncore
-    contexts to a shared sibling, if possible.
-
-  * free() runs during teardown of UNCORE_PREP and frees up uncore
-    contexts.
-
-Signed-off-by: Sandipan Das <sandipan.das@amd.com>
-Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-Link: https://lore.kernel.org/r/e6c447e48872fcab8452e0dd81b1c9cb09f39eb4.1696425185.git.sandipan.das@amd.com
-Stable-dep-of: 0ae655bce193 ("perf/x86/amd/uncore: Avoid context migration from non-owners")
+Fixes: 6365ba64b4dbe ("ptp: kvm: Use decrypted memory in confidential guest on x86")
+Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
+Link: https://patch.msgid.link/20261105164324.23501-2-oss.patchbox@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/x86/events/amd/uncore.c | 494 +++++++++++++++++++++--------------
- 1 file changed, 305 insertions(+), 189 deletions(-)
+ drivers/ptp/ptp_kvm_x86.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/arch/x86/events/amd/uncore.c b/arch/x86/events/amd/uncore.c
-index 33ccd42328207..f24122c41c430 100644
---- a/arch/x86/events/amd/uncore.c
-+++ b/arch/x86/events/amd/uncore.c
-@@ -26,8 +26,6 @@
- #define RDPMC_BASE_LLC		10
- 
- #define COUNTER_SHIFT		16
--
--#define NUM_UNCORES_MAX		2	/* DF (or NB) and L3 (or L2) */
- #define UNCORE_NAME_LEN		16
- 
- #undef pr_fmt
-@@ -35,10 +33,7 @@
- 
- static int pmu_version;
- 
--static HLIST_HEAD(uncore_unused_list);
--
- struct amd_uncore_ctx {
--	int id;
- 	int refcnt;
- 	int cpu;
- 	struct perf_event **events;
-@@ -53,11 +48,36 @@ struct amd_uncore_pmu {
- 	cpumask_t active_mask;
- 	struct pmu pmu;
- 	struct amd_uncore_ctx * __percpu *ctx;
--	int (*id)(unsigned int cpu);
- };
- 
--static struct amd_uncore_pmu pmus[NUM_UNCORES_MAX];
--static int num_pmus __read_mostly;
-+enum {
-+	UNCORE_TYPE_DF,
-+	UNCORE_TYPE_L3,
-+
-+	UNCORE_TYPE_MAX
-+};
-+
-+union amd_uncore_info {
-+	struct {
-+		u64	aux_data:32;	/* auxiliary data */
-+		u64	num_pmcs:8;	/* number of counters */
-+		u64	cid:8;		/* context id */
-+	} split;
-+	u64		full;
-+};
-+
-+struct amd_uncore {
-+	union amd_uncore_info * __percpu info;
-+	struct amd_uncore_pmu *pmus;
-+	unsigned int num_pmus;
-+	bool init_done;
-+	void (*scan)(struct amd_uncore *uncore, unsigned int cpu);
-+	int  (*init)(struct amd_uncore *uncore, unsigned int cpu);
-+	void (*move)(struct amd_uncore *uncore, unsigned int cpu);
-+	void (*free)(struct amd_uncore *uncore, unsigned int cpu);
-+};
-+
-+static struct amd_uncore uncores[UNCORE_TYPE_MAX];
- 
- static struct amd_uncore_pmu *event_to_amd_uncore_pmu(struct perf_event *event)
- {
-@@ -363,182 +383,192 @@ static const struct attribute_group *amd_uncore_l3_attr_update[] = {
- 	NULL,
- };
- 
--static int amd_uncore_cpu_up_prepare(unsigned int cpu)
-+static __always_inline
-+int amd_uncore_ctx_cid(struct amd_uncore *uncore, unsigned int cpu)
- {
--	struct amd_uncore_pmu *pmu;
--	struct amd_uncore_ctx *ctx;
--	int node = cpu_to_node(cpu), i;
--
--	for (i = 0; i < num_pmus; i++) {
--		pmu = &pmus[i];
--		*per_cpu_ptr(pmu->ctx, cpu) = NULL;
--		ctx = kzalloc_node(sizeof(struct amd_uncore_ctx), GFP_KERNEL,
--				   node);
--		if (!ctx)
--			goto fail;
--
--		ctx->cpu = cpu;
--		ctx->events = kzalloc_node(sizeof(struct perf_event *) *
--					   pmu->num_counters, GFP_KERNEL,
--					   node);
--		if (!ctx->events)
--			goto fail;
--
--		ctx->id = -1;
--		*per_cpu_ptr(pmu->ctx, cpu) = ctx;
--	}
--
--	return 0;
--
--fail:
--	/* Rollback */
--	for (; i >= 0; i--) {
--		pmu = &pmus[i];
--		ctx = *per_cpu_ptr(pmu->ctx, cpu);
--		if (!ctx)
--			continue;
--
--		kfree(ctx->events);
--		kfree(ctx);
--	}
-+	union amd_uncore_info *info = per_cpu_ptr(uncore->info, cpu);
-+	return info->split.cid;
-+}
- 
--	return -ENOMEM;
-+static __always_inline
-+int amd_uncore_ctx_num_pmcs(struct amd_uncore *uncore, unsigned int cpu)
-+{
-+	union amd_uncore_info *info = per_cpu_ptr(uncore->info, cpu);
-+	return info->split.num_pmcs;
- }
- 
--static struct amd_uncore_ctx *
--amd_uncore_find_online_sibling(struct amd_uncore_ctx *this,
--			       struct amd_uncore_pmu *pmu)
-+static void amd_uncore_ctx_free(struct amd_uncore *uncore, unsigned int cpu)
- {
--	unsigned int cpu;
--	struct amd_uncore_ctx *that;
-+	struct amd_uncore_pmu *pmu;
-+	struct amd_uncore_ctx *ctx;
-+	int i;
- 
--	for_each_online_cpu(cpu) {
--		that = *per_cpu_ptr(pmu->ctx, cpu);
-+	if (!uncore->init_done)
-+		return;
- 
--		if (!that)
-+	for (i = 0; i < uncore->num_pmus; i++) {
-+		pmu = &uncore->pmus[i];
-+		ctx = *per_cpu_ptr(pmu->ctx, cpu);
-+		if (!ctx)
- 			continue;
- 
--		if (this == that)
--			continue;
-+		if (cpu == ctx->cpu)
-+			cpumask_clear_cpu(cpu, &pmu->active_mask);
- 
--		if (this->id == that->id) {
--			hlist_add_head(&this->node, &uncore_unused_list);
--			this = that;
--			break;
-+		if (!--ctx->refcnt) {
-+			kfree(ctx->events);
-+			kfree(ctx);
+diff --git a/drivers/ptp/ptp_kvm_x86.c b/drivers/ptp/ptp_kvm_x86.c
+index 5e5b2ef785474..ab35b20dfb7df 100644
+--- a/drivers/ptp/ptp_kvm_x86.c
++++ b/drivers/ptp/ptp_kvm_x86.c
+@@ -36,7 +36,7 @@ int kvm_arch_ptp_init(void)
+ 		clock_pair = page_address(p);
+ 		ret = set_memory_decrypted((unsigned long)clock_pair, 1);
+ 		if (ret) {
+-			__free_page(p);
++			/* The page may be left shared, so leak it. */
+ 			clock_pair = NULL;
+ 			goto nofree;
  		}
--	}
- 
--	this->refcnt++;
--	return this;
-+		*per_cpu_ptr(pmu->ctx, cpu) = NULL;
-+	}
- }
- 
--static int amd_uncore_cpu_starting(unsigned int cpu)
-+static int amd_uncore_ctx_init(struct amd_uncore *uncore, unsigned int cpu)
+@@ -68,8 +68,9 @@ int kvm_arch_ptp_init(void)
+ void kvm_arch_ptp_exit(void)
  {
-+	struct amd_uncore_ctx *curr, *prev;
- 	struct amd_uncore_pmu *pmu;
--	struct amd_uncore_ctx *ctx;
--	int i;
-+	int node, cid, i, j;
- 
--	for (i = 0; i < num_pmus; i++) {
--		pmu = &pmus[i];
--		ctx = *per_cpu_ptr(pmu->ctx, cpu);
--		ctx->id = pmu->id(cpu);
--		ctx = amd_uncore_find_online_sibling(ctx, pmu);
--		*per_cpu_ptr(pmu->ctx, cpu) = ctx;
--	}
-+	if (!uncore->init_done || !uncore->num_pmus)
-+		return 0;
- 
--	return 0;
--}
-+	cid = amd_uncore_ctx_cid(uncore, cpu);
- 
--static void uncore_clean_online(void)
--{
--	struct amd_uncore_ctx *ctx;
--	struct hlist_node *n;
-+	for (i = 0; i < uncore->num_pmus; i++) {
-+		pmu = &uncore->pmus[i];
-+		*per_cpu_ptr(pmu->ctx, cpu) = NULL;
-+		curr = NULL;
- 
--	hlist_for_each_entry_safe(ctx, n, &uncore_unused_list, node) {
--		hlist_del(&ctx->node);
--		kfree(ctx->events);
--		kfree(ctx);
--	}
--}
-+		/* Find a sibling context */
-+		for_each_online_cpu(j) {
-+			if (cpu == j)
-+				continue;
- 
--static int amd_uncore_cpu_online(unsigned int cpu)
--{
--	struct amd_uncore_pmu *pmu;
--	struct amd_uncore_ctx *ctx;
--	int i;
-+			prev = *per_cpu_ptr(pmu->ctx, j);
-+			if (!prev)
-+				continue;
- 
--	uncore_clean_online();
-+			if (cid == amd_uncore_ctx_cid(uncore, j)) {
-+				curr = prev;
-+				break;
-+			}
-+		}
-+
-+		/* Allocate context if sibling does not exist */
-+		if (!curr) {
-+			node = cpu_to_node(cpu);
-+			curr = kzalloc_node(sizeof(*curr), GFP_KERNEL, node);
-+			if (!curr)
-+				goto fail;
-+
-+			curr->cpu = cpu;
-+			curr->events = kzalloc_node(sizeof(*curr->events) *
-+						    pmu->num_counters,
-+						    GFP_KERNEL, node);
-+			if (!curr->events) {
-+				kfree(curr);
-+				goto fail;
-+			}
- 
--	for (i = 0; i < num_pmus; i++) {
--		pmu = &pmus[i];
--		ctx = *per_cpu_ptr(pmu->ctx, cpu);
--		if (cpu == ctx->cpu)
- 			cpumask_set_cpu(cpu, &pmu->active_mask);
-+		}
-+
-+		curr->refcnt++;
-+		*per_cpu_ptr(pmu->ctx, cpu) = curr;
+ 	if (cc_platform_has(CC_ATTR_GUEST_MEM_ENCRYPT)) {
+-		WARN_ON(set_memory_encrypted((unsigned long)clock_pair, 1));
+-		free_page((unsigned long)clock_pair);
++		/* Leak the page if it cannot be made private again. */
++		if (!WARN_ON(set_memory_encrypted((unsigned long)clock_pair, 1)))
++			free_page((unsigned long)clock_pair);
+ 		clock_pair = NULL;
  	}
- 
- 	return 0;
-+
-+fail:
-+	amd_uncore_ctx_free(uncore, cpu);
-+
-+	return -ENOMEM;
  }
- 
--static int amd_uncore_cpu_down_prepare(unsigned int cpu)
-+static void amd_uncore_ctx_move(struct amd_uncore *uncore, unsigned int cpu)
- {
--	struct amd_uncore_ctx *this, *that;
-+	struct amd_uncore_ctx *curr, *next;
- 	struct amd_uncore_pmu *pmu;
- 	int i, j;
- 
--	for (i = 0; i < num_pmus; i++) {
--		pmu = &pmus[i];
--		this = *per_cpu_ptr(pmu->ctx, cpu);
-+	if (!uncore->init_done)
-+		return;
- 
--		/* this cpu is going down, migrate to a shared sibling if possible */
--		for_each_online_cpu(j) {
--			that = *per_cpu_ptr(pmu->ctx, j);
-+	for (i = 0; i < uncore->num_pmus; i++) {
-+		pmu = &uncore->pmus[i];
-+		curr = *per_cpu_ptr(pmu->ctx, cpu);
-+		if (!curr)
-+			continue;
- 
--			if (cpu == j)
-+		/* Migrate to a shared sibling if possible */
-+		for_each_online_cpu(j) {
-+			next = *per_cpu_ptr(pmu->ctx, j);
-+			if (!next || cpu == j)
- 				continue;
- 
--			if (this == that) {
-+			if (curr == next) {
- 				perf_pmu_migrate_context(&pmu->pmu, cpu, j);
- 				cpumask_clear_cpu(cpu, &pmu->active_mask);
- 				cpumask_set_cpu(j, &pmu->active_mask);
--				that->cpu = j;
-+				next->cpu = j;
- 				break;
- 			}
- 		}
- 	}
-+}
-+
-+static int amd_uncore_cpu_starting(unsigned int cpu)
-+{
-+	struct amd_uncore *uncore;
-+	int i;
-+
-+	for (i = 0; i < UNCORE_TYPE_MAX; i++) {
-+		uncore = &uncores[i];
-+		uncore->scan(uncore, cpu);
-+	}
- 
- 	return 0;
- }
- 
--static int amd_uncore_cpu_dead(unsigned int cpu)
-+static int amd_uncore_cpu_online(unsigned int cpu)
- {
--	struct amd_uncore_ctx *ctx;
--	struct amd_uncore_pmu *pmu;
-+	struct amd_uncore *uncore;
- 	int i;
- 
--	for (i = 0; i < num_pmus; i++) {
--		pmu = &pmus[i];
--		ctx = *per_cpu_ptr(pmu->ctx, cpu);
--		if (cpu == ctx->cpu)
--			cpumask_clear_cpu(cpu, &pmu->active_mask);
-+	for (i = 0; i < UNCORE_TYPE_MAX; i++) {
-+		uncore = &uncores[i];
-+		if (uncore->init(uncore, cpu))
-+			break;
-+	}
- 
--		if (!--ctx->refcnt) {
--			kfree(ctx->events);
--			kfree(ctx);
--		}
-+	return 0;
-+}
- 
--		*per_cpu_ptr(pmu->ctx, cpu) = NULL;
-+static int amd_uncore_cpu_down_prepare(unsigned int cpu)
-+{
-+	struct amd_uncore *uncore;
-+	int i;
-+
-+	for (i = 0; i < UNCORE_TYPE_MAX; i++) {
-+		uncore = &uncores[i];
-+		uncore->move(uncore, cpu);
- 	}
- 
- 	return 0;
- }
- 
--static int amd_uncore_df_id(unsigned int cpu)
-+static int amd_uncore_cpu_dead(unsigned int cpu)
- {
--	unsigned int eax, ebx, ecx, edx;
-+	struct amd_uncore *uncore;
-+	int i;
- 
--	cpuid(0x8000001e, &eax, &ebx, &ecx, &edx);
-+	for (i = 0; i < UNCORE_TYPE_MAX; i++) {
-+		uncore = &uncores[i];
-+		uncore->free(uncore, cpu);
-+	}
- 
--	return ecx & 0xff;
-+	return 0;
- }
- 
- static int amd_uncore_df_event_init(struct perf_event *event)
-@@ -578,41 +608,66 @@ static int amd_uncore_df_add(struct perf_event *event, int flags)
- 	return 0;
- }
- 
--static int amd_uncore_df_init(void)
-+static
-+void amd_uncore_df_ctx_scan(struct amd_uncore *uncore, unsigned int cpu)
- {
--	struct attribute **df_attr = amd_uncore_df_format_attr;
--	struct amd_uncore_pmu *pmu = &pmus[num_pmus];
- 	union cpuid_0x80000022_ebx ebx;
--	int ret;
-+	union amd_uncore_info info;
- 
- 	if (!boot_cpu_has(X86_FEATURE_PERFCTR_NB))
--		return 0;
-+		return;
-+
-+	info.split.aux_data = 0;
-+	info.split.num_pmcs = NUM_COUNTERS_NB;
-+	info.split.cid = topology_die_id(cpu);
-+
-+	if (pmu_version >= 2) {
-+		ebx.full = cpuid_ebx(EXT_PERFMON_DEBUG_FEATURES);
-+		info.split.num_pmcs = ebx.split.num_df_pmc;
-+	}
-+
-+	*per_cpu_ptr(uncore->info, cpu) = info;
-+}
-+
-+static
-+int amd_uncore_df_ctx_init(struct amd_uncore *uncore, unsigned int cpu)
-+{
-+	struct attribute **df_attr = amd_uncore_df_format_attr;
-+	struct amd_uncore_pmu *pmu;
-+
-+	/* Run just once */
-+	if (uncore->init_done)
-+		return amd_uncore_ctx_init(uncore, cpu);
-+
-+	/* No grouping, single instance for a system */
-+	uncore->pmus = kzalloc(sizeof(*uncore->pmus), GFP_KERNEL);
-+	if (!uncore->pmus) {
-+		uncore->num_pmus = 0;
-+		goto done;
-+	}
- 
- 	/*
- 	 * For Family 17h and above, the Northbridge counters are repurposed
- 	 * as Data Fabric counters. The PMUs are exported based on family as
- 	 * either NB or DF.
- 	 */
-+	pmu = &uncore->pmus[0];
- 	strscpy(pmu->name, boot_cpu_data.x86 >= 0x17 ? "amd_df" : "amd_nb",
- 		sizeof(pmu->name));
--
--	pmu->num_counters = NUM_COUNTERS_NB;
-+	pmu->num_counters = amd_uncore_ctx_num_pmcs(uncore, cpu);
- 	pmu->msr_base = MSR_F15H_NB_PERF_CTL;
- 	pmu->rdpmc_base = RDPMC_BASE_NB;
--	pmu->id = amd_uncore_df_id;
- 
- 	if (pmu_version >= 2) {
- 		*df_attr++ = &format_attr_event14v2.attr;
- 		*df_attr++ = &format_attr_umask12.attr;
--		ebx.full = cpuid_ebx(EXT_PERFMON_DEBUG_FEATURES);
--		pmu->num_counters = ebx.split.num_df_pmc;
- 	} else if (boot_cpu_data.x86 >= 0x17) {
- 		*df_attr = &format_attr_event14.attr;
- 	}
- 
- 	pmu->ctx = alloc_percpu(struct amd_uncore_ctx *);
- 	if (!pmu->ctx)
--		return -ENOMEM;
-+		goto done;
- 
- 	pmu->pmu = (struct pmu) {
- 		.task_ctx_nr	= perf_invalid_context,
-@@ -628,25 +683,22 @@ static int amd_uncore_df_init(void)
- 		.module		= THIS_MODULE,
- 	};
- 
--	ret = perf_pmu_register(&pmu->pmu, pmu->pmu.name, -1);
--	if (ret) {
-+	if (perf_pmu_register(&pmu->pmu, pmu->pmu.name, -1)) {
- 		free_percpu(pmu->ctx);
- 		pmu->ctx = NULL;
--		return ret;
-+		goto done;
- 	}
- 
--	pr_info("%d %s %s counters detected\n", pmu->num_counters,
--		boot_cpu_data.x86_vendor == X86_VENDOR_HYGON ?  "HYGON" : "",
-+	pr_info("%d %s%s counters detected\n", pmu->num_counters,
-+		boot_cpu_data.x86_vendor == X86_VENDOR_HYGON ?  "HYGON " : "",
- 		pmu->pmu.name);
- 
--	num_pmus++;
-+	uncore->num_pmus = 1;
- 
--	return 0;
--}
-+done:
-+	uncore->init_done = true;
- 
--static int amd_uncore_l3_id(unsigned int cpu)
--{
--	return get_llc_id(cpu);
-+	return amd_uncore_ctx_init(uncore, cpu);
- }
- 
- static int amd_uncore_l3_event_init(struct perf_event *event)
-@@ -688,27 +740,52 @@ static int amd_uncore_l3_event_init(struct perf_event *event)
- 	return 0;
- }
- 
--static int amd_uncore_l3_init(void)
-+static
-+void amd_uncore_l3_ctx_scan(struct amd_uncore *uncore, unsigned int cpu)
- {
--	struct attribute **l3_attr = amd_uncore_l3_format_attr;
--	struct amd_uncore_pmu *pmu = &pmus[num_pmus];
--	int ret;
-+	union amd_uncore_info info;
- 
- 	if (!boot_cpu_has(X86_FEATURE_PERFCTR_LLC))
--		return 0;
-+		return;
-+
-+	info.split.aux_data = 0;
-+	info.split.num_pmcs = NUM_COUNTERS_L2;
-+	info.split.cid = get_llc_id(cpu);
-+
-+	if (boot_cpu_data.x86 >= 0x17)
-+		info.split.num_pmcs = NUM_COUNTERS_L3;
-+
-+	*per_cpu_ptr(uncore->info, cpu) = info;
-+}
-+
-+static
-+int amd_uncore_l3_ctx_init(struct amd_uncore *uncore, unsigned int cpu)
-+{
-+	struct attribute **l3_attr = amd_uncore_l3_format_attr;
-+	struct amd_uncore_pmu *pmu;
-+
-+	/* Run just once */
-+	if (uncore->init_done)
-+		return amd_uncore_ctx_init(uncore, cpu);
-+
-+	/* No grouping, single instance for a system */
-+	uncore->pmus = kzalloc(sizeof(*uncore->pmus), GFP_KERNEL);
-+	if (!uncore->pmus) {
-+		uncore->num_pmus = 0;
-+		goto done;
-+	}
- 
- 	/*
- 	 * For Family 17h and above, L3 cache counters are available instead
- 	 * of L2 cache counters. The PMUs are exported based on family as
- 	 * either L2 or L3.
- 	 */
-+	pmu = &uncore->pmus[0];
- 	strscpy(pmu->name, boot_cpu_data.x86 >= 0x17 ? "amd_l3" : "amd_l2",
- 		sizeof(pmu->name));
--
--	pmu->num_counters = NUM_COUNTERS_L2;
-+	pmu->num_counters = amd_uncore_ctx_num_pmcs(uncore, cpu);
- 	pmu->msr_base = MSR_F16H_L2I_PERF_CTL;
- 	pmu->rdpmc_base = RDPMC_BASE_LLC;
--	pmu->id = amd_uncore_l3_id;
- 
- 	if (boot_cpu_data.x86 >= 0x17) {
- 		*l3_attr++ = &format_attr_event8.attr;
-@@ -716,12 +793,11 @@ static int amd_uncore_l3_init(void)
- 		*l3_attr++ = boot_cpu_data.x86 >= 0x19 ?
- 			     &format_attr_threadmask2.attr :
- 			     &format_attr_threadmask8.attr;
--		pmu->num_counters = NUM_COUNTERS_L3;
- 	}
- 
- 	pmu->ctx = alloc_percpu(struct amd_uncore_ctx *);
- 	if (!pmu->ctx)
--		return -ENOMEM;
-+		goto done;
- 
- 	pmu->pmu = (struct pmu) {
- 		.task_ctx_nr	= perf_invalid_context,
-@@ -738,43 +814,45 @@ static int amd_uncore_l3_init(void)
- 		.module		= THIS_MODULE,
- 	};
- 
--	ret = perf_pmu_register(&pmu->pmu, pmu->pmu.name, -1);
--	if (ret) {
-+	if (perf_pmu_register(&pmu->pmu, pmu->pmu.name, -1)) {
- 		free_percpu(pmu->ctx);
- 		pmu->ctx = NULL;
--		return ret;
-+		goto done;
- 	}
- 
--	pr_info("%d %s %s counters detected\n", pmu->num_counters,
--		boot_cpu_data.x86_vendor == X86_VENDOR_HYGON ?  "HYGON" : "",
-+	pr_info("%d %s%s counters detected\n", pmu->num_counters,
-+		boot_cpu_data.x86_vendor == X86_VENDOR_HYGON ?  "HYGON " : "",
- 		pmu->pmu.name);
- 
--	num_pmus++;
--
--	return 0;
--}
--
--static void uncore_free(void)
--{
--	struct amd_uncore_pmu *pmu;
--	int i;
-+	uncore->num_pmus = 1;
- 
--	for (i = 0; i < num_pmus; i++) {
--		pmu = &pmus[i];
--		if (!pmu->ctx)
--			continue;
--
--		perf_pmu_unregister(&pmu->pmu);
--		free_percpu(pmu->ctx);
--		pmu->ctx = NULL;
--	}
-+done:
-+	uncore->init_done = true;
- 
--	num_pmus = 0;
-+	return amd_uncore_ctx_init(uncore, cpu);
- }
- 
-+static struct amd_uncore uncores[UNCORE_TYPE_MAX] = {
-+	/* UNCORE_TYPE_DF */
-+	{
-+		.scan = amd_uncore_df_ctx_scan,
-+		.init = amd_uncore_df_ctx_init,
-+		.move = amd_uncore_ctx_move,
-+		.free = amd_uncore_ctx_free,
-+	},
-+	/* UNCORE_TYPE_L3 */
-+	{
-+		.scan = amd_uncore_l3_ctx_scan,
-+		.init = amd_uncore_l3_ctx_init,
-+		.move = amd_uncore_ctx_move,
-+		.free = amd_uncore_ctx_free,
-+	},
-+};
-+
- static int __init amd_uncore_init(void)
- {
--	int ret;
-+	struct amd_uncore *uncore;
-+	int ret, i;
- 
- 	if (boot_cpu_data.x86_vendor != X86_VENDOR_AMD &&
- 	    boot_cpu_data.x86_vendor != X86_VENDOR_HYGON)
-@@ -786,20 +864,27 @@ static int __init amd_uncore_init(void)
- 	if (boot_cpu_has(X86_FEATURE_PERFMON_V2))
- 		pmu_version = 2;
- 
--	ret = amd_uncore_df_init();
--	if (ret)
--		goto fail;
-+	for (i = 0; i < UNCORE_TYPE_MAX; i++) {
-+		uncore = &uncores[i];
- 
--	ret = amd_uncore_l3_init();
--	if (ret)
--		goto fail;
-+		BUG_ON(!uncore->scan);
-+		BUG_ON(!uncore->init);
-+		BUG_ON(!uncore->move);
-+		BUG_ON(!uncore->free);
-+
-+		uncore->info = alloc_percpu(union amd_uncore_info);
-+		if (!uncore->info) {
-+			ret = -ENOMEM;
-+			goto fail;
-+		}
-+	};
- 
- 	/*
- 	 * Install callbacks. Core will call them for each online cpu.
- 	 */
- 	if (cpuhp_setup_state(CPUHP_PERF_X86_AMD_UNCORE_PREP,
- 			      "perf/x86/amd/uncore:prepare",
--			      amd_uncore_cpu_up_prepare, amd_uncore_cpu_dead))
-+			      NULL, amd_uncore_cpu_dead))
- 		goto fail;
- 
- 	if (cpuhp_setup_state(CPUHP_AP_PERF_X86_AMD_UNCORE_STARTING,
-@@ -818,17 +903,48 @@ static int __init amd_uncore_init(void)
- fail_prep:
- 	cpuhp_remove_state(CPUHP_PERF_X86_AMD_UNCORE_PREP);
- fail:
--	uncore_free();
-+	for (i = 0; i < UNCORE_TYPE_MAX; i++) {
-+		uncore = &uncores[i];
-+		if (uncore->info) {
-+			free_percpu(uncore->info);
-+			uncore->info = NULL;
-+		}
-+	}
- 
- 	return ret;
- }
- 
- static void __exit amd_uncore_exit(void)
- {
-+	struct amd_uncore *uncore;
-+	struct amd_uncore_pmu *pmu;
-+	int i, j;
-+
- 	cpuhp_remove_state(CPUHP_AP_PERF_X86_AMD_UNCORE_ONLINE);
- 	cpuhp_remove_state(CPUHP_AP_PERF_X86_AMD_UNCORE_STARTING);
- 	cpuhp_remove_state(CPUHP_PERF_X86_AMD_UNCORE_PREP);
--	uncore_free();
-+
-+	for (i = 0; i < UNCORE_TYPE_MAX; i++) {
-+		uncore = &uncores[i];
-+		if (!uncore->info)
-+			continue;
-+
-+		free_percpu(uncore->info);
-+		uncore->info = NULL;
-+
-+		for (j = 0; j < uncore->num_pmus; j++) {
-+			pmu = &uncore->pmus[j];
-+			if (!pmu->ctx)
-+				continue;
-+
-+			perf_pmu_unregister(&pmu->pmu);
-+			free_percpu(pmu->ctx);
-+			pmu->ctx = NULL;
-+		}
-+
-+		kfree(uncore->pmus);
-+		uncore->pmus = NULL;
-+	}
- }
- 
- module_init(amd_uncore_init);
 -- 
 2.53.0
 
