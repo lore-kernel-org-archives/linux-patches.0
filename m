@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385517;
-	b=oE439hwS/G9aALOFgLVxK9DP1nPenGlZPeK8x4oO/+OPclZtpsesStBV5UYNv0E+hlqC
-	 1ADAUvIeINKqPUXHr7MKjQyFoz2boBXJCMKjUUGQYZa6ItYfzuxI25ETDlLUH0ZV5cWvx
-	 cmoPareS+hMzzyHz+J5SC6g1X99CV6nEwfklt9MCUbIemB32y7fAaLa8VqytCP0r0oWey
-	 hz/oD3hnN8uUWMxYCyuAMWAi9i8u/hhddS7W17TswmbRF+F+SfdP8wx4jZlkcImuTwNYP
-	 Lq/VKGYDI26li2cJxXo9TLxvAVA5sJGoaM3mjBkrcIC3Ymndyteq19T36BkUq7yyJoQ==
+	t=1796385519;
+	b=ocgBhQksRS4+QM1lD108ZpMctMC81MrY8ZgB/02tt7XPimXo9fuPwqE71O40+2uQrYUe
+	 +nDPpMmqXWwyLi8nDgFJOsFPDVrDsc93n4bcMJd6mdnakx1cex5oeJsKFrONFwnVVdbnS
+	 s7Zhb0f0rsTmb6MDoC7RjP8b2tJBmWzXRTjPxceexRwZsX4Gl9zmIFVqfTlEstK8y+Ztm
+	 P0dnKlim5nMLFir4nW4ieN57QUtn5ht1VXhb47ktZd1v9N6K9FpGmbDlQn+VQqimFz2qP
+	 aLFygw8y9h3lo0I8Hj6xFCbfUtrXb5sL2nHzqKKJbpRjeG7QufFQC45oZJc5fpeDagw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385517;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385519;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=H4VqHkx1Hccg0z6SpTODCR3qqpUDGGAX6VuiuoATfdQ=;
-	b=a/ZMWt3QXek7W4XzOYPT1FUuSjkJs7rRasuDXdAyQcVfKA1UNMCIT2bDy2MPeyxz4fbl
-	 ua0oG1CA6Ab7CFtgprjJ+Mdzb5vBVERQ7flbJCyT/+CzB1KjxLC3qdr2TGmLsT8ObVJ/M
-	 bNjOuDkvwXD7Q6ZbvL7f4TzME6cvzLC7MGpiyz3jQSiPomKhBT87yp+MGEo2JEr3qO04S
-	 0ZKKE2LAizY+TwuPtRLHFsWFYTblq01uFx1hisi26PV7lgZ7kGy4N/CDGHtmq7VKNYcga
-	 IpyRWD6cVRLIbw2Tsm0mgLE5cuFYELyqlMhYD80BI6WGk0AaonMzWqDtCXC6OtTfp2Q==
+	bh=V69RQyanI5oEOCczyMDffF99d6P/dZrIV+h8LEbDRQ0=;
+	b=p3esnxvTD8zMvSy8Y/QX7hXWdsAKZ0RgIth11M3R/vCF/akj8gGreeRmf+SlLO/JUYNu
+	 AFIsHRrZ7DizPW5xArGEjHkzBWp9prR9uDuhZKHhYo8/Eb20I8QTd4rachfFvUoEnk9eX
+	 86Q6428HvjnXP1XsRazqHVRX/8HwU2NB84qR68zDpJRgq8UMHbyWTdeKKT1qO/YxfRFP+
+	 gpkck0hnJugI2loGe/rkzPCBv5fnq+CKHr5m9t3uFUsMS+tM+QnAq0oJGHkr81ZFGIlL8
+	 rJLs7CdSZIp5Ssut4BqCidQUnhg5aW5LZZEGEj1VqTuajZj97E132cfTQt5JFbtY3VQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=REZdw7ZE;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=k+qzKFT+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08BF1606A680;
-	Fri,  4 Dec 2026 11:58:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA218606A33C;
+	Fri,  4 Dec 2026 11:58:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=REZdw7ZE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6668B1F00A1F;
-	Fri,  4 Dec 2026 11:58:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=k+qzKFT+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46A831F00931;
+	Fri,  4 Dec 2026 11:58:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385516;
-	bh=H4VqHkx1Hccg0z6SpTODCR3qqpUDGGAX6VuiuoATfdQ=;
+	s=korg; t=1796385519;
+	bh=V69RQyanI5oEOCczyMDffF99d6P/dZrIV+h8LEbDRQ0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=REZdw7ZEfhZRcC1A9AkoXjc1ARJup7JQLaNA24rSVX4YQlGIlDCrztlvP9jzmSnA1
-	 LgPMmy6IZtOG1GM+88Oa3Rjyr2SYsBUSs+B/sU1z7vU6QJXg/JaxtdEvvZ3zxaEdso
-	 /HWZ3a6+PSllV8vbSQKykOZGGZNWWMBCz8IIYvBg=
+	b=k+qzKFT+I+eYW01Ght1wjZLpshh5NwjwLxnt/CggvdEN1GCbVstHu4fxCI8ENSc7q
+	 xvP+8ftToh7sC+EOiOlKFhMnXqL93OdcEWBXIshVL7K48E06ZvKhknpmAFlNi8A8hE
+	 uK7kfXAnaZNeOk5gbeG6Gn2vsaVw7ly5l/DRm9M4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Zhao Li <enderaoelyther@gmail.com>,
 	Johannes Berg <johannes.berg@intel.com>
-Subject: [PATCH 6.6 0582/1167] wifi: mac80211: recheck the OCB station limit before insertion
-Date: Fri,  4 Dec 2026 19:00:09 +0900
-Message-ID: <20261204100717.208987595@linuxfoundation.org>
+Subject: [PATCH 6.6 0583/1167] wifi: mac80211: restore dormant links when link updates fail
+Date: Fri,  4 Dec 2026 19:00:10 +0900
+Message-ID: <20261204100717.236621268@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,47 +69,48 @@ Content-Transfer-Encoding: 8bit
 
 From: Zhao Li <enderaoelyther@gmail.com>
 
-commit 27e29a077b4887d0e0a813337f8b7e06bd020c81 upstream.
+commit bb22f3b2d8f8a2f883944f24678cf84e18b162e8 upstream.
 
-Frames from successive unknown OCB peers can make the deferred worker
-install more than 128 stations.
+A failed MLO link update can leave the interface with the requested
+dormant-links bitmap instead of its previous one. This can disable active
+links or trigger a bitmap warning during rollback.
 
-The receive path checks local->num_sta before allocating each station,
-but pending stations are not included in that count. Several allocations
-can therefore pass before the worker inserts any of them, and the worker
-then drains the list without rechecking the limit.
+The error path restores the old valid-links bitmap but passes the new
+dormant_links argument to ieee80211_set_vif_links_bitmaps().
 
-Recheck the installed-station limit in the worker under the wiphy mutex
-and free entries that no longer fit.
+Save the old dormant bitmap before changing link state and use it when
+restoring the old configuration.
 
 LLM assistance was used to find the bug and review.
 
-Fixes: 239281f803e2 ("mac80211: 802.11p OCB mode support")
+Fixes: 6d543b34dbcf ("wifi: mac80211: Support disabled links during association")
 Cc: stable@vger.kernel.org
 Signed-off-by: Zhao Li <enderaoelyther@gmail.com>
-Link: https://patch.msgid.link/20261028142302.16634-2-enderaoelyther@gmail.com
+Link: https://patch.msgid.link/20261028142123.13072-1-enderaoelyther@gmail.com
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/mac80211/ocb.c |    8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ net/mac80211/link.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
---- a/net/mac80211/ocb.c
-+++ b/net/mac80211/ocb.c
-@@ -139,8 +139,12 @@ void ieee80211_ocb_work(struct ieee80211
- 		list_del(&sta->list);
- 		spin_unlock_bh(&ifocb->incomplete_lock);
- 
--		ieee80211_ocb_finish_sta(sta);
--		rcu_read_unlock();
-+		if (sdata->local->num_sta >= IEEE80211_OCB_MAX_STA_ENTRIES) {
-+			sta_info_free(sdata->local, sta);
-+		} else {
-+			ieee80211_ocb_finish_sta(sta);
-+			rcu_read_unlock();
-+		}
- 		spin_lock_bh(&ifocb->incomplete_lock);
- 	}
- 	spin_unlock_bh(&ifocb->incomplete_lock);
+--- a/net/mac80211/link.c
++++ b/net/mac80211/link.c
+@@ -199,6 +199,7 @@ static int ieee80211_vif_update_links(st
+ {
+ 	u16 old_links = sdata->vif.valid_links;
+ 	u16 old_active = sdata->vif.active_links;
++	u16 old_dormant = sdata->vif.dormant_links;
+ 	unsigned long add = new_links & ~old_links;
+ 	unsigned long rem = old_links & ~new_links;
+ 	unsigned int link_id;
+@@ -287,7 +288,7 @@ static int ieee80211_vif_update_links(st
+ 		/* restore config */
+ 		memcpy(sdata->link, old_data, sizeof(old_data));
+ 		memcpy(sdata->vif.link_conf, old, sizeof(old));
+-		ieee80211_set_vif_links_bitmaps(sdata, old_links, dormant_links);
++		ieee80211_set_vif_links_bitmaps(sdata, old_links, old_dormant);
+ 		/* drain RCU readers before cancelling work they may queue */
+ 		synchronize_rcu();
+ 		for_each_set_bit(link_id, &add, IEEE80211_MLD_MAX_NUM_LINKS) {
 
 
