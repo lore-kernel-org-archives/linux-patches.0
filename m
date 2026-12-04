@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380333;
-	b=osvDQq0ul7n6XR2Dbj/m5KYeOzmv/OylxbeBBNsDSabXN/Ng2RlNDZrFGDoaMFPMiFL9
-	 ae5t6HI/IJzOp4Xvna9GJkAQBPwypdbjdABQU3rSg6GJEFehP7FUiijuX0cQDPjPn9Yjf
-	 SHfnqp+RBMCkL9diLl5njRo3J3hVIxGzDLMpaywGXI02DDsziUn84FYdwtpyxZ8sMPIWf
-	 pWeGEjJlsVY9Pl0p9B941jk684MwU54N2XGVIbDYVHyA3ABlxWJ/cvxW4LOYbdGTLgidk
-	 da91fiR8+5zl4kLHtmnRaAeqFqx0w/P27nEyMP9gnmre3SBMwfc+zEQC0NxRqXqOiTA==
+	t=1796380335;
+	b=ZZD4lD+2rjZyRET7WezfdQa6vxGTPIjoS2E5eV4PLs/sAlaLFWYMiHfvWpzUlpW3DFyy
+	 +TIk3jnabkzz+VInols+e3L3kYWMncrEkM+zJBWp0iwEB6KW0p8knXjLA3bBhEiQg8uQP
+	 GJAF9nj/izXn/pf82xgX1HBVHfd1pB+YCVbjjlcogf/uR+ni37CaQtl4SvAa+dh23oHCS
+	 gcYhePL0jppmiAS/eM6sfUOY4och7CVgxqS4SeM6PZDRrQMYYQPCK1B28K/aK0EtfDOn5
+	 3mVG45MYOxj9+k2RX9d0kASFWoOX9TgUjhd2E3nzaCtt+cM8Go3aC68SLBaCVj7TREw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380333;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380335;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=hi2QVHf0CuMRl905/s/6uHzc9B0O3qWFvC3TAv9aOoA=;
-	b=p7WsvyGZ7nsi5K0HZKlBjFeEvQPO+DvFYZSXKJ8jMs39iQgoYDz8/f4NM9mv/TqGe7P+
-	 vo/ehCZMKIvOudeQv6KGQ2/4uoCxmk/W/1Jao4m84BIs5HVZx56RK5gkvYJ/KkKH1mLWM
-	 LTGehil1iwscR4TVO/aMOdbZo4OAM7spWBx/gv4I2g86jWP7zby5ioinkdKcEFB5/h3LP
-	 vtUzq1qcIBpiW0xgyMGOotoWnDNU+NOOXXzrqdW17WPuVUgYEHoYWhOp1rkikW7kU6+Cb
-	 cvEC3klsDiP6/R6RYUBM61qXfcNAZvrQtc4ly1wiRDaxCzmaaHg5nsC2K0TvxCCXKBA==
+	bh=kfJ5a5kQASXvHZXcH1Q8JXx7z+J/P5znt/0RUYh8yFY=;
+	b=g57itVZebWvs57dNrM3WLd5v3sbhu6tb7F/fP6iJfqS9mX2jqpA/+jc27pK7xPHc3id4
+	 p1kvTlOcdNaXKA/LHEdq8u40ee6P5cOG2Zd/TEIXC41tFlGnO4tLsg5vdUgpeunIg+DRj
+	 Ak5OMr/kA3k3rlcoigkDsVBZj/DqrbF+gCpdtq/Zx3br+mVO1xJOkkP2zSxr3yyK25SoF
+	 A72kOmDghabNE9Y7IpZIjaKMMKJWakgJtUUvQIJTbzTcMw7h3+3fzqPQ0Fy/ZBRURzK7X
+	 3vwQprnQivbFfYeONau/shV+2P1f2tpE3VqMNTTsaYDHFNw1I/gGxVuoNc02Ey+u88g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="jO/FzY49";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CUIkvT9u;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 594DD606A322;
-	Fri,  4 Dec 2026 10:32:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AB25606A332;
+	Fri,  4 Dec 2026 10:32:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jO/FzY49
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B3521F000CE;
-	Fri,  4 Dec 2026 10:32:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CUIkvT9u
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B93951F000CE;
+	Fri,  4 Dec 2026 10:32:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380333;
-	bh=hi2QVHf0CuMRl905/s/6uHzc9B0O3qWFvC3TAv9aOoA=;
+	s=korg; t=1796380335;
+	bh=kfJ5a5kQASXvHZXcH1Q8JXx7z+J/P5znt/0RUYh8yFY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jO/FzY49E97A8wyKKvpYsdyitSklqq3IKLdMnjU+dGjF89cscXRkVOwn48hFf+Z/e
-	 Z7DMUIwsS1FavNE6+IYw75RkpdHoWk5iHO/1rwJvf4ToF0Kst03NtppDShjJ2oS1bS
-	 8H1Mx90jq1jCXGQ9jdVEZ95/UqDvHV+c0T1Vvf30=
+	b=CUIkvT9u51VXsjJea3sAQrp9c/DDPdUJ1ijokDBkpAZkSSw5OMDmHGjwXSXn3IVnr
+	 4eMZSKVdS5A7P0a2Qbzuar+TbAx1saQqvr3rJptMxzEHR/gdqYG5ymGho3uKohiEB7
+	 TDBcfZA8eKyAh/gedeeEktIE728cSY6GzpEEDRik=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Qu Wenruo <wqu@suse.com>,
-	Filipe Manana <fdmanana@suse.com>,
-	David Sterba <dsterba@suse.com>,
+	Shihuang Liu <shlomojune6@gmail.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 221/742] btrfs: fix double release of space when cloning compressed inline extent
-Date: Fri,  4 Dec 2026 19:01:25 +0900
-Message-ID: <20261204100640.945981365@linuxfoundation.org>
+Subject: [PATCH 7.3 230/742] net: sock_reuseport: Check program type on the migration path
+Date: Fri,  4 Dec 2026 19:01:34 +0900
+Message-ID: <20261204100641.182930744@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -69,58 +70,79 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Filipe Manana <fdmanana@suse.com>
+From: Shihuang Liu <shlomojune6@gmail.com>
 
-[ Upstream commit ee020b5f0eb81a86533a16dcaafcee2b97a0f74d ]
+[ Upstream commit cbaaeff649b7aa09170cb31db001e5468c2726c0 ]
 
-In copy_inline_to_page(), if we fail to decompress the inline extent, we
-jump to the out_unlock label and release the reserved data and metadata
-space with a call to btrfs_delalloc_release_space(). However we leave the
-range in the inode's io_tree marked as delalloc, which was set by
-btrfs_reset_extent_delalloc(), and that means when someone later clears
-the delalloc range, using EXTENT_DO_ACCOUNTING (like
-btrfs_reset_extent_delalloc() does), it will release again the space.
+A BPF_PROG_TYPE_SOCKET_FILTER program can be loaded with
+expected_attach_type set to BPF_SK_REUSEPORT_SELECT_OR_MIGRATE and
+attached to a SO_REUSEPORT TCP group.  Closing a listener that still
+has queued children then runs it with a struct sk_reuseport_kern
+context even though it was verified against struct sk_buff, which
+KASAN reports as a stack-out-of-bounds in ___bpf_prog_run().
+Reaching this without CAP_BPF requires
+kernel.unprivileged_bpf_disabled=0; with
+CONFIG_BPF_UNPRIV_DEFAULT_OFF=y, the Kconfig default, the sysctl
+starts at 2.
 
-This does not happen for uncompressed inline extents, because after the
-call to btrfs_reset_extent_delalloc() we can't get any other errors.
+reuseport_migrate_sock() decides from prog->expected_attach_type
+alone, a field user space sets that does not identify the program
+type.  Require BPF_PROG_TYPE_SK_REUSEPORT there and in
+reuseport_stop_listen_sock(); socket filters still work as
+selectors, so the selection path is unchanged.
 
-Link: https://sashiko.dev/#/bug/linux-52478dd4-bd10-48de-baba-a527b38b64aa
-Fixes: 05a5a7621ce6 ("Btrfs: implement full reflink support for inline extents")
-Reviewed-by: Qu Wenruo <wqu@suse.com>
-Signed-off-by: Filipe Manana <fdmanana@suse.com>
-Signed-off-by: David Sterba <dsterba@suse.com>
+Fixes: d5e4ddaeb6ab ("bpf: Support socket migration by eBPF.")
+Signed-off-by: Shihuang Liu <shlomojune6@gmail.com>
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
+Acked-by: Jakub Kicinski <kuba@kernel.org>
+Link: https://patch.msgid.link/20261118153541.172499-1-shlomojune6@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/btrfs/reflink.c | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
+ net/core/sock_reuseport.c | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
 
-diff --git a/fs/btrfs/reflink.c b/fs/btrfs/reflink.c
-index ac8dfd6fa8140..d2567ee6e5fa3 100644
---- a/fs/btrfs/reflink.c
-+++ b/fs/btrfs/reflink.c
-@@ -120,8 +120,21 @@ static int copy_inline_to_page(struct btrfs_inode *inode,
- 		ret = btrfs_decompress(comp_type, data_start, folio,
- 				       offset_in_folio(folio, file_offset),
- 				       inline_size, datal);
--		if (ret)
-+		if (ret) {
-+			/*
-+			 * btrfs_reset_extent_delalloc() set the range as
-+			 * delalloc, so clear it, otherwise we will free the
-+			 * reserved data and metadata space twice, once below by
-+			 * btrfs_delalloc_release_space() and once again when
-+			 * someone else clears the delalloc range with
-+			 * EXTENT_DO_ACCOUNTING (like
-+			 * btrfs_reset_extent_delalloc() does).
-+			 */
-+			btrfs_clear_extent_bit(&inode->io_tree, file_offset,
-+					       range_end, EXTENT_DELALLOC |
-+					       EXTENT_DELALLOC_NEW, NULL);
- 			goto out_unlock;
-+		}
- 		flush_dcache_folio(folio);
- 	}
+diff --git a/net/core/sock_reuseport.c b/net/core/sock_reuseport.c
+index b9e5648fa4c51..e039e35f39a90 100644
+--- a/net/core/sock_reuseport.c
++++ b/net/core/sock_reuseport.c
+@@ -461,6 +461,18 @@ void reuseport_detach_sock(struct sock *sk)
+ }
+ EXPORT_SYMBOL(reuseport_detach_sock);
  
++/*
++ * Only a BPF_PROG_TYPE_SK_REUSEPORT program is verified against
++ * struct sk_reuseport_kern, which is the context bpf_run_sk_reuseport()
++ * passes to it.  expected_attach_type is set by user space and does not
++ * identify the program type.
++ */
++static bool reuseport_is_migration_prog(const struct bpf_prog *prog)
++{
++	return prog && prog->type == BPF_PROG_TYPE_SK_REUSEPORT &&
++	       prog->expected_attach_type == BPF_SK_REUSEPORT_SELECT_OR_MIGRATE;
++}
++
+ void reuseport_stop_listen_sock(struct sock *sk)
+ {
+ 	if (sk->sk_protocol == IPPROTO_TCP) {
+@@ -475,7 +487,7 @@ void reuseport_stop_listen_sock(struct sock *sk)
+ 						 lockdep_is_held(&reuseport_lock));
+ 
+ 		if (READ_ONCE(sock_net(sk)->ipv4.sysctl_tcp_migrate_req) ||
+-		    (prog && prog->expected_attach_type == BPF_SK_REUSEPORT_SELECT_OR_MIGRATE)) {
++		    reuseport_is_migration_prog(prog)) {
+ 			/* Migration capable, move sk from the listening section
+ 			 * to the closed section.
+ 			 */
+@@ -645,7 +657,7 @@ struct sock *reuseport_migrate_sock(struct sock *sk,
+ 
+ 	hash = migrating_sk->sk_hash;
+ 	prog = rcu_dereference(reuse->prog);
+-	if (!prog || prog->expected_attach_type != BPF_SK_REUSEPORT_SELECT_OR_MIGRATE) {
++	if (!reuseport_is_migration_prog(prog)) {
+ 		if (READ_ONCE(sock_net(sk)->ipv4.sysctl_tcp_migrate_req))
+ 			goto select_by_hash;
+ 		goto failure;
 -- 
 2.53.0
 
