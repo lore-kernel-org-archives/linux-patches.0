@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387937;
-	b=b+yZf1LYR/mqbshecVx//r7GVwF9+hbK+55RnnYa4Kxf+RKJ9qU2T+xMALZd7x7cJlqb
-	 g8Y4d3GCRyMx4z1+9ECcYuuI/VMFYS5q2cGk5zZBEVQFCa3jB9x0pP/94dQp+wXeTnOV5
-	 YZft5HYOBkusia/cW8ozxrsrOFeuLlj0KFuPgQgc4CfKdqtN5XLyikR6NR2qtdiU3ebE7
-	 9IvoF9s+ABVfJCygTAATmyE10vDe6ES608VrRP+pUBBEmBvFEC8ajNdvhU9B01pV3SP4S
-	 YwAjFto3YWubD42XOUI00VjkFFObTewCVVWjdXJ0BieBRX2TnipIBjElm5mYWCrpsVA==
+	t=1796387939;
+	b=CX0mCqmpgD3CNE6CLOq3BEdenpHHFWzs6+XiHiLBpZlhgtzdvjZkoKa/MsWZ5CFefwip
+	 lusE9yaCHogCS+hpBmJyqePKn4xHyxEuV8P+Qvn1oGNs/CjWl6PV4DnZj5+1Q93pSmeUb
+	 M0QG/VTcyPJPgrwiY0xWm+Pi4Vd+JwsHdVDKquDnvyMDE5ROenxVkrA/WgAYV7XS3RGte
+	 kOE9l/WxMZsGrfoKqV3oiuuJ/fsgpJx6XK9KFjBgW+1OOnMcIYgNxtFJpYvH9QT5a5LZ5
+	 6+K5+rEmUm9X6LHzxgS29golp+R+8f4x0fBMSvXfgCzrKfVqCqckpYd+2wQc52+Y1gA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387937;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387939;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=5KBiEqsKFSqWP6pjz0SbqMjtJZ1Ut4M/0tRq0ckGyfk=;
-	b=R0NzRGzXcI7dmKH7Ytghxze1EjR+4bDgSFtQ4KvE7xechCknS+W7mXClVYS2PVnLocNR
-	 2yIl0yCWPzAAPT9uAMiQTjp+kbdjEHug2vvkvigBIgML4YdFp+mn9+9a+cm2ohHxxDdVX
-	 a6PLmcbSizs38JVmYepMQaJ3V+WMJjzM/HOUSLoj8i+wBxO9BR34q2XqonTHCFmGgNIWw
-	 l8dqRYtTkbPZOI424ah+Mv6x0YzBuomQQwYM28g36k9W7oWabxq/svYr+KPvBQHdz3on/
-	 tqdWgQd52HdX+8tyqMlh+Q28kSp/xnR7KxO+dmv7w0hhygj8cRJycFcXO0t2u3zUYVg==
+	bh=rHWheHCfQH9NXoKxzzqVpgiXE8guixNEdvo+2GZXQoQ=;
+	b=O8G7UHMhQKHtavz2kCzHrmB+PZg2fvZv9QMTkr2FAzK1/iEHDjgzKSEaoKcHYy9f5aD0
+	 4++c4VMpcpBFHG+bJXRcaMnKKXO9tFS8JCVxbF5KEsbfL+D41frSvkWjkaz+x4XBhrbxu
+	 kAmvrDMBvxF7WWcUgtKMJLj3FhT3LVmAAJqHc21aXBj7mi5btWk5hZ5Yrxa3VYO+jHdHK
+	 D/PmMqZMvYcT3g2lBiPhiP0KcWS757hoNn6StdfMAP+V8fY1e4pSFOEtd+PhZazMy2CME
+	 qHIqVsjf/9dzb1Q6Sn0FI4X0bl1U4tIH8VKvMv68zcqtwm54L+I9BM8kMuf3znn4tUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Y751yFhX;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eFIBG73M;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 736DE606A32C;
-	Fri,  4 Dec 2026 12:38:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B88B5606A334;
+	Fri,  4 Dec 2026 12:38:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Y751yFhX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE1841F000C2;
-	Fri,  4 Dec 2026 12:38:56 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eFIBG73M
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32B601F000CE;
+	Fri,  4 Dec 2026 12:38:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387937;
-	bh=5KBiEqsKFSqWP6pjz0SbqMjtJZ1Ut4M/0tRq0ckGyfk=;
+	s=korg; t=1796387939;
+	bh=rHWheHCfQH9NXoKxzzqVpgiXE8guixNEdvo+2GZXQoQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Y751yFhXjyi/gg5jb069G8wnD1jaOaVdjZh5UwtsrX2ztAvneuR42Fm+8H8OpAdQu
-	 8k7jJyKNsDMOn9+twaIy8txasZM9OMgiu2RgXcTOhbJTF93YMHt6ZykIiokDmoZgc+
-	 yMukYdeJ0hJoLFhlNuIB6INJWuMoJzcltf54wGiM=
+	b=eFIBG73MLw6eEou4xk2ZEKpzhD2lrCjtIUCfyGYoKsD3cutRWl0uJ7FXO513gYXwZ
+	 rBk6fHVkKAfy+xvz9D0SmOjg0q8FUP1Wh7c4LS21TThhbwdY/mKlirmpAhqT1n//0h
+	 W/soyLIARHAjcWv8OvA1cxw9irbzCP0+ro2FWl3I=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Adrian Ambrozewicz <aambrozewicz@nvidia.com>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0420/1059] gpiolib: clear the event clock flags when a line is released
-Date: Fri,  4 Dec 2026 18:59:11 +0900
-Message-ID: <20261204100655.213095367@linuxfoundation.org>
+Subject: [PATCH 6.1 0421/1059] netfilter: flowtable: reset transport header after nf_flow_encap_pop()
+Date: Fri,  4 Dec 2026 18:59:12 +0900
+Message-ID: <20261204100655.236959544@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,62 +68,44 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
+From: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
 
-[ Upstream commit d35f61581ee67f8d4d58c325bac813cea528b6b9 ]
+[ Upstream commit 08f7882637f2db5b98f521498eeaf94770383a6e ]
 
-gpiod_free_commit() clears the flags that a request sets on a line, but
-not GPIOD_FLAG_EVENT_CLOCK_REALTIME and GPIOD_FLAG_EVENT_CLOCK_HTE,
-which gpio_v2_line_config_flags_to_desc_flags() sets from the uAPI v2
-line config. Once a line requested with
-GPIO_V2_LINE_FLAG_EVENT_CLOCK_REALTIME or
-GPIO_V2_LINE_FLAG_EVENT_CLOCK_HTE is released, GPIO_V2_GET_LINEINFO_IOCTL
-and the line info changed events, the "released" one included, keep
-reporting that event clock for the free line:
+nf_flow_encap_pop() pulls vlan/pppoe or ip tunnel headers and resets the
+network header, but leaves the transport header pointing into the removed
+outer header. Reset the transport header to the inner L4 header, otherwise
+later consumers (e.g. GSO segmentation) parse a bogus header.
 
-  GPIO_V2_GET_LINE_IOCTL, line 1, input, event clock realtime:  ok
-  close()
-  GPIO_V2_GET_LINEINFO_IOCTL, line 1:  input, event clock realtime
-
-The flags are set before edge detection is set up, so a request that
-fails in hte_ts_get(), for instance because no HTE provider handles the
-line, leaves GPIOD_FLAG_EVENT_CLOCK_HTE behind as well. The next uAPI v2
-request rewrites both flags, but requests through uAPI v1, sysfs exports
-and in-kernel consumers do not, and the line info then shows the event
-clock of an earlier user for them too.
-
-Clear both flags together with the other flags of the request.
-
-Reproduced under QEMU with a test GPIO chip: after a released request
-with the realtime event clock, and on a kernel with CONFIG_HTE=y but no
-HTE provider after a failed request with the HTE event clock, the line
-info of the free line still reports that event clock. With this change
-it reports none.
-
-Fixes: 26d060e47e25 ("gpiolib: cdev: allow edge event timestamps to be configured as REALTIME")
-Fixes: 2068339a6c35 ("gpiolib: cdev: Add hardware timestamp clock type")
-Signed-off-by: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
-Link: https://patch.msgid.link/20261012-gpiolib-event-clock-v1-1-aambrozewicz@nvidia.com
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-[ sashal: Replaced the upstream GPIOD_FLAG_* clears on a local flags word with FLAG_* clears directly on desc->flags, since the older function has no local flags variable. ]
+Fixes: 4cd91f7c290f ("netfilter: flowtable: add vlan support")
+Signed-off-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+[ sashal: adjusted context for the missing flowtable ctx struct, using the local offset variable and two-argument nf_flow_encap_pop() in the IPv4 and IPv6 hook functions. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpio/gpiolib.c | 2 ++
+ net/netfilter/nf_flow_table_ip.c | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/drivers/gpio/gpiolib.c b/drivers/gpio/gpiolib.c
-index a0c1dabd29398..8e7cc12c55471 100644
---- a/drivers/gpio/gpiolib.c
-+++ b/drivers/gpio/gpiolib.c
-@@ -2064,6 +2064,8 @@ static bool gpiod_free_commit(struct gpio_desc *desc)
- 		clear_bit(FLAG_BIAS_DISABLE, &desc->flags);
- 		clear_bit(FLAG_EDGE_RISING, &desc->flags);
- 		clear_bit(FLAG_EDGE_FALLING, &desc->flags);
-+		clear_bit(FLAG_EVENT_CLOCK_REALTIME, &desc->flags);
-+		clear_bit(FLAG_EVENT_CLOCK_HTE, &desc->flags);
- 		clear_bit(FLAG_IS_HOGGED, &desc->flags);
- #ifdef CONFIG_OF_DYNAMIC
- 		desc->hog = NULL;
+diff --git a/net/netfilter/nf_flow_table_ip.c b/net/netfilter/nf_flow_table_ip.c
+index 92c7ef1f0052b..887dae959fbf3 100644
+--- a/net/netfilter/nf_flow_table_ip.c
++++ b/net/netfilter/nf_flow_table_ip.c
+@@ -394,6 +394,7 @@ nf_flow_offload_ip_hook(void *priv, struct sk_buff *skb,
+ 
+ 	nf_flow_encap_pop(skb, tuplehash);
+ 	thoff -= offset;
++	skb_set_transport_header(skb, thoff);
+ 
+ 	iph = ip_hdr(skb);
+ 	nf_flow_nat_ip(flow, skb, thoff, dir, iph);
+@@ -656,6 +657,7 @@ nf_flow_offload_ipv6_hook(void *priv, struct sk_buff *skb,
+ 	flow_offload_refresh(flow_table, flow, false);
+ 
+ 	nf_flow_encap_pop(skb, tuplehash);
++	skb_set_transport_header(skb, sizeof(*ip6h));
+ 
+ 	ip6h = ipv6_hdr(skb);
+ 	nf_flow_nat_ipv6(flow, skb, dir, ip6h);
 -- 
 2.53.0
 
