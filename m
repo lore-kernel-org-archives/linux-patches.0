@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383555;
-	b=gltojbiXSJGILToOudDUOeBb0O+GIKa3/JGAxMAJGz55yKbVEYUoZ4HKX4feyJXgJKRn
-	 w0HoBVTkzvt5bh703aJOYmMeGEJdZTs6PkMz2rFlfGxSmw7Pk92iapIc3SDSdq7R45mwH
-	 lPMvlPSZN1Hwqm7IhDwe3GpP3zVpbm4mb+icWn482035C3K6mB+htzt43MSrE1gnF/2BS
-	 cHVm5G6Nl50uosRxn7r2T27xJJQcQyuJkNwM3VGsY+QDseCqUX8okBeOa7mJVl/qJSoBf
-	 LURLBNmL0G9yeCMhekxL73trcLLeJbTQAMgRND67XlND1hvYtA4gRWJACLS7r36NJ1Q==
+	t=1796383557;
+	b=fFt38jQ6MrHFzxjQIaLjJ/dCFuvxFPPI7N4Ri7XTmE1GMw4sUP0iQO7PwQFYHzteHUd6
+	 fqOoIHLebfXrDxDfLJaFKGiE0KQ58DQBbgPvLBE0IHQhrfL/cSPzFAbw3wtPn2k2al2v3
+	 V0l7vl2w8rdvyro2M/nb7GnIgSzEisCPqMfDrysj266l5NIjLvfvkS4HgkAR8EIMPI5+l
+	 ZrhS5V7QFf/iUF3aitZdo6RXFDke1ikymNO8Pi0ZbwxfgriAaPPHylSMZ0wpOhnX/Byn5
+	 +9hC91ZbTYPKYY35FOFfCuUC9gtgGpGyxX1tmxID/05YYypko/1u65a8z/umdh4Va3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383555;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383557;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=DTTOpbr2BQTd4LKiqTHvtMLWJ4MqBiEkbT4GhhXM1GQ=;
-	b=0bVfgsYl9GSnO/gG+hvGReOsj1WAI3dhr2SFxgQhamQ17OOW5QozmgV5uYmQiPRCuwgC
-	 DlF6nx5h+Ii9I/b4EGoCkYTfpSXa+sJpxmzYXaBV59J6SO1jx8DuthbXEtKve/QZRCk7e
-	 ar15oPsz0S4iTOm5vLQDCicbJ3VTskDv6kUtSGTx4RLRdiYL0MVr5LCq7QYhnrjCxtcDg
-	 YIibUhUMkakzPcFIBczyJDuMYTUP418Lg4cGUTuLmrWwYqmFr6chvDj5vB454rMmaP9c1
-	 4KJNtRRHn+GXu/YDTUPIKJ4zsUF1UEEacurR/Jztyqi73RZb32XTW1YbZic3M77MZJw==
+	bh=Mrad8+zFKwfNW8R/j6X4afiE+4BWUYu9y09yYdoQcyc=;
+	b=GRuuwvnb01U4NP9JqTkipnV72hgrNw/+Eh7eQ4C1BZEVsLd9hxSk909rr+nasDdo0KpJ
+	 Bo6qAQGS1SWgVgFBoIEry/V+7fdd5agrnsJh/g64o0ZnOvdsu9obU+cnzGL+5qIsPc7YD
+	 Neof8kQkrsTPA3IEeawR558T0hQotC/1ibonLTarmuB7cfjsHMwdiiTbJx1STK6GNljaz
+	 /Bz78sESSie6m5EBTw/MsCR7xl8fJsR3X3CRKAF4kntklxnfv7lQ7t/wZmcusxZNGDA9E
+	 W7PzV5OrD5Nqk+UclXbvgL4epaiVe86kLBjzNNRmWKuR5yAKVsTu/FqHsxnwz2aF1wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=J8qJwhmv;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KwQMab6K;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D474606A322;
-	Fri,  4 Dec 2026 11:25:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2591606A322;
+	Fri,  4 Dec 2026 11:25:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=J8qJwhmv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC30A1F00897;
-	Fri,  4 Dec 2026 11:25:54 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KwQMab6K
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A8EA1F000C2;
+	Fri,  4 Dec 2026 11:25:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383555;
-	bh=DTTOpbr2BQTd4LKiqTHvtMLWJ4MqBiEkbT4GhhXM1GQ=;
+	s=korg; t=1796383557;
+	bh=Mrad8+zFKwfNW8R/j6X4afiE+4BWUYu9y09yYdoQcyc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=J8qJwhmvRFpaznH1Tii1BfJwRPd8Q2DoTqlb7P9fuHxQ0IvI0+G9nJ4D4K3rYAFDg
-	 qmCDZhdkC22j97qyoSJjnaxwyFapKis8Tzs3mq4x5PYLRJbMkJ5cL7SPLuVBBOYTdw
-	 ljVGHe0j4099J9jhuqK+p1QEaK6UZtcT3ttemAuE=
+	b=KwQMab6K2SCvC3llUKH4NoQHotT4q9+lwAjc6MXQkG5kaSrBkDtf/4xQRTlUxC9F8
+	 aoWVy6HSoRHpjwZLjYblG4yqcmo0JE6jLH3AE88rJo7+g9XJ8sbA8BOZYJavTsnip7
+	 UBI7D2Bcrzs2hANFacdtKKxIWgQH03c0U/7ViyWw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -45,9 +45,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Amelie Delaunay <amelie.delaunay@foss.st.com>,
 	Alexandre Torgue <alexandre.torgue@foss.st.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 269/555] arm64: dts: st: add PSCI idle state to STM32MP25 CPU domains
-Date: Fri,  4 Dec 2026 19:05:12 +0900
-Message-ID: <20261204100619.395759180@linuxfoundation.org>
+Subject: [PATCH 6.12 270/555] arm64: dts: st: add PSCI idle state to STM32MP23 CPU domains
+Date: Fri,  4 Dec 2026 19:05:13 +0900
+Message-ID: <20261204100619.448599974@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -71,9 +71,9 @@ Content-Transfer-Encoding: 8bit
 
 From: Patrick Delaunay <patrick.delaunay@foss.st.com>
 
-[ Upstream commit ab4ce1d0630f677032d7e20d27c80ecfbd9960cb ]
+[ Upstream commit 0818ec0de18627ff7d2306e5c2843a0358960874 ]
 
-Define a PSCI CPU suspend state and reference it from both STM32MP25
+Define a PSCI CPU suspend state and reference it from both STM32MP23
 CPU power domains.
 
 In OSI mode, PSCI power domains are initialized as off. The idle-state
@@ -81,24 +81,24 @@ allows the CPU power-domain governor to manage them, avoiding probe
 stalls for devices that depend on the cluster power domain, including
 SDMMC1.
 
-Fixes: 9c8d852dabbd ("arm64: dts: st: add power domain on stm32mp25")
+Fixes: e9b03ef21386 ("arm64: dts: st: introduce stm32mp23 SoCs family")
 Signed-off-by: Patrick Delaunay <patrick.delaunay@foss.st.com>
-Tested-by: Amelie Delaunay <amelie.delaunay@foss.st.com>
 Reviewed-by: Amelie Delaunay <amelie.delaunay@foss.st.com>
-Link: https://lore.kernel.org/r/20261119185544.v2.1.Ia5e0774883d237f5825b7090962b454294922558@changeid
+Link: https://lore.kernel.org/all/20261030102907.1.I0ef2a7ac525ef18fa683368382d93e98cc36ee25@changeid/
+Link: https://lore.kernel.org/r/20261119184209.v2.1.If2b6b99285c1e60ca11b6e7fccf7d9b130ca20dd@changeid
 Signed-off-by: Alexandre Torgue <alexandre.torgue@foss.st.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/arm64/boot/dts/st/stm32mp251.dtsi | 14 ++++++++++++++
- arch/arm64/boot/dts/st/stm32mp253.dtsi |  1 +
+ arch/arm64/boot/dts/st/stm32mp231.dtsi | 14 ++++++++++++++
+ arch/arm64/boot/dts/st/stm32mp233.dtsi |  1 +
  2 files changed, 15 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/st/stm32mp251.dtsi b/arch/arm64/boot/dts/st/stm32mp251.dtsi
-index 777652026bb64..eff16095cba3c 100644
---- a/arch/arm64/boot/dts/st/stm32mp251.dtsi
-+++ b/arch/arm64/boot/dts/st/stm32mp251.dtsi
+diff --git a/arch/arm64/boot/dts/st/stm32mp231.dtsi b/arch/arm64/boot/dts/st/stm32mp231.dtsi
+index ae5de0965f566..d56a3514d25e4 100644
+--- a/arch/arm64/boot/dts/st/stm32mp231.dtsi
++++ b/arch/arm64/boot/dts/st/stm32mp231.dtsi
 @@ -24,6 +24,19 @@ cpu0: cpu@0 {
- 			power-domains = <&CPU_PD0>;
+ 			power-domains = <&cpu0_pd>;
  			power-domain-names = "psci";
  		};
 +
@@ -117,24 +117,24 @@ index 777652026bb64..eff16095cba3c 100644
  	};
  
  	arm-pmu {
-@@ -129,6 +142,7 @@ psci {
+@@ -117,6 +130,7 @@ psci {
  
- 		CPU_PD0: power-domain-cpu0 {
+ 		cpu0_pd: power-domain-cpu0 {
  			#power-domain-cells = <0>;
 +			domain-idle-states = <&cpu_sleep>;
- 			power-domains = <&CLUSTER_PD>;
+ 			power-domains = <&cluster_pd>;
  		};
  
-diff --git a/arch/arm64/boot/dts/st/stm32mp253.dtsi b/arch/arm64/boot/dts/st/stm32mp253.dtsi
-index eeceb086252bf..96483733d7a86 100644
---- a/arch/arm64/boot/dts/st/stm32mp253.dtsi
-+++ b/arch/arm64/boot/dts/st/stm32mp253.dtsi
+diff --git a/arch/arm64/boot/dts/st/stm32mp233.dtsi b/arch/arm64/boot/dts/st/stm32mp233.dtsi
+index 78f4059fca5db..cebefd99906f6 100644
+--- a/arch/arm64/boot/dts/st/stm32mp233.dtsi
++++ b/arch/arm64/boot/dts/st/stm32mp233.dtsi
 @@ -26,6 +26,7 @@ arm-pmu {
  	psci {
- 		CPU_PD1: power-domain-cpu1 {
+ 		cpu1_pd: power-domain-cpu1 {
  			#power-domain-cells = <0>;
 +			domain-idle-states = <&cpu_sleep>;
- 			power-domains = <&CLUSTER_PD>;
+ 			power-domains = <&cluster_pd>;
  		};
  	};
 -- 
