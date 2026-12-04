@@ -1,53 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382530;
-	b=UeXC13TaQpwlEIBBnf+z2BB2QAh9ZbeYkuiZ+Xe+pxxlAtZX3G/Hz1LscbIHpfq5/39P
-	 8G8A+CeaBfVraNKYQu1zw5bgad16fHG5TVOmcR4bHh/x5WmXMpdovTDCRBw20HdVv7Bjm
-	 sWqfwf6go0AMeAzQfjnMUETjGeKzWutsp9wJRKxsCyLeV88mylCRXbtaHQL8DAumCODg0
-	 84QNWBeHbgROlIBfcFZfxYgrkDNg45+ie3Wfc1JUn91V9wT4LioGO8PRdS9lejH7hQMpa
-	 tAsmWY03dQSVOvHkp7scvoOnqqoAgytwaxjbXr9Sgy54xGHRe7Gs11n0Lt9FZMUHtGQ==
+	t=1796382533;
+	b=NF41YD2rwghWH6gXQRElhxdeQgDxSJXIXGVlVeLgYmhl04eYMmOnS1vC8Rz+SNbrO+JM
+	 5AzGCcftjhVFgeCh7bnFNItFBC7XVYVh2Vj6E2paIOzAQMCRLJiNBJcqOB4QiiH+GPf65
+	 PZ1yZcWPB/12VwJCIFC13GnQhFUgLRScOTLmm/nZGXVI0UtD5XTcsq7GeMDIhlACc8yLF
+	 daQW1JHSizmixPNoPMC8qNtSyCTS6xXzXnRYyqqVnG9d/RVaAqRj+cJqhsVv2AKcIGDsF
+	 PziaNAw4184298mBnBYAOwGCqZlVCu1JOFI7vtNBi4LxwIjE9IqxFxkrFUyg9MQ5Otg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382530;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382533;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=fLRkF2NUhWcR4dYn5rN8cnuqTsbjED0H7lMO0c85JEg=;
-	b=Ru6wQKOpNVK8QqWWiY2b6DbZ7Q9nbgauZGvCtQCtgfH5Xr4xic5qFCralF8uXx7BNKO1
-	 fQViFvWhv1ZiWjaBKgNRbfTRn6lpVH0u1B6biW5cNgAaSoqh6H5PaZdFxV/hT6edqkMUH
-	 9EJ6dmI579jQEti8Oix8oAjXWsmORYdNJOljB4k9fQdI/mLQhCXTCqlA95VGhHulpY25P
-	 bwSck65W7MsNaZRLzj8cuGPSgJGZhaho4lyDrDC6epGhmV7P5aFHQLGEX4wOrT5DymPcz
-	 Rvjz/pFt7YuO7FD0+bm9WwPIn8Xru+b4InHAjVTjPwPRtbUfnjE150/frZi60XTJzLA==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=9tOs5sVODzdEUcYnDpMO1Oc/qruLip4aommARjS4EBs=;
+	b=bXPiedv58ROde5kjIhCy1oHSmH1XkUuONx7jvHeaUMHUYa7CtdjtsHHfs6YDPUuQ0qxl
+	 jhhNSyHfiy0VaX8P3v3276v8bp2eJFN1byKoxBoR7iytJarQjzOVLbDGb14Vkx21293N2
+	 IrS/4nMGTLdetNFjlabtdtgezCV4psWl/Sbg+AFKAXfsQCfAvf2YX+YcNAolK5jxGqZvx
+	 DDxMiYTVaLup6G5ViU74Jbk8RNwhQ7uryM+1fagpzV/iLON+nsDdNx+9THrq3MzL2nMz2
+	 K6jsm4pWEnkZJqKZU//PeSHjPxy6EKUBLVl+O71vdwlFDzsT0ZRSyUgx736+Cbzl3VQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BII8PJdi;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WBLyd0+7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4108606A322;
-	Fri,  4 Dec 2026 11:08:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06684606A335;
+	Fri,  4 Dec 2026 11:08:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BII8PJdi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 317B51F000C2;
-	Fri,  4 Dec 2026 11:08:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WBLyd0+7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 545891F000C2;
+	Fri,  4 Dec 2026 11:08:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382530;
-	bh=fLRkF2NUhWcR4dYn5rN8cnuqTsbjED0H7lMO0c85JEg=;
+	s=korg; t=1796382532;
+	bh=9tOs5sVODzdEUcYnDpMO1Oc/qruLip4aommARjS4EBs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BII8PJdizpumjHu+LczuKDUTaak27qgHREATrZnO6qAz095xM1f3/kGiqhC7zBKTu
-	 4E5w3h/RitHqm/Tr/YHGQgR8ibywKCjBO9RYqiAZk4mrKVgfthkRtX5C3TpysM6/kP
-	 l44QI18Tyq9iHjvXHuX5Hrj3Pzd/2EhMhzg5grzs=
+	b=WBLyd0+7zdUoZDwKhfXaswy+Ey6T0RFqANGDKiyJTvF32qdU1PMjKpZaGwICTdT6G
+	 tj6OG5BTGgjnibj3ZH5r5+ZFpsOBTxYL65RFg1uuN+0vN8JZMjc+MKZUCskRwrjJkz
+	 oh7MXliQroqZ37Uv6Vfnupx/wddHfgp2yFqBsieE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Mason <mason@kernel.org>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Lokesh Gidra <lokeshgidra@google.com>,
-	"David Hildenbrand (Arm)" <david@kernel.org>
-Subject: [PATCH 6.18 492/703] mm/userfaultfd: fix PTE table overruns in UFFDIO_MOVE
-Date: Fri,  4 Dec 2026 19:06:31 +0900
-Message-ID: <20261204100640.890207289@linuxfoundation.org>
+	Muchun Song <muchun.song@linux.dev>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>,
+	Kevin Brodsky <kevin.brodsky@arm.com>,
+	Dave Hansen <dave.hansen@intel.com>,
+	"David Hildenbrand (Arm)" <david@kernel.org>,
+	Anshuman Khandual <anshuman.khandual@arm.com>,
+	Oscar Salvador <osalvador@suse.de>,
+	Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@rivosinc.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Alistair Popple <apopple@nvidia.com>
+Subject: [PATCH 6.18 493/703] mm: fix missing page-table destructor in pagetable_free()
+Date: Fri,  4 Dec 2026 19:06:32 +0900
+Message-ID: <20261204100640.915945005@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -63,115 +77,133 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: David Hildenbrand (Arm) <david@kernel.org>
+From: Muchun Song <muchun.song@linux.dev>
 
-commit 169169e26ab498e4a3ee07313e986176f4bc52f0 upstream.
+commit 2a700ab992286e1d3893289909ec46569a725257 upstream.
 
-With a folded PMD, pmd_addr_end() simply returns the supplied end.
-move_present_ptes() can therefore walk past the source or destination
-PTE table during UFFDIO_MOVE.
+Patch series "mm: Fix page-table teardown during memory hot-remove", v3.
 
-pmd_addr_end() is only intended for page table traversal, in patterns
-like "next = pmd_addr_end(addr, end);". With folded PMDs, a higher level
-has already clamped the range to the PTE table.
+Memory hot-remove can free page-table pages allocated through paths with
+different constructor state. Some paths run the page-table constructor,
+while generic sparse-vmemmap population may not. The x86, RISC-V, and
+arm64 teardown paths did not handle that distinction consistently,
+leaving constructor/destructor accounting unbalanced.
 
-Folded PMDs are uncommon, but can occur even on arm64, for example
-with 64K pages and a 42-bit virtual address space.
+Make pagetable_free() handle any remaining constructor state before
+freeing a page-table page. Callers that already ran pagetable_dtor()
+have cleared that state, so the destructor is not run twice. The RISC-V
+and arm64 fixes then use this common helper for their memory-hot-remove
+paths.
 
-Extract the calculation from folio_pte_range() into
-pte_table_clamped_end() and use it to clamp both ranges. This preserves
-the wraparound handling from commit f681d4580d5c ("mm: fix address
-wraparound when scanning large folio PTEs").
+The architecture fixes depend on the common MM change in patch 1, so
+this remains a single series. I expect it to go through the MM tree,
+with review or acks from the relevant architecture maintainers.
 
-Fixes: 50944692052b ("userfaultfd: opportunistic TLB-flush batching for present pages in MOVE")
-Cc: stable@vger.kernel.org
-Reported-by: Chris Mason <mason@kernel.org>
-Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
-Link: https://patch.msgid.link/20261111-pte_table_clamped_end-v1-1-2dbe339c487a@kernel.org
-Reviewed-by: Lokesh Gidra <lokeshgidra@google.com>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+
+This patch (of 4):
+
+Since commit 49f599666420 ("mm: call ctor/dtor for kernel PTEs"),
+pte_alloc_one_kernel() runs the page-table constructor for kernel PTE
+tables.
+
+HVO (HugeTLB Vmemmap Optimization) uses pte_alloc_one_kernel() when
+splitting a PMD. Restoring the vmemmap backing pages does not collapse
+the PTE table, so a later memory hot-remove eventually frees it through
+pagetable_free() on x86-64. That releases the page without running the
+matching destructor and leaves NR_PAGETABLE elevated.
+
+Make pagetable_free() the common free-side primitive for page-table
+pages. It checks PageTable() and runs the destructor only when the
+constructor state is still present. Callers that explicitly ran
+pagetable_dtor() have already cleared PageTable(), so they are not
+destructed twice; pages that never ran a constructor are freed directly.
+
+Link: https://lore.kernel.org/20261023063428.3658761-1-songmuchun@bytedance.com
+Link: https://lore.kernel.org/20261023063428.3658761-2-songmuchun@bytedance.com
+Fixes: 49f599666420 ("mm: call ctor/dtor for kernel PTEs")
+Signed-off-by: Muchun Song <muchun.song@linux.dev>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Reviewed-by: Kevin Brodsky <kevin.brodsky@arm.com>
+Acked-by: Dave Hansen <dave.hansen@intel.com>
+Acked-by: David Hildenbrand (Arm) <david@kernel.org>
+Reviewed-by: Anshuman Khandual <anshuman.khandual@arm.com>
+Cc: Oscar Salvador <osalvador@suse.de>
+Cc: Paul Walmsley <pjw@kernel.org>
+Cc: Palmer Dabbelt <palmer@dabbelt.com>
+Cc: Albert Ou <aou@eecs.berkeley.edu>
+Cc: Alexandre Ghiti <alex@ghiti.fr>
+Cc: Björn Töpel <bjorn@rivosinc.com>
+Cc: Catalin Marinas <catalin.marinas@arm.com>
+Cc: Will Deacon <will@kernel.org>
+Cc: Mark Rutland <mark.rutland@arm.com>
+Cc: Alexander Gordeev <agordeev@linux.ibm.com>
+Cc: Alistair Popple <apopple@nvidia.com>
+Cc: <stable@vger.kernel.org> # bf9e4e30f353: x86/mm: use pagetable_free()
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- include/linux/pgtable.h |   24 ++++++++++++++++++++++++
- mm/memory.c             |    7 +------
- mm/userfaultfd.c        |    4 ++--
- 3 files changed, 27 insertions(+), 8 deletions(-)
+ include/linux/mm.h |   37 ++++++++++++++++++++-----------------
+ 1 file changed, 20 insertions(+), 17 deletions(-)
 
---- a/include/linux/pgtable.h
-+++ b/include/linux/pgtable.h
-@@ -12,6 +12,7 @@
- #ifdef CONFIG_MMU
- 
- #include <linux/mm_types.h>
-+#include <linux/minmax.h>
- #include <linux/bug.h>
- #include <linux/errno.h>
- #include <asm-generic/pgtable_uffd.h>
-@@ -1264,6 +1265,29 @@ static inline void arch_swap_restore(swp
- })
+--- a/include/linux/mm.h
++++ b/include/linux/mm.h
+@@ -3157,23 +3157,6 @@ static inline void pagetable_free_kernel
+ 	__pagetable_free(pt);
+ }
  #endif
+-/**
+- * pagetable_free - Free pagetables
+- * @pt:	The page table descriptor
+- *
+- * pagetable_free frees the memory of all page tables described by a page
+- * table descriptor and the memory for the descriptor itself.
+- */
+-static inline void pagetable_free(struct ptdesc *pt)
+-{
+-	if (ptdesc_test_kernel(pt)) {
+-		ptdesc_clear_kernel(pt);
+-		pagetable_free_kernel(pt);
+-	} else {
+-		__pagetable_free(pt);
+-	}
+-}
+-
+ #if defined(CONFIG_SPLIT_PTE_PTLOCKS)
+ #if ALLOC_SPLIT_PTLOCKS
+ void __init ptlock_cache_init(void);
+@@ -3266,6 +3249,26 @@ static inline void pagetable_dtor(struct
+ 	lruvec_stat_sub_folio(folio, NR_PAGETABLE);
+ }
  
 +/**
-+ * pte_table_clamped_end() - Limit a range to a single PTE table.
-+ * @addr: Start address.
-+ * @end: Exclusive end address.
++ * pagetable_free - Free pagetables
++ * @pt:	The page table descriptor
 + *
-+ * Only use pmd_addr_end() when traversing page tables, in a pattern like::
-+ *
-+ *     next = pmd_addr_end(addr, end);
-+ *
-+ * Higher levels already bound the range when PMDs are folded. Use this
-+ * helper elsewhere to clamp the range regardless of PMD folding.
-+ *
-+ * Return: The exclusive end of the PTE table containing @addr, capped at @end.
++ * pagetable_free frees the memory of all page tables described by a page
++ * table descriptor and the memory for the descriptor itself.
 + */
-+static inline unsigned long pte_table_clamped_end(unsigned long addr,
-+		unsigned long end)
++static inline void pagetable_free(struct ptdesc *pt)
 +{
-+	const unsigned long pmd_end = (addr & PMD_MASK) + PMD_SIZE;
++	if (PageTable(ptdesc_page(pt)))
++		pagetable_dtor(pt);
 +
-+	/* Compare inclusive ends to avoid wraparounds. */
-+	return min(pmd_end - 1, end - 1) + 1;
++	if (ptdesc_test_kernel(pt)) {
++		ptdesc_clear_kernel(pt);
++		pagetable_free_kernel(pt);
++	} else {
++		__pagetable_free(pt);
++	}
 +}
 +
- /*
-  * When walking page tables, we usually want to skip any p?d_none entries;
-  * and any p?d_bad entries - reporting the error before resetting to none.
---- a/mm/memory.c
-+++ b/mm/memory.c
-@@ -4613,13 +4613,8 @@ static void folio_pte_range(const struct
+ static inline void pagetable_dtor_free(struct ptdesc *ptdesc)
  {
- 	/* Stay within the page table and VMA boundaries. */
- 	const unsigned long pmd_start = addr & PMD_MASK;
--	const unsigned long pmd_end = pmd_start + PMD_SIZE;
- 	const unsigned long lower = max(pmd_start, vma->vm_start);
--	/*
--	 * We cannot use pmd_addr_end(), as it does not clamp reliably. To
--	 * avoid wraparounds, compute using the inclusive end.
--	 */
--	const unsigned long upper = min(pmd_end - 1, vma->vm_end - 1) + 1;
-+	const unsigned long upper = pte_table_clamped_end(addr, vma->vm_end);
- 	const unsigned long offset = idx << PAGE_SHIFT;
- 
- 	/*
---- a/mm/userfaultfd.c
-+++ b/mm/userfaultfd.c
-@@ -1053,8 +1053,8 @@ static long move_present_ptes(struct mm_
- 	unsigned long src_start = src_addr;
- 	unsigned long src_end;
- 
--	len = pmd_addr_end(dst_addr, dst_addr + len) - dst_addr;
--	src_end = pmd_addr_end(src_addr, src_addr + len);
-+	len = pte_table_clamped_end(dst_addr, dst_addr + len) - dst_addr;
-+	src_end = pte_table_clamped_end(src_addr, src_addr + len);
- 	flush_cache_range(src_vma, src_addr, src_end);
- 	double_pt_lock(dst_ptl, src_ptl);
- 
+ 	pagetable_dtor(ptdesc);
 
 
