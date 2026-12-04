@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389289;
-	b=GqFSpdkQCFrIHOkYWT7RpfKdoHrRSnlnK4ta0zgbxjSA+R6qd52eWK72zQorSK5hNNU5
-	 8YvQZWCu1o75FhbH6tiSK1Aekpr6opCpac8xImDf4VDCH6uspm0PUAfhOIZlXb2f9ooOX
-	 DgfcC+9YbZG7yD65YrqspJ2TveqhojHm9OQyq5qkFZPynC1J6ou+Lu3AsIIykXTr45Fv1
-	 XZM98OXdXGkrXWVS3u1p4nLNhfIer9dzQ/QwQTCOEkzwiEmnYJSgXiyBLPhYHvfY1pBKK
-	 9sleR6mGQ4OfsSVhSU9/0ADaDBeq19jGnG/xGUNufAEA6+yrPNY7VmBjz6R6OqCjisg==
+	t=1796389292;
+	b=qJarvUGUtI+1oIZPtFLi5Yw0DpZeCWphElWuySvypAhvUSdXVSTC3AbZSjoThQsdLkda
+	 oNnHoTFJi39otPvUXm9zXFd8Y9nH/AhnJEPsSFX0NplLl08UbLF26KlzH6mr2UjXysBml
+	 ybl0JSzAa2ouNdrNirxWQ6a+RE4rEc6Yf7DxArpwRZ0jPoERQArI0+clwSQCORbF+SjFP
+	 H+oGjUOanfEEKC1fBe4pzrWDgdix5iQe48/yUkkcFzulkFphN78lI4WgfVRvfg8Pb5fHc
+	 jSfKJPH/1uzhHZdtTDpcNZl/cgQkS9TpTh3bj2fIsndYc6i1/dVWGGOyWay7HZ0yGGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389289;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389292;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=b6fiJEW41We8m1R2Pb5ikobMx5y4JgMFytdCpNaYQe8=;
-	b=YUq4cfQSvX3e/gqpDokoJEW8Oivdzfi2v79uc+lKwdNGIBR0u4JzRUKABAR38R5vQSsT
-	 S3iymqxwUiwpKmtdsCLAfV8HeRtWpSmhP/I4P5tocBj4a9Ni5nuoDnVqSTDjAhZh47pbk
-	 8Uv7XeHB7RY5CWE2HRofM2zY7KXjxxm6XjglVYJHJePJvar5WE+eL4Ggb83HUzUSx/0JX
-	 +si4uMdgL/4Pz1Jyvx6qsYZa8C+k9ZbaXlYdFhnUUKsuI6a0prhioIoUdWwiAN4cqhujs
-	 Ktg4xbDENYUSmlS5qhA77Lqerd3ou7cHN/3WdbDdv5CGNocEYa/kA5hT2CH4HvZscXw==
+	bh=pp6o6+MdMPtCDvCZqpaUUgYWhBS6ffck4ziG2dkVOgA=;
+	b=1c/zlv5xu1B3lkwsliNan5oiSJ8b8aqmtHUm4c0qYt7KsKJGW5qXNSjCJEcVUVVT0yEO
+	 lI5T+xEuQ8mL3fzNdIpPtAYjRENXCPe0HSOgwyaxF7zLYFW3z/C0vWcGiVhmBJaZnxU6j
+	 O2p4uo+f+y94t9LeO6BX4nJmO7nimdMkIFiAtgCmQriIuSiBz7EcPPSoJvDCgrtHhcdvh
+	 tLvnTrn71ezQJapLKgLrSZLC2bLBI7BfcXW5t/+L61MrfLvZz/neuGdF5LHz01K+0b9Xv
+	 LqLjPxqIsulK9BvSbUWWzc5WwPVHdkdBd1S6Hd5DfM59wuDZPdnnNwA9d9dmb2aZehw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Pk7LchMQ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c65sigg5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBC54606A322;
-	Fri,  4 Dec 2026 13:01:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D42CE606A322;
+	Fri,  4 Dec 2026 13:01:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Pk7LchMQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00FD11F00937;
-	Fri,  4 Dec 2026 13:01:28 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c65sigg5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C2341F00A07;
+	Fri,  4 Dec 2026 13:01:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796389289;
-	bh=b6fiJEW41We8m1R2Pb5ikobMx5y4JgMFytdCpNaYQe8=;
+	s=korg; t=1796389291;
+	bh=pp6o6+MdMPtCDvCZqpaUUgYWhBS6ffck4ziG2dkVOgA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Pk7LchMQrQRdmmN5GfjeSavW1w0DIB7JKvCiFqHh+abCW9lU/KoAaRegNIcIEhg5C
-	 3UTXR0itOAUsPuZgdGI4jz4rRT13Kj1frb5Ce+u5NVJG/uoPY6c3iqUIArsbr12HUk
-	 4tQEAupfxIjgzay+HRyy6L4YbEjwCgbLgokajHiU=
+	b=c65sigg5weAJxQo+9ZV42xDSblhF7yqlYKVK6I/lDDp1lzBueQpd4R9LYNtcuR2E/
+	 KooQyjObas3F1ceeFe3020hLZFxK6tnyN5MgiGiqbDst2Sx9twCYGaZLEjQp7MDyDP
+	 9iqTgp8Qx9Pty8SHLzoV5lX1YHWaWaSfi7Dfpstk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alexei Starovoitov <ast@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0886/1059] bpf: Fail loads from a network header that was not set
-Date: Fri,  4 Dec 2026 19:06:57 +0900
-Message-ID: <20261204100706.963122677@linuxfoundation.org>
+	YuanZhe Liu <25031212351@stu.xidian.edu.cn>,
+	Helge Deller <deller@gmx.de>
+Subject: [PATCH 6.1 0930/1059] fbdev: smscufx: allocate the size advertised in smem_len
+Date: Fri,  4 Dec 2026 19:07:41 +0900
+Message-ID: <20261204100708.112681331@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -67,88 +67,54 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Alexei Starovoitov <ast@kernel.org>
+From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
 
-[ Upstream commit 766907cdaeefb57faddc5d09a49bdd4ce20a6272 ]
+commit ae14fe6f367a9779e108449b4af41791bd6aaa47 upstream.
 
-skb->network_header is 0 until something sets it. Loads at SKF_NET_OFF
-and bpf_skb_load_bytes_relative() start at skb->head then, and read
-headroom that nobody has written. qrtr and AF_XDP in copy mode make such
-skbs.
+ufx_realloc_framebuffer() allocates line_length * yres bytes but records
+PAGE_ALIGN(line_length * yres) in info->fix.smem_len.  ufx_ops_set_par()
+clears the framebuffer by writing smem_len bytes, so the write runs past
+the end of the vmalloc() allocation whenever the mode size is not page
+aligned:
 
-Fail the load, like for the MAC header. A network header at skb->head
-counts as set when skb->data or the MAC header is there too. CAN and
-6LoWPAN make such skbs.
+  BUG: KASAN: vmalloc-out-of-bounds in ufx_ops_set_par
+  Write of size 2 at addr ffffc90005518600
+  Call Trace:
+   ufx_ops_set_par
+   ufx_usb_probe
+   usb_probe_interface
 
-Fixes: 2e07fa9cd3ba ("[SK_BUFF]: Use offsets for skb->{mac,network,transport}_header on 64bit architectures")
-Fixes: 0f5d82f187e1 ("net/filter: Permit reading NET in load_bytes_relative when MAC not set")
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261125032938.670542-40-alexei.starovoitov@gmail.com
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+This runs from the probe path, before any client can open the device: with
+the fallback mode of 800x600 at 16 bpp the framebuffer is 960000 bytes and
+PAGE_ALIGN() adds 2560 bytes that were never allocated.
+
+Allocate the page aligned size that is published in smem_len instead, so
+the buffer covers every byte the driver and the framebuffer core can reach
+through smem_start and smem_len.
+
+Fixes: 3c8a63e22a08 ("Add support for SMSC UFX6000/7000 USB display adapters")
+Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+Cc: stable@vger.kernel.org
+Signed-off-by: Helge Deller <deller@gmx.de>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- include/linux/filter.h | 9 +++++++++
- kernel/bpf/core.c      | 2 ++
- net/core/filter.c      | 5 ++++-
- 3 files changed, 15 insertions(+), 1 deletion(-)
+ drivers/video/fbdev/smscufx.c |    5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/include/linux/filter.h b/include/linux/filter.h
-index 673aef4e1465a..ce6237f5d1db9 100644
---- a/include/linux/filter.h
-+++ b/include/linux/filter.h
-@@ -722,6 +722,15 @@ static inline void bpf_restore_data_end(
- 	cb->data_end = saved_data_end;
- }
+--- a/drivers/video/fbdev/smscufx.c
++++ b/drivers/video/fbdev/smscufx.c
+@@ -1319,9 +1319,10 @@ static int ufx_realloc_framebuffer(struc
  
-+/*
-+ * If nothing has set the header, it points to headroom that was not written.
-+ * The packet starts at skb->head when skb->data or the MAC header is there.
-+ */
-+static inline bool bpf_skb_has_network_header(const struct sk_buff *skb)
-+{
-+	return skb->network_header || !skb->mac_header || !skb_headroom(skb);
-+}
-+
- static inline u8 *bpf_skb_cb(const struct sk_buff *skb)
- {
- 	/* eBPF programs may read/write skb->cb[] area to transfer meta
-diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
-index b73a6df03016b..3470ec89042eb 100644
---- a/kernel/bpf/core.c
-+++ b/kernel/bpf/core.c
-@@ -71,6 +71,8 @@ void *bpf_internal_load_pointer_neg_helper(const struct sk_buff *skb, int k, uns
- 	u8 *ptr = NULL;
+ 	if (PAGE_ALIGN(new_len) > old_len) {
+ 		/*
+-		 * Alloc system memory for virtual framebuffer
++		 * Alloc system memory for virtual framebuffer.  smem_len is
++		 * rounded up to a page, so allocate that much as well.
+ 		 */
+-		new_fb = vmalloc(new_len);
++		new_fb = vmalloc(PAGE_ALIGN(new_len));
+ 		if (!new_fb)
+ 			return -ENOMEM;
  
- 	if (k >= SKF_NET_OFF) {
-+		if (unlikely(!bpf_skb_has_network_header(skb)))
-+			return NULL;
- 		ptr = skb_network_header(skb) + k - SKF_NET_OFF;
- 	} else if (k >= SKF_LL_OFF) {
- 		if (unlikely(!skb_mac_header_was_set(skb)))
-diff --git a/net/core/filter.c b/net/core/filter.c
-index b176ab515d737..d4a3da83d33d2 100644
---- a/net/core/filter.c
-+++ b/net/core/filter.c
-@@ -218,7 +218,8 @@ static int bpf_skb_load_helper_convert_offset(const struct sk_buff *skb, int off
- 		return offset;
- 
- 	if (offset >= SKF_NET_OFF)
--		return offset - SKF_NET_OFF + skb_network_offset(skb);
-+		return bpf_skb_has_network_header(skb) ?
-+		       offset - SKF_NET_OFF + skb_network_offset(skb) : INT_MIN;
- 
- 	if (offset >= SKF_LL_OFF && skb_mac_header_was_set(skb))
- 		return offset - SKF_LL_OFF + skb_mac_offset(skb);
-@@ -1826,6 +1827,8 @@ BPF_CALL_5(bpf_skb_load_bytes_relative, const struct sk_buff *, skb,
- 		start = skb_mac_header(skb);
- 		break;
- 	case BPF_HDR_START_NET:
-+		if (unlikely(!bpf_skb_has_network_header(skb)))
-+			goto err_clear;
- 		start = skb_network_header(skb);
- 		break;
- 	default:
--- 
-2.53.0
-
 
 
