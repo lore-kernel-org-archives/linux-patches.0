@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381188;
-	b=rlKVy0KG8gkacoGt/e/HhEZ8QoYlMBdRlvCXdTXd7uafFDmYWtS7cWrjRoy2nMG+vy0t
-	 QSAAx5vp4sjRSRrOrEK1+FHhfoIoGkuYrhiLkjaXvp89tM3Ol8f8Np+Mp0KPUTT6Et5Ij
-	 BZ8Qfab8U3Tp8TPebkcO0JxwdKFBhRvwW/euS2FLUHTu6sA1FC7RDuX6vXMqPqIvQNcOJ
-	 iLJz9y/fjSntj12oQNMJdgSHO6z1w0UUi3GbA3+Ll8LO9d7ooEecvLVdTkPB1+IKLDKcJ
-	 itgDXOkQUSpfzgK7vqZe2L/lxrpENqIILJErWEG59dKw0qzsMk64jMLh2+bk2DB1bSg==
+	t=1796381191;
+	b=VnBsxIOWA7qtwjio4f/lCGHbLwuhHBlE5cA6k+VoSntiy/IZy4VnBf3LLHPDE44XkYtg
+	 arl5MJr5zMlBJlQNo615QuakHCKiU9rkqiGQB8Arygs5ZKASFPL/JODmg+v3WBlsV005X
+	 wnUqsQaJERfiGKGBFP/VRRRfcwiW0W2x4P5Ya5SdBbJcjNkzgPjOHqSpV9Hlp6sM1MQ0o
+	 dwUSptpW5w1YVUXoH3q8M4MDxTIvEdprAyDYBAkcDMcqNb4iMmloIipOfwUtnhTUcvzrF
+	 sQKGOxrGqW4+/8yQngyFtRTM3m0eOjk+NWXxKDeijN1OlAFjKaFjJHwZWb6aTMprKWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381188;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381191;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Qpn42PTTaSg4WCV43ARl8GNWKjVkx5Iz35v87X6VKxk=;
-	b=3otEAxe61cSITVdLys2ZWToPFJMorW1mNYlxid42gC9Bd2GQRByiGCInuTlRabcFYmis
-	 5qHTTA8ekPUxoka6CjaJKmTl4U+vf7NQFpZkJCNThrVD54W1Uk/TNNQtJLy3SLYrd0IbY
-	 CAmuPylWrPK1cg5RTZG3oeYi3NnccK5DwtIFkOYzb5h5qC6vLbrqR9onz96qOVIC8X+cQ
-	 PL8UiVoNQ4vYpdbxRG3X8DSWMZNnDAOHcjdvw1PekMEsl9o7AsUZaEbU240ElmpuqODn4
-	 yR8yRCvZEYkr9/dqlwa+KkBI3r0GahdlW3jyVcDX8SGCT5xB03EqYilk/6b2HG8xrjA==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=j/3MEJCcNZ22QRHPTZKHHcBieIarr6KtpHSuH557pU8=;
+	b=u4+Z0x/PNG3+Gkqz/X0It+bCZUmw/xGwhljfWBwgI30jtyHvqAjRSronMq+yzF44ihOr
+	 vF/MU3Ge4WQt2ZBWo10iuY8ZDieGe1DU4oytg0UWQIdMxUaFiQhRGNCWzHgLFqlgdVm5O
+	 89duzNgnnoj+/OOyKNAfXpqokF//e/bkU668LeCZkip+JKHgLQJC6PcmMOXKoL+bgIsEi
+	 PzBZc9qvKEjhJh6hgKF4Fn02xxqidLR0YJwIEAd8nByhai4bjDv+zwZji5V+AhwnS9peh
+	 zK2boUzuVl5+CTZiRAHpghNSVuwHgaiyp4uG2PFAosgRIkupDdSwIdaHJmBwVnqgJ4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uG45qkyY;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yTqKblJv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 685E2606A33A;
-	Fri,  4 Dec 2026 10:46:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F39E6606A32D;
+	Fri,  4 Dec 2026 10:46:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uG45qkyY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D00101F0093B;
-	Fri,  4 Dec 2026 10:46:27 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yTqKblJv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 30AB21F000CE;
+	Fri,  4 Dec 2026 10:46:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381188;
-	bh=Qpn42PTTaSg4WCV43ARl8GNWKjVkx5Iz35v87X6VKxk=;
+	s=korg; t=1796381190;
+	bh=j/3MEJCcNZ22QRHPTZKHHcBieIarr6KtpHSuH557pU8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=uG45qkyYce4rrlMssy1RsMfB0nT929o6cEV/wfpJCWFazvFTJ2YZQiMjtPNLbQLn0
-	 uXkzJkVvr3KOuFS7UnAx9Hi6HVx2fE4EOgjMQB2+7uB2VrV5mxYsF84poGrWShTw/8
-	 wvZt7QLdO+mgzDURZQatB/ZjX/VBv3bL5tJPcyTc=
+	b=yTqKblJvPiDb2R3QwPICJH7onUzgLb+l12yZ/qlnWXnnljfqMTZ6EWzANrWmu8yA4
+	 IK6Ck3jaEWdsDzF6akqViWSeITMKgO1+UpbZnp/MIdaFgWptbYSPnPubqb1xYRpVAI
+	 50JVnezz91YqIcLl9PF/89dLsftuvPe9OrVqRPm0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	=?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack3000@gmail.com>,
-	=?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>
-Subject: [PATCH 7.3 597/742] selftests/landlock: Test that layering does not break refer
-Date: Fri,  4 Dec 2026 19:07:41 +0900
-Message-ID: <20261204100650.981311628@linuxfoundation.org>
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Paul Moore <paul@paul-moore.com>
+Subject: [PATCH 7.3 598/742] selinux: check MAP_SHARED_VALIDATE mappings as shared
+Date: Fri,  4 Dec 2026 19:07:42 +0900
+Message-ID: <20261204100651.006109899@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -61,98 +61,49 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Günther Noack <gnoack3000@gmail.com>
+From: Stephen Smalley <stephen.smalley.work@gmail.com>
 
-commit 047e27306d268d6972f8242b69f50e5814b09282 upstream.
+commit beb0ae6bcd7505e2e61babe5d98a8dd3b3f03c7f upstream.
 
-Regression test to exercise that layered Landlock domains do not
-accidentally deny the LANDLOCK_ACCESS_FS_REFER access right.  This
-used to be the case when layering a non-filesystem ruleset with a
-filesystem-enforcing ruleset.  In that case, REFER operations that
-would have been allowed for the individual rulesets would get denied
-when layering the same rulesets.
+selinux_mmap_file() only recognizes MAP_SHARED as a shared mapping,
+but MAP_SHARED_VALIDATE is also a shared mapping type. The mmap flags
+reach this hook before the mm code processes the mapping type.
 
-Link: https://github.com/landlock-lsm/linux/issues/67
-Link: https://github.com/landlock-lsm/go-landlock/issues/66
-Fixes: fff69fb03dde ("landlock: Support network rules with TCP bind and connect")
+Consequently, a writable MAP_SHARED_VALIDATE mapping was failing to
+check the file write permission at mmap time, and a writable
+executable file mapping was wrongly checking process execmem
+permission as if it were private.
+
 Cc: stable@vger.kernel.org
-Signed-off-by: Günther Noack <gnoack3000@gmail.com>
-Link: https://patch.msgid.link/20261113-b4-landlock-refer-nonfs-layer-v3-3-02d7e42bcdfd@gmail.com
-Signed-off-by: Mickaël Salaün <mic@digikod.net>
+Link: https://github.com/SELinuxProject/selinux-kernel/issues/78
+Fixes: 1c9725974074 ("mm: introduce MAP_SHARED_VALIDATE, a mechanism to safely define new mmap flags")
+Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
+Signed-off-by: Paul Moore <paul@paul-moore.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- tools/testing/selftests/landlock/fs_test.c |   54 +++++++++++++++++++++++++++++
- 1 file changed, 54 insertions(+)
+ security/selinux/hooks.c |    5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
---- a/tools/testing/selftests/landlock/fs_test.c
-+++ b/tools/testing/selftests/landlock/fs_test.c
-@@ -2620,6 +2620,60 @@ TEST_F_FORK(layout1, refer_denied_by_def
+--- a/security/selinux/hooks.c
++++ b/security/selinux/hooks.c
+@@ -4173,8 +4173,11 @@ static int selinux_mmap_file(struct file
+ 			     unsigned long reqprot __always_unused,
+ 			     unsigned long prot, unsigned long flags)
+ {
++	const unsigned long map_type = (flags & MAP_TYPE);
++
+ 	return selinux_mmap_file_common(file, prot,
+-					(flags & MAP_TYPE) == MAP_SHARED,
++					(map_type == MAP_SHARED ||
++					 map_type == MAP_SHARED_VALIDATE),
+ 					false);
  }
  
- /*
-+ * Regression test for layered domains: The two enforced Landlock layers both do
-+ * not restrict the tested "refer" operations on their own, so they should also
-+ * not restrict them when they are layered, regardless of the layer order.
-+ */
-+static void test_layering_does_not_break_refer(
-+	struct __test_metadata *const _metadata,
-+	const struct landlock_ruleset_attr *const non_fs_attr,
-+	const bool non_fs_first)
-+{
-+	ASSERT_EQ(0, unlink(file1_s1d2));
-+
-+	if (non_fs_first)
-+		drop_access_rights(_metadata, non_fs_attr);
-+
-+	enforce_fs(_metadata, LANDLOCK_ACCESS_FS_REFER, layer_dir_s1d1_refer);
-+
-+	if (!non_fs_first)
-+		drop_access_rights(_metadata, non_fs_attr);
-+
-+	EXPECT_EQ(0, test_rename(file1_s1d1, file1_s1d2));
-+	EXPECT_EQ(0, test_rename(file1_s1d2, file1_s1d1));
-+	EXPECT_EQ(0, test_exchange(file2_s1d1, file2_s1d2));
-+	EXPECT_EQ(0, test_exchange(file2_s1d2, file2_s1d1));
-+}
-+
-+static const struct landlock_ruleset_attr net_attr = {
-+	.handled_access_net = LANDLOCK_ACCESS_NET_BIND_TCP,
-+};
-+
-+static const struct landlock_ruleset_attr scoped_attr = {
-+	.scoped = LANDLOCK_SCOPE_SIGNAL,
-+};
-+
-+TEST_F_FORK(layout1, layering_fs_then_net_does_not_break_refer)
-+{
-+	test_layering_does_not_break_refer(_metadata, &net_attr, false);
-+}
-+
-+TEST_F_FORK(layout1, layering_net_then_fs_does_not_break_refer)
-+{
-+	test_layering_does_not_break_refer(_metadata, &net_attr, true);
-+}
-+
-+TEST_F_FORK(layout1, layering_fs_then_scoped_does_not_break_refer)
-+{
-+	test_layering_does_not_break_refer(_metadata, &scoped_attr, false);
-+}
-+
-+TEST_F_FORK(layout1, layering_scoped_then_fs_does_not_break_refer)
-+{
-+	test_layering_does_not_break_refer(_metadata, &scoped_attr, true);
-+}
-+
-+/*
-  * Tests walking through a denied root mount.
-  */
- TEST_F_FORK(layout1, refer_mount_root_deny)
 
 
