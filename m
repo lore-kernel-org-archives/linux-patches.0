@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384447;
-	b=SHqsdO/6MR597hRPngFvXTaJy84E6NVaPqX+Cdkw4s3c57yTZ9XDmQGUO4807c5/wa8T
-	 gr7VKSxkoS8tt6flyVgWBPFhkJPk2B5HYYs+bCqoNM4ZzAI+tvWC2kKuiNFycXdEMzRDw
-	 RQYC+kaDJ7qNpEGR3bDPiU/xbrDqSAVyAtutVFwjJH7gpjkFoPqEVxEn6aVVN3e7zBJ2V
-	 fdbw+IU8D+NgBy81CD0m6lnwX4p/EPvte7jte1Qs9UQatD21AdAiycm3TK8z12DaIw3g0
-	 RnjdCjpXBzRHg2z3aqMkKZ39fOUYOl0paIApePL3jE8S4scF3m8vpwXiwL7AFyoAx+Q==
+	t=1796384450;
+	b=16qgbvpepLlQXlhsPCxbVhkhvBtmdNQlMW5Ax9LIUDOy6mbQCV++HuyhLP2r3qDMbZve
+	 MpTmHyjmKqoAj7jK9MmhntvEdJ4y8sSgGpNGBlKXJzeQkXDLPohukxi2c7iyrUqs5aq74
+	 nAQbajCeuHc1tQZYOZ+d3UsQYHV4XRAXXYf63bdhJ7UxiY/IZ/PaU14BDQ+bZbzLxrUAg
+	 jIcDYCKAZM2NQAWogP2qZNxW2yPooY9nnnQlkvnV7I0HkqDEEbJgh6cIAikG6rmblPhIE
+	 A+Ut3ypVoDTM3XAJP4nNFAmCoBWoEkC1PK2Ol6iZ57+6wi0MDqKfWtQuIS9o/FrEx0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384447;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384450;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=0TLEhC9i07ar5PlWYxqB2z7f8YtdxMZLMLX4ZOHzLKQ=;
-	b=eut5ubIPS+ZijGGMjsC2I7Wimjftq3ZAxsO0ipBoAtOrC8jmbkQRR6c1I7zTj7PRxIGO
-	 mJ0JJQRS6i4dQdPhYR0+M9LWTNaDhX2N12cvk/uEa+iuY+mDtxO0BVUgZkNYEUvymEXU5
-	 jx0ABWL9XuVEpWWEEbr5AOmC8TFDe7uz5b8bIdlmFG5kErSYqCxgk4hv4OnZPDEosbDyP
-	 +K4WdcarmQkiIU2VSYYcEjh2CCZGvmzn4h3ka0txRDPBnVOS+t/MblTihqs+UwNGV1mpY
-	 c1Fia3CIUz0cD/nURkMlgG7xrM4Cw8N588VUe5e19JcQ9s1XBpO0KhGDeEMtd1rTQIA==
+	bh=SVYsznx4pPbvlDTl4J1o/zU+vhBAkKnaSWnN7lEEmT4=;
+	b=W5YL4xpuepH2yFhAuXZdLYhJ4H6OaL8WlIxFV+OChFJBXNTqmXAZMaeBHl9XlpWoXp+F
+	 F1iEF7H7CTj+v1bpaqxWFfw+JoO4mOsFChs85P/xQOSjjV3Uh3IN4R78C2IHsTV1TxMpN
+	 cbLcBjqTw1N00H2HNpxw2Kw946i4jidgngdrferlm8Elpfgyp1ts3oAaVsS6ks1OO5hbe
+	 fxBabLNegd3ILMHS1+kjrMZ/bBAyIXzFWR4mP/FfM6B7eq1zuwN+FLTwKvSMqm9EKON3F
+	 fNIDDceKk5m8KoUxLyj1y08BOt0C0pcmSO5eNOd2FRGMILlfEHyscubpIQQa5r3QXug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oNUVOhrv;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pGprZolg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BDC8606A322;
-	Fri,  4 Dec 2026 11:40:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB64D606A322;
+	Fri,  4 Dec 2026 11:40:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oNUVOhrv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 02CF81F000C2;
-	Fri,  4 Dec 2026 11:40:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pGprZolg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F6FB1F000CE;
+	Fri,  4 Dec 2026 11:40:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384447;
-	bh=0TLEhC9i07ar5PlWYxqB2z7f8YtdxMZLMLX4ZOHzLKQ=;
+	s=korg; t=1796384449;
+	bh=SVYsznx4pPbvlDTl4J1o/zU+vhBAkKnaSWnN7lEEmT4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oNUVOhrvl/GhK8KJ+9OW5oOJ4NqVT4gtBeZkwpHjC5/BzNY/7XBwSIhq60b6YgN2S
-	 H0ZgO3h4T1kQtz+y4efHd/pHNlvE/AQYIXjxgDf4AYgnUIAGexPd8qfBwB+uJCWjR2
-	 9tygEbLG0jRZwZ8/kAtIDS0FZatHTuOSiEdFJBKw=
+	b=pGprZolgy4QIoPlZDNlVyAQIEnL3pOdCL1e/2w8ak87G9IvfJwr+oRf7B+N277Aui
+	 KPUYKi/cmuXy22oT3xq/oUq0aJEdeEQn+3YjD55TmZpKm3sTwBVNnI+9aYO5mjBMMK
+	 ram5AkY1NWnbWm3cKpM5EA3EW+LN7BT5qhMKk8GM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Binbin Deng <18983559317@163.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	"Rob Herring (Arm)" <robh@kernel.org>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0112/1167] Bluetooth: hci_core: Initialize IRK before publication
-Date: Fri,  4 Dec 2026 18:52:19 +0900
-Message-ID: <20261204100705.012917442@linuxfoundation.org>
+Subject: [PATCH 6.6 0103/1167] regulator: qcom_spmi: Drop unnecessary of_find_property() call
+Date: Fri,  4 Dec 2026 18:52:10 +0900
+Message-ID: <20261204100704.777043700@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,71 +68,37 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Binbin Deng <18983559317@163.com>
+From: Rob Herring (Arm) <robh@kernel.org>
 
-[ Upstream commit f0cf5a24cefeb629876bd15d668ff062c8655e28 ]
+[ Upstream commit 7540bd3398675e54cbd7324c47be8cd3c7a6d9c5 ]
 
-hci_add_irk() initializes the identity address and address type of a newly
-allocated IRK, publishes it on hdev->identity_resolving_keys, and only then
-initializes its value and RPA.  RCU readers such as hci_find_irk_by_rpa()
-and the debugfs identity_resolving_keys_show() can traverse the new entry
-during that window and see a zero or partially initialized IRK.
+There's no need to check for presence of "qcom,saw-reg" before parsing
+it. If the property doesn't exist, parsing it will return NULL.
 
-The race is reachable by racing an IRK addition with another CPU resolving
-or dumping IRKs.  In particular, userspace can issue MGMT_OP_LOAD_IRKS
-while another process reads the corresponding debugfs file or triggers RPA
-resolution.
-
-Initialize the IRK value and RPA before publishing a newly allocated IRK.
-Existing IRKs remain published and continue to be updated in place.
-
-Found during a static-analysis-assisted audit: candidate sites were
-surfaced by a Coccinelle rule, and the reader/writer paths were
-confirmed by LLM-assisted (GLM-5.3) code inspection.  The issue was
-not observed at runtime; it is identified by code inspection only.
-
-Fixes: adae20cb2d20 ("Bluetooth: Convert IRK list to RCU")
-Assisted-by: GLM-5.3 coccinelle
-Signed-off-by: Binbin Deng <18983559317@163.com>
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Signed-off-by: Rob Herring (Arm) <robh@kernel.org>
+Link: https://patch.msgid.link/20240828130056.3481050-1-robh@kernel.org
+Signed-off-by: Mark Brown <broonie@kernel.org>
+Stable-dep-of: 053c50a70525 ("regulator: qcom_spmi: don't take a sleeping lock in the SAW IPI")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/bluetooth/hci_core.c | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ drivers/regulator/qcom_spmi-regulator.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/net/bluetooth/hci_core.c b/net/bluetooth/hci_core.c
-index 5f58b24ec900b..d8e95cd09d091 100644
---- a/net/bluetooth/hci_core.c
-+++ b/net/bluetooth/hci_core.c
-@@ -1347,9 +1347,10 @@ struct smp_ltk *hci_add_ltk(struct hci_dev *hdev, bdaddr_t *bdaddr,
- struct smp_irk *hci_add_irk(struct hci_dev *hdev, bdaddr_t *bdaddr,
- 			    u8 addr_type, u8 val[16], bdaddr_t *rpa)
- {
--	struct smp_irk *irk;
-+	struct smp_irk *irk, *old_irk;
+diff --git a/drivers/regulator/qcom_spmi-regulator.c b/drivers/regulator/qcom_spmi-regulator.c
+index c95f6e9c7ab57..6cd000d727824 100644
+--- a/drivers/regulator/qcom_spmi-regulator.c
++++ b/drivers/regulator/qcom_spmi-regulator.c
+@@ -2399,8 +2399,8 @@ static int qcom_spmi_regulator_probe(struct platform_device *pdev)
+ 	if (!match)
+ 		return -ENODEV;
  
--	irk = hci_find_irk_by_addr(hdev, bdaddr, addr_type);
-+	old_irk = hci_find_irk_by_addr(hdev, bdaddr, addr_type);
-+	irk = old_irk;
- 	if (!irk) {
- 		irk = kzalloc(sizeof(*irk), GFP_KERNEL);
- 		if (!irk)
-@@ -1358,12 +1359,14 @@ struct smp_irk *hci_add_irk(struct hci_dev *hdev, bdaddr_t *bdaddr,
- 		bacpy(&irk->bdaddr, bdaddr);
- 		irk->addr_type = addr_type;
- 
--		list_add_rcu(&irk->list, &hdev->identity_resolving_keys);
- 	}
- 
- 	memcpy(irk->val, val, 16);
- 	bacpy(&irk->rpa, rpa);
- 
-+	if (!old_irk)
-+		list_add_rcu(&irk->list, &hdev->identity_resolving_keys);
-+
- 	return irk;
- }
- 
+-	if (of_find_property(node, "qcom,saw-reg", &lenp)) {
+-		syscon = of_parse_phandle(node, "qcom,saw-reg", 0);
++	syscon = of_parse_phandle(node, "qcom,saw-reg", 0);
++	if (syscon) {
+ 		saw_regmap = syscon_node_to_regmap(syscon);
+ 		of_node_put(syscon);
+ 		if (IS_ERR(saw_regmap))
 -- 
 2.53.0
 
