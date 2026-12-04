@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379967;
-	b=cejlytndi2mE5ju8s1jQx/OCqvWLpwPRzeWCJgZOYI3J81xVcj6ooFt0wMLMzoaocIE7
-	 WKCZ3kIZbG7baMcGAw0F3T+i5tqG3U1ug6w7pp0qY2yXA6hIGwkLhy4Ngg5LYWzMBNAlN
-	 PyO4/ObkcibkQFcMoMVRBoIPzdjDvmhqe3i3KoaS033t1icmbvFaX2HUqMBWfNwTBH5ip
-	 8R49kpe0i4JG/RnL7ct/tlY5ulfS8ZK0cv15fDSUkLxJEiI7qI42WR15ul5Qn7gji+CTO
-	 eaI/+Aw1VrmTH9BuqwpMY/72cOjx7xyGzbJ2BOSD9cs5M8q7OFlRbqm6or/WswrtgCA==
+	t=1796379970;
+	b=JEefBXC+/bsXe4u3JYP6OV9vPl9vhKYuO3jBwqyePhLSOhcbo/tXiBI0uL8ldrScSRap
+	 DKkfDuCSP99VIwaVoKHMuQxMq1mSC14WuCHWc9pyBrvgBazIVdV+I1ZFUboQmXHMioU1v
+	 aexXEqfQLZ3kUn3avTMueUb5WbBUBxUHUTLnlhdOWp2LcJdZQ5XG2JLjax8NixKWGfmT+
+	 5i8zkewcCae2sdBz6ujg6ZKWUZuqqo/FPgrwWoyrYfaInK+QkIbmcKu3ZxPgecEP9Hhrg
+	 XYlA3ULBUXZmb8ZJqMDw9e3btUyX4Z0rYE8ARkYNciWVLV/k2mt4AbaFJiGBxbOmigg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379967;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379970;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=e9X4yyutxHjZLCdjstrjOV+xwCYoOsltaPxa3DodRc4=;
-	b=QLLLOFt4o8AFvrlYtzOwh0vM/wqkyuv9WFcZEtIG3xaivh8l78NGWrOz2VWWf3hRGl2l
-	 w5FNFRToubY3ZQ312tRaHynIf7seLggz49qzAP4lBVBCYps8iXKzx1NzyCNE0IqtvNTtt
-	 2mKC3vJgTjtxLR7MJbbeGN9onfmOhfoNUwkfP76SRVApdxc8nobFXB8DpaRA1cAQrBUod
-	 ciWtM4KC2NYjiQzdmv8lb9lj3VvN/HlM4erFCvoFt1s6uzN3ckrFILSa2NBsApx/zNR7r
-	 7+9RfW0l+jpxSanSMY72EX9/NY7bUbHVdNlVYZucduwi8sE8QSdVF4nn7/AvpdwoyPw==
+	bh=I/bqYR9YsFWAZ9A2yy6puwrR7XDHjsBt380oAmMpBlA=;
+	b=0CuqogmvRNqFApxRmkhJBxHuJXHVUlNmN9tovWkJvMeYxMCsKvJ3c1Al7NyVmC4SnN0a
+	 Re0bwU9TAw9J20UKqIEtj4nVlYpo6us11Ys9DmIbvunMUsZUZsPbswp6z8UiwT495ldtW
+	 fL9t2csVUePVVtsVzZbHZmFpVGUqP/pdVL056YROriD3TtMzK5PMElYD35iAVx9hWDLWe
+	 yYTuQC95rp3buxbVEoj0mFHUGpJqogXMCqSJH3OusZtPOchuLTVdRLIGp2G07QOeCIKpS
+	 iv8/qTmtUPmdSeai3EGi6VpSMOf7AiN0zuq/kbutqvlP5Hb9qsjdu0jKulAa7COcFJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tXhovRJT;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hIQcxTlo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88E0F606A322;
-	Fri,  4 Dec 2026 10:26:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3649B606A322;
+	Fri,  4 Dec 2026 10:26:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tXhovRJT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F14971F000C2;
-	Fri,  4 Dec 2026 10:26:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hIQcxTlo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A506B1F000CE;
+	Fri,  4 Dec 2026 10:26:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379967;
-	bh=e9X4yyutxHjZLCdjstrjOV+xwCYoOsltaPxa3DodRc4=;
+	s=korg; t=1796379970;
+	bh=I/bqYR9YsFWAZ9A2yy6puwrR7XDHjsBt380oAmMpBlA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=tXhovRJTtlTay4DxXz57L+Rvf1p3b+mspJ1igFjDta2Pd8SKwjVHHsPXhrZY5n1bD
-	 ZYgS68jP1rktXOQl6gRUbHakOm7mj5kClPtjIW9RyKyphbLAkr166L0hBzjujCK/qF
-	 NejwBRYhbtFnN5q6/jQsWukj+gsiokq8rT3x8TLc=
+	b=hIQcxTlorWLz+rZF9T4nQIvG70u5HDpuu1HiYbZGqeeknVGyOY4jdr/4kwHfWnOrh
+	 dFVPJnfZl5mjvuxkh6iKuhSOv/dkyiU/X+T/bdy0C9SOUsAfydwXI0rppoGjkep4f4
+	 S7QHYHsB0Xu/L51p6zupqflZ/mIPaPOtVIrFrcMo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
 	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
 	Rob Clark <robin.clark@oss.qualcomm.com>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 072/742] drm/msm/gem: Fix VM_BIND range check
-Date: Fri,  4 Dec 2026 18:58:56 +0900
-Message-ID: <20261204100636.994476340@linuxfoundation.org>
+Subject: [PATCH 7.3 073/742] drm/msm/gem: Disallow nr_bos for VM_BIND contexts
+Date: Fri,  4 Dec 2026 18:58:57 +0900
+Message-ID: <20261204100637.022339736@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -71,48 +71,45 @@ Content-Transfer-Encoding: 8bit
 
 From: Rob Clark <robin.clark@oss.qualcomm.com>
 
-[ Upstream commit 4f0af27c3aef5a9480712cbac4bee14f7509ae5f ]
+[ Upstream commit b3b44f7508c7f01273ba773595b7787883ceb4e0 ]
 
-Use size_add() to guard against overflow.
+If using VM_BIND, it is invalid to attach BOs to a GEM_SUBMIT ioctl.
+Only the VM_BIND ioctl should be used for binding objects.
 
-Reported-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Fixes: 3a3bef68a6c1 ("drm/msm: Fix missing VM_BIND offset/range validation")
+Fixes: 2e6a8a1fe2b2 ("drm/msm: Add VM_BIND ioctl")
 Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 Signed-off-by: Rob Clark <robin.clark@oss.qualcomm.com>
 Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Patchwork: https://patchwork.freedesktop.org/patch/765329/
-Message-ID: <20261102172001.508440-2-robin.clark@oss.qualcomm.com>
+Patchwork: https://patchwork.freedesktop.org/patch/765330/
+Message-ID: <20261102172001.508440-3-robin.clark@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/msm/msm_gem_vma.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ drivers/gpu/drm/msm/msm_gem_submit.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/msm/msm_gem_vma.c b/drivers/gpu/drm/msm/msm_gem_vma.c
-index 1badec3caa7b8..67de27c3ae550 100644
---- a/drivers/gpu/drm/msm/msm_gem_vma.c
-+++ b/drivers/gpu/drm/msm/msm_gem_vma.c
-@@ -1012,10 +1012,10 @@ lookup_op(struct msm_vm_bind_job *job, const struct drm_msm_vm_bind_op *op)
- 	if (invalid_alignment(op->iova))
- 		ret = UERR(EINVAL, dev, "invalid address: %016llx\n", op->iova);
+diff --git a/drivers/gpu/drm/msm/msm_gem_submit.c b/drivers/gpu/drm/msm/msm_gem_submit.c
+index 5862db05297a7..c03410c568a5a 100644
+--- a/drivers/gpu/drm/msm/msm_gem_submit.c
++++ b/drivers/gpu/drm/msm/msm_gem_submit.c
+@@ -272,7 +272,7 @@ static int submit_lock_objects_vmbind(struct msm_gem_submit *submit)
+ 	struct drm_exec *exec = &submit->exec;
+ 	int ret = 0;
  
--	if (invalid_alignment(op->obj_offset))
-+	if (invalid_alignment(op->obj_offset) || (op->obj_offset > SIZE_MAX))
- 		ret = UERR(EINVAL, dev, "invalid bo_offset: %016llx\n", op->obj_offset);
+-	drm_exec_init(&submit->exec, flags, submit->nr_bos);
++	drm_exec_init(&submit->exec, flags, 0);
+ 	submit->has_exec = true;
  
--	if (invalid_alignment(op->range))
-+	if (invalid_alignment(op->range) || (op->range > SIZE_MAX) || !op->range)
- 		ret = UERR(EINVAL, dev, "invalid range: %016llx\n", op->range);
+ 	drm_exec_until_all_locked (&submit->exec) {
+@@ -589,6 +589,9 @@ int msm_ioctl_gem_submit(struct drm_device *dev, void *data,
+ 			return -EINVAL;
+ 	}
  
- 	if (!drm_gpuvm_range_valid(job->vm, op->iova, op->range))
-@@ -1118,7 +1118,7 @@ vm_bind_job_lookup_ops(struct msm_vm_bind_job *job, struct drm_msm_vm_bind *args
- 		op->obj = obj;
- 		cnt++;
- 
--		if ((op->range + op->obj_offset) > obj->size) {
-+		if (size_add(op->range, op->obj_offset) > obj->size) {
- 			ret = UERR(EINVAL, dev, "invalid range: %016llx + %016llx > %016zx\n",
- 				   op->range, op->obj_offset, obj->size);
- 			goto out_unlock;
++	if (msm_context_is_vmbind(ctx) && args->nr_bos)
++		return UERR(EINVAL, dev, "invalid nr_bos, must be zero for VM_BIND contexts");
++
+ 	queue = msm_submitqueue_get(ctx, args->queueid);
+ 	if (!queue)
+ 		return -ENOENT;
 -- 
 2.53.0
 
