@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386178;
-	b=a+9wyOJI8Rr5oekmEkUXKDdtWBT8/bXvoxyY948ZRdlfVvPprJ0tcpoMQVDuWEE5Lfyu
-	 o8MfzNun3bDLsS3a7sIf/x+vGnA6BTTn9+Bj7jXTPtyVz5UASFVtZHnI1+BO0z5CjDp3V
-	 fs1IRolR2L82fpX5T9SL0QSQkPapcaBbwXPcEjoIu3z1hhn0jIYeXXE3dMB2bjdI1ojb9
-	 ctHvHPcJb40pGY+oRDHWaa2BIOczzaL5f5zjt4DQDweCcIx03simcbWLk5peko2hJ64fj
-	 NpD9bgn9O7F1EsL2LdsCtEnGSD04nra96jmoEYlSplhyd/qGO2tv3pnAJblNPenN91A==
+	t=1796386181;
+	b=w+tfF+DMDQFfKIcLN+gg4xBcJEyLqaytNFBT4+u3q1wyr7zORH4ExwmpqHebFk9btAg8
+	 iItLICgkyv/tCrBsoBq2YatcYXAX/phaWCWJaj7jaNT3jfc7pWqITbeyl3teoIctkJ/My
+	 zxUv2nuNYmYv3Te9lGtEFrU80SalKupuVjuFiFpgxfrL6aCBl0vMndrcQ+VrU2M00+q3Q
+	 lY+GibyZzGu7Sj9BhIGXE6VmNOE+m59Qh4OlXl8GSNohb+u8AJ1i0BGglmFjCCk/YwHc5
+	 84keVK2HdGe+SoKbXH4RhHvmy5oHYA4jgxpBqeFJAeMOzIJKor2vDJmbZhy/nDA5vaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386178;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386181;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=tJ8HC7TIMujyGcsJ5h9/2Hcf6q10HIgmnLXqGEnh994=;
-	b=aa3sajsgVZ6PshA6MusgsC8rS6ddSxYVD650s5rSugUqwIfqeD3u+9VuVppzG+rVqJSb
-	 mo66P0pf4iboNapuYAtaYzVD7BfybBT1BeYxRkTpUNUrMY9mH3nyFT8oglG8CLXgx36+3
-	 0ww+fZAMua3AwUNKC6ZpAFYQS6wjP3nDq+rNsmbS0yVQ/8A9wiE7p2hCyAk1N84OvZux3
-	 yBqJcid94NEd42Pywx/5eu/gRGyNsOPvANv5LwuTD4ksyVRJlPseQBYk2eKYF8LOOsQQ8
-	 qaLIjJw2XozAfxh5FRn3wX7ECZf1f70kFlBRj1AnfsCbEY8FsS8CO54UWHvBMc4kHaA==
+	bh=c7tsKL2AuYzQBhJNpE8dDakttYQUmQUy8s80YLaEAek=;
+	b=tJTGQ+Milfe3DfmO5IPa1fmD7CRqkLwmHqv62Ham+z1+oI19OY0cNsg4aYd1js2ilEfy
+	 026MQUfcBrLGwWhvwg4Kxl2oZgW6jKTPPZHxx3ox8vRhzHwK7HHuRFP/ZopyuMG48pgCe
+	 xHHWny74wiA2kHT6PLSkTQdtsKq6L3TYHvPKiZ9mA33RBHCPAqtS3Xl3lxhiGKWqNLrKZ
+	 C01WDLVbi9fVm2b/F/EGAGAk5XvIiXDjmFmubOFA4LnprvN/qfHZ/zPIG4T4eFWI3uAlE
+	 tv6FaLOdpo1s/tsCP3nCCYp/2ZTNzZWWQp/JsF0nYGcCvR0dIOMkY3T2ryHCOxgNNCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="IrxidJ/g";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jRIv3F6+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42B6B606A32D;
-	Fri,  4 Dec 2026 12:09:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35678606A322;
+	Fri,  4 Dec 2026 12:09:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IrxidJ/g
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A5971F000C2;
-	Fri,  4 Dec 2026 12:09:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jRIv3F6+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98C161F00931;
+	Fri,  4 Dec 2026 12:09:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386177;
-	bh=tJ8HC7TIMujyGcsJ5h9/2Hcf6q10HIgmnLXqGEnh994=;
+	s=korg; t=1796386180;
+	bh=c7tsKL2AuYzQBhJNpE8dDakttYQUmQUy8s80YLaEAek=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IrxidJ/gr7gtHmzqdUn5ANNomXG+Bl7l7JuBYF1YtCOn27jgggro0UUsBakv02P41
-	 bKEfBECNUL1ORFnfwnoK4MTwmBRJuHVBNb5n0vwhsEcM58aBLlAXfTApAB04HH7582
-	 EjEWw5Zx4CY7OXRmxfUs9aoLqfD9Ct0TuzxoMrsI=
+	b=jRIv3F6+jy/lsSeTkzpbohNXi5gqAHBnkY/TKKJQzntq9BfktADUazbZmVfN1se5X
+	 6dPX9tHvazSRTO/2ugsA5qlTBJ2dSM6RBWKBA6LJfga99RbJB9E9DKC4s7rHlbe7sH
+	 GcdcxkMkR9AlZkFWU4eS/+aAhK4dtSe6LmRb5wKs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Michail Andreas Michalopoulos <mike.michalo@gmail.com>,
-	Ian Bridges <icb@fastmail.org>,
-	Namjae Jeon <linkinjeon@kernel.org>,
+	"Ricardo B. Marliere" <ricardo@marliere.net>,
+	"Martin K. Petersen" <martin.petersen@oracle.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0860/1167] ksmbd: sign the last response of a compound that ends early
-Date: Fri,  4 Dec 2026 19:04:47 +0900
-Message-ID: <20261204100724.516890419@linuxfoundation.org>
+Subject: [PATCH 6.6 0861/1167] scsi: ch: Make ch_sysfs_class constant
+Date: Fri,  4 Dec 2026 19:04:48 +0900
+Message-ID: <20261204100724.543518014@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,79 +68,101 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Michail Andreas Michalopoulos <mike.michalo@gmail.com>
+From: Ricardo B. Marliere <ricardo@marliere.net>
 
-[ Upstream commit 3d322b98b56628ee69e4528a52cc1f445880fa17 ]
+[ Upstream commit ac9f3ac5b86c41196bfd0c114d97db359b3bc44a ]
 
-is_chained_smb2_message() ends a compound early when the next command
-does not fit in the request, or its response would not fit in the
-response buffer. Since commit e2b76ab8b5c9 ("ksmbd: add support for
-read compound"), __handle_ksmbd_work() then signs ksmbd_resp_buf_curr(),
-which is_chained_smb2_message() only moves to the response of the
-command just processed when it chains to the next command or reaches
-the last one. On an early end it returns without moving it, so for a
-command after the first, the previous command's response was signed
-again, over the iovecs of both responses, and the response of this
-command was left unsigned. Neither signature verifies at the client.
+Since commit 43a7206b0963 ("driver core: class: make class_register() take
+a const *"), the driver core allows for struct class to be in read-only
+memory, so move the ch_sysfs_class structure to be declared at build time
+placing it into read-only memory, instead of having to be dynamically
+allocated at boot time.
 
-Handle an early end as the end of the compound: pad the response to 8
-bytes and make it the current one. smb2_allocate_rsp_buf() leaves room
-for that padding in the response buffer of a compound.
-
-Only a compound whose NextCommand points past the end of the message,
-or whose responses fill the response buffer, takes this path. Sashiko
-pointed it out in its review of an unrelated series.
-
-An AI assistant was used to draft the patch and as an independent
-reviewer.
-
-Fixes: e2b76ab8b5c9 ("ksmbd: add support for read compound")
-Signed-off-by: Michail Andreas Michalopoulos <mike.michalo@gmail.com>
-Reviewed-by: Ian Bridges <icb@fastmail.org>
-Tested-by: Ian Bridges <icb@fastmail.org>
-Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Suggested-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Ricardo B. Marliere <ricardo@marliere.net>
+Link: https://lore.kernel.org/r/20240302-class_cleanup-scsi-v1-4-b9096b990e27@marliere.net
+Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Stable-dep-of: 9f9e0b1e5399 ("scsi: ch: Remove the minor from ch_index_idr after device_destroy()")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/smb/server/smb2pdu.c | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+ drivers/scsi/ch.c | 20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
 
-diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
-index e757741b0b62a..e8e259c2d66dd 100644
---- a/fs/smb/server/smb2pdu.c
-+++ b/fs/smb/server/smb2pdu.c
-@@ -468,22 +468,27 @@ bool is_chained_smb2_message(struct ksmbd_work *work)
- 		    get_rfc1002_len(work->request_buf)) {
- 			pr_err("next command(%u) offset exceeds smb msg size\n",
- 			       next_cmd);
--			return false;
-+			goto last_rsp;
- 		}
+diff --git a/drivers/scsi/ch.c b/drivers/scsi/ch.c
+index b4c877bb41637..c52b2102ca8e6 100644
+--- a/drivers/scsi/ch.c
++++ b/drivers/scsi/ch.c
+@@ -102,7 +102,9 @@ do {									\
  
- 		if ((u64)get_rfc1002_len(work->response_buf) + MAX_CIFS_SMALL_BUFFER_SIZE >
- 		    work->response_sz) {
- 			pr_err("next response offset exceeds response buffer size\n");
--			return false;
-+			goto last_rsp;
- 		}
+ #define MAX_RETRIES   1
  
- 		ksmbd_debug(SMB, "got SMB2 chained command\n");
- 		init_chained_smb2_rsp(work);
- 		return true;
--	} else if (work->next_smb2_rcv_hdr_off) {
-+	}
-+
-+last_rsp:
-+	if (work->next_smb2_rcv_hdr_off) {
- 		/*
--		 * This is last request in chained command,
--		 * align response to 8 byte
-+		 * This is the last response of a compound, also when the
-+		 * compound ends early because the next command does not fit.
-+		 * Align it to 8 bytes and make it the current response, which
-+		 * is the one the caller signs.
- 		 */
- 		len = ALIGN(get_rfc1002_len(work->response_buf), 8);
- 		len = len - get_rfc1002_len(work->response_buf);
+-static struct class * ch_sysfs_class;
++static const struct class ch_sysfs_class = {
++	.name = "scsi_changer",
++};
+ 
+ typedef struct {
+ 	struct kref         ref;
+@@ -911,7 +913,7 @@ static int ch_probe(struct device *dev)
+ 	mutex_init(&ch->lock);
+ 	kref_init(&ch->ref);
+ 	ch->device = sd;
+-	class_dev = device_create(ch_sysfs_class, dev,
++	class_dev = device_create(&ch_sysfs_class, dev,
+ 				  MKDEV(SCSI_CHANGER_MAJOR, ch->minor), ch,
+ 				  "s%s", ch->name);
+ 	if (IS_ERR(class_dev)) {
+@@ -936,7 +938,7 @@ static int ch_probe(struct device *dev)
+ 
+ 	return 0;
+ destroy_dev:
+-	device_destroy(ch_sysfs_class, MKDEV(SCSI_CHANGER_MAJOR, ch->minor));
++	device_destroy(&ch_sysfs_class, MKDEV(SCSI_CHANGER_MAJOR, ch->minor));
+ put_device:
+ 	scsi_device_put(sd);
+ remove_idr:
+@@ -955,7 +957,7 @@ static int ch_remove(struct device *dev)
+ 	dev_set_drvdata(dev, NULL);
+ 	spin_unlock(&ch_index_lock);
+ 
+-	device_destroy(ch_sysfs_class, MKDEV(SCSI_CHANGER_MAJOR,ch->minor));
++	device_destroy(&ch_sysfs_class, MKDEV(SCSI_CHANGER_MAJOR, ch->minor));
+ 	scsi_device_put(ch->device);
+ 	kref_put(&ch->ref, ch_destroy);
+ 	return 0;
+@@ -984,11 +986,9 @@ static int __init init_ch_module(void)
+ 	int rc;
+ 
+ 	printk(KERN_INFO "SCSI Media Changer driver v" VERSION " \n");
+-        ch_sysfs_class = class_create("scsi_changer");
+-        if (IS_ERR(ch_sysfs_class)) {
+-		rc = PTR_ERR(ch_sysfs_class);
++	rc = class_register(&ch_sysfs_class);
++	if (rc)
+ 		return rc;
+-        }
+ 	rc = register_chrdev(SCSI_CHANGER_MAJOR,"ch",&changer_fops);
+ 	if (rc < 0) {
+ 		printk("Unable to get major %d for SCSI-Changer\n",
+@@ -1003,7 +1003,7 @@ static int __init init_ch_module(void)
+  fail2:
+ 	unregister_chrdev(SCSI_CHANGER_MAJOR, "ch");
+  fail1:
+-	class_destroy(ch_sysfs_class);
++	class_unregister(&ch_sysfs_class);
+ 	return rc;
+ }
+ 
+@@ -1011,7 +1011,7 @@ static void __exit exit_ch_module(void)
+ {
+ 	scsi_unregister_driver(&ch_template.gendrv);
+ 	unregister_chrdev(SCSI_CHANGER_MAJOR, "ch");
+-	class_destroy(ch_sysfs_class);
++	class_unregister(&ch_sysfs_class);
+ 	idr_destroy(&ch_index_idr);
+ }
+ 
 -- 
 2.53.0
 
