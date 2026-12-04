@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383535;
-	b=hM2fU7e1xBv4IZUsRJ6JVjFoxHVfriIM7CoTg8hy0y2MXzFl1+/6Bfa6EYbPFXK6dq5Q
-	 O8+HPVnAYjYTjc9/z93oGWObTpxLt/QOZwS8q5++JlCRIKvB3lTBRpDIHaKHHjORdNa2k
-	 SaeBrbCmjGLlrEgnCZ4Uc4/GFbrebO5pZncA8mNS+D6d31S3DVTx6QlOeglsJ/QCiiYLQ
-	 2cQd4FSIot0Uu4902HyeTjF6+hgCrjLGFIvRiczM2lVLmiN1E8tU7xIuDycBgMNEtmPk9
-	 QJJI3D3516ehp4BtghaBmR/KFSNcjlvKiauPUWPnbruoNi3hzxNqTquc/DQPj+YRT/w==
+	t=1796383538;
+	b=3DN08WiOn+EjWFKM6lPCQvMDxCe5m9v3/SWyUq7MFEneWOENc6b8ku3rBVBgHZYDhqq8
+	 J0mi7OcfK5QEGaMbIeQBcp6wAiJUxlmW1FZtjSRIeZ/xs/cl5qzNP7w8Wf54wy46qrFhY
+	 ZZAShvcBfI5QN/JIOwi4AuhgWBj8zZQXZTCruHcls/M4wcvoBrotuFLZNz9dPrMPo9wEt
+	 Ik4tRj//1YDdWsyGCcJPbNa9Pn0G9kFCBKjRFqfHrm8SZtitYS+TuWA+gtIiyB9TX/tee
+	 Zz4iuVFj+dBJXLMNNZ8vyor5aY3mOpwoa08jbtBHaWvrBVbczz9/R1lPdSqU6JQIJJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383535;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383538;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=4xTFvqpHjDZcOjhETmZXs6yDzGx5fcC1JKZ7kgnJoL8=;
-	b=EFQMHlA9uQU2jp+2ofZidzy67dCOQpLTdE8JrMZLCqPUrvXGInzSmIRGs6nuXlgjTALN
-	 6cxpig2oYefzpGVF0BSES7/zBu2HSG6B700yfcScfF3Wag3/5gQezmtnXmsBoXYdMVQDo
-	 TapKq0fEzYyHO305m8HJOJhSj+xdYGNreXgpCiE7uAruyMr7AykdzKLNXOrvS2LP6gwQg
-	 uLCJHBbDj/4+zx1a/4n4AfhCt83k28RtkYMA7wTzAVPgTP+QfGJLjAKc3LLN4PK5vSuVe
-	 ha4thd1BMLOZ6ytQiUoIy+PiIM/KE0l2Dn10BiPQB+A6gmgJEcE4Zu4/WpKavhTyaow==
+	bh=TCfZJdfIsxBQyqLFBnJtm1S9gzLpFpahZNb4gizGsro=;
+	b=mW82QmcRkSd4oMuivkkqqUtChhOpWJOMRMLIhjxCuWpp1/7AH3fRR2uUotIwH8X4hdJW
+	 2CB0ZISWTZefX6yHBm+oyZ4ouh76YymYrekc9BgqUnuIHmFrjh4wKMdq63hNqeTtGIyVK
+	 BQWSfPynEXK2F1v2L57v4lK/SQrwkxIJ1zlWTRQr46TVGqOOGwcqnoiEWIH4viS2eYyfQ
+	 32+DHXhRUmKWL4fqeA7If0BrV1Vn2fioUWbrrIE+twkhb6XFZsdN+8lQ00Q7HHELs8QEj
+	 t+9KI9L8H3QmQbmZyCI6QqI2D8R/Cdgnw4QJ1LPoYf9Pc2xSgVTmM4VSmF1bCWClvUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RuvxydcB;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JbiDYR+F;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A665D606A322;
-	Fri,  4 Dec 2026 11:25:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4630B606A322;
+	Fri,  4 Dec 2026 11:25:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RuvxydcB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 904AE1F00931;
-	Fri,  4 Dec 2026 11:25:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JbiDYR+F
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65C8F1F000CE;
+	Fri,  4 Dec 2026 11:25:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383535;
-	bh=4xTFvqpHjDZcOjhETmZXs6yDzGx5fcC1JKZ7kgnJoL8=;
+	s=korg; t=1796383537;
+	bh=TCfZJdfIsxBQyqLFBnJtm1S9gzLpFpahZNb4gizGsro=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RuvxydcBb8fHyq71bLSHbOd/6j7LVJ1kpLTFkJLGQtEpcwGZ58pbzvdRPtguDq7CM
-	 zoTbSiEqIdxxduxCp4Q3lOYd6Mhu3winpgrgL4Xsrs50UZ6FnNDbRiPmXbwSqdNrhA
-	 5OQH5CWvCvfkpAfe+Hfn0Qemi/3s/MXuilYDz+b0=
+	b=JbiDYR+FDL67gVXjBRuzhDODvbW7Ln2qvV0grekdf9rPsUe9yP4KPpuzDuDHCeBdf
+	 DuxxJSGD3sLCkXqIeWzaZDR/SmAd+EzDu6457Q7qo3H4/aGe58HwG9lMo78AtzpN54
+	 r+U66urX1lYHuHZdCSDsEgPZ/iWsc07j8d4NUvhU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -45,9 +45,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Filipe Manana <fdmanana@suse.com>,
 	David Sterba <dsterba@suse.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 262/555] btrfs: fiemap: deal with inline extent in fiemap_find_last_extent_offset()
-Date: Fri,  4 Dec 2026 19:05:05 +0900
-Message-ID: <20261204100619.090868244@linuxfoundation.org>
+Subject: [PATCH 6.12 263/555] btrfs: abort transaction on failure to update inode after hole punching
+Date: Fri,  4 Dec 2026 19:05:06 +0900
+Message-ID: <20261204100619.125487427@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -71,41 +71,49 @@ Content-Transfer-Encoding: 8bit
 
 From: Filipe Manana <fdmanana@suse.com>
 
-[ Upstream commit fd573263740371f76cad610cbcc70629b27f6c0c ]
+[ Upstream commit 6cd72166183bfc290fd853470232020c4b807aa2 ]
 
-In the while loop that finds the first file extent item, counting from the
-end of the file, that is not a hole, we are accessing the disk_bytenr
-field of each file extent item, which is wrong in case we have an item
-that represents an inline extent. In that case the inline data starts at
-the disk_bytenr offset and therefore we are reading user data or in case
-the inline data is less than 8 bytes, we are accessing another region of
-the leaf or even beyond the leaf boundaries in case it's the last item.
+If we fail to update the inode we simply release the transaction and don't
+abort the transaction. This means the transaction can get committed and we
+will not persist important updates to the inode item such as nbytes (which
+gets reduced after punching holes) and the timestamps. Fix this by adding
+the missing abort.
 
-This should be a very rare case, as it implies having an inline extent
-followed by a hole file extent item (the no-holes feature is not used).
-
-Fixes: ac3c0d36a2a2 ("btrfs: make fiemap more efficient and accurate reporting extent sharedness")
+Link: https://sashiko.dev/#/bug/linux-d8b4cb7a-8dfe-454f-9b19-a67af28b81bd
+Fixes: 2aaa66558172 ("Btrfs: add hole punching")
 Reviewed-by: Qu Wenruo <wqu@suse.com>
 Signed-off-by: Filipe Manana <fdmanana@suse.com>
 Signed-off-by: David Sterba <dsterba@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/btrfs/fiemap.c | 2 ++
- 1 file changed, 2 insertions(+)
+ fs/btrfs/file.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/fs/btrfs/fiemap.c b/fs/btrfs/fiemap.c
-index cf93318d14080..e430d524365fc 100644
---- a/fs/btrfs/fiemap.c
-+++ b/fs/btrfs/fiemap.c
-@@ -621,6 +621,8 @@ static int fiemap_find_last_extent_offset(struct btrfs_inode *inode,
- 		leaf = path->nodes[0];
- 		ei = btrfs_item_ptr(leaf, path->slots[0],
- 				    struct btrfs_file_extent_item);
-+		if (btrfs_file_extent_type(leaf, ei) == BTRFS_FILE_EXTENT_INLINE)
-+			break;
- 		disk_bytenr = btrfs_file_extent_disk_bytenr(leaf, ei);
- 	}
+diff --git a/fs/btrfs/file.c b/fs/btrfs/file.c
+index c885c9a221094..87b8e4a2f9ac9 100644
+--- a/fs/btrfs/file.c
++++ b/fs/btrfs/file.c
+@@ -2768,7 +2768,10 @@ static int btrfs_punch_hole(struct file *file, loff_t offset, loff_t len)
+ 	inode_inc_iversion(inode);
+ 	inode_set_mtime_to_ts(inode, inode_set_ctime_current(inode));
+ 	ret = btrfs_update_inode(trans, BTRFS_I(inode));
+-	updated_inode = true;
++	if (ret)
++		btrfs_abort_transaction(trans, ret);
++	else
++		updated_inode = true;
+ 	btrfs_end_transaction(trans);
+ 	btrfs_btree_balance_dirty(fs_info);
+ out:
+@@ -2794,6 +2797,8 @@ static int btrfs_punch_hole(struct file *file, loff_t offset, loff_t len)
+ 			int ret2;
  
+ 			ret = btrfs_update_inode(trans, BTRFS_I(inode));
++			if (ret)
++				btrfs_abort_transaction(trans, ret);
+ 			ret2 = btrfs_end_transaction(trans);
+ 			if (!ret)
+ 				ret = ret2;
 -- 
 2.53.0
 
