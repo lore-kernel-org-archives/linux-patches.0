@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380454;
-	b=FkE++kb9UeUW+q2BYhEnphBgGTk5hsR9Tw1Iv86InMiX1M6ff5/wGE1V0CCYjA7vNz/v
-	 35OYvEZsqEkmzGntI/mho/SEuK2xm6RJYdTSvmB3wGeRaPR9lZesWw8lLc2KGo1hZEI05
-	 UOP3DjHNN76c8HqNglBqJVVVS8/IF5a4JbKw8j1BzuCyIZcHxRu96hn2925ezDniSGbEB
-	 WDSJlkObDI4OZqu+OaqE2xv6ckudEpqaIr4fZHE+2dLockGPWCKogMBaV8c0U10P+hBuc
-	 uxlsAJmOOz6hSHbS3LNWiJLtpVLfHpJJhG4ITggvncbz0sgl7Ll3BdJk7+nXePH/TFg==
+	t=1796380456;
+	b=XgkhAaT/nqXgCQgZmMKgdR4H0JfnbrzM+Ld39wUpDJS2amWXB+0HN64eF8V1rKU9R2TQ
+	 A3KmmfOiPIxs958RQ7HtAFmn8/yV5ztrPt4zSh4azqpOweVPliVeynfNtOtabtssSBTL1
+	 gAA9IweeRByCPMpJmeC4PqIcIP5Mgr5g3zO8NE2LblMwTX42SvsOsSHrUT+KxOZZdXJ2T
+	 cibh29Zco65V4HodVSs9SpAkkGKSnsmSapgvCTbQQMZ/vrbL0yzVYkbXIBqxPSM24WRcL
+	 jozsBML7VqzPcougjV/yBJhAOHwz8QmD59LOTLFTUtyl+6cdSXeitNbAP9bnOvv4n6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380454;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380456;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=GM+sNO46cm2UKQVa4EqI2kFnm7TevIG8AjHLkaXJ5X4=;
-	b=jpScmDYl33PSjNpXGxpKj4NAPhwOxFN4HgoQFxOlozeHK/92M0IebV+WI32uVvTmKc0O
-	 IG2spR9eEjmbx/4O1Z0aYJ4bEttP06wMK4ec903i9poJJgegXVUv1snKMb421QMaoN3N7
-	 JeioDKlqnhODGpCze+qmxPAZIt+aK4SIFct7DZTrGbyEkGAt47A8aQV7Z0ShpBVZVS1b5
-	 v74haE7iKd8vshRdLrizGEilAeSqQ/XDn2D85fYEiUMwevwYbs0ZDPODhYkzdLuDCb8/o
-	 PT7IR24j9Ou2ptcP/XbgFCRyOh4eWxKee6xXIvowDuUiopX08WXxhvfbRbQ9qp1NI6g==
+	bh=XHW/MJu+nzziopNKr1f+LYbqOiYF6Oc+zONbTZQ6pFo=;
+	b=W9HggW2VMzESxREboLh93MjSfBdR+l3v9kucCdM9/VPWVIg0yuUwlCGWQzTyhYQv5NqQ
+	 uqZZsp056C17G/Y6sNzv8QUb3fYaNzcfHZVnRy38gDdLFa8J+iIWITxp7r9NduGGDNzJR
+	 H80kHhk7siJFdYddV8KYVC8qDOiu64of3Ac4klTYOptB8mPSxIboQss2vq0uglOhAGGio
+	 RgYz3jIWYHIsKTHhhkyCJgwss3xb79n0zcdXVHM0LSDelw+OEzP3ujDy153hN21z8/1Fs
+	 ijOlR2wEi46TPlrZwncsGewH6N/gNI7ZGIRpBMsHwjolNLMw+JhUHOg2Ahj2a9dpiaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iX6FIrYB;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GGIwxcfi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39161606A68D;
-	Fri,  4 Dec 2026 10:34:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D44BF606A68F;
+	Fri,  4 Dec 2026 10:34:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iX6FIrYB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A97DF1F00931;
-	Fri,  4 Dec 2026 10:34:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GGIwxcfi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F21571F00897;
+	Fri,  4 Dec 2026 10:34:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380454;
-	bh=GM+sNO46cm2UKQVa4EqI2kFnm7TevIG8AjHLkaXJ5X4=;
+	s=korg; t=1796380456;
+	bh=XHW/MJu+nzziopNKr1f+LYbqOiYF6Oc+zONbTZQ6pFo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iX6FIrYBKXw7Nc4jvFAuI4OcnFYHqQDG9/vlp1RORvEH+GEdhVl/gWkEL0bo/rVMM
-	 /znrC/iEqvME7sbtNM6IENDOJp6zFbrUGuaotIk79GhvEd+DwIYu+nTw1sD3Fwf/dS
-	 CZsI3uqjzQWxiqoMpEm5WbAZs+Lmhd79y3q/EWAg=
+	b=GGIwxcfiYp8qCDwzv3xRuTbUj8Tia7PX7jqkuIjjqJKpX1mMIaG0G5QP/7pmOCDUT
+	 APOct6bW1/3LD8kaY89MMo6qtQQkTkBbTNyzX7YaNRAdo0/tuVA59eQNQ3XHULrS2n
+	 l/sETm1KP6QOd4G4VKECoU5D9cIbmNyyp6+d4r9k=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 281/742] bpf: Check the attach type when a cgroup link gets another program
-Date: Fri,  4 Dec 2026 19:02:25 +0900
-Message-ID: <20261204100642.512745141@linuxfoundation.org>
+Subject: [PATCH 7.3 282/742] bpf: Refuse metadata maps of signed programs that can be mapped writable
+Date: Fri,  4 Dec 2026 19:02:26 +0900
+Message-ID: <20261204100642.539924233@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -69,61 +69,58 @@ Content-Transfer-Encoding: 8bit
 
 From: Alexei Starovoitov <ast@kernel.org>
 
-[ Upstream commit a5e757f6cb34e1be0700359a02567722bcbbf6e3 ]
+[ Upstream commit c66c8adf3226e02b74a33728d1fa1e911c3f0d21 ]
 
-BPF_LINK_UPDATE compares only the type of the program. A program that is
-verified for one hook runs in another one. In setsockopt the result of
-bpf_get_retval() is an errno, in getsockopt it is any int.
+The signature of a program covers the value of its metadata maps. It
+holds because they are frozen and exclusive. The freeze is not final for
+an array that user space was allowed to map for writing, which is why
+bpf_map_mmap() refuses that for read-only maps. A loader writes to its
+map, so it's not one of those.
 
-Check expected_attach_type, as the attach does.
+Refuse a map that has BPF_F_MMAPABLE without BPF_F_RDONLY_PROG. Light
+skeletons do not set it.
 
-Fixes: 0c991ebc8c69 ("bpf: Implement bpf_prog replacement for an active bpf_cgroup_link")
+Fixes: b707068e0ed9 ("bpf: Verify signed loader metadata at load time")
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261125032938.670542-18-alexei.starovoitov@gmail.com
+Link: https://patch.msgid.link/20261125032938.670542-19-alexei.starovoitov@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/bpf/cgroup.c | 21 ++++++++++++++++++++-
- 1 file changed, 20 insertions(+), 1 deletion(-)
+ Documentation/bpf/signing.rst | 3 ++-
+ kernel/bpf/verifier.c         | 7 +++++++
+ 2 files changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/kernel/bpf/cgroup.c b/kernel/bpf/cgroup.c
-index 59326938a01ea..7455d0b7d559c 100644
---- a/kernel/bpf/cgroup.c
-+++ b/kernel/bpf/cgroup.c
-@@ -1040,6 +1040,24 @@ static bool cgroup_bpf_storages_compatible(struct bpf_prog *old_prog,
- 	return true;
- }
- 
-+/* See bpf_prog_attach_check_attach_type() */
-+static bool prog_is_for_attach_type(const struct bpf_prog *prog, enum bpf_attach_type type)
-+{
-+	switch (prog->type) {
-+	case BPF_PROG_TYPE_CGROUP_SKB:
-+		if (!prog->enforce_expected_attach_type)
-+			return true;
-+		fallthrough;
-+	case BPF_PROG_TYPE_CGROUP_SOCK:
-+	case BPF_PROG_TYPE_CGROUP_SOCK_ADDR:
-+	case BPF_PROG_TYPE_CGROUP_SOCKOPT:
-+	case BPF_PROG_TYPE_LSM:
-+		return prog->expected_attach_type == type;
-+	default:
-+		return true;
-+	}
-+}
-+
- /**
-  * __cgroup_bpf_replace() - Replace link's program and propagate the change
-  *                          to descendants
-@@ -1066,7 +1084,8 @@ static int __cgroup_bpf_replace(struct cgroup *cgrp,
- 
- 	progs = &cgrp->bpf.progs[atype];
- 
--	if (link->link.prog->type != new_prog->type)
-+	if (link->link.prog->type != new_prog->type ||
-+	    !prog_is_for_attach_type(new_prog, link->link.attach_type))
- 		return -EINVAL;
- 
- 	hlist_for_each_entry(pl, progs, node) {
+diff --git a/Documentation/bpf/signing.rst b/Documentation/bpf/signing.rst
+index e73eaaebd8b15..102d86f18a6e6 100644
+--- a/Documentation/bpf/signing.rst
++++ b/Documentation/bpf/signing.rst
+@@ -141,7 +141,8 @@ reuses the existing ``fd_array``:
+    ``excl_prog_sha``) and a plain array map (``BPF_MAP_TYPE_ARRAY``); only an
+    array map exposes its value buffer through ``map_direct_value_addr()`` as a
+    kernel address spanning ``value_size`` bytes. A map that is not exclusive, not
+-   frozen, or not a plain array is rejected, with a verifier log message naming
++   frozen, not a plain array, or that user space could map for writing
++   (``BPF_F_MMAPABLE``) is rejected, with a verifier log message naming
+    the offending map. The kernel appends each map's frozen
+    contents to the instruction buffer and verifies the PKCS#7 signature over the
+    concatenation ``insns || metadata_0 || metadata_1 || ...`` in ``used_maps``
+diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
+index 74a5277c5b352..7667982d4e38e 100644
+--- a/kernel/bpf/verifier.c
++++ b/kernel/bpf/verifier.c
+@@ -21405,6 +21405,13 @@ static int bpf_prog_verify_signature(struct bpf_verifier_env *env,
+ 			err = -EPERM;
+ 			goto out;
+ 		}
++		/* The freeze is not final for it, see bpf_map_mmap() */
++		if ((map->map_flags & BPF_F_MMAPABLE) && !(map->map_flags & BPF_F_RDONLY_PROG)) {
++			verbose(env, "signed program metadata map '%s' must not be mmapable\n",
++				map->name);
++			err = -EPERM;
++			goto out;
++		}
+ 		data_sz += map->value_size;
+ 	}
+ 	if (bpf_dynptr_check_size(data_sz)) {
 -- 
 2.53.0
 
