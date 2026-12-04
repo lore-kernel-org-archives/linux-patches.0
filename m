@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380237;
-	b=cRi+xUTRFnhWygfbGIwq5oZIhFPApy73KYuq3cOrekmKrSEo4lGaUmm+tuBgLKEX1UwY
-	 SBAJQ1sCO8H+xj0X08d2vss8j3OxvdXDbOrhSVSWAROSUmX3UZfZRbJN81mgTsSr2esDx
-	 F2dCdZytp6ZkhO+m9naj57F2oOKPJ6nQM+7emUShJSl9FHoOScpdgFu94mfMKvCEKIq+P
-	 BJTPRhpnoCh7w/v9Rlezx2gP2VIX1P+KPeJ8LWmqfoie4z5mzoEFKRx8RCNjrDikZmffi
-	 GbF6VOaaJQwwIr6cSlRhomS/TC8tWey1hqIESdVhrVAdJ4GfYIApHdeQ6LZEeZTSL8Q==
+	t=1796380239;
+	b=44MivN5/ILkawjMT5SXgyMteFbGHJUycf4QEomnwAqJgrWjERZ7GrcewlLxZOXFeXsys
+	 wO2agucsT4oN75vwxyykfMrni80NV79d65h811FfbuvwpkybCc/3VKwlqgf1h0rHz3K3V
+	 CQouJuWyn7SjtKXaCGomS1j1KE75tFfA1YF1g0v0lv6LowihNQeWoB9Sa5fkXYBf1b0JR
+	 /QjvYn4CsdOdWAX4bJnTI0Qwn63nao6mtCbWpYzm2jB9HLCfbiil5+msxO5Hq6zjmlO/4
+	 OGfZC4ZaKkhI8JNjaI/BnZ7qH/zjcxgkNND1P/NVST44EFje6YCA8J8RkIMtzqid52Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380237;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380239;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=IEcwrGqOvAWQ3oOFLppF46Z5IymI7eoGAFqYSVna844=;
-	b=QlJTtKBF7bj5s76BSu2b1Vz6TVS+qpgRf7P7nWMAYtv9fsjHdYOzUYNsg6RUlIV0g2w3
-	 oJTDYcr6PD18HejD0C3MevN9MiRMCy2DHYrwv1WIT5rE2LsgGwUjumNFr/KlPE+ym1DbZ
-	 t84XlnxN+1SY/vgNDvzCxkDqCKheeVG5skM5Be7wsLjjFu15fmh3u1+YRruRVkHQ/RBdL
-	 q8WtSGOVShgameeu6ggbjveFcu8X6sB52s6bRkE2bvTyQ8R7b28o6utOnu6br0Q/hF1VR
-	 EzduaIQinJr29yO1W7mlLjDfqD+n3C3cKiDnExTopSyUGhd3oBlxYCY84N/4JF3o7Tg==
+	bh=4xyflCtFcHM2sZuyKkLvTayBV7InoqEiN0m/uwM4adA=;
+	b=JrsgTuRRJkGd5XPE51CqEiWIv2oUa4Foc5LR7ovaM3BHNnYzTNKval/gh3qRTHEbPXbY
+	 6LjYseBVkQOX4wEyFPx/mIEVpvFOChirSAStphHCZuHg8a5SjFXMad7DFwmolorUH/gLH
+	 oZh40eAcweWbi8XMDnFrPF6ZBktuatkRjlFTW44qzPgJGtB4lQ5Usq2+ON5Rmsb0i4Kql
+	 yoExuiCQi7VcpUXTFYa2Z8Rg4ixhg0A4+QJrfl1JEof4Ys1PTSoq0RPKPnfoNc/9kokmn
+	 SVDKLnZeCH4QKWKjpkgbtg6Q40uAxXhqNft3ypWZe2gifK4hkz4gjZZHFA9TZioyQvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fI9hYaQn;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="fCfc/nvb";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA5ED606A32C;
-	Fri,  4 Dec 2026 10:30:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33401606A322;
+	Fri,  4 Dec 2026 10:30:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fI9hYaQn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64FD11F000C2;
-	Fri,  4 Dec 2026 10:30:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fCfc/nvb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7CC31F000CE;
+	Fri,  4 Dec 2026 10:30:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380236;
-	bh=IEcwrGqOvAWQ3oOFLppF46Z5IymI7eoGAFqYSVna844=;
+	s=korg; t=1796380239;
+	bh=4xyflCtFcHM2sZuyKkLvTayBV7InoqEiN0m/uwM4adA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fI9hYaQnlLWcSASDlLBltDXbS8Qnx1nkHGwnIjGk9WcD1UblSHkgYGQDCitKoDxQo
-	 fsruFfHd+n7ljh6IJKVSsCcAaX2M0DGahDZCcwvJdjlaU5qfndJn0qy3alfwHVLvnw
-	 ru26sp/alXl6a3ZiE8wP0LdLXhVzXyH3iiMyAiDI=
+	b=fCfc/nvbmB65s1weNU412fU4hSn34KXwJy2mc6IGeyyE2mCCZQnOsRBck46OLncQB
+	 JJ7qav9ZUaUrDbxG5P7GHGrHuJZSv/9QTdaSlc2ojP7RKng0tI0TF72So2DHyUFYoC
+	 xNdH+mDmd29papp4boLlZpqYAIbwG0ME08+JX4YI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Aleksandr Loktionov <aleksandr.loktionov@intel.com>,
-	Michal Swiatkowski <michal.swiatkowski@linux.intel.com>,
-	Simon Horman <horms@kernel.org>,
+	Petr Oros <poros@redhat.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	Jacob Keller <jacob.e.keller@intel.com>,
 	Alexander Nowlin <alexander.nowlin@intel.com>,
 	Tony Nguyen <anthony.l.nguyen@intel.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 187/742] ice: use global queue index in TC to-queue offload
-Date: Fri,  4 Dec 2026 19:00:51 +0900
-Message-ID: <20261204100640.047591530@linuxfoundation.org>
+Subject: [PATCH 7.3 188/742] ice: allow reading the last byte of the NVM and Shadow RAM regions
+Date: Fri,  4 Dec 2026 19:00:52 +0900
+Message-ID: <20261204100640.073033158@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -72,44 +72,50 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Michal Swiatkowski <michal.swiatkowski@linux.intel.com>
+From: Petr Oros <poros@redhat.com>
 
-[ Upstream commit 9175e1d6d2f0d4f353682833f78188cb35b80e4d ]
+[ Upstream commit dc84cae413bdcebfe130803022b8e02abc2ffa83 ]
 
-Previously index within PF was used, which caused rules to fail on any PF
-other than PF0. Switch to global queue index by adding first RX queue id
-from caps.
+ice_devlink_nvm_read() rejects a read whose end lands exactly on the
+region size, so feeding back the size devlink itself reports fails:
 
-Triggered during code development. Validated on HW by adding different
-set of to queue rules on various PFs
+  devlink region show pci/0000:04:00.0/nvm-flash
+  pci/0000:04:00.0/nvm-flash: size 10485760 snapshot [] max 1
 
-Fixes: 143b86f346c7 ("ice: Enable RX queue selection using skbedit action")
-Reviewed-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
-Signed-off-by: Michal Swiatkowski <michal.swiatkowski@linux.intel.com>
-Reviewed-by: Simon Horman <horms@kernel.org>
+  devlink region read pci/0000:04:00.0/nvm-flash address 0 length 10485760
+  Error: ice: Cannot read beyond the region size.
+
+shadow-ram behaves the same. The regions are created with those sizes, so
+a read ending on the size is the whole region and has to be allowed.
+ice_read_flat_nvm() uses > for its own Shadow RAM check, and so does
+ixgbe, which grew its region support from this code.
+
+Fixes: 3af4b40b0f2f ("ice: implement direct read for NVM and Shadow RAM regions")
+Signed-off-by: Petr Oros <poros@redhat.com>
+Reviewed-by: Przemek Kitszel <przemyslaw.kitszel@intel.com>
+Acked-by: Jacob Keller <jacob.e.keller@intel.com>
 Tested-by: Alexander Nowlin <alexander.nowlin@intel.com>
 Signed-off-by: Tony Nguyen <anthony.l.nguyen@intel.com>
-Link: https://patch.msgid.link/20261113231225.1864810-2-anthony.l.nguyen@intel.com
+Link: https://patch.msgid.link/20261113231225.1864810-7-anthony.l.nguyen@intel.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/intel/ice/ice_tc_lib.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/net/ethernet/intel/ice/devlink/devlink.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/intel/ice/ice_tc_lib.c b/drivers/net/ethernet/intel/ice/ice_tc_lib.c
-index d20357c041273..6f49ecb4165b2 100644
---- a/drivers/net/ethernet/intel/ice/ice_tc_lib.c
-+++ b/drivers/net/ethernet/intel/ice/ice_tc_lib.c
-@@ -1202,7 +1202,8 @@ ice_add_tc_flower_adv_fltr(struct ice_vsi *vsi,
- 		break;
- 	case ICE_FWD_TO_Q:
- 		/* HW queue number in global space */
--		rule_info.sw_act.fwd_id.q_id = tc_fltr->action.fwd.q.hw_queue;
-+		rule_info.sw_act.fwd_id.q_id = tc_fltr->action.fwd.q.hw_queue +
-+			hw->func_caps.common_cap.rxq_first_id;
- 		rule_info.sw_act.vsi_handle = dest_vsi->idx;
- 		rule_info.priority = ICE_SWITCH_FLTR_PRIO_QUEUE;
- 		rule_info.sw_act.src = hw->pf_id;
+diff --git a/drivers/net/ethernet/intel/ice/devlink/devlink.c b/drivers/net/ethernet/intel/ice/devlink/devlink.c
+index 8c2b63eef82bd..a52b604428897 100644
+--- a/drivers/net/ethernet/intel/ice/devlink/devlink.c
++++ b/drivers/net/ethernet/intel/ice/devlink/devlink.c
+@@ -1953,7 +1953,7 @@ static int ice_devlink_nvm_read(struct devlink *devlink,
+ 		return -EOPNOTSUPP;
+ 	}
+ 
+-	if (offset + size >= nvm_size) {
++	if (offset + size > nvm_size) {
+ 		NL_SET_ERR_MSG_MOD(extack, "Cannot read beyond the region size");
+ 		return -ERANGE;
+ 	}
 -- 
 2.53.0
 
