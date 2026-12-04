@@ -1,55 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380363;
-	b=JASxAtLz4qgnP4SISPogafndCZhbtcPYK+AHk2/vD1Zh5YAXDjeZKVRU7QNzF4Ym1h1o
-	 9zzakeePtQYzt/E2A1TGETnygDfGlIdKol5HBVMJFOOZrQKwJ1dyyhgrsqscAFFxIIaBb
-	 c9rRyf7wIHA93fvQVWd7jpgX4N/87pVErNDr93p00yZ4sXuHMzBzZ/xY6HPe/U7QVbT85
-	 /z3EFQJZ+ae3jgThuc8KWQU4Mo4pCU6grVXhGcn+1MeBFAHFyHrQNF65UoRm9aByMyh5y
-	 STOrqOGpKyNQtLVaQYQO7SCe/cPqZt+fQ0vc6uFkIl37FexfvsrSrfS8OvU9tMkfTdg==
+	t=1796380365;
+	b=yBhBvRsL8xdxi58jVO9kkxE+ZoUfPVxv0Wv0mGyFBN+Qhp0Rs7ODwVxSS9sf8HEte2NN
+	 pMcUiAsXsqE4cokGkWESHIl5ML1kgrwYEfIdYEBCeQ3m2er9By1AFs7fAcnXBQy0PaAFR
+	 KDJe3scCYcek3tu+KWBb0GgwrXG5wFP3XUlqlNaXrpn9/uJ3JOkXeJqe9xaI7ROyizUxv
+	 EXRfbMjP0N4WW7k/jhKr9h8bDTTOLVvH5QT4TwkfagKPRZx9yNuacLUIav7djtq3e8f7F
+	 LD+UEAmaWdDPISAD6QFvR5Irbe7SHUxjqGolIf/GAa+picsuNhkaluBbc2EseKYSjqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380363;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380365;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=NAGmhNLyGW/P0mnoaBjwwjFZCq1xTdGGG5wluNIcie0=;
-	b=R14xkpHxV2XxHJQLgSq1x2OLhu306aQwBHHgy7cf9PzzYLMRMvc5p89qZpdV6GqcGbCg
-	 cXkrukzd284Nfp1UukoRPbut0WUE+KbgmkA0Woj5J6E5HALXOQP3eqmn7ozRtjVWm7ATI
-	 VZhO7xctkNQ71gyjM5/rOveZ0rmFQkBTeD3C5/WMNTVbQeLAxGXVXSmx+PBPdgQDb7atY
-	 6u2gyr0Z+pQRg+zmLB6LD+soNKrlQOe53up/z4hDHtxAHBYDjDSrg95JJfoGu8FoU+y5p
-	 Srl/e1vBjD5OdtaHfyId1HNQYPCz4IXFn1XwXN+H5zNs7UFcBPV1aBg547GHexZlyhg==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=ieLgwITcTPkm9/IdQoVPSEAIAPuNBpOYWMWA8c3Ia84=;
+	b=AbAwNUIJyBnhR6FVBPPNGtcgnmLnSW3m0JNoT6eStDqxXjpITq9/NiNPOqhycWv3hmwy
+	 R2Z/sNNqg/Y1XeSycGnlqmN+U4zTPVU88W6R+XD9/4qyIRNhPfpVYvJkc6Tt9UslYLLyA
+	 iJRBPOYXKSuC6Y0DtWT0W2llzZl5Qvtg2d9+SDxiKojV4XNvaI34FfuqtJo+PWQbaDa69
+	 p+85tJ9kSogpz3xOn+VOVqty56nlWC9T12SgIAug3HGFdiaaTtF2jMh+XoiaIbhcSwSQV
+	 OEoCcdlQUP4PvHfnGVTmwEy4fGgLihtHQ5d52ZxxTwuwNMfYSBAgD0DGWQbJNWKWmgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZgefUG7e;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=svpaiOZY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2272C606A322;
-	Fri,  4 Dec 2026 10:32:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65524606A336;
+	Fri,  4 Dec 2026 10:32:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZgefUG7e
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 511C11F00936;
-	Fri,  4 Dec 2026 10:32:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=svpaiOZY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D5371F00897;
+	Fri,  4 Dec 2026 10:32:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380362;
-	bh=NAGmhNLyGW/P0mnoaBjwwjFZCq1xTdGGG5wluNIcie0=;
+	s=korg; t=1796380365;
+	bh=ieLgwITcTPkm9/IdQoVPSEAIAPuNBpOYWMWA8c3Ia84=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZgefUG7e3zXm3rSB7H0emdIU+rQg5MCl5WqeLUNMsNhCmNP1Rf1nNXaOlOnFpqPaD
-	 epc7vyLYY+X/hocNY6GNWkbDfbnruKE4qaaLsHzcRmAWog5E4G5j9ZpNxO8gw6tofL
-	 bmZkhWAJqpVPHwDpkyN3bL1GgSHHjDEHKh1Essxc=
+	b=svpaiOZYMJAn109lmXWZIyLeVaDKxTzQCEQQHv6woL+//aB3mUksjVbkE53azTyWP
+	 byFI26yiGI8spCMi/Vt0a2Vee/Uiszk9atg/bxTSo1OeHjwjB6PGmHL3PkkyCL95oO
+	 MFeXpOBwWQqIU6xXqE9wz+j1NZDFjT2T2oLYFAfs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ian Forbes <ian.forbes@broadcom.com>,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
-	=?UTF-8?q?Micha=C5=82=20Grzelak?= <michal.grzelak@linux.intel.com>,
-	Dave Airlie <airlied@redhat.com>,
-	Rodrigo Vivi <rodrigo.vivi@intel.com>,
+	Andrea Parri <parri.andrea@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 241/742] drm/ttm/tests: do not count pages after pools teardown
-Date: Fri,  4 Dec 2026 19:01:45 +0900
-Message-ID: <20261204100641.472085358@linuxfoundation.org>
+Subject: [PATCH 7.3 242/742] ftrace: Fix lost recursion records in ftrace_record_recursion()
+Date: Fri,  4 Dec 2026 19:01:46 +0900
+Message-ID: <20261204100641.497223362@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -65,85 +62,104 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Michał Grzelak <michal.grzelak@linux.intel.com>
+From: Andrea Parri <parri.andrea@gmail.com>
 
-[ Upstream commit cb9809483c7f08c8333833ecac11188e41bcc3c9 ]
+[ Upstream commit 7792e21d0a6e2fa819209949e8ba957504bedcd4 ]
 
-Currently ttm_pool_fini_basic() checks if page count of pool-type's lru
-list is zero after tearing down its pre-populated pool.
+cached_function is set to the current ip before the cmpxchg() that
+claims a slot in recursed_functions[]. When that cmpxchg() loses a
+race for the same slot, the code bumps index and retries via "goto
+again", but the retry immediately matches its own cached_function
+write and returns without ever reaching the bumped-index cmpxchg().
 
-After commit 5ffdc8f83613 ("ttm/pool: Don't leak LRU list on shutdown")
-this check causes NULL dereference because page's lru list is destroyed
-during pool's teardown which leads to KUnit's crash:
+Concretely, for two writers racing on the same index:
 
-[20:08:24] ========== [PASSED] ttm_pool_alloc_basic_dma_addr ==========
-[20:08:24] [PASSED] ttm_pool_alloc_order_caching_match
-[20:08:24] [PASSED] ttm_pool_alloc_caching_mismatch
-[20:08:24] [PASSED] ttm_pool_alloc_order_mismatch
-[20:08:24] [PASSED] ttm_pool_free_dma_alloc
-[20:08:24] [PASSED] ttm_pool_free_no_dma_alloc
-[20:08:25] [ERROR] Test: ttm_pool: missing expected subtest!
-[20:08:25]
-[20:08:25] Pid: 80, comm: kunit_try_catch Tainted: G        W        N  7.4.0-rc4-g401a3e7b64d1
-[20:08:25] RIP: 0033:list_lru_count_node+0xe/0x20
-[20:08:25] RSP: 00000000a08dbef8  EFLAGS: 00010246
-[20:08:25] RAX: 0000000000000001 RBX: 00000000a0803c70 RCX: 0000000000000020
-[20:08:25] RDX: 0000000000000001 RSI: 0000000000000000 RDI: 0000000060853030
-[20:08:25] RBP: 0000000060853000 R08: 00000000a08dbe98 R09: 00000000601246ac
-[20:08:25] R10: 000000009f227d00 R11: 0000000000000000 R12: 0000000060124640
-[20:08:25] R13: 0000000060853030 R14: 000000006047c950 R15: 00000000604c6488
-[20:08:25] Kernel panic - not syncing: Segfault with no mm
-[20:08:25] [CRASHED]
-[20:08:25] [ERROR] Test: ttm_pool: missing subtest result line!
-[20:08:25] # module: ttm_pool_test
-[20:08:25] ==================== [CRASHED] ttm_pool ====================
-[20:08:25] [ERROR] Test: main: missing expected subtest!
-[20:08:25] [CRASHED]
-[20:08:25] [ERROR] Test: main: missing expected subtest!
-[20:08:25] [CRASHED]
-[20:08:25] [ERROR] Test: main: missing expected subtest!
-[20:08:25] [CRASHED]
-[20:08:25] [ERROR] Test: main: missing expected subtest!
-[20:08:25] [CRASHED]
-[20:08:25] ============================================================
-[20:08:25] Testing complete. Ran 28 tests: passed: 23, crashed: 5, errors: 6
+  CPU 0 (ip = A)                    CPU 1 (ip = B)
+  --------------                    --------------
+                                     cmpxchg(&recursed_functions[index].ip,
+                                             0, B);      // succeeds
+  cached_function = A;
+  cmpxchg(&recursed_functions[index].ip,
+          0, A);
+    // fails, old == B
+  index++;
+  goto again;
+  if (A == cached_function)         // true: matches A's own store
+          return;                   // A is dropped, not retried
 
-The crash in turn prevents Xe CI from running IGT.
+Once dropped this way, cached_function stays set to A, so every later
+recursion of A also hits the fast path and returns before reaching the
+retry, until some unrelated ip overwrites the cache.
 
-Drop the post-teardown assertion.
+Set cached_function only after the cmpxchg() has claimed the slot. The
+retry path then leaves the cache untouched and no longer matches its
+own store. When the cmpxchg() finds ip already present, the writer
+that installed it sets the cache.
 
-Fixes: 5ffdc8f83613 ("ttm/pool: Don't leak LRU list on shutdown")
-Cc: Ian Forbes <ian.forbes@broadcom.com>
-Cc: Christian König <christian.koenig@amd.com>
-Signed-off-by: Michał Grzelak <michal.grzelak@linux.intel.com>
-Reviewed-by: Dave Airlie <airlied@redhat.com>
-Link: https://patch.msgid.link/20261124004312.3880264-2-michal.grzelak@linux.intel.com
-Signed-off-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
+The bug was found with the help of an LLM.
+
+Link: https://patch.msgid.link/20261026182553.221141-1-parri.andrea@gmail.com
+Fixes: 773c16705058e ("ftrace: Add recording of functions that caused recursion")
+Signed-off-by: Andrea Parri <parri.andrea@gmail.com>
+Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/ttm/tests/ttm_pool_test.c | 2 --
- 1 file changed, 2 deletions(-)
+ kernel/trace/trace_recursion_record.c | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/gpu/drm/ttm/tests/ttm_pool_test.c b/drivers/gpu/drm/ttm/tests/ttm_pool_test.c
-index be75c8abf3883..dab03dd6c9dd7 100644
---- a/drivers/gpu/drm/ttm/tests/ttm_pool_test.c
-+++ b/drivers/gpu/drm/ttm/tests/ttm_pool_test.c
-@@ -401,8 +401,6 @@ static void ttm_pool_fini_basic(struct kunit *test)
- 	KUNIT_ASSERT_FALSE(test, !list_lru_count(&pt->pages));
+diff --git a/kernel/trace/trace_recursion_record.c b/kernel/trace/trace_recursion_record.c
+index bac4bc844ccd8..4f63bec052fca 100644
+--- a/kernel/trace/trace_recursion_record.c
++++ b/kernel/trace/trace_recursion_record.c
+@@ -17,8 +17,8 @@ static struct recursed_functions recursed_functions[CONFIG_FTRACE_RECORD_RECURSI
+ static atomic_t nr_records;
  
- 	ttm_pool_fini(pool);
+ /*
+- * Cache the last found function. Yes, updates to this is racey, but
+- * so is memory cache ;-)
++ * Cache the last function found in or added to recursed_functions[].
++ * Updates to this are racy, but this is only a best-effort cache.
+  */
+ static unsigned long cached_function;
+ 
+@@ -67,24 +67,25 @@ void ftrace_record_recursion(unsigned long ip, unsigned long parent_ip)
+ 		}
+ 	}
+ 
+-	cached_function = ip;
 -
--	KUNIT_ASSERT_TRUE(test, !list_lru_count(&pt->pages));
- }
+ 	/*
+ 	 * We only want to add a function if it hasn't been added before.
+-	 * Add to the current location before incrementing the count.
+-	 * If it fails to add, then increment the index (save in i)
+-	 * and try again.
++	 * Claim the current slot before incrementing the count. If the slot
++	 * is occupied by another function, advance to the next slot and retry.
++	 *
++	 * Do not update cached_function until ip is known to be present;
++	 * otherwise the retry would match its own cache update.
+ 	 */
+ 	old = cmpxchg(&recursed_functions[index].ip, 0, ip);
+ 	if (old != 0) {
+ 		/* Did something else already added this for us? */
+ 		if (old == ip)
+ 			return;
+-		/* Try the next location (use i for the next index) */
++		/* Try the next location */
+ 		index++;
+ 		goto again;
+ 	}
  
- static struct kunit_case ttm_pool_test_cases[] = {
++	cached_function = ip;
+ 	recursed_functions[index].parent_ip = parent_ip;
+ 
+ 	/*
 -- 
 2.53.0
 
