@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387161;
-	b=SP/VJYkr0UKP1Bnw07Xm3m4V3HAFmHt04wmkOpjNh2bJ83GPbo/6P+0dkJgfRPqiIg1r
-	 EW1gRNyyhxepdN4ruLzqUXsboc2MCWrFOiHyzPTjmQkMZu9WA4b0p9ZBiZtjR5d167Rej
-	 1eILn/R20G2V/Fu/3oLfe2nT9GAu3WOyp3ZmpQc50rWBVZC2KkQjGKc+EBKP85MJNjFNy
-	 grT67/wBAaxgIS7h+nvqDrACRekZlocHxgIUQDI3rq9wNhR+NDLRAYJqch2i2kSq9bH6J
-	 uLfqEwuD9RRCTCh8Ua9eZQzGt2nHkVKm5XB0bniwYD5MMWAw80Yo0vUr7a615lyRiCg==
+	t=1796387164;
+	b=s2BMVinZZD75ANw6n2IAVXqFmkuIViuIgYZcKwF/oli1S2AaJla6RMkc0TVq+rS8GU2c
+	 JOHnQj2snM2B+kNVA5nQ1W/CDMpy/TF9yK+ywJzDjBshgccXdZ4abx4Kv1EZb9/ThiEiL
+	 QNG5H1ggS8Cj5mR1YshqBLO9h1Yknh9jTGM189KH9+uhuIc6BMJbgvQ9Xx2oV5CtrJYlD
+	 k9LvER77HmCOn3GHPO4aL9+P/JMwfz1HWrADUcBxEw2YZ8F1Ri9cs+LLtbGN6hCcmbVB9
+	 cGPEqV0nE9V4ZFQsLVydjrn1f4b4CX6Dmd4l3QOzOybSgdnLvJCexvu3JxcLCqFgI8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387161;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387164;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=8vW2oVtMd0ZTBqe5m17ChOxteEhNv+bXl/2zSCL96nU=;
-	b=DSPJ/81eFy+dYUaufMHMUxcIR0Qkglp50KU2G8evGJ73ArZpMsIu6dOp4xcQ+sTZdQ6C
-	 WT+dDE/mNtKCpMAJyvxqUlCMM/p9TJnbLuFFHT/MDqZ5rAlWQOxUedIlD8uHrXP7jSNHm
-	 Nb4BJXwOMY5doqX6cj2AXOOoELGbYGoZMQBDalGpjrZMzppJnMgEdFGr1ahp0F6leXoYq
-	 VXn1S6lCUetp+ehDgCDBrhvSoT99Qj+QvMrFLhxTDEga0v0lfwhGqYJ8M/fZfkqNEE7z3
-	 1durtlQhFl89qNqmFOr2qZfSE3x3REW7J1wjDz/U4y0ZbJ4HsUry0/CWBzmwjiTgeIA==
+	bh=QmFHH2SV+ccDAhijjmzc7OO3szy88T9FcqEQnPNVgu8=;
+	b=hBTDrtvLUlsOYjyRyYSzKehNZA43t+IzrayQ4l5rua2XLDVCO9aDL39hXWJnwJiAGR9n
+	 J+KU0nylKFf190nVnfkST7AElVE7fjCselEIyrbXoRzpX3NQwuiWPc1X5BHQcT3djiGjw
+	 TWMZEjPdCALcYWSPURs+HLn+DT6zjS2F1UpLajTwv24JuMdw/3TMoRsV2KdOaeMhjwIbG
+	 XUuD27qhYUY1XDKu1sewlzYupcGvkG2P8/nwoHYpkfQY/FtGjNGsGvIbKtk7ZFzvgGZD6
+	 KwxMkvOi1qFjwocmJtasO/lMC6DQ9BFm+o8v1Ow5l8bqLddqOLAFFXAvDft5Q68SAAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="zzkMZc/d";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BReVuoAB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DDC2606A322;
-	Fri,  4 Dec 2026 12:26:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3A70606A322;
+	Fri,  4 Dec 2026 12:26:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zzkMZc/d
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18E631F000C2;
-	Fri,  4 Dec 2026 12:26:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BReVuoAB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BF2E1F000CE;
+	Fri,  4 Dec 2026 12:26:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387161;
-	bh=8vW2oVtMd0ZTBqe5m17ChOxteEhNv+bXl/2zSCL96nU=;
+	s=korg; t=1796387163;
+	bh=QmFHH2SV+ccDAhijjmzc7OO3szy88T9FcqEQnPNVgu8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=zzkMZc/dxUmhe/30815eJ+VJdmA8Zl0AqKBI6AZSsww+vCn3kvRkkTUQARoo/XBDG
-	 mU5Ez8ff0/6FHa7XRTqYOFz/VdFwuulHeA8sr8twVWIHEDQgUOBzrfjJ9mtX47AKjs
-	 VyFO8qDxqyJgWuzx/QuVMLtbaJwMUzyzNKMxxGjo=
+	b=BReVuoABiuGAcg4zUzt0SI1R1QDGPbQThXEJs/qACh+eJN5VDTT1Ja6Shg6ygXXru
+	 l0VjeXVmVWpM0LHs6rdsy9BMJJ+Vxk5Jlvx8iFd673NMUNsgEjcBuAcgD/soC43zFq
+	 hV8HXw5mPiYQSfbk7ku1zvp8Yr1I30wnx0hW6Ll0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Colton Pawielski <colton.pawielski@gmail.com>,
-	Daniel Machon <daniel.machon@microchip.com>,
+	Timur Stukan <timur.stukan.linux@gmail.com>,
+	Hangbin Liu <liuhangbin@kylinos.cn>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0128/1059] net: 8139cp: keep Rx masked while NAPI is scheduled
-Date: Fri,  4 Dec 2026 18:54:19 +0900
-Message-ID: <20261204100647.535662641@linuxfoundation.org>
+Subject: [PATCH 6.1 0129/1059] bonding: 3ad: dont set BOND_LINK_FAIL on a slave that is not up
+Date: Fri,  4 Dec 2026 18:54:20 +0900
+Message-ID: <20261204100647.560603421@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,58 +69,84 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Colton Pawielski <colton.pawielski@gmail.com>
+From: Timur Stukan <timur.stukan.linux@gmail.com>
 
-[ Upstream commit 547b1ae5ec50b7d81b05b4219e0db7e56279d65f ]
+[ Upstream commit 9a65b9c2a97594bcaaf393329807653eff895bbf ]
 
-cp_rx_poll() calls napi_complete_done() and only then takes cp->lock
-with interrupts disabled to unmask the Rx interrupts. An interrupt
-that is not masked while polling (TxOK, TxErr, ...) can arrive in
-between. cp_interrupt() then sees the Rx status bits, which are still
-set, finds NAPI no longer scheduled, masks Rx and schedules NAPI again.
-cp_rx_poll() then carries on and unmasks Rx anyway.
+In 802.3ad mode, when bond_update_speed_duplex() fails on NETDEV_UP or
+NETDEV_CHANGE, bond_slave_netdev_event() sets the slave link to FAIL if
+the slave has ever been up (last_link_up != 0), and to DOWN otherwise,
+so that miimon can set it right once speed/duplex are valid.
 
->From that point Rx interrupts are enabled while NAPI is scheduled:
-cp_interrupt() leaves the Rx bits for the poll routine, does not mask
-them because napi_schedule_prep() fails, and the level-triggered
-interrupt fires again as soon as it returns. On an SH7751 LANDISK
-under combined Tx/Rx load this interrupt storm was captured with a RAM
-trace right before the board locked up hard.
+last_link_up is never cleared, so a slave that is currently DOWN but
+was up before is set to FAIL as well. miimon then treats it as a slave
+that is still in use and takes it through the full down path again:
+the link failure count is incremented, "link status definitely down"
+is logged and the 802.3ad port is disabled a second time, although the
+slave has not been up since it went down.
 
-Mask Rx in cp_interrupt() whenever Rx status is pending, not only when
-NAPI gets scheduled. If the race leaves Rx unmasked, the next interrupt
-masks it again, and the pending poll unmasks it when it completes.
+Reproduced in 802.3ad mode with miimon=100 by setting a slave down and
+up again. On NETDEV_UP the speed is still unknown, so the notifier sets
+FAIL, and the next miimon pass sees no carrier and proposes DOWN:
 
-Fixes: ab1e7e1d2666 ("8139cp: use napi_complete_done()")
-Signed-off-by: Colton Pawielski <colton.pawielski@gmail.com>
-Reviewed-by: Daniel Machon <daniel.machon@microchip.com>
-Link: https://patch.msgid.link/20261031-b4-8139cp-napi-v2-1-5824797c0fe6@gmail.com
+	ip link add bond0 type bond mode 802.3ad miimon 100 lacp_rate 1
+	ip link set enp0s3 down
+	ip link set enp0s4 down
+	ip link set enp0s3 master bond0
+	ip link set enp0s4 master bond0
+	ip link set enp0s3 up
+	ip link set enp0s4 up
+	ip link set bond0 up
+	# wait for LACP to settle
+	ip link set enp0s3 down
+	ip link set enp0s3 up
+
+procfs then shows "Link Failure Count: 2" in enp0s3 slave part. Also in
+dmesg wrote twice: "link status definitely down, disabling slave".
+
+Fix this by setting FAIL only for a slave that is currently UP and
+leaving other states alone. An up slave that loses speed/duplex still
+goes through FAIL as before, and DOWN/BACK slaves are left to miimon,
+as in the other modes.
+
+Fixes: ea53abfab960 ("bonding/802.3ad: fix link_failure_count tracking")
+Signed-off-by: Timur Stukan <timur.stukan.linux@gmail.com>
+Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
+Link: https://patch.msgid.link/20261101145653.63648-1-timur.stukan.linux@gmail.com
 Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/realtek/8139cp.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ drivers/net/bonding/bond_main.c | 15 +++++----------
+ 1 file changed, 5 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/net/ethernet/realtek/8139cp.c b/drivers/net/ethernet/realtek/8139cp.c
-index 4091762275d6a..4b70a95567e45 100644
---- a/drivers/net/ethernet/realtek/8139cp.c
-+++ b/drivers/net/ethernet/realtek/8139cp.c
-@@ -600,11 +600,11 @@ static irqreturn_t cp_interrupt (int irq, void *dev_instance)
- 		goto out_unlock;
- 	}
- 
--	if (status & (RxOK | RxErr | RxEmpty | RxFIFOOvr))
--		if (napi_schedule_prep(&cp->napi)) {
--			cpw16_f(IntrMask, cp_norx_intr_mask);
-+	if (status & (RxOK | RxErr | RxEmpty | RxFIFOOvr)) {
-+		cpw16_f(IntrMask, cp_norx_intr_mask);
-+		if (napi_schedule_prep(&cp->napi))
- 			__napi_schedule(&cp->napi);
+diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
+index 1bf3ba0ebdb12..635fec9e8cded 100644
+--- a/drivers/net/bonding/bond_main.c
++++ b/drivers/net/bonding/bond_main.c
+@@ -3982,18 +3982,13 @@ static int bond_slave_netdev_event(unsigned long event,
+ 	case NETDEV_CHANGE:
+ 		/* For 802.3ad mode only:
+ 		 * Getting invalid Speed/Duplex values here will put slave
+-		 * in weird state. Mark it as link-fail if the link was
+-		 * previously up or link-down if it hasn't yet come up, and
+-		 * let link-monitoring (miimon) set it right when correct
+-		 * speeds/duplex are available.
++		 * in weird state. Mark an up slave as link-fail and let
++		 * miimon set it right when correct speed/duplex are available.
+ 		 */
+ 		if (bond_update_speed_duplex(slave) &&
+-		    BOND_MODE(bond) == BOND_MODE_8023AD) {
+-			if (slave->last_link_up)
+-				slave->link = BOND_LINK_FAIL;
+-			else
+-				slave->link = BOND_LINK_DOWN;
 -		}
-+	}
++		    BOND_MODE(bond) == BOND_MODE_8023AD &&
++		    slave->link == BOND_LINK_UP)
++			slave->link = BOND_LINK_FAIL;
  
- 	if (status & (TxOK | TxErr | TxEmpty | SWInt))
- 		cp_tx(cp);
+ 		if (BOND_MODE(bond) == BOND_MODE_8023AD)
+ 			bond_3ad_adapter_speed_duplex_changed(slave);
 -- 
 2.53.0
 
