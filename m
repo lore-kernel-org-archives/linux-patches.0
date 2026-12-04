@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383236;
-	b=XNp/o5w/pnvV7baNAiGI9SEuMikJoJXw7poAn/9yoGiVduerczHWBflVnmVWrmukTIs7
-	 ZfOlFkBQBdvjzUuHJx+JVCv5Vb6MdXNLWZ5pl01TixxARMSvFv3DNZCMI0MKKOJO7r3vL
-	 LNeKgZ/JGkBJKdpRuTFRtqs02GmymlQZbeJeIbKvHjB685Aw2qRJ7wWUaS7ileu9o5JyD
-	 XK7NIfVQbmVFpu9mX6sdQjvOF6i36vaKPtIORvuNiYhfE9TPbXD7zKwvtxtQBS6AS28R3
-	 GLQWiiVWCLKcAfknPxkLKdgzbFqZ/u73XplqlT+6tj3TsVo0BIr9zboj2RidGUHGTpg==
+	t=1796383238;
+	b=Qi6l2A44XE7GrO1WcWFlC7uJd+jUyHxlqu9fMpKGKrUaiXVBWQLRBLpt7Fuo3DwLgLma
+	 rAhBWa8SsktBUSn4OKMK69uG0upOuM+TjjuWP7u+ApHPOGdVFfMY4sk52gticA+OA099/
+	 cIFjZzGaEP3O7x7Kw7nLaZAXDdQWuxGqjsVTSn8IZwJhNQ5FapZLob8pqztl1VzBiD1FO
+	 irujMqDZnLhOb6tJvFJKWgjgVOlWRrtofXYWnMrO1BgLH7iynYyYoRhK/QlCPhCRoTYIw
+	 xHdr2fEHEJejwS6fqgeCUFENnD2kCHXGGVNFETepT8K+5veZMMS0u3xXcqFRhL8zEnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383236;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383238;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=7cdDs1WoBXxwDFNDQhlPT0Mthmqt6wpJ8q6ZNiAgCHk=;
-	b=omyYz7ns2ocHoBG8ulm0HSbNVTCqjR5AxcDlSw63H4KHMrYZkOTjrZ6IhRZXGjRohs5O
-	 N8qA8Q/UyjDbHIgqmYjMnIWCppdXp2tOJPPLCYtTJ6baF8h92BDGsB5k/fWRay7WZm1Xa
-	 xR9UmLHYSiGtA9YzLYvwyo16LEdMeSxktqZJARkxxowHGmcNefxlyX5nfMOgOFa/0i1XG
-	 c/i1Ihn/FkBKLclsgOJGxQOAJU5HEF8N2iv94vRUJsSl2//dT74ILjgBv8Y9B/ahxWdZR
-	 jpvQSlu5xH5HrBIfpa1iFlFPLXa2Cnv1lg2GTk5mrPEUH1zi/2XwVmc1FhJ3PwRRhpg==
+	bh=WzeQLtASqyHfVoBufT1NpDHB9VeSElIPZhdj4gQVUrw=;
+	b=jKlLGH933eYGiC/09UfzfcnJRe1FW7VMwJ6rARI3RzUBCmgB6rn4+IZu3IGaFPDgSHJk
+	 gF2sFF72PxF6fKiCbg1EjnnjFtI35qGVCu3FRlfv8FOyUhTZs1Pm7c0JuZaZoDKibGk3J
+	 /0xBTlrugqPBcTvWucEtqrwjoBUSQoLkoWA7yiw8ZUwR6fymIfmUiOabwUx71IcyCGiqZ
+	 kcmQZWXkI7GsHlQSE1XVLTXEWyaRg73VlKDMHteuMT9hOevpTJU6GfsKY/Wx9pczyF1EW
+	 6NPrxrroc8B5ke+Evhw1EHg9bi1UQOamiUhBpAtbBX1IP2bLkmxH9WkjcBvZR8K/Tpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yMvka+a0;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zRremGFV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23604606A322;
-	Fri,  4 Dec 2026 11:20:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63E4D606A32C;
+	Fri,  4 Dec 2026 11:20:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yMvka+a0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 91D371F000C2;
-	Fri,  4 Dec 2026 11:20:35 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zRremGFV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D124D1F000C2;
+	Fri,  4 Dec 2026 11:20:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383236;
-	bh=7cdDs1WoBXxwDFNDQhlPT0Mthmqt6wpJ8q6ZNiAgCHk=;
+	s=korg; t=1796383238;
+	bh=WzeQLtASqyHfVoBufT1NpDHB9VeSElIPZhdj4gQVUrw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=yMvka+a0BcrXTpDjE7AaNCha+T+4YoylB7Ceezs6nnW+4nHYNVhh2Y0g7+e4WNiE2
-	 JaYmI/ajZdKQ3NhY8nbJRX2mNJg+Etc2OBdVV5f7HbWl1B3ebpCoMgtapL33rMUYhm
-	 zw7Y/hzKq+CDjGjtL75P2Cav/hnyTtwNWezG9UQY=
+	b=zRremGFV8ZCzMIQJD12yN9WJscp7oxTOqkp6gSeafm9qJoqsKZd43jxu2a00H5PYU
+	 awC5AbomQOXxAvGclL5BWVUqSIFScIviCdM6ytwxstVsGpEcWKfPhi252t86achgIy
+	 YxhDa9x7gD1F72u4ajzBYf6oMTtn7Zn3H42O1//U=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Jean-Baptiste Maneyrol <jean-baptiste.maneyrol@tdk.com>,
 	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 141/555] iio: inv_sensors: fix estimated value larger than interrupt timestamp
-Date: Fri,  4 Dec 2026 19:03:04 +0900
-Message-ID: <20261204100613.096676142@linuxfoundation.org>
+Subject: [PATCH 6.12 142/555] iio: inv_sensors: do not compute period estimation when updating odr
+Date: Fri,  4 Dec 2026 19:03:05 +0900
+Message-ID: <20261204100613.155601978@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -70,45 +70,48 @@ Content-Transfer-Encoding: 8bit
 
 From: Jean-Baptiste Maneyrol <jean-baptiste.maneyrol@tdk.com>
 
-[ Upstream commit b1c3c51b0916f7d1b2dceffc0e48abe185958825 ]
+[ Upstream commit 0d695709ed380f1bc9303a91f57525d33766a07e ]
 
-When interrupt timestamp interval is not valid, we use an estimated value
-that can in rare case be bigger than the interrupt timestamp. This is
-obviously wrong, so better use interrupt timestamp in this case.
+When odr is updated, the delta between the interrupts will change and it
+will lead to a bad period estimation.
 
-Fixes: 8f4b627656fa ("iio: inv_sensors: better timestamp alignment when using watermark")
+Avoid this by preventing the period estimation in this case.
+
+Fixes: 82bd09ce4fd3 ("iio: inv_sensors: improve period measurement by using a longer delay")
 Cc: stable@vger.kernel.org
 Signed-off-by: Jean-Baptiste Maneyrol <jean-baptiste.maneyrol@tdk.com>
 Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- .../iio/common/inv_sensors/inv_sensors_timestamp.c    | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ drivers/iio/common/inv_sensors/inv_sensors_timestamp.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/iio/common/inv_sensors/inv_sensors_timestamp.c b/drivers/iio/common/inv_sensors/inv_sensors_timestamp.c
-index 4795a24171af0..d46646510bbb6 100644
+index d46646510bbb6..1f44402b5b958 100644
 --- a/drivers/iio/common/inv_sensors/inv_sensors_timestamp.c
 +++ b/drivers/iio/common/inv_sensors/inv_sensors_timestamp.c
-@@ -172,11 +172,16 @@ void inv_sensors_timestamp_interrupt(struct inv_sensors_timestamp *ts,
+@@ -147,6 +147,12 @@ void inv_sensors_timestamp_interrupt(struct inv_sensors_timestamp *ts,
+ 	/* update delta timestamps and estimated period */
+ 	it = &ts->delta;
+ 	ts->delta_counter += sample_nb;
++	/* reset in case of odr change */
++	if (ts->new_mult) {
++		it->lo = 0;
++		it->up = 0;
++		ts->delta_counter = 0;
++	}
+ 	delta = timestamp - it->up;
+ 	delta_threshold = INV_SENSORS_TIMESTAMP_MIN(INV_SENSORS_MIN_IT_DELTA, ts->chip.jitter);
+ 	if (delta >= delta_threshold) {
+@@ -166,7 +172,7 @@ void inv_sensors_timestamp_interrupt(struct inv_sensors_timestamp *ts,
+ 	it->lo = it->up;
+ 	it->up = timestamp;
+ 	delta = it->up - it->lo;
+-	if (it->lo != 0) {
++	if (it->lo != 0 && !ts->new_mult) {
+ 		/* compute period and check validity */
+ 		period = div_s64(delta, sample_nb);
  		valid = inv_validate_period(ts, period);
- 	}
- 
--	/* if interrupt interval is valid, sync with interrupt timestamp */
-+	/*
-+	 * If interrupt interval is valid, sync with interrupt timestamp.
-+	 * Otherwise, use estimated value while ensuring interrupt timestamp
-+	 * remains the maximum possible value.
-+	 */
-+	period = inv_align_timestamp_it(ts, sample_nb);
- 	if (valid)
--		ts->period = inv_align_timestamp_it(ts, sample_nb);
-+		ts->period = period;
- 	else
--		ts->period = ts->mult * ts->chip_period.val;
-+		ts->period = min(ts->mult * ts->chip_period.val, period);
- }
- EXPORT_SYMBOL_NS_GPL(inv_sensors_timestamp_interrupt, IIO_INV_SENSORS_TIMESTAMP);
- 
 -- 
 2.53.0
 
