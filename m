@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384633;
-	b=fCZ4DxkUEw1nDJDUaLbYKLxX1umBDlPT1HQFaO+UDHbaZh/2Sn2kVd7D21iqW7TB3Ve7
-	 q45rso2EjRqxm+uaOcyJ/llOowfOQ/CAYY0XgeP4PKGeAlUdbkCd9f8M8TF4WrtTAg48V
-	 EOT8ZLEa2YOO62e5Zhhdyf1tIMjHyE+jNtTk9qoAedqrzO4CDGAVSnpHDQUQGSVnTCsmH
-	 Vh2305N6wixWXiB0Jh99A3miaUaAdyYGClSZgrk8iMl8LaAx9RqwXSnBMJRb7eG1uzpXy
-	 Cv+d8S5KLCTrs03ehuB+rtKMyUd/hTMBCsOI2gvwo1pxdP/scvoo5isZlxGzmXXbLgQ==
+	t=1796384636;
+	b=EuMLUzBbarVKfOvWn03pVB5ZTMS2ipJfeB+vFKLaZt6lKzA1Ogt1MjwIZiOeY0WyJgi8
+	 rCl4SVnFJ/CNJUcd2FXz3Wzjl1gBLIT1WsNLVblljldvClIMUDYfdGJ4tGd2GAfnofVFM
+	 6ECIQiLIQnqJql1FpBvwbFiXzPlBuaJFXtKdCnpiYh4zxz2am/9AK558aHbFFG2TTAp2O
+	 o/+ACYThfdYaZiObhs6Uj4ec4mlGC0PPVR/zi1QykH3MwJikaTweSqNKgbXavWZFPRbrf
+	 /bzJdLLqvD0+8Vfjh7ajOalGWTZ0AuQwr8/hb0G6QQ81epxlVHmtP7qfB+6g0kbxtPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384633;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384636;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=dVcpQ9SvuFxBjfQ1TkNrLQh3GWjAOo9WMCtuz1P0ScI=;
-	b=GYpQJ9sZDxIvX5ZFJGIa2dRXsz9v5MEQ5KVBTp/gagHDoIQG8TkT7QhJQKJ7oEiJIfJC
-	 dwXKkeK/g887CLgwXAD+lqBobvox9Ru4qLeUiZSva9Sv0QVFkk74p5GATOWYjq4c4NL/2
-	 UbRzGi3KSg9zNpJezhrt5mYO8zCEr7ZYt2j/0nWe91V2fZp82gLCfBI1jYGQBrQYwHj1B
-	 lO/COB+4b7Nh9q0AAShZo/fBM7pINqB9S6rga4q5QUBQURYBGYZEMivCoEMrK6/bEbS8y
-	 YNDsPMMroR5yIfuizlwVjwgXykNn80tPisDwhLl1WQvuLp0Bhy5grYAojYY5NvkTzxg==
+	bh=eHCdEhWaQiIlqkbApzG3DifRogGf0eP7LWeUDdEoS4g=;
+	b=MvEasf8sr8jgvg5o5oBvcaCDeVsCVLR30nhQJ4DxU6eRgexCaAkRqZ7RAmUaaMqG7PEk
+	 F4Zqh7qpr9iFfv97KGtLMXSB+5OGHsb5FCf6kZQCptC3UbVTvDfcML7u5ZaInrEF/gi4i
+	 I5A/isEsXQuNHvCuVqZ9eHYuXd1c7LCTQvTm6ti6D++KDxtvp7Pj1TBmAxFFGibaXbsGa
+	 0wOYJEllBIxgAhrTzjmcKcp+WznB8cz/kyRSpPANH4cW9bl6lSLEoBGPm9F3O046Bpcc+
+	 fkx6MHhOjwx5PH7a1lE14dfHaRduET8VodSl3J5PcrkmsYMtu09kr4FEuAa1Fge54lA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aLnEjw0E;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=n3p4YCjt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10F6D606A330;
-	Fri,  4 Dec 2026 11:43:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0876A606A33C;
+	Fri,  4 Dec 2026 11:43:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aLnEjw0E
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 417F31F00A08;
-	Fri,  4 Dec 2026 11:43:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=n3p4YCjt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09DD71F00931;
+	Fri,  4 Dec 2026 11:43:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384632;
-	bh=dVcpQ9SvuFxBjfQ1TkNrLQh3GWjAOo9WMCtuz1P0ScI=;
+	s=korg; t=1796384635;
+	bh=eHCdEhWaQiIlqkbApzG3DifRogGf0eP7LWeUDdEoS4g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aLnEjw0EraZkhommFSByMC7rs0k62P0bp+VNqAE5ZbMgZ4mYmKJx44McCswDWKsWi
-	 kuXAkbiMNGCla/w6jnrgxegnbi0jABNB3ku2zj8CohSrDyiENJ4FKAAnSDAZbq2tns
-	 /h5sL+6ZAP3n6D1Zlosx/bgeiKwvvT1+N4zOasjc=
+	b=n3p4YCjtdtDphIkV/nTKwHzPrqtiducX+z9NfFIyquTdzRxbY/HOuVOWYTgo+Hwky
+	 v5simO0mM9sH47CjcV3iyHi8qspZJ4oVbWwxrgJ1uV4K6RLZYx0yDHdceZ2gkOJd/L
+	 wc5L0UJ6WfaHGqOPu8MOZU5mb6sjAi5huMGI5KlY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Nikola Z. Ivanov" <zlatistiv@gmail.com>,
-	Simon Horman <horms@kernel.org>,
-	Jiri Pirko <jiri@nvidia.com>,
+	Li RongQing <lirongqing@baidu.com>,
+	Hangbin Liu <liuhangbin@kylinos.cn>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0229/1167] team: Add matching error label for failed action
-Date: Fri,  4 Dec 2026 18:54:16 +0900
-Message-ID: <20261204100708.035307516@linuxfoundation.org>
+Subject: [PATCH 6.6 0230/1167] team: fix promisc/allmulti leak in team_port_add error path
+Date: Fri,  4 Dec 2026 18:54:17 +0900
+Message-ID: <20261204100708.061351096@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -70,46 +69,65 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Nikola Z. Ivanov <zlatistiv@gmail.com>
+From: Li RongQing <lirongqing@baidu.com>
 
-[ Upstream commit aee0f01b4f118844cb126a5f27e91c2adf087c59 ]
+[ Upstream commit ff618cb00a645f1e3f89068c5fbda3f3a7f4ae63 ]
 
-Follow the "action" - "err_action" pairing of labels
-found across the source code of team net device.
+team_port_add() increments the port's promiscuity and allmulti
+counts before calling team_dev_type_check_change(). If the latter
+fails, the error path does not undo these increments, leaving the
+port in promiscuous and allmulti mode even though it was not
+successfully added to the team.
 
-Currently in team_port_add the err_set_slave_promisc
-label is reused for exiting on error when setting
-allmulti level of the new slave.
+Undo the promiscuity increment under err_set_slave_allmulti and the
+allmulti increment under err_set_dev_type, so each error label only
+reverts what was successfully applied, matching the cleanup performed
+by team_port_del().
 
-Signed-off-by: Nikola Z. Ivanov <zlatistiv@gmail.com>
-Reviewed-by: Simon Horman <horms@kernel.org>
-Reviewed-by: Jiri Pirko <jiri@nvidia.com>
-Link: https://patch.msgid.link/20251128072544.223645-1-zlatistiv@gmail.com
+With the promiscuity rollback now living under err_set_slave_allmulti,
+the inline dev_set_promiscuity(port_dev, -1) in the dev_set_allmulti()
+failure branch becomes redundant: that branch already jumps to
+err_set_slave_allmulti, which undoes the promiscuity increment. Drop
+the inline call to avoid doing it twice.
+
+Found by source code audit.
+
+Fixes: 0ae9cfc454ea ("team: Move team device type change at the end of team_port_add")
+Signed-off-by: Li RongQing <lirongqing@baidu.com>
+Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
+Link: https://patch.msgid.link/20261104015217.2222-1-lirongqing@baidu.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-Stable-dep-of: ff618cb00a64 ("team: fix promisc/allmulti leak in team_port_add error path")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/team/team_core.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/net/team/team_core.c | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/net/team/team_core.c b/drivers/net/team/team_core.c
-index e9bce9cabf7ae..f28a9db42cabe 100644
+index f28a9db42cabe..3ae6b6dab794a 100644
 --- a/drivers/net/team/team_core.c
 +++ b/drivers/net/team/team_core.c
-@@ -1310,7 +1310,7 @@ static int team_port_add(struct team *team, struct net_device *port_dev,
- 		if (err) {
- 			if (dev->flags & IFF_PROMISC)
- 				dev_set_promiscuity(port_dev, -1);
--			goto err_set_slave_promisc;
-+			goto err_set_slave_allmulti;
- 		}
+@@ -1307,11 +1307,8 @@ static int team_port_add(struct team *team, struct net_device *port_dev,
+ 	/* set allmulti level to new slave */
+ 	if (dev->flags & IFF_ALLMULTI) {
+ 		err = dev_set_allmulti(port_dev, 1);
+-		if (err) {
+-			if (dev->flags & IFF_PROMISC)
+-				dev_set_promiscuity(port_dev, -1);
++		if (err)
+ 			goto err_set_slave_allmulti;
+-		}
  	}
  
-@@ -1337,6 +1337,7 @@ static int team_port_add(struct team *team, struct net_device *port_dev,
+ 	err = team_dev_type_check_change(dev, port_dev);
+@@ -1337,7 +1334,11 @@ static int team_port_add(struct team *team, struct net_device *port_dev,
  	return 0;
  
  err_set_dev_type:
-+err_set_slave_allmulti:
++	if (dev->flags & IFF_ALLMULTI)
++		dev_set_allmulti(port_dev, -1);
+ err_set_slave_allmulti:
++	if (dev->flags & IFF_PROMISC)
++		dev_set_promiscuity(port_dev, -1);
  err_set_slave_promisc:
  	__team_option_inst_del_port(team, port);
  
