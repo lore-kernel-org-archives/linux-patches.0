@@ -1,55 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384420;
-	b=KyMhZ2TSr/Dg1DR2jawk9zH1CpgcQEojhwQAoQ4as5HuVsAkM4aItGoT5HLCMflMGyNY
-	 VQsv75nwOvdYNvirxNeyeWUmtvclqt6On4Qg/tLQ2GNMLEdhvpV0OPvNbSaDshzpcaFh/
-	 meHNmllqg/c5EFP9+JVlzWlq6fSJrCrUkwM8LkrY9ZM33PTK1h892KakICxgpdmbx74bU
-	 vvMJ+/ny+orb1XEJDQcGu8ESVcLJRWHKBAmYC/62lNR1W7wW6SWWYb2UDlcvS22uQsLPw
-	 r9sJ7qGmbQg6kRiKkuary7CIeZFpr5ZR/ar06fGfF8AKgJZggxzSq1ffz9WycGLqQdw==
+	t=1796384422;
+	b=TdQThR6g46C0Zj4XeYmkyknyxM8aDR+aIutFQ6sJd3XnFJOL/v2fCPFIGT41k2Z3Xj7a
+	 bEpAhdj2lB6Mqy1TxWnO3/1ecT+0Qf4OkCibfUdOEugoxB9eEDNktVqoulNV+T10x9Tzd
+	 CPzQtVeGkhgPeYV7wp7jD3Wz4WkeFFu/5GkJQo5joof7DEpNwnAfXcvGqu4/LFxN4s3xI
+	 c2+qna8CKAguUkl18aHRTTQHmbG1mCDYxqM3H7QjFnjWvGb/QynSXbrD019VyuzbQJTM+
+	 lF9zqjWFO26ocrce4TKGRexHrjqzyRHCGHboMtU8/ii10TBUfZ0QM6RKtLQNHlVliCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384420;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384422;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=2PCFTna4jaPbKFGxzpKD2XRHvzsjkCuwtSprbBQVgUw=;
-	b=TlB6YWMJT+tS+BKLTX06NsVLEkSe6RxHXZIYB8F9CHY4RBcAgtBDfQQBVlfWEDxy/Ibu
-	 2pv6H2/MQ/hPQyG6UmsK0VaGxfSKRZI38tQI9OAzUWCyiJ2xPP9q1l3ruBiToUBfSCaNE
-	 rgSkvyQt6zQcAZMwtev627QrBNhFb8yP8EqIX7vK52CZkHHW2mXq4N1PXxNpcr5Y3DqYs
-	 LXdPoZSbbsOLs6p2kAY9dHNNpS6vyWsr4f9HhG2X1Wd67syXwJUiBun8P5UYOleVQcnh6
-	 zOsiVoFzpkxJDHpgWrL6typ29xjH0IqmaFh3ePuDwQWkGcdXQdSvxJKw8HEejCfYz3w==
+	bh=GtcOpYXTWM2rc/EE1a6A6AW/wIa0eu+8zRpDU7RXehc=;
+	b=qzGRcXqwiBOHHhNKe3KHW5qI9dLFwTAV8x3/7H3Fur29dbu9XwW1lstaSd6epEAOqeyS
+	 h6B0aWJPkClaxCUf6HnEt6w4ZBfMnuqFOsfbxyXZYMFiga0EWHsJeLU82FvghNyKgRVUV
+	 ZnI6pyLBw7K0oavxkSJVrK2wafJp3gb3n4GBMnbGn6y3+qQowQrnZiifC/G2ysSl3pUTy
+	 4dMyyHBy4kNlmiml6xtgsWVegCCFR0zFFKQyHz4HN5+se5xEAIwCMzj/WQu0KzcAviXuS
+	 GlUB7ody1RJOOde+njiiZZ8slvPsenmIGF919gNGnJt8Fk8PLL8/lezu0VKPGq6a5EA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1hQxCv1X;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xTnQmmSy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CB26606A322;
-	Fri,  4 Dec 2026 11:40:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9332B606A322;
+	Fri,  4 Dec 2026 11:40:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1hQxCv1X
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A68141F00931;
-	Fri,  4 Dec 2026 11:40:19 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xTnQmmSy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0DF641F00934;
+	Fri,  4 Dec 2026 11:40:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384420;
-	bh=2PCFTna4jaPbKFGxzpKD2XRHvzsjkCuwtSprbBQVgUw=;
+	s=korg; t=1796384422;
+	bh=GtcOpYXTWM2rc/EE1a6A6AW/wIa0eu+8zRpDU7RXehc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=1hQxCv1XSykArcgQJ8iDXEClcSCZQoZ1xJsg0H8IVXTXr47C4Iz8V9+o05iS/i9HD
-	 7qFdnp8MNzNLdsFxlfKAwRHdvnRWzrUoYudMY9wSYLnyL6zEl0HKueU3kIs0Xq+3Ie
-	 zA7EreU8rCZMquleQI5AhnAvOUF+EFx3L1EsfZfs=
+	b=xTnQmmSy6GGVtBvls8S7vgNmdbrP6p7M3ir/GR/Aa2fzLYbuCIOl5YuCK38BI0UVI
+	 cJWL+mQMnPVYnrTYS7iVsr7aGx8cvj2umsy4bUxPGgCcGzpyXrAAxEJWAIr6kOe1jc
+	 65skw+cAbhf9jVRisXYaRS1gMUY6VCPy+6lIEi3I=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kyle Zeng <kylebot@openai.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0141/1167] tcp: wait for TIME_WAIT teardown before freeing per-netns ehash
-Date: Fri,  4 Dec 2026 18:52:48 +0900
-Message-ID: <20261204100705.759787632@linuxfoundation.org>
+Subject: [PATCH 6.6 0142/1167] net: dsa: b53: Enable IGMP and MLD control packet CPU copies
+Date: Fri,  4 Dec 2026 18:52:49 +0900
+Message-ID: <20261204100705.785423445@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -71,95 +68,181 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kyle Zeng <kylebot@openai.com>
+From: Florian Fainelli <florian.fainelli@broadcom.com>
 
-[ Upstream commit 647b81ddefc6364290e67bf33c89d54971f8995e ]
+[ Upstream commit 3362cb822ea750399a15b741713181fd8560bd17 ]
 
-inet_twsk_kill() removes a TIME_WAIT socket from the established hash
-before it finishes using the ehash lock, hashinfo and bind tables, and
-before it drops the death-row reference. A running timer can therefore
-unhash its socket before inet_twsk_purge() reaches it. The purge cannot
-synchronize with that timer, and tcp_sk_exit_batch() can free the
-private ehash and hashinfo while inet_twsk_kill() is still using them.
+IGMPv2 reports and MLDv1 reports are addressed to the multicast group
+itself. Once the first listener is installed in the ARL table, subsequent
+reports can follow that entry without reaching the CPU. The bridge then
+fails to learn additional listeners, although static MDB forwarding works.
 
-An unprivileged reproducer using user and network namespaces, a private
-TCP ehash and a FIN_WAIT2 timer triggers a KASAN slab-use-after-free in
-inet_twsk_kill(). The allocation and free stacks point to
-inet_pernet_hashinfo_alloc() and inet_pernet_hashinfo_free().
+Enable the high-level protocol classifiers so that IGMP and MLD control
+packets are copied to the CPU independently of the multicast ARL lookup.
+Retain normal L2 forwarding by clearing the CPU-only forwarding modes,
+and preserve unrelated protocol-control fields.
 
-Wait for an RCU grace period after purging the whole batch, if one
-netns in the batch uses a private ehash. TIME_WAIT removal runs with
-bottom halves disabled, so this also waits for removers that were
-already invisible to the purge. Keep the wait under
-tcp_exit_batch_mutex, before freeing any private hashinfo.
+Handle the BCM5395's 16-bit register and different classifier fields
+separately from the 32-bit layout on the BCM531xx, BCM5301x and newer
+integrated RoboSwitch families, including BCM7445, BCM7278 and BCM4908.
+Export the helper and call it from bcm_sf2_sw_setup() as well, since SF2
+uses its own setup operation instead of b53_setup(). This also restores
+the classifiers after the switch reset on resume. Leave older devices
+with different IGMP controls untouched, and propagate register access
+failures during setup.
 
-The same window exists with the shared tcp_hashinfo. There, the
-hashinfo memory stays valid, but tcp_sk_exit_batch() can decrement
-tcp_death_row.tw_refcount from 2 to 1 before inet_twsk_kill() drops its
-own reference. This triggers the WARN_ON_ONCE() in tcp_sk_exit_batch(),
-then a refcount_t "decrement hit 0" warning from inet_twsk_kill().
+The SF2 setup integration and BCM4908 chip gate were updated with
+assistance from OpenAI Codex in response to review feedback.
 
-Adding a grace period for the shared case would be costly on busy
-hosts. It is not needed: struct net is freed by a later cleanup_net(),
-after the synchronize_rcu() in ops_undo_list(), so inet_twsk_kill()
-can safely drop the last tw_refcount reference itself.
-Use refcount_dec_if_one() and only warn if tw_refcount is not 1
-after a grace period.
-
-Fixes: d1e5e6408b30 ("tcp: Introduce optional per-netns ehash.")
-Signed-off-by: Kyle Zeng <kylebot@openai.com>
-[edumazet: only call synchronize_net() if one netns in the batch uses a private ehash,
- use refcount_dec_if_one() to avoid a false WARN with the shared ehash]
-Signed-off-by: Eric Dumazet <edumazet@kernel.org>
-Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
-Link: https://patch.msgid.link/20261030075843.2567707-1-edumazet@kernel.org
+Fixes: 5d65b64a3d97 ("net: dsa: b53: Add support for MDB")
+Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
+Link: https://patch.msgid.link/20261028235100.3892374-2-florian.fainelli@broadcom.com
 Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv4/tcp_ipv4.c | 21 ++++++++++++++++++++-
- 1 file changed, 20 insertions(+), 1 deletion(-)
+ drivers/net/dsa/b53/b53_common.c | 57 ++++++++++++++++++++++++++++++++
+ drivers/net/dsa/b53/b53_priv.h   |  1 +
+ drivers/net/dsa/b53/b53_regs.h   | 17 ++++++++++
+ drivers/net/dsa/bcm_sf2.c        |  5 +++
+ 4 files changed, 80 insertions(+)
 
-diff --git a/net/ipv4/tcp_ipv4.c b/net/ipv4/tcp_ipv4.c
-index 0b055eaacf3ab..a31c9e228cdc9 100644
---- a/net/ipv4/tcp_ipv4.c
-+++ b/net/ipv4/tcp_ipv4.c
-@@ -3469,6 +3469,7 @@ static int __net_init tcp_sk_init(struct net *net)
+diff --git a/drivers/net/dsa/b53/b53_common.c b/drivers/net/dsa/b53/b53_common.c
+index 41961e3809b20..83d73fcd733bc 100644
+--- a/drivers/net/dsa/b53/b53_common.c
++++ b/drivers/net/dsa/b53/b53_common.c
+@@ -709,6 +709,59 @@ void b53_brcm_hdr_setup(struct dsa_switch *ds, int port)
+ }
+ EXPORT_SYMBOL(b53_brcm_hdr_setup);
  
- static void __net_exit tcp_sk_exit_batch(struct list_head *net_exit_list)
- {
-+	bool synced = false;
- 	struct net *net;
- 
- 	/* make sure concurrent calls to tcp_sk_exit_batch from net_cleanup_work
-@@ -3483,9 +3484,27 @@ static void __net_exit tcp_sk_exit_batch(struct list_head *net_exit_list)
- 
- 	tcp_twsk_purge(net_exit_list);
- 
-+	/* inet_twsk_kill() unhashes a twsk before it is done with ehash
-+	 * and bhash, and before it drops its tw_refcount reference,
-+	 * so tcp_twsk_purge() can miss it. Such callers run with BH
-+	 * disabled: wait for them before freeing a private ehash.
++int b53_enable_mcast_snooping(struct b53_device *dev)
++{
++	u16 val16;
++	u32 val;
++	int ret;
++
++	/* Older switches use different IGMP controls, not HL_PRTC_CTRL. */
++	if (is5325(dev) || is5365(dev) || dev->chip_id == BCM5389_DEVICE_ID ||
++	    is5397_98(dev) || is63xx(dev))
++		return 0;
++
++	/* IGMPv2 and MLDv1 reports use the group's destination MAC. Once
++	 * the first listener is offloaded, ordinary multicast forwarding
++	 * can keep subsequent reports from reaching the bridge CPU.
 +	 */
-+	list_for_each_entry(net, net_exit_list, exit_list) {
-+		if (net->ipv4.tcp_death_row.hashinfo->pernet) {
-+			synchronize_net();
-+			synced = true;
-+			break;
-+		}
++
++	/* BCM5395 has a narrower register and a single IGMP classifier.
++	 * Its ICMPv6 classifier also covers MLD.
++	 */
++	if (dev->chip_id == BCM5395_DEVICE_ID) {
++		ret = b53_read16(dev, B53_MGMT_PAGE, B53_HL_PRTC_CTRL, &val16);
++		if (ret)
++			return ret;
++
++		val16 |= HL_PRTC_IGMP_IP_EN_5395 | HL_PRTC_ICMPV6_EN;
++		/* Zero forwarding modes copy control traffic to the CPU
++		 * independently of the ARL lookup, retaining L2 forwarding.
++		 */
++		val16 &= ~(HL_PRTC_IGMP_FWD_MODE_5395 |
++			   HL_PRTC_ICMPV6_FWD_MODE);
++
++		return b53_write16(dev, B53_MGMT_PAGE, B53_HL_PRTC_CTRL,
++				   val16);
 +	}
 +
- 	list_for_each_entry(net, net_exit_list, exit_list) {
- 		inet_pernet_hashinfo_free(net->ipv4.tcp_death_row.hashinfo);
--		WARN_ON_ONCE(!refcount_dec_and_test(&net->ipv4.tcp_death_row.tw_refcount));
-+		/* Without a grace period, a concurrent inet_twsk_kill() might
-+		 * still hold a tw_refcount reference. Let it drop it: struct net
-+		 * is freed by a later cleanup_net(), after an RCU grace period.
-+		 */
-+		if (!refcount_dec_if_one(&net->ipv4.tcp_death_row.tw_refcount))
-+			WARN_ON_ONCE(synced);
- 		tcp_fastopen_ctx_destroy(net);
++	ret = b53_read32(dev, B53_MGMT_PAGE, B53_HL_PRTC_CTRL, &val);
++	if (ret)
++		return ret;
++
++	val |= HL_PRTC_IGMP_RPTLVE_EN | HL_PRTC_IGMP_QRY_EN |
++	       HL_PRTC_IGMP_UKN_EN | HL_PRTC_MLD_RPTDONE_EN |
++	       HL_PRTC_MLD_QRY_EN;
++	/* Zero forwarding modes copy control traffic to the CPU
++	 * independently of the ARL lookup, retaining L2 forwarding.
++	 */
++	val &= ~(HL_PRTC_IGMP_RPTLVE_FWD_MODE | HL_PRTC_IGMP_QRY_FWD_MODE |
++		 HL_PRTC_IGMP_UKN_FWD_MODE | HL_PRTC_MLD_RPTDONE_FWD_MODE |
++		 HL_PRTC_MLD_QRY_FWD_MODE);
++
++	return b53_write32(dev, B53_MGMT_PAGE, B53_HL_PRTC_CTRL, val);
++}
++EXPORT_SYMBOL(b53_enable_mcast_snooping);
++
+ static void b53_enable_cpu_port(struct b53_device *dev, int port)
+ {
+ 	u8 port_ctrl;
+@@ -1159,6 +1212,10 @@ static int b53_setup(struct dsa_switch *ds)
+ 			b53_disable_port(ds, port);
  	}
+ 
++	ret = b53_enable_mcast_snooping(dev);
++	if (ret)
++		return ret;
++
+ 	return b53_setup_devlink_resources(ds);
+ }
+ 
+diff --git a/drivers/net/dsa/b53/b53_priv.h b/drivers/net/dsa/b53/b53_priv.h
+index fdcfd5081c284..97d8a18f754ec 100644
+--- a/drivers/net/dsa/b53/b53_priv.h
++++ b/drivers/net/dsa/b53/b53_priv.h
+@@ -334,6 +334,7 @@ static inline int b53_switch_get_reset_gpio(struct b53_device *dev)
+ /* Exported functions towards other drivers */
+ void b53_imp_vlan_setup(struct dsa_switch *ds, int cpu_port);
+ int b53_configure_vlan(struct dsa_switch *ds);
++int b53_enable_mcast_snooping(struct b53_device *dev);
+ void b53_get_strings(struct dsa_switch *ds, int port, u32 stringset,
+ 		     uint8_t *data);
+ void b53_get_ethtool_stats(struct dsa_switch *ds, int port, uint64_t *data);
+diff --git a/drivers/net/dsa/b53/b53_regs.h b/drivers/net/dsa/b53/b53_regs.h
+index 38e2d60dab7d5..0a2a0f4f4f5d8 100644
+--- a/drivers/net/dsa/b53/b53_regs.h
++++ b/drivers/net/dsa/b53/b53_regs.h
+@@ -256,6 +256,23 @@
+ /* Revision ID register (8 bit) */
+ #define B53_REV_ID			0x40
+ 
++/* High-level protocol control (16 bit on BCM5395, otherwise 32 bit) */
++#define B53_HL_PRTC_CTRL			0x50
++#define   HL_PRTC_ICMPV6_EN		BIT(4)
++#define   HL_PRTC_ICMPV6_FWD_MODE		BIT(5)
++#define   HL_PRTC_IGMP_IP_EN_5395		BIT(6)
++#define   HL_PRTC_IGMP_FWD_MODE_5395	BIT(8)
++#define   HL_PRTC_IGMP_RPTLVE_EN		BIT(9)
++#define   HL_PRTC_IGMP_RPTLVE_FWD_MODE	BIT(10)
++#define   HL_PRTC_IGMP_QRY_EN		BIT(11)
++#define   HL_PRTC_IGMP_QRY_FWD_MODE	BIT(12)
++#define   HL_PRTC_IGMP_UKN_EN		BIT(13)
++#define   HL_PRTC_IGMP_UKN_FWD_MODE	BIT(14)
++#define   HL_PRTC_MLD_RPTDONE_EN		BIT(15)
++#define   HL_PRTC_MLD_RPTDONE_FWD_MODE	BIT(16)
++#define   HL_PRTC_MLD_QRY_EN		BIT(17)
++#define   HL_PRTC_MLD_QRY_FWD_MODE		BIT(18)
++
+ /* Broadcom header RX control (16 bit) */
+ #define B53_BRCM_HDR_RX_DIS		0x60
+ 
+diff --git a/drivers/net/dsa/bcm_sf2.c b/drivers/net/dsa/bcm_sf2.c
+index 7defcfd1c213f..b3feb6e36629a 100644
+--- a/drivers/net/dsa/bcm_sf2.c
++++ b/drivers/net/dsa/bcm_sf2.c
+@@ -1050,6 +1050,7 @@ static int bcm_sf2_sw_setup(struct dsa_switch *ds)
+ {
+ 	struct bcm_sf2_priv *priv = bcm_sf2_to_priv(ds);
+ 	unsigned int port;
++	int ret;
+ 
+ 	/* Enable all valid ports and disable those unused */
+ 	for (port = 0; port < priv->hw_params.num_ports; port++) {
+@@ -1065,6 +1066,10 @@ static int bcm_sf2_sw_setup(struct dsa_switch *ds)
+ 	b53_configure_vlan(ds);
+ 	bcm_sf2_enable_acb(ds);
+ 
++	ret = b53_enable_mcast_snooping(priv->dev);
++	if (ret)
++		return ret;
++
+ 	return b53_setup_devlink_resources(ds);
+ }
  
 -- 
 2.53.0
