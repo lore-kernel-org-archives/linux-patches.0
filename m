@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381621;
-	b=HdoB8DEGqa/BOlsb9om88BUYrxWQSbYzExKmB7QcQ99CoPg9KDl9HnpICjdZ7imbdNVZ
-	 uQ7UY90Ah8hO7m/vbZXEumSslL16TE3T4LzLKh0fm3/+WiUhZtBJ5c8zokEcQvkL1bID/
-	 0Hh3R9GLsoj5RWj+cPmnuJZrjrjQAtDkXZWfO/1XfxiLQixynGLuiY/WvPGBDmbV1gMiK
-	 WjRYmT/dFat8LUzNLMNP7ObkbE0InUBL2gB/2+veSTHQ+W9T7pCMPwxT2myVyVpzRdbZ7
-	 4/lXW/yJaZkN0Ib4+LSh/S7yh4NqR6QQEG3BmujLRTFYEJciM3LXUHMw8ZJbIvbHFwQ==
+	t=1796381623;
+	b=BIkmh5RJ+o7L0ASeYEkwiCtA97VveohscxShHuA/EaLClveV6KyLu1L/ZSzXN7ngXkg/
+	 cTJ0hXaOUq/83NBdQBzXRl1O9kSRl/+li4BVrCuEphHnnfOmPCkKaGEHOVP7MZu7hQMXT
+	 OOKIxYWAHFzitTS+iHMkHIoFuNl5lsFTsyvhwne/UsDn5J+cOVZtOHq7Brq9rzVQ/6Njq
+	 z3hGTdxlSvHMpiL7myAWdL6z4NYjNZUrd29thYNb8E73k/s7F0tR9MRVpr6qiD3YR7gtG
+	 l5vYr1BXFuRmY6/UQbEqgtsuCRoudOhuHRVHD5BOKtZu5AJEGE5ragZkrQL/EYI+BZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381621;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381623;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=mmLX67Yc4zvbBIFwCZzfQSqAUq+POcUR1QbW2rgXdZo=;
-	b=Ak1JdAHrZQcBykj3r7iUSJNb+YBM0dJ1u8b013Tfiw63I3/5Y1cl9TvT+6HWIOQOvmvm
-	 KpMDC4rYKuOhA3KEg2xAxg1RhkfiXtW9tdVuwBgYUNglIjd6P95kL+f2JEwt59KO9frj+
-	 9e/YV/zHi3GHJIBkjmZkE4/c0meYrtY6Mwm0Ip5IT0oDwBDU5GOr2hB7+bbWF39/491BH
-	 IqeCQijQWSFc5nfjkgvCn2xVILHytn+G2PDjnApSSqQjoWSF6uGxkH5Mdv4HNnjZ349/v
-	 NcsIF1PGKNTcipaZnQyWnCEtcNar4YBr2e3GrDXEFmVm/Gv8vMDo7H5tbgB7WlYeV2g==
+	bh=o77utZium+7sCmCHC256TPiXRyPCpNrD3dl5H4Gsa9M=;
+	b=XfyznxB422PSkJwffSV69k5EZYyObtCJy8SOmMxzd+aV4OypAY2yRWZCYewA2nlQ33PG
+	 pEsBgQMrA2yAo5oYAZ+enX/0I+PPKOqX1+1LbQ8auPzqF/0eOGvVmLbCy0VQ6fPMNhSlD
+	 rNmz/Q/Kv+5NTdWlEZmRWdUZfdGb7ONwXwjIlZgXgXzO2xYfZi9hw7Ah7nZ8pOdnASB8S
+	 H8S0ModEz7U1nkYSJ1ZbAzGNlQthuMSIScOGqv8VoN6ObTokbSWaK1W9QhQNWa2MZgmhh
+	 1HGvRvTcZNaZROLCddKWfkCRGViTWGaFT5d4LvKl9+y1lrTsz2w1950UpTsUxFm+EmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GNZVKHRM;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TWxnw6dk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07E9D606A32D;
-	Fri,  4 Dec 2026 10:53:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49AFF606A322;
+	Fri,  4 Dec 2026 10:53:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GNZVKHRM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 661B81F00931;
-	Fri,  4 Dec 2026 10:53:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TWxnw6dk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B1A661F000C2;
+	Fri,  4 Dec 2026 10:53:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381620;
-	bh=mmLX67Yc4zvbBIFwCZzfQSqAUq+POcUR1QbW2rgXdZo=;
+	s=korg; t=1796381623;
+	bh=o77utZium+7sCmCHC256TPiXRyPCpNrD3dl5H4Gsa9M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GNZVKHRMuGUZPc1TkKAaiMHI5JOWgqDJ56+9cUC2p8L799FV76Dcl6cUDujj82qY2
-	 ioVZ2tm9hVl4vd2BFqM1FU87M7l6iUWcOUuKf/JKUYWQnDwlwV+el1uiwxyeifZMBB
-	 qFWD6B4ZqmNJyvq65JWxjIErBs27TztdEjjXMtMQ=
+	b=TWxnw6dkC9ymE1VDk7VMkywU29jA0t2R+IWLNKV25Q+MkmzU1xukqO0/zPdrvcFIK
+	 DZV6zT9bT1ypDI4mTidXo3RmcVObolfOBcGV97ojghCCgNo5VigG5+ccnFHsTItnnq
+	 TH1B3NvqUsbnwhWrMJ0GXSAx1LKXsKqoIvyGiaaI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	Christian Loehle <christian.loehle@arm.com>,
+	stable <stable@kernel.org>,
+	Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>,
+	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 062/703] cpufreq: Fix updates of cached resolved frequency and index
-Date: Fri,  4 Dec 2026 18:59:21 +0900
-Message-ID: <20261204100629.332782188@linuxfoundation.org>
+Subject: [PATCH 6.18 096/703] usb: dwc3: xilinx: re-assert resets on ZynqMP init error paths
+Date: Fri,  4 Dec 2026 18:59:55 +0900
+Message-ID: <20261204100630.300207964@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -69,155 +69,174 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+From: Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>
 
-[ Upstream commit 75120f31aed010c326b28d7c80d22314df34d9a8 ]
+[ Upstream commit f33f0dd2eb014bffda02ecfd182de3ddab058596 ]
 
-The cached resolved frequency and index, cached_target_freq and
-cached_resolved_idx, respectively, may be updated concurrently if
-cpufreq_driver_resolve_freq() is called by the schedutil governor
-while cpufreq_set_policy() is running for the same policy.  Those
-concurrent updates are not synchronized in any way and the values
-written by cpufreq_set_policy(), if it wins the race, may confuse
-drivers using those policy fields [1].
+If reset deassert or PHY setup fails partway through
+dwc3_xlnx_init_zynqmp(), re-assert the resets that were already
+released before unwinding the PHY.
 
-To address this, use the observation that the only place where
-cached_target_freq and cached_resolved_idx need to be updated is
-cpufreq_driver_resolve_freq() because the only legitimate users of
-them are .fast_switch() driver callbacks.  Although cached_resolved_idx
-is also used in __cpufreq_driver_target(), that is in fact unnecessary
-and it is better to use a local variable for storing the frequency
-table index in that function.
+Only undo the reset cycle the function actually performed. The cycle is
+skipped when no usb3-phy is present, because asserting the core resets
+can break a USB3 configuration that is live but missing from the device
+tree, so the error path skips it for the same reason. Asserting an
+already asserted reset is harmless, so one block covers however far the
+deasserts progressed.
 
-Accordingly, rearrange __resolve_freq() and its callers so that
-cached_target_freq and cached_resolved_idx are only updated in
-cpufreq_driver_resolve_freq().
+Save the ZynqMP reset handles in driver private data so later probe
+teardown can re-assert released resets.
 
-The cached_target_freq initialization in cpufreq_set_policy() is still
-needed, but move it after stopping the old governor and before starting
-the new one to avoid racing with cpufreq_driver_resolve_freq().
-
-Fixes: f9ccdec24d91 ("cpufreq: Reuse cpufreq_driver_resolve_freq() in __cpufreq_driver_target()")
-Fixes: 151717690694 ("cpufreq: Make policy min/max hard requirements")
-Reported-by: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
-Closes: https://lore.kernel.org/linux-pm/20261105140357.1331894-1-zhongqiu.han@oss.qualcomm.com/ [1]
-Co-developed-by: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
-Signed-off-by: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
-Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
-Reviewed-by: Christian Loehle <christian.loehle@arm.com>
-Tested-by: Christian Loehle <christian.loehle@arm.com>
-Cc: All applicable <stable@vger.kernel.org> # 342d3a73c5db cpufreq: Force passing target frequency to driver during resume
-Cc: All applicable <stable@vger.kernel.org> # 166207cac451 cpufreq: Cache post-resolution target frequency in __resolve_freq()
-Link: https://patch.msgid.link/3472677.aeNJFYEL58@rafael.j.wysocki
-Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Fixes: 84770f028fab ("usb: dwc3: Add driver for Xilinx platforms")
+Cc: stable <stable@kernel.org>
+Assisted-by: Claude:claude-opus-5
+Signed-off-by: Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>
+Acked-by: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
+Link: https://patch.msgid.link/20260928120015.3152461-3-radhey.shyam.pandey@amd.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/cpufreq/cpufreq.c | 31 ++++++++++++++++++++-----------
- 1 file changed, 20 insertions(+), 11 deletions(-)
+ drivers/usb/dwc3/dwc3-xilinx.c | 55 ++++++++++++++++++++++------------
+ 1 file changed, 36 insertions(+), 19 deletions(-)
 
-diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
-index cd2eb696548b7..bd56db09ac8e6 100644
---- a/drivers/cpufreq/cpufreq.c
-+++ b/drivers/cpufreq/cpufreq.c
-@@ -498,7 +498,7 @@ EXPORT_SYMBOL_GPL(cpufreq_disable_fast_switch);
- static unsigned int __resolve_freq(struct cpufreq_policy *policy,
- 				   unsigned int target_freq,
- 				   unsigned int min, unsigned int max,
--				   unsigned int relation)
-+				   unsigned int relation, unsigned int *idx_p)
+diff --git a/drivers/usb/dwc3/dwc3-xilinx.c b/drivers/usb/dwc3/dwc3-xilinx.c
+index 449c03223c7f3..7e25ccd42be4f 100644
+--- a/drivers/usb/dwc3/dwc3-xilinx.c
++++ b/drivers/usb/dwc3/dwc3-xilinx.c
+@@ -48,6 +48,9 @@ struct dwc3_xlnx {
+ 	void __iomem			*regs;
+ 	int				(*pltfm_init)(struct dwc3_xlnx *data);
+ 	struct phy			*usb3_phy;
++	struct reset_control		*usb_crst;
++	struct reset_control		*usb_hibrst;
++	struct reset_control		*usb_apbrst;
+ };
+ 
+ static void dwc3_xlnx_mask_phy_rst(struct dwc3_xlnx *priv_data, bool mask)
+@@ -120,7 +123,6 @@ static int dwc3_xlnx_init_versal(struct dwc3_xlnx *priv_data)
+ static int dwc3_xlnx_init_zynqmp(struct dwc3_xlnx *priv_data)
  {
- 	unsigned int idx;
+ 	struct device		*dev = priv_data->dev;
+-	struct reset_control	*crst, *hibrst, *apbrst;
+ 	struct gpio_desc	*reset_gpio;
+ 	int			ret = 0;
  
-@@ -508,9 +508,10 @@ static unsigned int __resolve_freq(struct cpufreq_policy *policy,
- 		return target_freq;
+@@ -132,25 +134,25 @@ static int dwc3_xlnx_init_zynqmp(struct dwc3_xlnx *priv_data)
+ 		goto err;
+ 	}
  
- 	idx = cpufreq_frequency_table_target(policy, target_freq, min, max, relation);
--	policy->cached_resolved_idx = idx;
--	policy->cached_target_freq = policy->freq_table[idx].frequency;
--	return policy->cached_target_freq;
-+	if (idx_p)
-+		*idx_p = idx;
-+
-+	return policy->freq_table[idx].frequency;
- }
+-	crst = devm_reset_control_get_exclusive(dev, "usb_crst");
+-	if (IS_ERR(crst)) {
+-		ret = PTR_ERR(crst);
++	priv_data->usb_crst = devm_reset_control_get_exclusive(dev, "usb_crst");
++	if (IS_ERR(priv_data->usb_crst)) {
++		ret = PTR_ERR(priv_data->usb_crst);
+ 		dev_err_probe(dev, ret,
+ 			      "failed to get core reset signal\n");
+ 		goto err;
+ 	}
  
- /**
-@@ -541,7 +542,10 @@ unsigned int cpufreq_driver_resolve_freq(struct cpufreq_policy *policy,
- 	if (unlikely(min > max))
- 		min = max;
+-	hibrst = devm_reset_control_get_exclusive(dev, "usb_hibrst");
+-	if (IS_ERR(hibrst)) {
+-		ret = PTR_ERR(hibrst);
++	priv_data->usb_hibrst = devm_reset_control_get_exclusive(dev, "usb_hibrst");
++	if (IS_ERR(priv_data->usb_hibrst)) {
++		ret = PTR_ERR(priv_data->usb_hibrst);
+ 		dev_err_probe(dev, ret,
+ 			      "failed to get hibernation reset signal\n");
+ 		goto err;
+ 	}
  
--	return __resolve_freq(policy, target_freq, min, max, CPUFREQ_RELATION_LE);
-+	policy->cached_target_freq = __resolve_freq(policy, target_freq, min, max,
-+						    CPUFREQ_RELATION_LE,
-+						    &policy->cached_resolved_idx);
-+	return policy->cached_target_freq;
- }
- EXPORT_SYMBOL_GPL(cpufreq_driver_resolve_freq);
- 
-@@ -2400,12 +2404,13 @@ int __cpufreq_driver_target(struct cpufreq_policy *policy,
- 			    unsigned int relation)
- {
- 	unsigned int old_target_freq = target_freq;
-+	unsigned int idx = 0;
- 
- 	if (cpufreq_disabled())
- 		return -ENODEV;
- 
- 	target_freq = __resolve_freq(policy, target_freq, policy->min,
--				     policy->max, relation);
-+				     policy->max, relation, &idx);
- 
- 	pr_debug("target for CPU %u: %u kHz, relation %u, requested %u kHz\n",
- 		 policy->cpu, target_freq, relation, old_target_freq);
-@@ -2435,7 +2440,7 @@ int __cpufreq_driver_target(struct cpufreq_policy *policy,
- 	if (!cpufreq_driver->target_index)
- 		return -EINVAL;
- 
--	return __target_index(policy, policy->cached_resolved_idx);
-+	return __target_index(policy, idx);
- }
- EXPORT_SYMBOL_GPL(__cpufreq_driver_target);
- 
-@@ -2714,7 +2719,7 @@ static int cpufreq_set_policy(struct cpufreq_policy *policy,
- 	 * concurrently by cpufreq_driver_resolve_freq() during the update.
+-	apbrst = devm_reset_control_get_exclusive(dev, "usb_apbrst");
+-	if (IS_ERR(apbrst)) {
+-		ret = PTR_ERR(apbrst);
++	priv_data->usb_apbrst = devm_reset_control_get_exclusive(dev, "usb_apbrst");
++	if (IS_ERR(priv_data->usb_apbrst)) {
++		ret = PTR_ERR(priv_data->usb_apbrst);
+ 		dev_err_probe(dev, ret,
+ 			      "failed to get APB reset signal\n");
+ 		goto err;
+@@ -164,19 +166,19 @@ static int dwc3_xlnx_init_zynqmp(struct dwc3_xlnx *priv_data)
+ 	 * absent.
  	 */
- 	freq = __resolve_freq(policy, new_data.max, new_data.min, new_data.max,
--			      CPUFREQ_RELATION_H);
-+			      CPUFREQ_RELATION_H, NULL);
- 	if (freq != policy->max) {
- 		WRITE_ONCE(policy->max, freq);
- 		if (need_update_limits)
-@@ -2722,7 +2727,7 @@ static int cpufreq_set_policy(struct cpufreq_policy *policy,
+ 	if (priv_data->usb3_phy) {
+-		ret = reset_control_assert(crst);
++		ret = reset_control_assert(priv_data->usb_crst);
+ 		if (ret < 0) {
+ 			dev_err(dev, "Failed to assert core reset\n");
+ 			goto err;
+ 		}
+ 
+-		ret = reset_control_assert(hibrst);
++		ret = reset_control_assert(priv_data->usb_hibrst);
+ 		if (ret < 0) {
+ 			dev_err(dev, "Failed to assert hibernation reset\n");
+ 			goto err;
+ 		}
+ 
+-		ret = reset_control_assert(apbrst);
++		ret = reset_control_assert(priv_data->usb_apbrst);
+ 		if (ret < 0) {
+ 			dev_err(dev, "Failed to assert APB reset\n");
+ 			goto err;
+@@ -187,7 +189,7 @@ static int dwc3_xlnx_init_zynqmp(struct dwc3_xlnx *priv_data)
+ 	if (ret < 0)
+ 		goto err;
+ 
+-	ret = reset_control_deassert(apbrst);
++	ret = reset_control_deassert(priv_data->usb_apbrst);
+ 	if (ret < 0) {
+ 		dev_err(dev, "Failed to release APB reset\n");
+ 		goto err_phy_exit;
+@@ -203,21 +205,21 @@ static int dwc3_xlnx_init_zynqmp(struct dwc3_xlnx *priv_data)
+ 		writel(PIPE_CLK_DESELECT, priv_data->regs + XLNX_USB_FPD_PIPE_CLK);
  	}
  
- 	freq = __resolve_freq(policy, new_data.min, new_data.min, new_data.max,
--			      CPUFREQ_RELATION_L);
-+			      CPUFREQ_RELATION_L, NULL);
- 	freq = min(freq, policy->max);
- 	if (freq != policy->min) {
- 		WRITE_ONCE(policy->min, freq);
-@@ -2734,8 +2739,6 @@ static int cpufreq_set_policy(struct cpufreq_policy *policy,
- 
- 	cpufreq_update_pressure(policy);
- 
--	policy->cached_target_freq = UINT_MAX;
--
- 	pr_debug("new min and max freqs are %u - %u kHz\n",
- 		 policy->min, policy->max);
- 
-@@ -2761,6 +2764,12 @@ static int cpufreq_set_policy(struct cpufreq_policy *policy,
- 		cpufreq_exit_governor(policy);
+-	ret = reset_control_deassert(crst);
++	ret = reset_control_deassert(priv_data->usb_crst);
+ 	if (ret < 0) {
+ 		dev_err(dev, "Failed to release core reset\n");
+-		goto err_phy_exit;
++		goto err_reset_assert;
  	}
  
+-	ret = reset_control_deassert(hibrst);
++	ret = reset_control_deassert(priv_data->usb_hibrst);
+ 	if (ret < 0) {
+ 		dev_err(dev, "Failed to release hibernation reset\n");
+-		goto err_phy_exit;
++		goto err_reset_assert;
+ 	}
+ 
+ 	ret = phy_power_on(priv_data->usb3_phy);
+ 	if (ret < 0)
+-		goto err_phy_exit;
++		goto err_reset_assert;
+ 
+ 	/* ulpi reset via gpio-modepin or gpio-framework driver */
+ 	reset_gpio = devm_gpiod_get_optional(dev, "reset", GPIOD_OUT_HIGH);
+@@ -238,6 +240,21 @@ static int dwc3_xlnx_init_zynqmp(struct dwc3_xlnx *priv_data)
+ 
+ err_phy_power_off:
+ 	phy_power_off(priv_data->usb3_phy);
++err_reset_assert:
 +	/*
-+	 * Initialize cached_target_freq while no governor is running to avoid
-+	 * racing with cpufreq_driver_resolve_freq(), which updates it.
++	 * Undo only the reset cycle performed above.  That cycle is skipped
++	 * when there is no usb3-phy.  The deasserts stay unconditional so a
++	 * core the bootloader left in reset still comes up, but they are
++	 * deliberately not paired with an assert here: resetting a USB3
++	 * configuration that is live but missing from the device tree could
++	 * break it.  Asserting an already asserted reset is harmless, so one
++	 * block covers however far the cycle's deasserts got.
 +	 */
-+	policy->cached_target_freq = UINT_MAX;
-+
- 	/* start new governor */
- 	policy->governor = new_gov;
- 	ret = cpufreq_init_governor(policy);
++	if (priv_data->usb3_phy) {
++		reset_control_assert(priv_data->usb_hibrst);
++		reset_control_assert(priv_data->usb_crst);
++		reset_control_assert(priv_data->usb_apbrst);
++	}
+ err_phy_exit:
+ 	phy_exit(priv_data->usb3_phy);
+ err:
 -- 
 2.53.0
 
