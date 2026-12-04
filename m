@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383298;
-	b=ErxoZkC2Ls7V3OsGVzio0lNze9U8nmCtYEsWw5LGYggXUCIxbR/+YDzPMtJzWd4HEcVT
-	 ceaZYa+X1LI6ctTFqs7jv3BGJWUXbkXFL0Adio9W+XSWaoSkkzX+vrThaZg05V5bBTR22
-	 66qrjPu8HZxcLar/CEpSD+zWaSU5AGVeNhTwuhyFj7ZLh0Wu9qs33C1ESeXLklFZ0LGCe
-	 S5u2RMejOV+wVAidC2QHuPDnz5z16wrx7HDkac+ZCgeJ9MEBuWhwAWA95+z72DVikPPno
-	 F0cIA4KTr2SRJtNpUdqPcoKZzH+PDrcYUCljoaiEdlEjO2Em/T6T2+w6Cjrvk/OH46g==
+	t=1796383300;
+	b=EmMkZvK5Dhp8iknzx/WuDhllHcvmljFFUaRtZQomtlF5BObfMMi/s/XENrgDNCyUeAaX
+	 J6P8sxnKE6i5kcLA2/PwHhZ8DBwAeIAqvpsuRsk+3SHg86XjLClIPuN4/uCuAdX+JWYSV
+	 IZQvrzFGT/Rx932HWCOYcLVIaQHZXtSPfP8SOTr2lJOYaGLlS7T68Xv7E1B9cA/iTS+Fz
+	 5LmfAZjubks92GCMuMrmj92KPTwKsrvOA3uHeaQ7+lw7AEpvQAiWkyaJsSQcxrp33USMq
+	 SCQrcFqV5ONI1CAl+yk0JOf/r8DaG55AYxe98e6KMKxaq2qdHvahAcul0vE66fi5PUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383298;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383300;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=EBLLQZTehAovuDywn0OFuMrq3X6K3Tn9Lh1NgP0P4FM=;
-	b=ARsiwFFBEWlO/ZpvpF1pIJrn1s84wigJcGOMePYWWWEbvoS+jQTtvU5v22K8kJWi84wv
-	 +l0HuLPfJb3+yQ93vLx0V4bg53uBZKD8KXIBtq7GtB5HvTu7F0Q85sozPwmqbh+pOmEXe
-	 +avDVMS/bvyrdLClp+gVXDJtVVY/k4vM+REtn+7jL8KzM2A/s7sKR1tndGtAUC+/qFr4f
-	 BUjpvtJ9xnbzjtaqvVeS1RmrWgKchOUm6amdNzOy6BaEI3D8XKxbRA2dAj0W30wmZ5gyB
-	 /GDW5Lvv4PqWVtig/76fG8fuwGcKsPG93dPxO+m+mR8uY3SSeU2iYemc3Pd/tk2WoTg==
+	bh=Cw5UeAidN3JjBQm34bGtx+O7uev56a/c810Ubwqlscg=;
+	b=z/MT7hnlXh/Vu7wqoUD+y86QUYoAbWaTpa3HcNab08alVuD7pK56ouBbI2FnHQrTjWdT
+	 fk1RdH9xEboeGSc0OniSaoNAujv3xdA0yKCXxFz6cA44ZbetMdibqCic1NkJm/CcTxDFJ
+	 wlBSmCIT3YkGyzy5FQANmDjyDzBu97XLQjbxxtbJ9tPK6KA4mIP4Xu+8090Pz3wqhZ1G5
+	 dEDuj4RxyP0bUFYsFBSE6xadcrafC8uE0f+dlwGRSvqx5Jv7rfokO/Rh3caWMflde09YD
+	 g0gWwLu22EZmC97E06mz0tnue6WUNILEdAgiE69c8/s2DtRcvEAIwmChN94T+nRw/qQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ybp7bOFY;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1b0DhbzU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0087F606A32C;
-	Fri,  4 Dec 2026 11:21:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38D18606A332;
+	Fri,  4 Dec 2026 11:21:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ybp7bOFY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F3FD1F000C2;
-	Fri,  4 Dec 2026 11:21:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1b0DhbzU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8FEC1F000CE;
+	Fri,  4 Dec 2026 11:21:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383297;
-	bh=EBLLQZTehAovuDywn0OFuMrq3X6K3Tn9Lh1NgP0P4FM=;
+	s=korg; t=1796383300;
+	bh=Cw5UeAidN3JjBQm34bGtx+O7uev56a/c810Ubwqlscg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Ybp7bOFYJTopAKt2RXO0T1FwWtZfkevv1qFTpU4QjKsAeYzLqP6rX1S92lZK2I1ZJ
-	 FhdR3UKet8PnDLAYzPBKzI9tGifajFG7CN3ywOasWFEnWlOubBh1vEcirWG1LSb6bU
-	 b3x4OCfNDi8saZE2SfhGuivyIJoksiglFzRZ0DFw=
+	b=1b0DhbzU9L+pWewv+GOV8uUP6+f0x63G+zrUs14KN1oDr6CorS33WGBaYOs8iDnnd
+	 ryw7OQl3OF+tnTY80Y/3xJlpI/HqSV5L/bU1x9vDfO5e9FZfZ3QElVFomwcURmffZQ
+	 6zfRasyjJRWbQg1Yvajqz1JAxo92E02bsyKktzno=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kyle Mahlkuch <kmahlkuc@linux.ibm.com>,
-	Hannes Reinecke <hare@kernel.org>,
-	Paul Ely <pely@broadcom.com>,
+	Changyul Lee <lcy8047@gmail.com>,
+	Laurence Oberman <loberman@redhat.com>,
 	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 165/555] scsi: lpfc: Fix race conditions in ELS retry handling
-Date: Fri,  4 Dec 2026 19:03:28 +0900
-Message-ID: <20261204100614.507577038@linuxfoundation.org>
+Subject: [PATCH 6.12 166/555] scsi: ch: Remove the minor from ch_index_idr after device_destroy()
+Date: Fri,  4 Dec 2026 19:03:29 +0900
+Message-ID: <20261204100614.543194766@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -70,106 +69,55 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kyle Mahlkuch <kmahlkuc@linux.ibm.com>
+From: Changyul Lee <lcy8047@gmail.com>
 
-[ Upstream commit 7470a1f2a84d68d177560b78388e640771b6b94a ]
+[ Upstream commit 9f9e0b1e5399045982788a954d3461de894e40c7 ]
 
-This patch addresses a race condition in the lpfc driver's ELS retry event
-handling that can lead to a use-after-free in the
-lpfc_cancel_retry_delay_tmo(), where the NLP_DELAY_TMO flag is cleared
-before acquiring the lock to check if the retry event is queued. This
-creates a window where the timer can be rescheduled and fire, causing both
-the cancel path and the worker thread to release the same reference,
-resulting in a double-put and use-after-free.
+ch_remove() removes the minor from ch_index_idr before device_destroy()
+removes the "sch<N>" device. A changer probed in between can get the same
+minor, and its device_create() fails:
 
-Moved capture ndlp and clear evt_arg1 under hbalock while dequeuing
-LPFC_EVT_ELS_RETRY in lpfc_work_list_done().
+  sysfs: cannot create duplicate filename '/class/scsi_changer/sch0'
+  ...
+  ch 1:0:0:0: ch0: device_create failed
 
-Signed-off-by: Kyle Mahlkuch <kmahlkuc@linux.ibm.com>
-Fixes: e47c9093531d ("[SCSI] lpfc 8.2.5 : Correct ndlp referencing issues")
-Reviewed-by: Hannes Reinecke <hare@kernel.org>
-Reviewed-by: Paul Ely <pely@broadcom.com>
-Link: https://patch.msgid.link/dcea48dd-f76c-4bb0-9275-c12ef9bd78a2@linux.ibm.com
+The new changer is then not attached.
+
+Replace the IDR entry with NULL instead, so that ch_open() still fails with
+-ENXIO for the changer being removed, and remove the minor after
+device_destroy().
+
+Fixes: da707c54c342 ("[SCSI] ch: fix device minor number management bug")
+Signed-off-by: Changyul Lee <lcy8047@gmail.com>
+Reviewed-by: Laurence Oberman <loberman@redhat.com>
+Link: https://patch.msgid.link/20261109160651.986356-1-lcy8047@gmail.com
 Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/scsi/lpfc/lpfc_els.c     | 29 +++++++++++++++++++++++------
- drivers/scsi/lpfc/lpfc_hbadisc.c | 11 ++++++++++-
- 2 files changed, 33 insertions(+), 7 deletions(-)
+ drivers/scsi/ch.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/scsi/lpfc/lpfc_els.c b/drivers/scsi/lpfc/lpfc_els.c
-index 36ee9f51a8fa2..3ab448c671bf9 100644
---- a/drivers/scsi/lpfc/lpfc_els.c
-+++ b/drivers/scsi/lpfc/lpfc_els.c
-@@ -4346,18 +4346,35 @@ lpfc_issue_els_edc(struct lpfc_vport *vport, uint8_t retry)
- void
- lpfc_cancel_retry_delay_tmo(struct lpfc_vport *vport, struct lpfc_nodelist *nlp)
- {
--	struct lpfc_work_evt *evtp;
-+	struct lpfc_hba *phba = vport->phba;
-+	struct lpfc_work_evt *evtp = &nlp->els_retry_evt;
-+	struct lpfc_nodelist *arg_ndlp = NULL;
-+	unsigned long flags;
+diff --git a/drivers/scsi/ch.c b/drivers/scsi/ch.c
+index 95bbcc497de9c..711d02353ae7b 100644
+--- a/drivers/scsi/ch.c
++++ b/drivers/scsi/ch.c
+@@ -960,11 +960,15 @@ static int ch_remove(struct device *dev)
+ 	scsi_changer *ch = dev_get_drvdata(dev);
  
- 	if (!test_and_clear_bit(NLP_DELAY_TMO, &nlp->nlp_flag))
- 		return;
- 	del_timer_sync(&nlp->nlp_delayfunc);
- 	nlp->nlp_last_elscmd = 0;
--	if (!list_empty(&nlp->els_retry_evt.evt_listp)) {
--		list_del_init(&nlp->els_retry_evt.evt_listp);
--		/* Decrement nlp reference count held for the delayed retry */
--		evtp = &nlp->els_retry_evt;
--		lpfc_nlp_put((struct lpfc_nodelist *)evtp->evt_arg1);
+ 	spin_lock(&ch_index_lock);
+-	idr_remove(&ch_index_idr, ch->minor);
++	idr_replace(&ch_index_idr, NULL, ch->minor);
+ 	dev_set_drvdata(dev, NULL);
+ 	spin_unlock(&ch_index_lock);
+ 
+ 	device_destroy(&ch_sysfs_class, MKDEV(SCSI_CHANGER_MAJOR, ch->minor));
 +
-+	/*
-+	 * If retry event is queued, remove it under lock and consume
-+	 * its payload to prevent double-put. The event holds a reference
-+	 * to the nodelist that must be released exactly once.
-+	 */
-+	spin_lock_irqsave(&phba->hbalock, flags);
-+	if (!list_empty(&evtp->evt_listp)) {
-+		list_del_init(&evtp->evt_listp);
-+		/* Take local copy and clear to prevent reuse */
-+		arg_ndlp = (struct lpfc_nodelist *)evtp->evt_arg1;
-+		evtp->evt_arg1 = NULL;
-+		smp_wmb(); /* Ensure NULL visible before unlock */
- 	}
-+	spin_unlock_irqrestore(&phba->hbalock, flags);
-+
-+	/* Drop the event-held reference outside the lock */
-+	if (arg_ndlp)
-+		lpfc_nlp_put(arg_ndlp);
-+
- 	if (test_and_clear_bit(NLP_NPR_2B_DISC, &nlp->nlp_flag)) {
- 		if (vport->num_disc_nodes) {
- 			if (vport->port_state < LPFC_VPORT_READY) {
-diff --git a/drivers/scsi/lpfc/lpfc_hbadisc.c b/drivers/scsi/lpfc/lpfc_hbadisc.c
-index 3ba515c1fe3a1..555295018867f 100644
---- a/drivers/scsi/lpfc/lpfc_hbadisc.c
-+++ b/drivers/scsi/lpfc/lpfc_hbadisc.c
-@@ -843,12 +843,21 @@ lpfc_work_list_done(struct lpfc_hba *phba)
- 	while (!list_empty(&phba->work_list)) {
- 		list_remove_head((&phba->work_list), evtp, typeof(*evtp),
- 				 evt_listp);
-+		/*
-+		 * The ELS retry event can be requeued by lpfc_els_retry_delay()
-+		 * as soon as hbalock is dropped. Consume the payload within the
-+		 * hbalock to prevent reuse or double-put.
-+		 */
-+		if (evtp->evt == LPFC_EVT_ELS_RETRY) {
-+			ndlp = (struct lpfc_nodelist *)(evtp->evt_arg1);
-+			evtp->evt_arg1 = NULL;
-+		}
- 		spin_unlock_irq(&phba->hbalock);
- 		hba_pci_err = test_bit(HBA_PCI_ERR, &phba->bit_flags);
- 		free_evt = 1;
- 		switch (evtp->evt) {
- 		case LPFC_EVT_ELS_RETRY:
--			ndlp = (struct lpfc_nodelist *) (evtp->evt_arg1);
-+			/* ndlp was already captured under hbalock */
- 			if (!hba_pci_err) {
- 				lpfc_els_retry_delay_handler(ndlp);
- 				free_evt = 0; /* evt is part of ndlp */
++	spin_lock(&ch_index_lock);
++	idr_remove(&ch_index_idr, ch->minor);
++	spin_unlock(&ch_index_lock);
+ 	scsi_device_put(ch->device);
+ 	kref_put(&ch->ref, ch_destroy);
+ 	return 0;
 -- 
 2.53.0
 
