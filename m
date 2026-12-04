@@ -1,51 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387079;
-	b=mlQaiTwkTNeYl+/+6Pwpay3yttWjo27Er6ovqPSq4wftXBMqgiCqSmX7XHav0ZkGDxtc
-	 wii+Jq+FqhOYO0mSYS3ZaFb5FDYUgtFm1bYN1LiBwCP7KloGiy0Fw8moNysKbbXNN4t5R
-	 Hm9lx6XbYbmMC84CRyMQJzy/9jwVnP9wsMBGSg4geYxJAziAXtvfoIo9pDAo9A523kLKM
-	 vA+FvUNsTox33XVGr6WWUtVpZhnMk+kPu44Dotc7NA6Tgg/G0tLmAM2MQjFp+r9znf9fG
-	 p49cSOFMCcYdiEbu8d9GNTSO4pF0swv4J4tLIxrjr4yp5C1mXrFds71p/Lnt5FocEVQ==
+	t=1796387081;
+	b=UPfqRpqDCxlV1UBHkTpdfbY6GSVugXkzvUV0I3L6m+8JkLp9iyA0mud4nWkapJz3Y2Wo
+	 Kl2phIXNJa5Y1hsiEE2kPfQHty8XHX5p82AdtZ3yMjdWamkF5qswmbHudEUpcPOrRe6CH
+	 f95jbNO5+y/Jshz9S1FHsMNqVk0KPy5+5nFL4ks43T3yP0mTPLqe0zDQCBVFaMuBQkJIT
+	 ZH9+h15RBtneoHc5EbMzNb398aTQ6JXU0MLsEGw8lUhHOQqmL5ax16+9lVAGOLpK0aaFd
+	 +ZVNX0/6DvSkU8y6fQL4CgeSqjXY03FutEk9+wjeSGbLJNugp4QHaEAkfUsowdtBQyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387079;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387081;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=YYBeYssWFy6ZH8yAVT4kyvdOA+KuDy6uVOPaVCviZ2U=;
-	b=pKECi0ke0jQd9u7bv6GwqYNNedwNaCIZSiJdiksLVRQbOkTvGqOCs7KoqJA9T33DTl64
-	 U1tDVwbXpuA8Xkn1TbpW4MnMqQ60FBclDQlbhNP8VoUrzigmdTL0O9c6kyH+gotfAI1SQ
-	 X+zZWonfet7xn3RjwLzSaNY4BRWHHx5NiTLyZLDZ65sjI6xdIPK0sSlH4tNfnrTc7nEj3
-	 O6t9UYDWkMU42aniQ+w4rWYldjexfcTlQZtYeUTMTemXJVnYE7AK1+QMnR5yW6px8z7xH
-	 F02RULPG3zzDgUPWcBo2cDkgf1AKSyPDG8piNSKz0aKYdajOPkv/v1tXKU4eeno9r/g==
+	bh=U5RzT3DG3GwkX4MiJiej5s2M1CI8fmKYKj70wnnI058=;
+	b=QCYAiUrNCjPOLUCc9PKEx0T7EBOK81EEVKX67oSXMcYCxV9nHdTJIEWDPt19Ea+UdFpt
+	 nrAx2p3+nLNFqf53URo69Lc3LBzamP51UIGzwYUXiDTkT3o2UYNy0nvE6yjSu1mZsixRE
+	 XaOmx0uZZqSp9pl//+pFWtL3oyhXYBN9HFtRHqcWEEOBWSuK6d/nwhFRR5yvmrdPgdeDP
+	 gbsf6UfCxx8QPhfgMYiVX1o5SrmYlBJqvMsOTdxO4lGVwCc+eHRAE507CDJp4i96FEMQP
+	 NcLRUIT3RPTs/IwapFdaGo3MvdDovsRHhYinKcElabcZcH7TO1kNWss4kuDvM/nZIGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=S3ZyLTKQ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=u3n04S9r;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FBFE606A322;
-	Fri,  4 Dec 2026 12:24:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD1E4606A322;
+	Fri,  4 Dec 2026 12:24:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=S3ZyLTKQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 008911F000C2;
-	Fri,  4 Dec 2026 12:24:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=u3n04S9r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A7D11F000CE;
+	Fri,  4 Dec 2026 12:24:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387079;
-	bh=YYBeYssWFy6ZH8yAVT4kyvdOA+KuDy6uVOPaVCviZ2U=;
+	s=korg; t=1796387081;
+	bh=U5RzT3DG3GwkX4MiJiej5s2M1CI8fmKYKj70wnnI058=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=S3ZyLTKQ1iCRRfXsO3cisynaHHLtLBk7WuknEFISIM3/Y7RZuwx26IqsC6VlPp4JU
-	 55zp7/PEKZLQ8S/GLyutB5see2bMuxw0GfWK71ptdA0Fz/YXIbhGHgf4DcOnf01Z7k
-	 11RJob8UI48jD3knHSFpi/5zJaHUkCN5+HeMSa+s=
+	b=u3n04S9rq/GCSqzBig8GU+c27z87e2MxMw88Shoe+32MeILMDl0QHdZp/MrcljQnQ
+	 Evg9N5FIMCVcohjVDvoNiejM2aewVJjQOnPnFHcDvWx0z28ZZb1MvGCicggiWbKalR
+	 YSws3mvVnBIk6bkdzr9h37Btt/7px8iEkQgHcH7g=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Frederic Konrad <fkonrad@amd.com>,
+	Srikanth Boyapally <srikanth.boyapally@amd.com>,
+	Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0125/1059] Bluetooth: Fix not updating of hdev->commands[] after reset
-Date: Fri,  4 Dec 2026 18:54:16 +0900
-Message-ID: <20261204100647.458021366@linuxfoundation.org>
+Subject: [PATCH 6.1 0126/1059] spi: cadence-quadspi: Fix race between DMA completion and transfer start
+Date: Fri,  4 Dec 2026 18:54:17 +0900
+Message-ID: <20261204100647.486431908@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -67,37 +70,55 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+From: Frederic Konrad <fkonrad@amd.com>
 
-[ Upstream commit e00aa1a33f81a5e25b510f569ab9cb9f97eb41b9 ]
+[ Upstream commit 059518f775baecc9803fc97787bd0b17558f8047 ]
 
-Read Local Supported Commands was only read once during the INIT/SETUP
-flow, but the supported commands bits may change at runtime, for
-example after a firmware change applied with vendor commands, so update
-hdev->commands[] every time the response is received.
+In cqspi_versal_indirect_read_dma(), the DMA transfer is started by
+writing CQSPI_REG_INDIRECTRD_START_MASK to the indirect read control
+register. Under certain timing conditions, the DMA completion interrupt
+may be triggered and complete the transfer before the completion
+structure is reinitialized.
 
-Fixes: 6a070e6e81ad ("Bluetooth: Store supported commands only during setup procedure")
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+This creates a race where the completion event is lost, causing
+wait_for_completion_timeout() to time out even though the transfer has
+already completed, resulting in errors such as:
+
+  spi-nor spi0.0: CS0: operation failed with -110
+
+Fix this by reinitializing the completion structure before starting the
+DMA transfer, ensuring that any completion event generated after the
+transfer begins is correctly observed.
+
+Fixes: 1a6f854f7daa ("spi: cadence-quadspi: Add Xilinx Versal external DMA support")
+Signed-off-by: Frederic Konrad <fkonrad@amd.com>
+Signed-off-by: Srikanth Boyapally <srikanth.boyapally@amd.com>
+Signed-off-by: Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>
+Link: https://patch.msgid.link/20261104071958.2405117-1-radhey.shyam.pandey@amd.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/bluetooth/hci_event.c | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ drivers/spi/spi-cadence-quadspi.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/net/bluetooth/hci_event.c b/net/bluetooth/hci_event.c
-index 26b859c2c9c58..8e6017834bb59 100644
---- a/net/bluetooth/hci_event.c
-+++ b/net/bluetooth/hci_event.c
-@@ -785,9 +785,7 @@ static u8 hci_cc_read_local_commands(struct hci_dev *hdev, void *data,
- 	if (rp->status)
- 		return rp->status;
+diff --git a/drivers/spi/spi-cadence-quadspi.c b/drivers/spi/spi-cadence-quadspi.c
+index dccbeaf3d690f..eb7f0a56b6e5b 100644
+--- a/drivers/spi/spi-cadence-quadspi.c
++++ b/drivers/spi/spi-cadence-quadspi.c
+@@ -857,11 +857,11 @@ static int cqspi_versal_indirect_read_dma(struct cqspi_flash_pdata *f_pdata,
+ 	writel(CQSPI_REG_VERSAL_DMA_DST_CTRL_VAL,
+ 	       reg_base + CQSPI_REG_VERSAL_DMA_DST_CTRL);
  
--	if (hci_dev_test_flag(hdev, HCI_SETUP) ||
--	    hci_dev_test_flag(hdev, HCI_CONFIG))
--		memcpy(hdev->commands, rp->commands, sizeof(hdev->commands));
-+	memcpy(hdev->commands, rp->commands, sizeof(hdev->commands));
++	reinit_completion(&cqspi->transfer_complete);
++
+ 	writel(CQSPI_REG_INDIRECTRD_START_MASK,
+ 	       reg_base + CQSPI_REG_INDIRECTRD);
  
- 	return rp->status;
- }
+-	reinit_completion(&cqspi->transfer_complete);
+-
+ 	if (!wait_for_completion_timeout(&cqspi->transfer_complete,
+ 					 msecs_to_jiffies(CQSPI_READ_TIMEOUT_MS))) {
+ 		ret = -ETIMEDOUT;
 -- 
 2.53.0
 
