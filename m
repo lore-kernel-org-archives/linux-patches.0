@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383508;
-	b=cn1+wZNNtXs4Dikw4sfQqoO1eJJ21wLUjBB+Gz7A2uaDGaIDR+nnxSJvKg0wAfvOqPUK
-	 tIk3SRycS+Whl4U8EmCRNjcJPQ0k1mQOmoFDZJehEy9EC7b3sI85q79+Gly0bohj6OtSn
-	 rKX3wFelFW/1YjUaYGjACXsOIq8bS2G1ukmIxPkUnKcBeAfAprqVNahQtjJuFCLmrBTda
-	 FinaKc30aUdBrL6OfIXAaeFmhrTM8ooMqBzYYpHG3S/61RoOut4y5xkD0B/3Ad+LFB1n4
-	 72JstaK1RKH6UlsfYX0nvZBbLQVhn4zbnhLC2tGJaD5gfWeY/IFdT3QabnrjYsz8YrA==
+	t=1796383511;
+	b=IavpTL14eMzASO4I4nnmABK40mI3qxwjoD6qzJENGjGLuUxZHK8ixWWRj31g6HTguFof
+	 orVjD4Fpxd5bNXMKmk5adXMPdKXMLMdplps750qs4qJyFni0Wlol06flhScUXvWOEdrLH
+	 QTGEVr/XlnzPAiWznSGZS/dZUrCLZzMIaANh53mBjUSckiS25h8p6jV92CgG38npYV5iz
+	 HYdbCwps1Dh5Cv01WBu8YmecKGGPjViGXxxx3IXdl4e/kw+IwkloPx25iB+l1qi3td/2f
+	 rWPzNrg+LASr5Pwogg6qkBvlg6Cx7+mJSUQHSAfkQPoPn36MUvqmh8LFUmE5e3RP+LQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383508;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383511;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=OguuLjm8ItxTiuIKz20lZuuzPySlF/a/48AZ8KU+I4Q=;
-	b=cUT/JtIDm88zef/HncL/v2BpWVM9dMlKWnyFoZpECE3bkBuq5+ZmevCiAriOQpTZ4KvH
-	 z3BaEhwVHApuUWtinXfzath1mgOmpbxzMi5PZ9YHldetNPmazPd2rdwCZXGZcy+/2Uhd9
-	 cdKRPCu1tDWg6VE/o/aWwu5H/KB+4x87PuiLa5X7npIdGgNQEOyEbGV0SjFsVqvXXOUar
-	 tWaPcqxN8G6wLJ8F5TfoaMGMNpwYfKqJtIz6Vfb4NgxYlKh6zH5hclNq951PEmGDXADIN
-	 KsgEzByZkO49rReneC9D/oDsu9W+7JwNq/gJEgnFPz1W7qQiDnVt1ZjPUqdHrGHoVHw==
+	bh=RsxqGLKTHQuW4CI3IKgGY8QwBPTDuRi/dm8SymmE2iA=;
+	b=Q71PxpkFLhXlM5YYqvlbHIbHOVKTKITuCLWvFFK0QtY0MFcEDvpUlwok6O75Op5Qd1G4
+	 iR8Gs/QxBoyG2OQi6xnPDwDjw2f2XC2VYyrL0opdeVkBZz/FsTCelEBv4hhzb3k3Hh8G0
+	 X3jnex0DLy3pqifr1bquM+UdTen17p5D821I7BFGCbKy09vACV0PizJQSPz4Gb9AbIxNs
+	 dQJTmd2KdHBqHoaWB4Xo13X1MHEAdz6kElgq+q7huA1xAWQNFjQ3Av0CGJmUlGRkKfmAu
+	 MzP5O1bFy21a7N8FoM0L6P8UmDODnp5sgD9D2P1nJRo19Sfp8xwE+wEDMBsncotE2iw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=z6yU09qE;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="QlcANj/d";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85407606A322;
-	Fri,  4 Dec 2026 11:25:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1695A606A32C;
+	Fri,  4 Dec 2026 11:25:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=z6yU09qE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 024411F000C2;
-	Fri,  4 Dec 2026 11:25:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QlcANj/d
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3EEE61F000C2;
+	Fri,  4 Dec 2026 11:25:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383508;
-	bh=OguuLjm8ItxTiuIKz20lZuuzPySlF/a/48AZ8KU+I4Q=;
+	s=korg; t=1796383510;
+	bh=RsxqGLKTHQuW4CI3IKgGY8QwBPTDuRi/dm8SymmE2iA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=z6yU09qEdYs7tzxB63wyVtJZBdLk6Yi/F84mdvLtX8E2YAcuoMgOCvd1uDNDa3avx
-	 mjfDS5JGOPSfTadfd5V8QBSSn5LJV6TbdM7F8CM9ZSx4XqNG1UgPdNbOnGp/2Ic/19
-	 jEM+ON78fYkC27X4e9qWA6Zdr5KQjhOubeyighEw=
+	b=QlcANj/daBcMEI389hM1CzCFY4Yfm/sg/j4Saffa3YDtpGuDCBvLRyNTzEvyq6vJD
+	 9qg+FO9gJesAtMu+CL4Jgc7raqbEDZ+v5F2D3au+MtC0aDAl6UFU8psq0mXUb5Dd+O
+	 44ajfe7Yt1RXb2d1/MkUi9KWDGoLSNbTatZgjAdM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Stefan Ghetu <stefan.ghetu@nxp.com>,
-	Shengjiu Wang <shengjiu.wang@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
+	Qu Wenruo <wqu@suse.com>,
+	Cheng Yongkang <teel4res@gmail.com>,
+	David Sterba <dsterba@suse.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 252/555] ASoC: fsl_easrc: fix context ownership on repeated hw_params
-Date: Fri,  4 Dec 2026 19:04:55 +0900
-Message-ID: <20261204100618.748627161@linuxfoundation.org>
+Subject: [PATCH 6.12 253/555] btrfs: remove devid kobject when deleting a missing device
+Date: Fri,  4 Dec 2026 19:04:56 +0900
+Message-ID: <20261204100618.782873180@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -69,58 +69,75 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Stefan Ghetu <stefan.ghetu@nxp.com>
+From: Cheng Yongkang <teel4res@gmail.com>
 
-[ Upstream commit f50dfefe6d4dd8cf5e826353de21228b9f073e68 ]
+[ Upstream commit 9383a7fdcb27142d97e65fc76f28475018980b35 ]
 
-hw_params() can be called again without hw_free() in between.
-fsl_easrc_hw_params() then requests a second context while the stream
-still owns the first one, which is never released. After close, that
-easrc->pair[] entry points to freed memory and is dereferenced by
-fsl_easrc_runtime_resume() on the next open.
+btrfs_rm_device() removes the sysfs device entry only when
+device->bdev_file is non-NULL.  A missing device (created by
+add_missing_dev() for an absent disk) has bdev_file == NULL, but
+btrfs_sysfs_add_device() still registers its devid kobject under
+/sys/fs/btrfs/<uuid>/devinfo/<devid>.
 
-The EASRC slots depend on the number of channels, so release the owned
-context before requesting a new one, and make
-fsl_easrc_release_context() ignore a context it does not own.
+When such a device is deleted, btrfs_free_device() frees the
+btrfs_device while the devid kobject remains registered.  The kobject is
+embedded in the freed btrfs_device and its show functions use
+container_of() to reach it, so reading any devinfo attribute is a
+use-after-free:
 
-Fixes: 955ac624058f ("ASoC: fsl_easrc: Add EASRC ASoC CPU DAI drivers")
-Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
-Reviewed-by: Shengjiu Wang <shengjiu.wang@gmail.com>
-Link: https://patch.msgid.link/20261116093751.138455-5-stefan.ghetu@nxp.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+  BUG: KASAN: slab-use-after-free in sysfs_kf_seq_show+0x157/0x490
+  Read of size 8 at addr ffff88801d8172a8 by task poc/9385
+  ...
+  Freed by task 9385:
+   kfree
+   btrfs_rm_device+0x11ee/0x17b0
+   btrfs_ioctl_rm_dev+0x265/0x400
+  Allocated by task 9390:
+   btrfs_alloc_device+0x7e/0x400
+   device_list_add
+   btrfs_scan_one_device
+   btrfs_control_ioctl
+
+The freed object is kmalloc-1k and the faulting access is 680 bytes
+inside it (offsetof(struct btrfs_device, devid_kobj) = 640 plus
+offsetof(struct kobject, ktype) = 40), confirming the embedded
+devid_kobj.
+
+btrfs_sysfs_remove_device() already skips the block-device link when
+device->bdev is NULL and only touches the devid kobject when it is
+initialized.  Call it for missing devices too.
+
+Fixes: 668e48af7a94 ("btrfs: sysfs, add devid/dev_state kobject and device attributes")
+Reviewed-by: Qu Wenruo <wqu@suse.com>
+Assisted-by: LLM
+Signed-off-by: Cheng Yongkang <teel4res@gmail.com>
+Reviewed-by: David Sterba <dsterba@suse.com>
+Signed-off-by: David Sterba <dsterba@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/soc/fsl/fsl_easrc.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ fs/btrfs/volumes.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/sound/soc/fsl/fsl_easrc.c b/sound/soc/fsl/fsl_easrc.c
-index e4079e154202c..351a165e240d6 100644
---- a/sound/soc/fsl/fsl_easrc.c
-+++ b/sound/soc/fsl/fsl_easrc.c
-@@ -1353,6 +1353,10 @@ static void fsl_easrc_release_context(struct fsl_asrc_pair *ctx)
+diff --git a/fs/btrfs/volumes.c b/fs/btrfs/volumes.c
+index 0587de27a277f..8b210ba3eb642 100644
+--- a/fs/btrfs/volumes.c
++++ b/fs/btrfs/volumes.c
+@@ -2383,11 +2383,11 @@ int btrfs_rm_device(struct btrfs_fs_info *fs_info,
  
- 	spin_lock_irqsave(&easrc->lock, lock_flags);
+ 	btrfs_assign_next_active_device(device, NULL);
  
-+	/* Nothing to release if the context is not owned by @ctx */
-+	if (easrc->pair[ctx->index] != ctx)
-+		return;
+-	if (device->bdev_file) {
++	if (device->bdev_file)
+ 		cur_devices->open_devices--;
+-		/* remove sysfs entry */
+-		btrfs_sysfs_remove_device(device);
+-	}
 +
- 	fsl_easrc_release_slot(easrc, ctx->index);
++	/* Remove sysfs entry, including for a missing device. */
++	btrfs_sysfs_remove_device(device);
  
- 	easrc->channel_avail += ctx->channels;
-@@ -1508,6 +1512,12 @@ static int fsl_easrc_hw_params(struct snd_pcm_substream *substream,
- 	snd_pcm_format_t format = params_format(params);
- 	int ret;
- 
-+	/* hw_params() may be called again without hw_free() in between */
-+	if (ctx_priv->ctx_streams & BIT(substream->stream)) {
-+		ctx_priv->ctx_streams &= ~BIT(substream->stream);
-+		fsl_easrc_release_context(ctx);
-+	}
-+
- 	ret = fsl_easrc_request_context(channels, ctx);
- 	if (ret) {
- 		dev_err(dev, "failed to request context\n");
+ 	num_devices = btrfs_super_num_devices(fs_info->super_copy) - 1;
+ 	btrfs_set_super_num_devices(fs_info->super_copy, num_devices);
 -- 
 2.53.0
 
