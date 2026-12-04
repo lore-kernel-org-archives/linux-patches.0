@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382234;
-	b=wx/Cgq6ZjMHJrOBVVATG/l6DdRV6f9GFGGEIG3m/r/5DFnaEZJYpoNC++nNxmPJwK+27
-	 mDl1mxsfgHpL2343kFgvbLWET2NwM+0jqi/7H7SBd1OXDip1748v2u7KwkZ8pN2uFqcP2
-	 XaIKcd0hSqZJMc9RKZwKaLhTlmS2vV/q7ry36aKDhckh6YAwPooV18qU+zz1xkanCV8Yw
-	 vIwq2bsS8xD9DYYf38Wo5kPdM8Ntn575030rovuqOru9QXgVC9WisZSk+eCk54uYx6EWJ
-	 sJ3vI3n0wC0c/wY915Mxsp5flT70V3chC0edlCY+nPrpkIv3+nG2PmJ5FmXfG6h/bMw==
+	t=1796382237;
+	b=D8c+y/ecO7777rl9ibwDAE29dlsavsJ/Uk9mBNcVeh4q38+JRkXIbe7WJbJSGp0EZ9e5
+	 zqpATjWOcDtWC3oBkicr49U142eV0bg54lcedgUBXtRWi+WDF+Ewga2/oHdcxhlguk4zL
+	 OgdP2VJOJ8Woy87XS+7A2CmsEfrYnw5Vp4jxhenEuCEmW6D+CMszs+Ligp8R2W+tGaHnO
+	 v5h+8XePU8HEUXslekGDN/u8PzD3w8bRCtt+ZAPaGBylVK/juxf1cYxDFleaAjrPQUmid
+	 7FoLhb3XaKDe0RqbbEx9zgHSOqoJVekIY8zg+92tSjI5C8ZzwEfmmOBA6Jcm5l8NOYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382234;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382237;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=aOoYQt0UTWcMl3BBxmC4ZPEON0lZTbTvzXfZqixXF3A=;
-	b=P73dSXdHlmFQW1AgsUspzbaxEGGo2p9O4wRXPI+oHMdBxfIOardr5n9zp3btZ9Jnw081
-	 TQU60LlLolCoceo7ieiwe9390t2eFeP/yLa39yEOfgMs5Hj+IzkL6DW3O45j8yuej0EJT
-	 FKVxQyy7d1NKF1OB4kTPvpQlf3yN0stBnorIXyAMM3SnU6hqgPJFSRxWzufHK9rZU8E+r
-	 63fP18xM5plYoEpRvJcqyQI+rXif23b3O41Xl0x3LDFrWx4iXxeZB0l/p7yW+gSYMxix/
-	 ocZBnkN69WYlwe9R2YFPbZ1o6ArNOZRKDC/7rdy4F6U7R6a77oP4thOXnjetLc+q/Ew==
+	bh=ARB9EryUESjtDldX43+xa5OAZAPYUn3EeCo/a0TiOA0=;
+	b=u5Udcdb9sNasR69AcRWr+zgwKjGn66mdZRCTzXGR3FCaXnVV7OzPz5Ws2EgJO4qSUIhb
+	 f7NNhrQcoMFk2bKbA2aUGaNxdqb9WNxhDehXchXToVKMhZumboLfQaVMdDBYh34GUG6gq
+	 5qDAXI3B83jeggk3/lj+4Lsb973CcB5e0OijPLOtn12Y8owRlWvbRjmNvVrArtWzIwq8u
+	 4cQZ7O/dv9LuJL4EINlStwojimhQS4QZkfPrqRCuJj/uADTp1KwvLbYJHUo0nGgYH8A/p
+	 ceW5hqKdaz888bNF/wDx+GLaJyUfBFCkKkv3iS2vqoZ+Jk+7IrE66j1Z0JRjfY+AA9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Jlg0TJHR;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1WoPD493;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5CBD606A322;
-	Fri,  4 Dec 2026 11:03:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0041D606A322;
+	Fri,  4 Dec 2026 11:03:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Jlg0TJHR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 241721F00897;
-	Fri,  4 Dec 2026 11:03:54 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1WoPD493
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A93D1F000C2;
+	Fri,  4 Dec 2026 11:03:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382234;
-	bh=aOoYQt0UTWcMl3BBxmC4ZPEON0lZTbTvzXfZqixXF3A=;
+	s=korg; t=1796382236;
+	bh=ARB9EryUESjtDldX43+xa5OAZAPYUn3EeCo/a0TiOA0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Jlg0TJHRxP/pcljPdo0S3morFvNSk+39eU4qB5odruKL31JNAGMPdR9zX3UJlV1a0
-	 oetvUOSbOWBBd/+7RxERpgsGkLxJU7oPc5v/tlwNVPigt9BCkvTmOsWi674uDuUVOQ
-	 5dBrSX0nFCzoliorNeuz8LRyJJmGU02HH6z5tgXU=
+	b=1WoPD493EAVouYghVL/ANXLrLpUis35UAingL4HHUKGAPbcGGf6X7nSMac1V0U3Ms
+	 x8QXZ7xEvKsDqOUOy+GAnB7qn/PDY05YfBhVYs2a6nTyByZKmmbV+j4Tv9cSW6TCad
+	 2jUz0p5KUVTs2s3UH+JvILjoM74zzcDPoAmsygks=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Pavan Chebbi <pavan.chebbi@broadcom.com>,
-	Simon Horman <horms@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
+	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 325/703] tg3: Skip management FW version when APE firmware is not ready
-Date: Fri,  4 Dec 2026 19:03:44 +0900
-Message-ID: <20261204100636.432746815@linuxfoundation.org>
+Subject: [PATCH 6.18 316/703] bpf: Clear the data that bpf_msg_push_data() adds
+Date: Fri,  4 Dec 2026 19:03:35 +0900
+Message-ID: <20261204100636.185672807@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -69,81 +67,35 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Pavan Chebbi <pavan.chebbi@broadcom.com>
+From: Alexei Starovoitov <ast@kernel.org>
 
-[ Upstream commit 70e57e1255e06fd7a22d45dd2bf854200fcbd575 ]
+[ Upstream commit 401fce9f48b1d684b92dbc08389d7c20bd036280 ]
 
-When the APE firmware is not present or not ready, for example when
-the NCSI component is missing in the NVRAM, tg3_read_fw_ver() still
-calls tg3_read_dash_ver() after tg3_probe_ncsi().  The signature and
-ready checks that tg3_read_dash_ver() used to make were moved into
-tg3_probe_ncsi(), which only sets the NCSI flag and does not stop the
-caller.  The driver then reads the APE firmware version register, which
-holds no valid data in this state, and ethtool -i shows an invalid
-"DASH" string with a garbage version.
+The helper puts a new page into the message as the allocator gave it.
+Bytes that the program does not write can be read by it, and are sent
+to the peer. Allocate zeroed memory.
 
-Make tg3_probe_ncsi() return whether valid, ready APE firmware was
-found, and read the version only in that case.  Otherwise just report
-the bootcode version.
-
-This was seen by a user on BCM5719/BCM5720 with no NCSI component in
-the NVRAM.  With this change, ethtool -i displays only the bootcode
-version.
-
-Fixes: 165f4d1cb3d7 ("tg3: Fix the setting of the APE_HAS_NCSI flag")
-Signed-off-by: Pavan Chebbi <pavan.chebbi@broadcom.com>
-Reviewed-by: Simon Horman <horms@kernel.org>
-Link: https://patch.msgid.link/20261118105408.1076095-3-pavan.chebbi@broadcom.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Fixes: 6fff607e2f14 ("bpf: sk_msg program helper bpf_msg_push_data")
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://patch.msgid.link/20261125032938.670542-39-alexei.starovoitov@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/broadcom/tg3.c | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+ net/core/filter.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/broadcom/tg3.c b/drivers/net/ethernet/broadcom/tg3.c
-index 662d16bdb5c33..2075d9eb8f367 100644
---- a/drivers/net/ethernet/broadcom/tg3.c
-+++ b/drivers/net/ethernet/broadcom/tg3.c
-@@ -16010,20 +16010,26 @@ static void tg3_read_mgmtfw_ver(struct tg3 *tp)
- 	}
- }
+diff --git a/net/core/filter.c b/net/core/filter.c
+index b06d7c2515651..3f5a9831e7ca4 100644
+--- a/net/core/filter.c
++++ b/net/core/filter.c
+@@ -2867,7 +2867,7 @@ BPF_CALL_4(bpf_msg_push_data, struct sk_msg *, msg, u32, start,
+ 	if (unlikely(copy + len < copy))
+ 		return -EINVAL;
  
--static void tg3_probe_ncsi(struct tg3 *tp)
-+/* Returns true if valid, ready APE firmware is present, regardless of
-+ * whether it advertises NCSI (it may be DASH or SMASH).  Sets APE_HAS_NCSI
-+ * if the NCSI feature is advertised.
-+ */
-+static bool tg3_probe_ncsi(struct tg3 *tp)
- {
- 	u32 apedata;
- 
- 	apedata = tg3_ape_read32(tp, TG3_APE_SEG_SIG);
- 	if (apedata != APE_SEG_SIG_MAGIC)
--		return;
-+		return false;
- 
- 	apedata = tg3_ape_read32(tp, TG3_APE_FW_STATUS);
- 	if (!(apedata & APE_FW_STATUS_READY))
--		return;
-+		return false;
- 
- 	if (tg3_ape_read32(tp, TG3_APE_FW_FEATURES) & TG3_APE_FW_FEATURE_NCSI)
- 		tg3_flag_set(tp, APE_HAS_NCSI);
-+
-+	return true;
- }
- 
- static void tg3_read_dash_ver(struct tg3 *tp)
-@@ -16102,8 +16108,7 @@ static void tg3_read_fw_ver(struct tg3 *tp)
- 
- 	if (tg3_flag(tp, ENABLE_ASF)) {
- 		if (tg3_flag(tp, ENABLE_APE)) {
--			tg3_probe_ncsi(tp);
--			if (!vpd_vers)
-+			if (tg3_probe_ncsi(tp) && !vpd_vers)
- 				tg3_read_dash_ver(tp);
- 		} else if (!vpd_vers) {
- 			tg3_read_mgmtfw_ver(tp);
+-	page = alloc_pages(__GFP_NOWARN | GFP_ATOMIC | __GFP_COMP,
++	page = alloc_pages(__GFP_NOWARN | GFP_ATOMIC | __GFP_COMP | __GFP_ZERO,
+ 			   get_order(copy + len));
+ 	if (unlikely(!page))
+ 		return -ENOMEM;
 -- 
 2.53.0
 
