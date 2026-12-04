@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383131;
-	b=cPdPwU42h5FR/dl8arx2GjbOkbJzepM5MrEHsy6zUhDb5Xj+fuL/qVsZ/vYZYd1Fhzll
-	 H93AsQFUyAD9Ll9Yh1iYuUvAvI0JVVN+NI2aBrJZoFTDpPH2ZDNnVOau+X7Lcfl4VU6BM
-	 PjmkOwhYMPOX0sx3zXYBvXWG4w6WyMO4hO5sV6hwyw9j07cWp6tXaZNdXr/NsZWjL8dnS
-	 pmsdMCwePwBqCxe6ie2CJkEVYEqJPe7Ms0pbXmYR0j+PkadntXG17LHoc+kzwqM4nVt+q
-	 HRXvYL6Nbn3JF6LCWnftcH8zWjpEOP1cicKOYEITkh7HrUscljlYgQEG752BT77cC9A==
+	t=1796383133;
+	b=YY+oFyTxftHUeJOzMN5WbLIbzCXBiPjz8doKcul/tnCdaOi7NylikOcpAAIsDBQ4DHbf
+	 9BTylEsz3iFLHmr63j0xgUNjBCWcb3lOW0Ar/EbaWm1zhOqYG2WnA3JkYmrlwFd0+RBpV
+	 W8KnKjN3Wr+nV7ABeupJPl2RI2cb4SllRSs2ly9tjZCXje6FFxYW/CYN3k6K+Ne2G2fwQ
+	 3D317xg1wKLfNsoqBsbqre+GR8C4GUlz340KrW6ShJErtMBAGJnaOxnveXYbkii0MvjMw
+	 erjTFSUGT+GQIgJ7wT4eprQkmIR3BI5lL8yHt+rGckJupP1u97OlwJkPeZg1EI6LVFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383131;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383133;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Vreyy6FT1ALJL23icFcGWpKWl32NI/KhCS4JWUpikWM=;
-	b=roJ8rNRvmJanbgmUpI6mm32wkvkNXxU6Uaa/5f5ICCdVxPkcunW4g6yDYPMU/ejqBx9T
-	 B79mXsl/M7k/91/Ze6FMPyOKSGu5M2vzDZBtFAtgz4p1x36g43N0STbdVv5i06TJ34YV1
-	 62oMinCrTPyaI+MeuCUFPcUyluOZPaYxIK8wfO6iKcTdz7IOXnYZAin+B1YY2CXgSTO09
-	 /pLyGtlIjB1H+fCquTFvJukkokyDMDqTk3dwvm4UagPOhZWlY5nvqXTLFdjU+F+42bzx9
-	 S10tR1qz16sULfwlW+1srV3UTs5VMoHW/JRCRdxJNs4uz6MxdNlIWowpnqrv1D3j6rQ==
+	bh=xH4ceJ1WcukT8BnKjTzhvbYVYia3RtxUep5of3pTcNI=;
+	b=q0VC3HQuGZO4mebkA/pO3gcMR0TVs0MRCAHGnMrgkZ/2zmN4ymyqBgCvh8GIxlSo54uM
+	 x+DGo3EMtcFZbcgSu5I4N31mAWM8z2bJL9aFAJVQhoca9qegD0vaaRQP4ugIWYp9VPpg/
+	 dqisltw3nJqm9DMVYBQLszhfMKIULDzv1RzbQGqa2xL4SuuGsRWk4YQOnaWwixnRaidcn
+	 JxaibwxWvTUrXFssxfWZjFjlG5+Ty+GIApLmCpDmTOlHBIiSxpYDmFQM6Tk+ZwlZWnB6A
+	 zWMG7GtWrnsQv0O+KnajTvmmi193YQWc2q8XaGli5SXWivN1YQgiiET2FNeI6y3nbfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=K1L2qeOf;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mGyfrmfn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8995606A322;
-	Fri,  4 Dec 2026 11:18:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97476606A322;
+	Fri,  4 Dec 2026 11:18:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=K1L2qeOf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 82E481F000CE;
-	Fri,  4 Dec 2026 11:18:49 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mGyfrmfn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 898221F00934;
+	Fri,  4 Dec 2026 11:18:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383130;
-	bh=Vreyy6FT1ALJL23icFcGWpKWl32NI/KhCS4JWUpikWM=;
+	s=korg; t=1796383133;
+	bh=xH4ceJ1WcukT8BnKjTzhvbYVYia3RtxUep5of3pTcNI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=K1L2qeOfPa4V1rVMVn/3v+GHdGhvkory6DUSygF5wWwt39Ng+ZuaBAAWqSuiW5CYk
-	 4un33Lcoe0pIU2JFQPLmJR39vUAthVAygT4Rrs2YnErks6GM/mrm+EKRhbOgYpX8SK
-	 9uIkZKTs5cgCUHV1FDsUOaeRZabQQzsyiT71c8X8=
+	b=mGyfrmfn60c7IVN1+ZN710CrsaFKgVGKltoyasuMTbPlgfk+sw9NPu8U8lAJdVGxB
+	 2C2fGX+BjRFhCxF4mJIAQ5OKdcfcHaMwVc04dwecokoNMDsi/jgAXVRWnbxJhO3IwD
+	 sq8heyPZEmgkhDZ1q+h4rHqNbEtkTyTLxzEeSlf8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	Christian Loehle <christian.loehle@arm.com>,
+	Tejun Heo <tj@kernel.org>,
+	Andrea Righi <arighi@nvidia.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 097/555] cpufreq: Fix updates of cached resolved frequency and index
-Date: Fri,  4 Dec 2026 19:02:20 +0900
-Message-ID: <20261204100610.966305635@linuxfoundation.org>
+Subject: [PATCH 6.12 098/555] sched_ext: Fix ops.enqueue/dispatch() calls before ops.cpu_online()
+Date: Fri,  4 Dec 2026 19:02:21 +0900
+Message-ID: <20261204100611.056072195@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -69,154 +68,216 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+From: Tejun Heo <tj@kernel.org>
 
-[ Upstream commit 75120f31aed010c326b28d7c80d22314df34d9a8 ]
+[ Upstream commit 2227a34ff7bfcf6112931039e3554f4b70b65ab9 ]
 
-The cached resolved frequency and index, cached_target_freq and
-cached_resolved_idx, respectively, may be updated concurrently if
-cpufreq_driver_resolve_freq() is called by the schedutil governor
-while cpufreq_set_policy() is running for the same policy.  Those
-concurrent updates are not synchronized in any way and the values
-written by cpufreq_set_policy(), if it wins the race, may confuse
-drivers using those policy fields [1].
+ops.cpu_online() documents that the cpu doesn't call ops.enqueue() or
+ops.dispatch() before that op. Both are gated on SCX_RQ_ONLINE, which
+follows the core's rq online state through the ext class's rq_online and
+rq_offline hooks. On a runtime cpu up, sched_cpu_activate() runs:
 
-To address this, use the observation that the only place where
-cached_target_freq and cached_resolved_idx need to be updated is
-cpufreq_driver_resolve_freq() because the only legitimate users of
-them are .fast_switch() driver callbacks.  Although cached_resolved_idx
-is also used in __cpufreq_driver_target(), that is in fact unnecessary
-and it is better to use a local variable for storing the frequency
-table index in that function.
+1. set_cpu_active() marks the cpu active.
+2. cpuset_cpu_active() rebuilds the sched domains synchronously, and
+   rq_attach_root() puts the rq online as the cpu is active now. The
+   rq_online hook sets SCX_RQ_ONLINE.
+3. scx_rq_activate() calls the root's ops.cpu_online().
 
-Accordingly, rearrange __resolve_freq() and its callers so that
-cached_target_freq and cached_resolved_idx are only updated in
-cpufreq_driver_resolve_freq().
+Between 2 and 3, ops.enqueue() can be called for tasks woken or migrated
+onto the cpu, and ops.dispatch() can run on it.
 
-The cached_target_freq initialization in cpufreq_set_policy() is still
-needed, but move it after stopping the old governor and before starting
-the new one to avoid racing with cpufreq_driver_resolve_freq().
+The hooks can't call the ops. They run under the rq lock with IRQs off while
+the ops can be sleepable BPF programs, and handle_hotplug() needs the
+rebuilt sched domains for its idle topology update.
 
-Fixes: f9ccdec24d91 ("cpufreq: Reuse cpufreq_driver_resolve_freq() in __cpufreq_driver_target()")
-Fixes: 151717690694 ("cpufreq: Make policy min/max hard requirements")
-Reported-by: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
-Closes: https://lore.kernel.org/linux-pm/20261105140357.1331894-1-zhongqiu.han@oss.qualcomm.com/ [1]
-Co-developed-by: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
-Signed-off-by: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
-Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
-Reviewed-by: Christian Loehle <christian.loehle@arm.com>
-Tested-by: Christian Loehle <christian.loehle@arm.com>
-Cc: All applicable <stable@vger.kernel.org> # 342d3a73c5db cpufreq: Force passing target frequency to driver during resume
-Cc: All applicable <stable@vger.kernel.org> # 166207cac451 cpufreq: Cache post-resolution target frequency in __resolve_freq()
-Link: https://patch.msgid.link/3472677.aeNJFYEL58@rafael.j.wysocki
-Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Track SCX_RQ_ONLINE in handle_hotplug() alone. Set it right after the root's
+ops.cpu_online(). Clear it and move the cpu's tasks to its local DSQ when
+the cpu goes down. Sched domain rebuilds, which take a live cpu's rq offline
+and online again, no longer touch the flag, so a remote dispatch can't see
+it cleared by a rebuild and bounce to the global DSQ.
+
+Between 2 and 3, tasks that land on the cpu now go to its local DSQ without
+ops.enqueue(), and with sub-schedulers a task whose scheduler lacks caps on
+the cpu is admitted anyway and counted in SCX_EV_SUB_FORCED_ADMIT. Both
+already happen between 1 and 2.
+
+Fixes: 60c27fb59f6c ("sched_ext: Implement sched_ext_ops.cpu_online/offline()")
+Cc: stable@vger.kernel.org # v6.12+
+Signed-off-by: Tejun Heo <tj@kernel.org>
+Reviewed-by: Andrea Righi <arighi@nvidia.com>
+[ sashal: added a scx_rq_activate() call to the sched_cpu_deactivate() rollback in core.c, dropped sub-scheduler hunks, inlined the missing drain_offline_rq() helper, and moved the paths to kernel/sched/ext.c. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/cpufreq/cpufreq.c | 31 ++++++++++++++++++++-----------
- 1 file changed, 20 insertions(+), 11 deletions(-)
+ kernel/sched/core.c  |  1 +
+ kernel/sched/ext.c   | 82 +++++++++++++++++++++++---------------------
+ kernel/sched/sched.h |  7 ++--
+ 3 files changed, 47 insertions(+), 43 deletions(-)
 
-diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
-index 670f92b782190..a0b603d1e52b7 100644
---- a/drivers/cpufreq/cpufreq.c
-+++ b/drivers/cpufreq/cpufreq.c
-@@ -540,7 +540,7 @@ EXPORT_SYMBOL_GPL(cpufreq_disable_fast_switch);
- static unsigned int __resolve_freq(struct cpufreq_policy *policy,
- 				   unsigned int target_freq,
- 				   unsigned int min, unsigned int max,
--				   unsigned int relation)
-+				   unsigned int relation, unsigned int *idx_p)
+diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+index a1d0b22e46b7a..04d09274f0b15 100644
+--- a/kernel/sched/core.c
++++ b/kernel/sched/core.c
+@@ -8269,6 +8269,7 @@ int sched_cpu_deactivate(unsigned int cpu)
+ 	if (ret) {
+ 		sched_smt_present_inc(cpu);
+ 		sched_set_rq_online(rq, cpu);
++		scx_rq_activate(rq);
+ 		balance_push_set(cpu, false);
+ 		set_cpu_active(cpu, true);
+ 		sched_update_numa(cpu, true);
+diff --git a/kernel/sched/ext.c b/kernel/sched/ext.c
+index 7a4b23e48cc6f..63e83e55d170f 100644
+--- a/kernel/sched/ext.c
++++ b/kernel/sched/ext.c
+@@ -2003,11 +2003,11 @@ static void direct_dispatch(struct task_struct *p, u64 enq_flags)
+ static bool scx_rq_online(struct rq *rq)
  {
- 	unsigned int idx;
- 
-@@ -550,9 +550,10 @@ static unsigned int __resolve_freq(struct cpufreq_policy *policy,
- 		return target_freq;
- 
- 	idx = cpufreq_frequency_table_target(policy, target_freq, min, max, relation);
--	policy->cached_resolved_idx = idx;
--	policy->cached_target_freq = policy->freq_table[idx].frequency;
--	return policy->cached_target_freq;
-+	if (idx_p)
-+		*idx_p = idx;
-+
-+	return policy->freq_table[idx].frequency;
- }
- 
- /**
-@@ -583,7 +584,10 @@ unsigned int cpufreq_driver_resolve_freq(struct cpufreq_policy *policy,
- 	if (unlikely(min > max))
- 		min = max;
- 
--	return __resolve_freq(policy, target_freq, min, max, CPUFREQ_RELATION_LE);
-+	policy->cached_target_freq = __resolve_freq(policy, target_freq, min, max,
-+						    CPUFREQ_RELATION_LE,
-+						    &policy->cached_resolved_idx);
-+	return policy->cached_target_freq;
- }
- EXPORT_SYMBOL_GPL(cpufreq_driver_resolve_freq);
- 
-@@ -2376,12 +2380,13 @@ int __cpufreq_driver_target(struct cpufreq_policy *policy,
- 			    unsigned int relation)
- {
- 	unsigned int old_target_freq = target_freq;
-+	unsigned int idx = 0;
- 
- 	if (cpufreq_disabled())
- 		return -ENODEV;
- 
- 	target_freq = __resolve_freq(policy, target_freq, policy->min,
--				     policy->max, relation);
-+				     policy->max, relation, &idx);
- 
- 	pr_debug("target for CPU %u: %u kHz, relation %u, requested %u kHz\n",
- 		 policy->cpu, target_freq, relation, old_target_freq);
-@@ -2414,7 +2419,7 @@ int __cpufreq_driver_target(struct cpufreq_policy *policy,
- 	if (!cpufreq_driver->target_index)
- 		return -EINVAL;
- 
--	return __target_index(policy, policy->cached_resolved_idx);
-+	return __target_index(policy, idx);
- }
- EXPORT_SYMBOL_GPL(__cpufreq_driver_target);
- 
-@@ -2724,14 +2729,14 @@ static int cpufreq_set_policy(struct cpufreq_policy *policy,
- 	 * concurrently by cpufreq_driver_resolve_freq() during the update.
+ 	/*
+-	 * Test both cpu_active() and %SCX_RQ_ONLINE. %SCX_RQ_ONLINE indicates
+-	 * the online state as seen from the BPF scheduler. cpu_active() test
+-	 * guarantees that, if this function returns %true, %SCX_RQ_ONLINE will
+-	 * stay set until the current scheduling operation is complete even if
+-	 * we aren't locking @rq.
++	 * Test both cpu_active() and %SCX_RQ_ONLINE. %SCX_RQ_ONLINE is set
++	 * after ops.cpu_online() and cleared when the cpu goes down.
++	 * cpu_active() test guarantees that, if this function returns %true,
++	 * %SCX_RQ_ONLINE will stay set until the current scheduling operation
++	 * is complete even if we aren't locking @rq.
  	 */
- 	freq = __resolve_freq(policy, new_data.max, new_data.min, new_data.max,
--			      CPUFREQ_RELATION_H);
-+			      CPUFREQ_RELATION_H, NULL);
- 	if (freq != policy->max) {
- 		WRITE_ONCE(policy->max, freq);
- 		policy->update_limits = true;
+ 	return likely((rq->scx.flags & SCX_RQ_ONLINE) && cpu_active(cpu_of(rq)));
+ }
+@@ -2114,7 +2114,7 @@ static void set_task_runnable(struct rq *rq, struct task_struct *p)
  	}
  
- 	freq = __resolve_freq(policy, new_data.min, new_data.min, new_data.max,
--			      CPUFREQ_RELATION_L);
-+			      CPUFREQ_RELATION_L, NULL);
- 	freq = min(freq, policy->max);
- 	if (freq != policy->min) {
- 		WRITE_ONCE(policy->min, freq);
-@@ -2742,8 +2747,6 @@ static int cpufreq_set_policy(struct cpufreq_policy *policy,
+ 	/*
+-	 * list_add_tail() must be used. scx_ops_bypass() and rq_offline_scx()
++	 * list_add_tail() must be used. scx_ops_bypass() and handle_hotplug()
+ 	 * depend on tasks being appended to the runnable_list.
+ 	 */
+ 	list_add_tail(&p->scx.runnable_node, &rq->scx.runnable_list);
+@@ -2831,7 +2831,7 @@ static int balance_one(struct rq *rq, struct task_struct *prev)
+ 	/*
+ 	 * scx_rq_online() can't be used. Its cpu_active() test goes false
+ 	 * before CPU hotplug waits for an RCU grace period, and
+-	 * rq_offline_scx() moves this CPU's tasks to the local DSQ only after
++	 * handle_hotplug() moves this CPU's tasks to the local DSQ only after
+ 	 * the wait. The grace period can depend on those tasks running.
+ 	 */
+ 	if (!SCX_HAS_OP(dispatch) || scx_rq_bypassing(rq) ||
+@@ -3511,6 +3511,29 @@ static void handle_hotplug(struct rq *rq, bool online)
+ {
+ 	int cpu = cpu_of(rq);
  
- 	cpufreq_update_pressure(policy);
- 
--	policy->cached_target_freq = UINT_MAX;
--
- 	pr_debug("new min and max freqs are %u - %u kHz\n",
- 		 policy->min, policy->max);
- 
-@@ -2769,6 +2772,12 @@ static int cpufreq_set_policy(struct cpufreq_policy *policy,
- 		cpufreq_exit_governor(policy);
- 	}
- 
-+	/*
-+	 * Initialize cached_target_freq while no governor is running to avoid
-+	 * racing with cpufreq_driver_resolve_freq(), which updates it.
-+	 */
-+	policy->cached_target_freq = UINT_MAX;
++	if (!online) {
++		struct task_struct *p, *n;
 +
- 	/* start new governor */
- 	policy->governor = new_gov;
- 	ret = cpufreq_init_governor(policy);
++		guard(rq_lock_irqsave)(rq);
++		update_rq_clock(rq);
++		rq->scx.flags &= ~SCX_RQ_ONLINE;
++
++		/*
++		 * An offline CPU no longer calls ops.dispatch(). Re-enqueue its
++		 * tasks onto the local DSQ so that they run here and
++		 * balance_push() moves them off.
++		 */
++		list_for_each_entry_safe_reverse(p, n, &rq->scx.runnable_list, scx.runnable_node) {
++			struct sched_enq_and_set_ctx ctx;
++
++			if (p->scx.dsq == &rq->scx.local_dsq)
++				continue;
++
++			sched_deq_and_put_task(p, DEQUEUE_SAVE | DEQUEUE_MOVE | DEQUEUE_NOCLOCK, &ctx);
++			sched_enq_and_set_task(&ctx);
++		}
++	}
++
+ 	atomic_long_inc(&scx_hotplug_seq);
+ 
+ 	if (online && SCX_HAS_OP(cpu_online))
+@@ -3521,6 +3544,18 @@ static void handle_hotplug(struct rq *rq, bool online)
+ 		scx_ops_exit(SCX_ECODE_ACT_RESTART | SCX_ECODE_RSN_HOTPLUG,
+ 			     "cpu %d going %s, exiting scheduler", cpu,
+ 			     online ? "online" : "offline");
++
++	if (online) {
++		/*
++		 * The cpu must not call ops.enqueue() or ops.dispatch() before
++		 * ops.cpu_online(). The core's rq online state can't gate them,
++		 * as the sched domain rebuild in sched_cpu_activate() can put
++		 * @rq online before this function runs. Set %SCX_RQ_ONLINE
++		 * here.
++		 */
++		guard(rq_lock_irqsave)(rq);
++		rq->scx.flags |= SCX_RQ_ONLINE;
++	}
+ }
+ 
+ void scx_rq_activate(struct rq *rq)
+@@ -3533,36 +3568,6 @@ void scx_rq_deactivate(struct rq *rq)
+ 	handle_hotplug(rq, false);
+ }
+ 
+-static void rq_online_scx(struct rq *rq)
+-{
+-	rq->scx.flags |= SCX_RQ_ONLINE;
+-}
+-
+-static void rq_offline_scx(struct rq *rq)
+-{
+-	struct task_struct *p, *n;
+-
+-	rq->scx.flags &= ~SCX_RQ_ONLINE;
+-
+-	/* sched domain rebuilds call rq_offline with the CPU staying alive */
+-	if (cpu_active(cpu_of(rq)))
+-		return;
+-
+-	/*
+-	 * An offline CPU no longer calls ops.dispatch(). Re-enqueue its tasks
+-	 * onto the local DSQ so that they run here and balance_push() moves
+-	 * them off.
+-	 */
+-	list_for_each_entry_safe_reverse(p, n, &rq->scx.runnable_list, scx.runnable_node) {
+-		struct sched_enq_and_set_ctx ctx;
+-
+-		if (p->scx.dsq == &rq->scx.local_dsq)
+-			continue;
+-		sched_deq_and_put_task(p, DEQUEUE_SAVE | DEQUEUE_MOVE | DEQUEUE_NOCLOCK, &ctx);
+-		sched_enq_and_set_task(&ctx);
+-	}
+-}
+-
+ #else	/* CONFIG_SMP */
+ 
+ static bool test_and_clear_cpu_idle(int cpu) { return false; }
+@@ -4243,9 +4248,6 @@ DEFINE_SCHED_CLASS(ext) = {
+ 	.select_task_rq		= select_task_rq_scx,
+ 	.task_woken		= task_woken_scx,
+ 	.set_cpus_allowed	= set_cpus_allowed_scx,
+-
+-	.rq_online		= rq_online_scx,
+-	.rq_offline		= rq_offline_scx,
+ #endif
+ 
+ 	.task_tick		= task_tick_scx,
+diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
+index 855b7e39ae89d..916d23afb2ae9 100644
+--- a/kernel/sched/sched.h
++++ b/kernel/sched/sched.h
+@@ -777,9 +777,10 @@ struct cfs_rq {
+ /* scx_rq->flags, protected by the rq lock */
+ enum scx_rq_flags {
+ 	/*
+-	 * A hotplugged CPU starts scheduling before rq_online_scx(). Track
+-	 * ops.cpu_on/offline() state so that ops.enqueue/dispatch() are called
+-	 * only while the BPF scheduler considers the CPU to be online.
++	 * Set right after ops.cpu_online() when a CPU comes up and cleared when
++	 * the CPU goes down, see handle_hotplug(). A hotplugged CPU starts
++	 * scheduling before %SCX_RQ_ONLINE is set. ops.enqueue() and
++	 * ops.dispatch() are called for the CPU only while the flag is set.
+ 	 */
+ 	SCX_RQ_ONLINE		= 1 << 0,
+ 	SCX_RQ_CAN_STOP_TICK	= 1 << 1,
 -- 
 2.53.0
 
