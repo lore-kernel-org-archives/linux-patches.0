@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384042;
-	b=B3py3M7joHM47VUVObHOzTRdXnhSC+XnfE5c6aFy/PbwrdLLKOVxrOdonaquCYa7/ECi
-	 pxeMDtV5SHjvHmrwUF1khaBm7/4oBOAB5WzcoH8O20/c/02da1uijeW7oXIOmuNvnGL5Y
-	 29uno0NtxHEMkhtL14X+OsIOdjQAbGhvvP7zLWZtl6UdMfe0ND30NElNKn0FtJOCRk16u
-	 vp1v+Dfzu4k+RkxioYZRui6HxrdHL6jIweg7e0HvDH46jpAYPIlUZSHh6tH/q1PVU5Nj6
-	 2mbDysc2eOT4dcssvwYSUq417FM4QfEK8Jfag9DB9Filw/maM4qDlWYirnNonHNsrmw==
+	t=1796384044;
+	b=ZPw76EBeNidkM2YwUF3xQLwD23E7sXCNruXZPGie15djMpUEc6+8KodBzEYnkkzUYxAd
+	 ild9BSuGx8R2QAW/rtAh34XbpEjUnKBZ6Rk2ZnyL8Q77XpuYjDIP0HkDKum//b1oSZpBw
+	 oq+drPmhMnSJ8tj+zDd7swFWsbxCaxnkgK5BfFbdqxwJvfRU3DxZisc9Kqh76NxvXmxqD
+	 uEaNHlmljsW2fEhK33lfoWs1AfeJlYMPjR/gd9qAhr7vNk4Gxt0Tmm5KpjscO9XSAeaub
+	 RLCJUS5X7+0A7/gTHngTcD4INg2fJ2u4yIRTgxA1tJxa0BNbA8r8MNzOB1vaYuZnDfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384042;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384044;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=c4btN9NTts4HrshUnnhgK8yeX1j6ktQoPluahXG2RDU=;
-	b=gmpS8DfkXPCMU+IOSb/d8r+g8K1kUJoUerFWO7TyedVAQZ8GYoNGyBoGDh7b3Obll1PN
-	 oDSBg/uq3IqG/49qdZU+TJw2Le+eF8wwuU57vfeDUqirhb8lRnnZwYL5Ul9MJQhUY63MO
-	 UJUWO2+0+dbEMhETnBBxgecz+99DPB50Bcq9EniTOYHh5zwSwzK2tRQC5CGrmGYY3Ij9S
-	 cwmaWMERwEkHMZdvrR8a0ITLQwBs8JYampZbq+veZMUlca0kea+AZBuoNWfYk/CJvlhwj
-	 5k/ZwVq8uiNjoL9keezQmDsY0FRxPKaKFq/VLkoRq67ACF1FsChhEgoQA9dWVQHBFOA==
+	bh=P2TAGkUQSQsr3R0Zk42tJ1kQw6QO78SH2g/OqMFgjPQ=;
+	b=Uq55vN8FyweOkgft3wOfmZRNYyfRg+uxG3anFcrZwx9YJGTSc7irglEIV2Y2ya7QLBDd
+	 QKmOPkODBD5xk/Yd1AzowX5lHWI44yTCMekSTOLSTyVgr+8KivwEYLjW6GuvKlMYPx31g
+	 Y9ZRVXloKhFYULa3Dxt1bqXKHAIxS0RBp93YwkWDIU8i8cKQMKpI5zfeUkKaviQaeuHx8
+	 xSaRJHWfmBmc2MsVLiOyNs9IcCKL/1qYWIA3hWbW8n+20felnm2lqFz+D3MqgwSNsb9mT
+	 jUtNe/s9fEIAXMi+9avWM7Nf2hUhLuZ4uLFZXZ6zHNRbZVl+YinJImt+6t46QVDF27w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WmJqc85+;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pIoLc4Bw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D573606A333;
-	Fri,  4 Dec 2026 11:34:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F728606A32D;
+	Fri,  4 Dec 2026 11:34:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WmJqc85+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51F691F0092C;
-	Fri,  4 Dec 2026 11:34:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pIoLc4Bw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A4981F000C2;
+	Fri,  4 Dec 2026 11:34:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384041;
-	bh=c4btN9NTts4HrshUnnhgK8yeX1j6ktQoPluahXG2RDU=;
+	s=korg; t=1796384044;
+	bh=P2TAGkUQSQsr3R0Zk42tJ1kQw6QO78SH2g/OqMFgjPQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WmJqc85+qbajN1uTEeOSvArElFA4+DDSKN4mkce+JNyZmkivvDXrnE+6bPKrjBFPn
-	 KTKVyz2SQzrF6X+lqAO8SLm41XjUbFiPkrA+R4o6TXnDLhs3AnihS3/mRrP4QxsZz9
-	 r5/2BtKT9yM0PCX3DFOyYPO8XpQPmLndjUnbDizw=
+	b=pIoLc4BwaaatFU2rxeNTppOIKSfqsC6b4LHhj9J1ROH5VQ2qhbCX9KvErrw5G69tS
+	 FyOFHDENPvH2Ldzczhv2HDD7x5fe18LGADMiRxOL9+Ec7+maCgcPnAqN23QYf1J8gs
+	 QcqpMBl79jRFwjGhdxsz0NA0wyEBqJ1RD+m9SGf4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Christian Schmidbauer <opensource@grische.xyz>,
 	Maxime Chevallier <maxime.chevallier@bootlin.com>,
 	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH 6.12 472/555] net: stmmac: dwmac1000: dont discard frames with only a checksum error
-Date: Fri,  4 Dec 2026 19:08:35 +0900
-Message-ID: <20261204100627.247702105@linuxfoundation.org>
+Subject: [PATCH 6.12 473/555] net: stmmac: honour Rx checksum errors in the AF_XDP zero-copy path
+Date: Fri,  4 Dec 2026 19:08:36 +0900
+Message-ID: <20261204100627.275438755@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -70,71 +70,61 @@ Content-Transfer-Encoding: 8bit
 
 From: Christian Schmidbauer <opensource@grische.xyz>
 
-commit 596c9408682feba536d7f39de97959807eb3ba1c upstream.
+commit fcfc52fcf89a3076c3a9afbbc70c0fecd2b5fc8d upstream.
 
-On dwmac1000 with enhanced descriptors, the hardware sets the Error
-Summary (ES) bit of the Rx descriptor not only for L2 errors but also
-for an L3/L4 checksum error. enh_desc_get_rx_status() returns
-discard_frame whenever ES is set, and since commit 1b746ce8b397 ("net:
-stmmac: don't overwrite discard_frame status") the checksum status is
-only evaluated for good frames.
+Commit ee0aace5f844 ("net: stmmac: Correctly handle Rx checksum offload
+errors") taught stmmac_rx() to honour the csum_none status, but
+stmmac_dispatch_skb_zc() still ignores it and sets CHECKSUM_UNNECESSARY
+for every IP frame whenever the checksum offload engine (CoE) is
+enabled.
 
-Return discard_frame only when ES comes with one of the L2 error bits.
-A frame with only a checksum error is then reported as csum_none and
-reaches the stack as CHECKSUM_NONE, so the stack verifies the checksum
-itself. This matches dwmac4, whose Error Summary bit does not cover
-checksum errors.
+Since commit fe4042797651 ("net: stmmac: dwmac4: stop hardware from
+dropping checksum-error packets") dwmac4 delivers such frames instead of
+dropping them, so this path receives them.
 
-RDES0 bit 7 is not in the mask, because depending on the core and on
-Rx checksum offload it reports a timestamp, an IP header checksum error
-or a giant frame, and enh_desc_get_rx_status() cannot tell which. In
-threshold Rx mode, a giant frame that fits one buffer therefore reaches
-the stack with a verified FCS.
+Mark the skb CHECKSUM_NONE when csum_none is set, as stmmac_rx() does.
 
-Also remove the pr_err that enh_desc_get_rx_status() prints when bit 7
-is set. Once the MAC stops dropping checksum-error frames, any host on
-the link can flood the kernel log by sending frames with a bad IPv4
-header checksum.
-
-This prepares for setting DMA_CONTROL_DT, which makes the MAC deliver
-checksum-error frames instead of dropping them in its Rx FIFO.
-
-Fixes: 1b746ce8b397 ("net: stmmac: don't overwrite discard_frame status")
-Cc: <stable@vger.kernel.org> # 6.6.x: ee0aace5f844: net: stmmac: Correctly handle Rx checksum offload errors
-Cc: <stable@vger.kernel.org> # 6.6.x
+Fixes: bba2556efad6 ("net: stmmac: Enable RX via AF_XDP zero-copy")
+Cc: <stable@vger.kernel.org>
 Signed-off-by: Christian Schmidbauer <opensource@grische.xyz>
 Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Tested-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Link: https://patch.msgid.link/20261114133640.3285413-3-opensource@grische.xyz
+Link: https://patch.msgid.link/20261114133640.3285413-2-opensource@grische.xyz
 Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/net/ethernet/stmicro/stmmac/enh_desc.c |    8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ drivers/net/ethernet/stmicro/stmmac/stmmac_main.c |    8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
---- a/drivers/net/ethernet/stmicro/stmmac/enh_desc.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/enh_desc.c
-@@ -221,9 +221,6 @@ static int enh_desc_get_rx_status(struct
- 		if (unlikely(rdes0 & RDES0_OVERFLOW_ERROR))
- 			x->rx_gmac_overflow++;
+--- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
++++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+@@ -5176,7 +5176,7 @@ static struct sk_buff *stmmac_construct_
  
--		if (unlikely(rdes0 & RDES0_IPC_CSUM_ERROR))
--			pr_err("\tIPC Csum Error/Giant frame\n");
--
- 		if (unlikely(rdes0 & RDES0_COLLISION))
- 			x->rx_collision++;
- 		if (unlikely(rdes0 & RDES0_RECEIVE_WATCHDOG))
-@@ -235,7 +232,10 @@ static int enh_desc_get_rx_status(struct
- 		if (unlikely(rdes0 & RDES0_CRC_ERROR)) {
- 			x->rx_crc_errors++;
- 		}
--		ret = discard_frame;
-+		if (rdes0 & (RDES0_DESCRIPTOR_ERROR | RDES0_OVERFLOW_ERROR |
-+			     RDES0_COLLISION | RDES0_RECEIVE_WATCHDOG |
-+			     RDES0_MII_ERROR | RDES0_CRC_ERROR))
-+			ret = discard_frame;
- 	}
+ static void stmmac_dispatch_skb_zc(struct stmmac_priv *priv, u32 queue,
+ 				   struct dma_desc *p, struct dma_desc *np,
+-				   struct xdp_buff *xdp)
++				   struct xdp_buff *xdp, int status)
+ {
+ 	struct stmmac_rxq_stats *rxq_stats = &priv->xstats.rxq_stats[queue];
+ 	struct stmmac_channel *ch = &priv->channel[queue];
+@@ -5201,7 +5201,8 @@ static void stmmac_dispatch_skb_zc(struc
+ 		stmmac_rx_vlan(priv->dev, skb);
+ 	skb->protocol = eth_type_trans(skb, priv->dev);
  
- 	/* After a payload csum error, the ES bit is set.
+-	if (unlikely(!coe) || !stmmac_has_ip_ethertype(skb))
++	if (unlikely(!coe) || !stmmac_has_ip_ethertype(skb) ||
++	    (status & csum_none))
+ 		skb_checksum_none_assert(skb);
+ 	else
+ 		skb->ip_summed = CHECKSUM_UNNECESSARY;
+@@ -5436,7 +5437,8 @@ read_again:
+ 
+ 		switch (res) {
+ 		case STMMAC_XDP_PASS:
+-			stmmac_dispatch_skb_zc(priv, queue, p, np, buf->xdp);
++			stmmac_dispatch_skb_zc(priv, queue, p, np, buf->xdp,
++					       status);
+ 			xsk_buff_free(buf->xdp);
+ 			break;
+ 		case STMMAC_XDP_CONSUMED:
 
 
