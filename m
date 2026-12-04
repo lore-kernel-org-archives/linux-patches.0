@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383548;
-	b=Rheyvp06WEhwnGEAtncHailKh47PocRCOxa4uB/ztgpRZml3Q3HTNm6ksWKjIa4UXQEY
-	 Z3EADtu/2p6Br+WHxoQmDVOV/BlZuuLA8yuL/4NPNKnO0IJU9hG7b1Z9euh9Wup+8FEcl
-	 AMY3lxurUzY03YSE7aHujIZuGs4ASQHm6Bk8k3quAAXTrI1OECLwNp5mYm7YtIcAG5lpR
-	 OAUPZAEJVDn8BBmSdARLxepLz0OJ/6VtGcIEGLlwT9vJSccFWsJgIXOeDu5KBddbuEfUH
-	 eK7D3qorLbY6xT35SXf4KFJ3k3Cn7wpDvK7Zkl9jp/4QSGC/nSx9Uv+JUtiQBrHHi+A==
+	t=1796383551;
+	b=tBO4Mj5tF3Zm04km496EjqhMH1CSdGG28lRg912PLP0TSjKq1DcjXRibp3dI/a+FbsPs
+	 0xuERxwmMVvcdnB3lcw3XopvAm5HszRzoJytdW4znupUIGSzjdrvHks0z2KJXhb6PHXwW
+	 aYsHcHkmqHPFFQucoJj3BBmsz61Kwka4+uY4SxmkIpkKccfEty7fKuszDU1pc6D2lQ0RH
+	 BOOsOyVisUMEpLNWAhkUjQoUpzXkibpe00g0Lhb7ZrB7mTWjhxa+uSL+MBu/flPx/it/I
+	 mbdLQUh2Wflhw0GHxE+sUUlr8/o3R+9arDbU5RAyeIlif789jKyFynpKF8BtKj/8qWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383548;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383551;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=tmD6jL75uGOpqXuY1GJeMFh407rSodU/h5oPAG4/Pak=;
-	b=0KaDPojuPxekg/uOBfU700OVmCjRZ7FoTnwxxIvF8lcAWGX8G6oF1ngAxZkL1TPRRCQp
-	 KLb1fLNpsR01kP5kmlM/qPQ6msWSzN2kQZXnNYKqBl9AczD2SzFPnp3i3oV5x0WA+JBIe
-	 s1aTWYGAEw4YxV95yvUDTqHfhG5R9oyCag7EB8lvayFBplHhQ/aNmUGWhWMx5AoAKWg69
-	 rJeCSIhqea5Xw0j/+r48yPsD7fw7GKIt1YNgyVZVt9kaS4uhwvmqMjBBO2krXlXIv0hIT
-	 zVhqujjLIkBHu1zxWF/OPOsaYpLtBZshi4qhMJqdtZF8ukDbRgH5jwC/ozC0W/elmaw==
+	bh=Q0J8YyMse+8j1Q021b69k+hKYZMq8VRvczRFty/VJMc=;
+	b=ZUZ+6G+zzXhmb1Bm8P7EBH0+HSnPio4+JB2ncW+fOOrBwvbExyhDK1tfbE+QPh9BlMIj
+	 GmG4qMuu1qGzsCeArrLi9P4c1lp5CNCTAcWUpHZnb9hrUqfo6NOfi+sFYis5hHQysLgbQ
+	 EvoyYI/CC79+fbYAuDiOKymz8B/gkIbMEMX9FQI+4a+bfx2iUx6NaQn3RJSTe0MfScGwa
+	 0aPZw6jxDBB507FHm+2cyf56FjrQiOoSin306ssieYbs9hfwFlG38YpV+E4FWxXCosUjJ
+	 erZKSNx+A0x3wFEywalYoJWJnnvXlRh1FLnddG9ROP09jgkHvHjT9fw6YRA6d9SGSYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aMUTkUwq;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FuNzkZPd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFFD9606A32C;
-	Fri,  4 Dec 2026 11:25:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03701606A330;
+	Fri,  4 Dec 2026 11:25:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aMUTkUwq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B4EC1F000C2;
-	Fri,  4 Dec 2026 11:25:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FuNzkZPd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 700571F000CE;
+	Fri,  4 Dec 2026 11:25:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383548;
-	bh=tmD6jL75uGOpqXuY1GJeMFh407rSodU/h5oPAG4/Pak=;
+	s=korg; t=1796383550;
+	bh=Q0J8YyMse+8j1Q021b69k+hKYZMq8VRvczRFty/VJMc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aMUTkUwqWpHLNOMBDsCbwqF+ZBjBqpMizbrxo7TNfYV+m3TTy6tmVXs3Wmj3P1Ggi
-	 nXb98N1Qq1af3etTMn5S9RaxZ5FLsCN/lG6C9vqp+3632aF22mzutdjz2R7+c0ueSK
-	 lZI9EpFC1FH1GRc1jzVffKboD0ErC5kbO3hFICcs=
+	b=FuNzkZPdDGLCffOQr8B8ruslZLel8VzEFtCoqEg0tkxuAW9B2/w5VLHddX41l82lj
+	 c+PcA9P81dLWjqmsFn5W85OzDd2lIdnvwe0WO3xu7nBaGtaHYMdzGcpjQ8XYbC/uG5
+	 zxR742PZL0rnioypW/ct5C0sKza1MIkJZmtJOqEQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Peter Wang <peter.wang@mediatek.com>,
-	Xiangwu Lai <laixiangwu@cmss.chinamobile.com>,
-	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 231/555] scsi: ufs-mediatek: Restore the M-PHY power state when va09 disable fails
-Date: Fri,  4 Dec 2026 19:04:34 +0900
-Message-ID: <20261204100618.027507201@linuxfoundation.org>
+Subject: [PATCH 6.12 267/555] bpf: Let the bpf_fastcall boundary cover the longest pattern
+Date: Fri,  4 Dec 2026 19:05:10 +0900
+Message-ID: <20261204100619.263413119@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -69,72 +68,71 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Xiangwu Lai <laixiangwu@cmss.chinamobile.com>
+From: Alexei Starovoitov <ast@kernel.org>
 
-[ Upstream commit 71b5da0b45fb83b590f1ec3df5361c7754b0e113 ]
+[ Upstream commit 95d366cb57752fb8821488676f607ebd0050fa9e ]
 
-In ufs_mtk_mphy_power_on(), the power-off path tears the M-PHY down in two
-steps before regulator_disable() is called: phy_power_off() puts the PHY
-PLL and its clocks down, and ufs_mtk_va09_pwr_ctrl() asks the firmware to
-drop the VA09 supply.  If regulator_disable() then fails, the M-PHY stays
-physically off while host->mphy_powered_on is left set, so the next
-power-on attempt bails out through the !(on ^ host->mphy_powered_on) check
-and never powers the M-PHY back up, leaving the UFS host with an unpowered
-PHY (I/O timeouts, controller lockups).
+A subprog can have bpf_fastcall patterns of different length:
 
-Simply forcing mphy_powered_on to false would trade this for two more
-problems.  First, the regulator core drops the consumer enable count only
-after a successful disable, so the count stays at 1, the next power-on
-raises it to 2 and it never returns to zero: va09 is then never physically
-disabled and the devm-acquired regulator would hit WARN_ON(enable_count)
-again on release.  Second, when the power-off fails during
-ufs_mtk_suspend(), the error recovery in __ufshcd_wl_suspend() runs
-ufshcd_host_reset_and_restore() without powering the M-PHY back on, which
-would run against an unpowered PHY.  (Both points were raised by the
-Sashiko AI review of v2.)
+  *(u64 *)(r10 - 8) = r2
+  *(u64 *)(r10 - 16) = r1
+  call bpf_get_smp_processor_id
+  r1 = *(u64 *)(r10 - 16)
+  r2 = *(u64 *)(r10 - 8)
+  *(u64 *)(r10 - 16) = r1
+  call bpf_get_smp_processor_id
+  r1 = *(u64 *)(r10 - 16)
+  r0 = *(u64 *)(r10 - 8)
 
-Since the va09 regulator stays enabled when its disable fails, restore the
-M-PHY power state instead: power the PHY back on through
-ufs_mtk_va09_pwr_ctrl() and phy_power_on() and leave mphy_powered_on set.
-The next power-off attempt then retries the full sequence and the enable
-count stays balanced.
+For each pattern, take the offset just above its highest spill slot: 0 for
+the first pattern here, -8 for the second. Currently
+mark_fastcall_pattern_for_call() keeps the lowest of these offsets in
+fastcall_stack_off, the bpf_fastcall boundary of the subprog, which is -8
+here. check_fastcall_stack_contract() looks only at accesses below the
+boundary, so the last load, at -8, does not switch the rewrite off.
+bpf_remove_fastcall_spills_fills() then removes all three pairs of a spill
+and a fill, and the load reads a slot that nothing wrote, while the
+verifier took it for a slot with the type of R2.
 
-Found by code inspection while reviewing the va09 error paths of the
-driver; the failure has not been observed on real hardware.
+Keep the highest of these offsets instead: every slot of every pattern is
+below it. Start from S16_MIN, the value that says that nothing is
+rewritten. Stop at 0, as min() did, because a pattern in code that never
+runs may end above the frame pointer.
 
-Suggested-by: Peter Wang <peter.wang@mediatek.com>
-Link: https://lore.kernel.org/r/sashiko-outbox-220026@kernel.org
-Fixes: cf137b3ea49a ("scsi: ufs-mediatek: Support VA09 regulator operations")
-Signed-off-by: Xiangwu Lai <laixiangwu@cmss.chinamobile.com>
-Reviewed-by: Peter Wang <peter.wang@mediatek.com>
-Link: https://patch.msgid.link/20261119071611.117-3-laixiangwu@cmss.chinamobile.com
-Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
+Fixes: 5b5f51bff1b6 ("bpf: no_caller_saved_registers attribute for helper calls")
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
+Link: https://patch.msgid.link/adbe7671c30f744adf6682d6431b9d818039cefb.1795462417.git.memxor@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/ufs/host/ufs-mediatek.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ kernel/bpf/verifier.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/ufs/host/ufs-mediatek.c b/drivers/ufs/host/ufs-mediatek.c
-index e4156238f51d9..1053166105139 100644
---- a/drivers/ufs/host/ufs-mediatek.c
-+++ b/drivers/ufs/host/ufs-mediatek.c
-@@ -476,6 +476,16 @@ static int ufs_mtk_mphy_power_on(struct ufs_hba *hba, bool on)
- 		if (ufs_mtk_is_va09_supported(hba)) {
- 			ufs_mtk_va09_pwr_ctrl(res, 0);
- 			ret = regulator_disable(host->reg_va09);
-+			if (ret) {
-+				/*
-+				 * The va09 regulator stays enabled, so
-+				 * bring the M-PHY back up to keep the
-+				 * software state in sync with the
-+				 * hardware.
-+				 */
-+				ufs_mtk_va09_pwr_ctrl(res, 1);
-+				phy_power_on(mphy);
-+			}
- 		}
- 	}
- out:
+diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
+index 7ffd073c08423..91f3caf4fecfd 100644
+--- a/kernel/bpf/verifier.c
++++ b/kernel/bpf/verifier.c
+@@ -17008,7 +17008,11 @@ static void mark_fastcall_pattern_for_call(struct bpf_verifier_env *env,
+ 		env->insn_aux_data[insn_idx].fastcall_spills_num = i - 1;
+ 	else
+ 		subprog->keep_fastcall_stack = 1;
+-	subprog->fastcall_stack_off = min(subprog->fastcall_stack_off, off);
++	/*
++	 * The upper end of the longest pattern: no slot of a pattern is above it. Code that never
++	 * runs may have a pattern that ends above the frame pointer.
++	 */
++	subprog->fastcall_stack_off = max(subprog->fastcall_stack_off, min_t(s16, off, 0));
+ }
+ 
+ static int mark_fastcall_patterns(struct bpf_verifier_env *env)
+@@ -17019,6 +17023,7 @@ static int mark_fastcall_patterns(struct bpf_verifier_env *env)
+ 	int s, i;
+ 
+ 	for (s = 0; s < env->subprog_cnt; ++s, ++subprog) {
++		subprog->fastcall_stack_off = S16_MIN;
+ 		/* find lowest stack spill offset used in this subprog */
+ 		lowest_off = 0;
+ 		for (i = subprog->start; i < (subprog + 1)->start; ++i) {
 -- 
 2.53.0
 
