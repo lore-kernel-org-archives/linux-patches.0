@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387925;
-	b=KwTLOm9bvpz8RzkwiID3mufuFJPjjU/AOR0NDeJ38YBhxO0xeKeCJOXD1QTDbIdiEAkd
-	 o+KxOPw56XNP3hf6x8laxV5Sd8VRjALoHhtPr49vGVdMKN+0zQq2JBn7lFoSENcV8d4Ey
-	 sfLCGmqvdmc7K+CGZuHAxxWcvK7P/fIT029xdqQHoC/LnuG32tuFQTXWl1TzS4YGPuMk4
-	 d+otbuioPl6kPMZHwpPWbnvx9p7alURckthuJu5DOKwAhT20MiuyTm4kpsLvC7yBVP2bw
-	 ijsayBq+aPVUruzvILnmRMu25zmFPX9HAZ9JtdTVqFj95aIcKHKn4tNiCcNE/dkHyng==
+	t=1796387928;
+	b=TzifeQSw8qM+27i/4h0QbXCWodk86MMV+rY0IkT4d0VraXWL1xj1zfxhIBz7wHb3352I
+	 vKHQfiphp7SzXY2cBNVKsiamGNRzTHd7Cy0Zl8tSF9k+0zVVVqNAo7z8Nnkj3rVt6948w
+	 mS2xmYT969Aj/oACHwZzFoA51HMA+qw7UW+9unZGow/npk2W7X43RuciIdQgQTdXk2e9M
+	 PlV192mglZzNAVKy3gS73RwTsybfPT0ziobnWNhGzxudYs4ue7CTh11rsE+fTuXIdP+X4
+	 IgUJs773Q2YQzIVsRoTmmGVl6SSRjpZuIoOml5W81IWL06WgMTUFARW+664UEPsf+Zw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387925;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387928;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=2TRuq1zc0eciUkC0gd6ZGhKBNUNMtKUi0TU0LeWfoK0=;
-	b=UkRjKPxNu5hGZDEBP8hZ185tJUTEMBlJxeQF0WRKhRVgwunlVrA/itB/Tl4QrAI5+c4a
-	 0PiLwv7BYF+Hj2ICrbNSgETOkeBGk8vC/mHmbAzV1cdTCtfwrZZOnQfrMMX2TQTm8znL+
-	 QiOEm9rDTM7ec3K1tJ+B9jjCK+j9t9WyBDIy+enIO+vHaAiVqvv7jG6hF7Gsw5af+5sxb
-	 l9nBYF4H9Mz/1d1g7lZwtPaCSY/2JDHTlOdT7hL7Eh+gxtVUI5Aw3Dy5284lImHLOLTld
-	 icDgdYbtWWnsQYA7latWdiOCjQ8L3NqEWctkOFsUHIj+F8jr/9hUv2BqTV317cnSXfw==
+	bh=k4qs9ssYBfwpMZZ7zMa1d14hg+8jQCUSsvrtes1ipnk=;
+	b=LETOvHqbT28ipLwlLd494THDzQnWAnBaWw2EByb+kH8DVpXiq2tx3h+mMntUSc+/sEuA
+	 A6fNOMBrA81w16Ol3hfBQXZ3ZMVPM0niC7ejLxdt5junF6NzS8YLAZcW+WwQ3KDJH2RyJ
+	 v8rXjlHmJI05b5KVrNY0HWUVUsHJhL0Os+5y26OMjmdoYYHjSD5gVifJLsKLvrWwUV7LB
+	 BThRb7oRVM4AMcl8psreXDoFy1L/B9YkpGVMIrOpBN2JpJuyN9ud9j3dSZp0v7LsYvl8k
+	 lz0uMKqSJYx3+B1z/SjBWkrGIyRlIFojMxmc1hqKYKrzbJAfRH1dP0fCP0Y796Rdh7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JecKaaTy;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oXkQQC8b;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A399606A322;
-	Fri,  4 Dec 2026 12:38:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28E63606A32C;
+	Fri,  4 Dec 2026 12:38:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JecKaaTy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F39DA1F000C2;
-	Fri,  4 Dec 2026 12:38:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oXkQQC8b
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9BC171F000C2;
+	Fri,  4 Dec 2026 12:38:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387925;
-	bh=2TRuq1zc0eciUkC0gd6ZGhKBNUNMtKUi0TU0LeWfoK0=;
+	s=korg; t=1796387928;
+	bh=k4qs9ssYBfwpMZZ7zMa1d14hg+8jQCUSsvrtes1ipnk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JecKaaTypdfdZ3PfsAKUex0m/S6RedM7BmJecfELvy7jaUFcua6XndZXMNBSHmxTk
-	 Gm8Zrs5HCh/iZToSK+FgxDx215Rtf9/72NK88c0ikYYsX/W6XG+SNTzmZsR3X/SqGm
-	 xxFLupivY277eDhw0wGJ/1E2fTymYjf3vlkNFNEA=
+	b=oXkQQC8bDYXpcSQNGllMupV9NKsc9ln4ekdVNrDf+kQhmbTGyRjeSM9gJcAXNKRxy
+	 UOAGso5kgCle7JYS466uF1e3OtR7GVvAfFTvftXtiE7bSeL2o+1hV9vR7ENKq9z2wK
+	 ioCj/q6Gh482IIXcTQk4h5MbIt0nIe3YTRAVlB+w=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0415/1059] bpf: Dont take an extension for a writable raw tracepoint program
-Date: Fri,  4 Dec 2026 18:59:06 +0900
-Message-ID: <20261204100655.087554784@linuxfoundation.org>
+Subject: [PATCH 6.1 0416/1059] bpf: Dont let an extension reach further into the context than its target
+Date: Fri,  4 Dec 2026 18:59:07 +0900
+Message-ID: <20261204100655.114308129@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,49 +69,62 @@ Content-Transfer-Encoding: 8bit
 
 From: Alexei Starovoitov <ast@kernel.org>
 
-[ Upstream commit 7fe348f18b37b3f4c8beb981ef3f84564047380a ]
+[ Upstream commit fcbfa99aa657627528b75e7dc1023bcb0b84e558 ]
 
-bpf_probe_register() compares max_tp_access of the program that is
-attached with the size of the buffer that the tracepoint lets programs
-write to.  An extension of that program, or of one of its global
-functions, gets the same context and the same pointer to the buffer.  What
-it accesses is noted in its own max_tp_access, which nobody looks at.  So
-it reads and writes behind the buffer, of a tracepoint that may have none:
+How large the context of a raw tracepoint, tracepoint or syscall program
+is depends on what the program is attached to, or is run with.
+bpf_probe_register(), perf_event_set_bpf_prog() and the test runs compare
+that with max_ctx_offset of the program.
 
-  BUG: KASAN: stack-out-of-bounds in bpf_prog_5843f2b820eb4929_tr26_ext_far+0xf4/0x10c
-  Write of size 4 at addr ffffc90000d8f894 by task wext/103
+An extension of the program, or of one of its global functions, gets the
+same context.  How far it reaches is noted in its own max_ctx_offset, which
+nobody looks at.  On a tracepoint with one argument it reads the stack
+behind the arguments, in a test run the memory behind the context, or
+from NULL if there is none:
 
-Refuse such extensions.
+  BUG: KASAN: stack-out-of-bounds in bpf_prog_954b5d2051843629_ts28_ext_far+0x7e/0x113
+  Read of size 8 at addr ffffc90000def7b8 by task ts28/104
+
+  BUG: KASAN: slab-out-of-bounds in bpf_prog_954b5d2051843629_ts28_ext_far+0x7e/0x113
+  Read of size 8 at addr ffff88810712c3e8 by task ts28/104
+
+Refuse to attach an extension that reaches further than the program which
+it extends.  A program that leaves the context to its extensions has to
+touch as much of it as they do.
 
 Fixes: be8704ff07d2 ("bpf: Introduce dynamic program extensions")
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261017163745.3341787-29-alexei.starovoitov@gmail.com
-[ sashal: Context-only difference: the hunk's anchor lines for the packet-data-change feature are absent, so the check is inserted as the last statement of the extension-program block after the JIT check. ]
+Link: https://patch.msgid.link/20261017230950.802052-3-alexei.starovoitov@gmail.com
+[ sashal: dropped the missing kprobe_write_ctx context from the conflicting hunk, leaving only the commit's own 13-line max_ctx_offset check before bpf_link_prime() ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/bpf/verifier.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ kernel/bpf/syscall.c | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-index 2cbf43f3149ed..3e2865e0dc80b 100644
---- a/kernel/bpf/verifier.c
-+++ b/kernel/bpf/verifier.c
-@@ -15231,6 +15231,15 @@ int bpf_check_attach_target(struct bpf_verifier_log *log,
- 					"Extension programs should be JITed\n");
- 				return -EINVAL;
- 			}
-+			/*
-+			 * How much of the buffer of the tracepoint is used
-+			 * is checked for the program that is attached to it.
-+			 */
-+			if (tgt_prog->type == BPF_PROG_TYPE_RAW_TRACEPOINT_WRITABLE) {
-+				bpf_log(log,
-+					"Cannot extend a writable raw tracepoint program\n");
-+				return -EINVAL;
-+			}
- 		}
- 		if (!tgt_prog->jited) {
- 			bpf_log(log, "Can attach to only JITed progs\n");
+diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
+index 93d9326482245..2dd4290177808 100644
+--- a/kernel/bpf/syscall.c
++++ b/kernel/bpf/syscall.c
+@@ -3187,6 +3187,19 @@ static int bpf_tracing_prog_attach(struct bpf_prog *prog,
+ 		tr = prog->aux->dst_trampoline;
+ 		tgt_prog = prog->aux->dst_prog;
+ 	}
++	/*
++	 * The size of these contexts depends on what the program is attached
++	 * to, or run with. That is compared with max_ctx_offset of the program,
++	 * and nobody looks at the one of its extensions.
++	 */
++	if (prog->type == BPF_PROG_TYPE_EXT &&
++	    (tgt_prog->type == BPF_PROG_TYPE_RAW_TRACEPOINT ||
++	     tgt_prog->type == BPF_PROG_TYPE_TRACEPOINT ||
++	     tgt_prog->type == BPF_PROG_TYPE_SYSCALL) &&
++	    prog->aux->max_ctx_offset > tgt_prog->aux->max_ctx_offset) {
++		err = -EINVAL;
++		goto out_unlock;
++	}
+ 
+ 	err = bpf_link_prime(&link->link.link, &link_primer);
+ 	if (err)
 -- 
 2.53.0
 
