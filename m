@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382548;
-	b=ezsJTpb4YaVyvvlycvNgfSU/72fSWoTUwO/B5WW07yp3QceBgm0faIg7DxEj1rCBn/CS
-	 YNatr2H4QfJmxN1RGgASBgsh6A/4xy3aaS+KJGQKnbpOeMZgQwF3b9RR3+juQZU7fCRgb
-	 t3YQQVrk3jTResPMVHiwTRyQFmIuuaoPz+KnuKirPuiFEflN1LCv6B4Xp7rKlEbyW1Tf8
-	 VEe8GN0OD8FIXiy3ZEnP62pjamm3bRsaykyJiQ8X6u3yYdEIt242YmnKVB+JlxjLe8vcl
-	 LZLsWCWNnXP/Us9naz9sBsYLSmpJMhC4KFdt91RUrfPORcb2mJ+Wst8l/zemVUGUI5Q==
+	t=1796382551;
+	b=cR4ksLhSytOhJjc82m3oDS4Sljh/Px7qPU8M+ZD2gMDwQ8qxLyiFrVw6H6P8G08OM0RH
+	 6dqxTVWRoQXwLGZjRXTcEoTvCZ8+GpwbdmJ2vSHn5tr/pbMa1r7j1iHQ0z4sXIRg1EbCs
+	 jWU6K8zGhXw0SPv9ZfnjYs5fMtfQNkUWg6y3Rl+VRLpjk7ojKeiGw08lr7HZvE6oatV3D
+	 cEJD0pEozTG0wgK+X3xzWDsZ11Z2mwzoRvFsiySo0MRCDcM3QpA7nGdZgxiBoeMsA/yv8
+	 h3juQocwvo9vj3cVVGl2pg5iI8WACra/euNq9kpvmduIGBCMQ7SNYtsK+P7bGMMytvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382548;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382551;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=BnaSgML9DJ4xfnQ8l6jsv/QXbf/dZZO4jaC9X34ttWc=;
-	b=S3ZX0fhFJn3/0GH7TxjrlcdaFz/8uag/OCt63HPJA3InjdSZZczc35SIenP/FXRSFWa7
-	 BMFlA6GSdpeirSgso2cnJkb+GOlkSA2ioI8R7vnOLa9Y3Ou+GXd9zKbqegtKLpBTOPrf/
-	 Ghexz6QlBZs2uTjz1fWhVpzo4Bn+WqcRZz8hT9KK7oHH/kCwnghSIQFXlSvbHA8JNGyPi
-	 hrSmrtOvAROuJLkqr+FdNYi161xguece1Wfl1BlLhklkxY7hcgwbLIlaa8+eVa72l71Dl
-	 Jd8mI630Izd021BnXUCtKAbieP6yA4QBga4xrIQLAvh5XiZDM/YdrYw/lF6CoFN3K6w==
+	bh=851GU/YVQiJdW5p08Sgvixs+NGUZiKeRZ6yf0P6MLFU=;
+	b=0sc+7jyEn3Psw1QKr/v7vmErStpgsCVe8Yitu9x/joMeVn5mL4jv6rliCBpYyFmwK8rk
+	 s2MhL02Osgq1jCiETFF1jvFK8xqlpGqnMMz3jLinT8z58PvxTljKb/CZtjX1UBfbmvFWn
+	 i5T0Kt7n+o5DquapPErniDHhnqYew2Pupa6sMkfM9YWa8T2MD3PQuOAdtp9l+Hy5gruY0
+	 afjphqAO8vCMDEh7JsZmPq3Is0Bdgs1QCIL3BpfHoT48cawKJ4+9XB7+XfpNXcuW1dNhk
+	 nMHpWKBJMLmNoKAwDjsEiQgZfWIw6JeTSvHj/RU9O3EPAeo8hoUK6UjfubOQQehORVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="F3/1gotM";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NMZCFTrW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7D05606A330;
-	Fri,  4 Dec 2026 11:09:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1088C606A338;
+	Fri,  4 Dec 2026 11:09:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=F3/1gotM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3EF951F00897;
-	Fri,  4 Dec 2026 11:09:08 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NMZCFTrW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7EFE71F000C2;
+	Fri,  4 Dec 2026 11:09:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382548;
-	bh=BnaSgML9DJ4xfnQ8l6jsv/QXbf/dZZO4jaC9X34ttWc=;
+	s=korg; t=1796382550;
+	bh=851GU/YVQiJdW5p08Sgvixs+NGUZiKeRZ6yf0P6MLFU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=F3/1gotMmu9FSRjVjIkqpp1dK7YfCSHLpWUOa7WM5hocrzc/Hu2ycz87UBC57tFx/
-	 Lw6a5FU2DX43IGHLdIX11OxG8HCEQdUd9W5JVoSlV5YYlHzOJc1bQVn8Gm+woadFp2
-	 nXWmXz+Bs73oAvj9gtD70hGiZMW0GPqwtNtQslrk=
+	b=NMZCFTrW8Gj1wXbqs7nrx0uM3m2Gz2a//UoUiZSpqBirhWnDr4bSjqA4C7kTK5oCB
+	 6M5ldg22VEOBhNv2xPFP/h1LRd1WE5VYFQu8NohxjLANr+cEjsJ6/NL/JEOq6GIrxo
+	 eIP2zA7YkPo5MMvCclybGYbgf9p3rA8xIiM8w9f0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Rosen Penev <rosenp@gmail.com>,
-	Guenter Roeck <linux@roeck-us.net>
-Subject: [PATCH 6.18 449/703] hwmon: (dell-smm) Reject out-of-range pwm values
-Date: Fri,  4 Dec 2026 19:05:48 +0900
-Message-ID: <20261204100639.738584548@linuxfoundation.org>
+	Nathan Chancellor <nathan@kernel.org>,
+	Stefan Wahren <wahrenst@gmx.net>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Jakub Kicinski <kuba@kernel.org>
+Subject: [PATCH 6.18 495/703] qca_spi: Avoid unsequenced accesses to jiffies in qcaspi_netdev_tx_timeout()
+Date: Fri,  4 Dec 2026 19:06:34 +0900
+Message-ID: <20261204100640.973902728@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -67,45 +69,54 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Rosen Penev <rosenp@gmail.com>
+From: Nathan Chancellor <nathan@kernel.org>
 
-commit 7494b0c50c9fcd9f9f5235777bb506dd45676557 upstream.
+commit 695d0824cb6b27ff1a1cdeabb2d5138f00b15251 upstream.
 
-dell_smm_write() scales the value written to pwmN with
+After a recent improvement in clang to warn on unsequenced accesses to
+volatile variables [1], an instance appears in
+qcaspi_netdev_tx_timeout(), which can break the build with
+CONFIG_WERROR=y / W=e:
 
-	DIV_ROUND_CLOSEST(val, data->i8k_pwm_mult)
+  drivers/net/ethernet/qualcomm/qca_spi.c:805:16: error: unsequenced accesses to volatile qualified 'jiffies' [-Werror,-Wunsequenced]
+    805 |                     jiffies, jiffies - dev_trans_start(dev));
+        |                     ~~~~~~~  ^
 
-before clamping the result to the valid fan states. The rounding adds
-i8k_pwm_mult / 2 to val first, which overflows for values near
-LONG_MAX and wraps to a large negative number. That is then clamped to
-0, so writing a huge value turns the fan off instead of running it at
-the highest speed. With the default fan_max of 2, writing any value
-from LONG_MAX - 63 up to LONG_MAX selects fan state 0.
+Per C11 5.1.2.3.2, accessing a volatile object is a side effect. Per C11
+6.5.2, unsequenced side effects on the same scalar object are undefined
+behavior. Per C11 6.5.2.2.10/12, the evaluation of arguments in a
+function call is indeterminately sequenced, meaning any side effects in
+the arguments are unsequenced.
 
-The pwm range is well defined, so return -EINVAL for values outside
-0 to 255, as is the convention for pwm attributes.
+Printing jiffies on its own is not that useful for debugging transmit
+timeouts, so get rid of it to clear up the warning.
 
-Fixes: e7f5f275c62a ("i8k: Implement hwmon based fan speed control")
 Cc: stable@vger.kernel.org
-Signed-off-by: Rosen Penev <rosenp@gmail.com>
-Link: https://patch.msgid.link/20261118040417.19049-1-rosenp@gmail.com
-Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+Fixes: 291ab06ecf67 ("net: qualcomm: new Ethernet over SPI driver for QCA7000")
+Closes: https://github.com/ClangBuiltLinux/linux/issues/2197
+Link: https://github.com/llvm/llvm-project/commit/955715460eaf9188c241c74750637fc82dfcc423 [1]
+Signed-off-by: Nathan Chancellor <nathan@kernel.org>
+Acked-by: Stefan Wahren <wahrenst@gmx.net>
+Reviewed-by: Nick Desaulniers <ndesaulniers@google.com>
+Link: https://patch.msgid.link/20261115-qca_spi-wunsequenced-v2-1-8cf32f12d546@kernel.org
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/hwmon/dell-smm-hwmon.c |    3 +++
- 1 file changed, 3 insertions(+)
+ drivers/net/ethernet/qualcomm/qca_spi.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
---- a/drivers/hwmon/dell-smm-hwmon.c
-+++ b/drivers/hwmon/dell-smm-hwmon.c
-@@ -1045,6 +1045,9 @@ static int dell_smm_write(struct device
- 	case hwmon_pwm:
- 		switch (attr) {
- 		case hwmon_pwm_input:
-+			if (val < 0 || val > 255)
-+				return -EINVAL;
-+
- 			pwm = clamp_val(DIV_ROUND_CLOSEST(val, data->i8k_pwm_mult), 0,
- 					data->i8k_fan_max);
+--- a/drivers/net/ethernet/qualcomm/qca_spi.c
++++ b/drivers/net/ethernet/qualcomm/qca_spi.c
+@@ -801,8 +801,8 @@ qcaspi_netdev_tx_timeout(struct net_devi
+ {
+ 	struct qcaspi *qca = netdev_priv(dev);
  
+-	netdev_info(qca->net_dev, "Transmit timeout at %ld, latency %ld\n",
+-		    jiffies, jiffies - dev_trans_start(dev));
++	netdev_info(qca->net_dev, "Transmit timeout, latency %ld\n",
++		    jiffies - dev_trans_start(dev));
+ 	qca->net_dev->stats.tx_errors++;
+ 	/* Trigger tx queue flush and QCA7000 reset */
+ 	set_bit(SPI_RESET, &qca->flags);
 
 
