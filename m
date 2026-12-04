@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389170;
-	b=vYXydjT1Okw1+9Ns175pSKRcVRTu3dKofCSgPnNgfAmIc9brrumSHu6FY2+In6JrfBYD
-	 p/54ofTR+AUJci4fbOo/eY/pc1JAvdw+8RSmK7qU7TzQhK/XyPjcrLM9YZahZckPDKQUF
-	 Au35PWXBWRHc18AWSgbbaOzJ0eaWbFtTwyvd86h6Z9uFIZ38+pXKjtCT0OJXmL/7KnDys
-	 Xmcly9+Om8U9O46hOyqUVECQfqb5e9dsaK2kDyyEdb/Pcl0z4DdtSOP5t3/ZET8fXp0Ia
-	 KkF5S/QYoVY/D6eXaNGZS5uMCIvRjD4UD0TUidwussdQX5uk1BCJLyAl0o9TrjaD9Mw==
+	t=1796389172;
+	b=FGkFwH4liGS7gAqcU5qTX067n5OlaUiy0KVsf3RHR2E1gNIa0YqYRjmqOi2QY4O/GsP+
+	 NWhYzsmE6XXKLbuFmHn7l6UKs+RHdtzberwa6EWjq+iuT7FifqnUUmJFKIoUMM8OzYJ3P
+	 wuZCmDpkUSQWnuyqV81CAYHMnzjyQM4zhjHrGuYJ6uRSk8it/Cp+Aq/mrx+jBnPs6k/we
+	 /wDLkmFab/gY39/VTBHoulrh6nSBEXEf622d3FQkTaGFkb+HfVv9mHuyhiJagEf4Ivi9X
+	 /N8IWcNMh7ViGodvslqM+NY3z6pENmua0eNT6EWW98ZplhDyQ8nsJSSiXo07mGVD1hQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389170;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389172;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=2WS+kfDFsu10aDIUwqLDQM/2HtJpfTkOTD6QurMKJyo=;
-	b=Sds4dgxe5bKXr1jIRzzlHnx8dMTyaJ6om4MhLCxetlxgVQSkrR/sa248o27+H5HqJpFm
-	 DsQI82qetPGhD/6aAgn4soGCz5QDz8H66r8h82rM05oLGs/yFhCAm6bRnTv54Y/V+vsCo
-	 FwVvzKJa+JygQsD8QubYj3xiVt25ujHlxIyV4/ZPl3DZHjPKS5C5nyrpLbYyV9J+kGw8i
-	 d4PK/b+lcLTSNQc6EvL/RSVDKGf6ClKZ0wIzM6s8gzY0bzyUn9jDiO0dZLcwkwmaEVSuf
-	 Y8w4K3JrUxyYCHPmo3sD5F/FOHGSwBY6RR8oIqI9f6rs/qY/Dz/oCXJ24qRMiS8oNDQ==
+	bh=UmaWqmjP1WqQ8kcYZMWs5qTzZRxi2LpNNkfq28GGl9g=;
+	b=P69mYFqDbpkTOti4sXjcOYTEOorkoyO0Jpe+r8qMIUZca9e0ZsBVKv8ADQXtzitZ+umG
+	 GESvEF0OPCE2knvAlSdVH9UdawxXrNKBeqktX+mgTuD2dDtk0mOZ0FRfX9yExL+/Syxef
+	 iP98ulmFTEApqa/JP2jvo4739tgKkjgq/8h9JCX1uvAeUnmouHTvE6Mu2IUBE2TR2V2xQ
+	 mdUZnQkcz9/OBVjNg7vW73upjbec8D/S7Hliu8x1w9BefBSvHP7sXpzokitSIPSHtFgMh
+	 Ty6VNuBRlWNcXiXxZPw+cpzNIOF6SU4AmcUVDnt5TR46y+pH7t/0XFKlZnC8fu0e6hw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YQz8pa34;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cbapBeUu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 531D4606A32C;
-	Fri,  4 Dec 2026 12:59:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 596EB606A322;
+	Fri,  4 Dec 2026 12:59:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YQz8pa34
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 718F51F000C2;
-	Fri,  4 Dec 2026 12:59:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cbapBeUu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4B761F00897;
+	Fri,  4 Dec 2026 12:59:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796389169;
-	bh=2WS+kfDFsu10aDIUwqLDQM/2HtJpfTkOTD6QurMKJyo=;
+	s=korg; t=1796389172;
+	bh=UmaWqmjP1WqQ8kcYZMWs5qTzZRxi2LpNNkfq28GGl9g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YQz8pa34e52JkbNg0rXtrvSbwongm7v3uEmp+5E/+CZYgAwetYvs0gUbmwqZcFCak
-	 yvXAfNcFOhfPoa5q7wqbgUWOwtddyKqs2vI4nJNdFazptGI8Xvc1kwM/Dd8Q1iGS6n
-	 MggksVhhOjOWUzZofuWYoQtahmfAe7H5oH63aF1U=
+	b=cbapBeUu8YRG2DXK8Yf7WQzGAEbjDeBpRa6oNEGQPanwZGwytkwz/My12XUTWm3H4
+	 eyckWLluQWi0GgoIAz1g3UYzZ//TaEJfYT3lkRn7nrJfKsKJgejPOn4vkzlVCjvizO
+	 ns31eNIKKaIEU7yT+ZIsJYeTFLlu6KhX479ljtBQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Zhu Jun <zhujun2@cmss.chinamobile.com>,
 	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0849/1059] tools: gpio-hammer: Accept the maximum number of line offsets
-Date: Fri,  4 Dec 2026 19:06:20 +0900
-Message-ID: <20261204100706.021879481@linuxfoundation.org>
+Subject: [PATCH 6.1 0850/1059] tools: gpio: Preserve device listing errors in lsgpio
+Date: Fri,  4 Dec 2026 19:06:21 +0900
+Message-ID: <20261204100706.046609957@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -70,38 +70,45 @@ Content-Transfer-Encoding: 8bit
 
 From: Zhu Jun <zhujun2@cmss.chinamobile.com>
 
-[ Upstream commit 0b3f1876d6db7fad0391ce714b315269b0dd5758 ]
+[ Upstream commit 809117fc28453aafa7164ad45ea853f900974d08 ]
 
-The offset count is incremented for every -o option, but the final
-check rejects the maximum itself and reports one extra offset. Only
-reject counts above the maximum and report the actual count.
+When no chip is selected, lsgpio breaks out of the directory scan on a
+list_device() failure, then unconditionally resets ret to zero. A chip
+that cannot be opened or queried is therefore reported as success.
 
-Fixes: d1ee7e1f5c91 ("tools: gpio-hammer: Avoid potential overflow in main")
+Initialize ret to zero before scanning instead, so an empty scan still
+succeeds and errors from list_device() reach the caller.
+
+Fixes: 6d591c46bce0 ("tools/gpio: create GPIO tools")
 Signed-off-by: Zhu Jun <zhujun2@cmss.chinamobile.com>
-Link: https://patch.msgid.link/20261120061827.98066-1-zhujun2@cmss.chinamobile.com
+Link: https://patch.msgid.link/20261120062053.98356-1-zhujun2@cmss.chinamobile.com
 Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- tools/gpio/gpio-hammer.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ tools/gpio/lsgpio.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/tools/gpio/gpio-hammer.c b/tools/gpio/gpio-hammer.c
-index 54fdf59dd320d..62d346b67d46e 100644
---- a/tools/gpio/gpio-hammer.c
-+++ b/tools/gpio/gpio-hammer.c
-@@ -159,10 +159,10 @@ int main(int argc, char **argv)
+diff --git a/tools/gpio/lsgpio.c b/tools/gpio/lsgpio.c
+index 52a0be45410c9..de2eccc134796 100644
+--- a/tools/gpio/lsgpio.c
++++ b/tools/gpio/lsgpio.c
+@@ -205,7 +205,7 @@ int main(int argc, char **argv)
+ 			goto error_out;
  		}
- 	}
  
--	if (i >= GPIOHANDLES_MAX) {
-+	if (i > GPIOHANDLES_MAX) {
- 		fprintf(stderr,
- 			"Only %d occurrences of '-o' are allowed, %d were found\n",
--			GPIOHANDLES_MAX, i + 1);
-+			GPIOHANDLES_MAX, i);
- 		return -1;
- 	}
+-		ret = -ENOENT;
++		ret = 0;
+ 		while (ent = readdir(dp), ent) {
+ 			if (check_prefix(ent->d_name, "gpiochip")) {
+ 				ret = list_device(ent->d_name);
+@@ -214,7 +214,6 @@ int main(int argc, char **argv)
+ 			}
+ 		}
  
+-		ret = 0;
+ 		if (closedir(dp) == -1) {
+ 			perror("scanning devices: Failed to close directory");
+ 			ret = -errno;
 -- 
 2.53.0
 
