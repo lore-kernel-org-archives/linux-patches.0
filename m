@@ -1,51 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386603;
-	b=gGtawBvbR1s2Im38b/FXMTjFxmnefiFy8GakazjpFwwF9ZroiQkeY89/O/zdR5Ubogod
-	 5msSuR3JmV5cZLt/+LsfGx84cveT3xWJ/DmO1ghvTa938AQWNUOjBcGeq7K7rbWyDHiHe
-	 yotVpudqf50dQUhANIzB/jE49qLCzryGWwaA1YabGEbB7zcZzQl26vhEE5kX4nlqdPvPL
-	 erw0pGWycST+hHlO2mvaz9O+S7yF9p0APFAWGovGfghh6KNxXDJuaEw1M6fHpw3bX93pI
-	 RvJG6nabzS7NClX8vPetdxF8wocUhj5t8pZo1YgeYq1fnl5F5enaB70pai8AWbA4iaQ==
+	t=1796386604;
+	b=rkZHUjIh+DWIlprjUbDD2oG7301nYR2Zkk/gjcFuOlGKlwvtO02+uqN0e8+T8gThi6w3
+	 hzSTjGI+GM3HlQ5rCGTOmjEutkA28O82UyvTbb19xKQToGi6+sDO9Sren/e/I3gLglMTI
+	 zNIb1d4I5ABbuUKUgOBA+aR2KYOct2oCPIjH2geduvccXxligwZEMNyT5Uu3HXqiTH1Ma
+	 1bkxY90UpRQSpWdo3miXccwCw7OfLST6EXdlUbEeZFweOAotAv1hOiPgQ8zQHFsHTQeCC
+	 XfAKnNj9bD/x9VW93/gD7hy9Qpo8knkByrw3wlrruQb/qrXyTZmZj/mCeqUoOOrkdgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386603;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386604;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=oEJ3XAhseJZOrTz2v4LSAMY5MMobO1PcqFgnSTzw7lc=;
-	b=s+5x14VmQJg/+Gll/Yasmoqo416kHplDO2cxtRWbieuFABXXxvzBMCL/daLwxbX18mJv
-	 trDHuSidUF6N0UwbeNP1svcAM6GRnIlv5XXL0qHK/A2vCIHSXnEQYzgYsJw786UfF+HY3
-	 ocDFIUHrsvcUKAbgb2HKnLjbGzpXdWEFqIQkiIwwwZrjtFHfoUVreW3AaoIQwDFKwowLO
-	 Eb0qzHxm9ELQC0CsPZ9iGL2Sf0M0IhBgIEdEzcwAFwNYGPX5fCxzYpC7rUqR/6K4Jm8SE
-	 yoGH220+vgNlQ2cTJmuckuIqSphoqjiZQ+MNr4fkeTeOfIccmeqAfljU2ueLg4QFAsg==
+	bh=u59TRLRPakPg4z8fnS/F5iQ/d9/AIhndZZhSqnlaI58=;
+	b=YshmSZeRiBT3DkZEcWNoBkfDCsqMmOGoPmAJSbfWUZdpQ1b9JSEQdLwd78kOvCnrUTQz
+	 0gTI+kH7/J66UHfqq0CQeOzD1dt9hksRBzT4I8hxr7qyTdtpRpOSsPG6UqblnHZJGemft
+	 +/k2FS41Pfg3zLd9VJwAJB1+e3v34FEV45kV1PRu/fCnVBsO71YMNrQDkp2o/9Ijg5Vlc
+	 77oIvM8vPurrR1M4/A0gbO41IBn9e0b9J+x0VF8/abhHDITL9RYMPi/18ky5bnJ5qeXgq
+	 WXQubsTNhvQvSUAb0iur+54HrrdbL8M5+qJU3a4ZdsDjfBI4NL+mxM4ie5SChbV4Qfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="0NS1Q/N5";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=C+38SRlu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E00D4606A32C;
-	Fri,  4 Dec 2026 12:16:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5746606A32C;
+	Fri,  4 Dec 2026 12:16:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0NS1Q/N5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAE381F000C2;
-	Fri,  4 Dec 2026 12:16:41 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=C+38SRlu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E36A21F000C2;
+	Fri,  4 Dec 2026 12:16:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386602;
-	bh=oEJ3XAhseJZOrTz2v4LSAMY5MMobO1PcqFgnSTzw7lc=;
+	s=korg; t=1796386604;
+	bh=u59TRLRPakPg4z8fnS/F5iQ/d9/AIhndZZhSqnlaI58=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=0NS1Q/N53YqVQ4OepoiXOznesHmqLUrvy4YlKxhYaTCVivk2bf5XQkj6tByxC+o8k
-	 8Wrm7tG2q1k4Bcv/eo0AJTxW1/G8CheuAuOffARmoU7uZRMESkP58G6DCJE3LM/3/z
-	 TPRXWJkxSE6HPVy2gF6fb2SMc8Y3GuEOfs7khvxo=
+	b=C+38SRluwKrkVP2mJ5TWPcQ5Qe5je9wO5IHX38AiKX1ipmXdpM6YpWlS39YDEiXlp
+	 mIrgtMBRdWKVtzaMPDCobcsnXBJ8TTx2lqdHxq4ihGTJ7nESe3f5C9W01lIjZE62j8
+	 nIlLascjZMPUofxKEMnX6AuARBpDj52kF5b9sCJU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
 	Miklos Szeredi <mszeredi@redhat.com>
-Subject: [PATCH 6.6 1034/1167] fuse: fix possible UAF in fuse_direntplus_link()
-Date: Fri,  4 Dec 2026 19:07:41 +0900
-Message-ID: <20261204100729.132120047@linuxfoundation.org>
+Subject: [PATCH 6.6 1035/1167] fuse: limit name size in listxattr
+Date: Fri,  4 Dec 2026 19:07:42 +0900
+Message-ID: <20261204100729.160479915@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,79 +68,29 @@ Content-Transfer-Encoding: 8bit
 
 From: Miklos Szeredi <mszeredi@redhat.com>
 
-commit 9191c2c1a76a759ac97be72481fdd4f9e920c902 upstream.
+commit 7f7b822d09c5590defcc61a37ffbd5a3533ed518 upstream.
 
-In fuse_direntplus_link() a use-after-free occurs on struct fuse_inode when
-linking a newly allocated in-lookup dentry during FUSE_READDIRPLUS
-processing fails inside d_splice_alias().
+Limit the size of names to XATTR_NAME_MAX.  Return -EIO to the listxattr()
+caller if the server exceeds this limit.
 
-When d_in_lookup(dentry) is true, fuse_iget() returns an inode with an
-incremented reference count and fi->nlookup, which is then passed to
-d_splice_alias(). Inside d_splice_alias_ops(), if the directory inode has
-an existing alias and splicing fails with -ELOOP in d_ancestor() or -ESTALE
-in __d_unalias(), the function drops the alias reference via dput(new) and
-unconditionally consumes the caller's inode reference via iput(inode)
-before returning the error pointer.
-
-If the existing alias is concurrently unhashed and dropped, iput(inode)
-drops the final inode reference and evicts the inode immediately via
-fuse_evict_inode(), sending a FUSE_FORGET request for fi->nlookup and
-freeing struct fuse_inode via RCU. Because fuse_direntplus_link()
-subsequently checks !IS_ERR(inode) outside an RCU read-side critical
-section, it dereferences the freed inode to acquire fi->lock and decrement
-fi->nlookup, and its caller parse_dirplusfile() then invokes
-fuse_force_forget() on the error return, issuing a duplicate FUSE_FORGET
-request to the server.
-
-Fixes: b8bd342d50cb ("fuse: nlookup missing decrement in fuse_direntplus_link")
-Cc: stable@vger.kernel.org #v6.6+
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-0a00a32c-3732-46fe-9cdb-3c67a11903cc
+Fixes: 92a8780e1136 ("[PATCH] FUSE - extended attribute operations")
+Cc: stable@vger.kernel.org
 Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/fuse/readdir.c |   20 ++++++++++++--------
- 1 file changed, 12 insertions(+), 8 deletions(-)
+ fs/fuse/xattr.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/fs/fuse/readdir.c
-+++ b/fs/fuse/readdir.c
-@@ -238,9 +238,13 @@ retry:
- 		inode = fuse_iget(dir->i_sb, o->nodeid, o->generation,
- 				  &o->attr, ATTR_TIMEOUT(o),
- 				  attr_version, evict_ctr);
--		if (!inode)
--			inode = ERR_PTR(-ENOMEM);
-+		if (!inode) {
-+			d_lookup_done(dentry);
-+			dput(dentry);
-+			return -ENOMEM;
-+		}
+--- a/fs/fuse/xattr.c
++++ b/fs/fuse/xattr.c
+@@ -96,7 +96,7 @@ static int fuse_verify_xattr_list(char *
+ 	while (size) {
+ 		size_t thislen = strnlen(list, size);
  
-+		ihold(inode); /* d_splice_alias() eats a reference */
- 		alias = d_splice_alias(inode, dentry);
- 		d_lookup_done(dentry);
- 		if (alias) {
-@@ -248,15 +252,15 @@ retry:
- 			dentry = alias;
- 		}
- 		if (IS_ERR(dentry)) {
--			if (!IS_ERR(inode)) {
--				struct fuse_inode *fi = get_fuse_inode(inode);
-+			struct fuse_inode *fi = get_fuse_inode(inode);
+-		if (!thislen || thislen == size)
++		if (!thislen || thislen == size || thislen > XATTR_NAME_MAX)
+ 			return -EIO;
  
--				spin_lock(&fi->lock);
--				fi->nlookup--;
--				spin_unlock(&fi->lock);
--			}
-+			spin_lock(&fi->lock);
-+			fi->nlookup--;
-+			spin_unlock(&fi->lock);
-+			iput(inode);
- 			return PTR_ERR(dentry);
- 		}
-+		iput(inode);
- 	}
- 	if (fc->readdirplus_auto)
- 		set_bit(FUSE_I_INIT_RDPLUS, &get_fuse_inode(inode)->state);
+ 		size -= thislen + 1;
 
 
