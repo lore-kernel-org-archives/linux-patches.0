@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383475;
-	b=jjTq62QA6id2sgMXjl2RyW+I3VukWsKL0L9GN1JeqtzRJ/5cKxX25IwSe+Ug1LjPQ9R5
-	 UW+BTEqSvv6b3bXQNuO3VqTxeEx24IwhYlNNxVScKKOiEB0AZE1gEyk5n/tcaZktRNBiR
-	 P8VDAma9l/mDlzfwNNndU+C21v9NGCgcpjyBVtXyV1rr+GhMKWCWb6WMgezMmGVdYZUoz
-	 RT8Ejt2QHrpMgZDpAUoRzBxaKWQcvMMCaAAJLBkRts66tG6pvVD9/t5TVY2SVIYrphBE0
-	 PhhRWssmEkV44qN/Iwo9bEgcXUgRxKwNIVlIVu52EQC1pSCFs5MDJNdri24blaI0Ehw==
+	t=1796383478;
+	b=jL9U0hfOaDmIO7dCgprsUUGNNL1sVLNmdFbd7xgKF5UWvC/M49ZHfwaqjHHLq/lkiS0q
+	 NzqKdciCXpK1g2qXG6hotLZ3yPjyGZzDLGafE1+xlITVboURQ8jNPzQ3MSxV24Y6JfUuM
+	 boyhl/6P3gBzCydIyTjhNIE4vB7zaj482OuxI1hlYe9UCh6fUd1DOV+e/OKE0dPmR4Fr9
+	 6HvXhs3AeT7+9sJSIpKyAM1syrrAeL5gQpqpIKC3oqwZraxr5Z3qTOuwF12pPVekFmRYT
+	 8+a1O1XzpYYfZ7PFhYOe3OxIY3j3Ybl7UOUI1Ua8KU5sfY+uELc4wdThpGGA3CWW6Pw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383475;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383478;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=AXv/pI9zLNXh2L8YF1nJ3vO0liY9BTiIuoEGF14et60=;
-	b=CJa+RRS/FIcmJu0FH7fx/xke82QEfiVwMAgD26CWgAnf/UgcGJOwiaDbSizc7WyKYHsW
-	 wJsbo+Yqv47z96NAu/ab+WJMeOp1bvYfotEnUzhUQV5P9Ag/N5SC8RGAqR5abeOsYnn1n
-	 rm44ZzPpBoINjacqY4AseWaGqajjyDaRjWVdWU/MK3B+Wj3WPZGktXwO1eqwEnBwILgh2
-	 Qj4U3UQLkCorubz4aUy58EwQzcaNpbg32NII6KVrOjCDJg4GCsSytGTTDknr1MF3bqmJs
-	 SI5wl4wm2QefO0oCDCksFreBhvfJEki4y+eZCGspBYy7MoOFbgz+I6dQw5ykrvFQwkg==
+	bh=Mpj/9phjK6kWwmVmMtx2tGEmNCdtU+Sy5TdDtMNQfxA=;
+	b=yfiuuWcD301xTFmPBAu/gDxyCTayCz4kUQivbgnFbIDm6ELLoS+rYlvmDhZK4dXnHMzV
+	 KZh2fCfJUofNLgK0UdWrpa/fX8v05OYwH9LhjiM/9aVcnxlOIlsWoU9hWE8vCRPJJ9ud6
+	 yTuEbFefCoXGBSfgpvRzfcta2vcGmWaPmbBjr6SWg+H5GM6UJY5C+hcMp8Im8HdgI9aQ+
+	 Glxjuhz8pmn4vAjNQAtpAh81mdZl9k72mPS4tUOrAlvqP9Q5Ew7Nzury69asOVKnFxDl+
+	 q+L16TPlUlCORDwsMlJUmCte3weMQJdyxrvAOLLfYz/0fwnNAV7tjMiGEMMfxN6OPrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c4pmoA1x;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oSscHHwD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08E55606A33D;
-	Fri,  4 Dec 2026 11:24:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0666606A691;
+	Fri,  4 Dec 2026 11:24:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c4pmoA1x
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1600E1F000C2;
-	Fri,  4 Dec 2026 11:24:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oSscHHwD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 02D5F1F00935;
+	Fri,  4 Dec 2026 11:24:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383474;
-	bh=AXv/pI9zLNXh2L8YF1nJ3vO0liY9BTiIuoEGF14et60=;
+	s=korg; t=1796383477;
+	bh=Mpj/9phjK6kWwmVmMtx2tGEmNCdtU+Sy5TdDtMNQfxA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=c4pmoA1xsys8tiak+xIV1IoQZhsILr4wGtxEBzzHFIcTbNZw64i/T7HL+stze7t33
-	 VdomazX2Kv93Bf3PRgGGxOPCwPwm3C8z/3DjleRLxfnbcR3jU39IO+8DoFPnmbK84z
-	 5QQKHFf4bJkGAsMQ0w7pVMdoJ9j0nVJwXT+F3kxs=
+	b=oSscHHwD4pbqnjFPxS1Lhb1PT5uapZZv1yeXb9tRbRn77cmXrCiiUSKjhDpQYKT59
+	 q0uddaMVBN7K/uNDelzMpmiBsE0OFkR8NccvKDwnyrXkk1HT/AKNTjCUBf6lBdILRd
+	 2P5E2yRg3e4nA6lKen1KJMaQyrUky7soVbej1VS4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Antonio Quartulli <antonio@mandelbit.com>,
-	Paolo Abeni <pabeni@redhat.com>,
+	Zhu Jun <zhujun2@cmss.chinamobile.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 240/555] tun: complete the zerocopy buffer of packets consumed by XDP
-Date: Fri,  4 Dec 2026 19:04:43 +0900
-Message-ID: <20261204100618.339978126@linuxfoundation.org>
+Subject: [PATCH 6.12 241/555] tools: gpio-hammer: Accept the maximum number of line offsets
+Date: Fri,  4 Dec 2026 19:04:44 +0900
+Message-ID: <20261204100618.375641119@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -68,60 +68,40 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Antonio Quartulli <antonio@mandelbit.com>
+From: Zhu Jun <zhujun2@cmss.chinamobile.com>
 
-[ Upstream commit 3896ae4adf5ffc11ffd0f7f42c3923e8dc195e75 ]
+[ Upstream commit 0b3f1876d6db7fad0391ce714b315269b0dd5758 ]
 
-When vhost-net passes a zerocopy buffer that tun_get_user() does not use,
-because the packet spans too many pages, the packet is copied and the
-buffer completed. If the copy goes through build_skb() and native XDP
-consumes the packet (DROP, TX or REDIRECT), tun_get_user() returns
-without completing it: vhost-net never gets the descriptor back, and
-closing the vhost-net device then blocks forever.
+The offset count is incremented for every -o option, but the final
+check rejects the maximum itself and reports one extra offset. Only
+reject counts above the maximum and report the actual count.
 
-Complete it in that case too, as copied.
-
-Reproducer: vhost-net with experimental_zcopytx=1 on a tap device with a
-native XDP_DROP program; send one 806-byte packet as 40 descriptors, each
-in its own page. The descriptor is never returned and close() of the
-vhost-net fd does not return. With the patch it is returned.
-
-Tested in an x86-64 VM with the reproducer and the tun kselftest.
-
-Found by the Sashiko AI review bot, as a pre-existing issue while
-reviewing an unrelated tun patch, and confirmed with the reproducer.
-
-Link: https://sashiko.dev/#/bug/linux-f9997fb6-303f-41d6-93e2-60c392b1856f
-Fixes: 761876c857cb ("tap: XDP support")
-Signed-off-by: Antonio Quartulli <antonio@mandelbit.com>
-Link: https://patch.msgid.link/20261113232843.2338734-1-antonio@mandelbit.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Fixes: d1ee7e1f5c91 ("tools: gpio-hammer: Avoid potential overflow in main")
+Signed-off-by: Zhu Jun <zhujun2@cmss.chinamobile.com>
+Link: https://patch.msgid.link/20261120061827.98066-1-zhujun2@cmss.chinamobile.com
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/tun.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ tools/gpio/gpio-hammer.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/tun.c b/drivers/net/tun.c
-index e8b4d988cd330..016fc158e13af 100644
---- a/drivers/net/tun.c
-+++ b/drivers/net/tun.c
-@@ -1844,8 +1844,15 @@ static ssize_t tun_get_user(struct tun_struct *tun, struct tun_file *tfile,
- 		err = PTR_ERR_OR_ZERO(skb);
- 		if (err)
- 			goto drop;
--		if (!skb)
-+		if (!skb) {
-+			/* consumed by XDP, after copying */
-+			if (msg_control) {
-+				struct ubuf_info *uarg = msg_control;
-+
-+				uarg->ops->complete(NULL, uarg, false);
-+			}
- 			return total_len;
-+		}
- 	} else {
- 		if (!zerocopy) {
- 			copylen = len;
+diff --git a/tools/gpio/gpio-hammer.c b/tools/gpio/gpio-hammer.c
+index ba0866eb35814..1b33691a68a36 100644
+--- a/tools/gpio/gpio-hammer.c
++++ b/tools/gpio/gpio-hammer.c
+@@ -159,10 +159,10 @@ int main(int argc, char **argv)
+ 		}
+ 	}
+ 
+-	if (i >= GPIOHANDLES_MAX) {
++	if (i > GPIOHANDLES_MAX) {
+ 		fprintf(stderr,
+ 			"Only %d occurrences of '-o' are allowed, %d were found\n",
+-			GPIOHANDLES_MAX, i + 1);
++			GPIOHANDLES_MAX, i);
+ 		return -1;
+ 	}
+ 
 -- 
 2.53.0
 
