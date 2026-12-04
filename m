@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387194;
-	b=xCv3B28upi6RRGJAVC6l/Uc1/Yd/xVcwk6NRVABw08duQlotjIiwoPnjnfH7viX1vo0d
-	 Ob+yMpkgznZoeVC0SnXz0WNNJxJJtQfH7SuYmbWItLk6Rrn2Y89gRQK+FZS/UR8v58Oxd
-	 P03H5/CblQMqvvtOc8XyV4Xo7HzOMwFlFVjB9iOL6KUc8t/SQT+LMxm+tUW8231ZWi3TY
-	 9/sJIwIp4WI8ZOZKLYdq9U9MxPJMdaTwKHRZAhGqvUeuk1H21s/4KaPOdeoRK50cb5qEd
-	 H2E4/SGhcRWDnXe7Q53FlxDJ9wOwFIofsmL6W6qOWRANY17Ohgb8LDbovYb6FMEc74A==
+	t=1796387197;
+	b=cA+wwdV+0/rRhxmqEpZ2DzxlhOiMVLe37OVj621OPXaiX18C4r8Sqehp3vaAoTSPUWHu
+	 R/NVRc2avwKK2z18ASdC+UNgm1YndJ/QoCP3ky467KhNO+qHHokBYSgQTQ2YlPEfwbom6
+	 rGBl1u8F3QMEGw3YsdyyOHPJ7K5K+Yl44V50cyrEE1849ojmD51CEN6gyPZ7VVxanSpyU
+	 HJpWI0r1qFzKjlli2bKi7r3fYNTVMUH4LWyldmnl/uppxhHVQO/7HuUZEmK5DY98+ozbD
+	 VwgUJW0UfPhImVh/yglaIPJJgnZoykZMTdUSqFjRU1psOMlI9yQcfEwzCr9TKrOAH3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387194;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387197;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=nfmQjGtrnJ+WtWEWFuxwpZBQ9p0ekMOuXSw6kcpbAvc=;
-	b=zUqp/tg4qDH9LJ9DTtKppA8hxlbn1rb0WS561Rl7DX3lvbOfx4J0P25Txmg+6QvcSPwi
-	 /xhja1xzuzJ0SEcVJPBfOWQYIkggPa+xEx7eTd/oyUvbUQAspqBavILEui3oeDn7lQdVB
-	 IdcHQteFdwpJZcC4SNEv7gV9bt6n8HuA6Vm+mQL2M7C/4pReHIonCefnD+zvLPN9bP3cm
-	 siNMiUZgDM4KcBAQG/TqbrD962Pt84g5nWuQNqMg73Ib2lN6voaOcOdtuBljQDpIt/3Jj
-	 mXM6YkPzYxPQhKYfyWYMkcFPPtajYefFTM7x0Fw/jOYTR+NJc7b1fmHiYOW0ctZYr6A==
+	bh=rKR11TkWzgU/siasgO2XXt6KxgJU2o3lc6OtH2y05Tw=;
+	b=DNQDKGLcWqsYpIyx94BKw5uQzxjV/9hai32VxMYRLZjm7aHRN7cyznULwHMCUfF2y77+
+	 3CsRIaCLf4YhEMWhPom1oEcmRNgxBK28hwPQ8rN0MNHbakaaA/R7a/MXK+3fhfqG4h5j6
+	 I8m0GsLICc8ebS018iPZHBomuYZxh5MFcAFeGVgsw/Xc0yQSf3N38xVPvHSEPphuefuwE
+	 cdVANLgUTN/+8qgkjpflBdBVZPRj5QQRsiu0/JHfd2G56rAS0LG1q8i0i1xb/v862y9wC
+	 /9LKkAyN15p9kroxlR0KZQPm3C3pTcT0js5qtFrtKO8IxxzSWqBilrOxdseOSoMCNgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pQ8dz82m;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tfRYriIW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DA25606A32C;
-	Fri,  4 Dec 2026 12:26:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E49C2606A322;
+	Fri,  4 Dec 2026 12:26:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pQ8dz82m
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 131C51F00931;
-	Fri,  4 Dec 2026 12:26:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tfRYriIW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59D421F00935;
+	Fri,  4 Dec 2026 12:26:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387194;
-	bh=nfmQjGtrnJ+WtWEWFuxwpZBQ9p0ekMOuXSw6kcpbAvc=;
+	s=korg; t=1796387196;
+	bh=rKR11TkWzgU/siasgO2XXt6KxgJU2o3lc6OtH2y05Tw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=pQ8dz82mli+x6wAF3sMSD/IpORTXEZ8SZL6T92F68arzP1H+/8oTHdW0iAsu+5MEl
-	 opiiHrxBS58U+bVOKpw9HCVYLr9CSvZgfzyMQinAkA5+GqbSBnM7A/pXV5veXntoh2
-	 vKoOUbqdtCOgnF4iFY9Bu/nS8GwRRcSLwRF4EDUs=
+	b=tfRYriIWfuSdNu3wecENAN+6NYLvAKRPRw6ymk5ZOFKwG4X6Lg53EYQukHGTfgOmA
+	 kfs0EDjLjdf6PVqF645fa5yo7I3j+Gv1EMh0CrcmsNFMhUUhedwNZUXd0q0tFHdtdR
+	 SKTGK8/yH2gSSTQKxxZh/bkiSmkY1jg9dJMG82SA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Florian Fainelli <f.fainelli@gmail.com>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Hungyu Lin <dennylin0707@gmail.com>,
+	Jeff Layton <jlayton@kernel.org>,
+	"Christian Brauner (Amutable)" <brauner@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0140/1059] MIPS: SB1250: Validate and update IRQ affinity
-Date: Fri,  4 Dec 2026 18:54:31 +0900
-Message-ID: <20261204100647.845128940@linuxfoundation.org>
+Subject: [PATCH 6.1 0141/1059] vfs: preserve subsecond timestamps at filesystem time limits
+Date: Fri,  4 Dec 2026 18:54:32 +0900
+Message-ID: <20261204100647.869490017@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,50 +69,55 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Florian Fainelli <f.fainelli@gmail.com>
+From: Hungyu Lin <dennylin0707@gmail.com>
 
-[ Upstream commit 456c965ca46c59a4a241c755e6565fd883a522f4 ]
+[ Upstream commit 55a0c91000646b008261e3b1e15d1e774f3026e4 ]
 
-sb1250_set_affinity() selects the first online CPU in the requested
-affinity mask without checking whether such a CPU exists. If the
-intersection is empty, the resulting CPU index is invalid and must
-not be passed to cpu_logical_map().
+timestamp_truncate() clears tv_nsec whenever the clamped seconds equal
+either filesystem time limit. This also drops the fractional part of
+timestamps whose seconds were already within the supported range.
 
-Reject affinity masks containing no online CPU with -EINVAL before
-accessing the CPU mapping or interrupt mapper registers.
+For example, setting a JFS mtime to 0.123456789 produces 0.000000000,
+although the filesystem can store the requested value. Utilities such
+as touch and cp -p consequently lose valid subsecond timestamps when
+preserving these endpoint values. Timestamps strictly between the
+filesystem limits are unaffected.
 
-Also update the effective affinity mask to reflect the single logical
-CPU selected as the interrupt target.
+Only clear tv_nsec when clamping actually changes tv_sec. Continue to
+truncate in-range nanoseconds to the filesystem's timestamp granularity,
+including when the seconds equal either endpoint.
 
-Fixes: 421d1563c662 ("mips: Validate online cpus in irq_set_affinity() callbacks")
-Signed-off-by: Florian Fainelli <f.fainelli@gmail.com>
-Signed-off-by: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+Ben Hutchings suggested comparing clamped and original seconds in the
+2019 utimes review. That caller was switched to timestamp_truncate(),
+but the helper retained its endpoint equality check.
+
+Link: https://lore.kernel.org/lkml/12c095e595836a7ff7f2c7b2a32cb5544dd29b55.camel@codethink.co.uk/
+Fixes: 50e17c000c46 ("vfs: Add timestamp_truncate() api")
+Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
+Link: https://patch.msgid.link/20261101113815.52911-1-dennylin0707@gmail.com
+Reviewed-by: Jeff Layton <jlayton@kernel.org>
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/mips/sibyte/sb1250/irq.c | 3 +++
- 1 file changed, 3 insertions(+)
+ fs/inode.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/arch/mips/sibyte/sb1250/irq.c b/arch/mips/sibyte/sb1250/irq.c
-index 2f08ad267a11e..d7a656cd7ec0c 100644
---- a/arch/mips/sibyte/sb1250/irq.c
-+++ b/arch/mips/sibyte/sb1250/irq.c
-@@ -76,6 +76,8 @@ static int sb1250_set_affinity(struct irq_data *d, const struct cpumask *mask,
- 	unsigned long flags;
+diff --git a/fs/inode.c b/fs/inode.c
+index 08fbf3648ce78..c21db9bf09d4d 100644
+--- a/fs/inode.c
++++ b/fs/inode.c
+@@ -2512,9 +2512,10 @@ struct timespec64 timestamp_truncate(struct timespec64 t, struct inode *inode)
+ {
+ 	struct super_block *sb = inode->i_sb;
+ 	unsigned int gran = sb->s_time_gran;
++	time64_t seconds = t.tv_sec;
  
- 	i = cpumask_first_and(mask, cpu_online_mask);
-+	if (i >= nr_cpu_ids)
-+		return -EINVAL;
+ 	t.tv_sec = clamp(t.tv_sec, sb->s_time_min, sb->s_time_max);
+-	if (unlikely(t.tv_sec == sb->s_time_max || t.tv_sec == sb->s_time_min))
++	if (unlikely(t.tv_sec != seconds))
+ 		t.tv_nsec = 0;
  
- 	/* Convert logical CPU to physical CPU */
- 	cpu = cpu_logical_map(i);
-@@ -103,6 +105,7 @@ static int sb1250_set_affinity(struct irq_data *d, const struct cpumask *mask,
- 		____raw_writeq(cur_ints, IOADDR(A_IMR_MAPPER(cpu) +
- 					R_IMR_INTERRUPT_MASK));
- 	}
-+	irq_data_update_effective_affinity(d, cpumask_of(i));
- 	raw_spin_unlock_irqrestore(&sb1250_imr_lock, flags);
- 
- 	return 0;
+ 	/* Avoid division in the common cases 1 ns and 1 s. */
 -- 
 2.53.0
 
