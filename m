@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381452;
-	b=1BAbpKODxSlTvjBE/lzrfX/ypDfst4bctf/Ho34quooe+6tGiVBtngh4kjJ63iPiPZfw
-	 K0YiXP/WBLbXvnFgMGZbmK6NpfhEoGP8EGNB5oY+tlC9crhOHHz4MWcRD7hDa5UiUOAiv
-	 Cy27RMGRKjyepfc+7cgX+yYDg33UN175ZXiXJXtp+0Tzn4soDT5iK7Q/sQ2Y+M2bmC8TF
-	 JZ5iswBhjiDzfHggTlLCgIH0VRBE49p69Q3dtmLUD9/q/vEIzYeccEpy4g5mNutgTUcXH
-	 6sm63zf04yIWgBlEKoKYtW4iDqyOLHqAwd0rUuwq6dM7vk4a4/ZfwgYmq3itAjWGqDw==
+	t=1796381454;
+	b=eh9vxIHP0pzYWWXa13tB1qxUyo3Jj3tgiP2nGkQ6IQNR+PK7QlSYCgrnS5ChJ2y0DzPB
+	 NgojHwGEairUacCJTZO0syvcfv74x+L6ZEoJLL6Gs+rjQvWYHcjvktui/bNYL8+29TiUH
+	 49d0gLADOeblqQ82kIGtcKyktbkXh8bXKcBYurnEJMszRM8ZEht4tX47R+5azjjsGDZxL
+	 y7u1ZW8rJVtrXDcRgKknk8iNSPQttBY5cC+61gfC88aSH9Psk8Km4/57cg+1/fV1K2dz5
+	 ChR92mDaYhX7KtFZqNfsdeuGP3VP6hsTxuWG0JCx0Q0//UCG5LFC/bFK7EaROrmA+yA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381452;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381454;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=WSU8L3tY7vJf0nWXnqnbd+Y5s9040OjMCXAHwTLBKJg=;
-	b=E/Hlic6ddgWQlQK9o7zC76PuMoRLlzcWSIHfIlnYH5LqB8uV81SbBKIAHesuzQo3BDgd
-	 8n9bjf8+zMXrVK/AP7623GyiQxDXcizNrrRR6u4s1K7qOyJOgi8uMlnWUBOn3aaeS8sKQ
-	 9t2oAC+Sw6IPzBbIssw2Wx2X5Dwk7H6aU3lHjF/K2hy9kHHxWZLwabqKRgxdUHYoBQZBt
-	 w1zmWJe9HUbJrGxttb8Y692m8P8/bzPA9tgTknRxu1USmXHNRFxnu3Zd4r5wKC3lJUN36
-	 UUrty1T/7wnNmMmJzwGIuDmVWR3JhHQl9x1CXIGKwBb4ekS2S0XaoMkdGkTjzcJSpmA==
+	bh=CBuFdo0N9hS627dY+kW1peywm7UF64AGd9aUkqOVRcI=;
+	b=y62OLC66NfkmzjJMXZtsNZXEDms7WzX8gFyDaE5Kve0xzyUTZENp7tvHp13pt+tbSKiD
+	 Dl8xrrZup/kUXUNge64ra82WTuJxc7qKdOsraBaTg40endfyY7yRhdocajV2KvQ6NuUIm
+	 E4KhtsotHaSUh1+4b597mNdi3KWVj7v3Btz2fWbGw4AyHwMYiaLMsgJTqk3r7Xx779k9W
+	 ZF+QLpvVSUDfFAuW9HOzTD5go3nZycGwiU1IXXyCWnIm2AV+uuLvZeI4GRtHKtSH5y0H0
+	 K18Yxfh/xZG58yvWOF1oTvvcM+prLCqjkaDGPSGCmhIvpq/yTh+bQrXzInvVdPgHLYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rdurwNHU;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="HDA38bT/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E3E8606A32F;
-	Fri,  4 Dec 2026 10:50:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFD95606A32F;
+	Fri,  4 Dec 2026 10:50:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rdurwNHU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0220B1F000C2;
-	Fri,  4 Dec 2026 10:50:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HDA38bT/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E33F1F000C2;
+	Fri,  4 Dec 2026 10:50:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381452;
-	bh=WSU8L3tY7vJf0nWXnqnbd+Y5s9040OjMCXAHwTLBKJg=;
+	s=korg; t=1796381454;
+	bh=CBuFdo0N9hS627dY+kW1peywm7UF64AGd9aUkqOVRcI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=rdurwNHUe08lLmxdiKJ3mkEEyIuo6sc3OprJWfiapJmZdKnbICS/9h0yR7Sr3dUFQ
-	 emziUfxbqHibM/l+2Ib/gJ2GjYtMa7Ox/r5d7e/lDHiRqXGQQkbZy+2ylOF/HMOYKX
-	 2lcmfh6gwP6QGJPfnNV5eCpFBawlqA9ZalMTqbFY=
+	b=HDA38bT/O8o4j2FZUJ9Pc0ZkJPkfs3kiep1Z4ZRAqMsRF+nB0i+jccWIkdgQyiTfV
+	 4uf1WdNCRvMtsl8R1zp7XDmlVuWNiN7SseOOXn0nSteFPnQKgyqbUMiVTlsjyxSP2f
+	 bRUYnszznkSCgbL4vOi/CNLMjvxS+jJGTLewheQ8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Guicai Ma <maguicai@kylinos.cn>,
-	Jarkko Sakkinen <jarkko@kernel.org>
-Subject: [PATCH 7.3 711/742] KEYS: Use kfree_sensitive() in keyctl_pkey_e_d_s()
-Date: Fri,  4 Dec 2026 19:09:35 +0900
-Message-ID: <20261204100653.963572317@linuxfoundation.org>
+	Zhao Gongyi <zhaogongyi@bytedance.com>,
+	Theodore Tso <tytso@mit.edu>
+Subject: [PATCH 7.3 712/742] ext4: fix OOB memmove in ext4_xattr_set_entry
+Date: Fri,  4 Dec 2026 19:09:36 +0900
+Message-ID: <20261204100653.990398700@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -67,40 +67,92 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Guicai Ma <maguicai@kylinos.cn>
+From: Zhao Gongyi <zhaogongyi@bytedance.com>
 
-commit f779bd424bf27e17cee57c94f068328be29f3662 upstream.
+commit e290c77088e6f829f7d1d88c915f2a2fb22241e6 upstream.
 
-keyctl_pkey_e_d_s() frees the temporary 'in' and 'out' buffers with
-kfree(). For encrypt, decrypt and sign operations these buffers hold
-plaintext or other sensitive data.
+A corrupted filesystem can leave an inode marked as having inline data
+while the system.data xattr is missing. ext4_destroy_inline_data_nolock()
+then asks ext4_xattr_set_entry() to remove an entry even though
+ext4_xattr_ibody_find() left the search state at the insertion position.
 
-Free them with kfree_sensitive() instead.
+In the syzkaller reproducer, the old xattr value offset is smaller than
+min_offs. ext4_xattr_set_entry() then computes val - first_val for
+memmove(), the length wraps to a huge size_t, and memmove() can run out of
+the xattr buffer. This results in an out-of-bounds memmove and a kernel
+page fault.
 
-Closes: https://sashiko.dev/#/bug/linux-4199b169-0b8d-4055-9a71-6b5b79e38eb3
-Fixes: 00d60fd3b932 ("KEYS: Provide keyctls to drive the new key type ops for asymmetric keys [ver #2]")
-Cc: stable@vger.kernel.org
-Signed-off-by: Guicai Ma <maguicai@kylinos.cn>
-Link: https://lore.kernel.org/r/20261124052849.940005-1-maguicai@kylinos.cn
-Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+A crafted corrupted ext4 image can trigger this while inline data is being
+converted out of the inode. Treat the inconsistent inline/xattr state as
+filesystem corruption before updating the xattr entry.
+
+The issue was found by syzkaller and reproduced with the generated C
+reproducer. The crash signature is:
+
+  BUG: unable to handle page fault for address: ffff8880074cf000
+  RIP: 0010:memmove+0x28/0x1b0
+  Call Trace:
+   ext4_xattr_set_entry+0xe2f/0x1e90 fs/ext4/xattr.c:1761
+   ext4_xattr_ibody_set+0x3d6/0x5d0 fs/ext4/xattr.c:2268
+   ext4_destroy_inline_data_nolock+0x288/0x5b0 fs/ext4/inline.c:467
+   ext4_convert_inline_data_nolock+0x178/0xe80 fs/ext4/inline.c:1222
+   ext4_convert_inline_data+0x52a/0x610 fs/ext4/inline.c:2083
+   ext4_fallocate+0x1a0/0x3ba0 fs/ext4/extents.c:4752
+
+Reject the missing system.data xattr before destroying inline data, and
+validate the old value offset before ext4_xattr_set_entry() reaches the
+memmove().
+
+The crash was reproduced on unpatched 7.3.0-rc3 and 6.6.122 kernels. With
+this fix applied to both versions, the same syzkaller C reproducer ran for
+120 seconds without triggering KASAN, Oops, a memmove fault, or panic.
+
+Fixes: 67cf5b09a46f ("ext4: add the basic function for inline data support")
+Cc: stable@vger.kernel.org # v3.8+
+Signed-off-by: Zhao Gongyi <zhaogongyi@bytedance.com>
+Link: https://patch.msgid.link/20260918101249.43643-1-zhaogongyi@bytedance.com
+Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- security/keys/keyctl_pkey.c |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ fs/ext4/inline.c |    6 ++++++
+ fs/ext4/xattr.c  |   12 ++++++++++++
+ 2 files changed, 18 insertions(+)
 
---- a/security/keys/keyctl_pkey.c
-+++ b/security/keys/keyctl_pkey.c
-@@ -323,9 +323,9 @@ out_up_key_sem:
- 		ret = -EFAULT;
+--- a/fs/ext4/inline.c
++++ b/fs/ext4/inline.c
+@@ -461,6 +461,12 @@ static int ext4_destroy_inline_data_nolo
+ 	error = ext4_xattr_ibody_find(inode, &i, &is);
+ 	if (error)
+ 		goto out;
++	if (is.s.not_found) {
++		EXT4_ERROR_INODE(inode,
++				 "corrupted inline data without system.data xattr");
++		error = -EFSCORRUPTED;
++		goto out;
++	}
  
- error_out:
--	kfree(out);
-+	kfree_sensitive(out);
- error_in:
--	kfree(in);
-+	kfree_sensitive(in);
- error_params:
- 	keyctl_pkey_params_free(&params);
- 	return ret;
+ 	BUFFER_TRACE(is.iloc.bh, "get_write_access");
+ 	error = ext4_journal_get_write_access(handle, inode->i_sb, is.iloc.bh,
+--- a/fs/ext4/xattr.c
++++ b/fs/ext4/xattr.c
+@@ -1712,6 +1712,18 @@ static int ext4_xattr_set_entry(struct e
+ 		}
+ 	}
+ 
++	if (!s->not_found && here->e_value_size && !here->e_value_inum) {
++		size_t offs = le16_to_cpu(here->e_value_offs);
++
++		if (offs < min_offs) {
++			EXT4_ERROR_INODE(inode,
++					 "corrupted xattr: value offset %zu < min_offs %zu",
++					 offs, min_offs);
++			ret = -EFSCORRUPTED;
++			goto out;
++		}
++	}
++
+ 	/*
+ 	 * Getting access to old and new ea inodes is subject to failures.
+ 	 * Finish that work before doing any modifications to the xattr data.
 
 
