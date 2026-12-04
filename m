@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387171;
-	b=4IRNiImwECL/VdAD8aT8U4ldnSiE15KvO7elr05onfI6ShbILwFML+LndLrN+W9KSQHu
-	 w/T7nPb4z9LIyE/5shO2NDHTXWPMh2Q4wgMZo1KAz9DZt+tXlkoCjy2aDF0SZPXflF3KO
-	 KlgrlANLNKyCI5xDIme+M1X0mjjYCCTnCyPQdORCXeGI+7lCCMuHdbFnjne0BhvVXSRwl
-	 MasdwkMKv/tLPuN/XH3NQEl5mrPDJNOCQmY7cYO7Tx6sLrt8V+p5E2Auoi6yEocBi0X0v
-	 tCvqbOxy7Cyqt0VLvTjwAAtzn11mz2jQoTXZLFxKdXZPV0Q6TUrfO1TUAD3iWYXBpBA==
+	t=1796387173;
+	b=0arcpfkRGoWeCodU4ocOwdkQl4UoiHMT/oFmlvrS5koVyQNszFIewX46FalpK5KWFID1
+	 H6Q/rh8s+vGb7oh8IXEsUSRv3BOCoZlYEWSD5JYVr1a+q5CVoZjJqJUjwYNDOTi4P6Rit
+	 29oWxGlhJtTga6D+PgLjW+zdfqTSpdx3ruhGN/BuHvN80iwe1vmuKodoAxSEks2RPSkl+
+	 Xyy/uX+BJMxqmS70TJ+b+4ybLn4X+udJ7LenTxC6vsXlgQxrPH0Op/PwzKPHNXOKPGPmm
+	 LeF4sauKI9tYXYUCe1lnBcsfXlB/CxyglHUvjDaXDTepJgHTTWon1gERyeqTcb4bDOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387171;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387173;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=a3YWhrqX/VGppUZsnujvL0epTs0Wsyg3og3XubKOU4U=;
-	b=lPVD8AwC/rNFRJBO6DHpUe+T2ctqpA0DRnG+N2ifVF8JAYlDF3GTk7938aZt3TZcWHgf
-	 mEN7Rb9wg4sHJSvNEa8Z3fJ34oPWQHpw2BdM83V0k7m32zAF0Mk3dsrmKpCC6rl7UK4Md
-	 lugYTmnLr8jhi/I0HTi4t3XaJCjGjSgfONBEJnMfq+WFslqJso3mP0SiJrRRkCLcGNZJG
-	 p1TsgL2QdjsOUX/jEpmnon1stXLRlUulrCZNYaB/29zM7Zjib8XIaGiRazf1a8jTfLWHU
-	 ppjBb/OKJ9kGpB4kkfyBjp2Fi+dn0C8/EHSVZkeP2sNElNvInxP4+LWfoJbmfMvXevQ==
+	bh=mvfUkUrB2kaBT7y3YUVT/LZ8A7n8xNe6HdscuoHm6s4=;
+	b=RheVzXQUqsBLTBuV2j1qzWezh4YFVwpypDJxmsAMyj5O6xTwnIbjP4yOClbieaTpTswh
+	 UjU2//qoKgkCt2wdP6VqffvTu/wgkRcqbwJsSh7q7xB5U8oNcO+XLcylqRgaf7DC88TGT
+	 xFKvFNwxx2ekSDqlANmwV8m1NNqGaFFi6rcLr6jLlw/yoLOeSv7V63FgqMz6+kEmb6005
+	 3ShbYGe4CL4MIyULIlgqAn+VeGT4Vd+HztA6tOhhgpFHqxKd0is8vg/q3PHvGmihQlQ4U
+	 rJSuncA8UmqNBidabVwkSoI8CISy9buDChojxrasBuFu03n9/IqTZDGGV2xaFU8V0pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ac2POhsB;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DI+MTgbP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54E22606A322;
-	Fri,  4 Dec 2026 12:26:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC9E0606A322;
+	Fri,  4 Dec 2026 12:26:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ac2POhsB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC01A1F000C2;
-	Fri,  4 Dec 2026 12:26:10 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DI+MTgbP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CC041F000C2;
+	Fri,  4 Dec 2026 12:26:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387171;
-	bh=a3YWhrqX/VGppUZsnujvL0epTs0Wsyg3og3XubKOU4U=;
+	s=korg; t=1796387173;
+	bh=mvfUkUrB2kaBT7y3YUVT/LZ8A7n8xNe6HdscuoHm6s4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Ac2POhsB2Kw3wkN7iaX3wo5n2USHz33QuyM8zdff2dVQsRg7QXAS5ep7uuhfFoYmG
-	 JyC78oDXtjlNCRQFmcse8iH3QP+9oqS1eU+JbIo8NLY/D2s27Ezc0CmJtdVp671Ukn
-	 aN1AOWL5Qr6pKlmeH0wHfI6uo5Vt0cm6Lm0TpJE8=
+	b=DI+MTgbPco9Pp8fK4vUFT2AbZpL1/5umnVonSAGsb1+zU+FiWs70T995sKLzjyxRV
+	 ywfPd3lt42mnCCTOSDY1xcMZUDBAyxVspX/kCksH7HvEp8C0XryHXNFq89tS7m/TG2
+	 jMJjWcalQmf+hdrracuTFnFaOyu5JkVZwe5IiMW4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ido Schimmel <idosch@nvidia.com>,
-	Cheng Yongkang <teel4res@gmail.com>,
-	Paolo Abeni <pabeni@redhat.com>,
+	Laveesh Bansal <laveeshb@laveeshbansal.com>,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0131/1059] net: bridge: disable MRP ports before the FDB flush in del_nbp()
-Date: Fri,  4 Dec 2026 18:54:22 +0900
-Message-ID: <20261204100647.615577934@linuxfoundation.org>
+Subject: [PATCH 6.1 0132/1059] netfilter: bridge: use DEBUG_NET_WARN_ON_ONCE in nf_ct_bridge_refrag()
+Date: Fri,  4 Dec 2026 18:54:23 +0900
+Message-ID: <20261204100647.640052144@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,82 +68,48 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Cheng Yongkang <teel4res@gmail.com>
+From: Laveesh Bansal <laveeshb@laveeshbansal.com>
 
-[ Upstream commit 37dfd0efbfffc20a57e41c2eb349ac49b1ca1ff8 ]
+[ Upstream commit 683ff28ab18accb25268741a724645eee839d41a ]
 
-del_nbp() flushes the port's FDB entries before it unregisters the RX
-handler. For a normal port, br_stp_disable_port() moves the port to
-BR_STATE_DISABLED before this cleanup.
+nf_ct_bridge_refrag() warns when skb->protocol is neither IPv4 nor IPv6.
+A vlan filtering bridge can get there with a vlan ethertype: if the
+protocol of the tag of a frame differs from the vlan_protocol of the
+bridge, br_allowed_ingress() moves the tag back into the packet after
+NF_BR_PRE_ROUTING, where bridge conntrack has already defragmented it.
 
-That does not hold for an MRP ring port. br_set_state() ignores state
-changes while BR_MRP_AWARE_BIT is set, so br_stp_disable_port() leaves
-the port state alone. br_mrp_port_del() then restores forwarding when
-the bridge is up before clearing the bit. A frame received between
-br_fdb_cleanup_by_dst() and netdev_rx_handler_unregister() can therefore
-create a new FDB entry referencing the dying port. Nothing removes that
-entry before destroy_nbp_rcu() frees the port, so a later frame to the
-learned MAC can be forwarded through the freed port.
+Anyone who can send fragments into a port of such a bridge can trigger the
+warning, which takes the machine down with panic_on_warn. The packet is
+dropped either way, so only warn on kernels built with CONFIG_DEBUG_NET.
 
-Remove the MRP and CFM instances before disabling the port, so that
-br_stp_disable_port() actually transitions it to BR_STATE_DISABLED.
-With CONFIG_BRIDGE_VLAN_FILTERING=y, synchronize_net() in
-nbp_vlan_group_unpublish() also drains receive paths that could still
-learn with the old state before the final FDB cleanup.
+This only avoids the warning. Such fragmented packets are still dropped.
+syzbot reported the warning. It keeps triggering on CONFIG_DEBUG_NET
+kernels until the vlan tag is handled, which is left for a follow-up:
 
-Found through an LLM-assisted source code analysis workflow and
-reproduced on net with KASAN and CONFIG_BRIDGE_VLAN_FILTERING=y in QEMU.
-A diagnostic switchdev module accepts MRP objects and delays the
-NETDEV_CHANGEUPPER callback for 1.5 s, holding del_nbp() after the FDB
-cleanup and before RX handler removal. The reproducer floods the MRP
-port with rotating source MACs, waits for the port's RCU callback
-through the module's rcu_barrier(), then sends frames to those MACs
-from another port. The unpatched kernel reports:
+  https://syzkaller.appspot.com/bug?extid=a8ba738fe2db6b4bb27f
 
-  BUG: KASAN: slab-use-after-free in br_forward+0xb1/0x820
-  Call Trace:
-   <IRQ>
-   br_forward+0xb1/0x820
-   br_handle_frame_finish+0x148b/0x1e50
-   br_handle_frame+0x90a/0x15c0
-
-With this patch, three runs of six cycles each reach the delay without
-a KASAN report.
-
-Fixes: 6536993371fa ("bridge: mrp: Integrate MRP into the bridge")
-Suggested-by: Ido Schimmel <idosch@nvidia.com>
-Link: https://lore.kernel.org/netdev/20261012123051.GA714215@shredder/
-Closes: https://lore.kernel.org/netdev/20261022090431.3641707-1-teel4res@gmail.com/
-Signed-off-by: Cheng Yongkang <teel4res@gmail.com>
-Reviewed-by: Ido Schimmel <idosch@nvidia.com>
-Link: https://patch.msgid.link/20261101044840.1595584-1-1020691186@qq.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Fixes: 3c171f496ef5 ("netfilter: bridge: add connection tracking system")
+Assisted-by: LLM
+Signed-off-by: Laveesh Bansal <laveeshb@laveeshbansal.com>
+Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/bridge/br_if.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ net/bridge/netfilter/nf_conntrack_bridge.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/net/bridge/br_if.c b/net/bridge/br_if.c
-index 169a18f099fd2..1ccd1b8dbf6d0 100644
---- a/net/bridge/br_if.c
-+++ b/net/bridge/br_if.c
-@@ -339,13 +339,13 @@ static void del_nbp(struct net_bridge_port *p)
+diff --git a/net/bridge/netfilter/nf_conntrack_bridge.c b/net/bridge/netfilter/nf_conntrack_bridge.c
+index 10b8134c22e40..e73477f5a83d2 100644
+--- a/net/bridge/netfilter/nf_conntrack_bridge.c
++++ b/net/bridge/netfilter/nf_conntrack_bridge.c
+@@ -359,7 +359,7 @@ nf_ct_bridge_refrag(struct sk_buff *skb, const struct nf_hook_state *state,
+ 		nf_br_ip6_fragment(state->net, state->sk, skb, &data, output);
+ 		break;
+ 	default:
+-		WARN_ON_ONCE(1);
++		DEBUG_NET_WARN_ON_ONCE(1);
+ 		return NF_DROP;
+ 	}
  
- 	nbp_delete_promisc(p);
- 
-+	br_mrp_port_del(br, p);
-+	br_cfm_port_del(br, p);
-+
- 	spin_lock_bh(&br->lock);
- 	br_stp_disable_port(p);
- 	spin_unlock_bh(&br->lock);
- 
--	br_mrp_port_del(br, p);
--	br_cfm_port_del(br, p);
--
- 	br_ifinfo_notify(RTM_DELLINK, NULL, p);
- 
- 	list_del_rcu(&p->list);
 -- 
 2.53.0
 
