@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387262;
-	b=R03CvAlVceiIqeGU5tZ74+5hfsDwOD1nfOhX8Hn20F3QqYHa6cUIGWjw3blgbDOjSeoW
-	 5gn++KqQWHdzn2gV2jh6PV1TH6pJbyNgNNOYKnAhBmpMsWkGk4upqDihutxkLLb2yA3D5
-	 WLRuWxQBcb4kmJZV8TJIaMItWM1v31U7JdIcFYCF5jLTzKeghA5sMSOTPo2z1z/4xfp2A
-	 trNi/KYNwVbFHfrPfk45xDH4XpMBhHQAqVSH6EwknrGDg1LBk2AESwZRkqm89EQpWSSCd
-	 jWJqKkmeiDyI/CDxd6EonszMZToUalv+yPIJaZBCAqduV4ZH8XVa1m/OQzDa7aSjPug==
+	t=1796387264;
+	b=nxp6nBLB5oU4z11XcCh9JroTfm7dH3oO1XyicL71CI8hr8unFsBW8T7NIlroyNIoN5kX
+	 ovFImJ9SQ/U6IjbDTPOMEPLwVqEvROqkAxj9HL/ykZIUbXLygrN4hRJ7Rvqsq7sx3pgaw
+	 i0BUIcnzO1/cYxplPjHufeykvs3ydKw0+zhbDbZLQNT9qEVZVctQrKFtW9P1dduzVRhVK
+	 iXFEpP1tolBqe14jRbRGcGqMj3UgpNHCxkkVuprW0+xsB2GUv6mz9FVzY8WgEsAzTh1G8
+	 YFPLZ3w9LLlhLvSF6ZZXcXnF7K7pDxG0sXHwBaRr2oX5vTahejRk3REkVcTImRagcuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387262;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387264;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=LEJlDa7Qr6AB1MmM8PnEObiHRI2uymkpb4bAnUak184=;
-	b=26vu81aOJFUIH7j+Gw7GJTXTj0Ivjnk3xUsNrWTVMpXJApot3YAZ4yoSMMuvpIbqTeNd
-	 eB7JrnBgBpwvVR/8OWeefplAIcw/avJ+zG7MzDjfMbOxQBcn3YB/v1T/SoJ5F7hUsmzE0
-	 YcBrmHH0WQWkj7zWy6cEBBF4mMIhfIVx8jvoE8mb/c6tXBktzeVhPN6psn0worPRBL6LE
-	 1F/pkfxqVUqiOtmzXmcFDQvJA0Udn2bgH+0NgtRTXXKcP7BQzHELYjxyph6w0SAGxQ8rN
-	 9xg9kz289HMfRWpQ3QIbps5VwDc6F1fz3vbl4+6sJnZOQyKK+7yOWQm90CSgtc+oScw==
+	bh=P3gvOuqPwE5Ur9CkHYrEuz8s9cv3J5THFvGvbrDj/XE=;
+	b=3KlXxvlgcUgKOst/PN5rHIUQAGsfzivYYnZgDvRQa1S9oK0/tUby9ejYJcXM+WV8OlHM
+	 HG13eswLcsayu/E4FGYnn5NYlUi3N7C+tke87zXNuh9qPqSG/0qAr3czM5HSfAM9uD8gf
+	 PsMDYMzgf/yYTl7gVN3Yp/ugs9kmKiiJJYs6xLH/spmtdSvlnDvpt+WU3AOeSRtsinLa+
+	 A4/OKa6UNDWPHatoXqPTBSQRqbMwWbcDXNR3k00spsrIeczszBb4R4OQs+7lGd7sBEUwx
+	 9DBcMS3aloMPMuHvBEHrNaXNDxT6xGYd4qokrQlpWZWo0ejc729/ZgvYX/4Ix8lteEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="EPTrj/55";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N8xSupQ8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BCDF606A32C;
-	Fri,  4 Dec 2026 12:27:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 814A0606A322;
+	Fri,  4 Dec 2026 12:27:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EPTrj/55
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A125F1F000C2;
-	Fri,  4 Dec 2026 12:27:41 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N8xSupQ8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC2C21F000CE;
+	Fri,  4 Dec 2026 12:27:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387262;
-	bh=LEJlDa7Qr6AB1MmM8PnEObiHRI2uymkpb4bAnUak184=;
+	s=korg; t=1796387264;
+	bh=P3gvOuqPwE5Ur9CkHYrEuz8s9cv3J5THFvGvbrDj/XE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EPTrj/55oQFKAEGn8kMgw/TCoGV4+nczT1gy4J724jjPol9AaxIumbYw6QXiV2Wld
-	 HR2OxBGOfPKqVsE9GsB+S7w2sCZ1betBzFwKVHXbUVukERqAHG2YPrdABSkLYy5BO1
-	 kSk4USHmXvf8ZelrRSgnqmGReIeWU71tgdbMSfIU=
+	b=N8xSupQ8EfF5HaMitIMHXTpDW80WxlzpvM+IomExF3/Z56ctHsuVIdALnx0UZiSaD
+	 fvm/5EkHdVfCS1Hs0uzOD+hFibcE1THmDInTY7PL2Pi5KcUy/QGEMO1q7pmBNmB+1I
+	 uFyvQ2CvAIztbXfN0AVtRyE3z4bY2pVCfCkXUdOU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Avi Weiss <thnkslprpt@gmail.com>,
-	Anna Schumaker <anna.schumaker@hammerspace.com>,
+	Qihang Tang <q.h.hack.winter@gmail.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0171/1059] SUNRPC: Balance queue accounting when relocating a task
-Date: Fri,  4 Dec 2026 18:55:02 +0900
-Message-ID: <20261204100648.672792342@linuxfoundation.org>
+Subject: [PATCH 6.1 0172/1059] af_unix: Remove gc_in_progress check in unix_peek_fpl().
+Date: Fri,  4 Dec 2026 18:55:03 +0900
+Message-ID: <20261204100648.699417187@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,45 +69,53 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Avi Weiss <thnkslprpt@gmail.com>
+From: Kuniyuki Iwashima <kuniyu@google.com>
 
-[ Upstream commit f14b157168ac106cfac6d577e08726488b1b886c ]
+[ Upstream commit 0edbc945eb9edd0086f25b151a79cfe4adc0dfa8 ]
 
-When rpc_task_set_transport() relocates a movable task from an
-offline transport, it releases the request and drops the
-transport reference without decrementing the old transport's
-queuelen or the switch's xps_queuelen. Releasing the task
-later only accounts for the replacement transport.
+unix_vertex_dead() and unix_peek_fpl() are synchronised
+with unix_peek_seq to prevent GC from purging a live
+socket's recvq.
 
-The stale counts affect transport selection and can prevent
-xprt_delete_locked() from removing an otherwise idle transport.
+unix_peek_fpl() skips the synchronisation if gc_in_progress
+is false.
 
-Use rpc_task_release_xprt() to balance the previous assignment
-before selecting a replacement. Pass clnt explicitly because
-rpc_task_set_client() can assign a transport before tk_client
-is initialized.
+However, on weakly ordered arch, GC might have already
+started working while the write to gc_in_progress is
+buffered.
 
-Fixes: 82ee41b85cef ("SUNRPC don't resend a task on an offlined transport")
-Signed-off-by: Avi Weiss <thnkslprpt@gmail.com>
-Signed-off-by: Anna Schumaker <anna.schumaker@hammerspace.com>
+This does not occur on x86.
+
+This is an unlikely path that happens only when AF_UNIX
+fd is peeked so not worth complicating.
+
+Instead of adding memory barriers in unix_gc() and
+unix_peek_fpl(), let's simply remove the broken short-circuit.
+
+Fixes: e5b31d988a41 ("af_unix: Give up GC if MSG_PEEK intervened.")
+Reported-by: Qihang Tang <q.h.hack.winter@gmail.com>
+Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
+Link: https://patch.msgid.link/20261104162858.991930-1-kuniyu@google.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/sunrpc/clnt.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ net/unix/garbage.c | 3 ---
+ 1 file changed, 3 deletions(-)
 
-diff --git a/net/sunrpc/clnt.c b/net/sunrpc/clnt.c
-index d29960fde3f76..cbcc4d9b7ca2f 100644
---- a/net/sunrpc/clnt.c
-+++ b/net/sunrpc/clnt.c
-@@ -1159,7 +1159,7 @@ void rpc_task_set_transport(struct rpc_task *task, struct rpc_clnt *clnt)
- 		      (task->tk_flags & RPC_TASK_MOVEABLE)))
- 			return;
- 		xprt_release(task);
--		xprt_put(task->tk_xprt);
-+		rpc_task_release_xprt(clnt, task->tk_xprt);
- 	}
- 	if (task->tk_flags & RPC_TASK_NO_ROUND_ROBIN)
- 		task->tk_xprt = rpc_task_get_first_xprt(clnt);
+diff --git a/net/unix/garbage.c b/net/unix/garbage.c
+index 338769200065e..9c1afd8507c57 100644
+--- a/net/unix/garbage.c
++++ b/net/unix/garbage.c
+@@ -317,9 +317,6 @@ void unix_peek_fpl(struct scm_fp_list *fpl)
+ 	if (!fpl || !fpl->count_unix)
+ 		return;
+ 
+-	if (!READ_ONCE(gc_in_progress))
+-		return;
+-
+ 	/* Invalidate the final refcnt check in unix_vertex_dead(). */
+ 	spin_lock(&unix_peek_lock);
+ 	raw_write_seqcount_barrier(&unix_peek_seq);
 -- 
 2.53.0
 
