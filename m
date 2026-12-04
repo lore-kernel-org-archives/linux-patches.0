@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387046;
-	b=0K2JZJTCf0/1QPfCyy1IHn1CyEA2uhevyoUzjeFwo+6sQxRcfvmIr9DRjo5gtF9aVTy5
-	 foLZhroENTm4GbKOo1LiC9HcVH0Sikyxmo1jPNtdSzmncn05CyWBAO9cxad7dh242hOFb
-	 FFhUBFSQERkGIVlU4MAKhVHwmuiROo/D9bay3g+wgqDfMdW/eRat7RADz29htZ/pUUYQv
-	 mkdDXNUoQFB8AHX7eN9uiKppCusyGzUUl/VoXnjZQMmGnBWQEC3ZYMnsoK/t2y2vgl5Sz
-	 kyJBJI1oNWAa4BDfE9V64zR4fwNk26gLOM1sb1gPo1yhUZayY214gWmQeqKb7An/JLg==
+	t=1796387049;
+	b=EgxJy+RNxbi9JjBOxxwvMJ0JBV/zdU9WcxRtibFNlaYA/U6B3HFFnmvkmOFBJh06zKU+
+	 Zm9OuHzEs5ilq6gOv5mcSRd0YIm5kCod4lJWci69zfIQpC4LxJMbzPjoC+ei1hOfhD9xz
+	 JpZc1CZYgv+X49OGt/fMKBR+RogLIWBnxzccx2Z4JvL53Fs7WGSgTK9KeU2ajmg2g0jW0
+	 yVLwpW4BZooDXy3SbHy9jcIyVCNrs/+4Tk8V1KbkVdf1Ds7BUTMXDpH0UwmdJ0wy6Tdjm
+	 iQqUrGbSc5FhJfMsOP9R2PW4vxEbGPoXbeuxhE1PO8Wds73IB7S8/NF4w3/lCX93BNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387046;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387049;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=FIb3T6KCX4l0ngxYiXKwGogqmzndSBeWcqd9NjjdeQw=;
-	b=IiA/26bSMZRfzRuAbwnJEuTc09OtU3OZtVYV9eIShswORq1eP3lBFCNfkY1MwSCjz+Gd
-	 gpFZsyUxC5A1k6d92HZFB80yphHbtWmJEX2OgC3l2eJ4RwCOZMe23YAjgNThcS+ukBKDP
-	 iPwMg7GUJbKhuRaIPXkN8ysJbA+Ybj6rs9yvXxY7bLi27k6Royn6RqIIiK4O+0UssS93+
-	 ambLrjwN+2Kn/Z5kYKeT/5tssbo2UBknQvIPrdyNsy29t+Meo3nvU/M7bC59MXa9uQhPz
-	 LPNbYmUJw/rs9jeIxkJC6pdRdNkmM+FrkSMOC10OlGA9aIqr+OL4s8b79z1QNKC8C5w==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=kxjyt1dPbmjXJdHUSqae1E2mhG34qimpcvEnXj6L22g=;
+	b=WWi/6DF6qAleX28X2Vi8i5x3fKmipE9hD8DRLkOwk5E0nUR+H3RNap2jFThGHyB7pBXb
+	 n9cUkLeCjo/9foVQ0UZOvrGB75c3xQdvHrwa8OKVHPzAv3zswOk1b0ZV6q62lV8JPIYsc
+	 zhBM/fi1sTA52KIWuOHylxmns/SYH1fygFG3MKPeEeYrxIUeYg1ssQBLQf1jVHWw4Z2M0
+	 MBvmdQdPtvO0AtZilO8DiTlLCQIuN6Vo96r5EovM4H+3TEL62GvyFlouX3wQyOYj0uvru
+	 4r/Tu0W4qZIy6NDogsFm2k3csW/pBLpxe8FhrY5523hodVHHAEFAZP1hAdLE2nDsWXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UC4eOAMo;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gGwr4U+l;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61CCA606A32C;
-	Fri,  4 Dec 2026 12:24:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73CB7606A322;
+	Fri,  4 Dec 2026 12:24:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UC4eOAMo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D42521F000C2;
-	Fri,  4 Dec 2026 12:24:05 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gGwr4U+l
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFF731F000C2;
+	Fri,  4 Dec 2026 12:24:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387046;
-	bh=FIb3T6KCX4l0ngxYiXKwGogqmzndSBeWcqd9NjjdeQw=;
+	s=korg; t=1796387049;
+	bh=kxjyt1dPbmjXJdHUSqae1E2mhG34qimpcvEnXj6L22g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UC4eOAMolw43tkbwHhfzXhJzq4kTMWZKnZdrKC5sRKHa5nORyrT666upW4Cof7WLw
-	 DNiIvaAZo7cWulF8OUd0Wjbjwto0/fvfXcJDhvLuX1bGjS7XWOGqZ98rBYIj3wF+/o
-	 NNLpho+jK+kJ7gK3ahUoNFQTCvV70/Vw7IWmMkhM=
+	b=gGwr4U+lZHgbE8t1MRNORcEbduhQlkLTDDA9rn7GTxYMiCI/IFBnnjcpu6LAijtSU
+	 BlxgTsdtilSMoygVKAj0lNs0OpRTsIPCvwTM39iOKLSrA3WTk2szAlLVcOAFe57FlI
+	 ZrbaLWwl9cjHdktG1iGCchIZnW7Uh7yrQi3xzNJM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Avi Weiss <thnkslprpt@gmail.com>,
-	Xia Yan <yanxia@cmss.chinamobile.com>,
-	Simon Horman <horms@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
+	Zhou Minqiang <zhouminqiang2@huawei.com>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0112/1059] net: skbuff: reject zero MPLS TTL before decrementing
-Date: Fri,  4 Dec 2026 18:54:03 +0900
-Message-ID: <20261204100647.116036160@linuxfoundation.org>
+Subject: [PATCH 6.1 0113/1059] PM: runtime: Fix check_flush_dependency warning from pm_runtime_remove
+Date: Fri,  4 Dec 2026 18:54:04 +0900
+Message-ID: <20261204100647.143810823@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -64,47 +62,84 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.1-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Avi Weiss <thnkslprpt@gmail.com>
+From: Zhou Minqiang <zhouminqiang2@huawei.com>
 
-[ Upstream commit 24614e72df484ad50ecba98aaa88c7df2448c122 ]
+[ Upstream commit 1f65b45f0f16e1c80a68a5757c9556f78bb39f19 ]
 
-skb_mpls_dec_ttl() decrements the u8 TTL before checking whether it
-expired. An incoming TTL of zero wraps to 255, causing the TC MPLS
-dec_ttl action to pass an expired packet instead of dropping it.
+When a WQ_MEM_RECLAIM workqueue (e.g. iscsi_ctrl) triggers device removal
+via device_del -> pm_runtime_remove, the unconditional flush_work inside
+pm_runtime_remove can trigger a check_flush_dependency warning:
 
-Reject a zero TTL before the decrement while preserving the existing
-behavior for TTL one and valid TTL values.
+  CPU1: pm_wq worker                 CPU2: iscsi_ctrl wq
+  --------                           --------
 
-Fixes: 2a2ea50870ba ("net: sched: add mpls manipulation actions to TC")
-Signed-off-by: Avi Weiss <thnkslprpt@gmail.com>
-Reviewed-by: Xia Yan <yanxia@cmss.chinamobile.com>
-Reviewed-by: Simon Horman <horms@kernel.org>
-Link: https://patch.msgid.link/20261031114135.3784868-2-thnkslprpt@gmail.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+  pm_runtime_work(starget)           pm_runtime_remove(starget)
+    spin_lock_irq(&starget->lock)      __pm_runtime_disable(starget, false)
+    request_pending = false              spin_lock_irq(&starget->lock)
+                                         (blocked, CPU1 holds the lock)
+
+    rpm_suspend(starget, RPM_NOWAIT)
+      status = RPM_SUSPENDING
+      rpm_callback(cb, starget)
+        spin_unlock_irq(&starget->lock)
+                                         (acquires lock)
+                                         disable_depth 0→1
+                                         __pm_runtime_barrier():
+                                           request_pending == false
+                                             → skip cancel_work_sync
+                                           status == RPM_SUSPENDING
+                                             → enter wait_queue, sleep
+                                           spin_unlock_irq(&starget->lock)
+        cb(starget) → 0
+        spin_lock_irq(&starget->lock)
+      status = RPM_SUSPENDED
+      wake_up_all(&wait_queue)
+                                           (woken up, waiting for lock)
+      spin_unlock(&starget->lock)          spin_lock_irq(&starget->lock)
+                                             status == RPM_SUSPENDED
+      spin_lock(&parent->lock)                → exit wait_queue
+      rpm_idle(parent, RPM_ASYNC)        barrier returns
+      spin_unlock(&parent->lock)       flush_work(&starget->work)
+      spin_lock(&starget->lock)          __flush_work(from_cancel=false)
+      spin_unlock_irq(&starget->lock)      check_flush_dependency()
+                                            ← WARNING!
+
+Replace flush_work with cancel_work_sync in pm_runtime_remove.
+cancel_work_sync internally calls __flush_work with from_cancel=true,
+which causes check_flush_dependency to return early before the warning.
+This preserves the use-after-free fix from commit 29ab76827761
+("PM: runtime: Fix a race condition related to device removal")
+without the warning.
+
+Fixes: 29ab76827761 ("PM: runtime: Fix a race condition related to device removal")
+Signed-off-by: Zhou Minqiang <zhouminqiang2@huawei.com>
+Link: https://patch.msgid.link/20261104115641.2682786-1-zhouminqiang2@huawei.com
+Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/core/skbuff.c | 2 +-
+ drivers/base/power/runtime.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/net/core/skbuff.c b/net/core/skbuff.c
-index 96286a16199b0..7a1dd29e80b8e 100644
---- a/net/core/skbuff.c
-+++ b/net/core/skbuff.c
-@@ -6170,7 +6170,7 @@ int skb_mpls_dec_ttl(struct sk_buff *skb)
+diff --git a/drivers/base/power/runtime.c b/drivers/base/power/runtime.c
+index ca86d7bf804ca..b4d7fcae5e5b7 100644
+--- a/drivers/base/power/runtime.c
++++ b/drivers/base/power/runtime.c
+@@ -1813,7 +1813,7 @@ void pm_runtime_reinit(struct device *dev)
+ void pm_runtime_remove(struct device *dev)
+ {
+ 	__pm_runtime_disable(dev, false);
+-	flush_work(&dev->power.work);
++	cancel_work_sync(&dev->power.work);
+ 	pm_runtime_reinit(dev);
+ }
  
- 	lse = be32_to_cpu(mpls_hdr(skb)->label_stack_entry);
- 	ttl = (lse & MPLS_LS_TTL_MASK) >> MPLS_LS_TTL_SHIFT;
--	if (!--ttl)
-+	if (!ttl || !--ttl)
- 		return -EINVAL;
- 
- 	lse &= ~MPLS_LS_TTL_MASK;
 -- 
 2.53.0
 
