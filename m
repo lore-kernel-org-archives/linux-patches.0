@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388691;
-	b=tQNyLFS1ZKLQY6rb/cpsB9NXBK+BYsl89PZV3HnqyB2YMreyxc6SZjfnOx/2MwJMawI1
-	 qoNtxZ3xKXfLn8KZQtdt7/WdDhxPFklPnWMTsb3UBuuMX1B+/O62cdDjAEPmaHKqSWgyG
-	 fNIx4XFLIUa1PJAplelQSCrvf8D2Zx1VtR8Yz2K10vV9TL2fP8nXMvE6FDN1R6vKCzV3Z
-	 9TvhfC863RcPAk69NONNrBlazUffamaHePzL52N6OOSRvx1DrhcuaigOAuHoDOLsPm0aV
-	 93a21zuoEv29eMH/tl/2IxuByIlTTlOxTiprddUhCgusOLnw3yZMbRNuem9tgXsMmKw==
+	t=1796388693;
+	b=e0kzCyH6RygAwgq+XTkcpYzeYydRVU84JPcQ2VUuW11+NxnSDKaChvVtLncwkdDD5BLR
+	 S/rOD7Lif9F8d8GKfStribvkX05YeMFEzny5wA5JeRvHHZyVvLlRFFSxv0s/AKKhfMV7G
+	 zQmOkgq5Y7XrmYrpGDFsGbvB5bRC8E6/g0uZrSlx4wW+vr31892MFVxGkxdwCh74W9v4a
+	 pPBXsrG3wAYAfqglYNrv3/kPXg86D18WEGtAw5P9sXMxjjm/prGO7tgIn9V4TH2xPgWIs
+	 BiUvOJUQoiAfJiXwXr0e9ytwOg/cUEfNDU4QPCtxQR5HLkqQk6y16b4G34rLwT2nXoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388691;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388693;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=j8EdaX18HTWMxDK/BQ9zBhKhs3v0hxtW8vMIThvZOys=;
-	b=HPrbYnK+cA7uOthc46m9FYzsgsvo3ObJtZJa7reU3ralIKafJw3GVDz8xydmioI2Z7VP
-	 faG57+4z2xMxvmZBSrOJk3/zPHFU8Be5JAhw49fVavWOc4sl0Db86TTU/+EQ6mnccXaaK
-	 klfB8wb6p0MrMu3OtIv1sxuha5mTpZnLWhiDpgf8XY5pFomwK8whWSJXuNTc0jHMEkPxO
-	 3RiAgOIutpXAJm/SlWbHqQWpvHmUOzFPgGopoMzqZaAfMsiQS/9VrG14mfhw1vl1Ugs3E
-	 1jbLO2sXSg+j4t6saogeoBTHwzywWrPNh3jg+/KlJG/Akh9OqGUtEs6Ea4/aKtGg9ew==
+	bh=C+q7Fwqm7Qr59mSuUVIKKJHOvuO9Yti4RC+zyyAGfXw=;
+	b=Cj/XN5hs0nN3bQu1XN35/3bPGHXLdBYZ3aP8pBxGEKxTfHNw4Wo+fo0XAXlqF0LMCFpL
+	 ouSt1UcIz7EbtgdQTaszgDBl0sG7KtD/G3x66y4KPoJNRaBIKR4YN2CcGLYRrCY6Qp1sL
+	 FjtCUq5rUIiJ6xSaugKz7u4pmf5UOaIVBwn4dKAJ5rhXA4sJrtLYFeiv5IT3Q57jonTUJ
+	 iouHRBJJJ7W33uU6ZCqbph0ByhTJ7DN8WHPgxH5NzKiIMh/8fP9VmP1MCvg5vM/mrYAdr
+	 ylTbQBEDsnyZuXxfpLQtF/yERf2YwCIOCPbTUvmu1agWl5HFE9kwM4d2vMqAhaE0zMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rDypcw11;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ubyW4nXg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24077606A33A;
-	Fri,  4 Dec 2026 12:51:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C408A606A330;
+	Fri,  4 Dec 2026 12:51:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rDypcw11
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DAA61F00933;
-	Fri,  4 Dec 2026 12:51:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ubyW4nXg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B28C1F00A05;
+	Fri,  4 Dec 2026 12:51:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388690;
-	bh=j8EdaX18HTWMxDK/BQ9zBhKhs3v0hxtW8vMIThvZOys=;
+	s=korg; t=1796388693;
+	bh=C+q7Fwqm7Qr59mSuUVIKKJHOvuO9Yti4RC+zyyAGfXw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=rDypcw11xqHz5hf7F498SEGDTuX2y9okYzpm+Kt2pfvmVBYgwI3XzIkX+tdVLjHNj
-	 TpEOKcAJTc/uwP5FwaOtX1NQPyQ1hZGBoGr/XP5OkM7/5EKD2c5NZALmExXfSyg3jZ
-	 HlNJResP05nhlZIEc0Xm1Z0H8y659UCDPm59+dRQ=
+	b=ubyW4nXg42gtx5jUmTQuXu57tQLNA7fD9pRtVYtlwXYmIZdmNkxy/nDhdR5mgXhuz
+	 PjYrEHugC5q07KY4gpkryMGYc4Wuxu+d/zWTT+YJ/RXx5jhj7YT4UwbGJctJyseIXI
+	 7Lx7emWdYeZgJEmXCnuwDhO1deB8UUUAdGc0cUxI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable@kernel.org,
-	Jiwoo Kim <arpe1618@gmail.com>,
-	Namjae Jeon <linkinjeon@kernel.org>,
+	Dragos Tatulea <dtatulea@nvidia.com>,
+	Tariq Toukan <tariqt@nvidia.com>,
+	Jiabin Deng <dengjiabin2023@gmail.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0676/1059] ksmbd: pin parent dentries in SMB2 CREATE ACL path
-Date: Fri,  4 Dec 2026 19:03:27 +0900
-Message-ID: <20261204100701.527841708@linuxfoundation.org>
+Subject: [PATCH 6.1 0667/1059] net/mlx5e: SHAMPO, Disable end padding when relaxed ordering is supported
+Date: Fri,  4 Dec 2026 19:03:18 +0900
+Message-ID: <20261204100701.307225927@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,141 +70,58 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jiwoo Kim <arpe1618@gmail.com>
+From: Jiabin Deng <dengjiabin2023@gmail.com>
 
-[ Upstream commit 0383a66dabd7aa06237b9b24713c03656abeffe4 ]
+[ Upstream commit 68c183619f24982a635930697bf8e148f2d78f71 ]
 
-smb2_open() and smb_inherit_dacl() read a child's d_parent without a
-dentry reference. A concurrent SMB request can move the child and
-remove the parent while CREATE uses its inode for permission, status,
-and ACL inheritance work. A remote SMB race with concurrent opener and
-mover connections on a writable KSMBD acl_xattr share triggered an
-8-byte slab-use-after-free read in get_cached_acl on tmpfs and ext4
-KASAN guests. With oops=panic, it also caused an Oops and kernel panic
-on an ext4 guest.
+When SHAMPO and relaxed ordering writes are enabled, aligned RQ end
+padding can corrupt received TCP data. Due to reordering, alignment
+padding written at the end of one packet can overwrite data from the
+next packet.
 
-Take a parent dentry reference around each parent inode or ACL access
-in these paths and release it when the operation completes. Treat a
-negative parent dentry as -ENOENT for the affected operation.
+The current RQ end padding selection avoids alignment padding for LRO,
+but not for SHAMPO. Extend the condition to SHAMPO to prevent this
+corruption.
 
-On a tmpfs KASAN QEMU guest, two 3,000-round reproducer instances
-completed without a KASAN report or Oops; SMB remained reachable. On
-an ext4 non-KASAN QEMU guest with oops=panic, a 2,000-operation no-race
-control and two 5,000-round reproducer instances completed without an
-Oops or panic. An SMB health probe still succeeded.
+The issue was observed in a two-host test using a BlueField-3 NIC and
+an NVIDIA H20 GPU. In the original test with MTU 1500, 354 of 400
+transfers contained corrupted data before the fix. After applying this
+change, all 400 transfers across eight message sizes from 32 KiB to
+4 MiB, with 50 transfers per size, completed successfully, with no
+incorrect bytes or corrupted intervals.
 
-OpenAI Codex assisted with finding the bug, generating the SMB race
-reproducer, drafting this fix and changelog, and running the tests.
-
-Fixes: e2f34481b24d ("cifsd: add server-side procedures for SMB3")
-Cc: stable@kernel.org
-Signed-off-by: Jiwoo Kim <arpe1618@gmail.com>
-Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
-[ sashal: Replaced idmap with user_ns throughout and dropped the <kunit/visibility.h> include, since this tree's smbacl.c has no KUnit hooks and the smbacl.c context lines differ. ]
+Fixes: e5ca8fb08ab2 ("net/mlx5e: Add control path for SHAMPO feature")
+Closes: https://lore.kernel.org/r/CAFxp=AY2cVRQrZvB9WNnigbsobuw11NMG-cagHx0_V+ur2ToFw@mail.gmail.com
+Link: https://lore.kernel.org/r/atZKOtjrb9HKSNHF@dtatulea-c5.nvidia.com
+Suggested-by: Dragos Tatulea <dtatulea@nvidia.com>
+Reviewed-by: Dragos Tatulea <dtatulea@nvidia.com>
+Reviewed-by: Tariq Toukan <tariqt@nvidia.com>
+Cc: stable@vger.kernel.org
+Signed-off-by: Jiabin Deng <dengjiabin2023@gmail.com>
+Link: https://patch.msgid.link/20261110035723.26587-1-dengjiabin2023@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/smb/server/smb2pdu.c | 39 +++++++++++++++++++++++++++++++--------
- fs/smb/server/smbacl.c  |  9 ++++++++-
- 2 files changed, 39 insertions(+), 9 deletions(-)
+ drivers/net/ethernet/mellanox/mlx5/core/en/params.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
-index 70150e016e6f7..cd01774de5f0c 100644
---- a/fs/smb/server/smb2pdu.c
-+++ b/fs/smb/server/smb2pdu.c
-@@ -3188,16 +3188,32 @@ int smb2_open(struct ksmbd_work *work)
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/params.c b/drivers/net/ethernet/mellanox/mlx5/core/en/params.c
+index 1b109a8499f2d..b8d5dd737920a 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en/params.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en/params.c
+@@ -867,10 +867,11 @@ static void mlx5e_build_rx_cq_param(struct mlx5_core_dev *mdev,
  
- 			if ((daccess & FILE_DELETE_LE) ||
- 			    (req->CreateOptions & FILE_DELETE_ON_CLOSE_LE)) {
--				rc = inode_permission(user_ns,
--						      d_inode(path.dentry->d_parent),
--						      MAY_EXEC | MAY_WRITE);
-+				struct dentry *parent = dget_parent(path.dentry);
-+				struct inode *parent_inode = d_inode(parent);
-+
-+				if (parent_inode)
-+					rc = inode_permission(user_ns, parent_inode,
-+							      MAY_EXEC | MAY_WRITE);
-+				else
-+					rc = -ENOENT;
-+				dput(parent);
- 				if (rc)
- 					goto err_out;
- 			}
- 		}
- 	}
+ static u8 rq_end_pad_mode(struct mlx5_core_dev *mdev, struct mlx5e_params *params)
+ {
+-	bool lro_en = params->packet_merge.type == MLX5E_PACKET_MERGE_LRO;
++	bool no_pad = params->packet_merge.type == MLX5E_PACKET_MERGE_LRO ||
++		      params->packet_merge.type == MLX5E_PACKET_MERGE_SHAMPO;
+ 	bool ro = MLX5_CAP_GEN(mdev, relaxed_ordering_write);
  
--	rc = ksmbd_query_inode_status(path.dentry->d_parent);
-+	{
-+		struct dentry *parent = dget_parent(path.dentry);
-+
-+		if (!d_inode(parent)) {
-+			dput(parent);
-+			rc = -ENOENT;
-+			goto err_out;
-+		}
-+		rc = ksmbd_query_inode_status(parent);
-+		dput(parent);
-+	}
- 	if (rc == KSMBD_INODE_STATUS_PENDING_DELETE) {
- 		rc = -EBUSY;
- 		goto err_out;
-@@ -3251,10 +3267,17 @@ int smb2_open(struct ksmbd_work *work)
- 	if (created) {
- 		int posix_acl_rc;
- 		struct inode *inode = d_inode(path.dentry);
--
--		posix_acl_rc = ksmbd_vfs_inherit_posix_acl(user_ns,
--							   &path,
--							   d_inode(path.dentry->d_parent));
-+		struct inode *parent_inode;
-+		struct dentry *parent;
-+
-+		parent = dget_parent(path.dentry);
-+		parent_inode = d_inode(parent);
-+		if (parent_inode)
-+			posix_acl_rc = ksmbd_vfs_inherit_posix_acl(user_ns, &path,
-+								   parent_inode);
-+		else
-+			posix_acl_rc = -ENOENT;
-+		dput(parent);
- 		if (posix_acl_rc)
- 			ksmbd_debug(SMB, "inherit posix acl failed : %d\n", posix_acl_rc);
- 
-diff --git a/fs/smb/server/smbacl.c b/fs/smb/server/smbacl.c
-index cb434c7539e02..e021c6bf79682 100644
---- a/fs/smb/server/smbacl.c
-+++ b/fs/smb/server/smbacl.c
-@@ -7,6 +7,7 @@
-  */
- 
- #include <linux/fs.h>
-+#include <linux/dcache.h>
- #include <linux/slab.h>
- #include <linux/string.h>
- #include <linux/mnt_idmapping.h>
-@@ -1184,7 +1185,7 @@ int smb_inherit_dacl(struct ksmbd_conn *conn,
- 	struct smb_acl *parent_pdacl;
- 	struct smb_ntsd *parent_pntsd = NULL;
- 	struct smb_sid owner_sid, group_sid;
--	struct dentry *parent = path->dentry->d_parent;
-+	struct dentry *parent;
- 	struct user_namespace *user_ns = mnt_user_ns(path->mnt);
- 	int inherited_flags = 0, flags = 0, i, ace_cnt = 0, nt_size = 0, pdacl_size;
- 	int rc = 0, num_aces, pntsd_type, ppntsd_size, acl_len, aces_size;
-@@ -1193,8 +1194,14 @@ int smb_inherit_dacl(struct ksmbd_conn *conn,
- 	char *aces_base;
- 	bool is_dir = S_ISDIR(d_inode(path->dentry)->i_mode);
- 
-+	parent = dget_parent(path->dentry);
-+	if (!d_inode(parent)) {
-+		dput(parent);
-+		return -ENOENT;
-+	}
- 	ppntsd_size = ksmbd_vfs_get_sd_xattr(conn, user_ns,
- 					    parent, &parent_pntsd);
-+	dput(parent);
- 	if (ppntsd_size <= 0)
- 		return -ENOENT;
+-	return ro && lro_en ?
++	return ro && no_pad ?
+ 		MLX5_WQ_END_PAD_MODE_NONE : MLX5_WQ_END_PAD_MODE_ALIGN;
+ }
  
 -- 
 2.53.0
