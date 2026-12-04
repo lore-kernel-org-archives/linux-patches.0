@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385736;
-	b=WN12FeWwxevgYk2pxXy+H5QiNJe5nqKZtqnbZwSO5s7bd/jk3K01vEX8TRZzjsicUNy2
-	 wJoaoHA6hrMahcr+3ro/0Z67YebqgWv2Iu+UZBfD7CsNP6SnM+vMSuDH40J7TxIGKT58E
-	 4SwvCzAtsPn3xlFHYy8Nrl8NzD7Z6JMTKEoICXLs7mJexOHGwNUiKGf5hUli/rcyn2keT
-	 BKo7T4tb0IRyIve6yfu0ZAuI8VyNaKJ/qfPGPbVc3uPXzYsDU2PANEEGaHY2C2w+tB/33
-	 cf3NC7V1OnRsWmpD/n3RHQXsf4MJs5sFNqAOmOwAbwCWvTXSbKVGuoSsb+AkAFJYf4A==
+	t=1796385739;
+	b=ZC02+jorG0qxrNdqZUXKTAH/6dzy5PIoNq+r8Kma+inG7BW+lhEaQVCGPKq1iB+P5ghs
+	 IrGx34cCcSDUmUbSziYGf/6drkndi2pWmHM3bHfVfb1kEmASXoUB0ULBb7Bw2NLLTD6Ex
+	 d0TyEzHaFQ94Hkn+oMNvyQJEEqIsbfg5Y7XcxEnu68UGewdwqFEAuZGBkehur9hN+3OVn
+	 L+Y/bq4H8xNoa+BjyKSOak1Py9u7rbyiUY2p2hmtARe7JbILBJV5m76xN6k3Gk7ukTO6t
+	 p6wB0cHmZpaTAmmTyE447J2w/qtArSu53gg3N3vmdOi3jDydBdAsBq8lfQTraE9GmvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385736;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385739;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=dbs50ufw6IPjr0vO6X68DTLeHd8ZzdfzVyUqP1cu334=;
-	b=DZwU0t3RTySlc53WYYfRoVaFzTIYpNAAe1AUgoiyJgARuVPG+Lcj5gglkv5FHUsyb1hV
-	 b4d+D028UW2t7deK2SYmh1fa/YCzoCRjuoCUUXqacoASCNy8giFzqIJEfoS2yEkn/qdFR
-	 bDYkxfOo+yTnJ2ZzzOSAdZfvyGPAyB191b0p3m1p4v6uGGK3O8ZD21YVX6o8zUi30I0WP
-	 8btAFDjWzKRUm4eabtZY3lgypX/3sg5xxseOT1s035R52VzcrEYzCHYG+nRydiEp2XIB2
-	 KempebpvlxkEoqaFVZEnaPAv4qJiFIx4Sq7iP8WolmI093XduW+5T64AkSCv08RMeXA==
+	bh=XlyckDq4X9Y9vebuF6rDsnqIhqyRj2HsbGTtEg7REKE=;
+	b=4YD4180ES6ZCVrcjc8cNSRQ5S/wfuDpfkXmXnehDASTXYORF2QrFTUk+EMjtD0ni6t8+
+	 QJ5P64kOO392LV4YUB0kCTG0NUwdtfmx7ZHvcQhcUGEQrjJBwh7GlPRYbY6Y+VoAZvvt/
+	 uAbOe/0JPFq4KzS1Outcg1y/mo1f38RBYb4UV/XVMRsJPdiB+r6pcEXWsAaRA+qBvUbBx
+	 6vrAQJpr5fGXO7Ieb8lNNYz8gb7Z7xBYbDTeUHVhQLvV4yosJ3uundL3/Lon1UOtgTPeX
+	 KRNCs248SXSk+FMzHERlsH7BDz6d+gN1f1esX76A5ZVI3dpPR+XHhdM5Bft2ib0nLUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dhuCNTOH;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H28Ah0zP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3B91606A322;
-	Fri,  4 Dec 2026 12:02:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8BDF606A322;
+	Fri,  4 Dec 2026 12:02:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dhuCNTOH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2DCD91F000CE;
-	Fri,  4 Dec 2026 12:02:16 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H28Ah0zP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 658561F000C2;
+	Fri,  4 Dec 2026 12:02:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385736;
-	bh=dbs50ufw6IPjr0vO6X68DTLeHd8ZzdfzVyUqP1cu334=;
+	s=korg; t=1796385738;
+	bh=XlyckDq4X9Y9vebuF6rDsnqIhqyRj2HsbGTtEg7REKE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dhuCNTOHDH9LOP0fg3VbJX2AK0QO4cFKyEOe28Gd34D7/jY6463USEC/caIDVbn7C
-	 Bz2fXoZDHWiYcvFXf1xEbPOGbL3niaNwLoSMCAAUjByefUjKtDaA6/LcJ2pmvyg0R0
-	 IPeWjSayge6s6EDqRBqM5PW9eSDXhoJ18AwTAMOU=
+	b=H28Ah0zP+Yn/YgRx71RbOMLzFXB44HF9FZOe9xFHTJ52nTODZMr6Fdr09qH94L9jg
+	 9ln1j1Oq/IR2zWO21onHYBx7pbQCm66OGRu5T499EtpgHX/OA/CjZdoyHrt2tL1L3g
+	 OowHSvQ22DeYUoqsvEsjCQ+0Ji/bEzwxCRJRbeQ4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Maksim Salau <maksim.salau@gmail.com>,
+	syzbot+763813d65c7e18c1b6d5@syzkaller.appspotmail.com,
 	Johan Hovold <johan@kernel.org>
-Subject: [PATCH 6.6 0671/1167] USB: serial: upd78f0730: fix NULL-deref on hangup
-Date: Fri,  4 Dec 2026 19:01:38 +0900
-Message-ID: <20261204100719.535677787@linuxfoundation.org>
+Subject: [PATCH 6.6 0672/1167] USB: serial: io_edgeport: fix NULL-deref on early status
+Date: Fri,  4 Dec 2026 19:01:39 +0900
+Message-ID: <20261204100719.563601187@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,70 +69,54 @@ Content-Transfer-Encoding: 8bit
 
 From: Johan Hovold <johan@kernel.org>
 
-commit 0e0b1fcfb80c0490bda7f7eb633ebb5e431c2e16 upstream.
+commit ae22e9b6412e5dc99e1cf8bd13c6176d44c7d42e upstream.
 
-The port tty pointer is cleared on hangup before deasserting the modem
-control signals and should not be used in the dtr_rts() callback.
+The driver submits the interrupt-in URB during probe or on first port
+open, which on completion may submit the bulk-in URB before all ports
+have been opened and their waitqueues have been initialised.
 
-Factor out a new upd78f0730_port_tiocmset() helper that can be used in
-upd78f0730_dtr_rts() to avoid dereferencing a NULL-pointer on hangup
-(e.g. on disconnect).
+If a (malicious) device sends a status message for a port that has not
+yet been opened this may lead to a NULL-pointer dereference in the
+bulk-in completion handler when attempting to wakeup blocked tasks.
 
-This issue was flagged by an LLM.
+Move waitqueue initialisation from open() to port_probe() to address
+this.
 
-Fixes: ea534e0b4047 ("USB: serial: add uPD78F0730 USB to Serial Adaptor Driver")
-Cc: stable@vger.kernel.org	# 4.11
-Cc: Maksim Salau <maksim.salau@gmail.com>
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Reported-by: syzbot+763813d65c7e18c1b6d5@syzkaller.appspotmail.com
+Link: https://lore.kernel.org/6a8818d8.ae6ddae5.3da009.0031.GAE@google.com
+Cc: stable@vger.kernel.org
 Signed-off-by: Johan Hovold <johan@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/serial/upd78f0730.c |   13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+ drivers/usb/serial/io_edgeport.c |   10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
---- a/drivers/usb/serial/upd78f0730.c
-+++ b/drivers/usb/serial/upd78f0730.c
-@@ -201,10 +201,9 @@ static int upd78f0730_tiocmget(struct tt
- 	return res;
- }
+--- a/drivers/usb/serial/io_edgeport.c
++++ b/drivers/usb/serial/io_edgeport.c
+@@ -877,11 +877,6 @@ static int edge_open(struct tty_struct *
+ 		}
+ 	}
  
--static int upd78f0730_tiocmset(struct tty_struct *tty,
-+static int upd78f0730_port_tiocmset(struct usb_serial_port *port,
- 			unsigned int set, unsigned int clear)
- {
--	struct usb_serial_port *port = tty->driver_data;
- 	struct upd78f0730_port_private *private;
- 	struct upd78f0730_set_dtr_rts request;
- 	struct device *dev = &port->dev;
-@@ -238,6 +237,13 @@ static int upd78f0730_tiocmset(struct tt
- 	return res;
- }
+-	/* initialize our wait queues */
+-	init_waitqueue_head(&edge_port->wait_open);
+-	init_waitqueue_head(&edge_port->wait_chase);
+-	init_waitqueue_head(&edge_port->wait_command);
+-
+ 	/* initialize our port settings */
+ 	edge_port->txCredits = 0;	/* Can't send any data yet */
+ 	/* Must always set this bit to enable ints! */
+@@ -2965,6 +2960,11 @@ static int edge_port_probe(struct usb_se
+ 		return -ENOMEM;
  
-+static int upd78f0730_tiocmset(struct tty_struct *tty, unsigned int set, unsigned int clear)
-+{
-+	struct usb_serial_port *port = tty->driver_data;
+ 	spin_lock_init(&edge_port->ep_lock);
 +
-+	return upd78f0730_port_tiocmset(port, set, clear);
-+}
++	init_waitqueue_head(&edge_port->wait_open);
++	init_waitqueue_head(&edge_port->wait_chase);
++	init_waitqueue_head(&edge_port->wait_command);
 +
- static int upd78f0730_break_ctl(struct tty_struct *tty, int break_state)
- {
- 	struct upd78f0730_port_private *private;
-@@ -267,7 +273,6 @@ static int upd78f0730_break_ctl(struct t
+ 	edge_port->port = port;
  
- static void upd78f0730_dtr_rts(struct usb_serial_port *port, int on)
- {
--	struct tty_struct *tty = port->port.tty;
- 	unsigned int set = 0;
- 	unsigned int clear = 0;
- 
-@@ -276,7 +281,7 @@ static void upd78f0730_dtr_rts(struct us
- 	else
- 		clear = TIOCM_DTR | TIOCM_RTS;
- 
--	upd78f0730_tiocmset(tty, set, clear);
-+	upd78f0730_port_tiocmset(port, set, clear);
- }
- 
- static speed_t upd78f0730_get_baud_rate(struct tty_struct *tty)
+ 	usb_set_serial_port_data(port, edge_port);
 
 
