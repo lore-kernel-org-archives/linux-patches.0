@@ -1,56 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384436;
-	b=oxqiBK2wgy4HSHr/CCUWVo6CEauRD511n2Jux+6GqsQhyJlMbhxGUWsybeSkYmdxkgDw
-	 SSQWo4G9CN9zUL+fmINW0oFDAycYXZMll8PbtTfnPRun6KoYTyXYys9PnxzYE2I4Yd0RZ
-	 bNglqmUG3bdJ0nBaTkYMQDzoBWzuimLdz5AqgNzHKihUfPOB7jH62WNZUIKv1Z7CEAX0J
-	 HfN2gBJ8xYXGF8IJdzcr15PK5Hwb2LF6xDQ7cIPsR7jB2e/z3Fo0qUGG60SQbMFi5YS5+
-	 5lYYd9Gay5/l4Jft1X6DkjarT+vtud96Ch0Bjb3WF3lhBDqyFhkB68P57LsZtGMzJEQ==
+	t=1796384438;
+	b=LGqUcoqaOUZ4ynOv4iNoECAAHXGJvI8GAo3hzg5CgXkdMAnbbVY62akOhmTHAdVyIesa
+	 Fpuq3/vVcsrUovSXNpEVXjlyhHM0uPmBkkNJabpriNgqVemCHTM75HvXor9+aEpzl8crx
+	 cZ1go1ejlQ+iMxMwUEPGd6UuciuSJbmZeACQVyvpHtRINI4/4yG063r1fGg09xFeZbkz7
+	 ZNNjI5/8VA+OkXF5/JdIu2+/dQGWWwbjl8yL1JoPE1qb2pOl8RkkXAxBycGe8RMAzdu1C
+	 D9siyGZyECBzk2IkbCPefzU/fy9lzGGPLkc2MeAT4eheKeQrZV+Sc71F375rbKH0KYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384436;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384438;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=wC+u/wb0PWdgnIy/AqILQeW72dDoP1Tm9ztFbIZFwxA=;
-	b=m1arG8N8ZsZ+ESZf1yI4mMlSrIrA1XA/U3e90KTn7RHUTl//wF15sXsMEAiRcQuujknK
-	 f3sqXhcmKALXAZrHS0WVdmyu+PnHVshIkrtJED3DeJtWQPqKytXaWCWUWS6UBj6uYgRCe
-	 dmQQid5WSSxeBsIVOgkCyrczZXu+PgW1fpyYgF61s8Ai05TWeT9HG1HRG0hzk+oCeRefP
-	 U7bWnnuOeX9a4i0h08P3cjCPcPKGaVC7CbpWh4ReSwoyOlQPG3zo7kxuB8GxGBO0bz2Zw
-	 oi3KMvOXPCYelk/5H36jD36+qq9n3lerMTQrNWRjZb5ZD1Wa1czmomdaKgKvrC0F2VQ==
+	bh=3nOe2bUVwd5ZU83l1UmMmVU5evHAD8pgKSi+cPOrzmU=;
+	b=HZMifVSUEiuOrT1ylNoX2mDgwTmsP/4Fp8Z3msXy0Rgy6ezv7q4OdcoPmWXiQfLcdsHf
+	 oy+A0w5natGKRl56e5bYlaIrEN27FOtXeOdI0lWu7WLFL6Qi8D5tOHBwXOCdq33NYuYtz
+	 ObJzZGZ+/wMlOcyN3G6v8waoKTyUXGqLiWwip1RUnWZfMXLvrL+9orOAZ5AFUCvulQbt4
+	 qIC1njJk7WW6CbIu8ob2M/EYzfqH9M8/4oRPru9gL7MSn4UD0kgTQDpXGdFdYwdAYy7oH
+	 AUDQAT8yyNIkyaoTxVBrUvqh8RUSzvjvLJj4e6ZAMIbLQ6H3Azc05R8PRaYfd+NBxUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Y9T73xiG;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Pt2J4iHU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DD7F606A335;
-	Fri,  4 Dec 2026 11:40:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A52A6606A322;
+	Fri,  4 Dec 2026 11:40:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Y9T73xiG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 930231F00897;
-	Fri,  4 Dec 2026 11:40:35 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Pt2J4iHU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D41321F00931;
+	Fri,  4 Dec 2026 11:40:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384436;
-	bh=wC+u/wb0PWdgnIy/AqILQeW72dDoP1Tm9ztFbIZFwxA=;
+	s=korg; t=1796384438;
+	bh=3nOe2bUVwd5ZU83l1UmMmVU5evHAD8pgKSi+cPOrzmU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Y9T73xiG+Ts3WjuhqXxHdtOQELmyBBOMh+bojdFwsbYycIokLg15Tk2GW8wsIPytg
-	 DNYcToZdCXXOMcd517kWdKm92XKJ1GKlFeLFQujPJIE8wkF36WWhhKJ9xLJuwrZBoK
-	 NNa4tO/H1G3/gZ1wAxDRngz55vkuEMvhCtM5jigM=
+	b=Pt2J4iHUhbsO1f78HUtDiLGtaJF9U4Bve4N/nHkHSYGjpgz1iTbNq/RMuAeLIUl/V
+	 REMQYSBLvz4XvpSu0nJrW2Czw2dYytrOo3dxcvY4soGmC1blMogbd1N4Fb7gbcoJ4L
+	 pdE3ZntKTc6EWmylxBhKq1SHkXjEy7CBQfQP2jPw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Christoph Hellwig <hch@lst.de>,
-	Sagi Grimberg <sagi@grimberg.me>,
-	Chaitanya Kulkarni <kch@nvidia.com>,
-	Chris Mason <mason@kernel.org>,
-	Jens Axboe <axboe@kernel.dk>,
-	Keith Busch <kbusch@kernel.org>,
+	Linus Walleij <linus.walleij@linaro.org>,
+	Bartosz Golaszewski <bartosz.golaszewski@linaro.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0147/1167] nvmet-rdma: queue the release work under the mutex
-Date: Fri,  4 Dec 2026 18:52:54 +0900
-Message-ID: <20261204100705.917198269@linuxfoundation.org>
+Subject: [PATCH 6.6 0108/1167] gpio: mpc8xxx: use a helper variable to store the address of pdev->dev
+Date: Fri,  4 Dec 2026 18:52:15 +0900
+Message-ID: <20261204100704.906248070@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -72,64 +68,136 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chris Mason <mason@kernel.org>
+From: Bartosz Golaszewski <bartosz.golaszewski@linaro.org>
 
-[ Upstream commit 80095787f776967361cca76357f19e5445e0cd75 ]
+[ Upstream commit 2707a028c9b9c54a6dff22c9dcfebf3083ea095e ]
 
-nvmet_rdma_remove_one() takes the queue mutex, unlists each queue of
-the device and queues its release work, then flushes nvmet-wq. So a
-queue that still holds objects on the device must either be on the
-list or have its release work queued. nvmet_rdma_queue_disconnect()
-breaks that: it unlists the queue under the mutex, drops it, and only
-then calls __nvmet_rdma_queue_disconnect() to queue the work. A device
-removal in that window finds nothing to wait for, and the release work
-then destroys the QP and CQ share on a freed device.
+Instead of repeatedly dereferencing pdev, just store the address of the
+embedded struct device in a local variable and use it instead for
+improved readability.
 
-Queue the work before dropping the mutex, as nvmet_rdma_remove_one()
-itself does. That's safe now that rdma_disconnect() no longer sleeps on
-an iWARP event that needs the same mutex.
+While at it: rearrange variable declarations.
 
-Fixes: f1d4ef7d8883 ("nvmet-rdma: register ib_client to not deadlock in device removal")
-Cc: Christoph Hellwig <hch@lst.de>
-Cc: Sagi Grimberg <sagi@grimberg.me>
-Cc: Chaitanya Kulkarni <kch@nvidia.com>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Chris Mason <mason@kernel.org>
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
-Signed-off-by: Keith Busch <kbusch@kernel.org>
+Reviewed-by: Linus Walleij <linus.walleij@linaro.org>
+Link: https://lore.kernel.org/r/20241009162910.33477-1-brgl@bgdev.pl
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@linaro.org>
+Stable-dep-of: 9e4b35c95fed ("gpio: mpc8xxx: Fix potential use-after-free of IRQ domain")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/nvme/target/rdma.c | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ drivers/gpio/gpio-mpc8xxx.c | 48 +++++++++++++++++--------------------
+ 1 file changed, 22 insertions(+), 26 deletions(-)
 
-diff --git a/drivers/nvme/target/rdma.c b/drivers/nvme/target/rdma.c
-index 53214a092c62f..d99d76a327559 100644
---- a/drivers/nvme/target/rdma.c
-+++ b/drivers/nvme/target/rdma.c
-@@ -1742,17 +1742,17 @@ static void __nvmet_rdma_queue_disconnect(struct nvmet_rdma_queue *queue)
+diff --git a/drivers/gpio/gpio-mpc8xxx.c b/drivers/gpio/gpio-mpc8xxx.c
+index ab30c911c9d50..6116035dca557 100644
+--- a/drivers/gpio/gpio-mpc8xxx.c
++++ b/drivers/gpio/gpio-mpc8xxx.c
+@@ -298,14 +298,15 @@ static const struct of_device_id mpc8xxx_gpio_ids[] = {
  
- static void nvmet_rdma_queue_disconnect(struct nvmet_rdma_queue *queue)
+ static int mpc8xxx_probe(struct platform_device *pdev)
  {
--	bool disconnect = false;
--
-+	/*
-+	 * Queue the release work with &nvmet_rdma_queue_mutex held, so that
-+	 * nvmet_rdma_remove_one() either finds the queue on the list or the
-+	 * work has already been queued.
-+	 */
- 	mutex_lock(&nvmet_rdma_queue_mutex);
- 	if (!list_empty(&queue->queue_list)) {
- 		list_del_init(&queue->queue_list);
--		disconnect = true;
-+		__nvmet_rdma_queue_disconnect(queue);
- 	}
- 	mutex_unlock(&nvmet_rdma_queue_mutex);
--
--	if (disconnect)
--		__nvmet_rdma_queue_disconnect(queue);
- }
++	const struct mpc8xxx_gpio_devtype *devtype = NULL;
+ 	struct device_node *np = pdev->dev.of_node;
+ 	struct mpc8xxx_gpio_chip *mpc8xxx_gc;
+-	struct gpio_chip	*gc;
+-	const struct mpc8xxx_gpio_devtype *devtype = NULL;
++	struct device *dev = &pdev->dev;
+ 	struct fwnode_handle *fwnode;
++	struct gpio_chip *gc;
+ 	int ret;
  
- static void nvmet_rdma_queue_connect_fail(struct rdma_cm_id *cm_id,
+-	mpc8xxx_gc = devm_kzalloc(&pdev->dev, sizeof(*mpc8xxx_gc), GFP_KERNEL);
++	mpc8xxx_gc = devm_kzalloc(dev, sizeof(*mpc8xxx_gc), GFP_KERNEL);
+ 	if (!mpc8xxx_gc)
+ 		return -ENOMEM;
+ 
+@@ -318,32 +319,28 @@ static int mpc8xxx_probe(struct platform_device *pdev)
+ 		return PTR_ERR(mpc8xxx_gc->regs);
+ 
+ 	gc = &mpc8xxx_gc->gc;
+-	gc->parent = &pdev->dev;
+-
+-	if (device_property_read_bool(&pdev->dev, "little-endian")) {
+-		ret = bgpio_init(gc, &pdev->dev, 4,
+-				 mpc8xxx_gc->regs + GPIO_DAT,
+-				 NULL, NULL,
+-				 mpc8xxx_gc->regs + GPIO_DIR, NULL,
+-				 BGPIOF_BIG_ENDIAN);
++	gc->parent = dev;
++
++	if (device_property_read_bool(dev, "little-endian")) {
++		ret = bgpio_init(gc, dev, 4, mpc8xxx_gc->regs + GPIO_DAT,
++				 NULL, NULL, mpc8xxx_gc->regs + GPIO_DIR,
++				 NULL, BGPIOF_BIG_ENDIAN);
+ 		if (ret)
+ 			return ret;
+-		dev_dbg(&pdev->dev, "GPIO registers are LITTLE endian\n");
++		dev_dbg(dev, "GPIO registers are LITTLE endian\n");
+ 	} else {
+-		ret = bgpio_init(gc, &pdev->dev, 4,
+-				 mpc8xxx_gc->regs + GPIO_DAT,
+-				 NULL, NULL,
+-				 mpc8xxx_gc->regs + GPIO_DIR, NULL,
+-				 BGPIOF_BIG_ENDIAN
++		ret = bgpio_init(gc, dev, 4, mpc8xxx_gc->regs + GPIO_DAT,
++				 NULL, NULL, mpc8xxx_gc->regs + GPIO_DIR,
++				 NULL, BGPIOF_BIG_ENDIAN
+ 				 | BGPIOF_BIG_ENDIAN_BYTE_ORDER);
+ 		if (ret)
+ 			return ret;
+-		dev_dbg(&pdev->dev, "GPIO registers are BIG endian\n");
++		dev_dbg(dev, "GPIO registers are BIG endian\n");
+ 	}
+ 
+ 	mpc8xxx_gc->direction_output = gc->direction_output;
+ 
+-	devtype = device_get_match_data(&pdev->dev);
++	devtype = device_get_match_data(dev);
+ 	if (!devtype)
+ 		devtype = &mpc8xxx_gpio_devtype_default;
+ 
+@@ -368,7 +365,7 @@ static int mpc8xxx_probe(struct platform_device *pdev)
+ 	 * associated input enable must be set (GPIOxGPIE[IEn]=1) to propagate
+ 	 * the port value to the GPIO Data Register.
+ 	 */
+-	fwnode = dev_fwnode(&pdev->dev);
++	fwnode = dev_fwnode(dev);
+ 	if (of_device_is_compatible(np, "fsl,qoriq-gpio") ||
+ 	    of_device_is_compatible(np, "fsl,ls1028a-gpio") ||
+ 	    of_device_is_compatible(np, "fsl,ls1088a-gpio") ||
+@@ -379,9 +376,9 @@ static int mpc8xxx_probe(struct platform_device *pdev)
+ 			gc->read_reg(mpc8xxx_gc->regs + GPIO_DIR);
+ 	}
+ 
+-	ret = devm_gpiochip_add_data(&pdev->dev, gc, mpc8xxx_gc);
++	ret = devm_gpiochip_add_data(dev, gc, mpc8xxx_gc);
+ 	if (ret) {
+-		dev_err(&pdev->dev,
++		dev_err(dev,
+ 			"GPIO chip registration failed with status %d\n", ret);
+ 		return ret;
+ 	}
+@@ -402,18 +399,17 @@ static int mpc8xxx_probe(struct platform_device *pdev)
+ 	gc->write_reg(mpc8xxx_gc->regs + GPIO_IER, 0xffffffff);
+ 	gc->write_reg(mpc8xxx_gc->regs + GPIO_IMR, 0);
+ 
+-	ret = devm_request_irq(&pdev->dev, mpc8xxx_gc->irqn,
++	ret = devm_request_irq(dev, mpc8xxx_gc->irqn,
+ 			       mpc8xxx_gpio_irq_cascade,
+ 			       IRQF_NO_THREAD | IRQF_SHARED, "gpio-cascade",
+ 			       mpc8xxx_gc);
+ 	if (ret) {
+-		dev_err(&pdev->dev,
+-			"failed to devm_request_irq(%d), ret = %d\n",
++		dev_err(dev, "failed to devm_request_irq(%d), ret = %d\n",
+ 			mpc8xxx_gc->irqn, ret);
+ 		goto err;
+ 	}
+ 
+-	device_init_wakeup(&pdev->dev, true);
++	device_init_wakeup(dev, true);
+ 
+ 	return 0;
+ err:
 -- 
 2.53.0
 
