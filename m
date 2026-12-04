@@ -1,52 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382413;
-	b=jtJnZF8xm4cY54IN6j0GnfN5y6TdstGBkWtvdo2+VLvs4EYogxweiTS8mOFqg6Gv6E5U
-	 ijLEKAUrEj+vOIFe5Gi5Do8qFqXMJiWMTz6qfkj6IZxcRM7CvLmpqluluqwGS8BHCAwUH
-	 y5mlLxCeOuEkV2BnNcdqKP4lFUneJfrkB6NXzWfqnJgc3V3H7PehYWPNf8DRGrte8uQRt
-	 9NCulbetFQowlAaODIKytzbXPuREyxtkuCWeH20YC8ksngmRBUFPwJr3W3RK5iKo/Ko1h
-	 z2Dq3rrrwquMOpVsX8IdIJQk7Frw6MPVYCvJ/bE6g+V1kLT7xNiGqW7qSY/YaOwS8WA==
+	t=1796382415;
+	b=irOr4JDyo9hSsWeDD1bAO9SzGyEfEIictopZi9eCJeGqKDk63Mji49SqhP7nsROzQ3rG
+	 3uOOPyf2AH3UOjIA7W76tdPRhQopYC9R2Ldt3uFUOjH1Bzgh6d0ifkjrpML4VjIMKyYxJ
+	 k3KnIlIhw0YYXC5bnrdQx53cTCv4xA4tVmq2m4n0JuwAwt0g70+xgdfiJ8h9e9ejjvMa7
+	 NGCfaHjgtRmYkjnx/BwrOEV/eVAvcrflRwRySwx7Klw7N2QZcpqTJf7YHA4Kf0UljTDAQ
+	 mDfTGVTSoILVwGTSQDKReqvoXow3f2c1cNZizsoR/ziFcU8jcnBJAQGIaM9bYJ/mskg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382413;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382415;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=5ADyU6ZXfn6fv1fmXq+X9veo2UG3mq7wJ3eHyCobm+A=;
-	b=LPbRpj3G6N1+pJxXyqv1svlqhyhJhVXWGocaNbVza/MiawCyZLCAa4ceCbffp3GYeu++
-	 msDweJkOyOXqXuZtGveMJBrNgXpE4N2bMY3ST0ZptGHwenr3h6+4paiScAqhT+Ix2AxBz
-	 Ri9e28fHe058Nj0pmj0Fz6AXgX5b1RgZj/WRxLONfJJGHvH8UhVhTN14juBzHXakP989F
-	 nMMClRTHcLgyG4vXl2RYy3G2SDWcFE5TDQdS833hZBLUtmQwAgAV22Vu5Vn832fxQ4Vud
-	 EqB2AhWabJstxA2R92eWVTTP3CTc+hq0JD0n/7uG29VX7rDZ3X0HI/enAZjQxDdtyug==
+	bh=5h/yRx9c69LGPsSaJSs4C8BODYnl+ZDwTC3RfCLOj0M=;
+	b=0ag7DYIjcetJtRIH48A0OYJoTnqBtADYiJRlVrxKaKGSC+Rr81FiyjjmzVnNROJrQad9
+	 SpwMKlEf7GnLldPAG8tngusARpR3r4w7NpvMyr1qVPqaqny+6KQEja07FsHkW8aipjhgJ
+	 7rqYPUGqFunRxmbwH0Gzcn+5p/KtRikrmeVomYAAp8IVMS4PGyfgmMRluRapMPXb4wad3
+	 IUQADFeLHmL+gmT0cO6rKMSGS8YDrE4MInifPxnNekChXphAPGdnlkD0EfcMqpFWTnygp
+	 FJM5ope96ROPmJM86GihvPSACG/sWnpWQVqwaXBT08YugcDart7XdH6KW1W/7cyqDKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rawu7eGh;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eKdCAQsm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56834606A336;
-	Fri,  4 Dec 2026 11:06:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FA06606A32F;
+	Fri,  4 Dec 2026 11:06:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rawu7eGh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C50B41F00935;
-	Fri,  4 Dec 2026 11:06:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eKdCAQsm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DFD71F00A05;
+	Fri,  4 Dec 2026 11:06:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382413;
-	bh=5ADyU6ZXfn6fv1fmXq+X9veo2UG3mq7wJ3eHyCobm+A=;
+	s=korg; t=1796382415;
+	bh=5h/yRx9c69LGPsSaJSs4C8BODYnl+ZDwTC3RfCLOj0M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=rawu7eGh13eL2XqcSiemgyJs1E693DSwXg8eGn/BY+LKS6gmy/XoHy5Cvl2oE8rFo
-	 2fPLRD2F/PXNeoRnk36ZUGx3zTvjQH0nqtbc0vCXG31iWMecKF0L/P4Vweg1Kc2D1C
-	 ZZdKYawl+3MjhnfKFUXIz7S1Dm9h9EMWnr/zAJ80=
+	b=eKdCAQsmcGbn8BR3J9r+ndbLFklx3YLvwGL1fTVHNf3UYmHWUinlZwKXz0YPfByLC
+	 hYulwZMu7H4BkV3bL51bkvpcwewy/rcceK5rZa5U4L9ZX6zPgaE43b+ExQUwpFbBOz
+	 5mBtWT/VIqiHNrgrdXZBSUi/YerNF0mzExGx5UwQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sung Byeongchan <tjdqudcks0424@naver.com>,
-	Miquel Raynal <miquel.raynal@bootlin.com>,
+	Xuanqiang Luo <luoxuanqiang@kylinos.cn>,
+	Vadim Fedorenko <vadim.fedorenko@linux.dev>,
+	Jacob Keller <jacob.e.keller@intel.com>,
+	Rafal Romanowski <rafal.romanowski@intel.com>,
+	Tony Nguyen <anthony.l.nguyen@intel.com>,
 	Jakub Kicinski <kuba@kernel.org>
-Subject: [PATCH 6.18 442/703] ieee802154: require CAP_NET_ADMIN for SIOCSIFADDR
-Date: Fri,  4 Dec 2026 19:05:41 +0900
-Message-ID: <20261204100639.564995803@linuxfoundation.org>
+Subject: [PATCH 6.18 443/703] iavf: add missing PTP adjustment callbacks
+Date: Fri,  4 Dec 2026 19:05:42 +0900
+Message-ID: <20261204100639.589898014@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -68,56 +71,69 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Sung Byeongchan <tjdqudcks0424@naver.com>
+From: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
 
-commit a0abc1e4c9d5b8b846abe4293b7bca578736da8a upstream.
+commit adbc4d0fff640541d7071421ac59dbd70da33b18 upstream.
 
-PF_IEEE802154 DGRAM sockets are available to ordinary init-net processes.
-Their family-specific SIOCSIFADDR path calls the netdev ioctl directly and
-does not pass through the generic network-device setter capability check.
-An unprivileged process can therefore change the PAN ID and short address
-of a separately administrator-owned down WPAN interface.
+The PTP hardware clock documentation requires drivers to implement all
+callbacks and return -EOPNOTSUPP for unsupported features.
 
-In a local fakelb fixture, uid 1000 changed both identifiers and the values
-remained active through a later administrator interface open in three of
-three fresh KASAN boots.
+The iavf driver registers a PHC without adjtime or adjfine callbacks.
+A userspace clock_adjtime(2) request reaches ptp_clock_adjtime(), where
+ADJ_SETOFFSET calls adjtime and ADJ_FREQUENCY calls adjfine. The missing
+callbacks can therefore cause a NULL dereference.
 
-Require CAP_NET_ADMIN in the socket network namespace before processing
-SIOCSIFADDR. Keep SIOCGIFADDR and all existing state and value checks
-unchanged.
+Provide both callbacks and return -EOPNOTSUPP for the unsupported
+operations.
 
-The fixed kernel rejected the same unprivileged request with -EPERM and
-preserved the administrator identity in three of three matched boots.
-Administrator SET, running-device, invalid-value, wrong-device, cleanup,
-later-open and recovery controls passed in all baseline and fixed runs.
-
-The demonstrated impact is local cross-principal WPAN identity and policy
-modification after privileged device setup. Memory corruption, disclosure,
-RCE and LPE were not demonstrated.
-
-Fixes: 9ec767160357 ("net: add IEEE 802.15.4 socket family implementation")
+Fixes: d734223b2f0d ("iavf: add initial framework for registering PTP clock")
+Link: https://docs.kernel.org/driver-api/ptp.html#writing-clock-drivers
+Link: https://lore.kernel.org/all/20260826101004.100979-1-xuanqiang.luo@linux.dev/
 Cc: stable@vger.kernel.org
-Signed-off-by: Sung Byeongchan <tjdqudcks0424@naver.com>
-Reviewed-by: Miquel Raynal <miquel.raynal@bootlin.com>
-Link: https://patch.msgid.link/20261107093601.619363-1-tjdqudcks0424@naver.com
+Signed-off-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+Reviewed-by: Vadim Fedorenko <vadim.fedorenko@linux.dev>
+Acked-by: Jacob Keller <jacob.e.keller@intel.com>
+Tested-by: Rafal Romanowski <rafal.romanowski@intel.com>
+Signed-off-by: Tony Nguyen <anthony.l.nguyen@intel.com>
+Link: https://patch.msgid.link/20261113004602.129864-7-anthony.l.nguyen@intel.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/ieee802154/socket.c |    4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/net/ethernet/intel/iavf/iavf_ptp.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
---- a/net/ieee802154/socket.c
-+++ b/net/ieee802154/socket.c
-@@ -128,6 +128,10 @@ static int ieee802154_dev_ioctl(struct s
- 	int ret = -ENOIOCTLCMD;
- 	struct net_device *dev;
+diff --git a/drivers/net/ethernet/intel/iavf/iavf_ptp.c b/drivers/net/ethernet/intel/iavf/iavf_ptp.c
+index 87b97e09df14..fcb273828bc1 100644
+--- a/drivers/net/ethernet/intel/iavf/iavf_ptp.c
++++ b/drivers/net/ethernet/intel/iavf/iavf_ptp.c
+@@ -252,6 +252,16 @@ static int iavf_ptp_gettimex64(struct ptp_clock_info *info,
+ 	return iavf_read_phc_indirect(adapter, ts, sts);
+ }
  
-+	if (cmd == SIOCSIFADDR &&
-+	    !ns_capable(sock_net(sk)->user_ns, CAP_NET_ADMIN))
-+		return -EPERM;
++static int iavf_ptp_adjfine(struct ptp_clock_info *info, long scaled_ppm)
++{
++	return -EOPNOTSUPP;
++}
 +
- 	if (get_user_ifreq(&ifr, NULL, arg))
- 		return -EFAULT;
++static int iavf_ptp_adjtime(struct ptp_clock_info *info, s64 delta)
++{
++	return -EOPNOTSUPP;
++}
++
+ static int iavf_ptp_settime64(struct ptp_clock_info *info,
+ 			      const struct timespec64 *ts)
+ {
+@@ -326,6 +336,8 @@ static int iavf_ptp_register_clock(struct iavf_adapter *adapter)
+ 		 KBUILD_MODNAME, dev_name(dev));
+ 	ptp_info->owner = THIS_MODULE;
+ 	ptp_info->gettimex64 = iavf_ptp_gettimex64;
++	ptp_info->adjfine = iavf_ptp_adjfine;
++	ptp_info->adjtime = iavf_ptp_adjtime;
+ 	ptp_info->settime64 = iavf_ptp_settime64;
+ 	ptp_info->do_aux_work = iavf_ptp_do_aux_work;
  
+-- 
+2.56.1
+
 
 
