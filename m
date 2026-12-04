@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379423;
-	b=bPgcjrabO1jGE2zOJrpiyodUTFqTcyk2pMXLo5E+TKbupJgSQr2bqZRZ9R7R8e65rvy5
-	 8okGObdc/LSzUu9NLru0eMz60zi6eqRDDpysOshcuNF669paLlNKuN9zzyqPvAWAs+olg
-	 g5qh3K7mn7mefuFRcpEMpSt4ydyNjYQD8PQEbIiA6uOt8U18bkFU7kDNo6mQMKTcRd6in
-	 sO5HETDgm2fFW/2cFKs9YBRhBOcWYaT4N/eHUrhtxDIQxCX/4/dje5QXILtRgBHkCWFTJ
-	 ExxfdkfvtlHl8rrabkRce0dbfy/SgneGKJl+LPpX0sXG+rbcBZxD4cCrx7Uh8EL4FlQ==
+	t=1796379425;
+	b=JLYR37iLRHziWs/n/F4SMV44pD4KJX8ZsorX1XhZcQJkHy+OdcKvwGct47BajT1lFfhm
+	 8LEOT9MUzRvN6Lzyb0q2Z9t1qo6OedH9Uq8wDClDZA3PFOIK+bZAHfJGcace04NizleTZ
+	 56fdSV72N5HCM8gdwmZtXS946bS7ByCMIqmA0xukd0aHicm9IlEzHv3/0B6gs5UTJInYi
+	 52KHTH/jA9qrJZkQC8YjoAZbGatjmflz57YcPGZh9l1NphebjTeASuOfvVoog2KR6BkZI
+	 r/axaWJBF5S7m9IbN4vPiX/0vUXRi54w15Xx7D7TDPs64Es0R2vpadhe8zSKw2ElPKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379423;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379425;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=N9J0Fkb0SgUhzY9RbkdZRW3T+kG/FovlC5NDBTDKgrs=;
-	b=cix8gHgHCSXeNY1pSPPvg2BpdZ2NIzefItgKVlJ6zOhEudxqOPc5DP0VsBPJwsYFxR1i
-	 tFEaI79OJYtdHqIDkT8AoCKFpLnxF2CiqG4P6kMBlA1qsvXFQvqzBVNheRm7r9b8bupma
-	 fPqR5SWvPjlHJGNlsxrPjE7fBbkEpf+LyJuSMXRz+diJ2EI61B31u7iNUT4dcN3Scp388
-	 5EDU++2FeS/2wcJR6HDT2x1A+QF8h71U31zcj9Y/Wobw9Gm2qPiCv4aQUaivi/BrWph37
-	 EEvMPZiOYdv2WqYgE5vfdpCrpUJGXBGo6lEqoctxglJMMZAzJ2Iqq5BMoyidWqb9vtA==
+	bh=CE3NVq2YAOriVJsJ5gAHDcihGsP+BLGSTp+pm6VuXEE=;
+	b=laaf7nt+9Bu96Lf+7n3p0O3NHJcRfhkFGCJg5a2AuD9JOMge6EA596aygq09fP23JVaK
+	 rJoL88VH7fOR5eF17F/4u8H85+oSHU4ba5OESRhOQbfZrwbUGSsBB5U6wDAnaE5DsTDy1
+	 8M/CINEQoVU71zV9HcYzEfSse0DLSvH23yYUuzym1PpW2SrAgfjgDknOJZnXOv3csxZ4M
+	 TFiILkZUYJWPGdVnfZU9TpM9kfgLPlyeP9Gv+YIh5DfKwm65+o2Ae9h9t10R8x0nq6wFn
+	 TxAFn+gU5uHDQ9r5fgzaYa2MyxeHZMry/kBWULArg78ZwfJElzOXg+oehSSGwh7Lj1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kjNJnl86;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Gup3H8GN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AC71606A322;
-	Fri,  4 Dec 2026 10:17:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C00C606A322;
+	Fri,  4 Dec 2026 10:17:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kjNJnl86
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8165F1F000C2;
-	Fri,  4 Dec 2026 10:17:02 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Gup3H8GN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C90031F000CE;
+	Fri,  4 Dec 2026 10:17:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379423;
-	bh=N9J0Fkb0SgUhzY9RbkdZRW3T+kG/FovlC5NDBTDKgrs=;
+	s=korg; t=1796379425;
+	bh=CE3NVq2YAOriVJsJ5gAHDcihGsP+BLGSTp+pm6VuXEE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kjNJnl86WTVMqjhIZ9kKK4DZh7YSNQSfU/Zcs3J6EU3qoCTndeanDnPt7R75K/69b
-	 yUlRn1bqX/LDGTl10Mf8C/r4GmYtIJaz7tKFg3Xj4TIeZ3FCTNGTxm206P25qBmxdI
-	 VmFqBCyoBXfcs+3gKKGnVd5LlN2OeHJDCefWwsVI=
+	b=Gup3H8GNDOhYx+R11p8KPRP26gFQp/U/3VhjaOEvQoB7joTOch+B09CP/Xco89Ibi
+	 FgAg4EX+JFTnmzUnHQyHiIvalTmQUlSKDG0Ff5NvCPqDjToLJe4OhUR61bivsBW0JY
+	 KFKwIp9H4o0KRUJMfLjYfMFxMz6CVdqna6Prubwg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Hyunwoo Kim <imv4bel@gmail.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
+	Jeremy Harris <jgh@exim.org>,
+	Eric Dumazet <edumazet@google.com>,
+	Neal Cardwell <ncardwell@google.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 010/555] tcp: do not coalesce segments after FIN
-Date: Fri,  4 Dec 2026 19:00:53 +0900
-Message-ID: <20261204100604.313621014@linuxfoundation.org>
+Subject: [PATCH 6.12 011/555] tcp: fastopen: note that a child socket was created
+Date: Fri,  4 Dec 2026 19:00:54 +0900
+Message-ID: <20261204100604.354219723@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -70,134 +70,65 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Hyunwoo Kim <imv4bel@gmail.com>
+From: Jeremy Harris <jgh@exim.org>
 
-[ Upstream commit 1c46780dec48893b8c25fd5e33a3127e8dc39dd4 ]
+[ Upstream commit bc2550b4e195754fbb24aac1f012d3dd9e3b4edc ]
 
-A FIN consumes a sequence number. If another FIN segment is coalesced
-into an skb that already carries FIN, end_seq advances to account for
-the additional FIN, but tcp_flags still contains only one FIN bit.
+tcp: fastopen: note that a child socket was created
 
-When the preceding gap is filled and tcp_ofo_queue() processes the
-coalesced skb, rcv_nxt advances to the skb's end_seq. When the receive
-path consumes all data in the skb, copied_seq advances by the data
-length and one sequence number for FIN. If three or more FIN segments
-have been coalesced into one skb, tcp_inq() can still return a positive
-value after the receive queue becomes empty and the SOCK_DONE adjustment
-is applied.
+This uses up the last bit in a field of tcp_sock.
 
-TCP_ZEROCOPY_RECEIVE is another consumer affected by this state.
-tcp_zerocopy_receive() takes its length from tcp_inq() and follows
-skb->next without checking for the end of the receive queue.
-
-Software kTLS receive is one consumer affected by this state. When
-strp->copy_mode is false, tls_strp_msg_consume() calls the TCP helper
-tcp_read_done() to consume the current TLS record. In the reproducer,
-tcp_read_done() consumed the record data and one FIN before freeing the
-receive skb.
-
-When kTLS looked for the next record, tcp_inq() reported at least
-TLS_HEADER_SIZE bytes even though the receive queue was empty.
-tcp_recv_skb() returned NULL, so tls_strp_load_anchor_with_queue() hit
-WARN_ON_ONCE() and returned without updating the anchor.
-
-Since tcp_inq() had reported at least TLS_HEADER_SIZE,
-tls_strp_read_sock() proceeded to tls_strp_check_queue_ok().
-skb_shinfo(strp->anchor)->frag_list still pointed to the freed receive
-skb. tls_strp_check_queue_ok() then read TCP_SKB_CB(first)->seq through
-the stale pointer, causing a use-after-free.
-
-The reproducer followed this call path:
-
-  tls_rx_rec_done()
-    tls_strp_msg_consume()
-      tcp_read_done()                       // frees the receive skb
-    tls_strp_check_rcv()
-      tls_strp_read_sock()
-        tls_strp_load_anchor_with_queue()   // returns after WARN_ON_ONCE()
-          tcp_recv_skb() == NULL
-        tls_strp_check_queue_ok()
-          TCP_SKB_CB(first)->seq            // reads the freed receive skb
-
-KASAN reported:
-
-  BUG: KASAN: slab-use-after-free in tls_strp_check_queue_ok.isra.0+0x5f/0x100
-  Read of size 4 at addr ffff888103169ca8 by task ktls-server/71
-  ...
-  Call Trace:
-   <TASK>
-   ...
-   tls_strp_check_queue_ok.isra.0+0x5f/0x100
-   tls_strp_check_rcv+0x2a9/0x400
-   ...
-   tls_sw_recvmsg+0x3ce/0xa10
-   ...
-   sock_recvmsg+0xea/0x100
-   __sys_recvfrom+0x142/0x1f0
-   ...
-   __x64_sys_recvfrom+0x76/0x90
-   do_syscall_64+0xdd/0x4a0
-   entry_SYSCALL_64_after_hwframe+0x77/0x7f
-   ...
-   </TASK>
-  ...
-  Freed by task 71:
-   ...
-   napi_skb_cache_put+0x24/0xf0
-   skb_attempt_defer_free+0x183/0x3b0
-   tcp_read_done+0x2d4/0x340
-   tls_strp_msg_consume+0x45/0x80
-   tls_sw_recvmsg+0x3c4/0xa10
-   ...
-
-In tcp_try_coalesce(), skip coalescing when the destination skb already
-carries FIN. tcp_add_backlog() calls skb_try_coalesce() directly instead
-of using this helper, so add the same check there. Since both paths check
-only the destination skb, a final segment carrying data and FIN can still
-be coalesced into an skb without FIN when the other coalescing checks pass.
-
-Fixes: e93a0435f809 ("tcp: allow segment with FIN in tcp_try_coalesce()")
-Fixes: 4f693b55c3d2 ("tcp: implement coalescing on backlog queue")
-Cc: stable@vger.kernel.org
-Signed-off-by: Hyunwoo Kim <imv4bel@gmail.com>
-Reviewed-by: Eric Dumazet <edumazet@kernel.org>
-Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
-Link: https://patch.msgid.link/au3HMfqNW3_DRMqS@v4bel
+Signed-off-by: Jeremy Harris <jgh@exim.org>
+Reviewed-by: Eric Dumazet <edumazet@google.com>
+Reviewed-by: Neal Cardwell <ncardwell@google.com>
+Link: https://patch.msgid.link/20250423124334.4916-2-jgh@exim.org
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Stable-dep-of: 62754aad50d0 ("tcp: fix request_sock use-after-free during Fast Open accept()")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv4/tcp_input.c | 4 ++++
- net/ipv4/tcp_ipv4.c  | 2 ++
- 2 files changed, 6 insertions(+)
+ include/linux/tcp.h     | 3 ++-
+ net/ipv4/tcp.c          | 1 +
+ net/ipv4/tcp_fastopen.c | 1 +
+ 3 files changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
-index eb8f824254866..7784ef49037ba 100644
---- a/net/ipv4/tcp_input.c
-+++ b/net/ipv4/tcp_input.c
-@@ -4943,6 +4943,10 @@ static bool tcp_try_coalesce(struct sock *sk,
- 	if (!tcp_skb_can_collapse_rx(to, from))
- 		return false;
+diff --git a/include/linux/tcp.h b/include/linux/tcp.h
+index 00ea96fec2273..ea54a107f307c 100644
+--- a/include/linux/tcp.h
++++ b/include/linux/tcp.h
+@@ -384,7 +384,8 @@ struct tcp_sock {
+ 		syn_fastopen:1,	/* SYN includes Fast Open option */
+ 		syn_fastopen_exp:1,/* SYN includes Fast Open exp. option */
+ 		syn_fastopen_ch:1, /* Active TFO re-enabling probe */
+-		syn_data_acked:1;/* data in SYN is acked by SYN-ACK */
++		syn_data_acked:1,/* data in SYN is acked by SYN-ACK */
++		syn_fastopen_child:1; /* created TFO passive child socket */
  
-+	/* Nothing follows a FIN. */
-+	if (unlikely(TCP_SKB_CB(to)->tcp_flags & TCPHDR_FIN))
-+		return false;
-+
- 	if (!skb_try_coalesce(to, from, fragstolen, &delta))
- 		return false;
- 
-diff --git a/net/ipv4/tcp_ipv4.c b/net/ipv4/tcp_ipv4.c
-index 293a3b2bdd9e3..7699a99177891 100644
---- a/net/ipv4/tcp_ipv4.c
-+++ b/net/ipv4/tcp_ipv4.c
-@@ -2060,6 +2060,8 @@ bool tcp_add_backlog(struct sock *sk, struct sk_buff *skb,
- 	      TCP_SKB_CB(skb)->tcp_flags) & TCPHDR_ACK) ||
- 	    ((TCP_SKB_CB(tail)->tcp_flags ^
- 	      TCP_SKB_CB(skb)->tcp_flags) & (TCPHDR_ECE | TCPHDR_CWR)) ||
-+	    /* Nothing follows a FIN, see tcp_try_coalesce() */
-+	    (TCP_SKB_CB(tail)->tcp_flags & TCPHDR_FIN) ||
- 	    !tcp_skb_can_collapse_rx(tail, skb) ||
- 	    thtail->doff != th->doff ||
- 	    memcmp(thtail + 1, th + 1, hdrlen - sizeof(*th)))
+ 	u8	keepalive_probes; /* num of allowed keep alive probes	*/
+ 	u32	tcp_tx_delay;	/* delay (in usec) added to TX packets */
+diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
+index 69b4e194ba135..d1999b1cedaa1 100644
+--- a/net/ipv4/tcp.c
++++ b/net/ipv4/tcp.c
+@@ -3400,6 +3400,7 @@ int tcp_disconnect(struct sock *sk, int flags)
+ 	tp->rack.reo_wnd_persist = 0;
+ 	tp->rack.dsack_seen = 0;
+ 	tp->syn_data_acked = 0;
++	tp->syn_fastopen_child = 0;
+ 	tp->rx_opt.saw_tstamp = 0;
+ 	tp->rx_opt.dsack = 0;
+ 	tp->rx_opt.num_sacks = 0;
+diff --git a/net/ipv4/tcp_fastopen.c b/net/ipv4/tcp_fastopen.c
+index ac4fa51240290..6ccee7480232d 100644
+--- a/net/ipv4/tcp_fastopen.c
++++ b/net/ipv4/tcp_fastopen.c
+@@ -404,6 +404,7 @@ struct sock *tcp_try_fastopen(struct sock *sk, struct sk_buff *skb,
+ 				}
+ 				NET_INC_STATS(sock_net(sk),
+ 					      LINUX_MIB_TCPFASTOPENPASSIVE);
++				tcp_sk(child)->syn_fastopen_child = 1;
+ 				return child;
+ 			}
+ 			NET_INC_STATS(sock_net(sk),
 -- 
 2.53.0
 
