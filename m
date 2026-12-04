@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379325;
-	b=y2OYlfi+/aaOU5DnE63qlRzgLn0oSSYOV/kfEgJzLel3a0Rr8j2hIFxLVrgkpJBD5Wk2
-	 0nffoKXmpZDqKUXs3pPTM0k9Wr7KyoMm/DLzUYylKz7/eACg2Ynh9Bde8ZLJdobab6FXN
-	 u7HFy+bjylGmCl/Jil8DlSXaFThUJoso45BlMvbPprDAOBF6/plF+YhrjG6cEvUlOMwfB
-	 TBVkioGdNCAAwR/2H3nb5xyLqRfgl6EJ81PyRQcJxUQXYjDy+F5+QlKbJcOM0bXkBjFEd
-	 avEAkDt27cnkXbnqUDoWxkbn6BwhjqFIVQkDnuHj/HGfcZ/Dn7venH9f9BmZPzqAWjg==
+	t=1796379328;
+	b=uZNz10W77L9OrL8FXAjwSI7MK2bJezvZcu66WptzQQBEFUnNUk/Z4khpatYvNbVWtOGp
+	 kZRskhAQrrNgBO4WhAze1Mcwel32NPT9zvGUh1yU2tEh0bM5quGc8shbZE3jP/48/nBX5
+	 lKoAIzHZXugod38AVm71Tod1OV7JhCrIDO3zcfOK9uAxopCaZhRmZUCmwh/Vlx2gq9F12
+	 4SDqZ9iMNhXAmGjdrikibjQ1jWygnTDgze0AhnLtfq1hAzDK0WST1teZsdww46mA5xc0W
+	 Hg6kSt3Au9ysguYvP0U9+pHIbFWfx3cBGMdWLAl7af+WEJiBxHJaNgDhWIWOIZoQBLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379325;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379328;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=QXfTP7CfIc5LxytXNqEZAVX/JTk0yFcSfalzhS0ozfg=;
-	b=FyjcWq9YEcR27Qsb4+GqdqeVYVQrFdMz5uci1RniMr3aMAQXaqiP8O/R+5svfjC/c3lB
-	 rgwtaWbe2tgSryT0RfVEoipJzq37mJ9OuqOWKhIlcyfW0yMWqiDNCxypk7q5msdqPQwgA
-	 dTCvDWkRSatVtauH3A9j4DHBayJg6qgIBS4H6is/LydKIizuV90iDzQ+QQb4/nV6J3iie
-	 fRlw92jTGreWntrGP0LpR65AJl51DvHTmPRZgmB4EvpvMPzKdse9YHIZiA827g68lYgg8
-	 qJsjsizd+FmuqoTxd8Zu4ORfw7Z25Ok6AJmOAXAb7D4XxqnneJRSsNpvCRSeBGgAajA==
+	bh=F5TobNmq/mLw3GUCuXK39toq2UG76mdufQoJBTh+O04=;
+	b=sSbZ/zYT6teMsF80obX7adUcXq+kqoyCqjjDi+C/gUPwz5nrl8P1ErfyI6Cq/ScVTIrv
+	 nGkfxjc+q4lje5HYsr1WpBrBiRWB+CKzcr6KqU2AyLroGc3x8x07IWttXBJzQPNc4QGcZ
+	 Ta+3JBUOwuaPAXYbuvBbW1FQDjgp2bdcSjIV22MRLqvxZl3OxZ/Ic1y2+iZUeYgNk5rvY
+	 o8QS/FyhdTTH4KPj8A/vDCX04t/PXHawdLmK55A46FWcgCb2zqmmCJMa5uFTRS/ztGLXo
+	 shAvD4HyGn0cQ8Dd3z4OQk70tVjdEg+wy+/icnYCaxJWBwd6Rteyho5vSUYKI4aQ3gQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IRjaObOX;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oN6PZhBd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A622F606A32C;
-	Fri,  4 Dec 2026 10:15:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BD80606A330;
+	Fri,  4 Dec 2026 10:15:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IRjaObOX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1FF9A1F000C2;
-	Fri,  4 Dec 2026 10:15:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oN6PZhBd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 589A41F000C2;
+	Fri,  4 Dec 2026 10:15:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379325;
-	bh=QXfTP7CfIc5LxytXNqEZAVX/JTk0yFcSfalzhS0ozfg=;
+	s=korg; t=1796379327;
+	bh=F5TobNmq/mLw3GUCuXK39toq2UG76mdufQoJBTh+O04=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IRjaObOX7NNGRQnDhpQxJigPEUZmCTSsdjHDpMBUx2xgJgaUIP1dE3Y9SSTWAXbSI
-	 Xp21ieZY8fbLnk09DT+eS3/jxOm1weOQWIALVvIY6kVF1xwCaIHcz2T5Qe0dYsFDf4
-	 LKoguVIrensS0QdF4CBMfsUplKfJptx/Mzkp6p8g=
+	b=oN6PZhBdCss47vJqWSjqBZDOdJgftSXB6Qp/zarIuzKCxgl0eucbD+ieCv9Tz6aaB
+	 RDTHKb0Kw5FH1sG6JHrC/dUtGjix60e3R+xACMUoOKYV2k3elCMGeH71ISMQesup6F
+	 Tpgh9D1t/7TgJsW+D/ZOGQbQGWe4jyBPWmz2wEUI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	James Burton <jamesburton@meta.com>,
-	Eric Dumazet <edumazet@google.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Cosmin Ratiu <cratiu@nvidia.com>,
+	Steffen Klassert <steffen.klassert@secunet.com>,
 	Artem Dinaburg <artem@trailofbits.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 003/703] netlink: do not free nlk->groups while lockless readers can use it
-Date: Fri,  4 Dec 2026 18:58:22 +0900
-Message-ID: <20261204100627.624851341@linuxfoundation.org>
+Subject: [PATCH 6.18 006/703] xfrm: Dont clobber inner headers when already set
+Date: Fri,  4 Dec 2026 18:58:25 +0900
+Message-ID: <20261204100627.706312453@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -70,182 +69,115 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Eric Dumazet <edumazet@google.com>
+From: Cosmin Ratiu <cratiu@nvidia.com>
 
-[ Upstream commit ceac0de741bfb47ca255eee075257b3bb31f0651 ]
+[ Upstream commit fa90a3145c0340c3f624206a81637c542254ea1d ]
 
-netlink_realloc_groups() uses krealloc() under netlink_table_grab().
-Whenever NLGRPSZ(groups) lands in a different kmalloc bucket, the old
-bitmap is freed immediately.
+On VXLAN over IPsec egress, xfrm{4,6}_transport_output() blindly
+overwrite inner_transport_header (== the inner TCP header saved in VXLAN
+iptunnel_handle_offloads() -> skb_reset_inner_headers()) with the
+current transport_header (== the VXLAN outer UDP header set by
+udp_tunnel_xmit_skb()).
 
-Two readers of nlk->groups / nlk->ngroups do not hold the netlink
-table lock:
+This was a latent bug, harmless until commit [1] added a doff validation
+check in qdisc_pkt_len_segs_init() for encapsulated GSO packets. With
+the wrong inner_transport_header set by xfrm, qdisc_pkt_len_segs_init()
+interprets inner_transport_header as a TCP header, reads doff=0 from the
+upper byte of the VNI and drops the packet with DROP_REASON_SKB_BAD_GSO.
 
-1) sk_diag_dump_groups(). Hashed (bound) sockets are dumped from the
-   rhashtable walk in __netlink_diag_dump(), which only holds RCU.
-   Only the mc_list part of the dump takes nl_table_lock.
+Besides the use in GSO to determine the header size of segmented
+packets, inner_transport_header might be used by drivers to set up
+inner checksum offloading by pointing the HW to the inner transport
+header. A quick browse through available drivers shows that mlx5 uses
+skb->csum_start specifically for this scenario, while others either
+don't support VXLAN over IPsec crypto offload (ixgbe) or the HW is
+capable of parsing the packets itself (nfp, Chelsio).
 
-2) netlink_native_seq_show() (/proc/net/netlink), whose walk has been
-   lockless since commit 21e4902aea80 ("netlink: Lockless lookup with
-   RCU grace period in socket release").
+But in all cases, it is more correct to let the inner_transport_header
+point to the innermost header instead of overwriting it in xfrm.
 
-Both can read a freed buffer, and sk_diag_dump_groups() can also read
-past the end of the old (smaller) buffer if it happens to load the old
-@groups pointer together with the new @ngroups value, copying the
-result into a NETLINK_DIAG_GROUPS attribute.
+So fix this by guarding all four inner header save sites in
+xfrm_output.c (xfrm{4,6}_transport_output, xfrm{4,6}_tunnel_encap_add)
+with a check for skb->inner_protocol. When inner_protocol is set, a
+tunnel layer (VXLAN, Geneve, GRE, etc.) has already saved the correct
+inner header offsets and they must not be overwritten. When
+inner_protocol is zero, no prior tunnel encapsulation exists and xfrm
+must save the inner headers itself. The tunnel mode checks are only
+added for completion, since they aren't strictly required, as
+xfrm_output() forces software GSO in tunnel mode before encap.
 
-This is the same class of bug that commit f773608026ee ("netlink:
-access nlk groups safely in netlink bind and getname") fixed for bind()
-and getname(); these two readers were missed. Simply grabbing the table
-lock in sk_diag_dump_groups() is not an option, because it is also
-called with nl_table_lock already held from the mc_list section of the
-dump.
+This makes the previously added test pass:
+ # ./tools/testing/selftests/drivers/net/hw/ipsec_vxlan.py
+ TAP version 13
+ 1..4
+ ok 1 ipsec_vxlan.test_vxlan_ipsec_crypto_offload.outer_v4_inner_v4
+ ok 2 ipsec_vxlan.test_vxlan_ipsec_crypto_offload.outer_v4_inner_v6
+ ok 3 ipsec_vxlan.test_vxlan_ipsec_crypto_offload.outer_v6_inner_v4
+ ok 4 ipsec_vxlan.test_vxlan_ipsec_crypto_offload.outer_v6_inner_v6
+ # Totals: pass:4 fail:0 xfail:0 xpass:0 skip:0 error:0
 
-Make the lockless readers safe instead:
-
-- Allocate a new bitmap and free the old one after an RCU grace period,
-  instead of relying on the implicit kfree() done by krealloc().
-
-- Publish @groups before @ngroups, both with release semantics, and have
-  the lockless readers load @ngroups first. A reader can then never pair
-  the new (bigger) size with the old (smaller) buffer, and a reader
-  picking up the new pointer while still seeing the old size is
-  guaranteed to see the initialized bitmap.
-
-netlink_realloc_groups() is called from process context (bind() and
-setsockopt()), so kfree_rcu_mightsleep() can be used, once the table
-has been released.
-
-Fixes: 21e4902aea80 ("netlink: Lockless lookup with RCU grace period in socket release")
-Fixes: ad202074320c ("netlink: Use rhashtable walk interface in diag dump")
-Reported-by: James Burton <jamesburton@meta.com>
-Signed-off-by: Eric Dumazet <edumazet@google.com>
-Link: https://patch.msgid.link/20260911160804.917099-1-edumazet@google.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-
-[ Backport to 6.18.y: context adjusted in netlink_native_seq_show(),
-  where 6.18.y prints sock_i_ino() with "%-8lu" instead of "%-8llu";
-  the code change is identical to upstream. ]
+[1] commit 7fb4c1967011 ("net: pull headers in qdisc_pkt_len_segs_init()")
+Fixes: f1bd7d659ef0 ("xfrm: Add encapsulation header offsets while SKB is not encrypted")
+Signed-off-by: Cosmin Ratiu <cratiu@nvidia.com>
+Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
 Signed-off-by: Artem Dinaburg <artem@trailofbits.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/netlink/af_netlink.c | 42 ++++++++++++++++++++++++++++++++--------
- net/netlink/diag.c       | 20 +++++++++++++++----
- 2 files changed, 50 insertions(+), 12 deletions(-)
+ net/xfrm/xfrm_output.c | 20 ++++++++++++++------
+ 1 file changed, 14 insertions(+), 6 deletions(-)
 
-diff --git a/net/netlink/af_netlink.c b/net/netlink/af_netlink.c
-index 9e1f64f18e3f8..83e5780afd4c1 100644
---- a/net/netlink/af_netlink.c
-+++ b/net/netlink/af_netlink.c
-@@ -923,9 +923,9 @@ netlink_update_subscriptions(struct sock *sk, unsigned int subscriptions)
+diff --git a/net/xfrm/xfrm_output.c b/net/xfrm/xfrm_output.c
+index 262eea7bdea30..433ce19c29002 100644
+--- a/net/xfrm/xfrm_output.c
++++ b/net/xfrm/xfrm_output.c
+@@ -67,7 +67,9 @@ static int xfrm4_transport_output(struct xfrm_state *x, struct sk_buff *skb)
+ 	struct iphdr *iph = ip_hdr(skb);
+ 	int ihl = iph->ihl * 4;
  
- static int netlink_realloc_groups(struct sock *sk)
- {
-+	unsigned long *new_groups, *old_groups = NULL;
- 	struct netlink_sock *nlk = nlk_sk(sk);
- 	unsigned int groups;
--	unsigned long *new_groups;
- 	int err = 0;
+-	skb_set_inner_transport_header(skb, skb_transport_offset(skb));
++	if (!skb->inner_protocol)
++		skb_set_inner_transport_header(skb,
++					       skb_transport_offset(skb));
  
- 	netlink_table_grab();
-@@ -939,18 +939,37 @@ static int netlink_realloc_groups(struct sock *sk)
- 	if (nlk->ngroups >= groups)
- 		goto out_unlock;
+ 	skb_set_network_header(skb, -x->props.header_len);
+ 	skb->mac_header = skb->network_header +
+@@ -168,7 +170,9 @@ static int xfrm6_transport_output(struct xfrm_state *x, struct sk_buff *skb)
+ 	int hdr_len;
  
--	new_groups = krealloc(nlk->groups, NLGRPSZ(groups), GFP_ATOMIC);
--	if (new_groups == NULL) {
-+	/* Can not use krealloc(), because the old buffer might be freed
-+	 * immediately, while lockless readers (netlink diag dump and
-+	 * /proc/net/netlink) can still be looking at it.
-+	 */
-+	new_groups = kzalloc(NLGRPSZ(groups), GFP_ATOMIC);
-+	if (!new_groups) {
- 		err = -ENOMEM;
- 		goto out_unlock;
- 	}
--	memset((char *)new_groups + NLGRPSZ(nlk->ngroups), 0,
--	       NLGRPSZ(groups) - NLGRPSZ(nlk->ngroups));
-+	old_groups = nlk->groups;
-+	if (old_groups)
-+		memcpy(new_groups, old_groups, NLGRPSZ(nlk->ngroups));
-+
-+	/* Publish the new bitmap and its content: pairs with the address
-+	 * dependency in lockless readers, which can pick up the new pointer
-+	 * while still seeing the old (smaller) nlk->ngroups.
-+	 */
-+	smp_store_release(&nlk->groups, new_groups);
-+
-+	/* Then publish the new size: pairs with smp_load_acquire() from
-+	 * lockless readers, so that they can not read NLGRPSZ(new ngroups)
-+	 * bytes from the old buffer.
-+	 */
-+	smp_store_release(&nlk->ngroups, groups);
+ 	iph = ipv6_hdr(skb);
+-	skb_set_inner_transport_header(skb, skb_transport_offset(skb));
++	if (!skb->inner_protocol)
++		skb_set_inner_transport_header(skb,
++					       skb_transport_offset(skb));
  
--	nlk->groups = new_groups;
--	nlk->ngroups = groups;
-  out_unlock:
- 	netlink_table_ungrab();
-+
-+	if (old_groups)
-+		kfree_rcu_mightsleep(old_groups);
-+
- 	return err;
- }
+ 	hdr_len = xfrm6_hdr_offset(x, skb, &prevhdr);
+ 	if (hdr_len < 0)
+@@ -277,8 +281,10 @@ static int xfrm4_tunnel_encap_add(struct xfrm_state *x, struct sk_buff *skb)
+ 	struct iphdr *top_iph;
+ 	int flags;
  
-@@ -2719,12 +2738,19 @@ static int netlink_native_seq_show(struct seq_file *seq, void *v)
- 	} else {
- 		struct sock *s = v;
- 		struct netlink_sock *nlk = nlk_sk(s);
-+		const unsigned long *groups;
-+
-+		/* Lockless read : netlink_realloc_groups() can change
-+		 * nlk->groups under us. The old buffer is freed after an
-+		 * RCU grace period, and this walk is RCU protected.
-+		 */
-+		groups = READ_ONCE(nlk->groups);
+-	skb_set_inner_network_header(skb, skb_network_offset(skb));
+-	skb_set_inner_transport_header(skb, skb_transport_offset(skb));
++	if (!skb->inner_protocol) {
++		skb_set_inner_network_header(skb, skb_network_offset(skb));
++		skb_set_inner_transport_header(skb, skb_transport_offset(skb));
++	}
  
- 		seq_printf(seq, "%pK %-3d %-10u %08x %-8d %-8d %-5d %-8d %-8u %-8lu\n",
- 			   s,
- 			   s->sk_protocol,
- 			   nlk->portid,
--			   nlk->groups ? (u32)nlk->groups[0] : 0,
-+			   groups ? (u32)groups[0] : 0,
- 			   sk_rmem_alloc_get(s),
- 			   sk_wmem_alloc_get(s),
- 			   READ_ONCE(nlk->cb_running),
-diff --git a/net/netlink/diag.c b/net/netlink/diag.c
-index b8e58132e8af1..16de6618e0bea 100644
---- a/net/netlink/diag.c
-+++ b/net/netlink/diag.c
-@@ -12,12 +12,24 @@
- static int sk_diag_dump_groups(struct sock *sk, struct sk_buff *nlskb)
- {
- 	struct netlink_sock *nlk = nlk_sk(sk);
--
--	if (nlk->groups == NULL)
-+	unsigned long *groups;
-+	unsigned int ngroups;
-+
-+	/* Hashed sockets are dumped from the rhashtable walk, which only
-+	 * holds rcu_read_lock(), while netlink_realloc_groups() can replace
-+	 * nlk->groups and nlk->ngroups at any time.
-+	 *
-+	 * Read nlk->ngroups first : this pairs with smp_store_release()
-+	 * from netlink_realloc_groups(), so that we can not use the new
-+	 * (bigger) size with the old (smaller) buffer. The old buffer is
-+	 * freed after an RCU grace period.
-+	 */
-+	ngroups = smp_load_acquire(&nlk->ngroups);
-+	groups = READ_ONCE(nlk->groups);
-+	if (!groups)
- 		return 0;
+ 	skb_set_network_header(skb, -x->props.header_len);
+ 	skb->mac_header = skb->network_header +
+@@ -322,8 +328,10 @@ static int xfrm6_tunnel_encap_add(struct xfrm_state *x, struct sk_buff *skb)
+ 	struct ipv6hdr *top_iph;
+ 	int dsfield;
  
--	return nla_put(nlskb, NETLINK_DIAG_GROUPS, NLGRPSZ(nlk->ngroups),
--		       nlk->groups);
-+	return nla_put(nlskb, NETLINK_DIAG_GROUPS, NLGRPSZ(ngroups), groups);
- }
+-	skb_set_inner_network_header(skb, skb_network_offset(skb));
+-	skb_set_inner_transport_header(skb, skb_transport_offset(skb));
++	if (!skb->inner_protocol) {
++		skb_set_inner_network_header(skb, skb_network_offset(skb));
++		skb_set_inner_transport_header(skb, skb_transport_offset(skb));
++	}
  
- static int sk_diag_put_flags(struct sock *sk, struct sk_buff *skb)
+ 	skb_set_network_header(skb, -x->props.header_len);
+ 	skb->mac_header = skb->network_header +
 -- 
 2.53.0
 
