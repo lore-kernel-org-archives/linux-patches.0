@@ -1,97 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796399832;
-	b=oUE+hsQRh5WTrZQHA/JVkT7X3julPX7ev+zet0HF7wQwas2EwdZ8KS77vAMvICWFmSjg
-	 aCqBcgMzr8A9cDO3v3qnDYDWZCcBQyhTM439ZFseJuuQMP3vh3Irq3e1TnR7f4rpehOg0
-	 P562bMfLLKUOb65CAN1Apq3LpZErmDZCpPo86yGSRhDgHn43qKKGoS0Ha/9yNTNnPZWkB
-	 85UUUPg9ZKOxzmw1DxZBw8bGlgce6VfW4Y1eZrxC1ciKi+jWRz8gxJJmDeWl6/9If8ugx
-	 ZDziTM9FDmU2fghCK/cjcMdqUBxBTTrWpiw/dPHD2IbUk/JhX+jiLcBFM5g9IlNuEKg==
+	t=1796400027;
+	b=mzPTiLNu5OJseOrJ+pLVeEhZjW6B2+GzLOyG1kpTJ7W4ex0zpDHWISqSEHaO/WxcRnKb
+	 1EqdHGiU3/iEIppT6os6j7VoaqmtqzxSzhZwnrxx7Gw1sfeeCBNgbb955WhXGdWtMSYeB
+	 jMpMp991W0QKW2rqNGh82TvARK5DGD2u/9f4dNHiEbkzoHtopgecP8Q8wZ+ECJpr1rR4n
+	 SP48bhwPiP6ek7iRHgEZmuc6KjjBKfxT6j5MD8zEL6exl/GdvfYZcBojjwb+bdEJLVg/b
+	 vtLVnJ4jDqgKOvMIbY7c+Yp3hVckA49uJlFzc+HagaheWIaoPU5bYEehmE/3Kl6dDAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796399832;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=JxM931vWHcLwiom5oMHBsx0OJulF5y7NqFr9WEyy4ac=;
-	b=OdvsIphxFdGF/2rSi7uwHCTX6fBWCHsayo0jMjiP3hhcg8fVTO2W9+wKJOBOxZeiUDIs
-	 HrXY0qocSbYnVnyqGPVO++0xYNNfrP8HCGm6QGl8LWXfi44Za6RNDsNji3a+x/ighPopH
-	 R5sX7BivHEKdT4VzNvdMKRcIzsMAjGNJcWpgPjb+xZPSWJWS2vw1TizK78j8QOUpts+G6
-	 GmepzL3Go1zoWAzYP6/ChwVqGAUXyWCcDFnPwNIRL7GKRTg1Ds7u0ndwXAjayyOb0/SOV
-	 wKZa3oOI0DQQ99H4IAaTfj44P22JaCYj9c2ahKFBzWpXSmycn8U1nthbW/05A7rjH/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796400027;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=lNCM2jnQi1FNnr+NdMhl1pPdd4fo2oLHEGypuD6ib/8=;
+	b=rKV9yrLZgEtGSfAzu0W9Ms4BYAxoNvaGRiWLqjwZ/L/T9AyK45U/rJPrBIfXOZlcxFor
+	 r3QT831fzzxpKJ8RwXHqIi05FyZxpb+ynsW3IpRM5j7SfLDHV3VsOZ2r+0NYfuDajhlD+
+	 3MJUeHhJtR4Y9q4AIC1qUq+H6qKhdawRulFE13rOGRJGRSWH1GISrAHQbiJe/rRedoIZL
+	 5Fp4BfTd0qN5rls3gE6T1qZ04s/fXkIVU3d3CZ/wdB7LDdwO9IPpLyBOXewTyj3kwuEVW
+	 Xdb5+vSwjt7wEIOzuGIjG8JBFhpQUxtWhM1r4szX2j6jwVcOthNV12iieYplhk0PQnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=umPreTXb;
-	arc=none smtp.remote-ip=209.85.218.45
-Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ds4TMe+O;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 700FC606A322
-	for <patches@lists.linux.dev>; Fri,  4 Dec 2026 15:57:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 700FC606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6B9D606A32D;
+	Fri,  4 Dec 2026 16:00:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=umPreTXb
-Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c4d2b741ed9so186891466b.2
-        for <patches@lists.linux.dev>; Fri, 04 Dec 2026 07:57:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796399831; x=1797004631; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=JxM931vWHcLwiom5oMHBsx0OJulF5y7NqFr9WEyy4ac=;
-        b=umPreTXbh+4O3vaLPANO63BXfHp/HgHmZjSVI7QWRmI0Bxkj16NqrGb4IvO614WWuq
-         Ror0F+XgJINqs8/8QEaUZXHBcJR6fw6HTp4vTr6bdSYrG/gZhjgqFiYtsAWjz+wMepLb
-         6D5rYxqRXvcvPNrCffWwEjnf8+X8Z/3XqUXouJOp8dWl+ntCiHvHeqD+zAhCSOErGvcz
-         YBS06VhUUJ9u163DGJnjEkID67wM0CWCZIt2dTrkJdEBpWrJRjlPjQzBe+HFJPlpz+aA
-         Hhjp9xYwb/f9ikImRZfCQ6koDkjzEBcZpIzC46JXAWVUr2Alit6gIUlPfHtmvLAkJpw8
-         eepQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796399831; x=1797004631;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JxM931vWHcLwiom5oMHBsx0OJulF5y7NqFr9WEyy4ac=;
-        b=z+IIVGu7empKEKDG5Yw6Iq7w6IwRihCL/ZIYXyEVfBClcbg3zlXZokATDngJ6q1pEj
-         qvCaTEu40wTgZjYtEFctuw0CP5R+wN5eX2jz4EatKV2ooxkwL05ee4REbM0HNgHqwb5v
-         el5ilnzVwpfcQQei/ocb1jWql3tHQWmNKLdUj+k4vttcS4DfIKe6H9akkXOzR9thAhn1
-         zA+ZkGq5+w75Dr48KhcMhjOQLMZpwd9xKyp2K4t7CYkO29m5bw2UTihB6x/Odss5Ej9Y
-         9KJmfSNi2+fWFt85noPuRmr3c+5ghkenQaOxpGBZobErA9vgMsMpNtCgi5bo2+XYqnZv
-         npog==
-X-Forwarded-Encrypted: i=1; AL+hErF7Gjc906+NDniXA1T9jXWiy3seRBghEaeALCOhp0oB2llp+XzUaJQTIRmgaiUWsofopIrRjfxY@lists.linux.dev
-X-Gm-Message-State: APuU4Z9KjOSJj8wzcN5B2fZLMCYGr9bjaklHGXUpFnHfK0O4ZovAS8R4
-	0vp+Us5G+u1hr9SF9GwSJBGRrQn4ROXjQES+kAxLTe9Ds+ve8Z23GmFE
-X-Gm-Gg: AZFdTZcaYD2peGqtyObcFs6mZ163D1ad0wY0DklQ0MxBHPZDwFKUIiByTGR07+Q4eTI
-	gqqs1ExFjbK3jEyo+uibki1Oywl7ZdG2LBzYn6unbe1T79u8v5imxBvBEVveHdXG05P2r6zXvJ/
-	wAHJfEbWelgT0vgY7CUzamOjkNc564QGpMSJCUP1Mp9VT+mRRISknOBrQpKznE97HZnKaIfaMPg
-	gmjuAdSSVykRPGjUPdp8VDP6w61QWyFzJ/rhbU1M99ZorNS5SPWSBzM6O76DUVlUlU9DZKEN+F4
-	rTAY3yitGx3v05nPd3XgR/HK0ULXJH7hByNuWrZkidhkaoxHn5SabwJ0WSDCX4N1aaHw55bBBsO
-	cB2MXC2sTw/5rHMrwOlqQPDCGXJ3Ox7ewAyaKJAGZWgme0h3FUzxsH0h2/MXIUfVUAwxzZimWqj
-	s/zTKul5vd7vcPDggLwwc9o0wg2M0SYoF9pjyj7age6Iite3jprgAlGaai/FcHgH4ZCS/zOyK2m
-	Rl3vyO498L6u59H/ljYn0h2ZC6llfRP84K06zAZGxCiK+M2F+UucWPW9aga9nlEm0VA0KMz5QFa
-	ELdYIUQd+V9LfO610EDOWAmlxrfgdGQ=
-X-Received: by 2002:a17:907:1c87:b0:c31:9a1c:de76 with SMTP id a640c23a62f3a-c52624e5626mr178065066b.14.1796399830837;
-        Fri, 04 Dec 2026 07:57:10 -0800 (PST)
-Received: from CachyOS ([176.88.127.1])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b40075dsm135370466b.54.2026.12.04.07.57.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 07:57:10 -0800 (PST)
-From: =?UTF-8?q?Asaf=20Nuri=20Bertizlio=C4=9Flu?= <asafbertizlioglu@gmail.com>
-To: stable@vger.kernel.org
-Cc: gregkh@linuxfoundation.org,
-	patches@lists.linux.dev,
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ds4TMe+O
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 243E91F000C2;
+	Fri,  4 Dec 2026 16:00:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796400027;
+	bh=lNCM2jnQi1FNnr+NdMhl1pPdd4fo2oLHEGypuD6ib/8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Ds4TMe+OD+8JTFjxbLugz9z4L4R+/e769pTYPu+lDvP4v/XtHl+9hD8YnQeYupMIq
+	 UevC0YlH1A+qSx4xsnHfhgKuHkQArpHOxzK6aTgv71rn9DG6tXJJsoIlFdIlzUgmys
+	 ouvG1kzVlM9I0aOkDIJuImBLVGbfihhHohAWaxHvQbF4fcdQxwml0NSsfvGlA8we6v
+	 Hn6H7/OtPC6OQfxXJm1RaNiwT6Y3aBpoJ/X6dR43CpMzkws86FXbcCm2iAHy1YELEE
+	 GRM6nHFPkeOnGH1hPi+yJV2gvK8x6x+7yvkGVOq/kvwMDj3M34JDiJILxweOuTYamM
+	 6yKwaYBv+WxBw==
+From: Miguel Ojeda <ojeda@kernel.org>
+To: gregkh@linuxfoundation.org
+Cc: achill@achill.org,
+	akpm@linux-foundation.org,
+	broonie@kernel.org,
+	conor@kernel.org,
+	f.fainelli@gmail.com,
+	hargar@microsoft.com,
+	jonathanh@nvidia.com,
+	linux-kernel@vger.kernel.org,
 	linux@roeck-us.net,
-	ricardo.neri-calderon@linux.intel.com,
-	sashal@kernel.org
-Subject: Re: [PATCH 6.1 0233/1059] hwmon: (coretemp) Return -ENODATA for invalid temperature readings
-Date: Fri,  4 Dec 2026 18:56:52 +0300
-Message-ID: <20261204155654.68274-1-asafbertizlioglu@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261204100650.308201234@linuxfoundation.org>
-References: <20261204100650.308201234@linuxfoundation.org>
+	lkft-triage@lists.linaro.org,
+	patches@kernelci.org,
+	patches@lists.linux.dev,
+	pavel@nabladev.com,
+	rwarsow@gmx.de,
+	shuah@kernel.org,
+	sr@sladewatkins.com,
+	stable@vger.kernel.org,
+	sudipm.mukherjee@gmail.com,
+	torvalds@linux-foundation.org,
+	Miguel Ojeda <ojeda@kernel.org>
+Subject: Re: [PATCH 6.1 0000/1059] 6.1.194-rc1 review
+Date: Fri,  4 Dec 2026 17:00:12 +0100
+Message-ID: <20261204160012.106256-1-ojeda@kernel.org>
+In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
+References: <20261204100643.980430235@linuxfoundation.org>
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -101,16 +75,23 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 04, 2026 at 06:56:04PM +0900, Greg Kroah-Hartman wrote:
-> [ sashal: adapted show_temp() to the older rdmsr_on_cpu/sensor_device_attribute code, adding a separate temp_valid field since the existing valid flag means cache populated. ]
+On Fri, 04 Dec 2026 18:52:11 +0900 Greg Kroah-Hartman <gregkh@linuxfoundation.org> wrote:
+>
+> This is the start of the stable review cycle for the 6.1.194 release.
+> There are 1059 patches in this series, all will be posted as a response
+> to this one.  If anyone has any issues with these being applied, please
+> let me know.
+> 
+> Responses should be made by Sun, 06 Dec 2026 10:04:52 +0000.
+> Anything received after that time might be too late.
 
-I compared this with upstream f63aaa529cbc and with coretemp.c in
-linux-6.1.y. Keeping temp_valid separate from the existing valid flag is
-right, as that flag only tracks whether the cache has been filled. The
-first read always reads the MSR, so the zeroed temp_valid is never
-returned. show_temp() is the only reader of tdata->temp.
+Boot-tested under QEMU for Rust x86_64:
 
-Reviewed-by: Asaf Nuri Bertizlioğlu <asafbertizlioglu@gmail.com>
+Tested-by: Miguel Ojeda <ojeda@kernel.org>
+
+Thanks!
+
+Cheers,
+Miguel
