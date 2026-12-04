@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385255;
-	b=UGKHjEdiYXw5gbbZ7WZQoGWAuRzYfgRgHfAqJF19/vkhJ5PurZZzxlS1NkWXs9bmv+Ec
-	 jeBQ3xr9KBg57xKIkz+Ysku8s6Ss3gIcm2nkmr6rg8ZhlYpXZaMAzdC7MME0ofwhWqRAQ
-	 76zvkwnahpzcJAjk27b9xxNwfRvZBNiGRIGem33ypzmLVx+asnjPa+v3nbQAEhEs2uqnU
-	 ncnk2N4TJY96KKvhnCgoBPGK1h3IVuSa1UpWIXnpc/L8qwSjd06zn5ltPyapGDXXm56Nd
-	 FEFPXJBfS6NTTPlBJa4R5JNWg6k/dwh+BBF1iMH8GA8YwQsqZ88iSZX/Axkx8zNfMrQ==
+	t=1796385258;
+	b=RddVyUmWMZ5jA3NRgfgMxUJx1TKHudTHtq/4pj+XaYl/VnxJmNsPpz6AAgi4ItnCLssp
+	 jJj+erC6TyIHWYVyUu9362yHJX6sQkn+SvyjWVoW+ddd5EXIqsVsKKvOepTakQ2EUBsz9
+	 NIlglCrETgKsjZwxe9TxKjE+YX6rRFMxPWOTMy5gh6moi+eWhlutNFkuFm1OqJK48mwLR
+	 TyZR2w9eLmH5YHS4HO6Ut5CAwFSZjULLZ58yCGR6Shni7qXJH8CIcQuziroSS27NSZ7HE
+	 wFe1EIicm9aii6VK0IfMEI0A4PgYB0IFCc3HUvbfxUOGQFT9P83T4MJ2pBAf3h9WhSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385255;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385258;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Vyy19P+n3hH8IpXkjoMi/BcXEUe3IHUfwvQNxROPjVM=;
-	b=lL9rk64inBWqzn1ymyABPibceHvQAIGzQK61dXH05zAZqxTx1leEepAMmXUf32pkFQHM
-	 Zxe13fcrAYT/bJXxdnzg7j4mEas/6jMMzRQj1Owi8Pq/n7P8a4Xag92t/MTCQCHsUNGK+
-	 llZ4VwkdMG1HrlEjkMEeBymw2Npy2Bu64mu1z81btdZjfRPHlU5Noo4s4TACVRpSikVPL
-	 v2NmynHoU/XILOsAC70j6VOjuMFazvmkoiMtwaRXpCNPs9F5LhFy4ltI0w0IHF6MqGk4J
-	 9IHLb421Lga7nhmpBgm1haEthVFoVqJ83pcRnmSLZYydV18bFeMFW8R9dugIkO16gwg==
+	bh=WcaaTgv206wZz1sGM+jh/sup9eJuH8FsCYxefJ+Qtio=;
+	b=n9PXDLJfGdHs5f95kC2mbbvWm2R2NVjFN2nSacUCKB/wJta+MxXfWmMAUdXMLNhounzK
+	 q2oM+K14MvBhSO+wVbmY4Ll9PhZATiOI9T3aNP4nTEvXyuInTHTBv0s2CsJeEDnjrUxmD
+	 YBihQfROwyaDn1uCq9B3h7c2LvhMBZyguM9Wa6SalP2HkgTnQ7yDgj4zgtlHwUuRnjFH5
+	 d+Vc+ZeQSVV8LygCLu9K5f9q1cfRLFMqSoZfpQx9lqs98Qvj6jvtZGy0VyFki/6bSQUfv
+	 ZhvjiPmCu5h3+BbEJQAMl/MBX6c40DzTtrx1vOjdPjsxxRyDJEM8uh09RTEY/pZo9fw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QtJOx3PW;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eoFE4FeG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66BA4606A33D;
-	Fri,  4 Dec 2026 11:54:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54EB6606A680;
+	Fri,  4 Dec 2026 11:54:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QtJOx3PW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88DBF1F00931;
-	Fri,  4 Dec 2026 11:54:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eoFE4FeG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A19F1F00931;
+	Fri,  4 Dec 2026 11:54:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385255;
-	bh=Vyy19P+n3hH8IpXkjoMi/BcXEUe3IHUfwvQNxROPjVM=;
+	s=korg; t=1796385257;
+	bh=WcaaTgv206wZz1sGM+jh/sup9eJuH8FsCYxefJ+Qtio=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QtJOx3PWaI8ZLHmNL6ZPobXRNUw3wPsFDS4RzhO5fJC2n2C5S45fyhv1ehRYi9jsV
-	 6x8xpy6Sr3XouJLgmeZvJc8ksi82zfpEw2PTtiTZwyw77MoDJcCJtXNLktLRPJf35a
-	 UmJ/EVSaX3dEBpMEOBMvX7ve6CnY0/eat1OctAyI=
+	b=eoFE4FeGavnh5siuPNAnKkEgztP3Huc/qehEM3NoOgE8PqeIvaxPn1XLaN41pFz+w
+	 Z75a9yrbm6CKqmfiIR5x40IHuuc84xM1rmuODRYWG0bSYU0S0H8fkRqEgXR/vlLFtH
+	 SyxUdzPf5O7bslHQ81pfEF1/12ixLqMQD8NvTfJo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Brian Norris <briannorris@chromium.org>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0481/1167] PM: runtime: Only queue an idle check for RPM-linked suppliers (part 2)
-Date: Fri,  4 Dec 2026 18:58:28 +0900
-Message-ID: <20261204100714.589131786@linuxfoundation.org>
+Subject: [PATCH 6.6 0482/1167] tun: clear stale skb->protocol of NAPI frags skbs
+Date: Fri,  4 Dec 2026 18:58:29 +0900
+Message-ID: <20261204100714.615289860@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,41 +70,58 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Brian Norris <briannorris@chromium.org>
+From: Eric Dumazet <edumazet@kernel.org>
 
-[ Upstream commit bd56424ce808fb1f92a4dc5bdeedc45b85c5d6cd ]
+[ Upstream commit 3287cd714a853d9443c4a743eca010aedcfbbcdd ]
 
-Commit be5755f023e7 ("PM: runtime: Only queue an idle check for
-RPM-linked suppliers") was incomplete. There are two other cases where
-we perform idle checks on non-DL_FLAG_PM_RUNTIME suppliers -- in
-pm_runtime_set_suspended(), and in cases where we failed to resume
-suppliers.
+With IFF_NAPI_FRAGS, tun_napi_alloc_frags() gets its skb from
+napi_get_frags(). If GRO merged the previous frame with
+GRO_MERGED_FREE, that skb was recycled by napi_reuse_skb(), which does
+not reset skb->protocol set by napi_frags_skb() for the previous frame.
 
-Fixes: be5755f023e7 ("PM: runtime: Only queue an idle check for RPM-linked suppliers")
-Fixes: 5244f5e2d801 ("PM: runtime: Defer suspending suppliers")
-Signed-off-by: Brian Norris <briannorris@chromium.org>
-Link: https://patch.msgid.link/20261103141442.v2.1.If69ddc515c2e9fd4338441e87688b9d690d2ef36@changeid
-Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
-[ sashal: Replaced the missing device_link_test() helper with the open-coded link->flags & DL_FLAG_PM_RUNTIME test in __rpm_put_suppliers(). ]
+tun_get_user() calls tun_vnet_hdr_tnl_to_skb() before eth_type_trans(),
+so the virtio header checks see the protocol of the previous frame:
+GSO packets without VIRTIO_NET_HDR_F_NEEDS_CSUM are dissected with the
+wrong protocol. A following change checks the outer protocol of UDP
+tunnel GSO packets, which would then reject a valid frame when the two
+ethertypes differ.
+
+This needs GRO to hold packets across writes, and IFF_NAPI_FRAGS needs
+CAP_NET_ADMIN.
+
+Clear skb->protocol in tun_napi_alloc_frags(), like skbs allocated
+by tun_alloc_skb() or build_skb(). eth_type_trans() sets it later.
+
+Fixes: 90e33d459407 ("tun: enable napi_gro_frags() for TUN/TAP driver")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/netdev/179386753589.488856.11455181721004759454@kernel.org/
+Suggested-by: Willem de Bruijn <willemb@google.com>
+Reviewed-by: Willem de Bruijn <willemb@google.com>
+Signed-off-by: Eric Dumazet <edumazet@kernel.org>
+Link: https://patch.msgid.link/20261110213628.3476051-3-edumazet@kernel.org
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/base/power/runtime.c | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/net/tun.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/drivers/base/power/runtime.c b/drivers/base/power/runtime.c
-index cf128d062f072..fd02b8a206b2d 100644
---- a/drivers/base/power/runtime.c
-+++ b/drivers/base/power/runtime.c
-@@ -329,6 +329,9 @@ static void __rpm_put_suppliers(struct device *dev, bool try_to_suspend)
+diff --git a/drivers/net/tun.c b/drivers/net/tun.c
+index e81a97944d7c9..ea808985fbc4b 100644
+--- a/drivers/net/tun.c
++++ b/drivers/net/tun.c
+@@ -1490,6 +1490,12 @@ static struct sk_buff *tun_napi_alloc_frags(struct tun_file *tfile,
+ 	if (!skb)
+ 		return ERR_PTR(-ENOMEM);
  
- 	list_for_each_entry_rcu(link, &dev->links.suppliers, c_node,
- 				device_links_read_lock_held()) {
-+		if (!(link->flags & DL_FLAG_PM_RUNTIME))
-+			continue;
++	/* An skb recycled by napi_reuse_skb() keeps the protocol of a
++	 * previous frame. eth_type_trans() sets it after the virtio
++	 * header checks, which must not see a stale one.
++	 */
++	skb->protocol = 0;
 +
- 		pm_runtime_release_supplier(link);
- 		if (try_to_suspend)
- 			pm_request_idle(link->supplier);
+ 	linear = iov_iter_single_seg_count(it);
+ 	err = __skb_grow(skb, linear);
+ 	if (err)
 -- 
 2.53.0
 
