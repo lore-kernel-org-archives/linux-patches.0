@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386810;
-	b=ytGN1VIXiXBuwfJrNmKghVQOBR9lws9C3qtf8FKZ0bhpEIb8yEs3d1t/bnyVLeM00KTQ
-	 XCa3MC4eq7VHMyMXhzOw7LLcsMD9ESGaFO9Ji0H9qMqRw47Xtpw2xLZ1co3dhXD62iVPX
-	 SunSDIzw6qYLRR30fHUZaWile/xyjyNFmuc4VLp3teinbB7C4oFqi4OBTvcN4Lq5mM9Ou
-	 DEpDxsSaJLpgRKTZXC3DfdEuSr7iAsQMHNH2QfTr2K9E16J2nWd/2aBwZ7d7ip9bYtLef
-	 XQ/xWvitmPyKLn+OMOUImyzLQsOV61GQQ/5FNINKEnX/0GN0I6Z40n6P2ewoabHyXFw==
+	t=1796386812;
+	b=BverOOfbxs1iviocQwgmKSe6x6GOnXXSXYpgh7xPU+heNx8f0q9W1y/QWbjJlWtrgl2l
+	 CDnYuW0ml/ioxsVTzwayh+IjEdRkKhAqUkPrB7SU4XKqk6Zg+s6vcpexf730NKX0V8bB1
+	 xuODf6CRKs8n7O03eqxOhHDAEOQKUp3bKzVYDQzMrm8VPGh5RzfAJDQ92R9d/Ha9YcMXI
+	 XJtwARno2ZKr3F79okETQvoD6u9nGXoXLwQMWt5k6tjbCLmdDv71wUYHRSWeKrm3awAkh
+	 mH1gJALcDVOJHgOPO5SYdAkgnDEHbqYmDe6ZOhomhj80UtdfOw4hNyuEDdMIW1TSxiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386810;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386812;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=3QSRiXnLZHUSesdy8sZ19ZoQEn1k5I/UAWK/Bwf4qkc=;
-	b=1pvzkb3QvcaJN+mV7slX1156shKPFKTWUaU01vtXsflZoHvGnaN0PwQV6A+VAvwyYJNs
-	 jAhdC5lHYzow6Sa0yCDMfhtBW84Bi6+CdTpAf2HKCQYtxLnoMqHiAR2qo79m5ifdq6nVp
-	 0oSNF2GmbIY5T3Jhh1lbZc0PyLmVJeGVAR8hUUPDIEkLHSjttSw3UrD2zurvOA6zYFduI
-	 CikroRfF/HobjwIus7J7miCB9cybnsJtugwkDpB46yTJE9s9H+GB6QZR8HaNn8lHi/iHa
-	 9vn3MPTgN0rPw6JJYU8KtOq6wr3sZBqOYkKiBik0opHWCXIKi6bLnC1aaQfXdBAmL7Q==
+	bh=xqoftHzOdQiBmIP3FD9MvfIbkpFAdgXLWv77E/JmjJI=;
+	b=2duBG4KL4xxEzKVJUofL+5vwlkC75VfVW6sBd2HAQCI7Tvl8g+GLTziAuI30oYrKeAQj
+	 GcdCACRgy1pgX87sFSS2eZRKxalURU0tAraMdpPW4DwkLAGPQirB7ZHQbJ59X1CtWNeyB
+	 6lHPrFHbW83xWYqkJrYZTLReTQlG/RWipdBY93eXrk1rnn0z29rJKbWaH+FYhuZrhep8c
+	 qh8JNsiDOIkpDLsAOwB83pp09tkitYKHK+T4p7Sf/qq0TRn3rgyhtv28RlVxsHGDeMPR0
+	 WTebUv/7XJMmHlP/wILYOM1WD3qRESc/jBCG9h5T0MACAife6E8fv8G/7dk6Hu2Gzgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1YNLg83b;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RbWNnQUP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B0A7606A32C;
-	Fri,  4 Dec 2026 12:20:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A00CD606A322;
+	Fri,  4 Dec 2026 12:20:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1YNLg83b
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D687B1F000C2;
-	Fri,  4 Dec 2026 12:20:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RbWNnQUP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C9FE1F000CE;
+	Fri,  4 Dec 2026 12:20:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386810;
-	bh=3QSRiXnLZHUSesdy8sZ19ZoQEn1k5I/UAWK/Bwf4qkc=;
+	s=korg; t=1796386812;
+	bh=xqoftHzOdQiBmIP3FD9MvfIbkpFAdgXLWv77E/JmjJI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=1YNLg83bXt1H3Eb1Ew9B10caMAbqQgQTTctliPaO7CpKhtYf+i1YYRO6I0LJlzqZ1
-	 ZXQ3z5FKaIz8zOis8qDn6LtgXJd+/xwBR7CIMidQBEwtQQ+AsPqZoW4HqrRdZaeSy6
-	 Wer4vwBfZXnmfDvZW6wVeQJhGLtkXOH0HLcWqt8k=
+	b=RbWNnQUPOalIHs9Km+bwKFfSLapGr1kybsSTyle4hkwz6eJi8ADHbYQJqytnjbJjp
+	 W3JoBiZXBexDYv+twMu51sdNhNVTdnDFBYTc7+tifFxiKuspzeXSiPQoyHEoKDYn4f
+	 /ud7IpDA4il4aXknb4aVLuXsHgk/X0BJjhp+l0ws=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chaosheng Qu <chaosheng.qu.linux@gmail.com>,
+	David Carlier <devnexen@gmail.com>,
 	Steven Rostedt <rostedt@goodmis.org>
-Subject: [PATCH 6.6 1124/1167] tracing/osnoise: Dont start a kthread in timerlat user-space mode
-Date: Fri,  4 Dec 2026 19:09:11 +0900
-Message-ID: <20261204100731.467871376@linuxfoundation.org>
+Subject: [PATCH 6.6 1125/1167] tracing/user_events: Dont free an event that a dynamic event still references
+Date: Fri,  4 Dec 2026 19:09:12 +0900
+Message-ID: <20261204100731.493934053@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -67,91 +67,63 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chaosheng Qu <chaosheng.qu.linux@gmail.com>
+From: David Carlier <devnexen@gmail.com>
 
-commit 5f855410554564ca05903979e6dab96e754d8773 upstream.
+commit 0fbdc293697a5d72dc985e533eef5155a1b264cc upstream.
 
-In timerlat user-space mode (NO_OSNOISE_WORKLOAD) the workload is a user
-task reading timerlat_fd, so there is no per-CPU kernel thread to run.
-start_kthread() only checks for that in the osnoise branch:
+An eprobe takes a reference on the call of the event it attaches to,
+and kprobe, uprobe, fprobe and synth events all refuse to go away while
+trace_event_dyn_busy() says such a reference exists. user_events never
+checks it, so a user event can be freed under an eprobe:
 
-	if (timerlat_enabled()) {
-		snprintf(comm, 24, "timerlat/%d", cpu);
-		main = timerlat_main;
-	} else {
-		/* if no workload, just return */
-		if (!test_bit(OSN_WORKLOAD, &osnoise_options)) {
-			...
-			return 0;
-		}
-		...
-	}
+  echo 'u:test u32 a' >> dynamic_events
+  echo 'e:ep user_events/test a=$a' >> dynamic_events
+  echo '-:user_events/test u32 a' >> dynamic_events
+  echo '-:eprobes/ep' >> dynamic_events
 
-start_per_cpu_kthreads() guards against this mode itself, but
-osnoise_hotplug_workfn() calls start_kthread() directly. Bringing a CPU
-online in user-space mode therefore starts a timerlat/N thread and sets
-its bit in kthread_cpumask while OSN_WORKLOAD is clear.
+The last write drops the reference on the freed call.
 
-stop_kthread() uses that bit to decide what the recorded task is:
+If the last fd of a non-persistent event closes while such a reference
+is held, the delayed destroy now fails. Mark the event persistent then,
+so it can still be deleted once the reference is gone instead of being
+leaked.
 
-	if (cpumask_test_and_clear_cpu(cpu, &kthread_cpumask) &&
-	    !WARN_ON(!test_bit(OSN_WORKLOAD, &osnoise_options))) {
-		kthread_stop(kthread);
-	} else if (!WARN_ON(test_bit(OSN_WORKLOAD, &osnoise_options))) {
-		kill_pid(kthread->thread_pid, SIGKILL, 1);
-		put_task_struct(kthread);
-	}
+Return -EBUSY from destroy_user_event() in that case.
 
-The bit is set but OSN_WORKLOAD is not, so the first WARN_ON() fires and
-the && short-circuits into the user-task branch. A running kernel thread
-is SIGKILLed and its task_struct is put without ever being stopped, so it
-keeps executing until it is freed underneath itself.
-
-Any write to osnoise/options reaches this: osnoise_options_write() stops
-the per-CPU threads before applying the new value, so stop_kthread()
-still sees OSN_WORKLOAD clear. Re-writing the value that is already set
-triggers it just as well as changing it.
-
-  echo NO_OSNOISE_WORKLOAD > osnoise/options
-  echo timerlat > current_tracer
-  echo 0 > /sys/devices/system/cpu/cpu1/online
-  echo 1 > /sys/devices/system/cpu/cpu1/online
-  echo NO_OSNOISE_WORKLOAD > osnoise/options
-
-The offline/online pair is required, otherwise no kthread is recorded and
-no bit is set. Running this on 7.3-rc7 with KASAN gives a WARNING in
-stop_kthread() followed by a slab-use-after-free in update_se(); leaving
-out the hotplug step produces neither.
-
-Keep the check in start_kthread(), where the related hotplug bug was
-fixed in 0bb0a5c12ecf, instead of adding another copy to the callback.
-
+Fixes: 7f5a08c79df3 ("user_events: Add minimal support for trace_event into ftrace")
 Cc: stable@vger.kernel.org
-Fixes: e88ed227f639 ("tracing/timerlat: Add user-space interface")
-Link: https://patch.msgid.link/20261014081034.12702-1-chaosheng.qu.linux@gmail.com
-Signed-off-by: Chaosheng Qu <chaosheng.qu.linux@gmail.com>
+Link: https://patch.msgid.link/20261031212453.16116-1-devnexen@gmail.com
+Signed-off-by: David Carlier <devnexen@gmail.com>
 Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/trace/trace_osnoise.c |    8 ++++++++
- 1 file changed, 8 insertions(+)
+ kernel/trace/trace_events_user.c |    9 +++++++++
+ 1 file changed, 9 insertions(+)
 
---- a/kernel/trace/trace_osnoise.c
-+++ b/kernel/trace/trace_osnoise.c
-@@ -2024,6 +2024,14 @@ static int start_kthread(unsigned int cp
- 		return 0;
- 
- 	if (timerlat_enabled()) {
+--- a/kernel/trace/trace_events_user.c
++++ b/kernel/trace/trace_events_user.c
+@@ -249,6 +249,11 @@ static void delayed_destroy_user_event(s
+ 		 * attempt to delete it later.
+ 		 */
+ 		pr_warn("user_events: Unable to delete event\n");
 +		/*
-+		 * In timerlat user-space mode the workload is the user task
-+		 * reading timerlat_fd, so there is no kernel thread to start.
-+		 * One started here would set its kthread_cpumask bit, which
-+		 * stop_kthread() reads as "osnoise workload kthread".
++		 * Keep it as persistent so it can be still deleted
++		 * since nobody own this event
 +		 */
-+		if (!test_bit(OSN_WORKLOAD, &osnoise_options))
-+			return 0;
- 		snprintf(comm, 24, "timerlat/%d", cpu);
- 		main = timerlat_main;
- 	} else {
++		user->reg_flags |= USER_EVENT_REG_PERSIST;
+ 		refcount_set(&user->refcnt, 1);
+ 	}
+ out:
+@@ -1498,6 +1503,10 @@ static int destroy_user_event(struct use
+ 
+ 	lockdep_assert_held(&event_mutex);
+ 
++	/* If there is a reference to a dynamic event */
++	if (trace_event_dyn_busy(&user->call))
++		return -EBUSY;
++
+ 	/*
+ 	 * Detach the fields before removing the call. Removing the event
+ 	 * frees the field list memory (trace_destroy_fields() is run on
 
 
