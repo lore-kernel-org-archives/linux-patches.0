@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389521;
-	b=Q/mqoBkV0o/ttEHb8hIFMZ3TsfSRwCzuROTQp/J2V/hW2B/ocBOod+ZSC5TraZxY079n
-	 y5T31XbfniI3BtkbF+er39oU5skTzpC9T3zqBFiPCuFqmI4fAg4UJW4NZ2i7B/Z9Prq8H
-	 u0hYF0YXtVEtULfRYrg+DyDdPComB08KUZOjI7//vYCKMjaUn8Xw54yP/7Eon6w6OXLVM
-	 EyOAa73pY5SXBjwjDQCRcqCsd1dQIS4I+7Bm1zR2lbJ/sMZ/RSlX87W7jOKW2x7QNdLC9
-	 R1BdMZTEyWlfoKw8+5JOPwyDftgiMEBRPisc25KAF6c1a/HkmAQRiHpHYmLbUNOxGvQ==
+	t=1796389523;
+	b=DYdqWi6umjQiUsp62Ga2Z1SP5bS4nrn8DH5uiUIsQrL/Sw/+d0rmEpdZJdy8eG5Ki8ik
+	 wjPqDCfRS3+ia6YmGLx08RNgD43xvfCPJYGtXfnxxi/dztXF9sV10/ZWUuo431DeGDN5K
+	 JndVFv/gq6DkR95Bw8UfqJAz7VWbClGa/kkBiYmlA2jOsrd1bWVHXy6VCo5A7rmW07umU
+	 VnLh+3qzHqk9WI6aa0CF1kPXTcsGOOEn3xtiH0/sqpPj87kYbr59iQFTJrHEVZW9CNi0x
+	 vFF8Q0g/t9X18edMa/4PLEy8Gck/R/GKL5viZLBHtcI+sraJMGOfRTkj1G0iUwqaBHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389521;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389523;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ncvl4BGegAO4C5+EmpCQ/mllkyLZQzkrZ4MfSCj02TI=;
-	b=ny6WmMa+S4sVKVuMcxZxsVio645zECUUDQM224C3nDtjC9zsJBXpGvNUGlYBM5SZ/g+7
-	 YBR0YJA9Lza2oTR7PX01HmBtSDpJ2rHuRopo0lv9Tx96zKKeQARmuPaycYAj/b+qmDXIg
-	 hNjQk4WZIKWF1mYI38tKKg0cXmnoU43zfrwCZkmt4ooLkSPfLxWYWEN3mzDLfDSPL/Cqc
-	 oEXMkAB/lKNxpYeQmRXbZpjLy9Zp0JiGJoZ/ZHq3JtXdDOtwP0dUuwwTCsRh/gZPv+Kmy
-	 MkDq5Ej6rxnmmht0CIt/Jlhxo6UrPk8jH0uYmnGOHEBa43yHDqA+UZFR0Pl0D+Ene1A==
+	bh=bU//e36OZnp6e/9HDUCoBno21AQRwIN2HWRGhUSmFbk=;
+	b=NmtNXAoTcoIlEYLvC6xT1LrE3Ailf/NSCwAxUKcegzPdvb1rRvVW7YUcIFCzQx2e+JYM
+	 CpyfHGNB7Cl5GW2mC/gCFzjSj4omlhXLc18r2roXXJTIYsHaW7mUPVeH1IT37LveSK8VK
+	 pQib8EdIhd4FPHnzWD6ajFUnzRefihnTi/EY+1DUEahs9dQRnEyumISqfI92LzqgXkUtI
+	 aFx1LNpEJOHFmAJE/8jknlMldDp1BFnqnaIVGsaWOnfdPjfUYkFr5kKpBZZeexNMe81iC
+	 HRGFd8nT+L7TwkCZwVcY4IRj7zb6kLPInBLOkbHS/tznog+8VnPxTwGlxQVwn3p+gHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=b80E7bDK;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ojrkaz4A;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38C83606A322;
-	Fri,  4 Dec 2026 13:05:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70B97606A322;
+	Fri,  4 Dec 2026 13:05:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=b80E7bDK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A206A1F000C2;
-	Fri,  4 Dec 2026 13:05:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ojrkaz4A
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E01E61F000C2;
+	Fri,  4 Dec 2026 13:05:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796389521;
-	bh=ncvl4BGegAO4C5+EmpCQ/mllkyLZQzkrZ4MfSCj02TI=;
+	s=korg; t=1796389523;
+	bh=bU//e36OZnp6e/9HDUCoBno21AQRwIN2HWRGhUSmFbk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=b80E7bDK8a2qkfujPICTTYzL7EK77YMYoHxq7RZucuoVWKPabFFbGjkifiWKzz8xT
-	 VJJPYCcquQQxlpAtAQFP1WNnef2sREmf3P/+aTtgKb5sqDDZPkpRX6hJojJPsLMnlN
-	 N7sHtcCHtnC7dJHs7vQzEykAfoOAxPkUs5XHqlts=
+	b=Ojrkaz4ASe7njb9JALxC9plUZiOph6MMhSmkHukYwN4cFr9/J6TtY5fjrzErfIaoc
+	 c8czerlUDB82HpKrOnF/kUYD+UoWHIWn81S9Aa+LbVJDSfmmQJM5OD7ny818FeQSMC
+	 hAJrnPst+wslCiyP5DuS/HT9Kvc5L0wrPLGNLvWI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Yehyeong Lee <yhlee@isslab.korea.ac.kr>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Leon Romanovsky <leon@kernel.org>
-Subject: [PATCH 6.1 0973/1059] RDMA/srpt: reject zero-length buffer descriptors
-Date: Fri,  4 Dec 2026 19:08:24 +0900
-Message-ID: <20261204100709.215428048@linuxfoundation.org>
+	koraynilay <koray.fra@gmail.com>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Paulo Alcantara <pc@manguebit.org>
+Subject: [PATCH 6.1 1017/1059] smb: client: fix negative timestamps being read from smb
+Date: Fri,  4 Dec 2026 19:09:08 +0900
+Message-ID: <20261204100710.320315201@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,104 +68,66 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
+From: koraynilay <koray.fra@gmail.com>
 
-commit 252fc17ff4fbc2c6ead5e2f9404c9d0c490f0965 upstream.
+commit 6a75ce0866bb1efe67947fc5536a476381d7a9d9 upstream.
 
-srpt_alloc_rw_ctxs() takes each buffer descriptor length straight from the
-wire and hands it to target_alloc_sgl(), which has no length check of its
-own.
+When reading a timestamp before epoch 0, cifs converts it from NT format
+to Unix format without normalizing it, leading to the nanoseconds field
+to be used as a negative number, which leads to a garbled stat command
+output.
 
-For the single descriptor of a DIRECT request, and for the last descriptor
-of an INDIRECT table, chainable is false, so a zero length makes
-sgl_alloc_order() compute nalloc zero. kmalloc_objs() answers that with
-ZERO_SIZE_PTR, which is not NULL, so the allocation looks like it
-succeeded and sg_init_table(sgl, 0) runs. That reaches sg_init_marker(),
-which does sg_mark_end(&sgl[nents - 1]) with nents unsigned, so the index
-is 4294967295 rather than minus one and the read modify write of page_link
-lands far outside any allocation.
+This bug also violates a struct timespec64 invariant, as documented in
+the set_normalized_timespec64() kernel-doc:
+[...]
+ * Note: The tv_nsec part is always in the range of 0 <= tv_nsec <
+ * NSEC_PER_SEC.
+ * For negative values only the tv_sec field is negative !
+ */
 
-  Oops: general protection fault, probably for non-canonical address 0xdffffc03fffffffe: 0000 [#1] KASAN PTI
-  KASAN: probably user-memory-access in range [0x0000001ffffffff0-0x0000001ffffffff7]
-  CPU: 0 UID: 0 PID: 43 Comm: kunit_try_catch Tainted: G                 N   7.3.0-12378-g6fba331225f5-dirty #1 PREEMPT(lazy)
-  Tainted: [N]=TEST
-  RIP: 0010:sgl_alloc_order+0xb6/0x370
-  Code: ef 01 4c 89 e2 49 89 c4 31 f6 49 c1 e7 05 48 89 c7 e8 ae e0 cb ff 4d 01 e7 48 b8 00 00 00 00 00 fc ff df 4c 89 fa 48 c1 ea 03 <80> 3c 02 00 0f 85 6b 02 00 00 49 bc 00 00 00 00 00 fc ff df 49 8b
-  RSP: 0000:ffff888002d4fa38 EFLAGS: 00010202
-  RAX: dffffc0000000000 RBX: 0000000000001000 RCX: 0000000000000000
-  RDX: 00000003fffffffe RSI: 0000000000000000 RDI: 0000000000000010
-  RBP: 0000000000000000 R08: ffff888002b158a0 R09: 0000000000000000
-  R10: 0000000000000010 R11: 0000000000000037 R12: 0000000000000010
-  R13: ffff888002d6803c R14: 0000000000000000 R15: 0000001ffffffff0
-  FS:  0000000000000000(0000) GS:0000000000000000(0000) knlGS:0000000000000000
-  CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-  CR2: ffff88802f1c8000 CR3: 000000002e458000 CR4: 00000000000006f0
-  Call Trace:
-   <TASK>
-   target_alloc_sgl+0x2b/0x70
-   srpt_alloc_rw_ctxs+0x2ef/0x870
-   srpt_test_parse+0x114/0x580
-   ? __pfx_srpt_test_parse+0x10/0x10
-   ? srpt_test_ctx_init_direct+0x17d/0x280
-   srpt_direct_len0_test+0xa4/0x280
-   ? __pfx_srpt_direct_len0_test+0x10/0x10
-   ? __set_cpus_allowed_ptr+0x181/0x240
-   ? __pfx_read_tsc+0x10/0x10
-   ? ktime_get_ts64+0x192/0x250
-   kunit_try_run_case+0x1ca/0x4b0
-   ? __pfx_kunit_try_run_case+0x10/0x10
-   ? kthread_affine_node+0x24b/0x370
-   ? __pfx_kthread_affine_node+0x10/0x10
-   ? __pfx_kunit_try_run_case+0x10/0x10
-   ? __pfx_kunit_generic_run_threadfn_adapter+0x10/0x10
-   kunit_generic_run_threadfn_adapter+0x7b/0xe0
-   kthread+0x36e/0x500
-   ? __pfx_kthread+0x10/0x10
-   ret_from_fork+0x34d/0x620
-   ? __pfx_ret_from_fork+0x10/0x10
-   ? __switch_to+0x22/0xdd0
-   ? __pfx_kthread+0x10/0x10
-   ret_from_fork_asm+0x19/0x30
-   </TASK>
+Reproducer, with /tmp as the local filesystem folder exported as [test]
+in ksmbd.conf and /mnt as the smb folder mounted with mount -t cifs:
 
-The KUnit harness that forces this is not part of this patch.
+  mount -t cifs //127.0.0.1/test /mnt -o username=user,password=pass
+  touch -d "1969-07-20 20:17:40.123456789" /tmp/test.txt
+  stat -c "Server local (/tmp):   %y" /tmp/test.txt
+  stat -c "CIFS client  (/mnt):   %y" /mnt/test.txt --cached=never
+  smbclient //127.0.0.1/test -U user%pass -c "allinfo test.txt"
 
-A zero length descriptor elsewhere in a table is chainable, so one entry
-is allocated and that write does not happen, but the entry count comes
-back zero and the mapping in rdma_rw_ctx_init() then refuses it.
+which prints (stat output is garbled because of negative value):
 
-The target core never hands the same allocator a zero length. Its own call
-in transport_generic_new_cmd() sits behind a cmd->data_length test.
+  Server local (/tmp):   1969-07-20 20:17:40.123456789 +0000
+  CIFS client  (/mnt):   1969-07-20 20:17:41.()*+,--00 +0000
+  altname: TESTT~K6.TXT
+  [...]
+  access_time:    Sun Jul 20 20:17:40 1969 UTC
+  write_time:     Sun Jul 20 20:17:40 1969 UTC
+  [...]
 
-Reject a descriptor whose length is zero. The existing unwind label covers
-the first iteration, where its loop body does not run because nothing has
-been allocated yet.
+Fix this by using set_normalized_timespec64() in cifs_NTtimeToUnix().
 
-Fixes: b99f8e4d7bcd ("IB/srpt: convert to the generic RDMA READ/WRITE API")
+Fixes: 2ae83bf93882 ("[CIFS] Fix setting time before epoch (negative time values)")
 Cc: stable@vger.kernel.org
-Signed-off-by: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
-Link: https://patch.msgid.link/20261025013748.3755639-3-yhlee@isslab.korea.ac.kr
-Reviewed-by: Bart Van Assche <bvanassche@acm.org>
-Signed-off-by: Leon Romanovsky <leon@kernel.org>
+Assisted-by: Gemini:3.8-flash-high antigravity-cli-1.5.3
+Signed-off-by: koraynilay <koray.fra@gmail.com>
+Reviewed-by: Namjae Jeon <linkinjeon@kernel.org>
+Signed-off-by: Paulo Alcantara <pc@manguebit.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/infiniband/ulp/srpt/ib_srpt.c |    6 ++++++
- 1 file changed, 6 insertions(+)
+ fs/smb/client/netmisc.c |    3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
---- a/drivers/infiniband/ulp/srpt/ib_srpt.c
-+++ b/drivers/infiniband/ulp/srpt/ib_srpt.c
-@@ -980,6 +980,12 @@ static int srpt_alloc_rw_ctxs(struct srp
- 		u32 size = be32_to_cpu(db->len);
- 		u32 rkey = be32_to_cpu(db->key);
- 
-+		if (size == 0) {
-+			pr_err("received SRP_CMD buffer descriptor with zero length\n");
-+			ret = -EINVAL;
-+			goto unwind;
-+		}
-+
- 		ret = target_alloc_sgl(&ctx->sg, &ctx->nents, size, false,
- 				i < nbufs - 1);
- 		if (ret)
+--- a/fs/smb/client/netmisc.c
++++ b/fs/smb/client/netmisc.c
+@@ -942,8 +942,7 @@ cifs_NTtimeToUnix(__le64 ntutc)
+ 	if (t < 0) {
+ 		abs_t = -t;
+ 		ts.tv_nsec = (time64_t)(do_div(abs_t, 10000000) * 100);
+-		ts.tv_nsec = -ts.tv_nsec;
+-		ts.tv_sec = -abs_t;
++		set_normalized_timespec64(&ts, -abs_t, -ts.tv_nsec);
+ 	} else {
+ 		abs_t = t;
+ 		ts.tv_nsec = (time64_t)do_div(abs_t, 10000000) * 100;
 
 
