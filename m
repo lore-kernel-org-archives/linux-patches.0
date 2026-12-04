@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388003;
-	b=nxau9kC8HTLPJwMWWzqG8Y0Stv04N0XgV4ndxjY91bmrgcCbZkEO/M3fx4GZH8IXZtnv
-	 5Fz7O6hDKuJHXTsMhvRMpOtlUSmCXF5CXFJ/TkXQTWM7jWFAGLN9/3KtjJhsJqtH6zywZ
-	 nIhGE/sCjA6fauYTur8ru9ttIF09OKAI8IVcQY66Z4XCK8V4seXaiwoWXR2kpRKH/poZG
-	 Lq3UiJSmDStWINuujwu/DixMP47W6WUNBqybkdLoPfJg5FgaFYctJ81725bG3AFJNRAcn
-	 5nBf0MtNDmY4NEmcY+vSBLey9tTbGtkdX7O1QVsBqwW4h5RfzbV6fNUm3QZm1Ssk9mw==
+	t=1796388006;
+	b=auu81E8pvP1IIqFXbh6ULVpZic8AMPdUv3BNlB1rJTSKK6UyFN/zaX3JC7T1XgocR4fN
+	 4yWFgyiFA19j5r09Tt3fv1llCQRglFn2JZKAyRLrYimTajHLV28v08qX/VBu4KM0JrKbq
+	 WdTMp+QktMTvcTiG+JFULbExKNl6wQ1vlGqfsaeU3JbbeJWMUZTKZqrG2nJDBUlJYH9do
+	 QT5IjdfrKV4c8eAPC2PrHdAM0M1NNLInRgRvSjSIHB76D83/cuQRX5WgDzFPhsPXt32f6
+	 a0lwXfoMlYE7UUS71mO6fQOSbpdEc0nxHTd5f+Xif4CgTCA/NiC6c4Yvvd44e03rpGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388003;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388006;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=xnqZD5sAX/p2qGSWHD3p1zLRl6ZrWQj4Nomes6Ohbyk=;
-	b=m5w00PoijPdPV12BeLobqjJBNphJVVDwdNrMqlQaRtp6ZYsxC4yXTAVloT90s72Dz3vQ
-	 2SO2mchUEEChNp10P/5T75bUasZhGpv0Wp7yZuvLXhJypjwrD9fxi4nEnReSQwhYjTdn6
-	 brpPQAMA+MkqLeZGg3WdGDKNrzPnhA7SNXzSUjh8o7T5l0hjao0VEhK7wQs16Ixnhj6C+
-	 BadC9TcLq2QWmJ8+RnmQiBK6rZYErMEwwP6q7y+qemc8xN+f7cjY2fAkOA9Gh9oozcO9I
-	 trlZOF2sBIv56gi9xp0r8r+L6RUWayXSOzajfnCFFfKiobX6/qU4YB4615ZUIEjzydg==
+	bh=972q4eoNm94dFZMguCiFkoN5F4BZDuALpDV9hXzG8RY=;
+	b=TYG59DBT2KfhD55yrUuBegP7tV5uC0xanKvIATDIxFdJvyDxM+MhqH40l8VxCqWqkWpp
+	 2EhKVhNraOqDBQ0bbE1cIKu5TonFsaH91DTGQYBw9/XWDvhBGLfQMSm6Wb2tRwmAxN4Ju
+	 mF4wZchudpUhVVbcQUhKkzcx9X47sV5cpPsnL0Ghm/iwgdCqvG7u8jI17rqhx23WOQwl3
+	 A7cZvpKxaDezUfB/89ktjLJkM7rJvYjLxqMSjLBKO30yk4YJrEhiNfSWLxKA0wA1N75Pt
+	 h9XTO/lf+T67rINVFbYBoVoyAYCSY138cBYSYEuIh3M7F187fNxzngLs7o8YJ840gaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lSV4rTiU;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2igLDka4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB551606A332;
-	Fri,  4 Dec 2026 12:40:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03412606A322;
+	Fri,  4 Dec 2026 12:40:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lSV4rTiU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C1341F00897;
-	Fri,  4 Dec 2026 12:40:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2igLDka4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 733991F00931;
+	Fri,  4 Dec 2026 12:40:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388003;
-	bh=xnqZD5sAX/p2qGSWHD3p1zLRl6ZrWQj4Nomes6Ohbyk=;
+	s=korg; t=1796388005;
+	bh=972q4eoNm94dFZMguCiFkoN5F4BZDuALpDV9hXzG8RY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lSV4rTiUQvM0uU2dcYeHK46ydOUCA3gZlWIfGQMIaq9hQNvp1L7C7LrxH1IHiLjuJ
-	 4OkXER+sCXlbB1+pGFPa5aWQzTT44hrOiPq7rwm+v2KoLjGcw8CWw6h6SYHOKSl+xy
-	 q4b+dt7Z3PeucwIfM1reMs3verLlkmuMx4uXB1qE=
+	b=2igLDka4B3ZJC6fZW/MpnWlFMFeCeiZhFTBk/ReCux5U78iE6laLdOtHG4CSOmklM
+	 54vSgDNcqgNa3igVDDlP9wsGrquX3qvuA+ct/FdXGTND4Lse3ZrgP11QLbEkZBT4qa
+	 mlJgKXJf9SU8IVMF/fJ34fQYEyZxkoyHoP7pZpDU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -45,9 +45,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Josef Bacik <josef@toxicpanda.com>,
 	Jens Axboe <axboe@kernel.dk>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0445/1059] blk-cgroup: dont free a blkg with its punt work queued
-Date: Fri,  4 Dec 2026 18:59:36 +0900
-Message-ID: <20261204100655.832498531@linuxfoundation.org>
+Subject: [PATCH 6.1 0446/1059] blk-iolatency: flush enable_work after going offline
+Date: Fri,  4 Dec 2026 18:59:37 +0900
+Message-ID: <20261204100655.855821369@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -71,105 +71,40 @@ Content-Transfer-Encoding: 8bit
 
 From: Josef Bacik <josef@toxicpanda.com>
 
-[ Upstream commit 4def096314cf29fb6940b74c087a0b923185580e ]
+[ Upstream commit 020f61242d6ebeba5f8f2ef6e429aeffdd63f1c1 ]
 
-blkg_async_bio_workfn() relies on the bios on the list pinning the blkg.
-But blkcg_punt_bio_submit() can call queue_work() after a running
-instance already took and completed the bio, and queue_work() succeeds
-on an empty list for the same reason. Nothing holds the blkg then, and
-free_work shares its memory with async_bio_work on top of that.
+blkcg_iolatency_exit() flushes enable_work before it deactivates the
+policy, but iolatency_pd_offline() schedules it again for the last group
+with a target, so the blk_iolatency is freed with the work queued. Flush
+it after the deactivation.
 
-Hold a reference across blkcg_punt_bio_submit(), give the two works
-memory of their own, and cancel async_bio_work in blkg_free_workfn().
-
-Fixes: d3f77dfdc718 ("blkcg: implement REQ_CGROUP_PUNT")
+Fixes: 8a177a36da6c ("blk-iolatency: Fix inflight count imbalances and IO hangs on offline")
 Cc: Tejun Heo <tj@kernel.org>
 Signed-off-by: Josef Bacik <josef@toxicpanda.com>
 Acked-by: Tejun Heo <tj@kernel.org>
-Link: https://patch.msgid.link/20261028164415.1262013-20-axboe@kernel.dk
+Link: https://patch.msgid.link/20261028164415.1262013-24-axboe@kernel.dk
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
-[ sashal: Moved INIT_WORK of async_bio_work earlier in blkg_alloc() so early-failure frees don't cancel an uninitialized work, and dropped upstream's CONFIG_BLK_CGROUP_PUNT_BIO guards and adapted to the older punt helper layout. ]
+[ sashal: adjusted context lines to the older spellings, del_timer_sync() and rqos->q, instead of timer_shutdown_sync() and rqos->disk; the flush_work reorder itself is identical. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- block/blk-cgroup.c | 14 ++++++++++++--
- block/blk-cgroup.h |  6 ++----
- 2 files changed, 14 insertions(+), 6 deletions(-)
+ block/blk-iolatency.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/block/blk-cgroup.c b/block/blk-cgroup.c
-index b65aaf585f04d..2ba82bd2dd422 100644
---- a/block/blk-cgroup.c
-+++ b/block/blk-cgroup.c
-@@ -90,6 +90,9 @@ static void blkg_free_workfn(struct work_struct *work)
- 					     free_work);
- 	int i;
+diff --git a/block/blk-iolatency.c b/block/blk-iolatency.c
+index 10d0ffccc874d..5562c48b25ae3 100644
+--- a/block/blk-iolatency.c
++++ b/block/blk-iolatency.c
+@@ -646,8 +646,9 @@ static void blkcg_iolatency_exit(struct rq_qos *rqos)
+ 	struct blk_iolatency *blkiolat = BLKIOLATENCY(rqos);
  
-+	/* It may have been queued for bios which an earlier run has taken */
-+	cancel_work_sync(&blkg->async_bio_work);
-+
- 	for (i = 0; i < BLKCG_MAX_POLS; i++)
- 		if (blkg->pd[i])
- 			blkcg_policy[i]->pd_free_fn(blkg->pd[i]);
-@@ -157,7 +160,7 @@ static void blkg_async_bio_workfn(struct work_struct *work)
- 	struct blk_plug plug;
- 	bool need_plug = false;
- 
--	/* as long as there are pending bios, @blkg can't go away */
-+	/* blkg_free_workfn() waits for us */
- 	spin_lock_bh(&blkg->async_bio_lock);
- 	bio_list_merge(&bios, &blkg->async_bios);
- 	bio_list_init(&blkg->async_bios);
-@@ -220,6 +223,8 @@ static struct blkcg_gq *blkg_alloc(struct blkcg *blkcg, struct gendisk *disk,
- 	if (!blkg)
- 		return NULL;
- 
-+	INIT_WORK(&blkg->async_bio_work, blkg_async_bio_workfn);
-+
- 	if (percpu_ref_init(&blkg->refcnt, blkg_release, 0, gfp_mask))
- 		goto err_free;
- 
-@@ -234,7 +239,6 @@ static struct blkcg_gq *blkg_alloc(struct blkcg *blkcg, struct gendisk *disk,
- 	INIT_LIST_HEAD(&blkg->q_node);
- 	spin_lock_init(&blkg->async_bio_lock);
- 	bio_list_init(&blkg->async_bios);
--	INIT_WORK(&blkg->async_bio_work, blkg_async_bio_workfn);
- 	blkg->blkcg = blkcg;
- 
- 	u64_stats_init(&blkg->iostat.sync);
-@@ -1683,11 +1687,17 @@ bool __blkcg_punt_bio_submit(struct bio *bio)
- 	if (!blkg->parent)
- 		return false;
- 
-+	/*
-+	 * Once it is on the list, a run which is under way can submit
-+	 * @bio, and its reference goes when it completes.
-+	 */
-+	blkg_get(blkg);
- 	spin_lock_bh(&blkg->async_bio_lock);
- 	bio_list_add(&blkg->async_bios, bio);
- 	spin_unlock_bh(&blkg->async_bio_lock);
- 
- 	queue_work(blkcg_punt_bio_wq, &blkg->async_bio_work);
-+	blkg_put(blkg);
- 	return true;
+ 	del_timer_sync(&blkiolat->timer);
+-	flush_work(&blkiolat->enable_work);
+ 	blkcg_deactivate_policy(rqos->q, &blkcg_policy_iolatency);
++	/* iolatency_pd_offline() schedules it for the last group with a target */
++	flush_work(&blkiolat->enable_work);
+ 	kfree(blkiolat);
  }
  
-diff --git a/block/blk-cgroup.h b/block/blk-cgroup.h
-index 840deb32746c1..4619aef1bc6f5 100644
---- a/block/blk-cgroup.h
-+++ b/block/blk-cgroup.h
-@@ -71,10 +71,8 @@ struct blkcg_gq {
- 
- 	spinlock_t			async_bio_lock;
- 	struct bio_list			async_bios;
--	union {
--		struct work_struct	async_bio_work;
--		struct work_struct	free_work;
--	};
-+	struct work_struct		async_bio_work;
-+	struct work_struct		free_work;
- 
- 	atomic_t			use_delay;
- 	atomic64_t			delay_nsec;
 -- 
 2.53.0
 
