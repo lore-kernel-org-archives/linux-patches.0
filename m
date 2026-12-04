@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385297;
-	b=YCI0kNo1Y+9z8L519i8OqlcHpE4kq6cQNPKkkGmHgu4WUBte+z95y1OSO6y+FteLc861
-	 FqPR9aWl/08fRW/MYGKTEUV2evI8cRYQzUeuEgQU56iBETBsjgclPE2xVhV5YDXxkPnxN
-	 xtdVFHrVWiajYkO6QJWkNvJhZUqtGyOhyfh32TrlKe8f6wd+82wTD0Cz0F2O+BAxZnX/G
-	 34T95wCMK68yu3JegmF20FlOgHkL2u60kLQTZCsiJsg438rYuMIeolcpz7/pM/gKKvCl5
-	 nK/NfdjU1ozzHO2BOLWjCAHfkwFOffBqBZ3LMRp7OuiYxgPCgWcCeBKoW8qfJJD0u0g==
+	t=1796385299;
+	b=YYQ7N2kJ3V2Bq0MTdFani+3DFlZKn8sYYr8ujTuXbiLWw0Htlbd8vSApLS/HRR612nov
+	 qM/9UAvLq0/oBWVgh8nJNlmr+hJngh49KIQz8DOtj3nV3rbbg1+xaJBVurlx5mFSY9KLq
+	 /bAOLXgMoVXhIMvn1SXYXn06b8eqNhw33QFswZr6rL7K6Xb0Zd9uTtaZyv9H7iMpXYQla
+	 XFjnNXN506sUqPwc7+vBwgu8NZKVrNCYsSyCAXUaHd6VOCwPNa49C+/95TsQSaKaaeLcH
+	 7WhFWiOb7SZVTx1c9wJUZ2GA8lVmtq67Xk7w+9UVDqxpvvlQC9eSkMnR7yfpvDs9qtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385297;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385299;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=v4uodufec8UiZYuD/EHOq/cxiJ4D2jvMGFBEgVaCgMc=;
-	b=YmiciVb50tcT5Nw6etsbn6i3GZwIa6D8wAR2HDXLxoLEbder/pspFF00CDxk8gYRv8dR
-	 Qk/uirQrr2FyQb64ltXWu2TAr1OosUqcCyeaBLbCseqrFKS6R7Gg/Er/iDhBRXQggFxml
-	 CpPvsDzHSTJrpT+5MRt/f1Pyf/dwlCMvPJAEdfvHaqjURyEQbyI5XbWJE6pXIfrhZXew2
-	 2NkaFpXed2eG8ZqBP+F5Xk2F6bmUQnuJ0fy4G9wHGlmTWQD9tMkIyyXv1fVhJIeEyKCDo
-	 lA/HG3bgnhILDjTz4WVfm19ZTLGwF1lXs2iEs4ksczNkIi/pV7sU/YkFWBnbpuwymNA==
+	bh=Avn6SU7fBzm3SXJ0gw5uIS+0mbgYlKg1rWIb0L7kNJw=;
+	b=IUnmfSXJT65ncL8FFKtedu58m8QhEgKjAzii2nA/Tr9pMmJZQTiup5Ud+i8bbynCrVio
+	 ILnwFQxmg1iGs28N/vEa4qEmyKjDCyPQDs7hsCCNrMEA92THucV9QlHlHWY4ZPKuMzwyl
+	 q4AApjWAVSfPi3j5wDP4imeK+pVNbD6xsnaHEOG9k6ycfWFztUsqTuPHxdLCL8GTXe0et
+	 9wep3Fsugo33o3Zy4hb7TsyaJjFUaxFn6ELq5i9gOlfaI+1DDm/rM5fUN358wZDptCgx1
+	 VbuUuGrERr4LhlAGdcW4aMxgoNIj8ncGZ/Q4yGyndqqKNn/lxEIqg795DlM7JWjMPbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RtrFQBEH;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qAFDUB5B;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BC73606A337;
-	Fri,  4 Dec 2026 11:54:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AB5A606A332;
+	Fri,  4 Dec 2026 11:54:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RtrFQBEH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A57821F000C2;
-	Fri,  4 Dec 2026 11:54:56 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qAFDUB5B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 02DBC1F00934;
+	Fri,  4 Dec 2026 11:54:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385297;
-	bh=v4uodufec8UiZYuD/EHOq/cxiJ4D2jvMGFBEgVaCgMc=;
+	s=korg; t=1796385299;
+	bh=Avn6SU7fBzm3SXJ0gw5uIS+0mbgYlKg1rWIb0L7kNJw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RtrFQBEHRVbVplxbPu0+T8kEi2VELDmnzf7umkioVEaFtPMs03O6pWQ8cnQNMKuWi
-	 GRq8M1JHc0p7WxotSL9RhTytdRrU/dh+LXs91yxtupz/6OOToDJdeVvIa8mxpfsIRr
-	 jk62+3R+PMfuXrsrWd0sizP/tHJadS+QCSnQIAgY=
+	b=qAFDUB5BvO5Zk0eTL+yUKpqrZzOc1oPCUBN851Ilmr+kw0+tIAfY/VFrwvAcgmIfu
+	 HrronYjJsfdWU6VAtTBUK9cTUwpaPxXLH7nWdGzHxi1I3iwVxYKpnugxBk4rBKmD68
+	 N6frLlwrdQJs2EMr7TMxsrTj2Nbs2E528egMLkMs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Igor Velkov <iav@iav.lv>,
 	Neil Armstrong <neil.armstrong@linaro.org>,
 	Ulf Hansson <ulfh@kernel.org>
-Subject: [PATCH 6.6 0495/1167] mmc: meson-gx: report the longest busy wait the controller can do
-Date: Fri,  4 Dec 2026 18:58:42 +0900
-Message-ID: <20261204100714.957484455@linuxfoundation.org>
+Subject: [PATCH 6.6 0496/1167] mmc: meson-gx: name the limit of the CMD_CFG timeout field
+Date: Fri,  4 Dec 2026 18:58:43 +0900
+Message-ID: <20261204100714.983686551@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -70,15 +70,10 @@ Content-Transfer-Encoding: 8bit
 
 From: Igor Velkov <iav@iav.lv>
 
-commit 18e9f7fb05ada68d491ff49165b9644f790e0e0c upstream.
+commit e1644210d15f7f8adbe6315199b4b73bead63a2c upstream.
 
-The driver does not set max_busy_timeout, so the core takes the host
-for one that can wait for busy indefinitely and sends erase and cache
-flush as R1b with busy timeouts of up to 60 s and 30 s. The CMD_CFG
-timeout field holds at most 32768 ms, so the controller times out first.
-
-Report 32768 ms as max_busy_timeout. The core then sizes discards to
-fit and, for a longer wait, sends R1 and polls for busy itself.
+The data timeout is capped at a literal 32768 ms with a comment next to
+it. Give the limit a name beside the other timeout constants.
 
 Fixes: 51c5d8447bd7 ("MMC: meson: initial support for GX platforms")
 Cc: stable@vger.kernel.org
@@ -87,20 +82,27 @@ Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
 Signed-off-by: Ulf Hansson <ulfh@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/mmc/host/meson-gx-mmc.c |    3 +++
- 1 file changed, 3 insertions(+)
+ drivers/mmc/host/meson-gx-mmc.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 --- a/drivers/mmc/host/meson-gx-mmc.c
 +++ b/drivers/mmc/host/meson-gx-mmc.c
-@@ -1180,6 +1180,9 @@ static int meson_mmc_probe(struct platfo
+@@ -125,6 +125,7 @@
+ #define SD_EMMC_CFG_RESP_TIMEOUT 256 /* in clock cycles */
+ #define SD_EMMC_CMD_TIMEOUT 1024 /* in ms */
+ #define SD_EMMC_CMD_TIMEOUT_DATA 4096 /* in ms */
++#define SD_EMMC_CMD_TIMEOUT_MAX 32768 /* in ms, 2^15: limit of CMD_CFG_TIMEOUT_MASK */
+ #define SD_EMMC_CFG_CMD_GAP 16 /* in clock cycles */
+ #define SD_EMMC_DESC_BUF_LEN PAGE_SIZE
  
- 	mmc->caps |= MMC_CAP_CMD23;
+@@ -211,7 +212,7 @@ static unsigned int meson_mmc_get_timeou
  
-+	/* The longest busy wait the CMD_CFG timeout field can hold. */
-+	mmc->max_busy_timeout = SD_EMMC_CMD_TIMEOUT_MAX;
-+
- 	if (mmc->caps & MMC_CAP_SDIO_IRQ)
- 		mmc->caps2 |= MMC_CAP2_SDIO_IRQ_NOTHREAD;
+ 	timeout = roundup_pow_of_two(timeout);
  
+-	return min(timeout, 32768U); /* max. 2^15 ms */
++	return min_t(unsigned int, timeout, SD_EMMC_CMD_TIMEOUT_MAX);
+ }
+ 
+ /* For R1b the controller waits for busy to be released within this timeout. */
 
 
