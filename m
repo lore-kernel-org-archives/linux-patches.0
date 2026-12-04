@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388242;
-	b=VUAHlj6Ozkctt6s77EOF4weed2uA+MCLg6WhN7O1vGS1jExCbHMcakAs+Mw5URr3YjYs
-	 W3vbsnTaLV55N14HfbWCiqLQEysyC7bR7kFGiR/3WHYGi8ncqhoqN9LXpR89wMbLgcZnD
-	 WtEKK93KiviQ9RN2RI2bQdMJqo0M1xK5gzNU0mvUiFEuQ+0ZCkfsn4PTH367C97bIRMZZ
-	 WJ6J4TCxNfGAkHriwpdgPyOuMsdoeqqqftyRF/8R2K2s47GAzd+SPtpPsM1Kcz/NlSgKU
-	 dergpJ4jGv/uwjvqhA6ZlARg4GA6WMigjRm3Gmr5wbY3RRz53AAQXkd/UjHvD6IDcNA==
+	t=1796388245;
+	b=lMLXhQsBxADnLOdTWwn3AsCh/6Nf/AGFjoIAnyt9MgX6KnLRTDhMDgIISS6NxntL3RuR
+	 73kP6o/ft9M+Hq0phF8Vw5k1EQMnIp2NFEMDNEKyld8eNSBnZfHsobEefQ/0toJECkA9f
+	 HWz/q+EWJ3XStf13BhxdGEVZ1MDbW7ljcosIlZUVUB5PvNY2J9fZBVcyq67+3knksnYzW
+	 8NHNZ3UES+nzvwckQYE1U3a6pFzJWRotjtuxsQ/9ICH1GR0Vzxju00JfDaOdgGwvRlVgs
+	 abbGxNPlA8QynLrnS5lyMRy28F9djY74hV9m+jQ85MOmN7fYcIA1clalBB2Y9fEBD1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388242;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388245;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=wX/9OycsrOrNKi2tj9zitptrV/nGKYanT/8QP9BzMe4=;
-	b=35qhUPWBJlUWJs/SNrJBbf+DxFGe0j4fOoH9Jkge18kPym4DNUCILM0WfcYWTh5phjR0
-	 h3BYBHEUs7H+wjmtbyDfan59FknR+gFNIC5zVADvYxzyg9KAqPlKG2v0uqGRpSTgWsSZ9
-	 m8pS2SUngJU69RUhcIYrXtIRALyUNC5c3HQ6l5Y3A/xHroPdjV6Z4BVDqePN5MpI/v8NC
-	 tIqEjTAEsSfeIxb2Ap0UXMIWmEs2cpb41cefVCDGbgYaIl3g3IYINnjykeM6SJrMxhA6/
-	 4BvbCPKPAPwut/5Hythdls5acnKCZ5yXVDrHNXjmN+eq5EfoG9bl374RCHcpA1yV6Kw==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=ojPUCKggkgr6Eo2348Pr4kzgvZgwDgFCemHmfziIYqU=;
+	b=T1rsYq8gZKZnOVGcfZ6JhGISJDWgWAkfIUXgtxwFiewDOPOFHZKGNT4DlZyLD82Vym++
+	 OuR5U1FiDY/ZX3yn6fcdS++aQwmJ4oLjnLKFfvnG5nuFulvxeBtdgnOyq4uhjGLCa3+vo
+	 OlEy3RTLY/emhQGz5Gj0dETldRJX3fDt3R270mSjFnG43EAlFNXarGeZbXbKRm+vcLY91
+	 ShBEFMNvZjZHxskHFNBLejWQWHwArtoyBK42AS8gv7Cq2On0at/+W3TkIMHT4/BplikRh
+	 8ThktQCkVofqEtkicOj6UdjbJiHFxmWz8VzQxMEh7+ywhc85gqnaXErfY4Tlt3LFlWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BLYF0el8;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WF7eQn8t;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13E32606A322;
-	Fri,  4 Dec 2026 12:44:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6EFD606A32C;
+	Fri,  4 Dec 2026 12:44:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BLYF0el8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E1E31F000C2;
-	Fri,  4 Dec 2026 12:44:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WF7eQn8t
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D8151F000C2;
+	Fri,  4 Dec 2026 12:44:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388241;
-	bh=wX/9OycsrOrNKi2tj9zitptrV/nGKYanT/8QP9BzMe4=;
+	s=korg; t=1796388245;
+	bh=ojPUCKggkgr6Eo2348Pr4kzgvZgwDgFCemHmfziIYqU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BLYF0el8XNQM1kjcK94VxB5ldLzyDv+3ogS2swFNs/d6DeJ8cNAS0uXFyrohaV/Mq
-	 E+G2k6jQozNQOH5nmxvY+I4TrShFfS/76OJ7LJ9ulW8ILcgreJFQDXKiZIeFHlFXtg
-	 iRsdyNHS6UJIBMJAUtlwsuXA5PlsIyRCuFPJaQXI=
+	b=WF7eQn8t7LUCCUQJcR5ixFsLgYnqlO1hkyrM9KbmNR6BEBmZ28BXwhqKMubvLgjpN
+	 7hBI+Q6ZVGbSq6UtTerSTlJwwd8AqP9UvFOGuCwnn/Os5KV7Wophq6s18QUyD+oR4F
+	 lOrs6K7fgwO3rhrXSLLYOLsN7AR8Wzcw+OxZBS/k=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Eric Dumazet <edumazet@kernel.org>,
-	=?UTF-8?q?Dani=C3=ABl=20Trujillo?= <datrujillo@nvidia.com>,
+	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
+	Xia Yan <yanxia@cmss.chinamobile.com>,
+	Willem de Bruijn <willemb@google.com>,
 	Jakub Kicinski <kuba@kernel.org>
-Subject: [PATCH 6.1 0498/1059] ipv4: fib_trie: prevent speculative out-of-bounds child access
-Date: Fri,  4 Dec 2026 19:00:29 +0900
-Message-ID: <20261204100657.143210482@linuxfoundation.org>
+Subject: [PATCH 6.1 0499/1059] ipv6: fix cached route reuse for control messages
+Date: Fri,  4 Dec 2026 19:00:30 +0900
+Message-ID: <20261204100657.170482904@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -62,126 +63,73 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.1-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Daniël Trujillo <datrujillo@nvidia.com>
+From: Xia Yan <yanxia@cmss.chinamobile.com>
 
-commit fd3d73286662950656f54616d0b3fea29e2dc99a upstream.
+commit f778e80b3daf5033fb996f45c2b5d0ce1e82c0a7 upstream.
 
-fib_table_lookup() checks the child index against the bounds before
-passing it to get_child_rcu().
+A connected IPv6 UDP or ping socket can reuse its cached route when an
+SO_MARK cmsg requests another mark. A packet can then bypass a prohibit
+rule instead of failing with EACCES.
 
-The index is derived from the lookup key, which in turn is derived from
-flp->daddr. A userspace process can therefore influence the index by
-triggering lookups for chosen destination IPv4 addresses.
+ip6_sk_dst_lookup_flow() reads the cache even when connected is false.
+UDP clears connected after parsing IP or socket control messages. Ping
+always passes false.
 
-If this bounds check is mispredicted as in-bounds, an out-of-bounds index
-can be transiently passed to get_child_rcu(). The value loaded beyond the
-child array is then treated as a node pointer. A later transient
-dereference of that pointer can cause a data-dependent cache footprint.
+Only read the cache when connected is true. Ordinary connected UDP
+sends keep using the cache. Ping sends do a fresh lookup.
 
-This was found during Spectre-v1 research. Leakage was demonstrated with
-instrumentation that delays branch resolution with a CLFLUSH before the
-mispredicted branch and makes the leaked location deterministic for
-reproducible measurement. In that setup, a userspace-controlled IPv4
-lookup key was able to trigger a transient out-of-bounds child access.
-The transient use of the loaded value as a pointer caused a
-data-dependent cache footprint that was recoverable from userspace using
-Prime+Probe. A real-world attacker would likely need to delay branch
-resolution, which was not demonstrated end-to-end without the added
-CLFLUSH.
+Found during code review of IPv6 UDP route caching. On UML, the same
+connected-socket selftest fails four IPv6 cases before the fix and
+passes all 54 with it.
 
-Sanitize the index with array_index_nospec() before accessing the child
-array. This removed the observed leakage in the described setup.
-
-Apply the hardening before setting cindex in fib_table_lookup(), because
-cindex can later be used by the backtrace path to load another child
-pointer. fib_find_node() has the same pattern, with the checked index
-derived from a user-provided key in fib_table_insert() and
-fib_table_delete(). leaf_walk_rcu() has a similar checked cindex before
-get_child_rcu(), and the traversed state can be influenced by userspace
-actions. fib_find_node() runs under RTNL and leaf_walk_rcu() is not on
-the packet lookup hot path, so harden those analogous accesses in the
-same way. Also harden fib_trie_get_next(), where a mispredicted loop
-condition could transiently read one child past the array.
-
-I see a slowdown of roughly 10% in a microbenchmark where we call
-fib_table_lookup() with 64 routes directly from inside the kernel. I
-observed no slowdown in a loopback UDP sendto() microbenchmark.
-
-Fixes: 9f9e636d4f89 ("fib_trie: Optimize fib_table_lookup to avoid wasting time on loops/variables")
+Fixes: c6af0c227a22 ("ip: support SO_MARK cmsg")
+Suggested-by: Willem de Bruijn <willemdebruijn.kernel@gmail.com>
+Link: https://lore.kernel.org/netdev/willemdebruijn.kernel.1e0038bcc3ef8@gmail.com/
 Cc: stable@vger.kernel.org
-Reviewed-by: Eric Dumazet <edumazet@kernel.org>
-Signed-off-by: Daniël Trujillo <datrujillo@nvidia.com>
-Link: https://patch.msgid.link/20261106-fib-trie-nospec-v3-1-53da6550dcf8@nvidia.com
+Signed-off-by: Xia Yan <yanxia@cmss.chinamobile.com>
+Reviewed-by: Willem de Bruijn <willemb@google.com>
+Link: https://patch.msgid.link/20261109014400.9025-1-yanxia@cmss.chinamobile.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/ipv4/fib_trie.c |   14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+ net/ipv6/ip6_output.c |   13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
---- a/net/ipv4/fib_trie.c
-+++ b/net/ipv4/fib_trie.c
-@@ -60,6 +60,7 @@
- #include <linux/export.h>
- #include <linux/vmalloc.h>
- #include <linux/notifier.h>
-+#include <linux/nospec.h>
- #include <net/net_namespace.h>
- #include <net/inet_dscp.h>
- #include <net/ip.h>
-@@ -966,6 +967,8 @@ static struct key_vector *fib_find_node(
- 			break;
- 		}
+--- a/net/ipv6/ip6_output.c
++++ b/net/ipv6/ip6_output.c
+@@ -1278,7 +1278,7 @@ EXPORT_SYMBOL_GPL(ip6_dst_lookup_flow);
+  *	@sk: socket which provides the dst cache and route info
+  *	@fl6: flow to lookup
+  *	@final_dst: final destination address for ipsec lookup
+- *	@connected: whether @sk is connected or not
++ *	@connected: whether the flow can use and update the socket dst cache
+  *
+  *	This function performs a route lookup on the given flow with the
+  *	possibility of using the cached route in the socket if it is valid.
+@@ -1295,11 +1295,14 @@ struct dst_entry *ip6_sk_dst_lookup_flow
+ 					 const struct in6_addr *final_dst,
+ 					 bool connected)
+ {
+-	struct dst_entry *dst = sk_dst_check(sk, inet6_sk(sk)->dst_cookie);
++	struct dst_entry *dst;
  
-+		index = array_index_nospec(index, 1ul << n->bits);
-+
- 		/* keep searching until we find a perfect match leaf or NULL */
- 	} while (IS_TNODE(n));
+-	dst = ip6_sk_dst_check(sk, dst, fl6);
+-	if (dst)
+-		return dst;
++	if (connected) {
++		dst = sk_dst_check(sk, inet6_sk(sk)->dst_cookie);
++		dst = ip6_sk_dst_check(sk, dst, fl6);
++		if (dst)
++			return dst;
++	}
  
-@@ -1471,6 +1474,8 @@ int fib_table_lookup(struct fib_table *t
- 		if (IS_LEAF(n))
- 			goto found;
- 
-+		index = array_index_nospec(index, 1ul << n->bits);
-+
- 		/* only record pn and cindex if we are going to be chopping
- 		 * bits later.  Otherwise we are just wasting cycles.
- 		 */
-@@ -1772,6 +1777,8 @@ static struct key_vector *leaf_walk_rcu(
- 		if (cindex >> pn->bits)
- 			break;
- 
-+		cindex = array_index_nospec(cindex, 1ul << pn->bits);
-+
- 		/* descend into the next child */
- 		n = get_child_rcu(pn, cindex++);
- 		if (!n)
-@@ -1793,6 +1800,8 @@ static struct key_vector *leaf_walk_rcu(
- 			continue;
- 		}
- 
-+		cindex = array_index_nospec(cindex, 1ul << pn->bits);
-+
- 		/* grab the next available node */
- 		n = get_child_rcu(pn, cindex++);
- 		if (!n)
-@@ -2444,7 +2453,10 @@ static struct key_vector *fib_trie_get_n
- 
- 	while (!IS_TRIE(pn)) {
- 		while (cindex < child_length(pn)) {
--			struct key_vector *n = get_child_rcu(pn, cindex++);
-+			struct key_vector *n;
-+
-+			cindex = array_index_nospec(cindex, child_length(pn));
-+			n = get_child_rcu(pn, cindex++);
- 
- 			if (!n)
- 				continue;
+ 	dst = ip6_dst_lookup_flow(sock_net(sk), sk, fl6, final_dst);
+ 	if (connected && !IS_ERR(dst))
 
 
