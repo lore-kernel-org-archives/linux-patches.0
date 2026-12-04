@@ -1,52 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379665;
-	b=YfbMxnZp+1x+w2xT+Jvw1+0Ayjko+lW08a1yqCZSnwAuqDFx8rRbLAY6UNZjmHaqEltn
-	 JHMN+rEKhbcMIGxXHybcaEbAUg+ilBWjcDIbxL+McHf+jyG4s/IDuAV4hih9RQyiCuGET
-	 f0nMjYBLQcxFV6OzbuxWD9/uGYgTqZhP/WyBhXHnsPV7bzqM7tWIYsBPgIAzSgUki1uoK
-	 3b2+c2vkQCgifHCHWMxhlzs+WM9NVdcgk0EX4CeDqC8zG6HNcPTlObjhfAIzopGt8LA87
-	 00t3heGmUyqqBEPXajb1R6mvzZCe1oizr1ci/aIhM3XY9I8F3j7wmmQSqa55seyjRtg==
+	t=1796379667;
+	b=0aBwefVhyy79zPLjqVALuCL/AznR8nmG8ZBpTBH89KR5a15ky9lZxRUKNV9TPpIE0VeZ
+	 yqiCgOtjiZ+5p86WlzzMyph76dccyoM5HHt8RD+JL0V2XyjYpoqyr6xS9kkvyCuMvI1O+
+	 fwKc/Lz5XOnnqVynw3OWkrMMyp1dH+wCL+N/icfhyZaB+jBABBGqPTK/AKr7AUs9s6DpX
+	 JXS/lncwFt8sn0A13RuCVorRtpHxinoyC5M6mA0EnbYjCFTmE5K2cKT40LhM/wOnqwPqu
+	 AReUUY0O+jutD5+Q5smHwyE3Ck6go9QMSeNOO4EuopXEL819IC5ANPNxstJxXPb4sEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379665;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379667;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=fClAefk5l0tfXtDZH/d25N4eOyqJgNx6TSfVVMBdQ1c=;
-	b=eOE24BfO7BGvj9S/VKZsVz9BxAMJNBB2ANM8+pl9sB0mgwrk4S/X7HTYILXJXgHpW05y
-	 nVUkGv7BMDzv6JxNLa3PFJMjR5SALXiW2xHKQiHuYVBPXe1lpJ2PXpJ3DXnGhnRCLVORi
-	 VMANM0KQJR8npRZ6NDB7jwzbwUZy6kJ7D8NXp2NjDbSqqQZ9RQaXXc/x8ruqM/FIVEEE+
-	 BxPPPy+djxQTWOBNGgo2bwhkBQEwU4T/JtwRF/qU+egKBOycAJYGmxQircPvs3kmMDLER
-	 mxaQV3Fk1lFjUz8Lshi6SdzGC0U6fDtfRFGw/8qe0Zsedc8aL4YHBiNM8dIEyWj2tpQ==
+	bh=19Uayk3taqdQYuxPNu/xxJU11yIagOjGNKkqYPxYzx0=;
+	b=EN7/gE8ZcJ7jlkwL6H5MJfVgxUL9+uCp617A9d1HXGkXyNLw+Dz2eR7h+//qMsp1eUda
+	 +5in9pXEpjQEs1m3jY3F5jF7BuNwfSFPx115uZYrlsMaa4hyicLg222g6sMfUsyYMXoKj
+	 EHHC9BHBjnwB19XdIbD4/XPX7Q+nhlCUjrm97VKLSn+uvcGPZHcTaL0UqDXZsadupT6p/
+	 2QflVDEAL5c5LNV+m+Vv9eu3FRYxSkAL8ENiyXGx2xtLmfb1XxFLGqfp7KexCJwUPLmVG
+	 j32ztUj0gKw3RY9yXtytEc3n3zB/69k2y3cZX8cGdkNVVIixOTlyPTggCH1KG7uYd1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bJBJtV2s;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tlpGeEEj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7899606A32C;
-	Fri,  4 Dec 2026 10:21:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8460606A32C;
+	Fri,  4 Dec 2026 10:21:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bJBJtV2s
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E4F3D1F0092C;
-	Fri,  4 Dec 2026 10:21:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tlpGeEEj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 38D1D1F000C2;
+	Fri,  4 Dec 2026 10:21:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379665;
-	bh=fClAefk5l0tfXtDZH/d25N4eOyqJgNx6TSfVVMBdQ1c=;
+	s=korg; t=1796379667;
+	bh=19Uayk3taqdQYuxPNu/xxJU11yIagOjGNKkqYPxYzx0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bJBJtV2s967bzJrEFzn/wUGUSXTXpjH4H1vqvc0XL6PHuPT/4SQMOXAzJd02z1lIU
-	 1PUGZBFRub4H5N69ULvLhRM/+QUZuMVsrn0Xod3BJNQP1TZ36q7EpFsqccdn24Dx/D
-	 xjrH1U12WVetilu47sAjIhv4t2cSiM7xg8RyYhUI=
+	b=tlpGeEEj5ATMRPlZRDbvyAlDpvjWMfANQEA3bWobRLyqvpQiam9NE/GEHzTwm9SwB
+	 afxNKWLoOvB4wB+7nP5HslRgZxnjvBWY3K+oCHv4j7B9uRaRicLQ4DA2d8xUmig9lh
+	 3bpSkDXVWYBG6LGH4xQDaA/Hc4jnsJW0RWPLEspo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	James Hilliard <james.hilliard1@gmail.com>,
+	syzbot+7cfb66a237c4a5fb22ad@syzkaller.appspotmail.com,
+	Jeongjun Park <aha310510@gmail.com>,
+	Richard Cochran <richardcochran@gmail.com>,
+	Vladimir Oltean <vladimir.oltean@nxp.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0039/1059] ptp: unwind partially completed virtual clock creation
-Date: Fri,  4 Dec 2026 18:52:50 +0900
-Message-ID: <20261204100645.059815894@linuxfoundation.org>
+Subject: [PATCH 6.1 0040/1059] ptp: prevent possible ABBA deadlock in ptp_clock_freerun()
+Date: Fri,  4 Dec 2026 18:52:51 +0900
+Message-ID: <20261204100645.085200702@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,60 +71,102 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: James Hilliard <james.hilliard1@gmail.com>
+From: Jeongjun Park <aha310510@gmail.com>
 
-[ Upstream commit 3dea778260e3dddf30651a6913d87a42861346a2 ]
+[ Upstream commit 2efe41234dbd0a83fdb7cd38226c2f70039a2cd3 ]
 
-n_vclocks_store() publishes the new clock count only after every child
-has been registered. If a later registration fails, it returns without
-unregistering the children already created by that request. Those clocks
-are left out of n_vclocks, and a subsequent request can overwrite their
-index entries without removing them.
+syzbot reported the following ABBA deadlock:
 
-Unregister the newly created children in reverse order and clear their
-index entries on failure. Leave the previously installed clocks and
-their count unchanged. The n_vclocks mutex serializes this rollback with
-other sysfs changes, and parent removal drains the store before walking
-the children.
+       CPU0                           CPU1
+       ----                           ----
+  n_vclocks_store()
+    lock(&ptp->n_vclocks_mux) [1]
+        (physical clock)
+                                     pc_clock_adjtime()
+                                       lock(&clk->rwsem) [2]
+                                        (physical clock)
+                                       ...
+                                       ptp_clock_freerun()
+                                         ptp_vclock_in_use()
+                                           lock(&ptp->n_vclocks_mux) [3]
+                                              (physical clock)
+    ptp_clock_unregister()
+      posix_clock_unregister()
+        lock(&clk->rwsem) [4]
+          (virtual clock)
 
-This was found by code inspection while adding initial PHC sample error
-handling to virtual clock registration.
+Since ptp virtual clock is registered only under ptp physical clock, both
+ptp_clock and posix_clock must be physical clocks for ptp_vclock_in_use()
+to lock &ptp->n_vclocks_mux and check ptp->n_vclocks.
 
+However, when unregistering vclocks in n_vclocks_store(), the locking
+ptp->n_vclocks_mux is a physical clock lock, but clk->rwsem of
+ptp_clock_unregister() called through device_for_each_child_reverse()
+is a virtual clock lock.
+
+Therefore, clk->rwsem used in CPU0 and clk->rwsem used in CPU1 are
+different locks, but in lockdep, a false positive occurs because the
+possibility of deadlock is determined through lock-class.
+
+To solve this, lock subclass annotation must be added to the posix_clock
+rwsem of the vclock.
+
+Reported-by: syzbot+7cfb66a237c4a5fb22ad@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=7cfb66a237c4a5fb22ad
 Fixes: 73f37068d540 ("ptp: support ptp physical/virtual clocks conversion")
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
-Link: https://patch.msgid.link/20261026-ptp-vclock-sampling-v6-2-e705612541f1@gmail.com
+Signed-off-by: Jeongjun Park <aha310510@gmail.com>
+Acked-by: Richard Cochran <richardcochran@gmail.com>
+Reviewed-by: Vladimir Oltean <vladimir.oltean@nxp.com>
+Link: https://patch.msgid.link/20250728062649.469882-1-aha310510@gmail.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Stable-dep-of: d1bdfdafd663 ("ptp: vclock: propagate physical clock sampling errors")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/ptp/ptp_sysfs.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ drivers/ptp/ptp_private.h | 5 +++++
+ drivers/ptp/ptp_vclock.c  | 7 +++++++
+ 2 files changed, 12 insertions(+)
 
-diff --git a/drivers/ptp/ptp_sysfs.c b/drivers/ptp/ptp_sysfs.c
-index df43f40482e4b..f723fefa4eeea 100644
---- a/drivers/ptp/ptp_sysfs.c
-+++ b/drivers/ptp/ptp_sysfs.c
-@@ -212,7 +212,7 @@ static ssize_t n_vclocks_store(struct device *dev,
- 		for (i = 0; i < num - ptp->n_vclocks; i++) {
- 			vclock = ptp_vclock_register(ptp);
- 			if (!vclock)
--				goto out;
-+				goto err_register;
+diff --git a/drivers/ptp/ptp_private.h b/drivers/ptp/ptp_private.h
+index 7da867424b586..5f3697c61e2b7 100644
+--- a/drivers/ptp/ptp_private.h
++++ b/drivers/ptp/ptp_private.h
+@@ -21,6 +21,11 @@
+ #define PTP_DEFAULT_MAX_VCLOCKS 20
+ #define PTP_MAX_VCLOCKS_LIMIT (KMALLOC_MAX_SIZE/(sizeof(int)))
  
- 			*(ptp->vclock_index + ptp->n_vclocks + i) =
- 				vclock->clock->index;
-@@ -244,6 +244,12 @@ static ssize_t n_vclocks_store(struct device *dev,
- 	mutex_unlock(&ptp->n_vclocks_mux);
++enum {
++	PTP_LOCK_PHYSICAL = 0,
++	PTP_LOCK_VIRTUAL,
++};
++
+ struct timestamp_event_queue {
+ 	struct ptp_extts_event buf[PTP_MAX_TIMESTAMPS];
+ 	int head;
+diff --git a/drivers/ptp/ptp_vclock.c b/drivers/ptp/ptp_vclock.c
+index eb57338a32414..a88c424593732 100644
+--- a/drivers/ptp/ptp_vclock.c
++++ b/drivers/ptp/ptp_vclock.c
+@@ -156,6 +156,11 @@ static long ptp_vclock_refresh(struct ptp_clock_info *ptp)
+ 	return PTP_VCLOCK_REFRESH_INTERVAL;
+ }
  
- 	return count;
-+err_register:
-+	num = i;
-+	if (num)
-+		device_for_each_child_reverse(dev, &num, unregister_vclock);
-+	for (num = 0; num < i; num++)
-+		ptp->vclock_index[ptp->n_vclocks + num] = -1;
- out:
- 	mutex_unlock(&ptp->n_vclocks_mux);
- 	return err;
++static void ptp_vclock_set_subclass(struct ptp_clock *ptp)
++{
++	lockdep_set_subclass(&ptp->clock.rwsem, PTP_LOCK_VIRTUAL);
++}
++
+ static const struct ptp_clock_info ptp_vclock_info = {
+ 	.owner		= THIS_MODULE,
+ 	.name		= "ptp virtual clock",
+@@ -215,6 +220,8 @@ struct ptp_vclock *ptp_vclock_register(struct ptp_clock *pclock)
+ 		return NULL;
+ 	}
+ 
++	ptp_vclock_set_subclass(vclock->clock);
++
+ 	timecounter_init(&vclock->tc, &vclock->cc, 0);
+ 	ptp_schedule_worker(vclock->clock, PTP_VCLOCK_REFRESH_INTERVAL);
+ 
 -- 
 2.53.0
 
