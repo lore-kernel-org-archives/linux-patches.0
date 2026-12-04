@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381878;
-	b=BygLZZssiwZle2wBhOsBhN0T9JRM4S1wq1KfMqEShgqUZiybiBLWvBly+BV9200xC6lW
-	 yInQGXM/+G7q3AJETxCwmA+Rg/f2W5awBFtopAa+p8BQ5s0g71UE1q8ZegYfGvPDARrDw
-	 9gBKaAGMock2mJsBOHTctCw1tdRPccTNQ63yBXL3pnubHjWvO0TkvjBV1sAN6auxeUHs5
-	 1/ykwntEPPmUP+af14e9U1c/qTJShpg9eshq0T9QLqp9RJ/kS4CbigJD3T/Fi+ua2qPOd
-	 S5YsBwsKyQ+wh/AwBDXYWr+5yjQRtLDTaK2SRY/UfhodNGq3ZSHw9O25RcTcOR02L0A==
+	t=1796381881;
+	b=uKSCW85wzdx/1l95xW7q0Vo95bCmr5BFFEkJMRN0EZ6SFBxaeBwBKSpRVfPIDeP+DLKI
+	 QYf7iQ/GSRf45HXRQnRd4wJXIDfzvzRcJxKrLAHbEmHKy1p85SYEK+472ZTMaebWhlMxM
+	 97pquABG0TrprkQ8c38CE8ieaTn8uYkrhEq6heNbRIlxdwmqWU9kcfe2vgf1RXZlX+aSh
+	 0sA+6o2U+1rnuuzor5txwxTnwP4tntpEXcwY4SSCTqYl2ID37i7RojPWFhNGdu5wQMvs1
+	 QrUfCuJ6e5d06EGPCoJEwjiznEqJsCg+7Kzzmin6WHKe87nKq9BLlFUw/eNBz8GHOjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381878;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381881;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Z/dqsjpp4HqnQzy4jw2yVVFpdTjd1JutUT3jV4qAgvo=;
-	b=i0+r1laWjBV2gxg1ofs/GiInW8yrSglIr6DiPZGsIfnAP3q0l2C+GyeSqlnTZjQeW7yT
-	 DhwpsbF9aTNF/A72TzAfqB+rQ5ZFk+S++lr22Ffuf9vekCCROkqZpZrNuw0t7m1o/czaO
-	 RZaaLvr5IOwfPjJ7FqCUebQhH69JW//bcaHLnZgRtYzTXyn97BXzoq2EHPHIwbs+70PFI
-	 RQbYcNG3jrB72P+TxPwBfrQm3ZP4E4jlya24l+pgaP51GHrGt8dFntJiZteOfJZDrXRZc
-	 NhHqLHOZBprmBYJ5nFf73DyZs7L/sRbHSHk26bHJLONMpS/vEw1Q//JGxNZXLvjdo2Q==
+	bh=8n8YerlULaabGDhB6ZeByGzKWgyBUHOu8Ald7wbDl7s=;
+	b=yaN9p63lBFvhq457o5CiYGCeaXWVX6k4Wixh3kraM+ofxwqenJagNug5KuyMueJ6mdq0
+	 tpjxSQOWTU5ut1Ef/IU5LJtOJHx8yiZ/kkZfD/ojtpXY6RxT3Jvz5yiYKRNMlprx48Q4Z
+	 1uyL+hLDz/FY5/OI7pny701LejPhNmAFremJpC5iENbl23MExPudvO8b1r4oOZ+o5Tsei
+	 j6VPWrtmMfk/bJdQ+ButE4d74d3KN6arKWq0cSwKz85STRps1RzJdVMzhX9e5xkV1mz6O
+	 uaxsN9SaMvQjJek3VIHvJsewcJtE3GL2iQ/ti2arexGVOc5JXIuOBlSkKhfMtyVdElQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BpddM8jH;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=t0qVpWB2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9559606A322;
-	Fri,  4 Dec 2026 10:57:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F14E606A322;
+	Fri,  4 Dec 2026 10:58:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BpddM8jH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 331061F000C2;
-	Fri,  4 Dec 2026 10:57:58 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=t0qVpWB2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C08F91F000C2;
+	Fri,  4 Dec 2026 10:58:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381878;
-	bh=Z/dqsjpp4HqnQzy4jw2yVVFpdTjd1JutUT3jV4qAgvo=;
+	s=korg; t=1796381881;
+	bh=8n8YerlULaabGDhB6ZeByGzKWgyBUHOu8Ald7wbDl7s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BpddM8jHvkP/iG1dJZ1LHk0Rd7qlAt38Q+1p578rjxUUae7rq88yFw+ny+AYQHXHI
-	 GhMf2D5J+zfDlCD+Oi4Su+3tA8wPP+XCOmwVFtVfPLH2oh9FhAzK5wVgGVS1RI7nNb
-	 +1G+WWGRFHRgX6dzzUM0hUdoOIS2h2mLlstJUsAs=
+	b=t0qVpWB25Crtufx7yuQ8DGrl4t2IzjooDeWvRlF9SJEp4TcQsutkXj5gqG4w7kgUW
+	 75gSY1AgDvt86i2ojCw3J3ricLSQVSvv6jAhvn1Frd93HqgKzr5sKyjywbvW4TQRJ8
+	 5H4cx9Ot5TNwqWzgenrf1JRtYcfse9HwlLLPFBcE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	sashiko-bot@kernel.org,
-	Takashi Iwai <tiwai@suse.de>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Kordian Chmielewski <kudzo51@gmail.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 213/703] ALSA: pcm: Fix potential ABBA deadlock at snd_pcm_action_nonatomic()
-Date: Fri,  4 Dec 2026 19:01:52 +0900
-Message-ID: <20261204100633.507270444@linuxfoundation.org>
+Subject: [PATCH 6.18 187/703] net: bcm4908_enet: unmap RX buffers on stop with their mapped size
+Date: Fri,  4 Dec 2026 19:01:26 +0900
+Message-ID: <20261204100632.838006179@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -68,184 +69,41 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Takashi Iwai <tiwai@suse.de>
+From: Kordian Chmielewski <kudzo51@gmail.com>
 
-[ Upstream commit bedefcbb8a0827e2758d6fc4a0601756eba7c248 ]
+[ Upstream commit 1da02595e8d2647a04c2cdd4f668dee0b8ac1ae9 ]
 
-snd_pcm_action_nonatomic() is called for PCM PREPARE and other
-operations, and the function takes snd_pcm_buffer_access_lock() of the
-given substream (that takes runtime->buffer_mutex internally) at
-first, followed by the call of snd_pcm_action_group() that takes
-buffer_mutex of other substreams in the same link group again.
-Recently Sashiko suggested it may lead to an ABBA deadlock when two
-different substreams in the same PCM link call it concurrently:
+Since the switch to build_skb() the RX buffers are mapped with
+ENET_RX_BUF_DMA_SIZE and slot->len is no longer set for them, but
+bcm4908_enet_dma_uninit() still unmaps them with slot->len. Use the
+size they were mapped with.
 
-  CPU0                                   CPU1
-  ----                                   ----
-  lock(&A->runtime->buffer_mutex)
-                                         lock(&B->runtime->buffer_mutex)
-  lock(&B->runtime->buffer_mutex)
-                                         lock(&A->runtime->buffer_mutex)
+Found by reading the code.
 
-This patch tries to address the potential deadlock.  Instead of taking
-the buffer_mutex of the target substream at first and processing the
-rest in the loop, take the whole buffer_mutex for each in the loop.
-This assures the order of the nested mutexes -- the linked list itself
-is kept intact by the read_rwsem() around snd_pcm_action_nonatomic().
-
-Also, this changes the action in the snd_pcm_action_group() loop from
-the direct call of mutex_lock(buffer_mutex) to
-snd_pcm_buffer_access_lock().  This prevents the unexpected state
-transition or the buffer access during the action, too.
-
-Since the target substream is no longer locked before the loop, the
-lockdep subclass for buffer_mutex in the loop now starts from 0, so
-that a link group of N substreams uses the subclasses 0..N-1 as
-before.  The subclass for the stream lock case still starts from 1,
-as the caller holds the target stream lock at subclass 0.
-
-Note that this change might have a slight side-effect, though: when
-some concurrent operations happen during the PREPARE or RESET, now it
-may return -EBUSY.  But this can be seen rather as an expected
-behavior that was overlooked before the fix.
-
-Fixes: 3c3201f8c7bb ("ALSA: pcm: Fix races among concurrent prepare and hw_params/hw_free calls")
-Reported-by: sashiko-bot@kernel.org
-Closes: https://lore.kernel.org/sashiko-outbox-221145@kernel.org
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
-Link: https://patch.msgid.link/20261119122356.2134523-2-tiwai@suse.de
+Fixes: 3a1cc23a75ab ("net: broadcom: bcm4908_enet: use build_skb()")
+Reviewed-by: Florian Fainelli <florian.fainelli@broadcom.com>
+Signed-off-by: Kordian Chmielewski <kudzo51@gmail.com>
+Link: https://patch.msgid.link/20261113235847.517308-6-kudzo51@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/core/pcm_native.c | 63 +++++++++++++++++++++++++++--------------
- 1 file changed, 41 insertions(+), 22 deletions(-)
+ drivers/net/ethernet/broadcom/bcm4908_enet.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/sound/core/pcm_native.c b/sound/core/pcm_native.c
-index aac72020b3737..9e0b99ad92dd5 100644
---- a/sound/core/pcm_native.c
-+++ b/sound/core/pcm_native.c
-@@ -714,14 +714,20 @@ static int snd_pcm_hw_params_choose(struct snd_pcm_substream *pcm,
- /* acquire buffer_mutex; if it's in r/w operation, return -EBUSY, otherwise
-  * block the further r/w operations
-  */
--static int snd_pcm_buffer_access_lock(struct snd_pcm_runtime *runtime)
-+static int __snd_pcm_buffer_access_lock(struct snd_pcm_runtime *runtime,
-+					int depth)
- {
- 	if (!atomic_dec_unless_positive(&runtime->buffer_accessing))
- 		return -EBUSY;
--	mutex_lock(&runtime->buffer_mutex);
-+	mutex_lock_nested(&runtime->buffer_mutex, depth);
- 	return 0; /* keep buffer_mutex, unlocked by below */
- }
- 
-+static int snd_pcm_buffer_access_lock(struct snd_pcm_runtime *runtime)
-+{
-+	return __snd_pcm_buffer_access_lock(runtime, 0);
-+}
-+
- /* release buffer_mutex and clear r/w access flag */
- static void snd_pcm_buffer_access_unlock(struct snd_pcm_runtime *runtime)
- {
-@@ -1251,26 +1257,38 @@ struct action_ops {
-  *  this functions is core for handling of linked stream
-  *  Note: the stream state might be changed also on failure
-  *  Note2: call with calling stream lock + link lock
-+ *
-+ * Locking:
-+ *  When @stream_lock is false, it takes buffer-access lock for all substreams.
-+ *  OTOH, when @stream_lock is true, takes substream lock except for the
-+ *  target substream (that should have taken its lock before calling this).
-  */
- static int snd_pcm_action_group(const struct action_ops *ops,
- 				struct snd_pcm_substream *substream,
- 				snd_pcm_state_t state,
- 				bool stream_lock)
- {
--	struct snd_pcm_substream *s = NULL;
--	struct snd_pcm_substream *s1;
--	int res = 0, depth = 1;
-+	struct snd_pcm_substream *s, *s1, *last;
-+	int res = 0, depth;
- 
-+	/* the caller already holds the target stream lock at depth 0 */
-+	depth = stream_lock ? 1 : 0;
-+
-+	last = NULL;
- 	snd_pcm_group_for_each_entry(s, substream) {
--		if (s != substream) {
--			if (!stream_lock)
--				mutex_lock_nested(&s->runtime->buffer_mutex, depth);
--			else if (s->pcm->nonatomic)
-+		if (!stream_lock) {
-+			res = __snd_pcm_buffer_access_lock(s->runtime, depth);
-+			if (res < 0)
-+				goto _unlock;
-+			depth++;
-+		} else if (s != substream) {
-+			if (s->pcm->nonatomic)
- 				mutex_lock_nested(&s->self_group.mutex, depth);
- 			else
- 				spin_lock_nested(&s->self_group.lock, depth);
- 			depth++;
- 		}
-+		last = s;
- 		res = ops->pre_action(s, state);
- 		if (res < 0)
- 			goto _unlock;
-@@ -1285,7 +1303,6 @@ static int snd_pcm_action_group(const struct action_ops *ops,
- 					ops->undo_action(s1, state);
- 				}
- 			}
--			s = NULL; /* unlock all */
- 			goto _unlock;
- 		}
+diff --git a/drivers/net/ethernet/broadcom/bcm4908_enet.c b/drivers/net/ethernet/broadcom/bcm4908_enet.c
+index 219368723a373..9e2eb386a8216 100644
+--- a/drivers/net/ethernet/broadcom/bcm4908_enet.c
++++ b/drivers/net/ethernet/broadcom/bcm4908_enet.c
+@@ -334,7 +334,8 @@ static void bcm4908_enet_dma_uninit(struct bcm4908_enet *enet)
+ 		slot = &rx_ring->slots[i];
+ 		if (!slot->buf)
+ 			continue;
+-		dma_unmap_single(dev, slot->dma_addr, slot->len, DMA_FROM_DEVICE);
++		dma_unmap_single(dev, slot->dma_addr, ENET_RX_BUF_DMA_SIZE,
++				 DMA_FROM_DEVICE);
+ 		skb_free_frag(slot->buf);
+ 		slot->buf = NULL;
  	}
-@@ -1293,17 +1310,19 @@ static int snd_pcm_action_group(const struct action_ops *ops,
- 		ops->post_action(s, state);
- 	}
-  _unlock:
-+	if (!last)
-+		return res;
- 	/* unlock streams */
--	snd_pcm_group_for_each_entry(s1, substream) {
--		if (s1 != substream) {
--			if (!stream_lock)
--				mutex_unlock(&s1->runtime->buffer_mutex);
--			else if (s1->pcm->nonatomic)
--				mutex_unlock(&s1->self_group.mutex);
-+	snd_pcm_group_for_each_entry(s, substream) {
-+		if (!stream_lock) {
-+			snd_pcm_buffer_access_unlock(s->runtime);
-+		} else if (s != substream) {
-+			if (s->pcm->nonatomic)
-+				mutex_unlock(&s->self_group.mutex);
- 			else
--				spin_unlock(&s1->self_group.lock);
-+				spin_unlock(&s->self_group.lock);
- 		}
--		if (s1 == s)	/* end */
-+		if (s == last)	/* end */
- 			break;
- 	}
- 	return res;
-@@ -1430,13 +1449,13 @@ static int snd_pcm_action_nonatomic(const struct action_ops *ops,
- 
- 	/* Guarantee the group members won't change during non-atomic action */
- 	guard(rwsem_read)(&snd_pcm_link_rwsem);
-+	if (snd_pcm_stream_linked(substream))
-+		return snd_pcm_action_group(ops, substream, state, false);
-+
- 	res = snd_pcm_buffer_access_lock(substream->runtime);
- 	if (res < 0)
- 		return res;
--	if (snd_pcm_stream_linked(substream))
--		res = snd_pcm_action_group(ops, substream, state, false);
--	else
--		res = snd_pcm_action_single(ops, substream, state);
-+	res = snd_pcm_action_single(ops, substream, state);
- 	snd_pcm_buffer_access_unlock(substream->runtime);
- 	return res;
- }
 -- 
 2.53.0
 
