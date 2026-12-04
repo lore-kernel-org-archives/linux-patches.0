@@ -1,52 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380638;
-	b=hjnrt3ghI87dLKQmS57TttdVogHiG49kB5nXhCcWJ7uonpeI2YJEUtN7cntTN4oLIXN0
-	 umFTkKW6ALE+sQ677TN3ENaRnB3D0NHXPFWaYmHZm3e1KCCLkblSxf3538fA7x/Wqvd6C
-	 Ndz3mQcMTkmcWwhjz9ISqybqq4kA3SJOYazJhWoTJKAJo4SCdJCVsTdNnBO4sU6vQV79g
-	 0501y8KWpC53mbVgEV2v3bJgSBBQGOnNC1iirM6MmDhn5A69MjjEbwfnxjppobMSQlJJH
-	 7f6xG42/Lom6aknUHokaDZHpNsmcC6TcWSQptyUrueqEqyr9I9AXmb1oHmxSqavu+Bg==
+	t=1796380641;
+	b=XQhNMXvvndpQNjWl6FFxxRovaePJDNfQl5kmp9UX/Iy1Wffjd3CByk2NQT/IjiA42ZeW
+	 KVe7BRKsT3E4WQvEbzoYHNOTJQXjnHJkrHfQRYf5H4PbCFfP6vhDNFO4Mt6X/qNftVRhB
+	 38FDUnMJVFxgoZLQBeG7MHNSWmLMt7ka1G+0esIBmqQp1cEjOYlv52lC7EZiaFgyZgMzp
+	 iKpOXlIPEd7/AXKLY5IksP5Cy3SgiLBI/EPAJJhMg5tJlBdtTvRmaB7mHf3W5eB+pTsVI
+	 jLg5pCt5FW//jME80aV0RxGpa0oPtE9vSBmlmorPmTcW2uX59F4o2277sXvDwsYLDtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380638;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380641;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=6jAU5ZsESw1knCX7s51FOMqcHkUcTqFt8zo/3LAMr1I=;
-	b=4ro+tWSDYrAZ+TAPhczNn1IzvtyN3CjWvuh2YEMO4EE3bXnhS43gKxFlrv89QC62imcu
-	 mhVZFUyoMt37JyxGEJnLJFW92aFef3ad99FMlFBmqd5CiqAsR+Vd0JDO6xZ2EZX4GGFsO
-	 QfrG6184GpbJxajaF5gg6O7pJsRfzqTHKsSozqH67cwYf/rl1j3aJ0A+BVkhoSwB3G+er
-	 c7Qb8RJYjYoADOLmnwylei4VgG25GohR5SlSdZPXNrvVRmysALVpy8WBER8KKjw/HmQ2Q
-	 GOeZrp30m0reQbOX/V4CUvdVycRewGJQRdV4JU9W9gzZbvff+Stv0OOdcMjAPoTQdTA==
+	bh=go8wgNInJQUMw/UDn33if/EhdnQ1sYwHiAQnA54Ky68=;
+	b=TWM+OST6F2ycFIlj4M8zUsbklEe+BkNqnitNanwcXOBrtQRC4u6XFJLnireqwQPAVTj1
+	 2DxvgQf7bEdk19IUYdhiTLvoAUUpaFYXT+BypYL++MZA565TOVr8NJzbq41OaZpYBNz0T
+	 +EWUQLQ0+do1cL2bPRDOkHZ0KR/3n3WKhiLdKIVZayxJvon6O9EO/1jVtXB8Y22rV2BNA
+	 ekfCK4MasQ7HeEH5IVAhLdU58ru90paHV/7mco95apayV4mzaxdWLYbutaJlTCNRUthWP
+	 TQSTkjB+DOnQmt1tHKW9oFsgb4oRPsMhrTwOgMc05VvvUCrg0LrXZhaHXxrfj+YJ5oQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=V3l8IvSn;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mbblL7xD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7441606A32D;
-	Fri,  4 Dec 2026 10:37:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D52E606A33F;
+	Fri,  4 Dec 2026 10:37:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=V3l8IvSn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4DC6C1F00931;
-	Fri,  4 Dec 2026 10:37:18 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mbblL7xD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D8C61F000CE;
+	Fri,  4 Dec 2026 10:37:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380638;
-	bh=6jAU5ZsESw1knCX7s51FOMqcHkUcTqFt8zo/3LAMr1I=;
+	s=korg; t=1796380640;
+	bh=go8wgNInJQUMw/UDn33if/EhdnQ1sYwHiAQnA54Ky68=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=V3l8IvSnFaM5oPkGyVnigr5c9Fd7yF4TNd8V3vpt4tYLhuPlaD87mVK4yLzMJqy+h
-	 5QTYXW7uRna/GYfCZzM1ltjCS4n7ccVLY0rs5Q+GsemRPCpXsEndkC+5cVrYcoItri
-	 anIkYw3CxzoH5itR5zgXx/69HN9ThNz/1inFejNA=
+	b=mbblL7xDq+N8OJKo9GtiI0NhScE2fDRnATZwszGIUUQxvh6dtUTVctYqs+UbESCGw
+	 BeEQ3h/IhmBXfnFhLJY2ZOF1BkZGVPsa3uZidFYnW3E2ikDrFgjsc5PqykoxbOioY3
+	 Hc1vVRTA0ImEUu/tvq9CUCcPi0S+iqtpdx8LOADw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Sashiko <sashiko-bot@kernel.org>,
+	Matthew Auld <matthew.auld@intel.com>,
+	Alan Previn <alan.previn.teres.alexis@intel.com>,
+	Tejas Upadhyay <tejas.upadhyay@intel.com>,
 	Matthew Brost <matthew.brost@intel.com>,
-	Zongyao Bai <zongyao.bai@intel.com>,
-	Shuicheng Lin <shuicheng.lin@intel.com>
-Subject: [PATCH 7.3 362/742] drm/xe/guc: Treat CT-disabled TLB invalidation as cancelled
-Date: Fri,  4 Dec 2026 19:03:46 +0900
-Message-ID: <20261204100644.696208087@linuxfoundation.org>
+	Dave Airlie <airlied@redhat.com>
+Subject: [PATCH 7.3 363/742] drm/xe/madvise: use already clamped pat_index
+Date: Fri,  4 Dec 2026 19:03:47 +0900
+Message-ID: <20261204100644.725412156@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -68,90 +71,47 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Zongyao Bai <zongyao.bai@intel.com>
+From: Matthew Auld <matthew.auld@intel.com>
 
-commit b865310c41f5b68c7de3bec86f205ba8cd284fd1 upstream.
+commit eeae08f98bda4350baa5a76f37b23fab4fa426f7 upstream.
 
-During a GT reset the GuC CT channel goes through two states before it
-is enabled again:
+Pass the nospec-clamped pat_index to check_pat_args_are_sane() instead
+of the raw args->pat_index.val, and fold into the preceding
+DRM_XE_MEM_RANGE_ATTR_PAT block.
 
-  gt_reset_worker()
-    xe_uc_stop()              ENABLED  -> STOPPED    send: -ECANCELED
-    xe_tlb_inval_reset()
-    do_gt_reset()
-    do_gt_restart()
-      xe_uc_sanitize_reset()  STOPPED  -> DISABLED   send: -ENODEV
-      GuC load, CT enable     DISABLED -> ENABLED
-
-xe_tlb_inval_issue() treats -ECANCELED as "undelivered, report done",
-but -ENODEV is propagated to the caller. A userptr invalidation from an
-MMU notifier (e.g. munmap() on a fault-mode VM) issued in the DISABLED
-window thus trips the XE_WARN_ON() in xe_vma_userptr_do_inval() and
-taints the kernel:
-
-  Tile0: GT1: GT: reset started
-  WARNING: drivers/gpu/drm/xe/xe_userptr.c:133 at xe_vma_userptr_do_inval+0x340/0x4a0 [xe]
-  RAX: 00000000ffffffed
-   xe_vma_userptr_invalidate_start+0x4b7/0x7c0 [xe]
-   __mmu_notifier_invalidate_range_start+0x247/0x370
-   unmap_vmas+0x1af/0x1c0
-   unmap_region+0x91/0xf0
-   ...
-
-The TLB invalidation ops contract is that the backend returns
--ECANCELED when it is mid-reset. The reset invalidates all TLBs, so
-there is nothing left to do. Map -ENODEV to -ECANCELED in
-send_tlb_inval() so that every GuC TLB invalidation type handles it the
-same way, instead of only send_tlb_inval_ggtt_full() as done so far.
-
-The CT is also DISABLED across system suspend and runtime suspend. On
-resume from system suspend the GuC is reloaded with all TLBs invalid, so
-nothing is lost there either; user space and the MM kernel threads are
-frozen by then, so such a request is not expected anyway. A request
-issued while runtime suspended violates the PM rules and is still
-reported by the "Missing outer runtime PM protection" warning in
-xe_tlb_inval_fence_init().
-
-Fixes: db16f9d90c1d ("drm/xe: Split TLB invalidation code in frontend and backend")
-Cc: stable@vger.kernel.org # v6.18+
-Cc: Matthew Brost <matthew.brost@intel.com>
-Signed-off-by: Zongyao Bai <zongyao.bai@intel.com>
-Reviewed-by: Shuicheng Lin <shuicheng.lin@intel.com>
-Link: https://patch.msgid.link/20261116192220.3872267-2-zongyao.bai@intel.com
-Signed-off-by: Shuicheng Lin <shuicheng.lin@intel.com>
-(cherry picked from commit c17474e39028c7fb5cd6b2fb0f0413d07b1bf232)
+Assisted-by: LLM
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/message/sashiko-outbox-172627%40kernel.org
+Fixes: 016ccdb674b8 ("drm/xe/uapi: Reject coh_none PAT index for CPU cached memory in madvise")
+Signed-off-by: Matthew Auld <matthew.auld@intel.com>
+Cc: Alan Previn <alan.previn.teres.alexis@intel.com>
+Cc: Tejas Upadhyay <tejas.upadhyay@intel.com>
+Cc: <stable@vger.kernel.org> # v7.2+
+Reviewed-by: Matthew Brost <matthew.brost@intel.com>
+Reviewed-by: Tejas Upadhyay <tejas.upadhyay@intel.com>
+Link: https://patch.msgid.link/20261015103415.442931-2-matthew.auld@intel.com
+(cherry picked from commit 3be1bd59ced603d2e6a6ba9a4fe274308cea9965)
 Signed-off-by: Matthew Brost <matthew.brost@intel.com>
+Signed-off-by: Dave Airlie <airlied@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/xe/xe_guc_tlb_inval.c |   14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/xe/xe_vm_madvise.c |    5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
---- a/drivers/gpu/drm/xe/xe_guc_tlb_inval.c
-+++ b/drivers/gpu/drm/xe/xe_guc_tlb_inval.c
-@@ -31,12 +31,22 @@
- static int send_tlb_inval(struct xe_guc *guc, const u32 *action, int len)
- {
- 	struct xe_gt *gt = guc_to_gt(guc);
-+	int ret;
+--- a/drivers/gpu/drm/xe/xe_vm_madvise.c
++++ b/drivers/gpu/drm/xe/xe_vm_madvise.c
+@@ -659,11 +659,8 @@ int xe_vm_madvise_ioctl(struct drm_devic
+ 			err = -EINVAL;
+ 			goto free_vmas;
+ 		}
+-	}
  
- 	xe_gt_assert(gt, action[1]);	/* Seqno */
- 
- 	xe_gt_stats_incr(gt, XE_GT_STATS_ID_TLB_INVAL, 1);
--	return xe_guc_ct_send(&guc->ct, action, len,
--			      G2H_LEN_DW_TLB_INVALIDATE, 1);
-+	ret = xe_guc_ct_send(&guc->ct, action, len, G2H_LEN_DW_TLB_INVALIDATE, 1);
-+
-+	/*
-+	 * A disabled CT can't deliver the request, and the GuC is reloaded
-+	 * with all TLBs invalid before the CT is enabled again, so there is
-+	 * nothing left to invalidate. Report it as cancelled, like a stopped CT.
-+	 */
-+	if (ret == -ENODEV)
-+		return -ECANCELED;
-+
-+	return ret;
- }
- 
- #define MAKE_INVAL_OP_FLUSH(type, flush_cache)	((type << XE_GUC_TLB_INVAL_TYPE_SHIFT) | \
+-	if (args->type == DRM_XE_MEM_RANGE_ATTR_PAT) {
+-		if (!check_pat_args_are_sane(xe, &madvise_range,
+-					     args->pat_index.val)) {
++		if (!check_pat_args_are_sane(xe, &madvise_range, pat_index)) {
+ 			err = -EINVAL;
+ 			goto free_vmas;
+ 		}
 
 
