@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388275;
-	b=3Nc5VgRoYpFKx8WRm+5Qt6EXwwTBv+U7AsUsxt2zEy3zOU5sT1HdlD8qkHiUZuKeLYHV
-	 c/DeQzB/BZQMeqrA6cKypZZQc2NUPvW+GLrH6WRx0HVasxfuCQkaK0RH6RHYozY9JHmoL
-	 BUmOignL+Q//yMnjMzWG0yULvpt0SU+NsZQfsTRElL1uZlalsorGbIjCJCduAjnogbiri
-	 3ULvzEhhdkRWygnoA9s+4eQ9DX9D/Uv5uLyQ57dTS/O/E0Dhwpjcu6ytuA9gJ2T0Msys5
-	 /mqheR46QBo0W2wfuyaURW7JOoW0JNMXqY+a/DgorIzgXQDc9LR92it8bkL5KBODc0g==
+	t=1796388277;
+	b=31gQnn0ItWoqQajiElAsMU8dpKOPScQTuSVekaq+jnS+5sbK11rWN5T2rBkbMkGBILzF
+	 CHB98DlJPHk3dr9FFOwUyqSEo8Wh74RNN3WWOm2uhmRle/UD2E8nNwN862bef5q2Nhphd
+	 MA1k+OUW4jtsDP/HLunzsVJw0uU8NVyhhOJRtzmXZ7qkm9NIsCDi/bdt3cTrInnjgY/YS
+	 bLKb4FsDYHOVdYLSIJ7oNpEfQtyaA0f6q9Vy28YChSQXQ9ShP2kU4Hi7dDsBsF+S7y8xV
+	 ok2mgpkeqgsR0a/GFVp/SwDokAkMz5lrvyP1XiMizXQT+PRxogBMjhFaRrSj/q2q3fg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388275;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388277;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=K9qsiTwoLb6rzZ/X9T/OqfSzFjNktu+336vU6hSmgQI=;
-	b=pkcxzVZ10wG54RWV2fI4eVkeggifl71F5ay9eaGX0ad7tve0QNY22g3otjsSce0pNgKg
-	 LwzFp1pES4b2s9Z9BfI+0Jp3Ms+N37kiNsbrb87XgNU1D5KNaNpWkL2I+77oJNrB+m+m3
-	 GkgTJDhbMvPiAXJ6l1tRaQaagCHkZqZNnvU/0jH88nNNIiV9LwIfzcJ7YyjmJhUpdvDVX
-	 a+LHO5QtfBOtZ0G4o6TCthT39QvRHP00EqPM+fFboXDJJSL4SOEeHyvwcb5dzIo71dxNM
-	 35+B0SvVoAtGuQU24dBMaSVQsTWb4QmFWSN8BjfrGaq3vSLXq5pVaJVPStDFgOqigng==
+	bh=/5gLgBQySq2SGPCsoH5Km9fcVvE4M50sJLLzzIPW56M=;
+	b=N8jicHfWYbFkWRC9DpD35PAfZhApiGDogRrLv8RNtph77BBJkkMKzZVY/TFp3v8bezgp
+	 oXOppk3DZf5F963izPTeTu3llIqdjIUb7lvv3cZOyj0GMq8WroSerF6a4LOirdDA15jAp
+	 XDF4UHH2O4mhRQlFuLCi9pX9avh4ax9IH2SQiVAVYALxF772UpJMS6+ZvyWOm8eFVTad0
+	 BrD4uaCGL2RlgtrstKzbhN1Huvv7S8iqp8n73z8jbF8NYhUiLufB3onliadjk1Huyg6+Z
+	 0sJmS4kdoVyOO/aD6aBmjF3eiLyq0P2qJYSIdr8dE1wUTykg5yUS+aG5JP1I8J4DbQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="anAu/nCw";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DKfaFNIq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70677606A32C;
-	Fri,  4 Dec 2026 12:44:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 565B6606A32C;
+	Fri,  4 Dec 2026 12:44:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=anAu/nCw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D8941F00897;
-	Fri,  4 Dec 2026 12:44:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DKfaFNIq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A7141F00897;
+	Fri,  4 Dec 2026 12:44:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388274;
-	bh=K9qsiTwoLb6rzZ/X9T/OqfSzFjNktu+336vU6hSmgQI=;
+	s=korg; t=1796388276;
+	bh=/5gLgBQySq2SGPCsoH5Km9fcVvE4M50sJLLzzIPW56M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=anAu/nCwmHxa3/8JBkHpRjhVMAzNXwQWNw8SaQDVQiIiFTBfW1vg7cX7QyVcjJXTq
-	 g6CoHpWL9uDwIbRkeigK38rOdrl9qeP2VHcUcT6tLaByhpBJHteDr8zSW8xDSDqWvR
-	 BbSmEH0LqbZkwI4AjZuV9LjQ40jiNiMmBd/t4BmY=
+	b=DKfaFNIqICirUHU26pvazYTCFhTPNphUeFj/00QKmqab/Qv5WV4G6lYRFB3T9Kp6J
+	 qzkVss0ONC9L7K+xGUcWGNPIy9evIID+fdPuC5xhW+5SI6nazpitmnioQmHUvoQDqk
+	 bTkW/givWITd/lS5KzHQZ9FFe95lFUs0vYyw2T3E=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Subject: [PATCH 6.1 0553/1059] gpio: sodaville: fix use-after-free bug when registering the irqchip
-Date: Fri,  4 Dec 2026 19:01:24 +0900
-Message-ID: <20261204100658.511936437@linuxfoundation.org>
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Yifan Zhang <yfzhang23@stu.pku.edu.cn>,
+	Paulo Alcantara <pc@manguebit.org>
+Subject: [PATCH 6.1 0554/1059] smb: client: bound invalid NTLMSSP signature diagnostic
+Date: Fri,  4 Dec 2026 19:01:25 +0900
+Message-ID: <20261204100658.538679811@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -67,44 +68,51 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+From: Yifan Zhang <yfzhang23@stu.pku.edu.cn>
 
-commit ab9102375b7c77e0c4d33c7594e514454dc9f2b3 upstream.
+commit 0584b02669c3e76188097174b4f25ed13723e94c upstream.
 
-In sdv_register_irqsupport(), if irq_domain_create_legacy() fails during
-device probing, a generic IRQ chip is left registered in the global gc_list
-while its underlying memory is freed, leading to a use-after-free. Use
-the managed variant of irq_setup_generic_chip() to ensure that the chip
-gets unregistered before the memory it uses is freed.
+The NTLMSSP Signature field is an eight-byte binary value and need not be
+NUL-terminated. decode_ntlmssp_challenge() prints it with %s on the
+signature-mismatch path, so the diagnostic can continue beyond the received
+blob until it encounters a zero byte.
 
+KASAN reports:
+
+  BUG: KASAN: slab-out-of-bounds in string
+  Read of size 1
+  string
+  vsnprintf
+  _printk
+  decode_ntlmssp_challenge
+
+Print the fixed-width field with the bounded hexadecimal format.
+
+The patched kernel reaches the invalid-signature path and returns -EINVAL
+without a KASAN report.
+
+Fixes: 0b3cc858003b ("[CIFS] NTLMSSP reenabled after move from connect.c to sess.c")
+Reviewed-by: Namjae Jeon <linkinjeon@kernel.org>
+Signed-off-by: Yifan Zhang <yfzhang23@stu.pku.edu.cn>
 Cc: stable@vger.kernel.org
-Fixes: 9381fc5d655d ("gpio: sodaville: Convert to use managed functions pcim_* and devm_*")
-Closes: https://sashiko.dev/#/bug/linux-2f7ac8b6-5034-4ff1-9afa-5700ff44e3e9
-Reviewed-by: Linus Walleij <linusw@kernel.org>
-Link: https://patch.msgid.link/20261105-gpio-sodaville-use-after-free-v1-1-f572f40feedd@oss.qualcomm.com
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Signed-off-by: Paulo Alcantara <pc@manguebit.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpio/gpio-sodaville.c |    9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ fs/smb/client/sess.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
---- a/drivers/gpio/gpio-sodaville.c
-+++ b/drivers/gpio/gpio-sodaville.c
-@@ -165,9 +165,12 @@ static int sdv_register_irqsupport(struc
- 	ct->chip.irq_eoi = irq_gc_eoi;
- 	ct->chip.irq_set_type = sdv_gpio_pub_set_type;
+--- a/fs/smb/client/sess.c
++++ b/fs/smb/client/sess.c
+@@ -937,8 +937,8 @@ int decode_ntlmssp_challenge(char *bcc_p
+ 	}
  
--	irq_setup_generic_chip(sd->gc, IRQ_MSK(SDV_NUM_PUB_GPIOS),
--			IRQ_GC_INIT_MASK_CACHE, IRQ_NOREQUEST,
--			IRQ_LEVEL | IRQ_NOPROBE);
-+	ret = devm_irq_setup_generic_chip(&pdev->dev, sd->gc,
-+					  IRQ_MSK(SDV_NUM_PUB_GPIOS),
-+					  IRQ_GC_INIT_MASK_CACHE, IRQ_NOREQUEST,
-+					  IRQ_LEVEL | IRQ_NOPROBE);
-+	if (ret)
-+		return ret;
- 
- 	sd->id = irq_domain_add_legacy(pdev->dev.of_node, SDV_NUM_PUB_GPIOS,
- 				sd->irq_base, 0, &irq_domain_sdv_ops, sd);
+ 	if (memcmp(pblob->Signature, "NTLMSSP", 8)) {
+-		cifs_dbg(VFS, "blob signature incorrect %s\n",
+-			 pblob->Signature);
++		cifs_dbg(VFS, "%s: blob signature incorrect: %8phN\n",
++			 __func__, pblob->Signature);
+ 		return -EINVAL;
+ 	}
+ 	if (pblob->MessageType != NtLmChallenge) {
 
 
