@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386547;
-	b=aP6q576Z4aN9eT3y9sI0prIGdQ9xmaF4MBLhM+PD9WXdRGum4I6NZwEF2VjyZiVZAPsa
-	 nJLLYQx6BfTX0/OjOmEmv/pXNd+VBttOwgLc6UWu6xpBObSGSQkEHWCe73SxkxooY6ifl
-	 DdDS8cHVzPSLuitDIf9XS37GD3/dt20WpT30ZkzjtFQJXVBrUiYut3O1jWB9dHRVEXsrQ
-	 40RGLTuMxG3BtF/NVqAUbe4E7RgSJEvamCtmB+erm9UUnhO2ppMPetUahI609Com3VEdK
-	 TYGU3VQ4XoAVmTdTZu02cNsp8/iACi+4P98TZYybxo7NIkPfV7wxzV10lyOHQSI9esA==
+	t=1796386549;
+	b=ZNbieYAJKj+ny+LqOEZTfF0EL1bFDlVOYmKkHnJ+1nwNxp9QkPPt25BmAwmpwMNSQzGU
+	 p3XEvrUpk97MISJuMSuAUexQZGu4UCp5fo04kpp943FUqTOPf8iwOqA06GkZtWFRJDWkO
+	 YdvAjLEp9R5S2+RzhZ+1GOFlfdsA25BbsSJ/1Iw6Re7fDIKppLN1AxDXHIHj4L3r410Sx
+	 fy7MvBweobcFrxJX1XOz+mhJ72Fn1SL2X6Fv27LmTlMiBQqD2xOEoocuXZDN9hkGfYSkd
+	 QhKBy9u3cYfYZ5ydD3ogt+KNJZjjDrGcKNnnzjMXJ6k+ZDh6MXYPLdtfQhrp94sCTBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386547;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386549;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=fq71mwjzokx2vQTWPwTSgRAOwpZuS+/fEd8UQXgiVRk=;
-	b=Qv1eY+YtFUKwEZCmyWgtJWsfy8l5GJFA7JItO74hmGa28Iveq1BOvFOSpelwaC71nC+H
-	 g6RQvWTssS3CqWZ46CD6AsAMMHE8RDTb1WFWmE9fdUnmZDm4WahSkE9nICkXITF16qK2t
-	 Tzw6dUYrxZ8MR8HJ8YhaEXIz+c5jNObzi6NVc6T3iMqigyPCG86zcJlW2+UVQUC6xliPF
-	 oMP8hHoOMnRnxkmph6pBq8domUh2PS/+xuAlM15KLzZ1pLwraDqPmr32ldDJg9pyu9Jnw
-	 TyTnEQ0wRBYTI3FSd0J72S+Hsle6vT1T+hxP/C6W7NT+WvSvKhC3IieqfM+ldNzeNDg==
+	bh=fIOssVF3YjNqFky6ZrtTiQQGh/5cVshanW+LORvJJ7E=;
+	b=dQafBq3o6T3NE/MIaIo4KlFCqaMlNN0rMRwfKJWLc1kciFQ6CKhQr2kUwm6AzY2XQWs0
+	 sWcIQG8KkKWoHpLnuipsobMnf7f0rm7lSGvSp+1UKcfWxhhqgVChaH3gJQPYuswsjXK5u
+	 +jijWpG7FIkBphjPjNhdWbJI9mmRi6UW8Gce6Q+FKmwFi5ToRlwMR2zpWa+KFpIsD+bae
+	 ztu5zbD5uRlXHZLRdacdWC0HChtxUosNI8+hM01tNUYoxybjLP7FVTBTtejSponajO13J
+	 09p0TMFRHVLtNR+jir99EB2iWkQNcpOffyhvh4mVY2tVpUrFzJSRhoU5tQ3D5unCyaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PgPMzJMx;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pJSToQvM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F962606A322;
-	Fri,  4 Dec 2026 12:15:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3B8D606A322;
+	Fri,  4 Dec 2026 12:15:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PgPMzJMx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D5ED91F000C2;
-	Fri,  4 Dec 2026 12:15:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pJSToQvM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B5801F000C2;
+	Fri,  4 Dec 2026 12:15:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386547;
-	bh=fq71mwjzokx2vQTWPwTSgRAOwpZuS+/fEd8UQXgiVRk=;
+	s=korg; t=1796386549;
+	bh=fIOssVF3YjNqFky6ZrtTiQQGh/5cVshanW+LORvJJ7E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PgPMzJMxqvG+pV3zuI7eSCNHcSIwoFwEnW6bqtYNl+6ru43T4mqMXxTuTi56AMD0N
-	 21yzRsdwnoYjGB8gF3VEwSQArOPWPvKO+dU81il1zd1uKwxKnI7HNJMDV3DAMKtRvQ
-	 +x/YfpY3i8GPkwpnksE5ReO9r+aKzayG4LaDOmhQ=
+	b=pJSToQvMEZ32DupBlFgwcVwqDtJbDS3rSeyCR2/Diw11K3WadphIfCX04QPzzO1wk
+	 xg+LO/klX+9y7xfABavqbMFC09EA4/WfDhHOapom6AdFnKY3kUacBQkBgPlNh3puZ0
+	 7TkgDmZByMI6sZlzy2y1jsgzFt9T4keN/d4qRQyY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kees Cook <kees@kernel.org>,
-	Ben Cressey <ben@cressey.dev>,
-	Catalin Marinas <catalin.marinas@arm.com>
-Subject: [PATCH 6.6 1009/1167] arm64: kexec: use a typed entry to fix kCFI oops
-Date: Fri,  4 Dec 2026 19:07:16 +0900
-Message-ID: <20261204100728.489307815@linuxfoundation.org>
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>,
+	YuanZhe Liu <25031212351@stu.xidian.edu.cn>,
+	Ruben Wauters <rubenru09@aol.com>
+Subject: [PATCH 6.6 0983/1167] drm/gud: avoid divide error in gud_stats_debugfs
+Date: Fri,  4 Dec 2026 19:06:50 +0900
+Message-ID: <20261204100727.804509128@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,137 +69,58 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ben Cressey <ben@cressey.dev>
+From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
 
-commit b059e957d07b3cab92eef4656988244043f5769a upstream.
+commit 431c2dffd2b7c1240a6e579f0c74104cd2e17329 upstream.
 
-An arm64 Linux kernel built with CONFIG_CFI=y oopses after "Bye!" on
-every kexec that relocates the image. Crash images load in place and are
-not affected. The oops reproduces under QEMU:
+gud_stats_debugfs() computes the compression ratio by dividing the
+accumulated uncompressed length by stats_actual_length. That counter is
+zero until the first framebuffer flush has completed, so reading the
+stats debugfs file on a display which negotiates LZ4 compression raises
+a divide error before any frame has been sent. The wrap-around reset in
+gud_flush_rect() also clears the counter for a moment, which a
+concurrent read can observe.
 
- Unable to handle kernel paging request at virtual address 00000000544bfffc
- pc : machine_kexec+0x104/0x274
- Code: d5182008 d5033fdf aa1303e0 f9418a68 (b85fc110)
+Copy the counter into a local variable and skip the ratio computation
+when it is zero.
 
-b85fc110 is "ldur w16, [x8, #-4]", the kCFI check's load of the type
-hash in front of the callee. Commit efc2d0f20a9d ("arm64: kexec: keep
-MMU enabled during kexec relocation") made machine_kexec() call the
-control page's copy of arm64_relocate_new_kernel() indirectly, while
-TTBR0 maps only that page. The copy starts at the page's first byte, so
-the load faults. SYM_CODE_START() also gives the routine no hash.
-
-SYM_TYPED_FUNC_START() emits the hash inside .kexec_relocate.text, and
-machine_kexec_post_load() already copies that whole section, at most
-4 KiB, to the page's start, so the mapped page holds both hash and
-entry.
-
-The ASSERT from commit dc4824faa265 ("arm64: avoid executing padding
-bytes during kexec / hibernation") kept the entry first, since C
-branched to the page's start. Relax it, so the entry need only be in the
-section.
-
-Fix by typing the routine with SYM_TYPED_FUNC_START() and a C prototype,
-and entering the copy at the symbol's offset in the section.
-
-The code is Kees Cook's, as posted in review, with two comments and the
-ASSERT message reworded.
-
-An LLM diagnosed the oops.
-
-Fixes: efc2d0f20a9d ("arm64: kexec: keep MMU enabled during kexec relocation")
+Fixes: 40e1a70b4aed ("drm: Add GUD USB Display driver")
 Cc: stable@vger.kernel.org
-Suggested-by: Kees Cook <kees@kernel.org>
-Link: https://lore.kernel.org/linux-arm-kernel/202609241804.BB23BF10@keescook/
-Signed-off-by: Ben Cressey <ben@cressey.dev>
-Signed-off-by: Catalin Marinas <catalin.marinas@arm.com>
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+Acked-by: Ruben Wauters <rubenru09@aol.com>
+Link: https://patch.msgid.link/20261029073311.14556-1-25031212351@stu.xidian.edu.cn
+Signed-off-by: Ruben Wauters <rubenru09@aol.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/arm64/include/asm/kexec.h      |    2 ++
- arch/arm64/kernel/machine_kexec.c   |    7 +++++--
- arch/arm64/kernel/relocate_kernel.S |   11 +++++++----
- arch/arm64/kernel/vmlinux.lds.S     |    5 +++--
- 4 files changed, 17 insertions(+), 8 deletions(-)
+ drivers/gpu/drm/gud/gud_drv.c |   13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
---- a/arch/arm64/include/asm/kexec.h
-+++ b/arch/arm64/include/asm/kexec.h
-@@ -100,6 +100,8 @@ void cpu_soft_restart(unsigned long el2_
- 		      unsigned long arg0, unsigned long arg1,
- 		      unsigned long arg2);
+--- a/drivers/gpu/drm/gud/gud_drv.c
++++ b/drivers/gpu/drm/gud/gud_drv.c
+@@ -343,10 +343,17 @@ static int gud_stats_debugfs(struct seq_
+ 	seq_puts(m, "\n");
  
-+void arm64_relocate_new_kernel(struct kimage *kimage);
+ 	if (gdrm->compression) {
++		u64 actual_length = gdrm->stats_actual_length;
+ 		u64 remainder;
+-		u64 ratio = div64_u64_rem(gdrm->stats_length, gdrm->stats_actual_length,
+-					  &remainder);
+-		u64 ratio_frac = div64_u64(remainder * 10, gdrm->stats_actual_length);
++		u64 ratio, ratio_frac;
 +
- int machine_kexec_post_load(struct kimage *image);
- #define machine_kexec_post_load machine_kexec_post_load
- #endif
---- a/arch/arm64/kernel/machine_kexec.c
-+++ b/arch/arm64/kernel/machine_kexec.c
-@@ -149,9 +149,12 @@ int machine_kexec_post_load(struct kimag
- 	kimage->arch.ttbr1 = __pa(trans_pgd);
- 	kimage->arch.zero_page = __pa_symbol(empty_zero_page);
++		if (!actual_length) {
++			seq_puts(m, "Compression ratio: n/a\n");
++			return 0;
++		}
++
++		ratio = div64_u64_rem(gdrm->stats_length, actual_length, &remainder);
++		ratio_frac = div64_u64(remainder * 10, actual_length);
  
-+	/* Copy the whole section: a kCFI hash may precede the entry point */
- 	reloc_size = __relocate_new_kernel_end - __relocate_new_kernel_start;
- 	memcpy(reloc_code, __relocate_new_kernel_start, reloc_size);
--	kimage->arch.kern_reloc = __pa(reloc_code);
-+	kimage->arch.kern_reloc = __pa(reloc_code) +
-+		((unsigned long)arm64_relocate_new_kernel -
-+		 (unsigned long)__relocate_new_kernel_start);
- 	rc = trans_pgd_idmap_page(&info, &kimage->arch.ttbr0,
- 				  &kimage->arch.t0sz, reloc_code);
- 	if (rc)
-@@ -206,7 +209,7 @@ void machine_kexec(struct kimage *kimage
- 		restart(is_hyp_nvhe(), kimage->start, kimage->arch.dtb_mem,
- 			0, 0);
- 	} else {
--		void (*kernel_reloc)(struct kimage *kimage);
-+		typeof(arm64_relocate_new_kernel) *kernel_reloc;
- 
- 		if (is_hyp_nvhe())
- 			__hyp_set_vectors(kimage->arch.el2_vectors);
---- a/arch/arm64/kernel/relocate_kernel.S
-+++ b/arch/arm64/kernel/relocate_kernel.S
-@@ -8,6 +8,7 @@
-  * Pasha Tatashin <pasha.tatashin@soleen.com>
-  */
- 
-+#include <linux/cfi_types.h>
- #include <linux/kexec.h>
- #include <linux/linkage.h>
- 
-@@ -32,11 +33,13 @@
-  * new image to its final location.  To assure that the
-  * arm64_relocate_new_kernel routine which does that copy is not overwritten,
-  * all code and data needed by arm64_relocate_new_kernel must be between the
-- * symbols arm64_relocate_new_kernel and arm64_relocate_new_kernel_end.  The
-- * machine_kexec() routine will copy arm64_relocate_new_kernel to the kexec
-+ * symbols __relocate_new_kernel_start and __relocate_new_kernel_end.  The
-+ * machine_kexec_post_load() routine will copy that whole region to the kexec
-  * safe memory that has been set up to be preserved during the copy operation.
-+ *
-+ * Called indirectly by machine_kexec(), this routine needs a kCFI type hash.
-  */
--SYM_CODE_START(arm64_relocate_new_kernel)
-+SYM_TYPED_FUNC_START(arm64_relocate_new_kernel)
- 	/*
- 	 * The kimage structure isn't allocated specially and may be clobbered
- 	 * during relocation. We must load any values we need from it prior to
-@@ -97,4 +100,4 @@ SYM_CODE_START(arm64_relocate_new_kernel
- 	mov	x2, xzr
- 	mov	x3, xzr
- 	br	x28				/* Jumps from el1 */
--SYM_CODE_END(arm64_relocate_new_kernel)
-+SYM_FUNC_END(arm64_relocate_new_kernel)
---- a/arch/arm64/kernel/vmlinux.lds.S
-+++ b/arch/arm64/kernel/vmlinux.lds.S
-@@ -384,6 +384,7 @@ ASSERT(swapper_pg_dir - tramp_pg_dir ==
- ASSERT(__relocate_new_kernel_end - __relocate_new_kernel_start <= SZ_4K,
-        "kexec relocation code is bigger than 4 KiB")
- ASSERT(KEXEC_CONTROL_PAGE_SIZE >= SZ_4K, "KEXEC_CONTROL_PAGE_SIZE is broken")
--ASSERT(__relocate_new_kernel_start == arm64_relocate_new_kernel,
--       "kexec control page does not start with arm64_relocate_new_kernel")
-+ASSERT(arm64_relocate_new_kernel >= __relocate_new_kernel_start &&
-+       arm64_relocate_new_kernel < __relocate_new_kernel_end,
-+       "kexec relocation code does not contain arm64_relocate_new_kernel")
- #endif
+ 		seq_printf(m, "Compression ratio: %llu.%llu\n", ratio, ratio_frac);
+ 	}
 
 
