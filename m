@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380613;
-	b=L0rwnWObSaDhjZwrBY8KH57AQBeN7PwSUi+hm9rqsByO9Rlv2KIgiEctMHYchi8ta72i
-	 kU0MoBrXxHLEXYrsmjwPNX44L42/4CTFfXf9BZmwE51VjnfgtfEuHfGgixRnum2sT7B7u
-	 ROd1CTbxO+SAJJ05Bdh/U/+8KIaVyWhO8UTvKF2jeCeuxMpX+6aIHtPJYU5SkxIN8AO4P
-	 hQodB7L3gRRsEX0GNzEqTl8oW0ETb7oehvQPmwRXKuVDuv2UZ8aajzNrqXhycU+J1s84A
-	 TVD7c5OsPV7pYyXtf9fmHs6214qlRpvigxwyGx8UGH2kS0SrKkC0M0wjXvBWRocnqqg==
+	t=1796380616;
+	b=ZxlkJsplFnk3PnK0iVXOVWTG/UDDzOdXeEFC3dvk8HXN4NBD6f7kYGia6ZLc7UZhsYAC
+	 naSqiPzNSepRS5Fsj5ho6OOIg+Q3shBPQ0Bl5MWbFJhX1VMldFQ/O645laicOoKoom4ZK
+	 +QIxU+fEEbn3cdxYXsTExBHrP7kHxYf+utKk1IqaCgcK9cNvd+0CVXmAzbAFBjP/pWcZC
+	 X1NzDGzcET9rxkcZTBLld+4RnxUqfY6oJ3mew05503hdps1kOeZIDsgWQC/SWi9E11EXe
+	 8Mv2NmOQkjPjFrlduTlxdHCYApkXg1gyBrPlNZJwVy2CoLR/lhZcbLCISoAK00pFuvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380613;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380616;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=9+UMU3WVKrhZD170Snr4d3RBycIn8V4cXda6UE/rXy8=;
-	b=yTT6ZkhrPA3PUxFl8PaAYR9QWEykWFzJaeB2NrK9u0HvlDDdLWhshJCD+xiJ+FXKBGty
-	 7OJEzz5uizMUJ2XzcwwBM2dXezjYCwSb1j3JlcKS79rinBV/iCzaG71rp7ai6tpvXnZG9
-	 9avm8VsNZENRSMqUDYfPzHsBIFCx3cR7MtwNPBujSRElz6XPbTNTj95MPlO8/y65+JHP/
-	 MtNSQpYnHja1Eex2DUZbtWe/9wC8V6EhOTUJoVYu8bQZZjdiMv5dbiaATmlMVjbqH4745
-	 YQoh/EAtPQR5ywl16D5vNBpBRMMyiMPgr47ryRftHgmoEPNQvE1pZ85+chQx1XbM58g==
+	bh=jvnEi1N/c7YrdIH8SLd4NvwoeeGLh61K9dtbM9ltaQY=;
+	b=W2W3zoa1PfnEweWs+sWC6MPpFxhEcY4EQfQxE/Gi0BwnTqpVh9KXqSUrCbm9k5YGX8gx
+	 YGFtlaOtf3PMdHN3+R27mNQ0iaHnArwdlQfAVaMhIQSxPXtR+u7o/bu6VK2H+X4aIIsB+
+	 8yMAQE8BfOUcLoGQ0Bj424HKPOdG9BXN2qJE+eda09/kN4nBvhzPHmIPKDRv3msKterWV
+	 MU2o+FsycP1KJNpFb9hIAfLc8S+W3Dg5fZ2PkP9j0XnogA/q2PZ9g8fcqd8OrTuGPktKk
+	 4HGYOthZfWEbxesp9NJzkesIyOB5tJQfHTIfm7rahkQoNhbis21XF4MVnfJ25IHq5Yg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DW0dWVHy;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hTxRM6c2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C62F6606A681;
-	Fri,  4 Dec 2026 10:36:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21AC1606A682;
+	Fri,  4 Dec 2026 10:36:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DW0dWVHy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41F001F000C2;
-	Fri,  4 Dec 2026 10:36:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hTxRM6c2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B2691F000CE;
+	Fri,  4 Dec 2026 10:36:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380613;
-	bh=9+UMU3WVKrhZD170Snr4d3RBycIn8V4cXda6UE/rXy8=;
+	s=korg; t=1796380616;
+	bh=jvnEi1N/c7YrdIH8SLd4NvwoeeGLh61K9dtbM9ltaQY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DW0dWVHyNCkAeVdduCVx1BiwkKWcuAZW26ijFEjGKFmr8OwAfZRbczyJPANWowJiT
-	 d1bdOIBCSfp7Fulu9+nQjaWy7gyPd4NT80YAx6iMA9RqKuKWmtCiN4r87N21FMqj18
-	 VwoVhbr+5AkriOwiYDdIBPYBO0D11h+8vzBxD50Q=
+	b=hTxRM6c28s+6z8wPEXgtgI0hJE7drV6mZSI6UZ6CspII+thUP8F2oybO8/DYNvVa6
+	 gJq8x//GD4FszELdZBBb/hiHAhCMEe8KTEeqCg3OM60u1eGkYWrwbqp2/n90wXIK0e
+	 1E0qCQby1NiHyu+l9YNEVdogQTMjg1oV2J6ecI3o=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Mika Kahola <mika.kahola@intel.com>,
-	Imre Deak <imre.deak@intel.com>,
-	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
-Subject: [PATCH 7.3 348/742] drm/i915/ptl+: Fix TypeC detection for eDP on port B
-Date: Fri,  4 Dec 2026 19:03:32 +0900
-Message-ID: <20261204100644.311791517@linuxfoundation.org>
+	John Williams <porschemad911@gmail.com>,
+	Shigeaki Asai <y-asai.0816@docomonet.jp>,
+	Neil Armstrong <neil.armstrong@linaro.org>
+Subject: [PATCH 7.3 349/742] drm/meson: encoder_dsi: load ENCL gamma table while ENCL is disabled
+Date: Fri,  4 Dec 2026 19:03:33 +0900
+Message-ID: <20261204100644.341021835@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -68,59 +68,64 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Imre Deak <imre.deak@intel.com>
+From: Shigeaki Asai <y-asai.0816@docomonet.jp>
 
-commit b8c29d1e64a712decce01e3671bf7e6ec6bd70a0 upstream.
+commit 0cb7f6d9e4b1d0a411b628ccf78695ad41c66570 upstream.
 
-On PTL+ platforms with eDP on TypeC, port B's DDI is connected to a C20
-TypeC PHY. Identify PHY B as TypeC and map port B to TC_PORT_1 when eDP
-TypeC support is enabled.
+meson_encoder_dsi_atomic_enable() programmed the ENCL gamma LUT right
+after meson_venc_mipi_dsi_mode_set(), i.e. while the ENCL timing
+generator was already running (ENCL_VIDEO_EN=1). Writing the LUT
+during active video stalls the hardware: L_GAMMA_CNTL_PORT
+WR_RDY/ADR_RDY deassert and the ENCL line counter (ENCL_INFO_READ)
+freezes, so every remaining write times out (~8s total at boot) and
+the panel ends up with a corrupted gamma table (wrong colors).
 
-Closes: https://gitlab.freedesktop.org/drm/xe/kernel/-/issues/9196
-CC: stable@vger.kernel.org # 6.14+
-Reviewed-by: Mika Kahola <mika.kahola@intel.com>
-Signed-off-by: Imre Deak <imre.deak@intel.com>
-Link: https://patch.msgid.link/20261029113017.618286-7-imre.deak@intel.com
-(cherry picked from commit 20e3d954f70486bf14000fc1a6dac7c34e6e4f07)
-Signed-off-by: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
+Instrumented boots on the ODROID-GO Ultra (S922X) show:
+
+  failing:  start: VIDEO_EN=1 INFO 0000001a->002d0000 GAMMA_CNTL=00000030
+            stall: INFO 002d0000->002d0000 GAMMA_CNTL=00000000
+            (VID_CLK_CNTL2 / VIID_CLK_CNTL / VIID_CLK_DIV unchanged,
+             i.e. the ENCL clock is still running)
+  fixed:    start: VIDEO_EN=0 INFO 00000000->00000000 GAMMA_CNTL=00000030
+            no stall, no timeout
+
+Whether it failed depended only on timing, which is why enabling
+lock debugging (LOCKDEP etc.) appeared to "fix" it most of the time.
+It happens regardless of the bootloader (mainline or Hardkernel vendor
+U-Boot).
+
+The function already writes ENCL_VIDEO_EN=0 right afterwards before
+re-enabling the encoder, so simply move meson_encl_load_gamma() after
+that write. This matches the order used by the vendor U-Boot's own LCD
+driver, which never times out.
+
+Tested on the ODROID-GO Ultra with mainline U-Boot: 5 cold boots +
+3 warm reboots, no timeouts, correct colors, LOCKDEP disabled.
+
+Fixes: 42dcf15f901c ("drm/meson: add DSI encoder")
+Cc: stable@vger.kernel.org
+Tested-by: John Williams <porschemad911@gmail.com>
+Signed-off-by: Shigeaki Asai <y-asai.0816@docomonet.jp>
+Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
+Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
+Link: https://patch.msgid.link/20261004-meson-gamma-v1-1-6347558e2bb3@docomonet.jp
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/i915/display/intel_display.c |   11 +++++++++++
- 1 file changed, 11 insertions(+)
+ drivers/gpu/drm/meson/meson_encoder_dsi.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/drivers/gpu/drm/i915/display/intel_display.c
-+++ b/drivers/gpu/drm/i915/display/intel_display.c
-@@ -1843,6 +1843,11 @@ bool intel_phy_is_combo(struct intel_dis
- 		return false;
- }
+--- a/drivers/gpu/drm/meson/meson_encoder_dsi.c
++++ b/drivers/gpu/drm/meson/meson_encoder_dsi.c
+@@ -65,9 +65,9 @@ static void meson_encoder_dsi_atomic_ena
+ 	/* ENCL clock setup is handled by CCF */
  
-+static bool intel_phy_is_edp_on_tc(struct intel_display *display, enum phy phy)
-+{
-+	return DISPLAY_RUNTIME_INFO(display)->edp_typec_support && phy == PHY_B;
-+}
-+
- /*
-  * This function returns true if the DDI port respective to the PHY enumeration
-  * is a Type-C capable port.
-@@ -1863,6 +1868,9 @@ bool intel_phy_is_tc(struct intel_displa
- 	if (display->platform.dgfx)
- 		return false;
+ 	meson_venc_mipi_dsi_mode_set(priv, &crtc_state->adjusted_mode);
+-	meson_encl_load_gamma(priv);
  
-+	if (intel_phy_is_edp_on_tc(display, phy))
-+		return true;
-+
- 	if (DISPLAY_VER(display) >= 13)
- 		return phy >= PHY_F && phy <= PHY_I;
- 	else if (display->platform.tigerlake)
-@@ -1909,6 +1917,9 @@ enum phy intel_port_to_phy(struct intel_
-  */
- enum tc_port intel_port_to_tc(struct intel_display *display, enum port port)
- {
-+	if (intel_phy_is_edp_on_tc(display, intel_port_to_phy(display, port)))
-+		return TC_PORT_1;
-+
- 	if (DISPLAY_VER(display) >= 12)
- 		return TC_PORT_1 + port - PORT_TC1;
- 	else
+ 	writel_relaxed(0, priv->io_base + _REG(ENCL_VIDEO_EN));
++	meson_encl_load_gamma(priv);
+ 
+ 	writel_bits_relaxed(ENCL_VIDEO_MODE_ADV_VFIFO_EN, ENCL_VIDEO_MODE_ADV_VFIFO_EN,
+ 			    priv->io_base + _REG(ENCL_VIDEO_MODE_ADV));
 
 
