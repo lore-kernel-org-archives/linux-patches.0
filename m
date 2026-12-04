@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387559;
-	b=ji+twxxJ+HngOMd8FFoU+bejZYxgkz36Hc+nOeSQWkRPEDFoorbVGiB7+hsXuun8UCSb
-	 p2clguM5ErlthHAEZp9Z7nZft3MYYKD4kUxgjFymL2MaO4+cWDtGdlZn33j0CDnLXdFMe
-	 oOm07i1WjmDB1It+1YlVDhNRhVfSD2or6A/In8ZOCjSKi+YAXbJdF5Fwvaib5eb+rBZwr
-	 /xhgkuLbft+w6seNv/s5zMIrZZBr3LHzbtRHLzlMzvFW21ygEZKlIkOW4Xsw5oG15VfY5
-	 XjBaHuE9XorU6QIHrCFt09hUluNaOdkErFKIZbFvawOBG2dXpjWDlWPXnhTHY5HeDNA==
+	t=1796387562;
+	b=X+x2aUm1RWyBbMTmjSp3rxceGQ38iPP62DNyQKhOsndPigy7jtbIEOTkkZBqChIO//9q
+	 sfI4Osm/lerUHhfVToA+I2RjWeIKH1bKFttakF2vUfCLhIozZBpQ82lMu2ZvueRLOj+88
+	 hUT6jDdcx2PrHgNUbIjHX55PGq8H+QHbxm3wQZFdZQmplQpUh9jJzr1TkV7IASjdBvqDc
+	 WeqK97gIfVzdBT66swwRWWy5Mlo9nCvKRpi73BvfVyRzQLL8auFbkw+33Wfw8nc9pUY0k
+	 hyDy1AR6ag1+l3F6MBeKfVP8T3Xl7AELnt46/YJU0e2epKID5RnAp6YFM5pP0+z58XA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387559;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387562;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ReZdgq5cbKCN/fFcPL8XScByoGRgJ18ZfjR2LyoD0oA=;
-	b=FrG0l/hnDwh2mcgyGFAZreNZ0yggnIro4CRCPPsc+6/QN04DTkwiU1k7iaDU2lY+2hsm
-	 hOOGFeU6JBBiNfzqNYrExkIJ9HGQXlS2LcxnIxPbczYU00h7twq7+EolD3GjhDsrMibSZ
-	 DHvVHtlQBB/B2wLBOa4V4R6xRiQUnC/ADe6Tk57dL+9Uo9vxB9H7K5VOsl1biI3PWCENC
-	 HfSTFMOiG5qrkbrJnbpeZMHmCSIO6eml0Mn4G5cX0afcilyVuko0WJ1kBnjPxILg1WAit
-	 3ecdZs+iHFXQM65tjiGxAD3WLC5a1KCG8QAobunhIHWidt7m+Ka99Q/pa7Zt9Sjs15g==
+	bh=YZpAuPAA7m4tFAf7hEKL2BJOjEAR/BKvn6PyXcnJJBk=;
+	b=tkOPNSuBxwO2IyRKISA/UyTD01JWGcH9Xbl5/nDNeJ74nOS5IJw0QpVdmditaKlxoIdv
+	 YaUZmEZk1+QFKcRPzbgyUlVS+9JkC55uo1xm4rM/WCMRbpoHW5M1RohwG+0hhE26CuLOY
+	 PG2U1YuMDQYrGfBUSf1yIH7rd9/mlxctK0+LBJZljgF8kOdl1hEJZyhBFajErQpdSWHwc
+	 4mqG4zCkFl5huBsV2KNpSnfRkZuPnCSbLmoa3k8iIyvvgOrLP6EV7pY+zOaxRu40cO0qQ
+	 N09ZGQKVFVvPyDgV/Cbe86zw/8wklxIXABUi+7FKoG6er/J83eNM6fSb6xVzR8DSsdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=prF38Mwg;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=x6uI0GC6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0738606A322;
-	Fri,  4 Dec 2026 12:32:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5880B606A322;
+	Fri,  4 Dec 2026 12:32:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=prF38Mwg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27FE91F000C2;
-	Fri,  4 Dec 2026 12:32:39 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=x6uI0GC6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C72361F000C2;
+	Fri,  4 Dec 2026 12:32:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387559;
-	bh=ReZdgq5cbKCN/fFcPL8XScByoGRgJ18ZfjR2LyoD0oA=;
+	s=korg; t=1796387562;
+	bh=YZpAuPAA7m4tFAf7hEKL2BJOjEAR/BKvn6PyXcnJJBk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=prF38MwgA8bzSk+DOqdhffahkx4B35C2Tc5ywDqPd0NIdDXe89uiEY6j0yz/YMgHF
-	 QL67XPgD3krNwsXbo9mrEtzA/3iuz826vmoXxYQAaIoaeaIdjkPZF4yckA0dgRyyUl
-	 Ciy18SrEVuBPZXNg7ShDoJAub3OmjdCL6xY8p1sw=
+	b=x6uI0GC6xV/K9YCg8bc8Y5DfNeAJVV9YLvXFv+Zl6l5o/C7AIZXoqhZ2RYeIoX2XO
+	 al5D0WyhqV7cQBO3jiZ770a0bkkil/qWdIHY1ZDkbghI7zRBAuytajhaE3VjfurqVQ
+	 2El1S5eseHzL8FOmwHVR7jQNIZ+WziclODcgVRNs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ijae Kim <ae878000@gmail.com>,
-	Myeonghun Pak <mhun512@gmail.com>,
+	Yuan Chen <chenyuan@kylinos.cn>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0295/1059] serial: sh-sci: Unregister UART on sysfs setup failure
-Date: Fri,  4 Dec 2026 18:57:06 +0900
-Message-ID: <20261204100651.920243933@linuxfoundation.org>
+Subject: [PATCH 6.1 0296/1059] bpf: Keep target extended until its last freplace link detaches
+Date: Fri,  4 Dec 2026 18:57:07 +0900
+Message-ID: <20261204100651.945492051@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,69 +69,117 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Myeonghun Pak <mhun512@gmail.com>
+From: Yuan Chen <chenyuan@kylinos.cn>
 
-[ Upstream commit c5b33c86d86da3ccff8c05e2a28719e3ec933f70 ]
+[ Upstream commit c43c348a84460b003fa757dd43d8c89848ae220d ]
 
-sci_probe_single() registers the UART port before sci_probe() creates
-the RX FIFO tuning attributes. If either device_create_file() call
-fails, probe returns an error without removing the port from the serial
-core. Device-managed resources are then released while the port remains
-registered.
+The is_extended / prog_array_member_cnt protocol introduced by commit
+d6083f040d5d ("bpf: Prevent tailcall infinite loop caused by freplace")
+keeps a prog extended by a freplace program out of prog_array maps, and
+vice versa: once a tail call re-enters an extended subprogram, its
+tail_call_cnt resets on every execution and the loop never terminates.
 
-Unregister the UART port before returning either sysfs creation error.
-If the second attribute fails, remove the first attribute before
-unregistering the port. Keep the existing probe failure policy and leave
-the successful initialization path unchanged.
+But is_extended is a plain boolean, while one target prog can carry
+several freplace links at the same time, one on its entry and one on a
+global subprogram.  __bpf_trampoline_unlink_prog() cleared is_extended
+whenever *any* freplace link detached, so detaching one of two links
+re-armed the unbounded loop through the remaining one.
 
-This issue was identified during our ongoing static-analysis research while
-reviewing kernel code.
+Replace the is_extended boolean with a count of the freplace links
+attached to each target prog, so the target stays extended until its
+last link detaches.  Also rename bpf_freplace_check_tgt_prog() to
+bpf_freplace_link_tgt_prog(), as the helper has never been a pure
+check: it reserves the target prog on success.
 
-Fixes: 5d23188a473d ("serial: sh-sci: make RX FIFO parameters tunable via sysfs")
-Co-developed-by: Ijae Kim <ae878000@gmail.com>
-Signed-off-by: Ijae Kim <ae878000@gmail.com>
-Signed-off-by: Myeonghun Pak <mhun512@gmail.com>
-Link: https://patch.msgid.link/20260911031500.5745-1-mhun512@gmail.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-[ sashal: Adjusted the hunk layout: the rx_fifo_timeout creation is a separate type-checked block rather than nested in a fifosize check, and its error path keeps the conditional trigger-file removal before jumping to the new err_remove_port label. ]
+Fixes: d6083f040d5d ("bpf: Prevent tailcall infinite loop caused by freplace")
+Signed-off-by: Yuan Chen <chenyuan@kylinos.cn>
+Acked-by: Jiri Olsa <jolsa@kernel.org>
+Link: https://lore.kernel.org/bpf/20260924023737.1140521-2-chenyuan_fl@163.com
+Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
+[ sashal: Replaced the bpf_prog_aux::is_extended bool with a freplace_link_cnt counter, adapting the struct bpf_prog_aux context in bpf.h and using the bpf_tramp_link API names. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/tty/serial/sh-sci.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ include/linux/bpf.h     | 4 ++--
+ kernel/bpf/arraymap.c   | 2 +-
+ kernel/bpf/trampoline.c | 8 ++++----
+ 3 files changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/tty/serial/sh-sci.c b/drivers/tty/serial/sh-sci.c
-index eb69b56bb8215..3c84c0580a9ce 100644
---- a/drivers/tty/serial/sh-sci.c
-+++ b/drivers/tty/serial/sh-sci.c
-@@ -3439,7 +3439,7 @@ static int sci_probe(struct platform_device *dev)
- 	if (sp->port.fifosize > 1) {
- 		ret = device_create_file(&dev->dev, &dev_attr_rx_fifo_trigger);
- 		if (ret)
--			return ret;
-+			goto err_remove_port;
- 	}
- 	if (sp->port.type == PORT_SCIFA || sp->port.type == PORT_SCIFB ||
- 	    sp->port.type == PORT_HSCIF) {
-@@ -3449,7 +3449,7 @@ static int sci_probe(struct platform_device *dev)
- 				device_remove_file(&dev->dev,
- 						   &dev_attr_rx_fifo_trigger);
- 			}
--			return ret;
-+			goto err_remove_port;
- 		}
+diff --git a/include/linux/bpf.h b/include/linux/bpf.h
+index 0ce4f1eb92d10..53d397b3d54cd 100644
+--- a/include/linux/bpf.h
++++ b/include/linux/bpf.h
+@@ -1210,9 +1210,8 @@ struct bpf_prog_aux {
+ 	bool sleepable;
+ 	bool tail_call_reachable;
+ 	bool xdp_has_frags;
+-	bool is_extended; /* true if extended by freplace program */
+ 	u64 prog_array_member_cnt; /* counts how many times as member of prog_array */
+-	struct mutex ext_mutex; /* mutex for is_extended and prog_array_member_cnt */
++	struct mutex ext_mutex; /* mutex for freplace_link_cnt and prog_array_member_cnt */
+ 	/* BTF_KIND_FUNC_PROTO for valid attach_btf_id */
+ 	const struct btf_type *attach_func_proto;
+ 	/* function name for valid attach_btf_id */
+@@ -1235,6 +1234,7 @@ struct bpf_prog_aux {
+ 	int cgroup_atype; /* enum cgroup_bpf_attach_type */
+ 	struct bpf_map *cgroup_storage[MAX_BPF_CGROUP_STORAGE_TYPE];
+ 	char name[BPF_OBJ_NAME_LEN];
++	u16 freplace_link_cnt; /* counts freplace links extending this prog */
+ #ifdef CONFIG_SECURITY
+ 	void *security;
+ #endif
+diff --git a/kernel/bpf/arraymap.c b/kernel/bpf/arraymap.c
+index 6fc07a983dd0c..8fa8c0d846003 100644
+--- a/kernel/bpf/arraymap.c
++++ b/kernel/bpf/arraymap.c
+@@ -901,7 +901,7 @@ static void *prog_fd_array_get_ptr(struct bpf_map *map,
  	}
  
-@@ -3459,6 +3459,10 @@ static int sci_probe(struct platform_device *dev)
- 
- 	sci_ports_in_use |= BIT(dev_id);
- 	return 0;
-+
-+err_remove_port:
-+	uart_remove_one_port(&sci_uart_driver, &sp->port);
-+	return ret;
+ 	mutex_lock(&prog->aux->ext_mutex);
+-	is_extended = prog->aux->is_extended;
++	is_extended = prog->aux->freplace_link_cnt > 0;
+ 	if (!is_extended)
+ 		prog->aux->prog_array_member_cnt++;
+ 	mutex_unlock(&prog->aux->ext_mutex);
+diff --git a/kernel/bpf/trampoline.c b/kernel/bpf/trampoline.c
+index 3473e86a112a0..75f4173a0c24a 100644
+--- a/kernel/bpf/trampoline.c
++++ b/kernel/bpf/trampoline.c
+@@ -546,7 +546,7 @@ static enum bpf_tramp_prog_type bpf_attach_type_to_tramp(struct bpf_prog *prog)
+ 	}
  }
  
- static void sci_console_save(struct sci_port *s)
+-static int bpf_freplace_check_tgt_prog(struct bpf_prog *tgt_prog)
++static int bpf_freplace_link_tgt_prog(struct bpf_prog *tgt_prog)
+ {
+ 	struct bpf_prog_aux *aux = tgt_prog->aux;
+ 
+@@ -560,7 +560,7 @@ static int bpf_freplace_check_tgt_prog(struct bpf_prog *tgt_prog)
+ 		 */
+ 		return -EBUSY;
+ 
+-	aux->is_extended = true;
++	aux->freplace_link_cnt++;
+ 	return 0;
+ }
+ 
+@@ -587,7 +587,7 @@ static int __bpf_trampoline_link_prog(struct bpf_tramp_link *link,
+ 		/* Cannot attach extension if fentry/fexit are in use. */
+ 		if (cnt)
+ 			return -EBUSY;
+-		err = bpf_freplace_check_tgt_prog(tgt_prog);
++		err = bpf_freplace_link_tgt_prog(tgt_prog);
+ 		if (err)
+ 			return err;
+ 		tr->extension_prog = link->link.prog;
+@@ -642,7 +642,7 @@ static int __bpf_trampoline_unlink_prog(struct bpf_tramp_link *link,
+ 					 tr->extension_prog->bpf_func, NULL);
+ 		tr->extension_prog = NULL;
+ 		guard(mutex)(&tgt_prog->aux->ext_mutex);
+-		tgt_prog->aux->is_extended = false;
++		tgt_prog->aux->freplace_link_cnt--;
+ 		return err;
+ 	}
+ 	hlist_del_init(&link->tramp_hlist);
 -- 
 2.53.0
 
