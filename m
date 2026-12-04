@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382759;
-	b=wHi29O4O0XNJTSoIkrVp2T/Mr8vdOxvdFbb8GG2wglkLctQqfqmtOIXGqrVnKCOz//gD
-	 BPefltR0jhLODJUfO1JAvg1afjBYMxbqP5thZb3ThIqQH9IapPKrH8l4HT6Z4U7awx6jZ
-	 MSorFuvEx9wiMGHCPZqNJzPzxmSJRjiSMGnz/d6LRQ6nqbGBRr3skzzqy2wz/G0yoRKEC
-	 JaPr9uuZ++qzxLWysA3iOUhune2VL9VxuKNt569CS2yptzlnnLbVrgsBIGLSHNOWj9mv5
-	 qyOoRqQoVDBfj9iXQfxb4wIBqLJfF8QTuF5B0yjdvBVN90yx0PVWAdnKih4kaAScsNA==
+	t=1796382762;
+	b=IJCezk1rmPiT9UYllpkkmR+eLFu4/wA17gzyH3RI1/9d0c725C4a33wLvjH4BgjZUg8N
+	 xTJkksgLX3wYRAM3UKx/Jc1nqeWeyZVPN4gGPQf06tNW80A0G13RXoJNTPUhyaZjp1wNX
+	 ys3IvJFdI2QBLLd7eI9C6gKGv/XrGZ0qcXxfyCrxMiGCTON+12PEvVoqE4LXIYxVTf+YK
+	 mKHSdTV0JinqxwKsxz2g40mr3wIEh1iiCpF1vMQZmrGhu7KQy2scC2YUmo+yVnzKPab4+
+	 rcLPNUP0enYfrjElhQsFiUy4vpxBTsa/oEz9Kur4FYgE/hCj49Bpot5TBmFd4DrOvHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382759;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382762;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=sDDOXp8XPIds5F7ChL/XqjuXta7LTpn1vOUSwEvbhKo=;
-	b=OpNXjulr12YzvuyR/+dquhIDN8Fk0LtnVaTlo32LimhOkr2yFAn8/rL8uDqy07dxlPny
-	 S/RRhV31FhdyL2W1khztL4a/5PCgdI1zg4qgtFG8EDtfOlzwUf1EAkJqkzyUQe895YmP/
-	 EvUft5VroApDMWzgGXB9sWkkOWzWy6Y0zPpMCDx/sJ/fuCBq6HnEwEuHYXGnvoc7H9AWk
-	 8RjfkJhsrZwkhDxvI5u7n4TQJw/LFmdLJZN8Eu78o38p0GmPZXISUkY8+AQzZVSO+v6Pl
-	 cHMR8JOpdYRxzn5j8v9ydinbeep1BPYxr+nG5oywK+FdVmPtCJNHeGGVbt6/7KVyLeA==
+	bh=iTQaMQQx8pdATfKoPW/nVjEb4HX+2AtZeWjTTAry5iQ=;
+	b=GCKyPBakVg0EmXIosQCzlPbH/HjAxrwevWqzFB3d6G5MIaty/mUcAowVSfbU0yYisbfA
+	 DBAUuloCGryvgdlLQ26mCNy1Ni3kM/EA7sqwbgX+Vo+xUp2NSAJPQcleL+L0ug/uWLyi5
+	 XDCRsLi/sK0xShgSMYXZ1wROwmcgK1O/8JtJOyVTGbrsyIAFXD2TaAcRn0SDh2lVu9rak
+	 zNEiSatkgNJJEba3yz94prsDFKtSGzQkQ28AmloCo0KNoekePTSoqkMgLvEqQyrMT/EH0
+	 M5KoKZgVQjmC83P9fYzBrWwB/MuttLefS6pv6s0Hbjur7e7VGV5qilkBC8IKne6kU7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vbvNKMAJ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Nu64y3Sa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4498D606A32F;
-	Fri,  4 Dec 2026 11:12:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99029606A337;
+	Fri,  4 Dec 2026 11:12:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vbvNKMAJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DEF81F000C2;
-	Fri,  4 Dec 2026 11:12:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Nu64y3Sa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3525C1F00931;
+	Fri,  4 Dec 2026 11:12:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382758;
-	bh=sDDOXp8XPIds5F7ChL/XqjuXta7LTpn1vOUSwEvbhKo=;
+	s=korg; t=1796382761;
+	bh=iTQaMQQx8pdATfKoPW/nVjEb4HX+2AtZeWjTTAry5iQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=vbvNKMAJTWPkFJqXox/X76GQTTzkeA+mSbkE+OGRWD+bAcGN/do8ODpDDyBsiyfgf
-	 iRmPNP86ZX35IsO2MVI6YNQpSbUjNc753jwdTbPeNWVlbKgcR+mvovqEXhkvYUz8Wa
-	 wdyTPyQwCJ0n2aRxciZaCfLzWsKOweAYkA10hOLQ=
+	b=Nu64y3SaFpFsMTERBjogBAnPEfhg1SHsgO4oCj3HVLjsGXdcu88BaTbVXHjoWvmbY
+	 SeKv5I979H9WanE5RNJMOpAGNLF9ImYJerPZY6NThHUD227lpZW3VyzLvj6Vvh17ce
+	 eH+MYDjKd6GkhAECdtlcMzL9aOs5/waVBSP/yaPo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jaewon Jung <jaewon8868@gmail.com>,
+	Beau Belgrave <beaub@linux.microsoft.com>,
 	Steven Rostedt <rostedt@goodmis.org>
-Subject: [PATCH 6.18 591/703] tracing: Avoid undefined shifts for zero histogram map size
-Date: Fri,  4 Dec 2026 19:08:10 +0900
-Message-ID: <20261204100643.474443177@linuxfoundation.org>
+Subject: [PATCH 6.18 592/703] tracing: Do not allow user events to add a system name
+Date: Fri,  4 Dec 2026 19:08:11 +0900
+Message-ID: <20261204100643.501029200@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -67,47 +67,55 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jaewon Jung <jaewon8868@gmail.com>
+From: Steven Rostedt <rostedt@goodmis.org>
 
-commit cae7fb0d853eff05c70b08ef9e7ecb18867f8945 upstream.
+commit 761a77e09577bc7e5fdaff1d11bbff3486a87bf9 upstream.
 
-Reject size=0 before calling roundup_pow_of_two().
+User events currently do not support the addition of a system name, but
+the parsing does not check to see if one is specified.
 
-include/linux/log2.h documents roundup_pow_of_two() as:
+A kprobe can add its own system name with the following command:
 
-  - the result is undefined when n == 0
+ ~# echo 'p:mysystem/kprobe_event schedule a=%ax' >> dynamic_events
+ ~# ls events/mysystem
+ enable  filter  kprobe_event
 
-With CONFIG_UBSAN_SHIFT=y, a size=0 histogram trigger reports:
+But if one tries to do the same with user events:
 
-  UBSAN: shift-out-of-bounds in include/linux/log2.h
-  shift exponent 64 is too large for 64-bit type 'long unsigned int'
+ ~# echo 'u:user_events/test u32 a' >> dynamic_events
+ ~# ls events/user_events
+ ls: reading directory 'events/user_events/': Invalid argument
+ enable  filter
 
-Tested on x86_64 QEMU: size=0 is rejected without UBSAN warnings,
-and the histogram modifier and parser tests pass.
+It corrupts the file system as the event added had a '/' in the name.
 
-Fixes: 7ef224d1d0e3 ("tracing: Add 'hist' event trigger command")
+Until user events support specifying system names, just return -EINVAL to
+prevent the corrupted file system from happening:
+
+ ~# echo 'u:user_events/test u32 a' >> dynamic_events
+ -bash: echo: write error: Invalid argument
+
 Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/20261028074610.2212374-1-jaewon8868@gmail.com
-Signed-off-by: Jaewon Jung <jaewon8868@gmail.com>
+Link: https://patch.msgid.link/20261118122520.4a689710@gandalf.local.home
+Acked-by: Beau Belgrave <beaub@linux.microsoft.com>
+Fixes: 7f5a08c79df35 ("user_events: Add minimal support for trace_event into ftrace")
 Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/trace/trace_events_hist.c |    5 +++++
- 1 file changed, 5 insertions(+)
+ kernel/trace/trace_events_user.c |    3 +++
+ 1 file changed, 3 insertions(+)
 
---- a/kernel/trace/trace_events_hist.c
-+++ b/kernel/trace/trace_events_hist.c
-@@ -1424,6 +1424,11 @@ static int parse_map_size(char *str)
- 	if (ret)
- 		goto out;
+--- a/kernel/trace/trace_events_user.c
++++ b/kernel/trace/trace_events_user.c
+@@ -1040,6 +1040,9 @@ static int user_event_parse_cmd(struct u
+ 	if (flags)
+ 		*flags++ = '\0';
  
-+	if (!size) {
-+		ret = -EINVAL;
-+		goto out;
-+	}
++	if (strstr(name, "/") != NULL)
++		return -EINVAL;
 +
- 	map_bits = ilog2(roundup_pow_of_two(size));
- 	if (map_bits < TRACING_MAP_BITS_MIN ||
- 	    map_bits > TRACING_MAP_BITS_MAX)
+ 	return user_event_parse(group, name, args, flags, newuser, reg_flags);
+ }
+ 
 
 
