@@ -1,51 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385579;
-	b=Tu6mvvaO89AyBwnfrDfwycLC5E26d9sbVRjzrwROFB/JdwVeFG05rGn7oaU+SX5/H1ze
-	 S6EfwP7ugTiH2Q1gfFvCvQTVBB7++uxpROYw8srEOJ+vpWClVQ+HXnzxzpYkQL0KlvN74
-	 FvkutHADrkaqE6E625EzgzDKhgEU6v5CNaU2y3mJzEMvZBnBcLX0RZ4USjzA5HMi6yUyR
-	 tZ+VIm/GpPGi/p1uZFs2BEeKsSNjEf7nX4FAanTe7vLfqW/hMOTGmFmudrljaG/h/OsoO
-	 0Y2c7kT7KZLs3u0YLy79m3GeLRpQV294GQ0L4g2J3dA3w8biet0DaAkK6ZGdjtyU7HQ==
+	t=1796385583;
+	b=R0VpawvgtzmplyE/PrSimAscc7YLBeB0eTRZenTwn1DjWjhJCDaj0nuJaIP7XxzlqiCa
+	 rXyiPNNasw3SbZhNbGyHq++oK5PiYutJ0P+OiiBZ2Zzs5RNTJ42VBgM9JPxUBio1Ur0+I
+	 Fd6wOh+OZ4Fl3SIEHH4l5rYXFwIe35M4KNRQeJ+MpouR2qlL3Hw1yUWxuB+DFzYG6wEG2
+	 6PwEQs3KEuKDfOXcgkLM7XGE4HW1oVlAV71aFjtoPw65NyPwbtMz5z+pFSfxfhVvcFO9o
+	 boVqNM9lCfIvlc/5Vv1wcjqkmqo6557hI8iZ967iYvZu0IuPR6YHT5waRvlj2bpsB7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385579;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385583;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=R3K8Gi4nlmieFY1ZXI1viBn0aYC49aiBFTzWIgLrH0E=;
-	b=kEdHY4BEmgLGyhttnE1YH7Bd18/10M4+J4L/oRjLTVHoaBVjRfBP5bZlVcYL6zRdLOtd
-	 QNZZs6bqq1w/zss+jJ5eIY6sO70xd83p/ZrV3Iuskrcf+77LYUonh4sJhre403EjOyg9N
-	 25wpJGywpmDV1MAbVdqQ8GHnCWfHrnuyrXHbEsVwwNeIzsX+wV/QqswQ1pL4sfau0zTKn
-	 CQIdnXRLy498nrueyWEaoAz5M9fnkD2FL4Eyn8Uy5ZJC235lmmyIFwlDObxwLjdEQoRvi
-	 EslAA/ka/Mk1zaeNTPGK4y5d1tcxAS4tZda9ZlAvDv7bO8S/P286+ZG0zNpv4HaKtFg==
+	bh=9IWn9O62yUdl1yf+zO9JO8F8kSP76dCIkzyCNr2KUwY=;
+	b=xmeorEPNkMFiQbYfgiPZbi6IYuWpFgNvjx27v+XJN4wRqBawpd2T3rhTbgLN8AHz2fA6
+	 iqDGIyhq2HlEm9qf7HIQRzRju/RZqq02rGe481NK9zMEpdu8ttq32soZ6DSr/tl8cvaMu
+	 QCGjrJbbbOFhwY1ShB+dGtcJLH7/fs/DyS97VflN5DkA+SLOvKYE+rYf+6HAqkohCiWpn
+	 13dJHnZwkcKqvUQkZGMhMbLQ6zZnV3+2lGOXMUxc+9mANSjqsSwexme1MO+zARyNSA6oo
+	 dQHXeC8tpz32smQUXSirEfgNCeFfnf5ID3jYMFxIpX+RfZjm7x7+XcSkM84uebwySrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=08YyTHl5;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lGteeius;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98F6C606A322;
-	Fri,  4 Dec 2026 11:59:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36F96606A322;
+	Fri,  4 Dec 2026 11:59:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=08YyTHl5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 87A3F1F000CE;
-	Fri,  4 Dec 2026 11:59:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lGteeius
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3BF921F00897;
+	Fri,  4 Dec 2026 11:59:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385579;
-	bh=R3K8Gi4nlmieFY1ZXI1viBn0aYC49aiBFTzWIgLrH0E=;
+	s=korg; t=1796385582;
+	bh=9IWn9O62yUdl1yf+zO9JO8F8kSP76dCIkzyCNr2KUwY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=08YyTHl5iAYwq+ytXrHuD+W6njp9le/Q7enpXHzYEJ/AlPRrPnLvSdAyN1hJCZKYa
-	 SaK598pk72KIRcpUcVGWSVoI+1tnMuH21CbuWqZt06H+R1BnrKDAcxkF4+stFjGEe2
-	 PSXoJUGeQGIwW5oEiqfsoD2ETlp7jHHkAGgoDMXs=
+	b=lGteeiuslq75znsPyZymwPEDcNkz0HQNYdSubLgZHmAkozE2VpId1YwMS94v2hJOc
+	 eNPZ+lHiFBK5EQ/cv34D8Iq03098zB+O2HymOUbhhMCMsc+E1QevMpHxXQzvh9zThe
+	 4y0ObFL6u/t9xRldcP+vsezz1oGT4QNlmMdg6GHg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Mikulas Patocka <mpatocka@redhat.com>,
-	Wentao Liang <vulab@iscas.ac.cn>
-Subject: [PATCH 6.6 0607/1167] dm-sysfs: fix misbehavior if kobject_init_and_add fails
-Date: Fri,  4 Dec 2026 19:00:34 +0900
-Message-ID: <20261204100717.873126363@linuxfoundation.org>
+	Mikulas Patocka <mpatocka@redhat.com>
+Subject: [PATCH 6.6 0608/1167] dm persistent data: test return value of node_copy
+Date: Fri,  4 Dec 2026 19:00:35 +0900
+Message-ID: <20261204100717.900328874@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,50 +68,60 @@ Content-Transfer-Encoding: 8bit
 
 From: Mikulas Patocka <mpatocka@redhat.com>
 
-commit 406d576cc457203cf86eac7f17839b2efec81db4 upstream.
+commit 624d146d97c5fbe7200ef4b2dd5350ecf57d6b79 upstream.
 
-If kobject_init_and_add fails, we must call kobject_put (see the comment
-at kobject_init_and_add).
+There were 3 places where the return value of node_copy was not tested.
 
-Before calling kobject_init_and_add, we must zero the kobject (see
-https://lwn.net/Articles/52085/). If the first call to dm_sysfs_init
-failed, it may be called again, and that second call would see an
-uninitialized kobject.
-
-Cc: stable@vger.kernel.org
-Fixes: 784aae735d9b ("dm: add name and uuid to sysfs")
 Signed-off-by: Mikulas Patocka <mpatocka@redhat.com>
-Reported-by: Wentao Liang <vulab@iscas.ac.cn>
+Assisted-by: Claude:claude-opus-5
+Cc: stable@vger.kernel.org
+Fixes: c671ffa55d8b ("dm btree remove: change a bunch of BUG_ON() calls to proper errors")
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/md/dm-sysfs.c |   17 ++++++++++++++---
- 1 file changed, 14 insertions(+), 3 deletions(-)
+ drivers/md/persistent-data/dm-btree-remove.c |   13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
---- a/drivers/md/dm-sysfs.c
-+++ b/drivers/md/dm-sysfs.c
-@@ -132,9 +132,20 @@ static const struct kobj_type dm_ktype =
-  */
- int dm_sysfs_init(struct mapped_device *md)
- {
--	return kobject_init_and_add(dm_kobject(md), &dm_ktype,
--				    &disk_to_dev(dm_disk(md))->kobj,
--				    "%s", "dm");
-+	struct kobject *kobj = dm_kobject(md);
-+	int r;
-+
-+	/* The kobject must be zeroed before calling kobject_init */
-+	memset(kobj, 0, sizeof(struct kobject));
-+	r = kobject_init_and_add(kobj, &dm_ktype,
-+				 &disk_to_dev(dm_disk(md))->kobj,
-+				 "%s", "dm");
-+	if (unlikely(r)) {
-+		/* Weird semantics - we must call kobject_put on failure */
-+		dm_sysfs_exit(md);
-+		return r;
-+	}
-+	return 0;
- }
+--- a/drivers/md/persistent-data/dm-btree-remove.c
++++ b/drivers/md/persistent-data/dm-btree-remove.c
+@@ -253,7 +253,9 @@ static int __rebalance2(struct dm_btree_
+ 		/*
+ 		 * Merge
+ 		 */
+-		node_copy(left, right, -nr_right);
++		ret = node_copy(left, right, -nr_right);
++		if (unlikely(ret))
++			return ret;
+ 		left->header.nr_entries = cpu_to_le32(nr_left + nr_right);
+ 		delete_at(parent, r->index);
  
- /*
+@@ -315,13 +317,16 @@ static int delete_center_node(struct dm_
+ {
+ 	uint32_t max_entries = le32_to_cpu(left->header.max_entries);
+ 	unsigned int shift = min(max_entries - nr_left, nr_center);
++	int ret;
+ 
+ 	if (nr_left + shift > max_entries) {
+ 		DMERR("node shift out of bounds");
+ 		return -EINVAL;
+ 	}
+ 
+-	node_copy(left, center, -shift);
++	ret = node_copy(left, center, -shift);
++	if (unlikely(ret))
++		return ret;
+ 	left->header.nr_entries = cpu_to_le32(nr_left + shift);
+ 
+ 	if (shift != nr_center) {
+@@ -333,7 +338,9 @@ static int delete_center_node(struct dm_
+ 		}
+ 
+ 		node_shift(right, shift);
+-		node_copy(center, right, shift);
++		ret = node_copy(center, right, shift);
++		if (unlikely(ret))
++			return ret;
+ 		right->header.nr_entries = cpu_to_le32(nr_right + shift);
+ 	}
+ 	*key_ptr(parent, r->index) = right->keys[0];
 
 
