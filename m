@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385236;
-	b=NXA5ey/ggE9qA6obYRAtjd835x1UlBuhZXpCRTiKLMCfL4F9NYjMXhR9Th2KfQF1BvY1
-	 QjxeiIBjTSQB61L4aeyPOMn4rbgSzSlA39oKyPqXB/vKblfYN11UN8P81GYCIkdLWaSOm
-	 /hqQ5rU8SV31HqtBV+TeRBogRRtqlWaTEEYj8z3gLyuhmxIYnF6hJpxOFJfOqiTYlhczj
-	 vgsE/MZlaBNxQ0bCBk4Ylon1ECRZO+qsYrtb2roP018/++XteWL9V8vliI+znkVfk6VkG
-	 3Z7/lr0QusmzTcti4NLfXE7kiETSwV1CetkRarlpH62lTfFeTWm6fbX599K3BUgtasA==
+	t=1796385239;
+	b=c0qpP8L7vamtsjKvvpcSJYZFRFa8XGe9WY7GrHpY7rhk9YiBy4rMcHXnzARz5ovZvs6r
+	 o/kKup3jLcKCbJdB9ki6ko2JIUvH0hsSiJuKfidpFOCFbOabUfX97K6yIQrq3Sytz353P
+	 XJ1WsPa1NOiZiOiYjH+aiZB5P9Xd7tpw9Y9S/UilTh6hEjJ5gpnZjIWtELpnF7+2J8yWI
+	 uDbghlr3qY3OJpFFZtWe3IBr7Uc4Vz0Jtk6i1Qsz/5mwEWuqoyjiU0GHpMdLnCRzPXJcL
+	 vuH3qksUAU2wClKjaPz0f3piRBaJHn50YMYcTdX/2jtY5kA7NigBkWDoZlcqRXY8r2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385236;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385239;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=FwdGLeesJ9O8nmU/I4pNVQVVWWqy1SqTVzPUT4O5IK4=;
-	b=YxibhZ/QGrkoX+xtqcuBkTV8CR0ZNznc+79dXQPlm5HJD7WjK8o1PH1FRFokdydBQnNI
-	 4lWXyGSuicj0fkbvRUgpnxw7xbrEoqf6fEncAxK4i/K4UE63dcsa8JL2WNQ66J5Uk7w0x
-	 ghSIVjgYRTJYPllLhqOtnD7dyCqvFydO4UHe8UcMNyQqSN+GsMz1KsCgufooy7vIGfJm8
-	 xJC60tRgRCcwlpPzvq442JFqmP6S7oV6ZQL9pDGUjdDAI905LT5jkog4sRG/Ee4e8AdWO
-	 9tRje2Nwx9fy5+mqoLAscNPanqpf4qCWkAHLnecSexyXnDey5XEDzi+UWLRKujHHMBQ==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=bsHIKQKMqOZVZXDPw8thTy6UEb8Hbbb/OXvd23yKnHY=;
+	b=GI57wqQNN0V7elf74VtItuJgqzFboYzvhcFGWnjVQ29gdJSc8dM6U9eHlM6g1X/Go9Q8
+	 UjEVi0jx1Q7GyIjra+x2zchvw8nPbpl6KtxNE++bNCI8HyKAHXNP0LmOa3SGF843tjG5y
+	 qkxNCjuEiryILHipVJ5Ji7wCkyVj4PsSFwzloyhox6nRP3gSaf+nQigJKov/HnQSJ0wTv
+	 juV3ieSF6lcVIxVv836lQW/uirmBYN3W1jAIqK8Pw+c8wJvLhJr7pO0j0JHFFpWWHloDx
+	 So329Ne4yVTd1WV6W0+/hipwillAiCy37oDZww7Ork5FiHYb/6DfI9XMxFKGZIMasYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pxCCDWNB;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="on7hgg/4";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 402C4606A322;
-	Fri,  4 Dec 2026 11:53:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 382B9606A322;
+	Fri,  4 Dec 2026 11:53:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pxCCDWNB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 701DF1F00934;
-	Fri,  4 Dec 2026 11:53:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=on7hgg/4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 119A71F00934;
+	Fri,  4 Dec 2026 11:53:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385235;
-	bh=FwdGLeesJ9O8nmU/I4pNVQVVWWqy1SqTVzPUT4O5IK4=;
+	s=korg; t=1796385238;
+	bh=bsHIKQKMqOZVZXDPw8thTy6UEb8Hbbb/OXvd23yKnHY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=pxCCDWNBU1RPW5dwIo/DNa2OJDJEuTgw5XVhBc2bRFXovhwvYL29UiNekjPSpEQ+0
-	 V9ZjlVWY6uUEFdo6+y9ZWh3pDzh/hVc5phsEM6KS5Q0j/Rb85tbkbwFEGiz69GqVgY
-	 DBW7iD2uxTqdfYSDs/lNpwplAHOqaxWrgF3icx44=
+	b=on7hgg/4XJFfC6aIENHfQT2iVMTPKR2EeKaw+nkle8ajKMpnSwm9LUuHuv4sppvIZ
+	 C5HprAbxDoid5xpRZRvY6iIKWPdH6vYUTzyt2O3RKaqxbcLHwLb5rbz8CKqWp23QKo
+	 S3Dl4ysZduZFVkru9Anp+mPn/awxI963ZHVaCyok=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Xingyuan Mo <hdthky0@gmail.com>,
-	Xin Long <lucien.xin@gmail.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	=?UTF-8?q?Maxime=20B=C3=A9lair?= <maxime.belair@canonical.com>,
+	John Johansen <john.johansen@canonical.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0457/1167] sctp: reject forged cookie peer_addr with unknown address family
-Date: Fri,  4 Dec 2026 18:58:04 +0900
-Message-ID: <20261204100713.919753951@linuxfoundation.org>
+Subject: [PATCH 6.6 0475/1167] apparmor: fix table_size() integer overflow on 32 bit
+Date: Fri,  4 Dec 2026 18:58:22 +0900
+Message-ID: <20261204100714.394407611@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -63,179 +62,99 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.6-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Xingyuan Mo <hdthky0@gmail.com>
+From: Maxime Bélair <maxime.belair@canonical.com>
 
-[ Upstream commit 9802123ceca818aa69284c615114ca55b9cc94a1 ]
+[ Upstream commit 449195a4bb7d9c456c02b871eec6905edb449bd2 ]
 
-When cookie authentication is disabled, COOKIE-ECHO peer_addr is
-attacker-controlled. An invalid sa_family made sctp_get_af_specific()
-return NULL and crash in sctp_transport_init() on
-af_specific->sockaddr_len. Validate it with af->addr_valid() in
-sctp_unpack_cookie(), which also rejects a mismatched family, e.g.
-an AF_INET6 peer_addr on an IPv4 socket that would later crash in
-sctp_v6_get_dst() on inet6_sk(sk)->opt. Validate a copy of peer_addr,
-since addr_valid() rewrites a v4-mapped v6 address in place and the
-cookie still lives in the received skb, which is not guaranteed to
-be unshared. Store the validated copy in the new association and
-pass it to sctp_process_init() instead of the raw cookie, so a
-v4-mapped v6 address is normalised to AF_INET before the association
-and its primary transport are built from it.
+table_size() checks ALIGN(sizeof(struct table_header) + len * el_size, 8)
+in size_t, where @len is td_lolen, a u32 user-provided value from the
+policy blob. On 32 bit kernels both operations can overflow.
 
-For that, sctp_v6_addr_valid() has to return 0 for a non-v4-mapped
-address when it is called with a socket that is not PF_INET6, so that
-IPv6 addresses are never used on IPv4 sockets. The check is done after
-the v4-mapped handling, so v4-mapped addresses passed to an IPv4
-socket through the socket API keep being accepted. As addr_valid()
-now also checks sk_family and ipv6_only_sock, simplify the address
-handling in sctp_process_param() with it, as it additionally filters
-out non-unicast addresses. As a side effect, a v4-mapped address in
-an IPv6 address parameter is now normalised to AF_INET before the
-transport is created, matching what the socket API paths already do.
+Triggering this bug allows to:
+ - overflow a 16 byte allocation with up to 4GiB of policy data
+ - store the table header at address ZERO_SIZE_PTR (kvzalloc(0))
 
-Also add the missing !af check in sctp_process_init(), as
-sctp_get_af_specific(AF_INET6) returns NULL on CONFIG_IPV6=n builds.
+However, this bug requires CAP_MAC_ADMIN, only affects 32 bit kernels,
+and the copy runs until the machine is destroyed, so it gives no
+controllable primitive and is therefore not a security issue.
 
-  BUG: KASAN: null-ptr-deref in sctp_transport_new+0xa7/0x350
-  Read of size 4 at addr 00000000000000b4 by task poc/682
-  Call Trace:
-   <IRQ>
-   sctp_transport_new+0xa7/0x350
-   sctp_assoc_add_peer+0x153/0x850
-   sctp_process_init+0xf9/0x1180
-   sctp_sf_do_5_1D_ce+0x464/0xbc0
-   sctp_do_sm+0x114/0x2990
-   sctp_endpoint_bh_rcv+0x280/0x430
-   sctp_inq_push+0xdd/0x100
-   sctp_rcv+0x17f5/0x1ae0
-   sctp4_rcv+0x2b/0x40
-   ip_protocol_deliver_rcu+0x25b/0x270
-   ip_local_deliver+0xd1/0xe0
-   </IRQ>
-  Kernel panic - not syncing: Fatal exception in interrupt
+Compute the size with the checked helpers and return 0 when the result is
+not representable, so the callers can reject the table. A valid table is
+never 0 bytes, the header alone is 12.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Signed-off-by: Xingyuan Mo <hdthky0@gmail.com>
-Acked-by: Xin Long <lucien.xin@gmail.com>
-Link: https://patch.msgid.link/20261019073747.178626-1-hdthky0@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ sashal: adjusted the sctp_unpack_cookie() local declarations to fit this tree's existing digest variable and ordering, adding only paddr and af; all other hunks apply unchanged. ]
+64 bit kernels cannot overflow (these structs are 32 bit), and are hence
+not affected.
+
+Fixes: e06f75a6a2b4 ("AppArmor: dfa match engine")
+Signed-off-by: Maxime Bélair <maxime.belair@canonical.com>
+Signed-off-by: John Johansen <john.johansen@canonical.com>
+[ sashal: Dropped the upstream unpack_pdb() !tsize hunk because the ACCEPT2 table allocation block it guards doesn't exist in this tree; the match.h and match.c changes apply unchanged. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/sctp/ipv6.c          |  6 +++++-
- net/sctp/sm_make_chunk.c | 24 +++++++++++++-----------
- net/sctp/sm_statefuns.c  |  2 +-
- 3 files changed, 19 insertions(+), 13 deletions(-)
+ security/apparmor/include/match.h | 11 ++++++++++-
+ security/apparmor/match.c         |  6 +++++-
+ 2 files changed, 15 insertions(+), 2 deletions(-)
 
-diff --git a/net/sctp/ipv6.c b/net/sctp/ipv6.c
-index 4f0647e60dae4..819930cc4207c 100644
---- a/net/sctp/ipv6.c
-+++ b/net/sctp/ipv6.c
-@@ -725,7 +725,8 @@ static int sctp_v6_available(union sctp_addr *addr, struct sctp_sock *sp)
-  * SCTP.
-  *
-  * Output:
-- * Return 0 - If the address is a non-unicast or an illegal address.
-+ * Return 0 - If the address is a non-unicast or an illegal address,
-+ *            or a non-v4-mapped address on a non-PF_INET6 socket.
-  * Return 1 - If the address is a unicast.
-  */
- static int sctp_v6_addr_valid(union sctp_addr *addr,
-@@ -749,6 +750,9 @@ static int sctp_v6_addr_valid(union sctp_addr *addr,
- 	if (!(ret & IPV6_ADDR_UNICAST))
- 		return 0;
+diff --git a/security/apparmor/include/match.h b/security/apparmor/include/match.h
+index da03d1404335a..1e511ed6b2630 100644
+--- a/security/apparmor/include/match.h
++++ b/security/apparmor/include/match.h
+@@ -12,6 +12,7 @@
+ #define __AA_MATCH_H
  
-+	if (sp && sctp_opt2sk(sp)->sk_family != PF_INET6)
+ #include <linux/kref.h>
++#include <linux/overflow.h>
+ 
+ #define DFA_NOMATCH			0
+ #define DFA_START			1
+@@ -120,7 +121,15 @@ struct aa_dfa {
+ 
+ static inline size_t table_size(size_t len, size_t el_size)
+ {
+-	return ALIGN(sizeof(struct table_header) + len * el_size, 8);
++	size_t size;
++
++	/* Need check_*_overflow for 32 bit machines */
++	if (check_mul_overflow(len, el_size, &size) ||
++	    check_add_overflow(size, sizeof(struct table_header), &size) ||
++	    size > SIZE_MAX - 7)
 +		return 0;
 +
- 	return 1;
++	return ALIGN(size, 8);
  }
  
-diff --git a/net/sctp/sm_make_chunk.c b/net/sctp/sm_make_chunk.c
-index c1a5384eed75f..aec4c04793d9a 100644
---- a/net/sctp/sm_make_chunk.c
-+++ b/net/sctp/sm_make_chunk.c
-@@ -1759,8 +1759,10 @@ struct sctp_association *sctp_unpack_cookie(
- 	struct sctp_cookie *bear_cookie;
- 	__u8 *digest = ep->digest;
- 	struct sctp_chunkhdr *ch;
-+	union sctp_addr paddr;
- 	enum sctp_scope scope;
- 	unsigned int len, chlen;
-+	struct sctp_af *af;
- 	ktime_t kt;
+ #define aa_state_t unsigned int
+diff --git a/security/apparmor/match.c b/security/apparmor/match.c
+index 640c19315a0ed..c4b61568db8b5 100644
+--- a/security/apparmor/match.c
++++ b/security/apparmor/match.c
+@@ -58,7 +58,7 @@ static struct table_header *unpack_table(char *blob, size_t bsize)
+ 	if (th.td_lolen == 0)
+ 		goto out;
+ 	tsize = table_size(th.td_lolen, th.td_flags);
+-	if (bsize < tsize)
++	if (!tsize || bsize < tsize)
+ 		goto out;
  
- 	/* Header size is static data prior to the actual cookie, including
-@@ -1880,6 +1882,11 @@ struct sctp_association *sctp_unpack_cookie(
- 		goto fail;
- 	}
+ 	table = kvzalloc(tsize, GFP_KERNEL);
+@@ -280,6 +280,10 @@ static struct table_header *remap_data16_to_data32(struct table_header *old)
+ 	u32 i;
  
-+	paddr = bear_cookie->peer_addr;
-+	af = sctp_get_af_specific(paddr.sa.sa_family);
-+	if (!af || !af->addr_valid(&paddr, sctp_sk(ep->base.sk), NULL))
-+		goto malformed;
-+
- 	/* Make a new base association.  */
- 	scope = sctp_scope(sctp_source(chunk));
- 	retval = sctp_association_new(ep, ep->base.sk, scope, gfp);
-@@ -1896,6 +1903,7 @@ struct sctp_association *sctp_unpack_cookie(
- 
- 	/* Populate the association from the cookie.  */
- 	memcpy(&retval->c, bear_cookie, sizeof(*bear_cookie));
-+	retval->c.peer_addr = paddr;
- 
- 	if (sctp_assoc_set_bind_addr_from_cookie(retval, bear_cookie,
- 						 GFP_ATOMIC) < 0) {
-@@ -2420,8 +2428,8 @@ int sctp_process_init(struct sctp_association *asoc, struct sctp_chunk *chunk,
- 		    (param.p->type == SCTP_PARAM_IPV4_ADDRESS ||
- 		     param.p->type == SCTP_PARAM_IPV6_ADDRESS)) {
- 			af = sctp_get_af_specific(param_type2af(param.p->type));
--			if (!af->from_addr_param(&addr, param.addr,
--						 chunk->sctp_hdr->source, 0))
-+			if (!af || !af->from_addr_param(&addr, param.addr,
-+							chunk->sctp_hdr->source, 0))
- 				continue;
- 			if (sctp_cmp_addr_exact(sctp_source(chunk), &addr))
- 				src_match = 1;
-@@ -2593,17 +2601,11 @@ static int sctp_process_param(struct sctp_association *asoc,
- 	 */
- 	switch (param.p->type) {
- 	case SCTP_PARAM_IPV6_ADDRESS:
--		if (PF_INET6 != asoc->base.sk->sk_family)
--			break;
--		goto do_addr_param;
--
- 	case SCTP_PARAM_IPV4_ADDRESS:
--		/* v4 addresses are not allowed on v6-only socket */
--		if (ipv6_only_sock(asoc->base.sk))
--			break;
--do_addr_param:
- 		af = sctp_get_af_specific(param_type2af(param.p->type));
--		if (!af->from_addr_param(&addr, param.addr, htons(asoc->peer.port), 0))
-+		if (!af || !af->from_addr_param(&addr, param.addr,
-+						htons(asoc->peer.port), 0) ||
-+		    !af->addr_valid(&addr, sctp_sk(asoc->base.sk), NULL))
- 			break;
- 		scope = sctp_scope(peer_addr);
- 		if (sctp_in_scope(net, &addr, scope))
-diff --git a/net/sctp/sm_statefuns.c b/net/sctp/sm_statefuns.c
-index 0b54e45f241c6..c5562d10d5657 100644
---- a/net/sctp/sm_statefuns.c
-+++ b/net/sctp/sm_statefuns.c
-@@ -813,7 +813,7 @@ enum sctp_disposition sctp_sf_do_5_1D_ce(struct net *net,
- 	 * effects--it is safe to run them here.
- 	 */
- 	if (!sctp_process_init(new_asoc, chunk,
--			       &chunk->subh.cookie_hdr->c.peer_addr,
-+			       &new_asoc->c.peer_addr,
- 			       peer_init, GFP_ATOMIC))
- 		goto nomem_init;
- 
+ 	tsize = table_size(old->td_lolen, YYTD_DATA32);
++	if (!tsize) {
++		kvfree(old);
++		return NULL;
++	}
+ 	new = kvzalloc(tsize, GFP_KERNEL);
+ 	if (!new) {
+ 		kvfree(old);
 -- 
 2.53.0
 
