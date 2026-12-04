@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382699;
-	b=1zRdyh1h1EFP73NBs4zXxITHnldBjgoGI4sPQN0lnozY8ybdfZ3gWNtIP5GQmnHxl+LV
-	 4xY/c7hFJj2/LxCaR1gHuL0L5s5TVdtgltcgG09Et+Rftidnui4LUzDTEUIBq8Re+Uan7
-	 wQcMH7dNX12ToSs8altmyYzQ3GFbL0PgNKp5X6U0rpBL96FJv4YZrPaTi34RgFwmESoT3
-	 RoFwA5KSQR9hwrleN1mtfF8sdM+Zb9KiHRyCxlSZ8pOsVjEOtI4d5RF7Iy0EZsutVykKB
-	 RlNDty3s/cAb6DZ1KovvBnJPUrDi+UFZIHwmMLe6C16yG88Zwb/IEJPCuRbrZH2OoJg==
+	t=1796382701;
+	b=TJppxWO9ltC4mRJrdglm5wb/7MaVrn4wN9onGbQUBr6ynneL7+mUXqrdzYgO/8d5qxtL
+	 6G9a+/TVUIsZwQtvsoshfx1J/UyeAbIsKcz9VWDUFoxA1lho4JzsiQpxkx4Yz0yL8K5Um
+	 MJ336R61cL/m8kSa8JjnP6VUmvkKYKltMLYbMvlysczAOOKq/O9fiVUhBRiVhdhszkEQ+
+	 kOdPau4qBSXw5D/6OGqDED2CrSk1Sda7YK+cymVrCCP/90wrAitr2SrAWhiFgfvPoolM5
+	 fSIyoLAHRukp7F0muvozcMqGmYtn7ntgQzVY+OEsazQeAqbnLrFiBACrjt7i6UHrs9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382699;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382701;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Rxpr0w665kn1WTJyxv3sZxI2Ek6yRvHkHeJvupthWAc=;
-	b=I4lrJsLyL6eytRUUJ33rmd2OYtnSYhgBoSDW6k/zDHfp2zGb48mNuEcL5kTHKtdRndVU
-	 G9TlFTTxOkA5s6C1VkkFpEpamAuDA71aaXSZ33W+QCFtBDEQ3F/PgTKXEUOScrG0MQX8b
-	 OwVgHI00fpg4KIlnrY4lcNFrhdRijdF5LqIDfscRhxaWP7a94q3wJq6ZSH0JVt7AM8PXi
-	 yEmHF6sgHw78rvwoFtGMc41m7eM7alJ+IaJ5Ia6GDjH0aammMe9jPdyzUa1SCHwj4TibK
-	 libXTo67j1wMTjvD9SOhN1x+Z33WPbVRystGJr+cuzq+kXnRovU3Lkvu4EoUwtELZow==
+	bh=mFvvvVE8ka2PxZCyOQCnXSBSm5Iy9DtTsYmVSpiDrs8=;
+	b=WSpEKZYMQMHarXYATvT8sxGDWU5Wrni7CrFOKKix+tNzBq5Tu/glrYFaN9nrm87gjPk8
+	 0pEJfSx626Ty/EPLuSty+Q4D0VhTGDyaglWwlQi9MIvQ64wPRLrNHHqFxswsINp4ZrChO
+	 D/NDwCZUWOwHE95vcJmj49DheLJnefw+vIkNAOmRQYMFTmwvDgG2s2yqO0rec/nwfzMVq
+	 mxkPw0iXMltSBD40g7/mNGD16sMYQJgZmlt+T3PM/emWx9XWNykpR+nC7qqr7pWX7X8WF
+	 7xCS5Frj9QChOrqQt2+hfpF2xS8wpqCkJjKMEIKjy3Mcz45BbKI3u4Z9F9czbfQ8msw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Np6/qxrH";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SoJbZGGb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61A2F606A322;
-	Fri,  4 Dec 2026 11:11:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4872606A322;
+	Fri,  4 Dec 2026 11:11:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Np6/qxrH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D44F51F000C2;
-	Fri,  4 Dec 2026 11:11:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SoJbZGGb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D7751F000C2;
+	Fri,  4 Dec 2026 11:11:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382699;
-	bh=Rxpr0w665kn1WTJyxv3sZxI2Ek6yRvHkHeJvupthWAc=;
+	s=korg; t=1796382701;
+	bh=mFvvvVE8ka2PxZCyOQCnXSBSm5Iy9DtTsYmVSpiDrs8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Np6/qxrH65vjrpZFH4Tv9HgoFmi6KyLq1nUsdFLplQg4aRoNSMMez4O6Qvq9CfmQy
-	 qRcSk3Si13d6vfUPc3P2GCuAk3FrheBvu+NnS+gp9+8oU8HJVYWlGB19NrWO+wRsz9
-	 GdieW6zjg6/fYPDCwvHX5Z+8NfOL6KuX20gZjZUw=
+	b=SoJbZGGbpG7Qmr+0QxmrGWk3rMCe3rs+1qNFNnhrxQEC+yWjup8EWxquB+c3pu+WI
+	 DeUyZ/xeYqJdZNrc38oeQfH/O+SKWSw6WwaU8eSiEK2z+e3xbRAgtfhkr0NxnUty5p
+	 a3NnrIQjHQLoAFF6KaK02L4KOG4MoxGQibLfmpLY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Christoph Hellwig <hch@lst.de>,
 	Shao Mingyin <shao.mingyin@zte.com.cn>,
 	Keith Busch <kbusch@kernel.org>
-Subject: [PATCH 6.18 566/703] nvmet-fc: reject duplicate queue IDs on Create Connection
-Date: Fri,  4 Dec 2026 19:07:45 +0900
-Message-ID: <20261204100642.825304928@linuxfoundation.org>
+Subject: [PATCH 6.18 567/703] nvmet-fcloop: free the LS request when delivery fails
+Date: Fri,  4 Dec 2026 19:07:46 +0900
+Message-ID: <20261204100642.852615979@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -70,59 +70,39 @@ Content-Transfer-Encoding: 8bit
 
 From: Shao Mingyin <shao.mingyin@zte.com.cn>
 
-commit 153eac284ebf68be74993643e9b2fe2f9b2b1d88 upstream.
+commit 8c1f99419b6cc51892e259497c8e10a5d079621a upstream.
 
-nvmet_fc_alloc_target_queue() stores the new queue with
+fcloop_h2t_ls_req() allocates a fcloop_lsreq from lsreq_cache and hands
+it to nvmet_fc_rcv_ls_req().  That function only takes ownership on
+success and returns an error without invoking any completion callback
+when the target port is shutting down, the LS payload is too large, or
+the target has no free LS request slot.  The error is returned as-is, so
+the fcloop_lsreq is leaked; every failed LS during a target port
+teardown or an LS slot exhaustion loses one slab object.
 
-	WARN_ON(assoc->queues[qid]);
-	assoc->queues[qid] = queue;
+The target-to-host direction already frees the request when
+nvme_fc_rcv_ls_req() fails.  Do the same here.
 
-The queue ID comes straight from the Create Connection LS and is only
-checked against NVMET_NR_QUEUES.  A remote initiator can send a second
-Create Connection for a queue ID that already exists, or send queue ID 0
-which was already created as the admin queue by Create Association.  The
-WARN fires and the old pointer is overwritten: the old queue's base
-reference is never put, so its workqueue, nvmet_sq and nvmet_cq are
-never released.  For the admin queue this also leaves the controller
-reference unreachable from nvmet_fc_delete_target_assoc(), so the
-controller and its subsystem reference leak permanently.
-
-Publish the queue with cmpxchg() and destroy the newly created queue if
-the slot is already taken, returning the normal queue allocation error
-to the initiator.  This keeps the existing error path and makes both
-duplicate and admin queue IDs fail cleanly.
-
-Fixes: c53432030d86 ("nvme-fabrics: Add target support for FC transport")
+Fixes: 772042dd38ee ("nvmet-fcloop: allocate/free fcloop_lsreq directly")
 Cc: stable@vger.kernel.org
 Reviewed-by: Christoph Hellwig <hch@lst.de>
 Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
 Signed-off-by: Keith Busch <kbusch@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/nvme/target/fc.c |   13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+ drivers/nvme/target/fcloop.c |    2 ++
+ 1 file changed, 2 insertions(+)
 
---- a/drivers/nvme/target/fc.c
-+++ b/drivers/nvme/target/fc.c
-@@ -821,8 +821,17 @@ nvmet_fc_alloc_target_queue(struct nvmet
- 	if (ret)
- 		goto out_fail_iodlist;
+--- a/drivers/nvme/target/fcloop.c
++++ b/drivers/nvme/target/fcloop.c
+@@ -380,6 +380,8 @@ fcloop_h2t_ls_req(struct nvme_fc_local_p
+ 	ret = nvmet_fc_rcv_ls_req(rport->targetport, rport,
+ 				  &tls_req->ls_rsp,
+ 				  lsreq->rqstaddr, lsreq->rqstlen);
++	if (ret)
++		kmem_cache_free(lsreq_cache, tls_req);
  
--	WARN_ON(assoc->queues[qid]);
--	assoc->queues[qid] = queue;
-+	/*
-+	 * Publish the queue only if the slot is still free.  A Create
-+	 * Connection may arrive twice for the same queue ID, or with the
-+	 * admin queue ID that was created by Create Association; replacing
-+	 * the old pointer would leak that queue and its controller
-+	 * reference forever.
-+	 */
-+	if (cmpxchg(&assoc->queues[qid], NULL, queue)) {
-+		nvmet_sq_destroy(&queue->nvme_sq);
-+		goto out_fail_iodlist;
-+	}
- 
- 	return queue;
- 
+ 	return ret;
+ }
 
 
