@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384803;
-	b=JUPWdDi1IMghklOPqBwrS4uF2EhScEwdc6pB5Zax5pZs6ltIQUyRsLQ7RcQR1gTDZbXR
-	 SOkwjHrHbjf/D9jMJ8d+HAc/joIDjBI7sH05xueQZf+T0Sj0r/8TyF/47TkAZSmwEgfXL
-	 s5k4sMJFXo4WqTTt4etbUWKiV10CGajPdrgExZAguvkbhDyJIPvkLXNr7DKDhSf6yPUSx
-	 K/rvSDvp3CvptX9wI37YO+bJlNIQ1x3MeJJ0WwI3xxg8qTnGds62w/rD4lasRlA1D2x2v
-	 r0hyOI27uqL9QQrZdwnN5r7ov+bvuWMBos0lm0EHhnyopbS6Al2kHc0cHa+GHOjDZAw==
+	t=1796384805;
+	b=vRxoOBoMJ++2zd1d7CX4BNLqf7wpreGpfOowZZk5arRZHRIo+gXQ37ZmnudpI1gwaQLw
+	 M2tC+hB6yyVTqLX4/0Ok6UDQyLrGEq2eDdeJFMY03fp3S2/nkYo86E3KtGO4KkgrOLVLO
+	 UXK9dVX1GGsVvUQbcxlciBMbBpAggF87qqC4wr+20/yxCr8eiMOphvjw5CTydcUJdSEEc
+	 oofWQsQXcm5JpySUJN/drBTe7ozBDX3mlFxcrBFXsLofcQ0ZwYiuhchM9a0/IdhMoVBo9
+	 ZCQvE+g+RNHyqqvFOpokpf5mVesvO4YccBoUzMWyxeM929DCbn5Q8Zz36/dejhDA/rw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384803;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384805;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=US4Kwq9h9ZnRxx/CQILk+qNJry3cXGCE0uuqCYr6MHQ=;
-	b=UiRX05PVe9LJHLhKiZF7RD94b1NQZTw0hAkqFq9STshXODoPGz/JBTekATFAAsbRPfch
-	 c1Vhfd/cG2HKAgeacqbY/9iuV7y6Yds6GpsWwYPHxKdzxlsmNykYnvtzxxmNvpmDiZ04B
-	 XarUJN0KFaJT8v9YSYxmAgxXBg+V79qGUqttAI7OFWfT5jHeoYxIhY/1RTnwL4CgI9AYf
-	 vnn5NhH8gV6x9wR3FZgEw6dVPNNtXs61R9h0H4p6WrxA66bVwWd6Qz6Mm4VO/YgIoEVJ5
-	 DiZywogF39dr6hS3VSZCih+sWiBxzYhuwyRgVh5drbf9fUtkBPk4HSXy/6uuRFUD4kQ==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=BU2KG9M1WCKnhX8h8cY0yjlC2F2yPLXQz4ldDr0xADo=;
+	b=U6jMUcvSwkf5NJ8P1CdaIm6ud/oZgucWHQj+Z9Ga6G4ShncDaNnrFLs46Gpm256aT1PU
+	 PfYYYbzuvlpCqa++586bpSv8KlzLi7m9p9yh6sOftkAk5gVMP3mX9BYyASkq1bzS7QbQX
+	 VpaMfVGNB3H9/sV4NrLJw3el3EwzO4Sj5S83rJqffUlJWlrIvNjkpaIeLZuhkwmVMRxXS
+	 0BFiP9RgGg1lNJA3tGsib0nu5m7CQgGjKnTbykSml2G0Ue+kQOOjThuuZnsgdTYz6ousQ
+	 sns4XGSzl7JBJ2dzTdcCs3b1D5odT3kA2pYmB2pycq+MmovD14DtmErywNZrFAU904g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SaSr0WIg;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PmkU1cE3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B139606A32C;
-	Fri,  4 Dec 2026 11:46:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84837606A322;
+	Fri,  4 Dec 2026 11:46:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SaSr0WIg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9723A1F000C2;
-	Fri,  4 Dec 2026 11:46:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PmkU1cE3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC4FB1F000C2;
+	Fri,  4 Dec 2026 11:46:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384803;
-	bh=US4Kwq9h9ZnRxx/CQILk+qNJry3cXGCE0uuqCYr6MHQ=;
+	s=korg; t=1796384805;
+	bh=BU2KG9M1WCKnhX8h8cY0yjlC2F2yPLXQz4ldDr0xADo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SaSr0WIgHBQf0UDKilgz9C++5aLIJUauUtW8byDALQdlmjkqfWaLcyo8lcdj7fwDM
-	 Lo/qnSet+rmvj+b9e9Z4+iKXHa9vYJAd7u2Pp+GMpHRP/ahCE6AnyN0kNiplAAQou/
-	 7IqbYCrHyFdR7FjAeCf86TOPOwmVU/hHypw02DmE=
+	b=PmkU1cE3KTkDuAhEbJmo6ZRzriA4eedpHTsVsY3caZ+vz4yPeoGh12OK1hHWZIX2r
+	 bkqEKs1ZqgJbgC/oaJ+YlZtwO21J+t+UhK3/pazX5QNYyyqqgJD4f95RZRBJscptDm
+	 oUMsC94CD6cz/OlZ0dKq6ficGX13UtjP9ORHCHEw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Tapio Reijonen <tapio.reijonen@vaisala.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	sashiko-bot <sashiko-bot@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Stephane Eranian <eranian@google.com>,
+	Arnaldo Carvalho de Melo <acme@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0300/1167] gpio: pcf857x: implement get_direction()
-Date: Fri,  4 Dec 2026 18:55:27 +0900
-Message-ID: <20261204100709.843389277@linuxfoundation.org>
+Subject: [PATCH 6.6 0301/1167] perf jitdump: Free event in jit_repipe_code_move()
+Date: Fri,  4 Dec 2026 18:55:28 +0900
+Message-ID: <20261204100709.868081109@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -63,110 +64,56 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.6-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Tapio Reijonen <tapio.reijonen@vaisala.com>
+From: Arnaldo Carvalho de Melo <acme@redhat.com>
 
-[ Upstream commit ed14364ae8c310cc3f3f649ffcbc7f82befe1579 ]
+[ Upstream commit 7fc5851aac606b9e4143f6857710cc5f346770c5 ]
 
-The GPIO core warns (and taints the kernel) when a gpiochip lacks
-.get_direction() and a consumer queries a line's direction, for example
-via /sys/kernel/debug/gpio. pcf857x provided direction_input/output but
-no get_direction.
+jit_repipe_code_move() allocates a perf_event with calloc but never
+frees it — the 'out' label exits with only perf_sample__exit().
 
-These quasi-bidirectional expanders cannot report direction in hardware,
-and the 'out' software latch alone is ambiguous - a released (input)
-line and an output driven high both read back as a set bit. Track the
-direction explicitly in a 'dir' latch updated by the direction_input(),
-direction_output() and set_multiple() paths, and return it from
-get_direction(). Initialise it from the same reset state as 'out':
-released lines are inputs, lines flagged in the power-on latch are
-driven-low outputs.
+The sibling function jit_repipe_code_load() correctly calls
+free(event) at its out label.  Add the same free(event) to
+jit_repipe_code_move().
 
-Fixes: 15fae37d9f5f ("gpiolib: pcf857x i2c gpio expander support")
-Signed-off-by: Tapio Reijonen <tapio.reijonen@vaisala.com>
-Reviewed-by: Linus Walleij <linusw@kernel.org>
-Link: https://patch.msgid.link/20260825-b4-gpio-pcf857x-get-direction-v1-1-de15996ae354@vaisala.com
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-[ sashal: Adjusted pcf857x_set_multiple() context: this tree's function returns void with a bare gpio->write(), so only the dir update was added, and the probe() context differs (no reset_gpio line). ]
+Fixes: 9b07e27f88b9 ("perf inject: Add jitdump mmap injection support")
+Reported-by: sashiko-bot <sashiko-bot@kernel.org>
+Reviewed-by: Ian Rogers <irogers@google.com>
+Cc: Stephane Eranian <eranian@google.com>
+Assisted-by: LLM
+Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+[ sashal: Added an out: label with free(event); and changed the early return ret; after the mmap2 failure to goto out;, since this tree's function has no out: label or perf_sample__exit(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpio/gpio-pcf857x.c | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
+ tools/perf/util/jitdump.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpio/gpio-pcf857x.c b/drivers/gpio/gpio-pcf857x.c
-index 53b69abe67871..2c3abf576f7a2 100644
---- a/drivers/gpio/gpio-pcf857x.c
-+++ b/drivers/gpio/gpio-pcf857x.c
-@@ -68,8 +68,9 @@ MODULE_DEVICE_TABLE(of, pcf857x_of_table);
- struct pcf857x {
- 	struct gpio_chip	chip;
- 	struct i2c_client	*client;
--	struct mutex		lock;		/* protect 'out' */
-+	struct mutex		lock;		/* protect 'out' and 'dir' */
- 	unsigned int		out;		/* software latch */
-+	unsigned int		dir;		/* direction latch (1 = input) */
- 	unsigned int		status;		/* current status */
- 	unsigned int		irq_enabled;	/* enabled irqs */
+diff --git a/tools/perf/util/jitdump.c b/tools/perf/util/jitdump.c
+index 58ba7d6806c4b..10505db63e386 100644
+--- a/tools/perf/util/jitdump.c
++++ b/tools/perf/util/jitdump.c
+@@ -672,12 +672,14 @@ static int jit_repipe_code_move(struct jit_buf_desc *jd, union jr_entry *jr)
  
-@@ -122,12 +123,21 @@ static int pcf857x_input(struct gpio_chip *chip, unsigned int offset)
+ 	ret = perf_event__process_mmap2(tool, event, &sample, jd->machine);
+ 	if (ret)
+-		return ret;
++		goto out;
  
- 	mutex_lock(&gpio->lock);
- 	gpio->out |= (1 << offset);
-+	gpio->dir |= (1 << offset);
- 	status = gpio->write(gpio->client, gpio->out);
- 	mutex_unlock(&gpio->lock);
+ 	ret = jit_inject_event(jd, event);
+ 	if (!ret)
+ 		build_id__mark_dso_hit(tool, event, &sample, NULL, jd->machine);
  
- 	return status;
++out:
++	free(event);
+ 	return ret;
  }
  
-+static int pcf857x_get_direction(struct gpio_chip *chip, unsigned int offset)
-+{
-+	struct pcf857x *gpio = gpiochip_get_data(chip);
-+
-+	return (gpio->dir & (1 << offset)) ? GPIO_LINE_DIRECTION_IN
-+					   : GPIO_LINE_DIRECTION_OUT;
-+}
-+
- static int pcf857x_get(struct gpio_chip *chip, unsigned int offset)
- {
- 	struct pcf857x *gpio = gpiochip_get_data(chip);
-@@ -163,6 +173,7 @@ static int pcf857x_output(struct gpio_chip *chip, unsigned int offset, int value
- 		gpio->out |= bit;
- 	else
- 		gpio->out &= ~bit;
-+	gpio->dir &= ~bit;
- 	status = gpio->write(gpio->client, gpio->out);
- 	mutex_unlock(&gpio->lock);
- 
-@@ -182,6 +193,7 @@ static void pcf857x_set_multiple(struct gpio_chip *chip, unsigned long *mask,
- 	mutex_lock(&gpio->lock);
- 	gpio->out &= ~*mask;
- 	gpio->out |= *bits & *mask;
-+	gpio->dir &= ~*mask;
- 	gpio->write(gpio->client, gpio->out);
- 	mutex_unlock(&gpio->lock);
- }
-@@ -295,6 +307,7 @@ static int pcf857x_probe(struct i2c_client *client)
- 	gpio->chip.set_multiple		= pcf857x_set_multiple;
- 	gpio->chip.direction_input	= pcf857x_input;
- 	gpio->chip.direction_output	= pcf857x_output;
-+	gpio->chip.get_direction	= pcf857x_get_direction;
- 	gpio->chip.ngpio		= (uintptr_t)i2c_get_match_data(client);
- 
- 	/* NOTE:  the OnSemi jlc1562b is also largely compatible with
-@@ -366,6 +379,7 @@ static int pcf857x_probe(struct i2c_client *client)
- 	 * reset state.  Otherwise it flags pins to be driven low.
- 	 */
- 	gpio->out = ~n_latch;
-+	gpio->dir = ~n_latch;
- 	gpio->status = gpio->read(gpio->client);
- 
- 	/* Enable irqchip if we have an interrupt */
 -- 
 2.53.0
 
