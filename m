@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388586;
-	b=ZaXQu5bQTltNrgt7Faac5alNjuVZ1ujI8orBGiOdkOKeoKgojsOUu+6PKB7QT9GcchAG
-	 BYFkjC6gqHB8pB1jeGb4TIUgqINrCG+i7Kwh8M9ALL699Rb/04zOjZ3iwipK7R/Vh2h9o
-	 WfxQgNGXkfYfAGfQre/FqU3DwBHHnqlbgXcLpxpWi0187yaHfpxElXjRcqXLiXAHdqnCy
-	 PGcwfwP8YwunIRLzeB9XUm+FaTHLypZu1U5z7oAMWUDacu/TI77Bb9nk31/pYd/v5h7FB
-	 0LxEdqsfrO4Z3Rd6tJPE7LKC4Gz01eIXJg2B4ffm9F53xZqep1nlwyxsEyYovm38grA==
+	t=1796388588;
+	b=Q6mMnjcuTZOAcRPWR3UeX4PJy9caV44JoCe4gdwMBdtkFkkvTXv4AeLKYujKgQyH8KM6
+	 wzPo12SWNzRlpf3cQJ5fu7iUUFc+W67jcQZGusNPiZqElVMzSgolB8NTQsJbJsPVHgOxt
+	 ttgrlbGLORmJxk8Nt2IxgkdqxSb6OWKPyM9pynKmeUz1pyAiW2sW3yhRq92KqVTkQy0rH
+	 omEcAGAJXlikRmsg7Zv+uHWKag12rN61HvxNq5UX+1F05oaTy2tLM5Q+UsIGpe1D9RCcw
+	 ghRshWiOAFDpK8146H3Ci31/bEEn1xXxgDQG2OhCtDvGUFipkY9fPhh+/1XnQeRMF1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388586;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388588;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=qwciOL1Gebx4z92hHWhnkMwf6sGtxUCNdT5Kz+bX1Pw=;
-	b=oYik/3QmgmZW28k9t0+F1XWh5wRkIXI4Ot965BgIoMIhb1qpOpmBxSYWD3cs8QJWq6IK
-	 VQZTuc8H4/ZuAnFPZvT6JV215ujIBQRoAszwV6EMoeoeszMhQAYCIchEc8iW1bTk3w2TL
-	 O0bGDQjdESJc8ldW7j3qSpI+wtx7nnyjHqasD7X0edueRKbRt3y2xYoXmjDjjJUWD/ToD
-	 Wloo5KTP2QOZpo/Mc4S14aXmOkY9aLWvgS4P9zjuC/YfbHZOEV7pUaOv47V7sI1dq+nob
-	 8j45KQFni6FrCw3nEfKTNWmBpjN7dZr3nkrD2mPt82v01uaOmiSQdMU74Ss2sgwzVFA==
+	bh=XQwhXHrZDlX6z74gxLipCYQbI0QCprs+qnXdjn8qalA=;
+	b=QitA3nN68ByGE5jwFPQNpP6zVTSdAgeYXrWk8LmXUk+HerVF68d+MTr3YW+B3y7d1yr0
+	 WNff+OG+Yy9yOlLaLnZxF/WzWV9PJMRLqoBh+5/xKIURnlUFjVaCjsJASLBcbt3PMltkX
+	 L9Ehkw2qZ7JdGvOYjRpCOwRyaQ0fAD4nR5/UxhO31oMT2NA8LstIKqfsfFGluddevPbG9
+	 s/QIX/KWjruKVhG1zjfabzhG13HRs2NeTjLl4DynLAP6WPBjc+MA/aW8RsquUzSHfBHz5
+	 j7PbpvxHF6aS/qW9BIX/vXpAPt+gV7xnMG590HuxlSTuRvgixTq/XQSwX181MMG7gqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=r+3jATMA;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1msLDOTC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1730E606A322;
-	Fri,  4 Dec 2026 12:49:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6437F606A322;
+	Fri,  4 Dec 2026 12:49:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=r+3jATMA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 330671F00934;
-	Fri,  4 Dec 2026 12:49:45 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1msLDOTC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D46B41F000C2;
+	Fri,  4 Dec 2026 12:49:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388585;
-	bh=qwciOL1Gebx4z92hHWhnkMwf6sGtxUCNdT5Kz+bX1Pw=;
+	s=korg; t=1796388588;
+	bh=XQwhXHrZDlX6z74gxLipCYQbI0QCprs+qnXdjn8qalA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=r+3jATMAx6x8UtYHmYD0ROcapjAtwPAfpR51GdGfLZfWzbpGRTWdXwnByv10xXLVG
-	 AIPXmiNYCJKmfERozqtcYmErAwuBHQaBTAGuLoZlTM6SWHHRFt9a4L3wlNRzaSZfO2
-	 c+oA6b158ycktKpXNzJqtnzIXJPa99ZFAeN/JGtA=
+	b=1msLDOTC/RnUFz2GnYsh21baID68zJp+skPqCxIF1TXOHmKD+dDMSWNgx1xeYe5u0
+	 QmWyvjqVvE8yvV0bcSYSsHeCwxup4J/WSIbPnHt3RjN8Qh4ZQs+1p5HOXARxq7M1dp
+	 HDo3JVfMN73I5ME4mQ1hEl1HpIEcppTQIn6xf6hs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Wahid Khan <wahidzk0091@gmail.com>,
-	Ian Bridges <icb@fastmail.org>,
-	Namjae Jeon <linkinjeon@kernel.org>,
+	stable <stable@kernel.org>,
+	Wentao Liang <vulab@iscas.ac.cn>,
+	Ian Abbott <abbotti@mev.co.uk>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0677/1059] ksmbd: refuse to read a handle that is not open for reading
-Date: Fri,  4 Dec 2026 19:03:28 +0900
-Message-ID: <20261204100701.551839124@linuxfoundation.org>
+Subject: [PATCH 6.1 0678/1059] comedi: comedi_bond: Fix leak of opened device references
+Date: Fri,  4 Dec 2026 19:03:29 +0900
+Message-ID: <20261204100701.577445363@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,58 +69,100 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Wahid Khan <wahidzk0091@gmail.com>
+From: Ian Abbott <abbotti@mev.co.uk>
 
-[ Upstream commit 2fd145f8865bb1a6c38a3dc68fa44290008789d8 ]
+commit fa0858523f07f8dd71d89b221f4422c3b8096d90 upstream.
 
-smb2_create_open_flags() picks the open mode from the read and write
-bits of the desired access. FILE_EXECUTE and FILE_READ_ATTRIBUTES select
-neither, so a request for FILE_WRITE_DATA | FILE_EXECUTE |
-FILE_READ_ATTRIBUTES opens the file O_WRONLY.
+bonding_attach() calls do_dev_config() to open other comedi devices
+specified by the user and tries to make use of them as part of the
+'bonding' device.  If it successfully opens the other device but cannot
+use it (either because it does not any subdevices of a type the
+'bonding' device can use, or because of some error that occurs while
+dealing with its subdevices) then it is left in the open state and the
+fact that it is open does not get recorded by the 'bonding' device, so
+the reference to the opened device gets lost.  Fix it by closing the
+opened device if it could not be bound to the 'bonding' device.
 
-smb2_read() accepts FILE_READ_ATTRIBUTES and ksmbd_vfs_read() accepts
-FILE_EXECUTE, so a later READ on that handle passes both checks and
-reaches __kernel_read() on a file that has no FMODE_READ:
+To match previous behavior, if the opened device is unsuitable then
+ignore it (after closing it).  The opened devices recorded by the
+'bonding' device will eventually get closed by bonding_detach() even if
+bonding_attach() returns an error.
 
-  WARNING: fs/read_write.c:518 at __kernel_read
-   __kernel_read
-   ksmbd_vfs_read
-   smb2_read
-   handle_ksmbd_work
-
-Any client that can open a file with write access on a share, including
-a guest session, can trigger it; with panic_on_warn it takes the machine
-down.
-
-Return STATUS_ACCESS_DENIED when the file is not readable.
-
-Fixes: f44158485826 ("cifsd: add file operations")
-Cc: stable@vger.kernel.org
-Signed-off-by: Wahid Khan <wahidzk0091@gmail.com>
-Reviewed-by: Ian Bridges <icb@fastmail.org>
-Tested-by: Ian Bridges <icb@fastmail.org>
-Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
-[ sashal: Adapted the posix check to the older !work->tcon->posix_extensions condition instead of !fp->is_posix_ctxt. ]
+Fixes: 3cf840f65ad5 ("Staging: comedi: add comedi_bond driver")
+Cc: stable <stable@kernel.org>
+Reported-by: Wentao Liang <vulab@iscas.ac.cn>
+Link: https://lore.kernel.org/lkml/20261103063301.1025860-1-vulab@iscas.ac.cn
+Signed-off-by: Ian Abbott <abbotti@mev.co.uk>
+Link: https://patch.msgid.link/20261103173610.89687-1-abbotti@mev.co.uk
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+(cherry picked from commit fa0858523f07f8dd71d89b221f4422c3b8096d90)
+Signed-off-by: Ian Abbott <abbotti@mev.co.uk>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/smb/server/vfs.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/comedi/drivers/comedi_bond.c | 24 +++++++++++++++++++-----
+ 1 file changed, 19 insertions(+), 5 deletions(-)
 
-diff --git a/fs/smb/server/vfs.c b/fs/smb/server/vfs.c
-index 892ca634d1d66..1524454ef6de9 100644
---- a/fs/smb/server/vfs.c
-+++ b/fs/smb/server/vfs.c
-@@ -394,6 +394,10 @@ int ksmbd_vfs_read(struct ksmbd_work *work, struct ksmbd_file *fp, size_t count,
- 	if (ksmbd_stream_fd(fp))
- 		return ksmbd_vfs_stream_read(fp, rbuf, pos, count);
+diff --git a/drivers/comedi/drivers/comedi_bond.c b/drivers/comedi/drivers/comedi_bond.c
+index 78c39fa841776..076aecae2c776 100644
+--- a/drivers/comedi/drivers/comedi_bond.c
++++ b/drivers/comedi/drivers/comedi_bond.c
+@@ -182,7 +182,9 @@ static int do_dev_config(struct comedi_device *dev, struct comedi_devconfig *it)
+ 		char file[sizeof("/dev/comediXXXXXX")];
+ 		int minor = it->options[i];
+ 		struct comedi_device *d;
+-		int sdev = -1, nchans;
++		int sdev = -1;
++		int nchans;
++		int nope = 1;
+ 		struct bonded_device *bdev;
+ 		struct bonded_device **devs;
  
-+	/* The access granted on open can include FILE_EXECUTE for a write-only file */
-+	if (!(filp->f_mode & FMODE_READ))
-+		return -EACCES;
+@@ -221,11 +223,14 @@ static int do_dev_config(struct comedi_device *dev, struct comedi_devconfig *it)
+ 				dev_err(dev->class_dev,
+ 					"comedi_get_n_channels() returned %d on minor %u subdev %d!\n",
+ 					nchans, minor, sdev);
+-				return -EINVAL;
++				nope = -EINVAL;
++				break;
+ 			}
+ 			bdev = kmalloc(sizeof(*bdev), GFP_KERNEL);
+-			if (!bdev)
+-				return -ENOMEM;
++			if (!bdev) {
++				nope = -ENOMEM;
++				break;
++			}
+ 
+ 			bdev->dev = d;
+ 			bdev->minor = minor;
+@@ -246,10 +251,12 @@ static int do_dev_config(struct comedi_device *dev, struct comedi_devconfig *it)
+ 				dev_err(dev->class_dev,
+ 					"Could not allocate memory. Out of memory?\n");
+ 				kfree(bdev);
+-				return -ENOMEM;
++				nope = -ENOMEM;
++				break;
+ 			}
+ 			devpriv->devs = devs;
+ 			devpriv->devs[devpriv->ndevs++] = bdev;
++			nope = 0;	/* keeps the device open */
+ 			{
+ 				/* Append dev:subdev to devpriv->name */
+ 				char buf[20];
+@@ -260,6 +267,13 @@ static int do_dev_config(struct comedi_device *dev, struct comedi_devconfig *it)
+ 					sizeof(devpriv->name));
+ 			}
+ 		}
 +
- 	if (!work->tcon->posix_extensions) {
- 		int ret;
++		if (nope) {
++			/* Opened device cannot be used, so close it. */
++			comedi_close(d);
++			if (nope < 0)
++				return nope;
++		}
+ 	}
  
+ 	if (!devpriv->nchans) {
 -- 
 2.53.0
 
