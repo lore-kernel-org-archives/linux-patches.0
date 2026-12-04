@@ -1,54 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386940;
-	b=see/foGZXEBHrVinoPwA2vg9M4KiLthF00wMv6iaB76yHlLSxb+Wqckg3l7NIvdwSURr
-	 4+v41kFdxuqCNbPMXiaejH2dsG+opRv4PSa/Ec8x30l/1h1I7H5nYCnjQqC3leAD4VltU
-	 WcVafOsekbYYUl0Go7dcClAY3XzgIOBA+FRD3yn1exVPn054t9paSXG2IEH/uIK4L9Jou
-	 z+brtc7QtExSy9/kn9Cm0cpMm/iKJQI8a5b/jyppOLU4lOO51Z66rJhJl5hNgYFRsDeZv
-	 sY1iIV0HfIt0DtOz6DHYs6Mxha36jUrVHsup0b8J7ZoEp044XmDyL1QuMjcSrJ0oWfg==
+	t=1796386943;
+	b=wTU4InJQr8dr5jdQv+qYqHEcGL3twfl+nqvpXyLl/xDLqK6GbHsvX4Derw4we+m/MhLM
+	 Saak6ZRoSCkpXt34yXUZWcoW3v24+cU4C9gqsP5yQ/J73S6Cg8ZhpbKGKwxe90Zshp66o
+	 DwIAx86kXEwze1nBKUFtnY3MtOos2kC2JCFEfv95RLBcol/2gu3CMVHsSHRV1mnhGZNbo
+	 Spi6otcOzZd+Z7+ScfNmyH+EPxY3DoI6y8CQspOFjXSuZ4QnGwBqo+fFTB+wr8qV3tA2j
+	 3pOjbg7WdOw5YuMjc68+TfWa6zXenL6AXnQDgoqW/aEPjwhcppziOcUcHT2dTbUu9KA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386940;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386943;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=UvkIx4hzTKenOeUcyQ58hFN+dA1VZm8BZQSgnwV4szU=;
-	b=kPqvlPBPqWx4E9PcZqGAwcGDpFagyg5uIVsKFyNkxkVgv9fVZAekKolzZhN5zJlfC4WM
-	 pEWy0HjY/Yue8CXi/En+YlZ3dLZ4R274DHF6ePhxWSISrY6EUNzPL971qbt7n5baNEMsj
-	 IODjqHi/xlqF7bMch09CnWWq1y8cQW8gehClzuY/lGAFWZNS+dJF/d0Zfi1SCoQF7d4Ia
-	 irw0tJ7FGvEUOKkJhvQk2F/odFjh0YDYM7Y2RtEIROKbJgyClisq0nhcXhB9W1mA+wbMH
-	 EJVAjYyxLSoKS8HoHG5MRWDVmuR3go6qysa542uXRz4mwnqBB1U2WG2eGxGTaRZ45SA==
+	bh=fqNE0RVShCFWCm++LtHcC17cgqRcwVC1WBsT7XcnyyU=;
+	b=giO5LJtIQyy5hBrnYzjnHiaKBUpBd0h8Jb+4BG/+MoeMu4eI7LdOG2BG3AcdOmyG2EXx
+	 5BVwUDp00NtQqBLWqp3kujKo4CGN7FdwAuvibu+FGHIhw2+tm7U+qFbxde0yEzx/wc6JL
+	 Nu7w4ZwP/ozHJPLmHGKQtdBBy6mZz5Cz4YjGV+8pou9j/8xX78Un8+gkmLkKRLb5Zzgv5
+	 R+SixwB78Vhy6UteSDjg4ayO+/r9NVH2VxqUHXGeHtTJuuHZ1wHPYpi7+sHzlC3FcDYBh
+	 XbBEo85R1Bu7mOysLzNBBtCqUEW3PQ98MVTP45goYfhKFyoeXRffrTFiJusMkMWp5Sg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XmIQ2f4b;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Xt4ZyVNn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15DE2606A32C;
-	Fri,  4 Dec 2026 12:22:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E936A606A322;
+	Fri,  4 Dec 2026 12:22:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XmIQ2f4b
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 509E91F000C2;
-	Fri,  4 Dec 2026 12:22:19 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Xt4ZyVNn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 14C3A1F00933;
+	Fri,  4 Dec 2026 12:22:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386939;
-	bh=UvkIx4hzTKenOeUcyQ58hFN+dA1VZm8BZQSgnwV4szU=;
+	s=korg; t=1796386942;
+	bh=fqNE0RVShCFWCm++LtHcC17cgqRcwVC1WBsT7XcnyyU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XmIQ2f4bZtOmDkmT9LY051qdih9fHOLNYfy/f31I2Y7yhevuBZFicwMl18fVsQsrY
-	 xkO11Ph9weQUumU6OraWUYgy71zn4PS15z7wO6+FpcIV450d2RQjOzKmnpwUJEvoHT
-	 EIFj59Nbck4qJe089qIpgZW8nzLYiq/JQUUvQ/8g=
+	b=Xt4ZyVNnVRciaDJl1EgrbZdfAs9vmdx7IsH9mmofuiRImIa9AZDcMfgUF94aikQCN
+	 APDReJFUMiMmaW9Ne4OE2H+Jw/hSac20w1HAK6ySV3kbKJy9jmt7xWcHW+CRN788J6
+	 eNCHwl7RGLpxbmdf0TcoSbc2VAkqVygtApTJwoZE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Guicai Ma <maguicai@kylinos.cn>,
-	Jarkko Sakkinen <jarkko@kernel.org>
-Subject: [PATCH 6.6 1155/1167] KEYS: Use kfree_sensitive() in keyctl_pkey_e_d_s()
-Date: Fri,  4 Dec 2026 19:09:42 +0900
-Message-ID: <20261204100732.273266118@linuxfoundation.org>
+	Eric Dumazet <edumazet@kernel.org>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Octavian Purdila <tavip@google.com>,
+	Dave Miller <davem@davem-thinkpadp1gen8.ibmlond.csb>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1 0061/1059] tcp: do not let tcp_collapse() drive sk_forward_alloc negative
+Date: Fri,  4 Dec 2026 18:53:12 +0900
+Message-ID: <20261204100645.667439441@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
-References: <20261204100702.047403948@linuxfoundation.org>
+In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
+References: <20261204100643.980430235@linuxfoundation.org>
 User-Agent: quilt/0.69
 X-stable: review
 X-Patchwork-Hint: ignore
@@ -63,44 +66,55 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-6.6-stable review patch.  If anyone has any objections, please let me know.
+6.1-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Guicai Ma <maguicai@kylinos.cn>
+From: Eric Dumazet <edumazet@kernel.org>
 
-commit f779bd424bf27e17cee57c94f068328be29f3662 upstream.
+[ Upstream commit 031c403d13e5046750e2abebd4e770631e7c4627 ]
 
-keyctl_pkey_e_d_s() frees the temporary 'in' and 'out' buffers with
-kfree(). For encrypt, decrypt and sign operations these buffers hold
-plaintext or other sensitive data.
+tcp_collapse() charges each newly allocated skb with skb_set_owner_r()
+before the skbs it replaces are freed, without scheduling memory first.
 
-Free them with kfree_sensitive() instead.
+Since sk_mem_uncharge() reclaims eagerly, sk->sk_forward_alloc has no
+cushion and can become negative. This can be durable when the collapsed
+skbs had a high payload/truesize ratio or were partially read, because
+the new skbs can have a bigger total truesize than the old ones.
 
-Closes: https://sashiko.dev/#/bug/linux-4199b169-0b8d-4055-9a71-6b5b79e38eb3
-Fixes: 00d60fd3b932 ("KEYS: Provide keyctls to drive the new key type ops for asymmetric keys [ver #2]")
-Cc: stable@vger.kernel.org
-Signed-off-by: Guicai Ma <maguicai@kylinos.cn>
-Link: https://lore.kernel.org/r/20261124052849.940005-1-maguicai@kylinos.cn
-Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+A negative sk_forward_alloc then confuses tcp_wmem_schedule(), which
+can return a negative length to tcp_sendmsg_locked(), triggering
+a WARN_ON_ONCE(bytes > INT_MAX) in check_copy_size().
+
+Call sk_forced_mem_schedule() before charging nskb.
+
+Fixes: 4890b686f408 ("net: keep sk->sk_forward_alloc as small as possible")
+Signed-off-by: Eric Dumazet <edumazet@kernel.org>
+Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
+Signed-off-by: Octavian Purdila <tavip@google.com>
+Signed-off-by: Dave Miller <davem@davem-thinkpadp1gen8.ibmlond.csb>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- security/keys/keyctl_pkey.c |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ net/ipv4/tcp_input.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
---- a/security/keys/keyctl_pkey.c
-+++ b/security/keys/keyctl_pkey.c
-@@ -323,9 +323,9 @@ out_up_key_sem:
- 		ret = -EFAULT;
+diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
+index 125deb05e76ef..cdd918198d0e6 100644
+--- a/net/ipv4/tcp_input.c
++++ b/net/ipv4/tcp_input.c
+@@ -5377,6 +5377,10 @@ tcp_collapse(struct sock *sk, struct sk_buff_head *list, struct rb_root *root,
+ 			__skb_queue_before(list, skb, nskb);
+ 		else
+ 			__skb_queue_tail(&tmp, nskb); /* defer rbtree insertion */
++		/* nskb is charged before the skbs it replaces are freed.
++		 * Make sure sk->sk_forward_alloc can not become negative.
++		 */
++		sk_forced_mem_schedule(sk, nskb->truesize);
+ 		skb_set_owner_r(nskb, sk);
+ 		mptcp_skb_ext_move(nskb, skb);
  
- error_out:
--	kfree(out);
-+	kfree_sensitive(out);
- error_in:
--	kfree(in);
-+	kfree_sensitive(in);
- error_params:
- 	keyctl_pkey_params_free(&params);
- 	return ret;
+-- 
+2.53.0
+
 
 
