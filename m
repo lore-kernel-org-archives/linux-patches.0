@@ -1,52 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380577;
-	b=tu/PHwpO1lmJHagWAvHaqzBrp77Iu1gKcbRYpsotx9/tJzPMSNP74aDiNNI5KfWWJuzc
-	 SAPd0n3tBfBFqSrPBrtRL0Pv1klUSTUn3o/6IMchroV9OnbRNVu20nYHHO8FwTs0+16oR
-	 bTTrnuIO6EA8pvzLi7tJxGyfVvzISSt9VWScRRRnlQJXd8yHQ/pOQfvoqPLxTXfO0zdRT
-	 YJH2Sk6QnudjRxm/zvs7dnRDVZJHnJmaV6gH4aa14qjYW0l71nmSkkSZoz6XcwuwV5Fo1
-	 N20IDEqNQwsVVl9q196UqA4xW3rfLL8XCIUqGZfAD8BHow9eR2qBk1zyIYCFO76N6Pw==
+	t=1796380579;
+	b=YZAsyBxHam80v+BhUcbTrCHeW9fELbwPiWHqaHPddYA/m7VRDr5wrPROJxzNO/EK9gQv
+	 3UG+l8sRKfFGaALm/jio2D8klBfeb4bdb+CEMdhNIpjAYNaDs8h4mDqRY43HlVIwjwFKU
+	 xR27IPeXomMw5BVKQCdQpc8gYEveZoWh364Q4bpQFGFnr8d0wxWi4Qk0pW/zuyhMXsT4j
+	 AhPLTmiUHYZ5ANF/sYTcoHvOnjFQAvXYLyIbTDLIlBMXpxrrg0IK9PfK25ftmXg37JuFs
+	 ySPbjBuTOeFismBG8z5gogqS3rn7M0fFo4mpF5ZPodcaJaVhemt26VY3LtcDFJahCzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380577;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380579;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=fBYwxB5DlJ8jo9tVLpBVyM+Ky1o6q70ZXbAlGQbdP1A=;
-	b=4FfXGSF0a01Q0qy3EmfbmSmM8Z4oibCb48EfvG+IJgfiurOC8hic5owvIXzYozMxmoVK
-	 hQEzxrZjRFPAjRgrejwLzZGxwa2bK798Czzydq9yix+WG/+NgQR+G7/Zm6roU2OFyjFLx
-	 Redsfl+4gnYvaBqZ9OaFh2OCfOSnV+fRIT941FsLcuSqSJ36X+ZpkoH0yEGoybSHdvr4p
-	 iZ8z2jNFlM6st1dWZLI497QPFvYkonYD/toxwt1j6CuU3dJsvdB07o1uyl1rSPOciMI7k
-	 5VlglA3EVWajvRqNIKUYzJY3NMfnhKgh/BrrLgWqKcASTHzFU7zQYMHFjhnqMZK6EXA==
+	bh=BHRvSEq7tMyS3nCNhg1iRFD+mhfWAwEubArVDsQqia8=;
+	b=Ud9Vm0TbNzL3QuzdtXmJWdJnCq/Q0EQpL1jeZ/OgHWneNRn863O3kkuKNmixaMLujidG
+	 k5om596h4T2iOce8R9V2socgoiR1kgQk+Sa+F+YK0do42mIQNFuDcC0OzMZ2i42T2Aqjo
+	 SZzctcs1oM7YWE5X6KoUpxB6WBJaBJ7zimrNiAjpJfVOt8VppGas8573BPQrIrwWEa7D0
+	 dIW+EaIhh7b1+FiLVJZzLy5BcbMBN9tk8gwjWWz0Rs5lc1S+jHN1oYMV1mGu3OZvQHaET
+	 Ro7+iMen7faeLccykzUnyKcUVq8a9kvBLGmT50Kfxus7ink6Kh9cBoYUEP97jmQPvTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D2MtosQ4;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ULCgo+l2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B4E8606A684;
-	Fri,  4 Dec 2026 10:36:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89970606A33E;
+	Fri,  4 Dec 2026 10:36:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D2MtosQ4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6BA91F00933;
-	Fri,  4 Dec 2026 10:36:16 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ULCgo+l2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E9DD1F000C2;
+	Fri,  4 Dec 2026 10:36:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380577;
-	bh=fBYwxB5DlJ8jo9tVLpBVyM+Ky1o6q70ZXbAlGQbdP1A=;
+	s=korg; t=1796380579;
+	bh=BHRvSEq7tMyS3nCNhg1iRFD+mhfWAwEubArVDsQqia8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=D2MtosQ4+1qA2CQYXotvdLavFG3NVdH9Kjz4E9lLtBgrqq2rT7S+FVUy+WucuZCG3
-	 K308rKly6s1LsjV3nbAVZVf7Jq6/rNY909P1vCuy0kXVm5WytxeXs5u1gTtvFozrYd
-	 TTJHiKW47aduj5990qrdCeLUE0iF2QU6F6AyyY3s=
+	b=ULCgo+l2+gEvpF3i0WqkW5voXSruP0+OYsXDeEeu63gmQ5sSD3j/lgCIFvkzsvcXS
+	 doayfqXtBdhpuoGbALp0l04AbckedLrVCO/A1l9toG2w699K5wjMpd3k1eCM9w8L1f
+	 GVHOKZbC9kvdvG8FXKYjJaN9r679nZFenBgVR/eY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sasha Levin <sashal@kernel.org>,
-	Ming Lei <tom.leiming@gmail.com>,
-	Jens Axboe <axboe@kernel.dk>
-Subject: [PATCH 7.3 334/742] selftests/ublk: use the configured kernel UAPI headers
-Date: Fri,  4 Dec 2026 19:03:18 +0900
-Message-ID: <20261204100643.921458553@linuxfoundation.org>
+	Zizhi Wo <wozizhi@huawei.com>,
+	Yu Kuai <yukuai@fygo.io>,
+	Christoph Hellwig <hch@lst.de>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Jens Axboe <axboe@kernel.dk>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 7.3 335/742] block: fix BLKSECDISCARD zero-length range causing page cache invalidation
+Date: Fri,  4 Dec 2026 19:03:19 +0900
+Message-ID: <20261204100643.947631407@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -68,51 +71,68 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Sasha Levin <sashal@kernel.org>
+From: Zizhi Wo <wozizhi@huawei.com>
 
-[ Upstream commit d9667b1a6a3387ef934667b9a2e6c099eee0e4f1 ]
+[ Upstream commit aea1c2ec03b399434ff1bafbb2f0d5076f74ce03 ]
 
-With generated headers in an output directory, the hardcoded source-tree
-include path falls through to distribution headers. New ublk flags and
-structure members, including UBLK_F_IO_DESC_SIZE, are then missing.
+Commit 697ba0b6ec4a ("block: fix integer overflow in BLKSECDISCARD") fixed
+the start+len overflow via check_add_overflow() but did not handle the
+start=0, len=0 case. There, start + len = 0, so end = 0 passes all checks,
+and truncate_bdev_range()->truncate_inode_pages_range() is then called with
+lend=UINT64_MAX, whitch is the "truncate to the end of file" sentinel, so
+the entire page cache is invalidated.
 
-Use KHDR_INCLUDES to consume the headers from the kernel under test, and
-add the headers target as an order-only prerequisite of the ublk
-programs, as nolibc-test does, so that a standalone build installs them
-first. Baseline builds fail on the missing definitions; GCC 14 and Clang
-21 builds succeed with the output-directory headers and target liburing
-development files available.
+Fix this by replacing the validation with blk_validate_byte_range(), which
+already rejects a zero-length range and is what BLKDISCARD uses. This also
+switches the alignment check from a hardcoded 512 to
+bdev_logical_block_size().
 
-Fixes: e371b9d3368c ("selftests: ublk: kublk: fix include path")
-Signed-off-by: Sasha Levin <sashal@kernel.org>
-Reviewed-by: Ming Lei <tom.leiming@gmail.com>
-Link: https://patch.msgid.link/20261126231706.1303486-1-sashal@kernel.org
+Fixes: 0bd1ed4860d0 ("block: pass inclusive 'lend' parameter to truncate_inode_pages_range")
+Signed-off-by: Zizhi Wo <wozizhi@huawei.com>
+Reviewed-by: Yu Kuai <yukuai@fygo.io>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Reviewed-by: Bart Van Assche <bvanassche@acm.org>
+Link: https://patch.msgid.link/20261102080420.3774409-1-wozizhi@huaweicloud.com
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- tools/testing/selftests/ublk/Makefile | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ block/ioctl.c | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
 
-diff --git a/tools/testing/selftests/ublk/Makefile b/tools/testing/selftests/ublk/Makefile
-index 1a50d4695c9fa..8fc3291eaed94 100644
---- a/tools/testing/selftests/ublk/Makefile
-+++ b/tools/testing/selftests/ublk/Makefile
-@@ -1,6 +1,6 @@
- # SPDX-License-Identifier: GPL-2.0
+diff --git a/block/ioctl.c b/block/ioctl.c
+index fb2f4b4d2505e..96da0c87802be 100644
+--- a/block/ioctl.c
++++ b/block/ioctl.c
+@@ -177,8 +177,7 @@ static int blk_ioctl_discard(struct block_device *bdev, blk_mode_t mode,
+ static int blk_ioctl_secure_erase(struct block_device *bdev, blk_mode_t mode,
+ 		void __user *argp)
+ {
+-	uint64_t start, len, end;
+-	uint64_t range[2];
++	uint64_t range[2], start, len;
+ 	int err;
  
--CFLAGS += -O3 -Wl,-no-as-needed -Wall -I $(top_srcdir)/usr/include
-+CFLAGS += -O3 -Wl,-no-as-needed -Wall $(KHDR_INCLUDES)
- CFLAGS += -D_FILE_OFFSET_BITS=64
- ifneq ($(WERROR),0)
- 	CFLAGS += -Werror
-@@ -86,6 +86,7 @@ include ../lib.mk
+ 	if (!(mode & BLK_OPEN_WRITE))
+@@ -190,15 +189,13 @@ static int blk_ioctl_secure_erase(struct block_device *bdev, blk_mode_t mode,
  
- $(OUTPUT)/kublk: $(filter-out $(STANDALONE_UTILS),$(wildcard *.c))
- $(OUTPUT)/ublk_cancel_ready: ublk_cancel_ready.c ctrl.c
-+$(TEST_GEN_PROGS_EXTENDED): | headers
+ 	start = range[0];
+ 	len = range[1];
+-	if ((start & 511) || (len & 511))
+-		return -EINVAL;
+-	if (check_add_overflow(start, len, &end) ||
+-	    end > bdev_nr_bytes(bdev))
+-		return -EINVAL;
++	err = blk_validate_byte_range(bdev, start, len);
++	if (err)
++		return err;
  
- check:
- 	shellcheck -x -f gcc *.sh
+ 	inode_lock(bdev->bd_mapping->host);
+ 	filemap_invalidate_lock(bdev->bd_mapping);
+-	err = truncate_bdev_range(bdev, mode, start, end - 1);
++	err = truncate_bdev_range(bdev, mode, start, start + len - 1);
+ 	if (!err)
+ 		err = blkdev_issue_secure_erase(bdev, start >> 9, len >> 9,
+ 						GFP_KERNEL);
 -- 
 2.53.0
 
