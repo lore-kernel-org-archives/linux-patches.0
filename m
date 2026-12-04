@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381013;
-	b=isTIuKofKBDoDVN1j5eMGpVrkGLFCaO4Sh4AQVrUtRzSwfzzFv5E0CGaE8QLw3K0LVtX
-	 NHyEdYS1UMmeiHAX4TzkE9egX7Ls/A82E+2Ju7rvZyVkzyciirv4z5krx+NG09kk+IsqG
-	 LYJeol5ka2OASLE/PbbRG0GXuel5+7nmJOeO5O5QFvIt4hwt5WuTjPzS97sOHLFtymUT0
-	 ofxwqWG0H3ykXoIPJCdb4Uhy7cfjsOQ/nnQW1txvO1UsMIA2nDubIejqmObNHl2iF19E6
-	 VCNRHkd3+9/70FgemhA5CfbshFweGMo2Nvc+Dt3srhmr6XbdVP3CBnQGhEe9FOFi4FQ==
+	t=1796381015;
+	b=OcJu52sYfQ9IKIcsaITPeQ7FQFhOxoRqmIJGRwiptVoS0i18r3EZ3T9vMwdcCwqoAaVG
+	 FM7j/l0/M40BPMXcvDW4XNMR6IV1L9kE4EqXnB+XI2NlD+f2IRC+LjcD1bwngdYVEBFQp
+	 i4abc0sR7HGs8QHN1hoeKP+GoQlurHRofIC+tEfyXEG7xuObWAHpNpGxSoUDNmr+K/kiV
+	 j2cHY9xsn+kF1tVIQmei+L/xND7MaArKncLXWTVKAhMitxErspCn51Rdqwbq+MHtPf5eO
+	 OAkV/88u/rsLNq8hS3KsTOOhQY8OCpbAo2LMf0dMMgdbyFBlyoRAnscTrteUf+NGnCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381013;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381015;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=JWRock6aPrRoECXuD3q13a9Bu4T+ShTDhNXNpf3zCBM=;
-	b=sJpTvwGjaSVPMFvFTamFki+B3an0ePJKcggtprsJn7dl7bmBm+wLqAEDuLLGH/agwfMf
-	 keekuJTJYW3FO8f+MMKdrmPqw5u3E1NiwLIBZ8wwgXD3w9c3wezTookD4mrQzlC5Z07Gp
-	 qApeXMZgpJubBaO0DTs5fZIXvYwlevg3yna8Hq8/MQX1xGuYxSH1lcz23x2pkXi6AXVy7
-	 q+CmlJKNQxw0FrhI3gU0Q0kOwljvKnVPPhjVuYBwFGSck+TyjOzNUsMP6q2wye7r2KR/A
-	 kvir4OOuZ498Yp2TBma052yBRVSIIKxWfpbV0B22YXoCCxDtRRK2PRhOawLKwYnEThA==
+	bh=H5PKT+R9R6MkJrgN3CdefHuKBIDaTSXmYRe9GKTlXjI=;
+	b=HJ1RkLMzWW2ZuO9PLxb0o7RHvs1i/5e000IEHLLJz97IhhLnxVXL7ZHMLUBUuHJO8vJ3
+	 2MRChafiU6WmsUBxXQ+OIQQEzmjGvnXvL0FlT+ciABXDt5Eh5AtXENohVwgCd4Gw7gUln
+	 iH6lBN88t0UOXjdZE1VJpjBhQ326blabNu0VnuivVVrj4xoGSDAmswBVhcoDdwi0W7xMR
+	 fg+4j0P09nEnmrltuBOkCaO/GbMnjzJq258spOov/MKu3AQnGUqIi97d/GK8PQoMddbbY
+	 wpPDD+/VpORthQgOPARv42XPp/BdlbaFV98ZP0ZWsYa72TKYUB2dkIR7p9e/5uhmevA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XYEydMWR;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jOXJsYM0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48FD6606A32F;
-	Fri,  4 Dec 2026 10:43:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77913606A322;
+	Fri,  4 Dec 2026 10:43:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XYEydMWR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B416A1F0092C;
-	Fri,  4 Dec 2026 10:43:32 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jOXJsYM0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB2E51F000CE;
+	Fri,  4 Dec 2026 10:43:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381013;
-	bh=JWRock6aPrRoECXuD3q13a9Bu4T+ShTDhNXNpf3zCBM=;
+	s=korg; t=1796381015;
+	bh=H5PKT+R9R6MkJrgN3CdefHuKBIDaTSXmYRe9GKTlXjI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XYEydMWRGoQyUCWcCaKcAH+6bmLJuzfCj6eNgs72/hTHpgF7bE2SdqOlGRXB29zbG
-	 w5hiIgeEy9L6nej3er1vm//2ptF0tN/lDlz13uvFihWsEknLjUggp3JASrYUdQ3Mnj
-	 K5s7rWV/hyIKQjcVDmTmKbCqhZHQMKvbQkQLBbOE=
+	b=jOXJsYM0GLhqaLqRmkf7bXP7Y8Uo6KUbSnT+t6kqjxyW/R62NI37SZiCfmrL26hd5
+	 D9Cc5bF4owUiNASSxH2aLxxruCOor5KWLd9EDDF4RevlkJgpkbt6X8lxb8P0iVaI/f
+	 45BD8cU5dd/HLy9nrTLoU/4pFZ2VmZ1nEanQuxi0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Nathan Chancellor <nathan@kernel.org>,
-	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>
-Subject: [PATCH 7.3 519/742] mptcp: Avoid unsequenced accesses to jiffies in mptcp_reset_tout_timer()
-Date: Fri,  4 Dec 2026 19:06:23 +0900
-Message-ID: <20261204100648.950767316@linuxfoundation.org>
+	Jaeyeong Lee <lee@jaeyeong.cc>,
+	Paolo Abeni <pabeni@redhat.com>
+Subject: [PATCH 7.3 520/742] net/tls: serialize context removal in tls_device_down()
+Date: Fri,  4 Dec 2026 19:06:24 +0900
+Message-ID: <20261204100648.981349582@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -68,50 +67,69 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Nathan Chancellor <nathan@kernel.org>
+From: Jaeyeong Lee <lee@jaeyeong.cc>
 
-commit 728a2abd15a767f662a44030931ea7b2959b4e88 upstream.
+commit 81c8333141b9aa465d98bb4c035284556e699701 upstream.
 
-After a recent improvement in clang to warn on unsequenced accesses to
-volatile variables [1], an instance appears in mptcp_reset_tout_timer(),
-which can break the build with CONFIG_WERROR=y / W=e:
+tls_device_down() moves each context to tls_device_down_list while
+holding tls_device_lock. It then drops its reference and removes the
+context after releasing the lock.
 
-  net/mptcp/protocol.c:3044:20: error: unsequenced accesses to volatile qualified 'jiffies' [-Werror,-Wunsequenced]
-   3044 |                         tcp_jiffies32 + jiffies + mptcp_close_timeout(sk);
-        |                         ~~~~~~~~~~~~~   ^
+tls_device_queue_ctx_destruction() removes contexts from the same list
+under tls_device_lock. If it removes an adjacent context while
+tls_device_down() is deleting its node, the two list updates can
+interleave. One update can then target a context freed by the other path,
+causing a use-after-free write.
 
-Per C11 5.1.2.3.2, accessing a volatile object is a side effect. Per C11
-6.5.2, unsequenced side effects on the same scalar object are undefined
-behavior. Per C11 6.5.3, unless otherwise specified, side effects and
-value computations of subexpressions are unsequenced within expressions.
+Drop the reference and remove the context in the existing
+tls_device_lock critical section. Keep tls_device_free_ctx() after
+releasing the lock.
 
-Add an explicit sequence point by splitting the addition expression in
-half, eliminating the undefined behavior and clearing up the warning.
+This issue was found with a static analysis tool.
 
+Fixes: f6336724a4d4 ("net/tls: Remove the context from the list in tls_device_down")
 Cc: stable@vger.kernel.org
-Fixes: 76a13b315709 ("mptcp: invoke MP_FAIL response when needed")
-Closes: https://github.com/ClangBuiltLinux/linux/issues/2193
-Link: https://github.com/llvm/llvm-project/commit/955715460eaf9188c241c74750637fc82dfcc423 [1]
-Signed-off-by: Nathan Chancellor <nathan@kernel.org>
-Reviewed-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Link: https://patch.msgid.link/20261114-mptcp-wunsequenced-v1-1-707a73a6c172@kernel.org
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Jaeyeong Lee <lee@jaeyeong.cc>
+Link: https://patch.msgid.link/20261112043209.102404-1-lee@jaeyeong.cc
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/mptcp/protocol.c |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ net/tls/tls_device.c |   10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
---- a/net/mptcp/protocol.c
-+++ b/net/mptcp/protocol.c
-@@ -3042,7 +3042,8 @@ void mptcp_reset_tout_timer(struct mptcp
- 		return;
+--- a/net/tls/tls_device.c
++++ b/net/tls/tls_device.c
+@@ -1350,6 +1350,8 @@ static int tls_device_down(struct net_de
+ 	spin_unlock_irqrestore(&tls_device_lock, flags);
  
- 	close_timeout = (unsigned long)inet_csk(sk)->icsk_mtup.probe_timestamp -
--			tcp_jiffies32 + jiffies + mptcp_close_timeout(sk);
-+			tcp_jiffies32;
-+	close_timeout += jiffies + mptcp_close_timeout(sk);
+ 	list_for_each_entry_safe(ctx, tmp, &list, list)	{
++		bool free_ctx;
++
+ 		/* Stop offloaded TX and switch to the fallback.
+ 		 * tls_is_skb_tx_device_offloaded will return false.
+ 		 */
+@@ -1387,17 +1389,19 @@ static int tls_device_down(struct net_de
+ 		 */
+ 		spin_lock_irqsave(&tls_device_lock, flags);
+ 		list_move_tail(&ctx->list, &tls_device_down_list);
++		/* Serialize the final removal with sk_destruct. */
++		free_ctx = refcount_dec_and_test(&ctx->refcount);
++		if (free_ctx)
++			list_del(&ctx->list);
+ 		spin_unlock_irqrestore(&tls_device_lock, flags);
  
- 	/* the close timeout takes precedence on the fail one, and here at least one of
- 	 * them is active
+ 		/* Device contexts for RX and TX will be freed in on sk_destruct
+ 		 * by tls_device_free_ctx. rx_conf and tx_conf stay in TLS_HW.
+-		 * Now release the ref taken above.
+ 		 */
+-		if (refcount_dec_and_test(&ctx->refcount)) {
++		if (free_ctx) {
+ 			/* sk_destruct ran after tls_device_down took a ref, and
+ 			 * it returned early. Complete the destruction here.
+ 			 */
+-			list_del(&ctx->list);
+ 			tls_device_free_ctx(ctx);
+ 		}
+ 	}
 
 
