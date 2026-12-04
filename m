@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380292;
-	b=UZYVzuyE9w6L15Foq1ZuKx6fqPtI4CfocRXRVWdnkhHROXo/y9+16a0U5AEKt26tPPUp
-	 T1PnCYGEeyqiaYpzb6eC09ZvSxMtBhZD0A+Pq2p/1PgsCe9l0gIw1KA/kB5C2bt9Ah0Lr
-	 FkjJow+is3Rlpvnjz1oZtcI5d4CkGf/MZrqccwJaVMBIZNWkM479u77tOeO/BXJi2PXGh
-	 nWeRaBGbJvlx9hrLfGMxeGAKKtJm7zAcSDEgsRDTXi93aMO8pFfWSywI3ZcScXOM8Poyl
-	 v9zkVfUzWeBF1t22iCxsQ5pclxlQqzQCbyQuRibO+qs5SBm8jDQIq+0ahxCKnbjCnHw==
+	t=1796380294;
+	b=emEwpdKMCWcnpnVduA6Jb3O8rb1YrctNfZPWeRyilubV/YaUNVn/aElIGaUkt4AUMcUT
+	 qeNOCRxywmuuN7OC9sOKhOKomdjsl5r2K+aTdmd1f+46ArAXd+NMH3I14LEi9BmnmqJh9
+	 DFDrhJOSIiz2dsOa9+J3ssOIzPdMDJvKv4TQ2e4y9PNhdQqOkknYwaDCOa9j3pe5WumD2
+	 91llYILr0tJQ46gh6HskJw06FsWpOAUcEs6PELGIDGsOeJhRvz593l6CtFrOj9babe4BN
+	 JJTZJ/plvJYUU+yalFdrTuqRBp78hQb4ux4Nl6C8wzV9pdOUIzUVRy6pJCiCRLDAciQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380292;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380294;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=cUv2qs9s/A7vLnugb8hJpl7UDVvS6bIyTz/v3U727fA=;
-	b=F/P3HRFFFaUU5JXSv7f81EumfxY/xwRPVvpHKWtXqGVX6l+QxsBVFbnhyBtPSUVIKM59
-	 8c7j2qvyM60Syn7d7Ih3txaq8eL7tPvhNPogq2Eh/+C5C2LJW0b5M87HVcFl1hcpfwmvY
-	 /MYzlmYBSomN0RL4YxokklJI3Y7xQBRFFXj5I0ya4IOyleYyCGJ/J0+Ikv4NFFFQ6skxB
-	 VTp7mdpaYSNcFZfvhM2lkc5tWNRMWA5PBQ7I+a8GvuIKPk970/hwir9vwZlzZhjFmS8IA
-	 yHy+JxJ7jYNADIL5nPKWnPXtNgU9xW42fk6IUIeVpV8LC/vdGWt4XT+Kj7k5EmJ0sNQ==
+	bh=MTzzM3zfWgTKdMad2JWpNpSzghUWJr0UcfWJJCrCSQ4=;
+	b=FPrMFnW12nVCg6Dc3UcLb5pVXwpxckzzV8rqd1Um+FUnKxkPzgfWD0UFxmZbv4lxZSSM
+	 8R0QqbwMHQmzYT2660CpkupS9njZyGitJqXremjQDg3k2qco7soMPLjLGByeDc5+1zOJe
+	 eMoCHD5RH0FLTwlWGu22f010MDww4cpXBdzMgD2thXSOU6/B5dXfhT4HkBB6hKDzaYMlF
+	 yO1KR47ek/D8nnxP+wDF/RXQRDMhNwMCcQsSHA1a6CMLsy19dVcBMVXrMdob7f3cbwT3O
+	 iHx21n9hdw2QVCtj/t1QxM4qFmZiTBptX/2eNx4dPkaZ6a2r7Z4ARLfJ4rUW7e51jsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Xr7F1BWi;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Md+oGEIs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EA49606A32F;
-	Fri,  4 Dec 2026 10:31:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60E23606A689;
+	Fri,  4 Dec 2026 10:31:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Xr7F1BWi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74AB31F00897;
-	Fri,  4 Dec 2026 10:31:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Md+oGEIs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC03B1F0092C;
+	Fri,  4 Dec 2026 10:31:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380291;
-	bh=cUv2qs9s/A7vLnugb8hJpl7UDVvS6bIyTz/v3U727fA=;
+	s=korg; t=1796380294;
+	bh=MTzzM3zfWgTKdMad2JWpNpSzghUWJr0UcfWJJCrCSQ4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Xr7F1BWieowmfZoU4fl95pJvnmt7swHCR6wHihh06beEltbeqli7mqW4rpqeufpCl
-	 Ksvqy6Vi78Yk/Tjdu2o5EidFoMmshP1yili0xF1gZm6lIPxH7KeHRNZnjHSYkbxxt5
-	 ZCiaDC5Z0V5E3UJL18CP/Taed4YVffCFza/PKdhA=
+	b=Md+oGEIsvMhs+n58nBMybBJVt19HwSVSH/rDm5HFsdTxsSejABeJhJU2hwtkc74K3
+	 HYWeL+iMWxRweO7+OmtnzJOpf123CQDMi1X8qUxsWTwBxWYoRozk/NMbe7Jj+FE7dz
+	 j60ZzdJzH4oMcyr/qN2tsYCC8qz1UAK3s9DZqOtA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Frank Li <Frank.Li@nxp.com>,
+	Stefan Ghetu <stefan.ghetu@nxp.com>,
+	Shengjiu Wang <shengjiu.wang@gmail.com>,
 	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 209/742] ASoC: fsl_asrc: Replace dma_request_slave_channel() by dma_request_chan()
-Date: Fri,  4 Dec 2026 19:01:13 +0900
-Message-ID: <20261204100640.634054492@linuxfoundation.org>
+Subject: [PATCH 7.3 210/742] ASoC: fsl_asrc_dma: release DMA channels on repeated hw_params
+Date: Fri,  4 Dec 2026 19:01:14 +0900
+Message-ID: <20261204100640.659845097@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -69,156 +69,89 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+From: Stefan Ghetu <stefan.ghetu@nxp.com>
 
-[ Upstream commit b045248399d0cd8b6188ce1a5b9d722709ad3ddc ]
+[ Upstream commit 0d02516a94b47637acaad8e7a83c3a810402e70a ]
 
-Replace dma_request_slave_channel() by dma_request_chan() as suggested
-since the former is deprecated. With this, propagate all possible errors
-to the caller.
+fsl_asrc_dma_hw_params() requests new DMA channels on every call and
+overwrites the previous ones, which are leaked when hw_params() is
+called again without hw_free(). Its Back-End error path also releases a
+channel without clearing the pointer, so the following hw_free()
+releases it a second time.
 
-Signed-off-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Link: https://patch.msgid.link/20260918113727.1898998-6-andriy.shevchenko@linux.intel.com
+Release the channels of a previous call first, and clear the pointer in
+the error path.
+
+Fixes: 3117bb3109dc ("ASoC: fsl_asrc: Add ASRC ASoC CPU DAI and platform drivers")
+Fixes: 36124fb19f1a ("ASoC: fsl_asrc_dma: Fix dma_chan leak when config DMA channel failed")
+Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
+Reviewed-by: Shengjiu Wang <shengjiu.wang@gmail.com>
+Link: https://patch.msgid.link/20261116093751.138455-4-stefan.ghetu@nxp.com
 Signed-off-by: Mark Brown <broonie@kernel.org>
-Stable-dep-of: 0d02516a94b4 ("ASoC: fsl_asrc_dma: release DMA channels on repeated hw_params")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/soc/fsl/fsl_asrc.c     |  2 +-
- sound/soc/fsl/fsl_asrc_dma.c | 19 +++++++++++--------
- sound/soc/fsl/fsl_asrc_m2m.c | 15 +++++++++------
- sound/soc/fsl/fsl_easrc.c    |  2 +-
- 4 files changed, 22 insertions(+), 16 deletions(-)
+ sound/soc/fsl/fsl_asrc_dma.c | 27 ++++++++++++++++++---------
+ 1 file changed, 18 insertions(+), 9 deletions(-)
 
-diff --git a/sound/soc/fsl/fsl_asrc.c b/sound/soc/fsl/fsl_asrc.c
-index c40c26b5cedc3..231e6a85ca910 100644
---- a/sound/soc/fsl/fsl_asrc.c
-+++ b/sound/soc/fsl/fsl_asrc.c
-@@ -660,7 +660,7 @@ static struct dma_chan *fsl_asrc_get_dma_channel(struct fsl_asrc_pair *pair,
- 
- 	sprintf(name, "%cx%c", dir == IN ? 'r' : 't', index + 'a');
- 
--	return dma_request_slave_channel(&asrc->pdev->dev, name);
-+	return dma_request_chan(&asrc->pdev->dev, name);
- }
- 
- static int fsl_asrc_dai_startup(struct snd_pcm_substream *substream,
 diff --git a/sound/soc/fsl/fsl_asrc_dma.c b/sound/soc/fsl/fsl_asrc_dma.c
-index 64f2b06122743..0aa5db8973d6f 100644
+index 0aa5db8973d6f..7615bef3b9503 100644
 --- a/sound/soc/fsl/fsl_asrc_dma.c
 +++ b/sound/soc/fsl/fsl_asrc_dma.c
-@@ -136,8 +136,8 @@ static int fsl_asrc_dma_hw_params(struct snd_soc_component *component,
- 	struct snd_dmaengine_dai_dma_data *dma_params_be = NULL;
- 	struct snd_pcm_runtime *runtime = substream->runtime;
- 	struct fsl_asrc_pair *pair = runtime->private_data;
--	struct dma_chan *tmp_chan = NULL, *be_chan = NULL;
- 	struct snd_soc_component *component_be = NULL;
-+	struct dma_chan *tmp_chan, *be_chan = NULL;
- 	struct fsl_asrc *asrc = pair->asrc;
- 	struct dma_slave_config config_fe = {}, config_be = {};
- 	struct sdma_peripheral_config audio_config;
-@@ -190,11 +190,12 @@ static int fsl_asrc_dma_hw_params(struct snd_soc_component *component,
+@@ -124,6 +124,19 @@ static int fsl_asrc_dma_trigger(struct snd_soc_component *component,
+ 	return 0;
+ }
+ 
++static void fsl_asrc_dma_release_chans(struct fsl_asrc_pair *pair, u8 dir)
++{
++	if (pair->dma_chan[!dir])
++		dma_release_channel(pair->dma_chan[!dir]);
++
++	/* release dev_to_dev chan if we aren't reusing the Back-End one */
++	if (pair->dma_chan[dir] && pair->req_dma_chan)
++		dma_release_channel(pair->dma_chan[dir]);
++
++	pair->dma_chan[!dir] = NULL;
++	pair->dma_chan[dir] = NULL;
++}
++
+ static int fsl_asrc_dma_hw_params(struct snd_soc_component *component,
+ 				  struct snd_pcm_substream *substream,
+ 				  struct snd_pcm_hw_params *params)
+@@ -190,6 +203,9 @@ static int fsl_asrc_dma_hw_params(struct snd_soc_component *component,
  	dma_params_fe->addr = asrc->paddr + asrc->get_fifo_addr(!dir, index);
  	dma_params_fe->maxburst = dma_params_be->maxburst;
  
--	pair->dma_chan[!dir] = asrc->get_dma_channel(pair, !dir);
--	if (!pair->dma_chan[!dir]) {
-+	tmp_chan = asrc->get_dma_channel(pair, !dir);
-+	if (IS_ERR(tmp_chan)) {
++	/* hw_params() may be called again without hw_free() in between */
++	fsl_asrc_dma_release_chans(pair, dir);
++
+ 	tmp_chan = asrc->get_dma_channel(pair, !dir);
+ 	if (IS_ERR(tmp_chan)) {
  		dev_err(dev, "failed to request DMA channel\n");
--		return -EINVAL;
-+		return PTR_ERR(tmp_chan);
- 	}
-+	pair->dma_chan[!dir] = tmp_chan;
- 
- 	ret = snd_dmaengine_pcm_prepare_slave_config(substream, params, &config_fe);
- 	if (ret) {
-@@ -223,6 +224,8 @@ static int fsl_asrc_dma_hw_params(struct snd_soc_component *component,
- 
- 		be_chan = pcm->chan[substream->stream];
- 		tmp_chan = be_chan;
-+	} else {
-+		tmp_chan = NULL;
- 	}
- 	if (!tmp_chan) {
- 		tmp_chan = dma_request_chan(dev_be, tx ? "tx" : "rx");
-@@ -409,9 +412,9 @@ static int fsl_asrc_dma_startup(struct snd_soc_component *component,
- 
- 	/* Request a dummy dma channel, which will be released later. */
- 	tmp_chan = asrc->get_dma_channel(pair, dir);
--	if (!tmp_chan) {
-+	ret = PTR_ERR_OR_ZERO(tmp_chan);
-+	if (ret) {
- 		dev_err(dev, "failed to get dma channel\n");
--		ret = -EINVAL;
- 		goto dma_chan_err;
+@@ -342,6 +358,7 @@ static int fsl_asrc_dma_hw_params(struct snd_soc_component *component,
+ 		dev_err(dev, "failed to config DMA channel for Back-End\n");
+ 		if (pair->req_dma_chan)
+ 			dma_release_channel(pair->dma_chan[dir]);
++		pair->dma_chan[dir] = NULL;
+ 		return ret;
  	}
  
-@@ -502,9 +505,9 @@ static int fsl_asrc_dma_pcm_new(struct snd_soc_component *component,
- 
- 	/* Request a dma channel, which will be released later. */
- 	chan = asrc->get_dma_channel(pair, IN);
--	if (!chan) {
-+	ret = PTR_ERR_OR_ZERO(chan);
-+	if (ret) {
- 		dev_err(dev, "failed to get dma channel\n");
--		ret = -EINVAL;
- 		goto dma_chan_err;
- 	}
- 
-diff --git a/sound/soc/fsl/fsl_asrc_m2m.c b/sound/soc/fsl/fsl_asrc_m2m.c
-index afb098f1ac33f..b3f0b8c520876 100644
---- a/sound/soc/fsl/fsl_asrc_m2m.c
-+++ b/sound/soc/fsl/fsl_asrc_m2m.c
-@@ -467,6 +467,7 @@ static int fsl_asrc_m2m_comp_task_create(struct snd_compr_stream *stream,
- 	struct snd_compr_runtime *runtime = stream->runtime;
+@@ -356,15 +373,7 @@ static int fsl_asrc_dma_hw_free(struct snd_soc_component *component,
  	struct fsl_asrc_pair *pair = runtime->private_data;
- 	struct device *dev = &asrc->pdev->dev;
-+	struct dma_chan *tmp_chan;
- 	int ret;
+ 	u8 dir = tx ? OUT : IN;
  
- 	exp_info_in.ops = &fsl_asrc_m2m_dma_buf_ops;
-@@ -505,19 +506,21 @@ static int fsl_asrc_m2m_comp_task_create(struct snd_compr_stream *stream,
- 	}
- 
- 	/* Request dma channels */
--	pair->dma_chan[IN] = asrc->get_dma_channel(pair, IN);
--	if (!pair->dma_chan[IN]) {
-+	tmp_chan = asrc->get_dma_channel(pair, IN);
-+	ret = PTR_ERR_OR_ZERO(tmp_chan);
-+	if (ret) {
- 		dev_err(dev, "[ctx%d] failed to get input DMA channel\n", pair->index);
--		ret = -EBUSY;
- 		goto err_dma_channel_in;
- 	}
-+	pair->dma_chan[IN] = tmp_chan;
- 
--	pair->dma_chan[OUT] = asrc->get_dma_channel(pair, OUT);
--	if (!pair->dma_chan[OUT]) {
-+	tmp_chan = asrc->get_dma_channel(pair, OUT);
-+	ret = PTR_ERR_OR_ZERO(tmp_chan);
-+	if (ret) {
- 		dev_err(dev, "[ctx%d] failed to get output DMA channel\n", pair->index);
--		ret = -EBUSY;
- 		goto err_dma_channel_out;
- 	}
-+	pair->dma_chan[OUT] = tmp_chan;
+-	if (pair->dma_chan[!dir])
+-		dma_release_channel(pair->dma_chan[!dir]);
+-
+-	/* release dev_to_dev chan if we aren't reusing the Back-End one */
+-	if (pair->dma_chan[dir] && pair->req_dma_chan)
+-		dma_release_channel(pair->dma_chan[dir]);
+-
+-	pair->dma_chan[!dir] = NULL;
+-	pair->dma_chan[dir] = NULL;
++	fsl_asrc_dma_release_chans(pair, dir);
  
  	return 0;
- 
-diff --git a/sound/soc/fsl/fsl_easrc.c b/sound/soc/fsl/fsl_easrc.c
-index aced16d1228ac..d30cc3e902156 100644
---- a/sound/soc/fsl/fsl_easrc.c
-+++ b/sound/soc/fsl/fsl_easrc.c
-@@ -1433,7 +1433,7 @@ static struct dma_chan *fsl_easrc_get_dma_channel(struct fsl_asrc_pair *ctx,
- 	/* Example of dma name: ctx0_rx */
- 	sprintf(name, "ctx%c_%cx", index + '0', dir == IN ? 'r' : 't');
- 
--	return dma_request_slave_channel(&easrc->pdev->dev, name);
-+	return dma_request_chan(&easrc->pdev->dev, name);
- };
- 
- static const unsigned int easrc_rates[] = {
+ }
 -- 
 2.53.0
 
