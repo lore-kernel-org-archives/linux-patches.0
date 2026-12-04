@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388758;
-	b=3bRsSBI9ruDlxM6e1H8uIhyehIpCYAXotwQ15pf0oWlFNxrcOdWgsgENp/vAQJQxLMk8
-	 h2KROxZdYSFWGd5n773W70ovc6B6HO/LQXtet7LfeaSY2AdEtZ0Qr9KmdDDQIA6wlNfSd
-	 zaKvHCCxBGRG21Gv+vxrbioUxim/jBJxgXX+yzLjgKvx81+VXAM9tmEnAIlCQ9oJHWOe0
-	 7Yz/eylviMB/wGz0OK5PWGOLdTv8zLxHQ8nzvVd5Jgej1JfAj0RFBRO81WOCvmWe3rQ+u
-	 qs49XYPmweXZDFcsiOZxGQPyeQrVwQO312V37QXwO10BODcegtkmz80qRkiqc86uFnw==
+	t=1796388760;
+	b=4DUBvJVU6XsvaKsWa4O503MeYqGMgy8k3eNd9s12ZZzj/KlHc5W7rRhaG+dJHgRhWeYm
+	 xIVhxBXltXSai4JsgzmcEVVukziKrG0li0Asb+a4qwpk5Ah2wRHez6O001jev6CdaSAVO
+	 mGroPdpLihLK6oYEvQzAPwcwGVpLiFXGxmH1bgEGnXqqjFWTmDvlB16TrMCBitdLbfHvZ
+	 y5JCVwDM/bJc0P5Y0++wKXzNKEXUbB11akmUwnhH/rmEzuxvDL8aRNaGrlEexUfuapYpA
+	 vitj3TfIsK6RhGn4ohL79ol3T10C75WOyVaYg19EOxiKNpS0l5fKb1blM2HG7Ou35Pw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388758;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388760;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=OfwYU1zLamrbP8fQAB/q58H+RO12DfyFuNTTCqAORuo=;
-	b=cvwen3qv7+nsvREeEhxOcWBkskewtDwtt/Gi+EnVLy9LOT8IbC2IX1vP+E8h30oOmKtK
-	 JGsTd6+u3+cAXBzmq9GUcUk4E5XdIr+N2nxLWqfLCQIcJ6jsi9tIfbXYntHNNzdpc8gUe
-	 xjaehrG+ZhnxctxGm0bwpn3Pq+bYSizfyHXLDdtfgfGfGAsQDhslGgHs2ZAykp5O+X5uT
-	 Mh8lMSOpycsnF92IuV2YYv5EvGo0cI3JyZHZ+Rfr3f+Ppvo1aqVSQ2Q2ExvlrLh3HK0nt
-	 rsi3Lcq+NEvjzm+KCvpH2OvMoTFz9TxwIq7B8/oJCUkH3+ikChdacGif9yO0TFgJR6g==
+	bh=RyRcr2VJajqaFoibm5mJjYwFV9uRSlkXwbYTeJISUOo=;
+	b=Lc+ynF9TNLmIwozQTONpCujsAlRO2bE/lZ1P0g/yzAFtHvkLMBdIpfbTWxj/MDjKNyJz
+	 JHjJjasqQw2fTGjZ/JyrEyGCn2pLIuT4Hx+Un2lClu6O4fjuQb4hBSgt77yNz3TVhdM87
+	 SEwfsvbPYZTthDYAgZRfy8JOPwyQZ5AUEkn9ppcHYz7W7qTQNPEp95RaPPNvm6Z3RwQsi
+	 Q3y3WezmI1/o61LYoqPTiJgfcs8gJDvXDHnlwau6oi5FcYbPlfKeKzx6bqOUcNc8D8HVm
+	 YGeeLpjwJ4SJrdT4eNGwz9+SNQbNM9pCrf5U6owYz07qp9XKlYMfB8PHKsQpGalpEHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eO+eVowA;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=inQexq75;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84619606A32D;
-	Fri,  4 Dec 2026 12:52:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA347606A680;
+	Fri,  4 Dec 2026 12:52:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eO+eVowA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C18CC1F00931;
-	Fri,  4 Dec 2026 12:52:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=inQexq75
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4FAE81F00897;
+	Fri,  4 Dec 2026 12:52:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388758;
-	bh=OfwYU1zLamrbP8fQAB/q58H+RO12DfyFuNTTCqAORuo=;
+	s=korg; t=1796388760;
+	bh=RyRcr2VJajqaFoibm5mJjYwFV9uRSlkXwbYTeJISUOo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=eO+eVowAR7RnArYvNLySMdG7rT8R186uKYApdzyTAyQBaLGrcLNcExFgFfeIrJMzl
-	 n1w3x+b1rrH5AJCmHvouYx0xhxVigCjfgSALPN2jJUWfUTt5gOC7e2nV2PuyuQWFOE
-	 Fw5a0BAkZJELgCjs2tu3eHluAmCuDzwe5H2o+Gqw=
+	b=inQexq75u4v1XyoSEqjngOPyr7X34aqT714Lb4bTav+W+gsPFXs0xS86KdSKDY7Ha
+	 Htca9EWhqWEGOd8On3ia52HgJPGlr/ZpeXL85KfGqjeNDbjBQuZEksLGkiIIf1xkV9
+	 d9WeJezkaI/QrQYhT1KOhZDJtEAoWRNGi51Cc9bM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	liuyong <pkfxxxing@gmail.com>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Paulo Alcantara <pc@manguebit.org>,
+	syzbot+c8564fc0a96e3ecbe4d4@syzkaller.appspotmail.com,
+	Kirtikumar Anandrao Ramchandani <kirtiar15502@gmail.com>,
+	Mikulas Patocka <mpatocka@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0741/1059] smb: client: validate descriptor headers before query result allocation
-Date: Fri,  4 Dec 2026 19:04:32 +0900
-Message-ID: <20261204100703.178307606@linuxfoundation.org>
+Subject: [PATCH 6.1 0742/1059] dm cache: validate the discard block size before narrowing
+Date: Fri,  4 Dec 2026 19:04:33 +0900
+Message-ID: <20261204100703.207869942@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,92 +69,84 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: liuyong <pkfxxxing@gmail.com>
+From: Kirtikumar Anandrao Ramchandani <kirtiar15502@gmail.com>
 
-[ Upstream commit ffb59029c0d52bf76fdd2678f5d6fd13e26220dd ]
+[ Upstream commit df8daa4d916c88ef7888c738e0eb3b6f11714a6f ]
 
-query_info() uses the server's returned length instead of the caller's
-minimum when a dynamic result is requested. A zero-length ACL response
-can therefore return ZERO_SIZE_PTR to id_mode_to_cifs_acl(), whose
-ownership-change path reads dacloffset before checking the header size.
-A KASAN-enabled test shows a read at address 0x20 and a kernel Oops.
+The discard block size doubles until the origin fits within the discard
+bitset limit. too_many_discard_blocks() passes this sector_t size to
+sector_div(), whose divisor is only 32 bits. Once the size exceeds that
+range, the division uses a truncated divisor, which can become zero.
 
-Validate the returned range and the caller's minimum before allocating
-the dynamic result. Keep the reported length zero if validation fails.
+Use a 64-bit divisor when checking the block count. The selected size is
+stored in a u32, so reject sizes that cannot be represented before the
+assignment and before calculating the bitset size. This prevents a
+truncated zero size from reaching dm_sector_div_up().
 
-Use the security descriptor header size as the minimum in SMB2_query_acl().
-DACL-only and SACL-only xattr queries do not require owner and group SIDs,
-so enforcing MIN_SEC_DESC_LEN would reject short descriptors that these
-queries could previously return. The rewrite paths validate the required
-owner/group SIDs and DACL separately before using their contents.
+An earlier proposal checks whether the mapped length exceeds the origin
+device. This fix also covers an origin device whose valid size requires a
+discard block size beyond the field's range.
 
-These issues were discovered and fixed by Qihoo 360's Tulongfeng
-multi-agent system.
-
-Fixes: 9ee2afe5207b ("cifs: prevent copying past input buffer boundaries")
+Reported-by: syzbot+c8564fc0a96e3ecbe4d4@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=c8564fc0a96e3ecbe4d4
 Cc: stable@vger.kernel.org
-Signed-off-by: liuyong <pkfxxxing@gmail.com>
-Reviewed-by: Namjae Jeon <linkinjeon@kernel.org>
-Signed-off-by: Paulo Alcantara <pc@manguebit.org>
-[ sashal: Replaced struct smb_ntsd with struct cifs_ntsd in the min-length check and macro removal, since this tree predates the rename. ]
+Fixes: 08b184514f65 ("dm cache: revert 'prevent corruption caused by discard_block_size > cache_block_size'")
+Signed-off-by: Kirtikumar Anandrao Ramchandani <kirtiar15502@gmail.com>
+Signed-off-by: Mikulas Patocka <mpatocka@redhat.com>
+[ sashal: Adjusted the include context: added only #include <linux/math64.h> between init.h and mempool.h, since kstrtox.h isn't present in this tree. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/smb/client/cifsacl.h | 14 --------------
- fs/smb/client/smb2pdu.c | 11 ++++++++++-
- 2 files changed, 10 insertions(+), 15 deletions(-)
+ drivers/md/dm-cache-target.c | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
-diff --git a/fs/smb/client/cifsacl.h b/fs/smb/client/cifsacl.h
-index ccbfc754bd3c7..fa6bc6d2709f3 100644
---- a/fs/smb/client/cifsacl.h
-+++ b/fs/smb/client/cifsacl.h
-@@ -182,18 +182,4 @@ struct owner_group_sids {
- 	struct owner_sid group;
- } __packed;
- 
--/*
-- * Minimum security identifier can be one for system defined Users
-- * and Groups such as NULL SID and World or Built-in accounts such
-- * as Administrator and Guest and consists of
-- * Revision + Num (Sub)Auths + Authority + Domain (one Subauthority)
-- */
--#define MIN_SID_LEN  (1 + 1 + 6 + 4) /* in bytes */
+diff --git a/drivers/md/dm-cache-target.c b/drivers/md/dm-cache-target.c
+index d209b46fdb6fe..ec589230a5a33 100644
+--- a/drivers/md/dm-cache-target.c
++++ b/drivers/md/dm-cache-target.c
+@@ -14,6 +14,7 @@
+ #include <linux/dm-kcopyd.h>
+ #include <linux/jiffies.h>
+ #include <linux/init.h>
++#include <linux/math64.h>
+ #include <linux/mempool.h>
+ #include <linux/module.h>
+ #include <linux/rwsem.h>
+@@ -2391,9 +2392,7 @@ static int create_cache_policy(struct cache *cache, struct cache_args *ca,
+ static bool too_many_discard_blocks(sector_t discard_block_size,
+ 				    sector_t origin_size)
+ {
+-	(void) sector_div(origin_size, discard_block_size);
 -
--/*
-- * Minimum security descriptor can be one without any SACL and DACL and can
-- * consist of revision, type, and two sids of minimum size for owner and group
-- */
--#define MIN_SEC_DESC_LEN  (sizeof(struct cifs_ntsd) + (2 * MIN_SID_LEN))
--
- #endif /* _CIFSACL_H */
-diff --git a/fs/smb/client/smb2pdu.c b/fs/smb/client/smb2pdu.c
-index 82052c5a0ea43..521a67a21b3e0 100644
---- a/fs/smb/client/smb2pdu.c
-+++ b/fs/smb/client/smb2pdu.c
-@@ -3769,6 +3769,14 @@ query_info(const unsigned int xid, struct cifs_tcon *tcon,
- 				ses->Suid, info_class, (__u32)info_type);
- 
- 	if (dlen) {
-+		rc = smb2_validate_iov(le16_to_cpu(rsp->OutputBufferOffset),
-+				       le32_to_cpu(rsp->OutputBufferLength),
-+				       &rsp_iov, min_len);
-+		if (rc) {
-+			*dlen = 0;
-+			goto qinf_exit;
-+		}
-+
- 		*dlen = le32_to_cpu(rsp->OutputBufferLength);
- 		if (!*data) {
- 			*data = kmalloc(*dlen, GFP_KERNEL);
-@@ -3837,7 +3845,8 @@ SMB2_query_acl(const unsigned int xid, struct cifs_tcon *tcon,
- 
- 	return query_info(xid, tcon, persistent_fid, volatile_fid,
- 			  0, SMB2_O_INFO_SECURITY, additional_info,
--			  SMB2_MAX_BUFFER_SIZE, MIN_SEC_DESC_LEN, data, plen);
-+			  SMB2_MAX_BUFFER_SIZE, sizeof(struct cifs_ntsd),
-+			  data, plen);
+-	return origin_size > MAX_DISCARD_BLOCKS;
++	return div64_u64(origin_size, discard_block_size) > MAX_DISCARD_BLOCKS;
  }
  
- int
+ static sector_t calculate_discard_block_size(sector_t cache_block_size,
+@@ -2430,6 +2429,7 @@ static int cache_create(struct cache_args *ca, struct cache **result)
+ 	struct cache *cache;
+ 	struct dm_target *ti = ca->ti;
+ 	dm_block_t origin_blocks;
++	sector_t discard_block_size;
+ 	struct dm_cache_metadata *cmd;
+ 	bool may_format = ca->features.mode == CM_WRITE;
+ 
+@@ -2529,9 +2529,15 @@ static int cache_create(struct cache_args *ca, struct cache **result)
+ 	}
+ 	clear_bitset(cache->dirty_bitset, from_cblock(cache->cache_size));
+ 
+-	cache->discard_block_size =
++	discard_block_size =
+ 		calculate_discard_block_size(cache->sectors_per_block,
+ 					     cache->origin_sectors);
++	if (discard_block_size > U32_MAX) {
++		*error = "Discard block size exceeds 32 bits";
++		r = -EOVERFLOW;
++		goto bad;
++	}
++	cache->discard_block_size = discard_block_size;
+ 	cache->discard_nr_blocks = to_dblock(dm_sector_div_up(cache->origin_sectors,
+ 							      cache->discard_block_size));
+ 	cache->discard_bitset = alloc_bitset(from_dblock(cache->discard_nr_blocks));
 -- 
 2.53.0
 
