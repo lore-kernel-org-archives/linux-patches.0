@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388373;
-	b=RgzQ+iZoOcDo3vg+mhRp5zQWhgA9MZz4dLqsBRo63iRBDJpmpW06skjmFlobnTNo2sV5
-	 2RNM6DYQVRDHBMND/G2IknGLLlXMVBSrOcw7UflvYaEciDXnkepwRjNMluBmFiTQdYeKV
-	 mE2agDSf16XhDIcajx5qyCWIktu+v5I5yiaBTOgmt6nm1kIQXgd1WC+T1cPAtRyWLBDTP
-	 r91BpPzJstC5wmuKmC/5k0fMkeiKE5zNvDEyDqR+nuTzoe75a1xnVzzDHbufUo4b30V0S
-	 jkfrtw0VthPZ8rdPF0MGOplcVzd1Zq99XBW533LU39JPLu5aXCcTnShsBOo9NJi5Rkw==
+	t=1796388376;
+	b=Jh5gkQ2uwn+aN0NpMBupE74HbHNYPmj7I4bH6jtOLwdQWN9pcBndsckcLZQbNF1I/y0v
+	 1WCCG7VjXqF10ogx+Gy2CDUlqkVB4kJNpOEHJo/JoYz0fagl0+HlxjeeIW5WsQUXyzsLj
+	 D28ZW/92FpAqdCRHlFhgGsmO0QbjUxXAcRosyVWorhtRClZW8nzAJmXBTXXqJgnEjBpC6
+	 5xl3WBS5HN6OemOhMM1QA/2gMuqwWlJU7G5fseqbEYbnB8eJmmjjjFBe/vqT1o8wsYYkS
+	 fvTGIxSEf3g4ob41yjKAQAjmG6tdf6PdukZFm4l+iew90gPpnFz5U6EoejnNCJ84Npg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388373;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388376;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=MhXlYxHrSH3bVAskdUwG1DbggUN/k6LAgOklrql51+Y=;
-	b=qi1/RUojqJmxi09zcxv2ueBQ8MFW0tlEf395to65xEhzCOJxdM+zMi9hmJQSNoFDTS9r
-	 IYVFCebm2sZsIrhFAYIJZghKXE1PUY4xs1n+WOiMz69lzvfZR8ZwMaleob07UtdR+V+OX
-	 PBV+YMAeR+zSh70p+8L5CNcti+U9yCyhxRbnh6ynqA9+h915MWkz/joA8yNXTex27Yq/L
-	 ITzZSbVj10v+mmUUXl9BZ8CGjM6pZXN4y/84paTUC3VhOOmmba3xJ+kKqpbQgOHhgP8y1
-	 LG0ITdY7KGYuooNgb2O7E795IqBiUjydOukdVBAezGhzNkztfCEkGhIJJNWiZQ9sUZA==
+	bh=c7J9iZx0LaxFwiLnbubLiCx2OyW9aUWlmPDGXJWsukI=;
+	b=r6oTNKdnvkbQi1Gonkw6+TK4Lyu0cz1UcwcQZOJiwbFebOA4q6pHwnKF8BHEcARORykj
+	 RqBRn6bqq8ChH3d6u0zkJlgBRHFIyTO37ZqVoUp52y8SevTEF5EvRhgbT4kcKQ6lPmr6j
+	 idxbHqaV6tZC4bfnD4bNjtD+eek+o6Ibab6rdnRhy8QQQqsq0J4Gnc8/5C4j3E0eJmdmV
+	 HgN2cMnnQKKtsSVj5VMucm+ab8wK5IQX19vFyJapCzjeyZlQtQwXHZW7DhFUn9L8v5ket
+	 UfLc7OsDamoVSYRdY+mGp4epduT5QKQnj5NaznOSlgWaP68XHQCqajaXBXG7yJJnhEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tksNEDdD;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MAbl0L6H;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5F2A606A32F;
-	Fri,  4 Dec 2026 12:46:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9640606A32D;
+	Fri,  4 Dec 2026 12:46:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tksNEDdD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 022911F00931;
-	Fri,  4 Dec 2026 12:46:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MAbl0L6H
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A2DF51F000CE;
+	Fri,  4 Dec 2026 12:46:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388373;
-	bh=MhXlYxHrSH3bVAskdUwG1DbggUN/k6LAgOklrql51+Y=;
+	s=korg; t=1796388376;
+	bh=c7J9iZx0LaxFwiLnbubLiCx2OyW9aUWlmPDGXJWsukI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=tksNEDdDJdAlh2a8tDrY+T05Fvph8VjR+6QNgW0nrvA5SwT2dHOLLwvSe0btT1psK
-	 HGgO5MvcGu0fhSxtsybqmry3CPQBm9vIwQ2OsGgXWwY8yv3CgN29qL4EXGmdXykEfz
-	 WcztDFarw/RsqerxRC3Iidjdp2Mqxowx9crkZz5w=
+	b=MAbl0L6HurWU9wrv48dScYfUDRIPrmS2lIo0RCm0v3Q2AWmmOv5J+QuqSjoWzZFHE
+	 zc49PLcKUekTd9torBiIqQI3rIzTzTg/R84v16EvXmZWz4Xs1oao3JE9nfVWwzeMzv
+	 iHkh+lTqAjwHaUaoxugSN3JDMkICnJfowZbbuqJ0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -46,11 +46,12 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Peter Griffin <peter.griffin@linaro.org>,
 	Alim Akhtar <alim.akhtar@samsung.com>,
 	Jiri Slaby <jirislaby@kernel.org>,
-	Robert Baldyga <r.baldyga@samsung.com>,
+	Kukjin Kim <kgene.kim@samsung.com>,
+	Thomas Abraham <thomas.abraham@linaro.org>,
 	Josef Bacik <josef@toxicpanda.com>
-Subject: [PATCH 6.1 0589/1059] serial: samsung: dont leak the tty on an RX IRQ
-Date: Fri,  4 Dec 2026 19:02:00 +0900
-Message-ID: <20261204100659.404306986@linuxfoundation.org>
+Subject: [PATCH 6.1 0590/1059] serial: samsung: put the previous baud clock
+Date: Fri,  4 Dec 2026 19:02:01 +0900
+Message-ID: <20261204100659.430461209@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -74,55 +75,54 @@ Content-Transfer-Encoding: 8bit
 
 From: Josef Bacik <josef@toxicpanda.com>
 
-commit 7ada442f5ef77f8d53f608a0141a5e88a888ca9f upstream.
+commit eedf2cf3505c1562a2fb24f8b997056f023d242b upstream.
 
-s3c24xx_serial_rx_chars_dma() starts by taking a reference to the tty.
-If the interrupt is not a receive timeout, it switches the port from PIO
-back to DMA and leaves through the "finish" label, which does not drop
-the reference.
+s3c24xx_serial_getclk() returns the best baud clock with the reference
+which clk_get() has taken.  s3c24xx_serial_set_termios() stores it in
+ourport->baudclk and disables the clock which was there before, but does
+not put it.
 
-A port with RX DMA changes to PIO on every receive timeout, that is at
-the end of every burst of data, and comes back this way when the next
-burst starts.  So each burst takes a reference which is never dropped,
-and the tty structure is not freed when the port is closed for the last
-time.
+clk_get() hands out a new handle on every call, so the new clock never
+equals the old one, and every call of ->set_termios() leaks a handle: a
+struct clk and a copy of the connection name.  Whoever has the port open
+can repeat that at will with tcsetattr().
 
-Drop the reference on both paths.
+Put the old clock when it is replaced, and the new one in case it is not
+stored.
 
-Fixes: b543c301c2c5 ("serial: samsung: add DMA support for RX")
+Fixes: 5f5a7a5578c5 ("serial: samsung: switch to clkdev based clock lookup")
 Cc: stable <stable@kernel.org>
 Cc: Krzysztof Kozlowski <krzk@kernel.org>
 Cc: Peter Griffin <peter.griffin@linaro.org>
 Cc: Alim Akhtar <alim.akhtar@samsung.com>
 Cc: Jiri Slaby <jirislaby@kernel.org>
-Cc: Robert Baldyga <r.baldyga@samsung.com>
+Cc: Kukjin Kim <kgene.kim@samsung.com>
+Cc: Thomas Abraham <thomas.abraham@linaro.org>
 Signed-off-by: Josef Bacik <josef@toxicpanda.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Link: https://patch.msgid.link/20261027-tty-llm-v1-21-99b0202ae546@linuxfoundation.org
+Link: https://patch.msgid.link/20261027-tty-llm-v1-22-99b0202ae546@linuxfoundation.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/tty/serial/samsung_tty.c |    5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ drivers/tty/serial/samsung_tty.c |    3 +++
+ 1 file changed, 3 insertions(+)
 
 --- a/drivers/tty/serial/samsung_tty.c
 +++ b/drivers/tty/serial/samsung_tty.c
-@@ -742,14 +742,13 @@ static irqreturn_t s3c24xx_serial_rx_cha
+@@ -1570,11 +1570,14 @@ static void s3c24xx_serial_set_termios(s
  
- 	s3c24xx_serial_rx_drain_fifo(ourport);
+ 		if (!IS_ERR(ourport->baudclk)) {
+ 			clk_disable_unprepare(ourport->baudclk);
++			clk_put(ourport->baudclk);
+ 			ourport->baudclk = ERR_PTR(-EINVAL);
+ 		}
  
--	if (tty) {
-+	if (tty)
- 		tty_flip_buffer_push(t);
--		tty_kref_put(tty);
--	}
+ 		ourport->baudclk = clk;
+ 		ourport->baudclk_rate = clk ? clk_get_rate(clk) : 0;
++	} else {
++		clk_put(clk);
+ 	}
  
- 	wr_regl(port, S3C2410_UTRSTAT, S3C2410_UTRSTAT_TIMEOUT);
- 
- finish:
-+	tty_kref_put(tty);
- 	uart_port_unlock(port);
- 
- 	return IRQ_HANDLED;
+ 	if (ourport->info->has_divslot) {
 
 
