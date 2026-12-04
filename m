@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389431;
-	b=IYz0T167+elUPpigAYr4d9JMBOYwNviMDxbmUrajO3C5mlxFUNe8X7R3PWet9e5J1L/x
-	 I3AdT9/N9jkfSOseTcCdwTg0QnW37JqEVoSl01OvbL4V5kJRsdmnZjbLLdogSFm1eNQv2
-	 jeUTOxt4sEEwYoUJazuWjR47vfJx+Il8wLSYmrQKNxJZ9hHVM/F8muXhgEnvp06S4t4Bo
-	 PW2SP9X0TrnafMevY7n/OC7queXNBfi44NHO/mMHj+72TrC1qDtEDx6EMldIDZF7EX4gL
-	 gvS6MN93zKJnreiBdUSB7M15mhkBv42x/52rh50ZUM4ujIIGNysRts2AVfxumxiNXNg==
+	t=1796389434;
+	b=deFaVjaTq75PH38WV/+ltLgqHEwQXu8L+12RYhkGW26tqtAcVMuTNtB1gccWOI3T5YSa
+	 4Oth5YJ5aAQw4l537BUgScieg8GhU6Y9+e0bOw1yChKvGbaSXu+XTZDJwvrM8I2JrDOCj
+	 54O2LhoyFkaGcPxVL0vcMw7+rmFP/wKWtC1RYoPey+eEYCEIzZuv5bK3GmirlhA3XfXB+
+	 ryxp6YF0OMs4Ab5fajsNNAMPRMW3RaPmsAGKeaK/nKlBpCnvvlCJMcnk0itR2AJMYD44y
+	 jPikd1vmIF1g6Rk1yUpXIeCqk3+u9sp322ow7MlU8B5ASq0VCBBHta8M5YOtMENYNIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389431;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389434;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=aBGwQAlrd4779ypJlq5SZ63mO1/AEMwMeX6igOaqLNE=;
-	b=JyNWyE6kk/V5BvvaF7NFh1ntxBFzhQVYXCQYrrYhq1IB9Ia4fnczFeG6NR+eiVPxVtw6
-	 JHAPXFzgQ2EkyER+ypEwdij8cKhIlfbzpLmKsPiGSh/Zw/sxpI3ghQKWe4ITo77dhaZGa
-	 TtCjudcfzhfV7XhXnkRBYSme1FB5wMczRQyIq3dgnB4a7CkXmBvTRfSuVBHS6eQBxySPj
-	 V+Q+GglQhBmzguqJUjCzDZYFtm4+ynnoSb265jpggI3jJh+rFA8TcYmNknL7QBSr7+lnB
-	 umZSVAIvadGW7U5u1UZNWhDME+J6gQ7uJ9HLiVhKci+27aYaEPKoc4TQ+kSbvJ4gt4g==
+	bh=zvyKj5x5BK1b0B0uu/2fkxQSZPQVAlpcPnf5yNf8zho=;
+	b=GMj2ttYna6g9VgoQ42bo4teUhMr1jGdhXGBI+dKuH4npNkLOvjaJ/8sit85HWgd6ZKXH
+	 qaarJ01N/zh57WppoOpuHZHUNm7WJYJ6nuqgcEl/NzOV9AfaOR0ReRhJRwwe5lJvj+IxI
+	 PjHWKHLABiiGTPJCTDKwlRS/T2Ectsk1y6QZ9Wm85b5TdOSMIkj+CdGrVznrEwrHc1k9y
+	 i5JUOWLBOogPo2EG6BMnh1UkwGze3JraabybyfwREtES7eOzP1JMt7NzJEurDCHFdF2BL
+	 RCwDjbfBfA/Z0oF+i/7FMaRCoER4l/qWhquur4ep8H/KBYlB+sKxd0mKdMw3CsKTwsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=06VuiKPm;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2PJ5+ggq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D590E606A322;
-	Fri,  4 Dec 2026 13:03:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84C7E606A337;
+	Fri,  4 Dec 2026 13:03:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=06VuiKPm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1BF51F0093B;
-	Fri,  4 Dec 2026 13:03:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2PJ5+ggq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDD131F00A02;
+	Fri,  4 Dec 2026 13:03:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796389431;
-	bh=aBGwQAlrd4779ypJlq5SZ63mO1/AEMwMeX6igOaqLNE=;
+	s=korg; t=1796389434;
+	bh=zvyKj5x5BK1b0B0uu/2fkxQSZPQVAlpcPnf5yNf8zho=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=06VuiKPmoul//NdayKGDNP9ghlBYB4L+uF546NaPv0qaIlSjXqA1IDv+62uarzmkU
-	 JGInC5ujMwOCogWUpVgoV4JcpvmYM6bxcJI/sANgVKUbCfMQo31Ve91tM/Of6rVgO4
-	 C8I4GAyP0aSdlCBL7yAHPQ9Gagul8UMNdP7Kn868=
+	b=2PJ5+ggq5ZiKzbVofoL1hNRXEYOi8p4WF3QYcEWFtNa2RuYtN9n5X4nrLYVcE+ZUv
+	 6Lt5KYdcIfmXsh2vzfLrd6lgIB8r+iowbL2tVMLNf/zgG02SZNgqyMWIpvAaFBR+Kp
+	 nWVEF1Trcc6GmEMqcNHYecSjbUp61xgLAkg31brU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Juan Agustin Niccolini <juanagusnicco@gmail.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>
-Subject: [PATCH 6.1 0990/1059] tcp: Fix the SO_REUSEPORT bind cache admitting a conflicting socket
-Date: Fri,  4 Dec 2026 19:08:41 +0900
-Message-ID: <20261204100709.643974766@linuxfoundation.org>
+	Matt Turner <mattst88@gmail.com>,
+	Magnus Lindholm <linmag7@gmail.com>,
+	Helge Deller <deller@gmx.de>
+Subject: [PATCH 6.1 0991/1059] vgacon: Fall back to the dummy console if mapping VGA memory fails
+Date: Fri,  4 Dec 2026 19:08:42 +0900
+Message-ID: <20261204100709.667858344@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,101 +68,45 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Juan Agustin Niccolini <juanagusnicco@gmail.com>
+From: Matt Turner <mattst88@gmail.com>
 
-commit f675070191f202010b010160b509a543dd232ae6 upstream.
+commit e3512c7628621f7048a9615d21fd7cf63173c518 upstream.
 
-When the port is in the FASTREUSEPORT_STRICT state, inet_csk_get_port()
-skips the bind conflict check if sk_reuseport_match() finds the new
-socket's address covered by the socket cached in tb->fast_*.
+On Alpha, setup_arch() registers vgacon whenever CONFIG_VGA_CONSOLE is
+enabled. On Marvel (EV7) systems whose SRM console is serial, no VGA
+hose is set, so marvel_ioremap() finds no hose for 0xb8000 and returns
+NULL. vgacon_startup() then probes video memory through that NULL
+pointer and oopses in console_init():
 
-This is only safe if both sockets match on everything
-inet_bind_conflict() reads. The cache misses some of it:
+  Unable to handle kernel paging request at virtual address 0000000000000000
+  pc is at vgacon_startup+0x174/0x910
 
-- It does not record sk_bound_dev_if or sk_reuse.
-- It records the family and IPV6_V6ONLY but never compares them with
-  the new socket, so a cached v6only [::] (or 0.0.0.0) socket covers
-  a dual-stack [::] socket.
+VGA_MAP_MEM() is ioremap() on Alpha and powerpc and can fail. Treat
+failure like a failed probe and fall back to the dummy console. If a
+VGA card is present, locate_and_init_vga() still switches to vgacon
+once PCI is up.
 
-As a result, an unprivileged user can bind and listen on a port that
-another user is listening on, for example a dual-stack [::] socket on
-top of a 0.0.0.0 listener:
-
-  victim:   bind(0.0.0.0:P), listen()
-  attacker: SO_REUSEPORT + IPV6_V6ONLY, bind([::]:P)   /* fills cache */
-  attacker: SO_REUSEPORT, bind([::]:P), listen()       /* should fail */
-
-Only take the fast path when the new socket matches the cached one in
-family, IPV6_V6ONLY, bound device and SO_REUSEADDR. Identical
-SO_REUSEPORT listeners, the workload this cache was added for, still
-skip the scan (binding 16384 of them: 9.80 ms before, 9.86 ms after,
-5874 ms with the full check every time).
-
-Fixes: 637bc8bbe6c0 ("inet: reset tb->fastreuseport when adding a reuseport sk")
 Cc: stable@vger.kernel.org
-Signed-off-by: Juan Agustin Niccolini <juanagusnicco@gmail.com>
-Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
-Reviewed-by: Eric Dumazet <edumazet@kernel.org>
-Link: https://patch.msgid.link/20261111174704.24312-2-juanagusnicco@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Matt Turner <mattst88@gmail.com>
+Reviewed-by: Magnus Lindholm <linmag7@gmail.com>
+Tested-by: Magnus Lindholm <linmag7@gmail.com>
+Signed-off-by: Helge Deller <deller@gmx.de>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- include/net/inet_hashtables.h   |    2 ++
- net/ipv4/inet_connection_sock.c |   15 ++++++++++++---
- 2 files changed, 14 insertions(+), 3 deletions(-)
+ drivers/video/console/vgacon.c |    2 ++
+ 1 file changed, 2 insertions(+)
 
---- a/include/net/inet_hashtables.h
-+++ b/include/net/inet_hashtables.h
-@@ -87,6 +87,8 @@ struct inet_bind_bucket {
- 	__be32			fast_rcv_saddr;
- 	unsigned short		fast_sk_family;
- 	bool			fast_ipv6_only;
-+	unsigned char		fast_sk_reuse;
-+	int			fast_bound_dev_if;
- 	struct hlist_node	node;
- 	struct hlist_head	owners;
- };
---- a/net/ipv4/inet_connection_sock.c
-+++ b/net/ipv4/inet_connection_sock.c
-@@ -425,13 +425,18 @@ static inline int sk_reuseport_match(str
- 		return 0;
- 	if (!uid_eq(tb->fastuid, uid))
- 		return 0;
--	/* We only need to check the rcv_saddr if this tb was once marked
-+	/* We only need to check the fast_* fields if this tb was once marked
- 	 * without fastreuseport and then was reset, as we can only know that
--	 * the fast_*rcv_saddr doesn't have any conflicts with the socks on the
--	 * owners list.
-+	 * the socket they describe doesn't have any conflicts with the socks
-+	 * on the owners list.
- 	 */
- 	if (tb->fastreuseport == FASTREUSEPORT_ANY)
- 		return 1;
-+	if (tb->fast_sk_family != sk->sk_family ||
-+	    tb->fast_ipv6_only != ipv6_only_sock(sk) ||
-+	    tb->fast_bound_dev_if != sk->sk_bound_dev_if ||
-+	    tb->fast_sk_reuse != sk->sk_reuse)
-+		return 0;
- #if IS_ENABLED(CONFIG_IPV6)
- 	if (tb->fast_sk_family == AF_INET6)
- 		return ipv6_rcv_saddr_equal(&tb->fast_v6_rcv_saddr,
-@@ -459,6 +464,8 @@ void inet_csk_update_fastreuse(struct in
- 			tb->fast_rcv_saddr = sk->sk_rcv_saddr;
- 			tb->fast_ipv6_only = ipv6_only_sock(sk);
- 			tb->fast_sk_family = sk->sk_family;
-+			tb->fast_sk_reuse = sk->sk_reuse;
-+			tb->fast_bound_dev_if = sk->sk_bound_dev_if;
- #if IS_ENABLED(CONFIG_IPV6)
- 			tb->fast_v6_rcv_saddr = sk->sk_v6_rcv_saddr;
- #endif
-@@ -486,6 +493,8 @@ void inet_csk_update_fastreuse(struct in
- 				tb->fast_rcv_saddr = sk->sk_rcv_saddr;
- 				tb->fast_ipv6_only = ipv6_only_sock(sk);
- 				tb->fast_sk_family = sk->sk_family;
-+				tb->fast_sk_reuse = sk->sk_reuse;
-+				tb->fast_bound_dev_if = sk->sk_bound_dev_if;
- #if IS_ENABLED(CONFIG_IPV6)
- 				tb->fast_v6_rcv_saddr = sk->sk_v6_rcv_saddr;
- #endif
+--- a/drivers/video/console/vgacon.c
++++ b/drivers/video/console/vgacon.c
+@@ -289,6 +289,8 @@ static const char *vgacon_startup(void)
+ 	}
+ 
+ 	vga_vram_base = VGA_MAP_MEM(vga_vram_base, vga_vram_size);
++	if (!vga_vram_base)
++		goto no_vga;
+ 	vga_vram_end = vga_vram_base + vga_vram_size;
+ 
+ 	/*
 
 
