@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380074;
-	b=v3X2E3MAh+3GpyiWR2fA3z8Dg3El/ZTk/dNnO0XvrO/ipmBmIfd6SGAN8AL2X0DGHEFP
-	 UbifFwWjT6t+SWyXNC/y0mpSnxJvJYKeIz9dQKJERxtJzaas1FuyvjCj4Hg6YijbJCMYM
-	 AvqEvOzCnHy3Ik110BDIw+rEWllWu6YvZQKBzeTX9myanxrm6xNtQV1qQchpIwGqMVJaE
-	 lsIkX8vK8zihQz2LiQr1Os8vs89mR70Kvk23L4QT6LGnmsoLHKvrtoJrF/V6gsPRSRMOq
-	 rM4MMCQGV5raSaO9FKqpfO3LQkbae2flzy5CzbSw9UcbaBzmZHf2yGnMiot/JNFZr8g==
+	t=1796380076;
+	b=D3biVhfhtI60jUNYbJw2BsMiJHgHeMigdiNFgB9Km3MPNK0j6YwNwv6SINwRP5Lj7MjY
+	 btslVyzuuuQyKLGRUEIn1zO5/HQ/EGRYa+v7gE8DgpRf4dx7VxaysSIXuuR58sJzYbYF9
+	 OIJBAOXQrF10yDzwOaIL3pEvgk9Oib7NEqbyVB1yJHLQxgfW4/NkzzTC9duHJdqHOTnVa
+	 n3dBCD1egjvp2E2hTTQh6YJfHSMqoIDOaIrj+dzO58r0yaUO6BXdX+U7RPk77pTVILcpY
+	 gBrvQ60YG3odL4xhZki9yzK78YF0Jk4oHUTeu30kOK/tbMS5QVAY8JJWTZQVjsgu3nQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380074;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380076;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=yvxgyriLXmsK2SlDtIbflw++ipy12xmfDKKBI5/D50w=;
-	b=KOEJMl6tJghOO02POpALOMDYkn/C+7TDPdPpJ+W3T1tUuaG0du+6Y41nl1l5a5yMlam4
-	 KKj/YsaH3tL4gDaMCn6jUkJNqayYtd8Rpruq1kFGrHlnLevDJOhDUh4E6WtUPXo01I7RY
-	 GYCDgXQrJGIhvaDJ0nC3DR3aWaP9rXhV+cvEGfmd3qH3J8KlmHYtlgm/KALSuB1XThAtL
-	 6hGJ1IRot+Ya4+BKa7tgZVS1VhOafZRDgPKPDfclhGXNkOIsnQoNWgXVuOVSvVxCTTeEj
-	 6+ufQ0AD4GcCLjVmGFzjZ3RX8gU731gn9mHKeP0x3dqfEx345qR+2ZwjRfASdeRHipw==
+	bh=QTYL7Ae3vxkBJBcHXTVXOri4ngOebftE9F8BP5H2tJw=;
+	b=IwHPit/0oL13PkvrV8rlfSRI+9xDATl0zUCuUmPjx7gqtyjl4hTcjBt6R7JOwyrs8Tcx
+	 MyApuotCK4rcBKfvKzTLEODVjeHg7kcbtWJfk4L9q2cu1Zdrmic3xAa9mxKHt4k2nyx2j
+	 XX9D7uK0fm+IlMVzLF5stB9BTegnHd6wILzdD1zLetuv2oH7erq0y9eEfjjQsv0qO5z2p
+	 hmGwUHRVomrDZ0HXxy/YxjrYcitjr1vHibtsZ+pyDPnzriLtFL6vgEBjRVN+knn3qxJm4
+	 H+7+uu940BabWnXfbZy59Mzx9HYE/vtNg+c3P/LHBcESwwM5gLLd+3lPU16kQi0Tizg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1Woenn1P;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bPcDM23k;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F260E606A322;
-	Fri,  4 Dec 2026 10:27:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 631A2606A322;
+	Fri,  4 Dec 2026 10:27:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1Woenn1P
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A52D1F000C2;
-	Fri,  4 Dec 2026 10:27:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bPcDM23k
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C7C0D1F000C2;
+	Fri,  4 Dec 2026 10:27:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380073;
-	bh=yvxgyriLXmsK2SlDtIbflw++ipy12xmfDKKBI5/D50w=;
+	s=korg; t=1796380076;
+	bh=QTYL7Ae3vxkBJBcHXTVXOri4ngOebftE9F8BP5H2tJw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=1Woenn1PBxJ+HSGtrhBe/eM68OcvEMbn/l3CzbMYQOuIN87jCR4gfZTYeFb5KmJl6
-	 /4RwiOkVkoaF2cy9kNaHjJGfJYUZkm2X0dUuUqOw20J5fSIA9RFGNKPdjlMxfKsqrf
-	 14gJmN1wORrjgJW52NOA4IvOHbzAbeSbgaeSzj1c=
+	b=bPcDM23kRAebbVKfpClVPI5R5m98OF3zKAWtlU/fjlZh9S1FsWlphTqMN1B8Ee3Bs
+	 GTy8Lll6xndAP+xli1P2gRetP4ef9LRKyc4vz90UHhOD+2dI93c+NRdRvhzxQmEfgp
+	 bktLuhuYqSX1B8D20pgZ0ykE7v5q6a2hOjk8Nugs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Alexander Gordeev <agordeev@linux.ibm.com>,
 	Heiko Carstens <hca@linux.ibm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 115/742] s390/cert_store: Fix max_vcxe_length output in pr_dbf_vcssb()
-Date: Fri,  4 Dec 2026 18:59:39 +0900
-Message-ID: <20261204100638.187573279@linuxfoundation.org>
+Subject: [PATCH 7.3 116/742] s390/cert_store: Fix out-of-bounds read in pr_dbf_vce()
+Date: Fri,  4 Dec 2026 18:59:40 +0900
+Message-ID: <20261204100638.212392384@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -70,9 +70,17 @@ Content-Transfer-Encoding: 8bit
 
 From: Heiko Carstens <hca@linux.ibm.com>
 
-[ Upstream commit 9d263bd8ddc31c9c3ebe3612df575d70848f5772 ]
+[ Upstream commit 539cf27f0b090d84438b7da9045a271a947192ed ]
 
-Print the correct value for max_vcxe_length.
+pr_dbf_vce() dumps the last 128 bytes of the certificate data of a
+Verification Certificate Entry (VCE) into a debug area.
+However the address calculation is wrong: vce_length is the length of
+the whole entry including the header, while cert_data_buf starts
+behind the header. Therefore the dump starts at the end of the entry
+and starts reading behind it.
+
+Dump the last 128 bytes of the entry like intended. Limit dumps to the
+data length.
 
 Fixes: 8cf57d7217c3 ("s390: add support for user-defined certificates")
 Acked-by: Alexander Gordeev <agordeev@linux.ibm.com>
@@ -80,22 +88,38 @@ Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
 Signed-off-by: Alexander Gordeev <agordeev@linux.ibm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/s390/kernel/cert_store.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ arch/s390/kernel/cert_store.c | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
 diff --git a/arch/s390/kernel/cert_store.c b/arch/s390/kernel/cert_store.c
-index 56a16b71a8d7d..8b7216710e187 100644
+index 8b7216710e187..ec5d82aee1c20 100644
 --- a/arch/s390/kernel/cert_store.c
 +++ b/arch/s390/kernel/cert_store.c
-@@ -225,7 +225,7 @@ static void pr_dbf_vcssb(const struct vcssb *s)
- 	pr_dbf_msg("total_vc_index_count: %u", s->total_vc_index_count);
- 	pr_dbf_msg("max_vc_index_count: %u", s->max_vc_index_count);
- 	pr_dbf_msg("max_vce_length: %u", s->max_vce_length);
--	pr_dbf_msg("max_vcxe_length: %u", s->max_vce_length);
-+	pr_dbf_msg("max_vcxe_length: %u", s->max_vcxe_length);
- 	pr_dbf_msg("max_single_vcb_length: %u", s->max_single_vcb_length);
- 	pr_dbf_msg("total_vcb_length: %u", s->total_vcb_length);
- 	pr_dbf_msg("max_single_vcxb_length: %u", s->max_single_vcxb_length);
+@@ -181,6 +181,7 @@ static void pr_dbf_vce(const struct vce *e)
+ {
+ 	unsigned char vc_name[VC_NAME_LEN_BYTES + 1];
+ 	char log_string[VC_NAME_LEN_BYTES + 40];
++	u32 data_len = 0;
+ 
+ 	pr_dbf_msg("VCE Header:");
+ 	pr_dbf_msg("vce_hdr.vce_length: %d", e->vce_hdr.vce_length);
+@@ -206,11 +207,13 @@ static void pr_dbf_vce(const struct vce *e)
+ 	debug_text_event(cert_store_hexdump, 3, log_string);
+ 
+ 	/* Certificate data. */
++	if (e->vce_hdr.vce_length > sizeof(e->vce_hdr))
++		data_len = e->vce_hdr.vce_length - sizeof(e->vce_hdr);
+ 	debug_text_event(cert_store_hexdump, 3, "VCE: Certificate data start");
+-	debug_event(cert_store_hexdump, 3, (u8 *)e->cert_data_buf, 128);
++	debug_event(cert_store_hexdump, 3, (u8 *)e->cert_data_buf, min(data_len, 128U));
+ 	debug_text_event(cert_store_hexdump, 3, "VCE: Certificate data end");
+-	debug_event(cert_store_hexdump, 3,
+-		    (u8 *)e->cert_data_buf + e->vce_hdr.vce_length - 128, 128);
++	if (data_len > 128)
++		debug_event(cert_store_hexdump, 3, (u8 *)e + e->vce_hdr.vce_length - 128, 128);
+ }
+ 
+ static void pr_dbf_vcssb(const struct vcssb *s)
 -- 
 2.53.0
 
