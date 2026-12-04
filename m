@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389555;
-	b=v0NAKiyDttP+GJa9ew3FnNtRjW5p6tcbfiIVOuBG8FCi5Lcm1st4oDou+JnDBlggq4+M
-	 fTtDKAlbZJU6TodiPPbmSSlg3VlxaputjV9Z94a3eM2c4lMKjzlsIYt6CcKoPVpJL1B97
-	 Li7JxQJnkIZVOsyhWyIeBghVdoguWy27mIIvHL79AMkXd1KIGzKweb5z/eoPFUWXrkwwm
-	 c6ix+WijmtAmvUUryYT57C2MJYSEPx16ZsMGQBX9u5kfk/RDeblGcSAp4OO6C3BR+vw9/
-	 L00L8pjbVYUgMi29gWg8YY+m6d0MJLHN27IEnV24FfvnHe42vsB87DVYmEkKBoVVZNA==
+	t=1796389557;
+	b=DfgutGNfxfp4MI7ioPRyBKvr55+ZPJb7supep+QBZv98f9C35eBAH1m6LATD1GS8CtQe
+	 u+ltqMt2sUH67cuVIGpEMaMQe3GY7ytuvrVqSncGTZJQ0nber1+7QceJTyJIHuq816H7w
+	 X0g4HqFquke2Nn82BV2uLNlnCiCwh6bfgx3L/v3exa37B6MXpvHpJYDFFMmFRBbegRvZY
+	 UI/XEDgZKXzYHiBdSRONXNYbv9DoJ4fV/oCXq4ZyfG+ublQ3qT940a7Sss0oSERpyjkZs
+	 fPY1z9pEk0hcOUmKDVz32756oGP2i2f+w6iFJfWH00V1VoMpUbyftZbJYOm2cSycI2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389555;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389557;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=0j6HZE852uW7vsuz7J3vC9/+c215W0APJwVgZcAMjDo=;
-	b=DkE9qvPegSJ1EWyf9zKCAL94hrwSqhsgiQsJF3KPvzOPEfTq8AG+KsiRm2HfqxiBl+hV
-	 bT57LpFvMKuz2CqshKJgvlIKJuXgP/RcgjIHZqZXOWm63kJ3rC2MU7zXfNiQuX4VkbsMs
-	 kvKvbUznIQ7/z280HPKnVsCPW5FuI0nsKFglfnGezopBcCtOSIr9sWyyKZa7q/NoiUqgN
-	 woWpx6VHnEYM2hQ4oYCG3SG9deCxmX9h94BwPsXLANRoywtio3nfwS9uklq1FOaTyYjmq
-	 W6FJqfXEX+dEWlXdL5aslaEROeqHQ5/uSTlI6ZIL+UVmvVOnCFCWW26ZkvXN2sMGjrg==
+	bh=iqZSa6OcsTYPCME+ajxqzKyc9WAqh44jWpisL78VcwU=;
+	b=2LVsBPDH2UXhzfAofv3LpIvUQ6hdlsRul79uzgfD+F1UzbOQVfBPmQ4fxYOQjeIcRL/o
+	 MeNoi+FF0L/HbBUluQqXLPFVz8EF2IUsCN/PliofUFaLeWFSxabEOH7F5AsJHWo7Y73k6
+	 P3PWQdwo+A66wCK842yjGg1gAypdUvMDD5xzi8TsNbSisHFOBQbU1Nl7To3tJQ4r/G84b
+	 uXeM5i+E3n05oe753A73y5T7v160biEcy7FbN753d06yFnWJOUNV2Hnvrf8d76Ma2ThT0
+	 G0v6jONTxAW9IGPGNis+z964pHlbtW3yAeuxFw3J8N8KQVmJROOasG3PO0gAAKwlrNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hAFQGsZK;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EPKPE1u5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CABD606A322;
-	Fri,  4 Dec 2026 13:05:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4887606A322;
+	Fri,  4 Dec 2026 13:05:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hAFQGsZK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E33591F000C2;
-	Fri,  4 Dec 2026 13:05:54 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EPKPE1u5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31B101F000C2;
+	Fri,  4 Dec 2026 13:05:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796389555;
-	bh=0j6HZE852uW7vsuz7J3vC9/+c215W0APJwVgZcAMjDo=;
+	s=korg; t=1796389557;
+	bh=iqZSa6OcsTYPCME+ajxqzKyc9WAqh44jWpisL78VcwU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hAFQGsZKaOPUAXwLVy7eG+oqr55AktVwS1BHEJjU7+Qv92C287hgdzerxwKtVq8GQ
-	 eFM6mKzwrwerzOG5rN3Y4y9XagrOnDiT6yCVoHzGNWIDKDue6WMNTc56k4o7ebQ60L
-	 WooSQDPpu02ptoV9e3fpMBgM16TIZvTmG8KFTN/8=
+	b=EPKPE1u5puAuTOP/fsY5O7u4lUSOmJjs46tG8v1KzwQlzmHOqmRuVJjFhdde45R6E
+	 hk1iLJCf2GqUW2+wxtkfk4LCNWzWxFIjLXwA0VxqfkLCSYwDadnzJev7aaYfNPBbz1
+	 C7PKt0JhkqdBJinOcbrBWTzLvBCWmsEmYSpAQNfk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Takashi Iwai <tiwai@suse.de>
-Subject: [PATCH 6.1 1038/1059] ALSA: oss: Fix deadlock at unregistering (again)
-Date: Fri,  4 Dec 2026 19:09:29 +0900
-Message-ID: <20261204100710.849772428@linuxfoundation.org>
+	Jarkko Sakkinen <jarkko@kernel.org>
+Subject: [PATCH 6.1 1039/1059] KEYS: Fix asym key overflow in keyctl_pkey_verify()
+Date: Fri,  4 Dec 2026 19:09:30 +0900
+Message-ID: <20261204100710.876130591@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -66,72 +66,35 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Takashi Iwai <tiwai@suse.de>
+From: Jarkko Sakkinen <jarkko@kernel.org>
 
-commit dda2d9cd1fcd9ea1e4a93657e7386fde37d7e2ba upstream.
+commit 94cd215923495a0e1031b86dc7d246ef3c33cc73 upstream.
 
-The recent code refactoring using guard() re-introduced a potential
-deadlock at unregistering OSS device that had been fixed onceby the
-commit 97d917879d7f ("ALSA: oss: Fix potential deadlock at
-unregistration").  The unregister_sound_special() call must be done
-outside the sound_oss_mutex.
+While verifying a variable-length signature shorter than info.max_sig_size,
+memdup_user() reads past the end of the caller's _in2 and passes trailing
+bytes to ->asym_verify_signature().
 
-Fix the regression by changing guard() with scoped_guard() to limit
-the range.
+Set params->in2_len to uparams.in2_len in the KEYCTL_PKEY_VERIFY case.
 
-Fixes: 742ecf3ce1ac ("ALSA: core: Use guard() for locking")
-Cc: <stable@vger.kernel.org>
-Link: https://patch.msgid.link/20261125135453.2088984-1-tiwai@suse.de
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Cc: stable@vger.kernel.org # v7.2+
+Closes: https://sashiko.dev/#/bug/linux-dd9ad2ca-a846-4d0d-89d6-aa262ffd40f1
+Fixes: cb481e59ea6c ("KEYS: fix overflow in keyctl_pkey_params_get_2()")
+Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- sound/core/sound_oss.c |   35 ++++++++++++++++++-----------------
- 1 file changed, 18 insertions(+), 17 deletions(-)
+ security/keys/keyctl_pkey.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/sound/core/sound_oss.c
-+++ b/sound/core/sound_oss.c
-@@ -153,24 +153,25 @@ int snd_unregister_oss_device(int type,
- 		return 0;
- 	if (minor < 0)
- 		return minor;
--	guard(mutex)(&sound_oss_mutex);
--	mptr = snd_oss_minors[minor];
--	if (mptr == NULL)
--		return -ENOENT;
--	switch (SNDRV_MINOR_OSS_DEVICE(minor)) {
--	case SNDRV_MINOR_OSS_PCM:
--		track2 = SNDRV_MINOR_OSS(cidx, SNDRV_MINOR_OSS_AUDIO);
--		break;
--	case SNDRV_MINOR_OSS_MIDI:
--		track2 = SNDRV_MINOR_OSS(cidx, SNDRV_MINOR_OSS_DMMIDI);
--		break;
--	case SNDRV_MINOR_OSS_MIDI1:
--		track2 = SNDRV_MINOR_OSS(cidx, SNDRV_MINOR_OSS_DMMIDI1);
--		break;
-+	scoped_guard(mutex, &sound_oss_mutex) {
-+		mptr = snd_oss_minors[minor];
-+		if (mptr == NULL)
-+			return -ENOENT;
-+		switch (SNDRV_MINOR_OSS_DEVICE(minor)) {
-+		case SNDRV_MINOR_OSS_PCM:
-+			track2 = SNDRV_MINOR_OSS(cidx, SNDRV_MINOR_OSS_AUDIO);
-+			break;
-+		case SNDRV_MINOR_OSS_MIDI:
-+			track2 = SNDRV_MINOR_OSS(cidx, SNDRV_MINOR_OSS_DMMIDI);
-+			break;
-+		case SNDRV_MINOR_OSS_MIDI1:
-+			track2 = SNDRV_MINOR_OSS(cidx, SNDRV_MINOR_OSS_DMMIDI1);
-+			break;
-+		}
-+		if (track2 >= 0)
-+			snd_oss_minors[track2] = NULL;
-+		snd_oss_minors[minor] = NULL;
- 	}
--	if (track2 >= 0)
--		snd_oss_minors[track2] = NULL;
--	snd_oss_minors[minor] = NULL;
+--- a/security/keys/keyctl_pkey.c
++++ b/security/keys/keyctl_pkey.c
+@@ -175,7 +175,7 @@ static int keyctl_pkey_params_get_2(cons
+ 			goto out_up_key_sem;
+ 		}
  
- 	/* call unregister_sound_special() outside sound_oss_mutex;
- 	 * otherwise may deadlock, as it can trigger the release of a card
+-		params->out_len = info.max_sig_size;
++		params->in2_len = uparams.in2_len;
+ 		break;
+ 	default:
+ 		ret = -EOPNOTSUPP;
 
 
