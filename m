@@ -1,61 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382555;
-	b=jeJV9ZnzR18MXGBVAr/11JbgortsA16rTzHsgUBJHRNDyKvz0SqxBXyt7VVoa3m2CIvF
-	 /rKhw0pqvVC7PELhM7tt5YPq3lOBuiL5D8tXPitXNokhmEwANC49COeGsmstokDSkGQyQ
-	 yD3N6KUUNqJPGOlb2TMX/zsgs+XLRH8Y9rJgOwMgShmedDBzED8f1mOAG0h+yI4g2ZYX9
-	 tlbVzepFVxMos88dm7x4Z4rVbaELVCugi/xCW5dTBu/XdUWpV7dNg7UchZcn9/UKK1T8s
-	 GvAk4pkKcMGvK+eIx582Cqw/uYmhmav7blY9QKdrllCTsrz48JZdC0HyppcVX54aaqQ==
+	t=1796382558;
+	b=xpk0p2V5IQi5RYMPxS175Tf5FBzSu0HnUQ7urvXOe8iLWkbRbOBl2K1/R3p+ZyvtRqSi
+	 a2ohqrLFB2o0jmWVkf7gjXSuDnJAQEI9fXG7LD1eMjrs7EufDsy0EtCpVDl+sd/3jPIV9
+	 Z9qlQBzDHg+JFQ5W+MDexTid7wRr7Zm6d3QvSUuABIJGdF+0WKZpMYR04QzAPue/o4hx/
+	 72CDFc6yQU+q3/U3kNrXSHrr1P/oMdq8b+YlKg+C5eykK3cRkf31TLybPuJL8szoAkF9l
+	 oKLTAxb36PyZCJnp/722PzWc6G+F+5HJe/tLe1SbGDC1uE+slDEdkC3QBkJ+eGzGMhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382555;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382558;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=enVxGLgbiFDngObYN+62eVm6jieM5hQ3573Zghn8luU=;
-	b=3y1mR7qL1pevxjb96mPE/F8Seb0ox4xKcLQlxJ7X9xo4oioRXsyP+eMCSR33HiNY6zdd
-	 eb2t6IRQoMt/MKcr+LTwsCoqf3srkmn+MtwtsqnP+AxucLJuyayl2KOMhwkylq4wOurrN
-	 askSDH47HzbROxHZB62jhfdwhL2+QXIpaj1bq3i7xDxGJH5wMH2F+r09S1N12uwlhEnrG
-	 CR0BbtACqogHHlLB4Ijm7Dbg/GNkcH0+Il5TfLFeD/NrDoc5wrgUz9s1UIDP5C8wr5wzj
-	 raZUNXQRmFUvKZcLtzxkt6ubuxHBM+j2oEQgUX5dZr93vBG6svg5iP3pfxu5VPjI90g==
+	bh=bHYTbE83oofrp3xh5fHtiJDVsTqijWMOTVkrk9de5Zw=;
+	b=Qhen64fvOZQelDyku/+YrLga1//0eKDLJdKUwcg7z8y93P58RvPWbPPlCHXJRd/0XvK0
+	 aSZPGpaXTUvFZEPgG+lju8lkF8n10D15ZkU/gTUPZyOeICFlea34kQJX1SoOhH/8Q+ivj
+	 Yh7EGqhyS1WRrfjwRmY1QviBZv7dE6Jnn2+SeXI1HfNgqIf7eWVWFA6DFmqKCIMeNHiNj
+	 ylcRI+Qab0Aoit0nb7GqnSBf2c6BylDeVD0r+/YNQ/at6iT1tvwyuBoODkEPiMXPOGaW+
+	 CtRki+ejPQOY+mxlyNRslL1lW0JIfIV896qbzHsjKYKnxOGs4h6d1w4l/60t0eJLyTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2N2KFQFk;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ck9YLq5e;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EC5C606A32F;
-	Fri,  4 Dec 2026 11:09:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10B88606A322;
+	Fri,  4 Dec 2026 11:09:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2N2KFQFk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0CBF1F000C2;
-	Fri,  4 Dec 2026 11:09:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ck9YLq5e
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42A851F000C2;
+	Fri,  4 Dec 2026 11:09:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382555;
-	bh=enVxGLgbiFDngObYN+62eVm6jieM5hQ3573Zghn8luU=;
+	s=korg; t=1796382557;
+	bh=bHYTbE83oofrp3xh5fHtiJDVsTqijWMOTVkrk9de5Zw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=2N2KFQFkm+JUfStqwqQn1YvO7BPaOaDEfkB6OUZSdWeGMr+xykOmFHW+YfB+SZ31U
-	 CJd0/m9zXEW2UIJiMB0GXk8gyvLHDIzrjw0okAwt4hzUQxCcD7KjPu9l8jvhKFXvrX
-	 LKNER+mMap8H+eK6/PFXcP1V7aXNARiVYdbWUw5M=
+	b=ck9YLq5eWzY3kYofRmZvTGEVu5hxHYtzZ9inX6XtiJp4yYBzerSDkSlV/v4KwhyWG
+	 h9RZQK5kOqVEmjPfxNWGXOFcCAjqLOxARtGAPFByj51RJ3mUKffIAn96nIvqdXei9O
+	 Vs2NakRYPBjGO6QA9At1MRc2NIU0iW27KLfspyV8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Paul Moses <p@1g4.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Athira Rajeev <atrajeev@linux.vnet.ibm.com>,
-	Ian Rogers <irogers@google.com>,
-	Ingo Molnar <mingo@redhat.com>,
-	James Clark <james.clark@linaro.org>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Arnaldo Carvalho de Melo <acme@redhat.com>
-Subject: [PATCH 6.18 505/703] perf record: Reject CPU indices equal to the mask size
-Date: Fri,  4 Dec 2026 19:06:44 +0900
-Message-ID: <20261204100641.233025441@linuxfoundation.org>
+	Jiale Yao <yaojiale02@163.com>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>
+Subject: [PATCH 6.18 506/703] powerpc/eeh: NUL-terminate force recovery input
+Date: Fri,  4 Dec 2026 19:06:45 +0900
+Message-ID: <20261204100641.259194279@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -77,56 +68,44 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Paul Moses <p@1g4.org>
+From: Jiale Yao <yaojiale02@163.com>
 
-commit 82b4a28e758816365405e01d9ed09027d13ef77a upstream.
+commit f294ebd827e7a2b831b1eef4aaf437f07b2c235e upstream.
 
-record__mmap_cpu_mask_init() rejects CPU indices greater than nbits but
-accepts nbits itself. Valid indices end at nbits - 1. When nbits is a
-multiple of BITS_PER_LONG, __set_bit() accesses the word immediately past
-the bitmap allocation.
+eeh_force_recover_write() can fill its entire stack buffer from userspace
+and then pass the unterminated data to strncmp() and sscanf(). This can
+make the string helpers read beyond the buffer.
 
-User specified recording thread masks reach this write before they are
-intersected with the selected CPU mask. For example, an affinity mask
-containing CPU 64 overruns a bitmap allocated for 64 possible CPUs.
+Reserve the last byte and initialize the buffer so every accepted input is
+NUL-terminated. Propagate copy errors before parsing as well.
 
-==40343==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7bbab4000018 at pc 0x6195de57af45 bp 0x7ffe25545d20 sp 0x7ffe25545d18
-READ of size 8 at 0x7bbab4000018 thread T0
-
-Reject indices greater than or equal to nbits before setting a bit.
-
-Fixes: cbd7bfc7fd99acdd ("tools/perf: Fix out of bound access to cpu mask array")
-Signed-off-by: Paul Moses <p@1g4.org>
-Acked-by: Namhyung Kim <namhyung@kernel.org>
-Cc: Adrian Hunter <adrian.hunter@intel.com>
-Cc: Alexander Shishkin <alexander.shishkin@linux.intel.com>
-Cc: Athira Rajeev <atrajeev@linux.vnet.ibm.com>
-Cc: Ian Rogers <irogers@google.com>
-Cc: Ingo Molnar <mingo@redhat.com>
-Cc: James Clark <james.clark@linaro.org>
-Cc: Jiri Olsa <jolsa@kernel.org>
-Cc: Mark Rutland <mark.rutland@arm.com>
-Cc: Namhyung Kim <namhyung@kernel.org>
-Cc: Peter Zijlstra <peterz@infradead.org>
+Fixes: 954bd99435b8 ("powerpc/eeh: Add eeh_force_recover to debugfs")
 Cc: stable@vger.kernel.org
-Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Signed-off-by: Jiale Yao <yaojiale02@163.com>
+Reviewed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+Signed-off-by: Madhavan Srinivasan <maddy@linux.ibm.com>
+Link: https://patch.msgid.link/20261029052948.2525048-1-yaojiale02@163.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- tools/perf/builtin-record.c |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ arch/powerpc/kernel/eeh.c |    6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
---- a/tools/perf/builtin-record.c
-+++ b/tools/perf/builtin-record.c
-@@ -3638,8 +3638,8 @@ static int record__mmap_cpu_mask_init(st
- 		return 0;
+--- a/arch/powerpc/kernel/eeh.c
++++ b/arch/powerpc/kernel/eeh.c
+@@ -1728,10 +1728,12 @@ static ssize_t eeh_force_recover_write(s
+ 	struct pci_controller *hose;
+ 	uint32_t phbid, pe_no;
+ 	struct eeh_pe *pe;
+-	char buf[20];
++	char buf[20] = {};
+ 	int ret;
  
- 	perf_cpu_map__for_each_cpu_skip_any(cpu, idx, cpus) {
--		/* Return ENODEV is input cpu is greater than max cpu */
--		if ((unsigned long)cpu.cpu > mask->nbits)
-+		/* Return ENODEV if the CPU index is outside the mask. */
-+		if ((unsigned long)cpu.cpu >= mask->nbits)
- 			return -ENODEV;
- 		__set_bit(cpu.cpu, mask->bits);
- 	}
+-	ret = simple_write_to_buffer(buf, sizeof(buf), ppos, user_buf, count);
++	ret = simple_write_to_buffer(buf, sizeof(buf) - 1, ppos, user_buf, count);
++	if (ret < 0)
++		return ret;
+ 	if (!ret)
+ 		return -EFAULT;
+ 
 
 
