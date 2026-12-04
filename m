@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387166;
-	b=b3GYSbWHNbcrrzUMPCwPt1D4vkL0iFziW/zNxurLj9ywSRErATNEtfcs2sKaMHoVhcJg
-	 FtIvzXriJJgd6jB9yU4puifHOiPDBjX0zkxdlEE9tQvBUFIWCR9tIRi7rLhL5Ac9ENSsH
-	 65U65RxwjySqga1HfybRfnyzZ0W18EAT+PcgYDyl7ln3XFWp08EKvzOthFXFw5TL2uswh
-	 SFRzTQ3a6aG40b98A0m/0LlTZ4tORtlyEEOJyO2v0xjo1ZM9HMPA/jQwVvVXyfVOF1L5E
-	 YIZNx5kVRX5E466DOkXalG6h59WnXs9zUJzGjxp3KOSXinD9Ozt72k6qhVWbMH6zzTA==
+	t=1796387169;
+	b=airAKSIexciDvCNXOZtYwq4jYCGqjFdrtPv+qJmkTwEBTZ/IFVGTSIXsj2WqOwZOzK6G
+	 9hRQNBJn+IPKMUED2XYg6ev7THYaw4bMnfqfcQTroO/DAc8WdBcGhYFfjQwsVFcnJ5vnB
+	 GBjOaGtYe/PzycXitXrkThGtlqlty0ZtAVtEvm4EEQSZMnvtTO8zPJhq+xoQ4vLRHnq60
+	 DkqHK9oEz4qgHGA+XDzU/N2KoH/2owA9DSXYgAS3n3Ps4okRa50blzoxSGIHyyM40v4Nq
+	 BXrXCa5Je33TUC6NyaDYx8PcSkxKQ3PoyujKKlfY5gVZT1VOOrqkTTeI0db3d5Sp49g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387166;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387169;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=BOP00l8hvDOf519QlhJi8ZU5nITlzxtoCa3ZU/TBYjg=;
-	b=nA/hq5lHT7ExJ+Y9bmVLFiV+0DDQrr+C1J/KJ8dvgI//x5CtTIhlZH7Rohe7yyJTy85Q
-	 MxlNcCn483bRWCZE0q2ma+MD9HM77JvSwa47Go64tudFdaDHQrujh3cmMEFdYjJawdjq+
-	 XGbnb2e0D0EPLrZRKcHAj16j6rWTDUgnn+6PsBvlt3/anKqwlfneD/AtJ7NaydvbYIRpv
-	 DG/TQAA0qRX32WwohDphIzCVFSNDXbQi4gBfpHmZtnj4zdShcllwZdmAvYdFTDNwYS5kG
-	 rCByzn6QoFBDf8JLTq1dV2f7BUItT5BQbyVrlARmMlQ4Tf9g0tMDxm+CClSAQ5EJXFA==
+	bh=F7fjknAydEbTHHn61PLtGE0CChkpsYBj14Y+PXZbeDY=;
+	b=KZEMIvHAiLtouqz3H9O4AVUrydJNH/CPmGHS5NR4V8FfTPXHxdiqGxDIlntPCmnxDjgk
+	 ZJUfvF2F1pZrluyALBsOH1+n4ooZSqUdSEOiPGYVNjcOeudZyR7lWuMBwxHBm3r7M2wQF
+	 QnybHxxX0kLczcqWX1ioXDFIJ4vkDWtV3r3t0o4ZTEsZDl0Y4KxUwJZJpE2LNuJ392GeN
+	 qIzrkUB4Eh3N2M1m7KA5pOO/V0Srk+u0cj+qt8j3bLMdZdj9g5cRUkqcqbFZzpXl0YMU7
+	 qQiFQih3TUi5OnsBgnLle6KMJgeq+kovHfuTdWWiMBmvk6O60K5atKnLPOVRcKSrI4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ut020lll;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vftdZ74g;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C4C7606A322;
-	Fri,  4 Dec 2026 12:26:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEAD6606A322;
+	Fri,  4 Dec 2026 12:26:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ut020lll
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12D371F000C2;
-	Fri,  4 Dec 2026 12:26:05 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vftdZ74g
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65E871F000CE;
+	Fri,  4 Dec 2026 12:26:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387166;
-	bh=BOP00l8hvDOf519QlhJi8ZU5nITlzxtoCa3ZU/TBYjg=;
+	s=korg; t=1796387168;
+	bh=F7fjknAydEbTHHn61PLtGE0CChkpsYBj14Y+PXZbeDY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ut020lllmxvXtb2kKqBe81aeAVO74jAq4Xz61znnzIsxMXJ4jJNMPaGooRTAdk3Qr
-	 AUxG7tgBmlHysuv/59GNhatsrng7rvCZy/Jhy3p0w0mbTFSwSD+EvT4ZrnAuEYyVep
-	 6iYI2lQEpSW3Qd8pKPB2fA7DEwQ7NSJW2K4oP1+o=
+	b=vftdZ74gVZOxyXpfH2wxjZ4yuwYvU2NHoNBr3SprAFR5yWdSQwyLqhYOGSnHjmZd+
+	 Yl9spmkllXXX9V5e9zkNI/34NleVJ0bejFnm+NLj3PUopnJkIJWtGylhhyTCzBRLjj
+	 edYyI4/4m1P9eaM7524OwsYsIYt2t3tqHLPmUDgs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Kyle Zeng <kylebot@openai.com>,
+	Ido Schimmel <idosch@nvidia.com>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0103/1059] net: dsa: b53: Enable IGMP and MLD control packet CPU copies
-Date: Fri,  4 Dec 2026 18:53:54 +0900
-Message-ID: <20261204100646.873595431@linuxfoundation.org>
+Subject: [PATCH 6.1 0130/1059] ip6mr: Serialize multicast router socket ownership
+Date: Fri,  4 Dec 2026 18:54:21 +0900
+Message-ID: <20261204100647.588192454@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,182 +69,112 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Florian Fainelli <florian.fainelli@broadcom.com>
+From: Kyle Zeng <kylebot@openai.com>
 
-[ Upstream commit 3362cb822ea750399a15b741713181fd8560bd17 ]
+[ Upstream commit c6b41de4dd9f2d6856d8d8d292348f7961034152 ]
 
-IGMPv2 reports and MLDv1 reports are addressed to the multicast group
-itself. Once the first listener is installed in the ARL table, subsequent
-reports can follow that entry without reaching the CPU. The bridge then
-fails to learn additional listeners, although static MDB forwarding works.
+MRT6_TABLE checks whether the socket owns its current table before
+acquiring RTNL. MRT6_INIT also looks up its table before taking RTNL.
+Consequently, concurrent TABLE and INIT calls can initialize the old
+table and then change the socket's selected table. Another INIT can
+register the same socket in the new table.
 
-Enable the high-level protocol classifiers so that IGMP and MLD control
-packets are copied to the CPU independently of the multicast ARL lookup.
-Retain normal L2 forwarding by clearing the CPU-only forwarding modes,
-and preserve unrelated protocol-control fields.
+rawv6_close() calls ip6mr_sk_done(), which clears only the first table
+owned by the socket. After the socket's RCU-delayed free, the other
+table retains a dangling mroute_sk pointer. A subsequent multicast cache
+report passes that pointer to sock_queue_rcv_skb_reason(). This produces
+a KASAN slab-use-after-free in sk_filter_trim_cap().
 
-Handle the BCM5395's 16-bit register and different classifier fields
-separately from the 32-bit layout on the BCM531xx, BCM5301x and newer
-integrated RoboSwitch families, including BCM7445, BCM7278 and BCM4908.
-Export the helper and call it from bcm_sf2_sw_setup() as well, since SF2
-uses its own setup operation instead of b53_setup(). This also restores
-the classifiers after the switch reset on resume. Leave older devices
-with different IGMP controls untouched, and propagate register access
-failures during setup.
+Look up the selected table in ip6mr_sk_init() after acquiring RTNL.
+Likewise, re-read the current table and check its owner under RTNL in
+MRT6_TABLE before updating the selection. This preserves the single-table
+ownership invariant shared with ip6mr_sk_done(), without changing the
+locking of the other multicast socket options.
 
-The SF2 setup integration and BCM4908 chip gate were updated with
-assistance from OpenAI Codex in response to review feedback.
-
-Fixes: 5d65b64a3d97 ("net: dsa: b53: Add support for MDB")
-Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
-Link: https://patch.msgid.link/20261028235100.3892374-2-florian.fainelli@broadcom.com
+Fixes: d1db275dd3f6 ("ipv6: ip6mr: support multiple tables")
+Signed-off-by: Kyle Zeng <kylebot@openai.com>
+Reviewed-by: Ido Schimmel <idosch@nvidia.com>
+Link: https://patch.msgid.link/20261030042221.73996-1-kylebot@openai.com
 Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/dsa/b53/b53_common.c | 57 ++++++++++++++++++++++++++++++++
- drivers/net/dsa/b53/b53_priv.h   |  1 +
- drivers/net/dsa/b53/b53_regs.h   | 17 ++++++++++
- drivers/net/dsa/bcm_sf2.c        |  5 +++
- 4 files changed, 80 insertions(+)
+ net/ipv6/ip6mr.c | 36 +++++++++++++++++++++++++-----------
+ 1 file changed, 25 insertions(+), 11 deletions(-)
 
-diff --git a/drivers/net/dsa/b53/b53_common.c b/drivers/net/dsa/b53/b53_common.c
-index 7777d4cef351f..2e40e30d1c612 100644
---- a/drivers/net/dsa/b53/b53_common.c
-+++ b/drivers/net/dsa/b53/b53_common.c
-@@ -709,6 +709,59 @@ void b53_brcm_hdr_setup(struct dsa_switch *ds, int port)
+diff --git a/net/ipv6/ip6mr.c b/net/ipv6/ip6mr.c
+index 45120e9c750d9..6c4ddeb48ec60 100644
+--- a/net/ipv6/ip6mr.c
++++ b/net/ipv6/ip6mr.c
+@@ -1578,12 +1578,20 @@ static void mroute_clean_tables(struct mr_table *mrt, int flags)
+ 	}
  }
- EXPORT_SYMBOL(b53_brcm_hdr_setup);
  
-+int b53_enable_mcast_snooping(struct b53_device *dev)
-+{
-+	u16 val16;
-+	u32 val;
-+	int ret;
-+
-+	/* Older switches use different IGMP controls, not HL_PRTC_CTRL. */
-+	if (is5325(dev) || is5365(dev) || dev->chip_id == BCM5389_DEVICE_ID ||
-+	    is5397_98(dev) || is63xx(dev))
-+		return 0;
-+
-+	/* IGMPv2 and MLDv1 reports use the group's destination MAC. Once
-+	 * the first listener is offloaded, ordinary multicast forwarding
-+	 * can keep subsequent reports from reaching the bridge CPU.
-+	 */
-+
-+	/* BCM5395 has a narrower register and a single IGMP classifier.
-+	 * Its ICMPv6 classifier also covers MLD.
-+	 */
-+	if (dev->chip_id == BCM5395_DEVICE_ID) {
-+		ret = b53_read16(dev, B53_MGMT_PAGE, B53_HL_PRTC_CTRL, &val16);
-+		if (ret)
-+			return ret;
-+
-+		val16 |= HL_PRTC_IGMP_IP_EN_5395 | HL_PRTC_ICMPV6_EN;
-+		/* Zero forwarding modes copy control traffic to the CPU
-+		 * independently of the ARL lookup, retaining L2 forwarding.
-+		 */
-+		val16 &= ~(HL_PRTC_IGMP_FWD_MODE_5395 |
-+			   HL_PRTC_ICMPV6_FWD_MODE);
-+
-+		return b53_write16(dev, B53_MGMT_PAGE, B53_HL_PRTC_CTRL,
-+				   val16);
+-static int ip6mr_sk_init(struct mr_table *mrt, struct sock *sk)
++static int ip6mr_sk_init(struct sock *sk)
+ {
+-	int err = 0;
+ 	struct net *net = sock_net(sk);
++	struct mr_table *mrt;
++	int err = 0;
+ 
+ 	rtnl_lock();
++	mrt = __ip6mr_get_table(net,
++				raw6_sk(sk)->ip6mr_table ? : RT6_TABLE_DFLT);
++	if (!mrt) {
++		err = -ENOENT;
++		goto out_unlock;
 +	}
 +
-+	ret = b53_read32(dev, B53_MGMT_PAGE, B53_HL_PRTC_CTRL, &val);
-+	if (ret)
-+		return ret;
-+
-+	val |= HL_PRTC_IGMP_RPTLVE_EN | HL_PRTC_IGMP_QRY_EN |
-+	       HL_PRTC_IGMP_UKN_EN | HL_PRTC_MLD_RPTDONE_EN |
-+	       HL_PRTC_MLD_QRY_EN;
-+	/* Zero forwarding modes copy control traffic to the CPU
-+	 * independently of the ARL lookup, retaining L2 forwarding.
-+	 */
-+	val &= ~(HL_PRTC_IGMP_RPTLVE_FWD_MODE | HL_PRTC_IGMP_QRY_FWD_MODE |
-+		 HL_PRTC_IGMP_UKN_FWD_MODE | HL_PRTC_MLD_RPTDONE_FWD_MODE |
-+		 HL_PRTC_MLD_QRY_FWD_MODE);
-+
-+	return b53_write32(dev, B53_MGMT_PAGE, B53_HL_PRTC_CTRL, val);
-+}
-+EXPORT_SYMBOL(b53_enable_mcast_snooping);
-+
- static void b53_enable_cpu_port(struct b53_device *dev, int port)
- {
- 	u8 port_ctrl;
-@@ -1159,6 +1212,10 @@ static int b53_setup(struct dsa_switch *ds)
- 			b53_disable_port(ds, port);
+ 	spin_lock(&mrt_lock);
+ 	if (rtnl_dereference(mrt->mroute_sk)) {
+ 		err = -EADDRINUSE;
+@@ -1599,6 +1607,7 @@ static int ip6mr_sk_init(struct mr_table *mrt, struct sock *sk)
+ 					     NETCONFA_MC_FORWARDING,
+ 					     NETCONFA_IFINDEX_ALL,
+ 					     net->ipv6.devconf_all);
++out_unlock:
+ 	rtnl_unlock();
+ 
+ 	return err;
+@@ -1697,7 +1706,7 @@ int ip6_mroute_setsockopt(struct sock *sk, int optname, sockptr_t optval,
+ 		if (optlen < sizeof(int))
+ 			return -EINVAL;
+ 
+-		return ip6mr_sk_init(mrt, sk);
++		return ip6mr_sk_init(sk);
+ 
+ 	case MRT6_DONE:
+ 		return ip6mr_sk_done(sk);
+@@ -1818,16 +1827,21 @@ int ip6_mroute_setsockopt(struct sock *sk, int optname, sockptr_t optval,
+ 		/* "pim6reg%u" should not exceed 16 bytes (IFNAMSIZ) */
+ 		if (v != RT_TABLE_DEFAULT && v >= 100000000)
+ 			return -EINVAL;
+-		if (sk == rcu_access_pointer(mrt->mroute_sk))
+-			return -EBUSY;
+-
+ 		rtnl_lock();
+ 		ret = 0;
+-		mrt = ip6mr_new_table(net, v);
+-		if (IS_ERR(mrt))
+-			ret = PTR_ERR(mrt);
+-		else
+-			raw6_sk(sk)->ip6mr_table = v;
++		mrt = __ip6mr_get_table(net,
++					raw6_sk(sk)->ip6mr_table ? : RT6_TABLE_DFLT);
++		if (!mrt) {
++			ret = -ENOENT;
++		} else if (sk == rtnl_dereference(mrt->mroute_sk)) {
++			ret = -EBUSY;
++		} else {
++			mrt = ip6mr_new_table(net, v);
++			if (IS_ERR(mrt))
++				ret = PTR_ERR(mrt);
++			else
++				raw6_sk(sk)->ip6mr_table = v;
++		}
+ 		rtnl_unlock();
+ 		return ret;
  	}
- 
-+	ret = b53_enable_mcast_snooping(dev);
-+	if (ret)
-+		return ret;
-+
- 	return b53_setup_devlink_resources(ds);
- }
- 
-diff --git a/drivers/net/dsa/b53/b53_priv.h b/drivers/net/dsa/b53/b53_priv.h
-index 795cbffd5c2be..30a1b563c24ce 100644
---- a/drivers/net/dsa/b53/b53_priv.h
-+++ b/drivers/net/dsa/b53/b53_priv.h
-@@ -323,6 +323,7 @@ static inline int b53_switch_get_reset_gpio(struct b53_device *dev)
- /* Exported functions towards other drivers */
- void b53_imp_vlan_setup(struct dsa_switch *ds, int cpu_port);
- int b53_configure_vlan(struct dsa_switch *ds);
-+int b53_enable_mcast_snooping(struct b53_device *dev);
- void b53_get_strings(struct dsa_switch *ds, int port, u32 stringset,
- 		     uint8_t *data);
- void b53_get_ethtool_stats(struct dsa_switch *ds, int port, uint64_t *data);
-diff --git a/drivers/net/dsa/b53/b53_regs.h b/drivers/net/dsa/b53/b53_regs.h
-index 95f70248c194d..0b4343fcfcfd8 100644
---- a/drivers/net/dsa/b53/b53_regs.h
-+++ b/drivers/net/dsa/b53/b53_regs.h
-@@ -255,6 +255,23 @@
- /* Revision ID register (8 bit) */
- #define B53_REV_ID			0x40
- 
-+/* High-level protocol control (16 bit on BCM5395, otherwise 32 bit) */
-+#define B53_HL_PRTC_CTRL			0x50
-+#define   HL_PRTC_ICMPV6_EN		BIT(4)
-+#define   HL_PRTC_ICMPV6_FWD_MODE		BIT(5)
-+#define   HL_PRTC_IGMP_IP_EN_5395		BIT(6)
-+#define   HL_PRTC_IGMP_FWD_MODE_5395	BIT(8)
-+#define   HL_PRTC_IGMP_RPTLVE_EN		BIT(9)
-+#define   HL_PRTC_IGMP_RPTLVE_FWD_MODE	BIT(10)
-+#define   HL_PRTC_IGMP_QRY_EN		BIT(11)
-+#define   HL_PRTC_IGMP_QRY_FWD_MODE	BIT(12)
-+#define   HL_PRTC_IGMP_UKN_EN		BIT(13)
-+#define   HL_PRTC_IGMP_UKN_FWD_MODE	BIT(14)
-+#define   HL_PRTC_MLD_RPTDONE_EN		BIT(15)
-+#define   HL_PRTC_MLD_RPTDONE_FWD_MODE	BIT(16)
-+#define   HL_PRTC_MLD_QRY_EN		BIT(17)
-+#define   HL_PRTC_MLD_QRY_FWD_MODE		BIT(18)
-+
- /* Broadcom header RX control (16 bit) */
- #define B53_BRCM_HDR_RX_DIS		0x60
- 
-diff --git a/drivers/net/dsa/bcm_sf2.c b/drivers/net/dsa/bcm_sf2.c
-index 7defcfd1c213f..b3feb6e36629a 100644
---- a/drivers/net/dsa/bcm_sf2.c
-+++ b/drivers/net/dsa/bcm_sf2.c
-@@ -1050,6 +1050,7 @@ static int bcm_sf2_sw_setup(struct dsa_switch *ds)
- {
- 	struct bcm_sf2_priv *priv = bcm_sf2_to_priv(ds);
- 	unsigned int port;
-+	int ret;
- 
- 	/* Enable all valid ports and disable those unused */
- 	for (port = 0; port < priv->hw_params.num_ports; port++) {
-@@ -1065,6 +1066,10 @@ static int bcm_sf2_sw_setup(struct dsa_switch *ds)
- 	b53_configure_vlan(ds);
- 	bcm_sf2_enable_acb(ds);
- 
-+	ret = b53_enable_mcast_snooping(priv->dev);
-+	if (ret)
-+		return ret;
-+
- 	return b53_setup_devlink_resources(ds);
- }
- 
 -- 
 2.53.0
 
