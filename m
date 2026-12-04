@@ -1,53 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382517;
-	b=2ed2YsDUmo4XSxbQhSg1Snx/AVJREIZ10QQWm5q/OjILqbBhtW95kz+VeY1HQDsr7Qv9
-	 bqgsoy8KB67WFlf8c0q5skRxT0kqPe1biQs7vURWtzxly1Ja4Kea57vmXDHUvPrPcxg/8
-	 /hvFhBqyhSDDtFhIGvduCYeiIcT5My/NYDZE9xZsXVbsI0KkCfXZ7vVuZi6ot3ngqS1Dh
-	 4ZMZLhkSc/EnP2FEmccSAI7HgTfv1lgUEiI11I2xpuAi8CBOvq5I6S5noCTIQVAtnNVKc
-	 lNC2JYMJPJENjBc3+AcmVNOzwCbuKmGVxcT8tCO9IVpI0rMhZbCYn/JG6LQBYshfkbg==
+	t=1796382519;
+	b=i5Eo/l0h+WLFHr5qrdGUsjO5yKGiRrfmClF7++lKNjnxQm5jiEYfucdLRr4GNXutlqru
+	 A8QzRQiGjQXi58xUoF8SV94ehDq+SU1N+Cp6KLFwPV5i0jXKh7f4Coc0cgNpKYDlAEMWf
+	 MVcw0OY8JJk9D4bLATeN9zNIhJtMU2+0YA8qHywNZY+hVOXJc/uXtMIWAibAdg0fWKBcj
+	 Edo/QihGQI2QHkwYIYVO4zl2l2Kn8jqBBlpliPFrGa3u33eVkrJu+x52sjQR4Lj411Ahm
+	 cidyT6I+jqMx90Fs1itXtfX+uWE4LBvTTpfL4qSvnQETBY+yRIIS7WaiQ5bBI3EVdnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382517;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382519;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=kShwjU9AgwXD+wdciYhAL9w2N9g8bE6jBLJdnH2qq6M=;
-	b=pFf1uUl6g5F8ATIVWHC/PsuXMVYhGbHftlHC2K9zAmHiubBRblEYZHhYyDP9IxGlX9qq
-	 2aacOzlEImrlXlnyFXFF5u8o9MY6aFVOdaY5b2WkcZGy3Ifm+KCgtjmce6zI6p+iSamQE
-	 dY4WjI7z2meYW02m878dMHjQ+tKGW4hz2oHRxwfPEFaMRVKb4+iR1ffQCLl4Jppk4oBZf
-	 yrttc/O2Yg/FAASvbRA/JTJ0WRgSQ2b3SRlGhZMN21WE7O9+ywY4ynO2OmbEUauMD7Q8T
-	 V1rsG/zunv7mAR09HQDJC0V0HJD18bJbmly67hUHj4DHI5+bRRZjpbh7EDIbGwAwVYQ==
+	bh=8Ky/kY2gUePqXn6OVk8WrZC8P9E7xmIe/ZLC10om4jc=;
+	b=3IzFLuqBpGlP2EcssiAis9nAMAOceF6aeblUw49/Ve5XgfvksAnqF5O08MqEci+zSZR6
+	 /C7U+UpzwoCpBoUbmai5+nqVjfxf9Q9l6Pc+ivU8wrQ7YyFes5pDjTy3kb+UFLMtsftyT
+	 /v//RambkkmwpjeCslyk/ZIgSIhPGkDHV+qPgdck7TqsH/Rm9L/FOLToPvdihn9fE02Ax
+	 5prRLRA7ZelywHRnevtt9M+9qZ5LByKclYYwwdhJA3KoXZYfj8p+5//tSyp4Zfgm1V2wH
+	 2/ucVWPVCxqcgs6OjixEEKoXNNC/CAHILLba4xgKfhmIghGUgYSi3k2Y1VE8vDINFVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WOyZQz4H;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pXXY2gvg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42AE2606A322;
-	Fri,  4 Dec 2026 11:08:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4C6F606A32D;
+	Fri,  4 Dec 2026 11:08:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WOyZQz4H
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6AD691F000CE;
-	Fri,  4 Dec 2026 11:08:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pXXY2gvg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 349561F0093A;
+	Fri,  4 Dec 2026 11:08:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382517;
-	bh=kShwjU9AgwXD+wdciYhAL9w2N9g8bE6jBLJdnH2qq6M=;
+	s=korg; t=1796382519;
+	bh=8Ky/kY2gUePqXn6OVk8WrZC8P9E7xmIe/ZLC10om4jc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WOyZQz4HzKt+rsCogHvqgs4qybmwrhak/ly+nq6jpNL/qP861nJdbxFhOhJJgqAt/
-	 QEdfjWRSd1wtmIpLEgoh6Xi+zfn9c00cdxqX39EOjvhm54VuCt9IqFYkwS6FgxFpxM
-	 H2NTkFO+199yDekGhyqB7A9AoVxcDbvJOE6HBRco=
+	b=pXXY2gvgMx8pMJ3IquXHGC/3DvaciQbgMHA4GAPOz+vBGm5XauOS0dsuDIFlh74Hq
+	 AZJL1wOWISVjUA/UxuJfdQ4KYbSJxrIOsKfkXOD5rDjcbiqf1XWTwYazQsPBsMD2TA
+	 qnEKSnV92FPrVLaELd9t7OlgNZO5mO1L07g5kVAI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Mason <mason@kernel.org>,
-	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
-	Lance Yang <lance.yang@linux.dev>,
-	"David Hildenbrand (Arm)" <david@kernel.org>
-Subject: [PATCH 6.18 487/703] mm/memfd: handle GUP pins more reliably when write-sealing
-Date: Fri,  4 Dec 2026 19:06:26 +0900
-Message-ID: <20261204100640.756694767@linuxfoundation.org>
+	Andrew Morton <akpm@linux-foundation.org>,
+	"Gregory Price (Meta)" <gourry@gourry.net>,
+	Joshua Hahn <joshua.hahnjy@gmail.com>,
+	David Hildenbrand <david@kernel.org>,
+	Zi Yan <ziy@nvidia.com>,
+	Rakie Kim <rakie.kim@sk.com>,
+	Ying Huang <ying.huang@linux.alibaba.com>,
+	Harry Yoo <harry@kernel.org>
+Subject: [PATCH 6.18 488/703] mm/mempolicy: use one node set for interleave weights
+Date: Fri,  4 Dec 2026 19:06:27 +0900
+Message-ID: <20261204100640.784420320@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -69,57 +73,73 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: David Hildenbrand (Arm) <david@kernel.org>
+From: Andrew Morton <akpm@linux-foundation.org>
 
-commit d369ba5a46c65c54b94c94713ca1fb4ad6a87ebf upstream.
+commit d7e3ce464470d0ff90b4a0ac87df9b3b7d8258da upstream.
 
-memfd_wait_for_pins() detects GUP references by comparing a folio's
-actual refcount with its expected refcount. As spelled out by
-folio_expected_ref_count(), obtaining the expected refcount when there
-can be concurrent folio (un)mapping is racy.
+Switching weighted interleave back to automatic mode while memory is being
+onlined can cause a kernel divide error on x86, and a panic if
+panic_on_oops is set.
 
-So it is possible that a changing folio mapcount can race with our
-check for GUP references, and F_SEAL_WRITE might succeed even if there
-are some, allowing file contents to be modified after sealing.
+reduce_interleave_weights() scans N_MEMORY three times, but hotplug can
+cause N_MEMORY to change at runtime - and torn reads on that nodemask can
+cause a total sum of zero bandwidth.  A node that was hot-unplugged and
+then hotplugged back can then cause this loop to generate a div/0.
 
-For folios with a reliable pincount, detect FOLL_PIN references using
-folio_maybe_dma_pinned() before falling back to the refcount comparison.
-For small folios without that, the 1024 pinning BIAS makes it very hard
-(although not impossible) to misguide the refcount comparison.
+Record the nodes visited while summing their bandwidth, then use that same
+set when scaling and reducing the weights.  This gives us a consistent
+state even if N_MEMORY changes.
 
-This improves FOLL_PIN detection for folios with a pincount. Handling
-FOLL_GET and small folios requires a more fundamental change.
-
-Fortunately, most interfaces that allow for GUP'ing such pages use
-FOLL_PIN, in particular interfaces using FOLL_LONGTERM. However, we
-still have some FOLL_GET leftovers ...
-
-Fixes: 05f65b5c7090 ("shm: wait for pins to be released when sealing")
-Cc: stable@vger.kernel.org
-Cc: Chris Mason <mason@kernel.org>
-Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Link: https://patch.msgid.link/20261103-fixes_core_2-v1-1-f332954f1df4@kernel.org
-Reviewed-by: Lance Yang <lance.yang@linux.dev>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Link: https://lore.kernel.org/20261030161046.1497894-1-gourry@gourry.net
+Fixes: e341f9c3c841 ("mm/mempolicy: Weighted Interleave Auto-tuning")
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
+Reviewed-by: Joshua Hahn <joshua.hahnjy@gmail.com>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Zi Yan <ziy@nvidia.com>
+Cc: Rakie Kim <rakie.kim@sk.com>
+Cc: Ying Huang <ying.huang@linux.alibaba.com>
+Cc: Harry Yoo <harry@kernel.org>
+Cc: <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- mm/memfd.c |    7 +++++++
- 1 file changed, 7 insertions(+)
+ mm/mempolicy.c |   13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
---- a/mm/memfd.c
-+++ b/mm/memfd.c
-@@ -32,6 +32,13 @@
- 
- static bool memfd_folio_has_extra_refs(struct folio *folio)
+--- a/mm/mempolicy.c
++++ b/mm/mempolicy.c
+@@ -184,15 +184,22 @@ static u8 get_il_weight(int node)
+  */
+ static void reduce_interleave_weights(unsigned int *bw, u8 *new_iw)
  {
++	nodemask_t nodes = NODE_MASK_NONE;
+ 	u64 sum_bw = 0;
+ 	unsigned int cast_sum_bw, scaling_factor = 1, iw_gcd = 0;
+ 	int nid;
+ 
+-	for_each_node_state(nid, N_MEMORY)
 +	/*
-+	 * Use the precise pincount where available to avoid racy refcount
-+	 * comparisons.
++	 * N_MEMORY can change while wi_state_lock is held. Remember the
++	 * nodes contributing to sum_bw so all passes use the same set.
 +	 */
-+	if (folio_has_pincount(folio) && folio_maybe_dma_pinned(folio))
-+		return true;
-+
- 	return folio_ref_count(folio) != folio_expected_ref_count(folio);
++	for_each_node_state(nid, N_MEMORY) {
++		node_set(nid, nodes);
+ 		sum_bw += bw[nid];
++	}
+ 
+ 	/* Scale bandwidths to whole numbers in the range [1, weightiness] */
+-	for_each_node_state(nid, N_MEMORY) {
++	for_each_node_mask(nid, nodes) {
+ 		/*
+ 		 * Try not to perform 64-bit division.
+ 		 * If sum_bw < scaling_factor, then sum_bw < U32_MAX.
+@@ -211,7 +218,7 @@ static void reduce_interleave_weights(un
+ 	}
+ 
+ 	/* 1:2 is strictly better than 16:32. Reduce by the weights' GCD. */
+-	for_each_node_state(nid, N_MEMORY)
++	for_each_node_mask(nid, nodes)
+ 		new_iw[nid] /= iw_gcd;
  }
  
 
