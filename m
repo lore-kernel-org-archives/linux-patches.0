@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379395;
-	b=WuPJ8PT4Oor3Bc3ZUn1DH5l6Nhdf9xm8N09fhct9UNr+Rvfhc3jVt2x0WOsLtsFsKvIL
-	 3PIC4FUi0BTaJYfuj6/pqEGp7R1TTYnZshPHPMXzZBc6u15oFjiidK1i2ZTSLBaEOG9cq
-	 P/QYCI6Qe6Q00q+eq1bij92BsSXdRxOXAWvqFPZWpf9jCjhlh7KXufqakZ1Q/pylE5GUX
-	 zqDDLkyIqh5FTpnAXD1OzlHe7lzoDd739a/TAI374EG7/6gePr88NHYzArwTbRRREP9u1
-	 6yuSFM7w8lk+KNvadYjEhYLQQMgkgSHrkCjNLUVaQOSgrskuA+DLMgmHBAv+cRHjYmA==
+	t=1796379398;
+	b=r8IBqhwMvhES3T+YYSsXDr/ZPZWboWoYvck6mOffAlbC2NddCl9oZs/IVGF9oYumobAO
+	 9LcWiNIiIM8HqWNeNw9/cgQXbObyDRxGLcAbXbRP0RVT9RNisZyDBFwVGqNz2573X7V9i
+	 a/3IumDElOn6EnAG5C8QVdSYJIMpvDFEe5+2/ntOLCLAkomTs3oF7dpdYTBPa9E80YN99
+	 dJuxOtsoLb/Q54f9MyLFISUgwUjkNU5AC6oWJ35pksfwGmY6sXsM5O0fZInA9XOKIOXtd
+	 kofTpVpAxl0EaL9bPdg6zOs2W9cM95Qm3RjIdS8nH76kxZvVISYRjwabHmZCBFmhlxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379395;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379398;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Vs57sftEOiqQi9yt5OzKUVrebGGVSF8y+qsMFX1IEL4=;
-	b=I0c3/E9BdQzeGJ+xZoymn2tFPBwe5/QlM9ovcjg3VM0fzBaReCwRQ/xbA9cBbbU+0QRv
-	 Nvpg+3LMLSaRri41xq81V/4VQZHCG4abf8dOzhtcl1ntBHHB4iaz9+DJwvO7AqXzjCTjt
-	 A0rpH7n0c85SzQMbOD7DPfq/5uA7ZMoI95w1ONqQEHo0Cj1NjmzAnFMU9KzYAr+zQk9pn
-	 n2HOCQBeOV3AkhN3qVWwHV37/qG6Abp/xvhLmMrUmVMeV9uQQ57V7SSkOppOFxuc6I9ZT
-	 hbv6mYEYbAjGkC/99/A/rBDde7uP6QcczOwXTBcDD7fk6Ay7FOqGiCfk46lqksk8IVQ==
+	bh=0TKRCKAjL/oH856DPTJApKUkJ6bBVSCcMJRlTEd7x7Q=;
+	b=d4asYrOnpMKIG1rPzAv/5m14632mDc502iu6UBiFxsblGwiQludpJtGHkX94BA4zCni+
+	 DP9EgamhCl+8u+/I8oc2hyxLqsZwqxlo1bgseC98eMFMbaYVVHX5TMSgLY0XHT+fLaXwP
+	 fhEzIwKAkZu52MEPjyJZTxwuJqVIb4fw7GjBVAKFOHBlbFUoto8HNZrinanMyTlXBxRoK
+	 QpsagXBJdhUmZAxzzFOHD7aulj8VJ21guIWIDYU8/ElsdVIk+y6Im4OwFQlWdtbReh4lm
+	 kIIzfX8Z4pLMHmmYDgnxRiH7AmBsfysSbmNUkhKTOJ4ozxBcGsyZYJYHnEl8D5rCEig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=v10wHeev;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ls8jxU+M;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D46B1606A322;
-	Fri,  4 Dec 2026 10:16:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07F16606A322;
+	Fri,  4 Dec 2026 10:16:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=v10wHeev
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 553AC1F0092C;
-	Fri,  4 Dec 2026 10:16:35 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ls8jxU+M
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 792B21F000CE;
+	Fri,  4 Dec 2026 10:16:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379395;
-	bh=Vs57sftEOiqQi9yt5OzKUVrebGGVSF8y+qsMFX1IEL4=;
+	s=korg; t=1796379397;
+	bh=0TKRCKAjL/oH856DPTJApKUkJ6bBVSCcMJRlTEd7x7Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=v10wHeev/Eu2YaNMglKJ8jmhiEm+Qa6RLQxLu+sdECdA+ummO2okaEvgW2rRCfJ1k
-	 T6Cp/HE1eDFS81zjnNFSbEa3aybw5d5hylgfip2FUrXjX9BEmTXo/BLeGL8cvpGXTh
-	 bRTugMOkhVgk0psiAB+eZ0Neo2A8nWxTpKFx8je0=
+	b=Ls8jxU+M7CAZbGGUHvc70EvKMfdBxILllmb12RUOZNGoMN/lcjkFLV4146SGAP35j
+	 bNgkFwtQck0KfcL9y3iSSH7D7t/0zlj9zPJHSmSTFvlH89wve9Ek1vPfmixX8QD1yw
+	 BfQ5h4mCQsSHmJdQw/heDweJUMAY6GfbKL0RKTss=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alexei Starovoitov <ast@kernel.org>,
-	KaFai Wan <kafai.wan@linux.dev>,
-	Leon Hwang <leon.hwang@linux.dev>,
-	Tiezhu Yang <yangtiezhu@loongson.cn>,
-	Eduard Zingerman <eddyz87@gmail.com>,
+	Eric Dumazet <edumazet@google.com>,
+	Joe Damato <joe@dama.to>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Artem Dinaburg <artem@trailofbits.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 014/703] bpf: Introduce jit_required flag and remove bpf_prog_has_kfunc_call()
-Date: Fri,  4 Dec 2026 18:58:33 +0900
-Message-ID: <20261204100627.930785101@linuxfoundation.org>
+Subject: [PATCH 6.18 005/703] net: pull headers in qdisc_pkt_len_segs_init()
+Date: Fri,  4 Dec 2026 18:58:24 +0900
+Message-ID: <20261204100627.678055763@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -71,146 +70,187 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Tiezhu Yang <yangtiezhu@loongson.cn>
+From: Eric Dumazet <edumazet@google.com>
 
-[ Upstream commit 9a6df65d5c6a9947ddab4e563e329720f44b8747 ]
+[ Upstream commit 7fb4c19670110f052c04e1ec1d2b953b9f4f57e4 ]
 
-Introduce a 'jit_required' bitfield flag in struct bpf_prog to track
-whether a BPF program strictly requires the JIT compiler to run. This
-prevents a dangerous runtime fallback to the interpreter for features
-that are only implemented in the JIT compiler.
+Most ndo_start_xmit() methods expects headers of gso packets
+to be already in skb->head.
 
-Currently, bpf_prog_has_kfunc_call() is used only for kernel function
-calls, replace the kfunc-specific helper with the new 'jit_required'
-flag. This makes it easy to support other JIT-only BPF features, such
-as inlined helpers.
+net/core/tso.c users are particularly at risk, because tso_build_hdr()
+does a memcpy(hdr, skb->data, hdr_len);
 
-Suggested-by: Alexei Starovoitov <ast@kernel.org>
-Suggested-by: KaFai Wan <kafai.wan@linux.dev>
-Suggested-by: Leon Hwang <leon.hwang@linux.dev>
-Acked-by: Leon Hwang <leon.hwang@linux.dev>
-Signed-off-by: Tiezhu Yang <yangtiezhu@loongson.cn>
-Signed-off-by: Eduard Zingerman <eddyz87@gmail.com>
-[edit]
-  Adapt the bpf_fixup_call_args() change to fixup_call_args() in
-  kernel/bpf/verifier.c, and the __bpf_prog_select_runtime() change to
-  bpf_prog_select_runtime() in kernel/bpf/core.c.
-Signed-off-by: Leon Hwang <leon.hwang@linux.dev>
+qdisc_pkt_len_segs_init() already does a dissection of gso packets.
+
+Use pskb_may_pull() instead of skb_header_pointer() to make
+sure drivers do not have to reimplement this.
+
+Some malicious packets could be fed, detect them so that we can
+drop them sooner with a new SKB_DROP_REASON_SKB_BAD_GSO drop_reason.
+
+Fixes: e876f208af18 ("net: Add a software TSO helper API")
+Signed-off-by: Eric Dumazet <edumazet@google.com>
+Reviewed-by: Joe Damato <joe@dama.to>
+Link: https://patch.msgid.link/20260403221540.3297753-3-edumazet@google.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+
+[ Backport to 6.18.y: 6.18.y lacks the qdisc_pkt_len_segs_init() rename
+  with per-skb pkt_segs accounting and the preceding no-functional-change
+  cleanup 30e02ec3b4b6 ("net: qdisc_pkt_len_segs_init() cleanup"), so the
+  upstream result is applied to qdisc_pkt_len_init() without the pkt_segs
+  lines. In 6.18.y only __dev_queue_xmit() calls the function, so only
+  that caller handles the returned drop reason. ]
+Signed-off-by: Artem Dinaburg <artem@trailofbits.com>
+
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/linux/bpf.h   |  9 ++-------
- kernel/bpf/core.c     |  7 ++-----
- kernel/bpf/verifier.c | 12 ++++--------
- 3 files changed, 8 insertions(+), 20 deletions(-)
+ include/net/dropreason-core.h |  3 ++
+ net/core/dev.c                | 83 +++++++++++++++++++++--------------
+ 2 files changed, 52 insertions(+), 34 deletions(-)
 
-diff --git a/include/linux/bpf.h b/include/linux/bpf.h
-index 2d8cb15fb9ba7..cc9c58ea53b10 100644
---- a/include/linux/bpf.h
-+++ b/include/linux/bpf.h
-@@ -1706,8 +1706,9 @@ struct bpf_prog_aux {
+diff --git a/include/net/dropreason-core.h b/include/net/dropreason-core.h
+index 811057ae8ed25..ab36e3eded67e 100644
+--- a/include/net/dropreason-core.h
++++ b/include/net/dropreason-core.h
+@@ -79,6 +79,7 @@
+ 	FN(UNHANDLED_PROTO)		\
+ 	FN(SKB_CSUM)			\
+ 	FN(SKB_GSO_SEG)			\
++	FN(SKB_BAD_GSO)			\
+ 	FN(SKB_UCOPY_FAULT)		\
+ 	FN(DEV_HDR)			\
+ 	FN(DEV_READY)			\
+@@ -422,6 +423,8 @@ enum skb_drop_reason {
+ 	SKB_DROP_REASON_SKB_CSUM,
+ 	/** @SKB_DROP_REASON_SKB_GSO_SEG: gso segmentation error */
+ 	SKB_DROP_REASON_SKB_GSO_SEG,
++	/** @SKB_DROP_REASON_SKB_BAD_GSO: malicious gso packet. */
++	SKB_DROP_REASON_SKB_BAD_GSO,
+ 	/**
+ 	 * @SKB_DROP_REASON_SKB_UCOPY_FAULT: failed to copy data from user space,
+ 	 * e.g., via zerocopy_sg_from_iter() or skb_orphan_frags_rx()
+diff --git a/net/core/dev.c b/net/core/dev.c
+index 4c907f483ca42..792cc34fc218a 100644
+--- a/net/core/dev.c
++++ b/net/core/dev.c
+@@ -4136,53 +4136,63 @@ struct sk_buff *validate_xmit_skb_list(struct sk_buff *skb, struct net_device *d
+ }
+ EXPORT_SYMBOL_GPL(validate_xmit_skb_list);
  
- struct bpf_prog {
- 	u16			pages;		/* Number of allocated pages */
--	u16			jited:1,	/* Is our filter JIT'ed? */
-+	u32			jited:1,	/* Is our filter JIT'ed? */
- 				jit_requested:1,/* archs need to JIT the prog */
-+				jit_required:1, /* program strictly requires JIT compiler */
- 				gpl_compatible:1, /* Is filter GPL compatible? */
- 				cb_access:1,	/* Is control block accessed? */
- 				dst_needed:1,	/* Do we need dst entry? */
-@@ -2868,7 +2869,6 @@ const struct bpf_func_proto *bpf_base_func_proto(enum bpf_func_id func_id,
- 						 const struct bpf_prog *prog);
- void bpf_task_storage_free(struct task_struct *task);
- void bpf_cgrp_storage_free(struct cgroup *cgroup);
--bool bpf_prog_has_kfunc_call(const struct bpf_prog *prog);
- const struct btf_func_model *
- bpf_jit_find_kfunc_model(const struct bpf_prog *prog,
- 			 const struct bpf_insn *insn);
-@@ -3151,11 +3151,6 @@ static inline void bpf_task_storage_free(struct task_struct *task)
+-static void qdisc_pkt_len_init(struct sk_buff *skb)
++static enum skb_drop_reason qdisc_pkt_len_init(struct sk_buff *skb)
  {
- }
+ 	struct skb_shared_info *shinfo = skb_shinfo(skb);
++	unsigned int hdr_len, tlen;
++	u16 gso_segs;
  
--static inline bool bpf_prog_has_kfunc_call(const struct bpf_prog *prog)
--{
--	return false;
--}
--
- static inline const struct btf_func_model *
- bpf_jit_find_kfunc_model(const struct bpf_prog *prog,
- 			 const struct bpf_insn *insn)
-diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
-index 59c87eeb07cdb..1d1d834482228 100644
---- a/kernel/bpf/core.c
-+++ b/kernel/bpf/core.c
-@@ -125,6 +125,7 @@ struct bpf_prog *bpf_prog_alloc_no_stats(unsigned int size, gfp_t gfp_extra_flag
- 	fp->aux->main_prog_aux = aux;
- 	fp->aux->prog = fp;
- 	fp->jit_requested = ebpf_jit_enabled();
-+	fp->jit_required = IS_ENABLED(CONFIG_BPF_JIT_ALWAYS_ON);
- 	fp->blinding_requested = bpf_jit_blinding_enabled(fp);
- #ifdef CONFIG_CGROUP_BPF
- 	aux->cgroup_atype = CGROUP_BPF_ATTACH_TYPE_INVALID;
-@@ -2566,15 +2567,11 @@ struct bpf_prog *bpf_prog_select_runtime(struct bpf_prog *fp, int *err)
- 	/* In case of BPF to BPF calls, verifier did all the prep
- 	 * work with regards to JITing, etc.
- 	 */
--	bool jit_needed = false;
-+	bool jit_needed = fp->jit_required;
- 
- 	if (fp->bpf_func)
- 		goto finalize;
- 
--	if (IS_ENABLED(CONFIG_BPF_JIT_ALWAYS_ON) ||
--	    bpf_prog_has_kfunc_call(fp))
--		jit_needed = true;
--
- 	if (!bpf_prog_select_interpreter(fp))
- 		jit_needed = true;
- 
-diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-index a004c95969636..32bb4c3f70fba 100644
---- a/kernel/bpf/verifier.c
-+++ b/kernel/bpf/verifier.c
-@@ -3383,6 +3383,8 @@ static int add_kfunc_call(struct bpf_verifier_env *env, u32 func_id, s16 offset)
- 		prog_aux->kfunc_tab = tab;
- 	}
- 
-+	env->prog->jit_required = 1;
+ 	qdisc_skb_cb(skb)->pkt_len = skb->len;
++	if (!shinfo->gso_size)
++		return SKB_NOT_DROPPED_YET;
 +
- 	/* func_id == 0 is always invalid, but instead of returning an error, be
- 	 * conservative and wait until the code elimination pass before returning
- 	 * error, so that invalid calls that get pruned out can be in BPF programs
-@@ -3491,11 +3493,6 @@ static void sort_kfunc_descs_by_imm_off(struct bpf_prog *prog)
- 	     kfunc_desc_cmp_by_imm_off, NULL);
++	gso_segs = shinfo->gso_segs;
+ 
+ 	/* To get more precise estimation of bytes sent on wire,
+ 	 * we add to pkt_len the headers size of all segments
+ 	 */
+-	if (shinfo->gso_size && skb_transport_header_was_set(skb)) {
+-		u16 gso_segs = shinfo->gso_segs;
+-		unsigned int hdr_len;
+-
+-		/* mac layer + network layer */
+-		if (!skb->encapsulation)
+-			hdr_len = skb_transport_offset(skb);
+-		else
+-			hdr_len = skb_inner_transport_offset(skb);
+ 
+-		/* + transport layer */
+-		if (likely(shinfo->gso_type & (SKB_GSO_TCPV4 | SKB_GSO_TCPV6))) {
+-			const struct tcphdr *th;
+-			struct tcphdr _tcphdr;
++	/* mac layer + network layer */
++	if (!skb->encapsulation) {
++		if (unlikely(!skb_transport_header_was_set(skb)))
++			return SKB_NOT_DROPPED_YET;
++		hdr_len = skb_transport_offset(skb);
++	} else {
++		hdr_len = skb_inner_transport_offset(skb);
++	}
++	/* + transport layer */
++	if (likely(shinfo->gso_type & (SKB_GSO_TCPV4 | SKB_GSO_TCPV6))) {
++		const struct tcphdr *th;
+ 
+-			th = skb_header_pointer(skb, hdr_len,
+-						sizeof(_tcphdr), &_tcphdr);
+-			if (likely(th))
+-				hdr_len += __tcp_hdrlen(th);
+-		} else if (shinfo->gso_type & SKB_GSO_UDP_L4) {
+-			struct udphdr _udphdr;
++		if (!pskb_may_pull(skb, hdr_len + sizeof(struct tcphdr)))
++			return SKB_DROP_REASON_SKB_BAD_GSO;
+ 
+-			if (skb_header_pointer(skb, hdr_len,
+-					       sizeof(_udphdr), &_udphdr))
+-				hdr_len += sizeof(struct udphdr);
+-		}
++		th = (const struct tcphdr *)(skb->data + hdr_len);
++		tlen = __tcp_hdrlen(th);
++		if (tlen < sizeof(*th))
++			return SKB_DROP_REASON_SKB_BAD_GSO;
++		hdr_len += tlen;
++		if (!pskb_may_pull(skb, hdr_len))
++			return SKB_DROP_REASON_SKB_BAD_GSO;
++	} else if (shinfo->gso_type & SKB_GSO_UDP_L4) {
++		if (!pskb_may_pull(skb, hdr_len + sizeof(struct udphdr)))
++			return SKB_DROP_REASON_SKB_BAD_GSO;
++		hdr_len += sizeof(struct udphdr);
++	}
+ 
+-		if (unlikely(shinfo->gso_type & SKB_GSO_DODGY)) {
+-			int payload = skb->len - hdr_len;
++	/* prior pskb_may_pull() might have changed skb->head. */
++	shinfo = skb_shinfo(skb);
++	if (unlikely(shinfo->gso_type & SKB_GSO_DODGY)) {
++		int payload = skb->len - hdr_len;
+ 
+-			/* Malicious packet. */
+-			if (payload <= 0)
+-				return;
+-			gso_segs = DIV_ROUND_UP(payload, shinfo->gso_size);
+-			shinfo->gso_segs = gso_segs;
+-		}
+-		qdisc_skb_cb(skb)->pkt_len += (gso_segs - 1) * hdr_len;
++		/* Malicious packet. */
++		if (payload <= 0)
++			return SKB_DROP_REASON_SKB_BAD_GSO;
++		gso_segs = DIV_ROUND_UP(payload, shinfo->gso_size);
++		shinfo->gso_segs = gso_segs;
+ 	}
++	qdisc_skb_cb(skb)->pkt_len += (gso_segs - 1) * hdr_len;
++	return SKB_NOT_DROPPED_YET;
  }
  
--bool bpf_prog_has_kfunc_call(const struct bpf_prog *prog)
--{
--	return !!prog->aux->kfunc_tab;
--}
--
- const struct btf_func_model *
- bpf_jit_find_kfunc_model(const struct bpf_prog *prog,
- 			 const struct bpf_insn *insn)
-@@ -22533,7 +22530,6 @@ static int fixup_call_args(struct bpf_verifier_env *env)
- #ifndef CONFIG_BPF_JIT_ALWAYS_ON
- 	struct bpf_prog *prog = env->prog;
- 	struct bpf_insn *insn = prog->insnsi;
--	bool has_kfunc_call = bpf_prog_has_kfunc_call(prog);
- 	int i, depth;
- #endif
- 	int err = 0;
-@@ -22547,8 +22543,8 @@ static int fixup_call_args(struct bpf_verifier_env *env)
- 			return err;
- 	}
- #ifndef CONFIG_BPF_JIT_ALWAYS_ON
--	if (has_kfunc_call) {
--		verbose(env, "calling kernel functions are not allowed in non-JITed programs\n");
-+	if (prog->jit_required) {
-+		verbose(env, "program requires BPF JIT compiler but it is not available\n");
- 		return -EINVAL;
- 	}
- 	if (env->subprog_cnt > 1 && env->prog->aux->tail_call_reachable) {
+ static int dev_qdisc_enqueue(struct sk_buff *skb, struct Qdisc *q,
+@@ -4772,6 +4782,12 @@ int __dev_queue_xmit(struct sk_buff *skb, struct net_device *sb_dev)
+ 		     (SKBTX_SCHED_TSTAMP | SKBTX_BPF)))
+ 		__skb_tstamp_tx(skb, NULL, NULL, skb->sk, SCM_TSTAMP_SCHED);
+ 
++	reason = qdisc_pkt_len_init(skb);
++	if (unlikely(reason)) {
++		dev_core_stats_tx_dropped_inc(dev);
++		kfree_skb_reason(skb, reason);
++		return -EINVAL;
++	}
+ 	/* Disable soft irqs for various locks below. Also
+ 	 * stops preemption for RCU.
+ 	 */
+@@ -4779,7 +4795,6 @@ int __dev_queue_xmit(struct sk_buff *skb, struct net_device *sb_dev)
+ 
+ 	skb_update_prio(skb);
+ 
+-	qdisc_pkt_len_init(skb);
+ 	tcx_set_ingress(skb, false);
+ #ifdef CONFIG_NET_EGRESS
+ 	if (static_branch_unlikely(&egress_needed_key)) {
 -- 
 2.53.0
 
