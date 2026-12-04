@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381939;
-	b=neoKpfBQcGl1WFu393slSJ2X7rgWPKMu9F3nBHgKmVI0UyAElTHJ798+fNDLXwP42/AC
-	 a/tT5/IRlw0N2kt5qBQWKC8PZbyJTZ+f3Nv9QnaJKXnRXMNaFvjBGveFTLx9kzkHx22i5
-	 MqftW+dHsbENeC4Zxqr7RHHcLcMkoxoC2Xc1aceTf5x1ZvZ5O2x3UkYE6b8hD9SqAcS8h
-	 p/Cvfy8+uoEF/W43JqicPmMZFa2aLEtM4Nzw4CdFYDfonuX+HT3jW/d8jQh8CNPmn7u5e
-	 ULzym+bwgjdS0w9kTlEgwbfL6cjGVw7XrqPQAVikuFT0fAP58TzO3cGoYI02XLU0hrA==
+	t=1796381941;
+	b=KzqAzbogA0QYs/SfgNxYfpK/O7pbqJFdoal04Fim1MXWDgJGZy6HSCjlRQd/2nQyrYeU
+	 WwE0sPhOu/1NMiEUs/b1jxw7pLqJsNAFh7PHj/XVtFl3GDT7y6Z3GeQlicsup3Qf8BXZJ
+	 KLu3PH+UXgDcLC2Wq0ZyYw2qHjDFiqMx8dmBGgbE9Is2/u1SzTDaF+YrVitXuYGls7eCM
+	 bIACwHyf7IoRXuMR6HPzdcy6kU2LYPk68RZv19t5gcZfTVoc9pipEigPci2qIR/6+45LG
+	 4ToIDNbZQkiBCCvQA2UQwBsTBaNLuvxuAMe+qi9EY3uFJCkukVxc2xYGZS/aiiv6tpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381939;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381941;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=YFIPWQg4oYreMbJ/Am+VwLs3kfAQHO6LtS4vr1Yf2x0=;
-	b=C06aA+exOBTcf5HRrsi1DdFdC4UnpElmwehcZC5qtWoARD99EKZBaWDFM34K4PD0l2mh
-	 ado1X1yVV+cti30Y4q+XiSl31c4UH5SMBl3rPMQ8tZc7cy5hcbCRt4pKdMw4u8M7XY3dE
-	 ERJvsn2Uhv+OeQDPjyfK6+eVopxNzsb8WKZdUq6qiKyXyu56KKsq0PB22c1j2qGi5Uxna
-	 NpeUeCdGlwlkyhEdaeQ7JZthlkJxRidQhj9gbGSPZN0rt+uncYAXfBLeo95zaiJWFw1Sr
-	 lyx1lS+HRp6DKyMPaT/fMMD5hLOtyRjPg4mjtYlejIAm9vmpd1qCy4V9FESClC6JQGw==
+	bh=9oRh1lFTd4b/RHwYq2oFhs/yw/fbymvn+A/wHBmsXFM=;
+	b=VLlY0kTjZxmQ5tNFGjsxanx0z27qe+i3YO/+czEKrAzZa43/xh2ewktjZ4NYuN5doYjz
+	 bxL4bFsHpWjUyaX9UAkqa/LzKrC9A9vDG+p0V8PF9UaPfVEHgEcV0AYSaRWfcHPjS4vDc
+	 OJPirljBY9tpW9XjdZHjglgXwdED+eXPNTfFesP+7Jj77Dk4t/EWDmOrG+Ip47v1PrdrZ
+	 p0e6AtZhIsyZxCNY055VV0ehDSlKmpginIsn1K19STQdabbsJ7IANf0Qhnje8zg6dzadt
+	 kgllhQXegR+4xbeIMaHND9W8/KqAUSRdyOHndY/fPfp5JLZFx8Vo2Gl7FYDePSDFfjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EcovwLGV;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UgK0T40A;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F6A1606A322;
-	Fri,  4 Dec 2026 10:58:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45F18606A322;
+	Fri,  4 Dec 2026 10:59:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EcovwLGV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F2EF1F00934;
-	Fri,  4 Dec 2026 10:58:58 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UgK0T40A
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE8A91F000C2;
+	Fri,  4 Dec 2026 10:59:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381938;
-	bh=YFIPWQg4oYreMbJ/Am+VwLs3kfAQHO6LtS4vr1Yf2x0=;
+	s=korg; t=1796381941;
+	bh=9oRh1lFTd4b/RHwYq2oFhs/yw/fbymvn+A/wHBmsXFM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EcovwLGV0MMmh8p8IhvWODpslGwSEtCnNJxASyL1vujRzawRZvRIpOUvfYb2fhia0
-	 XteoxoQfiGw7Kt86CfJNk2Y03RzXQG3Cl6ANCYnIeBq176TJPlsLhrBtYQMzPJVCw5
-	 iPjB/k8OJ3zb+SUCdkcaBbrQIlogf3xzUZI3AeCI=
+	b=UgK0T40AzTqKB+jTa74XjhfPTYlpzZ5+iaz8jlWxcLVX7826HkwZ56tbbx7d5wYbO
+	 RKLH0sHauThQLbLPkopiyjhmxOQHPFW/bC3NEEfBOrMPHcS5TmEvjEqEDzQHhNG1bQ
+	 VxEdIFGWp66nq2Z+5BoPrPorP6h8oxtod2nUd3oc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Anastasia Eskova <anastasia.eskova@ibm.com>,
-	Jarkko Sakkinen <jarkko@kernel.org>,
-	Heiko Carstens <hca@linux.ibm.com>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Jim Cromie <jim.cromie@gmail.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 239/703] s390/cert_store: Only allow the kernel to create cert_store_key keys
-Date: Fri,  4 Dec 2026 19:02:18 +0900
-Message-ID: <20261204100634.166374867@linuxfoundation.org>
+Subject: [PATCH 6.18 240/703] chardev: GPIO common access methods: repair non-kernel-doc comment
+Date: Fri,  4 Dec 2026 19:02:19 +0900
+Message-ID: <20261204100634.191445467@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -69,90 +70,42 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Anastasia Eskova <anastasia.eskova@ibm.com>
+From: Randy Dunlap <rdunlap@infradead.org>
 
-[ Upstream commit 23a04cb4f2bdbfc87fc4e1c15450e7f8cfc9842a ]
+[ Upstream commit d4dc896fa2bdfd7d1a78911598a0fa3e3c831d92 ]
 
-Keys of type cert_store_key can be created by any user with add_key() in
-any keyring, as the key type has no vet_description() callback. The type
-is registered whenever CONFIG_CERT_STORE is enabled, even if the machine
-has no DIAG 320 support.
+Change a "/**" non-kernel-doc comment to a plain C comment "/*"
+to avoid 21 warnings like these:
 
-cert_store_key_describe() expects a description in the format created by
-get_key_description(), i.e. a 64 byte key name followed by the VCE index
-and the certificate store token. If a key with a shorter description is
-created, seq_puts() may read beyond the end of the description
-allocation. Reading /proc/keys may then disclose adjacent kernel heap
-memory to the user space. Also, a consumer which trusts keys by type can
-be fooled by keys that were not created from the certificate store.
+Warning: ./include/linux/nsc_gpio.h:2 Cannot find identifier on line:
+   nsc_gpio.c
+Warning: ./include/linux/nsc_gpio.h:4 Cannot find identifier on line:
+   National Semiconductor GPIO common access methods.
+Warning: ./include/linux/nsc_gpio.h:6 Cannot find identifier on line:
+   struct nsc_gpio_ops abstracts the low-level access
 
-Add a vet_description() callback which only accepts the task currently
-executing refresh_store(), which creates all valid keys of this type.
-
-Fixes: 8cf57d7217c3 ("s390: add support for user-defined certificates")
-Signed-off-by: Anastasia Eskova <anastasia.eskova@ibm.com>
-Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
-Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
+Fixes: fe3a168a2ce1 ("[PATCH] chardev: GPIO for SCx200 & PC-8736x: add gpio-ops vtable")
+Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
+Acked-by: Jim Cromie <jim.cromie@gmail.com>
+Acked-by: Linus Walleij <linusw@kernel.org>
+Link: https://patch.msgid.link/20261123004501.1771603-1-rdunlap@infradead.org
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/s390/kernel/cert_store.c | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ include/linux/nsc_gpio.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/arch/s390/kernel/cert_store.c b/arch/s390/kernel/cert_store.c
-index 8c93b94335624..791c35dd50161 100644
---- a/arch/s390/kernel/cert_store.c
-+++ b/arch/s390/kernel/cert_store.c
-@@ -45,6 +45,9 @@
- static debug_info_t *cert_store_dbf;
- static debug_info_t *cert_store_hexdump;
- 
-+/* Task currently running refresh_store(). Written under cs_refresh_lock. */
-+static struct task_struct *cs_refresh_task;
-+
- #define pr_dbf_msg(fmt, ...) \
- 	debug_sprintf_event(cert_store_dbf, 3, fmt "\n", ## __VA_ARGS__)
- 
-@@ -147,12 +150,24 @@ static void cert_store_key_describe(const struct key *key, struct seq_file *m)
- 		seq_printf(m, ": %u", key->datalen);
- }
- 
+diff --git a/include/linux/nsc_gpio.h b/include/linux/nsc_gpio.h
+index d7a04a6e3783a..342ce97975e8a 100644
+--- a/include/linux/nsc_gpio.h
++++ b/include/linux/nsc_gpio.h
+@@ -1,5 +1,5 @@
+ /* SPDX-License-Identifier: GPL-2.0 */
+-/**
 +/*
-+ * Only the kernel may create keys of this type. Accept the task which runs
-+ * refresh_store(), as it cannot execute userspace during the refresh.
-+ */
-+static int cert_store_key_vet_description(const char *description)
-+{
-+	if (READ_ONCE(cs_refresh_task) != current)
-+		return -EPERM;
-+	return 0;
-+}
-+
- /*
-  * Certificate store key type takes over properties of
-  * user key but cannot be updated.
-  */
- static struct key_type key_type_cert_store_key = {
- 	.name		= CERT_STORE_KEY_TYPE_NAME,
-+	.vet_description = cert_store_key_vet_description,
- 	.preparse	= user_preparse,
- 	.free_preparse	= user_free_preparse,
- 	.instantiate	= generic_key_instantiate,
-@@ -761,6 +776,7 @@ static ssize_t refresh_store(struct kobject *kobj, struct kobj_attribute *attr,
- 	if (rc)
- 		return rc;
+    nsc_gpio.c
  
-+	WRITE_ONCE(cs_refresh_task, current);
- 	for (retries = 0; retries < DIAG_MAX_RETRIES; retries++) {
- 		/* Request certificates from certificate store. */
- 		rc = fill_cs_keyring();
-@@ -769,6 +785,7 @@ static ssize_t refresh_store(struct kobject *kobj, struct kobj_attribute *attr,
- 		if (rc != -EAGAIN)
- 			break;
- 	}
-+	WRITE_ONCE(cs_refresh_task, NULL);
- 	cs_status_val = rc;
- 	mutex_unlock(&cs_refresh_lock);
- 
+    National Semiconductor GPIO common access methods.
 -- 
 2.53.0
 
