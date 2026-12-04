@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384303;
-	b=TQvqaBFOhNqkgIn1W1f0SIX9U383FMjgasf2WUxEuZLbo/Mt5GQ9tX1lqsY1mgqjJTca
-	 RCLDMwIcMEiTOWeyUc8AgSxN8dcFymwT2eV2YX8LEz1j3PYG1go8xEsspuvwbTRYQ1XTc
-	 v9SdgMIXt3qSq2M2wOQLUSfWdnZUs6bKQeqIGg3eYy+XoDM5RE1ZzCy5En14z5TOQQ0q4
-	 NUm6yZOdeXK9d9LcAgaaCsTKUQblb/7JKpACCSVfkKGGpK0cMLe1dCAYrYjQ7pEae+BnG
-	 J9c2lhJsOW3pfLsfVetEVm0sbkoS/h+pdXmg2plikcsGHLB+TWPIcOG8teYc0KnoB/g==
+	t=1796384306;
+	b=ob8nb3ZqbR3NPw4fpEZFEhmYx9rLAuJ4cYpaewtQZvmdNe3r6tNc62WtpiWElgaXy0LM
+	 MzhMvNbsqaGQX3zp5LwaAmSBlFTr9iqhlbwguOc3aJ5k7uzKfO/h5mm5eI+dqMVUs9kox
+	 zwlJwX0r1YrgFWw10aWt0lrxKPYamI3JfSr7zRyg70Ibw9e4pZIYho7Tst0M76sMIAgTi
+	 AnG6sZHKOMM0V85IOLcAC/y2dfOFEonI080ZsCxUi/JpVFR53xIPGEaSL7mMGZ65287vQ
+	 lA2A1k8uru7djOmO6RuUw8Y1PDp1Qq04HlcDary8SaRp1NxAx6qXsiCJYFVne0RE+VQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384303;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384306;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=VRQSiPA18RbY40s5BMrO/C4yc5gmlzj63rAfmWU6qPw=;
-	b=NXCHz3UuSQH5IZ9vgaONUcLkDslL8hH8Rfy4Qm/cYAq0cm1xdu8nSgMs4FcawUI+eZVb
-	 kDGBJeV34Jkv/C2MVrpMRhNcOwMBmSgGX+Kb4Lt+JHMShMjYIpYJzrfsOrio8Gb5cVSnO
-	 qox05H1B0qt4vFuTc1uVvypF2fmQ/HNz1WwWoAdn/e0UJPsMfMW6Wo4ycUnm6wZWQB1aE
-	 nkLHH6WweHmyYVRSYnFdili1ugzRLlWGVR3gIJ+f+XR2tUZ+817HSpGlt8QG3TwamrTLx
-	 BytCTjmSHR7kWZt5cpznmB4JQNk7wiq5M1GQJLw1iBD67GLsyeqtpaXgBlYkudu4+JQ==
+	bh=d6/96DEZEKMjZJjW9YoaddOS3W2dFhXl/31z9YFZhn0=;
+	b=wPO+70CjJhu5VwFW631WtNEVT2yOn4mFpNXzfUAjDpExjarb90Oz+fVcD8K75/166IFR
+	 1HAuVX5IKPyu11zuE+MhcYoNSOgq2C843L66WuHwDgSl1FcQTV6rgcnq7MC7m/EAhFrzG
+	 8LfOdKZcq4OIa/ZPIS6GVw1rxyN7EIn1Ks700Wz8hcCO0T7/4eAyoeBSR5fS9AdUtdzXA
+	 zm4p1M35jF5kP/l+JRFeaVIP6DaAHMqxfq5jUxCk70RNEGQzfr8Vt7bLZDRbwIhzDso3R
+	 hqixI2JvmhjExQJ24gQnN8ouXxsVeRaXrslw1OvHefFEg6WYi0pK/r1YZ1lBEYtv9RA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xAVWYIAp;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Utm2HL9N;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF307606A32C;
-	Fri,  4 Dec 2026 11:38:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3445A606A322;
+	Fri,  4 Dec 2026 11:38:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xAVWYIAp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 535F41F000CE;
-	Fri,  4 Dec 2026 11:38:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Utm2HL9N
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A14AC1F000C2;
+	Fri,  4 Dec 2026 11:38:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384303;
-	bh=VRQSiPA18RbY40s5BMrO/C4yc5gmlzj63rAfmWU6qPw=;
+	s=korg; t=1796384306;
+	bh=d6/96DEZEKMjZJjW9YoaddOS3W2dFhXl/31z9YFZhn0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=xAVWYIApKrSVCGl5QkAK0SMUFDoERxzcNs9tOx6yAMPTPGGDkE0Kqm/jOUwykLQK8
-	 AJ4XGfUnnwl/9yftyG1EP5AM7Zkw0u6ZV0FLn+S7JrRDI128C8s0R8AVdoIn1Tt5t/
-	 LBtNelk32c239WQMt5Uq+bGAXz+tBPfRAmTBHOBw=
+	b=Utm2HL9Niwu56wpzmZmLvwkP3KK4KFOeYS5B83G/4YXzM+iYezkr5rxBAoUDsNV3Q
+	 G29rduPOxXX4upxz7GkVPEE1ZLSGXduZE8oBtC0/wqMZ6xCAk4Ay/5ncUF8xEsawFH
+	 r5nxdVJ8X2z3gAPLM57i53o4uTND9mjmZVWHqwD8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alex Austin <alex.austin@amd.com>,
-	Alejandro Lucero <alucerop@amd.com>,
-	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
-	Paolo Abeni <pabeni@redhat.com>,
+	Linfeng Sun <linfeng.sun.dev@gmail.com>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0094/1167] sfc: ptp: avoid racing PPS timestamp updates
-Date: Fri,  4 Dec 2026 18:52:01 +0900
-Message-ID: <20261204100704.548539399@linuxfoundation.org>
+Subject: [PATCH 6.6 0095/1167] vdpa_sim: serialize IOTLB updates with dataplane access
+Date: Fri,  4 Dec 2026 18:52:02 +0900
+Message-ID: <20261204100704.573746314@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -70,131 +68,94 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Alex Austin <alex.austin@amd.com>
+From: Linfeng Sun <linfeng.sun.dev@gmail.com>
 
-[ Upstream commit 23d23e6c6517d0fea4f64340a23e33c89f82c03c ]
+[ Upstream commit 8517ed4429a2eefd002dce00ea46e23e6714350b ]
 
-efx_ptp_pps_worker() can race with SIOCHWTSTAMP via
-efx_ptp_change_mode(). After the worker completes synchronization, the
-ioctl can start another synchronization and update host_time_pps while
-the worker copies it into the PPS event. This can report a partially
-updated timestamp. Serializing synchronization transactions alone does
-not protect this copy, which happens after phc_lock is released.
+The simulator translates IOTLB entries into iovecs or bvecs under
+iommu_lock, then drops the lock before copying data. A concurrent DMA
+unmap can delete the mapping and release its pinned backing pages while
+the copy is still in progress, leading to a UAF in _copy_from_iter().
 
-Return the timestamp through the caller's own pps_event_time rather
-than the shared field in efx_ptp_data, so the worker reads storage no
-one else can write.
+Use the existing simulator mutex to serialize DMA map changes with the
+full backend work function. Also make vhost-vdpa stop device access before
+unpinning the backing pages. Otherwise, waiting in the simulator DMA unmap
+callback happens after the pages have already been released and cannot
+protect their lifetime.
 
-Fixes: 7c236c43b838 ("sfc: Add support for IEEE-1588 PTP")
-Signed-off-by: Alex Austin <alex.austin@amd.com>
-Reviewed-by: Alejandro Lucero <alucerop@amd.com>
-Reviewed-by: Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>
-Link: https://patch.msgid.link/20261026123023.3566549-4-alex.austin@amd.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Keep iommu_lock for the IOTLB table itself and avoid adding a second
+long-lived lock to the simulator.
+
+I found this bug myself, though the patch was written with AI assistance.
+
+Fixes: 2c53d0f64c06 ("vdpasim: vDPA device simulator")
+Assisted-by: OpenAI-Codex:GPT-5
+Signed-off-by: Linfeng Sun <linfeng.sun.dev@gmail.com>
+Message-ID: <20260911-fix-vdpa-iotlb-lifetime-v3-1-8766d371748e@gmail.com>
+Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/sfc/ptp.c | 26 ++++++++++++++++----------
- 1 file changed, 16 insertions(+), 10 deletions(-)
+ drivers/vdpa/vdpa_sim/vdpa_sim.c | 4 ++++
+ drivers/vhost/vdpa.c             | 3 ++-
+ 2 files changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/sfc/ptp.c b/drivers/net/ethernet/sfc/ptp.c
-index ebb3a9dfa6793..6e8c0da35e04c 100644
---- a/drivers/net/ethernet/sfc/ptp.c
-+++ b/drivers/net/ethernet/sfc/ptp.c
-@@ -262,7 +262,6 @@ struct efx_ptp_rxfilter {
-  * @evt_frag_idx: Current fragment number
-  * @evt_code: Last event code
-  * @start: Address at which MC indicates ready for synchronisation
-- * @host_time_pps: Host time at last PPS
-  * @adjfreq_ppb_shift: Shift required to convert scaled parts-per-billion
-  * frequency adjustment into a fixed point fractional nanosecond format.
-  * @current_adjfreq: Current ppb adjustment.
-@@ -324,7 +323,6 @@ struct efx_ptp_data {
- 	int evt_frag_idx;
- 	int evt_code;
- 	struct efx_buffer start;
--	struct pps_event_time host_time_pps;
- 	unsigned int adjfreq_ppb_shift;
- 	s64 current_adjfreq;
- 	struct ptp_clock *phc_clock;
-@@ -906,7 +904,8 @@ static void efx_ptp_read_timeset(MCDI_DECLARE_STRUCT_PTR(data),
- static int
- efx_ptp_process_times(struct efx_nic *efx, MCDI_DECLARE_STRUCT_PTR(synch_buf),
- 		      size_t response_length,
--		      const struct pps_event_time *last_time)
-+		      const struct pps_event_time *last_time,
-+		      struct pps_event_time *host_time_pps)
- {
- 	unsigned number_readings =
- 		MCDI_VAR_ARRAY_LEN(response_length,
-@@ -984,6 +983,10 @@ efx_ptp_process_times(struct efx_nic *efx, MCDI_DECLARE_STRUCT_PTR(synch_buf),
- 			   "PTP bad synchronisation seconds\n");
- 		return -EAGAIN;
- 	}
-+
-+	if (!host_time_pps)
-+		return 0;
-+
- 	delta.tv_sec = (last_sec - start_sec) & 1;
- 	delta.tv_nsec =
- 		last_time->ts_real.tv_nsec -
-@@ -1000,8 +1003,8 @@ efx_ptp_process_times(struct efx_nic *efx, MCDI_DECLARE_STRUCT_PTR(synch_buf),
- 	delta.tv_nsec += ktime_to_timespec64(mc_time).tv_nsec;
+diff --git a/drivers/vdpa/vdpa_sim/vdpa_sim.c b/drivers/vdpa/vdpa_sim/vdpa_sim.c
+index b7d24faa8af3e..f11e73123f403 100644
+--- a/drivers/vdpa/vdpa_sim/vdpa_sim.c
++++ b/drivers/vdpa/vdpa_sim/vdpa_sim.c
+@@ -671,6 +671,7 @@ static int vdpasim_dma_map(struct vdpa_device *vdpa, unsigned int asid,
+ 	if (asid >= vdpasim->dev_attr.nas)
+ 		return -EINVAL;
  
- 	/* Set PPS timestamp to match NIC top of second */
--	ptp->host_time_pps = *last_time;
--	pps_sub_ts(&ptp->host_time_pps, delta);
-+	*host_time_pps = *last_time;
-+	pps_sub_ts(host_time_pps, delta);
++	mutex_lock(&vdpasim->mutex);
+ 	spin_lock(&vdpasim->iommu_lock);
+ 	if (vdpasim->iommu_pt[asid]) {
+ 		vhost_iotlb_reset(&vdpasim->iommu[asid]);
+@@ -679,6 +680,7 @@ static int vdpasim_dma_map(struct vdpa_device *vdpa, unsigned int asid,
+ 	ret = vhost_iotlb_add_range_ctx(&vdpasim->iommu[asid], iova,
+ 					iova + size - 1, pa, perm, opaque);
+ 	spin_unlock(&vdpasim->iommu_lock);
++	mutex_unlock(&vdpasim->mutex);
+ 
+ 	return ret;
+ }
+@@ -691,6 +693,7 @@ static int vdpasim_dma_unmap(struct vdpa_device *vdpa, unsigned int asid,
+ 	if (asid >= vdpasim->dev_attr.nas)
+ 		return -EINVAL;
+ 
++	mutex_lock(&vdpasim->mutex);
+ 	spin_lock(&vdpasim->iommu_lock);
+ 	if (vdpasim->iommu_pt[asid]) {
+ 		vhost_iotlb_reset(&vdpasim->iommu[asid]);
+@@ -698,6 +701,7 @@ static int vdpasim_dma_unmap(struct vdpa_device *vdpa, unsigned int asid,
+ 	}
+ 	vhost_iotlb_del_range(&vdpasim->iommu[asid], iova, iova + size - 1);
+ 	spin_unlock(&vdpasim->iommu_lock);
++	mutex_unlock(&vdpasim->mutex);
  
  	return 0;
  }
-@@ -1014,7 +1017,8 @@ efx_ptp_process_times(struct efx_nic *efx, MCDI_DECLARE_STRUCT_PTR(synch_buf),
-  * the function that registered it, so a secondary function can capture here
-  * without serializing against the primary.
-  */
--static int efx_ptp_synchronize(struct efx_nic *efx, unsigned int num_readings)
-+static int efx_ptp_synchronize(struct efx_nic *efx, unsigned int num_readings,
-+			       struct pps_event_time *host_time_pps)
- {
- 	struct efx_ptp_data *ptp = efx->ptp_data;
- 	MCDI_DECLARE_BUF(synch_buf, MC_CMD_PTP_OUT_SYNCHRONIZE_LENMAX);
-@@ -1063,7 +1067,7 @@ static int efx_ptp_synchronize(struct efx_nic *efx, unsigned int num_readings)
- 				 &response_length);
- 	if (rc == 0) {
- 		rc = efx_ptp_process_times(efx, synch_buf, response_length,
--					   &last_time);
-+					   &last_time, host_time_pps);
- 		if (rc == 0)
- 			++ptp->good_syncs;
- 		else
-@@ -1500,14 +1504,15 @@ static void efx_ptp_pps_worker(struct work_struct *work)
- {
- 	struct efx_ptp_data *ptp =
- 		container_of(work, struct efx_ptp_data, pps_work);
-+	struct pps_event_time host_time_pps = {};
- 	struct efx_nic *efx = ptp->efx;
- 	struct ptp_clock_event ptp_evt;
+diff --git a/drivers/vhost/vdpa.c b/drivers/vhost/vdpa.c
+index 72a60ab7465e4..f0d63e3b5f176 100644
+--- a/drivers/vhost/vdpa.c
++++ b/drivers/vhost/vdpa.c
+@@ -916,6 +916,8 @@ static void vhost_vdpa_pa_unmap(struct vhost_vdpa *v, struct vhost_iotlb *iotlb,
+ 	unsigned long pfn, pinned;
  
--	if (efx_ptp_synchronize(efx, PTP_SYNC_ATTEMPTS))
-+	if (efx_ptp_synchronize(efx, PTP_SYNC_ATTEMPTS, &host_time_pps))
- 		return;
- 
- 	ptp_evt.type = PTP_CLOCK_PPSUSR;
--	ptp_evt.pps_times = ptp->host_time_pps;
-+	ptp_evt.pps_times = host_time_pps;
- 	ptp_clock_event(ptp->phc_clock, &ptp_evt);
+ 	while ((map = vhost_iotlb_itree_first(iotlb, start, last)) != NULL) {
++		/* Stop device access before releasing the pinned pages. */
++		vhost_vdpa_general_unmap(v, map, asid);
+ 		pinned = PFN_DOWN(map->size);
+ 		for (pfn = PFN_DOWN(map->addr);
+ 		     pinned > 0; pfn++, pinned--) {
+@@ -925,7 +927,6 @@ static void vhost_vdpa_pa_unmap(struct vhost_vdpa *v, struct vhost_iotlb *iotlb,
+ 			unpin_user_page(page);
+ 		}
+ 		atomic64_sub(PFN_DOWN(map->size), &dev->mm->pinned_vm);
+-		vhost_vdpa_general_unmap(v, map, asid);
+ 		vhost_iotlb_map_free(iotlb, map);
+ 	}
  }
- 
-@@ -1848,7 +1853,8 @@ int efx_ptp_change_mode(struct efx_nic *efx, bool enable_wanted,
- 				rc = efx_ptp_start(efx);
- 			if (rc == 0) {
- 				rc = efx_ptp_synchronize(efx,
--							 PTP_SYNC_ATTEMPTS * 2);
-+							 PTP_SYNC_ATTEMPTS * 2,
-+							 NULL);
- 				if (rc != 0)
- 					efx_ptp_stop(efx);
- 			}
 -- 
 2.53.0
 
