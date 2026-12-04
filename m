@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386567;
-	b=oQ4s4ufZjhn10x5xUh1NgIW0g0onLfCktOzPQcCcZGVqaKViTHDBzD3DcROz3pdd4iQ6
-	 QwQxI3+stANP9vjTkf/8yQPMFofQR/L7nCIG3/Nn5lhMzGi3BqGIeSzpaPVQ/8xf/A2m6
-	 +lMzN7juU2ahPufyTJeLCwG+2seGDZJo3qfruT9vkIBT2SuEzcuvjkzNTnl8NPrll3gSa
-	 InqXRROsVhViSpY/RkaMvAH/3rHuWEa6eUUW+DJdH0h5cr3SiBW6fBS5yzEQHoapxxqlk
-	 mhTruJqlBHUKKxnjnP9EOwCwoJenRDGzTaKeUwyAxyulOvQjU7YwQs5q6mvmaOf1JVA==
+	t=1796386570;
+	b=OHwCD48qrPR4UFyT+v8C5Y+IQezmBh540d/21yZX8xj86Jnj/URv4mIjO4HSlAbi6yEN
+	 Pn2X9QnlLOZwzPJbYVdGOFH7GX7ek1YihhMJlMMI3h+TF2XJv0YG+0Rp37cNjlQ73r69g
+	 388pee8U/X/G2E36FWkTrSwC6IElwTCbq5lXBgd2a9rGs0ouyUhRKekoa+L3cCYP/NqtE
+	 Jt+A0l0v/gGuT4JdmgkOukHU5IkIaElbGffyvnDNdMjMFMvWUmcVslWWcsnGXqNt3KAS1
+	 ySLkcVbj+9R0PAxcGZBSTeKA80T8BY8rvEiM16oetH8bmgJ/6+qbkb7HQtu1A2wrYkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386567;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386570;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=tWyYk/mHDvKffGOZWAoh8MEo3HmteP8st0zL1qebzOE=;
-	b=n902PChQpojSKv3c6SJ1fQtCeqliZDu84lESx088WSpToQLp9xmGlKLJwjUY4E0hxriQ
-	 S6m9+N5WruMXJ2VpGh3RmEqfrFVu7H86T3ZmYp+Mtmp8ii2tP9Z6fwA9UYMGr6WJn6a60
-	 BvQ8uKHj9yrPwXWyK2jSX8JDRzex1JJaHH342dE/iArlr2CNuo47XmXQGSUjrZm8V6zu+
-	 59K2nSg6dDpop3jCobrRYhEEAgUKJjbfYXvUKxDVcpN70VTRZBiARt1SyCFDAakhMZfn+
-	 rCXNMdPbMZKsFllI+kpLbXGLUIe/Ihfb85rYAw/9pKIo+TSaUHAL2jGaFypAUbGNS8Q==
+	bh=54UlfyDnOmEY/NrOv2a81tPnGnFgeFgYSMYMEuP6EJE=;
+	b=NS5itiZVXQid76VL5sx2AnVK612EQQ1GO9lmtyQfXE/qD0bj5iF/yLCwImZ9ymJFGm2B
+	 ZUOfpEEkPrEA7dx7K74xLiMj4SYctE7bu4DwruyVd9FaL09LPbF65HsEApDWF1NnOorsg
+	 kyd547RpjKWjLfshmwozYFA88MJ+CKOCEyzlP9ax9K4tdijWDMO1pswcvILT0FGMCndGj
+	 CYlBDXJrpXcNzFf1N0KIpfcIIoqA4fm7Wlm0Ok1ZgCJituGo68wO/onhx1zxsWJtCwR6B
+	 nDFyB6Hsg6CCuSf47DNuhv0sO6wQxZpWoKDtzevxLdVwiURzGqj2cueBxIxrZgmOEVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="T/6WckcI";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LATzB3wY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C588A606A322;
-	Fri,  4 Dec 2026 12:16:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37318606A322;
+	Fri,  4 Dec 2026 12:16:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=T/6WckcI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 418611F000C2;
-	Fri,  4 Dec 2026 12:16:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LATzB3wY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 78F201F000C2;
+	Fri,  4 Dec 2026 12:16:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386567;
-	bh=tWyYk/mHDvKffGOZWAoh8MEo3HmteP8st0zL1qebzOE=;
+	s=korg; t=1796386569;
+	bh=54UlfyDnOmEY/NrOv2a81tPnGnFgeFgYSMYMEuP6EJE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=T/6WckcIAgemQXA9PPxhNjtQqd4zkLAtGO+r4H85UjDtHCpjyZzFkJs1e4YRWzGNV
-	 uXizCCprz4wdWUoiATGwoScMvhx/17rPEApMDInYo+9mC4AjALJx2FJsa7NJzPlY0f
-	 EpNa3yne5fS3+kLLxqeiirQu7ouuwxcpg3cxTcZA=
+	b=LATzB3wYkTannIPaegxXEHlXnoHUWrembpxvQ2mAhbwOMA0bUEvZObEI9WKWqfJth
+	 97kjk/ANMOoh8bKhUeDeKzFEb9xliLk6Prt+tJ8caO35UuWgUkRdaUmcZATGyoS2va
+	 rpphEBPxCHKjAJdzPqJUFvpZODbMOLObAZyHCvY0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Joas Antonio dos Santos <joasantonio108@gmail.com>,
+	Xu Rao <raoxu@uniontech.com>,
 	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
-Subject: [PATCH 6.6 1017/1167] Bluetooth: hci_qca: clear qca_memdump when discarding dump packets
-Date: Fri,  4 Dec 2026 19:07:24 +0900
-Message-ID: <20261204100728.698100993@linuxfoundation.org>
+Subject: [PATCH 6.6 1018/1167] Bluetooth: MGMT: Fix runtime config status opcode
+Date: Fri,  4 Dec 2026 19:07:25 +0900
+Message-ID: <20261204100728.724747622@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -67,48 +67,40 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Joas Antonio dos Santos <joasantonio108@gmail.com>
+From: Xu Rao <raoxu@uniontech.com>
 
-commit 45a25a1bfd267d9e420119a48e5291d7882395df upstream.
+commit 4728474344793dd67956e03a2cb244b71383ef7c upstream.
 
-qca_controller_memdump() frees qca_memdump when a memdump packet with a
-non-zero sequence number arrives while QCA_MEMDUMP_COLLECTION is not
-set, but leaves qca->qca_memdump pointing at the freed object.
+The Set Default Runtime Configuration command uses opcode 0x004e,
+but set_def_runtime_config() reports its invalid-parameter status with
+the Set Default System Configuration opcode, 0x004c.
 
-The next run of the work reads the stale pointer into its local
-variable, skips the allocation and uses the freed memory.  Another
-packet with a non-zero sequence number frees it a second time, and a
-packet with sequence number 0 writes ram_dump_size, current_seq_no and
-received_dump into it.
+A management client that matches Command Status events to its pending
+request by opcode therefore cannot associate the response with the
+request it sent. Runtime configuration parameters are not implemented,
+so the command still returns MGMT_STATUS_INVALID_PARAMS.
 
-The original code cleared the pointer here; the assignment was dropped
-when the condition was changed to test QCA_MEMDUMP_COLLECTION.  All
-other places that free the structure clear the pointer.
+Use MGMT_OP_SET_DEF_RUNTIME_CONFIG for the status event so the response
+identifies the command that was actually handled.
 
-A controller that sends two memdump events without a leading sequence
-number 0 can trigger a use-after-free or double free of a kmalloc
-object.
-
-Found by LLM-assisted source review.
-
-Fixes: 06d3fdfcdf5c ("Bluetooth: hci_qca: Add qcom devcoredump support")
+Fixes: aececa645dc7 ("Bluetooth: mgmt: Add commands for runtime configuration")
+Signed-off-by: Xu Rao <raoxu@uniontech.com>
 Cc: stable@vger.kernel.org
-Signed-off-by: Joas Antonio dos Santos <joasantonio108@gmail.com>
 Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/bluetooth/hci_qca.c |    1 +
- 1 file changed, 1 insertion(+)
+ net/bluetooth/mgmt_config.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/drivers/bluetooth/hci_qca.c
-+++ b/drivers/bluetooth/hci_qca.c
-@@ -1114,6 +1114,7 @@ static void qca_controller_memdump(struc
- 		if (!test_bit(QCA_MEMDUMP_COLLECTION, &qca->flags)) {
- 			bt_dev_err(hu->hdev, "QCA: Discarding other packets");
- 			kfree(qca_memdump);
-+			qca->qca_memdump = NULL;
- 			kfree_skb(skb);
- 			mutex_unlock(&qca->hci_memdump_lock);
- 			return;
+--- a/net/bluetooth/mgmt_config.c
++++ b/net/bluetooth/mgmt_config.c
+@@ -349,6 +349,6 @@ int set_def_runtime_config(struct sock *
+ {
+ 	bt_dev_dbg(hdev, "sock %p", sk);
+ 
+-	return mgmt_cmd_status(sk, hdev->id, MGMT_OP_SET_DEF_SYSTEM_CONFIG,
++	return mgmt_cmd_status(sk, hdev->id, MGMT_OP_SET_DEF_RUNTIME_CONFIG,
+ 			       MGMT_STATUS_INVALID_PARAMS);
+ }
 
 
