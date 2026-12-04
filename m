@@ -1,67 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381085;
-	b=j2hZG5oIh+34JKOxLfVkeTLD7tVHXMOdeEq6RC+fxngSqTEYUNWwjruDMr2vpaSGC8Qr
-	 sL1FEOhUg+6srtgbedu8MTb/7axjHHNWW6ftcCRLdlguT4uQd0Yij+DIlLhFILSCGxK1d
-	 FYkQZWlo42FlL2Ht1oqojieqcJyh8uLJ06Z8FP6drW7PoAVH/2nU8+636tOR5JZrSbHyt
-	 E461Q1aQHSSuo0i9r44OHDIMMc+A0XKB+gihQzf051xNicSD+M54rlKJr+6/jQpFzOVrM
-	 7gR6FdQek8zyJaxRPHxcNHE7xW8cvh9dmziWEgXFrYslIwYzD+BAu22B1ojBNM3FEGQ==
+	t=1796381088;
+	b=umM4/uCyxekIXTQ0tt5h1a5LmVSvTyEzZF+l1avUXLvxJe+jpaLbJ/4taZ6YhbEZqmll
+	 fKM6TQFS2I3f3QHSVIXnBM8UulmUE38P5UjZpz8JHJO22rknfpQXxBGYvCRuJHnzxzVBK
+	 ppggqaAa+bygvHpWqkovE47BwVFIYKMlBf1zG3A+YBK5ceAiI5gHyRTwKJgX6VnHEZYui
+	 034mIIddqlDlPnU+uCC1/3PwHuloHgj7vIXPCOcMCAe2ve5wV4r3f+he95CBIq7EbIS1T
+	 j3CBxCFXffg5rd9PPCEIP4+J+PyqMEfS/n8gi9tq6Sseh6nb2Z+4v+Sd0aN/fP8K8dQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381085;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381088;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=mGFSqGsbJO8hl08JyvrV0D8h/CvY87ZZt6MP5f/wfJA=;
-	b=XL2rBrBNdVEeelEZAwvVQx1XeGC0JerX6GxGMXhZnTIV3N6alGc6XM8lJd3q+udFrdOS
-	 iSTmtCqbrrAXeYF8IAOeTDzSSzlBicPm+7PAXoShq/JYrSLMkm4QXG3TxOznchj/CPw4C
-	 oiccay4QoC7U257aDKIu/E+X1VYeOgIsq1TNVDYsWDoO2wPx3z+7BT7QhTlP0jZr09KCm
-	 UvJNU05bpBLuf+S3b1kpSkUJ/uvier7X44s/C4/Yl8r4mk5ZlJhZQx/kCKeAUiNKt0Umu
-	 bdnLKMnKwc9ECNac0P3RDWtngiow47pU8y1v/F7DK93eqhKpd7Fvu/ljwu0jCaW3LCw==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=V8A4nU+qfbMwrrd2jriZ/WJzZNN4ZopDHQooT29siIs=;
+	b=yZmGE9qNNexQjvAXaMFDdrUHL3MDr7tWBHu4JOpj1y1QJjD/n5tcWWOO0JjtPjom9epn
+	 EHKC+m/fjGH9pmHkQX/sAwFNsBq0P5jaoOQ1NPE5vUR8jbDZCCWZ2wUGH4Y4GakcXqFb/
+	 ncSpbzxAWJdrgH3w7bPqqvRuiPnvE6D4d7ufH3tF5s3jRJxcs/BxUDJs2aZzlYtxiwviJ
+	 GjjA8fSnXDgHFZBb02ytLR4dE/1zThrGT9/qeLrTH62F1Y3XixFthQx3DjDNFiiSDS1L9
+	 fWIPFIk/l2MRwqyAQge3VGxCnIOZmFOAdiiH/d3iQz/2dtFysgq1FmelUOAuo7QN94Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jCo9f0Is;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UX7cbM6x;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99ABA606A33C;
-	Fri,  4 Dec 2026 10:44:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A04D606A322;
+	Fri,  4 Dec 2026 10:44:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jCo9f0Is
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E656A1F000C2;
-	Fri,  4 Dec 2026 10:44:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UX7cbM6x
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4DA1B1F00934;
+	Fri,  4 Dec 2026 10:44:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381085;
-	bh=mGFSqGsbJO8hl08JyvrV0D8h/CvY87ZZt6MP5f/wfJA=;
+	s=korg; t=1796381087;
+	bh=V8A4nU+qfbMwrrd2jriZ/WJzZNN4ZopDHQooT29siIs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jCo9f0IsaBRTbSR4n8K6lU/ul2f7w2aNJpxWN1ikPQfx8hVTrMHhARn855atqixmO
-	 6qr0JUsVPnG3jbkIci5J2e2F2Du7KWQgzdOd7zdlGmGD/8j+7VGQeOryKui98i9VNS
-	 +mwhWkrrdNs1FPfNSMDv8GJJjBcqUOghyCcz7Afk=
+	b=UX7cbM6x5byK5EfE8EMyaxdDCylCrv/On6Qr4OYSv3LxS0I254sMn7s5s/7Ud3Ssc
+	 Z6GBOPUUkgajj4BXrBLQwR00LgeESMudU8T7h7OM7nXBfpV4Eam+s37Xig/ZJsSpGs
+	 5xe35FPqVGXh7YSkpuKPcLHxvejTjv7YHndmHGf0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Muchun Song <muchun.song@linux.dev>,
-	Andrew Morton <akpm@linux-foundation.org>,
+	Chris Mason <mason@kernel.org>,
 	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>,
-	Kevin Brodsky <kevin.brodsky@arm.com>,
-	Dave Hansen <dave.hansen@intel.com>,
-	"David Hildenbrand (Arm)" <david@kernel.org>,
-	Anshuman Khandual <anshuman.khandual@arm.com>,
-	Oscar Salvador <osalvador@suse.de>,
-	Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@rivosinc.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Alistair Popple <apopple@nvidia.com>
-Subject: [PATCH 7.3 552/742] mm: fix missing page-table destructor in pagetable_free()
-Date: Fri,  4 Dec 2026 19:06:56 +0900
-Message-ID: <20261204100649.818400546@linuxfoundation.org>
+	Zi Yan <ziy@nvidia.com>,
+	Pedro Falcato <pfalcato@suse.de>,
+	"David Hildenbrand (Arm)" <david@kernel.org>
+Subject: [PATCH 7.3 553/742] mm: limit pagecache folio refcount when mapping pages
+Date: Fri,  4 Dec 2026 19:06:57 +0900
+Message-ID: <20261204100649.843792125@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -77,133 +64,419 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Muchun Song <muchun.song@linux.dev>
+From: David Hildenbrand (Arm) <david@kernel.org>
 
-commit 2a700ab992286e1d3893289909ec46569a725257 upstream.
+commit 26b8f029ce5224dd5c5f45a4bc964a209c259914 upstream.
 
-Patch series "mm: Fix page-table teardown during memory hot-remove", v3.
+With large file folios, overflowing the folio mapcount and refcount
+became possible more easily. For anon folios it is currently not really
+an issue: each large anon folio can only be mapped once into a process; on
+4k kernels it would be more processes than usually allowed on a system,
+and on 16k or 64k kernels the processes alone would consume hundreds of
+GiB. Something to be sorted out at some point, but it's not as urgent.
 
-Memory hot-remove can free page-table pages allocated through paths with
-different constructor state. Some paths run the page-table constructor,
-while generic sparse-vmemmap population may not. The x86, RISC-V, and
-arm64 teardown paths did not handle that distinction consistently,
-leaving constructor/destructor accounting unbalanced.
+Being able to overflow the refcount is not really big news, but it's about
+time that we do something about it because some modern technology might
+find ways to abuse it :)
 
-Make pagetable_free() handle any remaining constructor state before
-freeing a page-table page. Callers that already ran pagetable_dtor()
-have cleared that state, so the destructor is not run twice. The RISC-V
-and arm64 fixes then use this common helper for their memory-hot-remove
-paths.
+One of the enablers for that was commit ddc58f27f9ee ("mm: drop tail page
+refcounting"), however, file thp support was added later.
 
-The architecture fixes depend on the common MM change in patch 1, so
-this remains a single series. I expect it to go through the MM tree,
-with review or acks from the relevant architecture maintainers.
+File folios can be mapped multiple times into the same process, allowing
+for processes to hold many references to the same folio.
 
+As a short-term solution, let's introduce two folio refcount limits:
+one for ordinary consumers and one for admins. Leave some headroom
+before the refcount goes negative, which we really don't want (having
+the mapcount go negative is also not expected).
 
-This patch (of 4):
+Start reporting SIGBUS and a ratelimited warning if we run into limits.
+When restoring mappings from migration entries, instead zap the pte/pmd
+entry. We allow for slightly exceeding the limit to keep things simpler.
 
-Since commit 49f599666420 ("mm: call ctor/dtor for kernel PTEs"),
-pte_alloc_one_kernel() runs the page-table constructor for kernel PTE
-tables.
+During fork(), prefer not copying page table entries over failing fork.
+For fault-around, check in next_uptodate_folio() before trying to lock
+the folio.
 
-HVO (HugeTLB Vmemmap Optimization) uses pte_alloc_one_kernel() when
-splitting a PMD. Restoring the vmemmap backing pages does not collapse
-the PTE table, so a later memory hot-remove eventually frees it through
-pagetable_free() on x86-64. That releases the page without running the
-matching destructor and leaves NR_PAGETABLE elevated.
+Export folio_ref_count_over_limit_slowpath() using EXPORT_SYMBOL_GPL
+right away so modules can use it through try_get_page(), where we will
+use it next.
 
-Make pagetable_free() the common free-side primitive for page-table
-pages. It checks PageTable() and runs the destructor only when the
-constructor state is still present. Callers that explicitly ran
-pagetable_dtor() have already cleared PageTable(), so they are not
-destructed twice; pages that never ran a constructor are freed directly.
+Use has_capability_noaudit(current, CAP_SYS_RESOURCE),
+so filesystem credential overrides do not affect access to the admin
+reserve, and to not generate auditing messages simply because we access
+optional reserves.
 
-Link: https://lore.kernel.org/20261023063428.3658761-1-songmuchun@bytedance.com
-Link: https://lore.kernel.org/20261023063428.3658761-2-songmuchun@bytedance.com
-Fixes: 49f599666420 ("mm: call ctor/dtor for kernel PTEs")
-Signed-off-by: Muchun Song <muchun.song@linux.dev>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Don't grant access to the admin reserve from kernel threads, from
+interrupt context, where "current" is just the interrupted task, or with
+IRQs disabled, as even unaudited capability checks can take locks.
+
+This is far from ideal, but better than all easy alternatives we can
+backport comfortably. For now it fixes the big problem: letting
+the refcount (+mapcount) go negative and cause trouble.
+
+This is only a temporary fix. Keep the mapping checks explicit and
+separate from reference acquisition: most are expected to disappear when
+we rework the underlying refcounting.
+
+Check order 0 folios as well for consistency: each
+folio_add_file_rmap*() and folio_dup_file_rmap*() needs a prior check.
+
+Adjust the check in folio_get() to just check for invalid refcounts and
+drop folio_ref_zero_or_close_to_overflow(): we really don't want
+negative refcounts or negative mapcounts. Convert to VM_WARN_ON_FOLIO as
+we touch it.
+
+Also, just document -EHWPOISON for copy_present_ptes() while at it.
+
+Note: When zapping file migration entries, uffd-wp is preserved using PTE
+markers, but uffd-rwp protection is lost because there is no corresponding
+marker. try_to_unmap() already has the same problem when unmapping file
+folios, so we'll happily ignore it.
+
+Reported-by: Chris Mason <mason@kernel.org>
+Fixes: 800d8c63b2e9 ("shmem: add huge pages support")
+Fixes: 99cb0dbd47a1 ("mm,thp: add read-only THP support for (non-shmem) FS")
+Fixes: 793917d997df ("mm/readahead: Add large folio readahead")
+Cc: stable@vger.kernel.org
 Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-Reviewed-by: Kevin Brodsky <kevin.brodsky@arm.com>
-Acked-by: Dave Hansen <dave.hansen@intel.com>
-Acked-by: David Hildenbrand (Arm) <david@kernel.org>
-Reviewed-by: Anshuman Khandual <anshuman.khandual@arm.com>
-Cc: Oscar Salvador <osalvador@suse.de>
-Cc: Paul Walmsley <pjw@kernel.org>
-Cc: Palmer Dabbelt <palmer@dabbelt.com>
-Cc: Albert Ou <aou@eecs.berkeley.edu>
-Cc: Alexandre Ghiti <alex@ghiti.fr>
-Cc: Björn Töpel <bjorn@rivosinc.com>
-Cc: Catalin Marinas <catalin.marinas@arm.com>
-Cc: Will Deacon <will@kernel.org>
-Cc: Mark Rutland <mark.rutland@arm.com>
-Cc: Alexander Gordeev <agordeev@linux.ibm.com>
-Cc: Alistair Popple <apopple@nvidia.com>
-Cc: <stable@vger.kernel.org> # bf9e4e30f353: x86/mm: use pagetable_free()
+Acked-by: Zi Yan <ziy@nvidia.com>
+Reviewed-by: Pedro Falcato <pfalcato@suse.de>
+Link: https://patch.msgid.link/20261112-refcount_overflow_stable-v4-1-ad3deef0bd23@kernel.org
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- include/linux/mm.h |   37 ++++++++++++++++++++-----------------
- 1 file changed, 20 insertions(+), 17 deletions(-)
+ include/linux/mm.h |   36 ++++++++++++++++++++++++++++++++----
+ mm/filemap.c       |    2 ++
+ mm/folio.c         |   26 ++++++++++++++++++++++++++
+ mm/huge_memory.c   |   32 ++++++++++++++++++++++++++++++--
+ mm/memory.c        |   37 +++++++++++++++++++++++++++++++++----
+ mm/migrate.c       |   11 +++++++++++
+ mm/userfaultfd.c   |    4 ++++
+ 7 files changed, 138 insertions(+), 10 deletions(-)
 
 --- a/include/linux/mm.h
 +++ b/include/linux/mm.h
-@@ -3816,23 +3816,6 @@ static inline void pagetable_free_kernel
- 	__pagetable_free(pt);
- }
- #endif
--/**
-- * pagetable_free - Free pagetables
-- * @pt:	The page table descriptor
-- *
-- * pagetable_free frees the memory of all page tables described by a page
-- * table descriptor and the memory for the descriptor itself.
-- */
--static inline void pagetable_free(struct ptdesc *pt)
--{
--	if (ptdesc_test_kernel(pt)) {
--		ptdesc_clear_kernel(pt);
--		pagetable_free_kernel(pt);
--	} else {
--		__pagetable_free(pt);
--	}
--}
--
- #if defined(CONFIG_SPLIT_PTE_PTLOCKS)
- #if ALLOC_SPLIT_PTLOCKS
- void __init ptlock_cache_init(void);
-@@ -3925,6 +3908,26 @@ static inline void pagetable_dtor(struct
- 	lruvec_stat_sub_folio(folio, NR_PAGETABLE);
+@@ -2108,9 +2108,37 @@ vm_fault_t finish_fault(struct vm_fault
+  *   back into memory.
+  */
+ 
+-/* 127: arbitrary random number, small enough to assemble well */
+-#define folio_ref_zero_or_close_to_overflow(folio) \
+-	((unsigned int) folio_ref_count(folio) + 127u <= 127u)
++/* Leave separate reserves for administrators and concurrent reference gains. */
++#define FOLIO_REF_COUNT_LIMIT		(INT_MAX - (1U << 26))
++#define FOLIO_REF_COUNT_ADMIN_LIMIT	(INT_MAX - (1U << 25))
++
++bool folio_ref_count_over_limit_slowpath(const struct folio *folio,
++		unsigned int ref_count);
++
++/**
++ * folio_ref_count_over_limit - Check whether to refuse more folio references.
++ * @folio: The folio.
++ *
++ * Check before adding page table mappings or other significant refcount users
++ * to pagecache folios (!hugetlb), either before acquiring references or
++ * afterwards with rollback if the operation is refused.
++ *
++ * Checking other folios does no harm.
++ *
++ * This check is an approximation; we leave some headroom such that concurrent
++ * increments, batches, temporary references, or other bounded refcount
++ * consumers are not a problem.
++ *
++ * Return: True if the caller should refuse the operation, false otherwise.
++ */
++static inline bool folio_ref_count_over_limit(const struct folio *folio)
++{
++	const unsigned int ref_count = folio_ref_count(folio);
++
++	if (likely(ref_count < FOLIO_REF_COUNT_LIMIT))
++		return false;
++	return folio_ref_count_over_limit_slowpath(folio, ref_count);
++}
+ 
+ /**
+  * folio_get - Increment the reference count on a folio.
+@@ -2122,7 +2150,7 @@ vm_fault_t finish_fault(struct vm_fault
+  */
+ static inline void folio_get(struct folio *folio)
+ {
+-	VM_BUG_ON_FOLIO(folio_ref_zero_or_close_to_overflow(folio), folio);
++	VM_WARN_ON_FOLIO(folio_ref_count(folio) <= 0, folio);
+ 	folio_ref_inc(folio);
  }
  
-+/**
-+ * pagetable_free - Free pagetables
-+ * @pt:	The page table descriptor
-+ *
-+ * pagetable_free frees the memory of all page tables described by a page
-+ * table descriptor and the memory for the descriptor itself.
-+ */
-+static inline void pagetable_free(struct ptdesc *pt)
+--- a/mm/filemap.c
++++ b/mm/filemap.c
+@@ -3756,6 +3756,8 @@ static struct folio *next_uptodate_folio
+ 			continue;
+ 		if (!folio_try_get(folio))
+ 			continue;
++		if (unlikely(folio_ref_count_over_limit(folio)))
++			goto skip;
+ 		if (folio_test_locked(folio))
+ 			goto skip;
+ 		/* Has the page moved or been split? */
+--- a/mm/folio.c
++++ b/mm/folio.c
+@@ -107,6 +107,32 @@ void __folio_put(struct folio *folio)
+ }
+ EXPORT_SYMBOL(__folio_put);
+ 
++bool folio_ref_count_over_limit_slowpath(const struct folio *folio,
++		unsigned int ref_count)
 +{
-+	if (PageTable(ptdesc_page(pt)))
-+		pagetable_dtor(pt);
++	if (ref_count >= FOLIO_REF_COUNT_ADMIN_LIMIT)
++		goto over_limit;
++	/* Background threads must not consume admin reserves. */
++	if (current->flags & PF_KTHREAD)
++		goto over_limit;
++	/* Neither must interrupt contexts on behalf of the interrupted task. */
++	if (!in_task())
++		goto over_limit;
++	/* Capability checks are not safe with IRQs disabled. */
++	if (irqs_disabled())
++		goto over_limit;
++	/* Use the task's credentials, which filesystem overrides cannot change. */
++	if (has_capability_noaudit(current, CAP_SYS_RESOURCE))
++		return false;
 +
-+	if (ptdesc_test_kernel(pt)) {
-+		ptdesc_clear_kernel(pt);
-+		pagetable_free_kernel(pt);
-+	} else {
-+		__pagetable_free(pt);
-+	}
++over_limit:
++	pr_warn_ratelimited("folio:%p refcount:%d mapcount:%d mapping:%p index:%#lx reached refcount limit\n",
++			    folio, (int)ref_count, folio_mapcount(folio),
++			    folio_mapping(folio), folio->index);
++	return true;
 +}
++EXPORT_SYMBOL_GPL(folio_ref_count_over_limit_slowpath);
 +
- static inline void pagetable_dtor_free(struct ptdesc *ptdesc)
+ typedef void (*move_fn_t)(struct lruvec *lruvec, struct folio *folio);
+ 
+ static void lru_add(struct lruvec *lruvec, struct folio *folio)
+--- a/mm/huge_memory.c
++++ b/mm/huge_memory.c
+@@ -1630,6 +1630,7 @@ static vm_fault_t insert_pmd(struct vm_a
  {
- 	pagetable_dtor(ptdesc);
+ 	struct mm_struct *mm = vma->vm_mm;
+ 	pgtable_t pgtable = NULL;
++	vm_fault_t ret = VM_FAULT_NOPAGE;
+ 	spinlock_t *ptl;
+ 	pmd_t entry;
+ 
+@@ -1666,6 +1667,10 @@ static vm_fault_t insert_pmd(struct vm_a
+ 		if (is_huge_zero_folio(fop.folio)) {
+ 			entry = pmd_mkspecial(entry);
+ 		} else {
++			if (unlikely(folio_ref_count_over_limit(fop.folio))) {
++				ret = VM_FAULT_SIGBUS;
++				goto out_unlock;
++			}
+ 			folio_get(fop.folio);
+ 			folio_add_file_rmap_pmd(fop.folio, &fop.folio->page, vma);
+ 			add_mm_counter(mm, mm_counter_file(fop.folio), HPAGE_PMD_NR);
+@@ -1692,7 +1697,7 @@ out_unlock:
+ 	spin_unlock(ptl);
+ 	if (pgtable)
+ 		pte_free(mm, pgtable);
+-	return VM_FAULT_NOPAGE;
++	return ret;
+ }
+ 
+ /**
+@@ -1760,6 +1765,7 @@ static vm_fault_t insert_pud(struct vm_a
+ 		pud_t *pud, struct folio_or_pfn fop, pgprot_t prot, bool write)
+ {
+ 	struct mm_struct *mm = vma->vm_mm;
++	vm_fault_t ret = VM_FAULT_NOPAGE;
+ 	spinlock_t *ptl;
+ 	pud_t entry;
+ 
+@@ -1785,6 +1791,10 @@ static vm_fault_t insert_pud(struct vm_a
+ 	if (fop.is_folio) {
+ 		entry = folio_mk_pud(fop.folio, vma->vm_page_prot);
+ 
++		if (unlikely(folio_ref_count_over_limit(fop.folio))) {
++			ret = VM_FAULT_SIGBUS;
++			goto out_unlock;
++		}
+ 		folio_get(fop.folio);
+ 		folio_add_file_rmap_pud(fop.folio, &fop.folio->page, vma);
+ 		add_mm_counter(mm, mm_counter_file(fop.folio), HPAGE_PUD_NR);
+@@ -1800,7 +1810,7 @@ static vm_fault_t insert_pud(struct vm_a
+ 	update_mmu_cache_pud(vma, addr, pud);
+ out_unlock:
+ 	spin_unlock(ptl);
+-	return VM_FAULT_NOPAGE;
++	return ret;
+ }
+ 
+ /**
+@@ -2096,6 +2106,14 @@ int copy_huge_pud(struct vm_area_struct
+ 	if (page) {
+ 		struct folio *folio = page_folio(page);
+ 
++		if (unlikely(folio_ref_count_over_limit(folio))) {
++			/*
++			 * VM_MIXEDMAP may contain driver-inserted pages with no
++			 * fault handler to reconstruct the mapping.
++			 */
++			ret = (dst_vma->vm_flags & VM_MIXEDMAP) ? -ENOMEM : 0;
++			goto out_unlock;
++		}
+ 		folio_get(folio);
+ 		/*
+ 		 * TODO: once we support anonymous pages, use
+@@ -5238,6 +5256,16 @@ void remove_migration_pmd(struct page_vm
+ 	if (!(pvmw->pmd && !pvmw->pte))
+ 		return;
+ 
++	if (!folio_test_anon(folio) && unlikely(folio_ref_count_over_limit(folio))) {
++		/* Leave the file mapping absent so it can be faulted in. */
++		pmd_clear(pvmw->pmd);
++		if (arch_needs_pgtable_deposit())
++			zap_deposited_table(mm, pvmw->pmd);
++		update_hiwater_rss(mm);
++		add_mm_counter(mm, mm_counter_file(folio), -HPAGE_PMD_NR);
++		return;
++	}
++
+ 	entry = softleaf_from_pmd(*pvmw->pmd);
+ 	folio_get(folio);
+ 	pmde = folio_mk_pmd(folio, READ_ONCE(vma->vm_page_prot));
+--- a/mm/memory.c
++++ b/mm/memory.c
+@@ -1205,7 +1205,10 @@ static __always_inline void __copy_prese
+  * consecutive pages of the same folio by copying them as well.
+  *
+  * Returns -EAGAIN if one preallocated page is required to copy the next PTE.
+- * Otherwise, returns the number of copied PTEs (at least 1).
++ * Returns -ENOMEM if the file folio refcount is too high and the PTE must
++ * be copied.
++ * Returns -EHWPOISON if copying a page fails.
++ * Otherwise, returns the number of processed PTEs (at least 1).
+  */
+ static inline int
+ copy_present_ptes(struct vm_area_struct *dst_vma, struct vm_area_struct *src_vma,
+@@ -1223,6 +1226,20 @@ copy_present_ptes(struct vm_area_struct
+ 
+ 	folio = page_folio(page);
+ 
++	if (!folio_test_anon(folio) && unlikely(folio_ref_count_over_limit(folio))) {
++		/*
++		 * VM_MIXEDMAP may contain pages inserted by a driver at mmap
++		 * time, with no fault handler to restore a missing PTE.
++		 */
++		if (dst_vma->vm_flags & VM_MIXEDMAP)
++			return -ENOMEM;
++		if (userfaultfd_pte_rwp(dst_vma, pte))
++			return -ENOMEM;
++		/* Preserve uffd-wp protection when faulting the page back in. */
++		cond_install_uffd_wp_ptes(dst_vma, addr, dst_pte, pte, 1);
++		return 1;
++	}
++
+ 	/*
+ 	 * If we likely have to copy, just don't bother with batching. Make
+ 	 * sure that the common "small folio" case is as fast as possible
+@@ -1404,9 +1421,9 @@ again:
+ 		/*
+ 		 * If we need a pre-allocated page for this pte, drop the
+ 		 * locks, allocate, and try again.
+-		 * If copy failed due to hwpoison in source page, break out.
++		 * Other errors abort the copy after releasing the page table locks.
+ 		 */
+-		if (unlikely(ret == -EAGAIN || ret == -EHWPOISON))
++		if (unlikely(ret < 0))
+ 			break;
+ 		if (unlikely(prealloc)) {
+ 			/*
+@@ -1436,7 +1453,7 @@ again:
+ 			goto out;
+ 		}
+ 		entry.val = 0;
+-	} else if (ret == -EBUSY || unlikely(ret == -EHWPOISON)) {
++	} else if (ret == -EBUSY || ret == -ENOMEM || unlikely(ret == -EHWPOISON)) {
+ 		goto out;
+ 	} else if (ret ==  -EAGAIN) {
+ 		prealloc = folio_prealloc(src_mm, src_vma, addr, false);
+@@ -2510,6 +2527,8 @@ static int insert_page_into_pte_locked(s
+ 	if (unlikely(is_zero_folio(folio))) {
+ 		pteval = pte_mkspecial(pteval);
+ 	} else {
++		if (unlikely(folio_ref_count_over_limit(folio)))
++			return -EOVERFLOW;
+ 		folio_get(folio);
+ 		pteval = mk_pte(page, prot);
+ 		if (mkwrite) {
+@@ -5678,6 +5697,9 @@ vm_fault_t do_set_pmd(struct vm_fault *v
+ 	if (unlikely(folio_test_has_hwpoisoned(folio)))
+ 		return ret;
+ 
++	if (unlikely(folio_ref_count_over_limit(folio)))
++		return VM_FAULT_SIGBUS;
++
+ 	/*
+ 	 * Archs like ppc64 need additional space to store information
+ 	 * related to pte entry. Use the preallocated table for that.
+@@ -5732,6 +5754,9 @@ vm_fault_t do_set_pmd(struct vm_fault *v
+  * @page: The first page to create a PTE for.
+  * @nr: The number of PTEs to create.
+  * @addr: The first address to create a PTE for.
++ *
++ * For file mappings, the caller must check folio_ref_count_over_limit()
++ * before installing PTEs.
+  */
+ void set_pte_range(struct vm_fault *vmf, struct folio *folio,
+ 		struct page *page, unsigned int nr, unsigned long addr)
+@@ -5898,6 +5923,10 @@ fallback:
+ 		goto fallback;
+ 	}
+ 
++	if (!is_cow && unlikely(folio_ref_count_over_limit(folio))) {
++		ret = VM_FAULT_SIGBUS;
++		goto unlock;
++	}
+ 	folio_ref_add(folio, nr_pages - 1);
+ 	set_pte_range(vmf, folio, page, nr_pages, addr);
+ 	type = is_cow ? MM_ANONPAGES : mm_counter_file(folio);
+--- a/mm/migrate.c
++++ b/mm/migrate.c
+@@ -385,6 +385,17 @@ static bool remove_migration_pte(struct
+ 		    try_to_map_unused_to_zeropage(&pvmw, folio, old_pte, idx))
+ 			continue;
+ 
++		if (!folio_test_anon(folio) && !folio_test_hugetlb(folio) &&
++		    unlikely(folio_ref_count_over_limit(folio))) {
++			/* File contents remain available for a later fault. */
++			pte_clear(vma->vm_mm, pvmw.address, pvmw.pte);
++			cond_install_uffd_wp_ptes(vma, pvmw.address,
++						  pvmw.pte, old_pte, 1);
++			update_hiwater_rss(vma->vm_mm);
++			dec_mm_counter(vma->vm_mm, mm_counter_file(folio));
++			continue;
++		}
++
+ 		folio_get(folio);
+ 		new = folio_page(folio, idx);
+ 		pte = mk_pte(new, READ_ONCE(vma->vm_page_prot));
+--- a/mm/userfaultfd.c
++++ b/mm/userfaultfd.c
+@@ -400,6 +400,10 @@ static int mfill_atomic_install_pte(pmd_
+ 		goto out_unlock;
+ 
+ 	if (page_in_cache) {
++		if (unlikely(folio_ref_count_over_limit(folio))) {
++			ret = -ENOMEM;
++			goto out_unlock;
++		}
+ 		folio_add_file_rmap_pte(folio, page, dst_vma);
+ 	} else {
+ 		folio_add_new_anon_rmap(folio, dst_vma, dst_addr, RMAP_EXCLUSIVE);
 
 
