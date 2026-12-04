@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381237;
-	b=5UkkK3VaJ/IK8HTKMix6+glE6s1GRwngpGXf6ggVKL+tVwwqAzfPAwa82X/UDWFPJmm+
-	 oTChEYpor3J4DGT2RFuxxsoTsvNXJpJCSLn8ndPg6X8/874m02Eb3CEZKaKdChaC/yRT2
-	 5GJUWW9KgNTvycSdX6l2g0IhaKUpmGJntnO+GGnC0JegfeTrO5+BVJOTqNVdJr8EaZcFk
-	 dl27xlJ3TlSIrAmKcyot2V0WRFP57Fm+cc+ZCrFG/h2EQ3isz02yhQjVNVSjFhAcdDPq9
-	 9ROw2Ym/el7l4osIeXQQcGF2NRobABw8l+nnbQyVfUsU1+vBUGaHhHt7pGyLb20zm+w==
+	t=1796381239;
+	b=kxwnr5Sk02BE4HGuhBnsRjA8AL8/G19M1VXX+GF/Kvqn31GR/WZWVtg3173Z1PHW/kcI
+	 wWnw4j7AkytNZwHuC/JciEwlQiNUia5MVkUkcV81ommIg4MPWZbUoq9uDyAUe7EtMtMHz
+	 AZS8bBAavcMKek0mfZsCg4NQ5qzGZdCRpqXY0U6Y1QGXfTYSvwLCt5fjwK6/s0ZSuvFsg
+	 aAhFj0WJnPZ57E6Vu22LmF1W5tzL8urt4QRfVMbxQ/KUXaU+7Yq4Z+d8B0Md55M+mUfD9
+	 uKvxDB7tqz6YpKxGBNECQaspd8553BzVPrJrPU+oIDURbjxUP00G7haw9IUDfdOAbIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381237;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381239;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=SXXqaUo0e5rsU04AtlrxJokNhu/gdp1/ClfC5VfJdzY=;
-	b=AW32usXMz8bfUpA+vGpuoQMIJJq6fO9wPFca7GgzHYum7mBHzlVEHAuibi5AnXmsDlLZ
-	 M/Ny6cDMuYHVKhEw2FXDYQmVKlCxOhaaMJSewXP6vSdOV04VLlA7dqkft5k/OQKH3RiOJ
-	 Nm/X/rpQHGZW1EVqtkTqKW7HS+LBaAUo7D+RRGDS1iDs7FT8kRT2aArrJdViUcKojq+Xf
-	 zKZPPT0il/f0MaqhNMM05OW55eGi+QEbqD0tvQrtdufQjnSKh6XKSO38CRcVMni5aZRm+
-	 /PcjA2HB9X+eWvmE7VCMjxme9ryIlmIK5aftqsSh64yz7oguw0sVmfnxBUV/tyAmxFg==
+	bh=WoOEey7/R19FjF9r0CYr/ryPzccNiLTupRJ+o+vevWw=;
+	b=pDyaJ42ozsb00IpC3rN5aZy80GTIG0BNQJ1BVtAdAWOVzFJ97CPh8sUpj6Epc1P3WPqj
+	 3BOCUNDAw9e5iHU1W0LcOnq5c5Ju5zPx94tDwy+mdjdQIRMNaG88WHT/ZCHyTlocREUtl
+	 dsKLGWu4dxWRGQrwY0zXpBLHimzgO4qYPuUfaUvivlInOudffNs3vZneJ/sq188Vbk+Rq
+	 vpexm4dN+OPBUt7JL08etBBlj7VHeSofyi6l3IhETTghm+JLsma7n++pl80H7B4ezKre4
+	 O/eE2zpbafNtgY8CFG9P6iV1M38de9JgILmwFSCWJ4j39m19LzGuuVNH/+LuhaqIg0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=m7ivO1Yq;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="G+/96tb+";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66E60606A683;
-	Fri,  4 Dec 2026 10:47:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA188606A32D;
+	Fri,  4 Dec 2026 10:47:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=m7ivO1Yq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D26541F000C2;
-	Fri,  4 Dec 2026 10:47:16 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=G+/96tb+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CC7C1F000C2;
+	Fri,  4 Dec 2026 10:47:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381237;
-	bh=SXXqaUo0e5rsU04AtlrxJokNhu/gdp1/ClfC5VfJdzY=;
+	s=korg; t=1796381239;
+	bh=WoOEey7/R19FjF9r0CYr/ryPzccNiLTupRJ+o+vevWw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=m7ivO1YqjVIEmCjxVH1LXlwpkNlcJv30FLFVlFE2YNRyC2kytUhj3//90ocuBrqSV
-	 i5H5ZczIQwYAGC1Z1qNmk1OEr/9JnP5VPW+3Jm/OZshhtJSiCvq5F7Z8s/4Lcakz49
-	 8oaJr1b7uEyS4W94jwNurzYcorErd/D+7JH1eD4I=
+	b=G+/96tb+TFgcU2NwcyVYbf9R07D4GbndPeWPvsBz8GHZP3egXlGRWOH3TyR76JZBH
+	 2fN3pzf5nilk3bWQyeVQlMrXdp+G+wCAKXR7CLkg8ByMwRY3Q+edER3olhRaWbsapw
+	 yWcux5X1HnziHG4PYLyiL+Fz5+ey423nLWZFtxEA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Andy Chiu <tchiu@tenstorrent.com>,
-	Guobin Zhang <guobin.zhang@intel.com>,
+	Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>,
+	Jisheng Zhang <jszhang@kernel.org>,
 	Paul Walmsley <pjw@kernel.org>
-Subject: [PATCH 7.3 578/742] riscv: signal: protect regs->status RMW from concurrent preemption
-Date: Fri,  4 Dec 2026 19:07:22 +0900
-Message-ID: <20261204100650.489116450@linuxfoundation.org>
+Subject: [PATCH 7.3 579/742] riscv: unaligned: fix __setup handlers
+Date: Fri,  4 Dec 2026 19:07:23 +0900
+Message-ID: <20261204100650.516828653@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -68,172 +68,49 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Guobin Zhang <guobin.zhang@intel.com>
+From: Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>
 
-commit 018fe0700c569b50465b27d68deee7e9157e8e5f upstream.
+commit 27fc871b963183d9371cc838c1a543033d91357f upstream.
 
-__fstate_clean() performs a non-atomic read-modify-write (RMW) on
-task_pt_regs(current)->status to clear the FS bits. This RMW is
-unprotected - it runs with preemption enabled and IRQs on during
-signal delivery (setup_rt_frame -> fstate_save) and sigreturn
-(restore_fp_state -> fstate_restore).
+Returning -EINVAL from a __setup() callback cause invalid
+unaligned_scalar_speed= and unaligned_vector_speed=
+values to be treated as handled. obsolete_checksetup() treats any
+non-zero return value from setup_func() as success, so an unrecognized
+argument is silently accepted instead of being reported as an unknown
+boot option.
 
-If a reschedule IPI or timer interrupt triggers preemption between
-the load and store of this RMW, __switch_to_vector() calls
-riscv_v_vstate_set_restore() which modifies the VS bits of the
-same regs->status. When the preempted task resumes, it stores back
-the stale value captured before preemption, overwriting the VS
-update and restoring VS=DIRTY while TIF_RISCV_V_DEFER_RESTORE
-remains set - a combination that should never occur and leads to
-vector state corruption.
+__setup() handlers return 0 on failure.
 
-The race window:
-
-  __fstate_clean (signal path)      set_restore (schedule path)
-  -----------------------------     -----------------------------
-  ld  a0, regs->status  // VS=DIRTY, FS=DIRTY
-                                     <- preempted (reschedule IPI)
-                                     regs->status VS = INITIAL
-                                     set TIF_RISCV_V_DEFER_RESTORE
-                                     <- resumed
-  andi a0, ~FS
-  ori  a0, FS_CLEAN     // stale a0 still has VS=DIRTY
-  sd   a0, regs->status // overwrites VS=INITIAL with VS=DIRTY
-  -> result: VS=DIRTY + DEFER -> ANOMALY
-
-Fix by adding preempt_disable/enable in fstate_save() and
-fstate_restore(), which covers the RMW in __fstate_clean(), and
-around the RMW in fstate_off(). Add fstate_{save,restore}_preempt_off()
-for code that already runs with preemption disabled (the scheduler and
-kernel_mode_fpu).
-
-riscv_v_vstate_set_restore() has the identical hazard: it is called
-from __restore_v_state() (sigreturn path) with preemption enabled, and
-it can race the same way against the scheduler's own call to
-riscv_v_vstate_set_restore() for the same task in __switch_to_vector().
-Wrap that call site with preempt_disable/enable as well.
-
-Add WARN_ON_ONCE(preemptible()) to riscv_v_vstate_restore()
-to catch any future unprotected callers at development time.
-
-Suggested-by: Andy Chiu <tchiu@tenstorrent.com>
-Signed-off-by: Guobin Zhang <guobin.zhang@intel.com>
-Reviewed-by: Andy Chiu <tchiu@tenstorrent.com>
-Link: https://patch.msgid.link/20261020-vector_fpu_regs_status_rmw_fix-v2-1-474a59155e96@intel.com
+Fixes: aecb09e091dc ("riscv: Add parameter for skipping access speed tests")
+Signed-off-by: Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>
+Reviewed-by: Jisheng Zhang <jszhang@kernel.org>
+Link: https://patch.msgid.link/20261111-fix-riscv-unaligned-v1-1-0722514fc1e4@mobileye.com
 Cc: stable@vger.kernel.org
 Signed-off-by: Paul Walmsley <pjw@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/riscv/include/asm/switch_to.h  |   30 ++++++++++++++++++++++++------
- arch/riscv/include/asm/vector.h     |    2 ++
- arch/riscv/kernel/kernel_mode_fpu.c |    4 ++--
- arch/riscv/kernel/signal.c          |    2 ++
- 4 files changed, 30 insertions(+), 8 deletions(-)
+ arch/riscv/kernel/unaligned_access_speed.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
---- a/arch/riscv/include/asm/switch_to.h
-+++ b/arch/riscv/include/asm/switch_to.h
-@@ -28,11 +28,13 @@ static inline void __fstate_clean(struct
- static inline void fstate_off(struct task_struct *task,
- 			      struct pt_regs *regs)
- {
-+	preempt_disable();
- 	regs->status = (regs->status & ~SR_FS) | SR_FS_OFF;
-+	preempt_enable();
- }
+--- a/arch/riscv/kernel/unaligned_access_speed.c
++++ b/arch/riscv/kernel/unaligned_access_speed.c
+@@ -322,7 +322,7 @@ static int __init set_unaligned_scalar_s
+ 	else if (!strcmp(str, speed_str[RISCV_HWPROBE_MISALIGNED_SCALAR_UNSUPPORTED]))
+ 		unaligned_scalar_speed_param = RISCV_HWPROBE_MISALIGNED_SCALAR_UNSUPPORTED;
+ 	else
+-		return -EINVAL;
++		return 0;
  
--static inline void fstate_save(struct task_struct *task,
--			       struct pt_regs *regs)
-+static inline void fstate_save_preempt_off(struct task_struct *task,
-+					   struct pt_regs *regs)
- {
- 	if ((regs->status & SR_FS) == SR_FS_DIRTY) {
- 		__fstate_save(task);
-@@ -40,8 +42,8 @@ static inline void fstate_save(struct ta
- 	}
+ 	return 1;
  }
+@@ -337,7 +337,7 @@ static int __init set_unaligned_vector_s
+ 	else if (!strcmp(str, speed_str[RISCV_HWPROBE_MISALIGNED_VECTOR_UNSUPPORTED]))
+ 		unaligned_vector_speed_param = RISCV_HWPROBE_MISALIGNED_VECTOR_UNSUPPORTED;
+ 	else
+-		return -EINVAL;
++		return 0;
  
--static inline void fstate_restore(struct task_struct *task,
--				  struct pt_regs *regs)
-+static inline void fstate_restore_preempt_off(struct task_struct *task,
-+					      struct pt_regs *regs)
- {
- 	if ((regs->status & SR_FS) != SR_FS_OFF) {
- 		__fstate_restore(task);
-@@ -49,14 +51,30 @@ static inline void fstate_restore(struct
- 	}
+ 	return 1;
  }
- 
-+static inline void fstate_save(struct task_struct *task,
-+			       struct pt_regs *regs)
-+{
-+	preempt_disable();
-+	fstate_save_preempt_off(task, regs);
-+	preempt_enable();
-+}
-+
-+static inline void fstate_restore(struct task_struct *task,
-+				  struct pt_regs *regs)
-+{
-+	preempt_disable();
-+	fstate_restore_preempt_off(task, regs);
-+	preempt_enable();
-+}
-+
- static inline void __switch_to_fpu(struct task_struct *prev,
- 				   struct task_struct *next)
- {
- 	struct pt_regs *regs;
- 
- 	regs = task_pt_regs(prev);
--	fstate_save(prev, regs);
--	fstate_restore(next, task_pt_regs(next));
-+	fstate_save_preempt_off(prev, regs);
-+	fstate_restore_preempt_off(next, task_pt_regs(next));
- }
- 
- static __always_inline bool has_fpu(void)
---- a/arch/riscv/include/asm/vector.h
-+++ b/arch/riscv/include/asm/vector.h
-@@ -320,6 +320,8 @@ static inline void riscv_v_vstate_save(s
- static inline void riscv_v_vstate_restore(struct __riscv_v_ext_state *vstate,
- 					  struct pt_regs *regs)
- {
-+	WARN_ON_ONCE(preemptible());
-+
- 	if (riscv_v_vstate_query(regs)) {
- 		__riscv_v_vstate_restore(vstate, vstate->datap);
- 		__riscv_v_vstate_clean(regs);
---- a/arch/riscv/kernel/kernel_mode_fpu.c
-+++ b/arch/riscv/kernel/kernel_mode_fpu.c
-@@ -14,7 +14,7 @@
- void kernel_fpu_begin(void)
- {
- 	preempt_disable();
--	fstate_save(current, task_pt_regs(current));
-+	fstate_save_preempt_off(current, task_pt_regs(current));
- 	csr_set(CSR_SSTATUS, SR_FS);
- }
- EXPORT_SYMBOL_GPL(kernel_fpu_begin);
-@@ -22,7 +22,7 @@ EXPORT_SYMBOL_GPL(kernel_fpu_begin);
- void kernel_fpu_end(void)
- {
- 	csr_clear(CSR_SSTATUS, SR_FS);
--	fstate_restore(current, task_pt_regs(current));
-+	fstate_restore_preempt_off(current, task_pt_regs(current));
- 	preempt_enable();
- }
- EXPORT_SYMBOL_GPL(kernel_fpu_end);
---- a/arch/riscv/kernel/signal.c
-+++ b/arch/riscv/kernel/signal.c
-@@ -123,7 +123,9 @@ static long __restore_v_state(struct pt_
- 	 * to avoid getting the vstate incorrectly clobbered by the
- 	 *  discarded vector state.
- 	 */
-+	preempt_disable();
- 	riscv_v_vstate_set_restore(current, regs);
-+	preempt_enable();
- 
- 	/* Copy everything of __sc_riscv_v_state except datap. */
- 	err = __copy_from_user(&current->thread.vstate, &state->v_state,
 
 
