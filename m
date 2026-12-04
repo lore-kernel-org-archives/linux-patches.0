@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382664;
-	b=rTyXlgkcqldlxs6/T38HxUXT5Xuk1w67FLUntJBGUt75lqyxapCIUVHdkFf192/231zD
-	 ngE54xrzFvba8K8DL8mP13CEEy5Hhf8ixMJ8nR6ElKwgLkwthHjG1uw1XKqjKSkqajTJb
-	 WSH8tWRRxK+U95DL7ej+07kqzE6unCirj/trBE8/hbHNwvpvv4+BuNJrLIf4KRIakBDFj
-	 +qoIT7y7x5v/BeWBTF3nKV2bBA5fqJiB5r6r49tlxpOY/EFKuKZeqXEdruCvqBLOgKZPc
-	 dz6yGWPx+UuMPYiX2beLCf364S5FlpbDYzX7TWmplesy1U/3JeQhiDGB/k76cUQyCVA==
+	t=1796382667;
+	b=DzH7ak6W/D9nNniyso3CPNirSUkN3E6t0xG8gEZ660FFFkw+KfTHECAUNtN6u/So2bEH
+	 uNoE1n0mU75a2bgtwdrdfCxRPZYtPi1XI/fJmyZmgNIRiEb9EHo/qc5AK1NPvVKS4ag4f
+	 Joxs9m1KOnQzUnXGoXhb44G+OXeAgE4KgQdKk3QDlJDzbqP4VTt8qm6w0dYri5gYycUu+
+	 fmx0f3wYlb61huKrRuKhFTbFMvuAitZpFLT9gnq4A1vkSQ1MbwPHbzw7dqo679aBRXq0r
+	 zpoPakCYdRiwip0cvfyVaSwY4a8lBhi9Af9BPByAn4N5msuBkWY7/v5ULbZ1P7Z4AZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382664;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382667;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=OSgCYjiHn6hnHNuqsO5AIEmt8tQycISwmojGZzcQRBw=;
-	b=qdHOWTylFVUxdi0LeHxKHuPq3f2Ve1h6+aOpAvjXtiuspUanV7eELIzKoTYrVsEABJaE
-	 dhZgcy6IOVwXQuMxr/nKYn9UndYCeDoowyLeY0z0DoxQEHAa7gDUpF+3QPECPi1AQgcZh
-	 +Kh2y0h5FTro5IKR56E8trd61EDVhGT9l6iek57NS13quiYXmrcwxLFCLGRBmNjM7m5p8
-	 z6rseR3GVcr8c8O8HOXNUzVhuhkQx7f+3GKovV+DJUYymnWnVK01yeokRQrWItCiO+fnu
-	 oOwGHzcrZ1rM5G5Oz5F1u26pH8WoMj48mWj6VfbTURgFvKkh+Kwc0v1uiFYpWeINZBw==
+	bh=G24g47886noGaopN/CSIysyxxC+t/MOEpXXQ/9TcRCU=;
+	b=fZIluLdCSqpSaGDxpkYsAtNf1zMnqG5BqsFRNcx+v5CyLYkfoGq7FdHwWabhIxOF1TDi
+	 n+C+SJZ9i1yvNm1IPP2TQpLZuNMSaoaWH5oJdzLhMHCE77eU+sQreZBOlIoMB6lhdIOM3
+	 jG62FnuXck8TNTAG1EtO1kfuAlEM5320Yd/gzA2RIgTP5tBBc4ytEaj1AVELTHVbrp9KE
+	 jRKJmfhjDSgVdRRT9ZQRJFdHG6DxBVVcUDQoGjzkhnl1bNSsQMeQFXPrSzqtk7/xB2bB/
+	 Uzjc+aeP8qI2XMykkz4TFDHWVbsc1kBM+yV5jWZxI2z11XIwcH2CI6KIWuLASfewgww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QAJSCJMu;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Hwc0hX1F;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 872F1606A32D;
-	Fri,  4 Dec 2026 11:11:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA419606A334;
+	Fri,  4 Dec 2026 11:11:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QAJSCJMu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D9D8D1F00931;
-	Fri,  4 Dec 2026 11:11:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Hwc0hX1F
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34D441F00897;
+	Fri,  4 Dec 2026 11:11:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382664;
-	bh=OSgCYjiHn6hnHNuqsO5AIEmt8tQycISwmojGZzcQRBw=;
+	s=korg; t=1796382666;
+	bh=G24g47886noGaopN/CSIysyxxC+t/MOEpXXQ/9TcRCU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QAJSCJMuaRGnojiX4VDT1s4spcKa/EuJZxsodPWf1Oo2iS25cxJKMoirq+WgWzMy/
-	 uMRxOmrSIilWJMg4IAFA0+sf+xleEfbUnEY/GYUh+S8RVJUUtvGJgf5IulR4SVAoTc
-	 ShVQPMTc+/kNB6SYHjTmktern2lURCxkfSCppP8M=
+	b=Hwc0hX1FSjff9gqjA+N3HsJcY0p7Vu79bHvAfehzRqXhGrhQOlmkBT2S8TQcy2AF+
+	 NaUv1LfbHouzbHDmlCWrG0l85jQ0ya+7I2priZYvuPIuueuRKEA4zQFSPtuv1Qc0WG
+	 YVTw/JDM9FCGZyWe4zBUzTou17hAfn3JxSV+gIg8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Nathan Chancellor <nathan@kernel.org>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Jakub Kicinski <kuba@kernel.org>
-Subject: [PATCH 6.18 552/703] net: microchip: encx24j600: Avoid unsequenced accesses to jiffies in encx24j600_tx()
-Date: Fri,  4 Dec 2026 19:07:31 +0900
-Message-ID: <20261204100642.465386703@linuxfoundation.org>
+	Eric Dumazet <edumazet@kernel.org>,
+	Ilya Maximets <i.maximets@ovn.org>,
+	Aaron Conole <aconole@redhat.com>,
+	Justin Iurman <justin.iurman@gmail.com>,
+	Paolo Abeni <pabeni@redhat.com>
+Subject: [PATCH 6.18 553/703] net: openvswitch: use skb_set_transport_header_careful() in parse_ipv6hdr()
+Date: Fri,  4 Dec 2026 19:07:32 +0900
+Message-ID: <20261204100642.490246754@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -68,54 +70,56 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Nathan Chancellor <nathan@kernel.org>
+From: Eric Dumazet <edumazet@kernel.org>
 
-commit 5ec918f8d66a0311c52cc767ade67e7019beb176 upstream.
+commit b9b77e2430032c21cc82b7da3a0bc0d8e74e6c26 upstream.
 
-After a recent improvement in clang to warn on unsequenced accesses to
-volatile variables [1], an instance appears in encx24j600_tx(), which
-can break the build with CONFIG_WERROR=y / W=e:
+skb->transport_header is a 16-bit offset from skb->head, and U16_MAX is
+reserved as the "not set" value. skb_set_transport_header() silently
+truncates an offset that does not fit.
 
-  drivers/net/ethernet/microchip/encx24j600.c:898:14: error: unsequenced accesses to volatile qualified 'jiffies' [-Werror,-Wunsequenced]
-    898 |                   jiffies, jiffies - dev_trans_start(dev));
-        |                   ~~~~~~~  ^
+parse_ipv6hdr() stores the payload offset found by ipv6_find_hdr(),
+which depends on the extension headers found in the packet. Should the
+value be truncated, key_extract_l3l4() would parse the L4 header at the
+wrong place.
 
-Per C11 5.1.2.3.2, accessing a volatile object is a side effect. Per C11
-6.5.2, unsequenced side effects on the same scalar object are undefined
-behavior. Per C11 6.5.2.2.10/12, the evaluation of arguments in a
-function call is indeterminately sequenced, meaning any side effects in
-the arguments are unsequenced.
+Since commit 3744b0964d52 ("ipv6: Implement limits on extension header
+parsing") a single chain is bounded to IP6_MAX_EXT_HDRS_CNT headers
+(24576 bytes), so this needs a large skb->data - skb->head on top of it,
+for instance after several nested decapsulations, each of them possibly
+pulling its own extension header chain. No reproducer was written,
+this is hardening.
 
-Add a local variable to hold the value of jiffies before the function
-call so that there are no unsequenced side effects, clearing up the
-warning.
+Use skb_set_transport_header_careful() and return -EPROTO if the offset
+can not be stored. As for other ipv6_find_hdr() failures, the caller
+then sets the transport header to the network header and does not
+parse L4. While at it, use payload_ofs directly, since
+nh_ofs + nh_len == payload_ofs.
 
+Fixes: 1a37e412a022 ("net: Use 16bits for *_headers fields of struct skbuff")
 Cc: stable@vger.kernel.org
-Fixes: 04fbfce7a222 ("net: Microchip encx24j600 driver")
-Closes: https://github.com/ClangBuiltLinux/linux/issues/2196
-Link: https://github.com/llvm/llvm-project/commit/955715460eaf9188c241c74750637fc82dfcc423 [1]
-Signed-off-by: Nathan Chancellor <nathan@kernel.org>
-Reviewed-by: Andrew Lunn <andrew@lunn.ch>
-Link: https://patch.msgid.link/20261114-encx24j600-wunsequenced-v1-1-c978fc36cacd@kernel.org
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Eric Dumazet <edumazet@kernel.org>
+Reviewed-by: Ilya Maximets <i.maximets@ovn.org>
+Reviewed-by: Aaron Conole <aconole@redhat.com>
+Link: https://patch.msgid.link/20261113124625.4010206-4-edumazet@kernel.org
+Reviewed-by: Justin Iurman <justin.iurman@gmail.com>
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/net/ethernet/microchip/encx24j600.c |    3 ++-
+ net/openvswitch/flow.c |    3 ++-
  1 file changed, 2 insertions(+), 1 deletion(-)
 
---- a/drivers/net/ethernet/microchip/encx24j600.c
-+++ b/drivers/net/ethernet/microchip/encx24j600.c
-@@ -893,9 +893,10 @@ static netdev_tx_t encx24j600_tx(struct
- static void encx24j600_tx_timeout(struct net_device *dev, unsigned int txqueue)
- {
- 	struct encx24j600_priv *priv = netdev_priv(dev);
-+	unsigned long j = jiffies;
+--- a/net/openvswitch/flow.c
++++ b/net/openvswitch/flow.c
+@@ -439,7 +439,8 @@ static int parse_ipv6hdr(struct sk_buff
+ 		return -EPROTO;
  
- 	netif_err(priv, tx_err, dev, "TX timeout at %ld, latency %ld\n",
--		  jiffies, jiffies - dev_trans_start(dev));
-+		  j, j - dev_trans_start(dev));
- 
- 	dev->stats.tx_errors++;
- 	netif_wake_queue(dev);
+ 	nh_len = payload_ofs - nh_ofs;
+-	skb_set_transport_header(skb, nh_ofs + nh_len);
++	if (unlikely(!skb_set_transport_header_careful(skb, payload_ofs)))
++		return -EPROTO;
+ 	key->ip.proto = nexthdr;
+ 	return nh_len;
+ }
 
 
