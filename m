@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382776;
-	b=NNWgA+17DZpEJRAXhidlv55u3gA+G6FeELgDYOf+Ltcqp/3KEX65rqSVDNDuNzySpXSy
-	 fJtonf1PDGOG5u6CX3ztbH+6iW0/fiP96v3YKTZeExPPikLweF8QDioSf/2yOxJmE1m2o
-	 K2kD61nw+OSzBHIG6QidSlqhB4q4z25SO6mj48PkdeD5tWYp3z5UQCB8k0iQBUljzLKYl
-	 +lAXpvk98mrTdvXrYMvPXVJZ2LVtSmuvgAWqhV/+ToQM5gb1O+ahOI4GXy8vjdNVAc1tQ
-	 waFui98w0iBaUOPVc519LO3+eAQCqAA814WYgm0WMuYVB0rInITW5Q9fu5I7jOJbJIQ==
+	t=1796382779;
+	b=uTbIyHXXCTHiDFx510ckfsrMMIlczUTawfLhR+eKSAkfBdPecNHgpjvn/gIAl5cHx7M/
+	 xnNpG/Ffy7Alxw40DSluYI290dROWNVHRwbs2zIwxvhLz5zzUAma3OaUaE7CNXJ1xplH3
+	 pxrwUUjdl/DM8JMb9DDqrghhcz0L/fr3hBQVEYI/OOYiFyF1IrAbhW20utWT254hBjCFa
+	 erqjIaRQEktK8V9Ls2gNcIU/nmRsGM1Uzcr57FBfW1LNzvqTV0I1MIuceU+JAiEMnrvsj
+	 Wbt4nQP8316bkuiQy2H3PkruMFsv7fWCEl/pOpVCyzo55tl0ooRVA8r1ldwTMDTuufQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382776;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382779;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=2CO4n+tv61PWs2ibJ6mQ0UCS8TvFnkaS+zGKEyFMOTE=;
-	b=Q6A2A5PH5VaqDJ49exNgsau2vc1E+UAG0r2PVvUQ6vzRDrlSqpN6nstqTC+MbTzM2sEV
-	 AL8+ZR30Yme1rmqwYCRIvBhHO4ps5PwTKfx5O4vbIBAbrk3Ud4lm0ff4F4Y2nF0UDckQ9
-	 Dg6Vtke525Vm2KhUO3AlC41+PMG+ZQILNi16hRZlrO8EdRnBJjY/OJCli6trccfY7ZytG
-	 y9xI/yOokkZVuge9yf/untvsaJq8ZuIGShCtTfYH27rYBUXM0rSKjheLloMAwkGvSPo1Q
-	 UoDmO/Drbo/7o16gx8sXmCwDpoeAAnndsIG0//ZowyaxdMTSIA2GqBf6BjzgQB822tg==
+	bh=F1rmanGDeucmQD/tMvc+vTgFvQvdE/YRilN3Ej7CV+4=;
+	b=YWQ0LkZp/CnNSQQmyPjE1xVdDekflsGS+a6LkLJVkMAlE63m3iPTU97Iyw91bOzEJRBK
+	 k/p6jd6O5kdBQxvBU99XayoLIyG4ULLdlD/BOPdZGwFFqXUOmv7hia8twhlayA85qxduq
+	 3ez426AP52YIPHDbItgmaII38BE+HVaWJQ3htmgOw6rJ24oyaERAMYe42mlUoQEDIDJ6s
+	 CQRzx4oPwzjScu6XxaPT9eRl9KNLWMq/VN+h6VqIo16qjVVPjGicrJ/2CvZJ4X8vVSgtq
+	 ySu/fPQJZKyMxvSwjxIxiVz3czSYoN8uIN1qHnqQg1pHze9Q6IO9KYgFmgQibSxL6dQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0o2Kw3e1;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FoHRulXu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42960606A32C;
-	Fri,  4 Dec 2026 11:12:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DC98606A32D;
+	Fri,  4 Dec 2026 11:12:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0o2Kw3e1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 516911F000C2;
-	Fri,  4 Dec 2026 11:12:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FoHRulXu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C5931F000CE;
+	Fri,  4 Dec 2026 11:12:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382775;
-	bh=2CO4n+tv61PWs2ibJ6mQ0UCS8TvFnkaS+zGKEyFMOTE=;
+	s=korg; t=1796382778;
+	bh=F1rmanGDeucmQD/tMvc+vTgFvQvdE/YRilN3Ej7CV+4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=0o2Kw3e17Ma8AxbbSE22W8alWgrOUlWgCtEkwV/kZTPp0PFt/wzJTUszLMdDgu8eW
-	 rM8TKLzfIjQzqlIY/f/gws9c8EspJ404LCcqmP9H0W1hCNXpv8r7Ejj5xxHRiTtwWO
-	 SNqLwiU/rMfclflWYrb7M403slLOPe15dUQxoXfY=
+	b=FoHRulXuszIlTGdAF6DBSx8sFSfcPIVZJlXsxxOpu6E6YxU7yiZO0bNP6abVYAjPH
+	 n5Sos1YliXdJJaLoLqpqyR7Cdf2KXYejVIzPjkL16F8Bif7c+KuI8HPiiVZRZTaMg/
+	 457DGWZeLleAogfzfnCpdihcR1Snao4cE0OEYUhQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Bernard Pidoux <bernard.f6bvp@gmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 597/703] netrom: clear the choke flag on frames sent again
-Date: Fri,  4 Dec 2026 19:08:16 +0900
-Message-ID: <20261204100643.629855692@linuxfoundation.org>
+Subject: [PATCH 6.18 598/703] netrom: bound the resequencing queue while we are busy
+Date: Fri,  4 Dec 2026 19:08:17 +0900
+Message-ID: <20261204100643.654490347@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -69,67 +69,83 @@ Content-Transfer-Encoding: 8bit
 
 From: Bernard Pidoux <bernard.f6bvp@gmail.com>
 
-nr_send_iframe() and nr_send_nak_frame() set NR_CHOKE_FLAG in the
-transport header when we are busy, but never clear it. Both work on a
-clone of the frame kept on the ack queue, so the flag lands in the data
-shared with that frame and stays there.
+In state 3, an INFO frame that arrives while we are busy
+(NR_COND_OWN_RX_BUSY) is put on the resequencing queue and nothing
+else is done: no check of N(S) against the receive window and no check
+for a copy already there. The queue is only sorted out once we are no
+longer busy.
 
-When such a frame is sent again, on T1 or after a NAK, it still carries
-the choke flag although we are no longer busy. The peer then stops
-sending to us again, until its own T4 runs out (180 s by default) or
-until we send something else.
+A peer that keeps sending while we have set the choke flag, or that
+sends the same frames again on its own timer, therefore makes the
+queue grow without limit. These buffers are not charged to the socket,
+so the receive buffer limit does not stop it either, and they stay
+until the circuit is closed or the frames can be delivered.
 
-Set or clear the flag on every send, as is already done for N(S) and
-N(R). The copy that goes on the air is made by nr_route_frame() or
-nr_loopback_queue(), so no frame in flight shares the data.
+Keep a frame that arrives while we are busy only if it is inside the
+receive window and not already on the queue. Frames outside the window
+were dropped later anyway, and a copy of a frame we already hold
+brings nothing, so nothing that can be delivered is lost. The queue is
+now bounded by the window size.
 
 Tested on two QEMU guests (6.12.94, KASAN, lockdep) linked by KISS: A
-speaks NET/ROM itself and fills the receive buffer of a socket on B, B
-sends m1 while busy, then reads its data; m1 is sent again on T1 and
-after a NAK.
+speaks NET/ROM itself, makes a socket on B busy, then ignores the
+choke flag and sends twice 3000 INFO frames of 20 bytes (N(S) outside
+the window, and one in ten a copy of a frame inside it). Active
+skbuff_head_cache objects on B:
 
-  before: m1 sent again twice, both times with the choke flag
-  after:  m1 sent again twice, without the choke flag
+  before: 732, 3780 after the first 3000 frames, 6785 after the second
+  after:  720,  791 after the first 3000 frames, 1100 after the second
+
+In both cases the application on B reads the same data afterwards, and
+there is no KASAN, lockdep or WARN report.
 
 Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Signed-off-by: Bernard Pidoux <bernard.f6bvp@gmail.com>
 Assisted-by: Claude:claude-opus-5-5
-(cherry picked from commit af2fe5949ad00457409fc61041feed48b3194896)
+(cherry picked from commit 953622a061da21812307406fc171fbd8ac8c5809)
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/netrom/nr_out.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ net/netrom/nr_in.c | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
 
-diff --git a/net/netrom/nr_out.c b/net/netrom/nr_out.c
-index 1c6b4386c86b4..d692cf8278243 100644
---- a/net/netrom/nr_out.c
-+++ b/net/netrom/nr_out.c
-@@ -105,8 +105,16 @@ static void nr_send_iframe(struct sock *sk, struct sk_buff *skb)
- 	skb->data[2] = nr->vs;
- 	skb->data[3] = nr->vr;
+diff --git a/net/netrom/nr_in.c b/net/netrom/nr_in.c
+index 805881e5d6c01..f4f5b5fba15b3 100644
+--- a/net/netrom/nr_in.c
++++ b/net/netrom/nr_in.c
+@@ -182,6 +182,16 @@ static int nr_state2_machine(struct sock *sk, struct sk_buff *skb,
+ 	return 0;
+ }
  
-+	/*
-+	 * skb is a clone: its data is shared with the frame kept on the
-+	 * ack queue, which is sent again on T1 or a NAK. Set or clear the
-+	 * choke flag on every send, so that a frame first sent while we
-+	 * were busy does not carry the flag on every later copy.
-+	 */
- 	if (nr->condition & NR_COND_OWN_RX_BUSY)
- 		skb->data[4] |= NR_CHOKE_FLAG;
-+	else
-+		skb->data[4] &= ~NR_CHOKE_FLAG;
- 
- 	nr_start_idletimer(sk);
- 
-@@ -129,6 +137,8 @@ void nr_send_nak_frame(struct sock *sk)
- 
- 	if (nr->condition & NR_COND_OWN_RX_BUSY)
- 		skbn->data[4] |= NR_CHOKE_FLAG;
-+	else
-+		skbn->data[4] &= ~NR_CHOKE_FLAG;
- 
- 	nr_transmit_buffer(sk, skbn);
- 
++static bool nr_reseq_has_ns(struct nr_sock *nrom, unsigned short ns)
++{
++	struct sk_buff *skb;
++
++	skb_queue_walk(&nrom->reseq_queue, skb)
++		if (skb->data[17] == ns)
++			return true;
++	return false;
++}
++
+ /*
+  * State machine for state 3, Connected State.
+  * The handling of the timer(s) is in file nr_timer.c
+@@ -266,6 +276,16 @@ static int nr_state3_machine(struct sock *sk, struct sk_buff *skb, int frametype
+ 				}
+ 			}
+ 		}
++		/*
++		 * While we are busy the frames are only kept for later.
++		 * Keep the ones inside the window that we do not hold
++		 * already, so that a peer that does not stop sending
++		 * cannot make the queue grow without limit.
++		 */
++		ns = skb->data[17];
++		if ((nrom->condition & NR_COND_OWN_RX_BUSY) &&
++		    (!nr_in_rx_window(sk, ns) || nr_reseq_has_ns(nrom, ns)))
++			break;
+ 		queued = 1;
+ 		skb_queue_head(&nrom->reseq_queue, skb);
+ 		if (nrom->condition & NR_COND_OWN_RX_BUSY)
 -- 
 2.53.0
 
