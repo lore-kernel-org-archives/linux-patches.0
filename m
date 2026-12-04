@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383307;
-	b=0JzlH7Z4Om1IMf4WZZ8HrIiKJC2femlgVrKwgWrBYlTguoNC6L5aCBvmuFsR0pS97tvb
-	 ZKUwX85HvpWfYvK+V8H7f6km58Qink8cWV5lveliWVb9qpiJYeR2tioCQQkN3gnheTyVF
-	 LkDGq+AKNc3HdEZsquBFKX3lN87CZ6WGrA3gYnBjl4TcKbwCrdeCGSp9ImjNvVyGJQS8c
-	 oCzFAy/j59l8WGPgQXJG6W+qKFpcQPTY4QAuxY9FQRALiK1mc4cdK3KXXvyjgit3glpR2
-	 TatsB3i+oox6MXgtPsJBi7Y7NBcz2/maiev+RgitELWArckz+6Vp2c2VDU37RZwZEyg==
+	t=1796383309;
+	b=YtmOnVjHXhdHa5AhnOyZqDW6XwrZrhD2OHtGqLvlwDI52cPG6ZiH3ULYoVv4MiMBNT6c
+	 jNqycVa2DlWcI0oRjLGsp7A9/4dnazn/6HrOI9Nd1+xxEG1C9+xuW90XdzCgEPvJfZzEq
+	 Wy6OEeSd4z6aNORjGQoEhBVEJhl2Q7qAPLVj8nR2J3oAYbcrRp83dGnkT9enHpANOyvpt
+	 EUfJ8Ge682uJzhMur5C2kH/MOrWijw6t4WmxFG/odEjhCfPYRu5sEVfAlCcmkAMT7b8hY
+	 8fSx60ywt/XuPcz0eq8PsQT48xHGCVyH2GMl2LQDP0BJLWlatVTaFk1VUzXDwymnAxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383307;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383309;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=iY0/dgvHVMZg9XKzTovKfmr2bOtuiFcfmID68sTYKxM=;
-	b=MBddmicJzmyZlmPMvVKQkcuhfvlq20qleE88QjWArno4XkK4X0+Bir/f+5lddrAVoiF8
-	 asIP52GQo2H47tsZMGJNTAeKSXOpnG56XpGalZrasrSyxTqKX25uPuKnvuTNby3p5775M
-	 FSU3AzHJek9iLHBXpekbPJGKMqnsjHNtnQzECBJz2OjTW85GElgl6ot2Uuc9NoIW8RKk0
-	 k1YOGtFicTDAO1GdRlqVjiCP3j22EMy3HttZTY/DnqocEBj2NfJmwbPhrioyyUIEZpsyZ
-	 n7AgSE88ikTAleNECVYUBbWf5I67SLg6eZN4cp+Iz2CixXTU7ukTKTspUKnL4BQtCcA==
+	bh=XzkuXa/7gGA9m8wE3vRmPX477ZbhVCkLkrcPlHFCpv4=;
+	b=fEqRa1GEol9JE/U6aCdapqKckck9YwXYWohotoVQsvHPaozbxZhFds4E3nHVtnqWXjbt
+	 WvBsFAeacnKxaCbkUjpRT1NpVPI7mCE3YAMymWAzCoqby2mZNRdcusK+7L670z8xvVBzN
+	 2mt26It2aguxDpDUzO8aTHaZ4vCoRUoUQYMgenLPArrJaFDuuJUF98s1PoE3yC20wTMY9
+	 Olgw1c9tjGxZhgkpuDdGvUAb4nvRrqMJ3qFSzMGaHd9sCNp9tw6YaVp8CDekRpGn40vYa
+	 0SSyuIkoeZwxXJcuFeoh5Y0IOhO/PVL9jijec1BH5IxytlJCnBcyWyllYnIgfBw88rg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=R3bQNFEr;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ttQMRpjP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6167C606A32C;
-	Fri,  4 Dec 2026 11:21:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B57D2606A33D;
+	Fri,  4 Dec 2026 11:21:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=R3bQNFEr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE91B1F000C2;
-	Fri,  4 Dec 2026 11:21:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ttQMRpjP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A9191F000C2;
+	Fri,  4 Dec 2026 11:21:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383307;
-	bh=iY0/dgvHVMZg9XKzTovKfmr2bOtuiFcfmID68sTYKxM=;
+	s=korg; t=1796383309;
+	bh=XzkuXa/7gGA9m8wE3vRmPX477ZbhVCkLkrcPlHFCpv4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=R3bQNFErYW3wA7e95qthcGW0KZ99vmMddFKoqD/Z/Wd4bjNku06njQNQNGcRTXq+G
-	 +0EX2JFhwgjXzAwCWM4S7xmHVsDHcTasNg9xRYP9hh9YFjoRh5kvPYmKARvkV4neNN
-	 HH5lt+nMRhuYXanvPjBs4m24u0IWFNpXA2FTBmCs=
+	b=ttQMRpjPGCDShTlnsdj1htiSE1CIxYqSsjzbBVoT8wJdPS/nd+KOmS2O1bi40i47b
+	 ekZQkEXxa4tM0StWY4zdb32+G3GJYAej0JEOw3LerhgRq2zjwQQsjTelVqkbUAfVCb
+	 EZaE2yYTZa1W8z913gYF5/Hym22w5z5FSkCkAYsc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	Jocelyn Falempe <jfalempe@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 169/555] Bluetooth: hci_core: Take req_sync lock in hci_power_on()
-Date: Fri,  4 Dec 2026 19:03:32 +0900
-Message-ID: <20261204100614.651566086@linuxfoundation.org>
+Subject: [PATCH 6.12 134/555] drm/ast: Handle framebuffer from dma-buf
+Date: Fri,  4 Dec 2026 19:02:57 +0900
+Message-ID: <20261204100612.858143053@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -68,37 +68,49 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+From: Jocelyn Falempe <jfalempe@redhat.com>
 
-[ Upstream commit 6a296a4658124490d7dddd2b751e5f9ae5c5aec7 ]
+[ Upstream commit 3dd0be7a301bb0adcca4f7021cfd2e366ca90a0e ]
 
-hci_powered_update_sync() issues synchronous HCI commands but was called
-without hci_req_sync_lock(), racing with other request users.
+In the atomic update callback, ast should call
+drm_gem_fb_begin_cpu_access() to make sure it can read the
+framebuffer from the CPU, otherwise the data might not be there due
+to cache, and synchronization.
 
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Link: https://sashiko.dev/#/bug/linux-1baf7393-3aeb-4fa5-806f-19cea743b9f3
-Fixes: cf75ad8b41d2 ("Bluetooth: hci_sync: Convert MGMT_SET_POWERED")
-Assisted-by: OpenCode:claude-fable-5.2
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Tested on a Lenovo SE100, while rendering on the ArrowLake GPU with
+i915 driver, and using ast for display.
+
+Suggested-by: Thomas Zimmermann <tzimmermann@suse.de>
+Reviewed-by: Thomas Zimmermann <tzimmermann@suse.de>
+Link: https://patch.msgid.link/20251030091627.340780-1-jfalempe@redhat.com
+Signed-off-by: Jocelyn Falempe <jfalempe@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/bluetooth/hci_core.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/gpu/drm/ast/ast_mode.c | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-diff --git a/net/bluetooth/hci_core.c b/net/bluetooth/hci_core.c
-index d2fcccdf482e0..e42ba4743f25f 100644
---- a/net/bluetooth/hci_core.c
-+++ b/net/bluetooth/hci_core.c
-@@ -951,7 +951,9 @@ static void hci_power_on(struct work_struct *work)
- 	    hci_dev_test_flag(hdev, HCI_MGMT) &&
- 	    hci_dev_test_and_clear_flag(hdev, HCI_AUTO_OFF)) {
- 		cancel_delayed_work(&hdev->power_off);
-+		hci_req_sync_lock(hdev);
- 		err = hci_powered_update_sync(hdev);
-+		hci_req_sync_unlock(hdev);
- 		mgmt_power_on(hdev, err);
- 		return;
+diff --git a/drivers/gpu/drm/ast/ast_mode.c b/drivers/gpu/drm/ast/ast_mode.c
+index 162dc0698f4ac..f3fca438bf5c5 100644
+--- a/drivers/gpu/drm/ast/ast_mode.c
++++ b/drivers/gpu/drm/ast/ast_mode.c
+@@ -662,9 +662,14 @@ static void ast_primary_plane_helper_atomic_update(struct drm_plane *plane,
+ 		ast_set_vbios_color_reg(ast, fb->format, vbios_mode_info);
  	}
+ 
+-	drm_atomic_helper_damage_iter_init(&iter, old_plane_state, plane_state);
+-	drm_atomic_for_each_plane_damage(&iter, &damage) {
+-		ast_handle_damage(ast_plane, shadow_plane_state->data, fb, &damage);
++	/* if the buffer comes from another device */
++	if (drm_gem_fb_begin_cpu_access(fb, DMA_FROM_DEVICE) == 0) {
++		drm_atomic_helper_damage_iter_init(&iter, old_plane_state, plane_state);
++		drm_atomic_for_each_plane_damage(&iter, &damage) {
++			ast_handle_damage(ast_plane, shadow_plane_state->data, fb, &damage);
++		}
++
++		drm_gem_fb_end_cpu_access(fb, DMA_FROM_DEVICE);
+ 	}
+ 
+ 	/*
 -- 
 2.53.0
 
