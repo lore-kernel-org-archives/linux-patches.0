@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385398;
-	b=cY/So6Xms/X4xLv9Hpvy7M/N9eCJ+OOjR48diSev8oY7QiCaaav5I4HJi2mRAqTdrfOp
-	 k1XL3maQEFSmxrP/69WZDOSsHPt3SOny9nVI6D41ZONVyLgCLnX7gc/iydW1ZgqA45C+V
-	 BkwQo/NbVm15YDJgInIH2B6bz5jKWz9JEN5+zu0QdVpLtgFUZ9x1n0M6CRUNsXhMkJ42f
-	 X6Y+QxJMXSeftrUm5PUiSvlEQUFh0rljgLKWezb2CDWXvryLLzhKI8zm3TWNoodKGxdmF
-	 gVRryqdumtYWnTSYSgjhmcEqzAwzAh73EyyPys/AU2R422U+BiA9Cycu0ZZN8BF+v6w==
+	t=1796385400;
+	b=oBZTUsp2HQ8tRe0P0MMkVFEWzeSh8gEcID6VkvQ+7YFBx/IY3QZR3yfSVRgX7ai6op3d
+	 cuWPAnP2jRD0R1OEIjvkfyvMx59bzPWJXMTj5mSzBMXltd5qSvN5nLgxpyzC3m4niOJZV
+	 gxaKjb14YbJ/BcAwFmD0JQFi1ewiejrpNRl3AHFMGcqzwGiaVgYITIcRooRbp/EdiO22d
+	 sukix7xjUaKhqwFommTsICVd03ILdxMpVSho86j3QES1Zy4irK1YvW0LTUuQenVU8+UFH
+	 Jnzb72MsBbc5J+6tBtc0+Lu/I685KcP+gctqOhGCPoFUCCxDSXZbZQfSAYO5RD3S+IQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385398;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385400;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=qfSMXtHA35W6KXrprULgKiB/z7ui92q3Tbu2Z6XL6Qc=;
-	b=wmSaH7saO6HexXrj7L63QuFHz2EGXpSxdPWDyVdVA8r77qa7Ywf0DKw4dTWbOw9gcaC7
-	 z71nUvbwer/sLWBt6eKr5dxzuqUBux9L+Kmfl2bBVa3JAfwASPbdrmMmqqU8qSNfUgY2C
-	 3y3B/dEMrglia1YvW21R35fZLqZUF0lLocFnhxmKlGKwKW6iNJ8+GsNZZfGpx7Ep8bgJa
-	 pF1roYqYcGXoDpzuvr9cmRhb203TqBZNXO6ZX4DU5uVof9gRJuhLk+7/O7t2UtOuRTIAy
-	 2fBACLMefL2kps4VjQ7f4SD2tFgy1h/reX1oTa+FV2QDh22Dh99LaC3YMYwpfUdjh9g==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=EL9zvfqyItBX3H8uaZMyL1dPIcTekbMruHVk2UeOFYY=;
+	b=lQk3LmdEaFFJTj7ptnBvJtI6XFvE4TScH4zRaeUDj3PqjyC/gcsgv/thMWJemX9S2dsW
+	 mEii/DaUMnhQMrwkiSGPNK2Ri9U4i8DK57DBtosX/A5zs5kTwXxaw2kq/WLEGC34inkAu
+	 ap6esJwxlouyCAVcbn60w+uEz3jvRZdXH5+59+LK/Vbu3FAUKk2q8EougEgkMgZlYvjI7
+	 ueT/aP3lWCchqCrKvSOv67gMTFesPv+kt+Y4JQmFWHv2iOADBLmzeGHOp8lvQa4tFQhOE
+	 b9/q29Nqi7U5aLT5hdYYUyHOnMRsH+yAP3/QoXgMQAwTwt05pnBoY0tgyZtR4NJXqKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Q4NN4HUu;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="WnE6H+/+";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0B2C606A322;
-	Fri,  4 Dec 2026 11:56:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C7AE606A32C;
+	Fri,  4 Dec 2026 11:56:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Q4NN4HUu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 527841F000CE;
-	Fri,  4 Dec 2026 11:56:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WnE6H+/+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A77691F000CE;
+	Fri,  4 Dec 2026 11:56:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385397;
-	bh=qfSMXtHA35W6KXrprULgKiB/z7ui92q3Tbu2Z6XL6Qc=;
+	s=korg; t=1796385400;
+	bh=EL9zvfqyItBX3H8uaZMyL1dPIcTekbMruHVk2UeOFYY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Q4NN4HUuk9VBUE+9nE+bopWHDhgPKRzQhZ84YS1cPK3DfH7kE+Dj0Y6tYzkhL6kBo
-	 uDi3l5pNuq7X9Elb9vgf9z3zCVtaPMrYORs7mh7zNFt+jCmnqIwGGazlQbOUraNpEE
-	 HdrOJU9BArLaft7VttHDmUZkMk0TFBXuOfJMm9GE=
+	b=WnE6H+/+Sj6WMM/uVKR/99FvTHZmgAc1lAQ43Cirk9GLADkEYdB6toCNiheji7hWI
+	 8CLR1PerbUCmvCGHNgs7Ca5X7sLTG/MA7yzCb9gs545SA3JuEKV86lI2tambjmtfm6
+	 uxFyFz/9XBDkWAXdDh2oi9dp6oHhEoAOzn1pDV0g=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	=?UTF-8?q?J=C3=A9r=C3=A9my=20Jean?= <Jeremy.Jean@oss.cyber.gouv.fr>,
-	Herbert Xu <herbert@gondor.apana.org.au>
-Subject: [PATCH 6.6 0538/1167] crypto: essiv - fix use-after-free in AEAD path
-Date: Fri,  4 Dec 2026 18:59:25 +0900
-Message-ID: <20261204100716.068590400@linuxfoundation.org>
+	Hyungjung Joo <jhj140711@gmail.com>,
+	HyeongJun An <sammiee5311@gmail.com>,
+	"Christian Brauner (Amutable)" <brauner@kernel.org>
+Subject: [PATCH 6.6 0539/1167] fs/adfs: bound directory entry name length in adfs_fplus_getnext()
+Date: Fri,  4 Dec 2026 18:59:26 +0900
+Message-ID: <20261204100716.093839310@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -61,50 +62,56 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.6-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Jérémy Jean <Jeremy.Jean@oss.cyber.gouv.fr>
+From: HyeongJun An <sammiee5311@gmail.com>
 
-commit e9ce64dce975a14700e835003847415e29918474 upstream.
+commit ebf5025b0d989f95542fc9da899b7de2fec499f2 upstream.
 
-The request that ESSIV submits to its wrapped AEAD transform may
-finish before crypto_aead_encrypt() or crypto_aead_decrypt() returns.
-In case this happens, essiv_aead_done() calls aead_request_complete()
-on the original ESSIV request, which can end up freeing the request
-before essiv_aead_crypt() resumes, creating a UAF:
+adfs_fplus_getnext() reads the per-entry name length bigdirobnamelen
+straight from the on-disk big directory and passes it to
+adfs_dir_copyfrom() as the copy length into obj->name[], a fixed
+ADFS_MAX_NAME_LEN (260) byte buffer.  adfs_dir_copyfrom() only bounds
+the copy against the number of directory buffers, not the size of the
+destination, so a crafted image with bigdirobnamelen larger than the
+buffer overflows the stack-allocated object_info::name that
+adfs_fplus_iterate() passes in.
 
-  BUG: KASAN: slab-use-after-free in essiv_aead_crypt+0x8e6/0x950
-  Read of size 8 at addr ffff888102af1360 by task init/66
+adfs_object_fixup() may additionally append a four byte ",xyz" filetype
+suffix, so the accepted length must also leave room for that.
 
-Check the return status before dereferencing rctx after submitting that
-request. If the operation did not return -EINPROGRESS or -EBUSY, then
-the request cannot have been freed yet.
+The old-style directory parser (dir_f.c) already clamps names to
+ADFS_F_NAME_LEN, and adfs_fplus_validate_header() validates the header
+name fields, but the per-entry name length in the big directory format
+was never checked.  Reject over-long entries, using -EIO as elsewhere
+in this file for a corrupt big directory.
 
-Fixes: be1eb7f78aa8 ("crypto: essiv - create wrapper template for ESSIV generation")
+Reported-by: Hyungjung Joo <jhj140711@gmail.com>
+Closes: https://lore.kernel.org/all/CAP_j_b9BqyQrk3D5nj6RSa=eGcs2HkRYsWc3WdXeXp9O3=z4nQ@mail.gmail.com/
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Cc: stable@vger.kernel.org
-Assisted-by: LLM
-Signed-off-by: Jérémy Jean <Jeremy.Jean@oss.cyber.gouv.fr>
-Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: HyeongJun An <sammiee5311@gmail.com>
+Link: https://patch.msgid.link/20260715115231.1585166-1-sammiee5311@gmail.com
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- crypto/essiv.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ fs/adfs/dir_fplus.c |    2 ++
+ 1 file changed, 2 insertions(+)
 
---- a/crypto/essiv.c
-+++ b/crypto/essiv.c
-@@ -250,7 +250,7 @@ static int essiv_aead_crypt(struct aead_
- 	err = enc ? crypto_aead_encrypt(subreq) :
- 		    crypto_aead_decrypt(subreq);
+--- a/fs/adfs/dir_fplus.c
++++ b/fs/adfs/dir_fplus.c
+@@ -192,6 +192,8 @@ adfs_fplus_getnext(struct adfs_dir *dir,
+ 	obj->indaddr  = le32_to_cpu(bde.bigdirindaddr);
+ 	obj->attr     = le32_to_cpu(bde.bigdirattr);
+ 	obj->name_len = le32_to_cpu(bde.bigdirobnamelen);
++	if (obj->name_len > ADFS_MAX_NAME_LEN - 4)	/* leave room for ,xyz suffix */
++		return -EIO;
  
--	if (rctx->assoc && err != -EINPROGRESS && err != -EBUSY)
-+	if (err != -EINPROGRESS && err != -EBUSY)
- 		kfree(rctx->assoc);
- 	return err;
- }
+ 	offset = adfs_fplus_offset(h, le32_to_cpu(h->bigdirentries));
+ 	offset += le32_to_cpu(bde.bigdirobnameptr);
 
 
