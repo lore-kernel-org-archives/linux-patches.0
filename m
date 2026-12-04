@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382436;
-	b=Rm5gzTlsQj4dMcQaoeDEHZ00ZUnRHzihT/akUe6Ex69invXSWPiUjx+tNxZ6mct0PJtT
-	 31FmQrFLeep7nvuj9B2j8LTA2m7ggJksxYt/pjHZ+/Db4Et2SdE7VWQyJsxwiJ8Mk7QeJ
-	 9R9MDsEKEEbYRaCiiS9tMPkhF8VJknwBHovttzHTYLMbQimTBrCQjVDfpO4AxgtX5kykP
-	 gcRNabLtwDMf7SHC9rTy1xWFW3hCp6qFV8tlQi7pv44BT1XwuTOnZoFXzWUiQ2r7FXsiC
-	 ZjXmj406hKQQAI3eWx/nFwqrSzVBDw9C16pga2cy/KIMraohBqhIJoX5//+XeWyXvEg==
+	t=1796382440;
+	b=E8eV274PsBix6NpK8+cV6uVFX545uwxAIVAcdXm5v3xAQQZuS2RkDVNtVNrXRim0hlvW
+	 95gEP5GASuLkmCzTqzknFXzQGrRPEcxwWoy22fKPb1niUlUIpjL3C/NYhADB66oqHmIg0
+	 0hT4tzd0loAbQIJULHXevNv8XuO2al1AVpqPouTIFPg+qEE4PMAppCBTeRqa+3sFEJd7N
+	 8vKg5PcuBW5IWCKJaDxnQHoUhC38bPZgp6LSu3G3PpWkL3yzAtws6AuYRE1P5QYgrljh8
+	 W7PtnH6b7euv5W50JB65oG+NxXRJ/P3GHMuO/673FyPSmUdjDfpERWLBK6Dova5vjmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382436;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382440;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=sUaKx9qFPDnKjFxDvjFSfnRGvIbJSP+rKEwODzBQCP0=;
-	b=zPh1jfHwQRk1SSjhbiqk76uG6IhOC+4lVBTxlfgh2fznU/rm3a0Ne4FXYCKWqkQmYYUo
-	 9jukR7s/c/25/kmSwZIoHYqUHoyOWJL+lnpIfde/Y/0snzqlGX4Rh/rikl15LtpEd8Tiv
-	 /2Qy4+VMgPzybosKeLRiyQjPynyiJ25yM2NmtGS46TsPGuzaETgO1JoxyRRwSGQh3vSdT
-	 lxJWPptKkcXnq1kvRLxfTkniDbAPszqTnsmeeopFsFKkiJstvTCi2T7GUJyP5I/79m53K
-	 qbmhRu7wssFHWefwtWsWr1vz8Zqi+2QajQfXTHrZ0ayhLTkg6KKliGJ8rkOUKwj97/g==
+	bh=o7RlEOo3cMnVak+hhfkhnmZ8lfIegiRpmZ7/yCbfwy4=;
+	b=RrnmS7EhEIjwaIAZEDju7Y8t6sZqrT8oq6HUz8vrqBzi70TouANct/BO9n+7hQyfl51z
+	 m7JE8zuZPDBm/0Qix6HAoDD2eP24pgpK3Tq3y60FXoEAh9zlC5/iGU+VTTbFAtIDpeKo0
+	 J28o6qPE9kUn+lTeVdN2EPjAh8swiod6gZz9c+ErR5G299+dk4XtshzpxOj3p9PZIZi1S
+	 lht2xfyH9Wwk/+GEOPl6iKuiJSFAZGGQwyRFfHUHUMg/s/RHggFafho2rdT9VMJtdUY1t
+	 i3QWZsHC6Pv099ksiJ+rhxqAubbwWADyyfZC6+wltm6bgx9uDNZQUniU2blq9r8KzUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="FP6/DQIU";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=s4nySlFa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07BE8606A33A;
-	Fri,  4 Dec 2026 11:07:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84741606A336;
+	Fri,  4 Dec 2026 11:07:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FP6/DQIU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 741C91F00933;
-	Fri,  4 Dec 2026 11:07:15 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=s4nySlFa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F19FC1F00936;
+	Fri,  4 Dec 2026 11:07:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382435;
-	bh=sUaKx9qFPDnKjFxDvjFSfnRGvIbJSP+rKEwODzBQCP0=;
+	s=korg; t=1796382440;
+	bh=o7RlEOo3cMnVak+hhfkhnmZ8lfIegiRpmZ7/yCbfwy4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FP6/DQIU2fx5sERiX0BRnWtVEGo4svb/4oC6ZpLZCWy3XqTJnEa+zsDZkdJcOzCSO
-	 UbvFQChfyeoITZrqzIUDC+fu3HbKpotI941VukOt4RRGEGxsod5aJbtuM4E8bTUStf
-	 4avdES1PbgwiZnjcg6A6Ov4OpXRY1MueLd39XQ3o=
+	b=s4nySlFawWsGZLyFd2AGDMP2LPjFSIalPt/1jrxN97c9mZglEXk+x7F7EAzs15HUA
+	 /mBfpop4QpnM0Mgy+5q4TRuZ7eo5NmtBIxL/+hCzVfyJ/qPOWuTB2z/0fa6EVrK2TZ
+	 tTU6Yaokve2UrF9IgpZ0tmjJCMRORIcshI2tB3KM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Marek Szyprowski <m.szyprowski@samsung.com>
-Subject: [PATCH 6.18 411/703] dma-coherent: serialize reserved memory pool initialization
-Date: Fri,  4 Dec 2026 19:05:10 +0900
-Message-ID: <20261204100638.767577783@linuxfoundation.org>
+Subject: [PATCH 6.18 413/703] dma: swiotlb: Serialize restricted DMA pool initialization
+Date: Fri,  4 Dec 2026 19:05:12 +0900
+Message-ID: <20261204100638.817820290@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -68,52 +68,58 @@ Content-Transfer-Encoding: 8bit
 
 From: Marek Szyprowski <m.szyprowski@samsung.com>
 
-commit 494f40ffabcdc8d9fa4012b2c972690f25a0a40f upstream.
+commit 7ad92b81b415de806957b19828fc4777a9cf2216 upstream.
 
-Multiple devices can share the same "shared-dma-pool" reserved memory
-region, in which case the dma_coherent_mem structure is created by the
-first device attached to it and stored in rmem->priv. To avoid the
-potential race, serialize the check and initialization of rmem->priv
-with a mutex.
+Multiple devices can share the same restricted DMA pool, in which case
+the io_tlb_mem structure is allocated and initialized by the first
+device attached to it and stored in rmem->priv. To avoid the potential
+race, serialize the check and initialization of rmem->priv with a mutex.
 
-Fixes: 7bfa5ab6fa1b ("drivers: dma-coherent: add initialization from device tree")
+Fixes: 0b84e4f8b793 ("swiotlb: Add restricted DMA pool initialization")
+Closes: https://sashiko.dev/#/bug/linux-6fda7589-591d-4a68-b6e1-b1561f867319
 Cc: stable@vger.kernel.org
-Link: https://lore.kernel.org/r/20261026095423.966856-2-m.szyprowski@samsung.com
+Link: https://lore.kernel.org/r/20261026095423.966856-3-m.szyprowski@samsung.com
 Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/dma/coherent.c |   11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ kernel/dma/swiotlb.c |    9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
---- a/kernel/dma/coherent.c
-+++ b/kernel/dma/coherent.c
-@@ -7,6 +7,7 @@
- #include <linux/slab.h>
- #include <linux/kernel.h>
- #include <linux/module.h>
+--- a/kernel/dma/swiotlb.c
++++ b/kernel/dma/swiotlb.c
+@@ -35,6 +35,7 @@
+ #include <linux/init.h>
+ #include <linux/memblock.h>
+ #include <linux/mm.h>
 +#include <linux/mutex.h>
- #include <linux/dma-direct.h>
- #include <linux/dma-map-ops.h>
+ #include <linux/pfn.h>
+ #include <linux/rculist.h>
+ #include <linux/scatterlist.h>
+@@ -1823,10 +1824,12 @@ bool swiotlb_free(struct device *dev, st
+ 	return true;
+ }
  
-@@ -334,10 +335,18 @@ static phys_addr_t dma_reserved_default_
- static phys_addr_t dma_reserved_default_memory_size __initdata;
- #endif
- 
-+static DEFINE_MUTEX(rmem_dma_mutex);
++static DEFINE_MUTEX(rmem_swiotlb_mutex);
 +
- static int rmem_dma_device_init(struct reserved_mem *rmem, struct device *dev)
+ static int rmem_swiotlb_device_init(struct reserved_mem *rmem,
+ 				    struct device *dev)
  {
--	struct dma_coherent_mem *mem = rmem->priv;
-+	struct dma_coherent_mem *mem;
+-	struct io_tlb_mem *mem = rmem->priv;
++	struct io_tlb_mem *mem;
+ 	unsigned long nslabs = rmem->size >> IO_TLB_SHIFT;
  
-+	/*
-+	 * Multiple devices can share the same pool and may be probed
-+	 * concurrently, so serialize the initialization of rmem->priv.
-+	 */
-+	guard(mutex)(&rmem_dma_mutex);
+ 	/* Set Per-device io tlb area to one */
+@@ -1840,8 +1843,10 @@ static int rmem_swiotlb_device_init(stru
+ 	/*
+ 	 * Since multiple devices can share the same pool, the private data,
+ 	 * io_tlb_mem struct, will be initialized by the first device attached
+-	 * to it.
++	 * to it. Serialize this, as devices may be probed concurrently.
+ 	 */
++	guard(mutex)(&rmem_swiotlb_mutex);
 +	mem = rmem->priv;
  	if (!mem) {
- 		mem = dma_init_coherent_memory(rmem->base, rmem->base,
- 					       rmem->size, true);
+ 		struct io_tlb_pool *pool;
+ 
 
 
