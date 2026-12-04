@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386673;
-	b=XFdCsG8/i3kXHtfkcFbGTa8u1O0XUTpi3UPcHDt2/E9w3sZPvNbyB6m+zT343yr4Ysw1
-	 yFHg67/K4thiBCzTWKesmMclWmaOtnj2N3WrLEEiq5JayJTl40dmJKiG0u5lrqi5yCkkI
-	 myW5sNVgkhbvL7msIUkpfTfq+W9jlX/kb2+KPMFHa3H7QrdauMqpeVHbOha6uDx0p3hJs
-	 slPpBpNbfG40T+UUiG7JEsgF02vid5yvQ90QPf8AZEOk9xW1K72werXHnTAApUhLg59V1
-	 Q/GArj+qWb8KpfmRW3XhNl/3VDgyf0BEoeOU5asqCHjdsONLYA/fUc5ZdNARfTh3YsQ==
+	t=1796386675;
+	b=La0U6ueGjKeXi8SkhfK7MvggtUBNgKTa6lrW1PSerZ7I1bGBHQbxGyC5CqQzDWo+pCLq
+	 2gGyTbqCiNdXD4bygd3LEQ/ul+dfmLlkWLkysu31zJeTlFbz8k4STRRyL9AOhlJPOtl8E
+	 vItbahzI/FBwofjd2QgCQx8RqFUTiNDR71R+lel4MtuBfz9l0Z8LRRhMuLChlinsv81T4
+	 T+FOchgl6nWvX62RhHw/iaBsQqjPkph4mo2XtkwRP2+AhMZpkUIiChcZjO0LdcC1H0b+r
+	 nh/SWDxv4Sy2Mah3dUlMBHa4EytVlzclanhzXAraIHcqa8QuJtkj6Rk0MvHKnhO/Zng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386673;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386675;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=YnwetGHo6gGdm4KNEyJNbmWZwLaBstowMtbY8GC/QPI=;
-	b=tPxTIkfx18LXoVJWDYAMkNfnAo9bkW+YE5R6jE0GbfxP+BskQCMTw1Hz35T2etLUimx+
-	 JTNlWVhq6gBbwx4nUhwXJ6lXv8yQ+puIRcj0T8JH4pMystaTlwavKzf++gyKUdISu1O40
-	 oFn6PwqfxakW3m3MsPCHuAqZnLYzFoAtdOHhuphTit/eKjHPwq5rOc2QNZa4EyFQ6rgGB
-	 SEMJBsA2aIzXTsZEHKjCQQOuiqX/s0j2eFAdTNFUrpA+79zsv8Z77hahgFM1ep/kIOMhS
-	 94lebOWPz1vDCA0NTjX0QNmaN4VGUlnZSzTjymSZHbCso5gf3nMgNpNvNWGkN5zHXsg==
+	bh=oMspllqm1w4iSazPaFGn9LWUsI+55eDAOcMhsf/k//U=;
+	b=DaS8wA0O6FDO4IfxygJFfLqQGA1PQCWoX0AEEkpYZq7acB5snxEHCtUfHxs4PKbgQy7T
+	 XM/aUSaQHRJ6F/iQyvzQdclVJK0B54Cl5RX5/7/eurH2aSR8qw5tMEHAywIUBxo2h+fge
+	 GLtzXaHeWUaGVuk9nVdarufOsW6OaHX0RRWsOWicQIK45LOZOKBve8uKTsy07ixCYriSE
+	 tVro+7Z26actjy/s7vIwqqahKF/4HNfgduQ8TntmikQdGoNDqVGyuZjjcI1t7s06TW49k
+	 p0dI07Ug+s5GxtgbSEaf3m6ApmfWTQ1CfBg0o25Se66/3a8YJch4PBrcQqK7T8xysRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Vj5K/eGI";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zRFLqKws;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 539B2606A322;
-	Fri,  4 Dec 2026 12:17:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A06BA606A32C;
+	Fri,  4 Dec 2026 12:17:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Vj5K/eGI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5FC91F000C2;
-	Fri,  4 Dec 2026 12:17:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zRFLqKws
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1488C1F000C2;
+	Fri,  4 Dec 2026 12:17:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386673;
-	bh=YnwetGHo6gGdm4KNEyJNbmWZwLaBstowMtbY8GC/QPI=;
+	s=korg; t=1796386675;
+	bh=oMspllqm1w4iSazPaFGn9LWUsI+55eDAOcMhsf/k//U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Vj5K/eGI3qEpfzPRmmhYMM0ysgW25+4Cd2ips9NmHhggwUmVvw6h6ZYOtu8KLldrG
-	 NojwYGpE4tTgAMBPI+WlaZFFLrGZ8h9jYGy6bT3sVmJsyW0kkJR6pAreqb/LJpuC2U
-	 Fo6Y7Ut6LWe0n0Xc7GL4n8oGbsp6624jZfIMy6/U=
+	b=zRFLqKwsDGKjbRXICAgnjzIY0/Ho8hvF94560qLl6bL9uLNAWDlRNKUBPbOamZxud
+	 tnQiTI6e6mTlU3bSLtkp3Yw3zN//wnUhC0ZohHH2Hr06Cx/5UEhW960eaHE+XF1Gd9
+	 WCgKrufAJ0oTbm0LKOdAOgh0XCnJzCGT/4w8M2ic=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jianqiang Zou <jq.zou@outlook.com>,
-	Helge Deller <deller@gmx.de>
-Subject: [PATCH 6.6 1027/1167] fbdev: radeonfb: reject a zero pixclock in radeonfb_check_var()
-Date: Fri,  4 Dec 2026 19:07:34 +0900
-Message-ID: <20261204100728.953570990@linuxfoundation.org>
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Gautam Menghani <gautam@linux.ibm.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>
+Subject: [PATCH 6.6 1063/1167] KVM: PPC: Book3S HV: Ensure that calls to idr_alloc are synchronized
+Date: Fri,  4 Dec 2026 19:08:10 +0900
+Message-ID: <20261204100729.884973849@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -67,62 +68,97 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jianqiang Zou <jq.zou@outlook.com>
+From: Gautam Menghani <gautam@linux.ibm.com>
 
-commit b3f1631d362539cfe14571ccfd7db919ffbc08c7 upstream.
+commit d8c6ab0aeeca7cc2adfcf0ce1f796c6a86314ec0 upstream.
 
-radeonfb_set_par() derives the dot clock from the user supplied
-struct fb_var_screeninfo:
+Calls to idr_alloc() in __prealloc_nested() are not currently synchronized.
+According to the documentation [1], the caller should provide their own
+locking to prevent concurrent modifications to the idr to prevent bugs.
 
-	dotClock = 1000000000 / pixClock;
+__prealloc_nested() calls idr_alloc() with GFP_KERNEL which can
+sleep and mmu_lock is a spinlock. So idr_alloc() cannot be moved under
+mmu_lock. In such cases the idr Documentation says:
+    If you need to take a lock while allocating a new ID from the IDR,
+    you may need to pass a restrictive set of GFP flags, which can lead
+    to the IDR being unable to allocate memory.  To work around this,
+    you can call idr_preload() before taking the lock, and then
+    idr_preload_end() after the allocation.
 
-where pixClock is copied from mode->pixclock.  A zero pixclock
-bypasses the existing validation and makes the kernel divide by zero
-in radeonfb_set_par().
+Hence preload the idr memory with idr_preload() before taking mmu_lock,
+which allows us to use idr_alloc(..., GFP_NOWAIT) under the spinlock.
 
-The driver does have a check for this: fb_validate_mode() returns
--EINVAL when pixclock is 0, but radeon_match_mode() only calls it when
-the output has no scaler and an EDID-derived mode database is
-available:
+This also allows to kill __prealloc_nested() and __add_nested(), as they
+are not needed anymore with idr_preload().
 
-	if (has_rmx == 0 && rinfo->mon1_modedb)
-		if (fb_validate_mode(...))
-			return -EINVAL;
+[1]: lib/idr.c
 
-mon1_modedb is only filled in when an EDID is read, so when no
-EDID-derived mode database is available the validation is skipped and
-the invalid mode reaches radeonfb_set_par().
-
-Reject a zero pixclock in radeonfb_check_var() before matching the
-mode.  fb_set_var() calls it on the FBIOPUT_VSCREENINFO path before
-->fb_set_par(), so the invalid value is rejected before the mode is
-applied.  This is the same check other fbdev drivers use (i740fb,
-arkfb, s3fb).
-
-Reproduced on Linux 7.3.0 using a custom QEMU PCI stub device with
-vendor/device ID 1002:5955; no physical Radeon hardware was used.  A
-single FBIOPUT_VSCREENINFO with pixclock = 0 is enough to trigger the
-divide error.
-
-Signed-off-by: Jianqiang Zou <jq.zou@outlook.com>
-Cc: stable@vger.kernel.org
-Signed-off-by: Helge Deller <deller@gmx.de>
+Fixes: c0f00a18e2a8 ("KVM: PPC: Book3S HV Nested: Change nested guest lookup to use idr")
+Cc: stable@vger.kernel.org # 5.19+
+Co-developed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+Signed-off-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+Signed-off-by: Gautam Menghani <gautam@linux.ibm.com>
+Signed-off-by: Madhavan Srinivasan <maddy@linux.ibm.com>
+Link: https://patch.msgid.link/20261012082922.218799-2-gautam@linux.ibm.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/video/fbdev/aty/radeon_base.c |    3 +++
- 1 file changed, 3 insertions(+)
+ arch/powerpc/kvm/book3s_hv_nested.c |   34 ++++++++++------------------------
+ 1 file changed, 10 insertions(+), 24 deletions(-)
 
---- a/drivers/video/fbdev/aty/radeon_base.c
-+++ b/drivers/video/fbdev/aty/radeon_base.c
-@@ -836,6 +836,9 @@ static int radeonfb_check_var (struct fb
-         int nom, den;
- 	unsigned int pitch;
+--- a/arch/powerpc/kvm/book3s_hv_nested.c
++++ b/arch/powerpc/kvm/book3s_hv_nested.c
+@@ -670,20 +670,6 @@ static struct kvm_nested_guest *__find_n
+ 	return idr_find(&kvm->arch.kvm_nested_guest_idr, lpid);
+ }
  
-+	if (!var->pixclock)
-+		return -EINVAL;
-+
- 	if (radeon_match_mode(rinfo, &v, var))
- 		return -EINVAL;
+-static bool __prealloc_nested(struct kvm *kvm, int lpid)
+-{
+-	if (idr_alloc(&kvm->arch.kvm_nested_guest_idr,
+-				NULL, lpid, lpid + 1, GFP_KERNEL) != lpid)
+-		return false;
+-	return true;
+-}
+-
+-static void __add_nested(struct kvm *kvm, int lpid, struct kvm_nested_guest *gp)
+-{
+-	if (idr_replace(&kvm->arch.kvm_nested_guest_idr, gp, lpid))
+-		WARN_ON(1);
+-}
+-
+ static void __remove_nested(struct kvm *kvm, int lpid)
+ {
+ 	idr_remove(&kvm->arch.kvm_nested_guest_idr, lpid);
+@@ -830,21 +816,21 @@ struct kvm_nested_guest *kvmhv_get_neste
+ 	if (!newgp)
+ 		return NULL;
  
+-	if (!__prealloc_nested(kvm, l1_lpid)) {
+-		kvmhv_release_nested(newgp);
+-		return NULL;
+-	}
+-
++	idr_preload(GFP_KERNEL);
+ 	spin_lock(&kvm->mmu_lock);
+ 	gp = __find_nested(kvm, l1_lpid);
+ 	if (!gp) {
+-		__add_nested(kvm, l1_lpid, newgp);
+-		++newgp->refcnt;
+-		gp = newgp;
+-		newgp = NULL;
++		if (idr_alloc(&kvm->arch.kvm_nested_guest_idr, newgp,
++			      l1_lpid, l1_lpid + 1, GFP_NOWAIT) >= 0) {
++			++newgp->refcnt;
++			gp = newgp;
++			newgp = NULL;
++		}
+ 	}
+-	++gp->refcnt;
++	if (gp)
++		++gp->refcnt;
+ 	spin_unlock(&kvm->mmu_lock);
++	idr_preload_end();
+ 
+ 	if (newgp)
+ 		kvmhv_release_nested(newgp);
 
 
