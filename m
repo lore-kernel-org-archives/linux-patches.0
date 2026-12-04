@@ -1,61 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388477;
-	b=GoHHePcYQIeYY8fPtLhg5WeD4rfWvb55UC1xtHxvIq7LeNzxNHLSzVn2+fKTNl+7Gxou
-	 JoPonjOVUw6tERQTp4efax9seGSGMnMS5yf6E7Mzt/EOHdnnA9//IXCBpF86ow8+OZqVg
-	 Ln7FxwR4CW/ysp7XCz2K6SLL++jDF1Wm60jJfolgXmHHLsHZSW108NNOYu/XAcXaeoLl9
-	 4ZyXyI+gs5y4BZaPvMkmi6ecbp8CL6bnfstdMDsDcXhsKceUdW2j1a/+yqbAi8MvYRDBM
-	 8oXR0751l5pSuVj+7UddWBuY0uDNxaCqLeIWtI/L3w3GhSybC0k72wOlVRJvfV2HUBg==
+	t=1796388480;
+	b=XxS9wHsBVxES+0cj3DFItHev/iwXxLm6Q+Wb3An+CqWCd1GaIzHzk+Hw4pTbu85HczWS
+	 /b6QZXisPVWnWR+2umjD5+6cHN8/UfsdBR/n0T+wyz9X7JNoYAbwoNYLpwhMOoktuiG9Y
+	 kaTDzxc3gN0vWdFIf8pHbQ9tTwaNs6mON1+PD5cwolQKqx0fsQt4qTlBg+J0foeNRb6Vp
+	 AhVqFWj3HDtxfgzXCHYa/Kd6xYdXYI1I4lzN8SGTOXsou+bJwr1n359K9dbLVvBTJnlcu
+	 NvWgK1Kuohzw9mxU0xUDE+GW46DS6ZKKXJYYh96JB+IN/5LcWRBLDIJEMLjHwFlNx3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388477;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388480;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=RR23RgX7wv6OqbU4RdZCKxQBiv3vM7XYuxpvZbe4lt8=;
-	b=lAegdbY3YNdwiGvRUAKMvl5x7AkVjmHrvzlHk0B1sEXzrWYI576vV0WRwGE2h3saUlsG
-	 lj7HXfFK/jtD5lNxlq5Ze1dJsKl4H7bxYmqHsq/goicvLCyX5aXQgENXpVFjJ0BKCE1jq
-	 /6DyrNZgmF2eBRI234yMAjLc3hAqeWtej86a0buTMY5txHCkyBO38bZA7gYOvWI8roIgZ
-	 lZMJ3EZLHClFuQ3/7A7ZHC8MKNKtZ0AioIh88ck3hLgEoYq+CW9DFCH5vn0hfzIyO0vLk
-	 oFwp5nLKwlg+nHrQ2/VGv1+feZe5bjAkjFUpJtHjK57Uvk4mQLrjF6jiwKGSMeL7Bow==
+	bh=O/6TOiOXeRS5IrkZuS+z/jbSjwAYECJDbTKhza4NaK8=;
+	b=rL9A5ZeOkYW11s7xc5Z8tukW0xa7BLwfgzkAREyghomoJRB6eAg29F/9SPNeVcZNB5dc
+	 eZ968wR9kuFfYdknYjYB55FkrJZK1tZd+zyqkwncEKPnqCj8KKNf0Ak9XKchwVovZHl9m
+	 gofSAk2DsXi63jgONY2dkFnndAGiMGOvUzIGlBXbIaUzicj5pZ+NzDKRcv9xbUgaT1Z0X
+	 xcPwDC3fXw/mbn6Xr328Yb1uZ/dzToO4cW0DAVcEMp8HtHZLK7oO+aPOZO3AJ5lmat9Rk
+	 gg0H47NgJ6YiDbegek3jB55YLGsdMIAFyblJtdhCEoH/4+Njt09atChWR0zIsF5nvYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="aFmp/FVY";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CqOfME2T;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B062606A322;
-	Fri,  4 Dec 2026 12:47:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3081A606A322;
+	Fri,  4 Dec 2026 12:47:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aFmp/FVY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ECD351F000CE;
-	Fri,  4 Dec 2026 12:47:56 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CqOfME2T
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3689A1F000C2;
+	Fri,  4 Dec 2026 12:47:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388477;
-	bh=RR23RgX7wv6OqbU4RdZCKxQBiv3vM7XYuxpvZbe4lt8=;
+	s=korg; t=1796388479;
+	bh=O/6TOiOXeRS5IrkZuS+z/jbSjwAYECJDbTKhza4NaK8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aFmp/FVYX6qGKgvEYZ07IYL8WTg5EG6IaUcE7yyZwlqgl18dQcIcdRD+MItKdUEPL
-	 7EnSrtnZjve8o5IbsFpVQv26pd9emcWmL5hbAfFkwu0PVMES0KL4VyHhYoeiUmsGbu
-	 WfUsp126e1y0l9d//y74Cd8o6iLXFSbikcVursV4=
+	b=CqOfME2TWmzD8wbos/vttfMGxSq9zwrC1dd4EtqCXg4M0a+lrGesPLYgg1VGx4Our
+	 YtKBHNzywMDjAj2q05GF2l95uczFx52F7ez6bKExTTkoPmcQL9r5wEjSWqh1xigHDA
+	 NJLJMu2re8/KyVisn/fdzP+oD+823WPnNDZw6o5I=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable <stable@kernel.org>,
-	Jiri Slaby <jirislaby@kernel.org>,
-	Nicolas Pitre <npitre@baylibre.com>,
-	Kees Cook <kees+treewide@kernel.org>,
-	Joshua Rogers <linux@joshua.hu>,
-	Chris Mason <mason@kernel.org>,
-	Helge Deller <deller@gmx.de>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	Mingyu Wang <25181214217@stu.xidian.edu.cn>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Ronan Pigott <ronan@rjp.ie>,
-	Liav Mordouch <liavmordouch@gmail.com>
-Subject: [PATCH 6.1 0579/1059] vt: serialise the producers of the flip buffer
-Date: Fri,  4 Dec 2026 19:01:50 +0900
-Message-ID: <20261204100659.158980055@linuxfoundation.org>
+	Johan Hovold <johan@kernel.org>
+Subject: [PATCH 6.1 0624/1059] USB: serial: io_edgeport: fix potential use-after-free on disconnect
+Date: Fri,  4 Dec 2026 19:02:35 +0900
+Message-ID: <20261204100700.263453041@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -77,124 +66,101 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chris Mason <mason@kernel.org>
+From: Johan Hovold <johan@kernel.org>
 
-commit 5d1d814408c1c8e797031eac8ddd40de1a9e8e93 upstream.
+commit 50613e6380db7a904ef15c60ed0c436baf308f0a upstream.
 
-Typing on a virtual console while the console replies to an escape
-sequence can make the kernel write past the end of a buffer. A user who
-can write to the foreground console can cause this on purpose if they
-can also inject key events, through /dev/uinput or by writing to the
-/dev/input/event* node of a keyboard.
+The driver submits command URBs asynchronously but fails to stop them on
+disconnect, something which could lead to a use-after-free when
+accessing driver data in the completion handler after a port has been
+unbound.
 
-Input for a tty goes through the flip buffer of its port. A driver
-inserts the data with tty_insert_flip_*() and then calls
-tty_flip_buffer_push() to pass it on to the line discipline. The insert
-functions take no lock: they check that the current struct tty_buffer
-has room, copy the data to offset ->used, and then advance ->used. So a
-flip buffer supports only one producer at a time, and a driver that has
-several must serialise them.
-
-Four functions feed the flip buffer of a virtual console:
-
-- put_queue(), puts_queue() and fn_send_intr() insert typed characters
-  and breaks for the keyboard handler. They run under kbd_event_lock.
-- respond_string() inserts the reply when a program writes an escape
-  sequence that requests one, such as a cursor position report. It runs
-  under the console lock.
-
-The keyboard handler gets its events from the input layer and feeds the
-foreground console. Key events that a program writes to /dev/uinput or
-to an event node reach it in the same way as typed keys.
-
-The keyboard handler and respond_string() share no lock, so they can
-interleave:
-
-    keyboard handler                respond_string()
-    ================                ================
-    room check passes
-                                    room check passes
-    memcpy() to offset used
-    used += len
-                                    memcpy() to offset used
-                                    used += len
-                                      /* used > size of the buffer */
-
-The room check subtracts ->used from the size, and both are unsigned.
-Once ->used exceeds the size, the result wraps, so the check always
-passes, and each later insert lands further past the buffer.
-
-Reproduced as root, with keys from a uinput keyboard and cursor position
-reports on the same console: KFENCE reported an out-of-bounds write
-1,024 bytes past the buffer in under 10 s.
-
-Fix this by taking port->lock, with interrupts disabled, around the
-insert and the push in these four functions. kbd_keycode() already takes
-port->lock under kbd_event_lock, so this lock ordering is not new.
+Add an URB anchor to track and kill outstanding command URBs on
+disconnect.
 
 Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable <stable@kernel.org>
-Cc: Jiri Slaby <jirislaby@kernel.org>
-Cc: Nicolas Pitre <npitre@baylibre.com>
-Cc: Kees Cook <kees+treewide@kernel.org>
-Cc: Joshua Rogers <linux@joshua.hu>
-Cc: Chris Mason <mason@kernel.org>
-Cc: Helge Deller <deller@gmx.de>
-Cc: Thomas Zimmermann <tzimmermann@suse.de>
-Cc: Mingyu Wang <25181214217@stu.xidian.edu.cn>
-Cc: Randy Dunlap <rdunlap@infradead.org>
-Cc: Ronan Pigott <ronan@rjp.ie>
-Cc: Liav Mordouch <liavmordouch@gmail.com>
-Signed-off-by: Chris Mason <mason@kernel.org>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Link: https://patch.msgid.link/20261027-tty-llm-v1-1-99b0202ae546@linuxfoundation.org
+Cc: stable@vger.kernel.org
+Signed-off-by: Johan Hovold <johan@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/tty/vt/keyboard.c |    6 ++++++
- drivers/tty/vt/vt.c       |    2 ++
- 2 files changed, 8 insertions(+)
+ drivers/usb/serial/io_edgeport.c |   19 ++++++-------------
+ 1 file changed, 6 insertions(+), 13 deletions(-)
 
---- a/drivers/tty/vt/keyboard.c
-+++ b/drivers/tty/vt/keyboard.c
-@@ -321,15 +321,20 @@ int kbd_rate(struct kbd_repeat *rpt)
+--- a/drivers/usb/serial/io_edgeport.c
++++ b/drivers/usb/serial/io_edgeport.c
+@@ -225,6 +225,7 @@ struct edgeport_serial {
+ 	__u8			rxStatusParam;			/* the receive status parameter */
+ 	__s16			rxBytesRemaining;		/* the number of port bytes left to read */
+ 	struct usb_serial	*serial;			/* loop back to the owner of this object */
++	struct usb_anchor	cmd_anchor;
+ };
  
- /*
-  * Helper Functions.
-+ *
-+ * A flip buffer allows one producer at a time, and respond_string() in vt.c
-+ * feeds the same one under the console lock. So take the lock of the port.
-  */
- static void put_queue(struct vc_data *vc, int ch)
- {
-+	guard(spinlock_irqsave)(&vc->port.lock);
- 	tty_insert_flip_char(&vc->port, ch, 0);
- 	tty_flip_buffer_push(&vc->port);
- }
+ /* baud rate information */
+@@ -261,9 +262,6 @@ static const struct divisor_table_entry
+ 	{   230400,	1},
+ };
  
- static void puts_queue(struct vc_data *vc, const char *cp)
- {
-+	guard(spinlock_irqsave)(&vc->port.lock);
- 	tty_insert_flip_string(&vc->port, cp, strlen(cp));
- 	tty_flip_buffer_push(&vc->port);
- }
-@@ -590,6 +595,7 @@ static void fn_inc_console(struct vc_dat
+-/* Number of outstanding Command Write Urbs */
+-static atomic_t CmdUrbs = ATOMIC_INIT(0);
+-
  
- static void fn_send_intr(struct vc_data *vc)
- {
-+	guard(spinlock_irqsave)(&vc->port.lock);
- 	tty_insert_flip_char(&vc->port, 0, TTY_BREAK);
- 	tty_flip_buffer_push(&vc->port);
- }
---- a/drivers/tty/vt/vt.c
-+++ b/drivers/tty/vt/vt.c
-@@ -1834,6 +1834,8 @@ static void csi_m(struct vc_data *vc)
+ /* function prototypes */
  
- static void respond_string(const char *p, size_t len, struct tty_port *port)
+@@ -776,11 +774,6 @@ static void edge_bulk_out_cmd_callback(s
+ 	struct device *dev = &urb->dev->dev;
+ 	int status = urb->status;
+ 
+-	atomic_dec(&CmdUrbs);
+-	dev_dbg(dev, "%s - FREE URB %p (outstanding %d)\n", __func__, urb,
+-		atomic_read(&CmdUrbs));
+-
+-
+ 	/* clean up the transfer buffer */
+ 	kfree(urb->transfer_buffer);
+ 
+@@ -2127,24 +2120,21 @@ static int write_cmd_usb(struct edgeport
+ 	if (!urb)
+ 		return -ENOMEM;
+ 
+-	atomic_inc(&CmdUrbs);
+-	dev_dbg(dev, "%s - ALLOCATE URB %p (outstanding %d)\n",
+-		__func__, urb, atomic_read(&CmdUrbs));
+-
+ 	usb_fill_bulk_urb(urb, edge_serial->serial->dev,
+ 			usb_sndbulkpipe(edge_serial->serial->dev,
+ 					edge_serial->bulk_out_endpoint),
+ 			buffer, length, edge_bulk_out_cmd_callback, edge_port);
+ 
+ 	edge_port->commandPending = true;
++	usb_anchor_urb(urb, &edge_serial->cmd_anchor);
+ 	status = usb_submit_urb(urb, GFP_ATOMIC);
+ 
+ 	if (status) {
+ 		/* something went wrong */
+ 		dev_err(dev, "%s - usb_submit_urb(write command) failed, status = %d\n",
+ 			__func__, status);
++		usb_unanchor_urb(urb);
+ 		usb_free_urb(urb);
+-		atomic_dec(&CmdUrbs);
+ 		return status;
+ 	}
+ 
+@@ -2696,6 +2686,7 @@ static int edge_startup(struct usb_seria
+ 
+ 	spin_lock_init(&edge_serial->es_lock);
+ 	edge_serial->serial = serial;
++	init_usb_anchor(&edge_serial->cmd_anchor);
+ 	usb_set_serial_data(serial, edge_serial);
+ 
+ 	/* get the name for the device from the device */
+@@ -2900,6 +2891,8 @@ static void edge_disconnect(struct usb_s
  {
-+	/* The keyboard handler feeds the same flip buffer. */
-+	guard(spinlock_irqsave)(&port->lock);
- 	tty_insert_flip_string(port, p, len);
- 	tty_flip_buffer_push(port);
- }
+ 	struct edgeport_serial *edge_serial = usb_get_serial_data(serial);
+ 
++	usb_kill_anchored_urbs(&edge_serial->cmd_anchor);
++
+ 	if (edge_serial->is_epic) {
+ 		usb_kill_urb(edge_serial->interrupt_read_urb);
+ 		usb_kill_urb(edge_serial->read_urb);
 
 
