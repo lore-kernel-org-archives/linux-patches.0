@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387532;
-	b=UsflAGDQdAIniNVQtLF5g85V1nWLBJ6OIXwcI1v05ZpWD7d34dnaw1qZ/eUO99AyH7RZ
-	 Rs/ez/w3kjJhqVfT+0Fu+jIGBEnWzs8PYJcCEhmkl0DD0W3Wy1kx4h2V63sKZR0iZoSmo
-	 3rU1Uj6E69KdoHnbAn7iSZtHqZuZLMwkY0JsKeiPeNU6PNyVL502j2MQHO1eloKyt6OiW
-	 GpufOwHmprEFrnkE3d5zg8+WasbgraiBl2eBWnr8KhThyA9rmHL3NC26wg2GkWXh/3kjR
-	 +TvN1G8YLhzjt1TiVYB6W0ujfUQkL9b9ThRPtMF560xU3Z2GzIEUnuZhiatbBhkSWXA==
+	t=1796387534;
+	b=H6INNsBxNdRNhBJXNT0SdAsXoTXxZxHyc60lzP2oXzTQ2y9kc89n/mfy1PdbfdCZe8Dd
+	 P8KlAhup8MB6WlXBOr8dPF4UOkxUHtCxjllbLXL6qqL/65g5PdbZ/VCUpWO9yiGcEz08t
+	 rmLFTEdxvHIWkjBUlpweh0K2EzvY6kmwYxrLFiytt7a3hlg4XhC/+bSnHNkYfjMYmHA5a
+	 rqot1dD8N6hWIY0Oc4lBzloKTorCxLpa5WkFVG9r/JaEJDM2SoYwGZfvZTWJ3eLRC+82w
+	 r5EZ6/HF6AvipHQ5iZTWeUtbyrXoojeVtw4P20sjSrEMtdW9eW+3iFFrJZnoRJFEldQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387532;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387534;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=aKQGGRO7d97ve9bl0+T3UtndfiYm1jJD53/2oxy8d0E=;
-	b=k1yjhy5J6meEYbY3fgQqdg8qjmpEA+DnrmwitiRRDVq/b0hns6++oQH6H8kGG/UROGkG
-	 YpzoTqokSmSZxsHEsKypPNmLXLCSWP72sssyXapBoY8/5pgMsmzXORncvTfBH9dIHqyeR
-	 doZpWf8GRf/Tv6IAuqzSL8MzIgHTFmyXOqzcRbZm9NboKB1C/Ty2PuY8C3BuWglo7DXLc
-	 n+AkRFZaqxt3yAhEoxIrJl5XRukpB660PjpuqaLVfK/jKPE1ffrrF4fqXesz3BHsxtQOR
-	 xMDVnj1V9ub4sZQZT+ot+zIVg/9p3KCWyNXruN5Qq1LmVY3uo+pYpZqOJxX12AhuQqg==
+	bh=17+KPrLC4yk2vodvKvrFh/dhxlm9d4455DfP3cnBlQM=;
+	b=DFe5L+fWfcSVFKlSpwDVz60Wg4fhJKIagw/fXIBk6pUlzUo77NdDDaoNmMV4hZomDjTE
+	 NCAc0MJttWcvaMqwXixKpnDDzr92YfrOUBwdK8NEkOfKjRS6C8VLXy+EPUXdKXbU5o4lU
+	 7GzS3hPCpuYyW+HuM4/YpD/7MJat91Uo3YXqeFWad7+7t8IV1u5cF6LRDhZ2vpw6seV7t
+	 y/Z+Kaz7qX1vwvD6c8i3rBAsjOjbc0Mcjf/oVjunbnvcW6ZAM17SXcGgyUIq+LighMzTX
+	 oCQkjl1DSRoSxowXn7G0Och+G86o8UUeJ322rQBE+lVvdvrElUWfzPLM5rNqLylYYKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rwpRs9R1;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WYSTTtUL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C53E606A322;
-	Fri,  4 Dec 2026 12:32:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78E1A606A322;
+	Fri,  4 Dec 2026 12:32:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rwpRs9R1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B9D711F000CE;
-	Fri,  4 Dec 2026 12:32:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WYSTTtUL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E7DA01F000C2;
+	Fri,  4 Dec 2026 12:32:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387532;
-	bh=aKQGGRO7d97ve9bl0+T3UtndfiYm1jJD53/2oxy8d0E=;
+	s=korg; t=1796387534;
+	bh=17+KPrLC4yk2vodvKvrFh/dhxlm9d4455DfP3cnBlQM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=rwpRs9R1oiLD4a6d5o+CE4Uf5d3Jex/xnQwHOBFZvlypAEmJ2+R0yjHJew2me25SP
-	 9KIp1dCfBc+x3KLtaT79cw6qzhz/jfigovYnpswvV9R8QidKyoOfENo0JVlMRzfwy7
-	 2c4U42WzPjRMIh9XTCvTxbCxeVevKaVkCk6ixPuE=
+	b=WYSTTtULjVslfB/+nEw5nOhfkGE3zKk9Iv2Yr0J3o4PbFMJBS5BC/Yk4i0P4DTug5
+	 83+YGPYvH5IJjKpRiAWaA0lxAj3a3WOpSdQ46cPxvPpticsF98jTYd5Lu0/pG3aAVl
+	 wK5OmgXteH6tOk0Dfe7NtkjSVT0O5zNRwV+pb2W4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ahsan Atta <ahsan.atta@intel.com>,
-	Giovanni Cabiddu <giovanni.cabiddu@intel.com>,
-	Thomas Huth <thuth@redhat.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Abel Vesa <abel.vesa@oss.qualcomm.com>,
+	Georgi Djakov <djakov@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0285/1059] crypto: qat - fix active_devs leak on crypto alg registration failure
-Date: Fri,  4 Dec 2026 18:56:56 +0900
-Message-ID: <20261204100651.655001736@linuxfoundation.org>
+Subject: [PATCH 6.1 0286/1059] interconnect: qcom: icc-rpm: Handle icc_link_create() failures
+Date: Fri,  4 Dec 2026 18:56:57 +0900
+Message-ID: <20261204100651.679371318@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -70,151 +70,43 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ahsan Atta <ahsan.atta@intel.com>
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-[ Upstream commit 178829f1b5b259938188a10f4103fdb901b6435e ]
+[ Upstream commit b2079a6b8e8b92c6c45a22930e5b68a9c5c34645 ]
 
-adf_dev_start() registered both alg sets in a single condition.
-If qat_algs_register() succeeds but qat_asym_algs_register() fails,
-ADF_STATUS_CRYPTO_ALGS_REGISTERED is left clear, so adf_dev_stop() skips
-qat_algs_unregister(): the skciphers and aeads stay registered with
-active_devs stuck at 1, pinning the module.
+icc_link_create() can return errors. Don't ignore them.
 
-Both helpers leak active_devs internally as well - they increment it and
-return without decrementing when a crypto_register_*() call fails, and
-the asym path also leaves the already-registered akcipher behind.
-
-Split the registration in adf_dev_start() so that an asym failure
-unregisters qat_algs, and unwind active_devs (and the akcipher) on the
-error paths of both register helpers. While at it, propagate the error
-code returned by the register helpers instead of a blanket -EFAULT.
-
-Fixes: 9b2f33a1bfcd ("crypto: qat - fix unregistration of crypto algorithms")
-Signed-off-by: Ahsan Atta <ahsan.atta@intel.com>
-Reviewed-by: Giovanni Cabiddu <giovanni.cabiddu@intel.com>
-Reviewed-by: Thomas Huth <thuth@redhat.com>
-Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
-[ sashal: Added a missing int ret; declaration in adf_dev_start() because this tree's older version of the function doesn't declare it. ]
+Assisted-by: LLM
+Fixes: 30c8fa3ec61a ("interconnect: qcom: Add MSM8916 interconnect provider driver")
+Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+Link: https://patch.msgid.link/20260909-topic-icc_rpm_smd_qol-v1-3-6dc5b5e97626@oss.qualcomm.com
+Signed-off-by: Georgi Djakov <djakov@kernel.org>
+[ sashal: Replaced upstream's open-coded cleanup (including interface-clock disable) with a goto to the existing err_remove_nodes label, since this tree has no intf_clks support. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/crypto/qat/qat_common/adf_init.c      | 25 +++++++++++++-----
- drivers/crypto/qat/qat_common/qat_algs.c      | 15 ++++++-----
- drivers/crypto/qat/qat_common/qat_asym_algs.c | 26 ++++++++++++++-----
- 3 files changed, 46 insertions(+), 20 deletions(-)
+ drivers/interconnect/qcom/icc-rpm.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/crypto/qat/qat_common/adf_init.c b/drivers/crypto/qat/qat_common/adf_init.c
-index c397c58bd4a96..306bbf8eb46f1 100644
---- a/drivers/crypto/qat/qat_common/adf_init.c
-+++ b/drivers/crypto/qat/qat_common/adf_init.c
-@@ -169,6 +169,7 @@ int adf_dev_start(struct adf_accel_dev *accel_dev)
- 	struct adf_hw_device_data *hw_data = accel_dev->hw_device;
- 	struct service_hndl *service;
- 	struct list_head *list_itr;
-+	int ret;
+diff --git a/drivers/interconnect/qcom/icc-rpm.c b/drivers/interconnect/qcom/icc-rpm.c
+index 9047481fafd48..3418ac2e28de8 100644
+--- a/drivers/interconnect/qcom/icc-rpm.c
++++ b/drivers/interconnect/qcom/icc-rpm.c
+@@ -521,8 +521,11 @@ int qnoc_probe(struct platform_device *pdev)
+ 		node->data = qnodes[i];
+ 		icc_node_add(node, provider);
  
- 	set_bit(ADF_STATUS_STARTING, &accel_dev->status);
- 
-@@ -210,13 +211,23 @@ int adf_dev_start(struct adf_accel_dev *accel_dev)
- 	clear_bit(ADF_STATUS_STARTING, &accel_dev->status);
- 	set_bit(ADF_STATUS_STARTED, &accel_dev->status);
- 
--	if (!list_empty(&accel_dev->crypto_list) &&
--	    (qat_algs_register() || qat_asym_algs_register())) {
--		dev_err(&GET_DEV(accel_dev),
--			"Failed to register crypto algs\n");
--		set_bit(ADF_STATUS_STARTING, &accel_dev->status);
--		clear_bit(ADF_STATUS_STARTED, &accel_dev->status);
--		return -EFAULT;
-+	if (!list_empty(&accel_dev->crypto_list)) {
-+		ret = qat_algs_register();
-+		if (ret) {
-+			dev_err(&GET_DEV(accel_dev), "Failed to register crypto algs\n");
-+			set_bit(ADF_STATUS_STARTING, &accel_dev->status);
-+			clear_bit(ADF_STATUS_STARTED, &accel_dev->status);
-+			return ret;
+-		for (j = 0; j < qnodes[i]->num_links; j++)
+-			icc_link_create(node, qnodes[i]->links[j]);
++		for (j = 0; j < qnodes[i]->num_links; j++) {
++			ret = icc_link_create(node, qnodes[i]->links[j]);
++			if (ret)
++				goto err_remove_nodes;
 +		}
-+
-+		ret = qat_asym_algs_register();
-+		if (ret) {
-+			dev_err(&GET_DEV(accel_dev), "Failed to register crypto asym algs\n");
-+			qat_algs_unregister();
-+			set_bit(ADF_STATUS_STARTING, &accel_dev->status);
-+			clear_bit(ADF_STATUS_STARTED, &accel_dev->status);
-+			return ret;
-+		}
+ 
+ 		data->nodes[i] = node;
  	}
- 	set_bit(ADF_STATUS_CRYPTO_ALGS_REGISTERED, &accel_dev->status);
- 
-diff --git a/drivers/crypto/qat/qat_common/qat_algs.c b/drivers/crypto/qat/qat_common/qat_algs.c
-index 1e3bc170bf2d0..c578d45508d6d 100644
---- a/drivers/crypto/qat/qat_common/qat_algs.c
-+++ b/drivers/crypto/qat/qat_common/qat_algs.c
-@@ -1396,19 +1396,22 @@ int qat_algs_register(void)
- 	ret = crypto_register_skciphers(qat_skciphers,
- 					ARRAY_SIZE(qat_skciphers));
- 	if (ret)
--		goto unlock;
-+		goto err_dec;
- 
- 	ret = crypto_register_aeads(qat_aeads, ARRAY_SIZE(qat_aeads));
- 	if (ret)
--		goto unreg_algs;
-+		goto err_unreg_skciphers;
- 
--unlock:
- 	mutex_unlock(&algs_lock);
--	return ret;
-+	return 0;
- 
--unreg_algs:
-+err_unreg_skciphers:
- 	crypto_unregister_skciphers(qat_skciphers, ARRAY_SIZE(qat_skciphers));
--	goto unlock;
-+err_dec:
-+	active_devs--;
-+unlock:
-+	mutex_unlock(&algs_lock);
-+	return ret;
- }
- 
- void qat_algs_unregister(void)
-diff --git a/drivers/crypto/qat/qat_common/qat_asym_algs.c b/drivers/crypto/qat/qat_common/qat_asym_algs.c
-index fc0613f37b7e1..96f0fece1ceac 100644
---- a/drivers/crypto/qat/qat_common/qat_asym_algs.c
-+++ b/drivers/crypto/qat/qat_common/qat_asym_algs.c
-@@ -1284,13 +1284,25 @@ int qat_asym_algs_register(void)
- 	int ret = 0;
- 
- 	mutex_lock(&algs_lock);
--	if (++active_devs == 1) {
--		rsa.base.cra_flags = 0;
--		ret = crypto_register_akcipher(&rsa);
--		if (ret)
--			goto unlock;
--		ret = crypto_register_kpp(&dh);
--	}
-+	if (++active_devs != 1)
-+		goto unlock;
-+
-+	rsa.base.cra_flags = 0;
-+	ret = crypto_register_akcipher(&rsa);
-+	if (ret)
-+		goto err_dec;
-+
-+	ret = crypto_register_kpp(&dh);
-+	if (ret)
-+		goto err_unreg_akcipher;
-+
-+	mutex_unlock(&algs_lock);
-+	return 0;
-+
-+err_unreg_akcipher:
-+	crypto_unregister_akcipher(&rsa);
-+err_dec:
-+	active_devs--;
- unlock:
- 	mutex_unlock(&algs_lock);
- 	return ret;
 -- 
 2.53.0
 
