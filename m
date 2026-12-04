@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380494;
-	b=uFM+IUMb+DG4mKzOsq12RbB6Uv/vjcThuvVhX9W1lQGkIRFrHf+HHPqAwSX7yRTXFh/H
-	 kpLec95yPTq95dcY1laEx5DKf4v7EJxP4ekl75ZABA/gKFMF7ivY4W6bM3q/Q1Z4fRjX/
-	 5rcxwx3uBOdT+OMcofQD+NGse+TpJW3TAOKrzC2hDtKJU5sYbpnVaeDmNKarw1c8hyVBX
-	 h17IqVG1DP1FsSQhPQN+vF+eVYmtsNkn5JHdHfHH6/PdWRZ9XvBpkrcFYV0yDTeIyil+p
-	 GoyA5JulO+R8DnZN/FG9Pk2f4hf2236KMRINcWlq7JDM43pvl5uRsKsLjcwQiWOHTmQ==
+	t=1796380497;
+	b=mMvEmJG81XZoabqPtihopV6s1aWU8jZLzapI2aEn93to5g1bg/40rev0V6mHU8lYpzZI
+	 wRiFPqzFwNiltOR8oKSU2y2QZ8zVmnIGyfYCn/ylzkXTuwsCNF+gjkPsYEPdFdd1RfyOy
+	 v+hfmOX4rc0E1TZcN6fWxj3hOIR0+3c8u+Yq00R9q2Rs6/Sw3I0jDIIiS5c2aGacVsIka
+	 2iLPzNXfvxFovX71eW4LRGvwbFOeHI5Uf8e/a9HZ6aEDTOH2Cx9MbSYm2LXkprQKbr4aG
+	 62UEUc2PEH9THt//qY/hJPb0zGEOjzvDfpGET1pt/FUTtOrxAjcQ1kE+AmZfPnAhoWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380494;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380497;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=HSfz4G0+hxuoxlLzG0UGBq7ZqC0aNKuTIRAxY7ukvpE=;
-	b=yIYS+OypkUStlvyOQOmyo4YYLCbC4JZpED42Eoti9HdqCOAkV8sHUTSwJZZhuem0KUwR
-	 fyjQA0TfQwoHV189ew68uU+FeoO0BZJAoe/RZ52zYOPknPAFIMwCgPwVu6SGuH0ut7cMq
-	 6VGYCUEQDxIMWSTPJXZ7gnl0DJsWwP1qia/AHt92sT1FTCT9kG/fD9ta6MoBj0xctb3+G
-	 4nT55IAhG/pXt9PESmFdBLvm0odYxYaoVeYtxGLgWOa82ed3Y6e0lINkdGDF9HSJZKQ8H
-	 ciHstNcsMt7vvIRs94Kgwh/KfNSGjHutEgL0H6XKHhuQFtFWwiyp0h2U3ud6wEtpLhw==
+	bh=68V/DCslrO0YAPPWw7T15U53hHvCAA8pCqjPGQBUmFg=;
+	b=b3kqKgy8eADf0I0SE0rZLCAsXJ888KR3E72U8eXjir6AbjoJGJNv/ortcNp78tKfXt84
+	 AgkNifS+SqGzRHNnt74NCVerufkoI21nkTZlUwVVuBCbkB3vuUs3S+FdxrQFJc9ht3DDp
+	 SAO+siDxPOTNcZP/OL8uQJLlI8VUpPS4lOUb5LnWoXEIGOpkf+OSb6ONGqLh4Tv9thw2c
+	 dKMoPHL9HWgBDWctxIEKzbkuEQgegKRWxU4o0oKAlWQvN+uWf2SiTP/LHiluLnngaDX3S
+	 TghE+0tPsb5dQYEYcEgO9dT9DpChNhwdOWJ0Mva2aU7/HAi4cfazmrYQB76NRjyYBIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fYqh2pDW;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RRi6ZHJc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D309F606A339;
-	Fri,  4 Dec 2026 10:34:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19678606A680;
+	Fri,  4 Dec 2026 10:34:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fYqh2pDW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 509E31F00931;
-	Fri,  4 Dec 2026 10:34:54 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RRi6ZHJc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 860B71F000C2;
+	Fri,  4 Dec 2026 10:34:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380494;
-	bh=HSfz4G0+hxuoxlLzG0UGBq7ZqC0aNKuTIRAxY7ukvpE=;
+	s=korg; t=1796380497;
+	bh=68V/DCslrO0YAPPWw7T15U53hHvCAA8pCqjPGQBUmFg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fYqh2pDWw4x3munW826KdURS1xB+RpT4NAik85rrmnlcRzZ5HwVRYRuyJMfe3R1sf
-	 6otQsY0EWoV5mIRE98mED7jYX5Iaavvn5UaIMNnwjZ4iSjin0ep5DhV8rGAj0k2GqS
-	 jMEstwjTwW9Cr/LjmGvGjNnGyUFLB3VaieKQGJ70=
+	b=RRi6ZHJcyjgA0bqPDrZe1rq3yI9OmyTVe3bfzhoWtRyJdus0m56EB+W2pn3v1BGoI
+	 kaitlDB14teQ0+Rhy0LUSkgfxeHOAApCANJ7bX8yvlZspMoAqt/wEfGr425EtyQBYW
+	 eqWIWc07735t9/Klo+aQRzoa2AOGY7Y4PbGNZSBY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 297/742] bpf: Fail loads from a network header that was not set
-Date: Fri,  4 Dec 2026 19:02:41 +0900
-Message-ID: <20261204100642.929361882@linuxfoundation.org>
+Subject: [PATCH 7.3 298/742] bpf: Fix slices behind the end of an XDP packet
+Date: Fri,  4 Dec 2026 19:02:42 +0900
+Message-ID: <20261204100642.953743420@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -69,84 +69,60 @@ Content-Transfer-Encoding: 8bit
 
 From: Alexei Starovoitov <ast@kernel.org>
 
-[ Upstream commit 766907cdaeefb57faddc5d09a49bdd4ce20a6272 ]
+[ Upstream commit 2fc7a1733992e28d4c89f57e2c237b85b236d83c ]
 
-skb->network_header is 0 until something sets it. Loads at SKF_NET_OFF
-and bpf_skb_load_bytes_relative() start at skb->head then, and read
-headroom that nobody has written. qrtr and AF_XDP in copy mode make such
-skbs.
+A dynptr keeps the size that the packet had at bpf_dynptr_from_xdp().
+When the packet has shrunk since, bpf_dynptr_slice() takes the error of
+bpf_xdp_pointer() for "not linear" and copies from the frags. A linear
+packet has none, its skb_shared_info is what the buffer held before.
 
-Fail the load, like for the MAC header. A network header at skb->head
-counts as set when skb->data or the MAC header is there too. CAN and
-6LoWPAN make such skbs.
+Return NULL. Don't look at the frags of a linear packet for a length of
+0 at its end either.
 
-Fixes: 2e07fa9cd3ba ("[SK_BUFF]: Use offsets for skb->{mac,network,transport}_header on 64bit architectures")
-Fixes: 0f5d82f187e1 ("net/filter: Permit reading NET in load_bytes_relative when MAC not set")
+Fixes: 66e3a13e7c2c ("bpf: Add bpf_dynptr_slice and bpf_dynptr_slice_rdwr")
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261125032938.670542-40-alexei.starovoitov@gmail.com
+Link: https://patch.msgid.link/20261125032938.670542-41-alexei.starovoitov@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/linux/filter.h | 9 +++++++++
- kernel/bpf/core.c      | 2 ++
- net/core/filter.c      | 5 ++++-
- 3 files changed, 15 insertions(+), 1 deletion(-)
+ kernel/bpf/helpers.c | 4 +++-
+ net/core/filter.c    | 2 +-
+ 2 files changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/include/linux/filter.h b/include/linux/filter.h
-index 94bbdb948ab02..f05e12b38038d 100644
---- a/include/linux/filter.h
-+++ b/include/linux/filter.h
-@@ -1021,6 +1021,15 @@ static inline void bpf_restore_data_end(
- 	cb->data_end = saved_data_end;
- }
+diff --git a/kernel/bpf/helpers.c b/kernel/bpf/helpers.c
+index 42d6b22edfcdf..991d03fede8c2 100644
+--- a/kernel/bpf/helpers.c
++++ b/kernel/bpf/helpers.c
+@@ -13,6 +13,7 @@
+ #include <linux/sched.h>
+ #include <linux/uidgid.h>
+ #include <linux/filter.h>
++#include <net/xdp.h>
+ #include <linux/ctype.h>
+ #include <linux/jiffies.h>
+ #include <linux/pid_namespace.h>
+@@ -3092,7 +3093,8 @@ __bpf_kfunc void *bpf_dynptr_slice(const struct bpf_dynptr *p, u64 offset,
+ 		if (!IS_ERR_OR_NULL(xdp_ptr))
+ 			return xdp_ptr;
  
-+/*
-+ * If nothing has set the header, it points to headroom that was not written.
-+ * The packet starts at skb->head when skb->data or the MAC header is there.
-+ */
-+static inline bool bpf_skb_has_network_header(const struct sk_buff *skb)
-+{
-+	return skb->network_header || !skb->mac_header || !skb_headroom(skb);
-+}
-+
- static inline u8 *bpf_skb_cb(const struct sk_buff *skb)
- {
- 	/* eBPF programs may read/write skb->cb[] area to transfer meta
-diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
-index 90eba581fcef4..307c0a1d854e2 100644
---- a/kernel/bpf/core.c
-+++ b/kernel/bpf/core.c
-@@ -81,6 +81,8 @@ void *bpf_internal_load_pointer_neg_helper(const struct sk_buff *skb, int k, uns
- 	u8 *ptr = NULL;
- 
- 	if (k >= SKF_NET_OFF) {
-+		if (unlikely(!bpf_skb_has_network_header(skb)))
-+			return NULL;
- 		ptr = skb_network_header(skb) + k - SKF_NET_OFF;
- 	} else if (k >= SKF_LL_OFF) {
- 		if (unlikely(!skb_mac_header_was_set(skb)))
+-		if (!buffer__nullable)
++		/* the packet may be shorter than it was for bpf_dynptr_from_xdp() */
++		if (!buffer__nullable || ptr->offset + offset + len > xdp_get_buff_len(ptr->data))
+ 			return NULL;
+ 		bpf_xdp_copy_buf(ptr->data, ptr->offset + offset, buffer__nullable, len, false);
+ 		return buffer__nullable;
 diff --git a/net/core/filter.c b/net/core/filter.c
-index 96a3a208b575b..9f0cfb0b52357 100644
+index 9f0cfb0b52357..22246ec8f0c68 100644
 --- a/net/core/filter.c
 +++ b/net/core/filter.c
-@@ -232,7 +232,8 @@ static int bpf_skb_load_helper_convert_offset(const struct sk_buff *skb, int off
- 		return offset;
+@@ -4332,7 +4332,7 @@ void *bpf_xdp_pointer(struct xdp_buff *xdp, u32 offset, u32 len)
+ 	if (unlikely(offset + len > xdp_get_buff_len(xdp)))
+ 		return ERR_PTR(-EINVAL);
  
- 	if (offset >= SKF_NET_OFF)
--		return offset - SKF_NET_OFF + skb_network_offset(skb);
-+		return bpf_skb_has_network_header(skb) ?
-+		       offset - SKF_NET_OFF + skb_network_offset(skb) : INT_MIN;
+-	if (likely(offset < size)) /* linear area */
++	if (likely(offset < size || !xdp_buff_has_frags(xdp))) /* linear area */
+ 		goto out;
  
- 	if (offset >= SKF_LL_OFF && skb_mac_header_was_set(skb))
- 		return offset - SKF_LL_OFF + skb_mac_offset(skb);
-@@ -1862,6 +1863,8 @@ BPF_CALL_5(bpf_skb_load_bytes_relative, const struct sk_buff *, skb,
- 		start = skb_mac_header(skb);
- 		break;
- 	case BPF_HDR_START_NET:
-+		if (unlikely(!bpf_skb_has_network_header(skb)))
-+			goto err_clear;
- 		start = skb_network_header(skb);
- 		break;
- 	default:
+ 	sinfo = xdp_get_shared_info_from_buff(xdp);
 -- 
 2.53.0
 
