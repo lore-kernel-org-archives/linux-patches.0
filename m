@@ -1,51 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381170;
-	b=WmqDXghrsJgdokswBpYdnloUApRgS8ig+PnduIZZiq59AW6AoJ1DEyoK5OO1I9opgrPU
-	 quGeHtGTEvJkTLDcTonQs3t4r3gkvLY2GYOjurFFKh0B/4glAlgrit0wmOZNaddu3cx1P
-	 q1FFKfnZldIHxlld58VexGead5KqbaYx8WPO/7wPoUJV+RptcRYqze8Ajl3+8ELTookEV
-	 ajqEBo+1Ndno431VgcuRj02vv9rdDuLxGG8CNfIRZrxiUhZPz38yMMjPwwlSwatffbIar
-	 D7tJlFvjfqUSEL/kHQE3cMQplbzSJtN+3SkHKzp2zowGQ5/BpeYnji1/CG5Yz5Q4ioQ==
+	t=1796381172;
+	b=O61U4YI5pN5Os6irl23gwKhCkz4xyIJ55zkVlDlFKhsIXkVT8nzzB0Bny5MQ0/tIHx09
+	 X4F8/dthvLa81XoGWQB8s8ioaaTDdtwpT6ubRuHxniZDtrl+qSCVmbQfvhxwDh4eZ3tzC
+	 U/46QeUpjDMRvO1xyF8W0oHjbZx466RDXZg0S2EKRe01xM7/DAZ9coV4NnUYwrdRtq11x
+	 OHLH+F+LPzmpSErRZmUQV+qd+Nj5XZntDPCp32sYOVTGDDusfIRHBxGVh7LU2bZDtT/Ib
+	 2YfAPLbpa1e3tJUwjD5D5neXtM6POAItdCtY2fyNSRWhK9gl3cPx1ImPIwpMdIL4RsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381170;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381172;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=uIObwUXBXa/cg7FEWt87gi2QUdtPSn7Jg05MtGDyB48=;
-	b=wXlzl0yPQ/NxkHS8aGvS4A4bRIkfehHDZDaQV2pPrgNl2MBVK17CgPCTabhCupjkkQzP
-	 FyZ6S/BNtE35yLMlIks23u815DQ01E2L9FdTl1eJaA0dnf1JVgO/RdTBNfxl3XR0/TyoJ
-	 hkRoYCZXnAk736UvfwYAf+xx6bYEfGi63shw0y9JsjQ2s6QPiU3ZaH/e9yEU6Zi9ptXRF
-	 cxYHuwlA3JEIX97A+1NV8V2DdhFS56ePcHthZRnVcEC9R49BF7ZcBE3PfDTVfJNZ+kzDB
-	 takw08dLx7IwDh8+hmEegnIu6Xuck3uF2eepzWXdRjEK3A0mzTSB89eRWg8gUUhiQXA==
+	bh=fGB2DFqkzlwOV5xCAUKMDwwPklHCMlAO8wCmKcgR30o=;
+	b=gIPLsFZ+3JyM3X64SqbawDZQy9eh9LzbZJWcEb/c8IJ0FUdMfRw98RSiqSoPcGHHJsKF
+	 Wg9WflDsU5U9ssGRigZryELjuZZPbhxCzq42XIMvzFv3DkRGvLAuTcol6+ExL2AyCpKvu
+	 AIfEGzVzzbz1sjpU/Vj7bAsdosvKRdTh+5GzHYiRdgp8GbAWVPZFvXaIucvMZj5Jfv/CB
+	 zJiUotKrdB25XORlfwgQa5xp8yfAYTfy3FeUZJN8VEMDoJH17uUIolx9vkiANwsvsaAp6
+	 pRj9trCtvEmZftfuAJkowTdTeZM7X/zCWVibMbrAOrr2RI6qwyps+DE/LKzTAeFTc8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dDo3287I;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SBufZ835;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4463D606A32C;
-	Fri,  4 Dec 2026 10:46:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80362606A32F;
+	Fri,  4 Dec 2026 10:46:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dDo3287I
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4ED01F000C2;
-	Fri,  4 Dec 2026 10:46:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SBufZ835
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0187D1F000C2;
+	Fri,  4 Dec 2026 10:46:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381170;
-	bh=uIObwUXBXa/cg7FEWt87gi2QUdtPSn7Jg05MtGDyB48=;
+	s=korg; t=1796381172;
+	bh=fGB2DFqkzlwOV5xCAUKMDwwPklHCMlAO8wCmKcgR30o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dDo3287IjJJ/tqva9ps8nYPQLoVcQC9kgXlOT0Y6cNBDbsbbutUfvTo2yDhJuNLSD
-	 E5DBd8vP45t7wKnT3vdXvrmw9GHzNnICW1Odv+VUS9GH7q7t4o0CkU/GDWIwK5xs1m
-	 uFw0aSL69GiwWvbLHZOPGEkA7T4aopKnX25P34+Y=
+	b=SBufZ8353YQw2H9Gd/EAkZybAAgJj0Fxkef8CKKuYXFim0/UtO+wT/yFJZ+F70vWb
+	 bLYXrSO/RB7BjCZnnf1p5y5JU14DAVgKkuDkRtHh63XDwF837nikSWShuQYJC9GPdr
+	 q6OY/hgZFeNBKD0WNiecEBEXem8S4Xwg7JviFqmA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Vincent Donnefort <vdonnefort@google.com>,
-	Steven Rostedt <rostedt@goodmis.org>
-Subject: [PATCH 7.3 572/742] ring-buffer: Check remote reader page commit before meta entries
-Date: Fri,  4 Dec 2026 19:07:16 +0900
-Message-ID: <20261204100650.333534582@linuxfoundation.org>
+	Cen Zhang <zzzccc427@gmail.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Joseph Qi <joseph.qi@linux.alibaba.com>,
+	Mark Fasheh <mark@fasheh.com>,
+	Joel Becker <jlbec@evilplan.org>,
+	Heming Zhao <heming.zhao@suse.com>,
+	Jia-Ju Bai <baijiaju1990@gmail.com>,
+	jjzuming@gmail.com
+Subject: [PATCH 7.3 590/742] ocfs2/dlmfs: keep the superblock alive during lock work
+Date: Fri,  4 Dec 2026 19:07:34 +0900
+Message-ID: <20261204100650.800453440@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -67,120 +73,104 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Vincent Donnefort <vdonnefort@google.com>
+From: Cen Zhang <zzzccc427@gmail.com>
 
-commit 27d44f1c58092c56cf38adf831ca4cfe05b4a03c upstream.
+commit e9e66aa5ef1a76ec92fe41c5eb16fda7a39db279 upstream.
 
-__rb_get_reader_page_from_remote() bails out when rb_num_of_entries() is
-zero before verifying if there is more data committed on the current
-reader_page (rb_page_size()), while simple_ring_buffer updates
-page::commit before meta::entries. As a consequence, a race between the
-writer and reader could lead to __rb_get_reader_page_from_remote()
-returning NULL, while more data is available for reading on the ring
-buffer.
+Queued dlmfs lock work holds an inode reference, but no active reference
+to its superblock.  The workqueue is drained on module exit rather than on
+each dlmfs unmount, and an inode reference does not stop superblock
+shutdown: generic_shutdown_super() reports the busy inode and goes on.
 
-  CPU0 (writer)                       CPU1 (reader)
-  -------------                       -------------
-  local_set(&page->commit, write);
-                                      __rb_get_reader_page_from_remote()
-                                        !rb_read_remote_meta_page()
-                                          return NULL;
-  simple_rb_meta_inc(meta->entries, 1);
+  DLM callback / worker               Unmount
+  ---------------------               -------
+  queue lock work; igrab(inode)
+  worker delayed
+                                      drop last active superblock ref
+                                      kill_anon_super()
+                                        report the busy inode
+                                        free the superblock
+  finish lock work
+  iput(inode)
+    access the inode's freed superblock
 
-This is an issue for rb_advance_reader() which always expects
-rb_get_reader_page() to return a page.
+Flushing the workqueue from a dlmfs kill_sb would not be enough: a
+blocking AST can queue new work for an inode that is still alive after the
+flush and before eviction, and that work again holds only an inode
+reference.
 
-Fix this issue by swapping the checks in
-__rb_get_reader_page_from_remote(): first it verifies if there is more
-to read in the current reader page, then it verifies if there's anything
-at all in the ring buffer.
+Take an active superblock reference before acquiring the queued inode
+reference, with the atomic_inc_not_zero() on s_active that grab_super()
+and the NFS and procfs superblock walkers use.  Decline to queue if the
+superblock is already shutting down; the inode is then being evicted and
+user_dlm_destroy_lock() tears the lock down.  The existing l_lock and
+USER_LOCK_QUEUED flag serialize this with other queue attempts.  Each
+execution drops its inode reference before releasing the active superblock
+reference, outside l_lock.  If that releases the last active reference,
+the unmount completes on the worker; it only waits for DLM replies and
+never for this workqueue.
 
-Also, if the reader observes the meta::entries update before
-page::commit while the writer moves tail_page, it could swap reader_page
-out and drop unread events. Order page::commit before meta::entries on
-the writer and rb_read_remote_meta_page() before rb_page_size() on the
-reader size.
+Only the relevant frames of the report are kept:
 
-Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/20261113152729.837429-3-vdonnefort@google.com
-Fixes: 2e67fabd8b77 ("ring-buffer: Introduce ring-buffer remotes")
-Fixes: 34e5b958bdad ("tracing: Introduce simple_ring_buffer")
-Signed-off-by: Vincent Donnefort <vdonnefort@google.com>
-Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
+Oops: general protection fault, probably for non-canonical address 0xfbd59c0000000026: 0000 [#1] SMP KASAN NOPTI
+KASAN: maybe wild-memory-access in range [0xdead000000000130-0xdead000000000137]
+Workqueue: user_dlm user_dlm_unblock_lock
+RIP: 0010:iput+0x246/0xc10
+Call Trace:
+ <TASK>
+ user_dlm_unblock_lock+0x503/0xa50
+ process_one_work+0x9a8/0x1b40
+ worker_thread+0x65c/0xe40
+ </TASK>
+
+Link: https://lore.kernel.org/pm-ocfs2-objects-candidate-0054-v6-c3887cceae3b039e591e@gmail.com
+Fixes: 8df08c89c668 ("[PATCH] OCFS2: The Second Oracle Cluster Filesystem")
+Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
+Cc: Mark Fasheh <mark@fasheh.com>
+Cc: Joel Becker <jlbec@evilplan.org>
+Cc: Heming Zhao <heming.zhao@suse.com>
+Cc: Jia-Ju Bai <baijiaju1990@gmail.com>
+Cc: <jjzuming@gmail.com>
+Cc: <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- kernel/trace/ring_buffer.c        |   19 +++++++++++++------
- kernel/trace/simple_ring_buffer.c |    6 ++++++
- 2 files changed, 19 insertions(+), 6 deletions(-)
 
---- a/kernel/trace/ring_buffer.c
-+++ b/kernel/trace/ring_buffer.c
-@@ -5615,14 +5615,12 @@ unsigned long ring_buffer_overruns(struc
+ fs/ocfs2/dlmfs/userdlm.c |   12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
+---
+ fs/ocfs2/dlmfs/userdlm.c |   12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
+
+--- a/fs/ocfs2/dlmfs/userdlm.c
++++ b/fs/ocfs2/dlmfs/userdlm.c
+@@ -162,7 +162,13 @@ static void user_dlm_unblock_lock(struct
+ 
+ static void __user_dlm_queue_lockres(struct user_lock_res *lockres)
+ {
++	struct inode *inode = user_dlm_inode_from_user_lockres(lockres);
++
+ 	if (!(lockres->l_flags & USER_LOCK_QUEUED)) {
++		/* Pin the superblock through the worker's iput(). */
++		if (!atomic_inc_not_zero(&inode->i_sb->s_active))
++			return;
++
+ 		user_dlm_grab_inode_ref(lockres);
+ 
+ 		INIT_WORK(&lockres->l_work, user_dlm_unblock_lock);
+@@ -275,9 +281,11 @@ static struct ocfs2_locking_protocol use
+ 
+ static inline void user_dlm_drop_inode_ref(struct user_lock_res *lockres)
+ {
+-	struct inode *inode;
+-	inode = user_dlm_inode_from_user_lockres(lockres);
++	struct inode *inode = user_dlm_inode_from_user_lockres(lockres);
++	struct super_block *sb = inode->i_sb;
++
+ 	iput(inode);
++	deactivate_super(sb);
  }
- EXPORT_SYMBOL_GPL(ring_buffer_overruns);
  
--static bool rb_read_remote_meta_page(struct ring_buffer_per_cpu *cpu_buffer)
-+static void rb_read_remote_meta_page(struct ring_buffer_per_cpu *cpu_buffer)
- {
- 	local_set(&cpu_buffer->entries, READ_ONCE(cpu_buffer->meta_page->entries));
- 	local_set(&cpu_buffer->overrun, READ_ONCE(cpu_buffer->meta_page->overrun));
- 	local_set(&cpu_buffer->pages_touched, READ_ONCE(cpu_buffer->meta_page->pages_touched));
- 	local_set(&cpu_buffer->pages_lost, READ_ONCE(cpu_buffer->meta_page->pages_lost));
--
--	return rb_num_of_entries(cpu_buffer);
- }
- 
- static void rb_update_remote_head(struct ring_buffer_per_cpu *cpu_buffer)
-@@ -5825,8 +5823,13 @@ __rb_get_reader_page_from_remote(struct
- {
- 	struct buffer_page *new_reader, *prev_reader, *prev_head, *new_head, *last;
- 
--	if (!rb_read_remote_meta_page(cpu_buffer))
--		return NULL;
-+	rb_read_remote_meta_page(cpu_buffer);
-+
-+	/*
-+	 * Order meta::entries read before page::commit, most likely paired with
-+	 * simple_ring_buffer_commit().
-+	 */
-+	smp_rmb();
- 
- 	/* More to read on the reader page */
- 	if (cpu_buffer->reader_page->read < rb_page_size(cpu_buffer->reader_page)) {
-@@ -5835,6 +5838,9 @@ __rb_get_reader_page_from_remote(struct
- 		return cpu_buffer->reader_page;
- 	}
- 
-+	if (!rb_num_of_entries(cpu_buffer))
-+		return NULL;
-+
- 	prev_reader = cpu_buffer->subbuf_ids[cpu_buffer->meta_page->reader.id];
- 
- 	if (cpu_buffer->remote->swap_reader_page(cpu_buffer->cpu,
-@@ -6903,7 +6909,8 @@ int ring_buffer_poll_remote(struct trace
- 		cpu_buffer = buffer->buffers[cpu];
- 
- 		guard(raw_spinlock)(&cpu_buffer->reader_lock);
--		if (rb_read_remote_meta_page(cpu_buffer))
-+		rb_read_remote_meta_page(cpu_buffer);
-+		if (rb_num_of_entries(cpu_buffer))
- 			rb_wakeups(buffer, cpu_buffer);
- 
- 		return 0;
---- a/kernel/trace/simple_ring_buffer.c
-+++ b/kernel/trace/simple_ring_buffer.c
-@@ -296,6 +296,12 @@ void simple_ring_buffer_commit(struct si
- {
- 	local_set(&cpu_buffer->tail_page->page->commit,
- 		  cpu_buffer->tail_page->write);
-+
-+	/*
-+	 * Order page::commit before meta::entries. Paired with
-+	 * __rb_get_reader_page_from_remote().
-+	 */
-+	smp_wmb();
- 	simple_rb_meta_inc(cpu_buffer->meta->entries, 1);
- 
- 	/*
+ static void user_dlm_unblock_lock(struct work_struct *work)
 
 
