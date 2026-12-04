@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387674;
-	b=nARa462nuONW/0X4i/GajdhmQWukaQZVMIjsvu2SFHWdRTzkzznPOVc65wT7Q3SCyPje
-	 ha3su5sxQNLXEbry2dDpkmTUeLSUsRpQxeGD8tDXMINPj5+gcpSf2tU4yYLvi+UgLDc9O
-	 DdHczquz+IGf4cMOdek3R6P9cCoumVnxGB5WJkldW2p1GnhZaU2vpkA12rLaAMLoRk0vl
-	 u1M5+VJQ1ehwVPrQP5GVEofjw9kuUBxVcVEZd/dWEDSVEXeN7vz1P/AxKh5bFmI9ZLMQM
-	 F/e56pryY9kDaaBUYzEOD2/EwtNl6jvmjg0/pVgXO8F7Y32XYIGeJb3WgXVX1FIIx6g==
+	t=1796387677;
+	b=3C6VnsND6NNok1mrr2BFZLHk7O1HTtgxtorUmiWuqmyXWA0JMmtju//kjw+K+pU919aD
+	 wK66PzWxGNI16jOvpuNCyG+KGgyySAaBiWqLZytXuRQMhqXPcTHr29mTT8u8dgKZa0AFn
+	 qwNpj1oLz1IZYSGKLJ3wQ0V/0W2UznmLih0N1NOcv/VgprqV183gXzAi/UJ+I2P0BIqM1
+	 m19zKmt9F6/6FXP7FuaoYXoxw58OszhHk/FBjcDZyFfFOr8Nfpn/+NMei+yaIJTDTO2g6
+	 GX0CxQTDknmro8QwBdgkRUh8Iy8hIFDNSQHgkbSbhLt0AOyGmDl4GmgCQUDJzwIGm+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387674;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387677;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=g1Ay/RFwChqN3fl7zM9mRJD4oA5pw7zcojkHC4syW6c=;
-	b=jvUL+oMk3fvbTtYkLcods8H9gZMO1ATraBRvB/ywXs3d0zazC9NSVwQ4HVvvsEtfGXNM
-	 ZZR5ghmvFWL4LMI2juMGkTo7eTRN0H2x4wC7u97n0cDn5CSa4LdD4a7h0zIjwmW5UjgIF
-	 zPcUdO+rLS76SjtFKdSuDt/lL+PhDIycJ4Co2GSmsXvWqoruL4Pr7o/S0XkYilxbc2gPw
-	 pW5qNVAmLos0XyU3BHxrSviPZsBvqTsLbPHtA/Y71PHPQqmFb4r5C7fKuMdQz2KiTaaIm
-	 MtoUxhV+for+tTdnMyqusImnu68DjXFOLZZwlQyxgRCzI1Y0tit2A9z16zIiP3gd5/Q==
+	bh=IzgDqgMAe7iAno0UmjsyrBb0KtaXEhTipr/20NgC8g4=;
+	b=WPB4P1ubByPg6+5IHl4J7Ut8YldzxI6IJOYeIY4O2ZL5SxaPTqAl/dCxrSgJgaMa1cyw
+	 iQF3ZlwlI3IoBtzKu2xYQJUZL/udkDo/gqtxSiCjQufIjrDs9IAUR5uHQzKMFNMlEAgEq
+	 9ieAq87rgL+MdUWWAKxgiqqQi6Izv98NMuLuGHywyBw2LsrtQOtJtWpXQjaTcVFrcB6o9
+	 mV3U2LVOw9u5BFWT30b5yA+P1ZjH2rCOfiflmrR2NtGAi0jm+QMbZN2EuMp+1JU5hnQlD
+	 h+8jGEGxEHy9Dee21GXWg4gIL3vFrYPvw6qeBBuDpUQv0aNYM3jjdR8qtYU2qYZ9Oag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KxJg4Deg;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=r93w5uBU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C891F606A322;
-	Fri,  4 Dec 2026 12:34:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 111AC606A322;
+	Fri,  4 Dec 2026 12:34:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KxJg4Deg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 43C431F000C2;
-	Fri,  4 Dec 2026 12:34:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=r93w5uBU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7EC231F0092C;
+	Fri,  4 Dec 2026 12:34:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387674;
-	bh=g1Ay/RFwChqN3fl7zM9mRJD4oA5pw7zcojkHC4syW6c=;
+	s=korg; t=1796387676;
+	bh=IzgDqgMAe7iAno0UmjsyrBb0KtaXEhTipr/20NgC8g4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KxJg4DegxL1kNGRmt2ltG1XsUcyrHGlL2L9zPBGG+T/JXIMS27FmQPvziazTosE7h
-	 zrc509nQQAAYFkWUj14yfouhN2d/hRkKcSJrUsEyk++Adbow/wosHeQuGnu5gLi7VB
-	 ioZz68o4anL0OlRjFE5NkcffrCQvY3DSzwZDnQSE=
+	b=r93w5uBUFXUWCQ0z5sl5EcwxIiLbuk+jVxAous31YFbzFf88v08J2qH+1IDd9F1j6
+	 HiK4vmvq108ycSHf/f4Q9A8xANP4kvGrajDvMDr/uyg/9SP7PkFV1gYvIvB7VqI6m2
+	 Al+TYVT4RbYZAAwPOdwKxlm50b6/VdlTN8vHgdR4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	sashiko-bot@kernel.org,
-	Frank Li <Frank.Li@nxp.com>,
 	Linus Walleij <linusw@kernel.org>,
+	Frank Li <Frank.Li@nxp.com>,
 	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0343/1059] dmaengine: ste_dma40: Reject direction changes after allocation
-Date: Fri,  4 Dec 2026 18:57:54 +0900
-Message-ID: <20261204100653.152899065@linuxfoundation.org>
+Subject: [PATCH 6.1 0344/1059] dmaengine: ste_dma40: Fix logical channel bounds check
+Date: Fri,  4 Dec 2026 18:57:55 +0900
+Message-ID: <20261204100653.178046412@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -72,96 +72,62 @@ Content-Transfer-Encoding: 8bit
 
 From: Linus Walleij <linusw@kernel.org>
 
-[ Upstream commit 77ebc64f40717b8501793b5f5ee717a141e62e8e ]
+[ Upstream commit 57938e0c2a24f9f792fe9f611391ef6b58d1aa21 ]
 
-Logical channel allocation uses the configured direction to select the
-source or destination allocation mask, derive the logical channel number,
-and choose the LCPA location.
+d40_validate_conf() checks the raw dev_type against num_log_chans,
+but d40_allocate_channel() derives the lookup_log_chans index as either
+2 * dev_type or 2 * dev_type + 1.
 
-d40_set_runtime_config_write() nevertheless overwrites the configured
-direction when a transfer is prepared for the opposite direction.
-d40_free_dma() then clears the wrong allocation mask, leaking the original
-resource and potentially releasing one used by another client.
+Validate the dev_type against the derived logical channel index limit so
+channel allocation cannot write past lookup_log_chans.
 
-Reject directions that differ from the direction used during allocation
-and propagate runtime configuration errors to callers. Skip slave runtime
-configuration for memcpy transfers, which also use d40_prep_sg() but do
-not require it.
-
-Fixes: 95e1400fa131 ("DMAENGINE: add runtime slave config to DMA40 v3")
+Fixes: 26955c07dcf3 ("dmaengine: ste_dma40: Amalgamate DMA source and destination channel numbers")
 Reported-by: sashiko-bot@kernel.org
 Closes: https://lore.kernel.org/dmaengine/20260618051539.15E201F000E9@smtp.kernel.org/
 Assisted-by: LLM
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
 Signed-off-by: Linus Walleij <linusw@kernel.org>
-Link: https://patch.msgid.link/20260927-dma40-fixes-v7-18-89f595e8851d@kernel.org
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Link: https://patch.msgid.link/20260927-dma40-fixes-v7-19-89f595e8851d@kernel.org
 Signed-off-by: Vinod Koul <vkoul@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/dma/ste_dma40.c | 29 ++++++++++++++---------------
- 1 file changed, 14 insertions(+), 15 deletions(-)
+ drivers/dma/ste_dma40.c | 17 ++++++++++++++---
+ 1 file changed, 14 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/dma/ste_dma40.c b/drivers/dma/ste_dma40.c
-index 3ec960b6a16d2..15f55802e8036 100644
+index 15f55802e8036..e5260139f5da4 100644
 --- a/drivers/dma/ste_dma40.c
 +++ b/drivers/dma/ste_dma40.c
-@@ -2372,7 +2372,13 @@ d40_prep_sg(struct dma_chan *dchan, struct scatterlist *sg_src,
- 		return NULL;
+@@ -1843,15 +1843,26 @@ static int d40_validate_conf(struct d40_chan *d40c,
+ {
+ 	int res = 0;
+ 	bool is_log = conf->mode == STEDMA40_MODE_LOGICAL;
++	bool invalid_dev_type = conf->dev_type < 0;
+ 
+ 	if (!conf->dir) {
+ 		chan_err(d40c, "Invalid direction.\n");
+ 		res = -EINVAL;
  	}
  
--	d40_set_runtime_config_write(dchan, &chan->slave_config, direction);
-+	if (direction != DMA_MEM_TO_MEM) {
-+		ret = d40_set_runtime_config_write(dchan,
-+						   &chan->slave_config,
-+						   direction);
-+		if (ret)
-+			return NULL;
-+	}
- 
- 	spin_lock_irqsave(&chan->lock, flags);
- 
-@@ -2843,6 +2849,13 @@ static int d40_set_runtime_config_write(struct dma_chan *chan,
- 		return -EINVAL;
- 	}
- 
-+	if (direction != cfg->dir) {
-+		chan_err(d40c,
-+			 "transfer direction %d differs from allocated direction %d\n",
-+			 direction, cfg->dir);
-+		return -EINVAL;
+-	if ((is_log && conf->dev_type > d40c->base->num_log_chans)  ||
+-	    (!is_log && conf->dev_type > d40c->base->num_phy_chans) ||
+-	    (conf->dev_type < 0)) {
++	if (!invalid_dev_type && is_log) {
++		int max_dev_type;
++
++		if (conf->dir == DMA_DEV_TO_MEM)
++			max_dev_type = DIV_ROUND_UP(d40c->base->num_log_chans, 2);
++		else
++			max_dev_type = d40c->base->num_log_chans / 2;
++
++		invalid_dev_type = conf->dev_type >= max_dev_type;
 +	}
 +
- 	src_addr_width = config->src_addr_width;
- 	src_maxburst = config->src_maxburst;
- 	dst_addr_width = config->dst_addr_width;
-@@ -2851,13 +2864,6 @@ static int d40_set_runtime_config_write(struct dma_chan *chan,
- 	if (direction == DMA_DEV_TO_MEM) {
- 		config_addr = config->src_addr;
- 
--		if (cfg->dir != DMA_DEV_TO_MEM)
--			dev_dbg(d40c->base->dev,
--				"channel was not configured for peripheral "
--				"to memory transfer (%d) overriding\n",
--				cfg->dir);
--		cfg->dir = DMA_DEV_TO_MEM;
--
- 		/* Configure the memory side */
- 		if (dst_addr_width == DMA_SLAVE_BUSWIDTH_UNDEFINED)
- 			dst_addr_width = src_addr_width;
-@@ -2867,13 +2873,6 @@ static int d40_set_runtime_config_write(struct dma_chan *chan,
- 	} else if (direction == DMA_MEM_TO_DEV) {
- 		config_addr = config->dst_addr;
- 
--		if (cfg->dir != DMA_MEM_TO_DEV)
--			dev_dbg(d40c->base->dev,
--				"channel was not configured for memory "
--				"to peripheral transfer (%d) overriding\n",
--				cfg->dir);
--		cfg->dir = DMA_MEM_TO_DEV;
--
- 		/* Configure the memory side */
- 		if (src_addr_width == DMA_SLAVE_BUSWIDTH_UNDEFINED)
- 			src_addr_width = dst_addr_width;
++	if (invalid_dev_type ||
++	    (!is_log && conf->dev_type > d40c->base->num_phy_chans)) {
+ 		chan_err(d40c, "Invalid device type (%d)\n", conf->dev_type);
+ 		res = -EINVAL;
+ 	}
 -- 
 2.53.0
 
