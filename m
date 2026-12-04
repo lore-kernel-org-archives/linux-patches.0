@@ -1,56 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383279;
-	b=Zp1N3h6BO7OEnFAwvll+atP3q1XGHJgtm5B8Spsm/knT40S3j4fCP0XGoPC3PQZNWJvM
-	 OvjMa2gdSSw4eFHfXcAOxBKyg1/TybjF98kP+3k3YhUwtg/bbDnrU6YRyUZbUxJezVxrw
-	 Gu0Dgmeh7iShXy7IUejYxJ8Zbhua8VB7frzfSZhHXWogzAGsKjcYkgA6WR+5ZKCHa6WMD
-	 juEmM924XZjRvl/BJ9Oi2A1rRdstN21liU+ERa2umptKrBTT8CrCrnZ8c3SvQBP0rD3oQ
-	 arzs1RL+LiHKhhvEUiNoThC5bFxtB02EjuxQd5j92YesvBqDut2F3rlYV+tb5ozbwUA==
+	t=1796383281;
+	b=VMcYZRbhiGuHf2fy6NkT1nvkEw+e1gIVc2X+A0Y5VpbREickfhOAic65ABKkGJ43rw/w
+	 uarJNLpPviyXdj19NhhoXmlMMKVJ1XoOhm6csr3o+ITRivHdzwuAmusq3tqSmQDyPIjHk
+	 ZfcS60Ji3iVSV62xGCXFpmWR/+hiWNiG2akyTcw7z3ofguU4cuQhyRWN7Z+5vBwgZfDDp
+	 cdaUa8t5tCoYhFORV8FQ3+w9zOM4GQQHw93cL5tXvvARsYbDyOEu48LUXYQTxsKGmC4Dk
+	 s/HfV6Gozn2IjvfEiEAuJzHfwB1WVSmjDbNj3T5XgSDyrA8n9GZrnIKnZOKTew/XM8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383279;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383281;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=FmMCe6sKp2wOdU2dhp00xpjk+O1PQHftKh/2ZwfeMxM=;
-	b=QleZk05Xh/fmHdxuv28II22c4HDq1eLgm3IRLKWOhKjd4VN0F8RrugNMX+IHxN0OAhSZ
-	 00RukI9E7MkDtGeyA9ieF17t/qAKUM2UrWqlXOeHEtcYpBLR+hkStw6lADqigAKv3IYbU
-	 Z/AdL5Niy8bwxmUZtEYiOrRv7fMnCdf0QA2GW+QNwCM1tae03vhISk1R6q5jM2gHf9IIV
-	 E+kw+Evzfm6y8dM4pwT2AiaOD8tuXCrf6R0pKdU9SSC9jATx/yeLBFbd85MrF4ynvXzVS
-	 wcas78mC8Qc/YMWtjxre+fmPZTMJZXQWHYgSvrlBa1Cp06BHQNYJc5l2JoIVJkIdIDA==
+	bh=j1ldRoVu1inAEDBoPK9tmTqFABREEgfF2JfRbUvGN6E=;
+	b=U2K9ElDTH/u+1LKduZ0r/R/zqtQo3nQFEJeCEKFFjtT9yCjkLBgQ2IormSwUOxKmATGB
+	 l8BSSQcr6duthvvyTyDmDc9Gh5Om+IiLfADIzK20+igDF9OqC6O/3zJwNNaZ0XDmDkjHB
+	 I2Dugv/wgJS5aYL4S6F0ZnRR4ytASEcgq+E1Ert+osAnDd45TyBtzxzKgv324mMxEc5Dy
+	 AwjEs/Qv/Ey2xyZTODkXFHuomb+PRmmNCYxOSoRZFGhFxIVglQdVGkangU7xDG3aSodLk
+	 hMbL4qh6O2HY6RBP4jdF3j5OxvSjL8VmxBlx5hI5r7OvFOkeC7QVyQrDfiuggNKh/OQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="LzVFF/pW";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=V03YVM1J;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4961B606A684;
-	Fri,  4 Dec 2026 11:21:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A40A6606A332;
+	Fri,  4 Dec 2026 11:21:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LzVFF/pW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDB731F00933;
-	Fri,  4 Dec 2026 11:21:18 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=V03YVM1J
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19DCB1F000C2;
+	Fri,  4 Dec 2026 11:21:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383279;
-	bh=FmMCe6sKp2wOdU2dhp00xpjk+O1PQHftKh/2ZwfeMxM=;
+	s=korg; t=1796383281;
+	bh=j1ldRoVu1inAEDBoPK9tmTqFABREEgfF2JfRbUvGN6E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LzVFF/pWRcFzAjL8iDe0cyw9N4URNu9EjBnPCpoWUO5mHLR4/7zm9dGRX93pNxMFm
-	 hczq7lt9oU/I/Y7tNnlJXioIvEYWUYqm8M8YHlMDuZi9DhhM2+/vDr8QO5EAFotNzV
-	 ujp1Us8kiGal5NZSDW0B/8iSzh6H2F2wKBWR+40I=
+	b=V03YVM1JR+GhbisssEj5zCLDTkST69a5hN0RHSkV04TIVhKPEf23/qnw1bUtEMlc6
+	 7eYesakKs3XPDOCzAwmIMgdrOLf/zo31m7K8S2KDouqzJfuwqYG167oGJ8fA7+k2iW
+	 uBv32+Qx9GVIwNgX9LDXJopMvoF+/5U64rhId/Tc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Felix Gu <ustc.gu@gmail.com>,
-	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
-	Paul Cercueil <paul@crapouillou.net>,
-	Olivier Louvignes <olivier@mgcrea.io>,
-	"H. Nikolaus Schaller" <hns@goldelico.com>,
-	Vinod Koul <vkoul@kernel.org>,
+	Moksh Panicker <mokshpanicker.7@gmail.com>,
+	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
+	Dickson Wu <dickson.wu@certik.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 159/555] phy: ingenic: fix unbalanced regulator disable in exit
-Date: Fri,  4 Dec 2026 19:03:22 +0900
-Message-ID: <20261204100614.295127374@linuxfoundation.org>
+Subject: [PATCH 6.12 133/555] iio: light: apds9306: fix PM reference leak in apds9306_read_data()
+Date: Fri,  4 Dec 2026 19:02:56 +0900
+Message-ID: <20261204100612.829055228@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -72,42 +69,88 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Felix Gu <ustc.gu@gmail.com>
+From: Moksh Panicker <mokshpanicker.7@gmail.com>
 
-[ Upstream commit 71c1be5cc4e083852c8437bd6afcb99ee3050e8e ]
+commit d378fceaafd79e0dc59d3546bda251a3058062c0 upstream.
 
-exit() and power_off() both disable vcc_supply, so the regulator
-gets disabled twice for every power cycle, causing an unbalanced
-disable WARN.
+apds9306_read_data() calls pm_runtime_resume_and_get() but several
+error paths return directly without calling pm_runtime_put_autosuspend(),
+leaking the runtime PM reference and preventing the device from
+autosuspending.
 
-Drop the regulator_disable() call from the exit callback and leave
-the regulator to the power_on/power_off pair.
+Use PM_RUNTIME_ACQUIRE_AUTOSUSPEND() and PM_RUNTIME_ACQUIRE_ERR() to
+automatically handle runtime PM reference release on all return paths.
 
-Fixes: 31de313dfdcf ("PHY: Ingenic: Add USB PHY driver using generic PHY framework.")
-Signed-off-by: Felix Gu <ustc.gu@gmail.com>
-Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Reviewed-by: Paul Cercueil <paul@crapouillou.net>
-Tested-by: Olivier Louvignes <olivier@mgcrea.io>
-Reviewed-By: H. Nikolaus Schaller <hns@goldelico.com>
-Link: https://patch.msgid.link/20260906-ingenic-v1-1-2311f3df8ddc@gmail.com
-Signed-off-by: Vinod Koul <vkoul@kernel.org>
+Fixes: 620d1e6c7a3f ("iio: light: Add support for APDS9306 Light Sensor")
+Signed-off-by: Moksh Panicker <mokshpanicker.7@gmail.com>
+Cc: stable@vger.kernel.org
+Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+[ adapted to 6.12.y: no PM_RUNTIME_ACQUIRE helpers, goto the put ]
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/phy/ingenic/phy-ingenic-usb.c | 1 -
- 1 file changed, 1 deletion(-)
+ drivers/iio/light/apds9306.c | 19 +++++++++++--------
+ 1 file changed, 11 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/phy/ingenic/phy-ingenic-usb.c b/drivers/phy/ingenic/phy-ingenic-usb.c
-index eb2721f72a4c1..35984dd8a1bd7 100644
---- a/drivers/phy/ingenic/phy-ingenic-usb.c
-+++ b/drivers/phy/ingenic/phy-ingenic-usb.c
-@@ -124,7 +124,6 @@ static int ingenic_usb_phy_exit(struct phy *phy)
- 	struct ingenic_usb_phy *priv = phy_get_drvdata(phy);
+diff --git a/drivers/iio/light/apds9306.c b/drivers/iio/light/apds9306.c
+index db648e2cb5200..5e483cf4dc153 100644
+--- a/drivers/iio/light/apds9306.c
++++ b/drivers/iio/light/apds9306.c
+@@ -477,19 +477,21 @@ static int apds9306_read_data(struct apds9306_data *data, int *val, int reg)
  
- 	clk_disable_unprepare(priv->clk);
--	regulator_disable(priv->vcc_supply);
+ 	ret = regmap_field_read(rf->intg_time, &intg_time_idx);
+ 	if (ret)
+-		return ret;
++		goto out_pm;
  
- 	return 0;
+ 	ret = regmap_field_read(rf->repeat_rate, &repeat_rate_idx);
+ 	if (ret)
+-		return ret;
++		goto out_pm;
+ 
+ 	ret = regmap_field_read(rf->int_src, &int_src);
+ 	if (ret)
+-		return ret;
++		goto out_pm;
+ 
+ 	intg_time = iio_gts_find_int_time_by_sel(&data->gts, intg_time_idx);
+-	if (intg_time < 0)
+-		return intg_time;
++	if (intg_time < 0) {
++		ret = intg_time;
++		goto out_pm;
++	}
+ 
+ 	/* Whichever is greater - integration time period or sampling period. */
+ 	delay = max(intg_time, apds9306_repeat_rate_period[repeat_rate_idx]);
+@@ -512,7 +514,7 @@ static int apds9306_read_data(struct apds9306_data *data, int *val, int reg)
+ 						  APDS9306_ALS_INT_STAT_MASK)),
+ 				       APDS9306_ALS_READ_DATA_DELAY_US, delay * 2);
+ 	if (ret)
+-		return ret;
++		goto out_pm;
+ 
+ 	/* If we reach here before the interrupt handler we push an event */
+ 	if ((status & APDS9306_ALS_INT_STAT_MASK)) {
+@@ -532,15 +534,16 @@ static int apds9306_read_data(struct apds9306_data *data, int *val, int reg)
+ 	ret = regmap_bulk_read(data->regmap, reg, buff, sizeof(buff));
+ 	if (ret) {
+ 		dev_err_ratelimited(dev, "read data failed\n");
+-		return ret;
++		goto out_pm;
+ 	}
+ 
+ 	*val = get_unaligned_le24(&buff);
+ 
++out_pm:
+ 	pm_runtime_mark_last_busy(data->dev);
+ 	pm_runtime_put_autosuspend(data->dev);
+ 
+-	return 0;
++	return ret;
  }
+ 
+ static int apds9306_intg_time_get(struct apds9306_data *data, int *val2)
 -- 
 2.53.0
 
