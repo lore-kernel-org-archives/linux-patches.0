@@ -1,53 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383067;
-	b=J7uhCRnoJKi2vTC5YH18pzh+wu8e5MFVPiwAearg9Pven63LM88uDt0HnTk9BafM7WpF
-	 VVW8teAwJCwkClC/3PB4Q+eKUmY5LZmvMRTxryVv+S4D8O/haYSZ7YU5+IwHt1oTepF9q
-	 UdiKrIjLESSYrz6gY8OFHz1+PniZ6Jg36To2LM0061g1DsyrbVqPY38r3nCr8KDevnY70
-	 Pi62EuGj1q8en3EAlxjcWFS7EGY2kjm+uQJzOfcuLST1X+l4mtNVtsEFyo+are+oohAHp
-	 u4iOiPK9xBT64FZ29V1pDpEZof2oCxZrKmuN3RqarTF3qbaNGcRltoQdcbRA4kZiBeg==
+	t=1796383070;
+	b=LVRO9B/KEiK8opangRi+T15hFwP48vx0HfxFuQc980esRTLznlMsDFTVZIK88tvn84qG
+	 KziUyLZFf60jED6tWnbPmMVY0jtUDiAYCFq1KV7vCU/5Gx6QjWz5omc5r86MEnYd7XSa/
+	 ub45YL+70eJDaSuM6npl0PMM/G5UFK/a/TffFpg8CqZRRjTZyf71QGcAvKs/T8leybl2o
+	 RN6zxBeA1GOnGhFBuQiURv3Gxfx0qbRlWlJVzvhnm0fht2rXbG6tGztvNcFTfRsrBimCZ
+	 bfUQBQQlngHhgP6jKohs6o2mvUFcr8zpQXgZfvquO8JfEBFqwmuXXeTR2eb/PY5RZhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383067;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383070;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=TSidT2w2M0A1KiOb3SOW2ex4q7luvGAcGVvA3ZWo5s4=;
-	b=QLCDCFzKttoM1df+o6q+Q/aba/gGh4r3cm+gKPeWha5QooCjJp7L3Bz5YOvdifuGg6Ec
-	 4qwM1HimWLhug+OsRu4odCmqu2GZ0I40rv4Fkt7KfSc7TaxAm6yEDD7JKJbv/hhlnf1CV
-	 MzjLA3q6Sbi4RUc9suui4uHknjokrzEU1OJVjbzm5QZHztYVnLx8OTfOipanZc1CN4+5F
-	 UDx98+NB/k44mbzG7ybJHua9WLBk8gagcflNjstXXUu8rW7PyAbGtW8nL/uWaGLWfnljb
-	 TKjrumR/owRYfkUY/cdQWe13GZA2158xQ5u+w5SURr3nOh2hOtS2lo+Jcezsh9rAQug==
+	bh=QtJE7QpZdUG2iR7mfRcLQjPNCE9z7CQrSpAcAxjzFII=;
+	b=CZ6uW1fsK6eZiKJ90x6yBav6bCysTqfpcY+eF3aEq5YXzIi0Gw/MTmpzGRC8KOkO/OuP
+	 66GV/BZiZcqLK5Y4lWlS1QnbDTictpriOvOLedSl2H1PvgEYOEcxKnBEFDEp1KaRCHGXT
+	 0sa4WM8GZZsErp3dUWRUGx0Z6khw3CBd4Ul3YZt+wMiktxnyQ3RbbOl15Ez9NO9KcYNtR
+	 GeJUFnu9apwFAS7KBaV0jwSoiVpNLFci6iCHIWulO1mDdw/m6dRJWIJAuS0cqj0HXnUJu
+	 /r5gGN40TAUFwfIPN+1O6jb8YdvF0wGdKpKm9cSD2rzt0dTfqBcvLitXPIYIBOmwBhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Jz0iQKfu;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OZpt3E3M;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B4B8606A322;
-	Fri,  4 Dec 2026 11:17:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E0F0606A322;
+	Fri,  4 Dec 2026 11:17:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Jz0iQKfu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75D501F00937;
-	Fri,  4 Dec 2026 11:17:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OZpt3E3M
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 20BD01F00937;
+	Fri,  4 Dec 2026 11:17:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383066;
-	bh=TSidT2w2M0A1KiOb3SOW2ex4q7luvGAcGVvA3ZWo5s4=;
+	s=korg; t=1796383069;
+	bh=QtJE7QpZdUG2iR7mfRcLQjPNCE9z7CQrSpAcAxjzFII=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Jz0iQKfu1SD+QjHDHkB7S/2EnVFh/oOzVESax+/9hHz2jW+9W9rWS0++V8mfHij30
-	 p6fc9ZZBgkkvUd4fQE0MK/rFtijvIf5zotTi4eBgXyTKIMPsGtmVJ+RvB92DzIyEbn
-	 M+L//2wTcvMpFCWwkRVhDl1boidQUloT2LRFBxwY=
+	b=OZpt3E3M5e0dhLF7dPvuP5xWEbSm/3PUSlwDo4t4vlxX79P3Ku0sc/9rxWo+GnZNg
+	 RFzTtrp8xBsTh7KRWdj8o+q2FgrreWPs9HxGB13FUzjvJpk7qmElmoFDToNF2EI+Uh
+	 VD7pnODDCC7jfXmq2ToiPmh84cm4C5PC/GwW0WkM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Zack Rusin <zack.rusin@broadcom.com>,
-	Ian Forbes <ian.forbes@broadcom.com>,
-	Sasha Levin <sashal@kernel.org>,
-	Zero Day Initiative <zdi-disclosures@trendmicro.com>
-Subject: [PATCH 6.18 678/703] drm/vmwgfx: validate backup buffer size in command buffer processing
-Date: Fri,  4 Dec 2026 19:09:37 +0900
-Message-ID: <20261204100645.852608131@linuxfoundation.org>
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
+	Alexander Potapenko <glider@google.com>,
+	Andrey Ryabinin <ryabinin.a.a@gmail.com>,
+	Harry Yoo <harry@kernel.org>,
+	Andrey Konovalov <andreyknvl@gmail.com>,
+	Dmitry Vyukov <dvyukov@google.com>,
+	Vincenzo Frascino <vincenzo.frascino@arm.com>,
+	Hao Li <hao.li@linux.dev>,
+	Christoph Lameter <cl@gentwo.org>,
+	David Rientjes <rientjes@google.com>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18 669/703] mm/kasan: detect double-free involving kfree_rcu_sheaf()
+Date: Fri,  4 Dec 2026 19:09:28 +0900
+Message-ID: <20261204100645.592829028@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -69,86 +79,369 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Zack Rusin <zack.rusin@broadcom.com>
+From: Kuniyuki Iwashima <kuniyu@google.com>
 
-[ Upstream commit c1e6267b9dd3e04f9dc29e500414cc4fc237dec1 ]
+[ Upstream commit e212c463eee96b2568d8c85ca4ee63049dbb18f2 ]
 
-vmw_cmd_res_switch_backup lets userspace bind an arbitrary MOB to a
-resource without checking that the MOB is large enough for the resource's
-guest_memory_size. The dirty-tracking bitmap is allocated based on the
-MOB size, but later accessed using the (larger) surface size, causing an
-out-of-bounds write in the bitmap that corrupts adjacent slab memory.
+Patch series "mm/kasan: Detect double-free involving kfree_rcu_sheaf().",
+v3.
 
-Add a check that backup_offset + res->guest_memory_size does not exceed
-the buffer size before allowing the backup switch.
+Recently, syzbot has reported several weird use-after-free splats.
 
-DX shaders and stream outputs never set guest_memory_size, and both were
-allocated with kmalloc(), so the check would read uninitialized memory for
-SVGA_3D_CMD_DX_BIND_SHADER and SVGA_3D_CMD_DX_BIND_STREAMOUTPUT and could
-reject valid binds. Allocate both with kzalloc() so their
-guest_memory_size is 0 and the check only bounds the offset.
+What they have in common is that "Freed by" points to rcu_free_sheaf(),
+whereas the object shown in "Call Trace:" and "Allocated by" is never
+supposed to be freed via kfree_rcu().
 
-Fixes: a97e21923b42 ("drm/vmwgfx: Hook up guest-backed surfaces")
-Cc: stable@vger.kernel.org
-Reported-by: Zero Day Initiative <zdi-disclosures@trendmicro.com> # ZDI-CAN-34068
-Closes: https://lore.kernel.org/all/BYAPR01MB38301CFC012E873340F77E3D80662@BYAPR01MB3830.prod.exchangelabs.com/
-Signed-off-by: Zack Rusin <zack.rusin@broadcom.com>
-Reviewed-by: Ian Forbes <ian.forbes@broadcom.com>
-Link: https://patch.msgid.link/20261027031533.2241918-1-zack.rusin@broadcom.com
-[ sashal: Replaced kmalloc_obj/kzalloc_obj with kzalloc(sizeof(*x), GFP_KERNEL) in the DX shader and streamoutput allocations, since this tree lacks the *_obj helpers. ]
+This means the object was a victim of a double-free somewhere else and
+was silently poisoned by rcu_free_sheaf() after being reallocated.
+
+This happens because kfree_rcu_sheaf() queues an object into the RCU
+sheaf without invoking any KASAN hooks.
+
+This series enables KASAN to detect double-free involving
+kfree_rcu_sheaf() immediately and adds KUnit tests for it.
+
+This patch (of 2):
+
+syzbot reported a weird use-after-free splat. [0]
+
+In the report, an object in the kmalloc-64 cache was freed via
+rcu_free_sheaf() while it was still in use, even though the
+object should always be freed with kfree() (in xfrm_hash_free()),
+implying that the object was a victim of a double-free involving
+kfree_rcu() somewhere else.
+
+When kvfree_call_rcu() frees an object via kfree_rcu_sheaf() and
+queues it into pcs->rcu_free, debug facilities are skipped, e.g.,
+kasan_slab_pre_free(), kasan_record_aux_stack(),
+debug_rcu_head_queue(), etc.
+
+As a result, KASAN cannot detect the double-free at the call site.
+
+If the object is still in the KASAN quarantine when the sheaf is
+flushed, KASAN can detect the double-free in rcu_free_sheaf(), but
+with no trace of the suspect.
+
+Worse yet, once the object is evicted from the quarantine and
+reallocated before the sheaf is flushed, rcu_free_sheaf() silently
+poisons the live object, resulting in a false-positive use-after-free
+report on the new user.
+
+If __kfree_rcu_sheaf() simply calls kasan_slab_pre_free(), we
+can detect the second kfree_rcu(), but only while the object is
+poisoned in the KASAN quarantine after the first free:
+
+  kfree()     --(poisoned)--------------------> kfree_rcu()
+  kfree_rcu() -> rcu_free_sheaf() -(poisoned)-> kfree_rcu()
+
+An object queued in pcs->rcu_free remains unpoisoned until the
+sheaf becomes full and rcu_free_sheaf() runs after the RCU
+grace period, so a subsequent kfree_rcu() or kfree() before
+rcu_free_sheaf() cannot be detected by shadow bytes alone:
+
+  kfree_rcu() -(unpoisoned)-> kfree_rcu() -> rcu_free_sheaf() (too late!)
+  kfree_rcu() -(unpoisoned)-> kfree()     -> rcu_free_sheaf() (too late!)
+
+These cases can be detected if we call debug_rcu_head_queue()
+before kfree_rcu_sheaf(), but ODEBUG splat only shows the second
+free.
+
+To detect these cases with KASAN, we just need a 1-bit flag
+to indicate the state, which can reuse an unused bit in struct
+kasan_track.pid. (PID_MAX_LIMIT is 1<<22)
+
+The bit is marked along with recording the stack trace when
+deferring slab frees in kfree_rcu_sheaf() and checked in
+check_slab_allocation() so that any double-free pattern above
+can be detected immediately.
+
+Link: https://lore.kernel.org/20261028194014.3671161-1-kuniyu@google.com
+Link: https://lore.kernel.org/20261028194014.3671161-2-kuniyu@google.com
+Link: https://lore.kernel.org/all/6ac959ee.70ed5d86.2ac85.007d.GAE@google.com/ #[0]
+Fixes: ec66e0d59952 ("slab: add sheaf support for batching kfree_rcu() operations")
+Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Acked-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
+Tested-by: Alexander Potapenko <glider@google.com>
+Reviewed-by: Alexander Potapenko <glider@google.com>
+Reviewed-by: Andrey Ryabinin <ryabinin.a.a@gmail.com>
+Cc: Harry Yoo <harry@kernel.org>
+Cc: Andrey Konovalov <andreyknvl@gmail.com>
+Cc: Dmitry Vyukov <dvyukov@google.com>
+Cc: Vincenzo Frascino <vincenzo.frascino@arm.com>
+Cc: Hao Li <hao.li@linux.dev>
+Cc: Christoph Lameter <cl@gentwo.org>
+Cc: David Rientjes <rientjes@google.com>
+Cc: Roman Gushchin <roman.gushchin@linux.dev>
+Cc: <stable@vger.kernel.org>
+[ sashal: Kept the tree's unconditional lock_map_release() and added the out: label before it, since upstream's context assumes a PREEMPT_RT-conditional release this tree lacks. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c      |    8 ++++++++
- drivers/gpu/drm/vmwgfx/vmwgfx_shader.c       |    2 +-
- drivers/gpu/drm/vmwgfx/vmwgfx_streamoutput.c |    2 +-
- 3 files changed, 10 insertions(+), 2 deletions(-)
+ include/linux/kasan.h |   15 +++++++++++----
+ mm/kasan/common.c     |   13 ++++++++-----
+ mm/kasan/generic.c    |   17 ++++++++++++++++-
+ mm/kasan/kasan.h      |   34 +++++++++++++++++++++++++++++++++-
+ mm/slub.c             |   13 ++++++++++---
+ 5 files changed, 78 insertions(+), 14 deletions(-)
 
---- a/drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c
-+++ b/drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c
-@@ -1794,6 +1794,7 @@ static int vmw_cmd_res_switch_backup(str
+--- a/include/linux/kasan.h
++++ b/include/linux/kasan.h
+@@ -180,10 +180,12 @@ static __always_inline void * __must_che
+ }
+ 
+ bool __kasan_slab_pre_free(struct kmem_cache *s, void *object,
+-			unsigned long ip);
++			   unsigned long ip, bool after_rcu_delay);
+ /**
+  * kasan_slab_pre_free - Check whether freeing a slab object is safe.
++ * @s: Cache the object belongs to.
+  * @object: Object to be freed.
++ * @after_rcu_delay: Whether the free follows an RCU grace period.
+  *
+  * This function checks whether freeing the given object is safe. It may
+  * check for double-free and invalid-free bugs and report them.
+@@ -193,10 +195,12 @@ bool __kasan_slab_pre_free(struct kmem_c
+  * @Return true if freeing the object is unsafe; false otherwise.
+  */
+ static __always_inline bool kasan_slab_pre_free(struct kmem_cache *s,
+-						void *object)
++						void *object,
++						bool after_rcu_delay)
  {
- 	struct vmw_bo *vbo;
- 	void *info;
-+	u64 end;
- 	int ret;
+ 	if (kasan_enabled())
+-		return __kasan_slab_pre_free(s, object, _RET_IP_);
++		return __kasan_slab_pre_free(s, object, _RET_IP_,
++					     after_rcu_delay);
+ 	return false;
+ }
  
- 	info = vmw_execbuf_info_from_res(sw_context, res);
-@@ -1804,6 +1805,13 @@ static int vmw_cmd_res_switch_backup(str
- 	if (ret)
- 		return ret;
+@@ -424,7 +428,8 @@ static inline void *kasan_init_slab_obj(
+ 	return (void *)object;
+ }
  
-+	if (check_add_overflow((u64)backup_offset,
-+			       (u64)res->guest_memory_size, &end) ||
-+	    end > vbo->tbo.base.size) {
-+		VMW_DEBUG_USER("Backup buffer too small for resource.\n");
-+		return -EINVAL;
+-static inline bool kasan_slab_pre_free(struct kmem_cache *s, void *object)
++static inline bool kasan_slab_pre_free(struct kmem_cache *s, void *object,
++				       bool after_rcu_delay)
+ {
+ 	return false;
+ }
+@@ -495,6 +500,7 @@ void kasan_cache_create(struct kmem_cach
+ void kasan_cache_shrink(struct kmem_cache *cache);
+ void kasan_cache_shutdown(struct kmem_cache *cache);
+ void kasan_record_aux_stack(void *ptr);
++void kasan_mark_rcu_free_pending(void *ptr);
+ 
+ #else /* CONFIG_KASAN_GENERIC */
+ 
+@@ -512,6 +518,7 @@ static inline void kasan_cache_create(st
+ static inline void kasan_cache_shrink(struct kmem_cache *cache) {}
+ static inline void kasan_cache_shutdown(struct kmem_cache *cache) {}
+ static inline void kasan_record_aux_stack(void *ptr) {}
++static inline void kasan_mark_rcu_free_pending(void *ptr) {}
+ 
+ #endif /* CONFIG_KASAN_GENERIC */
+ 
+--- a/mm/kasan/common.c
++++ b/mm/kasan/common.c
+@@ -68,6 +68,7 @@ void kasan_set_track(struct kasan_track
+ 	track->timestamp = ts_nsec >> 9;
+ #endif /* CONFIG_KASAN_EXTRA_INFO */
+ 	track->pid = current->pid;
++	track->rcu_free = 0;
+ 	track->stack = stack;
+ }
+ 
+@@ -231,7 +232,7 @@ void * __must_check __kasan_init_slab_ob
+ 
+ /* Returns true when freeing the object is not safe. */
+ static bool check_slab_allocation(struct kmem_cache *cache, void *object,
+-				  unsigned long ip)
++				  unsigned long ip, bool after_rcu_delay)
+ {
+ 	void *tagged_object = object;
+ 
+@@ -242,7 +243,8 @@ static bool check_slab_allocation(struct
+ 		return true;
+ 	}
+ 
+-	if (!kasan_byte_accessible(tagged_object)) {
++	if (!kasan_byte_accessible(tagged_object) ||
++	    kasan_check_rcu_free(cache, object, after_rcu_delay)) {
+ 		kasan_report_invalid_free(tagged_object, ip, KASAN_REPORT_DOUBLE_FREE);
+ 		return true;
+ 	}
+@@ -259,17 +261,18 @@ static inline void poison_slab_object(st
+ 
+ 	kasan_poison(object, round_up(cache->object_size, KASAN_GRANULE_SIZE),
+ 			KASAN_SLAB_FREE, init);
++	kasan_clear_rcu_free(cache, object);
+ 
+ 	if (kasan_stack_collection_enabled())
+ 		kasan_save_free_info(cache, tagged_object);
+ }
+ 
+ bool __kasan_slab_pre_free(struct kmem_cache *cache, void *object,
+-				unsigned long ip)
++			   unsigned long ip, bool after_rcu_delay)
+ {
+ 	if (is_kfence_address(object))
+ 		return false;
+-	return check_slab_allocation(cache, object, ip);
++	return check_slab_allocation(cache, object, ip, after_rcu_delay);
+ }
+ 
+ bool __kasan_slab_free(struct kmem_cache *cache, void *object, bool init,
+@@ -551,7 +554,7 @@ bool __kasan_mempool_poison_object(void
+ 
+ 	slab = folio_slab(folio);
+ 
+-	if (check_slab_allocation(slab->slab_cache, ptr, ip))
++	if (check_slab_allocation(slab->slab_cache, ptr, ip, false))
+ 		return false;
+ 
+ 	poison_slab_object(slab->slab_cache, ptr, false);
+--- a/mm/kasan/generic.c
++++ b/mm/kasan/generic.c
+@@ -536,10 +536,13 @@ size_t kasan_metadata_size(struct kmem_c
+ }
+ 
+ /*
++ * Records an auxiliary stack trace for the object at @addr and, if @rcu_free
++ * is set, marks the object as pending an RCU-delayed free.
++ *
+  * This function avoids dynamic memory allocations and thus can be called from
+  * contexts that do not allow allocating memory.
+  */
+-void kasan_record_aux_stack(void *addr)
++static void __kasan_record_aux_stack(void *addr, bool rcu_free)
+ {
+ 	struct slab *slab = kasan_addr_to_slab(addr);
+ 	struct kmem_cache *cache;
+@@ -555,10 +558,22 @@ void kasan_record_aux_stack(void *addr)
+ 	if (!alloc_meta)
+ 		return;
+ 
++	if (rcu_free)
++		alloc_meta->alloc_track.rcu_free = 1;
+ 	alloc_meta->aux_stack[1] = alloc_meta->aux_stack[0];
+ 	alloc_meta->aux_stack[0] = kasan_save_stack(0, 0);
+ }
+ 
++void kasan_record_aux_stack(void *addr)
++{
++	__kasan_record_aux_stack(addr, false);
++}
++
++void kasan_mark_rcu_free_pending(void *addr)
++{
++	__kasan_record_aux_stack(addr, true);
++}
++
+ void kasan_save_alloc_info(struct kmem_cache *cache, void *object, gfp_t flags)
+ {
+ 	struct kasan_alloc_meta *alloc_meta;
+--- a/mm/kasan/kasan.h
++++ b/mm/kasan/kasan.h
+@@ -191,7 +191,10 @@ static inline bool kasan_requires_meta(v
+ #define KASAN_STACK_DEPTH 64
+ 
+ struct kasan_track {
+-	u32 pid;
++#define KASAN_PID_BITS const_ilog2(PID_MAX_LIMIT)
++	u32 pid:KASAN_PID_BITS;
++	u32 rcu_free:1;
++	u32 unused:32 - (KASAN_PID_BITS + 1);
+ 	depot_stack_handle_t stack;
+ #ifdef CONFIG_KASAN_EXTRA_INFO
+ 	u64 cpu:20;
+@@ -390,8 +393,37 @@ struct kasan_alloc_meta *kasan_get_alloc
+ struct kasan_free_meta *kasan_get_free_meta(struct kmem_cache *cache,
+ 						const void *object);
+ void kasan_init_object_meta(struct kmem_cache *cache, const void *object);
++
++static inline bool kasan_check_rcu_free(struct kmem_cache *cache,
++					const void *object,
++					bool after_rcu_delay)
++{
++	struct kasan_alloc_meta *alloc_meta;
++
++	alloc_meta = kasan_get_alloc_meta(cache, object);
++	if (!alloc_meta)
++		return false;
++
++	return alloc_meta->alloc_track.rcu_free != after_rcu_delay;
++}
++
++static inline void kasan_clear_rcu_free(struct kmem_cache *cache,
++					const void *object)
++{
++	struct kasan_alloc_meta *alloc_meta;
++
++	alloc_meta = kasan_get_alloc_meta(cache, object);
++	if (alloc_meta)
++		alloc_meta->alloc_track.rcu_free = 0;
++}
+ #else
+ static inline void kasan_init_object_meta(struct kmem_cache *cache, const void *object) { }
++static inline bool kasan_check_rcu_free(struct kmem_cache *cache, const void *object,
++					bool after_rcu_delay)
++{
++	return false;
++}
++static inline void kasan_clear_rcu_free(struct kmem_cache *cache, const void *object) { }
+ #endif
+ 
+ depot_stack_handle_t kasan_save_stack(gfp_t flags, depot_flags_t depot_flags);
+--- a/mm/slub.c
++++ b/mm/slub.c
+@@ -2497,7 +2497,7 @@ bool slab_free_hook(struct kmem_cache *s
+ 	 * Give KASAN a chance to notice an invalid free operation before we
+ 	 * modify the object.
+ 	 */
+-	if (kasan_slab_pre_free(s, x))
++	if (kasan_slab_pre_free(s, x, after_rcu_delay))
+ 		return false;
+ 
+ #ifdef CONFIG_SLUB_RCU_DEBUG
+@@ -2513,7 +2513,7 @@ bool slab_free_hook(struct kmem_cache *s
+ 			 * We have to do this manually because the rcu_head is
+ 			 * not located inside the object.
+ 			 */
+-			kasan_record_aux_stack(x);
++			kasan_mark_rcu_free_pending(x);
+ 
+ 			delayed_free->object = x;
+ 			call_rcu(&delayed_free->head, slab_free_after_rcu_debug);
+@@ -6421,6 +6421,12 @@ bool __kfree_rcu_sheaf(struct kmem_cache
+ 	}
+ 
+ do_free:
++	if (unlikely(kasan_slab_pre_free(s, obj, false))) {
++		local_unlock(&s->cpu_sheaves->lock);
++		goto out;
 +	}
 +
- 	vmw_validation_res_switch_backup(sw_context->ctx, info, vbo,
- 					 backup_offset);
- 	return 0;
---- a/drivers/gpu/drm/vmwgfx/vmwgfx_shader.c
-+++ b/drivers/gpu/drm/vmwgfx/vmwgfx_shader.c
-@@ -597,7 +597,7 @@ int vmw_dx_shader_add(struct vmw_cmdbuf_
- 	if (!vmw_shader_id_ok(user_key, shader_type))
- 		return -EINVAL;
++	kasan_mark_rcu_free_pending(obj);
  
--	shader = kmalloc(sizeof(*shader), GFP_KERNEL);
-+	shader = kzalloc(sizeof(*shader), GFP_KERNEL);
- 	if (!shader) {
- 		return -ENOMEM;
- 	}
---- a/drivers/gpu/drm/vmwgfx/vmwgfx_streamoutput.c
-+++ b/drivers/gpu/drm/vmwgfx/vmwgfx_streamoutput.c
-@@ -284,7 +284,7 @@ int vmw_dx_streamoutput_add(struct vmw_c
- 	struct vmw_private *dev_priv = ctx->dev_priv;
- 	int ret;
+ 	rcu_sheaf = pcs->rcu_free;
  
--	so = kmalloc(sizeof(*so), GFP_KERNEL);
-+	so = kzalloc(sizeof(*so), GFP_KERNEL);
- 	if (!so) {
- 		return -ENOMEM;
- 	}
+@@ -6447,6 +6453,7 @@ do_free:
+ 	local_unlock(&s->cpu_sheaves->lock);
+ 
+ 	stat(s, FREE_RCU_SHEAF);
++out:
+ 	lock_map_release(&kfree_rcu_sheaf_map);
+ 	return true;
+ 
+@@ -7037,7 +7044,7 @@ void kfree_nolock(const void *object)
+ 	 *  -> kfree_nolock() -> kasan_report_invalid_free() on the same CPU
+ 	 * is double buggy and deserves to deadlock.
+ 	 */
+-	if (kasan_slab_pre_free(s, x))
++	if (kasan_slab_pre_free(s, x, false))
+ 		return;
+ 	/*
+ 	 * memcg, kasan_slab_pre_free are done for 'x'.
 
 
