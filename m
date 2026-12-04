@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386369;
-	b=OKWR/t4HwoeOBTOTtrMfS1nRgNNF88m1rjnM0TDi6kYz0EIuBGjUU99prndKjqG+oqcJ
-	 Nwls2fOqKBLYeeU5oDiwPbie2hetu0WWOmBYMbCxyKfPKJkbi9PqXOAHRNVXYft5Sbq8c
-	 zBpXG717iyKS+lGZ8HvrB6kGkki3O7EYzwwL8fCfToaFKNRVAoW2GwtJK1wdnSPuGt0U4
-	 bjoPUIY0rmAKbcSGraqXcFJ0T2zBGR6Stu3XnW1YbLsHErlKLQJ276LVul7g6pNQiau8D
-	 vFnIC6hNEhtJVnKPpjuTY7Og9i6SY7jiYw3LRCUaoEgxVdqJQcpsw0dAgd30c44bAbQ==
+	t=1796386372;
+	b=11RoA40ONrk8NmCCcuj8g9AQjNU54XP4DzcOw08XfExdneKy8M22PwqNC6ZhM/ZBc1Ag
+	 80yTHIuQkq5J7ElkDROaZsCjZMiMPwm3oopyRkGm/ZNrIqhKLgp5V3tMSRMztCWti0UGU
+	 SI7B8WViWxyJotxxiANmF0voJT6ngMnQvhlfENTbo2ruZmbqgLgP7DsbKWtmrP814Ocei
+	 Y9u+7Ivt93nwFdTBEmdgfwK4DgZGc76CtN4sH+XBksOAO/bp4XVuDqLZIGvcsN9Kjdtyo
+	 5z15hqTcddwDE1cPW0agrx5py20P8Cg85QG5Fg/Xb/O+qJp9VAehmQTCb6qJgHZzarg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386369;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386372;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=9ILjRcuvp68B8EFt/+RaIZAVhf1RlUuddTiszYPEXqA=;
-	b=ta5WfjNLjTc8ZawVgUfC94Iq65X/p9SO7tskXTobk17cFCHcP4/ih/B8NuqRSCACD0h5
-	 ITjluVgoyglzsSU5av09+hj0ScFuXo+uk4yqgboHioi13XRD0GBVEoLkH8X9cHiKJ/r1D
-	 A29+8bT+1NetKqYMOKFhFEJPqPXScxtOKn2YcTPeIYSd6SLk2Eitmb52w5oM7eqoRgXGE
-	 kMlOTH+sNLDyebaKVQUbRUlpnoLINthWq4xIT3VxrLNZNgytOgCdapmcjx514r3z5Zjno
-	 zbnxx3P92+oLHaG23oRWdz+gb0RKlWHX4Jw4bOh+5SXAYa/4F0N/MreOpHnikyKA6Bg==
+	bh=9B4+JUIC3F/lhH7wW+Q5wlQ2r6L0rTBCOYk63LS0gCU=;
+	b=vYAtQJgMzp843fO3WYUNH0tyRMCNPLpw4gfETYqG4DTSrMcXo/vooX9MBSnY9i8XhKTv
+	 Dv+a0awB5Wuf+3HM8UXqgMZmBlk0LQFJ0F+eWFPmGCZDSOYjYgAcPBhrG7sLFVKwhnLnX
+	 zPwp26YK6Bm7BklimtYeglo/bAEQ7CalencJgD7d1hVKuTRC4dpsMX4Jo3vecHn4wiXim
+	 8iXn7Hije2uIaohH0BEDHqjH+LKRfSs1vH+7BsMWnUMhxNN0VP03/uTWo2ZqBPQvW47ym
+	 ThXk2PRytZD2FT5UtmvDnZ0xNgAh1XZsFa2l9MuApnXTtXJGw2eQOGaLT+/fORDo7Mw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="k/U4YaXW";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="k/QYr6kY";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AFED606A32D;
-	Fri,  4 Dec 2026 12:12:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E581C606A330;
+	Fri,  4 Dec 2026 12:12:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=k/U4YaXW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9CAA1F000C2;
-	Fri,  4 Dec 2026 12:12:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=k/QYr6kY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1EF301F000C2;
+	Fri,  4 Dec 2026 12:12:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386368;
-	bh=9ILjRcuvp68B8EFt/+RaIZAVhf1RlUuddTiszYPEXqA=;
+	s=korg; t=1796386371;
+	bh=9B4+JUIC3F/lhH7wW+Q5wlQ2r6L0rTBCOYk63LS0gCU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=k/U4YaXWJ1sAR1j3uOHNRS8nAJ0nSxz1dNILZAg0KmY4wh2RnzuAA0u+lxs4lOoan
-	 rJTapRNHoTq1Ilr6uvUBlI2qQf1WsQuqntSM6bAW9o1xxUGHv10qVs502gSqb/0hKX
-	 UfaxZPuuiFVppjO5mkeRp6iWXpA3LKIM4uNbrfss=
+	b=k/QYr6kY+g4KQlBWCb540pxvvLp2fhBeOMp4QySIl6pr/ySG90lkQOroeGK7fBvxn
+	 qj400lHNE1dWjs5htLkn51GiQoRzLqLmik+r+Urr3/MZ4LuTIGpWgkSJM2GmF0aoLi
+	 +BsBDT+QcpLtBP7zXfLZw3iwadVhCHnlvfeqIb58=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>,
-	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Kordian Chmielewski <kudzo51@gmail.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0932/1167] tools/bootconfig: Use the registered global tracing parameter names
-Date: Fri,  4 Dec 2026 19:05:59 +0900
-Message-ID: <20261204100726.469566404@linuxfoundation.org>
+Subject: [PATCH 6.6 0897/1167] net: bcm4908_enet: unmap the buffer of a dropped RX frame
+Date: Fri,  4 Dec 2026 19:05:24 +0900
+Message-ID: <20261204100725.570645104@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,117 +69,40 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>
+From: Kordian Chmielewski <kudzo51@gmail.com>
 
-[ Upstream commit 51934668ca98f1b23c51ce4edea3c61018da342c ]
+[ Upstream commit 1b48d619448c8425bd907722784f08e4e8fa4c5b ]
 
-The boot-time tracing guide lists four kernel.* keys that do not match
-the parameters registered by the tracing code. For example,
-ftrace2bconf.sh emits kernel.fgraph_max_depth, which bootconfig passes
-as fgraph_max_depth on the kernel command line. The function-graph
-tracer registers ftrace_graph_max_depth.
+When poll_rx() drops a frame (too short, or not in a single buffer),
+it frees the buffer without unmapping it first, so the memory goes
+back to the page allocator while still mapped for the device. Unmap it
+as the path for good frames does.
 
-Use the registered names in the guide and the exporter. Teach
-bconf2ftrace.sh to read those names, with the previous script keys as
-fallbacks so existing replay configurations still work.
+Found by reading the code.
 
-Link: https://lore.kernel.org/all/fecf6e33d4f7e2ddf031526e7a1abef27e28f754.1795307698.git.edumucelli@gmail.com/
-
-Fixes: 47781947947a ("Documentation: tracing: Add boot-time tracing document")
-Fixes: 7e66ef0046cc ("tools/bootconfig: Add a script to generate ftrace shell-command from bootconfig")
-Fixes: 2b86062a34a8 ("tools/bootconfig: Add a script to generates bootconfig from ftrace")
-Signed-off-by: Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Fixes: 4dc7f09b8bec ("net: broadcom: bcm4908_enet: fix RX path possible mem leak")
+Reviewed-by: Florian Fainelli <florian.fainelli@broadcom.com>
+Signed-off-by: Kordian Chmielewski <kudzo51@gmail.com>
+Link: https://patch.msgid.link/20261113235847.517308-5-kudzo51@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- Documentation/trace/boottime-trace.rst   |  8 ++++----
- tools/bootconfig/scripts/bconf2ftrace.sh | 21 ++++++++++++++++-----
- tools/bootconfig/scripts/ftrace2bconf.sh |  5 +++--
- 3 files changed, 23 insertions(+), 11 deletions(-)
+ drivers/net/ethernet/broadcom/bcm4908_enet.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/Documentation/trace/boottime-trace.rst b/Documentation/trace/boottime-trace.rst
-index d594597201fdd..ac3aad42d73c5 100644
---- a/Documentation/trace/boottime-trace.rst
-+++ b/Documentation/trace/boottime-trace.rst
-@@ -36,20 +36,20 @@ these options are passed as a part of kernel legacy command line.
- kernel.tp_printk
-    Output trace-event data on printk buffer too.
+diff --git a/drivers/net/ethernet/broadcom/bcm4908_enet.c b/drivers/net/ethernet/broadcom/bcm4908_enet.c
+index 831492f55c9c4..b98c2c59863c5 100644
+--- a/drivers/net/ethernet/broadcom/bcm4908_enet.c
++++ b/drivers/net/ethernet/broadcom/bcm4908_enet.c
+@@ -661,6 +661,8 @@ static int bcm4908_enet_poll_rx(struct napi_struct *napi, int weight)
  
--kernel.dump_on_oops [= MODE]
-+kernel.ftrace_dump_on_oops [= MODE]
-    Dump ftrace on Oops. If MODE = 1 or omitted, dump trace buffer
-    on all CPUs. If MODE = 2, dump a buffer on a CPU which kicks Oops.
- 
- kernel.traceoff_on_warning
-    Stop tracing if WARN_ON() occurs.
- 
--kernel.fgraph_max_depth = MAX_DEPTH
-+kernel.ftrace_graph_max_depth = MAX_DEPTH
-    Set MAX_DEPTH to maximum depth of fgraph tracer.
- 
--kernel.fgraph_filters = FILTER[, FILTER2...]
-+kernel.ftrace_graph_filter = FILTER[, FILTER2...]
-    Add fgraph tracing function filters.
- 
--kernel.fgraph_notraces = FILTER[, FILTER2...]
-+kernel.ftrace_graph_notrace = FILTER[, FILTER2...]
-    Add fgraph non-tracing function filters.
- 
- 
-diff --git a/tools/bootconfig/scripts/bconf2ftrace.sh b/tools/bootconfig/scripts/bconf2ftrace.sh
-index 850c2073433e1..ba29f7411f62a 100755
---- a/tools/bootconfig/scripts/bconf2ftrace.sh
-+++ b/tools/bootconfig/scripts/bconf2ftrace.sh
-@@ -275,15 +275,26 @@ setup_instance() { # [instance]
- }
- 
- # ftrace global configs (kernel.*)
--if xbc_has_key "kernel.dump_on_oops"; then
--	dump_mode=`xbc_get_val "kernel.dump_on_oops" 1`
-+# Prefer the kernel parameter names and accept the old script keys as fallbacks.
-+dump_key=kernel.ftrace_dump_on_oops
-+xbc_has_key "$dump_key" || dump_key=kernel.dump_on_oops
-+if xbc_has_key "$dump_key"; then
-+	dump_mode=`xbc_get_val "$dump_key" 1`
- 	[ "$dump_mode" ] && dump_mode=`eval echo $dump_mode` || dump_mode=1
- 	run_cmd "echo \"$dump_mode\" > /proc/sys/kernel/ftrace_dump_on_oops"
- fi
- 
--set_value_of kernel.fgraph_max_depth $TRACEFS/max_graph_depth
--set_array_of kernel.fgraph_filters $TRACEFS/set_graph_function
--set_array_of kernel.fgraph_notraces $TRACEFS/set_graph_notrace
-+graph_depth_key=kernel.ftrace_graph_max_depth
-+xbc_has_key "$graph_depth_key" || graph_depth_key=kernel.fgraph_max_depth
-+set_value_of "$graph_depth_key" $TRACEFS/max_graph_depth
-+
-+graph_filter_key=kernel.ftrace_graph_filter
-+xbc_has_key "$graph_filter_key" || graph_filter_key=kernel.fgraph_filters
-+set_array_of "$graph_filter_key" $TRACEFS/set_graph_function
-+
-+graph_notrace_key=kernel.ftrace_graph_notrace
-+xbc_has_key "$graph_notrace_key" || graph_notrace_key=kernel.fgraph_notraces
-+set_array_of "$graph_notrace_key" $TRACEFS/set_graph_notrace
- 
- # Per-instance/per-event configs
- if ! xbc_has_branch "ftrace" ; then
-diff --git a/tools/bootconfig/scripts/ftrace2bconf.sh b/tools/bootconfig/scripts/ftrace2bconf.sh
-index 1603801cf1264..564a3085525f3 100755
---- a/tools/bootconfig/scripts/ftrace2bconf.sh
-+++ b/tools/bootconfig/scripts/ftrace2bconf.sh
-@@ -46,10 +46,11 @@ emit_kv() { # key =|+= value
- 
- global_options() {
- 	val=`cat $TRACEFS/max_graph_depth`
--	[ $val != 0 ] && emit_kv kernel.fgraph_max_depth = $val
-+	[ $val != 0 ] && emit_kv kernel.ftrace_graph_max_depth = $val
- 	if grep -qv "^#" $TRACEFS/set_graph_function $TRACEFS/set_graph_notrace ; then
- 		cat 1>&2 << EOF
--# WARN: kernel.fgraph_filters and kernel.fgraph_notrace are not supported, since the wild card expression was expanded and lost from memory.
-+# WARN: Cannot export kernel.ftrace_graph_filter and kernel.ftrace_graph_notrace.
-+# Only the expanded function list is available.
- EOF
- 	fi
- }
+ 		if (len < ETH_ZLEN ||
+ 		    (ctl & (DMA_CTL_STATUS_SOP | DMA_CTL_STATUS_EOP)) != (DMA_CTL_STATUS_SOP | DMA_CTL_STATUS_EOP)) {
++			dma_unmap_single(dev, slot.dma_addr,
++					 ENET_RX_BUF_DMA_SIZE, DMA_FROM_DEVICE);
+ 			skb_free_frag(slot.buf);
+ 			enet->netdev->stats.rx_dropped++;
+ 			break;
 -- 
 2.53.0
 
