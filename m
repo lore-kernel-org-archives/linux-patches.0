@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382701;
-	b=TJppxWO9ltC4mRJrdglm5wb/7MaVrn4wN9onGbQUBr6ynneL7+mUXqrdzYgO/8d5qxtL
-	 6G9a+/TVUIsZwQtvsoshfx1J/UyeAbIsKcz9VWDUFoxA1lho4JzsiQpxkx4Yz0yL8K5Um
-	 MJ336R61cL/m8kSa8JjnP6VUmvkKYKltMLYbMvlysczAOOKq/O9fiVUhBRiVhdhszkEQ+
-	 kOdPau4qBSXw5D/6OGqDED2CrSk1Sda7YK+cymVrCCP/90wrAitr2SrAWhiFgfvPoolM5
-	 fSIyoLAHRukp7F0muvozcMqGmYtn7ntgQzVY+OEsazQeAqbnLrFiBACrjt7i6UHrs9w==
+	t=1796382704;
+	b=EbFoKvIZ4PD0vzbJ6jsR2jcrbrWPsYQ711FJxUybFkBqQfAsg+29wmvo5CUeXSSh3OIh
+	 JVZX7l0uDEorD2a+or4DiRXWe/zp2uX2uiTqejrlNOVfesJeYiy5QNc1y4NcID3z6XwiT
+	 R29RqgaBYurVoLcdiXtYGuddKSwcNN7o3cbyANawJpql+/1S8kt1HIv0aPzIhUO3xfUsX
+	 N1UA1kzGQ2z6p6kAsVOZQhX+nCreYRH2sGVhbUO7F0Id25zmBsQjL2M7O+bcuJhTa8apB
+	 /D+Z3FlFsayjJVDoOcZXUZq5ySeoAUNmGlsKGS4mWYwid47MgeQQim4VyLVmUJ+RuIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382701;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382704;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=mFvvvVE8ka2PxZCyOQCnXSBSm5Iy9DtTsYmVSpiDrs8=;
-	b=WSpEKZYMQMHarXYATvT8sxGDWU5Wrni7CrFOKKix+tNzBq5Tu/glrYFaN9nrm87gjPk8
-	 0pEJfSx626Ty/EPLuSty+Q4D0VhTGDyaglWwlQi9MIvQ64wPRLrNHHqFxswsINp4ZrChO
-	 D/NDwCZUWOwHE95vcJmj49DheLJnefw+vIkNAOmRQYMFTmwvDgG2s2yqO0rec/nwfzMVq
-	 mxkPw0iXMltSBD40g7/mNGD16sMYQJgZmlt+T3PM/emWx9XWNykpR+nC7qqr7pWX7X8WF
-	 7xCS5Frj9QChOrqQt2+hfpF2xS8wpqCkJjKMEIKjy3Mcz45BbKI3u4Z9F9czbfQ8msw==
+	bh=d1OXgYVaXJt/FZLynT3E2OBNYmNnTTS502Imx/Ukm1o=;
+	b=L3rgemub2axhxOyj/er4mC+/aiRX5srCOLbJBD0HbT7UWDbJv2+wKNSbn8a8DTSPyElX
+	 7hg6fiQaj7sQ8nZB+Nv0XUVqSUF3cFAkIgEAQoeqQ4dwbFWzt9ZFJFPobsXPbT9HEvSub
+	 9t26bIy5RpIBAxukghkmFHyfkM89moKvn0tLEWJ6VK7ZC7Ko+ToLGUKwxBlCIaaC/zlA6
+	 O1xdSq3hWkCH/WearUjRltm5eY3oTReZwkrkcNxgA/qDtQlzAabzS3zZ800B5eJhzCnwn
+	 Di+8C0cvFwL1hcBpBZrzd31E84jCaJTUl74Xlbdl1LE2vlCIUFYbG02txIJnlzeN8IQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SoJbZGGb;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gyFeQP1+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4872606A322;
-	Fri,  4 Dec 2026 11:11:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF6C5606A322;
+	Fri,  4 Dec 2026 11:11:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SoJbZGGb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D7751F000C2;
-	Fri,  4 Dec 2026 11:11:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gyFeQP1+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A9D61F00897;
+	Fri,  4 Dec 2026 11:11:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382701;
-	bh=mFvvvVE8ka2PxZCyOQCnXSBSm5Iy9DtTsYmVSpiDrs8=;
+	s=korg; t=1796382703;
+	bh=d1OXgYVaXJt/FZLynT3E2OBNYmNnTTS502Imx/Ukm1o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SoJbZGGbpG7Qmr+0QxmrGWk3rMCe3rs+1qNFNnhrxQEC+yWjup8EWxquB+c3pu+WI
-	 DeUyZ/xeYqJdZNrc38oeQfH/O+SKWSw6WwaU8eSiEK2z+e3xbRAgtfhkr0NxnUty5p
-	 a3NnrIQjHQLoAFF6KaK02L4KOG4MoxGQibLfmpLY=
+	b=gyFeQP1+7bWm3eSIeIJM1Lr+eBR01zGzKFYt4lLaWyhlX2KjVAITbOFxQGsPKPZQZ
+	 mfb4BmeYX40/BORHI2GfLnZHrXku3pqxYoHsh7dOILFUgtLre0ehgfHKZ6U/ANNO6/
+	 ilCrq2iQ47TJSJ2dESZ8+kRzDtdLv1ja/0VdPeyw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Christoph Hellwig <hch@lst.de>,
-	Shao Mingyin <shao.mingyin@zte.com.cn>,
-	Keith Busch <kbusch@kernel.org>
-Subject: [PATCH 6.18 567/703] nvmet-fcloop: free the LS request when delivery fails
-Date: Fri,  4 Dec 2026 19:07:46 +0900
-Message-ID: <20261204100642.852615979@linuxfoundation.org>
+	"Mike Rapoport (Microsoft)" <rppt@kernel.org>,
+	Richard Weinberger <richard@nod.at>,
+	"Borislav Petkov (AMD)" <bp@alien8.de>,
+	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
+	Vinny Horgan <vinnyhorgan@gmail.com>
+Subject: [PATCH 6.18 541/703] x86/Kconfig: Enable ROX also when STRICT_KERNEL_RWX is present
+Date: Fri,  4 Dec 2026 19:07:20 +0900
+Message-ID: <20261204100642.175753101@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -68,41 +70,42 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Shao Mingyin <shao.mingyin@zte.com.cn>
+From: Richard Weinberger <richard@nod.at>
 
-commit 8c1f99419b6cc51892e259497c8e10a5d079621a upstream.
+commit ae3398a7da224e1cb14a04ce8e9da66fc2948121 upstream.
 
-fcloop_h2t_ls_req() allocates a fcloop_lsreq from lsreq_cache and hands
-it to nvmet_fc_rcv_ls_req().  That function only takes ownership on
-success and returns an error without invoking any completion callback
-when the target port is shutting down, the LS payload is too large, or
-the target has no free LS request slot.  The error is returned as-is, so
-the fcloop_lsreq is leaked; every failed LS during a target port
-teardown or an LS slot exhaustion loses one slab object.
+Running a kernel with CONFIG_MODULES=n causes the W+X page detection
+to trigger:
 
-The target-to-host direction already frees the request when
-nvme_fc_rcv_ls_req() fails.  Do the same here.
+  x86/mm: Found insecure W+X mapping at address 0xffffffffc033a000
 
-Fixes: 772042dd38ee ("nvmet-fcloop: allocate/free fcloop_lsreq directly")
+The W+X pages come from __its_alloc() with type being EXECMEM_MODULE_TEXT.
+Without ARCH_HAS_EXECMEM_ROX pgprot is PAGE_KERNEL instead of PAGE_KERNEL_ROX.
+
+Fixes: 47410d839fcda ("x86/Kconfig: only enable ROX cache in execmem when STRICT_MODULE_RWX is set")
+Suggested-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+Signed-off-by: Richard Weinberger <richard@nod.at>
+Signed-off-by: Borislav Petkov (AMD) <bp@alien8.de>
+Acked-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Acked-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+Tested-by: Vinny Horgan <vinnyhorgan@gmail.com>
 Cc: stable@vger.kernel.org
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
-Signed-off-by: Keith Busch <kbusch@kernel.org>
+Link: https://patch.msgid.link/20260625090627.1501095-1-richard@nod.at
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/nvme/target/fcloop.c |    2 ++
- 1 file changed, 2 insertions(+)
+ arch/x86/Kconfig |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/drivers/nvme/target/fcloop.c
-+++ b/drivers/nvme/target/fcloop.c
-@@ -380,6 +380,8 @@ fcloop_h2t_ls_req(struct nvme_fc_local_p
- 	ret = nvmet_fc_rcv_ls_req(rport->targetport, rport,
- 				  &tls_req->ls_rsp,
- 				  lsreq->rqstaddr, lsreq->rqstlen);
-+	if (ret)
-+		kmem_cache_free(lsreq_cache, tls_req);
- 
- 	return ret;
- }
+--- a/arch/x86/Kconfig
++++ b/arch/x86/Kconfig
+@@ -85,7 +85,7 @@ config X86
+ 	select ARCH_HAS_DMA_OPS			if GART_IOMMU || XEN
+ 	select ARCH_HAS_EARLY_DEBUG		if KGDB
+ 	select ARCH_HAS_ELF_RANDOMIZE
+-	select ARCH_HAS_EXECMEM_ROX		if X86_64 && STRICT_MODULE_RWX
++	select ARCH_HAS_EXECMEM_ROX		if X86_64 && (STRICT_MODULE_RWX || STRICT_KERNEL_RWX)
+ 	select ARCH_HAS_FAST_MULTIPLIER
+ 	select ARCH_HAS_FORTIFY_SOURCE
+ 	select ARCH_HAS_GCOV_PROFILE_ALL
 
 
