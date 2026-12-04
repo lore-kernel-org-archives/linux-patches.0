@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383448;
-	b=yfbZWvuXbMH+Dwe3moQWo7StRopcHDpkoOwBylqwbcqU/FUdf9KOme6nztp8SACYUjEH
-	 QUMoJJ12GoR9OJdrXhshWGL63OWRpIDQwYLZMWDTD+KEmXy/xj1WNNRDQD6yJgHueZ84o
-	 Bs3Xx4x9d00wyQ414Wpxkw3LQRj4gseSNPeEISh6rQENFeHL/meo4Vv9R1ti5fQlOTcbh
-	 Ej9AU/2LN0wlp+8Q2navyuB4izRCXcGoNr/Vf1DAqT8D0lINbmEvZ6aaYP/tca0yZ5RzS
-	 IC13su4IknRqF2buq1W/vWW0RvZGHcS/Bc5URECwVtlMGT1XV7Q+W8l67Df5ugeZkiQ==
+	t=1796383450;
+	b=tVkZgtRkd1Pt8EhcQL8gLUwbU3qnQuqcz1AzcqVfHgrkHv5VolsL+qiKncvNG18WcH7O
+	 1wyRelrsAWlqErU3/wIpZlHIH17T4wJe+P3OpgxLlsflLurSfxqJhGnLNQBUTlBURbiAT
+	 IplYwLfhLTHP2KhPpu4mAIs49XSLypuKYI/jBj10wj5+dF0YMOrZG3KO6XGDnNfAvpQP0
+	 ypdLgzvBc6kbv0DdSYJNwLrdrBFxl7QLkFxDVCMcO3aTI4qJ9wYHm/4skyV44dA0gTW33
+	 3X+bMxpflQjSpQ2wuQ0hUStTEv4aKvgGUOO7oVoCB5lEWpn+6ee0LZBAoZwh3AiUjRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383448;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383450;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=MlHkPXiIfOv918Sq3OxEavZV1ghl3mSS2Lcaw0OoVtY=;
-	b=vPH4XvzN1gjyG3Wg0pMczGW3TxifwU4kzqOvTg/ry4TI3VLVeNPMr1FDrpT8faDIYwXz
-	 H/1/GASe2DTlgSmQm8zgQbs7RGhF2l+lWKoa1HAlzx3fvrrNoviST+P1B8TBf79xZib7G
-	 toBODiFMoY4GFwAELzwPBYOjDDGhzrl69+spNmflr/P/hpBC0FxAv1Xwog+dIUcNrWwqd
-	 0PT5PjYEMpYfJ+rSScBTj3HfwQMR2utYo88uUwvKXVWdEA4n8iDICgCv6xDdUVcTB3gDq
-	 EHhhgWLwOkMyWVPhTqR+eiACP7pPbxBNl/mKT5L/iABEErEUiumlaLQUBpcwMNy6Lbw==
+	bh=Zs7vr9chUp1fnB6BLzDYqqHJUe2gC6FyCTzZO5r/43s=;
+	b=A8ihbpax2fZQwz1+QFLX2Ya4f+4xZYA09x5Wgev42WAXEygVnPRYCX7ECuhqnhKDkY6y
+	 9HPoS4zxjy95COiMVkd75myqZvLHumFKL0MCA1Addq3hZylODEqYCQOBRE62eu3WbBpon
+	 zaDUbunEc/NwklBzPdtZUIOjHHZCuqPwiWqNJeKtkpWWNrpE+LRH7YSkJ5XL8z+iDS7l2
+	 QxTd6FVSaY0zVXkaVpuB+Xm9UITIPg/XtSHaziO9nxFkcB9gIdThG8yQT5xrTMvrN/sUB
+	 ctQrJ2pPXNj9ohy+Jqp1dH1H53iFl2SFXNZXnB5Q/l8sO2GCrcdw838wEgrzzor3F7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="kam7/7Os";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="NL/v5MNy";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2553D606A33A;
-	Fri,  4 Dec 2026 11:24:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF51960A261A;
+	Fri,  4 Dec 2026 11:24:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kam7/7Os
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A3E51F00931;
-	Fri,  4 Dec 2026 11:24:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NL/v5MNy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F3881F00897;
+	Fri,  4 Dec 2026 11:24:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383448;
-	bh=MlHkPXiIfOv918Sq3OxEavZV1ghl3mSS2Lcaw0OoVtY=;
+	s=korg; t=1796383450;
+	bh=Zs7vr9chUp1fnB6BLzDYqqHJUe2gC6FyCTzZO5r/43s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kam7/7Ost95P5eWGQ1m53zZ3Ykb1toE+vrhYYcAP4azTCbzzUkxExkNQwz7qqMBj8
-	 WL4ZI2vjNNie3JHgsD1OkJjyAQOdO4hR3W+WMfFqhVuuqOm00KmEDMhTpNiwdgOO0S
-	 FQWznLqClIfQXmOGGmxjmS4OKUfG9VbGi9dGm3Yw=
+	b=NL/v5MNyw7cCzoRQyesDS5yV5MR0z8SazD59xIM7xxlxBifnjGLSDlCnFg13DFAw8
+	 i4Ipcwam3/zq24PQT0kgc70p5TvMDsudPzuSA1emtXj1jIcZSWS87as8UW+SnPsgE1
+	 WGBVRkm/xr8cFqr9cqSMS0R50S3UBsOHDnqrWrJ8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
-	Paul Moore <paul@paul-moore.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 226/555] ipv6, calipso: fix data-race in calipso_cache_add() bucketsize check
-Date: Fri,  4 Dec 2026 19:04:29 +0900
-Message-ID: <20261204100617.687688068@linuxfoundation.org>
+Subject: [PATCH 6.12 181/555] s390/cert_store: Fix error handling of get_user_session_keyring()
+Date: Fri,  4 Dec 2026 19:03:44 +0900
+Message-ID: <20261204100615.078273853@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -69,121 +69,94 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
+From: Heiko Carstens <hca@linux.ibm.com>
 
-[ Upstream commit 18a7abf1a0b168ea6a50f08562de2f286d6f5a86 ]
+[ Upstream commit 8256791b74e701361398a8d0e43c55bdabadc5ca ]
 
-Issue found by sashiko when reviewing my data-races patch [1]. This is
-not a plain READ_ONCE() annotation like the rest of that series but a
-real fix, so it is sent separately.
+create_cs_keyring(), cleanup_cs_keys(), and find_cs_keyring() all pass
+the return value of get_user_session_keyring() to other functions without
+checking it. This can lead to dereferencing an error pointer.
 
-calipso_cache_add() reads calipso_cache_bucketsize twice: the "<= 0"
-guard on entry, then the "size < bucketsize" test after taking the
-bucket lock. A writer can flip it to 0 in between:
+Check the return value before using it.
 
-  CPU0                                    CPU1
-  calipso_cache_add()
-    calipso_cache_bucketsize == 10 (> 0)
-                                          proc_dointvec()
-                                            calipso_cache_bucketsize = 0
-    spin_lock_bh(&bucket.lock)
-    size(0) < calipso_cache_bucketsize(0) -> false
-    -> else branch, but the bucket is empty
-
-On an empty bucket the else branch takes list.prev (the list head
-itself), list_del()s it and then list_add()s through the now poisoned
-head:
-
- Oops: general protection fault, probably for non-canonical address
- 0xdead000000000108
- RIP: 0010:calipso_cache_add+0x2f0/0x380
- Call Trace:
-  <IRQ>
-  calipso_cache_add+0x4c/0x70
-  netlbl_cache_add+0x4a/0xa0
-  selinux_netlbl_skbuff_getsid+0x1ac/0x280
-  selinux_skb_peerlbl_sid+0x7d/0x100
-  selinux_socket_sock_rcv_skb+0x2d3/0x460
-  security_sock_rcv_skb+0x86/0x150
-  sk_filter_trim_cap+0x56/0x730
-  sock_queue_rcv_skb_reason+0x1e/0x80
-  rawv6_rcv+0x679/0xb20
-  raw6_local_deliver+0x1f0/0x5b0
-  ip6_protocol_deliver_rcu+0x215/0x9a0
-  ip6_input_finish+0xb0/0x1b0
-  ip6_input+0xa8/0x250
-  ipv6_rcv+0x14b/0x1c0
-  __netif_receive_skb_one_core+0x8f/0xe0
-  __netif_receive_skb+0x23/0xb0
-  process_backlog+0x27a/0x950
-  __napi_poll.constprop.0+0x61/0x2c0
-  net_rx_action+0x372/0x800
-  handle_softirqs+0x109/0x570
-  __do_softirq+0x10/0x18
-  do_softirq.part.0+0x47/0xd0
-  </IRQ>
-  <TASK>
-  __local_bh_enable_ip+0xf0/0x120
-  __dev_queue_xmit+0x578/0x23f0
-  neigh_resolve_output+0x278/0x3c0
-  ip6_finish_output2+0x4b1/0xcb0
-  ip6_finish_output+0x2b6/0x6b0
-  ip6_output+0x122/0x400
-  ip6_local_out+0x61/0xb0
-  ip6_send_skb+0xa0/0x260
-  ip6_push_pending_frames+0x2b/0x40
-  rawv6_sendmsg+0x1b7a/0x2750
-  inet_sendmsg+0xa1/0xb0
-  __sys_sendto+0x2fe/0x350
-  __x64_sys_sendto+0x7f/0xb0
-  do_syscall_64+0xe1/0x450
-  entry_SYSCALL_64_after_hwframe+0x76/0x7e
-
-Snapshot the sysctl into a local once and use it for both tests, like
-cipso_v4_cache_add() has since commit dd44f04b9214 ("cipso: Fix
-data-races around sysctl.").
-
-[1] https://lore.kernel.org/netdev/179428999963.994134.16904544500890053668@kernel.org/
-
-Fixes: 4fee5242bf41 ("calipso: Add a label cache.")
-Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-Acked-by: Paul Moore <paul@paul-moore.com>
-Link: https://patch.msgid.link/20261115144508.71543-1-jiayuan.chen@linux.dev
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Fixes: 8cf57d7217c3 ("s390: add support for user-defined certificates")
+Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
+Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
+Signed-off-by: Alexander Gordeev <agordeev@linux.ibm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv6/calipso.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ arch/s390/kernel/cert_store.c | 30 +++++++++++++++++++-----------
+ 1 file changed, 19 insertions(+), 11 deletions(-)
 
-diff --git a/net/ipv6/calipso.c b/net/ipv6/calipso.c
-index 9e32a732ecbff..5ee2c5c3a6634 100644
---- a/net/ipv6/calipso.c
-+++ b/net/ipv6/calipso.c
-@@ -264,13 +264,14 @@ static int calipso_cache_check(const unsigned char *key,
- static int calipso_cache_add(const unsigned char *calipso_ptr,
- 			     const struct netlbl_lsm_secattr *secattr)
+diff --git a/arch/s390/kernel/cert_store.c b/arch/s390/kernel/cert_store.c
+index 51dd2b2cbe6e2..b81338e530e94 100644
+--- a/arch/s390/kernel/cert_store.c
++++ b/arch/s390/kernel/cert_store.c
+@@ -354,15 +354,18 @@ static int invalidate_keyring_keys(struct key *keyring)
+ 
+ static struct key *find_cs_keyring(void)
  {
-+	int bkt_size = READ_ONCE(calipso_cache_bucketsize);
- 	int ret_val = -EPERM;
- 	u32 bkt;
- 	struct calipso_map_cache_entry *entry = NULL;
- 	struct calipso_map_cache_entry *old_entry = NULL;
- 	u32 calipso_ptr_len;
++	struct key *cs_keyring, *us_keyring;
+ 	key_ref_t cs_keyring_ref;
+-	struct key *cs_keyring;
+-
+-	cs_keyring_ref = keyring_search(make_key_ref(get_user_session_keyring(), true),
+-					&key_type_keyring, CERT_STORE_KEYRING_NAME,
+-					false);
+-	if (!IS_ERR(cs_keyring_ref))
+-		return key_ref_to_ptr(cs_keyring_ref);
  
--	if (!calipso_cache_enabled || calipso_cache_bucketsize <= 0)
-+	if (!calipso_cache_enabled || bkt_size <= 0)
- 		return 0;
++	us_keyring = get_user_session_keyring();
++	if (!IS_ERR(us_keyring)) {
++		cs_keyring_ref = keyring_search(make_key_ref(us_keyring, true),
++						&key_type_keyring,
++						CERT_STORE_KEYRING_NAME,
++						false);
++		if (!IS_ERR(cs_keyring_ref))
++			return key_ref_to_ptr(cs_keyring_ref);
++	}
+ 	/* Search default locations: thread, process, session keyrings */
+ 	cs_keyring = request_key(&key_type_keyring, CERT_STORE_KEYRING_NAME, NULL);
+ 	if (IS_ERR(cs_keyring))
+@@ -372,7 +375,7 @@ static struct key *find_cs_keyring(void)
  
- 	calipso_ptr_len = calipso_ptr[1];
-@@ -290,7 +291,7 @@ static int calipso_cache_add(const unsigned char *calipso_ptr,
+ static void cleanup_cs_keys(void)
+ {
+-	struct key *cs_keyring;
++	struct key *cs_keyring, *us_keyring;
  
- 	bkt = entry->hash & (CALIPSO_CACHE_BUCKETS - 1);
- 	spin_lock_bh(&calipso_cache[bkt].lock);
--	if (calipso_cache[bkt].size < calipso_cache_bucketsize) {
-+	if (calipso_cache[bkt].size < bkt_size) {
- 		list_add(&entry->list, &calipso_cache[bkt].list);
- 		calipso_cache[bkt].size += 1;
- 	} else {
+ 	cs_keyring = find_cs_keyring();
+ 	if (!cs_keyring)
+@@ -388,21 +391,26 @@ static void cleanup_cs_keys(void)
+ 
+ 	keyring_clear(cs_keyring);
+ 	key_invalidate(cs_keyring);
++	us_keyring = get_user_session_keyring();
++	if (!IS_ERR(us_keyring))
++		key_unlink(us_keyring, cs_keyring);
+ 	key_put(cs_keyring);
+-	key_unlink(get_user_session_keyring(), cs_keyring);
+ }
+ 
+ static struct key *create_cs_keyring(void)
+ {
+-	struct key *cs_keyring;
++	struct key *cs_keyring, *us_keyring;
+ 
+ 	/* Cleanup previous cs_keyring and all associated keys if any. */
+ 	cleanup_cs_keys();
++	us_keyring = get_user_session_keyring();
++	if (IS_ERR(us_keyring))
++		return NULL;
+ 	cs_keyring = keyring_alloc(CERT_STORE_KEYRING_NAME, GLOBAL_ROOT_UID,
+ 				   GLOBAL_ROOT_GID, current_cred(),
+ 				   (KEY_POS_ALL & ~KEY_POS_SETATTR) | KEY_USR_VIEW | KEY_USR_READ,
+ 				   KEY_ALLOC_NOT_IN_QUOTA | KEY_ALLOC_SET_KEEP,
+-				   NULL, get_user_session_keyring());
++				   NULL, us_keyring);
+ 	if (IS_ERR(cs_keyring)) {
+ 		pr_dbf_msg("Can't allocate cert_store keyring");
+ 		return NULL;
 -- 
 2.53.0
 
