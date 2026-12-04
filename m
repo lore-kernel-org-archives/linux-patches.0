@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387477;
-	b=bKKydutKeB++reP6h9QoaBvCbd9PwFLUYaNLo5Lcn8gu1HUh3lFaZoSEy+/W5wXX7eTM
-	 El1ML6V6wFedHXMWETpiGoqx0ALFinELnZX3DMKct1X5i+t652TbwzmTgmQG9Pzn4stsb
-	 2Kq6kjeO/bGZAjx8k2UjNkxNupKaa95UYr/zRatPxv15uWlb7r68+ouf1LvWIir1tyleM
-	 YSrVP+zY+9SvRxzeN/1iwO/vdfGrbyBcgnr7thfoOE23OttzMrTiCkm0O3o0B9qu6RkLk
-	 6ZYyaNuxGsbCQvkd9RVA6lXx2rYPBHKI+ReofCNZJznRwB2wKuEmh4ReySfvjUyJohg==
+	t=1796387479;
+	b=nJKOq7Pbn/B0mouQHJO+te2AEjGRJFV7YF99Sh5IvMk7fLVIBMvRWi6/VC7GWEeoD204
+	 AjXj0QqqgXP4AZzXn6I9DtUsMDXHTuk/meDrIU4FoyYy/nxXSFpjOjcBowSM8e5astDrS
+	 rTX83m2Xotz7wUhXFARxPU0RzWWu7xYBYRK5GicImAj5opEbziOeDu9j/cddS3fmR73mN
+	 PNlVCRs121G716saexgrZk5xC3IT70851VWI3+H5aLSGZqCjP+Fm+BRF8VC2LlvNNRVxL
+	 Z0h8J0Y6ANjZf9GLYYExbsGQHfX2606rLIrZaYtKz6z3SgvPeRyC++KXgVKazrjA8iA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387477;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387479;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=jx/rzsUQ70c+6mDOcpFHjaRjuGwBEwHrnFVPY3ZeOD0=;
-	b=TrU6NYEApQ4565yE7WNrEZq0TXAnmXS9DaCbHtMsAGZ88S6D8jibO+uuWTdJWuT29Qo+
-	 2XgCc1qeYRas4XyS+F/9HHCsyB5KUf7OcxXCjThCEBxU0wYCnee5G1o6UDuVQJ+mN113d
-	 O3JBevidAiUyMbrySCSOVfttnRS28flBw6AqYe8D0df35tjcmS9booDaFTCa0sJkcVFPZ
-	 J+mMLLQpRZOpAOeZaDHQHb9TSpnHWxXTwk703aeqVbzNurIlMDScXN49gnCcYF7wMezQW
-	 PXbdRP4gujES0hrVnjgM8pV/Dr2vH5xlQKTMb56ckRGgxpyqMVQ41cqFgzgftNObi8Q==
+	bh=2GJIMxQ2rwUBxi5X8f1v9qRz9vBwS8OF4+Wz5ElripM=;
+	b=Fk/klMuGhd0OIOnTUKmqHlP9FoOxeTteX7tId3//vl+RlWuiJa+ujHXJ5mrw9Z3nyRNq
+	 ylMutfbe8ay+zKQoKZamZzU3yINAsVpvK8C6vAKUQWtBL0WORJDK5Y7q7kCDd4r1Gqc09
+	 RM/Mv2PCV9Pyr/idUxUhvPQEMtz7FrNi/7Q1DY2Lpbi7wNssRLwsUGzmUwBkU+2xAVZyA
+	 o2nuDEiAkK7MU5pp8JJCOlHc14IHMliGTPeVgWJ5AhJklPeegHPx4ejRLmiUAjpCEwqpF
+	 gpapSHYK6kFiDl4Hn2vz6KJAI8A4Kbh37A9JwH5vTGeke8fRDE2p4dsGWQu09w2KBdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iee0LbHQ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=spvnqVBA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E98DE606A32C;
-	Fri,  4 Dec 2026 12:31:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30E80606A334;
+	Fri,  4 Dec 2026 12:31:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iee0LbHQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 642751F000C2;
-	Fri,  4 Dec 2026 12:31:16 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=spvnqVBA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9EBC21F000CE;
+	Fri,  4 Dec 2026 12:31:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387476;
-	bh=jx/rzsUQ70c+6mDOcpFHjaRjuGwBEwHrnFVPY3ZeOD0=;
+	s=korg; t=1796387479;
+	bh=2GJIMxQ2rwUBxi5X8f1v9qRz9vBwS8OF4+Wz5ElripM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iee0LbHQSXWQR1u4rcQEei5ZrWsp2iX75f2npxg8lPGcOIDnPhaE+/nXbRncoSucQ
-	 dQ+rHTD96Ei6TMs3xoEzOB9aso/KDGX9ixxQzJURIfoUmGT5K++cCKf/NsfKyKCU+j
-	 njZPdpbic1GL0b4kWdzNSZjK/6x0+xC8YS3+Ufjc=
+	b=spvnqVBAko0Syo6yRvqS8IyjQ7f3X2ol9QPzKPCIC5ZKaG0DErK6PTRPEwEsfcJbS
+	 XZhqkTkUjnLLaERBGkFxQHeC+15YFsDSADIiR9KIh3sgBgx9HufZi0CUJ0GhYUP+vk
+	 ktkBKKJ7NToXwyuyuC1RKzwhn2iv/iTMayyl5TZA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Guenter Roeck <linux@roeck-us.net>,
-	Ricardo Neri <ricardo.neri-calderon@linux.intel.com>,
+	Golla Nagendra <nagendra.golla@amd.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0233/1059] hwmon: (coretemp) Return -ENODATA for invalid temperature readings
-Date: Fri,  4 Dec 2026 18:56:04 +0900
-Message-ID: <20261204100650.308201234@linuxfoundation.org>
+Subject: [PATCH 6.1 0260/1059] dmaengine: zynqmp_dma: Fix PM rollback on sw_desc_pool alloc failure
+Date: Fri,  4 Dec 2026 18:56:31 +0900
+Message-ID: <20261204100651.006352446@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,112 +69,56 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ricardo Neri <ricardo.neri-calderon@linux.intel.com>
+From: Golla Nagendra <nagendra.golla@amd.com>
 
-[ Upstream commit f63aaa529cbc73146ff0d52235e5479042285cae ]
+[ Upstream commit f2f44b952ea6e0c600e92ea21fcaa83cafeedf6e ]
 
-IA32_THERM_STATUS and IA32_PACKAGE_THERM_STATUS have a valid bit, bit 31.
-The Intel SDM documents it only for the former, but the package register
-implements it too: x86_pkg_temp_thermal has required it since commit
-f1a18a105660 ("Thermal: CPU Package temperature thermal").
+If sw_desc_pool allocation fails after pm_runtime_resume_and_get()
+succeeds in zynqmp_dma_alloc_chan_resources(), the error path returns
+without dropping the runtime PM reference.
 
-This driver checked the bit for both registers as well, until
-commit bf6ea084ebb5 ("hwmon: (coretemp) Do not return -EAGAIN for low
-temperatures") made it ignore the bit because some CPUs clear it while
-the temperature is too low to be measured. Since then, temp%d_input
-reports such a reading as a real temperature. Userspace cannot tell it
-apart from a genuinely low one.
+Route that failure path through err_pm so the runtime PM reference is
+balanced before returning the error.
 
-Fail the read with -ENODATA while the CPU reports the reading as invalid.
-On a CPU that clears the bit, reading temp%d_input now fails where it
-used to return a low value. sensors(1) shows N/A in its place.
-
-Cc: stable@vger.kernel.org
-Suggested-by: Guenter Roeck <linux@roeck-us.net>
-Link: https://lore.kernel.org/all/46f9f319-de71-412f-a424-6cb801478456@roeck-us.net/
-Signed-off-by: Ricardo Neri <ricardo.neri-calderon@linux.intel.com>
-Link: https://patch.msgid.link/20261006-coretemp-enodata-v2-1-64e788acc7dc@linux.intel.com
-Signed-off-by: Guenter Roeck <linux@roeck-us.net>
-[ sashal: adapted show_temp() to the older rdmsr_on_cpu/sensor_device_attribute code, adding a separate temp_valid field since the existing valid flag means cache populated. ]
+Fixes: 8982d48af36d ("dmaengine: zynqmp_dma: Fix PM reference leak in zynqmp_dma_alloc_chan_resourc()")
+Signed-off-by: Golla Nagendra <nagendra.golla@amd.com>
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Link: https://patch.msgid.link/20260814045616.1661199-2-nagendra.golla@amd.com
+Signed-off-by: Vinod Koul <vkoul@kernel.org>
+[ sashal: Adapted the hunk context because this tree uses kcalloc() for the sw_desc_pool allocation instead of kzalloc_objs(), leaving that call unchanged. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- Documentation/hwmon/coretemp.rst |  3 +++
- drivers/hwmon/coretemp.c         | 20 +++++++++++++++-----
- 2 files changed, 18 insertions(+), 5 deletions(-)
+ drivers/dma/xilinx/zynqmp_dma.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/Documentation/hwmon/coretemp.rst b/Documentation/hwmon/coretemp.rst
-index c609329e3bc45..6089bee1159f1 100644
---- a/Documentation/hwmon/coretemp.rst
-+++ b/Documentation/hwmon/coretemp.rst
-@@ -47,6 +47,9 @@ All Sysfs entries are named with their core_id (represented here by 'X').
+diff --git a/drivers/dma/xilinx/zynqmp_dma.c b/drivers/dma/xilinx/zynqmp_dma.c
+index b10f626ca2c99..217f33f12aa82 100644
+--- a/drivers/dma/xilinx/zynqmp_dma.c
++++ b/drivers/dma/xilinx/zynqmp_dma.c
+@@ -483,8 +483,10 @@ static int zynqmp_dma_alloc_chan_resources(struct dma_chan *dchan)
  
- ================= ========================================================
- tempX_input	  Core temperature (in millidegrees Celsius).
-+		  Reading fails with -ENODATA while the CPU reports the
-+		  temperature as invalid. Some CPUs do this when the
-+		  temperature is too low to be measured.
- tempX_max	  All cooling devices should be turned on (on Core2).
- tempX_crit	  Maximum junction temperature (in millidegrees Celsius).
- tempX_crit_alarm  Set when Out-of-spec bit is set, never clears.
-diff --git a/drivers/hwmon/coretemp.c b/drivers/hwmon/coretemp.c
-index 371eb3fb8e933..23ad304fd0137 100644
---- a/drivers/hwmon/coretemp.c
-+++ b/drivers/hwmon/coretemp.c
-@@ -55,6 +55,8 @@ MODULE_PARM_DESC(tjmax, "TjMax value in degrees Celsius");
+ 	chan->sw_desc_pool = kcalloc(ZYNQMP_DMA_NUM_DESCS, sizeof(*desc),
+ 				     GFP_KERNEL);
+-	if (!chan->sw_desc_pool)
+-		return -ENOMEM;
++	if (!chan->sw_desc_pool) {
++		ret = -ENOMEM;
++		goto err_pm;
++	}
  
- /*
-  * Per-Core Temperature Data
-+ * @temp_valid: Whether the CPU reported @temp as valid. @temp is not
-+ *		reported when this is false.
-  * @last_updated: The time when the current temperature value was updated
-  *		earlier (in jiffies).
-  * @cpu_core_id: The CPU Core from which temperature values should be read
-@@ -68,6 +70,7 @@ MODULE_PARM_DESC(tjmax, "TjMax value in degrees Celsius");
-  */
- struct temp_data {
- 	int temp;
-+	bool temp_valid;
- 	int ttarget;
- 	int tjmax;
- 	u64 last_updated;
-@@ -153,6 +156,8 @@ static ssize_t show_temp(struct device *dev,
- 	struct sensor_device_attribute *attr = to_sensor_dev_attr(devattr);
- 	struct platform_data *pdata = dev_get_drvdata(dev);
- 	struct temp_data *tdata = pdata->core_data[attr->index];
-+	int temp;
-+	bool temp_valid;
- 
- 	mutex_lock(&tdata->update_lock);
- 
-@@ -161,18 +166,23 @@ static ssize_t show_temp(struct device *dev,
- 	    time_after64(get_jiffies_64(), tdata->last_updated + HZ)) {
- 		rdmsr_on_cpu(tdata->cpu, tdata->status_reg, &eax, &edx);
- 		/*
--		 * Ignore the valid bit. In all observed cases the register
--		 * value is either low or zero if the valid bit is 0.
--		 * Return it instead of reporting an error which doesn't
--		 * really help at all.
-+		 * Bit 31 indicates whether the reading is valid. Some CPUs
-+		 * clear it while the temperature is too low to be measured.
-+		 * Such a reading is not a temperature. Do not report it.
- 		 */
-+		tdata->temp_valid = (eax >> 31) & 1;
- 		tdata->temp = tdata->tjmax - ((eax >> 16) & 0x7f) * 1000;
- 		tdata->valid = true;
- 		tdata->last_updated = get_jiffies_64();
+ 	chan->idle = true;
+ 	chan->desc_free_cnt = ZYNQMP_DMA_NUM_DESCS;
+@@ -516,6 +518,10 @@ static int zynqmp_dma_alloc_chan_resources(struct dma_chan *dchan)
  	}
  
-+	temp_valid = tdata->temp_valid;
-+	temp = tdata->temp;
- 	mutex_unlock(&tdata->update_lock);
--	return sprintf(buf, "%d\n", tdata->temp);
+ 	return ZYNQMP_DMA_NUM_DESCS;
 +
-+	if (!temp_valid)
-+		return -ENODATA;
-+	return sprintf(buf, "%d\n", temp);
++err_pm:
++	pm_runtime_put_autosuspend(chan->dev);
++	return ret;
  }
  
- struct tjmax_pci {
+ /**
 -- 
 2.53.0
 
