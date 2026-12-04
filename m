@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385525;
-	b=xMYz3GeMtDeitzNQZUHtVY8kJ187UI5uWpC+GZ1qIFjoHzog8WREHviIs9ZYECg+q8wg
-	 RMrF3z3GSjQ5YwnPUS4BbMsBUDNdbmkxnC3RgKK1U8xnomIxUxt06WP8VWiAsAZgeJcPD
-	 pF5MOW5gLycL9JudVYAKVrlerE1jdvsBqQCp6+bra9OAS6C1C4DwthGiz8iSD56soZthu
-	 dux8f3Mvzqui1s9iof46Ex6jQzh4PU/aVepv8KWa3TxCbVnYTPl2PA4i7rt1J/5n/L03o
-	 pYu6917pCmFgV/p/f6aiXnCW5FFOKFOdE+2gPA0ENJVHoTVanobeo3EHvtlClItwf2w==
+	t=1796385528;
+	b=suKO4iLHSyd74/P0Yg7qUCEQGe6NZu3kWBIRxkpMQL4UUQSkFjmjg4KIAQHWf1IegtZg
+	 d91+AsuUN0FYJW2Fa6Dmtl+1tLyszVXzsmY4RHmYEGFyjNKlsb/Lmwd9o5tzGLb1H2ibP
+	 C4PdvytH1qhlPwu95GeNLAlxboZ95JapJnuGP27Zo39SXu7a4P5x+DXyxhhRbwpYCbWsZ
+	 c2woyi/+3Yr7eD/dI4dn0aaXbVXyvMuN7dLs/JwArAl2Kzr7sz5r36tkkasNOlf9rZoOs
+	 fS2XKttZEiFhY69It1Y4WwEw+2z5n86PJ6MNBxsl2xhgTT+GTQ8+bq/QKuRodb/7KFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385525;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385528;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=yf3OiyhOw/doCA5aNqqn3vfZ4Hbml5DHhjvKgNXxuB0=;
-	b=m+mKM0jmUQdF6slxwN6bEMzLktrXnYOVgK/UySAx0IQo9mSntHELiiMboKZZJz9XlGnl
-	 heEBu+9jDVw3E0zHNw1018Howt3qBN6iueLG5cs3R9kV9sh/vu+h/hW0pCao6/PK+qGpK
-	 BFNtqD9IXsspAQtY7/qfEgo/oslO9D6Lgy+30wX3NQw+/1sOESxKlLuW+8E/dOjKhNRuA
-	 Ubk3qAVywKDmvZWyzvLXb3oRGqb7/oUsPS9FGsyJEJ3XoKesipNMhCWxG7Ge9RXraDyxF
-	 4MS9jwaAWrYIV5RqNkp+sUfosRXfA9j1FSmiZoKrPPhqW1pbe2MbNumWAYmBXncyvTA==
+	bh=nQAkfG2yKHbWvgiWnskyi/fyNk/HkyW2qwODGqNi39E=;
+	b=5e/Z8L1JJlIjNZUuZv6UtA2ucDOVUqfcE/j6byztrpT7GbaokOiOvdkdxTr7U1t3SK/2
+	 VbcHqisyHOHd1PuuXR0zSGiRmdiR88RrXubYhq00BuphXMM+qt7Etan1rZDFunQqjcegw
+	 yX1Wi00pfHRumgTseaCX09s/3du5d9eIsu2w3d7i6+e8aoZokSqmJ2jyoB/t0tX9pnJ62
+	 HvEirrEhaIc9LEVN4CbfTGn28L2p1hfs/UFCp5XC5bBg3foiVfBERdhV5nCjqHXQzkhNJ
+	 LgBJer2r1UbMkoRth3HE3F/2Pl6+kb9lizvpMH2rhMn+QhPJ0+cPbU7ERIxasCHcE9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nbNjAoJc;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=w0mpVvLm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 931B0606A322;
-	Fri,  4 Dec 2026 11:58:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CBF1606A32C;
+	Fri,  4 Dec 2026 11:58:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nbNjAoJc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE4B61F00937;
-	Fri,  4 Dec 2026 11:58:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=w0mpVvLm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FCEC1F000C2;
+	Fri,  4 Dec 2026 11:58:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385525;
-	bh=yf3OiyhOw/doCA5aNqqn3vfZ4Hbml5DHhjvKgNXxuB0=;
+	s=korg; t=1796385528;
+	bh=nQAkfG2yKHbWvgiWnskyi/fyNk/HkyW2qwODGqNi39E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nbNjAoJc+rSe/+Dbhkmd7DM2FDBFAe0Lun2bMJNkSeNq61iqnWnC/9zKyjIp1RJuD
-	 OJ1wp+Z1EpTTqLQXGEPvapWZO3JEm2GILfcmAXW2W5M0Xj7wXQDZMWQ8QYxyV/my46
-	 yZ8FbH2AarSozgD0ZEMzx7c85JseNL2lCNXbEUQs=
+	b=w0mpVvLmyv6JZwGx339S4tc3KXD6OdbnL7WLmZBl07+DzIsX3W19RRXD+9V7NrTfU
+	 8q9ImCZ/vEbaUkvWUZCqzclJwONUaY5GBKUaLCzMmYewoflMi0SczCjGRLvCd5YumI
+	 zamhKnS2BV77dJuKvqiOXd6ko4f5ccUaUQpuZFYk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Avi Weiss <thnkslprpt@gmail.com>,
-	Benjamin Coddington <bcodding@hammerspace.com>,
-	Anna Schumaker <anna.schumaker@hammerspace.com>
-Subject: [PATCH 6.6 0547/1167] SUNRPC: Fix TCP-with-TLS transport class identification
-Date: Fri,  4 Dec 2026 18:59:34 +0900
-Message-ID: <20261204100716.304300069@linuxfoundation.org>
+	Hungyu Lin <dennylin0707@gmail.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	John Stultz <jstultz@google.com>
+Subject: [PATCH 6.6 0548/1167] timekeeping: Read getboottime64() offsets under the sequence counter
+Date: Fri,  4 Dec 2026 18:59:35 +0900
+Message-ID: <20261204100716.330212199@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,50 +68,46 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Avi Weiss <thnkslprpt@gmail.com>
+From: Hungyu Lin <dennylin0707@gmail.com>
 
-commit 0502c7e7f171a8c9c892bdef89e6aa6f44d7b2a3 upstream.
+commit 385b5ec1f31dd39297578eed42be74b07ae74017 upstream.
 
-xs_setup_tcp_tls() assigns the ordinary TCP transport class to
-a TCP-with-TLS transport. When rpc_clnt_add_xprt() is called
-with an unspecified transport type, it inherits the class
-identifier and can create an unencrypted TCP transport.
+getboottime64() computes the wall-clock boot timestamp from offs_real
+minus offs_boot without checking tk_core.seq. A concurrent timekeeping
+update can leave the reader with an inconsistent pair of offsets or,
+on 32-bit systems, a torn 64-bit offset, producing an incorrect boot
+timestamp.
 
-Looks like a copy-paste error from the commit 3 years ago.
+Read both offsets under tk_core.seq and retry if an update overlaps
+the sample. Convert the resulting local value to a timespec64 afterward.
 
-NFSv4 trunk discovery uses an unspecified transport type when
-adding server-advertised addresses. If the additional transport
-passes server-identity validation, it can be admitted to the
-client's transport switch.
-
-An isolated loopback test reproduced plaintext application RPC
-transmission for TLS- and mTLS-configured clients, including
-an unpinned TLS-client RPC that selected the added transport.
-
-Assign the TCP-with-TLS class instead. With the fix, the
-plaintext-only test peer receives TLS negotiation probes but
-no application payloads.
-
-Fixes: 75eb6af7acdf ("SUNRPC: Add a TCP-with-TLS RPC transport class")
+Fixes: 7c3f1a573237 ("Introduce boot based time")
+Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
+Signed-off-by: Thomas Gleixner <tglx@kernel.org>
+Acked-by: John Stultz <jstultz@google.com>
 Cc: stable@vger.kernel.org
-Signed-off-by: Avi Weiss <thnkslprpt@gmail.com>
-Reviewed-by: Benjamin Coddington <bcodding@hammerspace.com>
-Signed-off-by: Anna Schumaker <anna.schumaker@hammerspace.com>
+Link: https://patch.msgid.link/20261030054227.35453-2-dennylin0707@gmail.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/sunrpc/xprtsock.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ kernel/time/timekeeping.c |    8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
---- a/net/sunrpc/xprtsock.c
-+++ b/net/sunrpc/xprtsock.c
-@@ -3527,7 +3527,7 @@ static struct rpc_xprt *xs_setup_tcp_tls
- 	transport = container_of(xprt, struct sock_xprt, xprt);
+--- a/kernel/time/timekeeping.c
++++ b/kernel/time/timekeeping.c
+@@ -2252,7 +2252,13 @@ void update_wall_time(void)
+ void getboottime64(struct timespec64 *ts)
+ {
+ 	struct timekeeper *tk = &tk_core.timekeeper;
+-	ktime_t t = ktime_sub(tk->offs_real, tk->offs_boot);
++	unsigned int seq;
++	ktime_t t;
++
++	do {
++		seq = read_seqcount_begin(&tk_core.seq);
++		t = ktime_sub(tk->offs_real, tk->offs_boot);
++	} while (read_seqcount_retry(&tk_core.seq, seq));
  
- 	xprt->prot = IPPROTO_TCP;
--	xprt->xprt_class = &xs_tcp_transport;
-+	xprt->xprt_class = &xs_tcp_tls_transport;
- 	xprt->max_payload = RPC_MAX_FRAGMENT_SIZE;
- 
- 	xprt->bind_timeout = XS_BIND_TO;
+ 	*ts = ktime_to_timespec64(t);
+ }
 
 
