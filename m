@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385802;
-	b=tdIU1fRKmRpK/iPDBuD8vhT8TlAbrkTONMoLnUhIrsh98zON53nGicvW29xO3nVhv9fK
-	 Hpu57SB+b/xZmd/abj8C/+RMZh30WeqUW3tKRXhFxd2NoXN5SwxpLl51sGEyiRmJhSd4Y
-	 ombKRKuRkJYZJO6ExuCKLMwOCfFhaEMI2Ecqcy7va4zP+rIdQNemgRO05RAeNIyUAkmxM
-	 AG5fmEreTzmS5ei347fOHi4NcS7dAVNUF/Ilc40yNtt/LWVzBra6ef7cN3khSTUZ6H4C7
-	 88diUQZw3cEJ52zcRux4t7ZbouMLzsL0ATyFsWzfJqzN/S2q97KDdcoK+uOiF/6FWDg==
+	t=1796385804;
+	b=n0I+ymk5Z5501nYHvWE9BALQSHIsjjyrU6HsboChLhWd33yqn/JxYbdq9Z906MXaM8HF
+	 KFhKg7A/HW+oYQkiLaqJC5TiSkfBJGbT/Bo/sRtCH6PdkRxi8S+lhhleFDQYnjpw4T3Tn
+	 W8wJjUK7JSyTE9vBB5/5RrrVyGJ5xcVGDNOjaNKBLhNi6cEZQqgIslH/fW6ez2FwCzQPh
+	 66libpVKgAUIbXgAXgvpNZ/aFy/sVp+WtrKS3PX5QAr6uDGAowlDMkCgaDHxo4ix0zfKQ
+	 hpCkJers2HDxNU1s2R0zVVYE5tO6udSS+q97ReFnVLXKThUftt4zrZHK7XgfKC+Mlxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385802;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385804;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=yQpBP5wcsy98iUhzxJAE0HaeS3nEC7eXXYIRaM6yhYE=;
-	b=SNfPrtuov2BjWjNcIZUe0OmGf81Ohp/rypkZPlJ6xyskraRQFCGxjP0Wn+VO0rJA9M7f
-	 T5YnExdwQIdGsJ+kec2HUqPK669YM6mHQqmK9esWFDZ97T/TPPOTKQtNeQrsdc5pA33Ri
-	 j22TEJ0H8uRjkG2qalDa/ORcgV0mcWCyUCmAOmUCtMmkeRVVfxozKqXQ+8OhNYdezKyXR
-	 R8HKhRtH15J0bmRjmdpsr5C7e/cui+DZHrUd+NR+2yzMbdm7zP9dCwO3QDzXlVmdJBLPd
-	 dB64RFqgwDqUlEw+jRpaf3exxyJ6cDcjuGQEbRdmdRpB35G5HCHFwYmBG540zCXkxBg==
+	bh=Lr3vjnmZc1dn5uHCAI9maKzY8l3aSnY3ZRVNNYLlxiU=;
+	b=Lnbgr4AcATyJGJXS1OVLtrTB67jXcLIuW6+ci8gyV4J0uCHkUzNA8VtOqaCwdVQaxeK4
+	 VTiZXfe7+Zmnrj1Eftcbun5iC2CCin+nnwbqzdMPDUsJ6otWZCqeYGScL2ea21h/qbYt5
+	 dCpuO7YTCCXAI3epEmhDYtbhfUvBo1UIw3bEiHXKeGYuDocT/hZCeFLa5RrKU6Ff5aL9N
+	 1WCh4vLRXamBhPEmBr78ebtvLKx99QUh9Mlzg0yuVio/pnFt3KYvd4dUS+CKL+qSYR7+e
+	 4oiw6Robgf3ASC4aGydhUD520+It+4dDjyiN+jkUMaTA8S1FwVomebiOmjEHXukyFvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=01xOADV9;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wbVIeaG0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 523B8606A32C;
-	Fri,  4 Dec 2026 12:03:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7880606A32D;
+	Fri,  4 Dec 2026 12:03:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=01xOADV9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51AFE1F000CE;
-	Fri,  4 Dec 2026 12:03:21 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wbVIeaG0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 086211F00931;
+	Fri,  4 Dec 2026 12:03:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385801;
-	bh=yQpBP5wcsy98iUhzxJAE0HaeS3nEC7eXXYIRaM6yhYE=;
+	s=korg; t=1796385804;
+	bh=Lr3vjnmZc1dn5uHCAI9maKzY8l3aSnY3ZRVNNYLlxiU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=01xOADV9yBb+lxxaQ2W5K3D1ZAgozgVqOqfUFNRr/qxlqJSkb7ahhLySkf8woNlV9
-	 KjHD2XfizBPr5VBiVD1kySnxQYgq4fDfaGBcHn2SUaFyKO5jNUtjpDmzXK6zncrw33
-	 bWmZNopMenVHjgu9rv3ZxYjGbCJnSDI0pKjcTG8I=
+	b=wbVIeaG0zw4lR4s+VICTro8Q8oUqfhpHqcQ4ZMILtspvbVZQ8F3heHcmSfklboUMX
+	 afJxbGuWyZxm12zC+tO75jxUuvRbP3BRDZ1Xi2vgPKA+26vgRxRSgP1CsH0+GcNoet
+	 HYABqVFXq9H8dbXdaUZbiZTtAa8FAmdQEi1twnHw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Henry Martin <bsdhenrymartin@gmail.com>,
-	Xin Long <lucien.xin@gmail.com>,
-	Jakub Kicinski <kuba@kernel.org>
-Subject: [PATCH 6.6 0699/1167] sctp: fix skb_over_panic when adding addresses with a pending delete of another family
-Date: Fri,  4 Dec 2026 19:02:06 +0900
-Message-ID: <20261204100720.278516202@linuxfoundation.org>
+	Mani Tofigh <mt4022@columbia.edu>,
+	Christoph Hellwig <hch@lst.de>,
+	Keith Busch <kbusch@kernel.org>
+Subject: [PATCH 6.6 0700/1167] nvme: fix deadlock on nvme_subsystems_lock in nvme_init_subsystem()
+Date: Fri,  4 Dec 2026 19:02:07 +0900
+Message-ID: <20261204100720.304632555@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,99 +68,78 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Henry Martin <bsdhenrymartin@gmail.com>
+From: Mani Tofigh <mt4022@columbia.edu>
 
-commit ce09d8c13a15fe881d0a04c91979dcdf45ed9543 upstream.
+commit ba1213be15c613a1c03db69ea6480ca140a6ca00 upstream.
 
-sctp_make_asconf_update_ip() accounts for a pending DEL_IP
-parameter by reusing the length of the address being added. The
-write-back side instead serializes the pending address itself,
-with its own address family. If the pending delete is IPv6
-(20-byte parameter) while the added addresses are IPv4 (8-byte),
-the chunk is allocated 12 bytes short and sctp_addto_chunk()
-writes past the end of the skb. E.g. on mainline (05441d697f7f):
+Connecting a controller to a new subsystem deadlocks when
+sysfs_create_link() fails in nvme_init_subsystem(), e.g., on an
+allocation failure.  The error path drops the last subsystem reference
+with nvme_subsystems_lock held and nvme_destroy_subsystem() takes the
+same lock again:
 
-    skbuff: skb_over_panic: text:ffffffff84859c77 len:392 put:20
-        tail:0x188 end:0x180 dev:<NULL>
-    kernel BUG at net/core/skbuff.c:215!
-    CPU: 0 UID: 1000 PID: 379 Comm: poc_sctp
-    Call Trace:
-     skb_panic
-     skb_put
-     sctp_addto_chunk
-     sctp_make_asconf_update_ip
-     sctp_send_asconf_add_ip
-     sctp_setsockopt_bindx
-     __x64_sys_setsockopt
+  nvme nvme0: failed to create sysfs link from subsystem.
+  ============================================
+  WARNING: possible recursive locking detected
+  ...
+  nvmesubsys/95 is trying to acquire lock:
+  (nvme_subsystems_lock){+.+.}-{4:4}, at: nvme_destroy_subsystem+0x1b/0x1e0
 
-Requires addip enabled on the endpoint (net.sctp.addip_enable=1).
+  but task is already holding lock:
+  (nvme_subsystems_lock){+.+.}-{4:4}, at: nvme_init_identify+0x81e/0x34b0
+  ...
+  Call Trace:
+   __mutex_lock+0x1a2/0x26e0
+   nvme_destroy_subsystem+0x1b/0x1e0
+   nvme_init_identify.cold+0x3bc/0x56f
+   nvme_init_ctrl_finish+0x1bc/0x7a0
+   nvme_loop_configure_admin_queue+0x205/0x2b0
+   nvme_loop_create_ctrl+0x480/0xd10
+   nvmf_dev_write+0x365/0x650
+   vfs_write+0x1e3/0x1250
+   ksys_write+0xfa/0x200
+   do_syscall_64+0xfb/0x590
+   entry_SYSCALL_64_after_hwframe+0x77/0x7f
+  ...
+  INFO: task nvmesubsys:95 blocked for more than 20 seconds.
+  INFO: task nvmesubsys:95 is blocked on a mutex likely owned by task nvmesubsys:95.
 
-Account for the pending delete with its own address family, as the
-write-back side already does.
+Every later controller setup or removal then waits for the lock too.
+The nvme_validate_cntlid() error path for an existing subsystem does the
+same put, and deadlocks the same way if the other references go away in
+between.
 
-This issue was discovered by an LLM code scanner.
+Drop the lock before the put.  For a new subsystem, take it off the list
+first so another controller can't find it in between.  With the fix,
+the connect fails and the next connect works.
 
+This bug was identified and confirmed with the help of a deterministic
+hypervisor currently under development.  The C reproducer below however
+hits it within about 30s.
+
+Fixes: 32fd90c40768 ("nvme: change locking for the per-subsystem controller list")
 Cc: stable@vger.kernel.org
-Fixes: 8a07eb0a50ae ("sctp: Add ASCONF operation on the single-homed host")
-Signed-off-by: Henry Martin <bsdhenrymartin@gmail.com>
-Acked-by: Xin Long <lucien.xin@gmail.com>
-Link: https://patch.msgid.link/20261111082313.1606366-1-bsdhenrymartin@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Mani Tofigh <mt4022@columbia.edu>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Keith Busch <kbusch@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/sctp/sm_make_chunk.c |   28 ++++++++++++++++------------
- 1 file changed, 16 insertions(+), 12 deletions(-)
+ drivers/nvme/host/core.c |    4 ++++
+ 1 file changed, 4 insertions(+)
 
---- a/net/sctp/sm_make_chunk.c
-+++ b/net/sctp/sm_make_chunk.c
-@@ -2901,7 +2901,6 @@ struct sctp_chunk *sctp_make_asconf_upda
- 	int addr_param_len = 0;
- 	union sctp_addr *addr;
- 	int totallen = 0, i;
--	int del_pickup = 0;
- 	struct sctp_af *af;
- 	void *addr_buf;
+--- a/drivers/nvme/host/core.c
++++ b/drivers/nvme/host/core.c
+@@ -2836,7 +2836,11 @@ static int nvme_init_subsystem(struct nv
+ 	return 0;
  
-@@ -2916,16 +2915,21 @@ struct sctp_chunk *sctp_make_asconf_upda
- 		totallen += addr_param_len;
- 
- 		addr_buf += af->sockaddr_len;
--		if (asoc->asconf_addr_del_pending && !del_pickup) {
--			/* reuse the parameter length from the same scope one */
--			totallen += paramlen;
--			totallen += addr_param_len;
--			del_pickup = 1;
--
--			pr_debug("%s: picked same-scope del_pending addr, "
--				 "totallen for all addresses is %d\n",
--				 __func__, totallen);
--		}
-+	}
-+
-+	if (asoc->asconf_addr_del_pending) {
-+		/* The DEL_IP parameter is serialized from the pending address
-+		 * itself below; account for its own address family, which may
-+		 * differ from the added ones.
-+		 */
-+		addr = asoc->asconf_addr_del_pending;
-+		af = sctp_get_af_specific(addr->v4.sin_family);
-+		totallen += paramlen;
-+		totallen += af->to_addr_param(addr, &addr_param);
-+
-+		pr_debug("%s: picked del_pending addr, "
-+			 "totallen for all addresses is %d\n",
-+			 __func__, totallen);
- 	}
- 
- 	/* Create an asconf chunk with the required length. */
-@@ -2948,7 +2952,7 @@ struct sctp_chunk *sctp_make_asconf_upda
- 
- 		addr_buf += af->sockaddr_len;
- 	}
--	if (flags == SCTP_PARAM_ADD_IP && del_pickup) {
-+	if (flags == SCTP_PARAM_ADD_IP && asoc->asconf_addr_del_pending) {
- 		addr = asoc->asconf_addr_del_pending;
- 		af = sctp_get_af_specific(addr->v4.sin_family);
- 		addr_param_len = af->to_addr_param(addr, &addr_param);
+ out_put_subsystem:
++	if (!found)
++		list_del_init(&subsys->entry);
++	mutex_unlock(&nvme_subsystems_lock);
+ 	nvme_put_subsystem(subsys);
++	return ret;
+ out_unlock:
+ 	mutex_unlock(&nvme_subsystems_lock);
+ 	return ret;
 
 
