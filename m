@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387668;
-	b=2AamAYCnImDK1DRPXrdcg9abW4CaLZg4Bj3TQNin0f7oCUQEu8gytN2EtFFW75O+sTrn
-	 qWjPSw4tDlpH9EAKnOgblf7ke2n90LU4bL19y9DCbdGukpEoV6MjR512zLksVtd3ak1dQ
-	 52zWTAWPa9r8YktnQiNOTaYYXucZIfaDYCXaajWLndNYCicYngsj9IdHo//yP/xNls+Pc
-	 gl/R4oi7kyDqyzqMSPQBblRPpMRZMzo7JCq+aaVvCpaaFl79Cw9ZJKYBMQkyRbJpE3L82
-	 Zjsqd72zqDS0LenGm9iV58EnLVL+hn5VMxpEcTKAA5gp6BEx1FojeOea6UjqSkQsv9w==
+	t=1796387670;
+	b=QIE8HE2jbWUlWK6XyKEXrqbtCXLHPSZnoCtEajYTjISD9JimkPfUZuVC+dfBi+rV7SBv
+	 YfOxwMesmA7VvfoViQazwhA0bITjMNGT0puaWkxF3OuZO4k0SXxWUmZZILv7aZdg2CBcJ
+	 ndhOOdq5cpka8kpBwlaYMJ2TJlAizL9ThfU29sCb6Z6ONYraBRNxVm8lKvCoFoBA9G1jb
+	 Lxq9waigb22lX3Kxl5U3EToEIqkeIMZ7vwshHkzVFaCsWuq/t62N2BfEkdk00YnLgvs0W
+	 Hh33WPk8BLMltVH+65YCS7q2Jd7Ao9pfkgKERwDU+g2u5nbProLPxQkVvSfJyz3eT6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387668;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387670;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=HVXFylueHUUHF1E2wKfrPIgn0v0MvJhYnYjr6IUeEdU=;
-	b=HjsYxjw5FjpkhCebjyxWO2y4iBG8whUu5HCS1JxWxDrTl8RX7w8FX0WO0XCV4TKlKvBE
-	 pF7xRo/JBUDuFwDa7nv05CRKWFJegF7nZMaidL6Dpf4uLNewWCA6Sq4JBAhDlZsVzrGH6
-	 5PMUjWAAUZbre99LvWdu3NQvbRUHOXd11Iz7lslZCJA0gXSoEztlN5KVB/9SNRCy/9I+Z
-	 Oy2plZxiSNZ3B1Na9ekaNWZgv41gxV8JcMiwv5L3Mht7nFtbDGcKgcpDKYU2Q5WHUkXfg
-	 7It7tq38Atr3RYRVs/vfgFkZsTnv8RhRYDbPrKyaEjK38Q6nV/CBIJZ1Q+cxdIy+tFA==
+	bh=J8RFLepl6Xl5wCximG35Ba2krFGjxzrmdVSb1i/6RjI=;
+	b=Ly0wvVG7Uoysk8rRyhYfbJZsmRYSFeSiWf31CgdNKJDTCta0wLgXCAytzjpTuvZroxaG
+	 pXbu4e0kDOBwgbyTI2Tvt+97eI+3nWTFh9uFLAFqlocq1vW1dwfGUOBOVfncB0objyBFv
+	 wl2pE15J9z/ePycQ3PEEm7xuqnTtUd144xlGCMTGP62eL92JGbwF7HV6D6tV7Jrwktnao
+	 vbSY3wdeP3t4cjwDO4rWd/DQ1LavkvIPHldPUu7SPZQt3+KOvhUBR9EDaZgjCRAbQyJbI
+	 wK+ds9j0HwU5m4QM5YrSvhfb+xb5ZSpDNRi0QG8QAZQg3mDMz+FDWZYbaQ+Ht7UNjtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ACs+9aXD;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="1BGT/wJd";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 472B1606A322;
-	Fri,  4 Dec 2026 12:34:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 507CA606A322;
+	Fri,  4 Dec 2026 12:34:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ACs+9aXD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86FDC1F000CE;
-	Fri,  4 Dec 2026 12:34:27 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1BGT/wJd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BED4B1F000C2;
+	Fri,  4 Dec 2026 12:34:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387668;
-	bh=HVXFylueHUUHF1E2wKfrPIgn0v0MvJhYnYjr6IUeEdU=;
+	s=korg; t=1796387670;
+	bh=J8RFLepl6Xl5wCximG35Ba2krFGjxzrmdVSb1i/6RjI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ACs+9aXDI05pxfaWlDFTH+wVNgsrpwtIlTBSV5/1D3op94E4+YjrtSxp8SzckADjD
-	 Lb5i2q6eKLBTywMG96kGf8apbgem84n14hJEJYrNOwdV2H7Y6vsydTRAHNayu8JIcH
-	 SsodY3Uegnj2MQM6sf1FHkaDDb7r2EMXlrCby6Yg=
+	b=1BGT/wJdc9bydJPvaR+cByKl6ML+rND+BWtDwsHIhGsXnjo1x5hblshQLa3xouCBL
+	 fhid5BHyKbGX+TFp2L9mIMDojNI+Bcc9zWsKX2Ejmcjyv1nUjoG+HkrlEnM3zsi658
+	 4EOiz0eKHqdbTeK8imZWABqvwtbmMEQt1YrwtGqM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -46,9 +46,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Linus Walleij <linusw@kernel.org>,
 	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0340/1059] dmaengine: ste_dma40: Fix failed start cleanup
-Date: Fri,  4 Dec 2026 18:57:51 +0900
-Message-ID: <20261204100653.074725273@linuxfoundation.org>
+Subject: [PATCH 6.1 0341/1059] dmaengine: ste_dma40: Fix LCLA allocation order
+Date: Fri,  4 Dec 2026 18:57:52 +0900
+Message-ID: <20261204100653.099571132@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -72,117 +72,130 @@ Content-Transfer-Encoding: 8bit
 
 From: Linus Walleij <linusw@kernel.org>
 
-[ Upstream commit 8175ead5727173d4b96d1e830e696765d75ade71 ]
+[ Upstream commit 7d4dc355c574d414d2402ac481a2fc4ee51e2771 ]
 
-If d40_start() fails after a queued descriptor has been moved to the
-active list, d40_queue_start() currently returns NULL without unwinding
-the transfer state or clearing the channel busy flag.
+d40_lcla_allocate() calculates the number of pages needed for LCLA, but
+passes that raw page count as the allocation order to __get_free_pages().
+The same value is later passed to free_pages().
 
-Fix this pre-existing error path by completing the descriptor through the
-normal tasklet path, clearing the busy flag, balancing the runtime PM
-reference and returning an error pointer to distinguish the failure from
-the no-work case. Do not free the descriptor directly, since it has
-already been submitted and has a DMA cookie.
+Store the allocation order with get_order() instead, and use a separate
+byte size for allocation diagnostics, fallback kmalloc() sizing and DMA
+mapping.
 
-When starting the next queued transfer from the completion handler, put
-the completed descriptor on the done list first. This preserves FIFO
-completion order if the new transfer fails to start and prevents the
-completed cookie from moving backwards.
-
-Use done-list membership rather than the cyclic flag to identify terminal
-descriptors in the tasklet. A cyclic descriptor that failed to start is
-then completed and removed instead of remaining permanently at the head
-of the done list.
-
-Fixes: 7d83a854a1a4 ("dma40: remove "hardware link with previous jobs" code")
+Fixes: 508849ade23c ("DMAENGINE: ste_dma40: allocate LCLA dynamically")
 Reported-by: sashiko-bot@kernel.org
-Closes: https://lore.kernel.org/dmaengine/20260618051539.15E201F000E9@smtp.kernel.org/
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Closes: https://lore.kernel.org/dmaengine/20260819225114.AE1511F000E9@smtp.kernel.org/
 Assisted-by: LLM
-Link: https://lore.kernel.org/dmaengine/20260618051539.15E201F000E9@smtp.kernel.org/
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
 Signed-off-by: Linus Walleij <linusw@kernel.org>
-Link: https://patch.msgid.link/20260927-dma40-fixes-v7-4-89f595e8851d@kernel.org
+Link: https://patch.msgid.link/20260927-dma40-fixes-v7-12-89f595e8851d@kernel.org
 Signed-off-by: Vinod Koul <vkoul@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/dma/ste_dma40.c | 25 +++++++++++++++++--------
- 1 file changed, 17 insertions(+), 8 deletions(-)
+ drivers/dma/ste_dma40.c | 33 ++++++++++++++++-----------------
+ 1 file changed, 16 insertions(+), 17 deletions(-)
 
 diff --git a/drivers/dma/ste_dma40.c b/drivers/dma/ste_dma40.c
-index d6104fe6c29fa..d2d44cbd22ae1 100644
+index d2d44cbd22ae1..c890f720bfe37 100644
 --- a/drivers/dma/ste_dma40.c
 +++ b/drivers/dma/ste_dma40.c
-@@ -1638,8 +1638,15 @@ static struct d40_desc *d40_queue_start(struct d40_chan *d40c)
- 		/* Start dma job */
- 		err = d40_start(d40c);
+@@ -399,8 +399,8 @@ struct d40_desc {
+  * @dma_addr: DMA address, if mapped
+  * @base_unaligned: The orignal kmalloc pointer, if kmalloc is used.
+  * This pointer is only there for clean-up on error.
+- * @pages: The number of pages needed for all physical channels.
+- * Only used later for clean-up on error
++ * @alloc_order: Order used for the LCLA page allocation.
++ * Only used later for clean-up on error.
+  * @lock: Lock to protect the content in this struct.
+  * @alloc_map: big map over which LCLA entry is own by which job.
+  */
+@@ -408,7 +408,7 @@ struct d40_lcla_pool {
+ 	void		*base;
+ 	dma_addr_t	dma_addr;
+ 	void		*base_unaligned;
+-	int		 pages;
++	unsigned int	 alloc_order;
+ 	spinlock_t	 lock;
+ 	struct d40_desc	**alloc_map;
+ };
+@@ -3543,6 +3543,7 @@ static void __init d40_hw_init(struct d40_base *base)
+ static int __init d40_lcla_allocate(struct d40_base *base)
+ {
+ 	struct d40_lcla_pool *pool = &base->lcla_pool;
++	size_t lcla_size = SZ_1K * base->num_phy_chans;
+ 	unsigned long *page_list;
+ 	int i, j;
+ 	int ret;
+@@ -3558,20 +3559,20 @@ static int __init d40_lcla_allocate(struct d40_base *base)
+ 	if (!page_list)
+ 		return -ENOMEM;
  
--		if (err)
--			return NULL;
-+		if (err) {
-+			d40_desc_remove(d40d);
-+			d40_desc_done(d40c, d40d);
-+			d40c->pending_tx++;
-+			d40c->busy = false;
-+			pm_runtime_put_autosuspend(d40c->base->dev);
-+			tasklet_schedule(&d40c->tasklet);
-+			return ERR_PTR(err);
-+		}
- 	}
+-	/* Calculating how many pages that are required */
+-	base->lcla_pool.pages = SZ_1K * base->num_phy_chans / PAGE_SIZE;
++	base->lcla_pool.alloc_order = get_order(lcla_size);
  
- 	return d40d;
-@@ -1686,15 +1693,15 @@ static void dma_tc_handle(struct d40_chan *d40c)
- 			return;
+ 	for (i = 0; i < MAX_LCLA_ALLOC_ATTEMPTS; i++) {
+ 		page_list[i] = __get_free_pages(GFP_KERNEL,
+-						base->lcla_pool.pages);
++						base->lcla_pool.alloc_order);
+ 		if (!page_list[i]) {
+ 
+-			d40_err(base->dev, "Failed to allocate %d pages.\n",
+-				base->lcla_pool.pages);
++			d40_err(base->dev, "Failed to allocate %zu bytes.\n",
++				lcla_size);
+ 			ret = -ENOMEM;
+ 
+ 			for (j = 0; j < i; j++)
+-				free_pages(page_list[j], base->lcla_pool.pages);
++				free_pages(page_list[j],
++					   base->lcla_pool.alloc_order);
+ 			goto free_page_list;
  		}
  
-+		d40_desc_remove(d40d);
-+		d40_desc_done(d40c, d40d);
-+
- 		if (d40_queue_start(d40c) == NULL) {
- 			d40c->busy = false;
- 
- 			pm_runtime_mark_last_busy(d40c->base->dev);
- 			pm_runtime_put_autosuspend(d40c->base->dev);
- 		}
--
--		d40_desc_remove(d40d);
--		d40_desc_done(d40c, d40d);
+@@ -3581,7 +3582,7 @@ static int __init d40_lcla_allocate(struct d40_base *base)
  	}
  
- 	d40c->pending_tx += callbacks;
-@@ -1708,20 +1715,22 @@ static void dma_tasklet(struct tasklet_struct *t)
- 	struct d40_desc *d40d;
- 	unsigned long flags;
- 	bool callback_active;
-+	bool from_done;
- 	struct dmaengine_desc_callback cb;
+ 	for (j = 0; j < i; j++)
+-		free_pages(page_list[j], base->lcla_pool.pages);
++		free_pages(page_list[j], base->lcla_pool.alloc_order);
  
- 	spin_lock_irqsave(&d40c->lock, flags);
- 
- 	/* Get first entry from the done list */
- 	d40d = d40_first_done(d40c);
--	if (d40d == NULL) {
-+	from_done = !!d40d;
-+	if (!from_done) {
- 		/* Check if we have reached here for cyclic job */
- 		d40d = d40_first_active_get(d40c);
- 		if (d40d == NULL || !d40d->cyclic)
- 			goto check_pending_tx;
+ 	if (i < MAX_LCLA_ALLOC_ATTEMPTS) {
+ 		base->lcla_pool.base = (void *)page_list[i];
+@@ -3591,10 +3592,9 @@ static int __init d40_lcla_allocate(struct d40_base *base)
+ 		 * alignment, try with allocating a big buffer.
+ 		 */
+ 		dev_warn(base->dev,
+-			 "[%s] Failed to get %d pages @ 18 bit align.\n",
+-			 __func__, base->lcla_pool.pages);
+-		base->lcla_pool.base_unaligned = kmalloc(SZ_1K *
+-							 base->num_phy_chans +
++			 "[%s] Failed to get %zu bytes @ 18 bit align.\n",
++			 __func__, lcla_size);
++		base->lcla_pool.base_unaligned = kmalloc(lcla_size +
+ 							 LCLA_ALIGNMENT,
+ 							 GFP_KERNEL);
+ 		if (!base->lcla_pool.base_unaligned) {
+@@ -3606,8 +3606,7 @@ static int __init d40_lcla_allocate(struct d40_base *base)
+ 						 LCLA_ALIGNMENT);
  	}
  
--	if (!d40d->cyclic)
-+	if (from_done)
- 		dma_cookie_complete(&d40d->txd);
+-	pool->dma_addr = dma_map_single(base->dev, pool->base,
+-					SZ_1K * base->num_phy_chans,
++	pool->dma_addr = dma_map_single(base->dev, pool->base, lcla_size,
+ 					DMA_TO_DEVICE);
+ 	if (dma_mapping_error(base->dev, pool->dma_addr)) {
+ 		pool->dma_addr = 0;
+@@ -3847,7 +3846,7 @@ static int __init d40_probe(struct platform_device *pdev)
  
- 	/*
-@@ -1737,7 +1746,7 @@ static void dma_tasklet(struct tasklet_struct *t)
- 	callback_active = !!(d40d->txd.flags & DMA_PREP_INTERRUPT);
- 	dmaengine_desc_get_callback(&d40d->txd, &cb);
+ 	if (!base->lcla_pool.base_unaligned && base->lcla_pool.base)
+ 		free_pages((unsigned long)base->lcla_pool.base,
+-			   base->lcla_pool.pages);
++			   base->lcla_pool.alloc_order);
  
--	if (!d40d->cyclic) {
-+	if (from_done) {
- 		if (async_tx_test_ack(&d40d->txd)) {
- 			d40_desc_remove(d40d);
- 			d40_desc_free(d40c, d40d);
+ 	kfree(base->lcla_pool.base_unaligned);
+ 
 -- 
 2.53.0
 
