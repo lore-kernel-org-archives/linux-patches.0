@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386982;
-	b=E0C6AL7eXPlYLOFbXdLQJ9rSwrUvRpbhNWBbrfPgjxbCOdEHETM+LuyOAN99QPK3CnVy
-	 1AFRIRL1nl89S7CEqpdZhGlCRjQJj/JnGqEmxZphvkk+bZMTj181xjLk4Irc9tyCd78jS
-	 VtYYSHpWHhsQA1HMYKaf7c3Ib7hq3Cr+37PonwfIiaHguWwd9mOqLO7j6n9bKPJZtgGW1
-	 flQ5JBnGCICZKfmu1CcHv9DDy6JrRfkq7lIZJZjJNdZ0Apu0ClqxSW6lsBjOyo6MVijyJ
-	 +44u4/R34btFseiNNXMOOc8Rh+lSKbeTKGTN3YHR00w0bDUan+QvC6UxUyDB70eSWWw==
+	t=1796386984;
+	b=OfJesbGVluawXd1joUlo2woJu068xF7jKEgMpBOBkz4fbIeioSCjS5BkDudtFYGBvKm8
+	 bsU1aZv5cv/0xs4xY8ybNsRN+rhnRUGWaHX7ikmQoUeJEoQsQdc8FNnEYtA/0a7z0JfW0
+	 rI0ROhV2Ocp6gb4Wos06bohrvl6lay2PhYmhdte3dBqgMte8uZwJpSoiyzrNDFS0uvola
+	 1FHIfkgb64p+m77nsRjdq8fe0+l9vU+lEQ5kPQZZGyCw5uVZTsiQQ+aXCdPd9nF5ZnqwM
+	 vH3nPxyEmbuOoiKCIDobK36bEs3DiKHrOgVjUIpVeMfsoncn4mXsn/ggEqI2a2UTpmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386982;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386984;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=4NaIo+F20FPBPiLF1Ox8mclP/3F4JCYmjUummlLNIDI=;
-	b=Pr07+sC9a8lKIxfhPoNlOiJuYKh+I0Wh7DslPpgp3VoQBvBuQ46I7fOhYlYI/AhML87C
-	 xQ5F4re4Wk9Hgah9BuTfUyP4sXAIRuSlJpq/SxON7vlS/dBjgYojijke2wAbdpau9r0q7
-	 VXf4FPL1rzNmx33WfKYnGQlGUMYSe3t0yufb5k0ho9U4JE4NfXD0mpuuRAfS0b+z7CD1V
-	 yA3VmnQgKZNsUyVI0GbyW6xQVgfLwMAYf3w3ehOS5oDV8M6KaWgqCTpvo1qjamFuqp4YL
-	 Yae9vHOl3aQSGmNMoBSAy2Gr+XmYmTNJ9rjz//koVBtdPYC2/MNptNk2VuKgBU6eb0Q==
+	bh=oF7isluX/jt7YvPRpGpIGXFVZYTDbR3I+GqFOC4Vqlg=;
+	b=aos1NRn3RVVKYRXehEX63KZIXa4hwAfUxdecHbYd0WxWlfOOrw7i+RH4WukItuxTmf6U
+	 Ohqhksef5AnjPi7MCJGLlHaOgNCZK3QxIZ0sjD/qtrTrgkfloTDNg5dqLIAfFzf1iHPwF
+	 ZukLAr0C7o7li1dlMmX1K1kOZRK7fqAdnJYOSPpd0bcDpqdQoG/JZBJMFHvzi593YGpxc
+	 GB+dVxvP2LoD05iBlplYAj3Un89WXtWXR7DkbuFDS4M8ES3fYBuEO9IbuScetm/+b9nQU
+	 E5u47fhsgmLEV3aJ29eIUTDgH3f28JxSmc2ydYDB+USOJcqSm1RL8V8/2NRZ2T4wVuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NiiR2tzB;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rgdzHHzy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B3DA606A322;
-	Fri,  4 Dec 2026 12:23:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEEBE606A322;
+	Fri,  4 Dec 2026 12:23:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NiiR2tzB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8C1A1F000CE;
-	Fri,  4 Dec 2026 12:23:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rgdzHHzy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 360F11F000CE;
+	Fri,  4 Dec 2026 12:23:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386982;
-	bh=4NaIo+F20FPBPiLF1Ox8mclP/3F4JCYmjUummlLNIDI=;
+	s=korg; t=1796386984;
+	bh=oF7isluX/jt7YvPRpGpIGXFVZYTDbR3I+GqFOC4Vqlg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NiiR2tzBqusa4ssOx8B0BX7kyrXegHQjbS26cldjBHH9h1kyV7MQTe/tRwfabxG9h
-	 tqP7ctths2RW8T0cJ8yHJMcVRUihcHMMiFlllBPEo0ObwLZZ8cQlLoFe2vHoXDDAdw
-	 05AEmSkH4I4xn99pXufnG12KtxkTwFWPyQc78Ykk=
+	b=rgdzHHzyuUOs1CAqVCdV++3sYH5bkSUfRtrjBHYG37CuqwioQaswOuuryWzK+rEFy
+	 r7j2yEtsGGpBEWaLCNscrt7poJmX8en/YgHvgw67UlMMSSG4n86GsnMiVttl4fcOZu
+	 jxIDkAtdNh3HUnWhu8dk5Dzkm4aItr8VjQpWauPw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Binbin Deng <18983559317@163.com>,
+	Catherine L <catherine.l@intel.com>,
+	Kiran K <kiran.k@intel.com>,
 	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0083/1059] Bluetooth: hci_core: Initialize LTK before publication
-Date: Fri,  4 Dec 2026 18:53:34 +0900
-Message-ID: <20261204100646.261924814@linuxfoundation.org>
+Subject: [PATCH 6.1 0084/1059] Bluetooth: btintel: fix buffer over-read in fw payload
+Date: Fri,  4 Dec 2026 18:53:35 +0900
+Message-ID: <20261204100646.288274541@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,60 +69,66 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Binbin Deng <18983559317@163.com>
+From: Catherine L <catherine.l@intel.com>
 
-[ Upstream commit 4335849380aa1081ee9a1c2b934cbdda0961fa57 ]
+[ Upstream commit f92b7bca985205082c86140d0bd7c86c5be00efc ]
 
-hci_add_ltk() publishes a newly allocated LTK on hdev->long_term_keys
-before initializing its address, type, value, authentication state,
-encryption size, EDIV, and random value.  hci_find_ltk() and the debugfs
-long_term_keys_show() traverse this list under RCU and can therefore see
-a zero or partially initialized key before those stores complete.
+The firmware decoder cast fw_ptr + frag_len to struct
+hci_command_hdr and read cmd->plen before confirming the
+header and payload still fit in the remaining firmware
+buffer.
 
-The race is reachable by racing an LTK addition with another CPU looking
-up or dumping long-term keys.  For example, userspace can issue
-MGMT_OP_LOAD_LONG_TERM_KEYS while another process reads the corresponding
-debugfs file.
+Add explicit bounds checks before each dereference:
+1. Reject if the command header is not fully contained
+   in remain.
+2. Reject if the full command including payload exceeds
+   remain.
+3. Log the offending fragment length and remaining size
+   before returning -EINVAL.
 
-Initialize all fields of a new LTK before list_add_rcu() makes it visible
-to RCU readers.  Existing LTKs remain published and continue to be updated
-in place.
-
-Found during a static-analysis-assisted audit: candidate sites were
-surfaced by a Coccinelle rule, and the reader/writer paths were
-confirmed by LLM-assisted (GLM-5.3) code inspection.  The issue was
-not observed at runtime; it is identified by code inspection only.
-
-Fixes: 970d0f1b2803 ("Bluetooth: Convert LTK list to RCU")
-Assisted-by: GLM-5.3 coccinelle
-Signed-off-by: Binbin Deng <18983559317@163.com>
+Fixes: fbbe83c52bc0d ("Bluetooth: btintel: Create common function for firmware download")
+Signed-off-by: Catherine L <catherine.l@intel.com>
+Tested-by: Kiran K <kiran.k@intel.com>
 Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/bluetooth/hci_core.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/bluetooth/btintel.c | 24 +++++++++++++++++++++++-
+ 1 file changed, 23 insertions(+), 1 deletion(-)
 
-diff --git a/net/bluetooth/hci_core.c b/net/bluetooth/hci_core.c
-index a8ad99664f910..b6fbf6c44a1fe 100644
---- a/net/bluetooth/hci_core.c
-+++ b/net/bluetooth/hci_core.c
-@@ -1331,7 +1331,6 @@ struct smp_ltk *hci_add_ltk(struct hci_dev *hdev, bdaddr_t *bdaddr,
- 		key = kzalloc(sizeof(*key), GFP_KERNEL);
- 		if (!key)
- 			return NULL;
--		list_add_rcu(&key->list, &hdev->long_term_keys);
- 	}
+diff --git a/drivers/bluetooth/btintel.c b/drivers/bluetooth/btintel.c
+index 3adfe01166c5e..fca0c25cd4662 100644
+--- a/drivers/bluetooth/btintel.c
++++ b/drivers/bluetooth/btintel.c
+@@ -1002,7 +1002,29 @@ static int btintel_download_firmware_payload(struct hci_dev *hdev,
+ 	err = -EINVAL;
  
- 	bacpy(&key->bdaddr, bdaddr);
-@@ -1343,6 +1342,9 @@ struct smp_ltk *hci_add_ltk(struct hci_dev *hdev, bdaddr_t *bdaddr,
- 	key->enc_size = enc_size;
- 	key->type = type;
- 
-+	if (!old_key)
-+		list_add_rcu(&key->list, &hdev->long_term_keys);
+ 	while (fw_ptr - fw->data < fw->size) {
+-		struct hci_command_hdr *cmd = (void *)(fw_ptr + frag_len);
++		struct hci_command_hdr *cmd;
++		size_t remain = fw->size - (fw_ptr - fw->data);
 +
- 	return key;
- }
++		/* Ensure the header fits before dereferencing */
++		if (frag_len + sizeof(*cmd) > remain) {
++			bt_dev_err(hdev,
++				   "Firmware buffer overrun at header (frag_len %u, need %zu, remain %zu)",
++				   frag_len, frag_len + sizeof(*cmd), remain);
++			err = -EINVAL;
++			goto done;
++		}
++
++		cmd = (void *)(fw_ptr + frag_len);
++
++		/* Ensure the full command (header + payload) fits before use */
++		if (frag_len + sizeof(*cmd) + cmd->plen > remain) {
++			bt_dev_err(hdev,
++				   "Firmware buffer overrun at payload (frag_len %u, plen %u, need %zu, remain %zu)",
++				   frag_len, cmd->plen,
++				   frag_len + sizeof(*cmd) + cmd->plen, remain);
++			err = -EINVAL;
++			goto done;
++		}
+ 
+ 		frag_len += sizeof(*cmd) + cmd->plen;
  
 -- 
 2.53.0
