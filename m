@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381909;
-	b=roHc+q3xvpnDzLAmOlxv0F49NAENKX5nrDnc8L80tM+SteqxvsvZq72cfplVQXCIZJWG
-	 suHTfTOOLamF9doqzbQ96NVS/pyqQmRDSDgRQznvGXQ70uTn1mY14I1UBD5tiqUdGMEU2
-	 /6Cu7hGcwNxAyWRkuUA+PCazeJBnU8ZNDnMoU+EUURWQU6f1WnLXTPsZrNQnWBSf+ooc+
-	 ud6c56EYruME+s1/GfooANRkogKR0eZkiIhsGBfhBtGhSg0ZgSxlorNGGAQzW4lmDxH8x
-	 UorxB9vUDfD3TEZR0JsPN7zKzeQk2dSZcSoYT1idvCgzQ47bKHxjnOvvTim44aSvfbQ==
+	t=1796381911;
+	b=Jy97c7sojWek1L4BoPmhDu+gwsmOA5tqWhrVPhItANipkJwgJZcGPGCCzmGAJlBpONBV
+	 zl7WfbWFVYua816zP7h3ntaNZsXzcMl83pLEOyAYnOTKZO6E7POVGVM+MkjRZypOk3jwP
+	 S2JmpCBP2O18psCTdhfvh6XkNJBCoc0oTyChUUDFvZEUGIzMJLD8qAYJXcfvBxI38eAHT
+	 OwuSJ0d9RzFXpD8oECuMrjCoDq7yL/lv0U2/SLwWxAZFSImGjaniiJwn3JlxyzpUBW8CA
+	 T9r5q72ttLMJST2AjhbNSYvV3No2J/7YQo2jGvj3lIx7L1bwtrrY2HeTufuuO6KXqLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381909;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381911;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=QK+1z4hMBc8KGWZ5ECZSPrXPpWmaVwpaPH4feNI1lho=;
-	b=3hD2fMP9xHUH2MZzhC0+WQ672473EtxHaB2Nw3A0MxhNnXRvan7cTHtVE5//gD2Vril1
-	 TFa0waugQzbg1IkNql37DHBITsi9kJKmabQPGA2TJE1oCP7tpkssWWz/CBGeZIyLtz4N6
-	 MoEUc2deoO4suhvrSMu8ZYiTnY6EVZ9f79Qrjf7isrAv05YWcS6p48Dl/UzFJw9DFj9Dc
-	 E44/8l85YQJP/Sky5pc4ZG/PHdSiFux2+qLISciNUH+jn6pnb1er5la7GE9AUG2z/uSMA
-	 1GnqmQXLrRKwJubbPolrCf0wyRvmd/DrHA36MQ98ZpANN7i28lD47yUJVShmFwadE/g==
+	bh=JICi02KhRSpPNpWaJJZl81PEjq2I9usJI/CxUWtOI8A=;
+	b=nMNTvDd5XW+LfzjKzcoJnrvdXqclJE+fnPzNr+JgDaDoMOmlXW1pntKaEwhKGpv1HiYd
+	 D3mDQEAr2/0DTXRbvkdWAKc1QuGUO3IV72YvIDPOUM3IzCcOGlqU09IVudlEA24z3qkbz
+	 es72hIABtn6BZBn0lL5x786soWnxPEmsCaQiS24leMyA6G+IwZbRYqLZ38UboM/bcFaqt
+	 +6XpiJvAow6qBin4qdpErdC4QXnOSksGILwSEHHWEqyk9yEN2bgsBo16SMzapReKgiq39
+	 M7BTJsOEuw18Cxx0tFJYrrwpnFqlRetJsmorKlBbJhBmHng7ytcUU8IgliO3HLeXOsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KPvgXvhk;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="lQE8b/Hw";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21D67606A32D;
-	Fri,  4 Dec 2026 10:58:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F6E6606A32D;
+	Fri,  4 Dec 2026 10:58:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KPvgXvhk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C2271F000CE;
-	Fri,  4 Dec 2026 10:58:28 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lQE8b/Hw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C146C1F000CE;
+	Fri,  4 Dec 2026 10:58:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381909;
-	bh=QK+1z4hMBc8KGWZ5ECZSPrXPpWmaVwpaPH4feNI1lho=;
+	s=korg; t=1796381911;
+	bh=JICi02KhRSpPNpWaJJZl81PEjq2I9usJI/CxUWtOI8A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KPvgXvhkOm2sSQxr6YbxKuVDbi71gypVG/KWjwb2E/MBBZwCfwNfEEHFqjrqNxpV1
-	 Vl3BxvlZJHtTTtPF/tN7K06MO4VURsiU7CoWs2KS9oupve2iwF2xbIjLST0llKHGel
-	 SsJSu94yC0ym0NyZbTivS9Up/NIg+r161mT5Tj8s=
+	b=lQE8b/HwIQBzB5hjRbPktqpZ3FylRgTfUC01FQr3wEi5ymZzRDKCZvZ8UpGfI0aCw
+	 Kpiy2A7SAdZosMO3oxNLIuphHXFrFEFo6Us/yBUHL+AjL8juimaSJZRKCuyD2fs4J1
+	 JxacNpO8O2ktTOC8/Ep0sexecwvkHdQ///ErzYR8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Kordian Chmielewski <kudzo51@gmail.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Peter Wang <peter.wang@mediatek.com>,
+	Xiangwu Lai <laixiangwu@cmss.chinamobile.com>,
+	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 188/703] net: bcm4908_enet: publish the buffer address before OWN
-Date: Fri,  4 Dec 2026 19:01:27 +0900
-Message-ID: <20261204100632.863184955@linuxfoundation.org>
+Subject: [PATCH 6.18 224/703] scsi: ufs-mediatek: Restore the M-PHY power state when va09 disable fails
+Date: Fri,  4 Dec 2026 19:02:03 +0900
+Message-ID: <20261204100633.789838468@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -69,70 +69,72 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kordian Chmielewski <kudzo51@gmail.com>
+From: Xiangwu Lai <laixiangwu@cmss.chinamobile.com>
 
-[ Upstream commit 4d47e6c2f3ceb638d4ea5c21e304b20f526255bd ]
+[ Upstream commit 71b5da0b45fb83b590f1ec3df5361c7754b0e113 ]
 
-bcm4908_enet_dma_alloc_rx_buf() hands a descriptor to the DMA by
-writing its control word, with DMA_CTL_STATUS_OWN, first and the new
-buffer address second. If the DMA read the descriptor between the two
-stores, it would write the next frame into the old buffer, which
-poll_rx() is turning into an skb. start_xmit() writes the address
-first, but nothing orders the two stores, and the descriptors live in
-coherent memory, where arm64 may make them visible in either order.
+In ufs_mtk_mphy_power_on(), the power-off path tears the M-PHY down in two
+steps before regulator_disable() is called: phy_power_off() puts the PHY
+PLL and its clocks down, and ufs_mtk_va09_pwr_ctrl() asks the firmware to
+drop the VA09 supply.  If regulator_disable() then fails, the M-PHY stays
+physically off while host->mphy_powered_on is left set, so the next
+power-on attempt bails out through the !(on ^ host->mphy_powered_on) check
+and never powers the M-PHY back up, leaving the UFS host with an unpowered
+PHY (I/O timeouts, controller lockups).
 
-Write the address first on both paths and order it before the control
-word with dma_wmb(). In poll_rx(), read what the DMA wrote only after
-seeing OWN clear (dma_rmb()), as Documentation/memory-barriers.txt
-describes for descriptors shared with a device.
+Simply forcing mphy_powered_on to false would trade this for two more
+problems.  First, the regulator core drops the consumer enable count only
+after a successful disable, so the count stays at 1, the next power-on
+raises it to 2 and it never returns to zero: va09 is then never physically
+disabled and the devm-acquired regulator would hit WARN_ON(enable_count)
+again on release.  Second, when the power-off fails during
+ufs_mtk_suspend(), the error recovery in __ufshcd_wl_suspend() runs
+ufshcd_host_reset_and_restore() without powering the M-PHY back on, which
+would run against an unpowered PHY.  (Both points were raised by the
+Sashiko AI review of v2.)
 
-Found by reading the code; I have no test that shows the DMA reading a
-descriptor while it is being refilled.
+Since the va09 regulator stays enabled when its disable fails, restore the
+M-PHY power state instead: power the PHY back on through
+ufs_mtk_va09_pwr_ctrl() and phy_power_on() and leave mphy_powered_on set.
+The next power-off attempt then retries the full sequence and the enable
+count stays balanced.
 
-Fixes: 4feffeadbcb2 ("net: broadcom: bcm4908enet: add BCM4908 controller driver")
-Reviewed-by: Florian Fainelli <florian.fainelli@broadcom.com>
-Signed-off-by: Kordian Chmielewski <kudzo51@gmail.com>
-Link: https://patch.msgid.link/20261113235847.517308-7-kudzo51@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Found by code inspection while reviewing the va09 error paths of the
+driver; the failure has not been observed on real hardware.
+
+Suggested-by: Peter Wang <peter.wang@mediatek.com>
+Link: https://lore.kernel.org/r/sashiko-outbox-220026@kernel.org
+Fixes: cf137b3ea49a ("scsi: ufs-mediatek: Support VA09 regulator operations")
+Signed-off-by: Xiangwu Lai <laixiangwu@cmss.chinamobile.com>
+Reviewed-by: Peter Wang <peter.wang@mediatek.com>
+Link: https://patch.msgid.link/20261119071611.117-3-laixiangwu@cmss.chinamobile.com
+Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/broadcom/bcm4908_enet.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ drivers/ufs/host/ufs-mediatek.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/drivers/net/ethernet/broadcom/bcm4908_enet.c b/drivers/net/ethernet/broadcom/bcm4908_enet.c
-index 9e2eb386a8216..0ac778e40a8f1 100644
---- a/drivers/net/ethernet/broadcom/bcm4908_enet.c
-+++ b/drivers/net/ethernet/broadcom/bcm4908_enet.c
-@@ -291,8 +291,10 @@ static int bcm4908_enet_dma_alloc_rx_buf(struct bcm4908_enet *enet, unsigned int
- 	tmp |= DMA_CTL_STATUS_OWN;
- 	if (idx == enet->rx_ring.length - 1)
- 		tmp |= DMA_CTL_STATUS_WRAP;
--	buf_desc->ctl = cpu_to_le32(tmp);
- 	buf_desc->addr = cpu_to_le32(slot->dma_addr);
-+	/* Hand the descriptor to the DMA only once it holds the new buffer */
-+	dma_wmb();
-+	buf_desc->ctl = cpu_to_le32(tmp);
- 
- 	return 0;
- }
-@@ -613,6 +615,8 @@ static netdev_tx_t bcm4908_enet_start_xmit(struct sk_buff *skb, struct net_devic
- 	netdev_sent_queue(enet->netdev, skb->len);
- 
- 	buf_desc->addr = cpu_to_le32((uint32_t)slot->dma_addr);
-+	/* The DMA must not see OWN before the buffer address */
-+	dma_wmb();
- 	buf_desc->ctl = cpu_to_le32(tmp);
- 
- 	bcm4908_enet_dma_tx_ring_enable(enet, &enet->tx_ring);
-@@ -647,6 +651,8 @@ static int bcm4908_enet_poll_rx(struct napi_struct *napi, int weight)
- 		ctl = le32_to_cpu(buf_desc->ctl);
- 		if (ctl & DMA_CTL_STATUS_OWN)
- 			break;
-+		/* Read the rest only after the DMA gave the descriptor back */
-+		dma_rmb();
- 
- 		slot = enet->rx_ring.slots[enet->rx_ring.read_idx];
- 
+diff --git a/drivers/ufs/host/ufs-mediatek.c b/drivers/ufs/host/ufs-mediatek.c
+index 3c63adca561d2..d465567db433e 100644
+--- a/drivers/ufs/host/ufs-mediatek.c
++++ b/drivers/ufs/host/ufs-mediatek.c
+@@ -508,6 +508,16 @@ static int ufs_mtk_mphy_power_on(struct ufs_hba *hba, bool on)
+ 		if (ufs_mtk_is_va09_supported(hba)) {
+ 			ufs_mtk_va09_pwr_ctrl(res, 0);
+ 			ret = regulator_disable(host->reg_va09);
++			if (ret) {
++				/*
++				 * The va09 regulator stays enabled, so
++				 * bring the M-PHY back up to keep the
++				 * software state in sync with the
++				 * hardware.
++				 */
++				ufs_mtk_va09_pwr_ctrl(res, 1);
++				phy_power_on(mphy);
++			}
+ 		}
+ 	}
+ out:
 -- 
 2.53.0
 
