@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388678;
-	b=SO6LZOKyrUlkGB0cC9Savc8WsWMxgHvZp86fJDjNmON0W2WJryBWoU0AjiU/5NdPonwf
-	 qnSHMgunSWG9G2K56uRnOU525RPm4nAEo/+IaVIHYiyePB/+65I9g9vEWm+XHmoRAgtf0
-	 Uqt2HdbNDmUjxZXorjMxPffkT7pITrcSz7qc2ELfj/JfZnUYCXJMoh5Aa5O633C7kQrE3
-	 JJMuWj+ta+PZaeSkVBYfYTTBFd8u21oj7fm98LpCzEYFgvHsdoJvshe2goaoR/+vbxjZs
-	 LjvTlGDMKE37znE516JY0oi48dGOPrncAihimY+8qZEbpGHaLWpRZcevaIHJdm9NtTA==
+	t=1796388680;
+	b=VQN17bt1sMsAgY0u+UwjS2C/1WqmvoBlUwj/ydG6Mz4629BU2s9a5iQRtHToxqBeiAGL
+	 Gldyg660REZQrdDxhIkfaxlpabkgZkxfi2B1qE1Zwsq2alzgDgF5kKW0h1IQlUEgN/Pfm
+	 1smH9aH8bT72e02tMZzACNtLNooed2/q6rBl+KuKDTNwmfO4Mw/EQgGY0f/zdH5aJo/KR
+	 JHLgcOb4nigj11tD23YnAS+XtwHtGP1W3QkHD2PaGbc9w3qVCuLxwzAfP+SU9mC4/J5cY
+	 UgpW1tWiMxasJBznMDiXT/SHt3VrKzMZTtdJqIhMP+yITMiPRUf/Sg1peEQMFBuMvmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388678;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388680;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=H/nVlbjFUn7yeq2/8+2M/wwLtX9+X3Cx4GCA5p9VlY4=;
-	b=R7DHtS7mVXHN6uAJLHC7YFZ4AMJiD4KEbofJR9zDVJa1Lf3tN/BOMHZqQkvlc41jf7RI
-	 frqrIoF9K42IoA5dl8O/hhwOOC9LM60S/2LguyRkCD09rGfLpVZxt11fhRki5MuxkP8U9
-	 /XZ725dFWbYjUqyEucTaGktBVH1v3R1jbfc/TML9REq/djfDEQ7GrQqDnEeWb0D24qM82
-	 FNRzymdCEqvCmXMLzX/lEVcMKkv1aQR+vacvEsnVobvLyY40lCkSPMXFy9XtzWmh6BM9g
-	 CyLDnCtwdWLmy3T0JeHYbRjm/ZFfJ/gs/8HsSVTr+pJFFH2e9312EDNKYRnfQ1KqcyQ==
+	bh=Z9wV1TipLUsrIf875pglT/RYzwr5/xOxBBi6iKZLMXE=;
+	b=cxN1+d5awfSZnBmyNemSe8HHsWeP6I9hhnYL7tepXRkKstLltcURSr3+dmRTlrBg08+D
+	 UJSXGOB0iJtlNUq9vCdqInHhmY4MRUMtBpczqa+4YOUZZ9MhcV7Uh6NsGy+nZVfcekGVW
+	 jxieraSlXh3BJyzmuyaHlFQ7LYSl20GEeXxjW7RSR2lMeU2nF4KBd+1oqEpzzJMYFeIUT
+	 XKLqgY5SfV5TmJY1EzlSQVRy1TLh7481F8eZfJkJpEThyy8FHorAUXQgxgI9FqMjehFWT
+	 B5UE/L9k5qlZvy9SnQ3+ZwAx/OL05PDWiMW36/aTMGAA7WXy5Bacyag+5psiPzavyHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZyTFVzjf;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jnv6S+Oy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A8AE606A32C;
-	Fri,  4 Dec 2026 12:51:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCF6B606A32C;
+	Fri,  4 Dec 2026 12:51:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZyTFVzjf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36F8C1F000C2;
-	Fri,  4 Dec 2026 12:51:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jnv6S+Oy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1914D1F000C2;
+	Fri,  4 Dec 2026 12:51:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388677;
-	bh=H/nVlbjFUn7yeq2/8+2M/wwLtX9+X3Cx4GCA5p9VlY4=;
+	s=korg; t=1796388680;
+	bh=Z9wV1TipLUsrIf875pglT/RYzwr5/xOxBBi6iKZLMXE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZyTFVzjfjUcEvMR2BZm2NmE7Ox/95QB50LwnUV0TpJ7Q79bB3dYKtOIcb3A2Szx2+
-	 LQeWJdThCOqhllMMH9GJXP8ofvfG0gzkRYNT4fTpXdUnEnNgzayEO2+Y30w+lDhHE2
-	 /CwnHovEsms45eNb5ZGQuIyPKES5N+3mLu/BeJNY=
+	b=jnv6S+OyjsLbStTnFtEX2xjCNYel4VJBi7F0m+1RHqqVjbCna/yFAbfRzJl4r7BnY
+	 n2FL2LXF70Le5h982sdgeE9B9bjpVYM4OEZsO8Ay+ocnOCf6osXo3Zc1sNbkFqGGsU
+	 Vm8vUW+SXh2F84wEINMyPFsAOs3nFMTYBr+jVTrM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Joas Antonio dos Santos <joasantonio108@gmail.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Phat Dinh <phatdt1116@gmail.com>,
+	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0709/1059] gtp: free the skb after handling an echo response
-Date: Fri,  4 Dec 2026 19:04:00 +0900
-Message-ID: <20261204100702.341509316@linuxfoundation.org>
+Subject: [PATCH 6.1 0672/1059] perf/core: Do not resurrect cpuctx->cgrp after last cgroup event exit
+Date: Fri,  4 Dec 2026 19:03:23 +0900
+Message-ID: <20261204100701.429274204@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,111 +68,108 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Joas Antonio dos Santos <joasantonio108@gmail.com>
+From: Phat Dinh <phatdt1116@gmail.com>
 
-[ Upstream commit f17b293d155f377e4cff582b8113991d2ad346d6 ]
+[ Upstream commit 59f1398140869432c7171b9a2a279ca315467c4e ]
 
-gtp0_handle_echo_resp() and gtp1u_handle_echo_resp() return the result
-of genlmsg_multicast_netns() to gtp_encap_recv().  When the netlink
-notification is delivered that result is 0, and gtp_encap_recv() treats
-0 as "the skb has been consumed":
+perf_cgroup_switch() relies on:
 
-	switch (ret) {
-	case 1:
-		netdev_dbg(gtp->dev, "pass up to the process\n");
-		break;
-	case 0:
-		break;
-	case -1:
-		netdev_dbg(gtp->dev, "GTP packet has been dropped\n");
-		kfree_skb(skb);
-		ret = 0;
-		break;
-	}
+    /*
+     * cpuctx->cgrp is set when the first cgroup event enabled,
+     * and is cleared when the last cgroup event disabled.
+     */
 
-The echo response handlers only read from the skb and never free it or
-pass it on, so every echo response that is reported to a listener on the
-gtp multicast group leaks the skb.  Echo responses are handled for any
-peer when the UDP sockets were created by the kernel, so a remote host
-can leak memory on the receiver by sending GTP echo responses while a
-process with CAP_NET_ADMIN is subscribed to the gtp multicast group, for
-example a daemon that monitors echo responses.
+It computes the next task's cgroup, schedules out the CPU context and
+then assigns cpuctx->cgrp unconditionally:
 
-The error paths do not leak but have a related problem.  -ENOMEM and the error from
-genlmsg_multicast_netns() (-ESRCH when nobody listens) are not -1, so
-they are returned unchanged to the UDP stack, which takes a negative
-value from encap_rcv() as a request to resubmit the packet to the
-protocol with that number.
+    ctx_sched_out(&cpuctx->ctx, NULL, EVENT_ALL|EVENT_CGROUP);
+    /*
+     * must not be done before ctxswout due
+     * to update_cgrp_time_from_cpuctx() in
+     * ctx_sched_out()
+     */
+    cpuctx->cgrp = cgrp;
 
-Return -1 when the notification cannot be built, so that
-gtp_encap_recv() drops the skb, and consume the skb once the
-notification has been handed to netlink, whether or not anybody is
-listening.
+However, ctx_sched_out() can disable events itself. If a cgroup event
+has a pending disable from perf_event_disable_inatomic() (e.g. its
+PERF_EVENT_IOC_REFRESH limit ran out) that the irq_work has not
+handled yet, event_sched_out() consumes it inline:
 
-Found by LLM-assisted source review, untested.
+    if (event->pending_disable) {
+        event->pending_disable = 0;
+        perf_cgroup_event_disable(event, ctx);
+        state = PERF_EVENT_STATE_OFF;
+    }
 
-Fixes: d33bd757d362 ("gtp: Implement GTP echo request")
+If that was the last cgroup event, perf_cgroup_event_disable() clears
+cpuctx->cgrp:
+
+    if (--ctx->nr_cgroups)
+        return;
+
+    cpuctx->cgrp = NULL;
+
+and perf_cgroup_switch() then sets it again. cpuctx->cgrp is left
+non-NULL with ctx.nr_cgroups == 0, so the NULL check in
+perf_cgroup_switch() no longer catches it and the next switch trips:
+
+    WARN_ON_ONCE(cpuctx->ctx.nr_cgroups == 0);
+
+cpuctx->cgrp does not hold a reference on the cgroup. Once that cgroup
+is removed, the next ctx_sched_in() dereferences the stale pointer:
+
+  BUG: KASAN: slab-use-after-free in ctx_sched_in+0xb1f/0xfa0
+  Read of size 8 at addr ffff8881008972d0 by task swapper/3/0
+
+  Tainted: [W]=WARN
+  Call Trace:
+   <IRQ>
+   ctx_sched_in+0xb1f/0xfa0
+   perf_event_sched_in+0x1a/0x70
+   ctx_resched+0x32b/0xac0
+   __perf_install_in_context+0x475/0xab0
+   remote_function+0x105/0x200
+   __flush_smp_call_function_queue+0x179/0x8d0
+   __sysvec_call_function_single+0x1b/0x1c0
+   sysvec_call_function_single+0x66/0x80
+   </IRQ>
+   <TASK>
+   asm_sysvec_call_function_single+0x1a/0x20
+
+Only assign cpuctx->cgrp when cgroup events remain after the context
+has been scheduled out, so that it stays NULL as the invariant
+requires.
+
+Fixes: e19cd0b6fa59 ("perf/core: Always set cpuctx cgrp when enable cgroup event")
+Signed-off-by: Phat Dinh <phatdt1116@gmail.com>
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
 Cc: stable@vger.kernel.org
-Signed-off-by: Joas Antonio dos Santos <joasantonio108@gmail.com>
-Link: https://patch.msgid.link/20261110-gtp-echo-rsp-leak-v1-1-192c032f3dfa@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Link: https://patch.msgid.link/20261106101642.494674-1-phatdt1116@gmail.com
+[ sashal: Adjusted context for the older scheduler call cpu_ctx_sched_out(cpuctx, EVENT_ALL) and indented the guarded cpuctx->cgrp assignment one extra level to match this tree's loop. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/gtp.c | 22 ++++++++++++++--------
- 1 file changed, 14 insertions(+), 8 deletions(-)
+ kernel/events/core.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/gtp.c b/drivers/net/gtp.c
-index 94f4be527e539..841cd3220c2bd 100644
---- a/drivers/net/gtp.c
-+++ b/drivers/net/gtp.c
-@@ -396,16 +396,19 @@ static int gtp0_handle_echo_resp(struct gtp_dev *gtp, struct sk_buff *skb)
- 
- 	msg = nlmsg_new(NLMSG_DEFAULT_SIZE, GFP_ATOMIC);
- 	if (!msg)
--		return -ENOMEM;
-+		return -1;
- 
- 	ret = gtp_genl_fill_echo(msg, 0, 0, 0, GTP_CMD_ECHOREQ, echo);
- 	if (ret < 0) {
- 		nlmsg_free(msg);
--		return ret;
-+		return -1;
- 	}
- 
--	return genlmsg_multicast_netns(&gtp_genl_family, dev_net(gtp->dev),
--				       msg, 0, GTP_GENL_MCGRP, GFP_ATOMIC);
-+	genlmsg_multicast_netns(&gtp_genl_family, dev_net(gtp->dev),
-+				msg, 0, GTP_GENL_MCGRP, GFP_ATOMIC);
-+	consume_skb(skb);
-+
-+	return 0;
- }
- 
- /* 1 means pass up to the stack, -1 means drop and 0 means decapsulated. */
-@@ -560,16 +563,19 @@ static int gtp1u_handle_echo_resp(struct gtp_dev *gtp, struct sk_buff *skb)
- 
- 	msg = nlmsg_new(NLMSG_DEFAULT_SIZE, GFP_ATOMIC);
- 	if (!msg)
--		return -ENOMEM;
-+		return -1;
- 
- 	ret = gtp_genl_fill_echo(msg, 0, 0, 0, GTP_CMD_ECHOREQ, echo);
- 	if (ret < 0) {
- 		nlmsg_free(msg);
--		return ret;
-+		return -1;
- 	}
- 
--	return genlmsg_multicast_netns(&gtp_genl_family, dev_net(gtp->dev),
--				       msg, 0, GTP_GENL_MCGRP, GFP_ATOMIC);
-+	genlmsg_multicast_netns(&gtp_genl_family, dev_net(gtp->dev),
-+				msg, 0, GTP_GENL_MCGRP, GFP_ATOMIC);
-+	consume_skb(skb);
-+
-+	return 0;
- }
- 
- static int gtp1u_udp_encap_recv(struct gtp_dev *gtp, struct sk_buff *skb)
+diff --git a/kernel/events/core.c b/kernel/events/core.c
+index ca5009e11b022..135cddab253ec 100644
+--- a/kernel/events/core.c
++++ b/kernel/events/core.c
+@@ -857,8 +857,13 @@ static void perf_cgroup_switch(struct task_struct *task)
+ 		 * must not be done before ctxswout due
+ 		 * to update_cgrp_time_from_cpuctx() in
+ 		 * ctx_sched_out()
++		 *
++		 * ctx_sched_out() can consume a pending disable and drop the last cgroup
++		 * event, which clear the cpuctx->cgrp. Cgroup tracking follow active cgroup
++		 * event, so do not resurrect it
+ 		 */
+-		cpuctx->cgrp = cgrp;
++		if (cpuctx->ctx.nr_cgroups)
++			cpuctx->cgrp = cgrp;
+ 		/*
+ 		 * set cgrp before ctxsw in to allow
+ 		 * perf_cgroup_set_timestamp() in ctx_sched_in()
 -- 
 2.53.0
 
