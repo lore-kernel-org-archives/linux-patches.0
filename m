@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382459;
-	b=iKfw0y8KtFCm53QGJ90uhsr1pSWIMobBDIELdd7K9/2mzfyZ6KcxvWA6t83x8AcFZrF6
-	 dXOVhpI8F2Df1EA/xFfLwRPq+345Kv7y3k8I11v92gEx41mXk62zabXr05tvOTIrhPMgE
-	 OqbTZTeKvrDInkVc+30L4H6BBIIACnbYe+drKhAPDjshxbklzY0Mik6Tf+KG8K0uFahO0
-	 RKmiMBCIa6odULwu7EokjM09mqDnkVUja9KKUpJQzBoV7+1fECmML6lEVslIK21pV0Ol/
-	 QA8it3rn2BylGKsFEd0T+BZGxGCNFypmxl2F8Odypl8k5CiLdZoQauPPQP11Uk0Lkkg==
+	t=1796382461;
+	b=yyW3nm/Vr8MlNsqaHl6r6B3+XHbPYkWHSaxoBtGnEhvEL0w+q5AKAiKgAxNuMILNsj8A
+	 OswOGPx0f3wBS6kuw70tDbpdYIPLgxECP7oLKvTmQ3sWQRT+Sr1pBbT1UzKouW300wYWU
+	 jS1FWXfAkAi2LY4M7j3SErrxo22pYvjWmiZOPjNu1fHuyfyhPZec3iuzhnfV5xTMyOIbe
+	 4BqYlmmGxM3JQ7NhQGCvhYvIVoVr5sIni/pnyZ7CYlIFnBc8X0KqpIXtxo4812oCcFLNT
+	 SBuR/yS0nafP/307t2TvH9qhVAINuxEG/sCa/zEoKnrxqjG489oWIjuGH9pflO3RaDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382459;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382461;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Xt3uLeYZlRoUjn/x5VdnFwZDpMNlTuKlsJmY+B+psvc=;
-	b=HsaflOFuFnCBcBAaTUYaMg+tXitns25NLWeczN/B86SewNdENsD6z9m/9gsV+uIVC+Bh
-	 UQw1a6IrHnZl2sfHwN6HJrLrFoa75EeplMzRQxALHyDmXgcvIs4jwjSZY+ReZoRAYMdUj
-	 +2z5TQOch0Za+VeDErmQ0JZz00c3zoTw8ABqT513dFVI27YmDv6axCA2T1wrAwMLijLX6
-	 h8JE2vNVtLFQSRNiVkyNIzKNavB2jO76u/uX0NBU4XCB7nF6RWEn4araZlR67z4V0o7ur
-	 MntD9EJ4IngEnIzJPInkVl3v9OvwayaqWo5h+Ibdgv8w975iDOdQcRtLMTNv1wfbXdw==
+	bh=OIZgPaFi7/ZDonrkVuBLKXCjMpEiQ1sQ2UuAMAuNdGY=;
+	b=GilGN3/GfP8smeYtavAXb61vmyOk/juG7cCLRnck1LvRA6ZknMCQb71sMpy86G024BBK
+	 BK4ZOxdlTio9DbN7/zgFRtmk0slUItCKF2FN1MGl1zXLx1kUbI90r2HzLauiGF1xxUJok
+	 wzXfgzTDHX7OO4lcoRcymIWZJXP9/rgbqGSzXF8P1avsEdtySml7PD3qc7zhKfmFrGKH/
+	 RV4SSC9vF5Rpr3qdy7++faupsr/TOYjmN/9g25ojNB16jQ44fqsqjZ6hZLna3LATSBBUV
+	 JTgT4p1jtcHIFl1a/Ss/OC+KW/vMyjOlpUXLzKWoeg12rlobgeQ8wCN0UTuCeKh9A+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bX+L9bZF;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iQD5mVdc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A946606A32D;
-	Fri,  4 Dec 2026 11:07:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 660F9606A335;
+	Fri,  4 Dec 2026 11:07:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bX+L9bZF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADB3A1F000C2;
-	Fri,  4 Dec 2026 11:07:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iQD5mVdc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D92361F000CE;
+	Fri,  4 Dec 2026 11:07:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382459;
-	bh=Xt3uLeYZlRoUjn/x5VdnFwZDpMNlTuKlsJmY+B+psvc=;
+	s=korg; t=1796382461;
+	bh=OIZgPaFi7/ZDonrkVuBLKXCjMpEiQ1sQ2UuAMAuNdGY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bX+L9bZFRmaaEV9TV183Ur7obCe/Y3V4jlLk3i0iPkBF17Og5dsfoin9621MvzIv6
-	 hP6hZf8uMdySFoqwCd+i/hmuYDjdExUG2p2Y2Sco9k0JV3EjWYu2uPOeue6JGMpNJE
-	 WZiC8+6EtRNOEAHmd/3+7rnOE5/bzia041renZqA=
+	b=iQD5mVdcjl53iMDLskMdH0ReANUGdihvP2U/2mseMj2R68bTx+xc4WIa17mPhrCLO
+	 eUW05M2xn12CfN75H/TD9oXOMJ7Mr/ZwYs5wA9HhQwDa0gig26uNJ8Nyq76trVoLmW
+	 I9Izg+jxxNmHJcEsto+k+dnJIvFL1Nn2+c36xwi0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Henry Martin <bsdhenrymartin@gmail.com>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Jakub Kicinski <kuba@kernel.org>
-Subject: [PATCH 6.18 464/703] ip6mr: prevent info-leak in ip6mr_cache_report()
-Date: Fri,  4 Dec 2026 19:06:03 +0900
-Message-ID: <20261204100640.125119722@linuxfoundation.org>
+	Alice Ryhl <aliceryhl@google.com>,
+	Gary Guo <gary@garyguo.net>,
+	Sami Tolvanen <samitolvanen@google.com>,
+	Miguel Ojeda <ojeda@kernel.org>
+Subject: [PATCH 6.18 465/703] kbuild: rust: disable function merging unconditionally
+Date: Fri,  4 Dec 2026 19:06:04 +0900
+Message-ID: <20261204100640.151516930@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -68,48 +69,81 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Henry Martin <bsdhenrymartin@gmail.com>
+From: Alice Ryhl <aliceryhl@google.com>
 
-commit ea538b5790eed4f042ea787ea761cb1a695f8138 upstream.
+commit 73bdf8773de4af2c2b7f49370191ae6d5aeddea5 upstream.
 
-The non-WHOLEPKT branch copies the IPv6 header at offset 0 and then
-appends 40 bytes with skb_put(), but the mrt6msg is written at offset 0
-after skb_reset_transport_header(), so the appended 40 bytes are never
-initialized.  They hold stale heap contents.
+Function merging causes various different issues:
 
-The report is queued to the mroute6 socket and copied into the
-IP6MRA_CREPORT_PKT netlink attribute, disclosing the stale bytes to
-user space.  The stale bytes can contain kernel heap and image
-pointers, and the report is reachable from an unprivileged user
-namespace (MRT6_INIT in a new netns, plus the non-root
-RTNLGRP_IPV6_MROUTE_R group).
+* For CONFIG_CFI there's an LLVM bug causing functions with different
+  CFI hashes to get merged. This can lead to crashes at runtime.
+* For gendwarfksyms it causes functions with different CRCs to get
+  merged. This leads to broken MODVERSIONS information if the function
+  changes in the future so that it can no longer be merged.
+* Wrong backtraces when a crash occurs in a merged function.
+* Possibly also issues with pahole/BTF as the merged function's debug
+  info is lost.
 
-Use skb_put_zero() instead, as the IPv4 code does since
-commit 4f34002e2e376 ("ipmr: prevent info-leak in pmr_cache_report()").
+These issues are new to Rust because in clang, function merging is off
+by default, so these things have never come up before. Because of this,
+turn this option off for all configurations.
 
-This issue was discovered by Tencent CodeBuddy Security.
+[ The LLVM bug is tracked at [1]. Nick asked what function merging
+  refers to here, and Alice writes [2]:
 
-Fixes: 7bc570c8b4f75 ("[IPV6] MROUTE: Support multicast forwarding.")
+    No, this isn't linker ICF. rustc doesn't pass --icf, and in any case
+    kbuild invokes rustc with --emit=obj and does the final link itself, so
+    rustc's linker arguments never come into play.
+
+    What I'm referring to is LLVM's MergeFunctions IR pass
+    (llvm/lib/Transforms/IPO/MergeFunctions.cpp). It runs as part of the
+    optimization pipeline, within a single codegen unit, before any object
+    file is emitted. Clang only enables it with the cc1-only flag
+    -fmerge-functions, which the kernel never passes, so C code in the
+    kernel never sees it.
+
+    rustc, however, enables it by default whenever optimizing for speed or
+    size (opt-level 2, 3, s or z), which covers both kernel configurations.
+    It uses the "aliases" mode: when two functions have identical bodies,
+    one is deleted and its symbol becomes a GlobalAlias to the other. You
+    can turn it off with -Zmerge-functions=disabled.
+
+      - Miguel ]
+
+Link: https://lore.kernel.org/all/avy_9SPRaPSKD8b4@google.com/
+Fixes: ac61506bf2d1 ("rust: Use gendwarfksyms + extended modversions for CONFIG_MODVERSIONS")
+Signed-off-by: Alice Ryhl <aliceryhl@google.com>
 Cc: stable@vger.kernel.org
-Signed-off-by: Henry Martin <bsdhenrymartin@gmail.com>
-Reviewed-by: Ido Schimmel <idosch@nvidia.com>
-Link: https://patch.msgid.link/20261112042415.617221-1-bsdhenrymartin@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Reviewed-by: Gary Guo <gary@garyguo.net>
+Reviewed-by: Sami Tolvanen <samitolvanen@google.com>
+Link: https://github.com/llvm/llvm-project/issues/217629 [1]
+Link: https://lore.kernel.org/rust-for-linux/CAH5fLgidhnPbP=xXQ3162w6q0U6rWHPZ9Mu6-E5va4_CXyanOg@mail.gmail.com/ [2]
+Link: https://patch.msgid.link/20261118-rust-merge-functions-v1-1-fe86126522b9@google.com
+Signed-off-by: Miguel Ojeda <ojeda@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/ipv6/ip6mr.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ Makefile |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
---- a/net/ipv6/ip6mr.c
-+++ b/net/ipv6/ip6mr.c
-@@ -1132,7 +1132,7 @@ static int ip6mr_cache_report(const stru
- 	/*
- 	 *	Add our header
- 	 */
--	skb_put(skb, sizeof(*msg));
-+	skb_put_zero(skb, sizeof(*msg));
- 	skb_reset_transport_header(skb);
- 	msg = (struct mrt6msg *)skb_transport_header(skb);
+--- a/Makefile
++++ b/Makefile
+@@ -607,6 +607,7 @@ KBUILD_RUSTFLAGS := $(rust_common_flags)
+ 		    -Csymbol-mangling-version=v0 \
+ 		    -Crelocation-model=static \
+ 		    -Zfunction-sections=n \
++		    -Zmerge-functions=disabled \
+ 		    -Wclippy::float_arithmetic
+ KBUILD_RUSTFLAGS_OPTION_CHKS :=
  
+@@ -1037,8 +1038,7 @@ endif
+ ifdef CONFIG_RUST
+ 	# Always pass -Zsanitizer-cfi-normalize-integers as CONFIG_RUST selects
+ 	# CONFIG_CFI_ICALL_NORMALIZE_INTEGERS.
+-	# Disable function merging as LLVM incorrectly merges functions with different KCFI types.
+-	RUSTC_FLAGS_CFI   := -Zsanitizer=kcfi -Zsanitizer-cfi-normalize-integers -Zmerge-functions=disabled
++	RUSTC_FLAGS_CFI   := -Zsanitizer=kcfi -Zsanitizer-cfi-normalize-integers
+ 	KBUILD_RUSTFLAGS += $(RUSTC_FLAGS_CFI)
+ 	export RUSTC_FLAGS_CFI
+ endif
 
 
