@@ -1,50 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385755;
-	b=vNKr+/FXpIXyyWFB1p96P+XZWB6FsDbo14t67qR3pmI8N2aWszQZ6OlIfn5pz+iaiyy2
-	 ySU7xBpvioCDpwpdDY3uOnZ16HQD1zdX35KzHia9MZiNoeJan9mZfMmWh2ypzqQzAUdqb
-	 hBd6poJix/Obj8kMIDNOaUfKz56XdTGaI/0RB4EsWnEzFLfaFVgXAl3TM74BWnNCO3q2n
-	 J9bftUDl/N3qINsL48bYStDf4pAYOQ23qVptZBAglgjzdIKerDoaQYvJZ5KeCcIeiTGHL
-	 1TXf39cWjpwmXX5yR3xVedvS/Qz9ILmp446ytT/kOZSWTB6aEz4qr2SjrUOJxcjckJg==
+	t=1796385758;
+	b=ZJ+Tbi9AywRiGuSnZcNiy/+KrrLqyliwMRtS85ZKtfsTgokn57N7iRKYMwINVx3CMgQ1
+	 1yU+ccDleZIuPkgjAshZ0LxP17WLORNRQ/fVHHjqVueNt02x9yi09LFM3Rbt5ZailfQYF
+	 ppxwfR3hzlitFDTCTyzzEYX8rnEsToC7xSzIiuYYxVDBDVF+5Bo8aEJHYkDT2YPsnTGCF
+	 Uj3j/zSepx2zw3N81r8yU6vx6UFq3IDQyZnlrcMBxxXCVfdNYs6q6abqQKm7y4GYe0j/O
+	 Beq6EYmczfim8nlVNHIZ1hjwrOm6kltvlA9FYf5TiR+3LyJVhMzhPnVleBUrGJmuEXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385755;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385758;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ctDQ2BoiBtGUyIao17BG61AqOwzcuUM6DUsNlFMiSIg=;
-	b=z1XxvR+cAyyYqpQhUaeLCQiegEHHL/2TKoL8l9a+pMFlMjKIeG96UWdvPI18a35wTrGx
-	 F/zHybx0J/3Gk8WZ9iPnH9ujmNQbWqiWKwij0Lr6L1MQtdS5yXdxsal31EEG7HI1OfpLx
-	 A6GfBC3A8lVJRz+x3qReZjV+/wiRniMN6AyNetwxwDev1J7nPB82Sok8LXaM+MjLitLl/
-	 aBicMbounTATdN3DA0873/zBdpkFCboLbeHAFDuADDBpAzXQu/xIATPzIf9LSmofo/Xf7
-	 6cuXOMl3Ze19eRcL5mkyEL+HhUMFgrxooZP98GxZFCOWc5VSD9jexjghO1uEzsKlL8Q==
+	bh=8ARGOUDXejr2g+rQb23cVsie1weUlQwYVPwffbihsNs=;
+	b=cfY/6iniVBuRZPUZx5TQ4VX3rguKu46tYXJ5VNP9vcVO5D9JTdEuHeycOunlJhdny6au
+	 6QEvF09Pd9X5GnhUUKGzV0T/Q/qsqe5K97zlOr9m+hcN+NRV4zkfj7OSnMeefkd67bp0j
+	 Xmy1WxQOtxOjWsPSQ/973eh1J1hm3nNcJonPTzbZCYMWbpAWuYEipE9Je35Lwbpy2nToO
+	 90xLv0ntEkNl+HyyxnBsIhViD2pDytfJxlu78yJKlCTx3f7700LJbWo0kCgLmgbaCBZxd
+	 l5O0UMOpi7UetJ/Vm8b4jUebROoihA1PACttd5WnO5GwqFzLRUPSkoFg0eFYYGCBi1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aGFDbvGo;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XSjz8r6M;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE288606A32C;
-	Fri,  4 Dec 2026 12:02:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28E48606A322;
+	Fri,  4 Dec 2026 12:02:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aGFDbvGo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F21C31F000CE;
-	Fri,  4 Dec 2026 12:02:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XSjz8r6M
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 91C751F000C2;
+	Fri,  4 Dec 2026 12:02:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385755;
-	bh=ctDQ2BoiBtGUyIao17BG61AqOwzcuUM6DUsNlFMiSIg=;
+	s=korg; t=1796385758;
+	bh=8ARGOUDXejr2g+rQb23cVsie1weUlQwYVPwffbihsNs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aGFDbvGoLq8MXHDyEgR3F+bQjQWZxA9mDBsRZRGtJh87mXN5+g4K35pSwuS1DnSE3
-	 2sBh6cR8iFCqtyKcREPF46gzuG1API37wp2esAN5VTp8GgyesAOPq9e97N+YhcFz9y
-	 L97How/DMqd0ys6HUle0s9paKuUGFZnyU3blGauc=
+	b=XSjz8r6MmcWYyYlm8WigJhFhboCUKrElE0Fqy7fQbWL03NiURgw5c0gl/zuikjIxd
+	 YbjivaOAudbCRxPTonHHRQbXQixG4ahu54kxWr4DNK0hE3Bs/7deG+YCSMjmOgim5q
+	 O45hiYekTxEV/hDk1i0SIvZxq7nlpiRg9KKKcf/o=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Johan Hovold <johan@kernel.org>
-Subject: [PATCH 6.6 0674/1167] USB: serial: io_edgeport: fix potential NULL-deref at open
-Date: Fri,  4 Dec 2026 19:01:41 +0900
-Message-ID: <20261204100719.614936542@linuxfoundation.org>
+	"Baek Kyu, Kim" <pocj8ur4in@gmail.com>,
+	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Subject: [PATCH 6.6 0683/1167] iio: dac: mcp4725: Update the cached DAC value only on success
+Date: Fri,  4 Dec 2026 19:01:50 +0900
+Message-ID: <20261204100719.855315520@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -66,65 +67,39 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Johan Hovold <johan@kernel.org>
+From: Baek Kyu, Kim <pocj8ur4in@gmail.com>
 
-commit a0403880a0a638f189e5187068244d9fd5bc8d4d upstream.
+commit 098a4c37dc8815ea941866179220394e4d182c67 upstream.
 
-Do not mark the port as open until after the write FIFO has been
-allocated and initialised to prevent a racing interrupt completion from
-attempting to send stale data and dereference the FIFO buffer pointer.
+mcp4725_write_raw() updates dac_value even if mcp4725_set_value() rejects
+the requested value or reports an I2C transfer error. After writing 1000,
+a rejected write of 4096 returns -EINVAL without an I2C transfer, but
+out_voltage0_raw reports 4096. A later powerdown exit sends 00 00 instead
+of the 03 e8 frame for the last successful value. The EEPROM store path
+uses the same cache.
 
-Note that the open flag defaults to false and is cleared on close() so
-there is no need to reinitialise it on every open().
+Return the setter error before updating dac_value. This keeps the last
+successful software value for readback, powerdown exit and EEPROM writes.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Fixes: cf35ad61aca2 ("iio: add mcp4725 I2C DAC driver")
+Signed-off-by: Baek Kyu, Kim <pocj8ur4in@gmail.com>
 Cc: stable@vger.kernel.org
-Signed-off-by: Johan Hovold <johan@kernel.org>
+Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/serial/io_edgeport.c |   10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ drivers/iio/dac/mcp4725.c |    2 ++
+ 1 file changed, 2 insertions(+)
 
---- a/drivers/usb/serial/io_edgeport.c
-+++ b/drivers/usb/serial/io_edgeport.c
-@@ -885,9 +885,7 @@ static int edge_open(struct tty_struct *
- 
- 	/* send a open port command */
- 	edge_port->openPending = true;
--	edge_port->open        = false;
- 	response = send_iosp_ext_cmd(edge_port, IOSP_CMD_OPEN_PORT, 0);
--
- 	if (response < 0) {
- 		dev_err(dev, "%s - error sending open port command\n", __func__);
- 		edge_port->openPending = false;
-@@ -897,8 +895,7 @@ static int edge_open(struct tty_struct *
- 	/* now wait for the port to be completely opened */
- 	wait_event_timeout(edge_port->wait_open, !edge_port->openPending,
- 								OPEN_TIMEOUT);
--
--	if (!edge_port->open) {
-+	if (edge_port->openPending) {
- 		/* open timed out */
- 		dev_dbg(dev, "%s - open timeout\n", __func__);
- 		edge_port->openPending = false;
-@@ -926,6 +923,10 @@ static int edge_open(struct tty_struct *
- 		return -ENOMEM;
- 	}
- 
-+	spin_lock_irq(&edge_port->ep_lock);
-+	edge_port->open = true;
-+	spin_unlock_irq(&edge_port->ep_lock);
-+
- 	dev_dbg(dev, "%s - Initialize TX fifo to %d bytes\n",
- 		__func__, edge_port->maxTxCredits);
- 
-@@ -1818,7 +1819,6 @@ static void process_rcvd_status(struct e
- 
- 		/* we have completed the open */
- 		edge_port->openPending = false;
--		edge_port->open = true;
- 		wake_up(&edge_port->wait_open);
- 		return;
- 	}
+--- a/drivers/iio/dac/mcp4725.c
++++ b/drivers/iio/dac/mcp4725.c
+@@ -354,6 +354,8 @@ static int mcp4725_write_raw(struct iio_
+ 	switch (mask) {
+ 	case IIO_CHAN_INFO_RAW:
+ 		ret = mcp4725_set_value(indio_dev, val);
++		if (ret)
++			return ret;
+ 		data->dac_value = val;
+ 		break;
+ 	default:
 
 
