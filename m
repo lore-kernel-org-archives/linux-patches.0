@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386343;
-	b=XnhO8NIsAatHwXTakpcVxRE53/roQZnSJsAzi1s5AOMysNIwDnPKwiTYXeHnmSb0jgas
-	 09g7FBW3bg89CCF+2GLoU9eZ3it4J/2yjTM5IELcQmCVZ7phl5qf1ERboow/7COfheJES
-	 Z5Lo9WlXAdPrp4QuKr5CLySMMrqnGHIIS/gGuMxBJxLBK4rmdrXPgbMgWnGjq7jcBV4VN
-	 Rjrn+Vuu2rii6RcLlvJNGVJno8u3jzzIOWZxHhMCA5zbgwUBUE9UCx7RWXcRXe1g96EI/
-	 Co+qes1selD343cBqYrs149zeEhFP/8uCJ9HJYJj2axqqaCWY/+LonUYxFMH8GycoYw==
+	t=1796386346;
+	b=tYIQeQXJ0J/TCyeczh6ft8ZJLTT0xAO8VYKBIqUOktiVmNGhstTLmdOzKe6AxVCfIZm4
+	 C4mK69VuNVE+RebcjceKHxunaK9gEMC3KiYzaj/bQ6q8bQGSGvb2X3rGpdmWVkHi05K0W
+	 sRx5isglpAg7SwZNsoxypxnF4Dnoi3FtyNk34crrZoZ9IaXYnQOS8KdUHVrHbrOM0EQK1
+	 lvwFonmHCW8scZm6A15T/ijktNS0JqrMb2cCdk1tUbO/5bkmZ3ls2JhyA9Lf9sI3eADBz
+	 n4qxGckLm/YiO5neAI6mgnPK6viDWChugUa3dCq0HggXqSd4QPX3f6VGG6LVtESwHZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386343;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386346;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=61GQcJHqoJn2VsjPnELVQB7sX+4uXlKTUgtJh2nSK4Y=;
-	b=FNCwHncsqI2Hgr1DOMxd2hpnbi/nReV81tnREpYjYCXMKpOZ6Bpki6iQm+mKJ8WkG/hN
-	 DDV3Ro4OufJ88lFGPCT5et6WHJ0hEDJHBaDqovUVkYJk+4IJpvSE7HOEvn/tTm+WOrdlx
-	 xWCH0srO45NNRfqWFnFu8+RqfRu7Sth8rkv39f2xtFBjxGi50vSoJfuSnm5VVASwp4eqv
-	 G76CzcA3+SX/B3+jOy+WJRhZEGpcrF1/AV9W2FdB/2AqHIZJZ4Gzu/XO2gP+J7w9Pjh8i
-	 cOiBRgxsoJMNUxOWujRy2sIRJKiKocajFPkrUrr0NMmEGI8O9jXHuL/6HCXnMdbxuxg==
+	bh=UliMQEjPeAOiqwUX4FQzO9x0EaB9u64brdbax6SM55A=;
+	b=0Za+z+SbyKlh1jawpry/jE30V7CMA0EDsKhicmXIq5IvXGKlelFSAKN2iZqli8mMCl90
+	 m6mUuwYWU8kvakiCy8Ez1k1C9StV607sKc3DytoMQ+5g3pplC/SA0WEJPo9X+Hueq98Jn
+	 eGKaiYVSvFArwWOsSwoom1C4CNR79CmvDyUCz6GwG/xeNioCsP3z/VDhkeRYRnUzog3oi
+	 Ids0h+w+UR1TYdVdFvGqPrI1CveM8LKqJxSyXDQfSIO6YtLTAq0sJ7+esOuU0T7GvEPmx
+	 sa0oW+zCe4TJPY4PCkQ+lD0I4pUoNAG0ZOTVyDA/3Exd9Z3XymeTZ0CLbOsgKLE/EAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2SfhteNG;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=l4hbbLNJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87FC1606A32C;
-	Fri,  4 Dec 2026 12:12:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C17B606A322;
+	Fri,  4 Dec 2026 12:12:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2SfhteNG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F2691F000C2;
-	Fri,  4 Dec 2026 12:12:22 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=l4hbbLNJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48D8C1F00939;
+	Fri,  4 Dec 2026 12:12:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386343;
-	bh=61GQcJHqoJn2VsjPnELVQB7sX+4uXlKTUgtJh2nSK4Y=;
+	s=korg; t=1796386345;
+	bh=UliMQEjPeAOiqwUX4FQzO9x0EaB9u64brdbax6SM55A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=2SfhteNGpA3EJXetVSVVadGBvQ8yncU4fxlxD9o7kT2kR1h7lMPEhPaAeJ+uGGkvr
-	 fbckpL3kAsaE8VURssCLZsKHDxDHS3zm6hrngkrgy5wJbfUt/swSO3I3VJmfl4hz3t
-	 1bLHDLRQa2VemORLqx0wZZsk9V2Qy2JISOyOZn2Y=
+	b=l4hbbLNJfmjnmTiWuUKI6A2e95ql5Dd3dlnaCHxSRHX/aPmq45yXTR4jbKHeJvr7I
+	 XgT0TKAaCcSMpeLUIukQCtXDI+NDNK+4rtqnvdl7PNeJTsGM+NzZPzRir4u33hRX3v
+	 KKoc+cJOMnYQaTMwtSvFm6funj5qmgT3bK/74T8M=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kordian Chmielewski <kudzo51@gmail.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Peter Wang <peter.wang@mediatek.com>,
+	Xiangwu Lai <laixiangwu@cmss.chinamobile.com>,
+	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0896/1167] net: bcm4908_enet: release the TX ring on stop
-Date: Fri,  4 Dec 2026 19:05:23 +0900
-Message-ID: <20261204100725.543922270@linuxfoundation.org>
+Subject: [PATCH 6.6 0923/1167] scsi: ufs-mediatek: Restore the M-PHY power state when va09 disable fails
+Date: Fri,  4 Dec 2026 19:05:50 +0900
+Message-ID: <20261204100726.238613766@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,157 +69,72 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kordian Chmielewski <kudzo51@gmail.com>
+From: Xiangwu Lai <laixiangwu@cmss.chinamobile.com>
 
-[ Upstream commit e2785f0ff0a210158933221e86ea5bd066992870 ]
+[ Upstream commit 71b5da0b45fb83b590f1ec3df5361c7754b0e113 ]
 
-bcm4908_enet_stop() disables the TX DMA but leaves the ring as it is:
-the skbs that poll_tx() has not freed yet stay mapped and are never
-freed, and the descriptors the DMA has not sent yet keep
-DMA_CTL_STATUS_OWN. The skbs, the socket memory they hold and their
-mappings leak. The next open starts the indexes from 0 again over
-those descriptors, so the DMA may send stale frames from before the
-stop, and if the first descriptor still has OWN, start_xmit() stops
-the queue before it enables the DMA, with nothing left to wake it.
+In ufs_mtk_mphy_power_on(), the power-off path tears the M-PHY down in two
+steps before regulator_disable() is called: phy_power_off() puts the PHY
+PLL and its clocks down, and ufs_mtk_va09_pwr_ctrl() asks the firmware to
+drop the VA09 supply.  If regulator_disable() then fails, the M-PHY stays
+physically off while host->mphy_powered_on is left set, so the next
+power-on attempt bails out through the !(on ^ host->mphy_powered_on) check
+and never powers the M-PHY back up, leaving the UFS host with an unpowered
+PHY (I/O timeouts, controller lockups).
 
-Wait for the TX DMA channel to stop, as is already done for RX, then
-unmap and free the skbs between read_idx and write_idx and leave the
-ring empty, so that nothing can free them a second time. If the
-channel does not stop in time, leave the skbs alone rather than free
-them while the DMA may still read them. Clear the TX descriptors when
-the ring is initialised. A descriptor that start_xmit() is about to
-use then never carries OWN, so drop the check that stopped the queue
-on one. The RX helper's timeout warning said TX; make it say RX.
+Simply forcing mphy_powered_on to false would trade this for two more
+problems.  First, the regulator core drops the consumer enable count only
+after a successful disable, so the count stays at 1, the next power-on
+raises it to 2 and it never returns to zero: va09 is then never physically
+disabled and the devm-acquired regulator would hit WARN_ON(enable_count)
+again on release.  Second, when the power-off fails during
+ufs_mtk_suspend(), the error recovery in __ufshcd_wl_suspend() runs
+ufshcd_host_reset_and_restore() without powering the M-PHY back on, which
+would run against an unpowered PHY.  (Both points were raised by the
+Sashiko AI review of v2.)
 
-Found by reading the code; I have not seen these on the hardware.
+Since the va09 regulator stays enabled when its disable fails, restore the
+M-PHY power state instead: power the PHY back on through
+ufs_mtk_va09_pwr_ctrl() and phy_power_on() and leave mphy_powered_on set.
+The next power-off attempt then retries the full sequence and the enable
+count stays balanced.
 
-Fixes: 4feffeadbcb2 ("net: broadcom: bcm4908enet: add BCM4908 controller driver")
-Signed-off-by: Kordian Chmielewski <kudzo51@gmail.com>
-Link: https://patch.msgid.link/20261113235847.517308-4-kudzo51@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Found by code inspection while reviewing the va09 error paths of the
+driver; the failure has not been observed on real hardware.
+
+Suggested-by: Peter Wang <peter.wang@mediatek.com>
+Link: https://lore.kernel.org/r/sashiko-outbox-220026@kernel.org
+Fixes: cf137b3ea49a ("scsi: ufs-mediatek: Support VA09 regulator operations")
+Signed-off-by: Xiangwu Lai <laixiangwu@cmss.chinamobile.com>
+Reviewed-by: Peter Wang <peter.wang@mediatek.com>
+Link: https://patch.msgid.link/20261119071611.117-3-laixiangwu@cmss.chinamobile.com
+Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/broadcom/bcm4908_enet.c | 55 ++++++++++++++++----
- 1 file changed, 44 insertions(+), 11 deletions(-)
+ drivers/ufs/host/ufs-mediatek.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/drivers/net/ethernet/broadcom/bcm4908_enet.c b/drivers/net/ethernet/broadcom/bcm4908_enet.c
-index d6abdbabf5d05..831492f55c9c4 100644
---- a/drivers/net/ethernet/broadcom/bcm4908_enet.c
-+++ b/drivers/net/ethernet/broadcom/bcm4908_enet.c
-@@ -7,6 +7,7 @@
- #include <linux/etherdevice.h>
- #include <linux/if_vlan.h>
- #include <linux/interrupt.h>
-+#include <linux/iopoll.h>
- #include <linux/module.h>
- #include <linux/of.h>
- #include <linux/of_net.h>
-@@ -313,6 +314,11 @@ static void bcm4908_enet_dma_ring_init(struct bcm4908_enet *enet,
- 	enet_write(enet, ring->st_ram_block + ENET_DMA_CH_STATE_RAM_BASE_DESC_PTR,
- 		   (uint32_t)ring->dma_addr);
- 
-+	/* A descriptor the stopped DMA never completed still carries OWN */
-+	if (ring->is_tx)
-+		memset(ring->buf_desc, 0,
-+		       ring->length * sizeof(*ring->buf_desc));
-+
- 	ring->read_idx = 0;
- 	ring->write_idx = 0;
- }
-@@ -362,10 +368,22 @@ static void bcm4908_enet_dma_tx_ring_enable(struct bcm4908_enet *enet,
- 	enet_write(enet, ring->cfg_block + ENET_DMA_CH_CFG, ENET_DMA_CH_CFG_ENABLE);
- }
- 
--static void bcm4908_enet_dma_tx_ring_disable(struct bcm4908_enet *enet,
--					     struct bcm4908_enet_dma_ring *ring)
-+static int bcm4908_enet_dma_tx_ring_disable(struct bcm4908_enet *enet,
-+					    struct bcm4908_enet_dma_ring *ring)
- {
-+	u32 tmp;
-+	int err;
-+
- 	enet_write(enet, ring->cfg_block + ENET_DMA_CH_CFG, 0);
-+
-+	/* Wait for the channel to stop, as for RX, before freeing buffers */
-+	err = read_poll_timeout(enet_read, tmp, !(tmp & ENET_DMA_CH_CFG_ENABLE),
-+				10, 2000, false, enet,
-+				ring->cfg_block + ENET_DMA_CH_CFG);
-+	if (err)
-+		dev_warn(enet->dev, "Timeout waiting for DMA TX stop\n");
-+
-+	return err;
- }
- 
- static void bcm4908_enet_dma_rx_ring_enable(struct bcm4908_enet *enet,
-@@ -391,7 +409,7 @@ static void bcm4908_enet_dma_rx_ring_disable(struct bcm4908_enet *enet,
- 		usleep_range(10, 30);
- 	} while (!time_after_eq(jiffies, deadline));
- 
--	dev_warn(enet->dev, "Timeout waiting for DMA TX stop\n");
-+	dev_warn(enet->dev, "Timeout waiting for DMA RX stop\n");
- }
- 
- /***
-@@ -496,6 +514,25 @@ static int bcm4908_enet_open(struct net_device *netdev)
- 	return 0;
- }
- 
-+static void bcm4908_enet_tx_ring_clean(struct bcm4908_enet *enet)
-+{
-+	struct bcm4908_enet_dma_ring *tx_ring = &enet->tx_ring;
-+	struct device *dev = enet->dev;
-+	int i;
-+
-+	for (i = tx_ring->read_idx; i != tx_ring->write_idx;
-+	     i = i == tx_ring->length - 1 ? 0 : i + 1) {
-+		struct bcm4908_enet_dma_ring_slot *slot = &tx_ring->slots[i];
-+
-+		dma_unmap_single(dev, slot->dma_addr, slot->len, DMA_TO_DEVICE);
-+		dev_kfree_skb_any(slot->skb);
-+	}
-+
-+	/* Leave the ring empty, so that nothing frees these skbs again */
-+	tx_ring->read_idx = 0;
-+	tx_ring->write_idx = 0;
-+}
-+
- static int bcm4908_enet_stop(struct net_device *netdev)
- {
- 	struct bcm4908_enet *enet = netdev_priv(netdev);
-@@ -509,8 +546,10 @@ static int bcm4908_enet_stop(struct net_device *netdev)
- 	netdev_reset_queue(netdev);
- 
- 	bcm4908_enet_dma_rx_ring_disable(enet, &enet->rx_ring);
--	bcm4908_enet_dma_tx_ring_disable(enet, &enet->tx_ring);
- 
-+	/* Leave the TX buffers alone if the channel may still read them */
-+	if (!bcm4908_enet_dma_tx_ring_disable(enet, &enet->tx_ring))
-+		bcm4908_enet_tx_ring_clean(enet);
- 	bcm4908_enet_dma_uninit(enet);
- 
- 	free_irq(enet->irq_tx, enet);
-@@ -549,13 +588,6 @@ static netdev_tx_t bcm4908_enet_start_xmit(struct sk_buff *skb, struct net_devic
- 	if (!netif_txq_maybe_stop(txq, bcm4908_enet_tx_free_descs(ring), 1, 1))
- 		return NETDEV_TX_BUSY;
- 
--	/* Hardware removes OWN bit after sending data */
--	buf_desc = &ring->buf_desc[ring->write_idx];
--	if (unlikely(le32_to_cpu(buf_desc->ctl) & DMA_CTL_STATUS_OWN)) {
--		netif_stop_queue(netdev);
--		return NETDEV_TX_BUSY;
--	}
--
- 	dma_addr = dma_map_single(dev, skb->data, skb->len, DMA_TO_DEVICE);
- 	if (unlikely(dma_mapping_error(dev, dma_addr))) {
- 		dev_kfree_skb_any(skb);
-@@ -563,6 +595,7 @@ static netdev_tx_t bcm4908_enet_start_xmit(struct sk_buff *skb, struct net_devic
- 		return NETDEV_TX_OK;
+diff --git a/drivers/ufs/host/ufs-mediatek.c b/drivers/ufs/host/ufs-mediatek.c
+index 606e90ce8ca70..e7f5990ac70cc 100644
+--- a/drivers/ufs/host/ufs-mediatek.c
++++ b/drivers/ufs/host/ufs-mediatek.c
+@@ -445,6 +445,16 @@ static int ufs_mtk_mphy_power_on(struct ufs_hba *hba, bool on)
+ 		if (ufs_mtk_is_va09_supported(hba)) {
+ 			ufs_mtk_va09_pwr_ctrl(res, 0);
+ 			ret = regulator_disable(host->reg_va09);
++			if (ret) {
++				/*
++				 * The va09 regulator stays enabled, so
++				 * bring the M-PHY back up to keep the
++				 * software state in sync with the
++				 * hardware.
++				 */
++				ufs_mtk_va09_pwr_ctrl(res, 1);
++				phy_power_on(mphy);
++			}
+ 		}
  	}
- 
-+	buf_desc = &ring->buf_desc[ring->write_idx];
- 	slot = &ring->slots[ring->write_idx];
- 	slot->skb = skb;
- 	slot->len = skb->len;
+ out:
 -- 
 2.53.0
 
