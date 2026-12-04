@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389196;
-	b=hTqbCVEtJCEqWYk20FELvFBtS8mER/SUxO4kG4A3FE20rz1CTUZQemyD6Gb3hLhurVok
-	 dHaMiiWe6lrCgp6CFEPFbjMfVf+b7J4B/9JQZ6mHE+/+3aQvFx/k59rnacO6g4NUnre3C
-	 3a/oBmRZLaWJ3TT3wy6MYh+Xp+4JzwTJ07CpKZCTnVSAVDbaCVIezGcKTskA3mas+rS/K
-	 JTI18DNzo5dvZhMa3O7HlQ5EOBdSuhqX4PZ16nqkoRF41pPn00SaWLmUIM5tt2taMGatj
-	 gQBVD0L7Bv3u2J3TzvWGX1r5w7a0eHJCKlE3DmEW8AOUob70zzZCUpARlCI8dsC+eug==
+	t=1796389198;
+	b=NUhNS4ZvYg5h4l7uUcbDTaJVuveOho3+5D9vW50lf1Wa0eUZ1tD4+GdF9s/VOFL+oLW1
+	 GfFA3vpHwtfJj5wJqo186htyj8SjNI0HcHVXUehQShGpSCAJuu4QKja7yzvGSxnCUhtbl
+	 6lkBDOagPYp1dahwZ9CgUZUB4rQW2PXZN7w2cYYxpKHydOi+O3XEiEfpwdVTgKPIV5gt1
+	 IP59whme/ipmRvwljodGc4OZxjhTyuIV0FDmmeApmpkuuRl2EghaxZSB2pQ9s3MeWNfvQ
+	 Ff7mzfHGLY8GDrd65Ee+HuYkUWVmuO3gdzIahhNONMpZ7818NH26hRZ+9A1EwfCvgsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389196;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389198;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=HI254Y7b+VQWGQQVotdLxusUk9/yBqNIyldp8DPTfes=;
-	b=RPJYJ4RA2NxXjWyQN667X1zSmzZkmvUua9/iwN6UeIKJKItEv/y6NW1GYkh3OeDgGYF7
-	 YsZuk8kV06JkhA7a8Av0fhwcY65w5WKiyTuRwXHNuRVr6aFHQvqqLGjbjkju9gMC9U2fw
-	 4QHnAshr0GkOkFq2NpMeyS85Gb0TMNQDSpZyJO/2TwGeLrvdr+RJZIuzC6GdT3A+LfPbx
-	 tdKWHdFAV9PCUaZhjGpEgywwK/HatWp+6TifY+W1iG7jvV0dn5NWtqp3/ZQenFa1z6Vn9
-	 ONlwvsYDkxsEXjOc0Q1RnaO+4H7DtRzZEFV3S7Sm3WCq+7tb9/b9FiZiJCmDw4ZYd/A==
+	bh=kNHmbDL95kvtDY1Q27nAul4u/01TSv/Ukt+KfdhvP6o=;
+	b=4c+k+KPaIb0FKsbpc9WcvkZbikfKWtpPn7ZU7jJB5lCyfOPf+DZinWtUOU88hLjxeoFR
+	 sD6ry6AZDZ1/3Lt2JEbzxEsf4tPd9ZewETjwQMdYr7wbr68lalBY47MIKbV9HrSVA81p8
+	 nYAcUO565nstrPekfWmP/1owinbefPeK4bv3GA5FGyF1ZUgrqgn2GcIbEUwQluvyIsZoq
+	 oLJLDeDQy5DFJ+GbkOC4Z1ouYZDsN/s36ZfZN/VbL2XreulXpmPAlBcdJdnZSA7AwF/DJ
+	 lG9phuqGbJjbNXEtvNz51BoNsedzmQDbpN0dkfMoCPDGV08iHVW7L2+pAIsOOS5Qm2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ByWs8onR;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zU48cU6m;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D3BE606A322;
-	Fri,  4 Dec 2026 12:59:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1C64606A322;
+	Fri,  4 Dec 2026 12:59:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ByWs8onR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E637F1F000C2;
-	Fri,  4 Dec 2026 12:59:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zU48cU6m
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3ABC51F000C2;
+	Fri,  4 Dec 2026 12:59:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796389196;
-	bh=HI254Y7b+VQWGQQVotdLxusUk9/yBqNIyldp8DPTfes=;
+	s=korg; t=1796389198;
+	bh=kNHmbDL95kvtDY1Q27nAul4u/01TSv/Ukt+KfdhvP6o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ByWs8onRG/r6JywVsfkdLoEjeLmn+LUHz5b8URvGFyV9kLJBu5fP2U9PYzTSrQXZf
-	 nJG9Kr/VWl4bpYa8G+g0fMV6ObO0E+4ZYQfLs23TDkl+Bh/vlXZIAdIdVC2vuSFsoO
-	 vNxGxnD9stVqzhY2BB3r4KV5KI4Un9jN69NKbcdY=
+	b=zU48cU6mUC9J5uwKj9I+wcLZ8DBjORbZp7Yib6X4HWQxcIVTvXuTfIk5dNTxTVqEt
+	 Rra/X2XwzHd+a/WqbzkPm13tJljU66ofhMlZgnUpOz+npQDLbYKp2tsFuf7pnf92hK
+	 8TLID20gWnWB2alSADkcvOVwZqPkKR4AEoFblXVc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Leo Liu <leo.liu@amd.com>,
-	Ruijing Dong <ruijing.dong@amd.com>,
-	David Rosca <david.rosca@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>
-Subject: [PATCH 6.1 0901/1059] drm/amdgpu: Fix VCE buffer size check for DPB and input surface
-Date: Fri,  4 Dec 2026 19:07:12 +0900
-Message-ID: <20261204100707.353537181@linuxfoundation.org>
+	Alex Deucher <alexander.deucher@amd.com>,
+	Jiaming Fan <fan.jiaming@hotmail.com>
+Subject: [PATCH 6.1 0902/1059] drm/amdgpu: only unregister the ATPX handler if we registered it
+Date: Fri,  4 Dec 2026 19:07:13 +0900
+Message-ID: <20261204100707.380938862@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,91 +67,72 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: David Rosca <david.rosca@amd.com>
+From: Jiaming Fan <fan.jiaming@hotmail.com>
 
-commit 87a841d8c0b711519fb76e2412bb293743f602bd upstream.
+commit 53fc1be11892a8e695937fdbc24db2699d23dabf upstream.
 
-In create command we get pitch and height for DPB, input surface
-pitch and height is in encode command.
-Fix the calculation to also consider different luma and chroma pitch.
+amdgpu_register_atpx_handler() registers the ATPX handler with
+vga_switcheroo only when ATPX is detected, and ignores the result:
+vga_switcheroo has a single handler slot and refuses a second handler
+with -EINVAL. amdgpu_unregister_atpx_handler() calls
+vga_switcheroo_unregister_handler() in either case, and that clears the
+slot no matter who set it.
 
-Acked-by: Leo Liu <leo.liu@amd.com>
-Reviewed-by: Ruijing Dong <ruijing.dong@amd.com>
-Signed-off-by: David Rosca <david.rosca@amd.com>
+So unloading amdgpu removes a handler registered by another driver, such
+as apple-gmux. No AMD GPU is needed for this; loading and unloading
+amdgpu is enough. Afterwards vga_switcheroo can no longer switch outputs,
+and a client that uses the vga_switcheroo runtime PM domain, such as
+nouveau on a non-Optimus machine with a v1 DSM, can dereference the now
+NULL handler during runtime suspend.
+
+Record whether the registration succeeded and unregister only in that
+case.
+
+Fixes: d38ceaf99ed0 ("drm/amdgpu: add core driver (v4)")
+Reviewed-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Jiaming Fan <fan.jiaming@hotmail.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 24c0be8ac3ef2eaa20f614b540e41382b5e97afc)
+(cherry picked from commit fbb6ebeff9d5327e8d06a83a3f7daa88422c9127)
 Cc: stable@vger.kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_vce.c |   35 +++++++++++++++++++++-----------
- 1 file changed, 24 insertions(+), 11 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_atpx_handler.c |   13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vce.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vce.c
-@@ -751,6 +751,7 @@ int amdgpu_vce_ring_parse_cs(struct amdg
- 	uint32_t allocated = 0;
- 	uint32_t tmp, handle = 0;
- 	uint32_t dummy = 0xffffffff;
-+	uint32_t luma_pitch, chroma_pitch, height;
- 	uint32_t *size = &dummy;
- 	unsigned int idx;
- 	int i, r = 0;
-@@ -857,19 +858,19 @@ int amdgpu_vce_ring_parse_cs(struct amdg
- 				goto out;
- 			}
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_atpx_handler.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_atpx_handler.c
+@@ -45,6 +45,7 @@ struct amdgpu_atpx {
+ static struct amdgpu_atpx_priv {
+ 	bool atpx_detected;
+ 	bool bridge_pm_usable;
++	bool handler_registered;
+ 	unsigned int quirks;
+ 	/* handle for device - and atpx */
+ 	acpi_handle dhandle;
+@@ -661,7 +662,8 @@ void amdgpu_register_atpx_handler(void)
+ 	if (!r)
+ 		return;
  
--			uint32_t width, height;
--			width = amdgpu_ib_get_value(ib, idx + 8);
--			height = amdgpu_ib_get_value(ib, idx + 10);
--
--			if (width == 0 || height == 0 ||
--			    width > 4096 || height > 2304) {
--				DRM_ERROR("invalid VCE image size: %ux%u\n",
--					  width, height);
-+			luma_pitch = amdgpu_ib_get_value(ib, idx + 8);
-+			chroma_pitch = amdgpu_ib_get_value(ib, idx + 9);
-+			height = amdgpu_ib_get_value(ib, idx + 10); /* encRefYHeightInQw */
+-	vga_switcheroo_register_handler(&amdgpu_atpx_handler, handler_flags);
++	if (!vga_switcheroo_register_handler(&amdgpu_atpx_handler, handler_flags))
++		amdgpu_atpx_priv.handler_registered = true;
+ }
+ 
+ /**
+@@ -671,5 +673,14 @@ void amdgpu_register_atpx_handler(void)
+  */
+ void amdgpu_unregister_atpx_handler(void)
+ {
++	/*
++	 * vga_switcheroo has a single handler slot and unregistering clears it
++	 * no matter who set it, so leave a handler registered by another
++	 * driver, such as apple-gmux, in place.
++	 */
++	if (!amdgpu_atpx_priv.handler_registered)
++		return;
 +
-+			if (luma_pitch == 0 || chroma_pitch == 0 || height == 0 ||
-+			    luma_pitch > 4096 || chroma_pitch > 4096 || height > 2304 / 8) {
-+				DRM_ERROR("invalid VCE ref image size: (%u %u)x%u\n",
-+					  luma_pitch, chroma_pitch, height * 8);
- 				r = -EINVAL;
- 				goto out;
- 			}
- 
--			*size = width * height * 8 * 3 / 2;
-+			*size = luma_pitch * height * 8 + chroma_pitch * height * 8 / 2;
- 
- 			break;
- 
-@@ -898,13 +899,25 @@ int amdgpu_vce_ring_parse_cs(struct amdg
- 			break;
- 
- 		case 0x03000001: /* encode */
-+			height = amdgpu_ib_get_value(ib, idx + 13);
-+			luma_pitch = amdgpu_ib_get_value(ib, idx + 14);
-+			chroma_pitch = amdgpu_ib_get_value(ib, idx + 15);
-+
-+			if (luma_pitch == 0 || chroma_pitch == 0 || height == 0 ||
-+			    luma_pitch > 4096 || chroma_pitch > 4096 || height > 2304) {
-+				DRM_ERROR("invalid VCE image size: (%u %u)x%u\n",
-+					  luma_pitch, chroma_pitch, height);
-+				r = -EINVAL;
-+				goto out;
-+			}
-+
- 			r = amdgpu_vce_cs_reloc(p, ib, idx + 10, idx + 9,
--						*size, 0);
-+						luma_pitch * height, 0);
- 			if (r)
- 				goto out;
- 
- 			r = amdgpu_vce_cs_reloc(p, ib, idx + 12, idx + 11,
--						*size / 3, 0);
-+						chroma_pitch * height / 2, 0);
- 			if (r)
- 				goto out;
- 			break;
+ 	vga_switcheroo_unregister_handler();
++	amdgpu_atpx_priv.handler_registered = false;
+ }
 
 
