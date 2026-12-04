@@ -1,52 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381488;
-	b=mFxJcdI/77bL/4HBYm7WpqsuWvc9MQahHlLQT2/b0ObiO5OlxzaLTvOrq1FoldQnKGwJ
-	 A/5eEBr9iWlHEtvyssrvbWPv6IYK4j0wU3rkSocffEHnhKg8FAsQY/lWEVppF6wC9o7N6
-	 B/oLc3tDOjpb/CMEAmryx5hsfHVk2HrV9dT9SyjimktYo32euFncG3HuDfptglaptr5xa
-	 hLJxdRzPv28VX5y1TXNFUF1Zuoo+KrcmrB2Nvrwv8vcClkVCt4Wtu6yvSo73Nwn6/Hl+n
-	 WBTFsN/pwkgMkuGMLzB5TpmFKt4AJ2N2cs1GtbeKH9NhgEHeiJfbOGX9B9Sbs0Ozh0Q==
+	t=1796381490;
+	b=SDbL45mLX7IYaTOoDrJUfJaeciLMKIC8OR0gsABr6rm//pxBW4dzpxbMeo5F484SA0jY
+	 dJoClCfTinaCRzdH6lF1DZKBs2eMvsZY02/lCxiPaEawbETl22ASKrKrMx5/Ge0L7cUzF
+	 LNObPfBM2dtLUU5oWfPM4Lgf1oqo6K+HUvGi6z5lO4zUXY2T24cnQl9iMZkTMCpT9etLE
+	 lFCzbu2ybz1Rk49PC4ezoDe56R9Eje+rqfrh+0Uq/yr1TP+Znha6boE1Wf0MYd6rMVDSJ
+	 KURNVPZ3jMg3tBMWfrr7KKjNM4JPqA91F4RTA9NawAZZutXswO6iTreY+QWi39O+Jhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381488;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381490;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=YExR4Okg6y3hc4BG0ojtMdW+6Md6nCFcgD66QcHHJIU=;
-	b=NiybdytN58l5qzWEU+lTJLDU/GDMB8oEHdAwNYU+YWy/CslXw144e2BArBnwAsVSrdxU
-	 i4ZjODaPynmrrIRadIbd/8sck2lTVrgMY4w0IUk0CisAMqQKfr5gozpBFXR2FpkQzg+6N
-	 Gf7wz0lvqOSFuRLq5ATSD1rO5jghmczT94WOiw84ceIj1R9hLYOv7tcviJ1yjfyYqu9LD
-	 BiPaRQuP0z1K19ENlgd67XE+6b1itSCSm6CJt8R8IcW6PkffiJVukWj17NMnu4VLnSbmK
-	 o3GFKoc9854AB8Lw+9nflkO0s2tpVIdxa/VZpbij+vJbBZFoS+6k08VCXwFVgj2/AoQ==
+	bh=1CGb62iR05Bxtpg4cdTQuc8bROW5RyifZUy59TCSflU=;
+	b=eiIherO5fpPF8cCQMd4bRsz2oyzFJMJLyN2OYc6/lCa6gnK51a7BpncPphgxHSwrjaSI
+	 8f8MenRqFZDc1VTCzwAET7ipGBspyiszkHLOBwSXPVWUllZYVBoXhHxuUE4Z1M6e3wqks
+	 6kiqO3wiscKZxRKQEytMdS9VZOaSFc+t/cHv3NNuQyE6X2wDC9phwddfVvOyALRTLlH08
+	 MvPxlei9z/avz/gFrPsIO3ZedLnjBBAqxL+3Su8kd1n7Vw28coDbIuuDpGELQ/j+JvxCK
+	 nxNmAuhW+zD9hfS28he7b1zcwZl46TE+cDJXDDleHMxxrSYGREaKRIBogFHQtHh1rkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aGUiq8eE;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HdoxxCpN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98CEC606A33B;
-	Fri,  4 Dec 2026 10:51:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD984606A32C;
+	Fri,  4 Dec 2026 10:51:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aGUiq8eE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 16C291F000CE;
-	Fri,  4 Dec 2026 10:51:27 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HdoxxCpN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F9F51F00A0B;
+	Fri,  4 Dec 2026 10:51:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381488;
-	bh=YExR4Okg6y3hc4BG0ojtMdW+6Md6nCFcgD66QcHHJIU=;
+	s=korg; t=1796381490;
+	bh=1CGb62iR05Bxtpg4cdTQuc8bROW5RyifZUy59TCSflU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aGUiq8eEFvvLiwFztfaN/mC5iycPkzL1u6IkRFAvjzDaUy3wkgZYnlgccG+LqW/eS
-	 XAPejaY1U34c/v4rt13NFVbknAXs/6rr0w0+57gCzSOIHL8gkYnh8udxJgyuhyL8A6
-	 Phw2Iyf9RaAH7AtuGoD5AiUbnUbGbszwASio7o6M=
+	b=HdoxxCpN2McUMj+bj1HyIMnndLxgKs/lZot+zsAoOKaCCjD33uzpyqt131HQGnhQM
+	 x5tFUujW2V8+iDobZvTa3EYshb22O8VkFPjr2AwTeL6cWbI2t8HsUI8YIM5Knm5ogy
+	 7TH9yM6L5rrtGpeAkIdZRwyD5k+VC41eTAmv4+VI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Hengyu Liang <hengyul@cs.unc.edu>,
-	Miklos Szeredi <mszeredi@redhat.com>,
+	Nicholas Kazlauskas <nicholas.kazlauskas@amd.com>,
+	Charlene Liu <charlene.liu@amd.com>,
+	Mario Limonciello <mario.limonciello@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
+	ChiaHsuan Chung <chiahsuan.chung@amd.com>,
+	Jing Zhou <Jing.Zhou@amd.com>,
+	Wayne Lin <Wayne.Lin@amd.com>,
+	Dan Wheeler <daniel.wheeler@amd.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 726/742] fuse: preserve ENOTCONN after failed initialization and disconnect
-Date: Fri,  4 Dec 2026 19:09:50 +0900
-Message-ID: <20261204100654.369234466@linuxfoundation.org>
+Subject: [PATCH 7.3 727/742] drm/amd/display: Seed boot clocks to avoid lowering pre-OS display clocks
+Date: Fri,  4 Dec 2026 19:09:51 +0900
+Message-ID: <20261204100654.395923139@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -68,116 +74,114 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Hengyu Liang <hengyul@cs.unc.edu>
+From: Jing Zhou <Jing.Zhou@amd.com>
 
-[ Upstream commit 2eb2329f9ce7f29f227656cc2686fe6f1879d11c ]
+[ Upstream commit eaf4ff850d97eb608482fa3497f1b89b2e628781 ]
 
-Commit 794e811d1443 ("fuse: split out filesystem part of request
-sending") moved the INIT failure check into fuse_req_prep(), before
-the channel checks whether it is still connected.
+[WHY]
+USB4 DPIA HPD can arrive early in boot, before the first stream commit.
+Its link detection runs prepare_phy_clocks(), which goes through
+clk_mgr_exit_optimized_pwr_state() and clk_mgr_optimize_pwr_state()
+and calls update_clocks(dc->current_state).
 
-If a daemon closes /dev/fuse before replying to INIT, aborting the
-channel completes INIT with an error. stat() and open() on the mount
-then return ECONNREFUSED instead of the previous ENOTCONN. The same
-change occurs when INIT is rejected before the daemon closes the fd.
+At that point both dc->current_state->bw_ctx.bw.dcn.clk and
+clk_mgr->clks are still zero, because init_clocks() memsets them. On the
+safe_to_lower path, dcn42_update_clocks() clamps the requested DPPCLK to
+the 100MHz floor and programs it. This drops DPPCLK below what the
+GOP-lit eDP pipe needs, and the panel flashes white.
 
-Record INIT failure in the channel before publishing initialized, and
-check it in fuse_get_req() after waiting for initialization and checking
-for disconnection. This preserves ECONNREFUSED for failed INIT while
-the device remains open, and restores ENOTCONN after disconnection.
+[HOW]
+1. In dcn42_init_clocks() and dcn42b_init_clocks(), seed clk_mgr->clks
+   dispclk/dppclk from the boot snapshot(10kHz units, x10).
+2. Add a DC core helper, sync_current_state_clocks_from_clk_mgr().
+   After every hwss.init_hw() call (legacy_hardware_init, D0 entry in
+   dc_set_power_state, and dc_reinitialize_hardware), it copies
+   clk_mgr->clks into dc->current_state->bw_ctx.bw.dcn.clk for DCN.
+   A later update_clocks() before the first commit then sees the real
+   pre-OS clocks and does not lower them. Raising clocks is still
+   allowed and does not cause a flash.
 
-Set the failure flag only while the channel is connected, since abort
-also marks it initialized to wake waiters after a successful INIT.
-
-Fixes: 794e811d1443 ("fuse: split out filesystem part of request sending")
+Cc: Nicholas Kazlauskas <nicholas.kazlauskas@amd.com>
+Cc: Charlene Liu <charlene.liu@amd.com>
+Cc: Mario Limonciello <mario.limonciello@amd.com>
+Cc: Alex Deucher <alexander.deucher@amd.com>
+Reviewed-by: ChiaHsuan Chung <chiahsuan.chung@amd.com>
+Signed-off-by: Jing Zhou <Jing.Zhou@amd.com>
+Signed-off-by: Wayne Lin <Wayne.Lin@amd.com>
+Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit 2f289740a04f08a5ce4b5e3c69af6e32ab4a540e)
 Cc: stable@vger.kernel.org
-Signed-off-by: Hengyu Liang <hengyul@cs.unc.edu>
-Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
-[ sashal: adapted the context for the non-const struct mnt_idmap *idmap parameter type in fs/fuse/req.c when removing fuse_req_prep(); the rest matches upstream. ]
+[ sashal: Renamed legacy_hardware_init() to dc_hardware_init() in the dc.c hunk context and function header, since this tree already uses the new name. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/fuse/dev.c        |    8 ++++++++
- fs/fuse/fuse_dev_i.h |    3 +++
- fs/fuse/req.c        |   14 +++-----------
- 3 files changed, 14 insertions(+), 11 deletions(-)
+ drivers/gpu/drm/amd/display/dc/clk_mgr/dcn42/dcn42_clk_mgr.c   |    3 +
+ drivers/gpu/drm/amd/display/dc/clk_mgr/dcn42b/dcn42b_clk_mgr.c |    4 ++
+ drivers/gpu/drm/amd/display/dc/core/dc.c                       |   16 +++++++++-
+ 3 files changed, 22 insertions(+), 1 deletion(-)
 
---- a/fs/fuse/dev.c
-+++ b/fs/fuse/dev.c
-@@ -80,6 +80,10 @@ void fuse_chan_set_initialized(struct fu
- 			fuse_uring_conn_init(fch);
- 	}
+--- a/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn42/dcn42_clk_mgr.c
++++ b/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn42/dcn42_clk_mgr.c
+@@ -632,6 +632,9 @@ void dcn42_init_clocks(struct clk_mgr *c
+ 	DC_LOG_SMU("dp_dto_source_clock %d, dprefclk %d\n", clk_mgr_base->dp_dto_source_clock_in_khz, clk_mgr_base->dprefclk_khz);
+ 	dcn42_dump_clk_registers(&clk_mgr_base->boot_snapshot, clk_mgr);
  
-+	/* An aborted channel is also marked initialized to wake waiters. */
-+	if (!param && fch->connected)
-+		fch->conn_refused = true;
++	/* Snapshot is in 10kHz units; seed clks so update_clocks() does not lower the pre-OS clocks */
++	clk_mgr_base->clks.dispclk_khz = clk_mgr_base->boot_snapshot.dispclk * 10;
++	clk_mgr_base->clks.dppclk_khz = clk_mgr_base->boot_snapshot.dppclk * 10;
+ 	clk_mgr_base->clks.ref_dtbclk_khz =  clk_mgr_base->boot_snapshot.dtbclk * 10;
+ 	clk_mgr_base->clks.dtbclk_en = clk_mgr_base->boot_snapshot.dtbclk > 59000;
+ }
+--- a/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn42b/dcn42b_clk_mgr.c
++++ b/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn42b/dcn42b_clk_mgr.c
+@@ -240,6 +240,10 @@ void dcn42b_init_clocks(struct clk_mgr *
+ 
+ 	DC_LOG_SMU("dp_dto_source_clock %d, dprefclk %d\n", clk_mgr_base->dp_dto_source_clock_in_khz, clk_mgr_base->dprefclk_khz);
+ 	dcn42b_dump_clk_registers(&clk_mgr_base->boot_snapshot, clk_mgr);
 +
- 	/* Pairs with smp_load_acquire() readers of fch->initialized */
- 	smp_store_release(&fch->initialized, 1);
- 	wake_up_all(&fch->blocked_waitq);
-@@ -130,6 +134,10 @@ static struct fuse_req *fuse_get_req(str
- 	if (!fch->connected)
- 		goto out;
- 
-+	err = -ECONNREFUSED;
-+	if (fch->conn_refused)
-+		goto out;
-+
- 	req = fuse_request_alloc(fch, GFP_KERNEL);
- 	err = -ENOMEM;
- 	if (!req) {
---- a/fs/fuse/fuse_dev_i.h
-+++ b/fs/fuse/fuse_dev_i.h
-@@ -245,6 +245,9 @@ struct fuse_chan {
- 	/** Is interrupt not implemented by fs? */
- 	bool no_interrupt;
- 
-+	/** @conn_refused: INIT failed while the channel was still connected. */
-+	bool conn_refused;
-+
- 	/* Use io_uring for communication */
- 	unsigned int io_uring;
- 
---- a/fs/fuse/req.c
-+++ b/fs/fuse/req.c
-@@ -48,19 +48,11 @@ static int fuse_fill_creds(struct fuse_m
- 	return 0;
++	/* Snapshot is in 10kHz units; seed clks so update_clocks() does not lower the pre-OS clocks */
++	clk_mgr_base->clks.dispclk_khz = clk_mgr_base->boot_snapshot.dispclk * 10;
++	clk_mgr_base->clks.dppclk_khz = clk_mgr_base->boot_snapshot.dppclk * 10;
  }
  
--static int fuse_req_prep(struct fuse_mount *fm, struct fuse_args *args, struct mnt_idmap *idmap)
--{
--	if (!args->force && fm->fc->conn_error)
--		return -ECONNREFUSED;
--
--	return fuse_fill_creds(fm, args, idmap);
--}
--
- ssize_t __fuse_simple_request(struct mnt_idmap *idmap, struct fuse_mount *fm,
- 			      struct fuse_args *args)
+ static struct clk_bw_params dcn42b_bw_params = {
+--- a/drivers/gpu/drm/amd/display/dc/core/dc.c
++++ b/drivers/gpu/drm/amd/display/dc/core/dc.c
+@@ -1640,12 +1640,25 @@ static void detect_edp_presence(struct d
+ 	}
+ }
+ 
++static void sync_current_state_clocks_from_clk_mgr(struct dc *dc)
++{
++	if (!dc->current_state || !dc->clk_mgr)
++		return;
++
++	if (!(dc->ctx->dce_version == DCN_VERSION_4_2 || dc->ctx->dce_version == DCN_VERSION_4_2B))
++		return;
++
++	dc->current_state->bw_ctx.bw.dcn.clk = dc->clk_mgr->clks;
++}
++
+ void dc_hardware_init(struct dc *dc)
  {
- 	struct fuse_conn *fc = fm->fc;
--	int err = fuse_req_prep(fm, args, idmap);
-+	int err = fuse_fill_creds(fm, args, idmap);
  
- 	if (err)
- 		return err;
-@@ -75,7 +67,7 @@ int fuse_simple_background(struct fuse_m
+ 	detect_edp_presence(dc);
+-	if (dc->ctx->dce_environment != DCE_ENV_VIRTUAL_HW)
++	if (dc->ctx->dce_environment != DCE_ENV_VIRTUAL_HW) {
+ 		dc->hwss.init_hw(dc);
++		sync_current_state_clocks_from_clk_mgr(dc);
++	}
+ 	dc_dmub_srv_notify_fw_dc_power_state(dc->ctx->dmub_srv, DC_ACPI_CM_POWER_STATE_D0);
+ }
  
- 	WARN_ON(args->force && !args->nocreds);
+@@ -6521,6 +6534,7 @@ void dc_set_power_state(struct dc *dc, e
+ 		dc_dmub_srv_notify_fw_dc_power_state(dc->ctx->dmub_srv, power_state);
  
--	err = fuse_req_prep(fm, args, &invalid_mnt_idmap);
-+	err = fuse_fill_creds(fm, args, &invalid_mnt_idmap);
- 	if (err)
- 		return err;
+ 		dc->hwss.init_hw(dc);
++		sync_current_state_clocks_from_clk_mgr(dc);
  
-@@ -90,7 +82,7 @@ int fuse_simple_notify_reply(struct fuse
- 
- 	WARN_ON(args->force && !args->nocreds);
- 
--	err = fuse_req_prep(fm, args, &invalid_mnt_idmap);
-+	err = fuse_fill_creds(fm, args, &invalid_mnt_idmap);
- 	if (err)
- 		return err;
- 
+ 		if (dc->hwss.init_sys_ctx != NULL &&
+ 			dc->vm_pa_config.valid) {
 
 
