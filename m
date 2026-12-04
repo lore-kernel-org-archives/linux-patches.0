@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388660;
-	b=1VFM8BYiQT4WYjsSR0dqoXyVNNqVLoS4Z5gyZJcHctHrMgsNEcV/unmCCtXeHRa2HBXq
-	 0pIgRvss5/Rb8O9beI+zMnV0W+0iT3nxgobGcpHy9/J0Yx5G1Ng7x3l5D//g8lHQkyBLO
-	 e+rky3dQpqiD0Rck6iodam5AxGBbaCfzN9xa22nO7VjVJnaC1EMJwOFS6vE8wmrfkJ3O1
-	 VaS7niFBOq2z/rhC6lxIXT0GnQBYe5kPWyEedmNesSc7m/7OCpashWWx79MlXqKEks4T1
-	 6ruXjCGxfsm4yI4yU3kD4YIOS8GMZWLcmoNhLhGnqI8fJnDAypRS4Fp/YZCBJ6P2lxA==
+	t=1796388662;
+	b=GoJn6FNmChMrKymEo6p3lXZvICw6OZIJ8Ke64fk2ODdlm6g/jxW3vaO/5YQcW12gbVkh
+	 UmKvNiSPP8oa5hjJtF+/GnFcwuHlfYLPeGdIyvLrzbhbmo4c1B3tCb3l+ei7C7DhNp/gY
+	 wo8R/yMN+l0TlWymhNrq9ro2xVLJ9/icbfKPTzOMjf+53BfDuKXmEgbcKCtu4IqAbw6no
+	 yPFD50LqvtMQy3PDK20qTyEEtW59UwQFLKj5TNCZIUe21GYcIsbNzr2qNW7kKpII5fAu5
+	 uiY8Oi7t0EUsNXncNgvVbsPsewmVG8gAFzZisAQ80ywU9/7+YVdg/oI3+tsxE+ZgwQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388660;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388662;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=n/+EfUw9bpgHKhy7kz85Zj7Xgsg4vhaNdzPUyTcmvq8=;
-	b=ZniaJjaDXlcraViA8+ao5bWJpu4ZA00twtO4mY2lF8s/h7SX4gUGqL/sTiMjSDZYFqB7
-	 1dDsHKH6e7UkpDqSXUwAMjMjRv+8YC221cNNtOwWheIU1XcwLTw3mWOLkVYa6d63Za1vD
-	 i5oUZdxxz6VuoKbZU3xtIfnIL3IOSkIPPtLg1p9R55zegUi23yeZEATqd6+tancrAdpqF
-	 /VP8C1f74+C+Q1PeMR5vIsrkO5HlQLh9L0moEXIz5M7UAR/OdAPyVUhNg+Kerl0jlD3Tv
-	 rrqzyZSlDrYZrqZc4JX38Cz3MzPAlrkGBQao3dGN67u8glOyzjZ1u9OrZnA2ff3F6ag==
+	bh=/e2V1v20F9/iHgUxEllvuOpMKYixov4xuTZRrU5NfWE=;
+	b=QQUKNtaA6xTrTdk0dOSm3BjJ8K9jsPx9ZGnwcSPklScufXzVdwQUGRo4ewwnOPtj+p5H
+	 RG9kL4LEMoMXtmDEximT7vAT9Bx3EGpXx+M3SM6vGGr5cYgozd5nf6va4XvTYBsY0EoVW
+	 n7A4K8czLpnke2p/d3+qALweihNgJsUWGFD16dNgftQoDbQZ40aHii1yQ3w6GOFw4icdk
+	 8ci0KUypzQiQQ64WR5vU68b+LWL6XeoU9gZLDpZgtBHVx1RV38Li4esDD787gxZi/ggZh
+	 ztze8LMcO/wHDdrOrSxT86pRwAuVrL9GuYCxCgTZMULp3u/WuiYiVFc/9URrUv2UIWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lJ9Gg+WA;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Qm/lBj2E";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69619606A339;
-	Fri,  4 Dec 2026 12:51:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BFB6606A330;
+	Fri,  4 Dec 2026 12:51:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lJ9Gg+WA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6858B1F00935;
-	Fri,  4 Dec 2026 12:50:59 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Qm/lBj2E
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 190CF1F00A0D;
+	Fri,  4 Dec 2026 12:51:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388659;
-	bh=n/+EfUw9bpgHKhy7kz85Zj7Xgsg4vhaNdzPUyTcmvq8=;
+	s=korg; t=1796388662;
+	bh=/e2V1v20F9/iHgUxEllvuOpMKYixov4xuTZRrU5NfWE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lJ9Gg+WAhs4uc5T9jgg1/NslJ/IOcYUh8P+9scHzSXx20g00sHRdSMsRiCzVQd5Ec
-	 hgRPAA7+aUDQnTmvh3EyumUP97ZPANn4O8xqHrheAy5AlXsyAjgG2q08R32yIaVm2H
-	 zXy8fimrRhzslTI4jNdpG8ylXzvPrUtOjRL6pqNI=
+	b=Qm/lBj2EA4PIcn6slxCJSytCddAIp4Hui9rZXZs9X047+FuuCUf+Lb4hqI9v8xB9m
+	 SSI+5w0QibHa0Qf3rv4g8ygsCkZHlpoeiqGNheqqY9P6/GCWJ3v7DnxzU5f5CeDaCS
+	 y9m7ti9BDu7um3Tts4gJXAQ3+2JXpTdtwoPp5xi8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Anfernee Cao <anferneemelokc5@gmail.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	Ian Ray <ian.ray@gehealthcare.com>,
+	Haibo Chen <haibo.chen@nxp.com>,
 	Ulf Hansson <ulfh@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0703/1059] mmc: sunxi: fix clock and runtime PM leaks on probe failure
-Date: Fri,  4 Dec 2026 19:03:54 +0900
-Message-ID: <20261204100702.185353938@linuxfoundation.org>
+Subject: [PATCH 6.1 0704/1059] mmc: sdhci-esdhc-imx: map unsupported driver type to Type B
+Date: Fri,  4 Dec 2026 19:03:55 +0900
+Message-ID: <20261204100702.213444280@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,98 +70,75 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Anfernee Cao <anferneemelokc5@gmail.com>
+From: Ian Ray <ian.ray@gehealthcare.com>
 
-[ Upstream commit e35e360bd66898a977c296ab71fe4bae17ddceb7 ]
+[ Upstream commit d35d93c2902592a84347a15deac4d67a323694c9 ]
 
-sunxi_mmc_resource_request() enables the bus, card, output and sample
-clocks before returning. Several failure paths later in
-sunxi_mmc_probe() leave them running:
+Since commit 5a52c5701a67 ("mmc: core: Fix host controller programming
+for fixed driver type"), the eMMC driver strength is passed directly to
+mmc_set_driver_type(), which propagates the value through ios.drv_type
+all the way to sdhci_set_ios().  For value 4, SDHCI correctly warns:
 
- - If devm_request_threaded_irq() fails, the clocks enabled by
-   sunxi_mmc_enable() are never disabled.
- - If dma_alloc_coherent(), mmc_of_parse() or sunxi_mmc_init_host()
-   fails, probe only frees the DMA buffer and the mmc_host.
- - If mmc_add_host() fails, runtime PM has already been enabled, but
-   pm_runtime_disable() is never called.
+  mmc2: invalid driver type, default to driver type B
 
-Besides leaking the clocks, this leaves the clock enable counts
-unbalanced, so a reprobe (for example after -EPROBE_DEFER) calls
-clk_prepare_enable() on the same clocks again.
+The host driver type has no effect on this controller: esdhc_writew_le()
+never programs the driver-type field of SDHCI_HOST_CONTROL2.  Hook
+set_ios() and force drv_type to the always-valid Type B, so that SDHCI
+never sees an unsupported value.
 
-Disable the IRQ and the clocks in the probe error path, and disable
-runtime PM on the mmc_add_host() failure path. Also handle a failure of
-devm_request_threaded_irq() in sunxi_mmc_resource_request().
+Tested on i.MX8MP (usdhc3, eMMC in HS400) with
+`fixed-emmc-driver-type = <4>`: the warning is gone and the HS_TIMING
+register contains 0x43 as expected.
 
-Tested with QEMU's orangepi-pc machine: with forced sunxi_mmc_init_host()
-and mmc_add_host() failures the MMC clocks stay disabled in clk_summary,
-and a normal probe with an emulated SD card still works.
-
-This issue was found by manual code inspection.
-
-Fixes: 3cbcb16095f9 ("mmc: sunxi: Add driver for SD/MMC hosts found on Allwinner sunxi SoCs")
-Fixes: 9a8e1e8cc2c0 ("mmc: sunxi: Add runtime_pm support")
-Cc: stable@vger.kernel.org # v4.18+
-Signed-off-by: Anfernee Cao <anferneemelokc5@gmail.com>
+Fixes: 5a52c5701a67 ("mmc: core: Fix host controller programming for fixed driver type")
+Link: https://lore.kernel.org/all/20260926122908.866-1-ian.ray@gehealthcare.com/
+Cc: stable@vger.kernel.org
+Suggested-by: Adrian Hunter <adrian.hunter@intel.com>
+Signed-off-by: Ian Ray <ian.ray@gehealthcare.com>
+Acked-by: Adrian Hunter <adrian.hunter@intel.com>
+Reviewed-by: Haibo Chen <haibo.chen@nxp.com>
 Signed-off-by: Ulf Hansson <ulfh@kernel.org>
-[ sashal: Changed the dma_alloc_coherent() failure goto to error_disable_mmc, keeping the older dev_err()/ret = -ENOMEM code instead of upstream's dev_err_probe() form. ]
+[ sashal: Hunks were placed by hand with different context: the new set_ios function goes before esdhc_reset_tuning() (no usdhc_init_card() here), and the probe hook goes after the usdhc execute_tuning setup. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/mmc/host/sunxi-mmc.c | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
+ drivers/mmc/host/sdhci-esdhc-imx.c | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
-diff --git a/drivers/mmc/host/sunxi-mmc.c b/drivers/mmc/host/sunxi-mmc.c
-index e7f3240a53d87..0105654ec6c83 100644
---- a/drivers/mmc/host/sunxi-mmc.c
-+++ b/drivers/mmc/host/sunxi-mmc.c
-@@ -1355,8 +1355,13 @@ static int sunxi_mmc_resource_request(struct sunxi_mmc_host *host,
- 		goto error_disable_mmc;
- 	}
+diff --git a/drivers/mmc/host/sdhci-esdhc-imx.c b/drivers/mmc/host/sdhci-esdhc-imx.c
+index 3c7b32c0d3f3f..39d0799c563ec 100644
+--- a/drivers/mmc/host/sdhci-esdhc-imx.c
++++ b/drivers/mmc/host/sdhci-esdhc-imx.c
+@@ -1198,6 +1198,20 @@ static void esdhc_set_strobe_dll(struct sdhci_host *host)
+ 		"warning! HS400 strobe DLL status REF/SLV not lock in 50us, STROBE DLL status is %x!\n", v);
+ }
  
--	return devm_request_threaded_irq(&pdev->dev, host->irq, sunxi_mmc_irq,
--			sunxi_mmc_handle_manual_stop, 0, "sunxi-mmc", host);
-+	ret = devm_request_threaded_irq(&pdev->dev, host->irq, sunxi_mmc_irq,
-+					sunxi_mmc_handle_manual_stop, 0,
-+					"sunxi-mmc", host);
-+	if (ret)
-+		goto error_disable_mmc;
++static void sdhci_esdhc_imx_set_ios(struct mmc_host *mmc, struct mmc_ios *ios)
++{
++	/*
++	 * This controller has no driver-type control: esdhc_writew_le()
++	 * discards the driver-type field when writing SDHCI_HOST_CONTROL2.
++	 * The programmed value is therefore irrelevant, but SDHCI rejects
++	 * non-SD values such as 4 (eMMC 40 ohm, from fixed-emmc-driver-type).
++	 * Force an always-valid Type B.
++	 */
++	ios->drv_type = MMC_SET_DRIVER_TYPE_B;
 +
-+	return 0;
- 
- error_disable_mmc:
- 	sunxi_mmc_disable(host);
-@@ -1390,7 +1395,7 @@ static int sunxi_mmc_probe(struct platform_device *pdev)
- 	if (!host->sg_cpu) {
- 		dev_err(&pdev->dev, "Failed to allocate DMA descriptor mem\n");
- 		ret = -ENOMEM;
--		goto error_free_host;
-+		goto error_disable_mmc;
++	sdhci_set_ios(mmc, ios);
++}
++
+ static void esdhc_reset_tuning(struct sdhci_host *host)
+ {
+ 	struct sdhci_pltfm_host *pltfm_host = sdhci_priv(host);
+@@ -1674,6 +1688,9 @@ static int sdhci_esdhc_imx_probe(struct platform_device *pdev)
+ 		host->mmc_host_ops.execute_tuning = usdhc_execute_tuning;
  	}
  
- 	if (host->cfg->ccu_has_timings_switch) {
-@@ -1471,7 +1476,7 @@ static int sunxi_mmc_probe(struct platform_device *pdev)
- 
- 	ret = mmc_add_host(mmc);
- 	if (ret)
--		goto error_free_dma;
-+		goto error_disable_rpm;
- 
- 	dev_info(&pdev->dev, "initialized, max. request size: %u KB%s\n",
- 		 mmc->max_req_size >> 10,
-@@ -1479,8 +1484,13 @@ static int sunxi_mmc_probe(struct platform_device *pdev)
- 
- 	return 0;
- 
-+error_disable_rpm:
-+	pm_runtime_disable(&pdev->dev);
- error_free_dma:
- 	dma_free_coherent(&pdev->dev, PAGE_SIZE, host->sg_cpu, host->sg_dma);
-+error_disable_mmc:
-+	disable_irq(host->irq);
-+	sunxi_mmc_disable(host);
- error_free_host:
- 	mmc_free_host(mmc);
- 	return ret;
++	/* No SDHCI driver type control */
++	host->mmc_host_ops.set_ios = sdhci_esdhc_imx_set_ios;
++
+ 	if (imx_data->socdata->flags & ESDHC_FLAG_MAN_TUNING)
+ 		sdhci_esdhc_ops.platform_execute_tuning =
+ 					esdhc_executing_tuning;
 -- 
 2.53.0
 
