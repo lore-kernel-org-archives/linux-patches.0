@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383409;
-	b=jcTB6mUgbTMn1kNeyHKqWdDk7WzNpXx6Rk/4qF9Wi1AfNIaJWcpLOOTOvNDZufakMkuK
-	 QN/gbP3a7ZzGjOt8+hpd7sB6SQ85I+U1bHH/8RSWj/1vHpU42jL66A11CRHIDnoxKoMvo
-	 H4YxIsu/MsCTWDW4M4hnzd6toGGiKjBMaKVMMeYF7742tCIMg+cP82AqP2Gr9fU1Zo0u2
-	 g2iTjwqKq2GvJ8thQ1ZfuN2o65qKvr6XF9oyMHs0wn2Fv6pAoFh+cFWg/tlvUwGtrzvDD
-	 KdEZjLIqMlk2ZapKkqzmm52TAgtPBtgVawItv2Bo+UJzaGMbrKT57a55n6+J9bGeROQ==
+	t=1796383412;
+	b=nGgVqhlHhFG9KQ2fcrp9VyAf5iCqRRtVpS8rTN7Vcv91+UY9byQLooEw7gyZBnKxdusv
+	 mpAOjvcHiH2piOKydgvLam4PVmwEhJttMrKtptxy17BLwDSZM4uL28O2nTaeL0SFuUoli
+	 jtFbBO9y00g/wSK/9MWjTHlIS5x5Uq5Jk9KAGD3vE3Do2YdcZm7vHb5QZGr+nxbu62Ixq
+	 9iKyaZGUTCc5+AeZZ48nBkF5SNRxtvlebRVIOyNq1HDeg2gbGBVWbojUfCfm+bK8NLUvl
+	 qWHXFMierlXm1WPFZuMcuTPZgZzMgFvlQ5uqrY7pfIHO9USt2v0Va1AUCIy8GLSCeFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383409;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383412;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=vKDgrJiIPR5z5DO1xa4T4XPcqkSJzRH0PfROaHEzB2Y=;
-	b=ywf8Yn2h6NcqjAystMqVT8eGgrFjbNUws6qA2E4d8B6s1aaJLV9KcDs7mMAuCGSLqtrG
-	 fysJIHwWKseqzeX0PlMxFRLbXWgHm9I41WEh5Bo9pioq87RGAnUxae5EAvp7IPNSFZykK
-	 iqA6d8MagLfhHvWxzWqDxBA8A2pqstCI/bj/6wVKyjoaAFAblO82sr+sFiZVMcjRILLzw
-	 cpbvgX8ezRHdYwwwqPg6atIh/Ps8dCSumTvhD2Ozy9eSZZhWU3ZypD4BaAnqn+xfFA1/w
-	 g8YidaDTiCC8dy3ggR1w+nuQB9QQHXRs80ZKg57uHfuYqjtcC7T7ngdikY0monnk9cA==
+	bh=HQ9uz5nmljrufUWM4XWwr+2d/niSyJMESSV7C7GG74Q=;
+	b=EOQWr5Fn5mhvCGe/b7v0gnYdsx9o+A1EwL1gQGKpCq04X93BvJA97IDQgXwAw3ClVqlb
+	 EA/s2p8xaPkFA1hwpdOdnCdlLLhzE7Ken93K3O9Su2+KjdwwfDQNzDXi5O65Tooyr03Cd
+	 Ku2ANloM9DK37yMf/AH5RjG9O6lKsC8r0XDxEgFrce0wULcJ4/lCusdLJ9LRN+jCtpiQR
+	 qNi/RADyxynSMjSzKRLkDke9bsXaKj62z0S4wVkiBtxcEYatFiY9Z/MwK8HmVRWqkJ3T3
+	 SR5uNT/3mkLPZOmggfaD0ta2gu2KF1AxPEYhiv+Hh2GJ10epkvGNYbFiyhf3qDPd3xw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IVOMqiEf;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BzF9Buj1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D946F606A32F;
-	Fri,  4 Dec 2026 11:23:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41D90606A334;
+	Fri,  4 Dec 2026 11:23:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IVOMqiEf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50AD51F000C2;
-	Fri,  4 Dec 2026 11:23:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BzF9Buj1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD8951F0092C;
+	Fri,  4 Dec 2026 11:23:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383409;
-	bh=vKDgrJiIPR5z5DO1xa4T4XPcqkSJzRH0PfROaHEzB2Y=;
+	s=korg; t=1796383412;
+	bh=HQ9uz5nmljrufUWM4XWwr+2d/niSyJMESSV7C7GG74Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IVOMqiEfsi+konyb6+HNZJMYm06albOuktmKm/62xVPq3FqI5BMtqr/ADZy61cB4l
-	 PIei+bts2B/lQX/xaZMxsT/cBWY+hVLP1osAj/VNynRZxN52lU4Y/kIuM9/3mu1nUC
-	 n0c2YmuEram4KyaEiS+tuKipL3PA8mzkDidDXXjE=
+	b=BzF9Buj1AMYmS35qgxJN+URUmn6pFHyluiC6Pvz8hMoAvKxp4apQl2LzbtzmEgVuG
+	 vz4BTZNbyIwRL++iRqCVK4OOWOnil3qHSxQ070LHAf3HxFUJt5sSikz7iz7xLLsiwl
+	 vQ2x4KWTDjv3pWmMuKF21fPWazqQPb5o+C8LNCxg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Shunbo Shi <shishunbo@cmss.chinamobile.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 214/555] usb: gadget: f_hid: fix race between userspace report update and GET_REPORT response
-Date: Fri,  4 Dec 2026 19:04:17 +0900
-Message-ID: <20261204100617.035380901@linuxfoundation.org>
+Subject: [PATCH 6.12 179/555] s390/cert_store: Fix potential use-after-free caused by find_cs_keyring()
+Date: Fri,  4 Dec 2026 19:03:42 +0900
+Message-ID: <20261204100615.005627476@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -67,118 +69,69 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Shunbo Shi <shishunbo@cmss.chinamobile.com>
+From: Heiko Carstens <hca@linux.ibm.com>
 
-[ Upstream commit 07ec204e8aecbfee425008832b18d5d720daca6d ]
+[ Upstream commit 92d377a611766f6ab7b9a63a530aa7bbd434abbb ]
 
-The GET_REPORT response is served by pointing get_req->buf at the
-data[] array of a report_list entry and calling usb_ep_queue().
-The request completes asynchronously, so the controller may still
-be reading the entry's buffer after get_report_workqueue_handler()
-drops get_report_spinlock.
+find_cs_keyring() drops the refcount of cs_keyring before returning it.
+Which means that callers operate on potentially already freed memory.
 
-At the same time, userspace can update that same entry via the
-GADGET_HID_WRITE_GET_REPORT ioctl: f_hidg_get_report() copies new
-report data into the entry while holding the spinlock, but the
-transfer reading the entry is not serialized against that update
-(the lock was already released by the work handler).
+Let find_cs_keyring() return cs_keyring with a reference. Since
+cleanup_cs_keys() now performs a balanced put via find_cs_keyring(),
+remove the separate cleanup_cs_keyring error label in fill_cs_keyring()
+and drop the reference unconditionally instead.
 
-The result is that the host can receive a GET_REPORT response that
-mixes bytes of the old and the new report (a torn write), with no
-memory-safety violation but corrupted report data on the wire.
-
-Serve the response from a dedicated buffer allocated once in
-hidg_alloc() and freed in hidg_release().
-
-This also removes the now unused get_report member from struct
-f_hidg.
-
-Fixes: a139c98f760e ("USB: gadget: f_hid: Add GET_REPORT via userspace IOCTL")
-Signed-off-by: Shunbo Shi <shishunbo@cmss.chinamobile.com>
-Link: https://patch.msgid.link/20261117125051.5646-3-shishunbo@cmss.chinamobile.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Fixes: 8cf57d7217c3 ("s390: add support for user-defined certificates")
+Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
+Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
+Signed-off-by: Alexander Gordeev <agordeev@linux.ibm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/usb/gadget/function/f_hid.c | 29 +++++++++++++++++++++++++----
- 1 file changed, 25 insertions(+), 4 deletions(-)
+ arch/s390/kernel/cert_store.c | 16 +++++-----------
+ 1 file changed, 5 insertions(+), 11 deletions(-)
 
-diff --git a/drivers/usb/gadget/function/f_hid.c b/drivers/usb/gadget/function/f_hid.c
-index c48496efc2a30..e3b88af534856 100644
---- a/drivers/usb/gadget/function/f_hid.c
-+++ b/drivers/usb/gadget/function/f_hid.c
-@@ -91,7 +91,7 @@ struct f_hidg {
- 
- 	/* get report */
- 	struct usb_request		*get_req;
--	struct usb_hidg_report		get_report;
-+	void				*get_req_buf;
- 	bool				get_report_returned;
- 	int				get_report_req_report_id;
- 	int				get_report_req_report_length;
-@@ -125,6 +125,7 @@ static void hidg_release(struct device *dev)
- 		kfree(entry);
- 	}
- 
-+	kfree(hidg->get_req_buf);
- 	kfree(hidg->report_desc);
- 	kfree(hidg->set_report_buf);
- 	kfree(hidg);
-@@ -602,7 +603,7 @@ static void get_report_workqueue_handler(struct work_struct *work)
- 	ptr = f_hidg_search_for_report(hidg, hidg->get_report_req_report_id);
- 	if (ptr && !ptr->report_data.userspace_req) {
- 		/* Report exists in list and it is to be used for immediate response */
--		req->buf = ptr->report_data.data;
-+		memcpy(req->buf, ptr->report_data.data, req->length);
- 		status = usb_ep_queue(cdev->gadget->ep0, req, GFP_ATOMIC);
- 		hidg->get_report_returned = true;
- 		spin_unlock_irqrestore(&hidg->get_report_spinlock, flags);
-@@ -637,10 +638,9 @@ static void get_report_workqueue_handler(struct work_struct *work)
- 			 * Either get an updated response just serviced by userspace
- 			 * or send the latest response in the list
- 			 */
--			req->buf = ptr->report_data.data;
-+			memcpy(req->buf, ptr->report_data.data, req->length);
- 		} else {
- 			/* If there are no prevoiusly sent reports send empty report */
--			req->buf = hidg->get_report.data;
- 			memset(req->buf, 0x0, req->length);
- 		}
- 
-@@ -1176,6 +1176,15 @@ static int hidg_bind(struct usb_configuration *c, struct usb_function *f)
- 	if (!hidg->get_req)
- 		return -ENOMEM;
- 
-+	/*
-+	 * The GET_REPORT response is served from a dedicated buffer
-+	 * (allocated in hidg_alloc()), not from the report_list
-+	 * entries: userspace may update an entry while the controller
-+	 * is still reading the previous response, which would corrupt
-+	 * the data on the wire.
-+	 */
-+	hidg->get_req->buf = hidg->get_req_buf;
+diff --git a/arch/s390/kernel/cert_store.c b/arch/s390/kernel/cert_store.c
+index f8e41c488eedd..11a587a40b283 100644
+--- a/arch/s390/kernel/cert_store.c
++++ b/arch/s390/kernel/cert_store.c
+@@ -360,17 +360,13 @@ static struct key *find_cs_keyring(void)
+ 	cs_keyring_ref = keyring_search(make_key_ref(get_user_session_keyring(), true),
+ 					&key_type_keyring, CERT_STORE_KEYRING_NAME,
+ 					false);
+-	if (!IS_ERR(cs_keyring_ref)) {
+-		cs_keyring = key_ref_to_ptr(cs_keyring_ref);
+-		key_ref_put(cs_keyring_ref);
+-		goto found;
+-	}
++	if (!IS_ERR(cs_keyring_ref))
++		return key_ref_to_ptr(cs_keyring_ref);
 +
- 	hidg->get_req->zero = 0;
- 	hidg->get_req->complete = hidg_get_report_complete;
- 	hidg->get_req->context = hidg;
-@@ -1587,6 +1596,18 @@ static struct usb_function *hidg_alloc(struct usb_function_instance *fi)
- 	}
- 	hidg->use_out_ep = !opts->no_out_endpoint;
+ 	/* Search default locations: thread, process, session keyrings */
+ 	cs_keyring = request_key(&key_type_keyring, CERT_STORE_KEYRING_NAME, NULL);
+ 	if (IS_ERR(cs_keyring))
+ 		return NULL;
+-	key_put(cs_keyring);
+-found:
+ 	return cs_keyring;
+ }
  
-+	/*
-+	 * Dedicated buffer for GET_REPORT responses, allocated once for
-+	 * the whole lifetime of this function instance: hidg_release()
-+	 * is the only safe free point, as it runs after all USB
-+	 * activity has ceased and all file references are gone.
-+	 */
-+	hidg->get_req_buf = kmalloc(MAX_REPORT_LENGTH, GFP_KERNEL);
-+	if (!hidg->get_req_buf) {
-+		ret = -ENOMEM;
-+		goto err_put_device;
-+	}
-+
- 	++opts->refcnt;
- 	mutex_unlock(&opts->lock);
+@@ -713,14 +709,12 @@ static int fill_cs_keyring(void)
+ 		goto cleanup_keys;
  
+ 	rc = add_certificates_to_keyring(vcssb, cs_keyring);
++	key_put(cs_keyring);
+ 	if (rc)
+-		goto cleanup_cs_keyring;
++		goto cleanup_keys;
+ 
+-	key_put(cs_keyring);
+ 	goto out;
+ 
+-cleanup_cs_keyring:
+-	key_put(cs_keyring);
+ cleanup_keys:
+ 	cleanup_cs_keys();
+ out:
 -- 
 2.53.0
 
