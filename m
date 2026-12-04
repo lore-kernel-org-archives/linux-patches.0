@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384830;
-	b=Hz9nyhSmm5BBJtJ4Z3LWDVlNdR6NO6AW+eqh0GxzyDsqAuGXUrpDxOv0BcVwpKfr1KXH
-	 FPKojlgjRrPZnc1AGTvqTY9cR94Zq1fVEeF3UO8nIhAH2OwzYSykvXEpKzBYva/Y/i3k4
-	 Rb1BCKXFPTjOBrguL+xrWpF85t8H545nEz3/TtJ4OtHjZhM6Z3JgLAnmdvDWPP1bgVkjp
-	 /MMnqTaNFnEgJyPqRAXGRC8yNCD/woUuXY5PF2tPS37A5Muk7CMMKhEq910hmcfN0Jl/d
-	 pAEaFuDrpCzMsVXnACFjzoLqsCrTyZTAGv8duErri7T0aelBdU2ga85dKFkEJ/CpPpg==
+	t=1796384832;
+	b=WS0paJx/ZAglXsRaRaZ4wHRxxMh8zNHngo9xNX3G0v9ph1Y+q9//6wFjxWO7oZarwKfM
+	 MBFa59fGPuPj0ZCAh43t1faocOu6CAq4AOyhNqL0pb855CyG8GXfKXsFH0xbZhk+m7rz0
+	 h9JedKLb3xfk7LlprgThpzqPB3MfjjwpsobM8euIRXSymPd5KvRm3sqydpRENl4/hD2DW
+	 /3vxrhhkhkIHlYNG05ldKCkUs9wwofqPeVw53lNxgYTYaNRtJG0TQzkI1qJXXTyaZKCX2
+	 oCyukKrWLUNbK+FtqPh04Dotnl62y1S8HUf79dQsLZi0JvL5mBK+N2zX4hW/BUt1yBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384830;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384832;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=yavqrEs4+oPUcYQjhscY+ZRCH4xZ4ywFOHGGDOCPlrA=;
-	b=eOYKMSk7npwUVd1ubWgda9R8KqV2UHflWE6i0YM9pATbx0Jy061VPXZFMB0iRCfLziIp
-	 ejrkN550W0KUnmAD1UcBhiNVRlZ26JC4+WwsDhg7ul1Ko3JhEyfD+cxQ57o3DSw2XcOJy
-	 DYb1ZS7+YxFPkHmraHIdlIc23lCiXzDR7hdVzYp3CIecIj+FtQ7jfmbobiFJWD2yZAIfd
-	 HGcTbbo4r7HxZYObdfz0MB+cvCk7z360vjs3FIhvQ1jCtCcEeCALBQaMTLQHxWoQ5ZLho
-	 I1zAPUziz+paEBAk5HP6o+3e4KPpwKfcxm8Z3iLot/j5y9AzWkpGmqbstab27F3NR9w==
+	bh=bMPDi1v4rxpZYZ7LH65FF2iJBP2V51UBf5PD+jlRo64=;
+	b=mDW1lzoU8Bv8TVP5QOisIjriZMvz/KKI5pR+H7BlzHOy382EbO7cwio/UCZoApihaWhe
+	 OnwRSKhGCe/zJuxqFDTX6FW/6kpfwCKLcmqQdWer0HB2FLjjN97v5HYMTFAI0APirP/XC
+	 sivvvfBTQRr/qWfEHHpPkbBRQ232xzUgdMN58u/wu2KvwAcKXcXDJAG2x6AOj96qES+HV
+	 Ao70US+lscJbB5ZgdTjQ5vEIdgtMNuw+LzSPssvS0ZC9dBpR6hRdD7FE92NgJX61zsIh0
+	 W6fPkaGYp3tVNUnsWfwN88sixPcFHcOjjLmM6oGk3zj89s2aOzE2B9xHVrAOvumlzCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IkDXGmNj;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=b9q3IAi+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 371B5606A322;
-	Fri,  4 Dec 2026 11:47:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8941F606A322;
+	Fri,  4 Dec 2026 11:47:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IkDXGmNj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3AC31F00897;
-	Fri,  4 Dec 2026 11:47:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=b9q3IAi+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F165F1F000C2;
+	Fri,  4 Dec 2026 11:47:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384830;
-	bh=yavqrEs4+oPUcYQjhscY+ZRCH4xZ4ywFOHGGDOCPlrA=;
+	s=korg; t=1796384832;
+	bh=bMPDi1v4rxpZYZ7LH65FF2iJBP2V51UBf5PD+jlRo64=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IkDXGmNj9+Lda1gp7MJAbKSjkZ9hQD5l8JcA9R4JBTPAf205Wknb6iHvPZ/AxANew
-	 m0Y6BsIDZQ6JFfK4SGTpwwLVtbDNK1OVW2DFGAedB2nBo/9ZR/jnx9UPxsu1XNVfkW
-	 8J3IvQi23qMifrkNxU+wO/N5DdQmctefinT4OF0o=
+	b=b9q3IAi+30VDDAi4KSuVjpqiIN7MiMiyeEC2sh1EFL4xCn/IV0BYhs27Kco2gxTHp
+	 J08GAZiZqPIv2Y43xzmA7N6NumBLZJ3WAxkGROKIH19YQnA8xFKEKkoUvZ+2cJlQ+3
+	 VEFnrHuB+sDHjdaGyiYRbXBfYBPJiCP5GmFhZLfM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
-	Rameshkumar Sundaram <rameshkumar.sundaram@oss.qualcomm.com>,
-	Jeff Johnson <jeff.johnson@oss.qualcomm.com>,
+	Luca Weiss <luca.weiss@fairphone.com>,
+	Abel Vesa <abel.vesa@oss.qualcomm.com>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Bjorn Andersson <andersson@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0311/1167] wifi: ath12k: fix truncated TX buffer DMA address in MSDU ext descriptor
-Date: Fri,  4 Dec 2026 18:55:38 +0900
-Message-ID: <20261204100710.119460198@linuxfoundation.org>
+Subject: [PATCH 6.6 0312/1167] arm64: dts: qcom: sm7225-fairphone-fp4: Disable PMK8350 PON
+Date: Fri,  4 Dec 2026 18:55:39 +0900
+Message-ID: <20261204100710.144904898@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,47 +70,41 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Baochen Qiang <baochen.qiang@oss.qualcomm.com>
+From: Luca Weiss <luca.weiss@fairphone.com>
 
-[ Upstream commit 979ecb88ed3528e08dd7f87b90b029374226ca84 ]
+[ Upstream commit 5c088a33e3a9bb236c475b7230df275fc1e51eda ]
 
-ath12k_wifi7_hal_tx_cmd_ext_desc_setup() programs the low 32 bits of the
-TX buffer physical address into HAL_TX_MSDU_EXT_INFO0_BUF_PTR_LO but
-hardcodes the high bits field HAL_TX_MSDU_EXT_INFO1_BUF_PTR_HI to 0x0.
+Two PMICs on this phone have a PON block, the PM6350 and PMK8350. Only
+one should be enabled at one time, so disable PMK8350 PON and keep the
+PM6350 PON.
 
-dma_addr_t is 64-bit on platforms with CONFIG_ARCH_DMA_ADDR_T_64BIT, so
-whenever a TX buffer is mapped above the 4 GB boundary the upper bits of
-paddr are dropped and the firmware is handed a truncated address,
-leading to potential TX failures.
-
-Write the upper bits of paddr into BUF_PTR_HI to fix this issue.
-
-Issue found during code review, compile tested only.
-
-Fixes: d889913205cf ("wifi: ath12k: driver for Qualcomm Wi-Fi 7 devices")
-Signed-off-by: Baochen Qiang <baochen.qiang@oss.qualcomm.com>
-Reviewed-by: Rameshkumar Sundaram <rameshkumar.sundaram@oss.qualcomm.com>
-Link: https://patch.msgid.link/20260818-ath12k-truncated-tx-dma-addr-v1-1-ead978969371@oss.qualcomm.com
-Signed-off-by: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
-[ sashal: Applied the one-line upstream change to dp_tx.c at the pre-rename location, with the function named ath12k_hal_tx_cmd_ext_desc_setup(), since the wifi7 subdirectory and its function prefix don't exist here. ]
+Fixes: 582e7c1026fa ("arm64: dts: qcom: sm7225-fairphone-fp4: Add pmk8350 PMIC")
+Signed-off-by: Luca Weiss <luca.weiss@fairphone.com>
+Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Link: https://lore.kernel.org/r/20260901-fp4-pmk8350-pon-v1-1-e05937e9c860@fairphone.com
+Signed-off-by: Bjorn Andersson <andersson@kernel.org>
+[ sashal: Added the &pmk8350_pon disable override by hand before &pmk8350_rtc, since the board file here lacks the upstream USB, PM8008 and thermal context lines. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/wireless/ath/ath12k/dp_tx.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ arch/arm64/boot/dts/qcom/sm7225-fairphone-fp4.dts | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/drivers/net/wireless/ath/ath12k/dp_tx.c b/drivers/net/wireless/ath/ath12k/dp_tx.c
-index cd5cc64ed541a..ccf78073decd7 100644
---- a/drivers/net/wireless/ath/ath12k/dp_tx.c
-+++ b/drivers/net/wireless/ath/ath12k/dp_tx.c
-@@ -111,7 +111,7 @@ static void ath12k_hal_tx_cmd_ext_desc_setup(struct ath12k_base *ab,
- {
- 	tcl_ext_cmd->info0 = le32_encode_bits(ti->paddr,
- 					      HAL_TX_MSDU_EXT_INFO0_BUF_PTR_LO);
--	tcl_ext_cmd->info1 = le32_encode_bits(0x0,
-+	tcl_ext_cmd->info1 = le32_encode_bits((u64)ti->paddr >> HAL_ADDR_MSB_REG_SHIFT,
- 					      HAL_TX_MSDU_EXT_INFO1_BUF_PTR_HI) |
- 			       le32_encode_bits(ti->data_len,
- 						HAL_TX_MSDU_EXT_INFO1_BUF_LEN);
+diff --git a/arch/arm64/boot/dts/qcom/sm7225-fairphone-fp4.dts b/arch/arm64/boot/dts/qcom/sm7225-fairphone-fp4.dts
+index 2c6f37864a5de..fccbb05efb1f7 100644
+--- a/arch/arm64/boot/dts/qcom/sm7225-fairphone-fp4.dts
++++ b/arch/arm64/boot/dts/qcom/sm7225-fairphone-fp4.dts
+@@ -511,6 +511,10 @@ conn-therm@1 {
+ 	};
+ };
+ 
++&pmk8350_pon {
++	status = "disabled";
++};
++
+ &pmk8350_rtc {
+ 	status = "okay";
+ };
 -- 
 2.53.0
 
