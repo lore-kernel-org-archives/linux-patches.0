@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382784;
-	b=xvvkOAyCgSX7capVufLeFp3CqE02diDH8kwbFLGXi594ZTMJFWKf2Ys4TLGuEUw2sUXR
-	 t3C10s+/5iHwQBMgDgBy5K3w1yyaRSVAhEZRix1h45A0XCkclatmEtZt9JnO0Yi2ukUYt
-	 FBU4I1zC1nYdsDW84ecPqE+yjGp0ApGJsxgcyij9dKyGkAShdrAY6r9LodtZFpvsPOyPd
-	 DXf2NL017Siqu+csikpFw0XCaoIt8AlD+WQcCCybZ9xWkveYOqzth3KoJhRklLBziKsKy
-	 GNDa2rJ30rZXqKiPBt1+CHUghEYcfa8y2V5FsFqXKPc1urNPibUAJooUUWcLgKgcxpw==
+	t=1796382787;
+	b=txetdlOu2NQP9/w3oBCD7mmqhZS4RuExiO8c9DzjNjhHnO5CbYv9ufBRdnYgStY9wWa4
+	 KYG9B1AIRJemZNi/v9Wxiu1aAXLS/p3i1dJxBOuS5HNNoJG9fYUsea4WzIrnq/ZFadcL7
+	 V2eobQB5S2IzBehcjXfs9uKEzTkwPE57+oFOjtrGNuq6gqVcq/RZEU9O2+k96pYMywPav
+	 4+vj3YQL/j2kXpTleFvFvdM4aJV/HS64aAp2QVE0pYdjM6XORSACodQCWf5K3OTZl27Ss
+	 8KUF3nzpppt8biKqZjNb+mnm4kxqWG8RFXgkQy0RkttXZ7O15mzf+LrQfQp/Miwyu7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382784;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382787;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=6BIakyG9Frm+s2DeiMj3vSch0aFccfy/RDQ8pOpefho=;
-	b=G1X6D6x121abvCJ4RM8GoozfKDo+T7H+JiWYmXWHwuNk7fRwa5hcexaXRFRgxrhZ5FnK
-	 YfLozONV581s8MyQo1Rssv3i+rNKRO/yroMBNtV4VNsBjJ/leaUkwuZFNgroE4E09h0cY
-	 uPkaM7/ozY4UCsZ/mpDu8cMx3uxQTGSZ+cM/vkoxSzlKu+wWF9EMM5SMKMxVnBYzjxMYf
-	 mAU3MxBhzFY/XpqIOtUjdslUe9VQLk5qDzBCqQcbtXmikmLaOPx4YZfUEv4KXVaA8BzHt
-	 n8RAgjTpwBAHFMXIV5Kutul39POKXDGfE6lkKe9btGLC7vC5gNUFtw02mUpOFHS80HA==
+	bh=zJngz7NiaxmOVaWlrJcXpSsF2llm2UC4ZpyFAPO/uWc=;
+	b=dy75x1wRkWL17g92Vvbeb8rnqRvdQcy22fNW6q2IweDMvT3Boj55rhluEAo7KVP9p/u/
+	 cmo3TGqYDQEeMFjUOy8GCsq6qwFjIIe7mwMgXa+i4r32s+wCclCEzPXcshi6CWlcfWILh
+	 DT0sma29e6nkSAUk5e5mo2ODiSYHTw0BOrNTbUrI7OKguEVzhnWGwJu5eL3No9zutXOOk
+	 tKShhSR1z2fpAk7XGIGUQ+Zn2AEWXZQr/bOsY5NFs7CQSmlWNXQ3W39UZriTKRyBvmg3h
+	 qt6ZHk9Q/bXLuYF5Ds6ZjoJiHX1lpxurBIPRWKg9ORVMcySztnK2xzZIbeF/cO5e5gg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=P0wVKes5;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cOfDETDJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71C96606A322;
-	Fri,  4 Dec 2026 11:13:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AC50606A322;
+	Fri,  4 Dec 2026 11:13:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=P0wVKes5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC3C81F000CE;
-	Fri,  4 Dec 2026 11:13:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cOfDETDJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DD721F000CE;
+	Fri,  4 Dec 2026 11:13:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382784;
-	bh=6BIakyG9Frm+s2DeiMj3vSch0aFccfy/RDQ8pOpefho=;
+	s=korg; t=1796382786;
+	bh=zJngz7NiaxmOVaWlrJcXpSsF2llm2UC4ZpyFAPO/uWc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=P0wVKes57hvax3W8tC+99ohostVUtu50FBPX95zSTj9if2IgJf/lwzl2KE3EkAQff
-	 TzrlVrU8VGO+WOjXJvXz83Tt7B/Y5H3qD/VMKC7ELBQ81CKhwyi9IjSbkGK4ugVSWF
-	 LpxyAOfimhdugXeE+dqXZZl5ITvwoIS+hCFSuhuo=
+	b=cOfDETDJIgqv7IHWb6fbPfTI3xEG07G+c2RnP7p2mdqox5m64/tcW2ChEkj0yfMMw
+	 dCq1xKiKVly9Z1fupYtIkruEUZksONHqsZCTeUNrbWwHIInNdKuXUNmHVQTarVbfaR
+	 Y+ymVzVhKWQdTRroh+BCSXAsadPGubEI3zYbss2Y=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Bernard Pidoux <bernard.f6bvp@gmail.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 600/703] mkiss: leave the escaped state on any byte after FESC
-Date: Fri,  4 Dec 2026 19:08:19 +0900
-Message-ID: <20261204100643.721613436@linuxfoundation.org>
+	Sashiko <sashiko-bot@kernel.org>,
+	koraynilay <koray.fra@gmail.com>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Paulo Alcantara <pc@manguebit.org>
+Subject: [PATCH 6.18 583/703] smb: client: fix times assignments in cifs_posix_to_fattr()
+Date: Fri,  4 Dec 2026 19:08:02 +0900
+Message-ID: <20261204100643.265737305@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -67,58 +69,110 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Bernard Pidoux <bernard.f6bvp@gmail.com>
+From: koraynilay <koray.fra@gmail.com>
 
-kiss_unesc() sets AXF_ESCAPE on FESC and clears it only on TFEND,
-TFESC or FEND. When FESC is followed by any other byte, that byte is
-stored and the escaped state stays set. The next TFEND (0xDC) or TFESC
-(0xDD) byte of plain data in the same frame is then taken as escaped
-and stored as FEND (0xC0) or FESC (0xDB): the frame is delivered with
-a wrong byte.
+commit 8b456f136a76a29fee8d36934740cb7f7fb5c837 upstream.
 
-KISS gives no meaning to FESC followed by another byte, and asks that
-frame assembly goes on. Keep the byte as before, but clear the escaped
-state, so that the error stays on that one byte.
+Currently cifs_posix_to_fattr() wrongly sets SMB's CreationTime to
+fattr->cf_ctime.
 
-Tested on a QEMU guest (6.12.94, KASAN, lockdep): KISS frames are
-written on the master side of a pseudo-terminal whose other side has
-the mkiss line discipline, and an AF_PACKET socket on ax0 shows what
-mkiss delivers.
+Fix this by setting fattr->cf_createtime to SMB's CreationTime and
+fattr->cf_ctime to SMB's ChangeTime, matching the behaviour of
+__dir_info_to_fattr().
 
-  "A" FESC TFEND "B"          before: 41 C0 42        after: 41 C0 42
-  "x" FESC "Q" "y" 0xDC "z"   before: 78 51 79 C0 7A  after: 78 51 79 DC 7A
-  "x" FESC "Q" "y" 0xDD "z"   before: 78 51 79 DB 7A  after: 78 51 79 DD 7A
+This patch also fixes a few related issues reported by sashiko on
+another patch (see Sashiko Link tag).
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Signed-off-by: Bernard Pidoux <bernard.f6bvp@gmail.com>
-Assisted-by: Claude:claude-opus-5-5
-(cherry picked from commit 74f8e79c2feb4d6df0f7b036d1620416c289bf1a)
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Reproducers for these bugs, with /tmp as the local filesystem folder
+exported as [test] in ksmbd.conf and /mnt as the smb folder mounted with
+mount -t cifs:
+
+  mount -t cifs //127.0.0.1/test /mnt -o username=ciao,password=c,posix
+
+Issue 1: ctime clobbered by CreationTime during readdir
+
+  mkdir -p /mnt/dir
+  touch /mnt/dir/file
+  sleep 4
+  chmod 644 /mnt/dir/file
+  stat -c "ctime and btime before readdir: %Z %W" /mnt/dir/file
+  ls -lc /mnt/dir > /dev/null
+  stat -c "ctime and btime after readdir:  %Z %W" /mnt/dir/file
+  stat -c "ctime and btime on disk:        %Z %W" /tmp/dir/file
+
+output before the fix, notice how ctime is the same as btime after the
+readdir, while it's 4 seconds ahead (because of the sleep 4) before the
+readdir (on disk timestamps are not touched):
+
+  ctime and btime before readdir: 1794842068 1794842064
+  ctime and btime after readdir:  1794842064 1794842064
+
+  ctime and btime on disk:        1794842068 1794842064
+
+output after the fix:
+
+  ctime and btime before readdir: 1794842908 1794842904
+  ctime and btime after readdir:  1794842908 1794842904
+
+  ctime and btime on disk:        1794842908 1794842904
+
+Issue 2: btime and ptime wiped out by readdir
+
+[ no reproducer as it only happens after the linked patch series is
+  applied, since it needs cifs_i->createtime = fattr->cf_createtime in
+  cifs_fattr_to_inode() ]
+
+Issue 3: in-memory inode aliasing (flock bypass on hardlink via readdir)
+
+  mkdir -p /mnt/dir1 /mnt/dir2
+  echo "test" > /mnt/dir1/h1
+  ln /mnt/dir1/h1 /mnt/dir2/h2
+  exec 3< /mnt/dir1/h1
+  flock -x -n 3 # get exclusive lock
+  ls /mnt/dir2 > /dev/null
+  exec 4< /mnt/dir2/h2
+  flock -x -n 4
+  if [ $? -eq 0 ];then
+  	echo "acquired: duplicate in-memory inode"
+  else
+  	echo "blocked: same inode"
+  fi
+
+output before the fix:
+
+  acquired: duplicate in-memory inode
+
+output after the fix:
+
+  blocked: same inode
+
+Fixes: 3d519bd1269f ("cifs: plumb smb2 POSIX dir enumeration")
+Cc: stable@vger.kernel.org
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Link: https://sashiko.dev/#/patchset/20261115180343.576773-1-koray.fra%40gmail.com?part=10
+Link: https://lore.kernel.org/all/20261115180343.576773-11-koray.fra@gmail.com/
+Assisted-by: Gemini:3.8-flash-high antigravity-cli-1.5.7
+Signed-off-by: koraynilay <koray.fra@gmail.com>
+Reviewed-by: Namjae Jeon <linkinjeon@kernel.org>
+Signed-off-by: Paulo Alcantara <pc@manguebit.org>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/net/hamradio/mkiss.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ fs/smb/client/readdir.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/hamradio/mkiss.c b/drivers/net/hamradio/mkiss.c
-index 8b0e2ca5d0ea3..d25ce56102bd5 100644
---- a/drivers/net/hamradio/mkiss.c
-+++ b/drivers/net/hamradio/mkiss.c
-@@ -325,6 +325,14 @@ static void kiss_unesc(struct mkiss *ax, unsigned char s)
- 		if (test_and_clear_bit(AXF_ESCAPE, &ax->flags))
- 			s = END;
- 		break;
-+	default:
-+		/*
-+		 * FESC must be followed by TFEND or TFESC.  Keep the byte,
-+		 * but leave the escaped state so that a later TFEND or
-+		 * TFESC data byte is not taken as escaped.
-+		 */
-+		clear_bit(AXF_ESCAPE, &ax->flags);
-+		break;
- 	}
+--- a/fs/smb/client/readdir.c
++++ b/fs/smb/client/readdir.c
+@@ -253,9 +253,10 @@ cifs_posix_to_fattr(struct cifs_fattr *f
+ 	fattr->cf_bytes = le64_to_cpu(info->AllocationSize);
+ 	fattr->cf_eof = le64_to_cpu(info->EndOfFile);
  
- 	spin_lock_bh(&ax->buflock);
--- 
-2.53.0
-
++	fattr->cf_createtime = le64_to_cpu(info->CreationTime);
+ 	fattr->cf_atime = cifs_NTtimeToUnix(info->LastAccessTime);
+ 	fattr->cf_mtime = cifs_NTtimeToUnix(info->LastWriteTime);
+-	fattr->cf_ctime = cifs_NTtimeToUnix(info->CreationTime);
++	fattr->cf_ctime = cifs_NTtimeToUnix(info->ChangeTime);
+ 
+ 	fattr->cf_nlink = le32_to_cpu(info->HardLinks);
+ 	fattr->cf_cifsattrs = le32_to_cpu(info->DosAttributes);
 
 
