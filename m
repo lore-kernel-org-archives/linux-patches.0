@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379622;
-	b=T30zAor+7s3ir4zwl9/qpYDbVTy/VfO3m/BCH7VzHkeL0t/XphRlV0qTmbljHqjVSvIi
-	 YG7ECj2o2X28Pp/PtsEjnOKDqzMDH6+AJy01MIRjP0v3fZpJ9fKlcf3mshPMXrS2L0UiW
-	 6G8+R6WOsfQmKvOmofKi45ZBwWWDOIoUFO2p1rCs3dbqnbVAJFfQK/QxeOsriZOVE1oiy
-	 bTrhMnpbZ26vjjF6HXrDqgjCUKGDqdrOHkYpubbyEiwS+gZCoX+Zx8DRXYcAvzGV8mDyF
-	 egKB8jGgEDjkARYhFCSAp6MI0R2s68HMpOk7HPFxQPQxqqGWiSYUKNhjjicR50YURFw==
+	t=1796379625;
+	b=2r03KUSULk+aA2sNAv3BAAAA/G6/sJkZW3V5aQQg35nEgz4+/Xa/FVJ2tEYSwDBc7v5q
+	 dqOxUmwPyZ2Ljzo0YgeSLOozvxJfsKWt+qWBXYO+ZK7NoGWyMW6dydK03mcX90frPTdmo
+	 CgknT5IftTG1BH8UJbHRNbktuIsrug+BL0pIV/zK0rMKYZJzK5eTiGNWSZxTkuwJ4SlsV
+	 2uJN7YMFOY4H+vDskXIUfFW0b1smh8Qx855UiRvAAx7oojcrCw9UZK8YdV3slK37nMYfY
+	 XbAZt+FXyU1fwxWYtCqc9f2keVWuGLGr9fxTbcmP4Tqv5dM2TGAcx3xUci2z/foju7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379622;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379625;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=CMHlxITDoD5xYDaLIciVMLtDYWnFgYJ31jb3IytiOAU=;
-	b=XSIO9soKigYpI3IPqXHQgt7CXOURHj8Ie5kErOFRhip1ji8lTf4FiNmcd9waPFCG6UQZ
-	 w174NKTVRa/BFxcH+LHihp9J8fXiBTpVpGe5WfUHkTCkJMqCc0Ye8X6FogQHol+mdD1pI
-	 6fYL6ftFcM2lLhRcScaoGdAlbHgP1uG7g7Hqx5/ZwYqEt360exzM+5B/VrQ9BlVOSYgeG
-	 sPrCUgg73r8qvcF7ICGx1R4q/axNVMo+poqR1Zq5AdQwnE7X2DTA9chwvQcun3+oanyiG
-	 j7KRYru4GSfqDkatc9h0nc2ddumK8hTrBwWAfppC518mTvZmPWsyY/0zmqXJCx8SoMw==
+	bh=Y0eRBdOeIXl3x4LARledlMpd23n1veN2RcWXKljd+Q4=;
+	b=ttYEHCe1BzMZx08xPGAXppXyFg9oMKUxX2+euVOtTiUXlxRQBTQmnzGCkNlL5qy5Z1T2
+	 kWb3dcU0PIDMx666vpByrjPPjWrCCe1N0ZRt2H1GVgDSqqWI3qltRigwxB1WvFU6232FD
+	 yQ1kj840IeVwAunAitGI595icARP6jzB7ckKmSkKjAVncMZCmePHPXt5Ffls2UlE19fIG
+	 JhQT0+JY0EfHjKLMBUARUlMR8k/U7aT9rzqjW9CYE2GKfxyxa+DWCudbgNZS2JswBgNOz
+	 ouXs5mwQFxWgIjq1igEcnxcfzogddGrCIBzBRirLHTYECS+xB7+HWjs60qhfecRKAtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PKG7MbQn;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=C00wTf2O;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 983F0606A322;
-	Fri,  4 Dec 2026 10:20:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFC33606A322;
+	Fri,  4 Dec 2026 10:20:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PKG7MbQn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D22861F000C2;
-	Fri,  4 Dec 2026 10:20:21 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=C00wTf2O
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15BF11F000CE;
+	Fri,  4 Dec 2026 10:20:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379622;
-	bh=CMHlxITDoD5xYDaLIciVMLtDYWnFgYJ31jb3IytiOAU=;
+	s=korg; t=1796379624;
+	bh=Y0eRBdOeIXl3x4LARledlMpd23n1veN2RcWXKljd+Q4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PKG7MbQnRcKbHuLICH+98RIuGb28hIB4l+DSjLeR/sU0q7uBSGQJjRyLqzEGFUKRA
-	 SdEC2N7wNayv+EDLIVcTq+a5aIQPqowY8iq8wHM25hsRRF3FpbRXYOHEmhorLW/Vk0
-	 jtGqHj7koGIpbjiFHRWdXlfC9v3X2Har5+kU/LHY=
+	b=C00wTf2Oee7qM7I1KSa19kn+nm6whV8bmDkHQe6TJCsekKOx+oknliUbjneq7Txc6
+	 Q5xS8X6rRgCfCLO9G9QaKcmHxbJX0+uKqPkKOwRR4/YdiKmGmUDhvp7fBKUTJYaTLR
+	 njDdjVXtf3bq+x7HdO2d7ag1vmcHWiSgQO+yC3W8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Avi Weiss <thnkslprpt@gmail.com>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	guolingxing <guolingxing@tju.edu.cn>,
+	Qu Wenruo <wqu@suse.com>,
+	David Sterba <dsterba@suse.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0034/1059] gpio: omap: Propagate runtime PM failures in probe and request
-Date: Fri,  4 Dec 2026 18:52:45 +0900
-Message-ID: <20261204100644.926201579@linuxfoundation.org>
+Subject: [PATCH 6.1 0035/1059] btrfs: verity: propagate orphan insertion errors when enabling verity
+Date: Fri,  4 Dec 2026 18:52:46 +0900
+Message-ID: <20261204100644.952464283@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,70 +69,45 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Avi Weiss <thnkslprpt@gmail.com>
+From: guolingxing <guolingxing@tju.edu.cn>
 
-[ Upstream commit 05be1a99d6d68b24cbe24a191e1af67c70193ac3 ]
+[ Upstream commit 45a686dff6b91c3667cd8188d3a02c69f62f4d00 ]
 
-pm_runtime_get_sync() can fail when the OMAP PM domain cannot
-resume a GPIO controller, but omap_gpio_probe() and
-omap_gpio_request() ignore its return value.
+btrfs_begin_enable_verity() ignores the return value of
+btrfs_orphan_add() and unconditionally returns 0. If orphan insertion
+fails, btrfs_orphan_add() aborts the transaction, but the generic
+fs-verity code still proceeds with Merkle tree construction because
+the begin_enable_verity callback reported success.
 
-Consequently, probe can register a GPIO controller despite a failed
-resume, while a GPIO request can report success and modify GPIO
-state even though runtime-PM acquisition failed.
+Return the error so that fs-verity stops immediately instead of
+continuing after the initialization failure.
 
-Use pm_runtime_resume_and_get() in both paths and propagate
-resume errors. On probe failure, disable runtime PM and unprepare
-the debounce clock when applicable.
+The transaction is already aborted by btrfs_orphan_add() and the
+handle is released by btrfs_end_transaction(), so no additional
+cleanup is needed.
 
-Reproduced both failures on QEMU N800 by injecting -EIO from the
-OMAP PM-domain resume callback. The original driver continues
-probe and accepts the GPIO request - while the patched driver
-rejects both operations with -EIO. Normal GPIO controller
-registration continues to work without fault injection.
-
-Fixes: 77640aabd755 ("OMAP: GPIO: Implement GPIO as a platform device")
-Fixes: 55b93c32520d ("gpio/omap: use pm-runtime framework")
-Signed-off-by: Avi Weiss <thnkslprpt@gmail.com>
-Link: https://patch.msgid.link/20261029103626.1527919-2-thnkslprpt@gmail.com
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Fixes: 705242538ff3 ("btrfs: verity metadata orphan items")
+Signed-off-by: guolingxing <guolingxing@tju.edu.cn>
+Reviewed-by: Qu Wenruo <wqu@suse.com>
+Signed-off-by: David Sterba <dsterba@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpio/gpio-omap.c | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+ fs/btrfs/verity.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/gpio/gpio-omap.c b/drivers/gpio/gpio-omap.c
-index 7f19af08f91c6..80aa94700a476 100644
---- a/drivers/gpio/gpio-omap.c
-+++ b/drivers/gpio/gpio-omap.c
-@@ -777,8 +777,11 @@ static int omap_gpio_request(struct gpio_chip *chip, unsigned offset)
- {
- 	struct gpio_bank *bank = gpiochip_get_data(chip);
- 	unsigned long flags;
-+	int ret;
+diff --git a/fs/btrfs/verity.c b/fs/btrfs/verity.c
+index 264d92a9a535c..b2efb1693a04e 100644
+--- a/fs/btrfs/verity.c
++++ b/fs/btrfs/verity.c
+@@ -599,7 +599,7 @@ static int btrfs_begin_enable_verity(struct file *filp)
+ 		set_bit(BTRFS_INODE_VERITY_IN_PROGRESS, &inode->runtime_flags);
+ 	btrfs_end_transaction(trans);
  
--	pm_runtime_get_sync(chip->parent);
-+	ret = pm_runtime_resume_and_get(chip->parent);
-+	if (ret < 0)
-+		return ret;
+-	return 0;
++	return ret;
+ }
  
- 	raw_spin_lock_irqsave(&bank->lock, flags);
- 	omap_enable_gpio_module(bank, offset);
-@@ -1463,7 +1466,13 @@ static int omap_gpio_probe(struct platform_device *pdev)
- 	platform_set_drvdata(pdev, bank);
- 
- 	pm_runtime_enable(dev);
--	pm_runtime_get_sync(dev);
-+	ret = pm_runtime_resume_and_get(dev);
-+	if (ret < 0) {
-+		pm_runtime_disable(dev);
-+		if (bank->dbck_flag)
-+			clk_unprepare(bank->dbck);
-+		return ret;
-+	}
- 
- 	if (bank->is_mpuio)
- 		omap_mpuio_init(bank);
+ /*
 -- 
 2.53.0
 
