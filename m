@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384445;
-	b=U7/zkiNQNLxS38zsAmIUul7KqVl1CWF9edP8DULyVF/OcY4eymwuzU9qt5qmF/1nx/z6
-	 GQR4F1vYcNnCRjK3WWb399/jsbJZ+IO0NRCOCxlJKFRLVCtuGmoIp3X/ZMLG7m6yiGVKS
-	 d8k8+6tGxRvWz+db1iuskCscf01TjWZP9cYnAhqHuxg9nJpojY99p/ir5JjUZyFrONM8V
-	 wUsG505LqOulixlZTR+6TGMSefJLt29HWEzKXnXvX9k0vijHpWGyGBUS8PPOHk1CFKlzx
-	 jyZ9H3j1mSgA+trl2jnIVcC4GHDCnc8j5oldfXXTUDoDiiHpudIMmf9R/6GHBQOgiPw==
+	t=1796384447;
+	b=SHqsdO/6MR597hRPngFvXTaJy84E6NVaPqX+Cdkw4s3c57yTZ9XDmQGUO4807c5/wa8T
+	 gr7VKSxkoS8tt6flyVgWBPFhkJPk2B5HYYs+bCqoNM4ZzAI+tvWC2kKuiNFycXdEMzRDw
+	 RQYC+kaDJ7qNpEGR3bDPiU/xbrDqSAVyAtutVFwjJH7gpjkFoPqEVxEn6aVVN3e7zBJ2V
+	 fdbw+IU8D+NgBy81CD0m6lnwX4p/EPvte7jte1Qs9UQatD21AdAiycm3TK8z12DaIw3g0
+	 RnjdCjpXBzRHg2z3aqMkKZ39fOUYOl0paIApePL3jE8S4scF3m8vpwXiwL7AFyoAx+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384445;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384447;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=/7JKuES6sSfSMHc16mf4/vTfXVhVyWqxLGlbQ3d0uHk=;
-	b=VshRTPQROkkSg7cEHUcpW6BpqhG+E7n/oSbbDjUaEgsFm9XXDhOJe+zsw/am9eW+H+Cy
-	 t5QQpixCWRW9wF9nN5dni9PCayIz3lU1s5kRct8YLTVGzUS4zdHOchtp4LXMeePoUl/Xt
-	 2g1XtsAH+79x2PpB0NMO4QpNIRjfPzEIzvHkx59BcHkYJ4rqe6iGO8Pm14j6tlK8+FiJJ
-	 ENOJwU2ZAvTD7Tm+cFg0kXOYhBbfxl+o8+HWdccZ7VxhPcPyFXrlfjs4xTSAO8mdvKLR8
-	 D3v6JsI6Z4HRxU1So8ze7T1bIwmQ6tvMl51p5c9iO3ip0CtxjvsSgT+yJ9jfoX8rwww==
+	bh=0TLEhC9i07ar5PlWYxqB2z7f8YtdxMZLMLX4ZOHzLKQ=;
+	b=eut5ubIPS+ZijGGMjsC2I7Wimjftq3ZAxsO0ipBoAtOrC8jmbkQRR6c1I7zTj7PRxIGO
+	 mJ0JJQRS6i4dQdPhYR0+M9LWTNaDhX2N12cvk/uEa+iuY+mDtxO0BVUgZkNYEUvymEXU5
+	 jx0ABWL9XuVEpWWEEbr5AOmC8TFDe7uz5b8bIdlmFG5kErSYqCxgk4hv4OnZPDEosbDyP
+	 +K4WdcarmQkiIU2VSYYcEjh2CCZGvmzn4h3ka0txRDPBnVOS+t/MblTihqs+UwNGV1mpY
+	 c1Fia3CIUz0cD/nURkMlgG7xrM4Cw8N588VUe5e19JcQ9s1XBpO0KhGDeEMtd1rTQIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="M90Om/B2";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oNUVOhrv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44F64606A322;
-	Fri,  4 Dec 2026 11:40:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BDC8606A322;
+	Fri,  4 Dec 2026 11:40:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=M90Om/B2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE8B41F000CE;
-	Fri,  4 Dec 2026 11:40:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oNUVOhrv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 02CF81F000C2;
+	Fri,  4 Dec 2026 11:40:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384445;
-	bh=/7JKuES6sSfSMHc16mf4/vTfXVhVyWqxLGlbQ3d0uHk=;
+	s=korg; t=1796384447;
+	bh=0TLEhC9i07ar5PlWYxqB2z7f8YtdxMZLMLX4ZOHzLKQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=M90Om/B2PKpk5rchbf7iytOw2t9nRuzW0FEg8srd3QHS89H9NW6PDBIL9JSgvURfv
-	 4/URSUEWuNDEnPvgE0HqVDIWNlkvPdH4Pw32qpfLQTJVX3TJv4zxapkO/cjzAgjdnN
-	 hKkSD5OpS3X9Fh5fZHWDwfiHhjCKobdhkZam5/dc=
+	b=oNUVOhrvl/GhK8KJ+9OW5oOJ4NqVT4gtBeZkwpHjC5/BzNY/7XBwSIhq60b6YgN2S
+	 H0ZgO3h4T1kQtz+y4efHd/pHNlvE/AQYIXjxgDf4AYgnUIAGexPd8qfBwB+uJCWjR2
+	 9tygEbLG0jRZwZ8/kAtIDS0FZatHTuOSiEdFJBKw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Mark Brown <broonie@kernel.org>,
+	Binbin Deng <18983559317@163.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0111/1167] ASoC: meson: axg-fifo: request the irq with the clock enabled
-Date: Fri,  4 Dec 2026 18:52:18 +0900
-Message-ID: <20261204100704.987098153@linuxfoundation.org>
+Subject: [PATCH 6.6 0112/1167] Bluetooth: hci_core: Initialize IRK before publication
+Date: Fri,  4 Dec 2026 18:52:19 +0900
+Message-ID: <20261204100705.012917442@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,95 +68,71 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jerome Brunet <jbrunet@baylibre.com>
+From: Binbin Deng <18983559317@163.com>
 
-[ Upstream commit 82fa7bfab6b961a03d6575348334e0ec15fdc712 ]
+[ Upstream commit f0cf5a24cefeb629876bd15d668ff062c8655e28 ]
 
-The fifo irq handler accesses registers which need pclk, but the irq is
-requested before pclk is enabled on open and freed after it is disabled
-on close.
+hci_add_irk() initializes the identity address and address type of a newly
+allocated IRK, publishes it on hdev->identity_resolving_keys, and only then
+initializes its value and RPA.  RCU readers such as hci_find_irk_by_rpa()
+and the debugfs identity_resolving_keys_show() can traverse the new entry
+during that window and see a zero or partially initialized IRK.
 
-Request the irq after enabling pclk and masking the fifo irqs.
-Free it before disabling pclk.
+The race is reachable by racing an IRK addition with another CPU resolving
+or dumping IRKs.  In particular, userspace can issue MGMT_OP_LOAD_IRKS
+while another process reads the corresponding debugfs file or triggers RPA
+resolution.
 
-Fixes: 6dc4fa179fb8 ("ASoC: meson: add axg fifo base driver")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-30e88a8a-f33a-40f0-92aa-9ea62c5b7299
-Signed-off-by: Jerome Brunet <jbrunet@baylibre.com>
-Link: https://patch.msgid.link/20261030-asoc-axg-fifo-irq-clock-v1-1-f8c170ac8b0d@baylibre.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Initialize the IRK value and RPA before publishing a newly allocated IRK.
+Existing IRKs remain published and continue to be updated in place.
+
+Found during a static-analysis-assisted audit: candidate sites were
+surfaced by a Coccinelle rule, and the reader/writer paths were
+confirmed by LLM-assisted (GLM-5.3) code inspection.  The issue was
+not observed at runtime; it is identified by code inspection only.
+
+Fixes: adae20cb2d20 ("Bluetooth: Convert IRK list to RCU")
+Assisted-by: GLM-5.3 coccinelle
+Signed-off-by: Binbin Deng <18983559317@163.com>
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/soc/meson/axg-fifo.c | 28 ++++++++++++++--------------
- 1 file changed, 14 insertions(+), 14 deletions(-)
+ net/bluetooth/hci_core.c | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/sound/soc/meson/axg-fifo.c b/sound/soc/meson/axg-fifo.c
-index 5218e40aeb1bb..4a81aa3f384f0 100644
---- a/sound/soc/meson/axg-fifo.c
-+++ b/sound/soc/meson/axg-fifo.c
-@@ -244,17 +244,10 @@ int axg_fifo_pcm_open(struct snd_soc_component *component,
- 	if (ret)
- 		return ret;
+diff --git a/net/bluetooth/hci_core.c b/net/bluetooth/hci_core.c
+index 5f58b24ec900b..d8e95cd09d091 100644
+--- a/net/bluetooth/hci_core.c
++++ b/net/bluetooth/hci_core.c
+@@ -1347,9 +1347,10 @@ struct smp_ltk *hci_add_ltk(struct hci_dev *hdev, bdaddr_t *bdaddr,
+ struct smp_irk *hci_add_irk(struct hci_dev *hdev, bdaddr_t *bdaddr,
+ 			    u8 addr_type, u8 val[16], bdaddr_t *rpa)
+ {
+-	struct smp_irk *irk;
++	struct smp_irk *irk, *old_irk;
  
--	/* Use the threaded irq handler only with non-atomic links */
--	ret = request_threaded_irq(fifo->irq, NULL,
--				   axg_fifo_pcm_irq_block,
--				   IRQF_ONESHOT, dev_name(dev), ss);
--	if (ret)
--		return ret;
--
- 	/* Enable pclk to access registers and clock the fifo ip */
- 	ret = clk_prepare_enable(fifo->pclk);
- 	if (ret)
--		goto free_irq;
-+		return ret;
+-	irk = hci_find_irk_by_addr(hdev, bdaddr, addr_type);
++	old_irk = hci_find_irk_by_addr(hdev, bdaddr, addr_type);
++	irk = old_irk;
+ 	if (!irk) {
+ 		irk = kzalloc(sizeof(*irk), GFP_KERNEL);
+ 		if (!irk)
+@@ -1358,12 +1359,14 @@ struct smp_irk *hci_add_irk(struct hci_dev *hdev, bdaddr_t *bdaddr,
+ 		bacpy(&irk->bdaddr, bdaddr);
+ 		irk->addr_type = addr_type;
  
- 	/* Setup status2 so it reports the memory pointer */
- 	regmap_update_bits(fifo->map, FIFO_CTRL1,
-@@ -271,17 +264,24 @@ int axg_fifo_pcm_open(struct snd_soc_component *component,
- 	/* Clear any pending interrupt */
- 	axg_fifo_ack_irq(fifo, FIFO_INT_MASK);
+-		list_add_rcu(&irk->list, &hdev->identity_resolving_keys);
+ 	}
  
-+	/* Use the threaded irq handler only with non-atomic links */
-+	ret = request_threaded_irq(fifo->irq, NULL,
-+				   axg_fifo_pcm_irq_block,
-+				   IRQF_ONESHOT, dev_name(dev), ss);
-+	if (ret)
-+		goto free_clk;
+ 	memcpy(irk->val, val, 16);
+ 	bacpy(&irk->rpa, rpa);
+ 
++	if (!old_irk)
++		list_add_rcu(&irk->list, &hdev->identity_resolving_keys);
 +
- 	/* Take memory arbitror out of reset */
- 	ret = reset_control_deassert(fifo->arb);
- 	if (ret)
--		goto free_clk;
-+		goto free_irq;
- 
- 	return 0;
- 
--free_clk:
--	clk_disable_unprepare(fifo->pclk);
- free_irq:
- 	free_irq(fifo->irq, ss);
-+free_clk:
-+	clk_disable_unprepare(fifo->pclk);
- 	return ret;
+ 	return irk;
  }
- EXPORT_SYMBOL_GPL(axg_fifo_pcm_open);
-@@ -295,12 +295,12 @@ int axg_fifo_pcm_close(struct snd_soc_component *component,
- 	/* Put the memory arbitror back in reset */
- 	ret = reset_control_assert(fifo->arb);
  
--	/* Disable fifo ip and register access */
--	clk_disable_unprepare(fifo->pclk);
--
- 	/* remove IRQ */
- 	free_irq(fifo->irq, ss);
- 
-+	/* Disable fifo ip and register access */
-+	clk_disable_unprepare(fifo->pclk);
-+
- 	return ret;
- }
- EXPORT_SYMBOL_GPL(axg_fifo_pcm_close);
 -- 
 2.53.0
 
