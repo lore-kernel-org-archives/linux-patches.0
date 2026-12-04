@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384254;
-	b=UVhtGB2vuyB8ZGDX8QLs4RoNqZvzDh0dJ4olNRi9O3aig2i9rCaghhrHWCk3YT2ujvmC
-	 U5t99FekxCnOSrD8C3CZQQLtJ+Miy1owgncp179F+d9KT7rt2b2tRm7hC3prkDmJm1CfP
-	 SpzvIfu7r52hMvw3tIa6XGbTbbpc5se+dc+UTpvnPKNI38Ewl5HnrGFRg2OwXbw4XqhwW
-	 8hfWgenegO6WNrjW1w/5Gr6S616iC2hWl5xIf0cwAsRxCb+VVO7KnWZbQ0BawmeeUeKPl
-	 euHyuEixN9biOMuNXmG4dUG5I+z7wLlkobnW8hO82HKE0gTfOu2uYgTaFAb/WnaiZyw==
+	t=1796384256;
+	b=ls4mAweW2ch6kso+i3YEGXuPdIo4YwPbkTNPsCDKrCtSbjOLs8EqQIEEcy5YPSDaV+ep
+	 4mopDSs2ibgv8VmQpL0zxQsH90gKGI9Eckjn5+3LgreyyArfTCLeBSFcv1ON321c4I03+
+	 RsoNp8mXG3JbeNkzJbtkUjqWwiMOyZQJep/ck2cCxjtafPxw8ADe/komakYdX+XG74gx2
+	 SR36NO3yhPVwxY1cOXfWBiFStoLkSJ8RYcfJx8x2uWffedcT2KE6RetO1NOFFxTWdxycY
+	 83RPoqQmN2XVSaccwNt911GcdN9XQycD6oplu7mCEruFVQ5bwrudAYOGA0YbeNrM+7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384254;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384256;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=6Llu8qmo7wr2GNcsX79ATNGknvruI45HPOH2mVeG6sg=;
-	b=CH8FJNzmzzolT+YbLcuZ5r+UHl8oVUr339FSM8YH9Iumt8m72QPQlMkpcuTceyjQ9eh1
-	 Pm8VIypdC/9b0lAMYlfracGaawn2wym9F7xnGU3B1C2A9mEtAAtAk8fhI8tk+V5sJQJtF
-	 /eQYbKTjCpd4sUdantap3S8wz1jlJynGbhzNUmzvoTfAMIwX7y5VVBasghzlMzEs7UKX6
-	 eJZDKRwyIJSdOhGmhsHTd6I0mPNo0PbUkHLCSVOyYkcvEDY25jiQXr1jD93iG/OqLTPwr
-	 ZuIIwbL/pRQf7+dGYnmV8w51tZfSZaDr6kJLrcVAb8If4+cB/de/vXtYfvaqJV5dm9g==
+	bh=amNaa/xQONddZqUbl3rkarMFzrSLVTzG2R848JdXepA=;
+	b=xy69sdgmLwuQFYqyZ2LG0yXQ15yeZZPfq8BbyH4LAaNiv1iGeBFEVyCto9ZSK5u7SOGV
+	 LeZPcLzN7nS8JjxT6BQe+jnphVJOBrqgA6nZ9t6jkirUrtVq3IWCannuD+wFg1b63zQB+
+	 pkp6IC5swpi36M0Lv38LnslzLzm93hpxWCA1mFlOBKurgFvnPt/8LsXMI4aWvGL6TOPNl
+	 AwPfaEdTWkAPFCHX//xrdsD300j8EjyNHv6nqu4G2NvWyVcnARgnzYTRhHb6+4fbhXfzk
+	 TG/3Eg5EeHLGxanr32B/wT5bwODHDV/iWJhpIvY5G83SR5eDEZXVFRG636/U4Ia+FMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Yq2PYr1Q;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eh5Ae54U;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1A0B606A322;
-	Fri,  4 Dec 2026 11:37:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43F2F606A322;
+	Fri,  4 Dec 2026 11:37:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Yq2PYr1Q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B3E51F000C2;
-	Fri,  4 Dec 2026 11:37:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eh5Ae54U
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B43391F000C2;
+	Fri,  4 Dec 2026 11:37:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384253;
-	bh=6Llu8qmo7wr2GNcsX79ATNGknvruI45HPOH2mVeG6sg=;
+	s=korg; t=1796384256;
+	bh=amNaa/xQONddZqUbl3rkarMFzrSLVTzG2R848JdXepA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Yq2PYr1QVITaxsJv7YdSDwmlqEfHm1r9pJLH8E0Q4ukzqZR6F8/9rRK7WQ3xEaj2w
-	 KwdryBzyGbktntgXeUNkfIAbjNbn54eAjVNaX8Rh3S+H/gERvoJtGTxlyIl3Kt6RLL
-	 /vPaq9y5nx1oAqyGXeImaFhKcj/TjYvv1oUtKh1I=
+	b=eh5Ae54U8VkSg8rj2Cu29mRx4POpG+Jhuv8omYN2KUqDCS1gHXfes2rPeZ0rgxVDn
+	 +OBk3rNzFuLvsJH/yYvMcoqJvas5mq8HntxVsXT+4kfqTXibj3WNXHiI5kLEY6aZY+
+	 UD/T2TuP2zIvzB+P8PLBPi0nLzXPpvoLQh5eE55U=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Adrian Ambrozewicz <aambrozewicz@nvidia.com>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Joel Fernandes <jfern@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 553/555] gpiolib: free the label of lines released after their chip was removed
-Date: Fri,  4 Dec 2026 19:09:56 +0900
-Message-ID: <20261204100629.585294288@linuxfoundation.org>
+Subject: [PATCH 6.12 544/555] rcu/nocb: Avoid unsequenced accesses to jiffies in show_rcu_nocb_state()
+Date: Fri,  4 Dec 2026 19:09:47 +0900
+Message-ID: <20261204100629.333370697@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -69,68 +68,76 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
+From: Nathan Chancellor <nathan@kernel.org>
 
-[ Upstream commit 4bc5e234e10866ebaad01ce11ed08f64333dcac0 ]
+commit c3f98ff6309a29979e1867bc3c9d4172755ca122 upstream.
 
-gpiod_free_commit() drops the consumer label only while the chip is
-still there. A line that user space keeps requested across
-gpiochip_remove() is released when gdev->chip is already NULL, and its
-label leaks:
+After a recent improvement in clang to warn on unsequenced accesses to
+volatile variables [1], an instance appears in show_rcu_nocb_state(),
+which can break the build with CONFIG_WERROR=y / W=e:
 
-  unreferenced object (size 32):
-    comm "gpio-hold"
-    backtrace (crc 7ff222d9):
-      desc_set_label
-      gpiod_request_commit
-      gpiod_request
-      linereq_create
-      gpio_ioctl
+  In file included from kernel/rcu/tree.c:5123:
+  kernel/rcu/tree_nocb.h:1651:3: error: unsequenced accesses to volatile qualified 'jiffies' [-Werror,-Wunsequenced]
+   1650 |                 jiffies - rdp->nocb_bypass_first,
+        |                 ~~~~~~~
+   1651 |                 jiffies - rdp->nocb_nobypass_last,
+        |                 ^
 
-Clear the label before the chip check. The ->free() callback, the flags
-update and the line state notification need the chip and stay under it.
+Per C11 5.1.2.3.2, accessing a volatile object is a side effect. Per C11
+6.5.2, unsequenced side effects on the same scalar object are undefined
+behavior. Per C11 6.5.2.2.10/12, the evaluation of arguments in a
+function call is indeterminately sequenced, meaning any side effects in
+the arguments are unsequenced.
 
-Reproduced with gpio-sim: request a line, set the chip's "live"
-attribute to 0, then close the request. kmemleak reports up to 30 such
-objects after 30 cycles; with this change, none after 100.
+Add a local variable to hold the value of jiffies before the function
+call so that there are no unsequenced side effects, clearing up the
+warning.
 
-Fixes: 35b545332b80 ("gpio: remove gpio_lock")
 Cc: stable@vger.kernel.org
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Signed-off-by: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
-Link: https://patch.msgid.link/20261124-gpiolib-chip-removal-v8-2-aambrozewicz@nvidia.com
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-[ sashal: Replaced the GPIOD_FLAG_REQUESTED name in the test_bit() condition with this tree's older FLAG_REQUESTED, leaving the rest of the upstream logic unchanged. ]
+Fixes: f7a81b12d6af ("rcu/nocb: Print no-CBs diagnostics when rcutorture writer unduly delayed")
+Closes: https://github.com/ClangBuiltLinux/linux/issues/2192
+Link: https://github.com/llvm/llvm-project/commit/955715460eaf9188c241c74750637fc82dfcc423 [1]
+Signed-off-by: Nathan Chancellor <nathan@kernel.org>
+Reviewed-by: Joel Fernandes <jfern@kernel.org>
+Signed-off-by: Joel Fernandes <jfern@kernel.org>
+[nathan: Fix conflicts]
+Signed-off-by: Nathan Chancellor <nathan@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpio/gpiolib.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ kernel/rcu/tree_nocb.h | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpio/gpiolib.c b/drivers/gpio/gpiolib.c
-index 86ab8bc142ca1..129b8345b5d4c 100644
---- a/drivers/gpio/gpiolib.c
-+++ b/drivers/gpio/gpiolib.c
-@@ -2427,14 +2427,18 @@ static void gpiod_free_commit(struct gpio_desc *desc)
+diff --git a/kernel/rcu/tree_nocb.h b/kernel/rcu/tree_nocb.h
+index e11ca88677bbb..3d184bbd13ef0 100644
+--- a/kernel/rcu/tree_nocb.h
++++ b/kernel/rcu/tree_nocb.h
+@@ -1538,6 +1538,7 @@ static void show_rcu_nocb_state(struct rcu_data *rdp)
+ 	struct rcu_segcblist *rsclp = &rdp->cblist;
+ 	bool waslocked;
+ 	bool wassleep;
++	unsigned long j;
  
- 	flags = READ_ONCE(desc->flags);
+ 	if (rdp->nocb_gp_rdp == rdp)
+ 		show_rcu_nocb_gp_state(rdp);
+@@ -1549,6 +1550,7 @@ static void show_rcu_nocb_state(struct rcu_data *rdp)
  
--	if (guard.gc && test_bit(FLAG_REQUESTED, &flags)) {
-+	if (guard.gc && !test_bit(FLAG_REQUESTED, &flags))
-+		return;
-+
-+	desc_set_label(desc, NULL);
-+
-+	if (guard.gc) {
- 		if (guard.gc->free)
- 			guard.gc->free(guard.gc, gpio_chip_hwgpio(desc));
- 
- #ifdef CONFIG_OF_DYNAMIC
- 		WRITE_ONCE(desc->hog, NULL);
- #endif
--		desc_set_label(desc, NULL);
- 		set_mask_bits(&desc->flags,
- 			      BIT(FLAG_ACTIVE_LOW) |
- 			      BIT(FLAG_REQUESTED) |
+ 	sprintf(bufw, "%ld", rsclp->gp_seq[RCU_WAIT_TAIL]);
+ 	sprintf(bufr, "%ld", rsclp->gp_seq[RCU_NEXT_READY_TAIL]);
++	j = jiffies;
+ 	pr_info("   CB %d^%d->%d %c%c%c%c%c F%ld L%ld C%d %c%c%s%c%s%c%c q%ld %c CPU %d%s\n",
+ 		rdp->cpu, rdp->nocb_gp_rdp->cpu,
+ 		nocb_next_rdp ? nocb_next_rdp->cpu : -1,
+@@ -1557,8 +1559,8 @@ static void show_rcu_nocb_state(struct rcu_data *rdp)
+ 		"lL"[raw_spin_is_locked(&rdp->nocb_lock)],
+ 		"sS"[!!rdp->nocb_cb_sleep],
+ 		".W"[swait_active(&rdp->nocb_cb_wq)],
+-		jiffies - rdp->nocb_bypass_first,
+-		jiffies - rdp->nocb_nobypass_last,
++		j - rdp->nocb_bypass_first,
++		j - rdp->nocb_nobypass_last,
+ 		rdp->nocb_nobypass_count,
+ 		".D"[rcu_segcblist_ready_cbs(rsclp)],
+ 		".W"[!rcu_segcblist_segempty(rsclp, RCU_WAIT_TAIL)],
 -- 
 2.53.0
 
