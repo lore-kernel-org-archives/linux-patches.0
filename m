@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388922;
-	b=DLgz466znuT6uoPKQuAmqNoEwDW0cRpF0OAWJzB1mtWbcwboPXIpqzuCGtdMbFJ8WQ5U
-	 TWhOhgT+OhvpZ5LzvobOxA3myVx35mVEMf6zwhwmyadBj4HduOGfxlXoYWnxa4RVb4PpE
-	 A3pKSfwfNI43K6FGXLyXe0fS8yFCUVXkc7a8Sau81ExfL88mlqxmpO0jlvhZ9PCdFIL1T
-	 5pocy+pM1CYIek+yVwd1+ncbKaqe2DfUrk0VieaVITIGIU/gEatZ9U/7iXjkrND7Hlw4G
-	 dZOClQMWBn5RGVNy3QuvjmhO7enrYMU+p0XgA8QcUdUI7sCyYRND2g51DvWMIxZtG0g==
+	t=1796388924;
+	b=iGeBv0Wr8Nzv1RFAr4rh8SUq1Ue+7IRZ76lGtcPXvQfoSPDvnpBfVjtdF8odffq0IggU
+	 8SnvR4eehWopDrjUdEV3CvzGHpFKb+NFd6JTzgMjOr0EG3AaLNK7LNIX9c7QbTVAxOy2x
+	 TwW+h4QcVILMY1gsRSg/akq5hY64GNipB/NJvuPOUP2WNSr9xcZuv34IgmPo+2H8M2VBJ
+	 zW5qgyZQ5BrT4wl0kPOhRhamsckkZAcnmRk663i3pSxj9zcvr9T2+0mvxNGSOAHGGC3Ql
+	 K8bmWIJb80hnHXTuBhup0W6ZtzxYSQn/gLC5uOc/CrzT7hyTE7VrAO2RY4q2NCp4Cfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388922;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388924;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=OaCy68o+A0Wk1NFkXcz0zzcwvmBF7VLCgWDCuF4EUbk=;
-	b=rxXdhGk9rY45nWtRwqVnyKyMKUcF7KmAIXAwKe5gVk0cGYG02hL4zB52cpu8TkIE2J1u
-	 HXlhMU99o/njCPXsvoaboOQjAW45vjobI8QVpbWDU15SDBHU7OVHt/VVkYeCQPKJM+ykI
-	 fLqku0NUqsoESW3svjXQHWUDGZl3s1MX6xh9EJ/g8SutZWU0openXF+QuiPVNDLm9MjF6
-	 n3HneYZ2cYXgWoyJFMJAsOoUVSFMr5RGFTe3qGG9hhaq34g8PlGE8hdtTTDEH9GWia3Zi
-	 intl4jry5f/6mEVmnR15AR4gVA1IhtXlKfo4RrZ1wBmPWtz8X61X2SOvBrOYeUvB/HA==
+	bh=XlXleWVp10Xk+zCjsy89myS+j3sUUSpRb+cIIbhqnlk=;
+	b=WLBHZFQKfII2SK1BdDv1sl2LYVz4+5Q2ota7peMXcFur7mhqG23vwZ/kelhTSyS+M9br
+	 k8YytXqXUj918Z0vU5KncwBoRYnnWCuPZXl1yTxfkpolYUq9C9GxsBuwGOVZWn8x3Ehzw
+	 g0GtvB8RrUh4My+T3fU+WXtQR5jGHfqLWZYGJa61afi3fEN+VTaxQ0yyFI5C/XUrnZwsS
+	 4irX2pluyc/l7w1gLJN7geDRZs+XQbQJJyS7k+UzadAGO2jsaI7NRoF+P2XSnlNJ2C84W
+	 RXOXfTzUxs+Q4j20IyL0dRnpuG8xgNFj4g2Xj+h/RpF7pbm1xgbeZVQVJX3lJCG1MsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Dkv+lBWW;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yCNCp6Jf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E55E9606A334;
-	Fri,  4 Dec 2026 12:55:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83B7D606A32C;
+	Fri,  4 Dec 2026 12:55:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Dkv+lBWW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E2B71F000CE;
-	Fri,  4 Dec 2026 12:55:21 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yCNCp6Jf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CEF231F000CE;
+	Fri,  4 Dec 2026 12:55:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388921;
-	bh=OaCy68o+A0Wk1NFkXcz0zzcwvmBF7VLCgWDCuF4EUbk=;
+	s=korg; t=1796388924;
+	bh=XlXleWVp10Xk+zCjsy89myS+j3sUUSpRb+cIIbhqnlk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Dkv+lBWWCSwXFzqTctg/1rjpcBFmiWViJ7s+45Vgi8Me1jKzsF1/5YOJXVV6+ZI9N
-	 qGAGVXt0jTAGFsnPgOLZBkMFMMyF4FsTmUOXVh/5gGUTwUZf99FVe8BC+4xfG0vNQm
-	 C++NZWXx1BQckQIiFAdohSzL/JKhJa7auPqYKB84=
+	b=yCNCp6Jf9Lu3mfZV9zwB6MdsRqRurapjPgO3AdOMA1XwYmwHb0uIRD0LJHuKIPRK/
+	 85A3Ymnj+XG3VEOZTuVC38KKvNJcQ9XCYjnqETZz4cnUaMM0ktwXzLBrOXtdP/7ah1
+	 0YdnHkq+6dnbRK61EBV6Cf4yUjjQbtOOLWCMgO/Q=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	stable <stable@kernel.org>,
-	Francesco Orro <ncesco@interstellar.eu>,
-	Ihor Urazov <z0rc3r@gmail.com>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Huang Wei <huangwei@kylinos.cn>,
+	Selvarasu Ganesan <selvarasu.g@samsung.com>,
+	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0759/1059] usb: typec: ucsi: acpi: Assume UCSI 1.0 on HP ZBook 8 G2i 14
-Date: Fri,  4 Dec 2026 19:04:50 +0900
-Message-ID: <20261204100703.671557411@linuxfoundation.org>
+Subject: [PATCH 6.1 0760/1059] usb: dwc3: gadget: Wait for End Transfer completion on ep disable
+Date: Fri,  4 Dec 2026 19:04:51 +0900
+Message-ID: <20261204100703.697894677@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -71,117 +69,167 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ihor Urazov <z0rc3r@gmail.com>
+From: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
 
-[ Upstream commit 3ee1e1c3fca6fb5d0abbe0fc91539951ffa60aa7 ]
+[ Upstream commit 1338410c21a5710b7ba88057034d35367ba0f054 ]
 
-The HP ZBook 8 G2i 14 (board 8ED9) exposes a working UCSI ACPI PPM, but
-its UCSI VERSION field reads zero until the first command completes.
-ucsi_register() rejects a zero version with -ENODEV, so no Type-C ports
-are registered.
+The End Transfer command on ep disable is issued without interrupt, and
+the endpoint flags are cleared right after a fixed delay. The command
+may not have completed by then. If the function driver re-enables the
+endpoint and queues a request, the next Start Transfer fails with "No
+Resource".
 
-The firmware's _DSM READ function (2) is a stub. The mailbox VERSION
-field is written only by the EC response handler, after a command
-completes, after which it reads 0x0100 (UCSI 1.0). The mailbox is
-48 bytes with 16-byte MESSAGE_IN/MESSAGE_OUT fields, the UCSI 1.x
-layout, and _DSM function 5 is not implemented.
+Issue the End Transfer command with interrupt on ep disable, and keep
+DWC3_EP_END_TRANSFER_PENDING and DWC3_EP_TRANSFER_STARTED until the
+command completes. Defer the no-op Start Transfer of a stream endpoint
+re-enabled in the meantime to the command completion.
 
-Add a DMI-specific read_version for this board that substitutes the
-version the firmware itself reports, UCSI 1.0, only when VERSION reads
-zero. A non-zero firmware version is used as is.
-
-The same firmware defect on the HP ZBook Fury G1i 16 was discussed in
-"[RFC PATCH] usb: typec: ucsi: acpi: bootstrap PPM on HP systems with
-empty _DSM func 2" [1]. The defect was reported to HP as case
-5166176673.
-
-Tested on an HP ZBook 8 G2i 14 with BIOS Y70 01.02.08, from a fresh
-boot where VERSION reads zero: three connectors register, the PD
-contract and alternate modes of a Thunderbolt dock are reported, and
-its DisplayPort output stays up across the PPM reset in ucsi_init().
-Dock unplug/replug and s2idle suspend/resume update the connector
-state without errors.
-
-Link: https://lore.kernel.org/linux-usb/f3M_fpjtt8FxDqGKcA84vqXmRbKzCBfpCrIK4-jCWvIscER51zkD8qD8FYpz75qZw51rMDRSkUyYlrBvLvdM8CGRY2l8TFVvr4MC1LdTzbc=@interstellar.eu/ [1]
-Fixes: c1b0bc2dabfa ("usb: typec: Add support for UCSI interface")
+Fixes: c5353b225df9 ("usb: dwc3: gadget: don't enable interrupt when disabling endpoint")
 Cc: stable <stable@kernel.org>
-Cc: Francesco Orro <ncesco@interstellar.eu>
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Ihor Urazov <z0rc3r@gmail.com>
-Reviewed-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-Reviewed-by: Huang Wei <huangwei@kylinos.cn>
-Link: https://patch.msgid.link/20261026-ucsi-hp-zbook-8-g2i-v1-1-91002e9ef073@gmail.com
+Reported-by: Selvarasu Ganesan <selvarasu.g@samsung.com>
+Closes: https://lore.kernel.org/linux-usb/20260227121236.963-1-selvarasu.g@samsung.com/
+Signed-off-by: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
+Link: https://patch.msgid.link/24fa8adeb0222dab415c8c2799405188440bad4b.1792542945.git.Thinh.Nguyen@synopsys.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-[ sashal: adapted to the older ucsi_operations API by using a read() hook that patches the VERSION read instead of read_version(), and added the missing UCSI_VERSION_1_0 define. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/usb/typec/ucsi/ucsi.h      |  1 +
- drivers/usb/typec/ucsi/ucsi_acpi.c | 33 ++++++++++++++++++++++++++++++
- 2 files changed, 34 insertions(+)
+ drivers/usb/dwc3/core.h   |  4 +++-
+ drivers/usb/dwc3/ep0.c    |  2 +-
+ drivers/usb/dwc3/gadget.c | 42 ++++++++++++++++++++++++++++++++-------
+ 3 files changed, 39 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/usb/typec/ucsi/ucsi.h b/drivers/usb/typec/ucsi/ucsi.h
-index 16ead80d3a4e7..30cbc95adf40e 100644
---- a/drivers/usb/typec/ucsi/ucsi.h
-+++ b/drivers/usb/typec/ucsi/ucsi.h
-@@ -26,6 +26,7 @@ struct ucsi_connector;
- #define UCSIv2_MESSAGE_OUT		272
+diff --git a/drivers/usb/dwc3/core.h b/drivers/usb/dwc3/core.h
+index 56208f7d8cf5e..37a92474c4802 100644
+--- a/drivers/usb/dwc3/core.h
++++ b/drivers/usb/dwc3/core.h
+@@ -748,6 +748,7 @@ struct dwc3_ep {
+ #define DWC3_EP_TXFIFO_RESIZED		BIT(12)
+ #define DWC3_EP_DELAY_STOP             BIT(13)
+ #define DWC3_EP_RESOURCE_ALLOCATED	BIT(14)
++#define DWC3_EP_PENDING_NOOP_START	BIT(15)
  
- /* UCSI versions */
-+#define UCSI_VERSION_1_0	0x0100
- #define UCSI_VERSION_1_2	0x0120
- #define UCSI_VERSION_2_0	0x0200
- #define UCSI_VERSION_2_1	0x0210
-diff --git a/drivers/usb/typec/ucsi/ucsi_acpi.c b/drivers/usb/typec/ucsi/ucsi_acpi.c
-index eeb457ff255e4..47630be780ebb 100644
---- a/drivers/usb/typec/ucsi/ucsi_acpi.c
-+++ b/drivers/usb/typec/ucsi/ucsi_acpi.c
-@@ -131,6 +131,32 @@ static const struct ucsi_operations ucsi_acer_ops = {
- 	.async_write = ucsi_acpi_async_write
- };
+ 	/* This last one is specific to EP0 */
+ #define DWC3_EP0_DIR_IN			BIT(31)
+@@ -1613,7 +1614,8 @@ int dwc3_send_gadget_ep_cmd(struct dwc3_ep *dep, unsigned int cmd,
+ int dwc3_send_gadget_generic_command(struct dwc3 *dwc, unsigned int cmd,
+ 		u32 param);
+ void dwc3_gadget_clear_tx_fifos(struct dwc3 *dwc);
+-void dwc3_remove_requests(struct dwc3 *dwc, struct dwc3_ep *dep, int status);
++void dwc3_remove_requests(struct dwc3 *dwc, struct dwc3_ep *dep, int status,
++			  bool interrupt);
+ #else
+ static inline int dwc3_gadget_init(struct dwc3 *dwc)
+ { return 0; }
+diff --git a/drivers/usb/dwc3/ep0.c b/drivers/usb/dwc3/ep0.c
+index 764360ac7e368..700fb9f450070 100644
+--- a/drivers/usb/dwc3/ep0.c
++++ b/drivers/usb/dwc3/ep0.c
+@@ -313,7 +313,7 @@ void dwc3_ep0_out_start(struct dwc3 *dwc)
+ 		if (dwc->connected)
+ 			dwc3_stop_active_transfer(dwc3_ep, false, true);
+ 		else
+-			dwc3_remove_requests(dwc, dwc3_ep, -ESHUTDOWN);
++			dwc3_remove_requests(dwc, dwc3_ep, -ESHUTDOWN, false);
+ 	}
+ }
  
-+static int ucsi_hp_read(struct ucsi *ucsi, unsigned int offset,
-+			void *val, size_t val_len)
-+{
-+	struct ucsi_acpi *ua = ucsi_get_drvdata(ucsi);
-+	u16 *version = val;
-+	int ret;
+diff --git a/drivers/usb/dwc3/gadget.c b/drivers/usb/dwc3/gadget.c
+index 4a232280936e1..bb73fdd666559 100644
+--- a/drivers/usb/dwc3/gadget.c
++++ b/drivers/usb/dwc3/gadget.c
+@@ -978,9 +978,14 @@ static int __dwc3_gadget_ep_enable(struct dwc3_ep *dep, unsigned int action)
+ 	 * Response Update Transfer command.
+ 	 */
+ 	if (dep->stream_capable) {
+-		ret = dwc3_gadget_ep_start_noop_transfer(dep);
+-		if (ret < 0)
+-			return ret;
++		if (dep->flags & (DWC3_EP_END_TRANSFER_PENDING |
++				  DWC3_EP_DELAY_STOP)) {
++			dep->flags |= DWC3_EP_PENDING_NOOP_START;
++		} else {
++			ret = dwc3_gadget_ep_start_noop_transfer(dep);
++			if (ret < 0)
++				return ret;
++		}
+ 	}
+ 
+ out:
+@@ -989,16 +994,21 @@ static int __dwc3_gadget_ep_enable(struct dwc3_ep *dep, unsigned int action)
+ 	return 0;
+ }
+ 
+-void dwc3_remove_requests(struct dwc3 *dwc, struct dwc3_ep *dep, int status)
++void dwc3_remove_requests(struct dwc3 *dwc, struct dwc3_ep *dep, int status,
++			  bool interrupt)
+ {
+ 	struct dwc3_request		*req;
+ 
+-	dwc3_stop_active_transfer(dep, false, false);
++	dwc3_stop_active_transfer(dep, false, interrupt);
+ 
+ 	/* If endxfer is delayed, avoid unmapping requests */
+ 	if (dep->flags & DWC3_EP_DELAY_STOP)
+ 		return;
+ 
++	/* Give the controller time to stop accessing the request buffers */
++	if (dep->flags & DWC3_EP_END_TRANSFER_PENDING)
++		mdelay(1);
 +
-+	ret = ucsi_acpi_read(ucsi, offset, val, val_len);
-+	if (ret)
-+		return ret;
+ 	/* - giveback all requests to gadget driver */
+ 	while (!list_empty(&dep->started_list)) {
+ 		req = next_request(&dep->started_list);
+@@ -1047,7 +1057,7 @@ static int __dwc3_gadget_ep_disable(struct dwc3_ep *dep)
+ 
+ 	dep->flags &= ~DWC3_EP_ENABLED;
+ 
+-	dwc3_remove_requests(dwc, dep, -ESHUTDOWN);
++	dwc3_remove_requests(dwc, dep, -ESHUTDOWN, true);
+ 
+ 	dep->stream_capable = false;
+ 	dep->type = 0;
+@@ -1059,6 +1069,15 @@ static int __dwc3_gadget_ep_disable(struct dwc3_ep *dep)
+ 	 */
+ 	if (dep->flags & DWC3_EP_DELAY_STOP)
+ 		mask |= (DWC3_EP_DELAY_STOP | DWC3_EP_TRANSFER_STARTED);
 +
-+	/* Firmware fills in VERSION (1.0) only after the first command completes */
-+	if (offset == UCSI_VERSION && val_len == sizeof(*version) && !*version) {
-+		dev_warn(ua->dev, "UCSI version is zero, assuming 1.0\n");
-+		*version = UCSI_VERSION_1_0;
++	/*
++	 * The End Transfer command is still in progress.  Do not clear the
++	 * flags, so that the ep is only rearmed once the command completes.
++	 */
++	if (dep->flags & DWC3_EP_END_TRANSFER_PENDING)
++		mask |= (DWC3_EP_END_TRANSFER_PENDING |
++			 DWC3_EP_TRANSFER_STARTED);
++
+ 	dep->flags &= mask;
+ 
+ 	/* Clear out the ep descriptors for non-ep0 */
+@@ -2438,7 +2457,7 @@ static void dwc3_stop_active_transfers(struct dwc3 *dwc)
+ 		if (!dep)
+ 			continue;
+ 
+-		dwc3_remove_requests(dwc, dep, -ESHUTDOWN);
++		dwc3_remove_requests(dwc, dep, -ESHUTDOWN, false);
+ 	}
+ }
+ 
+@@ -3757,7 +3776,16 @@ static void dwc3_gadget_endpoint_command_complete(struct dwc3_ep *dep,
+ 			dwc3_ep0_send_delayed_status(dwc);
+ 	}
+ 
++	if (dep->flags & DWC3_EP_PENDING_NOOP_START) {
++		dep->flags &= ~DWC3_EP_PENDING_NOOP_START;
++
++		if (!(dep->flags & DWC3_EP_DELAY_START) &&
++		    (dep->flags & DWC3_EP_ENABLED))
++			dwc3_gadget_ep_start_noop_transfer(dep);
 +	}
 +
-+	return 0;
-+}
-+
-+static const struct ucsi_operations ucsi_hp_ops = {
-+	.read = ucsi_hp_read,
-+	.sync_write = ucsi_acpi_sync_write,
-+	.async_write = ucsi_acpi_async_write
-+};
-+
- static int
- ucsi_zenbook_read(struct ucsi *ucsi, unsigned int offset, void *val, size_t val_len)
- {
-@@ -205,6 +231,13 @@ static const struct dmi_system_id ucsi_acpi_quirks[] = {
- 		},
- 		.driver_data = (void *)&ucsi_acer_ops,
- 	},
-+	{
-+		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "HP"),
-+			DMI_MATCH(DMI_BOARD_NAME, "8ED9"),
-+		},
-+		.driver_data = (void *)&ucsi_hp_ops,
-+	},
- 	{
- 		.matches = {
- 			DMI_MATCH(DMI_SYS_VENDOR, "ASUSTeK COMPUTER INC."),
+ 	if ((dep->flags & DWC3_EP_DELAY_START) &&
++	    (dep->flags & DWC3_EP_ENABLED) &&
+ 	    !usb_endpoint_xfer_isoc(dep->endpoint.desc))
+ 		__dwc3_gadget_kick_transfer(dep);
+ 
 -- 
 2.53.0
 
