@@ -1,61 +1,86 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379558;
-	b=tbpLInF8Mb1bJfaxIw1axNsciLebV5314GF5l70FFJqp35FCyHlvYhvj57b/CX/CTZKY
-	 vHPo4PMfJHL08KS4Xx5eqUue0ggFX7DfA1BwUdhW481Fiso8Py5WbvrlV1NNV9DZwGgCI
-	 FXld3+fNoE6nnQ6JDq6crx7M5g+5MgtSWdrlV9u4/afkTtfWNdWE8jIdiYvcTiCS/3iff
-	 cxWfoBrjUBZn3XFVrhE95YzeUQXaMz2TogdUtWjwzfREdlE0N05jwbgrCJHebkXFbp/Ui
-	 BsEehZNKEJ/T3ZDLx6Rr4P61uKiDgq+silAJodic4qNVjq0gDQNVqY9CYIO9CrXzb8w==
+	t=1796379561;
+	b=vH57LexYHS0HYXEjf1meq44zIrdPODlMyRbIbr+D2YH3PneHJkQ9H0yIm46M8nYoV0Cx
+	 p6PqQy4WS+ZglUs3F8novojg05HobHkvR3CaoHjddX0WiL6W8tdmFFYJvIVLNA1sxHIiv
+	 EF4XUdu9PKh2QRtsw4A66c83NkOq8iABrRUQOW0DjDek5wtdtUaXIMBBkzseZp90zNsGd
+	 2lfMI3WZHYxmMkoPZWqwyhKuN1jjRLK8H1Z4WS54rRBQM2orpsHQfSAi0Sj14l1YZpL7j
+	 zYkqREksTs/Q3Hl8aVKV2nq/xzZikaR8UjuGfO/FU3uPsCCMKpPwrlwQoUX8JbrEE+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379558;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379561;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=owBAFIAHGW0YOzBGqA8T/zglNCPx1wz1xNXqemK17NE=;
-	b=wih7Zz/js1x7CAP1kvNslJaSTQ8jpm5NO32O8EPjGXs8VQZSK41XaNIQNjAp3RQfgCM8
-	 fnHB0C5CeShKbVxqPy4TZndsxOfZXe91TLC1avEc3SyphFIu6q2UmFVIjyLyXgpSCXQ96
-	 zFv/vSqGTtHInvPemMyYhhUZCKQrA+JnVOswqvkdVlrfve8sszLNnyow3SVbHK5T39d2l
-	 17Rmiy0lUsnedUiF7Qzt8lEI0+QzT4MDU9ne3hUJSR+u53zsZ+Q7k8m7N1nPz2bIVn+v5
-	 aUFa2SZ1OoHfKb8C/lEjuUA/AverGI4Cu6fHRzpMM+mCa/pX2UkucYszodXjwSOMy+w==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=keO+4t1/DBDFaDlHCT2tBwiz5Oex0pWO5BW+e7CeBnI=;
+	b=grGAswKWygx2Kq2kopg0GhcxygjF8SBtF+iX+wE2WCUG5oFKa5AWIjqltEgNHfHw2HBD
+	 SV++RAqYxIxcDe5HPHcEo/0AFMwF/aRzKxaeRgE/PKHoRtaGCY+rMuzTyTuJqPBsuvAFe
+	 BfbFT6lka+oDvlSzEgKYh4BsiCQMOFIDvNtE9fhzr9VC+6QsW9m48GpWx8JFXGmwdyBRo
+	 CK7OgA+0/dnLtF26h4hbDbZO1iogvKTdqrenNCyYLTbnM924AGCdTkiP9kW56Acllgy1L
+	 WbmgvTMRGjDTVs30jK6NKnnN8TRbotoMqOcJSsrk4IirW6iO5Yj2ZiE3fhyceZZQrZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wqgTT5GZ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mKgGcCCa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1300606A32C;
-	Fri,  4 Dec 2026 10:19:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8793606A322;
+	Fri,  4 Dec 2026 10:19:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wqgTT5GZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2BEF01F00937;
-	Fri,  4 Dec 2026 10:19:18 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mKgGcCCa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42DDA1F0093A;
+	Fri,  4 Dec 2026 10:19:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379558;
-	bh=owBAFIAHGW0YOzBGqA8T/zglNCPx1wz1xNXqemK17NE=;
+	s=korg; t=1796379560;
+	bh=keO+4t1/DBDFaDlHCT2tBwiz5Oex0pWO5BW+e7CeBnI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=wqgTT5GZmG7Afy0tJwJECr8BGgdqdYBJZ9vgfLO4B4tm8/MliovOz7zik/0rHuMws
-	 +mn4TQFpl0/AF8WqvsNLV//F1RsciWvu7ubg2JLqvw+ur5lGQIX6N7ln18UUmn2yDj
-	 maTWNMQGICfRJP+lmYl0OwbQNaMjEUht8XormUbg=
+	b=mKgGcCCaqR4yxm1Y6kdb168q4k+3s60d7caI8ph6nr/AMN7rXChlS4P3uLZWkeit/
+	 4JGcAg/UVY8r6hsh4jXIKWg7+8lTJZvwEsxmHGSL1Husiw3f3pl+g9V7CBoXsEXKCC
+	 szdSyc0VGD6lk5oHF9bc/D2S6Ah+RmkA/ruEuXls=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	David Hildenbrand <david@redhat.com>,
-	Peter Xu <peterx@redhat.com>,
-	Andrea Arcangeli <aarcange@redhat.com>,
-	Hugh Dickins <hughd@google.com>,
-	Jason Gunthorpe <jgg@nvidia.com>,
-	John Hubbard <jhubbard@nvidia.com>,
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
-	Shuah Khan <shuah@kernel.org>,
-	Vlastimil Babka <vbabka@suse.cz>,
-	Andrew Morton <akpm@linux-foundation.org>,
+	Samarth Narang <samarth.colleges@gmail.com>,
 	Lance Yang <lance.yang@linux.dev>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0014/1059] mm/ksm: fix KSM COW breaking with userfaultfd-wp via FAULT_FLAG_UNSHARE
-Date: Fri,  4 Dec 2026 18:52:25 +0900
-Message-ID: <20261204100644.386597942@linuxfoundation.org>
+	Andrew Morton <akpm@linux-foundation.org>,
+	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+	"Kiryl Shutsemau (Meta)" <kas@kernel.org>,
+	"David Hildenbrand (Arm)" <david@kernel.org>,
+	Mel Gorman <mgorman@techsingularity.net>,
+	Chengming Zhou <chengming.zhou@linux.dev>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>,
+	=?UTF-8?q?J=C3=A9r=C3=B4me=20Glisse?= <jglisse@redhat.com>,
+	Andrea Arcangeli <aarcange@redhat.com>,
+	Peter Xu <peterx@redhat.com>,
+	Bobby Powers <bobbypowers@gmail.com>,
+	Brian Geffon <bgeffon@google.com>,
+	Denis Plotnikov <dplotnikov@virtuozzo.com>,
+	Doug Gilbert <dgilbert@interlog.com>,
+	Hugh Dickins <hughd@google.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Martin Cracauer <cracauer@cons.org>,
+	Marty McFadden <mcfadden8@llnl.gov>,
+	Maya Gokhale <gokhale2@llnl.gov>,
+	Pavel Emelyanov <xemul@openvz.org>,
+	Rik van Riel <riel@surriel.com>,
+	Shaohua Li <shli@fb.com>,
+	James Houghton <jthoughton@google.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sean Christopherson <seanjc@google.com>,
+	SJ Park <sj@kernel.org>,
+	Zi Yan <ziy@nvidia.com>,
+	Mohammed EL Kadiri <med08elkadiri@gmail.com>,
+	Sasha Levin <sashal@kernel.org>,
+	Xu Xin <xu.xin@linux.dev>
+Subject: [PATCH 6.1 0015/1059] mm/ksm: fix userfaultfd protection during merge and unmerge
+Date: Fri,  4 Dec 2026 18:52:26 +0900
+Message-ID: <20261204100644.416021895@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -71,126 +96,105 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.1-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: David Hildenbrand <david@redhat.com>
+From: Lance Yang <lance.yang@linux.dev>
 
-[ Upstream commit 6cce3314b928b2db7d5f48171e18314226551c3f ]
+[ Upstream commit 990d6c2194a938a19a8cf94c6cfd75171345089b ]
 
-Let's stop breaking COW via a fake write fault and let's use
-FAULT_FLAG_UNSHARE instead.  This avoids any wrong side effects of the
-fake write fault, such as mapping the PTE writable and marking the pte
-dirty/softdirty.
+KSM loses userfaultfd protection when replace_page() builds a new PTE from
+vma->vm_page_prot.  Dropping its uffd bit lets a subsequent write go
+through ordinary COW instead of userfaultfd write protection handling.
+For RWP, a merged page also becomes readable without faulting.
 
-Consequently, we will no longer trigger a fake write fault and break COW
-without any such side-effects.
+Keeping the uffd bit and restoring PAGE_NONE fixes merging, but we also
+have to handle unmerging.  An existing KSM page can be protected with RWP
+before MADV_UNMERGEABLE, so unmerging already needs fixing independently
+of preserving RWP during merging.
 
-Also, this fixes KSM interaction with userfaultfd-wp: when we have a KSM
-page that's write-protected by userfaultfd, break_ksm()->handle_mm_fault()
-will fail with VM_FAULT_SIGBUS and will simply return in break_ksm() with
-0 instead of actually breaking COW.
+Unsharing replaces a shared page with a private one and should leave
+userfaultfd protection in place, as do_wp_page() already does for write
+protection.  Currently, an unshare fault reaches do_uffd_rwp() before it
+can proceed to do_wp_page().
 
-For now, the KSM unmerge tests can trigger that:
-    $ sudo ./ksm_functional_tests
-    TAP version 13
-    1..3
-    # [RUN] test_unmerge
-    ok 1 Pages were unmerged
-    # [RUN] test_unmerge_discarded
-    ok 2 Pages were unmerged
-    # [RUN] test_unmerge_uffd_wp
-    not ok 3 Pages were unmerged
-    Bail out! 1 out of 3 tests failed
-    # Planned tests != run tests (2 != 3)
-    # Totals: pass:2 fail:1 xfail:0 xpass:0 skip:0 error:0
+- With synchronous RWP, handle_userfault() returns VM_FAULT_SIGBUS.
+  break_ksm() then reports success with a KSM page still merged.
 
-The warning in dmesg also indicates this wrong handling:
-    [  230.096368] FAULT_FLAG_ALLOW_RETRY missing 881
-    [  230.100822] CPU: 1 PID: 1643 Comm: ksm-uffd-wp [...]
-    [  230.110124] Hardware name: [...]
-    [  230.117775] Call Trace:
-    [  230.120227]  <TASK>
-    [  230.122334]  dump_stack_lvl+0x44/0x5c
-    [  230.126010]  handle_userfault.cold+0x14/0x19
-    [  230.130281]  ? tlb_finish_mmu+0x65/0x170
-    [  230.134207]  ? uffd_wp_range+0x65/0xa0
-    [  230.137959]  ? _raw_spin_unlock+0x15/0x30
-    [  230.141972]  ? do_wp_page+0x50/0x590
-    [  230.145551]  __handle_mm_fault+0x9f5/0xf50
-    [  230.149652]  ? mmput+0x1f/0x40
-    [  230.152712]  handle_mm_fault+0xb9/0x2a0
-    [  230.156550]  break_ksm+0x141/0x180
-    [  230.159964]  unmerge_ksm_pages+0x60/0x90
-    [  230.163890]  ksm_madvise+0x3c/0xb0
-    [  230.167295]  do_madvise.part.0+0x10c/0xeb0
-    [  230.171396]  ? do_syscall_64+0x67/0x80
-    [  230.175157]  __x64_sys_madvise+0x5a/0x70
-    [  230.179082]  do_syscall_64+0x58/0x80
-    [  230.182661]  ? do_syscall_64+0x67/0x80
-    [  230.186413]  entry_SYSCALL_64_after_hwframe+0x63/0xcd
+- With asynchronous RWP, protection is cleared before unsharing.
 
-This is primarily a fix for KSM+userfaultfd-wp, however, the fake write
-fault was always questionable.  As this fix is not easy to backport and
-it's not very critical, let's not cc stable.
+Preserve the uffd bit when merging, and restore PAGE_NONE for RWP.  Let
+FAULT_FLAG_UNSHARE skip RWP fault handling and keep PAGE_NONE on each
+private copy as well.  Unsharing can then complete with RWP still armed
+for a subsequent access.
 
-Link: https://lkml.kernel.org/r/20221021101141.84170-6-david@redhat.com
-Fixes: 529b930b87d9 ("userfaultfd: wp: hook userfault handler to write protection fault")
-Signed-off-by: David Hildenbrand <david@redhat.com>
-Acked-by: Peter Xu <peterx@redhat.com>
-Cc: Andrea Arcangeli <aarcange@redhat.com>
-Cc: Hugh Dickins <hughd@google.com>
-Cc: Jason Gunthorpe <jgg@nvidia.com>
-Cc: John Hubbard <jhubbard@nvidia.com>
-Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
-Cc: Shuah Khan <shuah@kernel.org>
-Cc: Vlastimil Babka <vbabka@suse.cz>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-
+Link: https://lore.kernel.org/20261026130054.91461-1-lance.yang@linux.dev
+Link: https://lore.kernel.org/all/20261019010934.697895-1-samarth.colleges@gmail.com/
+Link: https://lore.kernel.org/all/20261020055518.36087-1-lance.yang@linux.dev/
+Fixes: 63b2d4174c4a ("userfaultfd: wp: add the writeprotect API to userfaultfd ioctl")
+Fixes: 2d427bb01639 ("mm/userfaultfd: add RWP fault delivery and expose UFFDIO_REGISTER_MODE_RWP")
+Signed-off-by: Samarth Narang <samarth.colleges@gmail.com>
 Signed-off-by: Lance Yang <lance.yang@linux.dev>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Co-developed-by: Samarth Narang <samarth.colleges@gmail.com>
+Acked-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Reviewed-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
+Acked-by: David Hildenbrand (Arm) <david@kernel.org>
+Cc: Mel Gorman <mgorman@techsingularity.net>
+Cc: Xu Xin <xu.xin@linux.dev>"
+Cc: Chengming Zhou <chengming.zhou@linux.dev>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Suren Baghdasaryan <surenb@google.com>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: Jérôme Glisse <jglisse@redhat.com>
+Cc: Andrea Arcangeli <aarcange@redhat.com>
+Cc: Peter Xu <peterx@redhat.com>
+Cc: Bobby Powers <bobbypowers@gmail.com>
+Cc: Brian Geffon <bgeffon@google.com>
+Cc: Denis Plotnikov <dplotnikov@virtuozzo.com>
+Cc: Doug Gilbert <dgilbert@interlog.com>
+Cc: Hugh Dickins <hughd@google.com>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Martin Cracauer <cracauer@cons.org>
+Cc: Marty McFadden <mcfadden8@llnl.gov>
+Cc: Maya Gokhale <gokhale2@llnl.gov>
+Cc: Pavel Emelyanov <xemul@openvz.org>
+Cc: Rik van Riel <riel@surriel.com>
+Cc: Shaohua Li <shli@fb.com>
+Cc: James Houghton <jthoughton@google.com>
+Cc: Jonathan Corbet <corbet@lwn.net>
+Cc: Paolo Bonzini <pbonzini@redhat.com>
+Cc: Sean Christopherson <seanjc@google.com>
+Cc: SJ Park <sj@kernel.org>
+Cc: Zi Yan <ziy@nvidia.com>
+Cc: Mohammed EL Kadiri <med08elkadiri@gmail.com>
+Cc: <stable@vger.kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- mm/ksm.c | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+ mm/ksm.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/mm/ksm.c b/mm/ksm.c
-index b35485868d5b8..99147df91a69c 100644
+index 99147df91a69c..6b38684ce4552 100644
 --- a/mm/ksm.c
 +++ b/mm/ksm.c
-@@ -422,17 +422,15 @@ static inline bool ksm_test_exit(struct mm_struct *mm)
- }
+@@ -1182,6 +1182,10 @@ static int replace_page(struct vm_area_struct *vma, struct page *page,
+ 	if (pte_soft_dirty(orig_pte))
+ 		newpte = pte_mksoft_dirty(newpte);
  
- /*
-- * We use break_ksm to break COW on a ksm page: it's a stripped down
-+ * We use break_ksm to break COW on a ksm page by triggering unsharing,
-+ * such that the ksm page will get replaced by an exclusive anonymous page.
-  *
-- *	if (get_user_pages(addr, 1, FOLL_WRITE, &page, NULL) == 1)
-- *		put_page(page);
-- *
-- * but taking great care only to touch a ksm page, in a VM_MERGEABLE vma,
-+ * We take great care only to touch a ksm page, in a VM_MERGEABLE vma,
-  * in case the application has unmapped and remapped mm,addr meanwhile.
-  * Could a ksm page appear anywhere else?  Actually yes, in a VM_PFNMAP
-  * mmap of /dev/mem, where we would not want to touch it.
-  *
-- * FAULT_FLAG/FOLL_REMOTE are because we do this outside the context
-+ * FAULT_FLAG_REMOTE/FOLL_REMOTE are because we do this outside the context
-  * of the process that owns 'vma'.  We also do not want to enforce
-  * protection keys here anyway.
-  */
-@@ -456,7 +454,7 @@ static int break_ksm(struct vm_area_struct *vma, unsigned long addr)
- 		if (!ksm_page)
- 			return 0;
- 		ret = handle_mm_fault(vma, addr,
--				      FAULT_FLAG_WRITE | FAULT_FLAG_REMOTE,
-+				      FAULT_FLAG_UNSHARE | FAULT_FLAG_REMOTE,
- 				      NULL);
- 	} while (!(ret & (VM_FAULT_SIGBUS | VM_FAULT_SIGSEGV | VM_FAULT_OOM)));
++	/* Preserve uffd-wp when replacing the page. */
++	if (pte_uffd_wp(orig_pte))
++		newpte = pte_mkuffd_wp(newpte);
++
+ 	flush_cache_page(vma, addr, pte_pfn(*ptep));
  	/*
+ 	 * No need to notify as we are replacing a read only page with another
 -- 
 2.53.0
 
