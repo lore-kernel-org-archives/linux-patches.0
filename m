@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389507;
-	b=3z7N7yjBafHC/fS50pqkM85Brsmf3DScMb6krCyqalsn07OFftjZvt9jeXRCDiM+dcyE
-	 Y/udiIQ5yWyvo4/EHbq/D5GFHkaf8iVTh260E8I7AYn2ZsE28iSEpveJ156pnP9c1Kbe2
-	 8+9VA+4fipwlK/yNQxkhPuqY/Z8nYcSfLeCwXkgcf2YMvZkeAnzSrON/ACtIQrOPsLaT2
-	 klgbj+1RE3Zh6kaVcPPbK8ZCRHge1MRZ+CkRB7Umuq6I8vK6WCz0d5FsUQx10hS22n2ek
-	 X4qLCQo6utlHRcPBVxBj86C7Ph8wLRtGRc+ZAkX1dinTQ2hmENwaTvGPzruru2nUpJQ==
+	t=1796389510;
+	b=dU45FRAaivBAHeBUxdL7SKXGrYwufdaAqGpqkjjTOvbvH8Nd7i/CFlnWCjvKByAr9wdW
+	 hijjHxrBnstH2tYx5Ib6ZPYD2Ifqb5EaG3kVlPqwifKGFnI+0iEdNKPagwMMC+FUQX+Zq
+	 wG14jyaj2rYY4MoPakVPhti0x6UlAtf77xcqTr72TSUWhTdlA4lAI8pWxYoPCfpq3kmiz
+	 eCW+fBaipYZk4Parl5P20/WUQxTdP2JVUetTAMA9YezSlKvwwScCMx/sEyuSNApblhtv9
+	 wHxDr+p29AyJV6nso8m/GHEpAgpGSkOKEeS0DF1RlWAr6I+gypSgnJHLHoIodg6fDnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389507;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389510;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=NVDNy11ZBiuH0zt8AY+tx8KuG1dbZZRqF0a9fG+IuNc=;
-	b=3v61C/c/BcBOnkUflEia2OzHnRE3rDX0lRxujQ01HuPnabtil5ABKlxFy/3MHUU8gCqD
-	 uYJ7B24Uc8IQQh/a5CPvn0tettIE984DVSiqonkPC5jjCXt5L8NCxWz+Q8XVOU0n8BCYu
-	 8JHodtXGecdtm97PKREGRr1htldSmS8zWzXkngYwfSr5DDqpWVXUZaTWy4PxUz9XppTy4
-	 ldSugKf4hmxDwMUCJpo3AKjTHAEx6uXKsf9DSvc1jSViO0aZiX5woAhZnCZWR48FN2EGs
-	 n1gwHRv7SKOxjHpCXwSg8APEoOudnDxE5E1Xw+DuEyddaG4k2dUBDta1tLOTr/8qUCQ==
+	bh=+sttRo7Ktw2syf1fKi1XrWMqAX3notRgYvO+9CWeiFs=;
+	b=5MH2pHEM5fBdhyH1aZbVNeB5V7d/CBYq2SqjMfwvWmZCAyPbkbIXH4/qUdjgQzp0bEcI
+	 cU/iEoTPLTEiUC6EWIr3tyO5Ga4WmV6UP7R0t1J/D5SSyT0opST6wSmBi0kGk9/xOskh9
+	 4bLmodvfMFIunuVT8Imq6psVQjmasPzRBoZHWRxDl4MAkuhiDGRcwIWNYWFmT0TUqymbI
+	 9GR+b7TtyabQPzaBGT+AjZyXXuUaHdvCOWwmYlz9yTpH+e2se887w2qBiacExRZd+F88V
+	 8BvCu/8dLVab/abBy3wCPNX7vl2Sz2lQYj5KhKka6AzlSCIOs6pSbawfe3hsaY88NWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qr7Bkvm2;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KoZBqt+X;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76E67606A335;
-	Fri,  4 Dec 2026 13:05:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07CC8606A32C;
+	Fri,  4 Dec 2026 13:05:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qr7Bkvm2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3CDE1F000C2;
-	Fri,  4 Dec 2026 13:05:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KoZBqt+X
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD8011F000C2;
+	Fri,  4 Dec 2026 13:05:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796389507;
-	bh=NVDNy11ZBiuH0zt8AY+tx8KuG1dbZZRqF0a9fG+IuNc=;
+	s=korg; t=1796389509;
+	bh=+sttRo7Ktw2syf1fKi1XrWMqAX3notRgYvO+9CWeiFs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=qr7Bkvm20ZAHWChgAEwMeBXnhIU5xCewwLBoif85lcevXg3nJypquLKKzgV/+xz3g
-	 WL3NlxXrorjSYzzkjvtqvfNe7fkPLJt4SfAYdwIMgmlOXhDQS/aVw0jIOWr3aO3PIa
-	 pq2O2IuZE+2LzY5PTM65a4lbZeBV7D6IbsYGM0K8=
+	b=KoZBqt+XahqcNJpR5f4u9vpO7kB9fA+h51suVNFhgUZO6Ca7rKWAB21cXDJhLLaNW
+	 k3N7RnDvjh5n0GuWI5h7v70Sc2BrlCW+QFdWamYiTaja+C7iTcJ363VAIXi/ejm2t6
+	 Bi9g0SJ+wsRKr9USvuS+y+JQz6vg+0HNjevfKOHY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Shao Mingyin <shao.mingyin@zte.com.cn>,
-	"Martin K. Petersen (Oracle)" <mkp@kernel.org>
-Subject: [PATCH 6.1 1015/1059] scsi: target: Fix NULL pointer dereference in target_dev_alua_lu_gp_store()
-Date: Fri,  4 Dec 2026 19:09:06 +0900
-Message-ID: <20261204100710.270142009@linuxfoundation.org>
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>
+Subject: [PATCH 6.1 0978/1059] s390/appldata: Fix error handling in appldata_generic_handler()
+Date: Fri,  4 Dec 2026 19:08:29 +0900
+Message-ID: <20261204100709.341196762@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -67,50 +68,67 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Shao Mingyin <shao.mingyin@zte.com.cn>
+From: Gerald Schaefer <gerald.schaefer@linux.ibm.com>
 
-commit fe5988e8708e1d42cb844bd9ac8f0a51388061fc upstream.
+commit 0f01f3156f260a5fbce3b4017e1f1ff93cb29465 upstream.
 
-Writing "NULL" to the alua_lu_gp attribute clears the ALUA LU group
-association of a device. The attribute can be written again after the
-association has already been cleared. In that case lu_gp_mem->lu_gp and
-lu_gp_new are both NULL, but the code still calls
-__core_alua_attach_lu_gp_mem(), which dereferences the NULL lu_gp pointer:
+appldata_generic_handler() always returns 0 after starting or stopping
+monitor recording.
 
-  BUG: kernel NULL pointer dereference, address: 0000000000000000
-  ...
-  __core_alua_attach_lu_gp_mem
-  target_dev_alua_lu_gp_store
+So "echo {0,1} > /proc/sys/appldata/{os,mem,net_sum}" returns success even
+when DIAG 0xDC failed. A failed start would keep ops->active as 0, so
+reading the sysctl later would correctly reflect this.
 
-Clearing an already cleared association is a no-op, so return early when
-there is no association left to clear.
+A failed stop would falsely set ops->active to 0 and decrement module
+refcount. This would allow the data gathering module to be removed, and
+the data buffer to be freed, while z/VM monitor service is still collecting
+data from that buffer.
 
-Fixes: c66ac9db8d4a ("[SCSI] target: Add LIO target core v4.0.0-rc6")
-Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
+Fix this by returning -EIO when appldata_diag() failed, and only set
+ops->active to 0 and decrement module refcount when it succeeded on stop
+path.
+
 Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/20261026194955694FnXGoQ352dstLk5HPBqCG@zte.com.cn
-Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
+Signed-off-by: Gerald Schaefer <gerald.schaefer@linux.ibm.com>
+Reviewed-by: Heiko Carstens <hca@linux.ibm.com>
+Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
+Signed-off-by: Alexander Gordeev <agordeev@linux.ibm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/target/target_core_configfs.c |    8 ++++++++
- 1 file changed, 8 insertions(+)
+ arch/s390/appldata/appldata_base.c |   12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
---- a/drivers/target/target_core_configfs.c
-+++ b/drivers/target/target_core_configfs.c
-@@ -2377,6 +2377,14 @@ static ssize_t target_dev_alua_lu_gp_sto
+--- a/arch/s390/appldata/appldata_base.c
++++ b/arch/s390/appldata/appldata_base.c
+@@ -330,21 +330,25 @@ appldata_generic_handler(struct ctl_tabl
+ 			pr_err("Starting the data collection for %s "
+ 			       "failed with rc=%d\n", ops->name, rc);
+ 			module_put(ops->owner);
++			rc = -EIO;
+ 		} else
+ 			ops->active = 1;
+ 	} else if (!active && (ops->active == 1)) {
+-		ops->active = 0;
+ 		rc = appldata_diag(ops->record_nr, APPLDATA_STOP_REC,
+ 				(unsigned long) ops->data, ops->size,
+ 				ops->mod_lvl);
+-		if (rc != 0)
++		if (rc != 0) {
+ 			pr_err("Stopping the data collection for %s "
+ 			       "failed with rc=%d\n", ops->name, rc);
+-		module_put(ops->owner);
++			rc = -EIO;
++		} else {
++			ops->active = 0;
++			module_put(ops->owner);
++		}
+ 	}
+ 	mutex_unlock(&appldata_ops_mutex);
+ 	module_put(ops->owner);
+-	return 0;
++	return rc;
+ }
  
- 	spin_lock(&lu_gp_mem->lu_gp_mem_lock);
- 	lu_gp = lu_gp_mem->lu_gp;
-+	if (!lu_gp && !lu_gp_new) {
-+		/*
-+		 * The LU group association has already been cleared, so
-+		 * there is nothing left to do.
-+		 */
-+		spin_unlock(&lu_gp_mem->lu_gp_mem_lock);
-+		return count;
-+	}
- 	if (lu_gp) {
- 		/*
- 		 * Clearing an existing lu_gp association, and replacing
+ /*************************** /proc stuff <END> *******************************/
 
 
