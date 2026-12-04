@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385158;
-	b=RfIK+d+tvy4ee8oUFygZrpoK808yud0QCNFV7iEZr2VhRT/No0gqRjoPMXYAtHOfJ3Fi
-	 uNv7SJvhB0ZpIwm8kUNDw5lOffGmEQeV60Y4N38sdL73Qus0TQRDsZWledlV9cuG8BtLp
-	 BP2vuqvZBjLQOMcDn0T+Pd9Ig+b2xWIpfxwxXE8z6FpFUy0yWG1cEQ5pQ0F3JFd8whirI
-	 xjJxe2MaRd37qtJd5Z2sGWlnQHdA09aigI4pO21GiGoOVdYf6LO7eLqCdNPAtXs7QlbnV
-	 MGMIxjjkoCVV+NpckjT6zogtwr0G9sERdJ/Ej09Tmwat0cgd5CgoyeaWhmsHeT1YPJg==
+	t=1796385160;
+	b=U6w7x227Ai/S7/WabSifcCTXg0UcZpSK0wNGJu1abfhAnG8skcIBJ3iZ0o2YrAFKWTNj
+	 s2Pjelh5E6d8WyPK+F72wACEBuAbKaB1q1ChcHTSTt+sprMpifNoHSRc5oqfi29W9cxIE
+	 OxD2V7P8zpbFIxLcPAYo0W03iuyetjCkjkdGiCncyqrqpItiqgEEq8lrGDlWf4CWa9Oik
+	 lp/A19koTZd21pkpMZX3lD0aEgJCjMSwIXtERWWm1JdX0+O77E8xqAofPyCWAYAkwKW56
+	 rSpwb6vlKTTh/S43d6YtWx8AXWYMlpGNTfbgDVhby/+XdwRqwskrQRE/X6720YOt8tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385158;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385160;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=SaZ0gP0byTJo1VhqBEEkDER5hXPvWB75rcrDP3JQkaY=;
-	b=Vn6Ba829vKpC4ACOLkrG++p9ICWuSr6YRUrOGFj9WfnlrqW5clREN6Vm0sTR4aPjQc24
-	 MCo2j4EIasN9FJXv9Xs+HMIpyKRzRVRdPaN65rE8PM7wEhrNmXDcugyCb6wX4cxMJHCGF
-	 qQbHV+Kl2OUp5Ix0V35ygXJ8DQBIBANmtOTGrWC+kDPVKEQ33LvMlpAqjtxuVjTV2P+xT
-	 tPzhMrNUv+xMHQsRPjlXsJvZMiUXKc1n+ayS6bcrsMpjP83ZDfVs+jUpK0xjomD9FDdgb
-	 jII1pmxt0u9p9syrpaw99maZeB6BuuV0LzLpiYfIz9yc3g628VvgqjRzigce83BHbhw==
+	bh=ec0l9nzjMEhPRO4sB15aXG813dvF1o5bStmwco+mOFI=;
+	b=l6f4mwUGpJttFn48Qaj07S68lg5n66AOqmLPiQSU1RyKrGZPzHcgFoImGxOzCo/n6rQT
+	 1THyguMG0eyAIUz10aE4XSlw8e+3Kqylf7xpAIQ8hc6wmgHT18egri4XM5v1+o+8STZUw
+	 7NpMBnOXMFLf2n5G1kP77bNdP4pisjRhc2XZurTcYpSr5f04l2CwqxxTKjhVt4WBiAf9d
+	 RRJq1ryrSzmvMsqs8sT3BG9mEeGGF11OOxdQncDqwyoAUHHbomligbBj/tcov53BzUayt
+	 ddMdOgcZhorzekoMHxf8ZrL9CbSD0iMmtStsRhoLO4dTy8nejenhc/uG0ingugtNB7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Fq0zJVXK;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KzhzOmzN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BC2F606A322;
-	Fri,  4 Dec 2026 11:52:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6982D606A32C;
+	Fri,  4 Dec 2026 11:52:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Fq0zJVXK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8AA261F000C2;
-	Fri,  4 Dec 2026 11:52:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KzhzOmzN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D58B31F000C2;
+	Fri,  4 Dec 2026 11:52:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385158;
-	bh=SaZ0gP0byTJo1VhqBEEkDER5hXPvWB75rcrDP3JQkaY=;
+	s=korg; t=1796385160;
+	bh=ec0l9nzjMEhPRO4sB15aXG813dvF1o5bStmwco+mOFI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Fq0zJVXKYrETGw/TjG1j+8xWK3l+gc5ICY6VQiNUukrfstpRj3st8U9cnGiecV5m5
-	 ZDrefbZcJabp590gRrVMMd2ho0YR7EFCX7MsxRLgAI46QJmbfxLnmMx+Q9ekvMRAWh
-	 g+JQPbcFLfBbCU9b+KWAT5OT8uejFAFCtnqLALCg=
+	b=KzhzOmzNPtmEDCCDXfp9MSJ/MC3F+uR/OOuPt9vT1lNXgcYVmEobrJdm1bOAY5OaU
+	 3XYyVF9U34+2yXryZUms3VDtUeOY82AEe9XMZq82V3BIUwvLKJDYoTFh9IxsMn9Z1+
+	 h2Y/wEJXzLISicMwJiS3/bRg9TpOpA897JK5BpUE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Cen Zhang <zzzccc427@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>,
+	Serhat Kumral <serhatkumral1@gmail.com>,
+	Leon Romanovsky <leon@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0441/1167] ALSA: aloop: Keep shared timer callbacks alive through close
-Date: Fri,  4 Dec 2026 18:57:48 +0900
-Message-ID: <20261204100713.501668058@linuxfoundation.org>
+Subject: [PATCH 6.6 0442/1167] RDMA/mlx5: Validate priority in STEERING_ANCHOR_CREATE handler
+Date: Fri,  4 Dec 2026 18:57:49 +0900
+Message-ID: <20261204100713.528055183@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,108 +68,43 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Cen Zhang <zzzccc427@gmail.com>
+From: Serhat Kumral <serhatkumral1@gmail.com>
 
-[ Upstream commit a7d4d780f34b9e43eefab6a7e6c9f4101f2c144e ]
+[ Upstream commit bb75e5580b15cd23ededf15683a5ad67d7b61aab ]
 
-The shared sound-timer callback must finish using the selected PCM
-runtimes before a close can detach them. loopback_snd_timer_period_elapsed()
-saves the active substreams under cable->lock, then drops the lock before
-calling snd_pcm_period_elapsed() or snd_pcm_stop_xrun(). The sound-timer
-backend has no per-stream close drain, and free_cable() keeps the timer
-open when the paired endpoint remains attached.
+In MLX5_IB_METHOD_STEERING_ANCHOR_CREATE, the user-supplied u16 priority
+is passed directly to _get_flow_table() without an upper bound check.
+This can lead to out-of-bounds array accesses on dev->flow_db priority
+tables.
 
-With both directions running on a shared sound timer, playback can be
-dropped and closed while a notification is pending. Capture keeps the
-timer alive, allowing this order:
+Check that priority does not exceed MLX5_IB_FLOW_LAST_PRIO before calling
+_get_flow_table(), matching the existing validation in raw_fs_rule_add()
+and mlx5_ib_create_flow().
 
-  Timer callback                       Playback owner
-  --------------                       --------------
-  select playback under cable->lock
-  unlock; delay notification
-                                       DROP; HW_FREE -> OPEN
-                                       close: snd_pcm_drop(); unlock
-                                       free_cable(); peer stays alive
-  snd_pcm_period_elapsed()
-    lock stream; cache runtime
-                                       snd_pcm_detach_substream()
-                                         free runtime and its fasync
-    read runtime->fasync
-
-The stream lock taken by snd_pcm_drop() cannot protect a notification
-that starts after it returns, and detach does not take it. The callback
-can therefore read runtime->fasync after the runtime has been freed, and
-an escaped notification can also reach a replacement runtime if the same
-substream slot is reopened before the notification resumes.
-
-Take the existing cable->stop_count reference under cable->lock when
-selecting the targets and release it after the PCM callbacks finish,
-including the XRUN path. free_cable() already removes the closing
-endpoint under that lock and waits for stop_count before returning, so
-runtime detach and slot reuse cannot overtake the notification.
-
-Fixes: 26c53379f98d ("ALSA: aloop: Support selection of snd_timer instead of jiffies")
-Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
-Assisted-by: LLM
-Link: https://patch.msgid.link/pm-pmb-275c4399f517e09d7188-v2-2f64c1328529ef7a8fec@gmail.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
-[ sashal: Replaced the snd_refcount get/put/sync calls with atomic_inc, atomic_dec_and_test plus wake_up, and the existing wait_event on stop_count, and adjusted the context for the non-scoped_guard locking. ]
+Fixes: 0c6ab0ca9a66 ("RDMA/mlx5: Expose steering anchor to userspace")
+Signed-off-by: Serhat Kumral <serhatkumral1@gmail.com>
+Link: https://patch.msgid.link/20261018144907.20123-1-serhatkumral1@gmail.com
+Signed-off-by: Leon Romanovsky <leon@kernel.org>
+[ sashal: Context line adapted: the backport keeps the older kzalloc(sizeof(*obj), GFP_KERNEL) call instead of upstream's kzalloc_obj(*obj), with the same priority bounds check inserted before it. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/drivers/aloop.c | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ drivers/infiniband/hw/mlx5/fs.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/sound/drivers/aloop.c b/sound/drivers/aloop.c
-index 0602b81275262..e66aef765c04c 100644
---- a/sound/drivers/aloop.c
-+++ b/sound/drivers/aloop.c
-@@ -98,7 +98,7 @@ struct loopback_ops {
- struct loopback_cable {
- 	spinlock_t lock;
- 	struct loopback_pcm *streams[2];
--	/* in-flight peer stops running outside cable->lock */
-+	/* in-flight PCM callbacks running outside cable->lock */
- 	atomic_t stop_count;
- 	wait_queue_head_t stop_wait;
- 	struct snd_pcm_hardware hw;
-@@ -766,6 +766,8 @@ static void loopback_snd_timer_period_elapsed(struct loopback_cable *cable,
- 	valid_runtime = (running & (1 << SNDRV_PCM_STREAM_PLAYBACK)) ?
- 				dpcm_play->substream->runtime :
- 				dpcm_capt->substream->runtime;
-+	/* Keep runtimes alive through the PCM callbacks. */
-+	atomic_inc(&cable->stop_count);
+diff --git a/drivers/infiniband/hw/mlx5/fs.c b/drivers/infiniband/hw/mlx5/fs.c
+index 186085cfb4e9b..369cea6b31857 100644
+--- a/drivers/infiniband/hw/mlx5/fs.c
++++ b/drivers/infiniband/hw/mlx5/fs.c
+@@ -2427,6 +2427,9 @@ static int UVERBS_HANDLER(MLX5_IB_METHOD_STEERING_ANCHOR_CREATE)(
+ 	if (err)
+ 		return err;
  
- 	/* resolution is only valid for SNDRV_TIMER_EVENT_TICK events */
- 	if (event == SNDRV_TIMER_EVENT_TICK) {
-@@ -780,7 +782,7 @@ static void loopback_snd_timer_period_elapsed(struct loopback_cable *cable,
- 				snd_pcm_stop_xrun(substream_play);
- 			if (substream_capt)
- 				snd_pcm_stop_xrun(substream_capt);
--			return;
-+			goto exit;
- 		}
- 	}
- 
-@@ -804,6 +806,10 @@ static void loopback_snd_timer_period_elapsed(struct loopback_cable *cable,
- 		snd_pcm_period_elapsed(substream_play);
- 	if (substream_capt)
- 		snd_pcm_period_elapsed(substream_capt);
++	if (priority > MLX5_IB_FLOW_LAST_PRIO)
++		return -EINVAL;
 +
-+exit:
-+	if (atomic_dec_and_test(&cable->stop_count))
-+		wake_up(&cable->stop_wait);
- }
- 
- static void loopback_snd_timer_function(struct snd_timer_instance *timeri,
-@@ -1048,7 +1054,7 @@ static void free_cable(struct snd_pcm_substream *substream)
- 		other_alive = cable->streams[!substream->stream];
- 	}
- 
--	/* Pair with the stop_count increment in loopback_check_format(). */
-+	/* Wait for PCM callbacks running outside cable->lock. */
- 	wait_event(cable->stop_wait, !atomic_read(&cable->stop_count));
- 	if (other_alive)
- 		return;
+ 	obj = kzalloc(sizeof(*obj), GFP_KERNEL);
+ 	if (!obj)
+ 		return -ENOMEM;
 -- 
 2.53.0
 
