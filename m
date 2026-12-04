@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386289;
-	b=wPpCd6yrKQXSgSOVxZDgilc6eyWJyj+B0oZJyEi4DhLWlXKBm6ajtomkOKKGwfeD9zwu
-	 T1R5QN7h335EBQMYgZfvAGoyFqt4l9lI7dyx2pkZKw85K6hj0DDNT+fl+DbNKJDP4c6e+
-	 g26Vgd95Rqu1cG7KdRu+KslPjEVL9o/0xL4ht2+c8QxPLWK0xKA5ES9uqggUugG1hHnTN
-	 O44QFKI/gk/O5witCEMrS3wAc89G8UjOLsZ+2FoZdr2dAUlMGvud3TSsLul3oCnRIgJkZ
-	 ZtOH57feyln/4Z2LD6yg/HS7exKvAn9URdWGgU6/SEE+qrA1BWi2D739NMoWzp7xkLA==
+	t=1796386291;
+	b=T1NccwX/I9zXew+m1mTClPKsCQ/agdCw2Zd3jJTc2xAzER+RyI1q+SB7YanS76iWA9z4
+	 6qdvUz1kbQYI8sqFwR/w01bfxtJ3jrGOFdo8rnQxrFlbqaqN4MSlp4+OqcTLYqItYwKr4
+	 mqentzwf40KdSOVjRowi5bGpLOrg0sfYiMU3gBeFatdkXMSaXgNzSI7QwBkFAqKdu4W7x
+	 V8UYbJF8hMTv6nNEtTqJyrCd9zCDEizqg4q6vVqDk18F5dsFgYjadJ5NeEtjAH6x6QaT8
+	 hRyeNozU7tAwbHgy6fN4sxrjUfd/h6nesvooosAENoW8rFmbzozQG9meJFKKypmr04Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386289;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386291;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Mt9p6NdskmIoIhShMlECGqRJJypb2+KstWwBT89c0fw=;
-	b=cELAEYhHaAMJoSGnFFHL5YIEOThv2IhX3orpJyz19KY5OhX/wbIrzlQbYtQlHlbnpTRa
-	 YoqVXNaKlCd6G1C3UtM+3OwGOUckfgb2+XwKFE3VUkWDpSZakJVkzKpExd9nssEy5Aase
-	 KTjU9JLWfXF0+NCc8tcJ5tKSCm/W/mlZ11k4m7cQ7vlMlp6dXxLENEBkvkrBz4Z+SikhP
-	 nwx7vvS2e9enQGRe4y9RW0nhczKx+IhMOB9a/Q4E4Ixujn4029g4z1pyBa2kfxQnYFQ0G
-	 o0QtGTrHzMD4/OL7ieIC5nbhdKZFzUUlC0GGQH46c+ogyqyPswvVa9Pe7ZkY+FUBncw==
+	bh=l9+81vsNCa5vQFlB32Zx7JFQ0i7UVVBghSNxIKXH9OQ=;
+	b=lCwe78Jt4P0VCSja/fDrDTj+gCPL8Ng+FWPlc/M66Mi23HR8viptoSWXqg4935yuTu5c
+	 razIuVfYwMP7oNuENhOtkkr8QRzXPCH14F3dvj1e/NB3GA4ID8SdDKZ0ufFZ1m+exJa06
+	 8E8TSBiiY0ySsLgXY+LX3sfud55VGS99PoJlzLYKq9ousGY2+UUKn41H8uMrC/KqyUT1q
+	 L3VskmrNGQO7sfmOwAL+b6hi581V7mvfJbIfTX/zdBR9aiFWJisr6RkrINBGLllH5NTWA
+	 txUmN4xP7mp2D38qoiDVuYG/sgVcsE058r7C174bQ7XnSjpy7bDxJPMby0vf05fQ57w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XQh62CzU;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mxxiNlxr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E4C3606A322;
-	Fri,  4 Dec 2026 12:11:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CA4D606A322;
+	Fri,  4 Dec 2026 12:11:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XQh62CzU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A35C1F000CE;
-	Fri,  4 Dec 2026 12:11:28 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mxxiNlxr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 801651F00935;
+	Fri,  4 Dec 2026 12:11:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386288;
-	bh=Mt9p6NdskmIoIhShMlECGqRJJypb2+KstWwBT89c0fw=;
+	s=korg; t=1796386290;
+	bh=l9+81vsNCa5vQFlB32Zx7JFQ0i7UVVBghSNxIKXH9OQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XQh62CzU2tKHbpmxtF/gVQWFfgiJ+yJMuAiDfHOoGiQ7ebk5/Z0gGfLOLRNmLYzUV
-	 3EFBTsJd4q7D1lVU2HxKUxxc2Urhy28NlPdsxd63SmAI2YNFfnHE2Ohl3s6DPr8C/+
-	 G2u953+eK3DFxMJH6UqcH1fxUBDSoYHSFdTvLkJg=
+	b=mxxiNlxrAAgePkBhcyadDtOfxHa091Pasi3N6+vYVa1Ohspnrz+ZbJJuxZNnSUeI/
+	 iU3j09xIrku57kC5X5iL0CORTMekNJCBlrd1GezqCZ8N6qQt78B++CbYS+BYaoqE57
+	 g8WC4fEGR/tASb2xEqRqdd+SBjN5Hrtfd9aUNkm0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ijae Kim <ae878000@gmail.com>,
-	Myeonghun Pak <mhun512@gmail.com>,
-	Sashiko <sashiko-bot@kernel.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Kordian Chmielewski <kudzo51@gmail.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0849/1167] memory: tegra: Shut down Tegra210 EMC timers before teardown
-Date: Fri,  4 Dec 2026 19:04:36 +0900
-Message-ID: <20261204100724.235265482@linuxfoundation.org>
+Subject: [PATCH 6.6 0894/1167] net: bcm4908_enet: fix the TX ring wrap
+Date: Fri,  4 Dec 2026 19:05:21 +0900
+Message-ID: <20261204100725.488191526@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -70,77 +69,180 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Myeonghun Pak <mhun512@gmail.com>
+From: Kordian Chmielewski <kudzo51@gmail.com>
 
-[ Upstream commit c5f343c189aa30285e7c73dbf2f185720467794b ]
+[ Upstream commit 4f8b1a7cf7548ebefae959486c3acc33799d1116 ]
 
-The training and refresh timers can outlive the EMC state on removal
-or probe failure after clock attachment, causing use-after-free.
+start_xmit() wraps write_idx at length - 1 and sets WRAP on the
+descriptor at length - 2, while poll_tx() wraps read_idx at length,
+and the free descriptor count is taken from length. With read_idx at 0
+and write_idx at length - 2 the count comes out as 2, the frame is
+queued and write_idx wraps to 0 == read_idx: a full ring looks empty.
+The following frames overwrite slots whose skbs were never unmapped
+or freed, their bytes stay in BQL, and the queue stops for good with
+nothing left to wake it.
 
-Shut down both timers before detaching the clock provider and releasing
-the timing tables to wait for callbacks and prevent rearming. Initialize
-them before clock attachment, since set_rate() can start training.
+On a TP-Link Archer AX6000 this stopped everything the CPU sent to the
+switch under sustained TX load (about 1.3 Gbit/s through the switch's
+CPU port): tx_packets froze, nothing was logged, and BQL showed about
+185 KB in flight against a limit of about 10 KB.
 
-Fixes: 10de21148f7d ("memory: tegra: Add EMC scaling support code for Tegra210")
-Co-developed-by: Ijae Kim <ae878000@gmail.com>
-Signed-off-by: Ijae Kim <ae878000@gmail.com>
-Signed-off-by: Myeonghun Pak <mhun512@gmail.com>
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-47538f77-fb50-4a06-b49b-92dbee8b538b
-Link: https://patch.msgid.link/20261015002852.2159841-1-mhun512@gmail.com
-Signed-off-by: Krzysztof Kozlowski <krzk@kernel.org>
+The same mismatch also lets poll_tx() step onto slot length - 1, which
+start_xmit() never fills: once per lap it completes that slot,
+unmapping address 0 with length 0 and counting a packet that was never
+sent. That one is from reading the code.
+
+Use every descriptor, with WRAP on the last one, wrap both indexes at
+length and keep one descriptor free, so that read_idx == write_idx can
+only mean an empty ring. Stop and wake the queue with the
+netdev_queues.h helpers: start_xmit() stops it when the ring is full,
+also when it finds the ring full on entry, and poll_tx() wakes it once
+there is room again.
+
+Fixes: 4feffeadbcb2 ("net: broadcom: bcm4908enet: add BCM4908 controller driver")
+Reviewed-by: Florian Fainelli <florian.fainelli@broadcom.com>
+Signed-off-by: Kordian Chmielewski <kudzo51@gmail.com>
+Link: https://patch.msgid.link/20261113235847.517308-2-kudzo51@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/memory/tegra/tegra210-emc-core.c | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+ drivers/net/ethernet/broadcom/bcm4908_enet.c | 57 ++++++++++++--------
+ 1 file changed, 35 insertions(+), 22 deletions(-)
 
-diff --git a/drivers/memory/tegra/tegra210-emc-core.c b/drivers/memory/tegra/tegra210-emc-core.c
-index 3300bde47c137..ed304ea0386a0 100644
---- a/drivers/memory/tegra/tegra210-emc-core.c
-+++ b/drivers/memory/tegra/tegra210-emc-core.c
-@@ -1946,12 +1946,6 @@ static int tegra210_emc_probe(struct platform_device *pdev)
- 			config->same_freq = true;
+diff --git a/drivers/net/ethernet/broadcom/bcm4908_enet.c b/drivers/net/ethernet/broadcom/bcm4908_enet.c
+index 33d86683af505..92d2160d3e1fe 100644
+--- a/drivers/net/ethernet/broadcom/bcm4908_enet.c
++++ b/drivers/net/ethernet/broadcom/bcm4908_enet.c
+@@ -13,6 +13,7 @@
+ #include <linux/platform_device.h>
+ #include <linux/slab.h>
+ #include <linux/string.h>
++#include <net/netdev_queues.h>
+ 
+ #include "bcm4908_enet.h"
+ #include "unimac.h"
+@@ -518,30 +519,34 @@ static int bcm4908_enet_stop(struct net_device *netdev)
+ 	return 0;
+ }
+ 
++/* One descriptor always stays unused, so read_idx == write_idx can only
++ * mean an empty ring
++ */
++static int bcm4908_enet_tx_free_descs(struct bcm4908_enet_dma_ring *ring)
++{
++	int free = READ_ONCE(ring->read_idx) - READ_ONCE(ring->write_idx) - 1;
++
++	return free < 0 ? free + ring->length : free;
++}
++
+ static netdev_tx_t bcm4908_enet_start_xmit(struct sk_buff *skb, struct net_device *netdev)
+ {
++	struct netdev_queue *txq = netdev_get_tx_queue(netdev, 0);
+ 	struct bcm4908_enet *enet = netdev_priv(netdev);
+ 	struct bcm4908_enet_dma_ring *ring = &enet->tx_ring;
+ 	struct bcm4908_enet_dma_ring_slot *slot;
+ 	struct device *dev = enet->dev;
+ 	struct bcm4908_enet_dma_ring_bd *buf_desc;
+-	int free_buf_descs;
+ 	u32 tmp;
+ 
+ 	/* Free transmitted skbs */
+ 	if (enet->irq_tx < 0 &&
+-	    !(le32_to_cpu(ring->buf_desc[ring->read_idx].ctl) & DMA_CTL_STATUS_OWN))
++	    !(le32_to_cpu(ring->buf_desc[READ_ONCE(ring->read_idx)].ctl) &
++	      DMA_CTL_STATUS_OWN))
+ 		napi_schedule(&enet->tx_ring.napi);
+ 
+-	/* Don't use the last empty buf descriptor */
+-	if (ring->read_idx <= ring->write_idx)
+-		free_buf_descs = ring->read_idx - ring->write_idx + ring->length;
+-	else
+-		free_buf_descs = ring->read_idx - ring->write_idx;
+-	if (free_buf_descs < 2) {
+-		netif_stop_queue(netdev);
++	if (!netif_txq_maybe_stop(txq, bcm4908_enet_tx_free_descs(ring), 1, 1))
+ 		return NETDEV_TX_BUSY;
+-	}
+ 
+ 	/* Hardware removes OWN bit after sending data */
+ 	buf_desc = &ring->buf_desc[ring->write_idx];
+@@ -562,7 +567,7 @@ static netdev_tx_t bcm4908_enet_start_xmit(struct sk_buff *skb, struct net_devic
+ 	tmp |= DMA_CTL_STATUS_SOP;
+ 	tmp |= DMA_CTL_STATUS_EOP;
+ 	tmp |= DMA_CTL_STATUS_APPEND_CRC;
+-	if (ring->write_idx + 1 == ring->length - 1)
++	if (ring->write_idx == ring->length - 1)
+ 		tmp |= DMA_CTL_STATUS_WRAP;
+ 
+ 	netdev_sent_queue(enet->netdev, skb->len);
+@@ -572,8 +577,13 @@ static netdev_tx_t bcm4908_enet_start_xmit(struct sk_buff *skb, struct net_devic
+ 
+ 	bcm4908_enet_dma_tx_ring_enable(enet, &enet->tx_ring);
+ 
+-	if (++ring->write_idx == ring->length - 1)
+-		ring->write_idx = 0;
++	if (ring->write_idx == ring->length - 1)
++		WRITE_ONCE(ring->write_idx, 0);
++	else
++		WRITE_ONCE(ring->write_idx, ring->write_idx + 1);
++
++	/* poll_tx() wakes the queue once there is room again */
++	netif_txq_maybe_stop(txq, bcm4908_enet_tx_free_descs(ring), 1, 1);
+ 
+ 	return NETDEV_TX_OK;
+ }
+@@ -652,17 +662,19 @@ static int bcm4908_enet_poll_tx(struct napi_struct *napi, int weight)
+ {
+ 	struct bcm4908_enet_dma_ring *tx_ring = container_of(napi, struct bcm4908_enet_dma_ring, napi);
+ 	struct bcm4908_enet *enet = container_of(tx_ring, struct bcm4908_enet, tx_ring);
++	struct netdev_queue *txq = netdev_get_tx_queue(enet->netdev, 0);
+ 	struct bcm4908_enet_dma_ring_bd *buf_desc;
+ 	struct bcm4908_enet_dma_ring_slot *slot;
+ 	struct device *dev = enet->dev;
++	int read_idx = tx_ring->read_idx;
+ 	unsigned int bytes = 0;
+ 	int handled = 0;
+ 
+-	while (handled < weight && tx_ring->read_idx != tx_ring->write_idx) {
+-		buf_desc = &tx_ring->buf_desc[tx_ring->read_idx];
++	while (handled < weight && read_idx != READ_ONCE(tx_ring->write_idx)) {
++		buf_desc = &tx_ring->buf_desc[read_idx];
+ 		if (le32_to_cpu(buf_desc->ctl) & DMA_CTL_STATUS_OWN)
+ 			break;
+-		slot = &tx_ring->slots[tx_ring->read_idx];
++		slot = &tx_ring->slots[read_idx];
+ 
+ 		dma_unmap_single(dev, slot->dma_addr, slot->len, DMA_TO_DEVICE);
+ 		dev_kfree_skb(slot->skb);
+@@ -670,22 +682,23 @@ static int bcm4908_enet_poll_tx(struct napi_struct *napi, int weight)
+ 		handled++;
+ 		bytes += slot->len;
+ 
+-		if (++tx_ring->read_idx == tx_ring->length)
+-			tx_ring->read_idx = 0;
++		if (++read_idx == tx_ring->length)
++			read_idx = 0;
+ 	}
++	WRITE_ONCE(tx_ring->read_idx, read_idx);
+ 
+-	netdev_completed_queue(enet->netdev, handled, bytes);
+ 	enet->netdev->stats.tx_packets += handled;
+ 	enet->netdev->stats.tx_bytes += bytes;
+ 
++	/* Reports to BQL, and wakes the queue if start_xmit() stopped it */
++	netif_txq_completed_wake(txq, handled, bytes,
++				 bcm4908_enet_tx_free_descs(tx_ring), 1);
++
+ 	if (handled < weight) {
+ 		napi_complete_done(napi, handled);
+ 		bcm4908_enet_dma_ring_intrs_on(enet, tx_ring);
  	}
  
--	err = tegra210_clk_emc_attach(emc->clk, &emc->provider);
--	if (err < 0) {
--		dev_err(&pdev->dev, "failed to attach to EMC clock: %d\n", err);
--		goto release;
--	}
+-	if (netif_queue_stopped(enet->netdev))
+-		netif_wake_queue(enet->netdev);
 -
- 	emc->clkchange_delay = 100;
- 	emc->training_interval = 100;
- 	dev_set_drvdata(emc->dev, emc);
-@@ -1963,6 +1957,12 @@ static int tegra210_emc_probe(struct platform_device *pdev)
- 
- 	timer_setup(&emc->training, tegra210_emc_train, 0);
- 
-+	err = tegra210_clk_emc_attach(emc->clk, &emc->provider);
-+	if (err < 0) {
-+		dev_err(&pdev->dev, "failed to attach to EMC clock: %d\n", err);
-+		goto release;
-+	}
-+
- 	tegra210_emc_debugfs_init(emc);
- 
- 	cd = devm_thermal_of_cooling_device_register(emc->dev, np, "emc", emc,
-@@ -1978,6 +1978,8 @@ static int tegra210_emc_probe(struct platform_device *pdev)
- 
- detach:
- 	debugfs_remove_recursive(emc->debugfs.root);
-+	timer_shutdown_sync(&emc->training);
-+	timer_shutdown_sync(&emc->refresh_timer);
- 	tegra210_clk_emc_detach(emc->clk);
- release:
- 	of_reserved_mem_device_release(emc->dev);
-@@ -1990,6 +1992,8 @@ static int tegra210_emc_remove(struct platform_device *pdev)
- 	struct tegra210_emc *emc = platform_get_drvdata(pdev);
- 
- 	debugfs_remove_recursive(emc->debugfs.root);
-+	timer_shutdown_sync(&emc->training);
-+	timer_shutdown_sync(&emc->refresh_timer);
- 	tegra210_clk_emc_detach(emc->clk);
- 	of_reserved_mem_device_release(emc->dev);
+ 	return handled;
+ }
  
 -- 
 2.53.0
