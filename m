@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384256;
-	b=ls4mAweW2ch6kso+i3YEGXuPdIo4YwPbkTNPsCDKrCtSbjOLs8EqQIEEcy5YPSDaV+ep
-	 4mopDSs2ibgv8VmQpL0zxQsH90gKGI9Eckjn5+3LgreyyArfTCLeBSFcv1ON321c4I03+
-	 RsoNp8mXG3JbeNkzJbtkUjqWwiMOyZQJep/ck2cCxjtafPxw8ADe/komakYdX+XG74gx2
-	 SR36NO3yhPVwxY1cOXfWBiFStoLkSJ8RYcfJx8x2uWffedcT2KE6RetO1NOFFxTWdxycY
-	 83RPoqQmN2XVSaccwNt911GcdN9XQycD6oplu7mCEruFVQ5bwrudAYOGA0YbeNrM+7A==
+	t=1796384258;
+	b=XDhEJKNXc3fLXU4/12j4mmzSQltxQQEWFtRsFK8uEr+8Lg4VYe1jSTKvWuq9fvCxugDJ
+	 IvPNAJ6R5A1eFywfdukJnnCV36t3jf1ZYBYnNG3pQfyOrMSZAnL2eZ5PLbQBGG5VSKd33
+	 FvCn6TbAUuLXS1vkGw2x4DQC42FU4OdODOueVG0SisxCavv+LJdufuSEjwBZ+1IvBbPjQ
+	 Gw5Co4JETmm8qjEe+25ewOfRfUZnAgvSS4XkkPz2DvdbY/WrT+UII3+Pcm8cEaxLi41Lr
+	 6qiGmtUO/NFF0vj9sCzQOkam5bWtUHr9WUH5B8GFqBVblksZsrug455MMjKLsbEAK4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384256;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384258;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=amNaa/xQONddZqUbl3rkarMFzrSLVTzG2R848JdXepA=;
-	b=xy69sdgmLwuQFYqyZ2LG0yXQ15yeZZPfq8BbyH4LAaNiv1iGeBFEVyCto9ZSK5u7SOGV
-	 LeZPcLzN7nS8JjxT6BQe+jnphVJOBrqgA6nZ9t6jkirUrtVq3IWCannuD+wFg1b63zQB+
-	 pkp6IC5swpi36M0Lv38LnslzLzm93hpxWCA1mFlOBKurgFvnPt/8LsXMI4aWvGL6TOPNl
-	 AwPfaEdTWkAPFCHX//xrdsD300j8EjyNHv6nqu4G2NvWyVcnARgnzYTRhHb6+4fbhXfzk
-	 TG/3Eg5EeHLGxanr32B/wT5bwODHDV/iWJhpIvY5G83SR5eDEZXVFRG636/U4Ia+FMw==
+	bh=q/vSxL0WHmX6a5YWi6Llu0ewRJJ9dbaCXGhnnJxR9Yw=;
+	b=L594P/Suwelyhqc7lyfmSIE6bSaeVEYR1yZFfc8wq/5CLbCEwVKWNYsMtCQy0K4nQj8J
+	 R7lLuXOKwFF1UaVJ8R9nwloIbaEiE2IOmQia82IQ2xWtYexwSY71xL/LWDkyB5+Oue1wW
+	 +Xct3xogkmxsUeXUf8nftn3sinbdmdOmWZY9SkxHVEz7Kn5Bv5gE4hSQ2YAhctUg1iMdP
+	 xPbaQQJ38K2pqwp9dTzZpmd9BljZd9YyI5UPwTiqou9KLTrrMh3rqDhzlHjYf53vGrP7E
+	 SL27EjD6mzQZwgcUtkmD5WCKJSjc/cxIgNmRzfyi/LxY26AVp1p9xlrbXIedWT5dPrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eh5Ae54U;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uycivAht;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43F2F606A322;
-	Fri,  4 Dec 2026 11:37:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 934DE606A322;
+	Fri,  4 Dec 2026 11:37:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eh5Ae54U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B43391F000C2;
-	Fri,  4 Dec 2026 11:37:35 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uycivAht
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 080861F000CE;
+	Fri,  4 Dec 2026 11:37:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384256;
-	bh=amNaa/xQONddZqUbl3rkarMFzrSLVTzG2R848JdXepA=;
+	s=korg; t=1796384258;
+	bh=q/vSxL0WHmX6a5YWi6Llu0ewRJJ9dbaCXGhnnJxR9Yw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=eh5Ae54U8VkSg8rj2Cu29mRx4POpG+Jhuv8omYN2KUqDCS1gHXfes2rPeZ0rgxVDn
-	 +OBk3rNzFuLvsJH/yYvMcoqJvas5mq8HntxVsXT+4kfqTXibj3WNXHiI5kLEY6aZY+
-	 UD/T2TuP2zIvzB+P8PLBPi0nLzXPpvoLQh5eE55U=
+	b=uycivAhtc0p8BQ17wF6SytGh6MDr1jLi2jZZXutXfZVryWnvVyrtU9TKhhwAz4eSb
+	 qJ7J8fteQS0pIwFjSpLg3+fjEQGny62Bd9S8UTSw013mlU/sVX5q8Va9oNhS0/q9k7
+	 zm5qAzfogMgxaOePJMdPVGbI4P4CDd2wNfXbdwOw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Nathan Chancellor <nathan@kernel.org>,
-	Joel Fernandes <jfern@kernel.org>,
+	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 544/555] rcu/nocb: Avoid unsequenced accesses to jiffies in show_rcu_nocb_state()
-Date: Fri,  4 Dec 2026 19:09:47 +0900
-Message-ID: <20261204100629.333370697@linuxfoundation.org>
+Subject: [PATCH 6.6 0067/1167] bpf: Dont let bpf_skb_adjust_room() raise gso_size to GSO_BY_FRAGS
+Date: Fri,  4 Dec 2026 18:51:34 +0900
+Message-ID: <20261204100703.827141269@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
-References: <20261204100603.988357525@linuxfoundation.org>
+In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
+References: <20261204100702.047403948@linuxfoundation.org>
 User-Agent: quilt/0.69
 X-stable: review
 X-Patchwork-Hint: ignore
@@ -64,80 +63,52 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-6.12-stable review patch.  If anyone has any objections, please let me know.
+6.6-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Nathan Chancellor <nathan@kernel.org>
+From: Alexei Starovoitov <ast@kernel.org>
 
-commit c3f98ff6309a29979e1867bc3c9d4172755ca122 upstream.
+[ Upstream commit 6d8118937ba477e03fa2e94e9bd9abac7291a2a2 ]
 
-After a recent improvement in clang to warn on unsequenced accesses to
-volatile variables [1], an instance appears in show_rcu_nocb_state(),
-which can break the build with CONFIG_WERROR=y / W=e:
+When bpf_skb_adjust_room() shrinks a TCP GSO skb, it adds the number of
+removed bytes to gso_size. gso_size has 16 bits, and nothing checks the
+sum. Thus gso_size can wrap to 0 or to a small size, or it can be
+GSO_BY_FRAGS. GSO_BY_FRAGS is not a size. It tells skb_segment() to read
+the length of each segment from the frag_list. If the TCP GSO skb has no
+frag_list, skb_segment() dereferences a NULL pointer.
 
-  In file included from kernel/rcu/tree.c:5123:
-  kernel/rcu/tree_nocb.h:1651:3: error: unsequenced accesses to volatile qualified 'jiffies' [-Werror,-Wunsequenced]
-   1650 |                 jiffies - rdp->nocb_bypass_first,
-        |                 ~~~~~~~
-   1651 |                 jiffies - rdp->nocb_nobypass_last,
-        |                 ^
+Return -ENOTSUPP and do not change the skb if the sum is GSO_BY_FRAGS or
+larger. With BPF_F_ADJ_ROOM_FIXED_GSO the helper does not change gso_size,
+so it shrinks the skb as before.
 
-Per C11 5.1.2.3.2, accessing a volatile object is a side effect. Per C11
-6.5.2, unsequenced side effects on the same scalar object are undefined
-behavior. Per C11 6.5.2.2.10/12, the evaluation of arguments in a
-function call is indeterminately sequenced, meaning any side effects in
-the arguments are unsequenced.
-
-Add a local variable to hold the value of jiffies before the function
-call so that there are no unsequenced side effects, clearing up the
-warning.
-
-Cc: stable@vger.kernel.org
-Fixes: f7a81b12d6af ("rcu/nocb: Print no-CBs diagnostics when rcutorture writer unduly delayed")
-Closes: https://github.com/ClangBuiltLinux/linux/issues/2192
-Link: https://github.com/llvm/llvm-project/commit/955715460eaf9188c241c74750637fc82dfcc423 [1]
-Signed-off-by: Nathan Chancellor <nathan@kernel.org>
-Reviewed-by: Joel Fernandes <jfern@kernel.org>
-Signed-off-by: Joel Fernandes <jfern@kernel.org>
-[nathan: Fix conflicts]
-Signed-off-by: Nathan Chancellor <nathan@kernel.org>
+Fixes: 2be7e212d541 ("bpf: add bpf_skb_adjust_room helper")
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://patch.msgid.link/20261101190535.1454146-16-alexei.starovoitov@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/rcu/tree_nocb.h | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ net/core/filter.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/kernel/rcu/tree_nocb.h b/kernel/rcu/tree_nocb.h
-index e11ca88677bbb..3d184bbd13ef0 100644
---- a/kernel/rcu/tree_nocb.h
-+++ b/kernel/rcu/tree_nocb.h
-@@ -1538,6 +1538,7 @@ static void show_rcu_nocb_state(struct rcu_data *rdp)
- 	struct rcu_segcblist *rsclp = &rdp->cblist;
- 	bool waslocked;
- 	bool wassleep;
-+	unsigned long j;
+diff --git a/net/core/filter.c b/net/core/filter.c
+index 03da8fe9860a8..02419c79b3abb 100644
+--- a/net/core/filter.c
++++ b/net/core/filter.c
+@@ -3666,6 +3666,14 @@ static int bpf_skb_net_shrink(struct sk_buff *skb, u32 off, u32 len_diff,
+ 			return -ENOTSUPP;
+ 	}
  
- 	if (rdp->nocb_gp_rdp == rdp)
- 		show_rcu_nocb_gp_state(rdp);
-@@ -1549,6 +1550,7 @@ static void show_rcu_nocb_state(struct rcu_data *rdp)
- 
- 	sprintf(bufw, "%ld", rsclp->gp_seq[RCU_WAIT_TAIL]);
- 	sprintf(bufr, "%ld", rsclp->gp_seq[RCU_NEXT_READY_TAIL]);
-+	j = jiffies;
- 	pr_info("   CB %d^%d->%d %c%c%c%c%c F%ld L%ld C%d %c%c%s%c%s%c%c q%ld %c CPU %d%s\n",
- 		rdp->cpu, rdp->nocb_gp_rdp->cpu,
- 		nocb_next_rdp ? nocb_next_rdp->cpu : -1,
-@@ -1557,8 +1559,8 @@ static void show_rcu_nocb_state(struct rcu_data *rdp)
- 		"lL"[raw_spin_is_locked(&rdp->nocb_lock)],
- 		"sS"[!!rdp->nocb_cb_sleep],
- 		".W"[swait_active(&rdp->nocb_cb_wq)],
--		jiffies - rdp->nocb_bypass_first,
--		jiffies - rdp->nocb_nobypass_last,
-+		j - rdp->nocb_bypass_first,
-+		j - rdp->nocb_nobypass_last,
- 		rdp->nocb_nobypass_count,
- 		".D"[rcu_segcblist_ready_cbs(rsclp)],
- 		".W"[!rcu_segcblist_segempty(rsclp, RCU_WAIT_TAIL)],
++	/*
++	 * The MSS is raised by len_diff. It has 16 bits, and GSO_BY_FRAGS is
++	 * not a size.
++	 */
++	if (skb_is_gso(skb) && !(flags & BPF_F_ADJ_ROOM_FIXED_GSO) &&
++	    skb_shinfo(skb)->gso_size + len_diff >= GSO_BY_FRAGS)
++		return -ENOTSUPP;
++
+ 	ret = skb_unclone(skb, GFP_ATOMIC);
+ 	if (unlikely(ret < 0))
+ 		return ret;
 -- 
 2.53.0
 
