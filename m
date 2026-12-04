@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382650;
-	b=lF3NjPHOuD+9V9BAPEDsK8/mf5DYAt7OS+YsA9RsoX8pz9Ayr+sP/Jp3HkUJQQz8siL6
-	 cUzk/hcBZKgeBosz+dKCDc89oTkV3vt6pRLTaRPgaXQJUaJF18crQMK4u64+6oDdMNruA
-	 Z1bwaRBg4Nc8r5wfunl7Jg94/RyXxh0Dp4jWpojXCCpKkTaqrdYY1IY2hzZ9752GBDyBH
-	 H3qqBFX+dr2CE6DNkFQNr2HvXBiyoBiX7Io3rxWvoosCBdIXX57hKRXggdhaA88UbWSka
-	 8dQ1ivOAOCnDmk6mLvAWwe6nkCyeN3OyXYZyDpYvHfdSD/KIsQdxbC5eTmTUU8Blrfw==
+	t=1796382652;
+	b=yGN/ZESnjEdbnqJfaiMdXy5TA01hmBKYoqnQn6dJmPWN5QgipTq81HCMDZFIwikMkZzk
+	 JAyh6672tRIBzwBfCx7p0rpa4uYzA/4J2dszfUEnRdVvptMuRNFx/X+3fQHd97tZuoVRA
+	 R5D1260CKgJIKTW0LgJP0jEVehBtbS+ZDLaVzvAMvllMAIehDRmmA5zVE/xBHkjxY1tSf
+	 Bj2TbcDTFe1cLt0N26zSGCDtrZ2WSxsTyhb4nd7FRkwsvQqEGctRZVHSkjyTr7d7y9D3P
+	 frHvMff7gGjAQmdstxTrSk6ajxBcxS1xV5kebfEtM+z+KhxRBoubskxuWbpZF60Atdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382650;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382652;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=lcRmMF2Sfi/wOLm8cWaQED2KO9eeYL3leR3pMagyw9Y=;
-	b=ZhfIDCK5pUNSsk20rzdfNSm474GzkFpM5Bumat1Vsie3KHX16EAEBk+ubPPVEhfKtUvi
-	 Z0hyxgwZtXXhvFBQiBQO3kN8CgTExQ5kUpMLyg4etdn92+GRWzBD//oNZ5bCPWGHqigaM
-	 l/TGcahSIL9i2rpSxsemsl90d9wdbfhXdG9741sPM6108od7apaMxZGcpKjKLIzrrmwO+
-	 QaGRFOFnBOHcdZY/X3d8+WumtTVcl3AQIgJcMiJjCF2HhdWzlT7+ns/LDczU5kunXknN2
-	 jT0amCTVdc2qKHEd8yWIXkx9MYBoutX7JWZAFIv7KvHV6K63HbqmUi+tivDRvscMhTA==
+	bh=0Bhou/jBu8eL/Dx5QrYkfB5o4t7VoVrTu2V6gRZzGQI=;
+	b=niVQLC/UES5Rj1SMgPg5afsQuKGpFL4B4lusJK5IspvqoZi9MGrVULzH/kRVZeDRaPoH
+	 uU3v3rvoI3ldOUFkp3DlT+G27sEqT4r9iDhhQthQU7Gz22Ddfdi7NiMoyDAdeeVFKiK5K
+	 rmMqA7jkWqJbZ+DRH42UtBdwC4YXv+WpB1EWIoziMeyijBAv8qDgRlFBksMTU4XPSPH+O
+	 PHkBnv3Nxei/5LqkjwTcYG9l+0/6o4v2M/I7lP4GUbzrGmrhKY972e/PfYCQ6HEaSiZXw
+	 S0ZdzI9OH5y50Fp60aaKtAgRl2/bWEoJQWqc+ZT4NQqVgLqLgPfuViS9r27jXMuihxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="ZicUZe/y";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="CMyo+/Eg";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9350A606A32D;
-	Fri,  4 Dec 2026 11:10:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDE8A606A334;
+	Fri,  4 Dec 2026 11:10:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZicUZe/y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 067241F000C2;
-	Fri,  4 Dec 2026 11:10:49 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CMyo+/Eg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49D8B1F000C2;
+	Fri,  4 Dec 2026 11:10:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382650;
-	bh=lcRmMF2Sfi/wOLm8cWaQED2KO9eeYL3leR3pMagyw9Y=;
+	s=korg; t=1796382652;
+	bh=0Bhou/jBu8eL/Dx5QrYkfB5o4t7VoVrTu2V6gRZzGQI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZicUZe/y1dZIQqF2Y8g/Im8LIFdmFvVUw5nvo4nfZtO5XRFr6RsNqb3OaQRmzDqvs
-	 t+DBLM4ZmA4hz8ulx5MviTgTUq89LtBsM4I2NWQxAf7bwEm+B238hIn2KLN/0ph5Ap
-	 A+w1I4nV8diSuUPZNKttmItxavR3wtM7kz4BIS0E=
+	b=CMyo+/Eg30jcKVDAG3cMt0zlNc29B2grAFq6OE9ykW3P9fnvs8p30tS/VCmKjLWyI
+	 Pdes8UkUZ7/bd+KLh05uuIFTnaazr/ZZfP/0WvldyAzWCdchD7xkowBeDe7fP3EQSw
+	 Z0NfVjZLc9EKCWbQ/9/FLyApX+WB8oEfuz0RjeEs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	"Mukesh Kumar Chaurasiya (IBM)" <mkchauras@gmail.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>
-Subject: [PATCH 6.18 494/703] PPC32: Fix hard_irq_disable to follow tracing and lockdep state
-Date: Fri,  4 Dec 2026 19:06:33 +0900
-Message-ID: <20261204100640.945795625@linuxfoundation.org>
+	Sashiko <sashiko-bot@kernel.org>,
+	Antonio Borneo <antonio.borneo@foss.st.com>,
+	Guenter Roeck <linux@roeck-us.net>
+Subject: [PATCH 6.18 539/703] watchdog: stm32_iwdg: set driver data before requesting interrupt
+Date: Fri,  4 Dec 2026 19:07:18 +0900
+Message-ID: <20261204100642.125525054@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -69,42 +68,53 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Shrikanth Hegde <sshegde@linux.ibm.com>
+From: Antonio Borneo <antonio.borneo@foss.st.com>
 
-commit 2672bdcc7857073722c4772831a24b14832ee88a upstream.
+commit 25c38ab9e6b69cfdc13aeff19470f7d0893b1702 upstream.
 
-On PPC32, the code for hard_irq_disable has diverged and it doesn't
-do lockdep/tracing anymore, leading to use of both local_irq_disable
-and hard_irq_disable on PPC32 to overcome those.
+The interrupt handler accesses the driver data, which is currently
+set after devm_request_irq() returns.
 
-That is un-necessary, instead simply calling local_irq_disable is
-enough. It disables EE bit and does lockdep tracking.
+If the watchdog was started by the bootloader and a pretimeout
+interrupt is pending, the handler can run before the driver data
+is set, resulting in a NULL pointer dereference.
 
-Subsequent patch uses this API in KVM code to avoid the warnings.
-Wider use of it is possible, but it will be taken subsequently.
+Move the IRQ request after setting the driver data to ensure it
+is available when the interrupt handler runs.
 
-Cc: stable@vger.kernel.org # v7.2+
-Suggested-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
-Reviewed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
-Signed-off-by: Shrikanth Hegde <sshegde@linux.ibm.com>
-Reviewed-by: Mukesh Kumar Chaurasiya (IBM) <mkchauras@gmail.com>
-Signed-off-by: Madhavan Srinivasan <maddy@linux.ibm.com>
-Link: https://patch.msgid.link/20261118051419.783878-2-sshegde@linux.ibm.com
+Fixes: 3ab1663af6c1 ("watchdog: stm32_iwdg: Add pretimeout support")
+Cc: stable@vger.kernel.org
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Link: https://sashiko.dev/#/patchset/20261106163429.618392-1-antonio.borneo%40foss.st.com?part=3
+Signed-off-by: Antonio Borneo <antonio.borneo@foss.st.com>
+Link: https://patch.msgid.link/20261116132416.1184447-2-antonio.borneo@foss.st.com
+Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/powerpc/include/asm/hw_irq.h |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/watchdog/stm32_iwdg.c |    8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
---- a/arch/powerpc/include/asm/hw_irq.h
-+++ b/arch/powerpc/include/asm/hw_irq.h
-@@ -464,7 +464,7 @@ static inline bool arch_irqs_disabled(vo
- 	return arch_irqs_disabled_flags(arch_local_save_flags());
- }
+--- a/drivers/watchdog/stm32_iwdg.c
++++ b/drivers/watchdog/stm32_iwdg.c
+@@ -356,15 +356,15 @@ static int stm32_iwdg_probe(struct platf
+ 	wdd->max_hw_heartbeat_ms = ((RLR_MAX + 1) * wdt->data->max_prescaler *
+ 				    1000) / wdt->rate;
  
--#define hard_irq_disable()		arch_local_irq_disable()
-+#define hard_irq_disable()		local_irq_disable()
++	watchdog_set_drvdata(wdd, wdt);
++	watchdog_set_nowayout(wdd, WATCHDOG_NOWAYOUT);
++	watchdog_init_timeout(wdd, 0, dev);
++
+ 	/* Initialize IRQ, this might override wdd->info, hence it is here. */
+ 	ret = stm32_iwdg_irq_init(pdev, wdt);
+ 	if (ret)
+ 		return ret;
  
- static inline bool arch_irq_disabled_regs(struct pt_regs *regs)
- {
+-	watchdog_set_drvdata(wdd, wdt);
+-	watchdog_set_nowayout(wdd, WATCHDOG_NOWAYOUT);
+-	watchdog_init_timeout(wdd, 0, dev);
+-
+ 	/*
+ 	 * In case of CONFIG_WATCHDOG_HANDLE_BOOT_ENABLED is set
+ 	 * (Means U-Boot/bootloaders leaves the watchdog running)
 
 
