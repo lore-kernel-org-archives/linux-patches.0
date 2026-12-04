@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386144;
-	b=tKXjavdO/2HzCqyDwsOpUeHEKyWLQsAdEsYXPE4mIFuQhLGz7lBrVSA8xe8ASb/HA2PV
-	 bCpdX1twxfQr9krvSQ7dwDCmJiYgi3di9AmioACRgNXiGItLdviUWqiBDJ2lnJgZL1a0n
-	 m2RWussQ9YEPSp3We284qr/l/O2bfEvIRVAvUXEDPQJ8liMAQeuwZR7nIeK/CDsMTgMza
-	 crnuUTc2VC3o5oVrYgb9ZnAsYr13S1zspffLW9+FJOM0FXhwNo4qqeWgMce4FMfyPlwH3
-	 W8pG9oy/Zx8ib33RHbVxP2arJULQNr59wvthGhM2pfqUSmwbLEyc7PDlutbZPYdwWzA==
+	t=1796386147;
+	b=SAo1kGjJY/NMokwT9CheLbgtSeBwqjMWynyXEJc6cqALczBowgjXjcExWWoieCvnoEQa
+	 WyZ1aQGQBZfuHxREaEr25+ExlnpkrBDxlI+gkdSRUihAWz2K+T/v2JRZdHbhcYWanD2hI
+	 8RbMyjiacX8vC87Wp8bSZeImhGp/JOGzEONqYjTbldUpV6EEmEK01ZvCPomrNT0TZWxBw
+	 0VrFqPFjqaDaDxfmUyYWF04Zdd0H8t97Wj5hgo5dTOW2e9rBUmYUcQSe0U94MCzGiCU4L
+	 ouLdQszf7saWHDk/q9FZHBjlZnbJ1jxseJrL9uQEIbcS0FSg8EUJ3Ey1Ld1vvyDJEiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386144;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386147;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Jknt9jRUNkdPzR7vyPOnAvc+CnbKb7EDaY5Bh/+0KS0=;
-	b=HXCktQTtQK1t7dflAhUSO9gUM4MLZtlMsDU70a/Y2KZ46+6263zVgtaXW1xZh6jAr9S+
-	 Z99BmveG7NQHpbQyDzujrsaWPkZD6JdKJ8XOQ1tLviM3ACmEtG4nndYTsRuSTk1he/r+I
-	 nIpzLrmpNC7NTWJ7h5esySjnF/rT2N6UEwnXWvz1V0Ug25Mnsn0BmbrKoIcmrjXQBpcmk
-	 uJDaviQS8Gcu/3sLwAKGWEDwPVesyqFreQIvzcx6gw00IIuNDAFMO/zB6gv/kpnXX11hS
-	 FyNuVNpK3t/LzyPutMOqCNp8t3LO8GKmUYewIbGc1ZlFLE9uMKCvbKIXQ4xNe8c44nQ==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=CC9DKotdxgmLUsBLH8CiLQQlI4S0z5o8Mw1pAD7KCu0=;
+	b=NoLk6Ht8yxxZfBgYIzG+Y4ZME/yVm1mMjuyoziyv3mhEkEeJ+eLgXHZECGjWajD1jQYx
+	 zYpSsY3tVeUQBba5Gbf5ciNOjITmG1fI85cV5tBZZNMqZZMYiaLQdsDdkUUQxF4Yi6fsl
+	 A329khmZs3VxGW28M4WEACwGPDAOXz9B6eja+7iCTNoO82Kcp4ZxIrITEsP5l6NfBFGm0
+	 DnsXhAGGY34i1Lv44XH8ol+QT5gWYX2vuAm7poicuy3+VwpXbGm5gev8ZKtZ5frmBSKAt
+	 JubxzWhIwsDoFtuYoLx8IoSLM6jl9svsCLPw6mBBBUslZlnBdspPGPVkp/qSjSyOeqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Qn/GVCEm";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PgZGi2F2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21ED8606A322;
-	Fri,  4 Dec 2026 12:09:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C2C0606A32D;
+	Fri,  4 Dec 2026 12:09:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Qn/GVCEm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 761741F000C2;
-	Fri,  4 Dec 2026 12:09:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PgZGi2F2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C32E61F000C2;
+	Fri,  4 Dec 2026 12:09:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386143;
-	bh=Jknt9jRUNkdPzR7vyPOnAvc+CnbKb7EDaY5Bh/+0KS0=;
+	s=korg; t=1796386146;
+	bh=CC9DKotdxgmLUsBLH8CiLQQlI4S0z5o8Mw1pAD7KCu0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Qn/GVCEm7NTl85uIgqLTbuQs8uiTEnBcs7iK3xb7A3i2CTtnEXIPTIyOcKra3nA6l
-	 zdrr2VIRGHs9uM0BVrdfbES+D7N/z2rcFa9V2KaHRT6R4AkvG+cAq13x6UPDO0jVVS
-	 hWlBEzqIOUxo92g98gLx7XrYz9Gf8ZBZGdy/mFFs=
+	b=PgZGi2F2rMARVhwJnsRxNKb8/wfSwlGEMPKaBVk5g/WalwqcIPdnOOarodHm9DKT0
+	 0hcPq0oEt+QRwATRmKTwch8WDjSo9d1uBNXehYCjqsaotLcDBlY4KqLLz2WnzyuX01
+	 Lv0FfO4ijF5i0JFHjs/GNKhXnbhEEJRqvzO5YMw4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Marc Zyngier <maz@kernel.org>,
-	Julian Braha <julianbraha@gmail.com>,
-	Sudeep Holla <sudeep.holla@kernel.org>,
+	stable <stable@kernel.org>,
+	Josef Bacik <josef@toxicpanda.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0844/1167] firmware: smccc: Provide stubs for HAVE_ARM_SMCCC_DISCOVERY=n
-Date: Fri,  4 Dec 2026 19:04:31 +0900
-Message-ID: <20261204100724.104854398@linuxfoundation.org>
+Subject: [PATCH 6.6 0809/1167] iio: adc: ad7923: add the AD7927 to the SPI ID table
+Date: Fri,  4 Dec 2026 19:03:56 +0900
+Message-ID: <20261204100723.199312337@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -63,55 +64,53 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.6-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Julian Braha <julianbraha@gmail.com>
+From: Josef Bacik <josef@toxicpanda.com>
 
-[ Upstream commit 6cc03818814aa98c3584a346b82165f1b561f2b7 ]
+[ Upstream commit 594157b4f3f64db5833dee679194c33a5968f92e ]
 
-Add fallbacks for callers to avoid needing #ifdef guards when
-HAVE_ARM_SMCCC_DISCOVERY is disabled (32-bit arm).
+The binding describes the AD7927 as
 
-Fixes: 35727af2b15d ("irqchip/gicv3: Workaround for NVIDIA erratum T241-FABRIC-4")
-Suggested-by: Marc Zyngier <maz@kernel.org>
-Signed-off-by: Julian Braha <julianbraha@gmail.com>
-Reviewed-by: Marc Zyngier <maz@kernel.org>
-Link: https://patch.msgid.link/20261020222817.1231643-2-julianbraha@gmail.com
-Signed-off-by: Sudeep Holla <sudeep.holla@kernel.org>
+  compatible = "adi,ad7927", "adi,ad7928";
+
+The OF match takes the second string. The modalias of the SPI device is
+made from the first one, "ad7927", which is not in the spi_device_id table:
+spi_get_device_id() returns NULL and ad7923_probe() dereferences it for
+the chip information. The module is not loaded automatically either, as the
+uevent of an SPI device says "spi:ad7927".
+
+Add the name, with the data of the AD7928.
+
+Fixes: 1140f96cd4af ("dt-bindings: iio: adc: ad7923: adjust documentation")
+Cc: stable <stable@kernel.org>
+Signed-off-by: Josef Bacik <josef@toxicpanda.com>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Reviewed-by: Nuno Sá <nuno.sa@analog.com>
+Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+[ sashal: Kept the table's existing positional initializer style, adding {"ad7927", AD7928}, instead of upstream's designated-initializer form, because the context lines differed. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/linux/arm-smccc.h | 7 +++++++
- 1 file changed, 7 insertions(+)
+ drivers/iio/adc/ad7923.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/include/linux/arm-smccc.h b/include/linux/arm-smccc.h
-index 374ff338755ca..77067d70281f7 100644
---- a/include/linux/arm-smccc.h
-+++ b/include/linux/arm-smccc.h
-@@ -205,6 +205,7 @@ enum arm_smccc_conduit {
- 	SMCCC_CONDUIT_HVC,
+diff --git a/drivers/iio/adc/ad7923.c b/drivers/iio/adc/ad7923.c
+index 709ce2a500977..b6f4857365c27 100644
+--- a/drivers/iio/adc/ad7923.c
++++ b/drivers/iio/adc/ad7923.c
+@@ -367,6 +367,7 @@ static const struct spi_device_id ad7923_id[] = {
+ 	{"ad7924", AD7924},
+ 	{"ad7908", AD7908},
+ 	{"ad7918", AD7918},
++	{"ad7927", AD7928},
+ 	{"ad7928", AD7928},
+ 	{}
  };
- 
-+#ifdef CONFIG_HAVE_ARM_SMCCC_DISCOVERY
- /**
-  * arm_smccc_1_1_get_conduit()
-  *
-@@ -244,6 +245,12 @@ s32 arm_smccc_get_soc_id_version(void);
-  * When ARM_SMCCC_ARCH_SOC_ID is not present, returns SMCCC_RET_NOT_SUPPORTED.
-  */
- s32 arm_smccc_get_soc_id_revision(void);
-+#else   /* CONFIG_HAVE_ARM_SMCCC_DISCOVERY */
-+#define arm_smccc_1_1_get_conduit()	SMCCC_CONDUIT_NONE
-+#define arm_smccc_get_version()		0
-+#define arm_smccc_get_soc_id_version()	SMCCC_RET_NOT_SUPPORTED
-+#define arm_smccc_get_soc_id_revision()	SMCCC_RET_NOT_SUPPORTED
-+#endif	/* CONFIG_HAVE_ARM_SMCCC_DISCOVERY */
- 
- /**
-  * struct arm_smccc_res - Result from SMC/HVC call
 -- 
 2.53.0
 
