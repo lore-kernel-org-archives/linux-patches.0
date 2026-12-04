@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387467;
-	b=l11qNVDPWFC8Qd86LBAqzVsYvX0J1pWk8Ut628xzJM9ee/bTbcf8xpO9hmMg7ZLflsOE
-	 cdHY7N5XEkaReK6Ym1Pxc83e398oLUnH17wxluV/ka6aoEcl3if9v7gz/PkNMSXuebgdm
-	 JT/lTzmukfkRWYddl4CrnuiXcxVl5NjK7QKe5pP/6/TZUplBuABNDU8xzk+2EyPpfX6h5
-	 +2OAb3f0keqWYavtcM5B4kpP9sa2L3QT+wViyYNBkY7KjEHwkLj0oXJ2bbq2R+lK4vsYm
-	 ndlN8cnOs+HBFEG+tbaX5QEEXLWmBVLwgyBy8ymIuPGLl/zwEI7RKMojZnvE1f2p5SA==
+	t=1796387470;
+	b=00LNWaiiA/QmQzID4Dm7n/ukFgrga0QJYhUJsKbHfGt6dev1s5V0rMQrOy29/Of8gnL9
+	 jW7jRkoUfpUw/dzMxbRZxbTIGeV1TtdCG4Nv5Hi3VkRhjn8glhGvHnaH8h5/s9QZCPOd7
+	 7FvHUih/xTgqe3YoAbKifQXztEkU1v5uZ1UCrkwzhYvdkFv/TAuPYMs0R6BS+99sF3Zut
+	 LyWs1c3Ged7xNgcwQ+mb6qibNJG0589uYJf4GRvVBXl2L1ioilVNiPm/VwHcLBuiX6IhG
+	 hO2EtHvsvsBqthqSvV969gzE02x2+Bu5IDzPT01g2qw1Ob7nFKbTAdOJ89DjOrqkmvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387467;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387470;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=c8l76TvpS54tEZHwSwgvuSszi1tlp0m4r8jq1Uiw0g0=;
-	b=uJC1L0NuFNODaM2pAsuLLnE5bRBhB9Ek/A5QH7m/0YujMneWy0Av/ggnadD3xozDO4Xv
-	 ev9pEjeytDyFi76zUIML5YTqSu2ISjgBgZbK9I7HZCvyK8f6zRc/QSk0PAAXtIIUdbrP0
-	 znLalWi2RYSZnFAlcuAdLc/Fho64G+YDVNmIYqYk5tG0S6M2iIoyf3pzkiX7ZRTgPKGIC
-	 dvXuKChZPO/Y2Y5489MeGF/eHBqg/yUbCHZpifs2HFwCDSbz2sbjTcUAgBPUbDiUyF4ki
-	 CWMfVOmhE56loNoR49Wp6dLytkshLHkGWfW01CmDvi2cERKG8XTtszinqwNKDh6XQ8g==
+	bh=qQb5FmonvT1FCXk4PNCd8vs71s3z3d6XuE0obByVtYM=;
+	b=eMjzxcsLln1i7SGybSpsXbckhJJT8ekI/7Kl9qo//NIUS4WnwXn3kmMQWyJ8rl6IOj9c
+	 zFDlTAp/0nr7oeCGlDDcQ76G8HFBnrYDry3hau8nTNluZ06e9lTl+opMna0Sf/2CAw4DI
+	 3iJOzab0Gc55RgoA77atJzhXVDhJYw25qo/KQnVM2kbHx+o6mVV8tspKLzRaxXMEy1YXv
+	 qq0wGXdQid0s/lf6t94F6sGF+Bzfv8vAvvFM5yh50fnNKOKXku6uC8je6W8YMj0PZOd0y
+	 Wtz5K4WQryv4e8Giz6xwEqk5DMr+/cgE7Qx53g5TPuwYo1HpKzqNRJZK16JjtLQjw9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Zqe0fI3V;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=thAz1vlu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3F4B606A32C;
-	Fri,  4 Dec 2026 12:31:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2001D606A322;
+	Fri,  4 Dec 2026 12:31:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Zqe0fI3V
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 514561F000CE;
-	Fri,  4 Dec 2026 12:31:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=thAz1vlu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8CEFD1F000CE;
+	Fri,  4 Dec 2026 12:31:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387467;
-	bh=c8l76TvpS54tEZHwSwgvuSszi1tlp0m4r8jq1Uiw0g0=;
+	s=korg; t=1796387470;
+	bh=qQb5FmonvT1FCXk4PNCd8vs71s3z3d6XuE0obByVtYM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Zqe0fI3VvAj4YbY0cHbE32wSiBWA8Su1Oh/i9iqs3FbJLRXwlcXlvbhF/erWYW6F5
-	 eOXzr/QyMlvEzn0J1b/x9DH56EQwCYw18eRieNXKmFwvwFMn1FHLRMogooKfXlyHVU
-	 pwYTBcncegyMSe1TnEHAhLdIFYqMmdWj/xsI5afg=
+	b=thAz1vlu5d2FQgPgzFxsiEH5XEjS30YlTSb+PsvJI0Lpu8yP3QzLZutmJ5qr3GZ6g
+	 TsT4ao2okpXioHFafwHwXdJkVPTP+e4Pl6zcntGT2EFmK1luwl9IsfidL959RlHG9M
+	 2wlHQhirJuSMK/RDBXlFsAGgqdoE2nv9eXC2Vbxc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	sashiko-bot@kernel.org,
-	Hanjun Guo <guohanjun@huawei.com>,
-	Shuai Xue <xueshuai@linux.alibaba.com>,
-	Dave Jiang <dave.jiang@intel.com>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0256/1059] ACPI: APEI: GHES: Validate memory error section length before payload access
-Date: Fri,  4 Dec 2026 18:56:27 +0900
-Message-ID: <20261204100650.901706465@linuxfoundation.org>
+	Marcel Hofmann <marcel.hofmann@ingenics-digital.com>,
+	Mathieu Poirier <mathieu.poirier@linaro.org>,
+	Sasha Levin <sashal@kernel.org>,
+	Peng Fan <peng.fan@nxp.com>
+Subject: [PATCH 6.1 0257/1059] remoteproc: imx_rproc: Allow mappings ending at region boundary
+Date: Fri,  4 Dec 2026 18:56:28 +0900
+Message-ID: <20261204100650.930842713@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -71,101 +69,93 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Dave Jiang <dave.jiang@intel.com>
+From: Marcel Hofmann <marcel.hofmann@ingenics-digital.com>
 
-[ Upstream commit 10338c9085b4939a428a8dc78d2bbf62c161278b ]
+[ Upstream commit 749eed0c7178c8d53ce4c9acdda4a545721c494b ]
 
-ghes_do_proc() hands the CPER_SEC_PLATFORM_MEM payload to the report chain,
-arch_apei_report_mem_error() and ghes_handle_memory_failure() without
-checking gdata->error_data_length. All three read validation_bits and
-physical_addr, at offsets 0 and 16, so a shorter section reads past the
-record.
+The address range checks in imx_rproc_da_to_sys() and
+imx_rproc_da_to_va() use a strict comparison for the exclusive end
+address of the requested range.
 
-Check the length once in ghes_do_proc(), before any consumer runs. Take the
-73-byte struct cper_sec_mem_err_old as the floor: older firmware
-legitimately emits that UEFI 2.1/2.2 layout, and it makes validation_bits
-safe to read.
+As a result, a valid request that ends exactly at the end of an address
+translation or mapped memory region is rejected. For a region
+[start, start + size), a request [addr, addr + len) is contained when:
 
-The fields from "extended" on are absent from that layout, so also require
-whatever length the validation bits claim. Derive it per field rather than
-demanding the full 80 bytes: rank needs only 76, and the BANK_GROUP and
-BANK_ADDRESS bits describe "bank" at offset 38, which every record carries.
-Testing the whole mask against one size, as cper_print_mem() does, gets it
-wrong both ways.
+    addr >= start && addr + len <= start + size
 
-Reported-by: sashiko-bot@kernel.org
-Closes: https://sashiko.dev/#/patchset/20260714231835.303081-1-dave.jiang@intel.com?part=7
-Fixes: ca104edc1784 ("ACPI, APEI, GHES: Cleanup ghes memory error handling")
-Reviewed-by: Hanjun Guo <guohanjun@huawei.com>
-Reviewed-by: Shuai Xue <xueshuai@linux.alibaba.com>
-Signed-off-by: Dave Jiang <dave.jiang@intel.com>
-Link: https://patch.msgid.link/20260904172337.1409775-12-dave.jiang@intel.com
-Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
-[ sashal: Added the section-length checks in ghes_do_proc() ahead of ghes_edac_report_mem_error() instead of the notifier chain call, with the helper placed before ghes_do_proc() since the surrounding code differs. ]
+This occurs when a loadable ELF segment fills an entire mapped memory
+region. This can be produced by a linker script that extends the
+resource table section to the end of its designated region:
+
+    .resource_table :
+    {
+      . = ALIGN(8);
+      KEEP(*(.resource_table)) /* Resource table */
+      . = ALIGN(8);
+      . = ORIGIN(m_rsc_tbl) + LENGTH(m_rsc_tbl);
+    } > m_rsc_tbl =0x00
+
+This produces a ELF program header like:
+
+    LOAD  0x010000 0xa4220000 0xa4220000 0x01000 0x01000 R   0x1000
+
+In this case, the segment size matches the mapped region size exactly,
+causing the address translation to fail with:
+
+    bad phdr da 0xa4220000 mem 0x1000
+
+Rework the upper-bound checks to allow ranges ending exactly at the region
+boundary while guarding against integer overflow.
+
+Fixes: a0ff4aa6f010 ("remoteproc: imx_rproc: add a NXP/Freescale imx_rproc driver")
+Signed-off-by: Marcel Hofmann <marcel.hofmann@ingenics-digital.com>
+Tested-by: Peng Fan <peng.fan@nxp.com>  #i.MX95-19x19-EVK
+Link: https://lore.kernel.org/r/20260827123136.438798-1-marcel@hofmania.de
+Signed-off-by: Mathieu Poirier <mathieu.poirier@linaro.org>
+[ sashal: Dropped the upstream context block that skips other cores' address-translation entries, since this tree lacks ATT_CORE_MASK and core_index, and applied only the bounds-check change. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/acpi/apei/ghes.c | 41 ++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 41 insertions(+)
+ drivers/remoteproc/imx_rproc.c | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/acpi/apei/ghes.c b/drivers/acpi/apei/ghes.c
-index 517ed5f77008f..b8599ec04b1ad 100644
---- a/drivers/acpi/apei/ghes.c
-+++ b/drivers/acpi/apei/ghes.c
-@@ -644,6 +644,28 @@ static void ghes_defer_non_standard_event(struct acpi_hest_generic_data *gdata,
- 	schedule_work(&entry->work);
- }
+diff --git a/drivers/remoteproc/imx_rproc.c b/drivers/remoteproc/imx_rproc.c
+index 37612ced203ac..3225d952c8930 100644
+--- a/drivers/remoteproc/imx_rproc.c
++++ b/drivers/remoteproc/imx_rproc.c
+@@ -358,10 +358,13 @@ static int imx_rproc_da_to_sys(struct imx_rproc *priv, u64 da,
+ 	/* parse address translation table */
+ 	for (i = 0; i < dcfg->att_size; i++) {
+ 		const struct imx_rproc_att *att = &dcfg->att[i];
++		u64 offset;
  
-+/*
-+ * The fields from "extended" on are absent from the 73-byte UEFI 2.1/2.2
-+ * layout that older firmware still emits. Return the length needed for the
-+ * fields the validation bits claim, so over-claiming is rejected without
-+ * rejecting an honest short record.
-+ */
-+static u32 ghes_mem_err_min_len(u64 validation_bits)
-+{
-+	u32 len = sizeof(struct cper_sec_mem_err_old);
-+
-+	if (validation_bits & (CPER_MEM_VALID_ROW_EXT | CPER_MEM_VALID_CHIP_ID))
-+		len = offsetof(struct cper_sec_mem_err, rank);
-+	if (validation_bits & CPER_MEM_VALID_RANK_NUMBER)
-+		len = offsetof(struct cper_sec_mem_err, mem_array_handle);
-+	if (validation_bits & CPER_MEM_VALID_CARD_HANDLE)
-+		len = offsetof(struct cper_sec_mem_err, mem_dev_handle);
-+	if (validation_bits & CPER_MEM_VALID_MODULE_HANDLE)
-+		len = sizeof(struct cper_sec_mem_err);
-+
-+	return len;
-+}
-+
- static bool ghes_do_proc(struct ghes *ghes,
- 			 const struct acpi_hest_generic_status *estatus)
- {
-@@ -668,6 +690,25 @@ static bool ghes_do_proc(struct ghes *ghes,
- 		if (guid_equal(sec_type, &CPER_SEC_PLATFORM_MEM)) {
- 			struct cper_sec_mem_err *mem_err = acpi_hest_get_payload(gdata);
+-		if (da >= att->da && da + len < att->da + att->size) {
+-			unsigned int offset = da - att->da;
++		if (da < att->da)
++			continue;
  
-+			/*
-+			 * Check once for all three consumers below. The 73-byte
-+			 * UEFI 2.1/2.2 layout is the floor, matching
-+			 * cper_estatus_print_section() and making
-+			 * validation_bits safe to read.
-+			 */
-+			if (gdata->error_data_length <
-+			    sizeof(struct cper_sec_mem_err_old))
-+				continue;
-+
-+			/* Then require what the claimed fields actually need. */
-+			if (gdata->error_data_length <
-+			    ghes_mem_err_min_len(mem_err->validation_bits)) {
-+				pr_warn_ratelimited(FW_WARN GHES_PFX
-+						    "memory error section too small (%u) for the fields it claims\n",
-+						    gdata->error_data_length);
-+				continue;
-+			}
-+
- 			ghes_edac_report_mem_error(sev, mem_err);
++		offset = da - att->da;
++		if (offset <= att->size && len <= att->size - offset) {
+ 			*sys = att->sa + offset;
+ 			if (is_iomem)
+ 				*is_iomem = att->flags & ATT_IOMEM;
+@@ -392,9 +395,14 @@ static void *imx_rproc_da_to_va(struct rproc *rproc, u64 da, size_t len, bool *i
+ 		return NULL;
  
- 			arch_apei_report_mem_error(sev, mem_err);
+ 	for (i = 0; i < IMX_RPROC_MEM_MAX; i++) {
+-		if (sys >= priv->mem[i].sys_addr && sys + len <
+-		    priv->mem[i].sys_addr +  priv->mem[i].size) {
+-			unsigned int offset = sys - priv->mem[i].sys_addr;
++		u64 offset;
++
++		if (sys < priv->mem[i].sys_addr)
++			continue;
++
++		offset = sys - priv->mem[i].sys_addr;
++		if (offset <= priv->mem[i].size &&
++		    len <= priv->mem[i].size - offset) {
+ 			/* __force to make sparse happy with type conversion */
+ 			va = (__force void *)(priv->mem[i].cpu_addr + offset);
+ 			break;
 -- 
 2.53.0
 
