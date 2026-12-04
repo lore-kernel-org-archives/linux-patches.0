@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385672;
-	b=5lpn1HhlfvpPghGLbs2G8A/BtPmHjtJOExZMCfm3hqpqSkdx9R6CKn5AOpY9htV9SwUf
-	 d+Md7x8IwvgSfLRj8W9GLQxMf8Hdf5d8ohrN6BdDsUyAoNHV5nKFjWoY1DCa4AmsVkzpy
-	 VtW9DpeOqIN1p3zhTFVcUMu+GlRUyvRSD28JfpxRtZ949w4MkOMJ8BSBzUFJf7T8F75Yo
-	 RVK+eWA9p6NNojMWCaXzDHv6WZhbMiFRfUinzomvCBiSGnMKi4jW3V0EJlXj0WEURprSM
-	 Z2QYkPNfdrx91jE+udDAHAUg/wp+os03I8yAOC0Y3UDGUto+/VoMb8EmNQCVeSD5HhA==
+	t=1796385675;
+	b=sZxaWB7FmtUoh3PkP9ocnY/xkcjl/58bcduoq8ifjMvYPYoJVvSrwJYmx3RfbLQMLUhL
+	 MEonDnXLwhqp14zlaCMh93jR4D+W2wofT0TMgey8NQ0xNu2Ss3shuNSuKHrzZvZ7l18jP
+	 KOdIlTuIPdLPpmH1Jcfv9Lz1lj7Sy1CBNqL7L5b8YXHjmn5LTAozpDEpCI9H6SC0WCcyS
+	 tdhXaSCnPMicE8qOYxfyik4sTDNk01wRsfb1YrZISBeeklb7u/WnOHM77es14P+zesrv6
+	 ZsmrATvssVeM+8g1Nn8ubmpludesFZoLydzLXuD3+O1rjG7AYa4ER9flJEV9ywETqVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385672;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385675;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=TGyQPkc3BURgF07oNurJqbyWInSSUgovBkfbjfOWr38=;
-	b=nsvYIEgUq8kowJ/7kUGRr05WsC///fslY8MPMbgVbfyF9W5TfLyHkLsJbP8buc6ZgPvR
-	 h6i+ZzsaXjSVZPvEpZieWrap1gdkF3BKwLCEPfT7daMbZeFzeqpioEJQrFsfvlnlK+JMT
-	 6JYNo6+NDR6lCsLuR57Iv3/X0RhAdBJGnaWa1hFovFh9rHYiUzATVTsnG9q9dn+xWCMRx
-	 w1PSNgHBxw1wc2QcKXCgRbtZJ0194P/EapKW2/WAwYhUuaY3iBfEEdzalRdGdxXkWithN
-	 2BrkVPfcAGPoMJFG3Kaop5kC3FGjO5lx06yTOwnIr/4GwB7BawRQzjKwQ4nwOX3unSA==
+	bh=AyijwP4gjR5Zw4QSy8KuAElhS+2U3hdwFEK3wbXEM6w=;
+	b=sOO6naQb9W5KAkoDgnMtbMlz+BkahEnX9vqIGKUMjx5dAuuTIVgBypRwHTIxsORQ6IPb
+	 0MDeVwtZ1nZgEh2xtMW40zqlSEct84Zyoo196LoenBmPmg96aQZvyJJ7W/2MSn8e5W8ZP
+	 F286QbIRLVrYjb7OYGS+i6InUknCcvPdFTNp9Do+farPoyLM0nJB8sh055fRM36c5pwPh
+	 g7d7CQeAUfYYRgHa/ZRelaK41gtZ3BSMKDwjpDnj0GTdDlGGz/bsr/olpoeQEANWOClw5
+	 ALq74abLinglyd/ECVdzvCyph1yqqGdhTEeSMtww38IisWff98oOlQ0XQYuBlF1NFKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CE7vbzmA;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rt9NKFZ2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADDFD606A335;
-	Fri,  4 Dec 2026 12:01:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 116FF606A32D;
+	Fri,  4 Dec 2026 12:01:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CE7vbzmA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 275351F000CE;
-	Fri,  4 Dec 2026 12:01:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rt9NKFZ2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 77D9C1F00935;
+	Fri,  4 Dec 2026 12:01:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385672;
-	bh=TGyQPkc3BURgF07oNurJqbyWInSSUgovBkfbjfOWr38=;
+	s=korg; t=1796385674;
+	bh=AyijwP4gjR5Zw4QSy8KuAElhS+2U3hdwFEK3wbXEM6w=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CE7vbzmA2GZkznbxZdFkGN2A/FhGOVZEdb3/9+dqQcTKJbRJZqkifsH1lCnpQi8o4
-	 3gqIgHWIVkC6/BBSuNaL9rsy+hFQF4FQD1hbJ0gvy4xAM7gJvZHBdxNFqM2V+aUJ6s
-	 kJca+6CkQBh3RzJzlDlNJ+IbPe2eeagVW1ajIsPQ=
+	b=rt9NKFZ2AncSUavcJajeqv2ngafcQrUGyK1xoUWuccZrufLbZ0lwHSFkssEBKRuqc
+	 fQhDmsk/FVg69VA/S+7FGVUAXXoU/Y0U7HooPByFPVQZKlJppzMMP8VL84WKXCtXMC
+	 p7VXOISAM9uJEjPICn4n5V+F9ieLL6CN9+NOh/DM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Xu Rao <raoxu@uniontech.com>,
-	Niklas Neronin <niklas.neronin@linux.intel.com>,
-	Mathias Nyman <mathias.nyman@linux.intel.com>
-Subject: [PATCH 6.6 0647/1167] usb: xhci: disable the correct slot on alloc_dev failure
-Date: Fri,  4 Dec 2026 19:01:14 +0900
-Message-ID: <20261204100718.910565935@linuxfoundation.org>
+	stable <stable@kernel.org>,
+	Yu Zhang <yuz08559@gmail.com>,
+	Alan Stern <stern@rowland.harvard.edu>
+Subject: [PATCH 6.6 0648/1167] usb: gadget: f_mass_storage: take filesem in nofua store to fix backing-file UAF
+Date: Fri,  4 Dec 2026 19:01:15 +0900
+Message-ID: <20261204100718.936827051@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,47 +68,120 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Xu Rao <raoxu@uniontech.com>
+From: Yu Zhang <yuz08559@gmail.com>
 
-commit 2f2fe3201029ffc215b46ac40a0a9587715bc43a upstream.
+commit 450fa94d7ae9fc91c3df525f5d1322bf8fecf7b2 upstream.
 
-xhci_alloc_dev() stores the Slot ID returned by the Enable Slot command
-in the local slot_id variable.  udev->slot_id is updated only after
-xhci_alloc_virt_device() succeeds.
+fsg_store_nofua() syncs the LUN's backing file when switching from async
+to sync mode:
 
-If endpoint resource reservation or virtual device allocation fails
-before that update, the error path passes udev->slot_id to
-xhci_disable_and_free_slot().  During initial enumeration this is slot 0.
-When reallocating a device whose virtual device is missing or belongs to
-another usb_device, udev->slot_id may contain a stale Slot ID.
-The newly enabled slot can therefore remain active, or the wrong slot can
-be disabled.
+	if (!nofua && curlun->nofua)
+		fsg_lun_fsync_sub(curlun);
 
-Pass slot_id, which identifies the slot enabled by this invocation.
-xhci_disable_and_free_slot() already handles a missing xhci->devs entry.
+fsg_lun_fsync_sub() dereferences curlun->filp (vfs_fsync(filp)). Unlike
+every other store that touches the backing file -- fsg_store_ro() and
+fsg_store_cdrom() (down_read), fsg_store_file() (down_write) --
+fsg_store_nofua() holds no filesem while doing so.
 
-Fixes: 3ffbba9511b4 ("USB: xhci: Allocate and address USB devices")
-Cc: stable@vger.kernel.org
-Signed-off-by: Xu Rao <raoxu@uniontech.com>
-Reviewed-by: Niklas Neronin <niklas.neronin@linux.intel.com>
-Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
-Link: https://patch.msgid.link/20261105175106.241182-3-mathias.nyman@linux.intel.com
+A concurrent close of the backing file runs under down_write(filesem) and
+does fput(curlun->filp) in fsg_lun_close() (fsg_store_file() with an empty
+path, the SCSI START_STOP eject in do_start_stop(), or forced_eject), so
+it can free the file while fsg_store_nofua() is dereferencing it:
+
+	BUG: KASAN: slab-use-after-free in vfs_fsync+0x20/0xe0
+	 vfs_fsync+0x20/0xe0
+	 fsg_lun_fsync_sub+0xa0/0xd0
+	 fsg_store_nofua+0x138/0x160
+	 configfs_write_iter+0x1a7/0x250
+	 vfs_write+0x5df/0x940
+	Allocated by task 3459:
+	 fsg_store_file+0x150/0x1f0
+	 configfs_write_iter+0x1a7/0x250
+	Freed by task 3459:
+	 __fput+0x456/0x6c0
+	 __fput_deferred+0x10d/0x330
+	 fsg_store_file+0x9e/0x1f0
+	 configfs_write_iter+0x1a7/0x250
+
+Hold filesem for read around the fsync in fsg_store_nofua() so the backing
+file cannot be closed underneath it. The lock is only needed when the
+fsync actually runs, so it is taken only in that branch.
+
+Reproduced on a mass_storage gadget over dummy_hcd by writing lun.N/nofua
+(1 then 0) from one task while another task rewrites and clears lun.N/file.
+
+Cc: stable <stable@kernel.org>
+Signed-off-by: Yu Zhang <yuz08559@gmail.com>
+Acked-by: Alan Stern <stern@rowland.harvard.edu>
+Link: https://patch.msgid.link/20261020023050.87701-1-yuz08559@gmail.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/host/xhci.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/usb/gadget/function/f_mass_storage.c |    8 ++++++--
+ drivers/usb/gadget/function/storage_common.c |    7 +++++--
+ drivers/usb/gadget/function/storage_common.h |    3 ++-
+ 3 files changed, 13 insertions(+), 5 deletions(-)
 
---- a/drivers/usb/host/xhci.c
-+++ b/drivers/usb/host/xhci.c
-@@ -4103,7 +4103,7 @@ int xhci_alloc_dev(struct usb_hcd *hcd,
- 	return 1;
+--- a/drivers/usb/gadget/function/f_mass_storage.c
++++ b/drivers/usb/gadget/function/f_mass_storage.c
+@@ -2668,8 +2668,9 @@ static ssize_t nofua_store(struct device
+ 			   const char *buf, size_t count)
+ {
+ 	struct fsg_lun		*curlun = fsg_lun_from_dev(dev);
++	struct rw_semaphore	*filesem = dev_get_drvdata(dev);
  
- disable_slot:
--	xhci_disable_and_free_slot(xhci, udev->slot_id);
-+	xhci_disable_and_free_slot(xhci, slot_id);
- 
- 	return 0;
+-	return fsg_store_nofua(curlun, buf, count);
++	return fsg_store_nofua(curlun, filesem, buf, count);
  }
+ 
+ static ssize_t file_store(struct device *dev, struct device_attribute *attr,
+@@ -3248,7 +3249,10 @@ static ssize_t fsg_lun_opts_nofua_show(s
+ static ssize_t fsg_lun_opts_nofua_store(struct config_item *item,
+ 				       const char *page, size_t len)
+ {
+-	return fsg_store_nofua(to_fsg_lun_opts(item)->lun, page, len);
++	struct fsg_lun_opts *opts = to_fsg_lun_opts(item);
++	struct fsg_opts *fsg_opts = to_fsg_opts(opts->group.cg_item.ci_parent);
++
++	return fsg_store_nofua(opts->lun, &fsg_opts->common->filesem, page, len);
+ }
+ 
+ CONFIGFS_ATTR(fsg_lun_opts_, nofua);
+--- a/drivers/usb/gadget/function/storage_common.c
++++ b/drivers/usb/gadget/function/storage_common.c
+@@ -415,7 +415,8 @@ ssize_t fsg_store_ro(struct fsg_lun *cur
+ }
+ EXPORT_SYMBOL_GPL(fsg_store_ro);
+ 
+-ssize_t fsg_store_nofua(struct fsg_lun *curlun, const char *buf, size_t count)
++ssize_t fsg_store_nofua(struct fsg_lun *curlun, struct rw_semaphore *filesem,
++			const char *buf, size_t count)
+ {
+ 	bool		nofua;
+ 	int		ret;
+@@ -425,8 +426,10 @@ ssize_t fsg_store_nofua(struct fsg_lun *
+ 		return ret;
+ 
+ 	/* Sync data when switching from async mode to sync */
+-	if (!nofua && curlun->nofua)
++	if (!nofua && curlun->nofua) {
++		guard(rwsem_read)(filesem);
+ 		fsg_lun_fsync_sub(curlun);
++	}
+ 
+ 	curlun->nofua = nofua;
+ 
+--- a/drivers/usb/gadget/function/storage_common.h
++++ b/drivers/usb/gadget/function/storage_common.h
+@@ -210,7 +210,8 @@ ssize_t fsg_show_cdrom(struct fsg_lun *c
+ ssize_t fsg_show_removable(struct fsg_lun *curlun, char *buf);
+ ssize_t fsg_store_ro(struct fsg_lun *curlun, struct rw_semaphore *filesem,
+ 		     const char *buf, size_t count);
+-ssize_t fsg_store_nofua(struct fsg_lun *curlun, const char *buf, size_t count);
++ssize_t fsg_store_nofua(struct fsg_lun *curlun, struct rw_semaphore *filesem,
++			const char *buf, size_t count);
+ ssize_t fsg_store_file(struct fsg_lun *curlun, struct rw_semaphore *filesem,
+ 		       const char *buf, size_t count);
+ ssize_t fsg_store_cdrom(struct fsg_lun *curlun, struct rw_semaphore *filesem,
 
 
