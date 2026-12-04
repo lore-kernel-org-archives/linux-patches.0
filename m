@@ -1,52 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384821;
-	b=kg6z0cKQEi0YbVyK7wXYcxiPVa2ZalkVIwBXOeWXyiz7vLBOXArXOIkrOPMqtNbla5QY
-	 FiACcF7weMAN+eEc96WucK3H6uf5WcxYk/4JDFkNfmsGqMHQnXqNSuzgPAECWzpWI6w7X
-	 gRmLuUjryVe+kQwioTjjswQrbE15oBVdW3V/zGivJCrpn5KSssStXv7z9Udo1zVOjM/uE
-	 Oesl1YiMO55LiU4f9YwycuJZJX+sfzFGvFhy3sbXWEsXdYudo/1RkLa+DuCa8uXx/Tczl
-	 WqbLYQ/QclRhwiAGmsWGto2pyK82eq+OlOhK4piywFWpKmiT1W3AfqfrXXU+RMU0l+Q==
+	t=1796384823;
+	b=eAuv14NH4f2V6nWegTvm2VaqtuPLM8ByUw0TQQaNiX8DVZ5J5JdwFn7q0uieIdJ7k9E9
+	 /WchHkUrYWIezPR4aRokMa5ccGxtqfJtGtGU+M1fvQdhZnGSwSBheL1Y9QjeT+fDLPmnf
+	 6+iFCFpq4ASysFsqvwDmqVso7X3LTy6wIbz1HwL7DMpRgK26rx0YDaunY92idPgL65WCD
+	 kstNQz5TjkP+tmCOyWhPcRVhxCAeXnG3K8dATHKsuQnMzMICXQJ3cpnwqJseNpCWIb4sT
+	 K9mVeXgq58pha/tj/CvuGSK6erqnnFP5DuJnCHtoVWd3VBRXh2cGg9JkxQe1EbLSjhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384821;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384823;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZZzKK7V4U3Bx/5zmfM3yzltsn2xH/8LRta7kvSC7RVc=;
-	b=zJapOBBRei4hrQfhYrFkoX5bTM4OUsqZLG30s2dSga1/wQEEsnzoPHJNvB/ywzlfkMJD
-	 458nmNpZqsFzXCKxSkt4Z1htOJp4RzramYIId7iHeZo3m937SgW2yyrCbahNyjSjmxlSn
-	 Ejm4encoZ5SrMHwKURmAfkUW/69PDhmZVYlRj89seiRj3IM1VOpAaD1BAcB2EpjZayPB5
-	 2oRLr6icBB/QQUu1W2F8VJrYP25nxmaj5o3AARSKiuHsbiAZbZuIBRG3YkWrbXMpG/Z+E
-	 y31qpqJYY3rKVuj/Sqf3R0wJmDQa59L/iUF4rTOuF2eGQ4tVjx+LzjEgueWiRaOxmxA==
+	bh=X0eT+Oqce3w9BQ0Sgw9Nq838Tmf87DQC1p99naOn3oQ=;
+	b=bCM9TkvzSacL2brM4GObp8l1FpvFTgJIUeuBVuE1VxE8AV5ooDCYxDRHkf9js9vp9XCc
+	 +TRc0wygnMRjzZqUG0XISLgZ2bpXOkdZuOyBW3brKTPtNSsZ7Vr7nS4BFVtpT7s0TMOqX
+	 KFt/1lk5rZe+XKMehEUGLH7HiQ551froTN9DSt5dctg8rwLVQH+gf5tDz2QhnXRIk39Il
+	 mWJgrQBuCWDJflZJBNkACqsW1Jwq3KTr9gP4eNpFTsXO4XgFbBA4V2ESAzcZlBW557gQq
+	 h1FQ0Avvlf/Hwrl/F9kYicqV4XcfoHK7l/rVE6u531iiTliLP7z0JDjVHuXawmDRwgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tbtePobW;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HhKvRGIG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A98E606A32C;
-	Fri,  4 Dec 2026 11:47:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E367606A322;
+	Fri,  4 Dec 2026 11:47:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tbtePobW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA0201F0093B;
-	Fri,  4 Dec 2026 11:47:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HhKvRGIG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 052131F0093B;
+	Fri,  4 Dec 2026 11:47:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384821;
-	bh=ZZzKK7V4U3Bx/5zmfM3yzltsn2xH/8LRta7kvSC7RVc=;
+	s=korg; t=1796384823;
+	bh=X0eT+Oqce3w9BQ0Sgw9Nq838Tmf87DQC1p99naOn3oQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=tbtePobWb+FMZvZY3q2rx0zl+mbET0W7pTJYCItvXJlAaR3tguRgsDiZlcjhWXRNE
-	 bhnnyYed+AF73P2SvJAOowgM6XtcdoHlmxDEzgt7T8pSlp9mSRUagT6kYOAUHEEL3J
-	 c0UbiL6lki+A/gWRWyd/OV2PJbN9k9uIaLd6wI+E=
+	b=HhKvRGIGevqM0hleSg5US2lSywsuP6Hzs6xpIWgFb2UufGd1RL1FCcIqBnTvNhOu5
+	 Uqhn+rOS5ouOFG8PBboUddv5rwmLlMEt5mzKiuMabmDLU4NSs22Kzkj6IEy46sBlT+
+	 NXSrUlVrRA+0+HrXZ7rVPMUXADP+0m3QUfEC1xIo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Pengpeng Hou <pengpeng@iscas.ac.cn>,
-	Mark Brown <broonie@kernel.org>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Michal Hocko <mhocko@suse.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Muchun Song <songmuchun@bytedance.com>,
+	Jeff Johnson <quic_jjohnson@quicinc.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0308/1167] ASoC: sta32x: make power restoration transactional
-Date: Fri,  4 Dec 2026 18:55:35 +0900
-Message-ID: <20261204100710.045342252@linuxfoundation.org>
+Subject: [PATCH 6.6 0282/1167] mm/page_counter: move calculating protection values to page_counter
+Date: Fri,  4 Dec 2026 18:55:09 +0900
+Message-ID: <20261204100709.391988992@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,190 +74,404 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Pengpeng Hou <pengpeng@iscas.ac.cn>
+From: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
 
-[ Upstream commit 3e71dc4508bc84862dc3644e3b6a5b966bff22ad ]
+[ Upstream commit a8585ac68621983587f1701b7567978fcbcd9573 ]
 
-sta32x_set_bias_level() enables the codec supplies, restores the
-coefficient and register state, and then starts the watchdog. Register
-access errors in the mute and coefficient helpers and the cache replay
-are discarded, allowing DAPM to publish STANDBY for a partially restored
-codec.
+It's a lot of math, and there is nothing memcontrol specific about it.
+This makes it easier to use inside of the drm cgroup controller.
 
-Propagate every operation in the local restore transaction, including
-the final standby-state write. Start the watchdog only after that write
-succeeds. On failure, hold reset, mark the cache dirty, disable the
-supplies and report a cleanup failure while preserving the primary
-error. The DAPM bias callback consumes the returned error independently
-of component resume handling.
-
-Fixes: 54dc6cabe684 ("ASoC: sta32x: preserve coefficient RAM")
-Signed-off-by: Pengpeng Hou <pengpeng@iscas.ac.cn>
-Link: https://patch.msgid.link/20260830141521.33246-1-pengpeng@iscas.ac.cn
-Signed-off-by: Mark Brown <broonie@kernel.org>
-[ sashal: Dropped the struct snd_soc_dapm_context *dapm declaration removal from sta32x_set_bias_level(), since this tree has no such variable; context offsets also shifted. ]
+[akpm@linux-foundation.org: fix kerneldoc, per Jeff Johnson]
+Link: https://lkml.kernel.org/r/20240703112510.36424-1-maarten.lankhorst@linux.intel.com
+Signed-off-by: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+Acked-by: Roman Gushchin <roman.gushchin@linux.dev>
+Acked-by: Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Muchun Song <songmuchun@bytedance.com>
+Cc: Jeff Johnson <quic_jjohnson@quicinc.com>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Stable-dep-of: 7809ce47b056 ("mm/page_counter: avoid integer overflow in effective_protection()")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/soc/codecs/sta32x.c | 101 +++++++++++++++++++++++++++++---------
- 1 file changed, 77 insertions(+), 24 deletions(-)
+ include/linux/page_counter.h |   4 +
+ mm/memcontrol.c              | 154 +------------------------------
+ mm/page_counter.c            | 173 +++++++++++++++++++++++++++++++++++
+ 3 files changed, 180 insertions(+), 151 deletions(-)
 
-diff --git a/sound/soc/codecs/sta32x.c b/sound/soc/codecs/sta32x.c
-index f896edb3c5c3c..57cdee25fd8f4 100644
---- a/sound/soc/codecs/sta32x.c
-+++ b/sound/soc/codecs/sta32x.c
-@@ -346,27 +346,48 @@ static int sta32x_sync_coef_shadow(struct snd_soc_component *component)
+diff --git a/include/linux/page_counter.h b/include/linux/page_counter.h
+index c141ea9a95ef8..d44a250a55742 100644
+--- a/include/linux/page_counter.h
++++ b/include/linux/page_counter.h
+@@ -81,4 +81,8 @@ static inline void page_counter_reset_watermark(struct page_counter *counter)
+ 	counter->watermark = page_counter_read(counter);
+ }
+ 
++void page_counter_calculate_protection(struct page_counter *root,
++				       struct page_counter *counter,
++				       bool recursive_protection);
++
+ #endif /* _LINUX_PAGE_COUNTER_H */
+diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+index a5fb60f74a10f..77a38cec6d338 100644
+--- a/mm/memcontrol.c
++++ b/mm/memcontrol.c
+@@ -6952,122 +6952,6 @@ struct cgroup_subsys memory_cgrp_subsys = {
+ 	.early_init = 0,
+ };
+ 
+-/*
+- * This function calculates an individual cgroup's effective
+- * protection which is derived from its own memory.min/low, its
+- * parent's and siblings' settings, as well as the actual memory
+- * distribution in the tree.
+- *
+- * The following rules apply to the effective protection values:
+- *
+- * 1. At the first level of reclaim, effective protection is equal to
+- *    the declared protection in memory.min and memory.low.
+- *
+- * 2. To enable safe delegation of the protection configuration, at
+- *    subsequent levels the effective protection is capped to the
+- *    parent's effective protection.
+- *
+- * 3. To make complex and dynamic subtrees easier to configure, the
+- *    user is allowed to overcommit the declared protection at a given
+- *    level. If that is the case, the parent's effective protection is
+- *    distributed to the children in proportion to how much protection
+- *    they have declared and how much of it they are utilizing.
+- *
+- *    This makes distribution proportional, but also work-conserving:
+- *    if one cgroup claims much more protection than it uses memory,
+- *    the unused remainder is available to its siblings.
+- *
+- * 4. Conversely, when the declared protection is undercommitted at a
+- *    given level, the distribution of the larger parental protection
+- *    budget is NOT proportional. A cgroup's protection from a sibling
+- *    is capped to its own memory.min/low setting.
+- *
+- * 5. However, to allow protecting recursive subtrees from each other
+- *    without having to declare each individual cgroup's fixed share
+- *    of the ancestor's claim to protection, any unutilized -
+- *    "floating" - protection from up the tree is distributed in
+- *    proportion to each cgroup's *usage*. This makes the protection
+- *    neutral wrt sibling cgroups and lets them compete freely over
+- *    the shared parental protection budget, but it protects the
+- *    subtree as a whole from neighboring subtrees.
+- *
+- * Note that 4. and 5. are not in conflict: 4. is about protecting
+- * against immediate siblings whereas 5. is about protecting against
+- * neighboring subtrees.
+- */
+-static unsigned long effective_protection(unsigned long usage,
+-					  unsigned long parent_usage,
+-					  unsigned long setting,
+-					  unsigned long parent_effective,
+-					  unsigned long siblings_protected)
+-{
+-	unsigned long protected;
+-	unsigned long ep;
+-
+-	protected = min(usage, setting);
+-	/*
+-	 * If all cgroups at this level combined claim and use more
+-	 * protection than what the parent affords them, distribute
+-	 * shares in proportion to utilization.
+-	 *
+-	 * We are using actual utilization rather than the statically
+-	 * claimed protection in order to be work-conserving: claimed
+-	 * but unused protection is available to siblings that would
+-	 * otherwise get a smaller chunk than what they claimed.
+-	 */
+-	if (siblings_protected > parent_effective)
+-		return protected * parent_effective / siblings_protected;
+-
+-	/*
+-	 * Ok, utilized protection of all children is within what the
+-	 * parent affords them, so we know whatever this child claims
+-	 * and utilizes is effectively protected.
+-	 *
+-	 * If there is unprotected usage beyond this value, reclaim
+-	 * will apply pressure in proportion to that amount.
+-	 *
+-	 * If there is unutilized protection, the cgroup will be fully
+-	 * shielded from reclaim, but we do return a smaller value for
+-	 * protection than what the group could enjoy in theory. This
+-	 * is okay. With the overcommit distribution above, effective
+-	 * protection is always dependent on how memory is actually
+-	 * consumed among the siblings anyway.
+-	 */
+-	ep = protected;
+-
+-	/*
+-	 * If the children aren't claiming (all of) the protection
+-	 * afforded to them by the parent, distribute the remainder in
+-	 * proportion to the (unprotected) memory of each cgroup. That
+-	 * way, cgroups that aren't explicitly prioritized wrt each
+-	 * other compete freely over the allowance, but they are
+-	 * collectively protected from neighboring trees.
+-	 *
+-	 * We're using unprotected memory for the weight so that if
+-	 * some cgroups DO claim explicit protection, we don't protect
+-	 * the same bytes twice.
+-	 *
+-	 * Check both usage and parent_usage against the respective
+-	 * protected values. One should imply the other, but they
+-	 * aren't read atomically - make sure the division is sane.
+-	 */
+-	if (!(cgrp_dfl_root.flags & CGRP_ROOT_MEMORY_RECURSIVE_PROT))
+-		return ep;
+-	if (parent_effective > siblings_protected &&
+-	    parent_usage > siblings_protected &&
+-	    usage > protected) {
+-		unsigned long unclaimed;
+-
+-		unclaimed = parent_effective - siblings_protected;
+-		unclaimed *= usage - protected;
+-		unclaimed /= parent_usage - siblings_protected;
+-
+-		ep += unclaimed;
+-	}
+-
+-	return ep;
+-}
+-
+ /**
+  * mem_cgroup_calculate_protection - check if memory consumption is in the normal range
+  * @root: the top ancestor of the sub-tree being checked
+@@ -7079,8 +6963,8 @@ static unsigned long effective_protection(unsigned long usage,
+ void mem_cgroup_calculate_protection(struct mem_cgroup *root,
+ 				     struct mem_cgroup *memcg)
  {
- 	struct sta32x_priv *sta32x = snd_soc_component_get_drvdata(component);
- 	unsigned int cfud;
--	int i;
-+	int i, ret;
+-	unsigned long usage, parent_usage;
+-	struct mem_cgroup *parent;
++	bool recursive_protection =
++		cgrp_dfl_root.flags & CGRP_ROOT_MEMORY_RECURSIVE_PROT;
  
- 	/* preserve reserved bits in STA32X_CFUD */
--	regmap_read(sta32x->regmap, STA32X_CFUD, &cfud);
-+	ret = regmap_read(sta32x->regmap, STA32X_CFUD, &cfud);
-+	if (ret)
-+		return ret;
-+
- 	cfud &= 0xf0;
+ 	if (mem_cgroup_disabled())
+ 		return;
+@@ -7088,39 +6972,7 @@ void mem_cgroup_calculate_protection(struct mem_cgroup *root,
+ 	if (!root)
+ 		root = root_mem_cgroup;
  
- 	for (i = 0; i < STA32X_COEF_COUNT; i++) {
--		regmap_write(sta32x->regmap, STA32X_CFADDR2, i);
--		regmap_write(sta32x->regmap, STA32X_B1CF1,
--			     (sta32x->coef_shadow[i] >> 16) & 0xff);
--		regmap_write(sta32x->regmap, STA32X_B1CF2,
--			     (sta32x->coef_shadow[i] >> 8) & 0xff);
--		regmap_write(sta32x->regmap, STA32X_B1CF3,
--			     (sta32x->coef_shadow[i]) & 0xff);
-+		ret = regmap_write(sta32x->regmap, STA32X_CFADDR2, i);
-+		if (ret)
-+			return ret;
-+
-+		ret = regmap_write(sta32x->regmap, STA32X_B1CF1,
-+				   (sta32x->coef_shadow[i] >> 16) & 0xff);
-+		if (ret)
-+			return ret;
-+
-+		ret = regmap_write(sta32x->regmap, STA32X_B1CF2,
-+				   (sta32x->coef_shadow[i] >> 8) & 0xff);
-+		if (ret)
-+			return ret;
-+
-+		ret = regmap_write(sta32x->regmap, STA32X_B1CF3,
-+				   sta32x->coef_shadow[i] & 0xff);
-+		if (ret)
-+			return ret;
-+
- 		/*
- 		 * chip documentation does not say if the bits are
- 		 * self-clearing, so do it explicitly
- 		 */
--		regmap_write(sta32x->regmap, STA32X_CFUD, cfud);
--		regmap_write(sta32x->regmap, STA32X_CFUD, cfud | 0x01);
-+		ret = regmap_write(sta32x->regmap, STA32X_CFUD, cfud);
-+		if (ret)
-+			return ret;
-+
-+		ret = regmap_write(sta32x->regmap, STA32X_CFUD, cfud | 0x01);
-+		if (ret)
-+			return ret;
- 	}
-+
+-	/*
+-	 * Effective values of the reclaim targets are ignored so they
+-	 * can be stale. Have a look at mem_cgroup_protection for more
+-	 * details.
+-	 * TODO: calculation should be more robust so that we do not need
+-	 * that special casing.
+-	 */
+-	if (memcg == root)
+-		return;
+-
+-	usage = page_counter_read(&memcg->memory);
+-	if (!usage)
+-		return;
+-
+-	parent = parent_mem_cgroup(memcg);
+-
+-	if (parent == root) {
+-		memcg->memory.emin = READ_ONCE(memcg->memory.min);
+-		memcg->memory.elow = READ_ONCE(memcg->memory.low);
+-		return;
+-	}
+-
+-	parent_usage = page_counter_read(&parent->memory);
+-
+-	WRITE_ONCE(memcg->memory.emin, effective_protection(usage, parent_usage,
+-			READ_ONCE(memcg->memory.min),
+-			READ_ONCE(parent->memory.emin),
+-			atomic_long_read(&parent->memory.children_min_usage)));
+-
+-	WRITE_ONCE(memcg->memory.elow, effective_protection(usage, parent_usage,
+-			READ_ONCE(memcg->memory.low),
+-			READ_ONCE(parent->memory.elow),
+-			atomic_long_read(&parent->memory.children_low_usage)));
++	page_counter_calculate_protection(&root->memory, &memcg->memory, recursive_protection);
+ }
+ 
+ #ifdef CONFIG_LRU_GEN
+diff --git a/mm/page_counter.c b/mm/page_counter.c
+index db20d6452b715..0153f5bb31611 100644
+--- a/mm/page_counter.c
++++ b/mm/page_counter.c
+@@ -262,3 +262,176 @@ int page_counter_memparse(const char *buf, const char *max,
+ 
  	return 0;
  }
- 
-@@ -374,15 +395,24 @@ static int sta32x_cache_sync(struct snd_soc_component *component)
- {
- 	struct sta32x_priv *sta32x = snd_soc_component_get_drvdata(component);
- 	unsigned int mute;
--	int rc;
-+	int restore_ret, ret;
- 
- 	/* mute during register sync */
--	regmap_read(sta32x->regmap, STA32X_MMUTE, &mute);
--	regmap_write(sta32x->regmap, STA32X_MMUTE, mute | STA32X_MMUTE_MMUTE);
--	sta32x_sync_coef_shadow(component);
--	rc = regcache_sync(sta32x->regmap);
--	regmap_write(sta32x->regmap, STA32X_MMUTE, mute);
--	return rc;
-+	ret = regmap_read(sta32x->regmap, STA32X_MMUTE, &mute);
-+	if (ret)
-+		return ret;
 +
-+	ret = regmap_write(sta32x->regmap, STA32X_MMUTE,
-+			   mute | STA32X_MMUTE_MMUTE);
-+	if (ret)
-+		return ret;
 +
-+	ret = sta32x_sync_coef_shadow(component);
-+	if (!ret)
-+		ret = regcache_sync(sta32x->regmap);
++/*
++ * This function calculates an individual page counter's effective
++ * protection which is derived from its own memory.min/low, its
++ * parent's and siblings' settings, as well as the actual memory
++ * distribution in the tree.
++ *
++ * The following rules apply to the effective protection values:
++ *
++ * 1. At the first level of reclaim, effective protection is equal to
++ *    the declared protection in memory.min and memory.low.
++ *
++ * 2. To enable safe delegation of the protection configuration, at
++ *    subsequent levels the effective protection is capped to the
++ *    parent's effective protection.
++ *
++ * 3. To make complex and dynamic subtrees easier to configure, the
++ *    user is allowed to overcommit the declared protection at a given
++ *    level. If that is the case, the parent's effective protection is
++ *    distributed to the children in proportion to how much protection
++ *    they have declared and how much of it they are utilizing.
++ *
++ *    This makes distribution proportional, but also work-conserving:
++ *    if one counter claims much more protection than it uses memory,
++ *    the unused remainder is available to its siblings.
++ *
++ * 4. Conversely, when the declared protection is undercommitted at a
++ *    given level, the distribution of the larger parental protection
++ *    budget is NOT proportional. A counter's protection from a sibling
++ *    is capped to its own memory.min/low setting.
++ *
++ * 5. However, to allow protecting recursive subtrees from each other
++ *    without having to declare each individual counter's fixed share
++ *    of the ancestor's claim to protection, any unutilized -
++ *    "floating" - protection from up the tree is distributed in
++ *    proportion to each counter's *usage*. This makes the protection
++ *    neutral wrt sibling cgroups and lets them compete freely over
++ *    the shared parental protection budget, but it protects the
++ *    subtree as a whole from neighboring subtrees.
++ *
++ * Note that 4. and 5. are not in conflict: 4. is about protecting
++ * against immediate siblings whereas 5. is about protecting against
++ * neighboring subtrees.
++ */
++static unsigned long effective_protection(unsigned long usage,
++					  unsigned long parent_usage,
++					  unsigned long setting,
++					  unsigned long parent_effective,
++					  unsigned long siblings_protected,
++					  bool recursive_protection)
++{
++	unsigned long protected;
++	unsigned long ep;
 +
-+	restore_ret = regmap_write(sta32x->regmap, STA32X_MMUTE, mute);
-+	return ret ?: restore_ret;
- }
- 
- /* work around ESD issue where sta32x resets and loses all configuration */
-@@ -798,8 +828,8 @@ static int sta32x_startup_sequence(struct sta32x_priv *sta32x)
- static int sta32x_set_bias_level(struct snd_soc_component *component,
- 				 enum snd_soc_bias_level level)
- {
--	int ret;
- 	struct sta32x_priv *sta32x = snd_soc_component_get_drvdata(component);
-+	int cleanup_ret, ret;
- 
- 	dev_dbg(component->dev, "level = %d\n", level);
- 	switch (level) {
-@@ -823,15 +853,28 @@ static int sta32x_set_bias_level(struct snd_soc_component *component,
- 				return ret;
- 			}
- 
--			sta32x_startup_sequence(sta32x);
--			sta32x_cache_sync(component);
-+			ret = sta32x_startup_sequence(sta32x);
-+			if (!ret)
-+				ret = sta32x_cache_sync(component);
-+			if (ret)
-+				goto restore_failed;
++	protected = min(usage, setting);
++	/*
++	 * If all cgroups at this level combined claim and use more
++	 * protection than what the parent affords them, distribute
++	 * shares in proportion to utilization.
++	 *
++	 * We are using actual utilization rather than the statically
++	 * claimed protection in order to be work-conserving: claimed
++	 * but unused protection is available to siblings that would
++	 * otherwise get a smaller chunk than what they claimed.
++	 */
++	if (siblings_protected > parent_effective)
++		return protected * parent_effective / siblings_protected;
 +
-+			ret = regmap_update_bits(sta32x->regmap, STA32X_CONFF,
-+						 STA32X_CONFF_PWDN | STA32X_CONFF_EAPD,
-+						 0);
-+			if (ret)
-+				goto restore_failed;
++	/*
++	 * Ok, utilized protection of all children is within what the
++	 * parent affords them, so we know whatever this child claims
++	 * and utilizes is effectively protected.
++	 *
++	 * If there is unprotected usage beyond this value, reclaim
++	 * will apply pressure in proportion to that amount.
++	 *
++	 * If there is unutilized protection, the cgroup will be fully
++	 * shielded from reclaim, but we do return a smaller value for
++	 * protection than what the group could enjoy in theory. This
++	 * is okay. With the overcommit distribution above, effective
++	 * protection is always dependent on how memory is actually
++	 * consumed among the siblings anyway.
++	 */
++	ep = protected;
 +
- 			sta32x_watchdog_start(sta32x);
-+			break;
- 		}
- 
- 		/* Power down */
--		regmap_update_bits(sta32x->regmap, STA32X_CONFF,
--				   STA32X_CONFF_PWDN | STA32X_CONFF_EAPD,
--				   0);
-+		ret = regmap_update_bits(sta32x->regmap, STA32X_CONFF,
-+					 STA32X_CONFF_PWDN | STA32X_CONFF_EAPD,
-+					 0);
-+		if (ret)
-+			return ret;
- 
- 		break;
- 
-@@ -849,6 +892,16 @@ static int sta32x_set_bias_level(struct snd_soc_component *component,
- 		break;
- 	}
- 	return 0;
++	/*
++	 * If the children aren't claiming (all of) the protection
++	 * afforded to them by the parent, distribute the remainder in
++	 * proportion to the (unprotected) memory of each cgroup. That
++	 * way, cgroups that aren't explicitly prioritized wrt each
++	 * other compete freely over the allowance, but they are
++	 * collectively protected from neighboring trees.
++	 *
++	 * We're using unprotected memory for the weight so that if
++	 * some cgroups DO claim explicit protection, we don't protect
++	 * the same bytes twice.
++	 *
++	 * Check both usage and parent_usage against the respective
++	 * protected values. One should imply the other, but they
++	 * aren't read atomically - make sure the division is sane.
++	 */
++	if (!recursive_protection)
++		return ep;
 +
-+restore_failed:
-+	gpiod_set_value(sta32x->gpiod_nreset, 0);
-+	regcache_mark_dirty(sta32x->regmap);
-+	cleanup_ret = regulator_bulk_disable(ARRAY_SIZE(sta32x->supplies),
-+					     sta32x->supplies);
-+	if (cleanup_ret)
-+		dev_warn(component->dev, "Failed to disable supplies: %d\n",
-+			 cleanup_ret);
-+	return ret;
- }
- 
- static const struct snd_soc_dai_ops sta32x_dai_ops = {
++	if (parent_effective > siblings_protected &&
++	    parent_usage > siblings_protected &&
++	    usage > protected) {
++		unsigned long unclaimed;
++
++		unclaimed = parent_effective - siblings_protected;
++		unclaimed *= usage - protected;
++		unclaimed /= parent_usage - siblings_protected;
++
++		ep += unclaimed;
++	}
++
++	return ep;
++}
++
++
++/**
++ * page_counter_calculate_protection - check if memory consumption is in the normal range
++ * @root: the top ancestor of the sub-tree being checked
++ * @counter: the page_counter the counter to update
++ * @recursive_protection: Whether to use memory_recursiveprot behavior.
++ *
++ * Calculates elow/emin thresholds for given page_counter.
++ *
++ * WARNING: This function is not stateless! It can only be used as part
++ *          of a top-down tree iteration, not for isolated queries.
++ */
++void page_counter_calculate_protection(struct page_counter *root,
++				       struct page_counter *counter,
++				       bool recursive_protection)
++{
++	unsigned long usage, parent_usage;
++	struct page_counter *parent = counter->parent;
++
++	/*
++	 * Effective values of the reclaim targets are ignored so they
++	 * can be stale. Have a look at mem_cgroup_protection for more
++	 * details.
++	 * TODO: calculation should be more robust so that we do not need
++	 * that special casing.
++	 */
++	if (root == counter)
++		return;
++
++	usage = page_counter_read(counter);
++	if (!usage)
++		return;
++
++	if (parent == root) {
++		counter->emin = READ_ONCE(counter->min);
++		counter->elow = READ_ONCE(counter->low);
++		return;
++	}
++
++	parent_usage = page_counter_read(parent);
++
++	WRITE_ONCE(counter->emin, effective_protection(usage, parent_usage,
++			READ_ONCE(counter->min),
++			READ_ONCE(parent->emin),
++			atomic_long_read(&parent->children_min_usage),
++			recursive_protection));
++
++	WRITE_ONCE(counter->elow, effective_protection(usage, parent_usage,
++			READ_ONCE(counter->low),
++			READ_ONCE(parent->elow),
++			atomic_long_read(&parent->children_low_usage),
++			recursive_protection));
++}
 -- 
 2.53.0
 
