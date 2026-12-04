@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388881;
-	b=DhwOqFlVBukB2lcACskklpJl7l1Ihsd52DdDKm5JK5Ch9q3d+SVisVowIqL0Q+UJLW5X
-	 9IayMcJ1QISRYzMNTqLC5RnlLhOAoSy8xOPD1073Dfj8JiP5N6gQ50kw5JyOQX0KUvSNG
-	 7YXZBkmt4Nzrt0mtn0GrwxZoJ1fHlEt51Luv+wSv0Ye7bIWhGCJOwiP0XD/mZr0/18TZs
-	 M1FhwT6STBvWgjgSrj/s3GGJYeJYzOlgjQWvoNSYYITqplBHtnoNt9fDRjKMUx1Sip+4N
-	 Jn738rUJzuvXBMk8TmRAlNWnSov5RXVBaQEmFxCLuDFmxAFnZCYh3gJq64YpEpXonpg==
+	t=1796388887;
+	b=dMbmTkoj+8R4FIqb+HF9wBtbTIb7dMnGXNPzYSMGSeilTd+YDd1RAGJTRZ6sa1S/EPjR
+	 EghRmHKOssSKjrl7OF270upwrZiv/xuZyU79gPTZG02rsUH6W1zWQq8ELsRxNzX84+oa4
+	 shYt3Kid0ha80zEHN6wohX1EvFZHPT2qjxFPlyeqYup6Wfrz6JhMXZDcUyXBMMLtEiIqe
+	 IwIhbxv1ZTUwzj2pPBK9OlqFpQMCx304LGD4BF7pnIkwARbkka1Ye+7+XkOO+GryL20ZR
+	 GzdqGklkOuESdUY2rAsE4TfggGZDTmiNTOPtTeWH9OhcwFEuk3Zu5roFu25K1NzGzJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388881;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388887;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=45+xb+iOyuHGgksDEP+TEBMPPKzwuoKKjyOf+ZWYDnk=;
-	b=PxUY5tyPUPRwwMDfcyI8otK5naPSye9D6htgpqm9og38f/tkAV+2rPcZi9VoTy2ObFS1
-	 XtDEVFky8QMoQ0uCPt4vOO3mJuOQixQF57eA0+ZgMPqDqORYG+tsiNygei2ABKKtWGkGO
-	 iSWWhS9Hx7A518ptTTPdD59CqshxeGX5gjs/1KHytMxjetxlHlUgzAtbwQ9jjNWsGItYZ
-	 FHTKzzKRP+ei4R68Yr9q/Gs4zTeh3UhyBEJg1Z43qQUMQvsUVsS01zc2SDEAYi/1rEpR3
-	 oTS3+avc0j8Dg1oFpXobZG45Rjr0Dc5AB9mdDzUtsPcaOb/J3KdtYo+5OhSwisbJwyw==
+	bh=xosWX5CLqUVmiKxigl8RpMOWgk/VBgwuwxvrG+EsqEQ=;
+	b=EGgX0rSSerOf0QBLc5oOquJTmACDLkuj8OWP/e3fWK1ReJkx+U2YeiytQe6zuJYbEPkS
+	 Eexh3NYfX994qpBNGOMHST9ZGdkek7zZvqfAoanWRqkZbDN0hUFvUNX3sS5hFqbYKAIMJ
+	 0hLv4PY3M5NVkPrsoZQI0WNTzxoZJIjm60QsgvLuLnF0zMPD/EaNo2Oio5hFNoX9Er6c+
+	 mKXVJPHpzlL1fR6/SZuy80PP58VzDs+BKBWMh2GxfQWpLnZ6OvfAJeKlT2FHLs1JX5t+d
+	 n8NQFYIEj7mlshecaAe5a1e7HQWqCk746ZOPCGusfthGy8wwhSILBuJ1bpqO08BF+VA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kW1gI3Ym;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tqUj+2nv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B129606A32C;
-	Fri,  4 Dec 2026 12:54:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99991606A330;
+	Fri,  4 Dec 2026 12:54:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kW1gI3Ym
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 215281F00897;
-	Fri,  4 Dec 2026 12:54:39 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tqUj+2nv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C83EC1F0092C;
+	Fri,  4 Dec 2026 12:54:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388880;
-	bh=45+xb+iOyuHGgksDEP+TEBMPPKzwuoKKjyOf+ZWYDnk=;
+	s=korg; t=1796388887;
+	bh=xosWX5CLqUVmiKxigl8RpMOWgk/VBgwuwxvrG+EsqEQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kW1gI3YmtR1CuDY6Rd5Ya7VIZOCDZws+lgSHy79mDaixzRM9RPBshSsrKAtKoJbIg
-	 W0f3geh8vwwX3aU7CNOlfmbL766VLup44E48MG9NTTOo10JsJCLEJ8rwbYsuJQUskV
-	 1jCykAmQdCtfMb23C05Fof5t9VFbYheCNyj1G/jY=
+	b=tqUj+2nvy1KjAxTjMtyvvrJ+Nn0UA47MhcZ/yi1BypzvL5MrXk42rb3AriUG/UkPc
+	 qUuqoNqc+ex9A3EciH3nfX/ldn6YxCUGXNwLf9FcYu6SJpGgv/RrtLxHZYRitQQ/2A
+	 jp+qt4WJglkamPJEjrQ8vDx4k+Eq6RfbJFNcp9KQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
-	Hongling Zeng <zenghongling@kylinos.cn>,
-	Vinod Koul <vkoul@kernel.org>,
+	Michail Andreas Michalopoulos <mike.michalo@gmail.com>,
+	Ian Bridges <icb@fastmail.org>,
+	Namjae Jeon <linkinjeon@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0785/1059] phy: ti-pipe3: Fix EPROBE_DEFER handling for clock resources
-Date: Fri,  4 Dec 2026 19:05:16 +0900
-Message-ID: <20261204100704.360624779@linuxfoundation.org>
+Subject: [PATCH 6.1 0787/1059] ksmbd: sign the last response of a compound that ends early
+Date: Fri,  4 Dec 2026 19:05:18 +0900
+Message-ID: <20261204100704.417233837@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,84 +69,79 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Hongling Zeng <zenghongling@kylinos.cn>
+From: Michail Andreas Michalopoulos <mike.michalo@gmail.com>
 
-[ Upstream commit aeb637c73631851de0965514151f7ff7bc13f940 ]
+[ Upstream commit 3d322b98b56628ee69e4528a52cc1f445880fa17 ]
 
-ti_pipe3_get_clk() has two issues with -EPROBE_DEFER error handling:
+is_chained_smb2_message() ends a compound early when the next command
+does not fit in the request, or its response would not fit in the
+response buffer. Since commit e2b76ab8b5c9 ("ksmbd: add support for
+read compound"), __handle_ksmbd_work() then signs ksmbd_resp_buf_curr(),
+which is_chained_smb2_message() only moves to the response of the
+command just processed when it chains to the next command or reaches
+the last one. On an early end it returns without moving it, so for a
+command after the first, the previous command's response was signed
+again, over the iovecs of both responses, and the response of this
+command was left unsigned. Neither signature verifies at the client.
 
-1. When devm_clk_get() for sysclk fails, the function returns -EINVAL
-   instead of propagating the actual error code. This masks -EPROBE_DEFER
-   to -EINVAL, breaking the probe deferral mechanism and causing permanent
-   driver initialization failure on systems with non-deterministic probe
-   ordering.
+Handle an early end as the end of the compound: pad the response to 8
+bytes and make it the current one. smb2_allocate_rsp_buf() leaves room
+for that padding in the response buffer of a compound.
 
-2. For SATA PHY refclk, the function ignores all errors to support older
-   DTBs missing the refclk property. However, this incorrectly ignores
-   -EPROBE_DEFER as well, causing the driver to proceed without waiting
-   for the clock provider to become available.
+Only a compound whose NextCommand points past the end of the message,
+or whose responses fill the response buffer, takes this path. Sashiko
+pointed it out in its review of an unrelated series.
 
-Fix both issues:
-- Return PTR_ERR(phy->sys_clk) instead of -EINVAL to propagate all
-  error codes including -EPROBE_DEFER
-- Use devm_clk_get_optional() for SATA refclk to handle optional
-  clocks while propagating -EPROBE_DEFER and other errors
+An AI assistant was used to draft the patch and as an independent
+reviewer.
 
-Fixes: a70143bbef6b ("drivers: phy: usb3/pipe3: Adapt pipe3 driver to Generic PHY Framework")
-Fixes: 7f33912d2978 ("phy: ti-pipe3: Fix SATA across suspend/resume")
-Suggested-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Signed-off-by: Hongling Zeng <zenghongling@kylinos.cn>
-Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Link: https://patch.msgid.link/20260909122630.1313205-4-zenghongling@kylinos.cn
-Signed-off-by: Vinod Koul <vkoul@kernel.org>
+Fixes: e2b76ab8b5c9 ("ksmbd: add support for read compound")
+Signed-off-by: Michail Andreas Michalopoulos <mike.michalo@gmail.com>
+Reviewed-by: Ian Bridges <icb@fastmail.org>
+Tested-by: Ian Bridges <icb@fastmail.org>
+Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/phy/ti/phy-ti-pipe3.c | 24 +++++++++++++++---------
- 1 file changed, 15 insertions(+), 9 deletions(-)
+ fs/smb/server/smb2pdu.c | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/phy/ti/phy-ti-pipe3.c b/drivers/phy/ti/phy-ti-pipe3.c
-index 8f47981fb2109..690615ff5c804 100644
---- a/drivers/phy/ti/phy-ti-pipe3.c
-+++ b/drivers/phy/ti/phy-ti-pipe3.c
-@@ -608,14 +608,20 @@ static int ti_pipe3_get_clk(struct ti_pipe3 *phy)
- 	struct clk *clk;
- 	struct device *dev = phy->dev;
- 
--	phy->refclk = devm_clk_get(dev, "refclk");
-+	/*
-+	 * refclk is optional for SATA PHY to support older DTBs, but
-+	 * required for other modes. Use devm_clk_get_optional() for SATA
-+	 * which returns NULL for -ENOENT, allowing us to propagate all
-+	 * other errors including -EPROBE_DEFER.
-+	 */
-+	if (phy->mode == PIPE3_MODE_SATA)
-+		phy->refclk = devm_clk_get_optional(dev, "refclk");
-+	else
-+		phy->refclk = devm_clk_get(dev, "refclk");
-+
- 	if (IS_ERR(phy->refclk)) {
--		dev_err(dev, "unable to get refclk\n");
--		/* older DTBs have missing refclk in SATA PHY
--		 * so don't bail out in case of SATA PHY.
--		 */
--		if (phy->mode != PIPE3_MODE_SATA)
--			return PTR_ERR(phy->refclk);
-+		return dev_err_probe(dev, PTR_ERR(phy->refclk),
-+				"unable to get refclk\n");
- 	}
- 
- 	if (phy->mode != PIPE3_MODE_SATA) {
-@@ -631,8 +637,8 @@ static int ti_pipe3_get_clk(struct ti_pipe3 *phy)
- 	if (phy->mode != PIPE3_MODE_PCIE || phy->phy_power_syscon) {
- 		phy->sys_clk = devm_clk_get(dev, "sysclk");
- 		if (IS_ERR(phy->sys_clk)) {
--			dev_err(dev, "unable to get sysclk\n");
--			return -EINVAL;
-+			return dev_err_probe(dev, PTR_ERR(phy->sys_clk),
-+					"unable to get sysclk\n");
+diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
+index f951c6047c16a..8501df4b0db54 100644
+--- a/fs/smb/server/smb2pdu.c
++++ b/fs/smb/server/smb2pdu.c
+@@ -468,22 +468,27 @@ bool is_chained_smb2_message(struct ksmbd_work *work)
+ 		    get_rfc1002_len(work->request_buf)) {
+ 			pr_err("next command(%u) offset exceeds smb msg size\n",
+ 			       next_cmd);
+-			return false;
++			goto last_rsp;
  		}
- 	}
  
+ 		if ((u64)get_rfc1002_len(work->response_buf) + MAX_CIFS_SMALL_BUFFER_SIZE >
+ 		    work->response_sz) {
+ 			pr_err("next response offset exceeds response buffer size\n");
+-			return false;
++			goto last_rsp;
+ 		}
+ 
+ 		ksmbd_debug(SMB, "got SMB2 chained command\n");
+ 		init_chained_smb2_rsp(work);
+ 		return true;
+-	} else if (work->next_smb2_rcv_hdr_off) {
++	}
++
++last_rsp:
++	if (work->next_smb2_rcv_hdr_off) {
+ 		/*
+-		 * This is last request in chained command,
+-		 * align response to 8 byte
++		 * This is the last response of a compound, also when the
++		 * compound ends early because the next command does not fit.
++		 * Align it to 8 bytes and make it the current response, which
++		 * is the one the caller signs.
+ 		 */
+ 		len = ALIGN(get_rfc1002_len(work->response_buf), 8);
+ 		len = len - get_rfc1002_len(work->response_buf);
 -- 
 2.53.0
 
