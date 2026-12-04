@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386188;
-	b=QB7mCc6FRnDdfx7NDQhEbESD1HmjIM5gLHxPr5D9WolRMyc23K+OOqoFvnI2/Ty3Z2CP
-	 ZbiJBOGRomzJU9gZAkkKnR+bmEJOVvgrFGwELRuPqfFzwJxnblP4HyWqUz5jiL5m0eUyH
-	 Ln0DTRNb2kj2Qyzs3yKpTgWVWbwSyut7h07lflDm49RCGkHoD5WxnxSIl0SL7UeCg9w8R
-	 5NTC2CM3ythVjjhKFkF6o9p92PxEjVvyM9p7qNwiQmSmzsuMEHIdbuFXjXP1sv8fgfT9i
-	 9XmqmlGAOYIEBsqtwDFNcibv07i9aThFA+ZtT2aGO+Ne9S5wym77GJH0uGY1WaoT/NA==
+	t=1796386190;
+	b=yNsk5P+GWjEK5MhooXw2WVbXPN1uUqL2XBi+/XqgNkLws7k4bGyJkUvqizByeRqRLqAs
+	 FHuM5EOGhQe5uEJ0HWhu+b6RPeDrLUyUZA18cBmSXXlRgBuKjw42prU8dRq/kK/cV7DgM
+	 sbMcSzoiaH7PXuERrZleL5RjqZKX3AFGy3C7/kW/LTzQ/6djD5ZTuVjLN35oS17Tpvy1n
+	 PG/QgaJpBns6sJD95CrSHhD7+On/m1FvXzDtbmVR8LDpt8UrwvQI5RauMYRqx1Z8Dbuc0
+	 eEc5NRea87+aMBJLb5qKFlUkmCPt/VHZIK9VPcDw6xRHJCowIjRY+NXhpDIfVfVTojQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386188;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386190;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=dAgXa9gtEH82bRd2GPcEl4vfkEwIxOca7ikoOeB5pT8=;
-	b=mE+Ju5y8Kfj3YUen47kf4vplWzUbqlhdxylWbP7++/IbAYOcz61IjEYVUz/J22kJ1/pZ
-	 ir3i7QEwcp37pl50jqnAUaMHwZIiLxsaxYscxkOmLmi+pouzjOR6zzF0IwRxi/zpicPbL
-	 CHEY7g0yPfeT23JSGhrdPAFxptLEL0iF1+NBLJ/00tMBnTiDnkx2EVNJgQcpzGXYiznR+
-	 asGfkT03MrGzEE+fVvLGfnaj8OBU7SR9DETTsIzS2vpgWr44IqTverxDZW4HCA0h0FwgH
-	 hTdFzk3RlwyEqK73HOGanlnn7HjRhdufTPJ4CmaBnfgrRJG3kyefBGP7XTcEeJXUmrw==
+	bh=AIw11VvnVujabv9GZ2mh+VMUNQWwxzVa10ivS/969eI=;
+	b=cjjHDZXkE5eAjXR41wF+7onozPmbx2peqj090ey19JhdEyobKC4TrHVX09ve+apN0vFl
+	 0Mp1b8X/xbpg6cGSvTdxBDE8DRFWGqn5QH9lHtSF+/kXUFhmu43l9azQuP/XZt4BA5JYT
+	 tz8iTdqkRJ7n1TMZZEB+1QivLftTI8DfHhn+eSROx8MpQ/9YojR2pHg/ioVJRIaOgtUdU
+	 1Ekp7qOnlva5NIVPNheNiFG5Tbx482rh7TNanwlVFo9eUtJhQXzDOm+Bo9bUM1W2uIqqf
+	 EBv2xQ1y5oOUT6DZh3yyiySrKOQF/gFI+Bp5naq6Bkt8eNFrR6D0r5Vpm7ET2WkBEeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="fRT/eFrW";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TactLkH5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DD6A606A322;
-	Fri,  4 Dec 2026 12:09:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FFC0606A322;
+	Fri,  4 Dec 2026 12:09:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fRT/eFrW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DED11F000C2;
-	Fri,  4 Dec 2026 12:09:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TactLkH5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0DBE1F000C2;
+	Fri,  4 Dec 2026 12:09:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386187;
-	bh=dAgXa9gtEH82bRd2GPcEl4vfkEwIxOca7ikoOeB5pT8=;
+	s=korg; t=1796386190;
+	bh=AIw11VvnVujabv9GZ2mh+VMUNQWwxzVa10ivS/969eI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fRT/eFrW41+R5AbhwwytiRtgrWLOgCW5qVM25c9iMTtr/3zx5/PLFRO2q0s1mFefZ
-	 tEkeITmGvY98Rmg+c1FWQhqBnYBkWL0cpVXpZRnHU1U0ttdTVoV6vrWToLormVkls7
-	 60DUpJh7S98snnoMJLFR/hqIBKwz7vh/lFVfmsNQ=
+	b=TactLkH5LIl7SS4NmBKhAUZKJGwyjpQO5h3dxSPqMpURhfW16AJs6Z22LZaZVg/d6
+	 f9yMn2sbhErcwzkvTq900KKBnBQhSMeoR2zcrIQa/6FZed7C+WoYl9D+k0OIstBG8S
+	 Ba1oYoNvUF4HmyyONA2JuHKtsoD2E4twNWqAF3YQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Sashiko <sashiko-bot@kernel.org>,
 	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0864/1167] Bluetooth: mgmt: Fix read_index_list() buffer overflow
-Date: Fri,  4 Dec 2026 19:04:51 +0900
-Message-ID: <20261204100724.618477550@linuxfoundation.org>
+Subject: [PATCH 6.6 0865/1167] Bluetooth: hci_core: Take req_sync lock in hci_power_on()
+Date: Fri,  4 Dec 2026 19:04:52 +0900
+Message-ID: <20261204100724.642882606@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -70,40 +70,35 @@ Content-Transfer-Encoding: 8bit
 
 From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 
-[ Upstream commit cfdd650c5dabbd2f59a0e916aa8ef3f1965a3b4b ]
+[ Upstream commit 6a296a4658124490d7dddd2b751e5f9ae5c5aec7 ]
 
-The first pass counts only configured controllers, but HCI_UNCONFIGURED
-can change before the second pass, which may then write more entries than
-were allocated. Size the buffer from the total number of controllers as
-read_unconf_index_list() already does.
+hci_powered_update_sync() issues synchronous HCI commands but was called
+without hci_req_sync_lock(), racing with other request users.
 
 Reported-by: Sashiko <sashiko-bot@kernel.org>
-Link: https://sashiko.dev/#/bug/linux-7841362e-9b8f-465f-aa22-e99c315231e2
-Fixes: 73d1df2a7a10 ("Bluetooth: Add support for Read Unconfigured Index List command")
+Link: https://sashiko.dev/#/bug/linux-1baf7393-3aeb-4fa5-806f-19cea743b9f3
+Fixes: cf75ad8b41d2 ("Bluetooth: hci_sync: Convert MGMT_SET_POWERED")
 Assisted-by: OpenCode:claude-fable-5.2
 Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/bluetooth/mgmt.c | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ net/bluetooth/hci_core.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/net/bluetooth/mgmt.c b/net/bluetooth/mgmt.c
-index 306dc70ec3528..b14b9a8a880d9 100644
---- a/net/bluetooth/mgmt.c
-+++ b/net/bluetooth/mgmt.c
-@@ -446,10 +446,8 @@ static int read_index_list(struct sock *sk, struct hci_dev *hdev, void *data,
- 	read_lock(&hci_dev_list_lock);
- 
- 	count = 0;
--	list_for_each_entry(d, &hci_dev_list, list) {
--		if (!hci_dev_test_flag(d, HCI_UNCONFIGURED))
--			count++;
--	}
-+	list_for_each_entry(d, &hci_dev_list, list)
-+		count++;
- 
- 	rp_len = sizeof(*rp) + (2 * count);
- 	rp = kmalloc(rp_len, GFP_ATOMIC);
+diff --git a/net/bluetooth/hci_core.c b/net/bluetooth/hci_core.c
+index 9d1946e877315..7b198f73599e3 100644
+--- a/net/bluetooth/hci_core.c
++++ b/net/bluetooth/hci_core.c
+@@ -945,7 +945,9 @@ static void hci_power_on(struct work_struct *work)
+ 	    hci_dev_test_flag(hdev, HCI_MGMT) &&
+ 	    hci_dev_test_and_clear_flag(hdev, HCI_AUTO_OFF)) {
+ 		cancel_delayed_work(&hdev->power_off);
++		hci_req_sync_lock(hdev);
+ 		err = hci_powered_update_sync(hdev);
++		hci_req_sync_unlock(hdev);
+ 		mgmt_power_on(hdev, err);
+ 		return;
+ 	}
 -- 
 2.53.0
 
