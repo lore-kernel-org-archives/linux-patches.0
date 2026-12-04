@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387224;
-	b=lPYfXKL3xUztAXKIpq5ULtD3PMimqvxsnQ4E56vYuOQ3n8ww0XXzjzizFHVOmzlnqBj9
-	 R6FxX9Qs2x88z7nGQL2alRngyrG7ngcJUix84xflzKD+XSkCTaNmM4CNG7gsIGcPf2cj2
-	 QzoR+Hc27lzYoCkqWH5s2yMcgSDsPjZL9pFeVqAU3yr67S3u3fQruKd4RreGXxxwXd7wd
-	 x1tSGXcrZinUTpJO+iMBOdV+pBLE7N8n0jcl8E0JdYZegJUe3BIXMMOEkaGZ10zTdLPX/
-	 O+psncFpzfYWGdtJluygbYBdqxBr8Ntj3izI/EFv6oJ2ohrDMdZsA91H2HyFIJ3MaJg==
+	t=1796387227;
+	b=n8HkyUBOv44pdB3K0Gzy/aU7tJba1ijA4naNG/82lYQtPAnATE0kLKIbeeH+SVeYvU+B
+	 IgN2LqL4v/HMQuW/5T1L8owdSsQm47DmN79eS5iPDXCQcTg7fox0//7h6mZYVwECXbI+O
+	 pLL5Qe91+UYd/mV6U6DI5qTSaayu5iYwzgPZJAflptsJCz63xs09bkO6YH5d4BzvGAnTA
+	 tljFftEoh6Xeum3Tz/vTftGu06EKFzdrUm9rhF+8l8Fc7x1rjWfzFcEWCYH3dWx8Clq30
+	 xdso/KA5nFOT1MG8KxGay/RBBTP2e39z3oPS6RyCLNZAHvvN0HIBKhQgkShe45azCPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387224;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387227;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=I7PopMU4ThqDaCatSG7l05bio3XPtRzPEdHED8OKUA8=;
-	b=EFvH5SOKisM0QSsdQe9aeWJQR9KCXZrrcVB8SPK2dwSWmSpL9xzSGyQYiMzu/gMmPAZp
-	 mWOzxJTlqPdPREqPnM9Rnzr7mz/NTPkDeqA07dIeLK4Bra9N1O4ZZZqBy5ILl7gxL/qMp
-	 Hr509giNAgYixlAzSlH/Lmkf5zijPwIz1lCh7wZfi459ExS7Sg7NSZahpoXGhK/H3bt+a
-	 Ml7EtD0Yv1jDKmPP8sn9+x8JlMH1UBy2s5QMriJrY20l8J7d7Jgi5pp/JSjdlmW+oDve4
-	 CO4l1Tk0jYyorn1ONKEkiHfIRG0NA4Kbky41WfLYeJU47a9W4o4v/govJ3HydW7D0iw==
+	bh=ksX8evC+dHFfLwMkIUgnq59LKgUx8LkC3CRNs1flvC0=;
+	b=i8FTH5rBEgOKgSoou1nCugXLVdYx6Jl6/x8rPd7j6jPTz5XKc8m/my0m/bUzZP3ycY+J
+	 /vs/QHhabP4NTiCXF65F/DX+sl1aTn3zVoVZSV03q3tZrZYUxn6fxH7ofDJFMfScN/ms4
+	 l+G/xaRSR9uu4QJvOIcumMzLNsKMXa+dZUp1dBpJy/tONjUdnMnh+/q3MJPxXUYZAkMS6
+	 IIZnapqF/f+AuAYoFL/qeo5cTG095a+uBY/fm2CV7yuAukHJUr5NZ6O2c9pixXSyy1NeT
+	 JE0H5QwmR4aML4TS0xv2JJPc6adb1V3R4uyJ7zKXGysFpbiVa/tsNGXZKECiyoGpA/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FWWkGpqI;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=v4+UeWZs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76CA5606A322;
-	Fri,  4 Dec 2026 12:27:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16216606A322;
+	Fri,  4 Dec 2026 12:27:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FWWkGpqI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E64DD1F000C2;
-	Fri,  4 Dec 2026 12:27:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=v4+UeWZs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FA1C1F000C2;
+	Fri,  4 Dec 2026 12:27:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387224;
-	bh=I7PopMU4ThqDaCatSG7l05bio3XPtRzPEdHED8OKUA8=;
+	s=korg; t=1796387226;
+	bh=ksX8evC+dHFfLwMkIUgnq59LKgUx8LkC3CRNs1flvC0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FWWkGpqIyx6CJnqfjbJiwgdAcmvzSZufx1b31p2j1CVBEij4SaY1odbyJU7h4kJWs
-	 tzKzk/cz/PiWOsBx13ruou949P0QP1oXEGxt+hFEHtOmAIhxMCHiycfQ7378GAogfX
-	 CzFRNu5sdi0puo1t59oGc7842vKR9DWyOEZv6Cuw=
+	b=v4+UeWZsEHrxY6FHr4RuRtZdQTdll5apb+OS3eZ7Gf+Zh3F1s81YIKRu9Snd8sFmM
+	 G5qIvRMsleSCoUfdwgkcFotoqhsRpdrW4rMNg54D0ZX0zRXZKsGc+zoIAluKGqHsDx
+	 GYubCpvqpWbf7sE3rGiOFOSwL+V+QA5neu/wXcOI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Abaci Robot <abaci@linux.alibaba.com>,
-	Jiapeng Chong <jiapeng.chong@linux.alibaba.com>,
-	Simon Horman <simon.horman@corigine.com>,
-	David Ahern <dsahern@kernel.org>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0156/1059] ipv6: ICMPV6: Use swap() instead of open coding it
-Date: Fri,  4 Dec 2026 18:54:47 +0900
-Message-ID: <20261204100648.259980595@linuxfoundation.org>
+Subject: [PATCH 6.1 0157/1059] ipv6: Check the Home Address option again before its address is used
+Date: Fri,  4 Dec 2026 18:54:48 +0900
+Message-ID: <20261204100648.286799085@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -71,51 +69,124 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jiapeng Chong <jiapeng.chong@linux.alibaba.com>
+From: Alexei Starovoitov <ast@kernel.org>
 
-[ Upstream commit bc61761394ce0f0cc35c6fc60426f08d83d0d488 ]
+[ Upstream commit 30c71476d842b094651bd7712f6c8ee8716147d0 ]
 
-Swap is a function interface that provides exchange function. To avoid
-code duplication, we can use swap function.
+ipv6_dest_hao() checks the Home Address option and sets IP6CB(skb)->dsthao
+to the offset of the destination options header. Later mip6_addr_swap() and
+mip6_destopt_reject() call ipv6_find_tlv() with that offset and use the 16
+address bytes. They assume that the same header is still there.
 
-./net/ipv6/icmp.c:344:25-26: WARNING opportunity for swap().
+But the seg6 and ioam6 lwtunnels, the End.B6 actions, ipv6_rpl_srh_rcv()
+and BPF lwt progs move or rewrite the IPv6 headers and keep IP6CB(skb).
+Then ipv6_find_tlv() parses other bytes. It returns when the type matches,
+before it checks that the option is inside the header. Nobody checks the
+length of the option again. Thus mip6_addr_swap() can write after the data
+of the skb. mip6_destopt_reject() can copy that memory to an xfrm report.
 
-Reported-by: Abaci Robot <abaci@linux.alibaba.com>
-Link: https://bugzilla.openanolis.cn/show_bug.cgi?id=3896
-Signed-off-by: Jiapeng Chong <jiapeng.chong@linux.alibaba.com>
-Reviewed-by: Simon Horman <simon.horman@corigine.com>
-Reviewed-by: David Ahern <dsahern@kernel.org>
-Link: https://lore.kernel.org/r/20230131063456.76302-1-jiapeng.chong@linux.alibaba.com
+In ipv6_find_tlv(), check the length of an option before its type. The
+returned option is then inside the header, and the header is inside the
+linear data. In both callers, ignore an option with a length other than 16,
+as if ipv6_find_tlv() found none. Then the ICMPv6 error goes to the source
+address of the IPv6 header, and the xfrm report has no XFRMA_COADDR
+attribute. Nothing changes for a header that ip6_parse_tlv() accepted and
+that is still in its place. For the other callers an incomplete option is
+now absent:
+
+ - ip6_find_1stfragopt() and mip6_rthdr_offset() can return another offset
+   for the fragment header or the xfrm header, also in a forwarded packet.
+ - calipso_skbuff_optptr() returns NULL. netlbl_skbuff_getattr() and
+   netlbl_cache_add() then see no option. calipso_skbuff_delattr() returns
+   0 and the packet continues unchanged. Today it returns -EINVAL and
+   SELinux drops the packet. It already returns 0 when an earlier option is
+   incomplete. The receiver drops such a header in ip6_parse_tlv().
+
+The code that moves the headers still does not reset the offset or the
+other fields of IP6CB(skb). If the bytes there look like a header with a
+Home Address option of length 16, both callers still use its address.
+
+The first tag also covers ipv6_find_tlv(), because its early return did no
+harm before mip6_addr_swap(). The second tag is for mip6_destopt_reject().
+
+Fixes: 793832361fe7 ("[IPV6] MIP6: Revert address to send ICMPv6 error.")
+Fixes: 70182ed23d25 ("[IPV6] MIP6: Report to user-space when home address option is rejected.")
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Reviewed-by: Ido Schimmel <idosch@nvidia.com>
+Link: https://patch.msgid.link/20261102064922.2636027-1-alexei.starovoitov@gmail.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-Stable-dep-of: 30c71476d842 ("ipv6: Check the Home Address option again before its address is used")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv6/icmp.c | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ net/ipv6/exthdrs_core.c | 7 ++++---
+ net/ipv6/icmp.c         | 7 ++++++-
+ net/ipv6/mip6.c         | 9 ++++++++-
+ 3 files changed, 18 insertions(+), 5 deletions(-)
 
+diff --git a/net/ipv6/exthdrs_core.c b/net/ipv6/exthdrs_core.c
+index ce3724f49e33a..f5b6e25580e83 100644
+--- a/net/ipv6/exthdrs_core.c
++++ b/net/ipv6/exthdrs_core.c
+@@ -135,9 +135,6 @@ int ipv6_find_tlv(const struct sk_buff *skb, int offset, int type)
+ 		int opttype = nh[offset];
+ 		int optlen;
+ 
+-		if (opttype == type)
+-			return offset;
+-
+ 		switch (opttype) {
+ 		case IPV6_TLV_PAD1:
+ 			optlen = 1;
+@@ -150,6 +147,10 @@ int ipv6_find_tlv(const struct sk_buff *skb, int offset, int type)
+ 				goto bad;
+ 			break;
+ 		}
++		/* Some callers read the option, so it must be in the header. */
++		if (opttype == type)
++			return offset;
++
+ 		offset += optlen;
+ 		len -= optlen;
+ 	}
 diff --git a/net/ipv6/icmp.c b/net/ipv6/icmp.c
-index e984f03b0b418..63fbc69cf0faf 100644
+index 63fbc69cf0faf..f0aecbaeadd2e 100644
 --- a/net/ipv6/icmp.c
 +++ b/net/ipv6/icmp.c
-@@ -336,7 +336,6 @@ static void mip6_addr_swap(struct sk_buff *skb, const struct inet6_skb_parm *opt
- {
- 	struct ipv6hdr *iph = ipv6_hdr(skb);
- 	struct ipv6_destopt_hao *hao;
--	struct in6_addr tmp;
- 	int off;
- 
- 	if (opt->dsthao) {
-@@ -344,9 +343,7 @@ static void mip6_addr_swap(struct sk_buff *skb, const struct inet6_skb_parm *opt
+@@ -343,7 +343,12 @@ static void mip6_addr_swap(struct sk_buff *skb, const struct inet6_skb_parm *opt
  		if (likely(off >= 0)) {
  			hao = (struct ipv6_destopt_hao *)
  					(skb_network_header(skb) + off);
--			tmp = iph->saddr;
--			iph->saddr = hao->addr;
--			hao->addr = tmp;
-+			swap(iph->saddr, hao->addr);
+-			swap(iph->saddr, hao->addr);
++			/*
++			 * The header can have moved or changed after
++			 * ipv6_dest_hao() checked the length.
++			 */
++			if (hao->length == 16)
++				swap(iph->saddr, hao->addr);
  		}
  	}
  }
+diff --git a/net/ipv6/mip6.c b/net/ipv6/mip6.c
+index 83d2a8be263fb..d4daadd2b72bf 100644
+--- a/net/ipv6/mip6.c
++++ b/net/ipv6/mip6.c
+@@ -211,9 +211,16 @@ static int mip6_destopt_reject(struct xfrm_state *x, struct sk_buff *skb,
+ 
+ 	if (likely(opt->dsthao)) {
+ 		offset = ipv6_find_tlv(skb, opt->dsthao, IPV6_TLV_HAO);
+-		if (likely(offset >= 0))
++		if (likely(offset >= 0)) {
+ 			hao = (struct ipv6_destopt_hao *)
+ 					(skb_network_header(skb) + offset);
++			/*
++			 * The header can have moved or changed after
++			 * ipv6_dest_hao() checked the length.
++			 */
++			if (hao->length != 16)
++				hao = NULL;
++		}
+ 	}
+ 
+ 	stamp = skb_get_ktime(skb);
 -- 
 2.53.0
 
