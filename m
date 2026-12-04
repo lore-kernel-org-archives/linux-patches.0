@@ -1,52 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387427;
-	b=eEaA9pqb+qyaLYHUXZLpTe/H/00rmVJLnZDFVr8mRdt6YEdo+TBL15+v0zRhz/IUBKVl
-	 YkUiYnp3v2OJ1UdT662DbbubnJEmG1nYJKL4Uf5veNyyJYKv8diZhLW4TsLj7EikZAUCk
-	 bvC3tBL6CX4sXn5U34UWHLKgc1qcfYg8fHWWJmmtYrSUxKn+CsH20Q/pKrmyRx+YNXb5f
-	 Qrt30FXexnCCGSVgMoCwJXY8hi/xP+ML4g6yagRyHpctRwJ8VEi+R5Vo8gPz7pPX7EliH
-	 93PCX0cZoDk40ZzPmcM5CjPN2lJ6n5ZOlSLvmOs0CCI6R3HK8e0RzDILlpxHfW/k/Ig==
+	t=1796387433;
+	b=WOBjjFknReJRYfgZpBHiNo23I9XffmH5OAVSYLgySTCGTQ/AdMHTEVETnclnS9VwdDCt
+	 sWDmuqJEV7NWKsg6s6k7thyBGaqUZa+cdrl6ZVKDml1XbCSIMH9/I+PU5dzppbSr1mmte
+	 9wSgK8lceIPDIKRaBLHnMe05v26LsCWp+Res6gOQd0Tq6vQdwZALY5gHV/+wTt8lZZVjd
+	 UX3r7zgbOUkAgCA82PAoOjT/QevhsstvGK9RY1LyDSzUEjKP+B8R/z7VSLUAgClAnfJoG
+	 9tK9H9lKPk1HPHlMudB++vpaoekXvYUHHCIIPSnDc8PNfBkOWJghDMztvFOVT5YC5Mw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387427;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387433;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZoxUooBn0TiEbZD9EgEEZHm6j5wXS8ymqicdCSajTbM=;
-	b=UR4g6+z3xyIdaybSeby6YWRkSKK+OlfpC+TInFTBWn8yyi9lgggwRGCg1s7n8sgBFEeL
-	 YFEqCK2EAEKuJ3ZZhCyvATvu2oqoEv9HpkVZUB4YvCx6T6ubfm4ypiLjAzIsBQXmHbkHk
-	 uWg29T8kNh9nWn4iOBTZFlfnBp7jbqYj47DQ8+PQosQTT+00VB7Ye+FV5Gzi/B8XyEffM
-	 u1KE/dqZTxxQuEW3OyF1UjFo/MI/s+2SLiqW3IGiiM8Me359P7Uk+mIIkq7l650IYPow3
-	 U57G3eEgPvC3ZtawBrV9UxhOeW1t/5B/3tsd2vJ4mCRPHBWFhi5cREx3kcSUppsA8lA==
+	bh=iRUZlrtF0BQkdCuk5+7LfbUkCueW8Voh/hmKPFBOppY=;
+	b=wdDCERWozPaEd2BI4npjN9PZIErRo1VpEI8bmxQvK2eT7KOB62JnZ/rLxvFwBq5k0tIm
+	 roYKvx1Fa1riXkUiPR5crMoaq1o85myJT5qqOsZtrErFJAqy/ISFP+n50mqrAiu4lkP+/
+	 NtnRA/CYa7TYR9KYdgyZI3VRM9DDZcoHaW89/tkvuexK0MJI1mMb9P7JYxLXa9A4PzeY8
+	 GOTDyBB72gitfCyB4R83MAOdCO1n/l9E8YZ/CUr8ErBUUYCu1+i3p56LAgxCuUWB9i+8t
+	 j6djJ+VdzzM6kzM9fPXs6OdAumT8EL9J9wBIC1dtMsM81U4XLmau4lYb0aq9TRekhzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=U7V7neXp;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LY7FrNx9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F448606A337;
-	Fri,  4 Dec 2026 12:30:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C345606A33B;
+	Fri,  4 Dec 2026 12:30:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=U7V7neXp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3916E1F000C2;
-	Fri,  4 Dec 2026 12:30:26 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LY7FrNx9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09EDB1F000CE;
+	Fri,  4 Dec 2026 12:30:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387426;
-	bh=ZoxUooBn0TiEbZD9EgEEZHm6j5wXS8ymqicdCSajTbM=;
+	s=korg; t=1796387433;
+	bh=iRUZlrtF0BQkdCuk5+7LfbUkCueW8Voh/hmKPFBOppY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=U7V7neXpR8BBTmGG9iEyRS5DgoCXTItvFbNeCdjNaWz/TjKbgBBJnEbk1MBmFGo/W
-	 DUQiqZE0redQe7Y7ngGitx9nfj60sHShQGEcKSY1I0RNIzWUVea/3rB3iYnVLcPQgj
-	 BMqXqEb2/gjzfzWsvZWfwAO3Oo3GSvkidLQx5mfI=
+	b=LY7FrNx9HVm79efq7R7vsATy5+5pfSL9JyHOG3eLup4Z4oFwEB+LtpbKEm1LHUO4X
+	 Dhlmzezk1A2m0uzAeDkfitq8a+GR4xXA3jfnrc1KrAIETcaCEP+Xggil0oSWHxQuiH
+	 lKpF9JU/3jNDdPkdmSu7avEqixade+wIBu+BirBQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Martin Fuzzey <martin.fuzzey@flowbird.group>,
-	stable@kernel.org,
+	Kimi Security Team <bug-report@moonshot.ai>,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Yilin Zhang <yilinzhang@moonshot.ai>,
+	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0231/1059] serial: sc16is7xx: fix data corruption due to unexpected xon/xoff
-Date: Fri,  4 Dec 2026 18:56:02 +0900
-Message-ID: <20261204100650.259057467@linuxfoundation.org>
+Subject: [PATCH 6.1 0242/1059] mptcp: do not use Fast Open on MP_JOIN subflows
+Date: Fri,  4 Dec 2026 18:56:13 +0900
+Message-ID: <20261204100650.543336326@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,60 +71,56 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Martin Fuzzey <martin.fuzzey@flowbird.group>
+From: Yilin Zhang <yilinzhang@moonshot.ai>
 
-[ Upstream commit 8bb50e95c0abd44607bc60a43032c1dbf7470d5a ]
+[ Upstream commit 6d2cf411aba2aa0bd641b49be5b1964ac5097a50 ]
 
-The hardware supports automatically sending XON/OFF based on the
-FIFO status and that is already implemented by the driver.
-However that capability was not announced with the UPF_SOFT_FLOW bit.
+tcp_fastopen_create_child() hands the SYN packet itself to
+subflow_syn_recv_sock(). For an MP_JOIN request this takes the
+fatal fallback: the cloned child is destroyed and handed back with
+drop_req flagged, but tcp_fastopen_create_child() does not check
+the flag and queues it, so accept() can expose the freed child.
 
-When the port is opened with the default of XON enabled the driver
-configures that in the hardware.
-If userspace does not want XON/OFF (which is normally the case) it will
-use TCSETS to disactivate it. However the serial core optimises this
-to only notify the driver if someting imporant has changed, and for
-XON/XOFF thit is only if the  driver declares UPF_SOFT_FLOW.
+MP_JOIN cannot use Fast Open: data on a subflow requires the
+completed HMAC exchange (RFC 8684, sec. 3.2). Refuse it (only the
+TFO path passes a SYN skb here) and let tcp_conn_request() fall
+back to the regular MP_JOIN handshake; also strip the Fast Open
+cookie from MP_JOIN SYN/ACKs.
 
-So we end up with unwanted XON/XOFF in the data stream.
-
-The problem only occurs if nothing else needed to be set by termios,
-ie if the user space requested values are the same as the default values,
-except for XON/XOFF.
-Since the default speed is 9600 this means that the problem only occurs
-when requesting 9600, otherwise the call to the driver will be made to
-change the speed, and that will also clear the XON/XOFF.
-As 9600 is quite rare these days that probably explains why this hasn't
-already been seen.
-
-It also only occurs on the first port open after boot since the subsequent
-opens will use the "logical state" set by TCSETS but not communicated to
-the driver the first time.
-
-Signed-off-by: Martin Fuzzey <martin.fuzzey@flowbird.group>
-Fixes: dfeae619d781 ("serial: sc16is7xx")
-Cc: stable@kernel.org
-Link: https://patch.msgid.link/20261001100534.1225894-1-martin.fuzzey@flowbird.group
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-[ sashal: Added UPF_SOFT_FLOW to the inline port.flags assignment in sc16is7xx_probe(), since this tree has no sc16is7xx_setup_channel() helper. ]
+Fixes: 90bf45134d55 ("mptcp: add new sock flag to deal with join subflows")
+Cc: stable@vger.kernel.org
+Reported-by: Kimi Security Team <bug-report@moonshot.ai>
+Suggested-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+Suggested-by: Paolo Abeni <pabeni@redhat.com>
+Signed-off-by: Yilin Zhang <yilinzhang@moonshot.ai>
+[ Moving code to avoid clearing TS and consolidating checks. ]
+Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+Link: https://patch.msgid.link/20261030-mptcp-tfo-mpj-v4-1-e6eff2027342@kernel.org
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+[ sashal: omitted the upstream hunk in subflow_prep_synack() that clears the Fast Open cookie for MP_JOIN, since that function doesn't exist here; only the subflow_syn_recv_sock() check was applied. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/tty/serial/sc16is7xx.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ net/mptcp/subflow.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/drivers/tty/serial/sc16is7xx.c b/drivers/tty/serial/sc16is7xx.c
-index a5b5f879b0e98..ee4b76ce0b476 100644
---- a/drivers/tty/serial/sc16is7xx.c
-+++ b/drivers/tty/serial/sc16is7xx.c
-@@ -1549,7 +1549,7 @@ static int sc16is7xx_probe(struct device *dev,
- 		s->p[i].port.irq	= irq;
- 		s->p[i].port.type	= PORT_SC16IS7XX;
- 		s->p[i].port.fifosize	= SC16IS7XX_FIFO_SIZE;
--		s->p[i].port.flags	= UPF_FIXED_TYPE | UPF_LOW_LATENCY;
-+		s->p[i].port.flags	= UPF_FIXED_TYPE | UPF_LOW_LATENCY | UPF_SOFT_FLOW;
- 		s->p[i].port.iobase	= i;
- 		/*
- 		 * Use all ones as membase to make sure uart_configure_port() in
+diff --git a/net/mptcp/subflow.c b/net/mptcp/subflow.c
+index b192a4d8b707c..034bc4186dc8d 100644
+--- a/net/mptcp/subflow.c
++++ b/net/mptcp/subflow.c
+@@ -782,6 +782,13 @@ static struct sock *subflow_syn_recv_sock(const struct sock *sk,
+ 			fallback = true;
+ 
+ 	} else if (subflow_req->mp_join) {
++		/* a SYN skb here comes from TFO, which MP_JOIN cannot use: just
++		 * fall back to the regular path.
++		 */
++		if ((TCP_SKB_CB(skb)->tcp_flags & (TCPHDR_SYN | TCPHDR_ACK)) ==
++		    TCPHDR_SYN)
++			return NULL;
++
+ 		mptcp_get_options(skb, &mp_opt);
+ 		if (!(mp_opt.suboptions & OPTION_MPTCP_MPJ_ACK))
+ 			fallback = true;
 -- 
 2.53.0
 
