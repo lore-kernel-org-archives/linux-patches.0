@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388978;
-	b=CTBY+gAhPDY7xQD0E81BZetIKM6+kJPUhC7+OFYAfrflM0dG8P5MpY+inOhVtcSuqUYt
-	 yc8GZALnvDJ1WC9TqQ1IWZ/9Tj19P8ohwl0pCgYCeyERpi+87gCU79GWMepjXQvSRYgfi
-	 EbzkPVMiIREULotfFQfhupm63uK08C19+XHmCvNMtsgyR+BZCu781jaUYNDeX1H9c0JQV
-	 DBqSB+sZDxvkcKQA7GRAd6ol2M7HbePt5nFBmuF1ESD7vbum+z79IqqqJNObdUGDCmAHx
-	 9Wpj03/5hqkqdMRf6mexjVu+uJGGbqIzDeP46mlaEzp4x1o1jXei45i5pqrOr2Jr4HA==
+	t=1796388981;
+	b=T65ETZSBaJggJ+Cm/mscgxzIQDq3FmXq6slBLsBZWZ9YtlWzfGVXKP23iCZ3Qgpx5GVO
+	 xBZEQFuyKHtXilarDfNbKpm94nHKjMXmRBjCCwGV3gOOT/nDcJJnNjLsAkFSHJoGHPpHP
+	 Xy9urAxC3wJuA32aX83zvcuS/iQVt5TPafHTJNlTpVniWq/0JMrhfToe0+E927N3q46nt
+	 WLbPUKKHjk3D1LgaUxohUa+a9UB/ewCP7aZUv7AuINZWWvJbO1jjMv1H+ON93LOCbnEb2
+	 sIHJDa84VXxmSVr/2qnNmsO90sRJPyuHPdXsdRilWlXkdIfbYE/HOs+5NHp3TP8740g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388978;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388981;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Lb7mbHmZmPuiu+f+EtbDif1JofDNFFfZoY9sbn7ihzo=;
-	b=j/ioAOMLdphrxN+oKGJj+PzQhHbpsoifNRxH+aUcaSqMTozkN2HwUsO06CUpxWVetAxn
-	 2MLqnLr+BLRhxYcMO8Nrh+jMP/zEfF4U7v0Zcq2X4gn2hEPH4KdUzkz9ji8tvxGgU43Hf
-	 cUXD1DgrHjZFMTnUvKrWYN+u3xOGVR0ViPlk4qPRXy1suj6XNBTw400lygtntaQORQO8l
-	 u/By0GiTL8CEwDizqB7DKcaWVz89SC12chYA+GA+5b0+mCJ9vtkRTjFVahB2FjPY/xkLd
-	 AwXkTlJQTw8hZl/fNXKBI+L9dbWnVLodXuaQuhunsa1gML+oQbiTa/Kcq/dCkIw7uBw==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=CgtpY3QD518PHvsxd42yDMhTYhwByNcwR6xRHgTrgyg=;
+	b=y84dZW9mB81fx65+GDQ3Oa/SCimFaCA4qOIyHphsV3EUD5IAGRUF71Km79sOq2sCy221
+	 a7Dgm24jJEMOEvI8WfSvxex2MH+ueYhJMfcZStN1CSbKjSXsFypWokeINn67Q6CBrkRNH
+	 dVrJ7WBRd9l+AtwhQ4q+WUVB+2W54/2+pEA3CfXYiobNfHdnKTi/D9n5xmS672Cnu9Krg
+	 xuBYJrRDmqy9GZucJRD20TVm9cO1p7T0R/yC0iC908ITD75nrWvf6s7FPc2D2gYqqTyAL
+	 lcpnkcBf/9L0tW7m4mxJNfYX3BZyHfeBt/4BH60r4h6XRVut+p/z+hwUDmsagTCtsOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gCrig84I;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c8fGlxZr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55F0D606A32C;
-	Fri,  4 Dec 2026 12:56:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CDCB606A32C;
+	Fri,  4 Dec 2026 12:56:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gCrig84I
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B1FB01F00897;
-	Fri,  4 Dec 2026 12:56:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c8fGlxZr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C7F01F0092C;
+	Fri,  4 Dec 2026 12:56:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388978;
-	bh=Lb7mbHmZmPuiu+f+EtbDif1JofDNFFfZoY9sbn7ihzo=;
+	s=korg; t=1796388980;
+	bh=CgtpY3QD518PHvsxd42yDMhTYhwByNcwR6xRHgTrgyg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gCrig84ISJmkezQZAlJ8iZ9N6kavE0MkFaev3xiJSfMduM5TD6AvU1+xPEcGwxPPV
-	 9r/MjAGYWZvC7RntQlEcqn1RKcCRbL+5XZ9VlgskdRI25FNUT1Nrj4cquFU1mJmrG7
-	 K6qSueL8x/5zTyZUQfKXhXy32r6CepDPVkhtV8oc=
+	b=c8fGlxZrS3Jlc/fmFj9I3QWIKttE1iQkhE/+se7OyY8clhp1QJJ55Dcel+W0YUSJe
+	 BvjoutMbbRxJYfFxLvrY6QS/MK6dBjMf6UISxkPQ3xjXs44P1Cae11U+EasKrdAMvy
+	 KVF1OXs8/2s7TAJqe5TC7vC5Ld6wFI0U0Js9QQIA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@pengutronix.de>,
-	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
-	Jonathan Cameron <Jonathan.Cameron@huawei.com>,
+	Chen Ni <nichen@iscas.ac.cn>,
 	Jiri Kosina <jkosina@suse.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0821/1059] HID: hid-sensor-custom: Convert to platform remove callback returning void
-Date: Fri,  4 Dec 2026 19:05:52 +0900
-Message-ID: <20261204100705.293414545@linuxfoundation.org>
+Subject: [PATCH 6.1 0822/1059] HID: hid-sensor-custom: Convert comma to semicolon
+Date: Fri,  4 Dec 2026 19:05:53 +0900
+Message-ID: <20261204100705.317603772@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -64,79 +62,39 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.1-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Uwe Kleine-König <u.kleine-koenig@pengutronix.de>
+From: Chen Ni <nichen@iscas.ac.cn>
 
-[ Upstream commit afbc301cc04f986cc54e678981bee1ca41707cf6 ]
+[ Upstream commit d11cfda966c18d8bf4f0e3f6d82a09c0771c955a ]
 
-The .remove() callback for a platform driver returns an int which makes
-many driver authors wrongly assume it's possible to do error handling by
-returning an error code. However the value returned is ignored (apart
-from emitting a warning) and this typically results in resource leaks.
+Replace a comma between expression statements by a semicolon.
 
-To improve here there is a quest to make the remove callback return
-void. In the first step of this quest all drivers are converted to
-.remove_new(), which already returns void. Eventually after all drivers
-are converted, .remove_new() will be renamed to .remove().
-
-Trivially convert this driver from always returning zero in the remove
-callback to the void returning variant.
-
-Signed-off-by: Uwe Kleine-König <u.kleine-koenig@pengutronix.de>
-Acked-by: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
-Reviewed-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
+Signed-off-by: Chen Ni <nichen@iscas.ac.cn>
 Signed-off-by: Jiri Kosina <jkosina@suse.com>
 Stable-dep-of: ac6c19392c79 ("HID: sensor: custom: Fix state lifetime during removal")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/hid/hid-sensor-custom.c | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+ drivers/hid/hid-sensor-custom.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/drivers/hid/hid-sensor-custom.c b/drivers/hid/hid-sensor-custom.c
-index 5042a70649907..63720d51f3bfa 100644
+index 63720d51f3bfa..ec8948f5d4144 100644
 --- a/drivers/hid/hid-sensor-custom.c
 +++ b/drivers/hid/hid-sensor-custom.c
-@@ -944,14 +944,14 @@ static int hid_sensor_custom_probe(struct platform_device *pdev)
- 	return ret;
- }
+@@ -740,7 +740,7 @@ static int hid_sensor_custom_dev_if_add(struct hid_sensor_custom *sensor_inst)
  
--static int hid_sensor_custom_remove(struct platform_device *pdev)
-+static void hid_sensor_custom_remove(struct platform_device *pdev)
- {
- 	struct hid_sensor_custom *sensor_inst = platform_get_drvdata(pdev);
- 	struct hid_sensor_hub_device *hsdev = pdev->dev.platform_data;
- 
- 	if (sensor_inst->custom_pdev) {
- 		platform_device_unregister(sensor_inst->custom_pdev);
--		return 0;
-+		return;
- 	}
- 
- 	hid_sensor_custom_dev_if_remove(sensor_inst);
-@@ -967,8 +967,6 @@ static int hid_sensor_custom_remove(struct platform_device *pdev)
- 	mutex_unlock(&sensor_inst->mutex);
- 	hid_sensor_custom_remove_attributes(sensor_inst);
- 	sensor_hub_remove_callback(hsdev, hsdev->usage);
--
--	return 0;
- }
- 
- static const struct platform_device_id hid_sensor_custom_ids[] = {
-@@ -988,7 +986,7 @@ static struct platform_driver hid_sensor_custom_platform_driver = {
- 		.name	= KBUILD_MODNAME,
- 	},
- 	.probe		= hid_sensor_custom_probe,
--	.remove		= hid_sensor_custom_remove,
-+	.remove_new	= hid_sensor_custom_remove,
- };
- module_platform_driver(hid_sensor_custom_platform_driver);
- 
+ 	sensor_inst->custom_dev.minor = MISC_DYNAMIC_MINOR;
+ 	sensor_inst->custom_dev.name = dev_name(&sensor_inst->pdev->dev);
+-	sensor_inst->custom_dev.fops = &hid_sensor_custom_fops,
++	sensor_inst->custom_dev.fops = &hid_sensor_custom_fops;
+ 	ret = misc_register(&sensor_inst->custom_dev);
+ 	if (ret) {
+ 		kfifo_free(&sensor_inst->data_fifo);
 -- 
 2.53.0
 
