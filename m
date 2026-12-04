@@ -1,52 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379912;
-	b=ofahaszoC1Q/hYqQg7joEQA51ESPwW78979VMn4Bdms3ruxXezL13IlwvlhKmw+silz6
-	 reNZY0zMdLqDfYnpdA3u9UMzb40o/7Gw1s5y/B+9sSlQjbaZ4JHWjJGZRPJMO4VLXUUF7
-	 DDCU4h0sljfSZEqxb9WZ1mSUy+jfujLSJbezKk0TSAtdPcLVtjxhTy3tmpe1AJCS9B36b
-	 Ibp73WMJIgc0lYk7RmKWLe+G5+KADpuvcKi+53+Bbj1vftFFYrK5SMF7968obXuyWF19F
-	 lzML4rynXZ4sFQ30aCLlObUIgDZ15Zkvxb0lVCji0aCpKuqEJHFKR8+yunR00CAq+3Q==
+	t=1796379915;
+	b=DeAcxRfhBL9qDeyc6KJNyYojpRMSEMyuPMcd7Osz/lPWewIwtanjZLmRqk1wcjajSs6R
+	 weeugkmWSOmroowjeKTe/xrvPFMv8hymhsZjtC9zOTXotu8QBXzlahwk0KwQ5XecEzGzJ
+	 hT2gau/trYtxE6GobCB6KbexNSA896FZEzagPdzXodjDrC/9fvKyUzQI7V2W69jIpllAu
+	 6rvGAgBpLlv9D1uqgcI4a6Yk7G8jVzXTEB00aWDVYk4i29CfK+sZKFOSQofGGF8dZWs0h
+	 pQtXgJsubbKUGPKW0quR9lAEiWWffxP1Klx8VfYT6y6ONN+kunFmhtVNULy5b75Jogw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379912;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379915;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=+CaMLz583y8OSsSSt67Yb5ZFyPDQhp3YrDR52yKe7ZM=;
-	b=v16QnFuPHnXbn0J1FuGgCjrJ2lFH2+xfE2iSuYjO+neGhu1IU/HSVdpeh5gcs8GBQbuh
-	 QvNY6twbCMXr4xoTx229n9fm9Dz6Z+mjrvpfslGpFdbK/dWx7G72niILNkhfNku/WYQZi
-	 IsvTvALgASKYrlsorUQNohQJYTcPCBjhEfsP8eel+VCMxSo6jWJDE2LZQI23na5jhfuKt
-	 pM2e7wqU3LS8l4qUfoL5yOQrhmYZsHMslG0iyWaBNR2RN89ddJMX5pAHx5pw/3qG0FctL
-	 o9iHDOKhDzu3rmdsKnhzEfwkHMAG51v9QZ6+UJ/H0WFGFqPV+uCHquBpRcA+y3Vdftw==
+	bh=Z+aYMeuWtjfSZsoWzaqDC3at3dSExCTE2z6jRd6zk7o=;
+	b=2FH3Y3jFG2vFH7AwSUG77aJiGgP9abyzupwC8/DIc40QeTrodDdqXqanDMcy8i4vzOwg
+	 dVNwbIxa7RV2e781JzzsKToCxm0YWarRg3/1vxGjAb0Dgd17V0yPiAxCz+7bq3XB+ns7n
+	 SfVyfd3k4s6D8dLqPY6K/g3dKhvlkbKhRdsNhnw1wkzF21vwh574sWIx/C1kupMLqsOKo
+	 U4RnRurGGivus7vq4SEZd5nrZHeRLs6Fn8uW/mt7IQRZEWzxJxLElbiQqXn6f5xWuwtD9
+	 pl+oqh4FIOX7Hs//gMZpD0SMtcGeDT+K79QalZmYUvNthiuc+QK3ba/o3u1LUk/vNCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="j/FPHU5b";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=otXE+LA2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DED9E606A322;
-	Fri,  4 Dec 2026 10:25:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E23D6606A322;
+	Fri,  4 Dec 2026 10:25:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=j/FPHU5b
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 205F71F000CE;
-	Fri,  4 Dec 2026 10:25:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=otXE+LA2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CA9E1F000C2;
+	Fri,  4 Dec 2026 10:25:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379912;
-	bh=+CaMLz583y8OSsSSt67Yb5ZFyPDQhp3YrDR52yKe7ZM=;
+	s=korg; t=1796379914;
+	bh=Z+aYMeuWtjfSZsoWzaqDC3at3dSExCTE2z6jRd6zk7o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=j/FPHU5bL9AEgN9ZVXYEeugbohDVJqy5jcAm4uhs+UMw75jukmlfJ0JAhFrOQmDfz
-	 3Z316HQwAcporiXifN5NmeyUnqF80VydDG10PAQov77NWTX1qlVFWjnceZZwOwSWgy
-	 UF9XKbW3el3JguTNlvEcDGOfBghdKdOd+oqPEUIQ=
+	b=otXE+LA2fbfz3V2Jz5OqOvpSzY6mMcgCzK3yWo/pZgWqyWb0v9K3D1OQYFAWd3PvM
+	 g8wpRPJ4pa3jXamDtI4b/uPYFoHQcyxg0HJIgIjdyCAuR8yONB0fx+whzwSd0UzlVL
+	 dDwfvFKlsC8b2vUFDGh00BZYtxmyHtESIxHGk48s=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable <stable@kernel.org>,
-	Mathias Nyman <mathias.nyman@linux.intel.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 047/742] xhci: keep port link_inactive and connected flags in sync when polled
-Date: Fri,  4 Dec 2026 18:58:31 +0900
-Message-ID: <20261204100636.316822875@linuxfoundation.org>
+	Jeff Johnson <jeff.johnson@oss.qualcomm.com>
+Subject: [PATCH 7.3 048/742] Revert "wifi: ath10k: Stop unanswered temperature reads"
+Date: Fri,  4 Dec 2026 18:58:32 +0900
+Message-ID: <20261204100636.343359699@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -68,59 +66,71 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Mathias Nyman <mathias.nyman@linux.intel.com>
+From: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
 
-[ Upstream commit bb261776d1a29768b8fd84eb4f42d99dafa29c93 ]
+commit b1ed5a45b994a6473ca1cf34f35a1bf87f1d8e2a upstream.
 
-Update port 'link_inactive' and 'connected' flags even if xHC isn't
-generating port change events.
+As reported by Nicolas Escande [1] this will break some setups where
+temperature reporting is supported but there are occasional requests where
+there isn't a response. Revert this implementation where a single
+unreported temperature read at any time will stop all future requests.
 
-xHC only generates port change events on port changes after old port
-change bits are cleared. Hub driver is often kept up to date
-by polling the port status.
+Alternate solutions are being discussed.
 
-Sashiko reported a possible case where all port changes after a port
-reset take place before hub driver clears the reset change bit.
-This way the port can end up connected and fully running with link
-in u0 without a port event clearing the 'link_inactive' or setting
-the 'connected' flags.
-
-A protocol STALL in this state would set EP_DROP_PENDING, and
-prevent all future URBs for the endpoint.
-
-Fix this by also updating the flags during get_port_status(), when
-hub driver is polling the port state.
-
-Fixes: 6895dbdc19d9 ("xhci: give back TDs and clean up ep0 after disconnect")
-Link: https://lore.kernel.org/linux-usb/sashiko-outbox-190046@kernel.org/
-Cc: stable <stable@kernel.org>
-Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
-Link: https://patch.msgid.link/20261105175106.241182-2-mathias.nyman@linux.intel.com
+Link: https://lore.kernel.org/all/DMRPC2GCD51O.S4DMHZFDKRFG@gmail.com/ # [1]
+Signed-off-by: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/usb/host/xhci-hub.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ drivers/net/wireless/ath/ath10k/core.c    |    1 -
+ drivers/net/wireless/ath/ath10k/thermal.c |    9 +--------
+ drivers/net/wireless/ath/ath10k/thermal.h |    2 --
+ 3 files changed, 1 insertion(+), 11 deletions(-)
 
-diff --git a/drivers/usb/host/xhci-hub.c b/drivers/usb/host/xhci-hub.c
-index 470bafe1802be..55430b673f1e9 100644
---- a/drivers/usb/host/xhci-hub.c
-+++ b/drivers/usb/host/xhci-hub.c
-@@ -1166,6 +1166,12 @@ static u32 xhci_get_port_status(struct usb_hcd *hcd, struct xhci_bus_state *bus_
- 	if (portsc & PORT_RESET)
- 		status |= USB_PORT_STAT_RESET;
+--- a/drivers/net/wireless/ath/ath10k/core.c
++++ b/drivers/net/wireless/ath/ath10k/core.c
+@@ -2985,7 +2985,6 @@ int ath10k_core_start(struct ath10k *ar,
+ 	clear_bit(ATH10K_FLAG_CRASH_FLUSH, &ar->dev_flags);
  
-+	/* track connect and link error status when hub is polling */
-+	if (!(portsc & PORT_RESET)) {
-+		port->link_inactive = (portsc & PORT_PLS_MASK) == XDEV_INACTIVE;
-+		port->connected = !!(portsc & PORT_CONNECT);
-+	}
-+
- 	/* USB2 and USB3 specific bits, including Port Link State */
- 	if (hcd->speed >= HCD_USB3)
- 		xhci_get_usb3_port_status(port, &status, portsc);
--- 
-2.53.0
-
+ 	ar->running_fw = fw;
+-	ar->thermal.broken = false;
+ 
+ 	if (!test_bit(ATH10K_FW_FEATURE_NON_BMI,
+ 		      ar->running_fw->fw_file.fw_features)) {
+--- a/drivers/net/wireless/ath/ath10k/thermal.c
++++ b/drivers/net/wireless/ath/ath10k/thermal.c
+@@ -75,12 +75,6 @@ static ssize_t ath10k_thermal_show_temp(
+ 		goto out;
+ 	}
+ 
+-	/* Don't stall every read on firmware that never answers */
+-	if (ar->thermal.broken) {
+-		ret = -EOPNOTSUPP;
+-		goto out;
+-	}
+-
+ 	reinit_completion(&ar->thermal.wmi_sync);
+ 	ret = ath10k_wmi_pdev_get_temperature(ar);
+ 	if (ret) {
+@@ -96,8 +90,7 @@ static ssize_t ath10k_thermal_show_temp(
+ 	time_left = wait_for_completion_timeout(&ar->thermal.wmi_sync,
+ 						ATH10K_THERMAL_SYNC_TIMEOUT_HZ);
+ 	if (!time_left) {
+-		ath10k_warn(ar, "failed to synchronize thermal read, not asking again until the firmware restarts\n");
+-		ar->thermal.broken = true;
++		ath10k_warn(ar, "failed to synchronize thermal read\n");
+ 		ret = -ETIMEDOUT;
+ 		goto out;
+ 	}
+--- a/drivers/net/wireless/ath/ath10k/thermal.h
++++ b/drivers/net/wireless/ath/ath10k/thermal.h
+@@ -19,8 +19,6 @@ struct ath10k_thermal {
+ 	/* protected by conf_mutex */
+ 	u32 throttle_state;
+ 	u32 quiet_period;
+-	/* the running firmware did not answer a temperature request */
+-	bool broken;
+ 	/* temperature value in Celsius degree
+ 	 * protected by data_lock
+ 	 */
 
 
