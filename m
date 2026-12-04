@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387386;
-	b=rAMDT4/AYCdHvFaXenlLKp3sa+F5ffIbUYiqx7NvqZuDmTCpFNe8Ob4A+R5x8BVEi3FR
-	 7Ae3HmCz3YOFuB7SBWvIVTh4uZsBAkoprEZ9o3F+IRfXS0zMRiaAfvcx3+d87Gcgd3VtK
-	 nHqWI2ri6m2/zdqWjq6d7M3uzD3G/FmhC9V3SWnL+D0HitgB7jV6yKwqWsB9pqazzlDkg
-	 d3eKE6YR2ROYYTVkcFOgGpwykj5ZF1sSyhcHdt1mU9ArTzGZn8oIoCmASusSCXW6gHC9z
-	 0AQWBIWJ/Dsxn9nmrO0O8ZRLvMIbVttxHPjX5dIx4x8wGzAoVXKrBAyFzMVI4KZYV6g==
+	t=1796387389;
+	b=ZcPIM9inyXylftLZnFXhFo//HvhRxWkoYHEEf7IiMU7q2waP5BSYpkHPp2q+wzMD/dnp
+	 Was2SNcqo+oiLnJXdOozHdpCNPKX4Tx4TiegxQ9IFBvsK++C1CHczPsVjp9EVtZT4nPy9
+	 UlX81L7Gb//Rtak04inDVI6i+bgX6M6KDZd7LUZuWPjY+NGAW+UMy37UyAFZyyWIAnLfe
+	 eTH8PX2QvLbKQWRVpqTYfc2yYPxbFOeCiV1qw/3QOAw4JaB1+8x6OtmEcmqzu9hsfuyO3
+	 WVFv1EkN4Rl/WWl/PFQpwfI1YIMc9zm7xYuhlVF1GJlRzkhaKkKvg9Raq4mccHZ0XCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387386;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387389;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=MI0Qrx8+CmS7wKgh++86kqPiosp9HmbchyuuyDJLqUY=;
-	b=EHFPAWIvIapwzYElQb1XQyu7yLf14uVxHcJDe0gvmTgm67sp8u3KxsA3906z3j2kMMwS
-	 iLLMK4vO03o+UwSqhj9oeMdVzPpiWuWOdjfa3+VloBql9yhxHcbNxSR4TEPs166v6QK+r
-	 FHeKx/w05E4336veVqDYUFMkkKne6P9dbte8lLvRKHjQyoXTrSPtlBzxTTiTskl3jzL7/
-	 UCtWz5kHXu2MPMr7Q5VQRhJMUQnchSz2Xfg/zPCUQ1BZHbcCIMIKaZhrqQ6Z8qHCVn6y8
-	 A6L42T3CRqfv0xCIrAG3a1BSlwfu8dAFdsNV2jZGCMCpy55F+GcBAaMvPSkDyt03/SA==
+	bh=P8hVwQGJAyO6UFHhP8rsct3M9kA/m4xsNjOcuz+eywc=;
+	b=xIVUWGi6F/R7YWZdTj4+kU+LmaGk8/p5Zxoy9m5tt+RAAZ+LGu/cN1Y+k5UerOJVMaNS
+	 lpBgTYPOW4fFXGDG+Qrs95l00lcE9DafmSWJWIrjxQe20huTcCypzCDnRENShPJ+aP3ae
+	 G1Pk/9tFdYe/kCbVBIzfu53gx2GwY7dGRt7KgbZTeh1DoAS/vU0GFCkP/Bx2rVKmbR6m9
+	 5KmP81JliKNgQwakVA4Rbh49Uub7HkaiQ8iVBKXpD7wCNu3UwG2Bx7tCErIxA8sfyfMqg
+	 GJ3dFeRIfd4hStNlxd4K4kq1um6P4AP8d+zm2hmGyS2FJM6qv4XRmnNt1Qss/hTVtKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aSpU26w0;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=i6qShO5F;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE4FB606A322;
-	Fri,  4 Dec 2026 12:29:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92772606A322;
+	Fri,  4 Dec 2026 12:29:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aSpU26w0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE7941F000C2;
-	Fri,  4 Dec 2026 12:29:45 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=i6qShO5F
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9E391F00931;
+	Fri,  4 Dec 2026 12:29:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387386;
-	bh=MI0Qrx8+CmS7wKgh++86kqPiosp9HmbchyuuyDJLqUY=;
+	s=korg; t=1796387389;
+	bh=P8hVwQGJAyO6UFHhP8rsct3M9kA/m4xsNjOcuz+eywc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aSpU26w0QUXzOt6M2NxNxTavvpxg1rMKH+Y3YAzkO8QPNUm0nV3NgVahQUp2lbu7P
-	 5Ra2ErzOw2azoVrB7D+76+2Ez6/cjF7ClyEPESFwkDby99+fwPw3joDBPJffswKe6Q
-	 gVk126xp0blcK+/dbWjtIP5ReIMi9yPsVU014LUM=
+	b=i6qShO5FhfF9hvs0nR+LdDrpPdG1uhWExiSX4JAIj7woJZc5kx9JXrT2Mpn90xzNG
+	 pI32aEfH5FOPClKQoJiUY8SqszmDNKZP4Nrc2GvN4C8j5DnEg10LqTlPzAvzCeOPAX
+	 +0ffJkM7F1WfvT0bUPdE+/z0jNpxsmESx3+yQqA0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Xiaoyao Li <xiaoyao.li@intel.com>,
+	Yan Zhao <yan.y.zhao@intel.com>,
+	Binbin Wu <binbin.wu@linux.intel.com>,
 	Rick Edgecombe <rick.p.edgecombe@intel.com>,
 	Sean Christopherson <seanjc@google.com>,
-	"Borislav Petkov (AMD)" <bp@alien8.de>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0222/1059] x86/cpuid: Mark CPUID function 0x23 as being indexed
-Date: Fri,  4 Dec 2026 18:55:53 +0900
-Message-ID: <20261204100650.025386674@linuxfoundation.org>
+Subject: [PATCH 6.1 0223/1059] KVM: VMX: Formally define KVMs "0xdead" exit reason used for failed VM-Enter
+Date: Fri,  4 Dec 2026 18:55:54 +0900
+Message-ID: <20261204100650.052058547@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -71,36 +73,75 @@ Content-Transfer-Encoding: 8bit
 
 From: Sean Christopherson <seanjc@google.com>
 
-[ Upstream commit 108775fa28fe04a16f19a828a779689f3d0ea9f0 ]
+[ Upstream commit d85f7dc8cf3c91a131946dae4c3aa8d9c97322d7 ]
 
-Add function 0x23 to the set of CPUID functions that are indexed, as per
-the SDM and the many sub-leafs defined in leaf_types.h.
+Add EXIT_REASON_UNDEFINED to track KVM's magic "0xdead" value that's used
+to stuff the exit reason on a failed VM-Enter so that the magic can be
+reused by TDX, and to make it more obvious that it's an arbitrary, KVM-
+defined value (though the whole "dead" thing makes it pretty darn obvious).
 
-Closes: https://lore.kernel.org/all/213d614fe73e183a230c8f4e0c8fa1cc3d45df39.camel@intel.com
-Reported-by: Rick Edgecombe <rick.p.edgecombe@intel.com>
-Signed-off-by: Sean Christopherson <seanjc@google.com>
-Signed-off-by: Borislav Petkov (AMD) <bp@alien8.de>
-Tested-by: Rick Edgecombe <rick.p.edgecombe@intel.com>
+Opportunistically add a compile-time assert to ensure the KVM-defined exit
+reason never collides with a "real" exit reason.
+
+No functional change intended.
+
+Cc: Xiaoyao Li <xiaoyao.li@intel.com>
+Cc: Yan Zhao <yan.y.zhao@intel.com>
+Cc: Binbin Wu <binbin.wu@linux.intel.com>
+Cc: Rick Edgecombe <rick.p.edgecombe@intel.com>
 Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/20261022210134.612848-2-seanjc@google.com
-[ sashal: Applied the one-line case 0x23: addition to cpuid_function_is_indexed() in arch/x86/include/asm/cpuid.h because the cpuid/api.h header split is absent, with no case 0x24: context. ]
+Reviewed-by: Binbin Wu <binbin.wu@linux.intel.com>
+Reviewed-by: Xiaoyao Li <xiaoyao.li@intel.com>
+Link: https://patch.msgid.link/20260921235656.1107929-1-seanjc@google.com
+Signed-off-by: Sean Christopherson <seanjc@google.com>
+[ sashal: Adapted the vmx.h define placement and moved the 0xdead replacement into vmx_vcpu_run() with vmx->exit_reason.full, since vmx_vcpu_enter_exit() and vmx->vt don't exist here. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/x86/include/asm/cpuid.h | 1 +
- 1 file changed, 1 insertion(+)
+ arch/x86/include/asm/vmx.h | 8 ++++++++
+ arch/x86/kvm/vmx/vmx.c     | 4 +++-
+ 2 files changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/arch/x86/include/asm/cpuid.h b/arch/x86/include/asm/cpuid.h
-index 70b2db18165eb..b8309b8aeb3cd 100644
---- a/arch/x86/include/asm/cpuid.h
-+++ b/arch/x86/include/asm/cpuid.h
-@@ -24,6 +24,7 @@ static __always_inline bool cpuid_function_is_indexed(u32 function)
- 	case 0x1d:
- 	case 0x1e:
- 	case 0x1f:
-+	case 0x23:
- 	case 0x8000001d:
- 		return true;
+diff --git a/arch/x86/include/asm/vmx.h b/arch/x86/include/asm/vmx.h
+index 498dc600bd5c8..0830867e08cb0 100644
+--- a/arch/x86/include/asm/vmx.h
++++ b/arch/x86/include/asm/vmx.h
+@@ -17,6 +17,14 @@
+ #include <uapi/asm/vmx.h>
+ #include <asm/vmxfeatures.h>
+ 
++/*
++ * UNDEFINED is a KVM-defined value used to indicate that the basic exit reason
++ * is undefined/invalid, e.g. on VM-Fail or if TDX never attempted VM-Enter.
++ * The value itself is arbitrary, it just needs to not collide with a real exit
++ * reason.
++ */
++#define EXIT_REASON_UNDEFINED			0xdead
++
+ #define VMCS_CONTROL_BIT(x)	BIT(VMX_FEATURE_##x & 0x1f)
+ 
+ /*
+diff --git a/arch/x86/kvm/vmx/vmx.c b/arch/x86/kvm/vmx/vmx.c
+index 9fa2eb33d54d1..9f916cf791f54 100644
+--- a/arch/x86/kvm/vmx/vmx.c
++++ b/arch/x86/kvm/vmx/vmx.c
+@@ -6085,6 +6085,8 @@ static int (*kvm_vmx_exit_handlers[])(struct kvm_vcpu *vcpu) = {
+ static const int kvm_vmx_max_exit_handlers =
+ 	ARRAY_SIZE(kvm_vmx_exit_handlers);
+ 
++static_assert(EXIT_REASON_UNDEFINED >= ARRAY_SIZE(kvm_vmx_exit_handlers));
++
+ static void vmx_get_exit_info(struct kvm_vcpu *vcpu, u32 *reason,
+ 			      u64 *info1, u64 *info2,
+ 			      u32 *intr_info, u32 *error_code)
+@@ -7338,7 +7340,7 @@ static fastpath_t vmx_vcpu_run(struct kvm_vcpu *vcpu, u64 run_flags)
+ 	vmx->idt_vectoring_info = 0;
+ 
+ 	if (unlikely(vmx->fail)) {
+-		vmx->exit_reason.full = 0xdead;
++		vmx->exit_reason.full = EXIT_REASON_UNDEFINED;
+ 		return EXIT_FASTPATH_NONE;
  	}
+ 
 -- 
 2.53.0
 
