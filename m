@@ -1,56 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379830;
-	b=Jpj3pyYNZdDxcRGwGe2/NfdVoZNonl/mn0Ut95zmazD3H4whWZv4vwhW5c2Ip0f0L2AC
-	 v6mrtKq4s67AmOtIlwY6Jupbvy1QCTdfJTGuY9vqQ4zvlSHtZsO0DSshC1/me+BHQhyyI
-	 xLz7tRSzug+Gf11T1oaXNQcZk7lpnwG4ekXBB+Vz8DLk7Qxsl5NzjQ0h8YxDPTLkeJaON
-	 wUztSKIQ1eLQjlS+1rbm1US3r9Ag0YqCFCva1QY8kt4Mq2LU0C763AZ79COtVrBWCZRlr
-	 xCV+hGE12yKK9SgdoNVWj8m8+Bh2uZKZL99zQxTslokD1Ata8HNd3erfEztspftNt+g==
+	t=1796379832;
+	b=0vcoXwK7pLPpYEWUrfIr3O8Cd7qAmvpjusOfoa1YbBqWnXJe4k5oyfjPxN+qb0IouFI/
+	 KLBAjH4FAlUn1RxRiogb3lJmAKWqJBG2OvGruM13ab3/aqFN+tOqu2y8ZpexQeFP5rwyz
+	 jbhTiPoDX5+PlDT46eQDiP/dtKuVvXIZKszEy99CgjnuBaL5q+zfs9JOxQ41S5lwxXelu
+	 SaU+ZijvOyte3zu18XORhUoqoRq+eR4Wsu8jIVcpbeZriDHqzTkh3JLFAs2i/Hy84rzYH
+	 UlFEUGe5Q/rab0vuPuuorluczqfSk5rsieUW3exhc1K4jcrAiXp46pAZHT8s+Q/kkkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379830;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379832;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=wD+hRG9VoROsIcSUJI6zjjkdSDwj7lyZU3CZ+SUOhvA=;
-	b=QPUknfXUiBL4jv1/cqysdRiq/l9AaKQ4Kyi5tHChReNKKO888dwQgQ1sqCoq8Ev7nA2Z
-	 vn2zOWsxOgM0B3SENbdDUtqX5DkmcKoJGffcqZ1p0SYwSQeLozAio6YQI90tp1ywUHQ38
-	 pAA/ageC4eKrZEu5YNArjjqg1IdY/KdEdRUt2Ru4dYUAHryZNL3/KPM5ViHjeJRIJQZ6L
-	 GQ4cZH8dnUhS1rtrgXiEVPT2ItKwuGQGNbqu9PGq9RMXtzM18yQ/Eyx/j4d75ZYEYO2Fy
-	 vehHba/neLuy6a6L9GSd3beN07DKYsqhQiYI434cwbO5BMqh8weEtDaKDdp9GFYtXnw==
+	bh=WiIfB97/sVASigkB5BadsiQaMHEdkq+Anr5pCXyMtww=;
+	b=ind1i2ZW4A/Z+6Ryjq4yb7Eux8DRstAhvioVDFoS3lvKCpqL1EdXY7Bl0ySrrWnXgSos
+	 52ZYaE/BhRkzS9Kw71BVla/FFMEZZsWEbif2R2QOsg0qE8vGTgg2iPvlfiC0Pakcuew+5
+	 7gVD22RYzUhq3c403YvsptJJR305v+0G8UyCazB3ZtowJW6+rWi73BEpaz+KcKW+U+JJn
+	 K6RUfXLTbDwWAuIJvHlgOoLDyOQ+U+h3VLmzZpnW0Sgl2V+1E6+Rwr+BE1WIdpSPnmdu2
+	 9NotLe7LtVtUob6lPPpxIrHcRl4QvR57ARk2oz83BzqrP1toVC+8K+u8EHAGbQS5RZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="f/C9hpUM";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=txwPStZR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2179A606A32C;
-	Fri,  4 Dec 2026 10:23:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DA39606A333;
+	Fri,  4 Dec 2026 10:23:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=f/C9hpUM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B4C71F000C2;
-	Fri,  4 Dec 2026 10:23:49 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=txwPStZR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D709F1F000CE;
+	Fri,  4 Dec 2026 10:23:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379830;
-	bh=wD+hRG9VoROsIcSUJI6zjjkdSDwj7lyZU3CZ+SUOhvA=;
+	s=korg; t=1796379832;
+	bh=WiIfB97/sVASigkB5BadsiQaMHEdkq+Anr5pCXyMtww=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=f/C9hpUM90yL4RU7pOzNVs2wkWnmPZFNgKf6jsuuINStTTtPXa0lPE7rE/+x3V9eI
-	 r3zd1JjtOOlHmb/Qnkn83Dv4G1q9kD3/OsUSeoRz44jHSutP/6kuPQICPzJ+XU5DuL
-	 ucvNdX1o4zMTDplOH4UyCxnAmRIWxZO6AumOv9jQ=
+	b=txwPStZRnes9A9su2sOxE5VteSZ2G7JFXPjoWKQPCsdbvcadffw4IvQXoK9043MX8
+	 iVRHhY8HPMg6NB9AUS3mdPYBiHOUKrdXPCLkkoxJCHPh6x8vYBV2a5zXNopfxO1MM9
+	 3LAU/DedKo3Y25/3Jf5vax51kDGjudh4XlxfiTO4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Zak Brighton Knight <zakbrightonknight@gmail.com>,
-	Doug Smythies <dsmythies@telus.net>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>,
-	Viresh Kumar <viresh.kumar@linaro.org>,
-	Christian Loehle <christian.loehle@arm.com>,
+	Tim Menninger <tmenninger@everpuredata.com>,
+	Anna Schumaker <anna.schumaker@hammerspace.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 048/703] cpufreq: Force passing target frequency to driver during resume
-Date: Fri,  4 Dec 2026 18:59:07 +0900
-Message-ID: <20261204100628.930327258@linuxfoundation.org>
+Subject: [PATCH 6.18 049/703] pNFS: avoid repeatedly cancelling I/O for the same lseg
+Date: Fri,  4 Dec 2026 18:59:08 +0900
+Message-ID: <20261204100628.958128370@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -72,136 +68,108 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+From: Tim Menninger <tmenninger@everpuredata.com>
 
-[ Upstream commit 342d3a73c5dbc2f1cd0c5142e2d11bda4dc54cd7 ]
+[ Upstream commit 9e28836b480c66cca4c3d391177f5b3a50927f7d ]
 
-The policy->cur value preserved across a system suspend-resume cycle
-may become stale in some cases and it may prevent the CPU performance
-scaling logic from being updated due to the target_freq == policy->cur
-check in __cpufreq_driver_target() [1].
+Commit b739a5bd9d9f ("NFSv4/flexfiles: Cancel I/O if the layout is
+recalled or revoked") added I/O cancellation when a layout segment is
+invalidated while outstanding references remain.
 
-To address this, adjust the existing mechanism to force the invocation
-of the driver .target() callback in __cpufreq_driver_target() and make
-cpufreq_resume_policy() use it.
+The invalid segment stays on the layout's segment list until those
+references drain. Subsequent scans can find it again and repeatedly
+invoke the layout driver's cancel_io() callback. For flexfiles, this
+cancels matching RPC tasks and disconnects data server RPC clients.
+During RPC/RDMA data server recovery, repeated cancellation can cause a
+reconnect loop that consumes essentially all client CPU and prevents
+forward progress.
 
-This involves renaming update_limits in struct cpufreq_policy to
-force_target and moving the driver CPUFREQ_NEED_UPDATE_LIMITS flag check
-from __cpufreq_driver_target() to cpufreq_set_policy(), where it is used
-as a condition for setting policy->force_target.
+Record cancellation requests per mirror stripe in the flexfiles layout
+segment. Each stripe is cancelled at most once, regardless of how many
+times the invalid segment is encountered. A per-stripe bitmap rather
+than a single per-segment bit preserves the ability to cancel I/O to a
+different device after an earlier device-specific cancellation.
 
-In cpufreq_resume_policy(), policy->force_target is set for drivers that
-implement the .target() callback, but don't implement the .get() one,
-which is the case when the driver callback needs to run if policy->cur
-becomes stale while suspended.
+Cancellation is best-effort. An RPC that has already passed the
+layout-validity check may not yet be visible to the cancellation
+scan. Such I/O retains its lseg reference and remains subject to
+the normal RPC completion and recovery paths. Suppress repeated
+cancellation and disconnect requests without changing the existing
+lseg lifetime and deferred layout-return accounting.
 
-Fixes: 2f0aea936360 ("cpufreq: suspend governors on system suspend/hibernate")
-Link: https://lore.kernel.org/linux-pm/20261027143725.3763827-1-zakbrightonknight@gmail.com/ [1]
-Reported-by: Zak Brighton Knight <zakbrightonknight@gmail.com>
-Reported-by: Doug Smythies <dsmythies@telus.net>
-Cc: All applicable <stable@vger.kernel.org> # eee2a44e4e2b cpufreq: Improve suspend-resume synchronization
-Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
-Tested-by: Zak Brighton Knight <zakbrightonknight@gmail.com>
-Reviewed-by: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
-Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
-Tested-by: Doug Smythies <dsmythies@telus.net>
-Tested-by: Christian Loehle <christian.loehle@arm.com>
-Link: https://patch.msgid.link/1995295.tdWV9SEqCh@rafael.j.wysocki
-Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+This reproduced on 6.8.0, 7.0.0, and 7.4.0-rc1. It was tested on
+7.4.0-rc1 with sustained pNFS/flexfiles I/O over RPC/RDMA while
+restarting the NFS service on a data server. Without it, repeated
+cancellation led to a reconnect loop and no workload recovery. With it,
+the client recovered after the data server returned.
+
+Fixes: b739a5bd9d9f ("NFSv4/flexfiles: Cancel I/O if the layout is recalled or revoked")
+Cc: stable@vger.kernel.org
+Signed-off-by: Tim Menninger <tmenninger@everpuredata.com>
+Signed-off-by: Anna Schumaker <anna.schumaker@hammerspace.com>
+[ sashal: Adapted the ff_layout_cancel_io() hunk to this tree's older one-argument version with no devid filter or RCU, placing the cancelled_stripes guard after the mirror_ds check. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/cpufreq/cpufreq.c | 33 +++++++++++++++++++++------------
- include/linux/cpufreq.h   |  4 ++--
- 2 files changed, 23 insertions(+), 14 deletions(-)
+ fs/nfs/flexfilelayout/flexfilelayout.c | 12 ++++++++++++
+ fs/nfs/flexfilelayout/flexfilelayout.h |  1 +
+ 2 files changed, 13 insertions(+)
 
-diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
-index 94f611512cfc8..cd2eb696548b7 100644
---- a/drivers/cpufreq/cpufreq.c
-+++ b/drivers/cpufreq/cpufreq.c
-@@ -2029,6 +2029,15 @@ static void cpufreq_resume_policy(struct cpufreq_policy *policy, bool start)
- 	if (!start)
- 		return;
+diff --git a/fs/nfs/flexfilelayout/flexfilelayout.c b/fs/nfs/flexfilelayout/flexfilelayout.c
+index f45508bd30f6e..48c769f05b8a2 100644
+--- a/fs/nfs/flexfilelayout/flexfilelayout.c
++++ b/fs/nfs/flexfilelayout/flexfilelayout.c
+@@ -11,6 +11,7 @@
+ #include <linux/nfs_mount.h>
+ #include <linux/nfs_page.h>
+ #include <linux/module.h>
++#include <linux/bitmap.h>
+ #include <linux/file.h>
+ #include <linux/sched/mm.h>
  
-+	/*
-+	 * Force executing the driver .target() callback, if present, in the
-+	 * next invocation of __cpufreq_driver_target() in case policy->cur has
-+	 * become stale while suspended, but do it only for drivers without a
-+	 * .get() callback for which cpufreq_verify_current_freq() is a NOP.
-+	 */
-+	if (cpufreq_driver->target && !cpufreq_driver->get)
-+		policy->force_target = true;
-+
- 	if (cpufreq_start_governor(policy))
- 		pr_err("%s: Failed to start governor for CPU%u's policy\n",
- 		       __func__, policy->cpu);
-@@ -2402,17 +2411,14 @@ int __cpufreq_driver_target(struct cpufreq_policy *policy,
- 		 policy->cpu, target_freq, relation, old_target_freq);
- 
- 	/*
--	 * This might look like a redundant call as we are checking it again
--	 * after finding index. But it is left intentionally for cases where
--	 * exactly same freq is called again and so we can save on few function
--	 * calls.
-+	 * Unless invoking the target callback is forced, skip the update if the
-+	 * frequency is not really changing.
- 	 */
--	if (target_freq == policy->cur) {
--		if (!(cpufreq_driver->flags & CPUFREQ_NEED_UPDATE_LIMITS) ||
--		    !policy->update_limits)
--			return 0;
--
--		policy->update_limits = false;
-+	if (policy->force_target) {
-+		/* Avoid forcing the driver callback unnecessarily next time. */
-+		policy->force_target = false;
-+	} else if (target_freq == policy->cur) {
-+		return 0;
- 	}
- 
- 	if (cpufreq_driver->target) {
-@@ -2671,6 +2677,7 @@ static int cpufreq_set_policy(struct cpufreq_policy *policy,
- 			      struct cpufreq_governor *new_gov,
- 			      unsigned int new_pol)
+@@ -337,6 +338,7 @@ static void _ff_layout_free_lseg(struct nfs4_ff_layout_segment *fls)
  {
-+	bool need_update_limits = cpufreq_driver->flags & CPUFREQ_NEED_UPDATE_LIMITS;
- 	struct cpufreq_policy_data new_data;
- 	struct cpufreq_governor *old_gov;
- 	unsigned int freq;
-@@ -2710,7 +2717,8 @@ static int cpufreq_set_policy(struct cpufreq_policy *policy,
- 			      CPUFREQ_RELATION_H);
- 	if (freq != policy->max) {
- 		WRITE_ONCE(policy->max, freq);
--		policy->update_limits = true;
-+		if (need_update_limits)
-+			policy->force_target = true;
+ 	if (fls) {
+ 		ff_layout_free_mirror_array(fls);
++		bitmap_free(fls->cancelled_stripes);
+ 		kfree(fls);
  	}
+ }
+@@ -652,6 +654,12 @@ ff_layout_alloc_lseg(struct pnfs_layout_hdr *lh,
+ 		fls->mirror_array[i]->report_interval = be32_to_cpup(p);
  
- 	freq = __resolve_freq(policy, new_data.min, new_data.min, new_data.max,
-@@ -2718,7 +2726,8 @@ static int cpufreq_set_policy(struct cpufreq_policy *policy,
- 	freq = min(freq, policy->max);
- 	if (freq != policy->min) {
- 		WRITE_ONCE(policy->min, freq);
--		policy->update_limits = true;
-+		if (need_update_limits)
-+			policy->force_target = true;
- 	}
+ out_sort_mirrors:
++	fls->cancelled_stripes = bitmap_zalloc(
++		fls->mirror_array_cnt * dss_count, gfp_flags);
++	if (!fls->cancelled_stripes) {
++		rc = -ENOMEM;
++		goto out_err_free;
++	}
+ 	ff_layout_sort_mirrors(fls);
+ 	ret = &fls->generic_hdr;
+ 	dprintk("<-- %s (success)\n", __func__);
+@@ -2548,6 +2556,10 @@ static void ff_layout_cancel_io(struct pnfs_layout_segment *lseg)
+ 			mirror_ds = mirror->dss[dss_id].mirror_ds;
+ 			if (IS_ERR_OR_NULL(mirror_ds))
+ 				continue;
++			/* Do not cancel a stripe again while this lseg drains. */
++			if (test_and_set_bit(idx * mirror->dss_count + dss_id,
++					     flseg->cancelled_stripes))
++				continue;
+ 			ds = mirror->dss[dss_id].mirror_ds->ds;
+ 			if (!ds)
+ 				continue;
+diff --git a/fs/nfs/flexfilelayout/flexfilelayout.h b/fs/nfs/flexfilelayout/flexfilelayout.h
+index ec69cd1c3ae96..311df9306b055 100644
+--- a/fs/nfs/flexfilelayout/flexfilelayout.h
++++ b/fs/nfs/flexfilelayout/flexfilelayout.h
+@@ -109,6 +109,7 @@ struct nfs4_ff_layout_segment {
+ 	u64				stripe_unit;
+ 	u32				flags;
+ 	u32				mirror_array_cnt;
++	unsigned long			*cancelled_stripes;
+ 	struct nfs4_ff_layout_mirror	*mirror_array[] __counted_by(mirror_array_cnt);
+ };
  
- 	trace_cpu_frequency_limits(policy);
-diff --git a/include/linux/cpufreq.h b/include/linux/cpufreq.h
-index fa5d92d408a8c..2b896d30c35d8 100644
---- a/include/linux/cpufreq.h
-+++ b/include/linux/cpufreq.h
-@@ -145,8 +145,8 @@ struct cpufreq_policy {
- 	/* Per policy boost supported flag. */
- 	bool			boost_supported;
- 
--	/* Pending policy->min/max update for the driver */
--	bool			update_limits;
-+	/* Force passing target frequency to the driver. */
-+	bool			force_target;
- 
- 	/* The policy has been suspended. */
- 	bool			suspended;
 -- 
 2.53.0
 
