@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380280;
-	b=K7LAGXh4DowEYyYPGSfyxtrvsW34PmmWSjkhFoXBXYhzB/1DLR2NMl3ORCt7yKTHp3ke
-	 EuEsY97ZVOzvDzp7X1kh265+yIb46BKaVropxUiLfm/ALuG23o6FY5J0CXhiAa0uMd4K5
-	 lUxt7AvuDGQWElxQalOpnrUmW4TCHDDswtadu6WBJiuXfZUvpJl17P5ParHzK/mnAbBjl
-	 ngL+CjNz+WN7twPMQOFfZPjqorRr1XyRUJYiaN5fbD/6kuYzJ7LoyB0EYnAT2oXtyyT0x
-	 xLRta5ZDsocZ4gAOJiBb9r9gAISk+0JxWeJbe5VD4Ysd0GL0VzbBcNWoLt1SGpZPBpQ==
+	t=1796380282;
+	b=QC0OrTzDOeowDBTD6jMCRF3Rbgea9BIy/94Y5lXYbcv/LV65XUXWJj6/8FoBjqATKi1e
+	 MGWIVj3XlyJC49wpQeaJF6IAu5GYA2quull/d6xYzDclEwTUYrwHV0FbQFcirwu+FrHfD
+	 v07J4fmxqZNjazXVUavtxjLf/7bw8GImK0Jh6srSBi9viLxI6+wW+NBlTT/Ges+laEDZ4
+	 d+OXUD7I99b6/kYq0xO+r3uG9O1+ZFfsgx/LYZVlKYpc9TKWD2B3m7MuuIlBPFhuLYZ35
+	 S9BzKngmb51HfTVsrezqPfXMfRFNZACTBuB/LxJ66hnzQr7xeIGwM6/WixhaU6SHThw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380280;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380282;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=656JR5HdfcNVUG7AU0TvX7fpNoL8MO2LqrXMal3JyZQ=;
-	b=M9vBTUu4fjlN4yJc4ictb0E9d9ckPcJvCVQC78oAggnUzQ5znlqesErtbEXc2CBvIHt/
-	 UWWzvcegRf3MbdonjLtVSj80N2smXfWJjAd0fsd5oIi88Ile2x6oiHBiGvNmpu/lPmV7X
-	 IRlohUWnjd88LSDixEC58z4wf3YEQauFADaWVsUpMQNi+CypuLiKJAn3VfsUufiBVkDQe
-	 +FqQOERrYRfVCwBTxDZsSfC/ntGZZzB4oyHCkNm3cRKavv+aM+tdcvt3ATa3tqiqLqNJo
-	 Ssj1ERyi5GajO4ptF5cvhsCiHlMSaV+Z5ewYwra2A2+NjvQaEGbjk6uCexWw+ronddw==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=Jgr+CZTKMRXS+K8HYwFmMukim12BrBr4xsgKJCyy+WA=;
+	b=YDDW3G9SAntkiFLgbtlI4rldfUrP+OtmJK+nGlSIcTE/PADetC4siDVaOdulhpLsVsfr
+	 F51m/63hy65lmExo36d0gkFvScZzDP9TU4DOl3F1KDXCRPBWkzdXY5GobRKtoVlOLrMf0
+	 wUXRfGaSVXtCB3Yr/jd4qjHNCmk4HDd/qdiAbuvKarmCgjuo3cv6OCYnv6J34rutSHuzp
+	 p4hnhhirP/jbsevyHCQJw/RhIFTJNOysyechQBWGe0xWjKAzFjw1pRHaB5gqTNGweuwGy
+	 eoXK+kOIElNWtmOtRKaNktzGYcreY91lgsSbVSv+Uu7D0wDUvYusHDiucQ6b2GOWN1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TK9zOles;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MU+B1XGE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 887A7606A32C;
-	Fri,  4 Dec 2026 10:31:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCA75606A33F;
+	Fri,  4 Dec 2026 10:31:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TK9zOles
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF55E1F000C2;
-	Fri,  4 Dec 2026 10:31:19 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MU+B1XGE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C58B1F00A0C;
+	Fri,  4 Dec 2026 10:31:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380280;
-	bh=656JR5HdfcNVUG7AU0TvX7fpNoL8MO2LqrXMal3JyZQ=;
+	s=korg; t=1796380282;
+	bh=Jgr+CZTKMRXS+K8HYwFmMukim12BrBr4xsgKJCyy+WA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TK9zOlesKNHU/GGCsZC3lMmoWeMl03HTsLlJpNzuPVLY/H1q2/z4iANM0isXEgGPk
-	 Aqv5tTs9kwycFCPsfJFPnun6VpiKWZ3f+SGE3ZZxnXxdSX2bloCwrwaq4JtYTjw0Nm
-	 WeaNedxtIXmDGHcO3DsUJQJmrtL1Pcd8W26wyC8E=
+	b=MU+B1XGEud0Z17xHYj2gdXvfyt9K0718sSelo1uwDZRSBmeET9/JLN6sn9MvUPj7B
+	 ojISSoUlGq66sRZYR6fXeA8m2TICH2cUeHOssS09yJvb4WypSUBlRb+YlCyu4syUpe
+	 xJfS2pMQ7b8fKE1GNr+EU098QSXmUjHaT8s7CxaQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Daniel Vacek <neelx@suse.com>,
-	Binbin Deng <18983559317@163.com>,
-	David Sterba <dsterba@suse.com>,
+	Dimitri Daskalakis <daskald@meta.com>,
+	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 205/742] btrfs: wait for a grace period before freeing a new device
-Date: Fri,  4 Dec 2026 19:01:09 +0900
-Message-ID: <20261204100640.527459408@linuxfoundation.org>
+Subject: [PATCH 7.3 179/742] eth: fbnic: skip disabled Tx rings when setting the queue NAPI
+Date: Fri,  4 Dec 2026 19:00:43 +0900
+Message-ID: <20261204100639.837653733@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -63,95 +63,66 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Binbin Deng <18983559317@163.com>
+From: Dimitri Daskalakis <daskald@meta.com>
 
-[ Upstream commit 38c94b99f8743a5b9aab864a12ecf9a06d36aeb4 ]
+[ Upstream commit 561175f45a23527d2853e2b745d40bf963e87dce ]
 
-KASAN reports a slab-use-after-free in btrfs_statfs() walking
-fs_devices->devices. btrfs_init_new_device() publishes the new device
-with list_add_rcu() and can fail afterwards, for example with -ENOSPC
-in init_first_rw_device() when a user with CAP_SYS_ADMIN adds a device
-that is too small to a seeding filesystem mounted read-only. The error
-path removes the entry with list_del_rcu() and frees the object in
-btrfs_free_device() without waiting for a grace period, while
-btrfs_calc_avail_data_space() and btrfs_ioctl_fs_info() keep reading
-the device list under rcu_read_lock().
+When Rx and Tx channels are not combined, each Rx vector gets a Tx
+triad whose sub0 is disabled with a q_idx of 0. fbnic_set_netif_napi()
+and fbnic_reset_netif_napi() don't skip it, so every Rx vector
+associates Tx queue 0 with its own NAPI, and the netlink queue info
+reports the wrong NAPI for Tx queue 0.
 
-BUG: KASAN: slab-use-after-free in btrfs_statfs+0x11af/0x14a0
-Read of size 8 at addr ffff8880096be858 by task poc/252
-Call Trace:
- <TASK>
- dump_stack_lvl+0x53/0x70
- print_report+0xd0/0x630
- ? __pfx__raw_spin_lock_irqsave+0x10/0x10
- ? filename_lookup+0x1a9/0x540
- ? btrfs_statfs+0x11af/0x14a0
- kasan_report+0xce/0x100
- ? btrfs_statfs+0x11af/0x14a0
- btrfs_statfs+0x11af/0x14a0
- statfs_by_dentry+0x117/0x1e0
- user_statfs+0xac/0x130
- ? __pfx_user_statfs+0x10/0x10
- __do_sys_statfs+0x80/0xe0
- ? __pfx___do_sys_statfs+0x10/0x10
- do_syscall_64+0xf9/0x540
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
+This bug was found by AI and verified on HW.
 
-Allocated by task 256:
- kasan_save_stack+0x33/0x60
- kasan_save_track+0x14/0x30
- __kasan_kmalloc+0x8f/0xa0
- __kmalloc_cache_noprof+0x158/0x370
- btrfs_alloc_device+0xad/0x3e0
- btrfs_init_new_device+0x3e8/0x36e0
- btrfs_ioctl+0x150d/0x6c20
- __x64_sys_ioctl+0x134/0x1c0
- do_syscall_64+0xf9/0x540
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
+Reproduced with "ethtool -L eth0 combined 0 rx 34 tx 34", and reading
+the NAPI IDs with "ynl --family netdev --dump queue-get":
 
-Freed by task 256:
- kasan_save_stack+0x33/0x60
- kasan_save_track+0x14/0x30
- kasan_save_free_info+0x3b/0x60
- __kasan_slab_free+0x43/0x70
- kfree+0x121/0x380
- btrfs_init_new_device+0x4a0/0x36e0
- btrfs_ioctl+0x150d/0x6c20
- __x64_sys_ioctl+0x134/0x1c0
- do_syscall_64+0xf9/0x540
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
+  before: tx 0 napi-id 580, tx 1 napi-id 514, rx 33 napi-id 580
+                       ^^^ rx 33's NAPI, not vector 0's
+  after:  tx 0 napi-id 513, tx 1 napi-id 514, rx 33 napi-id 580
 
-Fix by waiting for an RCU grace period after the device is removed
-from the list and before it is freed.Place the synchronize_rcu() after
-dropping the mutexes and before the `error_trans` label.
-
-Fixes: 1f78160ce1b1 ("Btrfs: using rcu lock in the reader side of devices list")
-Reviewed-by: Daniel Vacek <neelx@suse.com>
-Signed-off-by: Binbin Deng <18983559317@163.com>
-Signed-off-by: David Sterba <dsterba@suse.com>
+Fixes: cf4facfb132a ("eth: fbnic: Add support for XDP queues")
+Signed-off-by: Dimitri Daskalakis <daskald@meta.com>
+Reviewed-by: Björn Töpel <bjorn@kernel.org>
+Link: https://patch.msgid.link/20261117215416.1901246-3-dimitri.daskalakis1@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/btrfs/volumes.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/net/ethernet/meta/fbnic/fbnic_txrx.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/fs/btrfs/volumes.c b/fs/btrfs/volumes.c
-index 8eaabca99b4e4..054f7161cb112 100644
---- a/fs/btrfs/volumes.c
-+++ b/fs/btrfs/volumes.c
-@@ -3205,6 +3205,7 @@ int btrfs_init_new_device(struct btrfs_fs_info *fs_info, const char *device_path
- 	btrfs_update_per_profile_avail(fs_info);
- 	mutex_unlock(&fs_info->chunk_mutex);
- 	mutex_unlock(&fs_info->fs_devices->device_list_mutex);
-+	synchronize_rcu();
- error_trans:
- 	if (trans)
- 		btrfs_end_transaction(trans);
+diff --git a/drivers/net/ethernet/meta/fbnic/fbnic_txrx.c b/drivers/net/ethernet/meta/fbnic/fbnic_txrx.c
+index 4d78d5423d608..e5072085cdb71 100644
+--- a/drivers/net/ethernet/meta/fbnic/fbnic_txrx.c
++++ b/drivers/net/ethernet/meta/fbnic/fbnic_txrx.c
+@@ -2144,6 +2144,9 @@ static void fbnic_set_netif_napi(struct fbnic_napi_vector *nv)
+ 	for (i = 0; i < nv->txt_count; i++) {
+ 		struct fbnic_q_triad *qt = &nv->qt[i];
+ 
++		if (qt->sub0.flags & FBNIC_RING_F_DISABLED)
++			continue;
++
+ 		netif_queue_set_napi(nv->napi.dev, qt->sub0.q_idx,
+ 				     NETDEV_QUEUE_TYPE_TX, &nv->napi);
+ 	}
+@@ -2165,6 +2168,9 @@ static void fbnic_reset_netif_napi(struct fbnic_napi_vector *nv)
+ 	for (i = 0; i < nv->txt_count; i++) {
+ 		struct fbnic_q_triad *qt = &nv->qt[i];
+ 
++		if (qt->sub0.flags & FBNIC_RING_F_DISABLED)
++			continue;
++
+ 		netif_queue_set_napi(nv->napi.dev, qt->sub0.q_idx,
+ 				     NETDEV_QUEUE_TYPE_TX, NULL);
+ 	}
 -- 
 2.53.0
 
