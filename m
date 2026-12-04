@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380296;
-	b=kedD7l77cYF4gYfsDpfGdo0ZV4Ktf9ua0WZIfqPESwmIAT2MBzHim7LjQUck7CzzSq5P
-	 pmVzVp9LicZxyKGKFAZs/TRPmCtyuaL42peytKgCp9wwJZjNq7oJDF5JfWAR2y9FhAcat
-	 l2oxd91tuN8QiXI5Qwws6nZmvl53m/cSqdRkc7PxNyv4Sht2lNVHXJLVR9Abpd51R/2KT
-	 pVri6jPIJq28sf1ZIQLzrfhfMjbWhVVLpMqX7r6qhlZPNSYl9CUo8a/M5ROB95RiempaP
-	 EDonbP+WdGEgGXzXticFOarB8Ybr4t3VNrEnxrm2vLe10m9LXPGnab5cZJDMXtreRUg==
+	t=1796380299;
+	b=JlybZRoiKV0IrE6GmlWKgnUOlaaTQ0Hn4GyB7pOwS77lqjAHbnXP2WrzHa/Mnd6MXS1m
+	 eicCiXu9ssy+P18hKxJekDjHuw+E28tzzDf4v3llfFrasy0teMXwgAjEA5gPzPeQjEgDP
+	 T+RTeEzSOGn2gVwgBT1HhGRSvlSCjQvqwBVXICX1T7WslrhWw5FZEvJx6LaUVdLsIhxzJ
+	 rr6bb2goJYbjuifiMQbMJEJ6mbsN3CuGBFHmJdamQ1joDl8wthYCK+99IKg7XYmTkmD/i
+	 KTFiYvuHPL37/XLlQ6ZY2D2ZSunPYpvQ2qQO58XgTgXdOLK1loYFkEqUfJbPvDsUDUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380296;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380299;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=sMXBDXzfCHQs/CxRXXHXpygkfdQf5pUIzHPCwyzFGGM=;
-	b=nvVPHPzXgu4gnDvOIT4lNJ8caugHYA8APocU2irg5RJwLiihlcfBX16ifxEPMjQL6a5U
-	 SQvDsqUie8x1GLl7G1FzKX01xe1jwa6vJINIIinEsepxR4PsSpNVSnWyfb16tinEwjy+s
-	 srQDjORJk+S2dwoyS7EhpXbFjIZSMOYipJAgVxRanE+0f6G+0LApycwucT7Yz69L4Qhjn
-	 fSLXWY7bc8SxJgeFPPvBAx0vgdYbCkA1QiUUzgwI25U7kS6qsCszS5bjivfLnU0NK1OQ8
-	 rw+AdD3EJFkLmms8pLdlSRbyGjoPmqhKIwPfD9Bz91EIW7iHEGf2HEFZxVRQowgdb7g==
+	bh=YG+kAfnN9jihSXTDjphitOXdFCy9YueP//pRjhg8OBI=;
+	b=dqZJh1P7xfppkEu48hsNyFQuxAFB8nCzOe2mvWIylkEeenADfawuFJ4AZiYIQJfufUTS
+	 GkI4FA/faf7QWkITJCzExAxJjT0mBi7pWpM/2SfVHCqRu4m597s8s4AaXXvhUYKDlq+pX
+	 rC1MNO5+ODqdMFL9qAaCqa9aKshVgRsCSxHLZW+KNLQKtqHRmq4cQDfLGqcRjtABCkous
+	 8H6OREmYEI8SK54tq94ZntNEeYi2OnYgsbq6/3zXhKDgurCPxzhxzYxIbxZpIcSIYSHEH
+	 ACZMcMKfNPPLtGZItqLDSfWm/4OKHsoHCbbIjN5zIL0cyhj2A//iqy7DtmHmmdrLz1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1agSlJQC;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LLCRiGSQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCAD9606A339;
-	Fri,  4 Dec 2026 10:31:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 080EC606A322;
+	Fri,  4 Dec 2026 10:31:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1agSlJQC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32C561F00897;
-	Fri,  4 Dec 2026 10:31:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LLCRiGSQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 76EC81F000C2;
+	Fri,  4 Dec 2026 10:31:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380296;
-	bh=sMXBDXzfCHQs/CxRXXHXpygkfdQf5pUIzHPCwyzFGGM=;
+	s=korg; t=1796380298;
+	bh=YG+kAfnN9jihSXTDjphitOXdFCy9YueP//pRjhg8OBI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=1agSlJQCaiiGVBETepPvfs6WTSNIGXOprTCDtPvHrcYKsGxJDJyEyQlUMxt3ikvzH
-	 jDzhhorlyiEpQngQyGTS7NnvhkuvcrJN7ac4aSRN0x+g9MjMumKiYRSXfDkyE92atO
-	 YjvdVf9ozQLr441zn7bKmsvy0b/rQAYRS2Scl5uM=
+	b=LLCRiGSQ2MVI13EYW4ExF4soaWrGoMEN7xFQbXzQk4GLLIid6QE/kyApLhO7z4MmM
+	 hCx4wC8Babepm0UxysxwHNdfppu2JrJJGUYQvQzts1Q0oUUCz2d6X26tG675F0kBEe
+	 GjzWSb04+SIQqUQ0anKA1DpLFECF+0SGgxZbeEMc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -45,9 +45,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Shengjiu Wang <shengjiu.wang@gmail.com>,
 	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 211/742] ASoC: fsl_easrc: fix context ownership on repeated hw_params
-Date: Fri,  4 Dec 2026 19:01:15 +0900
-Message-ID: <20261204100640.684985527@linuxfoundation.org>
+Subject: [PATCH 7.3 212/742] ASoC: fsl_asrc_m2m: allow only one task at a time per stream
+Date: Fri,  4 Dec 2026 19:01:16 +0900
+Message-ID: <20261204100640.712020117@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -71,56 +71,59 @@ Content-Transfer-Encoding: 8bit
 
 From: Stefan Ghetu <stefan.ghetu@nxp.com>
 
-[ Upstream commit f50dfefe6d4dd8cf5e826353de21228b9f073e68 ]
+[ Upstream commit f0277994dbd09cc45d600c2f86cbfde9c17c6fcf ]
 
-hw_params() can be called again without hw_free() in between.
-fsl_easrc_hw_params() then requests a second context while the stream
-still owns the first one, which is never released. After close, that
-easrc->pair[] entry points to freed memory and is dereferenced by
-fsl_easrc_runtime_resume() on the next open.
+All tasks of a stream share one pair and one set of DMA channels, and
+get_caps() advertises a single fragment, but the compress core allows
+up to 64 tasks. A second task requests the pair again and overwrites the
+DMA channels. Freeing both tasks then releases the same channels twice
+and leaves a stale asrc->pair[] entry after close.
 
-The EASRC slots depend on the number of channels, so release the owned
-context before requesting a new one, and make
-fsl_easrc_release_context() ignore a context it does not own.
+Return -EBUSY from task_create() while a task exists, and clear the DMA
+channel pointers once they are released.
 
-Fixes: 955ac624058f ("ASoC: fsl_easrc: Add EASRC ASoC CPU DAI drivers")
+Fixes: 24a01710f627 ("ASoC: fsl_asrc_m2m: Add memory to memory function")
 Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
 Reviewed-by: Shengjiu Wang <shengjiu.wang@gmail.com>
-Link: https://patch.msgid.link/20261116093751.138455-5-stefan.ghetu@nxp.com
+Link: https://patch.msgid.link/20261116093751.138455-6-stefan.ghetu@nxp.com
 Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/soc/fsl/fsl_easrc.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ sound/soc/fsl/fsl_asrc_m2m.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/sound/soc/fsl/fsl_easrc.c b/sound/soc/fsl/fsl_easrc.c
-index d30cc3e902156..40b3142ce93aa 100644
---- a/sound/soc/fsl/fsl_easrc.c
-+++ b/sound/soc/fsl/fsl_easrc.c
-@@ -1347,6 +1347,10 @@ static void fsl_easrc_release_context(struct fsl_asrc_pair *ctx)
- 
- 	guard(spinlock_irqsave)(&easrc->lock);
- 
-+	/* Nothing to release if the context is not owned by @ctx */
-+	if (easrc->pair[ctx->index] != ctx)
-+		return;
-+
- 	fsl_easrc_release_slot(easrc, ctx->index);
- 
- 	easrc->channel_avail += ctx->channels;
-@@ -1500,6 +1504,12 @@ static int fsl_easrc_hw_params(struct snd_pcm_substream *substream,
- 	snd_pcm_format_t format = params_format(params);
+diff --git a/sound/soc/fsl/fsl_asrc_m2m.c b/sound/soc/fsl/fsl_asrc_m2m.c
+index b3f0b8c520876..9d124d2464027 100644
+--- a/sound/soc/fsl/fsl_asrc_m2m.c
++++ b/sound/soc/fsl/fsl_asrc_m2m.c
+@@ -470,6 +470,10 @@ static int fsl_asrc_m2m_comp_task_create(struct snd_compr_stream *stream,
+ 	struct dma_chan *tmp_chan;
  	int ret;
  
-+	/* hw_params() may be called again without hw_free() in between */
-+	if (ctx_priv->ctx_streams & BIT(substream->stream)) {
-+		ctx_priv->ctx_streams &= ~BIT(substream->stream);
-+		fsl_easrc_release_context(ctx);
-+	}
++	/* All tasks share the pair and DMA channels: one task at a time */
++	if (pair->dma_chan[IN])
++		return -EBUSY;
 +
- 	ret = fsl_easrc_request_context(channels, ctx);
- 	if (ret) {
- 		dev_err(dev, "failed to request context\n");
+ 	exp_info_in.ops = &fsl_asrc_m2m_dma_buf_ops;
+ 	exp_info_in.size = ASRC_M2M_BUFFER_SIZE;
+ 	exp_info_in.flags = O_RDWR;
+@@ -526,6 +530,7 @@ static int fsl_asrc_m2m_comp_task_create(struct snd_compr_stream *stream,
+ 
+ err_dma_channel_out:
+ 	dma_release_channel(pair->dma_chan[IN]);
++	pair->dma_chan[IN] = NULL;
+ err_dma_channel_in:
+ 	if (asrc->m2m_unprepare)
+ 		asrc->m2m_unprepare(pair);
+@@ -570,6 +575,8 @@ static int fsl_asrc_m2m_comp_task_free(struct snd_compr_stream *stream,
+ 		dma_release_channel(pair->dma_chan[IN]);
+ 	if (pair->dma_chan[OUT])
+ 		dma_release_channel(pair->dma_chan[OUT]);
++	pair->dma_chan[IN] = NULL;
++	pair->dma_chan[OUT] = NULL;
+ 
+ 	return 0;
+ }
 -- 
 2.53.0
 
