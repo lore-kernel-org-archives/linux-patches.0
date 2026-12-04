@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389450;
-	b=GBXBNQuUNXYbVIPf5ZiCO50FYLzGM7BU9x2yld+COnoTeiiDIhI7qfRSPWyxMmulGout
-	 aAtycYTo7xothnAw6epyb/9UKBS5ytEw7Pp//L6t165VRQl3eP5hmIh1+V21cu245N19e
-	 XIKhZQ3w0AOxbc2wA0s0iGToF83Cye6X8jjrnwJ2GNOZw5l50PREztKhqcIsP+j5uHb+Y
-	 qXjT4kpjRF5A6mpOH9EFXdljjfBEjXvalymWXuIVwgPaTOFrcvTSAUVc80aBMzxWk5GKq
-	 A8DpnBZA4ceWeic2gQ9hJim2ZWaz94+5ckgiuBsTgzcwX/hipJ4ooJJLQ0iOlgA6RgA==
+	t=1796389452;
+	b=tPY0dW6Asqm6IL7D91xqZf21QF9JK0u2LobtDcR/qblQBxOmTfMw4guFMOQ+8PEvu250
+	 wK2Y3Byw8Vl9KxL2/RGPxjbIIk3Kqq6xP45NzznWF3UN2lI0QtEEe90hlAUnA5m8afOOh
+	 50gaGoYzyxIthjRulmJUE+o/xQ5V3sHlS9nSBxktsCnLfMPOOeDnOQq3desV4YGf7BOwv
+	 3Kub+PfMMC5mzZEjPv6Ud4QPK8cX4fohkQSVAbENmYZ7BeMa0+4R/CpDtPErVWOqW0+VC
+	 pu6rzATn45iSoZKgq4u+ocXXqmQkmeVB6cpz8j2Rkzzcf+0bj3Yn75ueykyVjgzQljg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389450;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389452;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=k3xBS8fqP2RZapZdckdItlzFbaqDmnJSuMsMqDD1vQ0=;
-	b=wHNJhqQvwNhLLrhLU0Rn3wQ89sNyaZf5GrkoG9D0EX7PNr+ucMpv6mIudIeavT8KktCN
-	 OZSFTBpcw++8kalhXkBOOiOhRIDXHndCOMOufV4qxsyKXGLQ9bogPWSygQH4tUTLuqzQH
-	 DDdD0a5f8zViAaEm07pMjBqEeqHhbgrY4TX01wby8HHj+HERSZ+ATdviz/vrM0wpZtfCq
-	 iAf3U8puvrZdMLb01Rf8r2k6b1BpFmu0S60hOfkmcnNdHTkIXZ/+qtpcskly/1jyuAB50
-	 efi8by+mEn/eElG8OwC0EGe8AMusgYT+oQplnJFbI16tFrjRsCd96BIh9/Inrs1mj8Q==
+	bh=LQAQ/bFsmqagvi3c0B/u+8BoRj3eIEl4Mn9Jsb1rbYI=;
+	b=Oesw2uCxRqF2u3nEqq7uLUV/vQlFIxHX3oCtqfq7KBtCKqxpo7g4ytJiivthN8UgO5qC
+	 IneX6sIBQxCuVx+NV3pNCXQpr/qVYX6g5fHzRlsqKwmCqwgrs60chE0RSh3TIbeHMmdZa
+	 TyCT2bA46vOezIVn350f1KQFpLcE3dUok1z9oDZ76sXTSy0RdOE1Kz3LrLCg77OgydYWq
+	 4/0ysQl2k0Hj7zgxxAPBAa7DBbt/6J5Q9/ylo6+dvas/yfo5UdwioNSz+1OnM4AZYdB7K
+	 Rwhfa8UToWst1eqsBjKaY9tU7CK3mMXo7496fB/Q2D7siy1UwvYgUNwbZOuQ216kJRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=f4utae43;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JipRUZQh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 261F7606A32C;
-	Fri,  4 Dec 2026 13:04:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE7AE606A322;
+	Fri,  4 Dec 2026 13:04:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=f4utae43
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D28F1F00931;
-	Fri,  4 Dec 2026 13:04:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JipRUZQh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E25651F00933;
+	Fri,  4 Dec 2026 13:04:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796389449;
-	bh=k3xBS8fqP2RZapZdckdItlzFbaqDmnJSuMsMqDD1vQ0=;
+	s=korg; t=1796389452;
+	bh=LQAQ/bFsmqagvi3c0B/u+8BoRj3eIEl4Mn9Jsb1rbYI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=f4utae43t1011suuvmH90Tx9jA6zcApQYVgz6vScxH+JmgrzNR/cyrXE7ZY4zGu3/
-	 0MPcI3rXSZISPpPy0PS27OIuelzvSnAcTeDWw0iP9lGzLVvcTGuENF0YhdhpzXR8vF
-	 54VIDi4F1EF7HZj6j/bZy60HDrxtN3gxX4IqnMKg=
+	b=JipRUZQhz6e7UM+NFtUDCKyABqlBrpg/mEdI1Lqt/WcfzsnSGpW7ZMf8w2PW6qKLs
+	 BoFdTSTQdnGyrcs+v+Nfhn580IAzRlBCY2lsatlTqwT96Tfp7CDthntSBKZ1BXxFcH
+	 doWmR4ngSahx6HoGYUi75WR17fT9SSQPSp1dpBXU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ding Feng <dingf3ng@gmail.com>,
-	Damien Le Moal <dlemoal@kernel.org>
-Subject: [PATCH 6.1 0996/1059] zonefs: ignore RLIMIT_FSIZE above LLONG_MAX in zonefs_write_check_limits()
-Date: Fri,  4 Dec 2026 19:08:47 +0900
-Message-ID: <20261204100709.793839659@linuxfoundation.org>
+	Daejun Park <daejun7.park@samsung.com>,
+	Christoph Hellwig <hch@lst.de>,
+	Carlos Maiolino <cem@kernel.org>
+Subject: [PATCH 6.1 0997/1059] xfs: break layouts before swapping extents
+Date: Fri,  4 Dec 2026 19:08:48 +0900
+Message-ID: <20261204100709.818959899@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -67,50 +68,52 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ding Feng <dingf3ng@gmail.com>
+From: Daejun Park <daejun7.park@samsung.com>
 
-commit fb5289b697c965581104bafdd875b969a1db3e79 upstream.
+commit 0d8026c7ac0c79a8ebe2942a3c3114c06aced734 upstream.
 
-zonefs_write_check_limits() follows generic_write_check_limits() and
-has the same problem: it stores rlimit(RLIMIT_FSIZE), an unsigned long,
-in a loff_t, so a soft limit between 2^63 and RLIM_INFINITY is negative
-and every write fails with -EFBIG and raises SIGXFSZ.
+XFS_IOC_SWAPEXT does not break pNFS layouts. A client can keep writing
+to blocks that the swap moved to the temporary file. xfs_fsr frees
+those blocks when it closes that file. The writes then land in whatever
+reuses them.
 
-Keep the limit unsigned and apply it only when it is at most LLONG_MAX,
-as the generic helper now does.
+Lock with xfs_ilock2_io_mmap(), as the exchange-range ioctls do.
 
-Fixes: ebfd68cd0c1e ("zonefs: Fix O_APPEND async write handling")
+Fixes: 781355c6e5ae ("xfs: recall pNFS layouts on conflicting access")
 Cc: stable@vger.kernel.org
-Assisted-by: Claude:claude-opus-5-5 Frama-C
-Signed-off-by: Ding Feng <dingf3ng@gmail.com>
-Signed-off-by: Damien Le Moal <dlemoal@kernel.org>
+Signed-off-by: Daejun Park <daejun7.park@samsung.com>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Carlos Maiolino <cem@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/zonefs/file.c |    9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ fs/xfs/xfs_bmap_util.c |   10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
---- a/fs/zonefs/file.c
-+++ b/fs/zonefs/file.c
-@@ -474,15 +474,16 @@ static loff_t zonefs_write_check_limits(
- {
- 	struct inode *inode = file_inode(file);
- 	struct zonefs_zone *z = zonefs_inode_zone(inode);
--	loff_t limit = rlimit(RLIMIT_FSIZE);
-+	u64 limit = rlimit(RLIMIT_FSIZE);
- 	loff_t max_size = z->z_capacity;
+--- a/fs/xfs/xfs_bmap_util.c
++++ b/fs/xfs/xfs_bmap_util.c
+@@ -1672,9 +1672,9 @@ xfs_swap_extents(
+ 	 * page cache safely. Once we have done this we can take the ilocks and
+ 	 * do the rest of the checks.
+ 	 */
+-	lock_two_nondirectories(VFS_I(ip), VFS_I(tip));
+-	filemap_invalidate_lock_two(VFS_I(ip)->i_mapping,
+-				    VFS_I(tip)->i_mapping);
++	error = xfs_ilock2_io_mmap(ip, tip);
++	if (error)
++		return error;
  
--	if (limit != RLIM_INFINITY) {
--		if (pos >= limit) {
-+	/* No file position reaches a limit above LLONG_MAX. */
-+	if (limit != RLIM_INFINITY && limit <= LLONG_MAX) {
-+		if (pos >= (loff_t)limit) {
- 			send_sig(SIGXFSZ, current, 0);
- 			return -EFBIG;
- 		}
--		count = min(count, limit - pos);
-+		count = min(count, (loff_t)limit - pos);
- 	}
+ 	/* Verify that both files have the same format */
+ 	if ((VFS_I(ip)->i_mode & S_IFMT) != (VFS_I(tip)->i_mode & S_IFMT)) {
+@@ -1868,9 +1868,7 @@ out_unlock_ilock:
+ 	xfs_iunlock(ip, XFS_ILOCK_EXCL);
+ 	xfs_iunlock(tip, XFS_ILOCK_EXCL);
+ out_unlock:
+-	filemap_invalidate_unlock_two(VFS_I(ip)->i_mapping,
+-				      VFS_I(tip)->i_mapping);
+-	unlock_two_nondirectories(VFS_I(ip), VFS_I(tip));
++	xfs_iunlock2_io_mmap(ip, tip);
+ 	return error;
  
- 	if (!(file->f_flags & O_LARGEFILE))
+ out_trans_cancel:
 
 
