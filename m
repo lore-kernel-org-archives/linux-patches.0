@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388291;
-	b=eeBZdLB5DXcpW0Ebv59ymwb1cFiii8MtYmG+XBit58c5mmXKzclbjOqhGvPOjxL0Gz7R
-	 /7Ylk0VqAenAryCv+VqeVuFOovJKWMrdCjPbua1OgfjV8SJQ/s4u+W2xorDOoS+L8qfJj
-	 IPdd/o8Vbra/P+xMcR3y9nFb74gaXOmZFeuNPfawXdpbOSOZfQMZRon4SsCGJNg0lbU84
-	 Xrt+z8BWco5KYBVUpaMUf/HnvPtzKyp35e09m1DESjR3KLR8oRRaZNpgkx4wPMKd0eJZu
-	 CBZ0KDoU/KHdM+ROpmIauCzVmDY0LRW8MiKIWZ5Or0n49entM6WdhOE9C+xWhOzvBVA==
+	t=1796388295;
+	b=NW/x3vC7eo4Pew2gJwscyzUo0/Ws2XQhL0b9nobV5sNGAu58XOHsHsSmPxHsvUVJ5TZT
+	 KjDeuB72YONnimsAOY5IBk+Ul3y3V6/v4268dNJcBupsG4W6LOB/88RhgMJ+SshGVsweu
+	 J4XS3FECva/rJurQkD7VtbfE9vl8Hh4mr9w36Gs2hrXmE0Zi2CFcBY08IOp1cUCn8pdxn
+	 fIQc/otujPEQeZyVnnAQYCWdSiIkdPIpBR1tZ3cyAGcHbyvu1r3VysLCItUrzckp71z/V
+	 s0CBhRRapBXNRKndMrg3of9xPr2SgODw86Db0FdvU4gZBgJW2vTm7O6ZcoaqhF/z6OA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388291;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388295;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=BQH+l53i1ioFWG1M8GIaEBBTRrEGwPjyFPpxzkkkxMw=;
-	b=vee0GjVyurUuWseecNqKOIZjI33MutYk4lw0YUIBXFpn/jV0H4WKxM3B0DHAeqvd3xMd
-	 Sj0ic8mpFWqEHASifT2fsBG4I98XVufJggcxdDLTB9Oe6HBk6be03esVxqUhO9jVpD3rf
-	 boL0b59+iGONhtz6MiDGEThXTeu4BLlAMDVxZdqrqvcNnD+54B4QAei5mi85UAPd09jC8
-	 yHBXJTxBI2ViNxCVv+kCjQ736ZcQy3STt0zemasSvLLZTI5fHHr59QvsmH2+22pZuNmvV
-	 xsLtL8c0N8P5nNOhO8+bxOAQ4BlIv7xjLjZi/+MrKxhj79nUiqmnNQhovIMU8OAuJIw==
+	bh=slqoWOBp+maqpamQTEylj+0ULIW8ItatKiqD2oC8xFs=;
+	b=GJQrNXASu62206au/PRZvskhTzcwOkXqgnjWmpsuRIxZ5a8G9lhRwKZ3eSoyzhQWkqpF
+	 LDZ6gVj0/Kii8C9q6V3YNCRRbJNmmEkHa+jv1BKZ/D7pQXCljs2EZguyXf+KAMXnBOYWG
+	 HbDB+ASj69W4aUsC70CD0woO7WER77bbJjHjXQGR2c8+2ygPeRXcCNAJnMDDAZ7FCS+/C
+	 osdIkgNESVBHRT3U0MCWqiQMJ7/P4thp5b/JEqTpK6l/+d7LBq2SdMw4Cts52QeN+NwwS
+	 BhaViDECcQzeahbmWHSQwJ/pGF03IcLGJc/O5wIz9Om5d2lSykG+f2SAfi8NjSTQngQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jHTgFWo5;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="0lg+/Jit";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78458606A339;
-	Fri,  4 Dec 2026 12:44:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0D0F606A680;
+	Fri,  4 Dec 2026 12:44:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jHTgFWo5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5C831F00939;
-	Fri,  4 Dec 2026 12:44:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0lg+/Jit
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 543B41F000C2;
+	Fri,  4 Dec 2026 12:44:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388291;
-	bh=BQH+l53i1ioFWG1M8GIaEBBTRrEGwPjyFPpxzkkkxMw=;
+	s=korg; t=1796388294;
+	bh=slqoWOBp+maqpamQTEylj+0ULIW8ItatKiqD2oC8xFs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jHTgFWo59zLonQtUvZclgclxc10ZqMV6CS+txc7PeQGWSt9bCwi8uu80gq0O/8p36
-	 oKizSaH4t1Gss2LeWNxlSI5qQflwiS38Tf3O6vrRKLwm93A/2/3SW+Q2aMWoAM6cBz
-	 uppgBQNXDcnIgumV9dNT2ILSNXuBFIXASZHWyD58=
+	b=0lg+/Jit63J/i439tMJ8G9thBxG+7INDbQfkX0SQ2nvT+Ta/UZoBxSf6KC+RPflAM
+	 kuo6l3IW+xS3BKqNTnQo3RgH5RkxBHf5hdFCwaY2L7Xk5vd9Xrd/w1ChPuZ3VbVPRF
+	 v8AopBoTAYwkO9YiFJ7XVRIcM1Y4jItqIAx69VfE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	syzbot+a2626a25eb2595e3ec3c@syzkaller.appspotmail.com,
-	Edward Adam Davis <eadavis@sina.com>,
+	syzbot+4b232570d625662eaab4@syzkaller.appspotmail.com,
+	Zhao Feng <zhaofeng2@cmss.chinamobile.com>,
 	Mikulas Patocka <mpatocka@redhat.com>
-Subject: [PATCH 6.1 0559/1059] dm cache: reject kcopyd client destory if it setup failed
-Date: Fri,  4 Dec 2026 19:01:30 +0900
-Message-ID: <20261204100658.657749429@linuxfoundation.org>
+Subject: [PATCH 6.1 0560/1059] dm crypt: fix use of uninitialized percpu_counter in ctr error path
+Date: Fri,  4 Dec 2026 19:01:31 +0900
+Message-ID: <20261204100658.682396000@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,49 +68,67 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Edward Adam Davis <eadavis@sina.com>
+From: Zhao Feng <zhaofeng2@cmss.chinamobile.com>
 
-commit 8b97b168eb4d3affcf23d2980a0c3f35ed9262e2 upstream.
+commit 8ba1ade3e6b595b9091040feaa3341d7e45ba95d upstream.
 
-The value of cache->copier is -EINTR when failed to create a rescuer
-kthread for wq kcopyd, in cache_create(), the code jumps directly to
-__destroy(cache), it merely performs a simple check to see whether copier
-is NULL, potentially hitting:
+If percpu_counter_init() fails in crypt_ctr() (e.g. when the
+underlying percpu allocation fails under memory pressure or fault
+injection), the error path jumps to "bad", which calls
+crypt_dtr().  crypt_dtr() then evaluates
+WARN_ON(percpu_counter_sum(&cc->n_allocated_pages) != 0) and calls
+percpu_counter_destroy() on a counter that was never initialized,
+because __percpu_counter_init_many() returns -ENOMEM before
+calling raw_spin_lock_init() on fbc->lock.
 
-BUG: KASAN: null-ptr-deref in dm_kcopyd_client_destroy+0xae/0x480 drivers/md/dm-kcopyd.c:980
-Read of size 4 at addr 0000000000000174 by task syz.2.19/6560
-Call Trace:
- dm_kcopyd_client_destroy+0xae/0x480 drivers/md/dm-kcopyd.c:980
- __destroy+0x172/0x2f0 drivers/md/dm-cache-target.c:1973
- cache_create drivers/md/dm-cache-target.c:2604 [inline]
- cache_ctr+0x1674/0x2bf0 drivers/md/dm-cache-target.c:2649
- dm_table_add_target+0x58d/0xc70 drivers/md/dm-table.c:749
- populate_table drivers/md/dm-ioctl.c:1602 [inline]
- table_load+0x325/0x8a0 drivers/md/dm-ioctl.c:1645
- ctl_ioctl drivers/md/dm-ioctl.c:2221 [inline]
+With lockdep enabled this triggers "INFO: trying to register
+non-static key" in __percpu_counter_sum(), as reported by syzbot.
+The console additionally shows "crypt: Unknown error (-ENOMEM)"
+because this failure path sets no ti->error.
 
-Set copier to NULL to avoid destroying a invalid kcopy client.
+Move percpu_counter_init() to right after the allocation of cc,
+before ti->private is set and before any "goto bad" can happen.
+On failure, set ti->error and free cc directly, so that
+crypt_dtr() is only ever called with an initialized counter.
 
+Reported-by: syzbot+4b232570d625662eaab4@syzkaller.appspotmail.com
+Closes: https://syzbot.org/bug?extid=4b232570d625662eaab4
+Fixes: 5059353df86e ("dm crypt: limit the number of allocated pages")
 Cc: stable@vger.kernel.org
-Fixes: c6b4fcbad044 ("dm: add cache target")
-Reported-by: syzbot+a2626a25eb2595e3ec3c@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=a2626a25eb2595e3ec3c
-Signed-off-by: Edward Adam Davis <eadavis@sina.com>
+Signed-off-by: Zhao Feng <zhaofeng2@cmss.chinamobile.com>
 Signed-off-by: Mikulas Patocka <mpatocka@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/md/dm-cache-target.c |    1 +
- 1 file changed, 1 insertion(+)
+ drivers/md/dm-crypt.c |   12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
---- a/drivers/md/dm-cache-target.c
-+++ b/drivers/md/dm-cache-target.c
-@@ -2552,6 +2552,7 @@ static int cache_create(struct cache_arg
- 	if (IS_ERR(cache->copier)) {
- 		*error = "could not create kcopyd client";
- 		r = PTR_ERR(cache->copier);
-+		cache->copier = NULL;
- 		goto bad;
+--- a/drivers/md/dm-crypt.c
++++ b/drivers/md/dm-crypt.c
+@@ -3218,6 +3218,14 @@ static int crypt_ctr(struct dm_target *t
+ 		ti->error = "Cannot allocate encryption context";
+ 		return -ENOMEM;
  	}
++
++	ret = percpu_counter_init(&cc->n_allocated_pages, 0, GFP_KERNEL);
++	if (ret < 0) {
++		ti->error = "Cannot initialize page counter";
++		kfree_sensitive(cc);
++		return ret;
++	}
++
+ 	cc->key_size = key_size;
+ 	cc->sector_size = (1 << SECTOR_SHIFT);
+ 	cc->sector_shift = 0;
+@@ -3229,10 +3237,6 @@ static int crypt_ctr(struct dm_target *t
+ 	crypt_calculate_pages_per_client();
+ 	spin_unlock(&dm_crypt_clients_lock);
  
+-	ret = percpu_counter_init(&cc->n_allocated_pages, 0, GFP_KERNEL);
+-	if (ret < 0)
+-		goto bad;
+-
+ 	/* Optional parameters need to be read before cipher constructor */
+ 	if (argc > 5) {
+ 		ret = crypt_ctr_optional(ti, argc - 5, &argv[5]);
 
 
