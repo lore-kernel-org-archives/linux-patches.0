@@ -1,51 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382136;
-	b=PJ9Id9MqGCoAZm9itbTrEO4dasO1MiRgpUoF3YudbGwRk1x/Fe/urBQ2Thy9ah3jmcYp
-	 OhU1LnkjC5ZdrTPBUPNFrvPeV1dEuw/k8s6NDsyVbAu8UxQzbZut8Y3uhwizITrAPVovm
-	 y0/UH+VstmCneJx5pxcOxADROfSxsa0DB0stHv40k2ev3/60mUOqF9OlEP76mxeoQuTsn
-	 f0XaFNwGUIemEidnJ++g/vaR6EUynAdnLtskg/3TJtgOZXsVRvn+TI/Fv17ME663xuQz5
-	 Nk+lB0fOQun1i2+ltY5DU4kjeJRCebLTh7cD3u7TxoUFLLkxMZ2CddnTJCnJFmpyVFQ==
+	t=1796382138;
+	b=WumCk/qn8351tz5zak4fTz5HlnSVSN3RQlkQn8f+0S/eRMOkduzACOeVVgJEsLDMlf9m
+	 W0ZTrZg1TxwBHyXbh6HVjCehz99XK3kDAMyALxTKRUHEUh9vn1phSVG/0dHkd8SOQmRJX
+	 VaeNYOdisMJPgHZOkBuxRQJHhlNw9wmcjcNjou3BnPUlJaFQyTlGtpkizl9khaqdO1s0o
+	 MoHZK0RNCrsMYAKHhheEt/dPBDUM5r1GDGAqrtS83yn+f0VnYPQ/U7oxT4MDIyjG+xS/N
+	 ndW/VqUX6m4zSii1ubG3Xj/gyNMyWqhitf4Cqhqqyc4mVNkzXcfWcuK8TvkdYrudzcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382136;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382138;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=6ZymyVjwhok3GjupCqdFfH0QxrswpMH8TlhB4e+JKUs=;
-	b=julUUHjRvdnPn2OjWH6jXFpkiljfqFcc1jtQjZvdQg8/h+kHRf62U5jt/f0LyTvWb8BQ
-	 aC8zT7//yqGjIPHxQLBHVJq5vUxgrOuJqXocVO2Ld2vQdqExoRTKKk4/SnmlUaYM8muHa
-	 97of7X6V8j/ymOGtaxEoErwElvddizM+kKlszaE+VxD6O9Q9/GJV1x0wlSHXkF6lnssox
-	 bkD1jVHskoTV0JWhBHaA8mxCRuk/HyajjiJA8eQ2PzEsSjXcRWSPP2gLLJLEVmKlZ9Hs3
-	 WZP5F9vFKjLIJLPrRAjrhMuOd1fkjlUrzfw8VENgIEyYDuJQxjEmlqtY/EWzvrTquIg==
+	bh=DENUkHwffjsvbiwC7Frw+Vn7mrFK9IWiOJu+XmVFeog=;
+	b=wxGC1U6TMRcbMi88naJfHINJuhuO45bRbl29yV4wpZ473XnpsYGHeO6hEhvmBwPlIYJQ
+	 MV/qXhcRC79s8mfQjDddZzzujZ2ir2GXmJYIrHt079n3mOp4bxLJ/dHMwP2SL7rAiO5fE
+	 fvHf0Hqv4g890FtwnZFWC9Ku46HeqiacjsrqgTs0ASlMOOQXGHrn11t9AJQ0dLGErMcHx
+	 tgw9BEhipvKMHMxlOwogxxbfZi2qJ67JcTVLCymNIVPJ1hlPunsEsVQkWmrjZlXsBxPkn
+	 XSChrcoucKCUr0ywpUpYBLnPLdSbd+IKJgxbSnu4pDKw5s5dR0VRvDOPwqvRqJ915Fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="ftEkDD/M";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pRl6OSyd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 668D6606A32C;
-	Fri,  4 Dec 2026 11:02:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 931C5606A322;
+	Fri,  4 Dec 2026 11:02:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ftEkDD/M
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D39A21F000C2;
-	Fri,  4 Dec 2026 11:02:15 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pRl6OSyd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 110F01F000C2;
+	Fri,  4 Dec 2026 11:02:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382136;
-	bh=6ZymyVjwhok3GjupCqdFfH0QxrswpMH8TlhB4e+JKUs=;
+	s=korg; t=1796382138;
+	bh=DENUkHwffjsvbiwC7Frw+Vn7mrFK9IWiOJu+XmVFeog=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ftEkDD/M8HMM2a6GNj12FW63S6+mkLxgxNC2GnTS/W3Cr1ZISVbJadjjyRGAIvc/p
-	 dq5/A9Q3+ytFD0P0vFX6akTMhN8rUoeZqQv456359uyVAOwOC9GrtK2afZo8XlUa7R
-	 QwgaDF23odjnC/X1y5T66rAhDCSdlL4Oczf9AXU0=
+	b=pRl6OSydh2tK/rjYkHkJwu6e3azFQZUePSM/zf96vMklUncTAhgkShrWle7EeeIGK
+	 6D4OPztdMUy2vglGBXhID4S3nnGtaolOYAC02LUsVNszSgZbhqYR4o1rX4nOG+adcY
+	 dqOXK9QKSKRmHQCa2/6zGPNCkY9glb5uB564i7vw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alexei Starovoitov <ast@kernel.org>,
+	Shravya KN <shravya.k-n@broadcom.com>,
+	Pavan Chebbi <pavan.chebbi@broadcom.com>,
+	Simon Horman <horms@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 317/703] bpf: Fail loads from a network header that was not set
-Date: Fri,  4 Dec 2026 19:03:36 +0900
-Message-ID: <20261204100636.210757924@linuxfoundation.org>
+Subject: [PATCH 6.18 326/703] tg3: Fix heap overflow in unbuffered NVRAM write path
+Date: Fri,  4 Dec 2026 19:03:45 +0900
+Message-ID: <20261204100636.457219897@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -67,86 +70,83 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Alexei Starovoitov <ast@kernel.org>
+From: Shravya KN <shravya.k-n@broadcom.com>
 
-[ Upstream commit 766907cdaeefb57faddc5d09a49bdd4ce20a6272 ]
+[ Upstream commit 0323a427052447e2c41c650fc98a6c04bf417e5d ]
 
-skb->network_header is 0 until something sets it. Loads at SKF_NET_OFF
-and bpf_skb_load_bytes_relative() start at skb->head then, and read
-headroom that nobody has written. qrtr and AF_XDP in copy mode make such
-skbs.
+tg3_nvram_write_block_unbuffered() reads a whole NVRAM page into a
+buffer of pagesize bytes, copies the caller's data into it at page_off,
+and writes the page back.  The copy size was clamped to pagesize rather
+than to the room left in the page, pagesize - page_off, so a write at an
+offset that is not page aligned, as ETHTOOL_SEEPROM allows, copies past
+the end of the buffer and corrupts the kernel heap.
 
-Fail the load, like for the MAC header. A network header at skb->head
-counts as set when skb->data or the MAC header is there too. CAN and
-6LoWPAN make such skbs.
+Clamp size to pagesize - page_off.  Also advance buf by size on each
+iteration.  Without this, a write that spans more than one page
+programmed every page after the first with the data of the first page,
+and a write that did not start on a page boundary lost the tail of the
+data without reporting an error.
 
-Fixes: 2e07fa9cd3ba ("[SK_BUFF]: Use offsets for skb->{mac,network,transport}_header on 64bit architectures")
-Fixes: 0f5d82f187e1 ("net/filter: Permit reading NET in load_bytes_relative when MAC not set")
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261125032938.670542-40-alexei.starovoitov@gmail.com
+Reject an nvram_pagesize that is smaller than 4 or not a power of two.
+The page mask is pagesize - 1, which is only a valid mask for a power
+of two.  A page size of 0, which tg3_get_nvram_info() leaves unset for
+an unhandled flash vendor, also made the loop issue erase commands at
+address 0 forever with the rtnl and NVRAM locks held.  ethtool -E now
+fails with -EINVAL in these cases.
+
+This was found by an AI code review scan.  It has not been observed on
+hardware, but it can be reached with ethtool -E on devices with
+unbuffered flash.
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Signed-off-by: Shravya KN <shravya.k-n@broadcom.com>
+Signed-off-by: Pavan Chebbi <pavan.chebbi@broadcom.com>
+Reviewed-by: Simon Horman <horms@kernel.org>
+Link: https://patch.msgid.link/20261118105408.1076095-4-pavan.chebbi@broadcom.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/linux/filter.h | 9 +++++++++
- kernel/bpf/core.c      | 2 ++
- net/core/filter.c      | 5 ++++-
- 3 files changed, 15 insertions(+), 1 deletion(-)
+ drivers/net/ethernet/broadcom/tg3.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/include/linux/filter.h b/include/linux/filter.h
-index 59a029db56059..623092e20305e 100644
---- a/include/linux/filter.h
-+++ b/include/linux/filter.h
-@@ -976,6 +976,15 @@ static inline void bpf_restore_data_end(
- 	cb->data_end = saved_data_end;
- }
+diff --git a/drivers/net/ethernet/broadcom/tg3.c b/drivers/net/ethernet/broadcom/tg3.c
+index 2075d9eb8f367..f3cdf081c8ab2 100644
+--- a/drivers/net/ethernet/broadcom/tg3.c
++++ b/drivers/net/ethernet/broadcom/tg3.c
+@@ -56,6 +56,7 @@
+ #include <linux/hwmon-sysfs.h>
+ #include <linux/crc32.h>
+ #include <linux/dmi.h>
++#include <linux/log2.h>
  
-+/*
-+ * If nothing has set the header, it points to headroom that was not written.
-+ * The packet starts at skb->head when skb->data or the MAC header is there.
-+ */
-+static inline bool bpf_skb_has_network_header(const struct sk_buff *skb)
-+{
-+	return skb->network_header || !skb->mac_header || !skb_headroom(skb);
-+}
+ #include <net/checksum.h>
+ #include <net/gso.h>
+@@ -3379,6 +3380,9 @@ static int tg3_nvram_write_block_unbuffered(struct tg3 *tp, u32 offset, u32 len,
+ 	u32 nvram_cmd;
+ 	u8 *tmp;
+ 
++	if (pagesize < 4 || !is_power_of_2(pagesize))
++		return -EINVAL;
 +
- static inline u8 *bpf_skb_cb(const struct sk_buff *skb)
- {
- 	/* eBPF programs may read/write skb->cb[] area to transfer meta
-diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
-index 14d468049b6c2..f6caaa1014e3e 100644
---- a/kernel/bpf/core.c
-+++ b/kernel/bpf/core.c
-@@ -80,6 +80,8 @@ void *bpf_internal_load_pointer_neg_helper(const struct sk_buff *skb, int k, uns
- 	u8 *ptr = NULL;
+ 	tmp = kmalloc(pagesize, GFP_KERNEL);
+ 	if (tmp == NULL)
+ 		return -ENOMEM;
+@@ -3399,13 +3403,14 @@ static int tg3_nvram_write_block_unbuffered(struct tg3 *tp, u32 offset, u32 len,
+ 			break;
  
- 	if (k >= SKF_NET_OFF) {
-+		if (unlikely(!bpf_skb_has_network_header(skb)))
-+			return NULL;
- 		ptr = skb_network_header(skb) + k - SKF_NET_OFF;
- 	} else if (k >= SKF_LL_OFF) {
- 		if (unlikely(!skb_mac_header_was_set(skb)))
-diff --git a/net/core/filter.c b/net/core/filter.c
-index 3f5a9831e7ca4..e0a280cec411d 100644
---- a/net/core/filter.c
-+++ b/net/core/filter.c
-@@ -233,7 +233,8 @@ static int bpf_skb_load_helper_convert_offset(const struct sk_buff *skb, int off
- 		return offset;
+ 		page_off = offset & pagemask;
+-		size = pagesize;
++		size = pagesize - page_off;
+ 		if (len < size)
+ 			size = len;
  
- 	if (offset >= SKF_NET_OFF)
--		return offset - SKF_NET_OFF + skb_network_offset(skb);
-+		return bpf_skb_has_network_header(skb) ?
-+		       offset - SKF_NET_OFF + skb_network_offset(skb) : INT_MIN;
+ 		len -= size;
  
- 	if (offset >= SKF_LL_OFF && skb_mac_header_was_set(skb))
- 		return offset - SKF_LL_OFF + skb_mac_offset(skb);
-@@ -1864,6 +1865,8 @@ BPF_CALL_5(bpf_skb_load_bytes_relative, const struct sk_buff *, skb,
- 		start = skb_mac_header(skb);
- 		break;
- 	case BPF_HDR_START_NET:
-+		if (unlikely(!bpf_skb_has_network_header(skb)))
-+			goto err_clear;
- 		start = skb_network_header(skb);
- 		break;
- 	default:
+ 		memcpy(tmp + page_off, buf, size);
++		buf += size;
+ 
+ 		offset = offset + (pagesize - page_off);
+ 
 -- 
 2.53.0
 
