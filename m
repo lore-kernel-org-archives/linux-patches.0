@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382239;
-	b=CpiHW5yzc9ceibRlJJErSzEeApNJGcMDwD3UlWYJbHyOTcrKsVThfFKdd4Fb2p5KolD1
-	 zC6HKGh9vACK6KwYlXjE5F6FHjYxvxPKL7pIWn7wPE3XLHSmca5/Z9jKZd+ftRIDonJKI
-	 p6kF6dDfdVS/MIKgrBqO39+sUdh7EFAEJf/vFAR8wt1pSmjV6T6cktOwuR2zfTckZ6Oup
-	 cN7qJ6efXJKllYhbh9hiKGYppueh7F4pu8JWnymGm44noVbcZMnIaSRE70UbKSqtUci37
-	 IORpgQOKn6sG3+w3vewJdfKeAOfmXhfdac2q0E00vOnVi+OBAdINoBjOoI1YqQwDoJA==
+	t=1796382241;
+	b=HeRBI3v62m6Rxq2YFPd5HVR6PfhQLw3Y/5OZy2sG8GPgxEdh6wIiBdkztKk+hCNgSMLO
+	 uW2mKAGmZPOl25DF9XDBQP1dmO9AAE6BW70i+UfZXDTJk5cuXJXwVN5FxyU1FSj5YzcCM
+	 YyTArppewSMtfYngEecdxcgEheuTECIIkBrHi0Oaiigs0IavhwSrT/FtK5WAnPyGQXTby
+	 Lvtxeb5/PuxObXfaxCq4bDz46xO6OmjZdE6fDfnAmnB5dHLvV9JaeXoEIjLFXx1QWtXX+
+	 fHUCHe4yA51196mZd7mFeLV5oxgUC/hm/FsOnEyUXLCe0sw3/h4febIgaHLat5RjRog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382239;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382241;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=FqVZoKIbyFnr3/fsT7kRmrxI9J057BcAeNItxv6corE=;
-	b=Vx3NMAuqBi+jk9HpSmydWL+CWwsBhshaALxnKzGmSw+dFSVy966Rz6JRb+mTj/IuYZAh
-	 kfapd8leE7qlJsdjeXzmCmprqNFC2uTzAGRX4b4fwFUimojrfQSQCJL8uBEY/XxDHakjo
-	 qRd/C6uPCRlZq/qHQPjwRtMn19H969yyuB2vZg8QUhFd+ExI1t1fpxdfwkOYIRTITIxaW
-	 1+B5qOG1Y5gbw+ZBtTGGVtAYrcs6YndYhQnlFP13wr2DPbP44Rpo9W3byFLf8SEbaca8c
-	 v5aZT4Hxh4SZEX8H+pmAco+OFTbBfxY6ImzrVkeVkLP23zsl0vOEVxf+ZDDN8rTq9xQ==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=gBFmcexsUEMV4T3vfyS5wnEOADCQxsh5I1XD1FvpHO8=;
+	b=tEg1R4aaNTE+AEkeenBDzTIUHt5aYxO+rf3cmAfhcNNlOt0CVdKGy6AkjsmY6D+W3GyO
+	 CIuPoXKPpU0vIJet1ERrlSOvHOE9Po+uvhPuv1ya5SpJUlPJhamlhAbwKU5vK/7bSaiKv
+	 v7wzP22CfKJ8dRtTsrriWLueWHROyZqR5nkP5ejRJgGh/TjjqY16P2VNdeWKushBAv4KH
+	 OAyMF7Jyc5y/MK75kpb6AAQCiXsqo9EXETi5lQ0qfxGb2zOfwG67Im0PaSn3vVamjSfGZ
+	 Sgup8M80jLYtjvJnAy1E2MgXZ2fzvnLaeii35K+VKE0qb9LlxdNzqjUK8XIlRl2oB6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="FesQJ/aQ";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UIlXQ9+p;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42F7F606A322;
-	Fri,  4 Dec 2026 11:03:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96F49606A322;
+	Fri,  4 Dec 2026 11:04:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FesQJ/aQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AFA081F000CE;
-	Fri,  4 Dec 2026 11:03:58 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UIlXQ9+p
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B2F01F000CE;
+	Fri,  4 Dec 2026 11:04:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382239;
-	bh=FqVZoKIbyFnr3/fsT7kRmrxI9J057BcAeNItxv6corE=;
+	s=korg; t=1796382241;
+	bh=gBFmcexsUEMV4T3vfyS5wnEOADCQxsh5I1XD1FvpHO8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FesQJ/aQ5Nz+1nLvJy9+VXAiifR5BDqztojXuTmiR82nrVCGj3benDH/uVSdmjoNa
-	 L5Q0xG0cTCqu/vuKeR7ZEdTlRbVN7vTIoThdBa0i45h+F9xncXyvKzN9oehM51Ln4R
-	 /OBYkmVtgblHoUfmC3AtVCOXSww3JI29SikPBCcY=
+	b=UIlXQ9+pHGkyfbjkEkKBfC2hxJ/uuVbFL8wTP+5ds5vFVotRKD4hQHOgC0SX8zwqI
+	 DM507Tql8eMb0jEwGO3RtS2HjSXdVVdsG6BsaVLHX4R1/XhomH5Z/Mb7fDTgf5UYyu
+	 0imNAnQtGAydLkHpJ7Gp3T2Hyhvc5hxtOikoqBqc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	David Francis <David.Francis@amd.com>,
-	Felix Kuehling <felix.kuehling@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>
-Subject: [PATCH 6.18 361/703] drm/amdkfd: Acquire cwsr buffer during CRIU resume
-Date: Fri,  4 Dec 2026 19:04:20 +0900
-Message-ID: <20261204100637.415569977@linuxfoundation.org>
+	Iago Toral Quiroga <itoral@igalia.com>,
+	=?UTF-8?q?Ma=C3=ADra=20Canal?= <mcanal@igalia.com>
+Subject: [PATCH 6.18 370/703] drm/vc4: Drop BO usecnt before releasing the old FB
+Date: Fri,  4 Dec 2026 19:04:29 +0900
+Message-ID: <20261204100637.650017053@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -62,126 +61,154 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: David Francis <David.Francis@amd.com>
+From: Maíra Canal <mcanal@igalia.com>
 
-commit 86aa8332ab2b2296cda98cde189e2ec539c4e1b3 upstream.
+commit 43b85636ea0d33152bf16816b7601e785723596d upstream.
 
-In normal kfd queue create, a reference to the cwsr svm range
-is acquired so that this buffer is not freed from underneath the
-queue. We weren't doing that.
+The async page flip completion drops the old FB reference before
+decrementing its BO usecnt. If that was the last reference, the BO is
+already freed or recycled into the BO cache when vc4_bo_dec_usecnt()
+runs, leading to a use-after-free or a refcount underflow. For example,
+while running glmark2-es2-drm in the Raspberry Pi 3, the following
+warning appears:
 
-After svm ranges are restored in RESUME phase of CRIU, go through
-all the queues and acquire a reference to the cwsr.
+[  459.078834] ------------[ cut here ]------------
+[  459.078855] refcount_t: underflow; use-after-free.
+[  459.078952] WARNING: lib/refcount.c:96 at refcount_dec_not_one+0xa0/0xa8, CPU#0: swapper/0/0
+<snip>
+[  459.079316] Call trace:
+[  459.079323]  refcount_dec_not_one+0xa0/0xa8 (P)
+[  459.079335]  vc4_bo_dec_usecnt+0x30/0x118 [vc4]
+[  459.079371]  vc4_async_page_flip_complete_with_cleanup+0xa0/0xc4 [vc4]
+[  459.079395]  dma_fence_signal_timestamp_locked+0xb0/0x12c
+[  459.079408]  dma_fence_signal+0x3c/0x6c
+[  459.079416]  vc4_irq_render_job_done+0x24/0xbc [vc4]
+[  459.079440]  vc4_irq+0x120/0x138 [vc4]
 
-Signed-off-by: David Francis <David.Francis@amd.com>
-Reviewed-by: Felix Kuehling <felix.kuehling@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 5a00bdd267a5d87307f9aaddabf550f2410c9d40)
+This could happen when userspace removes the old FB and closes its GEM
+handle while the flip is still pending.
+
+Decrement the BO usecnt before releasing the old FB reference. Do this
+by unifying the two fence callbacks and only decrementing the BO usecnt
+in VC4_GEN_4.
+
 Cc: stable@vger.kernel.org
+Fixes: 4d12c36fb73b ("drm/vc4: crtc: Move the BO handling out of common page-flip callback")
+Reviewed-by: Iago Toral Quiroga <itoral@igalia.com>
+Link: https://patch.msgid.link/20261114-vc4-async-flip-fixes-v2-1-d33cbe99ed5d@igalia.com
+Signed-off-by: Maíra Canal <mcanal@igalia.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/amd/amdkfd/kfd_chardev.c               |    2 +
- drivers/gpu/drm/amd/amdkfd/kfd_priv.h                  |    3 +
- drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c |   32 +++++++++++++++++
- drivers/gpu/drm/amd/amdkfd/kfd_queue.c                 |    4 +-
- 4 files changed, 39 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/vc4/vc4_crtc.c |   60 ++++++++++++++---------------------------
+ 1 file changed, 21 insertions(+), 39 deletions(-)
 
---- a/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
-@@ -2690,6 +2690,8 @@ static int criu_resume(struct file *file
- 		goto exit;
+--- a/drivers/gpu/drm/vc4/vc4_crtc.c
++++ b/drivers/gpu/drm/vc4/vc4_crtc.c
+@@ -895,6 +895,7 @@ vc4_async_page_flip_complete(struct vc4_
+ {
+ 	struct drm_crtc *crtc = flip_state->crtc;
+ 	struct drm_device *dev = crtc->dev;
++	struct vc4_dev *vc4 = to_vc4_dev(dev);
+ 	struct drm_plane *plane = crtc->primary;
+ 
+ 	vc4_plane_async_set_fb(plane, flip_state->fb);
+@@ -909,39 +910,27 @@ vc4_async_page_flip_complete(struct vc4_
+ 	drm_crtc_vblank_put(crtc);
+ 	drm_framebuffer_put(flip_state->fb);
+ 
+-	if (flip_state->old_fb)
+-		drm_framebuffer_put(flip_state->old_fb);
+-
+-	kfree(flip_state);
+-}
++	if (flip_state->old_fb) {
++		/*
++		 * Decrement the BO usecnt in order to keep the inc/dec
++		 * calls balanced when the planes are updated through
++		 * the async update path.
++		 *
++		 * FIXME: we should move to generic async-page-flip when
++		 * it's available, so that we can get rid of this
++		 * hand-made cleanup_fb() logic.
++		 */
++		if (vc4->gen == VC4_GEN_4) {
++			struct drm_gem_dma_object *dma_bo =
++				drm_fb_dma_get_gem_obj(flip_state->old_fb, 0);
+ 
+-static void vc4_async_page_flip_complete_with_cleanup(struct dma_fence *fence,
+-						      struct dma_fence_cb *cb)
+-{
+-	struct vc4_async_flip_state *flip_state =
+-		container_of(cb, struct vc4_async_flip_state, cb);
+-	struct vc4_bo *bo = NULL;
++			vc4_bo_dec_usecnt(to_vc4_bo(&dma_bo->base));
++		}
+ 
+-	if (flip_state->old_fb) {
+-		struct drm_gem_dma_object *dma_bo =
+-			drm_fb_dma_get_gem_obj(flip_state->old_fb, 0);
+-		bo = to_vc4_bo(&dma_bo->base);
++		drm_framebuffer_put(flip_state->old_fb);
  	}
  
-+	kfd_criu_resume_queues(target);
-+
- 	ret =  amdgpu_amdkfd_criu_resume(target->kgd_process_info);
+-	vc4_async_page_flip_complete(flip_state);
+-	dma_fence_put(fence);
+-
+-	/*
+-	 * Decrement the BO usecnt in order to keep the inc/dec
+-	 * calls balanced when the planes are updated through
+-	 * the async update path.
+-	 *
+-	 * FIXME: we should move to generic async-page-flip when
+-	 * it's available, so that we can get rid of this
+-	 * hand-made cleanup_fb() logic.
+-	 */
+-	if (bo)
+-		vc4_bo_dec_usecnt(bo);
++	kfree(flip_state);
+ }
+ 
+ static void vc4_async_page_flip_fence_complete(struct dma_fence *fence,
+@@ -959,30 +948,23 @@ static int vc4_async_set_fence_cb(struct
+ {
+ 	struct drm_framebuffer *fb = flip_state->fb;
+ 	struct drm_gem_dma_object *dma_bo = drm_fb_dma_get_gem_obj(fb, 0);
+-	dma_fence_func_t async_page_flip_complete_function;
+-	struct vc4_dev *vc4 = to_vc4_dev(dev);
+ 	struct dma_fence *fence;
+ 	int ret;
+ 
+-	if (vc4->gen == VC4_GEN_4)
+-		async_page_flip_complete_function = vc4_async_page_flip_complete_with_cleanup;
+-	else
+-		async_page_flip_complete_function = vc4_async_page_flip_fence_complete;
+-
+ 	ret = dma_resv_get_singleton(dma_bo->base.resv, DMA_RESV_USAGE_READ, &fence);
  	if (ret)
- 		pr_err("amdgpu_amdkfd_criu_resume failed for %i\n", args->pid);
---- a/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
-@@ -1328,6 +1328,8 @@ int kfd_criu_restore_event(struct file *
- 			   uint8_t __user *user_priv_data,
- 			   uint64_t *priv_data_offset,
- 			   uint64_t max_priv_data_size);
-+
-+int kfd_criu_resume_queues(struct kfd_process *p);
- /* CRIU - End */
+ 		return ret;
  
- /* Queue Context Management */
-@@ -1344,6 +1346,7 @@ void kfd_queue_unref_bo_va(struct amdgpu
- int kfd_queue_unref_bo_vas(struct kfd_process_device *pdd,
- 			   struct queue_properties *properties);
- void kfd_queue_ctx_save_restore_size(struct kfd_topology_device *dev);
-+int kfd_queue_buffer_svm_get(struct kfd_process_device *pdd, u64 addr, u64 size);
+ 	/* If there's no fence, complete the page flip immediately */
+ 	if (!fence) {
+-		async_page_flip_complete_function(fence, &flip_state->cb);
++		vc4_async_page_flip_fence_complete(fence, &flip_state->cb);
+ 		return 0;
+ 	}
  
- struct mqd_manager *mqd_manager_init_cik(enum KFD_MQD_TYPE type,
- 		struct kfd_node *dev);
---- a/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c
-@@ -1108,6 +1108,38 @@ exit:
- 	return ret;
- }
+ 	/* If the fence has already been completed, complete the page flip */
+ 	if (dma_fence_add_callback(fence, &flip_state->cb,
+-				   async_page_flip_complete_function))
+-		async_page_flip_complete_function(fence, &flip_state->cb);
++				   vc4_async_page_flip_fence_complete))
++		vc4_async_page_flip_fence_complete(fence, &flip_state->cb);
  
-+int kfd_criu_resume_queues(struct kfd_process *p)
-+{
-+	int ret, i;
-+	u64 total_cwsr_size;
-+
-+	for (i = 0; i < p->n_pdds; i++) {
-+		struct kfd_process_device *pdd = p->pdds[i];
-+		struct kfd_topology_device *topo_dev;
-+		struct queue *q;
-+
-+		topo_dev = kfd_topology_device_by_id(pdd->dev->id);
-+
-+		list_for_each_entry(q, &pdd->qpd.queues_list, list) {
-+			total_cwsr_size = q->properties.ctx_save_restore_area_size +
-+					  topo_dev->node_props.debug_memory_size;
-+			if (check_mul_overflow(total_cwsr_size,
-+					       NUM_XCC(pdd->dev->xcc_mask),
-+					       &total_cwsr_size))
-+				return -EINVAL;
-+			total_cwsr_size = ALIGN(total_cwsr_size, PAGE_SIZE);
-+
-+			ret = kfd_queue_buffer_svm_get(pdd, q->properties.ctx_save_restore_area_address,
-+						       total_cwsr_size);
-+			if (ret)
-+				return ret;
-+		}
-+
-+	}
-+
-+	return 0;
-+}
-+
- int pqm_get_queue_checkpoint_info(struct process_queue_manager *pqm,
- 				  unsigned int qid,
- 				  uint32_t *mqd_size,
---- a/drivers/gpu/drm/amd/amdkfd/kfd_queue.c
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_queue.c
-@@ -88,7 +88,7 @@ void uninit_queue(struct queue *q)
- 
- #if IS_ENABLED(CONFIG_HSA_AMD_SVM)
- 
--static int kfd_queue_buffer_svm_get(struct kfd_process_device *pdd, u64 addr, u64 size)
-+int kfd_queue_buffer_svm_get(struct kfd_process_device *pdd, u64 addr, u64 size)
- {
- 	struct kfd_process *p = pdd->process;
- 	struct list_head update_list;
-@@ -183,7 +183,7 @@ static void kfd_queue_buffer_svm_put(str
- }
- #else
- 
--static int kfd_queue_buffer_svm_get(struct kfd_process_device *pdd, u64 addr, u64 size)
-+int kfd_queue_buffer_svm_get(struct kfd_process_device *pdd, u64 addr, u64 size)
- {
- 	return -EINVAL;
+ 	return 0;
  }
 
 
