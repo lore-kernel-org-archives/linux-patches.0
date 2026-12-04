@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388507;
-	b=Uux1HD3cggPSnSwXRVMQSzDQ0wYoau84RogIycVdtOHBwZ3oGbsUha1NfggOaSpxuFoL
-	 Usofe2o2/r58mTBnhmXlNwadrYlYFl+Dts5IxAeggeHEhe1cBH9qvI6dX2Hyh96JQunOG
-	 ssyOgkBDa1WFzYkBtHl4GpoFuyeJwzyNN5jSM9dR/ki5ym3WLjDe2IjmM31lxDErkQZgn
-	 vZ+rmiYIOiYYobU26xGadp9dp/0HYONHe5xDwKFKmfeCRneunkGhHzZRjS5cUOwiozmKF
-	 r/gKm17ntPIpJ1a0D0VgYvuoPdurL52P+tZcUzwqx5P7ZqtXrkrjkFiWqlH+1NvKnKA==
+	t=1796388510;
+	b=ImKeWO279J+MtrnJtWmELASVDXj5E8k8R2dcuw1bZSxFv6UvBT9syHKptp3/nGsnhIGC
+	 jbrFIkTJlvsMQ5xIucXze0L8ZGw9k4nEcMxXO4LJdXXn5biJMVWep/fgp43EkygOxK7ci
+	 ng0O5Samzpjis4bBh+s6L3udJCjpbMu/RNiZvRhkduh/abZTnvUyYtMIk0yhqBdhPpqxs
+	 QIwFY8wzuCsYz94D2J8agLOJWOOlzAF5XuKPe1FWk4RDllARcG9xr4CVQeUOEvofbLowl
+	 Bz9xnDqOwgvCJrxXZXlo3Uu4YYy9djzu2zCS2rxO3/owdXkcAoKNBLEg80r0emgfZ8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388507;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388510;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=QvCsrVSk9JC4m4nJHrWZutHqwoC21QT7Qv7SXSIXMQk=;
-	b=Yi6Bh6+qhYTIuy6epBQbpoll7A0/KRLW9JWodP51jAB2ihesQeLg8kbwxHLTM2FEulrg
-	 IMculOhwmXPbNo2FGrq0eETu9/oAwOggljmja+WC7ZFfIUAO3ASCeKp4oT/4Q5LGTsVZG
-	 Sb+DvoRT6LJ/iR7hRRDaLyAOO7x1jV94mXUwaIJ/VvzMpoyBJYQWINdtiNnIjCbdJm9pj
-	 NH+MX/cdntlAiUw5sVdMeKA+AQN4Nq7ZoxZhTCrsaU/HGCW1tu4wVXXSewPpSnd//j2ob
-	 p/WWWNpapqiHke2FZhbIvxcUL6kPxdo45X2RRYr09AwhvZBatTbz+AZQ7u+8L96vjdg==
+	bh=wX7PK0gNFmqo4xwcm4o+1uidkay/q6wX0vnzaOciSwE=;
+	b=OjhDt35f88QXVPmi4/E5cJmpThh2ZywZxMWj+ph/tRxtId6apUFmxtMMZ81fCh+xVE9/
+	 +jsWvBtIRJTXdaEIDr0DLBBlOQOh2Ab7tV/6HyrMIw3UqiWgqpfBLTGDxfy1t0o1v16P4
+	 hgsEr4+lFdKh5msuXiRW2JXecKIq3/58rqqnSvasCoVQUUWxENppWZoYF5xlGYKQfIa6m
+	 fDpIsNnXd+b//GbZCPUq15Vwd4M1wjYkWve6RElu0LW2Xkp0uk1KJ35a5i2dWsQ/ipkfw
+	 iPvpDP+cJD6Z9TEkqlAjnTMR9M1lb3Qofjpksfmm8Z59FZF1vGXsXw76ZijxAjK08Ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Gi2ALTSa;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1VvHEpXx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91108606A681;
-	Fri,  4 Dec 2026 12:48:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26462606A32C;
+	Fri,  4 Dec 2026 12:48:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Gi2ALTSa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C70CD1F000C2;
-	Fri,  4 Dec 2026 12:48:26 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1VvHEpXx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 595881F000CE;
+	Fri,  4 Dec 2026 12:48:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388507;
-	bh=QvCsrVSk9JC4m4nJHrWZutHqwoC21QT7Qv7SXSIXMQk=;
+	s=korg; t=1796388509;
+	bh=wX7PK0gNFmqo4xwcm4o+1uidkay/q6wX0vnzaOciSwE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Gi2ALTSa8Fq7EyvQ3v013zHZT4zgpwhQLs04Cq/OL+9HMHWiONk9sBnFLPCqWlFy7
-	 jP0fgB6C8GwoFglG57Pnu5fspvK4L24dIYNlT2psmQ2FQIRRw2j64IxMbSrrsQ0XCO
-	 yEMagdCT7Av1nTHhLoTgq4F4F4Htns2jmpKC8T7s=
+	b=1VvHEpXxM4WgKkvVMS8BuQGoB82uZ9jZQQo36PeNlX0pBdjxAoVAmMUspPC/wM08z
+	 NE2bOKagwOZ/4I2xl57l/vG9pYu6WRNd9gPjt0UC/gDabyqoFs9DylaAaYUHz4PO0G
+	 EK1Ch0yAbTySHyYSyxwvpjXi59JZbU3mr+oJW1ZQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chengfeng Ye <nicoyip.dev@gmail.com>,
-	Theodor Arsenij Larionov Trichkine <theodorlarionov@gmail.com>,
-	Ido Schimmel <idosch@nvidia.com>,
+	Henry Martin <bsdhenrymartin@gmail.com>,
+	Xin Long <lucien.xin@gmail.com>,
 	Jakub Kicinski <kuba@kernel.org>
-Subject: [PATCH 6.1 0643/1059] fou: reserve headroom before pushing the encap header
-Date: Fri,  4 Dec 2026 19:02:54 +0900
-Message-ID: <20261204100700.727100728@linuxfoundation.org>
+Subject: [PATCH 6.1 0644/1059] sctp: fix skb_over_panic when adding addresses with a pending delete of another family
+Date: Fri,  4 Dec 2026 19:02:55 +0900
+Message-ID: <20261204100700.753315765@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,129 +68,99 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Theodor Arsenij Larionov Trichkine <theodorlarionov@gmail.com>
+From: Henry Martin <bsdhenrymartin@gmail.com>
 
-commit bcb42672751a8786dce871a35bde363b041cb2f7 upstream.
+commit ce09d8c13a15fe881d0a04c91979dcdf45ed9543 upstream.
 
-ip_tunnel_xmit() and ip_md_tunnel_xmit() push the encap header before
-reserving headroom. A packet redirected into the tunnel (tc mirred, nft
-fwd/dup) keeps the headroom of its original device, so fou_build_udp()
-panics:
+sctp_make_asconf_update_ip() accounts for a pending DEL_IP
+parameter by reusing the length of the address being added. The
+write-back side instead serializes the pending address itself,
+with its own address family. If the pending delete is IPv6
+(20-byte parameter) while the added addresses are IPv4 (8-byte),
+the chunk is allocated 12 bytes short and sctp_addto_chunk()
+writes past the end of the skb. E.g. on mainline (05441d697f7f):
 
-  kernel BUG at net/core/skbuff.c:214!
-  Call Trace:
-   skb_push+0xcc/0xf0
-   fou_build_udp+0x2f/0x380
-   gue_build_header+0xfa/0x150
-   ip_tunnel_xmit+0x87f/0x21c0
+    skbuff: skb_over_panic: text:ffffffff84859c77 len:392 put:20
+        tail:0x188 end:0x180 dev:<NULL>
+    kernel BUG at net/core/skbuff.c:215!
+    CPU: 0 UID: 1000 PID: 379 Comm: poc_sctp
+    Call Trace:
+     skb_panic
+     skb_put
+     sctp_addto_chunk
+     sctp_make_asconf_update_ip
+     sctp_send_asconf_add_ip
+     sctp_setsockopt_bindx
+     __x64_sys_setsockopt
 
-With a mirred mirror, the push overwrites the original packet instead.
-Reachable with CAP_NET_ADMIN in a user namespace.
+Requires addip enabled on the endpoint (net.sctp.addip_enable=1).
 
-Reserve the headroom in fou_build_header() and gue_build_header(); GUE
-sizes and builds the header from one copy of the encap fields. The skb
-head may move, so reload inner_iph after ip_tunnel_encap() and read
-tnl_params, which points into the head for GRE with header_ops, before
-the call. sit's ipip6_tunnel_xmit() holds no head pointer across it.
+Account for the pending delete with its own address family, as the
+write-back side already does.
 
-Fixes: 56328486539d ("net: Changes to ip_tunnel to support foo-over-udp encapsulation")
-Fixes: ac931d4cdec3 ("ipip,ip_tunnel,sit: Add FOU support for externally controlled ipip devices")
-Reported-by: Chengfeng Ye <nicoyip.dev@gmail.com>
-Closes: https://lore.kernel.org/netdev/20260801060115.3538849-1-nicoyip.dev@gmail.com/
+This issue was discovered by an LLM code scanner.
+
 Cc: stable@vger.kernel.org
-Signed-off-by: Theodor Arsenij Larionov Trichkine <theodorlarionov@gmail.com>
-Reviewed-by: Ido Schimmel <idosch@nvidia.com>
-Link: https://patch.msgid.link/20261116113845.166280-1-theodorlarionov@gmail.com
+Fixes: 8a07eb0a50ae ("sctp: Add ASCONF operation on the single-homed host")
+Signed-off-by: Henry Martin <bsdhenrymartin@gmail.com>
+Acked-by: Xin Long <lucien.xin@gmail.com>
+Link: https://patch.msgid.link/20261111082313.1606366-1-bsdhenrymartin@gmail.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/ipv4/fou_core.c  |   19 +++++++++++++++----
- net/ipv4/ip_tunnel.c |    6 ++++--
- 2 files changed, 19 insertions(+), 6 deletions(-)
+ net/sctp/sm_make_chunk.c |   28 ++++++++++++++++------------
+ 1 file changed, 16 insertions(+), 12 deletions(-)
 
---- a/net/ipv4/fou_core.c
-+++ b/net/ipv4/fou_core.c
-@@ -1078,6 +1078,9 @@ static int fou_build_header(struct sk_bu
- 	__be16 sport;
- 	int err;
+--- a/net/sctp/sm_make_chunk.c
++++ b/net/sctp/sm_make_chunk.c
+@@ -2906,7 +2906,6 @@ struct sctp_chunk *sctp_make_asconf_upda
+ 	int addr_param_len = 0;
+ 	union sctp_addr *addr;
+ 	int totallen = 0, i;
+-	int del_pickup = 0;
+ 	struct sctp_af *af;
+ 	void *addr_buf;
  
-+	if (skb_cow_head(skb, fou_encap_hlen(e)))
-+		return -ENOMEM;
+@@ -2921,16 +2920,21 @@ struct sctp_chunk *sctp_make_asconf_upda
+ 		totallen += addr_param_len;
+ 
+ 		addr_buf += af->sockaddr_len;
+-		if (asoc->asconf_addr_del_pending && !del_pickup) {
+-			/* reuse the parameter length from the same scope one */
+-			totallen += paramlen;
+-			totallen += addr_param_len;
+-			del_pickup = 1;
+-
+-			pr_debug("%s: picked same-scope del_pending addr, "
+-				 "totallen for all addresses is %d\n",
+-				 __func__, totallen);
+-		}
++	}
 +
- 	err = __fou_build_header(skb, e, protocol, &sport, type);
- 	if (err)
- 		return err;
-@@ -1090,16 +1093,24 @@ static int fou_build_header(struct sk_bu
- static int gue_build_header(struct sk_buff *skb, struct ip_tunnel_encap *e,
- 			    u8 *protocol, struct flowi4 *fl4)
- {
--	int type = e->flags & TUNNEL_ENCAP_FLAG_CSUM ? SKB_GSO_UDP_TUNNEL_CSUM :
--						       SKB_GSO_UDP_TUNNEL;
-+	struct ip_tunnel_encap encap = {
-+		.flags = READ_ONCE(e->flags),
-+		.sport = READ_ONCE(e->sport),
-+		.dport = READ_ONCE(e->dport),
-+	};
-+	int type = encap.flags & TUNNEL_ENCAP_FLAG_CSUM ?
-+		   SKB_GSO_UDP_TUNNEL_CSUM : SKB_GSO_UDP_TUNNEL;
- 	__be16 sport;
- 	int err;
- 
--	err = __gue_build_header(skb, e, protocol, &sport, type);
-+	if (skb_cow_head(skb, gue_encap_hlen(&encap)))
-+		return -ENOMEM;
++	if (asoc->asconf_addr_del_pending) {
++		/* The DEL_IP parameter is serialized from the pending address
++		 * itself below; account for its own address family, which may
++		 * differ from the added ones.
++		 */
++		addr = asoc->asconf_addr_del_pending;
++		af = sctp_get_af_specific(addr->v4.sin_family);
++		totallen += paramlen;
++		totallen += af->to_addr_param(addr, &addr_param);
 +
-+	err = __gue_build_header(skb, &encap, protocol, &sport, type);
- 	if (err)
- 		return err;
- 
--	fou_build_udp(skb, e, fl4, protocol, sport);
-+	fou_build_udp(skb, &encap, fl4, protocol, sport);
- 
- 	return 0;
- }
---- a/net/ipv4/ip_tunnel.c
-+++ b/net/ipv4/ip_tunnel.c
-@@ -603,6 +603,7 @@ void ip_md_tunnel_xmit(struct sk_buff *s
- 
- 	if (ip_tunnel_encap(skb, &tun_info->encap, &proto, &fl4) < 0)
- 		goto tx_error;
-+	inner_iph = (const struct iphdr *)skb_inner_network_header(skb);
- 
- 	use_cache = ip_tunnel_dst_cache_usable(skb, tun_info);
- 	if (use_cache)
-@@ -745,6 +746,8 @@ void ip_tunnel_xmit(struct sk_buff *skb,
++		pr_debug("%s: picked del_pending addr, "
++			 "totallen for all addresses is %d\n",
++			 __func__, totallen);
  	}
  
- 	tos = tnl_params->tos;
-+	df = tnl_params->frag_off;
-+	ttl = tnl_params->ttl;
- 	if (tos & 0x1) {
- 		tos &= ~0x1;
- 		if (payload_protocol == htons(ETH_P_IP)) {
-@@ -763,6 +766,7 @@ void ip_tunnel_xmit(struct sk_buff *skb,
+ 	/* Create an asconf chunk with the required length. */
+@@ -2953,7 +2957,7 @@ struct sctp_chunk *sctp_make_asconf_upda
  
- 	if (ip_tunnel_encap(skb, &tunnel->encap, &protocol, &fl4) < 0)
- 		goto tx_error;
-+	inner_iph = (const struct iphdr *)skb_inner_network_header(skb);
- 
- 	if (connected && md) {
- 		use_cache = ip_tunnel_dst_cache_usable(skb, tun_info);
-@@ -795,7 +799,6 @@ void ip_tunnel_xmit(struct sk_buff *skb,
- 		goto tx_error;
+ 		addr_buf += af->sockaddr_len;
  	}
- 
--	df = tnl_params->frag_off;
- 	if (payload_protocol == htons(ETH_P_IP) && !tunnel->ignore_df)
- 		df |= (inner_iph->frag_off & htons(IP_DF));
- 
-@@ -815,7 +818,6 @@ void ip_tunnel_xmit(struct sk_buff *skb,
- 	}
- 
- 	tos = ip_tunnel_ecn_encap(tos, inner_iph, skb);
--	ttl = tnl_params->ttl;
- 	if (ttl == 0) {
- 		if (payload_protocol == htons(ETH_P_IP))
- 			ttl = inner_iph->ttl;
+-	if (flags == SCTP_PARAM_ADD_IP && del_pickup) {
++	if (flags == SCTP_PARAM_ADD_IP && asoc->asconf_addr_del_pending) {
+ 		addr = asoc->asconf_addr_del_pending;
+ 		af = sctp_get_af_specific(addr->v4.sin_family);
+ 		addr_param_len = af->to_addr_param(addr, &addr_param);
 
 
