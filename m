@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380107;
-	b=FaEN78K/WWDQrJdkAJ7izHnE5NjtqGkjhSQgNDaFcrzHC0GWJD0JcZ++WQyoO8whvdVS
-	 G79EazvBPxI5w83KT4weviruthTs+HfNgFFj6dDFEC43NG3O/xKgPfFeuND3wljGRTats
-	 3lG3bU2LgI4kIEx3fmF05V+Y3ahV4UUH2CYPdeezlqYcBuz5FKSiwAhHowaBSnpnQFuRG
-	 blsaR3Me9+8RF5KI/yHdLWeOvEnWWU8SStxp0afru88bIOyadpKAC02kUjH6tYiDhbQ5a
-	 N7/Mu2stpBqr3s9nudgiKMiYf4YsjJET/7QMiqJEHp5avQcQgzhe/OBzhPpMQhsWvlA==
+	t=1796380109;
+	b=TLkxZlS+zf2cFRFtH3cdBsLQaaHtkMRhjIFCVMC4NIo6ciq2iXVnxew0I/aqPm3qlgEe
+	 9ewp5MSFI2+DVkyJlXyJBQaId0uRcdRs5XD5REfCZC1VlWEYN78iii4inK/M52zVo6nsF
+	 q8L1uJdhYXpZ8RrV8iaG9p748Zq9BYyV8HmCl2XzjaDPmtMsfwux1GWilCiDjfh1+hmSp
+	 O7UpTec2jsNUg176mLyvg+JZ9X0u9kvX+f2qXdIC+rz+QEKrHN6Y2SBMqupQqIwN32MWB
+	 1LaObhUE0f/HJI/LQHka1Tz1+076LDRz3B7HqM0iNmDFnJkK4F7xWxuYb2anB5yCBCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380107;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380109;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=HR62u/Ii8CdKg58j1P3i564JY8/xLZZ7gpUYMG3gp3M=;
-	b=yISzg8V4b5Bn3KP60/D7BduVdOOth7szxFw6EmAXhkw5T/EVdE43Xzlg0vTZgQnc/WEk
-	 tHxOlsS8RKQfPYRnKNAfFMSawYcZqRmsA5amu6lkOP5woCYaoMcIaInKHuYbA8Z8MgVNN
-	 6mu8fXdKh00TPNEM5ot/FToc5ZYFo8advd8e90Wo4AykdPysJ97uA8mYbanVIV719rNnn
-	 DQVBVpHFhmmse1Hyauf2A6fIyx2kxCwPJkk1KF+DS5Btam598KKpxF46D/dj+n4W3+LqP
-	 zn6NfpUdg3ZgvYsDRc66TLzB96tukLrIV4aUGqM6bXTUtP0guVHkqvPg/D3ZdRXyVgw==
+	bh=nedZo84wMkIOhZvkr1Sj4mpZuKIlfYtGGVzySA3JTWk=;
+	b=OxXX28MPNMrcn1usUgySNK26vuw/Kn/d9hjol63KFSfF2BULaAp9OJ7ko2tKLPM4QX4+
+	 wb6Xv/46XwUFH7j08A5FvItO/1NfGhCssxpfp5H4CzFyvYXkyoIVx2OZYhX2UWw861UDz
+	 Bx3CQMmLVs0cKqyX9zCOvPOnQ+gSuUXSnVeBHhnQBUQOciPVEHClSdfeZNUA0b3ZZ/97m
+	 DQs5wuHWsVMsDbJCpgukqCTrnmYoFPQV/0Sjzso/A1sG09D9qbt5fjas7G4YF470H19pm
+	 PSunxhkVYqFbdpoDxat7DWeLD//WTL75wfZO6nvP+M3Kp8iDaLU1r9Qgx1xv0cQCA0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AxNVRBKB;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Eu4gV7BW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49A92606A683;
-	Fri,  4 Dec 2026 10:28:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85409606A32C;
+	Fri,  4 Dec 2026 10:28:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AxNVRBKB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5EB01F000CE;
-	Fri,  4 Dec 2026 10:28:26 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Eu4gV7BW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 002991F0092C;
+	Fri,  4 Dec 2026 10:28:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380107;
-	bh=HR62u/Ii8CdKg58j1P3i564JY8/xLZZ7gpUYMG3gp3M=;
+	s=korg; t=1796380109;
+	bh=nedZo84wMkIOhZvkr1Sj4mpZuKIlfYtGGVzySA3JTWk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AxNVRBKBt0fn3GQOFJ8HJ69NtOXHx68CJEjJ8/4HavO0LD3mWWO0RPziacK/+RhVU
-	 dql2vUlb+JD8k3O8+uPpuyoxGx8pIFQ0Vp83CwmS9LXRpQ9qnWwXsUaGuUJVglqCRA
-	 YpZpq7axorHeON9p8lHBSboTsmFL22RCxWed+IA8=
+	b=Eu4gV7BWj+6UmbUo1P0jM9kS6zjNkzeVhV+IaearySrg1viuUNO8v9pYBXNifHf8F
+	 uTt2LDkdSk8hG2mVqkmSnT+U9wK3Qt14DOpEKDwgaKQHM/nY0PH4txXC5w9+UAZv2x
+	 CUKiC7w6+c6BfnX+tf7f4tLmh+6GqsvwP9ruyUjM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	syzbot+9dc8780713b11155dd74@syzkaller.appspotmail.com,
-	Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>,
+	Cen Zhang <zzzccc427@gmail.com>,
 	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 092/742] Bluetooth: L2CAP: Use a reserved ident for L2CAP_LE_CREDITS
-Date: Fri,  4 Dec 2026 18:59:16 +0900
-Message-ID: <20261204100637.556356922@linuxfoundation.org>
+Subject: [PATCH 7.3 128/742] Bluetooth: hci_sync: Use controller handles for periodic advertising
+Date: Fri,  4 Dec 2026 18:59:52 +0900
+Message-ID: <20261204100638.522577754@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -69,115 +68,173 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
+From: Cen Zhang <zzzccc427@gmail.com>
 
-[ Upstream commit 06b6fbe05f5c81654815ec8d864d792a226cbdac ]
+[ Upstream commit a7d2c94ba2995b5fb766d5ec7086f5e6a2774745 ]
 
-L2CAP_LE_CREDITS has no response, so an ident taken from conn->tx_ida for
-it is never released by l2cap_put_ident() and l2cap_chan_le_send_credits()
-has to free it right away after sending, otherwise the range is exhausted
-after 254 packets and credits would be sent with the invalid ident 0, which
-some remote stacks ignore, stalling the channel.
+Management instance numbers and controller advertising handles differ on
+controllers with a single set: instance 1 uses handle 0x00. Periodic
+advertising data already sends adv->handle, but the parameters and
+enable commands send the instance number. The completion handler also
+treats the command's handle as an instance number:
 
-tx_ida only exists to track requests awaiting a response, so a command
-without one has no business in it: every credit update allocates and
-frees an ident, and the ident is visible in tx_ida while the credits are
-in flight, so an answer to them (a L2CAP_COMMAND_REJ) is processed by
-l2cap_put_ident() like the answer to a request.
+  Request worker                    Controller / completion
+  create instance 1 on handle 0
+  send periodic parameters for 1
+                                    Unknown Advertising Identifier
 
-Using a counter that doesn't consult tx_ida is not an option either, it can
-return the ident of a request still outstanding, and a reject of the
-credits would then release that request's ident and close its channel in
-l2cap_le_command_rej().
+Snapshot the handle under hdev->lock for periodic parameters, enable and
+disable. For instance 1 using handle 0, update periodic_enabled under
+the mutex after the command succeeds. Its completion handler cannot
+distinguish that instance from global advertising by the handle alone;
+keep the software instance number in the request, as the existing
+remove-set and random-address paths do. Use the same mapping for the
+advertising set in periodic transfer and both BIG creation commands,
+which obtain the instance number from the same broadcast QoS field as
+hci_start_per_adv_sync(). Keep the instance number in software state,
+and send no HCI command with the mutex held.
 
-Reserve ident 255 for L2CAP_LE_CREDITS instead: l2cap_get_ident() never
-returns it (the BR/EDR range already ends at 128), so it can't collide with
-any request, it doesn't have to be tracked in conn->tx_ida, and a reject of
-it matches no outstanding request.
-
-Fixes: 6e1930ece855 ("Bluetooth: L2CAP: fix tx ident leak for commands without a response")
-Reported-by: syzbot+9dc8780713b11155dd74@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=9dc8780713b11155dd74
-Signed-off-by: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
-Assisted-by: OpenCode:claude-fable-5.2
+Fixes: eca0ae4aea66 ("Bluetooth: Add initial implementation of BIS connections")
+Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
 Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/net/bluetooth/l2cap.h |  5 +++++
- net/bluetooth/l2cap_core.c    | 28 +++++++++++-----------------
- 2 files changed, 16 insertions(+), 17 deletions(-)
+ net/bluetooth/hci_sync.c | 68 +++++++++++++++++++++++++++++++++++-----
+ 1 file changed, 61 insertions(+), 7 deletions(-)
 
-diff --git a/include/net/bluetooth/l2cap.h b/include/net/bluetooth/l2cap.h
-index b864d50bb5e59..9dc7fc5b2a275 100644
---- a/include/net/bluetooth/l2cap.h
-+++ b/include/net/bluetooth/l2cap.h
-@@ -45,6 +45,11 @@
- #define L2CAP_DEFAULT_ACC_LAT		0xFFFFFFFF
- #define L2CAP_BREDR_MAX_PAYLOAD		1019    /* 3-DH5 packet */
- #define L2CAP_LE_MIN_MTU		23
+diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
+index d1f2929bb8772..54ecb0a79f946 100644
+--- a/net/bluetooth/hci_sync.c
++++ b/net/bluetooth/hci_sync.c
+@@ -1782,11 +1782,15 @@ int hci_disable_per_advertising_sync(struct hci_dev *hdev, u8 instance)
+ 	struct hci_cp_le_set_per_adv_enable cp;
+ 	struct adv_info *adv;
+ 	bool enabled;
++	u8 handle = instance;
++	int err;
+ 
+ 	/* If periodic advertising already disabled there is nothing to do. */
+ 	hci_dev_lock(hdev);
+ 	adv = hci_find_adv_instance(hdev, instance);
+ 	enabled = adv && adv->periodic_enabled;
++	if (adv)
++		handle = adv->handle;
+ 	hci_dev_unlock(hdev);
+ 	if (!enabled)
+ 		return 0;
+@@ -1794,10 +1798,39 @@ int hci_disable_per_advertising_sync(struct hci_dev *hdev, u8 instance)
+ 	memset(&cp, 0, sizeof(cp));
+ 
+ 	cp.enable = 0x00;
+-	cp.handle = instance;
++	cp.handle = handle;
+ 
+-	return __hci_cmd_sync_status(hdev, HCI_OP_LE_SET_PER_ADV_ENABLE,
+-				     sizeof(cp), &cp, HCI_CMD_TIMEOUT);
++	err = __hci_cmd_sync_status(hdev, HCI_OP_LE_SET_PER_ADV_ENABLE,
++				    sizeof(cp), &cp, HCI_CMD_TIMEOUT);
++	if (err || handle == instance)
++		return err;
 +
-+/* Identifier used by L2CAP_LE_CREDITS, it has no response so it is not
-+ * tracked in conn->tx_ida and is never allocated for any other command.
-+ */
-+#define L2CAP_IDENT_LE_CREDITS		255
- #define L2CAP_ECRED_CONN_SCID_MAX	5
- 
- #define L2CAP_DISC_TIMEOUT		msecs_to_jiffies(100)
-diff --git a/net/bluetooth/l2cap_core.c b/net/bluetooth/l2cap_core.c
-index eeeddb3ced8cd..59ae6ee4ff345 100644
---- a/net/bluetooth/l2cap_core.c
-+++ b/net/bluetooth/l2cap_core.c
-@@ -1022,9 +1022,11 @@ static int l2cap_get_ident(struct l2cap_conn *conn)
- 	u8 max;
- 	int ident;
- 
--	/* LE link does not support tools like l2ping so use the full range */
-+	/* LE link does not support tools like l2ping so use the full range,
-+	 * except for L2CAP_IDENT_LE_CREDITS which is reserved.
++	/* Handle 0 is shared with global advertising, so the completion
++	 * cannot identify the software instance from the command alone.
 +	 */
- 	if (conn->hcon->type == LE_LINK)
--		max = 255;
-+		max = L2CAP_IDENT_LE_CREDITS - 1;
- 	/* Get next available identificator.
- 	 *    1 - 128 are used by kernel.
- 	 *  129 - 199 are reserved.
-@@ -6949,7 +6951,6 @@ static void l2cap_chan_le_send_credits(struct l2cap_chan *chan)
- 	struct l2cap_conn *conn = chan->conn;
- 	struct l2cap_le_credits pkt;
- 	u16 return_credits = l2cap_le_rx_credits(chan);
--	int ident;
- 
- 	if (chan->mode != L2CAP_MODE_LE_FLOWCTL &&
- 	    chan->mode != L2CAP_MODE_EXT_FLOWCTL)
-@@ -6967,21 +6968,14 @@ static void l2cap_chan_le_send_credits(struct l2cap_chan *chan)
- 	pkt.cid     = cpu_to_le16(chan->scid);
- 	pkt.credits = cpu_to_le16(return_credits);
- 
--	/* Keeps l2cap_put_ident() from releasing ident before we do */
--	lockdep_assert_held(&conn->lock);
--
--	ident = l2cap_get_ident(conn);
--
--	l2cap_send_cmd(conn, ident, L2CAP_LE_CREDITS, sizeof(pkt), &pkt);
--
--	/* L2CAP_LE_CREDITS has no response so the ident is never released by
--	 * l2cap_put_ident() - release it right away, otherwise the tx_ida
--	 * range is exhausted after 254 packets and from then on credits are
--	 * sent with the invalid ident 0, which some remote stacks ignore,
--	 * stalling the channel.
-+	/* L2CAP_LE_CREDITS has no response so it uses the reserved ident rather
-+	 * than one from conn->tx_ida, which would have to be released right
-+	 * away or would be exhausted after 254 packets, and could otherwise
-+	 * collide with the ident of a request still outstanding. A reject of it
-+	 * can't match any request either.
- 	 */
--	if (ident > 0)
--		ida_free(&conn->tx_ida, ident);
-+	l2cap_send_cmd(conn, L2CAP_IDENT_LE_CREDITS, L2CAP_LE_CREDITS,
-+		       sizeof(pkt), &pkt);
++	hci_dev_lock(hdev);
++	adv = hci_find_adv_instance(hdev, instance);
++	if (adv)
++		adv->periodic_enabled = false;
++	hci_dev_unlock(hdev);
++
++	return 0;
++}
++
++/* Map a management instance number to its controller handle. */
++static u8 hci_adv_instance_handle(struct hci_dev *hdev, u8 instance)
++	__must_not_hold(&hdev->lock)
++{
++	struct adv_info *adv;
++	u8 handle = instance;
++
++	hci_dev_lock(hdev);
++	adv = hci_find_adv_instance(hdev, instance);
++	if (adv)
++		handle = adv->handle;
++	hci_dev_unlock(hdev);
++
++	return handle;
  }
  
- void l2cap_chan_rx_avail(struct l2cap_chan *chan, ssize_t rx_avail)
+ static int hci_set_per_adv_params_sync(struct hci_dev *hdev, u8 instance,
+@@ -1813,7 +1846,7 @@ static int hci_set_per_adv_params_sync(struct hci_dev *hdev, u8 instance,
+ 	if (!max_interval)
+ 		max_interval = DISCOV_LE_PER_ADV_INT_MAX;
+ 
+-	cp.handle = instance;
++	cp.handle = hci_adv_instance_handle(hdev, instance);
+ 	cp.min_interval = cpu_to_le16(min_interval);
+ 	cp.max_interval = cpu_to_le16(max_interval);
+ 	cp.periodic_properties = 0x0000;
+@@ -1859,11 +1892,15 @@ static int hci_enable_per_advertising_sync(struct hci_dev *hdev, u8 instance)
+ 	struct hci_cp_le_set_per_adv_enable cp;
+ 	struct adv_info *adv;
+ 	bool enabled;
++	u8 handle = instance;
++	int err;
+ 
+ 	/* If periodic advertising already enabled there is nothing to do. */
+ 	hci_dev_lock(hdev);
+ 	adv = hci_find_adv_instance(hdev, instance);
+ 	enabled = adv && adv->periodic_enabled;
++	if (adv)
++		handle = adv->handle;
+ 	hci_dev_unlock(hdev);
+ 	if (enabled)
+ 		return 0;
+@@ -1871,10 +1908,23 @@ static int hci_enable_per_advertising_sync(struct hci_dev *hdev, u8 instance)
+ 	memset(&cp, 0, sizeof(cp));
+ 
+ 	cp.enable = 0x01;
+-	cp.handle = instance;
++	cp.handle = handle;
+ 
+-	return __hci_cmd_sync_status(hdev, HCI_OP_LE_SET_PER_ADV_ENABLE,
+-				     sizeof(cp), &cp, HCI_CMD_TIMEOUT);
++	err = __hci_cmd_sync_status(hdev, HCI_OP_LE_SET_PER_ADV_ENABLE,
++				    sizeof(cp), &cp, HCI_CMD_TIMEOUT);
++	if (err || handle == instance)
++		return err;
++
++	/* Handle 0 is shared with global advertising, so the completion
++	 * cannot identify the software instance from the command alone.
++	 */
++	hci_dev_lock(hdev);
++	adv = hci_find_adv_instance(hdev, instance);
++	if (adv)
++		adv->periodic_enabled = true;
++	hci_dev_unlock(hdev);
++
++	return 0;
+ }
+ 
+ /* Checks if periodic advertising data contains a Basic Announcement and if it
+@@ -8152,6 +8202,7 @@ static int hci_le_past_set_info_sync(struct hci_dev *hdev, void *data)
+ {
+ 	struct past_data *past = data;
+ 	struct hci_cp_le_past_set_info cp;
++	struct adv_info *adv;
+ 
+ 	hci_dev_lock(hdev);
+ 
+@@ -8164,6 +8215,9 @@ static int hci_le_past_set_info_sync(struct hci_dev *hdev, void *data)
+ 	memset(&cp, 0, sizeof(cp));
+ 	cp.handle = cpu_to_le16(past->le->handle);
+ 	cp.adv_handle = past->conn->iso_qos.bcast.bis;
++	adv = hci_find_adv_instance(hdev, cp.adv_handle);
++	if (adv)
++		cp.adv_handle = adv->handle;
+ 
+ 	hci_dev_unlock(hdev);
+ 
 -- 
 2.53.0
 
