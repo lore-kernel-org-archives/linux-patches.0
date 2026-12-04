@@ -1,51 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383204;
-	b=hnt6BlKnFMUF2nXIOFOf89i2X285pWYhddDo6f9J6nY3+JfCGmsvxyh0jpEyRRjXnZPI
-	 rQw2/F4tw5nWZaHRwuF2GKUgqVO2JVEVyJTJOa6hN0Nj4nY5+AXDdOcsA+/0Dly24w2D6
-	 11KQInwbj8CGaSSmPW8foJOwOyD6rqX4rJYqpM9fwrqWJTkHTdYzS1XIn30r/FA45bzN6
-	 zrVlCymU00wiUzqg9dyFmfzdA9ja1lvFKsu889aOinrh7FPSV51TTRtDlhQlx5FVZAmlp
-	 PdcTFY/0wlUc4TZtESSuBPS+W5R+JImmuD/+d4etE0ipNaEtxo2ewh6KrfpzsJUBFSw==
+	t=1796383206;
+	b=ydLyG6dkaMJxOERAX5nJLwiVMlutt+o+Nc1U8XBlhVodqm0JirkVocscK5+MEDYKBUUM
+	 tpage9266Wim0vsGhtXpOgL/gk5uyqe3atK80v3GVLN+qxjHCtNePCNwRovoJvrtn6riz
+	 G8MBO+g1NUFvnf6u1fpx6hrrc2NOmhMqfNPkIHStgp0GG7/12LdhCkMyyP+hwBNqZtOHb
+	 yckM6+Ffha7mPamtuFBM0pfurZ2Ez6QXMlXqYQaoo7t7PxEGgCGXSmrizYzqKj9LrOss1
+	 LVs03FQTmu+BJ8wZo0zMgHopfTl+KBRI84jVPLy0LztINghBQ9CauFEeo7qBhg0WHfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383204;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383206;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Fz/DHUWCui/+SNpNPgyAwcAfcWCz+Jcq1EV5/i4TKk4=;
-	b=3dkWrO6+/aEZlcmLQGuajDsA0IKI/Xf5bGyblPBrJoPP8JCwEcqrN2J4V8EIeomZzRcf
-	 lkFFVg71II+FGUfUaSGD2GjuxCqGsmHAFpwD/LJFyF285mGfKcD2SVbcBu8YlTreXjhrk
-	 37FjpJjWr4lYIIsBo4+iCaDqYy7s3oBgsBuL1bCt/cQMQs6uFa33oh7W8JUiePxSrHsHZ
-	 1mPmP57I3SLWCmXh22BxIkOjaozQVeO8z/Qd5POpaXPXMQ2z5NvJXStMNBL9Yy+0dGkrk
-	 xJ+REQ30ryrAWrwslpWali+lWt9zD/mrmLH+zZC/NpUtfJsrbGUpGWgWcn9zF1rIfBQ==
+	bh=5zD8mYwVulKoMh5CRG5oukaAcj2peukmURRm48cY5Yc=;
+	b=ywfVRRTBb6rU6fmOWc/GctIM1zYttLSOkaghx1hILKDHmP4UmWBUNQLFi/Zi7nvdCI/B
+	 VF2OdewFoD0oWl73GbdaA7Jxzwx1ftWYnWWBdsBggOFOf/1FNba/Pevs7uQ+Jo1RUqrdQ
+	 rB/4iYXziEVoeaRANOvFZbs7epolR5UgOpSTripYFbMJpb1KRJd9oQtpQQmBDFksKQXB4
+	 LMiWR6HcsF1gaaxCsn3V7OBtkp7yyatG8Con+Ynbx12l6mf3z2A1Pv3k6Mz2vyml3ewzp
+	 yUwA+8lsyng19B+LpQvMDKz47qln1yqSNOynEOwqRnEybF6KHKcdck9kmOKAjSnOVjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DtGp0YGw;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DsMLmnoI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58FDC606A322;
-	Fri,  4 Dec 2026 11:20:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D6FD606A322;
+	Fri,  4 Dec 2026 11:20:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DtGp0YGw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 91EE81F000C2;
-	Fri,  4 Dec 2026 11:20:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DsMLmnoI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC4CC1F000CE;
+	Fri,  4 Dec 2026 11:20:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383204;
-	bh=Fz/DHUWCui/+SNpNPgyAwcAfcWCz+Jcq1EV5/i4TKk4=;
+	s=korg; t=1796383206;
+	bh=5zD8mYwVulKoMh5CRG5oukaAcj2peukmURRm48cY5Yc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DtGp0YGwq8P/MCiHRZ7uwtaSkR3ZR802AlzX4RSDIwSCNvosLcOJoXK+znTGrAM9K
-	 ZYULezwZuYedvKuOLRVaUeBP2C1fFN5fj0ZcELT71APxL6eglmoBVDQAGAGNl/Orcx
-	 W1aYDQc1ubZGCIpY7yi9b5m1SWQXQX0hNw4+nyEI=
+	b=DsMLmnoITz71a5jW54G0i4Ufe/Zj4sGUSYYpZucrqVNTr7UsSxSQ0rHrKLW11zUZe
+	 cAxW7PrIGBsofy8nHD4Utd2TJrkDYms8eSiNvh7Ciek1qBZ3INydLvQKIrX4L4XfWS
+	 73xaDonJwAexNi4oqHwnIT41B3Gh18hS1RPq04qg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Danilo Krummrich <dakr@kernel.org>,
+	Kuniyuki Iwashima <kuniyu@amazon.com>,
+	Ignat Korchagin <ignat@cloudflare.com>,
+	Eric Dumazet <edumazet@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 125/555] devres: add devm_remove_action_nowarn()
-Date: Fri,  4 Dec 2026 19:02:48 +0900
-Message-ID: <20261204100612.587840560@linuxfoundation.org>
+Subject: [PATCH 6.12 090/555] net: warn, if pf->create does not clear sock->sk on error
+Date: Fri,  4 Dec 2026 19:02:13 +0900
+Message-ID: <20261204100610.538426137@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -67,114 +70,44 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Danilo Krummrich <dakr@kernel.org>
+From: Ignat Korchagin <ignat@cloudflare.com>
 
-[ Upstream commit f1725160fd28a2e65e47166637aa44856a1a7f89 ]
+[ Upstream commit 48156296a08c615a6baae514096c4b2e543d1157 ]
 
-devm_remove_action() warns if the action to remove does not exist
-(anymore).
+All pf->create implementations have been fixed now to clear sock->sk on
+error, when they deallocate the allocated sk object.
 
-The Rust devres abstraction, however, has a use-case to call
-devm_remove_action() at a point where it can't be guaranteed that the
-corresponding action hasn't been released yet.
+Put a warning in place to make sure we don't break this promise in the
+future.
 
-In particular, an instance of `Devres<T>` may be dropped after the
-action has been released. So far, `Devres<T>` worked around this by
-keeping the inner type alive.
-
-Hence, add devm_remove_action_nowarn(), which returns an error code if
-the action has been removed already.
-
-A subsequent patch uses devm_remove_action_nowarn() to remove the action
-when `Devres<T>` is dropped.
-
-Signed-off-by: Danilo Krummrich <dakr@kernel.org>
-Link: https://lore.kernel.org/r/20250107122609.8135-1-dakr@kernel.org
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Stable-dep-of: 6c6508e742b4 ("usb: dwc3: xilinx: unwind ZynqMP platform init on probe failure and remove")
+Suggested-by: Kuniyuki Iwashima <kuniyu@amazon.com>
+Signed-off-by: Ignat Korchagin <ignat@cloudflare.com>
+Reviewed-by: Kuniyuki Iwashima <kuniyu@amazon.com>
+Reviewed-by: Eric Dumazet <edumazet@google.com>
+Link: https://patch.msgid.link/20241014153808.51894-9-ignat@cloudflare.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Stable-dep-of: 82052e5b5ec3 ("netfilter: nf_dup: preserve guard across NFQUEUE reinjection")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/base/devres.c  | 23 ++++++++++++++++++-----
- include/linux/device.h | 18 +++++++++++++++++-
- 2 files changed, 35 insertions(+), 6 deletions(-)
+ net/socket.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/base/devres.c b/drivers/base/devres.c
-index f229c5b3e7850..03da20f0431dc 100644
---- a/drivers/base/devres.c
-+++ b/drivers/base/devres.c
-@@ -757,25 +757,38 @@ int __devm_add_action(struct device *dev, void (*action)(void *), void *data, co
- EXPORT_SYMBOL_GPL(__devm_add_action);
+diff --git a/net/socket.c b/net/socket.c
+index a143b8f577bd9..b63029bfdee92 100644
+--- a/net/socket.c
++++ b/net/socket.c
+@@ -1559,9 +1559,9 @@ int __sock_create(struct net *net, int family, int type, int protocol,
+ 	err = pf->create(net, sock, protocol, kern);
+ 	if (err < 0) {
+ 		/* ->create should release the allocated sock->sk object on error
+-		 * but it may leave the dangling pointer
++		 * and make sure sock->sk is set to NULL to avoid use-after-free
+ 		 */
+-		sock->sk = NULL;
++		DEBUG_NET_WARN_ON_ONCE(sock->sk);
+ 		goto out_module_put;
+ 	}
  
- /**
-- * devm_remove_action() - removes previously added custom action
-+ * devm_remove_action_nowarn() - removes previously added custom action
-  * @dev: Device that owns the action
-  * @action: Function implementing the action
-  * @data: Pointer to data passed to @action implementation
-  *
-  * Removes instance of @action previously added by devm_add_action().
-  * Both action and data should match one of the existing entries.
-+ *
-+ * In contrast to devm_remove_action(), this function does not WARN() if no
-+ * entry could have been found.
-+ *
-+ * This should only be used if the action is contained in an object with
-+ * independent lifetime management, e.g. the Devres rust abstraction.
-+ *
-+ * Causing the warning from regular driver code most likely indicates an abuse
-+ * of the devres API.
-+ *
-+ * Returns: 0 on success, -ENOENT if no entry could have been found.
-  */
--void devm_remove_action(struct device *dev, void (*action)(void *), void *data)
-+int devm_remove_action_nowarn(struct device *dev,
-+			      void (*action)(void *),
-+			      void *data)
- {
- 	struct action_devres devres = {
- 		.data = data,
- 		.action = action,
- 	};
- 
--	WARN_ON(devres_destroy(dev, devm_action_release, devm_action_match,
--			       &devres));
-+	return devres_destroy(dev, devm_action_release, devm_action_match,
-+			      &devres);
- }
--EXPORT_SYMBOL_GPL(devm_remove_action);
-+EXPORT_SYMBOL_GPL(devm_remove_action_nowarn);
- 
- /**
-  * devm_release_action() - release previously added custom action
-diff --git a/include/linux/device.h b/include/linux/device.h
-index 95bfb360915b9..601e60c68504c 100644
---- a/include/linux/device.h
-+++ b/include/linux/device.h
-@@ -287,7 +287,23 @@ void device_remove_bin_file(struct device *dev,
- 			    const struct bin_attribute *attr);
- 
- /* allows to add/remove a custom action to devres stack */
--void devm_remove_action(struct device *dev, void (*action)(void *), void *data);
-+int devm_remove_action_nowarn(struct device *dev, void (*action)(void *), void *data);
-+
-+/**
-+ * devm_remove_action() - removes previously added custom action
-+ * @dev: Device that owns the action
-+ * @action: Function implementing the action
-+ * @data: Pointer to data passed to @action implementation
-+ *
-+ * Removes instance of @action previously added by devm_add_action().
-+ * Both action and data should match one of the existing entries.
-+ */
-+static inline
-+void devm_remove_action(struct device *dev, void (*action)(void *), void *data)
-+{
-+	WARN_ON(devm_remove_action_nowarn(dev, action, data));
-+}
-+
- void devm_release_action(struct device *dev, void (*action)(void *), void *data);
- 
- int __devm_add_action(struct device *dev, void (*action)(void *), void *data, const char *name);
 -- 
 2.53.0
 
