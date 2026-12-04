@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382456;
-	b=liRDMoM2oCsDH4ugMW2nsAztMOZOycJ0D+hoByBUjt6A4baueNv2Esj0XnGYIQkvroR6
-	 dfQRsO4Nh5kYunUaSUILJwjZyxiehCkCj2EsPcH1lBuA3Em4onJFaz4PeSnOZSbGXN3p7
-	 +ji34dD0WErpfimxnIF8REVLh7CKmmYdQGpHwvSbMAS40JPEi+PoGkVQ6qASUktUfm7kN
-	 yydtgpAg53urOsYHKC0NL3o5XbeKEBT3X/sZQRskNaqYM6Wm6Ivcd14+7tlU+5YLBZDEp
-	 ASE8gqO7DlOptT4Rcx89n/Q3nFqsPxmLgWSsuIbjlDc43fcWlojeP9wLnE/+1xIsRvw==
+	t=1796382459;
+	b=iKfw0y8KtFCm53QGJ90uhsr1pSWIMobBDIELdd7K9/2mzfyZ6KcxvWA6t83x8AcFZrF6
+	 dXOVhpI8F2Df1EA/xFfLwRPq+345Kv7y3k8I11v92gEx41mXk62zabXr05tvOTIrhPMgE
+	 OqbTZTeKvrDInkVc+30L4H6BBIIACnbYe+drKhAPDjshxbklzY0Mik6Tf+KG8K0uFahO0
+	 RKmiMBCIa6odULwu7EokjM09mqDnkVUja9KKUpJQzBoV7+1fECmML6lEVslIK21pV0Ol/
+	 QA8it3rn2BylGKsFEd0T+BZGxGCNFypmxl2F8Odypl8k5CiLdZoQauPPQP11Uk0Lkkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382456;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382459;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=X4+2aOrFL3Dlh/IsPZWOiI+cDOYBc8kDGuLV0nsMkc0=;
-	b=XQm/4Yy3Yg0OSuU3/ooW5t03cJnXDPRIarQiSVHR4wFFR3H90XujIFb6mu9CPFPwJe5Y
-	 l1MGkxkJ1vcFvrE7QGuheBOaIMQ3MnEY8SEII2VWtnPdPGE878dwTWSNc2KbTxMTIrzWe
-	 85MgYB5h2SjyjE6BDa4ps/iXkgYJcokyizNza63wvNsmzKMrPoa7igzf3mefWjXutKlUV
-	 mYR6uRk70ZdfpwgdsJ41qu9FMIubU7N7Ege69+MdiOtEksva1IkSbPoeLm1vjNAV+8HzN
-	 lEmKgHLLmYHzIWK6sLiOXLGLI8IT1psuDyFGtIJFSfK5+q6RK4otLZ/pQQ7QhD3AYkg==
+	bh=Xt3uLeYZlRoUjn/x5VdnFwZDpMNlTuKlsJmY+B+psvc=;
+	b=HsaflOFuFnCBcBAaTUYaMg+tXitns25NLWeczN/B86SewNdENsD6z9m/9gsV+uIVC+Bh
+	 UQw1a6IrHnZl2sfHwN6HJrLrFoa75EeplMzRQxALHyDmXgcvIs4jwjSZY+ReZoRAYMdUj
+	 +2z5TQOch0Za+VeDErmQ0JZz00c3zoTw8ABqT513dFVI27YmDv6axCA2T1wrAwMLijLX6
+	 h8JE2vNVtLFQSRNiVkyNIzKNavB2jO76u/uX0NBU4XCB7nF6RWEn4araZlR67z4V0o7ur
+	 MntD9EJ4IngEnIzJPInkVl3v9OvwayaqWo5h+Ibdgv8w975iDOdQcRtLMTNv1wfbXdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="p+w9ffl/";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bX+L9bZF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EA02606A330;
-	Fri,  4 Dec 2026 11:07:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A946606A32D;
+	Fri,  4 Dec 2026 11:07:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=p+w9ffl/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17CD81F00897;
-	Fri,  4 Dec 2026 11:07:35 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bX+L9bZF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADB3A1F000C2;
+	Fri,  4 Dec 2026 11:07:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382456;
-	bh=X4+2aOrFL3Dlh/IsPZWOiI+cDOYBc8kDGuLV0nsMkc0=;
+	s=korg; t=1796382459;
+	bh=Xt3uLeYZlRoUjn/x5VdnFwZDpMNlTuKlsJmY+B+psvc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=p+w9ffl/5QAPHGA4XVTEq4ws15rG174Q1pPU4b5+OrjPMIeB3d1eR8Hii8XfIQ4z8
-	 QNYzlOnUDcu4qNTTciTW1K20uCKsq/mX5bkxYqvrlEDzu37JnLTxeKWY7Kn7gCG+Sz
-	 cRTXE06SW5LtmCRm7VXHyfTaErMzLkgsY+RSpkpE=
+	b=bX+L9bZFRmaaEV9TV183Ur7obCe/Y3V4jlLk3i0iPkBF17Og5dsfoin9621MvzIv6
+	 hP6hZf8uMdySFoqwCd+i/hmuYDjdExUG2p2Y2Sco9k0JV3EjWYu2uPOeue6JGMpNJE
+	 WZiC8+6EtRNOEAHmd/3+7rnOE5/bzia041renZqA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Lance Yang <lance.yang@linux.dev>,
-	Jason Gunthorpe <jgg@nvidia.com>,
-	"David Hildenbrand (Arm)" <david@kernel.org>
-Subject: [PATCH 6.18 463/703] iommufd: fix cleanup when adding memfd folio pins fails
-Date: Fri,  4 Dec 2026 19:06:02 +0900
-Message-ID: <20261204100640.097413654@linuxfoundation.org>
+	Henry Martin <bsdhenrymartin@gmail.com>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Jakub Kicinski <kuba@kernel.org>
+Subject: [PATCH 6.18 464/703] ip6mr: prevent info-leak in ip6mr_cache_report()
+Date: Fri,  4 Dec 2026 19:06:03 +0900
+Message-ID: <20261204100640.125119722@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -68,106 +68,48 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: David Hildenbrand (Arm) <david@kernel.org>
+From: Henry Martin <bsdhenrymartin@gmail.com>
 
-commit b8ba6cc9943222676d46ac77d3d3de2685a55bf8 upstream.
+commit ea538b5790eed4f042ea787ea761cb1a695f8138 upstream.
 
-folio_add_pins() can fail after memfd_pin_folios() succeeded pinning a
-folio. Upcoming folio refcount limit checks will make this easier to
-trigger.
+The non-WHOLEPKT branch copies the IPv6 header at offset 0 and then
+appends 40 bytes with skb_put(), but the mrt6msg is written at offset 0
+after skb_reset_transport_header(), so the appended 40 bytes are never
+initialized.  They hold stale heap contents.
 
-Let's fix three problems in the error handling:
+The report is queued to the mroute6 socket and copied into the
+IP6MRA_CREPORT_PKT netlink attribute, disclosing the stale bytes to
+user space.  The stale bytes can contain kernel heap and image
+pointers, and the report is reachable from an unprivileged user
+namespace (MRT6_INIT in a new netns, plus the non-root
+RTNLGRP_IPV6_MROUTE_R group).
 
-1. pfn_reader_release_pins() uses the allocated array size instead of the
-   number of folios returned by memfd_pin_folios(). With large folios,
-   cleanup can unpin uninitialized entries. Remember the number of returned
-   folios and use that during cleanup.
+Use skb_put_zero() instead, as the IPv4 code does since
+commit 4f34002e2e376 ("ipmr: prevent info-leak in pmr_cache_report()").
 
-2. pin_memfd_pages() returns on failure without releasing the pins acquired
-   by the current call. Release the per-page pins for folios already
-   expanded into the page array, and the single pins for the remaining
-   folios.
+This issue was discovered by Tencent CodeBuddy Security.
 
-3. pfn_reader_next() returns on failure before updating batch_end_index,
-   even if the batch already contains successfully expanded folios. Update
-   it before propagating the error so cleanup releases those pins as well.
-
-Fixes: 92687c793644 ("iommufd: pfn_reader for file mappings")
+Fixes: 7bc570c8b4f75 ("[IPV6] MROUTE: Support multicast forwarding.")
 Cc: stable@vger.kernel.org
-Reviewed-by: Lance Yang <lance.yang@linux.dev>
-Reviewed-by: Jason Gunthorpe <jgg@nvidia.com>
-Link: https://patch.msgid.link/20261112-refcount_overflow_stable-v4-4-ad3deef0bd23@kernel.org
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Signed-off-by: Henry Martin <bsdhenrymartin@gmail.com>
+Reviewed-by: Ido Schimmel <idosch@nvidia.com>
+Link: https://patch.msgid.link/20261112042415.617221-1-bsdhenrymartin@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/iommu/iommufd/pages.c |   15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+ net/ipv6/ip6mr.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/drivers/iommu/iommufd/pages.c
-+++ b/drivers/iommu/iommufd/pages.c
-@@ -758,6 +758,7 @@ struct pfn_reader_user {
- 	struct file *file;
- 	struct folio **ufolios;
- 	size_t ufolios_len;
-+	unsigned long ufolios_count;
- 	unsigned long ufolios_offset;
- 	struct folio **ufolios_next;
- };
-@@ -777,6 +778,7 @@ static void pfn_reader_user_init(struct
- 	user->file = (pages->type == IOPT_ADDRESS_FILE) ? pages->file : NULL;
- 	user->ufolios = NULL;
- 	user->ufolios_len = 0;
-+	user->ufolios_count = 0;
- 	user->ufolios_next = NULL;
- 	user->ufolios_offset = 0;
- }
-@@ -820,6 +822,7 @@ static long pin_memfd_pages(struct pfn_r
+--- a/net/ipv6/ip6mr.c
++++ b/net/ipv6/ip6mr.c
+@@ -1132,7 +1132,7 @@ static int ip6mr_cache_report(const stru
+ 	/*
+ 	 *	Add our header
+ 	 */
+-	skb_put(skb, sizeof(*msg));
++	skb_put_zero(skb, sizeof(*msg));
+ 	skb_reset_transport_header(skb);
+ 	msg = (struct mrt6msg *)skb_transport_header(skb);
  
- 	offset >>= PAGE_SHIFT;
- 	user->ufolios_next = user->ufolios;
-+	user->ufolios_count = nfolios;
- 	user->ufolios_offset = offset;
- 
- 	for (i = 0; i < nfolios; i++) {
-@@ -836,8 +839,12 @@ static long pin_memfd_pages(struct pfn_r
- 			} else {
- 				int rc = folio_add_pins(folio, npin - 1);
- 
--				if (rc)
-+				if (rc) {
-+					unpin_user_pages(user->upages,
-+							 upages - user->upages);
-+					unpin_folios(user->ufolios + i, nfolios - i);
- 					return rc;
-+				}
- 
- 				while (npin--)
- 					*upages++ = folio_page(folio, offset++);
-@@ -1180,14 +1187,14 @@ static int pfn_reader_next(struct pfn_re
- 			return -EINVAL;
- 
- 		rc = pfn_reader_fill_span(pfns);
-+		pfns->batch_end_index = pfns->batch_start_index +
-+					pfns->batch.total_pfns;
- 		if (rc)
- 			return rc;
- 
- 		if (WARN_ON(!pfns->batch.total_pfns))
- 			return -EINVAL;
- 
--		pfns->batch_end_index =
--			pfns->batch_start_index + pfns->batch.total_pfns;
- 		if (pfns->batch_end_index == pfns->span.last_used + 1)
- 			interval_tree_double_span_iter_next(&pfns->span);
- 
-@@ -1242,7 +1249,7 @@ static void pfn_reader_release_pins(stru
- 		if (!user->file) {
- 			unpin_user_pages(user->upages + start_index, npages);
- 		} else {
--			long n = user->ufolios_len / sizeof(*user->ufolios);
-+			const unsigned long n = user->ufolios_count;
- 
- 			unpin_folios(user->ufolios_next,
- 				     user->ufolios + n - user->ufolios_next);
 
 
