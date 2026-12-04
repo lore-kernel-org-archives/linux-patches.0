@@ -1,55 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385925;
-	b=5WHBCCbNJupzyaFJq2SROON83eYya9BHto3MeA1mVDTtDZvD2rRAg0FI/xurt4C0PuYZ
-	 +WvDIJGdCTjxjTgf4wLCVIqLhnU/Rq6r/rF82oI3zSfubhrwQC/BYROGewB3h5/3G3x2N
-	 AwyWhbEjgBJWhYYmqW1ScOHDF3UhimKiqa1g622kh/TjhyXxWY7oxAd7VbkKWp9OOW+du
-	 hBg6EQLdvoPV1ccRLGlpxZT2nSl2OJ3VUHv5Y7WxqVvlcgKVprzoqBqdbqgXiaD+H85O/
-	 CYOe5erXAWoYVoDj9Z0vf5Yga8bg43oJNOo/K10SmdK1v/2Fa3m4C4RQhhTbkMLomUA==
+	t=1796385927;
+	b=YWodQk2PVoX1rKT00leIcK5jWpuHOB2LCTseli/8e9QEKkPMTprxtE7EBPqfltoIEEdp
+	 fzOvJ4E1WjQJHxbSZcHbuBg23M2pSFjeB/5ey6wyWNQQmdp2lzo8HOMMIYy2nmiWY9Q3f
+	 Nxa0RHUARqFkE6BfuHP8qoXnyS6255IgIEKYcfgdkdDeqwp4BE69/Co7FovCFBwf6wEVV
+	 kxwpfGMLpO3TkrrbD4OSXwrH/V/EL3L9zv/7S+Cph/XF+3U7+QVjWhEsFPJDEdyW5tnS4
+	 BtKURyKvIaiPwwepzWnck5FGFduPM3zxbV9GKSG6S6yCIJ3Ek/vBzsICZqkAxMJEl0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385925;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385927;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=72me1xvNW7aCjAF+mUsBaQTqrjbTx10hEvqVMnUu+JI=;
-	b=g77yNL7HiL7kLsh0FzyTJsVmYhs6+ltDpPYTMwoWHuT3PtyBi54qz9UiNorP1OvMrpDT
-	 m/Y4EPzINFK55wYi9ByB34kuJGIhF4xTTy+/E1WN4mFLyT8srlrtSjIo08mYhdGqMAoY8
-	 SaK/8AIut7y83AdhRrQrj5DeL8a+wA6Gue85GFVwFQq0cnx8tQi3iDIoSUseq9JPSdxPN
-	 OuB+MtizSHX6VH6e5Ms2wjjSDZbSEBdRpesWlui7VOcmj+c+waZh15Cb1EA/uyPaLeyKt
-	 BckxQbKbDbnhS/tLcwqIbvIp/5Ouxq3XxbbkRBER1ZaIjU0ejEwTLajaDhebTxtjw0A==
+	bh=pI9MMsLEIsTbNueTRPHqURPWjmElMpqaOuVDYzHrdDY=;
+	b=uccgVCe6BBNGp6GhTZBuofM27+Kyxi3ejqU3/1nKjTt4xXPa89hSL9j1SNBZrPJrczDA
+	 +CSertojy2ocinpa7gkP42tueoYmxp53KMzX9J7edCGlR+RpQs5b/Mn9PZ6BAdKOGbmX7
+	 sDOis08S0ddiWOfUNCiEyKA/xP8xVi2hveLYFz0pPAOpYubIB02bqvfERBGksiWFuO0aq
+	 XAsu9hbNVjSwGGwF+ZTE40ySgMbXH+rC+UdOvTprhEFlgP2SzsJw1ktJiRd98yIuNazmi
+	 nessqS6HT8G+mpLF3Dh00461Q7l9M+HZldllhbpOt6nRSADkvI5vxPZUxAjYADRoo1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H2LK3xIX;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=is2tN7Vz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50069606A32F;
-	Fri,  4 Dec 2026 12:05:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF2FE606A32F;
+	Fri,  4 Dec 2026 12:05:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H2LK3xIX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C286D1F000CE;
-	Fri,  4 Dec 2026 12:05:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=is2tN7Vz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26A611F000CE;
+	Fri,  4 Dec 2026 12:05:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385925;
-	bh=72me1xvNW7aCjAF+mUsBaQTqrjbTx10hEvqVMnUu+JI=;
+	s=korg; t=1796385927;
+	bh=pI9MMsLEIsTbNueTRPHqURPWjmElMpqaOuVDYzHrdDY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=H2LK3xIXAnctZREMnqQkHDsBZVg745MMUVdURPmYbrvfXA8yO4YhoL538eY/ue7zr
-	 gwQsKV35fWwalHrfrkaVBpgj5E2HyfgiSQ725rj+r3Y8S1MfmHOr0BVFdbReErwclA
-	 jTHvsfHc1EWgJ4Wnl0+HQsgGwe4j38rIhViiIeVM=
+	b=is2tN7Vz6ykr4Cjbmdlm5nIIGUZOLiWkDG2wG/c+NaohAUWaPBO3pPge0U7eLi5kS
+	 cAoKNRAJagKsK6lodprmdJtM3EafxlVe+J4Fkn9JNImrGU+gVCbULpktrqhHLgV2o4
+	 E8+WxX8/j/yomVkUGvv7Xj0dEj+d5bcCpS6me2Uc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
-	Andrea Parri <parri.andrea@gmail.com>,
-	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
-	Ingo Molnar <mingo@kernel.org>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
+	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0749/1167] sched/uclamp: Reject clamp values above SCHED_CAPACITY_SCALE
-Date: Fri,  4 Dec 2026 19:02:56 +0900
-Message-ID: <20261204100721.576939069@linuxfoundation.org>
+Subject: [PATCH 6.6 0750/1167] tracing/probes: Fix missing BTF kind checks in char pointer/array helpers
+Date: Fri,  4 Dec 2026 19:02:57 +0900
+Message-ID: <20261204100721.604243481@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -71,164 +67,59 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Andrea Parri <parri.andrea@gmail.com>
+From: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
-[ Upstream commit 8127ec8458df29bd702db602473042ccb9e619b9 ]
+[ Upstream commit c1e2c63e65421068566db3dde44dfd4fe7adb46d ]
 
-sched_setattr() accepts sched_util_min and sched_util_max values that do
-not fit in uclamp_se::value. A single thread can do:
+In struct btf_type, the type ID and byte size share a union, and only
+BTF_KIND_INT types are followed by a 32-bit integer encoding word.
+Because btf_type_is_char_ptr() and btf_type_is_char_array() do not
+verify that the outer type is BTF_KIND_PTR or that the resolved element
+type is a non-NULL BTF_KIND_INT before inspecting it, non-pointer BTF
+types can have their byte size misinterpreted as a BTF type ID, and
+arrays of non-integer types read out-of-bounds or misinterpret trailing
+BTF metadata as BTF_INT_* encoding bits.
 
-  sched_setattr(max = 800)		returns 0
-  sched_setattr(min = 0xfffffffe)	returns 0
-  sched_getattr()			min=2046 max=800
+Validate the BTF type kinds and NULL pointers before reading inner type
+metadata in both helpers.
 
-which leaves the minimum above both SCHED_CAPACITY_SCALE and the task's own
-maximum.
+Link: https://lore.kernel.org/all/179455851632.403392.258264246782960594.stgit@devnote2/
 
-The range check in uclamp_validate() relies on the + 1 wrapping -1, the
-reset value, to 0:
-
-	if (util_min + 1 > SCHED_CAPACITY_SCALE + 1)
-
-That only works for an unsigned type. util_min and util_max are int and
-SCHED_CAPACITY_SCALE is a long, so every negative value passes the check,
-and so does INT_MAX, whose + 1 wraps.
-
-uclamp_se_set() then truncates what got through to the 11 bits of
-uclamp_se::value, but computes the bucket from the full value. A minimum
-of 0xfffff800 is stored as 0 in the top bucket, where uclamp_rq_max_value()
-takes it for the highest active clamp once a higher value leaves the rq.
-The rq clamp falls below what the remaining tasks requested, and emptying
-their bucket trips the WARN_ON_ONCE() in uclamp_rq_dec_id(), without any
-privilege:
-
-  WARNING: kernel/sched/core.c:1862 at dequeue_task+0x2a3/0x2b0, CPU#0: repro/126
-  Call Trace:
-   __schedule+0x933/0x1320
-   schedule+0x36/0x100
-   do_nanosleep+0x61/0x190
-   hrtimer_nanosleep+0xb5/0x1d0
-
-Make util_min and util_max unsigned int, so that -1 is the only value that
-wraps. The pair check below is unaffected, since it skips -1 explicitly and
-anything else is at most SCHED_CAPACITY_SCALE by then.
-
-Requests that were only accepted because of this now fail with -EINVAL.
-
-The following program triggers the warning when run by any user outside
-a child cpu cgroup. With this applied, its 0xfffff800 request fails with
--EINVAL and the warning no longer appears:
-
-  #define _GNU_SOURCE
-  #include <pthread.h>
-  #include <sched.h>
-  #include <stdint.h>
-  #include <sys/syscall.h>
-  #include <time.h>
-  #include <unistd.h>
-
-  struct attr {
-      uint32_t size, policy;
-      uint64_t flags;
-      int32_t nice;
-      uint32_t prio;
-      uint64_t runtime, deadline, period;
-      uint32_t util_min, util_max;
-  };
-
-  static volatile int stop;
-
-  static void set_min(uint32_t v)
-  {
-      /* KEEP_POLICY | KEEP_PARAMS | UTIL_CLAMP_MIN */
-      struct attr a = { .size = sizeof(a), .flags = 0x38, .util_min = v };
-
-      syscall(SYS_sched_setattr, 0, &a, 0);
-  }
-
-  static void burn(long us)
-  {
-      struct timespec s, n;
-
-      clock_gettime(CLOCK_MONOTONIC, &s);
-      do
-          clock_gettime(CLOCK_MONOTONIC, &n);
-      while ((n.tv_sec - s.tv_sec) * 1000000 +
-             (n.tv_nsec - s.tv_nsec) / 1000 < us);
-  }
-
-  static void *bogus(void *arg)
-  {
-      set_min(0xfffff800);
-      while (!stop)
-          burn(1000);
-      return arg;
-  }
-
-  static void *worker(void *arg)
-  {
-      long v = (long)arg;
-
-      set_min(v);
-      while (!stop) {
-          burn(v == 800 ? 300 : 1500);
-          usleep(100);
-      }
-      return arg;
-  }
-
-  int main(void)
-  {
-      pthread_t t[3];
-      cpu_set_t c;
-      int i;
-
-      CPU_ZERO(&c);
-      CPU_SET(0, &c);
-      sched_setaffinity(0, sizeof(c), &c);
-      pthread_create(&t[0], NULL, bogus, NULL);
-      usleep(50000);
-      pthread_create(&t[1], NULL, worker, (void *)500L);
-      pthread_create(&t[2], NULL, worker, (void *)800L);
-      sleep(15);
-      stop = 1;
-      for (i = 0; i < 3; i++)
-          pthread_join(t[i], NULL);
-      return 0;
-  }
-
-An LLM helped find the warning and write this patch and its tests.
-
-Fixes: 480a6ca2dc6e ("sched/uclamp: Allow to reset a task uclamp constraint value")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Signed-off-by: Andrea Parri <parri.andrea@gmail.com>
-Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-Signed-off-by: Ingo Molnar <mingo@kernel.org>
-Reviewed-by: Vincent Guittot <vincent.guittot@linaro.org>
+Fixes: 27973e5c64b9 ("tracing/probes: Add string type check with BTF")
 Cc: stable@vger.kernel.org
-Link: https://sashiko.dev/#/patchset/20261016062629.2102883-1-sh_def%40163.com
-Link: https://patch.msgid.link/20261102134831.243255-1-parri.andrea@gmail.com
-[ sashal: Applied the change to uclamp_validate() in the older core scheduler file, since the function hasn't yet moved to its separate syscalls file there. ]
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+[ sashal: Adapted btf_type_is_char_ptr/array hunks to the older code, which passes a &tid argument to btf_type_skip_modifiers() instead of NULL. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/sched/core.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ kernel/trace/trace_probe.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index c1c587d8cc56d..bd624c7d2a74b 100644
---- a/kernel/sched/core.c
-+++ b/kernel/sched/core.c
-@@ -1898,8 +1898,8 @@ static int sysctl_sched_uclamp_handler(struct ctl_table *table, int write,
- static int uclamp_validate(struct task_struct *p,
- 			   const struct sched_attr *attr)
- {
--	int util_min = p->uclamp_req[UCLAMP_MIN].value;
--	int util_max = p->uclamp_req[UCLAMP_MAX].value;
-+	unsigned int util_min = p->uclamp_req[UCLAMP_MIN].value;
-+	unsigned int util_max = p->uclamp_req[UCLAMP_MAX].value;
+diff --git a/kernel/trace/trace_probe.c b/kernel/trace/trace_probe.c
+index 4265518ce967c..1a0e03dc59c07 100644
+--- a/kernel/trace/trace_probe.c
++++ b/kernel/trace/trace_probe.c
+@@ -325,6 +325,9 @@ static bool btf_type_is_char_ptr(struct btf *btf, const struct btf_type *type)
+ 	u32 intdata;
+ 	s32 tid;
  
- 	if (attr->sched_flags & SCHED_FLAG_UTIL_CLAMP_MIN) {
- 		util_min = attr->sched_util_min;
++	if (BTF_INFO_KIND(type->info) != BTF_KIND_PTR)
++		return false;
++
+ 	real_type = btf_type_skip_modifiers(btf, type->type, &tid);
+ 	if (!real_type)
+ 		return false;
+@@ -350,6 +353,11 @@ static bool btf_type_is_char_array(struct btf *btf, const struct btf_type *type)
+ 	array = (const struct btf_array *)(type + 1);
+ 
+ 	real_type = btf_type_skip_modifiers(btf, array->type, &tid);
++	if (!real_type)
++		return false;
++
++	if (BTF_INFO_KIND(real_type->info) != BTF_KIND_INT)
++		return false;
+ 
+ 	intdata = btf_type_int(real_type);
+ 	return !(BTF_INT_ENCODING(intdata) & BTF_INT_SIGNED)
 -- 
 2.53.0
 
