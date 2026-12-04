@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388727;
-	b=duhmlMJ4ZscZwf7ipwFP2+hdmh+C14oTxrzw+K3yCOrhE4txNsyGzXg5MVsrHElbU5Ex
-	 5GHFPFfo/gMLLCL3S9Vko3o4rF916KmB4sekiwFQX053QGaPrlXm4e/gvl8uVc2ylJmDy
-	 MK788PxPGbvKvdfW2SRgLb0pKjQoH4Wum2x4lXHgDBsNsnUUXDehUdoEFqgL0JDdxPPSf
-	 S6C4gn/gMLroHGiJUZPZlA0ouz9zc4FCqItW2WadPipNw4m1ctMt72wRYQSiVywtQWXw2
-	 /Yl/emGJA+DeoxOcrUmfFXnKumuo4TXzXw10iJCk41dp6x7epSasqlpb4usZqlGO98w==
+	t=1796388729;
+	b=xpJ9tJbirp/RQcLMQzC05sGTbMpjT4qxfFUxI/CvChh6uGHaI8Eb79qXxtkFWV/klVo8
+	 ofh3chwYKlLCrblI3J49tlEF4C3fAW+0rwWRD+R/vCKulgmMGht/l1SiqDuHVrLXxsot1
+	 4UJ1Ho45X4/tn1NbqbCT/GDzuXK40McnwwOpRHtI99zDv91+1kRUruo0lfY5EWwSEL9Ji
+	 ji21znjhCMKO77SwuU7IJf87WwLNRm+eMrMa81NrOGl30+DsHGwRbdSuyD5lSIOHATF3w
+	 /rmvLvFlalTPGAtzKAoT5ZoFnzasgFWyaWWUZIr7hjOl3TIMSuVIA282SqGSmPqpRdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388727;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388729;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=SX8E60D+Jubr+tcA3wR7C5oWZso+B8sWR9bbaYLs10I=;
-	b=quCOXf2hr6Qm9bi+I0LGcBFOMapaqqhA3qwh9df+G1d+ARtKSgHPnigXFUtQpUzVQ75b
-	 nxk5QOfxtEheAr4M7IRZz/lzvjnhLIHOvs1DZwCALXLaRwuEYBOAqvXPXjce/TkRK50Vo
-	 TWobg+JO/ACcq90qs4qjzFDNtR7k2Mv07IYBgyCkNi9MheWG44MhTvN6YGZTpRrA+diT2
-	 XMHTd3x0MvPVHgyf2CCW6B0zznxIoxFUeuDin5wTrjbegylvJjADpn9Fzfr5tWAv3mXkZ
-	 MA/vp0BC6CWGEor5efkX12B/MbNTrweXroEfB3Y8umHegh9bj/Zvl/IZAh309M5W1fQ==
+	bh=8GZIbwUW625RrQCWjDik0RFgRbETdVpt5UDaSMnnpqo=;
+	b=cuHv/0abTfE2oIaexOlIdvUEg15D7LmLdUK0yKtgYC1dOjGB/ZL3b0tXO6Glx7pWmiO4
+	 hbAB5UbbXUKO4JU9RX28xiKnQsL9hEe9vFTxJWe/t0KXaxUj2rkIt3bWBH7hhLVF1wwQC
+	 CLFp8s53I4bbRBMU3AO7zh6m1n2lpQ07xOYSb6rXy4UCoQEzPep+EsOiyR0YlTulSH6SY
+	 fPEpoFZVwwIQpUUiseP8njIGc7m/zQI+CCUz4IRUbsvUWPPftt7t/BBbx9lbsQiOtMB1R
+	 yFZ2rHQ/J5INPF9L9AuKc/pPTYt+G5mhxp3YWsol4uyxkZzRu2WRRrGUcfNqRLU/WxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lnehuktq;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TSTcuPiu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53B7E606A32C;
-	Fri,  4 Dec 2026 12:52:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A383E606A32C;
+	Fri,  4 Dec 2026 12:52:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lnehuktq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9CDD21F00936;
-	Fri,  4 Dec 2026 12:52:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TSTcuPiu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 14A451F00937;
+	Fri,  4 Dec 2026 12:52:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388727;
-	bh=SX8E60D+Jubr+tcA3wR7C5oWZso+B8sWR9bbaYLs10I=;
+	s=korg; t=1796388729;
+	bh=8GZIbwUW625RrQCWjDik0RFgRbETdVpt5UDaSMnnpqo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lnehuktqQ/1IYN60GwM82cNVlnPW00lAD5dv0wclaBOjQOFmTztbiK+CWDk8jM76J
-	 iBBIXBxcjfcSdWNeWDWJ6T0gzCTjP5MXK+cfa7I5nU8ELVwXIhkx31jGNyYNWoY89x
-	 YzujauTNzbVEISb9BNPU7DZWaRyp8kYt8xFH+FRI=
+	b=TSTcuPiuuuarjUL65wt8z28KNGMy+DYVRkc7nB6mjna0jOYTTjKyy5YklgVptvbie
+	 //5OFPAy2r/2JAoccEjiDpMaqhKvnkxp7FDkWt5jJ3zF0JctEN/4QGWqHyz4J317Wn
+	 ty3Kbb4nSjMsekSFPr14CV7yvkuSfIZ/ErdDVWbM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
+	Rosen Penev <rosenp@gmail.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0730/1059] tracing/probes: Reject array count on non-dereference string sources
-Date: Fri,  4 Dec 2026 19:04:21 +0900
-Message-ID: <20261204100702.880459215@linuxfoundation.org>
+Subject: [PATCH 6.1 0731/1059] gpio: mvebu: name regmaps to fix debugfs collisions
+Date: Fri,  4 Dec 2026 19:04:22 +0900
+Message-ID: <20261204100702.905951859@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -67,58 +69,79 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+From: Rosen Penev <rosenp@gmail.com>
 
-[ Upstream commit 0941144ebeaf3ce46c80711f00e935921eb28b21 ]
+[ Upstream commit 4d305c2273123119c27d6e4c822215e650c451e3 ]
 
-The runtime array loop (FETCH_OP_LP_ARRAY) for string types requires a
-preceding memory dereference instruction so it can advance the pointer
-address on each iteration. Non-dereference string sources such as $comm,
-immediate strings, and eprobe event fields cannot be indexed as pointer
-arrays, but finalize_fetch_insn() still accepts an array count on them
-and emits an invalid FETCH_OP_LP_ARRAY sequence.
+Each marvell,armada-370-gpio node provides both 'gpio' and 'pwm'
+register windows, and the driver creates one regmap per window on the
+same platform device.  The shared regmap_config was unnamed, so both
+maps defaulted their debugfs directory to dev_name(), e.g.
 
-Reject string array counts when the preceding operation is not a memory
-dereference.
+  debugfs: 'f1018100.gpio' already exists in 'regmap'
 
-Link: https://lore.kernel.org/all/179455855309.403392.4197028577158545202.stgit@devnote2/
+because the PWM regmap (and on Armada XP the per-CPU regmap) claimed
+the same directory as the GPIO regmap.
 
-Fixes: 40b53b771806 ("tracing: probeevent: Add array type support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-[ sashal: Added a check rejecting string-array counts on non-dereference sources, inlined in the parser with goto fail, plus a FETCH_OP_TP_ARG case in the fail: cleanup to free the string. ]
+Give each regmap a distinct .name so the debugfs directories become
+'<dev>.gpio', '<dev>.percpu' and '<dev>.pwm'.  This only affects
+debugfs naming; register access is unchanged.
+
+Assisted-by: opencode:big-pickle
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
+Reviewed-by: Linus Walleij <linusw@kernel.org>
+Link: https://patch.msgid.link/20260905004334.177074-1-rosenp@gmail.com
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Stable-dep-of: 42269cdb3d3b ("gpio: mvebu: fix sleeping-while-atomic in mvebu_gpio_level_irq_mask()")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/trace/trace_probe.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ drivers/gpio/gpio-mvebu.c | 19 +++++++++++++++++--
+ 1 file changed, 17 insertions(+), 2 deletions(-)
 
-diff --git a/kernel/trace/trace_probe.c b/kernel/trace/trace_probe.c
-index 9fdd0cbf50143..c1d12d56af124 100644
---- a/kernel/trace/trace_probe.c
-+++ b/kernel/trace/trace_probe.c
-@@ -712,6 +712,12 @@ static int traceprobe_parse_probe_arg_body(const char *argv, ssize_t *size,
- 			 * For the symstr, it doesn't need to dereference, thus
- 			 * it just get the value.
- 			 */
-+			if (parg->count && (code->op != FETCH_OP_DEREF &&
-+					    code->op != FETCH_OP_UDEREF)) {
-+				trace_probe_log_err(offset + (t ? (t - arg) : 0),
-+						    BAD_STRING);
-+				goto fail;
-+			}
- 			code++;
- 			if (code->op != FETCH_OP_NOP) {
- 				trace_probe_log_err(offset, TOO_MANY_OPS);
-@@ -784,7 +790,8 @@ static int traceprobe_parse_probe_arg_body(const char *argv, ssize_t *size,
- 	if (ret) {
- 		for (code = tmp; code < tmp + FETCH_INSN_MAX; code++)
- 			if (code->op == FETCH_NOP_SYMBOL ||
--			    code->op == FETCH_OP_DATA)
-+			    code->op == FETCH_OP_DATA ||
-+			    code->op == FETCH_OP_TP_ARG)
- 				kfree(code->data);
+diff --git a/drivers/gpio/gpio-mvebu.c b/drivers/gpio/gpio-mvebu.c
+index 0abf413170324..8e893aef83d56 100644
+--- a/drivers/gpio/gpio-mvebu.c
++++ b/drivers/gpio/gpio-mvebu.c
+@@ -603,6 +603,21 @@ static void mvebu_gpio_irq_handler(struct irq_desc *desc)
+ }
+ 
+ static const struct regmap_config mvebu_gpio_regmap_config = {
++	.name = "gpio",
++	.reg_bits = 32,
++	.reg_stride = 4,
++	.val_bits = 32,
++};
++
++static const struct regmap_config mvebu_gpio_percpu_regmap_config = {
++	.name = "percpu",
++	.reg_bits = 32,
++	.reg_stride = 4,
++	.val_bits = 32,
++};
++
++static const struct regmap_config mvebu_pwm_regmap_config = {
++	.name = "pwm",
+ 	.reg_bits = 32,
+ 	.reg_stride = 4,
+ 	.val_bits = 32,
+@@ -843,7 +858,7 @@ static int mvebu_pwm_probe(struct platform_device *pdev,
+ 			return PTR_ERR(base);
+ 
+ 		mvpwm->regs = devm_regmap_init_mmio(&pdev->dev, base,
+-						    &mvebu_gpio_regmap_config);
++						    &mvebu_pwm_regmap_config);
+ 		if (IS_ERR(mvpwm->regs))
+ 			return PTR_ERR(mvpwm->regs);
+ 
+@@ -1112,7 +1127,7 @@ static int mvebu_gpio_probe_raw(struct platform_device *pdev,
+ 
+ 		mvchip->percpu_regs =
+ 			devm_regmap_init_mmio(&pdev->dev, base,
+-					      &mvebu_gpio_regmap_config);
++					      &mvebu_gpio_percpu_regmap_config);
+ 		if (IS_ERR(mvchip->percpu_regs))
+ 			return PTR_ERR(mvchip->percpu_regs);
  	}
- 	kfree(tmp);
 -- 
 2.53.0
 
