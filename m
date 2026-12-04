@@ -1,51 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381015;
-	b=OcJu52sYfQ9IKIcsaITPeQ7FQFhOxoRqmIJGRwiptVoS0i18r3EZ3T9vMwdcCwqoAaVG
-	 FM7j/l0/M40BPMXcvDW4XNMR6IV1L9kE4EqXnB+XI2NlD+f2IRC+LjcD1bwngdYVEBFQp
-	 i4abc0sR7HGs8QHN1hoeKP+GoQlurHRofIC+tEfyXEG7xuObWAHpNpGxSoUDNmr+K/kiV
-	 j2cHY9xsn+kF1tVIQmei+L/xND7MaArKncLXWTVKAhMitxErspCn51Rdqwbq+MHtPf5eO
-	 OAkV/88u/rsLNq8hS3KsTOOhQY8OCpbAo2LMf0dMMgdbyFBlyoRAnscTrteUf+NGnCA==
+	t=1796381017;
+	b=do8x+vnj44eDKLh07OMArmnMIlvsA8xekhMCJhV7otX3B4+zS6IAZ5hBijOvI+gK6oWb
+	 GvkFUV3vxIt6jHYShDEPpJzxPpNxfUYQDJQEuFxknROi/Wmq5OYhDz87CDGHDgVlYfSwD
+	 Vu4zHeY2kZPSBt7JBa39StSvyvSMOjJ7JXqPyEmhKtErsI43UR8nwoRts1NycVru+4TOV
+	 SPG5V2vtGlRkMPkTNRm2kuf/HiOZMkYwdSXiNjSRs4IlNDjZPHi49Gf/0B1kIM9ifrvrf
+	 /5lTAqVfzVn4PRGedmZVc1Y5OUGzo7BaTlYwSa1H1A4MMLtJqFIz7CmWMP0inYmGLDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381017;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=H5PKT+R9R6MkJrgN3CdefHuKBIDaTSXmYRe9GKTlXjI=;
-	b=HJ1RkLMzWW2ZuO9PLxb0o7RHvs1i/5e000IEHLLJz97IhhLnxVXL7ZHMLUBUuHJO8vJ3
-	 2MRChafiU6WmsUBxXQ+OIQQEzmjGvnXvL0FlT+ciABXDt5Eh5AtXENohVwgCd4Gw7gUln
-	 iH6lBN88t0UOXjdZE1VJpjBhQ326blabNu0VnuivVVrj4xoGSDAmswBVhcoDdwi0W7xMR
-	 fg+4j0P09nEnmrltuBOkCaO/GbMnjzJq258spOov/MKu3AQnGUqIi97d/GK8PQoMddbbY
-	 wpPDD+/VpORthQgOPARv42XPp/BdlbaFV98ZP0ZWsYa72TKYUB2dkIR7p9e/5uhmevA==
+	bh=NLSvFdESCmO8SGRYYsyqF9z9tdufkH8FoNGi+eb+UA0=;
+	b=rDfwhIoSSwnAtyC+m8OhJN+rIoRweDABc/nwnVrSLaA8m1Y5CECRAuH8SlwvijtpEiAp
+	 ToXBM/z8LTsIwi68SE+uz7tWwPKskMIpV0E9H5nuKA9m7SDMJDc58r+Y325Ao/rjO9VCJ
+	 FdARXsHrDCg+dGBKD4wdEC1uXlHRpc1/XLGmoVaCpPMHNZMbqU3ZqFDGB715/wgq9TPKl
+	 WXUHmy9WUWsAMkc7quFxEfLNZqteIDzKjN/rIPVnDncI+dGfMrx1eqhLvDPduHUiVw+YX
+	 vJeijFjxD9IVxraVwmDJ91v6aJDmw0GbYXJpEcmCg8EMU1B/zLN5vaKV8o0rnC/41Eg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jOXJsYM0;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sUnSiNT0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77913606A322;
-	Fri,  4 Dec 2026 10:43:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7097606A33F;
+	Fri,  4 Dec 2026 10:43:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jOXJsYM0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB2E51F000CE;
-	Fri,  4 Dec 2026 10:43:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sUnSiNT0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 328121F00936;
+	Fri,  4 Dec 2026 10:43:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381015;
-	bh=H5PKT+R9R6MkJrgN3CdefHuKBIDaTSXmYRe9GKTlXjI=;
+	s=korg; t=1796381017;
+	bh=NLSvFdESCmO8SGRYYsyqF9z9tdufkH8FoNGi+eb+UA0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jOXJsYM0GLhqaLqRmkf7bXP7Y8Uo6KUbSnT+t6kqjxyW/R62NI37SZiCfmrL26hd5
-	 D9Cc5bF4owUiNASSxH2aLxxruCOor5KWLd9EDDF4RevlkJgpkbt6X8lxb8P0iVaI/f
-	 45BD8cU5dd/HLy9nrTLoU/4pFZ2VmZ1nEanQuxi0=
+	b=sUnSiNT0wTYaMrAAtvQnJyhWGi4yntbmEqENTH+q5MsEtZcZn8ddSjPYrxOo1oaNd
+	 WoZfX0gjFNlEItaITt5muzE/DEQ97rJ3C3E1otTHEuhhLAg4AjmWqgyt4yrvVpJHNC
+	 91G0ZOA61JY4wUVOBOROFQdByncWnBKt5aJi9nIw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jaeyeong Lee <lee@jaeyeong.cc>,
+	Hyunwoo Kim <imv4bel@gmail.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	David Ahern <dsahern@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Aaron Conole <aconole@redhat.com>,
+	Justin Iurman <justin.iurman@gmail.com>,
 	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH 7.3 520/742] net/tls: serialize context removal in tls_device_down()
-Date: Fri,  4 Dec 2026 19:06:24 +0900
-Message-ID: <20261204100648.981349582@linuxfoundation.org>
+Subject: [PATCH 7.3 521/742] ipv6: gro: limit the number of extension headers
+Date: Fri,  4 Dec 2026 19:06:25 +0900
+Message-ID: <20261204100649.008134549@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -67,69 +73,81 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jaeyeong Lee <lee@jaeyeong.cc>
+From: Eric Dumazet <edumazet@kernel.org>
 
-commit 81c8333141b9aa465d98bb4c035284556e699701 upstream.
+commit 050f2adb60434a2b4dee2cf3350269379a32cf72 upstream.
 
-tls_device_down() moves each context to tls_device_down_list while
-holding tls_device_lock. It then drops its reference and removes the
-context after releasing the lock.
+Hyunwoo Kim reported that a long chain of IPv6 extension headers
+can push the transport header offset of a GRO packet beyond what
+the 16-bit skb->transport_header can store. The truncated offset
+is later used by gro_receive_network_flush() to locate the network
+header of a packet held in the GRO list, leading to an out-of-bounds
+read.
 
-tls_device_queue_ctx_destruction() removes contexts from the same list
-under tls_device_lock. If it removes an adjacent context while
-tls_device_down() is deleting its node, the two list updates can
-interleave. One update can then target a context freed by the other path,
-causing a use-after-free write.
+Since commit 3744b0964d52 ("ipv6: Implement limits on extension header
+parsing"), ip6_protocol_deliver_rcu() drops packets carrying more than
+IP6_MAX_EXT_HDRS_CNT extension headers, but ipv6_gro_pull_exthdrs()
+was left unbounded.
 
-Drop the reference and remove the context in the existing
-tls_device_lock critical section. Keep tls_device_free_ctx() after
-releasing the lock.
+There is no point trying to aggregate packets that the stack is going
+to drop anyway if they are locally delivered. Apply the same limit in
+ipv6_gro_pull_exthdrs().
 
-This issue was found with a static analysis tool.
+When the limit is hit, @proto still designates an extension header.
+Extension header offloads have no gro_receive() callback, so
+ipv6_gro_receive() takes its existing "goto out" path with flush set,
+and the packet is given to the normal receive path. Local delivery
+drops it with SKB_DROP_REASON_IPV6_TOO_MANY_EXTHDRS, while forwarded
+packets are simply not aggregated.
 
-Fixes: f6336724a4d4 ("net/tls: Remove the context from the list in tls_device_down")
+An extension header being at most 2048 bytes, this bounds a chain
+to 24576 bytes.
+
+Note that offsets can still accumulate over nested encapsulations,
+so the places storing them should be hardened separately.
+
+Fixes: 4b0ebbca3e16 ("net: gro: move L3 flush checks to tcp_gro_receive and udp_gro_receive_segment")
 Cc: stable@vger.kernel.org
-Signed-off-by: Jaeyeong Lee <lee@jaeyeong.cc>
-Link: https://patch.msgid.link/20261112043209.102404-1-lee@jaeyeong.cc
+Reported-by: Hyunwoo Kim <imv4bel@gmail.com>
+Link: https://lore.kernel.org/netdev/avTTQNyvwPP6LtGx@v4bel/
+Signed-off-by: Eric Dumazet <edumazet@kernel.org>
+Cc: Daniel Borkmann <daniel@iogearbox.net>
+Cc: David Ahern <dsahern@kernel.org>
+Cc: Ido Schimmel <idosch@nvidia.com>
+Tested-by: Hyunwoo Kim <imv4bel@gmail.com>
+Reviewed-by: Ido Schimmel <idosch@nvidia.com>
+Reviewed-by: Aaron Conole <aconole@redhat.com>
+Link: https://patch.msgid.link/20261113124625.4010206-2-edumazet@kernel.org
+Reviewed-by: Justin Iurman <justin.iurman@gmail.com>
 Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/tls/tls_device.c |   10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ net/ipv6/ip6_offload.c |    8 ++++++++
+ 1 file changed, 8 insertions(+)
 
---- a/net/tls/tls_device.c
-+++ b/net/tls/tls_device.c
-@@ -1350,6 +1350,8 @@ static int tls_device_down(struct net_de
- 	spin_unlock_irqrestore(&tls_device_lock, flags);
+--- a/net/ipv6/ip6_offload.c
++++ b/net/ipv6/ip6_offload.c
+@@ -26,6 +26,7 @@ static int ipv6_gro_pull_exthdrs(struct
+ {
+ 	const struct net_offload *ops = NULL;
+ 	struct ipv6_opt_hdr *opth;
++	int exthdr_cnt = 0;
  
- 	list_for_each_entry_safe(ctx, tmp, &list, list)	{
-+		bool free_ctx;
+ 	for (;;) {
+ 		int len;
+@@ -38,6 +39,13 @@ static int ipv6_gro_pull_exthdrs(struct
+ 		if (!(ops->flags & INET6_PROTO_GSO_EXTHDR))
+ 			break;
+ 
++		/* Same limit as ip6_protocol_deliver_rcu().
++		 * @proto is left pointing to an extension header,
++		 * so that the caller does not aggregate this packet.
++		 */
++		if (unlikely(exthdr_cnt++ >= IP6_MAX_EXT_HDRS_CNT))
++			break;
 +
- 		/* Stop offloaded TX and switch to the fallback.
- 		 * tls_is_skb_tx_device_offloaded will return false.
- 		 */
-@@ -1387,17 +1389,19 @@ static int tls_device_down(struct net_de
- 		 */
- 		spin_lock_irqsave(&tls_device_lock, flags);
- 		list_move_tail(&ctx->list, &tls_device_down_list);
-+		/* Serialize the final removal with sk_destruct. */
-+		free_ctx = refcount_dec_and_test(&ctx->refcount);
-+		if (free_ctx)
-+			list_del(&ctx->list);
- 		spin_unlock_irqrestore(&tls_device_lock, flags);
- 
- 		/* Device contexts for RX and TX will be freed in on sk_destruct
- 		 * by tls_device_free_ctx. rx_conf and tx_conf stay in TLS_HW.
--		 * Now release the ref taken above.
- 		 */
--		if (refcount_dec_and_test(&ctx->refcount)) {
-+		if (free_ctx) {
- 			/* sk_destruct ran after tls_device_down took a ref, and
- 			 * it returned early. Complete the destruction here.
- 			 */
--			list_del(&ctx->list);
- 			tls_device_free_ctx(ctx);
- 		}
- 	}
+ 		opth = skb_gro_header(skb, off + sizeof(*opth), off);
+ 		if (unlikely(!opth))
+ 			break;
 
 
