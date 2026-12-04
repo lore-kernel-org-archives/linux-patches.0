@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383092;
-	b=OBJ2sJF4EgKMevtewdRb3T2hda/kWT52C0O+Wn3CTaOycQnckYzvbj45KFp6pe6Pvkkn
-	 9gCvZ4fi3rjdFezpui72qkf6lN1kcTbbHr2oOyQnDa3+qMX5ycdYh3L089mqP6KOwT66K
-	 leRkaXw8kHqPLFy2h8xBdwhPAQ79mTNXpWjVLBaKn5ViodQz/Cnwzui7lEmXHHe0LvA2s
-	 mYoHOrHTIl/KIVq5Z7TN1MMoTkjxYA/bDmOtfHCUPzuyOaQukYCuwYZKDJnLXtDDcoFdM
-	 PqWDCqS49auni2Tm2lk5lH6OanjFtX/VUiVWFPA5WWaaF/lt9cU+0/yj8TOpVVvdJLg==
+	t=1796383095;
+	b=NpNt3QEWRJ7AYdJqWbbm0M/K6WG2E1FolKPxjLjBXac76PIIi4t4f8DKvZfl3xI1ulAD
+	 9AmHgQaEELGKtuKEtulwxqtl/thJ/6rXzJj1SuAgdtFGmU/6S22ZXsAGPviBjLvDyLiwR
+	 /PX+AMY676c9ewNLEmMSbWI7QjraO9r3in/y+K/DQpwIaYuaUF3VJXlJfvyeU5rH3cCcC
+	 XFZMsmrhBMHxTjebGC5R2EyXueizs1FWeHi6cYfTNvYqQ9+9HbBh1eBmObmf23BqiWuK4
+	 b3bR8ZO+l5WL8gIw3AKaYVkjEJUq+wc/RQ7sAJmrJ/j8Jwk4LWF/EbDddOhCdx+QT2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383092;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383095;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=jsqBd+fSNxIEvRhpSf9Bc7AZDEgegh7oPwMaCAzj5OM=;
-	b=HQz7nyy+Wh2IzDoCrFpzD1pnIxqm2x+DO2IB7M/WbtcsYJYo/veTrY8DF/OEtFoUhNmW
-	 fcMqPTWrTD8n4mFyWaeK8RTel0v8qRO86MMXZL5OUwLMwF1i5tNBsWaDQPu5T3I7IHhR1
-	 Ep7/cHTA77IAKjKY3jbMhqGZWnVHVYHcLpZJ2LAMoKVWn5C9ioTiVbidzt/Ri66qxILDt
-	 MVztZw09mIem/FrIyYRgBB8yuR+NSOlQ3/cjv4FXcPVehLGqSpNyuAhwkBQueqNmo8tdk
-	 3gaOTcHkbKqERxhyKaHNqC44e4Y13Gkweq/rgpkLJdZ6CoRKCX8u1H9QDfowX7S5bWg==
+	bh=bgTdQdb4FGz9LA4qmi8LDiPqUpnsIXYGRUp49UvNgYM=;
+	b=MRlCFWgKO08gCG444cH1PRfiReVOyw/9NWeykt0ms14DXac430yFiY6KSzd+l9cduqYU
+	 ofNXnFDCq2Et74z1I6NZdGKnvv36NWPj6X0bBN2oJ8KF4/xFtq09guWMBnEOuZVuoWg/9
+	 NFN8L2UozfrR9d8Q+YvwsYR5PIPF5IsJYiIKJxjmqNjie+BF7zaHutVC6OpvDUXeQ9Uax
+	 rTZi9FdmMNDkLQe+O7MQKZiAvOXexF+TAIGY6cxFWkFAPwsuenJPxeWNtSq43PICSK5Nm
+	 GeRfmW4yCGh3YZn422zvEybeRwWQgHuiJj+nTUHDAnmL5Fbsyeq8R5VEJlPEgWtGRlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="n/7SuK4U";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=srZezYzg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D11FD606A338;
-	Fri,  4 Dec 2026 11:18:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 854AF606A322;
+	Fri,  4 Dec 2026 11:18:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=n/7SuK4U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 041B91F00936;
-	Fri,  4 Dec 2026 11:18:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=srZezYzg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC9AF1F00936;
+	Fri,  4 Dec 2026 11:18:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383092;
-	bh=jsqBd+fSNxIEvRhpSf9Bc7AZDEgegh7oPwMaCAzj5OM=;
+	s=korg; t=1796383095;
+	bh=bgTdQdb4FGz9LA4qmi8LDiPqUpnsIXYGRUp49UvNgYM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=n/7SuK4UKhhoATJLrMyKZQGTxxaPekTrbiE3s3IaL4iMfgqwbj+KHbXB3jgf3OMdv
-	 4PBDdDqCw9uvABXegeBjgH5Z9RQTsfpsRDcEf9FeTg9okOmG788SehSSkMClkGtpLp
-	 SA3zHzilI2tgt/st2XPERm2KxLJDff6RqKbK84B8=
+	b=srZezYzggxq5j0GtxMx+dstQcaM1w71mgkKktPl3M74nAtMVGQLlyvQ+GSXSgefpX
+	 0HinKOY7OgujjEYr4nOER1bweVJC7BdLkHpzKx3BXB/BM6/TdzP7T+/AAmqtAAssiQ
+	 WbOwSq3ZImVjLOs2z/sJ7dYlpQ1hhdzjsGweZKxQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Zhao Li <enderaoelyther@gmail.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 084/555] Bluetooth: L2CAP: Only accept LE responses to outstanding requests
-Date: Fri,  4 Dec 2026 19:02:07 +0900
-Message-ID: <20261204100610.360341438@linuxfoundation.org>
+Subject: [PATCH 6.12 085/555] kprobes: Validate re-registration earlier in register_kretprobe()
+Date: Fri,  4 Dec 2026 19:02:08 +0900
+Message-ID: <20261204100610.391505209@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -68,207 +67,161 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Zhao Li <enderaoelyther@gmail.com>
+From: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
-[ Upstream commit f50b32aa233d4687af2d241ddcb572da969e8989 ]
+[ Upstream commit a553b499f22bf054964d4fd16d136f3d4f836c23 ]
 
-The LE and ECRED response handlers match channels by identifier without
-checking whether they sent the request. An incoming channel stores the
-identifier chosen by the peer, so an unsolicited response can bypass
-deferred setup, delete an established channel, or leave an unaccepted
-socket and channel allocated after l2cap_chan_del().
+register_kretprobe() only checked for re-registration if rp->kp.addr was
+specified, skipping the check when rp was registered with symbol_name
+and rp->kp.addr was NULL. In that scenario, register_kretprobe()
+proceeded to allocate a new rethook (or kretprobe holder), and when
+register_kprobe(&rp->kp) subsequently failed due to re-registration, the
+error path freed and NULL-ed rp->rh (or rp->rph) on the still-active
+kretprobe, leading to NULL pointer dereferences when the active probe
+was hit.
 
-Extend the BR/EDR lookup from commit a518b9a9ef6e ("Bluetooth: L2CAP:
-Only accept connection responses to outstanding requests") to LE.
-Require the matching connect-request flag and add a reconfigure-request
-flag. Check reconfigure identifiers under the channel lock, since
-BT_RCVMTU can replace a request without the connection lock. Match all
-members of a rejected ECRED request, which share one identifier.
+Resolve the target address via _kprobe_addr() up-front and check whether
+the probe is already registered at that address via
+check_kprobe_rereg_at() before allocating any resources, and drop the
+WARN_ON_ONCE() in the re-registration check now that re-registration is
+gracefully detected and rejected.
 
-A reconfigure request can outlive close(). Complete it even in
-BT_DISCONN, and call the close callback after deletion to release an
-orphaned socket. Otherwise deletion cancels the timer and removes the
-channel before the disconnect response or the channel timeout can close
-it.
+Link: https://lore.kernel.org/all/179375032568.247640.17429793187163536192.stgit@devnote2/
 
-AI assistance was used.
-
-Fixes: f1496dee9cbd ("Bluetooth: Add initial code for LE L2CAP Connect Request")
-Fixes: 71fb419724fa ("Bluetooth: Fix handling of L2CAP Command Reject over LE")
-Fixes: 15f02b910562 ("Bluetooth: L2CAP: Add initial code for Enhanced Credit Based Mode")
-Cc: <stable@vger.kernel.org> # 5.7.x: a518b9a9ef6e: Bluetooth: L2CAP: Only accept connection responses to outstanding requests
-Cc: <stable@vger.kernel.org> # 5.7.x
-Signed-off-by: Zhao Li <enderaoelyther@gmail.com>
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
-[ sashal: Dropped the __must_hold(&conn->lock) annotations and lockdep_assert_held() calls, and adjusted context in the reconf and command-reject handlers to match the older tree's code. ]
+Fixes: 0188b87899ff ("kretprobe: Avoid re-registration of the same kretprobe earlier")
+Cc: stable@vger.kernel.org
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/net/bluetooth/l2cap.h |  1 +
- net/bluetooth/l2cap_core.c    | 78 +++++++++++++++++------------------
- 2 files changed, 40 insertions(+), 39 deletions(-)
+ kernel/kprobes.c | 72 +++++++++++++++++++++++++++---------------------
+ 1 file changed, 40 insertions(+), 32 deletions(-)
 
-diff --git a/include/net/bluetooth/l2cap.h b/include/net/bluetooth/l2cap.h
-index 76931a189701d..784f28410298b 100644
---- a/include/net/bluetooth/l2cap.h
-+++ b/include/net/bluetooth/l2cap.h
-@@ -752,6 +752,7 @@ enum {
- 	FLAG_DEFER_SETUP,
- 	FLAG_LE_CONN_REQ_SENT,
- 	FLAG_ECRED_CONN_REQ_SENT,
-+	FLAG_ECRED_RECONF_REQ_SENT,
- 	FLAG_PENDING_SECURITY,
- 	FLAG_HOLD_HCI_CONN,
- 	FLAG_DEL,
-diff --git a/net/bluetooth/l2cap_core.c b/net/bluetooth/l2cap_core.c
-index 275454b34366e..0deb94b8b13f2 100644
---- a/net/bluetooth/l2cap_core.c
-+++ b/net/bluetooth/l2cap_core.c
-@@ -149,23 +149,12 @@ static struct l2cap_chan *l2cap_get_chan_by_dcid(struct l2cap_conn *conn,
- 	return c;
+diff --git a/kernel/kprobes.c b/kernel/kprobes.c
+index 7c684df3110de..cfcfb7be5f519 100644
+--- a/kernel/kprobes.c
++++ b/kernel/kprobes.c
+@@ -1492,52 +1492,61 @@ _kprobe_addr(kprobe_opcode_t *addr, const char *symbol_name,
+ 	return addr;
  }
  
--static struct l2cap_chan *__l2cap_get_chan_by_ident(struct l2cap_conn *conn,
--						    u8 ident)
+-static kprobe_opcode_t *kprobe_addr(struct kprobe *p)
 -{
--	struct l2cap_chan *c;
+-	bool on_func_entry;
 -
--	list_for_each_entry(c, &conn->chan_l, list) {
--		if (c->ident == ident)
--			return c;
--	}
--	return NULL;
+-	return _kprobe_addr(p->addr, p->symbol_name, p->offset, &on_func_entry);
 -}
 -
- /* Our connection request has been sent and is still outstanding */
- static bool l2cap_chan_connect_pending(struct l2cap_chan *chan)
+ /*
+  * Check the 'p' is valid and return the aggregator kprobe
+  * at the same address.
+  */
+-static struct kprobe *__get_valid_kprobe(struct kprobe *p)
++static struct kprobe *__get_valid_kprobe_at(struct kprobe *p, kprobe_opcode_t *addr)
  {
- 	return chan->state == BT_CONNECT &&
--	       test_bit(CONF_CONNECT_PEND, &chan->conf_state);
-+	       (test_bit(CONF_CONNECT_PEND, &chan->conf_state) ||
-+		test_bit(FLAG_LE_CONN_REQ_SENT, &chan->flags));
- }
++	struct hlist_head *head;
+ 	struct kprobe *ap, *list_p;
  
- /* Other channels may hold the same ident for a response they still have
-@@ -177,7 +166,7 @@ static struct l2cap_chan *__l2cap_get_connect_chan_by_ident(struct l2cap_conn *c
- 	struct l2cap_chan *c;
+ 	lockdep_assert_held(&kprobe_mutex);
  
- 	list_for_each_entry(c, &conn->chan_l, list) {
--		if (c->ident == ident && l2cap_chan_connect_pending(c))
-+		if (l2cap_chan_connect_pending(c) && c->ident == ident)
- 			return c;
- 	}
- 	return NULL;
-@@ -4887,7 +4876,7 @@ static int l2cap_le_connect_rsp(struct l2cap_conn *conn,
- 	BT_DBG("dcid 0x%4.4x mtu %u mps %u credits %u result 0x%2.2x",
- 	       dcid, mtu, mps, credits, result);
+-	ap = get_kprobe(p->addr);
+-	if (unlikely(!ap))
++	if (unlikely(!addr))
+ 		return NULL;
  
--	chan = __l2cap_get_chan_by_ident(conn, cmd->ident);
-+	chan = __l2cap_get_connect_chan_by_ident(conn, cmd->ident);
- 	if (!chan)
- 		return -EBADSLT;
- 
-@@ -5429,9 +5418,10 @@ static inline int l2cap_ecred_conn_rsp(struct l2cap_conn *conn,
- 		struct l2cap_chan *orig;
- 		u16 dcid;
- 
--		if (chan->ident != cmd->ident ||
-+		if (chan->state != BT_CONNECT ||
- 		    chan->mode != L2CAP_MODE_EXT_FLOWCTL ||
--		    chan->state == BT_CONNECTED)
-+		    !test_bit(FLAG_ECRED_CONN_REQ_SENT, &chan->flags) ||
-+		    chan->ident != cmd->ident)
- 			continue;
- 
- 		l2cap_chan_hold(chan);
-@@ -5646,23 +5636,24 @@ static inline int l2cap_ecred_reconf_rsp(struct l2cap_conn *conn,
- 
- 	BT_DBG("result 0x%4.4x", result);
- 
--	if (!result) {
--		list_for_each_entry(chan, &conn->chan_l, list) {
--			if (chan->ident == cmd->ident)
--				chan->ident = 0;
--		}
--		return 0;
--	}
+-	if (p == ap)
+-		return ap;
 -
- 	list_for_each_entry_safe(chan, tmp, &conn->chan_l, list) {
--		if (chan->ident != cmd->ident)
-+		/* Reconfiguration updates ident with only chan->lock held. */
-+		if (data_race(READ_ONCE(chan->ident)) != cmd->ident)
- 			continue;
- 
- 		if (!l2cap_chan_hold_unless_zero(chan))
- 			continue;
- 		l2cap_chan_lock(chan);
- 
--		l2cap_chan_del(chan, ECONNRESET);
-+		if (chan->ident == cmd->ident &&
-+		    test_and_clear_bit(FLAG_ECRED_RECONF_REQ_SENT, &chan->flags)) {
-+			if (result) {
-+				l2cap_chan_del(chan, ECONNRESET);
-+				chan->ops->close(chan);
-+			} else {
-+				chan->ident = 0;
+-	list_for_each_entry(list_p, &ap->list, list)
+-		if (list_p == p)
+-		/* kprobe p is a valid probe */
++	head = &kprobe_table[hash_ptr(addr, KPROBE_HASH_BITS)];
++	hlist_for_each_entry_rcu(ap, head, hlist,
++				 lockdep_is_held(&kprobe_mutex)) {
++		if (ap == p) {
++			p->addr = addr;
+ 			return ap;
++		}
++		if (ap->addr == addr && kprobe_aggrprobe(ap)) {
++			list_for_each_entry(list_p, &ap->list, list) {
++				if (list_p == p) {
++					p->addr = addr;
++					return ap;
++				}
 +			}
 +		}
- 
- 		l2cap_chan_unlock(chan);
- 		l2cap_chan_put(chan);
-@@ -5676,25 +5667,33 @@ static inline int l2cap_le_command_rej(struct l2cap_conn *conn,
- 				       u8 *data)
- {
- 	struct l2cap_cmd_rej_unk *rej = (struct l2cap_cmd_rej_unk *) data;
--	struct l2cap_chan *chan;
-+	struct l2cap_chan *chan, *tmp;
- 
- 	if (cmd_len < sizeof(*rej))
- 		return -EPROTO;
- 
--	chan = __l2cap_get_chan_by_ident(conn, cmd->ident);
--	if (!chan)
--		goto done;
-+	list_for_each_entry_safe(chan, tmp, &conn->chan_l, list) {
-+		/* Reconfiguration updates ident with only chan->lock held. */
-+		if (data_race(READ_ONCE(chan->ident)) != cmd->ident)
-+			continue;
- 
--	chan = l2cap_chan_hold_unless_zero(chan);
--	if (!chan)
--		goto done;
-+		if (!l2cap_chan_hold_unless_zero(chan))
-+			continue;
- 
--	l2cap_chan_lock(chan);
--	l2cap_chan_del(chan, ECONNREFUSED);
--	l2cap_chan_unlock(chan);
--	l2cap_chan_put(chan);
-+		l2cap_chan_lock(chan);
-+		if (chan->ident == cmd->ident &&
-+		    ((chan->state == BT_CONNECT &&
-+		      (test_bit(FLAG_LE_CONN_REQ_SENT, &chan->flags) ||
-+		       test_bit(FLAG_ECRED_CONN_REQ_SENT, &chan->flags))) ||
-+		     test_bit(FLAG_ECRED_RECONF_REQ_SENT, &chan->flags))) {
-+			l2cap_chan_del(chan, ECONNREFUSED);
-+			chan->ops->close(chan);
-+		}
-+
-+		l2cap_chan_unlock(chan);
-+		l2cap_chan_put(chan);
 +	}
  
--done:
+ 	return NULL;
+ }
+ 
+-/*
+- * Warn and return error if the kprobe is being re-registered since
+- * there must be a software bug.
+- */
+-static inline int warn_kprobe_rereg(struct kprobe *p)
++static inline struct kprobe *__get_valid_kprobe(struct kprobe *p)
++{
++	return __get_valid_kprobe_at(p, p->addr);
++}
++
++/* Return error if the kprobe is being re-registered */
++static inline int check_kprobe_rereg_at(struct kprobe *p, kprobe_opcode_t *addr)
+ {
+ 	guard(mutex)(&kprobe_mutex);
+ 
+-	if (WARN_ON_ONCE(__get_valid_kprobe(p)))
++	if (__get_valid_kprobe_at(p, addr))
+ 		return -EINVAL;
+ 
  	return 0;
  }
  
-@@ -7536,6 +7535,7 @@ static void l2cap_ecred_reconfigure(struct l2cap_chan *chan)
- 	pdu->scid[0] = cpu_to_le16(chan->scid);
++static inline int check_kprobe_rereg(struct kprobe *p)
++{
++	return check_kprobe_rereg_at(p, p->addr);
++}
++
+ static int check_ftrace_location(struct kprobe *p)
+ {
+ 	unsigned long addr = (unsigned long)p->addr;
+@@ -1677,7 +1686,7 @@ int register_kprobe(struct kprobe *p)
+ 		return PTR_ERR(addr);
+ 	p->addr = addr;
  
- 	chan->ident = l2cap_get_ident(conn);
-+	set_bit(FLAG_ECRED_RECONF_REQ_SENT, &chan->flags);
+-	ret = warn_kprobe_rereg(p);
++	ret = check_kprobe_rereg(p);
+ 	if (ret)
+ 		return ret;
  
- 	l2cap_send_cmd(conn, chan->ident, L2CAP_ECRED_RECONF_REQ,
- 		       struct_size(pdu, scid, 1), pdu);
+@@ -2213,20 +2222,19 @@ int register_kretprobe(struct kretprobe *rp)
+ 	int ret;
+ 	int i;
+ 	void *addr;
++	bool on_func_entry;
+ 
+-	ret = kprobe_on_func_entry(rp->kp.addr, rp->kp.symbol_name, rp->kp.offset);
+-	if (ret)
+-		return ret;
++	addr = _kprobe_addr(rp->kp.addr, rp->kp.symbol_name, rp->kp.offset, &on_func_entry);
++	if (IS_ERR(addr))
++		return PTR_ERR(addr);
+ 
+-	/* If only 'rp->kp.addr' is specified, check reregistering kprobes */
+-	if (rp->kp.addr && warn_kprobe_rereg(&rp->kp))
++	if (!on_func_entry)
+ 		return -EINVAL;
+ 
+-	if (kretprobe_blacklist_size) {
+-		addr = kprobe_addr(&rp->kp);
+-		if (IS_ERR(addr))
+-			return PTR_ERR(addr);
++	if (check_kprobe_rereg_at(&rp->kp, addr))
++		return -EINVAL;
+ 
++	if (kretprobe_blacklist_size) {
+ 		for (i = 0; kretprobe_blacklist[i].name != NULL; i++) {
+ 			if (kretprobe_blacklist[i].addr == addr)
+ 				return -EINVAL;
 -- 
 2.53.0
 
