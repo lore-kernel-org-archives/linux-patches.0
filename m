@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387740;
-	b=T9LrJc5Sn7Q3ESEF9Q1pORpGQ/zNBGqDPDuOg1Se2eMMADrM/J0MdrPTJNsbIvOMaf5C
-	 dodtV6LgHGqWJ1r1jGb0PWaT+0yQmnHPE84WTDJdzrAaGbiFSGKdzy7CkMLfcLats+RMa
-	 yQereeT6Nprw90OLf9HktLos+6L05J9C01NQ10nWDm405oUdLlOm9zYR66+7UddnNCE6m
-	 oZNeleiLWBkFVX2Y1mFbYlHWrT3JplM4ScABtQGur9lwWBvg6mzX6Da43jAT41/Hp2Hc3
-	 iJNpq9g8tAimVNjFPmrVv6zZCX2o+nUtSg7SmtesTQPzhm9nTvYMy32DjPV2Q6KSj5Q==
+	t=1796387821;
+	b=gTTgeELUXGKHch1o8kF+opghZ5JrYwXQ0hXg0s6u0Yi9n+zMl6AV9HJmJgVk87+OJfyD
+	 Q83QGnfKPEl/S5TxWrKmROUS1jkbYz2WTpHgj7LBIs0Sz5gxfAfPlyMnbEyEBq1sYhvtb
+	 uUxvU0MGoTpz6XRLrUukaORuZuzGASDv3Qb4HS6/FC/AkblhZG8JnEV6UG2QjIo1LgmIC
+	 I5bMawUdx2LzofK0i1rnv2Rv0CWR4xyVrEqWw3K5+2DzOWCG15RtqK5CgRP8FgsmnOobr
+	 2aq5TG+ghOdN2JE5IwGqig35ML97aeEuJIAiMcrM5z6CZ+pfUkRtEjHwFVJP+0OJ4zA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387740;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387821;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=1oQHRbr8mHaQVcHupecWHZ8055ijmncvQFsf41qx9mo=;
-	b=1kJLnNb12WBCrjXz3omVmYgzlCp1jdVGZY0RWstb0QZs0OVWXD84uV4/GG8SVVZTTrUr
-	 F6J9ykZpOGx9tgcukMBfDmsW3LCI/JfhJ6HQ3PoTbEkE8An1VgEsFZqEQ3xP1Mhfi+ml2
-	 0NLD4VXIHyWczkBtFTSWgOh0IP1+v9NcpUcvG3W07kTNba4Da1DQ5Hy35b5R0HK1yXihO
-	 gl14UPhmuWCAboanIXysGpdyxWjhDKwW7BtwdHDdIiXuDye3J6cHvAxKIt7Q/0ied1KeR
-	 x76buVTpCwX4d80696xezObg4lNweGy/B6HeXLKtbdec6FYhsE4IvltC8APmtITAz9g==
+	bh=PAVbAsyX5tVIshVzOA29rRuJgrhMIHklBxXOvEG3IB4=;
+	b=OUA1hu2AQUWPHA4s54MNNqGIkfHcDM5gTkZ4Z+9QY5TdVW/yJYxOuHSG/D8lFgymPtXp
+	 9IbBl3Ec6+oXa/fnTk0xYZMkQ9S7W1XsqrhZtR7hA9PeXGaiIdV78fBaAx5TqPDO/+0WI
+	 skmzz+uz8BTPRnVeH8ZHVzdL8Zr5rmOKeYb8O+pI/zXHbEf3Zq82c9b3Pt9CaXBnfi2Yg
+	 eaYFEUv6K6zL9QXbuTnJrDtbFQG0L4fZQ9CUfFrzd10j2075tz8DT6VWCi4NHaw0n1p/d
+	 DVVidOUNt+APrnPgs14WCoFD3Q7xMqg5iN40zJAt6NCrWu40nGWrqiMNrPNiS6/FaQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SjKO7HIA;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vfZoXHT2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 167CA606A330;
-	Fri,  4 Dec 2026 12:35:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA5EF606A322;
+	Fri,  4 Dec 2026 12:37:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SjKO7HIA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DF671F0092C;
-	Fri,  4 Dec 2026 12:35:39 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vfZoXHT2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C5E91F000C2;
+	Fri,  4 Dec 2026 12:37:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387739;
-	bh=1oQHRbr8mHaQVcHupecWHZ8055ijmncvQFsf41qx9mo=;
+	s=korg; t=1796387821;
+	bh=PAVbAsyX5tVIshVzOA29rRuJgrhMIHklBxXOvEG3IB4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SjKO7HIA7MUowMWnHzTlw7kl6C30lSA+Klwfrziy9NeWkTkMfGdmCi29SjelIhKDc
-	 u5IEhZHhnJQA4uFpKhz2rp1+0Id+cyy55jU7XO7tuh+iD0WKEcdMcXi39ZPSPOO9T9
-	 seNl77cQaJ9t9l7/HgoFws5wodBl/2k0WR2d29ls=
+	b=vfZoXHT29xPWBUGt3P+UJuMv1HLdafHZPFfpMrwPO+6R3kFHq2NSbjdMptn5K5ADV
+	 jt4zrJXqwK0K37np2vzPuE3kChSqQ6IuHm/SvI1FqMBChgBKvcrEFi85C9ob2Ix4m2
+	 RW+7CJB3SsJOb9Oh0Wb85/BZiXcwQASwJ3sA6/n0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	kernel test robot <lkp@intel.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Frank Li <Frank.Li@nxp.com>,
-	Vinod Koul <vkoul@kernel.org>,
+	Anup Vishwakarma <anup.vishwakarma@oss.qualcomm.com>,
+	Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>,
+	Jassi Brar <jassisinghbrar@gmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0371/1059] dmaengine: ste_dma40: Preserve the LCPA I/O address space
-Date: Fri,  4 Dec 2026 18:58:22 +0900
-Message-ID: <20261204100653.893726946@linuxfoundation.org>
+Subject: [PATCH 6.1 0372/1059] mailbox: qcom-ipcc: Remove redundant mbox_controller_unregister() on probe failure
+Date: Fri,  4 Dec 2026 18:58:23 +0900
+Message-ID: <20261204100653.921524359@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -70,89 +69,52 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Linus Walleij <linusw@kernel.org>
+From: Anup Vishwakarma <anup.vishwakarma@oss.qualcomm.com>
 
-[ Upstream commit 42c31fec1ca76b8b5f7759def122d418dff2cd4b ]
+[ Upstream commit da988ac6afe152f802140ccaa0ad5e8f675b8814 ]
 
-The LCPA area is mapped with devm_ioremap(), but lcpa_base and the
-per-channel lcpa pointer lack __iomem annotations. This loses the I/O
-address space and makes sparse warn when d40_current_addr() assigns
-LCPA register addresses to its __iomem pointers.
+qcom_ipcc_probe() registers the mailbox controller via
+devm_mbox_controller_register(), which automatically calls
+mbox_controller_unregister() through devres when the device is removed
+or probe fails. If devm_request_irq() subsequently fails, the
+err_req_irq: label also manually calls mbox_controller_unregister(),
+resulting in a double call that corrupts the global mailbox controller
+list and causes a kernel panic.
 
-Annotate both pointers and the LCPA argument of d40_log_lli_lcpa_write()
-to preserve the I/O address space from the mapping to the register
-accessors. This also fixes the existing LCPA read and write warnings
-without changing the generated code.
+Remove the redundant manual call and rely on devres for cleanup.
 
-Fixes: c80edceff29e ("dmaengine: ste_dma40: Fix cyclic transfer residue")
-Reported-by: kernel test robot <lkp@intel.com>
-Closes: https://lore.kernel.org/oe-kbuild-all/202610090216.pjMRxhRL-lkp@intel.com/
-Assisted-by: LLM
-Signed-off-by: Linus Walleij <linusw@kernel.org>
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Link: https://patch.msgid.link/20261010-dma40-smatch-fix-v1-1-26ca10043957@kernel.org
-Signed-off-by: Vinod Koul <vkoul@kernel.org>
+Fixes: e9d50e4b4d04 ("mailbox: qcom-ipcc: Dynamic alloc for channel arrangement")
+Signed-off-by: Anup Vishwakarma <anup.vishwakarma@oss.qualcomm.com>
+Reviewed-by: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
+Signed-off-by: Jassi Brar <jassisinghbrar@gmail.com>
+[ sashal: Kept the existing braced dev_err() block in the IRQ failure path and only retargeted its goto to err_mbox, since the context differed from upstream's bare goto. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/dma/ste_dma40.c    | 4 ++--
- drivers/dma/ste_dma40_ll.c | 8 ++++----
- drivers/dma/ste_dma40_ll.h | 2 +-
- 3 files changed, 7 insertions(+), 7 deletions(-)
+ drivers/mailbox/qcom-ipcc.c | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/drivers/dma/ste_dma40.c b/drivers/dma/ste_dma40.c
-index 9276ac7f63eb4..430270287dcba 100644
---- a/drivers/dma/ste_dma40.c
-+++ b/drivers/dma/ste_dma40.c
-@@ -497,7 +497,7 @@ struct d40_chan {
- 	u32				 src_def_cfg;
- 	u32				 dst_def_cfg;
- 	struct d40_def_lcsp		 log_def;
--	struct d40_log_lli_full		*lcpa;
-+	struct d40_log_lli_full __iomem	*lcpa;
- 	/* Runtime reconfiguration */
- 	dma_addr_t			runtime_addr;
- 	enum dma_transfer_direction	runtime_direction;
-@@ -610,7 +610,7 @@ struct d40_base {
- 	/* Physical half channels */
- 	struct d40_phy_res		 *phy_res;
- 	struct d40_lcla_pool		  lcla_pool;
--	void				 *lcpa_base;
-+	void __iomem			 *lcpa_base;
- 	dma_addr_t			  phy_lcpa;
- 	resource_size_t			  lcpa_size;
- 	struct kmem_cache		 *desc_slab;
-diff --git a/drivers/dma/ste_dma40_ll.c b/drivers/dma/ste_dma40_ll.c
-index b5287c661eb7a..862ff5996b8ff 100644
---- a/drivers/dma/ste_dma40_ll.c
-+++ b/drivers/dma/ste_dma40_ll.c
-@@ -332,10 +332,10 @@ static void d40_log_lli_link(struct d40_log_lli *lli_dst,
- 		(dlos << D40_MEM_LCSP1_SLOS_POS);
- }
+diff --git a/drivers/mailbox/qcom-ipcc.c b/drivers/mailbox/qcom-ipcc.c
+index 7426fc5e02e4b..a9bc524719201 100644
+--- a/drivers/mailbox/qcom-ipcc.c
++++ b/drivers/mailbox/qcom-ipcc.c
+@@ -321,16 +321,13 @@ static int qcom_ipcc_probe(struct platform_device *pdev)
+ 			       IRQF_NO_THREAD, name, ipcc);
+ 	if (ret < 0) {
+ 		dev_err(&pdev->dev, "Failed to register the irq: %d\n", ret);
+-		goto err_req_irq;
++		goto err_mbox;
+ 	}
  
--void d40_log_lli_lcpa_write(struct d40_log_lli_full *lcpa,
--			   struct d40_log_lli *lli_dst,
--			   struct d40_log_lli *lli_src,
--			   int next, unsigned int flags)
-+void d40_log_lli_lcpa_write(struct d40_log_lli_full __iomem *lcpa,
-+			    struct d40_log_lli *lli_dst,
-+			    struct d40_log_lli *lli_src,
-+			    int next, unsigned int flags)
- {
- 	d40_log_lli_link(lli_dst, lli_src, next, flags);
+ 	platform_set_drvdata(pdev, ipcc);
  
-diff --git a/drivers/dma/ste_dma40_ll.h b/drivers/dma/ste_dma40_ll.h
-index b04c4e92b4ed0..171249527fde2 100644
---- a/drivers/dma/ste_dma40_ll.h
-+++ b/drivers/dma/ste_dma40_ll.h
-@@ -455,7 +455,7 @@ int d40_log_sg_to_lli(struct scatterlist *sg,
- 		      u32 lcsp13, /* src or dst*/
- 		      u32 data_width1, u32 data_width2);
+ 	return 0;
  
--void d40_log_lli_lcpa_write(struct d40_log_lli_full *lcpa,
-+void d40_log_lli_lcpa_write(struct d40_log_lli_full __iomem *lcpa,
- 			    struct d40_log_lli *lli_dst,
- 			    struct d40_log_lli *lli_src,
- 			    int next, unsigned int flags);
+-err_req_irq:
+-	if (ipcc->num_chans)
+-		mbox_controller_unregister(&ipcc->mbox);
+ err_mbox:
+ 	irq_domain_remove(ipcc->irq_domain);
+ 
 -- 
 2.53.0
 
