@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389404;
-	b=lIzFiQzRF/CfibJR2DysRPj3cf0ce10dSWmO0kQYVkk5r1Cfif36cmVU+Cf22HlRuKM5
-	 GUV8a6XsWb+WTjOZ+MV3DBe5N8d7VEE1A4NaVDSZn7mA8GtkC6DKDKgJOYmFaAkto3Sfj
-	 LmsPhUTs+LuSUxoz1TXgR4NpRs6+PfP9Vu4dEAHftNiTF0LCuzsU9Mx1tmUeHS3p9LTF/
-	 mBNA0aOCB/IklDoDyzwFKFFGl7fDkHlraHjZNdMzkS9yWc0yvRw3G1EycZWs/hQNuBL59
-	 Y7WGaoF+QGraPn2kUfMhlQuiKSJ5puEoAEha+DdBTexCzht6jlMWNwZZx8HgRFwi9rw==
+	t=1796389407;
+	b=KdxrSEm/y1gnJQwOWeUKeAPaRLW8NOMZ4K3ajMZfXyZy21eaLAKPahuSgMEqIoDLkwF9
+	 FeB/1r3JpEfZWn1L3EOxED393RD9SgXFqdaaYo1XF4TCfvq+d8Z0ZnLAXhtNIMFALcN3N
+	 O4PFe7D+z3IXyN86IQOPZV8fBFn1h2QKb+LGp7i7mG2LusVZQ3WY1+HQYS9W5lc1QwUtK
+	 kSz/mcytRnYuVQVm1KM62ZKU2wVTEoOS7ZtvG5QqbHuKBliXNgDD1j1fNSpPa4TfLDimn
+	 QUlMA3mOFBSg2VG2ZPLwqdeaFuiGdwvSp7khwYKJKGHOAhV+ggNuHP8InDCTUjdoKSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389404;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389407;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=9DAGNOCSjdgivCPC0twQmDkjVQM/sIZAcg+42QBAr/4=;
-	b=B1VI4hWl1M/2rVmccVScOQvYYMxqdvKEHUt2BL70LHz4dCE6/7u332rVLHanx4KAWWxt
-	 22osd+2DVpC208rUHZoIC1riV1+057nMIhBlAPcrK3StibUiwt0T+Sr2fOKHr2w5Yk5Hg
-	 +pZHE4Tc4ymdz0WcBhgwRZQMEvAU3LTnImvJVSylSsO4PvdgSM2wkdRVNOYvB5rxONeAg
-	 yJUUwZRDr5RDTJXrnCMoSkEi4b+NKxZ5qgQc7/mnDwcyD8CDG5WYXafayWmCgPutbbyJQ
-	 Ir+l8jOj+5G0Dejg2HGCGkmZJ9Mp7f0idyEABSzR7UsuUGt9P/llEMFy5j/LuUE/PDQ==
+	bh=+6Y+NHJioDnmogRXBj52MJMxRLJ1CdzndPSaVdbF3NE=;
+	b=hyMZ+KIabf+zCSSl4JqL/3XFWdPPQdto7jjVU/+FyhrxHw48J+2z/6J6IKQZ+tdnpYwS
+	 SGxiX+sT8G2Jo1vPLiyysCzl3a7iXzi1cM4bto13JjU0JlYsxI3Zze+1HfLRH+y+EFMyO
+	 mtc6qHcf6px36TI2xPwCox1oA0SQtju3yYcEfB4dGzDduXiqkLZhaHiQmPfQq3SO6AXFm
+	 qIqR6K7jpUzrAcjI4yVFEJGX2TXq12Jf+QvXx8AcR0hjWHY+KdRxw5xI9sG4av2jWCRfn
+	 eboGlXJsZB7P3V9kre9xAPzovKj2Bl6AqBol1fpIvpAm2MGLquLkOdx6dRy+VlvhxlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yRYkhcOp;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=I1MIgbFU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8AEB606A32D;
-	Fri,  4 Dec 2026 13:03:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EDFA606A322;
+	Fri,  4 Dec 2026 13:03:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yRYkhcOp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B19DB1F0092C;
-	Fri,  4 Dec 2026 13:03:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=I1MIgbFU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A9691F0092C;
+	Fri,  4 Dec 2026 13:03:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796389404;
-	bh=9DAGNOCSjdgivCPC0twQmDkjVQM/sIZAcg+42QBAr/4=;
+	s=korg; t=1796389406;
+	bh=+6Y+NHJioDnmogRXBj52MJMxRLJ1CdzndPSaVdbF3NE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=yRYkhcOpPbV8W3+6QVDsmPNfEqFScJFYXu1lzyA1APfl/FD6ZnCVhZVMIcMEc+z+J
-	 vkzqDJUdKUvP21nd4Z8bkTyCIfl37EGp3qHeASWvALOsnLtzDNWP+TLv52vnH+3xaM
-	 sYJt4LPcS/2ju9dJSKMPDjyn/jt6CxMMes1xORW0=
+	b=I1MIgbFUqANOHPfrlJ5sfEqrhWTJOqOQUYU9jPaIKFRAPwrDXt7Y45GBcYevbDecB
+	 WYlGCxQdaXDViCykxhnxampQptY6G37LXrYzCousSY/sPbA9B4Vj+mWKb7vFbGnAIP
+	 g5tSOFxHHXbf9XFkVY/Cdh/Mrw4kDrPtbSvRmPOo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Lianjie Wang <lian@is.s.u-tokyo.ac.jp>,
-	Viresh Kumar <viresh.kumar@linaro.org>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Subject: [PATCH 6.1 0938/1059] gpio: virtio: bound the line names block by its configured size
-Date: Fri,  4 Dec 2026 19:07:49 +0900
-Message-ID: <20261204100708.320754466@linuxfoundation.org>
+	Jianqiang Zou <jq.zou@outlook.com>,
+	Helge Deller <deller@gmx.de>
+Subject: [PATCH 6.1 0929/1059] fbdev: radeonfb: reject a zero pixclock in radeonfb_check_var()
+Date: Fri,  4 Dec 2026 19:07:40 +0900
+Message-ID: <20261204100708.086684408@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,62 +67,62 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Lianjie Wang <lian@is.s.u-tokyo.ac.jp>
+From: Jianqiang Zou <jq.zou@outlook.com>
 
-commit 74aee8e06277df39ec10ed043bae0ed5b7a83864 upstream.
+commit b3f1631d362539cfe14571ccfd7db919ffbc08c7 upstream.
 
-virtio_gpio_get_names() walks the line names that the device returns in
-a block of gpio_names_size bytes, which the driver ends with a NUL, and
-checks each name only after stepping past it. If the block holds fewer
-than ngpio names, the walk reaches the end of the block after the last
-name, and the next iteration starts strlen() at the byte after the
-allocation. With a block that holds one name for four lines, KASAN
-reports:
+radeonfb_set_par() derives the dot clock from the user supplied
+struct fb_var_screeninfo:
 
-  BUG: KASAN: slab-out-of-bounds in strlen+0x57/0x70
-  Read of size 1 at addr ffff8880026687c0 by task swapper/0/1
-  Call Trace:
-   strlen+0x57/0x70
-   virtio_gpio_probe+0xcb4/0xfc0
-   virtio_dev_probe+0xa7a/0xc50
-  Allocated by task 1:
-   devm_kmalloc+0x6e/0x280
-   virtio_gpio_probe+0xc06/0xfc0
-  The buggy address is located 0 bytes to the right of
-   allocated 64-byte region [ffff888002668780, ffff8880026687c0)
+	dotClock = 1000000000 / pixClock;
 
-Check that a name starts inside the block before reading it.
+where pixClock is copied from mode->pixclock.  A zero pixclock
+bypasses the existing validation and makes the kernel divide by zero
+in radeonfb_set_par().
 
-Fixes: 3a29355a22c0 ("gpio: Add virtio-gpio driver")
+The driver does have a check for this: fb_validate_mode() returns
+-EINVAL when pixclock is 0, but radeon_match_mode() only calls it when
+the output has no scaler and an EDID-derived mode database is
+available:
+
+	if (has_rmx == 0 && rinfo->mon1_modedb)
+		if (fb_validate_mode(...))
+			return -EINVAL;
+
+mon1_modedb is only filled in when an EDID is read, so when no
+EDID-derived mode database is available the validation is skipped and
+the invalid mode reaches radeonfb_set_par().
+
+Reject a zero pixclock in radeonfb_check_var() before matching the
+mode.  fb_set_var() calls it on the FBIOPUT_VSCREENINFO path before
+->fb_set_par(), so the invalid value is rejected before the mode is
+applied.  This is the same check other fbdev drivers use (i740fb,
+arkfb, s3fb).
+
+Reproduced on Linux 7.3.0 using a custom QEMU PCI stub device with
+vendor/device ID 1002:5955; no physical Radeon hardware was used.  A
+single FBIOPUT_VSCREENINFO with pixclock = 0 is enough to trigger the
+divide error.
+
+Signed-off-by: Jianqiang Zou <jq.zou@outlook.com>
 Cc: stable@vger.kernel.org
-Signed-off-by: Lianjie Wang <lian@is.s.u-tokyo.ac.jp>
-Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
-Link: https://patch.msgid.link/20261104195632.1702765-1-lian@is.s.u-tokyo.ac.jp
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Signed-off-by: Helge Deller <deller@gmx.de>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpio/gpio-virtio.c |    8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ drivers/video/fbdev/aty/radeon_base.c |    3 +++
+ 1 file changed, 3 insertions(+)
 
---- a/drivers/gpio/gpio-virtio.c
-+++ b/drivers/gpio/gpio-virtio.c
-@@ -525,13 +525,13 @@ static const char **virtio_gpio_get_name
- 	gpio_names[gpio_names_size - 1] = '\0';
+--- a/drivers/video/fbdev/aty/radeon_base.c
++++ b/drivers/video/fbdev/aty/radeon_base.c
+@@ -836,6 +836,9 @@ static int radeonfb_check_var (struct fb
+         int nom, den;
+ 	unsigned int pitch;
  
- 	for (i = 0, str = gpio_names; i < ngpio; i++) {
--		names[i] = str;
--		str += strlen(str) + 1; /* zero-length strings are allowed */
--
--		if (str > gpio_names + gpio_names_size) {
-+		if (str >= gpio_names + gpio_names_size) {
- 			dev_err(dev, "gpio_names block is too short (%d)\n", i);
- 			return NULL;
- 		}
++	if (!var->pixclock)
++		return -EINVAL;
 +
-+		names[i] = str;
-+		str += strlen(str) + 1; /* zero-length strings are allowed */
- 	}
+ 	if (radeon_match_mode(rinfo, &v, var))
+ 		return -EINVAL;
  
- 	return names;
 
 
