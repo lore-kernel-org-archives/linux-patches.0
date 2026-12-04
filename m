@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385531;
-	b=xyHYnM0kIuP+Cyx/ly/cFAScBmrQv/fQN2ARB5GMMYD1CrdHAXQLmk95Ur2bOd+qAral
-	 8w/Q0jovue4U7ZYI1XHKMNM5hZBuipIODOaFdkINZx26RndPh89PzOUw9Tkncve16VRT4
-	 cLVyGVoGlfKAOWf17Iz5g7OgEGaS9Swxqyh9zgxymVnH7MWS1nVO3vVLaVweksuyszXFB
-	 4svrMg6kP7a/7Zj7ENwyblKZR8KFGckJ525LOY8TIByn6sPhjRYdnUlYQ7gFGmkNfbPOi
-	 EvhtHK1jjxT7j3HH10JwuqKBXIm6I8fdbiStLI07tO3JrGwN2erXpWwIhcDC36VoGGg==
+	t=1796385533;
+	b=fXBd/nLJWOoBZjFDNYYK5U15z4A8RuE3Gai9QEC6B8wtfT91tsOMTk+ezzUlzz0w0Bno
+	 U6BOMLrqOAgqhJEOyBv817F92b4ByqMX+23vJftBijipXLWS+swfa21d9i745bhZl3b0C
+	 mDZpX4zJD+UBeML/qgm3eaHj7O6mAfDfsPfv5weudRmuRZo2xAVadwikPDTJtP0GZwrPJ
+	 sqdaeT+8KyMhbM3a/UHwu1OzWPs57tt7XaVO1yjwnTYzxSoMj1y9ACYpcZ78kY+rJStPe
+	 BjMWcZoTNc3ZWQVQRxriJBNDhVkD1Qzm6uCthYCq9eIqNr+FX3uaJ02/Enb8VEJub+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385531;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385533;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=36GDXjq36PtnBjeOADHkrcpLYR/6f7HtSvJK9IhDsio=;
-	b=nwoDiDqA8B/NHp1uuPpE2x02IMhQqYR84nU9mvtHnyL0AIgev6NF0fPKzZ+yoYa3y5vc
-	 K7SA+ggaijiixPDOkKjD9XGZln5NPsGdGYM/TE6mPlkUHMF4eUBUbPesroUB7nlAeo9h/
-	 7ARQX3iJhv9iKtU6yd0kMaWwKRXA2x7VTNWTt9aB5dyNjA/pffvO7nQ9oSaoDCfe4rfIn
-	 iKfBIBLZqhxxs9Z52mwKpmLJ/fMwheywpoKjnX3rSPwjkUL9lFSXrfXVCYQkLAHex7Uum
-	 V0R1rdyLpRgsj8QbMauzwkmbh5DMew7wh+gZa2+vJuVkXEq9/YpdVFIAZmYN/0hCUqA==
+	bh=rdN/b2mKhtT/eK133XVqEuwBu0gOv2zUKwKGvJBN9Wg=;
+	b=DH5RU8wJKyPKE18U8CqNS/2Ep8ShSgyaYzIRblhqCKT44WMTQXiN6/4g+3cLKPBJ/It/
+	 piwiSnm3sgsevMlDTRawPLI63paEzgRQ7TZ2QQjgC+7zOzfm68AVryLnHUR42Vq+yd07M
+	 T0x+IqP5FCuODjZbU9PTd62Y1T/sGOdPvkRqrxTu5dgPglOHfiBXr85F+OfmlktRaHAWO
+	 az54I8o8FpIfbK7Yc3kg9YXiTKneuXoE0h0Gmzl856Ni5ZF5ZC1wRapLsvq3GSMUvJIKS
+	 OJBYnxoI3Q0fb6aTJwyMzLy4d7mddwWwKPxxeqWMGL+oGxVcsV4jqtQvmBvIF+GzxWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Bx23a1jZ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bmYEWlMh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34216606A32C;
-	Fri,  4 Dec 2026 11:58:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85B48606A322;
+	Fri,  4 Dec 2026 11:58:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Bx23a1jZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 927351F000C2;
-	Fri,  4 Dec 2026 11:58:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bmYEWlMh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D22A21F000C2;
+	Fri,  4 Dec 2026 11:58:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385531;
-	bh=36GDXjq36PtnBjeOADHkrcpLYR/6f7HtSvJK9IhDsio=;
+	s=korg; t=1796385533;
+	bh=rdN/b2mKhtT/eK133XVqEuwBu0gOv2zUKwKGvJBN9Wg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Bx23a1jZGgp6GGh/xYzRlm8fXseLzFlwBvl93Ru/Ia+P4CxvpKqfhd/PHPQeNKC9D
-	 I+BH9CiPE49+3x05sLC1pIDY7LA4nKpJ7IHD7/s1b8pj/wpdI2xi+Rr3gnXNmmZD8k
-	 Veukh34PdbQdz9bP2SItHY6aTtHHXN2cCTEGENSk=
+	b=bmYEWlMhDMnzTS7sfOju+dPr/xgn7DpUI/Hyy88xjSXx8wrDXxax5Y7ULohi/UBOg
+	 lFaOgqZBSAaur9+ndISCUKOb0D+4bL9T7g2IufWsN1pnkNbb8CLSRXJdu4v2frOViN
+	 NfivqMPgD2VwwNpFT+hZGyRXjcy7VVPShxIn76vo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Takashi Iwai <tiwai@suse.de>,
-	Paul Menzel <pmenzel@molgen.mpg.de>,
+	Guanglei Zhu <zhugl3@xiaopeng.com>,
 	Jarkko Sakkinen <jarkko@kernel.org>
-Subject: [PATCH 6.6 0549/1167] tpm: acpi: Fix memory leak at tpm_read_log_acpi() error path
-Date: Fri,  4 Dec 2026 18:59:36 +0900
-Message-ID: <20261204100716.356417651@linuxfoundation.org>
+Subject: [PATCH 6.6 0550/1167] tpm: eventlog: check the payload size before reading tag events
+Date: Fri,  4 Dec 2026 18:59:37 +0900
+Message-ID: <20261204100716.382762085@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,42 +67,75 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Takashi Iwai <tiwai@suse.de>
+From: Guanglei Zhu <zhugl3@xiaopeng.com>
 
-commit 03fcb358249dc715124b3616f814ea0ecc6ec36c upstream.
+commit 0a385f668ba77d29ae167c1668fd452418ebc9d6 upstream.
 
-When devm_add_action() returns an error, tpm_read_log_acpi() clears
-log->bios_event_log unnecessarily to NULL before calling
-tpm_bios_log_free(), and it would lead to a memory leak of the
-allocated log buffer.
+The EVENT_TAG branch of get_event_name() casts the event payload to
+struct tcpa_pc_event and reads from it:
 
-Fix it by simply jumping to the err.
+	pc_event = (struct tcpa_pc_event *)event_entry;
 
-Cc: stable@vger.kernel.org # v6.18+
-Fixes: a3a860bc0fd6 ("tpm: Change to kvalloc() in eventlog/acpi.c")
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
-Reviewed-by: Paul Menzel <pmenzel@molgen.mpg.de>
+	switch (do_endian_conversion(pc_event->event_id)) {
+	...
+		for (i = 0; i < 20; i++)
+			d_len += sprintf(&data[2*i], "%02x",
+					pc_event->event_data[i]);
+
+The log iterators only verify that the event header plus the declared
+event_size stays within the log buffer; they do not require the
+payload of an EVENT_TAG entry to be large enough for the fields the
+branch reads. A truncated entry makes the branch read up to 20 bytes
+of event_data[] past the end of the entry, and, for the last entry in
+the log, past the end of the buffer itself.
+
+The legacy PC Client spec defines the EV_EVENT_TAG payload as a
+TCPA_PC_EVENT - event_id, event_size and event-type-specific data -
+so a conformant entry carries the 8-byte header and the hash-type
+ids carry a full digest. The log itself, however, is an ACPI table
+the firmware leaves in memory: the TPM never measures the log, so
+the kernel cannot tell a conformant log from a corrupted one. The
+iterators already work on that assumption - they stop once the
+declared event_size runs past the buffer end - and the readers
+should apply the same rule to what they take off the payload.
+
+Skip entries whose payload cannot even hold the event id, and skip
+the 20-byte digest dump when the payload cannot hold the full
+tcpa_pc_event header plus the digest, so the branch never reads
+beyond the entry it is formatting.
+
+Cc: stable@vger.kernel.org
+Fixes: 55a82ab3181b ("[PATCH] tpm: add bios measurement log")
+Signed-off-by: Guanglei Zhu <zhugl3@xiaopeng.com>
 Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
-Link: https://lore.kernel.org/r/20261109173756.742248-1-tiwai@suse.de
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/char/tpm/eventlog/acpi.c |    4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ drivers/char/tpm/eventlog/tpm1.c |    7 +++++++
+ 1 file changed, 7 insertions(+)
 
---- a/drivers/char/tpm/eventlog/acpi.c
-+++ b/drivers/char/tpm/eventlog/acpi.c
-@@ -168,10 +168,8 @@ int tpm_read_log_acpi(struct tpm_chip *c
- 	}
+--- a/drivers/char/tpm/eventlog/tpm1.c
++++ b/drivers/char/tpm/eventlog/tpm1.c
+@@ -178,6 +178,10 @@ static int get_event_name(char *dest, st
+ 		}
+ 		break;
+ 	case EVENT_TAG:
++		if (do_endian_conversion(event->event_size) <
++		    sizeof(pc_event->event_id))
++			break;
++
+ 		pc_event = (struct tcpa_pc_event *)event_entry;
  
- 	ret = devm_add_action(&chip->dev, tpm_bios_log_free, log->bios_event_log);
--	if (ret) {
--		log->bios_event_log = NULL;
-+	if (ret)
- 		goto err;
--	}
- 
- 	return format;
- 
+ 		/* ToDo Row data -> Base64 */
+@@ -203,6 +207,9 @@ static int get_event_name(char *dest, st
+ 			name = tcpa_pc_event_id_strings[do_endian_conversion
+ 							(pc_event->event_id)];
+ 			n_len = strlen(name);
++			if (do_endian_conversion(event->event_size) <
++			    sizeof(struct tcpa_pc_event) + 20)
++				break;
+ 			for (i = 0; i < 20; i++)
+ 				d_len += sprintf(&data[2*i], "%02x",
+ 						pc_event->event_data[i]);
 
 
