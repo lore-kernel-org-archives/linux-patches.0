@@ -1,52 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384740;
-	b=0oh6EM2mIYmI7oQgnW3G5g8Lg/jhKPK6AEzwnOauZDvZpUJ+gsK2fiau0m3lhWVaS2zX
-	 BDYu3ZjmWZero+eoRYJrkP+a+buRTrKbfmxYvZT1QcLvseCrHwpBkvok2t7ojDDFBZwsn
-	 nHm4DSZRhHZuAahb5nWj2QN6D4fIJgdu6Cge/dUwqbJK/af1n4kJIhX+OvBcXhMc70TJh
-	 hRRkncBqOf4A6xvJ6MpmzNm848MHbfs5mB5RDzIKuRmgQx7rEQ2lOojYNyUfGoMqtad/F
-	 ZXXgYuRK5t6KjeFywOBVfRjX59+yBE5acJqrBA6j75OZ77hCYKDrBiBhn5VDoARrEHw==
+	t=1796384742;
+	b=P7MB3Hw8yaDNSqI9XJ4bolrWBL5wT7qqJxTpXiLVOr04Jrxm/c1BsWHaksQgAGBwGzTC
+	 /J9OL7lgpxiYbxpag1VoV5mpcFB2Vx3dGItmeIWgYvmUnwsCJK89I2A+c3AzaLKvE+Bg3
+	 Ot0VKpq0FKkiAcRqWpXD4roOZrq7i+aqQj2Rhwi4W24UQL4Do/l+nVecCxyXClnm4+f6e
+	 KJwNSLM2Q+qeyMn6GwAFAHYFTphMSNAwyryBQJSqoLOWY1HbD8zLssummgFVtvSBDqA3O
+	 ta5JfDbxfiXAc1Az8QKR/kvAZVc3wZTn3avZgNyZvsOm4VFivIfBVdgmELLriwiVUTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384740;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384742;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=2ZHyTDVOAgLFYM7Y5RTsEYS9atBoh63SrNmhNuWIy20=;
-	b=WEQG7AL9MWn2Z2TsVhCGQ+IL1vY0HYnZ3M/cv6A80c83zQ8p3G7OaWJydQundSDWDy1W
-	 7zBUG29urwGKziB6yveoGxfVUmNpL1epOcIaDIZ63UQbDRXdsZ4flbSDgB9Aik+gvIEI6
-	 mDYwpoc9QCeRLEJWMaQS77CsegCXymm6a2sQYd/c5hf7pQ5iG7/fDKvkTmaUc2/CRE2lc
-	 N2rL9Q6wlgiBClG8phJ5obstEVDNxiOxFXZj9FAbjZNjbUq2UBgvuzABDDxwfFfk+uG9z
-	 XDO6CnNy+mzGWQhFIAiD5qDwx8mB8y97P/f1M4rIJYbexdcUYFgCrb0Rfn5e1y13yAw==
+	bh=2IECDk3aRK/L7RISUaVlkC50yKD9HY+EAvHCQN9PRi8=;
+	b=FjbFjB0PV0CaichaUbXItKMMgUskhiBqOuKsOG4blxZzRAInYULL0Ga9uIfEX6Cll1UK
+	 LVGSgezAwhzGSE2lQwI1HWulvLVUslrA5qqCXKj8TBbvyFdfJT+fY1rwoZx9Xr7lRVmv1
+	 UZq+wj0HCRU0+56sUjoUOj4BfOw4idhM0JeSmlip5CCEZWoAJPk/tzPmw8yFz8+LonPmN
+	 0ENopMFuoEeiDmpoyU/fkCtSkkAhovhprMYY//w4YafhMm237zZhFvrT94MUP2ajd1jmb
+	 TJpgX4QJG7SQz+R+4Syn2tuxynTR17iMvxbhM/02BhLo1S1gTCZGuFB/f4ISGNTzmng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=S5U0hYgT;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=j2Gwrxeu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AB4D606A322;
-	Fri,  4 Dec 2026 11:45:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50593606A322;
+	Fri,  4 Dec 2026 11:45:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=S5U0hYgT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A0591F000CE;
-	Fri,  4 Dec 2026 11:45:39 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=j2Gwrxeu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C36D91F000C2;
+	Fri,  4 Dec 2026 11:45:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384739;
-	bh=2ZHyTDVOAgLFYM7Y5RTsEYS9atBoh63SrNmhNuWIy20=;
+	s=korg; t=1796384742;
+	bh=2IECDk3aRK/L7RISUaVlkC50yKD9HY+EAvHCQN9PRi8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=S5U0hYgT4i7rwodVcV6opB8A0pE6Kp7FfgApp6Adl7RneAK0MaRsqEQxdkaIxUs8p
-	 LfPrrKICR+FsJvtIpoLQqatAo+CEMRWQXCaRvkU+z/xXJoHVtCCzf8wcu3nsWW99QO
-	 kFoaL1HP+/xZEx8L4waE7TCDnj+rponrVom+ko5I=
+	b=j2GwrxeuKpRbrhNotsRgCbaiYI55lx7Kl5OldUIpQFosrFYZ1/aOcwepTCwxkojn3
+	 wEpLHlg0am1D2HC8a/YbMw6nch8m7O6IoY+P9vhEtCrUmDassaZweol1d/y6IvvVKB
+	 wMszu1EwaTvH0A/LdGQ3vsWIvnAV+LXhAkorBd/s=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Fan Wu <fanwu01@zju.edu.cn>,
-	Hans Verkuil <hverkuil+cisco@kernel.org>,
+	Vernon Yang <yanglincheng@kylinos.cn>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"David Hildenbrand (Arm)" <david@kernel.org>,
+	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+	Barry Song <baohua@kernel.org>,
+	Dev Jain <dev.jain@arm.com>,
+	Lance Yang <lance.yang@linux.dev>,
+	Ryan Roberts <ryan.roberts@arm.com>,
+	Zach OKeefe <zokeefe@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0272/1167] media: marvell: mcam: stop DMA and cancel s_bh_work before freeing DMA buffers
-Date: Fri,  4 Dec 2026 18:54:59 +0900
-Message-ID: <20261204100709.141247183@linuxfoundation.org>
+Subject: [PATCH 6.6 0273/1167] mm: khugepaged: fix folio is used after pte_unmap_unlock()
+Date: Fri,  4 Dec 2026 18:55:00 +0900
+Message-ID: <20261204100709.166002124@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,82 +75,128 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Fan Wu <fanwu01@zju.edu.cn>
+From: Vernon Yang <yanglincheng@kylinos.cn>
 
-[ Upstream commit 0f29f84317c1e35f6a9265277be33e60d3fc8c1c ]
+[ Upstream commit ba2f1f92ddfabd340c9248fd2380104f717ee8b1 ]
 
-In vmalloc mode the frame-completion IRQ queues mcam_frame_work() on
-cam->s_bh_work, which memcpy()s from the dma_bufs[] that
-mcam_free_dma_bufs() frees with dma_free_coherent().  mccic_shutdown()
-frees those buffers without stopping the controller, so while streaming
-a late frame IRQ can re-arm the work after the buffers are gone, causing a
-use-after-free.
+After the page table lock has dropped, the folio can be freed
+concurrently.  The trace_mm_khugepaged_scan_pmd() is left with a dangling
+folio pointer.
 
-Stop the controller in mccic_shutdown() when streaming is still active
-(gated on an open fd, which holds a runtime-PM reference, so the device
-is powered), cancel s_bh_work in mcam_free_dma_bufs(), and move
-INIT_WORK() into mccic_register() before the device can be published.
+So using the folio_pfn() before dropping the page table lock, closing
+use-after-free window.
 
-Fixes: 67a8dbbc4e04 ("[media] marvell-cam: Basic working MMP camera driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Fan Wu <fanwu01@zju.edu.cn>
-Signed-off-by: Hans Verkuil <hverkuil+cisco@kernel.org>
-[ sashal: Replaced cancel_work_sync() and INIT_WORK() on the bottom-half work item with tasklet_kill() and tasklet_setup() on the existing s_tasklet, since this tree still uses a tasklet. ]
+And other pre-existing bug, When the `for (i = 0; i < HPAGE_PMD_NR; i++)`
+iteration to terminate and the folio operation preceding is normal, but
+pfn will be incorrect.  so we really only trace the PFN if it really was
+problematic.
+
+Link: https://lore.kernel.org/20260909025804.3233645-3-vernon2gm@gmail.com
+Fixes: 7d2eba0557c1 ("mm: add tracepoint for scanning pages")
+Signed-off-by: Vernon Yang <yanglincheng@kylinos.cn>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Acked-by: David Hildenbrand (Arm) <david@kernel.org>
+Acked-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Cc: Barry Song <baohua@kernel.org>
+Cc: Dev Jain <dev.jain@arm.com>
+Cc: Lance Yang <lance.yang@linux.dev>
+Cc: Ryan Roberts <ryan.roberts@arm.com>
+Cc: Zach O'Keefe <zokeefe@google.com>
+Cc: <stable@vger.kernel.org>
+[ sashal: adapted the tracepoint prototype and callers to the older code, and used folio_pfn(page_folio(page)) on the shared-PTE path since folio isn't yet assigned there. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/media/platform/marvell/mcam-core.c | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+ include/trace/events/huge_memory.h | 6 +++---
+ mm/khugepaged.c                    | 9 ++++++++-
+ 2 files changed, 11 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/media/platform/marvell/mcam-core.c b/drivers/media/platform/marvell/mcam-core.c
-index 555f560238c9a..a1d5ea4b82889 100644
---- a/drivers/media/platform/marvell/mcam-core.c
-+++ b/drivers/media/platform/marvell/mcam-core.c
-@@ -406,6 +406,8 @@ static void mcam_free_dma_bufs(struct mcam_camera *cam)
- {
- 	int i;
+diff --git a/include/trace/events/huge_memory.h b/include/trace/events/huge_memory.h
+index bf5dcc388f327..069c318130f24 100644
+--- a/include/trace/events/huge_memory.h
++++ b/include/trace/events/huge_memory.h
+@@ -55,10 +55,10 @@ SCAN_STATUS
  
-+	tasklet_kill(&cam->s_tasklet);
-+
- 	for (i = 0; i < cam->nbufs; i++) {
- 		dma_free_coherent(cam->dev, cam->dma_buf_size,
- 				cam->dma_bufs[i], cam->dma_handles[i]);
-@@ -1310,7 +1312,6 @@ static int mcam_setup_vb2(struct mcam_camera *cam)
- 		break;
- 	case B_vmalloc:
- #ifdef MCAM_MODE_VMALLOC
--		tasklet_setup(&cam->s_tasklet, mcam_frame_tasklet);
- 		vq->ops = &mcam_vb2_ops;
- 		vq->mem_ops = &vb2_vmalloc_memops;
- 		cam->dma_setup = mcam_ctlr_dma_vmalloc;
-@@ -1868,6 +1869,12 @@ int mccic_register(struct mcam_camera *cam)
- 		goto out;
- 	}
+ TRACE_EVENT(mm_khugepaged_scan_pmd,
  
-+#ifdef MCAM_MODE_VMALLOC
-+	/* Init before sensor bind: armed by IRQ, cancelled on probe-error paths. */
-+	if (cam->buffer_mode == B_vmalloc)
-+		tasklet_setup(&cam->s_tasklet, mcam_frame_tasklet);
-+#endif
-+
- 	mutex_init(&cam->s_mutex);
- 	cam->state = S_NOTREADY;
- 	mcam_set_config_needed(cam, 1);
-@@ -1926,10 +1933,15 @@ void mccic_shutdown(struct mcam_camera *cam)
- 	 * take it down again will wedge the machine, which is frowned
- 	 * upon.
- 	 */
-+	mutex_lock(&cam->s_mutex);
- 	if (!list_empty(&cam->vdev.fh_list)) {
- 		cam_warn(cam, "Removing a device with users!\n");
-+		/* Stop so the IRQ can't re-arm s_tasklet after the buffers are freed. */
-+		if (cam->state == S_STREAMING)
-+			mcam_ctlr_stop_dma(cam);
- 		sensor_call(cam, core, s_power, 0);
+-	TP_PROTO(struct mm_struct *mm, struct page *page, bool writable,
++	TP_PROTO(struct mm_struct *mm, unsigned long pfn, bool writable,
+ 		 int referenced, int none_or_zero, int status, int unmapped),
+ 
+-	TP_ARGS(mm, page, writable, referenced, none_or_zero, status, unmapped),
++	TP_ARGS(mm, pfn, writable, referenced, none_or_zero, status, unmapped),
+ 
+ 	TP_STRUCT__entry(
+ 		__field(struct mm_struct *, mm)
+@@ -72,7 +72,7 @@ TRACE_EVENT(mm_khugepaged_scan_pmd,
+ 
+ 	TP_fast_assign(
+ 		__entry->mm = mm;
+-		__entry->pfn = page ? page_to_pfn(page) : -1;
++		__entry->pfn = pfn;
+ 		__entry->writable = writable;
+ 		__entry->referenced = referenced;
+ 		__entry->none_or_zero = none_or_zero;
+diff --git a/mm/khugepaged.c b/mm/khugepaged.c
+index 76a1145d2f191..4933bafe61760 100644
+--- a/mm/khugepaged.c
++++ b/mm/khugepaged.c
+@@ -1243,6 +1243,7 @@ static int hpage_collapse_scan_pmd(struct mm_struct *mm,
+ 	int none_or_zero = 0, shared = 0;
+ 	struct page *page = NULL;
+ 	struct folio *folio = NULL;
++	unsigned long failed_pfn = -1;
+ 	unsigned long _address;
+ 	spinlock_t *ptl;
+ 	int node = NUMA_NO_NODE, unmapped = 0;
+@@ -1324,6 +1325,7 @@ static int hpage_collapse_scan_pmd(struct mm_struct *mm,
+ 			if (cc->is_khugepaged &&
+ 			    shared > khugepaged_max_ptes_shared) {
+ 				result = SCAN_EXCEED_SHARED_PTE;
++				failed_pfn = folio_pfn(page_folio(page));
+ 				count_vm_event(THP_SCAN_EXCEED_SHARED_PTE);
+ 				goto out_unmap;
+ 			}
+@@ -1339,19 +1341,23 @@ static int hpage_collapse_scan_pmd(struct mm_struct *mm,
+ 		node = folio_nid(folio);
+ 		if (hpage_collapse_scan_abort(node, cc)) {
+ 			result = SCAN_SCAN_ABORT;
++			failed_pfn = folio_pfn(folio);
+ 			goto out_unmap;
+ 		}
+ 		cc->node_load[node]++;
+ 		if (!folio_test_lru(folio)) {
+ 			result = SCAN_PAGE_LRU;
++			failed_pfn = folio_pfn(folio);
+ 			goto out_unmap;
+ 		}
+ 		if (folio_test_locked(folio)) {
+ 			result = SCAN_PAGE_LOCK;
++			failed_pfn = folio_pfn(folio);
+ 			goto out_unmap;
+ 		}
+ 		if (!folio_test_anon(folio)) {
+ 			result = SCAN_PAGE_ANON;
++			failed_pfn = folio_pfn(folio);
+ 			goto out_unmap;
+ 		}
+ 
+@@ -1367,6 +1373,7 @@ static int hpage_collapse_scan_pmd(struct mm_struct *mm,
+ 		 */
+ 		if (!is_refcount_suitable(&folio->page)) {
+ 			result = SCAN_PAGE_COUNT;
++			failed_pfn = folio_pfn(folio);
+ 			goto out_unmap;
+ 		}
+ 
+@@ -1398,7 +1405,7 @@ static int hpage_collapse_scan_pmd(struct mm_struct *mm,
+ 		*mmap_locked = false;
  	}
-+	mutex_unlock(&cam->s_mutex);
- 	if (cam->buffer_mode == B_vmalloc)
- 		mcam_free_dma_bufs(cam);
- 	v4l2_ctrl_handler_free(&cam->ctrl_handler);
+ out:
+-	trace_mm_khugepaged_scan_pmd(mm, &folio->page, writable, referenced,
++	trace_mm_khugepaged_scan_pmd(mm, failed_pfn, writable, referenced,
+ 				     none_or_zero, result, unmapped);
+ 	return result;
+ }
 -- 
 2.53.0
 
