@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381468;
-	b=IQtE5I+i+TYgqhvt7ZF6LnuCu7m1uhWh3kAnVy8sijdogZXp1OMbqjTnrmj2G3IkXlrC
-	 HYBNu4I6tCYLcl/ulHPcrCSDUWisFUWqnYHs4wE6nhjFzJAEM9w7C1Mii4rbaPJDOcI5S
-	 hoPxCHEpf4MuYksrg/IylYZpM7mD1hFtyPm3lmjaW4pTxmmdP9dM17ljq14f1/BocZmG6
-	 bERDrC4wZQXPyKx2J/EowyAvem2eTmqWV8B0MucLJ5UaIEtq+WmZr0u/JjPellai5rXtg
-	 DKlsXNdNyLaOFX7C/YEjExIQHwZZho6a6LjebpBN0JpBB6WFCxntJa9xjp6wzRXjNQg==
+	t=1796381470;
+	b=iHCrqEYpIivtCUy/nsQiJOjFkvEX9hbfE+tj1FBTPZpob+nLD1qPqWssPGOc5iektsog
+	 86xf2C/ENSRPkbaB/Vd/lMpz6cvk+yB0pCMpUN4Ma8KW8WJNZJFmxsFI+FbMLcb9tapIL
+	 /g+bzT+eI/SfBgdk15zDX8oFPUvPMiysNFtlVMOMm04f/cMoqqGfMfLS4TU/A4fElBQmb
+	 DGFMg7FnkZ8Q0ZGSH8WbQVrL8hcQq/3RYh+hWThRiU7Y6fY9zo9yrhgK0C/XohpznBfQU
+	 qqEErwLfajz+mvfj6LtWe8yQFdBal+Xk9OwoMiAh/qaMBLH8F+wmNDlwIPKcSG0dLPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381468;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381470;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Mb1Mq0X+S42AF5nQYDWd9s/AFvNK3hIRqEpiNHOLols=;
-	b=wAfDRFENsWBpMPGOY2dMqvxMvh0i7KcEC4krCb0pzjFsSERKWjwDDmPpet9RLz6gU+Fs
-	 mmcRBwuf8v18eaMYaJg59MosdJ9ZRwCaqBujpVUAMoiTtUMizcfDqUUg8r0wB4b6a/iht
-	 mVaQqF44dj/dtOQk2q/4+8GS6GdFNp5B/6h3hGh9ibSeJ2P3Dl5r9g+ILWhJg9lavo4eJ
-	 750xgIkf9GAO+j3P0VYntng8sQckprr2vKE04SGFJQ2KWDr4ND23+1c6HvX2IMCU1dqQ/
-	 +XhqPxuyc0buGuKPOHkgDTiOe/K5IrC8/4E0rI+j4TpVmRWaN9qsRQBDAON+/bZ8q2Q==
+	bh=Rt/TZHqVmKVVXsRpUkBTS+9wB43wBbWe3v2VR4g3y9g=;
+	b=zQsdZP1kYEhGVAms6YHHN7M2q+RW3rGYVs6BqeyGLIDvgqRinWLSyoZb920tD7lc/3P+
+	 ZqbsXF8sqsz4z6pT/dWxNipArozKTPScN/SMqyz5jL90SXupa1AwsSy2mPjZTKnnVnO8S
+	 tpiMJsV9IBFosWhWENP7Hy4PtOOae7ErbPLCCd62QmGpBiDxwafkF1wgpInsOZVrbsXRM
+	 uuYWLbDde6eC+nYqyO+Um0Q+XDSu0Cx5QbXVTQlCF+MRU5qsT5Wa/X8xkTg0pFMYM2hpk
+	 NOA07UzlrXJgiEk25jUDdQ4gJcogZN5/Zml0cFjqRPbL/ai/OjXyaMZJFgSUfL55mzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="NYoiA0o/";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=avg6XHyZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C1B8606A32D;
-	Fri,  4 Dec 2026 10:51:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3D97606A32C;
+	Fri,  4 Dec 2026 10:51:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NYoiA0o/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B89011F000CE;
-	Fri,  4 Dec 2026 10:51:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=avg6XHyZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 045201F000C2;
+	Fri,  4 Dec 2026 10:51:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381468;
-	bh=Mb1Mq0X+S42AF5nQYDWd9s/AFvNK3hIRqEpiNHOLols=;
+	s=korg; t=1796381470;
+	bh=Rt/TZHqVmKVVXsRpUkBTS+9wB43wBbWe3v2VR4g3y9g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NYoiA0o/Y5iYruKRcBKi5FXqDon5i5Q8pqJc3tPz8wLAttxP8Qix7E9jitr8KO7Nx
-	 HeBAA7Ozsh3BnWUQtwJDOIWnfa3hQ0vo8dEVfUqQjsK6cnIE+PiZmfjQCQHmySUKy0
-	 KQQISdaKYYv+oD5fp8bMQQBdfrj6rkdnROGSYkR8=
+	b=avg6XHyZtj1JB/TMW5cfcUeNgkGC4Yv3P9aNt8Z1jujnxDPuC+dP4yNCEMTtVLt2m
+	 s+QrW/vO7nmoLk4wYK3NwThwqzW6sNp64BYiyS/cBtaB2sgZzH1HMiemtkf30VdBWc
+	 gwbyTrUHvZSraNlevo/qyViBeColBwxb7I5gm+Rg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -45,9 +45,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Hannes Reinecke <hare@kernel.org>,
 	Keith Busch <kbusch@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 718/742] nvme-tcp: use an aligned buffer for the TLS record type
-Date: Fri,  4 Dec 2026 19:09:42 +0900
-Message-ID: <20261204100654.150786867@linuxfoundation.org>
+Subject: [PATCH 7.3 719/742] nvme-tcp: move the TLS record read loop into a helper
+Date: Fri,  4 Dec 2026 19:09:43 +0900
+Message-ID: <20261204100654.177617257@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -71,94 +71,115 @@ Content-Transfer-Encoding: 8bit
 
 From: Martin Belanger <martin.belanger@dell.com>
 
-commit 1193566c35ead643e954ff8356bb54b1cd78378a upstream.
+commit 76afef5e29221e68f9a19df767f94b092c31e974 upstream.
 
-The buffers that receive the TLS record type are char arrays.
-put_cmsg() and tls_get_record_type() access them as struct cmsghdr,
-which needs a stricter alignment than a char array has.
+Move the read loop out of nvme_tcp_skip_tls_record() into a new
+helper, nvme_tcp_drain_tls_record(). The next patch uses the helper
+to read TLS records that arrive on a live queue.
 
-Use a union with struct cmsghdr, sized with CMSG_SPACE(), as
-svc_tcp_recv_cmsg() and xs_tls_read_record() in sunrpc do.
+No functional change.
 
-Fixes: 2837966ab2a8 ("nvme-tcp: control message handling for recvmsg()")
 Cc: stable@vger.kernel.org
 Signed-off-by: Martin Belanger <martin.belanger@dell.com>
 Reviewed-by: Hannes Reinecke <hare@kernel.org>
 Signed-off-by: Keith Busch <kbusch@kernel.org>
-[ Martin: resolved a context conflict next to nvme_tcp_cpu_queues ]
 Signed-off-by: Martin Belanger <martin.belanger@dell.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/nvme/host/tcp.c | 23 ++++++++++++++---------
- 1 file changed, 14 insertions(+), 9 deletions(-)
+ drivers/nvme/host/tcp.c | 60 ++++++++++++++++++++++++++---------------
+ 1 file changed, 38 insertions(+), 22 deletions(-)
 
 diff --git a/drivers/nvme/host/tcp.c b/drivers/nvme/host/tcp.c
-index 2f30c16ec802e..0d80c12d9fe8f 100644
+index 0d80c12d9fe8f..ea64d243d058b 100644
 --- a/drivers/nvme/host/tcp.c
 +++ b/drivers/nvme/host/tcp.c
-@@ -76,6 +76,12 @@ MODULE_PARM_DESC(tls_handshake_timeout,
- /* TLS records read while waiting for the ICResp, the ICResp included */
- #define NVME_TCP_ICRESP_MAX_RECORDS 8
+@@ -1622,31 +1622,16 @@ static int nvme_tcp_recv_tls_alert(struct nvme_tcp_queue *queue,
+ }
  
-+/* control message buffer for the TLS record type */
-+union nvme_tcp_tls_cmsg {
-+	struct cmsghdr	cmsg;
-+	u8		buf[CMSG_SPACE(sizeof(u8))];
-+};
-+
- static atomic_t nvme_tcp_cpu_queues[NR_CPUS];
+ /*
+- * Discard a TLS record that arrived in place of the ICResp. A peer may send
+- * a NewSessionTicket as soon as the handshake completes.
++ * Read the rest of a TLS record whose first part was read into @msg.
+  *
+- * Returns 0 when the record was discarded and the ICResp can be read, or a
+- * negative errno if the connection cannot continue.
++ * Returns the bytes read, or a negative errno.
+  */
+-static int nvme_tcp_skip_tls_record(struct nvme_tcp_queue *queue,
+-				    struct msghdr *msg, u8 ctype, int len)
++static int nvme_tcp_drain_tls_record(struct nvme_tcp_queue *queue,
++				     struct msghdr *msg, int flags)
+ {
+ 	u8 buf[NVME_TCP_TLS_REC_CHUNK];
+-	int ret;
++	int ret, drained = 0;
  
- enum nvme_tcp_send_state {
-@@ -1646,11 +1652,11 @@ static int nvme_tcp_skip_tls_record(struct nvme_tcp_queue *queue,
+-	switch (ctype) {
+-	case TLS_RECORD_TYPE_HANDSHAKE:
+-		break;
+-	case TLS_RECORD_TYPE_ALERT:
+-		ret = nvme_tcp_recv_tls_alert(queue, msg, len);
+-		return ret ? : -ENOTCONN;
+-	default:
+-		pr_err("queue %d: unhandled TLS record %u\n",
+-		       nvme_tcp_queue_id(queue), ctype);
+-		return -ENOTCONN;
+-	}
+-
+-	/* the ICResp is in a later record, drain this one first */
+ 	while (!(msg->msg_flags & MSG_EOR)) {
+ 		struct kvec iov = {
  			.iov_base = buf,
- 			.iov_len = sizeof(buf),
- 		};
--		char cbuf[CMSG_LEN(sizeof(char))] = {};
-+		union nvme_tcp_tls_cmsg u = {};
- 		/* kTLS fails a control record read without a cmsg buffer */
- 		struct msghdr drain = {
--			.msg_control = cbuf,
--			.msg_controllen = sizeof(cbuf),
-+			.msg_control = &u,
-+			.msg_controllen = sizeof(u),
+@@ -1660,16 +1645,47 @@ static int nvme_tcp_skip_tls_record(struct nvme_tcp_queue *queue,
  		};
  
  		ret = kernel_recvmsg(queue->sock, &drain, &iov, 1, sizeof(buf),
-@@ -1675,7 +1681,7 @@ static int nvme_tcp_skip_tls_record(struct nvme_tcp_queue *queue,
- static int nvme_tcp_recv_icresp(struct nvme_tcp_queue *queue,
- 				struct nvme_tcp_icresp_pdu *icresp)
- {
--	char cbuf[CMSG_LEN(sizeof(char))];
-+	union nvme_tcp_tls_cmsg u;
- 	struct msghdr msg;
- 	struct kvec iov;
- 	u8 ctype;
-@@ -1683,12 +1689,12 @@ static int nvme_tcp_recv_icresp(struct nvme_tcp_queue *queue,
- 
- 	for (i = 0; i < NVME_TCP_ICRESP_MAX_RECORDS; i++) {
- 		memset(&msg, 0, sizeof(msg));
--		memset(cbuf, 0, sizeof(cbuf));
-+		memset(&u, 0, sizeof(u));
- 		iov.iov_base = icresp;
- 		iov.iov_len = sizeof(*icresp);
- 		if (nvme_tcp_queue_tls(queue)) {
--			msg.msg_control = cbuf;
--			msg.msg_controllen = sizeof(cbuf);
-+			msg.msg_control = &u;
-+			msg.msg_controllen = sizeof(u);
+-				     0);
++				     flags);
+ 		if (ret <= 0) {
+ 			pr_warn("queue %d: failed to drain TLS record: %d\n",
+ 				nvme_tcp_queue_id(queue), ret);
+ 			return ret ? : -ECONNRESET;
  		}
- 		msg.msg_flags = MSG_WAITALL;
- 		ret = kernel_recvmsg(queue->sock, &msg, &iov, 1,
-@@ -1696,8 +1702,7 @@ static int nvme_tcp_recv_icresp(struct nvme_tcp_queue *queue,
- 		if (ret <= 0 || !nvme_tcp_queue_tls(queue))
- 			return ret;
++		drained += ret;
+ 		msg->msg_flags = drain.msg_flags;
+ 	}
  
--		ctype = tls_get_record_type(queue->sock->sk,
--					    (struct cmsghdr *)cbuf);
-+		ctype = tls_get_record_type(queue->sock->sk, &u.cmsg);
- 		if (ctype == TLS_RECORD_TYPE_DATA)
- 			return ret;
+-	return 0;
++	return drained;
++}
++
++/*
++ * Discard a TLS record that arrived in place of the ICResp. A peer may send
++ * a NewSessionTicket as soon as the handshake completes.
++ *
++ * Returns 0 when the record was discarded and the ICResp can be read, or a
++ * negative errno if the connection cannot continue.
++ */
++static int nvme_tcp_skip_tls_record(struct nvme_tcp_queue *queue,
++				    struct msghdr *msg, u8 ctype, int len)
++{
++	int ret;
++
++	switch (ctype) {
++	case TLS_RECORD_TYPE_HANDSHAKE:
++		break;
++	case TLS_RECORD_TYPE_ALERT:
++		ret = nvme_tcp_recv_tls_alert(queue, msg, len);
++		return ret ? : -ENOTCONN;
++	default:
++		pr_err("queue %d: unhandled TLS record %u\n",
++		       nvme_tcp_queue_id(queue), ctype);
++		return -ENOTCONN;
++	}
++
++	/* the ICResp is in a later record, drain this one first */
++	ret = nvme_tcp_drain_tls_record(queue, msg, 0);
++
++	return ret < 0 ? ret : 0;
+ }
  
+ /*
 -- 
 2.53.0
 
