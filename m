@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387609;
-	b=OrhOOdt+OHrvrWvvK/ZGg+DyLc3sH1vsi3xNNZuGUpbYYR4VdaaBL97VVNT7Xr/MCIzD
-	 C4iMU5BEzmL5w6BgQN1SOMVuCqOm2EFXSM8OtV5nPKArhngHeUG57r7D2CCDS6RFrATMP
-	 nVB0gcc4PbHW2pcnaEysHNCw7Er5+LNiAulz4oretA49W1FFBWv7tkdQvDBK0Ub8KtUQ2
-	 vlUuCAckmukOGuzXmnwZyjyPNYHPZ4MClmoD2HBXOeF2PFwk7lPu+SbYG3EXjl3LNhRmg
-	 4mq9Si549qrhcN5tu4sNI2XN4eUa8hhYr53OyEGZelAafSsgojwFBLVAJ5N2g4IrXrQ==
+	t=1796387611;
+	b=Jy2tMQfr6f5byC4fOnlJrxFXU6Kkv0GWOq6v3zv5W9ODpciyMJuE8dXmuEY0D0PvbLLv
+	 E0jk55ZDsmSMHFYPjJMBmTkHqjtXducizvRoaqRjLBxdK+XqHdDZ9Bzl1A/BE4skpEEB1
+	 nS0psxCUoRhLzZyqExae58Ao6d0FH1mFaTLlf8TdnKsv0U9Cfh7NZpVSGu/5x8Ja5E61y
+	 zr6AyxifCfZFgnUWCsiUIiGTjLrOqSxC5tK81AJURSlI4qVBmdMMl6kgbp5RgMg8slmX9
+	 U7yHCdC27AByFf6ZrN+0CPCqDIcippRsc0k57sHsPYB3nMGn+gnygo/CZrjxJHdL/Ug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387609;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387611;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=nPxfJynSLNru8A/gL1ILCeurZbyJHS233I9PiZjOQg0=;
-	b=4gEA8yV8vLP+JvFAGUQIxd5Z7X65J6w8E/Cy2r0qnToVysKAXDRXj/9g8FmsgqBlrlSD
-	 NgIQw+vsJYaTq1H0ZZJshNzlThbOaBykDdRocMITTjInky80TWQNbvOaZ8Alo8OJOo1KM
-	 wB5U5uB80a3pSO1maS59uRRSGmdHDFPeNObvquAGaH2Ee+u65AuXOZiA0Dih4QAaR4CTU
-	 5o62dvwqMJPn2tKCGWmnuarda1GIZwILKY1rYLelrJ1SImdk4kyYt9x3/SjuiybPkLp+4
-	 f+rd15+X0STQ4Yg0rOxepFBuof2ilfMV1/yEczEXiWda6MNMikudC75KEXtNcMv4bOA==
+	bh=I5tPERUOHY5PWgsVFTfgoVeTqyCJKMq6X3BKJRwM5Vw=;
+	b=IG8k9EUUtTgAHlR+5FAH1g0dok8Cg8c7hJZI6OTaHV+gRS3sIhZkjo/cg3S3qBNzniu7
+	 5DUL/l/K3sADAWGWDmQ8e37kXl+RvHLSJWpKYbGnTrl8OOXQ/v89ISrXC9NWCq2nF4FFM
+	 v/XCsAXOnBCZxIeMwPR/+ohwJfrdbmYTn1s4a6/K8Roavq6Rxfafy7KTmvvR6OthYOePg
+	 T7HFkh+ti2llOpgTC+H2+fq6ZIZZLHb9did+kdwugXmO1ULIhP3o97q9v/WD8bbclrR5t
+	 XiobGd5E46NA0a+AY328LO+tE7LzfsK883pUs1PfnCLTYdujLYqrTO77ZWFeIt3Gv8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KQ8l7tUo;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DEvQBARV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B918606A322;
-	Fri,  4 Dec 2026 12:33:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8865F606A322;
+	Fri,  4 Dec 2026 12:33:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KQ8l7tUo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C5691F000C2;
-	Fri,  4 Dec 2026 12:33:28 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DEvQBARV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F01BC1F00897;
+	Fri,  4 Dec 2026 12:33:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387609;
-	bh=nPxfJynSLNru8A/gL1ILCeurZbyJHS233I9PiZjOQg0=;
+	s=korg; t=1796387611;
+	bh=I5tPERUOHY5PWgsVFTfgoVeTqyCJKMq6X3BKJRwM5Vw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KQ8l7tUoDKqfOZtcE/zN1FZCNuWKKmpyLCChjR8IKGTk0x6eTR9BUkb253FYURkrM
-	 hrFdtg7Yrx/2w6RhpW0yr8ucIJS185RXG8aCdQIam84M3kPhuu9bwUE63hb6WgOmzU
-	 HN4n/nOqphBn11y9FBb6P1pXlsarYkxXb0JQZpAU=
+	b=DEvQBARVA0ARjdl+0aLW/3prc80jM5MfuSYV8COSHcKjVIxuRmBh1CxNCuELujgnd
+	 i6ZPYV6nBIpbQ/L81D4/GXcs5/1ZenZMmPkMkCaruoTkFn7Gg+b/xTpSlTGuBYGoIB
+	 OjvDonBN1l8eijyxC6MZoon/k6o6l2aH2TUiiADU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Ian Rogers <irogers@google.com>,
 	Arnaldo Carvalho de Melo <acme@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0314/1059] perf test code-reading: Fix duplicate kernel maps and machine leak
-Date: Fri,  4 Dec 2026 18:57:25 +0900
-Message-ID: <20261204100652.406052657@linuxfoundation.org>
+Subject: [PATCH 6.1 0315/1059] perf build: Clean libperf-gtk.so in make clean
+Date: Fri,  4 Dec 2026 18:57:26 +0900
+Message-ID: <20261204100652.431609737@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -70,69 +70,41 @@ Content-Transfer-Encoding: 8bit
 
 From: Ian Rogers <irogers@google.com>
 
-[ Upstream commit 58bf7b7af359d4c6f1af29fd8d2067bbcff1d8c7 ]
+[ Upstream commit fb0da4af899ab1d6a66d29b21189bda3c68c2ce0 ]
 
-In do_test_code_reading(), machine__new_host(&host_env) already calls
-machine__create_kernel_maps(machine). Calling
-machine__create_kernel_maps(machine) a second time immediately
-afterwards duplicates all kernel module maps in machine->kmaps, causing
-dso__load_kcore()'s module validation (do_validate_kcore_modules()) to
-fail and fall back to /proc/kallsyms.
+When GTK support was made opt-in (first via GTK2=1 and recently ported
+to GTK4=1), $(OUTPUT)libperf-gtk.so is only added to ALL_PROGRAMS when
+GTK4 is defined. As a result, running 'make clean' without GTK4=1 does
+not remove $(OUTPUT)libperf-gtk.so.
 
-Furthermore, when try_kcore is true and !have_kcore, returning
-TEST_CODE_READING_NO_KCORE directly bypasses out_err, leaking the entire
-struct machine, its kernel/module maps and DSOs, all kallsyms symbols,
-and host_env.
+Add $(OUTPUT)libperf-gtk.so explicitly to the core-progs clean list so
+it is always removed by 'make clean'.
 
-Remove the redundant machine__create_kernel_maps() call, check for
-!machine after machine__new_host(), and jump to out_err when returning
-TEST_CODE_READING_NO_KCORE.
-
-Fixes: 0fd4008ed755c52d ("perf test: Use machine__new_host in mmap thread code reading test")
+Fixes: 4751bddd3f983af2 ("perf tools: Make GTK2 support opt-in")
+Closes: https://lore.kernel.org/linux-perf-users/CAP-5=fV6+mzN3Lf_mCAJ4aP42JFZsF55ekvt8XrX505xOWwrmA@mail.gmail.com/
+Reported-by: Ian Rogers <irogers@google.com>
 Assisted-by: Antigravity:gemini-3.1-pro
 Signed-off-by: Ian Rogers <irogers@google.com>
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
-[ sashal: Dropped the host_env/perf_env__init parts that don't exist here, and on machine__new_host() failure used "return err" instead of "goto out_err" to avoid a NULL dereference in cleanup. ]
+[ sashal: kept the single-line core-progs clean rule and appended $(OUTPUT)libperf-gtk.so, since the context line is not split with a backslash continuation here. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- tools/perf/tests/code-reading.c | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ tools/perf/Makefile.perf | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/tools/perf/tests/code-reading.c b/tools/perf/tests/code-reading.c
-index 95feb6ef34a0a..b357abe6d7237 100644
---- a/tools/perf/tests/code-reading.c
-+++ b/tools/perf/tests/code-reading.c
-@@ -569,13 +569,11 @@ static int do_test_code_reading(bool try_kcore)
- 	pid = getpid();
- 
- 	machine = machine__new_host();
--	machine->env = &perf_env;
--
--	ret = machine__create_kernel_maps(machine);
--	if (ret < 0) {
--		pr_debug("machine__create_kernel_maps failed\n");
--		goto out_err;
-+	if (!machine) {
-+		pr_debug("machine__new_host failed\n");
-+		return err;
- 	}
-+	machine->env = &perf_env;
- 
- 	/* Force the use of kallsyms instead of vmlinux to try kcore */
- 	if (try_kcore)
-@@ -592,8 +590,10 @@ static int do_test_code_reading(bool try_kcore)
- 	have_kcore = dso__is_kcore(map->dso);
- 
- 	/* 2nd time through we just try kcore */
--	if (try_kcore && !have_kcore)
--		return TEST_CODE_READING_NO_KCORE;
-+	if (try_kcore && !have_kcore) {
-+		err = TEST_CODE_READING_NO_KCORE;
-+		goto out_err;
-+	}
- 
- 	/* No point getting kernel events if there is no kernel object */
- 	if (!have_vmlinux && !have_kcore)
+diff --git a/tools/perf/Makefile.perf b/tools/perf/Makefile.perf
+index a432e59afc42a..b1264be032d45 100644
+--- a/tools/perf/Makefile.perf
++++ b/tools/perf/Makefile.perf
+@@ -1093,7 +1093,7 @@ clean:: $(LIBTRACEEVENT)-clean $(LIBAPI)-clean $(LIBBPF)-clean $(LIBSUBCMD)-clea
+ 	$(call QUIET_CLEAN, core-objs)  $(RM) $(LIBPERF_A) $(OUTPUT)perf-archive $(OUTPUT)perf-iostat $(LANG_BINDINGS)
+ 	$(Q)find $(or $(OUTPUT),.) -name '*.o' -delete -o -name '\.*.cmd' -delete -o -name '\.*.d' -delete
+ 	$(Q)$(RM) $(OUTPUT).config-detected
+-	$(call QUIET_CLEAN, core-progs) $(RM) $(ALL_PROGRAMS) perf perf-read-vdso32 perf-read-vdsox32 $(OUTPUT)$(LIBJVMTI).so
++	$(call QUIET_CLEAN, core-progs) $(RM) $(ALL_PROGRAMS) perf perf-read-vdso32 perf-read-vdsox32 $(OUTPUT)$(LIBJVMTI).so $(OUTPUT)libperf-gtk.so
+ 	$(call QUIET_CLEAN, core-gen)   $(RM)  *.spec *.pyc *.pyo */*.pyc */*.pyo $(OUTPUT)common-cmds.h TAGS tags cscope* $(OUTPUT)PERF-VERSION-FILE $(OUTPUT)FEATURE-DUMP $(OUTPUT)util/*-bison* $(OUTPUT)util/*-flex* \
+ 		$(OUTPUT)util/intel-pt-decoder/inat-tables.c \
+ 		$(OUTPUT)tests/llvm-src-{base,kbuild,prologue,relocation}.c \
 -- 
 2.53.0
 
