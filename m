@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380797;
-	b=YPN3ndlqIWdUMzZy1bXeq4k1fIQnAiX5dvzrBdl+i9Y9Yrq2xqQWYvbK1/qNlAyxZQKT
-	 fVQeTfi5YnycCWh9AeqEZEy3aHkd39qYULE9dUlR4lj/T2QKr16wFYUIvkPYW8ju7E867
-	 Ohg+Mp0rt1ToZ69fHywQGqPt1a2MNYiW//RnSUxvNnyPk9coO/skp0w6krAlRvz7ZMrxg
-	 l26lo2DxrMfujXcE5A9odQU6SDM7xR6DrNW66iZbzSwBXnAudYLDtWJb0jVf+ANJo0Owz
-	 x4e0a17Hh2rzUEOuXQIdkR6kqIP3wJiE9lgFD0svwntpn5ZGRkhThg0QI9Ua+Qwnu/w==
+	t=1796380799;
+	b=FJv0xJ6SpN46+zzO+vAUDcrLsFSzN/2yEweOLWcQy+aXV2UBkosJsln1hyWbKkGZvvLY
+	 mW8uV/PXvJmPYBSuG+18prFHcHEiOpzjN/og3OTFsyWbB1nmtKJ8NcxqCf0BBMLzpFhHX
+	 zliPhUqB1HOYTOl5GbjgywcbTJa43Sf19624tjApkOGgjsoihQ+b6iYQsJTmaOWJxd6WT
+	 1OKzhhLRuRdVNBvxpkSU83habNZBmgjeEMeA/4mKUqrren0Sv85nEhD3F+XliZ+Dpkh3j
+	 H8warmOd3lmSf5PGDFSiHc5mvHAW6vTMprQluGNaOYZdmJnH7/WgDA0ytv5PxPOYNPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380797;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380799;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=YpyM6/5aJfwbO0Ppg3reJc5OZWadRC6aTgWb2gTqe8o=;
-	b=CaR5Rs1DgONtg2leTTyC2R4ZxY39iJhrb3ULnfxOxPi0N+v7ccY40rr4dztXVK87XOYY
-	 sg3NiCMixW0VzjZbb8/ktS9lY6Rte6tN2GhS40eA1Og7EwTiTM10uO6wSWqiwywvPavNV
-	 Qrs893t515qzO+SFuU3nF5PQvErQWm0tumvVNKTEN/6QXwiIHT0S06qF7Dxi9iN8xiGRR
-	 CoiAlz+jmfWCT8YlhpCgJILN8ydQWA7SYqEYt0P8IZfaeksiTjyhd5FgBSoodtnWZvOGV
-	 G5SWUQGglCSMYp1ogLctbdMpiZyZRFzKi8vt+/c/urgq3Uln+OAXuEmOsImsyoBoPZQ==
+	bh=m/uynXJwoBKs3r9gV0oNfuPk1iGMqIxMsdv/fNGo3E0=;
+	b=KQLOQWDdY2Nnqh4wlE66fw6tV1IkOc54gcHjndCTUavFKnlMBIDqksO3oc4xtTLK7jTX
+	 rZu4Ht45hesMXipdwGs1+fBjxA8nypHO/JYoJcToPtkgFQy74t7KWOwjYL0S/OInPa9aU
+	 oqnTuv6SnblSLEPHxeRJWHUoU3sp1N3MlyT/nac+LHzQauTp4zPWEcIdqCGCNxmTy9Evo
+	 M0ia+Ij3sQWQT41FFYGp18l+wy3QX9RZKa7ye+T62b8xpBTgt3S4jjldh8iJpNqgkSgJR
+	 POTUTYl9yP5PdJMLm0ZGtPq6NOMKQjSo0cYbzJKqpU9zQEZCcz9aFs+eJkaTfQ2O/tQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="PBtj/EDX";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BL2bYtsD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 465CB606A322;
-	Fri,  4 Dec 2026 10:39:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C623606A32C;
+	Fri,  4 Dec 2026 10:39:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PBtj/EDX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B1C621F000C2;
-	Fri,  4 Dec 2026 10:39:56 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BL2bYtsD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1017E1F000C2;
+	Fri,  4 Dec 2026 10:39:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380797;
-	bh=YpyM6/5aJfwbO0Ppg3reJc5OZWadRC6aTgWb2gTqe8o=;
+	s=korg; t=1796380799;
+	bh=m/uynXJwoBKs3r9gV0oNfuPk1iGMqIxMsdv/fNGo3E0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PBtj/EDXAFiTGCg+Wa4/hsU64/Inzwt73o5L8Wwmv99QDtkjJEzShcOZ8Lymy8m+h
-	 +l5KHKcwbR2tjavu6o1SWMBQHDTql99mIT+joXUHmkusnw0eRdqjSjfpdqStNJA06W
-	 zXUH9W4tPRCXbxtkeI7hUvEs17ilVaZt+u8WG3kQ=
+	b=BL2bYtsDVIz3CgMbKSIs/rTSuofta3XqsyF0aWOZ+2sEcsRm7DnVbkgzZrYUMPYPV
+	 s2l9pc4yJOtcWj0sbeybxZOgRZlSPU2ms9MN5Ob+BFUBNs6BqSjDg0IjzfKhTxe6sL
+	 t6EJXH0Pi5YcHOq9Ys0h848YJZyREGKgglmboZYM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Frank Slotta <frank.slotta@posteo.de>,
-	"Geoffrey D. Bennett" <g@b4.vu>,
-	Takashi Iwai <tiwai@suse.de>
-Subject: [PATCH 7.3 427/742] ALSA: usb-audio: Add always_set_rate quirk for Yamaha MODX M
-Date: Fri,  4 Dec 2026 19:04:51 +0900
-Message-ID: <20261204100646.448958918@linuxfoundation.org>
+	Christian Loehle <christian.loehle@arm.com>,
+	"Mario Limonciello (AMD)" <superm1@kernel.org>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
+Subject: [PATCH 7.3 428/742] ACPI: CPPC: Reject EPP registers narrower than 8 bits
+Date: Fri,  4 Dec 2026 19:04:52 +0900
+Message-ID: <20261204100646.478274015@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -68,49 +68,55 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Geoffrey D. Bennett <g@b4.vu>
+From: Christian Loehle <christian.loehle@arm.com>
 
-commit dd763c9a7d8ccd6b281e565187017fe619491d49 upstream.
+commit 7aca8e31a8fbf2ceffb487cec67ae300b95fa8b1 upstream.
 
-The Yamaha MODX M uses a different USB ID for each combination of its
-audio mode and MIDI version settings:
+The EPP interfaces use an 8-bit preference, but ACPI permits narrower
+fields. With a 4- or 6-bit SystemMemory field, writing 128 succeeds but
+stores zero, requesting maximum performance instead.
 
-  0499:1772  2 stereo, 44.1-96 kHz, MIDI 1.0
-  0499:1763  2 stereo, 44.1-96 kHz, MIDI 2.0
-  0499:1773  5 stereo, 44.1 kHz, MIDI 1.0
-  0499:1764  5 stereo, 44.1 kHz, MIDI 2.0
+Reject a present EPP register narrower than eight bits during _CPC probe.
+Use the existing error path to release previously acquired resources and
+leave the CPU's CPPC descriptor unpublished. Keep absent EPP entries and
+registers at least eight bits wide on their existing paths.
 
-With 0499:1773 and 0499:1764 playback is silent. With the
-always_set_rate quirk flag set for them it plays. 0499:1772 and
-0499:1763 play without it.
+Fail the whole probe instead of disabling only EPP. This also makes
+amd-pstate's acpi_cpc_valid() check reject the platform before registering
+its MSR or shared-memory driver. No affected hardware is known or
+expected and the specification is expected to no longer permit these
+in the future [1].
 
-Tested on a MODX M6 with the quirk_flags module parameter set to
-0499:1773:always_set_rate and to 0499:1764:always_set_rate.
-
-Reported-by: Frank Slotta <frank.slotta@posteo.de>
-Closes: https://linuxmusicians.com/viewtopic.php?p=186121
-Cc: <stable@vger.kernel.org> # 7.3.x
-Tested-by: Frank Slotta <frank.slotta@posteo.de>
-Signed-off-by: Geoffrey D. Bennett <g@b4.vu>
-Link: https://patch.msgid.link/avnJGI3L/sf7KQCi@m.b4.vu
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Fixes: 922607a2b462 ("cpufreq: CPPC: Add support for autonomous selection")
+Link: https://github.com/tianocore/edk2/issues/10838 [1]
+Signed-off-by: Christian Loehle <christian.loehle@arm.com>
+Reviewed-by: Mario Limonciello (AMD) <superm1@kernel.org>
+Cc: All applicable <stable@vger.kernel.org>
+[ rjw: Changelog tweak ]
+Link: https://patch.msgid.link/20261113130411.1433174-1-christian.loehle@arm.com
+Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- sound/usb/quirks.c |    4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/acpi/cppc_acpi.c |    9 +++++++++
+ 1 file changed, 9 insertions(+)
 
---- a/sound/usb/quirks.c
-+++ b/sound/usb/quirks.c
-@@ -2297,6 +2297,10 @@ static const struct usb_audio_quirk_flag
- 		   QUIRK_FLAG_GENERIC_IMPLICIT_FB),
- 	DEVICE_FLG(0x0499, 0x1509, /* Steinberg UR22 */
- 		   QUIRK_FLAG_GENERIC_IMPLICIT_FB),
-+	DEVICE_FLG(0x0499, 0x1764, /* Yamaha MODX M, 5 stereo, MIDI 2.0 */
-+		   QUIRK_FLAG_ALWAYS_SET_RATE),
-+	DEVICE_FLG(0x0499, 0x1773, /* Yamaha MODX M, 5 stereo, MIDI 1.0 */
-+		   QUIRK_FLAG_ALWAYS_SET_RATE),
- 	DEVICE_FLG(0x0499, 0x3108, /* Yamaha YIT-W12TX */
- 		   QUIRK_FLAG_GET_SAMPLE_RATE),
- 	DEVICE_FLG(0x04d8, 0xfeea, /* Benchmark DAC1 Pre */
+--- a/drivers/acpi/cppc_acpi.c
++++ b/drivers/acpi/cppc_acpi.c
+@@ -888,6 +888,15 @@ int acpi_cppc_processor_probe(struct acp
+ 			gas_t = (struct cpc_reg *)
+ 				cpc_obj->buffer.pointer;
+ 
++			/* EPP interfaces require the full 0-255 preference range. */
++			if (i - 2 == ENERGY_PERF && gas_t->bit_width < 8 &&
++			    !IS_NULL_REG(gas_t)) {
++				pr_debug("CPU%d: EPP register width %u is not supported\n",
++					 pr->id, gas_t->bit_width);
++				ret = -EOPNOTSUPP;
++				goto out_free;
++			}
++
+ 			/*
+ 			 * The PCC Subspace index is encoded inside
+ 			 * the CPC table entries. The same PCC index
 
 
