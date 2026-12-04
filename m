@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386998;
-	b=LePaawx3Cv3QGOK3xIPmkFtyAuP1z/cI8bi+6wG1GtUt+I9ZEif6jG8f7fpAUFh1Mp/A
-	 +3zYFCqpjKVrU7ANIG7PRQxJUBgkjl4wsB62S/flH0pfXTDQz2q0axtn6RLEnGSbkU5w4
-	 RG+2JK/AuD0noeu3NXQSf4CGOybB9Xt36p8c79GLEu2twncD9xu/4NzOVwtr4srqI+Z3W
-	 pjhbegDwlOgjMFpFBir+mC+TKl2WPw3zrWW4ZbmveC+4OvKO44bqr3a6mHZlIRoRQjZhc
-	 esdxkjGRS4TQbmeEZFPAHUBj7XhPQJL3E20X8DoweZqx8IUJNNdt5jjnUCgltO8SLkw==
+	t=1796387001;
+	b=C80LfFxL0xKskxiLiScycSagAcWu0yoT+Gs4JA5f4IyO3C7jI79zeYR89anuW6T5DiJ/
+	 Ia3nvVVX/KoWb02EZNzyJGuKLhygD3WVgiXLvkNtNCk4gZ6pmqUaYj4oB5MIHxyZ1SMrW
+	 w2xuaPWXBYFzRttKA0KxCjnORvphw4P9MreWgv0p6aVbkyKaBFxZK66W0u0eLz0hIugYx
+	 o7inIgxtB6nXVRjJsaBSKFy6h19QpepmYUhyU9GLFFV8F12sOlsIfEpPGLRLORV1ozV+b
+	 Oamqp96/md4kwxq6YjNSJx8xH0LXwJfuSoOcWVSZQOshPpBTy3aeR6KHIpWpTpg2lvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386998;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387001;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=LoSVWcLXiibe2kT13zRaKCk05av41Qz2cJUHr+8xKA0=;
-	b=1uIKUePhV6ufAGC3F1IPcfORIfkZn7cW+U4JtbNn9EU3FPS5EzY4RjZAeRgnCPGVUW2a
-	 C1KHPKJV/BHju6hgX2FnwtghpvuRcZdW2NPi0eaHluNsTal8er1eIKmRjq4uKpdI9sG8Z
-	 hIAjF4aswhW/YM8kl5wPATvDAnqxSURK/aKU1W3N7O8RhlhddvhXs6c1Dp7FMcpZ9gtF3
-	 q8PDgQYx0FiTmY7DA+cnlM8bnFtTXi06/+YX3ixFB9d7S/3AMpwAC7arEvRtivovKCIar
-	 9VCprb/zo88zq6oorrhhLEp8Bb/fXhRHhAMuFEadYee6ov7XxLcxVJdEyDi6GHsGLmQ==
+	bh=XMxoZ4VjRDG7Yih+NN5ueiwN9HKaivF9s6a6Mr/ZuPA=;
+	b=2EbkhagY6iMzNe5gsILguJZSiRMlyaq9pyaES/5lkfM2VdbfwebtHSviHt5pK23ojJ/q
+	 fu9Cp/lKlbSIbT4pNVYpnlcc9x9cbt4PlZO24hlxWR7ouaaetq1wobQkv6BRj7+IxHH+j
+	 Bji6EniBuLd3DnPWu+ajTQQOsBbT1AaAhevyZI9n5UpOoJ1LZUR6m/1dCdf7wwgKjlGNE
+	 enfLfcbSxBu8RKY+rTbbZy+b9rwuq3QUpbj/eyHsqgQ/Kj9IUMdE5Hg3UZXqNTioEHqEl
+	 vrgsz7Dtnzrhq14pvsOS63z9njKSV7UUYIqQQHLf65mIsxA/8lFkTVR/4mSPOyrsvSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=s3+Fjpgq;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gU+bMOs8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B1CD606A322;
-	Fri,  4 Dec 2026 12:23:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CCD5606A322;
+	Fri,  4 Dec 2026 12:23:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=s3+Fjpgq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12B251F000C2;
-	Fri,  4 Dec 2026 12:23:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gU+bMOs8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5FE9C1F000C2;
+	Fri,  4 Dec 2026 12:23:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386998;
-	bh=LoSVWcLXiibe2kT13zRaKCk05av41Qz2cJUHr+8xKA0=;
+	s=korg; t=1796387000;
+	bh=XMxoZ4VjRDG7Yih+NN5ueiwN9HKaivF9s6a6Mr/ZuPA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=s3+FjpgqVYjcoLz2ppCkULLGDSKz9VnCjxaI2Ip3yOUmJt1hOUF8dN/pqmLhx2CAp
-	 IRZjRsgxBnyOyRALP1LuIYcG5KijGE+AQ8Srrzpzhv8Uv/bubMgb9k7GD+I1+uvWui
-	 umYtiZQyNE4NOTvfiycnr7MBqb7eVs/477m6XEa0=
+	b=gU+bMOs84sZW3OjMpXaSz12m+9SeXmFpifIhFk6rLBbvglyMpxhrbZO/dN5LHyKrt
+	 wy3S65JYpxxR1LDODv6Ek7bKOubSnfI327eJzo84fBAh8rs1BPTFPtowAaaX5XfyEv
+	 CilgXyK0TqhKIdcAtvSQIQ5A1rWeOAd3Ek1fIWwA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Nicolai Buchwitz <nb@tipi-net.de>,
-	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
-	Paolo Abeni <pabeni@redhat.com>,
+	Cen Zhang <zzzccc427@gmail.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0063/1059] net: stmmac: drop split frames on AF_XDP zero-copy RX
-Date: Fri,  4 Dec 2026 18:53:14 +0900
-Message-ID: <20261204100645.722818878@linuxfoundation.org>
+Subject: [PATCH 6.1 0090/1059] Bluetooth: hci_sync: Copy the resolving-list IRK under RCU
+Date: Fri,  4 Dec 2026 18:53:41 +0900
+Message-ID: <20261204100646.446932647@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,154 +68,187 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+From: Cen Zhang <zzzccc427@gmail.com>
 
-[ Upstream commit 834ec95308320cbd8c162d86788ab95cc3fd6bf8 ]
+[ Upstream commit 9ff737119177a6c1ce6083ef8c0fc06355f11869 ]
 
-stmmac_rx_zc() assumes a 1:1 mapping between a received frame and an
-XSK pool buffer and drops any frame that spans more than one RX
-descriptor:
+hci_le_add_resolve_list_sync() copies the peer IRK into the LE Add
+Device To Resolving List command after hci_find_irk_by_addr() has
+returned. The finder ends its RCU read-side section before returning
+the borrowed entry, and neither the request worker nor
+interleave_scan_work() holds hdev->lock here. The resolving-list
+membership check between the lookup and the copy takes hdev->lock and
+may sleep on it, which widens the window.
 
-        /* XSK pool expects RX frame 1:1 mapped to XSK buffer */
-        if (likely(status & rx_not_ls)) {
-                xsk_buff_free(buf->xdp);
-                buf->xdp = NULL;
-                dirty++;
-                count++;
-                goto read_again;
-        }
+When LL privacy programs a peer with address resolution enabled,
+MGMT_OP_LOAD_IRKS can free its IRK before the copy:
 
-The non-last descriptors are freed and dropped, but the frame is not
-marked as errored. When the poll reaches the last descriptor of the
-same frame, error is still 0, so the fragment is handled as a complete
-frame: it is passed to the XDP program, copied into an skb on XDP_PASS,
-or converted for XDP_TX. The tail starts in the middle of the original
-payload at a predictable offset and, parsed as a fresh frame (len == 0),
-stmmac_rx_buf1_len() reports the full dma_buf_sz length for it even
-though the DMA engine only wrote the tail remainder into that buffer, so
-the reads extend past the received bytes and can reach beyond the end of
-the XSK pool buffer. GMAC4 always enables jumbo frames (GMAC_CONFIG_JE
-in GMAC_CORE_INIT), so an on-link peer can trigger such a split even
-when the interface MTU is left at 1500.
+  Request worker                   Management / RCU reclamation
+  hci_le_add_resolve_list_sync()
+    irk = hci_find_irk_by_addr()
+                                   load_irks()
+                                     hci_dev_lock(hdev)
+                                     hci_smp_irks_clear(hdev)
+                                       list_del_rcu(), kfree_rcu()
+                                     hci_dev_unlock(hdev)
+                                   grace period ends, irk is freed
+    resolving-list membership check
+    memcpy(cp.peer_irk, irk->val, 16)
 
-Set error when the 1:1 mapping check drops a descriptor, so the
-remaining descriptors of the frame - including the last one - are
-drained and released with xsk_buff_free() instead of being processed as
-a new frame. Account every freed buffer with dirty and count the
-dropped frame once in the poll budget / rx_pkt_n. The direct 1:1
-mapping drop also increments rx_dropped.
+Copy the IRK value in an RCU read-side section right after the lookup,
+as hci_le_set_privacy_mode_sync() does for the identity address. The
+section ends before hdev->lock is taken and before the synchronous HCI
+command is sent.
 
-Use a bit test instead of an equality test for discard_frame.
-Commit 644b8437ccef9e ("net: stmmac: dwmac4: report Rx checksum errors
-in status") made dwmac4_wrback_get_rx_status() set discard_frame on
-RDES3_ERROR_SUMMARY and OR in csum_none on RDES1_IP_HDR_ERROR or
-RDES1_IP_PAYLOAD_ERROR, so it can return discard_frame | csum_none.
-The old "status == discard_frame" test missed that value and delivered
-frames with CRC, overflow, watchdog or giant errors to the stack in
-stmmac_rx() - or to XDP/XSK in stmmac_rx_zc() - when they also failed
-the IP checksum. The change therefore affects the regular RX path, not
-only zero-copy. The bit test is also required for the
-discard_frame | rx_not_ls value returned for non-last legacy
-descriptors below.
+KASAN reported this on a test kernel with scheduling hooks, whose
+frames appear in the trace. The report predates the hdev->lock taken
+by the membership check.
 
-Normalize the legacy normal and enhanced descriptor callbacks to report
-rx_not_ls together with discard_frame for non-last descriptors. This
-allows both stmmac_rx_zc() and stmmac_rx() to drain split frames on
-dwmac100 and dwmac1000 instead of reparsing the final fragment as a new
-packet.
+KASAN report as below:
 
-Fixes: bba2556efad6 ("net: stmmac: Enable RX via AF_XDP zero-copy")
-Fixes: 644b8437ccef9e ("net: stmmac: dwmac4: report Rx checksum errors in status")
-Reviewed-by: Nicolai Buchwitz <nb@tipi-net.de>
-Signed-off-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-Link: https://patch.msgid.link/20261027-stmmac-xdp-fixes-v2-2-10eae8a093a8@oss.qualcomm.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+    ==================================================================
+    BUG: KASAN: slab-use-after-free in hci_le_add_resolve_list_sync+0x8d9/0x910
+    Read of size 16 at addr ffff88810d21452d by task kworker/u17:0/504
+
+    CPU: 2 UID: 0 PID: 504 Comm: kworker/u17:0 Not tainted 7.2.0-rc6-pmb-bt-functional-v1+ #2 PREEMPT(lazy)
+    Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+    Workqueue: hci0 interleave_scan_work
+    Call Trace:
+     <TASK>
+     dump_stack_lvl+0x93/0xd0
+     print_report+0xce/0x630
+     ? hci_le_add_resolve_list_sync+0x8d9/0x910
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? __virt_addr_valid+0x20d/0x410
+     ? hci_le_add_resolve_list_sync+0x8d9/0x910
+     kasan_report+0xe0/0x110
+     ? hci_le_add_resolve_list_sync+0x8d9/0x910
+     hci_le_add_resolve_list_sync+0x8d9/0x910
+     ? __pfx_hci_le_add_resolve_list_sync+0x10/0x10
+     ? pmbd_probe_hit_cookie+0xe7/0x1c0
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? pmbd_probe_hit_cookie+0xee/0x1c0
+     ? __pfx_pmbd_probe_hit_cookie+0x10/0x10
+     hci_le_add_accept_list_sync+0x18e/0x820
+     ? conn_params_copy+0x36e/0x650
+     ? __pfx_hci_le_add_accept_list_sync+0x10/0x10
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? conn_params_copy+0x3a0/0x650
+     hci_passive_scan_sync+0x95f/0x1f10
+     ? __pfx_hci_passive_scan_sync+0x10/0x10
+     ? debug_object_deactivate+0x2f8/0x3c0
+     ? pwq_dec_nr_in_flight+0x880/0xdf0
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? lock_acquire+0x17b/0x2f0
+     ? process_one_work+0x895/0x19c0
+     interleave_scan_work+0x11b/0x470
+     process_one_work+0x908/0x19c0
+     ? __pfx_process_one_work+0x10/0x10
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? lock_is_held_type+0x8f/0x100
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     worker_thread+0x65c/0xe40
+     ? __pfx_worker_thread+0x10/0x10
+     kthread+0x34f/0x460
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? __pfx_kthread+0x10/0x10
+     ret_from_fork+0x659/0x940
+     ? __pfx_ret_from_fork+0x10/0x10
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? __switch_to+0x74f/0xf80
+     ? __pfx_kthread+0x10/0x10
+     ret_from_fork_asm+0x1a/0x30
+     </TASK>
+
+    Allocated by task 535:
+     kasan_save_stack+0x33/0x60
+     kasan_save_track+0x14/0x30
+     __kasan_kmalloc+0xaa/0xb0
+     __kmalloc_cache_noprof+0x251/0x610
+     hci_add_irk+0xb6/0x220
+     load_irks+0x5f9/0x840
+     hci_sock_sendmsg+0x128b/0x22e0
+     __sys_sendto+0x425/0x470
+     __x64_sys_sendto+0xe5/0x1c0
+     do_syscall_64+0x115/0x6a0
+     entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+    Freed by task 0:
+     kasan_save_stack+0x33/0x60
+     kasan_save_track+0x14/0x30
+     kasan_save_free_info+0x3b/0x60
+     __kasan_slab_free+0x5f/0x80
+     __rcu_free_sheaf_prepare+0x65/0x2a0
+     rcu_free_sheaf+0x1f/0xe0
+     rcu_core+0x661/0x1d10
+     handle_softirqs+0x201/0x930
+     __irq_exit_rcu+0x110/0x1e0
+     irq_exit_rcu+0xe/0x20
+     sysvec_apic_timer_interrupt+0x6c/0x80
+     asm_sysvec_apic_timer_interrupt+0x1a/0x20
+
+    The buggy address belongs to the object at ffff88810d214500
+     which belongs to the cache kmalloc-64 of size 64
+    The buggy address is located 45 bytes inside of
+     freed 64-byte region [ffff88810d214500, ffff88810d214540)
+
+    The buggy address belongs to the physical page:
+    page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0x10d214
+    flags: 0x200000000000000(node=0|zone=2)
+    page_type: f5(slab)
+    raw: 0200000000000000 ffff8881000428c0 dead000000000100 dead000000000122
+    raw: 0000000000000000 0000000000200020 00000000f5000000 0000000000000000
+    page dumped because: kasan: bad access detected
+
+    Memory state around the buggy address:
+     ffff88810d214400: fa fb fb fb fb fb fb fb fc fc fc fc fc fc fc fc
+     ffff88810d214480: fa fb fb fb fb fb fb fb fc fc fc fc fc fc fc fc
+    >ffff88810d214500: fa fb fb fb fb fb fb fb fc fc fc fc fc fc fc fc
+                                      ^
+     ffff88810d214580: fa fb fb fb fb fb fb fb fc fc fc fc fc fc fc fc
+     ffff88810d214600: fa fb fb fb fb fb fb fb fc fc fc fc fc fc fc fc
+    ==================================================================
+
+Fixes: e8907f76544f ("Bluetooth: hci_sync: Make use of hci_cmd_sync_queue set 3")
+Assisted-by: LLM
+Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- .../net/ethernet/stmicro/stmmac/enh_desc.c    |  2 +-
- .../net/ethernet/stmicro/stmmac/norm_desc.c   |  2 +-
- .../net/ethernet/stmicro/stmmac/stmmac_main.c | 21 ++++++++++++-------
- 3 files changed, 15 insertions(+), 10 deletions(-)
+ net/bluetooth/hci_sync.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/ethernet/stmicro/stmmac/enh_desc.c b/drivers/net/ethernet/stmicro/stmmac/enh_desc.c
-index 963579518405c..9833db1fed0c4 100644
---- a/drivers/net/ethernet/stmicro/stmmac/enh_desc.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/enh_desc.c
-@@ -210,7 +210,7 @@ static int enh_desc_get_rx_status(struct stmmac_extra_stats *x,
- 
- 	if (unlikely(!(rdes0 & RDES0_LAST_DESCRIPTOR))) {
- 		x->rx_length++;
--		return discard_frame;
-+		return discard_frame | rx_not_ls;
+diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
+index 71526e35a219d..2884ca241b526 100644
+--- a/net/bluetooth/hci_sync.c
++++ b/net/bluetooth/hci_sync.c
+@@ -2577,9 +2577,17 @@ static int hci_le_add_resolve_list_sync(struct hci_dev *hdev,
+ 		goto done;
  	}
  
- 	if (unlikely(rdes0 & RDES0_ERROR_SUMMARY)) {
-diff --git a/drivers/net/ethernet/stmicro/stmmac/norm_desc.c b/drivers/net/ethernet/stmicro/stmmac/norm_desc.c
-index 68a7cfcb1d8f3..c08846da03eb7 100644
---- a/drivers/net/ethernet/stmicro/stmmac/norm_desc.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/norm_desc.c
-@@ -77,7 +77,7 @@ static int ndesc_get_rx_status(struct stmmac_extra_stats *x,
- 
- 	if (unlikely(!(rdes0 & RDES0_LAST_DESCRIPTOR))) {
- 		x->rx_length++;
--		return discard_frame;
-+		return discard_frame | rx_not_ls;
- 	}
- 
- 	if (unlikely(rdes0 & RDES0_ERROR_SUMMARY)) {
-diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-index 11f9a8b3ab8bf..97b4f04ded839 100644
---- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-@@ -5181,18 +5181,21 @@ static int stmmac_rx_zc(struct stmmac_priv *priv, int limit, u32 queue)
- 							   &rx_q->dma_erx[entry],
- 							   status);
- 		}
--		if (unlikely(status == discard_frame)) {
--			xsk_buff_free(buf->xdp);
--			buf->xdp = NULL;
--			dirty++;
++	rcu_read_lock();
 +
-+		if (unlikely(!error && (status & discard_frame))) {
- 			error = 1;
- 			if (!priv->hwts_rx_en)
- 				rx_errors++;
- 		}
+ 	irk = hci_find_irk_by_addr(hdev, &params->addr, params->addr_type);
+-	if (!irk)
++	if (!irk) {
++		rcu_read_unlock();
+ 		return 0;
++	}
++
++	memcpy(cp.peer_irk, irk->val, 16);
++
++	rcu_read_unlock();
  
--		if (unlikely(error && (status & rx_not_ls)))
--			goto read_again;
- 		if (unlikely(error)) {
-+			xsk_buff_free(buf->xdp);
-+			buf->xdp = NULL;
-+			dirty++;
-+
-+			if (status & rx_not_ls)
-+				goto read_again;
-+
- 			count++;
- 			continue;
- 		}
-@@ -5201,8 +5204,9 @@ static int stmmac_rx_zc(struct stmmac_priv *priv, int limit, u32 queue)
- 		if (likely(status & rx_not_ls)) {
- 			xsk_buff_free(buf->xdp);
- 			buf->xdp = NULL;
-+			rx_dropped++;
-+			error = 1;
- 			dirty++;
--			count++;
- 			goto read_again;
- 		}
+ 	/* Check if the IK has _not_ been programmed yet. */
+ 	hci_dev_lock(hdev);
+@@ -2591,7 +2599,6 @@ static int hci_le_add_resolve_list_sync(struct hci_dev *hdev,
  
-@@ -5374,7 +5378,8 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
- 							   &rx_q->dma_erx[entry],
- 							   status);
- 		}
--		if (unlikely(status == discard_frame)) {
-+
-+		if (unlikely(status & discard_frame)) {
- 			page_pool_put_page(rx_q->page_pool, buf->page, 0, true);
- 			buf->page = NULL;
- 			error = 1;
+ 	cp.bdaddr_type = params->addr_type;
+ 	bacpy(&cp.bdaddr, &params->addr);
+-	memcpy(cp.peer_irk, irk->val, 16);
+ 
+ 	/* Default privacy mode is always Network */
+ 	params->privacy_mode = HCI_NETWORK_PRIVACY;
 -- 
 2.53.0
 
