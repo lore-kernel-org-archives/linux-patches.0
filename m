@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379475;
-	b=Um384vOvjIDbZBRPabAD2LEs3QibZSize3zvVRkBACa0DNEMzhc/9IwU9Mf8QtzRweCr
-	 D00+5l+KDgFk+A/T/dBjxBghVx87AcsMWjcOsLWHEGHs8jeu9tQjDoJimMZHpPo56LfCT
-	 BM/m7rAQ88syNH9lbMX5/NOZOZLN6GE2Z154re68XlnqFFjT/3hYvIYZ0XGvzPGUaFIQj
-	 MiF/Rrs17PVk1t1hWvECch7vfSt36PWqx8guVjCiQereg7Gu/jVV0n1EPv/kWXPw3qZws
-	 biSETHubU2JtrBkB39SxHEOfG0lbMKwvEKHhFPQTKL+INyT6rdqoer1U7AHoGuS6RKQ==
+	t=1796379477;
+	b=2CHmYdssvlcVwvhxSU7uLUY5C6rE3mh1nPIy/d3wk97LqFb4GGQV4I5Fn7UYXoiPyL7U
+	 nKx7jCb9ody/9w3NFFTDxm4Qo6t42yNKZQ5nFVFgeRJLYC1K1pckssilIRu/jnkhh9Qjg
+	 oyMWBd8fQv6303fJFtwoosFCxP4fzncOLOsnroZbRecKIbWSlcrTBnLYsLiprWhHRfH1x
+	 Au1cH5ttDi9eWOSetGHHZVtjIgdU7HA5Ootvn+xpyhIByW4BJR8KCLnxbUnmb1dkfRC+R
+	 ZaPgzRTvaDSu7D9JRJXsczdWOlfRy/2L4dYBFPOO4EaaRcD3p2P6eh904o9FSPdxVAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379475;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379477;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=HQXq0nHodUSv218dZvZSyNKLowcAAGq/oB8fckGqlrA=;
-	b=XUeTkheFB+Pa4b2wB8Kzkx74I/4mvq/hmFCQdAlKJp9MFSy9RYBLgy7mhhR3vEs+EwP1
-	 Hqj/QfVsBNfluCmzMMcb4Pgd54mPqQWVkU+H3qZ3lGrnMlMEVNf2l/PfqBOzG3mU0o4Bo
-	 DPMR65+QelWnKqoYJklX33bBixP410yBZzX9Wgo1wmtyqu42zDy3Duki/ADlYFex5GA75
-	 UXa4zSeR5TOCSyBf9SK3nSIgvafNPoIKrjdL8drNFYv/2HDRgtKVqd4/FXYPks2Jn1gAh
-	 dSIajaSC1Z5fKN9OuACQAs4Ad3Fpg9kB05XMe4LVnU2H+TxzbdAa9DyJ54J6SC000GQ==
+	bh=h/e7l1Lto8V0CWsge5Sr1wuLcdeQCrTt823VRxMCkyM=;
+	b=FJWmnDQp3PU5rh2M9vvBDwsX0QpHpwpON4ypZDgagkd16rHKKMZ7TNeflxh7wGVuYfz5
+	 B2XWOJt1P3rpSErsCRzjn6ZzGoKU6t2weq6P/SMRZ5h0WXOyLzJ9ZqG0oQrp3WRd6+niP
+	 WqYmv/InGi5o3zpKSKf+MPNoWzY7vnbf3kEt+ouzc6b98abaZrW5Q4kcqzVIBDB46EsJf
+	 yfeKtXeavJGbPyGWcYU+O3wAPhAC9bwcrHFXz8ZrnQ9mdiDXOCofq1Caxh2FutbHEtTRn
+	 +t1kjMOpYqeC1GjBQmwVGgLOEEWF7xt4kJxWvxzTPk07Xh3yEPABGjL1IUy0wbZ6ATA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bSddsYJa;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JmQbP0IM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84047606A322;
-	Fri,  4 Dec 2026 10:17:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B21C4606A322;
+	Fri,  4 Dec 2026 10:17:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bSddsYJa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC1611F0092C;
-	Fri,  4 Dec 2026 10:17:54 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JmQbP0IM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2EFFB1F0092C;
+	Fri,  4 Dec 2026 10:17:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379475;
-	bh=HQXq0nHodUSv218dZvZSyNKLowcAAGq/oB8fckGqlrA=;
+	s=korg; t=1796379477;
+	bh=h/e7l1Lto8V0CWsge5Sr1wuLcdeQCrTt823VRxMCkyM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bSddsYJaavO+m0nA6kc5eX/bhrZBk23ebYtXJZzNmXuAXh+mj0QwglVcL3LHPRZVQ
-	 eqoduUsnu23e82pDTGiv8XmemC+0sHO9fCq/+hjYrfCyRiYSEZNqCv/NA4iQa1sAPP
-	 IZ7oWH/jwdfwTqDc/d6L1thGxEk5qyhOWH9Jb9wQ=
+	b=JmQbP0IMf/ixKcyakQoS7Jjvs0RF3vTnAOceGevrNK9ZJecLisvdyR4vv+1fJxN9R
+	 iL1nu3g+vMxW/O/Z4XqwG5rASboPe9BFDR8gTsw9afx9W58T37oWVuYgEgRYoHLlpA
+	 sEwKYZAzDjeRDnYkALNEDaMvtV/2XR7nZ+daJ9SI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Zijun Hu <quic_zijuhu@quicinc.com>,
+	Shashank Mohan Jain <jain.sm@gmail.com>,
+	Jan Kara <jack@suse.cz>,
 	Jeff Layton <jlayton@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
+	"Christian Brauner (Amutable)" <brauner@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 025/555] errseq: eliminate special limitation for macro MAX_ERRNO
-Date: Fri,  4 Dec 2026 19:01:08 +0900
-Message-ID: <20261204100605.622741351@linuxfoundation.org>
+Subject: [PATCH 6.12 026/555] errseq: dont let errseq_check_and_advance() hide later errors
+Date: Fri,  4 Dec 2026 19:01:09 +0900
+Message-ID: <20261204100605.736886578@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -69,84 +70,133 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Zijun Hu <quic_zijuhu@quicinc.com>
+From: Shashank Mohan Jain <jain.sm@gmail.com>
 
-[ Upstream commit 3eff6a3e574c2f704f9be1f4867c3d0b3d804435 ]
+[ Upstream commit 94defd41d80f10bbe883c0c8d1b28d1665b6b153 ]
 
-Current errseq implementation depends on a very special precondition that
-macro MAX_ERRNO must be (2^n - 1).
+errseq_check_and_advance() reads the errseq_t, sets ERRSEQ_SEEN with a
+cmpxchg() and then advances *since to the value it computed, ignoring
+whether the cmpxchg() succeeded. When it fails because errseq_set()
+recorded a different error in the meantime, *since ends up holding a
+value that was never stored in the errseq_t.
 
-Eliminate the limitation by
+errseq_set() only bumps the counter when ERRSEQ_SEEN is set. So as long
+as nobody has seen the new error, recording the original errno again
+recreates exactly the old value, and once another subscriber marks it
+seen, it is equal to the stale *since. The next check through that
+cursor then reports nothing, although -ENOSPC was recorded after the
+value that check reported, and -EIO was recorded again after it
+returned:
 
-- redefining macro ERRSEQ_SHIFT
-- defining a new macro ERRNO_MASK instead of MAX_ERRNO for errno mask.
+  cursor f                writeback              cursor g
+  --------                ---------              --------
+                          set(-EIO)
+  check_and_advance(&f)
+    old = [c, EIO]
+                          set(-ENOSPC)
+                          -> [c, ENOSPC]
+    cmpxchg() fails
+    f = [c, EIO, SEEN]
+    returns -EIO
+                          set(-EIO)
+                          -> [c, EIO]
+                          (no bump: unseen)
+                                                 check_and_advance(&g)
+                                                 -> [c, EIO, SEEN]
+                                                 returns -EIO
+  check_and_advance(&f)
+    [c, EIO, SEEN] == f
+    returns 0             <- -ENOSPC and the second -EIO are lost
 
-There is no plan to change the value of MAX_ERRNO, but this makes the
-implementation more generic and eliminates the BUILD_BUG_ON().
+For file->f_wb_err this means that fsync() on one descriptor can return
+0 although writeback failed after the previous fsync() on that
+descriptor returned, when writeback errors race with fsync() on another
+descriptor of the same file. The same applies to syncfs() through
+sb->s_wb_err, which every file on the filesystem shares, and to the
+ext4 and jbd2 cursors on the block device mapping. The kernel-doc
+promises "Negative errno if one has been stored, or 0 if no new error
+has occurred".
 
-Link: https://lkml.kernel.org/r/20250407-improve_errseq-v1-1-7b27cbeb8298@quicinc.com
-Signed-off-by: Zijun Hu <quic_zijuhu@quicinc.com>
+Retry with the value found when the cmpxchg() fails, so that *since is
+only ever advanced to a value that was actually stored with ERRSEQ_SEEN
+set. Every later errseq_set() then has to bump the counter, and the
+error is reported. The retry loop terminates because each iteration
+needs a concurrent update, like the loop in errseq_set().
+
+A TLA+ model of errseq_set() and errseq_check_and_advance(), checked
+with the TLC model checker, finds the lost error with the current code;
+with this change TLC checks that an error recorded after a check
+returned is always reported by the next check (exhaustively for two
+subscribers with three checks each, and one writer recording four
+errors or two writers recording two each). The KUnit race test added
+in the next patch misses the error in 1-6% of 2 million rounds on
+4-CPU UML before this change (depending on host load), and in none
+after it.
+
+Fixes: 84cbadadc6ea ("lib: add errseq_t type and infrastructure for handling it")
+Cc: stable@vger.kernel.org
+Signed-off-by: Shashank Mohan Jain <jain.sm@gmail.com>
+Link: https://patch.msgid.link/20260927051726.71337-2-jain.sm@gmail.com
+Reviewed-by: Jan Kara <jack@suse.cz>
 Reviewed-by: Jeff Layton <jlayton@kernel.org>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Stable-dep-of: 94defd41d80f ("errseq: don't let errseq_check_and_advance() hide later errors")
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- lib/errseq.c | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ lib/errseq.c | 29 ++++++++++++++++++-----------
+ 1 file changed, 18 insertions(+), 11 deletions(-)
 
 diff --git a/lib/errseq.c b/lib/errseq.c
-index 93e9b94358dc6..13a2581c5a878 100644
+index 13a2581c5a878..ea4ff9cc21669 100644
 --- a/lib/errseq.c
 +++ b/lib/errseq.c
-@@ -34,11 +34,14 @@
-  */
- 
- /* The low bits are designated for error code (max of MAX_ERRNO) */
--#define ERRSEQ_SHIFT		ilog2(MAX_ERRNO + 1)
-+#define ERRSEQ_SHIFT		(ilog2(MAX_ERRNO) + 1)
- 
- /* This bit is used as a flag to indicate whether the value has been seen */
- #define ERRSEQ_SEEN		(1 << ERRSEQ_SHIFT)
- 
-+/* Leverage macro ERRSEQ_SEEN to define errno mask macro here */
-+#define ERRNO_MASK		(ERRSEQ_SEEN - 1)
+@@ -162,7 +162,8 @@ EXPORT_SYMBOL(errseq_check);
+  * points to. If it does, then just return 0.
+  *
+  * If it doesn't, then the value has changed. Set the "seen" flag, and try to
+- * swap it into place as the new eseq value. Then, set that value as the new
++ * swap it into place as the new eseq value. If the swap fails because the
++ * value changed, retry with the new value. Then, set that value as the new
+  * "since" value, and return whatever the error portion is set to.
+  *
+  * Note that no locking is provided here for concurrent updates to the "since"
+@@ -184,24 +185,30 @@ int errseq_check_and_advance(errseq_t *eseq, errseq_t *since)
+ 	 * to take the lock that protects the "since" value.
+ 	 */
+ 	old = READ_ONCE(*eseq);
+-	if (old != *since) {
++	while (old != *since) {
+ 		/*
+ 		 * Set the flag and try to swap it into place if it has
+ 		 * changed.
+ 		 *
+-		 * We don't care about the outcome of the swap here. If the
+-		 * swap doesn't occur, then it has either been updated by a
+-		 * writer who is altering the value in some way (updating
+-		 * counter or resetting the error), or another reader who is
+-		 * just setting the "seen" flag. Either outcome is OK, and we
+-		 * can advance "since" and return an error based on what we
+-		 * have.
++		 * If the swap fails, a writer or another reader changed the
++		 * value under us, so retry with the new value.  "since" must
++		 * only ever be set to a value that was stored with the SEEN
++		 * flag: errseq_set() does not bump the counter while the
++		 * flag is clear, so an unstored value could come back later
++		 * and hide the errors that were recorded in the meantime.
+ 		 */
+ 		new = old | ERRSEQ_SEEN;
+-		if (new != old)
+-			cmpxchg(eseq, old, new);
++		if (new != old) {
++			errseq_t cur = cmpxchg(eseq, old, new);
 +
- /* The lowest bit of the counter */
- #define ERRSEQ_CTR_INC		(1 << (ERRSEQ_SHIFT + 1))
- 
-@@ -60,8 +63,6 @@ errseq_t errseq_set(errseq_t *eseq, int err)
- {
- 	errseq_t cur, old;
- 
--	/* MAX_ERRNO must be able to serve as a mask */
--	BUILD_BUG_ON_NOT_POWER_OF_2(MAX_ERRNO + 1);
- 
- 	/*
- 	 * Ensure the error code actually fits where we want it to go. If it
-@@ -79,7 +80,7 @@ errseq_t errseq_set(errseq_t *eseq, int err)
- 		errseq_t new;
- 
- 		/* Clear out error bits and set new error */
--		new = (old & ~(MAX_ERRNO|ERRSEQ_SEEN)) | -err;
-+		new = (old & ~(ERRNO_MASK | ERRSEQ_SEEN)) | -err;
- 
- 		/* Only increment if someone has looked at it */
- 		if (old & ERRSEQ_SEEN)
-@@ -148,7 +149,7 @@ int errseq_check(errseq_t *eseq, errseq_t since)
- 
- 	if (likely(cur == since))
- 		return 0;
--	return -(cur & MAX_ERRNO);
-+	return -(cur & ERRNO_MASK);
- }
- EXPORT_SYMBOL(errseq_check);
- 
-@@ -200,7 +201,7 @@ int errseq_check_and_advance(errseq_t *eseq, errseq_t *since)
- 		if (new != old)
- 			cmpxchg(eseq, old, new);
++			if (cur != old) {
++				old = cur;
++				continue;
++			}
++		}
  		*since = new;
--		err = -(new & MAX_ERRNO);
-+		err = -(new & ERRNO_MASK);
+ 		err = -(new & ERRNO_MASK);
++		break;
  	}
  	return err;
  }
