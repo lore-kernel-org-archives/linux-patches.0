@@ -1,52 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382553;
-	b=clizrCzVpJ3wfERTM7Srj2ywyTq6680qwHURKiwaIRF4wvYlBV9861Vql92VDFZXupcQ
-	 HtQvQWNEgoMebogqz3tHjPBZo98/MtRho4qt4e4PS4YoHrzBRGHAGgk6MxizTyJ2RqaHG
-	 ki/ug+27Y9vFqJUE/DEtDO73AVH7/dn2chGbNT538Wpv8fGeSKot0OekkFQVpalXsp7YB
-	 W8dMQsaoiI88ew4GuDlRPZfOVTeVkYZJhhiy2BtlcM4UwZbXTRd9lZTLronNWoJNPx6fJ
-	 M3pASRE1gawC/TkuP/5JJj5FodfbN+I+4+9oA8PP+Yh3RWDRkbGXieT1KB3+5RS/iAA==
+	t=1796382555;
+	b=jeJV9ZnzR18MXGBVAr/11JbgortsA16rTzHsgUBJHRNDyKvz0SqxBXyt7VVoa3m2CIvF
+	 /rKhw0pqvVC7PELhM7tt5YPq3lOBuiL5D8tXPitXNokhmEwANC49COeGsmstokDSkGQyQ
+	 yD3N6KUUNqJPGOlb2TMX/zsgs+XLRH8Y9rJgOwMgShmedDBzED8f1mOAG0h+yI4g2ZYX9
+	 tlbVzepFVxMos88dm7x4Z4rVbaELVCugi/xCW5dTBu/XdUWpV7dNg7UchZcn9/UKK1T8s
+	 GvAk4pkKcMGvK+eIx582Cqw/uYmhmav7blY9QKdrllCTsrz48JZdC0HyppcVX54aaqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382553;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382555;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=16s8xXTA4yOUSAFcS3Nx1eiBlrOTNbIzfAPH41wCXgM=;
-	b=LeQ9/w1s+rT2H9fkkNoZV/nxVt0jRK1yIUZepgIv6kIxg6P7D3aS6GyF9QAmIfGQFo6l
-	 AzuQ1On85Wh0a7I4qEfUg1iH8CaktJCV9W43wnesYohH1hPWTSKD9Gmfiv7U7vfpTNTi4
-	 toY5x2th5XEFPqdxuVZSh6XN4VKeigTUeRlyiVeUFnk6FyP2W5hXuAdjCw4bbahP2GIlc
-	 Vh/+AZNH1vHdPw84pKHbSppCSUO7yOVrVJdTqqhHVxB+Z8NFqx3X233tn2Hr7bNE1pFUX
-	 lII1OyY/mvW1A3viF4AzXSd5ODyipYn62e+tNLEyQx2fJDQFK4QVY8YoVFMjVp7pyOg==
+	bh=enVxGLgbiFDngObYN+62eVm6jieM5hQ3573Zghn8luU=;
+	b=3y1mR7qL1pevxjb96mPE/F8Seb0ox4xKcLQlxJ7X9xo4oioRXsyP+eMCSR33HiNY6zdd
+	 eb2t6IRQoMt/MKcr+LTwsCoqf3srkmn+MtwtsqnP+AxucLJuyayl2KOMhwkylq4wOurrN
+	 askSDH47HzbROxHZB62jhfdwhL2+QXIpaj1bq3i7xDxGJH5wMH2F+r09S1N12uwlhEnrG
+	 CR0BbtACqogHHlLB4Ijm7Dbg/GNkcH0+Il5TfLFeD/NrDoc5wrgUz9s1UIDP5C8wr5wzj
+	 raZUNXQRmFUvKZcLtzxkt6ubuxHBM+j2oEQgUX5dZr93vBG6svg5iP3pfxu5VPjI90g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oYILiz+e;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2N2KFQFk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 539A0606A32D;
-	Fri,  4 Dec 2026 11:09:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EC5C606A32F;
+	Fri,  4 Dec 2026 11:09:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oYILiz+e
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C0B121F000C2;
-	Fri,  4 Dec 2026 11:09:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2N2KFQFk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0CBF1F000C2;
+	Fri,  4 Dec 2026 11:09:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382553;
-	bh=16s8xXTA4yOUSAFcS3Nx1eiBlrOTNbIzfAPH41wCXgM=;
+	s=korg; t=1796382555;
+	bh=enVxGLgbiFDngObYN+62eVm6jieM5hQ3573Zghn8luU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oYILiz+ev60tyikiR08Z/zH2d/ahDsuglsKg6AwKuPNRBOVqSyWfDz7x6qqvPX5Fu
-	 Z+QuwolCgOA9EUGVvFwYwQ46/YyYUfilkEXdAaFVc+OxdzXWzWbj+WvYg+HGTXg/bo
-	 1p+WAbj/XrvG2gfFGejjA2PZZwEE5DGwyC1O3cXU=
+	b=2N2KFQFkm+JUfStqwqQn1YvO7BPaOaDEfkB6OUZSdWeGMr+xykOmFHW+YfB+SZ31U
+	 CJd0/m9zXEW2UIJiMB0GXk8gyvLHDIzrjw0okAwt4hzUQxCcD7KjPu9l8jvhKFXvrX
+	 LKNER+mMap8H+eK6/PFXcP1V7aXNARiVYdbWUw5M=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Bart Van Assche <bvanassche@acm.org>,
-	Yehyeong Lee <yhlee@isslab.korea.ac.kr>,
-	Leon Romanovsky <leon@kernel.org>
-Subject: [PATCH 6.18 504/703] RDMA/srpt: widen the indirect RDMA context counters
-Date: Fri,  4 Dec 2026 19:06:43 +0900
-Message-ID: <20261204100641.208916747@linuxfoundation.org>
+	Paul Moses <p@1g4.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Athira Rajeev <atrajeev@linux.vnet.ibm.com>,
+	Ian Rogers <irogers@google.com>,
+	Ingo Molnar <mingo@redhat.com>,
+	James Clark <james.clark@linaro.org>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Arnaldo Carvalho de Melo <acme@redhat.com>
+Subject: [PATCH 6.18 505/703] perf record: Reject CPU indices equal to the mask size
+Date: Fri,  4 Dec 2026 19:06:44 +0900
+Message-ID: <20261204100641.233025441@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -68,65 +77,56 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
+From: Paul Moses <p@1g4.org>
 
-commit 013eb66a8ef25ef531bf41d79815948ab4938571 upstream.
+commit 82b4a28e758816365405e01d9ed09027d13ef77a upstream.
 
-srpt_send_ioctx::n_rdma and ::n_rw_ctx are u8, and neither of the values
-stored in them is bounded by 255.
+record__mmap_cpu_mask_init() rejects CPU indices greater than nbits but
+accepts nbits itself. Valid indices end at nbits - 1. When nbits is a
+multiple of BITS_PER_LONG, __set_bit() accesses the word immediately past
+the bitmap allocation.
 
-n_rw_ctx counts the INDIRECT descriptors a command carries, and the count
-guard in srpt_get_desc_tbl() admits data_out_desc_cnt plus
-data_in_desc_cnt, so up to 510. At 256 descriptors n_rw_ctx wraps to
-zero, and srpt_release_cmd() frees the contexts only when it is non-zero,
-so every scatterlist and RDMA context the command allocated leaks.
+User specified recording thread masks reach this write before they are
+intersected with the selected CPU mask. For example, an affinity mask
+containing CPU 64 overruns a bitmap allocated for 64 possible CPUs.
 
-n_rdma is not a descriptor count at all. It is the sum of the
-rdma_rw_ctx_init() return values, which is the number of work requests
-each context needs, accumulated by ioctx->n_rdma += ret. A handful of
-descriptors for large transfers can pass 255 on their own, with no
-unusual descriptor count involved. A wrapped n_rdma is then handed to
-atomic_sub_return(ioctx->n_rdma, &ch->sq_wr_avail) and tested by
-WARN_ON(ioctx->n_rdma <= 0), so the send queue work request accounting
-drifts too.
+==40343==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7bbab4000018 at pc 0x6195de57af45 bp 0x7ffe25545d20 sp 0x7ffe25545d18
+READ of size 8 at 0x7bbab4000018 thread T0
 
-Make both counters int, the type the values they accumulate already have.
+Reject indices greater than or equal to nbits before setting a bit.
 
-Fixes: b99f8e4d7bcd ("IB/srpt: convert to the generic RDMA READ/WRITE API")
+Fixes: cbd7bfc7fd99acdd ("tools/perf: Fix out of bound access to cpu mask array")
+Signed-off-by: Paul Moses <p@1g4.org>
+Acked-by: Namhyung Kim <namhyung@kernel.org>
+Cc: Adrian Hunter <adrian.hunter@intel.com>
+Cc: Alexander Shishkin <alexander.shishkin@linux.intel.com>
+Cc: Athira Rajeev <atrajeev@linux.vnet.ibm.com>
+Cc: Ian Rogers <irogers@google.com>
+Cc: Ingo Molnar <mingo@redhat.com>
+Cc: James Clark <james.clark@linaro.org>
+Cc: Jiri Olsa <jolsa@kernel.org>
+Cc: Mark Rutland <mark.rutland@arm.com>
+Cc: Namhyung Kim <namhyung@kernel.org>
+Cc: Peter Zijlstra <peterz@infradead.org>
 Cc: stable@vger.kernel.org
-Reviewed-by: Bart Van Assche <bvanassche@acm.org>
-Signed-off-by: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
-Link: https://patch.msgid.link/20261025013748.3755639-4-yhlee@isslab.korea.ac.kr
-Signed-off-by: Leon Romanovsky <leon@kernel.org>
+Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/infiniband/ulp/srpt/ib_srpt.c |    2 +-
- drivers/infiniband/ulp/srpt/ib_srpt.h |    4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ tools/perf/builtin-record.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
---- a/drivers/infiniband/ulp/srpt/ib_srpt.c
-+++ b/drivers/infiniband/ulp/srpt/ib_srpt.c
-@@ -959,7 +959,7 @@ static int srpt_alloc_rw_ctxs(struct srp
- 	struct srpt_rdma_ch *ch = ioctx->ch;
- 	struct scatterlist *prev = NULL;
- 	unsigned prev_nents;
--	u8 n_rdma, n_rw_ctx;
-+	int n_rdma, n_rw_ctx;
- 	int ret, i;
+--- a/tools/perf/builtin-record.c
++++ b/tools/perf/builtin-record.c
+@@ -3638,8 +3638,8 @@ static int record__mmap_cpu_mask_init(st
+ 		return 0;
  
- 	if (nbufs == 1) {
---- a/drivers/infiniband/ulp/srpt/ib_srpt.h
-+++ b/drivers/infiniband/ulp/srpt/ib_srpt.h
-@@ -223,8 +223,8 @@ struct srpt_send_ioctx {
- 	struct ib_cqe		rdma_cqe;
- 	enum srpt_command_state	state;
- 	struct se_cmd		cmd;
--	u8			n_rdma;
--	u8			n_rw_ctx;
-+	int			n_rdma;
-+	int			n_rw_ctx;
- 	bool			queue_status_only;
- 	u8			sense_data[TRANSPORT_SENSE_BUFFER];
- };
+ 	perf_cpu_map__for_each_cpu_skip_any(cpu, idx, cpus) {
+-		/* Return ENODEV is input cpu is greater than max cpu */
+-		if ((unsigned long)cpu.cpu > mask->nbits)
++		/* Return ENODEV if the CPU index is outside the mask. */
++		if ((unsigned long)cpu.cpu >= mask->nbits)
+ 			return -ENODEV;
+ 		__set_bit(cpu.cpu, mask->bits);
+ 	}
 
 
