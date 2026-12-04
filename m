@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388232;
-	b=UXsfCJ1PpFnQmJ7BprN77nBITzzmNxBdVBb0aItQOniDt9es07iNBr6MaM1DTSEYhb8l
-	 cGCfFDW2wmaKH5xuvC71TH+RGT/zx3X++WfXrKP1Guc6+u9HJ5AcEIedA0lWx1pE+A/iU
-	 q/yFXX1d3ycvCXBgaaVtMjMLaSGRk0YbLboqL7UqaOlwkOdPar5kFrozgrYIXdnvz14A4
-	 lQg3pryHuZVRFaa71PD4qpjsQGkxrIxXJucq49eDfJ2/Mn+OHRplG3eFE9e+Bb8SkfkPZ
-	 Q4+26nZeXSVtvGGNF82ZD8fTN/oxbEmEhd1ZZlReNxMq7ZQc921r2Gr+ZCVJBM9scKQ==
+	t=1796388234;
+	b=oSrkwCzo7o+Ju8bpxmdwbkD2qHfOqZ8/4i9nzC2nmAZ7ediyR67eqK5754nJW2H7303O
+	 wah8YQh/aslBT/aInKAruUMIptZtvVWeMRpzgKIuUUf3eFdLHu5tV91ddpp0QRe8eKbmk
+	 +Vuz5/Pq5t0EohFIN8F1JFRXqzBjLS4LLPM/HZ+z0s/1x2jwMppcxSfYluf8bG34VdeKS
+	 cykINatW3jpxYxmceXfaUcybHKcClKa5H0Vh9bZIDnNgmf+ug0Lg3+0hRvkEsGJ37T5nE
+	 nQBCKej/1JOwB2vVvVIJmyM4hSAywa593+64Dlfm1EONoPng5/liLABEo01C9WPUdEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388232;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388234;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=QUxqi3eLjj4xp3iTzL1IDlJ8TIj7KOch4nal9LdHtUI=;
-	b=RTVfb0m8Xvt2mwrBKQ3wf1SO8oPHbdMriPga/OLKjTMZ9kYSsysNZw+aIBHCJNIt+yT+
-	 5MyqxnlCqVnF9fVH1R4/R9DGJUEBqWZGoNbj9VcX5gEw+yOPa3RzzZGLlBb6TQH882a2i
-	 KupU/weYquu0rCMVEpXp3VaGREuNscLcGuEyc4iGW5MQkvM5k5EzUcWO8VL0gNpzYM5Tb
-	 YlVQtzbH0AJ1wWITui+1bk0rGL0ee69iBee+UYB+M2e8iibjb/ey79oa5FTWjJwqGM4xq
-	 1GtT+/W2O1qP6XkWfy0hCAHFnqqcxvLWic12aVtoafwgRChe3tg4lVHlGgsPol0ES1w==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=Quv/0A09xPAdDXv1obVwSsnRg4Hc0/JdYapdTz1kpdQ=;
+	b=mCQRQUqREhontZxigKDW/Vt5+N3bJ/nvBGuDlSF2bkdcz7h2pSgEp1vke42bXDCZGskg
+	 JJw3i0DNtA4tAQ86lB0x6JZwwk/6NgTKJ+ZOaF8xury13PHtdxL5R2bPCi/BhGXvXxrew
+	 6zLrKXJtKE8bSmHfK4UVnQ6XvapzFej3Oz/Jx1yieh3D8LFdErKmZ90eR0rE+Inj/OmIy
+	 68EaLY6fo4HWtgR3s2eTsq+iTor457FlIbDQaNXpAvq2RSbQy77IaYZwySITVYlc/TJG6
+	 E08yUpmOOeKtKbhdNwDnoVzDxaxUSkAcWUMH9YsF71hzGxEj+RirApTXFyAgINHCxVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jPyV0ybW;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xed0iWXA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35DD3606A32C;
-	Fri,  4 Dec 2026 12:43:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B32D606A322;
+	Fri,  4 Dec 2026 12:43:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jPyV0ybW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E2E21F000CE;
-	Fri,  4 Dec 2026 12:43:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xed0iWXA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E59741F000C2;
+	Fri,  4 Dec 2026 12:43:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388232;
-	bh=QUxqi3eLjj4xp3iTzL1IDlJ8TIj7KOch4nal9LdHtUI=;
+	s=korg; t=1796388234;
+	bh=Quv/0A09xPAdDXv1obVwSsnRg4Hc0/JdYapdTz1kpdQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jPyV0ybWTV/OLP1oA048RMqO/ETQfS0g6uNusC8z/IGQVwnZYIGJSFlNXOUSMrYYo
-	 1UACrTc1MKlE9gTqW7fS1TBsMv3ceYySTf26fPRxnZhK28jVBfAEki6aQ3HMJeQcBx
-	 x55YnQZXUqjXCMzBVDhGncmq5qteuWFh/JsUVE8w=
+	b=xed0iWXATR1jWXRJKIrUDIhnTCDE5uFksk4QUtCQkjry2crrydwcWjMPm8hVjizM1
+	 IBaAZZwbk2OSZEIMSAtFkhvx4dTqlzVKW4q+6fvt/Qw1WnpwA3JQwerF7JqN1XXx3u
+	 /rM0A1EEnbzc+FYyKMvJHd86SnRIIBJ9/vA9dOWo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Stanislav Aleksandrov <lightofmysoul@gmail.com>,
-	Guenter Roeck <linux@roeck-us.net>
-Subject: [PATCH 6.1 0533/1059] hwmon: (max31760) Report 0 RPM before the first fan speed measurement
-Date: Fri,  4 Dec 2026 19:01:04 +0900
-Message-ID: <20261204100658.018809936@linuxfoundation.org>
+	Sashiko <sashiko-bot@kernel.org>,
+	=?UTF-8?q?Jan=20H=C3=B6ppner?= <hoeppner@linux.ibm.com>,
+	Stefan Haberland <sth@linux.ibm.com>,
+	Jens Axboe <axboe@kernel.dk>
+Subject: [PATCH 6.1 0534/1059] s390/dasd: Fix wrong free and refcount leak in build_check_tcw error path
+Date: Fri,  4 Dec 2026 19:01:05 +0900
+Message-ID: <20261204100658.044190401@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -61,50 +63,53 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.1-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Stanislav Aleksandrov <lightofmysoul@gmail.com>
+From: Stefan Haberland <sth@linux.ibm.com>
 
-commit 33d58cbf2ab26bda81bc3052158d8b9867d5b9a6 upstream.
+commit df56f7a6c20a5eb2794c0a7391bde50ba7c8c54b upstream.
 
-The tachometer count registers initialize to 0 until the first
-measurement cycle completes after power-on. To prevent division by
-zero, tach_to_rpm() clamped tach == 0 to 1, causing it to compute
-and report 3,000,000 RPM (60 * 100000 / 1 / 2).
+dasd_eckd_build_check_tcw() allocates its request with
+dasd_fmalloc_request(), but its out_err path frees it with
+dasd_sfree_request(). The latter uses a different pool and therefor,
+leading to invalid pointer arithmetic and a crash.
+Use the matching dasd_ffree_request() instead.
 
-Return 0 RPM when tach == 0 instead.
+The same error path also leaves start_priv->count incremented
+without ever decrementing it again.
+This leaks a permanent reference on every build failure.
+Decrement it before freeing the request.
 
-Fixes: 38b04ad02d0d ("drivers: hwmon: Add max31760 fan speed controller driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Stanislav Aleksandrov <lightofmysoul@gmail.com>
-Link: https://patch.msgid.link/20261108-max31760-fixes-v1-3-a61450463059@gmail.com
-Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/patchset/20260722103704.1709668-1-sth@linux.ibm.com
+Fixes: 8fd575200db5 ("s390/dasd: Add new ioctl BIODASDCHECKFMT")
+Cc: stable@vger.kernel.org #4.7
+Reviewed-by: Jan Höppner <hoeppner@linux.ibm.com>
+Signed-off-by: Stefan Haberland <sth@linux.ibm.com>
+Fixes: 5e2b17e712cf ("s390/dasd: Add dynamic formatting support for ESE volumes")
+Link: https://patch.msgid.link/20261112102608.1057852-4-sth@linux.ibm.com
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/hwmon/max31760.c | 3 ++-
+ drivers/s390/block/dasd_eckd.c |    3 ++-
  1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/hwmon/max31760.c b/drivers/hwmon/max31760.c
-index ff55f7fc0f1b..cf9ee0ed1389 100644
---- a/drivers/hwmon/max31760.c
-+++ b/drivers/hwmon/max31760.c
-@@ -68,8 +68,9 @@ static const int max31760_pwm_freq[] = {33, 150, 1500, 25000};
+--- a/drivers/s390/block/dasd_eckd.c
++++ b/drivers/s390/block/dasd_eckd.c
+@@ -2606,7 +2606,8 @@ dasd_eckd_build_check_tcw(struct dasd_de
+ 	return cqr;
  
- static int tach_to_rpm(u16 tach)
- {
-+	/* The count is 0 until the first measurement */
- 	if (tach == 0)
--		tach = 1;
-+		return 0;
+ out_err:
+-	dasd_sfree_request(cqr, startdev);
++	start_priv->count--;
++	dasd_ffree_request(cqr, startdev);
  
- 	return 60 * 100000 / tach / 2;
+ 	return ERR_PTR(rc);
  }
--- 
-2.56.1
-
 
 
