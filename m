@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385064;
-	b=TtOpK6YhwsHee23xh6axmjGM7arluSAHlp5ucDzF6wTDVZxL9gtNvlUD3t4RBPqhNoGQ
-	 FxcrjQ3ouWUIYWzNrRIhVkqYVY1BQjQY5FIr9jCQEg0HKuVWlRyn/qWi7vleItSOz15vE
-	 2b4XBmelUIkhtYEPCGQ3gIIXUVfeuPjE2cvxUCZ3a82Ch0sBfetNj1gQ70t7/fgIj2uN/
-	 q76RoqZkVSnZhwNbnFRVKZfRydc25CHxbYmLUFZg9QIvHiIgKR7WC1sO21L3+HWhwLQ/6
-	 f/DXjzceRkDWtTpOsWvRHYPROtp0Ltr+51mEPSyA1NkxHKoYJT6P53N2tvVsq5PT1Pw==
+	t=1796385067;
+	b=VTytnQECcWZu0BkAjyAN4Q4zEwm6JWqsDX7PlvNb75o8ipoE4oO9ZCGNiR19Co0adm6V
+	 SRJsk1QKp7M98Hi7Ac6MHvE/EqRhrzyIAWI3p1tvQ4ZrN9K05Q6nQVXUao4qfkCqa5D/8
+	 XXkcA5C3PKgYGY3QiVcuSIFILbBAHxdSNLnfgLzCtvf447SyBA3O0pW45thxtWu7uctV9
+	 u4FpW2iC78nYUFFPDoCSvqjPAelCI0FHqESTbIBEy/kWxY+XOh3dkxG7LY4EKfJMwoExl
+	 knNgMQ1Duh500QDTwO7djGaW44tyvuETtJHegD579Wn9kmohWSE2I+VPE1iB+/P93UQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385064;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385067;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=U0FtXUGgp7mCi2FJMYY9pmJLQMknZTf0M+yVtSeLHiM=;
-	b=JH+HppqImj/sonkmZNnl1nOpKpGyIV0XMRsiU6c5KH3EzXMmX2j+NUXM2OFnIsdRcYc/
-	 lDD4Ny1ZkHPpOyss5Q78n/0oAoKB+X21LzPYnu3mVXsgJ0fd2xHzlkCAnmHJiup4b0Bfp
-	 YbtryGYzlnXoFmBMPNPyD3jGbVEgcUiYMKqMnoi6qYaNdATshISFkWj4ODmo/8g3f0lOI
-	 5aZInxx1x6q7bRx7kt5NQ7XsKC9C7pp2tuFErHkrkH5rb5j2GOGvNGoXgoy/l9795BIWm
-	 UxWeEFnxkCmFZ0Ypz10UJSAZkkyJLZ6MRL9VpD0WFRWobDGGSEvpTnTcDV7P+tYqmqw==
+	bh=3pS+ezCHw79uK6na4C1yAA2rYfZmMMF8HXFIjkjUmRI=;
+	b=jJZas/UoDLXz8N07T/+IUvzd6fqYmGscyICMibLCGQG65Lz+LDJl7l+/Na3Bthjwoayg
+	 vfgRvE62g+sjw1QK1gawWSzpFExXcH+PKr05HgPZIdhuc5m/nUFb90cqiTFASc+f6t/w8
+	 /fc7jZ6a7lFH9JHTAzcd+3Hei55K9H7BVFOquEtdMmwlKrtsK5H6TIvxr11ool2+InhUM
+	 7koFARveJx6kkXNqjWby64X2quNSWs2tDdbYzsy/XiSCqXoNH1oluMfyT32HYzIT80XO/
+	 2b07ciuMljzxed5hXwrDCvh1UZGyDs7PpQNpYiCBg0ibBEhpQanjCKJQhN2LgSldLUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1RBTa0NK;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Lw2IfN1a;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B237B606A322;
-	Fri,  4 Dec 2026 11:51:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1A71606A32C;
+	Fri,  4 Dec 2026 11:51:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1RBTa0NK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26C911F000CE;
-	Fri,  4 Dec 2026 11:51:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Lw2IfN1a
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6BDA81F000CE;
+	Fri,  4 Dec 2026 11:51:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385064;
-	bh=U0FtXUGgp7mCi2FJMYY9pmJLQMknZTf0M+yVtSeLHiM=;
+	s=korg; t=1796385066;
+	bh=3pS+ezCHw79uK6na4C1yAA2rYfZmMMF8HXFIjkjUmRI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=1RBTa0NKbhdBIJnJTf0KckcelniGeaC/LyqSwdK5Be60dQ/XG2AguX9EDahw+rmu8
-	 Uj2BPnxL0/Ts8w5DFKWQUJwH+bwXOfBVrJLNl44nXt8TpvkDavMMfQavxXmScmt89N
-	 RnXgrZeU0m6XEXASHA6PX0tJJEM3HxJ0YX8v5Vco=
+	b=Lw2IfN1aXU4rk4Ixd7oMiHmtSPA+yQ3KpszoyX9ytOU4vcgsDen5dz9B88biCF7ab
+	 VWQ5ELmpqUf9a/yfdk/6/ta4arWKUx1SIHq4we4hkk2nbB2cg00GcFZkM/SAkap20G
+	 p0BXG3yVYTm5r+MOTWk8hD5nuRXfuyccg3HzvFbg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	syzbot+40b06a86af225236fdb4@syzkaller.appspotmail.com,
-	=?UTF-8?q?Ali=20Ahmet=20Memi=C5=9F?= <aliamemis@disroot.org>,
-	Takashi Iwai <tiwai@suse.de>,
+	Shyam Sundar S K <Shyam-sundar.S-k@amd.com>,
+	"Mario Limonciello (AMD)" <superm1@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0403/1167] ALSA: hda: intel: Dont free card in the probe work
-Date: Fri,  4 Dec 2026 18:57:10 +0900
-Message-ID: <20261204100712.524184179@linuxfoundation.org>
+Subject: [PATCH 6.6 0404/1167] platform/x86/amd/pmc: clear devm-managed pointers on remove to prevent stale reuse
+Date: Fri,  4 Dec 2026 18:57:11 +0900
+Message-ID: <20261204100712.548595070@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -70,48 +70,52 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ali Ahmet Memiş <aliamemis@disroot.org>
+From: Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
 
-[ Upstream commit fbaccb1b19c79e79220e3bcc5bb18ca54ffb017b ]
+[ Upstream commit c9ba86f5411730ebd333d94b9e1aa8f652dc743f ]
 
-If the delayed probe fails, azx_probe_work() frees the card and clears
-the drvdata. azx_remove() reads the card before it waits for the probe
-work with cancel_delayed_work_sync() so when the device is removed while
-the probe work is running, it frees the card again after the work has
-already freed it.
+The driver stores its state in a single file-scope static struct
+amd_pmc_dev, which is reused on every bind. Its regbase, smu_virt_addr,
+stb_virt_addr and fch_virt_addr members are MMIO mappings created with
+devm_ioremap().
 
-Only disconnect the card in the work so that its slot is released right
-away and leave freeing it to azx_remove().
+On unbind the driver core unmaps these mappings, but it does not clear
+the pointers in the static struct. Since the struct is not freed, the
+members keep pointing at the now-unmapped addresses.
 
-Fixes: 39173303c838 ("ALSA: hda: Free card instance properly at probe errors")
-Reported-by: syzbot+40b06a86af225236fdb4@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=40b06a86af225236fdb4
-Signed-off-by: Ali Ahmet Memiş <aliamemis@disroot.org>
-Link: https://patch.msgid.link/20261012162841.1879278-1-aliamemis@disroot.org
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+On the next bind, the probe path re-maps a region only when its pointer
+is still NULL, so the stale pointer is reused and the following
+memcpy_fromio()/ioread32() touches freed MMIO, causing use-after-unmap
+crash. Clear these pointers in amd_pmc_remove() so the next probe re-maps
+them instead of reusing stale ones.
+
+Signed-off-by: Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
+Reviewed-by: Mario Limonciello (AMD) <superm1@kernel.org>
+Fixes: 156ec4731cb22b ("platform/x86: amd-pmc: Add AMD platform support for S2Idle")
+Link: https://patch.msgid.link/20260929155609.1712638-1-Shyam-sundar.S-k@amd.com
+Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+[ sashal: Added the four NULL assignments at the end of amd_pmc_remove() after mutex_destroy(), since the MP2 STB deinit call in the upstream context is not present in this tree. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/pci/hda/hda_intel.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ drivers/platform/x86/amd/pmc/pmc.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/sound/pci/hda/hda_intel.c b/sound/pci/hda/hda_intel.c
-index 6cf99154e528c..7d23b66baef32 100644
---- a/sound/pci/hda/hda_intel.c
-+++ b/sound/pci/hda/hda_intel.c
-@@ -1740,7 +1740,12 @@ static void azx_check_snoop_available(struct azx *chip)
- static void azx_probe_work(struct work_struct *work)
- {
- 	struct hda_intel *hda = container_of(work, struct hda_intel, probe_work.work);
--	azx_probe_continue(&hda->chip, true);
-+
-+	if (azx_probe_continue(&hda->chip, false) < 0) {
-+		hda->init_failed = 1;
-+		complete_all(&hda->probe_wait);
-+		snd_card_disconnect(hda->chip.card);
-+	}
+diff --git a/drivers/platform/x86/amd/pmc/pmc.c b/drivers/platform/x86/amd/pmc/pmc.c
+index 19abca2e46763..690df8746cf52 100644
+--- a/drivers/platform/x86/amd/pmc/pmc.c
++++ b/drivers/platform/x86/amd/pmc/pmc.c
+@@ -1163,6 +1163,10 @@ static void amd_pmc_remove(struct platform_device *pdev)
+ 	amd_pmc_dbgfs_unregister(dev);
+ 	pci_dev_put(dev->rdev);
+ 	mutex_destroy(&dev->lock);
++	dev->regbase = NULL;
++	dev->smu_virt_addr = NULL;
++	dev->stb_virt_addr = NULL;
++	dev->fch_virt_addr = NULL;
  }
  
- static int default_bdl_pos_adj(struct azx *chip)
+ static const struct acpi_device_id amd_pmc_acpi_ids[] = {
 -- 
 2.53.0
 
