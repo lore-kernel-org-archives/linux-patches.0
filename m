@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380053;
-	b=kqv3uaqdZy7uFRjoamYVsU60ALKSWaLFXfINLurlPtY4mEwsqHBtFOMWbvGhAP8A2omm
-	 XBea0Un338GSrdBYMmsOaNHwX3PP58Nn04EVa0wY19UQ0CyKj1I94t4qOms4QCLtGUosw
-	 42BGIDKl/Ihr/7EA87sniOSL0vkQrvk444laJyGneQYyOctmNP9kIhCrkgBCs2qD+P5zq
-	 3XG3eGvY84nZGXAZlaBqvP+BWbzL2V0fWtiR6Ly0zjclBVLhbyL1vxKPBrA/MtYGzqLmY
-	 TS6jK0tMm78Mmz7ldQ1nkUOqJBz6EWlhpXKNRey6Bs1ukKi5Qt36MZ21lIXiD4Qa8qQ==
+	t=1796380055;
+	b=ZNtcXY/hjbI7MF2KMVGMwph1/7AXRi9ctyzDY7oAqz1zmVZaVVDr7MfM9fAExJ1DiIMA
+	 Odi6z80Nolg4HfADZaE1x7bjSob3Q7y9jsEA45WJpW1Ikkzm2y134eXfeeIYTapBl7Hry
+	 J39pdz/Auv4NJUm/9weXyVfLFUZp3fCYBl4ZQ86fCYzXc+frDed8fK0b24dh1e7FMUfpB
+	 3i7YjEiICVSwpGsFMw2P4k4EQb/c+aAN4Dcx9/PSOgXMj3im7S5uM7RY+vWfTxx5kg9dc
+	 cSDexb/g7rhQoGxluUXlDTuaexk5UqyVKz8jRTdWVURQLxJN/dT+ccH/45SZtbWF3Aw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380053;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380055;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=WQx3q1Wc4geE2RPuEI2J20BPdCuxOkzhzbNS/7lJBqU=;
-	b=w19lm4pggUZbi0OY9Kxg9mlvBh/cvzLvAzRLK5qIGzCqY7Nglwch6DX5PrhMnB9WGzZq
-	 lm5LcJn/36kJBTVdH5taxUYNx3teaCRLD0rSnh/2XQSjfQY6K2sc62H0rS59OrWz/rbKG
-	 bXyaXCzFUuXWdAhbLhy+bKbq8ipSbJFBwD/BwCpKjAxmm7uB/o1AM4C14PEuG4LTQFGAM
-	 BP7oLFOXij4Oz5HfIgc8aGmryZmqwDOLMAuZhsBDm8dHH+OlqiDHIqcFJtUpwjMW26XvX
-	 tq+KcKf0b1bmBpZJMt8OTgZvoizRVtWqJDpT0zV1O+vUiIiUeQRH2ayAgRE+Y0ufjaQ==
+	bh=eQwNqjLHSk56h4/TDOWL3aiQnstIVhVaXiYNtYmWPiE=;
+	b=hn4aAv+NtfkNT3UhEGbfbkbMR1XyNkD6rNy8r0o5WGhKKFIdves0kRqQMY76GqSCoQwO
+	 YGvBOi6D0e1Q24lguMF2Nb1leQrh08gWy8W97CBheyIo2u0vNg2MyS6paf6K9wXx1iqmU
+	 7PjK/g2FzLsBANGaUW1iOqnudLxr4WPRSpBTxBMIb7L9t+zdJmPzzhJfLde3MV8p/kgZM
+	 EfWH4us4zKSt1MWQ8KDTOqIDdF23goed6SVF2syaTU8xWl+pL5+rrA0W8qvofYptZ5gRr
+	 Rnw1XOjltShbUcLFWTvzjGfMcB/xOc2V89kqxZtIs87TTuB3FGzZJ1Zed/Q2fq2iwdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aHElahqk;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pALBtx1B;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AA70606A322;
-	Fri,  4 Dec 2026 10:27:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54BD5606A32D;
+	Fri,  4 Dec 2026 10:27:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aHElahqk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7661C1F000C2;
-	Fri,  4 Dec 2026 10:27:32 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pALBtx1B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BFE411F000C2;
+	Fri,  4 Dec 2026 10:27:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380052;
-	bh=WQx3q1Wc4geE2RPuEI2J20BPdCuxOkzhzbNS/7lJBqU=;
+	s=korg; t=1796380055;
+	bh=eQwNqjLHSk56h4/TDOWL3aiQnstIVhVaXiYNtYmWPiE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aHElahqkoyT1rm5SP2b5V/hms6nC0uHvSpjkyM2FgxWVKWGEgztAc0SzBYl+a3cI5
-	 5vtTQhHKDkmCWyeLLlLZG5alIiLUOl1TQ+43WnMYK04HmYNKyllLUey8x60qeW9Ikc
-	 KtDXJ8DEyDcil89SeN3oxsaZH+M4naF189oFDEv0=
+	b=pALBtx1BWmuCSz7bZid0raRWgl/4KYwhoVW3eYiL6bvSgrCMYAFzqqf58uSLAhxXb
+	 YbQS8/LDn0BBtKnJQBkpLDXE9xqLMPeKlo1yYtphA9xpT6ng+tngcgU6o/JEtXdFdI
+	 434nRBMAc0M20OBWFCaFaD1cmEtGL6vsoMZxEyLM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Changyul Lee <lcy8047@gmail.com>,
-	Laurence Oberman <loberman@redhat.com>,
-	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 090/742] scsi: ch: Remove the minor from ch_index_idr after device_destroy()
-Date: Fri,  4 Dec 2026 18:59:14 +0900
-Message-ID: <20261204100637.502237192@linuxfoundation.org>
+Subject: [PATCH 7.3 108/742] s390/cert_store: Fix cs_keyring reference leak in fill_cs_keyring()
+Date: Fri,  4 Dec 2026 18:59:32 +0900
+Message-ID: <20261204100638.005973737@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -69,55 +69,37 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Changyul Lee <lcy8047@gmail.com>
+From: Heiko Carstens <hca@linux.ibm.com>
 
-[ Upstream commit 9f9e0b1e5399045982788a954d3461de894e40c7 ]
+[ Upstream commit f992716c4c767a89b6be32e24ee6e4e41ad99da4 ]
 
-ch_remove() removes the minor from ch_index_idr before device_destroy()
-removes the "sch<N>" device. A changer probed in between can get the same
-minor, and its device_create() fails:
+create_cs_keyring() returns cs_keyring with a reference held. On the
+success path fill_cs_keyring() never drops it, leaking the reference.
+The keyring is kept alive by its link to the session keyring.
 
-  sysfs: cannot create duplicate filename '/class/scsi_changer/sch0'
-  ...
-  ch 1:0:0:0: ch0: device_create failed
+Drop the reference after add_certificates_to_keyring() returns.
 
-The new changer is then not attached.
-
-Replace the IDR entry with NULL instead, so that ch_open() still fails with
--ENXIO for the changer being removed, and remove the minor after
-device_destroy().
-
-Fixes: da707c54c342 ("[SCSI] ch: fix device minor number management bug")
-Signed-off-by: Changyul Lee <lcy8047@gmail.com>
-Reviewed-by: Laurence Oberman <loberman@redhat.com>
-Link: https://patch.msgid.link/20261109160651.986356-1-lcy8047@gmail.com
-Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
+Fixes: 8cf57d7217c3 ("s390: add support for user-defined certificates")
+Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
+Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
+Signed-off-by: Alexander Gordeev <agordeev@linux.ibm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/scsi/ch.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ arch/s390/kernel/cert_store.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/scsi/ch.c b/drivers/scsi/ch.c
-index cc4532c7782f1..6474929f86a67 100644
---- a/drivers/scsi/ch.c
-+++ b/drivers/scsi/ch.c
-@@ -961,11 +961,15 @@ static void ch_remove(struct scsi_device *sd)
- 	scsi_changer *ch = dev_get_drvdata(dev);
+diff --git a/arch/s390/kernel/cert_store.c b/arch/s390/kernel/cert_store.c
+index a142f46cc82b8..39545f2f3d2ea 100644
+--- a/arch/s390/kernel/cert_store.c
++++ b/arch/s390/kernel/cert_store.c
+@@ -723,6 +723,7 @@ static int fill_cs_keyring(void)
+ 	if (rc)
+ 		goto cleanup_cs_keyring;
  
- 	spin_lock(&ch_index_lock);
--	idr_remove(&ch_index_idr, ch->minor);
-+	idr_replace(&ch_index_idr, NULL, ch->minor);
- 	dev_set_drvdata(dev, NULL);
- 	spin_unlock(&ch_index_lock);
++	key_put(cs_keyring);
+ 	goto out;
  
- 	device_destroy(&ch_sysfs_class, MKDEV(SCSI_CHANGER_MAJOR, ch->minor));
-+
-+	spin_lock(&ch_index_lock);
-+	idr_remove(&ch_index_idr, ch->minor);
-+	spin_unlock(&ch_index_lock);
- 	scsi_device_put(ch->device);
- 	kref_put(&ch->ref, ch_destroy);
- }
+ cleanup_cs_keyring:
 -- 
 2.53.0
 
