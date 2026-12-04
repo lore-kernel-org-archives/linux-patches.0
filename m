@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384272;
-	b=HUe9lKiMs48L58ymY0dvJVpB3KLc76zQ2AY0zIxXCFPYc2iqBtlHacXmnMteA2f035tP
-	 tpMybooKXlUCHwl2QXxqytoOUMzAJTJ/E7gN231tga4hNxDJqK4TaPEqn/8LS9gGW/jlL
-	 PDRyZQ+g9ECVq7TSLDjCLOWjKUbVnhcwaRh9/y4isChgS6ByDybeIoEDISo/+450K11xS
-	 AQ/8arD0FwnklaIk9hYo4kfk/pwY6GFBuWOL+hvHIDPGp2ZahRfmODAA9HpO6skCl8tCP
-	 0/iKY4ki0MqHQD606ncRWEI24ygst0QZSeV5USMl6rW+ZVMs3Xs6AMSTiet2nCd3TKQ==
+	t=1796384274;
+	b=VNlmwMr0sjQbgnw7M33cKNW8e0+SN6jqEergg0lgSujjMseDGo39sfARhg/XlaQPshlt
+	 AvsaJ5UGj9bbhNWLILfCIi4Iq3+nZ0UsERZJlc5bGc+mkZkOqAGwArQYc1MdqJIWkw8c0
+	 6q+Qq1FMwvPsmAStZQTUsn6+jloDsaeX0p+l7kGAtMto5ozTS2o1/qOs2DDRI/MPS6XcC
+	 fAoVX9BgLlnoJ419hVnS1z7/TLnQO8HgjCoSdDCS7HT3KWA1ENXEmyc4Kned/G7jJURkI
+	 SqqpsJpWTRBjaLEM6t35knYoMwfhEI4kKprtcMygbpFvKewRswhjbLnZspQj/XjebhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384272;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384274;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=V7ZXkgfsJgNP9Fgg7Ybs6GFYcwUuy2f+zIDGghJPkts=;
-	b=mVA5gFrXjVb+9J+F14Ayyn738KIiABzgJINHnp93XQ0wpdTxmq6x3XUQQroyLloUsjiv
-	 LsT2CDAbbIsWkYQ+GHbBlU9ledDo0leu2tS4KkNy/rVJs6r0FTG+xiAGQ28/I9Yjvw0ml
-	 aQIvw7xrrzoGcTB2/1YIoggImK9fuvbBBV38Vh2NOK0VCctstyyo62DVbVZ7VaIETFnSh
-	 ZkT0SMdFC+b8IzJthFKvLMtfXKSASXGBegU+NYZGP11U5J2ra/OymefaGu2nH1F1ydN94
-	 FNHBrVnHtPUTOiLzYNj0KuuzsZIQuKi14AKvR+ltalnbHhM+neCGtbkAjCFk5enhb7w==
+	bh=pnqqMJECaPmVk1j1H+uXqK2SbQz3utsGu2uG/39pnVk=;
+	b=a6zXvrz9Pj+zB0xKHbfC9oSg6vGhpL/WUFRNx876jw7h/cbbXiqrOxXex9eKjiuUPf3q
+	 MzkOh0RKxN03HpQpVMZHNgBgiS+LcGoXx6BEYdT43NHy0pAkJ/lvb83CuH4npYybhRtib
+	 8MxLwaKDdFZEUFuFHt+/eOoaCbyoZI/Wm+hKlMuT5jXxDuq2gQ8D4B7vMxbSjByWTio5x
+	 GaS0Xpg0204uGIlAbVXUAAVze3PfzVZtOVAF7upkfYonYS5M2OS/eCO9X+Etmh/PsEImJ
+	 E/gxYzEcQXUaqzwLusOTgDkvFmsGYePIAUwApAjdQB6JTbIjr2onCqQwjUEDJRXFcKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hyayh4Oz;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MmdhSjwe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35822606A32C;
-	Fri,  4 Dec 2026 11:37:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83DA0606A322;
+	Fri,  4 Dec 2026 11:37:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hyayh4Oz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 969A81F000C2;
-	Fri,  4 Dec 2026 11:37:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MmdhSjwe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA32F1F000C2;
+	Fri,  4 Dec 2026 11:37:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384272;
-	bh=V7ZXkgfsJgNP9Fgg7Ybs6GFYcwUuy2f+zIDGghJPkts=;
+	s=korg; t=1796384274;
+	bh=pnqqMJECaPmVk1j1H+uXqK2SbQz3utsGu2uG/39pnVk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hyayh4OzJoQ+jpa9yX0U2xIR9HbsfxzJjWv23y19Lt7ntuKHyQxB6bZGNgZwJIrD/
-	 1t9T8E+toCAGNlU6ezGhdtOejt3cMAwvKhuuth3QiuGK5h8JZkUli5611PKBu4OFuJ
-	 /SxdWeNdLCQe3/FjnfEdAI2yQinquZmxZh2xks0k=
+	b=MmdhSjweJni+5r43PKx61hyTo89V7c8/577JLg0nCnUUuTTkc5Y8w8bFUYo5a4Ln/
+	 hcPbrjCPJHaR6RM92RRP3pYVE7xsGv5FUf5lzbMK65VqGmu5qpvmyMsQkiCWtX2Eal
+	 FycLfRK4qszWXvlKvxP8/fMDMc4ZS8NeFtpIhORE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Yuqiang Sun <izaiahsun@gmail.com>,
-	Alexei Starovoitov <ast@kernel.org>,
+	Joas Antonio dos Santos <joasantonio108@gmail.com>,
+	Simon Horman <horms@kernel.org>,
+	Dave Miller <davem@davem-thinkpadp1gen8.ibmlond.csb>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0081/1167] bpf: lwt: Free the skb when bpf_xmit() fails to expand the headroom
-Date: Fri,  4 Dec 2026 18:51:48 +0900
-Message-ID: <20261204100704.198189388@linuxfoundation.org>
+Subject: [PATCH 6.6 0082/1167] net/mlx5: macsec: free struct mlx5_fs_id after an RCU grace period
+Date: Fri,  4 Dec 2026 18:51:49 +0900
+Message-ID: <20261204100704.224242669@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,63 +69,63 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yuqiang Sun <izaiahsun@gmail.com>
+From: Joas Antonio dos Santos <joasantonio108@gmail.com>
 
-[ Upstream commit 5e96760b25fdedbbf9312827f1f237d6b18b03e8 ]
+[ Upstream commit 902407bc588575af0ceae5de4f635fe1e024f258 ]
 
-When an LWT xmit program returns BPF_OK, bpf_xmit() makes sure that
-the skb still has room for the link layer header. If
-pskb_expand_head() fails there, bpf_xmit() returns -ENOMEM without
-freeing the skb. Its callers, lwtunnel_xmit() and then
-ip_finish_output2() or ip6_finish_output2(), take any return value
-other than LWTUNNEL_XMIT_CONTINUE to mean that the skb has been
-consumed, so nothing frees it.
+macsec_fs_id_del() removes a struct mlx5_fs_id from its rhashtable with
+rhashtable_remove_fast() and then frees it with kfree() right away.
 
-Each such failure leaks the skb, together with what it holds: its dst
-and its charge to the sending socket, so the socket is never freed
-either. The other error paths of bpf_xmit() (BPF_DROP, an illegal
-return code, a changed protocol, a failed reroute) all free the skb.
+The TX (SCI) table is read locklessly from the transmit path:
+mlx5e_macsec_handle_tx_skb() and mlx5e_macsec_tx_build_eseg() call
+mlx5_macsec_fs_get_fs_id_from_hashtable(), which does
+rhashtable_lookup() under rcu_read_lock() and then reads
+mlx5_fs_id->id. A transmit that looked the entry up just before it was
+removed reads freed memory.
 
-Free it here too.
+Before commit d4ece08f4b1d ("net/mlx5: Maintain fs_id xarray per MACsec
+device inside macsec steering") the SCI table held struct
+mlx5e_macsec_sa directly, and mlx5e_macsec_del_txsa() freed it with
+kfree_rcu_mightsleep(). That commit moved the table into macsec_fs.c
+with the new struct mlx5_fs_id, but frees it with a plain kfree().
 
-The leak was found with kbound, a static analysis prototype for
-ownership mismatches at kernel interfaces, on v7.2.12; it is present in
-mainline.
+Add an rcu_head to struct mlx5_fs_id and free it with kfree_rcu().
 
-Build-tested with x86_64 and arm64 allmodconfig (W=1, sparse): no new
-warnings. Run-tested on QEMU (x86_64, KVM) with KASAN: a route through a
-dummy device with an LWT xmit program that pushes one byte with
-bpf_skb_change_head(), so the headroom check has to expand the head, and
-failslab limited to allocations under bpf_xmit(). Each of 10 pings then
-fails with ENOMEM. Without this patch each leaves a raw socket behind
-(RAW slab objects 6 -> 16); with it none does (6 -> 6), and nothing else
-is reported. Without injection both kernels go from 6 to 6.
+The same issue was flagged by the Sashiko AI review as a pre-existing
+problem while reviewing the HW-GRO for PSP series.
 
-Fixes: 3a0af8fd61f9 ("bpf: BPF for lightweight tunnel infrastructure")
-Signed-off-by: Yuqiang Sun <izaiahsun@gmail.com>
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261101182343.17991-1-izaiahsun@gmail.com
+Fixes: d4ece08f4b1d ("net/mlx5: Maintain fs_id xarray per MACsec device inside macsec steering")
+Link: https://lore.kernel.org/all/20260909065542.4B80D1F00ACA@smtp.kernel.org/
+Signed-off-by: Joas Antonio dos Santos <joasantonio108@gmail.com>
+Assisted-by: Yaga Agent HackerSec Claude:claude-opus-5-5
+Reviewed-by: Simon Horman <horms@kernel.org>
+Signed-off-by: Dave Miller <davem@davem-thinkpadp1gen8.ibmlond.csb>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/core/lwt_bpf.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/net/ethernet/mellanox/mlx5/core/lib/macsec_fs.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/net/core/lwt_bpf.c b/net/core/lwt_bpf.c
-index 87fae6fdeeba8..14d76b527e134 100644
---- a/net/core/lwt_bpf.c
-+++ b/net/core/lwt_bpf.c
-@@ -337,8 +337,10 @@ static int bpf_xmit(struct sk_buff *skb)
- 			 * made before LWT xmit.
- 			 */
- 			ret = xmit_check_headroom(skb, hroom);
--			if (unlikely(ret))
-+			if (unlikely(ret)) {
-+				kfree_skb(skb);
- 				return ret;
-+			}
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/lib/macsec_fs.c b/drivers/net/ethernet/mellanox/mlx5/core/lib/macsec_fs.c
+index 4a078113e292d..3d2473d9f3eac 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/lib/macsec_fs.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/lib/macsec_fs.c
+@@ -98,6 +98,7 @@ struct mlx5_fs_id {
+ 	refcount_t refcnt;
+ 	sci_t sci;
+ 	struct rhash_head hash;
++	struct rcu_head rcu;
+ };
  
- 			return LWTUNNEL_XMIT_CONTINUE;
- 		case BPF_REDIRECT:
+ struct mlx5_macsec_device {
+@@ -688,7 +689,7 @@ static void macsec_fs_id_del(struct list_head *macsec_devices_list, u32 fs_id,
+ 
+ 	xa_erase(fs_id_xa, fs_id);
+ 
+-	kfree(fs_id_found);
++	kfree_rcu(fs_id_found, rcu);
+ 
+ 	if (macsec_fs_is_macsec_device_empty(macsec_device)) {
+ 		list_del(&macsec_device->macsec_devices_list_entry);
 -- 
 2.53.0
 
