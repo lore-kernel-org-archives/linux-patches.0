@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383133;
-	b=YY+oFyTxftHUeJOzMN5WbLIbzCXBiPjz8doKcul/tnCdaOi7NylikOcpAAIsDBQ4DHbf
-	 9BTylEsz3iFLHmr63j0xgUNjBCWcb3lOW0Ar/EbaWm1zhOqYG2WnA3JkYmrlwFd0+RBpV
-	 W8KnKjN3Wr+nV7ABeupJPl2RI2cb4SllRSs2ly9tjZCXje6FFxYW/CYN3k6K+Ne2G2fwQ
-	 3D317xg1wKLfNsoqBsbqre+GR8C4GUlz340KrW6ShJErtMBAGJnaOxnveXYbkii0MvjMw
-	 erjTFSUGT+GQIgJ7wT4eprQkmIR3BI5lL8yHt+rGckJupP1u97OlwJkPeZg1EI6LVFg==
+	t=1796383136;
+	b=SmafgRbSisYAOVEbBQ20aW+13oWrTNvlN26STXeeGgRS5ghiQ4G8ELruHu07TsU17Fk7
+	 XRqVnjinJnoTzO63VmKX1KC2bFj7TA9J6xbdpBf8AVrq+/65fxNR8Sboh7BG2oJdAb1Yc
+	 QxAOcjMgJtyLgJV2lI88vXcYqgsWy/GjXiKRQ5ul+iLpb9ZgB+yvbR9TE3IOYMuNsjvRP
+	 AFSI0RmJi/0rvMOXQ7HJRvl1Y9aVa/RccntXNiPQAhSabopkKUTrezZt2qtPWycGbuldy
+	 B1UPjWlv3V3rZicCSV3lUUbB9V4QHxpxzbrfHnlsWZL6oYlw2sqcz9BFJ2BHCKMupDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383133;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383136;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=xH4ceJ1WcukT8BnKjTzhvbYVYia3RtxUep5of3pTcNI=;
-	b=q0VC3HQuGZO4mebkA/pO3gcMR0TVs0MRCAHGnMrgkZ/2zmN4ymyqBgCvh8GIxlSo54uM
-	 x+DGo3EMtcFZbcgSu5I4N31mAWM8z2bJL9aFAJVQhoca9qegD0vaaRQP4ugIWYp9VPpg/
-	 dqisltw3nJqm9DMVYBQLszhfMKIULDzv1RzbQGqa2xL4SuuGsRWk4YQOnaWwixnRaidcn
-	 JxaibwxWvTUrXFssxfWZjFjlG5+Ty+GIApLmCpDmTOlHBIiSxpYDmFQM6Tk+ZwlZWnB6A
-	 zWMG7GtWrnsQv0O+KnajTvmmi193YQWc2q8XaGli5SXWivN1YQgiiET2FNeI6y3nbfg==
+	bh=asHzHLwQx313ApiqpmqOhioYNDYyIPyrHqLYZ6yhIBM=;
+	b=E+3nkL7R+5I6zHEG9DErgHDd2+X0vtpCuJysoUh921lnYl1iFkrucmi3ltHBCmq++IO5
+	 Wr43y0FeFchPzn5HJwktln3uGeuCpsjm9OCNeW3IOcEef8+0KVSWMDQ4hy7aCVmc+n21t
+	 lZoXU7SCDntCiz8+5QE12mQO6RxqFIQSsEP5YB6KBq5P9qDWxsZ5KHNp3bxS4qbiLu8vO
+	 AWvDMjP51Mz8kiJlAg7Sa5I3MoR997/AHvVZarIjGjAQWJXgaeuDikQNtDYstHa+UVZNI
+	 xXO8j18oVcd2nKj904hqIs6BPbTJ6Z81G/xY0k20EQJgNw7HLJreakuN6kjOs3ZFVoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mGyfrmfn;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=efIvWFfm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97476606A322;
-	Fri,  4 Dec 2026 11:18:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54347606A337;
+	Fri,  4 Dec 2026 11:18:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mGyfrmfn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 898221F00934;
-	Fri,  4 Dec 2026 11:18:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=efIvWFfm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5DDA91F00A06;
+	Fri,  4 Dec 2026 11:18:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383133;
-	bh=xH4ceJ1WcukT8BnKjTzhvbYVYia3RtxUep5of3pTcNI=;
+	s=korg; t=1796383135;
+	bh=asHzHLwQx313ApiqpmqOhioYNDYyIPyrHqLYZ6yhIBM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mGyfrmfn60c7IVN1+ZN710CrsaFKgVGKltoyasuMTbPlgfk+sw9NPu8U8lAJdVGxB
-	 2C2fGX+BjRFhCxF4mJIAQ5OKdcfcHaMwVc04dwecokoNMDsi/jgAXVRWnbxJhO3IwD
-	 sq8heyPZEmgkhDZ1q+h4rHqNbEtkTyTLxzEeSlf8=
+	b=efIvWFfmV7LRVCxB+AesgfvW6DL5ZizDpps4+zafWw4ccOWImc2rXcSCAX9O0LqML
+	 lCPibUYad+epxwWONDoUltCewhBIotsAGk8jt4MYu6DpK8Cp4hDTlTU0rKNgPEXFBh
+	 3OcLNkk3dNh+l7qUABdoRx76PvQMR3hF34w7zrgE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Tejun Heo <tj@kernel.org>,
-	Andrea Righi <arighi@nvidia.com>,
+	Mikhail Gavrilov <mikhail.v.gavrilov@gmail.com>,
+	Paul Menzel <pmenzel@molgen.mpg.de>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 098/555] sched_ext: Fix ops.enqueue/dispatch() calls before ops.cpu_online()
-Date: Fri,  4 Dec 2026 19:02:21 +0900
-Message-ID: <20261204100611.056072195@linuxfoundation.org>
+Subject: [PATCH 6.12 099/555] Bluetooth: l2cap: defer conn param update to avoid conn->lock/hdev->lock inversion
+Date: Fri,  4 Dec 2026 19:02:22 +0900
+Message-ID: <20261204100611.167702486@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -68,216 +69,223 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Tejun Heo <tj@kernel.org>
+From: Mikhail Gavrilov <mikhail.v.gavrilov@gmail.com>
 
-[ Upstream commit 2227a34ff7bfcf6112931039e3554f4b70b65ab9 ]
+[ Upstream commit 91b5a598b5285da794b72619f31777b62dd336f8 ]
 
-ops.cpu_online() documents that the cpu doesn't call ops.enqueue() or
-ops.dispatch() before that op. Both are gated on SCX_RQ_ONLINE, which
-follows the core's rq online state through the ext class's rq_online and
-rq_offline hooks. On a runtime cpu up, sched_cpu_activate() runs:
+When a BLE peripheral sends an L2CAP Connection Parameter Update Request
+the processing path is:
 
-1. set_cpu_active() marks the cpu active.
-2. cpuset_cpu_active() rebuilds the sched domains synchronously, and
-   rq_attach_root() puts the rq online as the cpu is active now. The
-   rq_online hook sets SCX_RQ_ONLINE.
-3. scx_rq_activate() calls the root's ops.cpu_online().
+  process_pending_rx()          [takes conn->lock]
+    l2cap_le_sig_channel()
+      l2cap_conn_param_update_req()
+        hci_le_conn_update()    [takes hdev->lock]
 
-Between 2 and 3, ops.enqueue() can be called for tasks woken or migrated
-onto the cpu, and ops.dispatch() can run on it.
+Meanwhile other code paths take the locks in the opposite order:
 
-The hooks can't call the ops. They run under the rq lock with IRQs off while
-the ops can be sleepable BPF programs, and handle_hotplug() needs the
-rebuilt sched domains for its idle topology update.
+  l2cap_chan_connect()          [takes hdev->lock]
+    ...
+      mutex_lock(&conn->lock)
 
-Track SCX_RQ_ONLINE in handle_hotplug() alone. Set it right after the root's
-ops.cpu_online(). Clear it and move the cpu's tasks to its local DSQ when
-the cpu goes down. Sched domain rebuilds, which take a live cpu's rq offline
-and online again, no longer touch the flag, so a remote dispatch can't see
-it cleared by a rebuild and bounce to the global DSQ.
+  l2cap_conn_ready()            [hdev->lock via hci_cb_list_lock]
+    ...
+      mutex_lock(&conn->lock)
 
-Between 2 and 3, tasks that land on the cpu now go to its local DSQ without
-ops.enqueue(), and with sub-schedulers a task whose scheduler lacks caps on
-the cpu is admitted anyway and counted in SCX_EV_SUB_FORCED_ADMIT. Both
-already happen between 1 and 2.
+This is a classic AB/BA deadlock which lockdep reports as a circular
+locking dependency when connecting a BLE MIDI keyboard (Carry-On FC-49).
 
-Fixes: 60c27fb59f6c ("sched_ext: Implement sched_ext_ops.cpu_online/offline()")
-Cc: stable@vger.kernel.org # v6.12+
-Signed-off-by: Tejun Heo <tj@kernel.org>
-Reviewed-by: Andrea Righi <arighi@nvidia.com>
-[ sashal: added a scx_rq_activate() call to the sched_cpu_deactivate() rollback in core.c, dropped sub-scheduler hunks, inlined the missing drain_offline_rq() helper, and moved the paths to kernel/sched/ext.c. ]
+Fix this by making hci_le_conn_update() defer the HCI command through
+hci_cmd_sync_queue() so it no longer needs to take hdev->lock in the
+caller context.  The sync callback uses __hci_cmd_sync_status_sk() to
+wait for the HCI_EV_LE_CONN_UPDATE_COMPLETE event, then updates the
+stored connection parameters (hci_conn_params) and notifies userspace
+(mgmt_new_conn_param) only after the controller has confirmed the update.
+
+A reference on hci_conn is held via hci_conn_get()/hci_conn_put() for
+the lifetime of the queued work to prevent use-after-free, and
+hci_conn_valid() is checked before proceeding in case the connection was
+removed while the work was pending.  The hci_dev_lock is held across
+hci_conn_valid() and all conn field accesses to prevent a concurrent
+disconnect from invalidating the connection mid-use.
+
+Fixes: f044eb0524a0 ("Bluetooth: Store latency and supervision timeout in connection params")
+Signed-off-by: Mikhail Gavrilov <mikhail.v.gavrilov@gmail.com>
+Reviewed-by: Paul Menzel <pmenzel@molgen.mpg.de>
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/sched/core.c  |  1 +
- kernel/sched/ext.c   | 82 +++++++++++++++++++++++---------------------
- kernel/sched/sched.h |  7 ++--
- 3 files changed, 47 insertions(+), 43 deletions(-)
+ include/net/bluetooth/hci_core.h |   2 +-
+ net/bluetooth/hci_conn.c         | 105 +++++++++++++++++++++++++------
+ net/bluetooth/l2cap_core.c       |  12 +---
+ 3 files changed, 89 insertions(+), 30 deletions(-)
 
-diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index a1d0b22e46b7a..04d09274f0b15 100644
---- a/kernel/sched/core.c
-+++ b/kernel/sched/core.c
-@@ -8269,6 +8269,7 @@ int sched_cpu_deactivate(unsigned int cpu)
- 	if (ret) {
- 		sched_smt_present_inc(cpu);
- 		sched_set_rq_online(rq, cpu);
-+		scx_rq_activate(rq);
- 		balance_push_set(cpu, false);
- 		set_cpu_active(cpu, true);
- 		sched_update_numa(cpu, true);
-diff --git a/kernel/sched/ext.c b/kernel/sched/ext.c
-index 7a4b23e48cc6f..63e83e55d170f 100644
---- a/kernel/sched/ext.c
-+++ b/kernel/sched/ext.c
-@@ -2003,11 +2003,11 @@ static void direct_dispatch(struct task_struct *p, u64 enq_flags)
- static bool scx_rq_online(struct rq *rq)
- {
- 	/*
--	 * Test both cpu_active() and %SCX_RQ_ONLINE. %SCX_RQ_ONLINE indicates
--	 * the online state as seen from the BPF scheduler. cpu_active() test
--	 * guarantees that, if this function returns %true, %SCX_RQ_ONLINE will
--	 * stay set until the current scheduling operation is complete even if
--	 * we aren't locking @rq.
-+	 * Test both cpu_active() and %SCX_RQ_ONLINE. %SCX_RQ_ONLINE is set
-+	 * after ops.cpu_online() and cleared when the cpu goes down.
-+	 * cpu_active() test guarantees that, if this function returns %true,
-+	 * %SCX_RQ_ONLINE will stay set until the current scheduling operation
-+	 * is complete even if we aren't locking @rq.
- 	 */
- 	return likely((rq->scx.flags & SCX_RQ_ONLINE) && cpu_active(cpu_of(rq)));
+diff --git a/include/net/bluetooth/hci_core.h b/include/net/bluetooth/hci_core.h
+index d247e088ebd01..3dad216418e4d 100644
+--- a/include/net/bluetooth/hci_core.h
++++ b/include/net/bluetooth/hci_core.h
+@@ -2444,7 +2444,7 @@ void mgmt_adv_monitor_device_lost(struct hci_dev *hdev, u16 handle,
+ 				  bdaddr_t *bdaddr, u8 addr_type);
+ 
+ int hci_abort_conn(struct hci_conn *conn, u8 reason);
+-u8 hci_le_conn_update(struct hci_conn *conn, u16 min, u16 max, u16 latency,
++void hci_le_conn_update(struct hci_conn *conn, u16 min, u16 max, u16 latency,
+ 		      u16 to_multiplier);
+ void hci_le_start_enc(struct hci_conn *conn, __le16 ediv, __le64 rand,
+ 		      __u8 ltk[16], __u8 key_size);
+diff --git a/net/bluetooth/hci_conn.c b/net/bluetooth/hci_conn.c
+index 56276caf655a6..0f1d7c623f9f1 100644
+--- a/net/bluetooth/hci_conn.c
++++ b/net/bluetooth/hci_conn.c
+@@ -505,40 +505,107 @@ bool hci_setup_sync(struct hci_conn *conn, __u16 handle)
+ 	return hci_setup_sync_conn(conn, handle);
  }
-@@ -2114,7 +2114,7 @@ static void set_task_runnable(struct rq *rq, struct task_struct *p)
+ 
+-u8 hci_le_conn_update(struct hci_conn *conn, u16 min, u16 max, u16 latency,
+-		      u16 to_multiplier)
++struct le_conn_update_data {
++	struct hci_conn *conn;
++	u16	min;
++	u16	max;
++	u16	latency;
++	u16	to_multiplier;
++};
++
++static int le_conn_update_sync(struct hci_dev *hdev, void *data)
+ {
+-	struct hci_dev *hdev = conn->hdev;
++	struct le_conn_update_data *d = data;
++	struct hci_conn *conn = d->conn;
+ 	struct hci_conn_params *params;
+ 	struct hci_cp_le_conn_update cp;
++	u16 timeout;
++	u8 store_hint;
++	int err;
+ 
++	/* Verify connection is still alive and read conn fields under
++	 * the same lock to prevent a concurrent disconnect from freeing
++	 * or reusing the connection while we build the HCI command.
++	 */
+ 	hci_dev_lock(hdev);
+ 
+-	params = hci_conn_params_lookup(hdev, &conn->dst, conn->dst_type);
+-	if (params) {
+-		params->conn_min_interval = min;
+-		params->conn_max_interval = max;
+-		params->conn_latency = latency;
+-		params->supervision_timeout = to_multiplier;
++	if (!hci_conn_valid(hdev, conn)) {
++		hci_dev_unlock(hdev);
++		return -ECANCELED;
  	}
  
- 	/*
--	 * list_add_tail() must be used. scx_ops_bypass() and rq_offline_scx()
-+	 * list_add_tail() must be used. scx_ops_bypass() and handle_hotplug()
- 	 * depend on tasks being appended to the runnable_list.
- 	 */
- 	list_add_tail(&p->scx.runnable_node, &rq->scx.runnable_list);
-@@ -2831,7 +2831,7 @@ static int balance_one(struct rq *rq, struct task_struct *prev)
- 	/*
- 	 * scx_rq_online() can't be used. Its cpu_active() test goes false
- 	 * before CPU hotplug waits for an RCU grace period, and
--	 * rq_offline_scx() moves this CPU's tasks to the local DSQ only after
-+	 * handle_hotplug() moves this CPU's tasks to the local DSQ only after
- 	 * the wait. The grace period can depend on those tasks running.
- 	 */
- 	if (!SCX_HAS_OP(dispatch) || scx_rq_bypassing(rq) ||
-@@ -3511,6 +3511,29 @@ static void handle_hotplug(struct rq *rq, bool online)
- {
- 	int cpu = cpu_of(rq);
- 
-+	if (!online) {
-+		struct task_struct *p, *n;
+-	hci_dev_unlock(hdev);
+-
+ 	memset(&cp, 0, sizeof(cp));
+ 	cp.handle		= cpu_to_le16(conn->handle);
+-	cp.conn_interval_min	= cpu_to_le16(min);
+-	cp.conn_interval_max	= cpu_to_le16(max);
+-	cp.conn_latency		= cpu_to_le16(latency);
+-	cp.supervision_timeout	= cpu_to_le16(to_multiplier);
++	cp.conn_interval_min	= cpu_to_le16(d->min);
++	cp.conn_interval_max	= cpu_to_le16(d->max);
++	cp.conn_latency		= cpu_to_le16(d->latency);
++	cp.supervision_timeout	= cpu_to_le16(d->to_multiplier);
+ 	cp.min_ce_len		= cpu_to_le16(0x0000);
+ 	cp.max_ce_len		= cpu_to_le16(0x0000);
++	timeout			= conn->conn_timeout;
 +
-+		guard(rq_lock_irqsave)(rq);
-+		update_rq_clock(rq);
-+		rq->scx.flags &= ~SCX_RQ_ONLINE;
++	hci_dev_unlock(hdev);
 +
-+		/*
-+		 * An offline CPU no longer calls ops.dispatch(). Re-enqueue its
-+		 * tasks onto the local DSQ so that they run here and
-+		 * balance_push() moves them off.
-+		 */
-+		list_for_each_entry_safe_reverse(p, n, &rq->scx.runnable_list, scx.runnable_node) {
-+			struct sched_enq_and_set_ctx ctx;
++	err = __hci_cmd_sync_status_sk(hdev, HCI_OP_LE_CONN_UPDATE,
++				       sizeof(cp), &cp,
++				       HCI_EV_LE_CONN_UPDATE_COMPLETE,
++				       timeout, NULL);
++	if (err)
++		return err;
 +
-+			if (p->scx.dsq == &rq->scx.local_dsq)
-+				continue;
++	/* Update stored connection parameters after the controller has
++	 * confirmed the update via the LE Connection Update Complete event.
++	 */
++	hci_dev_lock(hdev);
 +
-+			sched_deq_and_put_task(p, DEQUEUE_SAVE | DEQUEUE_MOVE | DEQUEUE_NOCLOCK, &ctx);
-+			sched_enq_and_set_task(&ctx);
-+		}
++	params = hci_conn_params_lookup(hdev, &conn->dst, conn->dst_type);
++	if (params) {
++		params->conn_min_interval = d->min;
++		params->conn_max_interval = d->max;
++		params->conn_latency = d->latency;
++		params->supervision_timeout = d->to_multiplier;
++		store_hint = 0x01;
++	} else {
++		store_hint = 0x00;
 +	}
-+
- 	atomic_long_inc(&scx_hotplug_seq);
  
- 	if (online && SCX_HAS_OP(cpu_online))
-@@ -3521,6 +3544,18 @@ static void handle_hotplug(struct rq *rq, bool online)
- 		scx_ops_exit(SCX_ECODE_ACT_RESTART | SCX_ECODE_RSN_HOTPLUG,
- 			     "cpu %d going %s, exiting scheduler", cpu,
- 			     online ? "online" : "offline");
+-	hci_send_cmd(hdev, HCI_OP_LE_CONN_UPDATE, sizeof(cp), &cp);
++	hci_dev_unlock(hdev);
+ 
+-	if (params)
+-		return 0x01;
++	mgmt_new_conn_param(hdev, &conn->dst, conn->dst_type, store_hint,
++			    d->min, d->max, d->latency, d->to_multiplier);
+ 
+-	return 0x00;
++	return 0;
++}
 +
-+	if (online) {
-+		/*
-+		 * The cpu must not call ops.enqueue() or ops.dispatch() before
-+		 * ops.cpu_online(). The core's rq online state can't gate them,
-+		 * as the sched domain rebuild in sched_cpu_activate() can put
-+		 * @rq online before this function runs. Set %SCX_RQ_ONLINE
-+		 * here.
-+		 */
-+		guard(rq_lock_irqsave)(rq);
-+		rq->scx.flags |= SCX_RQ_ONLINE;
++static void le_conn_update_complete(struct hci_dev *hdev, void *data, int err)
++{
++	struct le_conn_update_data *d = data;
++
++	hci_conn_put(d->conn);
++	kfree(d);
++}
++
++void hci_le_conn_update(struct hci_conn *conn, u16 min, u16 max, u16 latency,
++			u16 to_multiplier)
++{
++	struct le_conn_update_data *d;
++
++	d = kzalloc_obj(*d);
++	if (!d)
++		return;
++
++	hci_conn_get(conn);
++	d->conn = conn;
++	d->min = min;
++	d->max = max;
++	d->latency = latency;
++	d->to_multiplier = to_multiplier;
++
++	if (hci_cmd_sync_queue(conn->hdev, le_conn_update_sync, d,
++			       le_conn_update_complete) < 0) {
++		hci_conn_put(conn);
++		kfree(d);
 +	}
  }
  
- void scx_rq_activate(struct rq *rq)
-@@ -3533,36 +3568,6 @@ void scx_rq_deactivate(struct rq *rq)
- 	handle_hotplug(rq, false);
- }
+ void hci_le_start_enc(struct hci_conn *conn, __le16 ediv, __le64 rand,
+diff --git a/net/bluetooth/l2cap_core.c b/net/bluetooth/l2cap_core.c
+index 0deb94b8b13f2..541986a5cf0f7 100644
+--- a/net/bluetooth/l2cap_core.c
++++ b/net/bluetooth/l2cap_core.c
+@@ -4835,16 +4835,8 @@ static inline int l2cap_conn_param_update_req(struct l2cap_conn *conn,
+ 	l2cap_send_cmd(conn, cmd->ident, L2CAP_CONN_PARAM_UPDATE_RSP,
+ 		       sizeof(rsp), &rsp);
  
--static void rq_online_scx(struct rq *rq)
--{
--	rq->scx.flags |= SCX_RQ_ONLINE;
--}
+-	if (!err) {
+-		u8 store_hint;
 -
--static void rq_offline_scx(struct rq *rq)
--{
--	struct task_struct *p, *n;
+-		store_hint = hci_le_conn_update(hcon, min, max, latency,
+-						to_multiplier);
+-		mgmt_new_conn_param(hcon->hdev, &hcon->dst, hcon->dst_type,
+-				    store_hint, min, max, latency,
+-				    to_multiplier);
 -
--	rq->scx.flags &= ~SCX_RQ_ONLINE;
--
--	/* sched domain rebuilds call rq_offline with the CPU staying alive */
--	if (cpu_active(cpu_of(rq)))
--		return;
--
--	/*
--	 * An offline CPU no longer calls ops.dispatch(). Re-enqueue its tasks
--	 * onto the local DSQ so that they run here and balance_push() moves
--	 * them off.
--	 */
--	list_for_each_entry_safe_reverse(p, n, &rq->scx.runnable_list, scx.runnable_node) {
--		struct sched_enq_and_set_ctx ctx;
--
--		if (p->scx.dsq == &rq->scx.local_dsq)
--			continue;
--		sched_deq_and_put_task(p, DEQUEUE_SAVE | DEQUEUE_MOVE | DEQUEUE_NOCLOCK, &ctx);
--		sched_enq_and_set_task(&ctx);
 -	}
--}
--
- #else	/* CONFIG_SMP */
++	if (!err)
++		hci_le_conn_update(hcon, min, max, latency, to_multiplier);
  
- static bool test_and_clear_cpu_idle(int cpu) { return false; }
-@@ -4243,9 +4248,6 @@ DEFINE_SCHED_CLASS(ext) = {
- 	.select_task_rq		= select_task_rq_scx,
- 	.task_woken		= task_woken_scx,
- 	.set_cpus_allowed	= set_cpus_allowed_scx,
--
--	.rq_online		= rq_online_scx,
--	.rq_offline		= rq_offline_scx,
- #endif
- 
- 	.task_tick		= task_tick_scx,
-diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
-index 855b7e39ae89d..916d23afb2ae9 100644
---- a/kernel/sched/sched.h
-+++ b/kernel/sched/sched.h
-@@ -777,9 +777,10 @@ struct cfs_rq {
- /* scx_rq->flags, protected by the rq lock */
- enum scx_rq_flags {
- 	/*
--	 * A hotplugged CPU starts scheduling before rq_online_scx(). Track
--	 * ops.cpu_on/offline() state so that ops.enqueue/dispatch() are called
--	 * only while the BPF scheduler considers the CPU to be online.
-+	 * Set right after ops.cpu_online() when a CPU comes up and cleared when
-+	 * the CPU goes down, see handle_hotplug(). A hotplugged CPU starts
-+	 * scheduling before %SCX_RQ_ONLINE is set. ops.enqueue() and
-+	 * ops.dispatch() are called for the CPU only while the flag is set.
- 	 */
- 	SCX_RQ_ONLINE		= 1 << 0,
- 	SCX_RQ_CAN_STOP_TICK	= 1 << 1,
+ 	return 0;
+ }
 -- 
 2.53.0
 
