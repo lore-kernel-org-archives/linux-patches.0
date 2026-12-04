@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379515;
-	b=aiNf7pT7ZRqg0699Id98DsZG6H7EUjXbbXCejssRh/I2zbyyyZg10Q+2SNdPYP9VTgZR
-	 mNnD7BUmwzEZIuVVcKlzR64od4aqbZBKnJ9egH2KgkKxpfoPxFzlRapYeGPA9gGhVjMAY
-	 60Xw3xqlap3ij9vu03QHpkPu6u1eGB4cgvwAdfyJnC+Zr7c7g+Jk2AHf5y0et6n4/Xb/b
-	 DUaqJ8Y8z7QVDFeTwgy9woltZ3gw8Dd0KDxqYCo7VwQSdapTrVM7H2+Zg3AAo9q98zx3Y
-	 qPD84HqizRbud7XcY7KNES8XfgPTuEgmjYo9Ogk0JnfmuasyucowpL+vfdh/qMiUKXg==
+	t=1796379518;
+	b=YjFvgEnJXGDLueJd81EWk8DGwUhsyP5Vd9oEgJR9OADAxsvLxNqqcGFjp2qiJ3t6QXsl
+	 gVxTpFjBqVXcA2sO6/UvyPK8nz1pomSsok/Skx+0hhcAfwrL9HtIjPT2RG1z7sZx/JY3L
+	 NfUg71NhsI6JfsCjYh+akCilnFQ6FN/UbHEiz3TUY90YdyZHCxuAoHxjTNOSONMG2ZCN3
+	 NDHTyNJfLio+N6tTQj0CoZZOFLiOf94lo90a6+rVVAz/nyzbEycfyZ4WxgOvwAkcapife
+	 QUeQ4HX6+UL1SI1hNotKd/GqaQqXZEw0KVcLFhouUmD4MZiHsaS9T+ASgqN6C97Dczg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379515;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379518;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=UNFg4FmsAokHx6gPLYMUHmm3Q+ty8mXb2uehC7EoEDM=;
-	b=KNPpqNyWXYLOROAovrKSUwDHrhf7MUuf8rwFJZw8Ck0JEV5IEky8f5vijUHwxl7CjGIw
-	 LARMSmCCqrPoNF8niWjt7ZdDyx+bnuitqh7L00O80BXVhsqbf9R5jYDnOphMOqUGoCgac
-	 NONXS1x/aEBIxYHztegq+qdHzNWKNE/NGqSleLX0S2a2NFKY804fyo9Gw7lEu922PmnDH
-	 oyso9zZn/4NKA8CgolWRqW8/2Bmu87Elu1uQEMxJdj/boyZzONL42V0Lw+XqwnvsB8KtG
-	 jZ0vyPuXYijj7O0KPthuYh43ItlnULRHAnVuyv+UMWu461fH9mK8b6vE3G70QQnUDnA==
+	bh=Czvcq02l7V8IXxPRKy2tuOrSZ8/PIqCKRoPCVhqHqHQ=;
+	b=uV9cFqgc3Q4j4q/74axyTGStKJg77fOcp8iXzuG3LuW57LaNXySihup2CIzZby/Z68fR
+	 DLOoT2FZvHRrroWspqwhvNlBtycbt+fR3RQvot37wcgDlMbgD8YypIaw9U8ynYDE5oaON
+	 VTzut6rXoG/AUAFlon9KgU+hQO5+NlKlF2YlFlwK4z7hdKcxzFN87Z2yuwQzYzQ0VOxrQ
+	 gvBXR6sEFIL77v4lsLnsE09fJpxucLQb5kMdl4dTx/SLCQ2QTO7nO6jbtBiL5yj7o762q
+	 iCf5WWy0kJr+wtifCh4NdflqLar7EQQyx7CsF5iDI5oXDOSLiglkAmlL7GRgpvZzdLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WeX2qRaX;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Iu0GSbv1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94576606A322;
-	Fri,  4 Dec 2026 10:18:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9095606A322;
+	Fri,  4 Dec 2026 10:18:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WeX2qRaX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CE4F1F000C2;
-	Fri,  4 Dec 2026 10:18:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Iu0GSbv1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E3CB1F00897;
+	Fri,  4 Dec 2026 10:18:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379515;
-	bh=UNFg4FmsAokHx6gPLYMUHmm3Q+ty8mXb2uehC7EoEDM=;
+	s=korg; t=1796379517;
+	bh=Czvcq02l7V8IXxPRKy2tuOrSZ8/PIqCKRoPCVhqHqHQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WeX2qRaXDny1ORARdvwlw6Ut8PbtAY0bGCY6Zumpp8logAXNHxJSZHY6kbGgBI0c7
-	 b+A2ZtsLeMFT76Q5kKqro5l9Ro+jAjS6ZPBL8PGuAiCdvQJqb4B5H/j5aYcm2W5+s3
-	 +5TByRjbyfXle8RBhIM2E4BctnPbENEoshc6unBk=
+	b=Iu0GSbv1Ac12hP6lAQ1oaT/Bh2sJKtq/DLN8Ns5ScTISmJeOvjXkki08VlZ9qoalr
+	 /Hqglu3ANm1Do9XmrYe4xotbxqUbvJzcyi92zOOzx4cJEuhyBxavqG+1r4dhyWk+AW
+	 /MJGPpcsrODCCIGgeXV9tvoH/KX/Zxf015j1sWwU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Ubisectech Sirius <bugreport@ubisectech.com>,
 	Jens Axboe <axboe@kernel.dk>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0025/1167] io_uring/sqpoll: use the correct check for pending task_work
-Date: Fri,  4 Dec 2026 18:50:52 +0900
-Message-ID: <20261204100702.701037589@linuxfoundation.org>
+Subject: [PATCH 6.6 0026/1167] io_uring/sqpoll: early exit thread if task_context wasnt allocated
+Date: Fri,  4 Dec 2026 18:50:53 +0900
+Message-ID: <20261204100702.726438190@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,48 +70,47 @@ Content-Transfer-Encoding: 8bit
 
 From: Jens Axboe <axboe@kernel.dk>
 
-Commit c8d8fc3b2d9d4c81e3d3b23eca504ad713a91219 upstream.
+Commit 1251d2025c3e1bcf1f17ec0f3c0dfae5e5bbb146 upstream.
 
-A previous commit moved to using just the private task_work list for
-SQPOLL, but it neglected to update the check for whether we have
-pending task_work. Normally this is fine as we'll attempt to run it
-unconditionally, but if we race with going to sleep AND task_work
-being added, then we certainly need the right check here.
+Ideally we'd want to simply kill the task rather than wake it, but for
+now let's just add a startup check that causes the thread to exit.
+This can only happen if io_uring_alloc_task_context() fails, which
+generally requires fault injection.
 
+Reported-by: Ubisectech Sirius <bugreport@ubisectech.com>
 Fixes: af5d68f8892f ("io_uring/sqpoll: manage task_work privately")
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+[axboe: 6.6 has no sqd->exited, the thread drops its sqd reference with
+io_sq_data_release() on exit, so put err_out before that]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- io_uring/sqpoll.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ io_uring/sqpoll.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/io_uring/sqpoll.c b/io_uring/sqpoll.c
-index 716cb3cc7e2c0..ecd336c373b15 100644
+index ecd336c373b15..3849252f61351 100644
 --- a/io_uring/sqpoll.c
 +++ b/io_uring/sqpoll.c
-@@ -261,6 +261,13 @@ static unsigned int io_sq_tw(struct llist_node **retry_list, int max_entries)
- 	return count;
+@@ -277,6 +277,10 @@ static int io_sq_thread(void *data)
+ 	char buf[TASK_COMM_LEN];
+ 	DEFINE_WAIT(wait);
+ 
++	/* offload context creation failed, just exit */
++	if (!current->io_uring)
++		goto err_out;
++
+ 	snprintf(buf, sizeof(buf), "iou-sqp-%d", sqd->task_pid);
+ 	set_task_comm(current, buf);
+ 
+@@ -393,7 +397,7 @@ static int io_sq_thread(void *data)
+ 		atomic_or(IORING_SQ_NEED_WAKEUP, &ctx->rings->sq_flags);
+ 	io_run_task_work();
+ 	mutex_unlock(&sqd->lock);
+-
++err_out:
+ 	io_sq_data_release(sqd);
+ 	do_exit(0);
  }
- 
-+static bool io_sq_tw_pending(struct llist_node *retry_list)
-+{
-+	struct io_uring_task *tctx = current->io_uring;
-+
-+	return retry_list || !llist_empty(&tctx->task_list);
-+}
-+
- static int io_sq_thread(void *data)
- {
- 	struct llist_node *retry_list = NULL;
-@@ -324,7 +331,7 @@ static int io_sq_thread(void *data)
- 		}
- 
- 		prepare_to_wait(&sqd->wait, &wait, TASK_INTERRUPTIBLE);
--		if (!io_sqd_events_pending(sqd) && !task_work_pending(current)) {
-+		if (!io_sqd_events_pending(sqd) && !io_sq_tw_pending(retry_list)) {
- 			bool needs_sched = true;
- 
- 			list_for_each_entry(ctx, &sqd->ctx_list, sqd_list) {
 -- 
 2.53.0
 
