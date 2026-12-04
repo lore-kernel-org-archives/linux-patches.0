@@ -1,59 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379786;
-	b=q2M4cbNoMRT6QWo1Jjc/fXzblu116p+r2LlgId3F67yPJrhDGHxOnAsJLE6eFnfGYBi6
-	 S5u7ChFprMD7MwiFBFZsFYG//OAA3uzpe98LPnSWRgDq2iUIXeBlm2o/I2CDOUu7Q/TTL
-	 C2aD8frecle/xmr/NLgWKecgkeajP1FVvnZMeMxnJ/xmDe3PQSYofRRZMR9Y7CW9hKETK
-	 ZSeANofposSWMnwlAPFHFDsnCutBWlU66bHqXh4GhWEPmeu1IPDmG8xcy7AOHfGdNEWvp
-	 ufpgWB94ONxpY3CjaZm4JXOoLaT/zD5hyZn0srD7WC2Gm+5ZKhtAU7T3eshB488jc9A==
+	t=1796379788;
+	b=b6mSnBi8pso2jzxwS8RscHLHovliAjHh8bWTjM9gygPBci3qq8PQXdStSsZSd4xvaO40
+	 5kXG7Ymzs1jokdXXOKpxyZybyYaVTXLNtjf5JiSvWLgD6jy84lrvS1DdOldOGUKCrykuS
+	 5rEZuoLDW91ykGAdUB3CyQJlq/LvJXDznrBEfjDOLe5dzH0z1EyHehf1M8RcR74T6VGMf
+	 E0k1BU52CFZTs5AR/NdtG/mFlR8U3EUKnjh4lFfDk2UaZpOORBx30t6ThHN5nbNx5x3Wm
+	 BibOX0p8HWL1V0+qJP+9RefDGPbzQM+w2UTLeMllbYlvFIlN9NfTTeEtz45LV9viePg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379786;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379788;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=UENbwJeqNmmys9ofSQGprFhNgf277rPJ/aIBBIq8w8w=;
-	b=3YXt8WWc4UcFlTNjUQTs5Rxopz2wgQzY6Obces56hTHq45VW3w2SG+w9FnGgvClznuHS
-	 Kfu1ahBnBnJbBlnG57L3hVNBM3LCyE+ZA47jgBICqc/2gdRIufk/n0z0cZZRTZJ40KaER
-	 4sz3GeWf/8cjXDJjKgfyN2CsnYdCVpeUPDgazxh3qGNBJmsd7S+Od1Ye0KkDTQcBZFDt1
-	 HWl8y4wpRqIbh5dmVvc5KSmvuG/EaMZ4pzpoVfDhA8N9Ip5JfxjFxAXfdPnlroqA3scmI
-	 tGTetTGxyLjSDH9cv8HFsI90jrP6q4OzKcKXTSTOBAps2oZ6gRok9/1Yo0zfwCjNsdw==
+	bh=ljqo4HvLoGT7b+SPklYCPGmPm7W1gMrGzSZVZDrV9u8=;
+	b=U6Th9Pt6PXiWtnozkBULjVK1HvG9Xms1ADRCiYPytmrkDy93B6q11s1xRa/e+HEtj9AH
+	 zJ75RRokdIVxLkhGxJlpLxaO6P2T93dvJ66cUtxlTxBcjI7Lu3WwtEbTPgpIgvKOMvEcr
+	 ETXBFevGZs+FT+HMR5/pKVsYzCS4/1vQTU7tKEwboWs7RX3HL0uxiuZNe8qHTFNfFb0md
+	 nsqGm7mrm4Gv1x5ZqV6F6UEbEQ7r2U81GynXo0Fu6rvdaB7DiSCGiG4t3YK4TSh2TSRmZ
+	 0/iAP9eBfMT2OHKAJjSnbBiVI3JGLL6TH2KDQ4ky2zcZ7pwoABA69Rcqy7eX929N+Tw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nBmcdbip;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ibhu5mPh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BBEC606A322;
-	Fri,  4 Dec 2026 10:23:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFAB1606A322;
+	Fri,  4 Dec 2026 10:23:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nBmcdbip
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA0411F000C2;
-	Fri,  4 Dec 2026 10:23:05 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ibhu5mPh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E3131F000C2;
+	Fri,  4 Dec 2026 10:23:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379786;
-	bh=UENbwJeqNmmys9ofSQGprFhNgf277rPJ/aIBBIq8w8w=;
+	s=korg; t=1796379788;
+	bh=ljqo4HvLoGT7b+SPklYCPGmPm7W1gMrGzSZVZDrV9u8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nBmcdbipeuQIdO09MNfMK/7oKH9CKPs5vFTvWCvCsmnUbHncHRbwd/LqgTFdc9Xnf
-	 Br06cp6Musrexp5isHhb4dVL5q9H3H4P8DsAbVuy1riTPNWaSXCZTRhj23yGTeGGmL
-	 ePklQi7UACyDXyRkPJq6DIhn8J0U8c4PwiH0oQgQ=
+	b=Ibhu5mPh+Kr5bAPrvDSq/8Bk8/jOY7Qw5IF7FYnChyQEUM0jCPvHwGr6uZPw+HjmS
+	 gBz0sXgJL/uvMb5aojGjMdOaas/bzRkh3QCju9YH2hxnxZfx8Y5MefMed/Y9iqBtus
+	 1La3H3pMQne37GDJBIOlRuQeRfunYPHyuGbqdMS8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Zhiguo Jiang <justinjiang@vivo.com>,
-	Frank van der Linden <fvdl@google.com>,
-	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
-	Brendan Jackman <jackmanb@google.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Hocko <mhocko@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Zi Yan <ziy@nvidia.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
+	Yingjie Wang <x-professor@outlook.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 042/555] mm/page_alloc: dont increase highatomic reserve after pcp alloc
-Date: Fri,  4 Dec 2026 19:01:25 +0900
-Message-ID: <20261204100607.572350472@linuxfoundation.org>
+Subject: [PATCH 6.12 060/555] tcp: free saved_syn after an RCU grace period
+Date: Fri,  4 Dec 2026 19:01:43 +0900
+Message-ID: <20261204100608.980044558@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -75,128 +70,164 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Frank van der Linden <fvdl@google.com>
+From: Yingjie Wang <x-professor@outlook.com>
 
-[ Upstream commit b480cbb071020bd590a0dc0166635b448e9fc46b ]
+[ Upstream commit 2b9fd1a0abf0c1c7200be7a33cfeeca1c68089b6 ]
 
-Higher order GFP_ATOMIC allocations can be served through a PCP list with
-ALLOC_HIGHATOMIC set.  Such an allocation can e.g.  happen if a zone is
-between the low and min watermarks, and get_page_from_freelist is retried
-after the alloc_flags are relaxed.
+tcp_reqsk_record_syn() allocates saved_syn separately from its request
+socket. bpf_sock_ops_get_syn() can load that pointer while processing a
+retransmitted SYN under RCU.
 
-The call to reserve_highatomic_pageblock() after such a PCP allocation
-will result in an increase every single time: the page from the
-(unmovable) PCP list will never have migrate type MIGRATE_HIGHATOMIC,
-since MIGRATE_HIGHATOMIC pages do not appear on the unmovable PCP list.
-So a new pageblock is converted to MIGRATE_HIGHATOMIC.
+There are two ownership transfers which can let another CPU reclaim the
+allocation while such a reader is still using it.
 
-Eventually that leads to the maximum of 1% of the zone being used up by
-(often mostly free) MIGRATE_HIGHATOMIC pageblocks, for no good reason.
-Since this space is not available for normal allocations, this wastes
-memory and will push things in to reclaim too soon.
+First, tcp_move_syn() transfers req->saved_syn to a newly created child
+socket. The child can be closed and tcp_saved_syn_free() can reclaim the
+allocation before a reader of the old request finishes.
 
-This was observed on a system that ran a test with bursts of memory
-activity, paired with GFP_ATOMIC SLUB activity.  These would lead to a new
-slab being allocated with GFP_ATOMIC, sometimes hitting the
-get_page_from_freelist retry path by being below the low watermark.  While
-the frequency of those allocations was low, it kept adding up over time,
-and the number of MIGRATE_ATOMIC pageblocks kept increasing.
+Second, inet_reqsk_clone() shallow-copies request_sock during request
+migration. After reqsk_migrate_reset() clears the old request pointer, the
+migrated clone owns it. However, a reader which already loaded the pointer
+from the old request can still be using it when the clone is released.
 
-If a higher order atomic allocation can be served by the unmovable PCP
-list, there is probably no need yet to extend the reserves.  So, move the
-check and possible extension of the highatomic reserves to the buddy case
-only, and do not refill the PCP list for ALLOC_HIGHATOMIC if it's empty.
-This way, the PCP list is tried for ALLOC_HIGHATOMIC for a fast atomic
-allocation.  But it will immediately fall back to rmqueue_buddy() if it's
-empty.  In rmqueue_buddy(), the MIGRATE_HIGHATOMIC buddy lists are tried
-first (as before), and the reserves are extended only if that fails.
+I found this through LLM-assisted concurrency fuzzing.
 
-With this change, the test was stable.  Highatomic reserves were built up,
-but to a normal level.  No highatomic failures were seen.
+Mark the request-socket saved_syn pointer as RCU protected and use RCU
+accessors for its reads and updates. Keep the full-socket pointer plain
+because all of its accesses hold the socket lock. Embed an rcu_head in
+struct saved_syn and use kfree_rcu() in both teardown paths. This lets a
+request-side reader which loaded the object before an ownership transfer
+finish.
 
-This is similar to the patch proposed in [1] by Zhiguo Jiang, but
-re-arranged a bit.
+This follows commit e3f33b0a1d89 ("ipv4: free inet_opt and ireq_opt
+after an RCU grace period"), which fixed the same ownership-transfer
+pattern for IPv4 options.
 
-Link: https://lkml.kernel.org/r/20260320173426.1831267-1-fvdl@google.com
-Link: https://lore.kernel.org/all/20231122013925.1507-1-justinjiang@vivo.com/ [1]
-Fixes: 44042b449872 ("mm/page_alloc: allow high-order pages to be stored on the per-cpu lists")
-Signed-off-by: Zhiguo Jiang <justinjiang@vivo.com>
-Signed-off-by: Frank van der Linden <fvdl@google.com>
-Reviewed-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
-Cc: Brendan Jackman <jackmanb@google.com>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Michal Hocko <mhocko@kernel.org>
-Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: Zhiguo Jiang <justinjiang@vivo.com>
-Cc: Zi Yan <ziy@nvidia.com>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+The issue was confirmed with KASAN on v7.3-16007-g36aad21d50d1 using
+temporary kernel instrumentation to widen the reader and request-migration
+window. KASAN reported a slab-use-after-free read in
+bpf_sock_ops_get_syn(), with the allocation freed by __reqsk_free() from
+reqsk_timer_handler(). The same explicit migration test completed without
+a report with deferred reclamation. A patched kernel without the delay
+instrumentation also completed a successful migration and seven saved-SYN
+reads without a KASAN report.
+
+Fixes: 0813a841566f ("bpf: tcp: Allow bpf prog to write and parse TCP header option")
+Fixes: c905dee62232 ("tcp: Migrate TCP_NEW_SYN_RECV requests at retransmitting SYN+ACKs.")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yingjie Wang <x-professor@outlook.com>
+Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
+Reviewed-by: Eric Dumazet <edumazet@kernel.org>
+Link: https://patch.msgid.link/38fa9f2cc476502e9b1c1fef09ebba1df5dd5901.1793795528.git.x-professor@outlook.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- mm/page_alloc.c | 30 +++++++++++++++++++++++-------
- 1 file changed, 23 insertions(+), 7 deletions(-)
+ include/linux/tcp.h             | 6 +++---
+ include/net/request_sock.h      | 3 ++-
+ net/core/filter.c               | 2 +-
+ net/ipv4/inet_connection_sock.c | 6 +++---
+ net/ipv4/tcp_input.c            | 2 +-
+ 5 files changed, 10 insertions(+), 9 deletions(-)
 
-diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index dc4b0d58c4d0d..a3d0281897035 100644
---- a/mm/page_alloc.c
-+++ b/mm/page_alloc.c
-@@ -241,6 +241,8 @@ unsigned int pageblock_order __read_mostly;
+diff --git a/include/linux/tcp.h b/include/linux/tcp.h
+index ea54a107f307c..7272cb37b5be9 100644
+--- a/include/linux/tcp.h
++++ b/include/linux/tcp.h
+@@ -579,13 +579,13 @@ static inline void fastopen_queue_tune(struct sock *sk, int backlog)
+ static inline void tcp_move_syn(struct tcp_sock *tp,
+ 				struct request_sock *req)
+ {
+-	tp->saved_syn = req->saved_syn;
+-	req->saved_syn = NULL;
++	tp->saved_syn = unrcu_pointer(req->saved_syn);
++	RCU_INIT_POINTER(req->saved_syn, NULL);
+ }
  
- static void __free_pages_ok(struct page *page, unsigned int order,
- 			    fpi_t fpi_flags);
-+static void reserve_highatomic_pageblock(struct page *page, int order,
-+					 struct zone *zone);
+ static inline void tcp_saved_syn_free(struct tcp_sock *tp)
+ {
+-	kfree(tp->saved_syn);
++	kfree_rcu(tp->saved_syn, rcu);
+ 	tp->saved_syn = NULL;
+ }
  
- /*
-  * results with 256, 32 in the lowmem_reserve sysctl:
-@@ -3014,6 +3016,13 @@ struct page *rmqueue_buddy(struct zone *preferred_zone, struct zone *zone,
- 		spin_unlock_irqrestore(&zone->lock, flags);
- 	} while (check_new_pages(page, order));
+diff --git a/include/net/request_sock.h b/include/net/request_sock.h
+index 49e69b681ad10..ccdbce49f8897 100644
+--- a/include/net/request_sock.h
++++ b/include/net/request_sock.h
+@@ -44,6 +44,7 @@ struct request_sock_ops {
+ int inet_rtx_syn_ack(const struct sock *parent, struct request_sock *req);
  
-+	/*
-+	 * If this is a high-order atomic allocation then check
-+	 * if the pageblock should be reserved for the future
-+	 */
-+	if (unlikely(alloc_flags & ALLOC_HIGHATOMIC))
-+		reserve_highatomic_pageblock(page, order, zone);
-+
- 	__count_zid_vm_events(PGALLOC, page_zonenum(page), 1 << order);
- 	zone_statistics(preferred_zone, zone, 1);
+ struct saved_syn {
++	struct rcu_head rcu;
+ 	u32 mac_hdrlen;
+ 	u32 network_hdrlen;
+ 	u32 tcp_hdrlen;
+@@ -73,7 +74,7 @@ struct request_sock {
+ 	struct timer_list		rsk_timer;
+ 	const struct request_sock_ops	*rsk_ops;
+ 	struct sock			*sk;
+-	struct saved_syn		*saved_syn;
++	struct saved_syn __rcu		*saved_syn;
+ 	u32				secid;
+ 	u32				peer_secid;
+ 	u32				timeout;
+diff --git a/net/core/filter.c b/net/core/filter.c
+index 3b8ea2ba5c312..22ea8540f3114 100644
+--- a/net/core/filter.c
++++ b/net/core/filter.c
+@@ -5868,7 +5868,7 @@ static int bpf_sock_ops_get_syn(struct bpf_sock_ops_kern *bpf_sock,
+ 			 * not be available.  It has to resort to
+ 			 * saved_syn (if it is saved).
+ 			 */
+-			saved_syn = inet_reqsk(sk)->saved_syn;
++			saved_syn = rcu_dereference(inet_reqsk(sk)->saved_syn);
+ 		else
+ 			saved_syn = tcp_sk(sk)->saved_syn;
  
-@@ -3085,6 +3094,20 @@ struct page *__rmqueue_pcplist(struct zone *zone, unsigned int order,
- 			int batch = nr_pcp_alloc(pcp, zone, order);
- 			int alloced;
+diff --git a/net/ipv4/inet_connection_sock.c b/net/ipv4/inet_connection_sock.c
+index 71105b155f1d9..616df49bbde0d 100644
+--- a/net/ipv4/inet_connection_sock.c
++++ b/net/ipv4/inet_connection_sock.c
+@@ -920,7 +920,7 @@ reqsk_alloc_noprof(const struct request_sock_ops *ops, struct sock *sk_listener,
+ 	req_to_sk(req)->sk_prot = sk_listener->sk_prot;
+ 	sk_node_init(&req_to_sk(req)->sk_node);
+ 	sk_tx_queue_clear(req_to_sk(req));
+-	req->saved_syn = NULL;
++	RCU_INIT_POINTER(req->saved_syn, NULL);
+ 	req->syncookie = 0;
+ 	req->timeout = 0;
+ 	req->num_timeout = 0;
+@@ -962,7 +962,7 @@ void __reqsk_free(struct request_sock *req)
+ 	req->rsk_ops->destructor(req);
+ 	if (req->rsk_listener)
+ 		sock_put(req->rsk_listener);
+-	kfree(req->saved_syn);
++	kfree_rcu(unrcu_pointer(req->saved_syn), rcu);
+ 	kmem_cache_free(req->rsk_ops->slab, req);
+ }
+ EXPORT_SYMBOL_GPL(__reqsk_free);
+@@ -1034,7 +1034,7 @@ static void reqsk_queue_migrated(struct request_sock_queue *queue,
  
-+			/*
-+			 * Don't refill the list for a higher order atomic
-+			 * allocation under memory pressure, as this would
-+			 * not build up any HIGHATOMIC reserves, which
-+			 * might be needed soon.
-+			 *
-+			 * Instead, direct it towards the reserves by
-+			 * returning NULL, which will make the caller fall
-+			 * back to rmqueue_buddy. This will try to use the
-+			 * reserves first and grow them if needed.
-+			 */
-+			if (alloc_flags & ALLOC_HIGHATOMIC)
-+				return NULL;
-+
- 			alloced = rmqueue_bulk(zone, order,
- 					batch, list,
- 					migratetype, alloc_flags);
-@@ -3569,13 +3592,6 @@ get_page_from_freelist(gfp_t gfp_mask, unsigned int order, int alloc_flags,
- 		if (page) {
- 			prep_new_page(page, order, gfp_mask, alloc_flags);
- 
--			/*
--			 * If this is a high-order atomic allocation then check
--			 * if the pageblock should be reserved for the future
--			 */
--			if (unlikely(alloc_flags & ALLOC_HIGHATOMIC))
--				reserve_highatomic_pageblock(page, order, zone);
--
- 			return page;
- 		} else {
- 			if (cond_accept_memory(zone, order))
+ static void reqsk_migrate_reset(struct request_sock *req)
+ {
+-	req->saved_syn = NULL;
++	RCU_INIT_POINTER(req->saved_syn, NULL);
+ #if IS_ENABLED(CONFIG_IPV6)
+ 	inet_rsk(req)->ipv6_opt = NULL;
+ 	inet_rsk(req)->pktopts = NULL;
+diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
+index 7784ef49037ba..1674d10a0c6a7 100644
+--- a/net/ipv4/tcp_input.c
++++ b/net/ipv4/tcp_input.c
+@@ -7219,7 +7219,7 @@ static void tcp_reqsk_record_syn(const struct sock *sk,
+ 			saved_syn->network_hdrlen = skb_network_header_len(skb);
+ 			saved_syn->tcp_hdrlen = tcp_hdrlen(skb);
+ 			memcpy(saved_syn->data, base, len);
+-			req->saved_syn = saved_syn;
++			RCU_INIT_POINTER(req->saved_syn, saved_syn);
+ 		}
+ 	}
+ }
 -- 
 2.53.0
 
