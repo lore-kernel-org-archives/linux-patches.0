@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380795;
-	b=XJ+3Fk52AozoylVXAt4wLU1LvnsTrbNPY80gOpJ06Hu0Xk0t+c5NrOH2b7yRzH5Qly0S
-	 6trbOG2uP+C8bh5qX3YJmSeoeBU6h5hPNxbvYEaZf1H5SrOJNz7RVteeJn44yvCi01989
-	 5MOmv9paT1A1NrSE7xa8UyNkoUe0J8Xgec8GDUXG4xHNL7ma+xfyLYc13aUBkkGmheUGK
-	 lUJ0DVn1b1lX8qy/4TYqGjrIGIjmAg75oNuadm5hlRzIvPaYp/O7KO+PJx4oeA798632y
-	 f8/EAY3KVpBsKRwZxVDfoUrAkmH+QqjS4BXp6sld+YZjz2Jy2CxOIvdo24XPM2VmPag==
+	t=1796380797;
+	b=YPN3ndlqIWdUMzZy1bXeq4k1fIQnAiX5dvzrBdl+i9Y9Yrq2xqQWYvbK1/qNlAyxZQKT
+	 fVQeTfi5YnycCWh9AeqEZEy3aHkd39qYULE9dUlR4lj/T2QKr16wFYUIvkPYW8ju7E867
+	 Ohg+Mp0rt1ToZ69fHywQGqPt1a2MNYiW//RnSUxvNnyPk9coO/skp0w6krAlRvz7ZMrxg
+	 l26lo2DxrMfujXcE5A9odQU6SDM7xR6DrNW66iZbzSwBXnAudYLDtWJb0jVf+ANJo0Owz
+	 x4e0a17Hh2rzUEOuXQIdkR6kqIP3wJiE9lgFD0svwntpn5ZGRkhThg0QI9Ua+Qwnu/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380795;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380797;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=EHTDloIGHGzcuN612p2RsFdrHnftDojKHIphZQH26gY=;
-	b=cPc7NUWPfN7fPD67iZdlX57UBvl+Pva1a5WJnX1XbX9UGFYl04oYBYWvDf48VAVUxn4F
-	 Kl/J3BXFfljdevQBp4fx5oNcsgbeYDlRQa7Eq1S+ABmkqevsafRzm1/HTWUnVwFtFKsTd
-	 1tHEIDvTPVlpzcNd+z4n5iZ73sHwMgWuKtqW3GhQgb2N/WGycdhYfT3Sth8SYLR4hSMFY
-	 tSZ03h70mFuVQOTLpgJOv+yzzp4HcA1KhV1d/S+Ij03t0bpWg7oMuqBQyNJmHkZUVsbZ6
-	 hJVjP/AKB2p2xiscZUZUEgI62xa4ZgJRC0G4XUXXccjnz+WTj6GMbfOFfJM8AP/fiUQ==
+	bh=YpyM6/5aJfwbO0Ppg3reJc5OZWadRC6aTgWb2gTqe8o=;
+	b=CaR5Rs1DgONtg2leTTyC2R4ZxY39iJhrb3ULnfxOxPi0N+v7ccY40rr4dztXVK87XOYY
+	 sg3NiCMixW0VzjZbb8/ktS9lY6Rte6tN2GhS40eA1Og7EwTiTM10uO6wSWqiwywvPavNV
+	 Qrs893t515qzO+SFuU3nF5PQvErQWm0tumvVNKTEN/6QXwiIHT0S06qF7Dxi9iN8xiGRR
+	 CoiAlz+jmfWCT8YlhpCgJILN8ydQWA7SYqEYt0P8IZfaeksiTjyhd5FgBSoodtnWZvOGV
+	 G5SWUQGglCSMYp1ogLctbdMpiZyZRFzKi8vt+/c/urgq3Uln+OAXuEmOsImsyoBoPZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="pH4w1p/o";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="PBtj/EDX";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFAE4606A322;
-	Fri,  4 Dec 2026 10:39:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 465CB606A322;
+	Fri,  4 Dec 2026 10:39:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pH4w1p/o
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6CB811F000C2;
-	Fri,  4 Dec 2026 10:39:54 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PBtj/EDX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B1C621F000C2;
+	Fri,  4 Dec 2026 10:39:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380794;
-	bh=EHTDloIGHGzcuN612p2RsFdrHnftDojKHIphZQH26gY=;
+	s=korg; t=1796380797;
+	bh=YpyM6/5aJfwbO0Ppg3reJc5OZWadRC6aTgWb2gTqe8o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=pH4w1p/o7eATquDtwQQAHuDo6a8QKdyJDyMld05Z7cztAdlulov4SXo8K31abilRH
-	 S7SCYqUeLX3Bw+0RiRFFrZKZpIThYiyOhJazRH6E0kzB8ZfkEl+aoiY2b25Jd6dvu5
-	 Se7n5ho5NLZgVhYgtEjXHbMlmK1kaGqe/yPnc+kA=
+	b=PBtj/EDXAFiTGCg+Wa4/hsU64/Inzwt73o5L8Wwmv99QDtkjJEzShcOZ8Lymy8m+h
+	 +l5KHKcwbR2tjavu6o1SWMBQHDTql99mIT+joXUHmkusnw0eRdqjSjfpdqStNJA06W
+	 zXUH9W4tPRCXbxtkeI7hUvEs17ilVaZt+u8WG3kQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ye Weihua <yeweihua4@huawei.com>,
+	Frank Slotta <frank.slotta@posteo.de>,
+	"Geoffrey D. Bennett" <g@b4.vu>,
 	Takashi Iwai <tiwai@suse.de>
-Subject: [PATCH 7.3 426/742] ALSA: pcm: oss: Restore params flag after failed reconfiguration
-Date: Fri,  4 Dec 2026 19:04:50 +0900
-Message-ID: <20261204100646.421898251@linuxfoundation.org>
+Subject: [PATCH 7.3 427/742] ALSA: usb-audio: Add always_set_rate quirk for Yamaha MODX M
+Date: Fri,  4 Dec 2026 19:04:51 +0900
+Message-ID: <20261204100646.448958918@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -67,47 +68,49 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ye Weihua <yeweihua4@huawei.com>
+From: Geoffrey D. Bennett <g@b4.vu>
 
-commit bc3d6817c5325e76578cdd75e9c08bdadc5f73c4 upstream.
+commit dd763c9a7d8ccd6b281e565187017fe619491d49 upstream.
 
-snd_pcm_runtime_buffer_set_silence() may fail with -EBUSY when a
-concurrent PCM transfer is accessing the buffer.  The error path
-releases runtime->oss.buffer and clears the plugins, but leaves
-runtime->oss.params cleared as well.  A subsequent small read/write
-then skips the reconfiguration and dereferences the released buffer:
+The Yamaha MODX M uses a different USB ID for each combination of its
+audio mode and MIDI version settings:
 
-  Unable to handle kernel NULL pointer dereference at virtual address
-  0000000000000000
-  pc : __arch_copy_from_user+0x78/0x23c
-  lr : snd_pcm_oss_write+0x10c/0x340 [snd_pcm_oss]
+  0499:1772  2 stereo, 44.1-96 kHz, MIDI 1.0
+  0499:1763  2 stereo, 44.1-96 kHz, MIDI 2.0
+  0499:1773  5 stereo, 44.1 kHz, MIDI 1.0
+  0499:1764  5 stereo, 44.1 kHz, MIDI 2.0
 
-Restore runtime->oss.params on the error path so that the next OSS
-operation reconfigures and reallocates the buffer.
+With 0499:1773 and 0499:1764 playback is silent. With the
+always_set_rate quirk flag set for them it plays. 0499:1772 and
+0499:1763 play without it.
 
-Fixes: 47c27c9c9c72 ("ALSA: pcm: Improve the fix for race of buffer access at PCM OSS layer")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ye Weihua <yeweihua4@huawei.com>
-Link: https://patch.msgid.link/20261116064850.3540576-1-yeweihua4@huawei.com
+Tested on a MODX M6 with the quirk_flags module parameter set to
+0499:1773:always_set_rate and to 0499:1764:always_set_rate.
+
+Reported-by: Frank Slotta <frank.slotta@posteo.de>
+Closes: https://linuxmusicians.com/viewtopic.php?p=186121
+Cc: <stable@vger.kernel.org> # 7.3.x
+Tested-by: Frank Slotta <frank.slotta@posteo.de>
+Signed-off-by: Geoffrey D. Bennett <g@b4.vu>
+Link: https://patch.msgid.link/avnJGI3L/sf7KQCi@m.b4.vu
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- sound/core/oss/pcm_oss.c |    4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ sound/usb/quirks.c |    4 ++++
+ 1 file changed, 4 insertions(+)
 
---- a/sound/core/oss/pcm_oss.c
-+++ b/sound/core/oss/pcm_oss.c
-@@ -1084,8 +1084,10 @@ static int snd_pcm_oss_change_params_loc
- 
- 	err = 0;
- failure:
--	if (err)
-+	if (err) {
-+		runtime->oss.params = 1;
- 		snd_pcm_oss_release_buffers(substream);
-+	}
- 	kfree(sw_params);
- 	kfree(params);
- 	kfree(sparams);
+--- a/sound/usb/quirks.c
++++ b/sound/usb/quirks.c
+@@ -2297,6 +2297,10 @@ static const struct usb_audio_quirk_flag
+ 		   QUIRK_FLAG_GENERIC_IMPLICIT_FB),
+ 	DEVICE_FLG(0x0499, 0x1509, /* Steinberg UR22 */
+ 		   QUIRK_FLAG_GENERIC_IMPLICIT_FB),
++	DEVICE_FLG(0x0499, 0x1764, /* Yamaha MODX M, 5 stereo, MIDI 2.0 */
++		   QUIRK_FLAG_ALWAYS_SET_RATE),
++	DEVICE_FLG(0x0499, 0x1773, /* Yamaha MODX M, 5 stereo, MIDI 1.0 */
++		   QUIRK_FLAG_ALWAYS_SET_RATE),
+ 	DEVICE_FLG(0x0499, 0x3108, /* Yamaha YIT-W12TX */
+ 		   QUIRK_FLAG_GET_SAMPLE_RATE),
+ 	DEVICE_FLG(0x04d8, 0xfeea, /* Benchmark DAC1 Pre */
 
 
