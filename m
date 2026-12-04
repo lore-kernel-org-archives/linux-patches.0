@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389292;
-	b=qJarvUGUtI+1oIZPtFLi5Yw0DpZeCWphElWuySvypAhvUSdXVSTC3AbZSjoThQsdLkda
-	 oNnHoTFJi39otPvUXm9zXFd8Y9nH/AhnJEPsSFX0NplLl08UbLF26KlzH6mr2UjXysBml
-	 ybl0JSzAa2ouNdrNirxWQ6a+RE4rEc6Yf7DxArpwRZ0jPoERQArI0+clwSQCORbF+SjFP
-	 H+oGjUOanfEEKC1fBe4pzrWDgdix5iQe48/yUkkcFzulkFphN78lI4WgfVRvfg8Pb5fHc
-	 jSfKJPH/1uzhHZdtTDpcNZl/cgQkS9TpTh3bj2fIsndYc6i1/dVWGGOyWay7HZ0yGGQ==
+	t=1796389295;
+	b=o9Ht3VLBAPeCJe4Hlga93Q68t1zlBDmyshfhpYZXkI7CzVtRbDcS18rnsRhkdoJzX7Bc
+	 5kAbxjrWm34LAuKAz3cAWhuEFo3Jkd5vXyFE0YD7I1f/ntzmhemLHeRWN9R969gPK4JFM
+	 dYaW76Ar83FpSHZ+ve138U+pAF6gGOTocA65+1UfEIYSCxXzessvD/LPzTr3OdGjeq6Fo
+	 Td1fGf8uTaaR3GjZM09Vl0jYphoaJoPNNB8/RzLrHiOVxF+opnJa9e9o9UZ5FBOoUfXYT
+	 zdxUwlpXhHw+Xzg4bJ+3vk1UjgpN5V+o4b/ICsH3zFkecoQKE0g/+Uti2ZDF/R3s8kg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389292;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389295;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=pp6o6+MdMPtCDvCZqpaUUgYWhBS6ffck4ziG2dkVOgA=;
-	b=1c/zlv5xu1B3lkwsliNan5oiSJ8b8aqmtHUm4c0qYt7KsKJGW5qXNSjCJEcVUVVT0yEO
-	 lI5T+xEuQ8mL3fzNdIpPtAYjRENXCPe0HSOgwyaxF7zLYFW3z/C0vWcGiVhmBJaZnxU6j
-	 O2p4uo+f+y94t9LeO6BX4nJmO7nimdMkIFiAtgCmQriIuSiBz7EcPPSoJvDCgrtHhcdvh
-	 tLvnTrn71ezQJapLKgLrSZLC2bLBI7BfcXW5t/+L61MrfLvZz/neuGdF5LHz01K+0b9Xv
-	 LqLjPxqIsulK9BvSbUWWzc5WwPVHdkdBd1S6Hd5DfM59wuDZPdnnNwA9d9dmb2aZehw==
+	bh=1AXumM+ncKEY0EkeiJg7x7Ad3xPPmMUbF2+rzGJ4tFA=;
+	b=KDQJyCDyIEGhUot6h93uBjfa/gkFPJMEtE2Np2PaeNFeAagksuTLSJwN4doLgb3AoWbQ
+	 Tikl+KFSy+b0t+n4Xg96UYgrDeLlvuT5t/qnx+VYZXRCTxLHNlJGRHT3YWXg9QueAG8U1
+	 X1LXEfrzvKcv0VYUWoMVgSEUK/+4gOPcN7ZpZSjCoN9MjzyPr/nug6krhR1R/4aH/AZxN
+	 tdvuYCPyDHyIJsZXnHitoHyzsieQ87Mbc+CuH0LS0lkC+I4Nvh7ebW3uUWo0QHBRh2BFK
+	 3xC/BkRbLiUJ5QA5yg9lk0AK31CHcsqgxTsJK4G06SvUw4dnWCrl2q0rwKUyhfW8wCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c65sigg5;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=O2akR1+o;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D42CE606A322;
-	Fri,  4 Dec 2026 13:01:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F429606A330;
+	Fri,  4 Dec 2026 13:01:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c65sigg5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C2341F00A07;
-	Fri,  4 Dec 2026 13:01:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=O2akR1+o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F3931F000C2;
+	Fri,  4 Dec 2026 13:01:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796389291;
-	bh=pp6o6+MdMPtCDvCZqpaUUgYWhBS6ffck4ziG2dkVOgA=;
+	s=korg; t=1796389294;
+	bh=1AXumM+ncKEY0EkeiJg7x7Ad3xPPmMUbF2+rzGJ4tFA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=c65sigg5weAJxQo+9ZV42xDSblhF7yqlYKVK6I/lDDp1lzBueQpd4R9LYNtcuR2E/
-	 KooQyjObas3F1ceeFe3020hLZFxK6tnyN5MgiGiqbDst2Sx9twCYGaZLEjQp7MDyDP
-	 9iqTgp8Qx9Pty8SHLzoV5lX1YHWaWaSfi7Dfpstk=
+	b=O2akR1+oqaw0ceLPHgoATJdgJzQ9VYJsvOf4ntaSg1Iuq+/lZARcFaRxMVC8Wv6Yh
+	 YyLEOf11w5PmKXKBIFV6SYq/f/VjOpUSJXSFlMzLGTwTeuos3AOhce1XNh+pP4QLfx
+	 UZ0Cf7lG3wCEfYH2h6UtaGKaTcy8zv3XRSsJv51w=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	YuanZhe Liu <25031212351@stu.xidian.edu.cn>,
-	Helge Deller <deller@gmx.de>
-Subject: [PATCH 6.1 0930/1059] fbdev: smscufx: allocate the size advertised in smem_len
-Date: Fri,  4 Dec 2026 19:07:41 +0900
-Message-ID: <20261204100708.112681331@linuxfoundation.org>
+	Lianjie Wang <lian@is.s.u-tokyo.ac.jp>,
+	Viresh Kumar <viresh.kumar@linaro.org>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Subject: [PATCH 6.1 0939/1059] gpio: virtio: compute the line names size in a size_t
+Date: Fri,  4 Dec 2026 19:07:50 +0900
+Message-ID: <20261204100708.347413336@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -67,54 +68,53 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+From: Lianjie Wang <lian@is.s.u-tokyo.ac.jp>
 
-commit ae14fe6f367a9779e108449b4af41791bd6aaa47 upstream.
+commit 9e3032dc4d92e6214ae687b4c474de9270ce74a2 upstream.
 
-ufx_realloc_framebuffer() allocates line_length * yres bytes but records
-PAGE_ALIGN(line_length * yres) in info->fix.smem_len.  ufx_ops_set_par()
-clears the framebuffer by writing smem_len bytes, so the write runs past
-the end of the vmalloc() allocation whenever the mode size is not page
-aligned:
+virtio_gpio_get_names() computes the size of the GET_LINE_NAMES response
+as sizeof(*res) + gpio_names_size in an int, where gpio_names_size is a
+u32 from the config space. A gpio_names_size of 0xffffffff makes the
+size 0, devm_kzalloc() returns ZERO_SIZE_PTR, and reading the status
+byte of the response through it oopses:
 
-  BUG: KASAN: vmalloc-out-of-bounds in ufx_ops_set_par
-  Write of size 2 at addr ffffc90005518600
+  Oops: general protection fault, probably for non-canonical address 0xdffffc0000000002: 0000 [#1] SMP KASAN PTI
+  KASAN: null-ptr-deref in range [0x0000000000000010-0x0000000000000017]
+  RIP: 0010:_virtio_gpio_req+0x2b8/0x550
   Call Trace:
-   ufx_ops_set_par
-   ufx_usb_probe
-   usb_probe_interface
+   virtio_gpio_probe+0xc2a/0xfc0
+   virtio_dev_probe+0xa7a/0xc50
 
-This runs from the probe path, before any client can open the device: with
-the fallback mode of 800x600 at 16 bpp the framebuffer is 960000 bytes and
-PAGE_ALIGN() adds 2560 bytes that were never allocated.
+Compute the size with struct_size() into a size_t.
 
-Allocate the page aligned size that is published in smem_len instead, so
-the buffer covers every byte the driver and the framebuffer core can reach
-through smem_start and smem_len.
-
-Fixes: 3c8a63e22a08 ("Add support for SMSC UFX6000/7000 USB display adapters")
-Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+Fixes: 3a29355a22c0 ("gpio: Add virtio-gpio driver")
 Cc: stable@vger.kernel.org
-Signed-off-by: Helge Deller <deller@gmx.de>
+Signed-off-by: Lianjie Wang <lian@is.s.u-tokyo.ac.jp>
+Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
+Link: https://patch.msgid.link/20261104195632.1702765-2-lian@is.s.u-tokyo.ac.jp
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/video/fbdev/smscufx.c |    5 +++--
+ drivers/gpio/gpio-virtio.c |    5 +++--
  1 file changed, 3 insertions(+), 2 deletions(-)
 
---- a/drivers/video/fbdev/smscufx.c
-+++ b/drivers/video/fbdev/smscufx.c
-@@ -1319,9 +1319,10 @@ static int ufx_realloc_framebuffer(struc
+--- a/drivers/gpio/gpio-virtio.c
++++ b/drivers/gpio/gpio-virtio.c
+@@ -499,12 +499,13 @@ static const char **virtio_gpio_get_name
+ 	struct device *dev = &vgpio->vdev->dev;
+ 	u8 *gpio_names, *str;
+ 	const char **names;
+-	int i, ret, len;
++	size_t len;
++	int i, ret;
  
- 	if (PAGE_ALIGN(new_len) > old_len) {
- 		/*
--		 * Alloc system memory for virtual framebuffer
-+		 * Alloc system memory for virtual framebuffer.  smem_len is
-+		 * rounded up to a page, so allocate that much as well.
- 		 */
--		new_fb = vmalloc(new_len);
-+		new_fb = vmalloc(PAGE_ALIGN(new_len));
- 		if (!new_fb)
- 			return -ENOMEM;
+ 	if (!gpio_names_size)
+ 		return NULL;
  
+-	len = sizeof(*res) + gpio_names_size;
++	len = struct_size(res, value, gpio_names_size);
+ 	res = devm_kzalloc(dev, len, GFP_KERNEL);
+ 	if (!res)
+ 		return NULL;
 
 
