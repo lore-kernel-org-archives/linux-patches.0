@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386508;
-	b=GvOQ2qr0tMARzbNs74XTaHPc4sQt8SiTziX/8my9o/IDIEIQ+3njq3F/7GcXi3uRFMI4
-	 XKit6VJtxSj8NJOCLDu0QdjKCuAf/vvP8cWOJp/8W1sXm0EuqmRsjQk7kicPaZ2muJ6yn
-	 UKSOgf533w0seBSoNSIEz954B1JZILwUOhoOKUyERBOoYzM+5RatX/bzLrzaw7mvE3Tdp
-	 5RIV0yJvjxOD2hhPCM3sjq/agsvAjqqN76vrtlBd0PCTFI3Yvbd+rQRNiLE3jzWPr/GvK
-	 VnOZ9l8eQYYE3WArgKFCvc1Ebw6/OMfnbDDzRKGEp1XGDPWIxL7IfFJGLw4r3qiJOfA==
+	t=1796386510;
+	b=SpsdBjJYfVyzB2W5PgV8N1pR2UUYIpr35Gb39pWTTJLNyQN7LE0NKBBktpND+183/T63
+	 1OiiWaaA6UyEwtDamDUZodZbynufQJybh9DxNW6G1AksYkSTFtOuOjsfpUvjEz1jNcuLp
+	 oOBs0RAuMweuc3JsEFH5Y/oTAXinERfBz0Wv99NsT018p/xy2GWU67LpgkdO7u2h6nQFk
+	 QLpFceSmixGye5AaGS5fcV35HekL+3hm360s9GY8DRFUmcqh3unjDRwBjQPU361ZlTwaO
+	 9JLkQoaWouiSKk3Iz6/pbsL32H4VH+iAdKReDUu86szmuAir9Z1u+px9v8drZSODJsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386508;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386510;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=uqXywxy/5Ni4fg/S0dLmT1o2IGJXrEK5kd1wXSJQhjo=;
-	b=5CZa5HN7pz5Eb9R6hLwJnvtPxt0mBNbRI+NsVrnjqdIKfBn7ptrlUmDhKiJD2Gc42tR0
-	 4hLPbJzqAqbs67a2ryUbf6BI2V9a2x39Q1pFMViNJH010FQwI7zJH9yOMRLqm2pHrvNU+
-	 PJ+TN43hNwscjjw5iDyBCixVp98LL7lINaD8zcOXuIa6G79YZa1m559Ayb+mT2Bj4p0FT
-	 W80BNOISPCoAi+Cv9ULirusgbpNjXA4Hg9wAIhTsp531EF9YzB0zAt6TL7zdVfnGwjzQF
-	 I/ckiZmxGmuTg7Df0o2zfl3HP3bt2xc2GB28YNKIPXCpFIWKm8uCkDCnRKr+VIRCorw==
+	bh=6l+tvjuxDMdG5OQLWetWY9C4UwQLPIuNo2Gp/Ah9LRo=;
+	b=cBeaGvDwe3uTGTHe1N1EhY0o/M6BlLLMGugtNfYRrNaxktoS8kj9hjK5a0Sl+E7F1LPY
+	 KQtpa8IIQV31KuOV5BhXnEUa+bllcR8fU3QDfCPf1DtZ5mCE41MeJ4JSiFX/MZlQkWAvQ
+	 8syGlgGVa9IXLg7kEZJXQCCpcPcSuIiTrmYf91o42SKpjFcG7d8GR/Z32JtsEL1aFC+71
+	 JppvSL7VusU1fTvYvZUFZvfe+DxhEKLEdKzNGoM6BhiZV7XafrtO+wwImaQJo1d3cxmE/
+	 EHpK3s5sigfjIg9EytXHD7zagupoGGOPu2uQUhpc8WCs63Ic1lTG9IsEyVQ4HBX6cHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gUu7IKs2;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jlbzH51P;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2226A606A339;
-	Fri,  4 Dec 2026 12:15:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63616606A330;
+	Fri,  4 Dec 2026 12:15:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gUu7IKs2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C05F1F000C2;
-	Fri,  4 Dec 2026 12:15:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jlbzH51P
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1CBD1F000C2;
+	Fri,  4 Dec 2026 12:15:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386508;
-	bh=uqXywxy/5Ni4fg/S0dLmT1o2IGJXrEK5kd1wXSJQhjo=;
+	s=korg; t=1796386510;
+	bh=6l+tvjuxDMdG5OQLWetWY9C4UwQLPIuNo2Gp/Ah9LRo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gUu7IKs2+JgTV9YRd5KCrz8d0/DEMB11VbvCHMDA6c2Vfb0jF7LB4R8hUrjihBSFw
-	 cr6AfNRLD/EjA+yg8SKqWYkbJoKtIfkfz/VULTdzRbfC3m+EY0YLPbhEirVNSOW2BP
-	 8+YyABuDwDkvmujXLJi4rZb4QKLlDPLAf1M+JHuY=
+	b=jlbzH51PZUrVrdDjw2j5VDHpJ2aFGwiSNj0RoIFxrldEjS8XSlHMI+0Ik8RzXMQW3
+	 xwrnLJ4LyZEc+MVMJhClFN2c+bvx1T4AGqOmBq1MFDHWb+WQ9gR+iJpWO1B++o9i5y
+	 pRboKJY6//MHBPd4keMjesVv2hoADkH7EOfRWK88=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alex Deucher <alexander.deucher@amd.com>,
-	Jiaming Fan <fan.jiaming@hotmail.com>
-Subject: [PATCH 6.6 0993/1167] drm/amdgpu: only unregister the ATPX handler if we registered it
-Date: Fri,  4 Dec 2026 19:07:00 +0900
-Message-ID: <20261204100728.068499195@linuxfoundation.org>
+	Perry Yuan <perry.yuan@amd.com>,
+	Yifan Zhang <yifan1.zhang@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>
+Subject: [PATCH 6.6 0994/1167] drm/amdkfd: check CRIU SVM priv data bounds before allocating
+Date: Fri,  4 Dec 2026 19:07:01 +0900
+Message-ID: <20261204100728.093975299@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -67,72 +68,48 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jiaming Fan <fan.jiaming@hotmail.com>
+From: Perry Yuan <perry.yuan@amd.com>
 
-commit 53fc1be11892a8e695937fdbc24db2699d23dabf upstream.
+commit 732239b002678d8c534503f52a16afc310095523 upstream.
 
-amdgpu_register_atpx_handler() registers the ATPX handler with
-vga_switcheroo only when ATPX is detected, and ignores the result:
-vga_switcheroo has a single handler slot and refuses a second handler
-with -EINVAL. amdgpu_unregister_atpx_handler() calls
-vga_switcheroo_unregister_handler() in either case, and that clears the
-slot no matter who set it.
+kfd_criu_restore_svm() allocated the per-range metadata before checking
+that the range fits in the user supplied private data buffer, so an out
+of range offset cost a pointless kzalloc()/kfree() round trip. Do the
+bounds check first and return -EINVAL directly.
 
-So unloading amdgpu removes a handler registered by another driver, such
-as apple-gmux. No AMD GPU is needed for this; loading and unloading
-amdgpu is enough. Afterwards vga_switcheroo can no longer switch outputs,
-and a client that uses the vga_switcheroo runtime PM domain, such as
-nouveau on a non-Optimus machine with a v1 DSM, can dereference the now
-NULL handler during runtime suspend.
+v2:
+- split the original patch into two, one change per patch (Yifan)
 
-Record whether the registration succeeded and unregister only in that
-case.
-
-Fixes: d38ceaf99ed0 ("drm/amdgpu: add core driver (v4)")
-Reviewed-by: Alex Deucher <alexander.deucher@amd.com>
-Signed-off-by: Jiaming Fan <fan.jiaming@hotmail.com>
+Signed-off-by: Perry Yuan <perry.yuan@amd.com>
+Reviewed-by: Yifan Zhang <yifan1.zhang@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit fbb6ebeff9d5327e8d06a83a3f7daa88422c9127)
+(cherry picked from commit 0c3caec1161e458092364cb448e5bd165a26dcdb)
 Cc: stable@vger.kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_atpx_handler.c |   13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/amd/amdkfd/kfd_svm.c |    7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_atpx_handler.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_atpx_handler.c
-@@ -45,6 +45,7 @@ struct amdgpu_atpx {
- static struct amdgpu_atpx_priv {
- 	bool atpx_detected;
- 	bool bridge_pm_usable;
-+	bool handler_registered;
- 	unsigned int quirks;
- 	/* handle for device - and atpx */
- 	acpi_handle dhandle;
-@@ -666,7 +667,8 @@ void amdgpu_register_atpx_handler(void)
- 	if (!r)
- 		return;
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
+@@ -3977,15 +3977,14 @@ int kfd_criu_restore_svm(struct kfd_proc
+ 	svm_priv_data_size = sizeof(struct kfd_criu_svm_range_priv_data) +
+ 								svm_attrs_size;
  
--	vga_switcheroo_register_handler(&amdgpu_atpx_handler, handler_flags);
-+	if (!vga_switcheroo_register_handler(&amdgpu_atpx_handler, handler_flags))
-+		amdgpu_atpx_priv.handler_registered = true;
- }
- 
- /**
-@@ -676,5 +678,14 @@ void amdgpu_register_atpx_handler(void)
-  */
- void amdgpu_unregister_atpx_handler(void)
- {
-+	/*
-+	 * vga_switcheroo has a single handler slot and unregistering clears it
-+	 * no matter who set it, so leave a handler registered by another
-+	 * driver, such as apple-gmux, in place.
-+	 */
-+	if (!amdgpu_atpx_priv.handler_registered)
-+		return;
++	if (*priv_data_offset + svm_priv_data_size > max_priv_data_size)
++		return -EINVAL;
 +
- 	vga_switcheroo_unregister_handler();
-+	amdgpu_atpx_priv.handler_registered = false;
- }
+ 	criu_svm_md = kzalloc(svm_object_md_size, GFP_KERNEL);
+ 	if (!criu_svm_md) {
+ 		pr_err("failed to allocate memory to store svm metadata\n");
+ 		return -ENOMEM;
+ 	}
+-	if (*priv_data_offset + svm_priv_data_size > max_priv_data_size) {
+-		ret = -EINVAL;
+-		goto exit;
+-	}
+ 
+ 	ret = copy_from_user(&criu_svm_md->data, user_priv_ptr + *priv_data_offset,
+ 			     svm_priv_data_size);
 
 
