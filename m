@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385239;
-	b=c0qpP8L7vamtsjKvvpcSJYZFRFa8XGe9WY7GrHpY7rhk9YiBy4rMcHXnzARz5ovZvs6r
-	 o/kKup3jLcKCbJdB9ki6ko2JIUvH0hsSiJuKfidpFOCFbOabUfX97K6yIQrq3Sytz353P
-	 XJ1WsPa1NOiZiOiYjH+aiZB5P9Xd7tpw9Y9S/UilTh6hEjJ5gpnZjIWtELpnF7+2J8yWI
-	 uDbghlr3qY3OJpFFZtWe3IBr7Uc4Vz0Jtk6i1Qsz/5mwEWuqoyjiU0GHpMdLnCRzPXJcL
-	 vuH3qksUAU2wClKjaPz0f3piRBaJHn50YMYcTdX/2jtY5kA7NigBkWDoZlcqRXY8r2w==
+	t=1796385241;
+	b=A0MhH3r4bFx7kpZTI3kBCHWpxGGQtoSa3k1KVPJJX57qfgKeJ9zt7wA8NpN8AbXC+vry
+	 vhhfAV0ecX912l2S0wBUwbica6ZoyKslx0RXpLGPZIN61UW3afx7viGgeTGBUYZGbk9sV
+	 OuK1sBu/ux2Y80FfcCAHFKhSUTUSGEzEPjxXu1nSEGRYk5GLTcqgEq9XAicjw6gvwqZD0
+	 m3993LSC8lh7psqFPyFRDhZUg1xY/hyOH5fj0D0ZlZGwZZPnDb/hyAY7k2dncMVUzmY3t
+	 GerqhWzE3oUeZtDvt0rGjkg2IXoWZVko3fAboZN9ttwGENVj3m++E+d2PMI4Y6XEFYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385239;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385241;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=bsHIKQKMqOZVZXDPw8thTy6UEb8Hbbb/OXvd23yKnHY=;
-	b=GI57wqQNN0V7elf74VtItuJgqzFboYzvhcFGWnjVQ29gdJSc8dM6U9eHlM6g1X/Go9Q8
-	 UjEVi0jx1Q7GyIjra+x2zchvw8nPbpl6KtxNE++bNCI8HyKAHXNP0LmOa3SGF843tjG5y
-	 qkxNCjuEiryILHipVJ5Ji7wCkyVj4PsSFwzloyhox6nRP3gSaf+nQigJKov/HnQSJ0wTv
-	 juV3ieSF6lcVIxVv836lQW/uirmBYN3W1jAIqK8Pw+c8wJvLhJr7pO0j0JHFFpWWHloDx
-	 So329Ne4yVTd1WV6W0+/hipwillAiCy37oDZww7Ork5FiHYb/6DfI9XMxFKGZIMasYg==
+	bh=xOTIVHf7BKQHhUFaj4yGqNDT8xmFAn/1U0RtlH1y1qU=;
+	b=f8RhpyU+9Wp5M0DGQj1LPY8c60bGO/7ImIffgzSJBfoMaF9ZbdnE9iQKtnwUiT5wRgi9
+	 M2WtqoowuTrTDDu9df51552OCKLuIBQjHIkwEvysW/8+YSsIM30am9G8DSnGfokRuX7Pi
+	 IvapTrkGbVy6/XaFgl+ZrdnjfDi+Gy8VmjuGtl9pTBKEMRmrg2iypAmvYaoM8hNiy3Uh2
+	 T0VL+I2GyrW6zwO8mlZrRb4xya000xa42ThvTeUi5vcWi5PZXzMs8aP+3tyZ4KlzW8bSI
+	 vXzxhgGUrMF+3JlgDd4fHQPKklCownJulObA9D6sYOLVWac+Qj61XQqkjSORFbxRYyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="on7hgg/4";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=g+KkdA7a;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 382B9606A322;
-	Fri,  4 Dec 2026 11:53:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0531606A322;
+	Fri,  4 Dec 2026 11:54:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=on7hgg/4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 119A71F00934;
-	Fri,  4 Dec 2026 11:53:57 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=g+KkdA7a
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BAC4C1F0093A;
+	Fri,  4 Dec 2026 11:54:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385238;
-	bh=bsHIKQKMqOZVZXDPw8thTy6UEb8Hbbb/OXvd23yKnHY=;
+	s=korg; t=1796385241;
+	bh=xOTIVHf7BKQHhUFaj4yGqNDT8xmFAn/1U0RtlH1y1qU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=on7hgg/4XJFfC6aIENHfQT2iVMTPKR2EeKaw+nkle8ajKMpnSwm9LUuHuv4sppvIZ
-	 C5HprAbxDoid5xpRZRvY6iIKWPdH6vYUTzyt2O3RKaqxbcLHwLb5rbz8CKqWp23QKo
-	 S3Dl4ysZduZFVkru9Anp+mPn/awxI963ZHVaCyok=
+	b=g+KkdA7avtkEMFG6ABuflcqlXQD3vfWFikqY2KiWeadNtVAo/oXnPD/cUq2rZSZ2u
+	 Ql0i6chEGiYNqUlOD3eGjN4bcXJ5sV0hGGK0zCDdgzG8x1cNJ62xT1AzmQXAWcE6rd
+	 QLrvDZOCIMs9qj1bEfYwpfokfgjYNJV1bqlt8ONI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	=?UTF-8?q?Maxime=20B=C3=A9lair?= <maxime.belair@canonical.com>,
+	=?UTF-8?q?J=C3=A9r=C3=A9my=20Jean?= <Jeremy.Jean@oss.cyber.gouv.fr>,
 	John Johansen <john.johansen@canonical.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0475/1167] apparmor: fix table_size() integer overflow on 32 bit
-Date: Fri,  4 Dec 2026 18:58:22 +0900
-Message-ID: <20261204100714.394407611@linuxfoundation.org>
+Subject: [PATCH 6.6 0476/1167] apparmor: check connect permission for SCTP
+Date: Fri,  4 Dec 2026 18:58:23 +0900
+Message-ID: <20261204100714.422643612@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,92 +69,68 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Maxime Bélair <maxime.belair@canonical.com>
+From: Jérémy Jean <Jeremy.Jean@oss.cyber.gouv.fr>
 
-[ Upstream commit 449195a4bb7d9c456c02b871eec6905edb449bd2 ]
+[ Upstream commit 2f764c08bb191a8c8f4051926dba0d25d195f39b ]
 
-table_size() checks ALIGN(sizeof(struct table_header) + len * el_size, 8)
-in size_t, where @len is td_lolen, a u32 user-provided value from the
-policy blob. On 32 bit kernels both operations can overflow.
+SCTP can start an association through sendmsg() or CONNECTX. These paths
+call the SCTP-specific sctp_bind_connect hook instead of the normal socket
+connect hook, but AppArmor does not register it. As a result, a profile can
+deny connect and allow send or setopt, yet a task can still create an SCTP
+association.
 
-Triggering this bug allows to:
- - overflow a 16 byte allocation with up to 4GiB of policy data
- - store the table header at address ZERO_SIZE_PTR (kvzalloc(0))
+Register the SCTP hook. Ask for connect permission when SENDMSG_CONNECT
+or CONNECTX creates an association.
 
-However, this bug requires CAP_MAC_ADMIN, only affects 32 bit kernels,
-and the copy runs until the machine is destroyed, so it gives no
-controllable primitive and is therefore not a security issue.
-
-Compute the size with the checked helpers and return 0 when the result is
-not representable, so the callers can reject the table. A valid table is
-never 0 bytes, the header alone is 12.
-
-64 bit kernels cannot overflow (these structs are 32 bit), and are hence
-not affected.
-
-Fixes: e06f75a6a2b4 ("AppArmor: dfa match engine")
-Signed-off-by: Maxime Bélair <maxime.belair@canonical.com>
+Fixes: 56974a6fcfef ("apparmor: add base infastructure for socket mediation")
+Assisted-by: LLM
+Signed-off-by: Jérémy Jean <Jeremy.Jean@oss.cyber.gouv.fr>
 Signed-off-by: John Johansen <john.johansen@canonical.com>
-[ sashal: Dropped the upstream unpack_pdb() !tsize hunk because the ACCEPT2 table allocation block it guards doesn't exist in this tree; the match.h and match.c changes apply unchanged. ]
+[ sashal: adjusted context for a kernel-doc comment above apparmor_socket_listen() by placing the new function after apparmor_socket_connect() and keeping the comment attached to its function ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- security/apparmor/include/match.h | 11 ++++++++++-
- security/apparmor/match.c         |  6 +++++-
- 2 files changed, 15 insertions(+), 2 deletions(-)
+ security/apparmor/lsm.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/security/apparmor/include/match.h b/security/apparmor/include/match.h
-index da03d1404335a..1e511ed6b2630 100644
---- a/security/apparmor/include/match.h
-+++ b/security/apparmor/include/match.h
-@@ -12,6 +12,7 @@
- #define __AA_MATCH_H
- 
- #include <linux/kref.h>
-+#include <linux/overflow.h>
- 
- #define DFA_NOMATCH			0
- #define DFA_START			1
-@@ -120,7 +121,15 @@ struct aa_dfa {
- 
- static inline size_t table_size(size_t len, size_t el_size)
- {
--	return ALIGN(sizeof(struct table_header) + len * el_size, 8);
-+	size_t size;
-+
-+	/* Need check_*_overflow for 32 bit machines */
-+	if (check_mul_overflow(len, el_size, &size) ||
-+	    check_add_overflow(size, sizeof(struct table_header), &size) ||
-+	    size > SIZE_MAX - 7)
-+		return 0;
-+
-+	return ALIGN(size, 8);
+diff --git a/security/apparmor/lsm.c b/security/apparmor/lsm.c
+index 20b60b8d93159..d58250b56364c 100644
+--- a/security/apparmor/lsm.c
++++ b/security/apparmor/lsm.c
+@@ -15,6 +15,7 @@
+ #include <linux/mount.h>
+ #include <linux/namei.h>
+ #include <linux/ptrace.h>
++#include <linux/sctp.h>
+ #include <linux/ctype.h>
+ #include <linux/sysctl.h>
+ #include <linux/audit.h>
+@@ -964,6 +965,18 @@ static int apparmor_socket_connect(struct socket *sock,
+ 			 aa_sk_perm(OP_CONNECT, AA_MAY_CONNECT, sock->sk));
  }
  
- #define aa_state_t unsigned int
-diff --git a/security/apparmor/match.c b/security/apparmor/match.c
-index 640c19315a0ed..c4b61568db8b5 100644
---- a/security/apparmor/match.c
-+++ b/security/apparmor/match.c
-@@ -58,7 +58,7 @@ static struct table_header *unpack_table(char *blob, size_t bsize)
- 	if (th.td_lolen == 0)
- 		goto out;
- 	tsize = table_size(th.td_lolen, th.td_flags);
--	if (bsize < tsize)
-+	if (!tsize || bsize < tsize)
- 		goto out;
- 
- 	table = kvzalloc(tsize, GFP_KERNEL);
-@@ -280,6 +280,10 @@ static struct table_header *remap_data16_to_data32(struct table_header *old)
- 	u32 i;
- 
- 	tsize = table_size(old->td_lolen, YYTD_DATA32);
-+	if (!tsize) {
-+		kvfree(old);
-+		return NULL;
++static int apparmor_sctp_bind_connect(struct sock *sk, int optname,
++				      struct sockaddr *address, int addrlen)
++{
++	switch (optname) {
++	case SCTP_SOCKOPT_CONNECTX:
++	case SCTP_SENDMSG_CONNECT:
++		return aa_sk_perm(OP_CONNECT, AA_MAY_CONNECT, sk);
 +	}
- 	new = kvzalloc(tsize, GFP_KERNEL);
- 	if (!new) {
- 		kvfree(old);
++
++	return 0;
++}
++
+ /**
+  * apparmor_socket_listen - check perms before allowing listen
+  */
+@@ -1304,6 +1317,7 @@ static struct security_hook_list apparmor_hooks[] __ro_after_init = {
+ 	LSM_HOOK_INIT(socket_getsockopt, apparmor_socket_getsockopt),
+ 	LSM_HOOK_INIT(socket_setsockopt, apparmor_socket_setsockopt),
+ 	LSM_HOOK_INIT(socket_shutdown, apparmor_socket_shutdown),
++	LSM_HOOK_INIT(sctp_bind_connect, apparmor_sctp_bind_connect),
+ #ifdef CONFIG_NETWORK_SECMARK
+ 	LSM_HOOK_INIT(socket_sock_rcv_skb, apparmor_socket_sock_rcv_skb),
+ #endif
 -- 
 2.53.0
 
