@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388955;
-	b=hyFdFdO40iPBPaAJw4zdR1pVtw9qvSkZPuL18uCHzJpj1TfhC2EJucA2DycPnt2nmbBA
-	 wKOKEoICSGIS4ktDGqm6jU8PG43K4glhQFZaYwS+2ikkyp3GFbeELd/vOXvuwT1kneSF6
-	 PrQR7VqjMn4nPnFUuGGCjQKqcUs9o77lIYa9AKj5L0bYmd5U/Q2+LfIZZlZRhxCVr1iRM
-	 TLutX6rTPBRe+qVTivFssYCL8rgO1U0w9mYfen79xPwmiW4vIDHt9r3z/k6ZCvScYKoNa
-	 sFv4szlVaH1xRPGQiRkD9CgL9J1eGlYTp4iQLx34a2BgzrYT+Cbb9LrgU8P7vXrteTA==
+	t=1796388958;
+	b=TH8bjOS50r/nbZnvzI4ff2Nef/HDnM1NCg4YYJlGiXAq3w4DDN+wr7GXqxfBKU0aKZbs
+	 Q75ecWm0ZMYN6A5lqSaOmsORuBD+zO9LgChyL8wyhmnL9wlNCm5U9Idh4fIiMEZjKqdg5
+	 Bk0wzivDSBK8bq9lcxizZO5MJvz0uLm62/8GN18fm5DDYcyZGkrXEDC69Vwhdb6SnEHNa
+	 DBhUwMlB1iPu0lm//cXzW+ogk+JIOS082JGhVL+nj08ZqKitfECI28wr6C88n0GSTOrVP
+	 msSFVYMRPn/ZKRUE30agDiu9leu2hbvmOEYnf+CIFOI3aju710Vli0WphshUhSWoBHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388955;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388958;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=tx+Dz5CnV2zRdMFeS46r+8hacWOqgusQx59L0T450hA=;
-	b=aMw4MRWLVoG63tgc+CFJ9esn/DvY34yFx6IxEGzCXTzc0UfQcf0z4csqz2KGJoyWZMK2
-	 oxpRa6h4bwvLJWbw2poqMqF1tFUcFiftsO1oc011xyrFk2sSJUCuV5aAj7M4An6b32PDF
-	 /7NoUvT1fal8v8R82HYNs5wGLwdWk2wgymVjnvkynUYjRJT06TbtgUJpM2wo8eKk/1NYz
-	 SJY5OkFDEiXOgTf87guZ+hDClxh8ICz02oRqWOp9QTfH22wAsmOxTm4H1tI+BoYpFFALR
-	 dg9j2Mr9SLcil+k9CrUerDTAqgViuQdCaScSg5J7j1tdXK0/qLajpibrArxft9C7LOA==
+	bh=cJUOLCKB0JAUCVlfU4VjuFRFaH3OQsisf0IDVODKbo0=;
+	b=XCU6qLUAhJ0q9TVr5OCaIgIjoIeitScxVh75Qv9y96oZWMr3NI2sw6RSDNLaMiwPeF7y
+	 GnqHUpIcqvy0vzR6gchrRahEDDeq+UriGFm8nNhO3lONHpFuXTuJgHvKQVzpipJYLkbFZ
+	 1PV05U+6XPY8gY3LvXbmyPfouD3opEEJBz/otY6YwwKMV2sKntsZClKnYL+EwRVYY/5Uo
+	 WMA/chnBYyzigm0R6Jayq2TbpKh1A59lgOe7D0u8YDDaQuqPc6PKZ6BSosiXC2HgIVf8A
+	 rhPlFLX/GPVe0yBQJFrzzujXgtdcbgPUspv5/nzskoO2yX/XP5R1hEraiakg/vxytQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sbcJ3AnI;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iee+yHhw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEB13606A322;
-	Fri,  4 Dec 2026 12:55:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0469606A333;
+	Fri,  4 Dec 2026 12:55:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sbcJ3AnI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E92601F000C2;
-	Fri,  4 Dec 2026 12:55:54 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iee+yHhw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F8A21F00933;
+	Fri,  4 Dec 2026 12:55:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388955;
-	bh=tx+Dz5CnV2zRdMFeS46r+8hacWOqgusQx59L0T450hA=;
+	s=korg; t=1796388958;
+	bh=cJUOLCKB0JAUCVlfU4VjuFRFaH3OQsisf0IDVODKbo0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=sbcJ3AnI62OedCSf9CtUyU96AHfuEQ+enJmD5ysbuBVXt1fE8YzhHHGKWJ6ymzW53
-	 9QZ3YjdgHtymx1jew+WU1fxXgZEcTWhQ3SEgf/bDkHKYpCQKr+wf2eCIN0mZn/DmKV
-	 lYxCzudISwSNlSBFki1DDgvPdu3fNrQTHlRWUHtY=
+	b=iee+yHhw2LHLHOJ1aeKisw0UfJOcpKN1QzM2P+b7oVsKnb1BMgpvVP6naVj+BKnf/
+	 xTjB4WcrG6Zx9FEqcpbtJGJ84fkq4ZgAqWdrccuBFKdRjRuPSKPITb4OMePA10xBii
+	 FWOJQAGDlfKwmpzzILXRV3ZXDcsEh8a4YQVzhb2g=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -45,9 +45,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Kordian Chmielewski <kudzo51@gmail.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0814/1059] net: bcm4908_enet: unmap RX buffers on stop with their mapped size
-Date: Fri,  4 Dec 2026 19:05:45 +0900
-Message-ID: <20261204100705.115296505@linuxfoundation.org>
+Subject: [PATCH 6.1 0815/1059] net: bcm4908_enet: publish the buffer address before OWN
+Date: Fri,  4 Dec 2026 19:05:46 +0900
+Message-ID: <20261204100705.139795175@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -71,39 +71,68 @@ Content-Transfer-Encoding: 8bit
 
 From: Kordian Chmielewski <kudzo51@gmail.com>
 
-[ Upstream commit 1da02595e8d2647a04c2cdd4f668dee0b8ac1ae9 ]
+[ Upstream commit 4d47e6c2f3ceb638d4ea5c21e304b20f526255bd ]
 
-Since the switch to build_skb() the RX buffers are mapped with
-ENET_RX_BUF_DMA_SIZE and slot->len is no longer set for them, but
-bcm4908_enet_dma_uninit() still unmaps them with slot->len. Use the
-size they were mapped with.
+bcm4908_enet_dma_alloc_rx_buf() hands a descriptor to the DMA by
+writing its control word, with DMA_CTL_STATUS_OWN, first and the new
+buffer address second. If the DMA read the descriptor between the two
+stores, it would write the next frame into the old buffer, which
+poll_rx() is turning into an skb. start_xmit() writes the address
+first, but nothing orders the two stores, and the descriptors live in
+coherent memory, where arm64 may make them visible in either order.
 
-Found by reading the code.
+Write the address first on both paths and order it before the control
+word with dma_wmb(). In poll_rx(), read what the DMA wrote only after
+seeing OWN clear (dma_rmb()), as Documentation/memory-barriers.txt
+describes for descriptors shared with a device.
 
-Fixes: 3a1cc23a75ab ("net: broadcom: bcm4908_enet: use build_skb()")
+Found by reading the code; I have no test that shows the DMA reading a
+descriptor while it is being refilled.
+
+Fixes: 4feffeadbcb2 ("net: broadcom: bcm4908enet: add BCM4908 controller driver")
 Reviewed-by: Florian Fainelli <florian.fainelli@broadcom.com>
 Signed-off-by: Kordian Chmielewski <kudzo51@gmail.com>
-Link: https://patch.msgid.link/20261113235847.517308-6-kudzo51@gmail.com
+Link: https://patch.msgid.link/20261113235847.517308-7-kudzo51@gmail.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/broadcom/bcm4908_enet.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/net/ethernet/broadcom/bcm4908_enet.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/net/ethernet/broadcom/bcm4908_enet.c b/drivers/net/ethernet/broadcom/bcm4908_enet.c
-index f5824e72f66a0..f18954e63d58e 100644
+index f18954e63d58e..610fac1244e3a 100644
 --- a/drivers/net/ethernet/broadcom/bcm4908_enet.c
 +++ b/drivers/net/ethernet/broadcom/bcm4908_enet.c
-@@ -334,7 +334,8 @@ static void bcm4908_enet_dma_uninit(struct bcm4908_enet *enet)
- 		slot = &rx_ring->slots[i];
- 		if (!slot->buf)
- 			continue;
--		dma_unmap_single(dev, slot->dma_addr, slot->len, DMA_FROM_DEVICE);
-+		dma_unmap_single(dev, slot->dma_addr, ENET_RX_BUF_DMA_SIZE,
-+				 DMA_FROM_DEVICE);
- 		skb_free_frag(slot->buf);
- 		slot->buf = NULL;
- 	}
+@@ -291,8 +291,10 @@ static int bcm4908_enet_dma_alloc_rx_buf(struct bcm4908_enet *enet, unsigned int
+ 	tmp |= DMA_CTL_STATUS_OWN;
+ 	if (idx == enet->rx_ring.length - 1)
+ 		tmp |= DMA_CTL_STATUS_WRAP;
+-	buf_desc->ctl = cpu_to_le32(tmp);
+ 	buf_desc->addr = cpu_to_le32(slot->dma_addr);
++	/* Hand the descriptor to the DMA only once it holds the new buffer */
++	dma_wmb();
++	buf_desc->ctl = cpu_to_le32(tmp);
+ 
+ 	return 0;
+ }
+@@ -610,6 +612,8 @@ static netdev_tx_t bcm4908_enet_start_xmit(struct sk_buff *skb, struct net_devic
+ 		tmp |= DMA_CTL_STATUS_WRAP;
+ 
+ 	buf_desc->addr = cpu_to_le32((uint32_t)slot->dma_addr);
++	/* The DMA must not see OWN before the buffer address */
++	dma_wmb();
+ 	buf_desc->ctl = cpu_to_le32(tmp);
+ 
+ 	bcm4908_enet_dma_tx_ring_enable(enet, &enet->tx_ring);
+@@ -644,6 +648,8 @@ static int bcm4908_enet_poll_rx(struct napi_struct *napi, int weight)
+ 		ctl = le32_to_cpu(buf_desc->ctl);
+ 		if (ctl & DMA_CTL_STATUS_OWN)
+ 			break;
++		/* Read the rest only after the DMA gave the descriptor back */
++		dma_rmb();
+ 
+ 		slot = enet->rx_ring.slots[enet->rx_ring.read_idx];
+ 
 -- 
 2.53.0
 
