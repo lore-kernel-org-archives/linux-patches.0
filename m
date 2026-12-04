@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386283;
-	b=AZURRQ9/GVw4lT5TEQKdOaMLmQ52ln21DamWxNjdJGW7n5OkFCJZqYcAp8c1vue4eEch
-	 C/7/ZZpjRuFP3fl1rYyy7dmY7QM2uNg0PLNLl9cvHOHHroJxZJO1uuuU0PUQ0iEIMmfWA
-	 3YCH5Md/NkDAxJ3PPE4i6oABxHS4eS+dtDvxXyamjCM/tPUCwHVLccNHK+016hY4QCt1C
-	 0/sieg5giyBswPmDgnc8gZWB1DRx7hSIer3CWQcEgvaK8bEXV8wRwWkE7b7OagJAiNM5G
-	 fPqvtSV4P3sgRkpAWqL6fxDyADX3oNCSCXpY6gECrJuYtDmSWKVhvx4Vcygux+QWZkA==
+	t=1796386286;
+	b=UfK25ooGPjsxjekHWVu3m3B4+EL7Jdb7Xk4o20v3gEwVmjpitOPuM05aKLsddwyX2QKf
+	 F+vl/wBIxZyZP2Rz7+xGbvZ/ulnDuCu4XDDvjYeCN4sSqAerAlZWtpuOrbNvYNFDV/09A
+	 /qs6oh0EFJaMfkAjUqtWkj/j/5x7L1Xvnptz1mVbeS9YYG1HpsmYWXFnnFqgPMIJ56ae4
+	 ccqafkqsObNJejed0iEiUDCXxwLGX1WbZXS9gwwwkZcyr4xlsvIfucARg4tcOi49Sf4ik
+	 Exkj1QL6pEkzD/2+ZznR2Y5kz1F8GP+emcDzCkwEBOLMCbgnuHGdILzaEgxzR4ozqJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386283;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386286;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=uuy8acEujOwGlRip+bPUzE/b6eYO6UCQC0THvqB/kwo=;
-	b=qpPa9OmwyrdPUi1xwcc49kdSrsHWimTEtZT9rP9R+j31x2OnudvfEABZ160F+OvHTpOq
-	 kr+FU5Z2d/IbSZ4a+030gimV1TGuF52kOKzDGlnqNui5IzbLcap6qbxubT8Xu5HXZJm8j
-	 H3IJCC6Vkbx0yUaTWDGjcKYYaAiQN7gRDhGeae71W9uFaJ2hjryfUOeQxsggnudSLReQQ
-	 ZIzRmFqDSpwjmpXHtCJinKk7B1lPd1wXINvuzDgD9tbzEvnpllNH9uNCTRGNdVtOvbvsO
-	 TYwBwFcf/G7c3PqKCvmqY5lFQrgWiZP1dKC+EqM/+s9K8LU5Zx8Ywe1mzFiULzUiPfQ==
+	bh=XBPJ3qVCfI2dqRiYo9amkOL7xMeqiNkCxTk9LXV7zQc=;
+	b=yCAERMrNwhGH5MzxokOdFzmFJ69NMmSgSflet4WxBh5RJ75nvBR6/cqDn02/ZoCu2v6v
+	 SLry6x8rgUBvvK9jPfWHZ+m/Zvh/ybWc0Ga/cTRhzxnrM/HUfeWmMG4wLR1mXYB5itT6k
+	 ykH9RrbJbHP2rQOb+dt2n5Wu7DD+TnONpyw/Cep1tKEj9ngKahPm4CezLwo1NIMqhGSY9
+	 RFQDRSOjGxZ+ZoWhn//EkRS0iGTJfMawZkSUlVJ5RCc/2o6ei3IK6VYYLsaD2bQOIqvvl
+	 y0eVWjWB8qr1ioq+D/MprJOeJrIhRVzaYdh9uzsa697r2qV0bfKZTNS+xoFObykukug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mD3P1gPv;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=We7aUdRA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B667D606A322;
-	Fri,  4 Dec 2026 12:11:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BBEE606A32F;
+	Fri,  4 Dec 2026 12:11:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mD3P1gPv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 14D631F000C2;
-	Fri,  4 Dec 2026 12:11:22 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=We7aUdRA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83B431F0093A;
+	Fri,  4 Dec 2026 12:11:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386283;
-	bh=uuy8acEujOwGlRip+bPUzE/b6eYO6UCQC0THvqB/kwo=;
+	s=korg; t=1796386286;
+	bh=XBPJ3qVCfI2dqRiYo9amkOL7xMeqiNkCxTk9LXV7zQc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mD3P1gPveupsxmkU4+iek49IllsXIY8qnEQ0gj6qxov3ZMNRi4u8zgAzqof3SWV6d
-	 naJmZD9u0jf1BRDzQyKsmRhzoSYcdfjqrQSo5ERXXV8Fy/4MdBbbnnfekkF+B6NyhL
-	 diWPgNQ96CzG6nYuD4ZQUuHldG1v/e6cEmRk4/HE=
+	b=We7aUdRAm14iE+wR+vmNXo6UHWDqyvSo3kHq0dUqLBjbDsCgM+ipeBcuRxaazWmFW
+	 8BH6571SnKvsGS9Vr7jee61EcJsutnPV2uET+08VwGEq4UMnGg/CcZCqcxh9enkS9e
+	 iY0iZh8hxDwiMkZ3C9lCRNSPymFqSfHAxg0ACwEk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Hongling Zeng <zenghongling@kylinos.cn>,
 	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
+	Hongling Zeng <zenghongling@kylinos.cn>,
 	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0857/1167] phy: ti: pipe3: Fix clock resource leak on probe errors
-Date: Fri,  4 Dec 2026 19:04:44 +0900
-Message-ID: <20261204100724.439815857@linuxfoundation.org>
+Subject: [PATCH 6.6 0858/1167] phy: ti-pipe3: Fix EPROBE_DEFER handling for clock resources
+Date: Fri,  4 Dec 2026 19:04:45 +0900
+Message-ID: <20261204100724.464436019@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -71,73 +71,82 @@ Content-Transfer-Encoding: 8bit
 
 From: Hongling Zeng <zenghongling@kylinos.cn>
 
-[ Upstream commit 6dc01e3516d79cf4d690d892499a0bd08a14285b ]
+[ Upstream commit aeb637c73631851de0965514151f7ff7bc13f940 ]
 
-When devm_phy_create() or devm_of_phy_provider_register() fails,
-the refclk that was enabled earlier is not disabled, causing a
-resource leak.
+ti_pipe3_get_clk() has two issues with -EPROBE_DEFER error handling:
 
-Fix this by adding an error handling path to disable the clock
-when these functions fail.
+1. When devm_clk_get() for sysclk fails, the function returns -EINVAL
+   instead of propagating the actual error code. This masks -EPROBE_DEFER
+   to -EINVAL, breaking the probe deferral mechanism and causing permanent
+   driver initialization failure on systems with non-deterministic probe
+   ordering.
 
-Fixes: 234738ea3390 ("phy: ti-pipe3: move clk initialization to a separate function")
+2. For SATA PHY refclk, the function ignores all errors to support older
+   DTBs missing the refclk property. However, this incorrectly ignores
+   -EPROBE_DEFER as well, causing the driver to proceed without waiting
+   for the clock provider to become available.
+
+Fix both issues:
+- Return PTR_ERR(phy->sys_clk) instead of -EINVAL to propagate all
+  error codes including -EPROBE_DEFER
+- Use devm_clk_get_optional() for SATA refclk to handle optional
+  clocks while propagating -EPROBE_DEFER and other errors
+
+Fixes: a70143bbef6b ("drivers: phy: usb3/pipe3: Adapt pipe3 driver to Generic PHY Framework")
+Fixes: 7f33912d2978 ("phy: ti-pipe3: Fix SATA across suspend/resume")
+Suggested-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 Signed-off-by: Hongling Zeng <zenghongling@kylinos.cn>
 Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Link: https://patch.msgid.link/20260909122630.1313205-3-zenghongling@kylinos.cn
+Link: https://patch.msgid.link/20260909122630.1313205-4-zenghongling@kylinos.cn
 Signed-off-by: Vinod Koul <vkoul@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/phy/ti/phy-ti-pipe3.c | 26 ++++++++++++++++++++++----
- 1 file changed, 22 insertions(+), 4 deletions(-)
+ drivers/phy/ti/phy-ti-pipe3.c | 24 +++++++++++++++---------
+ 1 file changed, 15 insertions(+), 9 deletions(-)
 
 diff --git a/drivers/phy/ti/phy-ti-pipe3.c b/drivers/phy/ti/phy-ti-pipe3.c
-index 91604c96f2294..de0c045f655c0 100644
+index de0c045f655c0..b2eef24dcd798 100644
 --- a/drivers/phy/ti/phy-ti-pipe3.c
 +++ b/drivers/phy/ti/phy-ti-pipe3.c
-@@ -834,21 +834,39 @@ static int ti_pipe3_probe(struct platform_device *pdev)
- 	 */
- 	if (phy->mode == PIPE3_MODE_SATA) {
- 		if (!IS_ERR(phy->refclk)) {
--			clk_prepare_enable(phy->refclk);
-+			ret = clk_prepare_enable(phy->refclk);
-+			if (ret) {
-+				dev_err(dev, "Failed to enable refclk %d\n", ret);
-+				goto err_pm_disable;
-+			}
- 			phy->sata_refclk_enabled = true;
+@@ -608,14 +608,20 @@ static int ti_pipe3_get_clk(struct ti_pipe3 *phy)
+ 	struct clk *clk;
+ 	struct device *dev = phy->dev;
+ 
+-	phy->refclk = devm_clk_get(dev, "refclk");
++	/*
++	 * refclk is optional for SATA PHY to support older DTBs, but
++	 * required for other modes. Use devm_clk_get_optional() for SATA
++	 * which returns NULL for -ENOENT, allowing us to propagate all
++	 * other errors including -EPROBE_DEFER.
++	 */
++	if (phy->mode == PIPE3_MODE_SATA)
++		phy->refclk = devm_clk_get_optional(dev, "refclk");
++	else
++		phy->refclk = devm_clk_get(dev, "refclk");
++
+ 	if (IS_ERR(phy->refclk)) {
+-		dev_err(dev, "unable to get refclk\n");
+-		/* older DTBs have missing refclk in SATA PHY
+-		 * so don't bail out in case of SATA PHY.
+-		 */
+-		if (phy->mode != PIPE3_MODE_SATA)
+-			return PTR_ERR(phy->refclk);
++		return dev_err_probe(dev, PTR_ERR(phy->refclk),
++				"unable to get refclk\n");
+ 	}
+ 
+ 	if (phy->mode != PIPE3_MODE_SATA) {
+@@ -631,8 +637,8 @@ static int ti_pipe3_get_clk(struct ti_pipe3 *phy)
+ 	if (phy->mode != PIPE3_MODE_PCIE || phy->phy_power_syscon) {
+ 		phy->sys_clk = devm_clk_get(dev, "sysclk");
+ 		if (IS_ERR(phy->sys_clk)) {
+-			dev_err(dev, "unable to get sysclk\n");
+-			return -EINVAL;
++			return dev_err_probe(dev, PTR_ERR(phy->sys_clk),
++					"unable to get sysclk\n");
  		}
  	}
  
- 	generic_phy = devm_phy_create(dev, NULL, &ops);
--	if (IS_ERR(generic_phy))
--		return PTR_ERR(generic_phy);
-+	if (IS_ERR(generic_phy)) {
-+		ret = PTR_ERR(generic_phy);
-+		goto err_clk_disable;
-+	}
- 
- 	phy_set_drvdata(generic_phy, phy);
- 
- 	ti_pipe3_power_off(generic_phy);
- 
- 	phy_provider = devm_of_phy_provider_register(dev, of_phy_simple_xlate);
--	return PTR_ERR_OR_ZERO(phy_provider);
-+	if (IS_ERR(phy_provider)) {
-+		ret = PTR_ERR(phy_provider);
-+		goto err_clk_disable;
-+	}
-+
-+	return 0;
-+
-+err_clk_disable:
-+	if (phy->sata_refclk_enabled)
-+		clk_disable_unprepare(phy->refclk);
-+err_pm_disable:
-+	pm_runtime_disable(dev);
-+	return ret;
- }
- 
- static void ti_pipe3_remove(struct platform_device *pdev)
 -- 
 2.53.0
 
