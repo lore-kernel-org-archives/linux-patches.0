@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380148;
-	b=EoyGHaFGQwlhwjqkFru68lBsKjZHFw6ZgKxsYEQ/pzeP2rXysbkZLn44R0+El9MTNMuC
-	 KKrPcpYotDdGvyv0g7xeA54Ri+7wIPvkPsqol+fnkCP4HJE2PqReREvJOnDlLTnQGCyow
-	 6xD4/4g4rQE4UGaqpXqpjJMtGM1zQPCmO4HxEwKIEMtSmbQL1Gont+cqid/1D7fFzV1PC
-	 Cl503gnKvxWCtzH9MvIzPNFgohMxOoqMWrZqMn3L05hDDgk1UnCq9dwkDmsb2iWq595Dl
-	 Ul/h2rmLgyfrOy/lUfZ9A3MdEamdyZaVbYloaN6F3DTFabU4wzYsHGGEx5wICmyZ+/Q==
+	t=1796380150;
+	b=Uf/3+jnSayX+0bz1MzzXs9MoVo8Se7mfriZt4TNn9pPBV7NcbbSsxIns0RzozbS5Mbb+
+	 P1TCW5k88W7BRWhdgmuot3aChFXm6160gnuZwLSgOxkqbQMF8IzhxtY2/vdXHC30j9V01
+	 63TMWKzjL6KJZCnTCvL+yH52vE14safCrBODYyt3mKq8XwTH1/bDwZnNHWElJAyHgHW0f
+	 vPxom7GTkQHjiUfvLtiHjtSB6E3p9VkS6u03k+rhUk4U6tsDh3zuNrdcz9UHxREndNkKZ
+	 ez1F4FaRTitvwQ/NVe+hXegFW0QbBXKzpr8CI/gZHqckvXfZSpmlnq9kfZhL9rGmKGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380148;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380150;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=m6sXJyncW5Hl6GbXgkZ0taHEWt7PyJDnc0p5iVxA6GU=;
-	b=L77B9wi+LdrllJ3nyhxT1/QooXj1R4YmthD0tEZ654kWwzFPv8mQy+twHz3oL/5YCxfL
-	 sQ1rWTea0awNjnI2gt6T/GChKGYNNmc1k5g7zdvPOn9tf4Rr9nLnNDUX4oudfOhkD0Gvz
-	 DQSQxlrxrHSEfL7ukfKEsuySY3ziN4pW2/I9dL4fkezZIHjfWa85ihfhI5a/X0Jz/I/Lm
-	 bZ+PXtexNK0aJes0pzMkukZIkHVpJh4Pjvv6MzI3ney8EXUc+kQXKNwoXKxCEZ5Cv8i0F
-	 d19itjl1bidC+0B03cLJUHJa2/Ku7bkeTLNIzYDBjY/NjYsIRJX3Oq24TksYn1SkdRQ==
+	bh=Vz/3qzebNYeeaK5I5YQIN66y6WfVRH2HUfxwK+XMF1w=;
+	b=IY0X57vO0Z81saOcStfZsx0XBfgE2ol6uj70LbhlN0hL5ddJrU48qKc1x7iFFAtqVJoP
+	 8GzLb6I4wbmrc32mKd983HPlQ7rJIU70taqAM4UqlYf5qKzXKo9nDJCm3DrmkDgPogvKV
+	 4gQ4mgpCbQObxeH6sSOmnGBRLBdmpmsFR5Q9p5/IZxPU2HkM++AkZ0Y9tO4gWFgIZcEiL
+	 gCAw1uNYojx9Z9aLc0yCwXlSjGDQ0O1GRv3i+AQXljo3wy4QeNLZ9mPmGJ8h0H5aehv9j
+	 bUolfMe8GmOqmbRcnuAOyy3KFqYXUxgQaqzNB2vr0uTWvrOy9aQo61ItCJ5JxfyGd/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PTlICQqi;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Diot/ZYP";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24500606A335;
-	Fri,  4 Dec 2026 10:29:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DDBF606A69C;
+	Fri,  4 Dec 2026 10:29:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PTlICQqi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53C781F00933;
-	Fri,  4 Dec 2026 10:29:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Diot/ZYP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9E601F00A06;
+	Fri,  4 Dec 2026 10:29:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380147;
-	bh=m6sXJyncW5Hl6GbXgkZ0taHEWt7PyJDnc0p5iVxA6GU=;
+	s=korg; t=1796380150;
+	bh=Vz/3qzebNYeeaK5I5YQIN66y6WfVRH2HUfxwK+XMF1w=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PTlICQqiS+nNzpEsyreOJ/1gLbn8kBJ4xSTEPY+hYCMXt8Inhl0nMKTYo6W5CMfaI
-	 hC0K5p1Otu0QzgSNH67dVpAjTw1+kMiiupJuW/5RUgMvTmrAc4lVlhpft8p00UFxMf
-	 zEaHy5wp2oJYYVTf1Xml0fk2F2F2ZtGTaSTiLuFA=
+	b=Diot/ZYPT8O+lY71lWG1PWKbG/3tG7kaN67bNJnLjFm0aBDrIg2XzttQsUprZWF7J
+	 MB3lLSAgYyobv7NYnsCEDMkeVngpN+PmHitI18r/kLIRMTTvpEfJhBNE3oCPTmlRaG
+	 I/9Y4pR0gsTUf97HU4ch72E01v97hD55adVw/w48=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Thaison Phan <thaisonphan@google.com>,
+	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 148/742] tcp: initialize ir_rmt_addr and ir_loc_addr in cookie_v6_check()
-Date: Fri,  4 Dec 2026 19:00:12 +0900
-Message-ID: <20261204100639.051047652@linuxfoundation.org>
+Subject: [PATCH 7.3 149/742] tcp: accecn: initialize AccECN fields in syncookie path
+Date: Fri,  4 Dec 2026 19:00:13 +0900
+Message-ID: <20261204100639.076579099@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -71,71 +72,91 @@ Content-Transfer-Encoding: 8bit
 
 From: Thaison Phan <thaisonphan@google.com>
 
-[ Upstream commit 7411fb1929075884648e9db0b9ec7e424c095185 ]
+[ Upstream commit ce28b1a4d137842e428a578269c35d6c84109438 ]
 
-Commit a3a128f611a9 ("inet: consolidate inet_csk_clone_lock()") moved
-the LOOPBACK4_IPV6 initialization for passive IPv6 TCP sockets from
-tcp_v6_syn_recv_sock() to tcp_v6_init_req().
+cookie_tcp_reqsk_alloc() and bpf_sk_assign_tcp_reqsk() allocate struct
+request_sock without __GFP_ZERO, leaving saw_accecn_opt,
+accecn_fail_mode, syn_ect_rcv, and syn_ect_snt uninitialized. When
+accecn_ok is negotiated in cookie_{v4,v6}_check(),
+tcp_ecn_openreq_child() reads all four fields to initialize the child
+socket's AccECN state.
 
-IPv6 SYN cookie connections allocate a fresh request_sock without
-__GFP_ZERO and call tcp_v6_syn_recv_sock() without tcp_v6_init_req(),
-leaving ireq->ir_rmt_addr and ireq->ir_loc_addr uninitialized in
-cookie_v6_check(). inet_csk_clone_lock() then copies uninitialized slab
-bytes into sk_daddr, sk_rcv_saddr, and inet_saddr, exposing them to
-tracepoints and bpf_sock and causing inet_daddr != LOOPBACK4_IPV6 checks
-(such as IP_OPTIONS in do_ip_setsockopt()) to misclassify native IPv6
-child sockets as IPv4-mapped.
+In addition, because the temporary request_sock used to send a cookie
+SYN-ACK is immediately freed, treq->syn_ect_snt is lost. For AccECN
+connections where the listener marks ECT on the SYN-ACK, leaving
+syn_ect_snt as 0 causes tcp_accecn_third_ack() to see a mismatch between
+the expected Not-ECT and the peer's reflected ECT in the ACE field,
+erroneously flagging TCP_ACCECN_ACE_FAIL_RECV in accecn_fail_mode. Refer
+to Table 4 of RFC 9768 for more details.
 
-This was originally noticed via an out-of-tree socket hook observing
-inet_sk(sk)->inet_saddr != LOOPBACK4_IPV6 on KASAN test runs. KASAN
-enables SLUB_RCU_DEBUG by default, introducing an RCU grace period that
-prevents cookie_v6_check() from reusing the warm request_sock initialized
-during the initial SYN. Upstream, with tcp_syncookies=2,
-SLUB_RCU_DEBUG=y, and slub_debug=P, sock:inet_sock_set_state shows slab
-poison instead of 127.0.0.6:
+Initialize the AccECN fields in cookie_tcp_reqsk_init() to match
+tcp_openreq_init(). For kernel-generated cookies (!req->syncookie), set
+syn_ect_snt from the listener's TOS/tclass in cookie_{v4,v6}_check() to
+match tcp_{v4,v6}_send_synack(); for BPF custom syncookies
+(req->syncookie), leave syn_ect_snt at 0 (Not-ECT) since the SYN-ACK was
+built by the BPF program rather than the kernel and bpf_tcp_req_attrs
+does not report the SYN-ACK ECN codepoint.
 
-  ... sock:inet_sock_set_state: family=AF_INET6 protocol=IPPROTO_TCP \
-      sport=59839 dport=41050 \
-      saddr=90.90.90.90 daddr=90.90.90.90 \
-      saddrv6=::1 daddrv6=::1 \
-      oldstate=TCP_LISTEN newstate=TCP_SYN_RECV
+Found by AI-assisted code inspection comparing tcp_openreq_init() and
+cookie_tcp_reqsk_init() while investigating the cookie_v6_check()
+LOOPBACK4_IPV6 bug. Reproduced in a QEMU VM with tcp_syncookies=2,
+tcp_ecn=3, SLUB_RCU_DEBUG=y, and slub_debug=P, observing bogus
+tcpi_accecn_fail_mode and tcpi_accecn_opt_seen values in TCP_INFO on the
+accepted child socket (and tcpi_accecn_fail_mode=0x2 on ECT(0)
+listeners), and tested with packetdrill AccECN and syncookie selftests.
 
-Initialize ireq->ir_rmt_addr and ireq->ir_loc_addr to LOOPBACK4_IPV6 in
-cookie_v6_check() to match tcp_v6_init_req(). Tested against a QEMU
-reproducer checking inet_sock_set_state and IP_OPTIONS, as well as the
-packetdrill syncookie selftests.
-
-Fixes: a3a128f611a9 ("inet: consolidate inet_csk_clone_lock()")
+Fixes: 3cae34274c79 ("tcp: accecn: AccECN negotiation")
+Fixes: b40671b5ee58 ("tcp: accecn: AccECN option failure handling")
 Signed-off-by: Thaison Phan <thaisonphan@google.com>
+Reviewed-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 Reviewed-by: Eric Dumazet <edumazet@kernel.org>
-Link: https://patch.msgid.link/20261118210933.2477423-2-thaisonphan@google.com
+Link: https://patch.msgid.link/20261118210933.2477423-3-thaisonphan@google.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
+ net/ipv4/syncookies.c | 7 +++++++
  net/ipv6/syncookies.c | 3 +++
- 1 file changed, 3 insertions(+)
+ 2 files changed, 10 insertions(+)
 
+diff --git a/net/ipv4/syncookies.c b/net/ipv4/syncookies.c
+index 4e0ff3b820627..89169c82431c1 100644
+--- a/net/ipv4/syncookies.c
++++ b/net/ipv4/syncookies.c
+@@ -290,6 +290,10 @@ static int cookie_tcp_reqsk_init(struct sock *sk, struct sk_buff *skb,
+ 	 */
+ 	treq->txhash = treq->snt_isn;
+ 	treq->syn_tos = TCP_SKB_CB(skb)->ip_dsfield;
++	treq->saw_accecn_opt = TCP_ACCECN_OPT_NOT_SEEN;
++	treq->accecn_fail_mode = 0;
++	treq->syn_ect_rcv = 0;
++	treq->syn_ect_snt = 0;
+ 
+ #if IS_ENABLED(CONFIG_MPTCP)
+ 	treq->is_mptcp = sk_is_mptcp(sk);
+@@ -502,6 +506,9 @@ struct sock *cookie_v4_check(struct sock *sk, struct sk_buff *skb)
+ 		ireq->rcv_wscale = rcv_wscale;
+ 	ireq->ecn_ok &= cookie_ecn_ok(net, &rt->dst);
+ 	treq->accecn_ok = ireq->ecn_ok && cookie_accecn_ok(th);
++	/* SYN-ACK was not sent by the kernel if req->syncookie is set. */
++	if (!req->syncookie)
++		treq->syn_ect_snt = READ_ONCE(inet_sk(sk)->tos) & INET_ECN_MASK;
+ 
+ 	ret = tcp_get_cookie_sock(sk, skb, req, &rt->dst);
+ 	/* ip_queue_xmit() depends on our flow being setup
 diff --git a/net/ipv6/syncookies.c b/net/ipv6/syncookies.c
-index b581cb1ee2e8a..b33011b71fff6 100644
+index b33011b71fff6..e8d45a627ca26 100644
 --- a/net/ipv6/syncookies.c
 +++ b/net/ipv6/syncookies.c
-@@ -17,6 +17,7 @@
- #include <net/ipv6.h>
- #include <net/tcp.h>
- #include <net/tcp_ecn.h>
-+#include <net/transp_v6.h>
+@@ -276,6 +276,9 @@ struct sock *cookie_v6_check(struct sock *sk, struct sk_buff *skb)
+ 		ireq->rcv_wscale = rcv_wscale;
+ 	ireq->ecn_ok &= cookie_ecn_ok(net, dst);
+ 	tcp_rsk(req)->accecn_ok = ireq->ecn_ok && cookie_accecn_ok(th);
++	/* SYN-ACK was not sent by the kernel if req->syncookie is set. */
++	if (!req->syncookie)
++		tcp_rsk(req)->syn_ect_snt = READ_ONCE(np->tclass) & INET_ECN_MASK;
  
- #define COOKIEBITS 24	/* Upper bits store count */
- #define COOKIEMASK (((__u32)1 << COOKIEBITS) - 1)
-@@ -205,6 +206,8 @@ struct sock *cookie_v6_check(struct sock *sk, struct sk_buff *skb)
- 
- 	ireq->ir_v6_rmt_addr = ipv6_hdr(skb)->saddr;
- 	ireq->ir_v6_loc_addr = ipv6_hdr(skb)->daddr;
-+	ireq->ir_rmt_addr = LOOPBACK4_IPV6;
-+	ireq->ir_loc_addr = LOOPBACK4_IPV6;
- 
- 	if (security_inet_conn_request(sk, skb, req)) {
- 		SKB_DR_SET(reason, SECURITY_HOOK);
+ 	ret = tcp_get_cookie_sock(sk, skb, req, dst);
+ 	if (!ret) {
 -- 
 2.53.0
 
