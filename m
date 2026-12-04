@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379298;
-	b=O/E7WYtWbu4JfYbfSzBEY2Zq4Hrkm/0uCirrrMSdaQB8SnZN1zSFx6RKPyPAjtsMzEWf
-	 Hdpgw04RK8XDTFPqt87Kj87B/p0c14ByuIFe4wN6iDsWRRp7GCn7+8ILk+QGaGU914LqY
-	 phLDu3IDRnPmJA6jnXx0apLgvA8Hgl5s0fWaLSvmQ1kpLKjWNcjtVbQBqRoghFd827A2T
-	 7wKqnyaLjgL4dCLzahjmssXSc6iTFKSovTmxMTZsfoArJrbL9UhVjlmbqFDjqq3jTU3yX
-	 k7GwfdsibSv83qn+X4+G4CtmD4/QS+YDnm0xyook1ldlx0j8DxIYIjnG8PZyqfuZQ7g==
+	t=1796379300;
+	b=FGhnHqdh9iM5Nw2pRv1DrK9Ewr+j/njhLuQOoWmZIbwOJKkywQbOGUwUbNLBgn+7HwSY
+	 6QJkJdUUyKkronoegd8PE/C/nu8ujgudxXVEcCwEOc7SUO5SHrIY9c8FethSJUCunsx79
+	 KJHYBBNYUmHkTJb/Ox3/i3J1/IJc0RZcALESKneKKeCDpRFtH1nZDr9fF+BboHNwj/Y3a
+	 C1N7iGfMpFfkHSFfhCHIUi0iML73gmIkrmqI7IYqkK1rStnAXekOG0wcjs0POc2r7TRUr
+	 +Zf1fcyRkuvW2FKrfOIFTpgRcfPslrUSNnZGios6f4+kICLm0IhxV7zUuJtveDca1jQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379298;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379300;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=1sqWkyrL8fhtBXtUnF44XmBLbAIaddtlLyFIp49hLQA=;
-	b=wGlGHp5XKMzIOD5mvQzipkxjIBNPy81Nw6w3PsTbsJuOs94krUsdyNQYB9v1Avr1px42
-	 PrlgOCxKetMlLJZdNuBPPW047DOZg7le1H7N4eOnA1+kEl7KcKUZHWVOUF8v0im4otKpT
-	 VnfoaefaX3dqF43GQevHLh8FMgmYDglN/btdbz4LK/JekymT+4vNRPANrtU03WaJwyta0
-	 /VIMV/NtZGP+QsR7amcmyledtSPIa2JIHkMUX0ugUwATGCwY8+7c5N5Z+yBGyssjZDdSo
-	 LP/d0lRCspDOCTnmuYQti3EHduB1BKKS2TBKl6W+Rpgc+k4EvZG7rORoxMg8EhBZK9w==
+	bh=ucOv3+/z1kZjxzd4S81IEczfaDdCqyKS7bB6eNA73kk=;
+	b=UEaScQMQ6RWfOa+b97mdW4OggvIJQd7Y9lz5Mv+4XagyEpP705gOzyo/iN5Nqxv8ipdI
+	 ZvidpJtiEh9ZgrIds9LCgejl3HJT9UqPc90jRspxnYgilVlpoTQADkjU3NqVVPH6ehnQ6
+	 1o2wWEhOtVjQKkwfmzeYBaOjY8qX9N0TIZCYPJsg8IrCIasqMdsERgGO+vhNt94FA3MR2
+	 1j34vojzV9fLVvS/h0KPdhGqPuI53n8pdU9fe3v8QOGkzV+GRAUsmaZE62LaMTa1/0E5r
+	 FRGGMXxdfsacRvr2Xth6C+XcgX2sRTn5jPQ0IuVXFZCF6/A18ntobiIW2SetW5QA7EA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="ArY/CJI/";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UCIVMAF1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B178606A322;
-	Fri,  4 Dec 2026 10:14:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93EBC606A322;
+	Fri,  4 Dec 2026 10:15:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ArY/CJI/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B70781F000C2;
-	Fri,  4 Dec 2026 10:14:57 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UCIVMAF1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDAD41F000C2;
+	Fri,  4 Dec 2026 10:14:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379298;
-	bh=1sqWkyrL8fhtBXtUnF44XmBLbAIaddtlLyFIp49hLQA=;
+	s=korg; t=1796379300;
+	bh=ucOv3+/z1kZjxzd4S81IEczfaDdCqyKS7bB6eNA73kk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ArY/CJI/4HtsnFuLyPErQKynXsRF3XC72RpUlKuRnhGsacEC7VedxPr8F/l3VnfAN
-	 7OHl+PEIYmOUuuW3PYTFJTQSk+BDGSxIk9S2X4qmgOKCGicDUhPr2MXpAnd6OeSXTZ
-	 3RdeoUZ9kg6udpVFOdQ5PIy/9VTkCDyskdoGXQA8=
+	b=UCIVMAF1WhJ/hsbA9QdRibZUISH8R4P+nwBlTe4QPJ7xbsYaVB0dypbaH9/VqlTRB
+	 f9dejfdL/xNPbxkXKuMpYwrcg34G6SJ4mVFOpr043jUuQdqxcd0RwsoU7T68bDXEt4
+	 wl1xjyO+QDK7jOJlQSzOj6A20NZCGmvQrc4XeDfw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Heiko Carstens <hca@linux.ibm.com>,
 	=?UTF-8?q?Jan=20H=C3=B6ppner?= <hoeppner@linux.ibm.com>,
 	Stefan Haberland <sth@linux.ibm.com>,
 	Jens Axboe <axboe@kernel.dk>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 024/742] s390/dasd: Fix typo immediatly -> immediately
-Date: Fri,  4 Dec 2026 18:58:08 +0900
-Message-ID: <20261204100635.699703599@linuxfoundation.org>
+Subject: [PATCH 7.3 025/742] s390/dasd: Re-initialize RCD buffer with "V1.0" before every start
+Date: Fri,  4 Dec 2026 18:58:09 +0900
+Message-ID: <20261204100635.724372081@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -73,139 +72,193 @@ Content-Transfer-Encoding: 8bit
 
 From: Stefan Haberland <sth@linux.ibm.com>
 
-[ Upstream commit ae6f19236b5ae4eef4df2780d51bee19add0eba8 ]
+[ Upstream commit 25cdc1f63227a1ea69a1ec823a8a860e33299169 ]
 
-Fix typo in function name dasd_sleep_on_immediatly().
+Under z/VM the Read Configuration Data (RCD) buffer has to start with
+EBCDIC "V1.0" to request the virtual device SNEQ that carries the
+minidisk UIT. The request and the response share the same buffer:
+CP evaluates the magic on the way out and the RCD data is written into
+the same buffer on the way back.
 
-Suggested-by: Heiko Carstens <hca@linux.ibm.com>
+The magic is only written when the request is built and again in
+read_conf_cb() when the original request fails.
+
+Several restart paths do not run that callback:
+ - ERP use the same buffer and if the same error occurs again,
+   the ERP restarts the existing ERP request;
+   if a different error occurs, it adds another ERP request.
+   Neither re-initializes the magic.
+ - Terminated (timed out) ERP requests, killed requests and requests
+   requeued after the last path was gone are restarted without it.
+ - dasd_sleep_on_immediately() overwrites cqr->callback, so read_conf_cb()
+   never ran for dasd_eckd_read_conf_immediately(), and its fastpath
+   retries in dasd_int_handler() do not call a callback either.
+
+If such a restart succeeds, z/VM omits the virtual device SNEQ, the UID
+of that path is built without the UIT and the paths are reported as
+"Not all channel paths lead to the same device" although they lead to
+the same minidisk.
+
+Every start of a request, whatever path led to it, goes through
+dasd_start_IO(). Add an optional prepare_io function to the request
+that dasd_start_IO() calls before every start of the request and of
+its ERP requests, and use it to write the magic for RCD requests.
+
+The ERP handling stays unchanged. read_conf_cb() is no longer needed
+and is removed, which also gets rid of its memset() that only cleared
+a single byte.
+
+Fixes: 5915a873fcb1 ("[S390] dasd: re-initialize read_conf buffer for retries")
+Cc: stable@vger.kernel.org
 Reviewed-by: Jan Höppner <hoeppner@linux.ibm.com>
 Signed-off-by: Stefan Haberland <sth@linux.ibm.com>
-Link: https://patch.msgid.link/20261112102608.1057852-2-sth@linux.ibm.com
+Link: https://patch.msgid.link/20261112102608.1057852-3-sth@linux.ibm.com
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
-Stable-dep-of: 25cdc1f63227 ("s390/dasd: Re-initialize RCD buffer with "V1.0" before every start")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/s390/block/dasd.c       |  4 ++--
- drivers/s390/block/dasd_alias.c |  2 +-
- drivers/s390/block/dasd_eckd.c  | 14 +++++++-------
- drivers/s390/block/dasd_int.h   |  2 +-
- 4 files changed, 11 insertions(+), 11 deletions(-)
+ drivers/s390/block/dasd.c      |  1 +
+ drivers/s390/block/dasd_eckd.c | 52 ++++++++++++----------------------
+ drivers/s390/block/dasd_int.h  | 15 ++++++++++
+ 3 files changed, 34 insertions(+), 34 deletions(-)
 
 diff --git a/drivers/s390/block/dasd.c b/drivers/s390/block/dasd.c
-index 2ffe404b890fd..d74ef737ae26a 100644
+index d74ef737ae26a..3a55c937d0d64 100644
 --- a/drivers/s390/block/dasd.c
 +++ b/drivers/s390/block/dasd.c
-@@ -2576,7 +2576,7 @@ static inline int _dasd_term_running_cqr(struct dasd_device *device)
- 	return rc;
- }
- 
--int dasd_sleep_on_immediatly(struct dasd_ccw_req *cqr)
-+int dasd_sleep_on_immediately(struct dasd_ccw_req *cqr)
- {
- 	struct dasd_device *device;
- 	int rc;
-@@ -2628,7 +2628,7 @@ int dasd_sleep_on_immediatly(struct dasd_ccw_req *cqr)
- 
- 	return rc;
- }
--EXPORT_SYMBOL(dasd_sleep_on_immediatly);
-+EXPORT_SYMBOL(dasd_sleep_on_immediately);
- 
- /*
-  * Cancels a request that was started with dasd_sleep_on_req.
-diff --git a/drivers/s390/block/dasd_alias.c b/drivers/s390/block/dasd_alias.c
-index 8d6c16d35c22a..1ffcfcfe4565f 100644
---- a/drivers/s390/block/dasd_alias.c
-+++ b/drivers/s390/block/dasd_alias.c
-@@ -750,7 +750,7 @@ static int reset_summary_unit_check(struct alias_lcu *lcu,
- 	cqr->buildclk = get_tod_clock();
- 	cqr->status = DASD_CQR_FILLED;
- 
--	rc = dasd_sleep_on_immediatly(cqr);
-+	rc = dasd_sleep_on_immediately(cqr);
- 	return rc;
- }
- 
+@@ -1396,6 +1396,7 @@ int dasd_start_IO(struct dasd_ccw_req *cqr)
+ 		cqr->status = DASD_CQR_ERROR;
+ 		return -EIO;
+ 	}
++	dasd_start_IO_prepare(cqr);
+ 	cqr->startclk = get_tod_clock();
+ 	cqr->starttime = jiffies;
+ 	cqr->retries--;
 diff --git a/drivers/s390/block/dasd_eckd.c b/drivers/s390/block/dasd_eckd.c
-index d3de0d97cca21..73741873d42a4 100644
+index 73741873d42a4..7e60d5b3b343c 100644
 --- a/drivers/s390/block/dasd_eckd.c
 +++ b/drivers/s390/block/dasd_eckd.c
-@@ -922,7 +922,7 @@ static int dasd_eckd_read_conf_immediately(struct dasd_device *device,
- 	set_bit(DASD_CQR_ALLOW_SLOCK, &cqr->flags);
- 	cqr->retries = 5;
- 	cqr->callback = read_conf_cb;
--	rc = dasd_sleep_on_immediatly(cqr);
-+	rc = dasd_sleep_on_immediately(cqr);
- 	return rc;
+@@ -845,20 +845,29 @@ static int dasd_eckd_compare_path_uid(struct dasd_device *device,
+ 	return memcmp(&device_uid, &path_uid, sizeof(struct dasd_uid));
  }
  
-@@ -6009,7 +6009,7 @@ __context_unsafe(/* Conditional locking */)
++/*
++ * The RCD buffer has to start with EBCDIC "V1.0" to show support for
++ * virtual device SNEQ. The RCD data is written into the same buffer, so
++ * a failed attempt may already have overwritten the magic. Re-initialize
++ * it before every start, including restarts by ERP requests.
++ */
++static void dasd_eckd_rcd_prepare_io(struct dasd_ccw_req *cqr)
++{
++	struct ccw1 *ccw = cqr->cpaddr;
++	__u8 *rcd_buffer = dma32_to_virt(ccw->cda);
++
++	rcd_buffer[0] = 0xE5;
++	rcd_buffer[1] = 0xF1;
++	rcd_buffer[2] = 0x4B;
++	rcd_buffer[3] = 0xF0;
++}
++
+ static void dasd_eckd_fill_rcd_cqr(struct dasd_device *device,
+ 				   struct dasd_ccw_req *cqr,
+ 				   __u8 *rcd_buffer,
+ 				   __u8 lpm)
+ {
+ 	struct ccw1 *ccw;
+-	/*
+-	 * buffer has to start with EBCDIC "V1.0" to show
+-	 * support for virtual device SNEQ
+-	 */
+-	rcd_buffer[0] = 0xE5;
+-	rcd_buffer[1] = 0xF1;
+-	rcd_buffer[2] = 0x4B;
+-	rcd_buffer[3] = 0xF0;
+ 
+ 	ccw = cqr->cpaddr;
+ 	ccw->cmd_code = DASD_ECKD_CCW_RCD;
+@@ -875,33 +884,10 @@ static void dasd_eckd_fill_rcd_cqr(struct dasd_device *device,
+ 	cqr->retries = 256;
  	cqr->buildclk = get_tod_clock();
  	cqr->status = DASD_CQR_FILLED;
- 
--	rc = dasd_sleep_on_immediatly(cqr);
-+	rc = dasd_sleep_on_immediately(cqr);
- 	if (!rc)
- 		clear_bit(DASD_FLAG_IS_RESERVED, &device->flags);
- 
-@@ -6065,7 +6065,7 @@ __context_unsafe(/* Conditional locking */)
- 	cqr->buildclk = get_tod_clock();
- 	cqr->status = DASD_CQR_FILLED;
- 
--	rc = dasd_sleep_on_immediatly(cqr);
-+	rc = dasd_sleep_on_immediately(cqr);
- 	if (!rc)
- 		set_bit(DASD_FLAG_IS_RESERVED, &device->flags);
- 
-@@ -6120,7 +6120,7 @@ __context_unsafe(/* Conditional locking */)
- 	cqr->buildclk = get_tod_clock();
- 	cqr->status = DASD_CQR_FILLED;
- 
--	rc = dasd_sleep_on_immediatly(cqr);
-+	rc = dasd_sleep_on_immediately(cqr);
- 	if (!rc)
- 		set_bit(DASD_FLAG_IS_RESERVED, &device->flags);
- 
-@@ -6184,7 +6184,7 @@ __context_unsafe(/* Conditional locking */)
- 	cqr->status = DASD_CQR_FILLED;
- 	cqr->lpm = usrparm.path_mask;
- 
--	rc = dasd_sleep_on_immediatly(cqr);
-+	rc = dasd_sleep_on_immediately(cqr);
- 	/* verify that I/O processing didn't modify the path mask */
- 	if (!rc && usrparm.path_mask && (cqr->lpm != usrparm.path_mask))
- 		rc = -EIO;
-@@ -6816,7 +6816,7 @@ static int dasd_eckd_read_message_buffer(struct dasd_device *device,
- 	cqr->block = NULL;
- 	cqr->expires = 10 * HZ;
++	cqr->prepare_io = dasd_eckd_rcd_prepare_io;
  	set_bit(DASD_CQR_VERIFY_PATH, &cqr->flags);
--	/* dasd_sleep_on_immediatly does not do complex error
-+	/* dasd_sleep_on_immediately does not do complex error
- 	 * recovery so clear erp flag and set retry counter to
- 	 * do basic erp */
- 	clear_bit(DASD_CQR_FLAGS_USE_ERP, &cqr->flags);
-@@ -6848,7 +6848,7 @@ static int dasd_eckd_read_message_buffer(struct dasd_device *device,
+ }
  
- 	cqr->buildclk = get_tod_clock();
- 	cqr->status = DASD_CQR_FILLED;
--	rc = dasd_sleep_on_immediatly(cqr);
-+	rc = dasd_sleep_on_immediately(cqr);
- 	if (rc == 0) {
- 		prssdp = (struct dasd_psf_prssd_data *) cqr->data;
- 		message_buf = (struct dasd_rssd_messages *)
+-/*
+- * Wakeup helper for read_conf
+- * if the cqr is not done and needs some error recovery
+- * the buffer has to be re-initialized with the EBCDIC "V1.0"
+- * to show support for virtual device SNEQ
+- */
+-static void read_conf_cb(struct dasd_ccw_req *cqr, void *data)
+-{
+-	struct ccw1 *ccw;
+-	__u8 *rcd_buffer;
+-
+-	if (cqr->status !=  DASD_CQR_DONE) {
+-		ccw = cqr->cpaddr;
+-		rcd_buffer = dma32_to_virt(ccw->cda);
+-		memset(rcd_buffer, 0, sizeof(*rcd_buffer));
+-
+-		rcd_buffer[0] = 0xE5;
+-		rcd_buffer[1] = 0xF1;
+-		rcd_buffer[2] = 0x4B;
+-		rcd_buffer[3] = 0xF0;
+-	}
+-	dasd_wakeup_cb(cqr, data);
+-}
+-
+ static int dasd_eckd_read_conf_immediately(struct dasd_device *device,
+ 					   struct dasd_ccw_req *cqr,
+ 					   __u8 *rcd_buffer,
+@@ -921,7 +907,6 @@ static int dasd_eckd_read_conf_immediately(struct dasd_device *device,
+ 	clear_bit(DASD_CQR_FLAGS_USE_ERP, &cqr->flags);
+ 	set_bit(DASD_CQR_ALLOW_SLOCK, &cqr->flags);
+ 	cqr->retries = 5;
+-	cqr->callback = read_conf_cb;
+ 	rc = dasd_sleep_on_immediately(cqr);
+ 	return rc;
+ }
+@@ -959,7 +944,6 @@ static int dasd_eckd_read_conf_lpm(struct dasd_device *device,
+ 		goto out_error;
+ 	}
+ 	dasd_eckd_fill_rcd_cqr(device, cqr, rcd_buf, lpm);
+-	cqr->callback = read_conf_cb;
+ 	ret = dasd_sleep_on(cqr);
+ 	/*
+ 	 * on success we update the user input parms
 diff --git a/drivers/s390/block/dasd_int.h b/drivers/s390/block/dasd_int.h
-index ef4930432c098..26ecf9f47d2eb 100644
+index 26ecf9f47d2eb..53c450036fe10 100644
 --- a/drivers/s390/block/dasd_int.h
 +++ b/drivers/s390/block/dasd_int.h
-@@ -998,7 +998,7 @@ void dasd_schedule_device_bh(struct dasd_device *);
- void dasd_schedule_block_bh(struct dasd_block *);
- int  dasd_sleep_on(struct dasd_ccw_req *);
- int  dasd_sleep_on_queue(struct list_head *);
--int  dasd_sleep_on_immediatly(struct dasd_ccw_req *);
-+int  dasd_sleep_on_immediately(struct dasd_ccw_req *);
- int  dasd_sleep_on_queue_interruptible(struct list_head *);
- int  dasd_sleep_on_interruptible(struct dasd_ccw_req *);
- void dasd_device_set_timer(struct dasd_device *, int);
+@@ -147,6 +147,8 @@ struct dasd_ccw_req {
+ 	void *data;			/* pointer to data area */
+ 	struct irb irb;			/* device status in case of an error */
+ 	struct dasd_ccw_req *refers;	/* ERP-chain queueing. */
++	/* optional prepare function called before every start_io, must not sleep */
++	void (*prepare_io)(struct dasd_ccw_req *cqr);
+ 	void *function; 		/* originating ERP action */
+ 	void *mem_chunk;
+ 
+@@ -892,6 +894,19 @@ static inline void *dasd_get_callback_data(struct dasd_ccw_req *cqr)
+ 	return cqr->callback_data;
+ }
+ 
++/*
++ * Walk down the ERP chain to the original CQR and call its
++ * prepare_io function if set.
++ */
++static inline void dasd_start_IO_prepare(struct dasd_ccw_req *cqr)
++{
++	/* ERP requests use the prepare function of the original request */
++	while (cqr->refers)
++		cqr = cqr->refers;
++	if (cqr->prepare_io)
++		cqr->prepare_io(cqr);
++}
++
+ static inline bool dasd_req_conflict(struct dasd_ccw_req *cqr1,
+ 				     struct dasd_ccw_req *cqr2)
+ {
 -- 
 2.53.0
 
