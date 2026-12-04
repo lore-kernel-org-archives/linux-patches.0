@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386616;
-	b=TcNyF28mKd4pVWGQNnsp9VMgpd2vGErVaoYpSIhx7xM3+/yJLA8J7EkCyTcbZiz/dmaH
-	 HTc/RTUsyBTSXv2mUah4wahM8v8lMkdL4PoYsyLbf2Rn3TD/6UV8MrFjiZFB9mfRy9vu/
-	 JABTsnnMto9EB3qU+SCdR5Lo8eS+wespDzl6VVeJiPjaV52CQXBxFpaWL12Lzt/WW0nEH
-	 ips5e/mawnZ1QmWbg+rPCIMuCjUPO2bsgP7GHrWGSvT/ZdD0K2BrdXjO4RHbkEJtK5ksp
-	 FQTRNEg2qX0mDgiy79mavyHlBQnhPS9mRrJl0e+Qc7QZB8VIuaOUEddX0k1rhh31rKw==
+	t=1796386618;
+	b=QxGwtcpMmHjaJ4+KqQ/+IXRp9D9KcxrI0wyWF5UXMfF6i4ABiJD32njB6mCA5T4XIxt+
+	 7FTSbTeQLUMvbPIaNXlPq/2hXnYbHbs2plniZghxI0IuDR6q8yWZVVQImXXwWTqpLeg2T
+	 jQXV6CllnCoiyv7RzA9zotEXSJvQ7uDwWrXi/3NGT73TWu3WTIewXFsL2E1maRyLIj3NB
+	 7Gl9asrSoKkgKmEQhsAIyols9+9RRzKb9mH+v1vMNK0XJ6IoWx3SsCBKgokCAbaaHsXww
+	 ElaUODXCNinATAfswMt+EUzZ6uuAAWHfCBsL1WdyMNX4IwsjXMwwJmlus89qZn5eJgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386616;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386618;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=bI9orA7HkXXf5VC1H08MI3jK4RDh99dx34HieTWVNwI=;
-	b=Ecu5MZKi5oQcha5EqQT8okkU3xIo3fPa5lH1b54J3zan35urS1X/bMuH1KIiiOOj5EcU
-	 qivS8nIvRsRQToZWdgjJfImBCbpd12ZUEO/AWHcMG9NfgxOsqJSg5Z4Y/vfioCNn8/4kH
-	 iLltvMHgJYjFx6eehhl74kR/BZJ6mKx5i/vLNP83vRQaIweAEGauY0+1ayyduVY7co5zp
-	 o7Brq2N2o9ytU5dChZR9uA99snlFJPRXt6WBBT3Uxj9S+7waQChJdOXua7C45IZOJ0ope
-	 3+Kn5n5+gh+clIwUbNAMfto+9Pl/rypFgIiaHToRBngLM2KJ7tOJjO3V8mkh2WlUBOg==
+	bh=dOk8qVvsv8u1xd93mPKOIQanWi/XN8CohovYm7t7zro=;
+	b=n1UAhHW6BgA2e+hlKXVyVxKUPCC5vUo/X8LMJ63b2uSj43rU6a/u8YRlzctCjrkte+ZX
+	 aQFSBmQak1ZrYyfNAz5uwsyh1rhFQ2B9FtVSHsfGIWDrG5Vlg/z/ZG0tz+R5FfVv5+A7u
+	 Hdc/bfpshSeF84bLsnI+Yh6SWlKNo2+6/UHd7pyc9lbNgAV/Qad3HvezQk/EY5CaJpC3a
+	 WgOkLUU9wKbxwt5+ee18peFdsR05yaz6SCwnwKDZ+7m4gTPRXwQOS3gkxclpo4SRLLlXU
+	 /oKJ7Vx+X0UhG9W0q8sNaaqNgHJDIQtyO8OQ1Fhj6X5odKe1AJtubc25wa0gr1de+sw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lOMVHjUI;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jhvMkrjy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA77A606A322;
-	Fri,  4 Dec 2026 12:16:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 264A1606A32D;
+	Fri,  4 Dec 2026 12:16:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lOMVHjUI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F1291F000C2;
-	Fri,  4 Dec 2026 12:16:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jhvMkrjy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9877D1F0092C;
+	Fri,  4 Dec 2026 12:16:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386615;
-	bh=bI9orA7HkXXf5VC1H08MI3jK4RDh99dx34HieTWVNwI=;
+	s=korg; t=1796386618;
+	bh=dOk8qVvsv8u1xd93mPKOIQanWi/XN8CohovYm7t7zro=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lOMVHjUIWLiAxv0le6bGkptaL/z1NIlNKQv1hdn3IelekJdJL3TYRYmDKj5EE3a3O
-	 hADvgFDQdFAEuoX7a2l4t4gw/JBd6LCPtrhAGH8mUzb5vviKKWwygv2ZF/0WXc7VKR
-	 MFkZQkIWwypWED/3UuTKhCj8BMiQFVCd/0uYBRV4=
+	b=jhvMkrjyXOOcOGh+joF15ebNHqcMnMWtQtwUHxKRKpyDxnz3mtKYDdYQ60bu2y//E
+	 nv/W9DLt6H5frS6dwO/euGKxbjrMPh4z4k9MFNu5flRZQmTYiaFeOODTYkVEU/kaoP
+	 2MaBTb+UcrXcv0KFIdVdtRZosjXboa+SVSMsN4GQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sung Byeongchan <tjdqudcks0424@naver.com>,
-	Miquel Raynal <miquel.raynal@bootlin.com>,
+	Xuanqiang Luo <luoxuanqiang@kylinos.cn>,
+	Jedrzej Jagielski <jedrzej.jagielski@intel.com>,
+	Aleksandr Loktionov <aleksandr.loktionov@intel.com>,
+	Tony Nguyen <anthony.l.nguyen@intel.com>,
 	Jakub Kicinski <kuba@kernel.org>
-Subject: [PATCH 6.6 1040/1167] ieee802154: require CAP_NET_ADMIN for SIOCSIFADDR
-Date: Fri,  4 Dec 2026 19:07:47 +0900
-Message-ID: <20261204100729.290786212@linuxfoundation.org>
+Subject: [PATCH 6.6 1041/1167] iavf: fix ASQ command buffer leak on init failure
+Date: Fri,  4 Dec 2026 19:07:48 +0900
+Message-ID: <20261204100729.317345586@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,56 +70,39 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Sung Byeongchan <tjdqudcks0424@naver.com>
+From: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
 
-commit a0abc1e4c9d5b8b846abe4293b7bca578736da8a upstream.
+commit 2a1f106379a90ce7ac63f96a57c241a4cf20a983 upstream.
 
-PF_IEEE802154 DGRAM sockets are available to ordinary init-net processes.
-Their family-specific SIOCSIFADDR path calls the netdev ioctl directly and
-does not pass through the generic network-device setter capability check.
-An unprivileged process can therefore change the PAN ID and short address
-of a separately administrator-owned down WPAN interface.
+iavf_alloc_adminq_asq_ring() allocates cmd_buf before the remaining ASQ
+resources. If iavf_alloc_asq_bufs() or iavf_config_asq_regs() fails, the
+unwind path elides cmd_buf while freeing the other allocations.
 
-In a local fakelb fixture, uid 1000 changed both identifiers and the values
-remained active through a later administrator interface open in three of
-three fresh KASAN boots.
+The ASQ count is not set until initialization succeeds, so the shutdown
+path cannot reclaim the buffer. Free cmd_buf in the common unwind path.
 
-Require CAP_NET_ADMIN in the socket network namespace before processing
-SIOCSIFADDR. Keep SIOCGIFADDR and all existing state and value checks
-unchanged.
-
-The fixed kernel rejected the same unprivileged request with -EPERM and
-preserved the administrator identity in three of three matched boots.
-Administrator SET, running-device, invalid-value, wrong-device, cleanup,
-later-open and recovery controls passed in all baseline and fixed runs.
-
-The demonstrated impact is local cross-principal WPAN identity and policy
-modification after privileged device setup. Memory corruption, disclosure,
-RCE and LPE were not demonstrated.
-
-Fixes: 9ec767160357 ("net: add IEEE 802.15.4 socket family implementation")
+Fixes: d358aa9a7a2d ("i40evf: init code and hardware support")
 Cc: stable@vger.kernel.org
-Signed-off-by: Sung Byeongchan <tjdqudcks0424@naver.com>
-Reviewed-by: Miquel Raynal <miquel.raynal@bootlin.com>
-Link: https://patch.msgid.link/20261107093601.619363-1-tjdqudcks0424@naver.com
+Signed-off-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+Reviewed-by: Jedrzej Jagielski <jedrzej.jagielski@intel.com>
+Reviewed-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
+Signed-off-by: Tony Nguyen <anthony.l.nguyen@intel.com>
+Link: https://patch.msgid.link/20261113004602.129864-6-anthony.l.nguyen@intel.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/ieee802154/socket.c |    4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/net/ethernet/intel/iavf/iavf_adminq.c |    1 +
+ 1 file changed, 1 insertion(+)
 
---- a/net/ieee802154/socket.c
-+++ b/net/ieee802154/socket.c
-@@ -128,6 +128,10 @@ static int ieee802154_dev_ioctl(struct s
- 	int ret = -ENOIOCTLCMD;
- 	struct net_device *dev;
- 
-+	if (cmd == SIOCSIFADDR &&
-+	    !ns_capable(sock_net(sk)->user_ns, CAP_NET_ADMIN))
-+		return -EPERM;
-+
- 	if (get_user_ifreq(&ifr, NULL, arg))
- 		return -EFAULT;
+--- a/drivers/net/ethernet/intel/iavf/iavf_adminq.c
++++ b/drivers/net/ethernet/intel/iavf/iavf_adminq.c
+@@ -81,6 +81,7 @@ static enum iavf_status iavf_alloc_admin
+  **/
+ static void iavf_free_adminq_asq(struct iavf_hw *hw)
+ {
++	iavf_free_virt_mem(hw, &hw->aq.asq.cmd_buf);
+ 	iavf_free_dma_mem(hw, &hw->aq.asq.desc_buf);
+ }
  
 
 
