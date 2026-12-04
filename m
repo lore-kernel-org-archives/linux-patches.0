@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382182;
-	b=zEZ1DoVupFz8k8Il0JO56nRIQ1v/FfVTQ0T70Lve9p2Ln77Fy+QKJjRhjoLWN5Ro8+m6
-	 M8y4rZxWyesCSZCIcWJ8zi21c0x1cE0EIllr7Z8F3s0GXchhv3JI1SrywkF62mH+qHCC4
-	 7MutnPHlJg+npn1lSgqHhH7oFluN9ElNp1Swr679dXKHizmiDxJm1Xs4wZvPNHBXuFg48
-	 WYItSJOPop6An2o0CaaN8Urg/GniqnpbqTsnTYK5QRMWMtzdmDh5FH2JRMf/CMrEJ7lnX
-	 Bj2STPIpLQuolZJK5p0X2ep4LglmPlbNkxO/BhgLX0TwYHS71J76XDaopTdoFLaeOLQ==
+	t=1796382184;
+	b=Zdw5AVZmpXmvhKD6zV1EhziUMzfdatHe7Dxwao+4FNJR6+Pi9OHEq8GmPx/D9MUvcRRq
+	 dFBZvAke5JH559iRy/yZlf8HSh3I0TLhrAInfyTo5aEjHxBovBTStMrsDm5UUhXJjTO8m
+	 pnOj/BBeqwT53OzYtz9U0MJ/66FGX2mhb16zOieN+IwF645TOABKvW5lRStA81iTAl6p6
+	 rSmohkycXuzKxiEKxoEWB3R6Jo8TGFzaCIHoyqj2ML3GioGb37YSre/VYq40y2z/42wGY
+	 g+KnNUGb16H/UCkKIFDawMdYR0vBVpPElbKYIsMtYyrywOOtB6sZNnA4DN8L2lZ0ujw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382182;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382184;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=CG/DEcRfquc77YE8/44hhV5x9AbNq/4rGXzJN9CAL2I=;
-	b=WZ4yPzh3rH5Vb+887ZNcqvQQpW6f3zjVLP7nbJIPtw5nLANDl6IJMZY4DRGjZHkUa9d9
-	 CrXQJKu4vSisSWYXXjzaTORFZhLtX3cRmTcD11FwI74/6gTMlHtMkgl7A9e6aHU+3PSwo
-	 9WyZrVTA5k5K4JFyCDggYa2XcWZ2i3asH2MNn6u/n8E6DeSSY+yE6zY8YkaVeDt0Vc8Dz
-	 4tUaKJPmXyhKRUAHCcX66MJmlvPfSj2OCO0mvhzSNG/3ByLmWIemZV5+2gwFsfIZI8TbC
-	 jhXYVcNbnDJKF2puPaBjPr1wp+1gJ1c3Ir2v5eESY2dJUzesL6kZVqwYYhSiL2lZKzg==
+	bh=kUkMiFU34/S+r2FKUW6ZWqDz+YRyApxsoQtN7Iy636E=;
+	b=ibpJcLi6GmG1S9JMZ/0LMMkoNVpdLd/zXdSsQB/ylOVESrHZZ5xlXZoFvYoVyQmw/bAq
+	 Q9kOAVrXaWHGcQRZwSu10xaqGFjBRSxZmanlWVugynSvQbiAMztYbU+CWHLOeR8Wi7wem
+	 3AMlTRErZEiq1VI6Y5Ay8uLrbfXOVzjyrDgaxKIZ2vOLH10dmdBHkPOE5KkoW5cbxmdES
+	 vMow1tHGAk+eMeQHhyxcaSUsiFue15HOb0If0tU0G4ZgsZj2CLtCMl4LF07T/IpoNP9gM
+	 F0Kj+6S1TaN5RDltnGkOCRUQPjE70N8wg/9UINjnsAap9e6eiFPeBS3cJ4IBL/fMG0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EYSVyqzg;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="FNF/6/As";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55E2F606A322;
-	Fri,  4 Dec 2026 11:03:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 999F0606A322;
+	Fri,  4 Dec 2026 11:03:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EYSVyqzg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E11791F00897;
-	Fri,  4 Dec 2026 11:03:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FNF/6/As
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 122291F000C2;
+	Fri,  4 Dec 2026 11:03:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382182;
-	bh=CG/DEcRfquc77YE8/44hhV5x9AbNq/4rGXzJN9CAL2I=;
+	s=korg; t=1796382184;
+	bh=kUkMiFU34/S+r2FKUW6ZWqDz+YRyApxsoQtN7Iy636E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EYSVyqzgCap5yMGKD4C7+XlaX2jQD40qEfCW578Gh9N1EdL9iOBrSdMSJ9OFz9ZNt
-	 mSTr9ISVht16JWRnVISZM2TFgs2mIoInHV0BGUNEji5RgkuUhQkbVcVnj2h68AHGsc
-	 1OlTzGia18mEHCkjzOKRQFfbCpKHSyrAHD4bOZlE=
+	b=FNF/6/AsTJFlsjcGbXdjy8Vbfubq3F+zefHMjpoFj7zKobNoX+4Auk3kiP7GMhxgc
+	 gWZHWauZ3ImhJ+gUlTmctIjHjXwcdC+n92Rp8jtd3bAu/NP9c5xqO8GWxV11rfYD+j
+	 Xpy/dQZPDMAM2f7WE8EF3pkuhPgdtdqqvpgKLySc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ruben Wauters <rubenru09@aol.com>,
-	Lyude Paul <lyude@redhat.com>,
+	Joe Finzel <joe@sudmix.de>,
 	Dave Airlie <airlied@redhat.com>
-Subject: [PATCH 6.18 344/703] drm/nouveau/disp: Set drm_mode_config_funcs.atomic_(check|commit) (attempt 2)
-Date: Fri,  4 Dec 2026 19:04:03 +0900
-Message-ID: <20261204100636.937385829@linuxfoundation.org>
+Subject: [PATCH 6.18 345/703] drm/nouveau/gsp: only handle GSP interrupts routed to the host
+Date: Fri,  4 Dec 2026 19:04:04 +0900
+Message-ID: <20261204100636.964348706@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -68,61 +67,95 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Dave Airlie <airlied@redhat.com>
+From: Joe Finzel <joe@sudmix.de>
 
-commit ed7fb901fce31588bd12ab95adc36ebcb51bc8ea upstream.
+commit 54d3ff1b5ac08d0e28029b93a1719ddd9ff670a4 upstream.
 
-commit 604826acb3f5 attempted to add these flags but
-commit 6c65db809796 reverted it due to it
-failing on hw from pre-atomic times.
+The GSP's interrupt handler takes every pending interrupt the RISC-V
+IRQMASK enables as its own, without looking at IRQDEST, which says
+whether an interrupt goes to the host or to the GSP itself. One that
+belongs to GSP-RM, pending when the host's handler runs for the message
+queue, is reported as unknown, cleared and masked off with IRQMCLR,
+taking it away from the firmware:
 
-So use a second set of functions.
+  nouveau 0000:01:00.0: gsp: intr 00040000
 
-original commit msg from Lyude:
-"Apparently we never actually filled these in, despite the fact that we do
-in fact technically support atomic modesetting.
+NVIDIA's driver reads the interrupts routed to the host as
+IRQSTAT & IRQMASK & IRQDEST (kflcnRiscvReadIntrStatus_TU102() and
+_GA102()). Do the same, with IRQDEST from NVIDIA's register headers
+next to IRQMASK on each falcon.
 
-Since not having these filled in causes us to potentially forget to disable
-fbdev and friends during suspend/resume, let's fix it."
+Seen once in a few boots on an RTX 3070 Ti (GA104, GSP-RM 570.144),
+before the login prompt. There IRQMASK reads 0x01049042 and IRQDEST
+0x01000040: 0x00040000 is enabled but routed to the GSP.
 
-Reported-by: Ruben Wauters <rubenru09@aol.com>
-Closes: https://gitlab.freedesktop.org/drm/nouveau/-/work_items/517
-Fixes: 6c65db809796 ("Revert "drm/nouveau/disp: Set drm_mode_config_funcs.atomic_(check|commit)"")
+Fixes: 830531e94712 ("drm/nouveau/gsp/r535: add interrupt handling")
 Cc: stable@vger.kernel.org
-Reviewed-by: Lyude Paul <lyude@redhat.com>
+Signed-off-by: Joe Finzel <joe@sudmix.de>
+Reviewed-by: Dave Airlie <airlied@redhat.com>
 Signed-off-by: Dave Airlie <airlied@redhat.com>
-Link: https://patch.msgid.link/20261111-nouveau-atomic-fix-v1-1-118e65d3a2f5@redhat.com
+Link: https://patch.msgid.link/20261023-nouveau-gsp-irqdest-v1-1-5dd6131faa14@sudmix.de
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/nouveau/nouveau_display.c |   11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/nouveau/include/nvkm/engine/falcon.h  |    1 +
+ drivers/gpu/drm/nouveau/nvkm/subdev/gsp/ga100.c       |    1 +
+ drivers/gpu/drm/nouveau/nvkm/subdev/gsp/ga102.c       |    1 +
+ drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/gsp.c |    4 +++-
+ drivers/gpu/drm/nouveau/nvkm/subdev/gsp/tu102.c       |    1 +
+ 5 files changed, 7 insertions(+), 1 deletion(-)
 
---- a/drivers/gpu/drm/nouveau/nouveau_display.c
-+++ b/drivers/gpu/drm/nouveau/nouveau_display.c
-@@ -353,6 +353,11 @@ static const struct drm_mode_config_func
- 	.fb_create = nouveau_user_framebuffer_create,
- };
+--- a/drivers/gpu/drm/nouveau/include/nvkm/engine/falcon.h
++++ b/drivers/gpu/drm/nouveau/include/nvkm/engine/falcon.h
+@@ -63,6 +63,7 @@ struct nvkm_falcon_func {
+ 	int (*select)(struct nvkm_falcon *);
+ 	u32 addr2;
+ 	u32 riscv_irqmask;
++	u32 riscv_irqdest;
+ 	bool reset_pmc;
+ 	int (*reset_eng)(struct nvkm_falcon *);
+ 	int (*reset_prep)(struct nvkm_falcon *);
+--- a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/ga100.c
++++ b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/ga100.c
+@@ -27,6 +27,7 @@ ga100_gsp_flcn = {
+ 	.enable = gm200_flcn_enable,
+ 	.addr2 = 0x1000,
+ 	.riscv_irqmask = 0x2b4,
++	.riscv_irqdest = 0x2b8,
+ 	.reset_eng = gp102_flcn_reset_eng,
+ 	.reset_wait_mem_scrubbing = gm200_flcn_reset_wait_mem_scrubbing,
+ 	.bind_inst = gm200_flcn_bind_inst,
+--- a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/ga102.c
++++ b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/ga102.c
+@@ -140,6 +140,7 @@ ga102_gsp_flcn = {
+ 	.select = ga102_flcn_select,
+ 	.addr2 = 0x1000,
+ 	.riscv_irqmask = 0x528,
++	.riscv_irqdest = 0x52c,
+ 	.reset_eng = gp102_flcn_reset_eng,
+ 	.reset_prep = ga102_flcn_reset_prep,
+ 	.reset_wait_mem_scrubbing = ga102_flcn_reset_wait_mem_scrubbing,
+--- a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/gsp.c
++++ b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/gsp.c
+@@ -64,7 +64,9 @@ r535_gsp_intr(struct nvkm_inth *inth)
+ 	u32 intr = nvkm_falcon_rd32(&gsp->falcon, 0x0008);
+ 	u32 inte = nvkm_falcon_rd32(&gsp->falcon, gsp->falcon.func->addr2 +
+ 						  gsp->falcon.func->riscv_irqmask);
+-	u32 stat = intr & inte;
++	u32 dest = nvkm_falcon_rd32(&gsp->falcon, gsp->falcon.func->addr2 +
++						  gsp->falcon.func->riscv_irqdest);
++	u32 stat = intr & inte & dest;
  
-+static const struct drm_mode_config_funcs nouveau_mode_config_funcs_atomic = {
-+	.fb_create = nouveau_user_framebuffer_create,
-+	.atomic_commit = drm_atomic_helper_commit,
-+	.atomic_check = drm_atomic_helper_check,
-+};
- 
- struct nouveau_drm_prop_enum_list {
- 	u8 gen_mask;
-@@ -653,7 +658,11 @@ nouveau_display_create(struct drm_device
- 	drm_mode_create_scaling_mode_property(dev);
- 	drm_mode_create_dvi_i_properties(dev);
- 
--	dev->mode_config.funcs = &nouveau_mode_config_funcs;
-+	/* this only gets set if the driver has the ATOMIC flag */
-+	if (drm_drv_uses_atomic_modeset(dev))
-+		dev->mode_config.funcs = &nouveau_mode_config_funcs_atomic;
-+	else
-+		dev->mode_config.funcs = &nouveau_mode_config_funcs;
- 
- 	dev->mode_config.min_width = 0;
- 	dev->mode_config.min_height = 0;
+ 	if (!stat) {
+ 		nvkm_debug(subdev, "inte %08x %08x\n", intr, inte);
+--- a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/tu102.c
++++ b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/tu102.c
+@@ -363,6 +363,7 @@ tu102_gsp_flcn = {
+ 	.enable = gm200_flcn_enable,
+ 	.addr2 = 0x1000,
+ 	.riscv_irqmask = 0x2b4,
++	.riscv_irqdest = 0x2b8,
+ 	.reset_eng = gp102_flcn_reset_eng,
+ 	.reset_wait_mem_scrubbing = gm200_flcn_reset_wait_mem_scrubbing,
+ 	.bind_inst = gm200_flcn_bind_inst,
 
 
