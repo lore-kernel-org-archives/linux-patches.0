@@ -1,56 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388755;
-	b=lSv5N1F3gpDBqN6DsrXpJt9LFnOUn0B5UyEsjUQUmEfgfYt3Tgb+f3nEX1kEfEAb0H1m
-	 qrCQp3Mg1Kn9eEzMdDSEl/SKH2lv29baHZUtNfPktkcGSfuC5tBISW5aHXQ4/v+a/Pt1H
-	 3seXCK6puMtCea90z+9s1PDSGekB+Ga9g+CSslG/R2ubIrC1ilywdpW2s6PSxz6oFxRV0
-	 tCeJH8nbTVnw9RlHSHgms/vAqizIVhgpoWhWCNNBNCcCNlGRHVGZyNhnIfrszOHotrfL1
-	 RhWU8i5N1zuFZbv4WzDVEfoQdpQnXCY3h1uZ9Rr3xaYxU97zLtTYWWkEisUXXPht8yQ==
+	t=1796388758;
+	b=3bRsSBI9ruDlxM6e1H8uIhyehIpCYAXotwQ15pf0oWlFNxrcOdWgsgENp/vAQJQxLMk8
+	 h2KROxZdYSFWGd5n773W70ovc6B6HO/LQXtet7LfeaSY2AdEtZ0Qr9KmdDDQIA6wlNfSd
+	 zaKvHCCxBGRG21Gv+vxrbioUxim/jBJxgXX+yzLjgKvx81+VXAM9tmEnAIlCQ9oJHWOe0
+	 7Yz/eylviMB/wGz0OK5PWGOLdTv8zLxHQ8nzvVd5Jgej1JfAj0RFBRO81WOCvmWe3rQ+u
+	 qs49XYPmweXZDFcsiOZxGQPyeQrVwQO312V37QXwO10BODcegtkmz80qRkiqc86uFnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388755;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388758;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=8BymK7q8Z8GXFlVQ38q6QvdThjg2RNHYnJI3Au9cVbQ=;
-	b=aybico8xr4ZlD4sDdalcPv0/Rfwwo3qWV1JYI4VuCPcZYdKTrRf5A0zlSbqUOX1m7mgE
-	 B3zWXegfcB3aPCJfw3WCw3jOY5DusyvSdMgTe5hqJ9k1n9FhthtUpUKtC9x9UqxDuJ+A5
-	 Cu6tdUjC8d6xOaP6PztdwEjDBvbY10bg0CZuMguYugEc0rYIExKu8GFGlxiiOd6sWz77h
-	 7EzQM8ZZwpbpYk3s+fSbwTM2irCFwRSALJgmXOdaNUFL1/GGwhiVVahlKZg/mIpdwOaOm
-	 X+z1C5REqrx85r4P1BmyqmGAO7vt/wH1ICrtEP4b2Ym9JvtPkV6ZYJNV1Ne8FRpdVHQ==
+	bh=OfwYU1zLamrbP8fQAB/q58H+RO12DfyFuNTTCqAORuo=;
+	b=cvwen3qv7+nsvREeEhxOcWBkskewtDwtt/Gi+EnVLy9LOT8IbC2IX1vP+E8h30oOmKtK
+	 JGsTd6+u3+cAXBzmq9GUcUk4E5XdIr+N2nxLWqfLCQIcJ6jsi9tIfbXYntHNNzdpc8gUe
+	 xjaehrG+ZhnxctxGm0bwpn3Pq+bYSizfyHXLDdtfgfGfGAsQDhslGgHs2ZAykp5O+X5uT
+	 Mh8lMSOpycsnF92IuV2YYv5EvGo0cI3JyZHZ+Rfr3f+Ppvo1aqVSQ2Q2ExvlrLh3HK0nt
+	 rsi3Lcq+NEvjzm+KCvpH2OvMoTFz9TxwIq7B8/oJCUkH3+ikChdacGif9yO0TFgJR6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="diN/XTUv";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eO+eVowA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACD31606A33B;
-	Fri,  4 Dec 2026 12:52:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84619606A32D;
+	Fri,  4 Dec 2026 12:52:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=diN/XTUv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17CA01F00A11;
-	Fri,  4 Dec 2026 12:52:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eO+eVowA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C18CC1F00931;
+	Fri,  4 Dec 2026 12:52:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388755;
-	bh=8BymK7q8Z8GXFlVQ38q6QvdThjg2RNHYnJI3Au9cVbQ=;
+	s=korg; t=1796388758;
+	bh=OfwYU1zLamrbP8fQAB/q58H+RO12DfyFuNTTCqAORuo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=diN/XTUvsL7lCAAPXx3dMimMWvIkAI8UVMUaiTHAODoZAcCFfni4whOXtbDfo5spX
-	 K6iNreixxX1e6PmXwecVhUuezBJ2SleD7eZEbW6nkf9O+FJQbxvzjXGT1L0/2v2hES
-	 LJwVIUmQ14hvvkhWcsvSMNifw/ijMVcT5f6mVV8w=
+	b=eO+eVowAR7RnArYvNLySMdG7rT8R186uKYApdzyTAyQBaLGrcLNcExFgFfeIrJMzl
+	 n1w3x+b1rrH5AJCmHvouYx0xhxVigCjfgSALPN2jJUWfUTt5gOC7e2nV2PuyuQWFOE
+	 Fw5a0BAkZJELgCjs2tu3eHluAmCuDzwe5H2o+Gqw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	syzbot+fe63e4d633540f230624@syzkaller.appspotmail.com,
-	stable <stable@kernel.org>,
-	Krystian Kaniewski <krystianmkaniewski@gmail.com>,
-	syzbot@syzkaller.appspotmail.com,
-	Mehmet Fide <mehmet.fide@screeningeagle.com>,
-	syzbot+bca09f5d8b843bbf7571@syzkaller.appspotmail.com,
+	liuyong <pkfxxxing@gmail.com>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Paulo Alcantara <pc@manguebit.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0740/1059] usb: gadget: u_serial: pin ports while TTYs are installed
-Date: Fri,  4 Dec 2026 19:04:31 +0900
-Message-ID: <20261204100703.149710530@linuxfoundation.org>
+Subject: [PATCH 6.1 0741/1059] smb: client: validate descriptor headers before query result allocation
+Date: Fri,  4 Dec 2026 19:04:32 +0900
+Message-ID: <20261204100703.178307606@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -72,374 +69,92 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Krystian Kaniewski <krystianmkaniewski@gmail.com>
+From: liuyong <pkfxxxing@gmail.com>
 
-[ Upstream commit 1981b53c2b52a00f0f4b9eb87183c9aedc8dac5d ]
+[ Upstream commit ffb59029c0d52bf76fdd2678f5d6fd13e26220dd ]
 
-A slab-use-after-free can occur when gserial_free_line() frees struct
-gs_port while it is still reachable through an installed TTY. The
-port->port.count value tracks successful opens, but it is zero before
-gs_open() and again after gs_close(), before TTY cleanup has finished.
-Teardown can therefore free gs_port while tty_init_dev() or release_tty()
-still accesses its tty_port.
+query_info() uses the server's returned length instead of the caller's
+minimum when a dynamic result is requested. A zero-length ACL response
+can therefore return ZERO_SIZE_PTR to id_mode_to_cifs_acl(), whose
+ownership-change path reads dacloffset before checking the header size.
+A KASAN-enabled test shows a read at address 0x20 and a kernel Oops.
 
-Manage gs_port lifetime with tty_port references. Take a reference in
-gs_install(), drop it in gs_cleanup(), and move the final free to
-gs_port_destruct(). Unregister the TTY device before dropping the owner
-reference.
+Validate the returned range and the caller's minimum before allocating
+the dynamic result. Keep the reported length zero if validation fails.
 
-Keep each minor reserved until the old port is destroyed so an installed
-TTY for one generation cannot overlap a replacement at the same minor.
-Publish the new port before device registration so the cdev and add uevent
-never expose a TTY before gs_install() can pin it. Since commit
-8df07fe93573 ("tty: fix saved termios reset race"), u_serial registration
-no longer frees saved termios. On registration failure, unpublish the port
-before dropping its owner reference.
+Use the security descriptor header size as the minimum in SMB2_query_acl().
+DACL-only and SACL-only xattr queries do not require owner and group SIDs,
+so enforcing MIN_SEC_DESC_LEN would reject short descriptors that these
+queries could previously return. The rewrite paths validate the required
+owner/group SIDs and DACL separately before using their contents.
 
-Check in gs_open() that the installed port is still the published
-generation. Track failures after a successful install so close callbacks
-issued by the TTY core do not decrement port->port.count for opens that
-never incremented it.
+These issues were discovered and fixed by Qihoo 360's Tulongfeng
+multi-agent system.
 
-Fixes: 19b10a8828a6 ("usb: gadget: allocate & giveback serial ports instead hard code them")
-Assisted-by: Gemini:gemini-3.8-flash syzbot
-Reported-by: syzbot+fe63e4d633540f230624@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=fe63e4d633540f230624
-Link: https://syzkaller.appspot.com/ai_job?id=ec789387-2e7b-4a8f-a7a1-a47bf7fa57f5
-Cc: stable <stable@kernel.org>
-Signed-off-by: Krystian Kaniewski <krystianmkaniewski@gmail.com>
-Tested-by: syzbot@syzkaller.appspotmail.com
-Tested-by: Mehmet Fide <mehmet.fide@screeningeagle.com>
-Reported-by: syzbot+bca09f5d8b843bbf7571@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=bca09f5d8b843bbf7571
-Link: https://patch.msgid.link/20261022091359.1187468-1-krystianmkaniewski@gmail.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-[ sashal: adjusted context lines in struct gs_port and hunk headers because the older tree lacks the async_icount/icount field and gs_get_icount, with no functional changes. ]
+Fixes: 9ee2afe5207b ("cifs: prevent copying past input buffer boundaries")
+Cc: stable@vger.kernel.org
+Signed-off-by: liuyong <pkfxxxing@gmail.com>
+Reviewed-by: Namjae Jeon <linkinjeon@kernel.org>
+Signed-off-by: Paulo Alcantara <pc@manguebit.org>
+[ sashal: Replaced struct smb_ntsd with struct cifs_ntsd in the min-length check and macro removal, since this tree predates the rename. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/usb/gadget/function/u_serial.c | 167 ++++++++++++++++++++-----
- 1 file changed, 134 insertions(+), 33 deletions(-)
+ fs/smb/client/cifsacl.h | 14 --------------
+ fs/smb/client/smb2pdu.c | 11 ++++++++++-
+ 2 files changed, 10 insertions(+), 15 deletions(-)
 
-diff --git a/drivers/usb/gadget/function/u_serial.c b/drivers/usb/gadget/function/u_serial.c
-index 3f126381bee3f..03efc35ce4951 100644
---- a/drivers/usb/gadget/function/u_serial.c
-+++ b/drivers/usb/gadget/function/u_serial.c
-@@ -67,10 +67,28 @@
-  *	gserial->ioport == usb_ep->driver_data ... gs_port
-  *	gs_port->port_usb ... gserial
-  *
-- * gs_port <---> tty_struct ... links will be null when the TTY file
-- * isn't opened; managed by gs_open()/gs_close()
-- *	gserial->port_tty ... tty_struct
-- *	tty_struct->driver_data ... gserial
-+ * gs_port <---> tty_struct:
-+ *	tty->driver_data refers to gs_port from install through cleanup,
-+ *	pinning the port via tty_port reference counting.
-+ *	gs_port->port.tty exists only while the port is open.
-+ *
-+ * Each entry in ports[] is guarded by ports[i].lock and models three states:
-+ *   - Free:      !port && !reserved
-+ *   - Published:  port &&  reserved
-+ *   - Retiring:   !port &&  reserved
-+ *
-+ * A minor remains reserved until gs_port_destruct() runs upon final tty_port
-+ * release, preventing minor reuse while cleanup of the installed TTY is still
-+ * underway. The owner reference is retained through device unregister so the
-+ * destructor releases the reservation only after device teardown is complete.
-+ *
-+ * open_close_failures tracks failed gs_open() calls where port->port.count
-+ * was not incremented. The TTY core calls gs_close() on open failure to tear
-+ * down the tty; tracking failures as aggregate credits allows gs_close() to
-+ * consume a credit and exit without decrementing port->port.count. Credits
-+ * are aggregate rather than paired with individual files (another gs_close()
-+ * can consume a failed open's credit before that file's own close runs).
-+ * It is protected by tty_lock.
-  */
+diff --git a/fs/smb/client/cifsacl.h b/fs/smb/client/cifsacl.h
+index ccbfc754bd3c7..fa6bc6d2709f3 100644
+--- a/fs/smb/client/cifsacl.h
++++ b/fs/smb/client/cifsacl.h
+@@ -182,18 +182,4 @@ struct owner_group_sids {
+ 	struct owner_sid group;
+ } __packed;
  
- /* RX and TX queues can buffer QUEUE_SIZE packets before they hit the
-@@ -125,14 +143,16 @@ struct gs_port {
- 	wait_queue_head_t	close_wait;
- 	bool			suspended;	/* port suspended */
- 	bool			start_delayed;	/* delay start when suspended */
-+	unsigned int		open_close_failures; /* protected by tty_lock */
+-/*
+- * Minimum security identifier can be one for system defined Users
+- * and Groups such as NULL SID and World or Built-in accounts such
+- * as Administrator and Guest and consists of
+- * Revision + Num (Sub)Auths + Authority + Domain (one Subauthority)
+- */
+-#define MIN_SID_LEN  (1 + 1 + 6 + 4) /* in bytes */
+-
+-/*
+- * Minimum security descriptor can be one without any SACL and DACL and can
+- * consist of revision, type, and two sids of minimum size for owner and group
+- */
+-#define MIN_SEC_DESC_LEN  (sizeof(struct cifs_ntsd) + (2 * MIN_SID_LEN))
+-
+ #endif /* _CIFSACL_H */
+diff --git a/fs/smb/client/smb2pdu.c b/fs/smb/client/smb2pdu.c
+index 82052c5a0ea43..521a67a21b3e0 100644
+--- a/fs/smb/client/smb2pdu.c
++++ b/fs/smb/client/smb2pdu.c
+@@ -3769,6 +3769,14 @@ query_info(const unsigned int xid, struct cifs_tcon *tcon,
+ 				ses->Suid, info_class, (__u32)info_type);
  
- 	/* REVISIT this state ... */
- 	struct usb_cdc_line_coding port_line_coding;	/* 8-N-1 etc */
- };
- 
- static struct portmaster {
--	struct mutex	lock;			/* protect open/close */
-+	struct mutex	lock;			/* protect open/close and port slot */
- 	struct gs_port	*port;
-+	bool		reserved;
- } ports[MAX_U_SERIAL_PORTS];
- 
- #define GS_CLOSE_TIMEOUT		15		/* seconds */
-@@ -586,22 +606,60 @@ static int gs_start_io(struct gs_port *port)
- 
- /* TTY Driver */
- 
-+static int gs_install(struct tty_driver *driver, struct tty_struct *tty)
-+{
-+	struct gs_port *port;
-+	struct tty_port *tport;
-+	int ret;
-+
-+	mutex_lock(&ports[tty->index].lock);
-+	port = ports[tty->index].port;
-+	if (!port) {
-+		mutex_unlock(&ports[tty->index].lock);
-+		return -ENODEV;
-+	}
-+
-+	tport = tty_port_get(&port->port);
-+	if (!tport) {
-+		mutex_unlock(&ports[tty->index].lock);
-+		return -ENODEV;
-+	}
-+
-+	ret = tty_port_install(tport, driver, tty);
-+	if (ret) {
-+		mutex_unlock(&ports[tty->index].lock);
-+		tty_port_put(tport);
-+		return ret;
-+	}
-+
-+	tty->driver_data = port;
-+	mutex_unlock(&ports[tty->index].lock);
-+
-+	return 0;
-+}
-+
-+static void gs_cleanup(struct tty_struct *tty)
-+{
-+	tty_port_put(tty->port);
-+}
-+
- /*
-- * gs_open sets up the link between a gs_port and its associated TTY.
-- * That link is broken *only* by TTY close(), and all driver methods
-- * know that.
-+ * gs_open associates an open TTY with its gs_port.
-+ *
-+ * There are two TTY-to-port relationships: port->port.tty exists from the
-+ * first successful open until final close, while tty->driver_data is assigned
-+ * during gs_install() and remains valid through gs_cleanup().
-  */
- static int gs_open(struct tty_struct *tty, struct file *file)
- {
- 	int		port_num = tty->index;
--	struct gs_port	*port;
-+	struct gs_port	*port = tty->driver_data;
- 	int		status = 0;
- 
- 	mutex_lock(&ports[port_num].lock);
--	port = ports[port_num].port;
--	if (!port) {
-+	if (ports[port_num].port != port) {
- 		status = -ENODEV;
--		goto out;
-+		goto fail_unlock;
- 	}
- 
- 	spin_lock_irq(&port->port_lock);
-@@ -621,7 +679,7 @@ static int gs_open(struct tty_struct *tty, struct file *file)
- 		if (status) {
- 			pr_debug("gs_open: ttyGS%d (%p,%p) no buffer\n",
- 				 port_num, tty, file);
--			goto out;
-+			goto fail_unlock;
- 		}
- 
- 		spin_lock_irq(&port->port_lock);
-@@ -631,7 +689,6 @@ static int gs_open(struct tty_struct *tty, struct file *file)
- 	if (port->port.count++)
- 		goto exit_unlock_port;
- 
--	tty->driver_data = port;
- 	port->port.tty = tty;
- 
- 	/* if connected, start the I/O stream */
-@@ -655,7 +712,11 @@ static int gs_open(struct tty_struct *tty, struct file *file)
- 
- exit_unlock_port:
- 	spin_unlock_irq(&port->port_lock);
--out:
-+	mutex_unlock(&ports[port_num].lock);
-+	return status;
-+
-+fail_unlock:
-+	port->open_close_failures++;
- 	mutex_unlock(&ports[port_num].lock);
- 	return status;
- }
-@@ -681,6 +742,11 @@ static void gs_close(struct tty_struct *tty, struct file *file)
- 	if (!port)
- 		return;
- 
-+	if (port->open_close_failures > 0) {
-+		port->open_close_failures--;
-+		return;
-+	}
-+
- 	spin_lock_irq(&port->port_lock);
- 
- 	if (port->port.count != 1) {
-@@ -853,8 +919,10 @@ static int gs_break_ctl(struct tty_struct *tty, int duration)
- }
- 
- static const struct tty_operations gs_tty_ops = {
-+	.install =		gs_install,
- 	.open =			gs_open,
- 	.close =		gs_close,
-+	.cleanup =		gs_cleanup,
- 	.write =		gs_write,
- 	.put_char =		gs_put_char,
- 	.flush_chars =		gs_flush_chars,
-@@ -1146,14 +1214,41 @@ static void gs_console_exit(struct gs_port *port)
- 
- #endif
- 
--static int
-+static void gs_port_destruct(struct tty_port *tport)
-+{
-+	struct gs_port *port = container_of(tport, struct gs_port, port);
-+	unsigned int port_num = port->port_num;
-+
-+	mutex_lock(&ports[port_num].lock);
-+	if (WARN_ON(ports[port_num].port))
-+		ports[port_num].port = NULL;
-+	WARN_ON(!ports[port_num].reserved);
-+	if (gs_tty_driver)
-+		gs_tty_driver->ports[port_num] = NULL;
-+	ports[port_num].reserved = false;
-+	mutex_unlock(&ports[port_num].lock);
-+
-+	kfifo_free(&port->port_write_buf);
-+	kfree(port);
-+}
-+
-+static const struct tty_port_operations gs_port_ops = {
-+	.destruct = gs_port_destruct,
-+};
-+
-+static struct gs_port *
- gs_port_alloc(unsigned port_num, struct usb_cdc_line_coding *coding)
- {
- 	struct gs_port	*port;
- 	int		ret = 0;
- 
- 	mutex_lock(&ports[port_num].lock);
--	if (ports[port_num].port) {
-+	if (WARN_ON_ONCE(ports[port_num].port && !ports[port_num].reserved)) {
-+		ret = -EBUSY;
-+		goto out;
-+	}
-+
-+	if (ports[port_num].reserved) {
- 		ret = -EBUSY;
- 		goto out;
- 	}
-@@ -1165,6 +1260,7 @@ gs_port_alloc(unsigned port_num, struct usb_cdc_line_coding *coding)
- 	}
- 
- 	tty_port_init(&port->port);
-+	port->port.ops = &gs_port_ops;
- 	spin_lock_init(&port->port_lock);
- 	init_waitqueue_head(&port->drain_wait);
- 	init_waitqueue_head(&port->close_wait);
-@@ -1178,10 +1274,14 @@ gs_port_alloc(unsigned port_num, struct usb_cdc_line_coding *coding)
- 	port->port_num = port_num;
- 	port->port_line_coding = *coding;
- 
-+	ports[port_num].reserved = true;
- 	ports[port_num].port = port;
-+	mutex_unlock(&ports[port_num].lock);
-+	return port;
-+
- out:
- 	mutex_unlock(&ports[port_num].lock);
--	return ret;
-+	return ERR_PTR(ret);
- }
- 
- static int gs_closed(struct gs_port *port)
-@@ -1201,8 +1301,7 @@ static void gserial_free_port(struct gs_port *port)
- 	/* wait for old opens to finish */
- 	wait_event(port->close_wait, gs_closed(port));
- 	WARN_ON(port->port_usb != NULL);
--	tty_port_destroy(&port->port);
--	kfree(port);
-+	tty_port_put(&port->port);
- }
- 
- void gserial_free_line(unsigned char port_num)
-@@ -1219,15 +1318,15 @@ void gserial_free_line(unsigned char port_num)
- 	ports[port_num].port = NULL;
- 	mutex_unlock(&ports[port_num].lock);
- 
--	gserial_free_port(port);
- 	tty_unregister_device(gs_tty_driver, port_num);
-+	gserial_free_port(port);
- }
- EXPORT_SYMBOL_GPL(gserial_free_line);
- 
- int gserial_alloc_line_no_console(unsigned char *line_num)
- {
- 	struct usb_cdc_line_coding	coding;
--	struct gs_port			*port;
-+	struct gs_port			*port = ERR_PTR(-EBUSY);
- 	struct device			*tty_dev;
- 	int				ret;
- 	int				port_num;
-@@ -1238,19 +1337,20 @@ int gserial_alloc_line_no_console(unsigned char *line_num)
- 	coding.bDataBits = USB_CDC_1_STOP_BITS;
- 
- 	for (port_num = 0; port_num < MAX_U_SERIAL_PORTS; port_num++) {
--		ret = gs_port_alloc(port_num, &coding);
--		if (ret == -EBUSY)
--			continue;
--		if (ret)
-+		port = gs_port_alloc(port_num, &coding);
-+		if (IS_ERR(port)) {
-+			ret = PTR_ERR(port);
-+			if (ret == -EBUSY)
-+				continue;
- 			return ret;
+ 	if (dlen) {
++		rc = smb2_validate_iov(le16_to_cpu(rsp->OutputBufferOffset),
++				       le32_to_cpu(rsp->OutputBufferLength),
++				       &rsp_iov, min_len);
++		if (rc) {
++			*dlen = 0;
++			goto qinf_exit;
 +		}
- 		break;
- 	}
--	if (ret)
--		return ret;
-+	if (IS_ERR(port))
-+		return PTR_ERR(port);
- 
- 	/* ... and sysfs class devices, so mdev/udev make /dev/ttyGS* */
- 
--	port = ports[port_num].port;
- 	tty_dev = tty_port_register_device(&port->port,
- 			gs_tty_driver, port_num, NULL);
- 	if (IS_ERR(tty_dev)) {
-@@ -1259,14 +1359,15 @@ int gserial_alloc_line_no_console(unsigned char *line_num)
- 
- 		ret = PTR_ERR(tty_dev);
- 		mutex_lock(&ports[port_num].lock);
-+		WARN_ON(ports[port_num].port != port);
- 		ports[port_num].port = NULL;
- 		mutex_unlock(&ports[port_num].lock);
--		gserial_free_port(port);
--		goto err;
-+		tty_port_put(&port->port);
-+		return ret;
- 	}
 +
- 	*line_num = port_num;
--err:
--	return ret;
-+	return 0;
- }
- EXPORT_SYMBOL_GPL(gserial_alloc_line_no_console);
+ 		*dlen = le32_to_cpu(rsp->OutputBufferLength);
+ 		if (!*data) {
+ 			*data = kmalloc(*dlen, GFP_KERNEL);
+@@ -3837,7 +3845,8 @@ SMB2_query_acl(const unsigned int xid, struct cifs_tcon *tcon,
  
+ 	return query_info(xid, tcon, persistent_fid, volatile_fid,
+ 			  0, SMB2_O_INFO_SECURITY, additional_info,
+-			  SMB2_MAX_BUFFER_SIZE, MIN_SEC_DESC_LEN, data, plen);
++			  SMB2_MAX_BUFFER_SIZE, sizeof(struct cifs_ntsd),
++			  data, plen);
+ }
+ 
+ int
 -- 
 2.53.0
 
