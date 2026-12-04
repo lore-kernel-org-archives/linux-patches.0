@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383048;
-	b=vc9Wsi61AoV0DP63ReHT5gOx3/cThwRPrzIFeZPy5iZFrmR19FArlH1jBduf7AX7lOXV
-	 tjlWhhxngAwq63BDRycFFzOXV0IqhXsI9Mgu2S+TVi6V+1LbIx/UwHKuEqyWwa3fNPGto
-	 F/PsjcGMIo6Pkwvxrk3T9l0x2+OCNesqohJUv+FWbEs/RakLN31yFCIq9BdbG9lsysz1W
-	 KIzLm1atucsM5ibsfbq9pM21Ig31tOJdUHZ2p0dz03ajgdS6BkAFJyHVecv6HBvwqZ8JE
-	 8TURCWBPAl6puUcepACnthyC+DQacwHC779qsaqdleiI/kQZ/4Ds3PWZvj7Bmyn0nXw==
+	t=1796383050;
+	b=UNS8a9COZrTBAHt9XkRePUsT91Fa9THyJbGSnKmFcOrlGyi01q0s2VZ9kBhmJFaTLOm3
+	 GrovTJVNETbjzrDRb5kk8Z7C1XMnTMzkDIHXWb8HdSgB6hJUxzOSOlZOTMTluPxOI1aWR
+	 Vo2y/5zvrCWZSj8r/cZWouh3A42xtalXMuaYE+7WnYNqUME7Z/QTBhTjalJKB2qbaQMTO
+	 gHF48oETPWR2p6wiUf6300SgvJYJr+3jyjQJiR+RZYbi17s6FbMX0yeOkGdXLszZZIYUx
+	 rGQnTysIpRqglBLjVPFOhEgAMXhh678+0VkYvdwaRzTd5CnDxVXhTkeKIrCVP5CUotA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383048;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383050;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=B2b1C94s7JCAUqwm6fMWam3S0LyDHoM7Fn1kaWlzGEo=;
-	b=GBl3eolbbNWDz5AgXHVCXTVT6DDV3iRo88D91UCBM8ATvbP2lzFKktgMSzE2EPhPPtP+
-	 vDSCCQS0XEHwKgDlvQBbxr4wdjWFwFoaARCrpEioKsGc4ZIqLwa/vXRlf/vVJX8C7sWAR
-	 GLWjs08uuzccN7MfEl51spT3FMVxK9fi/q0zNInNSLe3ZJSjRkykyz0j1Icgdi6igNXJy
-	 crOzVxMbxEuAmQQMMsy3Kf2Hlg/aCzqMFJGvD+dbnl8dmuJKDkObapGvkBHbmj3MmnnGV
-	 PtKduAWFwnKiriUQpYofKsa+xQAjy/UPzOZe6Wvb4nhn2kcJ2gliVztCvORNREwZ0cA==
+	bh=YvmifiHt+gUCr5qpw3VE92hkw1QUv7CAoPFCDuIpR5k=;
+	b=jsA087/z5uoVWiSj+AIw69LZ1QSkb5XWQdRfHhneWXWBpXZv6rzC/Dyr97OZOIvJ4bFr
+	 +44wU6pCYUzoJmvwmLeD0N9e0IuiGDdFZUghaP8T0svj0XF5EI1nQWMuilenqt+rFVCRk
+	 MM4jLSaFMamV/Wq7n0YGY9iOQklFWcN24a+JlRRpJX7zOvQ1117FAjH76NthzngZuFQny
+	 N7tuXcyXeFSg4OTgwb2GZIgtv1nSOgWoitae1vmoMZENEuPLdG+hNI1Epnpcky85dHQfT
+	 rukp8tODRDXS64b1thfSdj4Qs4wZFWTUaSNGZsjb3f7emYnZvIGXrvyE5u2lq5l7Idw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=q1nIywd1;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zctwFl7e;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57E67606A335;
-	Fri,  4 Dec 2026 11:17:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D24FD606A332;
+	Fri,  4 Dec 2026 11:17:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=q1nIywd1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A69B11F00934;
-	Fri,  4 Dec 2026 11:17:27 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zctwFl7e
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D0871F00939;
+	Fri,  4 Dec 2026 11:17:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383048;
-	bh=B2b1C94s7JCAUqwm6fMWam3S0LyDHoM7Fn1kaWlzGEo=;
+	s=korg; t=1796383050;
+	bh=YvmifiHt+gUCr5qpw3VE92hkw1QUv7CAoPFCDuIpR5k=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=q1nIywd1KEJHFoJCehRS1x33L2q+8jQ/jXNN0AVL4XNJjzQX7fc9mCSK5d5RMAryO
-	 Aw0o7iFR5yzLB2qy3h/KwHMLXLH3/ePt3n7DsMR63ivYPeZTOvdWkBiMCMnJmW9eRP
-	 xfmAXeDlbfzYUJYZL4CRTN7u8dxTqOyHtJeHu5qc=
+	b=zctwFl7e/uvd/IreMv6o4sc/YbBKKBoDIek+aHUdxVRypJLw9SwYNgao3QX+vt4T8
+	 3T1NAWY5vXrByMFRRLBWTxFohj5rZpskbrv8R4v35t2Ssi2TLkFQIRBwq0MrgHpCXj
+	 2tD9iFav361EtBG5pqsxyNaeVb6qPh4bIjPqsGng=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Paulo Alcantara <pc@manguebit.org>
-Subject: [PATCH 6.18 702/703] smb: client: dont give up writeback on the first replayable error
-Date: Fri,  4 Dec 2026 19:10:01 +0900
-Message-ID: <20261204100646.519714122@linuxfoundation.org>
+Subject: [PATCH 6.18 703/703] smb: client: dont spend read retries on reads cut short by a reconnect
+Date: Fri,  4 Dec 2026 19:10:02 +0900
+Message-ID: <20261204100646.547086056@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -68,116 +68,51 @@ Content-Transfer-Encoding: 8bit
 
 From: Paulo Alcantara <pc@manguebit.org>
 
-commit 274dec866f0882ee5a0f3d58d4d5c31af0c02417 upstream.
+commit 1d4fcbfad120ddc30b81651f12096bfc84052f9a upstream.
 
-Read and write retries follow the hard and retrans mount options, and
-mounts are soft with no retrans by default.  For writeback this means
-that a single replayable error, e.g. a reconnect while sending, fails
-the subrequest and netfs ends writeback with its folios clean: the data
-is gone, possibly long after write(2) succeeded, with only fsync(2) left
-to notice.  NFS soft mounts, by comparison, wait minutes for a server to
-answer before failing a request.
+smb2_readv_callback() always retries a read cut short by a reconnect,
+but still asks cifs_io_should_replay() whether to mark it as a replay.
+On a soft mount that spends one of the mount's retransmissions and grows
+the backoff, so a later replayable error on the reissued read can fail
+it early.
 
-Keep retrying writeback on replayable errors, with exponential backoff:
-forever on hard mounts, and on soft mounts for max(3, retrans) echo
-intervals from the first failure - 3 minutes by default, the time after
-which a silent server is considered unresponsive.  The window applies to
-each write sent to the server, not to the whole writeback.  umount -f or
-a shutdown still stops it right away.  Direct and unbuffered writes,
-whose callers get the error, keep following the mount options.
+Mark such reads as replays without consulting the mount's retries, as
+already done for writes.
 
 Fixes: 2c1238a7477a ("cifs: make retry logic in read/write path consistent with other paths")
 Signed-off-by: Paulo Alcantara <pc@manguebit.org>
 Cc: stable@vger.kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/smb/client/cifsglob.h  |    1 +
- fs/smb/client/file.c      |   21 +++++++++++++++++++++
- fs/smb/client/smb2ops.c   |    9 +--------
- fs/smb/client/smb2proto.h |    9 +++++++++
- 4 files changed, 32 insertions(+), 8 deletions(-)
+ fs/smb/client/smb2pdu.c |    4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
---- a/fs/smb/client/cifsglob.h
-+++ b/fs/smb/client/cifsglob.h
-@@ -1511,6 +1511,7 @@ struct cifs_io_subrequest {
- 	bool				replay;
- 	unsigned int			retries;	/* number of retries so far */
- 	unsigned int			cur_sleep;	/* time to sleep before replay */
-+	unsigned long			retry_deadline;
- 	struct kvec			iov[2];
- 	struct TCP_Server_Info		*server;
- #ifdef CONFIG_CIFS_SMB_DIRECT
---- a/fs/smb/client/file.c
-+++ b/fs/smb/client/file.c
-@@ -60,12 +60,33 @@ bool cifs_io_stopped(struct cifs_io_subr
- 	return aborts && rwsem_is_contended(&sb->s_umount);
- }
+--- a/fs/smb/client/smb2pdu.c
++++ b/fs/smb/client/smb2pdu.c
+@@ -4660,6 +4660,7 @@ smb2_readv_callback(struct mid_q_entry *
+ 	struct smb_rqst rqst = { .rq_iov = &rdata->iov[1], .rq_nvec = 1 };
+ 	unsigned int rreq_debug_id = rdata->rreq->debug_id;
+ 	unsigned int subreq_debug_index = rdata->subreq.debug_index;
++	bool cut_short = false;
  
-+static bool cifs_writeback_retry_expired(struct cifs_io_subrequest *subreq,
-+					 struct cifs_tcon *tcon)
-+{
-+	struct TCP_Server_Info *server = tcon->ses->server;
-+	unsigned long window;
-+
-+	if (tcon->retry)
-+		return false;
-+	if (!subreq->retry_deadline) {
-+		window = max(3U, server->retrans) * server->echo_interval;
-+		subreq->retry_deadline = (jiffies + window) | 1;
-+	}
-+	return time_after(jiffies, subreq->retry_deadline);
-+}
-+
- bool cifs_io_should_replay(struct cifs_io_subrequest *subreq)
- {
- 	struct cifs_tcon *tcon = tlink_tcon(subreq->req->cfile->tlink);
+ 	if (rdata->got_bytes) {
+ 		rqst.rq_iter	  = rdata->subreq.io_iter;
+@@ -4708,6 +4709,7 @@ smb2_readv_callback(struct mid_q_entry *
+ 		trace_netfs_sreq(&rdata->subreq, netfs_sreq_trace_io_retry_needed);
+ do_retry:
+ 		__set_bit(NETFS_SREQ_NEED_RETRY, &rdata->subreq.flags);
++		cut_short = true;
+ 		rdata->result = -EAGAIN;
+ 		if (server->sign && rdata->got_bytes)
+ 			/* reset bytes number since we can not check a sign */
+@@ -4779,7 +4781,7 @@ do_retry:
  
- 	if (cifs_io_stopped(subreq))
- 		return false;
-+	if (subreq->rreq->origin == NETFS_WRITEBACK) {
-+		if (cifs_writeback_retry_expired(subreq, tcon))
-+			return false;
-+		smb2_replay_backoff(&subreq->cur_sleep);
-+		return true;
-+	}
- 	return smb2_should_replay(tcon, &subreq->retries, &subreq->cur_sleep);
- }
+ 	/* see if we need to retry */
+ 	if (is_replayable_error(rdata->result) &&
+-	    cifs_io_should_replay(rdata))
++	    (cut_short || cifs_io_should_replay(rdata)))
+ 		rdata->replay = true;
  
---- a/fs/smb/client/smb2ops.c
-+++ b/fs/smb/client/smb2ops.c
-@@ -2923,14 +2923,7 @@ bool smb2_should_replay(struct cifs_tcon
- 		return false;
- 
- 	if (tcon->retry || (*pretries)++ < tcon->ses->server->retrans) {
--		/* Update sleep time for exponential backoff */
--		if (!(*pcur_sleep))
--			(*pcur_sleep) = 1;
--		else {
--			(*pcur_sleep) = ((*pcur_sleep) << 1);
--			if ((*pcur_sleep) > CIFS_MAX_SLEEP)
--				(*pcur_sleep) = CIFS_MAX_SLEEP;
--		}
-+		smb2_replay_backoff(pcur_sleep);
- 		return true;
- 	}
- 
---- a/fs/smb/client/smb2proto.h
-+++ b/fs/smb/client/smb2proto.h
-@@ -126,6 +126,15 @@ extern void smb2_set_next_command(struct
- extern void smb2_set_related(struct smb_rqst *rqst);
- extern void smb2_set_replay(struct TCP_Server_Info *server,
- 			    struct smb_rqst *rqst);
-+
-+static inline void smb2_replay_backoff(int *pcur_sleep)
-+{
-+	if (!*pcur_sleep)
-+		*pcur_sleep = 1;
-+	else
-+		*pcur_sleep = min(*pcur_sleep << 1, CIFS_MAX_SLEEP);
-+}
-+
- extern bool smb2_should_replay(struct cifs_tcon *tcon,
- 			  int *pretries,
- 			  int *pcur_sleep);
+ 	trace_smb3_rw_credits(rreq_debug_id, subreq_debug_index, rdata->credits.value,
 
 
