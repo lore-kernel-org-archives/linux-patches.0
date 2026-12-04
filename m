@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381197;
-	b=rI5Lk+3DOdRnbLZQF8y+WdwcN4kWTB8Lib610ptjhTAP1qHDMcCN31eMlHOte8G2qk5F
-	 l6QUJCV6Jm94DSJx9GyQM8octw+CBVilB57vTizT+lChxXhtAQSHOb2nH0N8ttme7Bv68
-	 JRemmRnQN1Lp0LsmmP8EO0tdyGbjbLIuL98DheY89L1hHbwt7nSHEDViNr5WLjFAD1b78
-	 pb44ZsbCXMRevbj6AaWtVE4VnjsCT399WoD5UOSC789/Vi7YVxKwgd0NJaJwQUeNQLsvl
-	 CKjPJ922uYIQ8r6er6qqk1qM82jjyKy4PXGvW9pHQNOj568yV6omQdm8ot85nim5yrQ==
+	t=1796381199;
+	b=Loq6YXxeG4u2hjcjA0yq+lybirXGyXshLo23uPjGMC/9Pls6lY1rxCtXv7ybEOIWPEPn
+	 jMN1mn0x/tm1g7VeJCymU8vw4lnMNwvhAr5d8yOnA8tOOPRkG5LBWIkQnCkKLqkLd50VC
+	 sN/x+O/BDeH/3RwgQR7UneHu+NA+k7O3q7J3yKRvBSUsqbEMpZS2tNYLmiCxuziBqPyEX
+	 zrzaW8aFep2KZbrdR6l5BNsoaLkFtslrkobnwS8Ji8a8lV+++SoVd2IVzRS1/DGLc470e
+	 CyhOdFAqWtWrAKTlPFLdQn25qQjs0yHe964jlb0cjA6nvGWUXh8FUc9kugv3n8De+NQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381197;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381199;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=eIQQrMnBU3Rd39JrJnkx2R7W5WcDjFKMqP4hhI53zxE=;
-	b=VFjspwxl84WrqeWG0L9qEqMLFe1jbaA53lHW0Ua1gTS8AZbqIs3715CeiUHUQDGSf6KC
-	 WmcYhzff2+z9KZxAwuepJgCA7T7Kxl6YfI5evVZzhwg6khlwgyFQ1fT32i61FWGWO+QPN
-	 PwafEKYe1zhMQC7xzVAgHWmt8aNt8GEyy/Ekf9Ht7ky3pz99m95+K3ukycpdmrwjG24uP
-	 0dtNZcqm479uBbm6uZR1tXTzHLRClkGNEX+edPQj8ynww3lbB+CPOGSj6OZylTBZbrRMn
-	 /8wWru1lqzK8Ubfob6WVhlUsTBQH2lxN8S7YTUjNvY9VM8FPBwotFylRIXFMUo2t4IQ==
+	bh=U8Wfu80Of+h/Z9St2VTkG5eTLDNkWMkSsozVXyfBZ6k=;
+	b=Kwr6qHR8BH7iUr+gh/gKV1VSxyaRfd+5IpX9APej0ON+/0tYd9dLMndaBAsgkcHyAjYs
+	 6CVFSGANc8JlC0RrbxpYJcVl4X5E2aqzdjvy0Jbm7/wyM3Dz3Q/kse45sEyUbMzaaYvDa
+	 PbO+EVpZMXtSNkgUkNozxLXss5fjSvhAVfIxoM3Iqp45I5neWvVvpXP+l57+CDaNkpA7E
+	 MfgYuW6RcF2x6vr4maCns8de3mRV++RR8tejrZqUCEnJ72XZA/HiM+X6+wQ73YgVGO9Av
+	 pcy3lEZCsDBpXRP3dCV+CsmKrdDpWlCGh5ArY8WVTqYwoaotqOq4McyDUd8OXUhrs/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CmjmZssi;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=11uKiBWF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85F46606A322;
-	Fri,  4 Dec 2026 10:46:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1210606A330;
+	Fri,  4 Dec 2026 10:46:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CmjmZssi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 003C51F000C2;
-	Fri,  4 Dec 2026 10:46:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=11uKiBWF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B3081F00897;
+	Fri,  4 Dec 2026 10:46:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381197;
-	bh=eIQQrMnBU3Rd39JrJnkx2R7W5WcDjFKMqP4hhI53zxE=;
+	s=korg; t=1796381199;
+	bh=U8Wfu80Of+h/Z9St2VTkG5eTLDNkWMkSsozVXyfBZ6k=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CmjmZssiRxgjn3/ezNQrzfu1IvZxQChL3jYbm8OBP1pXfmuc534yLi4QT26ostY+7
-	 K1KMsQz/hsSdf7RIQLWpydatfX12qtBTJp+Kjovylo+a73NbWFFO9JBUiiVwKQxg5N
-	 aTCM/WbND87uWMtEWjMw4C+xbPxFzJbzccipSJO4=
+	b=11uKiBWF60g+0pYb6TqpbD+TT15TQgqB8VEDdecI5+wZy6iOfQQNiKvWsUhznLZH4
+	 uyG3P4OTgff2YfTxLLzkIhSR2E/RFMBZRWauLDN0+VYKhQIH6w/d/hwhcOPIbRayB/
+	 34FOtnYYcYs5yIM4uqfg4yM5lTBLvWRg7I+HB/TY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Juan Agustin Niccolini <juanagusnicco@gmail.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>
-Subject: [PATCH 7.3 600/742] tcp: Fix the SO_REUSEPORT bind cache admitting a conflicting socket
-Date: Fri,  4 Dec 2026 19:07:44 +0900
-Message-ID: <20261204100651.057341230@linuxfoundation.org>
+	Sankara Tankala <sankara.narayana@intel.com>,
+	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
+Subject: [PATCH 7.3 601/742] thermal: int340x: processor_thermal: Fix Nova Lake-S PCI device ID
+Date: Fri,  4 Dec 2026 19:07:45 +0900
+Message-ID: <20261204100651.083826020@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -69,101 +68,75 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Juan Agustin Niccolini <juanagusnicco@gmail.com>
+From: Sankara Tankala <sankara.narayana@intel.com>
 
-commit f675070191f202010b010160b509a543dd232ae6 upstream.
+commit 22139b5a46353184f43d120b569b01447843d363 upstream.
 
-When the port is in the FASTREUSEPORT_STRICT state, inet_csk_get_port()
-skips the bind conflict check if sk_reuseport_match() finds the new
-socket's address covered by the socket cached in tb->fast_*.
+Nova Lake-S uses the same processor thermal PCI device ID as Nova
+Lake-H, 0xD703. The 0xAD03 ID added for Nova Lake-S is the Arrow
+Lake-S ID (PCI_DEVICE_ID_INTEL_ARL_S_THERMAL).
 
-This is only safe if both sockets match on everything
-inet_bind_conflict() reads. The cache misses some of it:
+The ARL-S entry comes first in the PCI ID table, so the NVL-S entry
+never matched. However, proc_thermal_rfim_add() matches on the device
+ID alone, so Arrow Lake-S, which has DLVR, wrongly gets the Nova Lake
+DLVR register map.
 
-- It does not record sk_bound_dev_if or sk_reuse.
-- It records the family and IPV6_V6ONLY but never compares them with
-  the new socket, so a cached v6only [::] (or 0.0.0.0) socket covers
-  a dual-stack [::] socket.
+Replace the separate NVL_H and NVL_S IDs with a single NVL ID, 0xD703,
+and drop the 0xAD03 entries.
 
-As a result, an unprivileged user can bind and listen on a port that
-another user is listening on, for example a dual-stack [::] socket on
-top of a 0.0.0.0 listener:
-
-  victim:   bind(0.0.0.0:P), listen()
-  attacker: SO_REUSEPORT + IPV6_V6ONLY, bind([::]:P)   /* fills cache */
-  attacker: SO_REUSEPORT, bind([::]:P), listen()       /* should fail */
-
-Only take the fast path when the new socket matches the cached one in
-family, IPV6_V6ONLY, bound device and SO_REUSEADDR. Identical
-SO_REUSEPORT listeners, the workload this cache was added for, still
-skip the scan (binding 16384 of them: 9.80 ms before, 9.86 ms after,
-5874 ms with the full check every time).
-
-Fixes: 637bc8bbe6c0 ("inet: reset tb->fastreuseport when adding a reuseport sk")
+Fixes: af1b80b94126 ("thermal: int340x: processor_thermal: Add Nova Lake processor thermal device")
+Fixes: dbd911a07f14 ("thermal: intel: int340x: Add DLVR support for Nova Lake")
 Cc: stable@vger.kernel.org
-Signed-off-by: Juan Agustin Niccolini <juanagusnicco@gmail.com>
-Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
-Reviewed-by: Eric Dumazet <edumazet@kernel.org>
-Link: https://patch.msgid.link/20261111174704.24312-2-juanagusnicco@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Sankara Tankala <sankara.narayana@intel.com>
+Acked-by: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+Link: https://patch.msgid.link/20261113154001.2081-1-sankara.narayana@intel.com
+Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- include/net/inet_hashtables.h   |    2 ++
- net/ipv4/inet_connection_sock.c |   15 ++++++++++++---
- 2 files changed, 14 insertions(+), 3 deletions(-)
+ drivers/thermal/intel/int340x_thermal/processor_thermal_device.h     |    3 +--
+ drivers/thermal/intel/int340x_thermal/processor_thermal_device_pci.c |    7 +------
+ drivers/thermal/intel/int340x_thermal/processor_thermal_rfim.c       |    3 +--
+ 3 files changed, 3 insertions(+), 10 deletions(-)
 
---- a/include/net/inet_hashtables.h
-+++ b/include/net/inet_hashtables.h
-@@ -87,6 +87,8 @@ struct inet_bind_bucket {
- 	__be32			fast_rcv_saddr;
- 	unsigned short		fast_sk_family;
- 	bool			fast_ipv6_only;
-+	unsigned char		fast_sk_reuse;
-+	int			fast_bound_dev_if;
- 	struct hlist_node	node;
- 	struct hlist_head	bhash2;
- 	struct rcu_head		rcu;
---- a/net/ipv4/inet_connection_sock.c
-+++ b/net/ipv4/inet_connection_sock.c
-@@ -420,13 +420,18 @@ static inline int sk_reuseport_match(str
- 		return 0;
- 	if (!uid_eq(tb->fastuid, sk_uid(sk)))
- 		return 0;
--	/* We only need to check the rcv_saddr if this tb was once marked
-+	/* We only need to check the fast_* fields if this tb was once marked
- 	 * without fastreuseport and then was reset, as we can only know that
--	 * the fast_*rcv_saddr doesn't have any conflicts with the socks on the
--	 * owners list.
-+	 * the socket they describe doesn't have any conflicts with the socks
-+	 * on the owners list.
- 	 */
- 	if (tb->fastreuseport == FASTREUSEPORT_ANY)
- 		return 1;
-+	if (tb->fast_sk_family != sk->sk_family ||
-+	    tb->fast_ipv6_only != ipv6_only_sock(sk) ||
-+	    tb->fast_bound_dev_if != sk->sk_bound_dev_if ||
-+	    tb->fast_sk_reuse != sk->sk_reuse)
-+		return 0;
- #if IS_ENABLED(CONFIG_IPV6)
- 	if (tb->fast_sk_family == AF_INET6)
- 		return ipv6_rcv_saddr_equal(&tb->fast_v6_rcv_saddr,
-@@ -455,6 +460,8 @@ void inet_csk_update_fastreuse(const str
- 			tb->fast_rcv_saddr = sk->sk_rcv_saddr;
- 			tb->fast_ipv6_only = ipv6_only_sock(sk);
- 			tb->fast_sk_family = sk->sk_family;
-+			tb->fast_sk_reuse = sk->sk_reuse;
-+			tb->fast_bound_dev_if = sk->sk_bound_dev_if;
- #if IS_ENABLED(CONFIG_IPV6)
- 			tb->fast_v6_rcv_saddr = sk->sk_v6_rcv_saddr;
- #endif
-@@ -482,6 +489,8 @@ void inet_csk_update_fastreuse(const str
- 				tb->fast_rcv_saddr = sk->sk_rcv_saddr;
- 				tb->fast_ipv6_only = ipv6_only_sock(sk);
- 				tb->fast_sk_family = sk->sk_family;
-+				tb->fast_sk_reuse = sk->sk_reuse;
-+				tb->fast_bound_dev_if = sk->sk_bound_dev_if;
- #if IS_ENABLED(CONFIG_IPV6)
- 				tb->fast_v6_rcv_saddr = sk->sk_v6_rcv_saddr;
- #endif
+--- a/drivers/thermal/intel/int340x_thermal/processor_thermal_device.h
++++ b/drivers/thermal/intel/int340x_thermal/processor_thermal_device.h
+@@ -27,8 +27,7 @@
+ #define PCI_DEVICE_ID_INTEL_JSL_THERMAL	0x4E03
+ #define PCI_DEVICE_ID_INTEL_LNLM_THERMAL	0x641D
+ #define PCI_DEVICE_ID_INTEL_MTLP_THERMAL	0x7D03
+-#define PCI_DEVICE_ID_INTEL_NVL_H_THERMAL	0xD703
+-#define PCI_DEVICE_ID_INTEL_NVL_S_THERMAL	0xAD03
++#define PCI_DEVICE_ID_INTEL_NVL_THERMAL	0xD703
+ #define PCI_DEVICE_ID_INTEL_RPL_THERMAL	0xA71D
+ #define PCI_DEVICE_ID_INTEL_SKL_THERMAL	0x1903
+ #define PCI_DEVICE_ID_INTEL_TGL_THERMAL	0x9A03
+--- a/drivers/thermal/intel/int340x_thermal/processor_thermal_device_pci.c
++++ b/drivers/thermal/intel/int340x_thermal/processor_thermal_device_pci.c
+@@ -501,12 +501,7 @@ static const struct pci_device_id proc_t
+ 	  PROC_THERMAL_FEATURE_DVFS | PROC_THERMAL_FEATURE_WT_HINT |
+ 	  PROC_THERMAL_FEATURE_POWER_FLOOR | PROC_THERMAL_FEATURE_PTC |
+ 	  PROC_THERMAL_FEATURE_SOC_POWER_SLIDER) },
+-	{ PCI_DEVICE_DATA(INTEL, NVL_H_THERMAL, PROC_THERMAL_FEATURE_RAPL |
+-	  PROC_THERMAL_FEATURE_DLVR | PROC_THERMAL_FEATURE_DVFS |
+-	  PROC_THERMAL_FEATURE_MSI_SUPPORT | PROC_THERMAL_FEATURE_WT_HINT |
+-	  PROC_THERMAL_FEATURE_POWER_FLOOR | PROC_THERMAL_FEATURE_PTC |
+-	  PROC_THERMAL_FEATURE_SOC_POWER_SLIDER) },
+-	{ PCI_DEVICE_DATA(INTEL, NVL_S_THERMAL, PROC_THERMAL_FEATURE_RAPL |
++	{ PCI_DEVICE_DATA(INTEL, NVL_THERMAL, PROC_THERMAL_FEATURE_RAPL |
+ 	  PROC_THERMAL_FEATURE_DLVR | PROC_THERMAL_FEATURE_DVFS |
+ 	  PROC_THERMAL_FEATURE_MSI_SUPPORT | PROC_THERMAL_FEATURE_WT_HINT |
+ 	  PROC_THERMAL_FEATURE_POWER_FLOOR | PROC_THERMAL_FEATURE_PTC |
+--- a/drivers/thermal/intel/int340x_thermal/processor_thermal_rfim.c
++++ b/drivers/thermal/intel/int340x_thermal/processor_thermal_rfim.c
+@@ -472,8 +472,7 @@ int proc_thermal_rfim_add(struct pci_dev
+ 			dlvr_mmio_regs_table = lnl_dlvr_mmio_regs;
+ 			dlvr_mapping = lnl_dlvr_mapping;
+ 			break;
+-		case PCI_DEVICE_ID_INTEL_NVL_H_THERMAL:
+-		case PCI_DEVICE_ID_INTEL_NVL_S_THERMAL:
++		case PCI_DEVICE_ID_INTEL_NVL_THERMAL:
+ 			dlvr_mmio_regs_table = nvl_dlvr_mmio_regs;
+ 			ddr_data_rate_reg = &nvl_ddr_data_rate_reg;
+ 			break;
 
 
