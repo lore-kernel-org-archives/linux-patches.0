@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388193;
-	b=pQm0zVTIypMu0Jnlh0VIdjeEAp9oUhoRO9TVU3JTPEsn6kADcifSLmT13WfVgYkexKPd
-	 y8J1fa1d96+sWc95YgDwFbXBl+SLFjPeydSBKVTS5psE2Bg/5R/PvCjLdFHO/8aZ9i/Hx
-	 NO16qKJpK3bvrIUJDvfNVJqMO3LHKn6rQaUzSVMsyURSOyficELt0/Kj82z+PdYYB7SHB
-	 fjHTpntv4GorIAaHDUzBNMp6Hp4fq0SQlLTyX+sz7NeNusqQiG6h/fzeC/JYX5bZ+C911
-	 uut4jjlycl26BfvfEsEXM48BPe8XhXDIyjdNYTXg/VGHiIuBUHOjlOLdEzU6WNjMtwA==
+	t=1796388195;
+	b=dHXfVsz4WRfAw33DSUmYuQPKmYExlZZ57A4S+nWNZkvL3BK/5YIov4MP0r3RL89X8gZ1
+	 sadtFui8zegxygkqHOA6kAkpqaiHsGvo4yA6wHyz5BEEauubUfnXIIZM5MKWq6wbnVPba
+	 mGnRfo12iJRQ2rILvbhBPS53ZwQkpHgHW+/PHP9pfTKL9zav8hPoUqfvPEgxK6i8i8Gdd
+	 /s/Q6Pu7M0gSXrkNIur24JlqqFMz0gcy4AsJw15mg8olBQ9DLdtX4Gk3yBDkVx3ARSV1A
+	 GbyvkH4vNZX5GwV+BwL2/AfW07TTBgzVu48Q/2Du5jSYugqveMxdja6K/fn6ZyVXqwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388193;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388195;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=XZnvxwBYeydO3KEJcdT5fgPkSy8+ZFVTmmgKFTagZcg=;
-	b=x/2TLuCf3++wBGywUldJb6GbHPoGOfFTWTtX4XpAeFhsTPQWpo3XuENCbMtcekXH07mC
-	 MPAmsK/osh/TLppkoHn5JQ2dkxsPXsBdxdv2j4CiTAIfM7x8fH3V7Bt+otE+HkiRGcDEW
-	 hv2NO/iKQqKpjWI0L0VMZRl5fKjMIyg1DQt9uDfuu8WJ6l/1G+JCQbh7Z/faSEgmx902a
-	 brs2qqF5U9S4HjZjg0QIRik06ivOxe8oVX0d027HjAcVzVG+uLvFa81EXarpdv1M0/TWd
-	 cb1LURNsUW5ZDNE6yBpI+2UjRu/M2Ih14V7xMiSZSnI4cvGaZC3DD0kUjqOI+4ob9gw==
+	bh=MrhSSDloXsO6oPb5zFgkaIqw0O+cy5fZDJpQxq4S8Fw=;
+	b=LJbkTpx+r/6TXAPx7+IcDpCaopk53VdpZYpHKIBh7go3yJ9U1biC+FR4esLM1OSeyEF5
+	 c92SAKJogMwCOt8UPP2tvv2T2fTh1lrkBh28038xrXvcL/Pg8rtZZlOeEgQjbTIHeQsuf
+	 p53hT3irnecPZkDReDD0e6IPkPfNjGfGMMLPd6qToSGs1CU7Yf8inxyYG6sI1Mack6jJ/
+	 f5i5YPc4Pe65DeAX9cJwMR3D1TS9czZYQv1I7vwC+7/piXv24mg7CfDmAQDfpvB5big2g
+	 4EIF6jg78lnZP6f60+e+AsH7VRAC2lf0ypSsfrAwSTCS8tdXk0To5GJCBn6404faC3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KyyUM8f0;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UywEevAa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0525606A335;
-	Fri,  4 Dec 2026 12:43:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7324C606A32D;
+	Fri,  4 Dec 2026 12:43:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KyyUM8f0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A8CD1F00933;
-	Fri,  4 Dec 2026 12:43:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UywEevAa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E3E9F1F000C2;
+	Fri,  4 Dec 2026 12:43:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388192;
-	bh=XZnvxwBYeydO3KEJcdT5fgPkSy8+ZFVTmmgKFTagZcg=;
+	s=korg; t=1796388195;
+	bh=MrhSSDloXsO6oPb5zFgkaIqw0O+cy5fZDJpQxq4S8Fw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KyyUM8f0U+z8UdW25WsGqUzOAkgbOsqP3kaSXDWBPjCVhhz0/GSmm/lm56fDX48tN
-	 jhQkr7UOq6Cu3NIf/c+7gV5rIcAeNzDiu2x/sIw7Fjb59OHvxmIaoh/6nvXWsVyoNY
-	 fFCUu9XSS15auLtT0B54ndxrLg7YSWOCqEvBD+BE=
+	b=UywEevAa+/c75J+Cjlpuazzl3fhIESqXME+QD/D2ZCwAFMQRs/gM5nAg47A8gxXw4
+	 rhzyPJ9y6iy5IFdldbO004svgSo7EMZHF0kc7B7Rl6eotI+zMxCFG23O0DNrC+SCWW
+	 AmItYvGIQNTepH8gEH1OhtV3R8+sQDvAgt1RUi7Q=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	Christian Loehle <christian.loehle@arm.com>
-Subject: [PATCH 6.1 0519/1059] cpufreq: Cache post-resolution target frequency in __resolve_freq()
-Date: Fri,  4 Dec 2026 19:00:50 +0900
-Message-ID: <20261204100657.678489614@linuxfoundation.org>
+	Balasubramani Vivekanandan <balasubramani.vivekanandan@intel.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Johan Hovold <johan@kernel.org>
+Subject: [PATCH 6.1 0520/1059] software node: only let the owner release a managed node
+Date: Fri,  4 Dec 2026 19:00:51 +0900
+Message-ID: <20261204100657.703930403@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -67,45 +69,82 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 
-commit 166207cac45191637c47a457a5c16ca6b6773a16 upstream.
+commit f8623ce596492d2e96ca57eeec992938d3d79f00 upstream.
 
-get_next_freq() in the schedutil governor returns the resolved
-frequency from cpufreq_driver_resolve_freq(), and that resolved value
-is then passed to cpufreq_driver_fast_switch().  The only reader of
-cached_target_freq, acpi_cpufreq_fast_switch(), compares it with the
-post-resolution target frequency, but it holds the pre-resolution
-clamped frequency, so any request that falls between table entries
-misses the cache and falls back to a table scan.
+device_create_managed_software_node() creates a node whose lifetime is
+tied to the device it was created for. software_node_notify_remove() is
+called for every device that has the node as its fwnode (primary OR
+secondary) and, if the node is managed, unconditionally detaches it from
+that device and drops the creation reference.
 
-Address this by making __resolve_freq() store the post-resolution
-frequency in cached_target_freq.
+This breaks when the node is shared with another device. Example: the
+i2c-designware copies the parent's fwnode to the adapter's struct device.
+When the adapter is deleted, it releases the reference that belongs to
+the owner and the latter ends up with a dangling pointer.
 
-Fixes: e3c062360870 ("cpufreq: add cpufreq_driver_resolve_freq()")
-Cc: All applicable <stable@vger.kernel.org>
-Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
-Reviewed-by: Christian Loehle <christian.loehle@arm.com>
-Tested-by: Christian Loehle <christian.loehle@arm.com>
-Link: https://patch.msgid.link/14161745.uLZWGnKmhe@rafael.j.wysocki
-Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Record the device's "manager" and only perform the actual release when
+notify is called for that "owner" device.
+
+Note that it was never the intention that managed software nodes would
+be shared, but descendants reusing ancestor firmware nodes is not
+uncommon and such use is hard to predict when allocating software nodes.
+
+Reported-by: Balasubramani Vivekanandan <balasubramani.vivekanandan@intel.com>
+Closes: https://lore.kernel.org/all/20261009164241.923756-2-balasubramani.vivekanandan@intel.com/
+Fixes: 151f6ff78cdf ("software node: Provide replacement for device_add_properties()")
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Fixes: 0f485f88656a ("drm/xe/i2c: use device_create_managed_software_node()")
+Reviewed-by: Balasubramani Vivekanandan <balasubramani.vivekanandan@intel.com>
+Tested-by: Balasubramani Vivekanandan <balasubramani.vivekanandan@intel.com>
+Reviewed-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+Cc: stable@vger.kernel.org
+Link: https://patch.msgid.link/20261102-swnode-only-owner-release-v1-1-ee4c9022a629@oss.qualcomm.com
+[ johan: drop temporary variable; skip clearing owner field;
+         mention reuse not intended in commit message ]
+Signed-off-by: Johan Hovold <johan@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/cpufreq/cpufreq.c |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/base/swnode.c |    7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
---- a/drivers/cpufreq/cpufreq.c
-+++ b/drivers/cpufreq/cpufreq.c
-@@ -541,8 +541,8 @@ static unsigned int __resolve_freq(struc
+--- a/drivers/base/swnode.c
++++ b/drivers/base/swnode.c
+@@ -18,6 +18,8 @@ struct swnode {
+ 	struct fwnode_handle fwnode;
+ 	const struct software_node *node;
+ 	int id;
++	/* Device the managed node's lifetime is tied to. */
++	struct device *owner;
  
- 	idx = cpufreq_frequency_table_target(policy, target_freq, min, max, relation);
- 	policy->cached_resolved_idx = idx;
--	policy->cached_target_freq = target_freq;
--	return policy->freq_table[idx].frequency;
-+	policy->cached_target_freq = policy->freq_table[idx].frequency;
-+	return policy->cached_target_freq;
- }
+ 	/* hierarchy */
+ 	struct ida child_ids;
+@@ -26,7 +28,6 @@ struct swnode {
+ 	struct swnode *parent;
  
- /**
+ 	unsigned int allocated:1;
+-	unsigned int managed:1;
+ };
+ 
+ static DEFINE_IDA(swnode_root_ids);
+@@ -1110,7 +1111,7 @@ int device_create_managed_software_node(
+ 	if (IS_ERR(fwnode))
+ 		return PTR_ERR(fwnode);
+ 
+-	to_swnode(fwnode)->managed = true;
++	to_swnode(fwnode)->owner = dev;
+ 	set_secondary_fwnode(dev, fwnode);
+ 
+ 	if (device_is_registered(dev))
+@@ -1154,7 +1155,7 @@ void software_node_notify_remove(struct
+ 	sysfs_remove_link(&dev->kobj, "software_node");
+ 	kobject_put(&swnode->kobj);
+ 
+-	if (swnode->managed) {
++	if (swnode->owner == dev) {
+ 		set_secondary_fwnode(dev, NULL);
+ 		kobject_put(&swnode->kobj);
+ 	}
 
 
