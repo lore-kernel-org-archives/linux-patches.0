@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388150;
-	b=4URNV+mxIG9KsQ68QbfqULfHDweXBb/xHbbx+t84Ig4tqn71NemXZcWCeDYDLfH0aipB
-	 EKuVfDbcEYftsAAV+4oTWu7bPQnLfqjfmiKkKnR8qg42V+FdTLq+MoChKUbJLRrrZmO2T
-	 OIVO/0Mx76LuZ+ereIedK5Br5H5w1FG2/0d0LOktj22oWjKEPu5FT033k9w018I6bSAgH
-	 hJSsygDF+aT8m2MTIWb6MXW+in/RmizGjqtxoo6I0nqgj9F/vUdjs5IgoqjprHx6S4HaW
-	 m0nJXv2KnaiI2Ia/yyVbiP7VqTUkvkEal1EV0ILpgdcOU06nJ/MJ9VmxtPjsBzdW2dg==
+	t=1796388152;
+	b=ElQK/WeKsNoz/2TShs748j8A2s89aXzhLjBwwZ2WN7Fzd4YFTSaNOjlIreXarosVY8A1
+	 mVxbuZsv5Prss0qvTV+inyS3PfzuX+3MKWE1hvapXemvbBbtuVQ8EOtEMt/3tPJD9R8G4
+	 E5ZSfNvb6K+iPeiL0FC/IN7NiL77akVeY3RBG3cKBojea0D4ND5jgqn7C+IwJpdlLHPVG
+	 pY6ag6xgqc9nE72G1E+BFY2t2gXNaee0KdAN6pCpuVFfWEU9PRcoSkMFDLnb/GcLtt3Bo
+	 TpPGRIW5pH90620BxlWq7dAhMnNIcly7D0D/sZsH5zlAGxWXHbrRYclo0Gc+8Y7NOrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388150;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388152;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=H0LPHUJ5Z7qDGB+R5qpkOc+WuU9T9VjjEpXlddJgyNo=;
-	b=D1FB5bXdDoLyLpZ0Zmi6Bjp1T31eIAAnjfXVzyJxzcrdTq95XWsxF7kQ7pTt1pvOc7+q
-	 Jww5vRvheHMTeghHAAULcO4LUTIqHFLuxdMCoehvpVsAK0V6TW3M9JsZgiaC09a9CRsds
-	 kOwiaKJ0NZU9Qmu2vTltf46aelTmWyKjYXhbyTZfBcwZmzWESgRtV254B0eorkIfbNImq
-	 3PvChfx11Z7MCgtUi63aYZXLVUi5jsp9zUaUvXzhgYY7+rkdWFWG4A+6oaILIO59ZymgS
-	 EiqQp6qi0ONAqASZspe+YQV8f23MGU+5qnwzxGg257CZ23D1HzFKO8hJImQjQ6zSBDw==
+	bh=qzSN3uu2TCW3WrsC4qR45pKNV6NufU3QC2Bm0v/azSY=;
+	b=1Uzdek7AQQndnU4kQ5J90Zlo/Dd32vA0MWmB/ZQdWJB9ojIBjXTDSdk510Crl708cFFb
+	 BeKXMOXkK3Igk3QSdHMIRlNURWiLecMkIV67Bal2GRYWPaZRML37quA4VyYOqNIHZHrL1
+	 cyF047fV094O9eimv+emWFdaT1k5O2K3wA2qmxgVKYYmDAQLwtnS7mh5haXW0rWavG+ZD
+	 RiQsJmRwB1fJl/YLGU6oiPzzj7fxqFh7sn/QEtq1YG1E3kfkeIhexXUnXLZgb/ryO0+Fo
+	 sr+gDrV7umZ4JdmoaO9MiSvi+gczYh83WPPyV+Cvpoj/KcAfLla6DNpL+Wn16DqSgfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zt+xtgSE;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aYY6nNpm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E321606A32F;
-	Fri,  4 Dec 2026 12:42:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDEBB606A332;
+	Fri,  4 Dec 2026 12:42:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zt+xtgSE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAD321F00897;
-	Fri,  4 Dec 2026 12:42:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aYY6nNpm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5164A1F000C2;
+	Fri,  4 Dec 2026 12:42:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388150;
-	bh=H0LPHUJ5Z7qDGB+R5qpkOc+WuU9T9VjjEpXlddJgyNo=;
+	s=korg; t=1796388152;
+	bh=qzSN3uu2TCW3WrsC4qR45pKNV6NufU3QC2Bm0v/azSY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=zt+xtgSEm+48hx/jvMlSAB/4pIGOz/s3/d3yQChqJHdqBmI618Eb0O8kmeuxiJf0o
-	 jTd0rxjt4LVnQ9dKCiBUYPco3N1UeNfHj6R1P976A5G65Oaf0jE4O43VbWsu7T1eJf
-	 W1+u/865Y6Pd4wCccf5ua+ScRfZ1a4MWkE+hD9Qg=
+	b=aYY6nNpmNlTclc03pH5pOIbb8YndG1JG+hrb99NnO2v6wcs8jmO1pNU+M7pZo2HrG
+	 PnJu5GI2EAyqUwyoSyaZ9obbcs9hPrHHL9TWaz9Zec9fMEkesF3zXSIpv7SGBaDCnl
+	 ZAj7vAj3eeJvsSrxruVoqMZ2Gptr88xnpz5qB16E=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	AutonomousCodeSecurity@microsoft.com,
-	"Cen Zhang (Microsoft)" <cenzhang@linux.microsoft.com>,
-	Pablo Neira Ayuso <pablo@netfilter.org>
-Subject: [PATCH 6.1 0504/1059] netfilter: xt_recent: do not call remove_proc_entry() under recent_lock
-Date: Fri,  4 Dec 2026 19:00:35 +0900
-Message-ID: <20261204100657.307346467@linuxfoundation.org>
+	shaos <shawnq1@163.com>,
+	Victor Nogueira <victor@mojatatu.com>,
+	Jamal Hadi Salim <jhs@mojatatu.com>,
+	Simon Horman <horms@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>
+Subject: [PATCH 6.1 0505/1059] net/sched: sch_teql: reject qdiscs from another network namespace
+Date: Fri,  4 Dec 2026 19:00:36 +0900
+Message-ID: <20261204100657.333281658@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,80 +70,87 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Cen Zhang (Microsoft) <cenzhang@linux.microsoft.com>
+From: Jamal Hadi Salim <jhs@mojatatu.com>
 
-commit 17c2e41736b62cfe444c64d67860b1fbc1e886ac upstream.
+commit 1ae84bdd736f8fab30180159996e1d193f8029ff upstream.
 
-recent_proc_net_exit() removes the /proc/net/xt_recent/<name> entries of
-a dying network namespace while holding spin_lock_bh(&recent_lock).
-remove_proc_entry() may sleep: proc_entry_rundown() waits until every
-task that is still inside the entry's file operations has left. A reader
-of such an entry is counted in by proc_reg_read() before
-recent_seq_start() takes recent_lock. So if a read is in flight when the
-namespace is torn down, cleanup_net() sleeps in atomic context holding
-the spinlock that the reader is spinning on, and neither side can ever
-make progress.
+Reported by shaos <shawnq1@163.com> with a reproducer, which was
+reproduced and verified in our test environment.
 
-An unprivileged user can trigger this from a user namespace by adding a
-rule with the "recent" match and reading its proc file while the
-namespace is being destroyed. As recent_lock is global, every later
-attempt to take it spins forever too: the spinning can spread to all
-CPUs, and network namespace teardown stops system-wide.
+The issue:
+The teql master devices are created once in the initial network
+namespace and their Qdisc_ops are global. teql_qdisc_init() takes the
+teql_master embedded in the registered sch->ops and uses it without
+checking whether the new qdisc's device lives in the same network
+namespace as the master. A qdisc created in another netns can therefore
+attach to the init-net master and change its MTU and flags.
 
-  BUG: sleeping function called from invalid context at
-    kernel/sched/completion.c:116
-   #3: (recent_lock){+...}-{3:3}, at: recent_net_exit+0x2b/0x140
-  Workqueue: netns cleanup_net
-  Call Trace:
-   proc_entry_rundown+0x185/0x1b0
-   remove_proc_entry+0x21a/0x520
-   recent_net_exit+0x7f/0x140
-   cleanup_net+0x414/0x8f0
-  ...
-  rcu: INFO: rcu_preempt self-detected stall on CPU
-  Call Trace:
-   queued_spin_lock_slowpath+0x313/0xc20
-   recent_seq_start+0x87/0x1b0
-   seq_read_iter+0x265/0x11e0
-   proc_reg_read+0x1ab/0x270
+The Fix:
+Reject a teql qdisc whose device is not in the master's network
+namespace with -EOPNOTSUPP and an extack message; same-netns teql still
+works.
 
-Fix by taking recent_mutex instead of recent_lock. According to
-commit a0e889bb1bdc ("[NETFILTER]: recent match: fix "sleeping function
-called from invalid context""), recent_mutex is the lock to use here: it
-protects recent_net->tables and was introduced so that proc entries are
-created and removed without recent_lock held, because those calls may
-sleep. hashlimit_proc_net_exit() does the same for xt_hashlimit.
+Initialize the private skb queue before any validation so every
+constructor failure path, including qdisc_create_dflt(), which resets the
+qdisc before destroying it, sees an initialized empty queue.
 
-Fixes: 665e205c16c1 ("netfilter: xt_recent: fix namespace destroy path")
+Conditions to recreate the bug:
+CONFIG_NET_SCH_TEQL=y, CONFIG_DUMMY=y, CONFIG_USER_NS=y, CONFIG_NET_NS=y.
+As an unprivileged UID, unshare a user and network namespace, create a
+dummy device, set its MTU to 60000, and add a root teql0 qdisc:
+
+  unshare -Urn
+  ip link add dummy0 type dummy
+  ip link set dummy0 mtu 60000
+  tc qdisc add dev dummy0 root teql0
+
+The init-net teql0 device changes from MTU 1500 to 60000. A pfifo control
+on the same device leaves the MTU unchanged, and a direct MTU change on
+init-net teql0 is denied. The namespace needs CAP_NET_ADMIN; no init-net
+privilege is required. With the fix the attach fails with
+"Operation not supported" and the init-net MTU stays 1500.
+
+Fixes: 7316ae88c43d ("net_sched: make traffic control network namespace aware")
+Reported-by: shaos <shawnq1@163.com>
+Link: https://lore.kernel.org/netdev/20261022144830.67948-1-shawnq1@163.com/
+Link: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/SER-NSBD.v1.r2.20261031160050-3%40mojatatu.com
+Link: https://lore.kernel.org/netdev/179366641863.488856.17368571591466000274@kernel.org/
 Cc: stable@vger.kernel.org
-Cc: AutonomousCodeSecurity@microsoft.com
-Signed-off-by: Cen Zhang (Microsoft) <cenzhang@linux.microsoft.com>
-Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Reviewed-by: Victor Nogueira <victor@mojatatu.com>
+Signed-off-by: Jamal Hadi Salim <jhs@mojatatu.com>
+Reviewed-by: Simon Horman <horms@kernel.org>
+Link: https://patch.msgid.link/SER-NSBD.v3.r0.20261103064310-3@mojatatu.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/netfilter/xt_recent.c |    7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ net/sched/sch_teql.c |    9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
---- a/net/netfilter/xt_recent.c
-+++ b/net/netfilter/xt_recent.c
-@@ -649,14 +649,15 @@ static void __net_exit recent_proc_net_e
+--- a/net/sched/sch_teql.c
++++ b/net/sched/sch_teql.c
+@@ -198,6 +198,8 @@ static int teql_qdisc_init(struct Qdisc
+ 	struct Qdisc *first;
+ 	unsigned long flags;
  
- 	/* recent_net_exit() is called before recent_mt_destroy(). Make sure
- 	 * that the parent xt_recent proc entry is empty before trying to
--	 * remove it.
-+	 * remove it. Use recent_mutex instead of recent_lock since
-+	 * remove_proc_entry() may sleep.
- 	 */
--	spin_lock_bh(&recent_lock);
-+	mutex_lock(&recent_mutex);
- 	list_for_each_entry(t, &recent_net->tables, list)
- 	        remove_proc_entry(t->name, recent_net->xt_recent);
++	skb_queue_head_init(&q->q);
++
+ 	if (dev->hard_header_len > m->dev->hard_header_len)
+ 		return -EINVAL;
  
- 	recent_net->xt_recent = NULL;
--	spin_unlock_bh(&recent_lock);
-+	mutex_unlock(&recent_mutex);
+@@ -209,9 +211,12 @@ static int teql_qdisc_init(struct Qdisc
+ 		return -EOPNOTSUPP;
+ 	}
  
- 	remove_proc_entry("xt_recent", net->proc_net);
- }
+-	q->m = m;
++	if (dev_net(dev) != dev_net(m->dev)) {
++		NL_SET_ERR_MSG_MOD(extack, "teql master is in a different network namespace");
++		return -EOPNOTSUPP;
++	}
+ 
+-	skb_queue_head_init(&q->q);
++	q->m = m;
+ 
+ 	raw_spin_lock_irqsave(&m->slaves_lock, flags);
+ 	first = rcu_dereference_protected(m->slaves, lockdep_is_held(&m->slaves_lock));
 
 
