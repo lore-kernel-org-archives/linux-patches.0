@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384492;
-	b=o8vLUan51DVuAQ83oxh2oy7GsGw3Qc+I7s1nHnZKOr7nFqaYUS/G7w/t+e7pYiZliYDi
-	 5K/zsEXT4tj88CvVk0azmLV406fzJR4JBgocHxUgrVafwcO9m0Pj1m4o4FrQoFTZlo9kt
-	 c+Hrrr990qprvOTsrU5nur32dmQnOj7TgeHA9JGa9heDxPuo9jUw+iUjfXM3nCK/4uRvg
-	 fRzcexvvZDI/NYnzfbwl9oWz5+zIpZAB465TUBTnDUelH/CrcJO3+pM2dcGm7ibjrOCs+
-	 nyEaEQQrB0MMa0vIcHacW1TOp4G9R+QtwNdQduOLkbe6JNVMCknEZkJIklEcMvDNUWA==
+	t=1796384494;
+	b=NeZjt3SUIWsai+sX44grdPOSlEyb2Y9hAWgWdge7yCdajG9Rpu8dffDexQE0pIxTUjJD
+	 AQcyPSACtmvh4Y1JZJU6KdZM5cleGr81IdepRRhN3EzoHNU8UCr4W6G8gnItS4XjWvoPv
+	 WZDVg50j1NqmziXJ8KlyVQ9+/ayORPYPSA9KYc3K3EHiCd2HLQOeotBHeO8ePQ6j0E5wJ
+	 gP13PMQpq0uStTk3P1SszVXGiJalhfXSBhjdWvyGjL5IGjxiBRyQv9OT8U3IrBE6XlJ6H
+	 iyNSkpF/zHpixsV2s5Gy6T5DxsrbCIj04yvD0iksDkZo/UYsA4tpG0PqABaicPu1/pg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384492;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384494;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=DAbuW7AMZkmIokbcO3mYQHkgtfsK3JgOD52ckl2ebFQ=;
-	b=UxAQ+cv1i3f84DNu9/j6826pldBt9/y03xxVh2rt8o+bJhpBUEr0N49qo8lW9alloHmx
-	 iLWrb3T/UicVme6UlK/kDt1o7FM2BMnMjcyfYQn8AmoSWva3Xi8CT2XdHE7cqlkdNzYVx
-	 vO5pRuXPDgllemTc0mBpNHmGWDwpEssdxbAK2A57xXI15FcIt/3tgAqptK6wiKoiAom1B
-	 VE3IcXsKrUCTPa8YmEIHx2s7KOESfN3oO2yW5wR4mkf25OtydhWZf3swpA5TAKcnF9Zwb
-	 gnJXE0QVNz6w+GxQFF/WKi8VNcyMHQ/0pcTOaq9+Aosm/CDB+lk4nYlk3+EVzaYdh+w==
+	bh=D4RSCusu7tP+AM0jV/SXTZHkETv421IcP5xinX6Epyk=;
+	b=oLZliAnVpWqyAQTnmVwRQ1fbaAamY68fzLNlEK2WZFNJysES4kJMUEH81gs98Km5/fif
+	 cs9j4A69Q2UYyd39HR6ArJn/ZFSI5iDh5jDUcW3kIe+7OVTG9RNOM4GUowfpy9K5qsi/m
+	 kfoS7RlGZurXce21GX0jX7G4sK27C4N7rrzJUXCrqQJrPgOuJJpPLfbVuncrGWlPu2Ygj
+	 H6TJm8PN/qDFBWGNgNIiP6PK2+G6IPNOyTOgjn+4g1bQqsazMyAcfzdf3+wkC7cOGMJLc
+	 k4qDe1FGz4FlBrQbDRNHGUIggK4iH9GfskHb47C++poMjGF/GaDtPDWDws2TlAm3YOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=idf6fDGF;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Z7gOh9s+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 501BE606A337;
-	Fri,  4 Dec 2026 11:41:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DBEA606A322;
+	Fri,  4 Dec 2026 11:41:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=idf6fDGF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB1A11F00897;
-	Fri,  4 Dec 2026 11:41:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Z7gOh9s+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 167E91F000C2;
+	Fri,  4 Dec 2026 11:41:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384492;
-	bh=DAbuW7AMZkmIokbcO3mYQHkgtfsK3JgOD52ckl2ebFQ=;
+	s=korg; t=1796384494;
+	bh=D4RSCusu7tP+AM0jV/SXTZHkETv421IcP5xinX6Epyk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=idf6fDGFroC2Bj/zfIay06ZtKrUvxaZIpyqG9jITQGZtRP67+LWOqbk+dk41bQjE5
-	 VWdMBoowjsDOyD08WVAZghxHWxUjtIHv+GEOMoTgs5xE6iQlDErP6F6BffpxTvoQd9
-	 2EyOIdpnVWDVO1VbXaeT405MJrQVNxCoN7RS5mEs=
+	b=Z7gOh9s+4HlkN8eqzUTlUbrq5U/T8aCMoB60dJjP2keVPBEtFj86H1wZNBbjZKsVr
+	 u71hpA3t5KbHhO09IQvUuAXk2sWV4pNv/h2ytJ/T4UjZuZV5n1jiWzrLacgr2ac223
+	 vwYnZQow8imqRlOc7EZy/8W01/a99FeElVchGZu4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kyle Zeng <kylebot@openai.com>,
 	Ido Schimmel <idosch@nvidia.com>,
+	Cheng Yongkang <teel4res@gmail.com>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0173/1167] ip6mr: Serialize multicast router socket ownership
-Date: Fri,  4 Dec 2026 18:53:20 +0900
-Message-ID: <20261204100706.579631266@linuxfoundation.org>
+Subject: [PATCH 6.6 0174/1167] net: bridge: disable MRP ports before the FDB flush in del_nbp()
+Date: Fri,  4 Dec 2026 18:53:21 +0900
+Message-ID: <20261204100706.605983660@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,112 +69,82 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kyle Zeng <kylebot@openai.com>
+From: Cheng Yongkang <teel4res@gmail.com>
 
-[ Upstream commit c6b41de4dd9f2d6856d8d8d292348f7961034152 ]
+[ Upstream commit 37dfd0efbfffc20a57e41c2eb349ac49b1ca1ff8 ]
 
-MRT6_TABLE checks whether the socket owns its current table before
-acquiring RTNL. MRT6_INIT also looks up its table before taking RTNL.
-Consequently, concurrent TABLE and INIT calls can initialize the old
-table and then change the socket's selected table. Another INIT can
-register the same socket in the new table.
+del_nbp() flushes the port's FDB entries before it unregisters the RX
+handler. For a normal port, br_stp_disable_port() moves the port to
+BR_STATE_DISABLED before this cleanup.
 
-rawv6_close() calls ip6mr_sk_done(), which clears only the first table
-owned by the socket. After the socket's RCU-delayed free, the other
-table retains a dangling mroute_sk pointer. A subsequent multicast cache
-report passes that pointer to sock_queue_rcv_skb_reason(). This produces
-a KASAN slab-use-after-free in sk_filter_trim_cap().
+That does not hold for an MRP ring port. br_set_state() ignores state
+changes while BR_MRP_AWARE_BIT is set, so br_stp_disable_port() leaves
+the port state alone. br_mrp_port_del() then restores forwarding when
+the bridge is up before clearing the bit. A frame received between
+br_fdb_cleanup_by_dst() and netdev_rx_handler_unregister() can therefore
+create a new FDB entry referencing the dying port. Nothing removes that
+entry before destroy_nbp_rcu() frees the port, so a later frame to the
+learned MAC can be forwarded through the freed port.
 
-Look up the selected table in ip6mr_sk_init() after acquiring RTNL.
-Likewise, re-read the current table and check its owner under RTNL in
-MRT6_TABLE before updating the selection. This preserves the single-table
-ownership invariant shared with ip6mr_sk_done(), without changing the
-locking of the other multicast socket options.
+Remove the MRP and CFM instances before disabling the port, so that
+br_stp_disable_port() actually transitions it to BR_STATE_DISABLED.
+With CONFIG_BRIDGE_VLAN_FILTERING=y, synchronize_net() in
+nbp_vlan_group_unpublish() also drains receive paths that could still
+learn with the old state before the final FDB cleanup.
 
-Fixes: d1db275dd3f6 ("ipv6: ip6mr: support multiple tables")
-Signed-off-by: Kyle Zeng <kylebot@openai.com>
+Found through an LLM-assisted source code analysis workflow and
+reproduced on net with KASAN and CONFIG_BRIDGE_VLAN_FILTERING=y in QEMU.
+A diagnostic switchdev module accepts MRP objects and delays the
+NETDEV_CHANGEUPPER callback for 1.5 s, holding del_nbp() after the FDB
+cleanup and before RX handler removal. The reproducer floods the MRP
+port with rotating source MACs, waits for the port's RCU callback
+through the module's rcu_barrier(), then sends frames to those MACs
+from another port. The unpatched kernel reports:
+
+  BUG: KASAN: slab-use-after-free in br_forward+0xb1/0x820
+  Call Trace:
+   <IRQ>
+   br_forward+0xb1/0x820
+   br_handle_frame_finish+0x148b/0x1e50
+   br_handle_frame+0x90a/0x15c0
+
+With this patch, three runs of six cycles each reach the delay without
+a KASAN report.
+
+Fixes: 6536993371fa ("bridge: mrp: Integrate MRP into the bridge")
+Suggested-by: Ido Schimmel <idosch@nvidia.com>
+Link: https://lore.kernel.org/netdev/20261012123051.GA714215@shredder/
+Closes: https://lore.kernel.org/netdev/20261022090431.3641707-1-teel4res@gmail.com/
+Signed-off-by: Cheng Yongkang <teel4res@gmail.com>
 Reviewed-by: Ido Schimmel <idosch@nvidia.com>
-Link: https://patch.msgid.link/20261030042221.73996-1-kylebot@openai.com
+Link: https://patch.msgid.link/20261101044840.1595584-1-1020691186@qq.com
 Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv6/ip6mr.c | 36 +++++++++++++++++++++++++-----------
- 1 file changed, 25 insertions(+), 11 deletions(-)
+ net/bridge/br_if.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/net/ipv6/ip6mr.c b/net/ipv6/ip6mr.c
-index f24ebb942c64e..26152a710d4ad 100644
---- a/net/ipv6/ip6mr.c
-+++ b/net/ipv6/ip6mr.c
-@@ -1578,12 +1578,20 @@ static void mroute_clean_tables(struct mr_table *mrt, int flags)
- 	}
- }
+diff --git a/net/bridge/br_if.c b/net/bridge/br_if.c
+index eee6ceb7cddab..82447f7071312 100644
+--- a/net/bridge/br_if.c
++++ b/net/bridge/br_if.c
+@@ -339,13 +339,13 @@ static void del_nbp(struct net_bridge_port *p)
  
--static int ip6mr_sk_init(struct mr_table *mrt, struct sock *sk)
-+static int ip6mr_sk_init(struct sock *sk)
- {
--	int err = 0;
- 	struct net *net = sock_net(sk);
-+	struct mr_table *mrt;
-+	int err = 0;
+ 	nbp_delete_promisc(p);
  
- 	rtnl_lock();
-+	mrt = __ip6mr_get_table(net,
-+				raw6_sk(sk)->ip6mr_table ? : RT6_TABLE_DFLT);
-+	if (!mrt) {
-+		err = -ENOENT;
-+		goto out_unlock;
-+	}
++	br_mrp_port_del(br, p);
++	br_cfm_port_del(br, p);
 +
- 	spin_lock(&mrt_lock);
- 	if (rtnl_dereference(mrt->mroute_sk)) {
- 		err = -EADDRINUSE;
-@@ -1599,6 +1607,7 @@ static int ip6mr_sk_init(struct mr_table *mrt, struct sock *sk)
- 					     NETCONFA_MC_FORWARDING,
- 					     NETCONFA_IFINDEX_ALL,
- 					     net->ipv6.devconf_all);
-+out_unlock:
- 	rtnl_unlock();
+ 	spin_lock_bh(&br->lock);
+ 	br_stp_disable_port(p);
+ 	spin_unlock_bh(&br->lock);
  
- 	return err;
-@@ -1697,7 +1706,7 @@ int ip6_mroute_setsockopt(struct sock *sk, int optname, sockptr_t optval,
- 		if (optlen < sizeof(int))
- 			return -EINVAL;
- 
--		return ip6mr_sk_init(mrt, sk);
-+		return ip6mr_sk_init(sk);
- 
- 	case MRT6_DONE:
- 		return ip6mr_sk_done(sk);
-@@ -1818,16 +1827,21 @@ int ip6_mroute_setsockopt(struct sock *sk, int optname, sockptr_t optval,
- 		/* "pim6reg%u" should not exceed 16 bytes (IFNAMSIZ) */
- 		if (v != RT_TABLE_DEFAULT && v >= 100000000)
- 			return -EINVAL;
--		if (sk == rcu_access_pointer(mrt->mroute_sk))
--			return -EBUSY;
+-	br_mrp_port_del(br, p);
+-	br_cfm_port_del(br, p);
 -
- 		rtnl_lock();
- 		ret = 0;
--		mrt = ip6mr_new_table(net, v);
--		if (IS_ERR(mrt))
--			ret = PTR_ERR(mrt);
--		else
--			raw6_sk(sk)->ip6mr_table = v;
-+		mrt = __ip6mr_get_table(net,
-+					raw6_sk(sk)->ip6mr_table ? : RT6_TABLE_DFLT);
-+		if (!mrt) {
-+			ret = -ENOENT;
-+		} else if (sk == rtnl_dereference(mrt->mroute_sk)) {
-+			ret = -EBUSY;
-+		} else {
-+			mrt = ip6mr_new_table(net, v);
-+			if (IS_ERR(mrt))
-+				ret = PTR_ERR(mrt);
-+			else
-+				raw6_sk(sk)->ip6mr_table = v;
-+		}
- 		rtnl_unlock();
- 		return ret;
- 	}
+ 	br_ifinfo_notify(RTM_DELLINK, NULL, p);
+ 
+ 	list_del_rcu(&p->list);
 -- 
 2.53.0
 
