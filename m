@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385366;
-	b=EotprRgWMYXlaUX9nvCWteVPpe2c6rdUKkXngGni5ifQEiDI/Ngv9cBuEdaXHxlIqyN6
-	 sGSwEC4da3ipafcPS4AJ3chIvi+Or5B/0LIwMcKHvzhNWk91+bvsXtdGqmJQa1ZXgghqD
-	 bGao2TGwkoufobL3qAuo8Q6SYfPwaIJHulOwydCx/LO7Ee7go336gwwiSHEVitCdEtQbS
-	 khWepXC6cRY9L23cukYd/h8Djaj04+pCT/1Z1DxfG7Z2XUr6f7/kXu5HgY/z188DWXTUp
-	 ATYS40IPvZc78108syFTrMi2emRUbnYfqW3R+jiXoxKVdXPWoMtxmeHQRSEHOKAGw3Q==
+	t=1796385369;
+	b=ZJSQPBwQxDLt8QVkBTx2t6qzk/PHE7Qr+6jzxBE0qxJGrrGq8178V7Q/CXY7f9vq1zgy
+	 ABoP1hcMKwXEVLr/C18IMHxOFZ4TRQsmCGMRQDzppQcxrhRDInLDnkOo5EXGWcB5eSkRF
+	 VpQgTkVp6Q8JRNw8QcfhCQzhZW3n0dP/z90jcg9+MiWP9SglY3xatBWRKUjS1odd4I85M
+	 lSiRxfh07+0w3NiKWG0P5harLhAmhBGkZoCmETIgwn3bFogT2AOEGwifzA7wRY8tgq62G
+	 Dzlqjrr1LUiCg7/sOD+JjcwzSP+MfdRF9ltqnuGWECZJtDPdcRLEhUUpEnXYWes1sIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385366;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385369;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=/JxhvTJG9hgIX3g2YmwXxPL4rZv7EOyHxB9IAzjj4cE=;
-	b=Hrn1ovpQt3k1f4ylGP1fEtD3tYUi//uGqP4IV/ATo2OWoUqtEe5e+ZtimlxzYRGcfxy1
-	 R7ymIZQOy7qJdUDa6if4wBV717Q5cbVc1SZyBMpdbOAqv+jnVAq0Le2jZGbUu5Vq1odgX
-	 wD8cyxUxYg3vHE38fbs2DrK88HrpWao4VJO5Nnv8el0MHkLAcWxQesFZECVJuvi62U9wY
-	 0H/Fg6KzCDkw+WK66M0ng1/uRAbuY2C8sMcpIlypolAOb5mvGAww3LflV03bBnAVJ+P1f
-	 tTBRBs38J2VVQlbkv0aRMiABW2g2NdTsA1T96/F5GNc2h1bzNDdA1BSi/c6o+wkhEeQ==
+	bh=u7KZ2Ae5YIPFwDdLPvM6LZugaseajHCzk6cynnFaQUg=;
+	b=cnAkK4a6wDZlexcr4YqXBHWWhvr58uHRKbzgQjKR5yBWEqTvaMhAE+21PwzhTKIsYrxU
+	 VnEJSvSL3QUP19e9254eFwIj2Uc21RmThxDofOUrdbp7QZ2lu0ePwCFDLfthE/gkE1UY1
+	 HpWHp9OpLTKxAlSkOjIq6sZuAX64VrM2iujO+eYdFpf3CkEr2ZeajFgW9sCIsGnVvjL1B
+	 WZCDIHXiZf+KvkGE6WlyEh6Lc5OzGL63Z+CsL9L1G8hiGPofcgAnOnVjqirQjxTUgpLVg
+	 MGjnhPHnvG0qwQRSbwRbZBf9f5rgjQjgfcun6XzB5qc5WzzDbxiQDrEvDDvWMafUgag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xnB2+13H;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=l4H9XHYy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18431606A322;
-	Fri,  4 Dec 2026 11:56:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 289A4606A322;
+	Fri,  4 Dec 2026 11:56:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xnB2+13H
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8299B1F00934;
-	Fri,  4 Dec 2026 11:56:05 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=l4H9XHYy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CDE551F00933;
+	Fri,  4 Dec 2026 11:56:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385366;
-	bh=/JxhvTJG9hgIX3g2YmwXxPL4rZv7EOyHxB9IAzjj4cE=;
+	s=korg; t=1796385368;
+	bh=u7KZ2Ae5YIPFwDdLPvM6LZugaseajHCzk6cynnFaQUg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=xnB2+13H0RkUcXt1WURHvAPh1HLklkjwzowIr9WsuqLyb/fSPe1p5JkT8zeQkLmwb
-	 i0nXqU0jiGbLNkclZWP4pbJ6UIYHwwbb75s9pFc3hceRqSyvp1xLfwcBVjxz8JJ0du
-	 ZoktZp65XsFKtXvf4jx0Qt7FuzMVWG57GAImYZKs=
+	b=l4H9XHYyc8rDnpf2THTdlaG8XX30dydYlyCiehDA4/1SKsRzypbCAiSV7gnlWa4dL
+	 NVrn713qxGznT69+QbQIjlRaAqMHyhs7FAEoyZY/9kx+o3K6lquBfZE37v0ie+3RlM
+	 X+qrzAHXVkUTYTo3y2Txcb8/NXuuQxCplaiAAnjU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	shaos <shawnq1@163.com>,
-	Victor Nogueira <victor@mojatatu.com>,
-	Jamal Hadi Salim <jhs@mojatatu.com>,
-	Simon Horman <horms@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>
-Subject: [PATCH 6.6 0527/1167] net/sched: sch_teql: reject qdiscs from another network namespace
-Date: Fri,  4 Dec 2026 18:59:14 +0900
-Message-ID: <20261204100715.783063942@linuxfoundation.org>
+	Josef Bacik <josef@toxicpanda.com>,
+	"David Hildenbrand (Arm)" <david@kernel.org>,
+	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>
+Subject: [PATCH 6.6 0501/1167] mm/memory_hotplug: resize zones under their seqlock
+Date: Fri,  4 Dec 2026 18:58:48 +0900
+Message-ID: <20261204100715.112740466@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -70,87 +68,115 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jamal Hadi Salim <jhs@mojatatu.com>
+From: Josef Bacik <josef@toxicpanda.com>
 
-commit 1ae84bdd736f8fab30180159996e1d193f8029ff upstream.
+commit 58e81bb7de5aac8ec5e4aa21d401e7dafbd4058b upstream.
 
-Reported by shaos <shawnq1@163.com> with a reproducer, which was
-reproduced and verified in our test environment.
+With CONFIG_DEBUG_VM the page allocator checks that a page which is
+freed, split or allocated lies within its zone. The check reads
+zone->zone_start_pfn and zone->spanned_pages under zone->span_seqlock, as
+memory hotplug can change the two at any time.
 
-The issue:
-The teql master devices are created once in the initial network
-namespace and their Qdisc_ops are global. teql_qdisc_init() takes the
-teql_master embedded in the registered sch->ops and uses it without
-checking whether the new qdisc's device lives in the same network
-namespace as the master. A qdisc created in another netns can therefore
-attach to the init-net master and change its MTU and flags.
+Commit 27cacaad16c5 ("mm,memory_hotplug: drop unneeded locking") removed
+the write side, since all resizing is serialized by the hotplug lock. That
+leaves the reader without protection. When memory below the start of a
+zone goes online, the start is lowered first and the size is raised
+afterwards. When the lowest memory of a zone goes offline, the size is
+reduced first. In between, the zone seems to end before its last pages. If
+one of them goes through the allocator at that moment, it is reported as
+being outside of the zone triggers VM_BUG_ON_PAGE().
 
-The Fix:
-Reject a teql qdisc whose device is not in the master's network
-namespace with -EOPNOTSUPP and an extack message; same-netns teql still
-works.
+Write the two fields in a write section of the seqlock. Interrupts are
+disabled as pages are freed from interrupts, too, and the reader would
+wait for the writer which it has interrupted.
 
-Initialize the private skb queue before any validation so every
-constructor failure path, including qdisc_create_dflt(), which resets the
-qdisc before destroying it, sees an initialized empty queue.
-
-Conditions to recreate the bug:
-CONFIG_NET_SCH_TEQL=y, CONFIG_DUMMY=y, CONFIG_USER_NS=y, CONFIG_NET_NS=y.
-As an unprivileged UID, unshare a user and network namespace, create a
-dummy device, set its MTU to 60000, and add a root teql0 qdisc:
-
-  unshare -Urn
-  ip link add dummy0 type dummy
-  ip link set dummy0 mtu 60000
-  tc qdisc add dev dummy0 root teql0
-
-The init-net teql0 device changes from MTU 1500 to 60000. A pfifo control
-on the same device leaves the MTU unchanged, and a direct MTU change on
-init-net teql0 is denied. The namespace needs CAP_NET_ADMIN; no init-net
-privilege is required. With the fix the attach fails with
-"Operation not supported" and the init-net MTU stays 1500.
-
-Fixes: 7316ae88c43d ("net_sched: make traffic control network namespace aware")
-Reported-by: shaos <shawnq1@163.com>
-Link: https://lore.kernel.org/netdev/20261022144830.67948-1-shawnq1@163.com/
-Link: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/SER-NSBD.v1.r2.20261031160050-3%40mojatatu.com
-Link: https://lore.kernel.org/netdev/179366641863.488856.17368571591466000274@kernel.org/
+Fixes: 27cacaad16c5 ("mm,memory_hotplug: drop unneeded locking")
 Cc: stable@vger.kernel.org
-Reviewed-by: Victor Nogueira <victor@mojatatu.com>
-Signed-off-by: Jamal Hadi Salim <jhs@mojatatu.com>
-Reviewed-by: Simon Horman <horms@kernel.org>
-Link: https://patch.msgid.link/SER-NSBD.v3.r0.20261103064310-3@mojatatu.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Assisted-by: LLM
+Signed-off-by: Josef Bacik <josef@toxicpanda.com>
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Link: https://patch.msgid.link/20261103-pgalloc-ai-hotfixes-v2-4-e0d2890ab74f@kernel.org
+Signed-off-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/sched/sch_teql.c |    9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ mm/memory_hotplug.c |   44 ++++++++++++++++++++++++++++----------------
+ 1 file changed, 28 insertions(+), 16 deletions(-)
 
---- a/net/sched/sch_teql.c
-+++ b/net/sched/sch_teql.c
-@@ -198,6 +198,8 @@ static int teql_qdisc_init(struct Qdisc
- 	struct Qdisc *first;
- 	unsigned long flags;
+--- a/mm/memory_hotplug.c
++++ b/mm/memory_hotplug.c
+@@ -459,6 +459,22 @@ static unsigned long find_biggest_sectio
+ 	return 0;
+ }
  
-+	skb_queue_head_init(&q->q);
++/*
++ * The page allocator checks pages against the span of their zone while the
++ * zone is resized, see page_outside_zone_boundaries(). It must not see the
++ * new value of one field together with the old value of the other one.
++ */
++static void zone_set_span(struct zone *zone, unsigned long start_pfn,
++			  unsigned long spanned_pages)
++{
++	unsigned long flags;
 +
- 	if (dev->hard_header_len > m->dev->hard_header_len)
- 		return -EINVAL;
- 
-@@ -209,9 +211,12 @@ static int teql_qdisc_init(struct Qdisc
- 		return -EOPNOTSUPP;
++	write_seqlock_irqsave(&zone->span_seqlock, flags);
++	zone->zone_start_pfn = start_pfn;
++	zone->spanned_pages = spanned_pages;
++	write_sequnlock_irqrestore(&zone->span_seqlock, flags);
++}
++
+ static void shrink_zone_span(struct zone *zone, unsigned long start_pfn,
+ 			     unsigned long end_pfn)
+ {
+@@ -474,13 +490,10 @@ static void shrink_zone_span(struct zone
+ 		 */
+ 		pfn = find_smallest_section_pfn(nid, zone, end_pfn,
+ 						zone_end_pfn(zone));
+-		if (pfn) {
+-			zone->spanned_pages = zone_end_pfn(zone) - pfn;
+-			zone->zone_start_pfn = pfn;
+-		} else {
+-			zone->zone_start_pfn = 0;
+-			zone->spanned_pages = 0;
+-		}
++		if (pfn)
++			zone_set_span(zone, pfn, zone_end_pfn(zone) - pfn);
++		else
++			zone_set_span(zone, 0, 0);
+ 	} else if (zone_end_pfn(zone) == end_pfn) {
+ 		/*
+ 		 * If the section is biggest section in the zone, it need
+@@ -491,11 +504,10 @@ static void shrink_zone_span(struct zone
+ 		pfn = find_biggest_section_pfn(nid, zone, zone->zone_start_pfn,
+ 					       start_pfn);
+ 		if (pfn)
+-			zone->spanned_pages = pfn - zone->zone_start_pfn + 1;
+-		else {
+-			zone->zone_start_pfn = 0;
+-			zone->spanned_pages = 0;
+-		}
++			zone_set_span(zone, zone->zone_start_pfn,
++				      pfn - zone->zone_start_pfn + 1);
++		else
++			zone_set_span(zone, 0, 0);
  	}
+ }
  
--	q->m = m;
-+	if (dev_net(dev) != dev_net(m->dev)) {
-+		NL_SET_ERR_MSG_MOD(extack, "teql master is in a different network namespace");
-+		return -EOPNOTSUPP;
-+	}
+@@ -707,12 +719,12 @@ static void node_states_set_node(int nod
+ static void __meminit resize_zone_range(struct zone *zone, unsigned long start_pfn,
+ 		unsigned long nr_pages)
+ {
+-	unsigned long old_end_pfn = zone_end_pfn(zone);
++	unsigned long end_pfn = max(start_pfn + nr_pages, zone_end_pfn(zone));
  
--	skb_queue_head_init(&q->q);
-+	q->m = m;
+-	if (zone_is_empty(zone) || start_pfn < zone->zone_start_pfn)
+-		zone->zone_start_pfn = start_pfn;
++	if (!zone_is_empty(zone) && start_pfn > zone->zone_start_pfn)
++		start_pfn = zone->zone_start_pfn;
  
- 	raw_spin_lock_irqsave(&m->slaves_lock, flags);
- 	first = rcu_dereference_protected(m->slaves, lockdep_is_held(&m->slaves_lock));
+-	zone->spanned_pages = max(start_pfn + nr_pages, old_end_pfn) - zone->zone_start_pfn;
++	zone_set_span(zone, start_pfn, end_pfn - start_pfn);
+ }
+ 
+ static void __meminit resize_pgdat_range(struct pglist_data *pgdat, unsigned long start_pfn,
 
 
