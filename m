@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388937;
-	b=zDeZ7I52/M9LXEYEPpx72zGGKzL0mroUFyOHHBSxV2BF8CO3BJ/KAIxaBmOnapg5sYC7
-	 jbBR2b7Ke24APBP551CQjaQPDRdovFXJOG4dwI0RkVA6zR8AXSeKeu1ICCHQSD+/1Vhju
-	 BBnsECo3M+M3+gGYANOo69rXBURHh35ah5991wcniTvqUs+F7/6UcIA7Akz7nfCauAHAZ
-	 +AtWaAravuVTFfeZUfBjFsdzIVpyVzhrN9O9AhO3LmtFkHLAxNfwGcWnIQd+kBLygbYUm
-	 AZK+F9QnwL9r1lKWaMVlyYEviTx4ZCMo5DWTkIpm113Z7v2ppCstCcp0D9io5wRfLbQ==
+	t=1796388940;
+	b=e3KgbI6nV8J7ryNDpchXtwKHUFxE5ZvBqyjHQuKVft+fiqo2PMBZiCVuKSPZlFS/A5DA
+	 56SS2WMt9CvV3NkFMGNDf7zl7ImV+hvT4LMdXWqxjoIkIHm2+ySm21GAeSGN6tcvjfhbq
+	 1yimx2RvLNG+LrCTO6BAkIRn/VX9JbRbKmhYLrUMNV3088aEuzS2EICxo9POVMyBeH2Dv
+	 xeUTo2KTDQT133DHxcBeCIfvBO/8DjuoJbMXdWqbdEKAIHIqos3fY7sNxWXnMlO5r6642
+	 U94ziUQDi3cwS9IwAcW7xzzcmJL0HNgIxqXVnQDh3J5s27xFkBpNcjVwDVZDkLXgIiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388937;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388940;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=GFr4pCxPGefxTxHJ+7O0dz99D6fEK0yrx99m0+4brxg=;
-	b=R/+kB3G5ODPJSuDdOlL/osPlUxe5m2AWYZQX58AoMOteu16GSOTihcHCeMczCwZzaNIp
-	 8QkdxcvxR/nwGJdF0slEXfyeAqaIaJZ+CX1Ofrk2xnLrwEFBjiHloYzY6NVy4ryoCwVdT
-	 gosk65nj2iej77Yiv6rIoWvVHeaYBrbESC5s3Ky+08D8biICMkyV7cxtGcNvr+4BC/L1E
-	 9xb8MrIj3fNjmqhqutYy69gHN622mEvDEo6YXRESTX1NjD337PHKaYcz2YwekyQswQXlQ
-	 +dfvwcixTWna/d/hdoY+pZ+tp9aruI39xNBqm2ATZfXUUUnSUltDW8P1wKbHnXwPQxA==
+	bh=e02zV9AwcYcZU3D9jBMRy9jZR8HIZqF8rwc7VnS4Q3Q=;
+	b=C9dBWpsTIGS7s20PgJaixAcLYNdEFHfu8K6c7YwxVK+bWhjHryhz6z+IS42w8K7AYMdp
+	 loqd1R9GKHh2Wqkxby1LegN6Ent4j/yLE6ELXnvuhAbJfdHZPED9kjLoIPZga66UjzR/p
+	 6LuEIfta1pwkSFUp4qmqN/HcHaO0RiMKAIvK3LNP6jmYp5sNXfiN9B9F1fj2Dbgr1sSky
+	 bYH4P8veOGRBUxtthvHthx/9QUOqP42Mc4W55mZhlf9oxSNObZq1G1S5D8ZrCbSm/UAJ5
+	 SkLZhyr7W4MYxOPh2zedf9zyUTEVn6gPOPles+32lVks8t2t+aqRj8hCRfc4W7p2tbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bCpivDcp;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="iY/WZoLC";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D910606A32C;
-	Fri,  4 Dec 2026 12:55:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2FAE606A33D;
+	Fri,  4 Dec 2026 12:55:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bCpivDcp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB7B21F000C2;
-	Fri,  4 Dec 2026 12:55:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iY/WZoLC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 618DD1F000C2;
+	Fri,  4 Dec 2026 12:55:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388937;
-	bh=GFr4pCxPGefxTxHJ+7O0dz99D6fEK0yrx99m0+4brxg=;
+	s=korg; t=1796388939;
+	bh=e02zV9AwcYcZU3D9jBMRy9jZR8HIZqF8rwc7VnS4Q3Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bCpivDcpN2aOFMZcjOdL8Llv931dSFGPl+LWdI9jlzZUpzLUnsn+DS+ZZuYTM7XTi
-	 zdnTYXDZor6LZH+igwPuW0ZkLZuQa+HiXkZzbLVHSMZfP6VWu5v8RMb3L2W+Jeu5YO
-	 e80gVXozNbXjiwcIm3LV+ngoXiEcPdFL870naPiw=
+	b=iY/WZoLC3/hpkpyVniE9pDB+7YsK3Qs6v2BoQMomjyhFfeWP8/MkB6UsETyxSPSp2
+	 J8/tJJtuwuhuKruDRMjdCmZyUtqWtXjnEkv7E2Lc1+tF3X/OhdwxG0ppgFnWUq0R/Y
+	 EccNI7M2w/a4dTknZr0N/IFPjrYY0Z3wGg9FeYyc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Kordian Chmielewski <kudzo51@gmail.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0800/1059] Bluetooth: MSFT: Free the response of the monitor commands
-Date: Fri,  4 Dec 2026 19:05:31 +0900
-Message-ID: <20261204100704.751131986@linuxfoundation.org>
+Subject: [PATCH 6.1 0809/1059] net: bcm4908_enet: fix the TX ring wrap
+Date: Fri,  4 Dec 2026 19:05:40 +0900
+Message-ID: <20261204100704.987350318@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,112 +69,180 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+From: Kordian Chmielewski <kudzo51@gmail.com>
 
-[ Upstream commit 775eca0c3df2f0272f21ebc8c812ad010fd47243 ]
+[ Upstream commit 4f8b1a7cf7548ebefae959486c3acc33799d1116 ]
 
-msft_add_monitor_sync() and msft_remove_monitor_sync() send the MSFT
-command with __hci_cmd_sync() and pass the returned skb to the callbacks,
-which only parse it, so it is never freed. Free it once the callback
-returns.
+start_xmit() wraps write_idx at length - 1 and sets WRAP on the
+descriptor at length - 2, while poll_tx() wraps read_idx at length,
+and the free descriptor count is taken from length. With read_idx at 0
+and write_idx at length - 2 the count comes out as 2, the frame is
+queued and write_idx wraps to 0 == read_idx: a full ring looks empty.
+The following frames overwrite slots whose skbs were never unmapped
+or freed, their bytes stay in BQL, and the queue stops for good with
+nothing left to wake it.
 
-While at it initialize the RSSI fields of the handle data when it is
-created instead of after the command completed, so they are never exposed
-uninitialized, and do the lookup of the handle map in
-msft_remove_monitor_sync() with hdev->lock held.
+On a TP-Link Archer AX6000 this stopped everything the CPU sent to the
+switch under sustained TX load (about 1.3 Gbit/s through the switch's
+CPU port): tx_packets froze, nothing was logged, and BQL showed about
+185 KB in flight against a limit of about 10 KB.
 
-Found by the sashiko.dev review of the previous revision of this series.
+The same mismatch also lets poll_tx() step onto slot length - 1, which
+start_xmit() never fills: once per lap it completes that slot,
+unmapping address 0 with length 0 and counting a packet that was never
+sent. That one is from reading the code.
 
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Link: https://sashiko.dev/#/patchset/20261117185737.3758255-1-luiz.dentz%40gmail.com
-Fixes: b747a83690c8 ("Bluetooth: hci_sync: Refactor add Adv Monitor")
-Fixes: 7cf5c2978f23 ("Bluetooth: hci_sync: Refactor remove Adv Monitor")
-Assisted-by: OpenCode:claude-fable-5.2
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Use every descriptor, with WRAP on the last one, wrap both indexes at
+length and keep one descriptor free, so that read_idx == write_idx can
+only mean an empty ring. Stop and wake the queue with the
+netdev_queues.h helpers: start_xmit() stops it when the ring is full,
+also when it finds the ring full on entry, and poll_tx() wakes it once
+there is room again.
+
+Fixes: 4feffeadbcb2 ("net: broadcom: bcm4908enet: add BCM4908 controller driver")
+Reviewed-by: Florian Fainelli <florian.fainelli@broadcom.com>
+Signed-off-by: Kordian Chmielewski <kudzo51@gmail.com>
+Link: https://patch.msgid.link/20261113235847.517308-2-kudzo51@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/bluetooth/msft.c | 32 +++++++++++++++-----------------
- 1 file changed, 15 insertions(+), 17 deletions(-)
+ drivers/net/ethernet/broadcom/bcm4908_enet.c | 56 ++++++++++++--------
+ 1 file changed, 35 insertions(+), 21 deletions(-)
 
-diff --git a/net/bluetooth/msft.c b/net/bluetooth/msft.c
-index 18c3d3a741369..a89d77845ddde 100644
---- a/net/bluetooth/msft.c
-+++ b/net/bluetooth/msft.c
-@@ -301,6 +301,10 @@ static int msft_le_monitor_advertisement_cb(struct hci_dev *hdev, u16 opcode,
- 	handle_data->mgmt_handle = monitor->handle;
- 	handle_data->msft_handle = rp->handle;
- 	handle_data->cond_type   = MSFT_MONITOR_ADVERTISEMENT_TYPE_PATTERN;
-+	handle_data->rssi_high	= monitor->rssi.high_threshold;
-+	handle_data->rssi_low	= monitor->rssi.low_threshold;
-+	handle_data->rssi_low_interval	  = (u8)monitor->rssi.low_threshold_timeout;
-+	handle_data->rssi_sampling_period = monitor->rssi.sampling_period;
- 	INIT_LIST_HEAD(&handle_data->list);
- 	list_add(&handle_data->list, &msft->handle_map);
+diff --git a/drivers/net/ethernet/broadcom/bcm4908_enet.c b/drivers/net/ethernet/broadcom/bcm4908_enet.c
+index a737b1913cf95..0ac8f866a061f 100644
+--- a/drivers/net/ethernet/broadcom/bcm4908_enet.c
++++ b/drivers/net/ethernet/broadcom/bcm4908_enet.c
+@@ -13,6 +13,7 @@
+ #include <linux/platform_device.h>
+ #include <linux/slab.h>
+ #include <linux/string.h>
++#include <net/netdev_queues.h>
  
-@@ -442,15 +446,19 @@ static int msft_remove_monitor_sync(struct hci_dev *hdev,
- 	struct msft_cp_le_cancel_monitor_advertisement cp;
- 	struct msft_monitor_advertisement_handle_data *handle_data;
- 	struct sk_buff *skb;
-+	int err;
- 
-+	hci_dev_lock(hdev);
- 	handle_data = msft_find_handle_data(hdev, monitor->handle, true);
-+	if (handle_data)
-+		cp.handle = handle_data->msft_handle;
-+	hci_dev_unlock(hdev);
- 
- 	/* If no matched handle, just remove without telling controller */
- 	if (!handle_data)
- 		return -ENOENT;
- 
- 	cp.sub_opcode = MSFT_OP_LE_CANCEL_MONITOR_ADVERTISEMENT;
--	cp.handle = handle_data->msft_handle;
- 
- 	skb = __hci_cmd_sync(hdev, hdev->msft_opcode, sizeof(cp), &cp,
- 			     HCI_CMD_TIMEOUT);
-@@ -460,8 +468,11 @@ static int msft_remove_monitor_sync(struct hci_dev *hdev,
- 		return PTR_ERR(skb);
- 	}
- 
--	return msft_le_cancel_monitor_advertisement_cb(hdev, hdev->msft_opcode,
--						       monitor, skb);
-+	err = msft_le_cancel_monitor_advertisement_cb(hdev, hdev->msft_opcode,
-+						      monitor, skb);
-+	kfree_skb(skb);
-+
-+	return err;
+ #include "bcm4908_enet.h"
+ #include "unimac.h"
+@@ -507,30 +508,34 @@ static int bcm4908_enet_stop(struct net_device *netdev)
+ 	return 0;
  }
  
- /* This function requires the caller holds hci_req_sync_lock */
-@@ -526,7 +537,6 @@ static int msft_add_monitor_sync(struct hci_dev *hdev,
++/* One descriptor always stays unused, so read_idx == write_idx can only
++ * mean an empty ring
++ */
++static int bcm4908_enet_tx_free_descs(struct bcm4908_enet_dma_ring *ring)
++{
++	int free = READ_ONCE(ring->read_idx) - READ_ONCE(ring->write_idx) - 1;
++
++	return free < 0 ? free + ring->length : free;
++}
++
+ static netdev_tx_t bcm4908_enet_start_xmit(struct sk_buff *skb, struct net_device *netdev)
  {
- 	struct msft_cp_le_monitor_advertisement *cp;
- 	struct msft_le_monitor_advertisement_pattern_data *pattern_data;
--	struct msft_monitor_advertisement_handle_data *handle_data;
- 	struct msft_le_monitor_advertisement_pattern *pattern;
- 	struct adv_pattern *entry;
- 	size_t total_size = sizeof(*cp) + sizeof(*pattern_data);
-@@ -578,19 +588,7 @@ static int msft_add_monitor_sync(struct hci_dev *hdev,
++	struct netdev_queue *txq = netdev_get_tx_queue(netdev, 0);
+ 	struct bcm4908_enet *enet = netdev_priv(netdev);
+ 	struct bcm4908_enet_dma_ring *ring = &enet->tx_ring;
+ 	struct bcm4908_enet_dma_ring_slot *slot;
+ 	struct device *dev = enet->dev;
+ 	struct bcm4908_enet_dma_ring_bd *buf_desc;
+-	int free_buf_descs;
+ 	u32 tmp;
  
- 	err = msft_le_monitor_advertisement_cb(hdev, hdev->msft_opcode,
- 					       monitor, skb);
--	if (err)
--		goto out_free;
--
--	handle_data = msft_find_handle_data(hdev, monitor->handle, true);
--	if (!handle_data) {
--		err = -ENODATA;
--		goto out_free;
+ 	/* Free transmitted skbs */
+ 	if (enet->irq_tx < 0 &&
+-	    !(le32_to_cpu(ring->buf_desc[ring->read_idx].ctl) & DMA_CTL_STATUS_OWN))
++	    !(le32_to_cpu(ring->buf_desc[READ_ONCE(ring->read_idx)].ctl) &
++	      DMA_CTL_STATUS_OWN))
+ 		napi_schedule(&enet->tx_ring.napi);
+ 
+-	/* Don't use the last empty buf descriptor */
+-	if (ring->read_idx <= ring->write_idx)
+-		free_buf_descs = ring->read_idx - ring->write_idx + ring->length;
+-	else
+-		free_buf_descs = ring->read_idx - ring->write_idx;
+-	if (free_buf_descs < 2) {
+-		netif_stop_queue(netdev);
++	if (!netif_txq_maybe_stop(txq, bcm4908_enet_tx_free_descs(ring), 1, 1))
+ 		return NETDEV_TX_BUSY;
 -	}
--
--	handle_data->rssi_high	= cp->rssi_high;
--	handle_data->rssi_low	= cp->rssi_low;
--	handle_data->rssi_low_interval	  = cp->rssi_low_interval;
--	handle_data->rssi_sampling_period = cp->rssi_sampling_period;
-+	kfree_skb(skb);
  
- out_free:
- 	kfree(cp);
+ 	/* Hardware removes OWN bit after sending data */
+ 	buf_desc = &ring->buf_desc[ring->write_idx];
+@@ -551,7 +556,7 @@ static netdev_tx_t bcm4908_enet_start_xmit(struct sk_buff *skb, struct net_devic
+ 	tmp |= DMA_CTL_STATUS_SOP;
+ 	tmp |= DMA_CTL_STATUS_EOP;
+ 	tmp |= DMA_CTL_STATUS_APPEND_CRC;
+-	if (ring->write_idx + 1 == ring->length - 1)
++	if (ring->write_idx == ring->length - 1)
+ 		tmp |= DMA_CTL_STATUS_WRAP;
+ 
+ 	buf_desc->addr = cpu_to_le32((uint32_t)slot->dma_addr);
+@@ -559,8 +564,13 @@ static netdev_tx_t bcm4908_enet_start_xmit(struct sk_buff *skb, struct net_devic
+ 
+ 	bcm4908_enet_dma_tx_ring_enable(enet, &enet->tx_ring);
+ 
+-	if (++ring->write_idx == ring->length - 1)
+-		ring->write_idx = 0;
++	if (ring->write_idx == ring->length - 1)
++		WRITE_ONCE(ring->write_idx, 0);
++	else
++		WRITE_ONCE(ring->write_idx, ring->write_idx + 1);
++
++	/* poll_tx() wakes the queue once there is room again */
++	netif_txq_maybe_stop(txq, bcm4908_enet_tx_free_descs(ring), 1, 1);
+ 
+ 	return NETDEV_TX_OK;
+ }
+@@ -630,17 +640,19 @@ static int bcm4908_enet_poll_tx(struct napi_struct *napi, int weight)
+ {
+ 	struct bcm4908_enet_dma_ring *tx_ring = container_of(napi, struct bcm4908_enet_dma_ring, napi);
+ 	struct bcm4908_enet *enet = container_of(tx_ring, struct bcm4908_enet, tx_ring);
++	struct netdev_queue *txq = netdev_get_tx_queue(enet->netdev, 0);
+ 	struct bcm4908_enet_dma_ring_bd *buf_desc;
+ 	struct bcm4908_enet_dma_ring_slot *slot;
+ 	struct device *dev = enet->dev;
++	int read_idx = tx_ring->read_idx;
+ 	unsigned int bytes = 0;
+ 	int handled = 0;
+ 
+-	while (handled < weight && tx_ring->read_idx != tx_ring->write_idx) {
+-		buf_desc = &tx_ring->buf_desc[tx_ring->read_idx];
++	while (handled < weight && read_idx != READ_ONCE(tx_ring->write_idx)) {
++		buf_desc = &tx_ring->buf_desc[read_idx];
+ 		if (le32_to_cpu(buf_desc->ctl) & DMA_CTL_STATUS_OWN)
+ 			break;
+-		slot = &tx_ring->slots[tx_ring->read_idx];
++		slot = &tx_ring->slots[read_idx];
+ 
+ 		dma_unmap_single(dev, slot->dma_addr, slot->len, DMA_TO_DEVICE);
+ 		dev_kfree_skb(slot->skb);
+@@ -648,21 +660,23 @@ static int bcm4908_enet_poll_tx(struct napi_struct *napi, int weight)
+ 		handled++;
+ 		bytes += slot->len;
+ 
+-		if (++tx_ring->read_idx == tx_ring->length)
+-			tx_ring->read_idx = 0;
++		if (++read_idx == tx_ring->length)
++			read_idx = 0;
+ 	}
++	WRITE_ONCE(tx_ring->read_idx, read_idx);
+ 
+ 	enet->netdev->stats.tx_packets += handled;
+ 	enet->netdev->stats.tx_bytes += bytes;
+ 
++	/* Reports to BQL, and wakes the queue if start_xmit() stopped it */
++	netif_txq_completed_wake(txq, handled, bytes,
++				 bcm4908_enet_tx_free_descs(tx_ring), 1);
++
+ 	if (handled < weight) {
+ 		napi_complete_done(napi, handled);
+ 		bcm4908_enet_dma_ring_intrs_on(enet, tx_ring);
+ 	}
+ 
+-	if (netif_queue_stopped(enet->netdev))
+-		netif_wake_queue(enet->netdev);
+-
+ 	return handled;
+ }
+ 
 -- 
 2.53.0
 
