@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384566;
-	b=PEbF4KRqX2wzAevbGuhA5HsG/+/PSS3nroWP2aZOwiuRLaWgi2Fu4oQgpsWfvPTzpSbh
-	 A3/qJVTMd9AwQwau8uuHH1Am5DYxbMKv2ZFcWQzOQlHYtkV9nGK3m74jxg4Yg+We/CYr1
-	 P2x8lMVVlXNdZNMW6h0nN1P5JSZDfsneTp6Gexmf7j7RQe/OmsZsiPr5KK17nXvm0OzGI
-	 eN7/MJFYu0+MuMXRQ19tW1gYZcE8ZzuFHXFcP/vrT4XSaI1q8ZCYOw2hWNdb6EdO3IPGe
-	 PeVeHJSfOIAIhj5hlBP3rBqsfIBEioZIGD/xnjGEVrWrJ5HTRJm/BjDVLfKUqvlkonw==
+	t=1796384568;
+	b=qPKxBexEYrjRbRhG2BHSFL8vbzlhN9KdClLlCoByyiJNc03CmQlq0lFlI5kj9HtdeVkS
+	 4o1BO6nJYXMigxJUvam55PK+BONCoufeWCz/3AmoRMewL9VaKvzxZWoiDuzGUBl0hXVBo
+	 XlfVbKC8M6OD3jIZVvds3pH2uQoPgysHluzuD0H0W+b1z+CEhjA7VBQc6p0jEy5/PUwuE
+	 lr/7chN3874d23ARlihv/8fh7MJgojK2AJtmYG2tJRJ39LWtILseWauzJ0hgxgOUndDfE
+	 x8U/4X8jU+PZPolmfEiTxgy3fUXRqiyGvjEjgR9EgzmfXLeeftcrqHxgnm4fjIPNCrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384566;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384568;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=AEL3WxsjMQnIVBh704lRSdn5IPFTE4zvaSB7IOylATw=;
-	b=TbEdEJs8YntX1jcbOsFNMjEj8DUm741GyLtsfL8rnAb7OiaMR3kRrL9ee93+Xf8Ty8yI
-	 vfe9n8iS3dXs4gvOvtIUn7ub3itO+Xgv81U131GUPVJyt/aImJ8TD2mJ9nskNb4+6j29s
-	 z8c2SLLC7n/wKqCwye4eKBLBVv+h+nWBxUtdckPA8RnmdCc1vwBjLcW2kTOpZ3BJycikW
-	 D+uKE6K/YyrbXUfeS1eMDLjOtqTWq9jUkztQu4YHdXArbUE0VZQRe1AFHgG5KjjMSp4KV
-	 whYI5jDdvGQO3e82RD0IM5n1rD9yhLLnHo6TUoVMym7tDxhA1TrS3RqO6xsYyTpE9tQ==
+	bh=vvN/JgdAQSMownQeAR1mFZq6R0+CQ73cRlZNtkz4E/E=;
+	b=QTYR+vZ2beF1CAjIEiclragZfAkFbWT4UO6ONv3sOx+l8SaGl3b4QyqD8xK7lV/K+NCv
+	 bkHbOS2EZ9M7RCPoYRoNNlfa1WbmQmVO9/n8JAASpP5dNmx1BPG+CE2LIqDGkSlj9TYup
+	 +E7vdK0a7rpTa52+MEJ/8yboSiJkZjG3+KXHgjHgbbDU14qBISkCt52pbOAHI3YRCHO2Y
+	 ru7+o8MxfY2YQhf5z15qIZDosMpUw6KhWNXSC0iokBqVcZRhYwEQ9acSFo160Q452W5Lf
+	 97OacCxtTNQOJ2YZK8OpX/FV4aYo3OgmCRm5cmIXPMw1SFLFVIhAkhasDivJ/e4HLHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Um6JFpYS;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VX+e8ls5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94106606A322;
-	Fri,  4 Dec 2026 11:42:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEF8F606A322;
+	Fri,  4 Dec 2026 11:42:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Um6JFpYS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A1931F000C2;
-	Fri,  4 Dec 2026 11:42:45 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VX+e8ls5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 570D11F000C2;
+	Fri,  4 Dec 2026 11:42:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384566;
-	bh=AEL3WxsjMQnIVBh704lRSdn5IPFTE4zvaSB7IOylATw=;
+	s=korg; t=1796384568;
+	bh=vvN/JgdAQSMownQeAR1mFZq6R0+CQ73cRlZNtkz4E/E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Um6JFpYSlmFSAIoyEcm+t8KDBhGqo3HETu2WFbabb2bNpCCWyj26Ei3s7cxSVUD0t
-	 CcwMT3VH7CFEtNQ5KjKTJ2lph9UZUtcBUmFA0TlAE7FsnsC0z2WHfAgMbNh0vgc95Z
-	 jXDqPL/knb4ToqJdH9lcCRU/6UeG+W9h1rA68GLI=
+	b=VX+e8ls5haWlMa1QTCsMiZ7AADYvhlXMWq02rrekAEqYltqaG+Wfns8RApczqUlTE
+	 Hgu4R44NgfH2qah/1WpTBSSiZ1IQWaBE+sa/uVgscGyDAnulAYwvZWemZGJs2W972F
+	 udHkTKKRAuiWb7tSTEf5Lu+ZSqgX90gQL26l4KvE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alexei Starovoitov <ast@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Damien Le Moal <dlemoal@kernel.org>,
+	Niklas Cassel <cassel@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0205/1167] ipv6: Check the Home Address option again before its address is used
-Date: Fri,  4 Dec 2026 18:53:52 +0900
-Message-ID: <20261204100707.406807072@linuxfoundation.org>
+Subject: [PATCH 6.6 0206/1167] ata: libata-scsi: fix MODE SELECT handling of data after the mode page
+Date: Fri,  4 Dec 2026 18:53:53 +0900
+Message-ID: <20261204100707.434490845@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,124 +68,79 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Alexei Starovoitov <ast@kernel.org>
+From: Niklas Cassel <cassel@kernel.org>
 
-[ Upstream commit 30c71476d842b094651bd7712f6c8ee8716147d0 ]
+[ Upstream commit 6fde0444d07ec954f3d885375e0402ff2f2e5064 ]
 
-ipv6_dest_hao() checks the Home Address option and sets IP6CB(skb)->dsthao
-to the offset of the destination options header. Later mip6_addr_swap() and
-mip6_destopt_reject() call ipv6_find_tlv() with that offset and use the 16
-address bytes. They assume that the same header is still there.
+ata_scsi_mode_select_xlat() only supports one mode page per MODE SELECT
+command, and rejects a parameter list with data after the mode page with
+INVALID FIELD IN PARAMETER LIST. However:
 
-But the seg6 and ioam6 lwtunnels, the End.B6 actions, ipv6_rpl_srh_rcv()
-and BPF lwt progs move or rewrite the IPv6 headers and keep IP6CB(skb).
-Then ipv6_find_tlv() parses other bytes. It returns when the type matches,
-before it checks that the option is inside the header. Nobody checks the
-length of the option again. Thus mip6_addr_swap() can write after the data
-of the skb. mip6_destopt_reject() can copy that memory to an xfrm report.
+- It does not set the field pointer, so the sense data reports 0xffff as
+  the FIELD POINTER.
 
-In ipv6_find_tlv(), check the length of an option before its type. The
-returned option is then inside the header, and the header is inside the
-linear data. In both callers, ignore an option with a length other than 16,
-as if ipv6_find_tlv() found none. Then the ICMPv6 error goes to the source
-address of the IPv6 header, and the xfrm report has no XFRMA_COADDR
-attribute. Nothing changes for a header that ip6_parse_tlv() accepted and
-that is still in its place. For the other callers an incomplete option is
-now absent:
+- It only checks for data after the mode page after the mode page
+  handler has been called. ata_mselect_control_ata_feature() has then
+  already updated the CDL enabled flag of the device, even though the
+  command is rejected and the CDL setting of the device is not changed.
 
- - ip6_find_1stfragopt() and mip6_rthdr_offset() can return another offset
-   for the fragment header or the xfrm header, also in a forwarded packet.
- - calipso_skbuff_optptr() returns NULL. netlbl_skbuff_getattr() and
-   netlbl_cache_add() then see no option. calipso_skbuff_delattr() returns
-   0 and the packet continues unchanged. Today it returns -EINVAL and
-   SELinux drops the packet. It already returns 0 when an earlier option is
-   incomplete. The receiver drops such a header in ip6_parse_tlv().
+- For the control mode page, ata_mselect_control_spg0() does not need an
+  ATA command, so the check is skipped, and the data after the mode page
+  is silently ignored.
 
-The code that moves the headers still does not reset the offset or the
-other fields of IP6CB(skb). If the bytes there look like a header with a
-Home Address option of length 16, both callers still use its address.
+Check for data after the mode page before calling the mode page
+handlers, and set the FIELD POINTER to the first byte after the mode
+page, i.e. to the first byte of the next mode page.
 
-The first tag also covers ipv6_find_tlv(), because its early return did no
-harm before mip6_addr_swap(). The second tag is for mip6_destopt_reject().
+The reason why only one mode page per command is supported is that a
+MODE SELECT command is translated into at most one ATA command, so
+update the comment accordingly.
 
-Fixes: 793832361fe7 ("[IPV6] MIP6: Revert address to send ICMPv6 error.")
-Fixes: 70182ed23d25 ("[IPV6] MIP6: Report to user-space when home address option is rejected.")
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Reviewed-by: Ido Schimmel <idosch@nvidia.com>
-Link: https://patch.msgid.link/20261102064922.2636027-1-alexei.starovoitov@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Fixes: 1b26d29ccd59 ("[libata] scsi: implement MODE SELECT command")
+Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
+Link: https://lore.kernel.org/r/20261103205448.931471-11-cassel@kernel.org
+Signed-off-by: Niklas Cassel <cassel@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv6/exthdrs_core.c | 7 ++++---
- net/ipv6/icmp.c         | 7 ++++++-
- net/ipv6/mip6.c         | 9 ++++++++-
- 3 files changed, 18 insertions(+), 5 deletions(-)
+ drivers/ata/libata-scsi.c | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
 
-diff --git a/net/ipv6/exthdrs_core.c b/net/ipv6/exthdrs_core.c
-index ce3724f49e33a..f5b6e25580e83 100644
---- a/net/ipv6/exthdrs_core.c
-+++ b/net/ipv6/exthdrs_core.c
-@@ -135,9 +135,6 @@ int ipv6_find_tlv(const struct sk_buff *skb, int offset, int type)
- 		int opttype = nh[offset];
- 		int optlen;
+diff --git a/drivers/ata/libata-scsi.c b/drivers/ata/libata-scsi.c
+index b9c6d953af8e6..189c9c1d77208 100644
+--- a/drivers/ata/libata-scsi.c
++++ b/drivers/ata/libata-scsi.c
+@@ -4036,6 +4036,17 @@ static unsigned int ata_scsi_mode_select_xlat(struct ata_queued_cmd *qc)
+ 	if (pg_len > len)
+ 		goto invalid_param_len;
  
--		if (opttype == type)
--			return offset;
--
- 		switch (opttype) {
- 		case IPV6_TLV_PAD1:
- 			optlen = 1;
-@@ -150,6 +147,10 @@ int ipv6_find_tlv(const struct sk_buff *skb, int offset, int type)
- 				goto bad;
- 			break;
- 		}
-+		/* Some callers read the option, so it must be in the header. */
-+		if (opttype == type)
-+			return offset;
++	/*
++	 * A MODE SELECT command is translated into at most one ATA command, so
++	 * only one mode page per command is supported. Reject any data after
++	 * the mode page before calling the mode page handlers, which may
++	 * already update the device flags.
++	 */
++	if (len > pg_len) {
++		fp = p - buffer + pg_len;
++		goto invalid_param;
++	}
 +
- 		offset += optlen;
- 		len -= optlen;
- 	}
-diff --git a/net/ipv6/icmp.c b/net/ipv6/icmp.c
-index 9c56612c66211..135e90edbfedd 100644
---- a/net/ipv6/icmp.c
-+++ b/net/ipv6/icmp.c
-@@ -343,7 +343,12 @@ static void mip6_addr_swap(struct sk_buff *skb, const struct inet6_skb_parm *opt
- 		if (likely(off >= 0)) {
- 			hao = (struct ipv6_destopt_hao *)
- 					(skb_network_header(skb) + off);
--			swap(iph->saddr, hao->addr);
-+			/*
-+			 * The header can have moved or changed after
-+			 * ipv6_dest_hao() checked the length.
-+			 */
-+			if (hao->length == 16)
-+				swap(iph->saddr, hao->addr);
- 		}
- 	}
- }
-diff --git a/net/ipv6/mip6.c b/net/ipv6/mip6.c
-index 83d2a8be263fb..d4daadd2b72bf 100644
---- a/net/ipv6/mip6.c
-+++ b/net/ipv6/mip6.c
-@@ -211,9 +211,16 @@ static int mip6_destopt_reject(struct xfrm_state *x, struct sk_buff *skb,
- 
- 	if (likely(opt->dsthao)) {
- 		offset = ipv6_find_tlv(skb, opt->dsthao, IPV6_TLV_HAO);
--		if (likely(offset >= 0))
-+		if (likely(offset >= 0)) {
- 			hao = (struct ipv6_destopt_hao *)
- 					(skb_network_header(skb) + offset);
-+			/*
-+			 * The header can have moved or changed after
-+			 * ipv6_dest_hao() checked the length.
-+			 */
-+			if (hao->length != 16)
-+				hao = NULL;
-+		}
+ 	switch (pg) {
+ 	case CACHE_MPAGE:
+ 		if (ata_mselect_caching(qc, p, pg_len, &fp) < 0) {
+@@ -4058,13 +4069,6 @@ static unsigned int ata_scsi_mode_select_xlat(struct ata_queued_cmd *qc)
+ 		goto invalid_param;
  	}
  
- 	stamp = skb_get_ktime(skb);
+-	/*
+-	 * Only one page has changeable data, so we only support setting one
+-	 * page at a time.
+-	 */
+-	if (len > pg_len)
+-		goto invalid_param;
+-
+ 	return 0;
+ 
+  invalid_fld:
 -- 
 2.53.0
 
