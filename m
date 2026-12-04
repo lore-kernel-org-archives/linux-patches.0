@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381667;
-	b=eg8A2eO9WVyzLUjSS3/0o/FLMQ1SKbE4VcqSRJygZnBKpLOPIGEsGdFYfRfcnwwg30fG
-	 stnHaHZtOOwtF2vFvN8MBn8wLOTLaoJ28pY/znDLE3ilZOzaiBymRvq4nkmTVKS7YlkvN
-	 ZFZegA4j3jX2BWq3ZyaJp3xhWgGCktAWbQkQRDOxTaCEnmVhOUDfgAGj6VWuuo1cwLsic
-	 NQtPsvrOaZ5JlKN7MfWHLS1Fj9UMw24a0rRy/Qjm2LZ9R60+vEdGz3q8p9tCTeRB8WFHP
-	 ZhMWo7VSSSjaeNii4T1qUbuFStnwMIxAITc1h4a+NbHTIsVUAQ5sPu8BDo8It+aXL1A==
+	t=1796381669;
+	b=E4MLzOReBmkjBPjmgdkED6hX1rFGfzzWkCvN2PHdEhCaaTPekimDt2fpW3FGiE5IIn3t
+	 QsMJOowPrqxx/9uATdI/UIqO9KDrInGgtg0Z5P4uwaq0nF0OfwtNF9xsPB/KDbujyd/Qh
+	 zr/A7wxArviM+JquwEbUQHgsGURQpYmdQg439zo9liTRwEjHy1hZIw5VY1xdzbxQt3ldy
+	 7K9k+7O73xAMAoCONYEVcRcA1dNZwUonvw+lEeV7FJcSn5LzLdgLi25muHJbUH79/8P1d
+	 HXCMO1nHCpC+Ei+oYX9wrJji9O9P4a3GiLMZqp3vzAkd5w83AyAxhxhN2gyjdUedkYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381667;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381669;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=TzEX734PtkTLQqSeKdfulZ9RKXWpoikf8XUGV8Cgv3U=;
-	b=kBYTofMFqaNUM+IaZ8dLv5cJ+4WNsF2GayLnSACFfsJGYOsPS6UpY0+gQfRkkYFEZ5TK
-	 npJ2v0Anwjy86Vhoq/ufb22HRcN1LVrnFKY0eEUtlUC5EjJddWUPHxc85IRKSo+5YbRSS
-	 VyAaf6ebm8aeHp1qSi8zLKBUiFscuIUGw6UY0NrfglN3cSPG07QtvJ/x56zKaVCAxFuys
-	 ra7scZfNj6lub7zVMam847jhY/CdsRaWfW1uJNGo33t8vKjgjIJ0mYpF9Gu8VrUPccU2Q
-	 SpK5QCPVI5ggGtY4eVli1LsEq1Px1MvtMirYqM3UaC3KFNwPdgVE1gRAHK6f7RYqWgw==
+	bh=EB/x/+nd18f7ORarKbG7ALyS7VykCecmO8OMvL6t+GE=;
+	b=iXlwutdTKSNaYGU7rtGyOKORyw5ORho/ekmlk1mVVaYHU3/JkK21DSXu64FKAAoiLkPx
+	 ojvMtGObXUsxe6iehLykezTxXcuVLau+eEoFJcgnT4vdzQvR6JzR847peTrpWsDdTSbMF
+	 Pi+d8T3TT2A1rI1PzZHS3luU9OsMUU3Sz6qGy4luRdq176OAAJQVQtIuwU9fkHfcij0rs
+	 u55ojMibtdNZL17/3oN6IvsfWxX3pHpefObrwjVIXNHD5lqAhopxCu+diTrgohEarBjEQ
+	 5AQlViFDA2nuVa2xpyPHXnstzk1zrDdMl0zIOh9qB8mifyEvKGpqRQPGHjS32GiZWcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=s0fPOdNp;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DOBkIjit;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E1BC606A330;
-	Fri,  4 Dec 2026 10:54:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68DAA606A684;
+	Fri,  4 Dec 2026 10:54:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=s0fPOdNp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94D2F1F000CE;
-	Fri,  4 Dec 2026 10:54:26 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DOBkIjit
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8DAE1F000C2;
+	Fri,  4 Dec 2026 10:54:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381667;
-	bh=TzEX734PtkTLQqSeKdfulZ9RKXWpoikf8XUGV8Cgv3U=;
+	s=korg; t=1796381669;
+	bh=EB/x/+nd18f7ORarKbG7ALyS7VykCecmO8OMvL6t+GE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=s0fPOdNpS7JNfMUsZeyfPL2+CQ9MHw8/P1cZALqnTnr9rOmIC0j7o24sQm1zcOR8c
-	 BXrs7tczOzhaKogvmfH37TGb0ROuUbQ6mybaJHMqcUwyh3pONb839B5fp6nBlJji7w
-	 eikh0EP3sXtEQ5FOyJvNc/EgJmpUKKrg/SpDRXcs=
+	b=DOBkIjitQg8b7LMf0EasAZrSGYTC+5I1pO/iDuumUV5XdDGf1IayJisQBKrqtu+xs
+	 g+RgMXjD3bFa3eChEmdEjHCbXd3jESlmzomdqDbaP0F5PkEAX3FnX0zAXYue6GINid
+	 ZUvhvv3WTFdpFdV9iy3Mn9xpEpATyIeNuKd8ZIp0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
-	Sudeep Holla <sudeep.holla@kernel.org>,
+	Oleg Keri <okerixx@gmail.com>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 122/703] firmware: arm_scmi: Free mailbox state on mapping failure
-Date: Fri,  4 Dec 2026 19:00:21 +0900
-Message-ID: <20261204100631.046836383@linuxfoundation.org>
+Subject: [PATCH 6.18 123/703] soundwire: qcom: disable the interrupt before gating the clock
+Date: Fri,  4 Dec 2026 19:00:22 +0900
+Message-ID: <20261204100631.071268181@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -68,45 +69,51 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Sudeep Holla <sudeep.holla@kernel.org>
+From: Oleg Keri <okerixx@gmail.com>
 
-[ Upstream commit 38b6268eae651de1ca31c48b912a55ae3e706b94 ]
+[ Upstream commit 6c067677192f054bbfa815caf04f536bb8dcdee2 ]
 
-mailbox_chan_setup() allocates its private state from the SCMI base
-device before mapping the shared-memory area. If mapping fails while
-setting up an optional RX channel, the core ignores the RX failure and
-keeps the base device bound, retaining that devres allocation.
+swrm_runtime_suspend() gates hclk straight after the ClockStopNow
+broadcast, while the interrupt thread that completed it is still
+clearing the status and CLK_STOP_FINISHED is about to fire. Both touch
+registers with the clock going away; on x1e80100 and glymur hclk is the
+SoundWire clock itself. The next clock-stop exit then fails at random
+(bus clash, parity errors, AUTO_ENUM_FAILED) and one side of the
+speakers stays detached until reboot.
 
-Release the private mailbox state before returning the mapping error.
+Disable the interrupt before gating the clock and enable it again once
+the clock is back.
 
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-fda9bcb5-8255-4157-bbf7-d720bbd86605
-Fixes: 1ebc28e9357c ("firmware: arm_scmi: Introduce setup_shmem_iomap")
-Link: https://patch.msgid.link/20261028153203.3305067-1-sudeep.holla@kernel.org
-Signed-off-by: Sudeep Holla <sudeep.holla@kernel.org>
+Fixes: 74e79da9fd46 ("soundwire: qcom: add runtime pm support")
+Signed-off-by: Oleg Keri <okerixx@gmail.com>
+Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Link: https://patch.msgid.link/20261009082639.22662-1-okerixx@gmail.com
+Signed-off-by: Vinod Koul <vkoul@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/firmware/arm_scmi/transports/mailbox.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ drivers/soundwire/qcom.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/firmware/arm_scmi/transports/mailbox.c b/drivers/firmware/arm_scmi/transports/mailbox.c
-index 308736c3ead9c..237e04c1a0f43 100644
---- a/drivers/firmware/arm_scmi/transports/mailbox.c
-+++ b/drivers/firmware/arm_scmi/transports/mailbox.c
-@@ -201,8 +201,11 @@ static int mailbox_chan_setup(struct scmi_chan_info *cinfo, struct device *dev,
+diff --git a/drivers/soundwire/qcom.c b/drivers/soundwire/qcom.c
+index a4f108fdffddb..8a5e8bc282137 100644
+--- a/drivers/soundwire/qcom.c
++++ b/drivers/soundwire/qcom.c
+@@ -1664,6 +1664,7 @@ static int __maybe_unused swrm_runtime_resume(struct device *dev)
+ 	}
  
- 	smbox->shmem = core->shmem->setup_iomap(cinfo, dev, tx, NULL,
- 						&smbox->io_ops);
--	if (IS_ERR(smbox->shmem))
--		return PTR_ERR(smbox->shmem);
-+	if (IS_ERR(smbox->shmem)) {
-+		ret = PTR_ERR(smbox->shmem);
-+		devm_kfree(dev, smbox);
-+		return ret;
-+	}
+ 	clk_prepare_enable(ctrl->hclk);
++	enable_irq(ctrl->irq);
  
- 	cl = &smbox->cl;
- 	cl->dev = cdev;
+ 	if (ctrl->clock_stop_not_supported) {
+ 		reinit_completion(&ctrl->enumeration);
+@@ -1747,6 +1748,7 @@ static int __maybe_unused swrm_runtime_suspend(struct device *dev)
+ 		}
+ 	}
+ 
++	disable_irq(ctrl->irq);
+ 	clk_disable_unprepare(ctrl->hclk);
+ 
+ 	usleep_range(300, 305);
 -- 
 2.53.0
 
