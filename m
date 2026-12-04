@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388556;
-	b=1BoGTO3OF3ab3538aTqqmwf4q9zhCKDMRiGDUaQrJT/OIcadALXuwTKmQOazUsWnfsxy
-	 MEwY67IxrjGoBDd2SevSEqUC0ELDA4W1mU/kNhXPcRpOAI2nzC5EDb9Nz74HVTcb/MA0I
-	 RwnKZhSq2cXCMAhEzwEcUaaJCAvhZKmKdYR18Y4zzc0yY34AwUcLaj044phvjDrkni8Ao
-	 MzVhr/DjgMkSkF6oxkvU57YJSzJKmcxIfT/CijWDXXzIA3dX6jxBSWe88UA26Kq3ro2VO
-	 wcxP4/DCZglC9KgNEEBq5MtulkhT2m4KcS50VFQ6kMVkd6UZ0V8/zX74ikx6URxQo7w==
+	t=1796388560;
+	b=5CHS74BUp9rx8BylyiPZliCSiOR2hAB3/MjRfolWsnMw2NQrF8XK2cwFVhLxe1sjdUvu
+	 mLHHfQ5PjuXUeWa1AGoztyNXv73MPx9fP8zFlTA4QYrNoi0x0ZiCZcli0hP7DbXzSj6kM
+	 7szYvgCZT7EZmP794x0VbXkgL1ezYPppjx6eddTnWI5JAFhwEcxFqHy+Zyy0y8Hqhpei0
+	 ustL6SC1aQzLTByBZPTZ6pAk5eBBUh7+RdzxLiwSw5QUe2HFH4HDl6i79JFeIaQp4jOl6
+	 04LAFwFkLD3i+fTQ6kVj9fxz9om3Myfe5yK1m3VXiZlKs+dYmF/wBTGWER3fHno+0Pw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388556;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388560;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=HdG7ayM+3mM/oL/c39YbgH8mB9Q/oKxMJP4SArqb+Iw=;
-	b=opS1c0DkpeFlT7OJKfvdRWYkCoOO/XYTWURn7zePRgzClEwRYCSoXPMtnQYmiH3r5VnB
-	 +0mV2DF6WLNnNIvgWeKI4dTluTxut0vptnpjdfa3mjGCX1cB73lHlX+YlxdlS8cixt6pc
-	 nAIrYKSEBnGHQ4ia8F7AGOMGLSlrlx4dHHdg0Q8Yb3WZhfCSeEOoGXWxdt/c2UJjXg4aM
-	 SXRdllyxuAgfJ+lnN9qFPw2+CTt53CiW3jk1IXRscCfmIO84wgBSAr0wzxAFwgpVYUA6n
-	 dKPefuyKm+tv+VAbJFop277c41dOJBJMJjVqsg+paaWc2Ot32sT1j++ZYgeAriGL4ag==
+	bh=Dr+o2V4xpqoHKu6oSf7wgYv2LHc07wjlZOiL86cQR2A=;
+	b=3YFwyx6j6VYvFRFJL0XwXOlVc0NuEpYMXC9JyznPAp/QVbZL94ijg8jIfHGgF+7v4Ir7
+	 dowMOatSz+CFg0IZunUVvSgcp1jdU/gj9CScWrtHODBePkuaII/gjtpSXb0FF9qQnoS+5
+	 jjmJb/MMRN6jAhnxlG57rSHxcWoXyUJUCrYJwtfJemHp/ILeEE5wyQXCODPDlThpvenhJ
+	 pf0BMmfrfjfC3stLW3/RBiX/TmXiu7OS64JHHiYrpd6hfL1tcYPHEixiZUUnzvmaHvf3a
+	 j7gqrDOIlmr/Za2al21RBL9dz/QDpYNYrRvW10O89eILJjqQ0i7aUg4Vu4/3WMY6JzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RVLnbNOg;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="W8UXeYX/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA51A606A322;
-	Fri,  4 Dec 2026 12:49:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2C05606A32C;
+	Fri,  4 Dec 2026 12:49:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RVLnbNOg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 509F41F000C2;
-	Fri,  4 Dec 2026 12:49:16 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W8UXeYX/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 549151F000CE;
+	Fri,  4 Dec 2026 12:49:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388556;
-	bh=HdG7ayM+3mM/oL/c39YbgH8mB9Q/oKxMJP4SArqb+Iw=;
+	s=korg; t=1796388559;
+	bh=Dr+o2V4xpqoHKu6oSf7wgYv2LHc07wjlZOiL86cQR2A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RVLnbNOgzfKORlF9RZQh07A5lj+8iRtKf6KSLoJPjaIoGY28/v2vEO1NjB/WTVj/H
-	 byjgVHlk7oSS3pgOQE4P/DmHPyJ/11uZoU59ko1rdu0U4fQVhnwEv4Y2gP/Tgk5w/h
-	 0WkfDI3QcSqC6Zqfrp5UUmA+Iqh8FMa7ye9hxurU=
+	b=W8UXeYX/gV8V61eVi/WEsiiery8p9GhWoadf+vr9Zf3johfT7ERN9liIX3b8p25Ek
+	 rAQjhW0tQDNJ2Tuu2LPILQUJM0fi2yRWwatZX2NoGuPnoZ819vIT4KfrYDTTLa0DXU
+	 0cg62vJVnQQNSZsbwN1dHqaTHGGB7o7bizJ92kw8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Guangshuo Li <liguangshuo@mail.sdu.edu.cn>,
-	Joshua Crofts <crofts@kernel.org>,
-	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Subject: [PATCH 6.1 0627/1059] iio: accel: kxsd9: Fix potential use-after-free on removal
-Date: Fri,  4 Dec 2026 19:02:38 +0900
-Message-ID: <20261204100700.337719669@linuxfoundation.org>
+	"Gregory Price (Meta)" <gourry@gourry.net>,
+	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
+	Zi Yan <ziy@nvidia.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1 0663/1059] mm/mempolicy: read the zoneref slot once in mempolicy_slab_node()
+Date: Fri,  4 Dec 2026 19:03:14 +0900
+Message-ID: <20261204100701.209911875@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,39 +69,77 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+From: Gregory Price (Meta) <gourry@gourry.net>
 
-commit fd7334314f63a3a2a4927f209b2ca0e33d111840 upstream.
+[ Upstream commit 4cc1bcdf2e4ebcd319005ce2ea132489f6155139 ]
 
-Unregistering an IIO device with an active triggered buffer detaches its
-poll function. Freeing the poll function first can therefore make
-iio_device_unregister() access freed memory.
+For a bind or preferred-many policy, mempolicy_slab_node() tests the
+first matching slot's zone for NULL, then reads the slot again to look
+up the zone's node. Offlining a zone's last block rebuilds the
+zonelists in place, so the second read can return the terminator:
 
-Unregister the device before cleaning up the triggered buffer.
+  CPU 0                             CPU 1
+  mempolicy_slab_node()
+    zonelist_zone(slot 4)
+      = node 2 NORMAL
+                                    offline_pages()
+                                      build_all_zonelists()
+                                        slot 4 = NULL
+    zonelist_node_idx(slot 4)
+      zone_to_nid(NULL)
 
-This issue was found by our static analysis tool under development.
+Current GCC merges the two reads, but nothing requires it. With
+mm/mempolicy.o built with -fno-inline -fno-ipa-sra, holding a bound
+task's slab_strict_numa allocation between the reads while a movable
+block earlier in the zonelist goes offline oopses every time:
 
-Fixes: 0427a106a98a ("iio: accel: kxsd9: Add triggered buffer handling")
-Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-Reviewed-by: Joshua Crofts <crofts@kernel.org>
+  BUG: kernel NULL pointer dereference, address: 0000000000000060
+  RIP: 0010:zone_to_nid+0x0/0x10
+  Call Trace:
+   kmem_cache_alloc_noprof+0x294/0x610
+   do_getname+0x34/0x230
+
+mempolicy_slab_node() and zonelist_node_idx() are tail calls here, so
+neither appears in the trace.
+
+Read the slot once and use that zone.
+
+Fixes: 11cd8638c37f ("mm, page_alloc: remove stop_machine from build_all_zonelists")
 Cc: stable@vger.kernel.org
-Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
+Reviewed-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
+Link: https://patch.msgid.link/20261101021340.2251928-12-gourry@gourry.net
+Reviewed-by: Zi Yan <ziy@nvidia.com>
+Signed-off-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/iio/accel/kxsd9.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ mm/mempolicy.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
---- a/drivers/iio/accel/kxsd9.c
-+++ b/drivers/iio/accel/kxsd9.c
-@@ -484,8 +484,8 @@ void kxsd9_common_remove(struct device *
- 	struct iio_dev *indio_dev = dev_get_drvdata(dev);
- 	struct kxsd9_state *st = iio_priv(indio_dev);
+diff --git a/mm/mempolicy.c b/mm/mempolicy.c
+index bfc94fb823608..527cb7e798471 100644
+--- a/mm/mempolicy.c
++++ b/mm/mempolicy.c
+@@ -1915,6 +1915,7 @@ unsigned int mempolicy_slab_node(void)
+ 	case MPOL_PREFERRED_MANY:
+ 	{
+ 		struct zoneref *z;
++		struct zone *zone;
  
--	iio_triggered_buffer_cleanup(indio_dev);
- 	iio_device_unregister(indio_dev);
-+	iio_triggered_buffer_cleanup(indio_dev);
- 	pm_runtime_get_sync(dev);
- 	pm_runtime_put_noidle(dev);
- 	pm_runtime_disable(dev);
+ 		/*
+ 		 * Follow bind policy behavior and start allocation at the
+@@ -1925,7 +1926,8 @@ unsigned int mempolicy_slab_node(void)
+ 		zonelist = &NODE_DATA(node)->node_zonelists[ZONELIST_FALLBACK];
+ 		z = first_zones_zonelist(zonelist, highest_zoneidx,
+ 							&policy->nodes);
+-		return zonelist_zone(z) ? zonelist_node_idx(z) : node;
++		zone = zonelist_zone(z);
++		return zone ? zone_to_nid(zone) : node;
+ 	}
+ 	case MPOL_LOCAL:
+ 		return node;
+-- 
+2.53.0
+
 
 
