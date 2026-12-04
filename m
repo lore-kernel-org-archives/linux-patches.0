@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388769;
-	b=uL+qRGryPCAwaKzvBPyxJfa5x4OhCGM/wpoAwNbe/NCfc4vr6G83bZ/ynMCv6BID0opu
-	 1ETkTg6QTXpLQnijsbiNBVA3+RbvUbuR3AIxXxNc2k0CSsc05udBXZ/6lbychYAWK8ILN
-	 bB5IWxg3DzTETwSaP7f/7tZGeW6ls4Nm48CjD2uTJUa9H/ntzb5of8/B63aJooXMebe1b
-	 UhJYNi6ASR6LwSHdm5wBfHyCmsNQN8W5XdyjGD8NGOZutEIRe2gX69z6GjszVr975L82s
-	 6pOCfQckjA7So4zMhDquNdqNCKC0IYPJ2/WmR/LW1H9z+P3X0reaUs6NOOkG0wmGiGQ==
+	t=1796388771;
+	b=yjtQ4mTOPiAwhwsLXAy27hEez7fbzOjaW4hoeMM8q+uOZUeZMCP6JJ3YFULlEZMI1Rtx
+	 +2/XNs8ztUAvB0g5ac7Y/fAaf0OUc5mRPRD/XpK4cj8zgaDfxt+rmigw7IoFnJU6nb3qp
+	 g7MvJaeWnnKPtl7rFXIeDDMHV5Fwh6pk3EeXxdAAIo+ixK47OA/cBkomLzRf3EMzVuX1S
+	 P+9bYuY2ENbFGuGGhO4kwH/gpe+JitBytXCEdOgeEPrUMOxLhIaPIRDabB8DdN1gStmtL
+	 pr7/8CBN/uZyGK+dXBCvPmAAMOPhtEWphSA2pioSBQk8C924avuE0+T1oger1QdBxcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388769;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388771;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=9nyKoOrWvhAS7Ngiqr1CH0jjFUJtkbUqtOzk8rqQ6P0=;
-	b=5mM7Wm2nwF6iHCZRyenLfxM4qLR2ba/m/UkV3wdIBvcIy5qNse1A2vUOT553IAa1J8Jx
-	 5TLCyODLq4VHzBpeSM5QSCP6ouZ5El9XlIGCBy3KuhmzxE68XOrRN7k/95F2i8lO2kVvP
-	 vo4nGP3Y+xiqrarAlnanQRjNHUpLakqQkABYyxUAN3mRpO2y86eYZwezb/Hx9wOjvqmR6
-	 FJnI7yLlOAZ+HhU/OCHnV1Hx/59sfXQ0jBMjklgznDuN0yNp5YLhMwlz8nz/9QGcZjca9
-	 YV70DVAIr/EUS1RhA3g677+mbTik8474I6ZkI5TZ5TfXzhTZe/EVEvVAhEb6gjb7asQ==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=75QW2XTmfA8Il4SHuy41vMLWLHMxcpxCEok4gBWGORQ=;
+	b=r+x0b0xmdszYx1hytDBTAjdM4kiwKD0WA7PyJBwQFidt3Np0dTs5RgK78CIzjhZp7563
+	 harb/7W9hUTl0SFgq7x6mmL7JuFei931a9DfWeH6Gwg+XHFvPAfmvAYBuvtd9p0nNRP/N
+	 VlFn5sQ8JgdoOtXq9dqJxNNwmefhjTkt9Oma7Bnt4wjVc3ThQWjG0uNxWF+Dq7kYceTIW
+	 yGfZMmeDAgtJgUTe53SWU/GLufBxhPq8xzA/kftDoBCR5vuNxbo/IOJcM72QdK++8h45n
+	 rg32CdYVfcNN7ujUGLCqAq7aIWM2QjnFmxDGCOx6K4Qd8X+eUH/U0pKCqvwyqZq08sg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xh19Rajt;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=amyLJc1D;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CC69606A32D;
-	Fri,  4 Dec 2026 12:52:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B287C606A32D;
+	Fri,  4 Dec 2026 12:52:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xh19Rajt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C9671F000CE;
-	Fri,  4 Dec 2026 12:52:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=amyLJc1D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B24DD1F000CE;
+	Fri,  4 Dec 2026 12:52:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388768;
-	bh=9nyKoOrWvhAS7Ngiqr1CH0jjFUJtkbUqtOzk8rqQ6P0=;
+	s=korg; t=1796388771;
+	bh=75QW2XTmfA8Il4SHuy41vMLWLHMxcpxCEok4gBWGORQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=xh19RajtE9boLFsCq59Vk3dBpKCDlO/Ne6tvSPqQBtrcpfKj1LAppBKZACv1moLbf
-	 uD0WGJfxiUyQsMxWQLoDbYKU3uqaiq11zi7IuP9ZjlaDyuMpteRHjgDyTGJ+K2LWS3
-	 92l0jqWlhAE6xg3zyLHVt5g1YDFQsO1zLXBA5o3c=
+	b=amyLJc1DVRw8ARN+o/li1APrC0GxCI99DhFk/lhPsbaR/vijBEWMSxvEKGiTkcBtP
+	 7HBViW1T2DHhIH0VOZxyerqV9xJ5KPMxZ0Y1xjMoqjBogz8+EoHdpUmE1YtjnTIf8W
+	 D9XofdDg5eJLUfaVUq3uXLenvKpv7njmxG4bPr3A=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Christian Brauner <brauner@kernel.org>,
-	=?UTF-8?q?J=C3=A9r=C3=A9my=20Jean?= <Jeremy.Jean@oss.cyber.gouv.fr>,
-	Amir Goldstein <amir73il@gmail.com>,
+	Christopher Hoover <ch@murgatroid.com>,
+	Joshua Crofts <joshua.crofts1@gmail.com>,
+	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
+	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0745/1059] ovl: reject different lower idmaps on the same fs
-Date: Fri,  4 Dec 2026 19:04:36 +0900
-Message-ID: <20261204100703.289644208@linuxfoundation.org>
+Subject: [PATCH 6.1 0746/1059] iio: temperature: hid-sensor-temperature: Use per-instance callbacks
+Date: Fri,  4 Dec 2026 19:04:37 +0900
+Message-ID: <20261204100703.314999834@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -63,87 +64,86 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.1-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Jérémy Jean <Jeremy.Jean@oss.cyber.gouv.fr>
+From: Christopher Hoover <ch@murgatroid.com>
 
-[ Upstream commit 720f40c05b2785406121da0151543751204f2953 ]
+[ Upstream commit 36eeb26031e90eeb81bbac3d3acad61d23fcbdf3 ]
 
-Overayfs mounted with index=on or nfs_export=on require file handle
-support from backing filesystems.
+hid-sensor-temperature keeps a single static struct
+hid_sensor_hub_callbacks for all instances and overwrites its pdev in
+every probe.  With two temperature sensors, input reports for one are
+delivered with the other's platform device; once that device is
+removed, platform_get_drvdata() returns NULL and
+temperature_capture_sample() dereferences it:
 
-Overlay file handles identify a backing filesystem, but not the lower
-mount used to decode it. If lower layers share a superblock and use
-different idmaps, a handle can decode through the wrong layer.
+  BUG: kernel NULL pointer dereference, address: 00000000000003a8
+  RIP: 0010:temperature_capture_sample+0xd/0x50 [hid_sensor_temperature]
 
-Record the first idmap on a private lower clone for each backing
-filesystem. Fail if another clone has a different idmap. Comparing
-the private clones prevents mount_setattr() from changing the checked
-state. Distinct idmap objects are treated as ambiguous.
+The oops happens in sensor_hub_raw_event() with the hub's spinlock
+held, so the hub's removal then hangs.  It reproduces with two uhid
+devices that each declare a temperature sensor, one destroyed while
+the other still sends input reports.
 
-Fixes: bc70682a497c ("ovl: support idmapped layers")
-Suggested-by: Christian Brauner <brauner@kernel.org>
-Link: Link: https://lore.kernel.org/all/20260925-server-hager-riskieren-06116eded213@brauner/
+Keep the callbacks in struct temperature_state, as the other HID
+sensor drivers (accel, gyro, als, ...) do.
+
+Fixes: 59d0f2da3569 ("iio: hid: Add temperature sensor support")
 Cc: stable@vger.kernel.org
-Signed-off-by: Jérémy Jean <Jeremy.Jean@oss.cyber.gouv.fr>
-Signed-off-by: Amir Goldstein <amir73il@gmail.com>
+Signed-off-by: Christopher Hoover <ch@murgatroid.com>
+Reviewed-by: Joshua Crofts <joshua.crofts1@gmail.com>
+Acked-by: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+[ sashal: adapted to older tree: used u64 timestamp __aligned(8) in the data struct and adjusted whitespace alignment of the sensor_hub_register_callback argument context. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/overlayfs/ovl_entry.h |  2 ++
- fs/overlayfs/super.c     | 22 ++++++++++++++++++++++
- 2 files changed, 24 insertions(+)
+ drivers/iio/temperature/hid-sensor-temperature.c | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/fs/overlayfs/ovl_entry.h b/fs/overlayfs/ovl_entry.h
-index a479680a5ccd8..67a3b8f6c162e 100644
---- a/fs/overlayfs/ovl_entry.h
-+++ b/fs/overlayfs/ovl_entry.h
-@@ -25,6 +25,8 @@ struct ovl_config {
- struct ovl_sb {
- 	struct super_block *sb;
- 	dev_t pseudo_dev;
-+	/* Idmap of the first lower layer on this fs */
-+	const struct user_namespace *lower_idmap;
- 	/* Unusable (conflicting) uuid */
- 	bool bad_uuid;
- 	/* Used as a lower layer (but maybe also as upper) */
-diff --git a/fs/overlayfs/super.c b/fs/overlayfs/super.c
-index e8e7e1c59d95d..215ab87c4c2bf 100644
---- a/fs/overlayfs/super.c
-+++ b/fs/overlayfs/super.c
-@@ -1769,6 +1769,28 @@ static int ovl_get_layers(struct super_block *sb, struct ovl_fs *ofs,
- 			goto out;
- 		}
+diff --git a/drivers/iio/temperature/hid-sensor-temperature.c b/drivers/iio/temperature/hid-sensor-temperature.c
+index ba735d758cb44..a96d9a5e35790 100644
+--- a/drivers/iio/temperature/hid-sensor-temperature.c
++++ b/drivers/iio/temperature/hid-sensor-temperature.c
+@@ -16,6 +16,7 @@
+ struct temperature_state {
+ 	struct hid_sensor_common common_attributes;
+ 	struct hid_sensor_hub_attribute_info temperature_attr;
++	struct hid_sensor_hub_callbacks callbacks;
+ 	struct {
+ 		s32 temperature_data;
+ 		u64 timestamp __aligned(8);
+@@ -181,11 +182,6 @@ static int temperature_parse_report(struct platform_device *pdev,
+ 	return ret;
+ }
  
-+		/*
-+		 * Lower file handles identify the lower fs, but not the layer,
-+		 * so with different idmaps on the same lower fs, index and
-+		 * nfs_export may decode a file handle through a layer with the
-+		 * wrong idmap.  Following copy up origin without index is only
-+		 * used for st_ino, which does not depend on the idmap.
-+		 */
-+		if (ofs->config.index || ofs->config.nfs_export) {
-+			const struct user_namespace *idmap = mnt_user_ns(mnt);
-+			struct ovl_sb *fs = &ofs->fs[fsid];
-+
-+			if (!fs->lower_idmap) {
-+				fs->lower_idmap = idmap;
-+			} else if (fs->lower_idmap != idmap) {
-+				pr_err("lower layer '%pd2' conflicts with idmap of another lower layer on the same fs, mount with '-o index=off,nfs_export=off' to override.\n",
-+				       stack[i].dentry);
-+				iput(trap);
-+				kern_unmount(mnt);
-+				return -EINVAL;
-+			}
-+		}
-+
- 		/*
- 		 * Make lower layers R/O.  That way fchmod/fchown on lower file
- 		 * will fail instead of modifying lower fs.
+-static struct hid_sensor_hub_callbacks temperature_callbacks = {
+-	.send_event = &temperature_proc_event,
+-	.capture_sample = &temperature_capture_sample,
+-};
+-
+ /* Function to initialize the processing for usage id */
+ static int hid_temperature_probe(struct platform_device *pdev)
+ {
+@@ -237,9 +233,13 @@ static int hid_temperature_probe(struct platform_device *pdev)
+ 
+ 	platform_set_drvdata(pdev, indio_dev);
+ 
+-	temperature_callbacks.pdev = pdev;
++	temp_st->callbacks = (struct hid_sensor_hub_callbacks) {
++		.send_event = temperature_proc_event,
++		.capture_sample = temperature_capture_sample,
++		.pdev = pdev,
++	};
+ 	ret = sensor_hub_register_callback(hsdev, HID_USAGE_SENSOR_TEMPERATURE,
+-					&temperature_callbacks);
++					   &temp_st->callbacks);
+ 	if (ret)
+ 		goto error_remove_trigger;
+ 
 -- 
 2.53.0
 
