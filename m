@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387037;
-	b=eYFsSSTEG81Vo4wgiEhO9ZJbRCRqIydBleKLkQoybBqOc5OM1Iuf6ZnDrmZKasbQXr6S
-	 tzVdHOvdQUPs7U1VlG6KlIMAhdkXFAyVvkCFQjSbULOMI7Fe8jfuf0jHTkyLgmMGd8KOj
-	 /1e/TQjnWfyf8SUwYex2tvy+3eymi9pCYFEkniytAvsbqqeDrSBn4zfSD8/PlAD/YmfaG
-	 rB2ukLnhJqY22zlf1zsaa8RM7s5TrpM4ImNDfMbse+IKJVJBDieIJme2DE1air4klFGFs
-	 8gSSNwbuQtEtQ9aSn952fAOEEL7JVuhHhpYV/A0rwk4Fw454qQ0+Ichz1pWFkDDjmCg==
+	t=1796387039;
+	b=hQCd5/Zntb/5lZPtvMYJwxqO6spW2i0RSTAtTgOLpJkRn0NBm78gNpo0//li/3jDxK2Z
+	 H1oN66Zn9ksWx8Vsh64a09jzolTJzsCJ5qp5qRxvOnO9XNO+EVWWEQNeEynvmfgawO8my
+	 ps8FkL52OM+jNvgZJTTv4HHWVk7maa2ngGDVl807S7f0aW9DQQ4GOtDjaKc1aYw2yXlNK
+	 mvSht9CcJPgAw+QUn2CvJIMXhG3LGRgix6x9BC06E61/GvgJ+5mcDMYVyOXdnWedCzbVQ
+	 p1IZq6kkxm72AoK/JNCbZQtq9ovFUNwHekr7IdQH/NFn0EAA47u/pJZKjjIoyxQacNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387037;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387039;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=c4si7QI4sh3y0vcRiP0GCToiRJGNHIB2BZliDNGnNuM=;
-	b=EoI4kG76btCj/fqcrKs5op+TrDUK6u9muDUd5WH/oRspEWxgt3LpwHLTyorVYycT6zYO
-	 UMQzmZqzMVNWRERlBHL7o5h/lUdQlFFoQznqZRXMzZAWQXa3H/xReXN9KnqiaeCRAEEPZ
-	 Lb7tqJ/OQHIaKCTtkoh4FxG8olkZizoxLrtGbJ2ZtDEtMiuOoeUQ6Kz67YkRCG9gcp8K0
-	 uoi9cjMo7QI2FKkRjPcCK0zFL8KhDMEglDbasGdymyfQxOkNx5RTzo6m4wrMytsQaR6e2
-	 WoZDIVS8cEizsAkmVMx7WZ6zOIqA2c6QqaRlxLVl+lznLUjDrX4GIDxeqYJlI671rQQ==
+	bh=skO1g99X75LPBNupO3mAic+U28C2pSDH1zWQc6EnBaU=;
+	b=c3J66KkyqEm/aXr1Nj47u1yLWKeDl7eOjomxGRzEeEJCCdTbv8XktPTULIiobRIzNjBN
+	 ElZCt5jgVayyaeKjTuZ/9VDPpUte42V6gT6WDuYY/2wrstGcmcn6LN9YsUanDdQiBg3tr
+	 i48bCyPgRj4Ycs8LlW1fMKbUqdXek0lwO6Dv3peHX4N9GPTnCaoPDWfEdPtZ8v8dky4zn
+	 /pYuBuRUKkDlGvGt9wHhUpYy/y++9iad+b/Oyo1UPfg3Zct/PVMEa6OsTmsSO5GGRkrt1
+	 4Oa8/t0xRT9gWF8BUDvDEks3XfBRIFcJQhpuR9LhBHM9TVvKDCW8gvq+Hkq52PymMMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="WxK/zrej";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0Md9f+zk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D00D606A32C;
-	Fri,  4 Dec 2026 12:23:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E2BA606A32C;
+	Fri,  4 Dec 2026 12:23:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WxK/zrej
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF02B1F000CE;
-	Fri,  4 Dec 2026 12:23:56 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0Md9f+zk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AB9F1F000C2;
+	Fri,  4 Dec 2026 12:23:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387037;
-	bh=c4si7QI4sh3y0vcRiP0GCToiRJGNHIB2BZliDNGnNuM=;
+	s=korg; t=1796387039;
+	bh=skO1g99X75LPBNupO3mAic+U28C2pSDH1zWQc6EnBaU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WxK/zrej5Rj5ncMYhkEUelig77rfoYz/NiyIFrYA/qi04Th/p14/dZ+QXAZJYFTjt
-	 4YmRs/lJcvv4W24MeN5bSxG98+dV1AE8R4R11YYu7pO3eaEM793N0nbx9ndgyBbjGH
-	 qF/PJZqqlRcJHy8hdLwkZjJAf0/FzIgYC4bl3ehY=
+	b=0Md9f+zkSb9eJ5En/vQ5vmm9Z9JAd/ZvIJ++m2Eb7+SbtDhyRqjg3MDK7PqPWiNoQ
+	 2vYmok5AXR/p9jOfbCajSLVzfKLupyozDDrqsb94ZI+HwwexDEirEhsOBXjTrUSHD5
+	 NlPPCvnVPasKqQO940+Z82C9GHOwWorpn363IoZU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Yuqiang Sun <izaiahsun@gmail.com>,
-	Alexei Starovoitov <ast@kernel.org>,
+	Damien Le Moal <dlemoal@kernel.org>,
+	Niklas Cassel <cassel@kernel.org>,
+	Jens Axboe <axboe@kernel.dk>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0060/1059] bpf: lwt: Free the skb when bpf_xmit() fails to expand the headroom
-Date: Fri,  4 Dec 2026 18:53:11 +0900
-Message-ID: <20261204100645.640963766@linuxfoundation.org>
+Subject: [PATCH 6.1 0101/1059] null_blk: dont finish zones to set them read-only or offline
+Date: Fri,  4 Dec 2026 18:53:52 +0900
+Message-ID: <20261204100646.743980890@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,63 +69,92 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yuqiang Sun <izaiahsun@gmail.com>
+From: Niklas Cassel <cassel@kernel.org>
 
-[ Upstream commit 5e96760b25fdedbbf9312827f1f237d6b18b03e8 ]
+[ Upstream commit 973bf587d79f061beffdd392e77012a07f25fcd6 ]
 
-When an LWT xmit program returns BPF_OK, bpf_xmit() makes sure that
-the skb still has room for the link layer header. If
-pskb_expand_head() fails there, bpf_xmit() returns -ENOMEM without
-freeing the skb. Its callers, lwtunnel_xmit() and then
-ip_finish_output2() or ip6_finish_output2(), take any return value
-other than LWTUNNEL_XMIT_CONTINUE to mean that the skb has been
-consumed, so nothing frees it.
+null_set_zone_cond() calls null_finish_zone() to release the zone
+resources held by a zone before setting it read-only or offline.
 
-Each such failure leaks the skb, together with what it holds: its dst
-and its charge to the sending socket, so the socket is never freed
-either. The other error paths of bpf_xmit() (BPF_DROP, an illegal
-return code, a changed protocol, a failed reroute) all free the skb.
+For an empty or closed zone, null_finish_zone() first runs the zone
+resource checks, which can close an unrelated implicitly open zone, or
+fail. As the error is ignored, a failure for a closed zone leaks
+nr_zones_closed, permanently lowering the effective active zone limit.
 
-Free it here too.
+Setting a zone read-only or offline requires no zone resources, so
+release the zone resources held by the zone directly instead, using a
+new helper, null_release_zone_resources().
 
-The leak was found with kbound, a static analysis prototype for
-ownership mismatches at kernel interfaces, on v7.2.12; it is present in
-mainline.
-
-Build-tested with x86_64 and arm64 allmodconfig (W=1, sparse): no new
-warnings. Run-tested on QEMU (x86_64, KVM) with KASAN: a route through a
-dummy device with an LWT xmit program that pushes one byte with
-bpf_skb_change_head(), so the headroom check has to expand the head, and
-failslab limited to allocations under bpf_xmit(). Each of 10 pings then
-fails with ENOMEM. Without this patch each leaves a raw socket behind
-(RAW slab objects 6 -> 16); with it none does (6 -> 6), and nothing else
-is reported. Without injection both kernels go from 6 to 6.
-
-Fixes: 3a0af8fd61f9 ("bpf: BPF for lightweight tunnel infrastructure")
-Signed-off-by: Yuqiang Sun <izaiahsun@gmail.com>
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261101182343.17991-1-izaiahsun@gmail.com
+Fixes: d3a5738849e0 ("null_blk: support read-only and offline zone conditions")
+Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
+Signed-off-by: Niklas Cassel <cassel@kernel.org>
+Link: https://patch.msgid.link/20261022092158.2248831-7-cassel@kernel.org
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/core/lwt_bpf.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/block/null_blk/zoned.c | 35 +++++++++++++++++++++++++++++-----
+ 1 file changed, 30 insertions(+), 5 deletions(-)
 
-diff --git a/net/core/lwt_bpf.c b/net/core/lwt_bpf.c
-index 87fae6fdeeba8..14d76b527e134 100644
---- a/net/core/lwt_bpf.c
-+++ b/net/core/lwt_bpf.c
-@@ -337,8 +337,10 @@ static int bpf_xmit(struct sk_buff *skb)
- 			 * made before LWT xmit.
- 			 */
- 			ret = xmit_check_headroom(skb, hroom);
--			if (unlikely(ret))
-+			if (unlikely(ret)) {
-+				kfree_skb(skb);
- 				return ret;
-+			}
+diff --git a/drivers/block/null_blk/zoned.c b/drivers/block/null_blk/zoned.c
+index 643fe80a43fb0..df4d253f6ce9e 100644
+--- a/drivers/block/null_blk/zoned.c
++++ b/drivers/block/null_blk/zoned.c
+@@ -713,6 +713,33 @@ blk_status_t null_process_zoned_cmd(struct nullb_cmd *cmd, enum req_op op,
+ 	}
+ }
  
- 			return LWTUNNEL_XMIT_CONTINUE;
- 		case BPF_REDIRECT:
++/*
++ * Release the zone resources held by a zone, before changing the condition of
++ * the zone to a condition that does not hold any zone resources.
++ */
++static void null_release_zone_resources(struct nullb_device *dev,
++					struct nullb_zone *zone)
++{
++	if (!dev->need_zone_res_mgmt)
++		return;
++
++	spin_lock(&dev->zone_res_lock);
++	switch (zone->cond) {
++	case BLK_ZONE_COND_IMP_OPEN:
++		dev->nr_zones_imp_open--;
++		break;
++	case BLK_ZONE_COND_EXP_OPEN:
++		dev->nr_zones_exp_open--;
++		break;
++	case BLK_ZONE_COND_CLOSED:
++		dev->nr_zones_closed--;
++		break;
++	default:
++		break;
++	}
++	spin_unlock(&dev->zone_res_lock);
++}
++
+ /*
+  * Set a zone in the read-only or offline condition.
+  */
+@@ -729,8 +756,8 @@ static void null_set_zone_cond(struct nullb_device *dev,
+ 	 * If the read-only condition is requested again to zones already in
+ 	 * read-only condition, restore back normal empty condition. Do the same
+ 	 * if the offline condition is requested for offline zones. Otherwise,
+-	 * set the specified zone condition to the zones. Finish the zones
+-	 * beforehand to free up zone resources.
++	 * set the specified zone condition to the zones. Release the zone
++	 * resources held by the zones beforehand.
+ 	 */
+ 	if (zone->cond == cond) {
+ 		zone->cond = BLK_ZONE_COND_EMPTY;
+@@ -738,9 +765,7 @@ static void null_set_zone_cond(struct nullb_device *dev,
+ 		if (dev->memory_backed)
+ 			null_handle_discard(dev, zone->start, zone->len);
+ 	} else {
+-		if (zone->cond != BLK_ZONE_COND_READONLY &&
+-		    zone->cond != BLK_ZONE_COND_OFFLINE)
+-			null_finish_zone(dev, zone);
++		null_release_zone_resources(dev, zone);
+ 		zone->cond = cond;
+ 		zone->wp = (sector_t)-1;
+ 	}
 -- 
 2.53.0
 
