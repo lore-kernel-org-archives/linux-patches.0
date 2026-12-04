@@ -1,52 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385190;
-	b=H7N9t35laCxCO1GsGITOXh4uILU6OxCr3BHdSkGy8ivqOu5EQsqIRFFHfHQVi2zkZeOW
-	 MPvLPmLQTj0r4i/gysj3TZZqlADZA6flCffYTqJyjQztLL9jMejU6zBKRv02VoWnh13mZ
-	 ZqpGP6foNtGkhKnQO9D/KGb3/yCwmo9RK38WkSEM5tMVQdHsQLY2kgUCkbLi3KecutM6L
-	 tFIsqiYfTboLTIAlJi3CPZLmCm1GQHBSvft0R3vOTFs7EaCQceiZcmzssxztG1pPU2bJN
-	 /ltyS6y7+KBLtJ92C+juxD6M7c9oopsIGxYXcLPiy2JHCJgtDnm9da1bJRCpxoiI0Sg==
+	t=1796385192;
+	b=Xe069qEg5auFnjLtFQwDvY+tWgDQ49b8cJ0SLEWcskFdl2N/HsLMcPYJO2XSsk5UVZvy
+	 abaR7w1dRQXzs6yJgqynOdADhYCqx9TfO6pcX7swi8RYIeIaWzGSvqQjjEw5m5v5lzsNv
+	 pWxTJLBKNSvJIP58xMubHHl+/aPZMoTyUr+HjKU4zitXTfE8qcMFl9JS76oVCtsgG7shN
+	 kLlhO5vM3GqgilNx43y01Tp3h0lGTSZmFKuwIsrTMI2LyBwl5FYBndSOF/r9qG+gzzALL
+	 s+uHpCgGC+5lpV/gbXXMJ9hvDLDbW0EAorqx5cXApF1dt9rPSMr7WB8vury2S2Iq6xA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385190;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385192;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=yhwBFfCdv5CTFLgqlwka25oECqdQr2sTwvQmp4q4s9g=;
-	b=Gic2ov+D3b/65fatq75HgMN/AhimLtyiPFYBeA7qLe2I47rj6mshFcFSkjBDu2J3RMNH
-	 BcFRILLoE0O5dahP7qpAt9TE5fCDg6iuG4tTr5lI3kq3WJByKH5VXh62HJxirIx0G820A
-	 qjqkIaPqRNPgs7gqdMq+qjjsHeAEfJnAuPsHI+kzZiOYUVRcYYL6pAmgR2Ck3CGltChS2
-	 u6qRjJXJFMXrvz5ggb46frCnTgu8EN/1SaTSCGbvC6Ey3U7HFGoDSFKqhN+8sZlM6LmQD
-	 l9P0c7y+6sEDjWbNh/7/77JL4jj753H7kvCvFcTXEicbf17BoWE//6tF0DpiQkCmg+Q==
+	bh=a8iYAYftl6sS9AYSX8b+3i5W5ZyXLn3UfkeDVJh04hA=;
+	b=t+6Te7RyAdWrKYJWwLTHywp1HlYCDhTNWX5WHMqb+aC6XYRmNr1xnv8YNrak4tczzDJc
+	 GEYgeE2MuiIoqAEqYF73WV8vBf4D4r/78tXCr6iKCrrMRE0Fl3sZpj6tMyQY/S0zorhXp
+	 MBxnOIwck7VWJAVm8rQllSALDzNt0Db5bHyWAHm9YcuFpdEwXoW/3JNyLSO22gjNTeIjf
+	 MlYoFsYegPm/lQJ9S9nJmUrY2p2P26vjuhmuLVbut437UHS/pNbf4gUU1Jl2zzz5oo3cu
+	 AF/3nNmOQ8LcfBp8WEkY9TtfO8GOmcWiEK/Jov3XKz6CQV/CyYctzpLcH57xt0KNy0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Py3pYHcd;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=B+70vkQg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40119606A32C;
-	Fri,  4 Dec 2026 11:53:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFB19606A32C;
+	Fri,  4 Dec 2026 11:53:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Py3pYHcd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B109D1F000C2;
-	Fri,  4 Dec 2026 11:53:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=B+70vkQg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 025ED1F000C2;
+	Fri,  4 Dec 2026 11:53:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385190;
-	bh=yhwBFfCdv5CTFLgqlwka25oECqdQr2sTwvQmp4q4s9g=;
+	s=korg; t=1796385192;
+	bh=a8iYAYftl6sS9AYSX8b+3i5W5ZyXLn3UfkeDVJh04hA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Py3pYHcdBOgeZeDQA8G/jxTjl6h3d8awhJW7sfk5SKT9PAa6/hIIhVjOC/k7gh9Iw
-	 w990w4TeJwkHoPmaXV3BNMigaPiuO42JUTNT8ddfKvcyqBRmKc/J/xflST/C9YIg0k
-	 8O6aFWH7vkpW8nQX3UZo+ABtQnZp16zorUjHsrD0=
+	b=B+70vkQglEn8MTl2HoQNCuasHwsiCUuNwuSSIVdJP5R90KE2kF1WECoPav9mpDW02
+	 iv1zSbVPUJT5bXnyhnTg2d1fCqybRs4k6W1YZzuSNf/91S0jmho931cvn481dZ+irz
+	 FFkStmBx7oIrXpKHo7Fbbq0swQA80pMGVaOMePVI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Mohammed <mohammed.saad.alquraini@gmail.com>,
-	Namjae Jeon <linkinjeon@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	Marc Dionne <marc.dionne@auristor.com>,
+	Jeffrey Altman <jaltman@auristor.com>,
+	Eric Dumazet <edumazet@google.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	linux-afs@lists.infradead.org,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0454/1167] ksmbd: fix fd_limit accounting across durable reconnects
-Date: Fri,  4 Dec 2026 18:58:01 +0900
-Message-ID: <20261204100713.838199342@linuxfoundation.org>
+Subject: [PATCH 6.6 0416/1167] rxrpc: Fix sendmsg length
+Date: Fri,  4 Dec 2026 18:57:23 +0900
+Message-ID: <20261204100712.858819655@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,84 +75,101 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Namjae Jeon <linkinjeon@kernel.org>
+From: David Howells <dhowells@redhat.com>
 
-[ Upstream commit df5c868f6b80ca16c171cfac5e4e6c9be83ba4c2 ]
+[ Upstream commit ef369cacbd524931199078427ae152c63a826189 ]
 
-A disconnected durable handle keeps its ksmbd_file and the fd_limit
-reservation taken at its initial open. Reconnecting allocates another
-volatile ID and takes another reservation for the same file. Final close
-returns only one reservation, so repeated reconnects permanently reduce
-the server-wide open-file budget.
+rxrpc_send_data() is given two data lengths (len and msg->msg_iter.count)
+and is inconsistent about how it uses them.  Fix this by using len in
+preference to msg->msg_iter.count.  Also limit the amount copied to either
+len or msg->msg_iter.count, whichever is smaller.
 
-Move reservation into ksmbd_open_fd() and release it on every creation
-failure. Keep the reservation until final close, including while a durable
-handle is disconnected. Make ID allocation independent of fd_limit so
-reconnects neither consume nor return slots. This also avoids returning an
-unreserved slot when persistent ID allocation fails.
+Note that, currently, all the callers have len and msg->msg_iter.count the
+same and so the problem won't occur.  This is a prerequisite for another
+patch that fixes the handling of encryption errors.
 
-New opens continue to return -EMFILE when the budget is exhausted, keeping
-the existing STATUS_INSUFFICIENT_RESOURCES mapping.
-
-Fixes: c8efcc786146 ("ksmbd: add support for durable handles v1/v2")
-Reported-by: Mohammed <mohammed.saad.alquraini@gmail.com>
-Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
-[ sashal: Context lines used the literal GFP_KERNEL instead of the KSMBD_DEFAULT_GFP macro, which this tree lacks, so both conflicting hunks were resolved with GFP_KERNEL. ]
+Fixes: 382d7974de31 ("RxRPC: Use iov_iter_count() in rxrpc_send_data() instead of the len argument")
+Signed-off-by: David Howells <dhowells@redhat.com>
+cc: Marc Dionne <marc.dionne@auristor.com>
+cc: Jeffrey Altman <jaltman@auristor.com>
+cc: Eric Dumazet <edumazet@google.com>
+cc: "David S. Miller" <davem@davemloft.net>
+cc: Jakub Kicinski <kuba@kernel.org>
+cc: Paolo Abeni <pabeni@redhat.com>
+cc: Simon Horman <horms@kernel.org>
+cc: linux-afs@lists.infradead.org
+Link: https://patch.msgid.link/20261006133011.531806-8-dhowells@redhat.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+[ sashal: Adapted the hunks to this tree's older allocation path and flag handling (how_much_data(), wire.flags, min_t), keeping the same length-counter logic. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/smb/server/vfs_cache.c | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+ net/rxrpc/sendmsg.c | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
 
-diff --git a/fs/smb/server/vfs_cache.c b/fs/smb/server/vfs_cache.c
-index 142aa00499805..ab47cee8a89ad 100644
---- a/fs/smb/server/vfs_cache.c
-+++ b/fs/smb/server/vfs_cache.c
-@@ -721,11 +721,6 @@ static int __open_id(struct ksmbd_file_table *ft, struct ksmbd_file *fp,
- 	u64			id = 0;
- 	int			ret;
+diff --git a/net/rxrpc/sendmsg.c b/net/rxrpc/sendmsg.c
+index 7ba5a6de3e4e1..dccbbbcc77361 100644
+--- a/net/rxrpc/sendmsg.c
++++ b/net/rxrpc/sendmsg.c
+@@ -324,9 +324,9 @@ static int rxrpc_send_data(struct rxrpc_sock *rx,
  
--	if (type == OPEN_ID_TYPE_VOLATILE_ID && fd_limit_depleted()) {
--		__open_id_set(fp, KSMBD_NO_FID, type);
--		return -EMFILE;
--	}
--
- 	idr_preload(GFP_KERNEL);
- 	write_lock(&ft->lock);
- 	ret = idr_alloc_cyclic(ft->idr, fp, KSMBD_START_FID, INT_MAX - 1,
-@@ -735,7 +730,6 @@ static int __open_id(struct ksmbd_file_table *ft, struct ksmbd_file *fp,
- 		ret = 0;
- 	} else {
- 		id = KSMBD_NO_FID;
--		fd_limit_close();
+ 	ret = -EMSGSIZE;
+ 	if (call->tx_total_len != -1) {
+-		if (len - copied > call->tx_total_len)
++		if (len > call->tx_total_len)
+ 			goto maybe_error;
+-		if (!more && len - copied != call->tx_total_len)
++		if (!more && len != call->tx_total_len)
+ 			goto maybe_error;
  	}
  
- 	__open_id_set(fp, id, type);
-@@ -755,10 +749,15 @@ struct ksmbd_file *ksmbd_open_fd(struct ksmbd_work *work, struct file *filp)
- 	struct ksmbd_file *fp;
- 	int ret;
+@@ -345,7 +345,7 @@ static int rxrpc_send_data(struct rxrpc_sock *rx,
+ 			 * the security header is going to be in the padded
+ 			 * region (enc blocksize), but the trailer is not.
+ 			 */
+-			remain = more ? INT_MAX : msg_data_left(msg);
++			remain = more ? INT_MAX : len;
+ 			ret = call->conn->security->how_much_data(call, remain,
+ 								  &bufsize, &chunk, &offset);
+ 			if (ret < 0)
+@@ -371,8 +371,8 @@ static int rxrpc_send_data(struct rxrpc_sock *rx,
+ 		_debug("append");
  
-+	/* Durable reconnects reuse the slot held for the lifetime of fp. */
-+	if (fd_limit_depleted())
-+		return ERR_PTR(-EMFILE);
-+
- 	fp = kmem_cache_zalloc(filp_cache, GFP_KERNEL);
- 	if (!fp) {
- 		pr_err("Failed to allocate memory\n");
--		return ERR_PTR(-ENOMEM);
-+		ret = -ENOMEM;
-+		goto err_fd_limit;
- 	}
+ 		/* append next segment of data to the current buffer */
+-		if (msg_data_left(msg) > 0) {
+-			size_t copy = min_t(size_t, txb->space, msg_data_left(msg));
++		if (len > 0) {
++			size_t copy = min3(txb->space, len, msg_data_left(msg));
  
- 	INIT_LIST_HEAD(&fp->blocked_works);
-@@ -801,6 +800,8 @@ struct ksmbd_file *ksmbd_open_fd(struct ksmbd_work *work, struct file *filp)
- 	/* fp->conn was set and refcounted before every branch here. */
- 	ksmbd_conn_put(fp->conn);
- 	kmem_cache_free(filp_cache, fp);
-+err_fd_limit:
-+	fd_limit_close();
- 	return ERR_PTR(ret);
- }
+ 			_debug("add %zu", copy);
+ 			if (!copy_from_iter_full(txb->data + txb->offset, copy,
+@@ -383,6 +383,7 @@ static int rxrpc_send_data(struct rxrpc_sock *rx,
+ 			txb->len += copy;
+ 			txb->offset += copy;
+ 			copied += copy;
++			len -= copy;
+ 			if (call->tx_total_len != -1)
+ 				call->tx_total_len -= copy;
+ 		}
+@@ -394,8 +395,8 @@ static int rxrpc_send_data(struct rxrpc_sock *rx,
  
+ 		/* add the packet to the send queue if it's now full */
+ 		if (!txb->space ||
+-		    (msg_data_left(msg) == 0 && !more)) {
+-			if (msg_data_left(msg) == 0 && !more) {
++		    (len == 0 && !more)) {
++			if (len == 0 && !more) {
+ 				txb->wire.flags |= RXRPC_LAST_PACKET;
+ 				__set_bit(RXRPC_TXBUF_LAST, &txb->flags);
+ 			}
+@@ -410,7 +411,7 @@ static int rxrpc_send_data(struct rxrpc_sock *rx,
+ 			rxrpc_queue_packet(rx, call, txb, notify_end_tx);
+ 			call->tx_pending = NULL;
+ 		}
+-	} while (msg_data_left(msg) > 0);
++	} while (len > 0 && msg_data_left(msg) > 0);
+ 
+ success:
+ 	ret = copied;
 -- 
 2.53.0
 
