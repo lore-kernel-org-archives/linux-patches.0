@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386487;
-	b=gm1x/IkbF78W3B1wcjfVFSHrgSNh1rxVLPnRBwAvDtmPLDOT35ozIwjlRLEM3vRW8BML
-	 BMcc4I4XClS5vBiBTg2AYd90tcJoOIIfdF6ZXBuiYbAssFZghwTrTm+H4udVOTMa54hLu
-	 hkNAKdzKEybILz10Jk6tzAg+WnDKa5+rXKUhD3UpALGQo378F+UugyTvSt+zsDTEs5muF
-	 7yMQxJTJeP94CzEoe27wiSKvCWopE6+NTJwBgeQ1mpX9d2q9HBpH1Iij8TJwqcHf+cd2G
-	 178eDyegQZXmJnYAh43znMmjPMU39DMWU9d8XxKb65Yue7L1J/WHj3v9NkQX8WoVeYQ==
+	t=1796386489;
+	b=u0kQSlKum/idwapJMnGgDJmiqTT6KuHq4indiZsBLH2IH8XGLzekaSlqQ9H21+kpSjq9
+	 v/GU3tx3Er/uLlbK2ZYeC5BRsocn3sSqpIHZ4K9DI40OcwnwQ+pFGH3JGunqi8P8GMLk8
+	 RSDwfWRCm39brZUZHBA7RhXFxne+qB6xdBdy/Q54lRPZOwGBUV7biLDjxHwpPnZ7uyA5e
+	 jTByrSYL8rVzxXXdrNeGClpiJg2Yu4UUw7jLCFsZt+p5aTuU15Oha+mSXfwairMgrjSp9
+	 o2ZRU+6KBG20pjIBjIKavm95exdujx9YWwoBbcX7fSyWh/8mO84oUq0QApuJeOl/jXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386487;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386489;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=84eXDlYEootDU/e98uflpcWp77KzTCRLK6vlI9gHGc4=;
-	b=Wd7LlFvNrSQNtNJSJ8hOR/u1i7UEyin2f+KsrykB+77/ZIFw7ilSYpWDP3ZMlZHeYhnE
-	 V01Q2K8HODOzgLBtaDnO9Gx494sM+uMoHGqWpFe27clTmGjY6m/0RU2nayu7ME1SUC8I6
-	 LK0AxGF4YV/s0JR098d124ICb313a4mOkIyaWtldh3I0bqVHBE5xiT/uk09KDmhbrYult
-	 3VvfLXGqtDcrheInD8XmNGxVif//o0XxNliG0If3OFc2hzm2n9s03KqOdqkzkNpXhmAVb
-	 ol+L9xdvaAYttzqq5mCwdxuUk+qUm8XPXbS5ZOK6fdwMrvpyMnzmJNAXaUoJ+uaPEOQ==
+	bh=pyRog63EfOuB8TTv5709AQEjxx217sAfN4iTYEmcxoU=;
+	b=spbRIfK/bguHf3QVuQoD0/PhXXWacucOwoDyK8FCUVCEGvx7pwc3TPEvf1H/1DVCJiOd
+	 k+p+7jL3gczl/kxwS8oNvixQg4dx8DnMdFKMt1veo2ORaeiYclUSE8AxHM3e4GT5gMCjJ
+	 cOyXZPAJPCRz6asV0QHWzimUi/FsJOt1IcsqVaK8uEPZCVsa43TvX/wZ3b1A6dsZS3Wdo
+	 X8FXBXEDnq+DwqDYis4ecollDPBQx7q6s3/On08VlDIXdt9gbSFw39gIrkqrtin8YNxzt
+	 Lxy7iAIYeEKQZQwF5BNEJSOdXJeToyIqCcoF/N/9hYEBSuVjybP8nW0sXRDsbURHUZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bAIObL8z;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RBblr62Y;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EE6F606A322;
-	Fri,  4 Dec 2026 12:14:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77215606A32C;
+	Fri,  4 Dec 2026 12:14:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bAIObL8z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC7D51F00935;
-	Fri,  4 Dec 2026 12:14:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RBblr62Y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E877B1F000CE;
+	Fri,  4 Dec 2026 12:14:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386487;
-	bh=84eXDlYEootDU/e98uflpcWp77KzTCRLK6vlI9gHGc4=;
+	s=korg; t=1796386489;
+	bh=pyRog63EfOuB8TTv5709AQEjxx217sAfN4iTYEmcxoU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bAIObL8z+9RJyrG8pkyQ8yZInF03lx577op2cFTcmr6pVqvjyHI+BHabM6izJaL9c
-	 GfsWDoXhE6QPZqd+lZ4ifgHBXDNjS2Z6Z7XRxYgplQMzFXD/Rw/Qt4knpuKLVJmyqL
-	 gmfiYMbaoDMhGZwJlezMWVjp26W1NGkzpALYZca8=
+	b=RBblr62YYDm2kfTvmGmwCqKgMxrQgZ40c8HugMd3T29zvJ9s8M1G1dgnBvKO8i654
+	 JPdysc/9G0ax2N1gvhrSXFb0suxPEbLilqiqON9Ip/FY4+pGC05DFQyYuwb2JGqkV8
+	 y1BAUTyrhEhCc7DcXmVhmW+DHy+4nwRDdZ1PLBGY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Stefan Ghetu <stefan.ghetu@nxp.com>,
-	Shengjiu Wang <shengjiu.wang@gmail.com>,
+	Arnav Kapoor <kapoorarnav43@gmail.com>,
 	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0943/1167] ASoC: fsl_easrc: fix context ownership on repeated hw_params
-Date: Fri,  4 Dec 2026 19:06:10 +0900
-Message-ID: <20261204100726.752431840@linuxfoundation.org>
+Subject: [PATCH 6.6 0944/1167] ASoC: SOF: control: reject out-of-range enum values
+Date: Fri,  4 Dec 2026 19:06:11 +0900
+Message-ID: <20261204100726.778940920@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,58 +68,44 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Stefan Ghetu <stefan.ghetu@nxp.com>
+From: Arnav Kapoor <kapoorarnav43@gmail.com>
 
-[ Upstream commit f50dfefe6d4dd8cf5e826353de21228b9f073e68 ]
+[ Upstream commit 3092b9e481fedc413bf7acda9edc04b0bd8cb28a ]
 
-hw_params() can be called again without hw_free() in between.
-fsl_easrc_hw_params() then requests a second context while the stream
-still owns the first one, which is never released. After close, that
-easrc->pair[] entry points to freed memory and is dereferenced by
-fsl_easrc_runtime_resume() on the next open.
+snd_sof_enum_put() passes the item indexes from user space to the IPC
+enum_put() op unchecked, and the IPC3 and IPC4 ops store them as they
+are and send them to the DSP. With the IPC4 sof-hda-generic-2ch.tplg on
+a Tiger Lake laptop, "Dmic0 Capture TDFB angle set enum" has 13 items
+but accepts 13 and 0xffffffff, and reads them back. The ALSA mixer-test
+selftest reports this as a write_invalid failure.
 
-The EASRC slots depend on the number of channels, so release the owned
-context before requesting a new one, and make
-fsl_easrc_release_context() ignore a context it does not own.
+Reject indexes past the last item, as snd_soc_put_enum_double() does.
 
-Fixes: 955ac624058f ("ASoC: fsl_easrc: Add EASRC ASoC CPU DAI drivers")
-Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
-Reviewed-by: Shengjiu Wang <shengjiu.wang@gmail.com>
-Link: https://patch.msgid.link/20261116093751.138455-5-stefan.ghetu@nxp.com
+Fixes: c3078f539704 ("ASoC: SOF: Add Sound Open Firmware KControl support")
+Signed-off-by: Arnav Kapoor <kapoorarnav43@gmail.com>
+Link: https://patch.msgid.link/20261118103129.113970-1-kapoorarnav43@gmail.com
 Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/soc/fsl/fsl_easrc.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ sound/soc/sof/control.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/sound/soc/fsl/fsl_easrc.c b/sound/soc/fsl/fsl_easrc.c
-index 16aa0063aa65c..9fc67b1e79f04 100644
---- a/sound/soc/fsl/fsl_easrc.c
-+++ b/sound/soc/fsl/fsl_easrc.c
-@@ -1353,6 +1353,10 @@ static void fsl_easrc_release_context(struct fsl_asrc_pair *ctx)
- 
- 	spin_lock_irqsave(&easrc->lock, lock_flags);
- 
-+	/* Nothing to release if the context is not owned by @ctx */
-+	if (easrc->pair[ctx->index] != ctx)
-+		return;
+diff --git a/sound/soc/sof/control.c b/sound/soc/sof/control.c
+index 75e13f4fd1eb8..8494f860c62dd 100644
+--- a/sound/soc/sof/control.c
++++ b/sound/soc/sof/control.c
+@@ -120,6 +120,11 @@ int snd_sof_enum_put(struct snd_kcontrol *kcontrol,
+ 	struct snd_soc_component *scomp = scontrol->scomp;
+ 	struct snd_sof_dev *sdev = snd_soc_component_get_drvdata(scomp);
+ 	const struct sof_ipc_tplg_ops *tplg_ops = sof_ipc_get_ops(sdev, tplg);
++	unsigned int i;
 +
- 	fsl_easrc_release_slot(easrc, ctx->index);
++	for (i = 0; i < scontrol->num_channels; i++)
++		if (ucontrol->value.enumerated.item[i] >= se->items)
++			return -EINVAL;
  
- 	easrc->channel_avail += ctx->channels;
-@@ -1508,6 +1512,12 @@ static int fsl_easrc_hw_params(struct snd_pcm_substream *substream,
- 	snd_pcm_format_t format = params_format(params);
- 	int ret;
- 
-+	/* hw_params() may be called again without hw_free() in between */
-+	if (ctx_priv->ctx_streams & BIT(substream->stream)) {
-+		ctx_priv->ctx_streams &= ~BIT(substream->stream);
-+		fsl_easrc_release_context(ctx);
-+	}
-+
- 	ret = fsl_easrc_request_context(channels, ctx);
- 	if (ret) {
- 		dev_err(dev, "failed to request context\n");
+ 	if (tplg_ops && tplg_ops->control && tplg_ops->control->enum_put)
+ 		return tplg_ops->control->enum_put(scontrol, ucontrol);
 -- 
 2.53.0
 
