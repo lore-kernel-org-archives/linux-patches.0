@@ -1,50 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382847;
-	b=VNnJunhDs861XQ1+I7quPSLFHOtqUGA/Dta0TosMCjSMHR/EkySQSIT/sZ0sHPKO9BW0
-	 uJFNQKdZ3cXw7un+ZZKP+8IWvCdQjK5UqbE0KsCDMyGZYNc61QnTVdP5K6IRO2p0w/FCH
-	 hkdklR3cYDwNeQsnyh1nZsfey70nn26GQk6ak5/aHkStTC2m0rhkwTpJD9JZFNS+819Cb
-	 TFqQDLQUK3bU18Rod8V0OLxVIPsT4X1rlcFT3qgcNW+iIoz6BthMMqQcmkve8tfHh/1KJ
-	 KW1PXs+xFzXwnUwX/Bho8xdlFM0iLTU3e5jgKNunIwiXlZX6MRviUSpQVCNHJ4Ps60A==
+	t=1796382849;
+	b=vg+o6eqArc2+XMMquMQdAWEY5JiqPJRpJAIJl3KZmFZTjqun6ZtUfwQ9ztvXFHrYSmfn
+	 h/E9T7BG9iz0GHrhD4dNc28JhVkfZPOuSyPmJ6lCqEHpLAkj3r87iQQZP93Z2s7ZOSC6q
+	 7EAy3t9uUqw8E5YFa7JiXYHbQHUWYfzeLyo+6kfCLuEOTazzvxjobH3KS/amYdlAkFGK4
+	 oVDsxE4Gez9bdybeD5SVi0YsFI5/d1YnyaBdtLKvLJp8yq7viuT1OwC+UWf0agdg9XJs0
+	 vcTGrxtcDgzD43YVDEaYdWHhxbQHHERnrtnNj9uyyT7/Df95jIsfv1jV+mO/DvkxiSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382847;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382849;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=9/f2T2X6hFJJkTkd1xb3wOZXfGCabzHJwgJPJZZaQGU=;
-	b=HJ8eF2Mw2Z7BRduRStDItpUhR0NwAWA+pJX4YeZfiEksdYkwLfb31vWw/dcX7ipTF19g
-	 tbTNas1N2IDaGwVBx+km6pyYWvUm4zaEuWrsOatm/ksJkS4fzJ51GMuQRjAcfrxwSKJ/9
-	 TGe3iZFvAWeAqoh5mu/hkRIwasQy5zjrZK7GppS8VND0XCI3eChRxTkIFHadk8BQK3yZB
-	 /n+S0MTSv0fYua+Lsmf2cvG/XSDgAfwjlyNpgDDTVlPAYbJLW/mJ6Wb8baPl79VPCuYk8
-	 YvMgoP0jPVYMmBTPlvc5Y+27JNWpJoJf9B0VqRjgLMD8iN0WkyphAEiLiD3/WJG+0Lg==
+	bh=GwJPNBupDaaG+57u/Mm2XaBjDXc8iQOgivHIjwq3NPM=;
+	b=i7R7V8Cwa20rqTMDkzOqUNWkxaxBhsK8VKAA9AL3Khrk4hfWG+fIn9lGax6n9l7BD85C
+	 6bsNzBlmcV0BjbZ6QClR6hx1rvIUlidDC3CZ5wGJQCMTDBF0brO+GBqj8pgnZzGRlswTs
+	 2KJLoS1P8oqvjpbJ9gJDHcd9Gjv6fCE4w5HYr42gFIRqv5A1VrPwITS5aJCRSIiG6b3Rt
+	 //+W1tB89/ChDyruK0DtcIjdYyVUxM1VYyXujKfxfnJpHADbneA+HeS1cDGjcb0ZPP71z
+	 2DvJD1NewmEx4iqOeiZg4OsQf11oiQPvNM551HNSwEFKu9r6N18FpXvWwIxYMTaEvtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ax7SqXUf;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KVQwhhDG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22E6A606A322;
-	Fri,  4 Dec 2026 11:14:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87CE3606A322;
+	Fri,  4 Dec 2026 11:14:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ax7SqXUf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C17EC1F00A05;
-	Fri,  4 Dec 2026 11:14:05 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KVQwhhDG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B5C21F00934;
+	Fri,  4 Dec 2026 11:14:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382846;
-	bh=9/f2T2X6hFJJkTkd1xb3wOZXfGCabzHJwgJPJZZaQGU=;
+	s=korg; t=1796382849;
+	bh=GwJPNBupDaaG+57u/Mm2XaBjDXc8iQOgivHIjwq3NPM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Ax7SqXUfYjAPezt2V7dd3/7bcQ+TbEhkkWhdgIynrBhU5xGwijlLiUY04T3da9LRi
-	 iSS2tpzb/QlhBfeSDoINRra1G1+7iIAUWSJeMGqNFcXOK4xckv13nrPkl8EsCPFoIC
-	 cdk+i9n90BVLvzSEyV8HqYgbFkKPvJj7xpwaoE+M=
+	b=KVQwhhDG3aAK5HQUVjswVpmdvY/ho/98a2dD+hLAcDOHp3id7gWQzWrLU0NM69sve
+	 KQcmj+z7r8+KzxIrdcHDAnJnuuJvceNyO+GB6QL9IONrOckzbuCaSiQW7ySWTLWcv5
+	 rNQ+ZXn+HuN9bJG3l2cigjvZdshAria9gqoJ5VAU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Dave Airlie <airlied@redhat.com>
-Subject: [PATCH 6.18 620/703] i915/vma: use kfree_rcu to make sure vma are freed after a rcu grace period
-Date: Fri,  4 Dec 2026 19:08:39 +0900
-Message-ID: <20261204100644.278103294@linuxfoundation.org>
+	David Carlier <devnexen@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>
+Subject: [PATCH 6.18 585/703] tracing/user_events: Dont free an event that a dynamic event still references
+Date: Fri,  4 Dec 2026 19:08:04 +0900
+Message-ID: <20261204100643.319308235@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -66,55 +67,63 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Dave Airlie <airlied@redhat.com>
+From: David Carlier <devnexen@gmail.com>
 
-commit 4cd3c5bdf16789fc8c8736ed1a1a645b8cecb3b6 upstream.
+commit 0fbdc293697a5d72dc985e533eef5155a1b264cc upstream.
 
-There is a race in the vma lookup and the vma freeing that can race
-object close against object execbuffer vma lookups.
+An eprobe takes a reference on the call of the event it attaches to,
+and kprobe, uprobe, fprobe and synth events all refuse to go away while
+trace_event_dyn_busy() says such a reference exists. user_events never
+checks it, so a user event can be freed under an eprobe:
 
-execbuffer2 and close on two threads can be raced, so the radix tree
-lookup and tryget in eb_lookup_vma can be raced against a freed vma.
+  echo 'u:test u32 a' >> dynamic_events
+  echo 'e:ep user_events/test a=$a' >> dynamic_events
+  echo '-:user_events/test u32 a' >> dynamic_events
+  echo '-:eprobes/ep' >> dynamic_events
 
-The rcu protection in the eb lookup doesn't help because we don't
-use rcu around the free path.
+The last write drops the reference on the freed call.
 
-This patch adds rcu protection around the vma destruction path.
+If the last fd of a non-persistent event closes while such a reference
+is held, the delayed destroy now fails. Mark the event persistent then,
+so it can still be deleted once the reference is gone instead of being
+leaked.
 
-We could also probably use SLAB_TYPESAFE_BY_RCU but there may be
-other submarined vma races in other code that this might not fix,
-so let's just force the rcu on free.
+Return -EBUSY from destroy_user_event() in that case.
 
+Fixes: 7f5a08c79df3 ("user_events: Add minimal support for trace_event into ftrace")
 Cc: stable@vger.kernel.org
-Signed-off-by: Dave Airlie <airlied@redhat.com>
+Link: https://patch.msgid.link/20261031212453.16116-1-devnexen@gmail.com
+Signed-off-by: David Carlier <devnexen@gmail.com>
+Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/i915/i915_vma.c       |    2 +-
- drivers/gpu/drm/i915/i915_vma_types.h |    3 +++
- 2 files changed, 4 insertions(+), 1 deletion(-)
+ kernel/trace/trace_events_user.c |    9 +++++++++
+ 1 file changed, 9 insertions(+)
 
---- a/drivers/gpu/drm/i915/i915_vma.c
-+++ b/drivers/gpu/drm/i915/i915_vma.c
-@@ -65,7 +65,7 @@ static struct i915_vma *i915_vma_alloc(v
+--- a/kernel/trace/trace_events_user.c
++++ b/kernel/trace/trace_events_user.c
+@@ -256,6 +256,11 @@ static void delayed_destroy_user_event(s
+ 		 * attempt to delete it later.
+ 		 */
+ 		pr_warn("user_events: Unable to delete event\n");
++		/*
++		 * Keep it as persistent so it can be still deleted
++		 * since nobody own this event
++		 */
++		user->reg_flags |= USER_EVENT_REG_PERSIST;
+ 		refcount_set(&user->refcnt, 1);
+ 	}
+ out:
+@@ -1516,6 +1521,10 @@ static int destroy_user_event(struct use
  
- static void i915_vma_free(struct i915_vma *vma)
- {
--	return kmem_cache_free(slab_vmas, vma);
-+	kfree_rcu(vma, rcu);
- }
+ 	lockdep_assert_held(&event_mutex);
  
- #if IS_ENABLED(CONFIG_DRM_I915_ERRLOG_GEM) && IS_ENABLED(CONFIG_DRM_DEBUG_MM)
---- a/drivers/gpu/drm/i915/i915_vma_types.h
-+++ b/drivers/gpu/drm/i915/i915_vma_types.h
-@@ -248,6 +248,9 @@ struct i915_vma {
- 
- 	struct list_head closed_link;
- 
-+	/** rcu head for kfree_rcu */
-+	struct rcu_head rcu;
++	/* If there is a reference to a dynamic event */
++	if (trace_event_dyn_busy(&user->call))
++		return -EBUSY;
 +
- 	/** The async vma resource. Protected by the vm_mutex */
- 	struct i915_vma_resource *resource;
- };
+ 	/*
+ 	 * Detach the fields before removing the call. Removing the event
+ 	 * frees the field list memory (trace_destroy_fields() is run on
 
 
