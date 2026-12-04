@@ -1,55 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380508;
-	b=b9R6FCExHIlxPcO8EEh5rJQrereh5UdoBbOjdrcFLVBipZmN5NKuLyQ8SoZ0Tn3EEq1u
-	 VLx6QzundtuqfT4ChUp9KkHeoFzOeV5DtqkOHozF/KwZZQImfHVguMfEuEKzy33eglZYF
-	 O9R3da4ra6WJeyAviEH/WjFm4bWtCjNZhSwV/NlKu+YJBWcrm7zBfUQWhDy+jdzIeu/cB
-	 m11E1ewlpOlE3p6Axsdw1I3FtcJ5hqv16/1EUVwdAY6vanc3IgFaYEsGIbrcwqFaX5nXG
-	 JpnKIvqxxljYr8fLk8OcaRUS1c5BE17EbbOyCdcsup/gWnU8xLXklJdeaj2JbUpnx3w==
+	t=1796380511;
+	b=hPtSzuTuyq8T4GDeIMgQXwn+wbVZ8CtkwmCLhgEWUcxWAN9sz+s0iQ4MX+PhBFPLeIeG
+	 xmk2aG0as7fsVzJghRCRgDAxPHxcYl5yrHPa9ACsBcJPTqThTjCB4zOCJwozO3Z94+e9O
+	 m0tqmGM2FqfLN2LMg8/0UBNNrKIdTeXzlA7xL8oqT3EgltvUgYBszdtzZrewCHAzp/pUC
+	 1ZDV/BbZ8d7WfGRpwyNQQquBKGkGoCbzB3NS7jO2ZBK/WFYVO0KYYzqhdIqT2C/KSsUx3
+	 lEwtNkGyjfQkyIB8MERRZ+CvpbbJx3yFsRKtygkTYtQf3jepKYGeIBBdnFAoPOKY3Ug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380508;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380511;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=q4jMncdF42dJMXbvCTtZm91EV84FBMP6zkPv4bKnlfA=;
-	b=zlo5viYgLybf9ReXRL15icnoSMgzV4R7PpHApLerd/fqp45nvJomTWhuJWaY6j61DwoZ
-	 7U2UNGWNjNnALhr5I08odic1d7raZXt8HO8taUHNY4SvZXNpVtWaRen6ILBcDtw/iVd0v
-	 tBc7VVvuEH350CXTTasyhdMu75p/OEOcpD7ecAnk4P41zFulRVukwIACqJ/I+kN3/ri13
-	 RGncOH9CNWwBrXrMLBx4zcaXAPp1xUWODXNQUYuBHG/Y7PEK2jdCm6u+rQQVhmHLoHir+
-	 W6v3ik/DqU/uJYS63/0TeEfUBYcHhgRHSkyzeX9Mgvfa6P6TXsxZ55StCyZVmYa8fAg==
+	bh=5Wc18GV9ifIBG/5Lh1Y4w7C7iJwJuYv1NWJ6ByivhKI=;
+	b=LG4HAPxwSytMYOOpof1tvxkksq7JgmczGCw2AU23MmHarU0yGVBP3LU7Ju5eEHewnYL9
+	 Ep2MYtHA543bCpFcFqsWNrzsrVMExae6UxruPKqTuuB0FUTt4ts8lbd0M6gAeDD+FrGBf
+	 9KR8KqRcLvxyCqUi/OCqB5SjS20x8AtGeEqkZYqKay6y7GvEyVGI93fose6a1N67mAfj3
+	 ookYu82xELVjwhg2ABb0XH6h+Nwbi8C7aJ40RuD7/ei5z+WcK6A4de/BcKBUzX3viMSQk
+	 hvuFF+O0WMfPrf/0hL1mEaEhqNevoomV9jxHjFeQZEWNIxMFwYFy3+nRIubyAa/VJ/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="ps/k4Nw4";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hdCoFxpi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82CC6606A338;
-	Fri,  4 Dec 2026 10:35:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3619606A689;
+	Fri,  4 Dec 2026 10:35:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ps/k4Nw4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F10B61F000C2;
-	Fri,  4 Dec 2026 10:35:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hdCoFxpi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 521A31F000C2;
+	Fri,  4 Dec 2026 10:35:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380508;
-	bh=q4jMncdF42dJMXbvCTtZm91EV84FBMP6zkPv4bKnlfA=;
+	s=korg; t=1796380510;
+	bh=5Wc18GV9ifIBG/5Lh1Y4w7C7iJwJuYv1NWJ6ByivhKI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ps/k4Nw4+7bNhKBkI1bgNpf7raDP01hWXgo003F0xhLEM52BQkVg4l58BlwcAaoy2
-	 FUmIhmMheO4WUsKpS2UskTXqRb9HyeVJ+YRHUx8xCllVd7FTPZq48yoKgcJoQFXPgN
-	 BkPHAeyzmCS2T193VWElESDYfZPNtKAtOBwuDw7s=
+	b=hdCoFxpiqZpgM0T1OWWmKTUo+UsKkz+QpJs5pXaCVkBZy/FkFd1aVZwxqaRdgVZNn
+	 MUAjGznDySmH+Gf1N6D62OKGtLSIApWI27wAGKCk31BEywZLkZflh3V4F9oUZkAWvS
+	 At/SItqTzdHMHkKDyauWiXaIKW2p00pHl165vrVE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Hangbin Liu <liuhangbin@kylinos.cn>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Willem de Bruijn <willemb@google.com>,
+	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 267/742] ipv6: mcast: do not pass uninitialized bytes to dev_mc_add()
-Date: Fri,  4 Dec 2026 19:02:11 +0900
-Message-ID: <20261204100642.153265043@linuxfoundation.org>
+Subject: [PATCH 7.3 303/742] bpf, sockmap: Keep the parser and sk_data_ready in sync
+Date: Fri,  4 Dec 2026 19:02:47 +0900
+Message-ID: <20261204100643.085108879@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -71,71 +67,90 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Eric Dumazet <edumazet@kernel.org>
+From: Alexei Starovoitov <ast@kernel.org>
 
-[ Upstream commit 58f419bfa4c3a6797246a7c4e53a535ee34372ae ]
+[ Upstream commit b3a433f20f0a247cb2c4664b6e1400253287da63 ]
 
-igmp6_group_added() and igmp6_group_dropped() build a link-layer
-multicast address in an on-stack buffer with ndisc_mc_map(), which
-fills a number of bytes depending on dev->type.
+sk_psock_strp_data_ready() takes the psock that the socket has at the
+call. An update from a program does not wait for the owner of the
+socket, so that is not always the psock that has set the callback, and
+it may have no parser. strp_data_ready() dereferences a NULL strp->sk
+then. Look at SK_PSOCK_RX_STRP_ENABLED, it is set under
+sk_callback_lock. The event is dropped, as it is when the socket has no
+psock.
 
-dev_mc_add() and dev_mc_del() then use dev->addr_len bytes of it.
+A socket can be in a map with a verdict program and not have it, the
+program was attached after the update. Another map can start the parser
+then. The delete from the first map restores sk_data_ready and nobody
+stops the parser:
 
-Since IPv6 multicast joins and leaves no longer hold RTNL, dev->type
-and dev->addr_len can change between the two steps, for instance with
-TUNSETLINK, or when bonding or team change their type.
+  WARNING: net/strparser/strparser.c:451 at strp_done+0xef/0x130
 
-If addr_len grows (eg ARPHRD_ETHER -> ARPHRD_IP6GRE), dev_mc_add()
-copies uninitialized stack bytes into a netdev_hw_addr, which can
-later be dumped to user space by /proc/net/dev_mcast and
-RTM_GETMULTICAST.
+Stop the parser when its callback goes away. The psock can outlive the
+stop, and a later update must not run strp_init() on works that are
+still pending. Start the stopped parser again instead.
 
-Zero the buffers.
-
-Found by Sashiko AI review of a tun patch, by code inspection only.
-Kernels built with CONFIG_INIT_STACK_ALL_ZERO=y are not affected.
-
-Fixes: 1767bb2d47b7 ("ipv6: mcast: Don't hold RTNL for IPV6_ADD_MEMBERSHIP and MCAST_JOIN_GROUP.")
-Link: https://lore.kernel.org/netdev/179512665919.3136.5931555157250030152@kernel.org/
-Cc: Kuniyuki Iwashima <kuniyu@google.com>
-Signed-off-by: Eric Dumazet <edumazet@kernel.org>
-Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
-Reviewed-by: Ido Schimmel <idosch@nvidia.com>
-Link: https://patch.msgid.link/20261123124458.205233-1-edumazet@kernel.org
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Fixes: 0126240f448d ("bpf: sockmap: Allow update from BPF")
+Fixes: ef5659280eb1 ("bpf, sockmap: Allow skipping sk_skb parser program")
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://patch.msgid.link/20261125032938.670542-45-alexei.starovoitov@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv6/mcast.c | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ net/core/skmsg.c    | 12 +++++++++---
+ net/core/sock_map.c |  3 ++-
+ 2 files changed, 11 insertions(+), 4 deletions(-)
 
-diff --git a/net/ipv6/mcast.c b/net/ipv6/mcast.c
-index ecef55f261890..bce7287ae709f 100644
---- a/net/ipv6/mcast.c
-+++ b/net/ipv6/mcast.c
-@@ -684,7 +684,10 @@ bool inet6_mc_check(const struct sock *sk, const struct in6_addr *mc_addr,
- static void igmp6_group_added(struct ifmcaddr6 *mc)
+diff --git a/net/core/skmsg.c b/net/core/skmsg.c
+index df385a5a961e8..9d6cbde8ed1f1 100644
+--- a/net/core/skmsg.c
++++ b/net/core/skmsg.c
+@@ -1138,7 +1138,9 @@ static void sk_psock_strp_data_ready(struct sock *sk)
+ 	psock = sk_psock(sk);
+ 	if (likely(psock)) {
+ 		read_lock_bh(&sk->sk_callback_lock);
+-		strp_data_ready(&psock->strp);
++		/* This psock may be not the one that has set the callback */
++		if (likely(sk_psock_test_state(psock, SK_PSOCK_RX_STRP_ENABLED)))
++			strp_data_ready(&psock->strp);
+ 		read_unlock_bh(&sk->sk_callback_lock);
+ 	}
+ 	rcu_read_unlock();
+@@ -1146,7 +1148,7 @@ static void sk_psock_strp_data_ready(struct sock *sk)
+ 
+ int sk_psock_init_strp(struct sock *sk, struct sk_psock *psock)
  {
- 	struct net_device *dev = mc->idev->dev;
--	char buf[MAX_ADDR_LEN];
-+	/* RTNL might not be held: dev->type and dev->addr_len can change.
-+	 * Make sure dev_mc_{add|del}() do not use uninitialized bytes.
-+	 */
-+	char buf[MAX_ADDR_LEN] = {};
+-	int ret;
++	int ret = 0;
  
- 	mc_assert_locked(mc->idev);
+ 	static const struct strp_callbacks cb = {
+ 		.rcv_msg	= sk_psock_strp_read,
+@@ -1154,7 +1156,11 @@ int sk_psock_init_strp(struct sock *sk, struct sk_psock *psock)
+ 		.parse_msg	= sk_psock_strp_parse,
+ 	};
  
-@@ -720,7 +723,10 @@ static void igmp6_group_added(struct ifmcaddr6 *mc)
- static void igmp6_group_dropped(struct ifmcaddr6 *mc)
- {
- 	struct net_device *dev = mc->idev->dev;
--	char buf[MAX_ADDR_LEN];
-+	/* RTNL might not be held: dev->type and dev->addr_len can change.
-+	 * Make sure dev_mc_{add|del}() do not use uninitialized bytes.
-+	 */
-+	char buf[MAX_ADDR_LEN] = {};
+-	ret = strp_init(&psock->strp, sk, &cb);
++	/* A stopped parser keeps its works and its skb until strp_done() */
++	if (sk_psock_test_state(psock, SK_PSOCK_RX_STRP_ENABLED))
++		psock->strp.stopped = 0;
++	else
++		ret = strp_init(&psock->strp, sk, &cb);
+ 	if (!ret)
+ 		sk_psock_set_state(psock, SK_PSOCK_RX_STRP_ENABLED);
  
- 	mc_assert_locked(mc->idev);
+diff --git a/net/core/sock_map.c b/net/core/sock_map.c
+index 20fb605bc1adf..0f58a0786f246 100644
+--- a/net/core/sock_map.c
++++ b/net/core/sock_map.c
+@@ -169,7 +169,8 @@ static void sock_map_del_link(struct sock *sk,
  
+ 	write_lock_bh(&sk->sk_callback_lock);
+ 	if (psock->saved_data_ready) {
+-		if (strp_stop)
++		/* The parser can be from another map, it loses sk_data_ready too */
++		if (strp_stop || psock->progs.stream_parser)
+ 			sk_psock_stop_strp(sk, psock);
+ 		if (verdict_stop)
+ 			sk_psock_stop_verdict(sk, psock);
 -- 
 2.53.0
 
