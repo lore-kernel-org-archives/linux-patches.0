@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386328;
-	b=KeTGpKEmamkJhkmqxxxf2SfcWGUGmHQ3yiqAYIL163vrkgCH7e8sVXyDLTgOsNyfLbhb
-	 +XrVRkBtnZGP78LtOv8lfKynOHAkP5mgxQGb6+is0jFa/yRTN51sOtxCZFpEwY3kat+4S
-	 sYYqhVJXZNuWiIp/A/nNN5nqTpUVSCb0mDMrUGUFcWlcmrye72bDW1I3v2hUnzYL0N31T
-	 eT0SocmuEzTPbr2Nh19BPG88qAoesk0Vt6igtFtCT2zk60+VTMgXdfi9quDVMKw5TVnAw
-	 QNGCT9UWMAVYcMnkYmX5lnoJkrOEjgPRtP6WeMvM52W65lVw1A03eal3HJT7+nIyDAQ==
+	t=1796386330;
+	b=E+stdkO0aPVqilyYGEUxlFt+Y2Fc6rVN91P3SL5j4fLAWouvcVPhGe5h6ITrr0vJkZOV
+	 lJfK27TR2S1eLN1B+0WcyDwkFsCumlNHMA9T50gbv4udrJxS3yPCaqg2gkv7tNII0oUXi
+	 OhuTZyyCXLpE/fhvfEVoGjeQ2uQYiQZ0gMYzinqpJodAF3GZWej4y2TrEeP7ksZ9rTxut
+	 HljnztH36v4FM27aPqsUk9K/ZNYGBCzFkZPghcyt6gAg/JavrCpobs4lNBqT/M5UtfhIR
+	 pzfwu4nqqtgsGgtpSRy8+Jory1SnWkm3g/NLMf+b5hSpoxuyUIveTaUzoNA3rU3mwKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386328;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386330;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=4kcn22A0KAC1bLHjMsXw2mBaNp/e4xaNQmvC/ryXCoA=;
-	b=BayBa3FtSW+Sent7ZOBQtrL3+hS8oCaPpMFNpi0fcnqVVJHoNKdFgEKyQd+o/aqEbCFd
-	 Vo19UFwBPN0AFTlzxN+TOduYvsu/fYKrv/qwTtyZKiiTl3AVdKHPcvE6P49cZDR6m0WKy
-	 8Eth4doTqn4yfXPH5h+5xBVi3lPmNYjRpVDM1d/VU0hYs6JDu1adJbizYgJrwSOVmBFAN
-	 +PLqnjI0KPh4A++nXiGElZKtAd+lMXg0iRbVHQuI4WIDDoraKHaiUeoJoEL10VeZ++Dh6
-	 /7GmjZB96UAncB215fujLWdeE//+f47fZKYSnf2D3UMJSV72Jgq94/h3EkQdNiNs0ZA==
+	bh=e1cN+2p8QWsb2actNeIE6Pq8f8PQ3vutX/QZmaqE+/I=;
+	b=sAk4ZdZeHsLZC+WokaLxFM5OjSHtV0wSHgM17DXdE1wyW8jgeIXHfrGitlaCDSr/QP/e
+	 JTZTCA50JooTDCeYFo78JIaVR2xaJjV9ppV3qqVslEXdeWF8rPIPj8FpFZamzIcqi2isg
+	 mr/1uoNDxAwKAS0lzXKCrjubHUX3+UMjmbbeMBrID0f3MBTsYGX1VWAobEZyVQcStnWSi
+	 HZHucunRSCeHOhdY5XRONe3tTADIbmHSBb6FIyq8JtYwkPqj0NTprtBetXD6UCcwKMXCH
+	 n7wTyuUhDphbR1honhkFU3YYsbDaIkTTLrNj8DlJ/ktCvjpIxQdyRxa+FWZbCC7livQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Q0jN2JqC;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MocvMplp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04AC5606A322;
-	Fri,  4 Dec 2026 12:12:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90221606A322;
+	Fri,  4 Dec 2026 12:12:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Q0jN2JqC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D6CE1F000C2;
-	Fri,  4 Dec 2026 12:12:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MocvMplp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB6261F00897;
+	Fri,  4 Dec 2026 12:12:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386327;
-	bh=4kcn22A0KAC1bLHjMsXw2mBaNp/e4xaNQmvC/ryXCoA=;
+	s=korg; t=1796386330;
+	bh=e1cN+2p8QWsb2actNeIE6Pq8f8PQ3vutX/QZmaqE+/I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Q0jN2JqCZWZdpyn5BSuHSPvMwbuUZI7jhMCe85ox8SlBIkyMJHcJ1hwB0IK+jr3D4
-	 4Ah1XkTWy2lJBMBY8wm91hKdPTZ1l5a3Hq/OImapYimuKsgXFVNU03ItUiqfyaJwaY
-	 gVcMTHxCaq/1lFkjqcNPuTTrUDREtfagC/Ntu7/Y=
+	b=MocvMplpHP2YsAfbffEuei6swH2JIj+snsJFssrdTYGjYEXs+NqehIQjtIRf+MKyU
+	 1gV6koxpLMRBtsnb9LqDJCkPpLjRQxG/tThpdHa2uIiuTxg3RKtLLHB0jciVOW+3CU
+	 ogVwOpPRbk8AQ8wGpReIlZxyBZ6kwZex9EJzEQKw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	sashiko-bot@kernel.org,
 	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0917/1167] ALSA: pcm: Use guard() for locking
-Date: Fri,  4 Dec 2026 19:05:44 +0900
-Message-ID: <20261204100726.082234614@linuxfoundation.org>
+Subject: [PATCH 6.6 0918/1167] ALSA: pcm: Fix potential ABBA deadlock at snd_pcm_action_nonatomic()
+Date: Fri,  4 Dec 2026 19:05:45 +0900
+Message-ID: <20261204100726.106977607@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,479 +70,182 @@ Content-Transfer-Encoding: 8bit
 
 From: Takashi Iwai <tiwai@suse.de>
 
-[ Upstream commit dd0da75b9a2768710366a599c9bd70058e67e2ea ]
+[ Upstream commit bedefcbb8a0827e2758d6fc4a0601756eba7c248 ]
 
-We can simplify the code gracefully with new guard() macro and co for
-automatic cleanup of locks.
+snd_pcm_action_nonatomic() is called for PCM PREPARE and other
+operations, and the function takes snd_pcm_buffer_access_lock() of the
+given substream (that takes runtime->buffer_mutex internally) at
+first, followed by the call of snd_pcm_action_group() that takes
+buffer_mutex of other substreams in the same link group again.
+Recently Sashiko suggested it may lead to an ABBA deadlock when two
+different substreams in the same PCM link call it concurrently:
 
-Only the code refactoring, and no functional changes.
+  CPU0                                   CPU1
+  ----                                   ----
+  lock(&A->runtime->buffer_mutex)
+                                         lock(&B->runtime->buffer_mutex)
+  lock(&B->runtime->buffer_mutex)
+                                         lock(&A->runtime->buffer_mutex)
 
+This patch tries to address the potential deadlock.  Instead of taking
+the buffer_mutex of the target substream at first and processing the
+rest in the loop, take the whole buffer_mutex for each in the loop.
+This assures the order of the nested mutexes -- the linked list itself
+is kept intact by the read_rwsem() around snd_pcm_action_nonatomic().
+
+Also, this changes the action in the snd_pcm_action_group() loop from
+the direct call of mutex_lock(buffer_mutex) to
+snd_pcm_buffer_access_lock().  This prevents the unexpected state
+transition or the buffer access during the action, too.
+
+Since the target substream is no longer locked before the loop, the
+lockdep subclass for buffer_mutex in the loop now starts from 0, so
+that a link group of N substreams uses the subclasses 0..N-1 as
+before.  The subclass for the stream lock case still starts from 1,
+as the caller holds the target stream lock at subclass 0.
+
+Note that this change might have a slight side-effect, though: when
+some concurrent operations happen during the PREPARE or RESET, now it
+may return -EBUSY.  But this can be seen rather as an expected
+behavior that was overlooked before the fix.
+
+Fixes: 3c3201f8c7bb ("ALSA: pcm: Fix races among concurrent prepare and hw_params/hw_free calls")
+Reported-by: sashiko-bot@kernel.org
+Closes: https://lore.kernel.org/sashiko-outbox-221145@kernel.org
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
-Link: https://lore.kernel.org/r/20240227085306.9764-22-tiwai@suse.de
-Stable-dep-of: bedefcbb8a08 ("ALSA: pcm: Fix potential ABBA deadlock at snd_pcm_action_nonatomic()")
+Link: https://patch.msgid.link/20261119122356.2134523-2-tiwai@suse.de
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/core/pcm.c        | 90 ++++++++++++++---------------------------
- sound/core/pcm_memory.c | 30 ++++++--------
- sound/core/pcm_native.c | 48 ++++++++--------------
- 3 files changed, 59 insertions(+), 109 deletions(-)
+ sound/core/pcm_native.c | 63 +++++++++++++++++++++++++++--------------
+ 1 file changed, 41 insertions(+), 22 deletions(-)
 
-diff --git a/sound/core/pcm.c b/sound/core/pcm.c
-index ce571f6b7b370..9df70b3297b67 100644
---- a/sound/core/pcm.c
-+++ b/sound/core/pcm.c
-@@ -91,9 +91,8 @@ static int snd_pcm_control_ioctl(struct snd_card *card,
- 
- 			if (get_user(device, (int __user *)arg))
- 				return -EFAULT;
--			mutex_lock(&register_mutex);
--			device = snd_pcm_next(card, device);
--			mutex_unlock(&register_mutex);
-+			scoped_guard(mutex, &register_mutex)
-+				device = snd_pcm_next(card, device);
- 			if (put_user(device, (int __user *)arg))
- 				return -EFAULT;
- 			return 0;
-@@ -106,7 +105,6 @@ static int snd_pcm_control_ioctl(struct snd_card *card,
- 			struct snd_pcm *pcm;
- 			struct snd_pcm_str *pstr;
- 			struct snd_pcm_substream *substream;
--			int err;
- 
- 			info = (struct snd_pcm_info __user *)arg;
- 			if (get_user(device, &info->device))
-@@ -118,35 +116,23 @@ static int snd_pcm_control_ioctl(struct snd_card *card,
- 			stream = array_index_nospec(stream, 2);
- 			if (get_user(subdevice, &info->subdevice))
- 				return -EFAULT;
--			mutex_lock(&register_mutex);
-+			guard(mutex)(&register_mutex);
- 			pcm = snd_pcm_get(card, device);
--			if (pcm == NULL) {
--				err = -ENXIO;
--				goto _error;
--			}
-+			if (pcm == NULL)
-+				return -ENXIO;
- 			pstr = &pcm->streams[stream];
--			if (pstr->substream_count == 0) {
--				err = -ENOENT;
--				goto _error;
--			}
--			if (subdevice >= pstr->substream_count) {
--				err = -ENXIO;
--				goto _error;
--			}
-+			if (pstr->substream_count == 0)
-+				return -ENOENT;
-+			if (subdevice >= pstr->substream_count)
-+				return -ENXIO;
- 			for (substream = pstr->substream; substream;
- 			     substream = substream->next)
- 				if (substream->number == (int)subdevice)
- 					break;
--			if (substream == NULL) {
--				err = -ENXIO;
--				goto _error;
--			}
--			mutex_lock(&pcm->open_mutex);
--			err = snd_pcm_info_user(substream, info);
--			mutex_unlock(&pcm->open_mutex);
--		_error:
--			mutex_unlock(&register_mutex);
--			return err;
-+			if (substream == NULL)
-+				return -ENXIO;
-+			guard(mutex)(&pcm->open_mutex);
-+			return snd_pcm_info_user(substream, info);
- 		}
- 	case SNDRV_CTL_IOCTL_PCM_PREFER_SUBDEVICE:
- 		{
-@@ -383,15 +369,15 @@ static void snd_pcm_substream_proc_hw_params_read(struct snd_info_entry *entry,
- 	struct snd_pcm_substream *substream = entry->private_data;
- 	struct snd_pcm_runtime *runtime;
- 
--	mutex_lock(&substream->pcm->open_mutex);
-+	guard(mutex)(&substream->pcm->open_mutex);
- 	runtime = substream->runtime;
- 	if (!runtime) {
- 		snd_iprintf(buffer, "closed\n");
--		goto unlock;
-+		return;
- 	}
- 	if (runtime->state == SNDRV_PCM_STATE_OPEN) {
- 		snd_iprintf(buffer, "no setup\n");
--		goto unlock;
-+		return;
- 	}
- 	snd_iprintf(buffer, "access: %s\n", snd_pcm_access_name(runtime->access));
- 	snd_iprintf(buffer, "format: %s\n", snd_pcm_format_name(runtime->format));
-@@ -410,8 +396,6 @@ static void snd_pcm_substream_proc_hw_params_read(struct snd_info_entry *entry,
- 		snd_iprintf(buffer, "OSS period frames: %lu\n", (unsigned long)runtime->oss.period_frames);
- 	}
- #endif
-- unlock:
--	mutex_unlock(&substream->pcm->open_mutex);
- }
- 
- static void snd_pcm_substream_proc_sw_params_read(struct snd_info_entry *entry,
-@@ -420,15 +404,15 @@ static void snd_pcm_substream_proc_sw_params_read(struct snd_info_entry *entry,
- 	struct snd_pcm_substream *substream = entry->private_data;
- 	struct snd_pcm_runtime *runtime;
- 
--	mutex_lock(&substream->pcm->open_mutex);
-+	guard(mutex)(&substream->pcm->open_mutex);
- 	runtime = substream->runtime;
- 	if (!runtime) {
- 		snd_iprintf(buffer, "closed\n");
--		goto unlock;
-+		return;
- 	}
- 	if (runtime->state == SNDRV_PCM_STATE_OPEN) {
- 		snd_iprintf(buffer, "no setup\n");
--		goto unlock;
-+		return;
- 	}
- 	snd_iprintf(buffer, "tstamp_mode: %s\n", snd_pcm_tstamp_mode_name(runtime->tstamp_mode));
- 	snd_iprintf(buffer, "period_step: %u\n", runtime->period_step);
-@@ -438,8 +422,6 @@ static void snd_pcm_substream_proc_sw_params_read(struct snd_info_entry *entry,
- 	snd_iprintf(buffer, "silence_threshold: %lu\n", runtime->silence_threshold);
- 	snd_iprintf(buffer, "silence_size: %lu\n", runtime->silence_size);
- 	snd_iprintf(buffer, "boundary: %lu\n", runtime->boundary);
-- unlock:
--	mutex_unlock(&substream->pcm->open_mutex);
- }
- 
- static void snd_pcm_substream_proc_status_read(struct snd_info_entry *entry,
-@@ -450,17 +432,17 @@ static void snd_pcm_substream_proc_status_read(struct snd_info_entry *entry,
- 	struct snd_pcm_status64 status;
- 	int err;
- 
--	mutex_lock(&substream->pcm->open_mutex);
-+	guard(mutex)(&substream->pcm->open_mutex);
- 	runtime = substream->runtime;
- 	if (!runtime) {
- 		snd_iprintf(buffer, "closed\n");
--		goto unlock;
-+		return;
- 	}
- 	memset(&status, 0, sizeof(status));
- 	err = snd_pcm_status64(substream, &status);
- 	if (err < 0) {
- 		snd_iprintf(buffer, "error %d\n", err);
--		goto unlock;
-+		return;
- 	}
- 	snd_iprintf(buffer, "state: %s\n", snd_pcm_state_name(status.state));
- 	snd_iprintf(buffer, "owner_pid   : %d\n", pid_vnr(substream->pid));
-@@ -474,8 +456,6 @@ static void snd_pcm_substream_proc_status_read(struct snd_info_entry *entry,
- 	snd_iprintf(buffer, "-----\n");
- 	snd_iprintf(buffer, "hw_ptr      : %ld\n", runtime->status->hw_ptr);
- 	snd_iprintf(buffer, "appl_ptr    : %ld\n", runtime->control->appl_ptr);
-- unlock:
--	mutex_unlock(&substream->pcm->open_mutex);
- }
- 
- #ifdef CONFIG_SND_PCM_XRUN_DEBUG
-@@ -1010,9 +990,8 @@ void snd_pcm_detach_substream(struct snd_pcm_substream *substream)
- 	kfree(runtime->hw_constraints.rules);
- 	/* Avoid concurrent access to runtime via PCM timer interface */
- 	if (substream->timer) {
--		spin_lock_irq(&substream->timer->lock);
--		substream->runtime = NULL;
--		spin_unlock_irq(&substream->timer->lock);
-+		scoped_guard(spinlock_irq, &substream->timer->lock)
-+			substream->runtime = NULL;
- 	} else {
- 		substream->runtime = NULL;
- 	}
-@@ -1069,10 +1048,10 @@ static int snd_pcm_dev_register(struct snd_device *device)
- 		return -ENXIO;
- 	pcm = device->device_data;
- 
--	mutex_lock(&register_mutex);
-+	guard(mutex)(&register_mutex);
- 	err = snd_pcm_add(pcm);
- 	if (err)
--		goto unlock;
-+		return err;
- 	for (cidx = 0; cidx < 2; cidx++) {
- 		int devtype = -1;
- 		if (pcm->streams[cidx].substream == NULL)
-@@ -1091,7 +1070,7 @@ static int snd_pcm_dev_register(struct snd_device *device)
- 					  pcm->streams[cidx].dev);
- 		if (err < 0) {
- 			list_del_init(&pcm->list);
--			goto unlock;
-+			return err;
- 		}
- 
- 		for (substream = pcm->streams[cidx].substream; substream; substream = substream->next)
-@@ -1099,9 +1078,6 @@ static int snd_pcm_dev_register(struct snd_device *device)
- 	}
- 
- 	pcm_call_notify(pcm, n_register);
--
-- unlock:
--	mutex_unlock(&register_mutex);
- 	return err;
- }
- 
-@@ -1111,8 +1087,8 @@ static int snd_pcm_dev_disconnect(struct snd_device *device)
- 	struct snd_pcm_substream *substream;
- 	int cidx;
- 
--	mutex_lock(&register_mutex);
--	mutex_lock(&pcm->open_mutex);
-+	guard(mutex)(&register_mutex);
-+	guard(mutex)(&pcm->open_mutex);
- 	wake_up(&pcm->open_wait);
- 	list_del_init(&pcm->list);
- 
-@@ -1139,8 +1115,6 @@ static int snd_pcm_dev_disconnect(struct snd_device *device)
- 			snd_unregister_device(pcm->streams[cidx].dev);
- 		free_chmap(&pcm->streams[cidx]);
- 	}
--	mutex_unlock(&pcm->open_mutex);
--	mutex_unlock(&register_mutex);
- 	return 0;
- }
- 
-@@ -1165,7 +1139,7 @@ int snd_pcm_notify(struct snd_pcm_notify *notify, int nfree)
- 		       !notify->n_unregister ||
- 		       !notify->n_disconnect))
- 		return -EINVAL;
--	mutex_lock(&register_mutex);
-+	guard(mutex)(&register_mutex);
- 	if (nfree) {
- 		list_del(&notify->list);
- 		list_for_each_entry(pcm, &snd_pcm_devices, list)
-@@ -1175,7 +1149,6 @@ int snd_pcm_notify(struct snd_pcm_notify *notify, int nfree)
- 		list_for_each_entry(pcm, &snd_pcm_devices, list)
- 			notify->n_register(pcm);
- 	}
--	mutex_unlock(&register_mutex);
- 	return 0;
- }
- EXPORT_SYMBOL(snd_pcm_notify);
-@@ -1191,7 +1164,7 @@ static void snd_pcm_proc_read(struct snd_info_entry *entry,
- {
- 	struct snd_pcm *pcm;
- 
--	mutex_lock(&register_mutex);
-+	guard(mutex)(&register_mutex);
- 	list_for_each_entry(pcm, &snd_pcm_devices, list) {
- 		snd_iprintf(buffer, "%02i-%02i: %s : %s",
- 			    pcm->card->number, pcm->device, pcm->id, pcm->name);
-@@ -1203,7 +1176,6 @@ static void snd_pcm_proc_read(struct snd_info_entry *entry,
- 				    pcm->streams[SNDRV_PCM_STREAM_CAPTURE].substream_count);
- 		snd_iprintf(buffer, "\n");
- 	}
--	mutex_unlock(&register_mutex);
- }
- 
- static struct snd_info_entry *snd_pcm_proc_entry;
-diff --git a/sound/core/pcm_memory.c b/sound/core/pcm_memory.c
-index a0b9514716995..506386959f084 100644
---- a/sound/core/pcm_memory.c
-+++ b/sound/core/pcm_memory.c
-@@ -38,17 +38,15 @@ static void __update_allocated_size(struct snd_card *card, ssize_t bytes)
- 
- static void update_allocated_size(struct snd_card *card, ssize_t bytes)
- {
--	mutex_lock(&card->memory_mutex);
-+	guard(mutex)(&card->memory_mutex);
- 	__update_allocated_size(card, bytes);
--	mutex_unlock(&card->memory_mutex);
- }
- 
- static void decrease_allocated_size(struct snd_card *card, size_t bytes)
- {
--	mutex_lock(&card->memory_mutex);
-+	guard(mutex)(&card->memory_mutex);
- 	WARN_ON(card->total_pcm_alloc_bytes < bytes);
- 	__update_allocated_size(card, -(ssize_t)bytes);
--	mutex_unlock(&card->memory_mutex);
- }
- 
- static int do_alloc_pages(struct snd_card *card, int type, struct device *dev,
-@@ -58,14 +56,12 @@ static int do_alloc_pages(struct snd_card *card, int type, struct device *dev,
- 	int err;
- 
- 	/* check and reserve the requested size */
--	mutex_lock(&card->memory_mutex);
--	if (max_alloc_per_card &&
--	    card->total_pcm_alloc_bytes + size > max_alloc_per_card) {
--		mutex_unlock(&card->memory_mutex);
--		return -ENOMEM;
-+	scoped_guard(mutex, &card->memory_mutex) {
-+		if (max_alloc_per_card &&
-+		    card->total_pcm_alloc_bytes + size > max_alloc_per_card)
-+			return -ENOMEM;
-+		__update_allocated_size(card, size);
- 	}
--	__update_allocated_size(card, size);
--	mutex_unlock(&card->memory_mutex);
- 
- 	if (str == SNDRV_PCM_STREAM_PLAYBACK)
- 		dir = DMA_TO_DEVICE;
-@@ -191,20 +187,20 @@ static void snd_pcm_lib_preallocate_proc_write(struct snd_info_entry *entry,
- 	size_t size;
- 	struct snd_dma_buffer new_dmab;
- 
--	mutex_lock(&substream->pcm->open_mutex);
-+	guard(mutex)(&substream->pcm->open_mutex);
- 	if (substream->runtime) {
- 		buffer->error = -EBUSY;
--		goto unlock;
-+		return;
- 	}
- 	if (!snd_info_get_line(buffer, line, sizeof(line))) {
- 		snd_info_get_str(str, line, sizeof(str));
- 		size = simple_strtoul(str, NULL, 10) * 1024;
- 		if ((size != 0 && size < 8192) || size > substream->dma_max) {
- 			buffer->error = -EINVAL;
--			goto unlock;
-+			return;
- 		}
- 		if (substream->dma_buffer.bytes == size)
--			goto unlock;
-+			return;
- 		memset(&new_dmab, 0, sizeof(new_dmab));
- 		new_dmab.dev = substream->dma_buffer.dev;
- 		if (size > 0) {
-@@ -218,7 +214,7 @@ static void snd_pcm_lib_preallocate_proc_write(struct snd_info_entry *entry,
- 					 substream->pcm->card->number, substream->pcm->device,
- 					 substream->stream ? 'c' : 'p', substream->number,
- 					 substream->pcm->name, size);
--				goto unlock;
-+				return;
- 			}
- 			substream->buffer_bytes_max = size;
- 		} else {
-@@ -230,8 +226,6 @@ static void snd_pcm_lib_preallocate_proc_write(struct snd_info_entry *entry,
- 	} else {
- 		buffer->error = -EINVAL;
- 	}
-- unlock:
--	mutex_unlock(&substream->pcm->open_mutex);
- }
- 
- static inline void preallocate_info_init(struct snd_pcm_substream *substream)
 diff --git a/sound/core/pcm_native.c b/sound/core/pcm_native.c
-index d7145382ea1a3..d6775d41a4b0f 100644
+index d6775d41a4b0f..5abf457e062fc 100644
 --- a/sound/core/pcm_native.c
 +++ b/sound/core/pcm_native.c
-@@ -1424,17 +1424,15 @@ static int snd_pcm_action_nonatomic(const struct action_ops *ops,
- 	int res;
+@@ -699,14 +699,20 @@ static int snd_pcm_hw_params_choose(struct snd_pcm_substream *pcm,
+ /* acquire buffer_mutex; if it's in r/w operation, return -EBUSY, otherwise
+  * block the further r/w operations
+  */
+-static int snd_pcm_buffer_access_lock(struct snd_pcm_runtime *runtime)
++static int __snd_pcm_buffer_access_lock(struct snd_pcm_runtime *runtime,
++					int depth)
+ {
+ 	if (!atomic_dec_unless_positive(&runtime->buffer_accessing))
+ 		return -EBUSY;
+-	mutex_lock(&runtime->buffer_mutex);
++	mutex_lock_nested(&runtime->buffer_mutex, depth);
+ 	return 0; /* keep buffer_mutex, unlocked by below */
+ }
+ 
++static int snd_pcm_buffer_access_lock(struct snd_pcm_runtime *runtime)
++{
++	return __snd_pcm_buffer_access_lock(runtime, 0);
++}
++
+ /* release buffer_mutex and clear r/w access flag */
+ static void snd_pcm_buffer_access_unlock(struct snd_pcm_runtime *runtime)
+ {
+@@ -1242,26 +1248,38 @@ struct action_ops {
+  *  this functions is core for handling of linked stream
+  *  Note: the stream state might be changed also on failure
+  *  Note2: call with calling stream lock + link lock
++ *
++ * Locking:
++ *  When @stream_lock is false, it takes buffer-access lock for all substreams.
++ *  OTOH, when @stream_lock is true, takes substream lock except for the
++ *  target substream (that should have taken its lock before calling this).
+  */
+ static int snd_pcm_action_group(const struct action_ops *ops,
+ 				struct snd_pcm_substream *substream,
+ 				snd_pcm_state_t state,
+ 				bool stream_lock)
+ {
+-	struct snd_pcm_substream *s = NULL;
+-	struct snd_pcm_substream *s1;
+-	int res = 0, depth = 1;
++	struct snd_pcm_substream *s, *s1, *last;
++	int res = 0, depth;
+ 
++	/* the caller already holds the target stream lock at depth 0 */
++	depth = stream_lock ? 1 : 0;
++
++	last = NULL;
+ 	snd_pcm_group_for_each_entry(s, substream) {
+-		if (s != substream) {
+-			if (!stream_lock)
+-				mutex_lock_nested(&s->runtime->buffer_mutex, depth);
+-			else if (s->pcm->nonatomic)
++		if (!stream_lock) {
++			res = __snd_pcm_buffer_access_lock(s->runtime, depth);
++			if (res < 0)
++				goto _unlock;
++			depth++;
++		} else if (s != substream) {
++			if (s->pcm->nonatomic)
+ 				mutex_lock_nested(&s->self_group.mutex, depth);
+ 			else
+ 				spin_lock_nested(&s->self_group.lock, depth);
+ 			depth++;
+ 		}
++		last = s;
+ 		res = ops->pre_action(s, state);
+ 		if (res < 0)
+ 			goto _unlock;
+@@ -1276,7 +1294,6 @@ static int snd_pcm_action_group(const struct action_ops *ops,
+ 					ops->undo_action(s1, state);
+ 				}
+ 			}
+-			s = NULL; /* unlock all */
+ 			goto _unlock;
+ 		}
+ 	}
+@@ -1284,17 +1301,19 @@ static int snd_pcm_action_group(const struct action_ops *ops,
+ 		ops->post_action(s, state);
+ 	}
+  _unlock:
++	if (!last)
++		return res;
+ 	/* unlock streams */
+-	snd_pcm_group_for_each_entry(s1, substream) {
+-		if (s1 != substream) {
+-			if (!stream_lock)
+-				mutex_unlock(&s1->runtime->buffer_mutex);
+-			else if (s1->pcm->nonatomic)
+-				mutex_unlock(&s1->self_group.mutex);
++	snd_pcm_group_for_each_entry(s, substream) {
++		if (!stream_lock) {
++			snd_pcm_buffer_access_unlock(s->runtime);
++		} else if (s != substream) {
++			if (s->pcm->nonatomic)
++				mutex_unlock(&s->self_group.mutex);
+ 			else
+-				spin_unlock(&s1->self_group.lock);
++				spin_unlock(&s->self_group.lock);
+ 		}
+-		if (s1 == s)	/* end */
++		if (s == last)	/* end */
+ 			break;
+ 	}
+ 	return res;
+@@ -1425,13 +1444,13 @@ static int snd_pcm_action_nonatomic(const struct action_ops *ops,
  
  	/* Guarantee the group members won't change during non-atomic action */
--	down_read(&snd_pcm_link_rwsem);
-+	guard(rwsem_read)(&snd_pcm_link_rwsem);
+ 	guard(rwsem_read)(&snd_pcm_link_rwsem);
++	if (snd_pcm_stream_linked(substream))
++		return snd_pcm_action_group(ops, substream, state, false);
++
  	res = snd_pcm_buffer_access_lock(substream->runtime);
  	if (res < 0)
--		goto unlock;
-+		return res;
- 	if (snd_pcm_stream_linked(substream))
- 		res = snd_pcm_action_group(ops, substream, state, false);
- 	else
- 		res = snd_pcm_action_single(ops, substream, state);
+ 		return res;
+-	if (snd_pcm_stream_linked(substream))
+-		res = snd_pcm_action_group(ops, substream, state, false);
+-	else
+-		res = snd_pcm_action_single(ops, substream, state);
++	res = snd_pcm_action_single(ops, substream, state);
  	snd_pcm_buffer_access_unlock(substream->runtime);
-- unlock:
--	up_read(&snd_pcm_link_rwsem);
  	return res;
  }
- 
-@@ -2289,7 +2287,6 @@ static bool is_pcm_file(struct file *file)
-  */
- static int snd_pcm_link(struct snd_pcm_substream *substream, int fd)
- {
--	int res = 0;
- 	struct snd_pcm_file *pcm_file;
- 	struct snd_pcm_substream *substream1;
- 	struct snd_pcm_group *group __free(kfree) = NULL;
-@@ -2311,20 +2308,15 @@ static int snd_pcm_link(struct snd_pcm_substream *substream, int fd)
- 	group = kzalloc(sizeof(*group), GFP_KERNEL);
- 	if (!group)
- 		return -ENOMEM;
--
- 	snd_pcm_group_init(group);
- 
--	down_write(&snd_pcm_link_rwsem);
-+	guard(rwsem_write)(&snd_pcm_link_rwsem);
- 	if (substream->runtime->state == SNDRV_PCM_STATE_OPEN ||
- 	    substream->runtime->state != substream1->runtime->state ||
--	    substream->pcm->nonatomic != substream1->pcm->nonatomic) {
--		res = -EBADFD;
--		goto _end;
--	}
--	if (snd_pcm_stream_linked(substream1)) {
--		res = -EALREADY;
--		goto _end;
--	}
-+	    substream->pcm->nonatomic != substream1->pcm->nonatomic)
-+		return -EBADFD;
-+	if (snd_pcm_stream_linked(substream1))
-+		return -EALREADY;
- 
- 	snd_pcm_stream_lock_irq(substream);
- 	if (!snd_pcm_stream_linked(substream)) {
-@@ -2340,9 +2332,7 @@ static int snd_pcm_link(struct snd_pcm_substream *substream, int fd)
- 	refcount_inc(&target_group->refs);
- 	snd_pcm_stream_unlock(substream1);
- 	snd_pcm_group_unlock_irq(target_group, nonatomic);
-- _end:
--	up_write(&snd_pcm_link_rwsem);
--	return res;
-+	return 0;
- }
- 
- static void relink_to_local(struct snd_pcm_substream *substream)
-@@ -2358,14 +2348,11 @@ static int snd_pcm_unlink(struct snd_pcm_substream *substream)
- 	struct snd_pcm_group *group;
- 	bool nonatomic = substream->pcm->nonatomic;
- 	bool do_free = false;
--	int res = 0;
- 
--	down_write(&snd_pcm_link_rwsem);
-+	guard(rwsem_write)(&snd_pcm_link_rwsem);
- 
--	if (!snd_pcm_stream_linked(substream)) {
--		res = -EALREADY;
--		goto _end;
--	}
-+	if (!snd_pcm_stream_linked(substream))
-+		return -EALREADY;
- 
- 	group = substream->group;
- 	snd_pcm_group_lock_irq(group, nonatomic);
-@@ -2390,10 +2377,7 @@ static int snd_pcm_unlink(struct snd_pcm_substream *substream)
- 	snd_pcm_group_unlock_irq(group, nonatomic);
- 	if (do_free)
- 		kfree(group);
--
--       _end:
--	up_write(&snd_pcm_link_rwsem);
--	return res;
-+	return 0;
- }
- 
- /*
-@@ -2960,10 +2944,10 @@ static int snd_pcm_release(struct inode *inode, struct file *file)
- 	/* block until the device gets woken up as it may touch the hardware */
- 	snd_power_wait(pcm->card);
- 
--	mutex_lock(&pcm->open_mutex);
--	snd_pcm_release_substream(substream);
--	kfree(pcm_file);
--	mutex_unlock(&pcm->open_mutex);
-+	scoped_guard(mutex, &pcm->open_mutex) {
-+		snd_pcm_release_substream(substream);
-+		kfree(pcm_file);
-+	}
- 	wake_up(&pcm->open_wait);
- 	module_put(pcm->card->module);
- 	snd_card_file_remove(pcm->card, file);
 -- 
 2.53.0
 
