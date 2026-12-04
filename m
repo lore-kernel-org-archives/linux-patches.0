@@ -1,50 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388329;
-	b=k8kIKz1ej/2rsaBnveth5KWeTVttI+C8yvltbGv2P6suBugqF6c7yTB0JlTDQsEQN7Cn
-	 xChClJ7qiuGpX1tc+lH4cTuV4l+ZxmUCf694Nvk9aBZiTx+RlvN3ao3xHX+2IPkKyAtDs
-	 Ztfm/BEscg1AD7oQ3Z7JmOkLXjEGKKpLO9vAMbkzuug/KBJ2eDrVZXlATL/8FGKj4ULKJ
-	 cmqxDh/H/42hcWk0qf6FDfguG6nssloiEqxSaaASpqAtCydV/9bHPHT+ihKx/wkviN0c+
-	 sdRcNyyveHOg4tjx9BRbnhWPkgYdVrOamsOecx2PMV3gYL3VsrRt/mW//xicRiSFkLw==
+	t=1796388332;
+	b=oYfM1mcVitgZpvQETvsC6jTOLQzlK05OjsgpmlPvwzBv0I9ORDHXqCUvJKlojU+uVLa5
+	 hGpiLoEHbPNf1Gm/IiGVik6C1NRnYYqb3A7wsecHSBNPdZDcj5ybybniW4kojaR7Wd6EL
+	 gsLa0t5StNawZQhBn9lLpD5eYZMvyNdPmdQ/5Aq8pKG4aapD7I6IQQGZi1u1kENPrhpYx
+	 YTks5iFHdZqRrvLoVI3rievQrIxRYEEK+ncOMMrlrpvTjtzb1SmMOJp1ker5CRqLgL9wc
+	 5RkVhz2rr5BXmYSI+ATPaby0KfLPPFLQZXLL70pxaCxxWmHpv+3Bgi2BPXCuDebF3jg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388329;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388332;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=KbBSJgdbdLJR/8smmiD7eJefWx5Reu/0ydxSLSo9AkU=;
-	b=FchucWmmU9neiv1Ed/QgNeuEV3NAak7ZgZi1RUZvJFX3Q7150dKNsHreb2l7WdUUzx7S
-	 JyDWutkgbxRhq83Nm5y3bwsWsIqAFQKfiWI/CBpPKn183lKOeBAizURuoQuFkhaUTeern
-	 nt9RyE0Y892PawY/EKPbqItblzdyx1YiazSfDZuvZaGS/2VrIqMlqSggRX3y9dtweEKat
-	 4OAvn5xVMUfG2LZZ6k2jKUS9DYpszFrc9as3GUVc+NmFNVSShlB5H+gjHmquiR3VBHuT4
-	 QWOoQ/oOdyVvG+LNfRUjJrRsamOUifvNHP2V7GigPwmsOxgmt3Ua2akrOkuo+EHn/5w==
+	bh=RBRTwjxGztPQ3w3kVE2voZep/O6N5lFTluSdaWxW6rI=;
+	b=5YWP0ZBGJzGUHSss9TOTF1GO08lyAzmD6DWXmU/Wa11XojL+EkD/dAbNZ1TGIsG9j14E
+	 I0MO7jLr45mRXwanQliWWwyFFwbpTHfmT2/pLd2SisTHYZAoiUHWMjPe7WXykfjVEHO/7
+	 HYjji/QxVjyBf1Wsg2+fVp0jamH0LaDxAxHqTKdbJtyXrrlrg1ytlV4uf4/4rb2bujti4
+	 bPxOapGM1XS+aBEoFS585WbY5qEsjAfPeMPy8msshmkuzvmFPfXYs1YsuXpNYXm6+crgz
+	 Xg9iEycFdPf4es0Nmh5zS2UkAblX5Y7EKligOlMT/ECTQD23b+tulhrK7VX706gIAfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pUFY0xTw;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JrCMrKH3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E431A606A322;
-	Fri,  4 Dec 2026 12:45:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F1AC606A322;
+	Fri,  4 Dec 2026 12:45:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pUFY0xTw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54EE01F00897;
-	Fri,  4 Dec 2026 12:45:28 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JrCMrKH3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21B261F00897;
+	Fri,  4 Dec 2026 12:45:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388328;
-	bh=KbBSJgdbdLJR/8smmiD7eJefWx5Reu/0ydxSLSo9AkU=;
+	s=korg; t=1796388331;
+	bh=RBRTwjxGztPQ3w3kVE2voZep/O6N5lFTluSdaWxW6rI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=pUFY0xTwrFdEocXgA0MOF20aOZ2aOnl7P3t0/laaQZBXN0rgLmbSF6DXPdHceU4Q0
-	 7XoZMn75ktFTRaW14GKUlIfbt6yHLcGWxVsZAbQWnCEeneGcSmRqXzZNMbAQxFbuYl
-	 tR07Esj61ojPMVIV3CtZeiQJtvbuRjjElztP6Ng0=
+	b=JrCMrKH3vyY9muaDN3ov9/7D1bxB3E5nVJbIUjnfNHBZXgnPeoIsSpMa+K/iGTGMv
+	 wOlJ6xbu54PkhwlawJwAbOjkqYzi8x4Nw4zLv6y4nJOnxZcshk5nl/58J9v5/tGGR9
+	 8s/NOVAh1QRWwUzL/Ws3VnxnV7ahRlrYOtrM8Zio=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Josef Schlehofer <pepe.schlehofer@gmail.com>,
 	Mikulas Patocka <mpatocka@redhat.com>
-Subject: [PATCH 6.1 0572/1059] dm-cache: fix ending a cursor that never began
-Date: Fri,  4 Dec 2026 19:01:43 +0900
-Message-ID: <20261204100658.987927687@linuxfoundation.org>
+Subject: [PATCH 6.1 0573/1059] dm-crypt: defer async write submission to write thread
+Date: Fri,  4 Dec 2026 19:01:44 +0900
+Message-ID: <20261204100659.011282002@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -66,35 +67,55 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Mikulas Patocka <mpatocka@redhat.com>
+From: Josef Schlehofer <pepe.schlehofer@gmail.com>
 
-commit 421420758be348cb90715bfaa26e1211a12ff1d0 upstream.
+commit 6fed9e26810f0b466dbcebe35a73d1fd48793ff5 upstream.
 
-If dm_bitset_cursor_begin fails, dm_array_cursor_end(&cmd->hint_cursor)
-is called. However, cmd->hint_cursor was only initialized if the variable
-hints_valid is true. Thus, we must also destroy hint_cursor only if
-hints_valid is true.
+With no_write_workqueue, kcryptd_crypt_write_io_submit() submits the
+bio directly, even when called from kcryptd_async_done(). An async
+cipher may run this callback in softirq or with BH disabled, where
+submit_bio_noacct() must not be called because it can sleep.
 
-Signed-off-by: Mikulas Patocka <mpatocka@redhat.com>
-Assisted-by: Claude:claude-opus-5
+Submit inline only when async is false. Async completions are sent to
+the write thread, as is already done for submit_from_crypt_cpus. Use
+the async flag rather than in_interrupt(), since callback context
+depends on the cipher driver. Sync ciphers still submit inline.
+
+Tested with cryptd in QEMU (x86_64 and arm64) with
+CONFIG_DEBUG_ATOMIC_SLEEP, and on a P2020 running 6.18.55 without it.
+
+In QEMU:
+
+- 4k writes logging "sleeping function called from invalid context":
+  100/100 unpatched, 0/155 patched.
+- nr_requests=4 on a loop device: 0/6 unpatched runs completed,
+  4/4 patched runs completed.
+
+On the P2020, a warning in blk_mq_run_hw_queue() appeared in the
+6th unpatched run and did not appear in 30 patched runs.
+
+Fixes: 39d42fa96ba1 ("dm crypt: add flags to optionally bypass kcryptd workqueues")
 Cc: stable@vger.kernel.org
-Fixes: 629d0a8a1a10 ("dm cache metadata: add "metadata2" feature")
+Signed-off-by: Josef Schlehofer <pepe.schlehofer@gmail.com>
+Signed-off-by: Mikulas Patocka <mpatocka@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/md/dm-cache-metadata.c |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/md/dm-crypt.c |    5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
---- a/drivers/md/dm-cache-metadata.c
-+++ b/drivers/md/dm-cache-metadata.c
-@@ -1450,7 +1450,8 @@ static int __load_mappings(struct dm_cac
- 					   from_cblock(cmd->cache_blocks),
- 					   &cmd->dirty_cursor);
- 		if (r) {
--			dm_array_cursor_end(&cmd->hint_cursor);
-+			if (hints_valid)
-+				dm_array_cursor_end(&cmd->hint_cursor);
- 			dm_array_cursor_end(&cmd->mapping_cursor);
- 			return r;
- 		}
+--- a/drivers/md/dm-crypt.c
++++ b/drivers/md/dm-crypt.c
+@@ -1981,8 +1981,9 @@ static void kcryptd_crypt_write_io_submi
+ 
+ 	clone->bi_iter.bi_sector = cc->start + io->sector;
+ 
+-	if ((likely(!async) && test_bit(DM_CRYPT_NO_OFFLOAD, &cc->flags)) ||
+-	    test_bit(DM_CRYPT_NO_WRITE_WORKQUEUE, &cc->flags)) {
++	if (likely(!async) &&
++	    (test_bit(DM_CRYPT_NO_OFFLOAD, &cc->flags) ||
++	     test_bit(DM_CRYPT_NO_WRITE_WORKQUEUE, &cc->flags))) {
+ 		dm_submit_bio_remap(io->base_bio, clone);
+ 		return;
+ 	}
 
 
