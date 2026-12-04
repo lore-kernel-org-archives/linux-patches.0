@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386052;
-	b=GOBWYKEhk1gSqtApuEuTRnRSsXoD45+SHD9pjCEdC12wDR7642IAzQDk430zY/oUN5mG
-	 stbZvhjhQXfrITEG6qazb33Yaw5Fd9l0aJteCDGrkU/7IQCe2jEWu/JrtlUGrs6E7dCUf
-	 t8lo9DHlxjYBQDDkxh/DQOymjVQQ8ros79SCpDnAa9PVLjf0XKBORMnsr8MwCnTmWtltR
-	 DdFwaZXwcecjsjxPxmcvgSY9oYEXlcYBSZQk991CgDkWGNoy3jd0YqaJmFUBHIbb/BzRB
-	 K4uDcdxzSn1g6f9Z3CnjQtN9NyGuk4xKWNf5nppwtlVk0WtyDdgPBby3UcApN6CWyMg==
+	t=1796386054;
+	b=kBTuSIXSMutNn1JUJnpNV4igAKQ3MCl05vLUgWoPZLRLRXhup36wBUTff3GLof8R/A74
+	 XXdoNSU+AzW5CvF8MtAI5gQoTsJrU8v/Nam8EGamOktsGe3aXufDwLZlgmpS4Qk9TYLUl
+	 qRRdctDDV8XBtOnhpnBLLM9Pk5FR408DkohJkLggLzVmKs4rs7cO0sL1GwmsC2zHXybRP
+	 IU6q1/YaawNqJ9Yfgtg0Urh6tuJ2MwQZfG1JCOyKFWRGCrgVurgsDOkkVQvO3akXQyPNB
+	 UwwQwAsn0he+a7LQmb+oWQsEMHpeWdIBdCJ7oAwJ46T2InOy/VIqbGniMpvTz3UAcOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386052;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386054;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=8kXlyG5GqvhOmx2PS73n/jwrpRmN3/MzmalsE1lD6q8=;
-	b=1dQ8rh/eIZLxcSJkKZcDiYvtOS4fN2j9cVdwJnwsuf9I6dbhoc58kRsnH2uR0sA6xuOT
-	 oFmB58VvdVYYb5fojhfnnGQWJFcdvPeAX/5sLBqPD4XhHM4m7nHrbimxk0Y/PwpP8LtIZ
-	 XalAeIthun4UJyVwJra1VCNFZ1ICohwEAdCEBVoy5jFMH+sKmDg1EMjsp9rlIx/jXJzs5
-	 4hR7jlHiNT5ZOAlyopc4ovcNkF2d2EBbS3yapU0xt2TYz70tzS80tnKJF4WimhixZJx2h
-	 aHLZDgisGrIKzCEfPt00mCdG3sCLqWeTT0X4+rOFZiPcErKbr0BFrrZy61Dyw4nVIyg==
+	bh=ivXy0MgqnngdJnnUVuR6gKw6wV60YjMwaYeqEAJ5FdE=;
+	b=JRkK0LKusuUn655zy87XieS2XFn7/MleVTYoKlbu/h5Zednlkc59tejhi/aovQA0m5kn
+	 2ZS+ffaB9AOvxd9KzKl3K4gN2E7+zfN218nOpbqFKcjJ205TkK0MYkx2Qsq6jT/fq/6ux
+	 YlCHxDTJwQ2U3j1lawz+Rbf9Gd4cHbAeg8FytWh7aGYUGIeAn4clNIh2P2rYxmB5abt3C
+	 MiM15TAsNZtu5qDzSuwMY1BCdEkX4JyP+pF04wRbUDqjdqbiKBw9PfNu+2BtVTig3QPu+
+	 dA+agN2bpzUUuAur3BvpKGLRjCVLIJKzHIQ/9107Iy/thhvR972tbvkVF+vJ2GK3TeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AremfbaU;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=d4lrmPHn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DFF9606A322;
-	Fri,  4 Dec 2026 12:07:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFE43606A32C;
+	Fri,  4 Dec 2026 12:07:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AremfbaU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB5FC1F000CE;
-	Fri,  4 Dec 2026 12:07:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=d4lrmPHn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B3081F000C2;
+	Fri,  4 Dec 2026 12:07:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386052;
-	bh=8kXlyG5GqvhOmx2PS73n/jwrpRmN3/MzmalsE1lD6q8=;
+	s=korg; t=1796386054;
+	bh=ivXy0MgqnngdJnnUVuR6gKw6wV60YjMwaYeqEAJ5FdE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AremfbaUG+pXOU3Xq+9LShC4mDM2e51QCK3JJ3/brOrDqp3jxO5Qc5ievmPApAu1u
-	 Ee0dDnkXlMoRFpN1roC81vPD+qjmAPu1uhWuzU7nRn8Vdw28MCmd38QP/UoxA83QwO
-	 bbeGPpjOZbRSo20uK9wimUS84MspKpCOe8k6XM4s=
+	b=d4lrmPHn1tgK6O+xjMCiqiFzoZtuAFR6Q5aAJUhHLE1Tru/UITyscX1NK7d6vYLWH
+	 zKGBSxXvjawzHC9JAW0/asHHJmqj5hwUNUS1qIESayH9Mq+u0kPQGj0jnen61W90dD
+	 wElwozzvOvdJ8nBeYUaLr5CG3UMUGpnrWLBt8/sQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Dan Carpenter <dan.carpenter@linaro.org>,
-	Bharath SM <bharathsm@microsoft.com>,
-	Steve French <stfrench@microsoft.com>,
+	AutonomousCodeSecurity@microsoft.com,
+	Allison Henderson <achender@kernel.org>,
+	"Cen Zhang (Microsoft)" <blbllhy@gmail.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0804/1167] smb/client: Prevent error pointer dereference
-Date: Fri,  4 Dec 2026 19:03:51 +0900
-Message-ID: <20261204100723.067386866@linuxfoundation.org>
+Subject: [PATCH 6.6 0766/1167] rds: tcp: unregister sysctl before tearing down listen socket
+Date: Fri,  4 Dec 2026 19:03:13 +0900
+Message-ID: <20261204100722.037622647@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,47 +70,62 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Dan Carpenter <dan.carpenter@linaro.org>
+From: Cen Zhang (Microsoft) <blbllhy@gmail.com>
 
-[ Upstream commit 7a2158b73c36903e8822dae5442c27d6d0e1014b ]
+[ Upstream commit 167e54c703ccd4fa028feb568b0d1002020cff86 ]
 
-The cifs_sb_tlink() function can return error pointers, but this code
-dereferences it before checking for error pointers.  Re-order the code
-to fix that.
+rds_tcp_exit_net() frees the per-netns RDS TCP listen socket via
+rds_tcp_kill_sock() before unregistering the per-netns sysctl table.  Since
+rds_tcp_skbuf_handler() derives the netns from
+rtn->rds_tcp_listen_sock->sk, a concurrent sysctl write can race with
+netns teardown and dereference the freed socket/sk.
 
-Fixes: 0f9b6b045bb2 ("fs/smb/client: implement chmod() for SMB3 POSIX Extensions")
-Signed-off-by: Dan Carpenter <dan.carpenter@linaro.org>
-Reviewed-by: Bharath SM <bharathsm@microsoft.com>
-Signed-off-by: Steve French <stfrench@microsoft.com>
-Stable-dep-of: ffb59029c0d5 ("smb: client: validate descriptor headers before query result allocation")
+KASAN reports the race as:
+
+  BUG: KASAN: slab-use-after-free in rds_tcp_skbuf_handler+0x2aa/0x2e0
+  rds_tcp_skbuf_handler              net/rds/tcp.c:721
+  proc_sys_call_handler              fs/proc/proc_sysctl.c
+  vfs_write                          fs/read_write.c
+  __x64_sys_pwrite64                 fs/read_write.c
+
+Fix this by unregistering the RDS TCP sysctl table before calling
+rds_tcp_kill_sock().  unregister_net_sysctl_table() prevents new sysctl
+handlers from starting and waits for in-flight handlers to finish, so
+the listen socket can then be released safely. The fix was tested
+against the linked reproducer.
+
+Fixes: 7f5611cbc487 ("rds: sysctl: rds_tcp_{rcv,snd}buf: avoid using current->nsproxy")
+Reported-by: AutonomousCodeSecurity@microsoft.com
+Link: https://lore.kernel.org/all/20260719203718.9680-1-blbllhy@gmail.com
+Reviewed-by: Allison Henderson <achender@kernel.org>
+Signed-off-by: Cen Zhang (Microsoft) <blbllhy@gmail.com>
+Link: https://patch.msgid.link/20260719210357.10179-1-blbllhy@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/smb/client/cifsacl.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ net/rds/tcp.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/fs/smb/client/cifsacl.c b/fs/smb/client/cifsacl.c
-index bcbc963fe47a2..f88f76ea09f67 100644
---- a/fs/smb/client/cifsacl.c
-+++ b/fs/smb/client/cifsacl.c
-@@ -1730,14 +1730,16 @@ id_mode_to_cifs_acl(struct inode *inode, const char *path, __u64 *pnmode,
- 	struct smb_ntsd *pntsd = NULL; /* acl obtained from server */
- 	struct smb_ntsd *pnntsd = NULL; /* modified acl to be sent to server */
- 	struct cifs_sb_info *cifs_sb = CIFS_SB(inode->i_sb);
--	struct tcon_link *tlink = cifs_sb_tlink(cifs_sb);
-+	struct tcon_link *tlink;
- 	struct smb_version_operations *ops;
- 	bool mode_from_sid, id_from_sid;
--	bool posix = tlink_tcon(tlink)->posix_extensions;
- 	const u32 info = 0;
-+	bool posix;
+diff --git a/net/rds/tcp.c b/net/rds/tcp.c
+index 80d0e4c5b6aaf..76cdea73a9068 100644
+--- a/net/rds/tcp.c
++++ b/net/rds/tcp.c
+@@ -711,13 +711,13 @@ static void __net_exit rds_tcp_exit_net(struct net *net)
+ {
+ 	struct rds_tcp_net *rtn = net_generic(net, rds_tcp_netid);
  
-+	tlink = cifs_sb_tlink(cifs_sb);
- 	if (IS_ERR(tlink))
- 		return PTR_ERR(tlink);
-+	posix = tlink_tcon(tlink)->posix_extensions;
+-	rds_tcp_kill_sock(net);
+-
+ 	if (rtn->rds_tcp_sysctl)
+ 		unregister_net_sysctl_table(rtn->rds_tcp_sysctl);
  
- 	ops = tlink_tcon(tlink)->ses->server->ops;
+ 	if (net != &init_net)
+ 		kfree(rtn->ctl_table);
++
++	rds_tcp_kill_sock(net);
+ }
  
+ static struct pernet_operations rds_tcp_net_ops = {
 -- 
 2.53.0
 
