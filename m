@@ -1,55 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383195;
-	b=icP/foxBaGwfjLkyF40aif/j73eIDFjv1tlyTybrpQOS+VS3j46WWmJPCsUwRlpmNpQl
-	 ejC4ZZleWsTatKslkLyXk7NauYFNGCtbtIaODFH3ijm45+747pKnx8oQwl+0bUH+zRv47
-	 Yo20b9n0YDwrVUFYzEYFA9/L8rcw61L82pnIZigjSJGrV5BlVNtHXg7DEhSmS7RlNOeY5
-	 CNE7Oxu5iIcfCKb1H4k3qEehpQHLbXOntMMmlhB6BV7jqmL3DqiuEp76JZboH4L5eyDHQ
-	 mJ+roROKG5wq+CAQtAyk9MD5BScgjqMklXygDctfaAVOlCeihtDVf6TCcbRYtZRdVxA==
+	t=1796383197;
+	b=c4HE/GSgDEbkHFIZ3P2vZBedaSKp8FGnUKukwLNhR2QoXZMgM7/+TDy01aGK1v/33elR
+	 AlaOAlKGbmiPGF2+hSjBOg4EkT6e5EYXypM6Ryqs5voA0totwF6aZeb9S/3N23KvI3Vh+
+	 rYNOBQuBh3lI3D0h5ah8zYQqafRHXbKYL/ysPNKN7ALYtQTk1i4VB8SVXwt8a2wDLOUTL
+	 r9OdseeHkmidf305QUe9kZhniIsPdXUTYFoYv6pqK/rquKfekQSKPWSrqcWL7rn4WR1/9
+	 HC+SNH7kI9Ym9iOkaf9nfnAq9VH/hX6YhqegWb/TQcDCZuv4LOI7/JNQWPA4XH+mzBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383195;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383197;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=gfax1HPIKcw9+swBaQfdS7JI3P92oXJz7YuWbn27pxE=;
-	b=g7nTmjzYkpNhpeP3YDgBMq/2c6DNXgmN9M52QSofHbsmcmaRdtyq3SwCoRCgmau1Q3p3
-	 tO4n+WqGdwEF11T5OXSZpYZyfoJ4dtBxjGfpNBbqKoR2c7eNCzyStpHXU+W2sE7EBWJ3w
-	 3df3MyveOT8YAPHikxci0sqo5qvuvhhqRPXjhSDgEno9wNQhAv8pEnYqxZAF00JVRuyPU
-	 fcem0g6PON3M9IgmYFrce54ykHRxPFGaTZ4lV4VhhstASFQM/P04rIk1LLVIjxZ0PhW8S
-	 UiFvgt4LfiEc26M1eNkmW4P28GNVPT+67/ZoaBbauX46LXLVXlsLWB3pnTtHlaIWNqw==
+	bh=Ih7G80+SZO1SzIyzJmLnHJP//gxKjLUiMt9bRiuBKOo=;
+	b=dcySZDUQwGPxXiS6j4hlDycvbZsKUvipmFOpvndGfqtmhnFodKSg0spURgK4hVEw5SmY
+	 hz4Qtutt0t/XiqLaved0E67muaRM745r2kn2Gg3sUHFYimDlUYF1ZCKXeYjR+eZLy5yr7
+	 ppcGzZBu5gqj7AjSQudA1g4/R7fPWnKyY6YUfhWU36xpuEMqC6zj9fbPRrsPCtS1enQ+t
+	 DQxONoX1dYpl8BFKWCKaLL+MEBBBk96h2CrNE4ugdPKNwTRHWRvvcZgst/3iVDYXklV64
+	 6eyTc4LJbsboVksN3G/gTY7ARy4YGOtQtm//zNVbgOBqxFZAzWT72Yvo4bEH/GwPZ1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="aV/nPVbH";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TZRsoA8F;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA779606A32C;
-	Fri,  4 Dec 2026 11:19:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 799D6606A32C;
+	Fri,  4 Dec 2026 11:19:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aV/nPVbH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64D421F000C2;
-	Fri,  4 Dec 2026 11:19:54 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TZRsoA8F
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B48FF1F000C2;
+	Fri,  4 Dec 2026 11:19:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383194;
-	bh=gfax1HPIKcw9+swBaQfdS7JI3P92oXJz7YuWbn27pxE=;
+	s=korg; t=1796383197;
+	bh=Ih7G80+SZO1SzIyzJmLnHJP//gxKjLUiMt9bRiuBKOo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aV/nPVbH0y3bZbpPsrx6M32WRyrhYNHQWhhlj44M9FU+Ai9TG6gHE6nlm9Vkfv13U
-	 F5AbTfS3NYYQgPdb6lBBHav0K6GGMhjVulF9cEN3rFMV7Z98d6i+roEFnnuOcP2RH+
-	 9gtrhjbLvtrJWLBboWFzuySH1UL12ccQQeApYBmk=
+	b=TZRsoA8FEYCgYJjwGuPN6673IELASgaaFHehrFK5oRDG5q1RfALFI3kA2Af/FRJZl
+	 sO/ZL09Gohh3M9vRPwUtV54NTtHhUX7Woq5OgXffS0fjxowyP1U3ZUZBu0w77IcvsZ
+	 Hiz1R4zhfgqj+mmPyvIKr+JnqtN25JTiFPGH1q84=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable <stable@kernel.org>,
-	Francesco Orro <ncesco@interstellar.eu>,
-	Ihor Urazov <z0rc3r@gmail.com>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Huang Wei <huangwei@kylinos.cn>,
+	Sean Anderson <sean.anderson@linux.dev>,
+	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 121/555] usb: typec: ucsi: acpi: Assume UCSI 1.0 on HP ZBook 8 G2i 14
-Date: Fri,  4 Dec 2026 19:02:44 +0900
-Message-ID: <20261204100612.473320900@linuxfoundation.org>
+Subject: [PATCH 6.12 122/555] usb: dwc3: Always deassert xilinx resets
+Date: Fri,  4 Dec 2026 19:02:45 +0900
+Message-ID: <20261204100612.502094935@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -71,118 +68,127 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ihor Urazov <z0rc3r@gmail.com>
+From: Sean Anderson <sean.anderson@linux.dev>
 
-[ Upstream commit 3ee1e1c3fca6fb5d0abbe0fc91539951ffa60aa7 ]
+[ Upstream commit ec06c8039d396a1b558cc138f5c5aba17698e175 ]
 
-The HP ZBook 8 G2i 14 (board 8ED9) exposes a working UCSI ACPI PPM, but
-its UCSI VERSION field reads zero until the first command completes.
-ucsi_register() rejects a zero version with -ENODEV, so no Type-C ports
-are registered.
+If we don't have a usb3 phy we don't need to assert the core resets.
+Deassert them even if we didn't assert them to support booting when the
+bootloader never released the core from reset.
 
-The firmware's _DSM READ function (2) is a stub. The mailbox VERSION
-field is written only by the EC response handler, after a command
-completes, after which it reads 0x0100 (UCSI 1.0). The mailbox is
-48 bytes with 16-byte MESSAGE_IN/MESSAGE_OUT fields, the UCSI 1.x
-layout, and _DSM function 5 is not implemented.
-
-Add a DMI-specific read_version for this board that substitutes the
-version the firmware itself reports, UCSI 1.0, only when VERSION reads
-zero. A non-zero firmware version is used as is.
-
-The same firmware defect on the HP ZBook Fury G1i 16 was discussed in
-"[RFC PATCH] usb: typec: ucsi: acpi: bootstrap PPM on HP systems with
-empty _DSM func 2" [1]. The defect was reported to HP as case
-5166176673.
-
-Tested on an HP ZBook 8 G2i 14 with BIOS Y70 01.02.08, from a fresh
-boot where VERSION reads zero: three connectors register, the PD
-contract and alternate modes of a Thunderbolt dock are reported, and
-its DisplayPort output stays up across the PPM reset in ucsi_init().
-Dock unplug/replug and s2idle suspend/resume update the connector
-state without errors.
-
-Link: https://lore.kernel.org/linux-usb/f3M_fpjtt8FxDqGKcA84vqXmRbKzCBfpCrIK4-jCWvIscER51zkD8qD8FYpz75qZw51rMDRSkUyYlrBvLvdM8CGRY2l8TFVvr4MC1LdTzbc=@interstellar.eu/ [1]
-Fixes: c1b0bc2dabfa ("usb: typec: Add support for UCSI interface")
-Cc: stable <stable@kernel.org>
-Cc: Francesco Orro <ncesco@interstellar.eu>
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Ihor Urazov <z0rc3r@gmail.com>
-Reviewed-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-Reviewed-by: Huang Wei <huangwei@kylinos.cn>
-Link: https://patch.msgid.link/20261026-ucsi-hp-zbook-8-g2i-v1-1-91002e9ef073@gmail.com
+Signed-off-by: Sean Anderson <sean.anderson@linux.dev>
+Acked-by: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
+Link: https://patch.msgid.link/20260106171018.501612-1-sean.anderson@linux.dev
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-[ sashal: Dropped the .write_message_out line from ucsi_hp_ops because the older ops struct lacks that member, added the missing UCSI_VERSION_1_0 define to ucsi.h, and adjusted the insertion context. ]
+Stable-dep-of: f33f0dd2eb01 ("usb: dwc3: xilinx: re-assert resets on ZynqMP init error paths")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/usb/typec/ucsi/ucsi.h      |  1 +
- drivers/usb/typec/ucsi/ucsi_acpi.c | 34 ++++++++++++++++++++++++++++++
- 2 files changed, 35 insertions(+)
+ drivers/usb/dwc3/dwc3-xilinx.c | 71 ++++++++++++++++------------------
+ 1 file changed, 34 insertions(+), 37 deletions(-)
 
-diff --git a/drivers/usb/typec/ucsi/ucsi.h b/drivers/usb/typec/ucsi/ucsi.h
-index 120e5a5703854..d2489d64f0ad8 100644
---- a/drivers/usb/typec/ucsi/ucsi.h
-+++ b/drivers/usb/typec/ucsi/ucsi.h
-@@ -29,6 +29,7 @@ struct dentry;
- #define UCSIv2_MESSAGE_OUT		272
+diff --git a/drivers/usb/dwc3/dwc3-xilinx.c b/drivers/usb/dwc3/dwc3-xilinx.c
+index 96ff5789f7f45..135fa9d3c747a 100644
+--- a/drivers/usb/dwc3/dwc3-xilinx.c
++++ b/drivers/usb/dwc3/dwc3-xilinx.c
+@@ -112,21 +112,6 @@ static int dwc3_xlnx_init_zynqmp(struct dwc3_xlnx *priv_data)
+ 		goto err;
+ 	}
  
- /* UCSI versions */
-+#define UCSI_VERSION_1_0	0x0100
- #define UCSI_VERSION_1_1	0x0110
- #define UCSI_VERSION_1_2	0x0120
- #define UCSI_VERSION_2_0	0x0200
-diff --git a/drivers/usb/typec/ucsi/ucsi_acpi.c b/drivers/usb/typec/ucsi/ucsi_acpi.c
-index 8c6793361b004..399a55c7d524e 100644
---- a/drivers/usb/typec/ucsi/ucsi_acpi.c
-+++ b/drivers/usb/typec/ucsi/ucsi_acpi.c
-@@ -131,6 +131,33 @@ static const struct ucsi_operations ucsi_acer_ops = {
- 	.async_control = ucsi_acpi_async_control
- };
+-	/*
+-	 * The following core resets are not required unless a USB3 PHY
+-	 * is used, and the subsequent register settings are not required
+-	 * unless a core reset is performed (they should be set properly
+-	 * by the first-stage boot loader, but may be reverted by a core
+-	 * reset). They may also break the configuration if USB3 is actually
+-	 * in use but the usb3-phy entry is missing from the device tree.
+-	 * Therefore, skip these operations in this case.
+-	 */
+-	if (!priv_data->usb3_phy) {
+-		/* Deselect the PIPE Clock Select bit in FPD PIPE Clock register */
+-		writel(PIPE_CLK_DESELECT, priv_data->regs + XLNX_USB_FPD_PIPE_CLK);
+-		goto skip_usb3_phy;
+-	}
+-
+ 	crst = devm_reset_control_get_exclusive(dev, "usb_crst");
+ 	if (IS_ERR(crst)) {
+ 		ret = PTR_ERR(crst);
+@@ -151,22 +136,31 @@ static int dwc3_xlnx_init_zynqmp(struct dwc3_xlnx *priv_data)
+ 		goto err;
+ 	}
  
-+static int ucsi_hp_read_version(struct ucsi *ucsi, u16 *version)
-+{
-+	struct ucsi_acpi *ua = ucsi_get_drvdata(ucsi);
-+	int ret;
+-	ret = reset_control_assert(crst);
+-	if (ret < 0) {
+-		dev_err(dev, "Failed to assert core reset\n");
+-		goto err;
+-	}
+-
+-	ret = reset_control_assert(hibrst);
+-	if (ret < 0) {
+-		dev_err(dev, "Failed to assert hibernation reset\n");
+-		goto err;
+-	}
+-
+-	ret = reset_control_assert(apbrst);
+-	if (ret < 0) {
+-		dev_err(dev, "Failed to assert APB reset\n");
+-		goto err;
++	/*
++	 * Asserting the core resets is not required unless a USB3 PHY is used.
++	 * They may also break the configuration if USB3 is actually in use but
++	 * the usb3-phy entry is missing from the device tree. Therefore, skip
++	 * a full reset cycle and just deassert the resets if the phy is
++	 * absent.
++	 */
++	if (priv_data->usb3_phy) {
++		ret = reset_control_assert(crst);
++		if (ret < 0) {
++			dev_err(dev, "Failed to assert core reset\n");
++			goto err;
++		}
 +
-+	ret = ucsi_acpi_read_version(ucsi, version);
-+	if (ret)
-+		return ret;
++		ret = reset_control_assert(hibrst);
++		if (ret < 0) {
++			dev_err(dev, "Failed to assert hibernation reset\n");
++			goto err;
++		}
 +
-+	/* Firmware fills in VERSION (1.0) only after the first command completes */
-+	if (!*version) {
-+		dev_warn(ua->dev, "UCSI version is zero, assuming 1.0\n");
-+		*version = UCSI_VERSION_1_0;
++		ret = reset_control_assert(apbrst);
++		if (ret < 0) {
++			dev_err(dev, "Failed to assert APB reset\n");
++			goto err;
++		}
+ 	}
+ 
+ 	ret = phy_init(priv_data->usb3_phy);
+@@ -179,11 +173,15 @@ static int dwc3_xlnx_init_zynqmp(struct dwc3_xlnx *priv_data)
+ 		goto err_phy_exit;
+ 	}
+ 
+-	/* Set PIPE Power Present signal in FPD Power Present Register*/
+-	writel(FPD_POWER_PRSNT_OPTION, priv_data->regs + XLNX_USB_FPD_POWER_PRSNT);
+-
+-	/* Set the PIPE Clock Select bit in FPD PIPE Clock register */
+-	writel(PIPE_CLK_SELECT, priv_data->regs + XLNX_USB_FPD_PIPE_CLK);
++	if (priv_data->usb3_phy) {
++		/* Set PIPE Power Present signal in FPD Power Present Register*/
++		writel(FPD_POWER_PRSNT_OPTION, priv_data->regs + XLNX_USB_FPD_POWER_PRSNT);
++		/* Set the PIPE Clock Select bit in FPD PIPE Clock register */
++		writel(PIPE_CLK_SELECT, priv_data->regs + XLNX_USB_FPD_PIPE_CLK);
++	} else {
++		/* Deselect the PIPE Clock Select bit in FPD PIPE Clock register */
++		writel(PIPE_CLK_DESELECT, priv_data->regs + XLNX_USB_FPD_PIPE_CLK);
 +	}
-+
-+	return 0;
-+}
-+
-+static const struct ucsi_operations ucsi_hp_ops = {
-+	.read_version = ucsi_hp_read_version,
-+	.read_cci = ucsi_acpi_read_cci,
-+	.poll_cci = ucsi_acpi_poll_cci,
-+	.read_message_in = ucsi_acpi_read_message_in,
-+	.sync_control = ucsi_sync_control_common,
-+	.async_control = ucsi_acpi_async_control
-+};
-+
- static int ucsi_gram_read_message_in(struct ucsi *ucsi, void *val, size_t val_len)
- {
- 	u16 bogus_change = UCSI_CONSTAT_POWER_LEVEL_CHANGE |
-@@ -191,6 +218,13 @@ static const struct dmi_system_id ucsi_acpi_quirks[] = {
- 		},
- 		.driver_data = (void *)&ucsi_acer_ops,
- 	},
-+	{
-+		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "HP"),
-+			DMI_MATCH(DMI_BOARD_NAME, "8ED9"),
-+		},
-+		.driver_data = (void *)&ucsi_hp_ops,
-+	},
- 	{
- 		.matches = {
- 			DMI_MATCH(DMI_SYS_VENDOR, "LG Electronics"),
+ 
+ 	ret = reset_control_deassert(crst);
+ 	if (ret < 0) {
+@@ -201,7 +199,6 @@ static int dwc3_xlnx_init_zynqmp(struct dwc3_xlnx *priv_data)
+ 	if (ret < 0)
+ 		goto err_phy_exit;
+ 
+-skip_usb3_phy:
+ 	/* ulpi reset via gpio-modepin or gpio-framework driver */
+ 	reset_gpio = devm_gpiod_get_optional(dev, "reset", GPIOD_OUT_HIGH);
+ 	if (IS_ERR(reset_gpio)) {
 -- 
 2.53.0
 
