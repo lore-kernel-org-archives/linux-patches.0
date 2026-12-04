@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383684;
-	b=jEA+uVbcfi9tn+w0WWC6Ry1w28mtiKZ+bwySEacONmbHdVY4tBmISWmoEwGo2CjMrKpb
-	 PbupKoiD1mDTH9f9hVU2PCI+54WMV6ttY1zfeP96lmaAubk9COowFkX9Al31Yyd9lIWbJ
-	 ugFOl7fzarhdKbQaMOkTQ9cpLkC/6JqAQZbr9XdvkJ3TX4L+FrytoxVA0lB8rXkuSmKjk
-	 SVOBXCUgJ9R9oXqqX/shZNbNP2ke/11KKrtnFGge9fo/pDjgtRx68pd58TcJD4USs/PoT
-	 Oy6kkpoQfYBgOrF3kx5oYaVDX0/t+/CJyPubqH6kvse7CEVkV+fTHiwZJz0fThkA+mw==
+	t=1796383686;
+	b=iz0ZVuzq3iVEMNVresPSmkYVgD5D1MHWiIIKpM+JWNrM3LWHqRcIKWDsioLzkspHprdX
+	 0DRBiK++dhTcuAMNIaX9xqiFN7ug/uRio7XeP8jyS89YJZ7h9R87WOSd8UwMMcEjeJ84s
+	 iRdYlLsQ9w0q8qzbpckT1yVHKNmsgCGTH5rHImT2/K1ovwZZ5PZI7bdTgxhVPYdB/vAdz
+	 XtiVP5M8/OlzEoUgpmC/eXRCS3N0T60nEB95SjB9VRlUnK/vjpwOqkSczCMubqGFzp/xV
+	 +9A5yNUmM86KHIulYJszxccu5iNp2FfiLET/L4mD6L2o+ca0bW91YcGPMYXf8n3jg8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383684;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383686;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=YygnE6hgkHj2JBlJKdmmgv2lnBPGJaXelid0m/HIWrs=;
-	b=YLA/9zGG7+HiI2NkU28rt9LJIJmNlEf0gkzKGvqw1YP5jq185QPxTVAW+zpmO0VRbe/0
-	 1MDAa5rgyxB3YRgK3eziIRM+zSflLQLmPQfFtsYy+ILjI8FjC0SuxDGm+w++a88Y9DMUk
-	 PlgT2zPr+cY+EBUzxFti4ANNrKWhWT7pgRfqipaBN6SBGtiDTR5/IA8Y/qnBylY1EMAyE
-	 H3TSy2EsKFhbShWl685TbW5l/6kpjIxWKVpn8NB2dovDpDj5jWdqp+thYfTSblTrGK5mB
-	 +3tOJ2la/8ggeNO0HE36F4ZCpLrJfRS03MhXo8imeunOl7b9WCwCn1hC1WjT6UC/X3w==
+	bh=uajvyoeIJZ9mFURnE67LbgvHH8dYk+AqqcYlNHxs6c4=;
+	b=QSHHfTutQTlMvrSmGxx0SLyi6Q/MKYRMZkyovRSMFRB8AFKkKlr7rsCWA+DT33/dxFDk
+	 z09zwQioIENDQXX7jg9Z6AfBIHFx/kWYGOFA6XqzU/O5ClKNP26zcG7uuA4g1auXBbG7x
+	 5rUkADfhXTnQWkR+gz3hmjodfHAFkaDC/bpAwFIPFssgVXCyw69dI7ZtG9IQasY/1WQZi
+	 49aKbm1mpro5cSIK51INVp0mvoMOTzC5MpznaSxrInkHapgdN5EkGdWVsxAOlaISkeQcE
+	 e1zj0sq/1guJga01wi15MoSoYy++h5XScS5dHo3IIkQWZSjjJVq61+exW9yYVMsHLUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yhoJJpmK;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Dn8HhjaQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28E72606A322;
-	Fri,  4 Dec 2026 11:28:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19A61606A322;
+	Fri,  4 Dec 2026 11:28:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yhoJJpmK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 493E21F0092C;
-	Fri,  4 Dec 2026 11:28:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Dn8HhjaQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86A2F1F000C2;
+	Fri,  4 Dec 2026 11:28:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383683;
-	bh=YygnE6hgkHj2JBlJKdmmgv2lnBPGJaXelid0m/HIWrs=;
+	s=korg; t=1796383686;
+	bh=uajvyoeIJZ9mFURnE67LbgvHH8dYk+AqqcYlNHxs6c4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=yhoJJpmKCoX70Pcglbz1pGS/lJ6569rOwarLPybRoIjwrdZlMmhn5favr2vAYoecQ
-	 AVjcpLlSFISQ+pMurx6jT+zTsGcGvhQ+iyz9AkZFgF110x8d88qgvTja+umlxXg61N
-	 RY3Ls/q+5v1unGFQBheK0kp3xmo23ROc3hyRdCyM=
+	b=Dn8HhjaQMEBT+Q12BZSxqjfENXhn1QWraZM6Er2GMzSdVMVldKcFD329jQq8Kb0eI
+	 IAbg9rvih6WSGplm8BsLWiSQ0bWHOaYFVq4o9/BI3iU0KZmVADi6Q+qHEM56EpxWeQ
+	 fmuzEET5BJwiFysxfacPW5zfgpj8BYWEfR83WmdY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Antonio Quartulli <antonio@mandelbit.com>,
 	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 286/555] ipv4: fix conntrack defrag forwarding after ip_frag_reinit()
-Date: Fri,  4 Dec 2026 19:05:29 +0900
-Message-ID: <20261204100620.009422942@linuxfoundation.org>
+Subject: [PATCH 6.12 287/555] tun: bound the NAPI receive queue
+Date: Fri,  4 Dec 2026 19:05:30 +0900
+Message-ID: <20261204100620.042971225@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -69,47 +68,177 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
+From: Antonio Quartulli <antonio@mandelbit.com>
 
-[ Upstream commit 3ab5aae0eb60079d17378af5aab0db84ba946e0e ]
+[ Upstream commit cc7fe6e741730fef549e484379281736d32746f0 ]
 
-q.max_size and max_df_size are used by ip_frag_reasm() to set
-IPCB(skb)->frag_max_size and the DF bit of the reassembled packet.
+With IFF_NAPI, tun_get_user() queues every written packet for NAPI on
+an unbounded list. When the poll runs asynchronously (threaded NAPI or
+ksoftirqd) and is slower than the writer, the queue grows until the
+system runs out of memory. An unprivileged user can do this from its own
+user and network namespaces, and the queued skbs are not charged to its
+memcg: in a test VM, a uid 1000 process limited to 128 MB caused a
+global OOM in ~6 seconds. The socket send buffer does not help: tun sets
+it to INT_MAX by default, the build_skb() path is only used while it is
+INT_MAX, and the XDP batch path never checks it.
 
-ip_frag_reinit() reuses the queue for a new datagram but does not
-reset them, so the new datagram inherits them from the old one.
+Drop packets once more than netdev_max_backlog of them are queued, like
+enqueue_to_backlog() does, and count them as rx_dropped; the write still
+reports success, as for a full backlog. The check sits where packets are
+queued for NAPI, in tun_get_user() and in tun_xdp_one() for the batches
+vhost-net passes, so packets consumed by XDP or delivered through
+IFF_NAPI_FRAGS are not affected. A dropped zerocopy skb completes its
+buffer when freed. The check is lockless, so concurrent writers can each
+still add one packet.
 
-On a router with conntrack defrag, if the largest fragment of the old
-datagram had DF set and was larger than the egress MTU, a new datagram
-without DF gets DF set after reassembly and is rejected with
-ICMP_FRAG_NEEDED, even though all its fragments fit.
+The NAPI poll moved the whole queue out, processed up to its budget and
+put the rest back: while it ran, the queue looked empty to writers, so
+with the poll on another CPU the backlog could still grow without limit.
+Take at most budget packets instead: the rest stays on the queue writers
+check.
 
-Reset both fields.
+Dropping also schedules NAPI. vhost-net sends with MSG_MORE while it has
+more packets, and tun_get_user() schedules NAPI only for a packet
+without it or once more than NAPI_POLL_WEIGHT are queued. With a
+netdev_max_backlog below that, the queue fills first and the packet
+without MSG_MORE is dropped too: nothing would schedule NAPI, and the
+queued packets, with zerocopy also their buffers, would wait forever.
 
-Fixes: 5f2d04f1f9b5 ("ipv4: fix path MTU discovery with connection tracking")
-Fixes: d6b915e29f4a ("ip_fragment: don't forward defragmented DF packet")
-Reviewed-by: Eric Dumazet <edumazet@kernel.org>
-Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-Link: https://patch.msgid.link/20261120094700.46500-1-jiayuan.chen@linux.dev
+Reproducer, as an unprivileged user in a new user and network
+namespace, without kernel modifications or fault injection:
+  ip tuntap add t0 mode tun; ip addr add 10.11.0.1/24 dev t0
+  ip link add d0 type dummy; ip addr add 10.20.0.1/24 dev d0
+  ip link set t0 up; ip link set d0 up; sysctl net.ipv4.ip_forward=1
+  install ~500 iptables FORWARD rules, to slow down the poll, and a
+  MASQUERADE rule on d0
+  open t0 with IFF_TUN | IFF_NO_PI | IFF_NAPI
+  echo 1 > /sys/class/net/t0/threaded
+  write() 1400-byte IPv4 packets for 10.20.0.2 in a loop
+
+Found by code inspection while analysing the performance of the tun
+write path. Tested in an x86-64 VM on net, with 1 and 2 vCPUs: the
+reproducer causes a global OOM without the patch, while with it memory
+use stays flat and the forwarding rate is unchanged; the tun kselftest
+passes; a local vhost-net test of the batch, copy and zerocopy paths
+with netdev_max_backlog set to 8 passes, and fails without the patch;
+an XDP program on the device sees every packet while the excess is
+dropped.
+
+Still open: neither the packet size nor the queued memory is bounded,
+and the skbs are not charged to the writer's memcg. A single write can
+create an skb of several hundred KB, so even one queue can hold a lot,
+and IFF_MULTI_QUEUE (allowed in a user namespace) and more devices
+multiply it. This bounds the queue as enqueue_to_backlog() bounds the
+per-CPU backlog; charging the skbs to the writer is left to a follow-up.
+
+Fixes: 943170998b20 ("tun: enable NAPI for TUN/TAP driver")
+Signed-off-by: Antonio Quartulli <antonio@mandelbit.com>
+Reviewed-by: Willem de Bruijn <willemb@google.com>
+Link: https://patch.msgid.link/20261119153056.353156-1-antonio@mandelbit.com
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv4/ip_fragment.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/net/tun.c | 52 +++++++++++++++++++++++++++++++++++++++--------
+ 1 file changed, 44 insertions(+), 8 deletions(-)
 
-diff --git a/net/ipv4/ip_fragment.c b/net/ipv4/ip_fragment.c
-index 648e80c1f8df3..62c8bcbce628c 100644
---- a/net/ipv4/ip_fragment.c
-+++ b/net/ipv4/ip_fragment.c
-@@ -251,6 +251,8 @@ static int ip_frag_reinit(struct ipq *qp)
- 	qp->q.flags = 0;
- 	qp->q.len = 0;
- 	qp->q.meat = 0;
-+	qp->q.max_size = 0;
-+	qp->max_df_size = 0;
- 	qp->iif = 0;
- 	qp->ecn = 0;
+diff --git a/drivers/net/tun.c b/drivers/net/tun.c
+index 815a0b8319983..9662d2a8cd9de 100644
+--- a/drivers/net/tun.c
++++ b/drivers/net/tun.c
+@@ -58,6 +58,7 @@
+ #include <linux/nsproxy.h>
+ #include <linux/virtio_net.h>
+ #include <linux/rcupdate.h>
++#include <net/hotdata.h>
+ #include <net/net_namespace.h>
+ #include <net/netns/generic.h>
+ #include <net/rtnetlink.h>
+@@ -224,6 +225,16 @@ struct veth {
+ static void tun_flow_init(struct tun_struct *tun);
+ static void tun_flow_uninit(struct tun_struct *tun);
  
++/* In IFF_NAPI mode written packets wait in the tfile's sk_write_queue for the
++ * NAPI poll, which may run later in a kthread or ksoftirqd. Bound that queue
++ * like the per-CPU backlog.
++ */
++static bool tun_napi_queue_full(const struct sk_buff_head *queue)
++{
++	return skb_queue_len_lockless(queue) >
++	       READ_ONCE(net_hotdata.max_backlog);
++}
++
+ static int tun_napi_receive(struct napi_struct *napi, int budget)
+ {
+ 	struct tun_file *tfile = container_of(napi, struct tun_file, napi);
+@@ -234,21 +245,22 @@ static int tun_napi_receive(struct napi_struct *napi, int budget)
+ 
+ 	__skb_queue_head_init(&process_queue);
+ 
++	/* At most budget skbs: the rest stays on the queue writers check */
+ 	spin_lock(&queue->lock);
+-	skb_queue_splice_tail_init(queue, &process_queue);
++	if (skb_queue_len(queue) <= budget) {
++		skb_queue_splice_tail_init(queue, &process_queue);
++	} else {
++		while (skb_queue_len(&process_queue) < budget &&
++		       (skb = __skb_dequeue(queue)))
++			__skb_queue_tail(&process_queue, skb);
++	}
+ 	spin_unlock(&queue->lock);
+ 
+-	while (received < budget && (skb = __skb_dequeue(&process_queue))) {
++	while ((skb = __skb_dequeue(&process_queue))) {
+ 		napi_gro_receive(napi, skb);
+ 		++received;
+ 	}
+ 
+-	if (!skb_queue_empty(&process_queue)) {
+-		spin_lock(&queue->lock);
+-		skb_queue_splice(&process_queue, queue);
+-		spin_unlock(&queue->lock);
+-	}
+-
+ 	return received;
+ }
+ 
+@@ -2021,6 +2033,19 @@ static ssize_t tun_get_user(struct tun_struct *tun, struct tun_file *tfile,
+ 		struct sk_buff_head *queue = &tfile->sk.sk_write_queue;
+ 		int queue_len;
+ 
++		/* Queue full: drop, and schedule NAPI, which a MSG_MORE sender
++		 * may not have done yet. Lockless: concurrent writers can each
++		 * still add one.
++		 */
++		if (unlikely(tun_napi_queue_full(queue))) {
++			local_bh_disable();
++			napi_schedule(&tfile->napi);
++			local_bh_enable();
++			rcu_read_unlock();
++			drop_reason = SKB_DROP_REASON_FULL_RING;
++			goto drop;
++		}
++
+ 		spin_lock_bh(&queue->lock);
+ 
+ 		if (unlikely(tfile->detached)) {
+@@ -2577,6 +2602,17 @@ static int tun_xdp_one(struct tun_struct *tun,
+ 
+ 	if (tfile->napi_enabled) {
+ 		queue = &tfile->sk.sk_write_queue;
++
++		/* Queue full: drop, and schedule NAPI so that it drains even if
++		 * nothing in this batch gets queued.
++		 */
++		if (unlikely(tun_napi_queue_full(queue))) {
++			napi_schedule(&tfile->napi);
++			kfree_skb_reason(skb, SKB_DROP_REASON_FULL_RING);
++			dev_core_stats_rx_dropped_inc(tun->dev);
++			return 0;
++		}
++
+ 		spin_lock(&queue->lock);
+ 
+ 		if (unlikely(tfile->detached)) {
 -- 
 2.53.0
 
