@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382764;
-	b=4+APCRhMi0dKTenQ0ecGRp2zNL0lg9V4q4qQ6vfUQ52dTWjio5b8It2GMuL/SR12z1Mc
-	 dJysI4D9Q0u28xvaP6790vY7bhwXNCYxwL8IG8w+CKYB+2FDRChsD5bW4vGgyscc/586z
-	 ivSI1Go0A3a2fKFE+VOOLNTIp8LKpk5bZCNukQrvV8S1tN5GG+7oJmcbEyFP2NdNVjdd2
-	 2kmVkHL3QLOLLVxQGqz9gT/8GeniGCHVnk77YDtYlQezroO5w4RuzDkUXLPlC1o3bEz8H
-	 EXPidhwX7FQk1xkxwMHhkB+dae0fwflWkQA8MS4GaTx2pkPu7MNeYdFhsBh+Cuvm1Gg==
+	t=1796382767;
+	b=PwambojQA7XwybkjwQYTpEHNYb+ErvsScKbKs7+VZyc6oWB4jQN+SoN3YV7tWepwbsQ3
+	 2qzK05JPfk7e6ZcWUueVBmLhUiw4b6JHMmcANyFr/fNJG7WZBfFWZur6G1GuhQB6HNvtf
+	 H0SJB7zI8Rfpd6PPdG+C1kwYetJ3cMZWXnUGGOLawG4qmub5zXG9K40A31XYR3VOBcHDk
+	 F6mB0A2UJ6AkYnAfBNxowUhfFnP8QrtuXMXtPD6urSyJNYrzS8vGfC061aT5orrzKg7t+
+	 lUfFFV1KEhyj1XNsk2jab7xVfCQY7h/Ni4OuBMXBAXh8oPc/FJV/CUWseXr8slQPWFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382764;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382767;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=wKFZYRkmER8XmH2YuylNddNJL2cnnZ8LOYwHTwypTfg=;
-	b=VtS+t18jkNDEumFwiHYRqbr7/3CjzRey9jFB2gWUUZAuhB2LR2OTaxHIhgfabqLMy0wb
-	 iZp/urCaPCrK4Xb9TdphUYzvYsW+FEvhQrbJrQaRc18KLGPEzQ9/ulIyBSk4L+ITJWrdV
-	 HPeJTTE2uhFzQ3dKQydqdMAuDJOIlacEje474oBcBBeFP7nFmidQytF1G6s9IdsuHHezm
-	 BB8NKoMRwZgBs0/yzL44xYRuF19N0FXufeThsabTI8UTDBNdDIOD/XRNTFHZxJDprz3HH
-	 mIC8xR/11fbdQ7rQ1I3/dxL0jpOm7SbsTl9oxECLoHqqytsmghKOB4rBkvnh88HdK5Q==
+	bh=zCz9iWnRo0sAod0OPeGeDpMWQZKl0He+7kLVTFeYdy4=;
+	b=ula4hhRGJQC5SgrCHnq2ZJccb8/79cbsvb90T46h+JttDoH1AV9XwxnPDwvYLygydn1P
+	 BBokPjCqwoJiFEqFWLbRwvRGJ63fIdQIarMVd4VYLdDpep6miTj+GETfKHhDc4eMSfDHh
+	 JZgchQUC42cYm279Y1yW3tZVzCiPN4/TQa6donXLQhVLEOLfUepMeo68LPZcriX91m2dx
+	 +QNOn4ijeVZWMYMfnYP8R3YakOKwGOn3+tphweKFEuNrVF8Aq7kwzRlucGprWwua9oH3o
+	 B/ETRoy3Tm37JumgWQqrSLiyGnkdFQA2QIlGXHvbNkWdVt9jgxZ9mrh1IwEPKoD21dA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="qWFMYz/g";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Vq0slzn6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB325606A337;
-	Fri,  4 Dec 2026 11:12:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5EDE606A68B;
+	Fri,  4 Dec 2026 11:12:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qWFMYz/g
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 141911F00A08;
-	Fri,  4 Dec 2026 11:12:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Vq0slzn6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D30031F00A2D;
+	Fri,  4 Dec 2026 11:12:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382764;
-	bh=wKFZYRkmER8XmH2YuylNddNJL2cnnZ8LOYwHTwypTfg=;
+	s=korg; t=1796382767;
+	bh=zCz9iWnRo0sAod0OPeGeDpMWQZKl0He+7kLVTFeYdy4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=qWFMYz/gTsjGAeibLugRRVhM+TACLr7jsL+IinW9g/j86ct6HpbaiMtXAdD9bUTHg
-	 v/q88jN/n65HOCFTs/cPsdcyQ4bK+7NfPQUE7MmPJ+elmriQI6i1mWA7P6AAUcmvSy
-	 tvDoQom/+IJi4LiF+J7NVRg3zMp1HJnS/iHEmm3c=
+	b=Vq0slzn6xyQ6127cDnP3PxYW7Cxaa3S2a1OBR8rwFGiS2XMQOvCu75yX+z2t6yUo0
+	 wm988b7sCMkUahfCuVRoHGgEXvcahmUEcgaLv7vv1eI8f85zAbW4mDIzDvqux1FRlX
+	 btK/oEOd9ePoQIklJjFEyhm6v+NAjhnc2egkWM+U=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	David Carlier <devnexen@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>
-Subject: [PATCH 6.18 593/703] tracing: Drop the synthetic event ref when clearing hist triggers
-Date: Fri,  4 Dec 2026 19:08:12 +0900
-Message-ID: <20261204100643.525288778@linuxfoundation.org>
+	Steven Rostedt <rostedt@goodmis.org>,
+	David Carlier <devnexen@gmail.com>
+Subject: [PATCH 6.18 594/703] tracing: Ignore .function on the function trace event
+Date: Fri,  4 Dec 2026 19:08:13 +0900
+Message-ID: <20261204100643.551368557@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -69,98 +69,39 @@ Content-Transfer-Encoding: 8bit
 
 From: David Carlier <devnexen@gmail.com>
 
-commit 2b3bed9617bb71c9b1893d9f54ef8df59a239224 upstream.
+commit 56ce4ed6316cae9536ea891d6686b92f1d930c00 upstream.
 
-clear_event_triggers() frees a hist trigger on a synthetic event without
-dropping the se->ref taken by event_hist_trigger_parse(). Removing an
-instance with such a trigger leaves the synthetic event busy forever.
+For the function event, parse_pred() handles the .function suffix
+before the ftrace_event_is_function() case, so "ip.function == schedule"
+builds a predicate with no regex. Setting it through perf then
+dereferences the NULL pred->regex in ftrace_function_set_filter_pred().
+
+The "ip" field of that event already takes a function name, so ignore
+the suffix there and let the function event case handle it.
 
 Cc: stable@vger.kernel.org
-Fixes: 4b147936fa50 ("tracing: Add support for 'synthetic' events")
-Link: https://patch.msgid.link/20261022205405.1228742-1-devnexen@gmail.com
+Fixes: cfb58e278c6a ("tracing/filters: Dynamically allocate filter_pred.regex")
+Link: https://patch.msgid.link/20261119080139.131834-1-devnexen@gmail.com
+Suggested-by: Steven Rostedt <rostedt@goodmis.org>
 Signed-off-by: David Carlier <devnexen@gmail.com>
 Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/trace/trace.h                |    2 ++
- kernel/trace/trace_events_hist.c    |   20 +++++++++++++-------
- kernel/trace/trace_events_trigger.c |    2 ++
- 3 files changed, 17 insertions(+), 7 deletions(-)
+ kernel/trace/trace_events_filter.c |    4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
---- a/kernel/trace/trace.h
-+++ b/kernel/trace/trace.h
-@@ -1749,9 +1749,11 @@ extern const struct file_operations even
- #ifdef CONFIG_HIST_TRIGGERS
- extern int register_trigger_hist_cmd(void);
- extern int register_trigger_hist_enable_disable_cmds(void);
-+extern void hist_put_synth_event(struct trace_event_file *file);
- #else
- static inline int register_trigger_hist_cmd(void) { return 0; }
- static inline int register_trigger_hist_enable_disable_cmds(void) { return 0; }
-+static inline void hist_put_synth_event(struct trace_event_file *file) { }
- #endif
+--- a/kernel/trace/trace_events_filter.c
++++ b/kernel/trace/trace_events_filter.c
+@@ -1722,7 +1722,9 @@ static int parse_pred(const char *str, v
  
- extern int register_trigger_cmds(void);
---- a/kernel/trace/trace_events_hist.c
-+++ b/kernel/trace/trace_events_hist.c
-@@ -6749,6 +6749,17 @@ static bool hist_trigger_check_refs(stru
- 	return false;
- }
- 
-+void hist_put_synth_event(struct trace_event_file *file)
-+{
-+	struct synth_event *se;
-+
-+	lockdep_assert_held(&event_mutex);
-+
-+	se = find_synth_event_call(file->event_call);
-+	if (se)
-+		se->ref--;
-+}
-+
- static void hist_unregister_trigger(char *glob,
- 				    struct event_trigger_data *data,
- 				    struct trace_event_file *file)
-@@ -6804,7 +6815,6 @@ static void hist_unreg_all(struct trace_
- {
- 	struct event_trigger_data *test, *n;
- 	struct hist_trigger_data *hist_data;
--	struct synth_event *se;
- 
- 	lockdep_assert_held(&event_mutex);
- 
-@@ -6817,9 +6827,7 @@ static void hist_unreg_all(struct trace_
- 			list_del_rcu(&test->list);
- 			trace_event_trigger_enable_disable(file, 0);
- 
--			se = find_synth_event_call(file->event_call);
--			if (se)
--				se->ref--;
-+			hist_put_synth_event(file);
- 
- 			update_cond_flag(file);
- 			if (hist_data->enable_timestamps)
-@@ -6934,9 +6942,7 @@ static int event_hist_trigger_parse(stru
- 		}
- 
- 		event_trigger_unregister(cmd_ops, file, glob+1, trigger_data);
--		se = find_synth_event_call(file->event_call);
--		if (se)
--			se->ref--;
-+		hist_put_synth_event(file);
- 		ret = 0;
- 		goto out_free;
+ 	/* See if the field is a kernel function name */
+ 	if ((len = str_has_prefix(str + i, ".function"))) {
+-		function = true;
++		/* Ignore if event is already a function */
++		if (!ftrace_event_is_function(call))
++			function = true;
+ 		i += len;
  	}
---- a/kernel/trace/trace_events_trigger.c
-+++ b/kernel/trace/trace_events_trigger.c
-@@ -539,6 +539,8 @@ clear_event_triggers(struct trace_array
- 		list_for_each_entry_safe(data, n, &file->triggers, list) {
- 			trace_event_trigger_enable_disable(file, 0);
- 			list_del_rcu(&data->list);
-+			if (data->cmd_ops->trigger_type == ETT_EVENT_HIST)
-+				hist_put_synth_event(file);
- 			if (data->cmd_ops->free)
- 				data->cmd_ops->free(data);
- 		}
+ 
 
 
