@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383649;
-	b=zO6TgHVtxIUiVl86wVZpcIGkcv71da8W+t77kLa6j+EmTaAOvQgGhZza3uL6yCW2TtVc
-	 y744K/RPC47lZ1b3P2940FUJC/9ZtPaiYADnkPe2KCaV+yQSJbFbmKWXvvtL+u5P/jEI2
-	 hXixnj4OlXXDeTEoRPcip0vQIhXf/PbEB5zlPgnTDNwgExCjVdfvN6LGrfDiR6vHJ4xIa
-	 9+7gzb6okOCEIfeBZpgUS63qXOd0TlMNtKoL9BdU96H/yGCtkk3V9e4jKoNp+gPmQ7Nhr
-	 qoj6zbwkp5+KV2BH6BBvKskNEczFcKCs8LMk0tu5RICLP1V3bdXCgpynpY5TUrvSgvQ==
+	t=1796383651;
+	b=VwCzb420U6L1Q3tGTiJj4ZrjLxNILjap/B0iYdfAT4ZKMzDbPNgEN+rQX/HOpAJBR+x9
+	 jidpH9+eO6i+LPEdquqvsi6SFyBwGt3XvhN7n3ekx7hcQXefz/hpRNY9kPvRNzemVhpcU
+	 D+7Ejzz5olBS/rTBEJ18GctsdevUzmXuKZyrQC069WEj+B9URfLYLJg5BKUMNEIxu6/Dq
+	 X48VmhcuwwvT0UXXY1S3h5AxVjkSAp5kbU2gJeYfXqr/Jzp7X8hG3iN7G/KPQn2SkkH/O
+	 CNHIHuwWfZEb4/EbDGwhWXoMYz0cjceCvbA3SK8SgglZIjGdO8OnkFBVECQFSW2hpXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383649;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383651;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=H6Ntxaw3VrERvmxnPNDtovz7iTcOw2xMdD0dZ7GzqlA=;
-	b=lB5taLZJmlsH8uRDUGW1xcSn3kDcdrGGQM92zDBU126J1ZdQ+m+cRc/ru0RrkLoZq6VS
-	 gkRXEJYt0mc0JxUytd1GAyZhR+7cS1FD4ffhiHo78YI8DvpfXIQel+AHAilf+a7bpgA6w
-	 2QabYUeJMRgmJ71TmQxgPMv+zqYFCHA3JeH34fsZXkxmvP+PTOjuzeG7Dx0UMYefsj2PH
-	 63ooCFdX7Tf3pc2KFOO7BVzP/oymXQe3Dc+Wx4twViGjaUwZN9a6v2n/2h8b8hG8Ym73o
-	 CpeXBQiSXTRZ4dFYa2HWZYe9VhT7QRbbIAxaUWXKi4VohI31A3Dsvxi5Ay+5xsfLHbw==
+	bh=WusfsptxOWFGA7ENZP7mrY/MTll0O9Hmj06dP4ctBQs=;
+	b=lg8uZTPpPRUSiS9uiyBigKz1hnva5DoaExaJbU3DLSoT0IU9nteMWj9ZGGSP7eGfOROA
+	 uSG5TcSDE1vKcJU0lpNphzEYUxhDIkevzk/jROBzilDFuR1wjLA/Ywp/LOP4199hTUSvl
+	 8QqkP9e4ncl7Qh8//t7lGJK+RtPOtoIQP2k6+f7756zTUYZLRmxCqpeZCKjn8BSMueAEw
+	 3Lic2Np8gyKzvc53TU3gxHoFrYslvPo7BVGAvtKLexhd+CucFZHDgzfAjXAJXJfurZzcz
+	 9ZjpAn9fNc5TGxlXDIe9y44EFJoPvQWquOxpZV4EtEDNr//u2ht2bIAX8ViU0QkZH1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aIplbtH6;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VYg9IcY9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53334606A333;
-	Fri,  4 Dec 2026 11:27:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7796606A322;
+	Fri,  4 Dec 2026 11:27:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aIplbtH6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CAF851F000CE;
-	Fri,  4 Dec 2026 11:27:28 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VYg9IcY9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52FEE1F00897;
+	Fri,  4 Dec 2026 11:27:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383649;
-	bh=H6Ntxaw3VrERvmxnPNDtovz7iTcOw2xMdD0dZ7GzqlA=;
+	s=korg; t=1796383651;
+	bh=WusfsptxOWFGA7ENZP7mrY/MTll0O9Hmj06dP4ctBQs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aIplbtH6u4EA0aJrL34Kfgf9UxqvIhZ8M9Dd0gfPaMmmdaonDTU3l+kdOOgdAxCeI
-	 K15U1NU/TmbXb520qdtn20/Alx5L85pBDkCke51MEevc7TjUArpvQ5FVz3m+IXurZq
-	 fgHYiuNWimHh75RcUh//18h7XzWASBtdH+16cpes=
+	b=VYg9IcY9pxy2FAVgdNXVDnJN3QcW31iMudBZxxxmEqBF2blY7HRyLMHBlGJZBdlSQ
+	 yw7RHcmjwuvel/A5ip9MTc83/hP0n4+Xd4OZL7jXBS7ylFdBDd3T24RKsQ9oImARZF
+	 gDS6SSxpedqW9DbyJV7sgP9UPmYDxhiJzjgUrnUo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Shravya KN <shravya.k-n@broadcom.com>,
 	Pavan Chebbi <pavan.chebbi@broadcom.com>,
 	Simon Horman <horms@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 311/555] tg3: Skip management FW version when APE firmware is not ready
-Date: Fri,  4 Dec 2026 19:05:54 +0900
-Message-ID: <20261204100621.312807082@linuxfoundation.org>
+Subject: [PATCH 6.12 312/555] tg3: Fix heap overflow in unbuffered NVRAM write path
+Date: Fri,  4 Dec 2026 19:05:55 +0900
+Message-ID: <20261204100621.361719386@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -69,81 +70,83 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Pavan Chebbi <pavan.chebbi@broadcom.com>
+From: Shravya KN <shravya.k-n@broadcom.com>
 
-[ Upstream commit 70e57e1255e06fd7a22d45dd2bf854200fcbd575 ]
+[ Upstream commit 0323a427052447e2c41c650fc98a6c04bf417e5d ]
 
-When the APE firmware is not present or not ready, for example when
-the NCSI component is missing in the NVRAM, tg3_read_fw_ver() still
-calls tg3_read_dash_ver() after tg3_probe_ncsi().  The signature and
-ready checks that tg3_read_dash_ver() used to make were moved into
-tg3_probe_ncsi(), which only sets the NCSI flag and does not stop the
-caller.  The driver then reads the APE firmware version register, which
-holds no valid data in this state, and ethtool -i shows an invalid
-"DASH" string with a garbage version.
+tg3_nvram_write_block_unbuffered() reads a whole NVRAM page into a
+buffer of pagesize bytes, copies the caller's data into it at page_off,
+and writes the page back.  The copy size was clamped to pagesize rather
+than to the room left in the page, pagesize - page_off, so a write at an
+offset that is not page aligned, as ETHTOOL_SEEPROM allows, copies past
+the end of the buffer and corrupts the kernel heap.
 
-Make tg3_probe_ncsi() return whether valid, ready APE firmware was
-found, and read the version only in that case.  Otherwise just report
-the bootcode version.
+Clamp size to pagesize - page_off.  Also advance buf by size on each
+iteration.  Without this, a write that spans more than one page
+programmed every page after the first with the data of the first page,
+and a write that did not start on a page boundary lost the tail of the
+data without reporting an error.
 
-This was seen by a user on BCM5719/BCM5720 with no NCSI component in
-the NVRAM.  With this change, ethtool -i displays only the bootcode
-version.
+Reject an nvram_pagesize that is smaller than 4 or not a power of two.
+The page mask is pagesize - 1, which is only a valid mask for a power
+of two.  A page size of 0, which tg3_get_nvram_info() leaves unset for
+an unhandled flash vendor, also made the loop issue erase commands at
+address 0 forever with the rtnl and NVRAM locks held.  ethtool -E now
+fails with -EINVAL in these cases.
 
-Fixes: 165f4d1cb3d7 ("tg3: Fix the setting of the APE_HAS_NCSI flag")
+This was found by an AI code review scan.  It has not been observed on
+hardware, but it can be reached with ethtool -E on devices with
+unbuffered flash.
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Signed-off-by: Shravya KN <shravya.k-n@broadcom.com>
 Signed-off-by: Pavan Chebbi <pavan.chebbi@broadcom.com>
 Reviewed-by: Simon Horman <horms@kernel.org>
-Link: https://patch.msgid.link/20261118105408.1076095-3-pavan.chebbi@broadcom.com
+Link: https://patch.msgid.link/20261118105408.1076095-4-pavan.chebbi@broadcom.com
 Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/broadcom/tg3.c | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+ drivers/net/ethernet/broadcom/tg3.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/net/ethernet/broadcom/tg3.c b/drivers/net/ethernet/broadcom/tg3.c
-index 12fea72cbf105..a243c38a16f2e 100644
+index a243c38a16f2e..9c29abeb48dfb 100644
 --- a/drivers/net/ethernet/broadcom/tg3.c
 +++ b/drivers/net/ethernet/broadcom/tg3.c
-@@ -15983,20 +15983,26 @@ static void tg3_read_mgmtfw_ver(struct tg3 *tp)
- 	}
- }
+@@ -56,6 +56,7 @@
+ #include <linux/hwmon-sysfs.h>
+ #include <linux/crc32poly.h>
+ #include <linux/dmi.h>
++#include <linux/log2.h>
  
--static void tg3_probe_ncsi(struct tg3 *tp)
-+/* Returns true if valid, ready APE firmware is present, regardless of
-+ * whether it advertises NCSI (it may be DASH or SMASH).  Sets APE_HAS_NCSI
-+ * if the NCSI feature is advertised.
-+ */
-+static bool tg3_probe_ncsi(struct tg3 *tp)
- {
- 	u32 apedata;
+ #include <net/checksum.h>
+ #include <net/gso.h>
+@@ -3379,6 +3380,9 @@ static int tg3_nvram_write_block_unbuffered(struct tg3 *tp, u32 offset, u32 len,
+ 	u32 nvram_cmd;
+ 	u8 *tmp;
  
- 	apedata = tg3_ape_read32(tp, TG3_APE_SEG_SIG);
- 	if (apedata != APE_SEG_SIG_MAGIC)
--		return;
-+		return false;
- 
- 	apedata = tg3_ape_read32(tp, TG3_APE_FW_STATUS);
- 	if (!(apedata & APE_FW_STATUS_READY))
--		return;
-+		return false;
- 
- 	if (tg3_ape_read32(tp, TG3_APE_FW_FEATURES) & TG3_APE_FW_FEATURE_NCSI)
- 		tg3_flag_set(tp, APE_HAS_NCSI);
++	if (pagesize < 4 || !is_power_of_2(pagesize))
++		return -EINVAL;
 +
-+	return true;
- }
+ 	tmp = kmalloc(pagesize, GFP_KERNEL);
+ 	if (tmp == NULL)
+ 		return -ENOMEM;
+@@ -3399,13 +3403,14 @@ static int tg3_nvram_write_block_unbuffered(struct tg3 *tp, u32 offset, u32 len,
+ 			break;
  
- static void tg3_read_dash_ver(struct tg3 *tp)
-@@ -16075,8 +16081,7 @@ static void tg3_read_fw_ver(struct tg3 *tp)
+ 		page_off = offset & pagemask;
+-		size = pagesize;
++		size = pagesize - page_off;
+ 		if (len < size)
+ 			size = len;
  
- 	if (tg3_flag(tp, ENABLE_ASF)) {
- 		if (tg3_flag(tp, ENABLE_APE)) {
--			tg3_probe_ncsi(tp);
--			if (!vpd_vers)
-+			if (tg3_probe_ncsi(tp) && !vpd_vers)
- 				tg3_read_dash_ver(tp);
- 		} else if (!vpd_vers) {
- 			tg3_read_mgmtfw_ver(tp);
+ 		len -= size;
+ 
+ 		memcpy(tmp + page_off, buf, size);
++		buf += size;
+ 
+ 		offset = offset + (pagesize - page_off);
+ 
 -- 
 2.53.0
 
