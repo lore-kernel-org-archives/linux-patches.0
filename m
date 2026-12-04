@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380187;
-	b=tVh+9CsgGTgz7N5wNP/Lu+TDw+5aqwOWDwEmR8KZ2KBK9q/Pt1VWkd4RbLJGA/4T8ncC
-	 r8oaOFZhksbC8GNy+D5paTEuTau4IMn4eo9hXazEQxxYAf+Je3G2BOwJ7dDwAQ8JeqBZ9
-	 8Kp8+t3lnRVsKDffVEDVjafFJrdjJujQwWyNkm7wb5pnCGZjCbtjJrmOit56bOVS+ZjT+
-	 bBQkloCYbGfJ/frGBkhA6CdYSQ7VqH6/bdmg06KC/QTV/UHJ9wAHnfU9/OhzphkHyZgqM
-	 jBaOuElwhOztX6iujcYG4W11+nkNZotWl6bVdMJzODoIyt8nAbj4RNkF18lO6XuJJ3Q==
+	t=1796380188;
+	b=AMOdBvTuwSkjr9r+ZKFI/TiG5zWC2i7n6hOhTOlXIhEAEz+ZZ3vZsP6f0emDVj2ScjCS
+	 gXGjeZN8d8F/xb1/xFwhK6vGr7i7OPvY5XTELV6k/1ivmYgJPO8njAHajnPy0e3ClA8bD
+	 xG2CH4VyjQYn8DgPwv0uyI4t4gH3ptAsSxIIxspuLnXzWNZM3WteQKCikysdYMd0NlTXV
+	 nvckISt9O1lINJbdjD4X9HfNlUf7HyZIFtndfzwpTcW/3BdmSH01OGzHlJCIiCbFt1+nm
+	 guNCb32hEgGz56ez9JRuiKnA0g0dj8e1b3IeDQ2I/yF5SlmSXwGbJVUMDgm3Rpvz1+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380187;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380188;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=4PoYrzQajjO1V4QAR+qKlt2/t7q44iei/g//WrZHZ3g=;
-	b=eFyNPC/u2mii4jWyYlNRRMQUwhXfo15e3GZO+ofP7GaL4Aou9d8GOP8S+/aTuukUu03R
-	 EHyb31YW8+brteaqjxNCI0WzI3DDuosKnVdHhnWPcRknU9XWlHfQOKECD+cOrAZMOGc+o
-	 xX4mr1F7wksdsjdDEvSEZuYdEEGpXuQOUDRZzK4DHh2UUDKAPHSE+9pOP2FCeifp86NFS
-	 VvDeGQ643yQzZUCo5R8qQcFzMq3lkJtH5qaKTqB+d+/GNHlJxILBAWoH1H11mtgc21hwp
-	 Q0JSABp0jkXA48vsRP6PEy3OTumWD7klun1BbXwLrc1i6mlAzfEod7n/KCcNBJqgdLw==
+	bh=ey80FlmI3p8h0TWP8sFE1zmfErNffigfidPHANJM2M0=;
+	b=rNMAg2NCoLjZZSpyrb9z/F0gi3YSCuq8nz68JHr199Y6P94gi2skn1+XO6hsYzEcfoFj
+	 F96QRQFZE+JfSH/ShD18cVuSwxbAOVPRO28d8In1Qm0fMQ5kpel/sgZfveRO+4D/SZWbg
+	 fjPbKrwgHUTAF6a2DWovxkKd5XlOkM1/9D/6XDAantqdK/tQfNB+NUqQg848eJF8YuUp1
+	 E12aXyA3Ihs+fdZKvNr9gEDTi/aXKelDNe7528XVEwxvb53z3KG0nghgfmub4MYF0Q5rI
+	 swg64WnaBZcLbGaBS0ykVuwMlZaw593BJg4hqIm9mIzXdx2qklhP8EyFacVNLf5ybGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=V3+HN7oR;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BVTa1yRg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6FD5606A684;
-	Fri,  4 Dec 2026 10:29:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBEA6606A333;
+	Fri,  4 Dec 2026 10:29:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=V3+HN7oR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AA1A1F00A18;
-	Fri,  4 Dec 2026 10:29:45 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BVTa1yRg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55E641F00A1C;
+	Fri,  4 Dec 2026 10:29:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380186;
-	bh=4PoYrzQajjO1V4QAR+qKlt2/t7q44iei/g//WrZHZ3g=;
+	s=korg; t=1796380188;
+	bh=ey80FlmI3p8h0TWP8sFE1zmfErNffigfidPHANJM2M0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=V3+HN7oRXgq/NAylXcMbEkAShLHQjhFunWvnc2f8L1JTz1Zpv/uYAu5JPC4Gz6PNz
-	 KSUkk98v/AeHkpmFIqPLrmNzALQ9Mo1gjsHlWN2FCDyPNmB7V2zKlMCm0UaCc1zVPp
-	 xgNnBzK9iQsNarlZtRNI2AEiDGKJMbkTc+kCBOc8=
+	b=BVTa1yRgf2u8wsTsT4maltWfYmtA/xSyN0J75JqULEc/BXzxh6c34KWM+w/+4BaLy
+	 29JrYQRlDojSyUA00WsLt9qhfSUuyG73M5EYQ+f/St6gIybtAl76vN1BahdI1r6bCF
+	 cC/MKpZH/hhNSU4xdwLIwC6rutZ3aq85+nYwSIU8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Changyul Lee <lcy8047@gmail.com>,
-	Sang-Hoon Choi <csh0052@gmail.com>,
-	Jiri Kosina <jkosina@suse.com>,
+	Jiale Yao <yaojiale02@163.com>,
+	Peter Chen <peter.chen@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 163/742] HID: nintendo: release the player ID when LED setup fails
-Date: Fri,  4 Dec 2026 19:00:27 +0900
-Message-ID: <20261204100639.439682396@linuxfoundation.org>
+Subject: [PATCH 7.3 164/742] usb: cdns3: report endpoint reset timeout
+Date: Fri,  4 Dec 2026 19:00:28 +0900
+Message-ID: <20261204100639.464664748@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -69,42 +68,45 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Sang-Hoon Choi <csh0052@gmail.com>
+From: Jiale Yao <yaojiale02@163.com>
 
-[ Upstream commit 10bc1d627c297097cfdc099377f8a13efdfffd86 ]
+[ Upstream commit 8f51823de3c9184fd8b7a4430a030eb071f39dae ]
 
-joycon_leds_create() allocates a player ID before allocating the LED
-names and registering the LEDs. If one of those later steps fails,
-nintendo_hid_probe() jumps to err_io_stop and skips the ID cleanup.
-The failed probe leaves the allocated ID in nintendo_player_id_allocator.
+cdns3_gadget_ep_disable() discards the endpoint reset poll result and
+then tests ret, which is still zero. A reset timeout is therefore
+neither reported nor returned to the caller.
 
-Use err_ida for this failure, as the power supply and input setup error
-paths already do. If the ID allocation itself failed, player_id is
-U32_MAX and ida_free() leaves the allocator untouched.
+Store the poll result in ret so the existing diagnostic and return path
+expose the timeout.
 
-Fixes: 5307de63d71d ("HID: nintendo: use ida for LED player id")
-Reported-by: Changyul Lee <lcy8047@gmail.com>
-Assisted-by: LLM
-Signed-off-by: Sang-Hoon Choi <csh0052@gmail.com>
-Signed-off-by: Jiri Kosina <jkosina@suse.com>
+Fixes: 7733f6c32e36 ("usb: cdns3: Add Cadence USB3 DRD Driver")
+Signed-off-by: Jiale Yao <yaojiale02@163.com>
+Add: stable@kernel.org
+Acked-by: Peter Chen <peter.chen@kernel.org>
+Link: https://patch.msgid.link/20261003081152.433499-1-yaojiale02@163.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/hid/hid-nintendo.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/usb/cdns3/cdns3-gadget.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/hid/hid-nintendo.c b/drivers/hid/hid-nintendo.c
-index b1fcf3e5767ba..23b836a766f30 100644
---- a/drivers/hid/hid-nintendo.c
-+++ b/drivers/hid/hid-nintendo.c
-@@ -2784,7 +2784,7 @@ static int nintendo_hid_probe(struct hid_device *hdev,
- 	ret = joycon_leds_create(ctlr);
- 	if (ret) {
- 		hid_err(hdev, "Failed to create leds; ret=%d\n", ret);
--		goto err_io_stop;
-+		goto err_ida;
- 	}
+diff --git a/drivers/usb/cdns3/cdns3-gadget.c b/drivers/usb/cdns3/cdns3-gadget.c
+index 0d272e9c556ca..e79340e1d2471 100644
+--- a/drivers/usb/cdns3/cdns3-gadget.c
++++ b/drivers/usb/cdns3/cdns3-gadget.c
+@@ -2530,9 +2530,9 @@ static int cdns3_gadget_ep_disable(struct usb_ep *ep)
+ 				  !(val & EP_STS_DBUSY), 1, 10);
+ 	writel(EP_CMD_EPRST, &priv_dev->regs->ep_cmd);
  
- 	/* Initialize the battery power supply */
+-	readl_poll_timeout_atomic(&priv_dev->regs->ep_cmd, val,
+-				  !(val & (EP_CMD_CSTALL | EP_CMD_EPRST)),
+-				  1, 1000);
++	ret = readl_poll_timeout_atomic(&priv_dev->regs->ep_cmd, val,
++					!(val & (EP_CMD_CSTALL | EP_CMD_EPRST)),
++					1, 1000);
+ 	if (unlikely(ret))
+ 		dev_err(priv_dev->dev, "Timeout: %s resetting failed.\n",
+ 			priv_ep->name);
 -- 
 2.53.0
 
