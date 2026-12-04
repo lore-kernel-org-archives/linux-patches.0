@@ -1,56 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388751;
-	b=atR3cX+JwoBh5osTSkr19QYfksVHHxNnktv1DEghKgHvtuhQeiKrCsBErCMu3xeIY+SI
-	 23w9wDxTVLz0xDUm/h7n6zE5awOfhT0Ff+woGbpU0bLfauBgzFaxWv9/NY4YBTC2prC+D
-	 Bd2Wo86Niw7QXWZhcTTqqfEvyprsF1sESHiz9xV/K3eAIa/2KB5vChzqgdFRzkQAvVlr9
-	 lH37e5++KJ7VBaIKQhx9JbVUL8DkmuR7TRa93WgBLdNLkw3oA2GbyAB3/jbjr7e/0ldOL
-	 cfDPX0rcQD4hdk1jzqSUBQStfMRJUyl7K8K75hBgP7f2MHT57FLoyw8sYtzbKSeUFtw==
+	t=1796388753;
+	b=tFvQHkcf1uOy67R+7RidxBtCk9qysH8w0VfgfZyhCmZaJXjVcitg4Ix/x2oPQNJPoY28
+	 eE1CbshDHDN1u87hB5XtJffnAj84wyEzUcMq/d78t0Ja8jQOMHuSJbNXRt2/v1z0cuDWZ
+	 3Q7kql/pBKxswcNYOWIC2tT7m3LrjKRVTJwH60ruNrYu/8YNt2gskYGikUqDT+xOE55K9
+	 SwBwchNf7C4wU/4tsO37i2AYFYgOjs4mHH17LQl36fzTXqr1Elt2JA54AHvVGlGidBI/0
+	 Qm0LFPEqU84cZOBCkdfI9kilTh62xnEZ1yOhPimIkEl32h0cjIE3qPAOGkm4nqx1ISw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388751;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388753;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=EyDyc2DGv36VW4C6mu2DN6UILsDwRC9n6sH8WnJ61BE=;
-	b=U3TrfJ5l/M0+49PBUVW4/SO9OrOSBKBNerWftMGtHd9guGtbOZ372y0ZJmjmy2l2Bpb+
-	 L8eI9kreMUCGR/rWBKPnxFYHwaMoUNE2SX0KuLz3rN5P2qwLcZR/QetGeiBQIeT5lxuPv
-	 7RPAV9GAjV4sEv1+tG1b5SoK2wbSe403d+TWjpF9kfP7nUTbyPRvga7JJDqZTjDnzj2sw
-	 fgeFwDVKKBB1AfGJwYeihwUsmRK4zd9b2YT0pJDYmT9DueLdFfCevpkkoRgmCJdfRqTu7
-	 +7522YGaprZkel4OdqIC1V1BY5Y5JlJxd8Ahpc/LzpYsOL10DJND8DD5kppdkqoULmQ==
+	bh=b0jHYsdiYB9Gpf43aza1QU9mn1Qq6L9u/FSBVPXnF/A=;
+	b=LfXRSvTxTP6R6dC8xah0nXQct98aIG9ZXVezEd/VrbmmYM7bCcttX+kcboIveJGErbCo
+	 DPuI6HOWv2fJmbNYPCVpdqR6o7/78PkUpib/absTB96LrK/qXkIyFUiV06r0zPxB9xEpL
+	 z/kA5Q/KnbCvYcnADs1VWORGRXykao5rZBkynVVj/jlR5MSRNZnfQebLLvQCAeSAvo9J+
+	 nCbycbWh6wlSfTEZVT/GIOF49cNJw8kY1nuegbmYIHqc2gTHrfZL4mg64hbRXNINQWulY
+	 2YhN+dwUhXB/mI4BFTeFNXQQUaddDeaNVvEq5ncoP3YLKsGzXdZVes5zTKR3A6Za6TA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2QV65QQB;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ofjwtqEW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 083E6606A32C;
-	Fri,  4 Dec 2026 12:52:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA90A606A32C;
+	Fri,  4 Dec 2026 12:52:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2QV65QQB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF5631F000C2;
-	Fri,  4 Dec 2026 12:52:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ofjwtqEW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 746651F000CE;
+	Fri,  4 Dec 2026 12:52:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388750;
-	bh=EyDyc2DGv36VW4C6mu2DN6UILsDwRC9n6sH8WnJ61BE=;
+	s=korg; t=1796388752;
+	bh=b0jHYsdiYB9Gpf43aza1QU9mn1Qq6L9u/FSBVPXnF/A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=2QV65QQBORudjURh4vWK6Xhb66T2WkVQy9whBI+3JpvnrAQyjQiVg4ecc0o6lK9jy
-	 kECeO9zs6+cYePyeKDqoTguilPArgWcTNoCv0ZupzXopOPhMAEVC0CTKBVX0qdrXhO
-	 nwzRMCL3IBrjGOSnusGyTYN8vihReLSEkQqkeews=
+	b=ofjwtqEW0ySzrLV7J24PL9IsyEvOLoM3+fG7J3QWBPYL/i45sMyur11TyqxLbago1
+	 RxB/hE5eF4Rj5pAOIHZMlP8JZ3PBBP511gLEwCxHFXM6I0QkWPK6kzjEMFgoJyBFA5
+	 q6Q5Qblsq53/ztNci8z7WHCIAKQ6spZGnZM1RzDU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable <stable@kernel.org>,
-	Bryan Tan <bryan-bt.tan@broadcom.com>,
-	Vishnu Dasa <vishnu.dasa@broadcom.com>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Josef Bacik <josef@toxicpanda.com>,
+	Hyunjung Ko <hj351016@gmail.com>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0739/1059] misc: vmw_vmci: wait for callbacks in event unsubscribe
-Date: Fri,  4 Dec 2026 19:04:30 +0900
-Message-ID: <20261204100703.123641901@linuxfoundation.org>
+Subject: [PATCH 6.1 0713/1059] tpm: flush timeout work outside buffer_mutex to avoid deadlock
+Date: Fri,  4 Dec 2026 19:04:04 +0900
+Message-ID: <20261204100702.445614749@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -72,71 +68,59 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Josef Bacik <josef@toxicpanda.com>
+From: Hyunjung Ko <hj351016@gmail.com>
 
-[ Upstream commit 824a27d391cf934d3232e8e2dabee221fc4e18ae ]
+[ Upstream commit c22052a012698ce56d599d75b669d55778521c7c ]
 
-event_deliver() calls the callbacks of the subscribers inside an RCU read
-side critical section. vmci_event_unsubscribe() used to call
-synchronize_rcu() before it freed the subscription. This did more than
-to protect the struct vmci_subscription: when the function returned, no
-callback was running any more, and its callers rely on that.
+tpm_common_read() calls flush_work(&priv->timeout_work) under
+priv->buffer_mutex, but tpm_timeout_work() also takes buffer_mutex, so a
+running timeout work deadlocks the flush. Flush after unlocking; the timer
+is deleted under the lock, so no new work can be queued.
 
-vmci_transport_free_resources() unsubscribes from
-VMCI_EVENT_QP_PEER_DETACH and frees the struct vmci_transport, which is
-the callback data, a few lines later:
-
-  CPU0                                CPU1
-  event_deliver()
-    rcu_read_lock()
-    vmci_transport_peer_detach_cb()
-                                      vmci_event_unsubscribe()
-                                        list_del_rcu(&s->node)
-                                        kvfree_rcu_mightsleep(s)
-                                      kfree(transport)
-      spin_lock_bh(&trans->lock)
-
-The event is sent when the peer of the queue pair detaches, so the other
-end of a vsock connection chooses the time. vmci_transport_exit() and
-vmci_guest_remove_device() unsubscribe callbacks which are gone with
-their module.
-
-kvfree_rcu_mightsleep() only waits for a grace period if it cannot
-allocate memory. Bring the synchronize_rcu() back. The cleanup work of
-the vmci transport now waits for one grace period per socket again.
-
-Fixes: 6da3f33770e0 ("misc: vmw_vmci: Switch to kvfree_rcu() API")
-Cc: stable <stable@kernel.org>
-Cc: Bryan Tan <bryan-bt.tan@broadcom.com>
-Cc: Vishnu Dasa <vishnu.dasa@broadcom.com>
-Cc: Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>
-Cc: Arnd Bergmann <arnd@arndb.de>
-Signed-off-by: Josef Bacik <josef@toxicpanda.com>
-Link: https://patch.msgid.link/2026102715-escapable-quaintly-8530@gregkh
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Fixes: 9488585b21be ("tpm: add support for partial reads")
+Cc: stable@vger.kernel.org
+Signed-off-by: Hyunjung Ko <hj351016@gmail.com>
+Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
+Link: https://lore.kernel.org/r/20261108165812.676876-1-hj351016@gmail.com
+Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+[ sashal: Adapted the timer call to the older API, using del_timer_sync() in place of timer_delete_sync(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/misc/vmw_vmci/vmci_event.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ drivers/char/tpm/tpm-dev-common.c | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/misc/vmw_vmci/vmci_event.c b/drivers/misc/vmw_vmci/vmci_event.c
-index 89ab9f05b88c5..dcfe639abcb5e 100644
---- a/drivers/misc/vmw_vmci/vmci_event.c
-+++ b/drivers/misc/vmw_vmci/vmci_event.c
-@@ -213,7 +213,12 @@ int vmci_event_unsubscribe(u32 sub_id)
- 	if (!s)
- 		return VMCI_ERROR_NOT_FOUND;
+diff --git a/drivers/char/tpm/tpm-dev-common.c b/drivers/char/tpm/tpm-dev-common.c
+index ff86a1fdb5cdc..ddd4434edd33e 100644
+--- a/drivers/char/tpm/tpm-dev-common.c
++++ b/drivers/char/tpm/tpm-dev-common.c
+@@ -129,6 +129,7 @@ ssize_t tpm_common_read(struct file *file, char __user *buf,
+ {
+ 	struct file_priv *priv = file->private_data;
+ 	ssize_t ret_size = 0;
++	bool flush = false;
+ 	int rc;
  
--	kvfree_rcu_mightsleep(s);
+ 	if (!size)
+@@ -161,9 +162,18 @@ ssize_t tpm_common_read(struct file *file, char __user *buf,
+ 	if (!priv->response_length) {
+ 		*off = 0;
+ 		del_timer_sync(&priv->user_read_timer);
+-		flush_work(&priv->timeout_work);
++		flush = true;
+ 	}
+ 	mutex_unlock(&priv->buffer_mutex);
++
 +	/*
-+	 * Wait for event_deliver(): the caller is going to free what the
-+	 * callback works on.
++	 * tpm_timeout_work() takes buffer_mutex, so flush it after dropping
++	 * the mutex to avoid a deadlock; the timer is deleted above, so no new
++	 * timeout work can be queued once the mutex is released.
 +	 */
-+	synchronize_rcu();
-+	kfree(s);
- 
- 	return VMCI_SUCCESS;
++	if (flush)
++		flush_work(&priv->timeout_work);
++
+ 	return ret_size;
  }
+ 
 -- 
 2.53.0
 
