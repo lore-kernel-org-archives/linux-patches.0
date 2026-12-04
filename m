@@ -1,56 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381803;
-	b=tWLMHRzFCwxjCDSwG3ouP+Fjwp9oy4yYjaH1Ak8fSLTNdoCFnT3V+BDxIRlszzyFsUmV
-	 1Ez4Ov/8VtjZl3UYNzFO/5WFSt4v5vnK76cxfh+ohBjnsE1IScUJXw8InwfLd8+YnHxoV
-	 pMPSuzHwdVw/zy6KDAQ4EE6rDRlgqUkqN8gnmMLksFzBIx0KWECj1ejNTeXudeI5vBUyi
-	 SZ5NHTH1ZCk1CIXcTay+Z9MwoaFVAJSXHmV0AgavyjLZV30dWNocIbY9EPWagvn4FOItF
-	 FLAd2AQPC8IYsINRtxLBDAdLrqPNV8NMcW8BdV6uugnfEzmhFb/JLM2E7nGisysjMSw==
+	t=1796381805;
+	b=e+dpgicB88Z4a6UD5ZdipCpxKY0e2VhAmEiCGrRqZrp/nnSg8z6ykdzSGo4feUR1eqYD
+	 i+3Obs7TZAe6Y5d3g0v4Svc6JqjWZwv8ik0CfUFpweoT7uPL7PTXjNAJVa7Y+TqD4IBvg
+	 v7+wD6KEI2hORYcz2AWvgCAd81+B48ZpN9m0hTsNedztrBkgky7c5H1vOfuyiy1lEimWx
+	 DtdWkcp+0jnhxURUbuUF1kVMpIR8aj9QvHUCdB8S9tGNqp1SCWm6Tc1AXi28onlFjKPeb
+	 ApdL3alSLm3uqhpcMpcqy0S+g4EBPwzVwi86q5GQw9Vze1+LYFs9e8idOTtAx+GO4Gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381803;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381805;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=UNPUkJY7rnj7NarCBANHKPUnTx7yDJY+QbEQYB+c03o=;
-	b=B43FBXyFOVhVB/0Z9Tl+SvqgizC0u/ObHAwWBuvVIhfpSif+fRUo20Q91r3ZvCari62D
-	 1zoMudOK4nrpBOwuyVV6/m8v8yBPKgVMVPrHgvwdB/FzzO+mc+KeBqC4CHF5E1+uxN5h9
-	 2wSazjlfQtekmI/WW2u278QI/sibWKSkb1LAj2spuvy5QWa62NPyFTOcOTPp4Vtxw3+t+
-	 TWzlyVXQGXHLL7b6gvlwihpEYiUKOIUV/4dQO4XuqEjWXmgKUw8x/Tfa9Vn7TI/0E/RaE
-	 OrDpVfeqHAGdkvKdytO59ywgivPZsgSqJA/fCo7uqw0cbNGaQsi7kQ/gkA32kaGGcNA==
+	bh=D8JVNRAWYdBgOeZpEmY0FxEBkvD57dqrtqg5LztENzQ=;
+	b=kQwfIIX8UiiObR+pB7zclBratgI/tpoAHnR/olnBoR0PGDcl2E08YVj+yqPDI7hY7aei
+	 HpI4wKbz8sgvhvlPn2qgjMixkrgx1MHatC2GCvlz8k2hI1TYSSA1/QMSbaKmE6alzIZNs
+	 4FWwG2HCdtbGSYuifUVCBX20pgA4DrvBrcUFnOlDF3aZ8jUSsifgTJZ2qTmN/xlkItmfr
+	 btq7Pngc1AY2pTj5POhtLVPtvP0tu4WJjkVvGq4tdPZQJu7JmEYJopAKV06vFv7a25uPV
+	 +Nvej+Y/1VAB+406IrKYTVmw5RVtswhogRO0KgG5y3ypomW2sSkjXkcxDyHbPVFqfng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0bJGCEln;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lLCkL4vc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9AC1606A685;
-	Fri,  4 Dec 2026 10:56:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B50D606A680;
+	Fri,  4 Dec 2026 10:56:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0bJGCEln
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D30E1F00897;
-	Fri,  4 Dec 2026 10:56:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lLCkL4vc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3CC51F000CE;
+	Fri,  4 Dec 2026 10:56:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381802;
-	bh=UNPUkJY7rnj7NarCBANHKPUnTx7yDJY+QbEQYB+c03o=;
+	s=korg; t=1796381805;
+	bh=D8JVNRAWYdBgOeZpEmY0FxEBkvD57dqrtqg5LztENzQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=0bJGCElnhgQhzK7j3qwIbwxSwlp560S5oj2iqXQ3mNmDYyRL9rqe2aWPdfLe4nx6V
-	 ottL5tOV+eD3Y4JbOtUZ2B/1lzYqR/p/G3bNoYO08kxftmUNvI3DLyI9Od3CbPHQzB
-	 5J0MCEl6+ICqy3nPNrDo/zp288O9vY6xwPNpw4LE=
+	b=lLCkL4vcRg4AtzdXrOH0WdpVtlZ7n66kXtnP3JW4ft3ajnP24oLgfTziUg9ReuDSr
+	 GBA0IEslHrZDyrHQeDW3u+0VMvBsgwFfzHbsY5unjHCsUxF9Ju+OOV6zJQZ5Gk/yGF
+	 lzgVBIehrVdnJjM9KE+c6dgGMM9Tf2fxSAH3oCjU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Semyon Maryasin <simeon@maryasin.name>,
-	Joshua Crofts <crofts@kernel.org>,
-	Zhang Lixu <lixu.zhang@intel.com>,
-	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
-	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
-	Jiri Kosina <jkosina@suse.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 179/703] HID: sensor: custom: Disable sensor before hub close on removal
-Date: Fri,  4 Dec 2026 19:01:18 +0900
-Message-ID: <20261204100632.630962264@linuxfoundation.org>
+	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+	Sasha Levin <sashal@kernel.org>,
+	Chris Bainbridge <chris.bainbridge@gmail.com>
+Subject: [PATCH 6.18 144/703] wifi: iwlwifi: mvm: correctly check the API version
+Date: Fri,  4 Dec 2026 19:00:43 +0900
+Message-ID: <20261204100631.720984677@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -72,46 +68,54 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+From: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 
-[ Upstream commit 6e66d69837cf07a00cbcdeb6198e08332b422b6c ]
+[ Upstream commit 06cfbf21b33772266a03a580182b74233f41f2b2 ]
 
-When removing an enabled sensor, set its power and reporting states to
-off before closing the hub. Keep the field descriptors alive until the
-state update has completed, and release the hub's open reference.
+The check for the firmware version for the reset handshake
+was wrong. mvm->fw->ucode_ver is the major number itself.
+No need to mask it with IWL_UCODE_MAJOR.
 
-Fixes: 4a7de0519df5 ("HID: sensor: Custom and Generic sensor support")
-Reported-by: Semyon Maryasin <simeon@maryasin.name>
-Closes: https://lore.kernel.org/all/CAM2dg7ewfVJSP4rFyhkCB1Rmd1+X56sAg=eUdbPthG2xrLqwQQ@mail.gmail.com/
-Reviewed-by: Joshua Crofts <crofts@kernel.org>
-Tested-by: Semyon Maryasin <simeon@maryasin.name>
-Tested-by: Zhang Lixu <lixu.zhang@intel.com>
-Signed-off-by: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
-Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Signed-off-by: Jiri Kosina <jkosina@suse.com>
+We could look at the major number from IWL_UCODE_TLV_FW_VERSION
+but we don't remember that number and looking at fw->ucode_ver
+is good enough.
+
+Fixes: 0eaa1f245ac0 ("wifi: iwlwifi: mvm: don't support the reset handshake for old firmwares")
+Reported-and-tested-by: Chris Bainbridge <chris.bainbridge@gmail.com>
+Link: https://lore.kernel.org/linux-wireless/amzVtgQb2p-_nShU@debian.local/
+Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+Link: https://patch.msgid.link/20261114193144.ab54bc9717fc.I8cda260e2ef7aedd790915a17cb6832010f82aa4@changeid
+Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/hid/hid-sensor-custom.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ drivers/net/wireless/intel/iwlwifi/mvm/ops.c | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/hid/hid-sensor-custom.c b/drivers/hid/hid-sensor-custom.c
-index 90e11c4533019..2aa71530a1a30 100644
---- a/drivers/hid/hid-sensor-custom.c
-+++ b/drivers/hid/hid-sensor-custom.c
-@@ -1053,6 +1053,13 @@ static void hid_sensor_custom_remove(struct platform_device *pdev)
- 	/* Remove enable_sensor first as it uses fields via power_state/report_state. */
- 	sysfs_remove_group(&sensor_inst->pdev->dev.kobj,
- 			   &enable_sensor_attr_group);
-+	mutex_lock(&sensor_inst->mutex);
-+	if (sensor_inst->enable) {
-+		set_power_report_state(sensor_inst, false);
-+		sensor_hub_device_close(hsdev);
-+		sensor_inst->enable = false;
-+	}
-+	mutex_unlock(&sensor_inst->mutex);
- 	hid_sensor_custom_remove_attributes(sensor_inst);
- 	sensor_hub_remove_callback(hsdev, hsdev->usage);
- }
+diff --git a/drivers/net/wireless/intel/iwlwifi/mvm/ops.c b/drivers/net/wireless/intel/iwlwifi/mvm/ops.c
+index 3e7c620821069..0208fdb3b75ff 100644
+--- a/drivers/net/wireless/intel/iwlwifi/mvm/ops.c
++++ b/drivers/net/wireless/intel/iwlwifi/mvm/ops.c
+@@ -1412,15 +1412,13 @@ iwl_op_mode_mvm_start(struct iwl_trans *trans, const struct iwl_rf_cfg *cfg,
+ 		 sizeof(mvm->hw->wiphy->fw_version),
+ 		 "%.31s", fw->fw_version);
+ 
+-	trans->conf.fw_reset_handshake =
+-		fw_has_capa(&mvm->fw->ucode_capa,
+-			    IWL_UCODE_TLV_CAPA_FW_RESET_HANDSHAKE);
+-
+-	/* Those firmware versions claim to support the fw_reset_handshake
++	/* Some firmware versions claim to support the fw_reset_handshake
+ 	 * but they are buggy.
+ 	 */
+-	if (IWL_UCODE_MAJOR(mvm->fw->ucode_ver) <= 77)
+-		trans->conf.fw_reset_handshake = false;
++	trans->conf.fw_reset_handshake =
++		fw_has_capa(&mvm->fw->ucode_capa,
++			    IWL_UCODE_TLV_CAPA_FW_RESET_HANDSHAKE) &&
++		mvm->fw->ucode_ver > 77;
+ 
+ 	trans->conf.queue_alloc_cmd_ver =
+ 		iwl_fw_lookup_cmd_ver(mvm->fw,
 -- 
 2.53.0
 
