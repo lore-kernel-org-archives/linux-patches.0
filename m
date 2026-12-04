@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382985;
-	b=JkcSEuDyWjwdBqYbxtDoHXWmC/hHATCzJH/zxj4EPg9dCs8P8O8E6nhW3y0stLTRYAda
-	 M93+KDqPsMkiU/y1YMFyFe8NGyYGY5a7+/N+TR9qJomLRqpL07IV4WwAjn3SWt6OvAhH7
-	 z6OtuQ1A/qA62Khjax12/zMjpGYFN0vQiVprp5+av1FKieGdvsz53nMTKGnWuYVnTZzJR
-	 eiv57y5tzmIJ/jClIzseRAcc7WRj7lSFO565HLKQsiTdeJRwFy5dT/LeJ3jITBO1qnkgj
-	 c+btu3T8GDQmoh56seuW7yReahSEG+UWt8nM/0QVBrrQUavIswf6kxvh03EHrLDWfng==
+	t=1796382988;
+	b=c2KOfbBjc3rE5xZDquzBPSGeHMAtUztr0cFkLWHxy6gJLmUoNDi5pdVqIC3IzZkeG0T+
+	 G5fhGdyxp4qWu/a06CHph0fzPLeOUwNWW0/pTF2iGps7UqQ4GVzT5ulls8fC1mVjMFgMt
+	 mZv2r7cUAkj9UTfoMU+VhrHv1A/etvJUK5W7dubXANmRX7kVYL9g4oO9hhP3BfDlR3P/A
+	 Wapkgd1r0H/mVxYO07R4/EVs07XrBaUdZAvk38Jl25xAS30+NdFD7KTVqIkB+EV9u27qX
+	 pT7Yz8FWrCllCatg0ZxmLAqlnj/AT6BLQmKEQqvS1gAhCoYbb1BrFhnYvZLz8A+TrMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382985;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382988;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=h7dtXIcpGDaCh0dktmVcjzS8KpnxCho73MHAr22x52w=;
-	b=hNs+Rag0GY4RV2DjgauO3vWU5b/CZzPGEj1m8cHJQyVXgRQd82hlvlIgAsD1EU4WVO9i
-	 CZXJxARveSAV4OXfVmcW1z38+CTn4U42jhDABHyReKhPboGGyjMDvbV2RXyk1HHUDsLQw
-	 qfEIStPcs9N1arptwLc/aHQk7ExJKvtYexKAvOJZI2UGhiUzyp6dAAmkKt5QU4r6MemOU
-	 3MfGTeOsDIxRNpSFEFWGr/0dMaFq0dbX+aLPoflh+CPGMf6F6XDI8Ju9YeKRtNJy2zxY2
-	 hLOajaMo0u7sImPZ/nJ7OeWm8iIjqOl3mcI3TPqOC9DhSgu+RvIp36y/uU/Rq+vxJOA==
+	bh=xRNCKQYp1T7gRfTZPnnGN73xB3ez8PL9hXSgtmYD488=;
+	b=Ysc/8g+AvNsVngqp0gJaf7dkZpxh3Fbc1cDiUI5I0F50dKT6ZHjLtPAcfEs0oYyXf2/G
+	 ZdcdDLiRCngfYuposshwHwbyEwQIG787h3fPJ3Y/Y5wKFymWH+Ttnk5Vd8nSWLY4eZi+6
+	 5vuwM+xKBdQuRATtdVCpgBOZbrwyyq7akZa0m9pvW4c8UOVxIX2tMDAB3Sx3SsdMfgfn9
+	 +E3W6He5hvCCVUNaLy563SwgvrDgXyqUI+Wsy4osrYv55cmDbEFpUOdewaRPjeiy35S1J
+	 kSMr8mDlZVf1dztAUgC85pcwEMvoq8t9KjI+NrOzVq61A0bQAub31nZVDfG/z+cp76g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qv0pLU91;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qbNuj8N2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC1BC606A322;
-	Fri,  4 Dec 2026 11:16:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25CC7606A322;
+	Fri,  4 Dec 2026 11:16:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qv0pLU91
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 501CF1F000C2;
-	Fri,  4 Dec 2026 11:16:25 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qbNuj8N2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94E981F000C2;
+	Fri,  4 Dec 2026 11:16:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382985;
-	bh=h7dtXIcpGDaCh0dktmVcjzS8KpnxCho73MHAr22x52w=;
+	s=korg; t=1796382988;
+	bh=xRNCKQYp1T7gRfTZPnnGN73xB3ez8PL9hXSgtmYD488=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=qv0pLU913TAIJTnJ6qEHqHFTzcP5xZYRyS3ZVAO1qSx1Dp/83J8RtSv37HbDmQfjI
-	 OuDdXYyzJ6EH8QP0O981fFD0mYUDm/aSxZqZXGG7grFVzdVhjt/dDHDcZq/nyUL0xj
-	 ETIf2jZ9QbMv3z0hNGfIF6GZX7C8+LXE+/UNPYp0=
+	b=qbNuj8N2sqZFA4HesVa3HWv+8i/zsvk+9F+rMziworZF94fXmZa/d3HQrR67LcHlw
+	 HpSk81MeTHNCwi+Qd/KnbV5/p6y096xljT/tsVFfXBCxXqoNIezVTZ7am1obPmIBCd
+	 PKKuFrb2VjCkm1hgfA4xvTDx+yHg1sMjE3vjeV4I=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Iago Toral Quiroga <itoral@igalia.com>,
 	=?UTF-8?q?Ma=C3=ADra=20Canal?= <mcanal@igalia.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 679/703] drm/vc4: Rebuild the V3D interrupt mask on every power transition
-Date: Fri,  4 Dec 2026 19:09:38 +0900
-Message-ID: <20261204100645.878971825@linuxfoundation.org>
+Subject: [PATCH 6.18 680/703] drm/vc4: Look up the async page flip fence before committing the flip
+Date: Fri,  4 Dec 2026 19:09:39 +0900
+Message-ID: <20261204100645.908419923@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -71,109 +71,97 @@ Content-Transfer-Encoding: 8bit
 
 From: Maíra Canal <mcanal@igalia.com>
 
-[ Upstream commit 83dd19480c105c8bf96c93fb18b2ea554b44445d ]
+[ Upstream commit f9fc6da01a290609428d308033143f1d96ab658f ]
 
-The out-of-memory interrupt is armed once, by bin_bo_alloc(), when the
-binner BO is allocated. vc4_irq_disable() masks it on the way down,
-vc4_irq_enable() brings back only the render bits, and bin_bo_alloc() does
-not run again for a binner BO that is still referenced. An overflow after
-an autosuspend therefore raises nothing and the binner stalls, until the
-hangcheck resets the GPU and arms the interrupt again.
+vc4_async_page_flip_common() ignores dma_resv_get_singleton() failures.
+By then the plane state already points at the new framebuffer, so the
+flip is never completed. So, its state leaks, the vblank reference is
+never dropped and the event is never sent.
 
-Therefore, derive the out-of-memory bit in vc4_irq_enable() from whether a
-binner BO exists, which is the condition bin_bo_alloc() was standing in
-for.
-
-While here, clear the complement of the wanted mask while enabling.
-V3D_INTENA and V3D_INTDIS are set/clear registers and the driver only ever
-set bits, so a source left enabled will stay enabled and can reach
-vc4_irq(), which returns IRQ_NONE for anything outside the three bits it
-handles.
+Look up the fence before changing any state, so the error can be properly
+returned to userspace.
 
 Cc: stable@vger.kernel.org
-Fixes: 35c8b4b2c0fe ("drm/vc4: Allocate binner bo when starting to use the V3D")
+Fixes: d19e00ee06a9 ("drm/vc4: crtc: Fix out of order frames during asynchronous page flips")
 Reviewed-by: Iago Toral Quiroga <itoral@igalia.com>
-Link: https://patch.msgid.link/20261111-vc4-irq-cleanup-v2-2-aa757bb742f2@igalia.com
+Link: https://patch.msgid.link/20261114-vc4-async-flip-fixes-v2-3-d33cbe99ed5d@igalia.com
 Signed-off-by: Maíra Canal <mcanal@igalia.com>
-[ sashal: Kept the existing V3D_DRIVER_IRQS define (upstream removes it) because vc4_irq_prepare() still uses it here, and context lines differ slightly due to older surrounding code. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/vc4/vc4_irq.c |   37 +++++++++++++++++++++----------------
- 1 file changed, 21 insertions(+), 16 deletions(-)
+ drivers/gpu/drm/vc4/vc4_crtc.c |   27 ++++++++++++---------------
+ 1 file changed, 12 insertions(+), 15 deletions(-)
 
---- a/drivers/gpu/drm/vc4/vc4_irq.c
-+++ b/drivers/gpu/drm/vc4/vc4_irq.c
-@@ -266,6 +266,7 @@ void
- vc4_irq_enable(struct drm_device *dev)
+--- a/drivers/gpu/drm/vc4/vc4_crtc.c
++++ b/drivers/gpu/drm/vc4/vc4_crtc.c
+@@ -948,33 +948,22 @@ static void vc4_async_page_flip_fence_cb
+ 	queue_work(vc4_crtc->async_flip_wq, &flip_state->work);
+ }
+ 
+-static int vc4_async_set_fence_cb(struct drm_device *dev,
+-				  struct vc4_async_flip_state *flip_state)
++static void vc4_async_set_fence_cb(struct vc4_async_flip_state *flip_state)
  {
- 	struct vc4_dev *vc4 = to_vc4_dev(dev);
-+	u32 mask = V3D_INT_FLDONE | V3D_INT_FRDONE;
+-	struct drm_framebuffer *fb = flip_state->fb;
+-	struct drm_gem_dma_object *dma_bo = drm_fb_dma_get_gem_obj(fb, 0);
+ 	struct vc4_crtc *vc4_crtc = to_vc4_crtc(flip_state->crtc);
+-	int ret;
  
- 	if (WARN_ON_ONCE(vc4->gen > VC4_GEN_4))
- 		return;
-@@ -273,10 +274,18 @@ vc4_irq_enable(struct drm_device *dev)
- 	if (!vc4->v3d)
- 		return;
+ 	INIT_WORK(&flip_state->work, vc4_async_page_flip_work);
  
--	/* Enable the render done interrupts. The out-of-memory interrupt is
--	 * enabled as soon as we have a binner BO allocated.
-+	/* Arming the OOM interrupt before there is a binner BO would raise an
-+	 * interrupt nothing can clear.
+-	ret = dma_resv_get_singleton(dma_bo->base.resv, DMA_RESV_USAGE_READ,
+-				     &flip_state->fence);
+-	if (ret)
+-		return ret;
+-
+ 	if (flip_state->fence &&
+ 	    !dma_fence_add_callback(flip_state->fence, &flip_state->cb,
+ 				    vc4_async_page_flip_fence_cb))
+-		return 0;
++		return;
+ 
+ 	/* No fence or the fence has already signaled. Complete the flip
+ 	 * immediately, after earlier queued flips.
  	 */
--	V3D_WRITE(V3D_INTENA, V3D_INT_FLDONE | V3D_INT_FRDONE);
-+	if (vc4->bin_bo)
-+		mask |= V3D_INT_OUTOMEM;
-+
-+	/* Clear any pending interrupts someone might have left around for us. */
-+	V3D_WRITE(V3D_INTCTL, mask);
-+
-+	/* Enable our set of interrupts, masking out any others. */
-+	V3D_WRITE(V3D_INTDIS, ~mask);
-+	V3D_WRITE(V3D_INTENA, mask);
+ 	flush_workqueue(vc4_crtc->async_flip_wq);
+ 	vc4_async_page_flip_work(&flip_state->work);
+-
+-	return 0;
  }
  
- void
-@@ -291,14 +300,14 @@ vc4_irq_disable(struct drm_device *dev)
- 		return;
+ static int
+@@ -983,14 +972,22 @@ vc4_async_page_flip_common(struct drm_cr
+ 			   struct drm_pending_vblank_event *event,
+ 			   uint32_t flags)
+ {
+-	struct drm_device *dev = crtc->dev;
++	struct drm_gem_dma_object *dma_bo = drm_fb_dma_get_gem_obj(fb, 0);
+ 	struct drm_plane *plane = crtc->primary;
+ 	struct vc4_async_flip_state *flip_state;
++	int ret;
  
- 	/* Disable sending interrupts for our driver's IRQs. */
--	V3D_WRITE(V3D_INTDIS, V3D_DRIVER_IRQS);
--
--	/* Clear any pending interrupts we might have left. */
--	V3D_WRITE(V3D_INTCTL, V3D_DRIVER_IRQS);
-+	V3D_WRITE(V3D_INTDIS, ~0);
+ 	flip_state = kzalloc(sizeof(*flip_state), GFP_KERNEL);
+ 	if (!flip_state)
+ 		return -ENOMEM;
  
- 	/* Finish any interrupt handler still in flight. */
- 	synchronize_irq(vc4->irq);
- 
-+	/* Clear any pending interrupts we might have left. */
-+	V3D_WRITE(V3D_INTCTL, ~0);
-+
- 	cancel_work_sync(&vc4->overflow_mem_work);
- }
- 
-@@ -344,16 +353,12 @@ void vc4_irq_reset(struct drm_device *de
- 	if (WARN_ON_ONCE(vc4->gen > VC4_GEN_4))
- 		return;
- 
--	/* Acknowledge any stale IRQs. */
--	V3D_WRITE(V3D_INTCTL, V3D_DRIVER_IRQS);
--
--	/*
--	 * Turn all our interrupts on.  Binner out of memory is the
--	 * only one we expect to trigger at this point, since we've
--	 * just come from poweron and haven't supplied any overflow
--	 * memory yet.
-+	/* bin_bo_alloc() may arm OUTOMEM between the bin_bo check and the
-+	 * INTDIS write in vc4_irq_enable(), which would then mask it again.
- 	 */
--	V3D_WRITE(V3D_INTENA, V3D_DRIVER_IRQS);
-+	scoped_guard(mutex, &vc4->bin_bo_lock) {
-+		vc4_irq_enable(dev);
++	ret = dma_resv_get_singleton(dma_bo->base.resv, DMA_RESV_USAGE_READ,
++				     &flip_state->fence);
++	if (ret) {
++		kfree(flip_state);
++		return ret;
 +	}
++
+ 	drm_framebuffer_get(fb);
+ 	flip_state->fb = fb;
+ 	flip_state->crtc = crtc;
+@@ -1016,7 +1013,7 @@ vc4_async_page_flip_common(struct drm_cr
+ 	 */
+ 	drm_atomic_set_fb_for_plane(plane->state, fb);
  
- 	spin_lock_irqsave(&vc4->job_lock, irqflags);
- 	vc4_cancel_bin_job(dev);
+-	vc4_async_set_fence_cb(dev, flip_state);
++	vc4_async_set_fence_cb(flip_state);
+ 
+ 	/* Driver takes ownership of state on successful async commit. */
+ 	return 0;
 
 
