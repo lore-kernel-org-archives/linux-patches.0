@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388777;
-	b=O0zjV7L/bG/oj0PwuOiIve8N0ma4X6V2yTym0b4XcjRQ0mNd23Epl42sUE33J1tMUknU
-	 7zBlBZ0Ah0ZPxPya6msvACA0KewDTgCD4gad+YA0OWrG8E/dYrZtpsot1kJaRMl5bXqmh
-	 yYOtqlH1EqnMFl8zwr3XgSS+u51oD2TAmXLT3FcpjXGUGQDKWnpNS8w0ZWOXaOB+V0Zf2
-	 BkfWcGDyJLC1MZWCudrpbjOKMULw2aVcvCdem5R8+N7OWSde+7cIyElKkb+/5Xk9bnPWI
-	 /tBgrvpQKSNzR+HEOcNgZvg5H/RDeYoEha0bTgIQUEMo98I+kTcx1rwzH/ug1xG1TLg==
+	t=1796388779;
+	b=cH+Iahl4HkL2lp8ioEbnDYAXf57SMiPxI+fdLcTz/XZAOdDlzgzhnYHc0Yc8sXnzOuuj
+	 cPmV2qOtUgN3VucCBjyb/8lV45xUD0LsEj7ZLG6TE35Ah4oFRyJsQtWxGTLi9qf+vReAQ
+	 +ONT5ZqMUzA0nVki6i+uy+RUQ3oPUeqcOLCjzVFhtMBeikr30HzboOU5r4paJ73jIrjnp
+	 5NqYguhVfdyzfHO0G1DQLNz13ew2hHtDyQNlJCelTZ618+LNh3/tsYEnKp8yeELY8MaJ6
+	 XMztJ/yCWKyrPaSrfh3s6pA+STtQwiK89G3TyQKLAqNoKOoVyqpi4t3SM4buG2v6yQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388777;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388779;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=VrqDraDGUIRVERgQesY4VKYCDGthbbJZQ3iubPPTApw=;
-	b=HUirCpD+hCG6QSg+/W5f/9kYPLzblEo5QW3KA7mLW0ZEWOJ8JeYGswk1XmEDQ8bwEqvW
-	 7Fmah/Xqhk5fdlUQz5k8oSGkUXwYHHVqzMxBpWIXQHypPKj4sNOL3nQ8Cl9ZR8FfDYKwO
-	 ErK+90mlH3mIGmWXwh69KwD4iADTiOhd685fg7IZX7lCyI0NM69jIk+Lt63PTR0+rdvg5
-	 tQreuX5Lts92JgWFzKx/bEgkUQvGyp+QcFQPvBsDBrd+pr2AeDpkfybLi5PmS+6P04eBk
-	 4ZiahNZZTcVsrvBVq9CyeCw8ZD5FN0iFCebV6J3Aa7FAXBmm95yg/Tk6fHoKmmBD7OA==
+	bh=MCHP53jdK3MjdwI0TAHbu04qUH4rnc+5P4nsh5bYUc8=;
+	b=4Eu6obRbW7X/2g5aKcYhzjixYrDPY7To/eQlSFmLBkeBFNzx6wIxp5HjEHlHz1kzcr3W
+	 5i9RzxUnmcD1q+qDyRSAZXKCQc4JrSSNesxHYxIKHLLGW85VYEWYdUmsS2MCJrJ/fzjHF
+	 /dgDuglP2GAltQj8TKk32iupNQS9e17DNmG0XuL8lpFWHSk6SvIg2pTlk7Xzn4V1FD8C2
+	 pMigM3Xz77ajotBQtMYv8wuvtMlH4lg3/bdLn0WyWSboEeV69LzpCzyuVeCS9XjKuPVPZ
+	 JvFOpzgXmq8IiXeiGjja6dPKqUE4N9+FS3XZMLNJ2R7ObfMkGwE/llfWae8c9y0lg2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cP8pRX2H;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=s2Q9Cg0G;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16E4F606A32F;
-	Fri,  4 Dec 2026 12:52:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 931A3606A334;
+	Fri,  4 Dec 2026 12:52:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cP8pRX2H
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E67461F000C2;
-	Fri,  4 Dec 2026 12:52:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=s2Q9Cg0G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF4DF1F00A05;
+	Fri,  4 Dec 2026 12:52:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388776;
-	bh=VrqDraDGUIRVERgQesY4VKYCDGthbbJZQ3iubPPTApw=;
+	s=korg; t=1796388779;
+	bh=MCHP53jdK3MjdwI0TAHbu04qUH4rnc+5P4nsh5bYUc8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cP8pRX2HSzeWWWce28FLxUDPNF3iUogcq/nKOe/K25/gvKPnb31tMkITnRqK7IW5m
-	 OGrqhjHb/Qaz/1yQ6hwZyjPegFZeHx1Ni3n0tJXHG/zuEAXRnOeE+k68IzCeMyYh2i
-	 i+b7XXck45EjqZij7SPcFnZtdWm/RccU75eWMjCQ=
+	b=s2Q9Cg0G28su+7UJc+BJ3kVCDQH0rxPAyNQF48SzYliY8ORzl7eT+qTNGvgiz6hUM
+	 Gz21YO56cMFv7ukWGbizqJ8/4bag3E95kZkf6BAiCobz6nz2kxxOcVjVR9fGFpZyAd
+	 HPbGeX5A1AiXa9sdTEw+Q5O6gFivdHSxNBsjl0B8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	stable <stable@kernel.org>,
-	Elson Serrao <elson.serrao@oss.qualcomm.com>,
+	Selvarasu Ganesan <selvarasu.g@samsung.com>,
 	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0748/1059] usb: dwc3: clear forceRM when issuing EndTransfer
-Date: Fri,  4 Dec 2026 19:04:39 +0900
-Message-ID: <20261204100703.370742800@linuxfoundation.org>
+Subject: [PATCH 6.1 0749/1059] usb: dwc3: gadget: Issue no-op Start Transfer only for stream endpoints
+Date: Fri,  4 Dec 2026 19:04:40 +0900
+Message-ID: <20261204100703.396768449@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,143 +69,148 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Elson Serrao <elson.serrao@oss.qualcomm.com>
+From: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
 
-[ Upstream commit b58e6200450d350314db0ecda7d6d1bde3281e80 ]
+[ Upstream commit e616d91e02881983e5dadf6980c4aa08123800b3 ]
 
-The forceRM bit of the DEPCMD register controls the behavior of the
-EndTransfer command used to stop an active transfer. Older DWC3
-programming guide revisions recommended setting forceRM=1 when
-issuing EndTransfer. Newer programming guide revisions recommend
-issuing EndTransfer with forceRM cleared.
+The function driver may re-enable an endpoint before the End Transfer
+command issued on ep disable completes. The no-op Start Transfer issued
+on ep enable then fails with "No Resource".
 
-With forceRM=1 on DWC_usb31 v2.00a and v2.10a controllers, a transfer
-aborted through the ep_dequeue path was observed to remain active
-after EndTransfer completion. A subsequent StartTransfer issued on the
-same endpoint triggered writes associated with the aborted transfer.
-This resulted in an SMMU fault because the transfer buffer had already
-been unmapped during EndTransfer command-completion cleanup.
+Only stream endpoints need the no-op Start Transfer to initiate a
+stream. Other bulk and interrupt endpoints start their transfer when a
+request is queued. Skip it for those endpoints, and move it to a helper
+to be reused.
 
-Using forceRM=0 eliminates the issue. Although older DWC3 programming
-guide revisions recommended setting forceRM=1, no issues are known
-from using forceRM=0. Clear forceRM when issuing EndTransfer to provide
-consistent EndTransfer behavior and align with newer programming guide
-recommendations.
-
-Fixes: 1e43c86d84fb ("usb: dwc3: core: Add DWC31 version 2.00a controller")
+Fixes: a97ea994605e ("usb: dwc3: gadget: offset Start Transfer latency for bulk EPs")
 Cc: stable <stable@kernel.org>
-Signed-off-by: Elson Serrao <elson.serrao@oss.qualcomm.com>
-Acked-by: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
-Link: https://patch.msgid.link/20260813151456.867008-1-elson.serrao@oss.qualcomm.com
+Reported-by: Selvarasu Ganesan <selvarasu.g@samsung.com>
+Closes: https://lore.kernel.org/linux-usb/20260227121236.963-1-selvarasu.g@samsung.com/
+Signed-off-by: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
+Link: https://patch.msgid.link/227e97e30d26a017c92d7008a8633c01f955d088.1792542945.git.Thinh.Nguyen@synopsys.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Stable-dep-of: e616d91e0288 ("usb: dwc3: gadget: Issue no-op Start Transfer only for stream endpoints")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/usb/dwc3/ep0.c    |  2 +-
- drivers/usb/dwc3/gadget.c | 21 +++++++++++++--------
- 2 files changed, 14 insertions(+), 9 deletions(-)
+ drivers/usb/dwc3/gadget.c | 97 ++++++++++++++++++++-------------------
+ 1 file changed, 50 insertions(+), 47 deletions(-)
 
-diff --git a/drivers/usb/dwc3/ep0.c b/drivers/usb/dwc3/ep0.c
-index c4aa925bcd7cf..764360ac7e368 100644
---- a/drivers/usb/dwc3/ep0.c
-+++ b/drivers/usb/dwc3/ep0.c
-@@ -311,7 +311,7 @@ void dwc3_ep0_out_start(struct dwc3 *dwc)
- 
- 		dwc3_ep->flags &= ~DWC3_EP_DELAY_STOP;
- 		if (dwc->connected)
--			dwc3_stop_active_transfer(dwc3_ep, true, true);
-+			dwc3_stop_active_transfer(dwc3_ep, false, true);
- 		else
- 			dwc3_remove_requests(dwc, dwc3_ep, -ESHUTDOWN);
- 	}
 diff --git a/drivers/usb/dwc3/gadget.c b/drivers/usb/dwc3/gadget.c
-index 1ed6f4fc89eb9..67ec3de16652c 100644
+index 67ec3de16652c..01f2729bcbfb5 100644
 --- a/drivers/usb/dwc3/gadget.c
 +++ b/drivers/usb/dwc3/gadget.c
-@@ -962,7 +962,7 @@ static int __dwc3_gadget_ep_enable(struct dwc3_ep *dep, unsigned int action)
- 			 * controller to generate an ERDY to initiate the
- 			 * stream.
- 			 */
--			dwc3_stop_active_transfer(dep, true, true);
-+			dwc3_stop_active_transfer(dep, false, true);
+@@ -862,6 +862,54 @@ static int dwc3_gadget_resize_tx_fifos(struct dwc3_ep *dep)
+ 	return 0;
+ }
  
- 			/*
- 			 * All stream eps will reinitiate stream on NoStream
-@@ -990,7 +990,7 @@ void dwc3_remove_requests(struct dwc3 *dwc, struct dwc3_ep *dep, int status)
- {
- 	struct dwc3_request		*req;
- 
--	dwc3_stop_active_transfer(dep, true, false);
-+	dwc3_stop_active_transfer(dep, false, false);
- 
- 	/* If endxfer is delayed, avoid unmapping requests */
- 	if (dep->flags & DWC3_EP_DELAY_STOP)
-@@ -1676,7 +1676,7 @@ static int __dwc3_gadget_kick_transfer(struct dwc3_ep *dep)
- 		if (ret == -EAGAIN)
++static int dwc3_gadget_ep_start_noop_transfer(struct dwc3_ep *dep)
++{
++	struct dwc3_gadget_ep_cmd_params params;
++	struct dwc3		*dwc = dep->dwc;
++	struct dwc3_trb		*trb;
++	dma_addr_t		trb_dma;
++	u32			cmd;
++	int			ret;
++
++	memset(&params, 0, sizeof(params));
++	trb = &dep->trb_pool[0];
++	trb_dma = dwc3_trb_dma_offset(dep, trb);
++
++	params.param0 = upper_32_bits(trb_dma);
++	params.param1 = lower_32_bits(trb_dma);
++
++	cmd = DWC3_DEPCMD_STARTTRANSFER;
++
++	ret = dwc3_send_gadget_ep_cmd(dep, cmd, &params);
++	if (ret < 0)
++		return ret;
++
++	/*
++	 * For streams, at start, there maybe a race where the host primes the
++	 * endpoint before the function driver queues a request to initiate a
++	 * stream. In that case, the controller will not see the prime to
++	 * generate the ERDY and start stream. To workaround this, issue a
++	 * no-op TRB as normal, but end it immediately. As a result, when the
++	 * function driver queues the request, the next START_TRANSFER command
++	 * will cause the controller to generate an ERDY to initiate the
++	 * stream.
++	 */
++	dwc3_stop_active_transfer(dep, false, true);
++
++	/*
++	 * All stream eps will reinitiate stream on NoStream rejection.
++	 *
++	 * However, if the controller is capable of TXF_FLUSH_BYPASS, then IN
++	 * direction endpoints will automatically restart the stream without
++	 * the driver initiation.
++	 */
++	if (!dep->direction ||
++	    !(dwc->hwparams.hwparams9 & DWC3_GHWPARAMS9_DEV_TXF_FLUSH_BYPASS))
++		dep->flags |= DWC3_EP_FORCE_RESTART_STREAM;
++
++	return 0;
++}
++
+ /**
+  * __dwc3_gadget_ep_enable - initializes a hw endpoint
+  * @dep: endpoint to be initialized
+@@ -929,55 +977,10 @@ static int __dwc3_gadget_ep_enable(struct dwc3_ep *dep, unsigned int action)
+ 	 * Issue StartTransfer here with no-op TRB so we can always rely on No
+ 	 * Response Update Transfer command.
+ 	 */
+-	if (usb_endpoint_xfer_bulk(desc) ||
+-			usb_endpoint_xfer_int(desc)) {
+-		struct dwc3_gadget_ep_cmd_params params;
+-		struct dwc3_trb	*trb;
+-		dma_addr_t trb_dma;
+-		u32 cmd;
+-
+-		memset(&params, 0, sizeof(params));
+-		trb = &dep->trb_pool[0];
+-		trb_dma = dwc3_trb_dma_offset(dep, trb);
+-
+-		params.param0 = upper_32_bits(trb_dma);
+-		params.param1 = lower_32_bits(trb_dma);
+-
+-		cmd = DWC3_DEPCMD_STARTTRANSFER;
+-
+-		ret = dwc3_send_gadget_ep_cmd(dep, cmd, &params);
++	if (dep->stream_capable) {
++		ret = dwc3_gadget_ep_start_noop_transfer(dep);
+ 		if (ret < 0)
  			return ret;
- 
--		dwc3_stop_active_transfer(dep, true, true);
-+		dwc3_stop_active_transfer(dep, false, true);
- 
- 		list_for_each_entry_safe(req, tmp, &dep->started_list, list)
- 			dwc3_gadget_move_cancelled_request(req, DWC3_REQUEST_STATUS_DEQUEUED);
-@@ -1715,6 +1715,11 @@ static void dwc3_schedule_err_recovery(struct dwc3 *dwc);
-  * the controller won't update the TRB progress on command
-  * completion. It also won't clear the HWO bit in the TRB.
-  * The command will also not complete immediately in that case.
-+ *
-+ * Older programming guide revisions recommended setting ForceRM to 1
-+ * when ending a transfer. Newer programming guide revisions now
-+ * recommend keeping ForceRM cleared, and TRBs are properly updated
-+ * on command completion.
-  */
- static int __dwc3_stop_active_transfer(struct dwc3_ep *dep, bool force, bool interrupt)
- {
-@@ -1843,7 +1848,7 @@ static int dwc3_gadget_start_isoc_quirk(struct dwc3_ep *dep)
- 		 * to wait for the next XferNotReady to test the command again
- 		 */
- 		if (cmd_status == 0) {
--			dwc3_stop_active_transfer(dep, true, true);
-+			dwc3_stop_active_transfer(dep, false, true);
- 			return 0;
- 		}
+-
+-		if (dep->stream_capable) {
+-			/*
+-			 * For streams, at start, there maybe a race where the
+-			 * host primes the endpoint before the function driver
+-			 * queues a request to initiate a stream. In that case,
+-			 * the controller will not see the prime to generate the
+-			 * ERDY and start stream. To workaround this, issue a
+-			 * no-op TRB as normal, but end it immediately. As a
+-			 * result, when the function driver queues the request,
+-			 * the next START_TRANSFER command will cause the
+-			 * controller to generate an ERDY to initiate the
+-			 * stream.
+-			 */
+-			dwc3_stop_active_transfer(dep, false, true);
+-
+-			/*
+-			 * All stream eps will reinitiate stream on NoStream
+-			 * rejection.
+-			 *
+-			 * However, if the controller is capable of
+-			 * TXF_FLUSH_BYPASS, then IN direction endpoints will
+-			 * automatically restart the stream without the driver
+-			 * initiation.
+-			 */
+-			if (!dep->direction ||
+-			    !(dwc->hwparams.hwparams9 &
+-			      DWC3_GHWPARAMS9_DEV_TXF_FLUSH_BYPASS))
+-				dep->flags |= DWC3_EP_FORCE_RESTART_STREAM;
+-		}
  	}
-@@ -2131,7 +2136,7 @@ static int dwc3_gadget_ep_dequeue(struct usb_ep *ep,
- 			struct dwc3_request *t;
  
- 			/* wait until it is processed */
--			dwc3_stop_active_transfer(dep, true, true);
-+			dwc3_stop_active_transfer(dep, false, true);
- 
- 			/*
- 			 * Remove any started request if the transfer is
-@@ -2208,7 +2213,7 @@ int __dwc3_gadget_ep_set_halt(struct dwc3_ep *dep, int value, int protocol)
- 			return 0;
- 		}
- 
--		dwc3_stop_active_transfer(dep, true, true);
-+		dwc3_stop_active_transfer(dep, false, true);
- 
- 		list_for_each_entry_safe(req, tmp, &dep->started_list, list)
- 			dwc3_gadget_move_cancelled_request(req, DWC3_REQUEST_STATUS_STALLED);
-@@ -3267,7 +3272,7 @@ static void dwc3_nostream_work(struct work_struct *work)
- 		dwc3_send_gadget_generic_command(dwc, cmd, dep->number);
- 	} else {
- 		dep->flags |= DWC3_EP_DELAY_START;
--		dwc3_stop_active_transfer(dep, true, true);
-+		dwc3_stop_active_transfer(dep, false, true);
- 		spin_unlock_irqrestore(&dwc->lock, flags);
- 		return;
- 	}
-@@ -3611,7 +3616,7 @@ static bool dwc3_gadget_endpoint_trbs_complete(struct dwc3_ep *dep,
- 	if (usb_endpoint_xfer_isoc(dep->endpoint.desc) &&
- 		list_empty(&dep->started_list) &&
- 		(list_empty(&dep->pending_list) || status == -EXDEV))
--		dwc3_stop_active_transfer(dep, true, true);
-+		dwc3_stop_active_transfer(dep, false, true);
- 	else if (dwc3_gadget_ep_should_continue(dep))
- 		if (__dwc3_gadget_kick_transfer(dep) == 0)
- 			no_started_trb = false;
+ out:
 -- 
 2.53.0
 
