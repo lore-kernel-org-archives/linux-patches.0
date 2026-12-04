@@ -1,59 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382196;
-	b=zHkr8R3gkuVca1kz/1J0Fufj9KREMLeCTowuw0OfcW6lEeKevS8udkYmgw0dFG+EJ1Q3
-	 0d6nrryxovIp6wzWhFrrtdhzjYQODjA4FPiqNX3tnpc+Fb/Fck4TZvlLcC6l0vHeIuPrr
-	 nNJ/PdZNWqR+8F4CeLRIVZID9hHSnj+mbkvpy1LPvQi60u1CPBw9rpt6qgW5aUblHgw65
-	 bncuyQgE9zXaOizsaDpzCP5LvZAaJDQezgWgxFspoo+XQkSTLxMZbsQKx0igb973/8kvc
-	 xfJi2krpfazqRB3nOzIm2TLeAKFtvvSe2uTT/12EAqF63tTtKfMgolF7ZxpEHUKdTfw==
+	t=1796382198;
+	b=UFpJib1RohONL2I2dyD4coWJaTGDOrz3v0Nji+LaEpHNzx6P6NuqN46Wu4bLf/6+6wwE
+	 hcMTiSMwfpM9bY6QQSdwSe09+Odh22KdUg0LJS37WGwhC317JS2VgOCQZBh1brJLzbeH0
+	 1KdjRHaNEb1/Jj+Q6q896VrS3rKp4uE0bkwidQiykrqhlkRLE/ih0eefioQoxU1OQidhe
+	 78Idq/WSlSJTt2nwqCq7229CBvGaXC4eHv1hBM/WXKchfkc0Q1EoOO5j6KFMInAWpe6iO
+	 ok0ndnGYDxwUQO3wq6xpzcbExTRrsi+2513b52R/VyncVJoSkhj3dO3+jlDNrCfzjzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382196;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382198;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=9c1W+RSML4nHVS+yR0QFOKzW0PeksFHDZAY5A4f6cuE=;
-	b=24VW91vb+FK15t/HCd3Zw/keQ9q+1Zr80hG26d4o5GNH82LZsIGkF0CeBDHOcDYN5r4X
-	 cTmEyDSWR1ukzel0Q3zJBH8aIjC/azHoOBqnVa8sXTueDTE4ick1sAHljddGXcH8OOkim
-	 jXqEpJ0HTReYKl3FWPq7DIcSMmg7aN3QHKK2/ZWcSLFPAyecwplXx6UYZ5KUNx/VtWe1s
-	 5obgpsXZYZpGTq1qmYqpiDPpQLFNuCmuez60XqsBYAQedr/UyqGtsronSxZRScusdlt4U
-	 4gj4Epk8NVLvIoSdMaUPikmNBekmhHv1oBO6jZVs2Qr6wJWBVkuWm9BJiUyL/7QzgkA==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=X30ZH13dXhOpFrExyUXXTNNRTL1AZW9UoreQ21/u85g=;
+	b=JeTM5cCnFWP0RM2jJ7fl2PcEMBmE6j09a+1Ofc1DQxImE4KzU9XaiGbNfcGDtj2CUiCU
+	 HkZk0qioq1C+upByKMB5YvWSfy+olDqNvFY3kcZP77r5MWKFCGYo0A3zpnoPv+BcCtdzP
+	 LuQym7re8FF1VTAqR2FxEMY0Sv5u+DQwPFY8dVlz8YexCOuiim6n6LPHatgzGo7wD5Nf8
+	 M9xPZBXrolUnoJs2x0i52Jn6dfl0U0wjrskX9Duj3cOOuJCyqx7alkYVq+ZHEgJE9rDKh
+	 DEtU4MxnhYGvqLT4fq3+crntMBycESvYz8nW/MNYWeA0x0msynkGPp0/w0rZpyMeolQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0EStMJyc;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NsLxsSTH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5CD7606A322;
-	Fri,  4 Dec 2026 11:03:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 519C2606A32C;
+	Fri,  4 Dec 2026 11:03:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0EStMJyc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6752A1F000C2;
-	Fri,  4 Dec 2026 11:03:15 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NsLxsSTH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC79E1F000CE;
+	Fri,  4 Dec 2026 11:03:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382195;
-	bh=9c1W+RSML4nHVS+yR0QFOKzW0PeksFHDZAY5A4f6cuE=;
+	s=korg; t=1796382198;
+	bh=X30ZH13dXhOpFrExyUXXTNNRTL1AZW9UoreQ21/u85g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=0EStMJyczuvhHgGYYM67KzMAAocFwxy2T3k/wGKy8nXM5dxMsWCDUXe/mP/JFy1Dj
-	 PqeAhW4EqvWG4KCibJituOOVd/SailV15BzGq4qLWh87nj20X6mX6fHx75f3xbyo56
-	 xk+ymYzGf1FuORBUmdz2bH3bgJxGLV6oLLB8hGwg=
+	b=NsLxsSTH4ydR1xMXKZx9fD7W0a1Go2n7mMdDIHLg9BcXt/HRGr16RQa/H6XhMT561
+	 LNjoukjCJ7tLNSq1dpOe/ndWDy+CnAg6FQz9Pz+08gAP1qqsk4X/2Xual//eoV81tj
+	 Myhb/J1061lPqwENkHfOIUWu8hosbdIbm2Jvc6eY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	=?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	Zack Rusin <zack.rusin@broadcom.com>,
-	Louis Chauvet <louis.chauvet@bootlin.com>,
-	Javier Martinez Canillas <javierm@redhat.com>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	dri-devel@lists.freedesktop.org
-Subject: [PATCH 6.18 349/703] drm/vblank: timer: Do not block within critical section
-Date: Fri,  4 Dec 2026 19:04:08 +0900
-Message-ID: <20261204100637.076058539@linuxfoundation.org>
+	Matthew Brost <matthew.brost@intel.com>,
+	Zongyao Bai <zongyao.bai@intel.com>,
+	Shuicheng Lin <shuicheng.lin@intel.com>
+Subject: [PATCH 6.18 350/703] drm/xe/guc: Treat CT-disabled TLB invalidation as cancelled
+Date: Fri,  4 Dec 2026 19:04:09 +0900
+Message-ID: <20261204100637.106801233@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -69,130 +62,96 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Thomas Zimmermann <tzimmermann@suse.de>
+From: Zongyao Bai <zongyao.bai@intel.com>
 
-commit f02d1f70d361c42d09569e51612d6be5ffceb7d6 upstream.
+commit b865310c41f5b68c7de3bec86f205ba8cd284fd1 upstream.
 
-Remove try-to-cancel loop from drm_crtc_vblank_start_timer() to avoid
-a possible livelock while spinning within the loop. Hold interval_lock
-when starting and forwarding the vblank timer's hrtimer to avoid
-forwarding an already queued timer.
+During a GT reset the GuC CT channel goes through two states before it
+is enabled again:
 
-The vblank helper drm_vblank_disable_and_save() and the vblank IRQ
-handler hold the spin lock vblank_time_lock at some point. This can
-result in a deadlock if the vblank timer's disable code in
-drm_crtc_vblank_cancel_timer() calls hrtimer_cancel() directly: the
-helper waits for the timer function to complete and the timer function
-waits for the helper to release vblank_time_lock.
+  gt_reset_worker()
+    xe_uc_stop()              ENABLED  -> STOPPED    send: -ECANCELED
+    xe_tlb_inval_reset()
+    do_gt_reset()
+    do_gt_restart()
+      xe_uc_sanitize_reset()  STOPPED  -> DISABLED   send: -ENODEV
+      GuC load, CT enable     DISABLED -> ENABLED
 
-drm_crtc_vblank_cancel_timer() works around this problem by calling
-hrtimer_try_to_cancel() instead. For re-enabling the vblank timer,
-drm_crtc_vblank_start_timer() currently waits for the vblank timer
-to stop. It runs into the same locking problem while waiting for the
-timer function to complete.
+xe_tlb_inval_issue() treats -ECANCELED as "undelivered, report done",
+but -ENODEV is propagated to the caller. A userptr invalidation from an
+MMU notifier (e.g. munmap() on a fault-mode VM) issued in the DISABLED
+window thus trips the XE_WARN_ON() in xe_vma_userptr_do_inval() and
+taints the kernel:
 
-Resolve the locking problem by removing hrtimer_try_to_cancel() from
-drm_crtc_vblank_start_timer(). Hold interval_lock while starting or
-forwarding the hrtimer. Without holding interval_lock,
-drm_crtc_vblank_start_timer() could set an interval and start the
-hrtimer; while a concurrent timer function forwards the timer with the
-old interval. This can corrupt the ordering of the hrtimer's internal
-queue. Holding the lock prevents this from happening.
+  Tile0: GT1: GT: reset started
+  WARNING: drivers/gpu/drm/xe/xe_userptr.c:133 at xe_vma_userptr_do_inval+0x340/0x4a0 [xe]
+  RAX: 00000000ffffffed
+   xe_vma_userptr_invalidate_start+0x4b7/0x7c0 [xe]
+   __mmu_notifier_invalidate_range_start+0x247/0x370
+   unmap_vmas+0x1af/0x1c0
+   unmap_region+0x91/0xf0
+   ...
 
-When starting the vblank timer, it is still possible that an already
-running timer sends out a vblank event at the previous vblank interval.
-This is merely an inconsistency and not critical.
+The TLB invalidation ops contract is that the backend returns
+-ECANCELED when it is mid-reset. The reset invalidates all TLBs, so
+there is nothing left to do. Map -ENODEV to -ECANCELED in
+send_tlb_inval() so that every GuC TLB invalidation type handles it the
+same way, instead of only send_tlb_inval_ggtt_full() as done so far.
 
-Closes: https://lore.kernel.org/dri-devel/20260914111129.300691F00898@smtp.kernel.org/
-Suggested-by: Ville Syrjälä <ville.syrjala@linux.intel.com>
-Signed-off-by: Thomas Zimmermann <tzimmermann@suse.de>
-Reviewed-by: Zack Rusin <zack.rusin@broadcom.com>
-Fixes: 74afeb812850 ("drm/vblank: Add vblank timer")
-Cc: Louis Chauvet <louis.chauvet@bootlin.com>
-Cc: Javier Martinez Canillas <javierm@redhat.com>
-Cc: David Airlie <airlied@gmail.com>
-Cc: Simona Vetter <simona@ffwll.ch>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
-Cc: Maxime Ripard <mripard@kernel.org>
-Cc: dri-devel@lists.freedesktop.org
-Cc: <stable@vger.kernel.org> # v6.19+
-Link: https://patch.msgid.link/20261110084710.503870-2-tzimmermann@suse.de
+The CT is also DISABLED across system suspend and runtime suspend. On
+resume from system suspend the GuC is reloaded with all TLBs invalid, so
+nothing is lost there either; user space and the MM kernel threads are
+frozen by then, so such a request is not expected anyway. A request
+issued while runtime suspended violates the PM rules and is still
+reported by the "Missing outer runtime PM protection" warning in
+xe_tlb_inval_fence_init().
+
+Fixes: db16f9d90c1d ("drm/xe: Split TLB invalidation code in frontend and backend")
+Cc: stable@vger.kernel.org # v6.18+
+Cc: Matthew Brost <matthew.brost@intel.com>
+Signed-off-by: Zongyao Bai <zongyao.bai@intel.com>
+Reviewed-by: Shuicheng Lin <shuicheng.lin@intel.com>
+Link: https://patch.msgid.link/20261116192220.3872267-2-zongyao.bai@intel.com
+Signed-off-by: Shuicheng Lin <shuicheng.lin@intel.com>
+(cherry picked from commit c17474e39028c7fb5cd6b2fb0f0413d07b1bf232)
+Signed-off-by: Matthew Brost <matthew.brost@intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/drm_vblank.c |   34 ++++++++++++----------------------
- 1 file changed, 12 insertions(+), 22 deletions(-)
+ drivers/gpu/drm/xe/xe_guc_tlb_inval.c |   14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
---- a/drivers/gpu/drm/drm_vblank.c
-+++ b/drivers/gpu/drm/drm_vblank.c
-@@ -2185,19 +2185,18 @@ static enum hrtimer_restart drm_vblank_t
- 	struct drm_crtc *crtc = vtimer->crtc;
- 	const struct drm_crtc_helper_funcs *crtc_funcs = crtc->helper_private;
- 	struct drm_device *dev = crtc->dev;
--	unsigned long flags;
--	ktime_t interval;
--	u64 ret_overrun;
-+	u64 ret_overrun = 1;
- 	bool succ;
- 
--	spin_lock_irqsave(&vtimer->interval_lock, flags);
--	interval = vtimer->interval;
--	spin_unlock_irqrestore(&vtimer->interval_lock, flags);
-+	scoped_guard(spinlock_irqsave, &vtimer->interval_lock) {
-+		ktime_t interval = vtimer->interval;
- 
--	if (!interval)
--		return HRTIMER_NORESTART;
-+		if (!interval || hrtimer_is_queued(timer))
-+			return HRTIMER_NORESTART;
-+
-+		ret_overrun = hrtimer_forward_now(timer, interval);
-+	}
- 
--	ret_overrun = hrtimer_forward_now(&vtimer->timer, interval);
- 	if (ret_overrun != 1)
- 		drm_dbg_vbl(dev, "vblank timer overrun\n");
- 
-@@ -2226,7 +2225,6 @@ int drm_crtc_vblank_start_timer(struct d
+--- a/drivers/gpu/drm/xe/xe_guc_tlb_inval.c
++++ b/drivers/gpu/drm/xe/xe_guc_tlb_inval.c
+@@ -26,12 +26,22 @@
+ static int send_tlb_inval(struct xe_guc *guc, const u32 *action, int len)
  {
- 	struct drm_vblank_crtc *vblank = drm_crtc_vblank_crtc(crtc);
- 	struct drm_vblank_crtc_timer *vtimer = &vblank->vblank_timer;
--	unsigned long flags;
+ 	struct xe_gt *gt = guc_to_gt(guc);
++	int ret;
  
- 	if (!vtimer->crtc) {
- 		/*
-@@ -2236,22 +2234,14 @@ int drm_crtc_vblank_start_timer(struct d
- 		spin_lock_init(&vtimer->interval_lock);
- 		hrtimer_setup(&vtimer->timer, drm_vblank_timer_function,
- 			      CLOCK_MONOTONIC, HRTIMER_MODE_REL);
--	} else {
--		/*
--		 * Timer should not be active. If it is, wait for the
--		 * previous cancel operations to finish.
--		 */
--		while (hrtimer_active(&vtimer->timer))
--			hrtimer_try_to_cancel(&vtimer->timer);
- 	}
+ 	xe_gt_assert(gt, action[1]);	/* Seqno */
  
- 	drm_calc_timestamping_constants(crtc, &crtc->mode);
- 
--	spin_lock_irqsave(&vtimer->interval_lock, flags);
--	vtimer->interval = ns_to_ktime(vblank->framedur_ns);
--	spin_unlock_irqrestore(&vtimer->interval_lock, flags);
--
--	hrtimer_start(&vtimer->timer, vtimer->interval, HRTIMER_MODE_REL);
-+	scoped_guard(spinlock_irqsave, &vtimer->interval_lock) {
-+		vtimer->interval = ns_to_ktime(vblank->framedur_ns);
-+		hrtimer_start(&vtimer->timer, vtimer->interval, HRTIMER_MODE_REL);
-+	}
- 
- 	return 0;
+ 	xe_gt_stats_incr(gt, XE_GT_STATS_ID_TLB_INVAL, 1);
+-	return xe_guc_ct_send(&guc->ct, action, len,
+-			      G2H_LEN_DW_TLB_INVALIDATE, 1);
++	ret = xe_guc_ct_send(&guc->ct, action, len, G2H_LEN_DW_TLB_INVALIDATE, 1);
++
++	/*
++	 * A disabled CT can't deliver the request, and the GuC is reloaded
++	 * with all TLBs invalid before the CT is enabled again, so there is
++	 * nothing left to invalidate. Report it as cancelled, like a stopped CT.
++	 */
++	if (ret == -ENODEV)
++		return -ECANCELED;
++
++	return ret;
  }
+ 
+ #define MAKE_INVAL_OP(type)	((type << XE_GUC_TLB_INVAL_TYPE_SHIFT) | \
 
 
