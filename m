@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383969;
-	b=mqkAg16+Ka/HtlxyUh1GbUbd0Ol51Foi9rcwobXlOa4IsDYDIWHhduT9qcmA+4mFpkka
-	 wifGF5TAkBprHMPUkY8XTBzv6C/UJ/3YVw3dj1zf49lNajtq8Xv+jcykULbqTMBWGw1/+
-	 kC2XlME+xXkn+xOguKW/HSqUWZ7Tf0y5RSHXVW48IRg8jTJVoPPd3CKr3GGU5Ec2QunuC
-	 BlTFlxPmn9ozxZ770ax55glP7vOv37IXOS4lD6ron46FVrpDaRYrpGOgPfjpt4aECjbHe
-	 5ecfjTjhBjU47P3+eNbY22oFsFm9QiR4zmOkF1VB2bkCIpM4/hVn11kC12x+I2EOV8w==
+	t=1796383971;
+	b=zgMFx05WossyqqUVMcSuZAixsgDWHqMINC1o5d29MUsAyGfwCAXb8HGa6btqqWL3fw6m
+	 XvJfwQHtyh77AoxzSF3I9mu8nroqAvdqSQACViQkBd6ZWwb/k6uQCn+roZtdYZhmxGbdf
+	 TKF7JbL9QbZsznRSeVyfOu93KhmLoNBB4n+SdpZiTSBt2/YdurKGbLz1HmDi92XMKZvlr
+	 IZVc4NlnvRKdfdFhWPV0t3jDOZQLswaJAYDpScv/h+YMSU+adm6WzTxIFRt1YXrCp53KP
+	 eHd1KsLnUd4tRXzsvvoiCFPj36vS8u+DuNoVsDyUh9hwe/xwMT5wlpCEqoBRkx6gB9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383969;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383971;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=qROAUYdFzjcmo0rMEIXpe3zYajETDCFBRKouFj4ufoo=;
-	b=uXEc/J8CXtXJ7QuO6FC3GESJgs7+3DwmdiAuaqYKZ4tx0X6bDHrVvYtMN7NSn5lpoM5u
-	 hyodugrowcb771iOE4XCT38egIfB0JRRWvwjorKAjl47UDP5Z3JITy4qdNaWsOf1RSdYz
-	 VULw5DHv/u+cfp4VQY8y/a91iQBwZQ8W7fUmkUfsYDxbtlEfNqsxytfAtbtxTqfzBxMrq
-	 Fz4O3lAYWQeyV8HQG6wI5T21YkzKkNagy0cnmFtehhtbrl83K/X+zS+DTup7axAVjx8Gz
-	 OREGscOk8Y/+cBdQwWmECOHbM0zmBreS49xlW3w5pci7UC7dQWud6lYAMIinjLpFfdw==
+	bh=joMsYWCB6jb545/lWxSIwIh6avgK6vpyXDvL+bGg9eU=;
+	b=T8T/PC16s0sk6ru3g8ua+Us1XUucR5iTWB06Ww/MWFb+Gtnge6yZLcPiET5TpvnXd6S3
+	 5u3BDoRaXDHQMKg2eFhcgPAp8NobJKRCiV1qZq7AVobDvmzOoaMGuXb60zjzhZ8OL+nwX
+	 m2IxbpTc1HhSHa/VnFUawL1qs2Y/ihY0U8dlIV7idBrwKoNeMtZ9xbt2VWRkPb2iEICoB
+	 b5PIbj7yYYM9Y4SDfSwyoeWKP2145cyg6E5UUxW3RZEQ69cFRhbJrV5Y0bdZk26NaOQNn
+	 pVLcs12RNYg38nQ14OpjJy6vbwquPxTTTTmLoaYmqqvImM90mGwGc+xFyvyzXAKTvvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kKLSbtEj;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XGUiCVS4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4280606A336;
-	Fri,  4 Dec 2026 11:32:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26BF3606A336;
+	Fri,  4 Dec 2026 11:32:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kKLSbtEj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E44471F000C2;
-	Fri,  4 Dec 2026 11:32:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XGUiCVS4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BC411F00897;
+	Fri,  4 Dec 2026 11:32:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383968;
-	bh=qROAUYdFzjcmo0rMEIXpe3zYajETDCFBRKouFj4ufoo=;
+	s=korg; t=1796383970;
+	bh=joMsYWCB6jb545/lWxSIwIh6avgK6vpyXDvL+bGg9eU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kKLSbtEjHfPs1Rnkcf5MwMV0gsFFXUm24lstcsCqwGQhLTsh9Sct5qrfMHut8Lmly
-	 ObkqM6D5y0zSqwtQ838XQVvgqnApYPKtB7qGDT3pmJFlGRjHUZzkjLwMK9hgQ6MI5U
-	 NZxrdlKADEeXKA01385pbz4MJ+drQCuV0K7SkT8E=
+	b=XGUiCVS4Nq/N9AvMS1zEOfBUzqC/9qnq/W1HpXiHb4bW5K1Ad54Sxx12hT/ujuE4n
+	 iYefs2v3usu199aaymSQv8GRp4/hOfHjLdYeslQGdmgXwmFbFZJzdamqFj6hImHjt7
+	 8L+YawilURJWbFcg7H0+BO0GQjmRS+PQ8vOVQTYk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Shao Mingyin <shao.mingyin@zte.com.cn>,
+	co+4a4f9998e2b4b490@bugs.sh,
+	Boyan Liu <yymhvert@gmail.com>,
 	"Martin K. Petersen (Oracle)" <mkp@kernel.org>
-Subject: [PATCH 6.12 441/555] scsi: rdac: Keep the error status when controller lookup fails
-Date: Fri,  4 Dec 2026 19:08:04 +0900
-Message-ID: <20261204100626.359442325@linuxfoundation.org>
+Subject: [PATCH 6.12 442/555] scsi: sd_zbc: Cap zone report count by buffer size
+Date: Fri,  4 Dec 2026 19:08:05 +0900
+Message-ID: <20261204100626.385105967@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -67,56 +68,87 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Shao Mingyin <shao.mingyin@zte.com.cn>
+From: Boyan Liu <yymhvert@gmail.com>
 
-commit 46846939d5f33c9333612662c52475f92e753407 upstream.
+commit 612293fb469c81408829e6325bae25725968986f upstream.
 
-initialize_controller() records SCSI_DH_RES_TEMP_UNAVAIL when
-get_controller() fails, but then overwrites it with SCSI_DH_OK
-unconditionally. It therefore reports success with h->ctlr == NULL and
-rdac_bus_attach() continues with check_ownership(), which dereferences
-h->ctlr:
+sd_zbc_report_zones() limits descriptor parsing to the requested zone
+count and the device-reported ZONE LIST LENGTH, but not to the number of
+descriptors that fit in the allocated report buffer. A malicious or
+malfunctioning device can report an oversized length and cause
+out-of-bounds reads while the descriptors are parsed:
 
-  BUG: kernel NULL pointer dereference, address: 0000000000000000
-  ...
-  check_ownership
-  rdac_bus_attach
+    BUG: KASAN: slab-out-of-bounds in sd_zbc_report_zones (drivers/scsi/sd_zbc.c:256)
+    Read of size 8 at addr ffff88802c8d2610 by task kworker/u8:2/37
+    Call Trace:
+     sd_zbc_report_zones (drivers/scsi/sd_zbc.c:256)
+     blk_revalidate_disk_zones (block/blk-zoned.c:2354)
+     sd_zbc_revalidate_zones (drivers/scsi/sd_zbc.c:566)
+     sd_revalidate_disk (drivers/scsi/sd.c:3898)
+     sd_probe (drivers/scsi/sd.c:4101)
 
-get_controller() only fails when its GFP_ATOMIC allocation fails, so the
-crash happens exactly when memory is already scarce.
+Cap the descriptor count with min3() over the remaining requested zones,
+the device-reported count, and max_in_buf derived from buflen. This
+matches nvme_ns_report_zones() and preserves iteration over reports that
+require multiple commands. Use shared constants for the REPORT ZONES
+header and zone descriptor sizes.
 
-Only report success after the controller was found and the device was added
-to its list.
+[mkp: define constants]
 
-Fixes: 327825574132 ("scsi_dh_rdac: switch to scsi_execute_req_flags()")
-Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
+Fixes: d41003513e61 ("block: rework zone reporting")
 Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/20261026195409354OWEI2b6HO7swSphvv1FOc@zte.com.cn
+Reported-by: co+4a4f9998e2b4b490@bugs.sh
+Signed-off-by: Boyan Liu <yymhvert@gmail.com>
+Link: https://patch.msgid.link/20261028061651.110435-1-yymhvert@gmail.com
 Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/scsi/device_handler/scsi_dh_rdac.c |    6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ drivers/scsi/sd_zbc.c     |    9 +++++++--
+ include/scsi/scsi_proto.h |    3 +++
+ 2 files changed, 10 insertions(+), 2 deletions(-)
 
---- a/drivers/scsi/device_handler/scsi_dh_rdac.c
-+++ b/drivers/scsi/device_handler/scsi_dh_rdac.c
-@@ -450,14 +450,14 @@ static int initialize_controller(struct
+--- a/drivers/scsi/sd_zbc.c
++++ b/drivers/scsi/sd_zbc.c
+@@ -228,7 +228,7 @@ int sd_zbc_report_zones(struct gendisk *
+ {
+ 	struct scsi_disk *sdkp = scsi_disk(disk);
+ 	sector_t lba = sectors_to_logical(sdkp->device, sector);
+-	unsigned int nr, i;
++	unsigned int nr, i, max_in_buf;
+ 	unsigned char *buf;
+ 	u64 zone_length, start_lba;
+ 	size_t offset, buflen = 0;
+@@ -247,13 +247,18 @@ int sd_zbc_report_zones(struct gendisk *
+ 	if (!buf)
+ 		return -ENOMEM;
  
- 		spin_lock(&list_lock);
- 		h->ctlr = get_controller(index, array_name, array_id, sdev);
--		if (!h->ctlr)
-+		if (!h->ctlr) {
- 			err = SCSI_DH_RES_TEMP_UNAVAIL;
--		else {
-+		} else {
- 			h->sdev = sdev;
- 			list_add_rcu(&h->node, &h->ctlr->dh_list);
-+			err = SCSI_DH_OK;
- 		}
- 		spin_unlock(&list_lock);
--		err = SCSI_DH_OK;
- 	}
- 	return err;
- }
++	max_in_buf = (buflen - ZBC_REPORT_ZONES_HEADER_SIZE) /
++		ZBC_ZONE_DESCRIPTOR_SIZE;
++
+ 	while (zone_idx < nr_zones && lba < sdkp->capacity) {
+ 		ret = sd_zbc_do_report_zones(sdkp, buf, buflen, lba, true);
+ 		if (ret)
+ 			goto out;
+ 
+ 		offset = 0;
+-		nr = min(nr_zones, get_unaligned_be32(&buf[0]) / 64);
++		nr = min3(nr_zones - zone_idx,
++			  get_unaligned_be32(&buf[0]) / ZBC_ZONE_DESCRIPTOR_SIZE,
++			  max_in_buf);
+ 		if (!nr)
+ 			break;
+ 
+--- a/include/scsi/scsi_proto.h
++++ b/include/scsi/scsi_proto.h
+@@ -419,6 +419,9 @@ enum zbc_zone_reporting_options {
+ 
+ #define ZBC_REPORT_ZONE_PARTIAL 0x80
+ 
++#define ZBC_REPORT_ZONES_HEADER_SIZE	64
++#define ZBC_ZONE_DESCRIPTOR_SIZE	64
++
+ /* Zone types of REPORT ZONES zone descriptors */
+ enum zbc_zone_type {
+ 	ZBC_ZONE_TYPE_CONV		= 0x1,
 
 
