@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386652;
-	b=ZgBM/L08cX6dGB2izYhSEa5VTBTOzbb40pT1SHie4om1sY7WIB0pnROfMz7ODfYyx7Z0
-	 io37B4+3IO7wyM8hkr9ImQgI72q5WQmCWd49VWIXr5lxT9wPATU1YyORduY///UAShMhQ
-	 RRKBHmepfv/SC/NonAAAu/3bWjjCPq6AxOKODKhgiz09lpHn1CDW0/Qyp3N3sCqtfkEI2
-	 viJREezcRUrRtaye2Dgg7SBTknlk2Zv6uvbEW3AXlVe4u5v217WgSR2+h3Qxp6f3p4GSO
-	 oQquZeJGAgC4uz1KXwVndAvZh4i8Uvu0OXhXZlQYesXeVy54xurxYsFG8A5bO0CmDwg==
+	t=1796386654;
+	b=0w1oCUG0mfHbOT/SwBtXbPojZ+ZX/sszy2xSChdrWRnEJkO2SY1s37mDabdKde4dUO+/
+	 0eJLA3E4NPDKOSoQ3cku/3/7Jbjb9OqQs1ao7jpzjlt3VsCokfUibf8Ch8oI9QQmOC0Vm
+	 cLrvu6ekO2YN7ZNUMsEVKI9k5HDuS1245g0ZpUb4rhmURm9mwe0OJXoENKM4NZWIwk429
+	 TtW8r9Wi9uuVsgtXNM6r1FdEJ9/8D485jpwAAlN8anOxDe/pQhnRvbuSJwFSpSXWt70UR
+	 rvZ1yXFr9J6yXAxU1bTSAqc+WMxKQYOgMh42X8FWNAbPrk6t9bKOqG9fipBeBs5EdXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386652;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386654;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=6FORPUmrW+NVyXS9aYCz9RyzSrkZQePGrq04uWazn6k=;
-	b=xO08lptrJ5gvjNn0Wrvg0ZMnAsSB6KhgScgNlrkQZLd5Qzs0PHXjV/RWLFXLBYhbG3KG
-	 vllrYFfDVA0UqIFhqEhzaU3hQnSNPN+aSOLsqhra5M7652ccs8WoxWKr6EnK5wefQ2CWF
-	 4Zhv3dtg/MCyVzULQpaAbMXVwIetmTUzmmUaPyvtL1FUOxKkjn3HtU5PGBt5/OlV3ed7P
-	 av/SwaozA5bSdOo13TcEgX7YOZN+X3ataDfJ/0quRmwgG9vmPr1nxH+bJkpNOj7l4HSML
-	 hnSvCYr5/M6Vi7DdLN2H/AqqtHQaqP53ca0f+MNZVeYsEjxlP9YYX/tmLeeyy1ycQAQ==
+	bh=OOgEtUgMCmcn9l56d2GCyWUypKEvRSu9UuNh0nwbY2g=;
+	b=sLVk3Z68DXgJZeUYe240H1LohAQMT+zFs7INa66XzUlWyPubj5jBuWa6Ij82D3LwKfrn
+	 tqWrU9kGiV2/5lboTGLUVP3UbfUS0qudVEd/1t4huzO14VgOgnM2qlnnzHWmBPvWrkji8
+	 D9L6kUhWs0Bi7QLfdEtVLAN+gqJBRHKGbIuaEmMVyj0WSw+0FDDbGxi1iDTd0lLasBqDG
+	 +UoF81CSNBkKlunNTCINdOs7eaWV5Dh+eY/Ym3AnXa8TktMGFdS4ZYeZUUDqFvgEs4l/Y
+	 /qqTSRHvIK27/au8FnSS7dBC/5Wl434ott7CQUamWk0UMUb460vlkaOjK3MAMEQmPuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="E/ayqaPv";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uQrYDL6o;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C45FA606A334;
-	Fri,  4 Dec 2026 12:17:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD388606A339;
+	Fri,  4 Dec 2026 12:17:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=E/ayqaPv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F5461F00A08;
-	Fri,  4 Dec 2026 12:17:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uQrYDL6o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 565D91F000C2;
+	Fri,  4 Dec 2026 12:17:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386652;
-	bh=6FORPUmrW+NVyXS9aYCz9RyzSrkZQePGrq04uWazn6k=;
+	s=korg; t=1796386654;
+	bh=OOgEtUgMCmcn9l56d2GCyWUypKEvRSu9UuNh0nwbY2g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=E/ayqaPvQvSJPpXbNnqIpjDHfoH39SslbGAUr2JXJsL/Vx/O7S+8og0N8ZnkHLsW7
-	 2KVGCwq5ZVfJ5zsqZ4VJYkWU+vrVoI6JU/W2JN5JldtXvCzGOM6RboifnGBM6W0dV6
-	 3CsLgR92PHdSvD60AD6UJJ3Cv5nYISn1HIdeNSCs=
+	b=uQrYDL6oHqbY30Oo/yBY45wnSk0LMUi/ba0FF5M34w3BSzGNp/Tbmu2ySmhbOgZ/n
+	 XGbmV6hwNwtuDjwsiSDnfgzGHfwrQpEhL+LySlqd30w+/VHXo3CJmlechxZvH/9R8n
+	 K1appfbLyjLKFMVRv3eB2H/B7wmN1C4MEko4mbYY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Juan Parrado <jparrado.1817@gmail.com>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Subject: [PATCH 6.6 1054/1167] Input: xpad - add support to Hori Real Arcade Pro 4
-Date: Fri,  4 Dec 2026 19:08:01 +0900
-Message-ID: <20261204100729.648869803@linuxfoundation.org>
+	Henry Martin <bsdhenrymartin@gmail.com>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Jakub Kicinski <kuba@kernel.org>
+Subject: [PATCH 6.6 1055/1167] ip6mr: prevent info-leak in ip6mr_cache_report()
+Date: Fri,  4 Dec 2026 19:08:02 +0900
+Message-ID: <20261204100729.676584905@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -67,38 +68,48 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Juan Parrado <jparrado.1817@gmail.com>
+From: Henry Martin <bsdhenrymartin@gmail.com>
 
-commit 9cfed185db8f1c12bf2629fb37c77d85bf93b193 upstream.
+commit ea538b5790eed4f042ea787ea761cb1a695f8138 upstream.
 
-The HORI Real Arcade Pro 4 in PC mode is currently recognized by xpad.c as
-a 'Generic X-Box pad' and works out of the box. However, this generic name
-does not match the actual device name, making it difficult for users to
-distinguish this controller when multiple devices are connected.
+The non-WHOLEPKT branch copies the IPv6 header at offset 0 and then
+appends 40 bytes with skb_put(), but the mrt6msg is written at offset 0
+after skb_reset_transport_header(), so the appended 40 bytes are never
+initialized.  They hold stale heap contents.
 
-Tested on physical hardware. The proposed change works perfectly as is.
-The MAP_TRIGGERS_TO_BUTTONS parameter does not work here. Other arcade
-sticks use an identical configuration, such as the 'Street Fighter IV
-FightPad' and the 'Hori Real Arcade Pro.EX Premium VLX'.
+The report is queued to the mroute6 socket and copied into the
+IP6MRA_CREPORT_PKT netlink attribute, disclosing the stale bytes to
+user space.  The stale bytes can contain kernel heap and image
+pointers, and the report is reachable from an unprivileged user
+namespace (MRT6_INIT in a new netns, plus the non-root
+RTNLGRP_IPV6_MROUTE_R group).
 
-Signed-off-by: Juan Parrado <jparrado.1817@gmail.com>
-Link: https://patch.msgid.link/20261109194118.18127-1-jparrado1817@gmail.com
+Use skb_put_zero() instead, as the IPv4 code does since
+commit 4f34002e2e376 ("ipmr: prevent info-leak in pmr_cache_report()").
+
+This issue was discovered by Tencent CodeBuddy Security.
+
+Fixes: 7bc570c8b4f75 ("[IPV6] MROUTE: Support multicast forwarding.")
 Cc: stable@vger.kernel.org
-Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Signed-off-by: Henry Martin <bsdhenrymartin@gmail.com>
+Reviewed-by: Ido Schimmel <idosch@nvidia.com>
+Link: https://patch.msgid.link/20261112042415.617221-1-bsdhenrymartin@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/input/joystick/xpad.c |    1 +
- 1 file changed, 1 insertion(+)
+ net/ipv6/ip6mr.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/drivers/input/joystick/xpad.c
-+++ b/drivers/input/joystick/xpad.c
-@@ -284,6 +284,7 @@ static const struct xpad_device {
- 	{ 0x0f0d, 0x0063, "Hori Real Arcade Pro Hayabusa (USA) Xbox One", MAP_TRIGGERS_TO_BUTTONS, XTYPE_XBOXONE },
- 	{ 0x0f0d, 0x0067, "HORIPAD ONE", 0, XTYPE_XBOXONE },
- 	{ 0x0f0d, 0x0078, "Hori Real Arcade Pro V Kai Xbox One", MAP_TRIGGERS_TO_BUTTONS, XTYPE_XBOXONE },
-+	{ 0x0f0d, 0x008c, "Real Arcade Pro 4", 0, XTYPE_XBOX360 },
- 	{ 0x0f0d, 0x00c5, "Hori Fighting Commander ONE", MAP_TRIGGERS_TO_BUTTONS, XTYPE_XBOXONE },
- 	{ 0x0f0d, 0x00dc, "HORIPAD FPS for Nintendo Switch", MAP_TRIGGERS_TO_BUTTONS, XTYPE_XBOX360 },
- 	{ 0x0f0d, 0x0151, "Hori Racing Wheel Overdrive for Xbox Series X", 0, XTYPE_XBOXONE },
+--- a/net/ipv6/ip6mr.c
++++ b/net/ipv6/ip6mr.c
+@@ -1124,7 +1124,7 @@ static int ip6mr_cache_report(const stru
+ 	/*
+ 	 *	Add our header
+ 	 */
+-	skb_put(skb, sizeof(*msg));
++	skb_put_zero(skb, sizeof(*msg));
+ 	skb_reset_transport_header(skb);
+ 	msg = (struct mrt6msg *)skb_transport_header(skb);
+ 
 
 
