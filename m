@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384774;
-	b=kpnwXWnKrWVoTCA+QyRQ3/g4y0TrZ9BbhwgohmqSN1Gw001AOkL37DXZxCTP2eED32QP
-	 IoKLy4w8jF84ij+b4iTqMh5HsTqrawO5nxgclAK7LOgdupmuT+gqVzmzmc9QH2N4AFHaI
-	 j8rvhe0KSG+GVRxIAzX1DpV2rsv/gFpcz1wLlqSe4AuFCmZ2tHHSnMmUNzDv+/li68+SE
-	 3gzA+la5Pcs+YGIp3wihHCzBoxLy+wtakjYAEuIdSDzeKMDl8C4c/lmwlVf0Z2OsYoIVG
-	 dsPJPi+A9Tjxd4l6/tDcs4Q5a7P191pMf6To0ZXzNKpF/zCiI0swqV3xzo874Fcx+3g==
+	t=1796384776;
+	b=ZRC5IKONkMAmPn3GGQv4hoa3AD7htvQLqM/4SLhVqm7G9c07u6fWNDcSxadZ0JbYjCOi
+	 9JAeWjtfsDOQCl1cg18AgH5ZgrUMgRc5XFu7yxGBWFQ3fyqheYbNFAOfch6xm+K3LNfS9
+	 oDx/dydcFFU5J3rF7GtmDH3Qr9FennqzuZO7HloDDSNrOxhx+0JiSY5J/mm0qDCGF3DTj
+	 5ImQJ+DdYjc7P08sHyFuDLYnMlIoQPnix7wogdgQWcGxrPonpS43a5JNpjc4ZIeJ9h+ZI
+	 7D9/XMjub2oAkZq6chZIHRH1QRtgJHooDPK8EVPjy/b32rM6jO9bJwGYG+GOOyfWr1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384774;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384776;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=+Z5a1AB3VIOUk3droTCdo57lojIrPWEPnMtBQdaemjY=;
-	b=ll5L5wwVQWRAk7iKc4T0Z/dQUBEEDE4vovHI2wxMCwHzgu65nT/KdFQWlp4B2+UWhoYJ
-	 vpno6o3PPf/T1W9E4HZ2OHVGdn5XTPbAFsKX1L+K7PlGDbI5066FO7ui1P1iqNNcLjXba
-	 7BxDHBQkv0dhKqYNA2YRU3gQJ1jKkhvgNTY60BQQPfJNfaXUUC81Udown00Hfy8a+LqK5
-	 73a57Q5yV762bRa4F5J6b6G6nyEFXUho0VIuCYzMkKxtZ2xRmyAU4pwb0TXZV4J3Po1uh
-	 miE9QWixpYKQZjMPTizPp1Gnc97C19Skfh4a2CJSuiwVTiTrb+bB5gvkUTzE2dhby8w==
+	bh=Zse8UCrKgzZZW8lWKuOa8D8GkA7mPqxgPBR3Fi549q4=;
+	b=36odqdrc3myZ+yzp1LO/WKP/tk7yc9yTzGJLWM5HPR2EjsB20coN0Tsy/meZy4Hi3hJN
+	 l/ibghcWZaE9LgKmHwg1vIwTlcZ9mmmeCljO/a14gFO+ohcERwDnDxWPbn0X0QKbbiSBK
+	 Dgy1LQc5mVrx/4xbbJonLz1zv7zpbMVwDgdp1BFv/NLkFgYyl3dtCx/4rkPb56881MSoo
+	 oi2udU0po9aE8xNC2ujLgmW+Gpz6CaPHZrxp/ffbEvkUrEUsG2KK3X1DBzKX3DdkFU7vY
+	 b1yABWtBtYsYTn3Lt6WHXv93qUWkluYIuwK5O0Aw5xdnAaGZb3/9VrpmsoCUtAgqrqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=U4BRN34E;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IM8flmqo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E44D606A32D;
-	Fri,  4 Dec 2026 11:46:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D9C0606A32F;
+	Fri,  4 Dec 2026 11:46:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=U4BRN34E
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE7BA1F000CE;
-	Fri,  4 Dec 2026 11:46:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IM8flmqo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 041571F000C2;
+	Fri,  4 Dec 2026 11:46:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384774;
-	bh=+Z5a1AB3VIOUk3droTCdo57lojIrPWEPnMtBQdaemjY=;
+	s=korg; t=1796384776;
+	bh=Zse8UCrKgzZZW8lWKuOa8D8GkA7mPqxgPBR3Fi549q4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=U4BRN34EdVRDAZIFuxX+PBCkUQbwO8FQU+bjEVdoYwB3jb4xS5yvXQPcbLQC1xK0x
-	 mDg+09peGLbSnbSkwflE6WtGc3bLgBAbF/YnPaiqdpt4Ht0p9n2pgwe1lBhlKwRcP2
-	 MPuLGkVU7hDlsbHbzIVbHLqODSNd6S9JLIJD6Q0c=
+	b=IM8flmqojneI1IB9qA2yS+uzw3vUZEkdR7TqNHv/7QMp8UYl5hbuQ+tYjYDH9cH/B
+	 6khERa48jih+NxZYxJKD5G66AKXDXaTaEQjSL+Y9c/Kb2Xj50sOfe44w7aAMz2Ybnp
+	 GkZ9V4CzpNk3D/cpfhKmMHzlLCRmTtMV4nxa2x7s=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sinan Turunc <enscrpt@pm.me>,
-	Takashi Iwai <tiwai@suse.de>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	John Johansen <john.johansen@canonical.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0289/1167] ALSA: ua101: Bound packet copies by the PCM buffer size
-Date: Fri,  4 Dec 2026 18:55:16 +0900
-Message-ID: <20261204100709.568220855@linuxfoundation.org>
+Subject: [PATCH 6.6 0290/1167] apparmor: fix profile leak when a policy load fails
+Date: Fri,  4 Dec 2026 18:55:17 +0900
+Message-ID: <20261204100709.593265212@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,107 +68,105 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Sinan Turunc <enscrpt@pm.me>
+From: Georgia Garcia <georgia.garcia@canonical.com>
 
-[ Upstream commit 493a77a9f20fca07ca5654f61c1b03bef035df25 ]
+[ Upstream commit ce94927fa4173fcc1eca27bdc65a140064c8f1e6 ]
 
-copy_capture_data() and copy_playback_data() wrap the ring buffer
-position once and split the memcpy() in two at the buffer end, which is
-only correct when one packet holds at most buffer_size frames. The
-capture packet size is the device's (actual_length up to wMaxPacketSize,
-divided by 3 * bNrChannels from its own descriptor), the playback packet
-size is taken from the capture packets, and set_stream_hw() lets the
-PCM client pick period_bytes_min 1, periods_min 2 and a period time of
-1.5 packet intervals: 9 frames at 44.1 kHz high speed, an 18-frame
-buffer. A device sending 672-byte mono 24-bit packets delivers 224
-frames per packet.
+The error paths of aa_replace_profiles() and aa_unpack() do not break
+the refcount cycle between label and proxy. They just aa_put_profile()
+the new profiles, which drops the label refcount from 2 to 1, and the
+proxy keeps the profile alive. Every failed atomic policy load
+(e.g. "profile can not be replaced", or a later profile in the blob
+failing to unpack) leaks every new profile in the set, along with its
+proxy, rules and its loaddata reference.
 
-After the first packet buffer_pos is 206 and stays beyond buffer_size.
-On the next packet frames1 = buffer_size - buffer_pos wraps and memcpy()
-runs away:
+The leak is usually not visible from userspace, because the raw_data
+directory for a failed load is not created, but it becomes visible
+when the blob is deduplicated onto an existing loaddata, which then
+keeps its policy/raw_data/<rev> directory forever.
 
-  snd-ua101 2-1:1.0: invalid position: , pos = 206, buffer size = 18,
-period size = 9
-  BUG: KASAN: slab-out-of-bounds in capture_urb_complete+0x9eb/0xcb0
-  Read of size 4294966732 at addr ffff88800d73e7e0 by task vhci_rx/81
+Add aa_put_unpublished_profile(), which drops the profile's own proxy
+before putting the profile, and use it on those error paths. The
+proxy of an unpacked profile is always freshly allocated and not
+referenced by anything else before the profile is published, so
+putting it is safe.
 
-and for playback:
-
-  BUG: KASAN: vmalloc-out-of-bounds in playback_work+0x789/0xac0
-  Read of size 4294966732 at addr ffffc9000002626a by task kworker/0:1H/80
-
-Clamp the capture copy to buffer_size. On playback, copy at most one
-buffer and fill the rest of the packet with silence, so the URB length,
-the delay accounting and the data sent stay consistent. With that bound
-the single wrap and both memcpy() halves stay inside the buffer. A
-device whose packets do not fit the buffer never played correctly
-anyway.
-
-Reproduced on 7.3-rc7 with a USB/IP device presenting the UA-101
-interface layout and a 672-byte isochronous endpoint.
-
-Fixes: 63978ab3e3e9 ("sound: add Edirol UA-101 support")
+Fixes: 637f688dc3dc ("apparmor: switch from profiles to using labels on contexts")
 Cc: stable@vger.kernel.org
-Signed-off-by: Sinan Turunc <enscrpt@pm.me>
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
-Link: https://patch.msgid.link/20261026223543.620-3-enscrpt@pm.me
-[ sashal: Adapted the playback hunk to the older code: explicit spin_lock_irqsave, urb->urb. field access, and min_t(unsigned int, ...) in place of min(). ]
+Signed-off-by: Georgia Garcia <georgia.garcia@canonical.com>
+Signed-off-by: John Johansen <john.johansen@canonical.com>
+[ sashal: Context lines adjusted for the older base: AUDIT_MODE() takes a non-const profile pointer and aa_unpack() lacks the compressed_data cleanup lines; the functional hunks are unchanged. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/usb/misc/ua101.c | 29 ++++++++++++++++++++++++++---
- 1 file changed, 26 insertions(+), 3 deletions(-)
+ security/apparmor/include/policy.h | 20 ++++++++++++++++++++
+ security/apparmor/policy.c         |  3 +++
+ security/apparmor/policy_unpack.c  |  4 +++-
+ 3 files changed, 26 insertions(+), 1 deletion(-)
 
-diff --git a/sound/usb/misc/ua101.c b/sound/usb/misc/ua101.c
-index c43f4e4a8d670..430dac0b00820 100644
---- a/sound/usb/misc/ua101.c
-+++ b/sound/usb/misc/ua101.c
-@@ -285,13 +285,29 @@ static void playback_work(struct work_struct *work)
- 		/* fill packet with data or silence */
- 		urb->urb.iso_frame_desc[0].length =
- 			frames * ua->playback.frame_bytes;
--		if (test_bit(ALSA_PLAYBACK_RUNNING, &ua->states))
-+		if (test_bit(ALSA_PLAYBACK_RUNNING, &ua->states)) {
-+			/*
-+			 * The packet size comes from the capture stream,
-+			 * i.e. from the device, while the ring buffer can
-+			 * be as small as two tiny periods. The single wrap
-+			 * in copy_playback_data() is only valid for
-+			 * frames <= buffer_size, so copy at most one
-+			 * buffer and send silence for the rest.
-+			 */
-+			unsigned int copy_frames = min_t(unsigned int, frames,
-+				ua->playback.substream->runtime->buffer_size);
+diff --git a/security/apparmor/include/policy.h b/security/apparmor/include/policy.h
+index 17d5492fdc832..70581be3138fc 100644
+--- a/security/apparmor/include/policy.h
++++ b/security/apparmor/include/policy.h
+@@ -391,6 +391,26 @@ static inline void aa_put_profile(struct aa_profile *p)
+ 		kref_put(&p->label.count.count, aa_label_kref);
+ }
+ 
++/**
++ * aa_put_unpublished_profile - put a profile that was never made visible
++ * @p: profile  (MAYBE NULL)
++ *
++ * A newly allocated profile and its proxy reference each other
++ * (proxy->label holds a label refcount). That cycle is normally broken
++ * when the profile is replaced or removed, which redirects the proxy.
++ * A profile that is discarded before being added to the policy tree
++ * never goes through either path, so break the cycle here, otherwise
++ * the profile, its proxy and its rawdata are leaked.
++ */
++static inline void aa_put_unpublished_profile(struct aa_profile *p)
++{
++	if (p && p->label.proxy) {
++		aa_put_proxy(p->label.proxy);
++		p->label.proxy = NULL;
++	}
++	aa_put_profile(p);
++}
 +
- 			do_period_elapsed |= copy_playback_data(&ua->playback,
- 								&urb->urb,
--								frames);
--		else
-+								copy_frames);
-+			memset(urb->urb.transfer_buffer +
-+			       copy_frames * ua->playback.frame_bytes, 0,
-+			       (frames - copy_frames) *
-+			       ua->playback.frame_bytes);
-+		} else {
- 			memset(urb->urb.transfer_buffer, 0,
- 			       urb->urb.iso_frame_desc[0].length);
-+		}
+ static inline int AUDIT_MODE(struct aa_profile *profile)
+ {
+ 	if (aa_g_audit != AUDIT_NORMAL)
+diff --git a/security/apparmor/policy.c b/security/apparmor/policy.c
+index eeece851c2c57..c04a77fc103f8 100644
+--- a/security/apparmor/policy.c
++++ b/security/apparmor/policy.c
+@@ -1387,6 +1387,9 @@ ssize_t aa_replace_profiles(struct aa_ns *policy_ns, struct aa_label *label,
+ 	}
+ 	list_for_each_entry_safe(ent, tmp, &lh, list) {
+ 		list_del_init(&ent->list);
++		/* new was never added to the policy tree */
++		aa_put_unpublished_profile(ent->new);
++		ent->new = NULL;
+ 		aa_load_ent_free(ent);
+ 	}
  
- 		/* and off you go ... */
- 		err = usb_submit_urb(&urb->urb, GFP_ATOMIC);
-@@ -320,6 +336,13 @@ static bool copy_capture_data(struct ua101_stream *stream, struct urb *urb,
+diff --git a/security/apparmor/policy_unpack.c b/security/apparmor/policy_unpack.c
+index 2514672214dd9..8557dc014dbf9 100644
+--- a/security/apparmor/policy_unpack.c
++++ b/security/apparmor/policy_unpack.c
+@@ -1504,11 +1504,13 @@ int aa_unpack(struct aa_loaddata *udata, struct list_head *lh,
  
- 	runtime = stream->substream->runtime;
- 	frame_bytes = stream->frame_bytes;
-+	/*
-+	 * A packet can carry up to max_packet_bytes, the device's
-+	 * wMaxPacketSize, which may exceed the whole ring buffer; keep what
-+	 * fits so the single wrap below stays valid.
-+	 */
-+	if (unlikely(frames > runtime->buffer_size))
-+		frames = runtime->buffer_size;
- 	dest = runtime->dma_area + stream->buffer_pos * frame_bytes;
- 	if (stream->buffer_pos + frames <= runtime->buffer_size) {
- 		memcpy(dest, urb->transfer_buffer, frames * frame_bytes);
+ fail_profile:
+ 	kfree(ns_name);
+-	aa_put_profile(profile);
++	aa_put_unpublished_profile(profile);
+ 
+ fail:
+ 	list_for_each_entry_safe(ent, tmp, lh, list) {
+ 		list_del_init(&ent->list);
++		aa_put_unpublished_profile(ent->new);
++		ent->new = NULL;
+ 		aa_load_ent_free(ent);
+ 	}
+ 
 -- 
 2.53.0
 
