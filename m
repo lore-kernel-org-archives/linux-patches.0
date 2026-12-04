@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386803;
-	b=M2ad5ar2I2P1+sVGIt/XJBHXTx9/TxKroENjZ2cWw9UF1GXyIL8m6HfON/2brZVItdua
-	 VlwAHmqLbAeepobbyp9nzCmNMHaYZvRCWmg9NlL79XvKsnmuHv5gFF1g0OH/NYINCt3yL
-	 4bMg0ny/kx7B77Q0x4BbOHCTVYHHRO17njspP21Cf0LAPUU0/HZgS0jYSl88DBjbalGvs
-	 uMSzR1o7ufcGXt6lqrCQavK+lyS18zstcysASOc9AVWvSHaK2B/aNeHkre0rzNlb+WfGo
-	 nnje2aE6Z4wCcXUP0xAcQgXxJLFFPls9z2CYX66c01WpV0Qu3cG9XtDOvRr9374prYg==
+	t=1796386807;
+	b=t0N+DbSfZno17Ifz9f2dq0ermB+3qyEtkHPOqPB5e0a5nnx0Ps1PrMRRQE5ZdtneBTXQ
+	 q9AD3gdSzYfci6QR06B2vTL8tcDBeIFFWgZWbHOQXOB+lWd6QmQrebsS4T6ofFeBzB95D
+	 iCS2jVTB1QPBHS+1qL71AG5QAzGFEB7x47YrPSNqnC98yU6HAFc7HFUM/A3Ek8KixVl0L
+	 wkOoXqczxsv5S9OCFvUIhFDIV/MJh0Ra+OSLSg1yEYOcXNz/m7Cwr5AnZ6g7G6gQ0PYeZ
+	 ZPFzWvGbpAxPZNGije47W++ztSNi+YSO8SEYQvd9E6onLy6KVYXkvpEsyxPVLjQbTuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386803;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386807;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=MQJ92OSz1Um1Wnb3xsDCkDNQ5N7rUBO/ZoH0RyNwRhU=;
-	b=cdzOMNS+gF7XTEC85TZMfsLp/aOtnmxHO6w46+vM0l5GWlFXBydVfBRNwWXvyJCGToZg
-	 GnaKX8Qa4OiubVq0+3HoUsNOrazseYdSdkaic6Sf27KwmwDmtOguOm5EiMwFD/cnWCAAE
-	 T6Z3C67zMG9NBwS/bz9DuFo1na2a5k6g+Z9WkTFIJ3IKYv7863fc1VUXZOGh448ctSoj5
-	 TzDjye9ZFokjMaXGdFe6ss7TEBy8pMkOzB4OxI7qKfgVrbVhsQKvghV/wlTqkQigRRi8M
-	 uiNQo0DmxtLEzhfDGJJczqWE69tmBzwDWOlWcaQA2Vd0ebYhlEXO/3N9Uqb7fGvhfOQ==
+	bh=GLuaVEgCZOnulrNBs7vdffvRnQOycv/2Aem0nb89Qzw=;
+	b=DaUrf72FBpxKrInuMbeOp/AAGzKLITYllV0CXVJeSJWv6Df5Jg02F7hXKK4QGWZWHpPv
+	 TwjA0mwq1nvrLkbzNMDDXwhDbonM0FzQ2cMQ+5Dc2p7/WCr3k09+19iJStNuMzHrZ1tHX
+	 dWOqTMH8ZX0FtnUrZIAM0wv9WFY9n52s9aLEk2aU3nZSBxA6Xs6cCkFvnI1swn1im9Hg/
+	 US+jz/RcHr6wzIm/25BrTr3GvvqLMR0K3J6sFTyLmr8UW2KwoKHDoOYC4YO23FJ8q5dYY
+	 mukRKkYK7hYhP9mzqhba9pq0UgqPMdZiqLPNK3Yh4+1KfyZEHCtc3eOATqr2E/EG1Rw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uWwmoogQ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Nt9QXTRj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A213606A322;
-	Fri,  4 Dec 2026 12:20:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 369C0606A322;
+	Fri,  4 Dec 2026 12:20:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uWwmoogQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C289F1F000C2;
-	Fri,  4 Dec 2026 12:20:02 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Nt9QXTRj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4AD591F000C2;
+	Fri,  4 Dec 2026 12:20:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386803;
-	bh=MQJ92OSz1Um1Wnb3xsDCkDNQ5N7rUBO/ZoH0RyNwRhU=;
+	s=korg; t=1796386807;
+	bh=GLuaVEgCZOnulrNBs7vdffvRnQOycv/2Aem0nb89Qzw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=uWwmoogQL9jD5RvUTMDMa8MFITPvYBMND9hWJ3xzUaZmSmkeaT9RFX6I0HxOY2APK
-	 CdFukajFEcnYdhKVHA3M8FlrPZe+6PhZj5tFIw5jgErWuI6G4NU1m3NFLvvx9E1jxJ
-	 asuH4mpM+BbFHZmcYs7bSQRnx20EybXsoRF/Ki/U=
+	b=Nt9QXTRjBqj9URTfGb7Qt7/kvahKo+wFeecapx/Fdw9g02z8Jf5PBntHFYneucWjl
+	 Q13EcdoLZ2DDPT8Dawpj++OTxIHIi9P9JgbqE6kgwxol6DZaNVvS/UYmhX1QtCaoFu
+	 qJuYLi6V2d6cLnqS9IUDOj7Pu0ElsWkGH8xERknY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Sashiko <sashiko-bot@kernel.org>,
 	koraynilay <koray.fra@gmail.com>,
 	Namjae Jeon <linkinjeon@kernel.org>,
 	Paulo Alcantara <pc@manguebit.org>
-Subject: [PATCH 6.6 1122/1167] smb: client: fix negative timestamps being read from smb
-Date: Fri,  4 Dec 2026 19:09:09 +0900
-Message-ID: <20261204100731.415198489@linuxfoundation.org>
+Subject: [PATCH 6.6 1123/1167] smb: client: fix times assignments in cifs_posix_to_fattr()
+Date: Fri,  4 Dec 2026 19:09:10 +0900
+Message-ID: <20261204100731.442392529@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -70,64 +71,108 @@ Content-Transfer-Encoding: 8bit
 
 From: koraynilay <koray.fra@gmail.com>
 
-commit 6a75ce0866bb1efe67947fc5536a476381d7a9d9 upstream.
+commit 8b456f136a76a29fee8d36934740cb7f7fb5c837 upstream.
 
-When reading a timestamp before epoch 0, cifs converts it from NT format
-to Unix format without normalizing it, leading to the nanoseconds field
-to be used as a negative number, which leads to a garbled stat command
-output.
+Currently cifs_posix_to_fattr() wrongly sets SMB's CreationTime to
+fattr->cf_ctime.
 
-This bug also violates a struct timespec64 invariant, as documented in
-the set_normalized_timespec64() kernel-doc:
-[...]
- * Note: The tv_nsec part is always in the range of 0 <= tv_nsec <
- * NSEC_PER_SEC.
- * For negative values only the tv_sec field is negative !
- */
+Fix this by setting fattr->cf_createtime to SMB's CreationTime and
+fattr->cf_ctime to SMB's ChangeTime, matching the behaviour of
+__dir_info_to_fattr().
 
-Reproducer, with /tmp as the local filesystem folder exported as [test]
-in ksmbd.conf and /mnt as the smb folder mounted with mount -t cifs:
+This patch also fixes a few related issues reported by sashiko on
+another patch (see Sashiko Link tag).
 
-  mount -t cifs //127.0.0.1/test /mnt -o username=user,password=pass
-  touch -d "1969-07-20 20:17:40.123456789" /tmp/test.txt
-  stat -c "Server local (/tmp):   %y" /tmp/test.txt
-  stat -c "CIFS client  (/mnt):   %y" /mnt/test.txt --cached=never
-  smbclient //127.0.0.1/test -U user%pass -c "allinfo test.txt"
+Reproducers for these bugs, with /tmp as the local filesystem folder
+exported as [test] in ksmbd.conf and /mnt as the smb folder mounted with
+mount -t cifs:
 
-which prints (stat output is garbled because of negative value):
+  mount -t cifs //127.0.0.1/test /mnt -o username=ciao,password=c,posix
 
-  Server local (/tmp):   1969-07-20 20:17:40.123456789 +0000
-  CIFS client  (/mnt):   1969-07-20 20:17:41.()*+,--00 +0000
-  altname: TESTT~K6.TXT
-  [...]
-  access_time:    Sun Jul 20 20:17:40 1969 UTC
-  write_time:     Sun Jul 20 20:17:40 1969 UTC
-  [...]
+Issue 1: ctime clobbered by CreationTime during readdir
 
-Fix this by using set_normalized_timespec64() in cifs_NTtimeToUnix().
+  mkdir -p /mnt/dir
+  touch /mnt/dir/file
+  sleep 4
+  chmod 644 /mnt/dir/file
+  stat -c "ctime and btime before readdir: %Z %W" /mnt/dir/file
+  ls -lc /mnt/dir > /dev/null
+  stat -c "ctime and btime after readdir:  %Z %W" /mnt/dir/file
+  stat -c "ctime and btime on disk:        %Z %W" /tmp/dir/file
 
-Fixes: 2ae83bf93882 ("[CIFS] Fix setting time before epoch (negative time values)")
+output before the fix, notice how ctime is the same as btime after the
+readdir, while it's 4 seconds ahead (because of the sleep 4) before the
+readdir (on disk timestamps are not touched):
+
+  ctime and btime before readdir: 1794842068 1794842064
+  ctime and btime after readdir:  1794842064 1794842064
+
+  ctime and btime on disk:        1794842068 1794842064
+
+output after the fix:
+
+  ctime and btime before readdir: 1794842908 1794842904
+  ctime and btime after readdir:  1794842908 1794842904
+
+  ctime and btime on disk:        1794842908 1794842904
+
+Issue 2: btime and ptime wiped out by readdir
+
+[ no reproducer as it only happens after the linked patch series is
+  applied, since it needs cifs_i->createtime = fattr->cf_createtime in
+  cifs_fattr_to_inode() ]
+
+Issue 3: in-memory inode aliasing (flock bypass on hardlink via readdir)
+
+  mkdir -p /mnt/dir1 /mnt/dir2
+  echo "test" > /mnt/dir1/h1
+  ln /mnt/dir1/h1 /mnt/dir2/h2
+  exec 3< /mnt/dir1/h1
+  flock -x -n 3 # get exclusive lock
+  ls /mnt/dir2 > /dev/null
+  exec 4< /mnt/dir2/h2
+  flock -x -n 4
+  if [ $? -eq 0 ];then
+  	echo "acquired: duplicate in-memory inode"
+  else
+  	echo "blocked: same inode"
+  fi
+
+output before the fix:
+
+  acquired: duplicate in-memory inode
+
+output after the fix:
+
+  blocked: same inode
+
+Fixes: 3d519bd1269f ("cifs: plumb smb2 POSIX dir enumeration")
 Cc: stable@vger.kernel.org
-Assisted-by: Gemini:3.8-flash-high antigravity-cli-1.5.3
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Link: https://sashiko.dev/#/patchset/20261115180343.576773-1-koray.fra%40gmail.com?part=10
+Link: https://lore.kernel.org/all/20261115180343.576773-11-koray.fra@gmail.com/
+Assisted-by: Gemini:3.8-flash-high antigravity-cli-1.5.7
 Signed-off-by: koraynilay <koray.fra@gmail.com>
 Reviewed-by: Namjae Jeon <linkinjeon@kernel.org>
 Signed-off-by: Paulo Alcantara <pc@manguebit.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/smb/client/netmisc.c |    3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ fs/smb/client/readdir.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
---- a/fs/smb/client/netmisc.c
-+++ b/fs/smb/client/netmisc.c
-@@ -942,8 +942,7 @@ cifs_NTtimeToUnix(__le64 ntutc)
- 	if (t < 0) {
- 		abs_t = -t;
- 		ts.tv_nsec = (time64_t)(do_div(abs_t, 10000000) * 100);
--		ts.tv_nsec = -ts.tv_nsec;
--		ts.tv_sec = -abs_t;
-+		set_normalized_timespec64(&ts, -abs_t, -ts.tv_nsec);
- 	} else {
- 		abs_t = t;
- 		ts.tv_nsec = (time64_t)do_div(abs_t, 10000000) * 100;
+--- a/fs/smb/client/readdir.c
++++ b/fs/smb/client/readdir.c
+@@ -252,9 +252,10 @@ cifs_posix_to_fattr(struct cifs_fattr *f
+ 	fattr->cf_bytes = le64_to_cpu(info->AllocationSize);
+ 	fattr->cf_eof = le64_to_cpu(info->EndOfFile);
+ 
++	fattr->cf_createtime = le64_to_cpu(info->CreationTime);
+ 	fattr->cf_atime = cifs_NTtimeToUnix(info->LastAccessTime);
+ 	fattr->cf_mtime = cifs_NTtimeToUnix(info->LastWriteTime);
+-	fattr->cf_ctime = cifs_NTtimeToUnix(info->CreationTime);
++	fattr->cf_ctime = cifs_NTtimeToUnix(info->ChangeTime);
+ 
+ 	fattr->cf_nlink = le32_to_cpu(info->HardLinks);
+ 	fattr->cf_cifsattrs = le32_to_cpu(info->DosAttributes);
 
 
