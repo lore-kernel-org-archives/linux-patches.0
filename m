@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381730;
-	b=U3U47DBcuFRNe6ZKEqQ6FEQolJnf+XQc2efKC6bVg1QdpNUmFLUKWp1oZBq8no2kJkxT
-	 0HlyT7yvHXs2J8rWzyqXMOY6o8Vwdn2EcqEm2Bbn6e6Ki3xtBzQW1kiAQ+B0SFcS3IRjj
-	 3NZcgb1N+i4r8wPqI+HZo9+xly1hJ7o9FqTgkpcnsdyH24Ru1zKrIoODEwup13mK5UlK+
-	 kHSU4Q9gkAVBNaO0QFsTuvyvK9WZD+RY6h2GwOR7NNQMK0MpUcmq4O5o9TwxvpHh2wjCG
-	 9aakGgJF1yNeBlYRoG6jQiAhXD8eEpJCOD7ESzVqyrWT13gpeJvmKxUck8UucrybF0g==
+	t=1796381733;
+	b=1FI+3IbtZzSDRGNeQQ0jCzixfNeR28LcxbKFbup978I4FhxhgvTtLKN3a4F046g5hrYK
+	 zKnEk6LyG0K4zp5DLNrtIoYONMcWBIpa/ki2MOSufPbDZo7mpdAhbPjS9MQOGFyuijVaO
+	 kzE1nVhtnE3HAlSsGRVPdX2KjCGMZ2dTyyyWmIZbdTKBMMUFE/XD2BU5oJhP7jsiJp6Hv
+	 8tW3pWhVpBfVM1qgY9DZl4nX7XDKv8CkihFOAgnUcDSsObV/4Y5YtryTIvnqy3koS/6XD
+	 WPJbwGk7/cXm23+39m8k0rXnrr4Hxc/P8gxGZ0e/NQvzJavtTh7cYxepe27+M145cDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381730;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381733;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=hZ0MxRfFhPfXjDSAYG0pZXC8TMlPjBTjYTwRiFr2NBA=;
-	b=yX/fQ6XcO3D8vLvEAN3lzDv+f+MDr0DxNnophsXVNe2Uglh7KAHXdNZXbHEiE0dHwqqd
-	 EvZF3Byr2+neBw5duH+ws3DDNssfQJZLn9R5Bm/6wm/2XiQPJ+yWx/OyGO98wYN2aCGCW
-	 u0tXjU43uphDbJpU22MiVyaJQl7DNtwZ748YDsac4CalJkBI7wYmkRqDsCkBvknU4Uj6j
-	 cl8Xjead4RlTePvpb+rowvYwq5rkT3G8Z7Yw3dgBUaLb3yOgjDruzlQeCZbOSLXp124zK
-	 xMt/xdrIxMgPRUaS7rc27JY867ZGVxs5jgmDiUBcdJRXCuvyunLk3kM4CTouQ1ph+iw==
+	bh=/GmdO/725FRqzvjel04d8z7wfLDSn4DebtkNg/NgKsY=;
+	b=YHedjrNXwXy7VbqAB7XbX12coROZKL4NhXf6xpRZcyVRJLpct7E2uxzQ6Oe2W8hcHxWz
+	 46GYEo1cE93TlrG1wB2WEZ/J1Elyz4NYCJBN8TOIl9TQcEkQum5TXD6JTd9gWEcmVEUGx
+	 4Viv0f0kL+xBU6BijhuQVM/fCLc1D1Q8lssWXnuZb5qEozG8BX6trMtseUwLjJHi7FF0h
+	 SHeHCAMIxDu55Sq8NRkZuOSNXnIyhj+gmRPu6pWPmIuVOdDjQMDMry9rc5Ag+iAMj3nbT
+	 7hBHzQNhAsu05YT45PmONNd19Rqepc6iEOxF3eyjUaz4iL5EfH25zjJGP9svY0mkSPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LaqyQlW2;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ez5jL+Dq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4A28606A322;
-	Fri,  4 Dec 2026 10:55:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65C00606A322;
+	Fri,  4 Dec 2026 10:55:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LaqyQlW2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D8E91F00897;
-	Fri,  4 Dec 2026 10:55:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ez5jL+Dq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3A651F00897;
+	Fri,  4 Dec 2026 10:55:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381730;
-	bh=hZ0MxRfFhPfXjDSAYG0pZXC8TMlPjBTjYTwRiFr2NBA=;
+	s=korg; t=1796381733;
+	bh=/GmdO/725FRqzvjel04d8z7wfLDSn4DebtkNg/NgKsY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LaqyQlW2vP0Qsz2mOzkAeP/NvwMKAyWhk+gNUmR+aK/1bJhN0Ki/0sKY8GPue2w6x
-	 RC+fHjprlVrWCeuVNM6b1sYLhpM6816cOZw+wnSXReMT7EGz+nNqc+MSgEyah6Y7v5
-	 GTaB0BsJqFhM13+CyjJEp6ou3yf6FVmmw+8DhN8o=
+	b=ez5jL+DqlvpxgPr47CdMdeFt/jSdTD2EeRi4rlinjCmCLPwCd0luZGYj52S87YODQ
+	 KRmC0DUc9grpRTmpDpgU5wzQei3DZ0mc90IkUcorkWICQqTwM+e2BnEGdwTFsqvPR8
+	 PBOfXe8LpxBzy772BPISuhBccwvNSHWqGk/1YWv8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Sashiko <sashiko-bot@kernel.org>,
 	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 150/703] Bluetooth: hci_sync: Lock the lookup in hci_disable_ext_adv_instance_sync()
-Date: Fri,  4 Dec 2026 19:00:49 +0900
-Message-ID: <20261204100631.893858587@linuxfoundation.org>
+Subject: [PATCH 6.18 151/703] Bluetooth: hci_sync: Hold hdev->lock in hci_schedule_adv_instance_sync()
+Date: Fri,  4 Dec 2026 19:00:50 +0900
+Message-ID: <20261204100631.921632135@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -70,65 +70,49 @@ Content-Transfer-Encoding: 8bit
 
 From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 
-[ Upstream commit 8984b72f9508b2d03c58a82d73881b5e1e5f5bc4 ]
+[ Upstream commit c592dfe9637c65eeaff4c9f6fd869f39ad7ae472 ]
 
-hci_disable_ext_adv_instance_sync() calls hci_find_adv_instance() and
-dereferences the instance without hdev->lock, racing with the removal of
-the instance. Look the instance up under the lock and only use the values
-copied while it is held.
+The advertising instance returned by hci_find_adv_instance() was
+dereferenced without hdev->lock and could be freed concurrently.
 
 Reported-by: Sashiko <sashiko-bot@kernel.org>
-Link: https://sashiko.dev/#/bug/linux-a364929c-cd00-492a-a83c-5425d042b09f
+Link: https://sashiko.dev/#/bug/linux-616b1f8e-06ec-4634-a907-5eb4e82f66df
 Fixes: cba6b758711c ("Bluetooth: hci_sync: Make use of hci_cmd_sync_queue set 2")
 Assisted-by: OpenCode:claude-fable-5.2
 Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/bluetooth/hci_sync.c | 16 +++++++++++++---
- 1 file changed, 13 insertions(+), 3 deletions(-)
+ net/bluetooth/hci_sync.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
 diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
-index ba5add3292e33..63c351d099e72 100644
+index 63c351d099e72..3f75dbd63c279 100644
 --- a/net/bluetooth/hci_sync.c
 +++ b/net/bluetooth/hci_sync.c
-@@ -1250,16 +1250,26 @@ static int hci_disable_ext_adv_instance_sync(struct hci_dev *hdev, u8 instance)
- 	struct hci_cp_ext_adv_set *set;
- 	u8 data[sizeof(*cp) + sizeof(*set) * 1];
- 	u8 size;
--	struct adv_info *adv = NULL;
-+	u8 handle = instance;
+@@ -2150,9 +2150,13 @@ int hci_schedule_adv_instance_sync(struct hci_dev *hdev, u8 instance,
+ 	if (hdev->adv_instance_timeout)
+ 		return -EBUSY;
  
- 	/* If request specifies an instance that doesn't exist, fail */
- 	if (instance > 0) {
-+		struct adv_info *adv;
-+		bool enabled = false;
++	hci_dev_lock(hdev);
 +
-+		hci_dev_lock(hdev);
- 		adv = hci_find_adv_instance(hdev, instance);
-+		if (adv) {
-+			enabled = adv->enabled;
-+			handle = adv->handle;
-+		}
+ 	adv = hci_find_adv_instance(hdev, instance);
+-	if (!adv)
++	if (!adv) {
 +		hci_dev_unlock(hdev);
-+
- 		if (!adv)
- 			return -EINVAL;
+ 		return -ENOENT;
++	}
  
- 		/* If not enabled there is nothing to do */
--		if (!adv->enabled)
-+		if (!enabled)
- 			return 0;
+ 	/* A zero timeout means unlimited advertising. As long as there is
+ 	 * only one instance, duration should be ignored. We still set a timeout
+@@ -2182,6 +2186,8 @@ int hci_schedule_adv_instance_sync(struct hci_dev *hdev, u8 instance,
+ 					       secs_to_jiffies(timeout));
  	}
  
-@@ -1272,7 +1282,7 @@ static int hci_disable_ext_adv_instance_sync(struct hci_dev *hdev, u8 instance)
- 	cp->num_of_sets = !!instance;
- 	cp->enable = 0x00;
- 
--	set->handle = adv ? adv->handle : instance;
-+	set->handle = handle;
- 
- 	size = sizeof(*cp) + sizeof(*set) * cp->num_of_sets;
- 
++	hci_dev_unlock(hdev);
++
+ 	/* If we're just re-scheduling the same instance again then do not
+ 	 * execute any HCI commands. This happens when a single instance is
+ 	 * being advertised.
 -- 
 2.53.0
 
