@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387863;
-	b=rlOuyIB7kl6DbDAWQAIU4Km2QGembTNh8zq7QTeHZslxrWfakKKV6JCMuKU8v9qArYBu
-	 xr+SoQwv7xV3htvYqBPR2OZTiQu6rjTCBHQTmmQ2T6rO65eYI21Cy/FnNOK7jqA8CTaLH
-	 b70kysPD09jpPDbCvl+uvnrYiM9LuiimhA/8t4mweMqo8bOe+XeYoxcJ1IyHF/GoC3FtM
-	 7wnPu/jwJyPim8cP09n/PkiLxIbam/fSToayMd3orm3Loi7eac1PLc7XTNLEBhULMk7pX
-	 Cp/Os9wpsoXwWeDi0V7DkROM9iR9ayQqpn0Yh38HTMqDmHBuYVg7hXtBnk21ZYFp9Ow==
+	t=1796387865;
+	b=09uFuXJHAJTDdALsZNP10LtNDmB190Xr6kliaXztklHNO1jbyiO1a9ul4bwAmywFlFUX
+	 eEI9GnDlXEsTgNgwWSmgL+ecF187z7vf9SGWSLsrG3DWJorE3VKJX1QrUArHx7EpIULAu
+	 9zWGdH7opOWm6FmCBc05rMfy9H4LgmyEDbBmwtZ5/IhBAXs2+kYKrYlly0/9tLsR/LNWZ
+	 oNozPxpbLmiYFknp1lwc2u4lz/qv8QmpKVF/y2V4XAjNyhag5OCqh3NQZvjQrQbWxLelj
+	 u5ulumUzDsZmYUWhKs4Rh6ep/FWjCcdPkgJLzUz7m75/XxOeO+pHvpooLeLH0B9HigA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387863;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387865;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=2/WXRKNDhgpIGYrc8mk1sTS6GeR+mkreSKaFBvbDZZ0=;
-	b=RknhoGJY2R9CyKGtGkD5flwMgJQIPyx65iPioi8yFU7dc579mJUhchQ/Km08G8nqSWmu
-	 y+9rx2lWbmepG2+R7WYOg+SitFRJmOfPLv6vfN4z1i6XX+12TP+F6xwv1c0gqK8GIDf2O
-	 YZdy8rZVsOaeFLYzWhQSf3VmKvtlEhU6al1X0Xbm0xsBy51HgvwzoZyAHpKfD4kgac3J5
-	 v4ItakUG4hdaqy7js185BBIBOAdzHkXkn4Ysnl+fFGDLGjcdZMUGqhbEhHnLJLyDY01VE
-	 stkZ8h4XBo02FnHIhTOwz2H6NV4FAsVAbyEg4zP5olyIcsGbFH9Nc6n9IrvpmJ1vAGg==
+	bh=h76TThzsbf4zsq0MLWoy24i8UqCvf1b1f6qQTmJB0PU=;
+	b=WXbyPf7G3aow6o8s1dTFc0wy9LKldwjrZEZPbDDcrE8hu3ZLY/H7U77GbKM+Yk9YsrEq
+	 HShqHGlUGbsegUl/1TWyAcrE0jmqZ9t5ZvBljNzwDZlsO/T6uPngQ5tHV66b2wBkaKWHF
+	 X3/WTzvHBPV4OcZG1Rl5EKYbE0QNx/pFvDWawNPN0ELkEQB8CNjgwm7Ep/wvQZiEPhaot
+	 VTZ64ZriAZw2JPE0WByEjB1kmV6xldRoWbrEsWkVxgQGOCvZd8+cq4xgdg+TSvg0XmiKL
+	 pNvUHSSa1nQUxdiPFJIBAuoHUxtYA1aZgWwjvgkyVVLHfATXRQTv+kxWzXeKOcb9qtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ieTAln15;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CXTJ+rFk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DD78606A322;
-	Fri,  4 Dec 2026 12:37:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84D30606A322;
+	Fri,  4 Dec 2026 12:37:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ieTAln15
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A01ED1F000C2;
-	Fri,  4 Dec 2026 12:37:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CXTJ+rFk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC87D1F000CE;
+	Fri,  4 Dec 2026 12:37:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387863;
-	bh=2/WXRKNDhgpIGYrc8mk1sTS6GeR+mkreSKaFBvbDZZ0=;
+	s=korg; t=1796387865;
+	bh=h76TThzsbf4zsq0MLWoy24i8UqCvf1b1f6qQTmJB0PU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ieTAln15KScb4TA/TekRucwJI8dw/wWZOOJJPCTn5f6FvH67bWtmru9qokpry4UFl
-	 mXaMzzF+V+42a5Ht47tMRHsO0U0UtGYbIvjtnHagEQrBFiDBqNut5xzdqdNUado4Zh
-	 1EQBEvFu/Ant/kJmIbODDxn084FMklQpAzuWFito=
+	b=CXTJ+rFkcgcJawG/hQ8NrKLU5jAKLTxI1UF/ITH8bcvMfb19qkEiMxLACqjfkFxA4
+	 fdGQzzuFyODFv7vearxUz9x8eUP1YYGd78HiIzvxYZHHuxodcKnbK9cXMkkshWtqfj
+	 dta2vKH774n/XkACkEItQgaRQCvQsixvam1oPF3E=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Karl Mehltretter <kmehltretter@gmail.com>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Russell King <rmk+kernel@armlinux.org.uk>,
+	Chris Lu <chris.lu@mediatek.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0389/1059] ARM: 9486/1: set !LPAE MAX_PHYSMEM_BITS to 32 and remove supersection mappings
-Date: Fri,  4 Dec 2026 18:58:40 +0900
-Message-ID: <20261204100654.384678250@linuxfoundation.org>
+Subject: [PATCH 6.1 0390/1059] Bluetooth: btmtk: Validate the firmware layout before parsing it
+Date: Fri,  4 Dec 2026 18:58:41 +0900
+Message-ID: <20261204100654.410929157@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,435 +68,152 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Karl Mehltretter <kmehltretter@gmail.com>
+From: Chris Lu <chris.lu@mediatek.com>
 
-[ Upstream commit 787a3446cafee59e31deaec662d74f86bff38999 ]
+[ Upstream commit 760ac9d02dce001f2e20c17deb18e7bb63d8355e ]
 
-An ARM randconfig with CONFIG_GET_FREE_REGION=y and CONFIG_WERROR=y
-fails to build:
+btmtk_setup_firmware_79xx() reads the section count out of the firmware's
+global descriptor, then walks a 64-byte section map per section and hands
+each section's file-supplied offset and length to the WMT download path.
+None of that is checked against fw->size, so a truncated or corrupted
+file makes the driver read past the end of request_firmware()'s buffer.
+On 32-bit the section count can also wrap the section map size
+calculation.
 
-  include/linux/minmax.h:86:37: error: conversion from 'long long
-  unsigned int' to 'resource_size_t' {aka 'unsigned int'} changes
-  value from '68719476735' to '4294967295' [-Werror=overflow]
+Add btmtk_fw_validate_layout() to check that the header, global
+descriptor and section map array all fit, and btmtk_fw_validate_section()
+to check one section's offset and length, both written so the size
+arithmetic cannot wrap. A section count of zero is rejected as well: it
+passes every size check but leaves the download loop with nothing to do,
+so the function would report success on hardware it never programmed.
+They are helpers rather than open-coded because the MT7928 CBMCU download
+path added later needs the same arithmetic.
 
-Commit 14b80582c43e ("resource: Introduce alloc_free_mem_region()")
-made kernel/resource.c clamp against
-(1ULL << MAX_PHYSMEM_BITS) - 1.  resource_size_t is 32-bit without
-LPAE, but ARM's default MAX_PHYSMEM_BITS is 36.
+This is hardening against a corrupted /lib/firmware rather than a bug an
+unprivileged user can trigger, hence bluetooth-next and no Fixes: tag.
+Well-formed firmware files are unaffected.
 
-That default was added by commit db57f88e4ccb ("ARM: 8411/1: Add
-default SPARSEMEM settings") because several platforms needed at
-least 36 physical address bits.  !LPAE could map addresses above
-32 bits only through supersections.
-
-CONFIG_IO_36, added by commit 23bdf86aa06e ("[ARM] 3377/2: add
-support for intel xsc3 core"), enabled these for XSC3 I/O.  IXP23xx
-placed static I/O mappings above 4GiB until its removal in 2012, and
-IOP13xx ioremap()ed its PCIe windows there until its removal in 2019.
-The only remaining XSC3 platform, PXA3xx, has nothing above 4GiB.
-
-Supersection address bits overlap the descriptor domain field, so
-IO_36 also renumbered the domains to make DOMAIN_IO zero.  Remove
-IO_36, the alternate domain numbering, and ioremap()'s supersection
-path.  Reject !LPAE ioremap ranges extending past 4GiB before
-phys_addr_t truncation, drop the now-unneeded high static-mapping
-exclusion, and reduce ioremap alignment from 16MiB to the 2MiB
-covered by a PMD's pair of sections.
-
-The other supersection user, create_36bit_mapping(), was added by
-commit 0b7cd62ecdc1 ("[ARM] 3017/1: Add support for 36-bit addresses
-to create_mapping()") for IXP2350 and carried IXP23xx's high static
-mappings.  Before this change, its only remaining call path was
-efi_create_mapping() -> create_mapping_late(), for an EFI runtime
-region above 4GiB.
-
-No real-world user of this !LPAE path is known.  AArch32 UEFI
-requires RAM described by its memory map to be identity-mapped
-during boot services, which a 32-bit virtual address space cannot
-provide above 4GiB.  Systems needing wider physical addressing are
-expected to use LPAE.
-
-Remove create_36bit_mapping() and the supersection definitions.  If
-firmware nevertheless advertises such a region on !LPAE,
-efi_create_mapping() rejects it before __pfn_to_phys() truncates its
-address to a low alias.  EFI runtime services remain disabled, but
-the kernel continues to boot.  LPAE kernels are unaffected.
-
-With no remaining !LPAE mappings above 4GiB, set MAX_PHYSMEM_BITS to
-32 for !LPAE and retain 36 for LPAE, where phys_addr_t is 64-bit.
-
-Assisted-by: Claude:claude-fable-5
-
-Link: https://lore.kernel.org/all/3c79d2dc-8fbd-40fc-8b2d-9d1b4f8ed34e@app.fastmail.com/
-Link: https://lore.kernel.org/all/CAK8P3a2MCdUbN0QSb+M3g5_6HjPsaQwtKxFjADMZWomdry4-Ww@mail.gmail.com/
-Fixes: 14b80582c43e ("resource: Introduce alloc_free_mem_region()")
-Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
-Reviewed-by: Arnd Bergmann <arnd@arndb.de>
-Signed-off-by: Russell King <rmk+kernel@armlinux.org.uk>
-[ sashal: Adjusted the efi.c include block by adding linux/sizes.h after memblock.h, since the context's screen_info.h include doesn't exist in this tree. ]
+Signed-off-by: Chris Lu <chris.lu@mediatek.com>
+Assisted-by: Claude:claude-opus-5
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+[ sashal: Added two firmware bounds-check helpers with no hdr variable or btmtk_coredump() in this tree, so the hunks drop that context and the helpers sit above btmtk_setup_firmware_79xx(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/arm/include/asm/domain.h               | 17 -----
- arch/arm/include/asm/memory.h               |  4 +-
- arch/arm/include/asm/pgtable-2level-hwdef.h |  1 -
- arch/arm/include/asm/pgtable-2level.h       |  7 --
- arch/arm/include/asm/sparsemem.h            |  4 ++
- arch/arm/kernel/efi.c                       | 14 ++++
- arch/arm/mm/Kconfig                         |  7 --
- arch/arm/mm/ioremap.c                       | 53 ++------------
- arch/arm/mm/mmu.c                           | 76 +--------------------
- 9 files changed, 28 insertions(+), 155 deletions(-)
+ drivers/bluetooth/btmtk.c | 74 +++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 71 insertions(+), 3 deletions(-)
 
-diff --git a/arch/arm/include/asm/domain.h b/arch/arm/include/asm/domain.h
-index 41536feb43921..02f235f51aedb 100644
---- a/arch/arm/include/asm/domain.h
-+++ b/arch/arm/include/asm/domain.h
-@@ -18,27 +18,10 @@
-  *  DOMAIN_IO     - domain 2 includes all IO only
-  *  DOMAIN_USER   - domain 1 includes all user memory only
-  *  DOMAIN_KERNEL - domain 0 includes all kernel memory only
-- *
-- * The domain numbering depends on whether we support 36 physical
-- * address for I/O or not.  Addresses above the 32 bit boundary can
-- * only be mapped using supersections and supersections can only
-- * be set for domain 0.  We could just default to DOMAIN_IO as zero,
-- * but there may be systems with supersection support and no 36-bit
-- * addressing.  In such cases, we want to map system memory with
-- * supersections to reduce TLB misses and footprint.
-- *
-- * 36-bit addressing and supersections are only available on
-- * CPUs based on ARMv6+ or the Intel XSC3 core.
+diff --git a/drivers/bluetooth/btmtk.c b/drivers/bluetooth/btmtk.c
+index b77e337778a44..1e05f2aba7841 100644
+--- a/drivers/bluetooth/btmtk.c
++++ b/drivers/bluetooth/btmtk.c
+@@ -4,6 +4,7 @@
   */
--#ifndef CONFIG_IO_36
- #define DOMAIN_KERNEL	0
- #define DOMAIN_USER	1
- #define DOMAIN_IO	2
--#else
--#define DOMAIN_KERNEL	2
--#define DOMAIN_USER	1
--#define DOMAIN_IO	0
--#endif
- #define DOMAIN_VECTORS	3
+ #include <linux/module.h>
+ #include <linux/firmware.h>
++#include <linux/overflow.h>
  
- /*
-diff --git a/arch/arm/include/asm/memory.h b/arch/arm/include/asm/memory.h
-index d8eef4bd8c711..1f27089099fcc 100644
---- a/arch/arm/include/asm/memory.h
-+++ b/arch/arm/include/asm/memory.h
-@@ -84,9 +84,9 @@
- 
- #if !defined(CONFIG_SMP) && !defined(CONFIG_ARM_LPAE)
- /*
-- * Allow 16MB-aligned ioremap pages
-+ * Allow 2MB-aligned ioremap pages
-  */
--#define IOREMAP_MAX_ORDER	24
-+#define IOREMAP_MAX_ORDER	21
- #endif
- 
- #define VECTORS_BASE		UL(0xffff0000)
-diff --git a/arch/arm/include/asm/pgtable-2level-hwdef.h b/arch/arm/include/asm/pgtable-2level-hwdef.h
-index 556937e1790ee..3fa254ac8a265 100644
---- a/arch/arm/include/asm/pgtable-2level-hwdef.h
-+++ b/arch/arm/include/asm/pgtable-2level-hwdef.h
-@@ -35,7 +35,6 @@
- #define PMD_SECT_APX		(_AT(pmdval_t, 1) << 15)	/* v6 */
- #define PMD_SECT_S		(_AT(pmdval_t, 1) << 16)	/* v6 */
- #define PMD_SECT_nG		(_AT(pmdval_t, 1) << 17)	/* v6 */
--#define PMD_SECT_SUPER		(_AT(pmdval_t, 1) << 18)	/* v6 */
- #define PMD_SECT_AF		(_AT(pmdval_t, 0))
- 
- #define PMD_SECT_UNCACHED	(_AT(pmdval_t, 0))
-diff --git a/arch/arm/include/asm/pgtable-2level.h b/arch/arm/include/asm/pgtable-2level.h
-index 92abd4cd8ca2d..f44cd1b4fd705 100644
---- a/arch/arm/include/asm/pgtable-2level.h
-+++ b/arch/arm/include/asm/pgtable-2level.h
-@@ -96,13 +96,6 @@
- #define SECTION_SIZE		(1UL << SECTION_SHIFT)
- #define SECTION_MASK		(~(SECTION_SIZE-1))
- 
--/*
-- * ARMv6 supersection address mask and size definitions.
-- */
--#define SUPERSECTION_SHIFT	24
--#define SUPERSECTION_SIZE	(1UL << SUPERSECTION_SHIFT)
--#define SUPERSECTION_MASK	(~(SUPERSECTION_SIZE-1))
--
- #define USER_PTRS_PER_PGD	(TASK_SIZE / PGDIR_SIZE)
- 
- /*
-diff --git a/arch/arm/include/asm/sparsemem.h b/arch/arm/include/asm/sparsemem.h
-index d362233856a5b..e32f6637cb487 100644
---- a/arch/arm/include/asm/sparsemem.h
-+++ b/arch/arm/include/asm/sparsemem.h
-@@ -19,7 +19,11 @@
-  * These can be overridden in your mach/memory.h.
-  */
- #if !defined(MAX_PHYSMEM_BITS) || !defined(SECTION_SIZE_BITS)
-+#ifdef CONFIG_ARM_LPAE
- #define MAX_PHYSMEM_BITS	36
-+#else
-+#define MAX_PHYSMEM_BITS	32
-+#endif
- #define SECTION_SIZE_BITS	28
- #endif
- 
-diff --git a/arch/arm/kernel/efi.c b/arch/arm/kernel/efi.c
-index e50ad7eefc02a..e3afec63b5545 100644
---- a/arch/arm/kernel/efi.c
-+++ b/arch/arm/kernel/efi.c
-@@ -5,6 +5,8 @@
- 
- #include <linux/efi.h>
- #include <linux/memblock.h>
-+#include <linux/sizes.h>
-+
- #include <asm/efi.h>
- #include <asm/mach/map.h>
- #include <asm/mmu_context.h>
-@@ -51,6 +53,18 @@ int __init efi_create_mapping(struct mm_struct *mm, efi_memory_desc_t *md)
- 		.length		= md->num_pages * EFI_PAGE_SIZE,
+ #include <net/bluetooth/bluetooth.h>
+ #include <net/bluetooth/hci_core.h>
+@@ -53,11 +54,71 @@ struct btmtk_section_map {
  	};
+ } __packed;
  
-+	/*
-+	 * Non-LPAE page tables cannot map EFI runtime regions extending
-+	 * beyond the 32-bit physical address space.
-+	 */
-+	if (!IS_ENABLED(CONFIG_ARM_LPAE) &&
-+	    (md->phys_addr >= SZ_4G ||
-+	     md->num_pages > (SZ_4G - md->phys_addr) / EFI_PAGE_SIZE)) {
-+		pr_warn("EFI runtime region at 0x%llx exceeds 32-bit physical address space\n",
-+			md->phys_addr);
-+		return -ERANGE;
++/* Reject a firmware image whose header, global descriptor or section map
++ * array does not fit in the file, and hand back the validated section
++ * count, so that the section map walks stay inside the firmware buffer.
++ */
++static int btmtk_fw_validate_layout(struct hci_dev *hdev,
++				    const struct firmware *fw,
++				    u32 *section_num)
++{
++	const struct btmtk_global_desc *globaldesc;
++	size_t need;
++
++	if (fw->size < MTK_FW_ROM_PATCH_HEADER_SIZE + MTK_FW_ROM_PATCH_GD_SIZE) {
++		bt_dev_err(hdev, "Firmware too small: %zu bytes, need at least %u",
++			   fw->size,
++			   MTK_FW_ROM_PATCH_HEADER_SIZE + MTK_FW_ROM_PATCH_GD_SIZE);
++		return -EINVAL;
 +	}
 +
- 	/*
- 	 * Order is important here: memory regions may have all of the
- 	 * bits below set (and usually do), so we check them in order of
-diff --git a/arch/arm/mm/Kconfig b/arch/arm/mm/Kconfig
-index fc439c2c16f83..3c2129a006ce2 100644
---- a/arch/arm/mm/Kconfig
-+++ b/arch/arm/mm/Kconfig
-@@ -328,7 +328,6 @@ config CPU_XSC3
- 	select CPU_PABRT_LEGACY
- 	select CPU_THUMB_CAPABLE
- 	select CPU_TLB_V4WBI if MMU
--	select IO_36
- 
- # Marvell PJ1 (Mohawk)
- config CPU_MOHAWK
-@@ -652,12 +651,6 @@ config CPU_V7M_NUM_IRQ
- 
- 	  If unsure, keep default value.
- 
--#
--# CPU supports 36-bit I/O
--#
--config IO_36
--	bool
--
- comment "Processor Features"
- 
- config ARM_LPAE
-diff --git a/arch/arm/mm/ioremap.c b/arch/arm/mm/ioremap.c
-index 7801c5bb775d9..88c6e67e6df9e 100644
---- a/arch/arm/mm/ioremap.c
-+++ b/arch/arm/mm/ioremap.c
-@@ -30,8 +30,6 @@
- #include <linux/sizes.h>
- #include <linux/memblock.h>
- 
--#include <asm/cp15.h>
--#include <asm/cputype.h>
- #include <asm/cacheflush.h>
- #include <asm/early_ioremap.h>
- #include <asm/mmu_context.h>
-@@ -236,39 +234,6 @@ remap_area_sections(unsigned long virt, unsigned long pfn,
- 	return 0;
- }
- 
--static int
--remap_area_supersections(unsigned long virt, unsigned long pfn,
--			 size_t size, const struct mem_type *type)
--{
--	unsigned long addr = virt, end = virt + size;
--	pmd_t *pmd = pmd_off_k(addr);
--
--	/*
--	 * Remove and free any PTE-based mapping, and
--	 * sync the current kernel mapping.
--	 */
--	unmap_area_sections(virt, size);
--	do {
--		unsigned long super_pmd_val, i;
--
--		super_pmd_val = __pfn_to_phys(pfn) | type->prot_sect |
--				PMD_SECT_SUPER;
--		super_pmd_val |= ((pfn >> (32 - PAGE_SHIFT)) & 0xf) << 20;
--
--		for (i = 0; i < 8; i++) {
--			pmd[0] = __pmd(super_pmd_val);
--			pmd[1] = __pmd(super_pmd_val);
--			flush_pmd_entry(pmd);
--
--			addr += PMD_SIZE;
--			pmd += 2;
--		}
--
--		pfn += SUPERSECTION_SIZE >> PAGE_SHIFT;
--	} while (addr < end);
--
--	return 0;
--}
- #endif
- 
- static void __iomem * __arm_ioremap_pfn_caller(unsigned long pfn,
-@@ -278,15 +243,17 @@ static void __iomem * __arm_ioremap_pfn_caller(unsigned long pfn,
- 	int err;
- 	unsigned long addr;
- 	struct vm_struct *area;
--	phys_addr_t paddr = __pfn_to_phys(pfn);
-+	phys_addr_t paddr;
- 
- #ifndef CONFIG_ARM_LPAE
- 	/*
--	 * High mappings must be supersection aligned
-+	 * The physical range must not extend beyond the 32-bit
-+	 * phys_addr_t
- 	 */
--	if (pfn >= 0x100000 && (paddr & ~SUPERSECTION_MASK))
-+	if (((u64)pfn << PAGE_SHIFT) + offset + size > SZ_4G)
- 		return NULL;
- #endif
-+	paddr = __pfn_to_phys(pfn);
- 
- 	type = get_mem_type(mtype);
- 	if (!type)
-@@ -300,7 +267,7 @@ static void __iomem * __arm_ioremap_pfn_caller(unsigned long pfn,
- 	/*
- 	 * Try to reuse one of the static mapping whenever possible.
- 	 */
--	if (size && !(sizeof(phys_addr_t) == 4 && pfn >= 0x100000)) {
-+	if (size) {
- 		struct static_vm *svm;
- 
- 		svm = find_static_vm_paddr(paddr, size, mtype);
-@@ -326,13 +293,7 @@ static void __iomem * __arm_ioremap_pfn_caller(unsigned long pfn,
- 	area->phys_addr = paddr;
- 
- #if !defined(CONFIG_SMP) && !defined(CONFIG_ARM_LPAE)
--	if (DOMAIN_IO == 0 &&
--	    (((cpu_architecture() >= CPU_ARCH_ARMv6) && (get_cr() & CR_XP)) ||
--	       cpu_is_xsc3()) && pfn >= 0x100000 &&
--	       !((paddr | size | addr) & ~SUPERSECTION_MASK)) {
--		area->flags |= VM_ARM_SECTION_MAPPING;
--		err = remap_area_supersections(addr, pfn, size, type);
--	} else if (!((paddr | size | addr) & ~PMD_MASK)) {
-+	if (!((paddr | size | addr) & ~PMD_MASK)) {
- 		area->flags |= VM_ARM_SECTION_MAPPING;
- 		err = remap_area_sections(addr, pfn, size, type);
- 	} else
-diff --git a/arch/arm/mm/mmu.c b/arch/arm/mm/mmu.c
-index a39a7043f1896..9cfb34b09437f 100644
---- a/arch/arm/mm/mmu.c
-+++ b/arch/arm/mm/mmu.c
-@@ -865,69 +865,6 @@ static void __init alloc_init_p4d(pgd_t *pgd, unsigned long addr,
- 	} while (p4d++, addr = next, addr != end);
- }
- 
--#ifndef CONFIG_ARM_LPAE
--static void __init create_36bit_mapping(struct mm_struct *mm,
--					struct map_desc *md,
--					const struct mem_type *type,
--					bool ng)
--{
--	unsigned long addr, length, end;
--	phys_addr_t phys;
--	pgd_t *pgd;
--
--	addr = md->virtual;
--	phys = __pfn_to_phys(md->pfn);
--	length = PAGE_ALIGN(md->length);
--
--	if (!(cpu_architecture() >= CPU_ARCH_ARMv6 || cpu_is_xsc3())) {
--		pr_err("MM: CPU does not support supersection mapping for 0x%08llx at 0x%08lx\n",
--		       (long long)__pfn_to_phys((u64)md->pfn), addr);
--		return;
--	}
--
--	/* N.B.	ARMv6 supersections are only defined to work with domain 0.
--	 *	Since domain assignments can in fact be arbitrary, the
--	 *	'domain == 0' check below is required to insure that ARMv6
--	 *	supersections are only allocated for domain 0 regardless
--	 *	of the actual domain assignments in use.
--	 */
--	if (type->domain) {
--		pr_err("MM: invalid domain in supersection mapping for 0x%08llx at 0x%08lx\n",
--		       (long long)__pfn_to_phys((u64)md->pfn), addr);
--		return;
--	}
--
--	if ((addr | length | __pfn_to_phys(md->pfn)) & ~SUPERSECTION_MASK) {
--		pr_err("MM: cannot create mapping for 0x%08llx at 0x%08lx invalid alignment\n",
--		       (long long)__pfn_to_phys((u64)md->pfn), addr);
--		return;
--	}
--
--	/*
--	 * Shift bits [35:32] of address into bits [23:20] of PMD
--	 * (See ARMv6 spec).
--	 */
--	phys |= (((md->pfn >> (32 - PAGE_SHIFT)) & 0xF) << 20);
--
--	pgd = pgd_offset(mm, addr);
--	end = addr + length;
--	do {
--		p4d_t *p4d = p4d_offset(pgd, addr);
--		pud_t *pud = pud_offset(p4d, addr);
--		pmd_t *pmd = pmd_offset(pud, addr);
--		int i;
--
--		for (i = 0; i < 16; i++)
--			*pmd++ = __pmd(phys | type->prot_sect | PMD_SECT_SUPER |
--				       (ng ? PMD_SECT_nG : 0));
--
--		addr += SUPERSECTION_SIZE;
--		phys += SUPERSECTION_SIZE;
--		pgd += SUPERSECTION_SIZE >> PGDIR_SHIFT;
--	} while (addr != end);
--}
--#endif	/* !CONFIG_ARM_LPAE */
--
- static void __init __create_mapping(struct mm_struct *mm, struct map_desc *md,
- 				    void *(*alloc)(unsigned long sz),
- 				    bool ng)
-@@ -939,16 +876,6 @@ static void __init __create_mapping(struct mm_struct *mm, struct map_desc *md,
- 
- 	type = &mem_types[md->type];
- 
--#ifndef CONFIG_ARM_LPAE
--	/*
--	 * Catch 36-bit addresses
--	 */
--	if (md->pfn >= 0x100000) {
--		create_36bit_mapping(mm, md, type, ng);
--		return;
--	}
--#endif
--
- 	addr = md->virtual & PAGE_MASK;
- 	phys = __pfn_to_phys(md->pfn);
- 	length = PAGE_ALIGN(md->length + (md->virtual & ~PAGE_MASK));
-@@ -975,8 +902,7 @@ static void __init __create_mapping(struct mm_struct *mm, struct map_desc *md,
-  * Create the page directory entries and any necessary
-  * page tables for the mapping specified by `md'.  We
-  * are able to cope here with varying sizes and address
-- * offsets, and we take full advantage of sections and
-- * supersections.
-+ * offsets, and we take full advantage of sections.
-  */
- static void __init create_mapping(struct map_desc *md)
++	globaldesc = (const struct btmtk_global_desc *)(fw->data +
++			MTK_FW_ROM_PATCH_HEADER_SIZE);
++	*section_num = le32_to_cpu(globaldesc->section_num);
++
++	if (!*section_num) {
++		bt_dev_err(hdev, "Firmware declares no sections");
++		return -EINVAL;
++	}
++
++	if (check_mul_overflow((size_t)MTK_FW_ROM_PATCH_SEC_MAP_SIZE,
++			       (size_t)*section_num, &need) ||
++	    check_add_overflow(need,
++			       (size_t)(MTK_FW_ROM_PATCH_HEADER_SIZE +
++					MTK_FW_ROM_PATCH_GD_SIZE),
++			       &need)) {
++		bt_dev_err(hdev, "Firmware section count too large: %u",
++			   *section_num);
++		return -EINVAL;
++	}
++
++	if (fw->size < need) {
++		bt_dev_err(hdev, "Firmware truncated: %zu bytes, need %zu for %u sections",
++			   fw->size, need, *section_num);
++		return -EINVAL;
++	}
++
++	return 0;
++}
++
++/* Reject a section whose payload does not lie within the firmware file. */
++static int btmtk_fw_validate_section(struct hci_dev *hdev,
++				     const struct firmware *fw, int index,
++				     u32 offset, u32 size)
++{
++	if (offset > fw->size || size > fw->size - offset) {
++		bt_dev_err(hdev, "Firmware section %d out of bounds: offset=%u, size=%u, fw_size=%zu",
++			   index, offset, size, fw->size);
++		return -EINVAL;
++	}
++
++	return 0;
++}
++
+ int btmtk_setup_firmware_79xx(struct hci_dev *hdev, const char *fwname,
+ 			      wmt_cmd_sync_func_t wmt_cmd_sync)
  {
+ 	struct btmtk_hci_wmt_params wmt_params;
+-	struct btmtk_global_desc *globaldesc = NULL;
+ 	struct btmtk_section_map *sectionmap;
+ 	const struct firmware *fw;
+ 	const u8 *fw_ptr;
+@@ -73,10 +134,12 @@ int btmtk_setup_firmware_79xx(struct hci_dev *hdev, const char *fwname,
+ 		return err;
+ 	}
+ 
++	err = btmtk_fw_validate_layout(hdev, fw, &section_num);
++	if (err < 0)
++		goto err_release_fw;
++
+ 	fw_ptr = fw->data;
+ 	fw_bin_ptr = fw_ptr;
+-	globaldesc = (struct btmtk_global_desc *)(fw_ptr + MTK_FW_ROM_PATCH_HEADER_SIZE);
+-	section_num = le32_to_cpu(globaldesc->section_num);
+ 
+ 	for (i = 0; i < section_num; i++) {
+ 		first_block = 1;
+@@ -88,6 +151,11 @@ int btmtk_setup_firmware_79xx(struct hci_dev *hdev, const char *fwname,
+ 		dl_size = le32_to_cpu(sectionmap->bin_info_spec.dlsize);
+ 
+ 		if (dl_size > 0) {
++			err = btmtk_fw_validate_section(hdev, fw, i,
++							section_offset, dl_size);
++			if (err < 0)
++				goto err_release_fw;
++
+ 			retry = 20;
+ 			while (retry > 0) {
+ 				cmd[0] = 0; /* 0 means legacy dl mode. */
 -- 
 2.53.0
 
