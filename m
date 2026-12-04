@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384568;
-	b=qPKxBexEYrjRbRhG2BHSFL8vbzlhN9KdClLlCoByyiJNc03CmQlq0lFlI5kj9HtdeVkS
-	 4o1BO6nJYXMigxJUvam55PK+BONCoufeWCz/3AmoRMewL9VaKvzxZWoiDuzGUBl0hXVBo
-	 XlfVbKC8M6OD3jIZVvds3pH2uQoPgysHluzuD0H0W+b1z+CEhjA7VBQc6p0jEy5/PUwuE
-	 lr/7chN3874d23ARlihv/8fh7MJgojK2AJtmYG2tJRJ39LWtILseWauzJ0hgxgOUndDfE
-	 x8U/4X8jU+PZPolmfEiTxgy3fUXRqiyGvjEjgR9EgzmfXLeeftcrqHxgnm4fjIPNCrg==
+	t=1796384571;
+	b=VWpUUa0W31jIP1f8+uDN1Tzs66L/Zy0w81zuXt39XSWJE275YtEd8c6iickOIHzyh6wK
+	 Z2+vruBurfqBHEzMYMnWvZ1mfbo4o5BX00e9YeS4S1sewmzaHmfBO3Di6NXS228/QSRU4
+	 A5JGcKntU5g5m1Q9/lPPdF97lkvOSuqTli1kdd7s4o//+BBQtmNf2ho/KDeN95qvIKF9A
+	 3QIIn+ruHLAVKTcTrmXxbiZ7zac7TeTZA3mRJUF4yUMRBxMPKCUl8yms6cuoRVQaKOO3A
+	 W82VuxABg3lEEtN1oEtqjsYVEr6EJxY04ohw+ljqL26bmRThVp9iiTXAWE8931FT+Bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384568;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384571;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=vvN/JgdAQSMownQeAR1mFZq6R0+CQ73cRlZNtkz4E/E=;
-	b=QTYR+vZ2beF1CAjIEiclragZfAkFbWT4UO6ONv3sOx+l8SaGl3b4QyqD8xK7lV/K+NCv
-	 bkHbOS2EZ9M7RCPoYRoNNlfa1WbmQmVO9/n8JAASpP5dNmx1BPG+CE2LIqDGkSlj9TYup
-	 +E7vdK0a7rpTa52+MEJ/8yboSiJkZjG3+KXHgjHgbbDU14qBISkCt52pbOAHI3YRCHO2Y
-	 ru7+o8MxfY2YQhf5z15qIZDosMpUw6KhWNXSC0iokBqVcZRhYwEQ9acSFo160Q452W5Lf
-	 97OacCxtTNQOJ2YZK8OpX/FV4aYo3OgmCRm5cmIXPMw1SFLFVIhAkhasDivJ/e4HLHg==
+	bh=SRewxsBXC+if1igQXKxL1P2odIX5q0x7+83oxLEsiMk=;
+	b=HlK3R/6tIosclp/1H6/mVUKpOY/O2NblKe3a9YnhnIttHVU6tJIZgPST0iyWc6iZhFP/
+	 Fkn0FU4rTmYTMbSeZOqnuDzegUHh1BDez6xR6EdWf9yHkENzYPaw0Z7RP32QavoY2NZkO
+	 W+ZMkUvNn8aCFELZGhHl7K+4g624ZAs0kB7uhQgNi9setf2T2KvNl8AZsTSWMJi9+6uoi
+	 phfTy6spSPC6JNCdtsGaZl0a85UGNr0lf0ptFOcEpS3CFdaPbkjgFWKLsZ789ygGAdMm5
+	 sdw1YvkXGunKnTgPD0X3Lf1s3CDxH0g3HzY8alamO/NTymykJjUy7WnM7EXZhy2BgUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VX+e8ls5;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jLX2CDZ7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEF8F606A322;
-	Fri,  4 Dec 2026 11:42:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FB82606A322;
+	Fri,  4 Dec 2026 11:42:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VX+e8ls5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 570D11F000C2;
-	Fri,  4 Dec 2026 11:42:48 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jLX2CDZ7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A6091F000CE;
+	Fri,  4 Dec 2026 11:42:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384568;
-	bh=vvN/JgdAQSMownQeAR1mFZq6R0+CQ73cRlZNtkz4E/E=;
+	s=korg; t=1796384571;
+	bh=SRewxsBXC+if1igQXKxL1P2odIX5q0x7+83oxLEsiMk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VX+e8ls5haWlMa1QTCsMiZ7AADYvhlXMWq02rrekAEqYltqaG+Wfns8RApczqUlTE
-	 Hgu4R44NgfH2qah/1WpTBSSiZ1IQWaBE+sa/uVgscGyDAnulAYwvZWemZGJs2W972F
-	 udHkTKKRAuiWb7tSTEf5Lu+ZSqgX90gQL26l4KvE=
+	b=jLX2CDZ7xRPLpEaeleIWL27STRVzdbixHvmpBYylMkdvQ5vKvpXP6XSjWocm52JI9
+	 pY6PMeLWdMtpWObWuv0HZswpVFomNJ/mkd4vchwLjF7rZtGDHdpgSFLOfihJlLEVEl
+	 Uh4v9SM2tBedW2dEOjnx1niufgocMNgm7h2FbBCw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Damien Le Moal <dlemoal@kernel.org>,
 	Niklas Cassel <cassel@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0206/1167] ata: libata-scsi: fix MODE SELECT handling of data after the mode page
-Date: Fri,  4 Dec 2026 18:53:53 +0900
-Message-ID: <20261204100707.434490845@linuxfoundation.org>
+Subject: [PATCH 6.6 0207/1167] ata: libata-scsi: do not accept subpage code FFh in MODE SELECT
+Date: Fri,  4 Dec 2026 18:53:54 +0900
+Message-ID: <20261204100707.458608015@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -70,77 +70,60 @@ Content-Transfer-Encoding: 8bit
 
 From: Niklas Cassel <cassel@kernel.org>
 
-[ Upstream commit 6fde0444d07ec954f3d885375e0402ff2f2e5064 ]
+[ Upstream commit b29c40dc150b0b4218c4d6844770892eb6b2f6b5 ]
 
-ata_scsi_mode_select_xlat() only supports one mode page per MODE SELECT
-command, and rejects a parameter list with data after the mode page with
-INVALID FIELD IN PARAMETER LIST. However:
+When the SUBPAGE CODE of the mode page in a MODE SELECT parameter list
+is FFh, ata_scsi_mode_select_xlat() rejects it for the control mode
+page, but accepts it for all other mode pages, i.e. for the caching
+mode page, the only other mode page that it supports.
 
-- It does not set the field pointer, so the sense data reports 0xffff as
-  the FIELD POINTER.
+However, FFh is not the subpage code of an actual mode page: SPC-7
+(7.5.2) only defines it as the MODE SENSE request code for all
+subpages. SUBPAGE CODE FFh only means "all subpages" in requests, i.e.
+in the MODE SENSE CDB for mode pages and in the LOG SELECT CDB for log
+pages (see SPC-5, 6.8), while the SUBPAGE CODE of a mode page in a MODE
+SELECT parameter list identifies a specific mode page. Also, SAT-2 and
+later versions of SAT define the Caching mode page with the SPF bit set
+to zero (see SAT-6, 10.4.9), i.e. without a SUBPAGE CODE field.
 
-- It only checks for data after the mode page after the mode page
-  handler has been called. ata_mselect_control_ata_feature() has then
-  already updated the CDL enabled flag of the device, even though the
-  command is rejected and the CDL setting of the device is not changed.
-
-- For the control mode page, ata_mselect_control_spg0() does not need an
-  ATA command, so the check is skipped, and the data after the mode page
-  is silently ignored.
-
-Check for data after the mode page before calling the mode page
-handlers, and set the FIELD POINTER to the first byte after the mode
-page, i.e. to the first byte of the next mode page.
-
-The reason why only one mode page per command is supported is that a
-MODE SELECT command is translated into at most one ATA command, so
-update the comment accordingly.
+Remove the ALL_SUB_MPAGES case, so that SUBPAGE CODE FFh is rejected
+like any other unsupported subpage.
 
 Fixes: 1b26d29ccd59 ("[libata] scsi: implement MODE SELECT command")
 Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
-Link: https://lore.kernel.org/r/20261103205448.931471-11-cassel@kernel.org
+Link: https://lore.kernel.org/r/20261103205448.931471-12-cassel@kernel.org
 Signed-off-by: Niklas Cassel <cassel@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/ata/libata-scsi.c | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+ drivers/ata/libata-scsi.c | 12 ++----------
+ 1 file changed, 2 insertions(+), 10 deletions(-)
 
 diff --git a/drivers/ata/libata-scsi.c b/drivers/ata/libata-scsi.c
-index b9c6d953af8e6..189c9c1d77208 100644
+index 189c9c1d77208..4840907441330 100644
 --- a/drivers/ata/libata-scsi.c
 +++ b/drivers/ata/libata-scsi.c
-@@ -4036,6 +4036,17 @@ static unsigned int ata_scsi_mode_select_xlat(struct ata_queued_cmd *qc)
- 	if (pg_len > len)
- 		goto invalid_param_len;
- 
-+	/*
-+	 * A MODE SELECT command is translated into at most one ATA command, so
-+	 * only one mode page per command is supported. Reject any data after
-+	 * the mode page before calling the mode page handlers, which may
-+	 * already update the device flags.
-+	 */
-+	if (len > pg_len) {
-+		fp = p - buffer + pg_len;
-+		goto invalid_param;
-+	}
-+
- 	switch (pg) {
- 	case CACHE_MPAGE:
- 		if (ata_mselect_caching(qc, p, pg_len, &fp) < 0) {
-@@ -4058,13 +4069,6 @@ static unsigned int ata_scsi_mode_select_xlat(struct ata_queued_cmd *qc)
- 		goto invalid_param;
+@@ -4009,19 +4009,11 @@ static unsigned int ata_scsi_mode_select_xlat(struct ata_queued_cmd *qc)
  	}
  
--	/*
--	 * Only one page has changeable data, so we only support setting one
--	 * page at a time.
--	 */
--	if (len > pg_len)
--		goto invalid_param;
--
- 	return 0;
- 
-  invalid_fld:
+ 	/*
+-	 * Supported subpages: all subpages and ATA feature sub-page f2h of
+-	 * the control page.
++	 * The only supported subpage is the ATA feature sub-page f2h of the
++	 * control page.
+ 	 */
+ 	if (spg) {
+ 		switch (spg) {
+-		case ALL_SUB_MPAGES:
+-			/* All subpages is not supported for the control page */
+-			if (pg == CONTROL_MPAGE) {
+-				fp = (p[0] & 0x40) ? 1 : 0;
+-				fp += hdr_len + bd_len;
+-				goto invalid_param;
+-			}
+-			break;
+ 		case ATA_FEATURE_SUB_MPAGE:
+ 			if (qc->dev->flags & ATA_DFLAG_CDL &&
+ 			    pg == CONTROL_MPAGE)
 -- 
 2.53.0
 
