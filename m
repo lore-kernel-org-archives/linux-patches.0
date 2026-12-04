@@ -1,53 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384622;
-	b=GikbuqrC1P5LxgQuUcQDxCORtMY6CgMn4HKxwHDsR1OxSf8KiYpSnC/WwzU6Vi0LFaXl
-	 ofWjCU58SpsYSDpRB2Ju3FtJsQpCR7d7mlQQ7CSddlKi3IgnFYmJhB5TYZ60aFatJxmK0
-	 K75Hrz578OWkO1S9KszUlwDei8LRD+wiw1UMtt771u8WIfwqgqm+a2NKsRQyQdBksWocV
-	 b/An7Jw/x+wlG2mKqriVQCvDS+wvDjgwqZ0nSLk+fekEotLciGcOyXwD6KNhF7P5HkhRp
-	 XrJ7dK4mlB/KbKb75v+qpuKrdP456RYbDjaHOH7NNlxmxL5z54x5E3wExJyKyrvHpFA==
+	t=1796384625;
+	b=0kTZFSN8p5LSJWlM0+DrasQsEJbxLiZmOsiO3J+d93omxGS8fs6LeUrd7YTO9pTgyc7w
+	 quJg37TG85+qpjPb/0GfSSXMcJuEfX2x95TZTGUXp3kT9I2hdQs++7O5zlt5j7C5xfBo5
+	 iyLUHOFEzoaK82tukrCIeZ7d0ThAHVQWMEZlGQCq7CSchdEJlbNrgiEcnGELgxlgYH6x5
+	 p0LkswrUw+3GpoPTNjJ2bLRpAUTRfesI39X7lqGVfAMa47tDdOzoSH2vsCWil60aLgp4k
+	 VguNWkizxuPtTD5pVhnzttmpw/QOXyIJw39uXheQeIuF4+JNc8Kx57I3gSaY1OiC7Sw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384622;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384625;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=bVXLRLSdR8xbE1eysWLHudQWaCIJbIQp3eXWxiM88J8=;
-	b=4LUUfGr1Cy5BHGTsqvfUm8V2oJApPiu2ll8Tb+mPsuPk1Wl05W0deOqPM9ZIfGcZca7u
-	 kyGg9oY+ezZ4uVYMqtCHzpB4uWESCtXz4wxn1c2QHTiIGyI4N+DKzOJvOpZUuOLHUnzKZ
-	 C0gOiovj0MmkdrZnGl9HVOujo7snjPLN7mqokrN8/WTUX07I/oAKToQdt6dyEF0SBFfOy
-	 /OVJuhQ4kkYWB8wcg/28ipmTJbaCoXF4oYgcbodfKMxwdVK6zw6Txh59LS88+INiBjXcV
-	 lCmA/+QIhECNYeNhjdxfUIPJ2Sztwnjv48ewvzPn7r9Snb+mygL6NvN2f3ftRgOo3iQ==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=YetLAzsI9fmeKo2uARnQ/D42z6fErixk84ar/a2wB+c=;
+	b=NBam62pZLE886l/WkY43BE9aAHt9yZjIjySFLCPvUlNRBGjIA+Hax5V4bt8A67rV3yEv
+	 xXhnGGp5fjTFW1mby76NSo9ooy7Y8g99i9gCrX5xKdy7viTBObB7eah/I0c+9jnO3OqFz
+	 2eJ1RvMou2kpdb7N/skH9/G/5deqMtqcquQVEnV1ALB0wyk3c2jXTkGIHw3mK8FKnEjx9
+	 oJIgcfkCM7canMw+TwOz+R2W92LHv2w2uq+mPfNHZN6jtNsPLx+Xf6bNsPPbLYyF/7ytI
+	 uAOw6/QkbbQa6v6BBE4mz48IXyVxljAhbvyqqjgNXCqfE3N8RS5UqCiXgTrCTy+ZVFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JNAYEN7h;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=A6mksgq0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3B3E606A338;
-	Fri,  4 Dec 2026 11:43:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D5C5606A336;
+	Fri,  4 Dec 2026 11:43:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JNAYEN7h
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28F231F00934;
-	Fri,  4 Dec 2026 11:43:41 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=A6mksgq0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 058841F00933;
+	Fri,  4 Dec 2026 11:43:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384621;
-	bh=bVXLRLSdR8xbE1eysWLHudQWaCIJbIQp3eXWxiM88J8=;
+	s=korg; t=1796384624;
+	bh=YetLAzsI9fmeKo2uARnQ/D42z6fErixk84ar/a2wB+c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JNAYEN7hdDHFTB1TVi+xBfjg1k1EXYKhPxFaft6Ypij/Gl/lIbQyCWIqKw+gegYev
-	 4NGCbQeoaU7xVJiN0KxC45zMIFHBk+sioS+U/oLHcOlmuphrlDjvJobkWjDHdl2p2J
-	 WaWPBKsEf+noue+LD3DK/1I7ixRroPClm1cB5Kqs=
+	b=A6mksgq0yuOA3EV7YbDjhIRmvBfY6vUPT1nFGQCrA7sXVNkehn1apBWjAog1RP4eA
+	 ZwEJ6/L0rspQsDPp5av1MaqrUSQGcz3lTjzoqpHDJNkjHGw7/p1Szqy93aU1SdZ7UD
+	 8nOpkEys2l7WcWAqqUg4OEBGKbKyCipYOHk4TbJw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Mark Korenberg <socketpair@gmail.com>,
-	Ming Lei <tom.leiming@gmail.com>,
-	Jens Axboe <axboe@kernel.dk>,
+	Chenguang Zhao <zhaochenguang@kylinos.cn>,
+	Aleksandr Loktionov <aleksandr.loktionov@intel.com>,
+	Jason Xing <kerneljasonxing@gmail.com>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	Patryk Holda <patryk.holda@intel.com>,
+	Tony Nguyen <anthony.l.nguyen@intel.com>,
+	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0225/1167] ublk: publish a new device by its id only once it is set up
-Date: Fri,  4 Dec 2026 18:54:12 +0900
-Message-ID: <20261204100707.931948420@linuxfoundation.org>
+Subject: [PATCH 6.6 0226/1167] i40e: xsk: fix multi-buffer XDP_PASS skb construction
+Date: Fri,  4 Dec 2026 18:54:13 +0900
+Message-ID: <20261204100707.956859225@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -63,93 +68,76 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.6-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Mark Korenberg <socketpair@gmail.com>
+From: Chenguang Zhao <zhaochenguang@kylinos.cn>
 
-[ Upstream commit e5c463e5074a940c644d54d8fc29aba06709aab0 ]
+[ Upstream commit 76b41e83e69ae4ab23cc3535e36b780ea17e76c2 ]
 
-ADD_DEV stores the device in ublk_index_idr when it allocates the id,
-and control commands find it there as soon as ublk_add_chdev() has
-initialized its struct device, before the char device is added. If
-dev_set_name() or cdev_device_add() then fails, ublk_add_chdev() drops
-the initial reference to free the device. A DEL_DEV that found the
-device meanwhile waits for ublk_ctl_mutex, then calls ublk_remove():
-cdev_device_del() of a device that was never added, and a second put of
-the initial reference, which frees the device under the callers still
-holding references.
+When AF_XDP ZC receives a multi-buffer frame and the XDP program
+returns XDP_PASS, i40e_construct_skb_zc() copies frags into a new
+skb. The copy used skb_frag_page() as the memcpy source (page
+metadata instead of packet data) and passed a virtual address to
+__skb_fill_page_desc_noacc(), which expects a struct page *.
 
-Reserve the id with a NULL entry, which idr_find() and the idr iterators
-skip, and store the device once ublk_add_chdev() succeeded.
+Use skb_frag_address() for the copy, attach frags with
+skb_add_rx_frag() so len/data_len/truesize are updated, and on
+dev_alloc_page() failure free the skb via the shared out path so
+xsk_buff_free() still runs and previously attached pages are
+released by kfree_skb.
 
-Fixes: 71f28f3136af ("ublk_drv: add io_uring based userspace block driver")
-Signed-off-by: Mark Korenberg <socketpair@gmail.com>
-Reviewed-by: Ming Lei <tom.leiming@gmail.com>
-Link: https://patch.msgid.link/20261105-ublk-del-gendisk-hang-v1-1-913a91a4314d@gmail.com
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Fixes: 1c9ba9c14658 ("i40e: xsk: add RX multi-buffer support")
+Signed-off-by: Chenguang Zhao <zhaochenguang@kylinos.cn>
+Reviewed-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
+Reviewed-by: Jason Xing <kerneljasonxing@gmail.com>
+Acked-by: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
+Tested-by: Patryk Holda <patryk.holda@intel.com>
+Signed-off-by: Tony Nguyen <anthony.l.nguyen@intel.com>
+Reviewed-by: Björn Töpel <bjorn@kernel.org>
+Link: https://patch.msgid.link/20261102124950.958345-8-maciej.fijalkowski@intel.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/block/ublk_drv.c | 23 +++++++++++++++++++++--
- 1 file changed, 21 insertions(+), 2 deletions(-)
+ drivers/net/ethernet/intel/i40e/i40e_xsk.c | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/block/ublk_drv.c b/drivers/block/ublk_drv.c
-index 547492b56067a..2c31ab722361d 100644
---- a/drivers/block/ublk_drv.c
-+++ b/drivers/block/ublk_drv.c
-@@ -2152,14 +2152,18 @@ static int ublk_alloc_dev_number(struct ublk_device *ub, int idx)
- 	int i = idx;
- 	int err;
+diff --git a/drivers/net/ethernet/intel/i40e/i40e_xsk.c b/drivers/net/ethernet/intel/i40e/i40e_xsk.c
+index 65f38a57b3dfe..b41537c43d678 100644
+--- a/drivers/net/ethernet/intel/i40e/i40e_xsk.c
++++ b/drivers/net/ethernet/intel/i40e/i40e_xsk.c
+@@ -318,22 +318,19 @@ static struct sk_buff *i40e_construct_skb_zc(struct i40e_ring *rx_ring,
+ 		goto out;
  
-+	/*
-+	 * Only reserve the id: the device is published by
-+	 * ublk_publish_dev_number() once it is fully set up.
-+	 */
- 	spin_lock(&ublk_idr_lock);
- 	/* allocate id, if @id >= 0, we're requesting that specific id */
- 	if (i >= 0) {
--		err = idr_alloc(&ublk_index_idr, ub, i, i + 1, GFP_NOWAIT);
-+		err = idr_alloc(&ublk_index_idr, NULL, i, i + 1, GFP_NOWAIT);
- 		if (err == -ENOSPC)
- 			err = -EEXIST;
- 	} else {
--		err = idr_alloc(&ublk_index_idr, ub, 0, UBLK_MAX_UBLKS,
-+		err = idr_alloc(&ublk_index_idr, NULL, 0, UBLK_MAX_UBLKS,
- 				GFP_NOWAIT);
+ 	for (int i = 0; i < nr_frags; i++) {
+-		struct skb_shared_info *skinfo = skb_shinfo(skb);
+ 		skb_frag_t *frag = &sinfo->frags[i];
++		unsigned int frag_size = skb_frag_size(frag);
+ 		struct page *page;
+-		void *addr;
+ 
+ 		page = dev_alloc_page();
+ 		if (!page) {
+ 			dev_kfree_skb(skb);
+-			return NULL;
++			skb = NULL;
++			goto out;
+ 		}
+-		addr = page_to_virt(page);
+ 
+-		memcpy(addr, skb_frag_page(frag), skb_frag_size(frag));
+-
+-		__skb_fill_page_desc_noacc(skinfo, skinfo->nr_frags++,
+-					   addr, 0, skb_frag_size(frag));
++		memcpy(page_to_virt(page), skb_frag_address(frag), frag_size);
++		skb_add_rx_frag(skb, i, page, 0, frag_size, PAGE_SIZE);
  	}
- 	spin_unlock(&ublk_idr_lock);
-@@ -2170,6 +2174,19 @@ static int ublk_alloc_dev_number(struct ublk_device *ub, int idx)
- 	return err;
- }
  
-+/*
-+ * Make the device visible to control commands by its id. Before its char
-+ * device is added, DEL_DEV could find it and remove a char device that was
-+ * never added, and drop the reference that ublk_add_chdev() drops on
-+ * failure.
-+ */
-+static void ublk_publish_dev_number(struct ublk_device *ub)
-+{
-+	spin_lock(&ublk_idr_lock);
-+	WARN_ON_ONCE(idr_replace(&ublk_index_idr, ub, ub->ub_number) != NULL);
-+	spin_unlock(&ublk_idr_lock);
-+}
-+
- static void ublk_free_dev_number(struct ublk_device *ub)
- {
- 	spin_lock(&ublk_idr_lock);
-@@ -2542,6 +2559,8 @@ static int ublk_ctrl_add_dev(struct io_uring_cmd *cmd)
- 	 * ublk_add_chdev() will cleanup everything if it fails.
- 	 */
- 	ret = ublk_add_chdev(ub);
-+	if (!ret)
-+		ublk_publish_dev_number(ub);
- 	goto out_unlock;
- 
- out_free_tag_set:
+ out:
 -- 
 2.53.0
 
