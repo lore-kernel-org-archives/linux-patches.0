@@ -1,55 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381614;
-	b=m8jLXehEq9eonEmvAGtDh4WOyq9/hrVH202wPKwtw2YDVGhQwDAtZiuWBIqLjEfjcVQY
-	 Ot8am8QwcuU1jWkMzUTzKftSNmWdmeUKLgKtwSsTm5qNxe88NvFa0inUgQ9CruBk/GwxL
-	 xwXncfIPHL9AjpJUV5FwuhBJvM8JnCTOXtpZrBYDbxQvf3/VleclCBieHV+01LXwmP7ws
-	 JK5LX6dFHHcVk72UtatzjxhaLSowozV/BH9K/pz1Eh5K1F5V8FQDA9zbNX8OzsBHHejiq
-	 dnTsLYZCqnEw45ox6zcwnn1moN1RjNxzRxu1tMdQymdwFk62iGfy+6Gf07ATC/AasJw==
+	t=1796381616;
+	b=uIPlHOMAUgmfGF4HJBBFNrRL3XoyVB/2fnAJDiXFcdBzKhKi0zNgq9+ap1iamu5CJj8T
+	 ywaqi3m/sQGAG5DWWJqL+Tp5j7VCtERoPGTsoL4HnXFrlzbs0fC4ZVu+NQmpm0E49Qp3R
+	 Id+uZLaAkS1BV1waOMP58SFI1O6KmDHkrkR6Kjak1copbbnbrEe8TklfzuF5RLVHLDhQP
+	 b2bnJBmLDcvZywNkD+3SU/0jBnethPlUR3OSCaIGAJQpvO2+d+PbnCRkgBaWVctMlOwsN
+	 QAhFNUANZhzA+jI7KMG+0hqYjpdHYYw9Dby6ffAdQ1AVKAiVCcY2HjkG5QPo/jO9YeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381614;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381616;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=nd94p6ABUKpPekQUKu6Z7X0yemLMunWOQ4T0QzpBkDg=;
-	b=Y3wV/Qwl7p7sA71CAxr+Ft0vXc21VMZcpg1WZtxcjj0XkSRoWpLkvWLTfd6wtQcuDx8t
-	 WJfckaIlT6DxIuo4rUNp0A2fXVFA49KEK5ajRy6bG3DxmN3rkV2q/zgaVHgdetGg41Z3p
-	 COg5LcP1aKYgxHfGBMQLfzCIqPjV0tnxG5RsVVtlWLcOJKts6gygjNJgK6SONaALOmwB3
-	 mGcQ/4d8q6D25XHBuPx6ZCOoiurbuqXKPnsn8YzFu/+EZjdkcZEIZfJ0dafXY2gh0LMiy
-	 xuO5DWMXqPseq+12YmlYsr9ZLhfcoGdryhTOMxdfC8KGjjlgVhnT23S2HsmvoyOdHgw==
+	bh=pQS/zCKkjGcZFr94yF8TsIBIbh5oKpw031T+LCZWhAc=;
+	b=uszbQo2Ue/UxRXXKEHhCp1EiXQCy2oGgWvzb3vGw3kO7WrYLy43oLlIQk/AjyN1lWRDE
+	 fHJtj1JRGix2UeUxSiNgqpbZd/pPf8NF00CgST2by0UKw1eeEyZWYa3M2CoItOqke/wjb
+	 EWvdSGP4a+sU7Roho936B0vcjTVh5mNP9tFuSCpPXe9O4LlBUeMSqwAgT/kl8bs+DEOV6
+	 PsBK7tzvDl0vmG2F9sYeQsy4SvRTXIxW8n4NZOqdEH7sa77c3xX+idLzdUXjF+F46dmP1
+	 hap+hQ292VVPCPjEwDTw0XKWsYFVWPTDGdI5m3L8sM1fFnKt1xk2kJVB/8Y5XWne0sg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oYiVkyau;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ndKUIKen;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A338606A32D;
-	Fri,  4 Dec 2026 10:53:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E224606A32C;
+	Fri,  4 Dec 2026 10:53:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oYiVkyau
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C7A51F00934;
-	Fri,  4 Dec 2026 10:53:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ndKUIKen
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AFA861F00934;
+	Fri,  4 Dec 2026 10:53:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381614;
-	bh=nd94p6ABUKpPekQUKu6Z7X0yemLMunWOQ4T0QzpBkDg=;
+	s=korg; t=1796381616;
+	bh=pQS/zCKkjGcZFr94yF8TsIBIbh5oKpw031T+LCZWhAc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oYiVkyau3GwAg0IgaA0t3iJcjZ2cq7MwL9VxV9oo7eJ+4k6yGS0uO5o7t+mXc0Ygo
-	 we0FGBUtx38EPtEsoW3levIfS6woUXkVKm5lhKTSrUuLeYAluyD1pls4kro3+S+jBP
-	 UXdHt0ATKG9nPg4nK8i8aas9zq2mP90jgtspPK50=
+	b=ndKUIKencL8rZx3SlQ30Bf4vFYm3gofJSxGLujGArgX8v/L4qt1F/do0T8c2K2rzO
+	 H/je08AgFRVJxF5QtLj0bCr+tlGDIkN4G6F4dhGnTMkqbKJYNEX2fugNOlr6xN/Gvl
+	 EOuM39V4yxO+3Ejrgqo9HYtLFg5+puxohr6n0u/E=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Josef Bacik <josef@toxicpanda.com>,
-	"David Hildenbrand (Arm)" <david@kernel.org>,
-	Zi Yan <ziy@nvidia.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
+	Brendan Jackman <jackmanb@google.com>,
 	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Barry Song <baohua@kernel.org>,
+	David Hildenbrand <david@kernel.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Kairui Song <kasong@tencent.com>,
+	Len Brown <lenb@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Michal Hocko <mhocko@suse.com>,
+	"Mike Rapoport (Microsoft)" <rppt@kernel.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Wei Xu <weixugc@google.com>,
+	Yuanchu Xie <yuanchu@google.com>,
+	Zi Yan <ziy@nvidia.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 069/703] mm: page_isolation: do not take slab pages for free
-Date: Fri,  4 Dec 2026 18:59:28 +0900
-Message-ID: <20261204100629.551756841@linuxfoundation.org>
+Subject: [PATCH 6.18 070/703] mm: rejig pageblock mask definitions
+Date: Fri,  4 Dec 2026 18:59:29 +0900
+Message-ID: <20261204100629.581474435@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -71,73 +85,138 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Josef Bacik <josef@toxicpanda.com>
+From: Brendan Jackman <jackmanb@google.com>
 
-[ Upstream commit 213268869301f747d19ca00a391757a6cf2d4fa8 ]
+[ Upstream commit 3687c0fd67249cb971990b382a47f02f19ed9f67 ]
 
-page_is_unmovable() regards a page with a reference count of zero as free
-or about to be freed. Since slab allocates frozen pages, they will
-be wrongly considered to be freed if order 0 (higher-order compound
-pages are caught earlier).
+- Add a PAGEBLOCK_ prefix to the names to avoid polluting the "global
+  namespace" too much.
 
-If such slabs are the only unmovable pages of a memory block, memory
-offlining now isolates the block, this can lead to offline_pages()
-looping without progress.
+- This new prefix makes MIGRATETYPE_AND_ISO_MASK look pretty long. Well,
+  that global mask only exists for quite a specific purpose, and is
+  quite a weird thing to have a name for anyway. So drop it and take
+  advantage of the newly-defined PAGEBLOCK_ISO_MASK.
 
-Thus detect the slab pages as removable to return -EBUSY, as would
-happen before commit 9aec2fb0fd5e ("slab: allocate frozen pages").
-
-Fixes: 9aec2fb0fd5e ("slab: allocate frozen pages")
-Cc: stable@vger.kernel.org
-Assisted-by: LLM
-Signed-off-by: Josef Bacik <josef@toxicpanda.com>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-Reviewed-by: Zi Yan <ziy@nvidia.com>
-Reviewed-by: Johannes Weiner <hannes@cmpxchg.org>
-Link: https://patch.msgid.link/20261103-pgalloc-ai-hotfixes-v2-3-e0d2890ab74f@kernel.org
-Signed-off-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
+Link: https://lore.kernel.org/20260513-page_alloc-unmapped-prep-v1-3-dacdf5402be8@google.com
+Signed-off-by: Brendan Jackman <jackmanb@google.com>
+Reviewed-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
+Cc: Axel Rasmussen <axelrasmussen@google.com>
+Cc: Barry Song <baohua@kernel.org>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Kairui Song <kasong@tencent.com>
+Cc: Len Brown <lenb@kernel.org>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: Mike Rapoport (Microsoft) <rppt@kernel.org>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>
+Cc: Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Suren Baghdasaryan <surenb@google.com>
+Cc: Wei Xu <weixugc@google.com>
+Cc: Yuanchu Xie <yuanchu@google.com>
+Cc: Zi Yan <ziy@nvidia.com>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Stable-dep-of: 2122887b04f3 ("mm/page_alloc: remove the zone_spans_pfn() check from get_pfnblock_bitmap_bitidx()")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- mm/memory_hotplug.c | 7 +++++++
- mm/page_isolation.c | 7 +++++++
- 2 files changed, 14 insertions(+)
+ include/linux/pageblock-flags.h |  6 +++---
+ mm/page_alloc.c                 | 18 +++++++++---------
+ 2 files changed, 12 insertions(+), 12 deletions(-)
 
-diff --git a/mm/memory_hotplug.c b/mm/memory_hotplug.c
-index e62c196dfdfb8..1f29e1a64d181 100644
---- a/mm/memory_hotplug.c
-+++ b/mm/memory_hotplug.c
-@@ -1799,6 +1799,13 @@ static int scan_movable_pages(unsigned long start, unsigned long end,
- 		if (PageOffline(page) && page_count(page))
- 			return -EBUSY;
+diff --git a/include/linux/pageblock-flags.h b/include/linux/pageblock-flags.h
+index e046278a01fa8..9a6c3ea17684d 100644
+--- a/include/linux/pageblock-flags.h
++++ b/include/linux/pageblock-flags.h
+@@ -36,12 +36,12 @@ enum pageblock_bits {
  
-+		/*
-+		 * A page that was allocated, but was not a slab page yet, when
-+		 * its pageblock was isolated.
-+		 */
-+		if (PageSlab(page))
-+			return -EBUSY;
-+
- 		folio = page_folio(page);
- 		if (!folio_test_hugetlb(folio))
- 			continue;
-diff --git a/mm/page_isolation.c b/mm/page_isolation.c
-index 7a32350eb8c2d..63c29a5527486 100644
---- a/mm/page_isolation.c
-+++ b/mm/page_isolation.c
-@@ -66,6 +66,13 @@ bool page_is_unmovable(struct zone *zone, struct page *page,
- 		return false;
+ #define NR_PAGEBLOCK_BITS (roundup_pow_of_two(__NR_PAGEBLOCK_BITS))
+ 
+-#define MIGRATETYPE_MASK (BIT(PB_migrate_0)|BIT(PB_migrate_1)|BIT(PB_migrate_2))
++#define PAGEBLOCK_MIGRATETYPE_MASK (BIT(PB_migrate_0)|BIT(PB_migrate_1)|BIT(PB_migrate_2))
+ 
+ #ifdef CONFIG_MEMORY_ISOLATION
+-#define MIGRATETYPE_AND_ISO_MASK (MIGRATETYPE_MASK | BIT(PB_migrate_isolate))
++#define PAGEBLOCK_ISO_MASK	BIT(PB_migrate_isolate)
+ #else
+-#define MIGRATETYPE_AND_ISO_MASK MIGRATETYPE_MASK
++#define PAGEBLOCK_ISO_MASK	0
+ #endif
+ 
+ #if defined(CONFIG_HUGETLB_PAGE)
+diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+index f041971e79b42..5cd96eaf8d7ae 100644
+--- a/mm/page_alloc.c
++++ b/mm/page_alloc.c
+@@ -400,7 +400,7 @@ get_pfnblock_bitmap_bitidx(const struct page *page, unsigned long pfn,
+ #else
+ 	BUILD_BUG_ON(NR_PAGEBLOCK_BITS != 4);
+ #endif
+-	BUILD_BUG_ON(__MIGRATE_TYPE_END > MIGRATETYPE_MASK);
++	BUILD_BUG_ON(__MIGRATE_TYPE_END > PAGEBLOCK_MIGRATETYPE_MASK);
+ 	VM_BUG_ON_PAGE(!zone_spans_pfn(page_zone(page), pfn), page);
+ 
+ 	bitmap = get_pageblock_bitmap(page, pfn);
+@@ -473,7 +473,7 @@ bool get_pfnblock_bit(const struct page *page, unsigned long pfn,
+ __always_inline enum migratetype
+ get_pfnblock_migratetype(const struct page *page, unsigned long pfn)
+ {
+-	unsigned long mask = MIGRATETYPE_AND_ISO_MASK;
++	unsigned long mask = PAGEBLOCK_MIGRATETYPE_MASK | PAGEBLOCK_ISO_MASK;
+ 	unsigned long flags;
+ 
+ 	flags = __get_pfnblock_flags_mask(page, pfn, mask);
+@@ -482,7 +482,7 @@ get_pfnblock_migratetype(const struct page *page, unsigned long pfn)
+ 	if (flags & BIT(PB_migrate_isolate))
+ 		return MIGRATE_ISOLATE;
+ #endif
+-	return flags & MIGRATETYPE_MASK;
++	return flags & PAGEBLOCK_MIGRATETYPE_MASK;
+ }
+ 
+ /**
+@@ -570,11 +570,11 @@ static void set_pageblock_migratetype(struct page *page,
+ 	}
+ 	VM_WARN_ONCE(get_pageblock_isolate(page),
+ 		     "Use clear_pageblock_isolate() to unisolate pageblock");
+-	/* MIGRATETYPE_AND_ISO_MASK clears PB_migrate_isolate if it is set */
++	/* PAGEBLOCK_ISO_MASK clears PB_migrate_isolate if it is set */
+ #endif
+ 	__set_pfnblock_flags_mask(page, page_to_pfn(page),
+ 				  (unsigned long)migratetype,
+-				  MIGRATETYPE_AND_ISO_MASK);
++				  PAGEBLOCK_MIGRATETYPE_MASK | PAGEBLOCK_ISO_MASK);
+ }
+ 
+ void __meminit init_pageblock_migratetype(struct page *page,
+@@ -600,7 +600,7 @@ void __meminit init_pageblock_migratetype(struct page *page,
+ 		flags |= BIT(PB_migrate_isolate);
+ #endif
+ 	__set_pfnblock_flags_mask(page, page_to_pfn(page), flags,
+-				  MIGRATETYPE_AND_ISO_MASK);
++				  PAGEBLOCK_MIGRATETYPE_MASK | PAGEBLOCK_ISO_MASK);
+ }
+ 
+ #ifdef CONFIG_DEBUG_VM
+@@ -2181,15 +2181,15 @@ static bool __move_freepages_block_isolate(struct zone *zone,
  	}
  
-+	/*
-+	 * Slab pages are frozen: do not take their reference count of zero
-+	 * for that of a free page.
-+	 */
-+	if (PageSlab(page))
-+		return true;
-+
- 	/*
- 	 * We can't use page_count without pin a page
- 	 * because another CPU can free compound page.
+ move:
+-	/* Use MIGRATETYPE_MASK to get non-isolate migratetype */
++	/* Use PAGEBLOCK_MIGRATETYPE_MASK to get non-isolate migratetype */
+ 	if (isolate) {
+ 		from_mt = __get_pfnblock_flags_mask(page, page_to_pfn(page),
+-						    MIGRATETYPE_MASK);
++						    PAGEBLOCK_MIGRATETYPE_MASK);
+ 		to_mt = MIGRATE_ISOLATE;
+ 	} else {
+ 		from_mt = MIGRATE_ISOLATE;
+ 		to_mt = __get_pfnblock_flags_mask(page, page_to_pfn(page),
+-						  MIGRATETYPE_MASK);
++						  PAGEBLOCK_MIGRATETYPE_MASK);
+ 	}
+ 
+ 	__move_freepages_block(zone, start_pfn, from_mt, to_mt);
 -- 
 2.53.0
 
