@@ -1,51 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386102;
-	b=1FUf2dgvMInHll5w5CyP+kC705c0VHonMOz+2ONpNqVgjy+rNQRsoE2c2C8VzCH+OoMs
-	 l2/VRzTNm2SowM5mb/fWoGypJOXWawZH/KoX5nW1zjVXnAP8g1f3Qat8oCjAsyg9HzJRQ
-	 WcHZbrIUY3tI2C3rb+RdfQH1XmL8TmlbPZ9pJzROCV+24rWRpTcgxi6vuI3OpmNalLRvN
-	 AK3qqsY9c11TSm7CiJz03f+pId7btVFxkIxK7DNvi29SrfdoeZwa4bIYT1cDsD84A9p5M
-	 oE/tKVSLtMTlfrCnIT3xluc07pF6hTqJuhGAqeQ76RO1h7KoghXk7GPPV0JCsaBsEGA==
+	t=1796386104;
+	b=Qx/WQzqG1r1t4k3cjqRNlPGIMe/gUrO4aLaFhj+mKx4eROT3JP/JUTQlH8Qbn259vg0p
+	 HISpXf2BeHgQGaAXRL48kBz8QYdgt9tM9fxRIDAD+XvpYPzIOVVkMdK8tU47P1X+iVoNw
+	 3MlOfJmvMu2sV3aqep9vVGs+dURphP9SFX02T1adyLzTr31oJvDJeNvkgHOHlNLexaOVj
+	 2e56KhtuvYlr8Q7cmswjlIPUzVOZf5ZMZBFyxNP9WyATfsEvG67Hjkz1f1+B3cl0bKgVM
+	 cIIuMY+BTWewDDCq1MCD7BKfxbkn4fGBvISusDajJrbn0x9sWvsM26lVMVbo5v5ydAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386102;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386104;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=oPrxljwttVeGFIwXHixx8ZEN1uyVtejY41obWXmUyys=;
-	b=VMD4UuL0FrLa2ue8oS5RcemQ/TCiSGr7428iVRrwWzasAeWyrrWDFA2xe+pOovQ5+bN2
-	 3Q1v5deic+21z8e3BglcsjpcSZqlO96jzhgHirJENfrL3by0ytwvRbPPSb8YY5MI9aZWR
-	 mMOcwn5UqVPL8BmiXUCHYx8E9VWvF8I+BUlremVrzwBKAbS39fdMI4LMiUXYPmb0vgOaO
-	 9kYDDfBQGxGz/AYKE+G4U/Y8IZ754+cPpST/7Hb8JBTaQbTPUHiYu8SUiEXx3f8zo9d9r
-	 3p+/xB0xVFu9MoIxEF120RXPMwNCH3wNYfHvyoAUZ0CmfZ1MrWMwHik56z171H7UBaw==
+	bh=EcDWqAlHzbWhSzYaAjtpIrhyb1MO+agFWxLAjGITPuY=;
+	b=g4eHSXXtzWLdKktBdzDVXMgENdc/R7+sfw4Vd4pR2sAVdX/mOS64rS97iZTCs4S6Z/px
+	 W7hfexZrh2ls0Kn1fnvRgq5lvsB8OY3p0+WR2sXT/kL50KLxXqjU6zJgzOx2kstebFUm/
+	 YUoCJHbpKQC/rhYNzY7y/KD/mcWSh2ckJSTkSj5RZhWHxgGQHZChxtAbu65O8BdwYiKvg
+	 AQvOzfPchO8Shw2xYUEYJylPRXRFFdlwkSOGtiaAbUa8tAFlejZAdEKe0eDPvKyiXxphq
+	 POYP4zHyeAb91Hnu67NuOPNo5bl/O9ecoEP9/BItiVbOvQmcDlxTacTF3G+qe6PvArQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hyiyXeLz;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Wc/umMMW";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66895606A322;
-	Fri,  4 Dec 2026 12:08:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACD10606A322;
+	Fri,  4 Dec 2026 12:08:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hyiyXeLz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D134F1F000CE;
-	Fri,  4 Dec 2026 12:08:21 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Wc/umMMW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2668A1F000C2;
+	Fri,  4 Dec 2026 12:08:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386102;
-	bh=oPrxljwttVeGFIwXHixx8ZEN1uyVtejY41obWXmUyys=;
+	s=korg; t=1796386104;
+	bh=EcDWqAlHzbWhSzYaAjtpIrhyb1MO+agFWxLAjGITPuY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hyiyXeLzxdvPn9EDLjalcr4rJ6SolDeawK6w9xVScZec7C5mgU+edKVs07KxdqHLj
-	 9+7YlmYc2j40uwCrD2aEbEmxtUI1321/tAnaqi4WXYryfhdkyfTBoLiYv4jvFf3dSk
-	 1IWvtBxkAOEZKbCDQFgnUM7jLozWrjYtIDHdPnhU=
+	b=Wc/umMMWw7fEC+TI4/r4e9MyqKTaPoy60nv4zhXdapSMSSlQIYtluOrvgxJyF83tB
+	 4Gr1OTWI03zEmbt8Lz3HOBBkuOsCj+fpHzXUgqvw4hXK9tjhPWxDzD4rmwHVCBWdv6
+	 oVec5IqP+pibqPIKhPk7gP00QwlXkLo/gGUlELFs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Trond Myklebust <trond.myklebust@hammerspace.com>,
+	Bryan ODonoghue <bryan.odonoghue@linaro.org>,
+	Johan Hovold <johan+linaro@kernel.org>,
+	Dmitry Baryshkov <dmitry.baryshkov@linaro.org>,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Dickson Wu <dickson.wu@certik.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0828/1167] SUNRPC: Dont retry using the same source port if connection failed
-Date: Fri,  4 Dec 2026 19:04:15 +0900
-Message-ID: <20261204100723.690617374@linuxfoundation.org>
+Subject: [PATCH 6.6 0829/1167] usb: typec: qcom-pmic: fix use-after-free on late probe errors
+Date: Fri,  4 Dec 2026 19:04:16 +0900
+Message-ID: <20261204100723.715740423@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -67,56 +71,56 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Trond Myklebust <trond.myklebust@hammerspace.com>
+From: Johan Hovold <johan+linaro@kernel.org>
 
-[ Upstream commit 31d90deb653a5c34d8d648b8a1b459b929be1a73 ]
+commit d80eee97cb4e90768a81c856ac71d721996d86b7 upstream.
 
-If the TCP connection attempt fails without ever establishing a
-connection, then assume the problem may be the server is rejecting us
-due to port reuse.
+Make sure to stop and deregister the port in case of late probe errors
+to avoid use-after-free issues when the underlying memory is released by
+devres.
 
-Signed-off-by: Trond Myklebust <trond.myklebust@hammerspace.com>
+Fixes: a4422ff22142 ("usb: typec: qcom: Add Qualcomm PMIC Type-C driver")
+Cc: stable@vger.kernel.org	# 6.5
+Cc: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+Signed-off-by: Johan Hovold <johan+linaro@kernel.org>
+Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@linaro.org>
+Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+Reviewed-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+Link: https://lore.kernel.org/r/20240418145730.4605-2-johan+linaro@kernel.org
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+[ adapted to 6.6.y: use direct port helpers and fwnode_handle_put() ]
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/sunrpc/xprtsock.c | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ drivers/usb/typec/tcpm/qcom/qcom_pmic_typec.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/net/sunrpc/xprtsock.c b/net/sunrpc/xprtsock.c
-index 5ab0c52f8a3ad..f7cb45ae8cf96 100644
---- a/net/sunrpc/xprtsock.c
-+++ b/net/sunrpc/xprtsock.c
-@@ -62,6 +62,7 @@
- #include "sunrpc.h"
+diff --git a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec.c b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec.c
+index 5f67925a19d3b..a8fc86099f329 100644
+--- a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec.c
++++ b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec.c
+@@ -258,15 +258,19 @@ static int qcom_pmic_typec_probe(struct platform_device *pdev)
+ 	ret = qcom_pmic_typec_port_start(tcpm->pmic_typec_port,
+ 					 tcpm->tcpm_port);
+ 	if (ret)
+-		goto fwnode_remove;
++		goto port_unregister;
  
- static void xs_close(struct rpc_xprt *xprt);
-+static void xs_reset_srcport(struct sock_xprt *transport);
- static void xs_set_srcport(struct sock_xprt *transport, struct socket *sock);
- static void xs_tcp_set_socket_timeouts(struct rpc_xprt *xprt,
- 		struct socket *sock);
-@@ -1611,8 +1612,10 @@ static void xs_tcp_state_change(struct sock *sk)
- 		break;
- 	case TCP_CLOSE:
- 		if (test_and_clear_bit(XPRT_SOCK_CONNECTING,
--					&transport->sock_state))
-+				       &transport->sock_state)) {
-+			xs_reset_srcport(transport);
- 			xprt_clear_connecting(xprt);
-+		}
- 		clear_bit(XPRT_CLOSING, &xprt->state);
- 		/* Trigger the socket release */
- 		xs_run_error_worker(transport, XPRT_SOCK_WAKE_DISCONNECT);
-@@ -1770,6 +1773,11 @@ static void xs_set_port(struct rpc_xprt *xprt, unsigned short port)
- 	xs_update_peer_port(xprt);
- }
+ 	ret = qcom_pmic_typec_pdphy_start(tcpm->pmic_typec_pdphy,
+ 					  tcpm->tcpm_port);
+ 	if (ret)
+-		goto fwnode_remove;
++		goto port_stop;
  
-+static void xs_reset_srcport(struct sock_xprt *transport)
-+{
-+	transport->srcport = 0;
-+}
-+
- static void xs_set_srcport(struct sock_xprt *transport, struct socket *sock)
- {
- 	if (transport->srcport == 0 && transport->xprt.reuseport)
+ 	return 0;
+ 
++port_stop:
++	qcom_pmic_typec_port_stop(tcpm->pmic_typec_port);
++port_unregister:
++	tcpm_unregister_port(tcpm->tcpm_port);
+ fwnode_remove:
+ 	fwnode_handle_put(tcpm->tcpc.fwnode);
+ 
 -- 
 2.53.0
 
