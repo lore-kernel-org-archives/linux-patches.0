@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385888;
-	b=tGnTWBCkwcKDdruscTF+aPOkodrPLJ/5VwK+4AVadm4O32r9lgI6TVVYwAN3kh+oTsO1
-	 966h4PJeFgc8cvirH4pXZjGPhBppKwwCiZQedU3CIXTYDbsb+f83Z7iRH8dUybkOA/Rfx
-	 Sf6TF1oHEbwgeQ4mfpUWtFysrR1LlCj6WzKuTNkkz8FnK6CdS1sfDGFmlDI+ja5On6vX5
-	 6lRn6SMiNIcWnQ6VXEUv4UmWhzrGVPXmhmZ101NcEizjE3GkUzt5JuYyYXv65OzhSBMNx
-	 Ui4m3YGF2l8/IvP9Ues2tT47L0lqgusRsF/+Gn1uv/83InKBNxLrfT6NOOMv/4htRWQ==
+	t=1796385891;
+	b=Lq/Sw+Tf9cfAUe7RaxBtAbNn1ywaLKzEY6OjUozqPZx5Zqx9awooOJi+S52TjfRUEx8b
+	 0mwYqqQzOJ5I1bKYJ+ktuBoiSLOemUW8nco+yxL3THOE/b9dKQOe784Ygpf6rH8nMyenQ
+	 ONJjnPcTTMmuHp1/buYHMdRUFC3a1EpAa7NjSSdb09twV8MJX0hhh/iEA4VAk/je4Ug9z
+	 WXArJ+wKxCGsK/OsSgaUOQJqJQg6mP9hE/YDouM5olBI9bq6HMhXnqH1a9KmyzWnRn4VR
+	 zWgswaFS6kbrZWx9bkES8cTtW5SPwMGsExe+93qM8cVZfUdM8QzH6f1J0xlrei/R7eQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385888;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385891;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=5x1rnWGzcuOKhUrX4R9jLNRNr3Qzfj0Xb2BdMIwAjPM=;
-	b=qJhn9nuW4ihhuBUgC14EnXl/u13jNtnWdflzkbwdwwA2RyuU1u5bI+/993OeOJd3fHKC
-	 CgC3BRiPB8wKEgweQoOSKenr+LjOgCoOuoja85VrERuZEdTqovhBY7Oi8SKM/QxrrT8pu
-	 gqP+oHICVO6BzGbV3ptGzMWbgW/r+Kb0//tap2DzqngZFA56k1fjk7bWG0tV+fCap6llv
-	 wtLdMLkwEQRpG78DcrEYdMR48QuvQCyp31w2WCQna8dTvensjKCsUTO/aeOgASBGKzfb9
-	 TZ4izToCzJpnZ6bwVi51CZAft49GdMPLhxnjaoazBt0/T3XMz8xFQ7H1Lj4yXN8MfIA==
+	bh=1h6PGx9As3R86IJIRG08qWVAyRp49idoN97Go+G3ns4=;
+	b=YyIZxwXJf1jOqRLKPGJI5zv6DSvL0vwWAFdyCCQG6kPm/GD7jKguIqyCjuGDFiLMfP6h
+	 ppldoyhGhMzKHuCJZWOOMznxRw44nHgrLzDGfDED0SufGF4Cw2mz6lx0E2DL3Jxeq5abt
+	 wC0EwD1tYboK2LU46Tp1rKdiOHKQ4BGwskWIAubUXpQVMmCo/6A9KWKqi7lMrwyXKo84J
+	 sH3xCAjrUMzbKu/96vpad9uF8Ciyqk8+xuWWW6CFGsxUi7tm2GrPRzwRuSz7oUhIwqI2G
+	 mFae7vjE+2xNXlrUap6LN8U113h0BhEEpysxGkbIQLXB2F/h6UqwHQXF2oRS3/2D1LQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lgKeRzRV;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IsL46ti9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA2A3606A33A;
-	Fri,  4 Dec 2026 12:04:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB53B606A32D;
+	Fri,  4 Dec 2026 12:04:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lgKeRzRV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD3D21F000C2;
-	Fri,  4 Dec 2026 12:04:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IsL46ti9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2B931F00931;
+	Fri,  4 Dec 2026 12:04:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385888;
-	bh=5x1rnWGzcuOKhUrX4R9jLNRNr3Qzfj0Xb2BdMIwAjPM=;
+	s=korg; t=1796385891;
+	bh=1h6PGx9As3R86IJIRG08qWVAyRp49idoN97Go+G3ns4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lgKeRzRVMRN1UV8/WyqdZ0be8zJIuaT03bCbOZ7ALXbjdBnk4Vd6ZeLCWhVz3r0J9
-	 D5OTx18R57AQA7sCpxqcgsgzy2GEUk2Rv2Vo6I0P8+tDwFOpMh9KcFbjezE979zmvr
-	 HwRKrz8GS3H0rkMrSnagbxdD2dYW9I1a+Wh8PlAs=
+	b=IsL46ti9leIWzeMLRhCaGRipxlKaZwfuCzLVyMNKf7pn1WM8keV+V3YE8GMxhpjoU
+	 NG0Q6S9J77P7mSvh14J5n9Jnk8nQxB4GVPWGuTyiU2FDG7ATII0beyGe7NPUJ8ZwG5
+	 fE5kNWWA2cX0t4br7x8pnEcOMZPXZDj8MykAibvo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Andrew Davison <andy@dvsn.net>,
-	Takashi Iwai <tiwai@suse.de>,
+	Runyu Xiao <runyu.xiao@seu.edu.cn>,
+	Ulf Hansson <ulfh@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0735/1167] ALSA: hda: Fix [codec] ID matching in patch files for IDs with bit 31 set
-Date: Fri,  4 Dec 2026 19:02:42 +0900
-Message-ID: <20261204100721.216562734@linuxfoundation.org>
+Subject: [PATCH 6.6 0736/1167] mmc: omap: synchronize clock timer before disabling fclk
+Date: Fri,  4 Dec 2026 19:02:43 +0900
+Message-ID: <20261204100721.241544128@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,64 +68,56 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Andrew Davison <andy@dvsn.net>
+From: Runyu Xiao <runyu.xiao@seu.edu.cn>
 
-[ Upstream commit fda103c1432f344e1cd548f346d157b1e67ee7c5 ]
+[ Upstream commit c931c51681e33b24bc8d65c6df35b70e1827daa2 ]
 
-parse_codec_mode() reads the vendor and subsystem IDs of a patch file's
-[codec] line into an int, and skips the check when the value is zero or
-negative, as documented. An ID with bit 31 set, such as SigmaTel's
-0x8384xxxx or Intel's 0x8086xxxx, comes out negative, so it is taken as
-a wildcard and the section is applied to every codec instead of the one
-it names.
+mmc_omap_select_slot() removes clk_timer with timer_delete() before
+switching slots and changing the functional clock state.  timer_delete()
+only removes a pending timer and does not wait for a callback that is
+already running.
 
-This was seen on an OpenPeak OpenFrame 2 with an IDT 92HD75B2X5
-(0x111d7608). A patch file written for the STAC9202 (0x83847632) in the
-related OpenFrame 1 was applied to it, swapping the headphone and
-speaker pin configurations, so auto-mute never muted the speaker.
+If mmc_omap_clk_timer() is already running, it can therefore call
+mmc_omap_fclk_enable() while the request or slot-switch path changes the
+same clock state.  During host removal, the same window can overlap the
+final clock shutdown.
 
-Read the IDs as long long, so real IDs are compared exactly. Values
-written as negative numbers (e.g. -1) still act as wildcards, as
-documented; a hex value such as 0xffffffff is now compared as written.
+Use timer_delete_sync() so the callback has completed before slot switching
+or changing the functional clock state.  Keep the timer restartable for
+normal request handling.
 
-Tested on 6.18.60 on an OpenFrame 2, with a rebuilt snd-hda-codec and
-the STAC9202 patch file: user_pin_configs stays empty for the IDT codec,
-and the headphone and line-out pins are assigned as the BIOS sets them.
-Not tested on a STAC9202 itself.
-
-The bug was tracked down and this fix written with an AI coding
-assistant (Claude Code, Claude Opus 5.5), which also ran the tests
-above. I have reviewed the change and the tests.
-
-Fixes: ef940b0403d4 ("ALSA: hda - Allow patching with any vendor/subsystem ids")
+Fixes: 0807a9b5739a ("MMC: OMAP: Lazy clock shutdown")
 Cc: stable@vger.kernel.org
-Signed-off-by: Andrew Davison <andy@dvsn.net>
-Link: https://patch.msgid.link/20261106175518.18629-1-andy@dvsn.net
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Runyu Xiao <runyu.xiao@seu.edu.cn>
+Signed-off-by: Ulf Hansson <ulfh@kernel.org>
+[ sashal: Adapted to the older timer API, using del_timer()/del_timer_sync() in place of timer_delete()/timer_delete_sync(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/pci/hda/hda_sysfs.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ drivers/mmc/host/omap.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/sound/pci/hda/hda_sysfs.c b/sound/pci/hda/hda_sysfs.c
-index bd3686d60555e..25fe3ac2c0389 100644
---- a/sound/pci/hda/hda_sysfs.c
-+++ b/sound/pci/hda/hda_sysfs.c
-@@ -522,11 +522,12 @@ static inline int strmatch(const char *a, const char *b)
- static void parse_codec_mode(char *buf, struct hda_bus *bus,
- 			     struct hda_codec **codecp)
- {
--	int vendorid, subid, caddr;
-+	long long vendorid, subid;
-+	int caddr;
- 	struct hda_codec *codec;
+diff --git a/drivers/mmc/host/omap.c b/drivers/mmc/host/omap.c
+index 0293a4dbe7e01..afe94b1e3266e 100644
+--- a/drivers/mmc/host/omap.c
++++ b/drivers/mmc/host/omap.c
+@@ -215,7 +215,7 @@ static void mmc_omap_select_slot(struct mmc_omap_slot *slot, int claimed)
+ 	host->mmc = slot->mmc;
+ 	spin_unlock_irqrestore(&host->slot_lock, flags);
+ no_claim:
+-	del_timer(&host->clk_timer);
++	del_timer_sync(&host->clk_timer);
+ 	if (host->current_slot != slot || !claimed)
+ 		mmc_omap_fclk_offdelay(host->current_slot);
  
- 	*codecp = NULL;
--	if (sscanf(buf, "%i %i %i", &vendorid, &subid, &caddr) == 3) {
-+	if (sscanf(buf, "%lli %lli %i", &vendorid, &subid, &caddr) == 3) {
- 		list_for_each_codec(codec, bus) {
- 			if ((vendorid <= 0 || codec->core.vendor_id == vendorid) &&
- 			    (subid <= 0 || codec->core.subsystem_id == subid) &&
+@@ -274,7 +274,7 @@ static void mmc_omap_release_slot(struct mmc_omap_slot *slot, int clk_enabled)
+ 		/* Keeps clock running for at least 8 cycles on valid freq */
+ 		mod_timer(&host->clk_timer, jiffies  + HZ/10);
+ 	else {
+-		del_timer(&host->clk_timer);
++		del_timer_sync(&host->clk_timer);
+ 		mmc_omap_fclk_offdelay(slot);
+ 		mmc_omap_fclk_enable(host, 0);
+ 	}
 -- 
 2.53.0
 
