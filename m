@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379477;
-	b=2CHmYdssvlcVwvhxSU7uLUY5C6rE3mh1nPIy/d3wk97LqFb4GGQV4I5Fn7UYXoiPyL7U
-	 nKx7jCb9ody/9w3NFFTDxm4Qo6t42yNKZQ5nFVFgeRJLYC1K1pckssilIRu/jnkhh9Qjg
-	 oyMWBd8fQv6303fJFtwoosFCxP4fzncOLOsnroZbRecKIbWSlcrTBnLYsLiprWhHRfH1x
-	 Au1cH5ttDi9eWOSetGHHZVtjIgdU7HA5Ootvn+xpyhIByW4BJR8KCLnxbUnmb1dkfRC+R
-	 ZaPgzRTvaDSu7D9JRJXsczdWOlfRy/2L4dYBFPOO4EaaRcD3p2P6eh904o9FSPdxVAg==
+	t=1796379479;
+	b=Ci4NX7id5Ime8isJTEUBMMaYSa6gVpQdiR5b+ZdI5APILkVDwcRgIp9T3wo3cvaXoB3b
+	 ooJs/x0IoyGHElF6N1Mn9UMYGIo4Vfcm7+4fNJMEMLhu14KeC7Ru1dyfYKZeqCIYLKihR
+	 yKSW4F2SVTJAZeLDzXqDaKMKkL1mIEwMCDgNcRWP2cEVWlDntYQW9ZVdwilSn6Gk/mY1a
+	 narx5S0tRlGU007xEDeXoJ1t1i10iETDj7yIcPb6rCZtMTs87UzAwcgvELSkvalZLUNIn
+	 sgOKH6ktMfKCbZ4LORTJ/7IHIJpV+2s5kwzsqJUdLfRYW3Qi49YHsL6WWymIC26p6sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379477;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379479;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=h/e7l1Lto8V0CWsge5Sr1wuLcdeQCrTt823VRxMCkyM=;
-	b=FJWmnDQp3PU5rh2M9vvBDwsX0QpHpwpON4ypZDgagkd16rHKKMZ7TNeflxh7wGVuYfz5
-	 B2XWOJt1P3rpSErsCRzjn6ZzGoKU6t2weq6P/SMRZ5h0WXOyLzJ9ZqG0oQrp3WRd6+niP
-	 WqYmv/InGi5o3zpKSKf+MPNoWzY7vnbf3kEt+ouzc6b98abaZrW5Q4kcqzVIBDB46EsJf
-	 yfeKtXeavJGbPyGWcYU+O3wAPhAC9bwcrHFXz8ZrnQ9mdiDXOCofq1Caxh2FutbHEtTRn
-	 +t1kjMOpYqeC1GjBQmwVGgLOEEWF7xt4kJxWvxzTPk07Xh3yEPABGjL1IUy0wbZ6ATA==
+	bh=SK2awJm+evdSA6Dw/GaJ28MsKR2BTgBDFq9bR0eLhT4=;
+	b=qvrMivjY7EwGJ5XieJoA/J6HO4xXJEVRcUJ0pW4KF09DfgEydg45XU73FPkq7jQ1wP9V
+	 eGgT0qU66s3B3SQnos+PVJvngQDOPrk/mAARblDkiCOgsn9OLXzpzaE1JcNxq4u/bEzL/
+	 Ars6q7IjbZ9KTXymO3o/ahXH17ILzw1SyujBOIWCmvS0gSmWA00O2EGx1Hjh5llsBBixf
+	 xY9mF5BVJZM+svauSRZn4LUWwkX7Y6mt5RU5S1O6x8x2MlQvmdbu+TnBLx0i1k+aIN7C2
+	 Y3FU1QlvinuzzT1I7ZMN1OSR2wn1COOm1EHBwIrzopO9YwAnk5TOohZfT49LoVMOzFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JmQbP0IM;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=THZVIqDm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B21C4606A322;
-	Fri,  4 Dec 2026 10:17:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA654606A322;
+	Fri,  4 Dec 2026 10:17:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JmQbP0IM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2EFFB1F0092C;
-	Fri,  4 Dec 2026 10:17:57 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=THZVIqDm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F0DE1F000C2;
+	Fri,  4 Dec 2026 10:17:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379477;
-	bh=h/e7l1Lto8V0CWsge5Sr1wuLcdeQCrTt823VRxMCkyM=;
+	s=korg; t=1796379479;
+	bh=SK2awJm+evdSA6Dw/GaJ28MsKR2BTgBDFq9bR0eLhT4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JmQbP0IMf/ixKcyakQoS7Jjvs0RF3vTnAOceGevrNK9ZJecLisvdyR4vv+1fJxN9R
-	 iL1nu3g+vMxW/O/Z4XqwG5rASboPe9BFDR8gTsw9afx9W58T37oWVuYgEgRYoHLlpA
-	 sEwKYZAzDjeRDnYkALNEDaMvtV/2XR7nZ+daJ9SI=
+	b=THZVIqDmTEAulRwIWJi99GKfqwt0lVjTUEEKEaFWIRXqgcpFdCGTTVTfrgZ7TSOS+
+	 8BxjDo4sg1jP6bRsk7gRH4vvG7+adE7TbxtnGcIyn0LJYJXOw0IHjU+xKn0hOhCWGE
+	 P1bywpHeZK4/R4r+cn4cLcu08Eh1JwFhZgDHsS4o=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Shashank Mohan Jain <jain.sm@gmail.com>,
-	Jan Kara <jack@suse.cz>,
-	Jeff Layton <jlayton@kernel.org>,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Jason Xing <kerneljasonxing@gmail.com>,
+	Rongzheng Wang <testwrzwrz@gmail.com>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 026/555] errseq: dont let errseq_check_and_advance() hide later errors
-Date: Fri,  4 Dec 2026 19:01:09 +0900
-Message-ID: <20261204100605.736886578@linuxfoundation.org>
+Subject: [PATCH 6.12 027/555] xsk: defer software checksum until the skb is complete
+Date: Fri,  4 Dec 2026 19:01:10 +0900
+Message-ID: <20261204100605.875318999@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -70,136 +71,70 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Shashank Mohan Jain <jain.sm@gmail.com>
+From: Rongzheng Wang <testwrzwrz@gmail.com>
 
-[ Upstream commit 94defd41d80f10bbe883c0c8d1b28d1665b6b153 ]
+[ Upstream commit f2eddafbfcc004098425fee7c5664adbe29152d7 ]
 
-errseq_check_and_advance() reads the errseq_t, sets ERRSEQ_SEEN with a
-cmpxchg() and then advances *since to the value it computed, ignoring
-whether the cmpxchg() succeeded. When it fails because errseq_set()
-recorded a different error in the meantime, *since ends up holding a
-value that was never stored in the errseq_t.
+When XDP_UMEM_TX_SW_CSUM is used with multi-buffer TX, xsk_skb_metadata()
+calls skb_checksum_help() while only the first descriptor has been added to
+the skb. The checksum therefore covers just the first fragment, and
+skb_checksum_help() sets ip_summed to CHECKSUM_NONE, so the remaining
+fragments are never included in the checksum.
 
-errseq_set() only bumps the counter when ERRSEQ_SEEN is set. So as long
-as nobody has seen the new error, recording the original errno again
-recreates exactly the old value, and once another subscriber marks it
-seen, it is equal to the stale *since. The next check through that
-cursor then reports nothing, although -ENOSPC was recorded after the
-value that check reported, and -EIO was recorded again after it
-returned:
+Move the software checksum calculation to the point where the last
+descriptor has been added to the skb.
 
-  cursor f                writeback              cursor g
-  --------                ---------              --------
-                          set(-EIO)
-  check_and_advance(&f)
-    old = [c, EIO]
-                          set(-ENOSPC)
-                          -> [c, ENOSPC]
-    cmpxchg() fails
-    f = [c, EIO, SEEN]
-    returns -EIO
-                          set(-EIO)
-                          -> [c, EIO]
-                          (no bump: unseen)
-                                                 check_and_advance(&g)
-                                                 -> [c, EIO, SEEN]
-                                                 returns -EIO
-  check_and_advance(&f)
-    [c, EIO, SEEN] == f
-    returns 0             <- -ENOSPC and the second -EIO are lost
+On a checksum failure the packet is now dropped instead of being returned
+to the application for a retry. This path is not reachable with the
+existing metadata validation, but the behavior change is intentional.
 
-For file->f_wb_err this means that fsync() on one descriptor can return
-0 although writeback failed after the previous fsync() on that
-descriptor returned, when writeback errors race with fsync() on another
-descriptor of the same file. The same applies to syncfs() through
-sb->s_wb_err, which every file on the filesystem shares, and to the
-ext4 and jbd2 cursors on the block device mapping. The kernel-doc
-promises "Negative errno if one has been stored, or 0 if no new error
-has occurred".
-
-Retry with the value found when the cmpxchg() fails, so that *since is
-only ever advanced to a value that was actually stored with ERRSEQ_SEEN
-set. Every later errseq_set() then has to bump the counter, and the
-error is reported. The retry loop terminates because each iteration
-needs a concurrent update, like the loop in errseq_set().
-
-A TLA+ model of errseq_set() and errseq_check_and_advance(), checked
-with the TLC model checker, finds the lost error with the current code;
-with this change TLC checks that an error recorded after a check
-returned is always reported by the next check (exhaustively for two
-subscribers with three checks each, and one writer recording four
-errors or two writers recording two each). The KUnit race test added
-in the next patch misses the error in 1-6% of 2 million rounds on
-4-CPU UML before this change (depending on host load), and in none
-after it.
-
-Fixes: 84cbadadc6ea ("lib: add errseq_t type and infrastructure for handling it")
+Fixes: 11614723af26 ("xsk: Add option to calculate TX checksum in SW")
 Cc: stable@vger.kernel.org
-Signed-off-by: Shashank Mohan Jain <jain.sm@gmail.com>
-Link: https://patch.msgid.link/20260927051726.71337-2-jain.sm@gmail.com
-Reviewed-by: Jan Kara <jack@suse.cz>
-Reviewed-by: Jeff Layton <jlayton@kernel.org>
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Reviewed-by: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
+Acked-by: Stanislav Fomichev <sdf@fomichev.me>
+Reviewed-by: Jason Xing <kerneljasonxing@gmail.com>
+Signed-off-by: Rongzheng Wang <testwrzwrz@gmail.com>
+Link: https://patch.msgid.link/20261104034809.24545-2-testwrzwrz@gmail.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+[ sashal: Open-coded the final-descriptor software checksum call in the xmit loop and removed the early one inline, since there is no metadata helper split, and drop uses cancel-reservation semantics. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- lib/errseq.c | 29 ++++++++++++++++++-----------
- 1 file changed, 18 insertions(+), 11 deletions(-)
+ net/xdp/xsk.c | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
-diff --git a/lib/errseq.c b/lib/errseq.c
-index 13a2581c5a878..ea4ff9cc21669 100644
---- a/lib/errseq.c
-+++ b/lib/errseq.c
-@@ -162,7 +162,8 @@ EXPORT_SYMBOL(errseq_check);
-  * points to. If it does, then just return 0.
-  *
-  * If it doesn't, then the value has changed. Set the "seen" flag, and try to
-- * swap it into place as the new eseq value. Then, set that value as the new
-+ * swap it into place as the new eseq value. If the swap fails because the
-+ * value changed, retry with the new value. Then, set that value as the new
-  * "since" value, and return whatever the error portion is set to.
-  *
-  * Note that no locking is provided here for concurrent updates to the "since"
-@@ -184,24 +185,30 @@ int errseq_check_and_advance(errseq_t *eseq, errseq_t *since)
- 	 * to take the lock that protects the "since" value.
- 	 */
- 	old = READ_ONCE(*eseq);
--	if (old != *since) {
-+	while (old != *since) {
- 		/*
- 		 * Set the flag and try to swap it into place if it has
- 		 * changed.
- 		 *
--		 * We don't care about the outcome of the swap here. If the
--		 * swap doesn't occur, then it has either been updated by a
--		 * writer who is altering the value in some way (updating
--		 * counter or resetting the error), or another reader who is
--		 * just setting the "seen" flag. Either outcome is OK, and we
--		 * can advance "since" and return an error based on what we
--		 * have.
-+		 * If the swap fails, a writer or another reader changed the
-+		 * value under us, so retry with the new value.  "since" must
-+		 * only ever be set to a value that was stored with the SEEN
-+		 * flag: errseq_set() does not bump the counter while the
-+		 * flag is clear, so an unstored value could come back later
-+		 * and hide the errors that were recorded in the meantime.
- 		 */
- 		new = old | ERRSEQ_SEEN;
--		if (new != old)
--			cmpxchg(eseq, old, new);
-+		if (new != old) {
-+			errseq_t cur = cmpxchg(eseq, old, new);
-+
-+			if (cur != old) {
-+				old = cur;
-+				continue;
+diff --git a/net/xdp/xsk.c b/net/xdp/xsk.c
+index 1bc966669ec96..028791b80fbbc 100644
+--- a/net/xdp/xsk.c
++++ b/net/xdp/xsk.c
+@@ -952,12 +952,6 @@ static struct sk_buff *xsk_build_skb(struct xdp_sock *xs,
+ 				skb->csum_start = hr + csum_start;
+ 				skb->csum_offset = csum_offset;
+ 				skb->ip_summed = CHECKSUM_PARTIAL;
+-
+-				if (unlikely(xs->pool->tx_sw_csum)) {
+-					err = skb_checksum_help(skb);
+-					if (err)
+-						goto free_err;
+-				}
+ 			}
+ 		}
+ 	}
+@@ -1052,6 +1046,15 @@ static int __xsk_generic_xmit(struct sock *sk)
+ 			continue;
+ 		}
+ 
++		if (unlikely(xs->pool->tx_sw_csum &&
++			     skb->ip_summed == CHECKSUM_PARTIAL)) {
++			err = skb_checksum_help(skb);
++			if (unlikely(err)) {
++				xsk_drop_skb(skb);
++				goto out;
 +			}
 +		}
- 		*since = new;
- 		err = -(new & ERRNO_MASK);
-+		break;
- 	}
- 	return err;
- }
++
+ 		err = __dev_direct_xmit(skb, xs->queue_id);
+ 		if  (err == NETDEV_TX_BUSY) {
+ 			/* Tell user-space to retry the send */
 -- 
 2.53.0
 
