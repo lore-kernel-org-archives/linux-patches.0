@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379565;
-	b=VBEhHkDktwX6R8LC7eeiYh0dlOT+6yqRJ228JoZtJ3dvyUrhhAmPpdMJKu03Q5W4WsbF
-	 ctdH7lvj9MUYNcLQiI3T0jvOCcmVmh3gbq4FpEmw8JQaWMpuc1RwjNwZo4I/UXS20Rkyn
-	 6Juv3V5tjXUyXtsrcJdtQP+3VjgpCJLBy+yekspkcj7ZWuXoTuNQyeR10i9meD7lTjS2N
-	 8ttjghZRD/ErhLhroLy1f4i9rY55NfrPExEbuZ4KhANu0FbFr7n3z+JVSmrVVLvWp3lZi
-	 XBwstsdAKgzpAgElBOR6bvRoBbOMLH/2FnHbG7GXF7u18phvTr0krkTTm/o8vKBo1ig==
+	t=1796379568;
+	b=oX/EcGommxhDaE5dX3HORD9zAGsYr+cu6JMKji8Db7/3ktzCAiThRoEg0dFDkRGO3KEi
+	 5CHCi7arGTvWYiv0A5DQ2SQe5UG9llTIRDI0nUOIJ64T3/DZSPT0dCb60MuNXTxdEOg0Y
+	 guKhoNd/oy+tUCgS6G9vmX/t/tBL8y6Fi9oVKDTD7MXvHoRNJVtfDWLgvVzxFnPkIc6/6
+	 SCRtXW95KQOji8x2StfrCv0fZ8o7mOBUOROq8p5l1oK/Ex+vjJ3JUhtCEP2m5haVtoVkL
+	 DnwOS0a0i+HAsSfop2TkbgFpJUkQjp8mK9aKtLzoHYSWIFLibX/yjTkXUF4kr+F8+xA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379565;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379568;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=u5RIMJsUQcyqEiYBqc/WWb+tLNd6Sn121DOXCmFL3/M=;
-	b=lRX5bSE9R7SMG/phIdx42iy8NsPMh9QdudRtph8ipZ+g9tnPXDMn24MJzUaWL4zKLtld
-	 Dej9Xtgg6dnFM9hnAVQ5D+nxehM5yTQf6qB0cRIbnUIKsg7jBqbhJZc5v6ETGJ683l30A
-	 m7W4jMyBdVdwmy+7FrvBT1/nY9dHqJQpyp7GwdOQ04plxe5sLqmwDDavoufnlxITCcW6g
-	 /3c4Iiz9O9yu4o5U8fzbB4Ld/Ht9tHrDd52vfR3NsqGzEwyBT1YQG31gezPQqhVxynbER
-	 wlYI0lTFcb2zZ1E+I2209kP2sVYleZFAfpgjOluOL/f87h37BpTqw72rKfd9iOoGP5Q==
+	bh=N7BKDyRzhsD88yktApdDlOCKNYsJalIEKX3Xz+pRi20=;
+	b=MLh5dWYVlLqTEM3j+kOA3bw+bpLGUnwo6HtyH4QzIcbmEfKho9G9IgMPqP7UeArtGwum
+	 vJNSivQw46s1hVC7do87Lzvm6F1CjXreo8378LcrkAycEdegENVlKoeyQelex6KFZqrEF
+	 fmMHLqTqK8EtUw7X4G7mcR6z44B553r8UnhMczmXwLXsnU0ZMplmKzcxeTtNYRrkp5OdD
+	 4cFLLSQlND2b7domHrgGsWzklZS+bsv9eNqfUtQUuNVl1ZscVzequUnU+apjqkmGsBw5f
+	 Q/CAERjIKFxOekMdSTxD/tFAzNtryZ4c34v55VbdawkBO7s2afDq4z1BcHyohQV9mOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pqUE5oCe;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HM+vpi3B;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80AE9606A322;
-	Fri,  4 Dec 2026 10:19:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDADE606A32C;
+	Fri,  4 Dec 2026 10:19:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pqUE5oCe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0CBA1F000C2;
-	Fri,  4 Dec 2026 10:19:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HM+vpi3B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 68BD51F000C2;
+	Fri,  4 Dec 2026 10:19:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379565;
-	bh=u5RIMJsUQcyqEiYBqc/WWb+tLNd6Sn121DOXCmFL3/M=;
+	s=korg; t=1796379567;
+	bh=N7BKDyRzhsD88yktApdDlOCKNYsJalIEKX3Xz+pRi20=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=pqUE5oCerZT0bmXHR+o8QW6UdFaBSj7YeNVnBmqAft1Hmm9AaaI31pcRqriX2T1b/
-	 q8jkmf47MmYlsjKXMORaDg4eGlWvk+iC7X3TrDD04jA4R6Bvp6hAGfvZmHbqNDyNQ7
-	 LQWCKRNfDu+1Oww2mh4X7RyJjsUN3EEGbLKxIL2Q=
+	b=HM+vpi3Bd+AS5oxoxENfqi8AUgzHUdc95RWgiZNlWlBywj79EjP7y6Idm8o/bEo2R
+	 OQv0iaVLfiw0afdP2HqyRSi0lrvdm++WJ3iIUdoeq8V+rHVPdmcl69+hGOU4AS4ZG0
+	 bDz6xC2RtVn/W8HFkOAbz6ZNJqIqYPRxIl/hsA54=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Hui Peng <benquike@gmail.com>,
-	Jan Kara <jack@suse.cz>,
+	Jens Axboe <axboe@kernel.dk>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0017/1059] udf: validate vat20->lengthHeader and VAT inode size in udf_load_vat()
-Date: Fri,  4 Dec 2026 18:52:28 +0900
-Message-ID: <20261204100644.475486325@linuxfoundation.org>
+Subject: [PATCH 6.1 0018/1059] io_uring: enable toggle of iowait usage when waiting on CQEs
+Date: Fri,  4 Dec 2026 18:52:29 +0900
+Message-ID: <20261204100644.506141530@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,56 +67,126 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Hui Peng <benquike@gmail.com>
+From: Jens Axboe <axboe@kernel.dk>
 
-[ Upstream commit 49f771d14578733a350c45e34e1bc6ad14f56952 ]
+Commit 07754bfd9aee59063f8549f6e4d455eae636ecc7 upstream.
 
-In udf_load_vat() (fs/udf/super.c), validate that vat20->lengthHeader is
-at least sizeof(struct virtualAllocationTable20) and does not exceed the
-mapped buffer or VAT inode size so computing the VAT table pointer and
-entry count cannot underflow or read out of bounds.
+By default, io_uring marks a waiting task as being in iowait, if it's
+sleeping waiting on events and there are pending requests. This isn't
+necessarily always useful, and may be confusing on non-storage setups
+where iowait isn't expected. It can also cause extra power usage, by
+preventing the CPU from entering lower sleep states.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Link: https://patch.msgid.link/20260919222600.3793513-1-benquike@gmail.com
-Signed-off-by: Hui Peng <benquike@gmail.com>
-Signed-off-by: Jan Kara <jack@suse.cz>
+This adds a new enter flag, IORING_ENTER_NO_IOWAIT. If set, then
+io_uring will not account the sleeping task as being in iowait. If the
+kernel supports this feature, then it will be marked by having the
+IORING_FEAT_NO_IOWAIT feature flag set.
+
+As the kernel currently does not support separating the iowait
+accounting and CPU frequency boosting, the IORING_ENTER_NO_IOWAIT
+controls both of these at the same time. In the future, if those do end
+up being split, then it'd be possible to control them separately.
+However, it seems more likely that the kernel will decouple iowait and
+CPU frequency boosting anyway.
+
+[ 6.1: no struct ext_arg here. Pass the enter flags to io_cqring_wait()
+  and keep the setting in struct io_wait_queue. Flag bits match
+  upstream. ]
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/udf/super.c | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+ include/uapi/linux/io_uring.h |  2 ++
+ io_uring/io_uring.c           | 15 +++++++++------
+ 2 files changed, 11 insertions(+), 6 deletions(-)
 
-diff --git a/fs/udf/super.c b/fs/udf/super.c
-index 7dfa6f97e146d..16a213542582a 100644
---- a/fs/udf/super.c
-+++ b/fs/udf/super.c
-@@ -1225,6 +1225,12 @@ static int udf_load_vat(struct super_block *sb, int p_index, int type1_index)
- 			(sbi->s_vat_inode->i_size - 36) >> 2;
- 	} else if (map->s_partition_type == UDF_VIRTUAL_MAP20) {
- 		vati = UDF_I(sbi->s_vat_inode);
-+		if (sbi->s_vat_inode->i_size <
-+		    sizeof(struct virtualAllocationTable20)) {
-+			udf_err(sb, "Too short VAT inode size %lld\n",
-+				sbi->s_vat_inode->i_size);
-+			return -EFSCORRUPTED;
-+		}
- 		if (vati->i_alloc_type != ICBTAG_FLAG_AD_IN_ICB) {
- 			pos = udf_block_map(sbi->s_vat_inode, 0);
- 			bh = sb_bread(sb, pos);
-@@ -1238,8 +1244,12 @@ static int udf_load_vat(struct super_block *sb, int p_index, int type1_index)
+diff --git a/include/uapi/linux/io_uring.h b/include/uapi/linux/io_uring.h
+index aeed98cb5c1c8..f49ac2a5afa45 100644
+--- a/include/uapi/linux/io_uring.h
++++ b/include/uapi/linux/io_uring.h
+@@ -434,6 +434,7 @@ struct io_cqring_offsets {
+ #define IORING_ENTER_SQ_WAIT		(1U << 2)
+ #define IORING_ENTER_EXT_ARG		(1U << 3)
+ #define IORING_ENTER_REGISTERED_RING	(1U << 4)
++#define IORING_ENTER_NO_IOWAIT		(1U << 7)
  
- 		map->s_type_specific.s_virtual.s_start_offset =
- 			le16_to_cpu(vat20->lengthHeader);
--		if (map->s_type_specific.s_virtual.s_start_offset
--		    > sbi->s_vat_inode->i_size) {
-+		if (map->s_type_specific.s_virtual.s_start_offset <
-+				sizeof(struct virtualAllocationTable20) ||
-+		    map->s_type_specific.s_virtual.s_start_offset >
-+				sb->s_blocksize ||
-+		    map->s_type_specific.s_virtual.s_start_offset >
-+				sbi->s_vat_inode->i_size) {
- 			udf_err(sb, "Corrupted VAT header length %u (VAT inode size %lld)\n",
- 				map->s_type_specific.s_virtual.s_start_offset,
- 				sbi->s_vat_inode->i_size);
+ /*
+  * Passed in for io_uring_setup(2). Copied back with updated info on success
+@@ -467,6 +468,7 @@ struct io_uring_params {
+ #define IORING_FEAT_RSRC_TAGS		(1U << 10)
+ #define IORING_FEAT_CQE_SKIP		(1U << 11)
+ #define IORING_FEAT_LINKED_FILE		(1U << 12)
++#define IORING_FEAT_NO_IOWAIT		(1U << 17)
+ 
+ /*
+  * io_uring_register(2) opcodes and arguments
+diff --git a/io_uring/io_uring.c b/io_uring/io_uring.c
+index 866c6ad29e4c9..c59fbe6905de9 100644
+--- a/io_uring/io_uring.c
++++ b/io_uring/io_uring.c
+@@ -2354,6 +2354,7 @@ struct io_wait_queue {
+ 	struct io_ring_ctx *ctx;
+ 	unsigned cq_tail;
+ 	unsigned nr_timeouts;
++	bool iowait;
+ };
+ 
+ static inline bool io_has_work(struct io_ring_ctx *ctx)
+@@ -2439,7 +2440,7 @@ static inline int io_cqring_wait_schedule(struct io_ring_ctx *ctx,
+ 	 * to be important for low QD IO.
+ 	 */
+ 	io_wait = current->in_iowait;
+-	if (current_pending_io())
++	if (iowq->iowait && current_pending_io())
+ 		current->in_iowait = 1;
+ 	ret = 1;
+ 	if (!schedule_hrtimeout(timeout, HRTIMER_MODE_ABS))
+@@ -2452,7 +2453,7 @@ static inline int io_cqring_wait_schedule(struct io_ring_ctx *ctx,
+  * Wait until events become available, if we don't already have some. The
+  * application must reap them itself, as they reside on the shared cq ring.
+  */
+-static int io_cqring_wait(struct io_ring_ctx *ctx, int min_events,
++static int io_cqring_wait(struct io_ring_ctx *ctx, int min_events, u32 flags,
+ 			  const sigset_t __user *sig, size_t sigsz,
+ 			  struct __kernel_timespec __user *uts)
+ {
+@@ -2501,6 +2502,7 @@ static int io_cqring_wait(struct io_ring_ctx *ctx, int min_events,
+ 	iowq.wq.private = current;
+ 	INIT_LIST_HEAD(&iowq.wq.entry);
+ 	iowq.ctx = ctx;
++	iowq.iowait = !(flags & IORING_ENTER_NO_IOWAIT);
+ 	iowq.nr_timeouts = atomic_read(&ctx->cq_timeouts);
+ 	iowq.cq_tail = READ_ONCE(ctx->rings->cq.head) + min_events;
+ 
+@@ -3427,7 +3429,8 @@ SYSCALL_DEFINE6(io_uring_enter, unsigned int, fd, u32, to_submit,
+ 
+ 	if (unlikely(flags & ~(IORING_ENTER_GETEVENTS | IORING_ENTER_SQ_WAKEUP |
+ 			       IORING_ENTER_SQ_WAIT | IORING_ENTER_EXT_ARG |
+-			       IORING_ENTER_REGISTERED_RING)))
++			       IORING_ENTER_REGISTERED_RING |
++			       IORING_ENTER_NO_IOWAIT)))
+ 		return -EINVAL;
+ 
+ 	/*
+@@ -3530,8 +3533,8 @@ SYSCALL_DEFINE6(io_uring_enter, unsigned int, fd, u32, to_submit,
+ 			if (likely(!ret2)) {
+ 				min_complete = min(min_complete,
+ 						   ctx->cq_entries);
+-				ret2 = io_cqring_wait(ctx, min_complete, sig,
+-						      argsz, ts);
++				ret2 = io_cqring_wait(ctx, min_complete, flags,
++						      sig, argsz, ts);
+ 			}
+ 		}
+ 
+@@ -3785,7 +3788,7 @@ static __cold int io_uring_create(unsigned entries, struct io_uring_params *p,
+ 			IORING_FEAT_POLL_32BITS | IORING_FEAT_SQPOLL_NONFIXED |
+ 			IORING_FEAT_EXT_ARG | IORING_FEAT_NATIVE_WORKERS |
+ 			IORING_FEAT_RSRC_TAGS | IORING_FEAT_CQE_SKIP |
+-			IORING_FEAT_LINKED_FILE;
++			IORING_FEAT_LINKED_FILE | IORING_FEAT_NO_IOWAIT;
+ 
+ 	if (copy_to_user(params, p, sizeof(*p))) {
+ 		ret = -EFAULT;
 -- 
 2.53.0
 
