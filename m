@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384409;
-	b=25ObTiNZbsV0ZMiCOPco1xTHI7U+D7loZGsnhNhYtVIV1b5bk9/5nKGgAhS6BMIokqi0
-	 b11lZGxq25NhnIf4MMH6hiIIrc2+vliRMxwqYXHId0mOpcDbSfhYSF/JVybgzyqYJtF74
-	 xDMO1V+RSuKNmX3KfUSSLSFEJJmGyxnH76LTa1dNpOdGEdI0Y1T6DLNpR9GC+/CdGCwMY
-	 VmyohEjcV7l0bpStUjoy17na7mTgP6xXG58lvYrZW90STHtHzUuqpmqWYYvgxkkmfQ6fg
-	 OhAyWmDNlGudomI9U5RtuwKhxVJUcAM2/hQiGCG9dNqTceCO+U+oDuSrrusjmCDmlew==
+	t=1796384411;
+	b=beVHACTPJu8PB1GvW0QMEf4eNgTh4llVvS7gIIE/QStmZUJhFsmOdWmGGfYbZdJOEmm/
+	 bthhAzcVj2+ex2Vnc3GQk9bQKsvkln9I6jJKjQ6QKo4tJRpM/i1VMPilv0NRqGmm6Nwlu
+	 2pYj0c2z0SMwf7uMYn7nmQyTWu6b9PyNu9u9qYjPXG7bukjj8iuvn7bPo8AnmAqiZjg9O
+	 KZpQRhKq9yDH6cuegetHuGMVnYtAr6Vh0U33K9Rv09iBIvKXhkPHH2RChdWPvH3OU/2SM
+	 iMWw1IGm8YLO1gL5ja4EWIxZz/nm6vDq/Imltez7SR9+qxLqnLT3DJdpgCZLRdoVIfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384409;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384411;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=zCbElu2/dQDQOPp+hSxiRxTOgSPiwpt/URS0R+/HDvo=;
-	b=j+CemOLpABfKc5AJKMVaZHGurDK0XcdrolTGg7lGOHkq1SZEGw7ytMUoeVt1teZK9HA7
-	 yq+08zimtUcO6e8T9htQ64uezkRDWTmNAya3ehQJWk0I4LcaTionFUwtDYURBgyktWv4d
-	 GV5nq1QADq2V0Vt1roz6pVOsFSmz9Ac869scrO/8vLkMpEYrQt5RRxXvi0m9vYg0n89H2
-	 xMtSX//qXQaKWai3vIBY4M6jlObt3fqqSne8932FOBArQQBVcj7IYeKhbK4bk/S8tKKPz
-	 fdLSsFMYLNr2CLfpxtHBe1CsQjRdUpKjIQ/g+VCBA4tBa6HhzA44bbfnw5IB/xU2g1A==
+	bh=bYv1xykUqN+w1pzePWu1NfBR1fEl8q2fqlabWGfL2U4=;
+	b=FbV21Xi3HnZT4aPtCAe/A/2dGuIhiT6NB8uNh1O+1nvNwFHW6fdwqq8gaxJN3LQytHOH
+	 xMPBrsOZ9KK8mZ68J+EfUbH0/rVb9EC3E7QWLMkmWQO9kuT9Ue7UErQDQT2527CMltCWx
+	 1fQ4Gb1ACj1YDArg5te42ztUmmIsKuq8jCyUn6u5hJsc9MnuYJ+1hKWxLpRP9FGIU6c+F
+	 bSzOkv3gMc4VYkLmIv8g/vXtbdcEMazNtxGYiKk3234ok4eBiK25kXhrPgLFH5kCmj1/5
+	 yQbvWUtdaYIQ9CUXrFgwoAQ0LOK3ufpwFw13vbd+I2lkjqH6RxZ9ogr0V4t9QHrBboQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W2x8yydR;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=w+Pqi2u6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35AF3606A32C;
-	Fri,  4 Dec 2026 11:40:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F559606A32C;
+	Fri,  4 Dec 2026 11:40:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W2x8yydR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 631881F000C2;
-	Fri,  4 Dec 2026 11:40:08 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=w+Pqi2u6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B7EC1F000C2;
+	Fri,  4 Dec 2026 11:40:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384408;
-	bh=zCbElu2/dQDQOPp+hSxiRxTOgSPiwpt/URS0R+/HDvo=;
+	s=korg; t=1796384411;
+	bh=bYv1xykUqN+w1pzePWu1NfBR1fEl8q2fqlabWGfL2U4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=W2x8yydRkJqnh03dDpv0uIipS2xLlXMdC45XVi4n61/5jjP2Qs2linQYg0whyJgmZ
-	 hDQEhF1e0lbErHCJd5ZAODy5jTh6Dxe8qo1Cp1P/5oHlIyU43TS59Uxh7BiTQlK4bW
-	 Z2UGnb3IiuKv7X3JEutZ7ULd3AV4LbojXmMvntAw=
+	b=w+Pqi2u6yzBeoTpdBFA0EGCaCCsG9ak5M0vsv3Qoz4qMYBg5OXNWsRcgd9iSBu7YM
+	 4Ve4zWOSkbj248cWtjjf6PJ/d1f1YlNOfxp5wChnbdP6mcBQufYsguj5LQlnthNiJs
+	 5YciFtGUjU1Hss5E+3cKg8cocdZFz4rlB2mmn73c=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Shao Mingyin <shao.mingyin@zte.com.cn>,
-	"Michael S. Tsirkin" <mst@redhat.com>,
-	Stefan Hajnoczi <stefanha@redhat.com>,
+	Zizhi Wo <wozizhi@huawei.com>,
 	Christoph Hellwig <hch@lst.de>,
 	Jens Axboe <axboe@kernel.dk>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0136/1167] virtio-blk: Fix zone append sector reporting in batched completion
-Date: Fri,  4 Dec 2026 18:52:43 +0900
-Message-ID: <20261204100705.630848804@linuxfoundation.org>
+Subject: [PATCH 6.6 0137/1167] block: partitions: reject GPT entries with starting_lba > ending_lba
+Date: Fri,  4 Dec 2026 18:52:44 +0900
+Message-ID: <20261204100705.658466463@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -71,83 +69,49 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Shao Mingyin <shao.mingyin@zte.com.cn>
+From: Zizhi Wo <wozizhi@huawei.com>
 
-[ Upstream commit 08a6572441a4e646c96c2b8d8ead9eea0e458332 ]
+[ Upstream commit 7e3801d12ebabaa3db6e2685ccc80b6e6f6d1ff7 ]
 
-For zone append, the block layer copies req->__sector back into the
-bio in blk_zone_append_update_request_bio(), so the driver must update
-req->__sector with the sector reported by the device.
-virtblk_request_done() does that, but the batched completion path used
-by virtblk_poll() only unmaps and cleans up the requests before calling
-blk_mq_end_request_batch().
+A GPT entry whose starting_lba is greater than its ending_lba is accepted,
+and the kernel creates a partition with a bogus size. The bogus sector
+count defeats the end-of-device check, so I/O through that partition is not
+confined to it and can access sectors outside the partition on the same
+disk.
 
-A zone append completed through polling therefore keeps the sector that
-was assigned at submission time, and the file system or application sees
-the wrong LBA for the written data.
+is_pte_valid() only rejects an entry when its type is NULL or when
+starting_lba or ending_lba is greater than lastlba; it never checks that
+starting_lba <= ending_lba. For a reversed entry both field checks still
+pass, but efi_partition() computes size = ending_lba - starting_lba + 1 in
+u64, which underflows to a huge value. That value also wraps in the
+end-of-device check in blk_add_partition() (from + size) and does not fit
+the signed i_size, which turns negative.
 
-Move the sector update into a helper and call it from both completion
-paths.
+Reject entries with starting_lba > ending_lba in is_pte_valid(), matching
+the head-level check against last_usable_lba < first_usable_lba.
 
-Fixes: 95bfec41bd3d ("virtio-blk: add support for zoned block devices")
-Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
-Acked-by: Michael S. Tsirkin <mst@redhat.com>
-Reviewed-by: Stefan Hajnoczi <stefanha@redhat.com>
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Signed-off-by: Zizhi Wo <wozizhi@huawei.com>
 Reviewed-by: Christoph Hellwig <hch@lst.de>
-Link: https://patch.msgid.link/202610261955196384aSLGuy3_0MiTvlYXVdiC@zte.com.cn
+Link: https://patch.msgid.link/20261102080442.3775061-1-wozizhi@huaweicloud.com
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/block/virtio_blk.c | 20 +++++++++++++++-----
- 1 file changed, 15 insertions(+), 5 deletions(-)
+ block/partitions/efi.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/block/virtio_blk.c b/drivers/block/virtio_blk.c
-index 49ce9ef8e8cfb..bf9fbe2f4efbc 100644
---- a/drivers/block/virtio_blk.c
-+++ b/drivers/block/virtio_blk.c
-@@ -332,18 +332,25 @@ static inline u8 virtblk_vbr_status(struct virtblk_req *vbr)
- 	return *((u8 *)&vbr->in_hdr + vbr->in_hdr_len - 1);
- }
- 
-+static inline void virtblk_update_zone_append_sector(struct request *req,
-+						     struct virtblk_req *vbr)
-+{
-+	struct virtio_blk *vblk = req->mq_hctx->queue->queuedata;
-+
-+	if (req_op(req) == REQ_OP_ZONE_APPEND)
-+		req->__sector = virtio64_to_cpu(vblk->vdev,
-+						vbr->in_hdr.zone_append.sector);
-+}
-+
- static inline void virtblk_request_done(struct request *req)
+diff --git a/block/partitions/efi.c b/block/partitions/efi.c
+index 7acba66eed481..d88321f6400ab 100644
+--- a/block/partitions/efi.c
++++ b/block/partitions/efi.c
+@@ -461,6 +461,7 @@ static inline int
+ is_pte_valid(const gpt_entry *pte, const u64 lastlba)
  {
- 	struct virtblk_req *vbr = blk_mq_rq_to_pdu(req);
- 	blk_status_t status = virtblk_result(virtblk_vbr_status(vbr));
--	struct virtio_blk *vblk = req->mq_hctx->queue->queuedata;
- 
- 	virtblk_unmap_data(req, vbr);
- 	virtblk_cleanup_cmd(req);
- 
--	if (req_op(req) == REQ_OP_ZONE_APPEND)
--		req->__sector = virtio64_to_cpu(vblk->vdev,
--						vbr->in_hdr.zone_append.sector);
-+	virtblk_update_zone_append_sector(req, vbr);
- 
- 	blk_mq_end_request(req, status);
- }
-@@ -1250,8 +1257,11 @@ static void virtblk_complete_batch(struct io_comp_batch *iob)
- 	struct request *req;
- 
- 	rq_list_for_each(&iob->req_list, req) {
--		virtblk_unmap_data(req, blk_mq_rq_to_pdu(req));
-+		struct virtblk_req *vbr = blk_mq_rq_to_pdu(req);
-+
-+		virtblk_unmap_data(req, vbr);
- 		virtblk_cleanup_cmd(req);
-+		virtblk_update_zone_append_sector(req, vbr);
- 	}
- 	blk_mq_end_request_batch(iob);
- }
+ 	if ((!efi_guidcmp(pte->partition_type_guid, NULL_GUID)) ||
++	    le64_to_cpu(pte->starting_lba) > le64_to_cpu(pte->ending_lba) ||
+ 	    le64_to_cpu(pte->starting_lba) > lastlba         ||
+ 	    le64_to_cpu(pte->ending_lba)   > lastlba)
+ 		return 0;
 -- 
 2.53.0
 
