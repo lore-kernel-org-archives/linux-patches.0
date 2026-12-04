@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384593;
-	b=y5dh+KBIUY2XR0lh6HlN11Gf/7k8XULGOeIKuKQd7zzh1pG+MuqBK4B3Y2VsSPeJAQT7
-	 xoki6vr5X24hvFLSbFj69Bd91WN16cHgpP+4gPZcaAoALnGJtg9niyK1/GjXVVHsPibmz
-	 lVB42Wy2BVeX02iHqoyUELXSiHCMDpaSaGPvJ/X0X5qKFFKGuec/OkTjEElhLYVBEXjIr
-	 Y05Pm3atR9ayKfzv8o69y4zyXFkCANZQQil1Bt9LP7fHdnTLhBol1sGuibnszIVcLJBXy
-	 8C1Y9kky5PK5tDMk+n3P6gj0Jptd3fy/meBSl42TzDEaqKTiikvI7oqoPiwClI6oe+A==
+	t=1796384595;
+	b=BhPAH579VkWW9carv08G6lMAQHJVGHpCexRG1KQ0C2rJbRqzLPUYurszQYZZpyziqsxx
+	 PqotoKj+XiGrdr0oos/DfpA7+8ZlRlOxXjE4LDcN6PIXq8vfQqgcsbTaciwmwpO/8jmOw
+	 1cCdpX7Qn5iUW0BjGIwYBhkH/1+nVUKabQa4rD6VezVbDKL30XPQ0uRFgfUFzD5mvCDNi
+	 03tS2QTN2MpEAcIf+2APImyx9+ePjqR2jvRiu8CO94HHOtgkhVqLsEAIxQw6Q/x83Gbfw
+	 FuJYWyXKxPQLNSR72gybS+BKTMPdIoNhD6TRWyxTFPKtZNzS8UerVGnX7+QWiPWhD9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384593;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384595;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=RHMJxPjt1xYPCjYPQM0phRf8R6TZe2Si8eKdVgiKk1U=;
-	b=HUvLhn9gNN02VgTWaQZwfEN97LiFMYvDp80taYFNn8bw7hVDJlZzfVfWWonrfIP9d8u3
-	 bJlKWIXf0BlOeAbZgO3q6zoBdnfN7aKdqE34Zjq/jPwpGgRlrsU8wGb1vdLDmljwmWdD7
-	 +8tNM6AsmtyrmnhOzpOcIaG5f2Cz2G2FK94RMRro2bmKw7L+8F9YFueR668vNTWmFc+eT
-	 yqc+nFMWhX7fzWq1gotO2Z9lLsJCNBdfpEI7OEynUSjNGCbbevOc1/57caL9+QCpioyTB
-	 4aQ2hCdYTZj7dwXxfujA0lfNH6/U3y6VO/GlkgYh6u6xnBAs5E2ZvGeG0Yv77tocp5g==
+	bh=TMcW7Tr8Bl5ds/dc/LMvdOP12IEF8YMIrZVWx8ZozAw=;
+	b=tuwlE1Y20QZ4Zv/4xr+ZIMOZPOkzP16qUEIKUsysvP5ixFCgwgUcxxaNzW3aQ0gImdX1
+	 Kijr78AXTbWrQQYoA1x64vHENnch7O75OqCyDLK6gAHPEnPF0miIfaOdi82VNpZHAAL/I
+	 Te1wj2g0jm15BUx11FqI0dkXCeStuFtnNLBdUbZ+ndP2D344irxh5gRQl0vYe1MbHfKc0
+	 OF02Sy7sCg/O9p8ZuhxjKXh+7W0WZVRA5a1/fAi4SKOtLfSJG5+VScCxlmRSXlCAN2ffU
+	 GYHA5trPIhXeWyw89KiTQzIGy3RvMCyWtUjZb0vPH9z8+k+jy4SxawHIP4CNqj6zzRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AwY2vE4N;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EX36+dAC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 063B7606A32D;
-	Fri,  4 Dec 2026 11:43:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EEAB606A335;
+	Fri,  4 Dec 2026 11:43:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AwY2vE4N
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 717D41F000CE;
-	Fri,  4 Dec 2026 11:43:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EX36+dAC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BEE861F0092C;
+	Fri,  4 Dec 2026 11:43:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384592;
-	bh=RHMJxPjt1xYPCjYPQM0phRf8R6TZe2Si8eKdVgiKk1U=;
+	s=korg; t=1796384595;
+	bh=TMcW7Tr8Bl5ds/dc/LMvdOP12IEF8YMIrZVWx8ZozAw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AwY2vE4N3y52erTQXHudRMHzrry8orDjyE6cHwVEVBl9N3wBEBIEnaT3waXehjbhw
-	 FovRhKx/lFoBFXmValmKtVGOXVYtfQk4epM95QCC++oM7z9HrZotN8m+u2r4D2PDqm
-	 kRzibpOBjt27VFxJn0G17PRFHpBeksM9IrGUCybw=
+	b=EX36+dACXx7lyiJdTBG5ZcxR4Konkzy6D4gfLsOeHiRmMEOTbAnarvtpHebjIW2mI
+	 DLtgMzk3JClMy4w8AYMh07Xj5OlejHZMDjmh9YfTrqAcJIXJmh9YLF1JgDvRwV+pyE
+	 9jnvHn6B/wimGOCP4Y745YP8/DAJt/VN1RCiLqjo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Tyler Baker <tyler.baker@oss.qualcomm.com>,
-	Mark Brown <broonie@kernel.org>,
+	Avi Weiss <thnkslprpt@gmail.com>,
+	Anna Schumaker <anna.schumaker@hammerspace.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0215/1167] ASoC: soc-core: copy the DAI link names into the card
-Date: Fri,  4 Dec 2026 18:54:02 +0900
-Message-ID: <20261204100707.671663625@linuxfoundation.org>
+Subject: [PATCH 6.6 0216/1167] NFSv4.1: retain MDS I/O until both thresholds are met
+Date: Fri,  4 Dec 2026 18:54:03 +0900
+Message-ID: <20261204100707.697189179@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,69 +68,42 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Tyler Baker <tyler.baker@oss.qualcomm.com>
+From: Avi Weiss <thnkslprpt@gmail.com>
 
-[ Upstream commit 33a130f6ed8c75ed59b12889a417a57fb80d0abf ]
+[ Upstream commit eab627dcd18a18a44a2cbee47df3058d3637ba0d ]
 
-snd_soc_of_get_dai_link_codecs() and snd_soc_of_get_dai_link_cpus()
-keep a DAI name owned by the component, which is freed when the
-component unbinds, so the card cannot bind again afterwards.
+When both size and I/O thresholds are configured,
+pnfs_within_mdsthreshold() uses size && io to decide whether to
+keep I/O on the MDS. Both variables indicate an unmet threshold,
+so reaching only one threshold returns false and may trigger
+pNFS layout acquisition while the other threshold remains unmet.
 
-Copy the name onto the card device, as simple-card and audio-graph-card
-do since commit aa173b70d372 ("ASoC: generic: keep fallback dai_name
-stable across rebind").
+Use logical OR instead of AND to stay with MDS I/O until both
+thresholds are met, as recommended by RFC 8881 Section 5.12.6.
+The new RFC contains the same threshold selection rule as RFC
+5661 which is referenced in function comment.
 
-Fixes: e894efef9ac7 ("ASoC: core: add support to card rebind")
-Fixes: 900dedd7e47c ("ASoC: Introduce snd_soc_of_get_dai_link_cpus")
-Signed-off-by: Tyler Baker <tyler.baker@oss.qualcomm.com>
-Link: https://patch.msgid.link/20261106054333.2748248-2-tyler.baker@oss.qualcomm.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Fixes: d23d61c8d351 ("NFSv4.1 test the mdsthreshold hint parameters")
+Signed-off-by: Avi Weiss <thnkslprpt@gmail.com>
+Signed-off-by: Anna Schumaker <anna.schumaker@hammerspace.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/soc/soc-core.c | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ fs/nfs/pnfs.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/sound/soc/soc-core.c b/sound/soc/soc-core.c
-index 9cebe0ff9c07d..7a6e54355de3d 100644
---- a/sound/soc/soc-core.c
-+++ b/sound/soc/soc-core.c
-@@ -3552,6 +3552,18 @@ void snd_soc_of_put_dai_link_codecs(struct snd_soc_dai_link *dai_link)
- }
- EXPORT_SYMBOL_GPL(snd_soc_of_put_dai_link_codecs);
- 
-+/* dai_name belongs to the component, which can unbind before the card. */
-+static int snd_soc_of_dup_dai_name(struct device *dev,
-+				   struct snd_soc_dai_link_component *dlc)
-+{
-+	if (!dlc->dai_name)
-+		return 0;
-+
-+	dlc->dai_name = devm_kstrdup_const(dev, dlc->dai_name, GFP_KERNEL);
-+
-+	return dlc->dai_name ? 0 : -ENOMEM;
-+}
-+
- /*
-  * snd_soc_of_get_dai_link_codecs - Parse a list of CODECs in the devicetree
-  * @dev: Card device
-@@ -3581,6 +3593,8 @@ int snd_soc_of_get_dai_link_codecs(struct device *dev,
- 	/* Parse the list */
- 	for_each_link_codecs(dai_link, index, component) {
- 		ret = snd_soc_of_get_dlc(of_node, NULL, component, index);
-+		if (!ret)
-+			ret = snd_soc_of_dup_dai_name(dev, component);
- 		if (ret)
- 			goto err;
+diff --git a/fs/nfs/pnfs.c b/fs/nfs/pnfs.c
+index 6c322f4804589..66e7da21e286c 100644
+--- a/fs/nfs/pnfs.c
++++ b/fs/nfs/pnfs.c
+@@ -1937,7 +1937,7 @@ static bool pnfs_within_mdsthreshold(struct nfs_open_context *ctx,
+ 		break;
  	}
-@@ -3636,6 +3650,8 @@ int snd_soc_of_get_dai_link_cpus(struct device *dev,
- 	/* Parse the list */
- 	for_each_link_cpus(dai_link, index, component) {
- 		ret = snd_soc_of_get_dlc(of_node, NULL, component, index);
-+		if (!ret)
-+			ret = snd_soc_of_dup_dai_name(dev, component);
- 		if (ret)
- 			goto err;
- 	}
+ 	if (size_set && io_set) {
+-		if (size && io)
++		if (size || io)
+ 			ret = true;
+ 	} else if (size || io)
+ 		ret = true;
 -- 
 2.53.0
 
