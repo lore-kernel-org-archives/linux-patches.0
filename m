@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389460;
-	b=zOERZwmHrY7kDIK/+5Ssv6c8832TROjhe0VLVfbQ1GEu2JQz5awMPRGCaszqQ27rnlec
-	 rDHWJli6Uu8zOj5zaF5uugpax0hoXpBLzEOUU45JZSx+ZF3vVvndPYfoNaZqOVWlgCAUz
-	 VDapcF6qmGHcYT6zD2DH/HOTTJHirHV+PLFwjilpbuD41S9OyQeJeWKRWWkvRaZkTPOe3
-	 8Ouq299HzhWWQKXIy1joY7ujASB/kHYvDWu/J+aTlnwiZQIa72+IJay11s2Is8QIsBRsG
-	 ccjvjSy9sv4dGhWYZNNYivJMUrLfziegiln9c4Cs9+4isnlBBEa/xX3SR4aflLIYYoQ==
+	t=1796389463;
+	b=Hw5CjE1ZCgCXfifoW3nDLPFphMN78yw5Keew6inFTiUSJLiAQIJRHCJHXIymCbZkQ7ph
+	 vgx/PsXAz2t666nXBNpTJI7i6lz7BhaB5muXDGsrKtg1fo35XWMnv6FY++qyegdcH2m2X
+	 4jGvWaUYq8c8fSwrfEd+ao2DSm/gDGw/qavlt3255HggkIibAYIN/e4jeLxUiZghwzHJn
+	 1bS/DJUk6CMIyywhBY0SgcHCGmUy3xrZb0e04ILjmb2TITFC1yWTTNVKUPjinzmq8B4rD
+	 5IQiEEs+g6RGrsKMl3kfKFJZiFlW0/P1vH0SAJExpFSwK3ygDnffzAWJkfAt/b8KAPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389460;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389463;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=41FwihEtr1vZGMm8XKAbaBr/zga5PAGT91QJbvNF/pU=;
-	b=vBCc4jeH0xaRvTV11G9OydXUi8unXrIG8rHihuAC6HDb20iVqrmzhKCeasGTkitxsKVL
-	 ZPU7BNE4vEDpHQBVIbH5iiOYlCUG80nivwbtqVOtLd6muOKSY1ARtd4+yKwEKU3Av2RrY
-	 h2xUovi1vKnuB702ADdVHyUSmae5ixGguyD2ty/NCOSQVTojpb3GeeQ8stsa99IEVPykx
-	 j1p4C+eSN+ZoleFR79YTXMY2ZtCeeRfUJi2DH3wPsA4HZFD9RIvxFJMUVuyxZM9+TeA3x
-	 kh7xSqSb1aaqDG4jau75JCGTJs8UUJ55H+fXvItEkpOCHwev5cOBE1gGCg94nAojAGg==
+	bh=4KCXW++CfYwWDXnHopMLCmrFJwrLbvd+FsiHfns0lNw=;
+	b=v9rF2v38X7UCejz2x7xBpKLx9+WGwglYp+mk8/KZyQsvEtEHwwntz2U1K0iey8DFf0xu
+	 OB9bE5F30ExuNtO/I5zHnyIn/sR72/HZA7AtVP3sQQkT/xkOxo+znTLtsr1Q5d131JoZW
+	 GSRa9p8PCgBeHlYoRCiJYgCNjHM3wDFlJR3A5WRjkWKd8XpR+cORkdZ9YPmMsZHGlUjFl
+	 A+VBeHYLgxA+NbFPhTcMMdfDlAv6Akuinsc/XlfdTdJRr7sKG+RNjMvU9fEQxutGkHgvS
+	 1FtIT0Q3fYjGmDJU3VACgt6Y6WosHbGqZa0uDdLUkDvzaNPcUWgBHwlQWqgUYNHvxVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0GdTOKTL;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gKPEDkCu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A66B606A684;
-	Fri,  4 Dec 2026 13:04:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25AFC606A330;
+	Fri,  4 Dec 2026 13:04:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0GdTOKTL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC0001F00A08;
-	Fri,  4 Dec 2026 13:04:19 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gKPEDkCu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C6D31F00A07;
+	Fri,  4 Dec 2026 13:04:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796389460;
-	bh=41FwihEtr1vZGMm8XKAbaBr/zga5PAGT91QJbvNF/pU=;
+	s=korg; t=1796389462;
+	bh=4KCXW++CfYwWDXnHopMLCmrFJwrLbvd+FsiHfns0lNw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=0GdTOKTLB0LVzrFxVN4SyTvPBr/kyHpWSnBmT0qU4zbWjYC+QeJm/Luqv2uM23l+v
-	 9QuACP1YQHAioM7SkOexXXATUhZutx4qbaVnMKNRiAOPDYFk+INyttEk7SrWjXxx1N
-	 HogFzxANZvd/7xqMDw8T6pXc7TFchb+WGzifkZu8=
+	b=gKPEDkCuvLpZQ6tkiedj/czzHjBf59mxHZZN8QaEsVPdFC3kM6tial0abgFwKx57r
+	 niFuxxPLPn25jOM2anL/Rlw6j32F+cftu3aLDp+ia1qrnSQ7gTmZUhGgyirH1iWPaS
+	 Qn2o7A+08GrSwSt1QbaJS0gQhohFBwYyeR5cwrmQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	syzbot+ca1ef9e2e234b8d3599b@syzkaller.appspotmail.com,
-	Svyatoslav Nikolenko <nsvatoslav515@gmail.com>,
-	Aleksandr Loktionov <aleksandr.loktionov@intel.com>,
-	Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Anthony Pighin <anthony.pighin@nokia.com>,
+	Daniel Machon <daniel.machon@microchip.com>,
 	Jakub Kicinski <kuba@kernel.org>
-Subject: [PATCH 6.1 1000/1059] net: e1000: fix warning in iounmap on probe failure
-Date: Fri,  4 Dec 2026 19:08:51 +0900
-Message-ID: <20261204100709.893945942@linuxfoundation.org>
+Subject: [PATCH 6.1 1001/1059] net: gianfar: clear the pending Rx skb when freeing the Rx ring
+Date: Fri,  4 Dec 2026 19:08:52 +0900
+Message-ID: <20261204100709.917690880@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -70,47 +68,50 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Svyatoslav Nikolenko <nsvatoslav515@gmail.com>
+From: Anthony Pighin <anthony.pighin@nokia.com>
 
-commit cf704cc62ffaf9206f1cbc12c2a3baec316b0ac1 upstream.
+commit c35761f43c582460b45429f51be5c2a0f07ed9af upstream.
 
-In e1000_probe(), the error unwinding path at err_sw_init unconditionally
-calls iounmap(hw->ce4100_gbe_mdio_base_virt). On non-CE4100 hardware,
-hw->ce4100_gbe_mdio_base_virt remains NULL.
-Passing NULL to iounmap() triggers a WARN_ON_ONCE on x86 architectures.
-Furthermore, on CE4100 hardware, if probe fails before or during
-MDIO mapping, ce4100_gbe_mdio_base_virt is also NULL.
+gfar_clean_rx_ring() keeps a frame that spans several Rx buffers in
+rx_queue->skb between NAPI polls. When the interface is stopped (close,
+MTU change, reset), free_skb_rx_queue() frees that skb but leaves the
+pointer set, and nothing clears it when the rings are set up again.
 
-Fix this by adding a NULL pointer check before calling iounmap() on
-hw->ce4100_gbe_mdio_base_virt. iounmap(hw->hw_addr) remains unconditional
-because every code path reaching err_sw_init occurs after hw->hw_addr has
-been successfully mapped.
+After the restart, gfar_clean_rx_ring() picks up the stale pointer. The
+first buffer it sees has RXBD_FIRST set, so the overrun handling frees
+the skb a second time. By then the skb has usually been reallocated, so
+the second free releases another owner's skb and data while they are
+still in use.
 
-Reported-by: syzbot+ca1ef9e2e234b8d3599b@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=ca1ef9e2e234b8d3599b
-Fixes: 13acde8fffc0 ("e1000: cleanup CE4100 MDIO registers access")
+Clear rx_queue->skb after freeing it.
+
+Hit during development, as intermittent kernel panics in our automated
+regression on an NXP LS1021A board (eTSEC), in an L2 Ethernet traffic
+test that shuts and re-enables ports. It was seen on 6.6, 6.12 and
+6.18 based kernels, crashing in unrelated places such as
+kmem_cache_alloc() called from build_skb() in gfar_poll_rx_sq().
+With the fix, the same test ran 90 bounces with no warnings or crashes.
+
+Fixes: 75354148ce69 ("gianfar: Add paged allocation and Rx S/G")
 Cc: stable@vger.kernel.org
-Signed-off-by: Svyatoslav Nikolenko <nsvatoslav515@gmail.com>
-Reviewed-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
-Signed-off-by: Tony Nguyen <anthony.l.nguyen@intel.com>
-Link: https://patch.msgid.link/20261113005823.130021-4-anthony.l.nguyen@intel.com
+Signed-off-by: Anthony Pighin <anthony.pighin@nokia.com>
+Reviewed-by: Daniel Machon <daniel.machon@microchip.com>
+Link: https://patch.msgid.link/20261112143140.1395197-1-anthony.pighin@nokia.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/net/ethernet/intel/e1000/e1000_main.c |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/net/ethernet/freescale/gianfar.c |    1 +
+ 1 file changed, 1 insertion(+)
 
---- a/drivers/net/ethernet/intel/e1000/e1000_main.c
-+++ b/drivers/net/ethernet/intel/e1000/e1000_main.c
-@@ -1233,7 +1233,8 @@ err_mdio_ioremap:
- 	kfree(adapter->rx_ring);
- err_dma:
- err_sw_init:
--	iounmap(hw->ce4100_gbe_mdio_base_virt);
-+	if (hw->ce4100_gbe_mdio_base_virt)
-+		iounmap(hw->ce4100_gbe_mdio_base_virt);
- 	iounmap(hw->hw_addr);
- err_ioremap:
- 	disable_dev = !test_and_set_bit(__E1000_DISABLED, &adapter->flags);
+--- a/drivers/net/ethernet/freescale/gianfar.c
++++ b/drivers/net/ethernet/freescale/gianfar.c
+@@ -1102,6 +1102,7 @@ static void free_skb_rx_queue(struct gfa
+ 	struct rxbd8 *rxbdp = rx_queue->rx_bd_base;
+ 
+ 	dev_kfree_skb(rx_queue->skb);
++	rx_queue->skb = NULL;
+ 
+ 	for (i = 0; i < rx_queue->rx_ring_size; i++) {
+ 		struct	gfar_rx_buff *rxb = &rx_queue->rx_buff[i];
 
 
