@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380634;
-	b=mQBK+7pJBLKNhzmXA8x2CSXJH8FFSBb24QpSMaeGeHehVw3alSKZOzqNuiq1X6f5qFuk
-	 karDyYIA1skPSXSnjdA/GVWU3ecCMPnKjjbTb6fQzlRKuOwV3fsRwOArC4ysobH9t5byj
-	 nzfL5mUIRqWWFv7PqqTOfjS0I5PW4ncVZRhGvugnQOLcN9iSmD2lgKZi3+eaUOfdlBFyZ
-	 chYBjKYCtEF1leOp7A5l2Ew3YHGt1ZEJEJ5UYqmusQokiReaS1GzH6d3KaqWtDb/BWOMC
-	 cGhQhIwH+16RRLSL9NkvmkFawJJ7nTJuJXAurgiQ97hV5Z1uD8vmLjs8fSaConpCWdQ==
+	t=1796380636;
+	b=JYR25mavUUR9vP9m+32GKlBxKspwr4J29bq6AKJzP/R1kd9p1NcTYiyCRPwEdm4dv0Gp
+	 NTgS2IP4s0H9h33XsNB+OxSb90NmlSWyJ9ICJL8QXoK1CNwoodyiOKVCtbf8a6Bh+2Dl0
+	 oxZSdGaoU4pn5etmIzePyXlgeRBg7vbkh2AIb7k8pzkoAzwTotXD3IkrYnxeJIinktdWg
+	 wOqDnHTIaeT+NiUw3wYI2KNR72wy0LhK4RZanFnGprK8e2JwVTG+kz6PKoyVG8pl3gq0m
+	 5IyyXgklsvW/52K1jEJ+RODFG1Kj1/7GfA9UmiMyhlHJ9dKAyg9HXSSoVQ8sdvLf+8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380634;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380636;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=9qiGspO64+3woKBYauU/xpHX0dpmukPLb+jdqVR+7a0=;
-	b=y2bFSTVPRqADGi3rhc9jmoZsjwttOfvhMWIyDoGw+WICGiZVUNeoA36qMfpH7/REubKf
-	 ilH4pLsPnbyxG5iKd3ud4wqssu8rvfLFfcLyXkN/D2/HOealvY9Pb2sZZwAaJCdYl1vBu
-	 KrDlN6HR30PCXBoU4b0xzWbXZq1xwzdfWys4+7HCt4H+3qZzU1dG7VHR7O7ojDrpNZvdE
-	 rJxjShVLnZmLNULB4NDn7vtNiLacoQjNM2+x0HWBSbb+r1Q6ag9eyfsAwgXnJ5eHqLUsL
-	 BX6xc79yGhZWppTVqmoMOV4mnQTmi/BAm8VSiwaZ4yPo/YJW9uuKNGgPntpYl4nGeNQ==
+	bh=6UTFhxOYqA5364addxlWtw4Hyr6FCcD4W4ZrnR0mz0E=;
+	b=FSw34zYTnuFUjOMG4DxYI+YoLR57n6EjGe4F5LZrshM/Lnixb5fIx51wL9U1TdwYRODQ
+	 ifFzzSN7ww8+PCOTbsbDh1XVHwJxCgSTgrZ4w10tIzaXJra34xZkjpShq/rurBv7ltkLR
+	 Pc3wX9uQaaMow3asM1WXm74HMBVjSxGNGE+HDxieZ5XJWqfwItCjeAKYbQ544MxcFQsPB
+	 7l7vytB/LWc/+sF4jWzPM4UzVTcQYpf7xuPpzQrhjb0N3aRX4yyOKUmnC02NE1JpabTx6
+	 9V+RRKyDhRJJznmLgZ7kmhovl0e/7BtWNtRqmTCkvXw4cHnJtRVBafoveRXa9yrUq+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rjAjxeJS;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=M11IpJCX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A50A7606A33B;
-	Fri,  4 Dec 2026 10:37:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8632D606A684;
+	Fri,  4 Dec 2026 10:37:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rjAjxeJS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BFFEB1F000C2;
-	Fri,  4 Dec 2026 10:37:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=M11IpJCX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 05B301F00931;
+	Fri,  4 Dec 2026 10:37:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380634;
-	bh=9qiGspO64+3woKBYauU/xpHX0dpmukPLb+jdqVR+7a0=;
+	s=korg; t=1796380636;
+	bh=6UTFhxOYqA5364addxlWtw4Hyr6FCcD4W4ZrnR0mz0E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=rjAjxeJS5qU2BEe1I/7HPVdXoRiwlDAlipLtTLMvpieo5qBFtN6WcGI80cGKH12tJ
-	 St+zBb8lvReJ600XpfatvU6G0RckhIWSwAm/uJ4OhQoqvPzM1Hwj6O0t6lqmFiNP53
-	 nLd97yk4gDHcwu+RQ/L2NPkBe1AonviOBm6ksRvQ=
+	b=M11IpJCX/39zEWSYGNcLxkngEwJ933h+Rfq0aF6ETIi/lH+JGzX2yLm/asL+OzEXK
+	 0/YsDYPwTCTa8afIIKHF159MjNS++LRqRYkUs41C6Gryh86PE8OKgiwqti2FTykGty
+	 5iEoE+8fagVHshVlUfF+gyYG6GLsDCiWXjNE25qQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 307/742] tcp: fix negative sk_forward_alloc after MSG_ZEROCOPY append
-Date: Fri,  4 Dec 2026 19:02:51 +0900
-Message-ID: <20261204100643.186686077@linuxfoundation.org>
+	Mohamed Ahmed <mohamedahmedegypt2001@gmail.com>,
+	Thomas Andersen <phomes@gmail.com>,
+	Dave Airlie <airlied@redhat.com>
+Subject: [PATCH 7.3 353/742] drm/nouveau/instmem: map only the part of BAR2 that is used
+Date: Fri,  4 Dec 2026 19:03:37 +0900
+Message-ID: <20261204100644.449784148@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -69,89 +68,65 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
+From: Mohamed Ahmed <mohamedahmedegypt2001@gmail.com>
 
-[ Upstream commit e50436deae925d1b95b01936e2499428c4782a6a ]
+commit 7488ee210542b918b9c5749a29fd1502c49a0665 upstream.
 
-Our local syzbot reported the following warning:
+The io_mapping covers the whole BAR2 resource. With GSP-RM and with
+NvBar2Halve the BAR2 address space covers only its lower half. The
+driver maps nothing in the upper half, and a mapping that already
+exists there would give the io_mapping its type.
 
-  WARNING: ./include/linux/ucopysize.h:57 at tcp_sendmsg_locked+0x1e13/0x1f20
-  Modules linked in:
-  CPU: 3 UID: 0 PID: 377 Comm: syz.2.2248 Not tainted 7.4.0-rc2+ #398 PREEMPT
-  RIP: 0010:tcp_sendmsg_locked+0x1e13/0x1f20
-  Call Trace:
-   <TASK>
-   tcp_sendmsg+0x2c/0x50
-   inet_sendmsg+0x62/0xb0
-   __sys_sendto+0x2fe/0x350
-   __x64_sys_sendto+0x7f/0xb0
-   x64_sys_call+0x1375/0x27e0
-   do_syscall_64+0xe4/0x470
-   entry_SYSCALL_64_after_hwframe+0x76/0x7e
-   </TASK>
+Size the io_mapping to the BAR2 address space. The range does not
+change where BAR2 is not halved.
 
-The problem is here:
-
-  if (!skb_zcopy_pure(skb)) {
-          copy = tcp_wmem_schedule(sk, copy);
-          if (!copy)
-                  goto wait_for_space;
-  }
-
-When MSG_ZEROCOPY data is appended to a skb that already holds copied
-data, only the user length is scheduled, but the pinned pages are then
-charged by their truesize:
-
- skb_zerocopy_iter_stream
-   __zerocopy_sg_from_iter
-    zerocopy_fill_skb_from_iter  //truesize += PAGE_ALIGN(copied + start)
-    sk_mem_charge(sk, truesize)  //sk_forward_alloc goes negative
-
-For example, sending 8 iovecs of 1 byte each schedules 8 bytes and
-charges 32768 with 4K pages.
-
-On a later sendmsg() without MSG_ZEROCOPY, if sk_wmem_schedule() fails
-(e.g. tcp_mem hard limit is reached), tcp_wmem_schedule() returns
-min(copy, sk->sk_forward_alloc), which is negative. The negative copy
-is passed to skb_copy_to_page_nocache() and triggers the warning, and
-sendmsg() fails with -EFAULT.
-
-A few options were considered:
-
-1) Schedule the truesize up front. It is not known before the pages
-   are pinned, it depends on the iovec layout.
-2) Do not append zerocopy data to a non pure skb. This splits a small
-   header and its zerocopy payload into two skbs.
-3) Schedule the missing part right after the pages are charged. They
-   are already in the skb at this point, so this can not fail.
-
-Go with 3).
-
-Fixes: 849b425cd091 ("tcp: fix possible freeze in tx path under memory pressure")
-Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-Reviewed-by: Eric Dumazet <edumazet@kernel.org>
-Link: https://patch.msgid.link/20261123122432.297135-1-jiayuan.chen@linux.dev
-Signed-off-by: Willem de Bruijn <willemb@google.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: 34e27b90552a ("nouveau/instmem: use iomapping interface for instmem handling")
+Cc: stable@vger.kernel.org
+Signed-off-by: Mohamed Ahmed <mohamedahmedegypt2001@gmail.com>
+Tested-by: Thomas Andersen <phomes@gmail.com>
+Reviewed-by: Dave Airlie <airlied@redhat.com>
+Signed-off-by: Dave Airlie <airlied@redhat.com>
+Link: https://patch.msgid.link/20261117214352.337961-4-mohamedahmedegypt2001@gmail.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/ipv4/tcp.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/gpu/drm/nouveau/nvkm/subdev/instmem/nv50.c |   11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
-index 338c30c65dad9..de95bc5e9c9b6 100644
---- a/net/ipv4/tcp.c
-+++ b/net/ipv4/tcp.c
-@@ -1349,6 +1349,8 @@ int tcp_sendmsg_locked(struct sock *sk, struct msghdr *msg, size_t size)
+--- a/drivers/gpu/drm/nouveau/nvkm/subdev/instmem/nv50.c
++++ b/drivers/gpu/drm/nouveau/nvkm/subdev/instmem/nv50.c
+@@ -191,16 +191,17 @@ nv50_instobj_map(struct nvkm_memory *mem
+ }
  
- 			err = skb_zerocopy_iter_stream(sk, skb, msg, copy, uarg,
- 						       binding);
-+			if (!skb_zcopy_pure(skb))
-+				sk_forced_mem_schedule(sk, 0);
- 			if (err == -EMSGSIZE || err == -EEXIST) {
- 				tcp_mark_push(tp, skb);
- 				goto new_segment;
--- 
-2.53.0
-
+ static bool
+-check_io_mapping(struct nv50_instmem *imem)
++check_io_mapping(struct nv50_instmem *imem, struct nvkm_vmm *vmm)
+ {
+ 	struct nvkm_device *device = imem->base.subdev.device;
+ 
+ 	if (imem->iomap.size)
+ 		return true;
+ 
++	/* Map the part of BAR2 that its address space covers. */
+ 	return io_mapping_init_wc(&imem->iomap,
+ 				  device->func->resource_addr(device, NVKM_BAR2_INST),
+-				  device->func->resource_size(device, NVKM_BAR2_INST)) != NULL;
++				  vmm->limit - vmm->start) != NULL;
+ }
+ 
+ static void
+@@ -293,10 +294,10 @@ nv50_instobj_boot(struct nvkm_memory *me
+ 	}
+ 
+ 	/*
+-	 * boot is only called on BAR2, if we can't remap the complete
+-	 * BAR it's unlikely things are functioning well.
++	 * boot is only called on BAR2. If we can't map it, it's unlikely
++	 * things are functioning well.
+ 	 */
+-	if (check_io_mapping(iobj->imem))
++	if (check_io_mapping(iobj->imem, vmm))
+ 		nv50_instobj_kmap(iobj, vmm);
+ 	nvkm_instmem_boot(imem);
+ 	mutex_unlock(&imem->mutex);
 
 
