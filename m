@@ -1,61 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385625;
-	b=pwBGya6IvBm4J6rS+lrge/pz0yFiqRopORZw9HMrMGwic+UJb48EHHD8BlEdWDA3myou
-	 ynP/neS+GVs9bl3IERKOmL9H/B3ut8cCfbp/lW4CYjHdSay3md3hbB2gjkEoiZ78h4/UF
-	 RYp1APUyQohoO+m/VqR3cYAPODhwpqs+6/nZvUbvs7QSUkmY7gRDmlr7hzqoaCTK8GI6d
-	 2ye7gSqjeRsnwaSWxdUuRxMGKJaemjdudgGOAp+tBLMRne+4v0eX13anMvCdHUs4M4DyL
-	 mgstlgh2gs2EVHeV/ZFRV2xEUmzKf2e8vt0QASDOOLzLd+98bAZeDsLr/dMvkrjVffQ==
+	t=1796385627;
+	b=346C3WSBBJFDo+DO7MsFGjL4jEgr4ciTBSHtjMnozome2zSc/0jtDJ5hQSQZy72jgjQA
+	 ARQDMNuw5esiv7/CEp1FihqVhyvwH+AlzXpOtyMYRqkLvGmgyh9CYm2EZ0p7thjYm/XF5
+	 7OKAkuhEwV0izgjHfjbkEVg6c+Egx6iyX/kiQPsmZfKYvfvN/Q8A8q1ZUTdwDabGB9MCA
+	 Rat07ykGHiz7bRV9b+ahprYZ/Ta7obQovztKWXkD2fXr4chnE5xYIXLfDkzlFXC7oZBKT
+	 p9zm5ePDcaIdjxFXWZa1uFXWhYfaDAaOdxIncSr4wvVGKOlq3EqxA74thlCh1xQ4SyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385625;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385627;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=JE7gO+MpJhVTxYjMBGFivU06VJX4qtlFWDAAcwlZC7w=;
-	b=QCjhTgI2ENVxoV9+joZ3GdU8Sr2WaK0cw8UEpMrxDmxpML04kZFpfIRp84PX/Fi3npBi
-	 BjiB5g3x7FirUs8dcvqZy/ajHrH79jIEMuexN/R46YfpFp4VMrQloFayuL+OGbzfzHGth
-	 dxysR4b1crr/5eueBZFQEojywBqyGTEMOwqZZYv0CsuyOyWWs90fU5ZmeioAv+0mmVv25
-	 YtlO5gMXqvzDbIwWTOtLq9mDp3sNv044PXxKJvOq28KY+hP0dAKDSWrmnfxAzsJa0jjQ7
-	 hoMJ9kzweMDFBgVCpRSf4qeS7+2IuA5LfEL5C7rpvkcdH79sA2LbPqOLs+vMzqakfZw==
+	bh=VEF/ytSyw/K8lVO6M+mg8HydcWHjP252/crWmrmp3FE=;
+	b=zhah5l3cDWEiWOLHSYWbvD7Hag3VcouRAH2b9vddsZmOnzjeOipsaePWnQieqY1ZOD3U
+	 YdlFM8WUrGXzMLRcMZnHhKt+K2hwQGvu/XTxIBTvWFtoeeuGfjK+mBFWcXIcwbncp8PD3
+	 v560+/w/ODrQayPeUv0rNhvWYgRwE4cLaoCLWioWUH/G6d6m059NqcpxL6Fi96dfr+Iju
+	 Y1DzO/yNr3czx2qf7Znb+r4E3j+087TrKDodm4pOMxzNl8kQyYhcyDmsywaxFesTP4H+t
+	 4qjHktjKdOEkLm8tzPik1GZJ412KHQYZu+QzuvOkRwYzAaqEJy+twBJBOIWAQlpa8Qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=k8OlTveI;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YVjdimgS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 166F1606A322;
-	Fri,  4 Dec 2026 12:00:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D474606A32C;
+	Fri,  4 Dec 2026 12:00:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=k8OlTveI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 89C551F000C2;
-	Fri,  4 Dec 2026 12:00:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YVjdimgS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF7291F00897;
+	Fri,  4 Dec 2026 12:00:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385624;
-	bh=JE7gO+MpJhVTxYjMBGFivU06VJX4qtlFWDAAcwlZC7w=;
+	s=korg; t=1796385627;
+	bh=VEF/ytSyw/K8lVO6M+mg8HydcWHjP252/crWmrmp3FE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=k8OlTveIRjKhFgXGCpB+Lbog7TuMoAkHtv+SDCJXeDll8eh+23C/dPTYwgXqspzTe
-	 PmiaqCGo1ZD1p3TLSrkDq4jcd9A4jOZUYWHF7dyldsf5lIEOt5BF60LBeRFOFeZX7+
-	 oqyhSK9lQqW7YIAsTX5D2uH8SnHRqwPiFIHuXctc=
+	b=YVjdimgSqPINT/SQYAavPDWDqdSOxMwQBwvy+gFGQKI74o9lhbcqEGUBYg/kCXf74
+	 BLt3B+LlG8iqHbrmR/WqD18qss36K5QKKXz+xI53AOWhJPDRVXrldaIlYUTS1y4heC
+	 IW8QSJjtMFgpsobYuDgHQ8SwDQS4t8CsaBzzthnQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable <stable@kernel.org>,
-	Jiri Slaby <jirislaby@kernel.org>,
-	Nicolas Pitre <npitre@baylibre.com>,
-	Kees Cook <kees+treewide@kernel.org>,
-	Joshua Rogers <linux@joshua.hu>,
-	Chris Mason <mason@kernel.org>,
-	Helge Deller <deller@gmx.de>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	Mingyu Wang <25181214217@stu.xidian.edu.cn>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Ronan Pigott <ronan@rjp.ie>,
-	Liav Mordouch <liavmordouch@gmail.com>
-Subject: [PATCH 6.6 0624/1167] vt: serialise the producers of the flip buffer
-Date: Fri,  4 Dec 2026 19:00:51 +0900
-Message-ID: <20261204100718.318942412@linuxfoundation.org>
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	Amir Goldstein <amir73il@gmail.com>
+Subject: [PATCH 6.6 0589/1167] ovl: do not always clear absolute_redirect
+Date: Fri,  4 Dec 2026 19:00:16 +0900
+Message-ID: <20261204100717.395825186@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -77,124 +67,51 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chris Mason <mason@kernel.org>
+From: Giuseppe Scrivano <giuseppe@scrivano.org>
 
-commit 5d1d814408c1c8e797031eac8ddd40de1a9e8e93 upstream.
+commit 477449a7a5fd1b2fe973fe2978b0c921115a65f3 upstream.
 
-Typing on a virtual console while the console replies to an escape
-sequence can make the kernel write past the end of a buffer. A user who
-can write to the foreground console can cause this on purpose if they
-can also inject key events, through /dev/uinput or by writing to the
-/dev/input/event* node of a keyboard.
+ovl_check_redirect() clears d->absolute_redirect before it checks that
+the path element has a redirect xattr.  An element without one, such as
+an intermediate directory in a lower layer, then clears the flag set by
+the absolute redirect of a metacopy file found in a higher layer.  The
+lookup of the data in the data-only layers is not deferred any more and
+the lookup fails with -EIO:
 
-Input for a tty goes through the flip buffer of its port. A driver
-inserts the data with tty_insert_flip_*() and then calls
-tty_flip_buffer_push() to pass it on to the line discipline. The insert
-functions take no lock: they check that the current struct tty_buffer
-has room, copy the data to offset ->used, and then advance ->used. So a
-flip buffer supports only one producer at a time, and a driver that has
-several must serialise them.
+  # l2/f: metacopy, redirect "/dir/file"; l1/dir/ exists, no "file"
+  mount -t overlay none -o metacopy=on,redirect_dir=on,\
+        lowerdir+=l2,lowerdir+=l1,datadir+=data m
+  cat m/f   # Input/output error
 
-Four functions feed the flip buffer of a virtual console:
+Set d->absolute_redirect only when a redirect xattr was read.
 
-- put_queue(), puts_queue() and fn_send_intr() insert typed characters
-  and breaks for the keyboard handler. They run under kbd_event_lock.
-- respond_string() inserts the reply when a program writes an escape
-  sequence that requests one, such as a cursor position report. It runs
-  under the console lock.
-
-The keyboard handler gets its events from the input layer and feeds the
-foreground console. Key events that a program writes to /dev/uinput or
-to an event node reach it in the same way as typed keys.
-
-The keyboard handler and respond_string() share no lock, so they can
-interleave:
-
-    keyboard handler                respond_string()
-    ================                ================
-    room check passes
-                                    room check passes
-    memcpy() to offset used
-    used += len
-                                    memcpy() to offset used
-                                    used += len
-                                      /* used > size of the buffer */
-
-The room check subtracts ->used from the size, and both are unsigned.
-Once ->used exceeds the size, the result wraps, so the check always
-passes, and each later insert lands further past the buffer.
-
-Reproduced as root, with keys from a uinput keyboard and cursor position
-reports on the same console: KFENCE reported an out-of-bounds write
-1,024 bytes past the buffer in under 10 s.
-
-Fix this by taking port->lock, with interrupts disabled, around the
-insert and the push in these four functions. kbd_keycode() already takes
-port->lock under kbd_event_lock, so this lock ordering is not new.
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable <stable@kernel.org>
-Cc: Jiri Slaby <jirislaby@kernel.org>
-Cc: Nicolas Pitre <npitre@baylibre.com>
-Cc: Kees Cook <kees+treewide@kernel.org>
-Cc: Joshua Rogers <linux@joshua.hu>
-Cc: Chris Mason <mason@kernel.org>
-Cc: Helge Deller <deller@gmx.de>
-Cc: Thomas Zimmermann <tzimmermann@suse.de>
-Cc: Mingyu Wang <25181214217@stu.xidian.edu.cn>
-Cc: Randy Dunlap <rdunlap@infradead.org>
-Cc: Ronan Pigott <ronan@rjp.ie>
-Cc: Liav Mordouch <liavmordouch@gmail.com>
-Signed-off-by: Chris Mason <mason@kernel.org>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Link: https://patch.msgid.link/20261027-tty-llm-v1-1-99b0202ae546@linuxfoundation.org
+Fixes: 5436ab0a864e ("ovl: implement lookup in data-only layers")
+Closes: https://sashiko.dev/#/bug/linux-2cc24e0b-fbdc-4cf1-aded-cfd19c2918ee
+Cc: stable@vger.kernel.org
+Signed-off-by: Giuseppe Scrivano <giuseppe@scrivano.org>
+Signed-off-by: Amir Goldstein <amir73il@gmail.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/tty/vt/keyboard.c |    6 ++++++
- drivers/tty/vt/vt.c       |    2 ++
- 2 files changed, 8 insertions(+)
+ fs/overlayfs/namei.c |    5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
---- a/drivers/tty/vt/keyboard.c
-+++ b/drivers/tty/vt/keyboard.c
-@@ -321,15 +321,20 @@ int kbd_rate(struct kbd_repeat *rpt)
+--- a/fs/overlayfs/namei.c
++++ b/fs/overlayfs/namei.c
+@@ -37,13 +37,12 @@ static int ovl_check_redirect(const stru
+ 	char *buf;
+ 	struct ovl_fs *ofs = OVL_FS(d->sb);
  
- /*
-  * Helper Functions.
-+ *
-+ * A flip buffer allows one producer at a time, and respond_string() in vt.c
-+ * feeds the same one under the console lock. So take the lock of the port.
-  */
- static void put_queue(struct vc_data *vc, int ch)
- {
-+	guard(spinlock_irqsave)(&vc->port.lock);
- 	tty_insert_flip_char(&vc->port, ch, 0);
- 	tty_flip_buffer_push(&vc->port);
- }
+-	d->absolute_redirect = false;
+ 	buf = ovl_get_redirect_xattr(ofs, path, prelen + strlen(post));
+ 	if (IS_ERR_OR_NULL(buf))
+ 		return PTR_ERR(buf);
  
- static void puts_queue(struct vc_data *vc, const char *cp)
- {
-+	guard(spinlock_irqsave)(&vc->port.lock);
- 	tty_insert_flip_string(&vc->port, cp, strlen(cp));
- 	tty_flip_buffer_push(&vc->port);
- }
-@@ -590,6 +595,7 @@ static void fn_inc_console(struct vc_dat
- 
- static void fn_send_intr(struct vc_data *vc)
- {
-+	guard(spinlock_irqsave)(&vc->port.lock);
- 	tty_insert_flip_char(&vc->port, 0, TTY_BREAK);
- 	tty_flip_buffer_push(&vc->port);
- }
---- a/drivers/tty/vt/vt.c
-+++ b/drivers/tty/vt/vt.c
-@@ -1788,6 +1788,8 @@ static void csi_m(struct vc_data *vc)
- 
- static void respond_string(const char *p, size_t len, struct tty_port *port)
- {
-+	/* The keyboard handler feeds the same flip buffer. */
-+	guard(spinlock_irqsave)(&port->lock);
- 	tty_insert_flip_string(port, p, len);
- 	tty_flip_buffer_push(port);
- }
+-	if (buf[0] == '/') {
+-		d->absolute_redirect = true;
++	d->absolute_redirect = buf[0] == '/';
++	if (d->absolute_redirect) {
+ 		/*
+ 		 * One of the ancestor path elements in an absolute path
+ 		 * lookup in ovl_lookup_layer() could have been opaque and
 
 
