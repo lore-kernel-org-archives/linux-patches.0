@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379568;
-	b=oX/EcGommxhDaE5dX3HORD9zAGsYr+cu6JMKji8Db7/3ktzCAiThRoEg0dFDkRGO3KEi
-	 5CHCi7arGTvWYiv0A5DQ2SQe5UG9llTIRDI0nUOIJ64T3/DZSPT0dCb60MuNXTxdEOg0Y
-	 guKhoNd/oy+tUCgS6G9vmX/t/tBL8y6Fi9oVKDTD7MXvHoRNJVtfDWLgvVzxFnPkIc6/6
-	 SCRtXW95KQOji8x2StfrCv0fZ8o7mOBUOROq8p5l1oK/Ex+vjJ3JUhtCEP2m5haVtoVkL
-	 DnwOS0a0i+HAsSfop2TkbgFpJUkQjp8mK9aKtLzoHYSWIFLibX/yjTkXUF4kr+F8+xA==
+	t=1796379570;
+	b=UVnJjT+9a8HYni4Df6xW4ttLRU1h/tibkZD1i9aOwko/duCgBV1nYg2A57VvVnTcOPIR
+	 4QWP1JXr4xiBiCU6oLZ1zZjcDMFkSicMUqWKl/NUe5Ra+quGWKa0Ch6eqxs3ESEpPd07f
+	 6XsFbCMmKdCYUdCT/SjOHCNVjZy96+lsvOId3sBCeNE+7GqJmlzzaUG8rAukowNBicBUh
+	 cV3dGEOru/hCad11vm1KkbPwjrRpMulwtf01BwOM2esbtut6SKPsRbGLpBE9xPEDWOoUX
+	 XAon0xMUcUyKO4rsdoTivo1F7PqavfxzyKPOvHXv/pp2oUKJ4SY1qLpCq6M+OEGx/IQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379568;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379570;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=N7BKDyRzhsD88yktApdDlOCKNYsJalIEKX3Xz+pRi20=;
-	b=MLh5dWYVlLqTEM3j+kOA3bw+bpLGUnwo6HtyH4QzIcbmEfKho9G9IgMPqP7UeArtGwum
-	 vJNSivQw46s1hVC7do87Lzvm6F1CjXreo8378LcrkAycEdegENVlKoeyQelex6KFZqrEF
-	 fmMHLqTqK8EtUw7X4G7mcR6z44B553r8UnhMczmXwLXsnU0ZMplmKzcxeTtNYRrkp5OdD
-	 4cFLLSQlND2b7domHrgGsWzklZS+bsv9eNqfUtQUuNVl1ZscVzequUnU+apjqkmGsBw5f
-	 Q/CAERjIKFxOekMdSTxD/tFAzNtryZ4c34v55VbdawkBO7s2afDq4z1BcHyohQV9mOg==
+	bh=qdmz2rhvOD0MygU5tVw6fZzZObaEjU0SY+FpKGwO1mM=;
+	b=Vhfs5su8jbHh1UGWZOF6eh2nrLn7uVXY/Xl4TBGwNgt4ix9yJ088k9penszOg7vLSoj9
+	 h8OdO9EYcYfriImd7ji1fzyYqbGiWhrlge/I7Twa5Cr4VqmJwsDMf1hqwhFdwuQAIf5kB
+	 f+RqWjqk8NuxbnxOXtHY6ubH4E2+bAmnvFDjHvupnPYBaXk+77sa+YsRdUATmOA0eoHHl
+	 ew9WRA3Lk1OBasVOfs4TH/s9oeHNsqpLbZU44PSw5a3mVqwGzWzJARxPTDvFqJ37QpnZV
+	 AgcnQW0QbIFSbW8/ntCmW370e4Rd6s57U0LZI1o/McvcjIckyDrtmN1T/6XHDt959Bg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HM+vpi3B;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2vOPncNZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDADE606A32C;
-	Fri,  4 Dec 2026 10:19:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79149606A32D;
+	Fri,  4 Dec 2026 10:19:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HM+vpi3B
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 68BD51F000C2;
-	Fri,  4 Dec 2026 10:19:27 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2vOPncNZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBD731F000CE;
+	Fri,  4 Dec 2026 10:19:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379567;
-	bh=N7BKDyRzhsD88yktApdDlOCKNYsJalIEKX3Xz+pRi20=;
+	s=korg; t=1796379570;
+	bh=qdmz2rhvOD0MygU5tVw6fZzZObaEjU0SY+FpKGwO1mM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HM+vpi3Bd+AS5oxoxENfqi8AUgzHUdc95RWgiZNlWlBywj79EjP7y6Idm8o/bEo2R
-	 OQv0iaVLfiw0afdP2HqyRSi0lrvdm++WJ3iIUdoeq8V+rHVPdmcl69+hGOU4AS4ZG0
-	 bDz6xC2RtVn/W8HFkOAbz6ZNJqIqYPRxIl/hsA54=
+	b=2vOPncNZWcXlWq1ZSFUFVHCmcfP89ykE30NN0F7BVba5FKl2dwAWniB/N68eMwjjG
+	 guS0uPYKUdiOm6pWNyiKgVjS5FyIKgcehwrD949o3POW4TUK/PUhpgf6droU9ILB1b
+	 T4g6+7h/xmjhc++6fjg5wmB2ILhj5VCnAa2OoBvk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Yang Xiuwei <yangxiuwei@kylinos.cn>,
 	Jens Axboe <axboe@kernel.dk>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0018/1059] io_uring: enable toggle of iowait usage when waiting on CQEs
-Date: Fri,  4 Dec 2026 18:52:29 +0900
-Message-ID: <20261204100644.506141530@linuxfoundation.org>
+Subject: [PATCH 6.1 0019/1059] io_uring: fail soft links on negative IOU_COMPLETE results
+Date: Fri,  4 Dec 2026 18:52:30 +0900
+Message-ID: <20261204100644.533028640@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -67,126 +68,44 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jens Axboe <axboe@kernel.dk>
+From: Yang Xiuwei <yangxiuwei@kylinos.cn>
 
-Commit 07754bfd9aee59063f8549f6e4d455eae636ecc7 upstream.
+Commit 9ed19503a7b34e1ffb2b81236843204c473b0ae0 upstream.
 
-By default, io_uring marks a waiting task as being in iowait, if it's
-sleeping waiting on events and there are pending requests. This isn't
-necessarily always useful, and may be confusing on non-storage setups
-where iowait isn't expected. It can also cause extra power usage, by
-preventing the CPU from entering lower sleep states.
+Handlers such as fsync return IOU_COMPLETE with a negative cqe.res.
+The old io_req_complete() path called req_set_fail() for res < 0.
+After completions moved into the core, that check was dropped,
+so IOSQE_IO_LINK dependents kept running after the head failed.
 
-This adds a new enter flag, IORING_ENTER_NO_IOWAIT. If set, then
-io_uring will not account the sleeping task as being in iowait. If the
-kernel supports this feature, then it will be marked by having the
-IORING_FEAT_NO_IOWAIT feature flag set.
-
-As the kernel currently does not support separating the iowait
-accounting and CPU frequency boosting, the IORING_ENTER_NO_IOWAIT
-controls both of these at the same time. In the future, if those do end
-up being split, then it'd be possible to control them separately.
-However, it seems more likely that the kernel will decouple iowait and
-CPU frequency boosting anyway.
-
-[ 6.1: no struct ext_arg here. Pass the enter flags to io_cqring_wait()
-  and keep the setting in struct io_wait_queue. Flag bits match
-  upstream. ]
+Fixes: 97b388d70b53 ("io_uring: handle completions in the core")
+Signed-off-by: Yang Xiuwei <yangxiuwei@kylinos.cn>
+Link: https://patch.msgid.link/20261114041123.109163-1-yangxiuwei@kylinos.cn
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+[axboe: 6.1 has IOU_OK rather than IOU_COMPLETE]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/uapi/linux/io_uring.h |  2 ++
- io_uring/io_uring.c           | 15 +++++++++------
- 2 files changed, 11 insertions(+), 6 deletions(-)
+ io_uring/io_uring.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/include/uapi/linux/io_uring.h b/include/uapi/linux/io_uring.h
-index aeed98cb5c1c8..f49ac2a5afa45 100644
---- a/include/uapi/linux/io_uring.h
-+++ b/include/uapi/linux/io_uring.h
-@@ -434,6 +434,7 @@ struct io_cqring_offsets {
- #define IORING_ENTER_SQ_WAIT		(1U << 2)
- #define IORING_ENTER_EXT_ARG		(1U << 3)
- #define IORING_ENTER_REGISTERED_RING	(1U << 4)
-+#define IORING_ENTER_NO_IOWAIT		(1U << 7)
- 
- /*
-  * Passed in for io_uring_setup(2). Copied back with updated info on success
-@@ -467,6 +468,7 @@ struct io_uring_params {
- #define IORING_FEAT_RSRC_TAGS		(1U << 10)
- #define IORING_FEAT_CQE_SKIP		(1U << 11)
- #define IORING_FEAT_LINKED_FILE		(1U << 12)
-+#define IORING_FEAT_NO_IOWAIT		(1U << 17)
- 
- /*
-  * io_uring_register(2) opcodes and arguments
 diff --git a/io_uring/io_uring.c b/io_uring/io_uring.c
-index 866c6ad29e4c9..c59fbe6905de9 100644
+index c59fbe6905de9..cedb21c1295ef 100644
 --- a/io_uring/io_uring.c
 +++ b/io_uring/io_uring.c
-@@ -2354,6 +2354,7 @@ struct io_wait_queue {
- 	struct io_ring_ctx *ctx;
- 	unsigned cq_tail;
- 	unsigned nr_timeouts;
-+	bool iowait;
- };
+@@ -1756,9 +1756,11 @@ static int io_issue_sqe(struct io_kiocb *req, unsigned int issue_flags)
+ 	}
  
- static inline bool io_has_work(struct io_ring_ctx *ctx)
-@@ -2439,7 +2440,7 @@ static inline int io_cqring_wait_schedule(struct io_ring_ctx *ctx,
- 	 * to be important for low QD IO.
- 	 */
- 	io_wait = current->in_iowait;
--	if (current_pending_io())
-+	if (iowq->iowait && current_pending_io())
- 		current->in_iowait = 1;
- 	ret = 1;
- 	if (!schedule_hrtimeout(timeout, HRTIMER_MODE_ABS))
-@@ -2452,7 +2453,7 @@ static inline int io_cqring_wait_schedule(struct io_ring_ctx *ctx,
-  * Wait until events become available, if we don't already have some. The
-  * application must reap them itself, as they reside on the shared cq ring.
-  */
--static int io_cqring_wait(struct io_ring_ctx *ctx, int min_events,
-+static int io_cqring_wait(struct io_ring_ctx *ctx, int min_events, u32 flags,
- 			  const sigset_t __user *sig, size_t sigsz,
- 			  struct __kernel_timespec __user *uts)
- {
-@@ -2501,6 +2502,7 @@ static int io_cqring_wait(struct io_ring_ctx *ctx, int min_events,
- 	iowq.wq.private = current;
- 	INIT_LIST_HEAD(&iowq.wq.entry);
- 	iowq.ctx = ctx;
-+	iowq.iowait = !(flags & IORING_ENTER_NO_IOWAIT);
- 	iowq.nr_timeouts = atomic_read(&ctx->cq_timeouts);
- 	iowq.cq_tail = READ_ONCE(ctx->rings->cq.head) + min_events;
- 
-@@ -3427,7 +3429,8 @@ SYSCALL_DEFINE6(io_uring_enter, unsigned int, fd, u32, to_submit,
- 
- 	if (unlikely(flags & ~(IORING_ENTER_GETEVENTS | IORING_ENTER_SQ_WAKEUP |
- 			       IORING_ENTER_SQ_WAIT | IORING_ENTER_EXT_ARG |
--			       IORING_ENTER_REGISTERED_RING)))
-+			       IORING_ENTER_REGISTERED_RING |
-+			       IORING_ENTER_NO_IOWAIT)))
- 		return -EINVAL;
- 
- 	/*
-@@ -3530,8 +3533,8 @@ SYSCALL_DEFINE6(io_uring_enter, unsigned int, fd, u32, to_submit,
- 			if (likely(!ret2)) {
- 				min_complete = min(min_complete,
- 						   ctx->cq_entries);
--				ret2 = io_cqring_wait(ctx, min_complete, sig,
--						      argsz, ts);
-+				ret2 = io_cqring_wait(ctx, min_complete, flags,
-+						      sig, argsz, ts);
- 			}
- 		}
- 
-@@ -3785,7 +3788,7 @@ static __cold int io_uring_create(unsigned entries, struct io_uring_params *p,
- 			IORING_FEAT_POLL_32BITS | IORING_FEAT_SQPOLL_NONFIXED |
- 			IORING_FEAT_EXT_ARG | IORING_FEAT_NATIVE_WORKERS |
- 			IORING_FEAT_RSRC_TAGS | IORING_FEAT_CQE_SKIP |
--			IORING_FEAT_LINKED_FILE;
-+			IORING_FEAT_LINKED_FILE | IORING_FEAT_NO_IOWAIT;
- 
- 	if (copy_to_user(params, p, sizeof(*p))) {
- 		ret = -EFAULT;
+ 	if (ret == IOU_OK) {
+-		/* not all handlers take care of the internal restart codes */
+-		if (unlikely(req->cqe.res <= -ERESTARTSYS))
+-			req->cqe.res = io_fixup_restart_res(req->cqe.res);
++		if (unlikely(req->cqe.res < 0)) {
++			if (req->cqe.res <= -ERESTARTSYS)
++				req->cqe.res = io_fixup_restart_res(req->cqe.res);
++			req_set_fail(req);
++		}
+ 		if (issue_flags & IO_URING_F_COMPLETE_DEFER)
+ 			io_req_complete_defer(req);
+ 		else
 -- 
 2.53.0
 
