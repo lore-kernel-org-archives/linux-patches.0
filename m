@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387438;
-	b=UnN8XOhaAVnoWwIGlJQtlSjCttZ8IKHoylJ70WT4AOMRZ4ahGwxIur7FVwY+9BDhYUKc
-	 ggj/69ua5KZOzRDdlLfxHX21/wh39ZffO2Qy4mRoIhDDT/pbJIGXyLupH8G/3tKsHsabt
-	 4cNGvFS0hsURrQAV03/qI4Fr/sENQsuzoHUUmkuuTzHxL4jLrR7rWeqhFl6hNgfZkUMmy
-	 kHoWxS1cXP6IzRIqkRadxRxAdQRaWen/13xb4/gISqG0xRE7m32CTxu91swTb6r7ZFa/9
-	 rQDrj5mYrfwMS23h39vtEB62we43qpPh5RpIjzzlCblm1a/+aSYOOJLa4VbCk8AvXSQ==
+	t=1796387440;
+	b=b0Ch4yW8c+jE3c/XLWjh9hMH1FzHI7hw79sldCCzlEXfOwrDx0sOYqcKrJ3ikuHXuDdw
+	 iwuA0/yWVL7BwdQZ5Q4C08M4hC0hSbcplBGTENK9fczWPzQe9rbaBBxOYCo8h4RQYJqVg
+	 GHiNYLDZn+BGv2Ynf28I3wTvDcHjEZqv4d8qEY7bzLkMgJgk1h97qFOEK8+TUbUxYzQjp
+	 3fU1hI8eUs0vgb+lPpB1yvFsmUultw8PZuRKCluXj+I5FbTu+MIA9FiXZZRLvKakyXs4l
+	 GIPbVKcoAghuChO4gs8Pbwy3nEWoxorI8Kla3SJJL4ekfzmxbhZP7kBpJRrtKh1HsEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387438;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387440;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=sRpBpXHNf5gUw+tTOmmkOeQ5MQz+N0nCylGF++o2z5I=;
-	b=lQyK7Xt3/9bE66vZWqp6fe11eCa02tXqduw/Ii/sgeOtocujPlvxDgXwF8QcIQgEFgcJ
-	 EQWj8euxYOZQPQ8SXhqztYUJBiiStNoXG+R6MxTBOKr8/zwZyK7krLAgNi5sjB8kD1E+q
-	 9iJQFBkauT0PFycInwzBoXLR9pfKF1g/Q6f0PJviQjnANGJSzuM6vHohGF2q/NrdiovZu
-	 ebF+4mccoZCIaUXzubPUP0lAU1q7EA4iTBUcKlAUlA0AUOw8RfOBFXyW4o8yMmg8K0qEC
-	 bVZsBR+Wpc2s/+Ovfvj4osTZCSOw4LlFlvV1XQo3HpAsBEUj2EBvH95BcihwFwIxfnQ==
+	bh=AKJluxirufmmeUd/TLOZQEsCiIJE3QTWLzHG8RFkMpE=;
+	b=A1crgqlOidzax3j/XPqek+t9hommaRzth+cvKqc+VmxyGb0YXiKJRajrwQrOUoultGne
+	 hxJuFyjytc2VPOb1rWT3+eqpoLTrMGwDTFBJw9/fp8UxlWHZcEU1zL1F5CMaqIpiexV0Y
+	 XnIh04E3IJ5faj6Kswag3HToDZxcXA++NLvcDeuLuomddrXzEPq4CzvNIpbT8SRHLKiUV
+	 yAYnhbeqUe97/jlYdRrEFKgfO8C+Yxibk8h0fM2FVKZXANEGAJlBMlHyssYN6FhFfnDKg
+	 lrNvcr43uUgppZxz5oqSFSU6sb3844pRowGtE/rvL2+q3IRKm/EN2IBcvvu8VkO/E7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="U5yv/6U4";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=r8Z3MWDy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A5A4606A32C;
-	Fri,  4 Dec 2026 12:30:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2391606A322;
+	Fri,  4 Dec 2026 12:30:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=U5yv/6U4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D78781F000CE;
-	Fri,  4 Dec 2026 12:30:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=r8Z3MWDy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2AAE31F000C2;
+	Fri,  4 Dec 2026 12:30:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387438;
-	bh=sRpBpXHNf5gUw+tTOmmkOeQ5MQz+N0nCylGF++o2z5I=;
+	s=korg; t=1796387440;
+	bh=AKJluxirufmmeUd/TLOZQEsCiIJE3QTWLzHG8RFkMpE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=U5yv/6U4k6ltpGCTfuVOwdWx31vX23s5kpQo55YKi7Euh3YgZ4YFGPCO5yjCGSJ77
-	 vU9X38isvvS5DD59bnuihEvj5pq8GNRAwmNtfysclOixi88J1sfqvFUasRu6PaqGBf
-	 QUUzJawhQG4wqr7q7tVoGoyZgWq3hadeRiZjcHmA=
+	b=r8Z3MWDy7F2oH0yr0hoaXevIf07JRCLZb3SGUaRs5gYFe8GG2rGh/erGZfb646nrj
+	 5HVyWrlyHEIV7ir9OZi1YEp+r863bvfjfzlQuDH2gTqzjYsoNoJdYwsT3vaJuphyi8
+	 k/neC03ZmUq26jOlUJihNsx5r0npb68wdPI+Zc8o=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ian Rogers <irogers@google.com>,
-	Hui Su <sh_def@163.com>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Arnaldo Carvalho de Melo <acme@redhat.com>,
+	Oliver Upton <oupton@kernel.org>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Marc Zyngier <maz@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0244/1059] perf evsel: Restrict incremental open error unwind
-Date: Fri,  4 Dec 2026 18:56:15 +0900
-Message-ID: <20261204100650.594326454@linuxfoundation.org>
+Subject: [PATCH 6.1 0245/1059] KVM: arm64: vgic: Stop the target vcpu when disabling LPIs
+Date: Fri,  4 Dec 2026 18:56:16 +0900
+Message-ID: <20261204100650.619864348@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -70,68 +69,60 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Hui Su <sh_def@163.com>
+From: Marc Zyngier <maz@kernel.org>
 
-[ Upstream commit d023b2110d0d7232ba952a486c497ba8817f6f66 ]
+[ Upstream commit a1b4bd2c2c262b8094c86afb99364d16ac08cb66 ]
 
-evsel__open_cpu(), evsel__tool_pmu_open() and
-evsel__hwmon_pmu_open() support opening a subrange of a CPU map, bounded
-by [start_cpu_map_idx, end_cpu_map_idx).
+Disabling LPIs is pretty nasty, as it directly messes with the AP list
+of the affected CPU, which could be running... This has the potential to
+lead to really bad behaviours, and we should not be doing that.
 
-Their error paths, however, unwind using "while (--idx >= 0)" all the way
-back to CPU index 0 regardless of start_cpu_map_idx. If lower CPU indices
-were opened by an earlier invocation, a later incremental open failure
-therefore closes those existing file descriptors and overwrites their
-slots with -1.
+Take example on the way the Active state is handled and simply pause the
+the vcpu so that we are sure it is in a quiescent state, and the state be
+safely manipulated.
 
-Before this fix, running the new incremental open test demonstrates this
-corruption:
+Nobody has any expectation of performance for this anyway.
 
-  $ perf test -v "Tool PMU"
-   12: Tool PMU:
-   12.1: Tool PMU                                                      : Ok
-   12.2: Tool PMU leader                                               : Ok
-   12.3: Incremental open error unwind boundary:
-     FAILED: CPU 0 FD overwritten: FD(evsel, 0, 0)=-1, expected 4
-  FAILED!
+Fixes: 96085b949672d ("KVM: arm/arm64: vgic-v3: Retire pending interrupts on disabling LPIs")
+Co-developed-by: Oliver Upton <oupton@kernel.org>
+Signed-off-by: Oliver Upton <oupton@kernel.org>
+Cc: stable@vger.kernel.org
+Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
+Tested-by: Fuad Tabba <fuad.tabba@linux.dev>
+Link: https://patch.msgid.link/20261015100539.1011760-7-maz@kernel.org
+Signed-off-by: Marc Zyngier <maz@kernel.org>
 
-Stop the unwind at start_cpu_map_idx so that only file descriptors
-opened by the current invocation are rolled back.
+[ sashal: Replaced per-vCPU pause/resume helpers with kvm_arm_halt_guest() and kvm_arm_resume_guest(), which pause all vCPUs. ]
 
-After this fix:
-
-  $ perf test -v "Tool PMU"
-   12: Tool PMU:
-   12.1: Tool PMU                                                      : Ok
-   12.2: Tool PMU leader                                               : Ok
-   12.3: Incremental open error unwind boundary                        : Ok
-
-Fixes: 4804e0111662d7d8 ("perf stat: Use affinity for opening events")
-Fixes: 240505b2d0adcdc8 ("perf tool_pmu: Factor tool events into their own PMU")
-Fixes: 53cc0b351ec99278 ("perf hwmon_pmu: Add a tool PMU exposing events from hwmon in sysfs")
-Reviewed-by: Ian Rogers <irogers@google.com>
-Signed-off-by: Hui Su <sh_def@163.com>
-Acked-by: Namhyung Kim <namhyung@kernel.org>
-Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
-[ sashal: Dropped the tool PMU, hwmon PMU and test hunks because those files don't exist here; only the evsel.c unwind bound change (--idx >= start_cpu_map_idx) is kept. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- tools/perf/util/evsel.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ arch/arm64/kvm/vgic/vgic-mmio-v3.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/tools/perf/util/evsel.c b/tools/perf/util/evsel.c
-index 755da242f2670..02675d951e4ba 100644
---- a/tools/perf/util/evsel.c
-+++ b/tools/perf/util/evsel.c
-@@ -2189,7 +2189,7 @@ static int evsel__open_cpu(struct evsel *evsel, struct perf_cpu_map *cpus,
- 			FD(evsel, idx, thread) = -1;
- 		}
- 		thread = nthreads;
--	} while (--idx >= 0);
-+	} while (--idx >= start_cpu_map_idx);
- 	errno = old_errno;
- 	return err;
- }
+diff --git a/arch/arm64/kvm/vgic/vgic-mmio-v3.c b/arch/arm64/kvm/vgic/vgic-mmio-v3.c
+index 33ff9fcfcfb08..1dab5298ae9e7 100644
+--- a/arch/arm64/kvm/vgic/vgic-mmio-v3.c
++++ b/arch/arm64/kvm/vgic/vgic-mmio-v3.c
+@@ -276,9 +276,19 @@ static void vgic_mmio_write_v3r_ctlr(struct kvm_vcpu *vcpu,
+ 		if (ctlr != GICR_CTLR_ENABLE_LPIS)
+ 			return;
+ 
++		/*
++		 * Yes, disabling LPIs is painful, since it can be done from
++		 * a *remote* vcpu! So let's not take any chance, and make
++		 * sure that the target vCPU has written their LRs back to the
++		 * irq structures, and release any reference they would have.
++		 *
++		 * If it hurts, don't do it.
++		 */
++		kvm_arm_halt_guest(vcpu->kvm);
+ 		vgic_flush_pending_lpis(vcpu);
+ 		vgic_its_invalidate_cache(vcpu->kvm);
+ 		atomic_set_release(&vgic_cpu->ctlr, 0);
++		kvm_arm_resume_guest(vcpu->kvm);
+ 	} else {
+ 		ctlr = atomic_cmpxchg_acquire(&vgic_cpu->ctlr, 0,
+ 					      GICR_CTLR_ENABLE_LPIS);
 -- 
 2.53.0
 
