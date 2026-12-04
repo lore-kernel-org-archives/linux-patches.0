@@ -1,52 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387400;
-	b=Vimum3a0rpJE2zSI4nBO/ssIjJz4qBuZSxxeMr4dT0XZrucNo6iNJ05GL4KV/JdOEtBL
-	 3vMi8WGhULG272cpvU/EsBosLK3nyWjzkDZd43BJZYk263u75aw7HoYXUXbN4MZuz145X
-	 dAfobFn1OVtebXoe9d9EdIftsHvBgIg8LHWLDH7fuHmZKlrt0JDTt7FW1uxprNP9/Qjuh
-	 l5H0D76TNmyVkZb/JZFB9UhhKaZB3m78JiX5Sov12Ee9xHm3cGJT0mocw8WnhCMaARcwJ
-	 1Szgd4f60eB1dDpf3KqsfQ65mODeZuw8ohQzamnD1WH8MKd96SE9a/dbenzW/N+Ru8w==
+	t=1796387403;
+	b=ecKfL0bRObshH/A2GF7ZJsNek1hUxV4EwNsoUcAC9xhMetc4tiO6tM8o6QGJ1iGE17pB
+	 W7sLNRHdUg46JxYl22ew0SBk5Y/Ud49b2JEFlWQO8QCrIBmZTz8gm9+4+czZ6m5DGUjXD
+	 drCz/AaFCVU8wc+rLP/EAT5J59Hloz36g6qBg7dl2KmMLfhIopolv/SdrmP82Me3YE8Ug
+	 tv7XRVkyf12FqJjq5is02kd6Ej+VOcGfUUm3fykm6FjS8PXZBbZPAbHYmRsAuBOeaiHfu
+	 /fDOcP2g2um11uN/dQymGHnlMIPOt7FKM9+r5qjGdPno51saLNuFYK8OQzhICpL8lnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387400;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387403;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=wXWZe63LAhaL7oVUzmo3jbKQlpXXl8kcw8mGuPfsgzA=;
-	b=QtoaLIWwNDfykPdp9YUinZXR6LYLtgCYPN+EfYpAoYzXccHPuPVXb0Xj8Vdiba0OqgXf
-	 q983IXmHtVZMUeCQFydafQpf+o43bsDi7VwlJDO9Cm8bfGaLhcsaFyI30pLxYWJyVy4gc
-	 WpfzSqQXXjb+nhEZpCgy4TWftqNmpjHU8b0oecPnoZkCVBCqPogwVMeHFvSNY0Ku4iYBm
-	 unukbcmPTy530knui6dADba0MywnN4v6YGU2wO21hkv9QBEB7aNTrxErbosjYBFVap3cb
-	 hr4v227RnMLYSN2c9GGWFSzt0joJKwOkIltxQzs+VsZ+tSTRlruEIpJXUPaCzKOgW8g==
+	bh=+x/fvvuakyEIT4Mr91msQOcRRUE2ABzwinq+YA8qcZ0=;
+	b=anZJbrqKM3/PUHPHJWKFbs3OBcEpUg4orb2q4eDRAsjocVcFkMqSatowNPFukXZPe27D
+	 gah8Ie7KqRLY3nxRvSM+p9AzC2g+jMIG8k2ReWAn1iKWnIgo3sBiCn8DTQm0NnRJ4g2Ga
+	 LxrFfWPD4Nb8uRiIomSDlcwj+czLzFdVHb90XcT9qXjT683WeGlQ8Ixe82g1U3QlyoMm3
+	 BtXcPbKRsDv9Punap3VrKwWIbq0Xixl6Nb/XANBQD3ZTz5pTlxEoHHC1ei1/psycLYQ7z
+	 Jt75IJKzCxbj0rfYB7hXIwTxJ3YvbpklsE3WZcbVwFhDm6zEIJPXbq2YJahXe7wmYhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SY7xUEq5;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="b/cLbNRe";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4452E606A322;
-	Fri,  4 Dec 2026 12:30:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CF99606A322;
+	Fri,  4 Dec 2026 12:30:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SY7xUEq5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 681DF1F000CE;
-	Fri,  4 Dec 2026 12:29:59 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=b/cLbNRe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 532391F000CE;
+	Fri,  4 Dec 2026 12:30:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387399;
-	bh=wXWZe63LAhaL7oVUzmo3jbKQlpXXl8kcw8mGuPfsgzA=;
+	s=korg; t=1796387402;
+	bh=+x/fvvuakyEIT4Mr91msQOcRRUE2ABzwinq+YA8qcZ0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SY7xUEq5Hc39gflAGYPu8QUCX5wqS/YVk00aomqyPE14FyPxYH+xMhNYp2fZuJw4h
-	 wJL3PLrs8wpZWB6szQJ8RQ3yB7JtMjWN/VjltrYozzo44/b/2ZupyGcgzYnSoVMKxj
-	 EvqHzl+qX+zli5a7N63DLgubGTrAbv5ab08G5BMc=
+	b=b/cLbNRex471VmxNU8m9yTYfrQ5Uued09XtPbeo/JTABLyb4TH904SM9cE9PfgyvY
+	 OIeYFG+e65Pt3Ja7IWH/vWRahdsUxn0DbNRBJsWDLXvZuXqZAmIRkhLP7WWzqfs8Qv
+	 Z/yc/0ek/fLKrzgaqioY25sqzYsEnID9VeQSJc0U=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Guangshuo Li <lgs201920130244@gmail.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	syzbot+ced4d9a8cadb5ef3adae@syzkaller.appspotmail.com,
+	Muchun Song <muchun.song@linux.dev>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Michal Hocko <mhocko@suse.com>,
+	Chris Li <chrisl@kernel.org>,
+	Jan Kara <jack@suse.cz>,
+	Jens Axboe <axboe@kernel.dk>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Tejun Heo <tj@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0226/1059] crypto: omap-des - fix crypto engine cleanup
-Date: Fri,  4 Dec 2026 18:55:57 +0900
-Message-ID: <20261204100650.131135805@linuxfoundation.org>
+Subject: [PATCH 6.1 0227/1059] mm/memcontrol: fix data-race on reading jiffies_64
+Date: Fri,  4 Dec 2026 18:55:58 +0900
+Message-ID: <20261204100650.155848825@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,47 +78,72 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Guangshuo Li <lgs201920130244@gmail.com>
+From: Jiayuan Chen <jiayuan.chen@linux.dev>
 
-[ Upstream commit 5d69ed4cd4f9c68ff9a6ebb2e8a1079223a4ec6e ]
+[ Upstream commit c20cf1c3c8cdd98618d6fcc794003a0e003ae858 ]
 
-omap_des_probe() allocates and starts a crypto engine, but the remove
-path does not call the matching crypto_engine_exit(). The probe failure
-path already performs this cleanup.
+KCSAN reported a data-race between tick_do_update_jiffies64() updating
+jiffies_64 and mem_cgroup_flush_stats_ratelimited() reading it directly.
 
-crypto_engine_alloc_init() creates a kthread worker for processing
-requests. Without crypto_engine_exit() during driver removal, the
-worker is left running after the device is removed.
+Unlike jiffies, jiffies_64 is not volatile, so raw reads are plain
+accesses and can even be torn on 32-bit.  Use get_jiffies_64() instead,
+and fix the same pattern in mem_cgroup_flush_foreign().
 
-Call crypto_engine_exit() after unregistering the algorithms and before
-tearing down the remaining request handling resources. This stops the
-engine and destroys its worker.
+Link: https://lore.kernel.org/20260827025457.116191-1-jiayuan.chen@linux.dev
+Fixes: 508bed884767 ("mm: memcg: change flush_next_time to flush_last_time")
+Fixes: 97b27821b485 ("writeback, memcg: Implement foreign dirty flushing")
+Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reported-by: syzbot+ced4d9a8cadb5ef3adae@syzkaller.appspotmail.com
+Acked-by: Muchun Song <muchun.song@linux.dev>
+Acked-by: Johannes Weiner <hannes@cmpxchg.org>
+Acked-by: Michal Hocko <mhocko@suse.com>
+Cc: Chris Li <chrisl@kernel.org>
+Cc: Jan Kara <jack@suse.cz>
+Cc: Jens Axboe <axboe@kernel.dk>
+Cc: Roman Gushchin <roman.gushchin@linux.dev>
+Cc: Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Tejun Heo <tj@kernel.org>
+Cc: <stable@vger.kernel.org>
 
-This issue was found by manual code inspection.
+[ sashal: Applied the same get_jiffies_64() conversion to the older flush_next_time code, which has no flush_last_time or READ_ONCE; dropped the cosmetic whitespace change. ]
 
-Fixes: f1b77aaca85a ("crypto: omap-des - Integrate with the crypto engine framework")
-Cc: stable@vger.kernel.org
-Signed-off-by: Guangshuo Li <lgs201920130244@gmail.com>
-Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
-[ sashal: Kept the branch's tasklet_kill(&dd->done_task) as context, since upstream's cancel_work_sync() and omap_des_unregister_algs() don't exist here, and added crypto_engine_exit() before it. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/crypto/omap-des.c | 2 ++
- 1 file changed, 2 insertions(+)
+ mm/memcontrol.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/crypto/omap-des.c b/drivers/crypto/omap-des.c
-index f783769ea1107..b699b31072cfa 100644
---- a/drivers/crypto/omap-des.c
-+++ b/drivers/crypto/omap-des.c
-@@ -1100,6 +1100,8 @@ static int omap_des_remove(struct platform_device *pdev)
- 			crypto_unregister_skcipher(
- 					&dd->pdata->algs_info[i].algs_list[j]);
+diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+index 4a841e2a4853c..ae060f1772b11 100644
+--- a/mm/memcontrol.c
++++ b/mm/memcontrol.c
+@@ -631,7 +631,7 @@ static void __mem_cgroup_flush_stats(void)
+ 	if (!spin_trylock_irqsave(&stats_flush_lock, flag))
+ 		return;
  
-+	crypto_engine_exit(dd->engine);
-+
- 	tasklet_kill(&dd->done_task);
- 	omap_des_dma_cleanup(dd);
- 	pm_runtime_disable(dd->dev);
+-	flush_next_time = jiffies_64 + 2*FLUSH_TIME;
++	flush_next_time = get_jiffies_64() + 2*FLUSH_TIME;
+ 	cgroup_rstat_flush_irqsafe(root_mem_cgroup->css.cgroup);
+ 	atomic_set(&stats_flush_threshold, 0);
+ 	spin_unlock_irqrestore(&stats_flush_lock, flag);
+@@ -645,7 +645,7 @@ void mem_cgroup_flush_stats(void)
+ 
+ void mem_cgroup_flush_stats_delayed(void)
+ {
+-	if (time_after64(jiffies_64, flush_next_time))
++	if (time_after64(get_jiffies_64(), flush_next_time))
+ 		mem_cgroup_flush_stats();
+ }
+ 
+@@ -4732,7 +4732,7 @@ void mem_cgroup_flush_foreign(struct bdi_writeback *wb)
+ {
+ 	struct mem_cgroup *memcg = mem_cgroup_from_css(wb->memcg_css);
+ 	unsigned long intv = msecs_to_jiffies(dirty_expire_interval * 10);
+-	u64 now = jiffies_64;
++	u64 now = get_jiffies_64();
+ 	int i;
+ 
+ 	for (i = 0; i < MEMCG_CGWB_FRN_CNT; i++) {
 -- 
 2.53.0
 
