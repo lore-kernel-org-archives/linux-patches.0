@@ -1,55 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384497;
-	b=LqS0cABvlzhfARrDU0oaEYxsdYVhLgcZJU0lyAqqdyVUMcphaG2FpJaICPZHkN1UvJ9i
-	 kBTVFlIkyZd77BXeZrcKa64f0e+kFAVooUxaW+ke1wemUp53WlyLrBuEmyyLTAUhqFmL7
-	 HAs7iZ/9WcwEfjcckx5wDew9QXaVQPjJAGsvczjIdWqXbPbRTJ82xFteKGcglLB76Shsy
-	 OgjZm50uN6yoOvjitxruBu5hooN9or8s7IDOvfeRB3x5tkYClzJ4TzoqYR7zfmVY8011R
-	 6gchSYlEYOP8RVBIqlYtCHUgh49ypxK8I1Swt5v2YSnlAUB/l1GHwbqZmHX9QWc7BnA==
+	t=1796384499;
+	b=VgzeFsDXh4nH8VdnP6rSOZbWi977hJzcUOYkrCOW6vvNiYtIUjUZt9hrfqZQDfsu4JIZ
+	 LvBAvPJvKBX/YIJlbLS5PYDAyWUwCgIJcq6qtLYQwRsnDqQ1g06la0GSQ6bjB+mUrzLbK
+	 qwYA1DEBoOB9crQhVQRosawuIe7DuBtnhm4srEZYqRCxRQno5BXXIPmoQ3eaEdhEqo8ek
+	 mXW5+LZoJeYsTghju4YDIwdmqesu2V5KD7jc4M8SX+0fBsThMhHa4MxvJOToKq/Tpluyc
+	 U6ihZ0/7XtBH/uaiGAJ8ptRYE1vm3kIuWODZ6d9HIFnPc0VoeR5m/wMfm4LAfOrInpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384497;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384499;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=UhEj2baY120WweTJIb58JDKZb7XSy1vGz/Yz7eAYHgg=;
-	b=Xy0bj0hYFoa+QDZmJUPoMKDhZxgcX+hrf8NkSB8yGBfY2V+s9yWy8sDBbintLe6vpYkr
-	 1TD5/NSc9uwyHQmSn3nJEs7NkzSnLUPeT2WvfoHr0K1bOPwx3rEkK9NPTEM1vfc5aXXnJ
-	 oywQXulCLKhM9BPNKX23imsv+AThanCFLnk8tkhfcjoT398dildxL2bZjorja4r9+Ft/X
-	 gMQ0j7lT/8Q98Gzt3El2K63jG1hJcO3p1yT8s12zVqmjTdr+3QzqouWTHixkBGPfIfdfx
-	 9tNzOy3HtxCj+QBDfqavQWRz/fJmVwDjYhXuY33D8Ir6+8DyJS4NMG+pIj2x4Q7Kvfg==
+	bh=TcEA9wUElWc+2GpE7J4+hopGT4BuzWtw1ByGclMytlI=;
+	b=gYJ+rlokHMl/AN6DPAoDkGg+9vB1K1nG4Yy4/ipK2lIBUrQlujp2+0qI9avjFG1lRMkz
+	 9tWcs4vuAI9l3/K8QUkqTRn3wC3f7ErQ16y1TR2izxEIPRzBj+IiXvv67QtEgvVKriLz2
+	 7SdrDYH3VKHsq+bruprBESezu3WTYeI37se/4bYuBz8Cg6waNzHQwGRISHnFw3eR7Cs3x
+	 ZuNPQfJSeLItd0khYOc0lq739JoT9lNlfhYTcqB1BqvRRRoWy62iXO750IrNdR3y9FIhu
+	 DQALAuT3CRKajYJy8dyihuRMo+utGuTk2iJMDQ9bqnBEXXzHG29FgHrIxE1yMdFSCQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=blNb7ecA;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KQ9Hm3Ug;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBB8F606A330;
-	Fri,  4 Dec 2026 11:41:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C475606A32C;
+	Fri,  4 Dec 2026 11:41:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=blNb7ecA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67FA71F000C2;
-	Fri,  4 Dec 2026 11:41:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KQ9Hm3Ug
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B55081F000C2;
+	Fri,  4 Dec 2026 11:41:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384496;
-	bh=UhEj2baY120WweTJIb58JDKZb7XSy1vGz/Yz7eAYHgg=;
+	s=korg; t=1796384499;
+	bh=TcEA9wUElWc+2GpE7J4+hopGT4BuzWtw1ByGclMytlI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=blNb7ecAuPze1g25wdLHVHk67SUU0Q6RNaXa88OmNCQdVfTHzGELiyNLyB2Z16ZYJ
-	 /dMukgleZLRZMKpRb5Y1/ktnSAF25uO4uDNrfhcO6tMD+gy8mkCz8m49HTIEBnZwJZ
-	 eLnV26t/WJwLKrFaiCwqgeVDJdNOK1YnlPqZi4dY=
+	b=KQ9Hm3UgcW1AXkEFWT1lYaURx3JsWPYqi0g/Q02x4I/wLydH5nk62wq2H8QHG1niM
+	 guGwh9JjISJFwkdCP+9s7EmZ5oCi0oWaIOtyBJpMj1vOh3ferRwn3GNABwh293Q9fe
+	 ExjqnRxytcDDsufKTBURh4I0dLR/votizZxCO1C4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Qingfang Deng <qingfang.deng@linux.dev>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Neal Cardwell <ncardwell@google.com>,
-	Paolo Abeni <pabeni@redhat.com>,
+	Laveesh Bansal <laveeshb@laveeshbansal.com>,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0175/1167] tcp: initialize send sequence numbers before deferring TFO
-Date: Fri,  4 Dec 2026 18:53:22 +0900
-Message-ID: <20261204100706.630942998@linuxfoundation.org>
+Subject: [PATCH 6.6 0176/1167] netfilter: bridge: use DEBUG_NET_WARN_ON_ONCE in nf_ct_bridge_refrag()
+Date: Fri,  4 Dec 2026 18:53:23 +0900
+Message-ID: <20261204100706.656237447@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -71,50 +68,48 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Qingfang Deng <qingfang.deng@linux.dev>
+From: Laveesh Bansal <laveeshb@laveeshbansal.com>
 
-[ Upstream commit 57889a8f6d49fc153aa0017d13086ab736567f8a ]
+[ Upstream commit 683ff28ab18accb25268741a724645eee839d41a ]
 
-TCP_FASTOPEN_CONNECT can return from connect() before tcp_connect_init()
-when a cached cookie or cookieless Fast Open allows deferring the SYN.
-At this point write_seq contains the initial sequence number, while
-snd_una and snd_nxt have not been initialized to that sequence number.
+nf_ct_bridge_refrag() warns when skb->protocol is neither IPv4 nor IPv6.
+A vlan filtering bridge can get there with a vlan ethertype: if the
+protocol of the tag of a frame differs from the vlan_protocol of the
+bridge, br_allowed_ingress() moves the tag back into the packet after
+NF_BR_PRE_ROUTING, where bridge conntrack has already defragmented it.
 
-Consequently, inet_diag and /proc/net/tcp{,6} report the initial
-sequence number as the send queue length despite no SYN or payload being
-queued.
+Anyone who can send fragments into a port of such a bridge can trigger the
+warning, which takes the machine down with panic_on_warn. The packet is
+dropped either way, so only warn on kernels built with CONFIG_DEBUG_NET.
 
-Initialize snd_una and snd_nxt to write_seq before marking the
-connection as deferred. Both sequence-based queue lengths then remain
-zero until the first write starts the connection and runs
-tcp_connect_init().
+This only avoids the warning. Such fragmented packets are still dropped.
+syzbot reported the warning. It keeps triggering on CONFIG_DEBUG_NET
+kernels until the vlan tag is handled, which is left for a follow-up:
 
-Fixes: 19f6d3f3c842 ("net/tcp-fastopen: Add new API support")
-Signed-off-by: Qingfang Deng <qingfang.deng@linux.dev>
-Reviewed-by: Eric Dumazet <edumazet@kernel.org>
-Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
-Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
-Reviewed-by: Neal Cardwell <ncardwell@google.com>
-Link: https://patch.msgid.link/20261102035943.9700-1-qingfang.deng@linux.dev
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+  https://syzkaller.appspot.com/bug?extid=a8ba738fe2db6b4bb27f
+
+Fixes: 3c171f496ef5 ("netfilter: bridge: add connection tracking system")
+Assisted-by: LLM
+Signed-off-by: Laveesh Bansal <laveeshb@laveeshbansal.com>
+Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv4/tcp_fastopen.c | 2 ++
- 1 file changed, 2 insertions(+)
+ net/bridge/netfilter/nf_conntrack_bridge.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/net/ipv4/tcp_fastopen.c b/net/ipv4/tcp_fastopen.c
-index d36a1ceb75101..9ba9e5d2aba14 100644
---- a/net/ipv4/tcp_fastopen.c
-+++ b/net/ipv4/tcp_fastopen.c
-@@ -455,6 +455,8 @@ bool tcp_fastopen_defer_connect(struct sock *sk, int *err)
+diff --git a/net/bridge/netfilter/nf_conntrack_bridge.c b/net/bridge/netfilter/nf_conntrack_bridge.c
+index 381638ee9ac5f..c339d2406abe6 100644
+--- a/net/bridge/netfilter/nf_conntrack_bridge.c
++++ b/net/bridge/netfilter/nf_conntrack_bridge.c
+@@ -359,7 +359,7 @@ nf_ct_bridge_refrag(struct sk_buff *skb, const struct nf_hook_state *state,
+ 		nf_br_ip6_fragment(state->net, state->sk, skb, &data, output);
+ 		break;
+ 	default:
+-		WARN_ON_ONCE(1);
++		DEBUG_NET_WARN_ON_ONCE(1);
+ 		return NF_DROP;
+ 	}
  
- 	if (tp->fastopen_connect && !tp->fastopen_req) {
- 		if (tcp_fastopen_cookie_check(sk, &mss, &cookie)) {
-+			WRITE_ONCE(tp->snd_una, tp->write_seq);
-+			WRITE_ONCE(tp->snd_nxt, tp->write_seq);
- 			inet_set_bit(DEFER_CONNECT, sk);
- 			return true;
- 		}
 -- 
 2.53.0
 
