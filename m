@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380925;
-	b=QqV9dCKnCgT+Fh5sKcGg6FJyOw1iW+bzxKOaFFqVy6B1gaRDmazVadVdCLdM8yxZ+cUh
-	 873ekOovcxWF5Hxb4pq7scJUcl6Yx7S0kc7tg7GUI0kdIl1HPpiAKj0i2SQMFucB4f82t
-	 lYsKJcO5Tw9O0kpv1QUVJZEie3onkuFY+A9YvMVKe2gIbwGi9AecF4jHk+RHtGKZTwtg6
-	 om2mI46Zf+FTSsAFIApTgkfI56GEV0+9ORN3cYQKSY3VQGluhJVXM0J8DEms5IGa4K8WT
-	 DU0xyA6gZb3uX0LW7Sg1NpIhcmayy8oGPbgGp10JO7B0u/Mdj6Pe6bYzyYKov7FKssw==
+	t=1796380927;
+	b=s09FphOCuwPOo6CB8mwTATwNz1oA7pUslG2VWbMBWRaRgUeWMa+DicvDE1dbaCgYQpxi
+	 aFyjuDEOgJQ1f/0PtO+5TGjIGAwAo20zrC4EOEfRyA+ayc4b95H5kQkhvPA79fa0hT+Ay
+	 cTi3rk+jt3mP2RpztnloSjQ+KutBsr+Oc0BwAWBmdL2eWTQYev0rkJLqwiauvJqj2kP67
+	 qy++FkCy9HmCbDyopE5BPcMSq/mGVbuRJ2s3rigD7oSEI4A3SC2zAVek/PJdf+jt/2fjc
+	 CjrPkvJNiG5KXSqgX0rf83ptOnJJo0lNVc2queRYkW9L+Ix3UBxB6d3H2LZ5wWMETxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380925;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380927;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=o3fzPKfTsykG3TLgyxNmadCL6BlmkdQy2R6TerkK0ic=;
-	b=SOl9bpUad2gfa/sR2q1w8pL+fJQvgc2T+l6vwB00JMoTrMykTqfljYh6WzMEk2Y4mEZ/
-	 JyARgZvoiukL59Ysc1Xo80+55i/toLxJloJ/Rtf0MdKD51VwXAh1qgib1QGWgU2p480Jz
-	 xbEMel8unZN0GC4igRF70p3iiokn6RNIM7oahtfAmEVYLRPJhxXNRrhh0FUNm69XlwulQ
-	 X4m33e8pvqW0fSssfS0tk1SpTtQMFuvgj/7jsEi5PlVEAfOK/nt57HNkJZDlPBMNkI0Jh
-	 K9UKIHqpRDNiuO+4Q/Xf7z1fSpFWbNSODmwgt9iKTHA6D8yPZjnrvILcVBjws2rpuxQ==
+	bh=b7S0pNyNE4mQDbHJOgznF1rWkWIAGi0kqcDSt2IlaRI=;
+	b=PykNOog6XRbPJ1DYg58OScN+Bp8008SVhIfDjYzTbmzH5i1KshXXdcTmRCrVCsAAHhUS
+	 4rvazFBT8zqlXxp/Icv+3XOgkZNSXptpylIycDr2EzVzWvWaRXDK486Uyjl5kGBHuSxW4
+	 TiJgtgkn+dthBYXrd+Ji9mJRF30E5XgtPmvu93qVh/PZoOg44BW32ICv8FqH2Vysrgf0v
+	 4FJ8OpOuPYfshaEY82RH9+QeBcWb8z+zDY1eI+IExNq9q8pLPhmZY90kwx3OYNOWBqBAf
+	 Yjf9XMFZtIxkjsNyq3kY/uGfYLtlRZshNi2XGEKtRtvJtgQUBJQZnj0kKNaHxb9N+ZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HuJwiZEG;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wjtzJTXW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1876E606A322;
-	Fri,  4 Dec 2026 10:42:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73A66606A322;
+	Fri,  4 Dec 2026 10:42:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HuJwiZEG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 877351F000CE;
-	Fri,  4 Dec 2026 10:42:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wjtzJTXW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D03631F000C2;
+	Fri,  4 Dec 2026 10:42:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380924;
-	bh=o3fzPKfTsykG3TLgyxNmadCL6BlmkdQy2R6TerkK0ic=;
+	s=korg; t=1796380927;
+	bh=b7S0pNyNE4mQDbHJOgznF1rWkWIAGi0kqcDSt2IlaRI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HuJwiZEGyvgYj0jIT2Hjeov9qV7lajXX6W0FuZC/19HbcMvoeNfH7cKfPJQeX6gc2
-	 dfOnq4gnF4fWcnrr5fGLt3FcbkHOnQm2CL3+uvYnZ/QVOAp2e0HqeD8PLUyv0SH0BQ
-	 AWs/5mq9DtoP/t3hdxOxji6fpnYor42CkoRPEDdI=
+	b=wjtzJTXWY+5tPn9euaeSltc2v6cTLT4TvxPg7pxbNkES8RGY/nsS6KwbnA0XMaJ5e
+	 hkyK0rFXERuninQO5Q7q9QPUfMvQMANGmSrXDJd+mZc+zCItSP0lDUCK0oSKtxcNtt
+	 f0YxRhqz6rRbXwxJdH75EyC81y4KausJ8UHuSS0o=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alexandre Becholey <alex@becholey.ch>,
+	David Thompson <davthompson@nvidia.com>,
 	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Subject: [PATCH 7.3 481/742] gpio: ljca: Validate the pin index of interrupt events
-Date: Fri,  4 Dec 2026 19:05:45 +0900
-Message-ID: <20261204100647.922331569@linuxfoundation.org>
+Subject: [PATCH 7.3 482/742] gpio: mlxbf2: Disable interrupts around the chip lock in direction ops
+Date: Fri,  4 Dec 2026 19:05:46 +0900
+Message-ID: <20261204100647.947720313@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -67,78 +67,147 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Alexandre Becholey <alex@becholey.ch>
+From: David Thompson <davthompson@nvidia.com>
 
-commit e6e2181c6920ff59ded349a100f80cf85d074601 upstream.
+commit f95bdff1d53471159e3c7112c5de4f6240772521 upstream.
 
-ljca_gpio_event_cb() takes the pin index of every item in a GPIO
-interrupt event from the device and passes it to set_bit() on the
-reenable_irqs bitmap, which is only LJCA_MAX_GPIO_NUM (64) bits long.
-The index is a u8, so a malfunctioning or malicious device can set
-bits past the end of the bitmap, in the members that follow it in
-struct ljca_gpio_dev: the output_enabled bitmap, the connect_mode
-pointer and the irq_lock mutex. connect_mode is later dereferenced and
-written to by ljca_gpio_set_config() and ljca_irq_set_type(), so the
-device can flip bits of a kernel pointer that is then used for a write.
+mlxbf2_gpio_lock_acquire() takes the generic GPIO chip lock with
+gpio_generic_chip_lock(), a plain raw_spin_lock() that leaves
+interrupts enabled. The same lock is also taken with the irqsave
+variant by the IRQ callbacks (irq_set_type, irq_enable, irq_disable),
+which run with the IRQ descriptor lock held.
 
-Until commit 4c4e6ea4a120 ("gpio: ljca: Fix duplicated IRQ mapping")
-an index without an IRQ mapping made irq_find_mapping() fail and the
-handler returned before set_bit(). Since that change nothing checks
-the index.
+This creates a possible deadlock that lockdep reports as an IRQ lock
+inversion:
 
-A device bound to usb-ljca can trigger this by sending one GPIO
-interrupt event, once the gpiochip is registered, with an index that
-sets a bit of connect_mode which is still clear in a kernel pointer:
-175 (bit 47) on arm64, 174 (bit 46) on x86_64. The next GPIO line
-request then faults in ljca_gpio_set_config(). With dummy_hcd and
-KASAN, on arm64 (torvalds/master 067c5c24cef2):
+  CPU0                              CPU1
+  ----                              ----
+  lock(&chip->lock)                 lock(irq_desc->lock)
+  <GPIO interrupt>                  lock(&chip->lock)
+    lock(irq_desc->lock)
 
- Unable to handle kernel paging request at virtual address ffff7000023dfd30
- pc : ljca_gpio_set_config (drivers/gpio/gpio-ljca.c:212)
+If a GPIO interrupt arrives on CPU0 while it holds the chip lock during
+a direction change, the interrupt handler spins on the descriptor lock
+that CPU1 holds, while CPU1 spins on the chip lock held by CPU0.
 
-and on x86_64 (torvalds/master 7e1392a42ea2, nokaslr):
+This was seen during probe of pwr-mlxbf. acpi_dev_gpio_irq_get() sets
+the pin to input through mlxbf2_gpio_direction_input(), and then
+irq_set_irq_type() runs with the descriptor lock held.
 
- BUG: unable to handle page fault for address: ffffc8800f5452b8
- RIP: 0010:ljca_gpio_set_config (drivers/gpio/gpio-ljca.c:212)
+Use the irqsave variant for the chip lock in mlxbf2_gpio_lock_acquire()
+and its release counterpart, and pass the saved flags from
+mlxbf2_gpio_direction_input() and mlxbf2_gpio_direction_output(). This
+matches the IRQ callbacks, so interrupts stay disabled for the whole
+ModeX update.
 
-Ignore event items whose pin index is not below the number of GPIOs of
-the chip. That number never exceeds LJCA_MAX_GPIO_NUM, because
-usb-ljca rejects larger values at enumeration, so set_bit() stays
-inside the bitmap. Valid items in the same event are still handled.
-
-The bug was found by AI agents (Claude Mythos and Claude Opus models). The
-analysis and the patch were reviewed by a human, who also reproduced the
-bug on x86_64 and aarch64 with current master.
-
-Fixes: 4c4e6ea4a120 ("gpio: ljca: Fix duplicated IRQ mapping")
+Fixes: 2b725265cb08 ("gpio: mlxbf2: Introduce IRQ support")
 Cc: stable@vger.kernel.org
-Signed-off-by: Alexandre Becholey <alex@becholey.ch>
-Link: https://patch.msgid.link/20261113144432.1354180-1-alex@becholey.ch
+Signed-off-by: David Thompson <davthompson@nvidia.com>
+Link: https://patch.msgid.link/20261113184444.3431-1-davthompson@nvidia.com
 Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpio/gpio-ljca.c |   11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ drivers/gpio/gpio-mlxbf2.c |   29 ++++++++++++++++++++---------
+ 1 file changed, 20 insertions(+), 9 deletions(-)
 
---- a/drivers/gpio/gpio-ljca.c
-+++ b/drivers/gpio/gpio-ljca.c
-@@ -292,9 +292,14 @@ static void ljca_gpio_event_cb(void *con
- 		return;
+--- a/drivers/gpio/gpio-mlxbf2.c
++++ b/drivers/gpio/gpio-mlxbf2.c
+@@ -128,12 +128,20 @@ exit:
+  * Acquire the YU arm_gpio_lock to be able to change the direction
+  * mode. If the lock_active bit is already set, return an error.
+  */
+-static int mlxbf2_gpio_lock_acquire(struct mlxbf2_gpio_context *gs)
++static int mlxbf2_gpio_lock_acquire(struct mlxbf2_gpio_context *gs,
++				    unsigned long *flags)
+ {
+ 	u32 arm_gpio_lock_val;
  
- 	for (i = 0; i < packet->num; i++) {
--		generic_handle_domain_irq(ljca_gpio->gc.irq.domain,
--					packet->item[i].index);
--		set_bit(packet->item[i].index, ljca_gpio->reenable_irqs);
-+		u8 index = packet->item[i].index;
-+
-+		/* The pin index comes from the device, do not trust it */
-+		if (index >= ljca_gpio->gc.ngpio)
-+			continue;
-+
-+		generic_handle_domain_irq(ljca_gpio->gc.irq.domain, index);
-+		set_bit(index, ljca_gpio->reenable_irqs);
+ 	mutex_lock(yu_arm_gpio_lock_param.lock);
+-	gpio_generic_chip_lock(&gs->chip);
++	/*
++	 * Disable interrupts before taking the chip lock. The GPIO irq
++	 * callbacks take this lock while holding the irq descriptor lock,
++	 * and the irq handler takes the descriptor lock in hardirq context.
++	 * A plain spin_lock() here lets lockdep report an inversion, and
++	 * can deadlock if a GPIO interrupt arrives on this CPU.
++	 */
++	gpio_generic_chip_lock_irqsave(&gs->chip, *flags);
+ 
+ 	arm_gpio_lock_val = readl(yu_arm_gpio_lock_param.io);
+ 
+@@ -141,7 +149,7 @@ static int mlxbf2_gpio_lock_acquire(stru
+ 	 * When lock active bit[31] is set, ModeX is write enabled
+ 	 */
+ 	if (YU_LOCK_ACTIVE_BIT(arm_gpio_lock_val)) {
+-		gpio_generic_chip_unlock(&gs->chip);
++		gpio_generic_chip_unlock_irqrestore(&gs->chip, *flags);
+ 		mutex_unlock(yu_arm_gpio_lock_param.lock);
+ 		return -EINVAL;
  	}
+@@ -154,12 +162,13 @@ static int mlxbf2_gpio_lock_acquire(stru
+ /*
+  * Release the YU arm_gpio_lock after changing the direction mode.
+  */
+-static void mlxbf2_gpio_lock_release(struct mlxbf2_gpio_context *gs)
++static void mlxbf2_gpio_lock_release(struct mlxbf2_gpio_context *gs,
++				     unsigned long flags)
+ 	__releases(&gs->chip.lock)
+ 	__releases(yu_arm_gpio_lock_param.lock)
+ {
+ 	writel(YU_ARM_GPIO_LOCK_RELEASE, yu_arm_gpio_lock_param.io);
+-	gpio_generic_chip_unlock(&gs->chip);
++	gpio_generic_chip_unlock_irqrestore(&gs->chip, flags);
+ 	mutex_unlock(yu_arm_gpio_lock_param.lock);
+ }
  
- 	schedule_work(&ljca_gpio->work);
+@@ -185,20 +194,21 @@ static int mlxbf2_gpio_direction_input(s
+ 				       unsigned int offset)
+ {
+ 	struct mlxbf2_gpio_context *gs = gpiochip_get_data(chip);
++	unsigned long flags;
+ 	int ret;
+ 
+ 	/*
+ 	 * Although the arm_gpio_lock was set in the probe function, check again
+ 	 * if it is still enabled to be able to write to the ModeX registers.
+ 	 */
+-	ret = mlxbf2_gpio_lock_acquire(gs);
++	ret = mlxbf2_gpio_lock_acquire(gs, &flags);
+ 	if (ret < 0)
+ 		return ret;
+ 
+ 	writel(BIT(offset), gs->gpio_io + YU_GPIO_MODE0_CLEAR);
+ 	writel(BIT(offset), gs->gpio_io + YU_GPIO_MODE1_CLEAR);
+ 
+-	mlxbf2_gpio_lock_release(gs);
++	mlxbf2_gpio_lock_release(gs, flags);
+ 
+ 	return ret;
+ }
+@@ -212,6 +222,7 @@ static int mlxbf2_gpio_direction_output(
+ 					int value)
+ {
+ 	struct mlxbf2_gpio_context *gs = gpiochip_get_data(chip);
++	unsigned long flags;
+ 	int ret = 0;
+ 
+ 	/*
+@@ -219,14 +230,14 @@ static int mlxbf2_gpio_direction_output(
+ 	 * check again it is still enabled to be able to write to the
+ 	 * ModeX registers.
+ 	 */
+-	ret = mlxbf2_gpio_lock_acquire(gs);
++	ret = mlxbf2_gpio_lock_acquire(gs, &flags);
+ 	if (ret < 0)
+ 		return ret;
+ 
+ 	writel(BIT(offset), gs->gpio_io + YU_GPIO_MODE1_CLEAR);
+ 	writel(BIT(offset), gs->gpio_io + YU_GPIO_MODE0_SET);
+ 
+-	mlxbf2_gpio_lock_release(gs);
++	mlxbf2_gpio_lock_release(gs, flags);
+ 
+ 	return ret;
+ }
 
 
