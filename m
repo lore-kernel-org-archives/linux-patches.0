@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380837;
-	b=q1sMXzoimeQ3FJa6HOc1KgJD8uYuNqZYFwyXaEgL3WvWLVB6TAKnOsgfk2H54DOe6WY0
-	 StjytX4ykkwmv8xY9qbEAPQJbFWN1SEcwJTtaKb29yYWanXdT82zUxn1zsXq9LwlkLQqM
-	 GJEwx5R7Yoj8CzJmdhz7nNSHCxI3HNTN5ifSXSxe2uhE4+lAPC8fqWJprhvomJjo6dYCE
-	 +4hpbgAUDrrGBQ7Chgnq2ZY1eDLRzhKQzE18Yo/SJ9l27HK+fLz7upUes0E0trt/CQh8u
-	 nRPdtWJFnl10mBa4KK1H5ahAnvyR5rHmysiABhvQGp71/6L7nulhiqAcx/rAaSauFtQ==
+	t=1796380839;
+	b=fbDZQ6MCkBDlQhTniToCdIKgQ08lcB6aywlUDBna4j42/7Gb26oHXUxcf/scivGTdKsR
+	 3B2WF82i3Qv+5axzWQif17BRHOQ6ptF2bgS4UFfahrk7M68d5XmXPS5aMn7/Un817sH7K
+	 95YR2g26ujNZCvJaZeJZIom95eZO+J9Rdrqi0HTQRerMD3HC0ciZzuhDlyHPRHVjS5gl8
+	 Fshm8ja1M7ZTZ3Hq3b7vun6Iv27bfhFsbpx6VFt2zn861SOk+PkcR0KlaM/zf19gt1yFY
+	 62xPl9r5zSbWcOfef1kuj7/RmDSNcWmePF7n3uekTN1oKcxE6PIiRXwq11e/Ysy84kA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380837;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380839;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=MdZJGUPEK0+JtMZwdl5raJAMqzvi+ncI5EurHGkAFgA=;
-	b=Djdcsta/2KnLgru0/Gawrd7tN0Ey6z0OAbxYSdOTprbKsexEEfbiFRKQNVnzgeUHslfO
-	 AMsEAYAlh+ddMYF4hXjhLAf2UccOZ2KXlhR2PVjBSRVf1jQ75jgt7hVbLY+pM+PpFm6Yv
-	 dRkkbZCVnlW+SwBmjbIaInrHSFMvuMh1upUWi55DCKQR2E1QSztYslqHEpKKnmCp2r5+i
-	 kLfO27ccJbhm/xe7kpHhjq/5+8MK/0AeOVDSteuQ4JdfsD8TCKvYXK6iymDRXO2wqqEoG
-	 BoPdOj/ShezspgZm4Sst0/2XLCK/X2G3YBE/uuktLIWugtZND+p1NpUMrPIlFUCujaA==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=4z5VZZHfvcHd0jGOgWnPQ71ZCddJr4nEW3tW2pto/ME=;
+	b=WmrRrd7wtNTluqsPf6fDS/8veFrY2j96KWbtAtwPYDRcj1Vw2oaJgvZhOt274iVYN/He
+	 hO5LiehyTqM78bkDaIPw7Uj4/YGL1f5S1uNMb22htFdKJcNt/PZSoSlgjuAX30KncJhao
+	 JReiTxGB6rYfLSCfH0hhNf91lUlN8jwSRaiNJLueuLBqHuoAlX4GDv6RUFn8LO3Nv5Ykl
+	 2grubyAZ04jWENJwqNbFFSV3qUu8IoreTFDvi03yxRhIwcYrJHdkBdaVB9j6QPmyNg3Mc
+	 XtjIXw+OuFDi0LzfaoCrmxE7vJBXAZDBN6uUXo1uzVPAAas4O8/IB6l9LpLCkccr3lw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JP0d3WZt;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hjQzhCqr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31589606A322;
-	Fri,  4 Dec 2026 10:40:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82DE8606A322;
+	Fri,  4 Dec 2026 10:40:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JP0d3WZt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C4261F000C2;
-	Fri,  4 Dec 2026 10:40:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hjQzhCqr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E96F41F000C2;
+	Fri,  4 Dec 2026 10:40:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380837;
-	bh=MdZJGUPEK0+JtMZwdl5raJAMqzvi+ncI5EurHGkAFgA=;
+	s=korg; t=1796380839;
+	bh=4z5VZZHfvcHd0jGOgWnPQ71ZCddJr4nEW3tW2pto/ME=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JP0d3WZtVnEzhLH5l7EVfZ4ZoLs570aWJjttrIxmMZwTBI7sUHiRuI2Cb9vmBKvfV
-	 p7F3XzUcIm4/6JB6Tu5mgX626VYAQoYSVzEGB1n5Vjo0nAkCsrsONmG5oTVzBtBLqM
-	 LZfBNdBEABEu75GAJqArCkyVo7/wmz7mRzGh7x8o=
+	b=hjQzhCqrgQO3m/UilKvfvStj3+AOK1yibmo35rCGV9K9a3RnFV8CGxRa9L9fL8vkt
+	 n8vsXCrtMzWgBYmX+xErUlh7yaajfLcPmT07Jl9E+EVJ++/24Mk1hP+h8aPCmwy47Q
+	 lFSP0Gfr05QOtQOvVA1QKFDL2/8hNulNyoRxOSVE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Iago Toral Quiroga <itoral@igalia.com>,
-	=?UTF-8?q?Ma=C3=ADra=20Canal?= <mcanal@igalia.com>
-Subject: [PATCH 7.3 404/742] drm/vc4: Fix off-by-one in the shader record BO handle check
-Date: Fri,  4 Dec 2026 19:04:28 +0900
-Message-ID: <20261204100645.827105240@linuxfoundation.org>
+	Felix Kuehling <felix.kuehling@amd.com>,
+	Jesse Zhang <Jesse.Zhang@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>
+Subject: [PATCH 7.3 395/742] drm/amdkfd: dont check the HMM range when getting its pages failed
+Date: Fri,  4 Dec 2026 19:04:19 +0900
+Message-ID: <20261204100645.586341897@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -61,43 +62,59 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Maíra Canal <mcanal@igalia.com>
+From: Jesse Zhang <Jesse.Zhang@amd.com>
 
-commit 1fbbd14add401c70c178f0fa13016a3a53ef0de5 upstream.
+commit 264b67a79010cd3ffa85603d85e594867a45a01d upstream.
 
-validate_gl_shader_rec() accepts a shader BO handle equal to
-exec->bo_count, reading one entry past the end of exec->bo[] and
-using it as a GEM object.
+When allocating the PFN array fails, amdgpu_hmm_range_get_pages()
+returns -ENOMEM before setting the notifier of the range, but
+svm_range_validate_and_map() still checks the range, as it is not NULL,
+before looking at the error. On navi48, setting SVM attributes with
+failslab:
 
-Reject handles that aren't below exec->bo_count.
+  KASAN: null-ptr-deref in range [0x0000000000000050-0x0000000000000057]
+  RIP: 0010:amdgpu_hmm_range_valid+0x66/0xa0 [amdgpu]
+   svm_range_validate_and_map+0xaef/0x4e40 [amdgpu]
+   svm_range_set_attr+0x193e/0x4610 [amdgpu]
+   kfd_ioctl_svm+0x137/0x320 [amdgpu]
 
+Check the error first; it is only 0 when the pages were taken.
+
+Fixes: c0de552910bb ("drm/amdkfd: clean up the code to free hmm_range")
+Reviewed-by: Felix Kuehling <felix.kuehling@amd.com>
+Signed-off-by: Jesse Zhang <Jesse.Zhang@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit c7036242655cb2c6d14a0d04138536e1ddb5e42c)
 Cc: stable@vger.kernel.org
-Fixes: d5b1a78a772f ("drm/vc4: Add support for drawing 3D frames.")
-Reviewed-by: Iago Toral Quiroga <itoral@igalia.com>
-Link: https://patch.msgid.link/20261118-vc4-icache-workaround-v1-1-5b8adc2c84fe@igalia.com
-Signed-off-by: Maíra Canal <mcanal@igalia.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/vc4/vc4_validate.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/gpu/drm/amd/amdkfd/kfd_svm.c |    9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
---- a/drivers/gpu/drm/vc4/vc4_validate.c
-+++ b/drivers/gpu/drm/vc4/vc4_validate.c
-@@ -815,7 +815,7 @@ validate_gl_shader_rec(struct drm_device
- 	exec->shader_rec_size -= packet_size;
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
+@@ -1871,11 +1871,12 @@ static int svm_range_validate_and_map(st
  
- 	for (i = 0; i < shader_reloc_count; i++) {
--		if (src_handles[i] > exec->bo_count) {
-+		if (src_handles[i] >= exec->bo_count) {
- 			DRM_DEBUG("Shader handle %d too big\n", src_handles[i]);
- 			return -EINVAL;
+ 		svm_range_lock(prange);
+ 
+-		/* Free backing memory of hmm_range if it was initialized
+-		 * Override return value to TRY AGAIN only if prior returns
+-		 * were successful
++		/*
++		 * Retry if the pages were invalidated after they were taken.
++		 * Only check that when taking them succeeded: a range can exist
++		 * without a notifier, e.g. when allocating its PFN array failed.
+ 		 */
+-		if (range && !amdgpu_hmm_range_valid(range) && !r) {
++		if (!r && !amdgpu_hmm_range_valid(range)) {
+ 			pr_debug("hmm update the range, need validate again\n");
+ 			r = -EAGAIN;
  		}
 
 
