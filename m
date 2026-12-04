@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388670;
-	b=24tsDEi5FdNg6SIzS3F0Tt8x12N6UdhjK+jqIL9oNV/szyAJ0Dg86P42lSKkUf0aRZ2Q
-	 eXRk22YZmCN/S6yQlCiHJzvs0XFnjhS+qrLMNpDy0ql2dYsdf6SAFDZ0dBOmdE8BNW6LG
-	 5IMaQsnr/pfv8HgYQi+Y3mAMkwn6fVNvw9+flno0okcIqVgPO93cj76vLKrvCgfdOOEdI
-	 smDN0El/3MkNCJP8kPtuMPcM7uBYkAEA38f6NWEHFuHwmcCbbfxtrYKLPfCGAHamTIpkr
-	 UvGy89qnd6Jyxyd8U9qLnBlfdAHC164blgb6b208iwzqpjVTZoiHqrq+smUf/xDF+Pw==
+	t=1796388672;
+	b=33fh/NxTJD5S06CsMitScIBGyCuY/Hsl83+OOgAQMmHHNixFiH8KyC3PbAfa920LGadP
+	 2FK0AySqWuFs8S4ylhr2imqqqvZXoktHd7w+QRAalhOjO1A7dsphHI9cAK6wWxEjl9GyS
+	 rR5lP5q5bmkfopHJUu2ROm/vXzu2VBjyMDaVrbzFr/YoARpQn4UYaubQlM7sEx+maal/2
+	 vm92E19/84dBbtgPntbqsm3/CE643hUF4CNS1Vz4F4dPX0Sc/5Mxf0/g13WOEAB2Da6ZF
+	 GrWXjUb2vMvYpf3tY7AMOLCL7MfTUTF8JpWNXJWxB4OhATXc6ax4MYYJsGdHrwAo/ow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388670;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388672;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Ui+kh5O8HkAME9qQKZeinKJPQcvrsvTfBQPaQf9+ELI=;
-	b=fbmOb1NhyszKQNcWL4HZoLRpN9WV59rjTnC4kxdutPo7FuoLkQrkBcLdZ+qFOqg2yiEB
-	 7rMR37Ys/VEOJPEE1ooDoSxWQqBIuN5AOXYO8I2oL5V3ee8I9CFkbtLCCIALkjNVc2svt
-	 GoZVz8lORLmsaD2GGZHctuUWGgcn7YYeMgRhX8U5tZy3TKlsS9l6L139TUuXIAB6KxAYv
-	 MnOsM1nyNMWnDoduEHj4hCrzZ890pqD1nxQWjqPnIAvGgGADDBfoY69r/GyJ2aS/Cga7d
-	 lFYPQXWLdk+niil4NY47R5u5GOjx/uuugX0PZ6O4d7bIKP/6Gfg5J2BHpPeWQT4xojg==
+	bh=p8Xdpb7QAq2QnMkN3mpHHRggWMEuMXC1Vazu1dxaNpY=;
+	b=FBn0zbjQCB1pSHqpxAEZuuPcR0OfucONmzjWHRTakEqYhrKqZecchBPCtTS9JmGSwtX+
+	 3eSw2cmAebrbg6CNoAUoaC/CLDwDryXWFA4uNtCiMpY5YnDvPuK6XJHfV0TyGI2hGgZju
+	 tY0NaQI4SB1HtDB4FCtrM1DHLLf9CIssjNJCDq3Ay2XKfojqsuaeWo4eUnYmD01wv4AzA
+	 nUxs2cqsy86HQcoZRPkrXANDdnV0HwKNZiq3WXwSI0/Ztk8nMl9dCY/tR/Xv/z1ZZgWCL
+	 dVUhSsangNR9qRJDcqjj/I2HoKGtHwEViG+L4+lpOpxuZ1Jrm8B2f3amNbluFTD6cqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="foW/gsbX";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FGhxsQua;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AF86606A32D;
-	Fri,  4 Dec 2026 12:51:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDD03606A32C;
+	Fri,  4 Dec 2026 12:51:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=foW/gsbX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D01BD1F00936;
-	Fri,  4 Dec 2026 12:51:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FGhxsQua
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 318E31F000C2;
+	Fri,  4 Dec 2026 12:51:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388670;
-	bh=Ui+kh5O8HkAME9qQKZeinKJPQcvrsvTfBQPaQf9+ELI=;
+	s=korg; t=1796388672;
+	bh=p8Xdpb7QAq2QnMkN3mpHHRggWMEuMXC1Vazu1dxaNpY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=foW/gsbX2c/Y/XVUXp04dN/lXyb5mA7Z6n0pnbXIMkzH4Ot//5WYElMAmaQ1v5C6X
-	 iaEXI64PI8po83oPal0qGhPlmJZOzuhGEtvwbNQJOjK7gQSIG3EUjbRhje6Fjs8X1d
-	 fe7EZBw9AVuJnaE+zNE0NQkNiLEblmU+7eFCzJN0=
+	b=FGhxsQuaeYMHVLRSAeLMSPCKpn8kwyQI8ojS69WxV5haQwSYDLNH27nxNnCZsdN9J
+	 PX16l0KiSy0Q9AmsVJHj1hEfWrI6lFJtgg3sN8MMAAtP1WRusPCdXFaT6gNgjkzN2u
+	 DWtxgypW3/cqpuaOiEJveE0Yy4sdYcp0obTy/3+U=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	syzbot+1269fe6cc2016008124e@syzkaller.appspotmail.com,
-	Henry Martin <bsdhenrymartin@gmail.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Naman Gulati <namangulati@google.com>,
+	Jerome Mohm <jrmmhm.kernel@eldare.de>,
+	Stefano Garzarella <sgarzare@redhat.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0671/1059] net: wait for in-flight device unregistrations before netns dismantle
-Date: Fri,  4 Dec 2026 19:03:22 +0900
-Message-ID: <20261204100701.405024862@linuxfoundation.org>
+Subject: [PATCH 6.1 0707/1059] vsock/virtio: clear vqs[] to avoid a UAF on a failed PM restore
+Date: Fri,  4 Dec 2026 19:03:58 +0900
+Message-ID: <20261204100702.289853333@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -71,160 +69,97 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Eric Dumazet <edumazet@kernel.org>
+From: Jerome Mohm <jrmmhm.kernel@eldare.de>
 
-[ Upstream commit c164a431a646983275d0076ff5b0e4c326fbc10b ]
+[ Upstream commit 2a24ba1694f14299fbde3fa107e5d56629f2f8b6 ]
 
-A device can be unregistered by a context other than the cleanup_net()
-of its own netns, for instance a veth whose peer in another netns is
-deleted. If references on it are still held, it stays in
-netdev_wait_allrefs_any(), which rebroadcasts NETDEV_UNREGISTER every
-second.
+virtio_vsock_vqs_del() frees the virtqueues but leaves vsock->vqs[]
+pointing at them. If virtio_vsock_restore() then fails, the driver
+stays bound with a dangling vqs[], and the next freeze or unbind
+passes a freed virtqueue to virtqueue_detach_unused_buf():
 
-Meanwhile its netns can be dismantled: default_device_exit_batch()
-only takes care of devices still listed in the netns, then pernet exit
-handlers free their state, and finally struct net is freed while the
-device still points to it.
+  BUG: KASAN: slab-use-after-free in virtqueue_detach_unused_buf
+   virtio_vsock_vqs_del (net/vmw_vsock/virtio_transport.c:785)
+   virtio_vsock_remove
+  Freed by task ...:
+   vp_del_vqs
+   virtio_vsock_freeze
 
-The rebroadcasts then run notifiers against torn down pernet state, or
-freed memory. Three instances were reported so far:
+Clear vqs[] after del_vqs() and when virtio_find_vqs() fails. Return
+early from virtio_vsock_vqs_del() when vqs[] is empty: the detach
+loops would pass NULL to virtqueue_detach_unused_buf(), and a second
+del_vqs() would free virtio-mmio's IRQ again, which only WARNs in
+free_irq() ("Trying to free already-free IRQ").
 
- - netdev_genl_netdevice_event(): net->genl_sock is NULL [1]
- - nh_netdev_event(): net->nexthop.devhash is NULL [2]
- - nf_tables netdevice notifiers: use-after-free of the nftables
-   pernet storage [3]
+Found with the help of Anthropic's Claude and reproduced on virtio-pci
+and virtio-mmio by failing the restore with failslab, without other
+kernel changes; the virtio-mmio WARN was found by the netdev Sashiko
+review and reproduced with v1 of this patch. With this patch neither
+report appears on virtio-pci or virtio-mmio guests, and the vsock
+vmtest.sh single-VM tests pass. A find_vqs() failure after some
+virtqueues were set up was not exercised.
 
-but any notifier using dev_net(dev) is affected, as is
-netdev_wait_allrefs_any() itself (__rtnl_net_lock(dev_net(dev)) with
-CONFIG_DEBUG_NET_SMALL_RTNL=y).
-
-This was prevented by rtnl_lock_unregistering() until I removed it
-in commit 8a4fc54b07d7 ("net: get rid of rtnl_lock_unregistering()"),
-considering only the loopback dependency, and missing the notifiers one.
-
-Restore a per-netns counter of devices sitting in netdev_run_todo(),
-and make default_device_exit_batch() wait for it to reach zero, after
-it has unregistered all devices of the dying netns(es). At this point
-no new unregistration can be started for these netns.
-
-Unlike the old barrier, this only waits for devices of the netns being
-dismantled and runs after their own devices are gone.
-
-Tested on a KASAN kernel with a debug-only hack holding a reference
-on a veth device for 5 seconds after its unregistration: a nexthop
-on the veth in netns X, delete its peer from init_net, then delete X.
-Without this patch, the nexthop_flush_dev() null-ptr-deref from [2]
-triggers. With it, no splat; netns churn and dismantle of a netns
-whose own device is held still work.
-
-[1] https://lore.kernel.org/netdev/6adf9f64.6200f071.51519.0ed1.GAE@google.com/
-[2] https://lore.kernel.org/netdev/20261105114707.3030737-1-bsdhenrymartin@gmail.com/
-[3] https://lore.kernel.org/netdev/20261105114817.3033625-1-bsdhenrymartin@gmail.com/
-
-Fixes: 8a4fc54b07d7 ("net: get rid of rtnl_lock_unregistering()")
+Fixes: bd50c5dc182b ("vsock/virtio: add support for device suspend/resume")
 Cc: stable@vger.kernel.org
-Reported-by: syzbot+1269fe6cc2016008124e@syzkaller.appspotmail.com
-Closes: https://lore.kernel.org/netdev/6adf9f64.6200f071.51519.0ed1.GAE@google.com/
-Reported-by: Henry Martin <bsdhenrymartin@gmail.com>
-Closes: https://lore.kernel.org/netdev/20261105114707.3030737-1-bsdhenrymartin@gmail.com/
-Closes: https://lore.kernel.org/netdev/20261105114817.3033625-1-bsdhenrymartin@gmail.com/
-Signed-off-by: Eric Dumazet <edumazet@kernel.org>
-Reviewed-by: Naman Gulati <namangulati@google.com>
-Link: https://patch.msgid.link/20261105144543.1624238-1-edumazet@kernel.org
+Signed-off-by: Jerome Mohm <jrmmhm.kernel@eldare.de>
+Reviewed-by: Stefano Garzarella <sgarzare@redhat.com>
+Link: https://patch.msgid.link/20261109-vsock-restore-uaf-send-v4-1-1df8dfb5d5de@eldare.de
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ sashal: Adapted to the older per-netns dev_unreg_count and existing helpers, so no new dev_unreg_pending field is added and net_unreg_done() reuses the existing counter and wakeup. ]
+[ sashal: Adapted the virtio_find_vqs() call context, which here takes separate callbacks and names arrays instead of a vqs_info array. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/core/dev.c | 37 ++++++++++++++++++++++++++++++++++---
- 1 file changed, 34 insertions(+), 3 deletions(-)
+ net/vmw_vsock/virtio_transport.c | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
 
-diff --git a/net/core/dev.c b/net/core/dev.c
-index a06af07f9d369..e41dd9c18cc2d 100644
---- a/net/core/dev.c
-+++ b/net/core/dev.c
-@@ -9729,6 +9729,13 @@ static void net_set_todo(struct net_device *dev)
- 	atomic_inc(&dev_net(dev)->dev_unreg_count);
- }
+diff --git a/net/vmw_vsock/virtio_transport.c b/net/vmw_vsock/virtio_transport.c
+index b4b09d0b04325..433e77db6d2be 100644
+--- a/net/vmw_vsock/virtio_transport.c
++++ b/net/vmw_vsock/virtio_transport.c
+@@ -559,8 +559,10 @@ static int virtio_vsock_vqs_init(struct virtio_vsock *vsock)
  
-+/* Paired with net_set_todo(). @net must not be used after this call. */
-+static void net_unreg_done(struct net *net)
-+{
-+	if (atomic_dec_and_test(&net->dev_unreg_count))
-+		wake_up(&netdev_unregistering_wq);
-+}
-+
- static netdev_features_t netdev_sync_upper_features(struct net_device *lower,
- 	struct net_device *upper, netdev_features_t features)
- {
-@@ -10579,6 +10586,7 @@ void netdev_run_todo(void)
- 		if (unlikely(dev->reg_state != NETREG_UNREGISTERING)) {
- 			netdev_WARN(dev, "run_todo but not unregistering\n");
- 			list_del(&dev->todo_list);
-+			net_unreg_done(dev_net(dev));
- 			continue;
- 		}
- 
-@@ -10589,8 +10597,11 @@ void netdev_run_todo(void)
- 	}
- 
- 	while (!list_empty(&list)) {
-+		struct net *net;
-+
- 		dev = netdev_wait_allrefs_any(&list);
- 		list_del(&dev->todo_list);
-+		net = dev_net(dev);
- 
- 		/* paranoia */
- 		BUG_ON(netdev_refcnt_read(dev) != 1);
-@@ -10605,11 +10616,10 @@ void netdev_run_todo(void)
- 		if (dev->needs_free_netdev)
- 			free_netdev(dev);
- 
--		if (atomic_dec_and_test(&dev_net(dev)->dev_unreg_count))
--			wake_up(&netdev_unregistering_wq);
--
- 		/* Free network device */
- 		kobject_put(&dev->dev.kobj);
-+
-+		net_unreg_done(net);
- 	}
- }
- 
-@@ -11574,6 +11584,17 @@ static void __net_exit default_device_exit_net(struct net *net)
- 	}
- }
- 
-+static bool __net_exit netns_dev_unreg_pending(const struct list_head *net_list)
-+{
-+	struct net *net;
-+
-+	list_for_each_entry(net, net_list, exit_list) {
-+		if (atomic_read(&net->dev_unreg_count))
-+			return true;
+ 	ret = virtio_find_vqs(vdev, VSOCK_VQ_MAX, vsock->vqs, callbacks, names,
+ 			      NULL);
+-	if (ret < 0)
++	if (ret < 0) {
++		memset(vsock->vqs, 0, sizeof(vsock->vqs));
+ 		return ret;
 +	}
-+	return false;
-+}
+ 
+ 	virtio_vsock_update_guest_cid(vsock);
+ 
+@@ -621,11 +623,19 @@ static void virtio_vsock_vqs_del(struct virtio_vsock *vsock)
+ 	vsock->event_run = false;
+ 	mutex_unlock(&vsock->event_lock);
+ 
++	virtio_vsock_skb_queue_purge(&vsock->send_pkt_queue);
 +
- static void __net_exit default_device_exit_batch(struct list_head *net_list)
- {
- 	/* At exit all network devices most be removed from a network
-@@ -11601,6 +11622,16 @@ static void __net_exit default_device_exit_batch(struct list_head *net_list)
- 	}
- 	unregister_netdevice_many(&dev_kill_list);
- 	rtnl_unlock();
-+
-+	/* Devices of these netns unregistered from another context
-+	 * (e.g. a veth whose peer was deleted) can still be waiting
-+	 * in netdev_run_todo() for their last references, while
-+	 * NETDEV_UNREGISTER is rebroadcast for them. Wait for them
-+	 * before pernet exit handlers tear down the state used by
-+	 * netdevice notifiers, and before the netns is freed.
-+	 * No new unregistration can start: all devices are unlisted.
+ 	/* Flush all device writes and interrupts, device will not use any
+ 	 * more buffers.
+ 	 */
+ 	virtio_reset_device(vdev);
+ 
++	/* After a failed restore no virtqueues are live, and a second
++	 * del_vqs() would free virtio-mmio's IRQ again (a WARN in free_irq()).
 +	 */
-+	wait_event(netdev_unregistering_wq, !netns_dev_unreg_pending(net_list));
++	if (!vsock->vqs[VSOCK_VQ_RX])
++		return;
++
+ 	mutex_lock(&vsock->rx_lock);
+ 	while ((skb = virtqueue_detach_unused_buf(vsock->vqs[VSOCK_VQ_RX])))
+ 		kfree_skb(skb);
+@@ -636,10 +646,10 @@ static void virtio_vsock_vqs_del(struct virtio_vsock *vsock)
+ 		kfree_skb(skb);
+ 	mutex_unlock(&vsock->tx_lock);
+ 
+-	virtio_vsock_skb_queue_purge(&vsock->send_pkt_queue);
+-
+ 	/* Delete virtqueues and flush outstanding callbacks if any */
+ 	vdev->config->del_vqs(vdev);
++
++	memset(vsock->vqs, 0, sizeof(vsock->vqs));
  }
  
- static struct pernet_operations __net_initdata default_device_ops = {
+ static int virtio_vsock_probe(struct virtio_device *vdev)
 -- 
 2.53.0
 
