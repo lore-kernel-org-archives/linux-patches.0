@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379679;
-	b=hshkOJyB/tzklY/7vPUNO+tqRaja75QIbP1UxW981axZ+obcNtGRMzwetzNC4s+ica3+
-	 uWYZ6KsSS1cFpQgwkcrZcbfjwcPrUM997XPwiAUl/euSrQ7NN6QZZby+9ARPFTmZ+fLQl
-	 nW7caKp6MCEnF2MqZepU9jHGI8JuDVY8Ekb7S9jxHgyj3o5WH5w2CyflyGkYn3nft1M2f
-	 q+A4D+V1A9Fa50wbQ3BgtmK7ifhzJo8s7GaFD73+g+XODAjzU8GWz/aX1tDCziEJQKIbg
-	 Me7zFs2wQUADK/RMEjg3RLQ9JDhk9eP3W7/e60kGmGN2weDkbz55BTQBnpFgRi/VqJw==
+	t=1796379681;
+	b=gYJCHaGrIqmZnWKJqgm453yM1NphK9Ep0I2QwffYEAor6/jPxmGM+1if1p6nkRGPfZX5
+	 FkACb7vfebxVlwziIeaJj6eer3CQRjefpahs/QES/sFEsZVQK9k3eSzAdWDBor1CGCvkZ
+	 wkt2gVNLZ6vE0G6HcZwjwq1Knu3+VrNhN70YjEEG/2ngWxIzAr3VSLlhXXI1MHTcQiofp
+	 Fu5PcEfnFsGP+pptTy3BOFPU9la7zmu3Q9rLv47oCwk2/zFPw0i5iBIBG+b9V2PBepCqE
+	 zkt7b5bnvFfAaN1Xbz1fg8XIWDLM5NwTMXS+pE+X54IaYNI1VdOjl1McVoQ8fyLSVHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379679;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379681;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=BNPpiNk7LQQQGbf2gbKP5oZ8P9ziWxkFmFmZ7KmaYbs=;
-	b=HgMp4oY2qTicI2ITXgzCu66J9ShISsP5ykmddzm0vQA/oo78L+r5PoxHoLqNB5CLZXlY
-	 d5h35Xx/5dR8j1w3zeE9GX0zJwD0rK92V6Vniau0IZ3FFAVxFu/EXSNVQw5hEMHfsktNy
-	 wUmj/Smxau+XfBPo6xxOv05e8CtgGaff+7Ams9cPZn+VaEpzns9ADYjsMMpffIk/sucF+
-	 FcM3sx3zts23S8eQr1Y20LfhJpPIwoK7Q2e1J7XvK35M/HSjLg7zZJTa4TXL9s7Zbqhib
-	 6pOQJzGqFlcsInHMYQ/GCf/KYoI32yi0PE0+WSPrC39wLQEVZQetr9mvaA/4gQlud1A==
+	bh=7FtDAg/tHgcMxQs5/5unwJXktqqCz/wMseNK5+QFXNA=;
+	b=Nw/h1Kysh06zsM/hv99IUJ67NdymKII7+fAlv0lnSFsZhy1gpVyphn52lmfQdE5UxjNF
+	 1Ebc4xJxnZ0PTDt68ndXz7xIPxmEeUIoDUkKydDDVkaoEDoLABvn9PIpBN/7kwFLbJj4u
+	 ZJMs+8hkSk7yBbw7pSVYPzxidoPoIt79s8zRaSKVeUV/Ob8DEJbBpUSBEM3vasWDw2xVn
+	 phP5hZIZlK4nXyvowjf4evkrwyZ+HizBWuW4qsIJbMT6MjHvBh92vBi0PXo5MQ0G1s6C6
+	 TpoF6OijqmoVPBFe1EOMgMkP0l7z5WmrXTvbzaKBsSakIbhxZ4MMfWFvk4IsOZHZcdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VvCgNCdL;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="cAnbaR/S";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79D2A606A32F;
-	Fri,  4 Dec 2026 10:21:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A2C7606A32C;
+	Fri,  4 Dec 2026 10:21:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VvCgNCdL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A88B91F000CE;
-	Fri,  4 Dec 2026 10:21:18 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cAnbaR/S
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CEF971F000C2;
+	Fri,  4 Dec 2026 10:21:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379679;
-	bh=BNPpiNk7LQQQGbf2gbKP5oZ8P9ziWxkFmFmZ7KmaYbs=;
+	s=korg; t=1796379681;
+	bh=7FtDAg/tHgcMxQs5/5unwJXktqqCz/wMseNK5+QFXNA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VvCgNCdLz2lkL+qfbUnfMagNhOrH44EgqVKJPYuzInHK8bFcBxSMhbHc23qkf/vao
-	 yz0jqKI8A4qWLGthQiWsZdWjNPMZSa4WmcQhvxS0UEWtf0zdOx59YybLUl/z9Ct+yn
-	 pEzUsMSZJkeZlG1Gsa4vixCmqR1MI7iy51b6hC4M=
+	b=cAnbaR/SbXJjBn5CF99MqF4QPHG1wK2UbWVlrwn/ZK/fmebH+UWpVT2CNmX1p7baZ
+	 /+nmkUs5RWRZ9ydgL+zF/c3CYiUsomn+4fwvfLp8EyVzzcPu1gqHQmmAtsul9Nl24T
+	 SRYr045tp9eE8msptSNfPvWdJpIr3In2knBDizWA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Hongjian Dai <daihongjian@kylinsec.com.cn>,
-	Mark Brown <broonie@kernel.org>,
+	Qu Wenruo <wqu@suse.com>,
+	Filipe Manana <fdmanana@suse.com>,
+	David Sterba <dsterba@suse.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0045/1059] spi: pic32-sqi: fail transfer when the BD ring is exhausted
-Date: Fri,  4 Dec 2026 18:52:56 +0900
-Message-ID: <20261204100645.224717885@linuxfoundation.org>
+Subject: [PATCH 6.1 0036/1059] btrfs: scrub: fix lost wakeup and hang when cancelling a scrub that is finishing
+Date: Fri,  4 Dec 2026 18:52:47 +0900
+Message-ID: <20261204100644.979745336@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,54 +69,55 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Hongjian Dai <daihongjian@kylinsec.com.cn>
+From: Filipe Manana <fdmanana@suse.com>
 
-[ Upstream commit 2066970324a1439e5a2e08c4599098367f8f82cc ]
+[ Upstream commit bda65e5115fe66ee0d8cf4ade11807f9fca4f0e1 ]
 
-pic32_sqi_one_transfer() silently stopped programming buffer descriptors
-when ring_desc_get() returned NULL and still returned success. The caller
-then marked the last programmed descriptor as the end of the list and
-started the DMA engine, so the hardware transferred only a prefix of the
-requested data while the message completed with status 0.
+When scrub finishes, it does a wakeup on the fs_info->scrub_pause_wait
+wait queue and then sets dev->scrub_sctx to NULL. On the other hand the
+scrub cancel code (btrfs_scrub_cancel_dev()) waits on that wait queue
+for dev->scrub_sctx to be NULL. So this means if btrfs_scrub_cancel_dev()
+is called right when scrub is finishing and sees the wakeup before the
+NULL is assigned to dev->scrub_sctx by btrfs_scrub_dev(), it hangs.
 
-The ring holds PESQI_BD_COUNT (256) descriptors of at most
-PESQI_BD_BUF_LEN_MAX (256) bytes each, so messages larger than 64 KiB (or
-with enough SG entries) can exhaust it. Since the driver sets no
-max_message_size/max_transfer_size, the SPI core does not prevent this.
+Fix this by doing the wakeup in btrfs_scrub_dev() after setting
+dev->scrub_sctx to NULL.
 
-Return -ENOMEM instead, and set msg->status so the failure reaches the
-caller rather than being silently truncated.
-
-Fixes: 3270ac230f66 ("spi: pic32-sqi: add SPI driver for PIC32 SQI controller.")
-Signed-off-by: Hongjian Dai <daihongjian@kylinsec.com.cn>
-Link: https://patch.msgid.link/F5276982A630220B+20261017075545.95854-1-daihongjian@kylinsec.com.cn
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Fixes: a2de733c78fa ("btrfs: scrub")
+Reviewed-by: Qu Wenruo <wqu@suse.com>
+Signed-off-by: Filipe Manana <fdmanana@suse.com>
+Signed-off-by: David Sterba <dsterba@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/spi/spi-pic32-sqi.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ fs/btrfs/scrub.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/spi/spi-pic32-sqi.c b/drivers/spi/spi-pic32-sqi.c
-index 5035b82d528c4..08b4c8bb200cc 100644
---- a/drivers/spi/spi-pic32-sqi.c
-+++ b/drivers/spi/spi-pic32-sqi.c
-@@ -297,7 +297,7 @@ static int pic32_sqi_one_transfer(struct pic32_sqi *sqi,
- 		/* get ring descriptor */
- 		rdesc = ring_desc_get(sqi);
- 		if (!rdesc)
--			break;
-+			return -ENOMEM;
+diff --git a/fs/btrfs/scrub.c b/fs/btrfs/scrub.c
+index d06b26e1dbea7..77569b363a3e7 100644
+--- a/fs/btrfs/scrub.c
++++ b/fs/btrfs/scrub.c
+@@ -4424,7 +4424,6 @@ int btrfs_scrub_dev(struct btrfs_fs_info *fs_info, u64 devid, u64 start,
  
- 		bd = rdesc->bd;
+ 	wait_event(sctx->list_wait, atomic_read(&sctx->bios_in_flight) == 0);
+ 	atomic_dec(&fs_info->scrubs_running);
+-	wake_up(&fs_info->scrub_pause_wait);
  
-@@ -387,6 +387,7 @@ static int pic32_sqi_one_message(struct spi_master *master,
- 		ret = pic32_sqi_one_transfer(sqi, msg, xfer);
- 		if (ret) {
- 			dev_err(&spi->dev, "xfer %p err\n", xfer);
-+			msg->status = ret;
- 			goto xfer_out;
- 		}
- 	}
+ 	wait_event(sctx->list_wait, atomic_read(&sctx->workers_pending) == 0);
+ 
+@@ -4439,6 +4438,13 @@ int btrfs_scrub_dev(struct btrfs_fs_info *fs_info, u64 devid, u64 start,
+ 	dev->scrub_ctx = NULL;
+ 	mutex_unlock(&fs_info->scrub_lock);
+ 
++	/*
++	 * We have set dev->scrub_ctx to NULL, now do the wakeup as a concurrent
++	 * scrub cancel (btrfs_scrub_cancel_dev()) waits for dev->scrub_ctx to
++	 * be set to NULL.
++	 */
++	wake_up(&fs_info->scrub_pause_wait);
++
+ 	scrub_workers_put(fs_info);
+ 	scrub_put_ctx(sctx);
+ 
 -- 
 2.53.0
 
