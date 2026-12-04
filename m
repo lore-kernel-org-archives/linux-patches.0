@@ -1,53 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383400;
-	b=sos1chNyQh5pKZ9DGjuB2NB5iA3aJhQ/yezvu4DNRjD/xDYltOxdQh8VNfUC9CTDg56g
-	 9sUVW3MCYxtfx+zTUKoi6fA/jMlnK30m6osxi1XlY6kE4ZhSoLBSdgS65VBZHrE651tYe
-	 JW9xfZAVtV+s+oI1zX1z42EpW/rEzg399PoiRXFqIxuO+T6/I/SMV7ym7hEIR/aXzlh8o
-	 efoyOV1VdedGmBZouqywM5YBpPCq3VnL2GgJ3M2rvpX7AWjWbe7QPkUsb4cl/J9YORE4k
-	 OQ5Zrhqui1yGb7M6XtIdtKZXMJwXhrX+tq2eO/ZtxcUk0Mc0NiN6hHiolkahuv/U3IQ==
+	t=1796383402;
+	b=D0wv9AAs6zjq1bDqGRwC42NOSXdBZw09UIl1vfl66e4swfcZWUwbHFdoJKzsEod5zlSi
+	 Jy95Npt9EWKJ6g08XK/vefIop9pm82AdEo1pRY5YclGnrcasLZGPq5iN2eUuHu1JDsYti
+	 OMvNZJbQIuuqS92Of1Sa03Z3/3Xm7IMpvxthiC3uy1oEVeUp6OaJvhngbmV4k9DgaANJK
+	 jSglFCNdMJa2mrEfJSVMYfDgkshnC/n70BE8Xg5MX/fHad25nFi8im4xPxUl3v0BmpDpS
+	 XL2O1oBTWBRjivSZMG5ZMOk1EpK37cOE8t1ga9YliQb0ItOTlBrnoVAhxPlTRnHJtsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383400;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383402;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=XNK3PaY14tJkByyB4Uroy4g4W0EJgDiPjQFaJGIaj3o=;
-	b=A7Edevaobyfpo+KiRpDrYQUir+LM5po1dCsAfw8LOaA0CTYGNt8LY00mm+7Mt6az5Gn1
-	 4pgN65NV23gI/j3rZ4AZqTr2e2MIPotGPmY6/gZcxn6eGSVhFGfY77xGUJXrVrshrNqih
-	 gTJRun/AkQl1TymZV2p7+W8m4sl9fbuIQeU0xDvLBNAuK1fTzsR1jcKp4+ETOp4DNtKP8
-	 sWognWGzZ34xwIiMXarDIdKJVu78xNdF550bTRoCzM1/w91ZtDKO1bakyhBDqOtnFnXLD
-	 a/1XtnLYjlyjnZWwfw+WTbydDxl2t0CD/dTMOgq75cvRlNujJatpwFPQCxARUpMVzVQ==
+	bh=xhniyU6tRSXTm/zKCyjyHfzPKk5toHM3oCmb/yr+Za8=;
+	b=lWrXoiU0KWWYzrb800YqcP+CLJIJ/JOhEDWgSbFGE//6c0qwxYACojdTFp8juNrDsJAE
+	 Q8dCiQslta3FuOnNisIGeBysZOSbwGrE9fZCCFw2+eTsvh10Pyn9BR+nRI4+4rNAtX72z
+	 hQBFT9pAsiTPAtUh58K9FjsjbX6bjK3dtFwh8Jp79CZtRixTEWWdnBiqQ5Sk5pD1ZvfYU
+	 xnntv3bcjjUvm2nWPF1+c3JARU28YFZGn52FZGLKzWQ74I346YZVlmjJ2TKSscv/y/Fvx
+	 eUlSzWhxMeROoSLOPw+AdOY4fyHQNylKTlYIzDCwifxBB+YglEjNkJO2SIr58fzSOZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ux83y4+x;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UE9w6KEq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B44A606A32F;
-	Fri,  4 Dec 2026 11:23:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD3F3606A322;
+	Fri,  4 Dec 2026 11:23:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ux83y4+x
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07D8B1F000C2;
-	Fri,  4 Dec 2026 11:23:19 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UE9w6KEq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57C1D1F000C2;
+	Fri,  4 Dec 2026 11:23:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383400;
-	bh=XNK3PaY14tJkByyB4Uroy4g4W0EJgDiPjQFaJGIaj3o=;
+	s=korg; t=1796383402;
+	bh=xhniyU6tRSXTm/zKCyjyHfzPKk5toHM3oCmb/yr+Za8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Ux83y4+xcKKzeHVE5/MeYFWT6auaRuyJP6OVpx8LFJOwsAFv+t4FlHowzyNnYlppR
-	 OI5Yv2+EzOxw6DdhTzvY1omzZFtKWTrwkMylc45MitDFSbm/bCkXmHDSDqxd6BTZS+
-	 dg8Z1G+/Y2eL18hrkp6PKo434uQL+lLpTA72Xgr0=
+	b=UE9w6KEqi8ycieTFW+mWbKa5XmvfgCc/lx+Qabb1KhsI3ZSeteCrb7EQOswT5IZET
+	 KGoDYzVHMq8kE3/Qwwif2V1xGCKDnP/FEvlPzD60FnDXDrYWiB+Imm/0d3BPavJvNT
+	 hLVi6ThyYqYZqxCWyhJvGwC/+sbiPasrSboKcWzM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	SeungUk Nam <tmddnr49449@gmail.com>,
+	Zhang Shurong <zhang_shurong@foxmail.com>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
 	Frank Li <Frank.Li@nxp.com>,
+	Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>,
+	Wolfram Sang <wsa+renesas@sang-engineering.com>,
 	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 210/555] dmaengine: idxd: Free the minor number when cdev setup fails
-Date: Fri,  4 Dec 2026 19:04:13 +0900
-Message-ID: <20261204100616.668249738@linuxfoundation.org>
+Subject: [PATCH 6.12 211/555] dmaengine: rcar-dmac: Fix PM usage counter imbalance
+Date: Fri,  4 Dec 2026 19:04:14 +0900
+Message-ID: <20261204100616.767992242@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -69,42 +72,41 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: SeungUk Nam <tmddnr49449@gmail.com>
+From: Zhang Shurong <zhang_shurong@foxmail.com>
 
-[ Upstream commit 56cbd7f69ce6037738410a5c50efb7cacf52b0ae ]
+[ Upstream commit d3c108c095712a3b7eab292ef7ea9a57ff5cd5d7 ]
 
-idxd_wq_add_cdev() allocates a minor number from cdev_ctx->minor_ida for
-the new struct idxd_cdev. When dev_set_name() or cdev_device_add()
-fails, the error path calls put_device(), and the release callback
-idxd_cdev_dev_release() only frees idxd_cdev, so the minor number is
-never returned to the ida. Leaked numbers accumulate across bind/unbind
-cycles, up to MINORMASK, for as long as the module stays loaded.
+pm_runtime_get_sync will increment pm usage counter even it failed.
+Forgetting to putting operation will result in reference leak here. We
+fix it by replacing it with pm_runtime_resume_and_get to keep usage
+counter balanced.
 
-Free the minor number before put_device() drops the last reference on
-that path.
-
-Fixes: c311f5e92484 ("dmaengine: idxd: Fix freeing the allocated ida too late")
-Signed-off-by: SeungUk Nam <tmddnr49449@gmail.com>
+Fixes: 87244fe5abdf ("dmaengine: rcar-dmac: Add Renesas R-Car Gen2 DMA Controller (DMAC) driver")
+Signed-off-by: Zhang Shurong <zhang_shurong@foxmail.com>
+Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
 Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Link: https://patch.msgid.link/20260910074832.15729-1-tmddnr49449@gmail.com
+Reviewed-by: Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>
+Signed-off-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
+Link: https://patch.msgid.link/20261012123020.11320-6-wsa+renesas@sang-engineering.com
 Signed-off-by: Vinod Koul <vkoul@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/dma/idxd/cdev.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/dma/sh/rcar-dmac.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/dma/idxd/cdev.c b/drivers/dma/idxd/cdev.c
-index 14b322ac6e6c6..1cd4afbdc8c68 100644
---- a/drivers/dma/idxd/cdev.c
-+++ b/drivers/dma/idxd/cdev.c
-@@ -576,6 +576,7 @@ int idxd_wq_add_cdev(struct idxd_wq *wq)
- 	return 0;
+diff --git a/drivers/dma/sh/rcar-dmac.c b/drivers/dma/sh/rcar-dmac.c
+index 1094a2f821649..5388115e8f52f 100644
+--- a/drivers/dma/sh/rcar-dmac.c
++++ b/drivers/dma/sh/rcar-dmac.c
+@@ -1068,7 +1068,7 @@ static int rcar_dmac_alloc_chan_resources(struct dma_chan *chan)
+ 	if (ret < 0)
+ 		return -ENOMEM;
  
-  err:
-+	ida_free(&cdev_ctx->minor_ida, minor);
- 	put_device(dev);
- 	wq->idxd_cdev = NULL;
- 	return rc;
+-	return pm_runtime_get_sync(chan->device->dev);
++	return pm_runtime_resume_and_get(chan->device->dev);
+ }
+ 
+ static void rcar_dmac_free_chan_resources(struct dma_chan *chan)
 -- 
 2.53.0
 
