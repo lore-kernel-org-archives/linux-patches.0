@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385419;
-	b=z031WV9567LSAM+SztJ2ZLeH+jGkXqMzMoq3s1LFIjhkDKghnR6xaM4CjegQM78v/T2R
-	 Gis9LRT/CQAcRZNmb0ppSfTqM6cTjqB+SvL+0O7JLVUkMOn4l1XkcFZqEw6mSZkABJpr0
-	 mRYjszHVX+uFDybmKgR9PpbU/jOBbHSmsWQwiPXeVEaE7oGBnNVgD+cgFMyzAUQx7gfKD
-	 H8WJNtJC2Zi4KCBro3/5wcAK+8chKSM3xuaIydqMp4+MC3ONv4uCIsygRaX5dcfUY8/re
-	 1YywdwPGpbdUxZE3JnGD1dp8GuObBXGaATlj8O/QctNBwfF6FGcAzOoMpilPYlfyU6g==
+	t=1796385421;
+	b=C/E5zNz84/h95+8DyDbDLh+C6yyC85JY7j9qDtd4srD7r4tCnOklENOGp8T+8CDZwaLF
+	 SVJvEiD0Xn8SgQ4Zz8jDrEnTIBo4pRtUtcZRUR4Zm7wEjzktt4N5nV0q+/B0iYWmyCyFF
+	 zuoePcD11QzjMAC/0xphrKnhpZsKp4Q1cm5Ew7LT7cd8t3xcPSAHecltAvk0LJGFNoROB
+	 WZ6xRyX3cu1U6bp53gMFzl9W++XHg+86yG/LZIYnp9qJWrHaswr17zzbzPqtU1BtCc2t1
+	 8KSp50Yuzmfc2fjVcf/0lQcf/hqsXeGOlaUGhoT9DF9OZf+fw0aShLG7moHmzWF4Eyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385419;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385421;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=fRT/zyq6/6wgOfDT1oCzx7LKgvUnNZG0AcajeFRTwu0=;
-	b=rje2HfWdC1dNbzmmPilKNEdjaA0qM1zQUpSA30GZV5XVDxKCOTWvMgTBeoJIYfNNMvu6
-	 +JnN26MN6lL/pHH0Zy9T2pIUtTzrDWEw6VH1XyhNR1akFaXkWfbgFPWHE41cfKCHXl7sr
-	 wskmvNhqtQeZWIIox0ezTvQV3ts+81sgdjth414ZUc88Pqm8I0HLopq3N8UUGZyR0+Gbn
-	 TJ9WV5eHQpZhIaihW973CHARhel4h7XwFu7bynJJYPRShpHjaXxCF+IUhyYXC0mZfKtKl
-	 CsV4n88v3kB5sm0dWkxv1ly6vtvBcu+xzM62WhjDH9UWzxEpiOPrgmA7z4i5H/nHVAg==
+	bh=uGapT+zgJ8eLBD1N+x+PxbRpo1g+C8U9PfSbwhotilI=;
+	b=EJRIFZ2Br0jtZWk6czpGQn6uMI35chC89UszpWO+wDf9a1fkz5QmAHD7kgIoaLMprPuV
+	 0Y/j8edOhkYSAdJU3Dbp7NpXvOY4AEfsts0DMEm1f52yZTUEqUxm5rN1e2l/bhyVjvk9G
+	 Za50GwReFMHG+lhLJV9iQ07JqDVK4w57icWP2abbDnvAABpNisM2UM2xBuDLyJ6fcByvt
+	 bRbP1OgyzIy9SqROwxBmR4wPqdFHJlYsdTFGXfpXGR53WjFRyO3NTr8SnEg7W9vJlKaeX
+	 ojlgd77kJoy+9ZFu8IxX/r3UA9yqO6tjy5dsilpzY6qTKsV2RDCwldbH0Pj2TK1/abQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qyEFmnrf;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BZhtiD19;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8C1D606A322;
-	Fri,  4 Dec 2026 11:56:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37332606A32C;
+	Fri,  4 Dec 2026 11:57:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qyEFmnrf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 05D571F00897;
-	Fri,  4 Dec 2026 11:56:57 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BZhtiD19
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9BE061F00897;
+	Fri,  4 Dec 2026 11:57:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385418;
-	bh=fRT/zyq6/6wgOfDT1oCzx7LKgvUnNZG0AcajeFRTwu0=;
+	s=korg; t=1796385421;
+	bh=uGapT+zgJ8eLBD1N+x+PxbRpo1g+C8U9PfSbwhotilI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=qyEFmnrfpw4E0Ota4xbb5x+bP/SpNgeqY6FD12GPhZxfcJkzph4GYhwP8GjyDgtWQ
-	 1yEZTIzBb7BVascy6pAHu6BRKGLAVlvzzY4wuzldYZ0INpF6wFAVIR87+t4np/2pUe
-	 pLMB3B41iwnmMcvKawEgR+xgRP1L/RNOSD7vEJ4Y=
+	b=BZhtiD192HJnIhK/SgBxYid/VQmwAUG9ZoD/BfnmvuCCRtkPjyXERunBo5Kl675S8
+	 HnBm8GdePNW10GfFCjeqce8MRYEohKzcsMqybj4GbC1bPoNh8YKrJ+ZJjMD6y+VjDf
+	 BCJf1HBH1AwImDDKujhXH9EzYDY0LtlsDRVwaefA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kyle Zeng <kylebot@openai.com>,
-	Jan Kara <jack@suse.cz>,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>
-Subject: [PATCH 6.6 0498/1167] aio: dont let exit_aio() return before complete() is done
-Date: Fri,  4 Dec 2026 18:58:45 +0900
-Message-ID: <20261204100715.037820084@linuxfoundation.org>
+	Li RongQing <lirongqing@baidu.com>,
+	Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
+Subject: [PATCH 6.6 0543/1167] cpufreq: acpi-cpufreq: fix P-state index mismatch in extract_io()
+Date: Fri,  4 Dec 2026 18:59:30 +0900
+Message-ID: <20261204100716.200398564@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,65 +68,75 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Christian Brauner <brauner@kernel.org>
+From: Li RongQing <lirongqing@baidu.com>
 
-commit ac4b449b39e605123c12ea10042cafc9b6f39603 upstream.
+commit 6bc092a0fc4d331a4adbbb664078af149c580834 upstream.
 
-exit_aio() kills all contexts in one go and waits for them with a
-single on-stack struct ctx_rq_wait. The count starts at table->nr, each
-killed context drops one count in free_ioctx_reqs() and exit_aio()
-subtracts the empty slots afterwards. Whoever drops the last count
-either calls complete() or, if it is exit_aio(), skips the wait.
+When policy->freq_table is built in acpi_cpufreq_cpu_init(), entries
+that are not lower in frequency than the previous one are skipped.
+For each remaining entry, freq_table[].driver_data stores the
+original ACPI P-state index, so the index space of freq_table no
+longer matches perf->states[].
 
-With a full table skipped is zero and atomic_sub_and_test(0, ...) only
-tells us whether the count already hit zero. free_ioctx_reqs() runs from
-the percpu_ref RCU callback, so if exit_aio() is off the CPU long enough
-the last callback can have done its atomic_dec_and_test() but not yet
-called complete():
+extract_io() currently walks perf->states[] with index i and uses the
+same i to index policy->freq_table[i]. When duplicate frequencies
+exist, this can associate a P-state status with the frequency of a
+different P-state. It can also access an invalid or sentinel entry in
+freq_table when the number of entries in perf->states[] is greater than
+the number of entries remaining in the frequency table.
 
-    free_ioctx_reqs()                    exit_aio()
-    atomic_dec_and_test() // 1 -> 0
-                                         atomic_sub_and_test(0) // true
-                                         kfree(table)
-                                         return
-    complete(&wait.comp)
+extract_io() is used on ACPI_ADR_SPACE_SYSTEM_IO platforms by the
+frequency verification path, which is enabled by the
+acpi_pstate_strict module parameter. With the mismatched lookup,
+check_freqs() can fail to match the frequency of the P-state that
+drv_write() has already programmed. It then sleeps through all 100
+iterations - at least ~1 ms of usleep_range() plus 100 cross-CPU
+calls and I/O port reads, all with policy->rwsem held, and
+.target_index() returns -EAGAIN, leaving perf->state at its previous
+value while the hardware is running at the newly requested P-state.
 
-complete() then locks and writes a completion on a stack frame that is
-gone. So hold an extra count for exit_aio() itself. Then the last count
-is always dropped by exit_aio() after it waited, or by a callback while
-exit_aio() waits for it. An unprivileged user gets there with four
-io_setup() calls and an exit without io_destroy().
+The cpufreq core consequently keeps policy->cur at the old frequency.
+Since __cpufreq_driver_target() returns early when the requested
+frequency equals policy->cur, the driver is not called again for that
+frequency and the control register is not rewritten. The hardware can
+therefore remain at a frequency that differs from the frequency known
+to the cpufreq core.
 
-Reported-by: Kyle Zeng <kylebot@openai.com>
-Fixes: dc48e56d7616 ("aio: fix serial draining in exit_aio()")
-Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/20261030-work-aio-exit_aio-v1-1-83942022a4c4@kernel.org
-Reviewed-by: Jan Kara <jack@suse.cz>
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Fix this by iterating over policy->freq_table and using
+pos->driver_data as the original ACPI P-state index when accessing
+perf->states[], as extract_msr() already does.
+
+Fixes: fe27cb358835 ("[CPUFREQ][2/8] acpi: reorganize code to make MSR support addition easier")
+Signed-off-by: Li RongQing <lirongqing@baidu.com>
+Reviewed-by: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
+Cc: All applicable <stable@vger.kernel.org>
+Link: https://patch.msgid.link/20260910111329.2220-2-lirongqing@baidu.com
+Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/aio.c |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/cpufreq/acpi-cpufreq.c |    9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
---- a/fs/aio.c
-+++ b/fs/aio.c
-@@ -917,7 +917,7 @@ void exit_aio(struct mm_struct *mm)
- 	if (!table)
- 		return;
+--- a/drivers/cpufreq/acpi-cpufreq.c
++++ b/drivers/cpufreq/acpi-cpufreq.c
+@@ -202,14 +202,13 @@ static unsigned extract_io(struct cpufre
+ {
+ 	struct acpi_cpufreq_data *data = policy->driver_data;
+ 	struct acpi_processor_performance *perf;
+-	int i;
++	struct cpufreq_frequency_table *pos;
  
--	atomic_set(&wait.count, table->nr);
-+	atomic_set(&wait.count, table->nr + 1);
- 	init_completion(&wait.comp);
+ 	perf = to_perf_data(data);
  
- 	skipped = 0;
-@@ -941,7 +941,7 @@ void exit_aio(struct mm_struct *mm)
- 		kill_ioctx(mm, ctx, &wait);
- 	}
+-	for (i = 0; i < perf->state_count; i++) {
+-		if (value == perf->states[i].status)
+-			return policy->freq_table[i].frequency;
+-	}
++	cpufreq_for_each_entry(pos, policy->freq_table)
++		if (value == perf->states[pos->driver_data].status)
++			return pos->frequency;
+ 	return 0;
+ }
  
--	if (!atomic_sub_and_test(skipped, &wait.count)) {
-+	if (!atomic_sub_and_test(skipped + 1, &wait.count)) {
- 		/* Wait until all IO for the context are done. */
- 		wait_for_completion(&wait.comp);
- 	}
 
 
