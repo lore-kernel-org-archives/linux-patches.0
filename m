@@ -1,55 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380645;
-	b=wz7F9QML+6MTr34yzuhvqRWO107/4W9fxE4pTijlNZUB3JzSZfM+jMz7U2DwpXGyI4hY
-	 BiZz7FKcPzYHXSh2GNMYsBtbuk+J2nC3vw7eTDsauFdSWYWYZPE+/WlKlDwowsbAMm7x1
-	 WIZxY+nymZc86Zu5TqvVIzF5dMg6I0oCfbDBybmEmvGSaijMX78H2TLZI0661+8bMfF/p
-	 LUy2LoXnXyUUHXHewN8nZsgkIchWqOOX/4UmvQF1O05rDHucfYiiWRkdxel9BFiDU56J+
-	 ETUPjl/vH7IczgHIYco+d6NdCNy+dl4qJAmdfZEtJH4wwLL9n10ZdQ3Gdpqgg44xWnw==
+	t=1796380647;
+	b=iZntfEm0y8L/4KRIwtihHma2CmraqafDgdhDEikHR1/HjDflBidzTKSANWXrGRSTB9DA
+	 XvsSjYHjsuAjEwp7BsvkaOrD5bORQw/VOprmC5A9DBstcjAXb0DQgjNpq7dpxAck+dA04
+	 lc0Ig4s0MzfV3H271NZJzgLiNDx99+gohhKf2yNEX7yIpbfYS/xzCf9qsykU4zr5bwREF
+	 O8NYMzXHWcOBBY1oH3nNMigjiT34nrpKd/hjNxpaP3xTcdUbkkXPGsibzRFssSf37Kdmq
+	 yBAAhl2peste20ju4K5NBSricjlWkPzd3sA3ELWNI86T2kgqH6Hn9ndBYLcxSGiZ9fQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380645;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380647;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=UWlAu4akUEiURyemwBWeWUUAABTVdYMSqvhUeMrxY3A=;
-	b=4B2AH4dBSB8p/vs7BT4hCEAtWnKUHJ3sA+IWDMbt8hhZHi9qsbdSHhPAchG3yJRoDo54
-	 w0VaUgNmpLt4x5V6YWmVZnjmTCHzupBc+Nzi0GL8m8G+L+9QHRp1SSkkKUpFVKUdrIMYw
-	 9qklUUc6foe1JAs2Vg0AR5OYjdXk/ak3tvjTIe2X8KdHg20Th9QeOx4qd8JBzlZ8tOv+l
-	 znolPGZSLri7GHeREWczYh8IcotQ9ODM6ANRNdOI7unCaZqPzj9Jepu/L7Jd4JKPa5Hem
-	 r1Ctnaj24mrPxIm9oSNgoRUU55wjbYyG6UqRMtH5esskBefXMGi4NzBAuriJFq1n94A==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=5jjdHTQ7tcEWVbltJv391YNwvrkHra/nAhf9bdJJtIQ=;
+	b=cWngaclAowf9sGXVi2VQ85oyqcKM10Q+2Ad9Kmq718Y1YCBuddr0lNWRlAOI+aEgKGCv
+	 u1z0bUY9aL22Xx98RA1V7Vi2RDbgtsdxiAb2qVI+rn0bM2WhepSiPLMRZAJ/Iv3DOFxcu
+	 u7+fTpnzAVNAZmYlxaBgD2Ngr7bNVWH6kF8EAsGJCfue5bzg1PIdOByPjbj9WOMJngfUP
+	 oig0O14/zkKD0n9kJD806wGOyJeDzeURevRrm7QXvy1iRwWm+NckNHJ0akOdCrtB/phl1
+	 mqCPyoRWU0hSBeq7nEmjR3EA4v2BSCxidn8444wITED5MwOdyWwIk1z0BI41wlCqRLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ytGUwfjB;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DqCcW6ab;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D42A606A33B;
-	Fri,  4 Dec 2026 10:37:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB509606A334;
+	Fri,  4 Dec 2026 10:37:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ytGUwfjB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 063C71F000C2;
-	Fri,  4 Dec 2026 10:37:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DqCcW6ab
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 365BE1F000CE;
+	Fri,  4 Dec 2026 10:37:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380645;
-	bh=UWlAu4akUEiURyemwBWeWUUAABTVdYMSqvhUeMrxY3A=;
+	s=korg; t=1796380647;
+	bh=5jjdHTQ7tcEWVbltJv391YNwvrkHra/nAhf9bdJJtIQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ytGUwfjBt6W1jt3SYCVOqM7rqhgJH1xdG7U/9hkl0kpMPW5ph4dFmm8szCDGpPJtp
-	 /XZNCEAPWpYc2EzOGJshvWV5Ps/t6CRkqbBd/Oro34tpUi873nj0AL7P/l/uEAmNRe
-	 26ZRKPTnsATwTs+IK8rh0Rga/2H7i/5S+2F0vtM0=
+	b=DqCcW6abf5Sj2UqBNVHdEupF5L7XwZsJYE/XfITXbi0nHONd0lJ0j2aY9iEah+ZNR
+	 BOSaSm/xSKNBMXCO9G3JVdDSKg5IcpE0Cn1ijSkjRKjinII3YEeWp5Dj77aDh1nfSw
+	 /lqiVzOb2z0IMXOrufrxmv/95kqKf/0B/vdtEaNQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
-	Matthew Brost <matthew.brost@intel.com>,
-	Rodrigo Vivi <rodrigo.vivi@intel.com>,
-	intel-xe@lists.freedesktop.org,
-	=?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
-	Dave Airlie <airlied@redhat.com>
-Subject: [PATCH 7.3 365/742] drm/xe: Dont abort the shrinker walk on -EBUSY
-Date: Fri,  4 Dec 2026 19:03:49 +0900
-Message-ID: <20261204100644.779270556@linuxfoundation.org>
+	Igor Paunovic <royalnet026@gmail.com>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Tomeu Vizoso <tomeu@tomeuvizoso.net>
+Subject: [PATCH 7.3 366/742] accel/rocket: number the cores by devicetree position, not bind order
+Date: Fri,  4 Dec 2026 19:03:50 +0900
+Message-ID: <20261204100644.807596300@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -65,61 +62,115 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+From: Igor Paunovic <royalnet026@gmail.com>
 
-commit 9de430b6fbbdfeee1a5eec33edf53f52c13c869b upstream.
+commit 97e48904cbdb32e4a66bd60d26ce45657f58bc46 upstream.
 
-xe_bo_shrink() returns -EBUSY for bos that can't currently be shrunk,
-for example imported dma-bufs, bos whose vm is currently validating,
-bos that are still busy after the wait timeout, or bos whose backup
-fails. The shrinker LRU walk treats any negative return value as
-fatal and aborts, which also skips the remaining shrinker passes.
+rocket_job_hw_submit() programs the S_POINTER registers of a core with an
+extra bit derived from core->index, the way the vendor driver derives it
+from the hardware number of the core. rocket_probe() sets core->index to
+the slot the core takes in rdev->cores[], which is the order the cores
+bind in.
 
-As a result, a single such bo, like an imported dma-buf on the
-XE_PL_TT LRU, prevents reclaim of all bos behind it on the LRU.
+The two agree only while the cores that bind are a prefix of the core
+nodes in the devicetree, in devicetree order. Unbind them and bind them
+back with a different core first, have one core's probe deferred behind a
+sibling's, or disable a core other than the last one, and every task
+submitted to a core whose slot is not its hardware number times out after
+500 ms. The reset that follows does not help, and the inference finishes
+with wrong output.
 
-Skip bos for which xe_bo_shrink() returns -EBUSY and continue the
-walk, like the TTM LRU walk does.
+Observed on an Orange Pi 5 Plus with a KASAN build, over all six bind
+orders of the three cores: only the devicetree order ran clean. The other
+five produced 27 to 141 "NPU job timed out". In four of them no output
+tensor changed with the input, and the harness gave up before its first
+measured round; the fifth got through a six-second run with 27 timeouts
+and a wrong top-1 class. All but one of the timeouts land on the cores
+whose slot is not their hardware number, in proportion to the tasks the
+scheduler hands them, and in both directions of the mismatch.
 
-v4:
-- Patch introduced.
+Number the cores by their position among the core nodes in the devicetree
+instead, which is what the hardware number is.
 
-Fixes: 00c8efc3180f ("drm/xe: Add a shrinker for xe bos")
-Cc: Christian König <christian.koenig@amd.com>
-Cc: Matthew Brost <matthew.brost@intel.com>
-Cc: Rodrigo Vivi <rodrigo.vivi@intel.com>
-Cc: intel-xe@lists.freedesktop.org
-Cc: <stable@vger.kernel.org> # v6.15+
-Assisted-by: LLM
-Signed-off-by: Thomas Hellström <thomas.hellstrom@linux.intel.com>
-Reviewed-by: Matthew Brost <matthew.brost@intel.com>
-Link: https://patch.msgid.link/20261019095655.3501-2-thomas.hellstrom@linux.intel.com
-(cherry picked from commit 846f333b3e0b48065f96bee74ffa0b9d390ed05f)
-Signed-off-by: Matthew Brost <matthew.brost@intel.com>
-Signed-off-by: Dave Airlie <airlied@redhat.com>
+The wrong value has been assigned since the driver was added, but it only
+reached the hardware once the extra bit was introduced, hence the Fixes
+tag below.
+
+Fixes: 0810d5ad88a1 ("accel/rocket: Add job submission IOCTL")
+Cc: stable@vger.kernel.org
+Assisted-by: LLM sparse
+Signed-off-by: Igor Paunovic <royalnet026@gmail.com>
+Reviewed-by: Heiko Stuebner <heiko@sntech.de>
+[tomeu: shortened the comments and dropped checkpatch from Assisted-by]
+Reviewed-by: Tomeu Vizoso <tomeu@tomeuvizoso.net>
+Signed-off-by: Tomeu Vizoso <tomeu@tomeuvizoso.net>
+Link: https://patch.msgid.link/20260922080114.44662-3-royalnet026@gmail.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/xe/xe_shrinker.c |    3 +++
- 1 file changed, 3 insertions(+)
+ drivers/accel/rocket/rocket_core.h |    4 ++++
+ drivers/accel/rocket/rocket_drv.c  |   22 +++++++++++++++++++++-
+ 2 files changed, 25 insertions(+), 1 deletion(-)
 
---- a/drivers/gpu/drm/xe/xe_shrinker.c
-+++ b/drivers/gpu/drm/xe/xe_shrinker.c
-@@ -113,6 +113,9 @@ static int __xe_shrinker_walk(struct xe_
- 				continue;
+--- a/drivers/accel/rocket/rocket_core.h
++++ b/drivers/accel/rocket/rocket_core.h
+@@ -30,6 +30,10 @@
+ struct rocket_core {
+ 	struct device *dev;
+ 	struct rocket_device *rdev;
++	/*
++	 * Hardware number of the core: its position among the core nodes in
++	 * the devicetree.
++	 */
+ 	unsigned int index;
  
- 			lret = xe_bo_shrink(ctx, ttm_bo, flags, scanned);
-+			/* Like the TTM LRU walk, skip bos we can't shrink now. */
-+			if (lret == -EBUSY)
-+				continue;
- 			if (lret < 0) {
- 				ret = lret;
- 				goto out;
+ 	int irq;
+--- a/drivers/accel/rocket/rocket_drv.c
++++ b/drivers/accel/rocket/rocket_drv.c
+@@ -157,10 +157,30 @@ static const struct drm_driver rocket_dr
+ 	.desc			= "rocket DRM",
+ };
+ 
++static int rocket_core_hw_index(struct device *dev)
++{
++	struct device_node *np;
++	int index = 0;
++
++	for_each_matching_node(np, dev->driver->of_match_table) {
++		if (np == dev->of_node) {
++			of_node_put(np);
++			return index;
++		}
++		index++;
++	}
++
++	return -ENODEV;
++}
++
+ static int rocket_probe(struct platform_device *pdev)
+ {
++	int index = rocket_core_hw_index(&pdev->dev);
+ 	int ret;
+ 
++	if (index < 0)
++		return index;
++
+ 	if (rdev == NULL) {
+ 		/* First core probing, initialize DRM device. */
+ 		rdev = rocket_device_init(drm_dev, &rocket_drm_driver);
+@@ -179,7 +199,7 @@ static int rocket_probe(struct platform_
+ 
+ 	rdev->cores[core].rdev = rdev;
+ 	rdev->cores[core].dev = &pdev->dev;
+-	rdev->cores[core].index = core;
++	rdev->cores[core].index = index;
+ 
+ 	rdev->num_cores++;
+ 
 
 
