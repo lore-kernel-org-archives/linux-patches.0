@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384260;
-	b=vTrpDX7+CpUO2j/itvY8lVp9RuBsft7d8QwAKdporDenLwfsOVdk80oxyDBAFK8tsymd
-	 tZzKXlkUB1RKSCV+N5OOq21MkLUUZxdAusuyztl8c7XWc2kLVNrN8m+8Qme3t14R5uH91
-	 8LBt8AiT4BlMvwT8AIaUgslvMZKKNR016EJWS71N1LcmThSgTICIfLnJjcpEw4wbbUTd1
-	 STUzM5biiQZLrphAjELMKm3J3Sidw5ZCMd+2m7kB+G8nfl22xa/hCBUMOHv06/phWjyG8
-	 B2uVJBHdTPQKnwnQOAEagTs0ZGxzJ80M7AHIY1pB6GgABn2aUz6n8caLyi/N0rriSXQ==
+	t=1796384263;
+	b=XcrSuEogiMqv0dCWNXEmtaUAaDw4VGkukVaAN+agWgwfjyp5waQp0bjkgfDVTWISXYXo
+	 DTneP54pMbgsAmMiKEsXsVwAOH26HKNw0CEc1qslRZVS5fSNltjQfp2ro4Ni/4jJo6Xl6
+	 a8wwXNC2U1I2Ks+TdRpkHzGZRPuXjdC86eX1IDOPxYHpcWAJS/i0iljUZXkBccTq8r4eK
+	 ZkvGenDwRS+3kVZcQKUBVF5IHSmYe9FMRWC/lDOfuzdO/77lyt7AvB+FGQhdYszpeaHPv
+	 dQUWvUEXisHSUvl/6LV9g95rYmureQNhXVtFOOmtwQEFrJMd95DXjhpUDGm3+8n9Ssg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384260;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384263;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=IitOOgP+coYB+8M8EPjCZw9W2+IZTQZb0MnP2MsEjsU=;
-	b=UvdS300FDcYozLgGrbth2kU1R5z7jStia0z7DOBGSYiwl1kM2vrEicYVsRM6YXOfMHuq
-	 OabnhAFSlWOmY0j3gihBl16iqfdpIOcAsNKhY3frfGL/g21FIZLmBQkpnF/1bzGDP8ypA
-	 oFh6PMZdGkX0JEoQU0dTm4X4fjKiPqwx1csvg1o8gUSu9rTf4tgwA1bRhdBJukkbgVB4U
-	 vTDM4xN7LwYQjftSS+LymfO+UCG9I7cPTWpEXy39iDdCu9CaBJsbgcGHIstRg4DD6qWxI
-	 9o/dI0hMEt4d2T+Ubmlq4QotAcmrRedUOFuioVwNxxrQ6AytEcQ87uLghChsaGszl4w==
+	bh=gzRnEhdeUecS/b5SRa96DpVu1UzaTGmj2ViSzZxxaDU=;
+	b=nPeOSGYdq2RvbZdTinqWI8C2tQKIMt/Qx4N7hZyYEaX5t+MOF/2ciarLwv1Lx4yXexhn
+	 7nEJwreaqhjIVTbpdwoNQQ2K9jD4lRIAreC3C2l5GGARlmsF27G2GInvmYBhd3rwyh6v4
+	 WmXZcNPXC1zJCyhkFyRvCgDsEehRRQMSNuKv37XaUTp5dz9XfbKZyjwkFFcq+U/QKvRcE
+	 QpsGekjuhtYMC1JoqU2r5sFQx6J6YNGQ3G6gQB+HlaIbKYeFDvvpCaeyDQNOTxW87n78Y
+	 3mexzNdseG6WSHdVkPiEZ2bsN8rM3nF2MdlQ4AZfputuXv9eoxGPpRpGvJmbrrVMO7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=L9yk5kTX;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Pl5+9vDg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF151606A322;
-	Fri,  4 Dec 2026 11:37:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E0DB606A32C;
+	Fri,  4 Dec 2026 11:37:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=L9yk5kTX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A8381F000C2;
-	Fri,  4 Dec 2026 11:37:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Pl5+9vDg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FF1E1F000CE;
+	Fri,  4 Dec 2026 11:37:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384260;
-	bh=IitOOgP+coYB+8M8EPjCZw9W2+IZTQZb0MnP2MsEjsU=;
+	s=korg; t=1796384262;
+	bh=gzRnEhdeUecS/b5SRa96DpVu1UzaTGmj2ViSzZxxaDU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=L9yk5kTX6oXRuWr0rkug+KSoiWKaR7X7vmVCUWMyC0fknJNS3oPpWGNzymvzcF/Eg
-	 UrZ1yGUiyydFLoBRs0/3oNIJcZIgq9JwzosjRcjj9M68avKm6DURE7l2zDcxhoncy0
-	 u2HfZg98ueyicZDc3UE1fLcqtDsy14kQSDHmGBL8=
+	b=Pl5+9vDgwHl7OvSXubeorRDNWaijYk+RbnEEXg2k731TI2setsO7sEKNgL6MTm8o+
+	 AFO9JRh67HwNlyH3/Q3ysFuvjfpVXUsakpRS6BcrFsFa8H+IMuGdbrZ05bx3Xgenjj
+	 g2KdcFTV3BggWamEVPaS/SR78+q1GPqyw0iA4ax4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Chris Mason <mason@kernel.org>,
 	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0076/1167] bpf: Require BPF_LWT_REROUTE when an lwt_in prog changes the protocol
-Date: Fri,  4 Dec 2026 18:51:43 +0900
-Message-ID: <20261204100704.059656894@linuxfoundation.org>
+Subject: [PATCH 6.6 0077/1167] bpf: Move the transport header with the moved headers
+Date: Fri,  4 Dec 2026 18:51:44 +0900
+Message-ID: <20261204100704.088361873@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -67,57 +68,112 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Alexei Starovoitov <ast@kernel.org>
+From: Chris Mason <mason@kernel.org>
 
-[ Upstream commit d9618a6196953718f7470de5d2e84121bed063f7 ]
+[ Upstream commit a9d08fe60fa728ce0e3a99085241e8e790fb14c6 ]
 
-When an lwt_in prog returns BPF_OK, bpf_input() calls orig_input(), the
-input handler of the route. This handler is for one IP version and needs a
-dst of the same family. But BPF_LWT_ENCAP_IP lets the prog push a header of
-the other IP version and thus change skb->protocol. Then the handler reads
-and changes a header of the other IP version. The push of an SRH also
-replaces the dst, because seg6_lookup_nexthop() puts an rt6_info into the
-skb. Then ip_forward() uses the rt6_info as a struct rtable.
+bpf_skb_net_hdr_pop() removes len bytes at offset off.
+bpf_skb_net_hdr_push() does the opposite.
 
-Drop the skb with -EINVAL when skb->protocol changes, as bpf_xmit() does.
-Drop it also when the family of the dst changes, because skb->protocol does
-not always show this change. Today no such skb leaves as the prog made it.
-A prog works as before if it returns BPF_LWT_REROUTE, or if it pushes an
-SRH on an IPv6 route.
+           skb->data       off
+  before   | A             | removed | B            |
+  after              | A             | B            |
+                     skb->data       off
 
-The commit in the first Fixes tag lets a prog change skb->protocol. The
-commit in the second tag adds the check to bpf_xmit() only.
+mac_header and network_header move with A. transport_header moves only when
+it is equal to network_header. inner_transport_header never moves. This is
+correct only for a header in B. In bpf_lwt_seg6_adjust_srh()
+transport_header is in A. bpf_skb_adjust_room() can remove both transport
+headers. With an incorrect header offset, the stack can drop the skb or
+read outside of it.
 
-Fixes: 52f278774e79 ("bpf: implement BPF_LWT_ENCAP_IP mode in bpf_lwt_push_encap")
-Fixes: 3bd0b15281af ("bpf: add handling of BPF_LWT_REROUTE to lwt_bpf.c")
+Also move transport_header with A when it is in A. Set it to offset off
+when it is in the removed bytes. In BPF_ADJ_ROOM_MAC mode it is then equal
+to network_header. Do not unset it, because skb_gso_validate_mac_len() uses
+it without a check. After a removal, set inner_transport_header to off when
+it is not in B and skb->encapsulation is set. A has only outer headers.
+
+Fixes: fe94cc290f53 ("bpf: Add IPv6 Segment Routing helpers")
+Fixes: 868d523535c2 ("bpf: add bpf_skb_adjust_room encap flags")
+Signed-off-by: Chris Mason <mason@kernel.org>
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261101190535.1454146-24-alexei.starovoitov@gmail.com
+Link: https://patch.msgid.link/20261101190535.1454146-26-alexei.starovoitov@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/core/lwt_bpf.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ net/core/filter.c | 37 +++++++++++++++++++++++++++++++------
+ 1 file changed, 31 insertions(+), 6 deletions(-)
 
-diff --git a/net/core/lwt_bpf.c b/net/core/lwt_bpf.c
-index fde1b4a2f4aac..87fae6fdeeba8 100644
---- a/net/core/lwt_bpf.c
-+++ b/net/core/lwt_bpf.c
-@@ -157,6 +157,16 @@ static int bpf_input(struct sk_buff *skb)
- 			bpf_lwt_reset_cb(skb, proto);
- 		if (ret == BPF_LWT_REROUTE)
- 			return bpf_lwt_input_reroute(skb);
-+		/*
-+		 * orig_input() is for the old protocol only, see bpf_xmit().
-+		 * It also needs a dst of the old family. BPF_LWT_ENCAP_SEG6
-+		 * puts an IPv6 dst into the skb.
-+		 */
-+		if (skb->protocol != proto ||
-+		    skb_dst(skb)->ops->family != dst->ops->family) {
-+			kfree_skb(skb);
-+			return -EINVAL;
-+		}
+diff --git a/net/core/filter.c b/net/core/filter.c
+index cd1960ec5bee8..d013cfa1e4857 100644
+--- a/net/core/filter.c
++++ b/net/core/filter.c
+@@ -3328,9 +3328,25 @@ static int bpf_skb_generic_pop(struct sk_buff *skb, u32 off, u32 len)
+ 	return 0;
+ }
+ 
++/*
++ * bpf_skb_net_hdr_push() inserts bytes at @off, bpf_skb_net_hdr_pop() removes
++ * bytes at @off. Both move the bytes in front of @off together with skb->data,
++ * and leave the rest of the packet where it is. Return true if the transport
++ * header is in the part that moves. A transport header that is equal to the
++ * network header stays equal to it.
++ */
++static bool bpf_skb_trans_hdr_moves(const struct sk_buff *skb, u32 off)
++{
++	if (skb->transport_header == skb->network_header)
++		return true;
++
++	return skb_transport_header_was_set(skb) &&
++	       (u32)skb_transport_offset(skb) < off;
++}
++
+ static int bpf_skb_net_hdr_push(struct sk_buff *skb, u32 off, u32 len)
+ {
+-	bool trans_same = skb->transport_header == skb->network_header;
++	bool trans_moves = bpf_skb_trans_hdr_moves(skb, off);
+ 	int ret;
+ 
+ 	/* There's no need for __skb_push()/__skb_pull() pair to
+@@ -3341,8 +3357,8 @@ static int bpf_skb_net_hdr_push(struct sk_buff *skb, u32 off, u32 len)
+ 	if (likely(!ret)) {
+ 		skb->mac_header -= len;
+ 		skb->network_header -= len;
+-		if (trans_same)
+-			skb->transport_header = skb->network_header;
++		if (trans_moves)
++			skb->transport_header -= len;
  	}
  
- 	if (unlikely(!dst->lwtstate->orig_input)) {
+ 	return ret;
+@@ -3350,7 +3366,7 @@ static int bpf_skb_net_hdr_push(struct sk_buff *skb, u32 off, u32 len)
+ 
+ static int bpf_skb_net_hdr_pop(struct sk_buff *skb, u32 off, u32 len)
+ {
+-	bool trans_same = skb->transport_header == skb->network_header;
++	bool trans_moves = bpf_skb_trans_hdr_moves(skb, off);
+ 	int ret;
+ 
+ 	/* Same here, __skb_push()/__skb_pull() pair not needed. */
+@@ -3358,8 +3374,17 @@ static int bpf_skb_net_hdr_pop(struct sk_buff *skb, u32 off, u32 len)
+ 	if (likely(!ret)) {
+ 		skb->mac_header += len;
+ 		skb->network_header += len;
+-		if (trans_same)
+-			skb->transport_header = skb->network_header;
++		if (trans_moves) {
++			skb->transport_header += len;
++		} else if (skb_transport_header_was_set(skb) &&
++			   skb_transport_offset(skb) < (int)off) {
++			/* It was in the removed bytes or before skb->data. */
++			skb_set_transport_header(skb, off);
++		}
++		/* Do not leave the inner transport header in front of @off. */
++		if (skb->encapsulation &&
++		    skb_inner_transport_offset(skb) < (int)off)
++			skb_set_inner_transport_header(skb, off);
+ 	}
+ 
+ 	return ret;
 -- 
 2.53.0
 
