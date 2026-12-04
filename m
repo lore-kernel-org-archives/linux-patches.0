@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381331;
-	b=bvdyRWUeP2guNZo5X3VGF5WPVF5zAIm/o4M34N8qAHFML0evBDoCsEzVO2OdaQaffbYW
-	 aPDV9mfVJPjqAXd9HYCW1l4xrlMpdxUHS/AbL5CkSihdv30LSomJag99cKNigH1gvtKbg
-	 suNvgrRN2dsyWQG1kteT2iIhKVyfEOkrUt1Nj+7K6ewI+Yy/Wv/IhU3ya89HqYalyXYzT
-	 kE1xLbOnrM3Hv6t3Umoc5/TM0pJWeIsbkNC9xdzKI1iRkSrPjzwj93Pw6WqgyYTnluYc6
-	 rH4j3wh/bVFS9kmLUwDCpNkH3RoFPfXlutEfUJCBIOStqtKbqZwnblSx0oG//tcGmOg==
+	t=1796381333;
+	b=WW5j3aKNHg5drtYAentBEHurzS7nR33ec3IS4NR1XHJC0PaY0Jyi6dtOJzDSg5e5rp1S
+	 WDw+Q/VWsb9xDuPLHvGjddGv/hLmoGC9AzP09fALpUovMC8mUaF9+jBszng1Iow02Gn32
+	 uswpF/Ro1ft7Elytx4y2q05uCq2/gZspCCVtOsRQCwzFmq9gp/PhdnDC6Pt+MRCASzTh2
+	 OqBnGV1c3NK9+Q2Hs+sxPprbVMP0qR9I95u12wkGjzXhSwlSVR8uHndzTX1ycixLsmhxy
+	 ZCIk1NTOaTLmu7yH/TtdHowb2YwkzQN0C+snOEUNqft1Mdxra+VbbIjmnT4Qn6SMLZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381331;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381333;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=7S7B7WibZlJxuyFkhawqK2CTDFuWnnUAEX5xA4c9yrI=;
-	b=e0CmwqAYX1s4uKyV5A41AwqjSthWmlyAUZP9ZiUpUitDGT0r3jiHPSr5NgHoySW8J+0y
-	 UjhLiV9Go0yorXL9WvZ3OsIlUhYa7Eo6ERoxhbZ/d2ja2Jkc2FCXiaSpSnszloCFoopwI
-	 GzQIGuzQG1bJvSOzCZGATwdcRhxnw0HEveyno8g7usB6F5tC1QiMcvf58JT1T9475x1oP
-	 973ehFIfvzz6hdhv9hzjwA0yq1UgVhgGSiocUfGt8G3WWP4yaaqaPtcYDoJ6N0Qi9XzH/
-	 2/mJroEfY6Ex6gOAStnCsUfu5SxRJkb0cRrKHWRihJgc51wyoe5InuqlshfFJ/8yEHA==
+	bh=4aEsAZMjSA9dk37ikN0ggxRhE83WQtvLKV3BWtzFI30=;
+	b=miVwaKXfLcEWP27YEUNKOX3cjSmSXoLb/LTl5Y4qYhQ4mVUznfG6oTjTafW2cMaA0rB6
+	 pFu/TKiDcWzvKxnX5FH7i1UMdQUfzLMd97+t8fmLyTArmT8EAEG+yCE5mdkQgjtT27zzt
+	 kQN55ZsSFozEkS0prOBPqPSAeoyIY1zhRY+0hxDtBd6AG3LfH8Jcdg6E94tBh9dDxuItM
+	 NWkZgCo1akihaYG7BfYtiKCUe84ZKZuGso1G17BweeJPcihjZtCql4llmlNj9ViDv1qoq
+	 IPwQ+d24JUPVI86U0Y3k5WdDedqZq9I2Tj+20PzGZAPPm2omVjVHXT1fStguQc4Ilkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H+Cr4Dai;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kdToEn0X;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 233D8606A322;
-	Fri,  4 Dec 2026 10:48:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FD54606A32F;
+	Fri,  4 Dec 2026 10:48:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H+Cr4Dai
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8BA431F000CE;
-	Fri,  4 Dec 2026 10:48:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kdToEn0X
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB9301F000C2;
+	Fri,  4 Dec 2026 10:48:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381331;
-	bh=7S7B7WibZlJxuyFkhawqK2CTDFuWnnUAEX5xA4c9yrI=;
+	s=korg; t=1796381333;
+	bh=4aEsAZMjSA9dk37ikN0ggxRhE83WQtvLKV3BWtzFI30=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=H+Cr4Dai5jPB3UrkWTIDIkVC/SrayOuedQ8bX7ycMEGbxLPCDFJDF56Hnj8pW+4Zx
-	 NOOGM4FQFiHB8kfUljD44LWoXF0xpfYgc9Y/fqeGnDYpKuYtOfqhMrf3dtrGdsqTuu
-	 LCMQ8+0p8F6W+QPTYLC4VI8Qbl/knu51ByGGGfEs=
+	b=kdToEn0XWmBDlZFZci4dokZEClXlzWrs8/zGN7U/SJXs3U98vSCzNfcl9HRErw5RU
+	 wWeCBgFFxuUqwqU8APGeGdYi3rRjI792nOqAy4hHnMWm1Zit7BM7nsUZWOFuqswOPY
+	 NSZaqfgM2bKIT31jdx9NNvhvEO3JnVHQDNUcjER0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Stanley Jhu <stanleyjhu@google.com>,
-	Bart Van Assche <bvanassche@acm.org>,
+	Brian Norris <briannorris@chromium.org>,
 	Peter Wang <peter.wang@mediatek.com>,
 	"Martin K. Petersen (Oracle)" <mkp@kernel.org>
-Subject: [PATCH 7.3 655/742] scsi: ufs: core: Introduce ufshcd_rpm_resume_and_get() helper
-Date: Fri,  4 Dec 2026 19:08:39 +0900
-Message-ID: <20261204100652.481154639@linuxfoundation.org>
+Subject: [PATCH 7.3 656/742] scsi: ufs: core: Keep clock-gating hold on failed W-LUN runtime resume
+Date: Fri,  4 Dec 2026 19:08:40 +0900
+Message-ID: <20261204100652.505232661@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -71,88 +71,58 @@ Content-Transfer-Encoding: 8bit
 
 From: Stanley Jhu <stanleyjhu@google.com>
 
-commit cbab12e5b4a7f49d5add4301de275351269cd431 upstream.
+commit 6da1bc55c060bec3163b0e6077f3ac9641f8100c upstream.
 
-ufshcd_clkscale_enable_store() and ufshcd_auto_hibern8_update() resume the
-UFS device W-LUN with ufshcd_rpm_get_sync() and ignore its return value.
+1. __ufshcd_wl_suspend() takes one ufshcd_hold() reference and sets
+   hba->clk_gating.is_suspended while the UFS device W-LUN enters
+   RPM_SUSPENDED.
 
-For clkscale_enable:
+2. Since commit eef1d74bf88f ("PM: runtime: Only set runtime_error on
+   suspend callback failures"), a failed runtime resume (for example
+   START STOP UNIT completing with an error) leaves the W-LUN in
+   RPM_SUSPENDED with power.runtime_error == 0, while
+   __ufshcd_wl_resume() already clears hba->clk_gating.is_suspended and
+   calls ufshcd_release().
 
- 1. The W-LUN is runtime suspended and clock scaling is disabled.
- 2. User space writes 1 to clkscale_enable.
- 3. ufshcd_clkscale_enable_store() calls ufshcd_rpm_get_sync().
- 4. The W-LUN runtime resume fails and the W-LUN stays suspended.
- 5. ufshcd_rpm_get_sync() returns a negative errno, which is ignored.
- 6. ufshcd_clkscale_enable_store() enables clock scaling and resumes
-    devfreq while the W-LUN is still suspended.
+3. The next W-LUN runtime resume runs __ufshcd_wl_resume() again without
+   an intervening suspend and calls ufshcd_release() a second time,
+   dropping a reference it does not own and underflowing
+   hba->clk_gating.active_reqs on UFSHCD_CAP_CLK_GATING hosts.
 
-For auto_hibern8:
+Keep hba->clk_gating.is_suspended and the suspend hold across a failed
+W-LUN runtime resume, so the hold stays paired with the W-LUN
+RPM_SUSPENDED state and the next successful resume releases it.
 
- 1. The W-LUN starts a runtime suspend.
- 2. User space writes a new value to auto_hibern8.
- 3. ufshcd_auto_hibern8_update() sees that the W-LUN is not yet
-    suspended and calls ufshcd_rpm_get_sync().
- 4. ufshcd_rpm_get_sync() waits for the runtime suspend to finish and
-    then runs the W-LUN runtime resume.
- 5. The W-LUN runtime resume fails and the W-LUN stays suspended.
- 6. ufshcd_rpm_get_sync() returns a negative errno, which is ignored.
- 7. ufshcd_auto_hibern8_update() writes REG_AUTO_HIBERNATE_IDLE_TIMER
-    while the W-LUN is still suspended.
-
-Add ufshcd_rpm_resume_and_get() wrapping pm_runtime_resume_and_get() so
-failed resumes drop the usage reference automatically, and return early in
-ufshcd_clkscale_enable_store() and ufshcd_auto_hibern8_update() when it
-fails.
-
-Fixes: b294ff3e3449 ("scsi: ufs: core: Enable power management for wlun")
-Cc: stable@vger.kernel.org
+Fixes: eef1d74bf88f ("PM: runtime: Only set runtime_error on suspend callback failures")
+Cc: stable@vger.kernel.org # v7.3+
 Signed-off-by: Stanley Jhu <stanleyjhu@google.com>
-Reviewed-by: Bart Van Assche <bvanassche@acm.org>
+Reviewed-by: Brian Norris <briannorris@chromium.org>
 Reviewed-by: Peter Wang <peter.wang@mediatek.com>
-Link: https://patch.msgid.link/20261029040003.2100003-3-stanleyjhu@google.com
+Link: https://patch.msgid.link/20261029040002.2100002-1-stanleyjhu@google.com
 Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/ufs/core/ufshcd-priv.h |    5 +++++
- drivers/ufs/core/ufshcd.c      |    7 +++++--
- 2 files changed, 10 insertions(+), 2 deletions(-)
+ drivers/ufs/core/ufshcd.c |   10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
---- a/drivers/ufs/core/ufshcd-priv.h
-+++ b/drivers/ufs/core/ufshcd-priv.h
-@@ -388,6 +388,11 @@ static inline int ufshcd_rpm_get_sync(st
- 	return pm_runtime_get_sync(&hba->ufs_device_wlun->sdev_gendev);
- }
- 
-+static inline int ufshcd_rpm_resume_and_get(struct ufs_hba *hba)
-+{
-+	return pm_runtime_resume_and_get(&hba->ufs_device_wlun->sdev_gendev);
-+}
-+
- static inline int ufshcd_rpm_get_if_active(struct ufs_hba *hba)
- {
- 	return pm_runtime_get_if_active(&hba->ufs_device_wlun->sdev_gendev);
 --- a/drivers/ufs/core/ufshcd.c
 +++ b/drivers/ufs/core/ufshcd.c
-@@ -1840,7 +1840,9 @@ static ssize_t ufshcd_clkscale_enable_st
- 	if (value == hba->clk_scaling.is_enabled)
- 		goto out;
- 
--	ufshcd_rpm_get_sync(hba);
-+	err = ufshcd_rpm_resume_and_get(hba);
-+	if (err)
-+		goto out;
- 	ufshcd_hold(hba);
- 
- 	hba->clk_scaling.is_enabled = value;
-@@ -4751,7 +4753,8 @@ void ufshcd_auto_hibern8_update(struct u
- 
- 	WRITE_ONCE(hba->ahit, ahit);
- 	if (!pm_runtime_suspended(&hba->ufs_device_wlun->sdev_gendev)) {
--		ufshcd_rpm_get_sync(hba);
-+		if (ufshcd_rpm_resume_and_get(hba))
-+			return;
- 		ufshcd_hold(hba);
- 		/*
- 		 * Serialize with the host driver's AHIT control. Skip the
+@@ -10608,8 +10608,14 @@ vendor_suspend:
+ out:
+ 	if (ret)
+ 		ufshcd_update_evt_hist(hba, UFS_EVT_WL_RES_ERR, (u32)ret);
+-	hba->clk_gating.is_suspended = false;
+-	ufshcd_release(hba);
++	/*
++	 * A failed runtime resume leaves the W-LUN RPM_SUSPENDED, so keep
++	 * is_suspended and the suspend hold for the next resume.
++	 */
++	if (!ret || pm_op != UFS_RUNTIME_PM) {
++		hba->clk_gating.is_suspended = false;
++		ufshcd_release(hba);
++	}
+ 	hba->pm_op_in_progress = false;
+ 	return ret;
+ }
 
 
