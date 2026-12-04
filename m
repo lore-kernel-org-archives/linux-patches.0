@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380561;
-	b=S22xb+1iUq04g3GZmpuBzr2Ou2LCc4JGEXXl85ZAy0EotdDkgNE8QzHaiDKPx8ucy+3N
-	 v3FTyJjXJiWHhGfO2PSo5IPyd3Bffb224B3KjfvNCb52vu1cYtift6Qfv6KcLf4sA3ssV
-	 vONYc2ne2Oi4/6xi/db04SO2MzxEUX7MfLLW/Gm093axEf7fkCHVsBEba5m0ksja4gabL
-	 N/tZnXNpdm5Fyk5qr9WppAF8HQCYlcY3vbE9MtwZMYraBig13trTOJsUW0n3PZhfYQs1Z
-	 3kbYSeOhV6YGHdv0293KaKdsKfxpH1sC9MDoKFHzeaBXB6cZmxsMRnZmnw8q2is9XUA==
+	t=1796380563;
+	b=d0PkUd4RudQroz1JIVu6BQStVjZbwuivu0YGwYVX26Dyz8D8JKidUgR/ckcDI6R4iMJK
+	 1ckfT++yQSu1ECCiEM/AuycdBaMLmuw71vYiWnEF6HW8X6VvsfVx6RHhjFOeK/ULcPoNH
+	 3wypGm7dSzrX3HkhGZEKFK90ZIDI7ikK0FpEhGWtdBWTdmOfpjCHUF55QQQcd8UJQF9yq
+	 HIyxpeTCmzpHjA1wfFaPsWBwKEe4soF0CHEtUqdyoBkfS20KtejX56SeCcXgS5nEHo8pI
+	 RJPyIywK4czkj0p8u54fbQWKEZHIp9iiRys4vy8qA8NbZf+rExeKulRKDTX4F5HdaiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380561;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380563;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ClTmTIzIBy+EidBvtSlk3lPFuoP/tJgkDCgHTcPc2Zc=;
-	b=BM56JqRfOg5oTtw6Ll0jx7ZdpXMlBenLjBoGvHYr4FLFk5mFrm8VwIZxuVgMloKBvdMo
-	 RM/AqKHRnIfyyxpHXWRFBZGMavsbdfek3+2wcYwkb3gZRFO9eMFvHouWxG60dCJRsf3uR
-	 3i6rAMC58QzursQgt8fTzyQaRBxu7F0yVeMm5YYLyKYCCrh4/RYpYyZ0G1RYTxmt0/bx7
-	 3ubyU9KKm+NPqZ2UEU4yL/+1z59pXeJMer+UDGaWEmpx28q+lWkUOaINEp3J5aCi1t0aU
-	 XGrqSu5ow4CH/hgQw/kpZIhRIub/cklRqbA5WsT+2ZlqYfAvF7p2PyuJ33Ur6udhEOQ==
+	bh=6x4M6s1i/Hix8Cc2iYVg6Ot42mh6Bb+LpCX1pNkHF0s=;
+	b=b2yHfLY5yUOC+Xw1LQChIjKqWMIMoSaEEiE7TjgLbdjFOCT4bMqkB+ZGBY1b5GgCz8cV
+	 se/AaE41BJEzPXvMM8AveAC/iTf1s8P3opa9ysPYk+YwQWMBHKKNbKDdxqlnEeXWA8dmp
+	 zKVfDm6nAjZ49Y7g4FmeA0FZjnnV9PmKfjMuAJZYR0/qMlGa1ZroBCcJbcAEnojyB9hGO
+	 S6UqTngPW7eJxTjmVV0rsK1DFcZUUfNT9hz3BYaxthoRwlSvo3T/Mf/ez++c9hlIJ52mW
+	 bMhgxeirM9uipIoh4GwQ4sKH5G2arKcs6n7mnBpCtC3bRsXtbjHDIQ+l+QJ1dpBS+5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jThR5DJa;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=I5SolUEh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37ED7606A681;
-	Fri,  4 Dec 2026 10:36:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83368606A682;
+	Fri,  4 Dec 2026 10:36:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jThR5DJa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A48FD1F00897;
-	Fri,  4 Dec 2026 10:36:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=I5SolUEh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EFABC1F000CE;
+	Fri,  4 Dec 2026 10:36:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380561;
-	bh=ClTmTIzIBy+EidBvtSlk3lPFuoP/tJgkDCgHTcPc2Zc=;
+	s=korg; t=1796380563;
+	bh=6x4M6s1i/Hix8Cc2iYVg6Ot42mh6Bb+LpCX1pNkHF0s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jThR5DJaaLSydJEo3eF8TnHetd9ZrA/mrj7JjQLsOKczWI/4wAgX3/J7TmiO8Zcrp
-	 LaTkryU19o3mhBsHYFcCL/PJDqI+iUJgqzsl4gG53rsimsxitfgOrRhlWU94odT7FR
-	 05uDr3GqVg87bABZufLmktprKfgPCfTvcCcdDu4s=
+	b=I5SolUEhL3tq2ngyOk+ToZdkr1Se+iFUAzFkjPrqvakj4JaI/URXbCOkv3g71SqLJ
+	 /dJlaY+8KC7XuvyNGcTy2HtdxBV4Xc67AS0zGCeoTFqv+t7a3TFPfJt6jrJk7SwVWY
+	 iF8NispAEoSNW5HDvJ4BLGS/gfE8fGHlacfJTlPI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Daniel Golle <daniel@makrotopia.org>,
+	Arun Iyengar <aiyengar1990@gmail.com>,
 	Benjamin Gaignard <benjamin.gaignard@collabora.com>,
 	Joerg Roedel <joerg.roedel@amd.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 327/742] iommu/vsi: keep the runtime PM callbacks without PM_SLEEP
-Date: Fri,  4 Dec 2026 19:03:11 +0900
-Message-ID: <20261204100643.721840064@linuxfoundation.org>
+Subject: [PATCH 7.3 328/742] iommu/vsi: Dont leak a runtime PM reference in the TLB flush
+Date: Fri,  4 Dec 2026 19:03:12 +0900
+Message-ID: <20261204100643.768875672@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -69,45 +69,58 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Daniel Golle <daniel@makrotopia.org>
+From: Arun Iyengar <aiyengar1990@gmail.com>
 
-[ Upstream commit 0008c5d5030c4bddad186be9c5c3959f21012a66 ]
+[ Upstream commit 4ec193a567bf7f09a7a4b3eae4087ab1571f304e ]
 
-The runtime PM operations are handed to the driver core through
-pm_sleep_ptr(), which is NULL unless CONFIG_PM_SLEEP is set.
+pm_runtime_get() takes a usage reference even when it fails, e.g. with
+-EINPROGRESS while a resume runs, and vsi_iommu_flush_tlb() then skips
+the put. The IOMMU then never suspends again.
 
-Without system sleep support the IOMMU has no runtime PM callbacks at
-all: its clocks are never enabled by the driver, the page table is not
-restored when the power domain comes back, and iommu->enable stays set
-while genpd powers the domain off.
-The TLB flush issued from vsi_iommu_map() then writes to the unpowered
-IOMMU, and the first buffer allocation of the RK3588 AV1 decoder ends
-in an asynchronous SError.
-
-Use pm_ptr(), which keeps the operations whenever CONFIG_PM is set.
+Flush only an active IOMMU and flush the TLB when the IOMMU is enabled,
+which covers resume.
 
 Fixes: 917ace84b770 ("iommu: Add verisilicon IOMMU driver")
-Signed-off-by: Daniel Golle <daniel@makrotopia.org>
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 Reviewed-by: Benjamin Gaignard <benjamin.gaignard@collabora.com>
 Signed-off-by: Joerg Roedel <joerg.roedel@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/iommu/vsi-iommu.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/iommu/vsi-iommu.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/iommu/vsi-iommu.c b/drivers/iommu/vsi-iommu.c
-index 5dac20b143a55..1b447c0693936 100644
+index 1b447c0693936..866d5c27cb3c8 100644
 --- a/drivers/iommu/vsi-iommu.c
 +++ b/drivers/iommu/vsi-iommu.c
-@@ -780,7 +780,7 @@ static struct platform_driver rockchip_vsi_iommu_driver = {
- 	.driver = {
- 		   .name = "vsi_iommu",
- 		   .of_match_table = vsi_iommu_dt_ids,
--		   .pm = pm_sleep_ptr(&vsi_iommu_pm_ops),
-+		   .pm = pm_ptr(&vsi_iommu_pm_ops),
- 		   .suppress_bind_attrs = true,
- 	},
- };
+@@ -369,7 +369,8 @@ static void vsi_iommu_flush_tlb(struct iommu_domain *domain)
+ 	struct vsi_iommu *iommu;
+ 
+ 	list_for_each_entry(iommu, &vsi_domain->iommus, node) {
+-		if (pm_runtime_get(iommu->dev) < 0)
++		/* A suspended IOMMU is flushed when it resumes */
++		if (pm_runtime_get_if_active(iommu->dev) <= 0)
+ 			continue;
+ 
+ 		spin_lock(&iommu->lock);
+@@ -545,6 +546,8 @@ static void vsi_iommu_enable(struct vsi_iommu *iommu, struct iommu_domain *domai
+ 	writel(VSI_MMU_OUT_OF_BOUND, iommu->regs + VSI_MMU_CONFIG1_BASE);
+ 	writel(VSI_MMU_BIT_ENABLE, iommu->regs + VSI_MMU_AHB_EXCEPTION_BASE);
+ 	writel(VSI_MMU_BIT_ENABLE, iommu->regs + VSI_MMU_AHB_CONTROL_BASE);
++	writel(VSI_MMU_BIT_FLUSH, iommu->regs + VSI_MMU_FLUSH_BASE);
++	writel(0, iommu->regs + VSI_MMU_FLUSH_BASE);
+ 	iommu->enable = true;
+ }
+ 
+@@ -564,8 +567,6 @@ static int vsi_iommu_attach_device(struct iommu_domain *domain,
+ 	spin_lock(&iommu->lock);
+ 
+ 	vsi_iommu_enable(iommu, domain);
+-	writel(VSI_MMU_BIT_FLUSH, iommu->regs + VSI_MMU_FLUSH_BASE);
+-	writel(0, iommu->regs + VSI_MMU_FLUSH_BASE);
+ 
+ 	list_del_init(&iommu->node);
+ 	list_add_tail(&iommu->node, &vsi_domain->iommus);
 -- 
 2.53.0
 
