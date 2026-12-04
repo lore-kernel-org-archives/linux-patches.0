@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383061;
-	b=KAq/eH1bYDfI1LzAUIWZtfBKZcAfMdLHNgdC3R220HGhZG0B/6vgPueJPnuHv1NvVrwx
-	 6mHLj5UXYutBXK6zUURwfUkU9m122TI3Q1XiRtdW74/47wxpLbJMJAlvJ575wCSkckorP
-	 0phXN36Ro4qRVGFq6+tri9Kjn2WRb1J9w/3KujYE0oHWDMTJkReOKdX/aYJZ6CRJX9VsN
-	 f+aMPWup7dHwpUt2DDQSYCRzWTlzgXuffBLwy0z7ViHxvL559xTfZXkFS1T9aA6R887m3
-	 C8R8Rj9Fl0ae+jd67bGH0uqa5Vm/yq31vp63kqAVaU3OZ4L9hOYKjwCQMJgl0aJRKKQ==
+	t=1796383064;
+	b=Ne6BNRAhkXhxcfHSg2kmVisgSkJKAqhT1qJCAKxxQKxv+ezhe2zrf//9XbESTwKZOw1d
+	 HbakiHm4rI42xHGGR5na4PBc9MK1zlD/RwFQxd3aXj0Bkd+YZGMb2P/m7EPdXEQodIlvb
+	 gZAQjV+OfCA5CSVWpCCrAgPCIEtC+DC3Mhb5gtm6yOPQ7L2ea/jS/EkPtSy5QOXbfpKB0
+	 Y3DWBxrVEQRoV1/InmbppXnoFubGYk9iV7zZ8Envt9h+2kXG4ohAZCUtgxeod28ZUV3tq
+	 ffsQrVHg43OF08R8Rx7lf8675fzjLHy5I2pfO83UtRCzsRwBdkBMrMc7ssKAurP4jQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383061;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383064;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=c5rxO+r9T6gJzkNZKFvH+zZ96hg9WDzuYil92hkV/2s=;
-	b=K2DqDCwSH5GKsKMkPFnbz3KMJd0TaV/p07b+XkJ7ceSaFM+D7QiZKEDkc2m6uDegA2kY
-	 ufO4wutSiNr698ctsUmxEhojtl8bG2NGwlOlvqvMmrWU7L9pqK4eqYFGCyi9C2bIQeXc/
-	 k4Hbhrx35Otdd1XXQo4Ib8mLoou9czeo4q4xRoXGPL+hjlqY2tMl2r6Vd/02nqWDobjX0
-	 3PYyiOEI+rD7rIrtqZuPlQguq9G6UCb0u6PJjy2vHcKUQKmmvscfjGLa5+oatwYmmauzb
-	 1sqALIco04YHwVZDQB4erEBNzt2HNlXf2SB0Auro/uvmf+HRSFP4VwLBBeIoRj9rixg==
+	bh=FuTZAwsINT2+yYFwSn6bk8lB74nBUdeqWQhpifOOYdo=;
+	b=4LzfrqhJ8Op5tP2gqPvUPkUBVh7z5M535o7+Djkkfk365XLevYi5T850oaeoZmYm/Zpk
+	 tNUx4cfi8d0fBq+drxaJml3SfAjIMY13jLrTf7GVOOam1KcLOcVxqZvFbN4ydow0JGE3y
+	 OB1NO3X0l7dKYVMnvEtgC2wIHC+L+qyRRcHHXAOQah1z9RVyyCc0GykbjelH88FHjWBKQ
+	 +BnNcLFSu4ro2b0buFn9DMe78a1gnh/AhwdH4dUfEi0QW9BTS89g8xq8LdG3O6pt1yJFI
+	 Xvz6ocDLoMOwl2C08mheGqik0ejnNV1gSVswpl1CbIvtfueFKMEwFWvF77IV7KPuEyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=I5PBYE0a;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PJlbWKU+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD0FC606A695;
-	Fri,  4 Dec 2026 11:17:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 600AE606A322;
+	Fri,  4 Dec 2026 11:17:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=I5PBYE0a
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34B8E1F00A07;
-	Fri,  4 Dec 2026 11:17:41 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PJlbWKU+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 979611F00897;
+	Fri,  4 Dec 2026 11:17:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383061;
-	bh=c5rxO+r9T6gJzkNZKFvH+zZ96hg9WDzuYil92hkV/2s=;
+	s=korg; t=1796383064;
+	bh=FuTZAwsINT2+yYFwSn6bk8lB74nBUdeqWQhpifOOYdo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=I5PBYE0aYPUq3XBXjrsnsEgt6JiThIeihb7CEwFTXAirnnWJu59B+qHSjtECFKpzs
-	 CPNYWfZfnJ9WcJ9osZdsTKRYBQkoYutZJUwfbEpwEJBI0dKpc2omVEjkRPcOguE9AD
-	 i5XBOo8vGovi58jp1ZSMORdvl8IVCgct2wAmCRYs=
+	b=PJlbWKU+Su9gE+rjGH7DMlLidu+AyNcp+hNk/TRxW6GhUClcv5LrcN/1mAVjTIcxa
+	 JGYocm5ewaJFZVpjI6xHY0SEJHGAPodqYyyvxeTkCAyZeMEGLkA6U1mGEhgQmw9r0q
+	 nVtt7xivB0rQYxQraxrmbV0/Kd5arP4PWYMxoXqU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
-	Anton Lundin <glance@ac2.se>,
-	Guenter Roeck <linux@roeck-us.net>,
+	"Chen, Junjia" <junjia.chen@intel.com>,
+	Matthew Brost <matthew.brost@intel.com>,
+	Dave Airlie <airlied@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 676/703] hwmon: (nct6775) Fix target temp and tolerance for NCT6106/6116/6126
-Date: Fri,  4 Dec 2026 19:09:35 +0900
-Message-ID: <20261204100645.791423970@linuxfoundation.org>
+Subject: [PATCH 6.18 677/703] drm/xe: Unwrap sync fences before adding them as job dependencies
+Date: Fri,  4 Dec 2026 19:09:36 +0900
+Message-ID: <20261204100645.822025794@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -69,60 +69,96 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Guenter Roeck <linux@roeck-us.net>
+From: "Chen, Junjia" <junjia.chen@intel.com>
 
-[ Upstream commit 73d857b33cdfaf35f8d3f833b36745d91c18db13 ]
+[ Upstream commit e2cdad51ec53dd0f48e7f767cc1390dec69d54d4 ]
 
-In nct6775_probe(), the nct6106, nct6116, and nct6126 chip cases leave
-target_temp_mask, tolerance_mask, and speed_tolerance_limit
-zero-initialized.
+A timeline syncobj point is a dma_fence_chain node that carries its own
+fence context, separate from the contexts of the fences it wraps.
+xe_sync_entry_add_deps() passed that container straight to
+drm_sched_job_add_dependency().
 
-As a result, reading pwm*_target_temp from sysfs always returns 0,
-writing to pwm*_target_temp, pwm*_temp_tolerance,
-pwm*_crit_temp_tolerance, or fan*_tolerance clamps user-supplied values
-to 0, and pwm_update_registers() fails to clear existing tolerance bits
-in REG_FAN_MODE when updating fan control modes.
+drm_sched_entity_add_dependency_cb() only drops a dependency when the
+fence context is one of the entity's own (fence_context or
+fence_context + 1). A chain node never matches, so a wait on a point
+whose inner fence is the finished fence of an earlier job on the same
+exec queue is treated like a cross-queue dependency: the job is held
+until the previous job has completed on the GPU. Every job queued
+behind it waits too, and the ring drains before the next batch of jobs
+is released.
 
-Initialize target_temp_mask to 0xff, tolerance_mask to 0x07, and
-speed_tolerance_limit to 63 for NCT6106, NCT6116, and NCT6126, matching
-the hardware register layout shared with NCT5525 and NCT6776+.
+Unwrap the fence with dma_fence_unwrap_for_each() and add each
+unsignaled underlying fence as a dependency, so drm_sched sees the real
+fence contexts and ignores same-entity fences. Dependencies on other
+exec queues still wait for completion. drm_sched_job_add_dependency()
+keeps only the latest fence per context, so the dependency array does
+not grow with the length of the chain.
 
-Fixes: 6c009501ff20 ("hwmon: (nct6775) Add support for NCT6102D/6106D")
-Fixes: 29c7cb485b32 ("hwmon: (nct6775) Integrate new model nct6116")
-Fixes: 437b3c2a4bdc ("hwmon: (nct6775) Add support for NCT6126D")
+Fixes: dd08ebf6c352 ("drm/xe: Introduce a new DRM driver for Intel GPUs")
 Cc: stable@vger.kernel.org
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Link: https://sashiko.dev/#/bug/linux-76f191d0-4c79-4982-887e-e5c9a2ed7136
-Cc: Anton Lundin <glance@ac2.se>
-Signed-off-by: Guenter Roeck <linux@roeck-us.net>
-[ sashal: Dropped the extra copy of the fan_from_reg13 case hunk (target/tolerance init) that the upstream patch applied to a second chip case, since that context doesn't exist here. ]
+Signed-off-by: Chen, Junjia <junjia.chen@intel.com>
+Reviewed-by: Matthew Brost <matthew.brost@intel.com>
+Signed-off-by: Matthew Brost <matthew.brost@intel.com>
+Link: https://lore.kernel.org/intel-xe/20261028161358.1917359-1-junjia.chen@intel.com/
+(cherry picked from commit 3b8860fe2581a8db796150728687ba1c6b78ddab)
+Signed-off-by: Matthew Brost <matthew.brost@intel.com>
+Signed-off-by: Dave Airlie <airlied@redhat.com>
+[ sashal: Adjusted include-list context: the file lacks the error-injection.h include and the next function has no kernel-doc comment, while the changed function body matches upstream. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/hwmon/nct6775-core.c |    6 ++++++
- 1 file changed, 6 insertions(+)
+ drivers/gpu/drm/xe/xe_sync.c |   33 +++++++++++++++++++++++++++++----
+ 1 file changed, 29 insertions(+), 4 deletions(-)
 
---- a/drivers/hwmon/nct6775-core.c
-+++ b/drivers/hwmon/nct6775-core.c
-@@ -3531,6 +3531,9 @@ int nct6775_probe(struct device *dev, st
+--- a/drivers/gpu/drm/xe/xe_sync.c
++++ b/drivers/gpu/drm/xe/xe_sync.c
+@@ -6,6 +6,7 @@
+ #include "xe_sync.h"
  
- 		data->fan_from_reg = fan_from_reg13;
- 		data->fan_from_reg_min = fan_from_reg13;
-+		data->target_temp_mask = 0xff;
-+		data->tolerance_mask = 0x07;
-+		data->speed_tolerance_limit = 63;
+ #include <linux/dma-fence-array.h>
++#include <linux/dma-fence-unwrap.h>
+ #include <linux/kthread.h>
+ #include <linux/sched/mm.h>
+ #include <linux/uaccess.h>
+@@ -233,11 +234,35 @@ ALLOW_ERROR_INJECTION(xe_sync_entry_pars
  
- 		data->temp_label = nct6776_temp_label;
- 		data->temp_mask = NCT6776_TEMP_MASK;
-@@ -3607,6 +3610,9 @@ int nct6775_probe(struct device *dev, st
+ int xe_sync_entry_add_deps(struct xe_sync_entry *sync, struct xe_sched_job *job)
+ {
+-	if (sync->fence)
+-		return  drm_sched_job_add_dependency(&job->drm,
+-						     dma_fence_get(sync->fence));
++	struct dma_fence_unwrap iter;
++	struct dma_fence *fence;
++	int err = 0;
  
- 		data->fan_from_reg = fan_from_reg13;
- 		data->fan_from_reg_min = fan_from_reg13;
-+		data->target_temp_mask = 0xff;
-+		data->tolerance_mask = 0x07;
-+		data->speed_tolerance_limit = 63;
+-	return 0;
++	if (!sync->fence)
++		return 0;
++
++	/*
++	 * Unwrap fence containers (e.g. dma_fence_chain from a timeline
++	 * syncobj) so the scheduler sees the underlying fences. That lets it
++	 * drop dependencies on jobs from the same entity and only wait for
++	 * jobs on the same scheduler to be scheduled, rather than waiting for
++	 * the container, which forces a full GPU completion wait and drains
++	 * the queue.
++	 */
++	dma_fence_unwrap_for_each(fence, &iter, sync->fence) {
++		/*
++		 * There is no dma_fence_unwrap_stop() helper to drop the
++		 * reference the iterator holds, so keep iterating without
++		 * doing anything once an error has occurred.
++		 */
++		if (err || dma_fence_is_signaled(fence))
++			continue;
++
++		err = drm_sched_job_add_dependency(&job->drm,
++						   dma_fence_get(fence));
++	}
++
++	return err;
+ }
  
- 		data->temp_label = nct6776_temp_label;
- 		data->temp_mask = NCT6776_TEMP_MASK;
+ void xe_sync_entry_signal(struct xe_sync_entry *sync, struct dma_fence *fence)
 
 
