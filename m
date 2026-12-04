@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381074;
-	b=aYEp76W9kpxJpISHQohHZsPKrvjKIzl4ZjESwdhx6uEUYZZGWhKUiGJ+5no0uHg1o3KF
-	 1Hb4mj0/6k7GRYcAF04b0mLcnrjIQ2xo3Ye0CIWKMiw3t64A0zsmXWtnQusRnffRwJRwG
-	 nR1QnTIokdYAXLlRr1VZ+giRBaallPRMqVEOGyO82kj4pAvT/O6GN93m2ASibeCLCl9A7
-	 Exf1H7u2XxVThqqmL+GkRlXdpP4e50xjLiobWmfZJRQoe48/fX8Lgf4JeDAuZW2ZbCRQH
-	 Z3BH8BBV6VziNuPQQo9CzaxdhQG6ObQ7uWwRFmlOtzbF+CFUcFM6AXFhFtbzOvfmw4g==
+	t=1796381076;
+	b=SRyDnP4N+xGQckqRNP439Ix1U1LJ3VzRUaffOIESHkg/gKxr0b/M4icXP5Zp+/MPJKOe
+	 q+9UUal2NJQ57t5NjtfYOHK6NoB12SkWQ2jQTwLkQvYXPUc6xpz2UkenI90G7LZ9iSRcU
+	 DHEtiGIJmETHV/LwwGNKcHTK6sFFhBNyttsfSIJMtDNyrHHGbsUHPEGye5/YVNVMqlxJN
+	 ydEPcTSl6gph3LV7qVQ1Y/S+Y89Y1uHiEkozhayVW6MWS2vW9t/TcYAbQTzWOzagXe4SP
+	 a3aiaAHfTKjfHIXuc2EsDr1kuwmuo3jyw2STNUb7Sq2T+/711lr5NlEoMPAt0NWko2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381074;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381076;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ojjBz1J/yhlucq3SQ5Z+OytfgHEBIQCR6l97/pqqXms=;
-	b=V9RFxjQD+RxlKsUhWZCh3Xqcf6M1VPvP5QN1UZnFWHAud0JDWuRXCSggQ/aOmrGpbxNY
-	 7ocQ9Qxx6WqNYJqJx3uRUiDYBMgkBx2/PefxBCQU7KxjrXGRFkVz7VyvsdqeMcMUkl919
-	 mA8OVxErUoZJv9FXuCQkk2tkKicPfPfRn6pSIHOGba/gFSO+DsIxiZmLUiF4xvAXavKVH
-	 +FvDzRCNSLGXehHO60XUeJJk8hWScOGp9zvFLaa0iNurVfDhdSHJlCNXfHh9WHRzdP4ap
-	 LH0h4MVrRJwIM6vV/kLXURXVQG9u/69MGraFF/oJaE53rVXuWG8OSbF/kMdWHi9Ir9g==
+	bh=IXBo3Rt8hrpn/fPv7GoF2Kq9PE5h8h1UeYtV+BIhpVw=;
+	b=X/TNvn7INBuHHrK3rSoyPuS1V0NLN0TaxoDB3VRAWj1O6EuVqU3mH/YPdbEx64f9gSdR
+	 H0EhfDYTePCg7hQZoevHAY6MmEuS92V2jlymCRwVCanlUvKHWhNSehQLD7aPg1qrDeJBd
+	 /47HLo/jUaLRy6mZ0y61OQeFAaKKJdWrfvFXJ2YKnJV8fThYX9MGXfpObly9PHjqS1Mdh
+	 2oiUk9kYljonf2BcEsDf9TNKTMWDxjQJ8qmwRWiEHFcElCRhqqHLy5qMkbpckrsRafpop
+	 8DTsraRE09n661GYsHJgJpV1yzVM1bzcI6FBo4kelLmOBPJ/Pu5yMdi/dPHJzQGkrxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nfpH+tw0;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UIw4b321;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9777B606A322;
-	Fri,  4 Dec 2026 10:44:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5157606A322;
+	Fri,  4 Dec 2026 10:44:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nfpH+tw0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C273E1F000CE;
-	Fri,  4 Dec 2026 10:44:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UIw4b321
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C71B1F00931;
+	Fri,  4 Dec 2026 10:44:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381074;
-	bh=ojjBz1J/yhlucq3SQ5Z+OytfgHEBIQCR6l97/pqqXms=;
+	s=korg; t=1796381076;
+	bh=IXBo3Rt8hrpn/fPv7GoF2Kq9PE5h8h1UeYtV+BIhpVw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nfpH+tw0zv0PyLuuphPZOFH57P5RJM7Cduk/ewpxc/VNCLM+SvokyHPxaC887vqBS
-	 DhWDaX5+S4yOHoycnDAHmDM66A0uk+Mn+VkRWsM53qp9phc9uNmYEQ4OUWeszLCKW4
-	 JvHaPfpMCdEk3YJIBFYAEOvp5NHbKi+6fwr8i7Yc=
+	b=UIw4b321Pm4zetgyjQegxLNXvWT0KBcKqykwnyqQAjI3KLZd7wCL92gtYyVIVkoNU
+	 rGvFlkCzojSJNcTLvFHZEQ2lm+1bkCYs385mfHNMzbuwsAWe6+OTrMAA1ucLufzTM1
+	 Hk537vC1inqIGS8vfrd7DvSahkcf4A/5GPvSnL1s=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Chris Mason <mason@kernel.org>,
 	Baolin Wang <baolin.wang@linux.alibaba.com>,
 	"David Hildenbrand (Arm)" <david@kernel.org>
-Subject: [PATCH 7.3 547/742] mm/rmap: fix PTE table overruns during batched reference checks
-Date: Fri,  4 Dec 2026 19:06:51 +0900
-Message-ID: <20261204100649.690136717@linuxfoundation.org>
+Subject: [PATCH 7.3 548/742] mm/rmap: fix PTE table overruns during batched unmap
+Date: Fri,  4 Dec 2026 19:06:52 +0900
+Message-ID: <20261204100649.716623902@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -70,11 +70,11 @@ Content-Transfer-Encoding: 8bit
 
 From: David Hildenbrand (Arm) <david@kernel.org>
 
-commit 2d9b9352ef885837f246225e9b814a05e9ed2a4a upstream.
+commit d8bbf585893c7868234b71d7e7f32484ed0d8458 upstream.
 
 With a folded PMD, pmd_addr_end() simply returns the supplied end.
-folio_referenced_one() can therefore walk past the PTE table when
-checking references to a large folio.
+folio_unmap_pte_batch() can therefore walk past the PTE table when
+unmapping a large folio.
 
 Folded PMDs are uncommon, but can occur even on arm64, for example
 with 64K pages and a 42-bit virtual address space.
@@ -82,11 +82,11 @@ with 64K pages and a 42-bit virtual address space.
 Use pte_table_clamped_end() to clamp the range to the PTE table and
 VMA boundaries.
 
-Fixes: 52e054f71840 ("mm: rmap: support batched checks of the references for large folios")
+Fixes: 354dffd29575 ("mm: support batched unmap for lazyfree large folios during reclamation")
 Cc: stable@vger.kernel.org
 Reported-by: Chris Mason <mason@kernel.org>
 Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
-Link: https://patch.msgid.link/20261111-pte_table_clamped_end-v1-3-2dbe339c487a@kernel.org
+Link: https://patch.msgid.link/20261111-pte_table_clamped_end-v1-2-2dbe339c487a@kernel.org
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
@@ -95,14 +95,14 @@ Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 
 --- a/mm/rmap.c
 +++ b/mm/rmap.c
-@@ -975,7 +975,7 @@ static bool folio_referenced_one(struct
- 			pteval = ptep_get(pvmw.pte);
+@@ -1980,7 +1980,7 @@ static inline unsigned int folio_unmap_p
+ 		return 1;
  
- 		if (pvmw.pte && pte_present(pteval) && folio_test_large(folio)) {
--			const unsigned long end_addr = pmd_addr_end(address, vma->vm_end);
-+			const unsigned long end_addr = pte_table_clamped_end(address, vma->vm_end);
- 			const unsigned int max_nr = (end_addr - address) >> PAGE_SHIFT;
+ 	/* We may only batch within a single VMA and a single page table. */
+-	end_addr = pmd_addr_end(addr, vma->vm_end);
++	end_addr = pte_table_clamped_end(addr, vma->vm_end);
+ 	max_nr = (end_addr - addr) >> PAGE_SHIFT;
  
- 			nr = folio_pte_batch(folio, pvmw.pte, pteval, max_nr);
+ 	/* We only support lazyfree or file folios batching for now ... */
 
 
