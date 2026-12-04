@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382708;
-	b=JCujEN94Hn5AmPGqAILWJOiB9FGNWAUgVgn1k4SwME0TiXzbaUeyt2uyAMo0510KDsra
-	 qYmbzVs6t4gvrSlg+aFq4NDbgXqpGBGHBJrAj5TvwrdJHehiedTQPRGHQHFpVTWxx1ihm
-	 CI/8NvrzuJhM6WKvtiKFLd8/0UqBgcKPuidL7dKFrLD4xCcYONLkJ/+z/vbCHPobA09zd
-	 uwpPkxJNva1nnqOphaf5Ug4dNx/HPfuEVZHTOcFWcfo5tMRBGCAKXvpWtcfro/vmMOpKD
-	 tBFIX5tCmCuUYqoctf8DOUBvHzmBb1nZv4TkavAlvxhtNNdBHWSdeyK8l1ZGUG9vXMg==
+	t=1796382710;
+	b=pJw3yhxDJvAhmNU4/5OQPF5Z3HoyBdP9SMlkyblH7uuFoetEcR/sSbzJ+Ga06KrRhFsE
+	 cwhh+XUgxTkcWJKo8hZ7+YVbM48QZ9JVjWCN7Nm4TXxiQg5IBC2mgkXeW0QMn2wZ4Y4/A
+	 h+UYg7RcCQCXfpnwLjP3pgtQtc1LbTpWxuBBI2XfMaj22M8IYWWDyLcjzgl5cH3uJpU62
+	 3KuGc3kpmhbpH6a12aoJaejR8AkBOvgEcsQxZip8wB3ATdq+J6gFk/jemlZcRrYvMmbYW
+	 M9qs6TjgCLHCR+B2Gt64ASWy1jdKaPDenVQnZ4pEn+GrxMW2SC9OHK+wXwnEVb/3cnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382708;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382710;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=lF9MFi1TTAB4pMFKUEmImUJknibRDic/idOr7meVDW4=;
-	b=QmBKFX3cQzoxSekqYToT8EHgKDFqUbphzqjGygmYV0DQe9GX/G4WzWGuU8Z4RTejWGl0
-	 tzEF+e6a1mMHgHwhT+MInPxw8d/5kocUxJubwcWXSNGHRPCvFeupsBviBubFRA+dteTOe
-	 hFxU32/i2w33HrfnuO+mDTLcf2hEAf8SpRYJuvKqVlz7bEXTIe5Ko44seJAVTR4mmLkBV
-	 dOqcXdf5SJd/btjMldqbYTEBH2DgxVHpxBAhpf3WhtoIKqw2LpXlG6j3LUi7bNWRKhEVQ
-	 4rVRWR3UNO1if4OYEC3ZUN2VPwi28qosZG1Kg81UJPpfptLhXmVZ8flx7n59iuLP7bg==
+	bh=BGSreAY+CZlXuICVnarK6NvamKWd3+ETuUTpFMQBwC0=;
+	b=vLkKqR1vWPWVJCZbbFDrT4WUVOUpdkyzlz/tuhCv8JavEOqVk8Lu7yr3X7h788GDaKe4
+	 PNkW0Tfo4Z+JgQycJphGbF9vpThke39S/MzETpE4eX5/iJwTI0ODdtk0IepWv5orzIdnu
+	 sDneNHGVgEgALQ7gPX5L/xBsnm4KU1QEZ6w4QipAbpJWSWpQMeD9a56EcHJXAbtQohSE9
+	 FsPdlQ49XxuzYP408XHdQvkLtLz/0thYF6h3hvBiV5pyMcK4KHvRnKkY2w0yJmym/619N
+	 XrlqBGoMkwNKGexU+lfkzxd0kAHLdcbotx7+o7vMmOwpumkodUnatY8KKEnnWBROJNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fFnxE2Ga;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=F+PrbRV8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAB6D606A322;
-	Fri,  4 Dec 2026 11:11:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5E22606A322;
+	Fri,  4 Dec 2026 11:11:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fFnxE2Ga
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E3D771F000C2;
-	Fri,  4 Dec 2026 11:11:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=F+PrbRV8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 235051F000CE;
+	Fri,  4 Dec 2026 11:11:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382708;
-	bh=lF9MFi1TTAB4pMFKUEmImUJknibRDic/idOr7meVDW4=;
+	s=korg; t=1796382710;
+	bh=BGSreAY+CZlXuICVnarK6NvamKWd3+ETuUTpFMQBwC0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fFnxE2GaxMT1pVALtCIm9hQ8TaqP2DgYxTYP4Wd0KwqRAu/izfPnq0mugn2zMKWBu
-	 HqWIYovbS2KLf3JX1U7hLl7t7RC8SJW1lGAkhf9utV/IkyCt3CW2dM2S3i+UGsJS99
-	 s6MtmPVZM5G0nVW4Xw+eFqrlZoIXaH1A234jjzzA=
+	b=F+PrbRV8hExvwJ/jdIJ4LjPSbIpU5snrKonmASV3M5V2MBr9jOfABY7BdUec5M1VY
+	 DwlIzCtRO+QyNYlGqD76AdUaoz+fa4WzZBgur7H+GcOCUkdiirtHOaYoaaOVqQM7Sm
+	 KmjkaLSPsnjGkEToSArbtkUcDp1a2rP3EUg5JfiY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Christoph Hellwig <hch@lst.de>,
 	Shao Mingyin <shao.mingyin@zte.com.cn>,
 	Keith Busch <kbusch@kernel.org>
-Subject: [PATCH 6.18 569/703] nvmet: handle short reads and writes in the file backend
-Date: Fri,  4 Dec 2026 19:07:48 +0900
-Message-ID: <20261204100642.903429580@linuxfoundation.org>
+Subject: [PATCH 6.18 570/703] nvmet: roll back queue bindings on connection failure
+Date: Fri,  4 Dec 2026 19:07:49 +0900
+Message-ID: <20261204100642.929868066@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -70,55 +70,58 @@ Content-Transfer-Encoding: 8bit
 
 From: Shao Mingyin <shao.mingyin@zte.com.cn>
 
-commit 1738de07a79b9abdcffe03571c442033b80e7fed upstream.
+commit 3f82752e089283eb8204b9d2ebd8246077031173 upstream.
 
-When the file backend falls back to its bvec mempool, large requests
-are submitted in synchronous chunks.  A short completion advances the
-file position by the full chunk length and is eventually overwritten
-with the total request length.  The target reports success for an
-incomplete write or returns unread buffer contents as valid data.
+nvmet_install_queue() publishes the SQ controller pointer before
+claiming the CQ. If the CQ is already connected, it leaves the SQ
+pointer and the controller reference taken for it behind on failure.
 
-The common completion path has another short-I/O case: a zero-byte
-return, such as a read at EOF after the backing file is truncated, is
-passed to errno_to_nvme_status() and becomes success.
+An install_queue() callback failure also leaves the CQ bound after
+clearing the SQ pointer. The reference taken in nvmet_install_queue()
+is in addition to the one the caller already holds: the caller's put
+releases the reference acquired before the call, while this one belongs
+to the CQ binding. It is not released on this path, so the controller
+stays alive and a Connect retry on the same queue keeps finding the
+stale binding.
 
-Stop at any incomplete chunk and convert nonnegative short completions
-to -EIO in both paths.  Preserve negative errors and full completions.
+Clear the tentative SQ binding and release the extra reference on a CQ
+conflict. On a transport installation failure, destroy the CQ binding
+as well, so its controller table entry and reference are released.
 
-Fixes: d5eff33ee6f8 ("nvmet: add simple file backed ns support")
-Fixes: c6aa3542e010 ("nvmet: add error log support for file backend")
+Link: https://lore.kernel.org/all/20261106015842.3534898-6-kanie@linux.alibaba.com/
+Fixes: bb78836b3a7c ("nvmet: fabrics: add CQ init and destroy")
 Cc: stable@vger.kernel.org
 Reviewed-by: Christoph Hellwig <hch@lst.de>
 Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
 Signed-off-by: Keith Busch <kbusch@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/nvme/target/io-cmd-file.c |    7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ drivers/nvme/target/fabrics-cmd.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
---- a/drivers/nvme/target/io-cmd-file.c
-+++ b/drivers/nvme/target/io-cmd-file.c
-@@ -113,7 +113,7 @@ static void nvmet_file_io_done(struct ki
+diff --git a/drivers/nvme/target/fabrics-cmd.c b/drivers/nvme/target/fabrics-cmd.c
+index fc626c2fd2c9..6f0fc695e649 100644
+--- a/drivers/nvme/target/fabrics-cmd.c
++++ b/drivers/nvme/target/fabrics-cmd.c
+@@ -216,6 +216,8 @@ static u16 nvmet_install_queue(struct nvmet_ctrl *ctrl, struct nvmet_req *req)
+ 	if (old) {
+ 		pr_warn("queue already connected!\n");
+ 		req->error_loc = offsetof(struct nvmf_connect_command, opcode);
++		req->sq->ctrl = NULL;
++		nvmet_ctrl_put(ctrl);
+ 		return NVME_SC_CONNECT_CTRL_BUSY | NVME_STATUS_DNR;
  	}
  
- 	if (unlikely(ret != req->transfer_len))
--		status = errno_to_nvme_status(req, ret);
-+		status = errno_to_nvme_status(req, ret < 0 ? ret : -EIO);
- 	nvmet_req_complete(req, status);
+@@ -242,6 +244,7 @@ static u16 nvmet_install_queue(struct nvmet_ctrl *ctrl, struct nvmet_req *req)
+ 
+ err:
+ 	req->sq->ctrl = NULL;
++	nvmet_cq_destroy(req->cq);
+ 	return ret;
  }
  
-@@ -150,8 +150,11 @@ static bool nvmet_file_execute_io(struct
- 		if (unlikely(is_sync) &&
- 		    (nr_bvec - 1 == 0 || bv_cnt == NVMET_MAX_MPOOL_BVEC)) {
- 			ret = nvmet_file_submit_bvec(req, pos, bv_cnt, len, 0);
--			if (ret < 0)
-+			if (ret != len) {
-+				if (ret >= 0)
-+					ret = -EIO;
- 				goto complete;
-+			}
- 
- 			pos += len;
- 			bv_cnt = 0;
+-- 
+2.56.1
+
 
 
