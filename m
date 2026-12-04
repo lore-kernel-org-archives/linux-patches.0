@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383033;
-	b=18g4FrjobwaHBvgg5OHbLWK1Ibz1KJk7zDrWBM+Bk0WqBev/hsCFiZMxuGX8jMHh3p/A
-	 12ojcdLhyOHLln5w/cVJcuf36FRcog5Ep3uAimAljCZ3LVrQsd+NAeVDQehKgwsg6vHlz
-	 n6ku6mbL+3WI0eZIJMxjiAjXGSxXkeFbUNJBYkBo/xw8OCjQZdKFlnaH5gSbYo9VVgtZL
-	 TTAbSx8wV1E+/gzTAj8SpOJSIhD8Jq12AjE+9BA4r3wuwg5TyFWvUC261UMl6Fj6BPEl5
-	 1I8m6hslpfnBIuRJvfQSzaY82PAbuVln9s8prxrLPxNV94/+L0bDB/XeVHKLHqwkc/Q==
+	t=1796383037;
+	b=SPq4iA9WyF8M+Z+B6v5BPEGynTNe/pvSm26y+Nk3o7cTeMJrmhBxyFcnWHZ0P1XEquOJ
+	 1UD9q1zb1/ju0nM/MtvFMJVwgZp3GfZulwfLPLuwGKNuhI4PH6vKPxe0E7qHFE2FXhHU1
+	 C7iy5zwt1z8G9KRwMaKLL08itndZHSbfu/7DXcwfMPDZxuiRZKQa1OX9c1sXkveaaXnx9
+	 LdGavV7k1GMPRTsb7z2+HWYSl4dhyrZn/IzRdxxzDUpCBD4N6zHAp5Tc5bmfZ7g6tvrt1
+	 g0p385e9dye7HfTodtQEh01L3ChKE0LSGmMuPTDdA6lF4yyAqH/6GO/J4IYPcgqQhqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383033;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383037;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=9FQgSC7ISDhq8AMOfwuYg8NUiWY7dtGJio7MGZaWNOs=;
-	b=LE0AS1xr24y8x0A6rrLwtc46m7kHkmU94cFit/6X72iozYOZCg3XmwvWFgRsKUwb1CDw
-	 nVk/vHzDJpMZjBvGrxJKdh7nm4IifUQFtxuTOVJOXPsAX0v9zv74SbiLgg0iNpNhHKlDP
-	 QCCFLzZKg36b8A7YzpdA444yM1WsMoZgZnkkcEHJXoBxsNmI8o8Y54cUTqZJsAUbY5Ahs
-	 Ykahy9Dz+5FIt6SZmFEiHxMw+iaDI+joxnRxgCxPP/W2iCK/tSBO6uGt8IQcdTnCNssmv
-	 xKEqXJsi1Fx0uqk0vZzXU7rHk/cXZgoiz0c90OtYIhqB7j8RW5MJh7MwyFgEwT81j1A==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=940kL0u10rzLxkqNwvvLBpP5u84NCFPBdZvC9J2eN/o=;
+	b=SRfyRqq2bWZ/dBIUe6yHOaSzf+KgH0Kjw4TThnTBZ/1dS0tKhcvDv2VQ7yv+lDh1M9nC
+	 +wv9V86vPeRmK2RyKEjX6QNo30GH0byG7KxNHH8oAtmRqpvFkQDjgXw8FX78FqOttzoNj
+	 UJyvtcyMfCgZLc5o4IqaWPIIQws/22QtSBqKfPOdM+Q2U/1nJTO8gU4x+i9tYzBD+7IWA
+	 p5Y5sW1g+tB0FYl4Mf7/HrQPM+4MA2mBIhoqKmdZwXO+moLktlp5N0jPU5e3w5I2B7VsD
+	 UdcfaB9TbKf5XRxkd/efTOmQLhuzRvZz/70MdOwJOsdvtukPjdWUSgDXQZBY6l/xIgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sjcO5KbO;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sdVzTwsm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2E07606A330;
-	Fri,  4 Dec 2026 11:17:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 200C2606A32F;
+	Fri,  4 Dec 2026 11:17:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sjcO5KbO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F5DA1F00931;
-	Fri,  4 Dec 2026 11:17:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sdVzTwsm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6CDEF1F00A0C;
+	Fri,  4 Dec 2026 11:17:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383033;
-	bh=9FQgSC7ISDhq8AMOfwuYg8NUiWY7dtGJio7MGZaWNOs=;
+	s=korg; t=1796383036;
+	bh=940kL0u10rzLxkqNwvvLBpP5u84NCFPBdZvC9J2eN/o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=sjcO5KbOQnqituzAwxJKVB5WYXSgrhlcvws3L5/ARWAE9wM0VToVnj3YO5jbbOwZM
-	 g8+9ahAMA1XtGXjzerQ/A6op8U7jz1SjFIwNABmWZj/+LhKu/pGAGLO4CDgLvTDozD
-	 YxEHC0RxVLkJYDw2C0ZpOl5yMjuPluD3s7p04q+g=
+	b=sdVzTwsmM3HipeJVXhcHYqtWj1H0SURF7TgYaK7Tl/y3tlSOcKbh1vhVv3s9DsjD9
+	 /eS5DAzQ1QJIvBfvVIZh9ntE8QyIWTVH7V2HyBHoY90DiVriyWttHw+XFuhszHdSJV
+	 63poXs1X2uIVT11Cmk2V1XT4CKU1VeYj7s4QrfPs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
-	Marc Herrero <marcht@proton.me>,
-	Mark Brown <broonie@kernel.org>,
+	Dwi Siswanto <me@dw1.io>,
+	=?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack3000@gmail.com>,
+	=?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 698/703] ASoC: qcom: audioreach: use a 32-bit container for S24_LE PCM
-Date: Fri,  4 Dec 2026 19:09:57 +0900
-Message-ID: <20261204100646.412213652@linuxfoundation.org>
+Subject: [PATCH 6.18 672/703] landlock: Fix layer composition of LANDLOCK_ACCESS_FS_REFER
+Date: Fri,  4 Dec 2026 19:09:31 +0900
+Message-ID: <20261204100645.680027864@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -63,77 +63,97 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Marc Herrero <marcht@proton.me>
+From: Günther Noack <gnoack3000@gmail.com>
 
-[ Upstream commit feb416ba626e95b12fc238587f8fee93cae66c9c ]
+[ Upstream commit 0ad8ea7fa7dc0f0d0e45f7ed4933d5433dac4291 ]
 
-SNDRV_PCM_FORMAT_S24_LE carries 24 valid bits in a 32-bit container, but
-audioreach_shmem_set_media_format() and audioreach_pcm_set_media_format()
-set bits_per_sample = bit_width = 24 in PARAM_ID_MEDIA_FORMAT and
-PARAM_ID_PCM_OUTPUT_FORMAT_CFG, which tells the DSP that the samples are
-packed 3-byte words.
+In landlock_get_fs_access_mask(), only add the
+LANDLOCK_ACCESS_FS_REFER right if any filesystem access rights are
+handled at all.  This prevents us from accidentally treating
+non-filesystem layers as if they handled LANDLOCK_ACCESS_FS_REFER.
 
-q6apm-dai advertises S24_LE, so with a topology that allows it on a
-playback front end the DSP walks the buffer with the wrong stride. On
-QCS6490 (Radxa Dragon Q6A) this crashes the ADSP audio_process:
+landlock_get_fs_access_mask() is used when initializing the layer
+masks for doing access right checks, so this bug meant that we
+unintentionally denied "refer" (e.g., link, rename) operations in
+layered cases, where the same operation would have been accepted if
+only either one of the two layers had been enforced.  If the rulesets
+individually allow an operation, the composition of these rulesets
+should also allow it.
 
-  PDM: service 'audio_process' crash: 'EX:audio_process:0x2:...'
-  q6apm-lpass-dais ...: Failed to start APM port 113
-  remoteproc remoteproc0: crash detected in adsp: type fatal error
+The bug only manifests as soon as one other layer handles filesystem
+access rights.  Otherwise, Landlock filesystem path walk is guarded by
+an early exit for the case that no filesystem-enforcing layer exists.
 
-Use the container size (32) for 24-bit data and keep bit_width = 24,
-alignment = PCM_LSB_ALIGNED and q_factor = 23. With this change S24_LE
-playback works on the headphone path (codec DMA RX -> LPASS RX macro ->
-WCD9385), tested with the back end at S16_LE, S24_LE and S32_LE and at
-48, 96 and 192 kHz.
-
-The DSP then reads each 32-bit word as Q23, so S24_LE samples must be
-sign-extended into the top byte, as alsa-lib's conversions do.
-
-Fixes: 25ab80db6b13 ("ASoC: qdsp6: audioreach: add module configuration command helpers")
+Reported-by: Dwi Siswanto <me@dw1.io>
+Closes: https://github.com/landlock-lsm/linux/issues/67
+Closes: https://github.com/landlock-lsm/go-landlock/issues/66
+Fixes: fff69fb03dde ("landlock: Support network rules with TCP bind and connect")
 Cc: stable@vger.kernel.org
-Reviewed-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-Signed-off-by: Marc Herrero <marcht@proton.me>
-Link: https://patch.msgid.link/20261116-q6apm-fixes-v2-1-ea89fb43316a@proton.me
-Signed-off-by: Mark Brown <broonie@kernel.org>
-[ sashal: Adapted the PCM hunk to the older context, keeping the existing single memcpy for channel mapping instead of the newer logical-mapping loop. ]
+Signed-off-by: Günther Noack <gnoack3000@gmail.com>
+Link: https://patch.msgid.link/20261113-b4-landlock-refer-nonfs-layer-v3-1-02d7e42bcdfd@gmail.com
+Signed-off-by: Mickaël Salaün <mic@digikod.net>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- sound/soc/qcom/qdsp6/audioreach.c |   10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ security/landlock/errata/abi-4.h |   21 +++++++++++++++++++++
+ security/landlock/ruleset.h      |   13 ++++++++++---
+ 2 files changed, 31 insertions(+), 3 deletions(-)
 
---- a/sound/soc/qcom/qdsp6/audioreach.c
-+++ b/sound/soc/qcom/qdsp6/audioreach.c
-@@ -1143,7 +1143,12 @@ static int audioreach_pcm_set_media_form
- 	media_cfg->interleaved = module->interleave_type;
- 	media_cfg->num_channels = mcfg->num_channels;
- 	media_cfg->q_factor = mcfg->bit_width - 1;
--	media_cfg->bits_per_sample = mcfg->bit_width;
+--- a/security/landlock/errata/abi-4.h
++++ b/security/landlock/errata/abi-4.h
+@@ -13,3 +13,24 @@
+  * protocols to operate without unnecessary restrictions.
+  */
+ LANDLOCK_ERRATUM(1)
++
++/**
++ * DOC: erratum_5
++ *
++ * Erratum 5: Denial of ``LANDLOCK_ACCESS_FS_REFER`` in layered domains
++ * ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
++ *
++ * This fix addresses an issue where ``LANDLOCK_ACCESS_FS_REFER`` was implicitly
++ * handled in domain layers that handle no filesystem access rights.
++ *
++ * With this fix, a reparenting operation is allowed in a layered Landlock
++ * domain if and only if each layer, enforced on its own, would allow it.
++ *
++ * Impact:
++ *
++ * In kernels without this fix, if a domain combined a layer that handles
++ * filesystem access rights with a layer that doesn't, the resulting layered
++ * domain would deny all ``LANDLOCK_ACCESS_FS_REFER`` operations, even when the
++ * filesystem layer granted these operations with a rule.
++ */
++LANDLOCK_ERRATUM(5)
+--- a/security/landlock/ruleset.h
++++ b/security/landlock/ruleset.h
+@@ -282,9 +282,16 @@ static inline access_mask_t
+ landlock_get_fs_access_mask(const struct landlock_ruleset *const ruleset,
+ 			    const u16 layer_level)
+ {
+-	/* Handles all initially denied by default access rights. */
+-	return ruleset->access_masks[layer_level].fs |
+-	       _LANDLOCK_ACCESS_FS_INITIALLY_DENIED;
++	access_mask_t handled = ruleset->access_masks[layer_level].fs;
++
 +	/*
-+	 * bit_width is the number of valid bits in a sample, bits_per_sample
-+	 * the size of the container it is stored in. S24_LE keeps 24 valid
-+	 * bits in a 32-bit container, so it is 24/32, not packed 24/24.
++	 * Handles all initially denied by default access rights, but only for
++	 * layers handling filesystem accesses.
 +	 */
-+	media_cfg->bits_per_sample = mcfg->bit_width == 24 ? 32 : mcfg->bit_width;
- 	memcpy(media_cfg->channel_mapping, mcfg->channel_map, mcfg->num_channels);
++	if (handled)
++		handled |= _LANDLOCK_ACCESS_FS_INITIALLY_DENIED;
++
++	return handled;
+ }
  
- 	rc = q6apm_send_cmd_sync(graph->apm, pkt, 0);
-@@ -1197,7 +1202,8 @@ static int audioreach_shmem_set_media_fo
- 		cfg->sample_rate = mcfg->sample_rate;
- 		cfg->bit_width = mcfg->bit_width;
- 		cfg->alignment = PCM_LSB_ALIGNED;
--		cfg->bits_per_sample = mcfg->bit_width;
-+		/* S24_LE: 24 valid bits in a 32-bit container, see above */
-+		cfg->bits_per_sample = mcfg->bit_width == 24 ? 32 : mcfg->bit_width;
- 		cfg->q_factor = mcfg->bit_width - 1;
- 		cfg->endianness = PCM_LITTLE_ENDIAN;
- 		cfg->num_channels = mcfg->num_channels;
+ static inline access_mask_t
 
 
