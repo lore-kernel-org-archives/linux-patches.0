@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389496;
-	b=yHFwEPx5rtbJhvwEN4s82QJOcRiNXEteZ7F5j8PCy/UuCva9mlLU1UmmN9T6yFDu60Ef
-	 Ttqi50cizinDcuJyGDLGxolJ+KKw9LkfYfiG9hObLuthQch3036XsPSCYjf3AMXi425kc
-	 9nj4DIRuFPrYP5eeKUqF77jucDdpjWsUr6yBuwwof+KfbfPAaWRRV5bWSW5mp2J1sgDdt
-	 D3PcmGgp4NhErsrLqhcq/KSbWLRL8Ff4smM69AoIruDGvnhFecFiSSrl6iqob9Bj2wjS/
-	 SPiRKcuOHo42uT6A2VQTfueXyg0f8Q7iGU0XLn1y+Guek5HkRvNExN8JlZpbUUbBuhg==
+	t=1796389499;
+	b=W6U0lQ4WuQ2/vFpTUTYI7tQRJqgtnyWIqlZqrRePzeq1RI73Zs1fQYOjHcxg3yjnpJfB
+	 Cl2XUxloViMBU0+j3Qs58ZkLgIJIgN5SScfVktUuKN+Xmulk1rO+qxdAL67hfMN4vSB/5
+	 hQWw8+c5/XeEH/1wfsPQ/fsA1Gjx0r3t14ubBb0iOWy6XEG9VVyD1ECgbFk07KHJ+lmvK
+	 IVaPqUW3J/HxYVHOxVbXTrOd/9b0VNwntYl5w7rh10VL7apf7qf+QhAYCfdPgHE+WRCM5
+	 IgPpgjiiTepSv2b3HTmVZ2UsSZ80uRnzRB3MDnTZnjFRD/ITMJcM5Upzr4kvd5X6RfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389496;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389499;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=qReseVsgmiVrCS90YLilX7ooY+2ANXbKCEY4K06jRDY=;
-	b=ieLpPfiCmNGQGBRrWToMikoXlvguFjnRHFLuQZlt5TGO0oeJZNDKAh/UZ5EIbfMbtvNl
-	 +VCrg1ofQ+NlLDtOKxsUy0KSWZuAO2V6VY7LZTKYyCxD4MhtE2Kc4TwPpEDXvoC9c+yBs
-	 REJUlI3wuWCMB1rzHZZXJ0YqcTZMJGitW0mqH/MTsF/wXs3cj9h7uG34Y1DQL1q7Pl1Hu
-	 0T88gPBypH8UlIn5i8iPu/kiDzkwnIcD7d/dnT0wWLpBVvxkO1G95ta0e2JbYQUpNW7r/
-	 Di7x8B55iLor/aVqCmC5ECxchkKMhXIgQjSWbWXzDA2hlstyB7qpoiMuclg7gP6uayQ==
+	bh=BXiWVoWTbc2kvqLNuFpQ7BNrfR0touljvem/JuxbDCY=;
+	b=G+DTny1Tb5+9pP6YeLNX55hAEDBEaLwadZuCI6RwAkXY2afJISFzAoLEYKnhK13S28yV
+	 y725A0R0mHHX9klMWW8C93AsfZ0HpNJSj3mb4cDAxo/7pqaqJArfK8dbiSpjDcT/YVMDC
+	 5HLnxP3tyap26GaOZhyePcA6GGxU3ozMfT4ZD/4pmzmtyMY6qmC7LDmKPQ6CbCb7E9HsR
+	 feLI6/ZiZCuyrn1/8VGWDcdj64C3kBBMBkHTKp8wNNAs8TrY7ZIyFAlX64AX0X/oCDJo0
+	 AyCZa4brULYKoipYWOkEno0TznpWerJnxmCNQCOPOZlKQWz9WPv8Lrvefw4pHSIVrZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Klwb9Qwb;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="P/kprjBr";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAB1E606A322;
-	Fri,  4 Dec 2026 13:04:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85D22606A32C;
+	Fri,  4 Dec 2026 13:04:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Klwb9Qwb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E80131F000C2;
-	Fri,  4 Dec 2026 13:04:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=P/kprjBr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 706D51F000C2;
+	Fri,  4 Dec 2026 13:04:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796389496;
-	bh=qReseVsgmiVrCS90YLilX7ooY+2ANXbKCEY4K06jRDY=;
+	s=korg; t=1796389498;
+	bh=BXiWVoWTbc2kvqLNuFpQ7BNrfR0touljvem/JuxbDCY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Klwb9Qwbs8YR0eOvGgO9uwsqV8Pz69u3elPwSYPXqmDg9ndzdZM3YeuZTTknaWRhq
-	 50vg5UMWhNS7A6xGdfKx6BE0uWCpt1gX2Px01pS7JWPR+Q3INZiDaIRlUK4bbSma95
-	 x2MiFyfUclqUJOpX+lSWkQSdAMvy+3e1TINZnekA=
+	b=P/kprjBrXA2QfRWQ4vqWfu/aEpHKc/eGDB3Jj/MgPQFkTOwoFN2gm7y67it1R3Gp+
+	 H9WZLJuNnRxxgVJrAIqiPsSCrKl1lBOR6/9BEetl7q1AJ37aLZ5FI8YgJ3mF6IpCkT
+	 tABLhYvViMFTTITb0J3wQCNZovKRBd01zOtBQUK0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Shao Mingyin <shao.mingyin@zte.com.cn>,
-	Keith Busch <kbusch@kernel.org>
-Subject: [PATCH 6.1 1012/1059] nvmet: zns: return the namespace lookup error for Identify
-Date: Fri,  4 Dec 2026 19:09:03 +0900
-Message-ID: <20261204100710.195578133@linuxfoundation.org>
+	Bradley Morgan <brads@mainlining.org>,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>
+Subject: [PATCH 6.1 0977/1059] powerpc32/modules: Reserve a PLT entry for ftrace_regs_caller
+Date: Fri,  4 Dec 2026 19:08:28 +0900
+Message-ID: <20261204100709.317248622@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -67,45 +68,50 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Shao Mingyin <shao.mingyin@zte.com.cn>
+From: Bradley Morgan <brads@mainlining.org>
 
-commit 687f3014afcd5826fa3d8f40b445f647b5a379b6 upstream.
+commit dc6eb6f08be536223e8289c7a8b1f515b1355721 upstream.
 
-nvmet_execute_identify_ns_zns() jumps to done when nvmet_req_find_ns()
-fails, and that label overwrites status with a successful copy of the
-zeroed identify data.  An Identify with CNS 05h and CSI 02h for a
-missing NSID therefore completes with SUCCESS and zeroed data instead
-of Invalid Namespace.
+Commit 7dfbfb87c243 ("powerpc/ftrace: Activate
+HAVE_DYNAMIC_FTRACE_WITH_REGS on PPC32") made count_relocs()
+undercount the PLT entries the loader
+consumes: module_finalize_ftrace() now creates two trampolines
+(mod->arch.tramp for ftrace_caller() and mod->arch.tramp_regs for
+ftrace_regs_caller()), while count_relocs() reserves only one entry
+for ftrace.
 
-Return the lookup error instead.
+So the core .plt ends up one ppc_plt_entry (16 bytes) short. The
+walk in do_plt_call() scans for a free slot with
+"while (entry->jump[0])" and has no bound check, so once the last
+reserved slot is used up, the walk steps past the end of the section
+and patch_instruction() writes the 4-instruction trampoline into
+whatever module memory follows the .plt.
 
-Fixes: aaf2e048af27 ("nvmet: add ZBD over ZNS backend support")
+Count the second entry, mirroring what module_64.c does for the same
+pair of stubs.
+
+Signed-off-by: Bradley Morgan <brads@mainlining.org>
+Fixes: 7dfbfb87c243 ("powerpc/ftrace: Activate HAVE_DYNAMIC_FTRACE_WITH_REGS on PPC32")
+Reviewed-by: Christophe Leroy (CS GROUP) <chleroy@kernel.org>
 Cc: stable@vger.kernel.org
-Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
-Signed-off-by: Keith Busch <kbusch@kernel.org>
+Signed-off-by: Madhavan Srinivasan <maddy@linux.ibm.com>
+Link: https://patch.msgid.link/20260923175631.235276-1-brads@mainlining.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/nvme/target/zns.c |    3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ arch/powerpc/kernel/module_32.c |    3 +++
+ 1 file changed, 3 insertions(+)
 
---- a/drivers/nvme/target/zns.c
-+++ b/drivers/nvme/target/zns.c
-@@ -116,7 +116,7 @@ void nvmet_execute_identify_cns_cs_ns(st
+--- a/arch/powerpc/kernel/module_32.c
++++ b/arch/powerpc/kernel/module_32.c
+@@ -41,6 +41,9 @@ static unsigned int count_relocs(const E
  
- 	status = nvmet_req_find_ns(req);
- 	if (status)
--		goto done;
-+		goto out;
- 
- 	if (nvmet_ns_revalidate(req->ns)) {
- 		mutex_lock(&req->ns->subsys->lock);
-@@ -148,7 +148,6 @@ void nvmet_execute_identify_cns_cs_ns(st
- 		mar--;
- 	id_zns->mar = cpu_to_le32(mar);
- 
--done:
- 	status = nvmet_copy_to_sgl(req, 0, id_zns, sizeof(*id_zns));
- out:
- 	kfree(id_zns);
+ #ifdef CONFIG_DYNAMIC_FTRACE
+ 	_count_relocs++;	/* add one for ftrace_caller */
++#ifdef CONFIG_DYNAMIC_FTRACE_WITH_REGS
++	_count_relocs++;	/* add one for ftrace_regs_caller */
++#endif
+ #endif
+ 	return _count_relocs;
+ }
 
 
