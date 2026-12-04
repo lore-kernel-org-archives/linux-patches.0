@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380880;
-	b=OKgNnzvyH3am3NTpPHXCNztE/uDQY7yqF48RlgUerCUP2QIfMxzXB5YAcoAu7GNUmjMy
-	 BhrlYpf3ZVMnMP/Ii35hnG5G/n94ng2GhI/W2dWWaXxxETKXz7DKng+WhFsVm26lYKzFe
-	 w8Ueb90VWpCMLnJrt7CuMlmMRiVuy1fJDHY90e8UCqVm/7FUQ+As6aNIQR4UT7P7ZDFnY
-	 XYMG0z3q1mwHy4AS1TaDw/PdhtKJO2yCTa/jgP8KrtGPuiiSvseizRjhZlaVI7bBs55nB
-	 HG9lqJA1fmPpRSsD38y5d3TGmg0tc1NpeLTg1z3lPKjOq72jYLxXot6ZtyCUXGdLBMg==
+	t=1796380883;
+	b=UGP1VS+kEWc05OS+Z/RrwzXilgex71J+AJafXRTK5iVameyBXMmXdri2b/iqBnQYsfwM
+	 j9zF5LBqdxsity5aWSFrbzefdJZQq75JUqUSdOL4IxnU4NTaLt/PN2bhb1FNLMpaZefuT
+	 sChSWF8WUOKdig1E+pjOXJ31Zu/j9q1xxW2sVkTjqGoLp5coFcZ8Gi3irL4WHvIG7kceM
+	 A6He7PTMN9Ry/AOJw3foc5S9KC/f2RqZD+HA8JtSL8DGysjgCCz1/5WPcTgbD4fKUwlHI
+	 gW6WUOpNninJldCViywuNOQKfWH9isOQBcTMC/f4K22oiEBzQ0j63uV0c1ApoLF0lRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380880;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380883;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=5OUnrMTx09jIK3hjnYBolsYDm8AfhAU1Ct0d3UHDRfE=;
-	b=oSPcuWd6ena8OvZISfcB+1q7GtlSQXRTaoojvB6Pn2GSx7gVMXbaw9uzw9dUgY5Fk7qy
-	 CooJTsmJPXNBxoLZZWNM3/f3s5LeEO2Suwjvq2tV95x1NMcW0YZYMznm4iGdke1hooEjM
-	 QwvKoBN4SGgQLOXYN838cIDWMQJmFxwUnDZptebfvGe2XAUsNJ86ggeqkArXo7lrJsed+
-	 9MFc8gOXmQa/RWukfZR+g1w9ZD38GpDsPX2it/h47KV7uEFStx4TIabWrV2YmvAXePf/A
-	 5drENSzmoAIN63X7k1elvR7nysbuzZhMZExnAeS4N5YO3ppzmZg7jKQSM9XtuflPkvw==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=x/BWKCmXpYaB87GgMkrdMj3GqRNynPx04QDW2f0eR4w=;
+	b=PnZahOHRGO3oLZ7xEcoQYlJ9EtPi5d+/XO+7u4rBdk2abdAlNlGP0dJRDaHuWqnRTVTj
+	 0W9ducYybsOx4s8E3k7+vjbwl8yTNP41u8ANTnfACU5XV5trAEyOuIw66udUhLk/aDBUa
+	 3V00cg0NxM7l577jtRBba6QEB7xUY3pEnNXifsl+5jcbRGN0OjqDxpjnIdbFlbS+Q/mux
+	 UvLN48RdrrglRcDmvUMM7v12ojLlxbW5Aw/miU8nTMbH+2aYjfdgAJsmGVpKrPzs7EAk8
+	 bqT/xcHw5NQr9s7XyAb9/1Nno17ZayGDNgLgyX0OtUbW4ZzxwFNemG3ukcUf+VlVjgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=huXgab5s;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Z10WjGDf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFF5A606A334;
-	Fri,  4 Dec 2026 10:41:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F26E7606A335;
+	Fri,  4 Dec 2026 10:41:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=huXgab5s
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 295F91F000CE;
-	Fri,  4 Dec 2026 10:41:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Z10WjGDf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6BC981F00935;
+	Fri,  4 Dec 2026 10:41:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380880;
-	bh=5OUnrMTx09jIK3hjnYBolsYDm8AfhAU1Ct0d3UHDRfE=;
+	s=korg; t=1796380882;
+	bh=x/BWKCmXpYaB87GgMkrdMj3GqRNynPx04QDW2f0eR4w=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=huXgab5sdhzXJw5GjR7jirOZGpbTp6T1gmoTxdz2VExLUVp95yluMWaAI+K3CrGPQ
-	 6zaROGyUP5JhiacPOTKkdbvZpTBanXk6+MHkjQMJeaa50ZttZU6N5poRG3iRDFk4rs
-	 Vki4hlIsoQJm4WATlcQGBgTukZLUmrk8M/UZehf0=
+	b=Z10WjGDfiYFuB2eb+dz9wvGrDGkiDn6R/OWLE59PlcIGuRQ2CsZfniBtvapSR5ELz
+	 I3mbrwsddaLogngqBVtZwNtAmBAe3Fqqov/oU7XlM5wchpC+XcrQXFRKn8u1vEu30r
+	 zN7enVomq3W4+eklpDjj1hJZe+k8ZMytIsNeLqYg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Christian Zietz <czietz@gmx.net>,
-	Miro Kropacek <miro.kropacek@gmail.com>,
+	Kaixuan Li <kaixuan.li@ntu.edu.sg>,
+	Suyuan Wang <stevewong@hust.edu.cn>,
 	Helge Deller <deller@gmx.de>
-Subject: [PATCH 7.3 464/742] fbdev: atafb: Restrict SuperVidel handling to the Falcon
-Date: Fri,  4 Dec 2026 19:05:28 +0900
-Message-ID: <20261204100647.486199059@linuxfoundation.org>
+Subject: [PATCH 7.3 465/742] fbdev: cobalt_lcdfb: Dont read info after framebuffer_release()
+Date: Fri,  4 Dec 2026 19:05:29 +0900
+Message-ID: <20261204100647.511968071@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -62,91 +62,55 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Miro Kropacek <miro.kropacek@gmail.com>
+From: Suyuan Wang <stevewong@hust.edu.cn>
 
-commit f0486dd91e27d2eaf62abbd0c2af73a9c04eac48 upstream.
+commit 2c8b0da3209955b42280ef60d8e0470dc788c0d8 upstream.
 
-A framebuffer at 0xa0000000 or above is taken as being in SuperVidel
-RAM. A TT with a VME graphics card such as the Nova has its framebuffer
-there too, so in 8bpp it gets the Falcon palette registers instead of
-the card's VGA DAC, and in 8, 16 and 32bpp the SuperBlitter, which it
-does not have.
+When devm_platform_get_and_ioremap_resource() fails, cobalt_lcdfb_probe()
+releases the framebuffer and then dereferences it for the return value:
 
-The SuperVidel exists only for the Falcon, so check for the Falcon video
-hardware as well.
+	framebuffer_release(info);
+	return PTR_ERR(info->screen_base);
 
-Fixes: 51df976c3268 ("fbdev: atafb: Add support for further video bit depths on atafb:external")
-Fixes: d463633d63e6 ("fbdev: atafb: Add support for SuperVidel's SuperBlitter")
-Cc: stable@vger.kernel.org # v7.3+
-Reported-by: Christian Zietz <czietz@gmx.net>
-Signed-off-by: Miro Kropacek <miro.kropacek@gmail.com>
+framebuffer_release() frees info, so info->screen_base is read from freed
+memory. Save the error code before releasing info.
+
+Found with a static analysis tool and checked by hand.
+
+Fixes: d2386d9e3eb4 ("fbdev: cobalt_lcdfb: Request memory region")
+Cc: stable@vger.kernel.org
+Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
 Signed-off-by: Helge Deller <deller@gmx.de>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/video/fbdev/atafb.c |   18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
+ drivers/video/fbdev/cobalt_lcdfb.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
---- a/drivers/video/fbdev/atafb.c
-+++ b/drivers/video/fbdev/atafb.c
-@@ -2065,6 +2065,15 @@ static void st_ovsc_switch(void)
+diff --git a/drivers/video/fbdev/cobalt_lcdfb.c b/drivers/video/fbdev/cobalt_lcdfb.c
+index f7faa95fefd3..e90f45c91725 100644
+--- a/drivers/video/fbdev/cobalt_lcdfb.c
++++ b/drivers/video/fbdev/cobalt_lcdfb.c
+@@ -297,8 +297,9 @@ static int cobalt_lcdfb_probe(struct platform_device *dev)
  
- #ifdef ATAFB_EXT
- 
-+/*
-+ * Only a Falcon can have a SuperVidel; a TT with a VME graphics card can
-+ * have its framebuffer in the same address range.
-+ */
-+static bool ext_is_supervidel(void)
-+{
-+	return ATARIHW_PRESENT(VIDEL_SHIFTER) && external_addr >= 0xa0000000;
-+}
-+
- static int ext_encode_fix(struct fb_fix_screeninfo *fix, struct atafb_par *par)
- {
- 	strcpy(fix->id, "Unknown Extern");
-@@ -2083,8 +2092,7 @@ static int ext_encode_fix(struct fb_fix_
- 		 * SuperVidel 8bpp chunky (fb in SV RAM) uses the Falcon palette
- 		 */
- 		int visual = (external_vgaiobase ||
--			      (external_depth == 8 &&
--			       external_addr >= 0xa0000000)) ?
-+			      (external_depth == 8 && ext_is_supervidel())) ?
- 					 FB_VISUAL_PSEUDOCOLOR :
- 					 FB_VISUAL_STATIC_PSEUDOCOLOR;
- 		switch (external_pmode) {
-@@ -2181,7 +2189,7 @@ static int ext_encode_var(struct fb_var_
- 		var->transp.offset = 24;
- 		var->transp.length = 8;
- 	} else if (external_pmode == FB_TYPE_PACKED_PIXELS &&
--		   external_depth == 8 && external_addr >= 0xa0000000) {
-+		   external_depth == 8 && ext_is_supervidel()) {
- 		/* SuperVidel 8bpp chunky: palette has 8 bits per channel.
- 		 * Without this, fb_get_color_depth() sees length 0 and
- 		 * fbcon falls back to its 2-color palette — the console
-@@ -2245,7 +2253,7 @@ static int ext_setcolreg(unsigned int re
- 		return 0;
+ 	info->screen_base = devm_platform_get_and_ioremap_resource(dev, 0, &res);
+ 	if (IS_ERR(info->screen_base)) {
++		retval = PTR_ERR(info->screen_base);
+ 		framebuffer_release(info);
+-		return PTR_ERR(info->screen_base);
++		return retval;
  	}
- 	if (external_pmode == FB_TYPE_PACKED_PIXELS && external_depth == 8 &&
--	    external_addr >= 0xa0000000) {
-+	    ext_is_supervidel()) {
- 		/* SuperVidel native 8bpp chunky scans out via the Falcon
- 		 * palette registers, honoring all 8 bits per channel
- 		 */
-@@ -3336,7 +3344,7 @@ static int __init atafb_probe(struct pla
- 		memset (screen_base, 0, external_len);
  
- 		/* framebuffer in SV RAM: enable the SuperBlitter */
--		if (external_addr >= 0xa0000000 &&
-+		if (ext_is_supervidel() &&
- 		    ((external_pmode == FB_TYPE_PACKED_PIXELS &&
- 		      external_depth == 8) ||
- 		     (external_pmode == -1 &&
+ 	info->screen_size = resource_size(res);
+-- 
+2.56.1
+
 
 
