@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384548;
-	b=PDAHBDi9fFE+KHpj3E7YMXBnTwx2pNUbQVgwE5Cj1DBFYSzAx7EJFhyXQxXal/eTR5U7
-	 /IvWjBH3QirchJyBTlWgE7ypG3IjcKGwqOG0DQDbyts8W7J6qySC6Ko8TMiCouCF1lr3l
-	 3SAWMBzSjx0xYwX3nqPsuzgp9T3jvCQ91/GpfqxnxSc67YMQOQtXb/H2uAa+Cx3cAsiBF
-	 7Bbk59IXSZDPFZT8FpVDOgo/DIoik3MJN23bueq2YE6HM/S+u3GyCueNrqMTK74fPLZ3i
-	 uyyePPq4K8BkzhgRU+tvxFZW+IGT6R5MAd23G/XBcSTNgcdw/Ze0DPDeNgJ3YLw/kkQ==
+	t=1796384550;
+	b=bHAEYg0xofnCmuos1P6IkJXET0RcIdfr3vzGI3zJCi05w7spenpO9zSiuIYj5LBXotcP
+	 pOOP+amEgZ8CgmRPtZ4QTi6+3+Jy1mFctpw3DRu/ddSQ1ErBIw3fTuoiIAFrZ8u853Ntz
+	 LNU/CDGK6DTFD5/B7j59PEDu98JVo7H3w3oxsL6rVQv89XejRkdVIOlK4/H9qxEVpK33v
+	 5U3uSeohfwZ3ld9oh8ZX+h0Mfgr1nCH6QhVR9HYesYZmRrt/er5shGafEB6oR8LiJx18m
+	 I2m9ZzMfD9sN3CZ4c2HKo0QIlL4HlBohLenNRJ+0gtu7bYgvH/RbASd89rrZbrXgr3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384548;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384550;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=5wa27Bzao/WhSsH1Ffh1pf8QoN1EqQh/xBXU3U+Zkas=;
-	b=Zy4NT+x5L07Q0C+bhQbZAyd2i8eo4YXmeniYHEowh1N9PGKGfxivoC6ObGH23/C8ED8v
-	 AV9qFAPpnxRGvEXUTLR2Lfkyz9qNtXyPIXQwtkGQN1yoyrSYCN1DLHLF9VP21PaGIQ1oQ
-	 BpxynFaYoh+2kb/WY+vE0esKfkDOphV/8U1fFq7fjyYX8uderkcT1yzuRHb/R5EDncUu3
-	 UbTZlhjpASi27hEeaHDWEJHpZ+fDfDOWEERXkGlJZkqYkyqMGrVNfIuQ//4smrT+zsKyn
-	 TqEvt4nAl8Gev2A9BWP9T1uCflMOwFdYyhZ3KQU2YAQji0mum25EAh6f/4St6K9txgA==
+	bh=GcbUD9vn/zcks+oORaOlIU6ubSwv+q7G8wKVrU6WhlY=;
+	b=07xmvVvlOLolBqv7+ZmxYbhA/zSIfmrputkxhZ8RF+97aD8ieXDhoigiuWs9ekF1iOdg
+	 cvb3CAN4ynhMyDZ+mGkP8j/dFj9NDlgVx/LpmiVX55NP+K0gvlrDv9JuTxaScRBpRH5dI
+	 B7LgXP7GL72aFc1D1HK+ik+KFIWcAUR1oRWgXJcNpkOWeECk0OTfjdRjIlZt8a7LV3AH/
+	 HSt6q3A+FcQ40QXBYo9WJLOwg8L6ZR7txOQrdv+uAkkzIw1o2FCgdW0nXmdQLPyOuI4Va
+	 mzh+dKdrShIkuVPHyM5tava8nISLTVDKAG6SHmXq6lsQalsdJu45kZjb4tptZzqzhzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uuZK3XEB;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=R6GPPnrI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06309606A322;
-	Fri,  4 Dec 2026 11:42:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F64A606A32C;
+	Fri,  4 Dec 2026 11:42:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uuZK3XEB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 763DE1F000CE;
-	Fri,  4 Dec 2026 11:42:27 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=R6GPPnrI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA98F1F000C2;
+	Fri,  4 Dec 2026 11:42:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384547;
-	bh=5wa27Bzao/WhSsH1Ffh1pf8QoN1EqQh/xBXU3U+Zkas=;
+	s=korg; t=1796384550;
+	bh=GcbUD9vn/zcks+oORaOlIU6ubSwv+q7G8wKVrU6WhlY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=uuZK3XEBn7FMzPYmeZEFeXoZ7fGo5OV6oy479ryVP5Qopn6FXQXKbQzCMUNd6TQUQ
-	 2vWvIZi7S0z8npvdLh3m3sEvdVOK+95lqx/2/HEpR1xc4cntuCFOX2LY2ao/UxjEmA
-	 /noHM4CLViWuvH/jEJZQY7Lq/TUzrPdoyScZ4FfE=
+	b=R6GPPnrIOoT4qpQfjEdHRXz+YL80Zipzpg38jWVeD+//t5ZlTOgJDXiDjefgwhMLc
+	 RkXBFYAeTQd0qjoKy+iMO7XVhioJQWxmS5Mdvsfulk4y/7t2+IMJ3gGkXHsF0c7nr6
+	 nhBW/0Q27bai2FodTYLwJIdxqU98Nz/X92VN1ZnE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Nathan Blomquist <nblomquist@gmail.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
-	Mario Limonciello <mario.limonciello@amd.com>,
+	Richard Fitzgerald <rf@opensource.cirrus.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0155/1167] drm/amd/pm: track BACO state in the SMU v11 ArmD3 sequence
-Date: Fri,  4 Dec 2026 18:53:02 +0900
-Message-ID: <20261204100706.121835385@linuxfoundation.org>
+Subject: [PATCH 6.6 0156/1167] firmware: cs_dsp: Fix memory leak on cs_dsp_power_up() error path
+Date: Fri,  4 Dec 2026 18:53:03 +0900
+Message-ID: <20261204100706.146954013@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,81 +68,46 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Mario Limonciello <mario.limonciello@amd.com>
+From: Richard Fitzgerald <rf@opensource.cirrus.com>
 
-[ Upstream commit a26ec190925733dd205507493e936e59dbcd2b19 ]
+[ Upstream commit 39d31f76ad1b12f1b5e6ef4c15f89e6b3c3f603a ]
 
-On Navi1x/Sienna Cichlid with runtime PM, when the audio function is
-enabled, BACO entry and exit are delegated to PMFW by sending
-SMU_MSG_ArmD3 instead of going through smu_v11_0_baco_set_state().
-Unlike the v13/v14/v15 helpers, smu_v11_0_baco_set_armd3_sequence()
-does not update smu_baco->state, so the driver keeps reporting
-SMU_BACO_STATE_EXIT while the ASIC is armed for / sitting in BACO.
+If cs_dsp_power_up() fails on or after cs_dsp_load() mark the controls
+disabled and free the alg regions.
 
-At runtime resume amdgpu_device_baco_exit() checks
-amdgpu_device_supports_baco(), which ends up in
-smu_v11_0_get_bamaco_support().  Since the state never reads ENTER, the
-"already in BACO" shortcut is skipped and the live BACO feature bit is
-consulted instead.  PMFW clears that bit once ArmD3(BACO) is armed, so
-the check reports "supported but not enabled", the exit fails with
--ENOTSUPP and the ULPS ArmD3 message is never sent.  The runtime resume
-caller ignores the error, and a later secondary bus reset leaves the
-device unreachable.  This shows up on a Navi 23 being handed from amdgpu
-to vfio-pci:
-
-  baco_enter: in_runpm=1 audio_enabled=1 armd3=1 baco_state=1 ret=0
-  bamaco: state=1 ... feat supported=1 enabled=0 in_runpm=1
-  baco_exit: supports=0 ...
-  runtime resume: baco_exit ret=-524
-
-Update smu_baco->state in the helper, mirroring the v13 implementation,
-so the capability check short-circuits while in BACO.
-
-Reported-by: Nathan Blomquist <nblomquist@gmail.com>
-Closes: https://gitlab.freedesktop.org/drm/amd/-/work_items/6076
-Tested-by: Nathan Blomquist <nblomquist@gmail.com>
-Fixes: 13d75eadfa1a ("drm/amd/pm: correct the runpm handling for BACO supported ASIC")
-Acked-by: Alex Deucher <alexander.deucher@amd.com>
-Link: https://patch.msgid.link/20261103141457.2558235-1-mario.limonciello@amd.com
-Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit d515b2694eab5b35533c7fb7af5bddff53ff60d3)
+Fixes: f6bc909e7673c ("firmware: cs_dsp: add driver to support firmware loading on Cirrus Logic DSPs")
+Signed-off-by: Richard Fitzgerald <rf@opensource.cirrus.com>
+Link: https://patch.msgid.link/20261104152402.1153795-1-rf@opensource.cirrus.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- .../gpu/drm/amd/pm/swsmu/smu11/smu_v11_0.c    | 20 ++++++++++++++++++-
- 1 file changed, 19 insertions(+), 1 deletion(-)
+ drivers/firmware/cirrus/cs_dsp.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/drivers/gpu/drm/amd/pm/swsmu/smu11/smu_v11_0.c b/drivers/gpu/drm/amd/pm/swsmu/smu11/smu_v11_0.c
-index 1b726489d86a0..827bf487b9539 100644
---- a/drivers/gpu/drm/amd/pm/swsmu/smu11/smu_v11_0.c
-+++ b/drivers/gpu/drm/amd/pm/swsmu/smu11/smu_v11_0.c
-@@ -1549,7 +1549,25 @@ int smu_v11_0_set_azalia_d3_pme(struct smu_context *smu)
- int smu_v11_0_baco_set_armd3_sequence(struct smu_context *smu,
- 				      enum smu_baco_seq baco_seq)
+diff --git a/drivers/firmware/cirrus/cs_dsp.c b/drivers/firmware/cirrus/cs_dsp.c
+index 575b2f509f726..76bd39949a2d6 100644
+--- a/drivers/firmware/cirrus/cs_dsp.c
++++ b/drivers/firmware/cirrus/cs_dsp.c
+@@ -2668,6 +2668,7 @@ int cs_dsp_power_up(struct cs_dsp *dsp,
+ 		    const struct firmware *coeff_firmware, char *coeff_filename,
+ 		    const char *fw_name)
  {
--	return smu_cmn_send_smc_msg_with_param(smu, SMU_MSG_ArmD3, baco_seq, NULL);
-+	struct smu_baco_context *smu_baco = &smu->smu_baco;
-+	int ret;
-+
-+	ret = smu_cmn_send_smc_msg_with_param(smu, SMU_MSG_ArmD3, baco_seq, NULL);
-+	if (ret)
-+		return ret;
-+
-+	/*
-+	 * PMFW owns the BACO transition once armed, so keep the driver's view
-+	 * in sync.  Otherwise smu_v11_0_get_bamaco_support() falls back to the
-+	 * live BACO feature bit, which PMFW clears when armed, and the runtime
-+	 * resume wrongly concludes BACO is unsupported and skips the exit.
-+	 */
-+	if (baco_seq == BACO_SEQ_BAMACO || baco_seq == BACO_SEQ_BACO)
-+		smu_baco->state = SMU_BACO_STATE_ENTER;
-+	else
-+		smu_baco->state = SMU_BACO_STATE_EXIT;
-+
-+	return 0;
- }
++	struct cs_dsp_coeff_ctl *ctl;
+ 	int ret;
  
- bool smu_v11_0_baco_is_support(struct smu_context *smu)
+ 	mutex_lock(&dsp->pwr_lock);
+@@ -2712,6 +2713,11 @@ int cs_dsp_power_up(struct cs_dsp *dsp,
+ 
+ 	return 0;
+ err_ena:
++	list_for_each_entry(ctl, &dsp->ctl_list, list)
++		ctl->enabled = 0;
++
++	cs_dsp_free_alg_regions(dsp);
++
+ 	if (dsp->ops->disable_core)
+ 		dsp->ops->disable_core(dsp);
+ err_mem:
 -- 
 2.53.0
 
