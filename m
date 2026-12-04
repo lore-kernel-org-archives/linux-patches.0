@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384805;
-	b=vRxoOBoMJ++2zd1d7CX4BNLqf7wpreGpfOowZZk5arRZHRIo+gXQ37ZmnudpI1gwaQLw
-	 M2tC+hB6yyVTqLX4/0Ok6UDQyLrGEq2eDdeJFMY03fp3S2/nkYo86E3KtGO4KkgrOLVLO
-	 UXK9dVX1GGsVvUQbcxlciBMbBpAggF87qqC4wr+20/yxCr8eiMOphvjw5CTydcUJdSEEc
-	 oofWQsQXcm5JpySUJN/drBTe7ozBDX3mlFxcrBFXsLofcQ0ZwYiuhchM9a0/IdhMoVBo9
-	 ZCQvE+g+RNHyqqvFOpokpf5mVesvO4YccBoUzMWyxeM929DCbn5Q8Zz36/dejhDA/rw==
+	t=1796384807;
+	b=yqwhhXpB4X1BFe/R09PB9Wevw1tjGgkJ5/Iq3xtkVMBWjXSKZQxDKOhfMz+WUXGsJpVZ
+	 LDhK8sS+EIrUr9czp/koTFgumL7I4WcRLQp/ENMPRj8SD1+6yikcYKioSzJDXAQwqVEja
+	 Tg9ZzyPiG+C3AwQ2PtMczc0BWT1wLhqUKidmYHlgzUgjYWPzzw0//P0CSLu8a2Whq6bls
+	 lQeMh/CS7Y6V1rOfwaYd/AjglRl1EG8YbGGQfDACK+qhteztyZbVDFSn2qWh1K8a0+ndT
+	 M0qJU+U1IZIjPOK3rKtULysV7chCOoWmRGT/5B8+jYf/zgXc/lRLz/QOI9RqvTTMrVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384805;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384807;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=BU2KG9M1WCKnhX8h8cY0yjlC2F2yPLXQz4ldDr0xADo=;
-	b=U6jMUcvSwkf5NJ8P1CdaIm6ud/oZgucWHQj+Z9Ga6G4ShncDaNnrFLs46Gpm256aT1PU
-	 PfYYYbzuvlpCqa++586bpSv8KlzLi7m9p9yh6sOftkAk5gVMP3mX9BYyASkq1bzS7QbQX
-	 VpaMfVGNB3H9/sV4NrLJw3el3EwzO4Sj5S83rJqffUlJWlrIvNjkpaIeLZuhkwmVMRxXS
-	 0BFiP9RgGg1lNJA3tGsib0nu5m7CQgGjKnTbykSml2G0Ue+kQOOjThuuZnsgdTYz6ousQ
-	 sns4XGSzl7JBJ2dzTdcCs3b1D5odT3kA2pYmB2pycq+MmovD14DtmErywNZrFAU904g==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=h4phW39sC/py7NOpKkPO6rGmG+TyjjOLkLAd9TVBCB4=;
+	b=3wbmgpsK37TB9F/LVeewnoCRdlh6RL3gGfd9xt27iANBoEYQkwRI8g50ZJLKUGoUG45F
+	 1fDXiMdB/crXHVucR1nQ+w0U6WNQEFdmgEmnl/e7MgaEKXm2bSuBYOhmTEzcwFsRCaloU
+	 jT0hoF25lxx3lCOPdE1ukzOZfJb70XIT59wDU8YT8JJY50Dg3/8xGGZnZm/mmaF/OdYok
+	 sdgT7Q04F0sH4jfEDrkkeaeW4626BY/ZCypfawgKXDsr27QiSRgTEeWc+JCZCOmgMc4N/
+	 4W3A+dbYnkP+UlVwgSgij3THks/22upTeAomVY1lSyebk0jIFPvPNJeIlN3kY3OjBtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PmkU1cE3;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="EqIg/+EW";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84837606A322;
-	Fri,  4 Dec 2026 11:46:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D12D1606A322;
+	Fri,  4 Dec 2026 11:46:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PmkU1cE3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC4FB1F000C2;
-	Fri,  4 Dec 2026 11:46:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EqIg/+EW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 470E01F000CE;
+	Fri,  4 Dec 2026 11:46:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384805;
-	bh=BU2KG9M1WCKnhX8h8cY0yjlC2F2yPLXQz4ldDr0xADo=;
+	s=korg; t=1796384807;
+	bh=h4phW39sC/py7NOpKkPO6rGmG+TyjjOLkLAd9TVBCB4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PmkU1cE3KTkDuAhEbJmo6ZRzriA4eedpHTsVsY3caZ+vz4yPeoGh12OK1hHWZIX2r
-	 bkqEKs1ZqgJbgC/oaJ+YlZtwO21J+t+UhK3/pazX5QNYyyqqgJD4f95RZRBJscptDm
-	 oUMsC94CD6cz/OlZ0dKq6ficGX13UtjP9ORHCHEw=
+	b=EqIg/+EWbSxMDujruxXN8Fc/raqgjuP6Krp8chTnr+3emTFSlBAQkw/6rxPoL2gML
+	 E9149bPo8dYYKk/IpqruUrev8gkCz6hP3QeOQF5ox98tSl5F7bVnLKJp9wLZtyVFIO
+	 daSTzVarzSAC7Pv67xjjaJgc94rseLH2S5GKldNc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	sashiko-bot <sashiko-bot@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	Stephane Eranian <eranian@google.com>,
-	Arnaldo Carvalho de Melo <acme@redhat.com>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Dave Jiang <dave.jiang@intel.com>,
+	Alison Schofield <alison.schofield@intel.com>,
+	Shaikh Kamaluddin <shaikhkamal2012@gmail.com>,
+	"Gregory Price (Meta)" <gourry@gourry.net>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0301/1167] perf jitdump: Free event in jit_repipe_code_move()
-Date: Fri,  4 Dec 2026 18:55:28 +0900
-Message-ID: <20261204100709.868081109@linuxfoundation.org>
+Subject: [PATCH 6.6 0302/1167] cxl/test: Map mock device nodes to an online node
+Date: Fri,  4 Dec 2026 18:55:29 +0900
+Message-ID: <20261204100709.892917604@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -64,56 +65,80 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.6-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Arnaldo Carvalho de Melo <acme@redhat.com>
+From: Davidlohr Bueso <dave@stgolabs.net>
 
-[ Upstream commit 7fc5851aac606b9e4143f6857710cc5f346770c5 ]
+[ Upstream commit 6f057dea152574dd044382fd0ba5ed19e3ecba25 ]
 
-jit_repipe_code_move() allocates a perf_event with calloc but never
-frees it — the 'out' label exits with only perf_sample__exit().
+cxl_type3_mem_init() and cxl_type2_mem_init() assign alternating NUMA
+nodes to the mock memdevs to model multi-node topologies. On a
+single-node host node 1 has no pgdat, and the first node-aware
+allocation in an odd device's probe faults on a NULL zonelist:
 
-The sibling function jit_repipe_code_load() correctly calls
-free(event) at its out label.  Add the same free(event) to
-jit_repipe_code_move().
+  Oops: general protection fault, probably for non-canonical address 0xdffffc00000006e3
+  KASAN: probably user-memory-access in range [0x0000000000003718-0x000000000000371f]
+  Workqueue: async async_run_entry_fn
+  RIP: __alloc_frozen_pages_noprof+0x288
+   new_slab
+   ___slab_alloc
+   __kmalloc_node_track_caller_noprof
+   devm_kmalloc
+   cxl_mock_mem_probe
 
-Fixes: 9b07e27f88b9 ("perf inject: Add jitdump mmap injection support")
-Reported-by: sashiko-bot <sashiko-bot@kernel.org>
-Reviewed-by: Ian Rogers <irogers@google.com>
-Cc: Stephane Eranian <eranian@google.com>
-Assisted-by: LLM
-Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
-[ sashal: Added an out: label with free(event); and changed the early return ret; after the mmap2 failure to goto out;, since this tree's function has no out: label or perf_sample__exit(). ]
+Map the requested node to an online one, as dax_hmem already does
+for its target node.
+
+Fixes: cf1f6877b088 ("cxl/memdev: Add numa_node attribute")
+Signed-off-by: Davidlohr Bueso <dave@stgolabs.net>
+Reviewed-by: Dave Jiang <dave.jiang@intel.com>
+Reviewed-by: Alison Schofield <alison.schofield@intel.com>
+Tested-by: Alison Schofield <alison.schofield@intel.com>
+Tested-by: Shaikh Kamaluddin <shaikhkamal2012@gmail.com>
+Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
+Link: https://patch.msgid.link/20260831175119.3247915-1-dave@stgolabs.net
+Signed-off-by: Dave Jiang <dave.jiang@intel.com>
+[ sashal: adapted the NUMA node change to the three set_dev_node() sites present here, dropping the type-2 hunk because that function doesn't exist in this tree. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- tools/perf/util/jitdump.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ tools/testing/cxl/test/cxl.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/tools/perf/util/jitdump.c b/tools/perf/util/jitdump.c
-index 58ba7d6806c4b..10505db63e386 100644
---- a/tools/perf/util/jitdump.c
-+++ b/tools/perf/util/jitdump.c
-@@ -672,12 +672,14 @@ static int jit_repipe_code_move(struct jit_buf_desc *jd, union jr_entry *jr)
+diff --git a/tools/testing/cxl/test/cxl.c b/tools/testing/cxl/test/cxl.c
+index 0bb93bff74be0..31af241758968 100644
+--- a/tools/testing/cxl/test/cxl.c
++++ b/tools/testing/cxl/test/cxl.c
+@@ -1041,7 +1041,7 @@ static __init int cxl_rch_init(void)
+ 		if (!pdev)
+ 			goto err_mem;
+ 		pdev->dev.parent = &rch->dev;
+-		set_dev_node(&pdev->dev, i % 2);
++		set_dev_node(&pdev->dev, numa_map_to_online_node(i % 2));
  
- 	ret = perf_event__process_mmap2(tool, event, &sample, jd->machine);
- 	if (ret)
--		return ret;
-+		goto out;
+ 		rc = platform_device_add(pdev);
+ 		if (rc) {
+@@ -1178,7 +1178,7 @@ static __init int cxl_single_init(void)
+ 		if (!pdev)
+ 			goto err_mem;
+ 		pdev->dev.parent = &dport->dev;
+-		set_dev_node(&pdev->dev, i % 2);
++		set_dev_node(&pdev->dev, numa_map_to_online_node(i % 2));
  
- 	ret = jit_inject_event(jd, event);
- 	if (!ret)
- 		build_id__mark_dso_hit(tool, event, &sample, NULL, jd->machine);
+ 		rc = platform_device_add(pdev);
+ 		if (rc) {
+@@ -1357,7 +1357,7 @@ static __init int cxl_test_init(void)
+ 		if (!pdev)
+ 			goto err_mem;
+ 		pdev->dev.parent = &dport->dev;
+-		set_dev_node(&pdev->dev, i % 2);
++		set_dev_node(&pdev->dev, numa_map_to_online_node(i % 2));
  
-+out:
-+	free(event);
- 	return ret;
- }
- 
+ 		rc = platform_device_add(pdev);
+ 		if (rc) {
 -- 
 2.53.0
 
