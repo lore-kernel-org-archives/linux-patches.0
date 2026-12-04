@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380005;
-	b=fuh8H6cz52o6dotp0AGGp0U7eJjBrje7QO9jQH7XKLyJbfHr7D5sjo0nULvtApV7eq3K
-	 hp1+TXL9LhWluFRZHXRjjNgvFi6L93IbGp55c1KH6lSa7V+udmNbpcQSq+suPrWyuIw2U
-	 DwPUbWkZObJ5nWqFPL4WpHSTmBI6rlKHCz6GIX1n3aRhEEdD0XUtC8OjosgZwEoMqhhcK
-	 xaw95ohtSr3UPOazR6HG7oounRb9BaC/GUKIyoCPIlxxxQdVyttp83zdnIezFSMGJWk++
-	 q45X3bkbVM82x3+uP5cGnTInOuChUs4wplenk9SP2K7q/7/bIZQJ/kCSQGwIVvGDWow==
+	t=1796380007;
+	b=wQ/AYRFTJbjK1+ZEWoVMlUtKALiFuxQFaqY0YY9BK2QXIooJ1neuxy+EO7hzc98B5lQP
+	 Bbri23SFfDPFwHV+S8epVk6bgs1krOpp2hTYnE3Ly4KxOYK2xb/r0fAw+JEBqM3Y98AwT
+	 RnoGpbhFolRZLEkRKWFDtCPfXP/UyRCreIZqDTNL6Qy5s+xkbPxJGOwPnuUY0btKZpLbw
+	 Bse7wFVK6k9abW903fhYYA/R/QXlVgtAYYUsEw4fLsGUfAJDhB8cGvCH0BfEGazZSPR/R
+	 bunjuSkqYRY04SmLVqPpjd08jiF0S4DwVyk9aIluW6Yl6zqVLP1tybVgzoA2SsvcGRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380005;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380007;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=CST0On1JLvDfyqoEgREjGbV9N5ccztwLaLIbjOc2Rxw=;
-	b=gsOES8t+lXFSRHXYhwZ8hkgdtFmrsUQSdZ8z6nmY9xFcSzFJratu4iQsfWfhN6XDWZuK
-	 l+IcZxafbKm4l9FIfJN6RjTw7Gkmyhd9DEE38HYe9i1XZUDHiuzQclMlsnGEF57uuD/PD
-	 N8bYV2EhIzGa5sBNHFg1J8YBGZiTyJ3/SLycd9x9PMpTaUVMqSJNQwkCVj9YremM4ktCF
-	 RilEYlriPqFxbPV3dv1SQd7FOXRntn9JIFagejD5DRIlrMmR4Kb0SPqUs8lUpm6n9U5tc
-	 +6YWqaGcIUs9e5xnRuAr4/gDIqciwZpyMU6aUWOc4HUXQXj3LTW2c1HlqGCbzKg4niA==
+	bh=oPHeEtQcocvSMkQZz1oLcmCj8dw90Av/V2xKVPbG+yo=;
+	b=c1bmM660Czb79Npa9g8k83iNbWXQxVNxb+picjk4ntUGnNr++sPeM2K7Hj3e2zSvLzxb
+	 Xbh+wm/DQ3UEujmxkLBT6dVHNz9EJl7fdfq72zYMLeo86syYEdn98vt/sLRjkLoFlWxfQ
+	 FOnGZTr/FFavN51dpPlShC/aDsGK1HTpElhcGUZUiZZ3DNkyeCzL+Pmc3XU6u3+io9fVM
+	 LIzpB38+Nlcn5uQ15tKN3CWtUeYgft1meqQxVCjIORjrfibM09hvI+W6Aa9omsgxdei40
+	 yqIJ19AVJCfPvfb4QGsHHm3SgxH4oyzy1w965tJGz7JjmgYH9nE29AqUDz+evkm3RyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eVorYevy;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N6I7MvnA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3088F606A322;
-	Fri,  4 Dec 2026 10:26:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B55B606A322;
+	Fri,  4 Dec 2026 10:26:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eVorYevy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A5C01F000C2;
-	Fri,  4 Dec 2026 10:26:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N6I7MvnA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE5B71F000C2;
+	Fri,  4 Dec 2026 10:26:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380005;
-	bh=CST0On1JLvDfyqoEgREjGbV9N5ccztwLaLIbjOc2Rxw=;
+	s=korg; t=1796380007;
+	bh=oPHeEtQcocvSMkQZz1oLcmCj8dw90Av/V2xKVPbG+yo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=eVorYevyUpY2oS4ORrX4yxhTXtni1QgaNEnRxwq2vLFX+YK21KhowxiU7YP0pryJ+
-	 N+KbwmWA+dMExJI7zozeGee47uMVKSZI7PHcBVEdLNAJjOdF/vH3TauFmrJaMMOABd
-	 +NR/X8okOG3CnztP7a8HX24qF7/e0BekEMxKVYTE=
+	b=N6I7MvnAx/FJctkFNeYfD4NOJyEOwvQ27ca/qAwOgYFhM9sGM9Cch4eac0RyDHHqE
+	 ARhRCacvMWeqgTut2h2gtbmIG6NS1eBheKdWQL3/aB51LsDvTmcDy060wVvnLGy6Gk
+	 3mvZyx6iKs0J6xGsbeACFjSlLK2RT329pbjSVF+E=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
-	Vinod Koul <vkoul@kernel.org>,
+	Michail Andreas Michalopoulos <mike.michalo@gmail.com>,
+	Ian Bridges <icb@fastmail.org>,
+	Namjae Jeon <linkinjeon@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 085/742] phy: PHY_GOOGLE_USB should depend on ARCH_GOOGLE
-Date: Fri,  4 Dec 2026 18:59:09 +0900
-Message-ID: <20261204100637.366988730@linuxfoundation.org>
+Subject: [PATCH 7.3 086/742] ksmbd: sign the last response of a compound that ends early
+Date: Fri,  4 Dec 2026 18:59:10 +0900
+Message-ID: <20261204100637.395849716@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -69,37 +69,81 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Geert Uytterhoeven <geert+renesas@glider.be>
+From: Michail Andreas Michalopoulos <mike.michalo@gmail.com>
 
-[ Upstream commit 518d5bc7a636696969e3f4a7f9c66483e4f35e1e ]
+[ Upstream commit 3d322b98b56628ee69e4528a52cc1f445880fa17 ]
 
-The Google Tensor SoC USB PHY is only present on Google Tensor G5
-(Laguna) SoCs.  Hence add a dependency on ARCH_GOOGLE, to prevent asking
-the user about this driver when configuring a kernel without Google
-Tensor SoC support.
+is_chained_smb2_message() ends a compound early when the next command
+does not fit in the request, or its response would not fit in the
+response buffer. Since commit e2b76ab8b5c9 ("ksmbd: add support for
+read compound"), __handle_ksmbd_work() then signs ksmbd_resp_buf_curr(),
+which is_chained_smb2_message() only moves to the response of the
+command just processed when it chains to the next command or reaches
+the last one. On an early end it returns without moving it, so for a
+command after the first, the previous command's response was signed
+again, over the iovecs of both responses, and the response of this
+command was left unsigned. Neither signature verifies at the client.
 
-Fixes: cbce66669c82ee9a ("phy: Add Google Tensor SoC USB PHY driver")
-Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
-Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Link: https://patch.msgid.link/90a172c2980073a09b4f01c21a251c3d0d2d6fe5.1792499240.git.geert+renesas@glider.be
-Signed-off-by: Vinod Koul <vkoul@kernel.org>
+Handle an early end as the end of the compound: pad the response to 8
+bytes and make it the current one. smb2_allocate_rsp_buf() leaves room
+for that padding in the response buffer of a compound.
+
+Only a compound whose NextCommand points past the end of the message,
+or whose responses fill the response buffer, takes this path. Sashiko
+pointed it out in its review of an unrelated series.
+
+An AI assistant was used to draft the patch and as an independent
+reviewer.
+
+Fixes: e2b76ab8b5c9 ("ksmbd: add support for read compound")
+Signed-off-by: Michail Andreas Michalopoulos <mike.michalo@gmail.com>
+Reviewed-by: Ian Bridges <icb@fastmail.org>
+Tested-by: Ian Bridges <icb@fastmail.org>
+Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/phy/Kconfig | 1 +
- 1 file changed, 1 insertion(+)
+ fs/smb/server/smb2pdu.c | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/phy/Kconfig b/drivers/phy/Kconfig
-index 19f3b7d12b7d4..d142e16bb1562 100644
---- a/drivers/phy/Kconfig
-+++ b/drivers/phy/Kconfig
-@@ -93,6 +93,7 @@ config PHY_ECONET_PCIE
+diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
+index c8e87c7c8bc21..213310bc41a18 100644
+--- a/fs/smb/server/smb2pdu.c
++++ b/fs/smb/server/smb2pdu.c
+@@ -702,7 +702,7 @@ bool is_chained_smb2_message(struct ksmbd_work *work)
+ 		    get_rfc1002_len(work->request_buf)) {
+ 			pr_err("next command(%u) offset exceeds smb msg size\n",
+ 			       next_cmd);
+-			return false;
++			goto last_rsp;
+ 		}
  
- config PHY_GOOGLE_USB
- 	tristate "Google Tensor SoC USB PHY driver"
-+	depends on ARCH_GOOGLE || COMPILE_TEST
- 	select GENERIC_PHY
- 	depends on TYPEC
- 	help
+ 		/*
+@@ -719,16 +719,21 @@ bool is_chained_smb2_message(struct ksmbd_work *work)
+ 		if ((u64)ALIGN(get_rfc1002_len(work->response_buf), 8) +
+ 		    next_rsp_sz > work->response_sz) {
+ 			pr_err("next response offset exceeds response buffer size\n");
+-			return false;
++			goto last_rsp;
+ 		}
+ 
+ 		ksmbd_debug(SMB, "got SMB2 chained command\n");
+ 		init_chained_smb2_rsp(work);
+ 		return true;
+-	} else if (work->next_smb2_rcv_hdr_off) {
++	}
++
++last_rsp:
++	if (work->next_smb2_rcv_hdr_off) {
+ 		/*
+-		 * This is last request in chained command,
+-		 * align response to 8 byte
++		 * This is the last response of a compound, also when the
++		 * compound ends early because the next command does not fit.
++		 * Align it to 8 bytes and make it the current response, which
++		 * is the one the caller signs.
+ 		 */
+ 		len = ALIGN(get_rfc1002_len(work->response_buf), 8);
+ 		len = len - get_rfc1002_len(work->response_buf);
 -- 
 2.53.0
 
