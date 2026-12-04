@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379606;
-	b=5pBpbfm0j8X0UaPKgOyI2qIWMAWE+8qUHNiXy36gp/m98yNjAT1iZeZeyXA3X8ZviQ9B
-	 EtstEf5YqMzUfd4yFPif+W/D64kev8Jgv9EKv/6Hia1oV7LY/CPs5F/X12SB7bal1Orc7
-	 w/o+qg0Sx2AK4omKRgpBLc7d+Yz/Z4FD6E1H4HOKiU9lGogUW6+W64xGTwUWO0tfoCaw9
-	 V5Whm7L/kYLMaFEta2RDgFNA8wEapiCM87qHfKOvHh73iAnIFbw4gVd7tAgJvBd2EFuUu
-	 YBwKx9YTQAN+/r52cO0qKKbauwUA0bsalpQPMeNtduYfheP963VNNte1G436ISyBVIw==
+	t=1796379609;
+	b=N7JsusFEDGnJGvbGYXFHmwZlbT7sRhZtS7qZMjF7Y8fUtPWXInZGiS+zTGU9F3mgsPja
+	 Jq19nFePp4O9paF1HKKmCl52dCiew17EHhXtdqytaEArlmfiO446SLo/zlzabu5Teyti2
+	 q12u3ZA9SF8VtIerHI88gNd8jn1RaFhObOsJV8hBV3LfaxmXUNw6u6cfsc3PA3HxCJNbd
+	 pwRqzPMrp2Bzv9mxPcyDHDMmdnyZ+ZhMm5IbSN4StuijgL75yu3kWF7UjuQ9NcOrP8I00
+	 NWTN55Xv/951VTCbgP8Eg2K5VsuZk2EFQqUdTexzjihuMwhF64UjzPF99G9Gi5aQ+kQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379606;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379609;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=qme1dx0WXcj1OWas7s+i5UHxaM05J5+RSNq+nQQ/GyA=;
-	b=5J97h6MpT51vfuRxVB/Tvg4OcbYpSZKfVAbN4ic7fh7csa+6slXpIDRt0unREgwqslJT
-	 +xkK7kl3+6YzTwS1uraTFBDXFPDxBC1HvLCDmEsry1ZLAXTZ+L+ExuKKn6wtiVbP5AqWY
-	 i4/IWtYNmVXcfPGuvWZwGnweqfuIfaolvbRv/yb+0r2nteS6/2l2eUwFGtbcTacOcxKSc
-	 lOOHqyAEYDRhjWvi6WThpF7ZDjL4HoS6IuAXrsArhNLmGbqdoMYrJQZXM57RnYB149GWt
-	 nLFqN4UAM5EZwI/yvExCV8yYnvWY7KKDPqmAGg+H2ALJ501d2UzQrDVu/1Lex0yNwbg==
+	bh=EmHMHRFowv8Zxu1oD/JwJDZG3P7S76NlnAvTv/ylWRs=;
+	b=aVRlHUVXgf6arKXwo6LpfgyZUQ6QayQwDf+HhVTgbkJ9MmWd2IudQBfP1rWiz8ycVbLL
+	 EOe0GqVNRQEVk+2hDnKFykj+Fgz2PUz9IQq3ZgRjb+seBf+EVBPRXgjo28PqAMB9rrb/6
+	 wwUDn9EUPPHAhpyBKLJSW6qm3JR8+bGpsAlSA6dT1qOshmh/FD/slkx3vqqP9cFeQqeXV
+	 L7ZA98wsndOTUfhSF2O3dtGNREvyrpQYMsf6kL0YBXuVnQ6bxh3m5trGAeqhXpDl16NCD
+	 PJGWv4uRCNL8Z+xyH//55MnEgW+HKDu4K3SnXRQH9lH/opk224TGBx1/OU1m0Qw8HRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yeuor+ij;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zwC7WiDb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD5DD606A322;
-	Fri,  4 Dec 2026 10:20:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA7BF606A322;
+	Fri,  4 Dec 2026 10:20:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yeuor+ij
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 319731F000C2;
-	Fri,  4 Dec 2026 10:20:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zwC7WiDb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64EA01F00897;
+	Fri,  4 Dec 2026 10:20:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379606;
-	bh=qme1dx0WXcj1OWas7s+i5UHxaM05J5+RSNq+nQQ/GyA=;
+	s=korg; t=1796379608;
+	bh=EmHMHRFowv8Zxu1oD/JwJDZG3P7S76NlnAvTv/ylWRs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=yeuor+ijfSyIMPaDEhxBnKXLlrnFs4ZGOzQ1bM05AL/gASezPIrAbHsJ7ZFf0WBJV
-	 hSL/sms03VHHtZoW4niMduZtKVjLCx1tqT+0XkETBvsTt7OQ074dnI/EeD63oTfDwm
-	 vsDY1doQNcHBvtpkHSJsQadN6jCz+NQn4mvRUfg0=
+	b=zwC7WiDbsrdbrTW9cD3LY9Owk5RT8WYjB88LmMt0Qq301UH0CEdEO0YelQ2oqte4R
+	 u5NWhOLqKMWxHODS665tUVjJd+gwpN9oh3g/rsm/Sw40UgIdCIp8woPfpZMjfYKLYE
+	 p6iUo/ZMNz8YD+rTsqFQp4ryxjcY9K3/5xbsOx00=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Haobin Wu <853555@gmail.com>,
-	Christian Schoenebeck <linux_oss@crudebyte.com>,
-	Dominique Martinet <asmadeus@codewreck.org>,
+	Giovanni Vignone <gio@octane.security>,
+	Shubham Antil <shubham@octane.security>,
+	Steffen Klassert <steffen.klassert@secunet.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0026/1059] 9p: skip intermediate directory entry name copy in p9dirent_read()
-Date: Fri,  4 Dec 2026 18:52:37 +0900
-Message-ID: <20261204100644.710902380@linuxfoundation.org>
+Subject: [PATCH 6.1 0027/1059] xfrm: zero-initialise km_event in the replay-notify path
+Date: Fri,  4 Dec 2026 18:52:38 +0900
+Message-ID: <20261204100644.739755397@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,106 +69,69 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Haobin Wu <853555@gmail.com>
+From: Shubham Antil <shubham@octane.security>
 
-[ Upstream commit 8bb0279930cc90975f03bad4d83282613e5f57fa ]
+[ Upstream commit e35a12dffd5da67b6ca12bd23eebdd0570592205 ]
 
-v9fs_dir_readdir_dotl() decodes each entry of a Rreaddir reply with
-p9dirent_read(), which parses it through p9pdu_readf("Qqbs"). The 's'
-conversion in p9pdu_vreadf() already allocates a NUL-terminated copy
-of the name from the wire buffer; p9dirent_read() then strscpy()s that
-copy into the fixed 256-byte p9_dirent::d_name and frees the original.
+xfrm_replay_notify(), xfrm_replay_notify_bmp() and
+xfrm_replay_notify_esn() declare a struct km_event on the stack and
+initialise only its .event and .data.aevent fields, leaving .seq and
+.portid uninitialised. build_aevent() then builds the XFRM_MSG_NEWAE
+message with those fields:
 
-The wire format carries the name length in 16 bits, so a name longer
-than 255 bytes is valid on the wire and may well be valid on the
-server's filesystem, but it makes strscpy() return -E2BIG.
-v9fs_dir_readdir_dotl() turns that into -EIO and aborts getdents64(),
-so every entry after the long one disappears from the listing.
+  nlmsg_put(skb, c->portid, c->seq, ...)
 
-Drop the second copy: keep the string allocated by p9pdu_vreadf() in
-p9_dirent and let v9fs_dir_readdir_dotl(), its only user, free it once
-dir_emit() has consumed it. p9_dirent is a short-lived stack object, so
-the string's lifetime does not change.
+so the netlink header of a replay event carries uninitialised stack
+values rather than defined ones. This was confirmed at runtime rather
+than by inspection alone: the .seq and .portid carried in that header
+hold values that nothing in the replay path assigns.
 
-Note that the VFS only rejects names of PATH_MAX bytes or more in
-verify_dirent_name(), so after this change a name between NAME_MAX and
-PATH_MAX is returned by getdents64() even though any later lookup on it
-fails with -ENAMETOOLONG. The next patch skips such entries.
+The request-driven paths set these header fields from the requester
+(xfrm_get_ae() / xfrm_new_ae()); only the kernel-originated replay path
+leaves them unset. Zero-initialise the event so the header fields are 0,
+the correct value for a kernel-originated notification.
 
-Fixes: 7751bdb3a095 ("9p: readdir implementation for 9p2000.L")
-Closes: https://github.com/microsoft/WSL/issues/41192
-Signed-off-by: Haobin Wu <853555@gmail.com>
-Reviewed-by: Christian Schoenebeck <linux_oss@crudebyte.com>
-Message-ID: <20260918024851.51229-2-853555@gmail.com>
-Signed-off-by: Dominique Martinet <asmadeus@codewreck.org>
+Fixes: f8cd54884e67 ("[IPSEC]: Sync series - core changes")
+Reported-by: Giovanni Vignone <gio@octane.security>
+Assisted-by: Claude:claude-opus-4-8
+Signed-off-by: Shubham Antil <shubham@octane.security>
+Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/9p/vfs_dir.c         |  6 +++++-
- include/net/9p/client.h |  2 +-
- net/9p/protocol.c       | 12 ++----------
- 3 files changed, 8 insertions(+), 12 deletions(-)
+ net/xfrm/xfrm_replay.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/fs/9p/vfs_dir.c b/fs/9p/vfs_dir.c
-index 7ccfbef41bc82..6c075ec88b3cc 100644
---- a/fs/9p/vfs_dir.c
-+++ b/fs/9p/vfs_dir.c
-@@ -198,8 +198,12 @@ static int v9fs_dir_readdir_dotl(struct file *file, struct dir_context *ctx)
- 			if (!dir_emit(ctx, curdirent.d_name,
- 				      strlen(curdirent.d_name),
- 				      QID2INO(&curdirent.qid),
--				      curdirent.d_type))
-+				      curdirent.d_type)) {
-+				kfree(curdirent.d_name);
- 				return 0;
-+			}
-+
-+			kfree(curdirent.d_name);
+diff --git a/net/xfrm/xfrm_replay.c b/net/xfrm/xfrm_replay.c
+index 7f52bb2e14c13..ad54fe0b89ada 100644
+--- a/net/xfrm/xfrm_replay.c
++++ b/net/xfrm/xfrm_replay.c
+@@ -40,7 +40,7 @@ static void xfrm_replay_notify_esn(struct xfrm_state *x, int event);
  
- 			ctx->pos = curdirent.d_off;
- 			rdir->head += err;
-diff --git a/include/net/9p/client.h b/include/net/9p/client.h
-index 78ebcf782ce57..d0fc8046cbaa5 100644
---- a/include/net/9p/client.h
-+++ b/include/net/9p/client.h
-@@ -172,7 +172,7 @@ struct p9_dirent {
- 	struct p9_qid qid;
- 	u64 d_off;
- 	unsigned char d_type;
--	char d_name[256];
-+	char *d_name;
- };
- 
- struct iov_iter;
-diff --git a/net/9p/protocol.c b/net/9p/protocol.c
-index 0e6603b1ec906..0a97b4de243ab 100644
---- a/net/9p/protocol.c
-+++ b/net/9p/protocol.c
-@@ -771,7 +771,7 @@ int p9dirent_read(struct p9_client *clnt, char *buf, int len,
+ void xfrm_replay_notify(struct xfrm_state *x, int event)
  {
- 	struct p9_fcall fake_pdu;
- 	int ret;
--	char *nameptr;
-+	char *nameptr = NULL;
+-	struct km_event c;
++	struct km_event c = {};
+ 	/* we send notify messages in case
+ 	 *  1. we updated on of the sequence numbers, and the seqno difference
+ 	 *     is at least x->replay_maxdiff, in this case we also update the
+@@ -304,7 +304,7 @@ static void xfrm_replay_advance_bmp(struct xfrm_state *x, __be32 net_seq)
  
- 	fake_pdu.size = len;
- 	fake_pdu.capacity = len;
-@@ -786,15 +786,7 @@ int p9dirent_read(struct p9_client *clnt, char *buf, int len,
- 		return ret;
- 	}
+ static void xfrm_replay_notify_bmp(struct xfrm_state *x, int event)
+ {
+-	struct km_event c;
++	struct km_event c = {};
+ 	struct xfrm_replay_state_esn *replay_esn = x->replay_esn;
+ 	struct xfrm_replay_state_esn *preplay_esn = x->preplay_esn;
  
--	ret = strscpy(dirent->d_name, nameptr, sizeof(dirent->d_name));
--	if (ret < 0) {
--		p9_debug(P9_DEBUG_ERROR,
--			 "On the wire dirent name too long: %s\n",
--			 nameptr);
--		kfree(nameptr);
--		return ret;
--	}
--	kfree(nameptr);
-+	dirent->d_name = nameptr;
+@@ -356,7 +356,7 @@ static void xfrm_replay_notify_bmp(struct xfrm_state *x, int event)
+ static void xfrm_replay_notify_esn(struct xfrm_state *x, int event)
+ {
+ 	u32 seq_diff, oseq_diff;
+-	struct km_event c;
++	struct km_event c = {};
+ 	struct xfrm_replay_state_esn *replay_esn = x->replay_esn;
+ 	struct xfrm_replay_state_esn *preplay_esn = x->preplay_esn;
  
- 	return fake_pdu.offset;
- }
 -- 
 2.53.0
 
