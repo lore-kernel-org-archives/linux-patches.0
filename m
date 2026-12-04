@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383940;
-	b=DE34teEYuAOgdIde+n7qE7951cAZrjMvLGKmW65cS8jZbWrumSv76P46jnp/kS5gi9sb
-	 PD/f7LYbKQ/0lriHqQcEcO4wXKbuAQegQyFnf9ng5bMUyFrku/19m0ivtZ12KkxQW6AlC
-	 qjw0Do5tHXwuiQsmkJj9GKy/Fl+y1BZXgwOFJdhgeR+gOOGZTHPj4zRA8iECOahkSoEBl
-	 1gaM3pPFtt/QqbwR80BHaF76POg14dBd5Th9sPYVzi5ZE63HMlo18nhIm9523ypQQHFq/
-	 9HctbJlbUU8Tdm7k5gKQ7WR/hmkQQq+CMygvHSWQkGjIM7HrA11vVITbjyqOg4TCdgQ==
+	t=1796383943;
+	b=jJFt9LX0Q1iEt4FtkrfuNfIPbqNOjIcAy2GaX72GeH/ZxwKXZ33Wr2YKZRv+rstdAw0N
+	 ydeKV/nEL2eftzbCwy0aZEEY1/7RPApUM+Ayb1S3hFF1/aUy9TI2uPZgw4eX/U6VBioe5
+	 PbFJ4pfo0faobLsioMdpQ4ylR8yC5u/bZNhg5GlGpNBNV0sEPLjt/yfaJt03A0AmgTvfx
+	 gJnuBh67h1bYqmKCImJqOP2lc7TKaPqh0MJQxuypTXqO41Al68eBdLgg8hndrU23kH7PG
+	 +6WXh6sU5Jn57rxVFZMnjMUgDsQbGqYdBf4/FhLTK7gkhpr4lEn6ryxHDejNXtLEatQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383940;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383943;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=p1bJ1XACB/3GVxw2V5TZZoTaly+KwEt1t1oiJXQHvK4=;
-	b=Kh4ZTKT8E8YJ1+HA7+IsUuL4nZF5/zq30X7HHdR5mq6Ga8q7JOTeLzND5vhAq6uUbNi4
-	 j3UmcLKz9jsun7DeOed7LWpT6UOHK8ZhjYJvZqbbgKMeGSZkc7l7xJ4EHmE50nxYF57ii
-	 VueSPzbep6IeIMx7HzBiatNSZPkYcTyzAzlgFELy6ePtV9Mp2+Q9QC9vMXUImgMm/lEub
-	 p4nF0FeTJ/yi8Pd+dFmOab5emrehk6orvV6C2hekNzPy4pa54hDIr6I37dHCgI/D8gBWR
-	 hCbUAuwvMFEv8F0IRW9sDLxDfYcBYUwXp/U1cSkqUioT9jQg8ko/EPGUStjjcvXX9Qg==
+	bh=J02FfnECX052Z9XksO1XdAfJEQ1QDTF6KtjesnTYH8s=;
+	b=R3d9Gv3Soa8ROSf620nqo/AFApoAw25TR+TFACCrljTZ46KefYfsI0XtU9kjGzi2557l
+	 GF0nN+yKaIs+nXkFZbsPGQrN3U/+Hm+KFPWdzF+r9u3IwkCpaRIP9ltkqEw/MR8A8rjGi
+	 ZGL7v85MXAfMUhV3atp4RaYS5yLm3biEIghXjVG5r9+Zh3EexJY/cr6DxvF9Pq/7XDVtb
+	 gLlqS9WXlzpP8IenlYrLCnSZkWZ1MR7SaZcv1QeUK+wQMYeZgqzMk97kNTcm8dV/2Oy/m
+	 oY8Nq2v5pIDaFNEbM/6leGAPevuuC8LPd/79wWv9QunUsyW1adXWuxKyU6MHqPttV7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="v58zpGk/";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yeMEboVr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C734606A33D;
-	Fri,  4 Dec 2026 11:32:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8B4F606A32C;
+	Fri,  4 Dec 2026 11:32:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=v58zpGk/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB8E71F00931;
-	Fri,  4 Dec 2026 11:32:18 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yeMEboVr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A68781F00931;
+	Fri,  4 Dec 2026 11:32:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383939;
-	bh=p1bJ1XACB/3GVxw2V5TZZoTaly+KwEt1t1oiJXQHvK4=;
+	s=korg; t=1796383942;
+	bh=J02FfnECX052Z9XksO1XdAfJEQ1QDTF6KtjesnTYH8s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=v58zpGk/x5mtxgHkvXK97SXtbSvFTp/YZlxdEU++IiqG1/1844uzOjxfN2K6+wjP/
-	 ge/Sd3gAy3sxuT8OEY/qYTNPpm2rDZV3XVIzsQMZPlQzVoMe6CLF6qEb1zfDVMY27G
-	 wcEEk9vblGUZEmBkRZN5j/aNJYuFb/P/y9u0MWo4=
+	b=yeMEboVr13P7yBeoDyap4v3+TIv1XymeTAJyLqi0Tgi9Il5K982vhqr0BtqnS5X5p
+	 KIxonErngX4GmmyqQ8AFQnyegBv8ID9TOulOg1HJVPiV88bC8FFjOKgISrmaxKyR+1
+	 E3iamkYr1IqnDg+fE5Lc7yMjIvaQgfX6x63Iq0FY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Yehyeong Lee <yhlee@isslab.korea.ac.kr>,
 	Bart Van Assche <bvanassche@acm.org>,
+	Yehyeong Lee <yhlee@isslab.korea.ac.kr>,
 	Leon Romanovsky <leon@kernel.org>
-Subject: [PATCH 6.12 431/555] RDMA/srpt: reject zero-length buffer descriptors
-Date: Fri,  4 Dec 2026 19:07:54 +0900
-Message-ID: <20261204100626.050676169@linuxfoundation.org>
+Subject: [PATCH 6.12 432/555] RDMA/srpt: widen the indirect RDMA context counters
+Date: Fri,  4 Dec 2026 19:07:55 +0900
+Message-ID: <20261204100626.076931807@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -70,102 +70,63 @@ Content-Transfer-Encoding: 8bit
 
 From: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
 
-commit 252fc17ff4fbc2c6ead5e2f9404c9d0c490f0965 upstream.
+commit 013eb66a8ef25ef531bf41d79815948ab4938571 upstream.
 
-srpt_alloc_rw_ctxs() takes each buffer descriptor length straight from the
-wire and hands it to target_alloc_sgl(), which has no length check of its
-own.
+srpt_send_ioctx::n_rdma and ::n_rw_ctx are u8, and neither of the values
+stored in them is bounded by 255.
 
-For the single descriptor of a DIRECT request, and for the last descriptor
-of an INDIRECT table, chainable is false, so a zero length makes
-sgl_alloc_order() compute nalloc zero. kmalloc_objs() answers that with
-ZERO_SIZE_PTR, which is not NULL, so the allocation looks like it
-succeeded and sg_init_table(sgl, 0) runs. That reaches sg_init_marker(),
-which does sg_mark_end(&sgl[nents - 1]) with nents unsigned, so the index
-is 4294967295 rather than minus one and the read modify write of page_link
-lands far outside any allocation.
+n_rw_ctx counts the INDIRECT descriptors a command carries, and the count
+guard in srpt_get_desc_tbl() admits data_out_desc_cnt plus
+data_in_desc_cnt, so up to 510. At 256 descriptors n_rw_ctx wraps to
+zero, and srpt_release_cmd() frees the contexts only when it is non-zero,
+so every scatterlist and RDMA context the command allocated leaks.
 
-  Oops: general protection fault, probably for non-canonical address 0xdffffc03fffffffe: 0000 [#1] KASAN PTI
-  KASAN: probably user-memory-access in range [0x0000001ffffffff0-0x0000001ffffffff7]
-  CPU: 0 UID: 0 PID: 43 Comm: kunit_try_catch Tainted: G                 N   7.3.0-12378-g6fba331225f5-dirty #1 PREEMPT(lazy)
-  Tainted: [N]=TEST
-  RIP: 0010:sgl_alloc_order+0xb6/0x370
-  Code: ef 01 4c 89 e2 49 89 c4 31 f6 49 c1 e7 05 48 89 c7 e8 ae e0 cb ff 4d 01 e7 48 b8 00 00 00 00 00 fc ff df 4c 89 fa 48 c1 ea 03 <80> 3c 02 00 0f 85 6b 02 00 00 49 bc 00 00 00 00 00 fc ff df 49 8b
-  RSP: 0000:ffff888002d4fa38 EFLAGS: 00010202
-  RAX: dffffc0000000000 RBX: 0000000000001000 RCX: 0000000000000000
-  RDX: 00000003fffffffe RSI: 0000000000000000 RDI: 0000000000000010
-  RBP: 0000000000000000 R08: ffff888002b158a0 R09: 0000000000000000
-  R10: 0000000000000010 R11: 0000000000000037 R12: 0000000000000010
-  R13: ffff888002d6803c R14: 0000000000000000 R15: 0000001ffffffff0
-  FS:  0000000000000000(0000) GS:0000000000000000(0000) knlGS:0000000000000000
-  CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-  CR2: ffff88802f1c8000 CR3: 000000002e458000 CR4: 00000000000006f0
-  Call Trace:
-   <TASK>
-   target_alloc_sgl+0x2b/0x70
-   srpt_alloc_rw_ctxs+0x2ef/0x870
-   srpt_test_parse+0x114/0x580
-   ? __pfx_srpt_test_parse+0x10/0x10
-   ? srpt_test_ctx_init_direct+0x17d/0x280
-   srpt_direct_len0_test+0xa4/0x280
-   ? __pfx_srpt_direct_len0_test+0x10/0x10
-   ? __set_cpus_allowed_ptr+0x181/0x240
-   ? __pfx_read_tsc+0x10/0x10
-   ? ktime_get_ts64+0x192/0x250
-   kunit_try_run_case+0x1ca/0x4b0
-   ? __pfx_kunit_try_run_case+0x10/0x10
-   ? kthread_affine_node+0x24b/0x370
-   ? __pfx_kthread_affine_node+0x10/0x10
-   ? __pfx_kunit_try_run_case+0x10/0x10
-   ? __pfx_kunit_generic_run_threadfn_adapter+0x10/0x10
-   kunit_generic_run_threadfn_adapter+0x7b/0xe0
-   kthread+0x36e/0x500
-   ? __pfx_kthread+0x10/0x10
-   ret_from_fork+0x34d/0x620
-   ? __pfx_ret_from_fork+0x10/0x10
-   ? __switch_to+0x22/0xdd0
-   ? __pfx_kthread+0x10/0x10
-   ret_from_fork_asm+0x19/0x30
-   </TASK>
+n_rdma is not a descriptor count at all. It is the sum of the
+rdma_rw_ctx_init() return values, which is the number of work requests
+each context needs, accumulated by ioctx->n_rdma += ret. A handful of
+descriptors for large transfers can pass 255 on their own, with no
+unusual descriptor count involved. A wrapped n_rdma is then handed to
+atomic_sub_return(ioctx->n_rdma, &ch->sq_wr_avail) and tested by
+WARN_ON(ioctx->n_rdma <= 0), so the send queue work request accounting
+drifts too.
 
-The KUnit harness that forces this is not part of this patch.
-
-A zero length descriptor elsewhere in a table is chainable, so one entry
-is allocated and that write does not happen, but the entry count comes
-back zero and the mapping in rdma_rw_ctx_init() then refuses it.
-
-The target core never hands the same allocator a zero length. Its own call
-in transport_generic_new_cmd() sits behind a cmd->data_length test.
-
-Reject a descriptor whose length is zero. The existing unwind label covers
-the first iteration, where its loop body does not run because nothing has
-been allocated yet.
+Make both counters int, the type the values they accumulate already have.
 
 Fixes: b99f8e4d7bcd ("IB/srpt: convert to the generic RDMA READ/WRITE API")
 Cc: stable@vger.kernel.org
-Signed-off-by: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
-Link: https://patch.msgid.link/20261025013748.3755639-3-yhlee@isslab.korea.ac.kr
 Reviewed-by: Bart Van Assche <bvanassche@acm.org>
+Signed-off-by: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
+Link: https://patch.msgid.link/20261025013748.3755639-4-yhlee@isslab.korea.ac.kr
 Signed-off-by: Leon Romanovsky <leon@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/infiniband/ulp/srpt/ib_srpt.c |    6 ++++++
- 1 file changed, 6 insertions(+)
+ drivers/infiniband/ulp/srpt/ib_srpt.c |    2 +-
+ drivers/infiniband/ulp/srpt/ib_srpt.h |    4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
 --- a/drivers/infiniband/ulp/srpt/ib_srpt.c
 +++ b/drivers/infiniband/ulp/srpt/ib_srpt.c
-@@ -980,6 +980,12 @@ static int srpt_alloc_rw_ctxs(struct srp
- 		u32 size = be32_to_cpu(db->len);
- 		u32 rkey = be32_to_cpu(db->key);
+@@ -959,7 +959,7 @@ static int srpt_alloc_rw_ctxs(struct srp
+ 	struct srpt_rdma_ch *ch = ioctx->ch;
+ 	struct scatterlist *prev = NULL;
+ 	unsigned prev_nents;
+-	u8 n_rdma, n_rw_ctx;
++	int n_rdma, n_rw_ctx;
+ 	int ret, i;
  
-+		if (size == 0) {
-+			pr_err("received SRP_CMD buffer descriptor with zero length\n");
-+			ret = -EINVAL;
-+			goto unwind;
-+		}
-+
- 		ret = target_alloc_sgl(&ctx->sg, &ctx->nents, size, false,
- 				i < nbufs - 1);
- 		if (ret)
+ 	if (nbufs == 1) {
+--- a/drivers/infiniband/ulp/srpt/ib_srpt.h
++++ b/drivers/infiniband/ulp/srpt/ib_srpt.h
+@@ -223,8 +223,8 @@ struct srpt_send_ioctx {
+ 	struct ib_cqe		rdma_cqe;
+ 	enum srpt_command_state	state;
+ 	struct se_cmd		cmd;
+-	u8			n_rdma;
+-	u8			n_rw_ctx;
++	int			n_rdma;
++	int			n_rw_ctx;
+ 	bool			queue_status_only;
+ 	u8			sense_data[TRANSPORT_SENSE_BUFFER];
+ };
 
 
