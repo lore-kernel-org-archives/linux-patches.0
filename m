@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387273;
-	b=wOI4T5tUlHrzTFKB8u2e9puhBDWeG/P9XZkRztRaRyhN4hc+AN2i92JtNq8UUoQzCtzr
-	 B8icnBW3gbL1d1HStMkWfHcrFF0/QGWcnvDGzEl62zxyl8SJi2u1VQxtf4O1+pzX0iWev
-	 C+ToGb2+C+uzTYMmJovK91dmotFxxNhljOE32HEzZuRhAVjO9B1O3QA+Dvwf0l7zTpJ+w
-	 wrWUFxz/oFdvLK1xbGr1ck9wnmKfH3V0LF5UBdPMSteXMr4XTjRS9nNaMhEc77OwzjgYB
-	 6te7/SyRecE0d+LZ4JLl9vOvo3SK/r60eFDTw7gPWD4EOnsdIjSjtFLUgKYqKXOuHjQ==
+	t=1796387275;
+	b=OitJN9TNM/wfwVApvs66Rt++1OIMoWRLddpRnIUur9apqzEx+MwxFG6mJi/1gP4n1M8S
+	 s4RgyzhAx8Od5+oq4qr2426x9o9QzKYt7LaCzS6il1b3PV+LnVrSWrQXG55bQvivIywnb
+	 wOdtO4jp2Jveczwsyh/76J3KtaeJVW7bpc8xlL/8DHNCXuE22hG7XED7iEA22KL9RA98o
+	 2KkYBkbs7VS+M2XiuLNJ8bN7hwuQu7ToziS0ZAqKFWBKPF6iQV9JlGlrgDR5/r/qzieEf
+	 89RnWoUj515y4kLYA2d3Cku7Rw4RwpHL08rah5Rcvc6T9N7NFiNkWzwLppzAaYrEh2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387273;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387275;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Ns+jbhwDC3ojZFUEj8SkX2ltQ/sHjEMrm9Qqw4Zy1z0=;
-	b=hmUluHwT0WojGZvM8FALjIjn9f1OxmzEk8TMA2gOx/kELi0YbLzCj8ZqZF7fLaxdo5kS
-	 9x3edrgWHKqBv6247lWP7p2lEgCFsq0j6aVd12cVOdwgUEdh7kl1z59TvuOTrNsZj5p5E
-	 pBwOrghDwNnTRo+pKtas95vTYQEW1kDuanxGIASUlWx8qUS+uL4tONJdqm1W1OIPFc4th
-	 rycRsI/jWUVqcXCsoYFPYMh3XdMfO3IQ0UugKNfHIfE6bOrxOndICE0SUkFXZG/zICIkf
-	 FrI7og8Inse/H8Q5MWS21kqmvLshk558qyiK3+oQ/8ftOsRCQVeAhwa7yErrgZTp1+w==
+	bh=jxTXvzhcPWrHkWtaN6p1eYiH3NjdcTnG2AoaGHSwyO8=;
+	b=RHutiKJX/r0eLH9x4VeKJTfNiKbYEkeVUEyJvdeq9dlcyd0zMWT/fLwwvk8Q2gabPAH0
+	 tWR1b+z4xPdDsqM7O1WQIq986AJsID9yRjXSNmYHCE5n26/rheFeQ9ENSnuiUF/htGeNs
+	 tz/izS7+awanzNdD3LGiZumB/sEnF4liju/FrpwTobQEHY+o+TNqRiemAkXu6wzllLDEq
+	 eJ1YKmowHYDEvMIbpVJb67GtlM9vSz0OujmeMVIitJ6ocngWFvw9nndbTLFswYXNKqdmS
+	 R5LfURnM49PMafHwj6qlCH1pp1cwqInliYXR3Qv8DZnOAfvRBblFevFYC/WvwPIvi8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D2LK6v3U;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rHU0nsWE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD656606A333;
-	Fri,  4 Dec 2026 12:27:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B49F5606A322;
+	Fri,  4 Dec 2026 12:27:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D2LK6v3U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE8331F00897;
-	Fri,  4 Dec 2026 12:27:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rHU0nsWE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3238A1F000CE;
+	Fri,  4 Dec 2026 12:27:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387273;
-	bh=Ns+jbhwDC3ojZFUEj8SkX2ltQ/sHjEMrm9Qqw4Zy1z0=;
+	s=korg; t=1796387275;
+	bh=jxTXvzhcPWrHkWtaN6p1eYiH3NjdcTnG2AoaGHSwyO8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=D2LK6v3UVPg/j+ZVIMkRLJw0jeELfLoutoSe9HfijLDXd6EQzkA4jAH/K9wJsAY1q
-	 Z3NxdDCubxXKXwqGaG4BTSnaeySjQl8YrA6EIslx1SUV/tjHgUNEl9qF2khWX8tT27
-	 NQPzs7VfCb2S/k5UN7LgafG/hlKMNvZpezrww0vA=
+	b=rHU0nsWEGyRnsLpiSJwNKto8A2AWTZFZFKA63ldf50KybCRCRMiATyA3XfIlCPelE
+	 ck1nbBJwLqCZZEOMFn0bqwFBlRZB19OOI0up93I4IPVv2JdcCbg4GHw779UMfeK7E0
+	 LNQKktp9kesPG1STeBKWjYoejgAtS/3U5spCHUO8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Li RongQing <lirongqing@baidu.com>,
-	Hangbin Liu <liuhangbin@kylinos.cn>,
+	Mark Bloch <mbloch@nvidia.com>,
+	Shay Drori <shayd@nvidia.com>,
+	Tariq Toukan <tariqt@nvidia.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0175/1059] team: fix promisc/allmulti leak in team_port_add error path
-Date: Fri,  4 Dec 2026 18:55:06 +0900
-Message-ID: <20261204100648.788601382@linuxfoundation.org>
+Subject: [PATCH 6.1 0176/1059] net/mlx5: Lag, free steering resources on LAG destroy failure
+Date: Fri,  4 Dec 2026 18:55:07 +0900
+Message-ID: <20261204100648.817531863@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,68 +70,50 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Li RongQing <lirongqing@baidu.com>
+From: Mark Bloch <mbloch@nvidia.com>
 
-[ Upstream commit ff618cb00a645f1e3f89068c5fbda3f3a7f4ae63 ]
+[ Upstream commit deceb70d1303105e4368a19b251a6fd94428eb11 ]
 
-team_port_add() increments the port's promiscuity and allmulti
-counts before calling team_dev_type_check_change(). If the latter
-fails, the error path does not undo these increments, leaving the
-port in promiscuous and allmulti mode even though it was not
-successfully added to the team.
+When firmware fails to destroy LAG, driver returns before releasing the
+steering resources, leaking the associated software objects.
 
-Undo the promiscuity increment under err_set_slave_allmulti and the
-allmulti increment under err_set_dev_type, so each error label only
-reverts what was successfully applied, matching the cleanup performed
-by team_port_del().
+The bond is no longer eligible for offload, and the driver cannot
+prevent its teardown. Release the steering resources even if LAG
+destruction fails. Preserve the error logging and return the original
+error after cleanup.
 
-With the promiscuity rollback now living under err_set_slave_allmulti,
-the inline dev_set_promiscuity(port_dev, -1) in the dev_set_allmulti()
-failure branch becomes redundant: that branch already jumps to
-err_set_slave_allmulti, which undoes the promiscuity increment. Drop
-the inline call to avoid doing it twice.
-
-Found by source code audit.
-
-Fixes: 0ae9cfc454ea ("team: Move team device type change at the end of team_port_add")
-Signed-off-by: Li RongQing <lirongqing@baidu.com>
-Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
-Link: https://patch.msgid.link/20261104015217.2222-1-lirongqing@baidu.com
+Fixes: da6b0bb0fc73 ("net/mlx5: Lag, use steering to select the affinity port in LAG")
+Signed-off-by: Mark Bloch <mbloch@nvidia.com>
+Reviewed-by: Shay Drori <shayd@nvidia.com>
+Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
+Link: https://patch.msgid.link/20261104183947.772195-1-tariqt@nvidia.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/team/team.c | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ drivers/net/ethernet/mellanox/mlx5/core/lag/lag.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/drivers/net/team/team.c b/drivers/net/team/team.c
-index 27067c38962c9..f96b1d581716a 100644
---- a/drivers/net/team/team.c
-+++ b/drivers/net/team/team.c
-@@ -1309,11 +1309,8 @@ static int team_port_add(struct team *team, struct net_device *port_dev,
- 	/* set allmulti level to new slave */
- 	if (dev->flags & IFF_ALLMULTI) {
- 		err = dev_set_allmulti(port_dev, 1);
--		if (err) {
--			if (dev->flags & IFF_PROMISC)
--				dev_set_promiscuity(port_dev, -1);
-+		if (err)
- 			goto err_set_slave_allmulti;
--		}
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/lag/lag.c b/drivers/net/ethernet/mellanox/mlx5/core/lag/lag.c
+index e127cbdf2bbf7..ec1723118d34f 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/lag/lag.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/lag/lag.c
+@@ -676,7 +676,6 @@ static int mlx5_deactivate_lag(struct mlx5_lag *ldev)
+ 				      "Failed to deactivate VF LAG; driver restart required\n"
+ 				      "Make sure all VFs are unbound prior to VF LAG activation or deactivation\n");
+ 		}
+-		return err;
  	}
  
- 	err = team_dev_type_check_change(dev, port_dev);
-@@ -1339,7 +1336,11 @@ static int team_port_add(struct team *team, struct net_device *port_dev,
- 	return 0;
+ 	if (test_bit(MLX5_LAG_MODE_FLAG_HASH_BASED, &flags)) {
+@@ -686,7 +685,7 @@ static int mlx5_deactivate_lag(struct mlx5_lag *ldev)
+ 	if (mlx5_lag_has_drop_rule(ldev))
+ 		mlx5_lag_drop_rule_cleanup(ldev);
  
- err_set_dev_type:
-+	if (dev->flags & IFF_ALLMULTI)
-+		dev_set_allmulti(port_dev, -1);
- err_set_slave_allmulti:
-+	if (dev->flags & IFF_PROMISC)
-+		dev_set_promiscuity(port_dev, -1);
- err_set_slave_promisc:
- 	__team_option_inst_del_port(team, port);
+-	return 0;
++	return err;
+ }
  
+ #define MLX5_LAG_OFFLOADS_SUPPORTED_PORTS 2
 -- 
 2.53.0
 
