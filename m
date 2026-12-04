@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382006;
-	b=dkNuNsySN5aX+zYzkZangPMbM5gJ/raVARe8K7I3uWgD72PgmckTEAdvHZfBsjliKLAn
-	 2YROZ2YQ7TEAWACKpEi7E4aREf12gjmtRTWrjul5bbyuVEPvnZK6AbRpa1Rel6TGDeW1d
-	 sf9BZj1HTzKDzPDliPug++Z1PWgkHpyavouGCkPAx41vxocqZaRR2+ErTCAR+osJUpw3A
-	 CGIkezKv2q5LTqqC9dcfITwN5N+n2MuWWX4d9XXRQ9LDCjeSKeoBUeyVGcriz+cN5lt47
-	 7IAApCVkTR21HK5Pa7CDG3rWMgBtgFTCYK0qltJRv2Dk5SbHTvTUheY8NjI7olMYc4A==
+	t=1796382008;
+	b=hV5pOB66Q2uCHO7r3HL327oQkn4o2J4j4p6URKtBdRpln+IwadqrJ0YA8okwfXQ+hNM2
+	 NQBYgnimDB7gsNyLPXjU+7voCiTR0CFBIpdKFRAnkOM65PFBzHrfG1TPU+Q5yXyKqBEwf
+	 rfzdhX0lZ+QzcyujaEAJUoQYBOpxwuY473yRWGfrDmcnErxXCHltLiWJqbGn1iOJ1UyiB
+	 R9f0nvgNEHnYpLEXQ/OmtE55Kx5jt/QMGWGcma+ZrXTAiwtw1ThLtgXKaSMwnga78MtF0
+	 cFOmcVa9DVFk9doK/ULbteqEC9yxvvROO3es9p2yIyVWSj/+oVChq3yaX/bsoQguwZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382006;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382008;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=5ccLULdAVAkwNi0P4+AoGhQoRM3u1W5GC47vpVw+jK4=;
-	b=GpAtMcW1OmM+7o1bsy/k6TPAgshjqIPTr60WrrmQ+uNMGGHF6cwZTi7ZkeQ4G+J9WsYt
-	 cfV6SVae0aCMdrSEsS5pKuFJPx7oFbFGcRFeRT9h7mv45nNtRRLiT61AIPO25/i1r6QiA
-	 o8HMk5WRXSK7tOXXpcr0VWunooE3SvsB7/DJzLzuaJTgcqbD+vhkTFfu3XcHnBZdOWOAq
-	 L0kiE8GCOXUyLUaBFrHHUifuAJ1YX7Clv6eKliJvECBQPn3CtYD0mZziuwQJ/KVkUC/cu
-	 Cn067Au/u4mGOJ1FKXp1JtNsK1oTfBbMLdtzx07BdBLX+cN3lpAjPHKfmpKWpzotOkQ==
+	bh=ZZi4b+sAeMWWQQ1xergrw1X+/oggIuRA1u04GeAWD3Q=;
+	b=XGvH7p2e2MDsdKlKXS4+IOwmMTSUOazNT4PtQdEC2MJxP3xLIkBUPWla9Bp6VB5S6l+e
+	 /7RG5BWVW3gJRD+tSLKMKUpumOlqI8+y7vcXJkYUSSY2U0XXTKdLX5/To9/6P5pweL0Q3
+	 1j+DPsbQDA++f+df+Qh8LYkMPGyW9Vmg6js+6Vx2Al6riisvWQHoAVNkieIExik+l7h7W
+	 pL13TruS6Rqs4rWglrlwmgfs13Im1fjSfZf+fL0CrScLZlZ9E/x0RmWTPV9gHhl3c/RKz
+	 g5EY5VNAqWvNDKmB0ABrdFHumZmdxPGQgUeGg5oXmNSn+e7UThVU7VFUA0DWC4Dsh4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AjBuSB4y;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZVTab0RP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BEC4606A334;
-	Fri,  4 Dec 2026 11:00:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95F52606A689;
+	Fri,  4 Dec 2026 11:00:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AjBuSB4y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 769C61F000CE;
-	Fri,  4 Dec 2026 11:00:05 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZVTab0RP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BAAB81F00933;
+	Fri,  4 Dec 2026 11:00:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382005;
-	bh=5ccLULdAVAkwNi0P4+AoGhQoRM3u1W5GC47vpVw+jK4=;
+	s=korg; t=1796382008;
+	bh=ZZi4b+sAeMWWQQ1xergrw1X+/oggIuRA1u04GeAWD3Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AjBuSB4yluvuArpOewfK257/iiwrk9aaIcbHge3JBPkaNOBsLhMJZFP4VMetdaVpR
-	 7/HbiPaeTQS+NykV102hz+9plx7MfPaeoF7YnQO3C91sH6oeKGdwoN+fhcYTgIqrmZ
-	 NQ1quf2kao9qEuJLd/SBnlF3BuQGyQeCqEvcJQIo=
+	b=ZVTab0RPqpWdqGTi5txC+jeH2XXgEYhWg3/7C5ieYHTK1GHChMmGS4ZZROetib+bC
+	 QLFFHQHucSvik79SeX9q9mOvxmXBwGtQpg2iKtjjHlF0eqwazqg0PPUfzZMVpgiFUk
+	 Ks998YY+J8OHku9WNm+i4ODFCaX3VKUGs0CpNa7U=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Shihuang Liu <shlomojune6@gmail.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Karl Mehltretter <kmehltretter@gmail.com>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Tejun Heo <tj@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 266/703] net: sock_reuseport: Check program type on the migration path
-Date: Fri,  4 Dec 2026 19:02:45 +0900
-Message-ID: <20261204100634.862278475@linuxfoundation.org>
+Subject: [PATCH 6.18 267/703] cgroup/rstat: disable preemption in css_rstat_updated()
+Date: Fri,  4 Dec 2026 19:02:46 +0900
+Message-ID: <20261204100634.887797891@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -70,79 +70,44 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Shihuang Liu <shlomojune6@gmail.com>
+From: Karl Mehltretter <kmehltretter@gmail.com>
 
-[ Upstream commit cbaaeff649b7aa09170cb31db001e5468c2726c0 ]
+[ Upstream commit c99f50e4acf86bfbbe313d79f281d83be1763260 ]
 
-A BPF_PROG_TYPE_SOCKET_FILTER program can be loaded with
-expected_attach_type set to BPF_SK_REUSEPORT_SELECT_OR_MIGRATE and
-attached to a SO_REUSEPORT TCP group.  Closing a listener that still
-has queued children then runs it with a struct sk_reuseport_kern
-context even though it was verified against struct sk_buff, which
-KASAN reports as a stack-out-of-bounds in ___bpf_prog_run().
-Reaching this without CAP_BPF requires
-kernel.unprivileged_bpf_disabled=0; with
-CONFIG_BPF_UNPRIV_DEFAULT_OFF=y, the Kconfig default, the sysctl
-starts at 2.
+BPF programs can call css_rstat_updated() with preemption enabled.
+The kfunc calls __css_rstat_updated(), which requires preemption to
+be disabled while it queues an rstat update. A cgroup iterator can
+hit the lockdep assertion on both RT and non-RT kernels. The
+cgroup_hierarchical_stats selftest can also hit it on PREEMPT_RT:
+spin_lock_irqsave() on trace_cgroup_path_lock leaves preemption and
+interrupts enabled there.
 
-reuseport_migrate_sock() decides from prog->expected_attach_type
-alone, a field user space sets that does not identify the program
-type.  Require BPF_PROG_TYPE_SK_REUSEPORT there and in
-reuseport_stop_listen_sock(); socket filters still work as
-selectors, so the selection path is unchanged.
+Disable preemption in the BPF wrapper after validating the CPU and
+before calling __css_rstat_updated().
 
-Fixes: d5e4ddaeb6ab ("bpf: Support socket migration by eBPF.")
-Signed-off-by: Shihuang Liu <shlomojune6@gmail.com>
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
-Acked-by: Jakub Kicinski <kuba@kernel.org>
-Link: https://patch.msgid.link/20261118153541.172499-1-shlomojune6@gmail.com
+Fixes: 36df6e3dbd7e ("cgroup: make css_rstat_updated nmi safe")
+Reported-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+Closes: https://lore.kernel.org/r/20251119111402.153727-1-jiayuan.chen@linux.dev/
+Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
+Acked-by: Shakeel Butt <shakeel.butt@linux.dev>
+Signed-off-by: Tejun Heo <tj@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/core/sock_reuseport.c | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+ kernel/cgroup/rstat.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/net/core/sock_reuseport.c b/net/core/sock_reuseport.c
-index eb8d24964e2f6..7174c61e2e59c 100644
---- a/net/core/sock_reuseport.c
-+++ b/net/core/sock_reuseport.c
-@@ -461,6 +461,18 @@ void reuseport_detach_sock(struct sock *sk)
+diff --git a/kernel/cgroup/rstat.c b/kernel/cgroup/rstat.c
+index de816a43db9f0..d72fe721cea05 100644
+--- a/kernel/cgroup/rstat.c
++++ b/kernel/cgroup/rstat.c
+@@ -131,6 +131,7 @@ __bpf_kfunc void css_rstat_updated(struct cgroup_subsys_state *css, int cpu)
+ 	if (unlikely(cpu < 0 || cpu >= nr_cpu_ids || !cpu_possible(cpu)))
+ 		return;
+ 
++	guard(preempt)();
+ 	__css_rstat_updated(css, cpu);
  }
- EXPORT_SYMBOL(reuseport_detach_sock);
  
-+/*
-+ * Only a BPF_PROG_TYPE_SK_REUSEPORT program is verified against
-+ * struct sk_reuseport_kern, which is the context bpf_run_sk_reuseport()
-+ * passes to it.  expected_attach_type is set by user space and does not
-+ * identify the program type.
-+ */
-+static bool reuseport_is_migration_prog(const struct bpf_prog *prog)
-+{
-+	return prog && prog->type == BPF_PROG_TYPE_SK_REUSEPORT &&
-+	       prog->expected_attach_type == BPF_SK_REUSEPORT_SELECT_OR_MIGRATE;
-+}
-+
- void reuseport_stop_listen_sock(struct sock *sk)
- {
- 	if (sk->sk_protocol == IPPROTO_TCP) {
-@@ -475,7 +487,7 @@ void reuseport_stop_listen_sock(struct sock *sk)
- 						 lockdep_is_held(&reuseport_lock));
- 
- 		if (READ_ONCE(sock_net(sk)->ipv4.sysctl_tcp_migrate_req) ||
--		    (prog && prog->expected_attach_type == BPF_SK_REUSEPORT_SELECT_OR_MIGRATE)) {
-+		    reuseport_is_migration_prog(prog)) {
- 			/* Migration capable, move sk from the listening section
- 			 * to the closed section.
- 			 */
-@@ -645,7 +657,7 @@ struct sock *reuseport_migrate_sock(struct sock *sk,
- 
- 	hash = migrating_sk->sk_hash;
- 	prog = rcu_dereference(reuse->prog);
--	if (!prog || prog->expected_attach_type != BPF_SK_REUSEPORT_SELECT_OR_MIGRATE) {
-+	if (!reuseport_is_migration_prog(prog)) {
- 		if (READ_ONCE(sock_net(sk)->ipv4.sysctl_tcp_migrate_req))
- 			goto select_by_hash;
- 		goto failure;
 -- 
 2.53.0
 
