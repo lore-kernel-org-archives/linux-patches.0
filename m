@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382497;
-	b=CzWdPmXdHZ8/58IpttVgM9u/v/nzsfV6vZgF0jEMEE305DvsUTUdEv5OyNFtlJ7vxe+i
-	 F61BtirpM/s1vI/WuwHVhSC5WWbdN4hxfWOJRG956DBPR8zG0dwMBT18JdYuMFmcDKubW
-	 uRs5Nb2hXbzJecPvkJnnfQQDjrUV9tD0DAt6mpZ6j4PNb907Zvct4ZoSirI2alcmJuvC+
-	 XU3akdHoPnCqvTWzZlBl81TDXGrBsr7+DpB5tD89vbkFi5eWcxz1iNW5uou0S/ReO/qUz
-	 3Qelq6FGI9fpMRmHk372hrje99/nYmseRg1NxZTPz+6smBFm5ZOHOl67cKh9zxKqN3Q==
+	t=1796382500;
+	b=MpU3A8ME6Ebn7RUfYPP5ZyCyNln8koMvU6dyPL60zB4xE/EU0+2Utqoqv0IOO1OBLP18
+	 O7F9u+0+zks3NBNDyWEiO/ou51w7edpGH01w2PxDbMfCeYin5kN2oRhj0nLemr/S3jwjw
+	 AcqpFxVR0zOol5EWf2pPljDZRpnF0rnT89ffhNeN6K6vwma38Gx0EtoN9ugCEBTJrJZOa
+	 b6c4LtyEy8LBLuEKbwb2JtrIU0SftZ9JQkAeuYVsPVJDv+xCO+Ht21JrxhWfwKbS1D4kt
+	 g+PCm39n5XgkmEvMqNoz8YTwm7ZGdYK+UrIF4Jfmb/kWwbdNiUT8YQGJuN4OSpZ7lcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382497;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382500;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=XmgBLdT+Z/gcB1Y6RBX6Ld7yFygLGNx60S3uTggr794=;
-	b=mxIJOCFvKFKL19t2MSodSi3/u4UHrDTig5efvyFbqHKllS5agWXrD1VAfzOVWIWZK86P
-	 guOZFdXjVnyG7lxj9BbfkO3oSVH7mj50TmgHSZ0iBYgYaFmdfqyFXhuQFswAiC9XYYoAM
-	 nntds20PoXa1lJO8EkeVlpUX0PR7zKGdiazXBUYjYZWxxMPSUU2dCX656W4rRSghHo+0m
-	 MPDi8bogE6LYeowlBFGk0sIemIcOtjW216BAl7TdaI4phAcn528ApFXiqW/UtMbZWzoPu
-	 oVXHWQYv3txx+yp9zKSp9PXomq7eP4DcWey2sIsBf/I478Vy285sEpIXfHRitIGq+NQ==
+	bh=mCGx60YW7Tizjw7ko9GXGAKRJ1wcJtjnRLh4iQ/f4Uk=;
+	b=jfJf0QnoOjovOjKfyibZv6Sln7FPDBHDwF4GNSpRsdpcHAm0hUPGXrBNSyP/HbiuilzC
+	 dQALUbn8dn2x+xbRwWVXccLVR8ETGo7ysQe2g98FYDcsoEG4UYHuNn8FQsrzqKYV13/2b
+	 SDx4AOyOtxjoVc/mVBg0OQk8SFL88IJfokNb6EWD85/Bj13DBElqD2ojsvEgGKWjZr8L2
+	 897wB5qyNWaQd+aAhueZkpo6mzARA/qdw4oHrwgBHsQG87vCRd3Fp4MRXa8bRGTjV9x+p
+	 ST25hFpVoUdAHp0ZGaSMoSrXtXpldsu0dfK/tkPGJ24JwXhQXJooFkQzEYOWB7a4Agw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oC9ptG2I;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vB8BIqKg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C1BF606A33D;
-	Fri,  4 Dec 2026 11:08:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1DEB606A690;
+	Fri,  4 Dec 2026 11:08:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oC9ptG2I
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 048161F000C2;
-	Fri,  4 Dec 2026 11:08:16 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vB8BIqKg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3557A1F000CE;
+	Fri,  4 Dec 2026 11:08:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382497;
-	bh=XmgBLdT+Z/gcB1Y6RBX6Ld7yFygLGNx60S3uTggr794=;
+	s=korg; t=1796382499;
+	bh=mCGx60YW7Tizjw7ko9GXGAKRJ1wcJtjnRLh4iQ/f4Uk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oC9ptG2Iv8xQquxXcEyqk0NRAGD0Ul+dqowCxjxDjRGM4z2yiUiteZKR5l6ofYsaD
-	 RiFjynamyazH7BFAtUhtYAJIjhrTtdkjx7tcXv22H8KJqFl87/f4OEQoBjg9mEFakb
-	 GZtCbrsIelvHaAFOiSZRAtSe2lArYPR5dnEauxdI=
+	b=vB8BIqKgSdhmG3hBLVcGM06ti0u5Dg6KZGh5I39C58JAgNLCJcz6gSALsG03h6JW/
+	 zOQjDY1MU+lJDcfMdC4z6b4zorAjNcCinme0S1SiRoIdzeVvZhzPj4bDeG//6DGBuN
+	 jWNot+LappzeJ9eHs1b6guhfpg/Fue0RSPawQwl8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Gautam Menghani <gautam@linux.ibm.com>,
 	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
 	Madhavan Srinivasan <maddy@linux.ibm.com>
-Subject: [PATCH 6.18 479/703] KVM: PPC: Book3S HV: XICS: Avoid NULL ptr deref in kvmppc_xive_cleanup_vcpu()
-Date: Fri,  4 Dec 2026 19:06:18 +0900
-Message-ID: <20261204100640.545971841@linuxfoundation.org>
+Subject: [PATCH 6.18 480/703] KVM: PPC: Book3S HV: XICS: Update irq_type for cleanup to work
+Date: Fri,  4 Dec 2026 19:06:19 +0900
+Message-ID: <20261204100640.571218912@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -70,36 +70,46 @@ Content-Transfer-Encoding: 8bit
 
 From: Gautam Menghani <gautam@linux.ibm.com>
 
-commit 7279692d70f3e399b3dd2d07ffa365e9f533761f upstream.
+commit b9d9a8741752c5b42c65b1c8dffba867889b74e5 upstream.
 
-In kvmppc_xive_connect_vcpu() if there is a failure before
-xc->vp_ipi_data is setup, it can result in a NULL pointer dereference in
-kvmppc_xive_cleanup_vcpu() when accessing the MMIO page in
-xive_vm_esb_load(). Fix this by adding a check before masking
-the VP IPI before accessing the MMIO pages.
+In kvmppc_xive_connect_vcpu(), if any failures are encountered, the
+control flow jumps to the 'bail' label where kvmppc_xive_cleanup_vcpu()
+is called. This cleanup function exits prematurely since
+vcpu->arch.irq_type is set to KVMPPC_IRQ_DEFAULT at this point. This ends
+up resulting in wasted memory.
+
+Fix this by setting irq_type to KVMPPC_IRQ_XICS before vcpu configuration
+starts. This makes XICS initialization symmetrical to XIVE
+initialization done in kvmppc_xive_native_connect_vcpu().
 
 Fixes: 5af50993850a ("KVM: PPC: Book3S HV: Native usage of the XIVE interrupt controller")
 Cc: stable@vger.kernel.org # 4.12+
 Signed-off-by: Gautam Menghani <gautam@linux.ibm.com>
 Reviewed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
 Signed-off-by: Madhavan Srinivasan <maddy@linux.ibm.com>
-Link: https://patch.msgid.link/20261012082922.218799-4-gautam@linux.ibm.com
+Link: https://patch.msgid.link/20261012082922.218799-3-gautam@linux.ibm.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/powerpc/kvm/book3s_xive.c |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ arch/powerpc/kvm/book3s_xive.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 --- a/arch/powerpc/kvm/book3s_xive.c
 +++ b/arch/powerpc/kvm/book3s_xive.c
-@@ -1818,7 +1818,8 @@ void kvmppc_xive_cleanup_vcpu(struct kvm
- 	kvmppc_xive_disable_vcpu_interrupts(vcpu);
+@@ -1938,6 +1938,7 @@ int kvmppc_xive_connect_vcpu(struct kvm_
+ 	xc->vp_id = vp_id;
+ 	xc->mfrr = 0xff;
+ 	xc->valid = true;
++	vcpu->arch.irq_type = KVMPPC_IRQ_XICS;
  
- 	/* Mask the VP IPI */
--	xive_vm_esb_load(&xc->vp_ipi_data, XIVE_ESB_SET_PQ_01);
-+	if (xc->vp_ipi_data.eoi_mmio)
-+		xive_vm_esb_load(&xc->vp_ipi_data, XIVE_ESB_SET_PQ_01);
+ 	r = xive_native_get_vp_info(xc->vp_id, &xc->vp_cam, &xc->vp_chip_id);
+ 	if (r)
+@@ -2026,7 +2027,6 @@ bail:
+ 		return r;
+ 	}
  
- 	/* Free escalations */
- 	for (i = 0; i < KVMPPC_XIVE_Q_COUNT; i++) {
+-	vcpu->arch.irq_type = KVMPPC_IRQ_XICS;
+ 	return 0;
+ }
+ 
 
 
