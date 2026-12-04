@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381413;
-	b=FqEcUGf5kAENEUPFb032Zm6pGVWcIkrwvEuxVpbtQXvQZMSw3Auk6x+4ieLBWaWH+Cst
-	 RLCsCU6nSB5zQbs1jMnDH2DDqcB8bW05KXPN6ieufOGASBcojZFlPEKFSjYwdTNSZE/Eg
-	 z0YrYVe9pRFV00LmJnzvjRHaCA9+AyJlouGdfD4hCui4vna8CgSocnZPDpQYxAy/12M6x
-	 52FLZUxNwnFDjnR/IVxQhfeICgrk82YIvHTXyzhyYgxG65wfdKHXuqJUV2QkYHWOiR/HK
-	 K5ySMmgz1ich028sQZAygOu08ZtYYoYU4c+UEXB4+AY4/FcwNhI8al81btrvR+BQYZw==
+	t=1796381416;
+	b=GyPA1Ze1TqElV7azxoN6qm+RS06CbAkMbq/IMGhnUOoooH9clzg9VkM6EZZWyPniUkCb
+	 H3SERplG1MiYUbhnQfQaM/vd27HwGFPl1wokeVXLp+y7UUykPn5wYJnv+r4QlE4VyyhCO
+	 P8ruLlNCVr33tG+axT5xOymblARXYWE2HEW9uofZVKv9TjJbmm3L6kveOX2rAzTkyFSbf
+	 hBMc9Xmeb6TaEG+XUrke9d5d6K6WHuMdlj3x4N7InK4Ls5z2QtgB9jb0cXDntOLPHPccJ
+	 PqAK7nTf/jNgWhJZQzhyG2rWRBLpjNDSQeKE2ZH+8y/SO9GTWKlOw/xx/DxGI51aJGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381413;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381416;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=0IKN9atnj1cqcsi9+f8TlmEXjHXLzsKRNjPgMZKN2qQ=;
-	b=joeViPcpMercYPxEYjKe5Y6Dvldf0h8glW0Qxe2cHVkQyi32ewcCDUE81tKVuEt2eI+X
-	 m2P5dJpedyDEl+UaMOIMbCnym58NkMuk1JlBaXABsDmeJxTgN7mhAYcoJ2jcxKsaWTS2a
-	 elyeFZh4vm1jFeDVv4FZgJfckKfXCR3lq1d+6pI4b6aYSjtROGzMTUvm8+tGl/PpNNAdg
-	 WMZZ6Mgk2nC5s0+7yW5ur/amVWHAyJiUvLPZgrBXl0EQY6ETqf2QMByunQCxCtXyqMq/Y
-	 aBsYj4ZfcemRaZnVPztz+XkU1DS5n163psNxWs3XW9sj6c5QnSNggfp19QqnCJKkq4w==
+	bh=C50XyNUzeGqDkgC6FZGheSNdzeDFQROJLOG+gmmIfB0=;
+	b=sO75sUV4+tsx0KkTgr3sdySvs4WoNvtzsVl2efCdxxAzR5kIZJkOgq0fLw8XWZaryNh9
+	 ofvTR3vVDHt8PsZNFiIzT37oe7T/qaJ/K+k+UHsolcnxPbfp+lPXFNBnoA0rEYoKnQpi/
+	 pdGJCgrvD+TO+g3jUVroCvqFOFumCP6Mim7TjcfePRnk5hodDF8iGhVmowIvQYcvuvC4m
+	 RtpQXIxlaTfUFM26rcsLskTUHvsxrE7mnTcxUwF/rhh0M4bvJicUsDzQH/1NU7Rzu23Em
+	 c3Vo/FYn6s2xDrIgIZWppSpLq26HQxVVzI9VuKLyvS//oiFYoAfOmohviKyCOvIbdQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=X6T1px2K;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gdrA1TVX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 951FF606A32D;
-	Fri,  4 Dec 2026 10:50:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11F64606A33B;
+	Fri,  4 Dec 2026 10:50:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=X6T1px2K
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B26991F00936;
-	Fri,  4 Dec 2026 10:50:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gdrA1TVX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 442B61F00A06;
+	Fri,  4 Dec 2026 10:50:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381413;
-	bh=0IKN9atnj1cqcsi9+f8TlmEXjHXLzsKRNjPgMZKN2qQ=;
+	s=korg; t=1796381415;
+	bh=C50XyNUzeGqDkgC6FZGheSNdzeDFQROJLOG+gmmIfB0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=X6T1px2K907qawujd/ZqA8dghHhN1fmTfFEA1x7aykMFBkbKReLhgE0OR7dxsSbhK
-	 VgZjoh3kUX+8whwXBh5Qm9qls+3s5YA+PS5m3+SkNRLPXsosvcvVZ05d3C6LduVIrD
-	 ZbP7FkWKdYMhxLEgJyf5VXs0iN4s1cZ7bD4RIFSs=
+	b=gdrA1TVX/c3utb14OWoFrKFCM6+3RIYNzcNBrdAeda3c/V3VXM1Rm84yqLmNgmg4G
+	 qHdIbszFy33Ifeh0w9dGbXec7Ov9g5jP1yV8sC0PjPLiPjC2vUI7IGTUu5U6RpXkKu
+	 /NZ+ymsMNnsj1BakFr/ElcOv7LKG632ZdtChVpRQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable <stable@kernel.org>,
-	syzbot+df868600fe111c5ff79f@syzkaller.appspotmail.com,
-	Vasileios Almpanis <vasilisalmpanis@gmail.com>
-Subject: [PATCH 7.3 692/742] usb: gadget: f_uac1_legacy: fix double close of the ALSA devices
-Date: Fri,  4 Dec 2026 19:09:16 +0900
-Message-ID: <20261204100653.439508855@linuxfoundation.org>
+	Takashi Sakamoto <o-takashi@sakamocchi.jp>,
+	Kaixuan Li <kaixuan.li@ntu.edu.sg>,
+	Suyuan Wang <stevewong@hust.edu.cn>,
+	Takashi Iwai <tiwai@suse.de>
+Subject: [PATCH 7.3 693/742] ALSA: firewire-lib: Abort the FCP transaction on a bus reset
+Date: Fri,  4 Dec 2026 19:09:17 +0900
+Message-ID: <20261204100653.464419025@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -68,114 +69,66 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Vasileios Almpanis <vasilisalmpanis@gmail.com>
+From: Suyuan Wang <stevewong@hust.edu.cn>
 
-commit ba4bbac98e65c6998cac4ea2b63baf2159d00a8c upstream.
+commit 5e8802bf480da76634a8ac929c29af7b7acde615 upstream.
 
-f_audio_bind() records that the ALSA files are open in the function
-instance flag opts->bound, but keeps the file pointers in the
-per-function gaudio card. Its error path calls gaudio_cleanup(), which
-closes the files without clearing the filp pointers or opts->bound.
-A failed bind does not destroy the usb_function, configfs_composite_bind()
-puts it back on cfg->func_list, so the next write to UDC binds the same
-f_audio, skips gaudio_setup() because opts->bound is still set, and on
-failure closes the files a second time. Dropping the config symlink after
-a failed bind closes them again via f_audio_free().
+When fcp_bus_reset() marks a transaction as STATE_BUS_RESET,
+fcp_avc_transaction() sleeps and resends the command, but leaves the
+state as it is. The response to the resent command is then ignored, and
+the next wait returns at once, so the loop keeps resending the command
+without a retry limit until sending fails.
 
-BUG: KASAN: slab-use-after-free in filp_flush+0x31/0x190 fs/open.c:1464
-Read of size 8 at addr ffff888045f01990 by task syz-executor659/5617
-Call Trace:
- filp_close+0x1d/0x40 fs/open.c:1484
- gaudio_close_snd_dev drivers/usb/gadget/function/u_uac1_legacy.c:263 [inline]
- gaudio_cleanup+0x54/0xf0 drivers/usb/gadget/function/u_uac1_legacy.c:305
- f_audio_bind+0x4a0/0x630 drivers/usb/gadget/function/f_uac1_legacy.c:792
- usb_add_function+0x290/0x930 drivers/usb/gadget/composite.c:333
- configfs_composite_bind+0xde0/0x1410 drivers/usb/gadget/configfs.c:1802
- gadget_bind_driver+0x2ca/0x9e0 drivers/usb/gadget/udc/core.c:1662
- gadget_dev_desc_UDC_store+0x1c9/0x2f0 drivers/usb/gadget/configfs.c:300
+The AV/C Digital Interface Command Set General Specification 4.2 says
+that a target which detects a bus reset discards any AV/C transaction
+in progress without returning a response. So instead of resending, end
+the transaction on a bus reset and return -EAGAIN, so that the caller
+can start the sequence again. ERROR_DELAY_MS and <linux/delay.h> have no
+users left after this, so drop them.
 
-Clear filp, substream and card in gaudio_close_snd_dev() so cleanup is
-idempotent, and close the devices on the bind error path only if that
-bind opened them, resetting opts->bound as well.
+Found with a static analysis tool and checked by hand.
 
-Fixes: f3a3406b3f56 ("usb: gadget: f_uac1: convert to new function interface with backward compatibility")
-Cc: stable <stable@kernel.org>
-Reported-by: syzbot+df868600fe111c5ff79f@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=df868600fe111c5ff79f
-Signed-off-by: Vasileios Almpanis <vasilisalmpanis@gmail.com>
-Link: https://patch.msgid.link/20260731-alsa-v1-1-95eb93ba32ec@gmail.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Suggested-by: Takashi Sakamoto <o-takashi@sakamocchi.jp>
+Fixes: 31ef9134eb52 ("ALSA: add LaCie FireWire Speakers/Griffin FireWave Surround driver")
+Cc: stable@vger.kernel.org
+Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+Reviewed-by: Takashi Sakamoto <o-takashi@sakamocchi.jp>
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Link: https://patch.msgid.link/20261122-firewire-busreset-v2-1-e104d785c8a1@gmail.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/gadget/function/f_uac1_legacy.c |    8 +++++++-
- drivers/usb/gadget/function/u_uac1_legacy.c |   17 ++++++++++++++---
- 2 files changed, 21 insertions(+), 4 deletions(-)
+ sound/firewire/fcp.c |    5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
---- a/drivers/usb/gadget/function/f_uac1_legacy.c
-+++ b/drivers/usb/gadget/function/f_uac1_legacy.c
-@@ -732,6 +732,7 @@ f_audio_bind(struct usb_configuration *c
- 	int			status;
- 	struct usb_ep		*ep = NULL;
- 	struct f_uac1_legacy_opts	*audio_opts;
-+	bool			bound_here = false;
+--- a/sound/firewire/fcp.c
++++ b/sound/firewire/fcp.c
+@@ -14,7 +14,6 @@
+ #include <linux/sched.h>
+ #include <linux/spinlock.h>
+ #include <linux/wait.h>
+-#include <linux/delay.h>
+ #include "fcp.h"
+ #include "lib.h"
+ #include "amdtp-stream.h"
+@@ -22,7 +21,6 @@
+ #define CTS_AVC 0x00
  
- 	audio_opts = container_of(f->fi, struct f_uac1_legacy_opts, func_inst);
- 	audio->card.gadget = c->cdev->gadget;
-@@ -741,6 +742,7 @@ f_audio_bind(struct usb_configuration *c
- 		if (status < 0)
- 			return status;
- 		audio_opts->bound = true;
-+		bound_here = true;
- 	}
- 	us = usb_gstrings_attach(cdev, uac1_strings, ARRAY_SIZE(strings_uac1));
- 	if (IS_ERR(us))
-@@ -789,7 +791,11 @@ f_audio_bind(struct usb_configuration *c
- 	return 0;
+ #define ERROR_RETRIES	3
+-#define ERROR_DELAY_MS	5
+ #define FCP_TIMEOUT_MS	125
  
- fail:
--	gaudio_cleanup(&audio->card);
-+	/* Only tear down the ALSA devices if this bind opened them; the */
-+	if (bound_here) {
-+		gaudio_cleanup(&audio->card);
-+		audio_opts->bound = false;
-+	}
- 	return status;
- }
- 
---- a/drivers/usb/gadget/function/u_uac1_legacy.c
-+++ b/drivers/usb/gadget/function/u_uac1_legacy.c
-@@ -259,18 +259,29 @@ static int gaudio_close_snd_dev(struct g
- 
- 	/* Close control device */
- 	snd = &gau->control;
--	if (snd->filp)
-+	if (snd->filp) {
- 		filp_close(snd->filp, NULL);
-+		snd->filp = NULL;
-+		snd->card = NULL;
-+	}
- 
- 	/* Close PCM playback device and setup substream */
- 	snd = &gau->playback;
--	if (snd->filp)
-+	if (snd->filp) {
- 		filp_close(snd->filp, NULL);
-+		snd->filp = NULL;
-+		snd->substream = NULL;
-+		snd->card = NULL;
-+	}
- 
- 	/* Close PCM capture device and setup substream */
- 	snd = &gau->capture;
--	if (snd->filp)
-+	if (snd->filp) {
- 		filp_close(snd->filp, NULL);
-+		snd->filp = NULL;
-+		snd->substream = NULL;
-+		snd->card = NULL;
-+	}
- 
- 	return 0;
- }
+ int avc_general_set_sig_fmt(struct fw_unit *unit, unsigned int rate,
+@@ -272,7 +270,8 @@ deferred:
+ 			ret = t.response_size;
+ 			break;
+ 		} else if (t.state == STATE_BUS_RESET) {
+-			msleep(ERROR_DELAY_MS);
++			ret = -EAGAIN;
++			break;
+ 		} else if (++tries >= ERROR_RETRIES) {
+ 			dev_err(&t.unit->device, "FCP command timed out\n");
+ 			ret = -EIO;
 
 
