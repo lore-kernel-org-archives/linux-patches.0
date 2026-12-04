@@ -1,62 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381078;
-	b=qmImkw+e3sxA/Y63PSrMhTC0L1efO0pFrUWOb5VcNb68GqIHkuXathFCYjgbqRgIcNac
-	 vNSAGSkLOZk3m5SYY/tRr4ukPenJowjLY9F4VkvegPd4kydvEvRlRpnDKNMSZbanYeaKR
-	 Nm/fwEZ4rWXHSlhd2JOTCOP0BT5zHkm22QrGKwC+5Dt6JKEA+V/TSreG3GbdiOeIgFP5+
-	 UgtcGsJKsCA5Asuooet8Ms+I/dX1z4DabnOd8u24aq5UK0l7Z5tiicMI5KxNtx93SlgFi
-	 9Zn7TbnzOM+NC6pRTUjArY3iRJfKSJezrn+/mGcLFfxCGK1bZyH0hWHzWhLkbWQA5EQ==
+	t=1796381081;
+	b=P1nVGIvPljNwpmPvC0sbMvIHjAGSfXU5+9WCfRCKtrVqE+/SkNDHXqUKUTwR5aly8eLC
+	 /jknyIAqBKwr7i7tc3G4t3DkWcCiEzKdBBfzq5t0rBnycRN2FAt8BmtaXyTrVzj0ELF+v
+	 Rv/FLGMhORGIXigU7r8Tu4xOUbmeC1fN9sgZUTWGpE5k6SdriB/zW44wDvXPr6LEHPMTB
+	 sIXqAwycdJfgE1RHwlMUSOse54i/TA3biAk+fOlo2oI6PLUa/wg9RUC/OjVGw1BkQf1Xi
+	 qzJkXyVfIvsAaUwzSUzidczVt8ly8qzT5reiBynKhv/uV23VbdgZSO2S08xbbCniY+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381078;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381081;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=VQFQR+JMb/Ou/6vgIADluVRDFvKQ+7y5E0LG7P6QQ5M=;
-	b=IdUeMatt3jxwmVCMDaoz28dQc52jOblAmgekK0LG+wqaECvdZ+DxvRPcadMtYL7u7tuX
-	 pANlIn0RlBP7KvZQGNG2Ellu7Wn9ijA6A0KdPx7qQSKdX9uV7zJLXUNpwQS18/TiUbHkY
-	 mKwuYfU/AH8x+8XDwk6NjlRpzzNdpF2dkwAzd9TwW+gAIKuXVJsL1cv7QmL+6xVx9j5T7
-	 QilUzfxKiLcNuTCy0pBAjsdxbChEZaZFFxdNzAhc9YZ/L8Tv0i+zbYJ9d1i+7pRwz4CBL
-	 Yd2HjCP9YV5c/Bjg5BXzhUrwtSGE1jr16/toOxM4QcDb/jt63LOFXreEusxBrfzOvVA==
+	bh=GYWzqCZb2PD11oAwBv+XPKcADJ5erFDQdIiE4290OEE=;
+	b=w4C4PpiuFCZpcHV1j7+aAqdoEDcQKFbOdCuxbdPjJZ6sSWEKj4zUvvArM1kHobA8e+OX
+	 e1mCoBAZPXBhb7fmcik+uN42V01V9DikfGmeHueWyjGO6R6Cmzu7UDUH2zQhBpnPay+z3
+	 6URu9+CO8q6CqczyisbA8/jXHPdaKemTnAcxdQIh/uuPCWdxyNamfc0qggrB0rQoOx2GZ
+	 WZ6iluvTXPq+8nT7nccO0dJv8YSOB8BDQ0n+ySWqlbT24+ncElUSqYrcMpB3WIU+TIJnr
+	 9FBYwId7bkxieWHsLPKITq2b8NI5oIB3Z7kIi3eoTHBWsZaz+TN+cTFuf/Apxu2RvNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uvmvzpvf;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CKmIAcDO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0648606A322;
-	Fri,  4 Dec 2026 10:44:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36D01606A322;
+	Fri,  4 Dec 2026 10:44:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uvmvzpvf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C6FA1F000C2;
-	Fri,  4 Dec 2026 10:44:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CKmIAcDO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 989AB1F000CE;
+	Fri,  4 Dec 2026 10:44:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381078;
-	bh=VQFQR+JMb/Ou/6vgIADluVRDFvKQ+7y5E0LG7P6QQ5M=;
+	s=korg; t=1796381081;
+	bh=GYWzqCZb2PD11oAwBv+XPKcADJ5erFDQdIiE4290OEE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=uvmvzpvfEZ7fB5Umgpt0BtD6eXeMS2Q9+22JN2/Tzi0hgkv12oS/G6ttMt35xM6zF
-	 dYoYh5v20ieRszOK5baToiZsrZWLyhbdyA+iAm66DfhNAoFJ2zzYDSKixg2OQio2SW
-	 nTUMhq78krYunMh2tU0LbAV1uXVYszkCYI+XXFtI=
+	b=CKmIAcDOt35ib8MI2YIoVSvrDDEoRlT0WOl/yjRqIJHoucd3jRW55CkbEEOnJX5wD
+	 8yX/aMay5t1YXhsLl1KjlsUWoNUzxJ0jmBe6RlRw4Ub+ms1n7SlOyhHeKbI4m2IvCX
+	 +TnhaHI+Z/GSINu2L8t9IWtQhduACdmn+tH1rPVM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Mani Tofigh <mt4022@columbia.edu>,
-	Andrew Morton <akpm@linux-foundation.org>,
+	Chris Mason <mason@kernel.org>,
 	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Hugh Dickins <hughd@google.com>,
-	Kairui Song <kasong@tencent.com>,
-	Chris Li <chrisl@kernel.org>,
-	Kemeng Shi <shikemeng@huaweicloud.com>,
-	Nhat Pham <nphamcs@gmail.com>,
-	Baoquan He <baoquan.he@linux.dev>,
-	Barry Song <baohua@kernel.org>,
-	Youngjun Park <youngjun.park@lge.com>,
-	David Hildenbrand <david@kernel.org>,
-	Tal Zussman <tz2294@columbia.edu>
-Subject: [PATCH 7.3 549/742] mm/shmem: fix swapin livelock on a mismatched large swap cache folio
-Date: Fri,  4 Dec 2026 19:06:53 +0900
-Message-ID: <20261204100649.740811852@linuxfoundation.org>
+	Lokesh Gidra <lokeshgidra@google.com>,
+	"David Hildenbrand (Arm)" <david@kernel.org>
+Subject: [PATCH 7.3 550/742] mm/userfaultfd: fix PTE table overruns in UFFDIO_MOVE
+Date: Fri,  4 Dec 2026 19:06:54 +0900
+Message-ID: <20261204100649.767226610@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -78,116 +69,109 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Mani Tofigh <mt4022@columbia.edu>
+From: David Hildenbrand (Arm) <david@kernel.org>
 
-commit fc2c19648d681cc5fb00efa938b78460c2e5b44d upstream.
+commit 169169e26ab498e4a3ee07313e986176f4bc52f0 upstream.
 
-On a SWP_SYNCHRONOUS_IO swap device, a large shmem folio can be left in
-the swap cache over swap slots that another file now uses.  Reading that
-other file then loops forever in shmem_get_folio_gfp():
-shmem_swapin_folio() finds the large folio, rounds the index and the swap
-entry down to the folio's size, finds no matching entry in the file and
-returns -EEXIST, and the retry finds the same folio again.  Since the task
-keeps the mapping locked, a munmap() of the same mapping waits forever.
+With a folded PMD, pmd_addr_end() simply returns the supplied end.
+move_present_ptes() can therefore walk past the source or destination
+PTE table during UFFDIO_MOVE.
 
-The folio is left behind when the slots are freed and reused while the
-swapin is still allocating it:
+pmd_addr_end() is only intended for page table traversal, in patterns
+like "next = pmd_addr_end(addr, end);". With folded PMDs, a higher level
+has already clamped the range to the PTE table.
 
-  Task A (reads X)                      Task B
-  ----------------                      ------
-  shmem_swapin_folio()
-    allocate a large folio
-    for X's slots
-                                        punch a hole in X
-                                        /* X's slots freed */
-                                        swap out file Y
-                                        /* Y reuses those slots */
-    add the folio to the swap
-    cache over those slots
-    shmem_confirm_swap() fails
-    /* -EEXIST, the folio stays
-       in the swap cache */
+Folded PMDs are uncommon, but can occur even on arm64, for example
+with 64K pages and a 42-bit virtual address space.
 
-  Task C (reads Y)
-  ----------------
-  shmem_swapin_folio()
-    finds the large folio
-    rounds down to its start,
-    where Y has no entry
-    /* -EEXIST, retried forever */
+Extract the calculation from folio_pte_range() into
+pte_table_clamped_end() and use it to clamp both ranges. This preserves
+the wraparound handling from commit f681d4580d5c ("mm: fix address
+wraparound when scanning large folio PTEs").
 
-Before commit c246d236b18b ("mm/shmem: never bypass the swap cache for
-SWP_SYNCHRONOUS_IO"), a direct swapin that failed this way freed its folio
-instead of leaving it in the swap cache.
-
-do_swap_page() already drops a large swap cache folio that does not fit
-for anonymous memory.  Do the same in shmem_swapin_folio() and on a
--EEXIST, remove a large folio that is not anonymous/dirty/under-writeback
-from the swap cache so that the retry swaps in a folio that fits.
-
-The reproducer below fills a small brd swap device so that a 64K shmem
-folio and the 4K pages of another file land in the same slots, and races a
-read of the first file with a hole punch and a swapout of the second.
-This bug was identified and confirmed with the help of a deterministic
-hypervisor currently under development, but the non-deterministic C
-reproducer can typically trigger it in the 2-4s time range.  With the fix,
-nothing is triggered after 600 seconds.
-
-Link: https://lore.kernel.org/20261027-shmem-swapin-mismatch-v1-1-84e30aa3b9e5@columbia.edu
-Fixes: c246d236b18b ("mm/shmem: never bypass the swap cache for SWP_SYNCHRONOUS_IO")
-Signed-off-by: Mani Tofigh <mt4022@columbia.edu>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Fixes: 50944692052b ("userfaultfd: opportunistic TLB-flush batching for present pages in MOVE")
+Cc: stable@vger.kernel.org
+Reported-by: Chris Mason <mason@kernel.org>
 Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
-Cc: Hugh Dickins <hughd@google.com>
-Cc: Kairui Song <kasong@tencent.com>
-Cc: Chris Li <chrisl@kernel.org>
-Cc: Kemeng Shi <shikemeng@huaweicloud.com>
-Cc: Nhat Pham <nphamcs@gmail.com>
-Cc: Baoquan He <baoquan.he@linux.dev>
-Cc: Barry Song <baohua@kernel.org>
-Cc: Youngjun Park <youngjun.park@lge.com>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Tal Zussman <tz2294@columbia.edu>
-Cc: <stable@vger.kernel.org>
+Link: https://patch.msgid.link/20261111-pte_table_clamped_end-v1-1-2dbe339c487a@kernel.org
+Reviewed-by: Lokesh Gidra <lokeshgidra@google.com>
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- mm/shmem.c |   16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+ include/linux/pgtable.h |   24 ++++++++++++++++++++++++
+ mm/memory.c             |    7 +------
+ mm/userfaultfd.c        |    4 ++--
+ 3 files changed, 27 insertions(+), 8 deletions(-)
 
---- a/mm/shmem.c
-+++ b/mm/shmem.c
-@@ -2405,11 +2405,14 @@ static int shmem_swapin_folio(struct ino
- 	 * and swap cache folios are never partially freed.
- 	 */
- 	folio_lock(folio);
--	if (!folio_matches_swap_entry(folio, swap) ||
--	    shmem_confirm_swap(mapping, index, swap) < 0) {
-+	if (!folio_matches_swap_entry(folio, swap)) {
- 		error = -EEXIST;
- 		goto unlock;
- 	}
-+	if (shmem_confirm_swap(mapping, index, swap) < 0) {
-+		error = -EEXIST;
-+		goto failed;
-+	}
- 	if (!folio_test_uptodate(folio)) {
- 		error = -EIO;
- 		goto failed;
-@@ -2450,6 +2453,15 @@ failed:
- 		error = -EEXIST;
- 	if (error == -EIO)
- 		shmem_set_folio_swapin_error(inode, index, folio, swap);
-+	/*
-+	 * A large folio that does not fit the mapping, e.g. because its swap
-+	 * entries were freed and reused, would be found again on every retry.
-+	 * Drop it from the swap cache so the retry can swap in a fitting one.
-+	 */
-+	if (error == -EEXIST && folio && folio_test_large(folio) &&
-+	    !folio_test_anon(folio) && !folio_test_dirty(folio) &&
-+	    !folio_test_writeback(folio))
-+		swap_cache_del_folio(folio);
- unlock:
- 	if (folio)
- 		folio_unlock(folio);
+--- a/include/linux/pgtable.h
++++ b/include/linux/pgtable.h
+@@ -12,6 +12,7 @@
+ #ifdef CONFIG_MMU
+ 
+ #include <linux/mm_types.h>
++#include <linux/minmax.h>
+ #include <linux/bug.h>
+ #include <linux/errno.h>
+ #include <asm-generic/pgtable_uffd.h>
+@@ -1518,6 +1519,29 @@ static inline void arch_swap_restore(swp
+ })
+ #endif
+ 
++/**
++ * pte_table_clamped_end() - Limit a range to a single PTE table.
++ * @addr: Start address.
++ * @end: Exclusive end address.
++ *
++ * Only use pmd_addr_end() when traversing page tables, in a pattern like::
++ *
++ *     next = pmd_addr_end(addr, end);
++ *
++ * Higher levels already bound the range when PMDs are folded. Use this
++ * helper elsewhere to clamp the range regardless of PMD folding.
++ *
++ * Return: The exclusive end of the PTE table containing @addr, capped at @end.
++ */
++static inline unsigned long pte_table_clamped_end(unsigned long addr,
++		unsigned long end)
++{
++	const unsigned long pmd_end = (addr & PMD_MASK) + PMD_SIZE;
++
++	/* Compare inclusive ends to avoid wraparounds. */
++	return min(pmd_end - 1, end - 1) + 1;
++}
++
+ /*
+  * When walking page tables, we usually want to skip any p?d_none entries;
+  * and any p?d_bad entries - reporting the error before resetting to none.
+--- a/mm/memory.c
++++ b/mm/memory.c
+@@ -4896,13 +4896,8 @@ static void folio_pte_range(const struct
+ {
+ 	/* Stay within the page table and VMA boundaries. */
+ 	const unsigned long pmd_start = addr & PMD_MASK;
+-	const unsigned long pmd_end = pmd_start + PMD_SIZE;
+ 	const unsigned long lower = max(pmd_start, vma->vm_start);
+-	/*
+-	 * We cannot use pmd_addr_end(), as it does not clamp reliably. To
+-	 * avoid wraparounds, compute using the inclusive end.
+-	 */
+-	const unsigned long upper = min(pmd_end - 1, vma->vm_end - 1) + 1;
++	const unsigned long upper = pte_table_clamped_end(addr, vma->vm_end);
+ 	const unsigned long offset = idx << PAGE_SHIFT;
+ 
+ 	/*
+--- a/mm/userfaultfd.c
++++ b/mm/userfaultfd.c
+@@ -1293,8 +1293,8 @@ static long move_present_ptes(struct mm_
+ 	unsigned long src_start = src_addr;
+ 	unsigned long src_end;
+ 
+-	len = pmd_addr_end(dst_addr, dst_addr + len) - dst_addr;
+-	src_end = pmd_addr_end(src_addr, src_addr + len);
++	len = pte_table_clamped_end(dst_addr, dst_addr + len) - dst_addr;
++	src_end = pte_table_clamped_end(src_addr, src_addr + len);
+ 	flush_cache_range(src_vma, src_addr, src_end);
+ 	double_pt_lock(dst_ptl, src_ptl);
+ 
 
 
