@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383112;
-	b=iwyNfFkcOt+xFWUf4hFYpvFR2FAOxMngyoZb+XsGjxjW2RGMkH2fBHrNKxyNdaKwueMs
-	 Ke2vEz81Rif7c1oNTIUPdHWCW9pGCanaIGb8rUc7BNZt+shRgpR47pv7I97OiyqYMvULk
-	 RUMbhTif3RJBZGT3lIGZS+1Hys/w2JdeCLpl2eKbot01l3I6IwDIP1HWjtr+WTtvyMKGK
-	 dpkoahvzkF4v52cyy9dmx36YQJ8cBi1+c9b9Sg5w2SgToad+Zroiqd8aJmW3R2bSCL+Zi
-	 NbW8zwmi/2phc+6HGIWz51H0si/eoonygsZzGe2wy4sPz6bS0L63LJmLDrElnTZ9Dmg==
+	t=1796383115;
+	b=XvG2aYd9wkkDSPRXbN5ZMgRFLg8GtWBCKT/JoAYxaDsYbjQegXEqHjfKUbw6IwHSX8Iw
+	 BrrPQO8YCJ+1jeKHfSUYqJB8qjrmXm+0WiVTb/Nz0Qv12UdPR3lrWN6htjmtqVZ00Ylh8
+	 risVpycXiwmo+E9gNh8VIr6Qtrwb9NHmiRz1b4+QKM2Abf9V/ZyXGDIXHWCoPUNHcwfYb
+	 XkqzXCEq+cRiFaIeCHpilefEaTmi4Lg464MRnv49TrL48dVFIH1Jk2bViud5OkG83pWVR
+	 ZvnqJJlABBvF1sos+YY2LAQ66YZ0EJsuCM3uP2Iyf0xX8UR0tTeUSt7RcXtsHjbygiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383112;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383115;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=lJ5CY756p21L/mPfIBYfL3bNOILDKLXXXCqw5klPAgE=;
-	b=c+/MmGP9IWEuRFPGXuujF2b/XHuF+bBcLQ/sbXHhazKPWFbQTBHxnLf0ahWqcZ2Bliw/
-	 dshr0eUEvcNGHBykc63nDA6TLzJxeUKwG9F4X5jPpN1v0iXn9qovpsUxh1zgWJHQTFv72
-	 4hUKWhOLBb08FOb6gTJTEj5DeCX0s5fdz/qfQ0yB5yQRb6E/d67X3Ub1Xk6C1YZa23kII
-	 24F9yB/HC4MHkDF0CFfB4KiOrVRPy5Pgg0Taj0R8bhftqkTtP6fh22U852XlSuNpuQZPi
-	 FBWN45VVXU8k0m64GoziX/sceTD7W9vbYidEzNBOxPS8v2DVjiiC/dBG0pUFQ6ykS2w==
+	bh=Ebk3Lbb95FNyk7Yhel8ONT7EXeVjKigJ7R2/CfYgvrE=;
+	b=ZMm5p5ARG8ceyJlkY7pUQlJFaN0bOLUxCrLmaquepb3xXudnyaeW3uLs8FMDBWhp8wjU
+	 +CpSTHcI02ZXauHniBJY5Yg5p5YmJrUkLm5V6pl4O6qRiA+XIBjoFzyB2V6ohqdioIbgo
+	 H50RCZ9opf6maMCNH/DsY8drJNDC3vDYAzxw4oN8cZb8pE/A1qAaWLiWzfZrBlMbXFLCe
+	 VzQNOZxtMffcpmojA9enTLepGnm7hnwWNtozMTQLVodq4nYHgcDFBEZmIGLc8x1EQknsH
+	 TRaq93e+6tpE1ZUvrHNged/gvig3F5wYzbEvlxsm7vFFgSbptiAfgGf84/2ZIfqTf+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=J+xjVzzW;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ixJIlE91;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8E40606A33B;
-	Fri,  4 Dec 2026 11:18:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E53B7606A32C;
+	Fri,  4 Dec 2026 11:18:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=J+xjVzzW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 666D11F000C2;
-	Fri,  4 Dec 2026 11:18:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ixJIlE91
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BD7D1F0092C;
+	Fri,  4 Dec 2026 11:18:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383111;
-	bh=lJ5CY756p21L/mPfIBYfL3bNOILDKLXXXCqw5klPAgE=;
+	s=korg; t=1796383114;
+	bh=Ebk3Lbb95FNyk7Yhel8ONT7EXeVjKigJ7R2/CfYgvrE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=J+xjVzzWtewMhqYz1jQSZf/OEEwuogxt2JaLlhpA1MEyuQ+ZkC+/R3m1w/YJGmMwS
-	 b/b+sB4pInb94FXCtH2IFSX3+XXEWUkW2I/dcmEek80GuNuFmxJu7aJlOjON43dmY1
-	 DbFqLS5Lvz85mKSxt4Vk+zrQkqsZjbXtx1gaZz/c=
+	b=ixJIlE91gEJz/SVZetR/VkpPB0iBgF2pteRYIDpCcRQnClXF693EDmNFawpFbMLEL
+	 XApAoaGzXsBc6Y5RatLpWeRkwOdR8u9d/omWBmvjp5eBla5F0Hz7klnrxUg+3gqjiZ
+	 ADZroJjWIlX4hBqYf2ux/TKyWlKo6ePNxdF14DUc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Wentao Liang <vulab@iscas.ac.cn>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	"Gregory Price (Meta)" <gourry@gourry.net>,
+	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
+	Zi Yan <ziy@nvidia.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 075/555] gpio: keep the chip reference when deferred setup fails
-Date: Fri,  4 Dec 2026 19:01:58 +0900
-Message-ID: <20261204100610.114444110@linuxfoundation.org>
+Subject: [PATCH 6.12 076/555] mm/mmzone: read each zoneref slot once when filtering by nodemask
+Date: Fri,  4 Dec 2026 19:01:59 +0900
+Message-ID: <20261204100610.144354959@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -68,72 +69,85 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Wentao Liang <vulab@iscas.ac.cn>
+From: Gregory Price (Meta) <gourry@gourry.net>
 
-[ Upstream commit 7e899fe007d2ffc753e6aa5bc8f2ae0a802b9e07 ]
+[ Upstream commit e55119ab611a0e47595db7e1d2ac1e69f7a73ff0 ]
 
-gpiochip_setup_devs() runs once gpiolib has been initialized and
-finishes the registration of the chips that were added before that.
-When the registration of such a chip fails, the function drops the
-reference taken in gpiochip_add_data_with_key() with
-gpio_device_put(), and only then logs the error through &gdev->dev.
+__next_zones_zonelist() tests a slot's zone for NULL, then reads the
+slot again to look up the zone's node. Offlining a zone's last block
+rebuilds the zonelists in place, so the second read can return the
+terminator:
 
-For these chips that reference is the last one, so gpiodev_release()
-frees gdev: the dev_err() dereferences freed memory, and the chip is
-still linked in gpio_devices, so the next lookup walks into the freed
-object as well.  Here the registration cannot be undone the way
-gpiochip_add_data_with_key() does it, as the driver already got success
-from gpiochip_add_data() and will call gpiochip_remove(), which unlinks
-the chip and drops the reference.
+  CPU 0                             CPU 1
+  __next_zones_zonelist(nodemask)
+    zonelist_zone(slot 1) = NORMAL
+                                    offline_pages()
+                                      build_all_zonelists()
+                                        [MOVABLE, NORMAL, NULL]
+                                        -> [NORMAL, NULL]
+    zref_in_nodemask(slot 1)
+      zone_to_nid(NULL)
 
-Keep the reference and only report the failure.
+Current GCC and clang merge the two reads, but nothing requires it.
+With mm/mmzone.o built with -fno-inline -fno-ipa-sra, holding a
+nodemask allocation between the reads while the node's last movable
+block goes offline oopses every time:
 
-Fixes: 16fdabe143fc ("gpio: Fix resource leaks on errors in gpiochip_add_data_with_key()")
+  BUG: kernel NULL pointer dereference, address: 0000000000000060
+  RIP: 0010:zone_to_nid+0x0/0x10
+  Call Trace:
+   zref_in_nodemask+0x9/0x20
+   __next_zones_zonelist+0x23/0x70
+   prepare_alloc_pages.constprop.0+0x16c/0x190
+   __alloc_frozen_pages_noprof+0xaf/0x330
+
+Read the slot once and test that zone. A NULL zone still ends the walk.
+To achieve that, rename zref_in_nodemask() to zone_in_nodemask() and
+pass a zone instead of zoneref pointer.
+
+Fixes: 11cd8638c37f ("mm, page_alloc: remove stop_machine from build_all_zonelists")
 Cc: stable@vger.kernel.org
-Assisted-by: DeepSeek-V4.1-Flash and OpenAI Codex
-Signed-off-by: Wentao Liang <vulab@iscas.ac.cn>
-Link: https://patch.msgid.link/20261104025345.1527526-1-vulab@iscas.ac.cn
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-[ sashal: Adjusted the gpiochip_setup_dev() prototype and its call site to take struct gpio_device *gdev instead of struct gpio_chip *gc, since this tree has no per-chip gc lookup in that loop. ]
+Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
+Reviewed-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
+Link: https://patch.msgid.link/20261101021340.2251928-8-gourry@gourry.net
+Reviewed-by: Zi Yan <ziy@nvidia.com>
+Signed-off-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
+[ sashal: Helper's parameters stay non-const (struct zone *zone, nodemask_t *nodes) instead of upstream's const-qualified types, because zone_to_nid() here takes a non-const zone. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpio/gpiolib.c | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+ mm/mmzone.c | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/gpio/gpiolib.c b/drivers/gpio/gpiolib.c
-index c9dae5cf4db34..b3a557c41fa91 100644
---- a/drivers/gpio/gpiolib.c
-+++ b/drivers/gpio/gpiolib.c
-@@ -787,7 +787,8 @@ static const struct device_type gpio_dev_type = {
- 
- /*
-  * An initial reference count has been held in gpiochip_add_data_with_key().
-- * The caller should drop the reference via gpio_device_put() on errors.
-+ * A caller that tears the chip down on errors must drop the reference via
-+ * gpio_device_put().
-  */
- static int gpiochip_setup_dev(struct gpio_device *gdev)
- {
-@@ -860,12 +861,16 @@ static void gpiochip_setup_devs(void)
- 
- 	list_for_each_entry_srcu(gdev, &gpio_devices, list,
- 				 srcu_read_lock_held(&gpio_devices_srcu)) {
-+		/*
-+		 * The reference taken in gpiochip_add_data_with_key() is
-+		 * dropped by gpiochip_remove(): this chip is still registered
-+		 * and its driver has not been told about the failure, so the
-+		 * reference must be kept here.
-+		 */
- 		ret = gpiochip_setup_dev(gdev);
--		if (ret) {
--			gpio_device_put(gdev);
-+		if (ret)
- 			dev_err(&gdev->dev,
- 				"Failed to initialize gpio device (%d)\n", ret);
--		}
- 	}
+diff --git a/mm/mmzone.c b/mm/mmzone.c
+index f9baa8882fbf3..42a00132137de 100644
+--- a/mm/mmzone.c
++++ b/mm/mmzone.c
+@@ -43,12 +43,13 @@ struct zone *next_zone(struct zone *zone)
+ 	return zone;
  }
  
+-static inline int zref_in_nodemask(struct zoneref *zref, nodemask_t *nodes)
++/* A NULL zone terminates the zonelist, so it ends the search. */
++static inline bool zone_in_nodemask(struct zone *zone, nodemask_t *nodes)
+ {
+ #ifdef CONFIG_NUMA
+-	return node_isset(zonelist_node_idx(zref), *nodes);
++	return !zone || node_isset(zone_to_nid(zone), *nodes);
+ #else
+-	return 1;
++	return true;
+ #endif /* CONFIG_NUMA */
+ }
+ 
+@@ -66,7 +67,7 @@ struct zoneref *__next_zones_zonelist(struct zoneref *z,
+ 			z++;
+ 	else
+ 		while (zonelist_zone_idx(z) > highest_zoneidx ||
+-				(zonelist_zone(z) && !zref_in_nodemask(z, nodes)))
++		       !zone_in_nodemask(zonelist_zone(z), nodes))
+ 			z++;
+ 
+ 	return z;
 -- 
 2.53.0
 
