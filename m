@@ -1,51 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382726;
-	b=05+kUESqM0QDm6Q8bDZu0C3IO+dZrGBaqAvKO5qv56ROQ+IdrQCpyLcwoEL/7UHdSYtg
-	 7PfK7KmSFobtIikekIFN1B7EqZVwTKXkrKQOrL5OsXLb2PXbx7QUUxLMZysCdHTqNPj2h
-	 hmMseS7x5uZ/aNMZInZR+s9fm8BRsCp/OmZ5z/1Fm9s4lu8eLGn7i0iyOd8wIr/yjEjZ9
-	 +YzO0QGV//1KaZYorR0Rz2sgi78RYWKLrgoYYHVTJec7vpQCE2j6Xi8LBs1/wiJEH6wGj
-	 sFfF8MlcOVZUTxEyPM6jRgQ4IhecmV9byxNZt7nRy5wJLNpkGVNy0hcGEmn2/GUhmIg==
+	t=1796382729;
+	b=id+1ECJWMrO6JBTDH+f08hwChW+d8Z89Ms53WqUjZkFVz/XecTRS43Sd4PulFIOKkQAg
+	 Lfbl8jd9Fsj1wVR1L6XrsH3oHhLhdqLOYbTVDpqGAm3ZI+8zA93zMw8XyZEi1v7tG+0vC
+	 sVQExtbLdbYmkJcXNc1w2EJhOJou0bIILxbaQPEccjwGoSahE73TSHJ1LKwUMdMcVPKSe
+	 n7qR79hVgGVXAL673Vq52sMMZsjA7wByUPzPehqXnsY5r23HSyAnuxc2VghU+W5MnSjMh
+	 /UprGV6t+os1+SZ8tfKD66krENIfwrth5yBuyRcsqLzeZ7wv486taSkffBViB8u8q9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382726;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382729;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=w3yLCgL4h8//+/hTUcy6rvRBLMsCQ/G54RSh6jYCols=;
-	b=TELFt8+GubwL3dAD1hw/7/3IqPO0HNv9SNBgCDrSoZGq+NEYVLUWk7gGq0YSk7VthfQv
-	 oFmWCxGISHA5nkBamPZRcpMIsCUx8AXhMxT2tvZJ35M7PeaIk8qv/dHProo2lvNoWLedf
-	 Dfl2YDHVJOtYZ82QQE81/fY/2pF4ner/1V/fYvZOCObbGCawUJryVjRK6GdautGufi8br
-	 utDY5W26eqRFgFqUqIaazqkcV26bA4M/mSKGOcsTK78E57xZ9e9HIBRvlIulUOjhLmNSJ
-	 qLGsXO81IPUnI6zwKNCc58K5Uu3VZYU8AFiAyyCUv/3hiyLHmAJQUHwkRUH0ccSR4aA==
+	bh=ERd3Zahj9tY7QMB/lqucLVL/NBrtkem67xifhcF0nQw=;
+	b=vHPNMMB0z9C5ht88ZNY/+00wdOISpeEzsc3/nS5cDDsGXRqCeHM6zN/FZRtM4bHKhDg5
+	 ToC8DyD0MpMe0LAOFpDMRyvj6UMBc7F/21mE/wEMZBQLEWwbtyYeu3YSWvaPXc6P40KAi
+	 oUhTN235cpVw4WutkiXr92cKZ6zYP89Y1qtSQg1IGk+h+inxesD/Fq9+BhNpMGritb+wo
+	 la+v4WgLw3Xdc4edyQ7iQMomzxHoEObiIlB2WKV4zYYUAMtt1AKpk+uiDGs96u3bbGxqH
+	 s3er6wsxKffSnTTmZ9Fi5o6Y3BluQxYe5autCi4rkqPnwtmsUfhwcrLBva1mvSZ4qyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gRrlYuTP;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WyYCaYLm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5F49606A6A1;
-	Fri,  4 Dec 2026 11:12:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5193F606A33E;
+	Fri,  4 Dec 2026 11:12:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gRrlYuTP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A5BD1F00A17;
-	Fri,  4 Dec 2026 11:12:05 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WyYCaYLm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAA8B1F00A3F;
+	Fri,  4 Dec 2026 11:12:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382726;
-	bh=w3yLCgL4h8//+/hTUcy6rvRBLMsCQ/G54RSh6jYCols=;
+	s=korg; t=1796382729;
+	bh=ERd3Zahj9tY7QMB/lqucLVL/NBrtkem67xifhcF0nQw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gRrlYuTPqmNju5WtHRQsmL+45V/bIPCRA+oxgfamVXC2sGC7CGRBbfWtZluv8Z1JY
-	 0NjCyEfTeqc1f8Unl2OHOe4dm2Xy9h3L4MMmIzfksuZYDqE0Pv+Jdmzy5ue9rH0HFT
-	 hxlUoH6oIGVp+VMAd2UbGva837XGSrDYuGc1IaKQ=
+	b=WyYCaYLmo5FdnS53sRnRfqD5+VeXeWuwGRGVzYeb9y+vssrXO8jLzTQgWz8yeDSOA
+	 4JltkGAO3MMe3PKBB0XoC4j88CNF3GA8HHmNF/OKo5P+Ij5ixXmUEsTRUH+xjPzXGb
+	 V7XdGuLHmfW0l1gIxIBo8bram89FiwXVin18bghg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Praneeth Balasubramanian <praneeth@ucsb.edu>,
-	"Martin K. Petersen (Oracle)" <mkp@kernel.org>
-Subject: [PATCH 6.18 577/703] scsi: target: iscsi: Check for existing sessions only after authentication
-Date: Fri,  4 Dec 2026 19:07:56 +0900
-Message-ID: <20261204100643.110151313@linuxfoundation.org>
+	Adrian Schlegel <me@adrianschlegel.com>,
+	"Borislav Petkov (AMD)" <bp@alien8.de>,
+	Qiuxu Zhuo <qzhuo@nvidia.com>,
+	Tony Luck <tony.luck@intel.com>,
+	Yazen Ghannam <yazen.ghannam@amd.com>,
+	Sohil Mehta <sohil.mehta@intel.com>,
+	stable@kernel.org
+Subject: [PATCH 6.18 542/703] x86/mce: Do not treat cache hierarchy errors as memory errors
+Date: Fri,  4 Dec 2026 19:07:21 +0900
+Message-ID: <20261204100642.201959529@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -67,67 +72,63 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Praneeth Balasubramanian <praneeth@ucsb.edu>
+From: Adrian Schlegel <me@adrianschlegel.com>
 
-commit 48d3b732e5ad3fffe74e033d9a3cf47ebaa314b0 upstream.
+commit 29b74cf57f432d60da2b79c827f1379125409611 upstream.
 
-In the operational-negotiation path (CSG=1), iscsi_target_handle_csg_one()
-calls iscsi_target_check_for_existing_instances() before
-iscsi_conn_authenticated(). An initiator can therefore send a first Login
-PDU with CSG=1, TSIH=0 and no CHAP exchange, carrying the InitiatorName and
-ISID of an existing session. The target reinstates that session, which
-tears down the legitimate initiator's connection. Only afterwards does it
-reject the login with AUTH_FAILED.
+On Intel and Zhaoxin, mce_is_memory_error() also returns true for cache
+hierarchy errors. All callers expect it to report memory errors only.
 
-iscsi_check_for_session_reinstatement() matches on ISID, InitiatorName and
-SessionType only. The InitiatorName is not secret, and open-iscsi ISIDs are
-a fixed OUI followed by a small session counter. A remote peer with no
-credentials can thus repeatedly disconnect a CHAP-authenticated session and
-keep its I/O failing.
+The CEC uses it to count corrected DRAM errors. A corrected cache error only
+names the cache line that was affected, not a faulty DRAM page.  With a faulty
+CPU core, the CEC therefore soft-offlines healthy pages.  On an i9-9900K this
+caused about 500 soft-offline attempts per hour.
 
-The comment above iscsi_target_check_for_existing_instances() already
-states the intended invariant:
+Report only memory controller errors on Intel and Zhaoxin, as is already done
+for AMD.
 
-  NOTE: We check for existing sessions or connections AFTER the initiator
-  has been successfully authenticated in order to protect against faked
-  ISID/TSIH combinations.
-
-The security-negotiation path (CSG=0) honours this, calling the check only
-once authentication completes. Move the CSG=1 call below the authentication
-check so both paths behave the same. When authentication is not required,
-iscsi_conn_authenticated() returns true and behaviour is unchanged.
-
-Fixes: e48354ce078c ("iscsi-target: Add iSCSI fabric support for target v4.1")
-Cc: stable@vger.kernel.org
-Signed-off-by: Praneeth Balasubramanian <praneeth@ucsb.edu>
-Link: https://patch.msgid.link/20261029205456.1211532-1-praneethb2002@gmail.com
-Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
+Fixes: fa92c5869426 ("x86, mce: Support memory error recovery for both UCNA and Deferred error in machine_check_poll")
+Signed-off-by: Adrian Schlegel <me@adrianschlegel.com>
+Signed-off-by: Borislav Petkov (AMD) <bp@alien8.de>
+Reviewed-by: Qiuxu Zhuo <qzhuo@nvidia.com>
+Reviewed-by: Tony Luck <tony.luck@intel.com>
+Reviewed-by: Yazen Ghannam <yazen.ghannam@amd.com>
+Reviewed-by: Sohil Mehta <sohil.mehta@intel.com>
+Cc: <stable@kernel.org>
+Link: https://patch.msgid.link/20261012193305.38931-1-me@adrianschlegel.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/target/iscsi/iscsi_target_nego.c |    6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ arch/x86/kernel/cpu/mce/core.c |   18 +++++-------------
+ 1 file changed, 5 insertions(+), 13 deletions(-)
 
---- a/drivers/target/iscsi/iscsi_target_nego.c
-+++ b/drivers/target/iscsi/iscsi_target_nego.c
-@@ -982,9 +982,6 @@ static int iscsi_target_handle_csg_one(s
- 		if (iscsi_target_check_first_request(conn, login) < 0)
- 			return -1;
+--- a/arch/x86/kernel/cpu/mce/core.c
++++ b/arch/x86/kernel/cpu/mce/core.c
+@@ -540,21 +540,13 @@ bool mce_is_memory_error(struct mce *m)
+ 	case X86_VENDOR_INTEL:
+ 	case X86_VENDOR_ZHAOXIN:
+ 		/*
+-		 * Intel SDM Volume 3B - 15.9.2 Compound Error Codes
++		 * Intel SDM Volume 3B "Compound Error Codes".
+ 		 *
+-		 * Bit 7 of the MCACOD field of IA32_MCi_STATUS is used for
+-		 * indicating a memory error. Bit 8 is used for indicating a
+-		 * cache hierarchy error. The combination of bit 2 and bit 3
+-		 * is used for indicating a `generic' cache hierarchy error
+-		 * But we can't just blindly check the above bits, because if
+-		 * bit 11 is set, then it is a bus/interconnect error - and
+-		 * either way the above bits just gives more detail on what
+-		 * bus/interconnect error happened. Note that bit 12 can be
+-		 * ignored, as it's the "filter" bit.
++		 * Memory controller errors have an MCACOD of 000F 0000 1MMM CCCC:
++		 * bit 7 set, bits 8-11 and 13-15 clear. Bit 12 is the "filter"
++		 * bit and is ignored.
+ 		 */
+-		return (m->status & 0xef80) == BIT(7) ||
+-		       (m->status & 0xef00) == BIT(8) ||
+-		       (m->status & 0xeffc) == 0xc;
++		return (m->status & 0xef80) == BIT(7);
  
--	if (iscsi_target_check_for_existing_instances(conn, login) < 0)
--		return -1;
--
- 	ret = iscsi_encode_text_output(
- 			PHASE_OPERATIONAL|PHASE_DECLARATIVE,
- 			SENDER_TARGET,
-@@ -1008,6 +1005,9 @@ static int iscsi_target_handle_csg_one(s
- 		return -1;
- 	}
- 
-+	if (iscsi_target_check_for_existing_instances(conn, login) < 0)
-+		return -1;
-+
- 	if (!iscsi_check_negotiated_keys(conn->param_list))
- 		if ((login_req->flags & ISCSI_FLAG_LOGIN_NEXT_STAGE3) &&
- 		    (login_req->flags & ISCSI_FLAG_LOGIN_TRANSIT))
+ 	default:
+ 		return false;
 
 
