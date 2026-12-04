@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382618;
-	b=ipSPEX2JSJsbpNrhHT255Jrn+4NGZRxhrmK6HV6cMcvyGQX4sqv0bnt2vBc6jdoUAchk
-	 MoQu13tp78qBFU0uFLDCefhYb+TSXcTQ8MeEIwi90IG0rjwVG2wBxvjJ3SgEofM6WIqbe
-	 /xq8WelEDQp65YsAq7mEl3YjrnEQsJZASkhUm1ToiiI2Y3ltDwBUzdGzvxFv6DCxcYVq7
-	 epRiMhihK5aTFF2IQu5UnAE8yz9S0ylTEAYPYFBVT0l/hPOIoTk/zOX0jMOf7op8aCuM+
-	 kPYvH1vk8uZ8LcWPOCKDwC3a+9uQC+XkP6ES1HpTUAch6q5OM23cZwKt+A7FCP05heg==
+	t=1796382621;
+	b=xMNEO+HhYkEQ7lqtixFZ16Qi8hjkAPJgXJgz0uVJc59vkIlvTeQs9NEcg+AIDq/xdWmd
+	 7NHLTbRFZPgtqGdS0Kr6HfweCaHzQQmM68m50kfO4NNxSq+UeJG0bkO+ZqqtSPC9QT6bO
+	 4wR8iDTxUk5z74EG1ONCtGWhQJ8PfpiJi12EOD26AeJqRJb4HpwbuFiVTnyVAUuZ7L+sY
+	 6izcJF33dLh+vxH1JJY8vkI9b8CS00tJ6H+Das7tc0Hjdcy5nx5IOtF3d2XnYK33wEAsb
+	 if9DVQ7/4dwJfF7ZYoJEj47ql98O2qsprvSgfhHz7QmB+Z2OJtbIRbDq80DMBlK2xRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382618;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382621;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=kk4pUsjq885/arCiFdCcNLHLttdVQG57Nwt/t8rqocM=;
-	b=IsTeEG+zAijyAe7i9uemG3huakzpgmMm2ONl1+Bb8r9btqllF3zLyLBC38i1h/fUENt9
-	 corQF7LWkH+HQnqaFLlwtDkVA4ZIlPtWTIv9WwfBwv3+XdDQDF1txI7K3MRMmTyStzvAB
-	 Pq+PN8LgZDNIAKe0QuF7UyNERYW0/Uvxdk5ZXcN8Apt6AHgzwx2bywKRVp/2zlLECUU0f
-	 wzh+Lclgh7/0S+35RsJQ8CJI20LAtJmxwX0kZNxCubiDZfxex407xqfaHyDeTxacLE2OR
-	 g5hZIVnAg4a0YWFHSVkqHl++8/or4cODnp9SwoU0UC9rEBlnstkymdUYqvDl6dkd4HQ==
+	bh=skSbMhBxBfglpMK0nJ9XY1bl1BQQxkRn8ZbapaLqKV8=;
+	b=AeFbjrXvzQDSUA3fe4PMcHdECTcc6d13kjJ1YOQwklTrSRkRaF6/IwySLIVMmhW0hgI2
+	 eow0cV7YS8LPs4DJMAxiSP09wTAh8I1X5K86UV/DamWGxzWVNdoCIi+ZraJMdT8rsEp/G
+	 Vjylz0uwgP1yBww2k34LjlUFs2ulFtwUeTMlqhJPLlHsuSoNukKC2uYaOrp6yZQBFUJel
+	 ujya1EYUZOM8sw63PW/1PCB1sJTqlRrMTjqZ6AmhbNEUbA6OOR8JugcoKaTMSJp4SFp45
+	 PM0a2meVYSwJSaYS1Buu1bg8FulwyrWJgtWHVfQESQM4yRGmXa8h906F6l/vOLxPn4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nDyJa1PB;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="ftI/FbbD";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A763E606A322;
-	Fri,  4 Dec 2026 11:10:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1296606A334;
+	Fri,  4 Dec 2026 11:10:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nDyJa1PB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C36951F000C2;
-	Fri,  4 Dec 2026 11:10:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ftI/FbbD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 22BD61F00937;
+	Fri,  4 Dec 2026 11:10:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382618;
-	bh=kk4pUsjq885/arCiFdCcNLHLttdVQG57Nwt/t8rqocM=;
+	s=korg; t=1796382620;
+	bh=skSbMhBxBfglpMK0nJ9XY1bl1BQQxkRn8ZbapaLqKV8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nDyJa1PBqaZpbdjs0K5WVTBYqfz5RFQZQm9350wTTv2RBVQ08SCy6hlwBWcEUw4Go
-	 O6aYGh2JGk1sb3vqaHeWKiTCw7TpU+2RI9ws6KVppJDr2RQGg3KPtWsUb+aztzQpdl
-	 T9gdXXH60ZUzTmFhzg6t2QNa4A75lCaS/6vU8UKs=
+	b=ftI/FbbD/5e1tPGgRfmppb3AsKbRK2f15nna9vvd/M/IjUuMH6Ki+6mP28JQkEmCy
+	 7o9RvFlUkgb5jsEd1KHsntuO24olnf7J22C4z6s4wDVG6wD09xMiL8UExTU9cdVPqf
+	 t/56JjlhksOVUjeFGeQtYjzZCTq/IzRbjcuYJouU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Paul Moore <paul@paul-moore.com>
-Subject: [PATCH 6.18 530/703] selinux: check MAP_SHARED_VALIDATE mappings as shared
-Date: Fri,  4 Dec 2026 19:07:09 +0900
-Message-ID: <20261204100641.890083681@linuxfoundation.org>
+	Sebastian Reichel <sebastian.reichel@collabora.com>,
+	Alexander Shiyan <eagle.alexander923@gmail.com>,
+	Mark Brown <broonie@kernel.org>
+Subject: [PATCH 6.18 531/703] spi: Fix runtime PM imbalance on pump transfer message error
+Date: Fri,  4 Dec 2026 19:07:10 +0900
+Message-ID: <20261204100641.916590405@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -67,43 +68,53 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Stephen Smalley <stephen.smalley.work@gmail.com>
+From: Sebastian Reichel <sebastian.reichel@collabora.com>
 
-commit beb0ae6bcd7505e2e61babe5d98a8dd3b3f03c7f upstream.
+commit bb5caf7a2e0b2dae8e8905d32fc376703eabcfc4 upstream.
 
-selinux_mmap_file() only recognizes MAP_SHARED as a shared mapping,
-but MAP_SHARED_VALIDATE is also a shared mapping type. The mmap flags
-reach this hook before the mm code processes the mapping type.
+The current SPI message pumping code may drop the runtime PM twice when
+an SPI message cannot be sent:
 
-Consequently, a writable MAP_SHARED_VALIDATE mapping was failing to
-check the file write permission at mmap time, and a writable
-executable file mapping was wrongly checking process execmem
-permission as if it were private.
+spi_master spi2: noqueue transfer failed
+rockchip-spi feb20000.spi: Runtime PM usage count underflow!
+
+Fix the problem by always keeping the runtime PM count increased when
+exiting __spi_pump_transfer_message(), as the caller handles decreasing
+it.
+
+Note, that the function already keeps the RPM usage counter increased
+for the error paths following after the prepare_transfer_hardware step.
 
 Cc: stable@vger.kernel.org
-Link: https://github.com/SELinuxProject/selinux-kernel/issues/78
-Fixes: 1c9725974074 ("mm: introduce MAP_SHARED_VALIDATE, a mechanism to safely define new mmap flags")
-Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
-Signed-off-by: Paul Moore <paul@paul-moore.com>
+Fixes: bef4a48f4ef7 ("spi: Fix null dereference on suspend")
+Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+Tested-by: Alexander Shiyan <eagle.alexander923@gmail.com>
+Link: https://patch.msgid.link/20261110-spi-runtime-pm-fix-v1-1-8601ebb2f6a8@collabora.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- security/selinux/hooks.c |    5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ drivers/spi/spi.c |    4 ----
+ 1 file changed, 4 deletions(-)
 
---- a/security/selinux/hooks.c
-+++ b/security/selinux/hooks.c
-@@ -4152,8 +4152,11 @@ static int selinux_mmap_file(struct file
- 			     unsigned long reqprot __always_unused,
- 			     unsigned long prot, unsigned long flags)
- {
-+	const unsigned long map_type = (flags & MAP_TYPE);
-+
- 	return selinux_mmap_file_common(file, prot,
--					(flags & MAP_TYPE) == MAP_SHARED,
-+					(map_type == MAP_SHARED ||
-+					 map_type == MAP_SHARED_VALIDATE),
- 					false);
- }
+--- a/drivers/spi/spi.c
++++ b/drivers/spi/spi.c
+@@ -1735,7 +1735,6 @@ static int __spi_pump_transfer_message(s
+ 	if (!was_busy && ctlr->auto_runtime_pm) {
+ 		ret = pm_runtime_get_sync(ctlr->dev.parent);
+ 		if (ret < 0) {
+-			pm_runtime_put_noidle(ctlr->dev.parent);
+ 			dev_err(&ctlr->dev, "Failed to power device: %d\n",
+ 				ret);
+ 
+@@ -1756,9 +1755,6 @@ static int __spi_pump_transfer_message(s
+ 				"failed to prepare transfer hardware: %d\n",
+ 				ret);
+ 
+-			if (ctlr->auto_runtime_pm)
+-				pm_runtime_put(ctlr->dev.parent);
+-
+ 			msg->status = ret;
+ 			spi_finalize_current_message(ctlr);
  
 
 
