@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379825;
-	b=kCIoB1Ttw+bHSGiwpvkIv2oHYxdI3N2HCXG38u1obh8UI46CewRD0mStEI+vSuEIZqr6
-	 SbX1LEsRCdPs4TxjwCazlkH8xqZgeFEGldweoESmsqlwLWiaGluBImhBOlw9QIF/m9kaY
-	 KLivCVh5GfPK8oeVfDrzUBTPhI7QqjnWFgwlU9jk0GMpgVA2BSvVd+v2w3pSH5Z3Duio2
-	 hVF+TuPZY1ims+r6kIZYPlhM7PUShPv+yrRQhVovyL5mnulvlAcIyNpFAISm6jRK6waT+
-	 VI+5q+j8G1hv0XACT1m3aQycPBK8PjDgIUOQGxv77WMIVOYi3cgDh26jFmjGvVXGDdQ==
+	t=1796379828;
+	b=YXpKkNa1VHzr/Y6ThsHvFeSMLmMXB+JZkfPF5icp26G0NlxFZsqFx1OcSloh2BbdXEmr
+	 PFfYLvqTsoo2sCrKLoiid6NXpR/+sri0ckqHR2k2xBEDJOBdB2WNZQqnl4/m4KLQ1Q6Zy
+	 8Qani6kE1EGKKUeoSd/3aV8/GeUuNjK4yfAuGqtVr3oGGa7y3m3GMjMKjkhtSpfz75xJh
+	 vOZUubFjHWlZ14Ysokq2GdispVNLKR6OI87UkyGYwqWVFEe3ztCyf68QihmDm0lcyQGRf
+	 AvqzY9DEZCSlO+bpV1u+WkXiCu3qE2wVLihe9d71wByb4ufWyuZ9OOkqI1HdVMapIuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379825;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379828;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=4ugl8A2GRwRE8PkPSwsXkzu7IjVtFoixCdKJHGyj5BU=;
-	b=Vw7uFi+i+zz+P+NwKqMeUom2NqPNhGZX44uNfXn1gufVyXBxgAwoiU9104CAclrN89id
-	 /k8oyzXNeReV2ygZdHjkLpNasg707C74u2dgSvsMTMkSy+PUOrgvO7EPUqF4MmP2Kgknm
-	 lS6b8DPmoFkeaf2TW1QoAZ6GRBRafg4UBobz6s44/3MeKXutEdimvbmTIuG72oKEdIDyE
-	 BwPE6KOofAG6aD/mv49tkwZ5gFS7q2nQ0s8Q5XcDr0bOszHAo3ZDU9M7tEKh0Z2jHEH66
-	 DIZiRox3DuT1CZCoahVE+xKikLxccYHuMr+iIgPmjbqEnWfEZrjpSmr/r3q8TJ9iwSQ==
+	bh=QgBjkKqB7Xq4XDDHwrAro1l3djjfEMUycOoYSq27bY0=;
+	b=G5mukXhxNEHTg0JZwdHu+B5adqN6Tqnhv/M/a9/033MueGbfVbDBNstWUB2dH25A6Ce8
+	 YPz7R9hwGML4q8FgbvGcJcxytaW5SnJdjHpFgaLQLedfYmCcR+k16aUodGTmy6DMvtJvw
+	 Z2GMF+x25yLPw6a8rQsLeCshbxAHypWB8nygoC+lB1RQl86JgXKQE0mlvALtdSTP8WzKs
+	 772kgtnWHPFafWzddngJYFeB8vok3kSJQMjtzih1+VC1IpJI9ZSlaG2qxACvOYKgcApAx
+	 hvASx09Kts5SNlWhXBLUsF+F8wlSjA3+ReuIUAp/nw6ABjvZ2GAw0M9OtJjynNw/oxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=o0syrEPE;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=i4oC+OZU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0949606A32C;
-	Fri,  4 Dec 2026 10:23:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3DE1606A322;
+	Fri,  4 Dec 2026 10:23:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=o0syrEPE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 256D91F000C2;
-	Fri,  4 Dec 2026 10:23:45 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=i4oC+OZU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C3041F000CE;
+	Fri,  4 Dec 2026 10:23:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379825;
-	bh=4ugl8A2GRwRE8PkPSwsXkzu7IjVtFoixCdKJHGyj5BU=;
+	s=korg; t=1796379827;
+	bh=QgBjkKqB7Xq4XDDHwrAro1l3djjfEMUycOoYSq27bY0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=o0syrEPEXA6NwPUqlhWmgb7BnxX1IIVhiBTreGT9Y8AwNafjraK3y3fidTj0rr4Ps
-	 YcoF5j5Di0DjEz2UXsr4rLbpRmQh1dBmUj/HWHs46dkx+/Ot600lk413Bj9UJjUcgY
-	 Zd0jF2l5IBAHqRtDxzzqQqAvyC12lZRQlmfNTk9k=
+	b=i4oC+OZUUH1fcn2bsYN+YJNoImLL6F6X5gw4X4DKGLCG7usaKUABlQL4rzLm4IHqh
+	 qEkMS+8pxNq9pHcgiNRlYwgNWTrIRglbBhh9cM7JUfP5ko+HMqxm0fEbfOQOWroP1y
+	 d+uYA/8jk5nwsDRQOm9k8TqVjnn2N57xpp9967Vg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
+	Mohammed EL Kadiri <med08elkadiri@gmail.com>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 037/703] kprobes: Switch ftrace ops when adding probe with post_handler
-Date: Fri,  4 Dec 2026 18:58:56 +0900
-Message-ID: <20261204100628.592317270@linuxfoundation.org>
+Subject: [PATCH 6.18 039/703] keys: keyctl_pkey: replace BUG with return -EOPNOTSUPP
+Date: Fri,  4 Dec 2026 18:58:58 +0900
+Message-ID: <20261204100628.649079411@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -67,144 +68,45 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+From: Mohammed EL Kadiri <med08elkadiri@gmail.com>
 
-[ Upstream commit f60f98881b54b0cf36b61f41c91fbd93b76a2d9c ]
+[ Upstream commit 1b9524250996b1f2f49833a1b2ae21c34e486f85 ]
 
-When an ftrace-based kprobe is registered without a post_handler, it is
-armed using kprobe_ftrace_ops. If a second probe with a post_handler is
-subsequently registered at the same address, register_aggr_kprobe() sets
-ap->post_handler to aggr_post_handler, but leaves the probe armed using
-kprobe_ftrace_ops.
+Replace two BUG() calls in keyctl_pkey_params_get_2() and
+keyctl_pkey_e_d_s() default cases with -EOPNOTSUPP, matching
+the error style already used in these functions.
 
-When the probe is later disarmed or disabled, disarm_kprobe_ftrace()
-checks whether p->post_handler is non-NULL and attempts to disarm from
-kprobe_ipmodify_ops. This fails with -ENOENT, decrements
-kprobe_ipmodify_enabled below zero, leaves the probe armed on
-kprobe_ftrace_ops, and aborts unregistration, leading to a use-after-free
-if the probe module is unloaded.
-
-Switch the armed probe from kprobe_ftrace_ops to kprobe_ipmodify_ops in
-register_aggr_kprobe() outside of text_mutex and cpus_read_lock to avoid
-lockdep and deadlock issues when modifying ftrace code. Defer adding the
-new probe onto ap->list until the ftrace ops switch completes so that the
-new probe's handlers are not published prematurely while ap is still on
-kprobe_ftrace_ops, and mark ap disabled if rollback re-arming fails.
-Also restore ftrace ops registration and counter if ftrace_set_filter_ip()
-fails in __disarm_kprobe_ftrace().
-
-Link: https://lore.kernel.org/all/179440641120.328088.15542754095040659094.stgit@devnote2/
-
-Fixes: 5dd7caf0bdc5 ("kprobes: Skip clearing aggrprobe's post_handler in kprobe-on-ftrace case")
-Cc: stable@vger.kernel.org
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Signed-off-by: Mohammed EL Kadiri <med08elkadiri@gmail.com>
+Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+Stable-dep-of: bab48a104447 ("KEYS: Protect pkey method checks against type removal")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/kprobes.c | 55 +++++++++++++++++++++++++++++++++++++++---------
- 1 file changed, 45 insertions(+), 10 deletions(-)
+ security/keys/keyctl_pkey.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/kernel/kprobes.c b/kernel/kprobes.c
-index a180911d31d58..9b4447879a2ef 100644
---- a/kernel/kprobes.c
-+++ b/kernel/kprobes.c
-@@ -1120,9 +1120,14 @@ static int __disarm_kprobe_ftrace(struct kprobe *p, struct ftrace_ops *ops,
- 	(*cnt)--;
- 
- 	ret = ftrace_set_filter_ip(ops, (unsigned long)p->addr, 1, 0);
--	WARN_ONCE(ret < 0, "Failed to disarm kprobe-ftrace at %pS (error %d)\n",
--		  p->addr, ret);
--	return ret;
-+	if (WARN_ONCE(ret < 0, "Failed to disarm kprobe-ftrace at %pS (error %d)\n",
-+		      p->addr, ret)) {
-+		if (*cnt == 0)
-+			register_ftrace_function(ops);
-+		(*cnt)++;
-+		return ret;
-+	}
-+	return 0;
- }
- 
- static int disarm_kprobe_ftrace(struct kprobe *p)
-@@ -1251,16 +1256,12 @@ void kprobe_busy_end(void)
- }
- 
- /* Add the new probe to 'ap->list'. */
--static int add_new_kprobe(struct kprobe *ap, struct kprobe *p)
-+static void add_new_kprobe(struct kprobe *ap, struct kprobe *p)
- {
- 	if (p->post_handler)
- 		unoptimize_kprobe(ap, true);	/* Fall back to normal kprobe */
- 
- 	list_add_rcu(&p->list, &ap->list);
--	if (p->post_handler && !ap->post_handler)
--		ap->post_handler = aggr_post_handler;
--
--	return 0;
- }
- 
- /*
-@@ -1293,6 +1294,8 @@ static int register_aggr_kprobe(struct kprobe *orig_p, struct kprobe *p)
- {
- 	int ret = 0;
- 	struct kprobe *ap = orig_p;
-+	bool reset_post_handler = false;
-+	bool ftrace_switch_ops = false;
- 
- 	scoped_guard(cpus_read_lock) {
- 		/* For preparing optimization, jump_label_text_reserved() is called */
-@@ -1339,18 +1342,50 @@ static int register_aggr_kprobe(struct kprobe *orig_p, struct kprobe *p)
- 					| KPROBE_FLAG_DISABLED;
- 		}
- 
-+		if (p->post_handler && !ap->post_handler) {
-+			reset_post_handler = true;
-+			if (kprobe_ftrace(ap) && !kprobes_all_disarmed &&
-+			    !kprobe_disabled(ap))
-+				ftrace_switch_ops = true;
-+			else
-+				ap->post_handler = aggr_post_handler;
-+		}
-+
- 		/* Copy the insn slot of 'p' to 'ap'. */
- 		copy_kprobe(ap, p);
--		ret = add_new_kprobe(ap, p);
-+		if (!ftrace_switch_ops)
-+			add_new_kprobe(ap, p);
-+	}
-+
-+	if (ftrace_switch_ops) {
-+		/*
-+		 * Must switch ftrace ops outside of text_mutex and cpus_read_lock
-+		 * to prevent deadlocks when ftrace code modification acquires text_mutex.
-+		 */
-+		ret = disarm_kprobe_ftrace(ap);
-+		if (ret)
-+			return ret;
-+
-+		ap->post_handler = aggr_post_handler;
-+		ret = arm_kprobe_ftrace(ap);
-+		if (ret) {
-+			ap->post_handler = NULL;
-+			if (arm_kprobe_ftrace(ap))
-+				ap->flags |= KPROBE_FLAG_DISABLED;
-+			return ret;
-+		}
-+		add_new_kprobe(ap, p);
+diff --git a/security/keys/keyctl_pkey.c b/security/keys/keyctl_pkey.c
+index ba150ee2d4a37..15b6bf6399b59 100644
+--- a/security/keys/keyctl_pkey.c
++++ b/security/keys/keyctl_pkey.c
+@@ -163,7 +163,7 @@ static int keyctl_pkey_params_get_2(const struct keyctl_pkey_params __user *_par
+ 		params->out_len = info.max_sig_size;
+ 		break;
+ 	default:
+-		BUG();
++		return -EOPNOTSUPP;
  	}
  
--	if (ret == 0 && kprobe_disabled(ap) && !kprobe_disabled(p)) {
-+	if (kprobe_disabled(ap) && !kprobe_disabled(p)) {
- 		ap->flags &= ~KPROBE_FLAG_DISABLED;
- 		if (!kprobes_all_disarmed) {
- 			/* Arm the breakpoint again. */
- 			ret = arm_kprobe(ap);
- 			if (ret) {
- 				ap->flags |= KPROBE_FLAG_DISABLED;
-+				if (reset_post_handler)
-+					ap->post_handler = NULL;
- 				list_del_rcu(&p->list);
- 				synchronize_rcu();
- 			}
+ 	params->in_len  = uparams.in_len;
+@@ -245,7 +245,8 @@ long keyctl_pkey_e_d_s(int op,
+ 		params.op = kernel_pkey_sign;
+ 		break;
+ 	default:
+-		BUG();
++		ret = -EOPNOTSUPP;
++		goto error_params;
+ 	}
+ 
+ 	in = memdup_user(_in, params.in_len);
 -- 
 2.53.0
 
