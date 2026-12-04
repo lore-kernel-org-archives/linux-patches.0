@@ -1,55 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379330;
-	b=eaT6hl/I+853MCxmoU7PBKMOcBG+soZMykQr8StagFboFzdefp4ZI5GvQ2d4aQHZFk1k
-	 vovshaXYEPW1APXablqmhyB1ylmgNnCp3esDR8Hhu4O7190zYUj2gnIKBFYW4U7Rt/Utf
-	 k8rPL1rAMnkM6xkito295gm9unoRb5ZkUY8d9w86wT+2Ozc3NKpk2moopMCnh+W6/BkTo
-	 PTyGSjpFQQokGdxt44NYYQ7zjHV5JMXYcNLZ+1xJleJl0MW1GZnDzP/Weg6KuKTmGM3g6
-	 0tvST+EKVBmU7qgfMZTfGH3Jhr3Wx5fWpiAGFTb2K9CwDh/QsjX4u8Zh5wwg2NIy+SA==
+	t=1796379332;
+	b=jTb6RgQ5pXuRa4vH6UHJenfE/vPXbdM+lloFzuBe8N7CgBUxbBPSbd3WWB9sIwIuSaPR
+	 RlGgfM3zy7u9+qkeUDJuobZyU2MojGwoixbdhDJEVelEqEIZdpPNdRu36VBZtH282ra8Y
+	 3Gt+zNUzsltj1Xg/zXeudd2dja8dDMXD0aJS+pUFdc3oK1dzVjbha+03/WTcsGeCRO842
+	 lJaBp47h33/9DNgch9uT8ks5SR9T/8kJ0/HSMInb1hzwwyptVNASSOaa23TqpoLv/Gvc7
+	 6k43bj5GiHKTJ8fG6aFN6GukfMjFpaOHSnE75I76X4raaFUI2Rx9qe96aF+RQxXQOHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379330;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379332;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=9naCfzBi8mJsg9I1LON4+WKIKwAbSShyLfu2qvgdY+o=;
-	b=Dbnf0MItjQkn6hJQfKhGeN0cx/YySnZ8I/7n4rZ/gkRqC8+Fb8RClIxGa6MKjQwaZyKO
-	 PRTzQzdXF+/1HbKOrGBXWnEB2U2dHhGxxkbegEwsfi9Goong/otYrAGRzikJBsgUkbyEs
-	 0jE0L52abvJ0DtctbcZB3pHpSEVCoh3MtnszGogW5zicPwE4up3ZeDorYv/eeQCIbRNUn
-	 +p2m3A7QfhaogljMypEluGiXXiswuS/b9jN77dBkRWPSs7UMwV2ZHRqunZ4Dfjm+R9MRm
-	 arWYlChBXWNBC3wZ6S6S8fusSyqodGwe4vbk+JDut7lMXS1q2cHuuA4M6xb0Sm5mJBQ==
+	bh=exFY+APR48ZxjAlW/uY1IPhcfmzszODismU0Ajeiawo=;
+	b=gQmV1wRAfsdRyY61ws+hBu6eo6+GkK2kvIReobuNuzs+F+13PHZnyLV5aT7eUo9GGzXy
+	 aAUA7qm8+di0DNiXJxdp0jsx9oBk29kLgTP4zZydJWVlQcNTVP88d8rsAiB+LtEVPe11M
+	 Nu0Fft8T1qdqqN/vBTmLqcSO4UvfFUrphTArdDzN7M5DwlJB+TYHo5Am64b2lZUTIRSqp
+	 j9XV0sbQd/N4KRVO1uEI0yJPnKShtH8+N4EKrn4oDPftncBdf9bH0zap9akTQMRYN5nQR
+	 fQVBCWqIRNuLfnzYuXJ6XSOlRKFAHfleNSnhltW8FjYi53XTwYjs40k2+SO10a1MObA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=a5hhTaXU;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pSaEFDDb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EE8E606A332;
-	Fri,  4 Dec 2026 10:15:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DA2A606A322;
+	Fri,  4 Dec 2026 10:15:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=a5hhTaXU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB6FA1F00897;
-	Fri,  4 Dec 2026 10:15:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pSaEFDDb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 056EA1F000C2;
+	Fri,  4 Dec 2026 10:15:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379330;
-	bh=9naCfzBi8mJsg9I1LON4+WKIKwAbSShyLfu2qvgdY+o=;
+	s=korg; t=1796379332;
+	bh=exFY+APR48ZxjAlW/uY1IPhcfmzszODismU0Ajeiawo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=a5hhTaXUX9htYk+04Tiio2pP/TXRF5kFuAUWh8HJJifo+L6TBX5opUfypxPRgtoFi
-	 olScjUDdHFBaVTNHSU49/DoYY3fNBTZIbkGhPg9gdtiHmnYwrxS1h0S9+X8CBqnuLs
-	 TEfNfGYqV3/qVli1c5ZAkSpoojXrB5nDRcE2tYWo=
+	b=pSaEFDDb4MvuEgFUawi63daZxNwZ2kLNk0KT+rQKXoJjPIA/gflcabpE6QpC/yzm6
+	 juoio4SVn2H5kxXccdNnferQLB4+vNp0LLjuiIorIcdTFesDqBNSJ2Bs6jCvSNA90f
+	 ZuwFr6ffo27Tmsge+9ndlkCI3WOaBzPhV5qVuSME=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alexei Starovoitov <ast@kernel.org>,
-	KaFai Wan <kafai.wan@linux.dev>,
 	Leon Hwang <leon.hwang@linux.dev>,
-	Tiezhu Yang <yangtiezhu@loongson.cn>,
-	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 015/703] bpf: Reject programs with inlined helpers if JIT is not available
-Date: Fri,  4 Dec 2026 18:58:34 +0900
-Message-ID: <20261204100627.956900083@linuxfoundation.org>
+Subject: [PATCH 6.18 016/703] bpf: Disallow interpreter fallback for arena-related insns
+Date: Fri,  4 Dec 2026 18:58:35 +0900
+Message-ID: <20261204100627.983554343@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -71,62 +68,47 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Tiezhu Yang <yangtiezhu@loongson.cn>
+From: Leon Hwang <leon.hwang@linux.dev>
 
-[ Upstream commit f1c27922576edccb99d0257827d09bd05c0304a6 ]
+[ Upstream commit 34746b5a84ec37c0ea2bf6808c65c5ed8790eb51 ]
 
-When an architecture (such as LoongArch, ARM64, and RISC-V) implements
-bpf_jit_inlines_helper_call(), the verifier skips rewriting the helper
-call offset (insn->imm) in bpf_do_misc_fixups(). This is because the
-helper is expected to be inlined by the JIT compiler later. Therefore,
-insn->imm remains as the raw helper enum ID.
+Since the interpreter does not support the arena-related insns,
+interpreter fallback should not be allowed for these insns in
+core.c::__bpf_prog_select_runtime().
 
-However, if JIT is disabled at runtime (net.core.bpf_jit_enable=0) or
-if JIT compilation fails dynamically (e.g., due to OOM), the program
-falls back to the BPF interpreter.
+Currently, when the interpreter executes the arena ST/LDX/STX insns,
+it would hit the BUG_ON() in ___bpf_prog_run() at run time.
 
-When the interpreter executes (__bpf_call_base + insn->imm) with the
-unpatched raw ID, it jumps into an invalid address space, triggering
-an instruction alignment fault or a kernel panic.
+[    2.579196] BPF interpreter: unknown opcode a2 (imm: 0x0)
+[    2.579998] ------------[ cut here ]------------
+[    2.580652] kernel BUG at kernel/bpf/core.c:2349!
+[    2.581314] Oops: invalid opcode: 0000 [#1] SMP PTI
 
-Although these helpers have valid C implementations in the kernel, the
-omission of offset rewriting makes runtime interpreter fallback fatal.
+Set jit_required as true when arena map is used in the prog to disallow
+interpreter fallback for arena-related insns.
 
-Fix this by setting 'prog->jit_required = 1' when helper call rewriting
-is skipped for JIT inlining. This ensures that such programs are safely
-rejected if JIT is not available, preventing the runtime kernel panic.
-
-Fixes: 2ddec2c80b44 ("riscv, bpf: inline bpf_get_smp_processor_id()")
-Suggested-by: Alexei Starovoitov <ast@kernel.org>
-Suggested-by: KaFai Wan <kafai.wan@linux.dev>
-Acked-by: Leon Hwang <leon.hwang@linux.dev>
-Signed-off-by: Tiezhu Yang <yangtiezhu@loongson.cn>
-Signed-off-by: Eduard Zingerman <eddyz87@gmail.com>
-[edit]
-  Apply the bpf_do_misc_fixups() change from kernel/bpf/fixups.c to
-  do_misc_fixups() in kernel/bpf/verifier.c.
+Fixes: 6082b6c328b5 ("bpf: Recognize addr_space_cast instruction in the verifier.")
+Signed-off-by: Leon Hwang <leon.hwang@linux.dev>
+Link: https://lore.kernel.org/bpf/20260715141122.15783-2-leon.hwang@linux.dev
+Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 Signed-off-by: Leon Hwang <leon.hwang@linux.dev>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/bpf/verifier.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ kernel/bpf/verifier.c | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-index 32bb4c3f70fba..d62d844ae3f86 100644
+index d62d844ae3f86..ec862cd11942b 100644
 --- a/kernel/bpf/verifier.c
 +++ b/kernel/bpf/verifier.c
-@@ -23155,8 +23155,10 @@ static int do_misc_fixups(struct bpf_verifier_env *env)
+@@ -21172,6 +21172,7 @@ static int check_map_prog_compatibility(struct bpf_verifier_env *env,
+ 			return -EOPNOTSUPP;
  		}
- 
- 		/* Skip inlining the helper call if the JIT does it. */
--		if (bpf_jit_inlines_helper_call(insn->imm))
-+		if (bpf_jit_inlines_helper_call(insn->imm)) {
-+			prog->jit_required = 1;
- 			goto next_insn;
-+		}
- 
- 		if (insn->imm == BPF_FUNC_get_route_realm)
- 			prog->dst_needed = 1;
+ 		env->prog->aux->arena = (void *)map;
++		env->prog->jit_required = true;
+ 		if (!bpf_arena_get_user_vm_start(env->prog->aux->arena)) {
+ 			verbose(env, "arena's user address must be set via map_extra or mmap()\n");
+ 			return -EINVAL;
 -- 
 2.53.0
 
