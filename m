@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384527;
-	b=OGb2drrkNILCZwi0QreEw9VP5yDYi0Mtza+QiZMvAKA8i2IcO47DypdjLAUpSRlW45N+
-	 hU0Mk7xqgvGfznHk3Fxx503vMwpOl6JbprwOrSfF6sCtLHQ7gfITpllIFbI+cJ/MKZKVn
-	 U3aSDe/CVe+eOVErYuODLdD6WLcyekqNfID7Ezg/ijF7GCu11h1kRvO8MU9k9ZgxNqiRi
-	 PakA0bSybUg0nTIwODcBkM3Vpa0QKqaxwrdCpHhGLA/rUsjHrOT8WVlSjcDVwvfZOEA17
-	 4XnidEPSLvyR3ylUM/Z3hFvocq0SwCW4tItPxY8x1J38Mhq+veBk/LzrP9VW6ja2xHA==
+	t=1796384530;
+	b=HkhVpeilDNFPi75MhRSERzhUCVpnnXc7A2gg1Ml0Y47KPIUWKFyx3vaSKyYXH9DfZNHc
+	 k/OXpvr7nvtcwu/QmrVXzidSvnu6Ain8fNc4vI67E9W9WEIC541rsMQDpW+wUpa8oit4q
+	 foJnXEpNzAFBoC8Igz3R6pbs/vGVnhX9gSFRnIHeapUGauNXzMc0cT2oAkBrW4ZrihWcf
+	 aKqrUq8jmArm51ExsACUX798CJKA3n+JYWzbC4d5pu3d/9XARn9jhwT/RNGzffKd4ART/
+	 jl+kmNj3alfwVQ2B80+Lp+WnIyAWt+sD9mgYrVaQKFb28gNNZHel5HZibD/kwRlqrmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384527;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384530;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=mNyyPweFaQhr/kL29DrWwymOV/etlJSzup/SJkzq/Bs=;
-	b=R2QzPHm2aoQPvd5juvHWj7v44Lcn7iCABepNsJrC3nZnuZlw1zUwCays1wvOt76IdjbY
-	 U7jkowAISN4G8e2qoClEt8CqjEmNeYnjS6gmDhbUdcVwZN40pFqB0lBXsd0GuNy+x1Cwe
-	 2c7A+wdRp828F1+ZAlZ+5budAnl5l/vySTK9cUYFSmmszdfjwAyFCojJHDa8pW37nHz59
-	 IKm+mm34lOKOy0z3pp+tRmQZ2KUEh3FAlHnhvne796SQQRSl+9q2AdNNzBEncUKJ9feI7
-	 YAP/KQJAmLhhe96FDwQclPfkdjseeq9PWzGrXg05JB68GPc0xLkPQw9nKudi7GYMF2A==
+	bh=AuZPKVdPfuKxpHiR0J48dOxIKMjTmryWMp9GAIoN2Bk=;
+	b=a5XOe7qlAJO3eGSEUPune+XvK5XEDSDi5DtC/CGZimwdm4EQg+Xu9sPyoN/fv6elgbTX
+	 OA0lp3+NsMqnTYRaADGKA9hSVAWs7AHxTx8ScNhJKmu0bsUnDIyrWdIId1HWrZ3qXjs7P
+	 EHNGHhmGWsyZiH9PFqCo3eDaNcJNm5n85oom5TD1T1j9n4XvTodEoRDWhgqm4Yj/hrQMn
+	 BC1x4y+TGpDmFgMEAnF4dhzK32hpepqaozD/3KEABWfknutf1wYlGDrexmdoOP6roAUAq
+	 77bS/606cWxVCtBWhKYwN8hu6K+ojg65UPh4nCwguDC8DdoKPBW+ooP63U/VkYB3oWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hrX6AvxS;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=V88N8yJ3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3E43606A68E;
-	Fri,  4 Dec 2026 11:42:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61C9E606A330;
+	Fri,  4 Dec 2026 11:42:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hrX6AvxS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 419411F0093A;
-	Fri,  4 Dec 2026 11:42:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=V88N8yJ3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ECA111F00897;
+	Fri,  4 Dec 2026 11:42:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384526;
-	bh=mNyyPweFaQhr/kL29DrWwymOV/etlJSzup/SJkzq/Bs=;
+	s=korg; t=1796384529;
+	bh=AuZPKVdPfuKxpHiR0J48dOxIKMjTmryWMp9GAIoN2Bk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hrX6AvxSMqpUPig74lJehxs88wRCvGvQtSPLIjkp6bnEzuPi+5GwWlsMnzT2REGl8
-	 TER0TqLTkjtzNZdmNGXZUzKk8C5ynvi2o8/pjJkVgjIMAqiTGXfMMvlcSyT5nTrtIb
-	 vi63P3nFCsNDbkh+izFMjVcVnIEfgMMlsZJA1If8=
+	b=V88N8yJ3HhzWdRsra12Gn1Oj9HWgI+h/jFexCv356Mwz34hICGYj+3aWzHZHNzECt
+	 uTD/XVb2wmUSyeiDzN0c9vpavAxMnjJrzWMPGNJ4DHL28pdbNVbL/l0MQ8ganATwBk
+	 QJm4gpTbIjqWUO+QTdIMp+VzMO5Q1GcF2mVfJOBo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Hungyu Lin <dennylin0707@gmail.com>,
-	Jeff Layton <jlayton@kernel.org>,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>,
+	Avi Weiss <thnkslprpt@gmail.com>,
+	Xia Yan <yanxia@cmss.chinamobile.com>,
+	Simon Horman <horms@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0187/1167] vfs: preserve subsecond timestamps at filesystem time limits
-Date: Fri,  4 Dec 2026 18:53:34 +0900
-Message-ID: <20261204100706.937798471@linuxfoundation.org>
+Subject: [PATCH 6.6 0152/1167] net: skbuff: reject zero MPLS TTL before decrementing
+Date: Fri,  4 Dec 2026 18:52:59 +0900
+Message-ID: <20261204100706.046690639@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,55 +70,41 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Hungyu Lin <dennylin0707@gmail.com>
+From: Avi Weiss <thnkslprpt@gmail.com>
 
-[ Upstream commit 55a0c91000646b008261e3b1e15d1e774f3026e4 ]
+[ Upstream commit 24614e72df484ad50ecba98aaa88c7df2448c122 ]
 
-timestamp_truncate() clears tv_nsec whenever the clamped seconds equal
-either filesystem time limit. This also drops the fractional part of
-timestamps whose seconds were already within the supported range.
+skb_mpls_dec_ttl() decrements the u8 TTL before checking whether it
+expired. An incoming TTL of zero wraps to 255, causing the TC MPLS
+dec_ttl action to pass an expired packet instead of dropping it.
 
-For example, setting a JFS mtime to 0.123456789 produces 0.000000000,
-although the filesystem can store the requested value. Utilities such
-as touch and cp -p consequently lose valid subsecond timestamps when
-preserving these endpoint values. Timestamps strictly between the
-filesystem limits are unaffected.
+Reject a zero TTL before the decrement while preserving the existing
+behavior for TTL one and valid TTL values.
 
-Only clear tv_nsec when clamping actually changes tv_sec. Continue to
-truncate in-range nanoseconds to the filesystem's timestamp granularity,
-including when the seconds equal either endpoint.
-
-Ben Hutchings suggested comparing clamped and original seconds in the
-2019 utimes review. That caller was switched to timestamp_truncate(),
-but the helper retained its endpoint equality check.
-
-Link: https://lore.kernel.org/lkml/12c095e595836a7ff7f2c7b2a32cb5544dd29b55.camel@codethink.co.uk/
-Fixes: 50e17c000c46 ("vfs: Add timestamp_truncate() api")
-Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
-Link: https://patch.msgid.link/20261101113815.52911-1-dennylin0707@gmail.com
-Reviewed-by: Jeff Layton <jlayton@kernel.org>
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Fixes: 2a2ea50870ba ("net: sched: add mpls manipulation actions to TC")
+Signed-off-by: Avi Weiss <thnkslprpt@gmail.com>
+Reviewed-by: Xia Yan <yanxia@cmss.chinamobile.com>
+Reviewed-by: Simon Horman <horms@kernel.org>
+Link: https://patch.msgid.link/20261031114135.3784868-2-thnkslprpt@gmail.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/inode.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ net/core/skbuff.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/fs/inode.c b/fs/inode.c
-index 2147bd9fba43b..ab53dbedf24b0 100644
---- a/fs/inode.c
-+++ b/fs/inode.c
-@@ -2543,9 +2543,10 @@ struct timespec64 timestamp_truncate(struct timespec64 t, struct inode *inode)
- {
- 	struct super_block *sb = inode->i_sb;
- 	unsigned int gran = sb->s_time_gran;
-+	time64_t seconds = t.tv_sec;
+diff --git a/net/core/skbuff.c b/net/core/skbuff.c
+index 74d24551fd8d0..ba3ed28fea478 100644
+--- a/net/core/skbuff.c
++++ b/net/core/skbuff.c
+@@ -6341,7 +6341,7 @@ int skb_mpls_dec_ttl(struct sk_buff *skb)
  
- 	t.tv_sec = clamp(t.tv_sec, sb->s_time_min, sb->s_time_max);
--	if (unlikely(t.tv_sec == sb->s_time_max || t.tv_sec == sb->s_time_min))
-+	if (unlikely(t.tv_sec != seconds))
- 		t.tv_nsec = 0;
+ 	lse = be32_to_cpu(mpls_hdr(skb)->label_stack_entry);
+ 	ttl = (lse & MPLS_LS_TTL_MASK) >> MPLS_LS_TTL_SHIFT;
+-	if (!--ttl)
++	if (!ttl || !--ttl)
+ 		return -EINVAL;
  
- 	/* Avoid division in the common cases 1 ns and 1 s. */
+ 	lse &= ~MPLS_LS_TTL_MASK;
 -- 
 2.53.0
 
