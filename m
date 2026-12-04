@@ -1,60 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381083;
-	b=VM0OdoUnYdGUtb/Ak1InA2JnqjlhMiKjaCl7BESTwktL6UrxIdYl6dISD9tLn+V1ObfA
-	 oBFlG1lA2kE0cKcozXc2UbG5as8smXE7gZTOTVvnJmfuJu3DRbHacoGDHGTAHlLjqtzMW
-	 km5MqD2/MC3Wx10reTMrl7uKTdqjDJ4Xs2fXy2zu1GppK5mu76sOOTbVm7Q7QYodsc4UK
-	 1LFZiXKssDYf39xfEXvOwA8EEeMEwyBKYccbXDoOIu5sNnQt3ka19GTltsmbCR2QWWAGq
-	 ozxRGJrHYrVDEDdCOl9uGXwmai/CIi3aXpHCDGnUnQ3d4gESFG9n3DpVew3BXgft59g==
+	t=1796381085;
+	b=j2hZG5oIh+34JKOxLfVkeTLD7tVHXMOdeEq6RC+fxngSqTEYUNWwjruDMr2vpaSGC8Qr
+	 sL1FEOhUg+6srtgbedu8MTb/7axjHHNWW6ftcCRLdlguT4uQd0Yij+DIlLhFILSCGxK1d
+	 FYkQZWlo42FlL2Ht1oqojieqcJyh8uLJ06Z8FP6drW7PoAVH/2nU8+636tOR5JZrSbHyt
+	 E461Q1aQHSSuo0i9r44OHDIMMc+A0XKB+gihQzf051xNicSD+M54rlKJr+6/jQpFzOVrM
+	 7gR6FdQek8zyJaxRPHxcNHE7xW8cvh9dmziWEgXFrYslIwYzD+BAu22B1ojBNM3FEGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381083;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381085;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=7/7YwYqMG69PBAG5vt3gqTlyCW+sEhVtOziu6qiay6s=;
-	b=w48FWLf0cCQY3aGuj878DgJicoIBmRIPP/jiGw9MuFp2K78mFYrJaBpWsg3YXsPEoLFw
-	 +0eydbb5M435gzCrPVPxb52MO/BO350MBdrosobmyuFmXfIuMOnxZ7u7iQHUmqylTOq0E
-	 yWtPVSkCPUcQEsI2G2dgk5rl64Lo4M91CjupXv5qmNZnQ3bNunf9Derg4bA+DUncTnlLt
-	 EI8SnnDn9WcqfcLrOfmhhXW8QDxzVsrrBYs2ps1vnrzkmFRkvOmbIuQy0EBmot0cs3v3v
-	 ppecUd6r54xc3RQ4QdpGGu9NAXdpYWy96GHETd19t63dlzMxNRgJA+vwzP5/pyfRIyQ==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=mGFSqGsbJO8hl08JyvrV0D8h/CvY87ZZt6MP5f/wfJA=;
+	b=XL2rBrBNdVEeelEZAwvVQx1XeGC0JerX6GxGMXhZnTIV3N6alGc6XM8lJd3q+udFrdOS
+	 iSTmtCqbrrAXeYF8IAOeTDzSSzlBicPm+7PAXoShq/JYrSLMkm4QXG3TxOznchj/CPw4C
+	 oiccay4QoC7U257aDKIu/E+X1VYeOgIsq1TNVDYsWDoO2wPx3z+7BT7QhTlP0jZr09KCm
+	 UvJNU05bpBLuf+S3b1kpSkUJ/uvier7X44s/C4/Yl8r4mk5ZlJhZQx/kCKeAUiNKt0Umu
+	 bdnLKMnKwc9ECNac0P3RDWtngiow47pU8y1v/F7DK93eqhKpd7Fvu/ljwu0jCaW3LCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UE16Q7E3;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jCo9f0Is;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 610E3606A32D;
-	Fri,  4 Dec 2026 10:44:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99ABA606A33C;
+	Fri,  4 Dec 2026 10:44:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UE16Q7E3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3EB91F000C2;
-	Fri,  4 Dec 2026 10:44:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jCo9f0Is
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E656A1F000C2;
+	Fri,  4 Dec 2026 10:44:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381083;
-	bh=7/7YwYqMG69PBAG5vt3gqTlyCW+sEhVtOziu6qiay6s=;
+	s=korg; t=1796381085;
+	bh=mGFSqGsbJO8hl08JyvrV0D8h/CvY87ZZt6MP5f/wfJA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UE16Q7E3CA+Pd7bjXpyfH6JI+Mltf+3sR6jQAX+DIeJgPVzuiC1kDxuhp2B70PEi5
-	 ufctDDh+ww9TyRq9lBAOLVgbZ0XFmjzZJYxTInNSuDJtiG1/d7iYkyRbXVga+sheLG
-	 vRr4miZYJdw23HdMnNne/GqqFuTan3bDQ+dnaDOQ=
+	b=jCo9f0IsaBRTbSR4n8K6lU/ul2f7w2aNJpxWN1ikPQfx8hVTrMHhARn855atqixmO
+	 6qr0JUsVPnG3jbkIci5J2e2F2Du7KWQgzdOd7zdlGmGD/8j+7VGQeOryKui98i9VNS
+	 +mwhWkrrdNs1FPfNSMDv8GJJjBcqUOghyCcz7Afk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Mike Rapoport (Microsoft)" <rppt@kernel.org>,
+	Muchun Song <muchun.song@linux.dev>,
 	Andrew Morton <akpm@linux-foundation.org>,
-	Noah Weinberger <NoahWeinberger2003@proton.me>,
-	Tal Zussman <tz2294@columbia.edu>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	David Hildenbrand <david@kernel.org>,
-	Jann Horn <jannh@google.com>,
-	Pedro Falcato <pfalcato@suse.de>,
-	Peter Xu <peterx@redhat.com>,
-	Vlastimil Babka <vbabka@kernel.org>
-Subject: [PATCH 7.3 551/742] mm/vma: undo userfaultfd unmap preparation when unmapping fails
-Date: Fri,  4 Dec 2026 19:06:55 +0900
-Message-ID: <20261204100649.792539601@linuxfoundation.org>
+	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>,
+	Kevin Brodsky <kevin.brodsky@arm.com>,
+	Dave Hansen <dave.hansen@intel.com>,
+	"David Hildenbrand (Arm)" <david@kernel.org>,
+	Anshuman Khandual <anshuman.khandual@arm.com>,
+	Oscar Salvador <osalvador@suse.de>,
+	Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@rivosinc.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Alistair Popple <apopple@nvidia.com>
+Subject: [PATCH 7.3 552/742] mm: fix missing page-table destructor in pagetable_free()
+Date: Fri,  4 Dec 2026 19:06:56 +0900
+Message-ID: <20261204100649.818400546@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -70,205 +77,133 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Mike Rapoport (Microsoft) <rppt@kernel.org>
+From: Muchun Song <muchun.song@linux.dev>
 
-commit f987d9f38a46216d45326b7a61c619c574b45837 upstream.
+commit 2a700ab992286e1d3893289909ec46569a725257 upstream.
 
-vms_gather_munmap_vmas() collects VMAs to unmap and calls
-userfaultfd_unmap_prep() for each of these VMAs. This takes a reference
-to the userfaultfd context, raises ctx->mmap_changing and queues an
-UFFD_EVENT_UNMAP on the caller's list.
+Patch series "mm: Fix page-table teardown during memory hot-remove", v3.
 
-If gathering fails half way, e.g. because one of the VMAs is sealed, or
-the operation fails after the VMAs were gathered, the original mappings
-stay intact but the queued events remain on the list.
+Memory hot-remove can free page-table pages allocated through paths with
+different constructor state. Some paths run the page-table constructor,
+while generic sparse-vmemmap population may not. The x86, RISC-V, and
+arm64 teardown paths did not handle that distinction consistently,
+leaving constructor/destructor accounting unbalanced.
 
-Depending on the caller they are either delivered although nothing was
-unmapped (munmap(), mremap(), mmap(MAP_FIXED)), or silently dropped
-(brk()). In the latter case the userfaultfd context and the mm_struct it
-pins are leaked and mmap_changing is never lowered, so UFFDIO_COPY,
-UFFDIO_ZEROPAGE and all other ioctls that check mmap_changing fail with
--EAGAIN forever.
+Make pagetable_free() handle any remaining constructor state before
+freeing a page-table page. Callers that already ran pagetable_dtor()
+have cleared that state, so the destructor is not run twice. The RISC-V
+and arm64 fixes then use this common helper for their memory-hot-remove
+paths.
 
-With mseal() this is trivially triggered by an unprivileged process.
+The architecture fixes depend on the common MM change in patch 1, so
+this remains a single series. I expect it to go through the MM tree,
+with review or acks from the relevant architecture maintainers.
 
-Collect the events in do_vmi_align_munmap() on a local list and splice
-it to the caller's list only when the unmap completes, because mremap()
-may already have events for earlier unmaps on that list.
 
-Drop the pending events with a new userfaultfd_unmap_abort() helper when
-do_vmi_align_munmap() or __mmap_setup() fail.
+This patch (of 4):
 
-Link: https://lore.kernel.org/20261101-uffd-unmap-abort-v1-1-1588d7a7c61a@kernel.org
-Fixes: 65ac132027a8 ("userfaultfd: fix regression in userfaultfd_unmap_prep()")
-Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+Since commit 49f599666420 ("mm: call ctor/dtor for kernel PTEs"),
+pte_alloc_one_kernel() runs the page-table constructor for kernel PTE
+tables.
+
+HVO (HugeTLB Vmemmap Optimization) uses pte_alloc_one_kernel() when
+splitting a PMD. Restoring the vmemmap backing pages does not collapse
+the PTE table, so a later memory hot-remove eventually frees it through
+pagetable_free() on x86-64. That releases the page without running the
+matching destructor and leaves NR_PAGETABLE elevated.
+
+Make pagetable_free() the common free-side primitive for page-table
+pages. It checks PageTable() and runs the destructor only when the
+constructor state is still present. Callers that explicitly ran
+pagetable_dtor() have already cleared PageTable(), so they are not
+destructed twice; pages that never ran a constructor are freed directly.
+
+Link: https://lore.kernel.org/20261023063428.3658761-1-songmuchun@bytedance.com
+Link: https://lore.kernel.org/20261023063428.3658761-2-songmuchun@bytedance.com
+Fixes: 49f599666420 ("mm: call ctor/dtor for kernel PTEs")
+Signed-off-by: Muchun Song <muchun.song@linux.dev>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Noah Weinberger <NoahWeinberger2003@proton.me>
-Reviewed-by: Tal Zussman <tz2294@columbia.edu>
-Tested-by: Tal Zussman <tz2294@columbia.edu>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Lorenzo Stoakes <ljs@kernel.org>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Jann Horn <jannh@google.com>
-Cc: Pedro Falcato <pfalcato@suse.de>
-Cc: Peter Xu <peterx@redhat.com>
-Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: <stable@vger.kernel.org>
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Reviewed-by: Kevin Brodsky <kevin.brodsky@arm.com>
+Acked-by: Dave Hansen <dave.hansen@intel.com>
+Acked-by: David Hildenbrand (Arm) <david@kernel.org>
+Reviewed-by: Anshuman Khandual <anshuman.khandual@arm.com>
+Cc: Oscar Salvador <osalvador@suse.de>
+Cc: Paul Walmsley <pjw@kernel.org>
+Cc: Palmer Dabbelt <palmer@dabbelt.com>
+Cc: Albert Ou <aou@eecs.berkeley.edu>
+Cc: Alexandre Ghiti <alex@ghiti.fr>
+Cc: Björn Töpel <bjorn@rivosinc.com>
+Cc: Catalin Marinas <catalin.marinas@arm.com>
+Cc: Will Deacon <will@kernel.org>
+Cc: Mark Rutland <mark.rutland@arm.com>
+Cc: Alexander Gordeev <agordeev@linux.ibm.com>
+Cc: Alistair Popple <apopple@nvidia.com>
+Cc: <stable@vger.kernel.org> # bf9e4e30f353: x86/mm: use pagetable_free()
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- include/linux/userfaultfd_k.h     |    5 +++++
- mm/userfaultfd.c                  |   19 +++++++++++++++++++
- mm/vma.c                          |   28 +++++++++++++++++++++++-----
- tools/testing/vma/include/stubs.h |    4 ++++
- 4 files changed, 51 insertions(+), 5 deletions(-)
+ include/linux/mm.h |   37 ++++++++++++++++++++-----------------
+ 1 file changed, 20 insertions(+), 17 deletions(-)
 
---- a/include/linux/userfaultfd_k.h
-+++ b/include/linux/userfaultfd_k.h
-@@ -278,6 +278,7 @@ extern int userfaultfd_unmap_prep(struct
- 		unsigned long start, unsigned long end, struct list_head *uf);
- extern void userfaultfd_unmap_complete(struct mm_struct *mm,
- 				       struct list_head *uf);
-+void userfaultfd_unmap_abort(struct list_head *uf);
- extern bool userfaultfd_wp_unpopulated(struct vm_area_struct *vma);
- extern bool userfaultfd_wp_async(struct vm_area_struct *vma);
- extern bool userfaultfd_rwp_async(struct vm_area_struct *vma);
-@@ -444,6 +445,10 @@ static inline void userfaultfd_unmap_com
- {
+--- a/include/linux/mm.h
++++ b/include/linux/mm.h
+@@ -3816,23 +3816,6 @@ static inline void pagetable_free_kernel
+ 	__pagetable_free(pt);
+ }
+ #endif
+-/**
+- * pagetable_free - Free pagetables
+- * @pt:	The page table descriptor
+- *
+- * pagetable_free frees the memory of all page tables described by a page
+- * table descriptor and the memory for the descriptor itself.
+- */
+-static inline void pagetable_free(struct ptdesc *pt)
+-{
+-	if (ptdesc_test_kernel(pt)) {
+-		ptdesc_clear_kernel(pt);
+-		pagetable_free_kernel(pt);
+-	} else {
+-		__pagetable_free(pt);
+-	}
+-}
+-
+ #if defined(CONFIG_SPLIT_PTE_PTLOCKS)
+ #if ALLOC_SPLIT_PTLOCKS
+ void __init ptlock_cache_init(void);
+@@ -3925,6 +3908,26 @@ static inline void pagetable_dtor(struct
+ 	lruvec_stat_sub_folio(folio, NR_PAGETABLE);
  }
  
-+static inline void userfaultfd_unmap_abort(struct list_head *uf)
++/**
++ * pagetable_free - Free pagetables
++ * @pt:	The page table descriptor
++ *
++ * pagetable_free frees the memory of all page tables described by a page
++ * table descriptor and the memory for the descriptor itself.
++ */
++static inline void pagetable_free(struct ptdesc *pt)
 +{
-+}
++	if (PageTable(ptdesc_page(pt)))
++		pagetable_dtor(pt);
 +
- static inline bool uffd_disable_fault_around(struct vm_area_struct *vma)
- {
- 	return false;
---- a/mm/userfaultfd.c
-+++ b/mm/userfaultfd.c
-@@ -3320,6 +3320,25 @@ void userfaultfd_unmap_complete(struct m
- 	}
- }
- 
-+void userfaultfd_unmap_abort(struct list_head *uf)
-+{
-+	struct userfaultfd_unmap_ctx *unmap_ctx, *n;
-+
-+	if (!uf)
-+		return;
-+
-+	list_for_each_entry_safe(unmap_ctx, n, uf, list) {
-+		struct userfaultfd_ctx *ctx = unmap_ctx->ctx;
-+
-+		atomic_dec(&ctx->mmap_changing);
-+		VM_WARN_ON_ONCE(atomic_read(&ctx->mmap_changing) < 0);
-+		userfaultfd_ctx_put(ctx);
-+
-+		list_del(&unmap_ctx->list);
-+		kfree(unmap_ctx);
++	if (ptdesc_test_kernel(pt)) {
++		ptdesc_clear_kernel(pt);
++		pagetable_free_kernel(pt);
++	} else {
++		__pagetable_free(pt);
 +	}
 +}
 +
- static int userfaultfd_release(struct inode *inode, struct file *file)
+ static inline void pagetable_dtor_free(struct ptdesc *ptdesc)
  {
- 	struct userfaultfd_ctx *ctx = file->private_data;
---- a/mm/vma.c
-+++ b/mm/vma.c
-@@ -1698,9 +1698,18 @@ int do_vmi_align_munmap(struct vma_itera
- 	mt_init_flags(&mt_detach, vmi->mas.tree->ma_flags & MT_FLAGS_LOCK_MASK);
- 	mt_on_stack(mt_detach);
- 	struct vma_munmap_struct vms;
-+	struct list_head *uf_unmaps;
-+	LIST_HEAD(uf_new_unmaps);
- 	int error;
- 
--	init_vma_munmap(&vms, vmi, vma, start, end, uf, unlock);
-+	/*
-+	 * @uf may already hold events of earlier successful unmaps, e.g. in
-+	 * mremap().
-+	 * Collect new events on a separate list so they can be dropped if this
-+	 * unmap fails, and splice them into @uf on success.
-+	 */
-+	uf_unmaps = uf ? &uf_new_unmaps : NULL;
-+	init_vma_munmap(&vms, vmi, vma, start, end, uf_unmaps, unlock);
- 	error = vms_gather_munmap_vmas(&vms, &mas_detach);
- 	if (error)
- 		goto gather_failed;
-@@ -1710,12 +1719,15 @@ int do_vmi_align_munmap(struct vma_itera
- 		goto clear_tree_failed;
- 
- 	/* Point of no return */
-+	if (uf)
-+		list_splice_tail(&uf_new_unmaps, uf);
- 	vms_complete_munmap_vmas(&vms, &mas_detach);
- 	return 0;
- 
- clear_tree_failed:
- 	reattach_vmas(&mas_detach);
- gather_failed:
-+	userfaultfd_unmap_abort(&uf_new_unmaps);
- 	validate_mm(mm);
- 	return error;
- }
-@@ -2607,7 +2619,7 @@ static int __mmap_setup(struct mmap_stat
- 		if (error) {
- 			/* On error VMAs will already have been reattached. */
- 			vms->nr_pages = 0;
--			return error;
-+			goto abort_unmaps;
- 		}
- 
- 		map->next = vms->next;
-@@ -2617,8 +2629,10 @@ static int __mmap_setup(struct mmap_stat
- 	}
- 
- 	/* Check against address space limit. */
--	if (!may_expand_vm(map->mm, &map->vma_flags, map->pglen - vms->nr_pages))
--		return -ENOMEM;
-+	if (!may_expand_vm(map->mm, &map->vma_flags, map->pglen - vms->nr_pages)) {
-+		error = -ENOMEM;
-+		goto abort_unmaps;
-+	}
- 
- 	/* Private writable mapping: check memory availability. */
- 	if (accountable_mapping(map)) {
-@@ -2628,7 +2642,7 @@ static int __mmap_setup(struct mmap_stat
- 		if (uncharged) {
- 			error = security_vm_enough_memory_mm(map->mm, uncharged);
- 			if (error)
--				return error;
-+				goto abort_unmaps;
- 		}
- 
- 		/* Our new mapping owns the entire charge now. */
-@@ -2647,6 +2661,10 @@ static int __mmap_setup(struct mmap_stat
- 
- 	set_desc_from_map(desc, map);
- 	return 0;
-+
-+abort_unmaps:
-+	userfaultfd_unmap_abort(uf);
-+	return error;
- }
- 
- 
---- a/tools/testing/vma/include/stubs.h
-+++ b/tools/testing/vma/include/stubs.h
-@@ -148,6 +148,10 @@ static inline int userfaultfd_unmap_prep
- 	return 0;
- }
- 
-+static inline void userfaultfd_unmap_abort(struct list_head *uf)
-+{
-+}
-+
- static inline void mmap_write_downgrade(struct mm_struct *mm)
- {
- }
+ 	pagetable_dtor(ptdesc);
 
 
