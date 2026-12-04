@@ -1,56 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389030;
-	b=MFH2eJcadfrrCYzSQ8USmtvW/25FzZdsVx/pG+MNpGWlT32Kk0JB4+HOWhRu4z8re/KO
-	 dFRxlCwVCoHnTCvlO81L3UlouQTMKk30lBGs4kKenQr1bGy7t6Qn86Ga9abP0GArz2pFx
-	 p6LJPr7LPeUEqO+6nLG+CVzZZ5Mw6pZgS19YKsLiH0pLHU0Qp9Chj46tWaUGz/im1BjhR
-	 Zgsp/Zh1gAoECoL7og1+xpFtuS8poEetaVoPm8UFqusQe+cOzap3EVsepG9URwv1z6uTA
-	 RWfebrqfVZXdN1F6C9h07I6LwgJwZqQmDAZjVxrNvVnur0KsjkzCehAHBK+h+uT/qWA==
+	t=1796389032;
+	b=Nvz/i4bJVZzB53IijMMkgIrPlQFacHhlsvTvdLFTsurhrwzgC2lFfmLZXzrIq7QQpQ2n
+	 HWy0RAj194/hjkir1IaLnjAmsVyFLm5oltbP47T2Wnw2ex829vvFCEvKt5oki8BSm8OdP
+	 RV+kjdWqosPQsJ4ZUwuauhlPVIfP+Q3ECogHXLizmPwAUr7FxVvOP5Jku1AbKh9HNRdU5
+	 d90y0CFaU1cdw5dRME+1l6YTerdffzbHi+E8ABVMS+TDJDJZDfnjpiqbEE43paBQJdXCJ
+	 TSElpnxKWQgC0KxITZwKP+zZBnjSLZVMBduqv9LkZy/d7NcJmhk+CMuCEqJhBjzNgbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389030;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389032;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=xxW39PIYxydjtxrA2pU37II6vHJCDnUXlGXpnw8g5c4=;
-	b=TsWyLib5met2rs1NkyTDasxehejduwkh8oGCwcrG9Uz0ASF7up1Tl+ZsCIc++KjglgoT
-	 UgMEtuqTktX2j6usDBMTQwHwu4LqZ1sPyFAjZ2G39PjD24swLs8Oii7rgqm09gcXFDv6b
-	 IvF4q29PHNuC/HfRAzU6rWh1Ou0l/lJVKh56sxNpSZ0v/mj6aDL7wSmuMC77XF3Auyz+X
-	 fQAGqPTH9Z3y4DtyX33kkhkPznzZ4JHfvZ+RbQRqzbE9wHL0m27Rtp/MmGVfhs1bTsCj8
-	 Voqsb4MWzn0MKFYMwDMhrMi8epqQYN9O6gO7UfSrvigORDkIXHSsqRTCwufk78UzfSA==
+	bh=GH1xBr7fi5S1FLRiv+fL23nHYb4qG5UpKmVk8eyGN74=;
+	b=PTPqcjDTq4tLIRUrgjvqlmgxwVNZF57xu24oPq5lpKoMS1gylC/IPcBBw1cqSkicbeQA
+	 FXUw4ADBRMhYfUAb3VJsdAL3nmyszJpjNJH9dTPJjPYPxPY2yM+zSvgrLfBG/8lTUcNy+
+	 kTZ133vSf4nUqC6akq9czrzk7tVlh6nQN28HZHcmJ/j7JOkXCKb7MQItA8G8fn0K31gn3
+	 hvPmp4JVoR54StVeCWA8ufVBqTOyT6RVy1Ua3u1th/arGd2F5sJoL4N2ltQKLSfmKczjs
+	 enN7kTMTyKMhOGfd5R5pYEPpFqvPg6cpvMvQOllb2IPuWjRWItVkRpHgjt2IPHPA+ng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OaM8tDkh;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=trHtkHhQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E18AC606A322;
-	Fri,  4 Dec 2026 12:57:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A5D7606A32D;
+	Fri,  4 Dec 2026 12:57:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OaM8tDkh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1FDEA1F000C2;
-	Fri,  4 Dec 2026 12:57:08 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=trHtkHhQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BBF311F00935;
+	Fri,  4 Dec 2026 12:57:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796389029;
-	bh=xxW39PIYxydjtxrA2pU37II6vHJCDnUXlGXpnw8g5c4=;
+	s=korg; t=1796389032;
+	bh=GH1xBr7fi5S1FLRiv+fL23nHYb4qG5UpKmVk8eyGN74=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OaM8tDkh9MZpYFduN8RAGTpZTSPAYFnIj0d0TKah4CcpTccRpsHbBX0gtvsVb/TYC
-	 Rp4A8b3OF1o+hKsvO0RSWTcx5K1Y3VwVF93y2/nH8qEfyCErLNqoHB0CurTLXpELAr
-	 9ZrfYKYfYwdD3hdqzSGIGm8Kup+nkEqQq2Ob3+l0=
+	b=trHtkHhQkxG6a0nfJ1mFd3NKc2jk43l2nv7/gF2f1w9cCiyQmGpQODZHPuyukggb9
+	 LSD7/7FXtbEEDv6eb55RXEo0F3unvBrcNt83llqv0w70NdidSEsRxmsHevObg9oQ4N
+	 i1K61e/ODGbtEoFyjMSfIOdd/24SSntY6w0egKls=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Semyon Maryasin <simeon@maryasin.name>,
-	Joshua Crofts <crofts@kernel.org>,
-	Zhang Lixu <lixu.zhang@intel.com>,
-	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
-	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
-	Jiri Kosina <jkosina@suse.com>,
+	Imre Kaloz <kaloz@kernel.org>,
+	Elad Nachman <enachman@marvell.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0803/1059] HID: sensor: custom: Set owner for misc device
-Date: Fri,  4 Dec 2026 19:05:34 +0900
-Message-ID: <20261204100704.828385199@linuxfoundation.org>
+Subject: [PATCH 6.1 0839/1059] net: marvell: prestera: disable port before changing its MAC mode
+Date: Fri,  4 Dec 2026 19:06:10 +0900
+Message-ID: <20261204100705.759337944@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -72,39 +69,80 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+From: Imre Kaloz <kaloz@kernel.org>
 
-[ Upstream commit 452a24b2c2ed95aa246fcb3fcaf74a97a95c02a4 ]
+[ Upstream commit fdb6fcabdbb8247f1647d54fb1b9dc3575d7fcc8 ]
 
-Set .owner in the misc-device file operations so open file descriptors
-keep the module loaded until their release callbacks have completed.
+prestera_pcs_config() writes a new mode, speed or inband setting to an
+enabled port. The firmware can then report link down until the port is
+disabled and enabled again.
 
-Fixes: 4a7de0519df5 ("HID: sensor: Custom and Generic sensor support")
-Reported-by: Semyon Maryasin <simeon@maryasin.name>
-Closes: https://lore.kernel.org/all/CAM2dg7ewfVJSP4rFyhkCB1Rmd1+X56sAg=eUdbPthG2xrLqwQQ@mail.gmail.com/
-Reviewed-by: Joshua Crofts <crofts@kernel.org>
-Tested-by: Semyon Maryasin <simeon@maryasin.name>
-Tested-by: Zhang Lixu <lixu.zhang@intel.com>
-Signed-off-by: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
-Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Signed-off-by: Jiri Kosina <jkosina@suse.com>
+Disable the port before such a write. 2500BASE-X and SGMII share one MAC
+mode, so SGMII sets its own speed and the speed is compared as well.
+Exercising this needs a link partner, so no in-tree test covers it.
+
+Before this patch, the SFP+ ports (S-RJ01 module in sfp-52) on
+a Delta TN48M (98DX3265) with firmware 4.1.0 come up in 21 of 30
+attempts. 30 out of 30 with the patch.
+
+Fixes: 52323ef75414 ("net: marvell: prestera: add phylink support")
+Signed-off-by: Imre Kaloz <kaloz@kernel.org>
+Reviewed-by: Elad Nachman <enachman@marvell.com>
+Link: https://patch.msgid.link/20261115230812.29644-1-kaloz@kernel.org
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/hid/hid-sensor-custom.c | 1 +
- 1 file changed, 1 insertion(+)
+ .../ethernet/marvell/prestera/prestera_main.c   | 17 ++++++++++++++++-
+ 1 file changed, 16 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/hid/hid-sensor-custom.c b/drivers/hid/hid-sensor-custom.c
-index 6202a1ac20a2b..23f99a76077eb 100644
---- a/drivers/hid/hid-sensor-custom.c
-+++ b/drivers/hid/hid-sensor-custom.c
-@@ -719,6 +719,7 @@ static __poll_t hid_sensor_custom_poll(struct file *file,
- }
+diff --git a/drivers/net/ethernet/marvell/prestera/prestera_main.c b/drivers/net/ethernet/marvell/prestera/prestera_main.c
+index d6624729ec04b..4129af6bc82a0 100644
+--- a/drivers/net/ethernet/marvell/prestera/prestera_main.c
++++ b/drivers/net/ethernet/marvell/prestera/prestera_main.c
+@@ -306,13 +306,14 @@ static int prestera_pcs_config(struct phylink_pcs *pcs, unsigned int neg_mode,
+ 			       bool permit_pause_to_mac)
+ {
+ 	struct prestera_port *port = prestera_pcs_to_port(pcs);
+-	struct prestera_port_mac_config cfg_mac;
++	struct prestera_port_mac_config cfg_mac, old;
+ 	int err;
  
- static const struct file_operations hid_sensor_custom_fops = {
-+	.owner = THIS_MODULE,
- 	.open =  hid_sensor_custom_open,
- 	.read =  hid_sensor_custom_read,
- 	.release = hid_sensor_custom_release,
+ 	err = prestera_port_cfg_mac_read(port, &cfg_mac);
+ 	if (err)
+ 		return err;
+ 
++	old = cfg_mac;
+ 	cfg_mac.admin = true;
+ 	cfg_mac.fec = PRESTERA_PORT_FEC_OFF;
+ 	cfg_mac.inband = neg_mode == PHYLINK_PCS_NEG_INBAND_ENABLED;
+@@ -328,6 +329,7 @@ static int prestera_pcs_config(struct phylink_pcs *pcs, unsigned int neg_mode,
+ 		cfg_mac.mode = PRESTERA_MAC_MODE_SGMII;
+ 		break;
+ 	case PHY_INTERFACE_MODE_SGMII:
++		cfg_mac.speed = SPEED_1000;
+ 		cfg_mac.mode = PRESTERA_MAC_MODE_SGMII;
+ 		break;
+ 	case PHY_INTERFACE_MODE_1000BASEX:
+@@ -338,6 +340,19 @@ static int prestera_pcs_config(struct phylink_pcs *pcs, unsigned int neg_mode,
+ 		break;
+ 	}
+ 
++	/* Firmware may not report link up after the mode, speed or inband
++	 * setting of an enabled port changes until the port is disabled and
++	 * re-enabled.
++	 */
++	if (old.admin && (old.mode != cfg_mac.mode ||
++			  old.speed != cfg_mac.speed ||
++			  old.inband != cfg_mac.inband)) {
++		old.admin = false;
++		err = prestera_port_cfg_mac_write(port, &old);
++		if (err)
++			return err;
++	}
++
+ 	err = prestera_port_cfg_mac_write(port, &cfg_mac);
+ 	if (err)
+ 		return err;
 -- 
 2.53.0
 
