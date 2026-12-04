@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385390;
-	b=WOhhPGc+BO1yG3DKPIbgsj+mnf8EHJ6gyNyur1X+f8dv4+tPHN8ETEkEWdqCEK3TXYll
-	 C5hE56IZDa+Pg4o0kKpl0ihCTcSgGVPeTOWShiVGMg58RPgrgy3ouL/v05snuBQd792FY
-	 zl2c619i/TxqN13f2u7Mq2TL6f+5fkiWDmDpFlF3drHw7AZffdvDDdzPNwYvqfwynEjud
-	 PLOEihR63m8xxocZRFYnkF1f4xy5P0FAvqO4wH//yEmXA5m2kuPQXUBIiYuv4rOEsn4Rd
-	 o2jen0L60aJFSsx4Cj796Td0+6713gNQtlTaPguPRGoGbY70+rY+Kuit1Oo4vygdZGw==
+	t=1796385393;
+	b=iVZrcS15iiiIBKSorBE+z/WTQXZwhZ/BPPBDLUr1sfREfAHX4zo8yUlu6dcTprHovtRP
+	 RSnSOBt+b3H7h7Mr7eZ/FDmjYLcxi9GeUJ3o8gg657QgEN+YQA6W6dLgiyAwRfwbvKvrr
+	 kMx4HzCgYgtm6Y3st9sm1OnFLxrXezEsQKycfog8B+HKTvlCYYJD1dMJGiZ/qUJzoJu0I
+	 52lNmSUy4bJMlIf3DNutNvhBxaBhzRaQZxapIClclBq8Kl7Zc3/b/oDOfOqQf4G+Rlndk
+	 IG2ntQqWAiVZ1wBwsTK1uadBI8Cd2dj5BuT8xrNBDFfDXh0a5DpQjph2CWIV7nZrGDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385390;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385393;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=0drdp/ykgStkwKQulk+qYW841gzFIXUtEcTzTRKkTGA=;
-	b=YIrEs+ELXFg9mW9JsS0aqCGVTAn/EhaPyOL6e1T/WOB3aXaJ077geKQfspFw4Hpw44XU
-	 GsUbEZm/kakbU0IL5U/mMlfKIq6i/xjWJv45QpsNo+2GfDcazUKRXWCQ4O5y8zEHQenJa
-	 8aL0rgqnNDpcJPQIoUJ24Y+c+xY0wiq95d1G5uEvHPx8SIdtIHKdlF6xJtwzLlhMqr0h9
-	 S60D1qku+ASbPFTUZwAn5kkyWI2Z0ixpzaIJU3OOh7EkS1hDpUZ9x01oZdM8iuMNE8Aze
-	 WcjZNK/2hGLJqGgxlv4RQNSbstfzr7xvQ28j6BJlk/1KYQnjddn0YgGdY6uPHlA26ZA==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=rP9bJq2NfpXH9Ae+/iAOHF5N1gmR1ld6/1k8GsMutMs=;
+	b=226AC2ENiTkA+TTmVshxZElOUqv2Gu8WLX7xii4Qd/czBbwd0WFenxpKuugthEf+EIEB
+	 QUcH+3gGha2yN1pmVnfElSbOt3FbhUnyaqR7Y2/yHO5hm6lhdRkwyqa9sqsWsoLt3nV1B
+	 sktq/8dXryZ7yxP0Kc+r4jq8kS6S4jSggEF0TBqz2ybpRuwQLr4A7uPeETq/VoaICcjw5
+	 8ATiAVh4YqdDOyeba6CaYLIXXwOHvOfk9VVHzvKxIWOPBbs7f6jyQR2GdLLkkd1AmVc42
+	 5TIEjwEAqjxIfIthIg1zklJe63dRSUbijgBGWK3oClTIXrQ4yHihmeuBwHYGRA7iePA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dDgaGGnT;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=b3MZ6jrI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1B47606A322;
-	Fri,  4 Dec 2026 11:56:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57980606A322;
+	Fri,  4 Dec 2026 11:56:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dDgaGGnT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D6C01F000CE;
-	Fri,  4 Dec 2026 11:56:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=b3MZ6jrI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E3531F000CE;
+	Fri,  4 Dec 2026 11:56:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385390;
-	bh=0drdp/ykgStkwKQulk+qYW841gzFIXUtEcTzTRKkTGA=;
+	s=korg; t=1796385393;
+	bh=rP9bJq2NfpXH9Ae+/iAOHF5N1gmR1ld6/1k8GsMutMs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dDgaGGnTmXmVOd9jeYIBl2Ld1P21e+ZoEG6RtPIKSOKmS3JYcz/5X4QQX/g+FTKaB
-	 LOQSS3jXY/GwUAN/cF9ZTx6pIzDLBN2Ii0FsdTT46uOePL4DdKAuxrGpbyZDLDLZMy
-	 t4ik7X/WgChpbv3Q78Ztrjk7SJr7yoXEGcN505OY=
+	b=b3MZ6jrIWWy84+lzP/dXDCJSxmnKAu39DBtY4P5rG4UbKUodItqhLddk6kQqpPSWE
+	 gBmVsei9iC8fi+NXpmP+BGjz/YnHcPTb0ICXV5PwY5K7VwrkO3EYNi316h8prsX1yk
+	 TLt5+veV+YPmaGjXB+Ixm0VuIqbOqi29kAvn9RP0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Zhao Li <enderaoelyther@gmail.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
-Subject: [PATCH 6.6 0536/1167] Bluetooth: L2CAP: Keep recvmsg from resuming a closed channel
-Date: Fri,  4 Dec 2026 18:59:23 +0900
-Message-ID: <20261204100716.014528463@linuxfoundation.org>
+	=?UTF-8?q?J=C3=A9r=C3=A9my=20Jean?= <Jeremy.Jean@oss.cyber.gouv.fr>,
+	Sahil Malhotra <sahil.malhotra@nxp.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>
+Subject: [PATCH 6.6 0537/1167] crypto: caam - reject overlong RSA CRT parameters
+Date: Fri,  4 Dec 2026 18:59:24 +0900
+Message-ID: <20261204100716.042056679@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -61,49 +62,188 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.6-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Zhao Li <enderaoelyther@gmail.com>
+From: Jérémy Jean <Jeremy.Jean@oss.cyber.gouv.fr>
 
-commit 1f2ac56137c51be0601e18a163d817e02a15913f upstream.
+commit 828c3b265b6df877dced3dde56ea41daa2e6181e upstream.
 
-Reading buffered ERTM data after ACL link loss can clear local busy and
-send a supervisory frame after l2cap_conn_del() has destroyed the HCI
-channel, which oopses on a NULL pointer in hci_send_acl(). The socket still
-owns its L2CAP channel, so its lifetime does not protect the underlying HCI
-channel.
+caam_read_rsa_crt() right-aligns dP, dQ, and qInv in buffers sized
+from the corresponding prime. rsa_parse_priv_key() only bounds these
+integers against n, so a malformed key can provide, for example, a
+two-byte dP with a one-byte p. dstlen - nbytes then underflows and
+memcpy() writes outside the allocation during set_priv_key(). KASAN
+reports a slab-out-of-bounds write in caam_read_rsa_crt().
 
-Require BT_CONNECTED before clearing local busy in recvmsg. The socket lock
-already held here serializes this check and send with teardown, which
-closes the socket before the HCI channel is destroyed. Continue to allow
-buffered data to be read after disconnection.
+Reject empty or overlong CRT parameters after stripping leading zeros.
+qInv is consumed by CAAM as a p-sized value, so size it from p rather
+than q to match the DMA mapping in set_rsa_priv_f3_pdb(). Let the
+top-level key cleanup handle partial form-3 allocations and return the
+specific error to the caller.
 
-AI assistance was used.
+Also test nbytes before dereferencing it while stripping zeros, so an
+all-zero integer does not read one byte beyond its input.
 
-Fixes: 61aa4f5b9f43 ("Bluetooth: Use the transmit state machine for busy state changes")
-Cc: stable@vger.kernel.org # needs adjustments for 5.15
-Signed-off-by: Zhao Li <enderaoelyther@gmail.com>
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Fixes: 4a651b122adb ("crypto: caam - add support for RSA key form 3")
+Cc: stable@vger.kernel.org
+Assisted-by: LLM
+Signed-off-by: Jérémy Jean <Jeremy.Jean@oss.cyber.gouv.fr>
+Reviewed-by: Sahil Malhotra <sahil.malhotra@nxp.com>
+Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/bluetooth/l2cap_sock.c |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/crypto/caam/caampkc.c |   79 +++++++++++++++++-------------------------
+ 1 file changed, 32 insertions(+), 47 deletions(-)
 
---- a/net/bluetooth/l2cap_sock.c
-+++ b/net/bluetooth/l2cap_sock.c
-@@ -1273,7 +1273,8 @@ static int l2cap_sock_recvmsg(struct soc
- 	 * available.  This avoids resending large numbers of
- 	 * frames.
- 	 */
--	if (test_bit(CONN_LOCAL_BUSY, &pi->chan->conn_state) &&
-+	if (sk->sk_state == BT_CONNECTED &&
-+	    test_bit(CONN_LOCAL_BUSY, &pi->chan->conn_state) &&
- 	    atomic_read(&sk->sk_rmem_alloc) <= sk->sk_rcvbuf >> 1)
- 		l2cap_chan_busy(pi->chan, 0);
+--- a/drivers/crypto/caam/caampkc.c
++++ b/drivers/crypto/caam/caampkc.c
+@@ -880,7 +880,7 @@ static void caam_rsa_free_key(struct caa
  
+ static void caam_rsa_drop_leading_zeros(const u8 **ptr, size_t *nbytes)
+ {
+-	while (!**ptr && *nbytes) {
++	while (*nbytes && !**ptr) {
+ 		(*ptr)++;
+ 		(*nbytes)--;
+ 	}
+@@ -896,22 +896,22 @@ static void caam_rsa_drop_leading_zeros(
+  * @ptr   : pointer to {dP, dQ, qInv} CRT member
+  * @nbytes: length in bytes of {dP, dQ, qInv} CRT member
+  * @dstlen: length in bytes of corresponding p or q prime factor
++ * @dst   : pointer to the zero-padded output buffer
+  */
+-static u8 *caam_read_rsa_crt(const u8 *ptr, size_t nbytes, size_t dstlen)
++static int caam_read_rsa_crt(const u8 *ptr, size_t nbytes, size_t dstlen,
++			     u8 **dst)
+ {
+-	u8 *dst;
+-
+ 	caam_rsa_drop_leading_zeros(&ptr, &nbytes);
+-	if (!nbytes)
+-		return NULL;
++	if (!nbytes || nbytes > dstlen)
++		return -EINVAL;
+ 
+-	dst = kzalloc(dstlen, GFP_KERNEL);
+-	if (!dst)
+-		return NULL;
++	*dst = kzalloc(dstlen, GFP_KERNEL);
++	if (!*dst)
++		return -ENOMEM;
+ 
+-	memcpy(dst + (dstlen - nbytes), ptr, nbytes);
++	memcpy(*dst + (dstlen - nbytes), ptr, nbytes);
+ 
+-	return dst;
++	return 0;
+ }
+ 
+ /**
+@@ -991,6 +991,7 @@ static int caam_rsa_set_priv_key_form(st
+ 	size_t p_sz = raw_key->p_sz;
+ 	size_t q_sz = raw_key->q_sz;
+ 	unsigned aligned_size;
++	int ret;
+ 
+ 	rsa_key->p = caam_read_raw_data(raw_key->p, &p_sz);
+ 	if (!rsa_key->p)
+@@ -999,57 +1000,39 @@ static int caam_rsa_set_priv_key_form(st
+ 
+ 	rsa_key->q = caam_read_raw_data(raw_key->q, &q_sz);
+ 	if (!rsa_key->q)
+-		goto free_p;
++		return -ENOMEM;
+ 	rsa_key->q_sz = q_sz;
+ 
+ 	aligned_size = ALIGN(raw_key->p_sz, dma_get_cache_alignment());
+ 	rsa_key->tmp1 = kzalloc(aligned_size, GFP_KERNEL);
+ 	if (!rsa_key->tmp1)
+-		goto free_q;
++		return -ENOMEM;
+ 
+ 	aligned_size = ALIGN(raw_key->q_sz, dma_get_cache_alignment());
+ 	rsa_key->tmp2 = kzalloc(aligned_size, GFP_KERNEL);
+ 	if (!rsa_key->tmp2)
+-		goto free_tmp1;
++		return -ENOMEM;
+ 
+ 	rsa_key->priv_form = FORM2;
+ 
+-	rsa_key->dp = caam_read_rsa_crt(raw_key->dp, raw_key->dp_sz, p_sz);
+-	if (!rsa_key->dp)
+-		goto free_tmp2;
+-
+-	rsa_key->dq = caam_read_rsa_crt(raw_key->dq, raw_key->dq_sz, q_sz);
+-	if (!rsa_key->dq)
+-		goto free_dp;
+-
+-	rsa_key->qinv = caam_read_rsa_crt(raw_key->qinv, raw_key->qinv_sz,
+-					  q_sz);
+-	if (!rsa_key->qinv)
+-		goto free_dq;
++	ret = caam_read_rsa_crt(raw_key->dp, raw_key->dp_sz, p_sz,
++				&rsa_key->dp);
++	if (ret)
++		return ret;
++
++	ret = caam_read_rsa_crt(raw_key->dq, raw_key->dq_sz, q_sz,
++				&rsa_key->dq);
++	if (ret)
++		return ret;
++
++	ret = caam_read_rsa_crt(raw_key->qinv, raw_key->qinv_sz, p_sz,
++				&rsa_key->qinv);
++	if (ret)
++		return ret;
+ 
+ 	rsa_key->priv_form = FORM3;
+ 
+ 	return 0;
+-
+-free_dq:
+-	kfree_sensitive(rsa_key->dq);
+-	rsa_key->dq = NULL;
+-free_dp:
+-	kfree_sensitive(rsa_key->dp);
+-	rsa_key->dp = NULL;
+-free_tmp2:
+-	kfree_sensitive(rsa_key->tmp2);
+-	rsa_key->tmp2 = NULL;
+-free_tmp1:
+-	kfree_sensitive(rsa_key->tmp1);
+-	rsa_key->tmp1 = NULL;
+-free_q:
+-	kfree_sensitive(rsa_key->q);
+-	rsa_key->q = NULL;
+-free_p:
+-	kfree_sensitive(rsa_key->p);
+-	rsa_key->p = NULL;
+-	return -ENOMEM;
+ }
+ 
+ static int caam_rsa_set_priv_key(struct crypto_akcipher *tfm, const void *key,
+@@ -1067,6 +1050,8 @@ static int caam_rsa_set_priv_key(struct
+ 	if (ret)
+ 		return ret;
+ 
++	ret = -ENOMEM;
++
+ 	/* Copy key in DMA zone */
+ 	rsa_key->d = kmemdup(raw_key.d, raw_key.d_sz, GFP_KERNEL);
+ 	if (!rsa_key->d)
+@@ -1103,7 +1088,7 @@ static int caam_rsa_set_priv_key(struct
+ 
+ err:
+ 	caam_rsa_free_key(rsa_key);
+-	return -ENOMEM;
++	return ret;
+ }
+ 
+ static unsigned int caam_rsa_max_size(struct crypto_akcipher *tfm)
 
 
