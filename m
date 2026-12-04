@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386059;
-	b=O+EgmbB/r1DOn3iAeisg8D+dH8ZmPGIBnHIm7pcGC/Pv7pP3IGy2AluC4PMybCW5HUKe
-	 O1BQpgBHUhSIS31yo/EnJstGZHC1eGJxkizu9E+5Sq2jD8tc6Cf/qT8d6yL8L1D4ah72L
-	 3r7TLG3KUs/Nrr6sIou3ExNzgJtnuX0nuHfWSFBAIDeQ7UAM6r/xlbKVX0M2ac0nnY0xf
-	 x74FfpQY6Kj0k/rgu/F2p94U0tn6E1oenekD7vdh9E8X4oPwMKTLldJ+ZTIBJ0t0ysP+M
-	 BOXoRt6Nf+85FZxRORsmsDz17IdnbufV+1F568JIRJdrQ2m55HK090KTIKU68Oxj52A==
+	t=1796386061;
+	b=0Dqwi8SnNfh6UXI55UmWWAGkZQSLx7DZ1ccsJuMTs+QEDpHN+fkWXuq3ZJu6xSnr+RvX
+	 4xzJvrFhqvdXe/eyqMf2pcm2LlPpukLX74axpSfsSxFtpibUSxRv4F2QGykCHudLPn7nm
+	 l0ic2Z0+821F3eRthr9fbjrIMXpOKjXPpP6w2YW0XqgViEJDH7r4JAq+IRGhpxao+f5T9
+	 eQOLTlAqC9q/jmiPjZgt/qPENCeGDfV10lkX6H9LgYBnA5O/pHpPvcUJjuMgtf12TXAgw
+	 RigPme5snj27ZUE4upUsYHLdFuMAk5rsDh0uqotb+LBb3MM5kvx3BzcXoV1h7oe5JdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386059;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386061;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=P+L/k+vx93z2a8ys3CENCVSxvlpJ04KXt0MY5WUyRzY=;
-	b=sEu8l38yG6qjefb+eIKT1RwmDcAL3/Q9fLkm86AuFGCre+WTq9oFkW893IWRhrPsAO+N
-	 GvWXMKEPZVq8Nj++n30I+NN9b1qxEvaNsVuMFhOEPtBZMcBRsfqHOE2E8x2wZds1ScaCU
-	 1BaZwsz/Gy2KbVu6oVXMOpJFm9zcMLYiySHtdHe/tn7Q2PBnu9DYa4Sr3K7pM5nIhP/cO
-	 7c8sGQcASVgock7gWIVFW/LOpdRaJzYPa/oIiZgNEBPEK8v4nL9D+kG0rejont9848Z3Z
-	 DVhxQfNSI9ioN3WhPCAhDFPr/I/e4uJBEPJTydJ0KCcImSnJHOXxOExrxmDm3sLbWaQ==
+	bh=glq6ITwbE51SaHUZdR2JCNfNEfGykOrjXY5xVUGh1uM=;
+	b=xYaE0LwlIGXd7/gh1BxQYeRvJ7TwzEeJw6Ry3eir3e56cuKkGNtUS4eX+yRboNsunXER
+	 U1l/w1mR9mtVvngVcYzXdKJ81c1f7uC9rSUkjGSVQasTOYJHL0GcqjpKp0Jm9ZfVdtWHO
+	 GN/f36vQT7Z+NOlFxgPD00tO8h8YZC0Rb1COIMvwGospsd/l7xh5QjwUDrESPZjlpkp0Y
+	 YvRyNheUkZ3KHRaUSfIMtVz38MJAl/uplRvwFJAxrv5b+Z7dE/jPa7NxHAU4J1oNxwSeC
+	 u2mehqExnvrIRhw74AutDLDP6vR0OzKA/H84k3oz0Sfkx5q6H2os5NbTG5XMG4kTrOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zqJELzAz;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0NnpIhLP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22B4C606A322;
-	Fri,  4 Dec 2026 12:07:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55822606A32F;
+	Fri,  4 Dec 2026 12:07:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zqJELzAz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 939F81F000C2;
-	Fri,  4 Dec 2026 12:07:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0NnpIhLP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4C841F000C2;
+	Fri,  4 Dec 2026 12:07:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386059;
-	bh=P+L/k+vx93z2a8ys3CENCVSxvlpJ04KXt0MY5WUyRzY=;
+	s=korg; t=1796386061;
+	bh=glq6ITwbE51SaHUZdR2JCNfNEfGykOrjXY5xVUGh1uM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=zqJELzAzjDKHDuTq9BhCvpYHTEGDQU6QmsWao9PXq6opuGih9v7OQ/dKcpBnO349U
-	 /o1TCN1W+VI3vlML7uJCeUp+J4t+Z1ntvGJmkItcadMDYYG0J4uQaXf9luHZq5alpH
-	 zH3A/9q5ioc+soyTm+2GOAA80F6QK1N0Wf3cBF/E=
+	b=0NnpIhLPoWvJLKx7QG0As7r5Daq/Jy9ZipibyHh7gOoAFdkQD+FTbpTlwasZwyyZn
+	 MzfygMdm5NQGKWhd8dcEqAxcOP3JdFSDZckNFVo+GwxuWuVAxdEe83L7cfLa4mNV0o
+	 O+37KsGK3iWaC8SZ4gbPj4TlohyolkXonTZiNvH0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Karl Mehltretter <kmehltretter@gmail.com>,
-	Miquel Raynal <miquel.raynal@bootlin.com>,
+	Mohammed EL Kadiri <med08elkadiri@gmail.com>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0768/1167] mtd: core: avoid double-free of OTP NVMEM device
-Date: Fri,  4 Dec 2026 19:03:15 +0900
-Message-ID: <20261204100722.094951376@linuxfoundation.org>
+Subject: [PATCH 6.6 0769/1167] keys: keyctl_pkey: replace BUG with return -EOPNOTSUPP
+Date: Fri,  4 Dec 2026 19:03:16 +0900
+Message-ID: <20261204100722.121227058@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,41 +68,45 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Karl Mehltretter <kmehltretter@gmail.com>
+From: Mohammed EL Kadiri <med08elkadiri@gmail.com>
 
-[ Upstream commit 26300879cd8e4612dce66bb8f6ff7cd35fcf3e59 ]
+[ Upstream commit 1b9524250996b1f2f49833a1b2ae21c34e486f85 ]
 
-If factory OTP setup fails after the user OTP NVMEM device has been
-registered, mtd_otp_nvmem_add() unregisters the user device but leaves
-mtd->otp_user_nvmem set. On an error, the caller unregisters it again.
-For -EOPNOTSUPP, registration continues and normal teardown unregisters
-it again.
+Replace two BUG() calls in keyctl_pkey_params_get_2() and
+keyctl_pkey_e_d_s() default cases with -EOPNOTSUPP, matching
+the error style already used in these functions.
 
-Clear mtd->otp_user_nvmem after unregistering it.
-
-Fixes: e0489f6e221f ("mtd: core: fix error path for nvmem provider")
-Fixes: fe0b8213c012 ("mtd: core: Don't fail mtd_otp_nvmem_add() if OTP is unsupported")
-Assisted-by: Codex:gpt-5.6-sol
-Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
-Signed-off-by: Miquel Raynal <miquel.raynal@bootlin.com>
-[ sashal: Dropped the -EOPNOTSUPP context lines, which come from a commit this tree lacks, and added only the single mtd->otp_user_nvmem = NULL; line after nvmem_unregister() in the err: block. ]
+Signed-off-by: Mohammed EL Kadiri <med08elkadiri@gmail.com>
+Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+Stable-dep-of: bab48a104447 ("KEYS: Protect pkey method checks against type removal")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/mtd/mtdcore.c | 1 +
- 1 file changed, 1 insertion(+)
+ security/keys/keyctl_pkey.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/mtd/mtdcore.c b/drivers/mtd/mtdcore.c
-index d9a0caf1f01b4..965ea4f5e3705 100644
---- a/drivers/mtd/mtdcore.c
-+++ b/drivers/mtd/mtdcore.c
-@@ -1028,6 +1028,7 @@ static int mtd_otp_nvmem_add(struct mtd_info *mtd)
+diff --git a/security/keys/keyctl_pkey.c b/security/keys/keyctl_pkey.c
+index ba150ee2d4a37..15b6bf6399b59 100644
+--- a/security/keys/keyctl_pkey.c
++++ b/security/keys/keyctl_pkey.c
+@@ -163,7 +163,7 @@ static int keyctl_pkey_params_get_2(const struct keyctl_pkey_params __user *_par
+ 		params->out_len = info.max_sig_size;
+ 		break;
+ 	default:
+-		BUG();
++		return -EOPNOTSUPP;
+ 	}
  
- err:
- 	nvmem_unregister(mtd->otp_user_nvmem);
-+	mtd->otp_user_nvmem = NULL;
- 	return dev_err_probe(dev, err, "Failed to register OTP NVMEM device\n");
- }
+ 	params->in_len  = uparams.in_len;
+@@ -245,7 +245,8 @@ long keyctl_pkey_e_d_s(int op,
+ 		params.op = kernel_pkey_sign;
+ 		break;
+ 	default:
+-		BUG();
++		ret = -EOPNOTSUPP;
++		goto error_params;
+ 	}
  
+ 	in = memdup_user(_in, params.in_len);
 -- 
 2.53.0
 
