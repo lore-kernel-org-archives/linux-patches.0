@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382429;
-	b=NwB2UnDPrA8MtKRfyKcFz4RK3m84TCueLfXA5guRXKB/NYFYy+xrRiBeWvvT+q51MV/L
-	 W/NrHFfZewg1Cx6ZkrLmSwxzqMsSPcdWY4FC2zO38YrczHLWcaxLaRboNoRvyRc7Ng3Pt
-	 VghaUrCP72twwuj9zoNSx/ivKluNWJjkfZQXQNtbZpADotz+PPzX8Evdpx8/sqjSoAPis
-	 MDmdOLjxeryaYRQdDmAus1BD356za7B6nBhXpsA7dFv81r0gx3z/kiAZwIGeOpv0Xqpk0
-	 GPGppKTHi9g08r3GTRjUiVlqDPXTXI0D88aa6b0mNNSAb8h/BScFc2LxBKxv9otEKcg==
+	t=1796382431;
+	b=GlgK4rc10S4ZxA/JJqIj1Mt37la2+xbG8h6drnXmBEpLQvEhXnYal7ntJs1+uAysxJ0j
+	 0ucIFV0rNvnv5rHppXzTEgIgRylxel8pgatP6Z4EmoRfpc9n0B0l8CnsdXed39E8lLOYD
+	 43ztBxT36Dr6CczgtalMKXfJdR2Q5w9eE8nuESr8yEFEloehaP9FNL4hciMS7C26mEKOO
+	 /SpF9J6HzQpKQLOm1g67JWN0d14cH3gMVsfCCCbqK/AwFNIVIw6virS0TNJWlp8XMpv5s
+	 SXT/3YYArmmlaN5KlQcR5URswl2rleo67ODC/l419BnvU9eLd3S4vQi0yXZlyRfxdOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382429;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382431;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=tpUVyMR4ZqGist0u1JG6ZyYNEFsZQ22FpyLHzxd/Fmw=;
-	b=skjuo8EcJqibGd+Pz5/8ol26qQpbz2ncMOZsyX9a9ze78qxG9CYBdqOty31/1ZZYQNle
-	 71c9qWzTVYvOrqLrurzYrGFFnXbWzj4hJxXIdnCusab3gLh6qpVeab+Kvt0Ocp+l3rmwE
-	 +CSQgL0LUba+G+C4aR0hzSI4Awhfs52xEdRu2yYnFY2cO2onv5gzj4QEA2UOZvImbQaP9
-	 xivG7K6znKpv33ZzLZAQEwtcL2Dp/LE+KFkzUgiGworM/0+RWi9Ev0haaj+9T401US4CM
-	 UDW7pMq7w9c3ZKWUoNbSaQIzROxNfY8ozHkbgLsSFcv8FnE/FdSG177QBK6TqmFy7gg==
+	bh=GxKfREKqxr1fzn4vmsaenBvdvEAukBmjEkHG/ObOohM=;
+	b=znlxeZtqCQSq9n3WhyxFQPsxj7JE38OkeJc/Wh3lqzHFjbpCAGu2I5scle36vnDu3aVL
+	 legxs85lfSLTtIKzCbzkw/zIbb1qWo2m9tMpuUMgxi95G9bsQe/ixgEYSjuHcguzXsVaZ
+	 fcE+5ooNliCVIxjqMrFSPUMqExm2h/CKVnpIPt9aCv6lndkJTH7i38IfjJbRnsSlcmwzv
+	 2YAaT30PfIdmQWKXIusSUJ0uiagZgrazUSErCpnV/okcf8t5dACda4e766ba5v9jB2geE
+	 PCsPoL0K945OrDpt6Rzk8Hh7+49vlNxrn7P+VWo0LgqmGK4QIoDcT29NJ9BkP2vFqQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=da2vMQDi;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=T6daAFnT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03EC4606A330;
-	Fri,  4 Dec 2026 11:07:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E9A1606A339;
+	Fri,  4 Dec 2026 11:07:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=da2vMQDi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F8A11F0092C;
-	Fri,  4 Dec 2026 11:07:08 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=T6daAFnT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5FDA1F00936;
+	Fri,  4 Dec 2026 11:07:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382428;
-	bh=tpUVyMR4ZqGist0u1JG6ZyYNEFsZQ22FpyLHzxd/Fmw=;
+	s=korg; t=1796382431;
+	bh=GxKfREKqxr1fzn4vmsaenBvdvEAukBmjEkHG/ObOohM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=da2vMQDihbX08LV4ta744XbULy8hOlf/+JQQ/RN72bCHS+VPlKV3rPIyzg9OU7+1y
-	 BIJkjrH5/1564Ngz415FmpNOGAcN0OZrbsz/lD1jo7JZQdWI1K0SPGBr/RcaTWXRHh
-	 AENWec/Q6dDXnyZWcB5uJPcGZE8h2GuCzjL0pN1Y=
+	b=T6daAFnTyFF8yFC3jRBzGQZyo9NOi7ea43pjFDG96b01/ifXpm9qsKJs9OGR9IyWu
+	 Y4RQ8H7EiwfsogyiC7/7/e2M3fbuWSHYv1j59ZPLJos1nlR3WZ2iBG5zOmjEqD1byC
+	 yT1Nxo81oAI5Mfytb1yW2bANjoKa61undKlPIxkk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Rosen Penev <rosenp@gmail.com>,
-	Guenter Roeck <linux@roeck-us.net>
-Subject: [PATCH 6.18 448/703] hwmon: (dell-smm) Reject a fan_max that the BIOS cannot take
-Date: Fri,  4 Dec 2026 19:05:47 +0900
-Message-ID: <20261204100639.713516935@linuxfoundation.org>
+	Sumit Gupta <sumitg@nvidia.com>,
+	Christian Loehle <christian.loehle@arm.com>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
+Subject: [PATCH 6.18 409/703] cpufreq: CPPC: Set CPPC Enable register in cpu_init()
+Date: Fri,  4 Dec 2026 19:05:08 +0900
+Message-ID: <20261204100638.710654277@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -67,51 +68,64 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Rosen Penev <rosenp@gmail.com>
+From: Sumit Gupta <sumitg@nvidia.com>
 
-commit 69624d7d821ec7d3f9801e86acf555a8edc82f99 upstream.
+commit 7cca01c39cc89f6ef39079484d26b6d99287a610 upstream.
 
-The fan_max module parameter is used without any range check, unlike
-fan_mult. dell_smm_init_hwmon() allocates the nominal speed table with
+As per ACPI 6.x s8.4.6.1.4 (CPPC Enable Register):
 
-	devm_kmalloc_array(dev, data->i8k_fan_max + 1, ...)
+  "If supported by the platform, OSPM writes a one to this register
+   to enable CPPC on this processor. If not implemented, OSPM assumes
+   the platform always has CPPC enabled."
 
-and fan_max=4294967295 wraps the count to 0. devm_kmalloc() then
-returns ZERO_SIZE_PTR, which the first successful nominal speed call
-writes through.
+The driver never writes this register. CPPC therefore stays disabled
+on platforms such as NVIDIA GB10 that wait for OSPM to enable it.
 
-Values above 255 are also meaningless: the fan state is passed to the
-BIOS as fan | (speed << 8), so the higher bits end up in other parts of
-the request. Large values that do not wrap still cost one SMM call per
-state and fan while probing.
+Call cppc_set_enable() in cppc_cpufreq_cpu_init(). Fail init if
+enabling CPPC fails. If init fails after CPPC is enabled, disable it
+again. The register is optional, so -EOPNOTSUPP is not an error.
 
-Fail probing if the maximum fan state does not fit in a byte, like the
-existing check for fan_mult.
-
-Fixes: 81474fc2fae9 ("i8k: Add support for configurable maximum fan speed value")
-cc: stable@vger.kernel.org
-Signed-off-by: Rosen Penev <rosenp@gmail.com>
-Link: https://patch.msgid.link/6d3b86acf6713e9286e60ecf788582e840946238.1794633179.git.rosenp@gmail.com
-Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+Fixes: 5477fb3bd1e8 ("ACPI / CPPC: Add a CPUFreq driver for use with CPPC")
+Cc: All applicable <stable@vger.kernel.org> # ab482f1bac6b "ACPI: CPPC: Refactor register value get and set ABIs"
+Signed-off-by: Sumit Gupta <sumitg@nvidia.com>
+Reviewed-by: Christian Loehle <christian.loehle@arm.com>
+[ rjw: Subject tweak ]
+Link: https://patch.msgid.link/20261110101246.3665797-1-sumitg@nvidia.com
+Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/hwmon/dell-smm-hwmon.c |    6 ++++++
- 1 file changed, 6 insertions(+)
+ drivers/cpufreq/cppc_cpufreq.c |   14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
 
---- a/drivers/hwmon/dell-smm-hwmon.c
-+++ b/drivers/hwmon/dell-smm-hwmon.c
-@@ -1263,6 +1263,12 @@ static int dell_smm_init_data(struct dev
- 		return -EINVAL;
- 	}
- 	data->i8k_fan_max = fan_max ? : I8K_FAN_HIGH;
-+	/* The BIOS takes the fan state in a single byte */
-+	if (data->i8k_fan_max > U8_MAX) {
-+		dev_err(dev, "maximum fan state %u is too large (max %u)\n",
-+			data->i8k_fan_max, U8_MAX);
-+		return -EINVAL;
+--- a/drivers/cpufreq/cppc_cpufreq.c
++++ b/drivers/cpufreq/cppc_cpufreq.c
+@@ -633,7 +633,17 @@ static int cppc_cpufreq_cpu_init(struct
+ 		pr_debug("Unsupported CPU co-ord type: %d\n",
+ 			 policy->shared_type);
+ 		ret = -EFAULT;
+-		goto out;
++		goto out_put;
 +	}
- 	data->i8k_pwm_mult = DIV_ROUND_UP(255, data->i8k_fan_max);
++
++	/*
++	 * Enable CPPC. The Enable register is optional - some platforms
++	 * may not support it.
++	 */
++	ret = cppc_set_enable(cpu, true);
++	if (ret && ret != -EOPNOTSUPP) {
++		pr_err("Failed to enable CPPC for CPU%u (%d)\n", cpu, ret);
++		goto out_put;
+ 	}
  
+ 	policy->fast_switch_possible = cppc_allow_fast_switch();
+@@ -661,6 +671,8 @@ static int cppc_cpufreq_cpu_init(struct
  	return 0;
+ 
+ out:
++	cppc_set_enable(cpu, false);
++out_put:
+ 	cppc_cpufreq_put_cpu_data(policy);
+ 	return ret;
+ }
 
 
