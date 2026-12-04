@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388399;
-	b=NbpW51zPnYdI8eFP5ldS4hKabVRx1se8/O+ZMvbR4L1h3+6gbeCjASeC/j8IvY9Vle/p
-	 9o3MP5PqLfiiBMEBQnmf7ZoA9CNpaOmMDVUJYAvgIRqNw5PJ3yTQIDuBxU6PfLOKBADtK
-	 J8CKATKYjemwlJQ8eIFKzUtT2qLAEOYSKzaCF8RyYU2y08N96zTw5cB6UWaMM4D0na/Ku
-	 vw04sLthVsTQnbumKvwWLT0mhN+szEyLmwdzzHiKEkFkuXakuaryMm5xUUZs6sfKB4aSO
-	 BVgJsUH1zOXSqISyOqDb2XksX4WIMH/TYIhY7+doGYJCDxwRyRxlHjotUzQhdH/JBSw==
+	t=1796388401;
+	b=UsoaO0jBeu30hs6D/UBgfy/89FdPjOPg7H1c7UboZyh1myy7iKjMDYQ6DmZZrz2YJVL6
+	 kVyCoulIa9ML3qV4KCoRwgHKK5R2yUlrtmcx1YYvXVvypbI62AK1E+FctauRdsT255AbR
+	 O8AP3OKMO7clskB9OzT9cNzaM0CSTSkrXvAeN9a2v1qh5Xkx6txQIOqJIFNTFIAag0UFJ
+	 ttDHgxslaZQYiKZkZW29aajsjj7uKLEScqCcMbw23T+WnFkgF9pp/ymS3oEk//rZx82XQ
+	 IS6PEWO3WkZXj7cDwtEo+vWo0QDYGl/co6u+c20SJStiwzQxCDa240PASKhHZyMnklQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388399;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388401;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=QkujNMUrmmjolHRZEUyvUcmytSOgIBo8Z2W8FDPj0mw=;
-	b=FTGn80Rv7WtozEkoiVX3jeZR9sjjJ2gEB1hClqHAidJCGiJ7gx5uXAJFK1IqynYbBpS4
-	 qO6UAnKthQgyrrNYijs9rMaMPETGr60g2/hBJljd9kggVjIra8/6PoaRY5aOlebRxajRV
-	 bRvGUt42wvsd7yI5H/HD6zR00/Pq8WMyYCOEJd3TtO6xc7/QUdINI06mG6LChQX58uSo6
-	 IizjLHqxyp0aVSDtLdyjtQ+vTDVvFPTt1LghmQSNclXMK11G2/c/RdPDhpwW5xJUtheuV
-	 JOkskvWcLMPHe8pJmpuR/03WHw00H7RY4kUzp0OWV7pwq+PR/LMWFcXcMqBGnqpJ6aA==
+	bh=bkLmR7KAF3eJtAawVpTNo7SdoN5VCdxpLSE4Nvc27Ng=;
+	b=HRocRiocEv4nsxz3AJaYSoizybopt/DNflD4gB3tTJ55KpTX6ZI591ymp/uUbJZuKbN8
+	 6FNcjcUFRqnKD4awpW0Ym5q8REKS5/ha5WrxHfKj6Vaji5rRLbCh8ug/RWNBXb3yp6y3t
+	 BONZ0sfHMXYwUCcTdDRgU6qNRVZjeW4sHNHG/ua34C3dVQdpv7M2XDXCrgqxvEIKq9ysK
+	 e+8SrWxGCVtcQeWP0Ts0l85yyoz7qixBxjvcFzIWHcZDyh0XwzDbX1fXLvfyaanJxNoOC
+	 U8ce7fVlh210GuMaSTtk+mvKM8YTv+ES5K5q8kg8nWCESP3ptXrUs3wRAElZvxKCY2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ktXNHoiw;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1uw538nz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89677606A322;
-	Fri,  4 Dec 2026 12:46:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9097606A322;
+	Fri,  4 Dec 2026 12:46:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ktXNHoiw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 071671F000C2;
-	Fri,  4 Dec 2026 12:46:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1uw538nz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42E801F000C2;
+	Fri,  4 Dec 2026 12:46:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388399;
-	bh=QkujNMUrmmjolHRZEUyvUcmytSOgIBo8Z2W8FDPj0mw=;
+	s=korg; t=1796388401;
+	bh=bkLmR7KAF3eJtAawVpTNo7SdoN5VCdxpLSE4Nvc27Ng=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ktXNHoiwyYNo+Uflzw87Ul95F53qEgW77DUBeiTSDgxs7JxM3hkyYp2/S4eplBjhM
-	 6HdH5Tzt+dYudJSXb4LqNqRseLY0b4w1MhH73uPKbTeS7TRjbOmRFpSO9hsz3VPJKm
-	 tcCE4Og0mhNjUiC+s73I4NOY+fqn5uAMfUBqJZA4=
+	b=1uw538nzOfd5UufkWJYcHseA4YzJBesDNElD7BLDdWmzq6dqSYxUkR55DBofoiGQ6
+	 sCpd3KjvvXpgV2SeQTaytOlPKMK87AhfRxwfwbHLKlrH+oN5uQ15KBT2nZsmbS76VP
+	 ExlqkMDH7HxvYZuhT5qD0v3OEigIuhPMeAFgtpsU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	stable <stable@kernel.org>,
-	Yu Zhang <yuz08559@gmail.com>,
-	Alan Stern <stern@rowland.harvard.edu>
-Subject: [PATCH 6.1 0598/1059] usb: gadget: f_mass_storage: take filesem in nofua store to fix backing-file UAF
-Date: Fri,  4 Dec 2026 19:02:09 +0900
-Message-ID: <20261204100659.623744203@linuxfoundation.org>
+	Josef Bacik <josef@toxicpanda.com>
+Subject: [PATCH 6.1 0581/1059] comedi: ni_660x: dont poll without a DMA channel
+Date: Fri,  4 Dec 2026 19:01:52 +0900
+Message-ID: <20261204100659.208287132@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,120 +67,46 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yu Zhang <yuz08559@gmail.com>
+From: Josef Bacik <josef@toxicpanda.com>
 
-commit 450fa94d7ae9fc91c3df525f5d1322bf8fecf7b2 upstream.
+commit 5a0c88567a5ebbe24ecb7828e200f63ed972718f upstream.
 
-fsg_store_nofua() syncs the LUN's backing file when switching from async
-to sync mode:
+A counter command owns a MITE DMA channel from ni_660x_cmd() to
+ni_660x_cancel(). A command does not only end by COMEDI_CANCEL: when the
+reader is too slow mite_sync_input_dma() sets COMEDI_CB_OVERFLOW, and
+counter errors set COMEDI_CB_ERROR, and comedi_handle_events() then calls
+->cancel() from the interrupt handler. That releases the channel and
+clears counter->mite_chan, but s->busy stays set until the owner has read
+the rest of the data and seen the end of the acquisition.
 
-	if (!nofua && curlun->nofua)
-		fsg_lun_fsync_sub(curlun);
+do_poll_ioctl() only looks at s->busy, so a COMEDI_POLL in that state
+ends in mite_sync_dma(NULL, s), which dereferences the channel.
 
-fsg_lun_fsync_sub() dereferences curlun->filp (vfs_fsync(filp)). Unlike
-every other store that touches the backing file -- fsg_store_ro() and
-fsg_store_cdrom() (down_read), fsg_store_file() (down_write) --
-fsg_store_nofua() holds no filesem while doing so.
+Test the channel like ni_pcidio_poll() and ni_sync_ai_dma() do. The
+pointer only changes under dev->mutex, which the ioctl holds, or in the
+interrupt handler under interrupt_lock, which is taken here.
 
-A concurrent close of the backing file runs under down_write(filesem) and
-does fput(curlun->filp) in fsg_lun_close() (fsg_store_file() with an empty
-path, the SCSI START_STOP eject in do_start_stop(), or forced_eject), so
-it can free the file while fsg_store_nofua() is dereferencing it:
-
-	BUG: KASAN: slab-use-after-free in vfs_fsync+0x20/0xe0
-	 vfs_fsync+0x20/0xe0
-	 fsg_lun_fsync_sub+0xa0/0xd0
-	 fsg_store_nofua+0x138/0x160
-	 configfs_write_iter+0x1a7/0x250
-	 vfs_write+0x5df/0x940
-	Allocated by task 3459:
-	 fsg_store_file+0x150/0x1f0
-	 configfs_write_iter+0x1a7/0x250
-	Freed by task 3459:
-	 __fput+0x456/0x6c0
-	 __fput_deferred+0x10d/0x330
-	 fsg_store_file+0x9e/0x1f0
-	 configfs_write_iter+0x1a7/0x250
-
-Hold filesem for read around the fsync in fsg_store_nofua() so the backing
-file cannot be closed underneath it. The lock is only needed when the
-fsync actually runs, so it is taken only in that branch.
-
-Reproduced on a mass_storage gadget over dummy_hcd by writing lun.N/nofua
-(1 then 0) from one task while another task rewrites and clears lun.N/file.
-
+Fixes: 894db1197347 ("Staging: Comedi: ni_600x: Added support for comedi_poll.")
 Cc: stable <stable@kernel.org>
-Signed-off-by: Yu Zhang <yuz08559@gmail.com>
-Acked-by: Alan Stern <stern@rowland.harvard.edu>
-Link: https://patch.msgid.link/20261020023050.87701-1-yuz08559@gmail.com
+Signed-off-by: Josef Bacik <josef@toxicpanda.com>
+Link: https://patch.msgid.link/20261027-llm-char-misc-comedi-v1-3-1899771ee15b@linuxfoundation.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/gadget/function/f_mass_storage.c |    8 ++++++--
- drivers/usb/gadget/function/storage_common.c |    7 +++++--
- drivers/usb/gadget/function/storage_common.h |    3 ++-
- 3 files changed, 13 insertions(+), 5 deletions(-)
+ drivers/comedi/drivers/ni_660x.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
---- a/drivers/usb/gadget/function/f_mass_storage.c
-+++ b/drivers/usb/gadget/function/f_mass_storage.c
-@@ -2667,8 +2667,9 @@ static ssize_t nofua_store(struct device
- 			   const char *buf, size_t count)
- {
- 	struct fsg_lun		*curlun = fsg_lun_from_dev(dev);
-+	struct rw_semaphore	*filesem = dev_get_drvdata(dev);
+--- a/drivers/comedi/drivers/ni_660x.c
++++ b/drivers/comedi/drivers/ni_660x.c
+@@ -459,7 +459,8 @@ static int ni_660x_input_poll(struct com
  
--	return fsg_store_nofua(curlun, buf, count);
-+	return fsg_store_nofua(curlun, filesem, buf, count);
+ 	/* lock to avoid race with comedi_poll */
+ 	spin_lock_irqsave(&devpriv->interrupt_lock, flags);
+-	mite_sync_dma(counter->mite_chan, s);
++	if (counter->mite_chan)
++		mite_sync_dma(counter->mite_chan, s);
+ 	spin_unlock_irqrestore(&devpriv->interrupt_lock, flags);
+ 	return comedi_buf_read_n_available(s);
  }
- 
- static ssize_t file_store(struct device *dev, struct device_attribute *attr,
-@@ -3251,7 +3252,10 @@ static ssize_t fsg_lun_opts_nofua_show(s
- static ssize_t fsg_lun_opts_nofua_store(struct config_item *item,
- 				       const char *page, size_t len)
- {
--	return fsg_store_nofua(to_fsg_lun_opts(item)->lun, page, len);
-+	struct fsg_lun_opts *opts = to_fsg_lun_opts(item);
-+	struct fsg_opts *fsg_opts = to_fsg_opts(opts->group.cg_item.ci_parent);
-+
-+	return fsg_store_nofua(opts->lun, &fsg_opts->common->filesem, page, len);
- }
- 
- CONFIGFS_ATTR(fsg_lun_opts_, nofua);
---- a/drivers/usb/gadget/function/storage_common.c
-+++ b/drivers/usb/gadget/function/storage_common.c
-@@ -414,7 +414,8 @@ ssize_t fsg_store_ro(struct fsg_lun *cur
- }
- EXPORT_SYMBOL_GPL(fsg_store_ro);
- 
--ssize_t fsg_store_nofua(struct fsg_lun *curlun, const char *buf, size_t count)
-+ssize_t fsg_store_nofua(struct fsg_lun *curlun, struct rw_semaphore *filesem,
-+			const char *buf, size_t count)
- {
- 	bool		nofua;
- 	int		ret;
-@@ -424,8 +425,10 @@ ssize_t fsg_store_nofua(struct fsg_lun *
- 		return ret;
- 
- 	/* Sync data when switching from async mode to sync */
--	if (!nofua && curlun->nofua)
-+	if (!nofua && curlun->nofua) {
-+		guard(rwsem_read)(filesem);
- 		fsg_lun_fsync_sub(curlun);
-+	}
- 
- 	curlun->nofua = nofua;
- 
---- a/drivers/usb/gadget/function/storage_common.h
-+++ b/drivers/usb/gadget/function/storage_common.h
-@@ -210,7 +210,8 @@ ssize_t fsg_show_cdrom(struct fsg_lun *c
- ssize_t fsg_show_removable(struct fsg_lun *curlun, char *buf);
- ssize_t fsg_store_ro(struct fsg_lun *curlun, struct rw_semaphore *filesem,
- 		     const char *buf, size_t count);
--ssize_t fsg_store_nofua(struct fsg_lun *curlun, const char *buf, size_t count);
-+ssize_t fsg_store_nofua(struct fsg_lun *curlun, struct rw_semaphore *filesem,
-+			const char *buf, size_t count);
- ssize_t fsg_store_file(struct fsg_lun *curlun, struct rw_semaphore *filesem,
- 		       const char *buf, size_t count);
- ssize_t fsg_store_cdrom(struct fsg_lun *curlun, struct rw_semaphore *filesem,
 
 
