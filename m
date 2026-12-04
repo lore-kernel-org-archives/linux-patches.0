@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386338;
-	b=o0C85L9fasz1RZed3SaHOf1agjbc7KRa1e33lPeXA93fE3TW5MEk4sitUkEfsbPehnlO
-	 MG7lwYLRkXL6kQZEIfCrFr4rK/UR7RcrO2E/Z++L3LslaDm2pRPbdWYotnkl4QHG98yAg
-	 AbI/VMeYo/rx7L6e9Sjyu6Au7LnbNf9jeAGNgtK7QvpmoaHUk/OGckJJLolab6/LrSzX0
-	 Sz5KelBQyyhiyXqjGwhkdGCY6yu1CmjM4ZXNME0UYWBR5R86mklI4eXm/r03ip8gtvlcK
-	 wHXquiv/AalhlDHBEv8Z3H7042S8/pcdQKUKHmu/NgCDasRarlfJXDFN00QpOyttS5A==
+	t=1796386341;
+	b=tVxuQcJVO2cScjJaszLY+wbQv1cRBiHupskjwbU261U+8qdcAgETNc7O7MxuH3edp8t6
+	 6+K+K1w98y546+bCNEH3wZ1GeRy8NthF6Ue1NKQLGm8Tj/hBKyNrTtJ2MmfiL5sZXmBeE
+	 FCwkJcPujGPq0tCxnwoje/jHADt3J5vkB6/fBmfkQWL4eUG2IImNUip6VA7f3LAkMvaMo
+	 e2g5Vh6aVGrTmBraY21YqnmIOkU1Zg+e8YHSQJQx7y9HziBf/O5Ws4cX8y6xjkPy+VV6L
+	 bBfR6AKquGk4kzUNlW3uYdRphAPfw6AK9T1a2iMeXfuj0xwy3w4tUVQde8TSkPFIS+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386338;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386341;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=QcO7jifmdXKcArbqXgtS4S7JHj0yWX8mAs7WlMoXVJA=;
-	b=TTCqS3z4Y6mCAwJ4/UC7yKN3jXNtMafZBcg0pcqFJBPpbiyJTa4xbUr4br032j2mUcex
-	 v0MZnzSxNuH97HCmhUpv6U88CNTwevUVtXxKf0RQDhMtdARdm506vNUZb7BaY4tK0F1mk
-	 /HlcT+1IyHuGQwMdFbLsN8CI3GUyEhSp/hPyugUSUaRvEn04bTVBYyrjI0qlH7AeR7p3Z
-	 5ObqiE5Y7xcW2idDmE67TFd42/f97bceCrW9mfYFJIPo30rBLvxymFWGvMiZyGYcK0iEV
-	 w0ExCynp0Na9IvFbFk2xVvI4brYzblTDLxywWiflhSFk6hTrdCyGFY7k07jVdXKFOkg==
+	bh=MTJVaI4HQ7VbIX455dPLTxtvjmH5Ee18vgC6tPT8OTo=;
+	b=sdyUxKauH10erR1dPDj730FlPh9dMiqJOT4M5KgSVNEfgvqYMJ/6SRhjbchbZj4AjD9G
+	 0KzXUXEJ+z9nh0GU06CTj1UI3ale27VkoMTV5ZrYYwK4k/qxk/UR4Qp8iCdEukAzLHtOK
+	 jnY8sYVW/DFmGc/88q5UbVxdFF/P9pPaEJs6KO/Iv8VXmRuAZpeLcI60u3I912c4PZRkg
+	 ZWY78LMZr9zYFEb7Y5/M9aeLUjqZ6C9B2rlxwLVOoFXdoXyVfrnr+1+//kw8WM8wKlyxA
+	 r5A5HJjZZkh8Ey2RtrZn8w3cHDhardhfGGqNflbsLcDYx1h0cC9LgSHyYkiDtjj6r5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rEg+0hQe;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UGV1GX03;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32E9C606A322;
-	Fri,  4 Dec 2026 12:12:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF9E6606A322;
+	Fri,  4 Dec 2026 12:12:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rEg+0hQe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A1301F000C2;
-	Fri,  4 Dec 2026 12:12:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UGV1GX03
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DADE81F000C2;
+	Fri,  4 Dec 2026 12:12:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386338;
-	bh=QcO7jifmdXKcArbqXgtS4S7JHj0yWX8mAs7WlMoXVJA=;
+	s=korg; t=1796386340;
+	bh=MTJVaI4HQ7VbIX455dPLTxtvjmH5Ee18vgC6tPT8OTo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=rEg+0hQeK344VufDBPfgZi2X1GkRsiTANu+1slaCxX2oVdTe5pqKOrF+TlK5/e8o6
-	 5785kMbIaVLp/S98GOc2wleqiAa2taW30a09hDPUtXmP3acM0iRPoLfjL8q6NYizI5
-	 mRT0WlxJxZ6rDvNWaiOH1LWbq87Bs9k93972gtaA=
+	b=UGV1GX03kfEVvR3OmBjO6UPffyyT9NcE9oNSgvIisRh09CIIdw6tVYEg5ErtVYWIk
+	 +RpbvrceuVzjqv7mZTLoGeFCAapnSIz6YkaJGN+hc3RQJMKKFOLacpI1wyZyNWPsoU
+	 iL4GdImphG39/VDnZt8fH0BOYncecDItMSrNpPwc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Gal Pressman <gal@nvidia.com>,
-	Jianbo Liu <jianbol@nvidia.com>,
+	Yevgeny Kliteynik <kliteyn@nvidia.com>,
+	Alex Vesker <valex@nvidia.com>,
 	Tariq Toukan <tariqt@nvidia.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0921/1167] net/mlx5e: Release FIB event work flows before dropping RTNL
-Date: Fri,  4 Dec 2026 19:05:48 +0900
-Message-ID: <20261204100726.187442265@linuxfoundation.org>
+Subject: [PATCH 6.6 0922/1167] net/mlx5: DR, Fix out-of-bounds write when sync to HW fails
+Date: Fri,  4 Dec 2026 19:05:49 +0900
+Message-ID: <20261204100726.214505420@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -70,62 +70,127 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Gal Pressman <gal@nvidia.com>
+From: Yevgeny Kliteynik <kliteyn@nvidia.com>
 
-[ Upstream commit bfccb4e44e4725270ccef366078d7b6063920ff3 ]
+[ Upstream commit 0e56ff4441eea333bfbfeff86ef39038f6e8c378 ]
 
-The FIB event work, neigh update work and the neigh stats work all use
-flow->tmp_list to hold the encap flows they work on, while RTNL is what
-keeps them from using it at the same time.
+mlx5dr_icm_free_chunk() moves a freed chunk to the "hot" chunks array by
+writing it to hot_chunks_arr and, once the accumulated hot memory
+crosses a threshold, triggers a sync to HW that flushes the array.  The
+array is large enough to hold the chunks of a single accumulation cycle,
+and relies on the sync path to flush it.
 
-mlx5e_tc_fib_event_work() drops RTNL before it is done with its list.
-A neigh work can then take the same flows while the FIB work is still
-walking them, and the two overwrite each other's list.
+However, if sync to HW fails, hot chunks array is not cleared, and every
+subsequent mlx5dr_icm_free_chunk will write past the end of
+hot_chunks_arr, resulting in an out-of-bounds write and kernel heap
+corruption.
 
-Release the flow list before dropping RTNL.
+A failed sync to HW also means it is no longer safe to recycle ICM: a
+chunk's memory may only be returned to the buddy allocator (and thus be
+reused) after a sync has confirmed that HW no longer references it.
 
-The issue was hit once in our regression testing (OVS connection
-tracking with the VXLAN endpoint on a VF, KASAN build):
-  BUG: KASAN: stack-out-of-bounds in mlx5e_flow_put+0x23/0x80 [mlx5_core]
-  Write of size 4 at addr ffff8881226d7b20 by task kworker/u40:1/20171
-  Workqueue: mlx5e mlx5e_tc_fib_event_work [mlx5_core]
-  Call Trace:
-   mlx5e_flow_put+0x23/0x80 [mlx5_core]
-   mlx5e_put_flow_list+0x82/0xe0 [mlx5_core]
-   mlx5e_tc_fib_event_work+0x704/0x1fb0 [mlx5_core]
-   process_one_work+0x8df/0x1660
+The issue was discovered by a fuzzer that repeatedly triggered sync
+failure, at which point the out-of-bounds write was reported by KASAN:
 
-The race was also reproduced with an msleep() inserted between
-rtnl_unlock() and mlx5e_put_flow_list() to widen the window, a VXLAN
-encap rule whose endpoint IP is on a VF, and route churn on the endpoint
-address.
+   KASAN log excerpt: BUG:
+     slab-out-of-bounds in mlx5dr_icm_free_chunk+0x4cd at call 2
+     (hot_chunks_num=3 > cap=2).
 
-Fixes: 8914add2c9e5 ("net/mlx5e: Handle FIB events to update tunnel endpoint device")
-Signed-off-by: Gal Pressman <gal@nvidia.com>
-Reviewed-by: Jianbo Liu <jianbol@nvidia.com>
+Fix this by putting the pool into an error state on the first failed
+sync to HW, reporting the failure once. The sync is not retried, and
+while the pool is in this state:
+
+- mlx5dr_icm_free_chunk() doesn't queue freed chunks; the segment is
+  left reserved and is reclaimed when the pool is destroyed.
+
+- mlx5dr_icm_alloc_chunk() doesn't serve new chunks.
+
+Fixes: 4519fc45beeb ("net/mlx5: DR, Keep track of hot ICM chunks in an array instead of list")
+Signed-off-by: Yevgeny Kliteynik <kliteyn@nvidia.com>
+Reviewed-by: Alex Vesker <valex@nvidia.com>
 Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
-Link: https://patch.msgid.link/20261118143653.1915247-1-tariqt@nvidia.com
+Link: https://patch.msgid.link/20261118173227.1957670-3-tariqt@nvidia.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/mellanox/mlx5/core/en/tc_tun_encap.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../mellanox/mlx5/core/steering/dr_icm_pool.c | 32 +++++++++++++++++--
+ 1 file changed, 29 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/tc_tun_encap.c b/drivers/net/ethernet/mellanox/mlx5/core/en/tc_tun_encap.c
-index c11092da2e7d8..0263837f410db 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en/tc_tun_encap.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en/tc_tun_encap.c
-@@ -1724,9 +1724,9 @@ static void mlx5e_tc_fib_event_work(struct work_struct *work)
- 		r->flags |= MLX5E_ROUTE_ENTRY_VALID;
- out:
- 	mutex_unlock(&esw->offloads.encap_tbl_lock);
-+	mlx5e_put_flow_list(priv, &flow_list);
- 	rtnl_unlock();
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/steering/dr_icm_pool.c b/drivers/net/ethernet/mellanox/mlx5/core/steering/dr_icm_pool.c
+index 0b5af9f3f605b..c0beedffba60f 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/steering/dr_icm_pool.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/steering/dr_icm_pool.c
+@@ -33,6 +33,11 @@ struct mlx5dr_icm_pool {
+ 	u64 hot_memory_size;
+ 	/* hot memory size threshold for triggering sync */
+ 	u64 th;
++	/* Set when a sync to HW fails - no new chunks are served, freed
++	 * chunks are no longer queued, and their ICM is not returned to
++	 * the buddy allocator.
++	 */
++	bool error_state;
+ };
  
--	mlx5e_put_flow_list(priv, &flow_list);
- 	mlx5e_route_put(priv, event_data->r);
- 	dev_put(event_data->ul_dev);
- 	kfree(event_data);
+ struct mlx5dr_icm_dm {
+@@ -369,7 +374,15 @@ static int dr_icm_pool_sync_all_buddy_pools(struct mlx5dr_icm_pool *pool)
+ 
+ 	err = mlx5dr_cmd_sync_steering(pool->dmn->mdev);
+ 	if (err) {
+-		mlx5dr_err(pool->dmn, "Failed to sync to HW (err: %d)\n", err);
++		/* The hot chunks could not be flushed. Put the pool in an
++		 * error state so that no further chunks are queued (which
++		 * would overflow hot_chunks_arr), and no new chunks are
++		 * served. The sync is not retried.
++		 */
++		mlx5dr_err(pool->dmn,
++			   "Failed to sync to HW (err: %d), disabling ICM pool\n",
++			   err);
++		pool->error_state = true;
+ 		return err;
+ 	}
+ 
+@@ -444,6 +457,10 @@ mlx5dr_icm_alloc_chunk(struct mlx5dr_icm_pool *pool,
+ 		return NULL;
+ 
+ 	mutex_lock(&pool->mutex);
++
++	if (pool->error_state)
++		goto out;
++
+ 	/* find mem, get back the relevant buddy pool and seg in that mem */
+ 	ret = dr_icm_handle_buddies_get_mem(pool, chunk_size, &buddy, &seg);
+ 	if (ret)
+@@ -476,6 +493,14 @@ void mlx5dr_icm_free_chunk(struct mlx5dr_icm_chunk *chunk)
+ 	/* move the chunk to the waiting chunks array, AKA "hot" memory */
+ 	mutex_lock(&pool->mutex);
+ 
++	/* If the pool is in an error state, the chunk must not be queued.
++	 * ICM memory is not returned to the buddy allocator - it is
++	 * reclaimed only when the pool is destroyed.
++	 * Just free the chunk's bookkeeping struct.
++	 */
++	if (pool->error_state)
++		goto out;
++
+ 	pool->hot_memory_size += mlx5dr_icm_pool_get_chunk_byte_size(chunk);
+ 
+ 	hot_chunk = &pool->hot_chunks_arr[pool->hot_chunks_num++];
+@@ -483,12 +508,13 @@ void mlx5dr_icm_free_chunk(struct mlx5dr_icm_chunk *chunk)
+ 	hot_chunk->seg = chunk->seg;
+ 	hot_chunk->size = chunk->size;
+ 
+-	kmem_cache_free(chunks_cache, chunk);
+-
+ 	/* Check if we have chunks that are waiting for sync-ste */
+ 	if (dr_icm_pool_is_sync_required(pool))
+ 		dr_icm_pool_sync_all_buddy_pools(pool);
+ 
++out:
++	kmem_cache_free(chunks_cache, chunk);
++
+ 	mutex_unlock(&pool->mutex);
+ }
+ 
 -- 
 2.53.0
 
