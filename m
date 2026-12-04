@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385416;
-	b=nPuo0BacfU+GpxMznOAlBiJqhsRRqURt2LZ9UcANlwi+xqANwFENUySBo2siAWd+phXl
-	 DSv5Ec5FmlMqInW7CVVgUFehZoBzGUC5n4/ze8rtdl4OvTahhRjvIYDIOU0JRz3++KIWv
-	 afrKOKfFzT7qRGoxv6DvWWyv49Ce0F8Ghi1ETP6przwgMGYR5S8F+29xlQlTLSkB29oz8
-	 ObOTrMuaklp07fMq7YuuVxR2NQPz03SRCAMDpLPzQZ042V8Pryl+6E3cyB/RaC6XsxZXe
-	 PQ2pn6AYldqJogfoCvypq53crYlNiTrHG63Jn0st5FXK2A43u2JO1YD6SoZm70m3h3A==
+	t=1796385419;
+	b=z031WV9567LSAM+SztJ2ZLeH+jGkXqMzMoq3s1LFIjhkDKghnR6xaM4CjegQM78v/T2R
+	 Gis9LRT/CQAcRZNmb0ppSfTqM6cTjqB+SvL+0O7JLVUkMOn4l1XkcFZqEw6mSZkABJpr0
+	 mRYjszHVX+uFDybmKgR9PpbU/jOBbHSmsWQwiPXeVEaE7oGBnNVgD+cgFMyzAUQx7gfKD
+	 H8WJNtJC2Zi4KCBro3/5wcAK+8chKSM3xuaIydqMp4+MC3ONv4uCIsygRaX5dcfUY8/re
+	 1YywdwPGpbdUxZE3JnGD1dp8GuObBXGaATlj8O/QctNBwfF6FGcAzOoMpilPYlfyU6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385416;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385419;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Ny3oi2ZXkfzuTXjPaD1mT4nBMla4R5KBeSRSBvNKYvs=;
-	b=LlRLDGQuaFCh5gazaht2sFmeBZu2GDT5kpcZvQV6NLpIJOfqVvPiqgRI6U6rHd8nGwMs
-	 ncIhsS4AdMhB8Np4ixlQhQQjmwrNz9jM6kW+YAFTcg9az/11DxjR2hckdZna5H/H3bzPv
-	 YoBJbM6yiDpXelPplGn9+MPntkK8Ku3w9qkhGsKTztSOJqdoHem1pY/O3/38RjNNyYmYT
-	 XSvhnfJtNMHllR1285jFkO0aCBAloo+t/vpM+cwkkBZSfjg9oL1oscl+iGzM1IsRGLLIw
-	 0P97Y+4UWqt6DBgc7QHyWqAspgDGUkxH7Lo2mfG8MdnLnJOEUzOu0gKLnYGIyuJnsvg==
+	bh=fRT/zyq6/6wgOfDT1oCzx7LKgvUnNZG0AcajeFRTwu0=;
+	b=rje2HfWdC1dNbzmmPilKNEdjaA0qM1zQUpSA30GZV5XVDxKCOTWvMgTBeoJIYfNNMvu6
+	 +JnN26MN6lL/pHH0Zy9T2pIUtTzrDWEw6VH1XyhNR1akFaXkWfbgFPWHE41cfKCHXl7sr
+	 wskmvNhqtQeZWIIox0ezTvQV3ts+81sgdjth414ZUc88Pqm8I0HLopq3N8UUGZyR0+Gbn
+	 TJ9WV5eHQpZhIaihW973CHARhel4h7XwFu7bynJJYPRShpHjaXxCF+IUhyYXC0mZfKtKl
+	 CsV4n88v3kB5sm0dWkxv1ly6vtvBcu+xzM62WhjDH9UWzxEpiOPrgmA7z4i5H/nHVAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FcjiuPje;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qyEFmnrf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56438606A322;
-	Fri,  4 Dec 2026 11:56:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8C1D606A322;
+	Fri,  4 Dec 2026 11:56:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FcjiuPje
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61DD01F00897;
-	Fri,  4 Dec 2026 11:56:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qyEFmnrf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 05D571F00897;
+	Fri,  4 Dec 2026 11:56:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385415;
-	bh=Ny3oi2ZXkfzuTXjPaD1mT4nBMla4R5KBeSRSBvNKYvs=;
+	s=korg; t=1796385418;
+	bh=fRT/zyq6/6wgOfDT1oCzx7LKgvUnNZG0AcajeFRTwu0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FcjiuPje75JnuVcYMuGXZQGJa7YYqxLxnuH7M/sU7Sb/WvBQL5aCXw21AFRN7T/7w
-	 KtXDAPLd7q2v09RCD4uILmAtLOZcG9IYi+qeZoyFEgOR09QV/H0C4PEotmRT+wO9v4
-	 jVm4MZEwHcCKwAJiOdKobw1SnK5i4+ifZaxVSqZI=
+	b=qyEFmnrfpw4E0Ota4xbb5x+bP/SpNgeqY6FD12GPhZxfcJkzph4GYhwP8GjyDgtWQ
+	 1yEZTIzBb7BVascy6pAHu6BRKGLAVlvzzY4wuzldYZ0INpF6wFAVIR87+t4np/2pUe
+	 pLMB3B41iwnmMcvKawEgR+xgRP1L/RNOSD7vEJ4Y=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Dragos Tatulea <dtatulea@nvidia.com>,
-	Tariq Toukan <tariqt@nvidia.com>,
-	Jiabin Deng <dengjiabin2023@gmail.com>,
-	Jakub Kicinski <kuba@kernel.org>
-Subject: [PATCH 6.6 0507/1167] net/mlx5e: SHAMPO, Disable end padding when relaxed ordering is supported
-Date: Fri,  4 Dec 2026 18:58:54 +0900
-Message-ID: <20261204100715.270294148@linuxfoundation.org>
+	Kyle Zeng <kylebot@openai.com>,
+	Jan Kara <jack@suse.cz>,
+	"Christian Brauner (Amutable)" <brauner@kernel.org>
+Subject: [PATCH 6.6 0498/1167] aio: dont let exit_aio() return before complete() is done
+Date: Fri,  4 Dec 2026 18:58:45 +0900
+Message-ID: <20261204100715.037820084@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,56 +68,65 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jiabin Deng <dengjiabin2023@gmail.com>
+From: Christian Brauner <brauner@kernel.org>
 
-commit 68c183619f24982a635930697bf8e148f2d78f71 upstream.
+commit ac4b449b39e605123c12ea10042cafc9b6f39603 upstream.
 
-When SHAMPO and relaxed ordering writes are enabled, aligned RQ end
-padding can corrupt received TCP data. Due to reordering, alignment
-padding written at the end of one packet can overwrite data from the
-next packet.
+exit_aio() kills all contexts in one go and waits for them with a
+single on-stack struct ctx_rq_wait. The count starts at table->nr, each
+killed context drops one count in free_ioctx_reqs() and exit_aio()
+subtracts the empty slots afterwards. Whoever drops the last count
+either calls complete() or, if it is exit_aio(), skips the wait.
 
-The current RQ end padding selection avoids alignment padding for LRO,
-but not for SHAMPO. Extend the condition to SHAMPO to prevent this
-corruption.
+With a full table skipped is zero and atomic_sub_and_test(0, ...) only
+tells us whether the count already hit zero. free_ioctx_reqs() runs from
+the percpu_ref RCU callback, so if exit_aio() is off the CPU long enough
+the last callback can have done its atomic_dec_and_test() but not yet
+called complete():
 
-The issue was observed in a two-host test using a BlueField-3 NIC and
-an NVIDIA H20 GPU. In the original test with MTU 1500, 354 of 400
-transfers contained corrupted data before the fix. After applying this
-change, all 400 transfers across eight message sizes from 32 KiB to
-4 MiB, with 50 transfers per size, completed successfully, with no
-incorrect bytes or corrupted intervals.
+    free_ioctx_reqs()                    exit_aio()
+    atomic_dec_and_test() // 1 -> 0
+                                         atomic_sub_and_test(0) // true
+                                         kfree(table)
+                                         return
+    complete(&wait.comp)
 
-Fixes: e5ca8fb08ab2 ("net/mlx5e: Add control path for SHAMPO feature")
-Closes: https://lore.kernel.org/r/CAFxp=AY2cVRQrZvB9WNnigbsobuw11NMG-cagHx0_V+ur2ToFw@mail.gmail.com
-Link: https://lore.kernel.org/r/atZKOtjrb9HKSNHF@dtatulea-c5.nvidia.com
-Suggested-by: Dragos Tatulea <dtatulea@nvidia.com>
-Reviewed-by: Dragos Tatulea <dtatulea@nvidia.com>
-Reviewed-by: Tariq Toukan <tariqt@nvidia.com>
+complete() then locks and writes a completion on a stack frame that is
+gone. So hold an extra count for exit_aio() itself. Then the last count
+is always dropped by exit_aio() after it waited, or by a callback while
+exit_aio() waits for it. An unprivileged user gets there with four
+io_setup() calls and an exit without io_destroy().
+
+Reported-by: Kyle Zeng <kylebot@openai.com>
+Fixes: dc48e56d7616 ("aio: fix serial draining in exit_aio()")
 Cc: stable@vger.kernel.org
-Signed-off-by: Jiabin Deng <dengjiabin2023@gmail.com>
-Link: https://patch.msgid.link/20261110035723.26587-1-dengjiabin2023@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Link: https://patch.msgid.link/20261030-work-aio-exit_aio-v1-1-83942022a4c4@kernel.org
+Reviewed-by: Jan Kara <jack@suse.cz>
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/net/ethernet/mellanox/mlx5/core/en/params.c |    5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ fs/aio.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
---- a/drivers/net/ethernet/mellanox/mlx5/core/en/params.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en/params.c
-@@ -941,10 +941,11 @@ static void mlx5e_build_rx_cq_param(stru
+--- a/fs/aio.c
++++ b/fs/aio.c
+@@ -917,7 +917,7 @@ void exit_aio(struct mm_struct *mm)
+ 	if (!table)
+ 		return;
  
- static u8 rq_end_pad_mode(struct mlx5_core_dev *mdev, struct mlx5e_params *params)
- {
--	bool lro_en = params->packet_merge.type == MLX5E_PACKET_MERGE_LRO;
-+	bool no_pad = params->packet_merge.type == MLX5E_PACKET_MERGE_LRO ||
-+		      params->packet_merge.type == MLX5E_PACKET_MERGE_SHAMPO;
- 	bool ro = MLX5_CAP_GEN(mdev, relaxed_ordering_write);
+-	atomic_set(&wait.count, table->nr);
++	atomic_set(&wait.count, table->nr + 1);
+ 	init_completion(&wait.comp);
  
--	return ro && lro_en ?
-+	return ro && no_pad ?
- 		MLX5_WQ_END_PAD_MODE_NONE : MLX5_WQ_END_PAD_MODE_ALIGN;
- }
+ 	skipped = 0;
+@@ -941,7 +941,7 @@ void exit_aio(struct mm_struct *mm)
+ 		kill_ioctx(mm, ctx, &wait);
+ 	}
  
+-	if (!atomic_sub_and_test(skipped, &wait.count)) {
++	if (!atomic_sub_and_test(skipped + 1, &wait.count)) {
+ 		/* Wait until all IO for the context are done. */
+ 		wait_for_completion(&wait.comp);
+ 	}
 
 
