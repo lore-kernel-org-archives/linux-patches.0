@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388967;
-	b=tqq5KQH5QkSkHQvbzVq2cqI/tc5LQWN++rN+WfR2MD6rN41qK9rajVRLwNNmIvJgRqPu
-	 kYkAdXlEQzYXK/yrLv529HMUnAGRTbmAaRVAFF4Dh7hvL30jjkkFitltxQ286SsGwGs1G
-	 Pbis7KzTWyfQWE5WCVnKS4vX/HD3cNCOrdOnrdpzVdDbp1JM0cw+oHaj0JBfzoaVNy8dv
-	 USFhSaacxV2O7Kvy4gYrU9C6yygKCziuIuRiZzOvGU7huiH31brO5bCTAD939UGTWHpSb
-	 EKbal/nRPH/3P1Z9OPqUnN5tdEnrtkyWocx4OpDlw/Tzy/v/gFr8DsO4jbCt2lXjqXQ==
+	t=1796388970;
+	b=UgcmPrONP6j3rivycsPFkzyLttmznIM6GpKhgN5xX1JWTE9XSfMi690be8ivg1OZaqOj
+	 171yy+yQnokwmG6Sao73q0NackmSb+qWajx6Ocw6HqJ6hFaTVM47KRQctaDZpVwW2L0ha
+	 hgZBhyxeW4diSNReMTSgeQFGJtuQ/9tmSsiSalp22hespNvstjqC0d+UC8BnHoHBVsQyh
+	 O26VUy1E+9OSqBCqOfM708nIJMpTcmoBgsZqq4lGKgDmlzHWy32usFldHP5A3Ry7tWhPF
+	 0oOrJ2JjDPvUNbChWXzAoT+x0s7xkX8Oo4sehRcaFGQ6Pz7gEcEI4c1lUXXoscSNFQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388967;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388970;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=gSq4DvxFyWIEwc1OKakPwD3twJujzSiXBDaMibbNuP8=;
-	b=1DCFFiTj7DkYjjznZX+usRjWt+aBtXtbF52lLmmnRZ/sm83Pj+N7HO6YKYL/7JeGfHU7
-	 Rqzr5QFRth9ae7sVUrphRnsodGpcHJASTVlSbDGSVKfw1CtCjAlKzRv7WoDCKIiAAWakH
-	 hYhYOoclt6dmBPq2pZT3PXwPwvu2Vk6aHevjc34n69Qxom68baCiALlPaQ9QbReoQRNjC
-	 3gevTWPMLOwqAFPw63eAKOuFTn/jqE+Lpa5qgkxxKhDy/cQd7pPBW4VwstShvU15edcHa
-	 nLodJ3L6Etwp3v+l/3Dt/55mDnCwQmiaay0QARYkNJFwCRhwCbptdySJRimEe0cZvrA==
+	bh=fPRqDwDGBASqeFu/yinhNgLot87owHoFTfSQJ4hZ0Eo=;
+	b=NrPBebVYhwqAbMVICpe+vlk1EQDpUaeJtaZ2nyLkQmrY/dcGU/iJoiweevhFtYSLrmRU
+	 S8iHc8KsxlMUPLwm6835DnPGcxthQzR7DKOHsA1ND4eGbB3C5E9qk2mDzB7nRDCZqIjPC
+	 i8Q9etdKP9/7xZKVn+E6dnzA7TPguyTMBBiwthENkRFVXkGSDFKLq2Us5YxWi9xTQi29H
+	 DfxJERIf2J3L3128zP76dyuWmhUDS2anoHQ2+R8a+8+mdAub/E3ODt8VTPOa25Yw5f0CB
+	 6sIY5mNvvqeC1lO0eFzoYr9P5NdqkmpBADCfW2bJw91A2AQsuADnHQN+da90F6lVuFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Hynhxdgm;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=edwj3TTT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A59E606A32C;
-	Fri,  4 Dec 2026 12:56:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 628A8606A332;
+	Fri,  4 Dec 2026 12:56:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Hynhxdgm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59EB01F00897;
-	Fri,  4 Dec 2026 12:56:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=edwj3TTT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12D4A1F00A02;
+	Fri,  4 Dec 2026 12:56:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388966;
-	bh=gSq4DvxFyWIEwc1OKakPwD3twJujzSiXBDaMibbNuP8=;
+	s=korg; t=1796388969;
+	bh=fPRqDwDGBASqeFu/yinhNgLot87owHoFTfSQJ4hZ0Eo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Hynhxdgm2XKPhNdy9o2EKLUUg2vmVGlHmuIXIqc6J2BYOnxr98jqL1iSNsalUGblq
-	 EQxl2A0YH0jrlFdTRNwjoq0VSV7Vd5NFcEOoiBXZWV6HpoETB7Aea47lPEw64J1niq
-	 yCDNsNEnnsA2WaJQa7EikgrGdRU59DhkvR0inNpQ=
+	b=edwj3TTTVZKuR1CYt0xJy9tKBmNGW30h62g4EBWJMPO1UFx7+0AjVEBWm2Gw9s9wk
+	 b0WHkWt6bg2o8gQoqne83vo9kbHKO3kDVmL+4fyKd2W5cNVR53Mm3UUmL5KdQzXZxF
+	 qYcO3sr9D6+E05t8d9VT3HV8jZXYPJ7XnoWYO67s=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	SeungUk Nam <tmddnr49449@gmail.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Vinod Koul <vkoul@kernel.org>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0818/1059] dmaengine: idxd: Free the minor number when cdev setup fails
-Date: Fri,  4 Dec 2026 19:05:49 +0900
-Message-ID: <20261204100705.216668039@linuxfoundation.org>
+Subject: [PATCH 6.1 0801/1059] Bluetooth: hci_core: Dont fail removing a monitor unknown to the controller
+Date: Fri,  4 Dec 2026 19:05:32 +0900
+Message-ID: <20261204100704.777103162@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,42 +68,44 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: SeungUk Nam <tmddnr49449@gmail.com>
+From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 
-[ Upstream commit 56cbd7f69ce6037738410a5c50efb7cacf52b0ae ]
+[ Upstream commit 8d3e5e6fe6d0be5634b28788abf5685d571b13a4 ]
 
-idxd_wq_add_cdev() allocates a minor number from cdev_ctx->minor_ida for
-the new struct idxd_cdev. When dev_set_name() or cdev_device_add()
-fails, the error path calls put_device(), and the release callback
-idxd_cdev_dev_release() only frees idxd_cdev, so the minor number is
-never returned to the ida. Leaked numbers accumulate across bind/unbind
-cycles, up to MINORMASK, for as long as the module stays loaded.
+hci_remove_adv_monitor() frees the monitor when the controller has no
+matching handle for it but still returned -ENOENT, so callers took it for
+a failure of a monitor that is gone, and hci_remove_all_adv_monitor()
+stopped at the first one leaving the others behind. Return success since
+the monitor was removed.
 
-Free the minor number before put_device() drops the last reference on
-that path.
+Found by the sashiko.dev review of the previous revision of this series.
 
-Fixes: c311f5e92484 ("dmaengine: idxd: Fix freeing the allocated ida too late")
-Signed-off-by: SeungUk Nam <tmddnr49449@gmail.com>
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Link: https://patch.msgid.link/20260910074832.15729-1-tmddnr49449@gmail.com
-Signed-off-by: Vinod Koul <vkoul@kernel.org>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Link: https://sashiko.dev/#/patchset/20261117185737.3758255-1-luiz.dentz%40gmail.com
+Fixes: 7cf5c2978f23 ("Bluetooth: hci_sync: Refactor remove Adv Monitor")
+Assisted-by: OpenCode:claude-fable-5.2
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/dma/idxd/cdev.c | 1 +
- 1 file changed, 1 insertion(+)
+ net/bluetooth/hci_core.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/dma/idxd/cdev.c b/drivers/dma/idxd/cdev.c
-index 622cc47c6a182..92f8a2d179847 100644
---- a/drivers/dma/idxd/cdev.c
-+++ b/drivers/dma/idxd/cdev.c
-@@ -399,6 +399,7 @@ int idxd_wq_add_cdev(struct idxd_wq *wq)
- 	return 0;
+diff --git a/net/bluetooth/hci_core.c b/net/bluetooth/hci_core.c
+index d4d271db1eacd..0e7b06c9045fa 100644
+--- a/net/bluetooth/hci_core.c
++++ b/net/bluetooth/hci_core.c
+@@ -1998,7 +1998,10 @@ static int hci_remove_adv_monitor(struct hci_dev *hdev,
+ 	hci_free_adv_monitor(hdev, monitor);
+ 	hci_dev_unlock(hdev);
  
-  err:
-+	ida_free(&cdev_ctx->minor_ida, minor);
- 	put_device(dev);
- 	wq->idxd_cdev = NULL;
- 	return rc;
+-	return status;
++	/* The monitor is gone, not having been known by the controller is not
++	 * an error for the caller.
++	 */
++	return status == -ENOENT ? 0 : status;
+ }
+ 
+ /* This function requires the caller holds hci_req_sync_lock */
 -- 
 2.53.0
 
