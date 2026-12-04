@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383710;
-	b=CaS7YlfZg8hIo+raugrNB/DOkp/P476uFbSgu/7oA2z28GA3xnlHRyvaYqCehdh/93ML
-	 FLnKnfa7FYQvFEq9/xoDytY4nZU+YkJnDMGD8f9ysZcGfQelCF4/G+YZbwDEUql/p3Hju
-	 VYgUa0Z077MqpMK6t3ZjoEPy191BlWFylJaAbP7zChbU2pGepS05IsR1HNMH9ntTycIfB
-	 +ThyxSO4EfOoY9pBD9BW+xUxzuOPpzlhek771nD+hDlLITCmCYMkfOyM54mQSdSBmTDSh
-	 Bv+kxBctbahDFClSxa+dG5FFBnW3NEv9PldNw2b+b7Il//0ApOwGGRjK9cTiDiDTWRQ==
+	t=1796383712;
+	b=Slrk30jejjGpiqD8OVSKSQxxKVHsBkGml7kXSO1+QqCqh7D2MRaO07vyquegXVza6zhh
+	 ijBKCr/+sg516q2qQYr8+mqRfbFGJZSx+DyVJcY2B44OaHU9wT6ZFivHgcp1A8NLOD6PJ
+	 KKK7oKjGFqG4sriT0hYdrhubA2Jl43inDHmjx5sd/727dmQPGHvW8xbGer/C3oAHajhZI
+	 xeHV6B+IwOswet1MNhZBqdaqmMbzt6zlUnHBlo5Nk4x21Z7nJOpoxVwjHjJ3QHYoP2VOL
+	 PWgPqfdrOZo0l9t8fA3wetKW9nNeRZ4fUbkBD6sD9Lgkd/4N0yOlJ3dA5Gn0rwBUaNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383710;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383712;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=86zf2rG3XCCzAc/Mqepx2DhlKxQgBwpo4MwbKCyVUPc=;
-	b=uyEFtaqgbsqMxshQvccIRx7Gcm+4voqj2IVIrTCZ4NbtUk9tSb1IawBBR0LjL7bLi2/Q
-	 OAF6o1vYjSbxA9wYISSAXAWW6HJnXteErW3YvIQTx3Aue4hsOtXACL7FlkqsqOrmqZ6Be
-	 NZiNJWsDzP6fX6fRCvijp1Pr1zpUubfCHPoJL5+K8VJVZoCLUfCu78fFdVAX2OYB5Tplt
-	 T5eAzrwkQBpzXLC74Q75D/XSdUzeLP65K1iXH/uQIJCD84CzP05r79EdwZSnh+IrXuqEx
-	 d3lhczUM23SMeh0OyN8/mUmn6YhmsuE/vmbQgOvvBflGairTwZGW5dqcC1GszQaO74g==
+	bh=+kZ7FS9l94ANRmrqVsFECpLvGzNc4eJ4kuG//cslByA=;
+	b=cGGCPy+rYuLkSSipQzmTfIgr8gwyLMNpx1QQU3xUmij5aSTQpt/A8FNDHjIgC/rkT7lT
+	 qAWgwk84l/68nIn6ROD54EvZ0IYGPN/TvIVC89DI01DyQNx83hiqJx0BmxXV+JSWkYLhI
+	 +RRWzd8kUPI1BbHyBOo7gfv9//e9i9YFLiQJLXHZ6FdKpFfTsBC86Ny9d7jG3BNJay7D5
+	 OKdHp7Elt0Rh3iSunlema9B9GGt/5ZvUfnz5NcSB+st+wWZHQ9PP2ipE6PPhqcrR8pzXg
+	 2Zs14Ew2NAXcW/R6PhM7J6xmn5yVsciX+lQ9h58JBg1WuqLoebElLUCidbY1Umg/7eg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Dynmbm7d;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BvfrQHXX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C5B8606A322;
-	Fri,  4 Dec 2026 11:28:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1786606A685;
+	Fri,  4 Dec 2026 11:28:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Dynmbm7d
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DAF0B1F000C2;
-	Fri,  4 Dec 2026 11:28:28 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BvfrQHXX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C455B1F000CE;
+	Fri,  4 Dec 2026 11:28:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383709;
-	bh=86zf2rG3XCCzAc/Mqepx2DhlKxQgBwpo4MwbKCyVUPc=;
+	s=korg; t=1796383712;
+	bh=+kZ7FS9l94ANRmrqVsFECpLvGzNc4eJ4kuG//cslByA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Dynmbm7dBiz9ZXrlsmzOJWnAwDEk5+dWo0sfd7lqQEsx/Jh9AUhFFLN6iCzpb07Tx
-	 mtQJAmtQV0mv6zWFesalniPiVfaDlhxk5IdY79kF/znLtACmeEtvlwO2Mjq2sP/jNv
-	 oY0leXCtS0xXikxlo/KFWd1IO2fR1KNK/C+thXBY=
+	b=BvfrQHXX4cPdep2N6qmAnmoj8l+XrxkCQRwd31Y7GisoCrgn3dCz8e//xA02wJa64
+	 82BeEvtM7dpYBliktfeaD/XRnuEpEFls7EuwjEcWg4ockrGOCC9DomlstcGOR+yq1o
+	 FxtYYIqoWtkRE2X2vCSzh/atPRtTSd1Ps6n+NmjI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Iago Toral Quiroga <itoral@igalia.com>,
 	=?UTF-8?q?Ma=C3=ADra=20Canal?= <mcanal@igalia.com>
-Subject: [PATCH 6.12 339/555] drm/vc4: Hold a runtime PM reference while allocating the binner BO
-Date: Fri,  4 Dec 2026 19:06:22 +0900
-Message-ID: <20261204100622.878206374@linuxfoundation.org>
+Subject: [PATCH 6.12 340/555] drm/vc4: Check for a validated shader before reading its thread mode
+Date: Fri,  4 Dec 2026 19:06:23 +0900
+Message-ID: <20261204100622.942132108@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -70,54 +70,57 @@ Content-Transfer-Encoding: 8bit
 
 From: Maíra Canal <mcanal@igalia.com>
 
-commit a7d7a25b566635ac1ee6af1c3ef06484cf752c3f upstream.
+commit 15da41dff1f66a389d238db60a1c19fa83582d07 upstream.
 
-bin_bo_alloc() arms the out-of-memory interrupt once it has allocated the
-binner BO, and accessing a V3D register requires the block to be powered.
-vc4_submit_cl_ioctl() already holds a runtime PM reference by the time it
-reaches vc4_get_bcl(), but vc4_create_bo_ioctl() reaches vc4_grab_bin_bo()
-without one, so the write can land on a suspended device.
+validate_gl_shader_rec() reads the thread mode from the validated_shader
+of the FS, VS and CS BOs before checking it for NULL. A shader record
+pointing at a BO not created by DRM_IOCTL_VC4_CREATE_SHADER_BO has no
+validated_shader, so userspace can trigger a NULL pointer dereference.
 
-Take the reference in vc4_v3d_bin_bo_get(), which covers both callers, and
-take it before bin_bo_lock so that runtime PM is never waited for with the
-mutex held.
+Check that every shader BO has a validated shader before using it.
 
 Cc: stable@vger.kernel.org
-Fixes: 35c8b4b2c0fe ("drm/vc4: Allocate binner bo when starting to use the V3D")
+Fixes: c778cc5df944 ("drm/vc4: Add fragment shader threading support")
 Reviewed-by: Iago Toral Quiroga <itoral@igalia.com>
-Link: https://patch.msgid.link/20261111-vc4-irq-cleanup-v2-1-aa757bb742f2@igalia.com
+Link: https://patch.msgid.link/20261118-vc4-icache-workaround-v1-2-5b8adc2c84fe@igalia.com
 Signed-off-by: Maíra Canal <mcanal@igalia.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/vc4/vc4_v3d.c |    7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/vc4/vc4_validate.c |   10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
---- a/drivers/gpu/drm/vc4/vc4_v3d.c
-+++ b/drivers/gpu/drm/vc4/vc4_v3d.c
-@@ -320,11 +320,15 @@ static int bin_bo_alloc(struct vc4_dev *
- 
- int vc4_v3d_bin_bo_get(struct vc4_dev *vc4, bool *used)
- {
--	int ret = 0;
-+	int ret;
- 
- 	if (WARN_ON_ONCE(vc4->gen > VC4_GEN_4))
- 		return -ENODEV;
- 
-+	ret = vc4_v3d_pm_get(vc4);
-+	if (ret)
-+		return ret;
+--- a/drivers/gpu/drm/vc4/vc4_validate.c
++++ b/drivers/gpu/drm/vc4/vc4_validate.c
+@@ -830,6 +830,9 @@ validate_gl_shader_rec(struct drm_device
+ 		bo[i] = to_drm_gem_dma_obj(exec->bo[src_handles[i]]);
+ 		if (!bo[i])
+ 			return -EINVAL;
 +
- 	mutex_lock(&vc4->bin_bo_lock);
++		if (!to_vc4_bo(&bo[i]->base)->validated_shader)
++			return -EINVAL;
+ 	}
+ 	for (i = shader_reloc_count; i < nr_relocs; i++) {
+ 		bo[i] = vc4_use_bo(exec, src_handles[i]);
+@@ -850,7 +853,8 @@ validate_gl_shader_rec(struct drm_device
+ 	}
  
- 	if (used && *used)
-@@ -340,6 +344,7 @@ int vc4_v3d_bin_bo_get(struct vc4_dev *v
+ 	for (i = 0; i < shader_reloc_count; i++) {
+-		struct vc4_validated_shader_info *validated_shader;
++		struct vc4_validated_shader_info *validated_shader =
++			to_vc4_bo(&bo[i]->base)->validated_shader;
+ 		uint32_t o = shader_reloc_offsets[i];
+ 		uint32_t src_offset = *(uint32_t *)(pkt_u + o);
+ 		uint32_t *texture_handles_u;
+@@ -865,10 +869,6 @@ validate_gl_shader_rec(struct drm_device
+ 			return -EINVAL;
+ 		}
  
- complete:
- 	mutex_unlock(&vc4->bin_bo_lock);
-+	vc4_v3d_pm_put(vc4);
- 
- 	return ret;
- }
+-		validated_shader = to_vc4_bo(&bo[i]->base)->validated_shader;
+-		if (!validated_shader)
+-			return -EINVAL;
+-
+ 		if (validated_shader->uniforms_src_size >
+ 		    exec->uniforms_size) {
+ 			DRM_DEBUG("Uniforms src buffer overflow\n");
 
 
