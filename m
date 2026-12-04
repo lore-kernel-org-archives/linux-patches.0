@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379420;
-	b=vWrgYD+txOgdlBOwY1tGMAezuU80z7pk5zhRh0iOh9uHyXSRNrtRZZg92s2gkOnZZ4TW
-	 SiWDSfdlQuI2EcsbDmFLvfNlgNm8CuVKVne1hdjCYbOZrWYNgeNCCRIA6Vb0xM3GO/U+T
-	 o3OXUKZlKMRtR/wDRUDS9xQMf/USPHPQnqccvkEgqA2wk7tavCTJKKidnBmNrT7gpnw9Q
-	 cYORo9Ib8wR96QUG+kj53SuJ5FXenCZGtVudU82220jVjwjMVHXHWOIR+1dWAPKhJYgj9
-	 R2C9raxhWzaRqO7Nieap6WzUAaB+ovJTDwOxAwSfr4DGFZAZhULmvY9NP1WQhT459ww==
+	t=1796379423;
+	b=bPgcjrabO1jGE2zOJrpiyodUTFqTcyk2pMXLo5E+TKbupJgSQr2bqZRZ9R7R8e65rvy5
+	 8okGObdc/LSzUu9NLru0eMz60zi6eqRDDpysOshcuNF669paLlNKuN9zzyqPvAWAs+olg
+	 g5qh3K7mn7mefuFRcpEMpSt4ydyNjYQD8PQEbIiA6uOt8U18bkFU7kDNo6mQMKTcRd6in
+	 sO5HETDgm2fFW/2cFKs9YBRhBOcWYaT4N/eHUrhtxDIQxCX/4/dje5QXILtRgBHkCWFTJ
+	 ExxfdkfvtlHl8rrabkRce0dbfy/SgneGKJl+LPpX0sXG+rbcBZxD4cCrx7Uh8EL4FlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379420;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379423;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=LlrzljX55pi27FT+JlBWmuUJj++ZAwtXO0vVkG9Ll+Q=;
-	b=az+QQ814xij0iUFeX78XW6HWabDdf4JybCNtbk9LUZVBxotb9DD4PAKxxvEnwRZcFJMI
-	 W2iwezN/D/OkDRbFYIs65sgq0x3VAe+D8QKRByasbjH4aprwngTxONEEDQi96SZvB3Qwe
-	 1CqXdIScyjEISV4klcYMi7HzmCAjWzhjIcXRbAt++D8wAN3oF8NrXbofcd5eUmW+6mHzA
-	 lrSxZJ7ZOHvQqUGyGAdsg3tZUPhiWhZnZNPfO6ncSX4ZiGHY0xWXgfQzSvHvM5jZAQcvX
-	 a7ALL/zbNGch7x4hK3dHdVBHQaiLa5ONwKeVDiUhdZ18FPhN+Ptv9WRT0TVg+ReSbyQ==
+	bh=N9J0Fkb0SgUhzY9RbkdZRW3T+kG/FovlC5NDBTDKgrs=;
+	b=cix8gHgHCSXeNY1pSPPvg2BpdZ2NIzefItgKVlJ6zOhEudxqOPc5DP0VsBPJwsYFxR1i
+	 tFEaI79OJYtdHqIDkT8AoCKFpLnxF2CiqG4P6kMBlA1qsvXFQvqzBVNheRm7r9b8bupma
+	 fPqR5SWvPjlHJGNlsxrPjE7fBbkEpf+LyJuSMXRz+diJ2EI61B31u7iNUT4dcN3Scp388
+	 5EDU++2FeS/2wcJR6HDT2x1A+QF8h71U31zcj9Y/Wobw9Gm2qPiCv4aQUaivi/BrWph37
+	 EEvMPZiOYdv2WqYgE5vfdpCrpUJGXBGo6lEqoctxglJMMZAzJ2Iqq5BMoyidWqb9vtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=I2badP6d;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kjNJnl86;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4117606A322;
-	Fri,  4 Dec 2026 10:17:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AC71606A322;
+	Fri,  4 Dec 2026 10:17:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=I2badP6d
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2DB3F1F000CE;
-	Fri,  4 Dec 2026 10:17:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kjNJnl86
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8165F1F000C2;
+	Fri,  4 Dec 2026 10:17:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379420;
-	bh=LlrzljX55pi27FT+JlBWmuUJj++ZAwtXO0vVkG9Ll+Q=;
+	s=korg; t=1796379423;
+	bh=N9J0Fkb0SgUhzY9RbkdZRW3T+kG/FovlC5NDBTDKgrs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=I2badP6diVxQnG22QK7iaAYvkMFCebLRHdBHdNMMpeMjZkjj4p82yjcUtsio33/tW
-	 tV2HruqOHG+clKTzUsIce7NiCpiLSQjSRXO+nCcIQfTBa+cUgbIch687MWsgY39WK8
-	 BRoO4Ff3oSdMTxr1M7sqgCMLEnjsBSaTYrWuh0+s=
+	b=kjNJnl86WTVMqjhIZ9kKK4DZh7YSNQSfU/Zcs3J6EU3qoCTndeanDnPt7R75K/69b
+	 yUlRn1bqX/LDGTl10Mf8C/r4GmYtIJaz7tKFg3Xj4TIeZ3FCTNGTxm206P25qBmxdI
+	 VmFqBCyoBXfcs+3gKKGnVd5LlN2OeHJDCefWwsVI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Breno Leitao <leitao@debian.org>,
-	Tariq Toukan <tariqt@nvidia.com>,
+	Hyunwoo Kim <imv4bel@gmail.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 009/555] net/mlx5e: Fix queue stats access to queues without stats
-Date: Fri,  4 Dec 2026 19:00:52 +0900
-Message-ID: <20261204100604.276353707@linuxfoundation.org>
+Subject: [PATCH 6.12 010/555] tcp: do not coalesce segments after FIN
+Date: Fri,  4 Dec 2026 19:00:53 +0900
+Message-ID: <20261204100604.313621014@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -69,73 +70,134 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Breno Leitao <leitao@debian.org>
+From: Hyunwoo Kim <imv4bel@gmail.com>
 
-[ Upstream commit 9a24799e219b1699bb1c144248c8c500b9504db5 ]
+[ Upstream commit 1c46780dec48893b8c25fd5e33a3127e8dc39dd4 ]
 
-I am seeing the following mlx5e crash in the Meta fleet:
+A FIN consumes a sequence number. If another FIN segment is coalesced
+into an skb that already carries FIN, end_seq advances to account for
+the additional FIN, but tcp_flags still contains only one FIN bit.
 
-  pc : mlx5e_get_queue_stats_rx+0x4c/0xc8
-  Call trace:
-   mlx5e_get_queue_stats_rx+0x4c/0xc8 (P)
-   netdev_stat_queue_sum+0x78/0x480
-   netdev_nl_qstats_get_dump_one+0xf0/0x268
-   netdev_nl_qstats_get_dumpit+0x7c/0x1f8
+When the preceding gap is filled and tcp_ofo_queue() processes the
+coalesced skb, rcv_nxt advances to the skb's end_seq. When the receive
+path consumes all data in the skb, copied_seq advances by the data
+length and one sequence number for FIN. If three or more FIN segments
+have been coalesced into one skb, tcp_inq() can still return a positive
+value after the receive queue becomes empty and the SOCK_DONE adjustment
+is applied.
 
-When dumping device-wide qstats, the core calls the per-queue callbacks
-for every queue below real_num_{rx,tx}_queues, regardless of whether the
-netdev is up. Some of those queues have no stats behind them:
+TCP_ZEROCOPY_RECEIVE is another consumer affected by this state.
+tcp_zerocopy_receive() takes its length from tcp_inq() and follows
+skb->next without checking for the end of the receive queue.
 
- - RX stats live in priv->channel_stats[], which only has entries for
-   channels that have been opened (stats_nch). real_num_rx_queues can
-   be larger, for example after the channel count is raised while the
-   netdev is down, or after opening the channels failed part way.
+Software kTLS receive is one consumer affected by this state. When
+strp->copy_mode is false, tls_strp_msg_consume() calls the TCP helper
+tcp_read_done() to consume the current TLS record. In the reproducer,
+tcp_read_done() consumed the record data and one FIN before freeing the
+receive skb.
 
- - TX stats are looked up in priv->txq2sq_stats[], which is NULL for
-   SQs that were never activated and for HTB queues while the channels
-   are closed.
+When kTLS looked for the next record, tcp_inq() reported at least
+TLS_HEADER_SIZE bytes even though the receive queue was empty.
+tcp_recv_skb() returned NULL, so tls_strp_load_anchor_with_queue() hit
+WARN_ON_ONCE() and returned without updating the anchor.
 
-In both cases the callback dereferences a NULL pointer. The dump needs
-no privileges, so any user can trigger it.
+Since tcp_inq() had reported at least TLS_HEADER_SIZE,
+tls_strp_read_sock() proceeded to tls_strp_check_queue_ok().
+skb_shinfo(strp->anchor)->frag_list still pointed to the freed receive
+skb. tls_strp_check_queue_ok() then read TCP_SKB_CB(first)->seq through
+the stale pointer, causing a use-after-free.
 
-Return early for RX queues at or above stats_nch and for TX queues
-without SQ stats.
+The reproducer followed this call path:
 
-Fixes: 7b66ae536a78 ("net/mlx5e: Add per queue netdev-genl stats")
+  tls_rx_rec_done()
+    tls_strp_msg_consume()
+      tcp_read_done()                       // frees the receive skb
+    tls_strp_check_rcv()
+      tls_strp_read_sock()
+        tls_strp_load_anchor_with_queue()   // returns after WARN_ON_ONCE()
+          tcp_recv_skb() == NULL
+        tls_strp_check_queue_ok()
+          TCP_SKB_CB(first)->seq            // reads the freed receive skb
+
+KASAN reported:
+
+  BUG: KASAN: slab-use-after-free in tls_strp_check_queue_ok.isra.0+0x5f/0x100
+  Read of size 4 at addr ffff888103169ca8 by task ktls-server/71
+  ...
+  Call Trace:
+   <TASK>
+   ...
+   tls_strp_check_queue_ok.isra.0+0x5f/0x100
+   tls_strp_check_rcv+0x2a9/0x400
+   ...
+   tls_sw_recvmsg+0x3ce/0xa10
+   ...
+   sock_recvmsg+0xea/0x100
+   __sys_recvfrom+0x142/0x1f0
+   ...
+   __x64_sys_recvfrom+0x76/0x90
+   do_syscall_64+0xdd/0x4a0
+   entry_SYSCALL_64_after_hwframe+0x77/0x7f
+   ...
+   </TASK>
+  ...
+  Freed by task 71:
+   ...
+   napi_skb_cache_put+0x24/0xf0
+   skb_attempt_defer_free+0x183/0x3b0
+   tcp_read_done+0x2d4/0x340
+   tls_strp_msg_consume+0x45/0x80
+   tls_sw_recvmsg+0x3c4/0xa10
+   ...
+
+In tcp_try_coalesce(), skip coalescing when the destination skb already
+carries FIN. tcp_add_backlog() calls skb_try_coalesce() directly instead
+of using this helper, so add the same check there. Since both paths check
+only the destination skb, a final segment carrying data and FIN can still
+be coalesced into an skb without FIN when the other coalescing checks pass.
+
+Fixes: e93a0435f809 ("tcp: allow segment with FIN in tcp_try_coalesce()")
+Fixes: 4f693b55c3d2 ("tcp: implement coalescing on backlog queue")
 Cc: stable@vger.kernel.org
-Signed-off-by: Breno Leitao <leitao@debian.org>
-Reviewed-by: Tariq Toukan <tariqt@nvidia.com>
-Link: https://patch.msgid.link/20261104-mlx5e-qstats-null-v1-1-a6a003245cec@debian.org
+Signed-off-by: Hyunwoo Kim <imv4bel@gmail.com>
+Reviewed-by: Eric Dumazet <edumazet@kernel.org>
+Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
+Link: https://patch.msgid.link/au3HMfqNW3_DRMqS@v4bel
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ sashal: Adjusted the patch context for the existing ASSERT_RTNL() in the RX callback and the TX callback ending after packet and byte counters. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/mellanox/mlx5/core/en_main.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ net/ipv4/tcp_input.c | 4 ++++
+ net/ipv4/tcp_ipv4.c  | 2 ++
+ 2 files changed, 6 insertions(+)
 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-index 1f46eae73319d..d6152dac2432e 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-@@ -5291,7 +5291,7 @@ static void mlx5e_get_queue_stats_rx(struct net_device *dev, int i,
- 	struct mlx5e_rq_stats *rq_stats;
+diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
+index eb8f824254866..7784ef49037ba 100644
+--- a/net/ipv4/tcp_input.c
++++ b/net/ipv4/tcp_input.c
+@@ -4943,6 +4943,10 @@ static bool tcp_try_coalesce(struct sock *sk,
+ 	if (!tcp_skb_can_collapse_rx(to, from))
+ 		return false;
  
- 	ASSERT_RTNL();
--	if (mlx5e_is_uplink_rep(priv) || !mlx5e_stats_nch_read(priv))
-+	if (mlx5e_is_uplink_rep(priv) || i >= mlx5e_stats_nch_read(priv))
- 		return;
- 
- 	channel_stats = priv->channel_stats[i];
-@@ -5319,6 +5319,9 @@ static void mlx5e_get_queue_stats_tx(struct net_device *dev, int i,
- 	 * inactive sqs.
- 	 */
- 	sq_stats = priv->txq2sq_stats[i];
-+	if (!sq_stats)
-+		return;
++	/* Nothing follows a FIN. */
++	if (unlikely(TCP_SKB_CB(to)->tcp_flags & TCPHDR_FIN))
++		return false;
 +
- 	stats->packets = sq_stats->packets;
- 	stats->bytes = sq_stats->bytes;
- }
+ 	if (!skb_try_coalesce(to, from, fragstolen, &delta))
+ 		return false;
+ 
+diff --git a/net/ipv4/tcp_ipv4.c b/net/ipv4/tcp_ipv4.c
+index 293a3b2bdd9e3..7699a99177891 100644
+--- a/net/ipv4/tcp_ipv4.c
++++ b/net/ipv4/tcp_ipv4.c
+@@ -2060,6 +2060,8 @@ bool tcp_add_backlog(struct sock *sk, struct sk_buff *skb,
+ 	      TCP_SKB_CB(skb)->tcp_flags) & TCPHDR_ACK) ||
+ 	    ((TCP_SKB_CB(tail)->tcp_flags ^
+ 	      TCP_SKB_CB(skb)->tcp_flags) & (TCPHDR_ECE | TCPHDR_CWR)) ||
++	    /* Nothing follows a FIN, see tcp_try_coalesce() */
++	    (TCP_SKB_CB(tail)->tcp_flags & TCPHDR_FIN) ||
+ 	    !tcp_skb_can_collapse_rx(tail, skb) ||
+ 	    thtail->doff != th->doff ||
+ 	    memcmp(thtail + 1, th + 1, hdrlen - sizeof(*th)))
 -- 
 2.53.0
 
