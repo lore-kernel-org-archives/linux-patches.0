@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388066;
-	b=bLdzzD8n9IQnscZqbg6Ds8DAWxM0O2yogHcQ6DKp8LRkkmGk1ZIIgz3rPPtT0oqL+OhD
-	 /ZliH0aRdMB43Ep1ngmLEnVZJdDnfUEJbV/+7RxBDwSybtmkiYTM90IfNdkqafNKJ9ssk
-	 kTyg8/1kP8D287IqzYbhpeuSPj92BUERFinUEl0HRMAj17zEZab6NTofdJgSUKB5UnbC8
-	 R2TYQUHs0OHKkXWm9MEkYPsLXohbIxievVYrUwTHmHcqPRKToweZjvZnNHHddQ445kyVK
-	 Ai+mEtgeUjGiPBDZNWtDEOuSIamyiyw/OUR1P4A2afUuYHtW9QmrXmlZfLqooy1v5sQ==
+	t=1796388068;
+	b=aPRh9aJ9HkYB4w/oXSGiz5DVFlc0+mhw/YoC//zh1BrmxkGJ4vI2bXkbNTuugsIORCG4
+	 h1gMBj31ShO4LGksLsK03eonMiCsjGJYFxe/ouOJtQSgIYpfLgl0bGhrA6418RbC2aoMM
+	 qkHxmKFXLveFCbkSjhdqPJ+hgpcLP3/KX9dJqtXKmJNm9/3D86EhRF6TujHYFTvon604T
+	 RMApvQpY4UGC39vUlYLZjtXJ/Sn9A7KB15HE1jjunA4LIa4PyJkVRcsCg2Qm9Ks/tE+hq
+	 BfE89UT7ayXNTDgziC11x0KMzQJds40xxoNhY6Nkxs0ih5Qtk/Z7+U4EO6MJBt/sSyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388066;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388068;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=kV1UqWyGaXdn06VtF2w5V7LMxNeKDxaSo15C7sSFrTI=;
-	b=Ashot3FbnQj8iI5ozqaDpCYdygIgVEioaHmBd7erWBcyEHwFElWC2yGuV8OwYgCOCbNy
-	 2vxqbwjUioIOfBlkY+ZPT59CFdwtACHtMOWGpNwlTeXRmRz3BXlhLkRb3DpY/EtM0VBdR
-	 J7sLaWMtKetubCIiKtIXpoHMFTVGppvCUQ7TJqY1toMs5NCQHHK03odAq5hRkslLiJF2G
-	 78aCo5FmkMKWBYBna+MdPD68L/hhO8WalrZXsAcgiBmqLoC18oPNRzPzCPUIQuNkP/XJm
-	 wn+0DBnAK+TJ5O/Rou0JKhNwg36dsR51cP2Ti8Qt/6LyGfRjcETgatriWvgE31a+8lA==
+	bh=hRj2bVwL7aWY2N86kcKyhPZmXyM/ndzojh8dPATBfqc=;
+	b=Fe+05e+NQy01I2uJZEJfm5PDYvuG8KoE+Lqm6xUFNdiIKzqlyB8Y4mwgk1wasp4KyEsg
+	 EvaDmYun1Br0b8Jsl0oW3FHNj9HgIfQxcnWcCZ9rhgK4qIAfKZvOIU+CVkSDuxAXPXIF7
+	 UNFPFD2v5ydakYEIm1nb2+et5+I3a05Hv/M7S9stnGtgmwo99ft5aGu5VCgZQDctFJqNt
+	 aZ0/mMWwKP3/g4aywNDQk7hztyZlaTeX1sqtD+YJPsXpzjuTtoeOTm/XtnpQfm8/BLoQM
+	 jUQObZ/cVFxYxhDX168F/7HvC4qrlUeBCP3TN818rwh4TqF51FvmMfBPjqoX4OfVUnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2uhUKtSW;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zDj2Eo6x;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47F97606A322;
-	Fri,  4 Dec 2026 12:41:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96C84606A322;
+	Fri,  4 Dec 2026 12:41:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2uhUKtSW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6F131F000C2;
-	Fri,  4 Dec 2026 12:41:05 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zDj2Eo6x
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 096171F000C2;
+	Fri,  4 Dec 2026 12:41:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388066;
-	bh=kV1UqWyGaXdn06VtF2w5V7LMxNeKDxaSo15C7sSFrTI=;
+	s=korg; t=1796388068;
+	bh=hRj2bVwL7aWY2N86kcKyhPZmXyM/ndzojh8dPATBfqc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=2uhUKtSWq/3GX8CpzUa2RtOOROPz1eNLvh5jfAGsHjkpJawAe/dLWq3nfJqYpl+9g
-	 IIWdSk+YSrS0a5aZC8N5+E4ntC/BfG70Z7BI9djYDmNIRjCTUfC3a7ck1WJhghXCvc
-	 014wr/+AoF7nft/BHT0LhMS5QsJ2zZ9BZdJOn/nI=
+	b=zDj2Eo6xcHUciI5MsjZxCzTHEWGHo80ZXCya+6J8xv+lWP6VJKVuSsiBC4gvdXJtN
+	 cj3hLDkUnz36PkmcpE8WdFC2z501GTZPKK8s4pRxFG45kEpL0yI93/H8es1x+3hJfs
+	 ndO1c5+U0JfG44olF3uxuBmiUi5EStIGRJk2i/fg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Gichoon Han <gichoon.han@samsung.com>,
-	Takashi Iwai <tiwai@suse.de>
-Subject: [PATCH 6.1 0471/1059] ALSA: usb-audio: Drop capture packets with bogus actual_length
-Date: Fri,  4 Dec 2026 19:00:02 +0900
-Message-ID: <20261204100656.457089278@linuxfoundation.org>
+	Steven Rostedt <rostedt@goodmis.org>,
+	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>
+Subject: [PATCH 6.1 0472/1059] tracing/selftests: Fix false bashism in kprobe_non_uniq_symbol.tc
+Date: Fri,  4 Dec 2026 19:00:03 +0900
+Message-ID: <20261204100656.481535883@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -67,61 +68,41 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Gichoon Han <gichoon.han@samsung.com>
+From: Steven Rostedt <rostedt@goodmis.org>
 
-commit eed0e9583a290e6adbe3a8480bdae911f31e1ed9 upstream.
+commit 88d5f8cb8a6276194ac8c1de44f3ed77d7e938ce upstream.
 
-retire_capture_urb() copies urb->iso_frame_desc[i].actual_length bytes
-out of urb->transfer_buffer at the packet's offset, but never checks
-that value against the requested packet length.  A host controller
-reporting more data than requested makes memcpy() read past the end
-of the URB transfer buffer.
+The checkbashism is giving a false positive to the kprobe test of:
 
-Commit 06be918062ad ("ALSA: usb-audio: Bound packet copies by the PCM
-buffer size") clamps the count to the PCM ring buffer size, which
-protects the destination.  The source slot is only ep->curpacksize
-bytes per packet, though, so the over-read remains.
+  ($"foo" should be eval_gettext "foo"):
+  if [ "$(grep -c -E "[[:alnum:]]+ t ${SYMBOL}$" /proc/kallsyms)" -le '1' ]; then
 
-This was hit on an ARM32 system (vendor 5.4 kernel; the code path is
-unchanged in mainline) with a full-speed UAC1 microphone behind a
-high-speed hub, i.e. the EHCI siTD path.  sitd_complete() computes
-actual_length as desc->length - SITD_LENGTH(t); the controller
-reported a remaining length larger than the programmed one, the value
-wrapped to ~4G, and the capture copy faulted on the first unmapped
-page after the URB buffer:
+This is because it sees the $" at the end of the grep as a bash symbol.
+Instead, escape the '$' with a backslash as it is within quotes and that
+'$' is for grep to process an end of line character and not a bash
+variable.
 
-  Unable to handle kernel paging request at virtual address e8756000
-  Internal error: Oops: 7 [#1] PREEMPT SMP ARM
-  r3 : 00000000  r2 : 0001e700  r1 : e8756000  r0 : e878fc80
-  Code: ba000002 f5d1f03c f5d1f05c f5d1f07c (e8b151f8)
-
-A packet can never legitimately carry more than its requested length,
-so warn and skip it instead of copying.
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Link: https://lore.kernel.org/r/20261029211218.3749963a@fedora
 Cc: stable@vger.kernel.org
-Signed-off-by: Gichoon Han <gichoon.han@samsung.com>
-Link: https://patch.msgid.link/20261110060021.2146383-1-gichoon.han@samsung.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Fixes: d22c3e0088e85 ("selftests/ftrace: Fix unique symbol check in kprobe_non_uniq_symbol.tc")
+Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
+Acked-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Signed-off-by: Shuah Khan <skhan@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- sound/usb/pcm.c |    6 ++++++
- 1 file changed, 6 insertions(+)
+ tools/testing/selftests/ftrace/test.d/kprobe/kprobe_non_uniq_symbol.tc |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/sound/usb/pcm.c
-+++ b/sound/usb/pcm.c
-@@ -1242,6 +1242,12 @@ static void retire_capture_urb(struct sn
- 			// continue;
- 		}
- 		bytes = urb->iso_frame_desc[i].actual_length;
-+		if (unlikely(bytes > urb->iso_frame_desc[i].length)) {
-+			dev_warn_ratelimited(&subs->dev->dev,
-+					     "packet %d: actual_length %u exceeds length %u, dropping\n",
-+					     i, bytes, urb->iso_frame_desc[i].length);
-+			continue;
-+		}
- 		if (subs->stream_offset_adj > 0) {
- 			unsigned int adj = min(subs->stream_offset_adj, bytes);
- 			cp += adj;
+--- a/tools/testing/selftests/ftrace/test.d/kprobe/kprobe_non_uniq_symbol.tc
++++ b/tools/testing/selftests/ftrace/test.d/kprobe/kprobe_non_uniq_symbol.tc
+@@ -6,7 +6,7 @@
+ SYMBOL='name_show'
+ 
+ # We skip this test on kernel where SYMBOL is unique or does not exist.
+-if [ "$(grep -c -E "[[:alnum:]]+ t ${SYMBOL}$" /proc/kallsyms)" -le '1' ]; then
++if [ "$(grep -c -E "[[:alnum:]]+ t ${SYMBOL}\$" /proc/kallsyms)" -le '1' ]; then
+ 	exit_unsupported
+ fi
+ 
 
 
