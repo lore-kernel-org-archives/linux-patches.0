@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379552;
-	b=RfOe+1CqCthobqLiY7pgDIUwQgtMiR4Ykl67JrjQcNqJpfgCsFOO3WGPwdLi/wGvW4KO
-	 fykHHMRIeV8GcSRTs+uTPG3NNj2uz3zofenCnGuLMCEBL6M6imNZv8/4BgJ/NdAlXIVAJ
-	 hnx15Ej6UboWt6b9kJVPlTkkHOhzMUY0JENk2wR4i9YcV8WWjnW4kqZNuwF4FZudLoJZv
-	 nsyoKc4koyT9it+F3/C9HB5u61rVHRTSaQTyTgudYHDKOCYGeUw+TOrGK5Qqn5SC6tfMk
-	 b5MEJgxgezpVE7E2APX8vdquUZPKhAfSAj3FTiq1WdGYxsTfjwFrq/fVWqmc0XbiwKw==
+	t=1796379554;
+	b=lkPjPls+Fttgebb81o9lW7CD7l5u1Cj4drdjzvmMITK5Meecvpfwph5Jwe5XTTOawI7N
+	 o8HfRaj7YLUT957/ZMm+R8v+HsJJ60W8uKTcCst+vNyNoXzTIEB2fTGBYcP3mvH+LIXxG
+	 z9JVbghQaHpZ08QlktwlNniZMmecgu9TAYvqBJILQ8SUpaeq/UOEMlKeUUi2WVfB2/1sf
+	 gIL4OQZzaM5RBHGoLmBn5wWdw3wPzE/FhicdY2k3DrrXjy0582sXS2xQnVyIX7ZCSsrlR
+	 ysRoNmlPAedotqK0UiPMRBcUfIDqi7UQeweimEMb8z4Q7oB9eKERFbNQZca0mOmZTxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379552;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379554;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=HepRfcd7f5eYRcF2Odpa/6cAOhPNsUTXxGtWOqanEBY=;
-	b=yiGt2Db2V7Ml+G/A23wCZXMcjCBzk7ncwpxM71f/DgkfQKX88WTJORr9EugRbf2s8JYg
-	 8+u/CZeC1zVaE0wlb9CyOAPyv6jyUWqN+NnpiRMCBUJyD5p7B8hO430+2wresc/8x+J8/
-	 OuCHnIvJSdP9BNxn0SYj3PAAMpaNDA7y20XMy5NWO0nY3Pxp4XPNcggUiCuABRE1o32y0
-	 aibjzjPlJ/OmhnYNDhcbSp20uAVMVggSiI/9JxzSkkLwOzIPMyQ5ZtiTL6Qd/rfS7/6Yi
-	 f8vrYVcoyxoMivDbzWhEs3ysKC5WlkbehXSmnS2HNkVaxf36nU0IMBb46y5OfE18McQ==
+	bh=Wxn/IUOkkM5u+94a2K/Nhz6kvGHP0a5avZg+jJmGMSs=;
+	b=mtcxkK5Q28anft1bTII5Z5V4+3tcl/mltUmTKTPap2oc6EMndLA/uK5heF4IQvazCV6X
+	 yjXcDbTkcRcHGm3LulAbpJxs/PfV3zasi04QJprFhYtNIoTsAALVcMlBkVa/q0qbyt5B7
+	 +RS31y6mwUugQmyA2l/LSfD+/cNW2/A4XgtFzRiNb7KPIYHQ89nYX0BvCqbEh2qTHW5xD
+	 Qv+zbcWXaBrR4bEfD0yd713/EOU525S4/+7do9P8q0A2Njs4KroZmLd35X7UaRfS4TzIB
+	 2z0ofsew2hqAOqhvN0hx5Vg36yiRMbak1j+ScLFDWBNJZPUNV4/h2ZE6gXMYqWxzdNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Gby7n/Lc";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BM93iiMm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3EDB606A32F;
-	Fri,  4 Dec 2026 10:19:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CAD8606A32C;
+	Fri,  4 Dec 2026 10:19:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Gby7n/Lc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 692BD1F000CE;
-	Fri,  4 Dec 2026 10:19:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BM93iiMm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B89571F000C2;
+	Fri,  4 Dec 2026 10:19:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379551;
-	bh=HepRfcd7f5eYRcF2Odpa/6cAOhPNsUTXxGtWOqanEBY=;
+	s=korg; t=1796379554;
+	bh=Wxn/IUOkkM5u+94a2K/Nhz6kvGHP0a5avZg+jJmGMSs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Gby7n/LcQfV8gy2TFEWnfUQkd+LnP4Gs/KCwlUJxdRObPvftK2sxpgjd5Pne6AHNC
-	 4OLYS9DblUvvIizaNQIHvIdYLj6ShOIYIMoEIeK2Zhnk6fNCx0A7eJg0znoyzZOxnG
-	 4GxMD0D9HbLx96MRxZxaYh1NLNa3xDFynaRHlpNQ=
+	b=BM93iiMmOKiJBCNFH0JuGmadQP/YbNAY00PSvQbfPOSsJJ+mRnpZOEQ/8YwxkzKVA
+	 CEp02PbV+ozpPrTlro/Dh7DFuAI22/xfBrD2WwgkJVEechRr0MwPm4MVuJjY9ags1X
+	 KC6pN81UgJnfjeRXU1D7MHY1E8S3+DtZmlAPaZGk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jaeyeong Lee <iostreampy@proton.me>,
-	Pablo Neira Ayuso <pablo@netfilter.org>,
-	Mark Bundschuh <mkbund@amazon.com>,
+	Gabriel Krisman Bertazi <krisman@suse.de>,
+	Jens Axboe <axboe@kernel.dk>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0003/1059] netfilter: nft_ct: move custom expectation support to helper
-Date: Fri,  4 Dec 2026 18:52:14 +0900
-Message-ID: <20261204100644.083017855@linuxfoundation.org>
+Subject: [PATCH 6.6 0032/1167] io_uring/sqpoll: Increase task_work submission batch size
+Date: Fri,  4 Dec 2026 18:50:59 +0900
+Message-ID: <20261204100702.880451390@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
-References: <20261204100643.980430235@linuxfoundation.org>
+In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
+References: <20261204100702.047403948@linuxfoundation.org>
 User-Agent: quilt/0.69
 X-stable: review
 X-Patchwork-Hint: ignore
@@ -65,281 +64,103 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-6.1-stable review patch.  If anyone has any objections, please let me know.
+6.6-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Pablo Neira Ayuso <pablo@netfilter.org>
+From: Gabriel Krisman Bertazi <krisman@suse.de>
 
-[ Upstream commit 3679da4ad8be84cddaf40bc307fef1fe13e051ff ]
+Commit 92835cebab120f8a5f023a26a792a2ac3f816c4f upstream.
 
-Originally, the ct expectation support called nf_ct_helper_ext_add() for
-confirmed conntracks, which is invalid, triggering a splat. This was
-fixed by commit 1710eb913bdc ("netfilter: nft_ct: skip expectations for
-confirmed conntrack") which restricted it to unconfirmed conntracks.
+Our QA team reported a 10%-23%, throughput reduction on an io_uring
+sqpoll testcase doing IO to a null_blk, that I traced back to a
+reduction of the device submission queue depth utilization. It turns out
+that, after commit af5d68f8892f ("io_uring/sqpoll: manage task_work
+privately"), we capped the number of task_work entries that can be
+completed from a single spin of sqpoll to only 8 entries, before the
+sqpoll goes around to (potentially) sleep.  While this cap doesn't drive
+the submission side directly, it impacts the completion behavior, which
+affects the number of IO queued by fio per sqpoll cycle on the
+submission side, and io_uring ends up seeing less ios per sqpoll cycle.
+As a result, block layer plugging is less effective, and we see more
+time spent inside the block layer in profilings charts, and increased
+submission latency measured by fio.
 
-However, early insertion of expectations into the expectations list when
-the conntrack is unconfirmed leads to stale entries pointing to the
-wrong hlist_head through .pprev due to ct extension reallocation.
+There are other places that have increased overhead once sqpoll sleeps
+more often, such as the sqpoll utilization calculation.  But, in this
+microbenchmark, those were not representative enough in perf charts, and
+their removal didn't yield measurable changes in throughput.  The major
+overhead comes from the fact we plug less, and less often, when submitting
+to the block layer.
 
-Commit 7c9664351980 ("netfilter: move nat hlist_head to nf_conn") moved
-the nat hlist_head to nf_conn for this reason:
+My benchmark is:
 
-     1. ...
-     2. When reallocation of extension area occurs we need to fixup the
-        bysource hash head via hlist_replace_rcu.
+fio --ioengine=io_uring --direct=1 --iodepth=128 --runtime=300 --bs=4k \
+    --invalidate=1 --time_based  --ramp_time=10 --group_reporting=1 \
+    --filename=/dev/nullb0 --name=RandomReads-direct-nullb-sqpoll-4k-1 \
+    --rw=randread --numjobs=1 --sqthread_poll
 
-I'd rather not increase the size of the struct nf_conn for this feature
-has very limited scope: only one expectation can be created at a time
-given expect_clash() will make nf_ct_expect_related() reports EBUSY.
-For this reason, relax nf_ct_expect_related() not to drop packets in
-case expectation creation fails, therefore, expectation creation becomes
-best effort.
+In one machine, tested on top of Linux 6.15-rc1, we have the following
+baseline:
+  READ: bw=4994MiB/s (5236MB/s), 4994MiB/s-4994MiB/s (5236MB/s-5236MB/s), io=439GiB (471GB), run=90001-90001msec
 
-To address this issue, add an internal ct helper and attach it to the
-conntrack entry to streamline the custom ct expectation support with
-existing ct helpers.
+With this patch:
+  READ: bw=5762MiB/s (6042MB/s), 5762MiB/s-5762MiB/s (6042MB/s-6042MB/s), io=506GiB (544GB), run=90001-90001msec
 
-Expose a new nf_conntrack_helper_release() function to release the
-internal helper that is allocated and attached to the conntrack entry to
-create the custom expectations. The nft_ct module removal always waits
-for rcu grace period, then the NULL helper callback is observed after
-this.
+which is a 15% improvement in measured bandwidth.  The average
+submission latency is noticeably lowered too.  As measured by
+fio:
 
-This patch also restricts the creation of expectations to different
-helpers other than this custom helper that is created for this type of
-expectations.
+Baseline:
+   lat (usec): min=20, max=241, avg=99.81, stdev=3.38
+Patched:
+   lat (usec): min=26, max=226, avg=86.48, stdev=4.82
 
-Fixes: 857b46027d6f ("netfilter: nft_ct: add ct expectations support")
-Reported-by: Jaeyeong Lee <iostreampy@proton.me>
-Link: https://patch.msgid.link/20260715144755.00ea7dfcd9f@proton.me
-Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
-[ - ac46f3f35b6e ("netfilter: nf_conntrack_helper: add refcounting from
-    datapath") is not backported because it reworks helper lifetime
-    around a datapath ct_refcnt in 9 files, so one static nft_ct_expect
-    helper is unhelped at nft_ct module exit.
-  - d4beefc90a66 ("netfilter: nft_ct: support expectation creation for
-    natted flows") is not backported because it adds expectation support
-    for NATed flows, so the moved expectation code has no NAT
-    follow-master part.
-  - Context differs due to commit: 6031487d4e27 ]
-Signed-off-by: Mark Bundschuh <mkbund@amazon.com>
+If we look at blktrace, we can also see the plugging behavior is
+improved. In the baseline, we end up limited to plugging 8 requests in
+the block layer regardless of the device queue depth size, while after
+patching we can drive more io, and we manage to utilize the full device
+queue.
+
+In the baseline, after a stabilization phase, an ordinary submission
+looks like:
+  254,0    1    49942     0.016028795  5977  U   N [iou-sqp-5976] 7
+
+After patching, I see consistently more requests per unplug.
+  254,0    1     4996     0.001432872  3145  U   N [iou-sqp-3144] 32
+
+Ideally, the cap size would at least be the deep enough to fill the
+device queue, but we can't predict that behavior, or assume all IO goes
+to a single device, and thus can't guess the ideal batch size.  We also
+don't want to let the tw run unbounded, though I'm not sure it would
+really be a problem.  Instead, let's just give it a more sensible value
+that will allow for more efficient batching.  I've tested with different
+cap values, and initially proposed to increase the cap to 1024.  Jens
+argued it is too big of a bump and I observed that, with 32, I'm no
+longer able to observe this bottleneck in any of my machines.
+
+Fixes: af5d68f8892f ("io_uring/sqpoll: manage task_work privately")
+Signed-off-by: Gabriel Krisman Bertazi <krisman@suse.de>
+Link: https://lore.kernel.org/r/20250508181203.3785544-1-krisman@suse.de
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/net/netfilter/nf_conntrack_helper.h |   1 +
- net/netfilter/nf_conntrack_helper.c         |  20 ++--
- net/netfilter/nft_ct.c                      | 100 +++++++++++++++-----
- 3 files changed, 89 insertions(+), 32 deletions(-)
+ io_uring/sqpoll.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/include/net/netfilter/nf_conntrack_helper.h b/include/net/netfilter/nf_conntrack_helper.h
-index 2435039434ea9..9340029739476 100644
---- a/include/net/netfilter/nf_conntrack_helper.h
-+++ b/include/net/netfilter/nf_conntrack_helper.h
-@@ -105,6 +105,7 @@ void nf_ct_helper_init(struct nf_conntrack_helper *helper,
+diff --git a/io_uring/sqpoll.c b/io_uring/sqpoll.c
+index bde67560ace8d..3d0fbae80938a 100644
+--- a/io_uring/sqpoll.c
++++ b/io_uring/sqpoll.c
+@@ -19,7 +19,7 @@
+ #include "sqpoll.h"
  
- int nf_conntrack_helper_register(struct nf_conntrack_helper *);
- void nf_conntrack_helper_unregister(struct nf_conntrack_helper *);
-+void nf_conntrack_helper_release(struct nf_conntrack_helper *);
+ #define IORING_SQPOLL_CAP_ENTRIES_VALUE 8
+-#define IORING_TW_CAP_ENTRIES_VALUE	8
++#define IORING_TW_CAP_ENTRIES_VALUE	32
  
- int nf_conntrack_helpers_register(struct nf_conntrack_helper *, unsigned int);
- void nf_conntrack_helpers_unregister(struct nf_conntrack_helper *,
-diff --git a/net/netfilter/nf_conntrack_helper.c b/net/netfilter/nf_conntrack_helper.c
-index b16a45856bdcc..6be6588b572e6 100644
---- a/net/netfilter/nf_conntrack_helper.c
-+++ b/net/netfilter/nf_conntrack_helper.c
-@@ -428,6 +428,18 @@ static bool expect_iter_me(struct nf_conntrack_expect *exp, void *data)
- 	return this == me;
- }
- 
-+void nf_conntrack_helper_release(struct nf_conntrack_helper *me)
-+{
-+	nf_ct_expect_iterate_destroy(expect_iter_me, me);
-+	nf_ct_iterate_destroy(unhelp, me);
-+
-+	/* nf_ct_iterate_destroy() does an unconditional synchronize_rcu() as
-+	 * last step, this ensures rcu readers of exp->helper are done.
-+	 * No need for another synchronize_rcu() here.
-+	 */
-+}
-+EXPORT_SYMBOL_GPL(nf_conntrack_helper_release);
-+
- void nf_conntrack_helper_unregister(struct nf_conntrack_helper *me)
- {
- 	mutex_lock(&nf_ct_helper_mutex);
-@@ -440,13 +452,7 @@ void nf_conntrack_helper_unregister(struct nf_conntrack_helper *me)
- 	 */
- 	synchronize_rcu();
- 
--	nf_ct_expect_iterate_destroy(expect_iter_me, me);
--	nf_ct_iterate_destroy(unhelp, me);
--
--	/* nf_ct_iterate_destroy() does an unconditional synchronize_rcu() as
--	 * last step, this ensures rcu readers of exp->helper are done.
--	 * No need for another synchronize_rcu() here.
--	 */
-+	nf_conntrack_helper_release(me);
- }
- EXPORT_SYMBOL_GPL(nf_conntrack_helper_unregister);
- 
-diff --git a/net/netfilter/nft_ct.c b/net/netfilter/nft_ct.c
-index fbe83e879654e..87630eb0a9f47 100644
---- a/net/netfilter/nft_ct.c
-+++ b/net/netfilter/nft_ct.c
-@@ -1240,6 +1240,65 @@ static int nft_ct_expect_timeout_get(const struct nlattr *attr, u32 *val)
- 	return 0;
- }
- 
-+struct nft_ct_expect_data {
-+	struct nft_ct_expect_obj	obj;
-+	enum ip_conntrack_dir		dir;
-+};
-+
-+static int ct_expect_help(struct sk_buff *skb, unsigned int protoff,
-+			  struct nf_conn *ct, enum ip_conntrack_info ctinfo)
-+{
-+	enum ip_conntrack_dir dir = CTINFO2DIR(ctinfo);
-+	struct nft_ct_expect_data *expect_data;
-+	struct nf_conntrack_expect *exp;
-+	int ret = NF_ACCEPT;
-+	u16 l3num;
-+
-+	if (nf_ct_is_confirmed(ct))
-+		return NF_ACCEPT;
-+
-+	expect_data = nfct_help_data(ct);
-+	if (!expect_data)
-+		return NF_ACCEPT;
-+
-+	if (expect_data->dir != dir)
-+		return NF_ACCEPT;
-+
-+	exp = nf_ct_expect_alloc(ct);
-+	if (!exp)
-+		return NF_DROP;
-+
-+	if (expect_data->obj.l3num == NFPROTO_INET)
-+		l3num = nf_ct_l3num(ct);
-+	else
-+		l3num = expect_data->obj.l3num;
-+
-+	nf_ct_expect_init(exp, NF_CT_EXPECT_CLASS_DEFAULT, l3num,
-+			  &ct->tuplehash[!dir].tuple.src.u3,
-+			  &ct->tuplehash[!dir].tuple.dst.u3,
-+			  expect_data->obj.l4proto, NULL, &expect_data->obj.dport);
-+	exp->timeout += expect_data->obj.timeout;
-+
-+	if (nf_ct_expect_related(exp, 0) != 0)
-+		ret = NF_ACCEPT;
-+
-+	nf_ct_expect_put(exp);
-+
-+	return ret;
-+}
-+
-+static const struct nf_conntrack_expect_policy nft_ct_expect_helper_policy = {
-+	.max_expected	= NF_CT_EXPECT_MAX_CNT,
-+};
-+
-+/* No need to register this helper, this is internal. */
-+static struct nf_conntrack_helper nft_ct_expect_helper = {
-+	.name		= "nft_ct_expect",
-+	.me		= THIS_MODULE,
-+	.expect_policy	= &nft_ct_expect_helper_policy,
-+	.help		= ct_expect_help,
-+};
-+
- static int nft_ct_expect_obj_init(const struct nft_ctx *ctx,
- 				  const struct nlattr * const tb[],
- 				  struct nft_object *obj)
-@@ -1247,6 +1306,8 @@ static int nft_ct_expect_obj_init(const struct nft_ctx *ctx,
- 	struct nft_ct_expect_obj *priv = nft_obj_data(obj);
- 	int err;
- 
-+	NF_CT_HELPER_BUILD_BUG_ON(sizeof(struct nft_ct_expect_data));
-+
- 	if (!tb[NFTA_CT_EXPECT_L4PROTO] ||
- 	    !tb[NFTA_CT_EXPECT_DPORT] ||
- 	    !tb[NFTA_CT_EXPECT_TIMEOUT] ||
-@@ -1292,7 +1353,7 @@ static int nft_ct_expect_obj_init(const struct nft_ctx *ctx,
- }
- 
- static void nft_ct_expect_obj_destroy(const struct nft_ctx *ctx,
--				       struct nft_object *obj)
-+				      struct nft_object *obj)
- {
- 	nf_ct_netns_put(ctx->net, ctx->family);
- }
-@@ -1317,11 +1378,9 @@ static void nft_ct_expect_obj_eval(struct nft_object *obj,
- 				   const struct nft_pktinfo *pkt)
- {
- 	const struct nft_ct_expect_obj *priv = nft_obj_data(obj);
--	struct nf_conntrack_expect *exp;
-+	struct nft_ct_expect_data *expect_data;
- 	enum ip_conntrack_info ctinfo;
- 	struct nf_conn_help *help;
--	enum ip_conntrack_dir dir;
--	u16 l3num = priv->l3num;
- 	struct nf_conn *ct;
- 
- 	ct = nf_ct_get(pkt->skb, &ctinfo);
-@@ -1329,38 +1388,28 @@ static void nft_ct_expect_obj_eval(struct nft_object *obj,
- 		regs->verdict.code = NFT_BREAK;
- 		return;
- 	}
--	dir = CTINFO2DIR(ctinfo);
- 
- 	help = nfct_help(ct);
--	if (!help)
--		help = nf_ct_helper_ext_add(ct, GFP_ATOMIC);
--	if (!help) {
--		regs->verdict.code = NF_DROP;
--		return;
--	}
--
--	if (help->expecting[NF_CT_EXPECT_CLASS_DEFAULT] >= priv->size) {
-+	if (help) {
- 		regs->verdict.code = NFT_BREAK;
- 		return;
- 	}
--	if (l3num == NFPROTO_INET)
--		l3num = nf_ct_l3num(ct);
- 
--	exp = nf_ct_expect_alloc(ct);
--	if (exp == NULL) {
-+	help = nf_ct_helper_ext_add(ct, GFP_ATOMIC);
-+	if (!help) {
- 		regs->verdict.code = NF_DROP;
- 		return;
- 	}
--	nf_ct_expect_init(exp, NF_CT_EXPECT_CLASS_DEFAULT, l3num,
--		          &ct->tuplehash[!dir].tuple.src.u3,
--		          &ct->tuplehash[!dir].tuple.dst.u3,
--		          priv->l4proto, NULL, &priv->dport);
--	exp->timeout += priv->timeout;
- 
--	if (nf_ct_expect_related(exp, 0) != 0)
--		regs->verdict.code = NF_DROP;
-+	expect_data = nfct_help_data(ct);
-+	if (!expect_data) {
-+		regs->verdict.code = NFT_BREAK;
-+		return;
-+	}
-+	expect_data->obj = *priv;
-+	expect_data->dir = CTINFO2DIR(ctinfo);
- 
--	nf_ct_expect_put(exp);
-+	rcu_assign_pointer(help->helper, &nft_ct_expect_helper);
- }
- 
- static const struct nla_policy nft_ct_expect_policy[NFTA_CT_EXPECT_MAX + 1] = {
-@@ -1440,6 +1489,7 @@ static void __exit nft_ct_module_exit(void)
- 	nft_unregister_obj(&nft_ct_helper_obj_type);
- 	nft_unregister_expr(&nft_notrack_type);
- 	nft_unregister_expr(&nft_ct_type);
-+	nf_conntrack_helper_release(&nft_ct_expect_helper);
- }
- 
- module_init(nft_ct_module_init);
+ enum {
+ 	IO_SQ_THREAD_SHOULD_STOP = 0,
 -- 
 2.53.0
 
