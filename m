@@ -1,54 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384897;
-	b=gfLbk+xyOnasRiSa820i17Mvnp/AaSf5y8N6sz/YfCgmlA2VEyQNcFLvExh9U5js8aIJ
-	 Y0GBjQjd0rnH9B8gzajiytvPkfuDZQjklHFTEawUbWSflJwpqcq71t5aejNd0r8M2p/Y+
-	 hjWczYqA4cd/MiKRdWX9+hc9ucQdjOJeE51Nf8/+wiLEG/j7aTaQ2TyQNekdyJlj7h0Tv
-	 FN3bSRgcao8rlntCe7YU4Dl2H10ifQ045KzsR0xc7gGOtiKNQ6XWjeOLmMiiX13Ww9NGx
-	 Bp5s5S41GZio3vdoOR09U8tK0afDqli21X4ti+X/l0lvKgPMnPSzz7eqh4/Mp4yAEiA==
+	t=1796384899;
+	b=jbMAaMQ4mAM8veJnDHKPXhHEDqJZ8bbOfs2jKNbCLbmngq0u8X+1LGM/+8wdb5STFh2d
+	 90r00WlJFQTrFEr+bPa37bA7iBh/4ogMl0MCuG2e2r6a/lBAA3rsYq2EEB0jb+MmfBEqo
+	 6ElSHoHxWJOmu1yfmGfk04CZqPxHEqrFf+ZO1tzdI4oTDPWcy6e+iyo3GPTzpk+t7FoMz
+	 RRfC5624Gf3tsmJGcQIzPMBLSzvRnsnUdwIlU6AGzwGwRvwPonxOnODBc68ZPA5VdBgqV
+	 UwtTkNB6weOCtLYTrhAfOoNiBgKSCQECWQI+Jc/+jmJ8oAYK3i8Fxe6ub2omO5oMJHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384897;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384899;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=y26NQ4UIDRZHQfYmpoJvJDC5wVsGQnBAOmIzWv5zWcg=;
-	b=Apy5rXOGd0GBuZXsUJBp4VD5KrV45rqOgc6ZIByzvf5r7GBeaWj/yU2T0I4W/SQK/Yoc
-	 8rSrmHJys9KvcowNfL2RGX0CcJkGjcrBOJZhfIEOhF3rINYNvWvj29thXt6UhRjg5nWsq
-	 xoW6Ia6Z+ZhtgS/vukkeumL8SZM3P9cudV5zZP2jK7P3Aqqpj0VzkU7HCq2a0gPQ03H1u
-	 ZXLLyXrjXD0+pMXsG9JakeeVAqbPEesSK/5xdnTtNizGkZpsH25bG9GQ8Mq1kSDmgzLVV
-	 q7TL6QuUhsdMWDzAlCrULtoU9xY7omruAt8T7Pt1ez+XenMr2de0aMJ8n9OjzrhAm4g==
+	bh=1/XoKx4s3++dn2YyDdnswWx8hs73nrdRsRNp79pgG5I=;
+	b=xKIDmnOk+uuvxfLjvTwwefIUf6PuIDNgCdlUVgbqmHlP3SNZBZdjcJuCu7y2+HZ0KXDJ
+	 FNloY6NBpGst/MdvA3YrgY4GxG1QmZYSwm4UL6TeD3rSXK2/B9FAxry/VYqQ8p2LLc9rw
+	 xHVzu1qFEwTP3HdP2BRIvqujfTTdKeEbV3O4zkKKbCvDcjrsIAojh9u8qqsWDIAOd9pYp
+	 5zgUXFsWHxjzklqakL7FVeXMdLdwW1AOiYhiUgrMwoUIWOSA7TPzv2FnzZ/dbRZi/iSXz
+	 z9dbyI7aka3hIFam3yYpDIDB9jBkCr5MXLoGoq3P1uRBzFVbTyJCHcwldVex4/ztmPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xHmyMIIz;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gVyHvZGi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39D90606A322;
-	Fri,  4 Dec 2026 11:48:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4739E606A32D;
+	Fri,  4 Dec 2026 11:48:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xHmyMIIz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12AE61F0092C;
-	Fri,  4 Dec 2026 11:48:15 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gVyHvZGi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B1BC11F00897;
+	Fri,  4 Dec 2026 11:48:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384896;
-	bh=y26NQ4UIDRZHQfYmpoJvJDC5wVsGQnBAOmIzWv5zWcg=;
+	s=korg; t=1796384899;
+	bh=1/XoKx4s3++dn2YyDdnswWx8hs73nrdRsRNp79pgG5I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=xHmyMIIzN0u+HtG9Gdi4Ljry38n4wutna+i3rpzk7g7Adn4t5c54Sjt9o1ZCnI3QW
-	 I9r0n6/KWe/5XfMkIHEIXUS4c+Gfm1I0oGp9vkrHKZVDPx5iGFIGanNEoX0L6yUwVi
-	 FlD4pNJyruR2kXrfqQzj2RAlz5uCkHjYr48SPqIQ=
+	b=gVyHvZGi9dHqgu8RdU/cr5MIToVhbZlkHYmuF0oDSKiPTZ4/AgXNDynvZDmeIpxC7
+	 cBnxP/AnfXP4mOcqg/Prtzq3CYIhmo4MOytZezbvknKZoado7qCmzsry2hmcZWIxnW
+	 la1571gyab9aOMC+ScDeUYQWB5vdsViYtlbgQfos=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	bui duc phuc <phucduc.bui@gmail.com>,
-	Cezary Rojewski <cezary.rojewski@intel.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Mark Brown <broonie@kernel.org>,
+	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0340/1167] ASoC: mediatek: mt8188: fix clk leak on error in audsys_clk_register
-Date: Fri,  4 Dec 2026 18:56:07 +0900
-Message-ID: <20261204100710.849911991@linuxfoundation.org>
+Subject: [PATCH 6.6 0341/1167] bpf: Dont converge a loop on an iterator that was created anew
+Date: Fri,  4 Dec 2026 18:56:08 +0900
+Message-ID: <20261204100710.876152843@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -70,75 +67,78 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: bui duc phuc <phucduc.bui@gmail.com>
+From: Alexei Starovoitov <ast@kernel.org>
 
-[ Upstream commit 6cddf6e56d2539fd13c0ee9dd817c4e06a967173 ]
+[ Upstream commit 6f3ee3516305da3043f1787e3890381a54151730 ]
 
-devm_add_action_or_reset() is called after the loop that registers gate
-clocks. If kzalloc() fails mid-loop, the function returns -ENOMEM before
-that call, so cleanup is never registered and all previously registered
-clocks leak permanently.
+When the verifier reaches bpf_iter_*_next() in a state that is equal to
+a state that is still being explored it concludes that the loop
+converged, since an active iterator will be drained eventually.
+states_equal() matches ids through idmap, so the same is concluded for
+an iterator that was destroyed and created again since the old state:
 
-Move devm_add_action_or_reset() before the loop so cleanup is always
-scheduled. The clock from the current (failing) iteration is not yet
-stored in afe_priv->lookup[i], so it still needs an explicit
-clk_unregister_gate() call.
+  bpf_iter_num_new(&it, 0, 10);
+  loop:
+          if (bpf_ktime_get_ns())
+                  goto remake;
+  next:
+          if (!bpf_iter_num_next(&it))
+                  goto out;
+          goto loop;
+  remake:
+          bpf_iter_num_destroy(&it);
+          bpf_iter_num_new(&it, 0, 10);
+          goto next;
 
-Fixes: fd67a7a1a22c ("ASoC: mediatek: mt8188: fix use-after-free in driver remove path")
-Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
-Reviewed-by: Cezary Rojewski <cezary.rojewski@intel.com>
-Reviewed-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Link: https://patch.msgid.link/20260907120310.135693-8-phucduc.bui@gmail.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
-[ sashal: Kept the tree's kzalloc(sizeof(*cl), GFP_KERNEL) in place of upstream's kzalloc_obj(*cl), since that helper doesn't exist here. ]
+Such prog is accepted when the call of bpf_iter_num_next() is the first
+prune point after bpf_iter_num_new() and it never returns. Otherwise
+it's rejected with "infinite loop detected".
+
+Require the iterator to have the same id in both states.
+
+Fixes: 06accc8779c1 ("bpf: add support for open-coded iterator loops")
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://patch.msgid.link/20260924233130.1213812-8-alexei.starovoitov@gmail.com
+[ sashal: Renamed the upstream states.c/bpf_is_state_visited() code to verifier.c/is_state_visited(), compared ref_obj_id instead of id, and added a NULL guard for old_iter when spi is out of range. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/soc/mediatek/mt8188/mt8188-audsys-clk.c | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ kernel/bpf/verifier.c | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
 
-diff --git a/sound/soc/mediatek/mt8188/mt8188-audsys-clk.c b/sound/soc/mediatek/mt8188/mt8188-audsys-clk.c
-index c796ad8b62eea..fd73f9d9f41a1 100644
---- a/sound/soc/mediatek/mt8188/mt8188-audsys-clk.c
-+++ b/sound/soc/mediatek/mt8188/mt8188-audsys-clk.c
-@@ -166,7 +166,7 @@ int mt8188_audsys_clk_register(struct mtk_base_afe *afe)
- 	struct mt8188_afe_private *afe_priv = afe->platform_priv;
- 	struct clk *clk;
- 	struct clk_lookup *cl;
--	int i;
-+	int i, ret;
+diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
+index 5d28bd3ece833..a72d196bcbd29 100644
+--- a/kernel/bpf/verifier.c
++++ b/kernel/bpf/verifier.c
+@@ -17050,8 +17050,9 @@ static int is_state_visited(struct bpf_verifier_env *env, int insn_idx)
+ 			 */
+ 			if (is_iter_next_insn(env, insn_idx)) {
+ 				if (states_equal(env, &sl->state, cur, true)) {
+-					struct bpf_func_state *cur_frame;
++					struct bpf_func_state *cur_frame, *old_frame;
+ 					struct bpf_reg_state *iter_state, *iter_reg;
++					struct bpf_reg_state *old_iter;
+ 					int spi;
  
- 	afe_priv->lookup = devm_kcalloc(afe->dev, CLK_AUD_NR_CLK,
- 					sizeof(*afe_priv->lookup),
-@@ -175,6 +175,10 @@ int mt8188_audsys_clk_register(struct mtk_base_afe *afe)
- 	if (!afe_priv->lookup)
- 		return -ENOMEM;
- 
-+	ret = devm_add_action_or_reset(afe->dev, mt8188_audsys_clk_unregister, afe);
-+	if (ret)
-+		return ret;
-+
- 	for (i = 0; i < ARRAY_SIZE(aud_clks); i++) {
- 		const struct afe_gate *gate = &aud_clks[i];
- 
-@@ -190,8 +194,10 @@ int mt8188_audsys_clk_register(struct mtk_base_afe *afe)
- 
- 		/* add clk_lookup for devm_clk_get(SND_SOC_DAPM_CLOCK_SUPPLY) */
- 		cl = kzalloc(sizeof(*cl), GFP_KERNEL);
--		if (!cl)
-+		if (!cl) {
-+			clk_unregister_gate(clk);
- 			return -ENOMEM;
-+		}
- 
- 		cl->clk = clk;
- 		cl->con_id = gate->name;
-@@ -202,5 +208,5 @@ int mt8188_audsys_clk_register(struct mtk_base_afe *afe)
- 		afe_priv->lookup[i] = cl;
- 	}
- 
--	return devm_add_action_or_reset(afe->dev, mt8188_audsys_clk_unregister, afe);
-+	return 0;
- }
+ 					cur_frame = cur->frame[cur->curframe];
+@@ -17065,7 +17066,17 @@ static int is_state_visited(struct bpf_verifier_env *env, int insn_idx)
+ 					 */
+ 					spi = __get_spi(iter_reg->off + iter_reg->var_off.value);
+ 					iter_state = &func(env, iter_reg)->stack[spi].spilled_ptr;
+-					if (iter_state->iter.state == BPF_ITER_STATE_ACTIVE) {
++					old_frame = sl->state.frame[iter_reg->frameno];
++					old_iter = spi < old_frame->allocated_stack / BPF_REG_SIZE ?
++						   &old_frame->stack[spi].spilled_ptr : NULL;
++					/*
++					 * states_equal() matches ids through idmap.
++					 * The loop converged only if it's the same
++					 * iterator. The one that was destroyed and
++					 * created again starts from the beginning.
++					 */
++					if (iter_state->iter.state == BPF_ITER_STATE_ACTIVE &&
++					    old_iter && iter_state->ref_obj_id == old_iter->ref_obj_id) {
+ 						update_loop_entry(cur, &sl->state);
+ 						goto hit;
+ 					}
 -- 
 2.53.0
 
