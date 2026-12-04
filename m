@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385204;
-	b=t5RbMQhcE0w5KUiFywd5K1Vc7wZn2BculLSdRz0+i2rCv4WGiw0V8g9EP6cII2L3O3Eg
-	 36B2ifvfqwVSVAxzAnua4W9ikfPll3OeojgWwtT77f1gvJoPTHZhQqs+MYo4goaVQQCaZ
-	 v6/OCmdZSqLlPpZ257ZEzzQT41d/auZAfI2MxhtQUYmOHADywod9+tA7hzDFKvhsZQMYj
-	 pUsE1YY8Gpy/6XrA5lN7IvjkSAamnjNyByo0qc0aeziNqqWuKaIO4UnXXfpD/w2GBU/fz
-	 vJypHulX1xWmZ3UDZxjW3ABLfmlVsQfmgncCa6GlSivcEarsK9vXDsQrKGcdEqmc+Sg==
+	t=1796385206;
+	b=zEevaw5r/ybFqXBspLMjOuYqydtffOnWLwhP8m6Maxzp2YWDDGaQ/9DCgAjqNhCGWBGn
+	 h869lw7rt/hOEuQW6/3S1TfatUeNQ4Gj2PeuCmAJr1GV0jDitCoAGyX2cxfpY44M3nSHk
+	 XTbUtQjcmfUPn9jTLdfIODSO8fiZGqjBKpqkrpOZFb+jluUygd1JXLFgnSLTDbUqlD0jY
+	 gbc7aKfGVop1UJtIAh5s4dyU9rROK3Wq5pgh8GO5mcqdkWv/WfDT0D/eG2DF+rMME7FKT
+	 dS9Mp0TDgqBHQhvdV+S7vAjrggZhf13ua5qf0l5n5RnemrlDV8O86s7NTGkZg13hj/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385204;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385206;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=si3lBOtRnyHiT6CQEnbkjqAhAg9fw9fQ3OCV5FsoMOI=;
-	b=WpmERda4wzvPQL9F+IDk0GNm543wYpeeofQccYo2BbvwxcUpDdkThK38j8/8yxP6GzeO
-	 Zf28LM9S3fRdeOsnOqOmSDxwkAYjRSSsgzRR//YFd4IcD0TUHgSMWL5SN7eAWhRhtQLsz
-	 2BeejX0D8bRkylk7YF9yA3v14X2+g5b0Yz9NrbosxgIzZu/6Jdmo67MS/alh/K3fBTwlv
-	 RvQJtJTHbqW4yMETkbDrULWhtcmNyLJ5HijWEtzB3hVhSdb05yaK7NulHxcO1ZQen6he7
-	 4A0Nr+4v1VxOqsW/nBqv/TUTBG8kl51M7XJpMZxBEJu5Vo3pC7qwBy53sQK4hgZ6xmg==
+	bh=wS4b0mhVlA6/Nj9HQiBh8UZew5RML1I+cp7iT6Llwz0=;
+	b=mDHmC/W4RyCLP28i6k1CwoQ99F3KnN+V4BZboR/bsOByupzAIRq1aHdPdwt9wZLjBc4A
+	 JHR6GaYwLbKQYQv69tEdOSKUTqRhVg0JQrBOzD88ylO5we65jc6ApBZU6vIvHg2RUY681
+	 AfSJSeyUM2NRVRYUVXP2gwQwAqZEcLdAb1s3ZblooL46s+2ZZU92QEBj57ZTRsQjwVhkg
+	 ieAIdKGGMNLsJw7TgVvp8lF+Vuo3YDfLo23jkxQ5SMV4RgPUy7F4Kov/bbhBlOglhuSv4
+	 gFOrEwdKmSsWyz8hTiIe4/irwF3ZxA9rnxS0OtT0g1wLAoMbONTZM2FGnDqhJbisGbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rF4gXnyG;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UGKBYeyj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FE90606A322;
-	Fri,  4 Dec 2026 11:53:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D076606A322;
+	Fri,  4 Dec 2026 11:53:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rF4gXnyG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75F401F00931;
-	Fri,  4 Dec 2026 11:53:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UGKBYeyj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB8721F00934;
+	Fri,  4 Dec 2026 11:53:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385203;
-	bh=si3lBOtRnyHiT6CQEnbkjqAhAg9fw9fQ3OCV5FsoMOI=;
+	s=korg; t=1796385206;
+	bh=wS4b0mhVlA6/Nj9HQiBh8UZew5RML1I+cp7iT6Llwz0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=rF4gXnyGq4J+qCkvI8EGlWDHulOEXAPbuPjpHLtnbrK99OT0ZWcL0ffcFiPV3IHlD
-	 lwa971UYN+oYFMy5Mn0z9MjJ4q1IqLuY9Si2aQq74L9ZcMFTDBFfD7yL1fbc7CZiXB
-	 QcnoboaTtIPLoyvDV+ms0CcOgjlXMTtZLHZagU8w=
+	b=UGKBYeyjjA0pViXBsc2vuBUnc+gMcdFyecQ8jTTARBZiof5of7lSDroRYax3TyUlE
+	 5dTJMoBHEH1el9b5Py0Qe/G4TFIzepGVkDXUIgcTueDKqqHmw61jRf8VyV/c4cbwSh
+	 WLEU5+LPcM0l7KYreEzFrNKV1rXCkyMRkdHjtwUc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Pauli Virtanen <pav@iki.fi>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Arnaldo Carvalho de Melo <acme@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0411/1167] Bluetooth: hci_sync: fix mesh adv timeout units
-Date: Fri,  4 Dec 2026 18:57:18 +0900
-Message-ID: <20261204100712.729021762@linuxfoundation.org>
+Subject: [PATCH 6.6 0456/1167] perf lock contention: Filter events before creating lock_stat
+Date: Fri,  4 Dec 2026 18:58:03 +0900
+Message-ID: <20261204100713.894269166@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,55 +69,127 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Pauli Virtanen <pav@iki.fi>
+From: Ian Rogers <irogers@google.com>
 
-[ Upstream commit 8a8d51eeedebfa5aaaae7720f2fb2aa1a67b8587 ]
+[ Upstream commit c58d1598e79554cc8f587668ab2ebcaeb616b076 ]
 
-Mesh adv instance timeout and duration are in milliseconds, see
-mesh_send_sync, hci_add_adv_instance.  hci_schedule_adv_instance_sync()
-and hci_enable_ext_advertising_sync() ignore this, and scale the timeout
-wrong.
+In report_lock_contention_begin_event(), lock_stat_findnew() was
+called before checking filters.nr_types (-Y), filters.nr_addrs (-L),
+and match_callstack_filter() (-S).
 
-Fix for mesh instances by using msecs_to_jiffies() in
-hci_schedule_adv_instance_sync and fixing the scaling in
-hci_enable_ext_advertising_sync.
+When a filtered-out lock event (such as a mutex contention when
+running with -Y spinlock) shared the same aggregation key as a
+subsequent matching event (for example, contention on the mutex's
+internal wait_lock spinlock from the same caller), the first event
+created the lock_stat entry with the filtered-out lock's flags and the
+second event reused that entry, causing non-spinlock entries to appear
+in -Y spinlock output.
 
-Fixes BlueZ "Mesh - Send cancel" test failures.
+Check the type, address, and callstack filters before looking up or
+creating the lock_stat entry.
 
-Fixes: b338d91703fa ("Bluetooth: Implement support for Mesh")
-Assisted-by: opencode:qwen3.8-flash-next sashiko
-Signed-off-by: Pauli Virtanen <pav@iki.fi>
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
-[ sashal: Non-mesh case keeps the existing msecs_to_jiffies(timeout * 1000) form because secs_to_jiffies() does not exist in this tree. ]
+Fixes: b4a7eff93c39f985 ("perf lock contention: Add -Y/--type-filter option")
+Reviewed-by: Namhyung Kim <namhyung@kernel.org>
+Signed-off-by: Ian Rogers <irogers@google.com>
+Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+[ sashal: adjusted context for the 6.6 API: lock_contention_caller() keeps its evsel argument, and the moved lookup block has no LOCK_AGGR_CGROUP case. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/bluetooth/hci_sync.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ tools/perf/builtin-lock.c | 59 +++++++++++++++++++++------------------
+ 1 file changed, 32 insertions(+), 27 deletions(-)
 
-diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
-index 2b5923493aef5..c21a9ffc26e43 100644
---- a/net/bluetooth/hci_sync.c
-+++ b/net/bluetooth/hci_sync.c
-@@ -1720,7 +1720,8 @@ int hci_enable_ext_advertising_sync(struct hci_dev *hdev, u8 instance)
- 	 * scheduling it.
- 	 */
- 	if (adv && adv->timeout) {
--		u16 duration = adv->timeout * MSEC_PER_SEC;
-+		u16 duration = adv->mesh ? adv->timeout :
-+					   adv->timeout * MSEC_PER_SEC;
+diff --git a/tools/perf/builtin-lock.c b/tools/perf/builtin-lock.c
+index bd294fd574972..644057defa50b 100644
+--- a/tools/perf/builtin-lock.c
++++ b/tools/perf/builtin-lock.c
+@@ -1067,6 +1067,7 @@ static int report_lock_contention_begin_event(struct evsel *evsel,
+ 	struct machine *machine = &session->machines.host;
+ 	struct map *kmap;
+ 	struct symbol *sym;
++	u64 *callstack = NULL;
  
- 		/* Time = N * 10 ms */
- 		set->duration = cpu_to_le16(duration / 10);
-@@ -2166,7 +2167,8 @@ int hci_schedule_adv_instance_sync(struct hci_dev *hdev, u8 instance,
- 		hdev->adv_instance_timeout = timeout;
- 		queue_delayed_work(hdev->req_workqueue,
- 				   &hdev->adv_instance_expire,
--				   msecs_to_jiffies(timeout * 1000));
-+				   adv->mesh ? msecs_to_jiffies(timeout) :
-+					       msecs_to_jiffies(timeout * 1000));
+ 	ret = get_key_by_aggr_mode(&key, addr, evsel, sample);
+ 	if (ret < 0)
+@@ -1102,32 +1103,6 @@ static int report_lock_contention_begin_event(struct evsel *evsel,
+ 		}
  	}
  
- 	/* If we're just re-scheduling the same instance again then do not
+-	ls = lock_stat_find(key);
+-	if (!ls) {
+-		char buf[128];
+-		const char *name = "";
+-
+-		switch (aggr_mode) {
+-		case LOCK_AGGR_ADDR:
+-			sym = machine__find_kernel_symbol(machine, key, &kmap);
+-			if (sym)
+-				name = sym->name;
+-			break;
+-		case LOCK_AGGR_CALLER:
+-			name = buf;
+-			if (lock_contention_caller(evsel, sample, buf, sizeof(buf)) < 0)
+-				name = "Unknown";
+-			break;
+-		case LOCK_AGGR_TASK:
+-		default:
+-			break;
+-		}
+-
+-		ls = lock_stat_findnew(key, name, flags);
+-		if (!ls)
+-			return -ENOMEM;
+-	}
+-
+ 	if (filters.nr_types) {
+ 		bool found = false;
+ 
+@@ -1157,7 +1132,7 @@ static int report_lock_contention_begin_event(struct evsel *evsel,
+ 	}
+ 
+ 	if (needs_callstack()) {
+-		u64 *callstack = get_callstack(sample, max_stack_depth);
++		callstack = get_callstack(sample, max_stack_depth);
+ 		if (callstack == NULL)
+ 			return -ENOMEM;
+ 
+@@ -1165,7 +1140,37 @@ static int report_lock_contention_begin_event(struct evsel *evsel,
+ 			free(callstack);
+ 			return 0;
+ 		}
++	}
++
++	ls = lock_stat_find(key);
++	if (!ls) {
++		char buf[128];
++		const char *name = "";
++
++		switch (aggr_mode) {
++		case LOCK_AGGR_ADDR:
++			sym = machine__find_kernel_symbol(machine, key, &kmap);
++			if (sym)
++				name = sym->name;
++			break;
++		case LOCK_AGGR_CALLER:
++			name = buf;
++			if (lock_contention_caller(evsel, sample, buf, sizeof(buf)) < 0)
++				name = "Unknown";
++			break;
++		case LOCK_AGGR_TASK:
++		default:
++			break;
++		}
++
++		ls = lock_stat_findnew(key, name, flags);
++		if (!ls) {
++			free(callstack);
++			return -ENOMEM;
++		}
++	}
+ 
++	if (callstack) {
+ 		if (ls->callstack == NULL)
+ 			ls->callstack = callstack;
+ 		else
 -- 
 2.53.0
 
