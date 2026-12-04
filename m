@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384265;
-	b=zJajc6YpPWPgHlaRONSIGFSmPTFj1d0KqqSRdV83JZLh7R1xfQN7UVAu6r6rG/vUUetN
-	 J1Puhfyy4Tl4TPjipKMtdgWzIU2SyGi4CTpNz/vsbpo8QU36fb7E5k2aVopK1MSaAEhDm
-	 aJ6HTd171cuBIyqIwfdwORMY+kgY84blpVVcq2tf5Gyu7NV69DOV9zEpxKDq8J+PDb9Pd
-	 pdYCnqzN1SHUMcqhPTYww33j0G+T1fSaPDTfz1Wzogx4Lo/A7lYYTC873uGzFU9iC+fLz
-	 uNUGCrpF7i7sq92a4v8OIKcc6a8TAQYbMa5pFVbzeM/0co+PzB7xmxKg7u4j4Cjdsqg==
+	t=1796384267;
+	b=bV/GXIKo2A4UMbvhCf4WE7CnPMBpS0JyBt4unDZ38J9wa055zKkhMxW7/H51wrVbDgJv
+	 wrYzvb7RajFx0tsSp/BXxKEDr0ywSOhGrOKg2jnWEb9Vg80v84AT/g242zXgBhEgucp5q
+	 nsDPqa/IxubsI5x3OofPA/+s0Y6yLDOGJCO0vwmF1VGrrIKPqXFqEWNJwaoanDJhf5ABX
+	 3kKmtdK89NAnbWblZS22ZyfK4Lc2nKyrF7vfizG4ZdNnRpp98TYo3WFZWXL68uvexQrPp
+	 eq6lcqprPZpVwKLo2bi+8M1wYniwh1yyguzsE2tRYB19y9zkIb1p6+RweEQASeCwLuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384265;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384267;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=jXM5nNi7HGeXzYoCOCMH1UgOWaCMaPeBjGOnDzON3aA=;
-	b=ypVZtsbgprw98y2zNX/v8L39pzmmz3L39uVcPVCWzw4U9r8iyOThlMTOzMd902Iox2Dy
-	 6eBZFPtLQTUOVe+/IkhbWn9xdX8lFziOMMl4ivKEY8nUkr42yhSi3gPe/UnZ0aRbnn3Y5
-	 y5s1A8C4J7S6JWQLB2o1gQtt8S7V+88k1OgrsGJgSXa0+A+ZEhNN+AOOO+Is9EJDzL7O7
-	 /jMnSSQEQ7UVvMXatSZYBdIuJvKnB1Imv1Y4gChSRYO5HyM/+LWNo8rO6ng4Pymv9pFmh
-	 Lz+XlESPLcVmCv7SiHi+ZS2kNz99xi+01Itd89h/L+YdiDksA9DgPO3eQkbC/EGxwAA==
+	bh=YJ299o0CCud68NGonDyA337qesR+LkZCVLKKqqBdg+8=;
+	b=M4oSwqAM79trAnNypQVs1LWx030kgTEBgze40JPaUy4GmeUWmfn1J7XpsB+0aauqamTS
+	 rWjOp6Gzs0dwmovzvFepLlBhTrBb9k9MFBTo8RrVHRS60NsV9o9nurq6ljuYC7+vMMLq8
+	 etuzoblELl9INgpDUgWO4vrz9zZXMt7Oyx2F31h/8HxCfOXcvheKTcKVSIe3W1D/DuRGZ
+	 nxGqdBg2OUjCHejH8kDb88yUO7drZUiZEIZPGo4BSUv4LVLXYcFysMK1na7lZB2/979Lq
+	 9ToirgoigUcTWEvbgQZHbF9z/DdP2jrGo+km+ITRXQ/X+49beiYzNK2XuKheAsq7FfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WUJ6WyxA;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1qoV6pkq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5386C606A322;
-	Fri,  4 Dec 2026 11:37:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BF26606A322;
+	Fri,  4 Dec 2026 11:37:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WUJ6WyxA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB9541F000C2;
-	Fri,  4 Dec 2026 11:37:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1qoV6pkq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 131A51F000CE;
+	Fri,  4 Dec 2026 11:37:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384265;
-	bh=jXM5nNi7HGeXzYoCOCMH1UgOWaCMaPeBjGOnDzON3aA=;
+	s=korg; t=1796384267;
+	bh=YJ299o0CCud68NGonDyA337qesR+LkZCVLKKqqBdg+8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WUJ6WyxAYrLSdbE/lYLJGmJCyYT4qi1XzeCmx5c9WEFCAbIdLu/QOUaA0DEM8e4jY
-	 JZfQZVQaQvZeMAwaTNRy0gzUxr9UBq4aqDK7x179rLQ4iJHdfcLm2tIMwIwod25BQ1
-	 +DuwEXmV3Si4xPkBHgfpe78PjV8k82u4SJ+4CHNI=
+	b=1qoV6pkq4XPS7D4IBg4FrMXy2ZKgMjCwBwcKGAYMTxUE3uxQ0vvuky8RCxe4Nj7yb
+	 iYCH6LK3X2/xVExpaEZWFB4fHyeU1+r5lnBGFR+Fyk9tLrKvxs8Uo2bV/Z9vTfXAz/
+	 ZCrL/lOEJyIbuvP43R/sndbkIVYFoJFOLOuFY0sY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Mason <mason@kernel.org>,
-	Alexei Starovoitov <ast@kernel.org>,
+	Alban Bedel <alban.bedel@lht.dlh.de>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0078/1167] bpf: Check the offset in bpf_skb_generic_{push,pop}()
-Date: Fri,  4 Dec 2026 18:51:45 +0900
-Message-ID: <20261204100704.116464186@linuxfoundation.org>
+Subject: [PATCH 6.6 0079/1167] spi: Fix ACPI SPI resources using relative path
+Date: Fri,  4 Dec 2026 18:51:46 +0900
+Message-ID: <20261204100704.145262020@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,66 +68,55 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chris Mason <mason@kernel.org>
+From: Alban Bedel <alban.bedel@lht.dlh.de>
 
-[ Upstream commit ee36c9aa44ef300cd651074bd97552b229337f85 ]
+[ Upstream commit 4825287f6d2346e9273f35a928d1ef40e68bc58b ]
 
-To make room for len bytes at offset off, bpf_skb_generic_push() moves the
-first off bytes and clears len bytes after them. It assumes that the first
-off bytes are in the linear part. But in bpf_skb_adjust_room() off can be
-the end of the IP header, and this header can be in a frag. Then the
-function reads and writes after skb->tail, and can damage skb_shared_info.
+ACPI resources can use relative path when pointing to other
+resources. This didn't work with SPISerialBus resources because the
+device defining the resource was not passed to acpi_get_handle().
 
-bpf_skb_generic_pop() checks off + len, but this u32 sum can wrap to a
-small value. bpf_skb_adjust_room() and bpf_skb_change_proto() calculate off
-from skb_mac_header_len(). This length is a very large u32 when
-network_header < mac_header. Then the check can pass, and memmove() reads
-and writes far outside the skb.
+Pass the ACPI device handle through the lookup context to also allow
+for relative paths.
 
-Return -ENOMEM from both functions, like the present check, when
-off > skb->len. Thus the sum cannot wrap. In bpf_skb_generic_push() also
-pull the first off bytes into the linear part. Now bpf_skb_adjust_room()
-fails when a prog grows an skb that ends before off. network_header stays
-wrong.
-
-Fixes: 6578171a7ff0 ("bpf: add bpf_skb_change_proto helper")
-Fixes: 2be7e212d541 ("bpf: add bpf_skb_adjust_room helper")
-Signed-off-by: Chris Mason <mason@kernel.org>
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261101190535.1454146-28-alexei.starovoitov@gmail.com
+Signed-off-by: Alban Bedel <alban.bedel@lht.dlh.de>
+Link: https://patch.msgid.link/20261001153507.2011806-1-alban.bedel@lht.dlh.de
+Signed-off-by: Mark Brown <broonie@kernel.org>
+Stable-dep-of: 2d0953ab69d3 ("spi: acpi: only look up the IRQ of confirmed SPI devices")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/core/filter.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ drivers/spi/spi.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/net/core/filter.c b/net/core/filter.c
-index d013cfa1e4857..34713be30ac5a 100644
---- a/net/core/filter.c
-+++ b/net/core/filter.c
-@@ -3295,6 +3295,10 @@ static void bpf_skb_change_protocol(struct sk_buff *skb, u16 proto)
+diff --git a/drivers/spi/spi.c b/drivers/spi/spi.c
+index 9681b05e0d5b6..9cc5371326104 100644
+--- a/drivers/spi/spi.c
++++ b/drivers/spi/spi.c
+@@ -2468,6 +2468,7 @@ EXPORT_SYMBOL_GPL(spi_new_ancillary_device);
+ #ifdef CONFIG_ACPI
+ struct acpi_spi_lookup {
+ 	struct spi_controller 	*ctlr;
++	acpi_handle		device_handle;
+ 	u32			max_speed_hz;
+ 	u32			mode;
+ 	int			irq;
+@@ -2564,7 +2565,7 @@ static int acpi_spi_add_resource(struct acpi_resource *ares, void *data)
+ 			if (lookup->index != -1 && lookup->n++ != lookup->index)
+ 				return 1;
  
- static int bpf_skb_generic_push(struct sk_buff *skb, u32 off, u32 len)
- {
-+	/* The bytes in front of @off are moved with skb->data. */
-+	if (unlikely(off > skb->len || !pskb_may_pull(skb, off)))
-+		return -ENOMEM;
-+
- 	/* Caller already did skb_cow() with meta_len+len as headroom,
- 	 * so no need to do it here.
- 	 */
-@@ -3315,9 +3319,10 @@ static int bpf_skb_generic_pop(struct sk_buff *skb, u32 off, u32 len)
- 	void *old_data;
+-			status = acpi_get_handle(NULL,
++			status = acpi_get_handle(lookup->device_handle,
+ 						 sb->resource_source.string_ptr,
+ 						 &parent_handle);
  
- 	/* skb_ensure_writable() is not needed here, as we're
--	 * already working on an uncloned skb.
-+	 * already working on an uncloned skb. The first test
-+	 * keeps off + len from wrapping.
- 	 */
--	if (unlikely(!pskb_may_pull(skb, off + len)))
-+	if (unlikely(off > skb->len || !pskb_may_pull(skb, off + len)))
- 		return -ENOMEM;
+@@ -2656,6 +2657,7 @@ struct spi_device *acpi_spi_device_alloc(struct spi_controller *ctlr,
+ 		return ERR_PTR(-EINVAL);
  
- 	old_data = skb->data;
+ 	lookup.ctlr		= ctlr;
++	lookup.device_handle	= acpi_device_handle(adev);
+ 	lookup.irq		= -1;
+ 	lookup.index		= index;
+ 	lookup.n		= 0;
 -- 
 2.53.0
 
