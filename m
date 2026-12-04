@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385404;
-	b=fSU2uMbEwSclyq8gqzOqzRqwnaiOrqfTHM8KlvzeiWsum//Sot1Ie4vxkog5RUCd2s19
-	 cGgQxWB2IyY0vBXL75YicYCRkhrLutNK9PIcJ8cJrUOAP7k873+D2QOVxEnEoyLxWVqRj
-	 0G+w+elFAkJFyT1+es9esB9ZmI7ONVWxHh47BidZL1grgKycc0vmnXfXY6MWOlSSlmr84
-	 adiqZ7d1tp9aSWyJCcRnAVxIsc2i0v3b5jTMp/VF7qAAC+C4gI/f8YEtPKNXbg0cKlQgo
-	 5MdRW9bPkdR4I2Gfk5e/KucZH+EFpJluHrSfB09e0sXBXYxL/lGNzIx9mFqMw8WhsRQ==
+	t=1796385407;
+	b=mBs1vuELSJmUzQ6H+2pBdGuJR8nCSsrf2SSAoHQmMhju++Ds4LiH0gtFaVRya/kTMMDr
+	 zBJzF/wPNN87oLlKnL6WlFf+khE6KrQ3tzyIJv9VQmxWG33XspVf6fxJ0yFMr+kaSbTSi
+	 ghZlmOsGziTjKSOJI0XM2I73XuTFc+9gi9qLrTTcH4COpK2KrZCQcPUmiuBvZpwmdljer
+	 aFJ1YPiuAc74aU/w7jP3MvelekFY3YuvV8YD7lKfG+wq2d57M+S3KPUd5RsIJ/b2dTSwY
+	 3BkbDNgyQQCLe2foPJD4jlFw4umH7iwOWegYc36z3H7GRJ7qzsqglYkhfJ80Q0Z5WFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385404;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385407;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=L/JUOhhe+OUEh6VtkGobBPNXq2cACg9RE2gRi27KXEA=;
-	b=ONHT4nJyqZEKrkBvxHjQmkyoNxf1zf18v8XjL863ngVhp5Z8fsRzt1MiD1qjYjfsnxQt
-	 nA1MG94KZEIOVN4B9OexQULSgJRXu8N9tc8jRxZpSAkK0Z5BckMTJsMOnzT1bYXmOorqR
-	 WM3dexKMk1sQd6GKELiJuByzwr6RC5BW81rVozwSTwGCiwGkZcPXHb42i3UnIM1kNK8Lr
-	 txnX0VGV7gk0uyEi7WMbD4UmShYbj0qZ91E2x6QRpo3c8lenNuz2qFk4baL/F2xBRX95S
-	 y/nXGlSK1ZMSRG9hV3yMET/BbiH3nPVN0VdrNOmQOGKLVaxNdpTRQqgixcvYH6Y6FoA==
+	bh=o/3qWptD/nFXpVz9qI8+ZTFCJAxxj6ziaqU/1o8jKNI=;
+	b=Fl7zbDxwcS2MG5v/ZitgG0Rqgl4Q+RV6ryzrRCMuhBmeEbuvVMIvSjat5bkP4H7+KPdG
+	 eRG4DVm5Vq5xxiysP6TK1m0Wfi/i5jTgBRJqSzYrpTf2SUWmw8YFrzQPG4zbWWWDsSBj7
+	 sKGCpvLqEzuSG+QywPRktjTG0RZ1S4uYS4xRgBAnCn62O+N0Or63rxwGiQR/UklbQPy4F
+	 kPUuNPDGQguL6CFo4En8y0I4rHexK5S6MP0xUcldOQCvlOc/ZJE8ClYTT183sSLWmxK6B
+	 7yfmlnfJxTEH41KD/6HLXnTBWThTb30GaYoCJMiBzMG3d3vuJxI7cpp2bRf206E1JjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=th8eSoOU;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IhBDkWwj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C551B606A322;
-	Fri,  4 Dec 2026 11:56:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E819606A32C;
+	Fri,  4 Dec 2026 11:56:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=th8eSoOU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F3351F000C2;
-	Fri,  4 Dec 2026 11:56:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IhBDkWwj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 876221F000C2;
+	Fri,  4 Dec 2026 11:56:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385404;
-	bh=L/JUOhhe+OUEh6VtkGobBPNXq2cACg9RE2gRi27KXEA=;
+	s=korg; t=1796385407;
+	bh=o/3qWptD/nFXpVz9qI8+ZTFCJAxxj6ziaqU/1o8jKNI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=th8eSoOUFrb2fKGY2IYObeiR2p1gzo3YJmThRVjY5xdH2xvFTpEveQGOZVsHRVyQq
-	 4qOa+Mdl5MjsDSDGmzddigA+EHbgonc47kBvDvXFcFnf25J7uTYrr1uvQ6YcqRAbHk
-	 58hBT3XG/UDVhNK8eMOriwC/ce+YDDxLzEZAb2Po=
+	b=IhBDkWwjcPa0P/Re2+HQQryaCV/3jGLS3sMCxKxlmE5W00B7m0jqthEVDM9I9NpWB
+	 yM8z5NI2BHYbsIo03vfj/Bxg52warwdvBP8y9Eyg54pbgQGv5tKCxjqjIwSgpmerH4
+	 43OnXgppXZK3U0kCbL+lL0/PAHLCpB8CYfOWXf+8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Beata Michalska <beata.michalska@arm.com>,
-	Catalin Marinas <catalin.marinas@arm.com>
-Subject: [PATCH 6.6 0541/1167] arm64: errata: Add Cortex-A715/A720 AMU core counter workaround
-Date: Fri,  4 Dec 2026 18:59:28 +0900
-Message-ID: <20261204100716.149327605@linuxfoundation.org>
+	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
+	"Gregory Price (Meta)" <gourry@gourry.net>,
+	Zi Yan <ziy@nvidia.com>
+Subject: [PATCH 6.6 0503/1167] mm/page_alloc: detect zonelist rebuilds from memory hot-add
+Date: Fri,  4 Dec 2026 18:58:50 +0900
+Message-ID: <20261204100715.163859127@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -67,153 +68,62 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Beata Michalska <beata.michalska@arm.com>
+From: Gregory Price (Meta) <gourry@gourry.net>
 
-commit be777145858218f591b4d9d19f3d40d3ecea9de3 upstream.
+commit e5db040c3d09c5d85dda70f736d4d1a6714b741e upstream.
 
-On Cortex-A715 (erratum 2738462) and Cortex-A720 (erratum 2738461),
-the AMEVCNTR00 counter may continue incrementing while the core
-remains in WFE with the clocks being enabled. The resulting core
-cycle count may become unreliable.
+The zonelist_update_seq retry was limited to CONFIG_MEMORY_HOTREMOVE,
+presumably because only hot-remove takes zones out of a zonelist.
 
-Add a workaround that effectively treats the AMU counter
-as unavailable.
+However, build_zonerefs_node() rewrites the zonelists in place, so
+onlining the first block of a zone shifts the entries that follow it
+in every zonelist containing that zone.  This can cause a spurious
+allocation failure for a __GFP_THISNODE caller.
 
-Cc: <stable@vger.kernel.org>
-Signed-off-by: Beata Michalska <beata.michalska@arm.com>
-Signed-off-by: Catalin Marinas <catalin.marinas@arm.com>
+For a node with only ZONE_NORMAL, onlining its first ZONE_MOVABLE block
+rewrites the node's ZONELIST_NOFALLBACK list as:
+
+  [NORMAL, NULL] -> [MOVABLE, NULL] -> [MOVABLE, NORMAL, NULL]
+
+A concurrent GFP_KERNEL | __GFP_THISNODE allocation can observe the
+intermediate list, skip ZONE_MOVABLE, and find no eligible zone. With
+CONFIG_MEMORY_HOTREMOVE=n, check_retry_zonelist() returns 0 and the
+allocation fails even though the node has free ZONE_NORMAL memory.
+
+Gate the sequence checks on CONFIG_MEMORY_HOTPLUG, which covers every
+configuration that rebuilds zonelists after boot.
+
+Fixes: 3d36424b3b58 ("mm/page_alloc: fix race condition between build_all_zonelists and page allocation")
+Cc: stable@vger.kernel.org
+Reviewed-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
+Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
+Link: https://patch.msgid.link/20261101021340.2251928-5-gourry@gourry.net
+Acked-by: Zi Yan <ziy@nvidia.com>
+Signed-off-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- Documentation/arch/arm64/silicon-errata.rst |    4 +++
- arch/arm64/Kconfig                          |   32 ++++++++++++++++++++++++++++
- arch/arm64/kernel/cpu_errata.c              |   20 +++++++++++++++++
- arch/arm64/kernel/cpufeature.c              |    3 +-
- arch/arm64/kernel/topology.c                |    3 +-
- arch/arm64/tools/cpucaps                    |    1 
- 6 files changed, 61 insertions(+), 2 deletions(-)
+ mm/page_alloc.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
---- a/Documentation/arch/arm64/silicon-errata.rst
-+++ b/Documentation/arch/arm64/silicon-errata.rst
-@@ -155,8 +155,12 @@ stable kernels.
- +----------------+-----------------+-----------------+-----------------------------+
- | ARM            | Cortex-A715     | #2645198        | ARM64_ERRATUM_2645198       |
- +----------------+-----------------+-----------------+-----------------------------+
-+| ARM            | Cortex-A715     | #2738462        | ARM64_ERRATUM_2738461       |
-++----------------+-----------------+-----------------+-----------------------------+
- | ARM            | Cortex-A715     | #3456084        | ARM64_ERRATUM_3194386       |
- +----------------+-----------------+-----------------+-----------------------------+
-+| ARM            | Cortex-A720     | #2738461        | ARM64_ERRATUM_2738461       |
-++----------------+-----------------+-----------------+-----------------------------+
- | ARM            | Cortex-A720     | #3456091        | ARM64_ERRATUM_3194386       |
- +----------------+-----------------+-----------------+-----------------------------+
- | ARM            | Cortex-A725     | #3456106        | ARM64_ERRATUM_3194386       |
---- a/arch/arm64/Kconfig
-+++ b/arch/arm64/Kconfig
-@@ -1011,6 +1011,38 @@ config ARM64_WORKAROUND_BROKEN_AMU_CONST
- 	# making it unreliable. As a result, AMU users should treat it as
- 	# unavailable rather than relying on misleading counter values.
+--- a/mm/page_alloc.c
++++ b/mm/page_alloc.c
+@@ -3654,7 +3654,7 @@ static DEFINE_SEQLOCK(zonelist_update_se
  
-+config ARM64_WORKAROUND_BROKEN_AMU_CORECNT
-+	bool
-+	# Targeting errata affecting AMEVCNTR00, the AMU core cycle counter.
-+	# On affected CPUs the counter may continue incrementing while core
-+	# remains in WFE with the clocks enabled.
-+	# This may lead to readings of said counter being unreliable.
-+	# How much though depends on the sampling intervals.
-+
-+config ARM64_ERRATUM_2738461
-+	bool "Cortex-A715/Cortex-A720: workaround for AMEVCNTR00 incrementing incorrectly"
-+	depends on ARM64_AMU_EXTN
-+	select ARM64_WORKAROUND_BROKEN_AMU_CORECNT
-+	default y
-+	help
-+	  This option adds the workaround for the following errata:
-+
-+	  * ARM Cortex-A715 erratum 2738462
-+	  * ARM Cortex-A720 erratum 2738461
-+
-+	  On affected cores the AMEVCNTR00 counter (AMU core frequency cycles
-+	  counter) may continue incrementing while the core remains in WFE
-+	  with the clocks being enabled.
-+	  This may result in inaccurate counter readings, with the magnitude
-+	  of the discrepancy depending on the sampling interval.
-+
-+	  With this workaround, reads of the affected counter return 0 in
-+	  the relevant paths. This causes users of the counter to treat it
-+	  as unavailable and is functionally equivalent to firmware disabling
-+	  the affected counter.
-+
-+	  If unsure, say Y.
-+
- config ARM64_ERRATUM_2457168
- 	bool "Cortex-A510: 2457168: workaround for AMEVCNTR01 incrementing incorrectly"
- 	depends on ARM64_AMU_EXTN
---- a/arch/arm64/kernel/cpu_errata.c
-+++ b/arch/arm64/kernel/cpu_errata.c
-@@ -289,6 +289,18 @@ static const struct midr_range workaroun
- };
- #endif /* CONFIG_ARM64_WORKAROUND_BROKEN_AMU_CONSTCNT */
+ static unsigned int zonelist_iter_begin(void)
+ {
+-	if (IS_ENABLED(CONFIG_MEMORY_HOTREMOVE))
++	if (IS_ENABLED(CONFIG_MEMORY_HOTPLUG))
+ 		return read_seqbegin(&zonelist_update_seq);
  
-+#ifdef CONFIG_ARM64_WORKAROUND_BROKEN_AMU_CORECNT
-+static const struct midr_range workaround_amu_corecnt_list[] = {
-+#ifdef CONFIG_ARM64_ERRATUM_2738461
-+	/* Cortex-A715 r0p0 - r1p3 */
-+	MIDR_RANGE(MIDR_CORTEX_A715, 0, 0, 1, 3),
-+	/* Cortex-A720 r0p0 - r0p1 */
-+	MIDR_RANGE(MIDR_CORTEX_A720, 0, 0, 0, 1),
-+#endif
-+	{}
-+};
-+#endif /* CONFIG_ARM64_WORKAROUND_BROKEN_AMU_CORECNT */
-+
- #ifdef CONFIG_CAVIUM_ERRATUM_23154
- static const struct midr_range cavium_erratum_23154_cpus[] = {
- 	MIDR_ALL_VERSIONS(MIDR_THUNDERX),
-@@ -788,6 +800,14 @@ const struct arm64_cpu_capabilities arm6
- 		CAP_MIDR_RANGE_LIST(workaround_amu_constcnt_list)
- 	},
- #endif
-+#ifdef CONFIG_ARM64_WORKAROUND_BROKEN_AMU_CORECNT
-+	{
-+		.desc = "Broken AMU AMEVCNTR00 (core cycle counter)",
-+		.capability = ARM64_WORKAROUND_BROKEN_AMU_CORECNT,
-+		.type = ARM64_CPUCAP_WEAK_LOCAL_CPU_FEATURE,
-+		CAP_MIDR_RANGE_LIST(workaround_amu_corecnt_list)
-+	},
-+#endif
- #ifdef CONFIG_ARM64_ERRATUM_2038923
- 	{
- 		.desc = "ARM erratum 2038923",
---- a/arch/arm64/kernel/cpufeature.c
-+++ b/arch/arm64/kernel/cpufeature.c
-@@ -1950,7 +1950,8 @@ static void cpu_amu_enable(struct arm64_
- 		cpumask_set_cpu(smp_processor_id(), &amu_cpus);
+ 	return 0;
+@@ -3662,7 +3662,7 @@ static unsigned int zonelist_iter_begin(
  
- 		/* 0 reference values signal broken/disabled counters */
--		if (!this_cpu_has_cap(ARM64_WORKAROUND_BROKEN_AMU_CONSTCNT))
-+		if (!this_cpu_has_cap(ARM64_WORKAROUND_BROKEN_AMU_CONSTCNT) &&
-+		    !this_cpu_has_cap(ARM64_WORKAROUND_BROKEN_AMU_CORECNT))
- 			update_freq_counters_refs();
- 	}
- }
---- a/arch/arm64/kernel/topology.c
-+++ b/arch/arm64/kernel/topology.c
-@@ -262,7 +262,8 @@ static void cpu_read_corecnt(void *val)
- 	 * counter read is properly handled as an error case by the users of the
- 	 * counter.
- 	 */
--	*(u64 *)val = read_corecnt();
-+	*(u64 *)val = this_cpu_has_cap(ARM64_WORKAROUND_BROKEN_AMU_CORECNT) ?
-+		      0UL : read_corecnt();
- }
+ static unsigned int check_retry_zonelist(unsigned int seq)
+ {
+-	if (IS_ENABLED(CONFIG_MEMORY_HOTREMOVE))
++	if (IS_ENABLED(CONFIG_MEMORY_HOTPLUG))
+ 		return read_seqretry(&zonelist_update_seq, seq);
  
- static void cpu_read_constcnt(void *val)
---- a/arch/arm64/tools/cpucaps
-+++ b/arch/arm64/tools/cpucaps
-@@ -101,3 +101,4 @@ WORKAROUND_SPECULATIVE_AT
- WORKAROUND_SPECULATIVE_SSBS
- WORKAROUND_SPECULATIVE_UNPRIV_LOAD
- WORKAROUND_BROKEN_AMU_CONSTCNT
-+WORKAROUND_BROKEN_AMU_CORECNT
+ 	return seq;
 
 
