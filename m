@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379887;
-	b=A+PqsStV2Sva/y7o2Tk0WuvyIKPIvv8fY4Dv0ZjZHw4HJJ5RGI5Vb9yJhuKXAXzZGSGN
-	 meen5m8ixQgnJQbuzCz9fiCATnY9zNtEoV4z55WIUXhu66E+gJAa58a4FxD2rjANe179O
-	 5O0M/riY1QqlFgAOn0+fFX+5nK7aom2tm3ob5+ib5xL483ZaJotl1ZrebJod0fZnx8fMB
-	 oUAe+gZAGO9NGREIWKnzioOyB2//LwP6BS/GcteORvwVdoGmIrnabMAecVAVhaoLExdfI
-	 Z4eTrXJvM2kjLItN6ITzXm5hn0HusODM0q8QqWWBtlEqHHvHHHyBnbSCOJYwN43F9dA==
+	t=1796379889;
+	b=TKLOpaq0InOVx0b1qtfiPwfWtrw5yvQU3NNnAHqyas2xppf1OL5sQh0AAvKNgh1thnQ+
+	 wjOeu1NwxShgb2mWS9fKjbGkhN7wJZJeHjjaymopajQSSZnE9DK98641Fa51gzEH5y4cU
+	 BH751Bj6TMb0RAhYc6JeDYns9msVi3l7e3aGeo32hSsXT5XacurDMNppE4uEVayXJXD7I
+	 FI6ZYruzyPFG1EZaGJnNo0RyxiTls8F+JWXQvLF8in8LMvOg/HIK1ZMibxcrGfm0orI0E
+	 Cnc1EEuMqoFNiL9lkT/yFn+Ku02Y0zXPL95lvA7OGZ5/cd29VRbOFBnKuV7XDLCBR/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379887;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379889;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=7pv81ZzzZfptzXehbwdq0ZB7HrmqXQARWADB3zIFaQ0=;
-	b=e9YbaNJJpOAfkGI+CIDe8z2ZDw7NLssZIqCQ3UAt6yWWXUJcy7r3txd8sEcj8ilQGi0z
-	 cuTdhnoPdW/Js58m62+eUI53S+DtEDDTSKCylKwDv5ds8uJkLVF389yGOfWG/wjriv7TC
-	 /Q+O2csw/O2N+SbFL4VjifrwRUDAsuZThNz6OpOQu9osivECTe2lQwSCcSi+pi5hwXnNW
-	 TukLduAXBd/3lLnNxov9rBNjnQ1RWrKLh7qxu1rssGP1MEsxQApdu3vV09A+lURn0rQSk
-	 13m1OSeFTrMU9EMlxqLN6QaQepTxDQ9nmYwXNyzbiuYGLGSBWJMTkZVo6GpqTYE7SHw==
+	bh=Zg6RFlhhJ5EJ6uV/do8nliipffgp/6WA6Ygy3OaS8N4=;
+	b=XvJEePh0Kl/wyo0Shp4/y3tN/64Z8lg1QyPv0uTEkDz/P0EAip2nbQ8KzYQM92ZGF8Aj
+	 C36J2AJHEeup7SNb/swqLMqG2fN/sWNfuEWh9CrtDiswmdGwCRwi5JGNyZGMBRdtenMq5
+	 O1Ac9tN15og7c3V30MSHq48ejbTWW9pMvBTsJ0/JuuBYtDDgxToQP76NzkRpJBeZQmdSY
+	 gONczusIWdJH++bw/VBc0xG22gEGGWqXBU2i0OPmuqxK2Do8aKc8zwGZDnptTBcn04JqF
+	 cSCRUZ9aLhkgwP4522K5RcrNPAL/35R82oeNdeAnf34CbYYCJQ/oHkVRLHpxVW6M66w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EImfyTRQ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AG0uM58g;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F0E6606A332;
-	Fri,  4 Dec 2026 10:24:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D13CD606A32D;
+	Fri,  4 Dec 2026 10:24:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EImfyTRQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 076E11F000C2;
-	Fri,  4 Dec 2026 10:24:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AG0uM58g
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49EEE1F000C2;
+	Fri,  4 Dec 2026 10:24:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379887;
-	bh=7pv81ZzzZfptzXehbwdq0ZB7HrmqXQARWADB3zIFaQ0=;
+	s=korg; t=1796379889;
+	bh=Zg6RFlhhJ5EJ6uV/do8nliipffgp/6WA6Ygy3OaS8N4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EImfyTRQkSI3lDTBJgA+UiL39AyRPeBg6KkDL1kR8An0bnvdBepxPwo9IMgGaSvy7
-	 5iZBmvzgKD6t6WR9ko4knY9KWx+Eha+TcZ7Su/EVh0589tefLeDa63trNO3OyW6rBR
-	 uh52X+I4QH0lyMhgtRgIjrZzJKLh7nuwTHVQle4c=
+	b=AG0uM58gX1dYNC+eKGHqbzkhbYMYqoJ/GfbiO4PtQAc73iL/cAO5GXJu4s8pYK8rN
+	 P4SEGxEkrjsrNSPjWfuaLkTY+QNnupRgH5dlTFLDUw7ojRYbGiy0qMO/8AOLXdKpyC
+	 ZGrl7naa418+0DB5BlIoDY44D0hhhyt6GcWYZumM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	David Howells <dhowells@redhat.com>,
 	Paulo Alcantara <pc@manguebit.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 037/742] smb: client: dont fail writeback preparation if the task is dying
-Date: Fri,  4 Dec 2026 18:58:21 +0900
-Message-ID: <20261204100636.057139794@linuxfoundation.org>
+Subject: [PATCH 7.3 038/742] smb: client: retry writeback after losing the connection, share or handle
+Date: Fri,  4 Dec 2026 18:58:22 +0900
+Message-ID: <20261204100636.081969890@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -70,177 +70,441 @@ Content-Transfer-Encoding: 8bit
 
 From: Paulo Alcantara <pc@manguebit.org>
 
-[ Upstream commit 29ead886deaa1344a43ab68b1ea305ea2c86c378 ]
+[ Upstream commit 59d223256f5912263a1a8d2b5b0c5abf9542cf7d ]
 
-cifs_prepare_write() may need to reopen an invalidated handle and to wait
-for credits, both from the context of the task doing writeback.  A dying
-task gets the reopen refused at send time and the killable credit wait
-interrupted, so the subrequest is failed and, as with refused sends, its
-folios end writeback clean and the data is lost.
+Writeback still fails, dropping its data, when a write gets back an
+error that only means the client lost track of the server for a while:
 
-For writeback in a dying task, skip both and prepare a credit-less
-subrequest capped at SMB2_MAX_BUFFER_SIZE, as already done when the
-server is low on credits.  It gets issued from cifswritebackd, which
-reopens the handle if needed and takes a single credit when sending,
-neither of which can be interrupted there.  Do the same when the reopen
-or credit wait fails because a fatal signal arrived meanwhile.
+ - -EHOSTDOWN from smb2_reconnect() when a soft mount's server stays
+   unreachable for longer than the reconnect wait, or from
+   STATUS_HOST_UNREACHABLE,
+ - -EREMCHG from STATUS_NETWORK_NAME_DELETED, for which the receive path
+   already marks the tcon for reconnect,
+ - -EBADF from STATUS_FILE_CLOSED or STATUS_INVALID_HANDLE, e.g. after
+   the server lost a durable handle,
+ - -ENETRESET and -ESHUTDOWN from STATUS_CONNECTION_RESET and
+   STATUS_REMOTE_DISCONNECT,
+ - any replayable error on SMB1, whose async write never retries them,
+   while it retries writes cut short by a reconnect forever, regardless
+   of soft mounts.
 
-cifs_begin_writeback() reopens the handle too when all the writable ones
-got invalidated, e.g. by a reconnect.  If that fails, there is no
-upload stream, so netfs ends writeback of every folio clean with no
-error recorded.  Take an invalidated handle as is there and leave
-reopening it to cifs_prepare_write().  If there is no writable handle at
-all, record -EIO for the mapping, so that the loss gets reported.
+Reopening the handle needed by a read or write is worse:
+cifs_prepare_write() and cifs_issue_read() retry cifs_reopen_file() only
+on -EAGAIN, with no limit and no delay, and fail on anything else.  A
+server failing the reopen with a status mapped to -EAGAIN, such as
+STATUS_INSUFFICIENT_RESOURCES, makes them spin forever, past umount -f
+and, when netfs retries from a worker, with no signal to stop them,
+while any of the errors above fails writeback right away.
 
-Fixes: 3ee1a1fc3981 ("cifs: Cut over to using netfslib")
+Retry writeback failing with any of these, as already done for
+interrupts and allocation failures, with backoff and giving up on umount
+-f.  On -EBADF, have the retry mark the handle invalid, so that it gets
+reopened, unless it got reopened since the write was issued: a late
+-EBADF would otherwise get the new handle replaced too, leaving it open
+on the server along with any byte-range locks pushed to it.  Subrequests
+of the same request can fail -EBADF concurrently on different channels,
+so record the bad reopen generation atomically (keeping the newest),
+decide the invalidation under the handle lock, and have a reopen publish
+its new fid before its generation so a -EBADF is attributed to the fid
+that was actually sent.
+
+When writeback finally gives up on any of these errors, record -EIO for
+it instead, so that fsync(2) and close(2) don't return transient or
+internal errors such as -EAGAIN or -ERESTARTSYS.
+
+Retry reopens as the read or write needing them gets retried: as above
+for writeback, otherwise per the hard and retrans mount options on
+replayable errors, with backoff and giving up on umount -f.  If any
+channel of the session got reconnected meanwhile, retry once regardless,
+as the reconnect may be what failed the reopen; the next attempt waits
+for the reconnect to finish.  Never retry reopens on interrupts or once
+the task is dying, so that dying tasks don't spin there; for writeback,
+issue the subrequest without credits instead, as done for dying tasks,
+so that it gets retried from the netfs collector, where no signals are
+pending.
+
+Don't reopen for requests that predate a umount -f either, unless it is
+a first attempt on a connected server, as with issuing them.  Once a
+reopen for writeback gives up, fail the other subrequests of the
+request right away, rather than each waiting out a retry window of its
+own.
+
+Reopen handles for reads in prepare, before acquiring credits, as
+already done for writes, so that reads don't hold credits across a
+reopen.  A read whose handle or credits went stale before it could be
+sent is retried regardless of mount options, after the backoff, so that
+prepare reopens and takes fresh credits; check a write's credits the
+same way.
+
+Fixes: 69c3c023af25 ("cifs: Implement netfslib hooks")
 Reviewed-by: David Howells <dhowells@redhat.com>
 Signed-off-by: Paulo Alcantara <pc@manguebit.org>
 Cc: stable@vger.kernel.org
-[ sashal: moved cifs_writeback_dying() above cifs_prepare_write() so the new calls compile, because the earlier backport had left it after that function. ]
+Stable-dep-of: 9bd8ee0c1614 ("smb: client: don't replay handle reopens inside SMB2_open()")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/smb/client/cifsglob.h |  1 +
- fs/smb/client/file.c     | 49 +++++++++++++++++++++++++++++-----------
- 2 files changed, 37 insertions(+), 13 deletions(-)
+ fs/smb/client/cifsglob.h |   4 +
+ fs/smb/client/cifssmb.c  |   6 +-
+ fs/smb/client/file.c     | 207 ++++++++++++++++++++++++++++++++++-----
+ 3 files changed, 188 insertions(+), 29 deletions(-)
 
 diff --git a/fs/smb/client/cifsglob.h b/fs/smb/client/cifsglob.h
-index 68f56547ef721..c70c214ac7cc6 100644
+index c70c214ac7cc6..6193340963845 100644
 --- a/fs/smb/client/cifsglob.h
 +++ b/fs/smb/client/cifsglob.h
-@@ -1898,6 +1898,7 @@ enum cifs_find_flags {
- 	FIND_NO_PENDING_DELETE	= (1U << 2),
- 	FIND_OPEN_FLAGS		= (1U << 3),
- 	FIND_NO_DIRECT		= (1U << 4),
-+	FIND_NO_REOPEN		= (1U << 5),
+@@ -1462,6 +1462,7 @@ struct cifsFileInfo {
+ 	int count;
+ 	spinlock_t file_info_lock; /* protects four flag/count fields above */
+ 	struct mutex fh_mutex; /* prevents reopen race after dead ses*/
++	unsigned int reopens;
+ 	struct cifs_search_info srch_inf;
+ 	struct work_struct oplock_break; /* work for oplock breaks */
+ 	struct work_struct put; /* work for the final part of _put */
+@@ -1487,6 +1488,8 @@ struct cifs_io_request {
+ 	struct cifsFileInfo		*cfile;
+ 	pid_t				pid;
+ 	int				umount_aborts;
++	bool				reopen_gave_up;
++	atomic_t			bad_reopens;	/* 0 or bad gen + 1 */
  };
  
- #define   MID_FREE 0
+ /* asynchronous read support */
+@@ -1501,6 +1504,7 @@ struct cifs_io_subrequest {
+ 	int				result;
+ 	bool				have_xid;
+ 	bool				replay;
++	unsigned int			reopens;
+ 	unsigned int			retries;	/* number of retries so far */
+ 	unsigned int			cur_sleep;	/* time to sleep before replay */
+ 	unsigned long			retry_deadline;
+diff --git a/fs/smb/client/cifssmb.c b/fs/smb/client/cifssmb.c
+index 8283a7ac44c00..ae81d00fddd9d 100644
+--- a/fs/smb/client/cifssmb.c
++++ b/fs/smb/client/cifssmb.c
+@@ -1949,12 +1949,14 @@ cifs_writev_callback(struct TCP_Server_Info *server, struct mid_q_entry *mid)
+ 		break;
+ 	case MID_REQUEST_SUBMITTED:
+ 		trace_netfs_sreq(&wdata->subreq, netfs_sreq_trace_io_req_submitted);
+-		__set_bit(NETFS_SREQ_NEED_RETRY, &wdata->subreq.flags);
++		if (wdata->rreq->origin != NETFS_WRITEBACK)
++			__set_bit(NETFS_SREQ_NEED_RETRY, &wdata->subreq.flags);
+ 		result = -EAGAIN;
+ 		break;
+ 	case MID_RETRY_NEEDED:
+ 		trace_netfs_sreq(&wdata->subreq, netfs_sreq_trace_io_retry_needed);
+-		__set_bit(NETFS_SREQ_NEED_RETRY, &wdata->subreq.flags);
++		if (wdata->rreq->origin != NETFS_WRITEBACK)
++			__set_bit(NETFS_SREQ_NEED_RETRY, &wdata->subreq.flags);
+ 		result = -EAGAIN;
+ 		break;
+ 	case MID_RESPONSE_MALFORMED:
 diff --git a/fs/smb/client/file.c b/fs/smb/client/file.c
-index 4da53f84196f1..e999d94ac44fb 100644
+index e999d94ac44fb..2f073088f5700 100644
 --- a/fs/smb/client/file.c
 +++ b/fs/smb/client/file.c
-@@ -94,6 +94,12 @@ static bool cifs_io_aborted(struct cifs_io_subrequest *subreq)
+@@ -94,12 +94,135 @@ static bool cifs_io_aborted(struct cifs_io_subrequest *subreq)
  	       tcon->need_reconnect;
  }
  
-+static bool cifs_writeback_dying(struct netfs_io_subrequest *subreq)
++static bool cifs_writeback_transient(int rc)
 +{
-+	return subreq->rreq->origin == NETFS_WRITEBACK &&
-+		fatal_signal_pending(current);
++	if (is_replayable_error(rc) || is_interrupt_error(rc))
++		return true;
++
++	switch (rc) {
++	case -ENOMEM:
++	case -EHOSTDOWN:
++	case -ENETRESET:
++	case -ESHUTDOWN:
++	case -EREMCHG:
++	case -EBADF:
++		return true;
++	}
++	return false;
++}
++
++static int cifs_writeback_error(struct netfs_io_subrequest *subreq, int rc)
++{
++	if (subreq->rreq->origin == NETFS_WRITEBACK &&
++	    cifs_writeback_transient(rc))
++		return -EIO;
++	return rc;
++}
++
+ static bool cifs_writeback_dying(struct netfs_io_subrequest *subreq)
+ {
+ 	return subreq->rreq->origin == NETFS_WRITEBACK &&
+ 		fatal_signal_pending(current);
+ }
+ 
++static unsigned int cifs_ses_reconnects(struct cifs_ses *ses)
++{
++	unsigned int n = 0;
++
++	guard(spinlock)(&ses->chan_lock);
++	for (size_t i = 0; i < ses->chan_count; i++) {
++		struct TCP_Server_Info *server = ses->chans[i].server;
++
++		if (server)
++			n += READ_ONCE(server->reconnect_instance);
++	}
++	return n;
++}
++
++static bool cifs_tcon_reconnecting(struct cifs_tcon *tcon)
++{
++	struct cifs_ses *ses = tcon->ses;
++
++	if (tcon->need_reconnect)
++		return true;
++
++	guard(spinlock)(&ses->chan_lock);
++	for (size_t i = 0; i < ses->chan_count; i++) {
++		struct TCP_Server_Info *server = ses->chans[i].server;
++
++		if (server && READ_ONCE(server->tcpStatus) == CifsNeedReconnect)
++			return true;
++	}
++	return false;
++}
++
++static int cifs_reopen_file_retry(struct cifsFileInfo *cfile, bool can_flush,
++				  struct cifs_io_subrequest *subreq)
++{
++	bool writeback = subreq->rreq->origin == NETFS_WRITEBACK;
++	struct cifs_tcon *tcon = tlink_tcon(cfile->tlink);
++	struct cifs_ses *ses = tcon->ses;
++	unsigned int reconnects;
++	bool free_retry = true;
++	bool retrying = false;
++	int rc;
++
++	if (writeback && READ_ONCE(subreq->req->reopen_gave_up))
++		return -EIO;
++
++	for (;;) {
++		if ((retrying && cifs_io_stopped(subreq)) ||
++		    cifs_io_aborted(subreq))
++			return -EIO;
++		retrying = true;
++		reconnects = cifs_ses_reconnects(ses);
++		rc = cifs_reopen_file(cfile, can_flush);
++		if (!rc || is_interrupt_error(rc) ||
++		    cifs_writeback_dying(&subreq->subreq))
++			return rc;
++		if (!is_replayable_error(rc) &&
++		    !(writeback && cifs_writeback_transient(rc)))
++			return rc;
++		if (free_retry && !cifs_io_stopped(subreq) &&
++		    (cifs_ses_reconnects(ses) != reconnects ||
++		     cifs_tcon_reconnecting(tcon))) {
++			free_retry = false;
++			continue;
++		}
++		if (!cifs_io_should_replay(subreq)) {
++			if (writeback)
++				WRITE_ONCE(subreq->req->reopen_gave_up, true);
++			return rc;
++		}
++		msleep(subreq->cur_sleep);
++	}
++}
++
++/*
++ * Record, as generation + 1 (0 means none), the newest reopen generation of a
++ * handle that a writeback subrequest found bad (-EBADF).  Subrequests of the
++ * same request can fail concurrently on different channels, so keep the newest.
++ */
++static void cifs_mark_bad_handle(struct cifs_io_request *req, unsigned int gen)
++{
++	int cur = atomic_read(&req->bad_reopens);
++	int want = gen + 1;
++
++	while (want > cur && !atomic_try_cmpxchg(&req->bad_reopens, &cur, want))
++		;
++}
++
++static void cifs_invalidate_bad_handle(struct cifs_io_request *req)
++{
++	struct cifsFileInfo *cfile = req->cfile;
++	unsigned int bad;
++
++	guard(mutex)(&cfile->fh_mutex);
++	bad = atomic_read(&req->bad_reopens);
++	if (bad && bad - 1 == cfile->reopens)
++		cfile->invalidHandle = true;
 +}
 +
  /*
   * Prepare a subrequest to upload to the server.  We need to allocate credits
   * so that we know the maximum amount of data that we can include in it.
-@@ -129,12 +135,17 @@ static void cifs_prepare_write(struct netfs_io_subrequest *subreq)
- 		cifs_negotiate_wsize(server, cifs_sb->ctx,
- 				     tlink_tcon(req->cfile->tlink));
+@@ -138,15 +261,16 @@ static void cifs_prepare_write(struct netfs_io_subrequest *subreq)
+ 	if (cifs_writeback_dying(subreq))
+ 		goto defer;
  
-+	if (cifs_writeback_dying(subreq))
-+		goto defer;
+-retry:
++	cifs_invalidate_bad_handle(req);
 +
- retry:
  	if (open_file->invalidHandle) {
- 		rc = cifs_reopen_file(open_file, false);
+-		rc = cifs_reopen_file(open_file, false);
++		rc = cifs_reopen_file_retry(open_file, false, wdata);
  		if (rc < 0) {
- 			if (rc == -EAGAIN)
- 				goto retry;
-+			if (cifs_writeback_dying(subreq))
-+				goto defer;
- 			subreq->error = rc;
+-			if (rc == -EAGAIN)
+-				goto retry;
+-			if (cifs_writeback_dying(subreq))
++			if (subreq->rreq->origin == NETFS_WRITEBACK &&
++			    (is_interrupt_error(rc) ||
++			     fatal_signal_pending(current)))
+ 				goto defer;
+-			subreq->error = rc;
++			subreq->error = cifs_writeback_error(subreq, rc);
  			return netfs_prepare_write_failed(subreq);
  		}
-@@ -143,10 +154,17 @@ static void cifs_prepare_write(struct netfs_io_subrequest *subreq)
- 	rc = server->ops->wait_mtu_credits(server, wsize, &stream->sreq_max_len,
- 					   &wdata->credits);
+ 	}
+@@ -156,7 +280,7 @@ static void cifs_prepare_write(struct netfs_io_subrequest *subreq)
  	if (rc < 0) {
-+		if (cifs_writeback_dying(subreq))
-+			goto defer;
- 		subreq->error = rc;
+ 		if (cifs_writeback_dying(subreq))
+ 			goto defer;
+-		subreq->error = rc;
++		subreq->error = cifs_writeback_error(subreq, rc);
  		return netfs_prepare_write_failed(subreq);
  	}
-+	goto out;
+ 	goto out;
+@@ -208,13 +332,18 @@ static void __cifs_issue_write(struct netfs_io_subrequest *subreq)
+ 	if (rc)
+ 		goto fail;
  
-+defer:
-+	wdata->credits = (struct cifs_credits){};
-+	stream->sreq_max_len = min_t(size_t, wsize, SMB2_MAX_BUFFER_SIZE);
-+out:
- 	wdata->credits.rreq_debug_id = subreq->rreq->debug_id;
- 	wdata->credits.rreq_debug_index = subreq->debug_index;
- 	wdata->credits.in_flight_check = 1;
-@@ -167,12 +185,6 @@ static void cifs_prepare_write(struct netfs_io_subrequest *subreq)
- #endif
- }
- 
--static bool cifs_writeback_dying(struct netfs_io_subrequest *subreq)
--{
--	return subreq->rreq->origin == NETFS_WRITEBACK &&
--		fatal_signal_pending(current);
--}
+-	rc = -EAGAIN;
+-	if (wdata->req->cfile->invalidHandle)
+-		goto fail;
 -
- /*
-  * Issue a subrequest to upload to the server.
-  */
-@@ -221,10 +233,15 @@ static void __cifs_issue_write(struct netfs_io_subrequest *subreq)
+ 	if (wdata->replay && wdata->cur_sleep)
+ 		msleep(wdata->cur_sleep);
  
- static void cifs_issue_write_worker(struct work_struct *work)
++	rc = -EAGAIN;
++	if (wdata->req->cfile->invalidHandle ||
++	    (wdata->credits.value &&
++	     wdata->credits.instance !=
++	     READ_ONCE(wdata->server->reconnect_instance)))
++		goto fail;
++
++	/* pairs with smp_store_release() in cifs_reopen_file() */
++	wdata->reopens = smp_load_acquire(&wdata->req->cfile->reopens);
+ 	wdata->server->ops->async_writev(wdata);
+ out:
+ 	return;
+@@ -235,12 +364,19 @@ static void cifs_issue_write_worker(struct work_struct *work)
  {
--	struct netfs_io_subrequest *subreq;
-+	struct cifs_io_subrequest *wdata;
-+	struct cifsFileInfo *cfile;
+ 	struct cifs_io_subrequest *wdata;
+ 	struct cifsFileInfo *cfile;
++	int rc = 0;
  
--	subreq = container_of(work, struct netfs_io_subrequest, work);
--	__cifs_issue_write(subreq);
-+	wdata = container_of(work, struct cifs_io_subrequest, subreq.work);
-+	cfile = wdata->req->cfile;
-+	while (cfile->invalidHandle &&
-+	       cifs_reopen_file(cfile, false) == -EAGAIN)
-+		;
-+	__cifs_issue_write(&wdata->subreq);
+ 	wdata = container_of(work, struct cifs_io_subrequest, subreq.work);
+ 	cfile = wdata->req->cfile;
+-	while (cfile->invalidHandle &&
+-	       cifs_reopen_file(cfile, false) == -EAGAIN)
+-		;
++	cifs_invalidate_bad_handle(wdata->req);
++	if (cfile->invalidHandle)
++		rc = cifs_reopen_file_retry(cfile, false, wdata);
++	if (rc) {
++		add_credits_and_wake_if(wdata->server, &wdata->credits, 0);
++		cifs_write_subrequest_terminated(wdata,
++				cifs_writeback_error(&wdata->subreq, rc));
++		return;
++	}
+ 	__cifs_issue_write(&wdata->subreq);
  }
  
- static void cifs_issue_write(struct netfs_io_subrequest *subreq)
-@@ -362,15 +379,17 @@ static void cifs_begin_writeback(struct netfs_io_request *wreq)
- 	struct cifs_io_request *req = container_of(wreq, struct cifs_io_request, rreq);
- 	int ret;
+@@ -289,6 +425,12 @@ static int cifs_prepare_read(struct netfs_io_subrequest *subreq)
+ 		cifs_negotiate_rsize(server, cifs_sb->ctx,
+ 				     tlink_tcon(req->cfile->tlink));
  
--	ret = cifs_get_writable_file(CIFS_I(wreq->inode), FIND_NO_DIRECT,
-+	ret = cifs_get_writable_file(CIFS_I(wreq->inode),
-+				     FIND_NO_REOPEN | FIND_NO_DIRECT,
- 				     &req->cfile);
- 	if (ret) {
--		ret = cifs_get_writable_file(CIFS_I(wreq->inode), FIND_ANY,
--					     &req->cfile);
-+		ret = cifs_get_writable_file(CIFS_I(wreq->inode),
-+					     FIND_NO_REOPEN, &req->cfile);
++	if (req->cfile->invalidHandle) {
++		rc = cifs_reopen_file_retry(req->cfile, true, rdata);
++		if (rc)
++			return rc;
++	}
++
+ 	rc = server->ops->wait_mtu_credits(server, cifs_sb->ctx->rsize,
+ 					   &size, &rdata->credits);
+ 	if (rc)
+@@ -341,29 +483,32 @@ static void cifs_issue_read(struct netfs_io_subrequest *subreq)
+ 
+ 	rc = adjust_credits(server, rdata, cifs_trace_rw_credits_issue_read_adjust);
+ 	if (rc)
+-		goto failed;
++		goto not_sent;
+ 
+-	if (req->cfile->invalidHandle) {
+-		do {
+-			rc = cifs_reopen_file(req->cfile, true);
+-		} while (rc == -EAGAIN);
+-		if (rc)
+-			goto failed;
+-	}
++	if (rdata->replay && rdata->cur_sleep)
++		msleep(rdata->cur_sleep);
++
++	rc = -EAGAIN;
++	if (req->cfile->invalidHandle ||
++	    (rdata->credits.value &&
++	     rdata->credits.instance != READ_ONCE(server->reconnect_instance)))
++		goto not_sent;
+ 
+ 	if (subreq->rreq->origin != NETFS_UNBUFFERED_READ &&
+ 	    subreq->rreq->origin != NETFS_DIO_READ)
+ 		__set_bit(NETFS_SREQ_CLEAR_TAIL, &subreq->flags);
+ 
+-	if (rdata->replay && rdata->cur_sleep)
+-		msleep(rdata->cur_sleep);
+-
+ 	trace_netfs_sreq(subreq, netfs_sreq_trace_submit);
+ 	rc = rdata->server->ops->async_readv(rdata);
+ 	if (rc)
+ 		goto failed;
+ 	return;
+ 
++not_sent:
++	if (rc == -EAGAIN) {
++		trace_netfs_sreq(subreq, netfs_sreq_trace_retry);
++		__set_bit(NETFS_SREQ_NEED_RETRY, &subreq->flags);
++	}
+ failed:
+ 	add_credits_and_wake_if(rdata->server, &rdata->credits, 0);
+ 	subreq->error = rc;
+@@ -1541,6 +1686,8 @@ cifs_reopen_file(struct cifsFileInfo *cfile, bool can_flush)
+ #ifdef CONFIG_CIFS_ALLOW_INSECURE_LEGACY
+ reopen_success:
+ #endif /* CONFIG_CIFS_ALLOW_INSECURE_LEGACY */
++	/* pairs with smp_load_acquire() in __cifs_issue_write() */
++	smp_store_release(&cfile->reopens, cfile->reopens + 1);
+ 	cfile->invalidHandle = false;
+ 	mutex_unlock(&cfile->fh_mutex);
+ 	cinode = CIFS_I(inode);
+@@ -2759,14 +2906,20 @@ void cifs_write_subrequest_terminated(struct cifs_io_subrequest *wdata, ssize_t
+ 		spin_unlock(&inode->i_lock);
  	}
- 	if (ret) {
- 		cifs_dbg(VFS, "%s: couldn't find writable handle: %d\n",
- 			 __func__, ret);
-+		mapping_set_error(wreq->mapping, -EIO);
- 		return;
+ 
+-	if ((is_interrupt_error(result) || result == -ENOMEM) &&
+-	    wreq->origin == NETFS_WRITEBACK && cifs_io_should_replay(wdata)) {
++	if (wreq->origin == NETFS_WRITEBACK &&
++	    !test_bit(NETFS_SREQ_NEED_RETRY, &wdata->subreq.flags) &&
++	    cifs_writeback_transient(result) && cifs_io_should_replay(wdata)) {
++		if (result == -EBADF)
++			cifs_mark_bad_handle(wdata->req, wdata->reopens);
+ 		wdata->replay = true;
+ 		trace_netfs_sreq(&wdata->subreq,
+ 				 netfs_sreq_trace_io_retry_needed);
+ 		__set_bit(NETFS_SREQ_NEED_RETRY, &wdata->subreq.flags);
  	}
  
-@@ -2841,7 +2860,7 @@ int __cifs_get_writable_file(struct cifsInodeInfo *cifs_inode,
- 	}
++	if (result < 0 &&
++	    !test_bit(NETFS_SREQ_NEED_RETRY, &wdata->subreq.flags))
++		result = cifs_writeback_error(&wdata->subreq, result);
+ 	netfs_write_subrequest_terminated(&wdata->subreq, result);
+ }
  
- 	if (test_bit(CIFS_INO_TMPFILE, &cifs_inode->flags))
--		find_flags &= FIND_NO_DIRECT;
-+		find_flags &= FIND_NO_REOPEN | FIND_NO_DIRECT;
- 
- 	cifs_sb = CIFS_SB(cifs_inode);
- 
-@@ -2901,6 +2920,10 @@ int __cifs_get_writable_file(struct cifsInodeInfo *cifs_inode,
- 	spin_unlock(&cifs_inode->open_file_lock);
- 
- 	if (inv_file) {
-+		if (find_flags & FIND_NO_REOPEN) {
-+			*ret_file = inv_file;
-+			return 0;
-+		}
- 		rc = cifs_reopen_file(inv_file, false);
- 		if (!rc) {
- 			*ret_file = inv_file;
 -- 
 2.53.0
 
