@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388853;
-	b=LHQ2TdIgIqYi4XQewRK8rJNpH/YhUnKI44JPeMv3TsoPe7GZq/5mLCz2awLO4HhRbILJ
-	 1pmixmggN4bh3TM6QrbCkPXUSAsIkLjXt0PqYQG0Cu7EPGgmsaUEIcQetzlfX0XwIq5Kh
-	 9qZlMS3Nzzv3WzMopdm3EXakirapzGyyII993PX/2SxFr1wC1Fj9AbdNd/aO83glrLyv5
-	 xRYf/sUIk3QhuBGPVjy0SRI9+SF3SYLTYGyorixCvCLjyfh+P4F6hOVCe9G9ZclilPGpT
-	 YAOhSac22qqLIWfDSuKRpspZdSqfi4EI1OlUHwniUqpg1KaoR7zy4DrXQFSJaqQD2gQ==
+	t=1796388855;
+	b=qbxoY4nB4OjblxGYAidQYaO3M1bSdsYVRfR0IEVTlQSE7xcTndBX7z+62JXBqsVbaNKf
+	 qvIuE4zenXNI/+PCKoGwoHDLa0TixlT8tlfhCRPTKXU/Q7xnJuAWCR6iPMzXkrO3Lki/M
+	 drGn2Xhf2Y9or94oC/KO+8wSc6w2gatTTaDEabhfkXGHB7qXDTvKuxb5HOAKlB1HbBBKH
+	 hWYAhKZEohz9MoX5jcc/hauJovoXlINn9gRTzQu5qCeE3+Fo4wiTZSfO8C8zBAc7FjAZy
+	 3GK7dMsDL3SXGlXowFrTGotRs7YaOmyQimxOncTiswCsrEq5UL+a8vTu1u4c+tCfgbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388853;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388855;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=eKnGNBSY8MVniGqBhBwbp8qRh1CyQoqHgypXxyzibnc=;
-	b=Qjd7olt69WLB1aHu/J0tJJavg6kZYmFjfjO5fCZ824HYfRTnkL+hVx4FDAX5BTuzG7k+
-	 1ZZt+aH0U2AsrXqpTYdsJ9+aGFvJk8fdtzrER8VUJPGAaKUgeC0p3dvA8Y/xl/kBskpB6
-	 pHNBdWLkVYQV1kV4cLv+o5brzEeOTPW8tNzxNyy+v0ZiRMY0yaHjVZUnM+3lhjzNoGVHj
-	 HsTAtE2umrFMGTfJAuJ0ZUR+oviZaWTmbzlG/oDX0MhMZULSEsHlLRPkf82Vd7LdM8yn6
-	 VobRmELZbVNSKrWwFx/9TEWXmfHheaU+uQtreUeSYUPovR+uKF8pMp9sulv1qplKTTw==
+	bh=/0NPt15263VFj15kfp+7qNjRzk1xitKDfTjS1zCYj8k=;
+	b=yV2P2g9geZMegvwGFsUDn4ZgIqga8tztQOfxfPLv6N2hcI0Gz2F4f2z9l6mrt+qaKQmx
+	 b2cGEESfAjDklhc91J83ugXqak2O35HxSc++iFL8QLGkOj52+JM+6IHjVVrhbpAhU+cBf
+	 Ckzji86Osb6KDwvM7D2oUcP3ahz3RNY51w/uOzkDdiPnrMG8K3kjAHnxyMjZRsHJamE77
+	 5KGJxjqzG6nHsnjN6CpdToKmZGWXkYvwxKQR+r/0rL6ukEzPpTr+bF+V85Vj+04Bz+PiK
+	 M8IXJ1SmluHWCr7+5tXoUZJbsb/0rnFl0n3RYnuiliT5CbVUYLmzqZZ2R7BdhExAgqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xMEp+bK0;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fDOslFw8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2927C606A32F;
-	Fri,  4 Dec 2026 12:54:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FD22606A32F;
+	Fri,  4 Dec 2026 12:54:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xMEp+bK0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 293731F00A12;
-	Fri,  4 Dec 2026 12:54:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fDOslFw8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D93AF1F000C2;
+	Fri,  4 Dec 2026 12:54:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388852;
-	bh=eKnGNBSY8MVniGqBhBwbp8qRh1CyQoqHgypXxyzibnc=;
+	s=korg; t=1796388855;
+	bh=/0NPt15263VFj15kfp+7qNjRzk1xitKDfTjS1zCYj8k=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=xMEp+bK0s7h61TWDP73jakTVrnS4rxwi0h+0V9X/qTtA9zx3DTaM9Jq9eC8DNA2F4
-	 vumNHR1U4KPe02Iz8xZQ5fVXXDFkfHzBB1oJ8sbE+LoDLnChVwthv6lnQX6z1VvXHY
-	 pYXZMLr8wy+uX9h5I+F+gD/jMTumYID/KHnyaU08=
+	b=fDOslFw8wttluJ7BTpHp+58J3zkRZ5jEbf95rUWRgbzxBRmAtGqRzgAKs/UXuPQZP
+	 UmZIHnAF0VriS8pdq7SYDn9OmFm9AvPUTw2U23ihlQCruAINQBY7RX7rWIElhORS13
+	 3x4B7g9oa3HkoLy5qGCorQ+iboS3AcYAUSDV90qA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ijae Kim <ae878000@gmail.com>,
-	Myeonghun Pak <mhun512@gmail.com>,
-	Sashiko <sashiko-bot@kernel.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
+	Yuan Yao <yaoyuan@linux.alibaba.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Marc Zyngier <maz@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0776/1059] memory: tegra: Shut down Tegra210 EMC timers before teardown
-Date: Fri,  4 Dec 2026 19:05:07 +0900
-Message-ID: <20261204100704.116071225@linuxfoundation.org>
+Subject: [PATCH 6.1 0777/1059] irqchip/gic-v4: Clear the domain and fwnode pointers after freeing them
+Date: Fri,  4 Dec 2026 19:05:08 +0900
+Message-ID: <20261204100704.142409143@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -70,78 +69,87 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Myeonghun Pak <mhun512@gmail.com>
+From: Fuad Tabba <fuad.tabba@linux.dev>
 
-[ Upstream commit c5f343c189aa30285e7c73dbf2f185720467794b ]
+[ Upstream commit 861bebd1fac5f5a25c11e40aec3c3291542045d1 ]
 
-The training and refresh timers can outlive the EMC state on removal
-or probe failure after clock attachment, causing use-after-free.
+The GICv4 allocation and teardown paths free their irq domains and
+fwnodes but leave the pointers set, and the allocation error paths test
+those pointers before removing them. struct its_vm and struct its_vpe
+are embedded in KVM's per-VM and per-vCPU state, so nothing re-zeroes
+them between two attempts, and an error path taken after an earlier one
+already freed the domain calls irq_domain_remove() on freed memory.
 
-Shut down both timers before detaching the clock provider and releasing
-the timing tables to wait for callbacks and prevent rearming. Initialize
-them before clock attachment, since set_rate() can start training.
+Reaching this takes two allocation failures, one to leave the stale
+pointer behind and one to send the next attempt down the error path.
 
-Fixes: 10de21148f7d ("memory: tegra: Add EMC scaling support code for Tegra210")
-Co-developed-by: Ijae Kim <ae878000@gmail.com>
-Signed-off-by: Ijae Kim <ae878000@gmail.com>
-Signed-off-by: Myeonghun Pak <mhun512@gmail.com>
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-47538f77-fb50-4a06-b49b-92dbee8b538b
-Link: https://patch.msgid.link/20261015002852.2159841-1-mhun512@gmail.com
-Signed-off-by: Krzysztof Kozlowski <krzk@kernel.org>
+Fixes: 7de5c0af9c7c ("irqchip/gic-v4: Add per-VM VPE domain creation")
+Fixes: 6d31b6ff985d ("irqchip/gic-v4.1: Add VSGI allocation/teardown")
+Reviewed-by: Yuan Yao <yaoyuan@linux.alibaba.com>
+Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
+Link: https://patch.msgid.link/20260921072958.2918477-2-fuad.tabba@linux.dev
+Signed-off-by: Marc Zyngier <maz@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/memory/tegra/tegra210-emc-core.c | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+ drivers/irqchip/irq-gic-v4.c | 20 ++++++++++++++++----
+ 1 file changed, 16 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/memory/tegra/tegra210-emc-core.c b/drivers/memory/tegra/tegra210-emc-core.c
-index cbe1a77235145..ee37d9e590df1 100644
---- a/drivers/memory/tegra/tegra210-emc-core.c
-+++ b/drivers/memory/tegra/tegra210-emc-core.c
-@@ -1959,12 +1959,6 @@ static int tegra210_emc_probe(struct platform_device *pdev)
- 			config->same_freq = true;
- 	}
+diff --git a/drivers/irqchip/irq-gic-v4.c b/drivers/irqchip/irq-gic-v4.c
+index a6277dea4c7a7..4baa0e3dd59ca 100644
+--- a/drivers/irqchip/irq-gic-v4.c
++++ b/drivers/irqchip/irq-gic-v4.c
+@@ -148,10 +148,14 @@ static int its_alloc_vcpu_sgis(struct its_vpe *vpe, int idx)
+ 	return 0;
  
--	err = tegra210_clk_emc_attach(emc->clk, &emc->provider);
--	if (err < 0) {
--		dev_err(&pdev->dev, "failed to attach to EMC clock: %d\n", err);
--		goto release;
--	}
--
- 	emc->clkchange_delay = 100;
- 	emc->training_interval = 100;
- 	dev_set_drvdata(emc->dev, emc);
-@@ -1976,6 +1970,12 @@ static int tegra210_emc_probe(struct platform_device *pdev)
- 
- 	timer_setup(&emc->training, tegra210_emc_train, 0);
- 
-+	err = tegra210_clk_emc_attach(emc->clk, &emc->provider);
-+	if (err < 0) {
-+		dev_err(&pdev->dev, "failed to attach to EMC clock: %d\n", err);
-+		goto release;
+ err:
+-	if (vpe->sgi_domain)
++	if (vpe->sgi_domain) {
+ 		irq_domain_remove(vpe->sgi_domain);
+-	if (vpe->fwnode)
++		vpe->sgi_domain = NULL;
 +	}
-+
- 	tegra210_emc_debugfs_init(emc);
++	if (vpe->fwnode) {
+ 		irq_domain_free_fwnode(vpe->fwnode);
++		vpe->fwnode = NULL;
++	}
+ 	kfree(name);
+ 	return -ENOMEM;
+ }
+@@ -193,10 +197,14 @@ int its_alloc_vcpu_irqs(struct its_vm *vm)
+ 	return 0;
  
- 	cd = devm_thermal_of_cooling_device_register(emc->dev, np, "emc", emc,
-@@ -1991,6 +1991,8 @@ static int tegra210_emc_probe(struct platform_device *pdev)
+ err:
+-	if (vm->domain)
++	if (vm->domain) {
+ 		irq_domain_remove(vm->domain);
+-	if (vm->fwnode)
++		vm->domain = NULL;
++	}
++	if (vm->fwnode) {
+ 		irq_domain_free_fwnode(vm->fwnode);
++		vm->fwnode = NULL;
++	}
  
- detach:
- 	debugfs_remove_recursive(emc->debugfs.root);
-+	timer_shutdown_sync(&emc->training);
-+	timer_shutdown_sync(&emc->refresh_timer);
- 	tegra210_clk_emc_detach(emc->clk);
- release:
- 	of_reserved_mem_device_release(emc->dev);
-@@ -2003,6 +2005,8 @@ static int tegra210_emc_remove(struct platform_device *pdev)
- 	struct tegra210_emc *emc = platform_get_drvdata(pdev);
+ 	return -ENOMEM;
+ }
+@@ -217,6 +225,8 @@ static void its_free_sgi_irqs(struct its_vm *vm)
+ 		irq_domain_free_irqs(irq, 16);
+ 		irq_domain_remove(vm->vpes[i]->sgi_domain);
+ 		irq_domain_free_fwnode(vm->vpes[i]->fwnode);
++		vm->vpes[i]->sgi_domain = NULL;
++		vm->vpes[i]->fwnode = NULL;
+ 	}
+ }
  
- 	debugfs_remove_recursive(emc->debugfs.root);
-+	timer_shutdown_sync(&emc->training);
-+	timer_shutdown_sync(&emc->refresh_timer);
- 	tegra210_clk_emc_detach(emc->clk);
- 	of_reserved_mem_device_release(emc->dev);
+@@ -226,6 +236,8 @@ void its_free_vcpu_irqs(struct its_vm *vm)
+ 	irq_domain_free_irqs(vm->vpes[0]->irq, vm->nr_vpes);
+ 	irq_domain_remove(vm->domain);
+ 	irq_domain_free_fwnode(vm->fwnode);
++	vm->domain = NULL;
++	vm->fwnode = NULL;
+ }
  
+ static int its_send_vpe_cmd(struct its_vpe *vpe, struct its_cmd_info *info)
 -- 
 2.53.0
 
