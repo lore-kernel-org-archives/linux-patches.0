@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388413;
-	b=QB0EE6enX43ZoC+N+P/R1MH2DH7sNJdZLkBrpwnSXtAyzCrto3jjN7bUEymMOpS+DyuE
-	 PfMFkLZAnvqr5k9ZRCpg4tvQPmA2ay1NhRMmXrYpwr20MScGOZc/EMLMw8ve2AXg0d6b2
-	 oDuhP+oh6VcvhcxDnfWp6G62GSdIIvxotLVQaH4XDHN7VHv5DEslTULknNuDXpaTlQBfI
-	 y/ClqSDOHRUea5mspULl3O0bJ4boHkZY8pnUj0Qho5X5padEKVvxKBz03PniN30id4dk8
-	 CQ55TfpdiMTraK0vNlpZLAnJSvxATdgT6Bj/sNfu2PXe9pVQUHarj3RYMDdvRtkFfKA==
+	t=1796388415;
+	b=mtBn7o+zRZOvcHvrGrqTNdr7pZ/TOjhM2sIhnloNYrYDxesFSPNEsGQxDMt7SKQOL83j
+	 0ZTfx0q6xmDoNeCrmrZ7VIF40XYf3MGrVsARgJIU77TpgJuKhA1Edp0sI9EV4HwLRXMx3
+	 uk/ggqnZSpdPTcgCHBzopmSRCr/wyfwwyhLvfTreyoYqIRKREc6Rl98Vht4CvhBq4DSUQ
+	 rg8NLtEtL6WymRfxLjlfZhW7godu8i6NG8X47SuBVZb8L4LMML3ovGX5aeJC/TtoD5bcY
+	 J0VbqdO+uuvscg5/oEBFL0CKSUkKM13Y5X6IYbOgOOCiJFXf52L63x0FdW7nMXbgr1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388413;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388415;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Q7sktN2gHcUaaflaxbjM40/KzJ7yPQ3qYLUiMMGdxKk=;
-	b=khWCKjw/FMGNH6PZhiFxMpVSI/hhIEWvzHMn8gcotYX2NAMuXDjh4EtdT3Gf4mjV/r8Y
-	 qyluulCws6c/Bx7QZrst7kn5zHvl0jsJfjhQPirdaMz3pbYe+/c7KHVVxkyWuhZlA8U0w
-	 pETjD5ZGrCG3ReKXuMk9HkBh8bhwxFsScL7FRNlsOYi6M3RkVLrRYxvUc4Eac+CU7JBBk
-	 SmofnqfKD+/BXX0DYNICS4U8UQRu1GJLZQ0XOAO35us0pIR1r/sdpkC5tsZEDn4kxlw3m
-	 lVRikEzVJbdV4XLLR7NNuuVMNTMSNYLCgfnqPwErNqoqKuECjk5iDlSxNe8yRRC6gqg==
+	bh=EzFkdmAPz+oo9Ci9eOwVNzOxvVvSex4FjQbw9jFCe3I=;
+	b=dZZZPHopDvV1WrAHTDtG1DzYddISzopjn6Nl4jbzW8PTMpudKlbzQs0Qhh/coeU9oQEZ
+	 PwOjFeHje6/TP9zUN2cMj3v8ct0qq8SN8HKV/CMQsabUgEBrRd4aK1k1mmEmXdUG9TAjV
+	 dJUhq8kVwoqiIBIY2OLUWsstbND9kDq1DNAPLRqv2BsK856z0ao6aaZ7b02C7lezUJqY+
+	 aUbC38jEkeDZXvXjPGpdZkpUKGJ6E7QGyw6HBfPv58VCk10jq7degkvF+Mq9KX764RN/M
+	 J/nOgsGhpY5JgyPIW/+DZ5w0F6afscgvVo7EhQwgiyk7j/3STfdBFVj/GR4Ya8JJ3HA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Gc6p6vjW;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=i+MS40VE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 765B2606A32C;
-	Fri,  4 Dec 2026 12:46:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9704606A322;
+	Fri,  4 Dec 2026 12:46:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Gc6p6vjW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E60CF1F000CE;
-	Fri,  4 Dec 2026 12:46:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=i+MS40VE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 320371F000CE;
+	Fri,  4 Dec 2026 12:46:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388413;
-	bh=Q7sktN2gHcUaaflaxbjM40/KzJ7yPQ3qYLUiMMGdxKk=;
+	s=korg; t=1796388415;
+	bh=EzFkdmAPz+oo9Ci9eOwVNzOxvVvSex4FjQbw9jFCe3I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Gc6p6vjWRLN1nXdRJwsgpM8C3cw/I+TKXoOkPhDDyO7YuKapb/Nkc5z7NRxbPgA9z
-	 HjIMj2rhSDOypfot8CNakP2jxnPhTGPLiIAy1h9iiBhq6Ow5ZifONmH8v6B33XWGh9
-	 KsnhwGNEA/49/bDAvQH7p4qMOQPZ+fZvCfQUZCU8=
+	b=i+MS40VEH927lL/dVo+nSIp7AabO0jR/ipSIECGzu5tSsHsf1s6shQ/OpSvw3DAsa
+	 /7PIrURVKCW+CdirHWXyz+IfBBGXbkNJxdNNxOOrMRZlNNpasVCxE8ENe0UEhcfvg8
+	 GFaMFpgd9/FA23lcSXCWcQUu4mUoQLERE0UnDQDY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
-	stable <stable@kernel.org>
-Subject: [PATCH 6.1 0603/1059] usb: dwc3: gadget: Recover from End Transfer timeout
-Date: Fri,  4 Dec 2026 19:02:14 +0900
-Message-ID: <20261204100659.743234161@linuxfoundation.org>
+	stable <stable@kernel.org>,
+	Thinh Nguyen <Thinh.Nguyen@synopsys.com>
+Subject: [PATCH 6.1 0604/1059] usb: dwc3: gadget: Reject requests to a disabled endpoint
+Date: Fri,  4 Dec 2026 19:02:15 +0900
+Message-ID: <20261204100659.768436139@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,41 +69,46 @@ Content-Transfer-Encoding: 8bit
 
 From: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
 
-commit 61575534fb05d52d36979f38976ece74649f091a upstream.
+commit 5eb11b1647b0534b3a61a21473d77ebf4ffbed7c upstream.
 
-If the End Transfer command times out, the endpoint resource is never
-released and every subsequent Start Transfer to the endpoint fails with
-"No Resource". Schedule an error recovery to reset the controller.
+__dwc3_gadget_ep_disable() releases the lock while giving back requests,
+and DWC3_EP_ENABLED is only cleared afterward. A function driver can
+queue a new request in this window, and the driver would start a
+transfer on an endpoint that is already disabled in hardware.
 
-Signed-off-by: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
+Clear DWC3_EP_ENABLED before giving back the requests, and reject
+requests queued to an endpoint that is not enabled.
+
+Fixes: 72246da40f37 ("usb: Introduce DesignWare USB3 DRD Driver")
 Cc: stable <stable@kernel.org>
-Link: https://patch.msgid.link/7523e9a11303a33acd0b92a092fb0e8218d509d2.1792542945.git.Thinh.Nguyen@synopsys.com
+Signed-off-by: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
+Link: https://patch.msgid.link/4ceab6aa5d6af0e4780f9d3a964fd5d8168a0a02.1792542945.git.Thinh.Nguyen@synopsys.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/dwc3/gadget.c |    5 +++++
- 1 file changed, 5 insertions(+)
+ drivers/usb/dwc3/gadget.c |    5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 --- a/drivers/usb/dwc3/gadget.c
 +++ b/drivers/usb/dwc3/gadget.c
-@@ -1702,6 +1702,8 @@ static int __dwc3_gadget_get_frame(struc
- 	return DWC3_DSTS_SOFFN(reg);
- }
+@@ -1043,6 +1043,8 @@ static int __dwc3_gadget_ep_disable(stru
+ 	reg &= ~DWC3_DALEPENA_EP(dep->number);
+ 	dwc3_writel(dwc->regs, DWC3_DALEPENA, reg);
  
-+static void dwc3_schedule_err_recovery(struct dwc3 *dwc);
++	dep->flags &= ~DWC3_EP_ENABLED;
 +
- /**
-  * __dwc3_stop_active_transfer - stop the current active transfer
-  * @dep: isoc endpoint
-@@ -1740,6 +1742,9 @@ static int __dwc3_stop_active_transfer(s
- 		dev_err_ratelimited(dep->dwc->dev,
- 				"end transfer failed: %d\n", ret);
+ 	dwc3_remove_requests(dwc, dep, -ESHUTDOWN);
  
-+	if (ret == -ETIMEDOUT && dep->dwc->err_state == DWC3_ERR_NONE)
-+		dwc3_schedule_err_recovery(dep->dwc);
-+
- 	dep->resource_index = 0;
+ 	dep->stream_capable = false;
+@@ -1941,7 +1943,8 @@ static int __dwc3_gadget_ep_queue(struct
+ {
+ 	struct dwc3		*dwc = dep->dwc;
  
- 	if (!interrupt)
+-	if (!dep->endpoint.desc || !dwc->pullups_connected || !dwc->connected) {
++	if (!(dep->flags & DWC3_EP_ENABLED) || !dep->endpoint.desc ||
++	    !dwc->pullups_connected || !dwc->connected) {
+ 		dev_dbg(dwc->dev, "%s: can't queue to disabled endpoint\n",
+ 				dep->name);
+ 		return -ESHUTDOWN;
 
 
