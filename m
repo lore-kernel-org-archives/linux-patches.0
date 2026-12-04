@@ -1,52 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389591;
-	b=Q+lrkhm2Xl75KvXaDV6DEBpL1a2xL+u1AWTb7Jz0bm/MFxnpjPBTKS2sCw5je3v9ZJpe
-	 8TKUcqtL1yDC5fAWOq1hvIAHvJNupbRjT2+cVKGtwojdrYgYk1HIHlemGJQSZ+TGj13yH
-	 JznF4GiTttq7kqMSvlgjehZyZJCLIKkbBQFAGwdrc5WZvATm3djF/tDMAnW1N641CYXbC
-	 XVZBDqtTPUoIHbs3oB8gJS44JN0nSr3o53d8TdOnRciUGuRNvkIYuXEqwdEKnwB3rmrdA
-	 m6MTyesKAyGn09I74Es0JyWTI00uZ5fNVVfRRh/VMau+df/GZhBH8ZUkHJO6Un98icA==
+	t=1796389594;
+	b=UBptKyfDDsW2EuJVbDmdEs7dxkwi9gHoOP93WXfFfGJbS915N1psY93cIjy9uThQ3Fki
+	 ZeXYaJMHzIS436ZeToPEO16LYlV7GbcK66dOFJ3fDb4qWETH/fEkxGOS82I7PI72r8yQs
+	 LSchdpt8N/EM2rxQTd6Ex315qNnP8yvOQMlDmN2YhigLeYUGjPCIUGlmcvOVRNLnr1Ch/
+	 AqxshaX1UW+rfWBWNdYf0Ofw/yHwfDRkUHcAMNt+JJM2USzoIMpR5lNPv18a5O6NCTQYT
+	 EfWudprpUbwHWOMJYvGmVr8c+w6a2pWl+rq+Gmib9SrL9yz8GpMSltp6xU8LaYUaE5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389591;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389594;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=9UE29fH2ON59ZB8RDSL8C3ZFprSPf5M8P91JsA5Q5Ug=;
-	b=KmEX43823C8pOISgVRLzZ/4qdqmNHgzjqJ7Y9pvQxi7m/2mSD+sQo4ChbVKhrmeYu7ki
-	 lIz+e75rwWtDnlV297eawcluZNBKpynCMak4weeI5i8PnQSBldoo5Oo1A1/tDxr3Ghy2m
-	 VuKK31kS6dAYQqJXYLTwVDVCwEL8dVd9cjMZf8+3Jkc6WTibUCVhAXnsaNmhJWbPvFs83
-	 QiVR+wr56ME3oG2rl1wEkV4o+s8NNdz9MW61626CuofOlC+ZOV+xpoLpG4+MKUhLpGPL/
-	 tm3wh5KDzySamJOOx2ign5O3Ru/PEclubLS1aeNDu2DDZKTbfF2zoScTWQnBaXoxssw==
+	bh=+v3OZ3HOFz2DKSm1o4vRM3KLQRfmwQ+mEDwilZ+HozI=;
+	b=AAqTgfmUxL4rEwmZZwve3CADLD9BS6sAvWWuU84mR0BkistMcrZgRYwjH0zjhLt3GRcd
+	 JW8/qgf0j06CFZ5jXViIx6ZPAscTVezQR6+lNrBExASTs1nKAY8FhB3Hl4J5w14TuAFAe
+	 Z2JrMSdlRNyBxHxoukPw0mwMAXwTrCHzCcMTFsqBm2eWB1J8ibFf+IA81DplGwlAg+G2Q
+	 O4nLIHd/FJZuVM34aUBoKyf2avWYxGee/c3w8Ek6HNAwfsRoKmq/KKP6hZ45DQTNTxind
+	 +ELpBrn3h+p2kmUGgZA7zmnHMy8LMevz8uzS6Vf5jaGOFdHwGrSCWJWhaWT/lIQ/2OA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wrUebzpe;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BWBocEVE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35713606A322;
-	Fri,  4 Dec 2026 13:06:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36E00606A322;
+	Fri,  4 Dec 2026 13:06:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wrUebzpe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F22E1F000C2;
-	Fri,  4 Dec 2026 13:06:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BWBocEVE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAA7E1F00931;
+	Fri,  4 Dec 2026 13:06:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796389591;
-	bh=9UE29fH2ON59ZB8RDSL8C3ZFprSPf5M8P91JsA5Q5Ug=;
+	s=korg; t=1796389594;
+	bh=+v3OZ3HOFz2DKSm1o4vRM3KLQRfmwQ+mEDwilZ+HozI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=wrUebzpe9FXcqAeWKGKNXLXabBzeh/2GrXxZp1/ieXgZ+GZVZKiV+y6lFhVyR/fLy
-	 KAb5CzBZwGHufZJlEUY25lP1NqgPxfiIasIfRTD+NWCcYUIM2CNhGGSb4HMd1FTsLq
-	 2ZdXcDblmB7cUguJ0scgyzxp3eBrQUiVWvqqdCRc=
+	b=BWBocEVE444Ej4YWj5L0TlNkri64Ojc80Zle0KJ21EDQTXsGbb9d833+NPy9NMYzM
+	 n7y8cG4ij63Xu2iSfX4/+lhN6LXWjsZm7vKyTIMJVrLwDg7SfJ1oOpcFwVslJpvgUE
+	 9bPxL7VRs2QA37TG/AyfWtzNhYKAoDakHvnckf0A=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Nathan Chancellor <nathan@kernel.org>,
-	Joel Fernandes <jfern@kernel.org>,
+	Christoph Hellwig <hch@lst.de>,
+	Christian Brauner <brauner@kernel.org>,
+	Jan Kara <jack@suse.cz>,
+	Damien Le Moal <dlemoal@kernel.org>,
+	Jens Axboe <axboe@kernel.dk>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 1051/1059] rcu/nocb: Avoid unsequenced accesses to jiffies in show_rcu_nocb_state()
-Date: Fri,  4 Dec 2026 19:09:42 +0900
-Message-ID: <20261204100711.186983968@linuxfoundation.org>
+Subject: [PATCH 6.1 1052/1059] direct-io: remove IOCB_NOWAIT support
+Date: Fri,  4 Dec 2026 19:09:43 +0900
+Message-ID: <20261204100711.210696013@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,76 +71,60 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Nathan Chancellor <nathan@kernel.org>
+From: Christoph Hellwig <hch@lst.de>
 
-commit c3f98ff6309a29979e1867bc3c9d4172755ca122 upstream.
+[ Upstream commit 38273e7b153d88562bddba9a24dafa733da4fd22 ]
 
-After a recent improvement in clang to warn on unsequenced accesses to
-volatile variables [1], an instance appears in show_rcu_nocb_state(),
-which can break the build with CONFIG_WERROR=y / W=e:
+None of the file systems using the legacy direct I/O code actually sets
+FMODE_NOWAIT, and if they did this would not work, as the write locking
+could not handle the retry.  Remove this dead code.
 
-  In file included from kernel/rcu/tree.c:5123:
-  kernel/rcu/tree_nocb.h:1651:3: error: unsequenced accesses to volatile qualified 'jiffies' [-Werror,-Wunsequenced]
-   1650 |                 jiffies - rdp->nocb_bypass_first,
-        |                 ~~~~~~~
-   1651 |                 jiffies - rdp->nocb_nobypass_last,
-        |                 ^
-
-Per C11 5.1.2.3.2, accessing a volatile object is a side effect. Per C11
-6.5.2, unsequenced side effects on the same scalar object are undefined
-behavior. Per C11 6.5.2.2.10/12, the evaluation of arguments in a
-function call is indeterminately sequenced, meaning any side effects in
-the arguments are unsequenced.
-
-Add a local variable to hold the value of jiffies before the function
-call so that there are no unsequenced side effects, clearing up the
-warning.
-
-Cc: stable@vger.kernel.org
-Fixes: f7a81b12d6af ("rcu/nocb: Print no-CBs diagnostics when rcutorture writer unduly delayed")
-Closes: https://github.com/ClangBuiltLinux/linux/issues/2192
-Link: https://github.com/llvm/llvm-project/commit/955715460eaf9188c241c74750637fc82dfcc423 [1]
-Signed-off-by: Nathan Chancellor <nathan@kernel.org>
-Reviewed-by: Joel Fernandes <jfern@kernel.org>
-Signed-off-by: Joel Fernandes <jfern@kernel.org>
-[nathan: Fix conflicts]
-Signed-off-by: Nathan Chancellor <nathan@kernel.org>
+Signed-off-by: Christoph Hellwig <hch@lst.de>
+Reviewed-by: Christian Brauner <brauner@kernel.org>
+Reviewed-by: Jan Kara <jack@suse.cz>
+Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
+Link: https://patch.msgid.link/20260518063336.507369-2-hch@lst.de
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/rcu/tree_nocb.h | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ fs/direct-io.c | 15 ++++-----------
+ 1 file changed, 4 insertions(+), 11 deletions(-)
 
-diff --git a/kernel/rcu/tree_nocb.h b/kernel/rcu/tree_nocb.h
-index a22988233b1d0..86b6906787c0d 100644
---- a/kernel/rcu/tree_nocb.h
-+++ b/kernel/rcu/tree_nocb.h
-@@ -1448,6 +1448,7 @@ static void show_rcu_nocb_state(struct rcu_data *rdp)
- 	struct rcu_segcblist *rsclp = &rdp->cblist;
- 	bool waslocked;
- 	bool wassleep;
-+	unsigned long j;
+diff --git a/fs/direct-io.c b/fs/direct-io.c
+index 514042f12aea7..f0fc69efcb817 100644
+--- a/fs/direct-io.c
++++ b/fs/direct-io.c
+@@ -489,12 +489,8 @@ static blk_status_t dio_bio_complete(struct dio *dio, struct bio *bio)
+ 	const enum req_op dio_op = dio->opf & REQ_OP_MASK;
+ 	bool should_dirty = dio_op == REQ_OP_READ && dio->should_dirty;
  
- 	if (rdp->nocb_gp_rdp == rdp)
- 		show_rcu_nocb_gp_state(rdp);
-@@ -1459,6 +1460,7 @@ static void show_rcu_nocb_state(struct rcu_data *rdp)
+-	if (err) {
+-		if (err == BLK_STS_AGAIN && (bio->bi_opf & REQ_NOWAIT))
+-			dio->io_error = -EAGAIN;
+-		else
+-			dio->io_error = -EIO;
+-	}
++	if (err)
++		dio->io_error = -EIO;
  
- 	sprintf(bufw, "%ld", rsclp->gp_seq[RCU_WAIT_TAIL]);
- 	sprintf(bufr, "%ld", rsclp->gp_seq[RCU_NEXT_READY_TAIL]);
-+	j = jiffies;
- 	pr_info("   CB %d^%d->%d %c%c%c%c%c F%ld L%ld C%d %c%c%s%c%s%c%c q%ld %c CPU %d%s\n",
- 		rdp->cpu, rdp->nocb_gp_rdp->cpu,
- 		nocb_next_rdp ? nocb_next_rdp->cpu : -1,
-@@ -1467,8 +1469,8 @@ static void show_rcu_nocb_state(struct rcu_data *rdp)
- 		"lL"[raw_spin_is_locked(&rdp->nocb_lock)],
- 		"sS"[!!rdp->nocb_cb_sleep],
- 		".W"[swait_active(&rdp->nocb_cb_wq)],
--		jiffies - rdp->nocb_bypass_first,
--		jiffies - rdp->nocb_nobypass_last,
-+		j - rdp->nocb_bypass_first,
-+		j - rdp->nocb_nobypass_last,
- 		rdp->nocb_nobypass_count,
- 		".D"[rcu_segcblist_ready_cbs(rsclp)],
- 		".W"[!rcu_segcblist_segempty(rsclp, RCU_WAIT_TAIL)],
+ 	if (dio->is_async && should_dirty) {
+ 		bio_check_pages_dirty(bio);	/* transfers ownership */
+@@ -1193,13 +1189,10 @@ ssize_t __blockdev_direct_IO(struct kiocb *iocb, struct inode *inode,
+ 		dio->is_async = true;
+ 
+ 	dio->inode = inode;
+-	if (iov_iter_rw(iter) == WRITE) {
++	if (iov_iter_rw(iter) == WRITE)
+ 		dio->opf = REQ_OP_WRITE | REQ_SYNC | REQ_IDLE;
+-		if (iocb->ki_flags & IOCB_NOWAIT)
+-			dio->opf |= REQ_NOWAIT;
+-	} else {
++	else
+ 		dio->opf = REQ_OP_READ;
+-	}
+ 
+ 	/*
+ 	 * For AIO O_(D)SYNC writes we need to defer completions to a workqueue
 -- 
 2.53.0
 
