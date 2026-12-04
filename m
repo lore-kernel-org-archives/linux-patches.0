@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388312;
-	b=jeIEo471nFMVpaCeUv9q4LGAaCMuZ/R3WL8t6SmyDcK0VPQjpfSCBSP/eEFWzSlM3NbN
-	 BXZZjh/cui8LRTSObYgJcIApSMzNa2ekYiaNw7yPZaTO6E0c3qiBvRK4Zs0wvZO7nYuax
-	 G2GL3FEEeNXp6h0E3hokMG15ELcuVkqHukr/lhD2QEbi9nbfinJmNlkteUNjK06g+HyPV
-	 ic7Z1YbTmGUDaIVgZAnhP8mXzgknwxGD0A/SjDfMqMC6cVQ+aGjNakB21/RFh8nn3Xkma
-	 W7riFR1W+DIEBHwnNiwi+0P0mWb1KKVVbnih8Gh9E7854o4nWmFHpKq4ZofcKhZBaUA==
+	t=1796388315;
+	b=c15kzltaOT6Ic8dOIOL9GXjgWxRcEjlP2S/2yCCVwE4UWg9toHsNjeCHw4ETjiZGWqiM
+	 dUQjNU5tomOHGhdam/bMcyA9h40/NbgB5J7fte/K8wr0UrjWW3tT/v0oWL1Hl37EUer3K
+	 oi+pxjIjLznO6LO/4Cl2NtzOcQKKziQBccs9Twu/bWfOhh7GQxkgNcJuEUq4SBM+dSqrh
+	 BeR4tr0enWqFvBPiRt2ekN1qmU++rTAicUebfB5xoz/lBIB6CYxN4yq8AYfhtgbkYLoy2
+	 6lYTb1RHe6rfDwFU+0fQk6L0GMzzNKlstVpH5spWqr3qODEHr1+NHniU9HriD2A42hQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388312;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388315;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=UsQGHVzecoSc+q2iFl5CwEq/5TT0Zv4gA5mR1ADEDt4=;
-	b=3GBxRGI2DOy2GL1zA1DMBsGBTTGNRAC9tAv7zOp83y3n7QplacxbTUjVKrE633lt6XuX
-	 FmDC3NT+aery5akNqhWPBsBi2G/uTGbdKKxkUPtDVnvrlPQgo4s8cZtHA35VUTL+6OtA3
-	 6tIEVoFvcNhXuhLwx+2JnXofNzNC6g5PX7+xD8XgUAr/VC6D5+C7UL43k+a1Xid9Ee3bC
-	 rXbij0s/mugRN1zvzzcxGhfLSzQsB6TNYlmLwZYaabCflIlRuqYidIkXH+sEpUZIqeS3D
-	 /Drao3d0EwPyIjbVq1rKnFPfqYO37EjqAva3DLwN5y9iuX4jbAzIJ48S+lqhg0p5szw==
+	bh=FXnZ2hB9dPmZYNXK4rRrb/1QHR64zCJkrsiCAUE2x40=;
+	b=zN2p7qt//tosv2OgHyC9y5IHvPTjoRwkLTvZ6xNggqfMWUGaEGsxGCaim0HbnjRFiiQD
+	 AytfCaHmRaywHrO2DxGiC7WCWiFiu+9TWn08Fk0HefLUxliCmkxZyDG7DAyfcV3ogC5TD
+	 Gw6r+M1CaFliJvlprqrjAiFF+xaDE3sqWlauwGgszpvqjE9pTowMTmqtTW13+TY0SpdX8
+	 rLbGA3NZphKoT+/1g8My3AO/mudxsSTohZo6434ExXCGnP6LLs2GH+X9GUiyAkRBE42xz
+	 EbJp/EDHeDnkER57GdfpCjWZ/u0CdgDOKROM9r0712p8gXvd3YGIrUa0cPJfOUu69AA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W0OB6NIU;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="u/XMd/9i";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FECC606A33A;
-	Fri,  4 Dec 2026 12:45:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA355606A32C;
+	Fri,  4 Dec 2026 12:45:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W0OB6NIU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2314F1F000CE;
-	Fri,  4 Dec 2026 12:45:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=u/XMd/9i
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 803701F00931;
+	Fri,  4 Dec 2026 12:45:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388312;
-	bh=UsQGHVzecoSc+q2iFl5CwEq/5TT0Zv4gA5mR1ADEDt4=;
+	s=korg; t=1796388315;
+	bh=FXnZ2hB9dPmZYNXK4rRrb/1QHR64zCJkrsiCAUE2x40=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=W0OB6NIUhhiN27Rmw3q3KJX8l5gRFma8gqLWBf8ZjfqFJ5wydtf7KHx18NpIs+5Dw
-	 9j4KLSIHGKgFI7BOZ2cYQkxP0xn7xKqvE4/Gw4hHk4q4KvZ2oniMHUHe3QmX/3Q/k4
-	 M4AorsTob9wRsUTsA2vuDBR36sOI9Sr4xKnmTIKE=
+	b=u/XMd/9it2ET2chdh+029paICMkCrtAJX4TzLuei/wch/Y8M4UsL19WsqcG6AZZH7
+	 F7gC+aUd4Lh2b9HRiwoCyGVCokaSqB5YM2z9L9WaOzhFbwZSWK/b+x6QSdSVlmQ2Ah
+	 e3bIYNC2NLEvoTanrlh7Kpz1JmBx6EF9e1l4aQd8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Mikulas Patocka <mpatocka@redhat.com>
-Subject: [PATCH 6.1 0566/1059] dm persistent data: dont ignore writeback errors
-Date: Fri,  4 Dec 2026 19:01:37 +0900
-Message-ID: <20261204100658.823965072@linuxfoundation.org>
+Subject: [PATCH 6.1 0567/1059] dm persistent data: dont leak bufio buffer if find_leaf fails
+Date: Fri,  4 Dec 2026 19:01:38 +0900
+Message-ID: <20261204100658.847764626@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,46 +68,40 @@ Content-Transfer-Encoding: 8bit
 
 From: Mikulas Patocka <mpatocka@redhat.com>
 
-commit fa887f2ebee7aff97eb87b3365939616ade09774 upstream.
+commit b27523a0781aae0b51ac13f29dc65373d14b8434 upstream.
 
-An error returned by ie_cache_writeback could be silently overwritten by
-another successful ie_cache_writeback. This commit fixes disk_ll_commit,
-so that it doesn't ignore the error and returns it immediatelly.
+If find_leaf fails, the function dm_btree_cursor_begin would return an
+error, but it would keep the dm-bufio buffers held. This would result in
+a memory leak and a warning when releasing the dm-bufio cache.
+
+This commit fixes it, so that dm_btree_cursor_begin releases the buffers
+on error.
 
 Signed-off-by: Mikulas Patocka <mpatocka@redhat.com>
 Assisted-by: Claude:claude-opus-5
 Cc: stable@vger.kernel.org
-Fixes: 6b06dd5a9722 ("dm space map disk: cache a small number of index entries")
+Fixes: 7d111c81fa29 ("dm btree: introduce cursor api")
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/md/persistent-data/dm-space-map-common.c |    9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ drivers/md/persistent-data/dm-btree.c |    8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
---- a/drivers/md/persistent-data/dm-space-map-common.c
-+++ b/drivers/md/persistent-data/dm-space-map-common.c
-@@ -1190,17 +1190,20 @@ static dm_block_t disk_ll_max_entries(st
+--- a/drivers/md/persistent-data/dm-btree.c
++++ b/drivers/md/persistent-data/dm-btree.c
+@@ -1582,7 +1582,13 @@ int dm_btree_cursor_begin(struct dm_btre
+ 	if (r)
+ 		return r;
  
- static int disk_ll_commit(struct ll_disk *ll)
- {
--	int r = 0;
-+	int r;
- 	unsigned int i;
- 
- 	for (i = 0; i < IE_CACHE_SIZE; i++) {
- 		struct ie_cache *iec = ll->ie_cache + i;
- 
--		if (iec->valid && iec->dirty)
-+		if (iec->valid && iec->dirty) {
- 			r = ie_cache_writeback(ll, iec);
-+			if (unlikely(r))
-+				return r;
-+		}
- 	}
- 
--	return r;
+-	return find_leaf(c);
++	r = find_leaf(c);
++	if (unlikely(r)) {
++		dm_btree_cursor_end(c);
++		return r;
++	}
++
 +	return 0;
  }
+ EXPORT_SYMBOL_GPL(dm_btree_cursor_begin);
  
- int sm_ll_new_disk(struct ll_disk *ll, struct dm_transaction_manager *tm)
 
 
