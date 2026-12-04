@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381299;
-	b=3C0D0mbhSi0UNwXeUXuxf3lXg9yRJberLWu5rHfNFIY7drL3luNbD+K7hI+JKbrSZv7O
-	 +FWjsyVRLK7ypv+uNRCUj/DOlG9R0fkcHfxqoHqUaO9O2C5i81CA7ESdmFR8EJtNAOMdf
-	 da+AooBKKOUtKCaRGvSblIt53qSukRCK9SWgQYUk3fWItjnHUnyQPtZYC7Rny45QPOZKr
-	 cvF97PBdyEtAX4yyHEsd2gLQBS7l+wJQklTtct0WJ3uivGm64jqCSemcdJth5Ryyr48CR
-	 nxUNdypnwEhSztKs1Yhd3ftpHMkFeDd+vBwPfUpQe5EQTM9gBRzIZL2f6kjWIUZjGaw==
+	t=1796381301;
+	b=o+JvjA5VvKp2CEANq5XPFzwktW9i9p4uyntJCzPczG9+qhj/6Xic0/YRuXQxXS+yctjL
+	 R5GWZvTE0I+A9/WBCc8bbMoNHFS7yWFSl/38w7RTNbeeWTHvLUi7iHo1sUWDAfgVIgLCF
+	 jmXfcf6L+2sseo5WkIq74bk0HmMhnIuYt8XTiCrXCMFXZ5q1/mglE+GM+9nuaDZ2QTNoq
+	 xBzddrPbCwF6KomjcqdmgkOcXmQhVgAYM+PEbmF4AepZ14Xr/beQGLF92/cJ6yJrJ55mh
+	 QbPrmkligfx8E0rkhCSp7JpIja/yPM8/37T2vUPV0dN2+vAsRzLiCDZKNA5CnpIg9SA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381299;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381301;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=1eVmIPPeqGit/8Dwi8ui4hjAK3m9GMDg8WLZDErRvI0=;
-	b=DCzFN8Xk3sqsxjbuJBuyM8b8kWBNIl1YeXeTitWAnjoN9hbyB2sqGC0X8fGkT38ORzpP
-	 InBTHG2pIam7kTlrF7sYlJchpAkfZib4wcP1H0c+ixOGA0546sw2wntypnCEYE8DuzJ1b
-	 ArAwzKZb+8onS03Iprx+zQS4TtghZNTDp4UPYXxcptf9XXzgCNsV1QwClGyOMirgESGjD
-	 es6pIKLiT6B1pizda3sA1yRoR8vYy6NE8ZiEdT3JJcIVBb31GwIzVcVShWc4Q5kTUeMLO
-	 MhG7CDsxHP7lalj/XRYiXuI0v96L45x0nY3JBK+vBN022jTlwT1GU6s4W32pDmsLgUA==
+	bh=TZeNCqSF1+FLLA6uF2CZzkXKIWiGx/GnC1p6aRvR0Mg=;
+	b=dxfLvwYMZKz5exU4rQrhEpycggC52L4DBtqsfxv+NsuaTazov6XfEIxgLZcuMPYfR7bh
+	 E1t1SGKeWGrtsefxlYUYbakmjII5xiI+1ik/wehH6K1djCw1+IRKtVCaF0yTL8W0c4S88
+	 Tw7NBmb/Sw5P36Ee2A1V4MaUznMLlQkTlNGYW3ffiD3YufdrcYQ5K8L12Hv/0dRE/BycG
+	 KFYFBdLSgG3NkneZyRD1B0S7FHAqX6zML2pPWCDTSueB8kBR/RRB7Qv3lPlcY2kyzM+ly
+	 uUDRURmJ16XK1uNRtgT845zSeJAOWDANZGzPwdKrXXpr5/icH4UCPnm3P7hNaC3JsvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2YEqDU3F;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FEvMJBR8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95587606A32C;
-	Fri,  4 Dec 2026 10:48:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF95F606A32D;
+	Fri,  4 Dec 2026 10:48:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2YEqDU3F
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE4731F000C2;
-	Fri,  4 Dec 2026 10:48:18 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FEvMJBR8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F8981F000CE;
+	Fri,  4 Dec 2026 10:48:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381299;
-	bh=1eVmIPPeqGit/8Dwi8ui4hjAK3m9GMDg8WLZDErRvI0=;
+	s=korg; t=1796381301;
+	bh=TZeNCqSF1+FLLA6uF2CZzkXKIWiGx/GnC1p6aRvR0Mg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=2YEqDU3FaW6l5AAUwp+tmtL6U43+BPoWHoqTqSnR0p+xMILipjP0MBzdatmc4q2qU
-	 aY9oXOCCHKWg+8/b+EceU05gXr869koBrXHnxYLlDcL28khFwwRRd/x9StsxO6FH8I
-	 eMrlXn8S069IdUatDeAVo2Qj4ZP7Xm7171Ykh7dQ=
+	b=FEvMJBR8U9UwJXMcbC3RX4R/9OjdLETVvJZ4+BYWVQYGzVHG485wzKyr69d6PVUZX
+	 LhvPDUmvDtc0Qw0twC3gAMjq1sLv1tX6vIocZT80Ln4b6sULDhTHVRH0lIqFBPVsXC
+	 JB7+GKBzyB1pcJaFFPnJkV7g7TS6EnbaTZRnPyU8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Christoph Hellwig <hch@lst.de>,
 	Shao Mingyin <shao.mingyin@zte.com.cn>,
 	Keith Busch <kbusch@kernel.org>
-Subject: [PATCH 7.3 643/742] nvmet-tcp: only wait for in-capsule data for inline SGLs
-Date: Fri,  4 Dec 2026 19:08:27 +0900
-Message-ID: <20261204100652.173176741@linuxfoundation.org>
+Subject: [PATCH 7.3 644/742] nvmet: handle short reads and writes in the file backend
+Date: Fri,  4 Dec 2026 19:08:28 +0900
+Message-ID: <20261204100652.198522243@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -69,112 +70,55 @@ Content-Transfer-Encoding: 8bit
 
 From: Shao Mingyin <shao.mingyin@zte.com.cn>
 
-commit 9dac3b1aa2a99e126a5504b7f5bc781c8b2771e0 upstream.
+commit 1738de07a79b9abdcffe03571c442033b80e7fed upstream.
 
-nvmet-tcp decides whether to wait for in-capsule data using only the
-write direction and SGL length.  A write using a transport SGL can fit
-within inline_data_size without carrying any in-capsule data.  The
-response path then withholds its R2T, leaving the command stuck.
+When the file backend falls back to its bvec mempool, large requests
+are submitted in synchronous chunks.  A short completion advances the
+file position by the full chunk length and is eventually overwritten
+with the total request length.  The target reports success for an
+incomplete write or returns unread buffer contents as valid data.
 
-If request initialization fails, the same length-only test both
-withholds the error response and attempts to drain inline data that
-will never arrive.  This can also consume the following PDU as data
-or a digest.
+The common completion path has another short-I/O case: a zero-byte
+return, such as a read at EOF after the backing file is truncated, is
+passed to errno_to_nvme_status() and becomes success.
 
-Require an offset data-block SGL in both checks.  Share a helper that
-only uses command and port fields, as the completion callback can run
-before nvmet_req_init() has finished.
+Stop at any incomplete chunk and convert nonnegative short completions
+to -EIO in both paths.  Preserve negative errors and full completions.
 
-Fixes: bdaf13279192 ("nvmet-tcp: fix a segmentation fault during io parsing error")
-Fixes: 872d26a391da ("nvmet-tcp: add NVMe over TCP target driver")
+Fixes: d5eff33ee6f8 ("nvmet: add simple file backed ns support")
+Fixes: c6aa3542e010 ("nvmet: add error log support for file backend")
 Cc: stable@vger.kernel.org
+Reviewed-by: Christoph Hellwig <hch@lst.de>
 Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
 Signed-off-by: Keith Busch <kbusch@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/nvme/target/tcp.c |   42 +++++++++++++++++++++++++++++-------------
- 1 file changed, 29 insertions(+), 13 deletions(-)
+ drivers/nvme/target/io-cmd-file.c |    7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
---- a/drivers/nvme/target/tcp.c
-+++ b/drivers/nvme/target/tcp.c
-@@ -270,6 +270,30 @@ static inline bool nvmet_tcp_has_inline_
- 		!cmd->rbytes_done;
+--- a/drivers/nvme/target/io-cmd-file.c
++++ b/drivers/nvme/target/io-cmd-file.c
+@@ -113,7 +113,7 @@ static void nvmet_file_io_done(struct ki
+ 	}
+ 
+ 	if (unlikely(ret != req->transfer_len))
+-		status = errno_to_nvme_status(req, ret);
++		status = errno_to_nvme_status(req, ret < 0 ? ret : -EIO);
+ 	nvmet_req_complete(req, status);
  }
  
-+/*
-+ * Check whether the SGL of @cmd carries in-capsule data that the host
-+ * will send right after the command PDU.  Only the offset form of the
-+ * data block descriptor is in-capsule; a regular transport SGL is
-+ * fetched through an R2T instead.
-+ */
-+static inline bool nvmet_tcp_sgl_is_inline(struct nvmet_tcp_cmd *cmd)
-+{
-+	struct nvme_sgl_desc *sgl = &cmd->req.cmd->common.dptr.sgl;
-+	u32 len = le32_to_cpu(sgl->length);
-+
-+	if (sgl->type != ((NVME_SGL_FMT_DATA_DESC << 4) |
-+			  NVME_SGL_FMT_OFFSET))
-+		return false;
-+
-+	if (!nvme_is_write(cmd->req.cmd))
-+		return false;
-+
-+	if (!len)
-+		return false;
-+
-+	return len <= cmd->req.port->inline_data_size;
-+}
-+
- static inline struct nvmet_tcp_cmd *
- nvmet_tcp_get_cmd(struct nvmet_tcp_queue *queue)
- {
-@@ -626,25 +650,19 @@ static void nvmet_tcp_queue_response(str
- 	struct nvmet_tcp_queue	*queue = cmd->queue;
- 	enum nvmet_tcp_recv_state queue_state;
- 	struct nvmet_tcp_cmd *queue_cmd;
--	struct nvme_sgl_desc *sgl;
--	u32 len;
+@@ -150,8 +150,11 @@ static bool nvmet_file_execute_io(struct
+ 		if (unlikely(is_sync) &&
+ 		    (nr_bvec - 1 == 0 || bv_cnt == NVMET_MAX_MPOOL_BVEC)) {
+ 			ret = nvmet_file_submit_bvec(req, pos, bv_cnt, len, 0);
+-			if (ret < 0)
++			if (ret != len) {
++				if (ret >= 0)
++					ret = -EIO;
+ 				goto complete;
++			}
  
- 	/* Pairs with store_release in nvmet_prepare_receive_pdu() */
- 	queue_state = smp_load_acquire(&queue->rcv_state);
- 	queue_cmd = READ_ONCE(queue->cmd);
- 
- 	if (unlikely(cmd == queue_cmd)) {
--		sgl = &cmd->req.cmd->common.dptr.sgl;
--		len = le32_to_cpu(sgl->length);
--
- 		/*
--		 * Wait for inline data before processing the response.
--		 * Avoid using helpers, this might happen before
--		 * nvmet_req_init is completed.
-+		 * Wait for in-capsule data before processing the response.
-+		 * This can happen before nvmet_req_init() has completed, so
-+		 * only look at the SGL descriptor itself.
- 		 */
- 		if (queue_state == NVMET_TCP_RECV_PDU &&
--		    len && len <= cmd->req.port->inline_data_size &&
--		    nvme_is_write(cmd->req.cmd))
-+		    nvmet_tcp_sgl_is_inline(cmd))
- 			return;
- 	}
- 
-@@ -982,7 +1000,6 @@ static int nvmet_tcp_handle_icreq(struct
- static int nvmet_tcp_handle_req_failure(struct nvmet_tcp_queue *queue,
- 		struct nvmet_tcp_cmd *cmd, struct nvmet_req *req)
- {
--	size_t data_len = le32_to_cpu(req->cmd->common.dptr.sgl.length);
- 	int ret;
- 
- 	/*
-@@ -992,8 +1009,7 @@ static int nvmet_tcp_handle_req_failure(
- 	 * otherwise we will need to prepare a buffer and receive the
- 	 * stale data before continuing forward.
- 	 */
--	if (!nvme_is_write(cmd->req.cmd) || !data_len ||
--	    data_len > cmd->req.port->inline_data_size) {
-+	if (!nvmet_tcp_sgl_is_inline(cmd)) {
- 		nvmet_prepare_receive_pdu(queue);
- 		return 0;
- 	}
+ 			pos += len;
+ 			bv_cnt = 0;
 
 
