@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389032;
-	b=Nvz/i4bJVZzB53IijMMkgIrPlQFacHhlsvTvdLFTsurhrwzgC2lFfmLZXzrIq7QQpQ2n
-	 HWy0RAj194/hjkir1IaLnjAmsVyFLm5oltbP47T2Wnw2ex829vvFCEvKt5oki8BSm8OdP
-	 RV+kjdWqosPQsJ4ZUwuauhlPVIfP+Q3ECogHXLizmPwAUr7FxVvOP5Jku1AbKh9HNRdU5
-	 d90y0CFaU1cdw5dRME+1l6YTerdffzbHi+E8ABVMS+TDJDJZDfnjpiqbEE43paBQJdXCJ
-	 TSElpnxKWQgC0KxITZwKP+zZBnjSLZVMBduqv9LkZy/d7NcJmhk+CMuCEqJhBjzNgbg==
+	t=1796389035;
+	b=UgcpXt/7WTPt3iXefJHdaoRJsljkpYF/6D1TUB8HDsTVzuCEJDUPF2u1Jn0dnWSLHpU1
+	 GN7Nj9wzluzYH2v0BD1/wTHYrBGDQCKbEVPYRmhbJ9L+VZQCmKIfv+eiAusO0eMYphScg
+	 atJZwzqLM4A3xQWvcQbNooVsOAE9+11tEzKy+NsdmLWVFv8L4+9+M0l2Lk+j2qublwUQx
+	 ot8ZJllPf6xNdGPOCQDAjKtsEVNL680HQyt4JIho84jtXG6pIbNalGBFjil7h4cM71aZp
+	 x0wH7Btx4cXreBf7eqkWYBvx+tr2z2F2/5qogvvCwg8LIYMOgGCoHyt2YhKlqOF3IpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389032;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389035;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=GH1xBr7fi5S1FLRiv+fL23nHYb4qG5UpKmVk8eyGN74=;
-	b=PTPqcjDTq4tLIRUrgjvqlmgxwVNZF57xu24oPq5lpKoMS1gylC/IPcBBw1cqSkicbeQA
-	 FXUw4ADBRMhYfUAb3VJsdAL3nmyszJpjNJH9dTPJjPYPxPY2yM+zSvgrLfBG/8lTUcNy+
-	 kTZ133vSf4nUqC6akq9czrzk7tVlh6nQN28HZHcmJ/j7JOkXCKb7MQItA8G8fn0K31gn3
-	 hvPmp4JVoR54StVeCWA8ufVBqTOyT6RVy1Ua3u1th/arGd2F5sJoL4N2ltQKLSfmKczjs
-	 enN7kTMTyKMhOGfd5R5pYEPpFqvPg6cpvMvQOllb2IPuWjRWItVkRpHgjt2IPHPA+ng==
+	bh=RcafuBLq26rk1K97P01u+riHEZVB1WY+yOewihfisTQ=;
+	b=WJy467MhXhbZnKYximRZdx1dmEVEEXslzSVGvwPWUYDVGLg/hEnpr78DyYvbtTFx0ZIJ
+	 CH6QzK1WXJc5vfkzJ5Q1ampoiL3mwaiDagX2IowN6bUW6zgv0KkDST0hE/YX4j0oZuz5B
+	 sdqdjgNV/G9ZBQ2NvpKn094I3gGmHSZE46mo5RNdM6dFP5KSpNsGwMUwx8zDJ91JtUsxB
+	 YVSBXYPRnyqW0uMly34lCG3eywQveTQe05eI3ap6guxoaVd98EHhL04vk3DwYzu9V6mVw
+	 +o5h3s5IBHoSfAStMO8Q+iADhMCr3XandJpxR4Mhpa0Gyzyim559wUQEeowPxkft0Pg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=trHtkHhQ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c7Zuh2Sw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A5D7606A32D;
-	Fri,  4 Dec 2026 12:57:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 239C7606A330;
+	Fri,  4 Dec 2026 12:57:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=trHtkHhQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BBF311F00935;
-	Fri,  4 Dec 2026 12:57:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c7Zuh2Sw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4FE5B1F00897;
+	Fri,  4 Dec 2026 12:57:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796389032;
-	bh=GH1xBr7fi5S1FLRiv+fL23nHYb4qG5UpKmVk8eyGN74=;
+	s=korg; t=1796389034;
+	bh=RcafuBLq26rk1K97P01u+riHEZVB1WY+yOewihfisTQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=trHtkHhQkxG6a0nfJ1mFd3NKc2jk43l2nv7/gF2f1w9cCiyQmGpQODZHPuyukggb9
-	 LSD7/7FXtbEEDv6eb55RXEo0F3unvBrcNt83llqv0w70NdidSEsRxmsHevObg9oQ4N
-	 i1K61e/ODGbtEoFyjMSfIOdd/24SSntY6w0egKls=
+	b=c7Zuh2SwojFHdm1PsIcYzWKxNjZehohBzmft8neqpWdF7XZ9pWBoFviJIOpxXeWTM
+	 bQO1uRvxznCDY5raQQiNkmJJpKN0YgiC+yQ5uketMsL+mcyrpOjQO9DGFTBXzzxVOx
+	 3wZZeu/uoGKcMojpWl4bi18JcUX8PyrAajmSOxBE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Imre Kaloz <kaloz@kernel.org>,
-	Elad Nachman <enachman@marvell.com>,
+	Gal Pressman <gal@nvidia.com>,
+	Jianbo Liu <jianbol@nvidia.com>,
+	Tariq Toukan <tariqt@nvidia.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0839/1059] net: marvell: prestera: disable port before changing its MAC mode
-Date: Fri,  4 Dec 2026 19:06:10 +0900
-Message-ID: <20261204100705.759337944@linuxfoundation.org>
+Subject: [PATCH 6.1 0840/1059] net/mlx5e: Release FIB event work flows before dropping RTNL
+Date: Fri,  4 Dec 2026 19:06:11 +0900
+Message-ID: <20261204100705.785165760@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,80 +70,62 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Imre Kaloz <kaloz@kernel.org>
+From: Gal Pressman <gal@nvidia.com>
 
-[ Upstream commit fdb6fcabdbb8247f1647d54fb1b9dc3575d7fcc8 ]
+[ Upstream commit bfccb4e44e4725270ccef366078d7b6063920ff3 ]
 
-prestera_pcs_config() writes a new mode, speed or inband setting to an
-enabled port. The firmware can then report link down until the port is
-disabled and enabled again.
+The FIB event work, neigh update work and the neigh stats work all use
+flow->tmp_list to hold the encap flows they work on, while RTNL is what
+keeps them from using it at the same time.
 
-Disable the port before such a write. 2500BASE-X and SGMII share one MAC
-mode, so SGMII sets its own speed and the speed is compared as well.
-Exercising this needs a link partner, so no in-tree test covers it.
+mlx5e_tc_fib_event_work() drops RTNL before it is done with its list.
+A neigh work can then take the same flows while the FIB work is still
+walking them, and the two overwrite each other's list.
 
-Before this patch, the SFP+ ports (S-RJ01 module in sfp-52) on
-a Delta TN48M (98DX3265) with firmware 4.1.0 come up in 21 of 30
-attempts. 30 out of 30 with the patch.
+Release the flow list before dropping RTNL.
 
-Fixes: 52323ef75414 ("net: marvell: prestera: add phylink support")
-Signed-off-by: Imre Kaloz <kaloz@kernel.org>
-Reviewed-by: Elad Nachman <enachman@marvell.com>
-Link: https://patch.msgid.link/20261115230812.29644-1-kaloz@kernel.org
+The issue was hit once in our regression testing (OVS connection
+tracking with the VXLAN endpoint on a VF, KASAN build):
+  BUG: KASAN: stack-out-of-bounds in mlx5e_flow_put+0x23/0x80 [mlx5_core]
+  Write of size 4 at addr ffff8881226d7b20 by task kworker/u40:1/20171
+  Workqueue: mlx5e mlx5e_tc_fib_event_work [mlx5_core]
+  Call Trace:
+   mlx5e_flow_put+0x23/0x80 [mlx5_core]
+   mlx5e_put_flow_list+0x82/0xe0 [mlx5_core]
+   mlx5e_tc_fib_event_work+0x704/0x1fb0 [mlx5_core]
+   process_one_work+0x8df/0x1660
+
+The race was also reproduced with an msleep() inserted between
+rtnl_unlock() and mlx5e_put_flow_list() to widen the window, a VXLAN
+encap rule whose endpoint IP is on a VF, and route churn on the endpoint
+address.
+
+Fixes: 8914add2c9e5 ("net/mlx5e: Handle FIB events to update tunnel endpoint device")
+Signed-off-by: Gal Pressman <gal@nvidia.com>
+Reviewed-by: Jianbo Liu <jianbol@nvidia.com>
+Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
+Link: https://patch.msgid.link/20261118143653.1915247-1-tariqt@nvidia.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- .../ethernet/marvell/prestera/prestera_main.c   | 17 ++++++++++++++++-
- 1 file changed, 16 insertions(+), 1 deletion(-)
+ drivers/net/ethernet/mellanox/mlx5/core/en/tc_tun_encap.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/marvell/prestera/prestera_main.c b/drivers/net/ethernet/marvell/prestera/prestera_main.c
-index d6624729ec04b..4129af6bc82a0 100644
---- a/drivers/net/ethernet/marvell/prestera/prestera_main.c
-+++ b/drivers/net/ethernet/marvell/prestera/prestera_main.c
-@@ -306,13 +306,14 @@ static int prestera_pcs_config(struct phylink_pcs *pcs, unsigned int neg_mode,
- 			       bool permit_pause_to_mac)
- {
- 	struct prestera_port *port = prestera_pcs_to_port(pcs);
--	struct prestera_port_mac_config cfg_mac;
-+	struct prestera_port_mac_config cfg_mac, old;
- 	int err;
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/tc_tun_encap.c b/drivers/net/ethernet/mellanox/mlx5/core/en/tc_tun_encap.c
+index 407556334495d..393b28f25e398 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en/tc_tun_encap.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en/tc_tun_encap.c
+@@ -1605,9 +1605,9 @@ static void mlx5e_tc_fib_event_work(struct work_struct *work)
+ 		r->flags |= MLX5E_ROUTE_ENTRY_VALID;
+ out:
+ 	mutex_unlock(&esw->offloads.encap_tbl_lock);
++	mlx5e_put_flow_list(priv, &flow_list);
+ 	rtnl_unlock();
  
- 	err = prestera_port_cfg_mac_read(port, &cfg_mac);
- 	if (err)
- 		return err;
- 
-+	old = cfg_mac;
- 	cfg_mac.admin = true;
- 	cfg_mac.fec = PRESTERA_PORT_FEC_OFF;
- 	cfg_mac.inband = neg_mode == PHYLINK_PCS_NEG_INBAND_ENABLED;
-@@ -328,6 +329,7 @@ static int prestera_pcs_config(struct phylink_pcs *pcs, unsigned int neg_mode,
- 		cfg_mac.mode = PRESTERA_MAC_MODE_SGMII;
- 		break;
- 	case PHY_INTERFACE_MODE_SGMII:
-+		cfg_mac.speed = SPEED_1000;
- 		cfg_mac.mode = PRESTERA_MAC_MODE_SGMII;
- 		break;
- 	case PHY_INTERFACE_MODE_1000BASEX:
-@@ -338,6 +340,19 @@ static int prestera_pcs_config(struct phylink_pcs *pcs, unsigned int neg_mode,
- 		break;
- 	}
- 
-+	/* Firmware may not report link up after the mode, speed or inband
-+	 * setting of an enabled port changes until the port is disabled and
-+	 * re-enabled.
-+	 */
-+	if (old.admin && (old.mode != cfg_mac.mode ||
-+			  old.speed != cfg_mac.speed ||
-+			  old.inband != cfg_mac.inband)) {
-+		old.admin = false;
-+		err = prestera_port_cfg_mac_write(port, &old);
-+		if (err)
-+			return err;
-+	}
-+
- 	err = prestera_port_cfg_mac_write(port, &cfg_mac);
- 	if (err)
- 		return err;
+-	mlx5e_put_flow_list(priv, &flow_list);
+ 	mlx5e_route_put(priv, event_data->r);
+ 	dev_put(event_data->ul_dev);
+ 	kfree(event_data);
 -- 
 2.53.0
 
