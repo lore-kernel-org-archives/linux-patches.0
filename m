@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387942;
-	b=G9J16T63L7p4eg8a7FuxQs9CtMcTdOeX9Blv+y/y/9tY4jV4BryHeNPBChU/ouSVKSAR
-	 kkEdoK2tVe7DPlt50xDwMiyxXm+2CEMnAbmNWD8HDeTfMCl/z629PzSHzQJgdhHGueph6
-	 RVd/h26bHIYMOQ+6jL1bMSCzOyTn6cbw4BhnubyzK4ke2JxoWBbHfaATNLnnAZbfg3vX+
-	 lpb7E5k5YO25ls0uXFsZRwufqmgRWeM8wiJfrdPXc+YDb5Mot+6BaSqDgX41NDFpnQv8P
-	 F4yveklCL/Cd28wJOIBtIyo4uekz3eE8X5n8zm38Gc663KuMPTvr9Tq1Rb6EV89jZ7A==
+	t=1796387944;
+	b=QtI4guekxV7uUj6DllT1WcooPTqF9dAU1Abt2IfFjytp719lrJJijVVoWAH155AbdWXL
+	 ngWrtJ7TskI3U/iakEfqh27Om9m3WEJYUfgA9kZ609wrYmMElu/STbJWjPeiqiqAPjr/w
+	 2RSaxm5sv9lqq0mhUp41Xj/wWV7uCS+QE8NFiakwAY3ekd2cJx8U5qW9W98tvQBJlyMnv
+	 jSDCr4E7X1deo2+1RyaiKZzuQZR20l2o1S0uqDyoug+3JBEEaYY2uBn2/WzDniM6H/ET+
+	 L6TS+s9kC+4oJPiHWNJ+/BUu4AA5EtDWoilyH5Rhegfdrfy85yiLMOnfWHwkSkNEN3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387942;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387944;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=nB4Htrz1eeztg4oAS9MHoxNtzkfQ/KN0kO+fYPiQH+g=;
-	b=qLCfZFec3C8uehu5+jFdwbUqy6xhD6URpK8dlPFPAGjwDckoOQnSCq6gDRaySTaaHHwe
-	 yNrK756dkwjFxs3zvFNAxJiHpHbl1X55Wwu/0EfMZUktZYetKUie0nQ4AV+dE0YDN2jVA
-	 juEKehxo+2x0sLaCZX9V5KBuBheX4eRxWeMi3KiALKlxZSncyaWmmu7MH4XsInUvrvvFD
-	 m6ga32HI31DS5sepb63FKEKS0HWSlFAhka74JO8kwJhCKl04r8NmxURJqKGoZmxQG6Duf
-	 RHxaxdmqK1S08Uh11qTtMQgOlVhQwczRkFgjWQbzijMRtyMlqGj0sLfLqCCXZveXgfw==
+	bh=PfhWDP2exPr5fn+4BR/U59esCixbPPlLN0n1FM1AgAE=;
+	b=bElX73J8T4BLNTcHYGWTGTQ4FuCEuWxTFSy3tnV7thBUtoYFsDp3KjqRuPekfFjm0Jd3
+	 MQlDxxo9k7LFnelYrAYrg/+UM6C+59SvtNnwtHHEqZrCwATA2UYY4bsHXYiQp4NHuTb+K
+	 qUW/qov9iq+kRKpGLEtCCigO/C1vU9vJ2q0dyzuLFhDUCfo1ukgKG/eOhM2D/Sxynbpzd
+	 bAK89Lcob24Nh395OJUyFUSU2k5xLgzKL6PHlvuURLWvL5VASZg9N7NxJtjcdMBK927Yx
+	 uHj1oU3/V+J/8m0OksVtdYsN6ye+RTtWDNteqZLwarIhOS/wFo6UN0opD98d8SrF1bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=b3NxIuF4;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="QdWLmd9/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FE3B606A683;
-	Fri,  4 Dec 2026 12:39:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 783BD606A32C;
+	Fri,  4 Dec 2026 12:39:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=b3NxIuF4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 89D171F00933;
-	Fri,  4 Dec 2026 12:39:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QdWLmd9/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E66DF1F00933;
+	Fri,  4 Dec 2026 12:39:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387941;
-	bh=nB4Htrz1eeztg4oAS9MHoxNtzkfQ/KN0kO+fYPiQH+g=;
+	s=korg; t=1796387944;
+	bh=PfhWDP2exPr5fn+4BR/U59esCixbPPlLN0n1FM1AgAE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=b3NxIuF4YW+RLs7NxQdYOEKWttAvhw7lA+nmdhLt4MpYrxT+OYWd8shLphhgWv2PR
-	 hb9f+dCSIQH5WojM8WgWgGYveo5f5viyxZfxVMuoDlnPqmHhkKTL+4fSIX1aH2Rk/A
-	 zQ+E8E4b2pmHoXMwms1DCfeqTe4eO8EKKYLlKhUg=
+	b=QdWLmd9/WQHiFfqAZ+MBtepyb57uhPnBDThoE+Z+/UfgIXMPjltNhMhjsxo2fCZHk
+	 i9wVokQ5ymqlGcEw6glzNOKfhI4UKPFcEK8nqG8GATVTOMWDl4KhardTZFsf0Z+nZh
+	 RIUCawW9pjPTrROCDFi/ERGe0iZkxN3OSLvM5aag=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Cen Zhang <zzzccc427@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>,
+	Tigran Mkrtchyan <tigran.mkrtchyan@desy.de>,
+	Anna Schumaker <anna.schumaker@hammerspace.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0422/1059] ALSA: jack: Pin the module while debugfs files are open
-Date: Fri,  4 Dec 2026 18:59:13 +0900
-Message-ID: <20261204100655.262894726@linuxfoundation.org>
+Subject: [PATCH 6.1 0423/1059] nfsv4/pnfs: use the MDS authflavor for data server connections
+Date: Fri,  4 Dec 2026 18:59:14 +0900
+Message-ID: <20261204100655.291700999@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,111 +68,73 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Cen Zhang <zzzccc427@gmail.com>
+From: Tigran Mkrtchyan <tigran.mkrtchyan@desy.de>
 
-[ Upstream commit 8b479b265301e97bfbec0ef25de1c1f7eb4d2f74 ]
+[ Upstream commit 4b27670ea25b955b710021151471cb252240b1e0 ]
 
-With CONFIG_SND=m and CONFIG_SND_JACK_INJECTION_DEBUG enabled, an in-tree
-HDA jack creates these debugfs files through snd_jack_new() and
-snd_jack_add_debugfs(). Their file_operations live in snd, but none sets
-.owner. full_proxy_open_regular() therefore takes no snd module reference
-when it calls fops_get(real_fops).
+When a pNFS client connects to an NFSv4.1 data server, the EXCHANGE_ID
+is always attempted with RPCSEC_GSS krb5i first, even if the auth flavor
+with the MDS is AUTH_SYS. On a host that runs rpc.gssd but has no usable
+machine credential, every first contact with a data server therefore
+upcalls to rpc.gssd before falling back to AUTH_SYS.
 
-A debugfs descriptor can outlive removal of its HDA card. Once the card
-and dependent modules, including the OSS emulation modules, have been
-removed, snd can be unloaded while that descriptor is still open:
+As nfs4_discover_server_trunking is serialized by nfs_clid_init_mutex
+such an extra upcall creates a backlog of DS connections when many files
+accessed in parallel.
 
-  Descriptor holder                   Card/module teardown
-  -----------------                   --------------------
-  open jack debugfs file
-    full_proxy_open_regular()
-      fops_get(real_fops)
-        owner == NULL: no snd pin
-  keep descriptor open
-                                      remove HDA card
-                                        snd_card_disconnect()
-                                          snd_jack_dev_disconnect()
-                                          remove debugfs nodes
-                                        snd_jack_dev_free()
-                                      unload dependent modules
-                                      rmmod snd
-                                        alsa_sound_exit()
-                                        free_module(): unmap snd
-  close descriptor
-    full_proxy_release()
-      read real_fops->release
-      fops_put(real_fops)
-        read real_fops->owner
+Pass the authflavor of the MDS lease to nfs4_alloc_client() and skip
+the krb5i attempt if the MDS already ended up with AUTH_SYS. Nothing
+changes for the MDS itself, or for data servers of an MDS whose lease
+was established with krb5i.
 
-debugfs_remove() drains active operations, but does not wait for idle
-open descriptors. Release deliberately bypasses removal protection and
-reads the real table even when no release callback is installed. The
-last close can therefore access unloaded snd storage.
-
-Set .owner to THIS_MODULE in all six tables. The existing proxy
-fops_get()/fops_put() pair then keeps snd loaded through the final table
-access on close.
-
-Fixes: 2d670ea2bd53 ("ALSA: jack: implement software jack injection via debugfs")
-Assisted-by: LLM
-Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
-Link: https://patch.msgid.link/pm-pmb-431ddb947e1a13b95d3a-v3-02d37dd7b4eb4774e100@gmail.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
-[ sashal: adjusted context to match this tree's single-space style (.open = simple_open,) instead of tab-aligned, and added .owner = THIS_MODULE, to the six file_operations tables. ]
+Fixes: 4edaa308888b ("NFS: Use "krb5i" to establish NFSv4 state whenever possible")
+Signed-off-by: Tigran Mkrtchyan <tigran.mkrtchyan@desy.de>
+Signed-off-by: Anna Schumaker <anna.schumaker@hammerspace.com>
+[ sashal: Context-only adaptation: dropped the xprtsec/timeout context lines in internal.h and the TLS xprtsec block in nfs4_set_ds_client(), so the authflavor line follows .cred. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/core/jack.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ fs/nfs/internal.h   | 1 +
+ fs/nfs/nfs4client.c | 7 ++++++-
+ 2 files changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/sound/core/jack.c b/sound/core/jack.c
-index d5b4330747f22..5147ab8cf9263 100644
---- a/sound/core/jack.c
-+++ b/sound/core/jack.c
-@@ -307,6 +307,7 @@ static ssize_t jack_type_read(struct file *file,
- }
- 
- static const struct file_operations jack_type_fops = {
-+	.owner = THIS_MODULE,
- 	.open = simple_open,
- 	.read = jack_type_read,
- 	.llseek = default_llseek,
-@@ -314,6 +315,7 @@ static const struct file_operations jack_type_fops = {
- #endif
- 
- static const struct file_operations sw_inject_enable_fops = {
-+	.owner = THIS_MODULE,
- 	.open = simple_open,
- 	.read = sw_inject_enable_read,
- 	.write = sw_inject_enable_write,
-@@ -321,24 +323,28 @@ static const struct file_operations sw_inject_enable_fops = {
+diff --git a/fs/nfs/internal.h b/fs/nfs/internal.h
+index d71098bb69e17..456629ba3e7ff 100644
+--- a/fs/nfs/internal.h
++++ b/fs/nfs/internal.h
+@@ -81,6 +81,7 @@ struct nfs_client_initdata {
+ 	struct net *net;
+ 	const struct rpc_timeout *timeparms;
+ 	const struct cred *cred;
++	rpc_authflavor_t authflavor;		/* Auth flavor to use for DS connection */
  };
  
- static const struct file_operations jackin_inject_fops = {
-+	.owner = THIS_MODULE,
- 	.open = simple_open,
- 	.write = jackin_inject_write,
- 	.llseek = default_llseek,
- };
+ /*
+diff --git a/fs/nfs/nfs4client.c b/fs/nfs/nfs4client.c
+index fb5b8f2d1dcca..fa1decf3a225e 100644
+--- a/fs/nfs/nfs4client.c
++++ b/fs/nfs/nfs4client.c
+@@ -236,8 +236,12 @@ struct nfs_client *nfs4_alloc_client(const struct nfs_client_initdata *cl_init)
+ 	/*
+ 	 * Set up the connection to the server before we add add to the
+ 	 * global list.
++	 *
++	 * Prefer krb5i unless the caller already knows AUTH_UNIX is required.
+ 	 */
+-	err = nfs_create_rpc_client(clp, cl_init, RPC_AUTH_GSS_KRB5I);
++	err = -EINVAL;
++	if (cl_init->authflavor != RPC_AUTH_UNIX)
++		err = nfs_create_rpc_client(clp, cl_init, RPC_AUTH_GSS_KRB5I);
+ 	if (err == -EINVAL)
+ 		err = nfs_create_rpc_client(clp, cl_init, RPC_AUTH_UNIX);
+ 	if (err < 0)
+@@ -983,6 +987,7 @@ struct nfs_client *nfs4_set_ds_client(struct nfs_server *mds_srv,
+ 		.net = mds_clp->cl_net,
+ 		.timeparms = &ds_timeout,
+ 		.cred = mds_srv->cred,
++		.authflavor = mds_clp->cl_rpcclient->cl_auth->au_flavor,
+ 	};
+ 	char buf[INET6_ADDRSTRLEN + 1];
  
- static const struct file_operations jack_kctl_id_fops = {
-+	.owner = THIS_MODULE,
- 	.open = simple_open,
- 	.read = jack_kctl_id_read,
- 	.llseek = default_llseek,
- };
- 
- static const struct file_operations jack_kctl_mask_bits_fops = {
-+	.owner = THIS_MODULE,
- 	.open = simple_open,
- 	.read = jack_kctl_mask_bits_read,
- 	.llseek = default_llseek,
- };
- 
- static const struct file_operations jack_kctl_status_fops = {
-+	.owner = THIS_MODULE,
- 	.open = simple_open,
- 	.read = jack_kctl_status_read,
- 	.llseek = default_llseek,
 -- 
 2.53.0
 
