@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382288;
-	b=fp0vJbOjLPObSYWa4PhMzHmCjQ6IMEF3/f0ha8J5lwC6AAfoG3Ls3/6G1BDEtn0+w7k2
-	 Bt5oWqXn9g8k9yYxGn5azc7wKCOlLqS5m1LnhHUilmWFifzyWpiVnWmVcY00bsZwwg3TV
-	 /VqqA7t3lDWzU0A9hBOCuYg9dqJ5Sxckz92fNq2Oq9z/XKLn1F427sstSljkWnYLFSo0x
-	 3JwfAdoi0bnsvVNNFqydWcAGISsMOeQ+CrK3fM0QslLQ0Z9/bvXmBIbYHumt9OOO+B2k/
-	 sIsZuS1Lqsjqsw0hwjmoAuZGQI5Bweliui+ID7q11LS4U70VLFntCyrntYF/VPyYE8g==
+	t=1796382290;
+	b=KLoLGtTz+XZk8ZOXvM8SrUZnxUXjP/zo+CflOSQrGRG1y7C4w+2ic70PD/rlIvDXtR0v
+	 WoP25gQjPOE5MSG0unV9fGxqGa4lrqeAkqfffSMOC9O8WWDxu6PhPVTz4dGPt7044xUoM
+	 EceJ2hO681VBRCpWUofGEQIoxfOrpSjJCjwcnhxQjr50g+0O6E8Nv6OJlUc/jVH5FsmUT
+	 MnWDZJeU+8Bl42/RFuFIXFnG73elGOHAx/jsv+IvvfUT2U1je//bHFkpIHv/lc8VXD6Il
+	 Xmffe4B97ky/7QsfIpj6MVmxoYu6t4ad8lkyIfVgz6gl4hElyIK6sto7M6KlGQ56Mfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382288;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382290;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=pDrDj94+yDD6rvP7uCYv9pzD1wAzz3T5JdnKCVJAYAw=;
-	b=vBvLap2Ibds5Cs21YHaUEuHUEowrDw22YFscCf+9Z7QW73UJpI7BXjtyhCrnJuwHH6wV
-	 OuSYieaUDrbzy3fdd7CkyKC3ERUL5KlUPPmdo+RBgqbcONFRfOy0zeeCxi1WA8ClPp/SC
-	 zoYkH/ztok+rzMGLh4hFS3hyqCUHcVVVpIkqxTpIJ/0j7cTYprtO1DHdrP0iv+ilnpNCT
-	 3+5SmBLoP5uxy5hhZwPOx3lr2bBDAeZVgmfFW73isi6PUvplzkJ5/b2wm0HLe775iAXTS
-	 zu4y7gS1mQIuSBygtC4cp0gFQUvmK4CNxPYIVIDVLsW4hetzkChWHAIjvbLAMZq4KQQ==
+	bh=6wfsPApmpoNavW/n+Y53TAj06oEmmPkmNILq2+1J148=;
+	b=Q87dhYEEuN26GTX3aCdDj77HkQsOnjxUUWHtrIG1YpVSVb8wTl7bm+ctnVKhaqs5ptpt
+	 edZt2hHhftKg+RIkOAoHpXPYsp5Q0JlHuKa6RJC6IASe6Rsgr2a9hPcB7MvCEpU8VgFZo
+	 NKVqSeSEC5bsDK+jZ5Q/tA29ztM1zJlJjos1jhlzRIrDOaxFylHAZl9Gci1NN0pZ6Hr4w
+	 N8+08yXApFOOUspappk9CsAep0KOcd11DQn5z+thBjvj9VECv+lCwq6n2yx2WeXcX5orn
+	 uLirly1GXQsSLwOOomlaGfSArmJIE6hUIoG9Lu+1nUYZfOqjZkkTrYkbOGg53FxFoQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KPa3H19v;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zCPmpT0K;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37616606A322;
-	Fri,  4 Dec 2026 11:04:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C18A9606A322;
+	Fri,  4 Dec 2026 11:04:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KPa3H19v
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E1CE1F000CE;
-	Fri,  4 Dec 2026 11:04:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zCPmpT0K
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E49661F000C2;
+	Fri,  4 Dec 2026 11:04:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382288;
-	bh=pDrDj94+yDD6rvP7uCYv9pzD1wAzz3T5JdnKCVJAYAw=;
+	s=korg; t=1796382290;
+	bh=6wfsPApmpoNavW/n+Y53TAj06oEmmPkmNILq2+1J148=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KPa3H19vPbovPfUQniW08dGFfrTPB5+uEaowU+ALBy4899O0pePKCjEnJ7bY1L0zL
-	 BveNobwG9Y1cZK+PCyZPbmcHcf87UArFWgQUX0a4og3p3xlmA6/WViu+y5zAUtUta9
-	 lyVH6XBrHT/ObO7WXhPbObuvr62tKjJL3sp3komI=
+	b=zCPmpT0K+uHA3ZZapQdjuRIva8X6G9ipwY9Dwx9lQE3PFJHX56vpP6/vAqXGnm56c
+	 rqbs1woRRp29MLp7TChr1cNddRBS21gutX20x81hQ7P55BusSMeBG+yqSxShLnI03b
+	 xWWD66I71MPtRIObofg1leEs6A2w7GpzoLR+ijSE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
-	Aldo Ariel Panzardo <qwe.aldo@gmail.com>,
-	Zack Rusin <zack.rusin@broadcom.com>
-Subject: [PATCH 6.18 389/703] drm/vmwgfx: close TOCTOU on guest_memory_bo in surface reference ioctl
-Date: Fri,  4 Dec 2026 19:04:48 +0900
-Message-ID: <20261204100638.187456739@linuxfoundation.org>
+	Apurv Mishra <Apurv.Mishra@amd.com>,
+	Philip Yang <Philip.Yang@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>
+Subject: [PATCH 6.18 363/703] drm/amdkfd: Dont reuse a VRAM page that is still referenced
+Date: Fri,  4 Dec 2026 19:04:22 +0900
+Message-ID: <20261204100637.468999134@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -68,85 +68,64 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Aldo Ariel Panzardo <qwe.aldo@gmail.com>
+From: Apurv Mishra <Apurv.Mishra@amd.com>
 
-commit 30131b82b062180183a09a97183a944fadab72ee upstream.
+commit 8cd5429d429eced2441173b3306f7e137a4dc31f upstream.
 
-vmw_gb_surface_reference_internal() checks srf->res.guest_memory_bo
-for NULL and reads its vma_node offset and base.size outside the
-cmdbuf_mutex scope that protects the backup pointer.
+In svm_migrate_copy_to_vram(), skip VRAM pages with a non-zero refcount
+and leave those pages in system memory for this migration.
 
-A concurrent backup switch, e.g. from SVGA_3D_CMD_BIND_GB_SURFACE
-via vmw_resource_unreserve(), drops its reference to the old buffer
-and installs a new one under cmdbuf_mutex. The unlocked check in
-the surface reference ioctl can see a transient NULL. The reads
-after the unlock can return another buffer's offset and size; a
-further switch can drop that buffer's last reference and free it
-while the ioctl reads from it.
+When an svm_bo is reused, a VRAM page can still be held by an in-flight
+CPU fault (do_swap_page -> svm_migrate_to_ram). Migrating to VRAM then
+re-initializes the page via zone_device_page_init(), resetting its
+refcount. The fault's late put_page() frees the page mid-migration, so
+migrate_vma_finalize() never restores that PTE. It is left pointing at a
+freed system page and hmm_range_fault() hits BUG_ON in
+pfn_swap_entry_to_page() (swapops.h).
 
-Move the NULL check inside the mutex, and read buffer_map_handle
-and buffer_size while still holding it.
-
-Fixes: a97e21923b42 ("drm/vmwgfx: Hook up guest-backed surfaces")
+Signed-off-by: Apurv Mishra <Apurv.Mishra@amd.com>
+Reviewed-by: Philip Yang <Philip.Yang@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit 1f19aa7acacbce35584dd8f75a30880096fda6a4)
 Cc: stable@vger.kernel.org
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/r/20260808233347.209DD1F000E9@smtp.kernel.org
-Signed-off-by: Aldo Ariel Panzardo <qwe.aldo@gmail.com>
-Reviewed-by: Zack Rusin <zack.rusin@broadcom.com>
-Signed-off-by: Zack Rusin <zack.rusin@broadcom.com>
-Link: https://patch.msgid.link/20261007212051.2574235-3-qwe.aldo@gmail.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/vmwgfx/vmwgfx_surface.c |   18 ++++++++++++------
- 1 file changed, 12 insertions(+), 6 deletions(-)
+ drivers/gpu/drm/amd/amdkfd/kfd_migrate.c |   20 +++++++++++++++-----
+ 1 file changed, 15 insertions(+), 5 deletions(-)
 
---- a/drivers/gpu/drm/vmwgfx/vmwgfx_surface.c
-+++ b/drivers/gpu/drm/vmwgfx/vmwgfx_surface.c
-@@ -1718,23 +1718,32 @@ vmw_gb_surface_reference_internal(struct
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_migrate.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_migrate.c
+@@ -289,16 +289,26 @@ svm_migrate_copy_to_vram(struct kfd_node
+ 	amdgpu_res_first(prange->ttm_res, ttm_res_offset,
+ 			 npages << PAGE_SHIFT, &cursor);
+ 	for (i = j = 0; (i < npages) && (mpages < migrate->cpages); i++) {
+-		struct page *spage;
++		struct page *spage = migrate_pfn_to_page(migrate->src[i]);
  
- 	user_srf = container_of(base, struct vmw_user_surface, prime.base);
- 	srf = &user_srf->srf;
-+	metadata = &srf->metadata;
-+
-+	mutex_lock(&dev_priv->cmdbuf_mutex);
-+
- 	if (!srf->res.guest_memory_bo) {
-+		mutex_unlock(&dev_priv->cmdbuf_mutex);
- 		DRM_ERROR("Shared GB surface is missing a backup buffer.\n");
- 		ret = -EINVAL;
- 		goto out_bad_resource;
- 	}
--	metadata = &srf->metadata;
- 
--	mutex_lock(&dev_priv->cmdbuf_mutex); /* Protect res->backup */
- 	ret = drm_gem_handle_create(file_priv, &srf->res.guest_memory_bo->tbo.base,
- 				    &backup_handle);
--	mutex_unlock(&dev_priv->cmdbuf_mutex);
- 	if (ret != 0) {
-+		mutex_unlock(&dev_priv->cmdbuf_mutex);
- 		drm_err(dev, "Wasn't able to create a backing handle for surface sid = %u.\n",
- 			req->sid);
- 		goto out_bad_resource;
- 	}
- 
-+	rep->crep.buffer_map_handle =
-+		drm_vma_node_offset_addr(&srf->res.guest_memory_bo->tbo.base.vma_node);
-+	rep->crep.buffer_size = srf->res.guest_memory_bo->tbo.base.size;
-+
-+	mutex_unlock(&dev_priv->cmdbuf_mutex);
-+
- 	rep->creq.base.svga3d_flags = SVGA3D_FLAGS_LOWER_32(metadata->flags);
- 	rep->creq.base.format = metadata->format;
- 	rep->creq.base.mip_levels = metadata->mip_levels[0];
-@@ -1747,9 +1756,6 @@ vmw_gb_surface_reference_internal(struct
- 	rep->crep.handle = user_srf->prime.base.handle;
- 	rep->crep.backup_size = srf->res.guest_memory_size;
- 	rep->crep.buffer_handle = backup_handle;
--	rep->crep.buffer_map_handle =
--		drm_vma_node_offset_addr(&srf->res.guest_memory_bo->tbo.base.vma_node);
--	rep->crep.buffer_size = srf->res.guest_memory_bo->tbo.base.size;
- 
- 	rep->creq.version = drm_vmw_gb_surface_v1;
- 	rep->creq.svga3d_flags_upper_32_bits =
+ 		if (migrate->src[i] & MIGRATE_PFN_MIGRATE) {
+ 			dst[i] = cursor.start + (j << PAGE_SHIFT);
+ 			migrate->dst[i] = svm_migrate_addr_to_pfn(adev, dst[i]);
+-			svm_migrate_get_vram_page(prange, migrate->dst[i]);
+-			migrate->dst[i] = migrate_pfn(migrate->dst[i]);
+-			mpages++;
++			/*
++			 * A reused svm_bo page may still be held by a CPU fault.
++			 * Reinitializing it would free it under this migration,
++			 * so leave this page in system memory.
++			 */
++			if (page_ref_count(pfn_to_page(migrate->dst[i]))) {
++				dst[i] = 0;
++				migrate->dst[i] = 0;
++				spage = NULL;
++			} else {
++				svm_migrate_get_vram_page(prange, migrate->dst[i]);
++				migrate->dst[i] = migrate_pfn(migrate->dst[i]);
++				mpages++;
++			}
+ 		}
+-		spage = migrate_pfn_to_page(migrate->src[i]);
+ 		if (spage && !is_zone_device_page(spage)) {
+ 			src[i] = dma_map_page(dev, spage, 0, PAGE_SIZE,
+ 					      DMA_BIDIRECTIONAL);
 
 
