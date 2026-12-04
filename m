@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381995;
-	b=xY3h5qj/3ZMXtngsT828Y5cPf3uVB8AXyWVGvwuiHSz27SCdNBI9MKW5nqpWNbtg0LNE
-	 c2MgjiGEgPwq24iqMc9CHP+aXjuawKpp49mRNoufj/MBDZvGeftCadOTDbHdmHJhWKKXI
-	 0kd2r8QZCBCmR6e5wFl0qQwRi0LmYKzCKNeSyMJqgWRdLH7m5EwsxaJ9W8TMU3T4ekX0E
-	 kPqwZ7cfF8G6iBrpYYpxynqvCXipuOMRA14Ec/ejv3ePa0UlXHMgbvZT3wDExcAqKHc1d
-	 U+HLtUtdHI8ap2MsyrfDSawHt7BTh+rfW1XrpuOyo3pGW64SJotGwx9t90rytedNu+A==
+	t=1796381998;
+	b=IRnIh4Nk1CBeCYJvM2afNW9Gjcy+eEnFM/VI2vyxijYa05zxRk1HWL7NZHUyEPCAhjvV
+	 foGmigamCybedi7JVAtPuQR+3FCFKB5oGRMNkfCi3f4BOjBvQJiF7YKwUHjMf9BXOM4de
+	 6aokDoBGAgwBCkzuT/sHOcJBi5F5yRHTg6HWJXt/xHiBwlpYCfekJufrVyrrf5s55WPcR
+	 O6TsaLXyKLimhV6wOWtxrNMtRty5atemOJ/IFS3t2SdCQxTGQ+b2wu4ZROgLdKqZ+AiGV
+	 wSPNu2AL3u1iZu09dciw65DKWSOjlEw6gwWJFqch9zQ8XNnVKETmoT/CPzwUt45er9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381995;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381998;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=7gIkpLD/DnRczhJK4eTiICg71JQSw04br9S9Yrdh59A=;
-	b=UnCqLiKCdfFLlixo2lENNhvIRkcNBiEIllnCvtpODqtJwz8nWjbL8N6odkBguihww07z
-	 CjMZygfzjNfzIYhpJ01e93ays5Iabbh0UlTW08JkEtS12UE2957fkauVIX0R/EPjOWm/l
-	 FxeNV4yo4AIcD7f192sbxfhYkCOqPJVttYiJB9NjrlLNumRWGlrALXK+EwnfhF3dAr1KO
-	 S1oxHTwprSRjRZKiFFyO9fLB4ZrByfK88tUueO2BVSJfswYOSGciPe92Hcc/LNsLG4gZ7
-	 d9S3WBQ7i+noU9Y2wEpmK3GI7D1/DXSHHPIYEKnRP13JSFhfpEIQyv1ilbGmjuRnnwA==
+	bh=86dUaoEhcblRjoDuvV6ZLrtarWDUxRGXtzoC5cUhfBY=;
+	b=5SHVIEloptdPveBW5RuMJYNPSaxRZ/rZuodo54FXORVMDra3GLcCqGmW6mGvjYL5IEcl
+	 Va7YX2og8CzgwC/JeyQCsPlzDB3xQabw8CsUnwoxA13Jgm6tVkSnIz76cdpP26qlZsBAo
+	 +FWmVo+VaGri0DtS21YG1OU+7jEsiqmn0STM5FOJsvqXe1Wyuu6fmJKRU2qS9zeN/LTuU
+	 UGxkClpk4RxhKQ1dtxcbtIKDOJ98SNjZNNQSTNO3hV1a9AcgyEZGttv0vmuXZVAOnEaWZ
+	 DdF8jMUqskMvQ2VIqZhe4/kleltUQE8X44OwdHs1tpC+KPSrROwVu7ljZ+k112XjkMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=e909ospL;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="xdmZu5/9";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC7D7606A337;
-	Fri,  4 Dec 2026 10:59:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11229606A322;
+	Fri,  4 Dec 2026 10:59:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=e909ospL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 265961F00897;
-	Fri,  4 Dec 2026 10:59:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xdmZu5/9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 78BB31F0093A;
+	Fri,  4 Dec 2026 10:59:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381995;
-	bh=7gIkpLD/DnRczhJK4eTiICg71JQSw04br9S9Yrdh59A=;
+	s=korg; t=1796381997;
+	bh=86dUaoEhcblRjoDuvV6ZLrtarWDUxRGXtzoC5cUhfBY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=e909ospLuf+Q5TxOVIIUBoG9I5f0jpH8Cr69iR0+MXFOx3AS4NyFgsPARs/7Nzl/R
-	 PDD1f08Apo/vuDH8F6FjMRxh2GiObVCbF+AE44gIanpMjCen3EHvS5XKZGI23UHRm8
-	 eLMjSmBxIA0NSbh2kH43vaLgpIAcGIlhin9jBO38=
+	b=xdmZu5/9AvADCXhZs2FOjZoViukOkF18YMUyDMP2vvrE5ZNTHHLaGGUDBYevIwDZR
+	 1h+yDsnzVgapemEn+FxMEyj9Cns09QEuXYN9Gdpv7ZzMsulKQRhH8z5PPXi8e0gwDz
+	 7WHfVvWsGw3z6d1cT8lmtoUEYRgWx8z3cTiDfEgI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -45,9 +45,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Filipe Manana <fdmanana@suse.com>,
 	David Sterba <dsterba@suse.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 262/703] btrfs: fix incorrect task accounting on error during io_uring read
-Date: Fri,  4 Dec 2026 19:02:41 +0900
-Message-ID: <20261204100634.759246730@linuxfoundation.org>
+Subject: [PATCH 6.18 263/703] btrfs: fix delayed inode count leak after failure to delete inode ref
+Date: Fri,  4 Dec 2026 19:02:42 +0900
+Message-ID: <20261204100634.784320176@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -71,38 +71,50 @@ Content-Transfer-Encoding: 8bit
 
 From: Filipe Manana <fdmanana@suse.com>
 
-[ Upstream commit 42de7db475fe895d97934b73a06527a2e4912d93 ]
+[ Upstream commit 3100f46985fd14148e79a0e79912180934ef7231 ]
 
-We are passing 'ret' to add_rchar() under the 'out' label, which is meant
-to take a byte count for accounting, however if we got an error we pass
-it to add_rchar() too, which is just wrong. Fix thing by passing 'ret'
-only when it's not an error.
+When updating a delayed inode, if we have an inode ref to delete (the flag
+BTRFS_DELAYED_NODE_DEL_IREF is set) and we fail the deletion of the inode
+ref item (if it's in another leaf), we abort the transaction and then
+never release the delayed count for the inode ref deletion (by calling
+btrfs_release_delayed_iref()), resulting in a permanent leak of the
+delayed inode.
 
-Fixes: 34310c442e17 ("btrfs: add io_uring command for encoded reads (ENCODED_READ ioctl)")
-Link: https://sashiko.dev/#/bug/linux-beb0369e-eb47-41d3-86c1-e79cdc2de157
+Fix this by jumping to the 'out' label instead and removing the now no
+longer necessary 'err_out' label.
+
+Fixes: 67de11769bd5 ("Btrfs: introduce the delayed inode ref deletion for the single link inode")
+Link: https://sashiko.dev/#/bug/linux-3520c6eb-7928-477d-b369-9caff2b98d10
 Reviewed-by: Qu Wenruo <wqu@suse.com>
 Signed-off-by: Filipe Manana <fdmanana@suse.com>
 Reviewed-by: David Sterba <dsterba@suse.com>
 Signed-off-by: David Sterba <dsterba@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/btrfs/ioctl.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ fs/btrfs/delayed-inode.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/fs/btrfs/ioctl.c b/fs/btrfs/ioctl.c
-index 8d3882e296552..46dbac91b5576 100644
---- a/fs/btrfs/ioctl.c
-+++ b/fs/btrfs/ioctl.c
-@@ -4707,7 +4707,8 @@ static void btrfs_uring_read_finished(struct io_tw_req tw_req, io_tw_token_t tw)
- 	btrfs_inode_unlock(inode, BTRFS_ILOCK_SHARED);
- 
- 	io_uring_cmd_done(cmd, ret, IO_URING_CMD_TASK_WORK_ISSUE_FLAGS);
--	add_rchar(current, ret);
-+	if (ret > 0)
-+		add_rchar(current, ret);
- 
- 	for (index = 0; index < priv->nr_pages; index++)
- 		__free_page(priv->pages[index]);
+diff --git a/fs/btrfs/delayed-inode.c b/fs/btrfs/delayed-inode.c
+index 382ad94badefa..c339e95fc09e3 100644
+--- a/fs/btrfs/delayed-inode.c
++++ b/fs/btrfs/delayed-inode.c
+@@ -1067,7 +1067,7 @@ static int __btrfs_update_delayed_inode(struct btrfs_trans_handle *trans,
+ 		ret = btrfs_search_slot(trans, root, &key, path, -1, 1);
+ 		if (unlikely(ret < 0)) {
+ 			btrfs_abort_transaction(trans, ret);
+-			goto err_out;
++			goto out;
+ 		}
+ 		ASSERT(ret > 0);
+ 		ASSERT(path->slots[0] > 0);
+@@ -1095,7 +1095,6 @@ static int __btrfs_update_delayed_inode(struct btrfs_trans_handle *trans,
+ out:
+ 	btrfs_release_delayed_iref(node);
+ 	btrfs_release_path(path);
+-err_out:
+ 	btrfs_delayed_inode_release_metadata(fs_info, node, (ret < 0));
+ 	btrfs_release_delayed_inode(node);
+ 	return ret;
 -- 
 2.53.0
 
