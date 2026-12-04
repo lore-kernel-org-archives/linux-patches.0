@@ -1,52 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385407;
-	b=mBs1vuELSJmUzQ6H+2pBdGuJR8nCSsrf2SSAoHQmMhju++Ds4LiH0gtFaVRya/kTMMDr
-	 zBJzF/wPNN87oLlKnL6WlFf+khE6KrQ3tzyIJv9VQmxWG33XspVf6fxJ0yFMr+kaSbTSi
-	 ghZlmOsGziTjKSOJI0XM2I73XuTFc+9gi9qLrTTcH4COpK2KrZCQcPUmiuBvZpwmdljer
-	 aFJ1YPiuAc74aU/w7jP3MvelekFY3YuvV8YD7lKfG+wq2d57M+S3KPUd5RsIJ/b2dTSwY
-	 3BkbDNgyQQCLe2foPJD4jlFw4umH7iwOWegYc36z3H7GRJ7qzsqglYkhfJ80Q0Z5WFg==
+	t=1796385409;
+	b=Iak/QW9IRM46hXOXgvzYo2LNxl0elGIfWfhnYcKmFBkjbraNu4njTWVDHSrGvFhDXrRi
+	 F8UQboIj7sX59ydyTbe2xp3y63CW/4OE8xKRupob9hZ+PzYJMmsvUCxzv9aR3d+b1UT06
+	 0JupDKIIuggAv4OBI8QYvFOAIH01oyshbLpnIJj+H/oXXUpdNSAcSwkN42/7/yvhj+wor
+	 nTmOOmrCOisYlUwl2ylb5F2je2ILzntn/ZC1bZYfZmZ8yPH3ETEeyCUOmSPfiJ9hBCUP+
+	 l7EhPnYjSOixRr4Ipv2XRIGPnIeockskCnrCnxB4Bktw3bKNTgBcOR7IHzCBWBBRcNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385407;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385409;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=o/3qWptD/nFXpVz9qI8+ZTFCJAxxj6ziaqU/1o8jKNI=;
-	b=Fl7zbDxwcS2MG5v/ZitgG0Rqgl4Q+RV6ryzrRCMuhBmeEbuvVMIvSjat5bkP4H7+KPdG
-	 eRG4DVm5Vq5xxiysP6TK1m0Wfi/i5jTgBRJqSzYrpTf2SUWmw8YFrzQPG4zbWWWDsSBj7
-	 sKGCpvLqEzuSG+QywPRktjTG0RZ1S4uYS4xRgBAnCn62O+N0Or63rxwGiQR/UklbQPy4F
-	 kPUuNPDGQguL6CFo4En8y0I4rHexK5S6MP0xUcldOQCvlOc/ZJE8ClYTT183sSLWmxK6B
-	 7yfmlnfJxTEH41KD/6HLXnTBWThTb30GaYoCJMiBzMG3d3vuJxI7cpp2bRf206E1JjQ==
+	bh=xEXPnhQ0zrSjmPWs0gDE29vDGwRl0DbXUH0Y5Kdjdbo=;
+	b=uTa/ESoXXiD6H8n27wVbCNVM8xN02H1/U1qDKo+/i5hjPMfjEc9f8nYKBccu6ZLHQDJQ
+	 T4IniQyUfzJr0mDp51KBbybh/39Q3bq9cQo1AC407cbGW+Fmp3tbqBa1TmoiJDjzccF6V
+	 0Y0UuKv4QNrMSacQzZPfPEcWB5hnxX1Bm3+urDLjQKnKSBwDmKI4LbQeIEVaTuvenFuAl
+	 8PumyACnBqFPP/cMsxBdgIAL7rW0mV/W6GU76JS1jMrkM1oa81PBPB2U0Ndb0+hzF9G7N
+	 zf7j35N6D998Dr78dCQ1pXmxyDN+Oh5lh4paiW5+fsCG8UYeGALko4/TYgMo8RgvJXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IhBDkWwj;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yWu+65Cp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E819606A32C;
-	Fri,  4 Dec 2026 11:56:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 798E2606A322;
+	Fri,  4 Dec 2026 11:56:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IhBDkWwj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 876221F000C2;
-	Fri,  4 Dec 2026 11:56:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yWu+65Cp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF4C51F000C2;
+	Fri,  4 Dec 2026 11:56:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385407;
-	bh=o/3qWptD/nFXpVz9qI8+ZTFCJAxxj6ziaqU/1o8jKNI=;
+	s=korg; t=1796385409;
+	bh=xEXPnhQ0zrSjmPWs0gDE29vDGwRl0DbXUH0Y5Kdjdbo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IhBDkWwjcPa0P/Re2+HQQryaCV/3jGLS3sMCxKxlmE5W00B7m0jqthEVDM9I9NpWB
-	 yM8z5NI2BHYbsIo03vfj/Bxg52warwdvBP8y9Eyg54pbgQGv5tKCxjqjIwSgpmerH4
-	 43OnXgppXZK3U0kCbL+lL0/PAHLCpB8CYfOWXf+8=
+	b=yWu+65Cp1ushNyrSpYFs7Ib6ea48pJyIjYYwos3yO3dScxz4eqmwK3CFYFgAo0O/Z
+	 +RgvhjfG+E2q7jz5LgwbadOwQwuVHwODKzZqez977Z4yI/TOQRQUvo56ma4tKFxfln
+	 THodDueF1FixzpgJpTN2ABJL4/AuY6rQUmRQdvP8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
-	"Gregory Price (Meta)" <gourry@gourry.net>,
-	Zi Yan <ziy@nvidia.com>
-Subject: [PATCH 6.6 0503/1167] mm/page_alloc: detect zonelist rebuilds from memory hot-add
-Date: Fri,  4 Dec 2026 18:58:50 +0900
-Message-ID: <20261204100715.163859127@linuxfoundation.org>
+	Ilya Maximets <i.maximets@ovn.org>,
+	Sasha Levin <sashal@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Sridhar Samudrala <sridhar.samudrala@intel.com>,
+	Kees Cook <kees@kernel.org>,
+	Jean-Paul Sergent <jpsergent@gmail.com>
+Subject: [PATCH 6.6 0504/1167] net: dst_metadata: fix memcmp overread in skb_metadata_dst_cmp
+Date: Fri,  4 Dec 2026 18:58:51 +0900
+Message-ID: <20261204100715.190299091@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,62 +75,59 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Gregory Price (Meta) <gourry@gourry.net>
+From: Jean-Paul Sergent <jpsergent@gmail.com>
 
-commit e5db040c3d09c5d85dda70f736d4d1a6714b741e upstream.
+commit 74a7db839308dd7d1c3f72dd1e3299784df3affb upstream.
 
-The zonelist_update_seq retry was limited to CONFIG_MEMORY_HOTREMOVE,
-presumably because only hot-remove takes zones out of a zonelist.
+Commit 3fcece12bc1b6 ("net: store port/representator id in
+metadata_dst") dropped the options_len equality check when converting
+skb_metadata_dst_cmp() to a type switch, so the memcmp length is taken
+from skb a alone.  When skb b carries fewer options than a, the
+comparison reads past b's allocation.
 
-However, build_zonerefs_node() rewrites the zonelists in place, so
-onlining the first block of a zone shifts the entries that follow it
-in every zonelist containing that zone.  This can cause a spurious
-allocation failure for a __GFP_THISNODE caller.
+Hit in practice with Cilium geneve GRO aggregation, comparing an skb
+carrying 12 bytes of tunnel options against one carrying none:
 
-For a node with only ZONE_NORMAL, onlining its first ZONE_MOVABLE block
-rewrites the node's ZONELIST_NOFALLBACK list as:
+  memcmp: detected buffer overflow: 108 byte read of buffer size 96
+  WARNING: CPU: 0 PID: 15 at lib/string_helpers.c:1036 __fortify_report
+   __fortify_panic+0x9/0x10
+   skb_metadata_dst_cmp+0x11b/0x120
+   dev_gro_receive+0x303/0x620
+   gro_cell_poll+0x67/0xa0
 
-  [NORMAL, NULL] -> [MOVABLE, NULL] -> [MOVABLE, NORMAL, NULL]
+Restore the check: unequal options_len means different metadata and no
+aggregation; the memcmp only runs when both sides carry the same
+options length.
 
-A concurrent GFP_KERNEL | __GFP_THISNODE allocation can observe the
-intermediate list, skip ZONE_MOVABLE, and find no eligible zone. With
-CONFIG_MEMORY_HOTREMOVE=n, check_retry_zonelist() returns 0 and the
-allocation fails even though the node has free ZONE_NORMAL memory.
-
-Gate the sequence checks on CONFIG_MEMORY_HOTPLUG, which covers every
-configuration that rebuilds zonelists after boot.
-
-Fixes: 3d36424b3b58 ("mm/page_alloc: fix race condition between build_all_zonelists and page allocation")
+Fixes: 3fcece12bc1b6 ("net: store port/representator id in metadata_dst")
 Cc: stable@vger.kernel.org
-Reviewed-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
-Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
-Link: https://patch.msgid.link/20261101021340.2251928-5-gourry@gourry.net
-Acked-by: Zi Yan <ziy@nvidia.com>
-Signed-off-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
+Cc: Ilya Maximets <i.maximets@ovn.org>
+Cc: Sasha Levin <sashal@kernel.org>
+Cc: Jakub Kicinski <kuba@kernel.org>
+Cc: "David S. Miller" <davem@davemloft.net>
+Cc: Eric Dumazet <edumazet@kernel.org>
+Cc: Paolo Abeni <pabeni@redhat.com>
+Cc: Simon Horman <horms@kernel.org>
+Cc: Sridhar Samudrala <sridhar.samudrala@intel.com>
+Cc: Kees Cook <kees@kernel.org>
+Signed-off-by: Jean-Paul Sergent <jpsergent@gmail.com>
+Link: https://patch.msgid.link/20261109082410.206140-1-jpsergent@gmail.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- mm/page_alloc.c |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ include/net/dst_metadata.h |    2 ++
+ 1 file changed, 2 insertions(+)
 
---- a/mm/page_alloc.c
-+++ b/mm/page_alloc.c
-@@ -3654,7 +3654,7 @@ static DEFINE_SEQLOCK(zonelist_update_se
- 
- static unsigned int zonelist_iter_begin(void)
- {
--	if (IS_ENABLED(CONFIG_MEMORY_HOTREMOVE))
-+	if (IS_ENABLED(CONFIG_MEMORY_HOTPLUG))
- 		return read_seqbegin(&zonelist_update_seq);
- 
- 	return 0;
-@@ -3662,7 +3662,7 @@ static unsigned int zonelist_iter_begin(
- 
- static unsigned int check_retry_zonelist(unsigned int seq)
- {
--	if (IS_ENABLED(CONFIG_MEMORY_HOTREMOVE))
-+	if (IS_ENABLED(CONFIG_MEMORY_HOTPLUG))
- 		return read_seqretry(&zonelist_update_seq, seq);
- 
- 	return seq;
+--- a/include/net/dst_metadata.h
++++ b/include/net/dst_metadata.h
+@@ -115,6 +115,8 @@ static inline int skb_metadata_dst_cmp(c
+ 		return memcmp(&a->u.port_info, &b->u.port_info,
+ 			      sizeof(a->u.port_info));
+ 	case METADATA_IP_TUNNEL:
++		if (a->u.tun_info.options_len != b->u.tun_info.options_len)
++			return 1;
+ 		return memcmp(&a->u.tun_info, &b->u.tun_info,
+ 			      sizeof(a->u.tun_info) +
+ 					 a->u.tun_info.options_len);
 
 
