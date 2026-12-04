@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385793;
-	b=u8u/lrGHhT036VjOv3P6ap8uKyNfMGF8kv3/+az/8e3oU9snnWjRtMLZmgnGkyn5U1f0
-	 QvbSPxkxNSFTiQ/a9r+GSD/raPEQNfDRyZ5wJkcf7TxoHbt6WLx8f70kfvmugOKekU6jL
-	 Io/qgzjgZQcsPx5O5XSnFDjMHBsGqDvkSiBggZZ/QiXUM3LNWV0NJtnSGCIIkCo/AzWr6
-	 TNz/YvsR9fgowq3a70M867L9FLuLDCNboGkXs2EP9RqYpE5hqGMSwTxx0t1AVoyPeFV/1
-	 h7GveSi0IMARjQo1CQO8O3tXqQo5cXZFuLx7hkEu5dxfMGyTVSG3Oo7K2r+sg4FgoGg==
+	t=1796385796;
+	b=A9qS+99y8MDqRN8/dIf+iF4P90heEUVCcPRROXbe36cMfKDeSOFHQbcqBJmfQPpE0Mpx
+	 EKktieKAwJZFeO/vkaCxrm8YUAgyhk6ldW7jq1/nQtpMB+hYwpEg3lJxAatRnzFaaXaxt
+	 Pbc2v2JKGC55zdryv6c64SDF0DEzdI73m4tKRLhY0ntwC9Bh9+J9aZXGwABoTfYBiBiaK
+	 pXuau7Vj+WtiiynlOcAy8k5xmU5uYV146XVBGwrlYbFcguUNIoQCwSP6zLAQmT6Ekb9dm
+	 EMggo9KUOgBP4XpCXu8vX8AtIB10IxJ24Lci014fcBBN2MdM7CcgQDdJNkVHT10YTwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385793;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385796;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=sGEkrzUTXHFU6qK43ePWWDMzwvDk5X3U6NzWf+MTVE0=;
-	b=3c3vl+FE/Vy7Qx132RS6cxgDHjguQKhIp7InEgYiNsqAfUtx+66NsJQt9/6taeY+CefI
-	 FD7LhiUNHLO5cYDiJOJES0r190vkHf2f/ckLEHftY2g7BIJJV3/jLSLtaNlfbrLALReIE
-	 /liZ/E6v4oGLwel0pSq2K16XcrDWH//ql0ybJ7eUVIRq74ZB+a/RHcAsS4dl4P6g2NZgA
-	 lPN4zj1MRDtJRr1DB3c00+bZ/W8pVJoIOBbCa8v8FQ8bEcV1CGswKT+FrtCLbc+nPDWQh
-	 zh11L5abWoygVX5Hs+sJMHeaaJham8z1LcfrMM/8bsz/86NlGUQwEfp58sUKvu2uhvQ==
+	bh=i6DWiGOsUCUanU04FfzRkNusw9fl4EoLVIN88PiT8v0=;
+	b=LXgWfgm0/7Y+8wpWxQFIlO45h73DInxojPCeRk8s4ah0aZQjENnhSq4zfi9c4B7YpGEi
+	 9lke+kiu+f7AoZv65r8Hq70JMDMAk9oxiTn6eKkxEWFEfov82qDuT1/GaQCK+5ETxVlLo
+	 BrMa9YGhbAzSCW/zMJ5JY2IR4og7DHtqdDC0lHE1H5tgV5+yi2Hg3bi5YNbhY1SjCPh6A
+	 qJSk+aADRn9SfsoJYD+glfm0g8fBDQIsvejzOqlOf7XIxco+Nq0s/8ookestz7PBf3GQA
+	 PB3WszOOp3ToS8Fsfo5nQm4RP74sAiXNVhgFZsSoj3GghyloufaYj1QV+7l0AfLYnjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kmfb3ZPj;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tPWQZV7K;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C74C1606A332;
-	Fri,  4 Dec 2026 12:03:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F7D8606A32F;
+	Fri,  4 Dec 2026 12:03:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kmfb3ZPj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15F441F000C2;
-	Fri,  4 Dec 2026 12:03:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tPWQZV7K
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D9791F00933;
+	Fri,  4 Dec 2026 12:03:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385793;
-	bh=sGEkrzUTXHFU6qK43ePWWDMzwvDk5X3U6NzWf+MTVE0=;
+	s=korg; t=1796385795;
+	bh=i6DWiGOsUCUanU04FfzRkNusw9fl4EoLVIN88PiT8v0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kmfb3ZPjrvPN42VSf0prSWFtKcNC0Ytsb7ZWnCvDzfsha8YMLIKmazJydg7jE3Vbv
-	 Ckb5vZ8AGZXr/MidvuCEXPsh5Tlnj1xAuJ6OKkaGt1EUTGOyxdTeB1HcrmLKpTLdpw
-	 ha9IUAR/pHDnuZzhuA7lKxgzzEXrEfXkl4UiiRZM=
+	b=tPWQZV7KF4fcoEBjftZkUbhDKCpvepgAaima5cl0QlaXgIvtEyfVE1UWvb3ARaqc1
+	 nkY1JrM8I80CdexAEIdG0RiNDmFqEbTSIA0XBBpV07QVy04wlV/Y4cPateH+iOy9gY
+	 NZp/n4y67DeOnH20EPLxEECXK35vrofiMP8wBUvM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Karl Mehltretter <kmehltretter@gmail.com>,
-	Joshua Crofts <joshua.crofts1@gmail.com>,
-	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Subject: [PATCH 6.6 0696/1167] iio: trigger: Return an error when the trigger has no free irq
-Date: Fri,  4 Dec 2026 19:02:03 +0900
-Message-ID: <20261204100720.195293067@linuxfoundation.org>
+	Chengfeng Ye <nicoyip.dev@gmail.com>,
+	Theodor Arsenij Larionov Trichkine <theodorlarionov@gmail.com>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Jakub Kicinski <kuba@kernel.org>
+Subject: [PATCH 6.6 0697/1167] fou: reserve headroom before pushing the encap header
+Date: Fri,  4 Dec 2026 19:02:04 +0900
+Message-ID: <20261204100720.224758442@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,42 +69,129 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Karl Mehltretter <kmehltretter@gmail.com>
+From: Theodor Arsenij Larionov Trichkine <theodorlarionov@gmail.com>
 
-commit dff701806ab6252f6a0fccba880c47cd09602625 upstream.
+commit bcb42672751a8786dce871a35bde363b041cb2f7 upstream.
 
-iio_trigger_attach_poll_func() prints an error when all
-CONFIG_IIO_CONSUMERS_PER_TRIGGER irqs of the trigger are in use, but
-returns 0. The buffer of the extra consumer is enabled without a poll
-function.
+ip_tunnel_xmit() and ip_md_tunnel_xmit() push the encap header before
+reserving headroom. A packet redirected into the tunnel (tc mirred, nft
+fwd/dup) keeps the headroom of its original device, so fou_build_udp()
+panics:
 
-Disabling that buffer calls clear_bit() with a negative bit number and
-drops a module reference for the second time. On arm and arm64 the
-clear_bit() goes about 512 MB past the pool bitmap. That is an oops if
-the address is not mapped, and a bit cleared in unrelated memory if it
-is.
+  kernel BUG at net/core/skbuff.c:214!
+  Call Trace:
+   skb_push+0xcc/0xf0
+   fou_build_udp+0x2f/0x380
+   gue_build_header+0xfa/0x150
+   ip_tunnel_xmit+0x87f/0x21c0
 
-Return the error from iio_trigger_get_irq().
+With a mirred mirror, the push overwrites the original packet instead.
+Reachable with CAP_NET_ADMIN in a user namespace.
 
-Fixes: 995438233579 ("iio: Fix error handling in iio_trigger_attach_poll_func")
+Reserve the headroom in fou_build_header() and gue_build_header(); GUE
+sizes and builds the header from one copy of the encap fields. The skb
+head may move, so reload inner_iph after ip_tunnel_encap() and read
+tnl_params, which points into the head for GRE with header_ops, before
+the call. sit's ipip6_tunnel_xmit() holds no head pointer across it.
+
+Fixes: 56328486539d ("net: Changes to ip_tunnel to support foo-over-udp encapsulation")
+Fixes: ac931d4cdec3 ("ipip,ip_tunnel,sit: Add FOU support for externally controlled ipip devices")
+Reported-by: Chengfeng Ye <nicoyip.dev@gmail.com>
+Closes: https://lore.kernel.org/netdev/20260801060115.3538849-1-nicoyip.dev@gmail.com/
 Cc: stable@vger.kernel.org
-Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
-Reviewed-by: Joshua Crofts <joshua.crofts1@gmail.com>
-Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Signed-off-by: Theodor Arsenij Larionov Trichkine <theodorlarionov@gmail.com>
+Reviewed-by: Ido Schimmel <idosch@nvidia.com>
+Link: https://patch.msgid.link/20261116113845.166280-1-theodorlarionov@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/iio/industrialio-trigger.c |    1 +
- 1 file changed, 1 insertion(+)
+ net/ipv4/fou_core.c  |   19 +++++++++++++++----
+ net/ipv4/ip_tunnel.c |    6 ++++--
+ 2 files changed, 19 insertions(+), 6 deletions(-)
 
---- a/drivers/iio/industrialio-trigger.c
-+++ b/drivers/iio/industrialio-trigger.c
-@@ -299,6 +299,7 @@ int iio_trigger_attach_poll_func(struct
- 	if (pf->irq < 0) {
- 		pr_err("Could not find an available irq for trigger %s, CONFIG_IIO_CONSUMERS_PER_TRIGGER=%d limit might be exceeded\n",
- 			trig->name, CONFIG_IIO_CONSUMERS_PER_TRIGGER);
-+		ret = pf->irq;
- 		goto out_put_module;
+--- a/net/ipv4/fou_core.c
++++ b/net/ipv4/fou_core.c
+@@ -1078,6 +1078,9 @@ static int fou_build_header(struct sk_bu
+ 	__be16 sport;
+ 	int err;
+ 
++	if (skb_cow_head(skb, fou_encap_hlen(e)))
++		return -ENOMEM;
++
+ 	err = __fou_build_header(skb, e, protocol, &sport, type);
+ 	if (err)
+ 		return err;
+@@ -1090,16 +1093,24 @@ static int fou_build_header(struct sk_bu
+ static int gue_build_header(struct sk_buff *skb, struct ip_tunnel_encap *e,
+ 			    u8 *protocol, struct flowi4 *fl4)
+ {
+-	int type = e->flags & TUNNEL_ENCAP_FLAG_CSUM ? SKB_GSO_UDP_TUNNEL_CSUM :
+-						       SKB_GSO_UDP_TUNNEL;
++	struct ip_tunnel_encap encap = {
++		.flags = READ_ONCE(e->flags),
++		.sport = READ_ONCE(e->sport),
++		.dport = READ_ONCE(e->dport),
++	};
++	int type = encap.flags & TUNNEL_ENCAP_FLAG_CSUM ?
++		   SKB_GSO_UDP_TUNNEL_CSUM : SKB_GSO_UDP_TUNNEL;
+ 	__be16 sport;
+ 	int err;
+ 
+-	err = __gue_build_header(skb, e, protocol, &sport, type);
++	if (skb_cow_head(skb, gue_encap_hlen(&encap)))
++		return -ENOMEM;
++
++	err = __gue_build_header(skb, &encap, protocol, &sport, type);
+ 	if (err)
+ 		return err;
+ 
+-	fou_build_udp(skb, e, fl4, protocol, sport);
++	fou_build_udp(skb, &encap, fl4, protocol, sport);
+ 
+ 	return 0;
+ }
+--- a/net/ipv4/ip_tunnel.c
++++ b/net/ipv4/ip_tunnel.c
+@@ -603,6 +603,7 @@ void ip_md_tunnel_xmit(struct sk_buff *s
+ 
+ 	if (ip_tunnel_encap(skb, &tun_info->encap, &proto, &fl4) < 0)
+ 		goto tx_error;
++	inner_iph = (const struct iphdr *)skb_inner_network_header(skb);
+ 
+ 	use_cache = ip_tunnel_dst_cache_usable(skb, tun_info);
+ 	if (use_cache)
+@@ -745,6 +746,8 @@ void ip_tunnel_xmit(struct sk_buff *skb,
  	}
  
+ 	tos = tnl_params->tos;
++	df = tnl_params->frag_off;
++	ttl = tnl_params->ttl;
+ 	if (tos & 0x1) {
+ 		tos &= ~0x1;
+ 		if (payload_protocol == htons(ETH_P_IP)) {
+@@ -763,6 +766,7 @@ void ip_tunnel_xmit(struct sk_buff *skb,
+ 
+ 	if (ip_tunnel_encap(skb, &tunnel->encap, &protocol, &fl4) < 0)
+ 		goto tx_error;
++	inner_iph = (const struct iphdr *)skb_inner_network_header(skb);
+ 
+ 	if (connected && md) {
+ 		use_cache = ip_tunnel_dst_cache_usable(skb, tun_info);
+@@ -795,7 +799,6 @@ void ip_tunnel_xmit(struct sk_buff *skb,
+ 		goto tx_error;
+ 	}
+ 
+-	df = tnl_params->frag_off;
+ 	if (payload_protocol == htons(ETH_P_IP) && !tunnel->ignore_df)
+ 		df |= (inner_iph->frag_off & htons(IP_DF));
+ 
+@@ -815,7 +818,6 @@ void ip_tunnel_xmit(struct sk_buff *skb,
+ 	}
+ 
+ 	tos = ip_tunnel_ecn_encap(tos, inner_iph, skb);
+-	ttl = tnl_params->ttl;
+ 	if (ttl == 0) {
+ 		if (payload_protocol == htons(ETH_P_IP))
+ 			ttl = inner_iph->ttl;
 
 
