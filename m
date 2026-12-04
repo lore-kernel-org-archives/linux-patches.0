@@ -1,56 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382411;
-	b=IibeJgkcVp5lQcTto1tqCY6rbwXNlpiqXwRfx8Ig9dQY2rUulEONkwVvHs3OJDqzddP6
-	 NWzr/ztOiAILudllBnIb6+bDMWPQuHOGPR7+2vns1Dgn3qZs+D03nhTO4SQ0jUop8BZ3O
-	 zhsbLjYkpHoy0eEx7kwYRQq/mw9VOm6KUt9vMwaLWuZgVGvoTVzURos3Jh8pdHA8p7b3c
-	 XuZD9ZC9ElEdzrrHdd45xh4Q6IzOaZIh9kVQuDRYZK093NFFzOcw918ylJQ0eqo4kO1Jd
-	 0xij/j6jOtqBO78b4Z1LLdGLSOoiVTS2WLQm6Tfu7A1d7fx2BnogP9svPDawBCfHFBg==
+	t=1796382413;
+	b=jtJnZF8xm4cY54IN6j0GnfN5y6TdstGBkWtvdo2+VLvs4EYogxweiTS8mOFqg6Gv6E5U
+	 ijLEKAUrEj+vOIFe5Gi5Do8qFqXMJiWMTz6qfkj6IZxcRM7CvLmpqluluqwGS8BHCAwUH
+	 y5mlLxCeOuEkV2BnNcdqKP4lFUneJfrkB6NXzWfqnJgc3V3H7PehYWPNf8DRGrte8uQRt
+	 9NCulbetFQowlAaODIKytzbXPuREyxtkuCWeH20YC8ksngmRBUFPwJr3W3RK5iKo/Ko1h
+	 z2Dq3rrrwquMOpVsX8IdIJQk7Frw6MPVYCvJ/bE6g+V1kLT7xNiGqW7qSY/YaOwS8WA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382411;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382413;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZKzG7jccJ6f2IKUIcs+95rv6kVpaRLqOkFpOpTRNqLc=;
-	b=UTEVmQ0jMM+0CoVjkSkcH1psrLQpDbETsdC+Qex7OCRFZ+Sox3jav760avw74xxHi2DN
-	 SaYd8YNG15ior4tBkRsp2BkdD5gRugp1myTg8W4LGSAPaJZ7Uky26orQUrdbqNZtLyLrn
-	 kU48VQQBhvFdlLIfhIiDN3ukYhbXUgC6qgn4dSmTpc4WJA75jaqjMtOpsfzWlZivx0foj
-	 n3aAp13LtPhN61OjlG5ql73txXV8NCtK5ZT5SI6nqBCF8KisQI+bktD3+AhciSe4sf+cO
-	 9TOOaH5oGXXYBmGYrhNl2iSdGsvmVhNbwdI+xNK5YIvUUeqzxqsqHeiyUXQ7c9tzXqw==
+	bh=5ADyU6ZXfn6fv1fmXq+X9veo2UG3mq7wJ3eHyCobm+A=;
+	b=LPbRpj3G6N1+pJxXyqv1svlqhyhJhVXWGocaNbVza/MiawCyZLCAa4ceCbffp3GYeu++
+	 msDweJkOyOXqXuZtGveMJBrNgXpE4N2bMY3ST0ZptGHwenr3h6+4paiScAqhT+Ix2AxBz
+	 Ri9e28fHe058Nj0pmj0Fz6AXgX5b1RgZj/WRxLONfJJGHvH8UhVhTN14juBzHXakP989F
+	 nMMClRTHcLgyG4vXl2RYy3G2SDWcFE5TDQdS833hZBLUtmQwAgAV22Vu5Vn832fxQ4Vud
+	 EqB2AhWabJstxA2R92eWVTTP3CTc+hq0JD0n/7uG29VX7rDZ3X0HI/enAZjQxDdtyug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="C6o/YckE";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rawu7eGh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66193606A336;
-	Fri,  4 Dec 2026 11:06:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56834606A336;
+	Fri,  4 Dec 2026 11:06:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=C6o/YckE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 932361F000C2;
-	Fri,  4 Dec 2026 11:06:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rawu7eGh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C50B41F00935;
+	Fri,  4 Dec 2026 11:06:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382411;
-	bh=ZKzG7jccJ6f2IKUIcs+95rv6kVpaRLqOkFpOpTRNqLc=;
+	s=korg; t=1796382413;
+	bh=5ADyU6ZXfn6fv1fmXq+X9veo2UG3mq7wJ3eHyCobm+A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=C6o/YckEh6WKZM+d0bIkZgl0xAw1W3bKIiE8mSYxHjz24RETCe0QGJ3alqUt+EHlg
-	 dm1VChpRTSKRa+E4TowUZwLUNTLTkxRr/jRLOkSOcLXZBoFbslW4Waw5OgpRppr2HT
-	 ZVEWpMd7HGwrYGGL5JomcbHqYHhNG144alTQiOE0=
+	b=rawu7eGh13eL2XqcSiemgyJs1E693DSwXg8eGn/BY+LKS6gmy/XoHy5Cvl2oE8rFo
+	 2fPLRD2F/PXNeoRnk36ZUGx3zTvjQH0nqtbc0vCXG31iWMecKF0L/P4Vweg1Kc2D1C
+	 ZZdKYawl+3MjhnfKFUXIz7S1Dm9h9EMWnr/zAJ80=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Joas Antonio dos Santos <joasantonio108@gmail.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	syzbot+91e1fc35f51774c479b2@syzkaller.appspotmail.com,
-	David Hildenbrand <david@kernel.org>,
-	Muchun Song <muchun.song@linux.dev>,
-	Oscar Salvador <osalvador@suse.de>,
-	Hongbo Li <lihongbo22@huawei.com>
-Subject: [PATCH 6.18 441/703] hugetlbfs: move hugetlbfs_free_inode tracepoint to ->destroy_inode()
-Date: Fri,  4 Dec 2026 19:05:40 +0900
-Message-ID: <20261204100639.539596003@linuxfoundation.org>
+	Sung Byeongchan <tjdqudcks0424@naver.com>,
+	Miquel Raynal <miquel.raynal@bootlin.com>,
+	Jakub Kicinski <kuba@kernel.org>
+Subject: [PATCH 6.18 442/703] ieee802154: require CAP_NET_ADMIN for SIOCSIFADDR
+Date: Fri,  4 Dec 2026 19:05:41 +0900
+Message-ID: <20261204100639.564995803@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -72,92 +68,56 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Joas Antonio dos Santos <joasantonio108@gmail.com>
+From: Sung Byeongchan <tjdqudcks0424@naver.com>
 
-commit ccf8bda05b19dc144bc7051936b08573476499ee upstream.
+commit a0abc1e4c9d5b8b846abe4293b7bca578736da8a upstream.
 
-hugetlbfs_free_inode() calls trace_hugetlbfs_free_inode(), and the
-hugetlbfs__inode event class records inode->i_sb->s_dev.  ->free_inode()
-runs from an RCU callback (destroy_inode() queues i_callback() with
-call_rcu()), and Documentation/filesystems/porting.rst says that this
-callback "is *NOT* ordered wrt superblock destruction; as the matter of
-fact, the superblock and all associated structures might be already gone".
-put_super() frees the superblock with call_rcu() followed by a workqueue
-item (destroy_super_rcu() -> destroy_super_work()).  syzbot hit this with
-the event enabled:
+PF_IEEE802154 DGRAM sockets are available to ordinary init-net processes.
+Their family-specific SIOCSIFADDR path calls the netdev ioctl directly and
+does not pass through the generic network-device setter capability check.
+An unprivileged process can therefore change the PAN ID and short address
+of a separately administrator-owned down WPAN interface.
 
-  BUG: KASAN: slab-use-after-free in trace_event_raw_event_hugetlbfs__inode+0x45b/0x4c0 include/trace/events/hugetlbfs.h:36
-  Read of size 4 at addr ffff888038850010 by task syz-executor952/6134
-   hugetlbfs_free_inode+0x15e/0x1f0 fs/hugetlbfs/inode.c:1182
-   i_callback+0x46/0x80 fs/inode.c:317
-   rcu_do_batch kernel/rcu/tree.c:2650 [inline]
-   rcu_core+0x5f0/0x1220 kernel/rcu/tree.c:2919
-  Allocated by task 6134:
-   alloc_super fs/super.c:326 [inline]
-   sget_fc+0x1ba/0x1f60 fs/super.c:874
-   hugetlbfs_get_tree+0x1e7/0x2b0 fs/hugetlbfs/inode.c:1431
-  Freed by task 855:
-   kfree+0x22b/0x6d0 mm/slub.c:6923
-   process_one_work+0xac7/0x1b10 kernel/workqueue.c:3495
+In a local fakelb fixture, uid 1000 changed both identifiers and the values
+remained active through a later administrator interface open in three of
+three fresh KASAN boots.
 
-Emit the event from hugetlbfs_destroy_inode() instead.  destroy_inode()
-calls ->destroy_inode() synchronously, before it queues the RCU callback,
-while the superblock is still alive; hugetlbfs_destroy_inode() already
-dereferences inode->i_sb there.  ->free_inode() is left with only the
-kmem_cache_free().
+Require CAP_NET_ADMIN in the socket network namespace before processing
+SIOCSIFADDR. Keep SIOCGIFADDR and all existing state and value checks
+unchanged.
 
-Since the event no longer fires from ->free_inode(), rename it to
-hugetlbfs_destroy_inode so that its name matches where it is emitted, as
-suggested by David and Muchun.
+The fixed kernel rejected the same unprivileged request with -EPERM and
+preserved the administrator identity in three of three matched boots.
+Administrator SET, running-device, invalid-value, wrong-device, cleanup,
+later-open and recovery controls passed in all baseline and fixed runs.
 
-Found by syzbot; analysed and tested with the syzbot C reproducer on an
-arm64 KASAN kernel.
+The demonstrated impact is local cross-principal WPAN identity and policy
+modification after privileged device setup. Memory corruption, disclosure,
+RCE and LPE were not demonstrated.
 
-Link: https://lore.kernel.org/20261102-b4-hugetlbfs-trace-v4-1-72371825bb5e@gmail.com
-Fixes: 014ad7c42a69 ("hugetlbfs: use tracepoints in hugetlbfs functions.")
-Signed-off-by: Joas Antonio dos Santos <joasantonio108@gmail.com>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: <syzbot+91e1fc35f51774c479b2@syzkaller.appspotmail.com>
-Closes: https://lore.kernel.org/all/6ae27525.5451848c.f7707.0001.GAE@google.com/
-Suggested-by: David Hildenbrand <david@kernel.org>
-Suggested-by: Muchun Song <muchun.song@linux.dev>
-Reviewed-by: Muchun Song <muchun.song@linux.dev>
-Acked-by: David Hildenbrand (Arm) <david@kernel.org>
-Cc: Oscar Salvador <osalvador@suse.de>
-Cc: Hongbo Li <lihongbo22@huawei.com>
-Cc: <stable@vger.kernel.org>
+Fixes: 9ec767160357 ("net: add IEEE 802.15.4 socket family implementation")
+Cc: stable@vger.kernel.org
+Signed-off-by: Sung Byeongchan <tjdqudcks0424@naver.com>
+Reviewed-by: Miquel Raynal <miquel.raynal@bootlin.com>
+Link: https://patch.msgid.link/20261107093601.619363-1-tjdqudcks0424@naver.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/hugetlbfs/inode.c             |    2 +-
- include/trace/events/hugetlbfs.h |    2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ net/ieee802154/socket.c |    4 ++++
+ 1 file changed, 4 insertions(+)
 
---- a/fs/hugetlbfs/inode.c
-+++ b/fs/hugetlbfs/inode.c
-@@ -1200,12 +1200,12 @@ static struct inode *hugetlbfs_alloc_ino
+--- a/net/ieee802154/socket.c
++++ b/net/ieee802154/socket.c
+@@ -128,6 +128,10 @@ static int ieee802154_dev_ioctl(struct s
+ 	int ret = -ENOIOCTLCMD;
+ 	struct net_device *dev;
  
- static void hugetlbfs_free_inode(struct inode *inode)
- {
--	trace_hugetlbfs_free_inode(inode);
- 	kmem_cache_free(hugetlbfs_inode_cachep, HUGETLBFS_I(inode));
- }
- 
- static void hugetlbfs_destroy_inode(struct inode *inode)
- {
-+	trace_hugetlbfs_destroy_inode(inode);
- 	hugetlbfs_inc_free_inodes(HUGETLBFS_SB(inode->i_sb));
- }
- 
---- a/include/trace/events/hugetlbfs.h
-+++ b/include/trace/events/hugetlbfs.h
-@@ -72,7 +72,7 @@ DEFINE_EVENT(hugetlbfs__inode, hugetlbfs
- 	TP_ARGS(inode)
- );
- 
--DEFINE_EVENT(hugetlbfs__inode, hugetlbfs_free_inode,
-+DEFINE_EVENT(hugetlbfs__inode, hugetlbfs_destroy_inode,
- 
- 	TP_PROTO(struct inode *inode),
++	if (cmd == SIOCSIFADDR &&
++	    !ns_capable(sock_net(sk)->user_ns, CAP_NET_ADMIN))
++		return -EPERM;
++
+ 	if (get_user_ifreq(&ifr, NULL, arg))
+ 		return -EFAULT;
  
 
 
