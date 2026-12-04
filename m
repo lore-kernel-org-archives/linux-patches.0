@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388708;
-	b=EnMIamuOibJSsTShn9XfyyZDG9FH6nBI4tSXNcWPu4ocq76HEi2CTpFRTKpQ3Vf51RfF
-	 VI8CWh2UAzJnpHApYRx9HSPcScMKVTw/4qPNJ81jmMzcJ8IBTmghfHwDbx96UrwKNQ/F7
-	 Dxbvlr914uEpC4+IUP0LxH3cOCBEjbNgpIH9zuNJWXOWW1oe0xXm+L9kSaKy+tbcrZnuh
-	 XOIo7t9BML8z3z79i13gMK/j8LXU3wj2rTkX1Ux8hetZJdwCwkgYrAT+bqsfyH5zgJEU6
-	 P+k5pmU0ugew32l+pM0cPrEoYhnhdC34Mef74uffNJBsBPD9F4tWxEWdHPICOv/RqYA==
+	t=1796388712;
+	b=GQWGx+faEiSwNifrnHKu+KkUgRj3Z7nr0h+nJ3fKe2TKTlXg/k+YDuSg1W+4iO1tBUkH
+	 7lCIe/P7i18t31FIp/zbuH2ElHQihzJcRc+ZA2a+urRvsVW57R3CbAvMK2ZOwGsfVxUPU
+	 uj57Wzj1PKIRlRS2Vy/Ydah7OkTx9Y3ogNzs51tuIh+bcFO3fH1O6zp9OW4oDgLfVyHfn
+	 3m0D3joETYrs+yBIee9Z+9bpALpID4Pa/86H3J9kOPnBdR+g5zru4x6xvNMGjaTM/HDy4
+	 kaf6cfUIJfh8aWjYK1zyo0BJVph4cU1EH0tFbkdIBgm/GJqcWsDtY3VhAWTYMzJgNnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388708;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388712;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=/jH+RUvSTEzsbSQMeHjTXq/KbayQ0oMmXh0cMnTfFNc=;
-	b=BNd5W9WzZumYNelmlTIQ67/07QiLKFD/vfbcO1i3Q0KCDXpBesjLamxq7RK1Qye4OIaV
-	 lx13m9DCkxkTwpKq1TKdWajs4MOKi7yz2vhUyHWQU1+uW10f5+JbXrA/2G2eYyxgjRoBi
-	 rcROXoNhNmlIzQDrL/kAcKsb/6x6D2HMppiymtbiySuLN0YyOr8jVBZn3X81bzrJYJgtL
-	 H9iAcUcM3juFBccT9GUGLoL6I3komrLf1vNSt3YN4IbBzKVVSXR9wlb02MCbtYK8Yc9yr
-	 9OBkGYB7RKEqx7d281VsvTerhCBvsMJRWOeP7qilfxgyKWIIBt88OCWVEuuETdtLW9w==
+	bh=X6oIdQCy09dC14s6vd+VOvupWq/lYYLH5sw+8RVLGNA=;
+	b=M9YeHU0rel9OddRyvrSLSZZyi6lHjq4eFt3PuQz26l9suj2nkbVZBZvsRwEFEC3SCcVG
+	 xFfqy45PNbIh/iJOrTdltw0GFs7kMicT0aGltGMMz02zBglmBzlxemi1vBf9UVQNwgab6
+	 teiiRt+KYhupfGNdWA0xAJhB+DWxDmPe8Z1TEnvROeG3EZppqKOqPKpswIGT46vMb8ABf
+	 nK80+4RLOrGYazXPAfLq7QZZXDgOoJIqLBAy91SCK2L01lvao+u/c0EhKqSlhvraIt7gM
+	 jwuVrSiEJGwCCiUGyuDlnrvYNMWdPhn1Tzt8CwXbCa680zp+YVO4ZYrAC7lCAIlOiXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1GwHVTVR;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lfAxUZ6G;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA678606A32C;
-	Fri,  4 Dec 2026 12:51:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E052D606A32C;
+	Fri,  4 Dec 2026 12:51:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1GwHVTVR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42A681F000CE;
-	Fri,  4 Dec 2026 12:51:48 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lfAxUZ6G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBCEE1F00897;
+	Fri,  4 Dec 2026 12:51:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388708;
-	bh=/jH+RUvSTEzsbSQMeHjTXq/KbayQ0oMmXh0cMnTfFNc=;
+	s=korg; t=1796388711;
+	bh=X6oIdQCy09dC14s6vd+VOvupWq/lYYLH5sw+8RVLGNA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=1GwHVTVRVZGuFu4Kk9IdS4P1RsWCJpuYphBakE7zoRVee60jz/Emv7SCxGf6VekEY
-	 zfMDs26MzA1N/rcKbw1lOOMwinFnFXIn/1Beu7H76CY92yzBfcV0iG/revvgIF9Eer
-	 fkUoSsdYs+NAdRZFBa5Vtfb4cKod3mEQBHmp/xVk=
+	b=lfAxUZ6GDwWKxWUxsOtWysZ7TPPff0HWGN+7a1eINLKnhREKIQYp0VkGj81d3BtPv
+	 GrGvy30wo7OYBlguG5m/Qx3BQZVTzPMBFagI+jc/EtLgqleh5QYORYwn23wZRNur41
+	 xMh/HBxcWlZXAd9aK3iJq9Wc147brZdtRxwezPK4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ian Bridges <icb@fastmail.org>,
-	Namjae Jeon <linkinjeon@kernel.org>,
+	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0724/1059] ksmbd: skip metadata-only opens in sharing checks
-Date: Fri,  4 Dec 2026 19:04:15 +0900
-Message-ID: <20261204100702.725561929@linuxfoundation.org>
+Subject: [PATCH 6.1 0725/1059] tracing/probes: Check enabled and busy state before unlinking sibling probes
+Date: Fri,  4 Dec 2026 19:04:16 +0900
+Message-ID: <20261204100702.751596765@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,218 +67,116 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ian Bridges <icb@fastmail.org>
+From: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
-[ Upstream commit 81fefb6c635489e71e286d1465b6dd1d0a27ceec ]
+[ Upstream commit f1d9b7a3fe99b4228acdbab3c744c29f7ffe86ef ]
 
-A READ_CONTROL open without sharing can block later reads, writes and
-deletes even though it holds no data, execute or delete access.
+When a multiprobe event is enabled or referenced (for example, by an
+eprobe, trigger, or open tracefs file) and a user attempts to delete the
+event or one of its probes via dynamic_events, checking
+trace_probe_has_sibling() before the enabled and busy checks allows the
+first probe to be unlinked and freed while the event is still active,
+only returning -EBUSY on the last sibling probe. For uprobe events,
+unlinking and freeing an enabled sibling probe without unregistering its
+uprobe_consumer also causes a use-after-free.
 
-Keep the existing attribute-only exception. For other pairs, require
-both effective access masks to hold one of those rights. MS-FSA
-2.1.5.1.2 grants FILE_WRITE_DATA when an open overwrites a file or
-stream, or creates a named stream on an existing file. Use that granted
-access for sharing checks while keeping the requested access on the
-returned handle.
+Ensure all four probe types (kprobe, fprobe, uprobe, and eprobe) verify
+that the event is neither enabled nor busy before unlinking any sibling
+probe.
 
-The Time Machine AFP_AfpInfo synthesis keeps its requested access.
-ksmbd implements FILE_SUPERSEDE by truncating the file, so count it as
-a write.
+Link: https://lore.kernel.org/all/179455848898.403392.17675270675769076596.stgit@devnote2/
 
-This also prevents an overwrite from truncating a file while another
-open that holds data, execute or delete access does not share writing.
-
-Fixes: e2f34481b24d ("cifsd: add server-side procedures for SMB3")
+Fixes: ca89bc071d5e ("tracing/kprobe: Add multi-probe per event support")
+Fixes: 41af3cf587f4 ("tracing/uprobe: Add multi-probe per uprobe event support")
+Fixes: 7491e2c44278 ("tracing: Add a probe that attaches to trace events")
+Fixes: 334e5519c375 ("tracing/probes: Add fprobe events for tracing function entry and exit.")
 Cc: stable@vger.kernel.org
-Signed-off-by: Ian Bridges <icb@fastmail.org>
-Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
-[ sashal: Adapted to the older tree: mnt_idmap became mnt_user_ns, and the unlock call, m_lock locking and surrounding context differ, with the allocation_size_set and posix fields absent. ]
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+[ sashal: Dropped the trace_fprobe.c hunk because this tree has no fprobe trace events; the kprobe, uprobe and eprobe hunks applied unchanged. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/smb/server/smb2pdu.c    | 30 ++++++++++++++++++++++--------
- fs/smb/server/smb_common.c | 34 +++++++++++++++++++++++++++++++++-
- fs/smb/server/smb_common.h |  5 +++++
- fs/smb/server/vfs_cache.h  |  2 ++
- 4 files changed, 62 insertions(+), 9 deletions(-)
+ kernel/trace/trace_eprobe.c | 12 ++++++++----
+ kernel/trace/trace_kprobe.c |  8 ++++----
+ kernel/trace/trace_uprobe.c |  8 ++++++--
+ 3 files changed, 18 insertions(+), 10 deletions(-)
 
-diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
-index cd01774de5f0c..f951c6047c16a 100644
---- a/fs/smb/server/smb2pdu.c
-+++ b/fs/smb/server/smb2pdu.c
-@@ -2533,7 +2533,8 @@ static int smb2_set_ea(struct smb2_ea_info *eabuf, unsigned int buf_len,
+diff --git a/kernel/trace/trace_eprobe.c b/kernel/trace/trace_eprobe.c
+index 7de2f905e5970..ec92816701718 100644
+--- a/kernel/trace/trace_eprobe.c
++++ b/kernel/trace/trace_eprobe.c
+@@ -88,14 +88,18 @@ static int eprobe_dyn_event_show(struct seq_file *m, struct dyn_event *ev)
  
- static noinline int smb2_set_stream_name_xattr(const struct path *path,
- 					       struct ksmbd_file *fp,
--					       char *stream_name, int s_type)
-+					       char *stream_name, int s_type,
-+					       bool *created)
+ static int unregister_trace_eprobe(struct trace_eprobe *ep)
  {
- 	struct user_namespace *user_ns = mnt_user_ns(path->mnt);
- 	size_t xattr_stream_size;
-@@ -2571,6 +2572,8 @@ static noinline int smb2_set_stream_name_xattr(const struct path *path,
- 	rc = ksmbd_vfs_setxattr(user_ns, path, xattr_stream_name, NULL, 0, 0, false);
- 	if (rc < 0)
- 		pr_err("Failed to store XATTR stream name :%d\n", rc);
-+	else
-+		*created = true;
- 	return 0;
- }
+-	/* If other probes are on the event, just unregister eprobe */
+-	if (trace_probe_has_sibling(&ep->tp))
+-		goto unreg;
+-
+ 	/* Enabled event can not be unregistered */
+ 	if (trace_probe_is_enabled(&ep->tp))
+ 		return -EBUSY;
  
-@@ -2808,6 +2811,7 @@ int smb2_open(struct ksmbd_work *work)
- 	char *name = NULL;
- 	char *stream_name = NULL;
- 	bool file_present = false, created = false, already_permitted = false;
-+	bool stream_created = false;
- 	int share_ret, need_truncate = 0;
- 	u64 time;
- 	umode_t posix_mode = 0;
-@@ -3359,7 +3363,8 @@ int smb2_open(struct ksmbd_work *work)
- 		rc = smb2_set_stream_name_xattr(&path,
- 						fp,
- 						stream_name,
--						s_type);
-+						s_type,
-+						&stream_created);
- 		if (rc)
- 			goto err_out;
- 		file_info = FILE_CREATED;
-@@ -3367,10 +3372,22 @@ int smb2_open(struct ksmbd_work *work)
- 
- 	fp->attrib_only = !(req->DesiredAccess & ~(FILE_READ_ATTRIBUTES_LE |
- 			FILE_WRITE_ATTRIBUTES_LE | FILE_SYNCHRONIZE_LE));
-+	need_truncate = !S_ISDIR(file_inode(filp)->i_mode) &&
-+			open_flags & O_TRUNC && !fp->attrib_only && !stream_name;
-+	/*
-+	 * Count the FILE_WRITE_DATA that MS-FSA 2.1.5.1.2 grants an overwrite,
-+	 * supersede included, or a new named stream on an existing file.
-+	 * An attribute-only open of the file is not truncated, and the
-+	 * synthesized AFP_AfpInfo stream is not created by the client.
-+	 */
-+	fp->implied_write = need_truncate ||
-+			    (stream_name &&
-+			     (open_flags & O_TRUNC ||
-+			      (file_present && stream_created)));
- 
- 	/* fp should be searchable through ksmbd_inode.m_fp_list
--	 * after daccess, saccess, attrib_only, and stream are
--	 * initialized.
-+	 * after daccess, saccess, attrib_only, implied_write, and
-+	 * stream are initialized.
- 	 */
- 	write_lock(&fp->f_ci->m_lock);
- 	list_add(&fp->node, &fp->f_ci->m_fp_list);
-@@ -3385,11 +3402,8 @@ int smb2_open(struct ksmbd_work *work)
- 	if (file_present || created)
- 		ksmbd_vfs_kern_path_unlock(&parent_path, &path);
- 
--	if (!S_ISDIR(file_inode(filp)->i_mode) && open_flags & O_TRUNC &&
--	    !fp->attrib_only && !stream_name) {
-+	if (need_truncate)
- 		smb_break_all_oplock(work, fp);
--		need_truncate = 1;
--	}
- 
- 	req_op_level = req->RequestedOplockLevel;
- 	if (req_op_level == SMB2_OPLOCK_LEVEL_LEASE)
-diff --git a/fs/smb/server/smb_common.c b/fs/smb/server/smb_common.c
-index 85e29f63813e2..a2b2b5be1803a 100644
---- a/fs/smb/server/smb_common.c
-+++ b/fs/smb/server/smb_common.c
-@@ -661,10 +661,24 @@ static void smb_shared_mode_error(int error, struct ksmbd_file *prev_fp,
- 		    prev_fp->saccess, curr_fp->daccess);
- }
- 
-+/*
-+ * Sharing checks use fp->daccess plus the FILE_WRITE_DATA that MS-FSA
-+ * grants an open that overwrites data or creates a named stream.
-+ * fp->daccess keeps the open's own access.
-+ */
-+__le32 ksmbd_sharing_daccess(const struct ksmbd_file *fp)
-+{
-+	if (fp->implied_write)
-+		return fp->daccess | FILE_WRITE_DATA_LE;
-+	return fp->daccess;
-+}
++	/* If there's a reference to the dynamic event */
++	if (trace_event_dyn_busy(trace_probe_event_call(&ep->tp)))
++		return -EBUSY;
 +
- int ksmbd_smb_check_shared_mode(struct file *filp, struct ksmbd_file *curr_fp)
++	/* If other probes are on the event, just unregister eprobe */
++	if (trace_probe_has_sibling(&ep->tp))
++		goto unreg;
++
+ 	/* Will fail if probe is being used by ftrace or perf */
+ 	if (trace_probe_unregister_event_call(&ep->tp))
+ 		return -EBUSY;
+diff --git a/kernel/trace/trace_kprobe.c b/kernel/trace/trace_kprobe.c
+index 4dbc2d8bc69c8..f8ce7fe47699e 100644
+--- a/kernel/trace/trace_kprobe.c
++++ b/kernel/trace/trace_kprobe.c
+@@ -531,10 +531,6 @@ static void __unregister_trace_kprobe(struct trace_kprobe *tk)
+ /* Unregister a trace_probe and probe_event */
+ static int unregister_trace_kprobe(struct trace_kprobe *tk)
  {
- 	int rc = 0;
- 	struct ksmbd_file *prev_fp;
-+	__le32 curr_access = ksmbd_sharing_daccess(curr_fp);
-+	__le32 access;
+-	/* If other probes are on the event, just unregister kprobe */
+-	if (trace_probe_has_sibling(&tk->tp))
+-		goto unreg;
+-
+ 	/* Enabled event can not be unregistered */
+ 	if (trace_probe_is_enabled(&tk->tp))
+ 		return -EBUSY;
+@@ -543,6 +539,10 @@ static int unregister_trace_kprobe(struct trace_kprobe *tk)
+ 	if (trace_event_dyn_busy(trace_probe_event_call(&tk->tp)))
+ 		return -EBUSY;
  
- 	/*
- 	 * Lookup fp in master fp list, and check desired access and
-@@ -685,6 +699,24 @@ int ksmbd_smb_check_shared_mode(struct file *filp, struct ksmbd_file *curr_fp)
- 		if (prev_fp->attrib_only != curr_fp->attrib_only)
- 			continue;
- 
-+		/*
-+		 * MS-FSA checks sharing per stream, so a named stream open's
-+		 * implied write is not a write against the primary stream.
-+		 * It still decides whether the pair is checked.
-+		 */
-+		access = curr_access;
-+		if (ksmbd_stream_fd(curr_fp) && !ksmbd_stream_fd(prev_fp))
-+			access = curr_fp->daccess;
++	/* If other probes are on the event, just unregister kprobe */
++	if (trace_probe_has_sibling(&tk->tp))
++		goto unreg;
 +
-+		/*
-+		 * Two opens conflict only if both hold a right in
-+		 * FILE_SHARE_CHECKED_ACCESS_LE (MS-FSA 2.1.5.1.2.1 and
-+		 * 2.1.5.1.2.2)
-+		 */
-+		if (!(ksmbd_sharing_daccess(prev_fp) & FILE_SHARE_CHECKED_ACCESS_LE) ||
-+		    !(curr_access & FILE_SHARE_CHECKED_ACCESS_LE))
-+			continue;
+ 	/* Will fail if probe is being used by ftrace or perf */
+ 	if (unregister_kprobe_event(tk))
+ 		return -EBUSY;
+diff --git a/kernel/trace/trace_uprobe.c b/kernel/trace/trace_uprobe.c
+index a930ef372ef42..4e50f405dc4d9 100644
+--- a/kernel/trace/trace_uprobe.c
++++ b/kernel/trace/trace_uprobe.c
+@@ -391,13 +391,17 @@ static int unregister_trace_uprobe(struct trace_uprobe *tu)
+ {
+ 	int ret;
+ 
+-	if (trace_probe_has_sibling(&tu->tp))
+-		goto unreg;
++	/* Enabled event can not be unregistered */
++	if (trace_probe_is_enabled(&tu->tp))
++		return -EBUSY;
+ 
+ 	/* If there's a reference to the dynamic event */
+ 	if (trace_event_dyn_busy(trace_probe_event_call(&tu->tp)))
+ 		return -EBUSY;
+ 
++	if (trace_probe_has_sibling(&tu->tp))
++		goto unreg;
 +
- 		if (!(prev_fp->saccess & FILE_SHARE_DELETE_LE) &&
- 		    curr_fp->daccess & FILE_DELETE_LE) {
- 			smb_shared_mode_error(SHARE_DELETE_ERROR,
-@@ -711,7 +743,7 @@ int ksmbd_smb_check_shared_mode(struct file *filp, struct ksmbd_file *curr_fp)
- 		}
- 
- 		if (!(prev_fp->saccess & FILE_SHARE_WRITE_LE) &&
--		    curr_fp->daccess & (FILE_WRITE_DATA_LE | FILE_APPEND_DATA_LE)) {
-+		    access & (FILE_WRITE_DATA_LE | FILE_APPEND_DATA_LE)) {
- 			smb_shared_mode_error(SHARE_WRITE_ERROR,
- 					      prev_fp,
- 					      curr_fp);
-diff --git a/fs/smb/server/smb_common.h b/fs/smb/server/smb_common.h
-index 75de404a9efcc..cc886e9106456 100644
---- a/fs/smb/server/smb_common.h
-+++ b/fs/smb/server/smb_common.h
-@@ -153,6 +153,10 @@
- #define SMB_COM_NEGOTIATE		0x72
- #define SMB1_CLIENT_GUID_SIZE		(16)
- 
-+/* Rights that make an open take part in sharing checks */
-+#define FILE_SHARE_CHECKED_ACCESS_LE	(FILE_EXECUTE_LE | FILE_READ_DATA_LE | \
-+		FILE_WRITE_DATA_LE | FILE_APPEND_DATA_LE | FILE_DELETE_LE)
-+
- #define SMBFLG_RESPONSE 0x80	/* this PDU is a response from server */
- 
- #define SMBFLG2_IS_LONG_NAME	cpu_to_le16(0x40)
-@@ -410,6 +414,7 @@ int ksmbd_extract_shortname(struct ksmbd_conn *conn,
- 
- int ksmbd_smb_negotiate_common(struct ksmbd_work *work, unsigned int command);
- 
-+__le32 ksmbd_sharing_daccess(const struct ksmbd_file *fp);
- int ksmbd_smb_check_shared_mode(struct file *filp, struct ksmbd_file *curr_fp);
- int __ksmbd_override_fsids(struct ksmbd_work *work,
- 			   struct ksmbd_share_config *share);
-diff --git a/fs/smb/server/vfs_cache.h b/fs/smb/server/vfs_cache.h
-index ffa2737e279af..51ad1be4acc0e 100644
---- a/fs/smb/server/vfs_cache.h
-+++ b/fs/smb/server/vfs_cache.h
-@@ -96,6 +96,8 @@ struct ksmbd_file {
- 
- 	bool				is_nt_open;
- 	bool				attrib_only;
-+	/* writes data on open, see ksmbd_sharing_daccess() */
-+	bool				implied_write;
- 
- 	char				client_guid[16];
- 	char				create_guid[16];
+ 	ret = unregister_uprobe_event(tu);
+ 	if (ret)
+ 		return ret;
 -- 
 2.53.0
 
