@@ -1,51 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386542;
-	b=ws6rhhQl9bqhGsQtAQP8a48rbEDbMn+ADEUz7WxS7u/7hzbIHIZCHG+OXiB75KTRMAgE
-	 gogFvmmIHF9U/yU+CB/YMrTyqYYRFIxFm+Qc2M47NXRljR+O5X3waneF7rjAJDV67xbnX
-	 +4Xgrvclax3mF8U+nRJSBIYojqNh//2+wl3eC74wkveY26MH2QUn4U9341DldAhToe3K0
-	 JyEL4HNqe7u0y7UB65Lr6Agn8KHAF4cuMgmtHxbrw7l8MayLBreASiw99puuRE69tXM/s
-	 bWA3lXs80AnVliORECI9Q2OnUJqSX0QqtCW/+8RWvIbqgSb4nJld/lXVP/SDF2N9nGg==
+	t=1796386545;
+	b=1QAbuYt6Z3OQ168N/HjCUyFLCr9w2DSsO8rOk4EjLQGVH5xWF6tBYXhZTFRAb5AiJOOB
+	 MPGzmGYOyGvVt4qUH1wx0YZ0h/GPZ6W/CbJM47OZFRJO8kQmZurmF2XlewNVwtMazC+um
+	 2RNpHAFKERJ5PZNR7LUFEMO3MqQhOFFX4AChAWdPJP1MajelBZwTYBb3wlVPDsuC0ukpz
+	 hUqWBhKjuAqkDUfBdv7BE9mYk4WC1RoHwIcuRCeVJvpyEp+6A1PcSke3b1HFkz5MxSKuz
+	 g98tvjmGHSjLc1YQupY5lUsBOR5jLixxfW9HUXjHr1ZGcM/fYxAd2K+v2dQ4sZFpOPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386542;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386545;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=l7vGzGUM6MeIpiYaFoX64uBOAXHvi8TQfZ7cJLS2efs=;
-	b=v4lKpjhokpDy43aJHzqHzt36D/5Wj7c0KgJHeNHToNp0u7Rgo06HJTFj4NnA1JFiCjs+
-	 UetnCso1UGL9Fv/17i4kZkouiIl8q9mOO+kYzjayN37HoGc/fgmKsUM/QeGm3/LeXlIFM
-	 vhOYohwUsaCfaVYArK6VuuMf/1vwwaq56AZf7y71qpphlluVTKbM2NeEA5MfzYOpaonU2
-	 oItAWQlcjkCuaBeimWHMJpz542BYQnS2Ixy50ad/264LTDvBkGduYZ7Xzja0os1YGd489
-	 4pHez2zxXGjeoB4MIVLP9w0TdTz/ETIWL0zdDPGFJqh0QXyApAu3uJ3Dl372k5/rpvQ==
+	bh=8hgNpTtjNEc1I5bMUOisCcrLX1SpZ3eRdxOBkG9ruwo=;
+	b=uZimSjUHdOzZqLjIaDVfI2jH1OAOoxBAlWJ2YqTLuaAMb8ka+d5oWBj7IMMOEl7FyySG
+	 E3q4fBJZignSNoupBQgcwR/l9M7LJRjjJ9ALzAcZEGdeRWtQ2TmVI5gJgtLBZE3PqGCnN
+	 lJqq+MlGLt6UTnQ8uDCM0r4thairxh1q5Qw8oyTGekec8ZYBjxdIxcMdwdvSg3iGNDt+o
+	 8u2WAlyTYUbrkiY/jtFVEvJNAEKbQmyd7rQbFbgCWJw067jtruPbeUrbz4lUONu2gySuT
+	 yVJerImsTk7u8YaA2FF8j7zh3V5pzeVevxgSjKenu5tLq/N0iZJdBX++S8ORtZ0jksw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Vz0Ax/Nk";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NAoLJRRV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0CCF606A322;
-	Fri,  4 Dec 2026 12:15:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19477606A32C;
+	Fri,  4 Dec 2026 12:15:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Vz0Ax/Nk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 37DF41F000CE;
-	Fri,  4 Dec 2026 12:15:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NAoLJRRV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83F011F0092C;
+	Fri,  4 Dec 2026 12:15:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386542;
-	bh=l7vGzGUM6MeIpiYaFoX64uBOAXHvi8TQfZ7cJLS2efs=;
+	s=korg; t=1796386545;
+	bh=8hgNpTtjNEc1I5bMUOisCcrLX1SpZ3eRdxOBkG9ruwo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Vz0Ax/Nkh+82nBFxRPyqM0C3gcf04vZk97oV+BawG1j2Q8bOPTLcqwXLIRtcO69Ka
-	 TGrprSRQvhWv4yqD7gjFzXp44gaUzcG2GxUU7uXAzIVR9A/4xiHfkp0T6jY808UtR4
-	 ff9qqZCulSsQsrATYOt27sfFE8QzjUD9xVBULofQ=
+	b=NAoLJRRVqFpDJ17b2G6si+Ax2Wl4IqNUg/8Mszx+4y1+DfOjoQ+f3ZxvZ6Q+FTkoy
+	 hiAi0eOLsqsSLar9+qU1jsYjZOE2XjWZQQIwWxr2/4sZculNIQA7im2kT1AzVLDXX+
+	 rIdu0AwOtcTbjQ+2TZIq2yk3tdeo7HJe9/9mRTNM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ye Weihua <yeweihua4@huawei.com>,
-	Takashi Iwai <tiwai@suse.de>
-Subject: [PATCH 6.6 1007/1167] ALSA: pcm: oss: Restore params flag after failed reconfiguration
-Date: Fri,  4 Dec 2026 19:07:14 +0900
-Message-ID: <20261204100728.438343285@linuxfoundation.org>
+	Vineet Gupta <vgupta@kernel.org>
+Subject: [PATCH 6.6 1008/1167] ARC: io: work around GCC PR127718 in __raw_write{w,l}()
+Date: Fri,  4 Dec 2026 19:07:15 +0900
+Message-ID: <20261204100728.463733877@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -67,47 +66,73 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ye Weihua <yeweihua4@huawei.com>
+From: Vineet Gupta <vgupta@kernel.org>
 
-commit bc3d6817c5325e76578cdd75e9c08bdadc5f73c4 upstream.
+commit 603b4fd69b4e77770761ea03451e2164186f8590 upstream.
 
-snd_pcm_runtime_buffer_set_silence() may fail with -EBUSY when a
-concurrent PCM transfer is accessing the buffer.  The error path
-releases runtime->oss.buffer and clears the plugins, but leaves
-runtime->oss.params cleared as well.  A subsequent small read/write
-then skips the reconfiguration and dereferences the released buffer:
+The __raw_write{w,l}() accessors use inline asm with an "m" operand for
+the store destination. GCC's ARC backend lets "m" match any legitimate
+address, including the register-indexed [b,c] forms that only loads
+support: stores only have [reg], [reg,s9] and [limm] addressing. With
+newer GCC (late-combine in GCC 15, combine in GCC 16), a writew() with a
+scaled, non-constant offset gets
 
-  Unable to handle kernel NULL pointer dereference at virtual address
-  0000000000000000
-  pc : __arch_copy_from_user+0x78/0x23c
-  lr : snd_pcm_oss_write+0x10c/0x340 [snd_pcm_oss]
+	stw.as r2,[r0,r1]
 
-Restore runtime->oss.params on the error path so that the next OSS
-operation reconfigures and reallocates the buffer.
+which the assembler rejects:
 
-Fixes: 47c27c9c9c72 ("ALSA: pcm: Improve the fix for race of buffer access at PCM OSS layer")
+  Error: inappropriate arguments for opcode 'stw'
+
+With GCC 16 this breaks even hsdk_defconfig (drivers/net/pcs/
+pcs-xpcs-plat.c) and axs101_defconfig. allyesconfig additionally trips
+in drivers/pinctrl/renesas/pinctrl-rza2.c and drivers/video/fbdev/
+s3c-fb.c.
+
+Work around it by passing the address in a register and using a fixed
+[%1] address in the asm template, so the compiler can't pick an
+addressing mode that stores don't support. This is the minimal fix.
+The next patch drops the inline asm altogether.
+
+Link: https://gcc.gnu.org/bugzilla/show_bug.cgi?id=127718
 Cc: stable@vger.kernel.org
-Signed-off-by: Ye Weihua <yeweihua4@huawei.com>
-Link: https://patch.msgid.link/20261116064850.3540576-1-yeweihua4@huawei.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Vineet Gupta <vgupta@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- sound/core/oss/pcm_oss.c |    4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ arch/arc/include/asm/io.h |   13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
---- a/sound/core/oss/pcm_oss.c
-+++ b/sound/core/oss/pcm_oss.c
-@@ -1093,8 +1093,10 @@ static int snd_pcm_oss_change_params_loc
+--- a/arch/arc/include/asm/io.h
++++ b/arch/arc/include/asm/io.h
+@@ -136,10 +136,14 @@ static inline void __raw_writeb(u8 b, vo
+ #define __raw_writew __raw_writew
+ static inline void __raw_writew(u16 s, volatile void __iomem *addr)
+ {
++	/*
++	 * Not an "m" operand: GCC can pick a register-indexed address for it,
++	 * which ST doesn't support (GCC PR target/127718).
++	 */
+ 	__asm__ __volatile__(
+-	"	stw%U1 %0, %1	\n"
++	"	stw %0, [%1]	\n"
+ 	:
+-	: "r" (s), "m" (*(volatile u16 __force *)addr)
++	: "r" (s), "r" (addr)
+ 	: "memory");
  
- 	err = 0;
- failure:
--	if (err)
-+	if (err) {
-+		runtime->oss.params = 1;
- 		snd_pcm_oss_release_buffers(substream);
-+	}
- 	kfree(sw_params);
- 	kfree(params);
- 	kfree(sparams);
+ }
+@@ -147,10 +151,11 @@ static inline void __raw_writew(u16 s, v
+ #define __raw_writel __raw_writel
+ static inline void __raw_writel(u32 w, volatile void __iomem *addr)
+ {
++	/* See __raw_writew() above for why this doesn't use an "m" operand. */
+ 	__asm__ __volatile__(
+-	"	st%U1 %0, %1	\n"
++	"	st %0, [%1]	\n"
+ 	:
+-	: "r" (w), "m" (*(volatile u32 __force *)addr)
++	: "r" (w), "r" (addr)
+ 	: "memory");
+ 
+ }
 
 
