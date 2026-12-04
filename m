@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385278;
-	b=LZekKaj7Y36cKD18ZE5E/N5RXpPMEiOluvqBDddX/x8mlE4fOT7wr09z1pab4U4T9NwH
-	 Ld27YJlEIHa5y0zS9XvFhIHHuvLxaDyXmiA6PvyS4ZnqIvB5kPAJa28BrBMXUSavvBrSd
-	 kJGGxgK0+ghSP5ybDqDhVUoheVQ444a75R6dpJ53C+icnWfKr1axlF8kV+DKx4GGz4f8U
-	 VjJGGZEsCk7L1dQIGnr6ZjOrEd0coRSGBBK4Yh2IukeUDm3AJe0ULoXoj572YSpnsdwQz
-	 SRX66ZP5yUHdCq8cQwudApoYmZ1u8WPEO+QxC5/1CaAMyE4BugirMrLyeiMMMh5IZSg==
+	t=1796385280;
+	b=QT9ZoxSnBc3nGPRfDDsc+5Kwy6bC/7GTxUKALgBxmW5zIzCpSSgKUo+iuYy7pIU1iETo
+	 wsqp32E70CEFtFYWs4Hwn1sRr3J+KfLEuHH5xKGaDkzzaqcCZl29poly+ak6ygtEYekGC
+	 GaP8zYBeXFDlCQo4knImBhmDxE+wLGRtdobHJ5pYe3/M4YqilPZwXgbMz3lt/4HkHTRhd
+	 wd+fbndFuMicyl+cw6kZf5b1Z80xk87my3cyYA+VLLUNOjcg2IAegg77nYnDQXN3IKNBy
+	 HOEtAecymf4YbVL1CUdQ/vb8pttkE9KVynOoThd8q8GH0CLnoYUyDS2utBiC7rq4dEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385278;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385280;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=rOfMfkhla6MMYjl1clfnQMSJwylkRgYEyhGCmdJIKXU=;
-	b=q/C/geASKCmobbSr8Ffv2IUHSTtBn+DeJIeYcJJJ6yVLGhynE3FwAtKWoUym0DWX29EE
-	 4p4Cgd/j3SB5V/NoKRy85eWOW8IcdYhG2h6NmFDXw+wesCoasyn7/H+zYYhTHCvo+dz3j
-	 v70dBK2IhXfXb3bGfdEHDghoUJPjhAf+OKuWfNVkRKVnw8YQzGzXhANbzDU202fxN9uoF
-	 hYMlH+OqmkV3XaINq8r1/B91GEluv9HckmhkB71QigjQ0LXfr1uWijciegXu4ynVSYR+U
-	 R6Zp3XVeziwGjz4wIzZMY8aZfn9Q8lcLM2ie9QAJSRA6iC5GaGMyNIYmXti7T+5xjxg==
+	bh=2fmF2sGoSCKL0+mhuA0pOvPW3u+yxMS5qCxR8wLJF7Q=;
+	b=NKTliDrPB2KeyFNIxfBJLi/sFdcznfRecoLZZTtTa3sMD9XxqngxOApowAVqn+Y091aT
+	 5atAMt2FN8vx/koh2thSIR1iquMyqw/qck7TPAuAdxxPJKXoHiwswQgAUJyzulk/FjEnK
+	 gYKeC35bjA3Y6Mqy2LejgoFA9ZYJkbgBQK3Av9gyNtqHm5+D43f5fkoK6MzZAivGnzSk7
+	 0Uuui8SO0mxmZCsbJpV57puZpELGsIZqX41Pnu1FLdE3dKHS+Z6FpLHAjZNMvg4gdmucA
+	 lGa3c5nBVMGA2QFmlceug1nrrJHgkcwV1ZgJILn5/NQwUr67zbYsyQG63LvzLQmDn+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hevTnTVF;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=T8Xxf6bc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7939606A33D;
-	Fri,  4 Dec 2026 11:54:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46C75606A335;
+	Fri,  4 Dec 2026 11:54:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hevTnTVF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B1171F00897;
-	Fri,  4 Dec 2026 11:54:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=T8Xxf6bc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B31131F00931;
+	Fri,  4 Dec 2026 11:54:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385277;
-	bh=rOfMfkhla6MMYjl1clfnQMSJwylkRgYEyhGCmdJIKXU=;
+	s=korg; t=1796385280;
+	bh=2fmF2sGoSCKL0+mhuA0pOvPW3u+yxMS5qCxR8wLJF7Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hevTnTVF5+83mzOZg4CbStWII6x/gLf3K4ZXkPFoxTkyGfhqCfYHpe166haIVhN8+
-	 lHIldrynGoxo1AEr+9JmCyKNgqnkfczjRPwszkhL18L5xTQipwPT5gIhnWbg8S9OEP
-	 jgWV9g/HX70/7ZJ5ONeRhEFjHnBf8B1DLzmUL6Fk=
+	b=T8Xxf6bcp2msLtI/sRZimymEZhHnoPBWnmjQo0VsHawGRyaQn4i3mnk0d+9tnhsIk
+	 /Tu4rgI9ngE4hG5xX103MFguyuFa1qGAi6yPXgXMVYpL1iVTaTsbB9cixqChoEYFia
+	 3AEV4ZyZ/SsEXTcfR6/+o1Fqx0jx8K2S3W5JOBXQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sergei Nizovtsev <snizovtsev@cloudlinux.com>,
+	Gichoon Han <gichoon.han@samsung.com>,
 	Takashi Iwai <tiwai@suse.de>
-Subject: [PATCH 6.6 0488/1167] ALSA: caiaq: Kill EP1 URB before unregistering the input device
-Date: Fri,  4 Dec 2026 18:58:35 +0900
-Message-ID: <20261204100714.771303292@linuxfoundation.org>
+Subject: [PATCH 6.6 0489/1167] ALSA: usb-audio: Drop capture packets with bogus actual_length
+Date: Fri,  4 Dec 2026 18:58:36 +0900
+Message-ID: <20261204100714.799737536@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -67,124 +67,61 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Sergei Nizovtsev <snizovtsev@cloudlinux.com>
+From: Gichoon Han <gichoon.han@samsung.com>
 
-commit 5d325345185015024a86abca4cc5fa6a3f75294e upstream.
+commit eed0e9583a290e6adbe3a8480bdae911f31e1ed9 upstream.
 
-snd_disconnect() unregisters the input device via
-snd_usb_caiaq_input_disconnect() and only afterwards kills the EP1
-command URB (cdev->ep1_in_urb). The EP1 completion handler
-usb_ep1_command_reply_dispatch() feeds snd_usb_caiaq_input_dispatch()
-for EP1_CMD_READ_{ERP,ANALOG,IO} replies, which report into
-cdev->input_dev. Since commit b04dcbb7f7b1 ("ALSA: caiaq: Use
-snd_card_free_when_closed() at disconnection") the input device is
-unregistered from snd_usb_caiaq_input_disconnect() but cdev->input_dev
-is cleared only later, in snd_usb_caiaq_input_free() from the card
-destructor. As the dispatch guard only tests cdev->input_dev for NULL,
-an EP1 reply that completes after input_unregister_device() but before
-cdev->ep1_in_urb is killed reports into an input device that has
-already been unregistered and, with no evdev client holding it open,
-freed.
+retire_capture_urb() copies urb->iso_frame_desc[i].actual_length bytes
+out of urb->transfer_buffer at the packet's offset, but never checks
+that value against the requested packet length.  A host controller
+reporting more data than requested makes memcpy() read past the end
+of the URB transfer buffer.
 
-Normally the window is closed by the USB core: usb_unbind_interface()
-calls usb_disable_interface() before ->disconnect(), which flushes the
-EP1 URB as long as endpoint 0x81 belongs to the interface being
-unbound. But caiaq addresses EP1 through the device-wide pipe
-usb_rcvbulkpipe(usb_dev, 0x1) without checking which interface owns
-the endpoint. If a device declares it in another interface, the URB
-stays live across snd_disconnect() of the interface that owns the card.
+Commit 06be918062ad ("ALSA: usb-audio: Bound packet copies by the PCM
+buffer size") clamps the count to the PCM ring buffer size, which
+protects the destination.  The source slot is only ep->curpacksize
+bytes per packet, though, so the over-read remains.
 
-This needs a crafted device descriptor; a device that has EP1 in the
-interface caiaq is bound to is not affected.
+This was hit on an ARM32 system (vendor 5.4 kernel; the code path is
+unchanged in mainline) with a full-speed UAC1 microphone behind a
+high-speed hub, i.e. the EHCI siTD path.  sitd_complete() computes
+actual_length as desc->length - SITD_LENGTH(t); the controller
+reported a remaining length larger than the programmed one, the value
+wrapped to ~4G, and the capture copy faulted on the first unmapped
+page after the URB buffer:
 
-Kill cdev->ep1_in_urb (and the paired midi_out_urb) before the input
-and audio disconnect helpers, so no EP1 completion can run once the
-input device has been unregistered.
+  Unable to handle kernel paging request at virtual address e8756000
+  Internal error: Oops: 7 [#1] PREEMPT SMP ARM
+  r3 : 00000000  r2 : 0001e700  r1 : e8756000  r0 : e878fc80
+  Code: ba000002 f5d1f03c f5d1f05c f5d1f07c (e8b151f8)
 
-Reproduced under KASAN with raw-gadget + dummy_hcd emulating an Audio
-Kontrol 1 (17cc:0815) with the EP1 bulk pair in interface 1: only
-interface 0 was bound to snd-usb-caiaq and then unbound through sysfs
-while the gadget flooded EP1 with EP1_CMD_READ_ERP replies. With no PCM
-stream running the window is very short and was only hit by stalling
-the unbinding CPU with a kgdb breakpoint at
-snd_usb_caiaq_audio_disconnect(). With the fix applied, the same test
-runs clean.
+A packet can never legitimately carry more than its requested length,
+so warn and skip it instead of copying.
 
-  BUG: KASAN: slab-use-after-free in input_event+0x3a/0xc0
-  Read of size 8 at addr ffff8880151a4028 by task sh/118
-
-  Call Trace:
-   <IRQ>
-   input_event+0x3a/0xc0
-   snd_usb_caiaq_input_dispatch+0xab2/0xf00
-   usb_ep1_command_reply_dispatch+0x1f3/0x580
-   __usb_hcd_giveback_urb+0x246/0x400
-   dummy_timer+0x1415/0x3380
-   __hrtimer_run_queues+0x39d/0x800
-   hrtimer_run_softirq+0x187/0x2d0
-   handle_softirqs+0x1ff/0x930
-   __irq_exit_rcu+0x15b/0x210
-   irq_exit_rcu+0xe/0x20
-   sysvec_apic_timer_interrupt+0x81/0xb0
-   </IRQ>
-   <TASK>
-   asm_sysvec_apic_timer_interrupt+0x1a/0x20
-  RIP: 0010:snd_usb_caiaq_audio_disconnect+0x0/0x70
-   snd_disconnect+0x81/0x110
-   usb_unbind_interface+0x1a0/0x860
-   device_release_driver_internal+0x2c5/0x470
-   unbind_store+0xde/0x100
-   </TASK>
-
-  Allocated by task 80:
-   input_allocate_device+0x47/0x340
-   snd_usb_caiaq_input_init+0x4c/0x1ac0
-   snd_probe+0xab3/0x1160
-   usb_probe_interface+0x2ea/0x810
-
-  Freed by task 118:
-   kfree+0x1ea/0x5c0
-   input_dev_release+0xab/0xd0
-   device_release+0xcf/0x250
-   kobject_put+0x169/0x320
-   snd_disconnect+0x79/0x110
-   usb_unbind_interface+0x1a0/0x860
-
-Fixes: b04dcbb7f7b1 ("ALSA: caiaq: Use snd_card_free_when_closed() at disconnection")
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Cc: stable@vger.kernel.org
-Signed-off-by: Sergei Nizovtsev <snizovtsev@cloudlinux.com>
-Assisted-by: Claude:claude-opus-4-8
-Link: https://patch.msgid.link/20261112094904.2430318-1-snizovtsev@cloudlinux.com
+Signed-off-by: Gichoon Han <gichoon.han@samsung.com>
+Link: https://patch.msgid.link/20261110060021.2146383-1-gichoon.han@samsung.com
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- sound/usb/caiaq/device.c |   11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ sound/usb/pcm.c |    6 ++++++
+ 1 file changed, 6 insertions(+)
 
---- a/sound/usb/caiaq/device.c
-+++ b/sound/usb/caiaq/device.c
-@@ -593,14 +593,19 @@ static void snd_disconnect(struct usb_in
- 
- 	snd_card_disconnect(card);
- 
-+	/*
-+	 * Kill the EP1 URB before disconnecting the input device: its
-+	 * completion reports into cdev->input_dev, which input_disconnect()
-+	 * frees without clearing the pointer.
-+	 */
-+	usb_kill_urb(cdev->ep1_in_urb);
-+	usb_kill_urb(cdev->midi_out_urb);
-+
- #ifdef CONFIG_SND_USB_CAIAQ_INPUT
- 	snd_usb_caiaq_input_disconnect(cdev);
- #endif
- 	snd_usb_caiaq_audio_disconnect(cdev);
- 
--	usb_kill_urb(cdev->ep1_in_urb);
--	usb_kill_urb(cdev->midi_out_urb);
--
- 	snd_card_free_when_closed(card);
- }
- 
+--- a/sound/usb/pcm.c
++++ b/sound/usb/pcm.c
+@@ -1286,6 +1286,12 @@ static void retire_capture_urb(struct sn
+ 			// continue;
+ 		}
+ 		bytes = urb->iso_frame_desc[i].actual_length;
++		if (unlikely(bytes > urb->iso_frame_desc[i].length)) {
++			dev_warn_ratelimited(&subs->dev->dev,
++					     "packet %d: actual_length %u exceeds length %u, dropping\n",
++					     i, bytes, urb->iso_frame_desc[i].length);
++			continue;
++		}
+ 		if (subs->stream_offset_adj > 0) {
+ 			unsigned int adj = min(subs->stream_offset_adj, bytes);
+ 			cp += adj;
 
 
