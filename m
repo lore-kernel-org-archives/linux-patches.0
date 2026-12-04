@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383362;
-	b=eNKrjf6FqvRAKBSAxx13tyeCM4YRSHLkODBwc0R1eNeYQBuj2uOsi20TvC9ZwywFxVoj
-	 JDtLGuiXLU5Qjc7eyhhyAaxBGDSmfSPsAPN90lGOAaQOuPezqEl7uHW4wE4Rt6UGDVq5r
-	 58VmxCYIX6HB/fRGkBbnER51LVuH909HTakGdOdh6HgvZfkYKO8nF8pA5g95tdHyuzlL5
-	 Mx9n1bCi/hlbZjb6DyA7Vo3LHoT/rqH+xI3UCQyx97ijxP088vW5mkCTBC41+zwPZgJuH
-	 fZA1OAP043AwnkqAhU8oBoSdsBdaO88eqjaUdo2cCSrvFoDk8XkPQs1WCwO5QwWKdOA==
+	t=1796383364;
+	b=VjOCjHf5y/RTk4kp0OBBl0j6sZm/l/FWfBtzJtiUXtwH9h2IoM0UanwG7e3dZ7RYqeqS
+	 HrhTy8WA1fjLwzkzkS90hFvY+9mqrOkX4Q5S/b5cGURSrajhi7Aum7MlHGNfBq3ReNBqM
+	 zGW21wH1ieY8wETSEfqFqjKSQp+/oCOwQu398z186U12ZzH1VAGGyV26YIobJqtMlQFmG
+	 1eVSn7ooPEWBNhg/vtmK+PATwMSegml0DxGeUuiz5IEIJttwyl7KzNImaCAf6C+SvXMQN
+	 iolBiU9+tkiM3rEOr7y6Sd8JdYa7F0ICU4A5CsmBB5dLsc0AvHorNKBTi9RxoW7OL+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383362;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383364;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=v8pCG0qodsp2Kl363grr3x/dbXDjXGGQFiyM6seI3/M=;
-	b=WDcnzA+bgC9tE6PJrtEXYw8mzMNtgHbeALinib90YlIuMZqEOnvOhY67kMmRz8yuL9jm
-	 hZFi3l4B0/bT2D7+oJ3PibSjyXjWwzva7lzCppOcoargFbl60Cy6bGEdYaTIGfS1VtWsV
-	 TtoztaVhH8SrcivIVJyEv/A6f7ddE1ktw/oX8B6eOutPq/WKZ7UwZnZsITjuXD0Q5GrhT
-	 qIGKuLgZ4ajZ+mOA6WqjbciqziI0tD9ipBZCVNm7JT/jAelo2TBxzTUG3HOQ5yHWrtLFe
-	 GFsXxOhZAny36Cv89K1vFDndUQl91kcBPixRw++aaQUTNgnj03GukWShUZw1EQxTGBw==
+	bh=EhdQuncHi+7jqrL3+ow8VSbBZV5xb7GcNp7/GnHzuww=;
+	b=G72R381jRBCeEmS9CDSSqvWmsfkAIoP6yw9n0DrYQtRObbHw4H7KHhzDfdGmSYvIwzDu
+	 zy6+7vJQ8HyCW/GZldfdlaKdw9hr7NsE9ORB6pvSrWuvKWvZASVx6u3hsmA3q2qKEhy7D
+	 uA/PSaziBFtaqawoa9zwYDdFhwFPpsucZXFuGlsU7BmC0kjbTtLSFE7cYxY5/xiUyYTSj
+	 aY0VYaTT53VL87z8W5QauUc/gmBj6pxR2Q7Jd44GnpQznZUeKraF1AeQlDKkQs+xFgYZo
+	 Y+xPU3W74eJV6A8ilulfk8+qFklTQx+hvkcFFXVSv8BXqUjul8eI8wjyfxZbl+FCQuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ToxQTfSr;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hcn2tUW8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2799606A322;
-	Fri,  4 Dec 2026 11:22:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2078D606A32C;
+	Fri,  4 Dec 2026 11:22:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ToxQTfSr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44E7D1F00897;
-	Fri,  4 Dec 2026 11:22:41 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hcn2tUW8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 921EE1F000CE;
+	Fri,  4 Dec 2026 11:22:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383361;
-	bh=v8pCG0qodsp2Kl363grr3x/dbXDjXGGQFiyM6seI3/M=;
+	s=korg; t=1796383364;
+	bh=EhdQuncHi+7jqrL3+ow8VSbBZV5xb7GcNp7/GnHzuww=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ToxQTfSrQ6MEzN37vmTzuAI8f18SV4VgQjvbLveN0LVLSN/IpURn5HJmn4IEx65CS
-	 bWF4KavhgUrIYcCC0103MdMge4YPulB7suRNDEx04rn6zpi6a1TCubfeQv7TcGk9Hp
-	 nEHQiM2vv1byzeppyGz1SAq0bETdXEM09CBpdLsI=
+	b=hcn2tUW8Ra3SSuxPGUw+6MfNImEAQat0fyvn1EZS6IuZqFd7PMjyK3L7J2wAFn6gF
+	 AFzgenkTKw0yFKpm1r5YW3MzzBqhYjYOd4SpHoouFjW8Bh62NCFjiAvnyUQmTi5/5C
+	 PqEcNczhQudN8a4DyED9eSTMglDZIneiZZwjj2QQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Jarkko Sakkinen <jarkko@kernel.org>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 177/555] s390/cert_store: Check key_lookup() return code in invalidate_keyring_keys()
-Date: Fri,  4 Dec 2026 19:03:40 +0900
-Message-ID: <20261204100614.934515972@linuxfoundation.org>
+Subject: [PATCH 6.12 195/555] Bluetooth: hci_core: Dont fail removing a monitor unknown to the controller
+Date: Fri,  4 Dec 2026 19:03:58 +0900
+Message-ID: <20261204100615.608933047@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -69,41 +68,44 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Heiko Carstens <hca@linux.ibm.com>
+From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 
-[ Upstream commit 2a102f513a68ef6771e1cf107c7f98985686ad71 ]
+[ Upstream commit 8d3e5e6fe6d0be5634b28788abf5685d571b13a4 ]
 
-keyring->sem is released after writing the key serial numbers into
-key_array. Keys corresponding to those serial numbers may have been
-removed before key_lookup() is called.
+hci_remove_adv_monitor() frees the monitor when the controller has no
+matching handle for it but still returned -ENOENT, so callers took it for
+a failure of a monitor that is gone, and hci_remove_all_adv_monitor()
+stopped at the first one leaving the others behind. Return success since
+the monitor was removed.
 
-Therefore check the return code of key_lookup() before dereferencing it.
+Found by the sashiko.dev review of the previous revision of this series.
 
-Fixes: 8cf57d7217c3 ("s390: add support for user-defined certificates")
-Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
-Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
-Signed-off-by: Alexander Gordeev <agordeev@linux.ibm.com>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Link: https://sashiko.dev/#/patchset/20261117185737.3758255-1-luiz.dentz%40gmail.com
+Fixes: 7cf5c2978f23 ("Bluetooth: hci_sync: Refactor remove Adv Monitor")
+Assisted-by: OpenCode:claude-fable-5.2
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/s390/kernel/cert_store.c | 3 +++
- 1 file changed, 3 insertions(+)
+ net/bluetooth/hci_core.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/arch/s390/kernel/cert_store.c b/arch/s390/kernel/cert_store.c
-index bf983513dd333..4b54e57ad5e42 100644
---- a/arch/s390/kernel/cert_store.c
-+++ b/arch/s390/kernel/cert_store.c
-@@ -332,8 +332,11 @@ static int invalidate_keyring_keys(struct key *keyring)
- 		goto out;
- 	}
+diff --git a/net/bluetooth/hci_core.c b/net/bluetooth/hci_core.c
+index 7811d7a3f6052..2c52e4369453e 100644
+--- a/net/bluetooth/hci_core.c
++++ b/net/bluetooth/hci_core.c
+@@ -2071,7 +2071,10 @@ static int hci_remove_adv_monitor(struct hci_dev *hdev,
+ 	hci_free_adv_monitor(hdev, monitor);
+ 	hci_dev_unlock(hdev);
  
-+	rc = 0;
- 	for (key_index = 0; key_index < num_keys; key_index++) {
- 		current_key = key_lookup(key_array[key_index]);
-+		if (IS_ERR(current_key))
-+			continue;
- 		pr_dbf_msg("Invalidating key %08x", current_key->serial);
+-	return status;
++	/* The monitor is gone, not having been known by the controller is not
++	 * an error for the caller.
++	 */
++	return status == -ENOENT ? 0 : status;
+ }
  
- 		key_invalidate(current_key);
+ /* This function requires the caller holds hci_req_sync_lock */
 -- 
 2.53.0
 
