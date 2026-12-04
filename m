@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386828;
-	b=GFMe/bV0AHrt+gPfM/kFk2ajt9jGTB5PwaZ4XW89f6u/X69x2hGv2qetfqTvcA4ZkkeU
-	 hvUhL78R8SLZemHMHbNf9PbTrmbIkQVtfb5CfypGj283IRHtxeQCHx5y/WQEESzpFn1C1
-	 4hrRC2GVqAg/pOuQzubMEuAVFEoqUKXQiPN7EOnUxZlrk2/+311H5X4az/Cn3ElHyIIDC
-	 oNt+pX5SJn0tXoTbQxVyLbC+fnP8qe0cFENP+AoitvODKFFWtbn7CvIOgVpjyLXBHC0s8
-	 pvlX4Vm1icfSjiwaDoXxhk8Bodjtx4uyEWnD0VEF8c9Z72Bg1GAL6myLYAGZu+ojVzA==
+	t=1796386830;
+	b=ydbhByKQuYdc1Oqsv85WLxjE2enThqli1ATTMifjIFFRhbA4bqyi/42stEByNCu3xtZB
+	 4wFbhPzCO+c/P4TcZ+WSq7ALk5BmhAUE1SGLCHJizYshalRlLMfOoyRnJAy8jQ9bLo74M
+	 bF8csBFJdkq/MUSz3cgM0BSA8Rgz2c9mDyojNCFwYFPuNiidECFuVh7F+OmDhJhAU0b7X
+	 /eeZdQQZKDspcYzwONZ8qGXVOLYMn9jRA/s8DOiMXGkXLtnHGc6CMF2SojRT8mgK+lG/r
+	 UofI9RddC+SQyuJz7lHywTnbXWKNsKh1xJATJBLefo9kfKog6doq52xKo9tgkb4XXSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386828;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386830;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=F7eXD7vrssNn0k43UqPq8my8EMSlN7NjN1hohasYIHg=;
-	b=34GpFZHdjn366TrJGvHriCSeBUygVyJjZJ211Eesr/gj1I+ThQ2/q0JlPGi7nizC8jCK
-	 UraiK8YFFTd4yt5lUwUOUm+Uz97wfhvROtJCHoZ185tBZjm3wXr4CEMgi/A7SznB0m8Ym
-	 TalgghgR8syCnoTi4GBOQpm6DU+WsGxs4AXVnEUteLT8QVOny+Rf+chD8DlLAMq6flVZu
-	 fEd7BUuhd3gEyb3bmm8/8iv8raUmIN7UcN/HzX3vpE2HhgbbAsBlRtvlUV7ajfc5FdyU6
-	 ERVzl9az5wQtBxj4eOlcfb31CMoTbGrMSvx5WefnjlhMVOjmvRU9O/Lb6YVnI4wTcYA==
+	bh=XqkZQhrGt7fwO39orrMzX8BcUPdHEtrIrnhBxxcMEFE=;
+	b=43N69vtbnLMPHNttEJKOfjn3v5vT7AdIfQOi0fziXkhREhynEH5gPqx0cZeLsrgnSEJM
+	 piChKBZiltN6oTPLxZEzyyf58xs4x8XTPV59e/2vs6l/fyPxL3JNV/bD8wt9ReMUcPHo0
+	 kSyAiF3omCgSb8subFac9E4d1FEZch7c82rsNoGfFynYlY8zznuMP0etznM/za59WLnYv
+	 d61SSoFLBhEECtqs9tkNMYJ870a1n/etWxcbK5scPt2Wblds5Q57HJVsUEs2LC2Ta1fkE
+	 a2GI3ePJ2CACQy6JMc36bepG4+G0eSKD8uHgmGIFW1o6YmSR/7yDADVcZ28vZigEZ1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1+2HFAdq;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=p2rZ5YCO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89CD9606A322;
-	Fri,  4 Dec 2026 12:20:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C02E7606A338;
+	Fri,  4 Dec 2026 12:20:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1+2HFAdq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03E0E1F000C2;
-	Fri,  4 Dec 2026 12:20:27 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=p2rZ5YCO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32B301F0092C;
+	Fri,  4 Dec 2026 12:20:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386828;
-	bh=F7eXD7vrssNn0k43UqPq8my8EMSlN7NjN1hohasYIHg=;
+	s=korg; t=1796386830;
+	bh=XqkZQhrGt7fwO39orrMzX8BcUPdHEtrIrnhBxxcMEFE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=1+2HFAdqQe/QKrWte5e+Y50nBBxB4nKodKOHzw4Ps08NzqVgLMK+y8l+9w3i7zGCS
-	 hRR1LiB0XiIbn2bCfttROPkix9p4o6Uga5jrqaxZvPvToRpIgm76068Y8M3r6SCmee
-	 1wyew7aEGi01i3/UYhVooFZdRknC4YoNFoq4B3JQ=
+	b=p2rZ5YCOznWkFm9haQHeirab33AYB5xzr750fNrWYt+HJBMoh3kalYI1ccE1uU8M8
+	 Wfek3r4BesJRZ2/5TUbt7qSd6gikyR/NJNyzxQiNbe2vMhNGJWoG3d9BTQV5jJXWfG
+	 R/ij7l03zHEfVluixXv9dSmXPNSpEGPu0e5ZNjYY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Beau Belgrave <beaub@linux.microsoft.com>,
-	Steven Rostedt <rostedt@goodmis.org>
-Subject: [PATCH 6.6 1131/1167] tracing: Do not allow user events to add a system name
-Date: Fri,  4 Dec 2026 19:09:18 +0900
-Message-ID: <20261204100731.646364451@linuxfoundation.org>
+	Steven Rostedt <rostedt@goodmis.org>,
+	David Carlier <devnexen@gmail.com>
+Subject: [PATCH 6.6 1132/1167] tracing: Ignore .function on the function trace event
+Date: Fri,  4 Dec 2026 19:09:19 +0900
+Message-ID: <20261204100731.673238728@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -67,55 +67,41 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Steven Rostedt <rostedt@goodmis.org>
+From: David Carlier <devnexen@gmail.com>
 
-commit 761a77e09577bc7e5fdaff1d11bbff3486a87bf9 upstream.
+commit 56ce4ed6316cae9536ea891d6686b92f1d930c00 upstream.
 
-User events currently do not support the addition of a system name, but
-the parsing does not check to see if one is specified.
+For the function event, parse_pred() handles the .function suffix
+before the ftrace_event_is_function() case, so "ip.function == schedule"
+builds a predicate with no regex. Setting it through perf then
+dereferences the NULL pred->regex in ftrace_function_set_filter_pred().
 
-A kprobe can add its own system name with the following command:
-
- ~# echo 'p:mysystem/kprobe_event schedule a=%ax' >> dynamic_events
- ~# ls events/mysystem
- enable  filter  kprobe_event
-
-But if one tries to do the same with user events:
-
- ~# echo 'u:user_events/test u32 a' >> dynamic_events
- ~# ls events/user_events
- ls: reading directory 'events/user_events/': Invalid argument
- enable  filter
-
-It corrupts the file system as the event added had a '/' in the name.
-
-Until user events support specifying system names, just return -EINVAL to
-prevent the corrupted file system from happening:
-
- ~# echo 'u:user_events/test u32 a' >> dynamic_events
- -bash: echo: write error: Invalid argument
+The "ip" field of that event already takes a function name, so ignore
+the suffix there and let the function event case handle it.
 
 Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/20261118122520.4a689710@gandalf.local.home
-Acked-by: Beau Belgrave <beaub@linux.microsoft.com>
-Fixes: 7f5a08c79df35 ("user_events: Add minimal support for trace_event into ftrace")
+Fixes: cfb58e278c6a ("tracing/filters: Dynamically allocate filter_pred.regex")
+Link: https://patch.msgid.link/20261119080139.131834-1-devnexen@gmail.com
+Suggested-by: Steven Rostedt <rostedt@goodmis.org>
+Signed-off-by: David Carlier <devnexen@gmail.com>
 Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/trace/trace_events_user.c |    3 +++
- 1 file changed, 3 insertions(+)
+ kernel/trace/trace_events_filter.c |    4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
---- a/kernel/trace/trace_events_user.c
-+++ b/kernel/trace/trace_events_user.c
-@@ -1022,6 +1022,9 @@ static int user_event_parse_cmd(struct u
- 	if (flags)
- 		*flags++ = '\0';
+--- a/kernel/trace/trace_events_filter.c
++++ b/kernel/trace/trace_events_filter.c
+@@ -1593,7 +1593,9 @@ static int parse_pred(const char *str, v
  
-+	if (strstr(name, "/") != NULL)
-+		return -EINVAL;
-+
- 	return user_event_parse(group, name, args, flags, newuser, reg_flags);
- }
+ 	/* See if the field is a kernel function name */
+ 	if ((len = str_has_prefix(str + i, ".function"))) {
+-		function = true;
++		/* Ignore if event is already a function */
++		if (!ftrace_event_is_function(call))
++			function = true;
+ 		i += len;
+ 	}
  
 
 
