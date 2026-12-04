@@ -1,56 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386030;
-	b=z9MA1ekt4zHOEwRGuUZbw3uG1PP33qaTWL/zQ/W7jfCDwe+LntaDAK1WUk9xc5zlYqyJ
-	 wh3q2jGS2eVgdA56VaDwvvzzYcEc7R0N0XpN0kHalHPFZnlFYqR5Re7OZTOP9UG1776Zx
-	 LTvYYnavkXVpFl9pWcMIHtFAFQ4rpaDZTD89ZIgkz8+ZzmS+tVKu4cv9lBhMSzs5+0vRh
-	 EgZfDG/ug/HvdEIQjMtjouMYxbETJSBEy0jIIUMOzYqpUMn88o32y+nUC/BR/KY38c6CL
-	 w8DLDdMTjMNO09w/5mP+1GvfJYVrKdrkpVY4BEkgYR62BbaPmKD7sF/qBXouEejMclg==
+	t=1796386032;
+	b=i8ZJ6IYOamUQ9GzCq14CEWy8xCfC+Nmx1dfKm8qgWdlBtUweDnebadTglZU9qzOGJFpw
+	 uC0JBRs4Lnm6dQG+fZa5comIC9w9LOROqyS962S+X4FHD0K4raETqwGkj+sGHgzbSGujz
+	 zcCSBLP18UfVi/zWnpSWK/yV+MLHMLGX5Ui1w5rc4EHEybGNyOcO4iDwVCJsWvKXusEwe
+	 JAAi6X6Dnhh8ffCusFAgt+Jy0ytr9UoR6k74cpkN80UW7ZBG2LfKy6/ukmtOgFKJAu70n
+	 EBCBFvTpssGNyvWFEmib2U3QksLBC/h6OQ9SWEHwjGfzETFWq93+DhKztjrSelxsDXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386030;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386032;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=uvNN1HwQ1gD51fQBMfzBlZjLeIAhGRhmt6ljJJ3VLMA=;
-	b=dW/UJeAB5qYP2c1CmnE1oar5USeeuualO/zOtZy7CbzLoHHSS4Bgf2OH/d2SpX5BM/IV
-	 0+Qrrq5O9yl9fRN1EBb5itdCO84Q78lWuS2UTzkbAZazGWabiRgCkCqFP0Z7Adnha1DEE
-	 SvQYTKwiDbC/ImwkUJ8TdKbt7rj0hVisiEsTlRBb1NVr1Gcd82Sj+SqTmXGOtdrMu04R6
-	 UNKXJn3QIldM25jZ8P9xNkOcs6tHeJ/g2++5GCCQVH4JQLMKbUn59gKjbzH7QqWIpMSpx
-	 js1WG2bAgqIc8wq2zcReZOi2Lqrw0/+7RSOEXx9fBhCgynEYawG+Qn42O6olJ5Z4png==
+	bh=OM6co2CBBDmdhGM8XjX7qMd6UqkZ/QlHJKE+JkJvBpY=;
+	b=Ph0IOXvXv6AMpiWvMQcU4lxpaqstoWp6+do3TVtu9ZxyUTEUiIzFypdHNemXACHqGDjH
+	 xy2XameJEVwdOnuyxL6o/qFHhBp9dcBHJ9Fjjzt2Ub4uPynKytYTpUR/NWiH7TeE1b5Q4
+	 M/yduLIHxRhy8zAtD5qireApBqeb4Xvg3mMuyRgb+SZt0rU6JQY5U8ywvk3VsMiM/2UD7
+	 kY559Y0/NheoGCYBYe4uOAFF1KHjjEoOknhexydAyJQszk+zzTdd/KzkxG+NEhdN7uo4g
+	 kOUvKPQgY8M0K8wQ/XqZwAalAHNIKb76k6hbAuRfTWkM1gA3TqYQHM0DYNuKcN2yWuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1G7qdYGm;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=15L+4reD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1A4D606A322;
-	Fri,  4 Dec 2026 12:07:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 344A1606A322;
+	Fri,  4 Dec 2026 12:07:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1G7qdYGm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 661411F000CE;
-	Fri,  4 Dec 2026 12:07:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=15L+4reD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FEEB1F000C2;
+	Fri,  4 Dec 2026 12:07:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386029;
-	bh=uvNN1HwQ1gD51fQBMfzBlZjLeIAhGRhmt6ljJJ3VLMA=;
+	s=korg; t=1796386032;
+	bh=OM6co2CBBDmdhGM8XjX7qMd6UqkZ/QlHJKE+JkJvBpY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=1G7qdYGmh5U8osQxoqrW5hj6NyIEVOXcGLuHRZC7zOfcgrQDfnIctPykEyeKZRQtE
-	 NmijcLWaVnzR4dZGuFbykrZ2lLRjvj3DR3sdmotvzzsNvR5eUMAK+hJ0zQUrILxR8h
-	 JFH764a2pCNC5mwMln/9/s8hHI+ErIFvNCijWyKk=
+	b=15L+4reDNKavzqJiV/jLW94ToqUi32fzMc4FqFuI+bisZicPgf8JDfHoajhGDdQfj
+	 ifYK9iHRf2P0cMocKT+6xp79YmE/DNQpEyX+QGNYVjQYhCRxJ9t1YYpmgz8gUVd2IP
+	 8rVvrr0Axppu6i9a+V55dswoWhJsalTUfENJnGQo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	Zak Brighton Knight <zakbrightonknight@gmail.com>,
-	Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>,
-	Viresh Kumar <viresh.kumar@linaro.org>,
-	Doug Smythies <dsmythies@telus.net>,
-	Christian Loehle <christian.loehle@arm.com>,
+	Tim Menninger <tmenninger@everpuredata.com>,
+	Anna Schumaker <anna.schumaker@hammerspace.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0795/1167] cpufreq: Improve suspend-resume synchronization
-Date: Fri,  4 Dec 2026 19:03:42 +0900
-Message-ID: <20261204100722.832042358@linuxfoundation.org>
+Subject: [PATCH 6.6 0796/1167] pNFS: avoid repeatedly cancelling I/O for the same lseg
+Date: Fri,  4 Dec 2026 19:03:43 +0900
+Message-ID: <20261204100722.858388393@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -72,250 +68,107 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+From: Tim Menninger <tmenninger@everpuredata.com>
 
-[ Upstream commit eee2a44e4e2b41c0699919a550d41cc38daa4f42 ]
+[ Upstream commit 9e28836b480c66cca4c3d391177f5b3a50927f7d ]
 
-The suspend-resume synchronization in the cpufreq core is not perfect
-because the global cpufreq_suspended variable is set at the end of
-cpufreq_suspend() after stopping governors for all of the active
-policies, so the governor .limits() callback may run via
-cpufreq_governor_limits() after stopping the governor and before
-setting cpufreq_suspended which is questionable.  Likewise, the
-governor .limits() callback may run between clearing cpufreq_suspended
-in cpufreq_resume() and starting the governor.
+Commit b739a5bd9d9f ("NFSv4/flexfiles: Cancel I/O if the layout is
+recalled or revoked") added I/O cancellation when a layout segment is
+invalidated while outstanding references remain.
 
-Address this by adding a per-policy "suspended" flag that is always
-read under the policy rwsem and is updated under it when the governor
-is stopped in cpufreq_suspend() and when the governor is restarted in
-cpufreq_resume().
+The invalid segment stays on the layout's segment list until those
+references drain. Subsequent scans can find it again and repeatedly
+invoke the layout driver's cancel_io() callback. For flexfiles, this
+cancels matching RPC tasks and disconnects data server RPC clients.
+During RPC/RDMA data server recovery, repeated cancellation can cause a
+reconnect loop that consumes essentially all client CPU and prevents
+forward progress.
 
-Also make cpufreq_resume() use the cpus_read_lock guard to reflect
-what is done in cpufreq_suspend() and call cpufreq_exit_governor() for
-policies that were suspended during a system suspend transition and
-are inactive during the subsequent system resume (to avoid leaking an
-inactive policy with a stopped governor that has not exited yet).
+Record cancellation requests per mirror stripe in the flexfiles layout
+segment. Each stripe is cancelled at most once, regardless of how many
+times the invalid segment is encountered. A per-stripe bitmap rather
+than a single per-segment bit preserves the ability to cancel I/O to a
+different device after an earlier device-specific cancellation.
 
-Fixes: 8e30444e1530 ("cpufreq: fix cpufreq suspend/resume for intel_pstate")
-Fixes: b1b12babe3b7 ("cpufreq: update 'cpufreq_suspended' after stopping governors")
-Cc: All applicable <stable@vger.kernel.org>
-Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
-Tested-by: Zak Brighton Knight <zakbrightonknight@gmail.com>
-Reviewed-by: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
-Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
-Tested-by: Doug Smythies <dsmythies@telus.net>
-Tested-by: Christian Loehle <christian.loehle@arm.com>
-Link: https://patch.msgid.link/4796894.LvFx2qVVIh@rafael.j.wysocki
-Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
-[ sashal: Replaced the upstream guard()/scoped_guard() cpufreq_policy_write helpers with explicit down_write()/up_write() on policy->rwsem, using goto unlock in place of early returns, and adjusted context in cpufreq_update_policy() and struct cpufreq_policy. ]
+Cancellation is best-effort. An RPC that has already passed the
+layout-validity check may not yet be visible to the cancellation
+scan. Such I/O retains its lseg reference and remains subject to
+the normal RPC completion and recovery paths. Suppress repeated
+cancellation and disconnect requests without changing the existing
+lseg lifetime and deferred layout-return accounting.
+
+This reproduced on 6.8.0, 7.0.0, and 7.4.0-rc1. It was tested on
+7.4.0-rc1 with sustained pNFS/flexfiles I/O over RPC/RDMA while
+restarting the NFS service on a data server. Without it, repeated
+cancellation led to a reconnect loop and no workload recovery. With it,
+the client recovered after the data server returned.
+
+Fixes: b739a5bd9d9f ("NFSv4/flexfiles: Cancel I/O if the layout is recalled or revoked")
+Cc: stable@vger.kernel.org
+Signed-off-by: Tim Menninger <tmenninger@everpuredata.com>
+Signed-off-by: Anna Schumaker <anna.schumaker@hammerspace.com>
+[ sashal: Adapted to a tree without striping or device-specific cancel: the bitmap has one bit per mirror (sized by mirror_array_cnt, indexed by idx) instead of per mirror stripe. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/cpufreq/cpufreq.c | 89 +++++++++++++++++++++++++++++----------
- include/linux/cpufreq.h   |  3 ++
- 2 files changed, 69 insertions(+), 23 deletions(-)
+ fs/nfs/flexfilelayout/flexfilelayout.c | 11 +++++++++++
+ fs/nfs/flexfilelayout/flexfilelayout.h |  1 +
+ 2 files changed, 12 insertions(+)
 
-diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
-index f56958e539b69..8fc5f1fb62bdd 100644
---- a/drivers/cpufreq/cpufreq.c
-+++ b/drivers/cpufreq/cpufreq.c
-@@ -34,6 +34,9 @@
- static LIST_HEAD(cpufreq_policy_list);
+diff --git a/fs/nfs/flexfilelayout/flexfilelayout.c b/fs/nfs/flexfilelayout/flexfilelayout.c
+index c6bc831b95413..841b916f9515a 100644
+--- a/fs/nfs/flexfilelayout/flexfilelayout.c
++++ b/fs/nfs/flexfilelayout/flexfilelayout.c
+@@ -11,6 +11,7 @@
+ #include <linux/nfs_mount.h>
+ #include <linux/nfs_page.h>
+ #include <linux/module.h>
++#include <linux/bitmap.h>
+ #include <linux/sched/mm.h>
  
- /* Macros to iterate over CPU policies */
-+#define for_each_policy(__policy)	\
-+	list_for_each_entry(__policy, &cpufreq_policy_list, policy_list)
-+
- #define for_each_suitable_policy(__policy, __active)			 \
- 	list_for_each_entry(__policy, &cpufreq_policy_list, policy_list) \
- 		if ((__active) == !policy_is_inactive(__policy))
-@@ -1956,6 +1959,14 @@ int cpufreq_generic_suspend(struct cpufreq_policy *policy)
- }
- EXPORT_SYMBOL(cpufreq_generic_suspend);
- 
-+static void cpufreq_suspend_policy(struct cpufreq_policy *policy)
-+{
-+	down_write(&policy->rwsem);
-+	cpufreq_stop_governor(policy);
-+	policy->suspended = true;
-+	up_write(&policy->rwsem);
-+}
-+
- /**
-  * cpufreq_suspend() - Suspend CPUFreq governors.
-  *
-@@ -1978,11 +1989,8 @@ void cpufreq_suspend(void)
- 	pr_debug("%s: Suspending Governors\n", __func__);
- 
- 	for_each_active_policy(policy) {
--		if (has_target()) {
--			down_write(&policy->rwsem);
--			cpufreq_stop_governor(policy);
--			up_write(&policy->rwsem);
--		}
-+		if (has_target())
-+			cpufreq_suspend_policy(policy);
- 
- 		if (cpufreq_driver->suspend && cpufreq_driver->suspend(policy))
- 			pr_err("%s: Failed to suspend driver: %s\n", __func__,
-@@ -1994,6 +2002,35 @@ void cpufreq_suspend(void)
- 	cpus_read_unlock();
- }
- 
-+static void cpufreq_resume_policy(struct cpufreq_policy *policy, bool start)
-+{
-+	down_write(&policy->rwsem);
-+
-+	if (!policy->suspended)
-+		goto unlock;
-+
-+	policy->suspended = false;
-+
-+	if (policy_is_inactive(policy)) {
-+		/*
-+		 * The policy was active when it was suspended, so its governor
-+		 * is still there.  Let the governor go.
-+		 */
-+		cpufreq_exit_governor(policy);
-+		goto unlock;
-+	}
-+
-+	if (!start)
-+		goto unlock;
-+
-+	if (cpufreq_start_governor(policy))
-+		pr_err("%s: Failed to start governor for CPU%u's policy\n",
-+		       __func__, policy->cpu);
-+
-+unlock:
-+	up_write(&policy->rwsem);
-+}
-+
- /**
-  * cpufreq_resume() - Resume CPUFreq governors.
-  *
-@@ -2003,11 +2040,12 @@ void cpufreq_suspend(void)
- void cpufreq_resume(void)
+ #include <linux/sunrpc/metrics.h>
+@@ -267,6 +268,7 @@ static void _ff_layout_free_lseg(struct nfs4_ff_layout_segment *fls)
  {
- 	struct cpufreq_policy *policy;
--	int ret;
- 
- 	if (!cpufreq_driver)
- 		return;
- 
-+	guard(cpus_read_lock)();
-+
- 	if (unlikely(!cpufreq_suspended))
- 		return;
- 
-@@ -2018,19 +2056,18 @@ void cpufreq_resume(void)
- 
- 	pr_debug("%s: Resuming Governors\n", __func__);
- 
--	for_each_active_policy(policy) {
--		if (cpufreq_driver->resume && cpufreq_driver->resume(policy)) {
--			pr_err("%s: Failed to resume driver: %s\n", __func__,
--				cpufreq_driver->name);
--		} else if (has_target()) {
--			down_write(&policy->rwsem);
--			ret = cpufreq_start_governor(policy);
--			up_write(&policy->rwsem);
-+	for_each_policy(policy) {
-+		int ret = 0;
- 
-+		if (cpufreq_driver->resume && !policy_is_inactive(policy)) {
-+			ret = cpufreq_driver->resume(policy);
- 			if (ret)
--				pr_err("%s: Failed to start governor for CPU%u's policy\n",
--				       __func__, policy->cpu);
-+				pr_err("%s: Failed to resume driver: %s\n", __func__,
-+				       cpufreq_driver->name);
- 		}
-+
-+		if (has_target())
-+			cpufreq_resume_policy(policy, ret == 0);
+ 	if (fls) {
+ 		ff_layout_free_mirror_array(fls);
++		bitmap_free(fls->cancelled_stripes);
+ 		kfree(fls);
  	}
  }
+@@ -553,6 +555,12 @@ ff_layout_alloc_lseg(struct pnfs_layout_hdr *lh,
+ 		fls->mirror_array[i]->report_interval = be32_to_cpup(p);
  
-@@ -2410,12 +2447,17 @@ __weak struct cpufreq_governor *cpufreq_fallback_governor(void)
- 	return NULL;
- }
+ out_sort_mirrors:
++	fls->cancelled_stripes = bitmap_zalloc(fls->mirror_array_cnt,
++					       gfp_flags);
++	if (!fls->cancelled_stripes) {
++		rc = -ENOMEM;
++		goto out_err_free;
++	}
+ 	ff_layout_sort_mirrors(fls);
+ 	ret = &fls->generic_hdr;
+ 	dprintk("<-- %s (success)\n", __func__);
+@@ -2201,6 +2209,9 @@ static void ff_layout_cancel_io(struct pnfs_layout_segment *lseg)
  
-+static bool cpufreq_is_suspended(struct cpufreq_policy *policy)
-+{
-+	return cpufreq_suspended || policy->suspended;
-+}
-+
- static int cpufreq_init_governor(struct cpufreq_policy *policy)
- {
- 	int ret;
+ 	for (idx = 0; idx < flseg->mirror_array_cnt; idx++) {
+ 		mirror = flseg->mirror_array[idx];
++		/* Do not cancel a stripe again while this lseg drains. */
++		if (test_and_set_bit(idx, flseg->cancelled_stripes))
++			continue;
+ 		mirror_ds = mirror->mirror_ds;
+ 		if (IS_ERR_OR_NULL(mirror_ds))
+ 			continue;
+diff --git a/fs/nfs/flexfilelayout/flexfilelayout.h b/fs/nfs/flexfilelayout/flexfilelayout.h
+index 1d4294c6a7ec4..4757aa633d1ea 100644
+--- a/fs/nfs/flexfilelayout/flexfilelayout.h
++++ b/fs/nfs/flexfilelayout/flexfilelayout.h
+@@ -99,6 +99,7 @@ struct nfs4_ff_layout_segment {
+ 	u64				stripe_unit;
+ 	u32				flags;
+ 	u32				mirror_array_cnt;
++	unsigned long			*cancelled_stripes;
+ 	struct nfs4_ff_layout_mirror	*mirror_array[];
+ };
  
--	/* Don't start any governor operations if we are entering suspend */
--	if (cpufreq_suspended)
-+	/* Don't start any governor operations for suspended policies. */
-+	if (cpufreq_is_suspended(policy))
- 		return 0;
- 	/*
- 	 * Governor might not be initiated here if ACPI _PPC changed
-@@ -2458,7 +2500,7 @@ static int cpufreq_init_governor(struct cpufreq_policy *policy)
- 
- static void cpufreq_exit_governor(struct cpufreq_policy *policy)
- {
--	if (cpufreq_suspended || !policy->governor)
-+	if (cpufreq_is_suspended(policy) || !policy->governor)
- 		return;
- 
- 	pr_debug("%s: for CPU %u\n", __func__, policy->cpu);
-@@ -2473,7 +2515,7 @@ int cpufreq_start_governor(struct cpufreq_policy *policy)
- {
- 	int ret;
- 
--	if (cpufreq_suspended)
-+	if (cpufreq_is_suspended(policy))
- 		return 0;
- 
- 	if (!policy->governor)
-@@ -2498,7 +2540,7 @@ int cpufreq_start_governor(struct cpufreq_policy *policy)
- 
- void cpufreq_stop_governor(struct cpufreq_policy *policy)
- {
--	if (cpufreq_suspended || !policy->governor)
-+	if (cpufreq_is_suspended(policy) || !policy->governor)
- 		return;
- 
- 	pr_debug("%s: for CPU %u\n", __func__, policy->cpu);
-@@ -2509,7 +2551,7 @@ void cpufreq_stop_governor(struct cpufreq_policy *policy)
- 
- static void cpufreq_governor_limits(struct cpufreq_policy *policy)
- {
--	if (cpufreq_suspended || !policy->governor)
-+	if (cpufreq_is_suspended(policy) || !policy->governor)
- 		return;
- 
- 	pr_debug("%s: for CPU %u\n", __func__, policy->cpu);
-@@ -2736,7 +2778,8 @@ void cpufreq_update_policy(unsigned int cpu)
- 	 * -> ask driver for current freq and notify governors about a change
- 	 */
- 	if (cpufreq_driver->get && has_target() &&
--	    (cpufreq_suspended || WARN_ON(!cpufreq_verify_current_freq(policy, false))))
-+	    (cpufreq_is_suspended(policy) ||
-+	     WARN_ON(!cpufreq_verify_current_freq(policy, false))))
- 		goto unlock;
- 
- 	refresh_frequency_limits(policy);
-diff --git a/include/linux/cpufreq.h b/include/linux/cpufreq.h
-index a77efb227bc27..0bcd173db3355 100644
---- a/include/linux/cpufreq.h
-+++ b/include/linux/cpufreq.h
-@@ -147,6 +147,9 @@ struct cpufreq_policy {
- 	/* Per policy boost enabled flag. */
- 	bool			boost_enabled;
- 
-+	/* The policy has been suspended. */
-+	bool			suspended;
-+
- 	 /* Cached frequency lookup from cpufreq_driver_resolve_freq. */
- 	unsigned int cached_target_freq;
- 	unsigned int cached_resolved_idx;
 -- 
 2.53.0
 
