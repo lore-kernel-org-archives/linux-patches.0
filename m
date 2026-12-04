@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384666;
-	b=WkzKkenH8R7ki3zWO3LvDweAE6XeMdRkRymRfGWytSfDp5Fs8lL2S+oWRrvH5bTKHgTy
-	 moXsSMnnxr33sIfKxaccaFtfYX2g3uaa9UoTnJxbE/OToZrUrzF6SsgD64gzf3aGmar1o
-	 LkTTodpoT7+cDkMpZtP8ZJsTVxSlOq9vKZvD9TlSpJGdmP7jQeEAGQVeKBhEEfdViJ7i0
-	 wDciXH+MA7jYQS9sBBJ3zJdBrPTwo3m9eR+EuNRcS6rXtru/6aD6KI9jgEs0qGwipVdxG
-	 PAjYhE/PwHYTSYbFW+Iwg4AA+BmO7cxiHDoFk4J3LA+Zj+DUziM0gWHurLklt1ybpVA==
+	t=1796384669;
+	b=e0IlHRLgUofWF3/HPv2JN4cg0iVdq/lVmJWEY6F93PjYRDOWQ9Cf9ejidJpBpj1XtgiJ
+	 qyh0bH86Ch/ysuuLKtVmxKadEllMxsD0kxV9E9r1XO5gK9DJ3E11RaAgpCP5ZiTCq9hVD
+	 JSNPxAMOfJawSvW7NEHQY5apAWvZ4gB2DtADaWU/LJZCUCrRKG4BILJADHrIIEvdfAA9Q
+	 mY4/GxzpwzlnAbYmumP4N7q9T44vFfcx1g7nhMGrDU7/TXpV9YSBRpznTsW/3w0/COo9n
+	 cW8RNNEVJy5f9AJZWD90dhmzHwW3HeNIMokJ7ojQxRTnsTbGfThC4LkaThFBCRVXqFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384666;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384669;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=NZHDglsrdHJCbMfX4D+cUGXcEn/UI80kFm7+AfUCX7g=;
-	b=sh76DDulZQRiCpBwWENXEkdGZD/7e3lG9pH4xB9OK6/lJeehiUhf8kSfhcFL2ev1gPB8
-	 twgbbRCxxDVveOkxVzHD/ILwd6ffVqc1l9pqVn2gzmlDeHsH1WZpEP+lOGEXml3Dak7k5
-	 b71bAt/GO0mmDOtrURt+Kz64YV0j6j/ZCwbqQ8EOasQ16bTCRpaS5tzWE8lTIG7vlDvh0
-	 LkZ7gC4AVRvKwxtiBkPw0jS9ck2+Zo2lN+j13mLWsGrmRweUQsouWiDuGThQGlvh4sTUx
-	 bOAuFilMDixwyIrd3pznpQtACvbSScgS7gx8qaelwK42ymo6y+C3yeYE0EKhqt/doew==
+	bh=FGdQ7zY/KBsEPawmy8WHL9A6PQQJzWLdmA2FPh6bybM=;
+	b=Y3fwuv2x5TGmDvSQxby2bV/rENohZoOrXXVYgIAhBObJC9oUXVyaPzQdKzXNrbBJcs4N
+	 NgxWU48idXj2u0ItJdHgG5oKYB27ntQ/L+1qKesdmDl4m7u2KZMRfuF0WGfRCLiATCUpf
+	 oq4ZVqWJ/k+uFfeu27+H90R48iIINnifZvSdvd4S9odgVUbS6XVKpXQ6wzLdb8ZCzlk9t
+	 dMINd3XrkveJ00gVwVz4FYK1X+GUwfu8QENuMB0U6m/RPiEW/LA50RKpzW6AUGaynF0ot
+	 RGZ32+z1feP/BZQTjmQGH4UDjwqbKVooKch8oEKhoHRwa5r5PmvsLLxVG9RgnIfUbxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Ik/JAvIH";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FETPIoxF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93C37606A322;
-	Fri,  4 Dec 2026 11:44:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EFB6606A32C;
+	Fri,  4 Dec 2026 11:44:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ik/JAvIH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C8911F000C2;
-	Fri,  4 Dec 2026 11:44:25 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FETPIoxF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 565301F000C2;
+	Fri,  4 Dec 2026 11:44:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384666;
-	bh=NZHDglsrdHJCbMfX4D+cUGXcEn/UI80kFm7+AfUCX7g=;
+	s=korg; t=1796384668;
+	bh=FGdQ7zY/KBsEPawmy8WHL9A6PQQJzWLdmA2FPh6bybM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Ik/JAvIHVIzqMaoooQvePQYaiMPsxJp2/4EddIh1JRgpSUkAkdJLS+rsCtYtiCLeN
-	 P4NxxJlKon6Wu28mxslBGVEsew0Sv3xi0VUgr3cOrGbune/bzky0MBLDCh47mLKBep
-	 M3gL6dgtkMKG5imH3l4siTn9LfRGYjYj9+lJn8Ho=
+	b=FETPIoxFlP2nBZgj5G4KZ2QFod2CGvtLqUB7WD5UgfG9HnCOcWLypXAkW5e5v/wOD
+	 c/Jsd1toYBmVJFMQX+pZ1l08Q5IGvs61Nagu4IRzjkYDDccfjJSJJHHrZXtPnKzA22
+	 JORlM+trrw7qPifDUwGVgbaOKP99J28ujofQPaek=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	David Laight <david.laight@aculab.com>,
-	Linus Torvalds <torvalds@linux-foundation.org>,
+	Miklos Szeredi <miklos@szeredi.hu>,
+	Amir Goldstein <amir73il@gmail.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	"Denis V. Lunev" <den@openvz.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0192/1167] locking/osq_lock: Clarify osq_wait_next() calling convention
-Date: Fri,  4 Dec 2026 18:53:39 +0900
-Message-ID: <20261204100707.063856346@linuxfoundation.org>
+Subject: [PATCH 6.6 0236/1167] ovl: release the upperdir/workdir in-use locks before the umount sync
+Date: Fri,  4 Dec 2026 18:54:23 +0900
+Message-ID: <20261204100708.216171934@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,83 +70,143 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: David Laight <David.Laight@ACULAB.COM>
+From: Denis V. Lunev <den@openvz.org>
 
-[ Upstream commit 563adbfc351b2af9f1406b809ba60b9f1673a882 ]
+[ Upstream commit cb6c084182d4c69b7eeff0bd519dd7e018749602 ]
 
-osq_wait_next() is passed 'prev' from osq_lock() and NULL from
-osq_unlock() but only needs the 'cpu' value to write to lock->tail.
+The in-use locks on upperdir and workdir are released by ovl_free_fs()
+from ->put_super(). generic_shutdown_super() calls sync_filesystem()
+before that, and ovl_sync_fs() syncs the whole upper filesystem, so the
+locks stay held across a journal commit and a cache flush of the upper
+fs after the overlay is gone. With index=on a new overlay that uses the
+same upperdir, or uses it as a lowerdir, fails to mount in that window:
 
-Just pass prev->cpu or OSQ_UNLOCKED_VAL instead.
+  overlayfs: upperdir is in-use as upperdir/workdir of another mount,
+  mount with '-o index=off' to override exclusive upperdir protection.
 
-Should have no effect on the generated code since gcc manages to assume
-that 'prev != NULL' due to an earlier dereference.
+Userspace hits this when the last reference is not dropped by umount(2)
+itself. Docker with the containerd snapshotter mounts a snapshot on a
+thread with a private mount namespace for docker cp and for buildkit,
+and the superblock dies when that thread exits, after the reply to the
+client has gone out. The next request then gets EBUSY. The window grows
+with the flush latency of the upper fs and is there even if nothing was
+written through the overlay, as the mount itself dirties the upper.
 
-Signed-off-by: David Laight <david.laight@aculab.com>
-[ Changed 'old' to 'old_cpu' by request from Waiman Long  - Linus ]
-Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
-Stable-dep-of: 1b9e01fcc47a ("locking/osq: Switch osq_wait_next()/atomic_cmpxchg() ordering")
+->kill_sb() is called once s_active drops to zero, with no mount and no
+open file left. Release the locks there, before generic_shutdown_super()
+runs. What the dying superblock still does to the upper fs, the sync and
+dropping its references to upper dentries and inodes, does not touch the
+contents of upperdir or workdir. ovl_free_fs() still releases the locks
+for a failed mount, so clear the *_locked flags to keep it from
+unlocking a second time and dropping the lock of a newer mount.
+
+This takes the sync out of the window but does not close it: the final
+mntput of a dying mount namespace runs from task_work, after the exiting
+thread may have reported completion. Userspace that needs the
+directories free should umount(2) before saying the job is done.
+
+Fixes: 2cac0c00a6cd ("ovl: get exclusive ownership on upper/work dirs")
+Cc: Miklos Szeredi <miklos@szeredi.hu>
+Cc: Amir Goldstein <amir73il@gmail.com>
+Cc: Pavel Tikhomirov <ptikhomirov@virtuozzo.com>
+Signed-off-by: Denis V. Lunev <den@openvz.org>
+Signed-off-by: Amir Goldstein <amir73il@gmail.com>
+[ sashal: refreshed the .fs_flags context line, since adedb6a00a1e (FS_ALLOW_IDMAP) is not queued ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/locking/osq_lock.c | 21 +++++++++------------
- 1 file changed, 9 insertions(+), 12 deletions(-)
+ fs/overlayfs/overlayfs.h |  1 +
+ fs/overlayfs/params.c    |  5 +----
+ fs/overlayfs/super.c     | 12 +++++++++++-
+ fs/overlayfs/util.c      | 12 ++++++++++++
+ 4 files changed, 25 insertions(+), 5 deletions(-)
 
-diff --git a/kernel/locking/osq_lock.c b/kernel/locking/osq_lock.c
-index d5610ad52b92b..ebb1493915ce9 100644
---- a/kernel/locking/osq_lock.c
-+++ b/kernel/locking/osq_lock.c
-@@ -37,26 +37,23 @@ static inline struct optimistic_spin_node *decode_cpu(int encoded_cpu_val)
- /*
-  * Get a stable @node->next pointer, either for unlock() or unqueue() purposes.
-  * Can return NULL in case we were the last queued and we updated @lock instead.
-+ *
-+ * If osq_lock() is being cancelled there must be a previous node
-+ * and 'old_cpu' is its CPU #.
-+ * For osq_unlock() there is never a previous node and old_cpu is
-+ * set to OSQ_UNLOCKED_VAL.
-  */
- static inline struct optimistic_spin_node *
- osq_wait_next(struct optimistic_spin_queue *lock,
- 	      struct optimistic_spin_node *node,
--	      struct optimistic_spin_node *prev)
-+	      int old_cpu)
- {
- 	struct optimistic_spin_node *next = NULL;
- 	int curr = encode_cpu(smp_processor_id());
--	int old;
--
--	/*
--	 * If there is a prev node in queue, then the 'old' value will be
--	 * the prev node's CPU #, else it's set to OSQ_UNLOCKED_VAL since if
--	 * we're currently last in queue, then the queue will then become empty.
--	 */
--	old = prev ? prev->cpu : OSQ_UNLOCKED_VAL;
+diff --git a/fs/overlayfs/overlayfs.h b/fs/overlayfs/overlayfs.h
+index ceceefb6d2df5..aa48e260b7a8b 100644
+--- a/fs/overlayfs/overlayfs.h
++++ b/fs/overlayfs/overlayfs.h
+@@ -501,6 +501,7 @@ static inline int ovl_set_impure_dir(struct dentry *dentry)
+ bool ovl_inuse_trylock(struct dentry *dentry);
+ void ovl_inuse_unlock(struct dentry *dentry);
+ bool ovl_is_inuse(struct dentry *dentry);
++void ovl_inuse_unlock_all(struct ovl_fs *ofs);
+ bool ovl_need_index(struct dentry *dentry);
+ int ovl_nlink_start(struct dentry *dentry);
+ void ovl_nlink_end(struct dentry *dentry);
+diff --git a/fs/overlayfs/params.c b/fs/overlayfs/params.c
+index 21d31aaef95d6..366f5bc93a071 100644
+--- a/fs/overlayfs/params.c
++++ b/fs/overlayfs/params.c
+@@ -723,17 +723,14 @@ void ovl_free_fs(struct ovl_fs *ofs)
+ 	struct vfsmount **mounts;
+ 	unsigned i;
  
- 	for (;;) {
- 		if (atomic_read(&lock->tail) == curr &&
--		    atomic_cmpxchg_acquire(&lock->tail, curr, old) == curr) {
-+		    atomic_cmpxchg_acquire(&lock->tail, curr, old_cpu) == curr) {
- 			/*
- 			 * We were the last queued, we moved @lock back. @prev
- 			 * will now observe @lock and will complete its
-@@ -186,7 +183,7 @@ bool osq_lock(struct optimistic_spin_queue *lock)
- 	 * back to @prev.
- 	 */
++	ovl_inuse_unlock_all(ofs);
+ 	iput(ofs->workbasedir_trap);
+ 	iput(ofs->indexdir_trap);
+ 	iput(ofs->workdir_trap);
+ 	dput(ofs->whiteout);
+ 	dput(ofs->indexdir);
+ 	dput(ofs->workdir);
+-	if (ofs->workdir_locked)
+-		ovl_inuse_unlock(ofs->workbasedir);
+ 	dput(ofs->workbasedir);
+-	if (ofs->upperdir_locked)
+-		ovl_inuse_unlock(ovl_upper_mnt(ofs)->mnt_root);
  
--	next = osq_wait_next(lock, node, prev);
-+	next = osq_wait_next(lock, node, prev->cpu);
- 	if (!next)
- 		return false;
- 
-@@ -226,7 +223,7 @@ void osq_unlock(struct optimistic_spin_queue *lock)
- 		return;
- 	}
- 
--	next = osq_wait_next(lock, node, NULL);
-+	next = osq_wait_next(lock, node, OSQ_UNLOCKED_VAL);
- 	if (next)
- 		WRITE_ONCE(next->locked, 1);
+ 	/* Reuse ofs->config.lowerdirs as a vfsmount array before freeing it */
+ 	mounts = (struct vfsmount **) ofs->config.lowerdirs;
+diff --git a/fs/overlayfs/super.c b/fs/overlayfs/super.c
+index 8d00c2dc58d55..35c7ab918c314 100644
+--- a/fs/overlayfs/super.c
++++ b/fs/overlayfs/super.c
+@@ -1524,13 +1524,23 @@ int ovl_fill_super(struct super_block *sb, struct fs_context *fc)
+ 	return err;
  }
+ 
++static void ovl_kill_sb(struct super_block *sb)
++{
++	struct ovl_fs *ofs = OVL_FS(sb);
++
++	/* Nothing can modify them now, do not hold them across the sync */
++	if (ofs)
++		ovl_inuse_unlock_all(ofs);
++	kill_anon_super(sb);
++}
++
+ struct file_system_type ovl_fs_type = {
+ 	.owner			= THIS_MODULE,
+ 	.name			= "overlay",
+ 	.init_fs_context	= ovl_init_fs_context,
+ 	.parameters		= ovl_parameter_spec,
+ 	.fs_flags		= FS_USERNS_MOUNT,
+-	.kill_sb		= kill_anon_super,
++	.kill_sb		= ovl_kill_sb,
+ };
+ MODULE_ALIAS_FS("overlay");
+ 
+diff --git a/fs/overlayfs/util.c b/fs/overlayfs/util.c
+index 0a40a4950e9f6..77d2f712e271c 100644
+--- a/fs/overlayfs/util.c
++++ b/fs/overlayfs/util.c
+@@ -946,6 +946,18 @@ bool ovl_is_inuse(struct dentry *dentry)
+ 	return inuse;
+ }
+ 
++void ovl_inuse_unlock_all(struct ovl_fs *ofs)
++{
++	if (ofs->workdir_locked) {
++		ovl_inuse_unlock(ofs->workbasedir);
++		ofs->workdir_locked = false;
++	}
++	if (ofs->upperdir_locked) {
++		ovl_inuse_unlock(ovl_upper_mnt(ofs)->mnt_root);
++		ofs->upperdir_locked = false;
++	}
++}
++
+ /*
+  * Does this overlay dentry need to be indexed on copy up?
+  */
 -- 
 2.53.0
 
