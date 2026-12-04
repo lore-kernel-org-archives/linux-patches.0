@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389145;
-	b=rzYSKMXkqQhR3vaZeZg/SoOf/67PkPxDnwvOFYPgQZxzwCPlcR2Cga7y3Yxp1Zpws1QI
-	 xXpu4QJdt1FPKFd/UPFQXiLcQVwxufSAZun4aQLB/qx0c0Oe4gSSqmZiGEezUk5Kom8kA
-	 ZsWpq393eNP6vR39B7mzlVOeCtUd67RP9g2Fn9kKkKivmMrKr7eceSG6JygXB4BEfgZQO
-	 HHSogTt+p0crxIM9KTQTFRWI3JgcGf/nptaXLL0ej1hls8jK5lLeyXyiTUMvvTwXRuT/Q
-	 /ePokM46i7ZRYKue9MXbdB+oyoSIqkx/8BecXkr3o2uUVLKEwYo+A01qWx5PIaDgszg==
+	t=1796389148;
+	b=sTbLUHBmgXfG8xh3bMCXIdUXQw0HPwQhQwQLAOLmTIivKyFkmR9m5WO1NKDqedRtOkWx
+	 K+ZvmoFDl5K35ezoDD0saQloIhfXUPs6QNoYorMYXFw4yY67kXMb6dQDt3wzMcZpvwGCk
+	 Si4+iwmORm102/QPlX8ckaFErXLJQQCVCYDht74MyZC3bevtTGG2y9f4bqh/oQADTU0am
+	 7KxCfYzMovnWD4OR/vfox/bgIoyzry3l0nU62s5lV2Q3HHtTWMXBlO9KbX2RkYG7xctzg
+	 lozjQICFbfa24OUpfsIRaG4GOjsAU7JCs9cs6WReqgvE55FqG+LvLkyv4gElBxguEsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389145;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389148;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=GWw7AQ4BNZ8Iu9GvlOIUsVjjJZlU2mW+jVp00Rg8A7k=;
-	b=CGfhbCm+q3E2xB7y7j7j5hj2iRLFUZ0T5DfM8+jb7LYPWdQ3Y9rRvi2NRZQ21nXMJYwM
-	 fp0+fhX6npljaOSrmHshZ2Bp4KIdEcxFQy6RhOVh6oM3sRohsx5wcy4WGVNLq+dkoPirJ
-	 iVzHBE6IZ6plvSUSQfrceoD3wHnx4+8GFpVyBxui0YiZNY4JbiXKwp7EoW+i/ykxaq42p
-	 zr4ob7AvONpb+lTTIFWVwAqXmd1YdOSR6cYb4+fqFg5RDHmGmd5RWoJCWu0JzQa2pWxj2
-	 SKDGN9ygaq9N1SiImM+TgoI/OqvlhKBJBG2y7xSebmwf7uB5uh+KpwO5vW8j1bV65HQ==
+	bh=SfcNr3H1rUmImLBhaCU8cdWE2f1s8bqVy65rBwhlc6M=;
+	b=K63pm60xEeLSVh69caRyjX/AmdbcTLg95W+16M6+LsihJILKpVdh9M90nBUTVJjEwIyx
+	 m66LPi+PBciYxZeZw6RD5RkhjJjnYBvuBBfK0p1vmDvVV+00u4zJ94fXrD28f+l6sdK9c
+	 i2ky54KrGvqYxUeq+G0m8CO0P0OlmGCbU8oe/VTo8NkIB0T5FHRP56I9c4Z0kznk82SBA
+	 7Jww7QLhjcvI9UWxR6YTeSxgFgsVfXtU7E4CpnbACZW/kg4uAfeq4WiMxo7S69tNBZZQK
+	 kjpxLpK71e8hi+fKz8ceCo+wT7Nu438C6OTut1Gst2fzdm/mTeCeFRIXrPFHQ++8Tfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SvRZMKJ3;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rMLPqfqw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D198606A32C;
-	Fri,  4 Dec 2026 12:59:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 650DC606A32C;
+	Fri,  4 Dec 2026 12:59:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SvRZMKJ3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6D811F00A0B;
-	Fri,  4 Dec 2026 12:59:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rMLPqfqw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF4DD1F000C2;
+	Fri,  4 Dec 2026 12:59:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796389145;
-	bh=GWw7AQ4BNZ8Iu9GvlOIUsVjjJZlU2mW+jVp00Rg8A7k=;
+	s=korg; t=1796389148;
+	bh=SfcNr3H1rUmImLBhaCU8cdWE2f1s8bqVy65rBwhlc6M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SvRZMKJ3YkrIh/e1Lfyzuu5YVsHcu82JYUR3wnsg0heN3Irqv06XxhSw+78IrCh3G
-	 9GAii/9DH7zuQJimqCpmFJdy6ZrFPLd08Kj9j6jBQv0Zw4DyGYahJwB+QreohXxGxf
-	 h0GIiKjPiAzNaoMCEbkXqnc4qtNo9TzLut7CRTIg=
+	b=rMLPqfqwsJi6s7zxxNyqPLTW7eKWj2iDHkftNzL5dtMjgKooOnexCB7xcNE//1Qrs
+	 HOJUNVfbSqJnRNgAT+LQEfuoWAQgZ6z52FTSaDPTrzp5/1DWc9t0XVYIoe3Gzu1rhG
+	 Mvj8mM/QQWGUjOuI0Bj074dutrg1SFmbY3crJ2bg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0880/1059] bpf: Do not allow bpf_d_path() by an id of another BTF
-Date: Fri,  4 Dec 2026 19:06:51 +0900
-Message-ID: <20261204100706.807325634@linuxfoundation.org>
+Subject: [PATCH 6.1 0881/1059] bpf: Add the symbol of a prog before its id
+Date: Fri,  4 Dec 2026 19:06:52 +0900
+Message-ID: <20261204100706.833563842@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,36 +69,49 @@ Content-Transfer-Encoding: 8bit
 
 From: Alexei Starovoitov <ast@kernel.org>
 
-[ Upstream commit 1139c7d8ffcd941d4860a75ef37eb1ffd15b4f87 ]
+[ Upstream commit f7a40c2de8d4abdea6d1e21122b447b593e28bd9 ]
 
-For a program that is attached to a program attach_btf_id is an id in
-the BTF of the target. bpf_d_path_allowed() looks for it in a list of
-kernel functions, it can match by chance. Do not look at the list when
-there is a target program.
+A prog can be taken by its id and run before bpf_prog_kallsyms_add().
+bpf_throw() does not find the main prog and oopses:
 
-Fixes: 6e22ab9da793 ("bpf: Add d_path helper")
+  KASAN: null-ptr-deref in range [0x0000000000000568-0x000000000000056f]
+  RIP: 0010:bpf_throw+0x129/0x220
+
+The exception table is found by the same symbol.
+
+Add the symbol first. bpf_prog_free() removes it when there is no id.
+
+Fixes: 3dec541b2e63 ("bpf: Add support for BTF pointers to x86 JIT")
+Fixes: f18b03fabaa9 ("bpf: Implement BPF exceptions")
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261125032938.670542-5-alexei.starovoitov@gmail.com
+Link: https://patch.msgid.link/20261125032938.670542-15-alexei.starovoitov@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/trace/bpf_trace.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ kernel/bpf/syscall.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
-index 5521556fedf25..2e0769b7f2fb2 100644
---- a/kernel/trace/bpf_trace.c
-+++ b/kernel/trace/bpf_trace.c
-@@ -957,6 +957,10 @@ BTF_SET_END(btf_allowlist_d_path)
+diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
+index 2aa15b0aa0c0e..4d1a3523105ef 100644
+--- a/kernel/bpf/syscall.c
++++ b/kernel/bpf/syscall.c
+@@ -2657,6 +2657,9 @@ static int bpf_prog_load(union bpf_attr *attr, bpfptr_t uattr)
+ 	if (err < 0)
+ 		goto free_used_maps;
  
- static bool bpf_d_path_allowed(const struct bpf_prog *prog)
- {
-+	/* attach_btf_id is a function of the target program */
-+	if (prog->aux->dst_prog)
-+		return false;
++	/* bpf_throw() and faults look for the symbol. The prog can run once it has the id. */
++	bpf_prog_kallsyms_add(prog);
 +
- 	if (prog->type == BPF_PROG_TYPE_TRACING &&
- 	    prog->expected_attach_type == BPF_TRACE_ITER)
- 		return true;
+ 	err = bpf_prog_alloc_id(prog);
+ 	if (err)
+ 		goto free_used_maps;
+@@ -2675,7 +2678,6 @@ static int bpf_prog_load(union bpf_attr *attr, bpfptr_t uattr)
+ 	 * Also, any failure handling from this point onwards must
+ 	 * be using bpf_prog_put() given the program is exposed.
+ 	 */
+-	bpf_prog_kallsyms_add(prog);
+ 	perf_event_bpf_event(prog, PERF_BPF_EVENT_PROG_LOAD, 0);
+ 	bpf_audit_prog(prog, BPF_AUDIT_LOAD);
+ 
 -- 
 2.53.0
 
