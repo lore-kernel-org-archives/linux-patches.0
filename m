@@ -1,56 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380846;
-	b=bSqa6pJHmzlJ4chO//9x3/6UHRtaX30T37OtPBEQ3kgVQrwWO7WDYhY0wEJlzDcjHYNS
-	 QqgY101Sscw5KeLSn1/9EqWz90AxHOilh6Y/x64b3eObzt5B0W3L/38N3jvcu7OQVnQ3K
-	 nVqfxgRzXhKPZYa9f3B8NjORe/Z5QfRJ1pNQvsnkFT1mPnpnDt2InnNq/rz3MhFj7/6X0
-	 //8CTRnEkAWMXZADM4GQqcNqzrscSDxkGSl9a9pJB0Sdmf6CpVAtKQO+yl+UWSAbYHeYD
-	 Dj0A+rHZqFWiaCH3Fr1yTTcF2l0LideVXK1obbGyF165vZswbLhIm6pmT/XuvgCicLg==
+	t=1796380848;
+	b=YL9zb3MFlBj+piejBdvVHLWYTX+2R1IHbtMsCi6pTmFfVqbUtDUqGfT71mtD2VYS/MWv
+	 AalXjY3zMIZO5R2hd56FhlEjmDuN0dah5A2ZZh26ZLuQ5gociGstYVPl9QWlOAJHotlOn
+	 YyWhxGM09VeNIpUPMqPzT9kcbOdnaC/Lm6ALfo4UnOEd8gIRPp760dCyhPQvC7iuZkTZI
+	 0N/Zcg1k2jOL3y4OvKylBqmd3lE7vS5jbZZqADXfnyB7NrYoC5OgfmbMwl9aKOvHk8Ayq
+	 nraPl38ql1xRUlsO2RVD04TGu8C43ZKs769BQsu6P2rYOzLZF2WTiscoaYJClvTEncA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380846;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380848;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=TGGLKnUw/fPwICRo1lelxK8PG0ECsMTsLMSBciVp/qA=;
-	b=XswLVFXdSaj0FdeWy0Qmmsq4bFSsOtk5ejhkWWOkO+joyVLqcu5Fdq2JTx1VXW9V7IXh
-	 NKjwfGjGw1jTo9vV7pC+EXsdKqpkfaejG75axdypN37MOE51mFsLSqNSis3+/SChqvvw3
-	 zmCdJJf8OThyOLgC/osdm1aMc/XduPU2lXgFWJRwsshSeZJxFksisbr2scB1715A4MQ1e
-	 JDteZG5IkIWu9SF0yGJxGU5JXE9qEly9YPjqIFZkjZCespC2h+DsPoVliGotNbP4F3yzy
-	 0lz1DIsL7YH1c1v96cz5w+e2dFjDbYgGbe2z09IMbweB7J8Y+iKyn3HfjraNMI9Celg==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=7x8C9gymGvMclYaJ6k3roXE4lg0zlahBv7PTLIbandQ=;
+	b=BWjJ6ebldrrxc9rPJRrNKlvc5MD47x+L2Da6asxymmfsmzaWokmmX8KtDumPNqdw2MZi
+	 N1UUaDpJJ+MHo9nXgt6lvjS9R5XrdYyFDvB1yB7i686M2IgG8eZy6k7R/kjreQLKXlIwr
+	 n0mM4Fpe1vuRukOg7yGMY5VW62oNdN6+IewLZMaouYmDtLYqMxyCM1n6Ex7ETB1fz+Y1I
+	 h+QaC1zmJuCFLYJsLvfNWOjkFOFmcKV8LYnb/3rNqAs98Oal1Je1rFTcqGsF5Ij63zhvt
+	 DnBuY5qakLiB9rgdDSgiyZk9Mc9L4hIgEw2akobbaS4+pceWtOLq4KSftItJBFHqHtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dkxAY3As;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YrzHOttf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12DC3606A322;
-	Fri,  4 Dec 2026 10:40:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38772606A322;
+	Fri,  4 Dec 2026 10:40:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dkxAY3As
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86EDD1F000CE;
-	Fri,  4 Dec 2026 10:40:45 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YrzHOttf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC37D1F000CE;
+	Fri,  4 Dec 2026 10:40:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380845;
-	bh=TGGLKnUw/fPwICRo1lelxK8PG0ECsMTsLMSBciVp/qA=;
+	s=korg; t=1796380848;
+	bh=7x8C9gymGvMclYaJ6k3roXE4lg0zlahBv7PTLIbandQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dkxAY3AsNnWtXd1un4/jGRKePqsv+hNS8r0fHCD0ddsIqv5R1ptUuUajPsE2VOmjW
-	 R080Wzolb+sF0g5PCpI5UEPLF4klWRs/Lfl6hcufAbpvoZj5UpxK4m9yMWayKrkTzb
-	 a1vLSGhTPg6SoesyYStgQmHUjPqAaGhol3RkHtzs=
+	b=YrzHOttf4/77t1/CeRveFSPWdbAPPu+AhC6dJlcMRzboIJFqX6zrDchCR+WXR+hnP
+	 QbXTuYMSPRBm4ULFAk75X8Jkp9V47Zd3e0RFyxKwQqxv7WMQfwxvjnSuQ2XV3CQH1s
+	 AnlD2FyfmCjATudpBrJyLBBOCFaLzJNK4ddG4uTA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Andrew Morton <akpm@linux-foundation.org>,
-	=?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack@google.com>,
-	Ingo Molnar <mingo@kernel.org>,
-	Miguel Ojeda <ojeda@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Bart Van Assche <bvanassche@acm.org>,
-	=?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>
-Subject: [PATCH 7.3 450/742] clang-format: Fix formatting of guard()
-Date: Fri,  4 Dec 2026 19:05:14 +0900
-Message-ID: <20261204100647.114785352@linuxfoundation.org>
+	Sumit Gupta <sumitg@nvidia.com>,
+	Christian Loehle <christian.loehle@arm.com>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
+Subject: [PATCH 7.3 451/742] cpufreq: CPPC: Set CPPC Enable register in cpu_init()
+Date: Fri,  4 Dec 2026 19:05:15 +0900
+Message-ID: <20261204100647.143641474@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -66,58 +62,70 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Mickaël Salaün <mic@digikod.net>
+From: Sumit Gupta <sumitg@nvidia.com>
 
-commit b2a9f2d43bbdf6dcf178e300c815816a4fe4447d upstream.
+commit 7cca01c39cc89f6ef39079484d26b6d99287a610 upstream.
 
-The previous fix was overzealous and included guard() along with
-scoped_guard(), but only the later takes curly braces.
+As per ACPI 6.x s8.4.6.1.4 (CPPC Enable Register):
 
-The original fix introduced this issue:
--       guard(rcu)();
-+       guard(rcu)
-+               ();
+  "If supported by the platform, OSPM writes a one to this register
+   to enable CPPC on this processor. If not implemented, OSPM assumes
+   the platform always has CPPC enabled."
 
-This is especially visible with security/landlock/*.[ch] which is fully
-formatted with clang-format.
+The driver never writes this register. CPPC therefore stays disabled
+on platforms such as NVIDIA GB10 that wait for OSPM to enable it.
 
-Cc: Andrew Morton <akpm@linux-foundation.org>
-Cc: Günther Noack <gnoack@google.com>
-Cc: Ingo Molnar <mingo@kernel.org>
-Cc: Miguel Ojeda <ojeda@kernel.org>
-Cc: Peter Zijlstra <peterz@infradead.org>
-Cc: stable@vger.kernel.org
-Fixes: 99df2a8eba34 ("clang-format: fix formatting of guard() and scoped_guard() statements")
-Closes: https://lore.kernel.org/r/20260702.Eibibi4the9j@digikod.net
-Reviewed-by: Bart Van Assche <bvanassche@acm.org>
-Link: https://patch.msgid.link/20260708105713.2073335-1-mic@digikod.net
-Signed-off-by: Mickaël Salaün <mic@digikod.net>
+Call cppc_set_enable() in cppc_cpufreq_cpu_init(). Fail init if
+enabling CPPC fails. If init fails after CPPC is enabled, disable it
+again. The register is optional, so -EOPNOTSUPP is not an error.
+
+Fixes: 5477fb3bd1e8 ("ACPI / CPPC: Add a CPUFreq driver for use with CPPC")
+Cc: All applicable <stable@vger.kernel.org> # ab482f1bac6b "ACPI: CPPC: Refactor register value get and set ABIs"
+Signed-off-by: Sumit Gupta <sumitg@nvidia.com>
+Reviewed-by: Christian Loehle <christian.loehle@arm.com>
+[ rjw: Subject tweak ]
+Link: https://patch.msgid.link/20261110101246.3665797-1-sumitg@nvidia.com
+Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- .clang-format | 1 -
- 1 file changed, 1 deletion(-)
+ drivers/cpufreq/cppc_cpufreq.c |   14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
 
-diff --git a/.clang-format b/.clang-format
-index 395292ab2ac6..ce170c0af717 100644
---- a/.clang-format
-+++ b/.clang-format
-@@ -481,7 +481,6 @@ ForEachMacros:
-   - 'genradix_for_each'
-   - 'genradix_for_each_from'
-   - 'genradix_for_each_reverse'
--  - 'guard'
-   - 'hash_for_each'
-   - 'hash_for_each_possible'
-   - 'hash_for_each_possible_rcu'
--- 
-2.56.1
-
+--- a/drivers/cpufreq/cppc_cpufreq.c
++++ b/drivers/cpufreq/cppc_cpufreq.c
+@@ -719,7 +719,17 @@ static int cppc_cpufreq_cpu_init(struct
+ 		pr_debug("Unsupported CPU co-ord type: %d\n",
+ 			 policy->shared_type);
+ 		ret = -EFAULT;
+-		goto out;
++		goto out_put;
++	}
++
++	/*
++	 * Enable CPPC. The Enable register is optional - some platforms
++	 * may not support it.
++	 */
++	ret = cppc_set_enable(cpu, true);
++	if (ret && ret != -EOPNOTSUPP) {
++		pr_err("Failed to enable CPPC for CPU%u (%d)\n", cpu, ret);
++		goto out_put;
+ 	}
+ 
+ 	policy->fast_switch_possible = cppc_allow_fast_switch(policy->cpus);
+@@ -747,6 +757,8 @@ static int cppc_cpufreq_cpu_init(struct
+ 	return 0;
+ 
+ out:
++	cppc_set_enable(cpu, false);
++out_put:
+ 	cppc_cpufreq_put_cpu_data(policy);
+ 	return ret;
+ }
 
 
