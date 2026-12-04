@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379300;
-	b=FGhnHqdh9iM5Nw2pRv1DrK9Ewr+j/njhLuQOoWmZIbwOJKkywQbOGUwUbNLBgn+7HwSY
-	 6QJkJdUUyKkronoegd8PE/C/nu8ujgudxXVEcCwEOc7SUO5SHrIY9c8FethSJUCunsx79
-	 KJHYBBNYUmHkTJb/Ox3/i3J1/IJc0RZcALESKneKKeCDpRFtH1nZDr9fF+BboHNwj/Y3a
-	 C1N7iGfMpFfkHSFfhCHIUi0iML73gmIkrmqI7IYqkK1rStnAXekOG0wcjs0POc2r7TRUr
-	 +Zf1fcyRkuvW2FKrfOIFTpgRcfPslrUSNnZGios6f4+kICLm0IhxV7zUuJtveDca1jQ==
+	t=1796379303;
+	b=uRMafPumt/f3VkBZZf7x2bB4hMMhruIozi2nYl2WVCKk+hNYqDBFkptuacK0LsKWQ3m6
+	 8rj8VJKQDJe5d5mdQWyN5JRcu7g1PBkZMFpjiBrG69fE1z35PHQd08dDWoqy+nSKtdI8l
+	 pzWlapRUSW/VmUDfuXLgwK1/3kkIDeFv+mbU/M2wQkV5IIRqH+TdJ6CMoXhfiQ1i3KNeh
+	 nDwgn4T53VlGrf2Iq70AY05qj82Y1DKA5E6PFv0XSCfHiNcynomTojLbdseOZz46jIKXS
+	 mF2TLDc9ZvKfkB+Jk2bdiP+4OHvjZMUltNRRsiYXmM9mdYRszwOGEyYKllcVq6c4S5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379300;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379303;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=ucOv3+/z1kZjxzd4S81IEczfaDdCqyKS7bB6eNA73kk=;
-	b=UEaScQMQ6RWfOa+b97mdW4OggvIJQd7Y9lz5Mv+4XagyEpP705gOzyo/iN5Nqxv8ipdI
-	 ZvidpJtiEh9ZgrIds9LCgejl3HJT9UqPc90jRspxnYgilVlpoTQADkjU3NqVVPH6ehnQ6
-	 1o2wWEhOtVjQKkwfmzeYBaOjY8qX9N0TIZCYPJsg8IrCIasqMdsERgGO+vhNt94FA3MR2
-	 1j34vojzV9fLVvS/h0KPdhGqPuI53n8pdU9fe3v8QOGkzV+GRAUsmaZE62LaMTa1/0E5r
-	 FRGGMXxdfsacRvr2Xth6C+XcgX2sRTn5jPQ0IuVXFZCF6/A18ntobiIW2SetW5QA7EA==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=tkQiLERV5WSG/ge0EZPjEdN3X1TE9Tt/HegF2//AMCg=;
+	b=3jpgsK62Gd9S83slQCAZF1MeOfp4ndZ9178OmcFEdYV/YYoeYjWctgfVoAtPtmoK3kMe
+	 44HgGAoecMA5MBAnahuab12covZxjyQa+SlhfxndiYarPsrs/dWGoBW4w/lIp3ExOg8jg
+	 18ZsdefbmjCsCvH6RjOTeTYJClkjJOV7Ld3dFg52QqdDx0CPjC04GbdTVU6EdsZNTGEKB
+	 fncYTUKtl3AxEOGimpW3F/gQgStuFxqBCPl1ZgOXD0H8H0XOMuyjL1bfKo95sMrUaow5S
+	 tGH69M8T1y8pCdWajlUExWr/GrK+riLu9/V6nyqZSGgrAjlW7hHdhVOBp8yP0k1rXwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UCIVMAF1;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zsxHwfKX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93EBC606A322;
-	Fri,  4 Dec 2026 10:15:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23900606A322;
+	Fri,  4 Dec 2026 10:15:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UCIVMAF1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDAD41F000C2;
-	Fri,  4 Dec 2026 10:14:59 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zsxHwfKX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 428A51F000C2;
+	Fri,  4 Dec 2026 10:15:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379300;
-	bh=ucOv3+/z1kZjxzd4S81IEczfaDdCqyKS7bB6eNA73kk=;
+	s=korg; t=1796379302;
+	bh=tkQiLERV5WSG/ge0EZPjEdN3X1TE9Tt/HegF2//AMCg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UCIVMAF1WhJ/hsbA9QdRibZUISH8R4P+nwBlTe4QPJ7xbsYaVB0dypbaH9/VqlTRB
-	 f9dejfdL/xNPbxkXKuMpYwrcg34G6SJ4mVFOpr043jUuQdqxcd0RwsoU7T68bDXEt4
-	 wl1xjyO+QDK7jOJlQSzOj6A20NZCGmvQrc4XeDfw=
+	b=zsxHwfKXy9MEQR7zdm+u1rKf72RekElh12xVUPPZWjoDVASgSeJr/iOYy2eKf1frp
+	 +q+ZVr5BSseh4nzZ/yrRTqScaZHn8HYfyKya04giYrfM7fYNBCcKDoasb6p8XYMalr
+	 7svI2r+hUf971CI+rQRnluaLoQv2h3Lx5OzhB2l8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	=?UTF-8?q?Jan=20H=C3=B6ppner?= <hoeppner@linux.ibm.com>,
-	Stefan Haberland <sth@linux.ibm.com>,
-	Jens Axboe <axboe@kernel.dk>,
+	Zhao Li <enderaoelyther@gmail.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 025/742] s390/dasd: Re-initialize RCD buffer with "V1.0" before every start
-Date: Fri,  4 Dec 2026 18:58:09 +0900
-Message-ID: <20261204100635.724372081@linuxfoundation.org>
+Subject: [PATCH 7.3 008/742] Bluetooth: L2CAP: Only accept LE responses to outstanding requests
+Date: Fri,  4 Dec 2026 18:57:52 +0900
+Message-ID: <20261204100635.263774336@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -63,202 +62,213 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Stefan Haberland <sth@linux.ibm.com>
+From: Zhao Li <enderaoelyther@gmail.com>
 
-[ Upstream commit 25cdc1f63227a1ea69a1ec823a8a860e33299169 ]
+[ Upstream commit f50b32aa233d4687af2d241ddcb572da969e8989 ]
 
-Under z/VM the Read Configuration Data (RCD) buffer has to start with
-EBCDIC "V1.0" to request the virtual device SNEQ that carries the
-minidisk UIT. The request and the response share the same buffer:
-CP evaluates the magic on the way out and the RCD data is written into
-the same buffer on the way back.
+The LE and ECRED response handlers match channels by identifier without
+checking whether they sent the request. An incoming channel stores the
+identifier chosen by the peer, so an unsolicited response can bypass
+deferred setup, delete an established channel, or leave an unaccepted
+socket and channel allocated after l2cap_chan_del().
 
-The magic is only written when the request is built and again in
-read_conf_cb() when the original request fails.
+Extend the BR/EDR lookup from commit a518b9a9ef6e ("Bluetooth: L2CAP:
+Only accept connection responses to outstanding requests") to LE.
+Require the matching connect-request flag and add a reconfigure-request
+flag. Check reconfigure identifiers under the channel lock, since
+BT_RCVMTU can replace a request without the connection lock. Match all
+members of a rejected ECRED request, which share one identifier.
 
-Several restart paths do not run that callback:
- - ERP use the same buffer and if the same error occurs again,
-   the ERP restarts the existing ERP request;
-   if a different error occurs, it adds another ERP request.
-   Neither re-initializes the magic.
- - Terminated (timed out) ERP requests, killed requests and requests
-   requeued after the last path was gone are restarted without it.
- - dasd_sleep_on_immediately() overwrites cqr->callback, so read_conf_cb()
-   never ran for dasd_eckd_read_conf_immediately(), and its fastpath
-   retries in dasd_int_handler() do not call a callback either.
+A reconfigure request can outlive close(). Complete it even in
+BT_DISCONN, and call the close callback after deletion to release an
+orphaned socket. Otherwise deletion cancels the timer and removes the
+channel before the disconnect response or the channel timeout can close
+it.
 
-If such a restart succeeds, z/VM omits the virtual device SNEQ, the UID
-of that path is built without the UIT and the paths are reported as
-"Not all channel paths lead to the same device" although they lead to
-the same minidisk.
+AI assistance was used.
 
-Every start of a request, whatever path led to it, goes through
-dasd_start_IO(). Add an optional prepare_io function to the request
-that dasd_start_IO() calls before every start of the request and of
-its ERP requests, and use it to write the magic for RCD requests.
-
-The ERP handling stays unchanged. read_conf_cb() is no longer needed
-and is removed, which also gets rid of its memset() that only cleared
-a single byte.
-
-Fixes: 5915a873fcb1 ("[S390] dasd: re-initialize read_conf buffer for retries")
-Cc: stable@vger.kernel.org
-Reviewed-by: Jan Höppner <hoeppner@linux.ibm.com>
-Signed-off-by: Stefan Haberland <sth@linux.ibm.com>
-Link: https://patch.msgid.link/20261112102608.1057852-3-sth@linux.ibm.com
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Fixes: f1496dee9cbd ("Bluetooth: Add initial code for LE L2CAP Connect Request")
+Fixes: 71fb419724fa ("Bluetooth: Fix handling of L2CAP Command Reject over LE")
+Fixes: 15f02b910562 ("Bluetooth: L2CAP: Add initial code for Enhanced Credit Based Mode")
+Cc: <stable@vger.kernel.org> # 5.7.x: a518b9a9ef6e: Bluetooth: L2CAP: Only accept connection responses to outstanding requests
+Cc: <stable@vger.kernel.org> # 5.7.x
+Signed-off-by: Zhao Li <enderaoelyther@gmail.com>
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+[ sashal: Dropped the lockdep_assert_held() and __must_hold() annotations, since this tree lacks them; the l2cap_le_command_rej() and l2cap_ecred_reconf_rsp() logic is otherwise unchanged. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/s390/block/dasd.c      |  1 +
- drivers/s390/block/dasd_eckd.c | 52 ++++++++++++----------------------
- drivers/s390/block/dasd_int.h  | 15 ++++++++++
- 3 files changed, 34 insertions(+), 34 deletions(-)
+ include/net/bluetooth/l2cap.h |  1 +
+ net/bluetooth/l2cap_core.c    | 78 +++++++++++++++++------------------
+ 2 files changed, 40 insertions(+), 39 deletions(-)
 
-diff --git a/drivers/s390/block/dasd.c b/drivers/s390/block/dasd.c
-index d74ef737ae26a..3a55c937d0d64 100644
---- a/drivers/s390/block/dasd.c
-+++ b/drivers/s390/block/dasd.c
-@@ -1396,6 +1396,7 @@ int dasd_start_IO(struct dasd_ccw_req *cqr)
- 		cqr->status = DASD_CQR_ERROR;
- 		return -EIO;
- 	}
-+	dasd_start_IO_prepare(cqr);
- 	cqr->startclk = get_tod_clock();
- 	cqr->starttime = jiffies;
- 	cqr->retries--;
-diff --git a/drivers/s390/block/dasd_eckd.c b/drivers/s390/block/dasd_eckd.c
-index 73741873d42a4..7e60d5b3b343c 100644
---- a/drivers/s390/block/dasd_eckd.c
-+++ b/drivers/s390/block/dasd_eckd.c
-@@ -845,20 +845,29 @@ static int dasd_eckd_compare_path_uid(struct dasd_device *device,
- 	return memcmp(&device_uid, &path_uid, sizeof(struct dasd_uid));
+diff --git a/include/net/bluetooth/l2cap.h b/include/net/bluetooth/l2cap.h
+index 84f557d354cae..b864d50bb5e59 100644
+--- a/include/net/bluetooth/l2cap.h
++++ b/include/net/bluetooth/l2cap.h
+@@ -749,6 +749,7 @@ enum {
+ 	FLAG_DEFER_SETUP,
+ 	FLAG_LE_CONN_REQ_SENT,
+ 	FLAG_ECRED_CONN_REQ_SENT,
++	FLAG_ECRED_RECONF_REQ_SENT,
+ 	FLAG_PENDING_SECURITY,
+ 	FLAG_HOLD_HCI_CONN,
+ 	FLAG_DEL,
+diff --git a/net/bluetooth/l2cap_core.c b/net/bluetooth/l2cap_core.c
+index fdf92a3d57455..7ac5dd0fb6fe4 100644
+--- a/net/bluetooth/l2cap_core.c
++++ b/net/bluetooth/l2cap_core.c
+@@ -139,23 +139,12 @@ static struct l2cap_chan *l2cap_get_chan_by_dcid(struct l2cap_conn *conn,
+ 	return c;
  }
  
-+/*
-+ * The RCD buffer has to start with EBCDIC "V1.0" to show support for
-+ * virtual device SNEQ. The RCD data is written into the same buffer, so
-+ * a failed attempt may already have overwritten the magic. Re-initialize
-+ * it before every start, including restarts by ERP requests.
-+ */
-+static void dasd_eckd_rcd_prepare_io(struct dasd_ccw_req *cqr)
-+{
-+	struct ccw1 *ccw = cqr->cpaddr;
-+	__u8 *rcd_buffer = dma32_to_virt(ccw->cda);
-+
-+	rcd_buffer[0] = 0xE5;
-+	rcd_buffer[1] = 0xF1;
-+	rcd_buffer[2] = 0x4B;
-+	rcd_buffer[3] = 0xF0;
-+}
-+
- static void dasd_eckd_fill_rcd_cqr(struct dasd_device *device,
- 				   struct dasd_ccw_req *cqr,
- 				   __u8 *rcd_buffer,
- 				   __u8 lpm)
- {
- 	struct ccw1 *ccw;
--	/*
--	 * buffer has to start with EBCDIC "V1.0" to show
--	 * support for virtual device SNEQ
--	 */
--	rcd_buffer[0] = 0xE5;
--	rcd_buffer[1] = 0xF1;
--	rcd_buffer[2] = 0x4B;
--	rcd_buffer[3] = 0xF0;
- 
- 	ccw = cqr->cpaddr;
- 	ccw->cmd_code = DASD_ECKD_CCW_RCD;
-@@ -875,33 +884,10 @@ static void dasd_eckd_fill_rcd_cqr(struct dasd_device *device,
- 	cqr->retries = 256;
- 	cqr->buildclk = get_tod_clock();
- 	cqr->status = DASD_CQR_FILLED;
-+	cqr->prepare_io = dasd_eckd_rcd_prepare_io;
- 	set_bit(DASD_CQR_VERIFY_PATH, &cqr->flags);
- }
- 
--/*
-- * Wakeup helper for read_conf
-- * if the cqr is not done and needs some error recovery
-- * the buffer has to be re-initialized with the EBCDIC "V1.0"
-- * to show support for virtual device SNEQ
-- */
--static void read_conf_cb(struct dasd_ccw_req *cqr, void *data)
+-static struct l2cap_chan *__l2cap_get_chan_by_ident(struct l2cap_conn *conn,
+-						    u8 ident)
 -{
--	struct ccw1 *ccw;
--	__u8 *rcd_buffer;
+-	struct l2cap_chan *c;
 -
--	if (cqr->status !=  DASD_CQR_DONE) {
--		ccw = cqr->cpaddr;
--		rcd_buffer = dma32_to_virt(ccw->cda);
--		memset(rcd_buffer, 0, sizeof(*rcd_buffer));
--
--		rcd_buffer[0] = 0xE5;
--		rcd_buffer[1] = 0xF1;
--		rcd_buffer[2] = 0x4B;
--		rcd_buffer[3] = 0xF0;
+-	list_for_each_entry(c, &conn->chan_l, list) {
+-		if (c->ident == ident)
+-			return c;
 -	}
--	dasd_wakeup_cb(cqr, data);
+-	return NULL;
 -}
 -
- static int dasd_eckd_read_conf_immediately(struct dasd_device *device,
- 					   struct dasd_ccw_req *cqr,
- 					   __u8 *rcd_buffer,
-@@ -921,7 +907,6 @@ static int dasd_eckd_read_conf_immediately(struct dasd_device *device,
- 	clear_bit(DASD_CQR_FLAGS_USE_ERP, &cqr->flags);
- 	set_bit(DASD_CQR_ALLOW_SLOCK, &cqr->flags);
- 	cqr->retries = 5;
--	cqr->callback = read_conf_cb;
- 	rc = dasd_sleep_on_immediately(cqr);
- 	return rc;
- }
-@@ -959,7 +944,6 @@ static int dasd_eckd_read_conf_lpm(struct dasd_device *device,
- 		goto out_error;
- 	}
- 	dasd_eckd_fill_rcd_cqr(device, cqr, rcd_buf, lpm);
--	cqr->callback = read_conf_cb;
- 	ret = dasd_sleep_on(cqr);
- 	/*
- 	 * on success we update the user input parms
-diff --git a/drivers/s390/block/dasd_int.h b/drivers/s390/block/dasd_int.h
-index 26ecf9f47d2eb..53c450036fe10 100644
---- a/drivers/s390/block/dasd_int.h
-+++ b/drivers/s390/block/dasd_int.h
-@@ -147,6 +147,8 @@ struct dasd_ccw_req {
- 	void *data;			/* pointer to data area */
- 	struct irb irb;			/* device status in case of an error */
- 	struct dasd_ccw_req *refers;	/* ERP-chain queueing. */
-+	/* optional prepare function called before every start_io, must not sleep */
-+	void (*prepare_io)(struct dasd_ccw_req *cqr);
- 	void *function; 		/* originating ERP action */
- 	void *mem_chunk;
- 
-@@ -892,6 +894,19 @@ static inline void *dasd_get_callback_data(struct dasd_ccw_req *cqr)
- 	return cqr->callback_data;
- }
- 
-+/*
-+ * Walk down the ERP chain to the original CQR and call its
-+ * prepare_io function if set.
-+ */
-+static inline void dasd_start_IO_prepare(struct dasd_ccw_req *cqr)
-+{
-+	/* ERP requests use the prepare function of the original request */
-+	while (cqr->refers)
-+		cqr = cqr->refers;
-+	if (cqr->prepare_io)
-+		cqr->prepare_io(cqr);
-+}
-+
- static inline bool dasd_req_conflict(struct dasd_ccw_req *cqr1,
- 				     struct dasd_ccw_req *cqr2)
+ /* Our connection request has been sent and is still outstanding */
+ static bool l2cap_chan_connect_pending(struct l2cap_chan *chan)
  {
+ 	return chan->state == BT_CONNECT &&
+-	       test_bit(CONF_CONNECT_PEND, &chan->conf_state);
++	       (test_bit(CONF_CONNECT_PEND, &chan->conf_state) ||
++		test_bit(FLAG_LE_CONN_REQ_SENT, &chan->flags));
+ }
+ 
+ /* Other channels may hold the same ident for a response they still have
+@@ -167,7 +156,7 @@ static struct l2cap_chan *__l2cap_get_connect_chan_by_ident(struct l2cap_conn *c
+ 	struct l2cap_chan *c;
+ 
+ 	list_for_each_entry(c, &conn->chan_l, list) {
+-		if (c->ident == ident && l2cap_chan_connect_pending(c))
++		if (l2cap_chan_connect_pending(c) && c->ident == ident)
+ 			return c;
+ 	}
+ 	return NULL;
+@@ -4964,7 +4953,7 @@ static int l2cap_le_connect_rsp(struct l2cap_conn *conn,
+ 	BT_DBG("dcid 0x%4.4x mtu %u mps %u credits %u result 0x%2.2x",
+ 	       dcid, mtu, mps, credits, result);
+ 
+-	chan = __l2cap_get_chan_by_ident(conn, cmd->ident);
++	chan = __l2cap_get_connect_chan_by_ident(conn, cmd->ident);
+ 	if (!chan)
+ 		return -EBADSLT;
+ 
+@@ -5501,9 +5490,10 @@ static inline int l2cap_ecred_conn_rsp(struct l2cap_conn *conn,
+ 		struct l2cap_chan *orig;
+ 		u16 dcid;
+ 
+-		if (chan->ident != cmd->ident ||
++		if (chan->state != BT_CONNECT ||
+ 		    chan->mode != L2CAP_MODE_EXT_FLOWCTL ||
+-		    chan->state == BT_CONNECTED)
++		    !test_bit(FLAG_ECRED_CONN_REQ_SENT, &chan->flags) ||
++		    chan->ident != cmd->ident)
+ 			continue;
+ 
+ 		l2cap_chan_hold(chan);
+@@ -5718,23 +5708,24 @@ static inline int l2cap_ecred_reconf_rsp(struct l2cap_conn *conn,
+ 
+ 	BT_DBG("result 0x%4.4x", result);
+ 
+-	if (!result) {
+-		list_for_each_entry(chan, &conn->chan_l, list) {
+-			if (chan->ident == cmd->ident)
+-				chan->ident = 0;
+-		}
+-		return 0;
+-	}
+-
+ 	list_for_each_entry_safe(chan, tmp, &conn->chan_l, list) {
+-		if (chan->ident != cmd->ident)
++		/* Reconfiguration updates ident with only chan->lock held. */
++		if (data_race(READ_ONCE(chan->ident)) != cmd->ident)
+ 			continue;
+ 
+ 		if (!l2cap_chan_hold_unless_zero(chan))
+ 			continue;
+ 		l2cap_chan_lock(chan);
+ 
+-		l2cap_chan_del(chan, ECONNRESET);
++		if (chan->ident == cmd->ident &&
++		    test_and_clear_bit(FLAG_ECRED_RECONF_REQ_SENT, &chan->flags)) {
++			if (result) {
++				l2cap_chan_del(chan, ECONNRESET);
++				chan->ops->close(chan);
++			} else {
++				chan->ident = 0;
++			}
++		}
+ 
+ 		l2cap_chan_unlock(chan);
+ 		l2cap_chan_put(chan);
+@@ -5748,25 +5739,33 @@ static inline int l2cap_le_command_rej(struct l2cap_conn *conn,
+ 				       u8 *data)
+ {
+ 	struct l2cap_cmd_rej_unk *rej = (struct l2cap_cmd_rej_unk *) data;
+-	struct l2cap_chan *chan;
++	struct l2cap_chan *chan, *tmp;
+ 
+ 	if (cmd_len < sizeof(*rej))
+ 		return -EPROTO;
+ 
+-	chan = __l2cap_get_chan_by_ident(conn, cmd->ident);
+-	if (!chan)
+-		goto done;
++	list_for_each_entry_safe(chan, tmp, &conn->chan_l, list) {
++		/* Reconfiguration updates ident with only chan->lock held. */
++		if (data_race(READ_ONCE(chan->ident)) != cmd->ident)
++			continue;
+ 
+-	chan = l2cap_chan_hold_unless_zero(chan);
+-	if (!chan)
+-		goto done;
++		if (!l2cap_chan_hold_unless_zero(chan))
++			continue;
+ 
+-	l2cap_chan_lock(chan);
+-	l2cap_chan_del(chan, ECONNREFUSED);
+-	l2cap_chan_unlock(chan);
+-	l2cap_chan_put(chan);
++		l2cap_chan_lock(chan);
++		if (chan->ident == cmd->ident &&
++		    ((chan->state == BT_CONNECT &&
++		      (test_bit(FLAG_LE_CONN_REQ_SENT, &chan->flags) ||
++		       test_bit(FLAG_ECRED_CONN_REQ_SENT, &chan->flags))) ||
++		     test_bit(FLAG_ECRED_RECONF_REQ_SENT, &chan->flags))) {
++			l2cap_chan_del(chan, ECONNREFUSED);
++			chan->ops->close(chan);
++		}
++
++		l2cap_chan_unlock(chan);
++		l2cap_chan_put(chan);
++	}
+ 
+-done:
+ 	return 0;
+ }
+ 
+@@ -7628,6 +7627,7 @@ static void l2cap_ecred_reconfigure(struct l2cap_chan *chan)
+ 	pdu->scid[0] = cpu_to_le16(chan->scid);
+ 
+ 	chan->ident = l2cap_get_ident(conn);
++	set_bit(FLAG_ECRED_RECONF_REQ_SENT, &chan->flags);
+ 
+ 	l2cap_send_cmd(conn, chan->ident, L2CAP_ECRED_RECONF_REQ,
+ 		       struct_size(pdu, scid, 1), pdu);
 -- 
 2.53.0
 
