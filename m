@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387854;
-	b=afOXFM9hvO1YB08eoGNeRZz6yB112e/KNwsO8gZ/qooFlSevX4VzGVml884OxTqrdRV+
-	 Z7NmAV8l2jnFbA5TmcjsNez2u4SJyeNQNo7tLYdifhjl2Sgbsc+p7uHbHq6Z/eMSZYYaI
-	 ugaFKw1qUZsiayZjrX03LvhZ1gcCxCZ3jDvFAmMjPoQAPQ6tZQtUR4sFjqknNFZQgmyzH
-	 fWrLZUGSIe+f54YRYS72Nmg3DkDwMZe66Oxp5kcAJvHYJs073Yyaf1rI04tJA0P0WvRAC
-	 y/hsyIdqDfviQe6AodXrFMTgU+Dn5DDymwIwvlfGYMMdzRdob1SX+gOjj0uJSaclXzg==
+	t=1796387856;
+	b=AdxkYd4+R69hsT9VMZGK5psIGO/FL9FbZbPNHW/Oq5A6Pe9KecVqPxzvK2Ho5msciDEq
+	 KVV0v5fqs2kegGTMi3AToUBUKDL/OQcgdQ0GH/UOp+vBzYnJ87gQmgDdFbp8OWZjVs0AD
+	 6lmYf4OHfxYOcUvpYQAeZzI6dqAYaea5/fRn1qnI2jOkW7L8haUWJqtGHMXtAK4j9Tuvu
+	 m0/q5HYinolhclJknPHL83ygY85k53CdOkhz5tMgiSxYe/p4FyAXfe2ZSJ5jwiLBJBany
+	 yLrcXLT3og927NsMt4HmGgqyxWkD2bzS71doCAQigFZT91AHrLL2so9NY6Ao2+EGptw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387854;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387856;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=WM1XsaZCVpRnszbruGCR2cawDIP2ckTg8crO+ReG8GQ=;
-	b=YwHWfRPMarG4kUDvz6xyV5wusMD7pRcyfGIFFZgwH2HkfQmK67csY8Tzq6hXiZxPnuI6
-	 EFN5NmnG0PyGxs7YBDolhBLdXWIbv/YVijVDxfANrvRLlMahAIBEgXeftWtaSgH3quY0s
-	 gVCVA2qR5GlNek5LxwqnBJrS3KU5M7w4/1Nqt/jDmrAJYpYK6qz0vis/G30afAVOdt8Rp
-	 iwCWLN/HRODOTs4O17B4Fw4Th78VuoBPI1rxIAsrZq8HFcj1dG8SamDz17LgLP/I3d2x9
-	 +YV99rlF/pOI6Px1WgWThBlNeuM/cfLQYqnz3AxprW4Ko6xEK/5OPMpzNi+CP/T7gZw==
+	bh=JCX5vse5xiwzSUOqJyjJCFcLz7pt5ccgyNnfVtNNi20=;
+	b=F63I8/L5ma0h3ljh9srRS1bXM5aUtoTspEMxvZYMuIzj3LOocBossrkGTYy0GUm52rHK
+	 t9ZSn9F2u4LbweqqnIECsE6TmCpzGKV6lZCTwT3YWvD67mFVPG978qe91XzVLx2u6EVM9
+	 EoduKuBi8S4LLQ6MEC8t7Q+rsbVRYcMaLB9U2Xidqz/Em0w/omVX/VfJIsp0Se2gQCQKc
+	 bNwkqXgnJehE15/0QUyoPf4u42JAkWasvdKqc379BmBfqm9B3b77NpzmsUNjk/wBDLIoz
+	 1g6X7geuYrICMEb5kI+oFI0W1G7U8nvxu5yNESLXo2xitwLQ2L36RzZnZHqjd3J4dwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bQ8h6tUi;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mHvHRpat;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EDA6606A32C;
-	Fri,  4 Dec 2026 12:37:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76633606A32C;
+	Fri,  4 Dec 2026 12:37:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bQ8h6tUi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8FE361F000C2;
-	Fri,  4 Dec 2026 12:37:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mHvHRpat
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E022C1F00897;
+	Fri,  4 Dec 2026 12:37:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387854;
-	bh=WM1XsaZCVpRnszbruGCR2cawDIP2ckTg8crO+ReG8GQ=;
+	s=korg; t=1796387856;
+	bh=JCX5vse5xiwzSUOqJyjJCFcLz7pt5ccgyNnfVtNNi20=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bQ8h6tUiBu+fu7szo3Rddf6EBDC0KTpGTetNrLqIUTER0k8ouJZbzKvXDcm0NWuXM
-	 Kq0OI8QV9qX1TXtq2LUszlmJq+ZXUO+Uci7x9M5461+SBL0eLKHn99zquQcsHauUH5
-	 36ubUAlzlIhK7SLT3Ux99al8qWwiDjW4kpHo5NRc=
+	b=mHvHRpatnePb7RnP3c3+NxhXGJUVM+LzljbmZ4MRozqXVTZZh64SufL1mmxbdqPEA
+	 igFY51+/YrBBmEEN/AUddlu0AsA32rkFsNiEtyNf86ERmGUUjTHtxCe1n1WDKU4S/b
+	 Vvv/hpagVMN/UE08g/6vwaTecskfmHUeaNTRBtic=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Xiang Mei <xmei5@asu.edu>,
-	Weiming Shi <bestswngs@gmail.com>,
-	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
+	Abel Vesa <abel.vesa@oss.qualcomm.com>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Bjorn Andersson <andersson@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0385/1059] fs/ntfs3: do not mark frame pages uptodate on read error
-Date: Fri,  4 Dec 2026 18:58:36 +0900
-Message-ID: <20261204100654.274923255@linuxfoundation.org>
+Subject: [PATCH 6.1 0386/1059] clk: qcom: mmcc-msm8960: Configure PLL15 only on APQ8064
+Date: Fri,  4 Dec 2026 18:58:37 +0900
+Message-ID: <20261204100654.301860316@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,61 +69,45 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Weiming Shi <bestswngs@gmail.com>
+From: Abel Vesa <abel.vesa@oss.qualcomm.com>
 
-[ Upstream commit 80218408836fa6fc91a9c26a9c014f81abf9e41f ]
+[ Upstream commit 342db3b6cf7bad2a53ccd5e2d844faf260953d9d ]
 
-ni_read_frame() ends with a loop that marks every page of a compressed
-frame uptodate regardless of whether the read succeeded:
+PLL15 is specific to APQ8064, but the shared probe function configures
+it unconditionally, including on MSM8960. Its configuration registers
+at offsets 0x33c through 0x348 exceed the MSM8960 regmap maximum of
+0x334, so regmap rejects these accesses. The PLL configuration helper
+ignores the errors and probe continues.
 
-	out:
-		for (i = 0; i < pages_per_frame; i++) {
-			pg = pages[i];
-			SetPageUptodate(pg);
-		}
+Only configure PLL15 when the selected descriptor is for APQ8064,
+matching the existing variant check for the GFX3D clock adjustments.
 
-Non-critical frame pages come from __filemap_get_folio(FGP_CREAT) and are
-not zeroed. On an error path that reaches out: before frame_mem is
-written, these pages keep uninitialized page-allocator contents but are
-still marked uptodate. A later read() is then served from the page cache
-and returns that stale kernel memory to user space.
-
-For an unprivileged user mounting a crafted NTFS image this is a
-repeatable kernel memory disclosure.
-
-Mark the pages uptodate only on success; on error leave them !uptodate so
-the read path re-reads them or reports the error.
-
-Fixes: 4342306f0f0d ("fs/ntfs3: Add file operations and implementation")
-Reported-by: Xiang Mei <xmei5@asu.edu>
-Signed-off-by: Weiming Shi <bestswngs@gmail.com>
-Signed-off-by: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
-[ sashal: Only the ni_read_frame() out: loop was changed; the unused-variable removal for pg was not carried over because this tree still uses pg elsewhere in the function. ]
+Fixes: e216ce60a9e0 ("clk: qcom: Add support for APQ8064 multimedia clocks")
+Assisted-by: LLM
+Signed-off-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Link: https://patch.msgid.link/20260916-clk-qcom-mmcc-msm8960-fix-pll15-config-v1-1-11fae0be111d@oss.qualcomm.com
+Signed-off-by: Bjorn Andersson <andersson@kernel.org>
+[ sashal: Replaced the upstream desc == &mmcc_apq8064_desc check with the existing is_8064 variable, because this probe has no desc local. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/ntfs3/frecord.c | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ drivers/clk/qcom/mmcc-msm8960.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/fs/ntfs3/frecord.c b/fs/ntfs3/frecord.c
-index b8b5304be183e..4eab9dda3738e 100644
---- a/fs/ntfs3/frecord.c
-+++ b/fs/ntfs3/frecord.c
-@@ -2830,11 +2830,10 @@ int ni_read_frame(struct ntfs_inode *ni, u64 frame_vbo, struct page **pages,
- out1:
- 	vunmap(frame_mem);
- out:
--	for (i = 0; i < pages_per_frame; i++) {
--		pg = pages[i];
--		if (err)
--			clear_highpage(pg);
--		SetPageUptodate(pg);
-+	if (!err) {
-+		for (i = 0; i < pages_per_frame; i++) {
-+			SetPageUptodate(pages[i]);
-+		}
- 	}
+diff --git a/drivers/clk/qcom/mmcc-msm8960.c b/drivers/clk/qcom/mmcc-msm8960.c
+index 6bf908a51f530..96b5033ed393b 100644
+--- a/drivers/clk/qcom/mmcc-msm8960.c
++++ b/drivers/clk/qcom/mmcc-msm8960.c
+@@ -3126,7 +3126,8 @@ static int mmcc_msm8960_probe(struct platform_device *pdev)
+ 	if (IS_ERR(regmap))
+ 		return PTR_ERR(regmap);
  
- 	return err;
+-	clk_pll_configure_sr(&pll15, regmap, &pll15_config, false);
++	if (is_8064)
++		clk_pll_configure_sr(&pll15, regmap, &pll15_config, false);
+ 
+ 	return qcom_cc_really_probe(pdev, match->data, regmap);
+ }
 -- 
 2.53.0
 
