@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379654;
-	b=pIXlTN7AnZEiCbJBWY+/kYCLlDEM64eKmZP2lXAXwIFEBZKPxDza5FLUz2AlQIKWOKMR
-	 A2tuThRRnqAQSJmNlGa0VkaMhoRHI/fv9Knq97iG7cjEl0hADPt1o9pglJhiuVthcddHz
-	 chjo0gHxJ+pOarZhtv9+cf4bK/Y4WBe2eGMu8TR3S5up13Nu+RmVeK+euiXb8FOy8NJnw
-	 Fee8SETaclJn8U8XVBOsmfR/FHqqFlrOPlJpmWOq1HeczZAH2V1JJvnl2qDH/ruD3titw
-	 awf+iqNS62Y6XEj0OhDR4DGJs5D6gx5qrFHORh0OYm1NpF43t5H1cyNJ8x2zRIsvUdA==
+	t=1796379656;
+	b=nZxIgHJKCiTRIZ9lvnFmThdiSUJRMeG4KOKaUt575lk6Ry2BkxTPIfMmF0tUm8PrRYx9
+	 bxNCxHRodDw++g92REmwrm36/dDuHDxkTA5LxbIvpt2mzSpUcIOz+7ZkAWnkk2QRRxIpv
+	 +Agonk6G2db5gkyeNCa5oOSGURkp9EKQjGFepk1vbitBQ5Hk57PlJZjEKuM7rUx5iM7eF
+	 IQCGpqp0fLUXy+D5RmmQ/QGzdSMloi+CQnIIrKCZ4/uimU2JUg5HhINix/vSxNh2aV6Yf
+	 mOIMT6sy9FBYIGicbdnO9aG5B2v8mKxGppGupHA9YlY59HqwpQnWPDNkv+bQgGeEG8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379654;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379656;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=llg3UyeAT+dB9ehLDCSvu2zUSom7qYaBmt4dDc6gc70=;
-	b=zwKwg4UvK4KjQBMom1WHt2JAQX28mK5jk0LxN5wN7BdnM98aU1EweIDKkraFgTdONf9p
-	 xYyi8qKdpCgoUKmEctcqDYGM6eNSCECYuAJpGHOruH5QE2OpQ24weAp0G1rUlyodSdqUp
-	 ZAb8+a0dgGRixn43ysP4aCuBYXLurvun99GnXxMUzN/LFeRorA4VN4ye8ai8j0FJVjVN9
-	 0jDADrKT2QCSvLhhnxBoUpndPPY70Kjut4T6MRNHt576TEvIHvG5HvK2qvthMDSMWJiCa
-	 Z+FKdZ1SCF3gMPi4ORrhTx7LM+4LH7IrnkQ2vnR/UFRNaMCMUZ0Vqbic3T9s1H7zLqQ==
+	bh=SZa0kyCKOic2e9Ivo/2lBpJ425VB8rtWCJTSJ/uJHJo=;
+	b=CVkfjRwOzwkig5/95LruIPtL1QAJqQuw4nqPZ5lhevt06AUGKVD2k9C3uWSF41tzuMvo
+	 MRTJJ//NLvXTF9A/ZFC+FBnPPTaQDwwEr4qz+N//W2v3Wo6UhOa1FYV4T7iUC6xtc/Z6M
+	 OuV2QP/ApUaIWPOQrNGiudJ5GNIIysTJK+SYxHr3tvE389eLE2ZDrHRjaFbFJySlrmlSk
+	 VkoAchrxhb8yDKYpA1dJdySjNlD1nh1kDZyzL1mrA8el/XARlgB1e2gzvSEewnNNe/Iqw
+	 RR8DxOFMBPtxPSfZuUFImaAyt4AIHNTs0JUGBD1LgJjZogPMpP5mX26m4LEJmC45G0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=C8ECGUaF;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=augFiu3U;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 436A7606A32D;
-	Fri,  4 Dec 2026 10:20:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BE36606A32C;
+	Fri,  4 Dec 2026 10:20:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=C8ECGUaF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B48401F000C2;
-	Fri,  4 Dec 2026 10:20:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=augFiu3U
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 015551F000C2;
+	Fri,  4 Dec 2026 10:20:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379654;
-	bh=llg3UyeAT+dB9ehLDCSvu2zUSom7qYaBmt4dDc6gc70=;
+	s=korg; t=1796379656;
+	bh=SZa0kyCKOic2e9Ivo/2lBpJ425VB8rtWCJTSJ/uJHJo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=C8ECGUaFcjcWWUcGZElXKmAbc/WI5SSt/gQyIuq9v2uUgzOh+b6am+2ETEUdt2V60
-	 pn2xkJ9AnlNqmuQ7WpI4bqFviR+jq3IpXN2qPFc3QWHmtY1VOLU/2t/NKbJmS2Byeb
-	 oxD+Btv2I1/qovWFECW+po1146RngnfwxkuMLDzw=
+	b=augFiu3UUIylvtaVRungdrB0mMQOUVfVLdZZLI431EXuV1GXq1JLz7sJ2LnsYEExk
+	 dOFjwuEWu1T7FEYShmcxulWlDvCulluJzTsENnp7NtOHx+yLt0GXcYWl6YnsRUxCde
+	 7DXOg5z/PEy13Zli0Ii+1+WFtwngTrn1AdJhEjlA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Vadim Fedorenko <vadim.fedorenko@linux.dev>,
-	James Hilliard <james.hilliard1@gmail.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Chris Mason <mason@kernel.org>,
+	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0038/1059] ptp: drain virtual clock sysfs operations before unregistering children
-Date: Fri,  4 Dec 2026 18:52:49 +0900
-Message-ID: <20261204100645.033224982@linuxfoundation.org>
+Subject: [PATCH 6.1 0056/1059] bpf: Move the transport header with the moved headers
+Date: Fri,  4 Dec 2026 18:53:07 +0900
+Message-ID: <20261204100645.530351228@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,82 +68,112 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: James Hilliard <james.hilliard1@gmail.com>
+From: Chris Mason <mason@kernel.org>
 
-[ Upstream commit 0e4a135aebc7686286d87e286499ce55e5bd5aad ]
+[ Upstream commit a9d08fe60fa728ce0e3a99085241e8e790fb14c6 ]
 
-Parent clock removal walks its virtual clocks before removing the
-n_vclocks sysfs attribute. The mutex taken by ptp_vclock_in_use() is
-released before that walk, so a concurrent sysfs deletion can pick the
-same child and unregister and free its ptp_vclock a second time. A
-reference held by the device iterator does not protect that separately
-allocated virtual clock.
+bpf_skb_net_hdr_pop() removes len bytes at offset off.
+bpf_skb_net_hdr_push() does the opposite.
 
-Remove n_vclocks before walking the children. Removing the attribute
-prevents new stores and drains stores already running, without holding
-n_vclocks_mux across a callback that needs that mutex. Skip virtual
-clocks, which do not have this attribute.
+           skb->data       off
+  before   | A             | removed | B            |
+  after              | A             | B            |
+                     skb->data       off
 
-This race was found by code inspection of virtual-clock registration
-failure cleanup and parent removal.
+mac_header and network_header move with A. transport_header moves only when
+it is equal to network_header. inner_transport_header never moves. This is
+correct only for a header in B. In bpf_lwt_seg6_adjust_srh()
+transport_header is in A. bpf_skb_adjust_room() can remove both transport
+headers. With an incorrect header offset, the stack can drop the skb or
+read outside of it.
 
-Fixes: bfcbb76b0f59 ("ptp: unregister virtual clocks when unregistering physical clock.")
-Reviewed-by: Vadim Fedorenko <vadim.fedorenko@linux.dev>
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
-Link: https://patch.msgid.link/20261026-ptp-vclock-sampling-v6-1-e705612541f1@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Also move transport_header with A when it is in A. Set it to offset off
+when it is in the removed bytes. In BPF_ADJ_ROOM_MAC mode it is then equal
+to network_header. Do not unset it, because skb_gso_validate_mac_len() uses
+it without a check. After a removal, set inner_transport_header to off when
+it is not in B and skb->encapsulation is set. A has only outer headers.
+
+Fixes: fe94cc290f53 ("bpf: Add IPv6 Segment Routing helpers")
+Fixes: 868d523535c2 ("bpf: add bpf_skb_adjust_room encap flags")
+Signed-off-by: Chris Mason <mason@kernel.org>
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://patch.msgid.link/20261101190535.1454146-26-alexei.starovoitov@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/ptp/ptp_clock.c   | 5 +++++
- drivers/ptp/ptp_private.h | 1 +
- drivers/ptp/ptp_sysfs.c   | 6 ++++++
- 3 files changed, 12 insertions(+)
+ net/core/filter.c | 37 +++++++++++++++++++++++++++++++------
+ 1 file changed, 31 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/ptp/ptp_clock.c b/drivers/ptp/ptp_clock.c
-index 850ae55596850..f0b08061f395a 100644
---- a/drivers/ptp/ptp_clock.c
-+++ b/drivers/ptp/ptp_clock.c
-@@ -372,6 +372,11 @@ static int unregister_vclock(struct device *dev, void *data)
- 
- int ptp_clock_unregister(struct ptp_clock *ptp)
- {
-+	/*
-+	 * Stop and drain virtual-clock creation and deletion before walking the
-+	 * children. Do not hold n_vclocks_mux while waiting for sysfs callbacks.
-+	 */
-+	ptp_vclock_remove_sysfs(ptp);
- 	if (ptp_vclock_in_use(ptp)) {
- 		device_for_each_child(&ptp->dev, NULL, unregister_vclock);
- 	}
-diff --git a/drivers/ptp/ptp_private.h b/drivers/ptp/ptp_private.h
-index ef6b9ef145efa..7da867424b586 100644
---- a/drivers/ptp/ptp_private.h
-+++ b/drivers/ptp/ptp_private.h
-@@ -153,6 +153,7 @@ extern const struct attribute_group *ptp_groups[];
- 
- int ptp_populate_pin_groups(struct ptp_clock *ptp);
- void ptp_cleanup_pin_groups(struct ptp_clock *ptp);
-+void ptp_vclock_remove_sysfs(struct ptp_clock *ptp);
- 
- struct ptp_vclock *ptp_vclock_register(struct ptp_clock *pclock);
- void ptp_vclock_unregister(struct ptp_vclock *vclock);
-diff --git a/drivers/ptp/ptp_sysfs.c b/drivers/ptp/ptp_sysfs.c
-index 4ff6afb15d913..df43f40482e4b 100644
---- a/drivers/ptp/ptp_sysfs.c
-+++ b/drivers/ptp/ptp_sysfs.c
-@@ -250,6 +250,12 @@ static ssize_t n_vclocks_store(struct device *dev,
+diff --git a/net/core/filter.c b/net/core/filter.c
+index bbf96dfbcb95b..5a7ec964f740b 100644
+--- a/net/core/filter.c
++++ b/net/core/filter.c
+@@ -3320,9 +3320,25 @@ static int bpf_skb_generic_pop(struct sk_buff *skb, u32 off, u32 len)
+ 	return 0;
  }
- static DEVICE_ATTR_RW(n_vclocks);
  
-+void ptp_vclock_remove_sysfs(struct ptp_clock *ptp)
++/*
++ * bpf_skb_net_hdr_push() inserts bytes at @off, bpf_skb_net_hdr_pop() removes
++ * bytes at @off. Both move the bytes in front of @off together with skb->data,
++ * and leave the rest of the packet where it is. Return true if the transport
++ * header is in the part that moves. A transport header that is equal to the
++ * network header stays equal to it.
++ */
++static bool bpf_skb_trans_hdr_moves(const struct sk_buff *skb, u32 off)
 +{
-+	if (!ptp->is_virtual_clock)
-+		device_remove_file(&ptp->dev, &dev_attr_n_vclocks);
++	if (skb->transport_header == skb->network_header)
++		return true;
++
++	return skb_transport_header_was_set(skb) &&
++	       (u32)skb_transport_offset(skb) < off;
 +}
 +
- static ssize_t max_vclocks_show(struct device *dev,
- 				struct device_attribute *attr, char *page)
+ static int bpf_skb_net_hdr_push(struct sk_buff *skb, u32 off, u32 len)
  {
+-	bool trans_same = skb->transport_header == skb->network_header;
++	bool trans_moves = bpf_skb_trans_hdr_moves(skb, off);
+ 	int ret;
+ 
+ 	/* There's no need for __skb_push()/__skb_pull() pair to
+@@ -3333,8 +3349,8 @@ static int bpf_skb_net_hdr_push(struct sk_buff *skb, u32 off, u32 len)
+ 	if (likely(!ret)) {
+ 		skb->mac_header -= len;
+ 		skb->network_header -= len;
+-		if (trans_same)
+-			skb->transport_header = skb->network_header;
++		if (trans_moves)
++			skb->transport_header -= len;
+ 	}
+ 
+ 	return ret;
+@@ -3342,7 +3358,7 @@ static int bpf_skb_net_hdr_push(struct sk_buff *skb, u32 off, u32 len)
+ 
+ static int bpf_skb_net_hdr_pop(struct sk_buff *skb, u32 off, u32 len)
+ {
+-	bool trans_same = skb->transport_header == skb->network_header;
++	bool trans_moves = bpf_skb_trans_hdr_moves(skb, off);
+ 	int ret;
+ 
+ 	/* Same here, __skb_push()/__skb_pull() pair not needed. */
+@@ -3350,8 +3366,17 @@ static int bpf_skb_net_hdr_pop(struct sk_buff *skb, u32 off, u32 len)
+ 	if (likely(!ret)) {
+ 		skb->mac_header += len;
+ 		skb->network_header += len;
+-		if (trans_same)
+-			skb->transport_header = skb->network_header;
++		if (trans_moves) {
++			skb->transport_header += len;
++		} else if (skb_transport_header_was_set(skb) &&
++			   skb_transport_offset(skb) < (int)off) {
++			/* It was in the removed bytes or before skb->data. */
++			skb_set_transport_header(skb, off);
++		}
++		/* Do not leave the inner transport header in front of @off. */
++		if (skb->encapsulation &&
++		    skb_inner_transport_offset(skb) < (int)off)
++			skb_set_inner_transport_header(skb, off);
+ 	}
+ 
+ 	return ret;
 -- 
 2.53.0
 
