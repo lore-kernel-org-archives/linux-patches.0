@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382079;
-	b=bvhKL94ObXOGv/SRUCFWb9VyHAwiJ6ugEGZ+gCVgfqLNW+oSyyHAo5ATGGJwW9jtKC8H
-	 bkCAKl7wVos3nAyNzvvgnuqNKo6yCId/Mbi6YgiDeV7lLyDKeiGBvcdhbPWGb5HzbD8Kb
-	 BpouQ7jM0znEq++PqhgH++S/rzloknndhgsM+J7hy45GYmzHAzXrE1uVmgEqR7inUIzlp
-	 WqKhsw/2up4zfRQxcKLATX9AWpdWQFMAzPOUsrGIVhRUROoLgwjuOeAoe7Ikvw4EqKRzT
-	 yBp+rywLxocsu3bcRBrzctxL/TLhUctMxYju5GvozG2NdGDsNgCefnln06vloOvDN+Q==
+	t=1796382081;
+	b=VNvDpLORtp/Z8SYMOwWa2WuToDMGCvNQfwN3IhRmf59N3JDgrd1t0bTKDcVQBRn7j8bD
+	 Jolg1g5jfmHpP0Jgzu1bdS9fFudX2TgQ+lec6SUDPeow5x0i9dtC+rPUwTSaebRNSc+5y
+	 RKdjlUfUJa8I5XjFhGgDVL0msN+ONvu/MLDf37YA2u0GuRqBlK00yrgJRzAhuefja7Mkq
+	 stlLpoF662QeOd5uMxPj9CeQMd5otUYLXzFon+nOAa3QhiE1ig5rSZvygWwX+WTvVE7Jd
+	 no6S/omioQdtzqc6sByaZBuuOGLdRBqn+xe7vLcjaW6CfXsuu/Y69M3RBfg5sm41rQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382079;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382081;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=xZEk4okhAdRKwFb8hy0UaKaVKlUXqeflYLgTfbGOfk8=;
-	b=1PylKEQz7AO1Siyo5JjK4uWTrz4UtnEdeqGcRLYy4EAQlUMa8XDqNq+7v+Owa5ZhvOY8
-	 s6G2dLo4l4U9FOYPcbDrg0JBcxtSYX2/Xmes6rkF3l5s0YrWddDZJQet6Zmm3NOQEAkS4
-	 WdaDuFWx2DmeHxK//jXX10KenRpcB6N8PdFwNldeqN+3zu3FL7vrAsdi/fNOqzObDwD8g
-	 XZrhSIT/+DauWrvpJyz02U4+Hr6s/IYXKJnpKhwOIlH3xz+xsJY9OCQ/AINe6CuMi3Ksq
-	 IkFFCSEZPCxbXdXG1GUrs6i4nERmLIO0R6IOoURe1CdrsNMEhRBtmJITp5K5i6ZmLHQ==
+	bh=F4r20cDv5HTy3jcNW6Nv1pj2I1pMR+lFnDFi9glAayc=;
+	b=p78YUlN0DEdIVRP4hEumYDgF69pWkwcNzojTCizvpRCUWgtnzkxezU47BPEDDurl4+Fg
+	 YHuHWS3E5BOtePl8OHpKk5hlBsK32BDbemiyYlb+4UOL1wXrHhBe697U4cklvPXOA+atu
+	 qlXUi5uNIKS4TC4Varc062WwUn0hWK3D1K9ZRb5Ki91qDYmVfWl7+tL5BV2sfXFck9k1w
+	 RtCiOOtU5bUIDQEdLNhk0faPNNec+rl6+f9TBRol/DIkK88ajrndgcRXSZKq6CrqjkFN/
+	 5Y9xK0rl3tbkj+jOwHrjSkzIiErmo6ScbSU1huN3j6Zo3hqH4azbdyPt2Fv3Ar/aA4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KV+0hyLo;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Jy/mpu24";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E0E3606A333;
-	Fri,  4 Dec 2026 11:01:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E5FD606A333;
+	Fri,  4 Dec 2026 11:01:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KV+0hyLo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A37D01F000CE;
-	Fri,  4 Dec 2026 11:01:18 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Jy/mpu24
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E75091F00934;
+	Fri,  4 Dec 2026 11:01:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382079;
-	bh=xZEk4okhAdRKwFb8hy0UaKaVKlUXqeflYLgTfbGOfk8=;
+	s=korg; t=1796382081;
+	bh=F4r20cDv5HTy3jcNW6Nv1pj2I1pMR+lFnDFi9glAayc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KV+0hyLotUdEmNvwBlFRdB5T8KI3f7Vxo5qJ9NzZh0EhIgwgV14ahEV71aXg1MoFA
-	 7cCytF9wOhjPkYyDBctxZmQ/HQ+jfmzXbjBV0njShYCK9hkQuOCYFjNUbZq6kFfVtG
-	 wqfAKM/KstBRpW1pyxilqVvIyummEZtJYys4NoJw=
+	b=Jy/mpu24WMUCr6EP41CWpiRZGq3ZwyNkEH4cgtu7sudzFqMbeF8ZGe6RCdwCGR7TK
+	 IEWljfOYaTJcmHYsZb+tmYPRFbUn8z5hrNFMRluLQS2+KivhRxK5OkROuUDNAiPKhb
+	 rkAGKI+S9JdweukPNgWltIUekfwOWp9SX1EuqlcY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Kuniyuki Iwashima <kuniyu@google.com>,
 	Eric Dumazet <edumazet@kernel.org>,
-	Hangbin Liu <liuhangbin@kylinos.cn>,
-	Ido Schimmel <idosch@nvidia.com>,
 	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 299/703] ipv6: mcast: do not pass uninitialized bytes to dev_mc_add()
-Date: Fri,  4 Dec 2026 19:03:18 +0900
-Message-ID: <20261204100635.734608872@linuxfoundation.org>
+Subject: [PATCH 6.18 300/703] tcp: Dont clear saddr before ->put_port().
+Date: Fri,  4 Dec 2026 19:03:19 +0900
+Message-ID: <20261204100635.760509817@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -71,71 +69,124 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Eric Dumazet <edumazet@kernel.org>
+From: Kuniyuki Iwashima <kuniyu@google.com>
 
-[ Upstream commit 58f419bfa4c3a6797246a7c4e53a535ee34372ae ]
+[ Upstream commit 1ab3fb564f20b78615a6d88b8c90da292f29e227 ]
 
-igmp6_group_added() and igmp6_group_dropped() build a link-layer
-multicast address in an on-stack buffer with ndisc_mc_map(), which
-fills a number of bytes depending on dev->type.
+When CGROUP_INET4_POST_BIND or CGROUP_INET6_POST_BIND prog fails,
+__inet_bind() / __inet6_bind() calls sk->sk_prot->put_port().
 
-dev_mc_add() and dev_mc_del() then use dev->addr_len bytes of it.
+For TCP, __inet_put_port() calls inet_bhashfn_portaddr() to get
+the corresponding bhash2 bucket.
 
-Since IPv6 multicast joins and leaves no longer hold RTNL, dev->type
-and dev->addr_len can change between the two steps, for instance with
-TUNSETLINK, or when bonding or team change their type.
+inet_bhashfn_portaddr() requires saddr, but it is cleared before
+__inet_put_port(), leading to bhash2 lock mismatch.
 
-If addr_len grows (eg ARPHRD_ETHER -> ARPHRD_IP6GRE), dev_mc_add()
-copies uninitialized stack bytes into a netdev_hw_addr, which can
-later be dumped to user space by /proc/net/dev_mcast and
-RTM_GETMULTICAST.
+This triggers list corruption or use-after-free by a conccurent
+thread touching the same bhash2 bucket, e.g. tcp_diag_dump()
+with TCPF_BOUND_INACTIVE. [0]
 
-Zero the buffers.
+Let's clear saddr after calling sk->sk_prot->put_port().
 
-Found by Sashiko AI review of a tun patch, by code inspection only.
-Kernels built with CONFIG_INIT_STACK_ALL_ZERO=y are not affected.
+[0]:
+BUG: KASAN: slab-use-after-free in tcp_diag_dump (net/ipv4/tcp_diag.c:415)
+Read of size 8 at addr ffff88810ae0e7a0 by task a/1007
 
-Fixes: 1767bb2d47b7 ("ipv6: mcast: Don't hold RTNL for IPV6_ADD_MEMBERSHIP and MCAST_JOIN_GROUP.")
-Link: https://lore.kernel.org/netdev/179512665919.3136.5931555157250030152@kernel.org/
-Cc: Kuniyuki Iwashima <kuniyu@google.com>
-Signed-off-by: Eric Dumazet <edumazet@kernel.org>
-Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
-Reviewed-by: Ido Schimmel <idosch@nvidia.com>
-Link: https://patch.msgid.link/20261123124458.205233-1-edumazet@kernel.org
+CPU: 10 UID: 0 PID: 1007 Comm: a Not tainted 7.4.0-rc3-00456-gd5b89d55a322 #295 PREEMPT(lazy)
+Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.17.0-debian-1.17.0-1 04/01/2014
+Call Trace:
+ <TASK>
+ dump_stack_lvl (lib/dump_stack.c:120)
+ print_address_description (mm/kasan/report.c:378)
+ print_report (mm/kasan/report.c:482)
+ kasan_report (mm/kasan/report.c:595)
+ sock_recvmsg (net/socket.c:1154)
+ __sys_recvfrom (net/socket.c:2333)
+ __x64_sys_recvfrom (net/socket.c:2348 net/socket.c:2344 net/socket.c:2344)
+ do_syscall_64 (arch/x86/entry/syscall_64.c:61 arch/x86/entry/syscall_64.c:89)
+ entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
+RIP: 0033:0x7f2f268f8e92
+Code: 08 0f 85 91 41 ff ff 49 89 fb 48 89 f0 48 89 d7 48 89 ce 4c 89 c2 4d 89 ca 4c 8b 44 24 08 4c 8b 4c 24 10 4c 89 5c 24 08 0f 05 <c3> 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 00 f3 0f 1e fa 55 bf 01 00
+RSP: 002b:00007f2f26874d28 EFLAGS: 00000246 ORIG_RAX: 000000000000002d
+RAX: ffffffffffffffda RBX: 00007f2f26879ce4 RCX: 00007f2f268f8e92
+RDX: 0000000000004000 RSI: 00007f2f26874db0 RDI: 00000000000007d7
+RBP: 00007f2f26874d50 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000021
+R13: 00007ffcbb216e70 R14: 0000000000000000 R15: 00007ffcbb216f77
+ </TASK>
+
+Allocated by task 1009:
+ kasan_save_track (mm/kasan/common.c:57 mm/kasan/common.c:79)
+ __kasan_slab_alloc (mm/kasan/common.c:354 mm/kasan/common.c:380)
+ kmem_cache_alloc_noprof (./include/linux/kasan.h:257 mm/slub.c:4720 mm/slub.c:5033 mm/slub.c:5047)
+ inet_bind2_bucket_create (net/ipv4/inet_hashtables.c:162)
+ inet_csk_get_port (net/ipv4/inet_connection_sock.c:573)
+ __inet_bind (net/ipv4/af_inet.c:544)
+ inet_bind_sk (net/ipv4/af_inet.c:470)
+ __sys_bind (net/socket.c:1947 net/socket.c:1978)
+ __x64_sys_bind (net/socket.c:1983 net/socket.c:1981 net/socket.c:1981)
+ do_syscall_64 (arch/x86/entry/syscall_64.c:61 arch/x86/entry/syscall_64.c:89)
+ entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
+
+Freed by task 1009:
+ kasan_save_track (mm/kasan/common.c:57 mm/kasan/common.c:79)
+ kasan_save_free_info (mm/kasan/generic.c:599)
+ __kasan_slab_free (mm/kasan/common.c:267 mm/kasan/common.c:299)
+ kmem_cache_free (./include/linux/kasan.h:239 mm/slub.c:2780 mm/slub.c:6637 mm/slub.c:6764)
+ inet_put_port (net/ipv4/inet_hashtables.c:178)
+ __inet_bind (net/ipv4/af_inet.c:554)
+ inet_bind_sk (net/ipv4/af_inet.c:470)
+ __sys_bind (net/socket.c:1947 net/socket.c:1978)
+ __x64_sys_bind (net/socket.c:1983 net/socket.c:1981 net/socket.c:1981)
+ do_syscall_64 (arch/x86/entry/syscall_64.c:61 arch/x86/entry/syscall_64.c:89)
+ entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
+
+The buggy address belongs to the object at ffff88810ae0e780
+ which belongs to the cache tcp_bind2_bucket of size 80
+
+Fixes: 28044fc1d495 ("net: Add a bhash2 table hashed by port and address")
+Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
+Reviewed-by: Eric Dumazet <edumazet@kernel.org>
+Link: https://patch.msgid.link/20261121203537.341320-1-kuniyu@google.com
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv6/mcast.c | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ net/ipv4/af_inet.c  | 2 +-
+ net/ipv6/af_inet6.c | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/net/ipv6/mcast.c b/net/ipv6/mcast.c
-index f37357f24a88f..1645d12eb9ac5 100644
---- a/net/ipv6/mcast.c
-+++ b/net/ipv6/mcast.c
-@@ -684,7 +684,10 @@ bool inet6_mc_check(const struct sock *sk, const struct in6_addr *mc_addr,
- static void igmp6_group_added(struct ifmcaddr6 *mc)
- {
- 	struct net_device *dev = mc->idev->dev;
--	char buf[MAX_ADDR_LEN];
-+	/* RTNL might not be held: dev->type and dev->addr_len can change.
-+	 * Make sure dev_mc_{add|del}() do not use uninitialized bytes.
-+	 */
-+	char buf[MAX_ADDR_LEN] = {};
- 
- 	mc_assert_locked(mc->idev);
- 
-@@ -720,7 +723,10 @@ static void igmp6_group_added(struct ifmcaddr6 *mc)
- static void igmp6_group_dropped(struct ifmcaddr6 *mc)
- {
- 	struct net_device *dev = mc->idev->dev;
--	char buf[MAX_ADDR_LEN];
-+	/* RTNL might not be held: dev->type and dev->addr_len can change.
-+	 * Make sure dev_mc_{add|del}() do not use uninitialized bytes.
-+	 */
-+	char buf[MAX_ADDR_LEN] = {};
- 
- 	mc_assert_locked(mc->idev);
- 
+diff --git a/net/ipv4/af_inet.c b/net/ipv4/af_inet.c
+index a581289384795..4f7bee102af34 100644
+--- a/net/ipv4/af_inet.c
++++ b/net/ipv4/af_inet.c
+@@ -543,9 +543,9 @@ int __inet_bind(struct sock *sk, struct sockaddr *uaddr, int addr_len,
+ 		if (!(flags & BIND_FROM_BPF)) {
+ 			err = BPF_CGROUP_RUN_PROG_INET4_POST_BIND(sk);
+ 			if (err) {
+-				inet->inet_saddr = inet->inet_rcv_saddr = 0;
+ 				if (sk->sk_prot->put_port)
+ 					sk->sk_prot->put_port(sk);
++				inet->inet_saddr = inet->inet_rcv_saddr = 0;
+ 				goto out_release_sock;
+ 			}
+ 		}
+diff --git a/net/ipv6/af_inet6.c b/net/ipv6/af_inet6.c
+index 6301428bb6c16..4eedc429339b1 100644
+--- a/net/ipv6/af_inet6.c
++++ b/net/ipv6/af_inet6.c
+@@ -413,10 +413,10 @@ static int __inet6_bind(struct sock *sk, struct sockaddr *uaddr, int addr_len,
+ 		if (!(flags & BIND_FROM_BPF)) {
+ 			err = BPF_CGROUP_RUN_PROG_INET6_POST_BIND(sk);
+ 			if (err) {
+-				sk->sk_ipv6only = saved_ipv6only;
+-				inet_reset_saddr(sk);
+ 				if (sk->sk_prot->put_port)
+ 					sk->sk_prot->put_port(sk);
++				sk->sk_ipv6only = saved_ipv6only;
++				inet_reset_saddr(sk);
+ 				goto out;
+ 			}
+ 		}
 -- 
 2.53.0
 
