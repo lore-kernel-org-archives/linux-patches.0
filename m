@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382483;
-	b=E9pOMESJUWZdXbG9uN6ImQH5PgvBwtNq3KhaJ/z8D+M6wD2e8ZmAZiKbbY2bRWt8hsi7
-	 fESDBlf/G7YGMkryJuC6R0jduwMBtkQLgVMQ+wgAmCqAv2dN2X6oE2uswmT6tgo+VovRL
-	 QikLLf4rH8c0SqySu6FxkW7JR+tl+eSMktOotKBHZ6AUxA0Aqe1rEogtDrHBC6WGGea3q
-	 ux2mUnXoBUj8UGc/gjpYGdC85bFrnP25N1tk/cC63PLI6WATsGtX0BAmwNWL8xfNPczO3
-	 ae9AmpvcRuwTja/oAXrZxiFRM1liEuIw5GUKOwf1QoD5Mk7EGVc4YnAlWeI59fxkfkA==
+	t=1796382486;
+	b=ga+96NHFPpqCOLVz1twA0omHY50NGTvnBHNM5Q1/7DSJqCvE5v5D+dMisXUFgGLQLDjS
+	 z6iHkQBavdWGFquEDL/H2yv/N2PRWhmhbX3XWxtBgEg03AbP3o5rN5usUc8FcrlGcaMrJ
+	 T1n+Lt6kSrUObHQ8JhpZRZdhaLyUz1e9CTqq7k4SHSwkvnEX60UPQHjD0ebT+WSoleBtX
+	 pLzCzCio9uINSHCgJU6JeVVZL7AZrHKXmIbmLHCZImGtImxEbONMGeYIdqiq8H3VjugHh
+	 xesMnZkQH1mU5npz0JuaN+T1vOutvxOoGgGswsyHBiB549VTNgkWsLiUkf7NUUjy68g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382483;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382486;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=pBDnMXeJAWCIXhyaY1LBjTGuv1FwBc1dJR+CNMUn2VQ=;
-	b=KN4UxR5HK/WymREz6FlIT0rS116rQ/CwaYqSrBSlgCzrQaD8WVXEOV7pZLfwztNxcF3j
-	 ozYDTR4rA6i/VpBx8yQS624iQA4+2yyoHEGK2UHb07z0GAa0wSXxh1LpbX7s51DgOltNV
-	 8xGXCAXgSvnXAb31bAU/xOO4/Ep8+OBvheisC5+OqreWHH/KdwMgT06X4DtzdKezYsc4J
-	 bmNFHsu99WgDB2l8/qJvlcWS4ToC8H9o2+lAu92ebFYpsdZK6sHW+kclICgx7vgstSlxQ
-	 z8vL22y3k1hJtPE/0fFg5r+odBVH1TMJh3OwyJAVgDVElWt4NNv38F7gdgZlqCA43wA==
+	bh=aCHbSxcRnqjZWEkwH5zhcL5CEIbKdeD0i0e4+IEQksU=;
+	b=bbKloXLKQZ36TEreRwwQeVyV3esCm7hXGbkA9i81aGAbmWpm0dOhz3TvNHdyDWHWCZn0
+	 QBcFThcfpgVAqlKa6zv9DXAhCmcQAb4VxJcxCFj8+e5lP1iO6iNaEuS1DPyy+kPhhJh4w
+	 OOM+PWM5tn5BViOgaKhStwI/eqeyg+Z1Us5TX86FtbwndQtk5Vw9Z+lXd9narxMZU+YqY
+	 RNvZKQ3K7B7BvTZ5kfIzUbFsnPUu26ya4PU0Z4wFaeHF7mFdKSleU0EU9fod2UCuM2MAZ
+	 G4FkJxpGVZdj1JgVjwCd5aNJIJ0hJb9gjWLYX0Pna3WZ4+F/DFXKvB3X14CQbKnjwxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="H/dNDNpW";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mRttcW1i;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9B0C606A336;
-	Fri,  4 Dec 2026 11:08:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AF3F606A32D;
+	Fri,  4 Dec 2026 11:08:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H/dNDNpW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55D2F1F000C2;
-	Fri,  4 Dec 2026 11:08:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mRttcW1i
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A38581F000CE;
+	Fri,  4 Dec 2026 11:08:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382483;
-	bh=pBDnMXeJAWCIXhyaY1LBjTGuv1FwBc1dJR+CNMUn2VQ=;
+	s=korg; t=1796382486;
+	bh=aCHbSxcRnqjZWEkwH5zhcL5CEIbKdeD0i0e4+IEQksU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=H/dNDNpWK3AYfEWmcRFDjmJv5E71RRttJQfPjx1o5tNFDSjCRbykiAyXNwcu2vbwU
-	 29+0XlEvD+aFC+KtDgK4OBfM9ZumrwZBW2eh+66ku/8A2CmrZaYyhtJ/XnYlwqXHwm
-	 9t3f50rkHJzPm4C4Z2B/Mv0hpKsD42zkkMaibhgM=
+	b=mRttcW1iNiCFVbXTPRj5GBdYyXelH2gr0icwfRb4KBmRuO5N14CQPKqLIXS0IsesC
+	 sl9IdHMEp3bo0BmFcdCOywkT7bLLsyaAl0OFp+kw+6HASW+yd/kZrPen3YcdY80/mP
+	 NqGkNl9TuB2o5EUhQYSoh5NMpULJb2JWNK/qreyw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Julian Anastasov <ja@ssi.bg>,
-	Axel Mierczuk <axel.mierczuk@1password.com>,
-	Pablo Neira Ayuso <pablo@netfilter.org>
-Subject: [PATCH 6.18 474/703] ipvs: validate cport in received sync records
-Date: Fri,  4 Dec 2026 19:06:13 +0900
-Message-ID: <20261204100640.400808482@linuxfoundation.org>
+	Timothy Pearson <tpearson@raptorengineering.com>,
+	Gautam Menghani <gautam@linux.ibm.com>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>
+Subject: [PATCH 6.18 475/703] KVM: PPC: Book3S HV: Avoid spurious interrupts caused by LPCR_MER bit
+Date: Fri,  4 Dec 2026 19:06:14 +0900
+Message-ID: <20261204100640.425799069@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -68,64 +69,56 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Axel Mierczuk <axel.mierczuk@1password.com>
+From: Gautam Menghani <gautam@linux.ibm.com>
 
-commit 1d1e8bc81f790a48cd643b1b1762de43334d4f14 upstream.
+commit 9751c361cb234f000261879b1b5015bf08f6a428 upstream.
 
-Local templates have cport 0 and IP_VS_CONN_F_NO_CPORT clear, so
-ip_vs_conn_in_get() cannot match them. A template received over the
-unauthenticated sync protocol with a nonzero cport can reach the
-protocol state machine. Before template state validation, this
-could cause out-of-bounds reads, crashes and kernel data leaks.
+A huge number of spurious interrupts can be seen immediately after a KVM
+on PowerNV guest boots up in XIVE mode.
 
-Ordinary records with cport 0 and IP_VS_CONN_F_NO_CPORT clear, or
-with a nonzero cport and IP_VS_CONN_F_NO_CPORT set, create connections
-that incoming lookups cannot match. The latter also keeps the
-cport-zero fallback in ip_vs_conn_in_get() enabled.
+$ cat /proc/interrupts  | grep SPU
+SPU:     223705     192439     273526     147623   Spurious interrupts
 
-Reject all three cases. Continue accepting ordinary connections with
-cport 0 and IP_VS_CONN_F_NO_CPORT. The companion commit f96e91748f63
-("ipvs: filter some flags received in the backup server") rejects
-template records carrying IP_VS_CONN_F_NO_CPORT.
+This bug was introduced by commit ecd10702baae5 ("KVM: PPC: Book3S HV:
+Handle pending exceptions on guest entry with MSR_EE"). The root cause
+is that once LPCR_MER bit is set, it is supposed to be reset by
+software. But when a vCPU starts running with LPCR_MER set, the vCPU does
+not exit back to the host until the decrementer expires or there is an
+hcall, etc. This is because KVM on PowerNV guests have support for
+native XIVE, so they are not dependent on host for interrupt emulation.
+Due to this behaviour, a huge number of spurious interrupts are seen
+since LPCR_MER continues to be set and LPCR_MER cannot be reset until the
+vCPU exits to the host.
 
-Fixes: 87375ab47cd0 ("[IPVS]: ip_vs_ftp breaks connections using persistence")
-Cc: stable@vger.kernel.org
-Suggested-by: Julian Anastasov <ja@ssi.bg>
-Signed-off-by: Axel Mierczuk <axel.mierczuk@1password.com>
-Acked-by: Julian Anastasov <ja@ssi.bg>
-Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Fix this behaviour by not using the LPCR_MER bit whenever native XIVE is
+available (currently in case of KVM on PowerNV only), as the XIVE hardware
+can present interrupts to the KVM guest vCPU directly. So the LPCR_MER
+functionality is not required. This reduces the number of spurious
+interrupts drastically.
+
+Fixes: ecd10702baae5 ("KVM: PPC: Book3S HV: Handle pending exceptions on guest entry with MSR_EE")
+Cc: stable@vger.kernel.org # 6.8+
+Reported-by: Timothy Pearson <tpearson@raptorengineering.com>
+Closes: https://lore.kernel.org/linuxppc-dev/582904882.11159.1786719390349.JavaMail.zimbra@raptorengineeringinc.com
+Signed-off-by: Gautam Menghani <gautam@linux.ibm.com>
+Reviewed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+Signed-off-by: Madhavan Srinivasan <maddy@linux.ibm.com>
+Link: https://patch.msgid.link/20261102091700.253381-1-gautam@linux.ibm.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/netfilter/ipvs/ip_vs_sync.c |   19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+ arch/powerpc/kvm/book3s_hv.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/net/netfilter/ipvs/ip_vs_sync.c
-+++ b/net/netfilter/ipvs/ip_vs_sync.c
-@@ -871,6 +871,25 @@ static void ip_vs_proc_conn(struct netns
- 	struct ip_vs_dest *dest;
- 	struct ip_vs_conn *cp;
- 
-+	/* Templates require cport 0. Ordinary connections require
-+	 * NO_CPORT exactly when cport is 0.
-+	 */
-+	if (flags & IP_VS_CONN_F_TEMPLATE) {
-+		if (param->cport) {
-+			IP_VS_DBG(2, "BACKUP, template with cport dropped\n");
-+			kfree(param->pe_data);
-+			return;
-+		}
-+	} else if (!param->cport && !(flags & IP_VS_CONN_F_NO_CPORT)) {
-+		IP_VS_DBG(2, "BACKUP, conn without cport dropped\n");
-+		kfree(param->pe_data);
-+		return;
-+	} else if (param->cport && (flags & IP_VS_CONN_F_NO_CPORT)) {
-+		IP_VS_DBG(2, "BACKUP, conn with cport and NO_CPORT dropped\n");
-+		kfree(param->pe_data);
-+		return;
-+	}
-+
- 	if (!(flags & IP_VS_CONN_F_TEMPLATE)) {
- 		cp = ip_vs_conn_in_get(param);
- 		if (cp && ((cp->dport != dport) ||
+--- a/arch/powerpc/kvm/book3s_hv.c
++++ b/arch/powerpc/kvm/book3s_hv.c
+@@ -4967,7 +4967,7 @@ int kvmhv_run_single_vcpu(struct kvm_vcp
+ 			if (!kvmhv_on_pseries() && (__kvmppc_get_msr_hv(vcpu) & MSR_EE))
+ 				kvmppc_inject_interrupt_hv(vcpu,
+ 							   BOOK3S_INTERRUPT_EXTERNAL, 0);
+-			else
++			else if (!kvmppc_xive_enabled(vcpu))
+ 				lpcr |= LPCR_MER;
+ 		} else {
+ 			/*
 
 
