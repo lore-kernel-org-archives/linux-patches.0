@@ -1,59 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387878;
-	b=4qKck12c08wwZIbODUjK1KylXp+03MXpooNY607vMChGxmpmT0wEDM+WRrtNuqQH+OzN
-	 F9KagTbXOWh4mazcAQYg2iqAu65wxZcSpKMGeRd+eh+Ngzdqv8DSD445NecBvEIRz3z+b
-	 G0vEBf7Y3D0O6niHz538QClWbQDJETVLflFY2Fagb9JV0SlGFlpQyMxVt4ACQnyU1Ar61
-	 lKFB8SBM0tKEIJ8q2nZJuYSFo3CV16sJe6L/1egEuGdEwYhLV2Vo0jqivgKas3wLIG8EV
-	 1GN6JGNofBz+zi3kc4OUbqDAN08nnXrNT7loap5X7E1b3/MpuN3qke8Nhc13dNtsjaA==
+	t=1796387880;
+	b=oX1fT2TCGqPshjfIMEVtuE68F4faKJbZyTf4j55e520uYgB2dnRHOImi9ACX++mmSeXu
+	 fg8sAvitMoTCiOraGPFJAjBLQ0DOAK8HamUSvi7GeZi1QGfQWVfHaHxybm6itzVuMq9jj
+	 rMorieHm7Y6pBjVzINrH01Yy9+iUg5FvFXhi+NaUn6fD3z8jIR/CHQ/idVjRnWZVd1UQ8
+	 4R3mmlvabV+PQweUyJ7CGclR5wye5VzNeIg/8CUoE1+hiG3pAMNCeHxaXGKOCYb8d2vuO
+	 tDUGU9PR0A/eoGqrQW7cCFdCm/ofPSGfojQKJA/uv1pZwbz/4EXsNbUC41/isDJ/PQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387878;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387880;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=vRGHKM2yZHSlvW4hSGHTNpuehUQSqMoNpqSRWmPfCq4=;
-	b=22Tlz4sG8m1IRdaqDGpNluGwDJEBLh6qwSi0cLX7+LHBoNtskTMVDOmPFDTDl/yAK9oB
-	 ouOxfttbsxi7CzC4Ztzh9Xa9bi2ft61aPmXZkWg/ml02b1joQMzYYlxn6iWF03AkPkema
-	 uX692V6lvnmPymIYw8bP82O9oj6JUoltjF5+vzVL65QkwI7qh6O/mPHrmqpfkw0eCdEga
-	 7F5gzDZZfVY2aXdwRw3yDTxbJPdUTTeStoualsImOnmoP9DZSRexb4vnGLcsqmQD4S9r5
-	 xXwws9IZdegVsh2l2hATvm+8qwG4Zo4y6f4BlQldPmTva8MhV1uADz/+n1j3bEoOM3A==
+	bh=1zrJCq9B+HWzInYMkLiUKWYc9Z+iiO5Fl9OR0yw9jck=;
+	b=rrDanQiE75ifzgoW6h6Gq0XpAh8pVgRc17ejiOt0u8x7dXlNbLFSL6DKEboTaE7Ef8+p
+	 dA+XEqATCqblNLwcyUc2pDKr0XyTCN5OLWzeEs/8Cp51vXj0gNPDv+XoFa5c6zhLEtBf1
+	 kxFP6PVliQmA3WAkNxG2AVrnvMKsdCd05g2xL050FzB3+/+/xHLKehtCw/3Kh0ajVc3fG
+	 s5IAtma9WgN5d7AD3TS9dKmvaxCiANBsDZJzTE9bKBA/HAzqzO5Kw9UKh+X0s2J1Wuvgn
+	 ciXjuQcWHEegFt5tVr0gjdFfhSLOlIewfn12Vm4vQVlLo3EuwJIMyzgxMiuGOOXIDtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bUosszrh;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eDejcHn6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 342DB606A322;
-	Fri,  4 Dec 2026 12:37:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B62E6606A322;
+	Fri,  4 Dec 2026 12:38:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bUosszrh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 322821F000CE;
-	Fri,  4 Dec 2026 12:37:57 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eDejcHn6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D8871F000CE;
+	Fri,  4 Dec 2026 12:37:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387877;
-	bh=vRGHKM2yZHSlvW4hSGHTNpuehUQSqMoNpqSRWmPfCq4=;
+	s=korg; t=1796387879;
+	bh=1zrJCq9B+HWzInYMkLiUKWYc9Z+iiO5Fl9OR0yw9jck=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bUosszrhzfxh0EGpW5i0g+8Dc5ATE9StcopbIjBGoviHhwX79lb8lTsGKUjsRwL5p
-	 atkLbQFx3Q+yiugOVX2p/l0swCFY3Ojix2yW4TycgcyHGw9EzypxS8J/Gj/z078q2G
-	 riRfC2qjNr7NJodPl/MbPYdYYt0yss2f/jRqEbEQ=
+	b=eDejcHn6M1ihAnhEmWi7Ea8V7+F+dJUvhyRGcD0GAzE8Ekoa/OjBLCFesF2IygrEv
+	 0/W1h5AO6v90KzH+Hormj3BnURGdU3WlqUCuPyYIzlIkVMP7YsXaWPxKKiGXFT/TSL
+	 3Jh8EzcJ9eGSnG7kma1tBGouSH2pcVXVXGPFlUb8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	David Howells <dhowells@redhat.com>,
-	Marc Dionne <marc.dionne@auristor.com>,
-	Jeffrey Altman <jaltman@auristor.com>,
-	Eric Dumazet <edumazet@google.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	linux-afs@lists.infradead.org,
+	Pengpeng Hou <hppiscas@163.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Radu Rendec <radu@rendec.net>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0394/1059] rxrpc: Fix sendmsg length
-Date: Fri,  4 Dec 2026 18:58:45 +0900
-Message-ID: <20261204100654.518450382@linuxfoundation.org>
+Subject: [PATCH 6.1 0395/1059] irqchip/mst-intc: Validate the DT interrupt range
+Date: Fri,  4 Dec 2026 18:58:46 +0900
+Message-ID: <20261204100654.544471396@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -75,116 +69,47 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: David Howells <dhowells@redhat.com>
+From: Pengpeng Hou <hppiscas@163.com>
 
-[ Upstream commit ef369cacbd524931199078427ae152c63a826189 ]
+[ Upstream commit 16f25d326e5d3b9fd51bc5e3916ecbffbca63e7b ]
 
-rxrpc_send_data() is given two data lengths (len and msg->msg_iter.count)
-and is inconsistent about how it uses them.  Fix this by using len in
-preference to msg->msg_iter.count.  Also limit the amount copied to either
-len or msg->msg_iter.count, whichever is smaller.
+The driver takes an inclusive interrupt range from the device tree
+without checking its endpoints. A reversed range wraps the unsigned
+count calculation, and a range larger than MST_INTC_MAX_IRQS exceeds the
+controller capacity used by the driver.
 
-Note that, currently, all the callers have len and msg->msg_iter.count the
-same and so the problem won't occur.  This is a prerequisite for another
-patch that fixes the handling of encryption errors.
+Reject these ranges before calculating nr_irqs or creating the domain.
+Check the difference after ordering the endpoints so the validation
+itself cannot wrap.
 
-Fixes: 382d7974de31 ("RxRPC: Use iov_iter_count() in rxrpc_send_data() instead of the len argument")
-Signed-off-by: David Howells <dhowells@redhat.com>
-cc: Marc Dionne <marc.dionne@auristor.com>
-cc: Jeffrey Altman <jaltman@auristor.com>
-cc: Eric Dumazet <edumazet@google.com>
-cc: "David S. Miller" <davem@davemloft.net>
-cc: Jakub Kicinski <kuba@kernel.org>
-cc: Paolo Abeni <pabeni@redhat.com>
-cc: Simon Horman <horms@kernel.org>
-cc: linux-afs@lists.infradead.org
-Link: https://patch.msgid.link/20261006133011.531806-8-dhowells@redhat.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-[ sashal: Adapted the fix to the older skb-based send code, using len in the buffer sizing, copy clamp, full-packet test, last-packet flag and rxrpc_queue_packet() argument instead of txb-based helpers. ]
+The issue was found by our static-analysis tool.
+
+Fixes: ad4c938c92af ("irqchip/irq-mst: Add MStar interrupt controller support")
+Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+Signed-off-by: Thomas Gleixner <tglx@kernel.org>
+Assisted-by: gpt 5
+Reviewed-by: Radu Rendec <radu@rendec.net>
+Link: https://patch.msgid.link/20260920034236.16229-1-hppiscas@163.com
+[ sashal: Kept the branch's kzalloc(sizeof(*cd), GFP_KERNEL) context line instead of upstream's kzalloc_obj(*cd), with the added range check otherwise identical. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/rxrpc/sendmsg.c | 19 +++++++++++--------
- 1 file changed, 11 insertions(+), 8 deletions(-)
+ drivers/irqchip/irq-mst-intc.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/net/rxrpc/sendmsg.c b/net/rxrpc/sendmsg.c
-index 4b5ee70433039..a4ad0dc9f4367 100644
---- a/net/rxrpc/sendmsg.c
-+++ b/net/rxrpc/sendmsg.c
-@@ -318,9 +318,9 @@ static int rxrpc_send_data(struct rxrpc_sock *rx,
+diff --git a/drivers/irqchip/irq-mst-intc.c b/drivers/irqchip/irq-mst-intc.c
+index f6133ae281556..e30c91ab4790f 100644
+--- a/drivers/irqchip/irq-mst-intc.c
++++ b/drivers/irqchip/irq-mst-intc.c
+@@ -259,6 +259,9 @@ static int __init mst_intc_of_init(struct device_node *dn,
+ 	    of_property_read_u32_index(dn, "mstar,irqs-map-range", 1, &irq_end))
+ 		return -EINVAL;
  
- 	ret = -EMSGSIZE;
- 	if (call->tx_total_len != -1) {
--		if (len - copied > call->tx_total_len)
-+		if (len > call->tx_total_len)
- 			goto maybe_error;
--		if (!more && len - copied != call->tx_total_len)
-+		if (!more && len != call->tx_total_len)
- 			goto maybe_error;
- 	}
- 
-@@ -343,7 +343,7 @@ static int rxrpc_send_data(struct rxrpc_sock *rx,
- 			 * the security header is going to be in the padded
- 			 * region (enc blocksize), but the trailer is not.
- 			 */
--			remain = more ? INT_MAX : msg_data_left(msg);
-+			remain = more ? INT_MAX : len;
- 			ret = call->conn->security->how_much_data(call, remain,
- 								  &bufsize, &chunk, &offset);
- 			if (ret < 0)
-@@ -387,9 +387,11 @@ static int rxrpc_send_data(struct rxrpc_sock *rx,
- 		sp = rxrpc_skb(skb);
- 
- 		/* append next segment of data to the current buffer */
--		if (msg_data_left(msg) > 0) {
-+		if (len > 0) {
- 			int copy = skb_tailroom(skb);
- 			ASSERTCMP(copy, >, 0);
-+			if (copy > len)
-+				copy = len;
- 			if (copy > msg_data_left(msg))
- 				copy = msg_data_left(msg);
- 			if (copy > sp->remain)
-@@ -403,6 +405,7 @@ static int rxrpc_send_data(struct rxrpc_sock *rx,
- 			sp->remain -= copy;
- 			skb->mark += copy;
- 			copied += copy;
-+			len -= copy;
- 			if (call->tx_total_len != -1)
- 				call->tx_total_len -= copy;
- 		}
-@@ -414,7 +417,7 @@ static int rxrpc_send_data(struct rxrpc_sock *rx,
- 
- 		/* add the packet to the send queue if it's now full */
- 		if (sp->remain <= 0 ||
--		    (msg_data_left(msg) == 0 && !more)) {
-+		    (len == 0 && !more)) {
- 			struct rxrpc_connection *conn = call->conn;
- 			uint32_t seq;
- 
-@@ -424,7 +427,7 @@ static int rxrpc_send_data(struct rxrpc_sock *rx,
- 			sp->hdr._rsvd	= 0;
- 			sp->hdr.flags	= conn->out_clientflag;
- 
--			if (msg_data_left(msg) == 0 && !more)
-+			if (len == 0 && !more)
- 				sp->hdr.flags |= RXRPC_LAST_PACKET;
- 			else if (call->tx_top - call->tx_hard_ack <
- 				 call->tx_winsize)
-@@ -435,12 +438,12 @@ static int rxrpc_send_data(struct rxrpc_sock *rx,
- 				goto out_unlock;
- 
- 			ret = rxrpc_queue_packet(rx, call, skb,
--						 !msg_data_left(msg) && !more,
-+						 len == 0 && !more,
- 						 notify_end_tx);
- 			/* Should check for failure here */
- 			call->tx_pending = NULL;
- 		}
--	} while (msg_data_left(msg) > 0);
-+	} while (len > 0 && msg_data_left(msg) > 0);
- 
- success:
- 	ret = copied;
++	if (irq_end < irq_start || irq_end - irq_start >= MST_INTC_MAX_IRQS)
++		return -EINVAL;
++
+ 	cd = kzalloc(sizeof(*cd), GFP_KERNEL);
+ 	if (!cd)
+ 		return -ENOMEM;
 -- 
 2.53.0
 
