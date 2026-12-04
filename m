@@ -1,52 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379531;
-	b=Hu0x3g3RP5Dg4c1Bk7KkoWov6iJmrHfSpewrcXvgI86UWu/ekmakPHjjbbPwgXvxh0+p
-	 OWdzw/ECWVp03Z33c5e/edvbiK8T2benhiHYWlVr9F7UXcBI2Wi8ZMgnXhH8EDI6lKYIl
-	 Se6e0R5H9d61WZMHRQkv/Vs5gUgx0Jd5yE9pxgIA5+XDY1AQ51TnXmJz6P1Kz5ckSTGLE
-	 IfkWqvghh1Kb4aDRawxFIeiXMF45DB8eghc64+IVAEjGe5tUE0EY3nRTsyUyuzBlr0IXN
-	 iDIvHO6ZutabPFLgSxaSYZgzbaoODp4Bob5uZD7DGREolSXBUx3mLJXwRHN7LIz6TtQ==
+	t=1796379533;
+	b=VJ/NmT07zrj6hyKS2nAGKN2A3Ck8279GA/IB+tJUpcAMtXO4S5rb/zOrBpe53ZzkDgSI
+	 +mnwU4BKwZu3/kMKmOslcggpZeTSX0AWF7A8SJs6iSC2ZWMJlEPSzw8KYD6jfPo3Ncd1l
+	 hiWnzI50LKMO6EF9DjTR8RDzpKNY9POc1O+e6XHiZzJ++9oZdqRCVyr8V3eZE4K1XAEGC
+	 YOdjPK+TUxEB5twsefXwIFnKhwhaRGTmFQ2fUeunH/KWoUtuODvmaXBky6Mpzp+7U0iWY
+	 xFZ/cr/Z8NRf5ulzDbLL0+5mPYuhp0CswAKLLXHhyz3ysGQtCtYqISPi1ZrRRiJdBWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379531;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379533;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=S1JdIrzjH8LjxPojp7VntF3B+pijDvsJeE+m28AQBaI=;
-	b=LHzXEyoyw08vj6ol/kfKf7zklB7YuXEh4SJ/gHaHKla5mTJuXXx9EzXTKqbHq0Nc/l6O
-	 4/KbjiNgo9ZxomObJnAybJdpzHDeniRxPlgE+j1jJ+KpNCL0VMXV78QhiLdGgEG0ivrz+
-	 1r0M6AVznIJEhxZyMvLnmbdg1acEKk2mrJ9FbyLJEXqoccfcZrvIKntX+18WQYS95pxSa
-	 qm+0nkhGqVVd8457nYMkG3Yk7gxjE9a9wdup7AjNOMGFB8VAzgUE95/wI6ipkPjVDLjQP
-	 wOqxpAa81IO/aOOAG9ovRSQqQCLStapp3orPZh9x+PL31FG9SQdT/3EOBokePp0lNKg==
+	bh=23ElD2zFlcwKCOjT5nU2tikWZnaoNvbg7EGB2/eRakc=;
+	b=4e9Q6u+W19OjWO96cqStvYbsFppljleGDKipUlMkUD6kNMEk70kqqXAik51LUZ1irmAq
+	 hLXLtTa6KBIQSjyQXBXhjaMy5AD/JE+7f1ptu68t2z3Uv3UcbWeFLl8sn65M1yH9DbMq2
+	 IL5+XQXdw16jGki77dRaUFNGhRtdmpyZDmFgX1FV/4Wi4aIJiTcHHiR7OIGXLzADhR0rz
+	 adWUfkJABEwKbHOBUTlG6am8vnssgeN3yv8jIOgcZPQ7CxJx+CtxXW3tGTzXcZDwYI5BC
+	 EH/EAvJRa6+wIlo5VlARNmxERU7MgsNrc2k2zCQ7Kb/5VQlb+tt6mLL6Occ22sw+reQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=a22Fg7Ed;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IFJ+NCac;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFE55606A322;
-	Fri,  4 Dec 2026 10:18:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCBCB606A322;
+	Fri,  4 Dec 2026 10:18:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=a22Fg7Ed
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26E591F00931;
-	Fri,  4 Dec 2026 10:18:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IFJ+NCac
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F9F61F000CE;
+	Fri,  4 Dec 2026 10:18:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379531;
-	bh=S1JdIrzjH8LjxPojp7VntF3B+pijDvsJeE+m28AQBaI=;
+	s=korg; t=1796379533;
+	bh=23ElD2zFlcwKCOjT5nU2tikWZnaoNvbg7EGB2/eRakc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=a22Fg7EdcMNu1AyM4wmyoyKpRH5PPgfeHa3BnFNB37ggyV2/+vR/i0LPFGbLH9uYy
-	 Sn1clnuAr9kjgctCTxCTwcYKFk10s8PISAh2YF8KSPH5gXDqYG+aNmDeRgHwzTTsds
-	 sSVAPLwFZtB+BFvQ/RmVDbxUdPLcmWvq1JnmWmZ0=
+	b=IFJ+NCacwyT2x8rRP7i0CZRh+Y+tvlacJ0PEQh8p9/kfpx0gem1qhR3h5I+ArfUa/
+	 M5uIQCtslFHpzsjMbioVZurpXi+OFAfCclfOwtDYkzs1CJAwt63ulK1oNN7dhxmb9g
+	 r7ZdDeF+cX8svWolUaYvmjpP+bU4wEucNTcK+VHE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Pengpeng Hou <hppiscas@163.com>,
-	Thomas Gleixner <tglx@kernel.org>,
+	Zesen Liu <ftyg@live.com>,
+	Peili Gao <gplhust955@gmail.com>,
+	Haoran Ni <haoran.ni.cs@gmail.com>,
+	Shuran Liu <electronlsr@gmail.com>,
+	Matt Bobrowski <mattbobrowski@google.com>,
+	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0008/1167] irqchip/sifive-plic: Avoid signed shift in interrupt enable mask
-Date: Fri,  4 Dec 2026 18:50:35 +0900
-Message-ID: <20261204100702.265877558@linuxfoundation.org>
+Subject: [PATCH 6.6 0009/1167] bpf: Fix verifier assumptions of bpf_d_paths output buffer
+Date: Fri,  4 Dec 2026 18:50:36 +0900
+Message-ID: <20261204100702.291985241@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,43 +72,58 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Pengpeng Hou <hppiscas@163.com>
+From: Shuran Liu <electronlsr@gmail.com>
 
-[ Upstream commit 0f214e5bbee59d5952d3c061fd65ed9a1e175981 ]
+[ Upstream commit ac44dcc788b950606793e8f9690c30925f59df02 ]
 
-__plic_toggle() builds a 32-bit interrupt enable mask using a signed
-integer literal. A valid interrupt selecting bit 31 evaluates 1 << 31,
-which shifts a signed int into its sign bit.
+Commit 37cce22dbd51 ("bpf: verifier: Refactor helper access type
+tracking") started distinguishing read vs write accesses performed by
+helpers.
 
-Use BIT(), matching the equivalent mask construction in plic_irq_eoi().
-The resulting mask remains representable in u32 on both RV32 and RV64.
+The second argument of bpf_d_path() is a pointer to a buffer that the
+helper fills with the resulting path. However, its prototype currently
+uses ARG_PTR_TO_MEM without MEM_WRITE.
 
-The issue was found by our static-analysis tool.
+Before 37cce22dbd51, helper accesses were conservatively treated as
+potential writes, so this mismatch did not cause issues. Since that
+commit, the verifier may incorrectly assume that the buffer contents
+are unchanged across the helper call and base its optimizations on this
+wrong assumption. This can lead to misbehaviour in BPF programs that
+read back the buffer, such as prefix comparisons on the returned path.
 
-Fixes: 8237f8bc4f6e ("irqchip: add a SiFive PLIC driver")
-Signed-off-by: Pengpeng Hou <hppiscas@163.com>
-Signed-off-by: Thomas Gleixner <tglx@kernel.org>
-Assisted-by: gpt 5
-Link: https://patch.msgid.link/caplitmus-rv.v2.plic.87a8fc444de44e109889ba28703c76f3@163.com
-[ sashal: adjusted context because __plic_toggle() here takes an enable_base pointer instead of a handler struct; the one-line BIT() mask change is identical. ]
+Fix this by marking the second argument of bpf_d_path() as
+ARG_PTR_TO_MEM | MEM_WRITE so that the verifier correctly models the
+write to the caller-provided buffer.
+
+Fixes: 37cce22dbd51 ("bpf: verifier: Refactor helper access type tracking")
+Co-developed-by: Zesen Liu <ftyg@live.com>
+Signed-off-by: Zesen Liu <ftyg@live.com>
+Co-developed-by: Peili Gao <gplhust955@gmail.com>
+Signed-off-by: Peili Gao <gplhust955@gmail.com>
+Co-developed-by: Haoran Ni <haoran.ni.cs@gmail.com>
+Signed-off-by: Haoran Ni <haoran.ni.cs@gmail.com>
+Signed-off-by: Shuran Liu <electronlsr@gmail.com>
+Reviewed-by: Matt Bobrowski <mattbobrowski@google.com>
+Link: https://lore.kernel.org/r/20251206141210.3148-2-electronlsr@gmail.com
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/irqchip/irq-sifive-plic.c | 2 +-
+ kernel/trace/bpf_trace.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/irqchip/irq-sifive-plic.c b/drivers/irqchip/irq-sifive-plic.c
-index 794bdb6d4d1e3..a9f1e87fec166 100644
---- a/drivers/irqchip/irq-sifive-plic.c
-+++ b/drivers/irqchip/irq-sifive-plic.c
-@@ -93,7 +93,7 @@ static int plic_irq_set_type(struct irq_data *d, unsigned int type);
- static void __plic_toggle(void __iomem *enable_base, int hwirq, int enable)
- {
- 	u32 __iomem *reg = enable_base + (hwirq / 32) * sizeof(u32);
--	u32 hwirq_mask = 1 << (hwirq % 32);
-+	u32 hwirq_mask = BIT(hwirq % 32);
- 
- 	if (enable)
- 		writel(readl(reg) | hwirq_mask, reg);
+diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
+index d9fc981f9ada9..4b13ab0daa5f9 100644
+--- a/kernel/trace/bpf_trace.c
++++ b/kernel/trace/bpf_trace.c
+@@ -969,7 +969,7 @@ static const struct bpf_func_proto bpf_d_path_proto = {
+ 	.ret_type	= RET_INTEGER,
+ 	.arg1_type	= ARG_PTR_TO_BTF_ID,
+ 	.arg1_btf_id	= &bpf_d_path_btf_ids[0],
+-	.arg2_type	= ARG_PTR_TO_MEM,
++	.arg2_type	= ARG_PTR_TO_MEM | MEM_WRITE,
+ 	.arg3_type	= ARG_CONST_SIZE_OR_ZERO,
+ 	.allowed	= bpf_d_path_allowed,
+ };
 -- 
 2.53.0
 
