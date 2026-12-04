@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389376;
-	b=oRehQ98euwIGv2x6/lGKJ3qvewsN2+cu/GOmuAyUNPD29PP/7HXxKZlVVajYAjX8UHTi
-	 dWNn5PmEbGj6/nGV/w4Sckw0MagCYBMXDNxr6JFuL7TEVI5GRxWvV6z5Vxr0ryGqOgaQP
-	 awAq5NyZqsJ3ZgrIAKhHx2EtMiU72IMDWJ2KrLAeBZs2SNdEFYPUqX62zWytYgy1TX+pm
-	 BvvQjXFWbWhi143xMUSKHnZHzdG01w8vxJR6oW2WkALW4897Ghn2OC7Bb/+O7vQY6V5ST
-	 X2Xx2iRE0FcsjB1YOsWjvmJ6Xm5TLDGWJ3MjSP+u7YFQ+0xsRnBSViEbOaBldhdJQTg==
+	t=1796389379;
+	b=uTzO4Cf1t/Fecq5WPU8QclY+/Jp6fWvJL0SZOGziTR/wslkdx2GSCdb6Frq5yL3AnC9L
+	 PkYBqW9BxPXklUuPfGkOlgfL5gHEvvK00STRWzym+TEOEf7gFylhqjGkwJ1bz2Fk/6rtx
+	 vqiGoaZ/pRVuZ3VfKNV1Ji1+2QT06GaXq7sas+2L7kLcwNxAn1U0f11tF2LaXZwv/bFH4
+	 62DcAJfc9MiBFe82gin8vyBkVd58cUwUffmdOofy60t5w9swVMac0iZZuSMTsxYZXvVYz
+	 L9PAlNJDd7tC+T7pGCyZj22s6CPmRWFzbdo93r4NfypoL//Keig5oG/Y7raBxjg1+/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389376;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389379;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=IiO8eT1B91UwtBP9ltp7eJxKy3Pe0vGT6qjtkyTNzv8=;
-	b=zvd+/nCqdNaXLjs8q9QLFabp5XwUKvVyPeS8n56aWKOJCpG4QIXgfyk1iUt0QIvj2kXC
-	 ZjJIN87dDL3DCvbNRW0uWinKkxj8IVc2No33iFMo6D+3REQKKCpRpMdkxOgtvSOc6UqRd
-	 3dy/VsQj6VYGDGwu5jWzkiwuYIXtgB1XhzPdy/4f49FccR0pu0HRyPU41HGqCEk/A15PO
-	 2B5/k2kw5yf9MGpooWgzvxJDaxKSeB/tYVqjdzTPfQwyl+eCCMgeqcKJBK8hZRmuSQEaI
-	 4MgRQbNqTUsAL85N+bwqRuq323fHu4oXIL7vpZB0B7bK+KrUQK/BHuYCW6hvfBSwgMQ==
+	bh=GV9SFtycNr6geJlspmN/3nw418njbGVUUJSWaULcoHw=;
+	b=0QvuSlBVCGVdo5sD1o/jozQha5aRmcVJh/GKo8HhWeUa37TrbYtbi5mMZNC6xcqX+VL9
+	 IDueS65Db+fV+mFtUy7Z+ByzV9cHA1DCSaP1jF0ZPB8Kg8DJ8hlhU8/gZJaJscygj3waC
+	 QlfsvsopPDNH7XVVPeEsy7L1kjKK2/oF1pw7KZOdknhwLWGahULBm3djaA/YZLZ4GOHEy
+	 BBLawITE6axygMkU79CsxUiARZs/yRq4otQRW+lHym+IEeHqQwboki+/SBuX0z9WBR2Ue
+	 6UyTs3c0QjINl1vtWGtMkbLg6KSMKHbBNEWBRdOwAkYyqy+tOFkGcblZL6p67V3M/hw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c6vwkK9Y;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LFucAIBK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DB3B606A322;
-	Fri,  4 Dec 2026 13:02:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EA00606A322;
+	Fri,  4 Dec 2026 13:02:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c6vwkK9Y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 050741F00933;
-	Fri,  4 Dec 2026 13:02:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LFucAIBK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 968D41F00931;
+	Fri,  4 Dec 2026 13:02:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796389376;
-	bh=IiO8eT1B91UwtBP9ltp7eJxKy3Pe0vGT6qjtkyTNzv8=;
+	s=korg; t=1796389379;
+	bh=GV9SFtycNr6geJlspmN/3nw418njbGVUUJSWaULcoHw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=c6vwkK9Y0Rz/CEN5e9gPVyw1jLPlRc7Npsw7CbGH/wtmZjtWmOwUjxC/OeVfhJEag
-	 6f9VS3354jIi7gLm3Y5Stpgvg2aCh983kT3JPUBtpUikS63fZQ+xoliHWt7pS4wot/
-	 3qKo5EAw/gpK9O0jg6QAVMEQfy043bpgStrxKThc=
+	b=LFucAIBKNIYXNC/gsk35vUpgdwABxst/09JJjoq5ddvoGiRCjOp5fZKmmgCzEnzgU
+	 iMccpr2LJ357x3Ayle8kkIpqFUME+7yAJoLII5OyihextF3kcu4JYKrjXfxSeFd1xn
+	 sZ6e/6v/Si7NjKsdD49h8Nmo3ci7pY1yFgJhZKds=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	"Mukesh Kumar Chaurasiya (IBM)" <mkchauras@gmail.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>
-Subject: [PATCH 6.1 0968/1059] PPC32: Fix hard_irq_disable to follow tracing and lockdep state
-Date: Fri,  4 Dec 2026 19:08:19 +0900
-Message-ID: <20261204100709.091596695@linuxfoundation.org>
+	Xue Haolin <xuehaolin@uniontech.com>,
+	Helge Deller <deller@gmx.de>
+Subject: [PATCH 6.1 0933/1059] fbdev: sstfb: Error out if pixclock equals zero
+Date: Fri,  4 Dec 2026 19:07:44 +0900
+Message-ID: <20261204100708.191091058@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,42 +67,46 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Shrikanth Hegde <sshegde@linux.ibm.com>
+From: Xue Haolin <xuehaolin@uniontech.com>
 
-commit 2672bdcc7857073722c4772831a24b14832ee88a upstream.
+commit f37d206e145d25607c6a8e920d7bb643d203a1f7 upstream.
 
-On PPC32, the code for hard_irq_disable has diverged and it doesn't
-do lockdep/tracing anymore, leading to use of both local_irq_disable
-and hard_irq_disable on PPC32 to overcome those.
+The userspace program could pass any values to the driver through
+ioctl() interface. If the driver doesn't check the value of pixclock,
+it may cause divide-by-zero error.
 
-That is un-necessary, instead simply calling local_irq_disable is
-enough. It disables EE bit and does lockdep tracking.
+sstfb_check_var() calls PICOS2KHZ(var->pixclock) which expands to
+1000000000UL / var->pixclock. If var->pixclock is zero, this causes
+a divide-by-zero exception.
 
-Subsequent patch uses this API in KVM code to avoid the warnings.
-Wider use of it is possible, but it will be taken subsequently.
+Fix this by checking whether pixclock is zero at the beginning of
+sstfb_check_var(), before it is used as a divisor.
 
-Cc: stable@vger.kernel.org # v7.2+
-Suggested-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
-Reviewed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
-Signed-off-by: Shrikanth Hegde <sshegde@linux.ibm.com>
-Reviewed-by: Mukesh Kumar Chaurasiya (IBM) <mkchauras@gmail.com>
-Signed-off-by: Madhavan Srinivasan <maddy@linux.ibm.com>
-Link: https://patch.msgid.link/20261118051419.783878-2-sshegde@linux.ibm.com
+This is similar to CVE-2022-3061 in i740fb which was fixed by
+commit 15cf0b82271b ("video: fbdev: i740fb: Error out if
+'pixclock' equals zero"), and the fix in savagefb by
+commit 04e5eac8f3ab ("fbdev: savage: Error out if pixclock equals zero").
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Cc: stable@vger.kernel.org
+Signed-off-by: Xue Haolin <xuehaolin@uniontech.com>
+Signed-off-by: Helge Deller <deller@gmx.de>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/powerpc/include/asm/hw_irq.h |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/video/fbdev/sstfb.c |    3 +++
+ 1 file changed, 3 insertions(+)
 
---- a/arch/powerpc/include/asm/hw_irq.h
-+++ b/arch/powerpc/include/asm/hw_irq.h
-@@ -464,7 +464,7 @@ static inline bool arch_irqs_disabled(vo
- 	return arch_irqs_disabled_flags(arch_local_save_flags());
- }
+--- a/drivers/video/fbdev/sstfb.c
++++ b/drivers/video/fbdev/sstfb.c
+@@ -359,6 +359,9 @@ static int sstfb_check_var(struct fb_var
+ 	int tiles_in_X, real_length;
+ 	unsigned int freq;
  
--#define hard_irq_disable()		arch_local_irq_disable()
-+#define hard_irq_disable()		local_irq_disable()
- 
- static inline bool arch_irq_disabled_regs(struct pt_regs *regs)
- {
++	if (!var->pixclock)
++		return -EINVAL;
++
+ 	if (sst_calc_pll(PICOS2KHZ(var->pixclock), &freq, &par->pll)) {
+ 		printk(KERN_ERR "sstfb: Pixclock at %ld KHZ out of range\n",
+ 				PICOS2KHZ(var->pixclock));
 
 
