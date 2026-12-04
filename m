@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382719;
-	b=HHgN+yw1ca+l6AMVaberCGzv/09JjkVMqzEu0M9zxkrfd1dYcaygcFzIDaS4geD55lO7
-	 ilUbCaClY4odl+f7dxppjgkJAiNnHHe/Utnt2gZ7RV5G7tRLEysfLrCUwLwGtOV8RpaEG
-	 /kNWZhRpd3TRQUpImkPyJcBLfwhn+IuIMtr6wcIxAdq31o2h+wBnKQQ5QYueEdsTKVSzs
-	 Q+frZ7Llo2KFkZ13wpuj3cZI6ZGPrJXVAgAKcqe2MpNBS4YE1lDsIvuGiImVIxhnXwRRV
-	 X7mj/+2WMIcERipBuHwauE0PrGzM1W/u28KcDp3ubfMJ1nCXCAx/2Nn7RNClhSAFfkw==
+	t=1796382722;
+	b=24fB+Dy89xBppbwxsUUsqLDsa4zcyVLNpXRS4VLbuaNvIKpSHSsrHdbqgA+lqVapn9IK
+	 qjmM7KjGkVBnMNPmJuqsW4WzXNJ6uHjLRNxBVqP1vScIKX4PSIZi0HEYL9OjCuvjhwfqk
+	 x7sevfIZa7hOH5IircuA2wcvvyvvpJcm0qfidjUEwfGyGNhjQYjyt9gUV37+tV2BhtKVu
+	 rnguT5urGo6gWsrfxGApQnuwkqo5sxsWfU6jIiiT6/QW7sHWScd3Zy85cqnBBn/P5EIw/
+	 lvUGOBEsakgdPyWtUc3nOBNUr/KQbhNlyomNdB7FxrejfhawbSwln2daYgVpfXU71RQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382719;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382722;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=7zpnaPNBlTZrengo4Q2DumLD3sDZu7hyX/zsO5NjgW0=;
-	b=Ec07Em8r0cJhWNYQnwY18O+KB23NfvSD221xBH+lh/Uxo+e37jYEUK3Lnrmv25kGGWUm
-	 reXWomFOgLiCYIG2Firht3tZM9IEu95hB0XFi0I2+PUd3WMEC2NDl+ddCOMMQlJTiTohE
-	 ElQJocnkS6is88DjWIl/oB8S7RL2d6SJzatz2ax4ijYRR5vj/r6ivVav/ypwpmhypdbMc
-	 kFGIJJ60VO02PlYnnZy7Z00mYuNN9lm+F+IlxbfQuLAOh+ysXMcYA2LNW3MTMPtQA2af1
-	 ot/dBTCTFrZZSldR0ulNFFOhCfsEx7ZqXJMJJ+pH+wGuxG9UHHaXyf9OH1geiaTp+lw==
+	bh=R8OriYYC8K8thvTjSR/JGGNAsRumJ0DUtIwkRfsI4rY=;
+	b=TfECN4KJswJKxW4Me98odP+UFzRe2Ph4y8eZ2XNoMyVM8GNCetei5AG1SRy1FcKdHrNz
+	 2aBMq4dFJ3BsI2+Snfdv6MFP0bTFtuQSGMhA98iEjr84+iBEnaNhrR5E8cqYRxrjFaspn
+	 MDRwBLRngONTtHXqPru9WSz6z0Ikpj4gTSr1gDDp3p+2d4kb7CRi946ebkYR7PYmfttNU
+	 LLuMVgwDYa8IYpEt/TiMWby9qUVHkBbGgriGALG9xS0CJpYPu4DrW6W/cOh1kxHtVUfHR
+	 eeQV/HqoCnAM15/ioIpgIrpD0zu8lqVFm6ZDq1cC1GAcBH7LMpeQK0ki44cTaLypI1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DdWiGS96;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IQZqLCKP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBCDD606A322;
-	Fri,  4 Dec 2026 11:11:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2411D606A33D;
+	Fri,  4 Dec 2026 11:12:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DdWiGS96
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47B0D1F000C2;
-	Fri,  4 Dec 2026 11:11:59 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IQZqLCKP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADF941F0092C;
+	Fri,  4 Dec 2026 11:12:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382719;
-	bh=7zpnaPNBlTZrengo4Q2DumLD3sDZu7hyX/zsO5NjgW0=;
+	s=korg; t=1796382722;
+	bh=R8OriYYC8K8thvTjSR/JGGNAsRumJ0DUtIwkRfsI4rY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DdWiGS96fLap7n7edS9jtyQTtEA9aVMbtjV+VrsEqNwDAOJVb315XiNV1PvuZrPp4
-	 cIroGyymx3XajLDEOsW+/QoLFejGlXxgphGRaWgLMcM825M+Bgn+YVFMyVshDJTitV
-	 iBBguMc3nbHFtNwu5prir8zFTf/BrytCvaOpar6U=
+	b=IQZqLCKPRkvRZ/Ep7VKm395QiO6JE1hPbQ280wK6MzYT6IskUuo6PGbrO5YIGJzDq
+	 JRzFV1V8VW2yVyBRsFXFWyQDyWTJC2hEXaNc7tQv6U1yOjOmg4ZQz0d1j9S1qV4P+v
+	 pgPuWzs1ArZtBHZ51PtHXLYwTjaiqKBt0QkwYfgE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ciro Iriarte <ciro.iriarte+software@gmail.com>,
+	Shao Mingyin <shao.mingyin@zte.com.cn>,
 	"Martin K. Petersen (Oracle)" <mkp@kernel.org>
-Subject: [PATCH 6.18 574/703] scsi: target: core: Parse APTPL res_type and res_scope as hex
-Date: Fri,  4 Dec 2026 19:07:53 +0900
-Message-ID: <20261204100643.032259200@linuxfoundation.org>
+Subject: [PATCH 6.18 575/703] scsi: target: Fix NULL pointer dereference in core_alua_do_port_transition()
+Date: Fri,  4 Dec 2026 19:07:54 +0900
+Message-ID: <20261204100643.057175285@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -67,70 +67,50 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ciro Iriarte <ciro.iriarte+software@gmail.com>
+From: Shao Mingyin <shao.mingyin@zte.com.cn>
 
-commit 08f08a6d49efc422258edba802faa4fc7677309e upstream.
+commit c0bb6614132c64205a3c40c32dc1494c1bfeffe1 upstream.
 
-core_scsi3_update_aptpl_buf() saves the reservation holder's type and scope
-to the APTPL metadata file as zero-padded hex ("res_type=%02x",
-"res_scope=%02x"), but target_pr_res_aptpl_metadata_store() reads them back
-with "%d" tokens and match_int(), which parse with base 0. A leading zero
-selects octal, so match_token() parses only the "0" of "res_type=08", the
-trailing "8" makes the token not match, and the field is ignored as
-unknown. An Exclusive Access - All Registrants holder (type 0x8) is left
-with type 0 and the write fails with -EINVAL and
+core_alua_do_port_transition() assumes that the device has an ALUA LU group
+member and that the member is associated with an LU group. Neither is
+guaranteed: internal-use HBAs never allocate dev_alua_lu_gp_mem, and the
+association with an LU group is dropped when "NULL" is written to the
+device's alua_lu_gp attribute.
 
-  Illegal PR type: 0x00 for reservation holder
+The configfs path can reach the second case. After clearing the LU group
+association, writing the implicit ALUA access state of a target port group
+calls core_alua_do_port_transition(), which dereferences the NULL lu_gp in
+atomic_inc(&lu_gp->lu_gp_ref_cnt).
 
-Userspace that restores APTPL state by writing the saved records back to
-pr/res_aptpl_metadata (rtslib-fb does this when it recreates a storage
-object) therefore loses every type 8 reservation across a target restart,
-and with rtslib the storage object creation fails. The other valid types
-(1, 3, 5, 6, 7) and scope 0 only work because their octal and decimal
-values coincide.
-
-Keep the on-disk format and parse both fields as hex. The valid type and
-scope values have the same hex and decimal representation, so records
-written in decimal by hand keep working.
+Return -ENODEV when the device has no LU group association instead.
 
 Fixes: c66ac9db8d4a ("[SCSI] target: Add LIO target core v4.0.0-rc6")
+Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
 Cc: stable@vger.kernel.org
-Signed-off-by: Ciro Iriarte <ciro.iriarte+software@gmail.com>
-Link: https://patch.msgid.link/ea903e6c-09b5-4a11-80e8-6e1387f39ef5@gmail.com
+Link: https://patch.msgid.link/20261026195133237y2UxJLoV1FK6aD1zrFbIU@zte.com.cn
 Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/target/target_core_configfs.c |    8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ drivers/target/target_core_alua.c |    7 +++++++
+ 1 file changed, 7 insertions(+)
 
---- a/drivers/target/target_core_configfs.c
-+++ b/drivers/target/target_core_configfs.c
-@@ -2039,8 +2039,8 @@ static match_table_t tokens = {
- 	{Opt_initiator_sid, "initiator_sid=%s"},
- 	{Opt_sa_res_key, "sa_res_key=%s"},
- 	{Opt_res_holder, "res_holder=%d"},
--	{Opt_res_type, "res_type=%d"},
--	{Opt_res_scope, "res_scope=%d"},
-+	{Opt_res_type, "res_type=%x"},
-+	{Opt_res_scope, "res_scope=%x"},
- 	{Opt_res_all_tg_pt, "res_all_tg_pt=%d"},
- 	{Opt_mapped_lun, "mapped_lun=%u"},
- 	{Opt_target_fabric, "target_fabric=%s"},
-@@ -2142,13 +2142,13 @@ static ssize_t target_pr_res_aptpl_metad
- 			res_holder = arg;
- 			break;
- 		case Opt_res_type:
--			ret = match_int(args, &arg);
-+			ret = match_hex(args, &arg);
- 			if (ret)
- 				goto out;
- 			type = (u8)arg;
- 			break;
- 		case Opt_res_scope:
--			ret = match_int(args, &arg);
-+			ret = match_hex(args, &arg);
- 			if (ret)
- 				goto out;
- 			break;
+--- a/drivers/target/target_core_alua.c
++++ b/drivers/target/target_core_alua.c
+@@ -1072,8 +1072,15 @@ int core_alua_do_port_transition(
+ 		return -EINVAL;
+ 
+ 	local_lu_gp_mem = l_dev->dev_alua_lu_gp_mem;
++	if (!local_lu_gp_mem)
++		return -ENODEV;
++
+ 	spin_lock(&local_lu_gp_mem->lu_gp_mem_lock);
+ 	lu_gp = local_lu_gp_mem->lu_gp;
++	if (!lu_gp) {
++		spin_unlock(&local_lu_gp_mem->lu_gp_mem_lock);
++		return -ENODEV;
++	}
+ 	atomic_inc(&lu_gp->lu_gp_ref_cnt);
+ 	spin_unlock(&local_lu_gp_mem->lu_gp_mem_lock);
+ 	/*
 
 
