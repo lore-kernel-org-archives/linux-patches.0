@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383469;
-	b=ZRAAw4al42Blq3pEZNxLDkGz89dnlUgSCFR27CYfoo9gp1ROq1D8V+qdl1m81LweSPjH
-	 j6UGkQwHgiVDXOK13lWrKkQRdlggpPgL/e4oX/M8YNHBe6R24wU99aJ/HTKEviP/AYcoW
-	 C0WKPthnQJzZsML7aGnxxC35aT2p23gYfdWd/tAYRtQpatw7f3g+l+WdA2ea+A2BfdDX1
-	 vlvuEP33HfxSo2L/fb1SUasZAqpyWjNNYJ2SNpGlOqI490pwhgctiIoQX+wr8uXXUVSST
-	 LG8kybCG0tGFjTUqA65u+Fgnx4dluKX67sB7HeTxBRkW/keSh1V0f5RxxgRw+cFFm1g==
+	t=1796383472;
+	b=2DT+cBv5N4MWUM6UmN8pKOvxwvlPCos6cViVujmtwTwOTd/9as6wqOeW4zZ4RkKvhUmg
+	 iQvbWM7g8yUi7fRj+UavpS3ySoxvMtq34DEV9KgUyFecsKhWNVqonFiR8f4lGL+KO5hg/
+	 V3YXCuFi6SCSlwP5qaF3F/ozOCxtUhTba3m6EwdprJfoYnRNoKfH1xAWMTMpTQ9wqdrCm
+	 nv3V850x/PKXGJli5mYmPSKWR52Um5m7BpaQ7rGoVbw1CfMO6imAstiyRbbsjc4NgKsU6
+	 sv2Ibli7MnrakD0Y68E3lmi16IQgtHPSfcZq1RHZABHVfqxT4Il8T2JhZgTiO+sgU9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383469;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383472;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=y3YISf/86r1ygc9SqtvCe5PpbjbxQHV4VLJZnOdVbTw=;
-	b=NWKz2LkSFvZNMYVVu0gQaqjC/M8mHlHo2Srj1V2cSTPv51QNse01YSP/FPZ8ViBeNMDm
-	 Ws65SfiJdEEb07zNhXtVc66rjof8VpC075NhkqrzemLtbPhIUq2nXQY80870/cNuGfxyN
-	 1ZrpSkd0HUd1cFg72abAb19z2r9OwNtEjX+kjGOc30W7oSkpWrdXC4QJhL/Mrn8V0En3D
-	 DmIz9HRLzwZWrJ7u4Wdz/v4KMFTf8Yf35XV4HKURYIxEso3cRX5UZoDOF8/nyxZIcXqe0
-	 lDTyKowNwFC2awySCSmU1TfQfomLfutTl/r6wYTb4GcNExEVo7Gk5dlZDgSjG8Ud9fw==
+	bh=Vm+WWSvBaNAEu3mJ4G/85mxR94TFB1VqFLxgOJpg9U0=;
+	b=OOXwPqi01/QofquqDRaiREOkZomGJE8bqm0DJQVxPdI5qgGEmyeX9u903ZbD5X/0/U6n
+	 Ls0QbVYu9XsChTiN3LaJ0R4XNHdkHHzDWFBW++KfmdACtqS3etv7hZTf1RyXXIy+L/ciB
+	 Wa4MBr+DxpJU91gQCCyDl4PP5CsSuSXr4mW2IVElLs6jFNfwJ/CYOoKay/mZbuEOVrJSB
+	 a/UjOsI5JUOQx719uUbQV8MMs2pY8mi/pU/ZwE54XKQJZqnjeVLi/v5xpid/MEcSR5NY6
+	 ETApzgAmBw3m3NsBPK4bE+YGnPd+7ZKtlTqeEaMt3JOctHEOKLKbB07Y4xztHPLCsAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2V7N7iLt;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=t8ixpLeC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5827606A330;
-	Fri,  4 Dec 2026 11:24:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4D78606A330;
+	Fri,  4 Dec 2026 11:24:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2V7N7iLt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11D8F1F00A05;
-	Fri,  4 Dec 2026 11:24:28 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=t8ixpLeC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4ED71F00A05;
+	Fri,  4 Dec 2026 11:24:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383469;
-	bh=y3YISf/86r1ygc9SqtvCe5PpbjbxQHV4VLJZnOdVbTw=;
+	s=korg; t=1796383472;
+	bh=Vm+WWSvBaNAEu3mJ4G/85mxR94TFB1VqFLxgOJpg9U0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=2V7N7iLtV98aYdnJgXiZI6A/7Qx16YBaNtS89BqpquX0hPv2xtftr09YK6iwfPEbo
-	 P5ZVrGAdTrKzHk+SQdMicLJMiFxEJ6hGwSuo1fraLbEHJB4Lx0CuVt/pE0Z0SH/V9v
-	 y1mP5UWteD6emTIHdZ2/fATNTrisFAM0yf6MafU8=
+	b=t8ixpLeCs1Wpd5D/nwGEjPF62Dg2c/s3n7xz2UAXDT4LoLcwO0OkmrnnMELLkqXZX
+	 JadYpRs038X8iPM8Joe6xpOfTr3hYqnTMeEwndG1EpVtvN8uYV5c7E9D6Cnxy8goak
+	 Kt94We77pMVxmeBXfx7s7ZyCNXs2TIWliZNzP0qQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Michal Grzelak <michal.grzelak@intel.com>,
-	Kai Vehmanen <kai.vehmanen@linux.intel.com>,
-	Takashi Iwai <tiwai@suse.de>,
+	Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>,
+	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 238/555] ALSA: hda: intel: Release i915 power also when delayed probe fails
-Date: Fri,  4 Dec 2026 19:04:41 +0900
-Message-ID: <20261204100618.272778935@linuxfoundation.org>
+Subject: [PATCH 6.12 239/555] tools/bootconfig: Use the registered global tracing parameter names
+Date: Fri,  4 Dec 2026 19:04:42 +0900
+Message-ID: <20261204100618.306483954@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -69,59 +68,117 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kai Vehmanen <kai.vehmanen@linux.intel.com>
+From: Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>
 
-[ Upstream commit 0a5550dd94e61852941fb37142f4664ecddef312 ]
+[ Upstream commit 51934668ca98f1b23c51ce4edea3c61018da342c ]
 
-Commit fbaccb1b19c7 ("ALSA: hda: intel: Don't free card in the probe
-work") stopped freeing the card from azx_probe_work() when the delayed
-probe fails, and only disconnects it, leaving the free to azx_remove().
-This avoids the double free, but the resources that were released by
-the card free via azx_free() are now kept until the PCI device is
-unbound. In particular the display power reference stay held, blocking
-runtime suspend for i915/xe.
+The boot-time tracing guide lists four kernel.* keys that do not match
+the parameters registered by the tracing code. For example,
+ftrace2bconf.sh emits kernel.fgraph_max_depth, which bootconfig passes
+as fgraph_max_depth on the kernel command line. The function-graph
+tracer registers ftrace_graph_max_depth.
 
-Release the display power in the azx_probe_continue() work in all cases.
-This power reference is only taken for the purpose of the display codec
-probe. If the display codec probe was successful, it will have taken its
-own reference. In case of systems with the HDA controller on GPU side
-(hda->need_i915_power), functionality is same as before - we have to
-keep power.
+Use the registered names in the guide and the exporter. Teach
+bconf2ftrace.sh to read those names, with the previous script keys as
+fallbacks so existing replay configurations still work.
 
-Fixes: fbaccb1b19c7 ("ALSA: hda: intel: Don't free card in the probe work")
-Reported-by: Michal Grzelak <michal.grzelak@intel.com>
-Link: https://gitlab.freedesktop.org/drm/i915/kernel/-/work_items/17751
-Signed-off-by: Kai Vehmanen <kai.vehmanen@linux.intel.com>
-Link: https://patch.msgid.link/20261120150937.2187228-1-kai.vehmanen@linux.intel.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Link: https://lore.kernel.org/all/fecf6e33d4f7e2ddf031526e7a1abef27e28f754.1795307698.git.edumucelli@gmail.com/
+
+Fixes: 47781947947a ("Documentation: tracing: Add boot-time tracing document")
+Fixes: 7e66ef0046cc ("tools/bootconfig: Add a script to generate ftrace shell-command from bootconfig")
+Fixes: 2b86062a34a8 ("tools/bootconfig: Add a script to generates bootconfig from ftrace")
+Signed-off-by: Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/pci/hda/hda_intel.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ Documentation/trace/boottime-trace.rst   |  8 ++++----
+ tools/bootconfig/scripts/bconf2ftrace.sh | 21 ++++++++++++++++-----
+ tools/bootconfig/scripts/ftrace2bconf.sh |  5 +++--
+ 3 files changed, 23 insertions(+), 11 deletions(-)
 
-diff --git a/sound/pci/hda/hda_intel.c b/sound/pci/hda/hda_intel.c
-index 979290248eaba..754965cc0a48e 100644
---- a/sound/pci/hda/hda_intel.c
-+++ b/sound/pci/hda/hda_intel.c
-@@ -2386,6 +2386,9 @@ static int azx_probe_continue(struct azx *chip, bool free_on_error)
- 	}
+diff --git a/Documentation/trace/boottime-trace.rst b/Documentation/trace/boottime-trace.rst
+index d594597201fdd..ac3aad42d73c5 100644
+--- a/Documentation/trace/boottime-trace.rst
++++ b/Documentation/trace/boottime-trace.rst
+@@ -36,20 +36,20 @@ these options are passed as a part of kernel legacy command line.
+ kernel.tp_printk
+    Output trace-event data on printk buffer too.
  
- out_free:
-+	if (!hda->need_i915_power)
-+		display_power(chip, false);
+-kernel.dump_on_oops [= MODE]
++kernel.ftrace_dump_on_oops [= MODE]
+    Dump ftrace on Oops. If MODE = 1 or omitted, dump trace buffer
+    on all CPUs. If MODE = 2, dump a buffer on a CPU which kicks Oops.
+ 
+ kernel.traceoff_on_warning
+    Stop tracing if WARN_ON() occurs.
+ 
+-kernel.fgraph_max_depth = MAX_DEPTH
++kernel.ftrace_graph_max_depth = MAX_DEPTH
+    Set MAX_DEPTH to maximum depth of fgraph tracer.
+ 
+-kernel.fgraph_filters = FILTER[, FILTER2...]
++kernel.ftrace_graph_filter = FILTER[, FILTER2...]
+    Add fgraph tracing function filters.
+ 
+-kernel.fgraph_notraces = FILTER[, FILTER2...]
++kernel.ftrace_graph_notrace = FILTER[, FILTER2...]
+    Add fgraph non-tracing function filters.
+ 
+ 
+diff --git a/tools/bootconfig/scripts/bconf2ftrace.sh b/tools/bootconfig/scripts/bconf2ftrace.sh
+index 850c2073433e1..ba29f7411f62a 100755
+--- a/tools/bootconfig/scripts/bconf2ftrace.sh
++++ b/tools/bootconfig/scripts/bconf2ftrace.sh
+@@ -275,15 +275,26 @@ setup_instance() { # [instance]
+ }
+ 
+ # ftrace global configs (kernel.*)
+-if xbc_has_key "kernel.dump_on_oops"; then
+-	dump_mode=`xbc_get_val "kernel.dump_on_oops" 1`
++# Prefer the kernel parameter names and accept the old script keys as fallbacks.
++dump_key=kernel.ftrace_dump_on_oops
++xbc_has_key "$dump_key" || dump_key=kernel.dump_on_oops
++if xbc_has_key "$dump_key"; then
++	dump_mode=`xbc_get_val "$dump_key" 1`
+ 	[ "$dump_mode" ] && dump_mode=`eval echo $dump_mode` || dump_mode=1
+ 	run_cmd "echo \"$dump_mode\" > /proc/sys/kernel/ftrace_dump_on_oops"
+ fi
+ 
+-set_value_of kernel.fgraph_max_depth $TRACEFS/max_graph_depth
+-set_array_of kernel.fgraph_filters $TRACEFS/set_graph_function
+-set_array_of kernel.fgraph_notraces $TRACEFS/set_graph_notrace
++graph_depth_key=kernel.ftrace_graph_max_depth
++xbc_has_key "$graph_depth_key" || graph_depth_key=kernel.fgraph_max_depth
++set_value_of "$graph_depth_key" $TRACEFS/max_graph_depth
 +
- 	if (err < 0) {
- 		if (hda->vga_switcheroo_registered)
- 			dev_warn(&pci->dev, "GPU sound probed, but not operational: please add a quirk to driver_denylist\n");
-@@ -2396,8 +2399,6 @@ static int azx_probe_continue(struct azx *chip, bool free_on_error)
- 		return err;
- 	}
++graph_filter_key=kernel.ftrace_graph_filter
++xbc_has_key "$graph_filter_key" || graph_filter_key=kernel.fgraph_filters
++set_array_of "$graph_filter_key" $TRACEFS/set_graph_function
++
++graph_notrace_key=kernel.ftrace_graph_notrace
++xbc_has_key "$graph_notrace_key" || graph_notrace_key=kernel.fgraph_notraces
++set_array_of "$graph_notrace_key" $TRACEFS/set_graph_notrace
  
--	if (!hda->need_i915_power)
--		display_power(chip, false);
- 	complete_all(&hda->probe_wait);
- 	to_hda_bus(bus)->bus_probing = 0;
- 	hda->probe_retry = 0;
+ # Per-instance/per-event configs
+ if ! xbc_has_branch "ftrace" ; then
+diff --git a/tools/bootconfig/scripts/ftrace2bconf.sh b/tools/bootconfig/scripts/ftrace2bconf.sh
+index 1603801cf1264..564a3085525f3 100755
+--- a/tools/bootconfig/scripts/ftrace2bconf.sh
++++ b/tools/bootconfig/scripts/ftrace2bconf.sh
+@@ -46,10 +46,11 @@ emit_kv() { # key =|+= value
+ 
+ global_options() {
+ 	val=`cat $TRACEFS/max_graph_depth`
+-	[ $val != 0 ] && emit_kv kernel.fgraph_max_depth = $val
++	[ $val != 0 ] && emit_kv kernel.ftrace_graph_max_depth = $val
+ 	if grep -qv "^#" $TRACEFS/set_graph_function $TRACEFS/set_graph_notrace ; then
+ 		cat 1>&2 << EOF
+-# WARN: kernel.fgraph_filters and kernel.fgraph_notrace are not supported, since the wild card expression was expanded and lost from memory.
++# WARN: Cannot export kernel.ftrace_graph_filter and kernel.ftrace_graph_notrace.
++# Only the expanded function list is available.
+ EOF
+ 	fi
+ }
 -- 
 2.53.0
 
