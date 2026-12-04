@@ -1,53 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388353;
-	b=qF9vf/PtzSHlCD0AG3bTyq7mSuyGqa6ceBXoZKaETYw6lvQjGp7jRVz87uC5WeHYp5Eh
-	 eJlBRN/dfIUwVOrqu8Zi0r3YEDxOWS+wWrZKpdRBrfDDuWrPi7I5Ph+BZCPzGy8pEkwdX
-	 vUP5STDZs6pB8Mwhvu04NU/O1UbpNscKejD87HBwS0Ln5dWbaQFrrXzi80HUrBufWi332
-	 xL6gqojHPU7Qdl+op97q57sa40vMtgcqltO8hNMiEbbvCg0fPAwD5WBHAeNZlViXAOO9g
-	 V+oTy9W8rbuKXv2gzYm5WF4259U60ax4PsH9oYeS16NOuB7vxp3fekiuWX62bPL49gQ==
+	t=1796388356;
+	b=Vp1OHUmk6iya6kO1Aarky6hZkJ6Fpc/VFWefybhL8AQQKN8otmZ3XtXw5X9fOcmbFi5v
+	 kF6X0BK3gdVyRVSn9d+s5mBw81jRYn0xmhYXbFiMPofmRYxYfopBdhq+9oS+a04pUv7wr
+	 kCnxWUhpAPRzq1ATFG4+FN4ILrdp9PvDEb+KpGceVS9Jly8rI8yNMTMR/EdG71CMjNXj/
+	 P49X9Zhv/4ZlWsjN02h56KedSkrCfAQNXj/UY9F34mlA147WS1fsvOuI6q40vBmwdKX0l
+	 /I7ZrqC5hKe4LTP52n5TNtK7mLy/BfzafbyNghNHoBi8IuUMPv59wkwWtu117ngGLyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388353;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388356;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=VrPVSMG2YfN5ToHRfGDXtkDzbYltms+J4nJgtFZ9G6Q=;
-	b=skrAIIu3c6Z+CHDqj70/yu1XXyDhia7KfZ78Ecy0CbBZYGzvDwIvi4ZUZ+3OT+p1q7O6
-	 rZT5v5yRPwpV8DYBRrlQ9BJDyKjgz9EY1hZvFAEhiL4KRHlXX3F9HRu91YOE7eCxc/zlN
-	 toBttedY4Y7gEZuCNH5e4yRCNU5IfUwiR1e52s6/DHNHCAQqH6ofoBRtUcR9uvZj733Kl
-	 QHPui5F8n1BMLi/0UPTh2gWzysIvOJx2RHPoE7yGiZ78mwCrieS6pG2F0vW2L+QFHk84E
-	 ZUWZUELzGImnYWDITxkWqEzuuXj+lbZRjnWszWkEafOFV5PKMXZMDzL+aKwTAiUE5Iw==
+	bh=Kp73IbkFCKrp9e0h/P2tQNGcCbASmLQ8tVP3gTp6WDI=;
+	b=aDFt3OhUZfKfzcxTEXAisgBhiDijrgFFG0v23xavbXTvbv1CbdYag5DWtYqCagxXYFIo
+	 jwv7gpcYL2KG/JdNVZunfpU8uBuhho8yw6yRdZyUXxYFXzvAd6ir7L3Lm2iYUjSd5bpZo
+	 A0zdWk5N1Wv/5TVy85g6JB142yfaqmAJzna01zGZ2nSP8tgAWFiiOOlSWtk6DflbLF1Rs
+	 t90JxyLUbQz3efP6hIVUX91pV5Tt1+D8W6pjx+HY16VeyDemcQifWllFi/z+99jqEeHfS
+	 LjlmBBSFyzC6gu5sg9fj/qflxohNFHQ8TFpXVWiEfw8X6pYTEFROm7cIUqcl6l6g4TQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=J7HSsJCV;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BTY9ncZk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA2A1606A33D;
-	Fri,  4 Dec 2026 12:45:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4603E606A32F;
+	Fri,  4 Dec 2026 12:45:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=J7HSsJCV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CBF6A1F00937;
-	Fri,  4 Dec 2026 12:45:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BTY9ncZk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E76B1F00937;
+	Fri,  4 Dec 2026 12:45:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388353;
-	bh=VrPVSMG2YfN5ToHRfGDXtkDzbYltms+J4nJgtFZ9G6Q=;
+	s=korg; t=1796388356;
+	bh=Kp73IbkFCKrp9e0h/P2tQNGcCbASmLQ8tVP3gTp6WDI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=J7HSsJCVuqJWqHNv9xqhbK4tBl+kwsTXfikyP4Dy9YImc/GZ3R5fH8r0JYd99FSwS
-	 IAF2h6M4un4hH9sXWiW0ZM9rikQHFz/9K1uUs7MtNAlKLnWANfeuTKVee+04A5L0Io
-	 iPPLvZzLC21oi+ig1+TmvwP/b5NXRyzAFdp00H6A=
+	b=BTY9ncZkKX3zvVY+nqMMGv5IBQtw3GIfkojfVoVkng2c0eEkFGPerhoeHDmixC5l7
+	 lsHL12YKMIb6ZNbBbXwopp+Li7TKwh9M2xZx0NLMXMAVjuZ64G0mR8jsh9nlEuSjz4
+	 Pfapk5qE97DO4632lOoiHn9+6MyuMyOuYNjYFjn8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Xiang Mei <xmei5@asu.edu>,
-	Weiming Shi <bestswngs@gmail.com>,
-	Xin Long <lucien.xin@gmail.com>,
-	Jakub Kicinski <kuba@kernel.org>
-Subject: [PATCH 6.1 0541/1059] sctp: reset stored flag for each association
-Date: Fri,  4 Dec 2026 19:01:12 +0900
-Message-ID: <20261204100658.217460031@linuxfoundation.org>
+	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+Subject: [PATCH 6.1 0542/1059] tracing/eprobe: Fix 1-byte signed field fetch in get_event_field()
+Date: Fri,  4 Dec 2026 19:01:13 +0900
+Message-ID: <20261204100658.240957135@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,51 +66,57 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Weiming Shi <bestswngs@gmail.com>
+From: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
-commit 173712d868eb20628ad82deb07f6829a68a9e064 upstream.
+commit a0f836eea463d4c468edb58eedb03911c9c0791d upstream.
 
-sctp_send_asconf_del_ip() walks every association on an endpoint. The
-stored flag records that the current association took the single-homed
-deferral path and therefore did not allocate an ASCONF chunk. It is
-currently scoped to the whole function. Once one association sets it,
-later eligible multihomed associations allocate chunks but skip
-sctp_send_asconf(), leaking each chunk and its skb.
+Because the kernel is built with -funsigned-char, plain 'char' is
+unsigned on all architectures. Reading 1-byte signed trace event fields
+via *(char *)addr in get_event_field() therefore zero-extends instead of
+sign-extending negative s8 values.
 
-Reset stored for every association so only an association taking the
-deferral path skips transmission. In an A/B kmemleak test, the
-vulnerable kernel reported 210 leaked objects from this call path and the
-fixed kernel reported none.
+Use explicit fixed-width integer types (s8/u8, s16/u16, s32/u32) when
+reading event fields.
 
+Link: https://lore.kernel.org/all/179455852542.403392.15666310371702309464.stgit@devnote2/
+
+Fixes: 7491e2c44278 ("tracing: Add a probe that attaches to trace events")
 Cc: stable@vger.kernel.org
-Fixes: 8a07eb0a50ae ("sctp: Add ASCONF operation on the single-homed host")
-Reported-by: Xiang Mei <xmei5@asu.edu>
-Signed-off-by: Weiming Shi <bestswngs@gmail.com>
-Acked-by: Xin Long <lucien.xin@gmail.com>
-Link: https://patch.msgid.link/20261108161149.2774119-1-bestswngs@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/sctp/socket.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ kernel/trace/trace_eprobe.c |   12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
---- a/net/sctp/socket.c
-+++ b/net/sctp/socket.c
-@@ -807,7 +807,6 @@ static int sctp_send_asconf_del_ip(struc
- 	struct sctp_sockaddr_entry *saddr;
- 	int 			i;
- 	int 			retval = 0;
--	int			stored = 0;
- 
- 	chunk = NULL;
- 	sp = sctp_sk(sk);
-@@ -820,6 +819,7 @@ static int sctp_send_asconf_del_ip(struc
- 		 __func__, sk, addrs, addrcnt);
- 
- 	list_for_each_entry(asoc, &ep->asocs, asocs) {
-+		int stored = 0;
- 
- 		if (!asoc->peer.asconf_capable)
- 			continue;
+--- a/kernel/trace/trace_eprobe.c
++++ b/kernel/trace/trace_eprobe.c
+@@ -353,21 +353,21 @@ static unsigned long get_event_field(str
+ 	switch (field->size) {
+ 	case 1:
+ 		if (field->is_signed)
+-			val = *(char *)addr;
++			val = *(s8 *)addr;
+ 		else
+-			val = *(unsigned char *)addr;
++			val = *(u8 *)addr;
+ 		break;
+ 	case 2:
+ 		if (field->is_signed)
+-			val = *(short *)addr;
++			val = *(s16 *)addr;
+ 		else
+-			val = *(unsigned short *)addr;
++			val = *(u16 *)addr;
+ 		break;
+ 	case 4:
+ 		if (field->is_signed)
+-			val = *(int *)addr;
++			val = *(s32 *)addr;
+ 		else
+-			val = *(unsigned int *)addr;
++			val = *(u32 *)addr;
+ 		break;
+ 	default:
+ 		if (field->is_signed)
 
 
