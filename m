@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387588;
-	b=PXreRnsmgIT0LpajMFP8KC6AglvC/fwOwoMllPNmtgSNUI92mgeUyK0paA29xbfPCRF3
-	 /kehazY7HtB0IFBW076c0HwMxyObU0Ep8zQeljrtil0C2pLhobLOLAJVZ0thAP7+683BU
-	 xPKCfMjrVr66V8iz+ns8qiBdjemupARc69BXO4VmVONlPz5FSZFLcQ6t/OE+9HgNn2fXr
-	 YPZdxbUdhLP2s/G/2VMDG6eVL7GVohFZckYPqRs8G+lWc+FY61CZYjfCAEtu55VxERcMS
-	 mDXxdYWmjr4aChPbRYBP0Gj214j3UEpjJAXXsef0GXSlaGyLvt4nIobG9yLQm72IKMw==
+	t=1796387591;
+	b=1fxd1e757XTorEiNCst6puO2kBhlskkLAyojJpKL41BIwSvGmwx5Tzu4HK9SwviG3lBf
+	 o0EMNJykhCveU65HF9s8Q1eWMHQSkMGYH98BhXLlkpHtyzogvyRDaAXViZH1XcZ7Z3sfV
+	 nlk+hUQ3I2zVR9XlxUJgVWCvPT8r+C+Jn6rJCqxC9CACpZliCrv2xWm10HERKegEwa8h9
+	 AUzOmcQsXCyXSiC9VE6yU3arJdsriUE1E/dBcy73TrghfCr+H86mzUjulr82MLrdAVw7X
+	 3ioW96u5Mnktd7OupRMIgLkZYacSHvjzdAIVJVfragYZKyDY0JrxkyJPMz7HRQGjmVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387588;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387591;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=/fOl30hRrIe65LEB6sBI8AFf89VQlYSN3NdKlQqe+ro=;
-	b=RS42J4zHq0krXf6VYUCzHcmDH3mox9MRDIcIAUsTfIR2xJFX8SaeK2uQjYEjd6rNqGrw
-	 bQtSnXcLw7jbYWy7EPboIpcxSa8apSIWSEMf16Git4OvKTNBQo1Npxz4xew5WQ9FyxzF5
-	 IQISSQ1UE4xP85usEtf4aMLwm0oAv5iqPbEWps/Vc+R3Z9fABmzwmpP+moIuM0nM1qHEW
-	 RVOx+7jEOoBmlGXixuyf4M3doGsMQxqwHEjiS/pRy65R2ymIcbGcaeUKViEoAu/4T05cj
-	 0RichlycBWL2EmsrCx05+Qw7Z0RMBoQNm4VeUcVmlgpB/dyypLj6BFzXiW37vJhTJWg==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=ibJABFnfMouRO+LGv8nzf71jVEllSKJtreFGltP2H5c=;
+	b=ECwT/66dRFFjVXff+JuGtyAFhpJ0YPBOEKuNRaBlPffNttTl3CxBtelPxNAbRceJVQfO
+	 ENfEXkUGE6wBvaeyVBj3u9178RIW96O3uurDHsEwapblhDWqfHZjeOJDm8U4ojuE9QJTy
+	 id5xgmAL6y9wzasKiBpkWeogf22vky7etfSSuhC7btdlyICcr1WJ9EqTc1gw1Npx40zbV
+	 nw8Xckpeol2ukSX1sG19QSNS/QeBL/yA5bxyQkDRj7MkxL/LYhW4pdkFwD03bkIES3IKZ
+	 nc9HnS8Aq7lta/25/Tg07m0fAlYa/nctMKoSLTe5qS/g3gYTY8A6NrNyzdgaewxjS0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=egW3cgL8;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=X9fxb7hY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49BC0606A33D;
-	Fri,  4 Dec 2026 12:33:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8BB6606A322;
+	Fri,  4 Dec 2026 12:33:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=egW3cgL8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B89EA1F00897;
-	Fri,  4 Dec 2026 12:33:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=X9fxb7hY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60C841F00897;
+	Fri,  4 Dec 2026 12:33:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387588;
-	bh=/fOl30hRrIe65LEB6sBI8AFf89VQlYSN3NdKlQqe+ro=;
+	s=korg; t=1796387590;
+	bh=ibJABFnfMouRO+LGv8nzf71jVEllSKJtreFGltP2H5c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=egW3cgL85KArrUsu1hFrh3CZz5UW2mZStPNTofVYkReqv7T+bjJ7ZQzIDo42t0cXg
-	 An8ABR2+xXE7rafNy3SLE1qhRJjoatk9XbNq3/XyDNtNsq9p7tbzzE38YqdYdBeXro
-	 Rz5C+oWkZRjlC1jyKiZ+2cd+eFiGqLzPS2C8u6qQ=
+	b=X9fxb7hYsW0t9iFizZlJ5T9/vyd9/zAknyxf+a0yb+mJJo5f14vSCEPFESUNZMK8b
+	 X1cNcBTfpeWUOwqbGmLKU2Q6vOoz58UX2QU3Un7dEkySua6ePkFNdES+0SkT9cklRM
+	 lIn9cW2JAqp2I3RCuJTqAYJ9QTsQTcJSAGcTQCoI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Stephan Gerhold <stephan.gerhold@linaro.org>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Bjorn Andersson <andersson@kernel.org>,
+	Danish Khateeb <danishkhateeb03@gmail.com>,
+	=?UTF-8?q?Thomas=20Wei=C3=9Fschuh?= <linux@weissschuh.net>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0306/1059] ARM: dts: qcom: msm8974: add MDSS reset
-Date: Fri,  4 Dec 2026 18:57:17 +0900
-Message-ID: <20261204100652.198594819@linuxfoundation.org>
+Subject: [PATCH 6.1 0307/1059] tools/nolibc: fix FD_SET(), FD_CLR() and FD_ISSET() on 64-bit
+Date: Fri,  4 Dec 2026 18:57:18 +0900
+Message-ID: <20261204100652.224769534@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -64,55 +62,76 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.1-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+From: Danish Khateeb <danishkhateeb03@gmail.com>
 
-[ Upstream commit 542991a1d77e5fea5263c2406773a0cd09a8ec48 ]
+[ Upstream commit 929ea5b3481fdbbb419f3986703280fb2b819504 ]
 
-Commit 13a4b7fb6260 ("pmdomain: core: Leave powered-on genpds on until
-late_initcall_sync") kept power-domains on longer during boot which is
-causing DSI clock to get stuck and fail to acquire its configuration on
-DSI bringup. Follow the example of other platforms and add MDSS reset to
-the display subsystem node, fixing DSI issues.
+Since commit feaf75658783 ("nolibc: fix fd_set type"), an fd_set is an
+array of unsigned long, but the FD_* macros still build their masks as
+an int or an unsigned int: 1 << n in FD_SET(), 1U << n in FD_CLR() and
+FD_ISSET(), where n is the fd modulo 64 on 64-bit architectures. So:
 
-Fixes: 5a9fc531f6ec ("ARM: dts: msm8974: add display support")
-Suggested-by: Stephan Gerhold <stephan.gerhold@linaro.org>
-Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Link: https://patch.msgid.link/20260810-msm8974-mmcc-fix-v2-1-5c787d79c0fa@oss.qualcomm.com
-Signed-off-by: Bjorn Andersson <andersson@kernel.org>
-[ sashal: Kept this tree's existing include list and appended the new mmcc reset include after it, with the file at its older non-qcom/ path and the mdss@ node name. ]
+- FD_SET() of an fd with n == 31 sets the bits for n = 31-63, as
+  1 << 31 is negative and gets sign-extended.
+- For n >= 32 the shifts are undefined. x86-64, for instance, masks
+  the shift count, so FD_SET(40) and FD_ISSET(40) use the bit of fd 8.
+- FD_CLR() zero-extends ~(1U << n), so it also clears the bits for
+  n = 32-63, whichever fd it is given.
+
+select() on fd 40, for instance, fails with EBADF, or watches fd 8
+instead if that one is open.
+
+Build the masks from 1UL.
+
+Fixes: feaf75658783 ("nolibc: fix fd_set type")
+Assisted-by: LLM
+Signed-off-by: Danish Khateeb <danishkhateeb03@gmail.com>
+Link: https://patch.msgid.link/20260925211600.119116-3-danishkhateeb03@gmail.com
+Signed-off-by: Thomas Weißschuh <linux@weissschuh.net>
+[ sashal: Applied the three FD_* mask fixes to tools/include/nolibc/types.h, since the sys/select.h header doesn't exist on this branch. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/arm/boot/dts/qcom-msm8974.dtsi | 3 +++
- 1 file changed, 3 insertions(+)
+ tools/include/nolibc/types.h | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/arch/arm/boot/dts/qcom-msm8974.dtsi b/arch/arm/boot/dts/qcom-msm8974.dtsi
-index 5ea45e486ed54..0f116dcbe3205 100644
---- a/arch/arm/boot/dts/qcom-msm8974.dtsi
-+++ b/arch/arm/boot/dts/qcom-msm8974.dtsi
-@@ -8,6 +8,7 @@
- #include <dt-bindings/clock/qcom,rpmcc.h>
- #include <dt-bindings/reset/qcom,gcc-msm8974.h>
- #include <dt-bindings/gpio/gpio.h>
-+#include <dt-bindings/reset/qcom,mmcc-msm8974.h>
+diff --git a/tools/include/nolibc/types.h b/tools/include/nolibc/types.h
+index a6f3af0509eb7..a7d29ae5df725 100644
+--- a/tools/include/nolibc/types.h
++++ b/tools/include/nolibc/types.h
+@@ -102,7 +102,7 @@ typedef struct {
+ 		int __fd = (fd);					\
+ 		if (__fd >= 0)						\
+ 			__set->fds[__fd / FD_SETIDXMASK] &=		\
+-				~(1U << (__fd & FD_SETBITMASK));	\
++				~(1UL << (__fd & FD_SETBITMASK));	\
+ 	} while (0)
  
- / {
- 	#address-cells = <1>;
-@@ -1508,6 +1509,8 @@ mdss: mdss@fd900000 {
- 			interrupt-controller;
- 			#interrupt-cells = <1>;
+ #define FD_SET(fd, set) do {						\
+@@ -110,7 +110,7 @@ typedef struct {
+ 		int __fd = (fd);					\
+ 		if (__fd >= 0)						\
+ 			__set->fds[__fd / FD_SETIDXMASK] |=		\
+-				1 << (__fd & FD_SETBITMASK);		\
++				1UL << (__fd & FD_SETBITMASK);		\
+ 	} while (0)
  
-+			resets = <&mmcc MDSS_RESET>;
-+
- 			status = "disabled";
+ #define FD_ISSET(fd, set) ({						\
+@@ -119,7 +119,7 @@ typedef struct {
+ 		int __r = 0;						\
+ 		if (__fd >= 0)						\
+ 			__r = !!(__set->fds[__fd / FD_SETIDXMASK] &	\
+-1U << (__fd & FD_SETBITMASK));						\
++1UL << (__fd & FD_SETBITMASK));						\
+ 		__r;							\
+ 	})
  
- 			#address-cells = <1>;
 -- 
 2.53.0
 
