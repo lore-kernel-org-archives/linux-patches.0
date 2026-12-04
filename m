@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384758;
-	b=J7jMIHLzCVUYIdUoztpMSTK6LLZI1LJsTdm7LV4CfCPnxjCiKToWp6JE6C26WGAD/9GK
-	 gYoVCFUUkRJ1BBLOiOq8ve1jtXmH/7HKvyxK2k+KLfp+ocaNrMk78VD7aZwpNz13BnPGn
-	 fUtOLfxRE/lFoJ0QIxK3SjYMhkeTc3fsTw5GbCl3fRSqDugLcmqAkb+99nHOxeL2ts8jI
-	 phC0KOLd035vXigJYC1vEiK1m+FTzNDFj+snJcW/2ZmzY8k/2AjMhAlMJgvE5XuxVRXxv
-	 Ya8HvNDt+pPQIixudN/N7I5mzbPrb62MPHrgmlsbsuCYZkO609qM8bcILAEVhUtF97w==
+	t=1796384760;
+	b=ibhHNqL0zCYacVbdIzsc/2/z/yYZE0gMfhEGEaeC4vqIaLIZvPmPe9Ru5rM4ijTncWng
+	 7HkHlFsaaf1ZiE13ksVJSQGKoAYgqUC1U4gAlBRoTlbsNnOM2FMBX6tJ2pP7a8QNcsVB/
+	 7i7v17mOVmYpLva/k/FnzDQ7zGGLmOMoR7nBBGGvV3T+dq9dHhkFwBHf4NDpxAwt7AWVd
+	 9+CvL5A9+39LK2ldSQS51a55UazdDesjIWF9LQ1ChzkZziM3/o2KKMtKUnFO2ZHtdSs2e
+	 1bvijmGxd5EaIQcLjUtulhQ9FXsl2p1Yj/DFm/MPFRgYa8EIAveaN7n/FhEsOT6948w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384758;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384760;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=52/NiBOMumk+mG174N1ekVcqnHkqTSZoyl1VaZ3vgcY=;
-	b=cjUvkOjiU0gyy9OmPNSbwBq8RlnTwfsD76CXIqMdCjYUnwlxffZOm9F5oH2RNRuKCiBs
-	 qpLV3jlcaDJmFdlrkvvumOdkipQqg416bnG7gkfMakvvHgmNZkNUx9FRqkKaXzY3xGt6/
-	 /hg0C5ipqnyhv5lqx8LuSLEIRivKc5BzPvxwlzKuTuCP3QA+DsBUsu9J4dkeVt1XkmhM1
-	 JLXQHHv9UGBiCDIsWnwH/r1DSWZMBTiolbpoGEsMWquj+OKaAIhEwp6LAlW5A+2wGHJxP
-	 czpzFuAfr61Svq4eHNmn6kBvF8SsDSIILe2dozn3cMtNOhcwB07tLRDqHARms/cxyDw==
+	bh=Swjeh0QE0X6EWJGId3PT5Btb1DH1cWjU//qxc/N7BKE=;
+	b=27vWeh5QbZI49SrXipJpSKWP+OE2RY0LNOsX2lrmGqrKiq2X+v9MJYfn7eOvn5n72Qp3
+	 xXvxJPZeex1NO1Ted1xMsGzME+G5zVhNGru2XS4zZtBTpJ/XFF5oCJdok7tHx9MiUFpHk
+	 7QkWnf0e8zhfY3qiUjo+oI6qszRoH3I12Tj3LvSdayusmuTEygA6C2T1bGAaexZ9r/v3T
+	 rlkr1yx+lQhiIAsqownHz4SPsazCfOVBhwSqPB9zYimlWjBumzy2WNfehpdXp9zT/Zi+y
+	 AYYzbHSay1ZzEfG6Sp41TkdAreQA6XionTiVTIimEw3ghKplH+sH0ESV80Eo7/EBuUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QoP8GzAV;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DYg4lfn5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47F7E606A322;
-	Fri,  4 Dec 2026 11:45:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8F12606A322;
+	Fri,  4 Dec 2026 11:46:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QoP8GzAV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B54461F000C2;
-	Fri,  4 Dec 2026 11:45:57 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DYg4lfn5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 035E21F000C2;
+	Fri,  4 Dec 2026 11:45:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384758;
-	bh=52/NiBOMumk+mG174N1ekVcqnHkqTSZoyl1VaZ3vgcY=;
+	s=korg; t=1796384760;
+	bh=Swjeh0QE0X6EWJGId3PT5Btb1DH1cWjU//qxc/N7BKE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QoP8GzAV+G1m12EEdi0hgy4Ut5wmdHmgiSh3enOXc54CAESAD6NKc9xyH0jVwsWQ0
-	 8zEL5oV3+h8oqJW8tdVtDemBWKvDGHzpNTCHGseW3etyNxl2a3SAcI83Wf8qvQrLqT
-	 MOK/6+mFlFsjbTACDmS72jCb9vUQ+N0sCwoIfW4k=
+	b=DYg4lfn5tZGIFfR9tCDH2gtZ8uXNWmhSnSx06P+GTXXMM0NpLPz0fLm2h0NMSplcg
+	 YnYhAPRrwMF5K3o6jQCPkh40qFTSacuZhYCy9KHaGGHtt/dljosKoanld+zdNLcdMC
+	 Gsc7TZlfD7z5tuOqZVMy4I1KmxRmS7R/rxMs/2r4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Eric Dumazet <edumazet@kernel.org>,
-	Chase Hiltz <me@chasehil.tz>,
-	Ido Schimmel <idosch@nvidia.com>,
+	Yuho Choi <oss.patchbox@gmail.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0240/1167] ipv4: route: dont blackhole in-use routes when retiring fnhe routes
-Date: Fri,  4 Dec 2026 18:54:27 +0900
-Message-ID: <20261204100708.321013294@linuxfoundation.org>
+Subject: [PATCH 6.6 0241/1167] ptp: kvm: x86: Leak clock_pair page if changing its encryption fails
+Date: Fri,  4 Dec 2026 18:54:28 +0900
+Message-ID: <20261204100708.347226554@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -70,101 +68,58 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chase Hiltz <me@chasehil.tz>
+From: Yuho Choi <oss.patchbox@gmail.com>
 
-[ Upstream commit ae89f2724db1afa96a1f1b661174fc41ae1e88fa ]
+[ Upstream commit 6a01fb125ba6474cb97f14b68fe5435d3cdd08e5 ]
 
-When a route cached in a nexthop exception (fnhe) is replaced or
-flushed, rt_bind_exception() and fnhe_flush_routes() call
-dst_dev_put() on it. That sets dst->dev to blackhole_netdev and
-dst->input/output to dst_discard*(), but other CPUs can still be
-using the route, e.g. as a noref dst taken from the fnhe under RCU.
-Packets that reach dst_input() or dst_output() after that are dropped.
+In a confidential guest, kvm_arch_ptp_init() shares the clock_pair page
+with the host using set_memory_decrypted(), and kvm_arch_ptp_exit()
+makes it private again with set_memory_encrypted() before freeing it.
 
-If dst_dev_put() runs after a forwarded packet has entered ip_output(),
-ip_skb_dst_mtu() in __ip_finish_output() can return the MTU of
-blackhole_netdev (68), and ip_fragment() can then drop a DF packet and
-send ICMP_FRAG_NEEDED with mtu 68 to its source.
+The untrusted host can make either call fail and leave the page shared.
+Both paths still free the page: the init error path with __free_page(),
+and kvm_arch_ptp_exit() after only a WARN_ON(). The page allocator can
+then hand a page the host can still access to an unrelated user.
 
-Commit 5018c59607a5 ("ipv4: fix race condition between route lookup and
-invalidation") fixed the same race in rt_cache_route() by putting the
-old route on the uncached list instead of calling dst_dev_put(). Do the
-same for routes retired from an fnhe. rt_flush_dev() still moves them
-to blackhole_netdev when their device is unregistered.
+Leak the page in both cases instead, as was done for the same situation
+in commit b9fa16949d18 ("dma-direct: Leak pages on dma_set_decrypted()
+failure") and commit 03f5a999adba ("Drivers: hv: vmbus: Leak pages if
+set_memory_encrypted() fails").
 
-fnhe routes are also retired on fnhe expiry (ip_del_fnhe()) and
-eviction (fnhe_remove_oldest()). Those paths don't bump rt_genid, so
-without the obsolete marking ipv4_dst_check() could still accept the
-route. Keep marking retired routes DST_OBSOLETE_DEAD, as dst_dev_put()
-did, so that users that cached them, such as sockets, look up again.
-
-In a netns reproducer that forwards IPv4 traffic over an ip6tnl device,
-with an fnhe for the destination, while the FIB keeps changing, this
-patch stops the mtu 68 ICMPs and the drops.
-
-Fixes: 95c47f9cf5e0 ("ipv4: call dst_dev_put() properly")
-Reviewed-by: Eric Dumazet <edumazet@kernel.org>
-Signed-off-by: Chase Hiltz <me@chasehil.tz>
-Reviewed-by: Ido Schimmel <idosch@nvidia.com>
-Link: https://patch.msgid.link/20261105182640.2999521-1-me@chasehil.tz
+Fixes: 6365ba64b4dbe ("ptp: kvm: Use decrypted memory in confidential guest on x86")
+Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
+Link: https://patch.msgid.link/20261105164324.23501-2-oss.patchbox@gmail.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv4/route.c | 23 +++++++++++++++--------
- 1 file changed, 15 insertions(+), 8 deletions(-)
+ drivers/ptp/ptp_kvm_x86.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/net/ipv4/route.c b/net/ipv4/route.c
-index d9a44430df72d..8528786ec9603 100644
---- a/net/ipv4/route.c
-+++ b/net/ipv4/route.c
-@@ -583,6 +583,17 @@ static void ip_rt_build_flow_key(struct flowi4 *fl4, const struct sock *sk,
- 
- static DEFINE_SPINLOCK(fnhe_lock);
- 
-+/* Other CPUs may still be using @rt, so don't dst_dev_put() it.
-+ * rt_flush_dev() handles it if its device is unregistered.
-+ * Marking it dead makes ipv4_dst_check() fail for users that cached it.
-+ */
-+static void fnhe_retire_route(struct rtable *rt)
-+{
-+	WRITE_ONCE(rt->dst.obsolete, DST_OBSOLETE_DEAD);
-+	rt_add_uncached_list(rt);
-+	dst_release(&rt->dst);
-+}
-+
- static void fnhe_flush_routes(struct fib_nh_exception *fnhe)
+diff --git a/drivers/ptp/ptp_kvm_x86.c b/drivers/ptp/ptp_kvm_x86.c
+index 5e5b2ef785474..ab35b20dfb7df 100644
+--- a/drivers/ptp/ptp_kvm_x86.c
++++ b/drivers/ptp/ptp_kvm_x86.c
+@@ -36,7 +36,7 @@ int kvm_arch_ptp_init(void)
+ 		clock_pair = page_address(p);
+ 		ret = set_memory_decrypted((unsigned long)clock_pair, 1);
+ 		if (ret) {
+-			__free_page(p);
++			/* The page may be left shared, so leak it. */
+ 			clock_pair = NULL;
+ 			goto nofree;
+ 		}
+@@ -68,8 +68,9 @@ int kvm_arch_ptp_init(void)
+ void kvm_arch_ptp_exit(void)
  {
- 	struct rtable *rt;
-@@ -590,14 +601,12 @@ static void fnhe_flush_routes(struct fib_nh_exception *fnhe)
- 	rt = rcu_dereference(fnhe->fnhe_rth_input);
- 	if (rt) {
- 		RCU_INIT_POINTER(fnhe->fnhe_rth_input, NULL);
--		dst_dev_put(&rt->dst);
--		dst_release(&rt->dst);
-+		fnhe_retire_route(rt);
- 	}
- 	rt = rcu_dereference(fnhe->fnhe_rth_output);
- 	if (rt) {
- 		RCU_INIT_POINTER(fnhe->fnhe_rth_output, NULL);
--		dst_dev_put(&rt->dst);
--		dst_release(&rt->dst);
-+		fnhe_retire_route(rt);
+ 	if (cc_platform_has(CC_ATTR_GUEST_MEM_ENCRYPT)) {
+-		WARN_ON(set_memory_encrypted((unsigned long)clock_pair, 1));
+-		free_page((unsigned long)clock_pair);
++		/* Leak the page if it cannot be made private again. */
++		if (!WARN_ON(set_memory_encrypted((unsigned long)clock_pair, 1)))
++			free_page((unsigned long)clock_pair);
+ 		clock_pair = NULL;
  	}
  }
- 
-@@ -1510,10 +1519,8 @@ static bool rt_bind_exception(struct rtable *rt, struct fib_nh_exception *fnhe,
- 		if (do_cache) {
- 			dst_hold(&rt->dst);
- 			rcu_assign_pointer(*porig, rt);
--			if (orig) {
--				dst_dev_put(&orig->dst);
--				dst_release(&orig->dst);
--			}
-+			if (orig)
-+				fnhe_retire_route(orig);
- 			ret = true;
- 		}
- 
 -- 
 2.53.0
 
