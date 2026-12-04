@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386167;
-	b=jxaCkSVrDln+FVSog+z3m/1Y/i3DIBuDT4JQjSJacNqXolmXl+nJQEJppNptSJi0VwwD
-	 G1L/qAZ1KF/F26LdF71XleqGITDyLqDXCnlY297JzxvFaBCO6AH+P9NaVQTZWaIbOHdme
-	 1471QhMmhI0brGnZ9Za5mtwbmW2x3Ukjz/MeO7JcBIHNU1AxIpgz84DkzGpnx5vPSHWWZ
-	 j3ygwyJS9bF8nlHslflfVAWUufKu7AdsYStZ8amRHNKXKtqrmEOscFF+fJvTnZlELBKgt
-	 loQA/P2zFcecjtio/Ltt9fQKlKfatSNayQMStb2hXsJdord3xj5PMu1VSOEtu40mkVQ==
+	t=1796386169;
+	b=GZnz2vwGH3zo9QW00EPxrEzwEQBai6kutjgz2HPZbhpF/DlGeoZIp4+ffRVGclc6spe7
+	 5g20pA/bzL9bCdOVFfZ8wPTGhHdOtQ8rS4O9LItRKTiDFEfZ9WkEYE67328btmQhlJTWs
+	 og4Wpo6u/Aq4uKOjJT7lAhWvHF6GQ/zrW3z8jT8urV50FsFYWwtB84jjTv6v2zOGBh/M+
+	 otRrK3uUkP1MZTyfLSK/e7gVZjpQFt3F6vvKqiCKvUU0KIXrA5msP724nUEAp0rnMbI1w
+	 LN7HQ8gMjAtrtNkekIaBgMFrKkTsuuPOUCIKqMAPw/qfRL7BF5Yl8u/6tLTfwDO0Dew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386167;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386169;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=AVi6/xrTqsUENetN5Hw19g+9dnhEcutOistqCTw+mtk=;
-	b=OiVDWr0Iy6F0LbwHxVjvVp7TNdHki6u3qTZlxSq2eAQsyge6RNjZKY5oEbwBtfvLe+cD
-	 uss4ZhgIJHWrHxQQAtAtVe1TxC3fPPl23Jx/iZG/87X8EsvqPFCwSWQ2HPbs3W9MaX7q6
-	 4jjBgeaJQZjTzU5QTnCd0K5KBQQiKPR/tpjvl+LoBqKJrr2HG0DmaQaVVoxSE5BnPbQ2V
-	 FXh0Is4otqSgJmbj+HMWkezfoYqZ3Vdhk58rSpNxhFLz6hvTq/Dpk/yZgC0RJnPC+aFZI
-	 9QCXUv55coiqbd/epLIrTZj4SSIEdesbYdhIMot2H2gT7+Y1rS07uY1/b7KkVM+XydA==
+	bh=quBFNRXMMUPAF6nlvGvAtgk3inK43+mOFLssp7DWHOg=;
+	b=guAknesMcVoFyRzHmH6VGQrCDVSSfTHlhvZAyL4Q9nrPMWnWKjZ1RpGFycmMSErLpBFC
+	 +QEccFCmo1G37Ym/ZrsKdNhhpzji1tuaJLufpGRbgJ8WSZd2Gf/gdaxdUvQG3FwA1cjbX
+	 u5W79iYFuhB2pv+j/HfDkJFAJeFc1y+0VoYByA9pgIKgKHMa0ZdnOY/JCdjTJHlAjvtfH
+	 ejkJvPimlUszJiuc9aNtWuTsDqxwChmDQ+7SvYD+Gwg1p17AczN+a6bL85u86I7FNb00e
+	 lgcQezx/r/ec88lyufC0LalKPKfkPsC18/ny39muJnK2SlHp3OFpWs+JF2nzTkC/3XA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="pjy96/r0";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=p8DpATsr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C18E9606A32D;
-	Fri,  4 Dec 2026 12:09:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DABA1606A32C;
+	Fri,  4 Dec 2026 12:09:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pjy96/r0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B6CC1F000CE;
-	Fri,  4 Dec 2026 12:09:26 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=p8DpATsr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 516551F000CE;
+	Fri,  4 Dec 2026 12:09:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386167;
-	bh=AVi6/xrTqsUENetN5Hw19g+9dnhEcutOistqCTw+mtk=;
+	s=korg; t=1796386169;
+	bh=quBFNRXMMUPAF6nlvGvAtgk3inK43+mOFLssp7DWHOg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=pjy96/r0Rpj6ifCxJTqi3sHjin+7Elg8CXB0QaLLORwuWoR8n0QW7RAqhh5ZtCAeE
-	 ml4X9EFJ9IEOWttsdqk2ApmxrPksLCeSUM6UzhP3msQpyTAaHl7+3ki27dTMl4Tzau
-	 i65JXkRJB+xOnQPIy5GGkCy1MlHym2NVjXCJTmDQ=
+	b=p8DpATsrkZaYN3tOgIgGO9n8dnZxGd3qtNzUxa+oHxprmtARHoVPZ+swWr2MzSiO5
+	 sXfWIt890QTlbPVGtq/+c05TvPsfU/+9lXZl6gpEdqsf0tVa5i937MsWuRxBxtbDk3
+	 4yGaJPjyEmU0t+weMUlPP7tYRC7HURJiqwNWQgtk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
-	Amir Goldstein <amir73il@gmail.com>,
+	liuyong <pkfxxxing@gmail.com>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Paulo Alcantara <pc@manguebit.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0814/1167] ovl: do not read the flags of a put upper dentry in lookup
-Date: Fri,  4 Dec 2026 19:04:01 +0900
-Message-ID: <20261204100723.327057209@linuxfoundation.org>
+Subject: [PATCH 6.6 0805/1167] smb: client: validate descriptor headers before query result allocation
+Date: Fri,  4 Dec 2026 19:03:52 +0900
+Message-ID: <20261204100723.093374706@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,59 +69,91 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Amir Goldstein <amir73il@gmail.com>
+From: liuyong <pkfxxxing@gmail.com>
 
-[ Upstream commit 7031366be218f291592a7ad38bc34a7cd1459737 ]
+[ Upstream commit ffb59029c0d52bf76fdd2678f5d6fd13e26220dd ]
 
-ovl_lookup_layers() passes ctx->upperdentry to ovl_get_inode(), which
-takes over the reference. If an overlay inode for the upper inode is
-already cached, as for a second hard link, ovl_get_inode() puts the
-dentry and returns the cached inode. ovl_lookup_layers() then passes
-the put dentry to ovl_dentry_init_reval(), which reads its d_flags.
+query_info() uses the server's returned length instead of the caller's
+minimum when a dynamic result is requested. A zero-length ACL response
+can therefore return ZERO_SIZE_PTR to id_mode_to_cifs_acl(), whose
+ownership-change path reads dacloffset before checking the header size.
+A KASAN-enabled test shows a read at address 0x20 and a kernel Oops.
 
-With a local upper fs the put dentry usually stays in the dcache, but
-with a FUSE upper whose entry has timed out, dput() kills it, so this
-is a use-after-free.
+Validate the returned range and the caller's minimum before allocating
+the dynamic result. Keep the reported length zero if validation fails.
 
-Fix this by taking the revalidate flags from the upper dentry of the
-overlay inode, which is the one that ovl_dentry_revalidate_common()
-revalidates.
+Use the security descriptor header size as the minimum in SMB2_query_acl().
+DACL-only and SACL-only xattr queries do not require owner and group SIDs,
+so enforcing MIN_SEC_DESC_LEN would reject short descriptors that these
+queries could previously return. The rewrite paths validate the required
+owner/group SIDs and DACL separately before using their contents.
 
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-986db859-840c-479d-944c-b9c43b93377e
-Fixes: bccece1ead36 ("ovl: allow remote upper")
+These issues were discovered and fixed by Qihoo 360's Tulongfeng
+multi-agent system.
+
+Fixes: 9ee2afe5207b ("cifs: prevent copying past input buffer boundaries")
 Cc: stable@vger.kernel.org
-Signed-off-by: Amir Goldstein <amir73il@gmail.com>
-[ sashal: Moved ovl_dentry_init_reval() into the upperdentry/ctr block using this tree's inline locals (upperdentry, inode) instead of the later-refactored ctx struct fields. ]
+Signed-off-by: liuyong <pkfxxxing@gmail.com>
+Reviewed-by: Namjae Jeon <linkinjeon@kernel.org>
+Signed-off-by: Paulo Alcantara <pc@manguebit.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/overlayfs/namei.c | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ fs/smb/client/cifsacl.h | 14 --------------
+ fs/smb/client/smb2pdu.c | 11 ++++++++++-
+ 2 files changed, 10 insertions(+), 15 deletions(-)
 
-diff --git a/fs/overlayfs/namei.c b/fs/overlayfs/namei.c
-index b932b3b7bcea0..71e9816fdde6b 100644
---- a/fs/overlayfs/namei.c
-+++ b/fs/overlayfs/namei.c
-@@ -1323,9 +1323,17 @@ struct dentry *ovl_lookup(struct inode *dir, struct dentry *dentry,
+diff --git a/fs/smb/client/cifsacl.h b/fs/smb/client/cifsacl.h
+index 31b51a8fc2561..ebc1b7c08c6ad 100644
+--- a/fs/smb/client/cifsacl.h
++++ b/fs/smb/client/cifsacl.h
+@@ -93,18 +93,4 @@ struct owner_group_sids {
+ 	struct owner_sid group;
+ } __packed;
  
- 		if (metacopy_size > OVL_METACOPY_MIN_SIZE)
- 			ovl_set_flag(OVL_HAS_DIGEST, inode);
--	}
+-/*
+- * Minimum security identifier can be one for system defined Users
+- * and Groups such as NULL SID and World or Built-in accounts such
+- * as Administrator and Guest and consists of
+- * Revision + Num (Sub)Auths + Authority + Domain (one Subauthority)
+- */
+-#define MIN_SID_LEN  (1 + 1 + 6 + 4) /* in bytes */
+-
+-/*
+- * Minimum security descriptor can be one without any SACL and DACL and can
+- * consist of revision, type, and two sids of minimum size for owner and group
+- */
+-#define MIN_SEC_DESC_LEN  (sizeof(struct smb_ntsd) + (2 * MIN_SID_LEN))
+-
+ #endif /* _CIFSACL_H */
+diff --git a/fs/smb/client/smb2pdu.c b/fs/smb/client/smb2pdu.c
+index 24863ba8a0926..c24f912581f48 100644
+--- a/fs/smb/client/smb2pdu.c
++++ b/fs/smb/client/smb2pdu.c
+@@ -3927,6 +3927,14 @@ query_info(const unsigned int xid, struct cifs_tcon *tcon,
+ 				ses->Suid, info_class, (__u32)info_type);
  
--	ovl_dentry_init_reval(dentry, upperdentry, OVL_I_E(inode));
-+		/*
-+		 * ovl_get_inode() puts upperdentry if it finds a cached
-+		 * inode, e.g. for another hard link, so use the upper dentry
-+		 * of the inode.
-+		 */
-+		ovl_dentry_init_reval(dentry, ovl_i_dentry_upper(inode),
-+				      OVL_I_E(inode));
-+	} else {
-+		ovl_dentry_init_reval(dentry, NULL, NULL);
-+	}
+ 	if (dlen) {
++		rc = smb2_validate_iov(le16_to_cpu(rsp->OutputBufferOffset),
++				       le32_to_cpu(rsp->OutputBufferLength),
++				       &rsp_iov, min_len);
++		if (rc) {
++			*dlen = 0;
++			goto qinf_exit;
++		}
++
+ 		*dlen = le32_to_cpu(rsp->OutputBufferLength);
+ 		if (!*data) {
+ 			*data = kmalloc(*dlen, GFP_KERNEL);
+@@ -4000,7 +4008,8 @@ SMB2_query_acl(const unsigned int xid, struct cifs_tcon *tcon,
  
- 	revert_creds(old_cred);
- 	if (origin_path) {
+ 	return query_info(xid, tcon, persistent_fid, volatile_fid,
+ 			  0, SMB2_O_INFO_SECURITY, additional_info,
+-			  SMB2_MAX_BUFFER_SIZE, MIN_SEC_DESC_LEN, data, plen);
++			  SMB2_MAX_BUFFER_SIZE, sizeof(struct smb_ntsd),
++			  data, plen);
+ }
+ 
+ int
 -- 
 2.53.0
 
