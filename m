@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380312;
-	b=UmfFEQHWsB9Ehp+NK9QZQTCW0fXh/xL5pED8wJZH/dSKKmLw3L+nBpsIIfzidjnsOGlA
-	 7u9Fhziq4nkZD75pdiL4jhGVlqsEegp3MLjqWIV/hKfyaM9jlDghqvh9TwVf7OLVcoyek
-	 WLY2hIjM/vVUIcbjsvrGWfXTuDPB0DW4Tb7X/KaQPjL3u/XYfInJgovQHQ7Jp7jOd1G2b
-	 51XmDu+URJ/bs9fPa8RiHzWjFV93npJlTfLPlTaWSO+2TNLVogcUiwiiakSE+YJ8bzf8p
-	 pC5ypd2ToUzeQ+by7R42Km3z6REsT1SipcRQDvjSi4Qpx/CjYV9NWOcJqVfhb2BtEww==
+	t=1796380315;
+	b=s3WfMwqDiO7K56Gnt21V8pLAxnnNPQYZnjBvW2MfZUQsyGnS4K4xQbK4N6qvB88PDgpO
+	 o0UxkKE7Lyc3IQrEAK/phVVxXTOLkjXjxOYFXAB2SAX1i3sFQOZeFtDl/HO7fvz0luzrE
+	 as70WmgpXb8VLxnJA/NNWeaoNBMiMKAfjleinsSMXT4kcTIjCacZMToJ64vk2Tk/2GX/V
+	 ltebeLyd49JgYe8+9bd9PD6WL/cfwqDPiworKHQ5Hx5UzUYQ3DjIM8VeOFdIvv8eIi3qj
+	 jeFQqSU9eLWouYdoJ/cTR8W79c6omHfY6hrss+4KAkxG4JXrjCjbiOf3jmCZWUlyoMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380312;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380315;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=6775R7CQL8pmoWpQjypp2q7Gg8qTCwLNJhy34uIDIKQ=;
-	b=K+xY0CZWvwKXoVWCta6HngrWXHd+WK4R8vR5/+vZgvmfXdM16erojNYtxgdMa1PQeZFE
-	 Q5ph7JHF+w6t3xrjvz3MW2svdcBsfKmm21jlSRBPEvx6mVrVF/A2FPolvIvJuO03eeKWf
-	 LeOWkPLtGxIRzTKHn9hO77mpl7/DHMuhs/WGvV3QuZuzK9Hkk7l4SSpK3gmho3wBz3fO/
-	 XojleoewB5ActLwqEVbTE8N+lDXQARpyYduOhb5txF3vHZjxE2krhv2GGDlSn91AEJxde
-	 0kX+OaW2P+WbajTygJoU3z/5WmAg3Ws9Bo8STFAAJhDN2GwYqJ3ias02UUqIqRvyLrw==
+	bh=WHvvJHgsJrbjiLOcMWjW1pQVgbRlOrDzJ+0ARkxqnbA=;
+	b=lWFovEOiGl3QjjEl9uVg0a6aVoQMMMNHZYmAeWgs/iFJFe6Oop7SajVYfuwgfxn/+OED
+	 0M9Wn4rNxPNs2yoX6Uvgbmpcwnfbi4au8HnB+IN/ulojNstFsb3a5YjJWNOHOHq/nrgQU
+	 vCL+lRbohjrWQudtumeSTgTxKMVSlYp6KGWgvv1ce0HpeqsLvvxopHYEdP839/oAkOC5F
+	 j24FS1Oiwt0RP2XfTLFZ1pGMOO+EMrJus8imUPFz0blaF+kJMRhSolEvLPDvJdqsnyREh
+	 gdW0ecBVIHAaecMOStVXbHiAYhn9EDKl1X+0161SPPvQQ2Rzm6jzTMgG7qO67phIn7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RItwgtmD;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="kZNF/vK5";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7806606A32C;
-	Fri,  4 Dec 2026 10:31:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED0B0606A68C;
+	Fri,  4 Dec 2026 10:31:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RItwgtmD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2DBAE1F00897;
-	Fri,  4 Dec 2026 10:31:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kZNF/vK5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 678781F00A0A;
+	Fri,  4 Dec 2026 10:31:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380312;
-	bh=6775R7CQL8pmoWpQjypp2q7Gg8qTCwLNJhy34uIDIKQ=;
+	s=korg; t=1796380314;
+	bh=WHvvJHgsJrbjiLOcMWjW1pQVgbRlOrDzJ+0ARkxqnbA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RItwgtmDXLkGGH/2c+AisRBwfpHVNEb+QYCbBQ3BNAPGvp5+lcU4DgmUvXyFQvtFZ
-	 duN6WiSWta5ejfg83wUH2FTB1YkjFRDTd1WL71jZYYPCUBhR+twxoLExNifl9jK/uL
-	 HwU5cnVj0VJPLeXTBBt5iWZ/IVJGlS50wTOsPQc0=
+	b=kZNF/vK57oUVvTKLUQ3KqSWNx9Y8Odrs2AjGvy06yOPFSylhhcvOKJMRGydmBMpb3
+	 I884VaP2aETSd+Oe72MqUmXDOs16HL1YRKpFcVEQG2wN0Jtm4iVzdAs1OA3EBpja04
+	 OEr7zTQgEqan8zVVLJfdduAqAmnaOyFPzVd3MtYg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -45,9 +45,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Filipe Manana <fdmanana@suse.com>,
 	David Sterba <dsterba@suse.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 217/742] btrfs: fix race between concurrent sync direct IO writes
-Date: Fri,  4 Dec 2026 19:01:21 +0900
-Message-ID: <20261204100640.843980314@linuxfoundation.org>
+Subject: [PATCH 7.3 218/742] btrfs: zstd: fix UAF due to race between putting workspace and reclaim
+Date: Fri,  4 Dec 2026 19:01:22 +0900
+Message-ID: <20261204100640.869650943@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -71,79 +71,73 @@ Content-Transfer-Encoding: 8bit
 
 From: Filipe Manana <fdmanana@suse.com>
 
-[ Upstream commit ad4bb983915d8588dc9dd3aeb60cf58aff574e3b ]
+[ Upstream commit 2d8b3d9b210a388129e41757372d70c66ae20a5b ]
 
-If we have a direct IO write within i_size, we lock the inode's VFS lock
-in shared mode, which allows for concurrent direct IO writes within
-different ranges of the file, which is an important optimization for many
-applications such as databases.
+When we put a workspace with a level matching the requested level, we add
+it back to the lru list of the workspace manager and set the timer to
+run the reclaim function (zstd_reclaim_timer_fn()). If that workspace than
+gets used by some other task, obtained with zstd_find_workspace(), for
+some compression level lower than the workspace's level, we set the
+workspace's req_level field to the requested level (done in
+zstd_find_workspace()) and leave it in the lru list without updating the
+last_used field of the workspace. Once the last_used field ages past the
+ZSTD_BTRFS_RECLAIM_JIFFIES value, when zstd_put_workspace() is called it
+skips the lru update branch because the workspace's req_level does not
+match its level, and then it sets its req_level to 0 before releasing
+the workspace manager's lock - and after that and before
+zstd_put_workspace() does:
 
-However if we have a sync direct IO write within i_size, it locks the
-inode in shared mode and then enters fsync through the call to the
-iomap_dio_complete() function from iomap using the shared lock. This
-means that if we have another concurrent direct IO write that locks the
-inode in shared mode and the fsync is in fast mode (the inode flag
-BTRFS_INODE_NEEDS_FULL_SYNC is not set), the fsync does not wait for
-the ordered extent created by the concurrent direct IO write to complete
-before logging its extent map. The fsync code relies on direct IO writes
-to create ordered extents and wait for their IO to finish while holding
-the inode's lock, while the fsync should hold the inode lock in exclusive
-mode. This means that this race can end up persisting a log tree with
-file extent items that point to extents that were not yet written when
-the log is synced.
+  if (workspace->level == clip_level(ZSTD_BTRFS_MAX_LEVEL))
+       cond_wake_up(&zwsm->wait);
 
-Fix this by always taking the inode lock in exclusive mode if we have a
-sync write.
+the reclaim function, zstd_reclaim_timer_fn(), can run, see the workspace
+in the lru list and see that it has a req_level of 0 and an expired
+last_used time, and therefore call zstd_free_workspace() to free the
+workspace, right before the task that is putting the workspace executes
+the code above to read its level.
 
-This issue was identified by Sashiko in the link below, which identifies
-two different races between direct IO writes and fsync. The race fixed
-here is the second case identified by Sashiko in the link below. The first
-race is already being fixed in a separate patch from Josef.
+Fix this by reading the workspace's level before unlocking the workspace
+manager in zstd_put_workspace().
 
-Link: https://sashiko.dev/#/bug/linux-ee047626-2fa7-46d5-b543-861136993fc7
-Fixes: 939b656bc8ab ("btrfs: fix corruption after buffer fault in during direct IO append write")
+Link: https://sashiko.dev/#/bug/linux-92b08485-a86c-4bb5-9138-fa80c84389f0
+Fixes: 3f93aef535c8 ("btrfs: add zstd compression level support")
 Reviewed-by: Qu Wenruo <wqu@suse.com>
 Signed-off-by: Filipe Manana <fdmanana@suse.com>
+Reviewed-by: David Sterba <dsterba@suse.com>
 Signed-off-by: David Sterba <dsterba@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/btrfs/direct-io.c | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
+ fs/btrfs/zstd.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/fs/btrfs/direct-io.c b/fs/btrfs/direct-io.c
-index ed3914257d395..e7c3647c0f739 100644
---- a/fs/btrfs/direct-io.c
-+++ b/fs/btrfs/direct-io.c
-@@ -896,9 +896,13 @@ ssize_t btrfs_direct_write(struct kiocb *iocb, struct iov_iter *from)
- 	 * If the write DIO is within EOF, use a shared lock and also only if
- 	 * security bits will likely not be dropped by file_remove_privs() called
- 	 * from btrfs_write_check(). Either will need to be rechecked after the
--	 * lock was acquired.
-+	 * lock was acquired. Also if this is a sync write we will need to fsync
-+	 * and therefore we must lock in exclusive mode, otherwise we would race
-+	 * with other concurrent DIO writes and the fsync would not wait for
-+	 * their ordered extent to finish IO before logging the new extent maps.
- 	 */
--	if (iocb->ki_pos + iov_iter_count(from) <= i_size_read(inode) && IS_NOSEC(inode))
-+	if (iocb->ki_pos + iov_iter_count(from) <= i_size_read(inode) &&
-+	    IS_NOSEC(inode) && !iocb_is_dsync(iocb))
- 		ilock_flags |= BTRFS_ILOCK_SHARED;
+diff --git a/fs/btrfs/zstd.c b/fs/btrfs/zstd.c
+index 082f653464c8e..610f87da19faf 100644
+--- a/fs/btrfs/zstd.c
++++ b/fs/btrfs/zstd.c
+@@ -340,6 +340,7 @@ void zstd_put_workspace(struct btrfs_fs_info *fs_info, struct list_head *ws)
+ {
+ 	struct zstd_workspace_manager *zwsm = fs_info->compr_wsm[BTRFS_COMPRESS_ZSTD];
+ 	struct workspace *workspace = list_to_workspace(ws);
++	bool wakeup;
  
- relock:
-@@ -920,6 +924,13 @@ ssize_t btrfs_direct_write(struct kiocb *iocb, struct iov_iter *from)
- 		goto relock;
- 	}
+ 	ASSERT(zwsm);
+ 	spin_lock_bh(&zwsm->lock);
+@@ -363,9 +364,14 @@ void zstd_put_workspace(struct btrfs_fs_info *fs_info, struct list_head *ws)
+ 	list_add(&workspace->list, &zwsm->idle_ws[workspace->level]);
+ 	workspace->req_level = 0;
  
-+	/* Sync writes must use exclusive locking, see the comment above. */
-+	if ((ilock_flags & BTRFS_ILOCK_SHARED) && iocb_is_dsync(iocb)) {
-+		btrfs_inode_unlock(BTRFS_I(inode), ilock_flags);
-+		ilock_flags &= ~BTRFS_ILOCK_SHARED;
-+		goto relock;
-+	}
-+
- 	ret = generic_write_checks(iocb, from);
- 	if (ret <= 0) {
- 		btrfs_inode_unlock(BTRFS_I(inode), ilock_flags);
++	/*
++	 * Check if we should wakeup before releasing the lock because after
++	 * that the reclaim function can run and free the workspace.
++	 */
++	wakeup = (workspace->level == clip_level(ZSTD_BTRFS_MAX_LEVEL));
+ 	spin_unlock_bh(&zwsm->lock);
+ 
+-	if (workspace->level == clip_level(ZSTD_BTRFS_MAX_LEVEL))
++	if (wakeup)
+ 		cond_wake_up(&zwsm->wait);
+ }
+ 
 -- 
 2.53.0
 
