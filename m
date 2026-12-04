@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379919;
-	b=MX4DC5SXajAhMHCkXhXx3DzdEgzvdetqBW820EswDkCKLeEhueEo8VHNntuLVdfgpwsb
-	 dL4i3+B/0RGB7hR9/jOqwUH05riikZGKYCVuZGAzNvE7EZ75dXLUjnYdTrfk0sIiOarYv
-	 EyAkYXB9HsCFb5AWYRYkCM7a6Xqvrebu0bVDO288jNDeeo5vu1qTvlOdwsWezVGCU9/wZ
-	 yGvsjJDt+rAD36k5RPZ8SLEks6IFXs2LWH80+6YR//TrdHYGzNOF6KI0d/NSc4TEkpoEC
-	 eqDB9fqQpM6SvEgHAAMdqr4wO4LzUc1jB/092YLv4gDztvjt7Rw4prL2MGesqS/ovuQ==
+	t=1796379922;
+	b=EOurYaFe+pF0lADF++ciiIfwfjnGMn0gKRlmmL3CJ7EUmq2aSLqzsdKUybbAPAKrH4TC
+	 1Hv/0t/Lb9LcI+JWEoHbN9/oz6w1riBL2qDwlD4QD3f+6aAmyujFlig+cfG/Lr1hqZUza
+	 lZ9voYxsBe8ZwZdID1ujY7RmxWsIFvbHz8zc0/0dUyqBd4I5J16hr9IonJIkkmZsFNqeq
+	 D59ooQ/0wH3nRnWq+4krtAz6NYcqWgx8tjTrlM04Lup+Iq6JHxoMU5TRRxrxpFi2bYi8j
+	 Of14Uv/ptB6+ZBDcCbqykVljN6VKhPZBFIR9QZoSIMD7iGsIiJ1TyOxUzB1xLlN5mpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379919;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379922;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=XUA/Kx1d3KQpnXXJgDT94PAzdFG6XlmCLVEPlzlelJs=;
-	b=muk6hZwrwDMxGgrIwB2DFpSbdML/q1JYYgSfPfRt5JdMbABQSw7+lt+P8sScNFOW5WXA
-	 ibNE9e5ViQGGi++EZY7SPG7+CIa41yGvec/5pSALpuMiUn9t1I6ar0CMJyQRl1md5s8fo
-	 s+bcPQMUyY4i83T8XACwZW3j9ZTL5QLm+RdVqN2FZcEEnVDQcGz+6lj4oc8J4IglUd2CP
-	 OsvB4ne2WlPlfn+OMXUGvJ2FuRyVMgMiNHBdc2T0t2DlJrEzCGKJqSyKLZVewZT462P8X
-	 CoYUn9GnmaG3N0DnJ+8Pfb6k0SIhT/LOj/cx6LWK2xvdtKJMEVSnPqyL7uGTqy0TvmA==
+	bh=hNeIMlTcALHetXxmo0XxN2Y/EFXSwo0M8TpwQIse5io=;
+	b=MbHTjzkTMlv23KZ4OcPnasesIL8yJpeY2VvNVplz5qzMtKsTDrgm0cjUR1F5CCAc58b9
+	 BGGb80J7JW61jIgDT3JV4kMKubBB7ifPYmXXNnMqWZWsX3mLFk7Px0U1YkztjH7cplPYx
+	 1rOS9ar4JM7okIC/4KKz5WxFzi+pu2vom/tMrhle2gLzslNqwzeVM35TMHoJXGYUvacDm
+	 aioLLd/2qgck7rHXLSvV7mYtkN/jID/547tnx/8mBEBcG8N8oDXNLhbTbRGA6gnwOGS5b
+	 QuHeNSs2wP3dzbsY5HgRbSNGBFTuR3lSipyV7zuHjcIMqHgq1pcBk9dewFSmu57+++Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YuIT66tK;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=V02tB+WB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCFBC606A33A;
-	Fri,  4 Dec 2026 10:25:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 526F1606A332;
+	Fri,  4 Dec 2026 10:25:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YuIT66tK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 594081F00931;
-	Fri,  4 Dec 2026 10:25:19 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=V02tB+WB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8AC501F000C2;
+	Fri,  4 Dec 2026 10:25:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379919;
-	bh=XUA/Kx1d3KQpnXXJgDT94PAzdFG6XlmCLVEPlzlelJs=;
+	s=korg; t=1796379922;
+	bh=hNeIMlTcALHetXxmo0XxN2Y/EFXSwo0M8TpwQIse5io=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YuIT66tKEI6SOF4FnWbvwEDDdLxajPKbrzimCLbIh2zKm2MEgukyOtzvfxcjQArk9
-	 +8GqPsVCx7emxBJabiqE6WUw6dcWXHuB8sChhc6IFDtoZtV52soyqfa9nZ90VVqjQe
-	 VBdf8l1q3Vf38fSw4//cs1LjzFcJZ8MrkXmmJx6A=
+	b=V02tB+WBMUFo4cU2lNCJmG3QEZBjqNXj4KrwZNSAqNtj2fzfSRxnGpWqSVZUowkQu
+	 Q7uBU7akMMMNP/En3zwkKl5mSaPVzaqqTGeMIkVmTH7YBvEsvXXNNx6aWHt9dPX2D9
+	 lEOXzjIBqZhVhZbV7hbF9mymxGTkv1Nhsa7nqXH4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Liviu Dudau <liviu.dudau@arm.com>,
+	"Rob Herring (Arm)" <robh@kernel.org>,
 	Sudeep Holla <sudeep.holla@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 050/742] firmware: arm_scmi: Update ARM_SCMI_HAVE_TRANSPORT rationale
-Date: Fri,  4 Dec 2026 18:58:34 +0900
-Message-ID: <20261204100636.405446471@linuxfoundation.org>
+Subject: [PATCH 7.3 051/742] arm64: dts: arm: corstone1000-a320: Fix GIC redistributor region size
+Date: Fri,  4 Dec 2026 18:58:35 +0900
+Message-ID: <20261204100636.431290929@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -68,34 +69,38 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Geert Uytterhoeven <geert+renesas@glider.be>
+From: Rob Herring (Arm) <robh@kernel.org>
 
-[ Upstream commit e637b774416775d09540070ceecf972c59070d90 ]
+[ Upstream commit 5ac351938cae58c5cd1b356f9d0aae2e243c11ad ]
 
-Not enabling any transports no longer breaks the build.
+The Arm Corstone1000-A320 has a GICv4 which means the redistributor
+region should be 4x256KB rather than 512KB. This issue didn't become
+apparent as SMP was disabled as a work-around in early versions of the
+FVP.
 
-Fixes: c0397c85b53d0bc6 ("firmware: arm_scmi: Use WARN_ON() to check configured transports")
-Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
-Link: https://patch.msgid.link/48c4bed8036dcb55f554f513ce2ae61807c5677d.1790684637.git.geert+renesas@glider.be
+Fixes: 87599f1843d3 ("arm64: dts: arm/corstone1000: Add corstone-1000-a320")
+Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
+Signed-off-by: Rob Herring (Arm) <robh@kernel.org>
+Link: https://patch.msgid.link/20261005210506.2118052-2-robh@kernel.org
 Signed-off-by: Sudeep Holla <sudeep.holla@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/firmware/arm_scmi/transports/Kconfig | 2 +-
+ arch/arm64/boot/dts/arm/corstone1000-a320.dtsi | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/firmware/arm_scmi/transports/Kconfig b/drivers/firmware/arm_scmi/transports/Kconfig
-index 57eccf316e26b..66b10f511827c 100644
---- a/drivers/firmware/arm_scmi/transports/Kconfig
-+++ b/drivers/firmware/arm_scmi/transports/Kconfig
-@@ -5,7 +5,7 @@ config ARM_SCMI_HAVE_TRANSPORT
- 	bool
- 	help
- 	  This declares whether at least one SCMI transport has been configured.
--	  Used to trigger a build bug when trying to build SCMI without any
-+	  Used to trigger a runtime warning when enabling SCMI without any
- 	  configured transport.
+diff --git a/arch/arm64/boot/dts/arm/corstone1000-a320.dtsi b/arch/arm64/boot/dts/arm/corstone1000-a320.dtsi
+index f0937914350c5..f895a024fc920 100644
+--- a/arch/arm64/boot/dts/arm/corstone1000-a320.dtsi
++++ b/arch/arm64/boot/dts/arm/corstone1000-a320.dtsi
+@@ -73,7 +73,7 @@ gic: interrupt-controller@1c000000 {
+ 		#size-cells = <1>;
+ 		interrupt-controller;
+ 		reg = <0x1c000000 0x10000>,
+-		      <0x1c040000 0x80000>;
++		      <0x1c040000 0x100000>;
+ 		interrupts = <GIC_PPI 9 IRQ_TYPE_LEVEL_LOW>;
+ 	};
  
- config ARM_SCMI_HAVE_SHMEM
 -- 
 2.53.0
 
