@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382770;
-	b=0SCZtfiPyLnt9zHP6dy7JsG0jZwVHiSG6IAJaxhxKpEoK3KANMc4W6Q5Dfw3YCGNifIu
-	 iBw1/OkdBRzgMo7aMvzNmFrH5zkDFdFFhUuRM2SvQVZIEc/3bhY9y839ryUfas/KKTQz8
-	 xJA0zMoRsAixUUmz+gO7jxLs448rf1knE1Toax1XzeiF2M8iEs1bw8byQgkEyXOyHx0Wy
-	 ltgZ2fqHnFhbyTJ+RsY9lNSEmRjZLoRnvnT3R3h1inBZqdxv5RGbdlh2mdGTqYchT1IZP
-	 YbmIEbxCl1Jsdnn2J5w7tcr1RaAT7nSG+EDuuIFDySTtlLXUQbJxYy/ypqGOsFEvPDg==
+	t=1796382773;
+	b=Kem5msQAG/3KTjUKZMFKEurDmn14HuZKd8qLsOCfMyS9oyMeEL4BzQJ1sKel4vI9QClV
+	 JmRPqXSoWkVo3hFFQIJQwRgQ9IiaGXZuM6z3Dvl7fGVQBWBgjGlJ4eJBWcdy77ukfWuXs
+	 mtmsOMzcDTFhiGI244weQZMtVfo5aPb5RZIYa9/mMaaAgns/82LzSZc6lIf1mDAsityXB
+	 p7mLVpPRIi65m9gByutpez7dQoD96I07ozPGsaBQQoo+HJ6PTskizxlcZeEhx1V/hpscW
+	 aexoCIPVK3F0SFmy5WcNJM4FreyoHzkumC8XikzBbvX502LO3+1FY9MSXJkgi4++mJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382770;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382773;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=93e99csS5Dt/v8Biuo1Vg/UbBuLnP79oUDAQjyUTROo=;
-	b=H+GPVH5R1WQJBhl3GmKq/tY89bB+vbKdjFevUCTf6CiqEAx7U4c3LH4qgrQgjp/1Coxu
-	 22N/15vrd6NooMwnt/nbCpMbaqfihwjvxcoOS8FUzr1TlU8v2nHIiX/PRupwd4IdMcYtp
-	 iA2XoEuP/GmMUc3PeMZmtL1QxmAsP7y+aECRp+oipbCo+tYq/uT2CZguTkTwrPGQp9zZK
-	 7UvXSIyY6h2GUObPqdoH7ZmbJwNJDjWP0iwVcb3gPoCi7WzWFPWb7JeXwBcThXsf0SwRZ
-	 Nj5JgY6Q5HXgzZWDmN/UjOBPkkCxF2du6rzqbytEqQcVYJqpkUkpkIXpsnPJ9T/otJQ==
+	bh=wWNo/mO3lW4/WrTetc7PIfuWtGmgeFTKW5cd+ikNZfI=;
+	b=GXvq/RgqdS7e/JblbVflweV6CaiJVpuct+KUcguL3i5WevCvGxnpy4RcCdQslbG495CO
+	 MOndUtDOpJu7HjK3ctn8IPnCNzK3Fnz0bPJQWW1N3ujFYh4yODa3e8Imuy83+SSsoUi5I
+	 +Hk1pnRW719SoQ1Dm1AWBFdVNJrBXhefA6P20j1WOXucprD/teXX7fjSQK8U4eZSJaCF6
+	 NsDGa0BMC2PI89PPrOvl3GLOWRGU71Cys9AODJ7cXOsgNn4mF4ZJP8eXVyyTn6bUK6UGs
+	 5lV4mTqLWQiO0zFwmGoZK7+05ld7uOJGz4je8jxvpZm5bF3RlVOjJTof5bfDi42iHxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kxMdfb3h;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zwFE77ji;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D2A1606A32C;
-	Fri,  4 Dec 2026 11:12:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B4CF606A335;
+	Fri,  4 Dec 2026 11:12:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kxMdfb3h
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B93E1F000CE;
-	Fri,  4 Dec 2026 11:12:49 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zwFE77ji
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6928E1F000CE;
+	Fri,  4 Dec 2026 11:12:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382770;
-	bh=93e99csS5Dt/v8Biuo1Vg/UbBuLnP79oUDAQjyUTROo=;
+	s=korg; t=1796382772;
+	bh=wWNo/mO3lW4/WrTetc7PIfuWtGmgeFTKW5cd+ikNZfI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kxMdfb3h7UoklVcBwqJgjsZOycyaDvVeHMq66p8Y89V/qQQ7xdQj+OaqCj1RQoQOG
-	 ccWwDpNt37nJaBvRSVHXWumyjKsK1M0iFvWJGfoBTBVd7dUxHpjUopsg7HfKaXsiAQ
-	 tUzK6WU/Vuv1+5/i5e3yLXAvCCAjS7brz7m/Vxkc=
+	b=zwFE77jiYf7q5oWv7QtM5ZxgHXwFFkRaTpKfe0rgrrUJVLow3ilE8wPV1o5V8TNpr
+	 r2R8xq0dNtKt2ejRbKU2ctpXkbSdznjD/eOQKJGHxKOig7s6LyWn39TY4sBIR0cTug
+	 xK4LCZNeLWxuRkte5JffdWxEMoeTGZeJFmnUfz5w=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kyuwon Cho <kyuwoncho18@gmail.com>,
-	Vincent Donnefort <vdonnefort@google.com>,
-	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>
-Subject: [PATCH 6.18 595/703] tracing: Take trace_access_lock() in tracing_buffers_ioctl()
-Date: Fri,  4 Dec 2026 19:08:14 +0900
-Message-ID: <20261204100643.579660417@linuxfoundation.org>
+	Samuel Holland <samuel@sholland.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18 596/703] Revert "drm/rockchip: dw_hdmi_qp: remove now-redundant call to drm_connector_attach_encoder()"
+Date: Fri,  4 Dec 2026 19:08:15 +0900
+Message-ID: <20261204100643.603978314@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -69,44 +67,36 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Vincent Donnefort <vdonnefort@google.com>
+From: Samuel Holland <samuel@sholland.org>
 
-commit 2891516d90b4dc9d41aa55fde08882e40c7c0336 upstream.
+This reverts commit 1738286ab46261bcf93dd6e1c13f73a0bb2b6e58. It was
+backported without commit dcad6dd16e87 ("drm/display: bridge-connector:
+attach the encoder to the created connector"), which moves the function
+call to generic code. As a result, in v6.18.65, the connector is never
+attached and HDMI output on RK3588 is broken.
 
-tracing_buffers_ioctl() calls ring_buffer_map_get_reader() without
-trace_access_lock, breaking concurrent readers. Take trace_access_lock()
-around ring_buffer_map_get_reader(), matching the other consuming
-readers.
-
-Cc: stable@vger.kernel.org
-Fixes: cf9f0f7c4c5b ("tracing: Allow user-space mapping of the ring-buffer")
-Reported-by: Kyuwon Cho <kyuwoncho18@gmail.com>
-Closes: https://lore.kernel.org/all/179485165154.2547186.6129837870360499372@gmail.com/
-Link: https://patch.msgid.link/20261117082932.3441173-1-vdonnefort@google.com
-Signed-off-by: Vincent Donnefort <vdonnefort@google.com>
-Reviewed-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Fixes: 1738286ab462 ("drm/rockchip: dw_hdmi_qp: remove now-redundant call to drm_connector_attach_encoder()")
+Signed-off-by: Samuel Holland <samuel@sholland.org>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/trace/trace.c |    8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/kernel/trace/trace.c
-+++ b/kernel/trace/trace.c
-@@ -8740,8 +8740,12 @@ static long tracing_buffers_ioctl(struct
- 				return err;
- 		}
+diff --git a/drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c b/drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c
+index 0953ff8073103..f08cdd89b3ed3 100644
+--- a/drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c
++++ b/drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c
+@@ -563,7 +563,7 @@ static int dw_hdmi_qp_rockchip_bind(struct device *dev, struct device *master,
  
--		return ring_buffer_map_get_reader(iter->array_buffer->buffer,
--						  iter->cpu_file);
-+		trace_access_lock(iter->cpu_file);
-+		err = ring_buffer_map_get_reader(iter->array_buffer->buffer,
-+						 iter->cpu_file);
-+		trace_access_unlock(iter->cpu_file);
-+
-+		return err;
- 	} else if (cmd) {
- 		return -ENOTTY;
- 	}
+ 	platform_set_drvdata(pdev, hdmi);
+ 
+-	return 0;
++	return drm_connector_attach_encoder(connector, encoder);
+ }
+ 
+ static void dw_hdmi_qp_rockchip_unbind(struct device *dev,
+-- 
+2.53.0
+
 
 
