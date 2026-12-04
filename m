@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389402;
-	b=WN5dZi5XcwjhDGKFBe2qnS6uiuk7DsuXuq37bOprn3VMijBYSbb++Yn10ZtAp53kvmyY
-	 x2gh4rI+6HThgNo06hpkCy467G3u3n6yuryNWACdLIvs1mnpbCp5Enqy13U05njR5UTbQ
-	 RHC8Bb7sDGra93ko8GTekAWiwlWEjN2RXdPF+/A/wZdLaPfXa4G9swrcp50cJWDJtEZej
-	 qvGedyqKRWHv1KxkgNKpe7P7zOSkoAw1unQffWUSDuedCOSJeJL0lgMCs2mmgfJ+fUju7
-	 hNQWW4yJfNSDi57kWtx0YDtCFvxjytxNPgJLHjFcHw+3oyUgZbKoalGm0CHZpwqfjzA==
+	t=1796389404;
+	b=lIzFiQzRF/CfibJR2DysRPj3cf0ce10dSWmO0kQYVkk5r1Cfif36cmVU+Cf22HlRuKM5
+	 GUV8a6XsWb+WTjOZ+MV3DBe5N8d7VEE1A4NaVDSZn7mA8GtkC6DKDKgJOYmFaAkto3Sfj
+	 LmsPhUTs+LuSUxoz1TXgR4NpRs6+PfP9Vu4dEAHftNiTF0LCuzsU9Mx1tmUeHS3p9LTF/
+	 mBNA0aOCB/IklDoDyzwFKFFGl7fDkHlraHjZNdMzkS9yWc0yvRw3G1EycZWs/hQNuBL59
+	 Y7WGaoF+QGraPn2kUfMhlQuiKSJ5puEoAEha+DdBTexCzht6jlMWNwZZx8HgRFwi9rw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389402;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389404;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=/f5ajha5XbMyQJGDHDY7A7wjBGxWNmmJuZ1+UPOVuVU=;
-	b=Ie1stkw1UG+RplMSMyKRAZ8Cy0njIj25syXbQcA+gAm/TCdz03Zeb7WgXgUJXFl9TKxJ
-	 2HtaW7yk5NR+gcvvdLU13wrW+v8MqrL9i4VOOuWzfaqI2GN2uDeR2e0hgp1Y0XKDzgnbJ
-	 XHx+nVMGATEqOtsEalwQeOZb5Q0/qMX97OAHSfG1WdG+MIkvpyFY21MSMZ6YcyFXzCanA
-	 2ebrFZZpiukcoD+bMmY68Iy0KFqLUD/DH/lhLkDy3ci9LZxL8bD2xvBbvvtCEJ+iFVq2e
-	 mNS2MeZwTaIQgld90jVihH3OT+qUCzpGakQNdrbIszqceyGetyNENfoN7x7V67ReHSg==
+	bh=9DAGNOCSjdgivCPC0twQmDkjVQM/sIZAcg+42QBAr/4=;
+	b=B1VI4hWl1M/2rVmccVScOQvYYMxqdvKEHUt2BL70LHz4dCE6/7u332rVLHanx4KAWWxt
+	 22osd+2DVpC208rUHZoIC1riV1+057nMIhBlAPcrK3StibUiwt0T+Sr2fOKHr2w5Yk5Hg
+	 +pZHE4Tc4ymdz0WcBhgwRZQMEvAU3LTnImvJVSylSsO4PvdgSM2wkdRVNOYvB5rxONeAg
+	 yJUUwZRDr5RDTJXrnCMoSkEi4b+NKxZ5qgQc7/mnDwcyD8CDG5WYXafayWmCgPutbbyJQ
+	 Ir+l8jOj+5G0Dejg2HGCGkmZJ9Mp7f0idyEABSzR7UsuUGt9P/llEMFy5j/LuUE/PDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CPvwW0AW;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yRYkhcOp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10540606A322;
-	Fri,  4 Dec 2026 13:03:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8AEB606A32D;
+	Fri,  4 Dec 2026 13:03:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CPvwW0AW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1BE541F000CE;
-	Fri,  4 Dec 2026 13:03:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yRYkhcOp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B19DB1F0092C;
+	Fri,  4 Dec 2026 13:03:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796389401;
-	bh=/f5ajha5XbMyQJGDHDY7A7wjBGxWNmmJuZ1+UPOVuVU=;
+	s=korg; t=1796389404;
+	bh=9DAGNOCSjdgivCPC0twQmDkjVQM/sIZAcg+42QBAr/4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CPvwW0AWRWY69l/CC0KYhZydQw7ypAsv5WA7sPVaiYuTBw3ZrbotRVg8hAdLkZB64
-	 0HU2CzlCcHTjVWOJ+1wI6agV7x0UbZydV0CXEI8FAFZvo5NcLqlLsve/A2FhrzcrK0
-	 Mkr/ysjxUBqVgOlRHI61j5BC6Tnnj4MaVCcAy1DU=
+	b=yRYkhcOpPbV8W3+6QVDsmPNfEqFScJFYXu1lzyA1APfl/FD6ZnCVhZVMIcMEc+z+J
+	 vkzqDJUdKUvP21nd4Z8bkTyCIfl37EGp3qHeASWvALOsnLtzDNWP+TLv52vnH+3xaM
+	 sYJt4LPcS/2ju9dJSKMPDjyn/jt6CxMMes1xORW0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Gwanhyun Lee <gwanhyunlee@gmail.com>,
-	Junyoung Jang <graypanda.inzag@gmail.com>,
-	Amir Goldstein <amir73il@gmail.com>,
-	Miklos Szeredi <mszeredi@redhat.com>
-Subject: [PATCH 6.1 0937/1059] fuse: skip dcache instantiation for readdirplus names with embedded NUL
-Date: Fri,  4 Dec 2026 19:07:48 +0900
-Message-ID: <20261204100708.296049078@linuxfoundation.org>
+	Lianjie Wang <lian@is.s.u-tokyo.ac.jp>,
+	Viresh Kumar <viresh.kumar@linaro.org>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Subject: [PATCH 6.1 0938/1059] gpio: virtio: bound the line names block by its configured size
+Date: Fri,  4 Dec 2026 19:07:49 +0900
+Message-ID: <20261204100708.320754466@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,48 +68,62 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Junyoung Jang <graypanda.inzag@gmail.com>
+From: Lianjie Wang <lian@is.s.u-tokyo.ac.jp>
 
-commit ae932b1f5727004f585d603e0cbab7e0725c04cf upstream.
+commit 74aee8e06277df39ec10ed043bae0ed5b7a83864 upstream.
 
-FUSE READDIRPLUS can pass a length-bearing qstr with an embedded NUL to
-d_splice_alias().  Unlike verify_dirent_name() in fs/readdir.c, this
-path can create a dentry whose d_name.len extends past the NUL.
+virtio_gpio_get_names() walks the line names that the device returns in
+a block of gpio_names_size bytes, which the driver ends with a NUL, and
+checks each name only after stepping past it. If the block holds fewer
+than ngpio names, the walk reaches the end of the block after the last
+name, and the next iteration starts strlen() at the byte after the
+allocation. With a block that holds one name for four lines, KASAN
+reports:
 
-For such a name, strscpy() in inotify_handle_inode_event() and the
-fanotify name-copy helpers stop early.  The kmalloc() and kvmalloc()
-event-name buffers retain uninitialized bytes within the recorded name
-length, which copy_event_to_user() and copy_fid_info_to_user() can expose.
+  BUG: KASAN: slab-out-of-bounds in strlen+0x57/0x70
+  Read of size 1 at addr ffff8880026687c0 by task swapper/0/1
+  Call Trace:
+   strlen+0x57/0x70
+   virtio_gpio_probe+0xcb4/0xfc0
+   virtio_dev_probe+0xa7a/0xc50
+  Allocated by task 1:
+   devm_kmalloc+0x6e/0x280
+   virtio_gpio_probe+0xc06/0xfc0
+  The buggy address is located 0 bytes to the right of
+   allocated 64-byte region [ffff888002668780, ffff8880026687c0)
 
-Some FUSE servers include a terminating NUL in namelen.  Follow
-nfs_prime_dcache() in commit 78d04af4995a1 ("NFS: nfs_prime_dcache must
-validate the filename") by skipping dcache instantiation without
-failing getdents().  Return -EIO from fuse_direntplus_link() so
-parse_dirplusfile() sends FUSE_FORGET for the unused lookup reference
-and continues readdir.
+Check that a name starts inside the block before reading it.
 
-Fixes: 0b05b18381ee ("fuse: implement NFS-like readdirplus support")
+Fixes: 3a29355a22c0 ("gpio: Add virtio-gpio driver")
 Cc: stable@vger.kernel.org
-Co-developed-by: Gwanhyun Lee <gwanhyunlee@gmail.com>
-Signed-off-by: Gwanhyun Lee <gwanhyunlee@gmail.com>
-Signed-off-by: Junyoung Jang <graypanda.inzag@gmail.com>
-Reviewed-by: Amir Goldstein <amir73il@gmail.com>
-Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
+Signed-off-by: Lianjie Wang <lian@is.s.u-tokyo.ac.jp>
+Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
+Link: https://patch.msgid.link/20261104195632.1702765-1-lian@is.s.u-tokyo.ac.jp
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/fuse/readdir.c |    2 ++
- 1 file changed, 2 insertions(+)
+ drivers/gpio/gpio-virtio.c |    8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
---- a/fs/fuse/readdir.c
-+++ b/fs/fuse/readdir.c
-@@ -192,6 +192,8 @@ static int fuse_direntplus_link(struct f
- 		return -EIO;
- 	if (fuse_invalid_attr(&o->attr))
- 		return -EIO;
-+	if (memchr(name.name, '\0', name.len))
-+		return -EIO;
+--- a/drivers/gpio/gpio-virtio.c
++++ b/drivers/gpio/gpio-virtio.c
+@@ -525,13 +525,13 @@ static const char **virtio_gpio_get_name
+ 	gpio_names[gpio_names_size - 1] = '\0';
  
- 	fc = get_fuse_conn(dir);
+ 	for (i = 0, str = gpio_names; i < ngpio; i++) {
+-		names[i] = str;
+-		str += strlen(str) + 1; /* zero-length strings are allowed */
+-
+-		if (str > gpio_names + gpio_names_size) {
++		if (str >= gpio_names + gpio_names_size) {
+ 			dev_err(dev, "gpio_names block is too short (%d)\n", i);
+ 			return NULL;
+ 		}
++
++		names[i] = str;
++		str += strlen(str) + 1; /* zero-length strings are allowed */
+ 	}
  
+ 	return names;
 
 
