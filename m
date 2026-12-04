@@ -1,56 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386796;
-	b=qzLQNXU2G3U7Pz+cISPjYNYqRucyf06aaSClkzivG2JZnDhgmtKg0y/ErdHGF7dsduvD
-	 GBFcqgFUEIadMIWq8D00/p7pjO3T5KLg6fpjlKQQcZU/q+ATbzlOgw63vLdva991Zgq3/
-	 D+i/Jj1S7Q53gd1WZVbnlhxoQjTtdJwxfxVoMaSoMgCSifkxxGNnx1tLZ+Uid18GimPWI
-	 uDz1UMkVUxDvh6zIxJEDKgqXcnlvUJ6xqN8dD0g5DXKonEeNLNbNSS8pPAkr6CukyRNaI
-	 cgC7PTaZ+1E3gb0PQVudBKlc+NmIjtUxeN9Mfsa19QUR4J0LgVLRFBWBNlwbikem1yA==
+	t=1796386798;
+	b=zObILo0TcpZVA1kJvw/bGXChV+lRC58uSRSmmiuIJ7SIyLAGm2ougpKYkBfh6AaEbJdA
+	 avdYPEW/acbzsZ5fOgPI0lZRkdoTQbty89MC4wK2nEwVefRy1zOqGEiSDvuIQK2Ii82Wd
+	 3iN7itdaPg6K83vtPKu2QnM/ugHHdJM+PbaXXVR1Kgix0ci1YFFd68FuxDI4I09rysud4
+	 +p9uC407SNeNGQU8jNA31zdmKkqsO1qXMDuwM/bjBOXg9Yzw0mPzNjwUhHxFbeuxW2N13
+	 pfZ72Py7qtQKdoU4wsWUmN4CEui4Gw/bhpKrlcPW8qDU3PCI/EMqG5gi/2fchvX1SwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386796;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386798;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=wObWh56rQmBx6xtM89gP0zzkEjlz1sWv9KmW+RHXnEY=;
-	b=0P8M4DsiwWYEmnyKH3on86w2qB/4bQyC1Tp8+77ptaGyViePbtkqmyYu1zyfAHMZsn/D
-	 fWHr0E4hYQwNIg/z7/rWYIeHKQl9fSK/IWLGgAirnBVlgyWQsM90izb5FXTRPI3jRSSD5
-	 /jq4S/2MB2bflqYHGHXyJTV8zNHQB4suP2GETiTE8B4NYnbcbrvPbh/KUBgV/XjxKOHcD
-	 qn6xvWwOaSvc1G+2nZYe6bt95Bk9CbFNbHLPQxx9d2UW7HnoF1lrfJj24ox3S2XYGK5tQ
-	 sH3XLyi4Hn491pHXHX/xDYD9KSTRbnhZzh2GHbul7GhVUweUq7uo1/4C4tBMtw9EvlQ==
+	bh=YxphtAsxi9a0f2Qg9l+SZaU9JUvHjkAyfDrUbYUvcQM=;
+	b=D+DBIrKQVEJGm0drKs3zJn/vUJ1iI3AWrLc0ELTYQb9xt7GkK433JxY6JUu8TA2lxdlt
+	 HfnI59BAxdJbNVE9O3VZiqCmaQZbOTYJhNzamgNj6neCv6X3SGI5Q6cCQvvrZFP3hQvu7
+	 xhuPZjSC9yIUm3m24bzkbol6FWSeCkcJrKTWZVGTA5YzyDv0IWtCSacs64S5hRO+2TAhZ
+	 CooWueznJZQeFGpALkeCHlkNUnpi3DMo4NpYfeldbxAN5hrkqslSFvvRNtcrgJb54INGi
+	 yvyonyTKWwrMeiQ0IVFxhAb1OPSQOCQNiaE7exGAulrHIOUN4Lu3tb8b5AKaNF3KhqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=u+POfTsH;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vfyOdo8D;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 946D7606A32F;
-	Fri,  4 Dec 2026 12:19:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE6DF606A332;
+	Fri,  4 Dec 2026 12:19:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=u+POfTsH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1596D1F000C2;
-	Fri,  4 Dec 2026 12:19:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vfyOdo8D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C6431F000C2;
+	Fri,  4 Dec 2026 12:19:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386796;
-	bh=wObWh56rQmBx6xtM89gP0zzkEjlz1sWv9KmW+RHXnEY=;
+	s=korg; t=1796386798;
+	bh=YxphtAsxi9a0f2Qg9l+SZaU9JUvHjkAyfDrUbYUvcQM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=u+POfTsHaI1ys72gydxYuMf3Ip0WhzSAXQ2o/2gd3LQNRwQ2u/tVdN/c4DrY5axaQ
-	 FGrZmaJrBDwv69R1q7YVN2iudCtNzbb3xIc2Lf2eDDG+iXWeZP+gvTnL/08J51p2MO
-	 3+IISM55T9JsToECD/X/zm+vUno0cs68XAMwXePk=
+	b=vfyOdo8DpMX/LiWW0ogWLRQd4Dl8+Hi35qGOk1xQLg471Pw62u8F8V83quGYrNRgN
+	 NawYWh0UybOOhHB8e5fYsfjOppy4P5j/zw33MybVaRTCvkI30oF2S+oJvlIRKblmEb
+	 wafA5QDfOT1OYQHE99qJwZh28TWhH//Tk3V2+LgI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Jose Fernandez (Anthropic)" <jose.fernandez@linux.dev>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Jan Kara <jack@suse.cz>,
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
-	David Hildenbrand <david@kernel.org>,
-	Krystian Kaniewski <krystianmkaniewski@gmail.com>,
-	Pedro Falcato <pfalcato@suse.de>
-Subject: [PATCH 6.6 1068/1167] mm/filemap: stop fault-around when the walk steps back
-Date: Fri,  4 Dec 2026 19:08:15 +0900
-Message-ID: <20261204100730.019275926@linuxfoundation.org>
+	Shao Mingyin <shao.mingyin@zte.com.cn>,
+	Keith Busch <kbusch@kernel.org>
+Subject: [PATCH 6.6 1112/1167] nvme: reject invalid reconnect_delay sysfs values
+Date: Fri,  4 Dec 2026 19:08:59 +0900
+Message-ID: <20261204100731.152925893@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -72,54 +67,46 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jose Fernandez (Anthropic) <jose.fernandez@linux.dev>
+From: Shao Mingyin <shao.mingyin@zte.com.cn>
 
-commit cf5518aa1832d82b391ac2492863ae6a7315827c upstream.
+commit f92fe8dea19c743eb9e4d998ae0384344dd40091 upstream.
 
-filemap_map_pages() can dereference a PTE pointer outside the page table
-it locked.  KASAN has reported this as a use-after-free read [1].  The
-same path can also write out of bounds.  When the stray entry reads as
-none, the fault-around loop maps a page there with set_pte_range().
+nvme_ctrl_reconnect_delay_store() stores whatever kstrtou32() accepted
+into opts->reconnect_delay without validating it.  The nvme-fabrics
+option parser refuses reconnect_delay values that are zero or negative,
+and the rest of the driver relies on that: nvme_ctrl_loss_tmo_store()
+computes
 
-Its fault-around loop walks the page cache and moves vmf->pte by the
-change in index.  A lower index moves it back.  xas_find() can step back
-to a lower index when a multi-index entry is split during the walk.
+	opts->max_reconnects = DIV_ROUND_UP(ctrl_loss_tmo,
+					    opts->reconnect_delay);
 
-[1] fixes xas_find(), but the loop still relies on the walk never stepping
-back.  Stop the fault-around when the walk steps back.  ->fault() maps the
-faulting page if the loop did not.
+Writing 0 to reconnect_delay and then a positive value to ctrl_loss_tmo
+therefore divides by zero in the kernel.  In addition, a value larger
+than INT_MAX is truncated to a negative int in the assignment and
+silently bypasses the checks done by the fabrics parser.
 
-Link: https://lore.kernel.org/20261031-jf-mm-filemap-map-pages-lower-bound-v2-1-21029744e589@linux.dev
-Link: https://lore.kernel.org/20260904121301.200049-1-krystianmkaniewski@gmail.com [1]
-Fixes: 6b24ca4a1a8d ("mm: Use multi-index entries in the page cache")
-Signed-off-by: Jose Fernandez (Anthropic) <jose.fernandez@linux.dev>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Jan Kara <jack@suse.cz>
-Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Krystian Kaniewski <krystianmkaniewski@gmail.com>
-Cc: Pedro Falcato <pfalcato@suse.de>
-Cc: <stable@vger.kernel.org>
+Reject zero and values that do not fit into the signed int field.
+
+Fixes: 764075fdcb2f ("nvme: expose reconnect_delay and ctrl_loss_tmo via sysfs")
+Cc: stable@vger.kernel.org
+Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
+Signed-off-by: Keith Busch <kbusch@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- mm/filemap.c |    7 +++++++
- 1 file changed, 7 insertions(+)
+ drivers/nvme/host/sysfs.c |    3 +++
+ 1 file changed, 3 insertions(+)
 
---- a/mm/filemap.c
-+++ b/mm/filemap.c
-@@ -3651,6 +3651,13 @@ vm_fault_t filemap_map_pages(struct vm_f
- 	do {
- 		unsigned long end;
+--- a/drivers/nvme/host/sysfs.c
++++ b/drivers/nvme/host/sysfs.c
+@@ -339,6 +339,9 @@ static ssize_t nvme_ctrl_reconnect_delay
+ 	if (err)
+ 		return err;
  
-+		/* A lower index could move vmf->pte out of its page table. */
-+		if (unlikely(xas.xa_index < last_pgoff)) {
-+			folio_unlock(folio);
-+			folio_put(folio);
-+			break;
-+		}
++	if (!v || v > INT_MAX)
++		return -EINVAL;
 +
- 		addr += (xas.xa_index - last_pgoff) << PAGE_SHIFT;
- 		vmf->pte += xas.xa_index - last_pgoff;
- 		last_pgoff = xas.xa_index;
+ 	ctrl->opts->reconnect_delay = v;
+ 	return count;
+ }
 
 
