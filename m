@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382138;
-	b=WumCk/qn8351tz5zak4fTz5HlnSVSN3RQlkQn8f+0S/eRMOkduzACOeVVgJEsLDMlf9m
-	 W0ZTrZg1TxwBHyXbh6HVjCehz99XK3kDAMyALxTKRUHEUh9vn1phSVG/0dHkd8SOQmRJX
-	 VaeNYOdisMJPgHZOkBuxRQJHhlNw9wmcjcNjou3BnPUlJaFQyTlGtpkizl9khaqdO1s0o
-	 MoHZK0RNCrsMYAKHhheEt/dPBDUM5r1GDGAqrtS83yn+f0VnYPQ/U7oxT4MDIyjG+xS/N
-	 ndW/VqUX6m4zSii1ubG3Xj/gyNMyWqhitf4Cqhqqyc4mVNkzXcfWcuK8TvkdYrudzcg==
+	t=1796382141;
+	b=KggNCYywsZ7F+Flm0kayYgdgzsBKtZSFm1WZN1ggj3CSO0T9ekeMfHCo2zzcmWXR9WgP
+	 8AjDbSOVFhVWGv8B6N3gDdWLTYbIgQ+tHlsN3Tv/ZVgOIl9NkE3ifg9GQFgDkLfoSEPfE
+	 94Ch1ZHyZZb0WsAjCxr0LRowIAEmsEGXfDov4P/GJs1m+hRjXcLVMr6SJPZdM342ccufN
+	 Wi9LDBlqQTWvePjKwgI/jtuahpIiDwN2FKZRCNERNvgbFaaDuuDE1tXlmmvWDo0/nut35
+	 RpbcE5VhYtb3ST81Z6DU3I9LvlGCoQBzmnN1C5krvBxcbnG1kRifTnaPEiIpa2b1Bew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382138;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382141;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=DENUkHwffjsvbiwC7Frw+Vn7mrFK9IWiOJu+XmVFeog=;
-	b=wxGC1U6TMRcbMi88naJfHINJuhuO45bRbl29yV4wpZ473XnpsYGHeO6hEhvmBwPlIYJQ
-	 MV/qXhcRC79s8mfQjDddZzzujZ2ir2GXmJYIrHt079n3mOp4bxLJ/dHMwP2SL7rAiO5fE
-	 fvHf0Hqv4g890FtwnZFWC9Ku46HeqiacjsrqgTs0ASlMOOQXGHrn11t9AJQ0dLGErMcHx
-	 tgw9BEhipvKMHMxlOwogxxbfZi2qJ67JcTVLCymNIVPJ1hlPunsEsVQkWmrjZlXsBxPkn
-	 XSChrcoucKCUr0ywpUpYBLnPLdSbd+IKJgxbSnu4pDKw5s5dR0VRvDOPwqvRqJ915Fg==
+	bh=aWGpvLUUo3izV7iyvgMeyxAFupb+bJX+DmEos930RXk=;
+	b=SU9mO26hx9H7bq41owZLqzevmVeIwniCDnLYnJ2eBQ7VP53LSucs5iS8ZeQ6neWNOFG/
+	 S8t9mNQ32vnS4pygjXEd4OcopB+xx7p83Qply0eiEzmf/h600j+wuFO6uJI8rl9dtYgdu
+	 OQ94GaeKHEcxa2yjM8X/giyh4WGdt3wZlZh8ROl3oxilxZbJopUQ5Ray2MsFjZx1FARj1
+	 qYkai6Z92+KLqsFNDWUGM1nFoiGCU80qVx6cKZ4iAfjIBJgjGrdAep8KJk+5R+RzpVGs6
+	 MuwsUm2ThHpW8kynq5Gj5sOEVMn38tjDJkMHZlJsSzRrnIgpV5MJT6+KqcAzXTkBLUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pRl6OSyd;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="APr/WueU";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 931C5606A322;
-	Fri,  4 Dec 2026 11:02:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21E91606A322;
+	Fri,  4 Dec 2026 11:02:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pRl6OSyd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 110F01F000C2;
-	Fri,  4 Dec 2026 11:02:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=APr/WueU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 475B51F000C2;
+	Fri,  4 Dec 2026 11:02:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382138;
-	bh=DENUkHwffjsvbiwC7Frw+Vn7mrFK9IWiOJu+XmVFeog=;
+	s=korg; t=1796382140;
+	bh=aWGpvLUUo3izV7iyvgMeyxAFupb+bJX+DmEos930RXk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=pRl6OSydh2tK/rjYkHkJwu6e3azFQZUePSM/zf96vMklUncTAhgkShrWle7EeeIGK
-	 6D4OPztdMUy2vglGBXhID4S3nnGtaolOYAC02LUsVNszSgZbhqYR4o1rX4nOG+adcY
-	 dqOXK9QKSKRmHQCa2/6zGPNCkY9glb5uB564i7vw=
+	b=APr/WueU11BuKBB46a7Jb8gTcglZBWZALrnF7+2lvq7CwAFWIxBOqk9uOoy3p6ZdF
+	 bubIgQhtw1vr/hH53EK4ISmkEVhkQxZ3/TW1XO5KEWp2lCbV4J10b2UIZzcMt9nMSN
+	 u3BgGrYqzqNzZUS+EDxuVOTQW1s+acrcasy7Xz/g=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Shravya KN <shravya.k-n@broadcom.com>,
-	Pavan Chebbi <pavan.chebbi@broadcom.com>,
-	Simon Horman <horms@kernel.org>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 326/703] tg3: Fix heap overflow in unbuffered NVRAM write path
-Date: Fri,  4 Dec 2026 19:03:45 +0900
-Message-ID: <20261204100636.457219897@linuxfoundation.org>
+Subject: [PATCH 6.18 327/703] net: dsa: tag_brcm: fix link-local detection with a prepended tag
+Date: Fri,  4 Dec 2026 19:03:46 +0900
+Message-ID: <20261204100636.484573260@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -70,83 +68,55 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Shravya KN <shravya.k-n@broadcom.com>
+From: Florian Fainelli <florian.fainelli@broadcom.com>
 
-[ Upstream commit 0323a427052447e2c41c650fc98a6c04bf417e5d ]
+[ Upstream commit ae8e5ef9fa9eeaf4ee0a9a9bde0fc63023d9b154 ]
 
-tg3_nvram_write_block_unbuffered() reads a whole NVRAM page into a
-buffer of pagesize bytes, copies the caller's data into it at page_off,
-and writes the page back.  The copy size was clamped to pagesize rather
-than to the room left in the page, pagesize - page_off, so a write at an
-offset that is not page aligned, as ETHTOOL_SEEPROM allows, copies past
-the end of the buffer and corrupts the kernel heap.
+brcm_tag_rcv_ll() checks eth_hdr(skb)->h_dest to avoid marking link-local
+frames as forwarded by the switch. With a prepended tag, eth_type_trans()
+sets the MAC header at the start of the tag, so the address checked is the
+tag plus the first two bytes of the real destination address. Link-local
+frames such as BPDUs, LLDP or EAPOL are then not recognized and get
+skb->offload_fwd_mark set, which keeps the bridge from forwarding them in
+software to the other ports of the switch when it is configured to do so.
 
-Clamp size to pagesize - page_off.  Also advance buf by size on each
-iteration.  Without this, a write that spans more than one page
-programmed every page after the first with the data of the first page,
-and a write that did not start on a page boundary lost the tail of the
-data without reporting an error.
+Read the destination address after the tag instead when the tag is
+prepended. Tags embedded after the source address are not affected.
 
-Reject an nvram_pagesize that is smaller than 4 or not a power of two.
-The page mask is pagesize - 1, which is only a valid mask for a power
-of two.  A page size of 0, which tg3_get_nvram_info() leaves unset for
-an unhandled flash vendor, also made the loop issue erase commands at
-address 0 forever with the rtnl and NVRAM locks held.  ethtool -E now
-fails with -EINVAL in these cases.
-
-This was found by an AI code review scan.  It has not been observed on
-hardware, but it can be reached with ethtool -E on devices with
-unbuffered flash.
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Signed-off-by: Shravya KN <shravya.k-n@broadcom.com>
-Signed-off-by: Pavan Chebbi <pavan.chebbi@broadcom.com>
-Reviewed-by: Simon Horman <horms@kernel.org>
-Link: https://patch.msgid.link/20261118105408.1076095-4-pavan.chebbi@broadcom.com
+Fixes: 762e7e174da9 ("net: dsa: tag_brcm: do not mark link local traffic as offloaded")
+Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
+Link: https://patch.msgid.link/20261118184004.1916105-1-florian.fainelli@broadcom.com
 Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/broadcom/tg3.c | 7 ++++++-
+ net/dsa/tag_brcm.c | 7 ++++++-
  1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/broadcom/tg3.c b/drivers/net/ethernet/broadcom/tg3.c
-index 2075d9eb8f367..f3cdf081c8ab2 100644
---- a/drivers/net/ethernet/broadcom/tg3.c
-+++ b/drivers/net/ethernet/broadcom/tg3.c
-@@ -56,6 +56,7 @@
- #include <linux/hwmon-sysfs.h>
- #include <linux/crc32.h>
- #include <linux/dmi.h>
-+#include <linux/log2.h>
+diff --git a/net/dsa/tag_brcm.c b/net/dsa/tag_brcm.c
+index 9d2ea75dcb269..e8c8369b8d65c 100644
+--- a/net/dsa/tag_brcm.c
++++ b/net/dsa/tag_brcm.c
+@@ -149,6 +149,7 @@ static struct sk_buff *brcm_tag_rcv_ll(struct sk_buff *skb,
+ 				       unsigned int offset)
+ {
+ 	int source_port;
++	const u8 *dest;
+ 	u8 *brcm_tag;
  
- #include <net/checksum.h>
- #include <net/gso.h>
-@@ -3379,6 +3380,9 @@ static int tg3_nvram_write_block_unbuffered(struct tg3 *tp, u32 offset, u32 len,
- 	u32 nvram_cmd;
- 	u8 *tmp;
+ 	if (unlikely(!pskb_may_pull(skb, BRCM_TAG_LEN)))
+@@ -176,7 +177,11 @@ static struct sk_buff *brcm_tag_rcv_ll(struct sk_buff *skb,
+ 	/* Remove Broadcom tag and update checksum */
+ 	skb_pull_rcsum(skb, BRCM_TAG_LEN);
  
-+	if (pagesize < 4 || !is_power_of_2(pagesize))
-+		return -EINVAL;
-+
- 	tmp = kmalloc(pagesize, GFP_KERNEL);
- 	if (tmp == NULL)
- 		return -ENOMEM;
-@@ -3399,13 +3403,14 @@ static int tg3_nvram_write_block_unbuffered(struct tg3 *tp, u32 offset, u32 len,
- 			break;
+-	if (likely(!is_link_local_ether_addr(eth_hdr(skb)->h_dest)))
++	/* With a prepended tag, the MAC header set by eth_type_trans() starts
++	 * at the tag, and the destination address follows it.
++	 */
++	dest = offset == ETH_HLEN ? brcm_tag + BRCM_TAG_LEN : eth_hdr(skb)->h_dest;
++	if (likely(!is_link_local_ether_addr(dest)))
+ 		dsa_default_offload_fwd_mark(skb);
  
- 		page_off = offset & pagemask;
--		size = pagesize;
-+		size = pagesize - page_off;
- 		if (len < size)
- 			size = len;
- 
- 		len -= size;
- 
- 		memcpy(tmp + page_off, buf, size);
-+		buf += size;
- 
- 		offset = offset + (pagesize - page_off);
- 
+ 	return skb;
 -- 
 2.53.0
 
