@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384522;
-	b=WvCWANcL0lNFDSE7Kb52R9W4d2BwTRQkEve6l0ETjVEZZwDUKRP4BxgfOa8c0keOkOaE
-	 RsG4Hi9Lngm6LXvpnPUywxf4kMgZJmwebr0y0fkMUUNh3NSRMLBHncraq8czaGFjZUxmF
-	 7bJ2QT9XJ2aWv9JkxHLNZCe7JwoFoP2d3aFpUGvtO1vD3/iglWbA4T8t3ogk9/NAsSv3E
-	 nJ9+aqv1d58sqbW+8oKBgcQDZSARbo9SdWjSURIJnZv913xG+oXYkDmygDLFuGzah/kbe
-	 vOcadTPN1vKkNYiPJ7YxheAY4mjgdQG21jHFqFWZYhuOxWUi19qLUtvi41/VsK+dCCQ==
+	t=1796384524;
+	b=Rrw3mQkp/kuTUHrZ7wiHFU1zh+p/KL2CmtyyvJYEken0nKPBJiVABFZ6lktQ82AuQ/wq
+	 aplCvNN5KRxSz1PV7SkLIkW46x/VT/jIJgdy8osfZQzDEthhy0rTvjTtm+5lBMU/JVTUy
+	 +bPhC2C/EDaRXkRYoowbnE1KH14Yhx7kQHocKddLcQk33qTMW4Oe6schDwOMLPCFO1K87
+	 0UpJiO3Gu6zQq9KSKOHPeZssW3ZsedC9siNVHTEJ4i6vQ+j4eDWeFB3BGGyjNQBeTNl0u
+	 wFY8Xr2epqbYaYnuoSDDrkx07/GiKSJLnm82sYq2K9qi6Y/NDEMDkn0hcLn5cVA8JpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384522;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384524;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=I+N0K8l3qc5KU2pt7SfmENZl8IxK0agtzMT1SHxakuk=;
-	b=m86ehzd5dO6lMIfJfcwP4V1fBC2AgG7bzriG7vtGwRg6fo12YGvzBiRIhUi8gcJzalZa
-	 Ij+RJiAu51Lxb1q+o3CA4JPsDt5QANosraky1gUa02uMrmVErz034ULpWUE2VB0q3LtcD
-	 a/A/6wdM1qnqyx2TADLyNpPjDI7WQMgla9i/G81TAJN4JDrv/PfdiI1bwCASbnHkvUtmN
-	 By56Ch11OQcjF5MTXQf/XBAPokSZsEYRqiB10HnIBbn3DMTGyne3CngiRBjS3UhtmjUJc
-	 NrAJGedmcOQDMos5xdcouQ/zaiyo0ttGtaD8ssg3vP1G8R8At825eRGv1Ep6QBSIqeA==
+	bh=g11xnincHm4yXok+BwWCxlT5R0OZoriWzwQd4klDtag=;
+	b=tlx6PHRrvvz+VCBn3VUI0Pv7nV1glmBBz2wgxU1HYGAKAFdGN14XcV1f++R5dP1LqgzR
+	 qcfX/zOly0K+N9wEcbWrmsabXWEUArsGj8r3dt2KdARw1GJ04Xr8Tq5M/JKwTfOlI0U9E
+	 GPFmEeGc5dOKXpcjccApjx64gJciWrFr3V5Xcf9g7uFpKPormwH/G2VvLbFtx1fV8zbe7
+	 FWHA9LicqNNBiXa2AhEBYN/ro85i62hhvxOJUZwy0h3/kxBXAdcaYPmv/r1N9VEyWX/zp
+	 JweQBuSv/loZ9Du763cf9r6mCFjHvP3ovgyqF9X0eHKu1/Hc/n0CLnJ+JIkILJabshQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rVz8IeR5;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uFiA0Ef9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37E58606A33F;
-	Fri,  4 Dec 2026 11:42:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A697606A68D;
+	Fri,  4 Dec 2026 11:42:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rVz8IeR5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A203A1F00A05;
-	Fri,  4 Dec 2026 11:42:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uFiA0Ef9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E86321F00A1B;
+	Fri,  4 Dec 2026 11:42:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384522;
-	bh=I+N0K8l3qc5KU2pt7SfmENZl8IxK0agtzMT1SHxakuk=;
+	s=korg; t=1796384524;
+	bh=g11xnincHm4yXok+BwWCxlT5R0OZoriWzwQd4klDtag=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=rVz8IeR5vKoPZEY78fr8hKNchVlf6sx9Ye5T55lZPlzBvETx8yS1XmQrGYQrlkguW
-	 fLq7vcflxwlnGqwwh9VV5mQMRc+Ha29DSXn5Dw52pDizSzveLidoryCG9VRZQighLN
-	 zW8dTQR1b0L+CXXBISk59r1aCCLdfCZuKXYQO4Oo=
+	b=uFiA0Ef9OuqmhfFO3f1OtZT7G02gbqe8ziCdfpGrraWqGSOBbsv6wwBvGN2X1VOht
+	 38loUMK39RLI0vTEc/NIYNy8o6IZHkZSzdIViL7ksq4//zXNMkN+im5nsvumpmDbIc
+	 Ei9QMKdCwTUDEUTFkCnTtEkER2aHmT6e2z0Z6FUg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Srikanth Aithal <sraithal@amd.com>,
-	Christian Brauner <brauner@kernel.org>,
+	Abbott Liu <liuwenliang@huawei.com>,
+	"Christian Brauner (Amutable)" <brauner@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0185/1167] init: flush async file closing
-Date: Fri,  4 Dec 2026 18:53:32 +0900
-Message-ID: <20261204100706.886953690@linuxfoundation.org>
+Subject: [PATCH 6.6 0186/1167] initrd: flush deferred fput() before mounting root
+Date: Fri,  4 Dec 2026 18:53:33 +0900
+Message-ID: <20261204100706.913077192@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,95 +68,82 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Christian Brauner <brauner@kernel.org>
+From: Abbott Liu <liuwenliang@huawei.com>
 
-[ Upstream commit 386dc41cf54dcf44ea40de1aca900f02b756cec0 ]
+[ Upstream commit 807c1d7125a2b3ca5705a803aa2e19f9d53d1ea3 ]
 
-When unpacking the initramfs or when mounting block devices we need to
-ensure that any delayed fput() finished to prevent spurious errors.
-The init process can be a proper kernel thread or a user mode helper.
-In the latter case PF_KTHREAD isn't set. So we need to do both
-flush_delayed_work() and task_work_run().
+Booting an old-style initrd, i.e. a filesystem image instead of a cpio
+archive, with "root=/dev/ram rootfstype=squashfs" can fail to mount the
+root filesystem:
 
-Since we'll port block device opening and closing to regular file open
-and closing we need to ensure the same as for the initramfs. So just
-make that a little helper.
+    RAMDISK: squashfs filesystem found at block 0
+    RAMDISK: Loading 68449KiB [1 disk] into ram disk... done.
+    No filesystem could mount root, tried:
+     squashfs
+    Kernel panic - not syncing: VFS: Unable to mount root fs on
+    "/dev/ram" or unknown-block(1,0)
 
-Tested-by: Marek Szyprowski <m.szyprowski@samsung.com>
-Tested-by: Srikanth Aithal <sraithal@amd.com>
-Link: https://lore.kernel.org/r/CA+G9fYttTwsbFuVq10igbSvP5xC6bf_XijM=mpUqrJV=uvUirQ@mail.gmail.com
-Signed-off-by: Christian Brauner <brauner@kernel.org>
+rd_load_image() copies the image into /dev/ram with kernel_write() and
+then drops the file with fput(). The data only reaches the ramdisk once
+the final __fput() releases the block device and bdev_release() calls
+sync_blockdev(). But that __fput() is deferred. Since commit
+343f4c49f243 ("kthread: Don't allocate kthread_struct for init and
+umh") init is a user mode task, so the __fput() is queued as task work
+and only runs once init returns to userspace, i.e. long after
+mount_root(). Before that it ran as delayed fput work at least a jiffy
+later, which doesn't help either.
+
+Whether the mount survives this depends on the block size. Squashfs
+calls sb_min_blocksize() first and set_blocksize() syncs and drops the
+page cache when the requested block size differs from the current one.
+That hides the problem for most configurations. With
+CONFIG_SQUASHFS_4K_DEVBLK_SIZE=y and 4K pages both block sizes are 4K
+because set_init_blocksize() gives a page-aligned ramdisk a PAGE_SIZE
+block size on the first open. So set_blocksize() does nothing and
+squashfs reads the superblock with bios that bypass the page cache. brd
+has no page for that range yet and returns zeroes, so the magic check
+fails and the mount returns -EINVAL. With rootfstype= naming a single
+filesystem there is nothing left to retry and mount_root_generic()
+panics.
+
+Fixing this in squashfs would be the wrong end. Most block-backed
+filesystems read their superblock or their file data with bios that
+bypass the block device page cache, so they are exposed to the same
+race, just less loudly.
+
+So flush the deferred fput() in rd_load_image() right after dropping the
+ramdisk file, the same way mount_root_generic() already does before it
+retries with another filesystem type. All deferred closes at this point
+belong to files the boot itself created.
+
+Verified on arm64 QEMU with an openEuler Embedded rootfs image packed as
+squashfs.
+
+Fixes: 93e72b3c612a ("squashfs: migrate from ll_rw_block usage to BIO")
+Signed-off-by: Abbott Liu <liuwenliang@huawei.com>
+Link: https://patch.msgid.link/20260930084632.2965573-1-liuwenliang@huawei.com
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- init/do_mounts.c | 3 +++
- init/do_mounts.h | 9 +++++++++
- init/initramfs.c | 6 +++---
- 3 files changed, 15 insertions(+), 3 deletions(-)
+ init/do_mounts_rd.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/init/do_mounts.c b/init/do_mounts.c
-index 21d065a55ad88..ce8fc1c2b715c 100644
---- a/init/do_mounts.c
-+++ b/init/do_mounts.c
-@@ -208,6 +208,9 @@ void __init mount_root_generic(char *name, char *pretty_name, int flags)
- 				goto out;
- 			case -EACCES:
- 			case -EINVAL:
-+#ifdef CONFIG_BLOCK
-+				init_flush_fput();
-+#endif
- 				continue;
- 		}
- 	        /*
-diff --git a/init/do_mounts.h b/init/do_mounts.h
-index 15e372b00ce70..6069ea3eb80d7 100644
---- a/init/do_mounts.h
-+++ b/init/do_mounts.h
-@@ -9,6 +9,8 @@
- #include <linux/major.h>
- #include <linux/root_dev.h>
- #include <linux/init_syscalls.h>
-+#include <linux/task_work.h>
-+#include <linux/file.h>
- 
- void  mount_root_generic(char *name, char *pretty_name, int flags);
- void  mount_root(char *root_device_name);
-@@ -41,3 +43,10 @@ static inline bool initrd_load(char *root_device_name)
- 	}
- 
- #endif
-+
-+/* Ensure that async file closing finished to prevent spurious errors. */
-+static inline void init_flush_fput(void)
-+{
-+	flush_delayed_fput();
-+	task_work_run();
-+}
-diff --git a/init/initramfs.c b/init/initramfs.c
-index 148988bd8ab27..35480c5053311 100644
---- a/init/initramfs.c
-+++ b/init/initramfs.c
-@@ -16,9 +16,10 @@
- #include <linux/mm.h>
- #include <linux/namei.h>
- #include <linux/init_syscalls.h>
--#include <linux/task_work.h>
- #include <linux/umh.h>
- 
-+#include "do_mounts.h"
-+
- static __initdata bool csum_present;
- static __initdata u32 io_csum;
- 
-@@ -735,8 +736,7 @@ static void __init do_populate_rootfs(void *unused, async_cookie_t cookie)
- 	initrd_start = 0;
- 	initrd_end = 0;
- 
--	flush_delayed_fput();
--	task_work_run();
+diff --git a/init/do_mounts_rd.c b/init/do_mounts_rd.c
+index ac021ae6e6fa7..285afe68dbc76 100644
+--- a/init/do_mounts_rd.c
++++ b/init/do_mounts_rd.c
+@@ -270,6 +270,11 @@ int __init rd_load_image(char *from)
+ 	fput(in_file);
+ noclose_input:
+ 	fput(out_file);
++	/*
++	 * The image only reaches the ramdisk when the deferred __fput()
++	 * syncs the block device. Flush it before mount_root() reads it.
++	 */
 +	init_flush_fput();
- }
- 
- static ASYNC_DOMAIN_EXCLUSIVE(initramfs_domain);
+ out:
+ 	kfree(buf);
+ 	init_unlink("/dev/ram");
 -- 
 2.53.0
 
