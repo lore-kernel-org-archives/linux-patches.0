@@ -1,51 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383095;
-	b=NpNt3QEWRJ7AYdJqWbbm0M/K6WG2E1FolKPxjLjBXac76PIIi4t4f8DKvZfl3xI1ulAD
-	 9AmHgQaEELGKtuKEtulwxqtl/thJ/6rXzJj1SuAgdtFGmU/6S22ZXsAGPviBjLvDyLiwR
-	 /PX+AMY676c9ewNLEmMSbWI7QjraO9r3in/y+K/DQpwIaYuaUF3VJXlJfvyeU5rH3cCcC
-	 XFZMsmrhBMHxTjebGC5R2EyXueizs1FWeHi6cYfTNvYqQ9+9HbBh1eBmObmf23BqiWuK4
-	 b3bR8ZO+l5WL8gIw3AKaYVkjEJUq+wc/RQ7sAJmrJ/j8Jwk4LWF/EbDddOhCdx+QT2w==
+	t=1796383098;
+	b=HGjJvbvoEt+b2chlEPDz4z3tzejy+RARoZ+hv8rx/akk5GIZWU1BBgAImOdXBmmzO2ii
+	 N0vzSxRPelEL9DzsX3dS1F0azVxSH0FcxJMTZU1zhyX57jCVGDe4tQ5d2yohP1ndBP6Nx
+	 XKNwYwBXSy3r/o/zpC18E1a4tz4Ct9LyI9hqcFgN0iAoQSEmLmqOfny4Z4ZnamiM3ykmu
+	 cGQoqmGZqzQZ04X3/8saIuME/NjVkq5iidfPl1Z0ZqhP8nMorGRZuOHKnq39tfoUhnT5o
+	 LvVONxYkdf3XqZMSztohi4bNtzQDPGbtZYcC25kn63Z7ylXWVTK2duRogAjuOzMK7cA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383095;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383098;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=bgTdQdb4FGz9LA4qmi8LDiPqUpnsIXYGRUp49UvNgYM=;
-	b=MRlCFWgKO08gCG444cH1PRfiReVOyw/9NWeykt0ms14DXac430yFiY6KSzd+l9cduqYU
-	 ofNXnFDCq2Et74z1I6NZdGKnvv36NWPj6X0bBN2oJ8KF4/xFtq09guWMBnEOuZVuoWg/9
-	 NFN8L2UozfrR9d8Q+YvwsYR5PIPF5IsJYiIKJxjmqNjie+BF7zaHutVC6OpvDUXeQ9Uax
-	 rTZi9FdmMNDkLQe+O7MQKZiAvOXexF+TAIGY6cxFWkFAPwsuenJPxeWNtSq43PICSK5Nm
-	 GeRfmW4yCGh3YZn422zvEybeRwWQgHuiJj+nTUHDAnmL5Fbsyeq8R5VEJlPEgWtGRlA==
+	bh=7EhyZlQ8lU4H1ja8wmAO7n1H2a88Wi/Ghb+gut4xSYc=;
+	b=3usIrnuGUUNHs7Ce0vTApXkvRXefCw/3l/TUimBCQi8fmyy/DwaHmcEnesXohzDb9VH1
+	 3nhdI2p75VUt2x1lMxgA87zaMSm3o1BpaE432Cjf0SlvlWdEUExG01ucyf7+Qd4OxyIPA
+	 L2rojg/qZorY/j5/wiqmlNqB4Skqpp201F8alHTxumThVpn1VzcXnJ+YjpbIaIca8NF8T
+	 oDljnGBaZ+roWDclXB4k/wx+B5/zSQD49wzqyHJY6lc/kDC03/eTlZ4iCfH2QXLbK8bbn
+	 S3M5PsZYSXeaeyJ//3A+whjFqPJ3b0Ku8yxSlitzziVW4ImR/tjWIm4lIirSmfBWCAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=srZezYzg;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=j8kbDz6N;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 854AF606A322;
-	Fri,  4 Dec 2026 11:18:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E9CB606A32C;
+	Fri,  4 Dec 2026 11:18:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=srZezYzg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC9AF1F00936;
-	Fri,  4 Dec 2026 11:18:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=j8kbDz6N
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF37E1F000CE;
+	Fri,  4 Dec 2026 11:18:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383095;
-	bh=bgTdQdb4FGz9LA4qmi8LDiPqUpnsIXYGRUp49UvNgYM=;
+	s=korg; t=1796383098;
+	bh=7EhyZlQ8lU4H1ja8wmAO7n1H2a88Wi/Ghb+gut4xSYc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=srZezYzggxq5j0GtxMx+dstQcaM1w71mgkKktPl3M74nAtMVGQLlyvQ+GSXSgefpX
-	 0HinKOY7OgujjEYr4nOER1bweVJC7BdLkHpzKx3BXB/BM6/TdzP7T+/AAmqtAAssiQ
-	 WbOwSq3ZImVjLOs2z/sJ7dYlpQ1hhdzjsGweZKxQ=
+	b=j8kbDz6Nvl01dlBWKP2JoC+/1H78/p/PlUVGDppwZOX4TSAubk04bJ9rBl28NL3XJ
+	 If9w8918ytQNrd99KDRrcPdjq+Ej10mJwMFH+4yxZWaQAToRgwSCPrBn7Xr2QOoFXP
+	 onZMnandYRh2ZIc4KMbAMQBnhyefcGZ2D53Dq6hk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
+	syzbot+681e729b2cf0d4860042@syzkaller.appspotmail.com,
+	Seiji Nishikawa <snishika@redhat.com>,
+	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
+	Ingo Molnar <mingo@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 085/555] kprobes: Validate re-registration earlier in register_kretprobe()
-Date: Fri,  4 Dec 2026 19:02:08 +0900
-Message-ID: <20261204100610.391505209@linuxfoundation.org>
+Subject: [PATCH 6.12 070/555] sched/core: Do not touch SMT siblings that have not joined the core yet
+Date: Fri,  4 Dec 2026 19:01:53 +0900
+Message-ID: <20261204100609.941200759@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -67,161 +70,177 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+From: Seiji Nishikawa <snishika@redhat.com>
 
-[ Upstream commit a553b499f22bf054964d4fd16d136f3d4f836c23 ]
+[ Upstream commit ec6f6731538e0d45872eb279fdeb477bed152d6f ]
 
-register_kretprobe() only checked for re-registration if rp->kp.addr was
-specified, skipping the check when rp was registered with symbol_name
-and rp->kp.addr was NULL. In that scenario, register_kretprobe()
-proceeded to allocate a new rethook (or kretprobe holder), and when
-register_kprobe(&rp->kp) subsequently failed due to re-registration, the
-error path freed and NULL-ed rp->rh (or rp->rph) on the still-active
-kretprobe, leading to NULL pointer dereferences when the active probe
-was hit.
+When a CPU comes online, it is added to cpu_smt_mask() of its siblings
+before sched_core_cpu_starting() sets its rq->core to the core leader.
+For example, on x86, ap_starting() calls set_cpu_sibling_map() first,
+and calls notify_cpu_starting() after that. This order is intended.
 
-Resolve the target address via _kprobe_addr() up-front and check whether
-the probe is already registered at that address via
-check_kprobe_rereg_at() before allocating any resources, and drop the
-WARN_ON_ONCE() in the re-registration check now that re-registration is
-gracefully detected and rejected.
+Before sched_core_cpu_starting() runs, rq->core of the new CPU still
+points to its own rq. But rq->core_enabled of the new CPU is already
+set. __sched_core_flip() sets it for all possible CPUs, also for
+offline CPUs, and CPU offline does not clear it. So __rq_lockp() of the
+new CPU returns its own rq->__lock. It does not return the core wide
+lock.
 
-Link: https://lore.kernel.org/all/179375032568.247640.17429793187163536192.stgit@devnote2/
+If a sibling CPU runs pick_next_task() for SCHED_CORE at this time, it
+checks all CPUs in cpu_smt_mask(). It calls update_rq_clock() and
+pick_task() for the rq of the new CPU. But it holds only its own core
+lock, not the lock of the new CPU. Then lockdep shows this warning in
+update_rq_clock().
 
-Fixes: 0188b87899ff ("kretprobe: Avoid re-registration of the same kretprobe earlier")
+  debug_locks && !(lock_is_held(&(__rq_lockp(rq))->dep_map) != 0)
+  WARNING: kernel/sched/sched.h:1666 at update_rq_clock+0x40a/0xd20 kernel/sched/core.c:875, CPU#0: syz-executor251/5712
+  Call Trace:
+   <TASK>
+   pick_next_task kernel/sched/core.c:6375 [inline]
+   __schedule+0x1c69/0x6920 kernel/sched/core.c:7199
+   preempt_schedule_irq+0x4e/0x90 kernel/sched/core.c:7606
+
+The next loops in pick_next_task() also change rq_i->core_pick of this
+rq, and can call resched_curr() for it, without its lock.
+resched_curr() has the same lockdep_assert_rq_held() check.
+__sched_core_account_forceidle() also checks all CPUs in the same mask.
+
+CPU offline does not have this problem. remove_siblinginfo() and
+sched_core_cpu_dying() both run in take_cpu_down() under stop_machine.
+So no sibling CPU can be in pick_next_task() at that time.
+
+Fix this. In these loops, skip a sibling CPU if its rq->core is
+different from our rq->core. At run time, rq->core of a CPU is changed
+by sched_core_cpu_starting(), sched_core_cpu_deactivate() and
+sched_core_cpu_dying(). The first two hold sched_core_lock(), and
+sched_core_lock() takes the rq locks of all CPUs in the SMT mask. The
+last one runs under stop_machine, as written above. So while we hold
+our core lock, the result of this check does not change. A CPU that is
+not in the core yet will pick its own tasks. The comment in the
+reschedule loop of pick_next_task() already expects this case.
+
+I tested this with the syzbot C reproducer in QEMU. The two vCPUs were
+SMT siblings (-smp 2,sockets=1,cores=1,threads=2). Without this patch,
+the warning came after about 100 seconds. Just before the warning, a
+debug print showed that the loop on CPU 0 saw CPU 1 with rq->core
+pointing to CPU 1 itself, and cpu_online() was false for CPU 1. With
+this patch, the same state still happened, but there was no warning
+in more than 2 hours.
+
+Fixes: 3c474b3239f1 ("sched: Fix Core-wide rq->lock for uninitialized CPUs")
+Closes: https://syzkaller.appspot.com/bug?extid=681e729b2cf0d4860042
+Reported-by: syzbot+681e729b2cf0d4860042@syzkaller.appspotmail.com
+Signed-off-by: Seiji Nishikawa <snishika@redhat.com>
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Signed-off-by: Ingo Molnar <mingo@kernel.org>
 Cc: stable@vger.kernel.org
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Link: https://patch.msgid.link/20261104022004.3810619-1-snishika@redhat.com
+[ sashal: adapted to the older pick_next_task() signature (no __must_hold), and context differs: max = NULL initialized at declaration, need_sync assigned with = and no restart label. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/kprobes.c | 72 +++++++++++++++++++++++++++---------------------
- 1 file changed, 40 insertions(+), 32 deletions(-)
+ kernel/sched/core.c       |  8 +++-----
+ kernel/sched/core_sched.c |  3 +--
+ kernel/sched/sched.h      | 19 +++++++++++++++++++
+ 3 files changed, 23 insertions(+), 7 deletions(-)
 
-diff --git a/kernel/kprobes.c b/kernel/kprobes.c
-index 7c684df3110de..cfcfb7be5f519 100644
---- a/kernel/kprobes.c
-+++ b/kernel/kprobes.c
-@@ -1492,52 +1492,61 @@ _kprobe_addr(kprobe_opcode_t *addr, const char *symbol_name,
- 	return addr;
- }
- 
--static kprobe_opcode_t *kprobe_addr(struct kprobe *p)
--{
--	bool on_func_entry;
--
--	return _kprobe_addr(p->addr, p->symbol_name, p->offset, &on_func_entry);
--}
--
- /*
-  * Check the 'p' is valid and return the aggregator kprobe
-  * at the same address.
-  */
--static struct kprobe *__get_valid_kprobe(struct kprobe *p)
-+static struct kprobe *__get_valid_kprobe_at(struct kprobe *p, kprobe_opcode_t *addr)
+diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+index 719186283bf91..a1d0b22e46b7a 100644
+--- a/kernel/sched/core.c
++++ b/kernel/sched/core.c
+@@ -6078,7 +6078,6 @@ static struct task_struct *
+ pick_next_task(struct rq *rq, struct rq_flags *rf)
  {
-+	struct hlist_head *head;
- 	struct kprobe *ap, *list_p;
+ 	struct task_struct *next, *p, *max = NULL;
+-	const struct cpumask *smt_mask;
+ 	bool fi_before = false;
+ 	bool core_clock_updated = (rq == rq->core);
+ 	unsigned long cookie;
+@@ -6128,7 +6127,6 @@ pick_next_task(struct rq *rq, struct rq_flags *rf)
  
- 	lockdep_assert_held(&kprobe_mutex);
+ 	prev_balance(rq, rf);
  
--	ap = get_kprobe(p->addr);
--	if (unlikely(!ap))
-+	if (unlikely(!addr))
- 		return NULL;
+-	smt_mask = cpu_smt_mask(cpu);
+ 	need_sync = !!rq->core->core_cookie;
  
--	if (p == ap)
--		return ap;
--
--	list_for_each_entry(list_p, &ap->list, list)
--		if (list_p == p)
--		/* kprobe p is a valid probe */
-+	head = &kprobe_table[hash_ptr(addr, KPROBE_HASH_BITS)];
-+	hlist_for_each_entry_rcu(ap, head, hlist,
-+				 lockdep_is_held(&kprobe_mutex)) {
-+		if (ap == p) {
-+			p->addr = addr;
- 			return ap;
-+		}
-+		if (ap->addr == addr && kprobe_aggrprobe(ap)) {
-+			list_for_each_entry(list_p, &ap->list, list) {
-+				if (list_p == p) {
-+					p->addr = addr;
-+					return ap;
-+				}
-+			}
-+		}
-+	}
+ 	/* reset state */
+@@ -6184,7 +6182,7 @@ pick_next_task(struct rq *rq, struct rq_flags *rf)
+ 	 *
+ 	 * Tie-break prio towards the current CPU
+ 	 */
+-	for_each_cpu_wrap(i, smt_mask, cpu) {
++	for_each_core_cpu_wrap(i, rq) {
+ 		rq_i = cpu_rq(i);
  
- 	return NULL;
+ 		/*
+@@ -6208,7 +6206,7 @@ pick_next_task(struct rq *rq, struct rq_flags *rf)
+ 	 * For each thread: try and find a runnable task that matches @max or
+ 	 * force idle.
+ 	 */
+-	for_each_cpu(i, smt_mask) {
++	for_each_core_cpu(i, rq) {
+ 		rq_i = cpu_rq(i);
+ 		p = rq_i->core_pick;
+ 
+@@ -6254,7 +6252,7 @@ pick_next_task(struct rq *rq, struct rq_flags *rf)
+ 	 * their task. This ensures there is no inter-sibling overlap between
+ 	 * non-matching user state.
+ 	 */
+-	for_each_cpu(i, smt_mask) {
++	for_each_core_cpu(i, rq) {
+ 		rq_i = cpu_rq(i);
+ 
+ 		/*
+diff --git a/kernel/sched/core_sched.c b/kernel/sched/core_sched.c
+index 1ef98a93eb1df..8d7d60c970662 100644
+--- a/kernel/sched/core_sched.c
++++ b/kernel/sched/core_sched.c
+@@ -239,7 +239,6 @@ int sched_core_share_pid(unsigned int cmd, pid_t pid, enum pid_type type,
+ /* REQUIRES: rq->core's clock recently updated. */
+ void __sched_core_account_forceidle(struct rq *rq)
+ {
+-	const struct cpumask *smt_mask = cpu_smt_mask(cpu_of(rq));
+ 	u64 delta, now = rq_clock(rq->core);
+ 	struct rq *rq_i;
+ 	struct task_struct *p;
+@@ -271,7 +270,7 @@ void __sched_core_account_forceidle(struct rq *rq)
+ 		delta = div_u64(delta, rq->core->core_forceidle_occupation);
+ 	}
+ 
+-	for_each_cpu(i, smt_mask) {
++	for_each_core_cpu(i, rq) {
+ 		rq_i = cpu_rq(i);
+ 		p = rq_i->core_pick ?: rq_i->curr;
+ 
+diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
+index 27de9290235e7..855b7e39ae89d 100644
+--- a/kernel/sched/sched.h
++++ b/kernel/sched/sched.h
+@@ -1453,6 +1453,25 @@ static inline raw_spinlock_t *__rq_lockp(struct rq *rq)
+ 	return &rq->__lock;
  }
  
--/*
-- * Warn and return error if the kprobe is being re-registered since
-- * there must be a software bug.
-- */
--static inline int warn_kprobe_rereg(struct kprobe *p)
-+static inline struct kprobe *__get_valid_kprobe(struct kprobe *p)
++/*
++ * A CPU coming online is set in cpu_smt_mask() before
++ * sched_core_cpu_starting() links its rq->core to the core leader.
++ * Until then it does not share the core-wide lock, so it must not be
++ * touched as part of the core.
++ */
++static inline bool sched_core_sibling(struct rq *rq, struct rq *rq_i)
 +{
-+	return __get_valid_kprobe_at(p, p->addr);
++	return rq_i->core == rq->core;
 +}
 +
-+/* Return error if the kprobe is being re-registered */
-+static inline int check_kprobe_rereg_at(struct kprobe *p, kprobe_opcode_t *addr)
- {
- 	guard(mutex)(&kprobe_mutex);
- 
--	if (WARN_ON_ONCE(__get_valid_kprobe(p)))
-+	if (__get_valid_kprobe_at(p, addr))
- 		return -EINVAL;
- 
- 	return 0;
- }
- 
-+static inline int check_kprobe_rereg(struct kprobe *p)
-+{
-+	return check_kprobe_rereg_at(p, p->addr);
-+}
++#define for_each_core_cpu(i, rq) \
++	for_each_cpu(i, cpu_smt_mask(rq->cpu)) \
++		if (sched_core_sibling(rq, cpu_rq(i)))
 +
- static int check_ftrace_location(struct kprobe *p)
- {
- 	unsigned long addr = (unsigned long)p->addr;
-@@ -1677,7 +1686,7 @@ int register_kprobe(struct kprobe *p)
- 		return PTR_ERR(addr);
- 	p->addr = addr;
++#define for_each_core_cpu_wrap(i, rq) \
++	for_each_cpu_wrap(i, cpu_smt_mask(rq->cpu), rq->cpu) \
++		if (sched_core_sibling(rq, cpu_rq(i)))
++
+ extern bool
+ cfs_prio_less(const struct task_struct *a, const struct task_struct *b, bool fi);
  
--	ret = warn_kprobe_rereg(p);
-+	ret = check_kprobe_rereg(p);
- 	if (ret)
- 		return ret;
- 
-@@ -2213,20 +2222,19 @@ int register_kretprobe(struct kretprobe *rp)
- 	int ret;
- 	int i;
- 	void *addr;
-+	bool on_func_entry;
- 
--	ret = kprobe_on_func_entry(rp->kp.addr, rp->kp.symbol_name, rp->kp.offset);
--	if (ret)
--		return ret;
-+	addr = _kprobe_addr(rp->kp.addr, rp->kp.symbol_name, rp->kp.offset, &on_func_entry);
-+	if (IS_ERR(addr))
-+		return PTR_ERR(addr);
- 
--	/* If only 'rp->kp.addr' is specified, check reregistering kprobes */
--	if (rp->kp.addr && warn_kprobe_rereg(&rp->kp))
-+	if (!on_func_entry)
- 		return -EINVAL;
- 
--	if (kretprobe_blacklist_size) {
--		addr = kprobe_addr(&rp->kp);
--		if (IS_ERR(addr))
--			return PTR_ERR(addr);
-+	if (check_kprobe_rereg_at(&rp->kp, addr))
-+		return -EINVAL;
- 
-+	if (kretprobe_blacklist_size) {
- 		for (i = 0; kretprobe_blacklist[i].name != NULL; i++) {
- 			if (kretprobe_blacklist[i].addr == addr)
- 				return -EINVAL;
 -- 
 2.53.0
 
