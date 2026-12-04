@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384730;
-	b=dCS7EeIeldnPWrgeNbuef9Kx+7Hlo/d/KJdnb4mQn1GVN0QGZP+ckZe6yopfdDhejWDX
-	 5chrcrT6rEdgTdsUCz2aY3B07RJuyzcewK8yAh9lso6Q34ygiCrVJ+GVXSulRSogKhn61
-	 WvvVgvrZ+9JmgDRA1VqdsSrLzM/ugw2sX/xSqBnXPurN8kWAH60me0/LzjJDFzEu1KW/h
-	 ZeKhVNJ8L9FTy5mSXQGiH5GSDq/8578OwVoj8bBAaTGtBAZFZUvZsvHyX8pH+EDYvpjd5
-	 dU74y4diw46GpMmi+wfAZqluOyOiNXdoOG+FKvoItQlSRlc8QDIRji6y9NwUYaHqBYg==
+	t=1796384733;
+	b=XOEDc7XVtahWn6jGZtyTg9ZDaB2/DXHewMRbOJKV4DmEEvKEgihu59WHOW5v8U1XZDrv
+	 9tnZrz0Da649zsjJBvrKIdYceELUVfQ96hh15mOUl+yu3Ir4IB0r3BIUPA27lsTAKIFQ1
+	 t7sax9zSBOBOiJNIL2DWXJOmfwmFTsDVvHWsUKFJkJx4WIFOysP/xxyvQTLFSnlWw87m7
+	 uTnVe2MmM/kjY9xCzWqROfywyIUPbw8T59SjCg5d9bhcEoP+rVGM1kXvwa84eyv6Jw00m
+	 /cNuXOMzkdvFW3vySmvmttMPJkQGgUSVb6gqvIpTgtnZchX762EwrTZn77s99Or8emg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384730;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384733;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=BFv3TaqXGZ9znxkv4ODs2cIoMuczVpUblpbe4M7rRjQ=;
-	b=MxsbzdJ4yTL18nX2UFG7i3SU+DmczQOHWoaHzEu7BAjPn1x3mKgFS4+kau82uKl8e483
-	 jtJ8nHJBhH9027MSvCO6Ms4B8GrGtfDu8Ahoy4rhqRD5DIy0qdtpszf4jjG1/uPHtvZeJ
-	 O7HhNtbuhPXIOD/q/basvVOadM8jKy1qewPUaPGm/DzDtCK8OZW1XsExBOAf0/RToWc6J
-	 7jStpkPijAjnnnxM3pcpv/xxpNLqFurmf6D1wexs8CQJHduo8Nsp4bd1NSfAyyQ06nbDV
-	 FgkTeVZe9XwfRV+r+o3N95ZqgxcWdSjXQw9KWmdiGKFIqEZAffc4nWgYekciBKDJjNw==
+	bh=4E9hg+/9VL9tJDMWWeZAWVs1/5c15xWrk+S6/2egj4o=;
+	b=XiCjD9lswgb7mqS7GIHVCuE4WYDWKr5Wp+3VY2pmae6CvnTMCuQbXxp4FCXCURKys/db
+	 PimHd2D3GhPBCwiaHTH9T2nWOHy8AfCrPDFPO2FOmHyxqA1otCdqljx9OJiUxafBz8wp+
+	 InbeM4BgOjQ4Xr44lJhzunJxiF3O5+dS7+au9Cykk8aRo3HOKmLFFFoq3G2jQuZI/ni+W
+	 TyOaBBW2x2CLP6aqf4dZdUIgWXPVcOWbWI9DvZ+93DfRqKRKeqUJA+UlmTUNxUHkHQWwC
+	 4n+JYnETFq5iJi9Hw2UAbXIQmEHqEwqv5458+cePTt/c3qarUZ6mYiV5nW9WbeIRYGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WDq3suyX;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rBKNnOxN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A685606A32C;
-	Fri,  4 Dec 2026 11:45:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CEC2606A322;
+	Fri,  4 Dec 2026 11:45:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WDq3suyX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D848D1F00897;
-	Fri,  4 Dec 2026 11:45:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rBKNnOxN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 996B01F000C2;
+	Fri,  4 Dec 2026 11:45:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384730;
-	bh=BFv3TaqXGZ9znxkv4ODs2cIoMuczVpUblpbe4M7rRjQ=;
+	s=korg; t=1796384733;
+	bh=4E9hg+/9VL9tJDMWWeZAWVs1/5c15xWrk+S6/2egj4o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WDq3suyXSHWHSgmZshpnTuMBIUlKyXPr6hngM4zJ0sLJ8IMHvsNbrANyBhKhOvdBv
-	 BBscNcsOO1nFr3pZAGk5+T5KOmy6y4lQ2lJn9fUU/Lt3CHCtB8iapPiG78qxvnNnfo
-	 Xxfi/Ub+PBVrGfguqxi6w1W/yyRvIuGLoX0xrql8=
+	b=rBKNnOxNgtFEoCDTfBUsx5o0TgE1umFLTbjyM7r9WzuqYYAjrIl2aNSXuBsuzoakG
+	 44q+YN0xM78k24LJRMncppaek58FaYg0fLxBWakvXPyB6tz0YDPV4shqt/cz7ReoXn
+	 YGq1jNLNf/kMTQXqIS2mNL0J4IuiFdbOvJWbWdfo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jude Gyimah <jude.gyimah87@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>,
+	Jan Beulich <jbeulich@suse.com>,
+	Juergen Gross <jgross@suse.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0268/1167] ALSA: aw2-alsa: select SND_PCM
-Date: Fri,  4 Dec 2026 18:54:55 +0900
-Message-ID: <20261204100709.041675037@linuxfoundation.org>
+Subject: [PATCH 6.6 0269/1167] Xen/gnttab: improve error handling in gnttab_dma_{alloc,free}_pages()
+Date: Fri,  4 Dec 2026 18:54:56 +0900
+Message-ID: <20261204100709.065599653@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,52 +68,78 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jude Gyimah <jude.gyimah87@gmail.com>
+From: Jan Beulich <jbeulich@suse.com>
 
-[ Upstream commit bca568589ad118a9b0bac086760baee2a41976a5 ]
+[ Upstream commit 2b66f2cc753243a6adb3e9a5c038b0fc59ba7ec9 ]
 
-Several stanzas in sound/pci/Kconfig select SND_PCM.
-SND_AW2 selects nothing at all.
+Both decrease-reservation and populate-physmap can succeed partially. For
+the former this may be pretty unlikely, but clearly the latter can hit
+both out-of-memory conditions in the hypervisor or denial because of the
+allocation exceeding the domain's allowance (there's no interaction with
+the balloon driver here either).
 
-aw2-alsa calls snd_pcm_new, which sound/core/pcm.c provides under SND_PCM.
+In gnttab_dma_free_pages() we simply can't give back to the system what
+hasn't been re-filled with backing memory. For gnttab_dma_alloc_pages()
+both parts of the overall region need dealing with differently.
 
-  aw2-alsa.c:(.text+0x554): undefined reference to `snd_pcm_new'
+While no present caller of gnttab_dma_free_pages() checks its return
+value, also don't use -EFAULT there: It really is an out-of-memory
+condition. (In gnttab_dma_alloc_pages() -EFAULT doesn't look quite right
+either, but I couldn't think of a clearly better error code there.)
 
-4 symbols are undefined in all.
-
-The driver can be built into vmlinux while SND_PCM is a module, in which
-case the symbols are not there at link time.
-
-Select rather than depend on: SND_PCM has no prompt of its own and is only
-ever enabled by a select, so a depends on would leave SND_AW2
-unselectable.
-
-Reproduced on v7.3, arm64, with CONFIG_SND_AW2=y and CONFIG_SND_PCM=m.
-
-Found with kreach, a static check that compares what Kconfig allows
-against the symbols the compiled objects actually reference.
-
-Fixes: 98f2a97f207a ("[ALSA] Emagic Audiowerk 2 ALSA driver.")
-Signed-off-by: Jude Gyimah <jude.gyimah87@gmail.com>
-Link: https://patch.msgid.link/20261113064614.15045-1-jude.gyimah87@gmail.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Fixes: 9bdc7304f536 ("xen/grant-table: Allow allocating buffers suitable for DMA")
+Signed-off-by: Jan Beulich <jbeulich@suse.com>
+Reviewed-by: Jan Beulich <jbeulich@suse.com>
+Signed-off-by: Juergen Gross <jgross@suse.com>
+Message-ID: <20261110095605.369848-3-jgross@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/pci/Kconfig | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/xen/grant-table.c | 25 ++++++++++++++++++++++++-
+ 1 file changed, 24 insertions(+), 1 deletion(-)
 
-diff --git a/sound/pci/Kconfig b/sound/pci/Kconfig
-index 787868c9e91b0..cb8af8b54b280 100644
---- a/sound/pci/Kconfig
-+++ b/sound/pci/Kconfig
-@@ -141,6 +141,7 @@ config SND_AU8830
- 
- config SND_AW2
- 	tristate "Emagic Audiowerk 2"
-+	select SND_PCM
- 	help
- 	  Say Y here to include support for Emagic Audiowerk 2 soundcards.
- 
+diff --git a/drivers/xen/grant-table.c b/drivers/xen/grant-table.c
+index 6678a38870517..4193f0f0b7a95 100644
+--- a/drivers/xen/grant-table.c
++++ b/drivers/xen/grant-table.c
+@@ -1098,6 +1098,24 @@ int gnttab_dma_alloc_pages(struct gnttab_dma_alloc_args *args)
+ 	ret = xenmem_reservation_decrease(args->nr_pages, args->frames);
+ 	if (ret != args->nr_pages) {
+ 		pr_debug("Failed to decrease reservation for DMA buffer\n");
++		if (ret >= 0) {
++			/* Free the part where decrease didn't work. */
++			size_t done = ret << PAGE_SHIFT;
++
++			if (args->coherent)
++				dma_free_coherent(args->dev, size - done,
++						  args->vaddr + done,
++						  args->dev_bus_addr + done);
++			else
++				dma_free_wc(args->dev, size - done,
++					    args->vaddr + done,
++					    args->dev_bus_addr + done);
++
++			if (!ret) /* Nothing else to do? */
++				return -EFAULT;
++
++			args->nr_pages = ret;
++		}
+ 		ret = -EFAULT;
+ 		goto fail;
+ 	}
+@@ -1131,7 +1149,12 @@ int gnttab_dma_free_pages(struct gnttab_dma_alloc_args *args)
+ 	ret = xenmem_reservation_increase(args->nr_pages, args->frames);
+ 	if (ret != args->nr_pages) {
+ 		pr_debug("Failed to increase reservation for DMA buffer\n");
+-		ret = -EFAULT;
++		/* Can only free what has been re-filled. */
++		if (!ret)
++			return -ENOMEM;
++		if (ret > 0)
++			args->nr_pages = ret;
++		ret = -ENOMEM;
+ 	} else {
+ 		ret = 0;
+ 	}
 -- 
 2.53.0
 
