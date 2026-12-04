@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389581;
-	b=4yBGH8UCj7WlrYII6izIc3ZEo/8VXgpInG4vaIBf1CG0FUC/PG/NcQohV/vyoIe40kPq
-	 Vv1bsl1r+sEpi11/FRB2BHuQTuWQGab6LPDgkNcbbzBoovvtOX0zBPY7p+KQLdH1r6vWY
-	 6KXEd2cTyj5HpVQnlswiomz5djagK14qf1HgHic1RXmVfnFs+L2kIOsQsFLAEYTeuLroe
-	 T5HiVw4jcC2ZIEu/7dES8XVd9E7VTZhM8QugdumVYIY2HY+1JpNruvf/95txfOfoToudV
-	 kNN01h6veR1SwXqAxccNCtv+Lb7vZv4mgI0kQXOVHBI9+Kwkw3LTXOxiwsbzfNsbkFg==
+	t=1796389583;
+	b=E4mST4ukGS6RK6zb7MP+BloMvXot6JYjiDG9ergZ9fpJYNatPFXjgqXA7NIfbBCmYK2g
+	 xpOurizrkvYphPtHcWw7u2v5XcUBCDdK9yKIS2erWubTz98qTWQAvNqd9qy1fIKQRPxEB
+	 OB1FEUAEX7xdt5frG9nRBK/apRsb93zU0aQkTAtW+6kcg+9sqUe27vno8atHm+/zbFUHc
+	 CXqg/1IY78QE5+6FjUjmtF3eRTnkqkM236Yle1FHWBAqxmEKvSCudKoFtOk39CQE7EcHq
+	 j1gZJk2YuVXEy87uMyiX8vAcGHVPW4yM1UrmXyX6wdoz22szX+BD0eFXCRA1uJ9H/ow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389581;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389583;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=58/d6bI7TQLGd3BDvbvNbPxvLrQxp8184LfVEALc97c=;
-	b=x4vjpp8Ay9dTOtrq1jOWIfMEjDp3QLfDX7taozRbONqh3ya8fKEIHh7bfcknfxZmVofr
-	 e9lMqFhfwtGBOLlwGYFnfzFzg63kOIUoZN93byjPLEhfJURV/Yy0dLz7rm7TJ1BROUMsZ
-	 jWHHfgxhCE4F0A7u5MD51rCDhpixNCl2GrBg3927mV5cQQLeU6l9BctYBIyzIzttEh3NM
-	 FI1HSHZz1as2rUX3zay2JxpC1V81CIVhOJpj/GRBOqrw4L9G/UQULaZzKL3iq+DCXrt1g
-	 Zr7CIfPpXuwDGGDjTEKRA0JdweiQBT1oxQ3Jyk0YaMpRZZtpq4Rl2196/WHlcUJjAjg==
+	bh=+TA6lAX8QkyTrbnnhUJlxb27HTY5m5HYF7pl4jTGqx8=;
+	b=BQFmjQ/WZX3e4PhJmNQym+gDtVXDVTxqF+UWjU5gLBu+UmbP0eKkomSFCQQ1GDnaUo5S
+	 fY1WTqBKyXqFFIbG9HfpbyGMNbcQPcATz+DJ/XTzLOqFSsmDvaXb4eiMLNwwghiJTjKdO
+	 BD7EReEVMIgeuJicK4NzhysHrtQXnN6RU9/ovF3LPhbvZxWGgwTrH4v3xfmr/G4SQV1pU
+	 hgQQS1pUyFIg30+44ZUxvmVcSPjg8kf76oK6zbKVARZtGzyCKtbLWjdgLcEFCkn8Dx5MD
+	 FAoTWFocG13gYhrm7od+3aULxSPrvHP4eddbxxMDaRIolf8/3/ncWD5RH+ikOJ8uxRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D65rEGb9;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=m1vgim01;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A382B606A32F;
-	Fri,  4 Dec 2026 13:06:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB1E6606A333;
+	Fri,  4 Dec 2026 13:06:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D65rEGb9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DB341F000CE;
-	Fri,  4 Dec 2026 13:06:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=m1vgim01
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49C351F000CE;
+	Fri,  4 Dec 2026 13:06:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796389581;
-	bh=58/d6bI7TQLGd3BDvbvNbPxvLrQxp8184LfVEALc97c=;
+	s=korg; t=1796389583;
+	bh=+TA6lAX8QkyTrbnnhUJlxb27HTY5m5HYF7pl4jTGqx8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=D65rEGb9IDuurnzj6BJfe6ffRe4s2WepKgmG6ewEVzW7Fxw90rVtyqWxm3f5njDx4
-	 lxZNjoPRbexF4AgEjuveH95byrBEP8HV0FRA2UFmGqLokCfkLz5AQJcRB8+KQvWD3K
-	 T3FPWbb/QLM0IOwsZWjQwVw+TbaNoN+f9LhQRb1Y=
+	b=m1vgim01KByxo7g30VGYTdg3KcU4OvHcsKnwmrhOQml3tOEsBXhyjTEg/KlgDxA3M
+	 mUBN61EQz7x7hCAbbMCyPpFMrrBqAo3Py4FB8rzvTi+It6whOLUWKM35ERfuiqFT3p
+	 ++55fz1+Dbjs1/n5OAv7sLyXA3glc7qcnQjFvrMU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ada Smith <adasmithgt@gmail.com>,
-	Eric Biggers <ebiggers@kernel.org>,
+	Carlos Bilbao <carlos.bilbao@kernel.org>,
+	Dmitry Bogdanov <d.bogdanov@yadro.com>,
+	"Martin K. Petersen" <martin.petersen@oracle.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 1047/1059] fscrypt: Initialize ->ci_master_key before publication
-Date: Fri,  4 Dec 2026 19:09:38 +0900
-Message-ID: <20261204100711.080771860@linuxfoundation.org>
+Subject: [PATCH 6.1 1048/1059] scsi: target: iscsi: reject invalid size Extended CDB AHS
+Date: Fri,  4 Dec 2026 19:09:39 +0900
+Message-ID: <20261204100711.107051845@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,72 +69,80 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Eric Biggers <ebiggers@kernel.org>
+From: Carlos Bilbao <carlos.bilbao@kernel.org>
 
-commit 2de253924266eeedb798fb662173726c90b0cf04 upstream.
+[ Upstream commit 2f3835771dff512750205aa5f5f61aec0f2b8cb7 ]
 
-fscrypt_prepare_setflags() assumes that if the key for an inode with a
-v2 encryption policy has been set up, then ->ci_master_key is non-NULL.
-This is a reasonable assumption, but it does not take into account the
-very short gap in fscrypt_setup_encryption_info() between the inode's
-fscrypt_inode_info being set and ->ci_master_key being initialized.
-Thus, a NULL pointer dereference was possible.
+If ecdb_ahdr->ahslength is zero, two bugs follow:
 
-Fix this by closing the gap: make fscrypt_setup_encryption_info()
-initialize ->ci_master_key before publication.  If it loses the cmpxchg
-race afterwards, set it back to NULL so that put_crypt_info() continues
-to have the same behavior.
+  kmalloc(be16_to_cpu(ecdb_ahdr->ahslength) + 15, ...)
 
-Fixes: b1c0ec3599f4 ("fscrypt: add FS_IOC_REMOVE_ENCRYPTION_KEY ioctl")
-Cc: stable@vger.kernel.org
-Reported-by: Ada Smith <adasmithgt@gmail.com>
-Link: https://patch.msgid.link/20261110212011.35487-1-ebiggers@kernel.org
-[ Backport-note: resolved trivial conflict due to a comment change. ]
-Signed-off-by: Eric Biggers <ebiggers@kernel.org>
+allocates 15 bytes, but the immediately following memcpy writes
+ISCSI_CDB_SIZE (16) bytes into it, a one-byte heap overflow. Also:
+
+  memcpy(cdb + ISCSI_CDB_SIZE, ecdb_ahdr->ecdb,
+           be16_to_cpu(ecdb_ahdr->ahslength) - 1);
+
+(u16)0 - 1 promotes to (int)-1 which converts to SIZE_MAX as size_t,
+causing a massive out-of-bounds write.
+
+Reject ahslength == 0 with ISCSI_REASON_PROTOCOL_ERROR before the kmalloc.
+Also reject ahslength values that exceed the actual AHS buffer advertised.
+
+Fixes: 8f1f7d297bce ("scsi: target: iscsi: Add support for extended CDB AHS")
+Signed-off-by: Carlos Bilbao <carlos.bilbao@kernel.org>
+Reviewed-by: Dmitry Bogdanov <d.bogdanov@yadro.com>
+Link: https://patch.msgid.link/20260415040728.187680-1-carlos.bilbao@kernel.org
+Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/crypto/keysetup.c | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+ drivers/target/iscsi/iscsi_target.c | 22 ++++++++++++++++++----
+ 1 file changed, 18 insertions(+), 4 deletions(-)
 
-diff --git a/fs/crypto/keysetup.c b/fs/crypto/keysetup.c
-index 94ad0024c5298..183d913e57f22 100644
---- a/fs/crypto/keysetup.c
-+++ b/fs/crypto/keysetup.c
-@@ -551,6 +551,13 @@ fscrypt_setup_encryption_info(struct inode *inode,
- 	if (res)
- 		goto out;
- 
-+	/*
-+	 * Preemptively initialize ->ci_master_key, even though we don't know
-+	 * whether we'll win the race below yet, because if we do win the race
-+	 * then other tasks can see it right away and need ->ci_master_key.
-+	 */
-+	crypt_info->ci_master_key = mk;
-+
- 	/*
- 	 * For existing inodes, multiple tasks may race to set ->i_crypt_info.
- 	 * So use cmpxchg_release().  This pairs with the smp_load_acquire() in
-@@ -563,7 +570,6 @@ fscrypt_setup_encryption_info(struct inode *inode,
- 		 * Now link it into the master key's inode list.
- 		 */
- 		if (mk) {
--			crypt_info->ci_master_key = mk;
- 			refcount_inc(&mk->mk_active_refs);
- 			spin_lock(&mk->mk_decrypted_inodes_lock);
- 			list_add(&crypt_info->ci_master_key_link,
-@@ -571,6 +577,12 @@ fscrypt_setup_encryption_info(struct inode *inode,
- 			spin_unlock(&mk->mk_decrypted_inodes_lock);
+diff --git a/drivers/target/iscsi/iscsi_target.c b/drivers/target/iscsi/iscsi_target.c
+index fea642ab87779..48dc20d508145 100644
+--- a/drivers/target/iscsi/iscsi_target.c
++++ b/drivers/target/iscsi/iscsi_target.c
+@@ -1007,6 +1007,7 @@ int iscsit_setup_scsi_cmd(struct iscsit_conn *conn, struct iscsit_cmd *cmd,
+ 	int data_direction, payload_length;
+ 	struct iscsi_ecdb_ahdr *ecdb_ahdr;
+ 	struct iscsi_scsi_req *hdr;
++	u16 ahslength, cdb_length;
+ 	int iscsi_task_attr;
+ 	unsigned char *cdb;
+ 	int sam_task_attr;
+@@ -1120,14 +1121,27 @@ int iscsit_setup_scsi_cmd(struct iscsit_conn *conn, struct iscsit_cmd *cmd,
+ 				ISCSI_REASON_CMD_NOT_SUPPORTED, buf);
  		}
- 		crypt_info = NULL;
-+	} else {
-+		/*
-+		 * Lost the race, so we won't be taking an active reference to
-+		 * the master key.  Clear ->ci_master_key accordingly.
-+		 */
-+		crypt_info->ci_master_key = NULL;
+ 
+-		cdb = kmalloc(be16_to_cpu(ecdb_ahdr->ahslength) + 15,
+-			      GFP_KERNEL);
++		ahslength = be16_to_cpu(ecdb_ahdr->ahslength);
++		if (!ahslength) {
++			pr_err("Extended CDB AHS with zero length, protocol error.\n");
++			return iscsit_add_reject_cmd(cmd,
++				ISCSI_REASON_PROTOCOL_ERROR, buf);
++		}
++		if (ahslength > (hdr->hlength * 4) - 3) {
++			pr_err("Extended CDB AHS length %u exceeds available PDU buffer.\n",
++			       ahslength);
++			return iscsit_add_reject_cmd(cmd,
++				ISCSI_REASON_PROTOCOL_ERROR, buf);
++		}
++
++		cdb_length = ahslength - 1 + ISCSI_CDB_SIZE;
++
++		cdb = kmalloc(cdb_length, GFP_KERNEL);
+ 		if (cdb == NULL)
+ 			return iscsit_add_reject_cmd(cmd,
+ 				ISCSI_REASON_BOOKMARK_NO_RESOURCES, buf);
+ 		memcpy(cdb, hdr->cdb, ISCSI_CDB_SIZE);
+-		memcpy(cdb + ISCSI_CDB_SIZE, ecdb_ahdr->ecdb,
+-		       be16_to_cpu(ecdb_ahdr->ahslength) - 1);
++		memcpy(cdb + ISCSI_CDB_SIZE, ecdb_ahdr->ecdb, cdb_length - ISCSI_CDB_SIZE);
  	}
- 	res = 0;
- out:
+ 
+ 	data_direction = (hdr->flags & ISCSI_FLAG_CMD_WRITE) ? DMA_TO_DEVICE :
 -- 
 2.53.0
 
