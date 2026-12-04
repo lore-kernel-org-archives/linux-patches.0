@@ -1,52 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380722;
-	b=bW20B9w9bS3xHLbOvQMwzPfhUW3jLfC/8K+jPDIWcGqKRBHpDaJtVShWw1eEGKzZZ7D3
-	 akNlBRq9rEFaNLeA5fFj9bERXnOge7U9QIDIDzoiRGym6+YovA1rPUKGgKge3gehuIAkz
-	 capE3kMi03f4f2GPJiZcDl4q5DlKNjAXjDCDko8XW/83PCe2MnnZ6cVL0+2FdtmHFqxHW
-	 muHnTPgC35Idm8HfaWpGxPqxYb7T2XZNEkLqeWJLNdOHEN2BcixSpQUqVbzCHx2cOm3Wd
-	 GFHPXPseMWaN5CcS9RXxZaeXvZqm/2QjYCEChuK0+ov+RxOKvTsBHl8i3V9EW2+TWnA==
+	t=1796380725;
+	b=Mi3xGhVoKRrlL3ISrtGgZNG9A0h7W3Gq/L28Ge6zNKaLWAaitwuY4ft3OV5925UU3jPp
+	 jP+9cC2q+yzTlFfF5fmWG3dLS6lPIQgD+89RoAG7NKUwPWX3uZyUweyDi1X5oUeAWTu7M
+	 MktDfF2vbmGvy5R3LZiYRt5ITxfkNK2vq2l0bVNF1FeIanehOExxn4VbWf7IREY+Zu1Ny
+	 OSSnttwtxRhX7u29x9ouLW18oDW9ESQqVu68vZhgem941bxsjmaMpYyjedpb9M6Cc4gMx
+	 0Z7ZoJ30WfYFMTj7e32eiB2h7BJ2FrdtZrAbDK/apWLSTG4ZuVsRZZC/tQRoyw+NbTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380722;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380725;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=FPMUi4fT8Mm034JGqMn+jXYwkzY2cATW01TIqXSQUks=;
-	b=QarfPV7tf2thtiNHEL2YrbhF04NJemk68bBINIHr/K3ZP7sF5zo+ONKJ6V7+RNQNN2VT
-	 1FdyRigI4HX7Aal257LQ1skwAFH0WS0/5w7s4NGGdPw/kM0XjIYccT+u5Mlu63/LmeGOq
-	 ffzsUV1/o970Jq2ivIMeFdPDx7fTeI6cqlyNsC+zv+a+k8LA5LVPngnRbOx+RkSxZXXm9
-	 V1DSFTaJzx/aBiJx8xBsRSM2wAIMkcXJwklEIXRL5eDg53UGx/VwqVNBxX0q1OwSTVR3X
-	 9rDRxLO3VtpoKHJtU2jduSBD+CXoYeG6MtczbjmVGQbHRQmSGyAcmgcgsgZbKm7R/Qg==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=uGIMa7pDFiG7Tz1P+63V1yRvmBBuDkmnE6kzKAfb840=;
+	b=vF/BRVq70uQh4Xhrr67+EAekUcqZzjhz5uM6kRs4J/nR95r1+prvzybq62jtfbrBTi8X
+	 RwXXEXqh76/ZcsF3eGwa+Fdiis8dt8XmY5+wnJ6FtzHPFKXQAEhQiezCrerSwU9dQG8lb
+	 InmUTs4HtTtMAl8bJIJFlBm2DC1vgG/cmWOOvQJvz+TiPa55E3+RnP9Qokfl31DXoJvdS
+	 +GvepwWhPXWvoSsJvZHA1bPs1KfR630OfnKUb4YhAnrM110mmyx0Ie7Kg71/gq0GzD1T1
+	 38hPT5WLiJ6HSXhWCElnAeCCwDhXRmIGfzk2LsjUA8Fqeie+j2gyKXf51LTxflIdvwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Iy7k+NXR;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c9ppaGZy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB220606A322;
-	Fri,  4 Dec 2026 10:38:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA12A606A322;
+	Fri,  4 Dec 2026 10:38:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Iy7k+NXR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34DD51F000C2;
-	Fri,  4 Dec 2026 10:38:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c9ppaGZy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DB291F000CE;
+	Fri,  4 Dec 2026 10:38:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380722;
-	bh=FPMUi4fT8Mm034JGqMn+jXYwkzY2cATW01TIqXSQUks=;
+	s=korg; t=1796380724;
+	bh=uGIMa7pDFiG7Tz1P+63V1yRvmBBuDkmnE6kzKAfb840=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Iy7k+NXR/sa2pLWLzbVHUVsDlUYdR4WpeLAX00E40cqJ61CeR9YKBXMar8I5E0BWk
-	 SlJbGy8BNd+WwgnQ9HToJ/+NdMUTclUUTPk6qctf3xARbUiwjcTait3VgBg5eVAQuu
-	 wgBUD2iK6l3qw74owhx9kkVUE6/gLRqur4coVe8c=
+	b=c9ppaGZyY1UiWYu5aReYful7poMTCBsl5wXxBy8mRBlwgQ4aaP1V2v1USajEQuDSP
+	 BeOxO/M6lTqmmCwscITV0RDj24hwBH5QV2fr6zWUUYkHYNtzg5F6Fv6S5hfOnuMueJ
+	 tvu+IXyp+2dkjgoGftf0feFOLBRE/AbdZO8ChkUE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Perry Yuan <perry.yuan@amd.com>,
-	Yifan Zhang <yifan1.zhang@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>
-Subject: [PATCH 7.3 394/742] drm/amdkfd: check CRIU SVM priv data bounds before allocating
-Date: Fri,  4 Dec 2026 19:04:18 +0900
-Message-ID: <20261204100645.560767111@linuxfoundation.org>
+	Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
+	Luben Tuikov <luben.tuikov@amd.com>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Andrey Grodzovsky <andrey.grodzovsky@amd.com>,
+	Matthew Brost <matthew.brost@intel.com>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Philipp Stanner <phasta@kernel.org>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>
+Subject: [PATCH 7.3 357/742] drm/sched: Ensure stopped entity cannot be re-added to the run-queue
+Date: Fri,  4 Dec 2026 19:03:41 +0900
+Message-ID: <20261204100644.561777622@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -62,54 +68,95 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Perry Yuan <perry.yuan@amd.com>
+From: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
 
-commit 732239b002678d8c534503f52a16afc310095523 upstream.
+commit 7e2645d5c05ac03f240685fe76a2c04733d36a1a upstream.
 
-kfd_criu_restore_svm() allocated the per-range metadata before checking
-that the range fits in the user supplied private data buffer, so an out
-of range offset cost a pointless kzalloc()/kfree() round trip. Do the
-bounds check first and return -EINVAL directly.
+When entities are torn down in drm_sched_entity_kill() a multi-step
+process is undertaken to synchronize with a drm_sched_run_job_work()
+consuming jobs from the same entity.
 
-v2:
-- split the original patch into two, one change per patch (Yifan)
+First the entity is marked as stopped and removed from the run-queue,
+with both the entity and run-queue lock correctly taken. The process then
+waits for the entity idle via the completion after which point it assumes
+it is the only accessor to the entity in question.
 
-Signed-off-by: Perry Yuan <perry.yuan@amd.com>
-Reviewed-by: Yifan Zhang <yifan1.zhang@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 0c3caec1161e458092364cb448e5bd165a26dcdb)
-Cc: stable@vger.kernel.org
+What can happen however in drm_sched_run_job_work() if there are at least
+two outstanding runnable jobs on an entity, is that
+drm_sched_entity_pop_job() can re-add it to the run-queue due the
+unconditial add to the rbtree via drm_sched_rq_update_fifo_locked().
+
+What is required is that the teardown starts after the run job has
+selected the entity and that it gets to it's completion waiting stage
+before the run job goes to dequeue a job, and for the run job to be able
+to de-queue a job before teardown has consumed too many.
+
+Run job will then see there is another job pending (after the one about
+to be de-queued) and it will re-add the entity to the run-queue. Run job
+will then signal the completion and entity teardown will proceed
+incorrectly thinking it's removal of the entity was final.
+
+End result is a pointer to an entity about to be freed dangling forever in
+the rbtree.
+
+  drm_sched_run_job_work()	drm_sched_entity_kill()
+    drm_sched_select_entity
+				  stops and removes entity
+				  wait_for_completion
+    drm_sched_entity_pop_job
+	-> re-adds to run-queue due more jobs
+    complete_all
+				  drm_sched_entity_queue_pop
+				  ... fini entity ...
+    drm_sched_run_job_queue
+    drm_sched_select_entity - UAF
+
+This race existed ever since the FIFO policy was first added.
+
+Lets mirror the guard from drm_sched_rq_add_entity() in
+drm_sched_rq_pop_entity() and close this gap.
+
+Signed-off-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
+References: https://sashiko.dev/#/patchset/20261020154123.33631-1-tvrtko.ursulin@igalia.com?part=7
+Fixes: 08fb97de03aa ("drm/sched: Add FIFO sched policy to run queue")
+Cc: Luben Tuikov <luben.tuikov@amd.com>
+Cc: Christian König <christian.koenig@amd.com>
+Cc: Andrey Grodzovsky <andrey.grodzovsky@amd.com>
+Cc: Matthew Brost <matthew.brost@intel.com>
+Cc: Danilo Krummrich <dakr@kernel.org>
+Cc: Philipp Stanner <phasta@kernel.org>
+Cc: David Airlie <airlied@gmail.com>
+Cc: Simona Vetter <simona@ffwll.ch>
+Cc: stable@vger.kernel.org # v6.2+
+Signed-off-by: Philipp Stanner <phasta@kernel.org>
+Link: https://patch.msgid.link/20261109160743.17020-1-tvrtko.ursulin@igalia.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/amd/amdkfd/kfd_svm.c |    7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ drivers/gpu/drm/scheduler/sched_rq.c |    7 +++++++
+ 1 file changed, 7 insertions(+)
 
---- a/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
-@@ -4213,15 +4213,14 @@ int kfd_criu_restore_svm(struct kfd_proc
- 	svm_priv_data_size = sizeof(struct kfd_criu_svm_range_priv_data) +
- 								svm_attrs_size;
+--- a/drivers/gpu/drm/scheduler/sched_rq.c
++++ b/drivers/gpu/drm/scheduler/sched_rq.c
+@@ -345,6 +345,13 @@ void drm_sched_rq_pop_entity(struct drm_
  
-+	if (*priv_data_offset + svm_priv_data_size > max_priv_data_size)
-+		return -EINVAL;
+ 	lockdep_assert_held(&entity->lock);
+ 
++	/*
++	 * If entity is getting torn down via drm_sched_entity_kill() we need
++	 * to ensure it does not get re-added to the tree behind it's back.
++	 */
++	if (entity->stopped)
++		return;
 +
- 	criu_svm_md = kzalloc(svm_object_md_size, GFP_KERNEL);
- 	if (!criu_svm_md) {
- 		pr_err("failed to allocate memory to store svm metadata\n");
- 		return -ENOMEM;
- 	}
--	if (*priv_data_offset + svm_priv_data_size > max_priv_data_size) {
--		ret = -EINVAL;
--		goto exit;
--	}
+ 	spin_lock(&rq->lock);
  
- 	ret = copy_from_user(&criu_svm_md->data, user_priv_ptr + *priv_data_offset,
- 			     svm_priv_data_size);
+ 	/*
 
 
