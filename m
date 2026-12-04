@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387488;
-	b=WhrB06tBrLCldVdAy2Lb6Ib/nrFjxFrljQ3Y9t/5G5Vvb8RSSx4EnfcRxq8hKAY9EHiz
-	 qmVo0LCqcCGbbO5pOU8Ty52yeHFS4OzXiVY8TqGyaWOs/bfy7Ileph84ke8Y8KyaghN9Z
-	 /XUjVNiTi8aWTFMPMn/NKWj9fXH5nY335L0WLMlajAiwHpFUCCbkSwPZWETP+35Wn++8C
-	 Vp+Zi8OGKCi1tl12DKtHEJd2HZJeo5Jk3mvtc46FVQqYEQd+TvqgsAZTnBqRTr40/o5gr
-	 7pl0VXxYVaOaZLvXu4Ry8TJw3FrGD0Zp5l19//QuaGrvl/x7Xxh3rHPi+6ThPfPtsfw==
+	t=1796387490;
+	b=4p7RqbND/FwUmXM8295CIettUAj3eA9vUIunYYi+FnQ9lo6S8qQkSkkKLRdMAi9tMUih
+	 wa1V5oVWnxngpluQROHYneBK1ec2ikChY0k5Le+IJ6gOv33PLKX1YpdprStLTBJu+kq23
+	 5DDTjj/v2tYbSLlsk9PdsEnKLWDFoPUyoPM+351I29Ep38aE9sdjlLHG6TIk3Q7AY26Sc
+	 /7TaEPa+aw2a3Xalio1XaivbgvKVBUvqV5deI+ZaEiPcCp2Mf+62faxh8IcXHPLHJYy6x
+	 PYNrsGiDQ33Qa+Rg0UCpvG68NmGLFjgV+zPUUc8j4y6J2ay0zZSlE7XBJ01KNA3i4bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387488;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387490;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=EpcAuBWw5GELjWHl72Lr1uzNsSP0r5SVN7Mz7jFcM0A=;
-	b=B8OzGTdFKNjYjboa99SOwbq/Unwi8lD9c2nK+Syd/ZegrOrRYuZA8XnrXDfcK842PKtC
-	 XEiE/7CDAaaL0bL0DBiSAs8otS7VB0jHJ3FNTtLZfYpI3C7/r9HuNxlF9V2ilZR/82VsN
-	 RUnDmflyr8mhNFebXtIkZNLdGUES6wOhrvMZsp11M8gniF8vCfsOpC7/yCzlyFq/UceXm
-	 5f3Zx7sfXjIuFNaDggtDq9D2HwetjABXTpPuCf9QYsJ75QlWx2ylgA3lPhv0taUZmxwPo
-	 3yv3+VfEQijBoLbgMxsKWIxG53fAE2i4lyswH18tb4JldATdY3eeoH/uH92BsFsQBHQ==
+	bh=BB7aLDMGkkBmt0gWxADbCywve5kMnNIyGbeQH1i8mNI=;
+	b=pyI1voWkeb9F9U71Sd5+Vxnu4ZSUOD9hVfvJnyUsTYT7tBn3lnR7hkFYWdAXvJVypHqy
+	 4ZqDuz5TjdpOCVSZxjcmCFivWcqaF8QfwDIsJfqGHUiTFwZ3ba3RQ44KHeGY79Fi9umma
+	 QxedusqpweNmMmajgDtNuDhzj0Y36CCyL9FlOyMOrZmjQF+71YH5PvaBzfJ9cUEt+98y6
+	 9/1Ses8EQhNJS91Qp8UIeoIhJxDVjBAiwU0LtVkPexnqayHhPICUbeGl/lMVq98nqYbQn
+	 EJRtxONpnVOlh4b65AKLWxDFXYQkIBTyPwfxTXQb6/BLywWg2WhdxiUGYGib+38/Qew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Wn1150ee;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CYaMzefI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 419B2606A322;
-	Fri,  4 Dec 2026 12:31:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C5E2606A334;
+	Fri,  4 Dec 2026 12:31:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Wn1150ee
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0EF81F000C2;
-	Fri,  4 Dec 2026 12:31:27 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CYaMzefI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E02E1F000C2;
+	Fri,  4 Dec 2026 12:31:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387488;
-	bh=EpcAuBWw5GELjWHl72Lr1uzNsSP0r5SVN7Mz7jFcM0A=;
+	s=korg; t=1796387490;
+	bh=BB7aLDMGkkBmt0gWxADbCywve5kMnNIyGbeQH1i8mNI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Wn1150eerDnsOBwLUwK9tCjarshxYY5KGi6HWdPFU73G2HuyrBteiko39GKwK7Soi
-	 HgrR8ExwSG8/yVVHGVamLTSPo1ocVS4/38FleVbvAG7qr7VbOEaSbEZb7Z8soliLhw
-	 7W+GU5HpeK5KTg5gn9NlexL3NTXo+ln36MY97J0c=
+	b=CYaMzefI4ui9Fb2hFLFn5/bjKXp43emEkfwGKEh+rVdFqB99BIkug9q+TbEEHNZmH
+	 9vmbMkQvGhtRKUNqWKVcDLpl9HFwA3iQtge/kWj+fHv+Fumbvr9Ji9rCfcEJ8/ng1m
+	 0WDyCDZWofpIXtYLZ98NceK78zxbGEql2qxi40Ik=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Eric Dumazet <edumazet@google.com>,
-	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Antoine Tenart <atenart@kernel.org>,
+	Thomas Huth <thuth@redhat.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0264/1059] sit: charge ip_tunnel_prl_entry allocations to memcg
-Date: Fri,  4 Dec 2026 18:56:35 +0900
-Message-ID: <20261204100651.109763367@linuxfoundation.org>
+Subject: [PATCH 6.1 0265/1059] crypto: inside-secure - Zeroize temporary arrays on stack with sensitive data
+Date: Fri,  4 Dec 2026 18:56:36 +0900
+Message-ID: <20261204100651.139988458@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,46 +70,50 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Eric Dumazet <edumazet@google.com>
+From: Thomas Huth <thuth@redhat.com>
 
-[ Upstream commit 40a2b90f5190fcc7b083809fa93f2799abefeeb1 ]
+[ Upstream commit 5c87bcb2f98dbfe08efa016af037b0f9701ba381 ]
 
-ipip6_tunnel_add_prl() allocates struct ip_tunnel_prl_entry for each
-potential router entry added via SIOCADDPRL.
-An unprivileged user with CAP_NET_ADMIN in a user namespace can add
-an unbounded number of entries, consuming uncharged kernel memory.
+key_tmp[] in safexcel_xcbcmac_setkey() and consts[] / _const[] in
+safexcel_cmac_setkey() contain crypto key material that should not
+get exposed to the outside once the function is done. Scrub the
+arrays with memzero_explicit() to avoid that the data could leak
+via the stack.
 
-Commit 1b51d8271973 ("memcg: ipv6/sit: account and don't WARN on
-ip_tunnel_prl structs allocation") added accounting to the temporary
-buffer in ipip6_tunnel_get_prl(), but missed the entry allocations
-in ipip6_tunnel_add_prl().
-
-Use GFP_KERNEL_ACCOUNT when allocating struct ip_tunnel_prl_entry.
-
-Fixes: 1b51d8271973 ("memcg: ipv6/sit: account and don't WARN on ip_tunnel_prl structs allocation")
-Signed-off-by: Eric Dumazet <edumazet@google.com>
-Acked-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-Link: https://patch.msgid.link/20260907075846.2913645-3-edumazet@google.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ sashal: Changed kzalloc_obj(struct ip_tunnel_prl_entry, GFP_KERNEL_ACCOUNT) to the older kzalloc(sizeof(struct ip_tunnel_prl_entry), GFP_KERNEL_ACCOUNT), since kzalloc_obj() helpers don't exist here. ]
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Link: https://sashiko.dev/#/patchset/20260813134953.979481-1-thuth%40redhat.com
+Fixes: 38f21b4bab11f ("crypto: inside-secure - Added support for the AES XCBC ahash")
+Fixes: 7a627db9cafdb ("crypto: inside-secure - Added support for the AES-CMAC ahash")
+Acked-by: Antoine Tenart <atenart@kernel.org>
+Signed-off-by: Thomas Huth <thuth@redhat.com>
+Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+[ sashal: Replaced aes_prepareenckey() with aes_expandkey() in the first hunk's context, since the older tree lacks the former. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv6/sit.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/crypto/inside-secure/safexcel_hash.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/net/ipv6/sit.c b/net/ipv6/sit.c
-index 2c0d62ec8ec4f..f83b6488ded4c 100644
---- a/net/ipv6/sit.c
-+++ b/net/ipv6/sit.c
-@@ -391,7 +391,7 @@ ipip6_tunnel_add_prl(struct ip_tunnel *t, struct ip_tunnel_prl *a, int chg)
- 		goto out;
- 	}
+diff --git a/drivers/crypto/inside-secure/safexcel_hash.c b/drivers/crypto/inside-secure/safexcel_hash.c
+index 08227d44a27ba..25bd91eb29b25 100644
+--- a/drivers/crypto/inside-secure/safexcel_hash.c
++++ b/drivers/crypto/inside-secure/safexcel_hash.c
+@@ -2107,6 +2107,7 @@ static int safexcel_xcbcmac_setkey(struct crypto_ahash *tfm, const u8 *key,
+ 	ret = aes_expandkey(ctx->aes,
+ 			    (u8 *)key_tmp + 2 * AES_BLOCK_SIZE,
+ 			    AES_MIN_KEY_SIZE);
++	memzero_explicit(key_tmp, sizeof(key_tmp));
+ 	if (ret)
+ 		return ret;
  
--	p = kzalloc(sizeof(struct ip_tunnel_prl_entry), GFP_KERNEL);
-+	p = kzalloc(sizeof(struct ip_tunnel_prl_entry), GFP_KERNEL_ACCOUNT);
- 	if (!p) {
- 		err = -ENOBUFS;
- 		goto out;
+@@ -2218,6 +2219,8 @@ static int safexcel_cmac_setkey(struct crypto_ahash *tfm, const u8 *key,
+ 	}
+ 	ctx->cbcmac = false;
+ 
++	memzero_explicit(consts, sizeof(consts));
++	memzero_explicit(_const, sizeof(_const));
+ 	return 0;
+ }
+ 
 -- 
 2.53.0
 
