@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385923;
-	b=fS52QSCUczJY9zYsiZZ/r8XkuAmMySqWXYbMLB1vEgIPTq/LLs16E5DRoydhOYPF8796
-	 YnLE/FGZhUHh8GQtJS7oJuQcHzsByBKlhXAZ5mDouAey+sX6FLSa6iCtB3tIKyqMIPmcu
-	 xcjprJJ3t6bSfyLS+I7W0qcEbIX6HSP2umeKjYiZZTCRyg0Z2OxOQ+CWKWa/Z3GWvBhhz
-	 8r9El1R6NFM1Ce20Y+Xqwh+o3gODcnKglxRY8aMxM3lOfQSjCHRHY9Z20CeQU+Wr06ZU1
-	 ou9vTJpso56vQ9eUApR5pFio2yk0orY/T1GT0EovmR8Iiy8ypTvBkHwj8HUFxCRgc2g==
+	t=1796385925;
+	b=5WHBCCbNJupzyaFJq2SROON83eYya9BHto3MeA1mVDTtDZvD2rRAg0FI/xurt4C0PuYZ
+	 +WvDIJGdCTjxjTgf4wLCVIqLhnU/Rq6r/rF82oI3zSfubhrwQC/BYROGewB3h5/3G3x2N
+	 AwyWhbEjgBJWhYYmqW1ScOHDF3UhimKiqa1g622kh/TjhyXxWY7oxAd7VbkKWp9OOW+du
+	 hBg6EQLdvoPV1ccRLGlpxZT2nSl2OJ3VUHv5Y7WxqVvlcgKVprzoqBqdbqgXiaD+H85O/
+	 CYOe5erXAWoYVoDj9Z0vf5Yga8bg43oJNOo/K10SmdK1v/2Fa3m4C4RQhhTbkMLomUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385923;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385925;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=6T/5Ub4gdveXw6wLDfZMIVPWYfBm4hnksCiZkAG6W+k=;
-	b=ueXWFbQ7DqKiEpog1xAHKRsS5dlywMk7MTQlhO35HWP9bBpTEZ3NgCS43qPuaLRKqM3o
-	 OFznpmQkLOvmlvRUefhLT8WjizWc6mGoPtMfbTiyopf2n7W0FbdJV6EK4iMns3Cf0EU4H
-	 Pd5FYLUcxIp+0WPHX4eIcB6d4As9fyA0Jfr7AWGBdDNgkzuOW+IZm/5KpywtjSWRA7HYP
-	 nH/sbXyoNNR2XTLYVBPe9zrKSaHb9vYmWNG9t6jiqjhCdVbeDdCuptRp2tAEvJA3SQerA
-	 f00P0M98SjEmPs4+A9skSckNmLCc/J7b6W6zsmoVzyPVO8ZdPuQEPuaTiknkAxAtUxQ==
+	bh=72me1xvNW7aCjAF+mUsBaQTqrjbTx10hEvqVMnUu+JI=;
+	b=g77yNL7HiL7kLsh0FzyTJsVmYhs6+ltDpPYTMwoWHuT3PtyBi54qz9UiNorP1OvMrpDT
+	 m/Y4EPzINFK55wYi9ByB34kuJGIhF4xTTy+/E1WN4mFLyT8srlrtSjIo08mYhdGqMAoY8
+	 SaK/8AIut7y83AdhRrQrj5DeL8a+wA6Gue85GFVwFQq0cnx8tQi3iDIoSUseq9JPSdxPN
+	 OuB+MtizSHX6VH6e5Ms2wjjSDZbSEBdRpesWlui7VOcmj+c+waZh15Cb1EA/uyPaLeyKt
+	 BckxQbKbDbnhS/tLcwqIbvIp/5Ouxq3XxbbkRBER1ZaIjU0ejEwTLajaDhebTxtjw0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XdDbRcBM;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H2LK3xIX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 098DC606A32F;
-	Fri,  4 Dec 2026 12:05:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50069606A32F;
+	Fri,  4 Dec 2026 12:05:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XdDbRcBM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A6231F000C2;
-	Fri,  4 Dec 2026 12:05:22 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H2LK3xIX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C286D1F000CE;
+	Fri,  4 Dec 2026 12:05:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385922;
-	bh=6T/5Ub4gdveXw6wLDfZMIVPWYfBm4hnksCiZkAG6W+k=;
+	s=korg; t=1796385925;
+	bh=72me1xvNW7aCjAF+mUsBaQTqrjbTx10hEvqVMnUu+JI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XdDbRcBM4ql4Hu/5vcC4AM9vVsPDLrPpr7ThaJJZG3cT/EQUUMOUkHemkcET9LhaX
-	 jrnlbNySyT71IXsM82cdgk2DWLfUAuedSSISETw8KUAmyT8W89C8TCZ/yFxfStLFNV
-	 4pKS0PGjmbRO2wbh0c+3Sn4+XIg0qn1o9EzE91tE=
+	b=H2LK3xIXAnctZREMnqQkHDsBZVg745MMUVdURPmYbrvfXA8yO4YhoL538eY/ue7zr
+	 gwQsKV35fWwalHrfrkaVBpgj5E2HyfgiSQ725rj+r3Y8S1MfmHOr0BVFdbReErwclA
+	 jTHvsfHc1EWgJ4Wnl0+HQsgGwe4j38rIhViiIeVM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Sashiko <sashiko-bot@kernel.org>,
 	Andrea Parri <parri.andrea@gmail.com>,
 	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
 	Ingo Molnar <mingo@kernel.org>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0748/1167] sched/deadline: Fix spurious -EPERM for migration-disabled tasks
-Date: Fri,  4 Dec 2026 19:02:55 +0900
-Message-ID: <20261204100721.548606319@linuxfoundation.org>
+Subject: [PATCH 6.6 0749/1167] sched/uclamp: Reject clamp values above SCHED_CAPACITY_SCALE
+Date: Fri,  4 Dec 2026 19:02:56 +0900
+Message-ID: <20261204100721.576939069@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -73,42 +73,59 @@ Content-Transfer-Encoding: 8bit
 
 From: Andrea Parri <parri.andrea@gmail.com>
 
-[ Upstream commit 6616bffa9b52da1338cf8bff9882404e02b9e361 ]
+[ Upstream commit 8127ec8458df29bd702db602473042ccb9e619b9 ]
 
-sched_setattr() can refuse to make a task SCHED_DEADLINE with -EPERM,
-even though the task's affinity covers the whole root domain. A retry
-can succeed, but the error blames an affinity the task does not have.
+sched_setattr() accepts sched_util_min and sched_util_max values that do
+not fit in uclamp_se::value. A single thread can do:
 
-__sched_setscheduler() tests p->cpus_ptr, which is not always the task's
-affinity. When a task is scheduled out inside a migrate_disable() section,
-migrate_disable_switch() points p->cpus_ptr at the current CPU until
-migrate_enable(). On PREEMPT_RT every spinlock_t holder is in such a
-section, so ordinary kernel work opens the window. Elsewhere, seccomp
-filters run in one.
+  sched_setattr(max = 800)		returns 0
+  sched_setattr(min = 0xfffffffe)	returns 0
+  sched_getattr()			min=2046 max=800
 
-Test p->cpus_mask instead, which keeps the task's affinity and is what
-sched_getaffinity() reports. This should be safe because an admitted
-task's cpus_mask covers the root domain, so set_cpus_allowed_dl() moves
-no bandwidth when migrate_enable() restores p->cpus_ptr.
+which leaves the minimum above both SCHED_CAPACITY_SCALE and the task's own
+maximum.
 
-The following program, run as root, had 553679, 453720 and 424623 of its
-1000000 requests refused on three boots of a 4-CPU PREEMPT_RT guest, and
-236182, 217174 and 237183 without PREEMPT_RT. With this applied the count
-is 0, also with lockdep, and a task pinned to one CPU is still refused:
+The range check in uclamp_validate() relies on the + 1 wrapping -1, the
+reset value, to 0:
+
+	if (util_min + 1 > SCHED_CAPACITY_SCALE + 1)
+
+That only works for an unsigned type. util_min and util_max are int and
+SCHED_CAPACITY_SCALE is a long, so every negative value passes the check,
+and so does INT_MAX, whose + 1 wraps.
+
+uclamp_se_set() then truncates what got through to the 11 bits of
+uclamp_se::value, but computes the bucket from the full value. A minimum
+of 0xfffff800 is stored as 0 in the top bucket, where uclamp_rq_max_value()
+takes it for the highest active clamp once a higher value leaves the rq.
+The rq clamp falls below what the remaining tasks requested, and emptying
+their bucket trips the WARN_ON_ONCE() in uclamp_rq_dec_id(), without any
+privilege:
+
+  WARNING: kernel/sched/core.c:1862 at dequeue_task+0x2a3/0x2b0, CPU#0: repro/126
+  Call Trace:
+   __schedule+0x933/0x1320
+   schedule+0x36/0x100
+   do_nanosleep+0x61/0x190
+   hrtimer_nanosleep+0xb5/0x1d0
+
+Make util_min and util_max unsigned int, so that -1 is the only value that
+wraps. The pair check below is unaffected, since it skips -1 explicitly and
+anything else is at most SCHED_CAPACITY_SCALE by then.
+
+Requests that were only accepted because of this now fail with -EINVAL.
+
+The following program triggers the warning when run by any user outside
+a child cpu cgroup. With this applied, its 0xfffff800 request fails with
+-EINVAL and the warning no longer appears:
 
   #define _GNU_SOURCE
-  #include <errno.h>
-  #include <linux/filter.h>
-  #include <linux/seccomp.h>
   #include <pthread.h>
-  #include <stddef.h>
+  #include <sched.h>
   #include <stdint.h>
-  #include <stdio.h>
   #include <sys/syscall.h>
+  #include <time.h>
   #include <unistd.h>
-
-  #define REQUESTS 1000000
-  #define INSNS 300
 
   struct attr {
       uint32_t size, policy;
@@ -116,100 +133,102 @@ is 0, also with lockdep, and a task pinned to one CPU is still refused:
       int32_t nice;
       uint32_t prio;
       uint64_t runtime, deadline, period;
+      uint32_t util_min, util_max;
   };
 
   static volatile int stop;
-  static volatile pid_t target;
 
-  static long set(struct attr a)
+  static void set_min(uint32_t v)
   {
-      a.size = sizeof(a);
-      return syscall(SYS_sched_setattr, target, &a, 0);
+      /* KEEP_POLICY | KEEP_PARAMS | UTIL_CLAMP_MIN */
+      struct attr a = { .size = sizeof(a), .flags = 0x38, .util_min = v };
+
+      syscall(SYS_sched_setattr, 0, &a, 0);
+  }
+
+  static void burn(long us)
+  {
+      struct timespec s, n;
+
+      clock_gettime(CLOCK_MONOTONIC, &s);
+      do
+          clock_gettime(CLOCK_MONOTONIC, &n);
+      while ((n.tv_sec - s.tv_sec) * 1000000 +
+             (n.tv_nsec - s.tv_nsec) / 1000 < us);
+  }
+
+  static void *bogus(void *arg)
+  {
+      set_min(0xfffff800);
+      while (!stop)
+          burn(1000);
+      return arg;
   }
 
   static void *worker(void *arg)
   {
-      struct sock_filter f[INSNS + 1];
-      struct sock_fprog prog = { .len = INSNS + 1, .filter = f };
-      int i;
+      long v = (long)arg;
 
-      /* Reading the arguments keeps seccomp from caching the result */
-      for (i = 0; i < INSNS; i++)
-          f[i] = (struct sock_filter)
-              BPF_STMT(BPF_LD | BPF_W | BPF_ABS,
-                       offsetof(struct seccomp_data, args));
-      f[INSNS] = (struct sock_filter)
-          BPF_STMT(BPF_RET | BPF_K, SECCOMP_RET_ALLOW);
-      syscall(SYS_seccomp, SECCOMP_SET_MODE_FILTER, 0, &prog);
-
-      target = syscall(SYS_gettid);
-      while (!stop)
-          syscall(SYS_getppid);
-      return arg;
-  }
-
-  static void *hog(void *arg)
-  {
-      while (!stop)
-          ;
+      set_min(v);
+      while (!stop) {
+          burn(v == 800 ? 300 : 1500);
+          usleep(100);
+      }
       return arg;
   }
 
   int main(void)
   {
-      pthread_t t[9];
-      long refused = 0;
+      pthread_t t[3];
+      cpu_set_t c;
       int i;
 
-      pthread_create(&t[0], NULL, worker, NULL);
-      while (!target)
-          usleep(100);
-      for (i = 1; i < 9; i++)
-          pthread_create(&t[i], NULL, hog, NULL);
-      for (i = 0; i < REQUESTS; i++) {
-          /* SCHED_DEADLINE, 2us every 1s */
-          if (set((struct attr){ .policy = 6, .runtime = 2000,
-                                 .deadline = 1000000000,
-                                 .period = 1000000000 }) && errno == EPERM)
-              refused++;
-          set((struct attr){ .policy = 0 }); /* SCHED_OTHER */
-      }
+      CPU_ZERO(&c);
+      CPU_SET(0, &c);
+      sched_setaffinity(0, sizeof(c), &c);
+      pthread_create(&t[0], NULL, bogus, NULL);
+      usleep(50000);
+      pthread_create(&t[1], NULL, worker, (void *)500L);
+      pthread_create(&t[2], NULL, worker, (void *)800L);
+      sleep(15);
       stop = 1;
-      for (i = 0; i < 9; i++)
+      for (i = 0; i < 3; i++)
           pthread_join(t[i], NULL);
-      printf("%ld of %d requests refused\n", refused, REQUESTS);
       return 0;
   }
 
-An LLM helped find this bug and write this patch and its test.
+An LLM helped find the warning and write this patch and its tests.
 
-Fixes: af449901b84c ("sched: Add migrate_disable()")
+Fixes: 480a6ca2dc6e ("sched/uclamp: Allow to reset a task uclamp constraint value")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
 Signed-off-by: Andrea Parri <parri.andrea@gmail.com>
 Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
-Reviewed-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-Acked-by: Juri Lelli <juri.lelli@redhat.com>
+Reviewed-by: Vincent Guittot <vincent.guittot@linaro.org>
 Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/20261102135420.244745-1-parri.andrea@gmail.com
-[ sashal: Applied the same one-line cpus_mask change in __sched_setscheduler() in kernel/sched/core.c, since the syscalls.c file it targets upstream doesn't exist in this tree. ]
+Link: https://sashiko.dev/#/patchset/20261016062629.2102883-1-sh_def%40163.com
+Link: https://patch.msgid.link/20261102134831.243255-1-parri.andrea@gmail.com
+[ sashal: Applied the change to uclamp_validate() in the older core scheduler file, since the function hasn't yet moved to its separate syscalls file there. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/sched/core.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ kernel/sched/core.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index d777139c7a909..c1c587d8cc56d 100644
+index c1c587d8cc56d..bd624c7d2a74b 100644
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
-@@ -7797,7 +7797,7 @@ static int __sched_setscheduler(struct task_struct *p,
- 			 * the entire root_domain to become SCHED_DEADLINE. We
- 			 * will also fail if there's no bandwidth available.
- 			 */
--			if (!cpumask_subset(span, p->cpus_ptr) ||
-+			if (!cpumask_subset(span, &p->cpus_mask) ||
- 			    rq->rd->dl_bw.bw == 0) {
- 				retval = -EPERM;
- 				goto unlock;
+@@ -1898,8 +1898,8 @@ static int sysctl_sched_uclamp_handler(struct ctl_table *table, int write,
+ static int uclamp_validate(struct task_struct *p,
+ 			   const struct sched_attr *attr)
+ {
+-	int util_min = p->uclamp_req[UCLAMP_MIN].value;
+-	int util_max = p->uclamp_req[UCLAMP_MAX].value;
++	unsigned int util_min = p->uclamp_req[UCLAMP_MIN].value;
++	unsigned int util_max = p->uclamp_req[UCLAMP_MAX].value;
+ 
+ 	if (attr->sched_flags & SCHED_FLAG_UTIL_CLAMP_MIN) {
+ 		util_min = attr->sched_util_min;
 -- 
 2.53.0
 
