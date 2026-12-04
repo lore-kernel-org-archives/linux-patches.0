@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385905;
-	b=UuV7pGy5rpgoPeN3tXS6lxOsz/t3lzwuQB5Ib8cVBJZBNnzBn2D8fTLbBGmqEL/dqs8z
-	 6L99mx30X1B31jsFfW1dd5ylJmIPzKa5+AQ2L3uV2FHSV2tQN96/RIAI1DOVg8/qR7mS1
-	 mxJUnzJ2v07jCzfi2uvfh6YedL3XDwCypCGGk/fFcw8fopT0PfZ1DGURuSk99Wo/FNP2H
-	 p+FOpz0fOeD0eVOToZclTYLMQgGxtyX0LdQdyQpI8lWrl899ggQonP+BJ5idz414u1QQF
-	 M/fU8jpxjkngJmXh876/+YVEAdaG4ptujSGXvldgWwybL4BLN8gplSS631InyN8Knnw==
+	t=1796385907;
+	b=2bLWYoh7Ry4aL3/kGq8I+LEEPr7kW9lDRkSHb68zRQt2ZKLwCrglcHPV+yb1LhPdJiZ7
+	 Pr4iBvMdPhZp+nul1Vq676GajFx3VOVi78/pCQdfXtxPMtE1/uFaasJGUyjw+ugPUdAff
+	 FQOf/4/YnjRiBtpE6AL3FnkSIWESge4JbzSmEFVG6bPbnMG0IccmNBBw3dHijRPPa2bjG
+	 c4DeLLKiNoweJVjgUl54W6KsyRn9E2gVP1pvDJSp7zf6TbNFwpqAS8cdjHyLStNVfOvci
+	 tiojlTRbzDJ/zw63+9gjltPqEV2/8jU8tQ8EMz/26pWO6FqCf5oyq7myNssRCNzwGEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385905;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385907;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=vmuupjg9D9l9yvAw/LrAmiR6ghoM30ZQjS7j85ESdl0=;
-	b=aK8CffBhAIdyM/UFYjFjLIN5pG1JKHPsgqS2D+P1HNEbMVG6tu8RMKObrGvU9SIYZ66d
-	 fMvDgYu/DWikFGXoDCbzpks87iedRC4xJRBFal6dMd12BzKfmkHR6P4D5vrkIuV0LnrzT
-	 VsF53ocsrQ8CEORfAsWwv6x6iqLE9SUWH8izejtDUGNu+KG6c3Eo805W3EKnpcwUsYl1m
-	 fcM/+KRS42N0R9fjrhZhuVMMIwU8kG9DFDURM3YhVo0etrXEJKVcXHO0c0xPYPSsW0HE0
-	 JSRa5lhUdjR/teZF7rF9jc35JRm4vVMrJZ0yzjNg1NM4EceA6SFWf7ifRp5zrqspdbQ==
+	bh=hGkSANeoIvLhyFqZcRHWYFlaiSZ/PgPgcK1PIQCwIpo=;
+	b=briD6anOZLv7LjOlTHVqXnBk3bXtmLIb6RVep9GOk0/7dnuowRfKUi+R9YaZA+ehdx9d
+	 GtLCE9/L1H+uCSBwnlgqqU2HfVv8rNqevu2DIPv++JmN0fFLpBRFQASaO1PwN3f8Yo0X2
+	 cPk9oKk8FY4gmii4akFsMBzvfWp3ZCX5IY6OVV3EXJSeudT3jewN8E8osFJX1HQXd7wZ+
+	 1t4DyqotF8E6KK3AEO5y7DpS0+ts7KgPptv1p87mprziVxCHI+3RGQhX1ORi6LbTWgbfq
+	 M32Oop0XAEERO2m400HtiT1ITXmyHPYefulycP1xlvAQCHmSSZlJdIBBIXwWhq80naA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LDNngO9X;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vHbJH50z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5845A606A332;
-	Fri,  4 Dec 2026 12:05:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0E45606A32C;
+	Fri,  4 Dec 2026 12:05:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LDNngO9X
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 992CC1F0092C;
-	Fri,  4 Dec 2026 12:05:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vHbJH50z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D668F1F0092C;
+	Fri,  4 Dec 2026 12:05:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385905;
-	bh=vmuupjg9D9l9yvAw/LrAmiR6ghoM30ZQjS7j85ESdl0=;
+	s=korg; t=1796385907;
+	bh=hGkSANeoIvLhyFqZcRHWYFlaiSZ/PgPgcK1PIQCwIpo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LDNngO9Xw3ZGzUosfNhTDPxh8z8STCXidiEQL6ecer1a9xB+qUOpfD7AVJjcTPg+e
-	 EMVis5109T4n4egN0BAWOSnAjKZtR7QZDGgFpxOP9mUIdxnY8xdHDSDrDYJp3MgQtL
-	 tShwR7nLWHMCFa61GM9FKKxR8EcmRi8/YBJWH/zU=
+	b=vHbJH50zFIzJl6EyHmGuJ9Ees1BkGx6jWahzxQITFlwVgaF7UmvZskhrBrzrkdS3e
+	 8P7gp6cvOC/1xRXqe9TSuIKzz1RkEQl0wuzHNYh8iIaYg24McfuYERqHrjlUu8fA2N
+	 CTfRnHIxJmkOeQDJqIU3HwY40D6QjP3O5SvGqfeg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jerome Mohm <jrmmhm.kernel@eldare.de>,
-	Stefano Garzarella <sgarzare@redhat.com>,
+	Joas Antonio dos Santos <joasantonio108@gmail.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0741/1167] vsock/virtio: clear vqs[] to avoid a UAF on a failed PM restore
-Date: Fri,  4 Dec 2026 19:02:48 +0900
-Message-ID: <20261204100721.369010980@linuxfoundation.org>
+Subject: [PATCH 6.6 0742/1167] gtp: free the skb after handling an echo response
+Date: Fri,  4 Dec 2026 19:02:49 +0900
+Message-ID: <20261204100721.395565067@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,97 +68,111 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jerome Mohm <jrmmhm.kernel@eldare.de>
+From: Joas Antonio dos Santos <joasantonio108@gmail.com>
 
-[ Upstream commit 2a24ba1694f14299fbde3fa107e5d56629f2f8b6 ]
+[ Upstream commit f17b293d155f377e4cff582b8113991d2ad346d6 ]
 
-virtio_vsock_vqs_del() frees the virtqueues but leaves vsock->vqs[]
-pointing at them. If virtio_vsock_restore() then fails, the driver
-stays bound with a dangling vqs[], and the next freeze or unbind
-passes a freed virtqueue to virtqueue_detach_unused_buf():
+gtp0_handle_echo_resp() and gtp1u_handle_echo_resp() return the result
+of genlmsg_multicast_netns() to gtp_encap_recv().  When the netlink
+notification is delivered that result is 0, and gtp_encap_recv() treats
+0 as "the skb has been consumed":
 
-  BUG: KASAN: slab-use-after-free in virtqueue_detach_unused_buf
-   virtio_vsock_vqs_del (net/vmw_vsock/virtio_transport.c:785)
-   virtio_vsock_remove
-  Freed by task ...:
-   vp_del_vqs
-   virtio_vsock_freeze
+	switch (ret) {
+	case 1:
+		netdev_dbg(gtp->dev, "pass up to the process\n");
+		break;
+	case 0:
+		break;
+	case -1:
+		netdev_dbg(gtp->dev, "GTP packet has been dropped\n");
+		kfree_skb(skb);
+		ret = 0;
+		break;
+	}
 
-Clear vqs[] after del_vqs() and when virtio_find_vqs() fails. Return
-early from virtio_vsock_vqs_del() when vqs[] is empty: the detach
-loops would pass NULL to virtqueue_detach_unused_buf(), and a second
-del_vqs() would free virtio-mmio's IRQ again, which only WARNs in
-free_irq() ("Trying to free already-free IRQ").
+The echo response handlers only read from the skb and never free it or
+pass it on, so every echo response that is reported to a listener on the
+gtp multicast group leaks the skb.  Echo responses are handled for any
+peer when the UDP sockets were created by the kernel, so a remote host
+can leak memory on the receiver by sending GTP echo responses while a
+process with CAP_NET_ADMIN is subscribed to the gtp multicast group, for
+example a daemon that monitors echo responses.
 
-Found with the help of Anthropic's Claude and reproduced on virtio-pci
-and virtio-mmio by failing the restore with failslab, without other
-kernel changes; the virtio-mmio WARN was found by the netdev Sashiko
-review and reproduced with v1 of this patch. With this patch neither
-report appears on virtio-pci or virtio-mmio guests, and the vsock
-vmtest.sh single-VM tests pass. A find_vqs() failure after some
-virtqueues were set up was not exercised.
+The error paths do not leak but have a related problem.  -ENOMEM and the error from
+genlmsg_multicast_netns() (-ESRCH when nobody listens) are not -1, so
+they are returned unchanged to the UDP stack, which takes a negative
+value from encap_rcv() as a request to resubmit the packet to the
+protocol with that number.
 
-Fixes: bd50c5dc182b ("vsock/virtio: add support for device suspend/resume")
+Return -1 when the notification cannot be built, so that
+gtp_encap_recv() drops the skb, and consume the skb once the
+notification has been handed to netlink, whether or not anybody is
+listening.
+
+Found by LLM-assisted source review, untested.
+
+Fixes: d33bd757d362 ("gtp: Implement GTP echo request")
 Cc: stable@vger.kernel.org
-Signed-off-by: Jerome Mohm <jrmmhm.kernel@eldare.de>
-Reviewed-by: Stefano Garzarella <sgarzare@redhat.com>
-Link: https://patch.msgid.link/20261109-vsock-restore-uaf-send-v4-1-1df8dfb5d5de@eldare.de
+Signed-off-by: Joas Antonio dos Santos <joasantonio108@gmail.com>
+Link: https://patch.msgid.link/20261110-gtp-echo-rsp-leak-v1-1-192c032f3dfa@gmail.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ sashal: adjusted the virtio_find_vqs() hunk context, keeping the old callbacks/names call and omitting the rx_buf_nr and queued_replies resets that this tree lacks, while applying the same braces and memset. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/vmw_vsock/virtio_transport.c | 16 +++++++++++++---
- 1 file changed, 13 insertions(+), 3 deletions(-)
+ drivers/net/gtp.c | 22 ++++++++++++++--------
+ 1 file changed, 14 insertions(+), 8 deletions(-)
 
-diff --git a/net/vmw_vsock/virtio_transport.c b/net/vmw_vsock/virtio_transport.c
-index 1fc8025bfb06d..15b5a918918b6 100644
---- a/net/vmw_vsock/virtio_transport.c
-+++ b/net/vmw_vsock/virtio_transport.c
-@@ -562,8 +562,10 @@ static int virtio_vsock_vqs_init(struct virtio_vsock *vsock)
+diff --git a/drivers/net/gtp.c b/drivers/net/gtp.c
+index 23a0dc9f578be..60c09d3b38ede 100644
+--- a/drivers/net/gtp.c
++++ b/drivers/net/gtp.c
+@@ -397,16 +397,19 @@ static int gtp0_handle_echo_resp(struct gtp_dev *gtp, struct sk_buff *skb)
  
- 	ret = virtio_find_vqs(vdev, VSOCK_VQ_MAX, vsock->vqs, callbacks, names,
- 			      NULL);
--	if (ret < 0)
-+	if (ret < 0) {
-+		memset(vsock->vqs, 0, sizeof(vsock->vqs));
- 		return ret;
-+	}
+ 	msg = nlmsg_new(NLMSG_DEFAULT_SIZE, GFP_ATOMIC);
+ 	if (!msg)
+-		return -ENOMEM;
++		return -1;
  
- 	virtio_vsock_update_guest_cid(vsock);
+ 	ret = gtp_genl_fill_echo(msg, 0, 0, 0, GTP_CMD_ECHOREQ, echo);
+ 	if (ret < 0) {
+ 		nlmsg_free(msg);
+-		return ret;
++		return -1;
+ 	}
  
-@@ -624,11 +626,19 @@ static void virtio_vsock_vqs_del(struct virtio_vsock *vsock)
- 	vsock->event_run = false;
- 	mutex_unlock(&vsock->event_lock);
- 
-+	virtio_vsock_skb_queue_purge(&vsock->send_pkt_queue);
+-	return genlmsg_multicast_netns(&gtp_genl_family, dev_net(gtp->dev),
+-				       msg, 0, GTP_GENL_MCGRP, GFP_ATOMIC);
++	genlmsg_multicast_netns(&gtp_genl_family, dev_net(gtp->dev),
++				msg, 0, GTP_GENL_MCGRP, GFP_ATOMIC);
++	consume_skb(skb);
 +
- 	/* Flush all device writes and interrupts, device will not use any
- 	 * more buffers.
- 	 */
- 	virtio_reset_device(vdev);
- 
-+	/* After a failed restore no virtqueues are live, and a second
-+	 * del_vqs() would free virtio-mmio's IRQ again (a WARN in free_irq()).
-+	 */
-+	if (!vsock->vqs[VSOCK_VQ_RX])
-+		return;
-+
- 	mutex_lock(&vsock->rx_lock);
- 	while ((skb = virtqueue_detach_unused_buf(vsock->vqs[VSOCK_VQ_RX])))
- 		kfree_skb(skb);
-@@ -639,10 +649,10 @@ static void virtio_vsock_vqs_del(struct virtio_vsock *vsock)
- 		kfree_skb(skb);
- 	mutex_unlock(&vsock->tx_lock);
- 
--	virtio_vsock_skb_queue_purge(&vsock->send_pkt_queue);
--
- 	/* Delete virtqueues and flush outstanding callbacks if any */
- 	vdev->config->del_vqs(vdev);
-+
-+	memset(vsock->vqs, 0, sizeof(vsock->vqs));
++	return 0;
  }
  
- static int virtio_vsock_probe(struct virtio_device *vdev)
+ /* 1 means pass up to the stack, -1 means drop and 0 means decapsulated. */
+@@ -561,16 +564,19 @@ static int gtp1u_handle_echo_resp(struct gtp_dev *gtp, struct sk_buff *skb)
+ 
+ 	msg = nlmsg_new(NLMSG_DEFAULT_SIZE, GFP_ATOMIC);
+ 	if (!msg)
+-		return -ENOMEM;
++		return -1;
+ 
+ 	ret = gtp_genl_fill_echo(msg, 0, 0, 0, GTP_CMD_ECHOREQ, echo);
+ 	if (ret < 0) {
+ 		nlmsg_free(msg);
+-		return ret;
++		return -1;
+ 	}
+ 
+-	return genlmsg_multicast_netns(&gtp_genl_family, dev_net(gtp->dev),
+-				       msg, 0, GTP_GENL_MCGRP, GFP_ATOMIC);
++	genlmsg_multicast_netns(&gtp_genl_family, dev_net(gtp->dev),
++				msg, 0, GTP_GENL_MCGRP, GFP_ATOMIC);
++	consume_skb(skb);
++
++	return 0;
+ }
+ 
+ static int gtp1u_udp_encap_recv(struct gtp_dev *gtp, struct sk_buff *skb)
 -- 
 2.53.0
 
