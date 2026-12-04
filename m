@@ -1,55 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385705;
-	b=D4nKGHH+YridTRavlx8gWe4ueJ/Ongg9R4U7oHLXD8HYLUyNNwCZHZCVQPxe+lLyKS8G
-	 84gwfB5NKHnYsoCze3ghi6q8euBi4ttqDTcVcXm0PzzK6GcVJgB4x37N+GRXLgWaKNOUY
-	 wxr4niRoZNffrqna/L55rGmpefsvViCwEYWV4P38j/lit9+94Vqo+WFf+4bPnPdqKhR1b
-	 fp7LFsdbPDzbpDSfB7yKSGnjqLwq2KrY8GhD/terELhNLxfHjSFqeGOPkNNTTuAmeel9s
-	 47keacLoR+KGSiz38jM0R/vnhe/g+tgc4Slz4k9Q/9MbMAC4N3PCZ8/3yORt5KjeqbA==
+	t=1796385708;
+	b=2GNo/pHutoyJ5/4Sb8/uzGIGHXJerliJ8KSeU5znSH+jj8fhFwKKldQ0CGTqp2YzczqL
+	 LHwS7+cNJC8G2YyRu7CeX3iPfSN3hYEa+HlrJYbzlj4JRpjZWKxpmE25JW1kn2BHcmShm
+	 DnaP9si1bTViMg30YaJspL5XF8E3ybcQue/RaLXCADswX0uDpYsSWdFILq94cPZQbDxJa
+	 eiW5EfPy98XTksprYTpaPhaiJD5hSL78KZbNIOezk7c2lwVg/UWSe/0CqRlXdm7mliCgm
+	 RZIGERPQ4lDXc2NVGXWoibMPNEmjHKCMTHqvFqpMxTIQyCOzNoRQs0xthzYg3lPAdxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385705;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385708;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=P5hpBUXjjer06WwCVnqePXFZn3E43sjbGyEcOlFWNKM=;
-	b=FxkgsKZSGWO3iOW39ekZ4/2LG6GxOvVVDVTOLkvouwXpp7jxm8/cRragG9AjW8kPZZfo
-	 0LwwhMsRd8lp9r8htSdVYrgt9wxSFGmvPbm/kDmLnUvQK37ilQ4UuMiiDB8QqvgezVP6p
-	 ODVQVP7NAyEKi8imZ+17kIeTt9mX9gdIX3AAhyVnQ2/V+u6rX6pyRw/wlTDkmoWA3vhZn
-	 D+aGwgDnHmjkwVWYzBuar3nAYw883HG+/2uaWq5D5+mnjk+a06dUe9555pC7AT1eJ8Ao3
-	 xMDW+qIl9eB321BnO7yS1Y9FSBZ+2ROoFK5oR/ZwY6NpV2f97KzYdHWAdN21WcGHUIA==
+	bh=AI5hOQ4PHaUVoVz5xr7sMRNNLRDanbw4bRWTq35MY3o=;
+	b=yg9zYIROroCyW0+lPAKhhG4pXfTcS5WOahENAKshQRvbL3f6ywf5V2kdprzAtECx6Ant
+	 v4J5jV/yUoJ0fkXcvFlpBYcfN98VwrCUeLciMSrn5knN3bUo3PG86rt88J4ZQbZE0c37k
+	 sOjU6T5Rb1Vj/EnDyZHW542SKqn0FjQ3O6EmhfTBRM7ynSqW649iqJo8YVXnPWFZMvZsf
+	 v3376UH8CZUJePdRoNejLyqn618y3bJdaCNdlmYFAWlilnogMKY0swemFxYmOQg36OjUz
+	 SPtZJ9ZlhKD5kLqvKKYA38K70p01sfEnR3XC7hxFyczIpnzUw7TymTG2B9FkNaf+UFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=frRyYmzg;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c484KltU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFDF3606A322;
-	Fri,  4 Dec 2026 12:01:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B2D4606A322;
+	Fri,  4 Dec 2026 12:01:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=frRyYmzg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50DB91F000CE;
-	Fri,  4 Dec 2026 12:01:45 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c484KltU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9458B1F000C2;
+	Fri,  4 Dec 2026 12:01:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385705;
-	bh=P5hpBUXjjer06WwCVnqePXFZn3E43sjbGyEcOlFWNKM=;
+	s=korg; t=1796385708;
+	bh=AI5hOQ4PHaUVoVz5xr7sMRNNLRDanbw4bRWTq35MY3o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=frRyYmzgAXSq4NuLGUA9vu6/WONVE3thtO24zM7qtYnH2wtNWN+jcCGx4X0F31tuZ
-	 YjAbj9sK8u1EBXWmQF0MzH5or7J/Szt67rKnjEBm2de/2qb8PN5zSmeDfyhFXYpppR
-	 6XTmWTemPa50NCLk2FkbEemaKkTWH743NToweeQU=
+	b=c484KltUEHVzrfymadFqxuTp0XBRUMPJbUtrhUQL1E4E4QPc2x3dSwHQvIKq7UaMD
+	 j1htJ5oIHefi+cgCNJMPN493DadYaSYYOcwbtnHdldeT5MBR8MQvZqvfvuqRRS/QRM
+	 8NI7v2ppUEx2bzwuXRsnii+tD+AasQ1ml0tw8gF8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	stable <stable@kernel.org>,
-	Bryan Tan <bryan-bt.tan@broadcom.com>,
-	Vishnu Dasa <vishnu.dasa@broadcom.com>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Josef Bacik <josef@toxicpanda.com>
-Subject: [PATCH 6.6 0633/1167] misc: vmw_vmci: wait for callbacks in event unsubscribe
-Date: Fri,  4 Dec 2026 19:01:00 +0900
-Message-ID: <20261204100718.545509703@linuxfoundation.org>
+	Josef Bacik <josef@toxicpanda.com>,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Subject: [PATCH 6.6 0660/1167] w1: dont hold list_mutex while a slave is torn down
+Date: Fri,  4 Dec 2026 19:01:27 +0900
+Message-ID: <20261204100719.249353773@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -73,66 +70,80 @@ Content-Transfer-Encoding: 8bit
 
 From: Josef Bacik <josef@toxicpanda.com>
 
-commit 824a27d391cf934d3232e8e2dabee221fc4e18ae upstream.
+commit 7ef382cb0ae0b2d6df4fbc5c822cd80394308839 upstream.
 
-event_deliver() calls the callbacks of the subscribers inside an RCU read
-side critical section. vmci_event_unsubscribe() used to call
-synchronize_rcu() before it freed the subscription. This did more than
-to protect the struct vmci_subscription: when the function returned, no
-callback was running any more, and its callers rely on that.
+When the last reference to a slave is dropped, w1_unref_slave() holds
+list_mutex of the master until the slave has been freed.  In between it
+calls the ->remove_slave() callback of the family driver and
+device_unregister().  Both wait for others: for the sysfs callbacks
+which are running, and in the case of w1_therm also for the file
+therm_bulk_read of the master and for everybody who is talking to the
+sensor.  None of those can therefore take list_mutex, although the
+callbacks of therm_bulk_read walk the list which it protects.
 
-vmci_transport_free_resources() unsubscribes from
-VMCI_EVENT_QP_PEER_DETACH and frees the struct vmci_transport, which is
-the callback data, a few lines later:
+The mutex is only needed to make the decrement of the reference count and
+the removal from the list one step for w1_search_slave() and
+w1_slave_search_device(), which look the slave up in the list and, in the
+first case, take a reference.  Once the slave is off the list, nobody can
+find it any more.  Drop the mutex at that point.
 
-  CPU0                                CPU1
-  event_deliver()
-    rcu_read_lock()
-    vmci_transport_peer_detach_cb()
-                                      vmci_event_unsubscribe()
-                                        list_del_rcu(&s->node)
-                                        kvfree_rcu_mightsleep(s)
-                                      kfree(transport)
-      spin_lock_bh(&trans->lock)
+The callers which hold the mutex of the master, which serialises
+attaching and detaching, are not affected.  The one which does not is
+w1_process_cb(), when it drops the last reference to a slave which has
+been detached while a netlink command for it was queued.  Somebody who
+attaches a slave with the same ID through sysfs or netlink at that very
+moment used to wait until the old device was gone.  Now the registration
+of the new device may fail because the name is still in use.
 
-The event is sent when the peer of the queue pair detaches, so the other
-end of a vsock connection chooses the time. vmci_transport_exit() and
-vmci_guest_remove_device() unsubscribe callbacks which are gone with
-their module.
+This is a preparation for "w1: w1_therm: lock the list of slaves for the
+bulk read".
 
-kvfree_rcu_mightsleep() only waits for a grace period if it cannot
-allocate memory. Bring the synchronize_rcu() back. The cleanup work of
-the vmci transport now waits for one grace period per socket again.
-
-Fixes: 6da3f33770e0 ("misc: vmw_vmci: Switch to kvfree_rcu() API")
 Cc: stable <stable@kernel.org>
-Cc: Bryan Tan <bryan-bt.tan@broadcom.com>
-Cc: Vishnu Dasa <vishnu.dasa@broadcom.com>
-Cc: Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>
-Cc: Arnd Bergmann <arnd@arndb.de>
 Signed-off-by: Josef Bacik <josef@toxicpanda.com>
-Link: https://patch.msgid.link/2026102715-escapable-quaintly-8530@gregkh
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Link: https://patch.msgid.link/20261027-llm-char-misc-w1-v1-7-d2e6bfafb6a4@linuxfoundation.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/misc/vmw_vmci/vmci_event.c |    7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ drivers/w1/w1.c |   13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
---- a/drivers/misc/vmw_vmci/vmci_event.c
-+++ b/drivers/misc/vmw_vmci/vmci_event.c
-@@ -213,7 +213,12 @@ int vmci_event_unsubscribe(u32 sub_id)
- 	if (!s)
- 		return VMCI_ERROR_NOT_FOUND;
- 
--	kvfree_rcu_mightsleep(s);
+--- a/drivers/w1/w1.c
++++ b/drivers/w1/w1.c
+@@ -776,16 +776,24 @@ int w1_unref_slave(struct w1_slave *sl)
+ {
+ 	struct w1_master *dev = sl->master;
+ 	int refcnt;
++
 +	/*
-+	 * Wait for event_deliver(): the caller is going to free what the
-+	 * callback works on.
++	 * Once it is off the list nobody can find the slave and take a new
++	 * reference.  The lock must not be held any longer than that: the rest
++	 * waits for sysfs callbacks and for users of the family data.
 +	 */
-+	synchronize_rcu();
-+	kfree(s);
+ 	mutex_lock(&dev->list_mutex);
+ 	refcnt = atomic_sub_return(1, &sl->refcnt);
++	if (refcnt == 0)
++		list_del(&sl->w1_slave_entry);
++	mutex_unlock(&dev->list_mutex);
++
+ 	if (refcnt == 0) {
+ 		struct w1_netlink_msg msg;
  
- 	return VMCI_SUCCESS;
+ 		dev_dbg(&sl->dev, "%s: detaching %s [%p].\n", __func__,
+ 			sl->name, sl);
+ 
+-		list_del(&sl->w1_slave_entry);
+-
+ 		memset(&msg, 0, sizeof(msg));
+ 		memcpy(msg.id.id, &sl->reg_num, sizeof(msg.id));
+ 		msg.type = W1_SLAVE_REMOVE;
+@@ -799,7 +807,6 @@ int w1_unref_slave(struct w1_slave *sl)
+ 		kfree(sl);
+ 	}
+ 	atomic_dec(&dev->refcnt);
+-	mutex_unlock(&dev->list_mutex);
+ 	return refcnt;
  }
+ 
 
 
