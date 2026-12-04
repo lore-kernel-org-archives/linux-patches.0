@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389327;
-	b=Dkw4rP3fBzlIak9Kc3ezvKACpGAR9PS2h9G8fbPJsT015XzHWkizZSWNBP9PpY6LFeNl
-	 KE0yyn1uBFICC+5mF8sLIH2K65mCyGu6+JSmM+ecxnXGVNSy2CPO9mwsqcKM5C0hXZaAa
-	 4UfaetwJg2eeEvKVb535AHkUBbgKaztCfeV5y9XefuNCEoBADV//3zZtw0Oqpvo4CF8SJ
-	 YtECqdybW6iok2bEfrWOIkknlsAFYB1++QSZhyOwjByAsdA9Dkv/w9RKsiqbo5txG9OUC
-	 vjblyluH4vbOGBAqicceBX+8EAxiI91fsBWDkPkWcjilj/548HDxjWXvKSLl0OCpdVQ==
+	t=1796389330;
+	b=cH/BxYEmDSadF9LXdvPygwV88B5tC1TM3QbU6Qyc1kvsinL86VkCXe12dbmTg2Im6cui
+	 oDvRDc6vC05LTDkwqnHDOB8mj6jKjmGzuDRodcPhMRGo/86cTKR5v7IGioUuk+3J1DVTN
+	 mdqovaxzx5kqeSOmoO9uUOn2qRFS1t0bolTF0Q60nsvbErQOpAOFQr//WOOqU44Wfy+kC
+	 6o4S/FJq6W39BAGkiRyyP9gHsXP54oW/LLQ4cvC1LEHBMeMTkS9GuQ6U1dIU0OCsquMRL
+	 jQB7aSqiz8Kd0r/Xq1qbhgchTAzTNNBWrGi/b9OcWykylkCK6oGeBtlUJxjX8LbGUQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389327;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389330;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=hiP9k7a/EX0kxBdOxWkdiGAZNkixnGleCYmHhIejMIg=;
-	b=a3i5m1PIzA0noGi7LMoacwOwKkCj9oRCDLvc8/SS68VVPrrY79LrQ/MojReiq1aoITss
-	 ihhKEiWdq9P08imbofCFVN9LCIQva4SskJGQe3DkuvsBwhiM3vZLCXK9FIeofLD7RYB47
-	 nvrvjGHjymOVne0cALK8APAoYDhujyYKjAIIYJK8lLxf7V33dunKxWRfJhZaNTUIEoavc
-	 CrnWTjPwJmO4xskzMaPm7gGBfWQW3p6+e6EBGxPOyebf4XCKxICObR/Fbki9CT5Xnkf9X
-	 mf1GWUKxOcPx/DH6OFNikm0uqnTh78BWx1KCRJ7FUXaZVUWZE8bq5+I96nnamF9s18g==
+	bh=KKHEaeaqaWbAgDr7L/nBM67FIrfS3K+B+KxpvcO672Y=;
+	b=ICTfL3+ntEWEi7CPlQyOrg8xKDe7FidIYidbcVWCww5Pp5P7m6ALgssgbJOPGTUbzxRH
+	 GQ6ej4A0IjI8uEhJYo5bfKr81YxnuMhZmstWTfrMmkZ3JU6Ax0JHeWFVrf1+tqAd8X+L7
+	 4UbdrMoAEtkEmzwO++s424hVpTxJmdssCv0YN5mki4apvB5LvjsENWPg5Wm+UqZTQJnRF
+	 /FrGgiYuUb9i0kqkXEfc50pNZFZwOxOx1qAMlEoA3FyoUE3+MQxB+Ns2bECZEQOAIgB4Y
+	 LUokSnx7t07atzuIBw1gaB9z8jcyXJ/ivOSrYsuDWVo5tDNeYo7UxH3ZD8z2YX1gQlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bK8QysD7;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2F0WdJ9+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8802E606A338;
-	Fri,  4 Dec 2026 13:02:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95F8E606A322;
+	Fri,  4 Dec 2026 13:02:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bK8QysD7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0373B1F00935;
-	Fri,  4 Dec 2026 13:02:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2F0WdJ9+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52EF71F00A0E;
+	Fri,  4 Dec 2026 13:02:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796389327;
-	bh=hiP9k7a/EX0kxBdOxWkdiGAZNkixnGleCYmHhIejMIg=;
+	s=korg; t=1796389330;
+	bh=KKHEaeaqaWbAgDr7L/nBM67FIrfS3K+B+KxpvcO672Y=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bK8QysD7IRBR0apvgQQ9yVBFo3+Spqgzetyawn8jgsnNsYoCIzVvqI6KZaMQE/Jct
-	 HN1p84fBYtzp45UvrbAXsN2GA/11bWMqI0sUcOKWJSbGyZM1Q0kqLVeUwlmIHkOCo2
-	 tqhLprPXFCYz1oa3LVbRQUf8TpgTuYbye4sizTZQ=
+	b=2F0WdJ9+uf1gnKtkTfpuad1r1uP17KJ7Lafuetd1lJUDO8T8verMgniNPodce4Io0
+	 jjeW8KmSCDOnKqzLgMWtRumRpKgyXjnKYM6L8nhDlR1nQvOWsSYFvovJLP5PBjuSlM
+	 4Vtj26by4+kC9cCt/aasPxKaBXxv+XlkUUn9x7zM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ivan Verbovoy <ivanverbovoy@gmail.com>,
+	Liu Chao <liuc63@xiaopeng.com>,
 	Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Subject: [PATCH 6.1 0951/1059] Input: da7280 - do not advertise FF_GAIN
-Date: Fri,  4 Dec 2026 19:08:02 +0900
-Message-ID: <20261204100708.654868831@linuxfoundation.org>
+Subject: [PATCH 6.1 0952/1059] Input: goodix - reject a bak_ref length that cannot hold the checksum
+Date: Fri,  4 Dec 2026 19:08:03 +0900
+Message-ID: <20261204100708.680287093@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -67,40 +67,51 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ivan Verbovoy <ivanverbovoy@gmail.com>
+From: Liu Chao <liuc63@xiaopeng.com>
 
-commit c1f4db7e869ce7dafd1811a75b392740985e1199 upstream.
+commit b3249e446d47c65dc09611705ad4d0a7587405ac upstream.
 
-The driver sets FF_GAIN in the device's force feedback capabilities but
-provides no set_gain() callback. input_ff_event() checks the capability
-bit, not the callback, before calling ff->set_gain(), so an EV_FF/FF_GAIN
-event written to the event node by any process with write access to it
-calls through a NULL pointer.
+driver_num and sensor_num are taken from the touchscreen config.  A
+config with driver_num 1 and sensor_num 0 yields a bak_ref length of
+0, for which devm_kzalloc() returns ZERO_SIZE_PTR.  That pointer
+passes the !ts->bak_ref check and the subsequent
+ts->bak_ref[ts->bak_ref_len - 1] = 1 writes before the allocation.
 
-The driver has no global gain to set: a constant effect carries its own
-level, and a periodic effect plays a pattern from the device's waveform
-memory. Drop FF_GAIN from the capabilities, so that input_ff_event()
-ignores such an event.
+Reject a length that leaves no room for the trailing checksum before
+allocating, and skip saving a bak_ref that was never allocated.
+Without the second check a rejected length leaves bak_ref NULL while
+bak_ref_len still holds the bogus value, and goodix_save_bak_ref()
+then writes through the same index on suspend.
 
-Fixes: cd3f609823a5 ("Input: new da7280 haptic driver")
+Fixes: 09182ed20c04 ("Input: goodix - add support for controllers without flash")
 Cc: stable@vger.kernel.org
-Signed-off-by: Ivan Verbovoy <ivanverbovoy@gmail.com>
-Link: https://patch.msgid.link/20261109-da7280-fixes-v1-1-09cc3650261c@gmail.com
+Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
+Link: https://patch.msgid.link/20261106075129.3106093-1-liuc63@xiaopeng.com
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/input/misc/da7280.c |    1 -
- 1 file changed, 1 deletion(-)
+ drivers/input/touchscreen/goodix_fwupload.c |    4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
---- a/drivers/input/misc/da7280.c
-+++ b/drivers/input/misc/da7280.c
-@@ -1229,7 +1229,6 @@ static int da7280_probe(struct i2c_clien
- 	input_set_capability(haptics->input_dev, EV_FF, FF_PERIODIC);
- 	input_set_capability(haptics->input_dev, EV_FF, FF_CUSTOM);
- 	input_set_capability(haptics->input_dev, EV_FF, FF_CONSTANT);
--	input_set_capability(haptics->input_dev, EV_FF, FF_GAIN);
+--- a/drivers/input/touchscreen/goodix_fwupload.c
++++ b/drivers/input/touchscreen/goodix_fwupload.c
+@@ -280,6 +280,8 @@ static int goodix_prepare_bak_ref(struct
+ 		driver_num, sensor_num, have_key);
  
- 	error = input_ff_create(haptics->input_dev,
- 				DA7280_FF_EFFECT_COUNT_MAX);
+ 	ts->bak_ref_len = (driver_num * (sensor_num - 2) + 2) * 2;
++	if (ts->bak_ref_len < 2)
++		return -EINVAL;
+ 
+ 	ts->bak_ref = devm_kzalloc(&ts->client->dev,
+ 				   ts->bak_ref_len, GFP_KERNEL);
+@@ -408,7 +410,7 @@ void goodix_save_bak_ref(struct goodix_t
+ 	int error;
+ 	u8 val;
+ 
+-	if (!ts->firmware_name)
++	if (!ts->firmware_name || !ts->bak_ref)
+ 		return;
+ 
+ 	error = goodix_i2c_read(ts->client, GOODIX_REG_STATUS, &val, 1);
 
 
