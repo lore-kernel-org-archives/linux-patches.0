@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380636;
-	b=JYR25mavUUR9vP9m+32GKlBxKspwr4J29bq6AKJzP/R1kd9p1NcTYiyCRPwEdm4dv0Gp
-	 NTgS2IP4s0H9h33XsNB+OxSb90NmlSWyJ9ICJL8QXoK1CNwoodyiOKVCtbf8a6Bh+2Dl0
-	 oxZSdGaoU4pn5etmIzePyXlgeRBg7vbkh2AIb7k8pzkoAzwTotXD3IkrYnxeJIinktdWg
-	 wOqDnHTIaeT+NiUw3wYI2KNR72wy0LhK4RZanFnGprK8e2JwVTG+kz6PKoyVG8pl3gq0m
-	 5IyyXgklsvW/52K1jEJ+RODFG1Kj1/7GfA9UmiMyhlHJ9dKAyg9HXSSoVQ8sdvLf+8Q==
+	t=1796380638;
+	b=hjnrt3ghI87dLKQmS57TttdVogHiG49kB5nXhCcWJ7uonpeI2YJEUtN7cntTN4oLIXN0
+	 umFTkKW6ALE+sQ677TN3ENaRnB3D0NHXPFWaYmHZm3e1KCCLkblSxf3538fA7x/Wqvd6C
+	 Ndz3mQcMTkmcWwhjz9ISqybqq4kA3SJOYazJhWoTJKAJo4SCdJCVsTdNnBO4sU6vQV79g
+	 0501y8KWpC53mbVgEV2v3bJgSBBQGOnNC1iirM6MmDhn5A69MjjEbwfnxjppobMSQlJJH
+	 7f6xG42/Lom6aknUHokaDZHpNsmcC6TcWSQptyUrueqEqyr9I9AXmb1oHmxSqavu+Bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380636;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380638;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=6UTFhxOYqA5364addxlWtw4Hyr6FCcD4W4ZrnR0mz0E=;
-	b=FSw34zYTnuFUjOMG4DxYI+YoLR57n6EjGe4F5LZrshM/Lnixb5fIx51wL9U1TdwYRODQ
-	 ifFzzSN7ww8+PCOTbsbDh1XVHwJxCgSTgrZ4w10tIzaXJra34xZkjpShq/rurBv7ltkLR
-	 Pc3wX9uQaaMow3asM1WXm74HMBVjSxGNGE+HDxieZ5XJWqfwItCjeAKYbQ544MxcFQsPB
-	 7l7vytB/LWc/+sF4jWzPM4UzVTcQYpf7xuPpzQrhjb0N3aRX4yyOKUmnC02NE1JpabTx6
-	 9V+RRKyDhRJJznmLgZ7kmhovl0e/7BtWNtRqmTCkvXw4cHnJtRVBafoveRXa9yrUq+A==
+	bh=6jAU5ZsESw1knCX7s51FOMqcHkUcTqFt8zo/3LAMr1I=;
+	b=4ro+tWSDYrAZ+TAPhczNn1IzvtyN3CjWvuh2YEMO4EE3bXnhS43gKxFlrv89QC62imcu
+	 mhVZFUyoMt37JyxGEJnLJFW92aFef3ad99FMlFBmqd5CiqAsR+Vd0JDO6xZ2EZX4GGFsO
+	 QfrG6184GpbJxajaF5gg6O7pJsRfzqTHKsSozqH67cwYf/rl1j3aJ0A+BVkhoSwB3G+er
+	 c7Qb8RJYjYoADOLmnwylei4VgG25GohR5SlSdZPXNrvVRmysALVpy8WBER8KKjw/HmQ2Q
+	 GOeZrp30m0reQbOX/V4CUvdVycRewGJQRdV4JU9W9gzZbvff+Stv0OOdcMjAPoTQdTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=M11IpJCX;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=V3l8IvSn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8632D606A684;
-	Fri,  4 Dec 2026 10:37:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7441606A32D;
+	Fri,  4 Dec 2026 10:37:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=M11IpJCX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 05B301F00931;
-	Fri,  4 Dec 2026 10:37:15 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=V3l8IvSn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4DC6C1F00931;
+	Fri,  4 Dec 2026 10:37:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796380636;
-	bh=6UTFhxOYqA5364addxlWtw4Hyr6FCcD4W4ZrnR0mz0E=;
+	s=korg; t=1796380638;
+	bh=6jAU5ZsESw1knCX7s51FOMqcHkUcTqFt8zo/3LAMr1I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=M11IpJCX/39zEWSYGNcLxkngEwJ933h+Rfq0aF6ETIi/lH+JGzX2yLm/asL+OzEXK
-	 0/YsDYPwTCTa8afIIKHF159MjNS++LRqRYkUs41C6Gryh86PE8OKgiwqti2FTykGty
-	 5iEoE+8fagVHshVlUfF+gyYG6GLsDCiWXjNE25qQ=
+	b=V3l8IvSnFaM5oPkGyVnigr5c9Fd7yF4TNd8V3vpt4tYLhuPlaD87mVK4yLzMJqy+h
+	 5QTYXW7uRna/GYfCZzM1ltjCS4n7ccVLY0rs5Q+GsemRPCpXsEndkC+5cVrYcoItri
+	 anIkYw3CxzoH5itR5zgXx/69HN9ThNz/1inFejNA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Mohamed Ahmed <mohamedahmedegypt2001@gmail.com>,
-	Thomas Andersen <phomes@gmail.com>,
-	Dave Airlie <airlied@redhat.com>
-Subject: [PATCH 7.3 353/742] drm/nouveau/instmem: map only the part of BAR2 that is used
-Date: Fri,  4 Dec 2026 19:03:37 +0900
-Message-ID: <20261204100644.449784148@linuxfoundation.org>
+	Matthew Brost <matthew.brost@intel.com>,
+	Zongyao Bai <zongyao.bai@intel.com>,
+	Shuicheng Lin <shuicheng.lin@intel.com>
+Subject: [PATCH 7.3 362/742] drm/xe/guc: Treat CT-disabled TLB invalidation as cancelled
+Date: Fri,  4 Dec 2026 19:03:46 +0900
+Message-ID: <20261204100644.696208087@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
 References: <20261204100635.034361255@linuxfoundation.org>
@@ -68,65 +68,90 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Mohamed Ahmed <mohamedahmedegypt2001@gmail.com>
+From: Zongyao Bai <zongyao.bai@intel.com>
 
-commit 7488ee210542b918b9c5749a29fd1502c49a0665 upstream.
+commit b865310c41f5b68c7de3bec86f205ba8cd284fd1 upstream.
 
-The io_mapping covers the whole BAR2 resource. With GSP-RM and with
-NvBar2Halve the BAR2 address space covers only its lower half. The
-driver maps nothing in the upper half, and a mapping that already
-exists there would give the io_mapping its type.
+During a GT reset the GuC CT channel goes through two states before it
+is enabled again:
 
-Size the io_mapping to the BAR2 address space. The range does not
-change where BAR2 is not halved.
+  gt_reset_worker()
+    xe_uc_stop()              ENABLED  -> STOPPED    send: -ECANCELED
+    xe_tlb_inval_reset()
+    do_gt_reset()
+    do_gt_restart()
+      xe_uc_sanitize_reset()  STOPPED  -> DISABLED   send: -ENODEV
+      GuC load, CT enable     DISABLED -> ENABLED
 
-Fixes: 34e27b90552a ("nouveau/instmem: use iomapping interface for instmem handling")
-Cc: stable@vger.kernel.org
-Signed-off-by: Mohamed Ahmed <mohamedahmedegypt2001@gmail.com>
-Tested-by: Thomas Andersen <phomes@gmail.com>
-Reviewed-by: Dave Airlie <airlied@redhat.com>
-Signed-off-by: Dave Airlie <airlied@redhat.com>
-Link: https://patch.msgid.link/20261117214352.337961-4-mohamedahmedegypt2001@gmail.com
+xe_tlb_inval_issue() treats -ECANCELED as "undelivered, report done",
+but -ENODEV is propagated to the caller. A userptr invalidation from an
+MMU notifier (e.g. munmap() on a fault-mode VM) issued in the DISABLED
+window thus trips the XE_WARN_ON() in xe_vma_userptr_do_inval() and
+taints the kernel:
+
+  Tile0: GT1: GT: reset started
+  WARNING: drivers/gpu/drm/xe/xe_userptr.c:133 at xe_vma_userptr_do_inval+0x340/0x4a0 [xe]
+  RAX: 00000000ffffffed
+   xe_vma_userptr_invalidate_start+0x4b7/0x7c0 [xe]
+   __mmu_notifier_invalidate_range_start+0x247/0x370
+   unmap_vmas+0x1af/0x1c0
+   unmap_region+0x91/0xf0
+   ...
+
+The TLB invalidation ops contract is that the backend returns
+-ECANCELED when it is mid-reset. The reset invalidates all TLBs, so
+there is nothing left to do. Map -ENODEV to -ECANCELED in
+send_tlb_inval() so that every GuC TLB invalidation type handles it the
+same way, instead of only send_tlb_inval_ggtt_full() as done so far.
+
+The CT is also DISABLED across system suspend and runtime suspend. On
+resume from system suspend the GuC is reloaded with all TLBs invalid, so
+nothing is lost there either; user space and the MM kernel threads are
+frozen by then, so such a request is not expected anyway. A request
+issued while runtime suspended violates the PM rules and is still
+reported by the "Missing outer runtime PM protection" warning in
+xe_tlb_inval_fence_init().
+
+Fixes: db16f9d90c1d ("drm/xe: Split TLB invalidation code in frontend and backend")
+Cc: stable@vger.kernel.org # v6.18+
+Cc: Matthew Brost <matthew.brost@intel.com>
+Signed-off-by: Zongyao Bai <zongyao.bai@intel.com>
+Reviewed-by: Shuicheng Lin <shuicheng.lin@intel.com>
+Link: https://patch.msgid.link/20261116192220.3872267-2-zongyao.bai@intel.com
+Signed-off-by: Shuicheng Lin <shuicheng.lin@intel.com>
+(cherry picked from commit c17474e39028c7fb5cd6b2fb0f0413d07b1bf232)
+Signed-off-by: Matthew Brost <matthew.brost@intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/nouveau/nvkm/subdev/instmem/nv50.c |   11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ drivers/gpu/drm/xe/xe_guc_tlb_inval.c |   14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
---- a/drivers/gpu/drm/nouveau/nvkm/subdev/instmem/nv50.c
-+++ b/drivers/gpu/drm/nouveau/nvkm/subdev/instmem/nv50.c
-@@ -191,16 +191,17 @@ nv50_instobj_map(struct nvkm_memory *mem
- }
- 
- static bool
--check_io_mapping(struct nv50_instmem *imem)
-+check_io_mapping(struct nv50_instmem *imem, struct nvkm_vmm *vmm)
+--- a/drivers/gpu/drm/xe/xe_guc_tlb_inval.c
++++ b/drivers/gpu/drm/xe/xe_guc_tlb_inval.c
+@@ -31,12 +31,22 @@
+ static int send_tlb_inval(struct xe_guc *guc, const u32 *action, int len)
  {
- 	struct nvkm_device *device = imem->base.subdev.device;
+ 	struct xe_gt *gt = guc_to_gt(guc);
++	int ret;
  
- 	if (imem->iomap.size)
- 		return true;
+ 	xe_gt_assert(gt, action[1]);	/* Seqno */
  
-+	/* Map the part of BAR2 that its address space covers. */
- 	return io_mapping_init_wc(&imem->iomap,
- 				  device->func->resource_addr(device, NVKM_BAR2_INST),
--				  device->func->resource_size(device, NVKM_BAR2_INST)) != NULL;
-+				  vmm->limit - vmm->start) != NULL;
+ 	xe_gt_stats_incr(gt, XE_GT_STATS_ID_TLB_INVAL, 1);
+-	return xe_guc_ct_send(&guc->ct, action, len,
+-			      G2H_LEN_DW_TLB_INVALIDATE, 1);
++	ret = xe_guc_ct_send(&guc->ct, action, len, G2H_LEN_DW_TLB_INVALIDATE, 1);
++
++	/*
++	 * A disabled CT can't deliver the request, and the GuC is reloaded
++	 * with all TLBs invalid before the CT is enabled again, so there is
++	 * nothing left to invalidate. Report it as cancelled, like a stopped CT.
++	 */
++	if (ret == -ENODEV)
++		return -ECANCELED;
++
++	return ret;
  }
  
- static void
-@@ -293,10 +294,10 @@ nv50_instobj_boot(struct nvkm_memory *me
- 	}
- 
- 	/*
--	 * boot is only called on BAR2, if we can't remap the complete
--	 * BAR it's unlikely things are functioning well.
-+	 * boot is only called on BAR2. If we can't map it, it's unlikely
-+	 * things are functioning well.
- 	 */
--	if (check_io_mapping(iobj->imem))
-+	if (check_io_mapping(iobj->imem, vmm))
- 		nv50_instobj_kmap(iobj, vmm);
- 	nvkm_instmem_boot(imem);
- 	mutex_unlock(&imem->mutex);
+ #define MAKE_INVAL_OP_FLUSH(type, flush_cache)	((type << XE_GUC_TLB_INVAL_TYPE_SHIFT) | \
 
 
