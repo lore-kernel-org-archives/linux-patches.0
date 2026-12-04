@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384925;
-	b=DWLTNLEgIH6CAfrKdLu300vSP8tSqt9XSOG91XPYqxeWWHRwa7/OIm6UE0E4NWj53rqA
-	 2owDaKz0E0caWMNFCsTneA7NdFlsmB5lBMFf7B5PRS/5fIv6YLRR1B4gOHbpMECQfkPcS
-	 /dVFR5auHVr/8C9NWGKrV1FKjGc8JJLXfuAV7jbuGExG8KFzOs90UlOQLfipeeP+KLtnD
-	 Obo5lmNePF2HEBwQT1ce9l9w/b8l58qd9/gjyq0CMm0joQGofGEp5l3ts0MTN9tTsok96
-	 cbJQQjUR2XTSqt1j6y3wT0bU6JMb3LdRJfh6Y6NnDlpwxe+G/ImX+ytsSVBRqbbb0bA==
+	t=1796384927;
+	b=QiEXmmnOTsaprdE1iAjU3i7QEp9szk3VxHp0JDdly6bu/fEjazId9/xzLeIf3FDNDTEg
+	 7ODFKKcdX4NHmcc6BSw7H9xwlk+nvUzpBodRch/vf3iP9Vz6cHkfQHxEcQdXZdzGAzAte
+	 Bl8/0pRhgBHrYY/IbgV41I1aPC3G0d68aUB/wzkgcS+lkkeZ3R/uDslt4drBT6MoYVORD
+	 4fZem+j7rucrAwXcB+NYsGornTbzcVCRbZe52VvkK5lsCQn4WydWn6kuEEIT9zqkKktNP
+	 ca1NI09R7IaBKbEcje2v5VH4yA5Xt4OAcaStTPlX2Bz1Vl8cnUR5LjE5LeIFmtkpxGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384925;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384927;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=IG3BwOo3zGOGj37UCKk0Y2liwHzyeawRBbKXs5mWlhM=;
-	b=BXwosocDkZnLdKRZ7Lf8eNaBhwzBcIa9OSQuzTBTe7MoY9h72GwlUeLhO/res+373VI8
-	 Wm7JJaXAHEwtZmQ0/hgWTPeNpwx+u7AvElFxhIEWXmFfYusX/VuRoExgpLlCWeeUO4Z3U
-	 QKnp6mIVtNoHweRtnPZV1gjxwBX7LogV7ewm9EcduUPCEi/TTSgTmpKA9mdIoBpn48TXj
-	 NxA2jbbvwg/3B+szr1T34v+Z6NtL1eqfO8Z7vMPbLSBgVy8SYlPtOZfwSjJbC1GzshD4P
-	 r7VRI2vpbxRTwkp6ah5+E4SPX3A8e4uxoIJBb2WzdZOvBfmegzGYglqlHph0/+nRorA==
+	bh=G89LMGNw+Qq3K+MRdpSEQ4t6cgHI2noEO8xnls3CnSE=;
+	b=tshN2XSkATM8s2HM612kPHzJLm1KVigwOrafQexCXpFPmlmkj/WtZ+XF9mJqH5MnnS+/
+	 d/bB9Xwiml/51EtowUBuC6EI5NMSiI1GmyYClDSnFsm6jTD1VxBEaXSTGazjtS79cFhYP
+	 brrK4zb4Ai8HObvTawrpDNt+w7ir31t5ZPyY+RdIAjBpkQisFaxkTr8ul3v0J2W0SVPAC
+	 dDL3PLXGFBaYv87lZUCN7PreEcAGJm3PyTKasarcwlSK1Nm74MLbcs7IcNbz2uac+g+JX
+	 Dwt7ZZY7FvtB+U0LTcOBqgGCUk0dVEOj5H11FtnwzDlrtlvltwvqlS+p/a2rsnGbSQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IywDWPD4;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xZHEyWEd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E63CB606A322;
-	Fri,  4 Dec 2026 11:48:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EE03606A322;
+	Fri,  4 Dec 2026 11:48:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IywDWPD4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19C811F000CE;
-	Fri,  4 Dec 2026 11:48:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xZHEyWEd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A68951F00A10;
+	Fri,  4 Dec 2026 11:48:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384924;
-	bh=IG3BwOo3zGOGj37UCKk0Y2liwHzyeawRBbKXs5mWlhM=;
+	s=korg; t=1796384927;
+	bh=G89LMGNw+Qq3K+MRdpSEQ4t6cgHI2noEO8xnls3CnSE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IywDWPD4EBRwVg6Eofm99mliq68/p1S8HwQTnyMD+i4gmYSWq0bb9m1+p0GOmV+1l
-	 K7wklPUFS770z1vssjONQseDCK5cVF0HFtsn2MK517Wt3ZH2oib01fOjpEsOBlgfJZ
-	 gSu3dV3eAmyShIVAMMOE0vcdaWuBsXmyh6/WU0Dc=
+	b=xZHEyWEdyOSzpBN6ohKcGLHDr4uCq7TerVFE4PAEcWHcp2tDc+5kI04lp1OmkVKLt
+	 LBee4XlvmgKQU5DDAMjkqKjikZT3Gg3dT01T0C17TCRgaQNA1c53Tg6/wGx5IdxJKk
+	 0k4yNudHGkvYJJWMqY9Zp51dXN6tTL9SJ7qigs8A=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Yishai Hadas <yishaih@nvidia.com>,
 	Leon Romanovsky <leon@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0350/1167] RDMA/mlx5: Fix mlx5_ib_dev_res_init() failure when XRC cap is absent
-Date: Fri,  4 Dec 2026 18:56:17 +0900
-Message-ID: <20261204100711.107036696@linuxfoundation.org>
+Subject: [PATCH 6.6 0351/1167] RDMA/mlx5: Set QP event handler before firmware QPC insertion
+Date: Fri,  4 Dec 2026 18:56:18 +0900
+Message-ID: <20261204100711.134334760@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -70,126 +70,152 @@ Content-Transfer-Encoding: 8bit
 
 From: Yishai Hadas <yishaih@nvidia.com>
 
-[ Upstream commit 4354ab7a85d1ddd45a8a3337227fad5b37b44902 ]
+[ Upstream commit 05a078c97eb0bb7158526dae414b853737692485 ]
 
-mlx5_ib_dev_res_init() returns -EOPNOTSUPP when the firmware XRC
-capability is absent, failing driver probe on XRC-less devices.
+Four QP creation paths assigned base->container_mibqp and
+base->mqp.event after the firmware create call that inserts the QP into
+dev->qp_table.tree. A firmware error EQE in that window reaches
+qp->event() with a NULL pointer.
 
-Make XRC optional throughout the devr resource path: initialize cq_lock
-and srq_lock unconditionally (needed for every QP creation), skip xrcd
-allocation and the XRC-type placeholder SRQ (s0) when xrc=0, and guard
-their cleanup paths accordingly.
+Move both assignments before the firmware call.
 
-Fixes: f4375443b786 ("RDMA/mlx5: Get XRCD number directly for the internal use")
+Also set ibqp.qp_num inside mlx5_qpc_create_qp() before
+create_resource_common() so an EQE arriving early does not observe
+qp_num==0.
+
+In addition, add a WARN_ON_ONCE(!qp->event) guard in
+rsc_event_notifier() as a safeguard for future regressions.
+
+Fixes: e126ba97dba9 ("mlx5: Add driver for Mellanox Connect-IB adapters")
 Signed-off-by: Yishai Hadas <yishaih@nvidia.com>
-Link: https://patch.msgid.link/20260915140933.40580-9-yishaih@nvidia.com
+Link: https://patch.msgid.link/20260915140933.40580-14-yishaih@nvidia.com
 Signed-off-by: Leon Romanovsky <leon@kernel.org>
-[ sashal: Wrapped the XRC-guarded s0 SRQ creation and its failure path as upstream does, but kept the older single-line err=%d with ret in the mlx5_ib_err messages instead of err=%pe. ]
+[ sashal: Context adapted because the create_raw_packet_qp_sq() call has no attrs argument in this tree. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/infiniband/hw/mlx5/main.c | 52 +++++++++++++++++++------------
- 1 file changed, 32 insertions(+), 20 deletions(-)
+ drivers/infiniband/hw/mlx5/qp.c  | 22 ++++++++++------------
+ drivers/infiniband/hw/mlx5/qpc.c | 10 ++++++++++
+ 2 files changed, 20 insertions(+), 12 deletions(-)
 
-diff --git a/drivers/infiniband/hw/mlx5/main.c b/drivers/infiniband/hw/mlx5/main.c
-index 2b7c1746a2836..86512e9627045 100644
---- a/drivers/infiniband/hw/mlx5/main.c
-+++ b/drivers/infiniband/hw/mlx5/main.c
-@@ -2949,7 +2949,7 @@ int mlx5_ib_dev_res_srq_init(struct mlx5_ib_dev *dev)
- {
- 	struct mlx5_ib_resources *devr = &dev->devr;
- 	struct ib_srq_init_attr attr;
--	struct ib_srq *s0, *s1;
-+	struct ib_srq *s0 = NULL, *s1;
- 	int ret = 0;
+diff --git a/drivers/infiniband/hw/mlx5/qp.c b/drivers/infiniband/hw/mlx5/qp.c
+index 41807be47224c..9cb96f4d2ac65 100644
+--- a/drivers/infiniband/hw/mlx5/qp.c
++++ b/drivers/infiniband/hw/mlx5/qp.c
+@@ -1601,6 +1601,8 @@ static int create_raw_packet_qp(struct mlx5_ib_dev *dev, struct mlx5_ib_qp *qp,
+ 		if (err)
+ 			return err;
  
- 	/*
-@@ -2967,17 +2967,25 @@ int mlx5_ib_dev_res_srq_init(struct mlx5_ib_dev *dev)
- 	if (ret)
- 		goto unlock;
- 
--	memset(&attr, 0, sizeof(attr));
--	attr.attr.max_sge = 1;
--	attr.attr.max_wr = 1;
--	attr.srq_type = IB_SRQT_XRC;
--	attr.ext.cq = devr->c0;
++		sq->base.container_mibqp = qp;
++		sq->base.mqp.event = mlx5_ib_qp_event;
+ 		err = create_raw_packet_qp_sq(dev, udata, sq, in, pd,
+ 					      to_mcq(init_attr->send_cq));
+ 		if (err)
+@@ -1612,9 +1614,6 @@ static int create_raw_packet_qp(struct mlx5_ib_dev *dev, struct mlx5_ib_qp *qp,
+ 			resp->sqn = sq->base.mqp.qpn;
+ 			resp->comp_mask |= MLX5_IB_CREATE_QP_RESP_MASK_SQN;
+ 		}
 -
--	s0 = ib_create_srq(devr->p0, &attr);
--	if (IS_ERR(s0)) {
--		ret = PTR_ERR(s0);
--		mlx5_ib_err(dev, "Couldn't create SRQ 0 for res init, err=%d\n", ret);
--		goto unlock;
-+	/*
-+	 * s0 is an XRC-type placeholder SRQ used as the default XRQN for
-+	 * XRC QPs.  Skip it when XRC is absent; all devr->s0 accesses in
-+	 * qp.c are inside XRC QP paths that the verbs layer blocks before
-+	 * reaching this driver when xrc=0, so NULL is safe.
+-		sq->base.container_mibqp = qp;
+-		sq->base.mqp.event = mlx5_ib_qp_event;
+ 	}
+ 
+ 	if (qp->rq.wqe_cnt) {
+@@ -2060,13 +2059,13 @@ static int create_xrc_tgt_qp(struct mlx5_ib_dev *dev, struct mlx5_ib_qp *qp,
+ 	}
+ 
+ 	base = &qp->trans_qp.base;
++	base->container_mibqp = qp;
++	base->mqp.event = mlx5_ib_qp_event;
+ 	err = mlx5_qpc_create_qp(dev, &base->mqp, in, inlen, out);
+ 	kvfree(in);
+ 	if (err)
+ 		return err;
+ 
+-	base->container_mibqp = qp;
+-	base->mqp.event = mlx5_ib_qp_event;
+ 	if (MLX5_CAP_GEN(mdev, ece_support))
+ 		params->resp.ece_options = MLX5_GET(create_qp_out, out, ece);
+ 
+@@ -2204,14 +2203,14 @@ static int create_dci(struct mlx5_ib_dev *dev, struct ib_pd *pd,
+ 		qp->flags &= ~IB_QP_CREATE_PCI_WRITE_END_PADDING;
+ 	}
+ 
++	base->container_mibqp = qp;
++	base->mqp.event = mlx5_ib_qp_event;
+ 	err = mlx5_qpc_create_qp(dev, &base->mqp, in, inlen, out);
+ 
+ 	kvfree(in);
+ 	if (err)
+ 		goto err_create;
+ 
+-	base->container_mibqp = qp;
+-	base->mqp.event = mlx5_ib_qp_event;
+ 	if (MLX5_CAP_GEN(mdev, ece_support))
+ 		params->resp.ece_options = MLX5_GET(create_qp_out, out, ece);
+ 
+@@ -2400,6 +2399,8 @@ static int create_user_qp(struct mlx5_ib_dev *dev, struct ib_pd *pd,
+ 		qp->flags &= ~IB_QP_CREATE_PCI_WRITE_END_PADDING;
+ 	}
+ 
++	base->container_mibqp = qp;
++	base->mqp.event = mlx5_ib_qp_event;
+ 	if (init_attr->qp_type == IB_QPT_RAW_PACKET ||
+ 	    qp->flags & IB_QP_CREATE_SOURCE_QPN) {
+ 		qp->raw_packet_qp.sq.ubuffer.buf_addr = ucmd->sq_buf_addr;
+@@ -2413,8 +2414,6 @@ static int create_user_qp(struct mlx5_ib_dev *dev, struct ib_pd *pd,
+ 	if (err)
+ 		goto err_create;
+ 
+-	base->container_mibqp = qp;
+-	base->mqp.event = mlx5_ib_qp_event;
+ 	if (MLX5_CAP_GEN(mdev, ece_support))
+ 		params->resp.ece_options = MLX5_GET(create_qp_out, out, ece);
+ 
+@@ -2543,14 +2542,13 @@ static int create_kernel_qp(struct mlx5_ib_dev *dev, struct ib_pd *pd,
+ 	    MLX5_CAP_GEN(mdev, go_back_n))
+ 		MLX5_SET(qpc, qpc, retry_mode, MLX5_QP_RM_GO_BACK_N);
+ 
++	base->container_mibqp = qp;
++	base->mqp.event = mlx5_ib_qp_event;
+ 	err = mlx5_qpc_create_qp(dev, &base->mqp, in, inlen, out);
+ 	kvfree(in);
+ 	if (err)
+ 		goto err_create;
+ 
+-	base->container_mibqp = qp;
+-	base->mqp.event = mlx5_ib_qp_event;
+-
+ 	get_cqs(qp->type, attr->send_cq, attr->recv_cq,
+ 		&send_cq, &recv_cq);
+ 	spin_lock_irqsave(&dev->reset_flow_resource_lock, flags);
+diff --git a/drivers/infiniband/hw/mlx5/qpc.c b/drivers/infiniband/hw/mlx5/qpc.c
+index bba42790be37d..815c55f027c19 100644
+--- a/drivers/infiniband/hw/mlx5/qpc.c
++++ b/drivers/infiniband/hw/mlx5/qpc.c
+@@ -146,6 +146,8 @@ static int rsc_event_notifier(struct notifier_block *nb,
+ 	case MLX5_RES_RQ:
+ 	case MLX5_RES_SQ:
+ 		qp = (struct mlx5_core_qp *)common;
++		if (WARN_ON_ONCE(!qp->event))
++			goto out;
+ 		qp->event(qp, event_type);
+ 		/* Need to put resource in event handler */
+ 		return NOTIFY_OK;
+@@ -258,6 +260,14 @@ int mlx5_qpc_create_qp(struct mlx5_ib_dev *dev, struct mlx5_core_qp *qp,
+ 
+ 	qp->uid = MLX5_GET(create_qp_in, in, uid);
+ 	qp->qpn = MLX5_GET(create_qp_out, out, qpn);
++	/* Set ibqp.qp_num before create_resource_common() inserts the QP into
++	 * the radix tree and makes it visible to EQE processing.  The
++	 * assignment in create_qp() happens only after this function returns,
++	 * leaving a window where an arriving EQE would observe qp_num == 0.
++	 * create_qp() still overrides this with 0/1 for QP0/QP1, and sets it
++	 * independently for DCT (which does not go through this function).
 +	 */
-+	if (MLX5_CAP_GEN(dev->mdev, xrc)) {
-+		memset(&attr, 0, sizeof(attr));
-+		attr.attr.max_sge = 1;
-+		attr.attr.max_wr = 1;
-+		attr.srq_type = IB_SRQT_XRC;
-+		attr.ext.cq = devr->c0;
-+
-+		s0 = ib_create_srq(devr->p0, &attr);
-+		if (IS_ERR(s0)) {
-+			ret = PTR_ERR(s0);
-+			mlx5_ib_err(dev, "Couldn't create SRQ 0 for res init, err=%d\n", ret);
-+			goto unlock;
-+		}
- 	}
++	to_mibqp(qp)->ibqp.qp_num = qp->qpn;
  
- 	memset(&attr, 0, sizeof(attr));
-@@ -2989,7 +2997,8 @@ int mlx5_ib_dev_res_srq_init(struct mlx5_ib_dev *dev)
- 	if (IS_ERR(s1)) {
- 		ret = PTR_ERR(s1);
- 		mlx5_ib_err(dev, "Couldn't create SRQ 1 for res init, err=%d\n", ret);
--		ib_destroy_srq(s0);
-+		if (s0)
-+			ib_destroy_srq(s0);
- 		goto unlock;
- 	}
- 
-@@ -3006,8 +3015,11 @@ static int mlx5_ib_dev_res_init(struct mlx5_ib_dev *dev)
- 	struct mlx5_ib_resources *devr = &dev->devr;
- 	int ret;
- 
-+	mutex_init(&devr->cq_lock);
-+	mutex_init(&devr->srq_lock);
-+
- 	if (!MLX5_CAP_GEN(dev->mdev, xrc))
--		return -EOPNOTSUPP;
-+		return 0;
- 
- 	ret = mlx5_cmd_xrcd_alloc(dev->mdev, &devr->xrcdn0, 0);
- 	if (ret)
-@@ -3019,9 +3031,6 @@ static int mlx5_ib_dev_res_init(struct mlx5_ib_dev *dev)
- 		return ret;
- 	}
- 
--	mutex_init(&devr->cq_lock);
--	mutex_init(&devr->srq_lock);
--
- 	return 0;
- }
- 
-@@ -3032,10 +3041,13 @@ static void mlx5_ib_dev_res_cleanup(struct mlx5_ib_dev *dev)
- 	/* After s0/s1 init, they are not unset during the device lifetime. */
- 	if (devr->s1) {
- 		ib_destroy_srq(devr->s1);
--		ib_destroy_srq(devr->s0);
-+		if (devr->s0)
-+			ib_destroy_srq(devr->s0);
-+	}
-+	if (MLX5_CAP_GEN(dev->mdev, xrc)) {
-+		mlx5_cmd_xrcd_dealloc(dev->mdev, devr->xrcdn1, 0);
-+		mlx5_cmd_xrcd_dealloc(dev->mdev, devr->xrcdn0, 0);
- 	}
--	mlx5_cmd_xrcd_dealloc(dev->mdev, devr->xrcdn1, 0);
--	mlx5_cmd_xrcd_dealloc(dev->mdev, devr->xrcdn0, 0);
- 	/* After p0/c0 init, they are not unset during the device lifetime. */
- 	if (devr->c0) {
- 		ib_destroy_cq(devr->c0);
+ 	err = create_resource_common(dev, qp, MLX5_RES_QP);
+ 	if (err)
 -- 
 2.53.0
 
