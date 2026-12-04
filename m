@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379777;
-	b=ZM73nHoKQzDSprv9bkZdsnF5TizEcSO5BfWP/FobUFwRUrSLS6tLpye6bL5+9il97jSA
-	 ZjLDLu3b14s82BmKCcHfMzoImYBzbP75fBoQVsyJhrDYbwkbRHgj1MY21nPv1avFCGCdr
-	 FWQ0EQ5AA+QRJ2ZOrLHLGTxgxlOZeY2cU2j9YqS6bCW+NpA/jpJKbng5XJm7ey/ehzPji
-	 hqP5GL65VPXD6vxajTftCo3aRZkNHxNwuBKrEBdVgpsU9Cey5c8ozUA5lVB8pV4rQKrxd
-	 80yMf+vuhlGUHTPp7Hy2rwH+Ge5F/SA3un1tTTIE1l/QLhqYcKdTO2sid80MMvTDgXw==
+	t=1796379779;
+	b=FQRqJ/T3mXzlvRkpvHy1gh5abu+Cz8QpkR7e/XT5RjOj4f8NA6VxrhUItEKsHS/ISxBN
+	 p2l15LFhEIuPZaA1DWuaBjGXbsKj69VcMpmh5V7IJktnizT4/sUnCtkG2VBwQGbQZBlIE
+	 bsutxUiqd0otKMjF0OHNRWOtSauQtLRwOGORvTIh7JWVRV33JprYLDvKEFj0GaYcfmDkj
+	 DiA7xIFzcXbfk2/NiGT0uvK9nhCrhzfAR8Azu0HbGyMcZyx114ysFkxYI94GIR4rk1a9G
+	 MtFVsShwz0M1mZ2eAYjngtJ44kCzSth5sncYLbQ8NJOOPcy+NocDB8Ke+w2mTdWV9tQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379777;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379779;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=NZuV8Ck+wDK9ericIXbNWCmPLgn3+kRr1c752y3Z0AE=;
-	b=NMVRTFt8dFgQW/E4ZVocxyC2k/c3RpuOwQuGuXMK6ghPR55K4jsJqf1BFIBqvuaMjAHk
-	 nE7pMd8TP0+RotGE+CW/2EJrQxHtKkm5t7ZX32mMTlYkOl5lYZVioIMfiLejibOaW6grA
-	 xIBuqr6Ihm/sLYz8xput5K4O8GaG/YoS2GabGh748NxHOggujSJyFdl9WbScMAJY0l6kZ
-	 j4mg8VZnRGOe4MBwpsDIWlpsPNS/p3NIvGMx0XRJO9CUTSWCcnHjDxxP+t/6L9ob36gsW
-	 02tsmXnvBPQvSE5BubG0pErPKt+T8LDg+o+bH8eHeOcoxLywWcuA6m/zJI/USWA5xCQ==
+	bh=C4n9df7yEOvOgddOzbVdJnILHrbrGILJkmrZ+qbuFwU=;
+	b=WzDaa8TwWAEn9GWQG1htGppbqDKMWlsJVNAMGyvmpZq1C/UlmCiKWTVmO6yVnpB5jrYo
+	 pR7d010O664ISLWW8HTSTuY4EzZyqdHSBtNnSlZzj6oMJAoqSfRjnCiU8B4wDcI4+i5Hp
+	 O1oiL0jEid30LtsYmDNcrQzWA0XBk5yOdZQVprKXLDV2qwAyZifJBjwHZcWJkAPOb0HU7
+	 Ka7+mh62Exw08OCemUQpSGVl0J5m+GGJH+gFezkvxCXM49jMq6MrR5Daql0tFyZhzTIyZ
+	 OUtGoR6Lwo/lW6w+JaFnu/Y9v9NjKRHzMHayUHZoz/R8sQW9v2A8hOWhPsISFh01WNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=exjsgSJT;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aV96F1xw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A9EB606A322;
-	Fri,  4 Dec 2026 10:22:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3F53606A322;
+	Fri,  4 Dec 2026 10:22:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=exjsgSJT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E953A1F000CE;
-	Fri,  4 Dec 2026 10:22:56 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aV96F1xw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2FA1B1F000C2;
+	Fri,  4 Dec 2026 10:22:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379777;
-	bh=NZuV8Ck+wDK9ericIXbNWCmPLgn3+kRr1c752y3Z0AE=;
+	s=korg; t=1796379779;
+	bh=C4n9df7yEOvOgddOzbVdJnILHrbrGILJkmrZ+qbuFwU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=exjsgSJTB1wTzFKZWdTS8h7dckodw47RuO7yGMAxizgPjegoOUMm/eSBSZbY4sQBr
-	 VybnYDc+XFAcVpRkd+9Ad+Y4NTcZLENzBfZxlxT5MRgH3SdreP+VOfuBYx3qANX0rL
-	 Ka3exzlidn3i4XOYtTOKlqh25bITIbBsEXkmCTo0=
+	b=aV96F1xwZVOrA88zEG+J/Ito6NqQlhsnZ2Rr29NuUAHGxfb30yfKpksUdSiu7+e+F
+	 hVQiPnsWO3KCO4easOD5B6QpRv+fdx40h8Ol/KICLyv9dDdornItf/lnO89Zj1TuyP
+	 p+P8v1GRYz6gECQ1mxU4KRFa9fE4QpLAItX4bGyU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	David Howells <dhowells@redhat.com>,
-	Eric Biggers <ebiggers@kernel.org>,
+	Mohammed EL Kadiri <med08elkadiri@gmail.com>,
 	Jarkko Sakkinen <jarkko@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 056/555] KEYS: Expand key->{datalen,quotalen} to unsigned int
-Date: Fri,  4 Dec 2026 19:01:39 +0900
-Message-ID: <20261204100608.662330110@linuxfoundation.org>
+Subject: [PATCH 6.12 057/555] keys: keyctl_pkey: replace BUG with return -EOPNOTSUPP
+Date: Fri,  4 Dec 2026 19:01:40 +0900
+Message-ID: <20261204100608.752075514@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -69,94 +68,45 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jarkko Sakkinen <jarkko@kernel.org>
+From: Mohammed EL Kadiri <med08elkadiri@gmail.com>
 
-[ Upstream commit 4a65eaf146f0d10ebaa88cfaef9c3b24f93766d9 ]
+[ Upstream commit 1b9524250996b1f2f49833a1b2ae21c34e486f85 ]
 
-In key_alloc() and key_payload_reserve(), key->quotalen and key->datalen
-can receive values larger than USHRT_MAX.
+Replace two BUG() calls in keyctl_pkey_params_get_2() and
+keyctl_pkey_e_d_s() default cases with -EOPNOTSUPP, matching
+the error style already used in these functions.
 
-Example:
-
-  keyctl new_session >/dev/null
-  owner=$(keyctl newring owner @s)
-  keeper=$(keyctl newring keeper @s)
-
-  for ((i=0; i<16384; i++)); do
-      key=$(keyctl add user "k$i" x "$keeper")
-      keyctl link "$key" "$owner"
-  done
-
-  awk -v uid="$(id -u):" '$1 == uid {print $NF}' /proc/key-users
-  keyctl clear "$owner"
-  awk -v uid="$(id -u):" '$1 == uid {print $NF}' /proc/key-users
-
-Because key->datalen wraps around 65535, the quota refunded upon clearing
-is truncated, causing quota bytes to leak in /proc/key-users.
-
-Change the types of key->datalen and key->quotalen from unsigned short to
-unsigned int so that they can carry the full payload length without
-truncation.
-
-Cc: stable@vger.kernel.org
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Reviewed-by: David Howells <dhowells@redhat.com>
-Reviewed-by: Eric Biggers <ebiggers@kernel.org>
-Link: https://lore.kernel.org/r/20261020174325.2229448-2-jarkko@kernel.org
+Signed-off-by: Mohammed EL Kadiri <med08elkadiri@gmail.com>
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
-[ sashal: Replaced the smb_EIO1/smb_EIO2 trace helper calls with plain rc = -EIO in the cifsacl.c hunks, since those helpers are missing here. ]
+Stable-dep-of: bab48a104447 ("KEYS: Protect pkey method checks against type removal")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/smb/client/cifsacl.c | 6 +++---
- include/linux/key.h     | 4 ++--
- 2 files changed, 5 insertions(+), 5 deletions(-)
+ security/keys/keyctl_pkey.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/fs/smb/client/cifsacl.c b/fs/smb/client/cifsacl.c
-index ac2e09eacabc7..eace735190c63 100644
---- a/fs/smb/client/cifsacl.c
-+++ b/fs/smb/client/cifsacl.c
-@@ -319,7 +319,7 @@ id_to_sid(unsigned int cid, uint sidtype, struct smb_sid *ssid)
- 		goto out_revert_creds;
- 	} else if (sidkey->datalen < CIFS_SID_BASE_SIZE) {
- 		rc = -EIO;
--		cifs_dbg(FYI, "%s: Downcall contained malformed key (datalen=%hu)\n",
-+		cifs_dbg(FYI, "%s: Downcall contained malformed key (datalen=%u)\n",
- 			 __func__, sidkey->datalen);
- 		goto invalidate_key;
+diff --git a/security/keys/keyctl_pkey.c b/security/keys/keyctl_pkey.c
+index ba150ee2d4a37..15b6bf6399b59 100644
+--- a/security/keys/keyctl_pkey.c
++++ b/security/keys/keyctl_pkey.c
+@@ -163,7 +163,7 @@ static int keyctl_pkey_params_get_2(const struct keyctl_pkey_params __user *_par
+ 		params->out_len = info.max_sig_size;
+ 		break;
+ 	default:
+-		BUG();
++		return -EOPNOTSUPP;
  	}
-@@ -336,7 +336,7 @@ id_to_sid(unsigned int cid, uint sidtype, struct smb_sid *ssid)
- 	ksid_size = CIFS_SID_BASE_SIZE + (ksid->num_subauth * sizeof(__le32));
- 	if (ksid_size > sidkey->datalen) {
- 		rc = -EIO;
--		cifs_dbg(FYI, "%s: Downcall contained malformed key (datalen=%hu, ksid_size=%u)\n",
-+		cifs_dbg(FYI, "%s: Downcall contained malformed key (datalen=%u, ksid_size=%u)\n",
- 			 __func__, sidkey->datalen, ksid_size);
- 		goto invalidate_key;
+ 
+ 	params->in_len  = uparams.in_len;
+@@ -245,7 +245,8 @@ long keyctl_pkey_e_d_s(int op,
+ 		params.op = kernel_pkey_sign;
+ 		break;
+ 	default:
+-		BUG();
++		ret = -EOPNOTSUPP;
++		goto error_params;
  	}
-@@ -431,7 +431,7 @@ sid_to_id(struct cifs_sb_info *cifs_sb, struct smb_sid *psid,
- 	 */
- 	BUILD_BUG_ON(sizeof(uid_t) != sizeof(gid_t));
- 	if (sidkey->datalen != sizeof(uid_t)) {
--		cifs_dbg(FYI, "%s: Downcall contained malformed key (datalen=%hu)\n",
-+		cifs_dbg(FYI, "%s: Downcall contained malformed key (datalen=%u)\n",
- 			 __func__, sidkey->datalen);
- 		key_invalidate(sidkey);
- 		goto out_key_put;
-diff --git a/include/linux/key.h b/include/linux/key.h
-index 9b4d3e7e71025..eebc3fe9c5b9b 100644
---- a/include/linux/key.h
-+++ b/include/linux/key.h
-@@ -219,8 +219,8 @@ struct key {
- 	kuid_t			uid;
- 	kgid_t			gid;
- 	key_perm_t		perm;		/* access permissions */
--	unsigned short		quotalen;	/* length added to quota */
--	unsigned short		datalen;	/* payload data length
-+	unsigned int		quotalen;	/* length added to quota */
-+	unsigned int		datalen;	/* payload data length
- 						 * - may not match RCU dereferenced payload
- 						 * - payload should contain own length
- 						 */
+ 
+ 	in = memdup_user(_in, params.in_len);
 -- 
 2.53.0
 
