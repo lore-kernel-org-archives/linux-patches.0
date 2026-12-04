@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382175;
-	b=g7Lnhcpg1VhtrbtQdEdGlJ8dAzgfuvDP0L0NzicENPU8drv3hkUhZCQ6MXtj6x/g2RSC
-	 AB6tAVmkbpKPEcNKrA6YUkC1DRkNNtcz2loUtUknaaUwAmCbcm6gktUgbnAJXYPOjzAKx
-	 78Klm5uTgTX/w/vCuC/5N+52/ENajHrSoApgKB5YJdmLtbftygIc14N9+vVtL7y3S0BTR
-	 bReO+nq7cE+BisAADNxPxxdhbbLnGAjlL6D2Q4PnHYVmcd9GJJ03ib/gX5HfIbW/Nz6Fi
-	 Zo2/O0rIz3ocQTR2JRvlxnp0NrgiCDRjpJ3T9w8QyN/Qk4D8MsjDthrZAMms9TGvFOA==
+	t=1796382177;
+	b=oviq1rZu8aBVvme8vwjBW7NqO+g3HIjpFiR+4aW6qjVzOkDfdB5cskFtzFBDG14pRtVL
+	 iRNozx0qs4Nh5YptBphOMdCXadkLTv4/VuTJdm5L1BYkUvYUqX0P7pjuDYUcsDX4/5NaY
+	 tnZf3d9YJDdtBhBMJIkKbg/AM8rTZnSciYqjGv3QUorAENcYW3EY0mfetQ7zjG8Bp9H7o
+	 HD693LKGTi3cOduJIwNIIfxwqHSw8AyXVMdmywsaQI+NDzo7SzTydxVmDEdqfYbrbqllX
+	 eF7Bw9S4wToDromBxN89+qRi1S2lgBXmKQ3uEvnk7pSv+WxpCB+jPZXEanR4WZXLRkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382175;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382177;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=lkav/DVZeqomlMt5kXNrxaMH+PSSl6CQOIJf6LYne0c=;
-	b=2oobT3i5ebg1R6oq5UgncsGeMjQNTACZZ7SXcHLwo4gmRU41hasGwQ/73UpwozC5Rylc
-	 azEQ8NXEt02BqJYWuO+JPQIsNdBWeB1AJr7knyKe90KE14JWus48lYkVirp2DptBWgUA0
-	 8tJdPqzz4l7M9eICiDlqshW9/0PAzGDaNG2sAkgojE9IYBoiXrq0Ul9snU9dnbw7C5fOw
-	 zFzxkN5a3sJO0w6joc72xgpCl02bQzNSDHS+3X8WQL4L8o6ugYlsRDXh43l9IQKaHi8dA
-	 5ENG/Bb94mPUBlmH81eM7DzLSUw+ui5tmMeO07xfoc1lz+s33iYaXQOiPOQDbuR7iDQ==
+	bh=b/otssvM1xt2dtOQGPM8/gdRGJSNuuWu/EfE+VfhAt0=;
+	b=hMq8HHF/ShqzFfl/alKkH1qjd1VEiUkfuto9xFFTU21y494LGKaDWvmNaBFY8mGtit/f
+	 4I7uhyFUyEXSRQyGeBdVMAeLfUMUqXvXVnRi6j+KwEYsAXVLGOyt1xzZaakKJ/xB/9eTR
+	 70wgbJ02l/E/VME69TIgrnKs1xsdGvDLEgPY5MS3snLe+ObRkpUSDW4OAFdtprdat+x3t
+	 iY8KhEtwDf0Lb8WlhI24uJ0b5ubHj4QOsQ5SGNPiFF/BXK85LeshS0WE5w4R7YibjpRq3
+	 AHOyuaNnRlGw05om4ovFip5oZ4o8Gi0dL7snn7G3L1GwNO2Z4CbOyZc8YCf4GyCv6Uw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sFCU2SUp;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FZEbQT+b;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BA59606A322;
-	Fri,  4 Dec 2026 11:02:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCB31606A322;
+	Fri,  4 Dec 2026 11:02:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sFCU2SUp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 003F31F000C2;
-	Fri,  4 Dec 2026 11:02:54 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FZEbQT+b
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 393631F000C2;
+	Fri,  4 Dec 2026 11:02:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382175;
-	bh=lkav/DVZeqomlMt5kXNrxaMH+PSSl6CQOIJf6LYne0c=;
+	s=korg; t=1796382177;
+	bh=b/otssvM1xt2dtOQGPM8/gdRGJSNuuWu/EfE+VfhAt0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=sFCU2SUp7P7pBrb6GbxLQ6Ro2J+pXEYHf0wIvU/uD6RPQQmHcfA+HkWVXnB4098/k
-	 1pTtmVABr2NqJ5ISJ6Z0yQph9iOayJthp4pKou/2Xv8kXTRJh9tl+2ZaNIIXUkDVQP
-	 SjwjmRkMNq5YYlIQmqxXDeQswirC//zsSq5Vyk8w=
+	b=FZEbQT+bmJ9uETvv0LN/r52KsDYaZNzyV2+P5yZ6KBLuV2MBNBLmmZCeartBSFHAB
+	 Wpb58UdQvye9Bc3ijMJxvnjU2iS/yV9ETZgSTwusOAEYLtyUz3l7pudfmqwAp6vDwp
+	 kwOkOyiQ623E138fZKGWI6ms7mEYm5LYbkBZ4Ud8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Mika Kahola <mika.kahola@intel.com>,
 	Imre Deak <imre.deak@intel.com>,
 	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
-Subject: [PATCH 6.18 341/703] drm/i915/pps: Reset PPS state after TypeC port init on resume
-Date: Fri,  4 Dec 2026 19:04:00 +0900
-Message-ID: <20261204100636.858408410@linuxfoundation.org>
+Subject: [PATCH 6.18 342/703] drm/i915/ptl+: Add TypeC HPD pin selection for port B
+Date: Fri,  4 Dec 2026 19:04:01 +0900
+Message-ID: <20261204100636.884568133@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -70,42 +70,37 @@ Content-Transfer-Encoding: 8bit
 
 From: Imre Deak <imre.deak@intel.com>
 
-commit af8b4d4817678a255ee310dbca983193cc09a075 upstream.
+commit 899f7dc007391b8e3fd514b30645cdb263970db3 upstream.
 
-Resetting the PPS state involves acquiring an AUX power domain
-reference. On TypeC ports, the AUX power domain depends on the TypeC
-mode of the port using the PPS.
+Handle the TypeC PHY on port B case while mapping the port to an HPD
+pin. This prepares for an upcoming change that will set port B's PHY
+type to TypeC on PTL+ platforms with an eDP panel connected to a TypeC
+PHY.
 
-An upcoming change will set the port/PHY type to TypeC for eDP ports on
-PTL+ platforms with an eDP DDI mapped to a TypeC PHY. Prepare for this by
-resetting the PPS state on resume only after initializing the port's
-TypeC mode.
+Keep the existing port >= PORT_TC1 case and its HPD pin mapping for
+DG2, where PORT_TC1 has a non-TypeC PHY.
 
 CC: stable@vger.kernel.org # 6.14+
 Reviewed-by: Mika Kahola <mika.kahola@intel.com>
 Signed-off-by: Imre Deak <imre.deak@intel.com>
-Link: https://patch.msgid.link/20261029113017.618286-4-imre.deak@intel.com
-(cherry picked from commit 43eb42b332fe48ab8649bd5e4e0ef351473d8a4a)
+Link: https://patch.msgid.link/20261029113017.618286-5-imre.deak@intel.com
+(cherry picked from commit 0f35ced2b44db21527cdb80065e80693fb0ab563)
 Signed-off-by: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/i915/display/intel_ddi.c |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/i915/display/intel_ddi.c |    2 ++
+ 1 file changed, 2 insertions(+)
 
 --- a/drivers/gpu/drm/i915/display/intel_ddi.c
 +++ b/drivers/gpu/drm/i915/display/intel_ddi.c
-@@ -4611,10 +4611,10 @@ static void intel_ddi_encoder_reset(stru
- 	intel_dp->reset_link_params = true;
- 	intel_dp_invalidate_source_oui(intel_dp);
- 
--	intel_pps_encoder_reset(intel_dp);
--
- 	if (intel_encoder_is_tc(&dig_port->base))
- 		intel_tc_port_init_mode(dig_port);
-+
-+	intel_pps_encoder_reset(intel_dp);
+@@ -4918,6 +4918,8 @@ static enum hpd_pin xelpd_hpd_pin(struct
+ 		return HPD_PORT_D + port - PORT_D_XELPD;
+ 	else if (port >= PORT_TC1)
+ 		return HPD_PORT_TC1 + port - PORT_TC1;
++	else if (intel_phy_is_tc(display, intel_port_to_phy(display, port)))
++		return HPD_PORT_TC1 + intel_port_to_tc(display, port) - TC_PORT_1;
+ 	else
+ 		return HPD_PORT_A + port - PORT_A;
  }
- 
- static int intel_ddi_encoder_late_register(struct drm_encoder *_encoder)
 
 
