@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384725;
-	b=VGdcPTvWFM4noJD4pQuBJVuQSlCjWShcrlU2ddfdsSP5MDDqryxZuMM4hHS7gawwxgzv
-	 bB66F+vqCKmBfvsvuFYCutA0N9meU+oWzgU8sN12ufKr4ybxnQRwVAL4Az0cRJ2nIIaBB
-	 p+CPod1vSOMMJzkyx7FXYYUSD2KUXRFJPK1nKKX4eat1ECr2szaSAt6i9Bpn+ckmDytL/
-	 rF/VMr4DGMqsr1i5ipNxpSoMWQ1lARTGnqiprTvcY3GlbJiPd9c+AExMdzQK/PqDSTZdt
-	 iJy8O8ILBf3C6r/w2qocV6ZIpaKiz9pWR5p6LN2HWrYpLpaDyhOEYGWyrV2ATocXyow==
+	t=1796384728;
+	b=SgRZg3eqYJj/7qJpBbueAhR/UDzHguHPycOl6VKaMkDlWifwyTDE+8JtXdpx4C4zqb8M
+	 GFX+imRMs4DLjGfPX/hq/C4M0K21h42umF1TQZhheuY5P40qjGIEnrCczTnb39GiG8YMF
+	 mhTdaT61TZcipw+rvfSvhcRXQg5C87Cb/zc/F53n7dmtXtIx5yCh2oW7Eu6u3nrS+Vfit
+	 YVtqKLS8NUS00cLZvoha0+tQk2FIwWvg1aA3FwDCQ3/+Rty7x5zpADOUDMIrcvVS+zveQ
+	 A5WLsdobOE5uqPuYhet/+Q7/wxKY4ul783xQ6AQDbcF8lTejwxB2I+axUsVPufLYIfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384725;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384728;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=UO8jeAHSxvWszFRZYlp90Dq7ufAVxiyDAKX8usuTDRA=;
-	b=2488teHKQkFeAIqdXFpcVLCBkHVOINyDP+e7GzM8tstrGksYrVKu+yUuOfAcy7M/SqkD
-	 ted7cP2+5h+CCcYkJyI7SAkwj/hC6a8/JCL0fzoGORznqqYbwFe1HSkJBxzGO8KRHGuJV
-	 Qx9tswxIfdW0ST8fRz5VucPepyNFonWFNuo2W6gr4mjRwG385yGRxvoBWG5sNMeiNiDUL
-	 8jgVuHp0Mz0JVXQey7G556APuH28Ffysx624BR1rd//4itQk2BkuxWbcrvWdgBAYq4pJw
-	 088dmAu8cJaR+DpoJUJS4NmFN666ulf/VLRl50u/FI3+5bJwfDNNRA3psSTltVWjINw==
+	bh=vbz+XpQFJLe9x5+JVpky4tro8lxJ6qQFSNbnSRBrScI=;
+	b=rjFzZJmjpJh/pItScvfuP0SszAWoDo7xB83Ne9tyurtm3kNVyamtgRxQ23tE/h/AxKAI
+	 +qrcep3xN0wHcIjNNSwJZNLT1r19mYXA36hxaKCgGBELC7MxybYLCLnfmTzfuCJ04cWRT
+	 yhpjdmasAMlezrW25pfz2Ft3ZaimUqzEDkbzmVzN4GQ+6Q7TD1mms77EPDX8pacxoVOIT
+	 UZQcpyEKRZ7GxlXWIitO4m/5po/YmLuvCMAwZAS+Y2Y13RwfnLy7LUeAogx/DKyZq2aD6
+	 3PlN+tX7JRmhCE8z24Eid3qmMS+/zQarMG751gt+O61hcF+v3+GRIC/Csrv6Wvwz3Pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=a9sL2l2b;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=P1ufVBzZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF89E606A32C;
-	Fri,  4 Dec 2026 11:45:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15534606A322;
+	Fri,  4 Dec 2026 11:45:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=a9sL2l2b
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A0A01F00897;
-	Fri,  4 Dec 2026 11:45:25 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=P1ufVBzZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 82E7D1F000C2;
+	Fri,  4 Dec 2026 11:45:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384725;
-	bh=UO8jeAHSxvWszFRZYlp90Dq7ufAVxiyDAKX8usuTDRA=;
+	s=korg; t=1796384727;
+	bh=vbz+XpQFJLe9x5+JVpky4tro8lxJ6qQFSNbnSRBrScI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=a9sL2l2bZ8z+xW6xvtixGFKGxxWNvyd5XxtCn3ytRm38RZocK6Ag1G5O6b3R0ZsiY
-	 q5laDootcwdPY8GLyv9JbruZtcx7gxU8gK3jylmCaybBk6JGLPFUqnjQXJm5kOASPA
-	 yF2FGs79p7uZJ7JxWb+xi8jWH4Yf7YRAZTn68LJA=
+	b=P1ufVBzZj3xaRjctPYo8AGw5zWD8zXLljrPsbwAjE8m/E9DEBKeAv4H/4atOs6CNN
+	 IvQhcwuORPHU2hvFGX+QhQwr3tDQhBb8Q+hQnxHyD68jZDhwUBiaHwpiYr7Q73I6zI
+	 YeMcWffn/aeZG5qX9yXJ3PdqSontlwcWJvZSGi1c=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Manuel Ebner <manuelebnerli@mailbox.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Guixiong Wei <weiguixiong@bytedance.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0266/1167] docs, kprobes: Fix bracket
-Date: Fri,  4 Dec 2026 18:54:53 +0900
-Message-ID: <20261204100708.989279886@linuxfoundation.org>
+Subject: [PATCH 6.6 0267/1167] KEYS: do not let an unmatched key decide the search result
+Date: Fri,  4 Dec 2026 18:54:54 +0900
+Message-ID: <20261204100709.015044360@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,36 +68,77 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Manuel Ebner <manuelebnerli@mailbox.org>
+From: Guixiong Wei <weiguixiong@bytedance.com>
 
-[ Upstream commit b91a5c16996d089cd07ceaf33b5a621cb94c2c2f ]
+[ Upstream commit 143fe160178c73e43575bff4890d23f84e37146d ]
 
-Remove needless ')'
+With the dns_resolver key type available, put a key named "foo" in a
+fresh session keyring, revoke it, and search for "bar":
 
-Link: https://lore.kernel.org/all/20261112085511.690900-2-manuelebnerli@mailbox.org/
+  keyctl new_session >/dev/null
+  A=$(printf '127.0.0.1\0' | keyctl padd dns_resolver foo @s)
+  keyctl revoke "$A"
+  keyctl search @s dns_resolver bar
 
-Fixes: a1dac767622c ("kprobes.txt: standardize document format")
-Signed-off-by: Manuel Ebner <manuelebnerli@mailbox.org>
-Acked-by: Randy Dunlap <rdunlap@infradead.org>
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Results:
+
+  keyctl_search: Key has been revoked
+
+The search returns -EKEYREVOKED even though there is no key named "bar".
+It should return -ENOKEY.
+
+A dns_resolver search walks the keys in the keyring and uses
+dns_resolver_cmp() to compare their descriptions with the requested
+name. When keyring_search_iterator() sees the revoked "foo" key, it
+records -EKEYREVOKED in ctx->result and skips the key before comparing
+its description. The search continues, but without a match it returns
+the error recorded for "foo".
+
+Call the match callback before checking for invalidated, revoked or
+expired keys. A nonmatching key then leaves ctx->result alone.
+
+Fixes: b2a4df200d57 ("KEYS: Expand the capacity of a keyring")
+Reported-by: Jarkko Sakkinen <jarkko@kernel.org>
+Closes: https://lore.kernel.org/lkml/avDG8G-Jl1YsmfCs@kernel.org/
+Signed-off-by: Guixiong Wei <weiguixiong@bytedance.com>
+Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
+Link: https://lore.kernel.org/r/20261109032931.80406-2-weiguixiong@bytedance.com
+Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- Documentation/trace/kprobes.rst | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ security/keys/keyring.c | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/Documentation/trace/kprobes.rst b/Documentation/trace/kprobes.rst
-index fc7ce76eab655..7f61c2dc56913 100644
---- a/Documentation/trace/kprobes.rst
-+++ b/Documentation/trace/kprobes.rst
-@@ -31,7 +31,7 @@ can trap at almost any kernel code address [1]_, specifying a handler
- routine to be invoked when the breakpoint is hit.
+diff --git a/security/keys/keyring.c b/security/keys/keyring.c
+index 74ed1372d22cf..c339b4073ea02 100644
+--- a/security/keys/keyring.c
++++ b/security/keys/keyring.c
+@@ -598,6 +598,12 @@ static int keyring_search_iterator(const void *object, void *iterator_data)
+ 		return 0;
+ 	}
  
- .. [1] some parts of the kernel code can not be trapped, see
--       :ref:`kprobes_blacklist`)
-+       :ref:`kprobes_blacklist`
++	/* A key the caller did not ask for must not decide the result. */
++	if (!ctx->match_data.cmp(key, &ctx->match_data)) {
++		kleave(" = 0 [!match]");
++		return 0;
++	}
++
+ 	/* skip invalidated, revoked and expired keys */
+ 	if (ctx->flags & KEYRING_SEARCH_DO_STATE_CHECK) {
+ 		time64_t expiry = READ_ONCE(key->expiry);
+@@ -617,12 +623,6 @@ static int keyring_search_iterator(const void *object, void *iterator_data)
+ 		}
+ 	}
  
- There are currently two types of probes: kprobes, and kretprobes
- (also called return probes).  A kprobe can be inserted on virtually
+-	/* keys that don't match */
+-	if (!ctx->match_data.cmp(key, &ctx->match_data)) {
+-		kleave(" = 0 [!match]");
+-		return 0;
+-	}
+-
+ 	/* key must have search permissions */
+ 	if (!(ctx->flags & KEYRING_SEARCH_NO_CHECK_PERM) &&
+ 	    key_task_permission(make_key_ref(key, ctx->possessed),
 -- 
 2.53.0
 
