@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385381;
-	b=VR2eyvb77HkgUyvyH2XYGazurGOu18gokjI7NZ/c1psJ85WoKz3ftOzjW1VurH1b/suR
-	 FsCc4SJEw7QBoRYxl1nPoYG9ZenuRzr08jiXUGM/A3LnN149V2PylE5diDOPtE1vmnAA8
-	 TI51e73UiRmR3OkpjWeaXXc2cw75Zt4YYK3JtMjkOIsi61uNPZTmkkuAoxOMPGvOdLhCl
-	 KIduBtXqqCjoSo2k2d8ScrbKqpaWLjmAT+jfe7tbDuaHUzMF3BlmrboXwde0n7uAJDofp
-	 UHLGknOd4I17HvE2jK2kdu15QCEeFoG72H145cWGWtONxWWZVrQDYPy7ezlTcrBtrWg==
+	t=1796385384;
+	b=jDv8IuMjXEGLkuobsewWvGA6QaEXoPsGcFNIvpePoNA6e2hMJ58XU6P/IbKmYCo7ppNa
+	 YMjNJ1G8RvEU3w3Y0lnBedxHa5q809/jUfA9L+bQHzQyUb/WKzPgO3F/K3Y/Q0u3kzuKh
+	 Zo2/kLD0G9LAuZ0Jv3H1QIsMUf62KFa+82xzX00AhTf4L6QHUQYoge7pS3YqCP3H28rQO
+	 O6WAelYYMl67R6knbqhSWb4itE2CACavfqYzZOkZHe6g1Ni2zNxhV93UyS38Aml+ATo56
+	 fNov1KqM8+nsW58nPV1FZ6TqXUJmME/uyKLjcYUUBLRSSG53u5Kb6FgeQ0Im72PAfrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385381;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385384;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=kTkq80P4yr8btV9xZKPAvL/BWTUkMXmdIxQ2ccUfMpQ=;
-	b=Kk+hZSoHX6BmuE3u/2YXYsLMddpC4SVWX1avljqSry/tYKh+ZSeiH3nfaZZt8DgP0nU0
-	 MD6wFClx5JdsGPewbxAGy4er1Ql7Pa27VRo24Fawv20fra2iKHL6dBq33Sze49Mx68Hh4
-	 z5ULPe9fsSIYFhdGQOTnyXGDtWNIk9b+bQZeh9KuBpW4X9KVXh/XeNdVo/YWcXWgcVkoT
-	 S3+JsBbRHRECZZu28r7c8vpujH8VR2It1lKyHIYWOtBEKl1Duf0c+NgNlMrqBnLHkYkNA
-	 BeQmJIEcphvAXNjYnG8cfKM+bJ7pVFKP3JF6I40/oPUSmm8QpnMITHoZ7xObENJVAWQ==
+	bh=L09Kp9JVOg+zng/N4JSoUUG+oPJ3oAqvs8bW7jWJOvI=;
+	b=X6vAuGwjqQj5sDsRwyj0yWI37Z/n4Y16iDfZBKq5ihHA/X8CZWTsOaP2LREaXSpp9K7/
+	 s7FWL0eSZ4mygADYfOv7Tz+J5QfG+YJu/8NHuGFMhtEr5tUWqGN1iXD8yp9mwCkcdr7pl
+	 y5b/AnDchDfxYsQt5w6ryXAOpiV+guKNsT4VOSOg3c7JH8fAutdeTz1Ok0Erc/qrhfCA7
+	 ynRTQ3RT9HLWlvQPuQSF2rrsUEyxbhmOIGNXdbBKM5k/U4eiP97TBoS/TRVtnp7jSkN96
+	 j2pkcKeIhEZCTr9+OLs4ItfI1BsO0EGRRgx8r7gxeLByULnz7NSWIBMzpbu+ujzCXAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Adkeoobc;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Y6+GGEKO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CC16606A322;
-	Fri,  4 Dec 2026 11:56:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E255B606A322;
+	Fri,  4 Dec 2026 11:56:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Adkeoobc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60FA31F00897;
-	Fri,  4 Dec 2026 11:56:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Y6+GGEKO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 416601F000C2;
+	Fri,  4 Dec 2026 11:56:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385380;
-	bh=kTkq80P4yr8btV9xZKPAvL/BWTUkMXmdIxQ2ccUfMpQ=;
+	s=korg; t=1796385383;
+	bh=L09Kp9JVOg+zng/N4JSoUUG+oPJ3oAqvs8bW7jWJOvI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AdkeoobcR6VzMvuc1kJZtAaBHYgll6EzWx1547nsxoDUvk4zsHWRDo7RASdoFCjE+
-	 lZB4GuyOqIJOd0ZdZZipI84wPxdyFTumWZYEI3HOLRDBtxSX7DPWa4Q5Vt62agkXqv
-	 bs6KpliXHvZSwidnmcwtNzNNsCzfONmASZTR4FJc=
+	b=Y6+GGEKOVG4UuOCRWLFGtLdY32rtm9kSn3I2YqQ2YabNu+5WYRUPkR7UMP6wyv+Tc
+	 bjR8VivXmoMrkdtfueq5LIvBbM0GgjSiA1OdnC/fsND00aAy9XfwmFZzOMfPgO75Cv
+	 e569HvfNFExS5n/XZNDD9aNYvY03v3G5ETlS9gfU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Phat Dinh <phatdt1116@gmail.com>,
-	"Peter Zijlstra (Intel)" <peterz@infradead.org>
-Subject: [PATCH 6.6 0532/1167] perf/core: Do not resurrect cpuctx->cgrp after last cgroup event exit
-Date: Fri,  4 Dec 2026 18:59:19 +0900
-Message-ID: <20261204100715.911563773@linuxfoundation.org>
+	Brian Norris <briannorris@chromium.org>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Alan Stern <stern@rowland.harvard.edu>
+Subject: [PATCH 6.6 0533/1167] PM: runtime: Update last_busy in rpm_resume() for active devices
+Date: Fri,  4 Dec 2026 18:59:20 +0900
+Message-ID: <20261204100715.936310236@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -67,104 +68,56 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Phat Dinh <phatdt1116@gmail.com>
+From: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 
-commit 59f1398140869432c7171b9a2a279ca315467c4e upstream.
+commit 55b2b8af704f845e01fa2f31ee259b07641ce3a9 upstream.
 
-perf_cgroup_switch() relies on:
+Setting an autosuspend delay for a device can be expected to cause a
+runtime suspend of the device after calling, say, pm_runtime_put() to
+be deferred, so the time between the last successful attempt to resume
+the device and its subsequent suspend is at least equal to the
+autosuspend delay.
 
-    /*
-     * cpuctx->cgrp is set when the first cgroup event enabled,
-     * and is cleared when the last cgroup event disabled.
-     */
+However, that expectation is only met after the device has been actually
+resumed in rpm_resume() by invoking its runtime resume callback.  If the
+runtime PM status of the device is already "active" when rpm_resume()
+runs for it, the device's last_busy timestamp is not updated which may
+allow a subsequent pm_runtime_put() invocation (or similar) to suspend
+it right away.
 
-It computes the next task's cgroup, schedules out the CPU context and
-then assigns cpuctx->cgrp unconditionally:
+This is arguably inconsistent and confusing, so make rpm_resume() also
+update the device's last_busy timestamp when it finds that the device is
+already "active" and it is about to return 1 early.
 
-    ctx_sched_out(&cpuctx->ctx, NULL, EVENT_ALL|EVENT_CGROUP);
-    /*
-     * must not be done before ctxswout due
-     * to update_cgrp_time_from_cpuctx() in
-     * ctx_sched_out()
-     */
-    cpuctx->cgrp = cgrp;
-
-However, ctx_sched_out() can disable events itself. If a cgroup event
-has a pending disable from perf_event_disable_inatomic() (e.g. its
-PERF_EVENT_IOC_REFRESH limit ran out) that the irq_work has not
-handled yet, event_sched_out() consumes it inline:
-
-    if (event->pending_disable) {
-        event->pending_disable = 0;
-        perf_cgroup_event_disable(event, ctx);
-        state = PERF_EVENT_STATE_OFF;
-    }
-
-If that was the last cgroup event, perf_cgroup_event_disable() clears
-cpuctx->cgrp:
-
-    if (--ctx->nr_cgroups)
-        return;
-
-    cpuctx->cgrp = NULL;
-
-and perf_cgroup_switch() then sets it again. cpuctx->cgrp is left
-non-NULL with ctx.nr_cgroups == 0, so the NULL check in
-perf_cgroup_switch() no longer catches it and the next switch trips:
-
-    WARN_ON_ONCE(cpuctx->ctx.nr_cgroups == 0);
-
-cpuctx->cgrp does not hold a reference on the cgroup. Once that cgroup
-is removed, the next ctx_sched_in() dereferences the stale pointer:
-
-  BUG: KASAN: slab-use-after-free in ctx_sched_in+0xb1f/0xfa0
-  Read of size 8 at addr ffff8881008972d0 by task swapper/3/0
-
-  Tainted: [W]=WARN
-  Call Trace:
-   <IRQ>
-   ctx_sched_in+0xb1f/0xfa0
-   perf_event_sched_in+0x1a/0x70
-   ctx_resched+0x32b/0xac0
-   __perf_install_in_context+0x475/0xab0
-   remote_function+0x105/0x200
-   __flush_smp_call_function_queue+0x179/0x8d0
-   __sysvec_call_function_single+0x1b/0x1c0
-   sysvec_call_function_single+0x66/0x80
-   </IRQ>
-   <TASK>
-   asm_sysvec_call_function_single+0x1a/0x20
-
-Only assign cpuctx->cgrp when cgroup events remain after the context
-has been scheduled out, so that it stays NULL as the invariant
-requires.
-
-Fixes: e19cd0b6fa59 ("perf/core: Always set cpuctx cgrp when enable cgroup event")
-Signed-off-by: Phat Dinh <phatdt1116@gmail.com>
-Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/20261106101642.494674-1-phatdt1116@gmail.com
+Fixes: 56f487c78015 ("PM / Runtime: Update last_busy in rpm_resume")
+Link: https://lore.kernel.org/linux-pm/CAJZ5v0jTX1FgeS9FCV=+V4uacSgLQBVsSPnU27ybgUGg57GUOA@mail.gmail.com/
+Reported-by: Brian Norris <briannorris@chromium.org>
+Cc: All applicable <stable@vger.kernel.org>
+Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Acked-by: Alan Stern <stern@rowland.harvard.edu>
+Reviewed-by: Brian Norris <briannorris@chromium.org>
+Tested-by: Brian Norris <briannorris@chromium.org>
+Link: https://patch.msgid.link/13032301.O9o76ZdvQC@rafael.j.wysocki
+Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/events/core.c |    7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ drivers/base/power/runtime.c |    6 ++++++
+ 1 file changed, 6 insertions(+)
 
---- a/kernel/events/core.c
-+++ b/kernel/events/core.c
-@@ -893,8 +893,13 @@ static void perf_cgroup_switch(struct ta
- 	 * must not be done before ctxswout due
- 	 * to update_cgrp_time_from_cpuctx() in
- 	 * ctx_sched_out()
-+	 *
-+	 * ctx_sched_out() can consume a pending disable and drop the last cgroup
-+	 * event, which clear the cpuctx->cgrp. Cgroup tracking follow active cgroup
-+	 * event, so do not resurrect it
- 	 */
--	cpuctx->cgrp = cgrp;
-+	if (cpuctx->ctx.nr_cgroups)
-+		cpuctx->cgrp = cgrp;
- 	/*
- 	 * set cgrp before ctxsw in to allow
- 	 * perf_cgroup_set_timestamp() in ctx_sched_in()
+--- a/drivers/base/power/runtime.c
++++ b/drivers/base/power/runtime.c
+@@ -795,6 +795,12 @@ static int rpm_resume(struct device *dev
+ 		pm_runtime_deactivate_timer(dev);
+ 
+ 	if (dev->power.runtime_status == RPM_ACTIVE) {
++		/*
++		 * The attempt to resume the device means that it is needed for
++		 * something, so update its last_busy timestamp as in the case
++		 * in which it actually resumes below.
++		 */
++		pm_runtime_mark_last_busy(dev);
+ 		retval = 1;
+ 		goto out;
+ 	}
 
 
