@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384778;
-	b=dB/C6lOBb1m1Thm/sO9gDCejQpjTNEIhOaGuAsO5EfP0JlgpYeFw4Vv84UDI1tAQf8iy
-	 VWTbe4JQm5OyafcTaMr1hx8GJib2BsPLSXSOGDmuPx5waqe8i5qyWPD8n1OkvxCXC51JM
-	 wI9/l/M8EhGYKodQuTAWn9dRe12dBVGwvMPJl9cpeP/W4lV1lH73cu3w4tVLXEdY8+OcE
-	 VYJiKyGCgqqSscZa9EKpHeTxZNtA0ZabVbfD81XgHZ309h8TpZD9UzQp2+vjBqjI4rVEY
-	 2nFLMoBQPS3ddv3GpmSal0+JW/BcTICO+ekasG9d0SkJrnQIo4D1KTxtK/CreDoJP7A==
+	t=1796384781;
+	b=iP6OSlfwRtmuzEC3ty/n0NpPc067DUHfX6lZPrYbHUYDH7It3gKycSNuSsgRdCcjmqoG
+	 Ghg7oSH3b2Q5Cq/6y8TymiC/P0+0sAgbYpkfGzKKS4AAr6upJreqHtlxYRj6kN83yedgl
+	 UN9Za2rip9fAnvRhre1ryR2nc8J4VbRQSsqyrReE+wb8jVgMOAx8bufzUHztRDyCPJp2a
+	 DoEopxIbFbJNUI8vwSU1663SPEhfFHfiA/WAVnWqCz6XLojhK5W19Fi9omYOKb0b5Ms8W
+	 VWtCY5RYmwEpbUbzkP1D6OXsq5cfARSI3ZmAmmsrYMPC/YtMpKCUyqXHsVRC55LKYzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384778;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384781;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ecpZ1RlQbIw0/3I0vSOmTzKMlU0ylPKXXkyMZQGW+SE=;
-	b=VI3/At43EBw3J4Yqlce/eqWPX3QtHR3+IIbi3hdikijD+Pq07X5uMYLyEIy9I1v+3nkj
-	 IWWTHqg2Hr4IB97+NSkrVuLF0WuD73NE+9jx4Gwvc/tr2vvz0Iakij340+WXcymdxxCex
-	 NB8bDhzEHJ6tizLYS4jn4sfn6D62EkOKSlN0AIC8M/5PQSEIo/ZHQ+3RLgnoTzlYX+o9l
-	 HzvXGLhHr98YeTZpkSHJIk4r6thQjDTaQ4lNCtZgrzv34wdjFO+04ghMMlIxaAq7eYBbD
-	 0aNHaGV2yc3OVfUgXcnWR8laHGzytr2MumMMbddp7Lfp5Tu1glKMWRdP+3fO6ZQvLug==
+	bh=OsxtaqJcuO5CBov1EpTGgHlrgW8toJ/GoqL93c+QrOo=;
+	b=mITxAEO9btKzYZFRYgWFtcO8RvVq3adGSyAUiXARWWzhmWRntU5HRNRIkgBf4Rq0lAwC
+	 7Mb//W+gNTV+ZfxJAsVO7xbEGtntHn3T0heHuZM9ZyYoKlFZRXjaIcDgYttCnZi6Yuh4r
+	 Jh6f/XL2BZ/24X2VlTyNjTlIJ7MU1NJPoHWTvI1Gu1HDz/q5GqCCvEaoCPqRxjiHLcWWv
+	 ccPOLvPWLu7R1BV3JKhzYIJd7pC9RsKv4ldj3yWlYgF2RncnaD6hZOlrw10xvkDGBPlxT
+	 bsMkUqJbl9VX0Wrq2WxdiypPpZd4HfJmRg6uhHIccu0NG7hm2s0I8sI4OfKKVRQkL/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0v+Zl6tn;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="hf838/Gu";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C28A3606A32F;
-	Fri,  4 Dec 2026 11:46:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34721606A334;
+	Fri,  4 Dec 2026 11:46:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0v+Zl6tn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3EDF91F000CE;
-	Fri,  4 Dec 2026 11:46:18 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hf838/Gu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8ABE41F00897;
+	Fri,  4 Dec 2026 11:46:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384778;
-	bh=ecpZ1RlQbIw0/3I0vSOmTzKMlU0ylPKXXkyMZQGW+SE=;
+	s=korg; t=1796384781;
+	bh=OsxtaqJcuO5CBov1EpTGgHlrgW8toJ/GoqL93c+QrOo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=0v+Zl6tnIws1vv6HvZ/DoCU1eNazENDUIChiMLMfzH7jLjJJld3p85+rxpqmfHw+i
-	 AWlA0PMep/+bhD/wHXBZmoaakfwfsya1kkPkuEIS7AYp8plc9r34raIc11aL4qOLW3
-	 pR/Harnivx1w9yryxxQouNdtdTUFEVeZkgq30/5M=
+	b=hf838/GuXc2eGhM3lTNkYThWj9efZo+yq/d+mwEK4IjHrij6jLgKVJxgvcvAX56qF
+	 IHWCuqVCofu0O1o4yP5eMqSClQwoG4olQGxvdN29uD5eZ34jImTC4ps3GH/eRWhfwH
+	 oY//zMhO0RGXGHeE7GADpxy/YzaVSUP+DJUzUGvw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Daehyeon Ko <4ncienth@gmail.com>,
-	Amir Goldstein <amir73il@gmail.com>,
-	Jan Kara <jack@suse.cz>,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>,
+	Ian Bridges <icb@fastmail.org>,
+	Namjae Jeon <linkinjeon@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0291/1167] fs: dont fail __d_obtain_alias() for unlinked inodes
-Date: Fri,  4 Dec 2026 18:55:18 +0900
-Message-ID: <20261204100709.617904635@linuxfoundation.org>
+Subject: [PATCH 6.6 0292/1167] ksmbd: let the owner read and change the DACL when no ACE names it
+Date: Fri,  4 Dec 2026 18:55:19 +0900
+Message-ID: <20261204100709.641654021@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -70,127 +68,117 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Amir Goldstein <amir73il@gmail.com>
+From: Ian Bridges <icb@fastmail.org>
 
-[ Upstream commit a522dd871024a0f065bfa7638afdb929607f58fc ]
+[ Upstream commit ffc855fe16afe02b22305111aa68cd8d07360941 ]
 
-Commit 669bb5af15d4 ("fs: make sure to call fsnotify_inoderemove() only
-once when inode is dead") did two things. It made dentry_unlink_inode()
-call fsnotify_inoderemove() only once the inode has neither links nor
-aliases left. And it made __d_obtain_alias() fail with -ESTALE for an
-inode in that state so that open_by_handle_at() can't create a new alias
-after FS_DELETE_SELF has been reported and the inode marks are gone.
+smb_check_perm_dacl() refuses the owner when neither its DACL lookup nor
+the POSIX ACL fallback matches. The owner then cannot read or replace
+the DACL over SMB. MS-DTYP 2.5.3.2 grants the owner READ_CONTROL and
+WRITE_DAC unless an OWNER RIGHTS ACE applies.
 
-The second part is wrong for network filesystems. __d_obtain_alias()
-backs d_obtain_alias() and d_obtain_root(). Those are what the
-->fh_to_dentry() and ->get_parent() methods use to turn the inode they
-looked up into a dentry for exportfs_decode_fh_raw(), i.e., for
-open_by_handle_at() and for nfsd file handle decoding.
+An empty DACL allows the owner's explicit requests for these rights but
+refuses MAXIMUM_ALLOWED. smb2_open() uses that check for the maximal
+access reply (MS-SMB2 3.3.5.9.5), so even a READ_CONTROL open fails when
+it asks for that reply.
 
-For a local filesystem an in-core inode without links and aliases is an
-orphan that goes away on the final iput(). For a network filesystem
-that's not true. i_nlink is just the link count the server last
-reported and whether the object is still reachable through its file
-handle is up to the server. If a file is unlinked while it is still
-open elsewhere, e.g., by another NFSv4 client or by a process on the
-server, the server keeps the object alive and its file handle stays
-valid. nfs_fh_to_dentry() fetches the attributes for such a handle,
-nfs_fhget() sets i_nlink to 0 from them, the new inode has no aliases
-yet and so __d_obtain_alias() now fails with -ESTALE. The same applies
-to fuse_get_dentry() which takes i_nlink from the fuse server.
-Filesystems that care about unlinked inodes already make that decision
-themselves in ->fh_to_dentry(), e.g., ceph's __fh_to_dentry() fetches
-the link count with CEPH_CAP_LINK_SHARED and only refuses an unlinked
-inode if it isn't open.
+Grant the owner's implicit rights on both paths, for explicit requests
+and MAXIMUM_ALLOWED, unless an OWNER RIGHTS ACE applies.
 
-Note that on a network filesystem i_nlink drops to zero through
-attribute updates when another client unlinks the file. So the inode
-might never have gone through dentry_unlink_inode() with i_nlink == 0,
-i.e., fsnotify_inoderemove() might never have been called for it and
-there's nothing for the -ESTALE to protect.
-
-So drop the two checks from __d_obtain_alias() again and go back to the
-unconditional alias lookup. While at it, update the comment above
-inode_notify_dead() since it no longer blocks new aliases.
-
-Amir sent this as v3 to replace 669bb5af15d4 but that commit was already
-in mainline by then. So do it as a fix on top. The resulting code is
-identical to v3.
-
-This means open_by_handle_at() can again create a new alias for an
-unlinked inode after FS_DELETE_SELF has been reported. Closing that file
-reports a second FS_DELETE_SELF and the file has none of the inode marks
-that were torn down. That's what Daehyeon's open_by_handle_at() LTP test
-checks so it is expected to fail again. This needs to be handled
-separately. A mark that is added through such a file while
-fsnotify_destroy_marks() is still running is rejected with -ENOENT since
-36ebddca56b9 ("fsnotify: prevent mark additions during connector
-teardown") so it can't end up on a detached connector.
-
-Christian Brauner <brauner@kernel.org> says:
-
-Amir's v3 replaced 669bb5af15d4 as a whole. I turned it into an
-incremental fix on top of mainline and wrote a new commit message.
-Jan's Reviewed-by was given on v3 and the resulting code is identical.
-
-Fixes: 669bb5af15d4 ("fs: make sure to call fsnotify_inoderemove() only once when inode is dead")
+Fixes: e2f34481b24d ("cifsd: add server-side procedures for SMB3")
 Cc: stable@vger.kernel.org
-Reported-by: Daehyeon Ko <4ncienth@gmail.com>
-Signed-off-by: Amir Goldstein <amir73il@gmail.com>
-Link: https://patch.msgid.link/CAOQ4uxg7Qt436SiKhKEJKOjtCjeB_XyTjazYF7HMyQAGGcgx2A@mail.gmail.com
-Reviewed-by: Jan Kara <jack@suse.cz>
-Link: https://patch.msgid.link/20261030-work-dcache-obtain_alias-v1-1-a1f7e44536d2@kernel.org
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
-[ sashal: Applied the revert's second hunk in the __d_instantiate_anon() helper rather than inline in __d_obtain_alias(), since this tree had split the recheck out into that helper. ]
+Signed-off-by: Ian Bridges <icb@fastmail.org>
+Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
+[ sashal: Added the sid_owner_rights constant, which upstream gets from a separate prerequisite commit that isn't in this tree; the rest of the patch applied unchanged apart from line offsets. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/dcache.c | 19 +++++--------------
- 1 file changed, 5 insertions(+), 14 deletions(-)
+ fs/smb/server/smbacl.c | 37 +++++++++++++++++++++++++++++++++----
+ 1 file changed, 33 insertions(+), 4 deletions(-)
 
-diff --git a/fs/dcache.c b/fs/dcache.c
-index 2a15d88527916..818a9cb8f016d 100644
---- a/fs/dcache.c
-+++ b/fs/dcache.c
-@@ -383,10 +383,9 @@ static void dentry_free(struct dentry *dentry)
- }
+diff --git a/fs/smb/server/smbacl.c b/fs/smb/server/smbacl.c
+index 0fe46d3dd9f81..cf429f6bf0573 100644
+--- a/fs/smb/server/smbacl.c
++++ b/fs/smb/server/smbacl.c
+@@ -27,6 +27,9 @@ static const struct smb_sid creator_owner = {
+ /* security id for everyone/world system group */
+ static const struct smb_sid creator_group = {
+ 	1, 1, {0, 0, 0, 0, 0, 3}, {cpu_to_le32(1)} };
++/* security id for owner rights */
++static const struct smb_sid sid_owner_rights = {
++	1, 1, {0, 0, 0, 0, 0, 3}, {cpu_to_le32(4)} };
  
- /*
-- * If inode is unlinked and doesn't have any aliases (i.e., all fds pointing to
-- * it are closed), it is pretty much dead. Except that file handle lookup could
-- * still revive it which causes issues to fsnotify. So once inode reaches this
-- * state we make sure to block creating any new aliases.
-+ * When inode is unlinked and doesn't have any aliases (i.e., all fds pointing
-+ * to it are closed) we report FS_DELETE_SELF to fsnotify and cleanup all inode
-+ * marks.
-  */
- static bool inode_notify_dead(struct inode *inode)
- {
-@@ -2111,10 +2110,7 @@ static struct dentry *__d_instantiate_anon(struct dentry *dentry,
+ /* security id for everyone/world system group */
+ static const struct smb_sid sid_everyone = {
+@@ -1466,6 +1469,7 @@ int smb_check_perm_dacl(struct ksmbd_conn *conn, const struct path *path,
+ 	int i, found = 0;
+ 	unsigned int access_bits = 0, denied = 0;
+ 	struct smb_ace *others_ace = NULL;
++	bool or_ace = false;
+ 	struct posix_acl_entry *pa_entry;
+ 	unsigned int sid_type = SIDOWNER;
+ 	unsigned short ace_size;
+@@ -1498,6 +1502,8 @@ int smb_check_perm_dacl(struct ksmbd_conn *conn, const struct path *path,
+ 	is_owner = uid == from_kuid(&init_user_ns, vfsuid_into_kuid(vfsuid));
  
- 	security_d_instantiate(dentry, inode);
- 	spin_lock(&inode->i_lock);
--	if (!inode_notify_dead(inode))
--		res = __d_find_any_alias(inode);	/* recheck under lock */
--	else
--		res = ERR_PTR(-ESTALE);
-+	res = __d_find_any_alias(inode); /* recheck under lock */
- 	if (res) {
- 		spin_unlock(&inode->i_lock);
- 		dput(dentry);
-@@ -2161,12 +2157,7 @@ static struct dentry *__d_obtain_alias(struct inode *inode, bool disconnected)
- 	if (IS_ERR(inode))
- 		return ERR_CAST(inode);
+ 	if (!pdacl->num_aces) {
++		unsigned int allowed = 0;
++
+ 		/*
+ 		 * An empty (present, zero-ACE) DACL grants no access to
+ 		 * anyone except the object owner's implicit READ_CONTROL
+@@ -1506,9 +1512,14 @@ int smb_check_perm_dacl(struct ksmbd_conn *conn, const struct path *path,
+ 		 * not let trailing bytes after a zero-ACE DACL become an
+ 		 * implicit grant.
+ 		 */
+-		if (!is_owner ||
+-		    (*pdaccess & ~(FILE_READ_CONTROL_LE | FILE_WRITE_DAC_LE)))
++		if (is_owner)
++			allowed = READ_CONTROL | WRITE_DAC;
++		if (*pdaccess & FILE_MAXIMAL_ACCESS_LE)
++			requested |= allowed;
++		if (!allowed || requested & ~allowed)
+ 			rc = -EACCES;
++		else
++			*pdaccess = cpu_to_le32(requested);
+ 		goto err_out;
+ 	}
  
--	spin_lock(&inode->i_lock);
--	if (!inode_notify_dead(inode))
--		res = __d_find_any_alias(inode);	/* existing alias? */
--	else
--		res = ERR_PTR(-ESTALE);
--	spin_unlock(&inode->i_lock);
-+	res = d_find_any_alias(inode); /* existing alias? */
- 	if (res)
- 		goto out_iput;
- 
+@@ -1585,6 +1596,9 @@ int smb_check_perm_dacl(struct ksmbd_conn *conn, const struct path *path,
+ 			found = 1;
+ 			break;
+ 		}
++		if (!compare_sids(&sid_owner_rights, &ace->sid) &&
++		    !(ace->flags & INHERIT_ONLY_ACE))
++			or_ace = true;
+ 		if (!compare_sids(&sid_everyone, &ace->sid) ||
+ 		    !compare_sids(&sid_authusers, &ace->sid))
+ 			others_ace = ace;
+@@ -1629,8 +1643,23 @@ int smb_check_perm_dacl(struct ksmbd_conn *conn, const struct path *path,
+ 		if (others_ace) {
+ 			ace = others_ace;
+ 		} else {
+-			ksmbd_debug(SMB, "Can't find corresponding sid\n");
+-			rc = -EACCES;
++			unsigned int allowed = 0;
++
++			/*
++			 * No ACE names the owner, who may still read and
++			 * change the DACL unless OWNER RIGHTS applies
++			 * (MS-DTYP 2.5.3.2).
++			 */
++			if (is_owner && !or_ace)
++				allowed = READ_CONTROL | WRITE_DAC;
++			if (*pdaccess & FILE_MAXIMAL_ACCESS_LE)
++				requested |= allowed;
++			if (!allowed || requested & ~allowed) {
++				ksmbd_debug(SMB, "Can't find corresponding sid\n");
++				rc = -EACCES;
++				goto err_out;
++			}
++			*pdaccess = cpu_to_le32(requested);
+ 			goto err_out;
+ 		}
+ 	}
 -- 
 2.53.0
 
