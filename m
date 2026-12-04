@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383573;
-	b=P0b1ymJ3f8DdM7kVt4sXabAZLP5lMkEP9Nw728QXViO5RJ7GFfoJaC1SHfWhkHlmuSPG
-	 sdkiqZBqLd8UkGiBEVimfLZoeUyrKB2/wSZfR305yXsubURKlX+SVbTPwWZG6QrmJzIIp
-	 eQpl2UR1EJxOR49SlBL+X2QsdrCqK402SivOvnJekwhjSASL7ySMiWYB1wIBVasG8BL5f
-	 NZscnEoXZ9zpBQeVfhm8vBm+AoKEXfuqmXJ8Mq2GbYTmmLfQZ41OwAzZGJz+x5BxdKnqF
-	 sdG7DqLrBExUzhD3v/HWI60YoAxrCUR523FqPZ5zOCEOYeLZ/nCR0oxpSvvZS/DmXHA==
+	t=1796383576;
+	b=z1ZG3umFmadmd1WsSyD/h/Zzx2hMFnLn0HKwvW0lzWtQj+08x0m3j3a9ARye6H3NeEEK
+	 nQNyz5pys33c6vyADr4wlAO/b2ErgV9VITkytRpwNR9Yu7p4l8iG14XRetV1G3gzIOTBu
+	 y3pySn85+BLxaHHRq1UuR7jSYMUKR6dbcsFsZNG2A+yt0LTEsQ26eGQwkiKlS4ZSQvcNn
+	 kvBVYet9cT+Tlpo391sbop9xYAQ/b5PElECE+DLDQJ5AH+YocrTssF92KrM0k5iaUshk3
+	 oRYMicXH472e34YacbhRFRIOd79JypPuvUdSemohPn00LrHOmpAdrHzI8sPcgdxPZGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383573;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383576;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=05BiNCRH5Ymk5UmUPbq2tLU8z/j7L3Jk44oxvlG+uoc=;
-	b=fotx8R8g+9wGdefwgwXIzTU5iKBqq57CgfC1Nc9spF9HDVjL7/3PBMNHrWff5qosMK2m
-	 urupBaWQI18e/2mdTh4zqX9dbmGxP8hbs4dqyhPmXGDNlDFiNacUTLgeZPc6SItYFQxVV
-	 VCL//T7Fs/dbBXkBgpG9uoV/kTG8WOqZLGg6q1FYRVVwKJC2IPqMNxhJvGeOwo7c2niFB
-	 4dLxE8LDdds36LZbrsCaBEz9ByLMveJVWH+TBI+6rbMXbCJq+oL2dCh0/l5uALOTyr5IT
-	 TRPGXpK7dEG1c/ugNSO/VKf3/u7MOqdeikAkE3XtyYwAKlggdmUZVyxez3d1/m2B3Xg==
+	bh=VqTPN4I2ic8NHWs7TpXk57gSC28uLcmAEiGbwovMFmY=;
+	b=l2pxkZqLrNIMoxEtwOcGB7+ZzP+emYuBqcqWEOhp4PTjqjCINOGFegbhnZWXKebSkscj
+	 UMS20Eed0+pyfAUBsTAXFCnqdyotFFK+flILUgRq/M5jneye0TbDB8F4JjQolK/r7isM7
+	 ioDxwWHIr7j8Tk/yHJQFC3HlevbtIYQseyR7f62T0Ft/ZltBX6CgtOE6Im1+rt7mqnBhc
+	 VSgOETIa/KMYn+5Q2vtPgMuJycPyRQl+Uc0HiEwd+I5KEKzaXqMXrUNXEu76sS4Cztmpc
+	 5wr7yegOj3kT9Gj5mWQY1N7TI+FrHXKx3U4nxLw/bQEeolYHW+8NDCPErDvGrdo7sPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Wq//og63";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="QI/ONMuE";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C15A0606A32F;
-	Fri,  4 Dec 2026 11:26:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09E2F606A32C;
+	Fri,  4 Dec 2026 11:26:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Wq//og63
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C9BC1F000C2;
-	Fri,  4 Dec 2026 11:26:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QI/ONMuE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 772401F000CE;
+	Fri,  4 Dec 2026 11:26:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383573;
-	bh=05BiNCRH5Ymk5UmUPbq2tLU8z/j7L3Jk44oxvlG+uoc=;
+	s=korg; t=1796383575;
+	bh=VqTPN4I2ic8NHWs7TpXk57gSC28uLcmAEiGbwovMFmY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Wq//og63SiQz8rM0G777QJfB9Kly79uHfZOXgYtBHwzJKk26vgPSjZvZ+dm/U7cIa
-	 T1Al98sWpDtuOMe+nNodOB0MEe7EGMeUNIIF9pMHGw81iVJYuiC+j5DRn4dIJL0KCi
-	 H5WfvP2NfOYfh+DStehucExobaAJqlqi5sdAoRfw=
+	b=QI/ONMuELJaq1w+pwh4M4QKSq+ELG4f7S8KaOoY3mZ42qK6AWOsLtbt34GX+HDmSx
+	 auXy9cjolxHpGekiu2IIlW7tid6UkaXRNOx+Ys5HQ2CvF8qthIH6USiOTM2Tpx8Kp+
+	 1uvLGs8UpYhLC6RMm6m4WhNzOCl5HcXkfCSl/Mio=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Igor Opaniuk <igor.opaniuk@oss.qualcomm.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 232/555] net: qrtr: ns: keep notifying local servers after a failed send
-Date: Fri,  4 Dec 2026 19:04:35 +0900
-Message-ID: <20261204100618.061138932@linuxfoundation.org>
+Subject: [PATCH 6.12 277/555] net: dsa: b53: fix mirror port encoding on BCM5325 and BCM5365
+Date: Fri,  4 Dec 2026 19:05:20 +0900
+Message-ID: <20261204100619.692210801@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -68,79 +68,117 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Igor Opaniuk <igor.opaniuk@oss.qualcomm.com>
+From: Florian Fainelli <florian.fainelli@broadcom.com>
 
-[ Upstream commit d5b89d55a322b632e2b465b392a4c1d9d338db9c ]
+[ Upstream commit 000d468855945953c491810f97fb0bd4166b0b07 ]
 
-ctrl_cmd_bye() and ctrl_cmd_del_client() forward the event to every
-local server, but stop at the first failed send. Each send goes to a
-different socket, so a single server with a full receive queue
-(-ENOSPC) hides the event from all servers after it.
+BCM5325 and BCM5365 use an 11-bit bitmap for the mirror capture port,
+whereas newer switches use a four-bit port ID. Programming the port
+number directly can select no destination or the wrong destination, and
+can select multiple destinations. For example, port 2 requires BIT(2),
+but writing 2 selects port 1 instead.
 
-Log the failure and carry on. Likewise, keep notifying local lookups
-when the NEW_SERVER broadcast fails, which can only happen on -ENOMEM.
+Use the bitmap encoding on BCM5325 and BCM5365, including translating
+logical CPU port 5 to hardware bit 8. Apply the corresponding field mask
+when checking for a conflicting destination, replacing the destination,
+and clearing it after the last mirror source is removed. Keep the port ID
+encoding for newer switches.
 
-Tested on the Arduino UNO Q (QRB2210).
+The ingress and egress mirror source masks use the same layout on these
+switches, with the CPU port at bit 8 and bits 5-7 reserved, so apply the
+same translation when setting and clearing a source port bit.
 
-Fixes: 0c2204a4ad71 ("net: qrtr: Migrate nameservice to kernel from userspace")
-Signed-off-by: Igor Opaniuk <igor.opaniuk@oss.qualcomm.com>
-Link: https://patch.msgid.link/20261114-upstream-qrtr-hello-gate-fix_b4-v2-1-2fb62c2853bb@oss.qualcomm.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Fixes: ed3af5fd08eb ("net: dsa: b53: Add support for port mirroring")
+Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/qrtr/ns.c | 21 ++++++++++-----------
- 1 file changed, 10 insertions(+), 11 deletions(-)
+ drivers/net/dsa/b53/b53_common.c | 35 +++++++++++++++++++++++++++-----
+ drivers/net/dsa/b53/b53_regs.h   |  1 +
+ 2 files changed, 31 insertions(+), 5 deletions(-)
 
-diff --git a/net/qrtr/ns.c b/net/qrtr/ns.c
-index e8e3ba1b3b823..ea278dd62eea9 100644
---- a/net/qrtr/ns.c
-+++ b/net/qrtr/ns.c
-@@ -410,11 +410,11 @@ static int ctrl_cmd_bye(struct sockaddr_qrtr *from)
- 		msg.msg_name = (struct sockaddr *)&sq;
- 		msg.msg_namelen = sizeof(sq);
- 
-+		/* A server that cannot take it must not hide it from the rest */
- 		ret = kernel_sendmsg(qrtr_ns.sock, &msg, &iv, 1, sizeof(pkt));
--		if (ret < 0 && ret != -ENODEV) {
--			pr_err("failed to send bye cmd\n");
--			goto delete_node;
--		}
-+		if (ret < 0 && ret != -ENODEV)
-+			pr_err_ratelimited("failed to send bye cmd to %u:%u: %d\n",
-+					   srv->node, srv->port, ret);
- 	}
- 
- 	/* Ignore -ENODEV */
-@@ -494,11 +494,11 @@ static int ctrl_cmd_del_client(struct sockaddr_qrtr *from,
- 		msg.msg_name = (struct sockaddr *)&sq;
- 		msg.msg_namelen = sizeof(sq);
- 
-+		/* A server that cannot take it must not hide it from the rest */
- 		ret = kernel_sendmsg(qrtr_ns.sock, &msg, &iv, 1, sizeof(pkt));
--		if (ret < 0 && ret != -ENODEV) {
--			pr_err("failed to send del client cmd\n");
--			return ret;
--		}
-+		if (ret < 0 && ret != -ENODEV)
-+			pr_err_ratelimited("failed to send del client cmd to %u:%u: %d\n",
-+					   srv->node, srv->port, ret);
- 	}
- 	return 0;
+diff --git a/drivers/net/dsa/b53/b53_common.c b/drivers/net/dsa/b53/b53_common.c
+index be16e773903a4..c2cb5ca65ccc3 100644
+--- a/drivers/net/dsa/b53/b53_common.c
++++ b/drivers/net/dsa/b53/b53_common.c
+@@ -2395,6 +2395,31 @@ enum dsa_tag_protocol b53_get_tag_protocol(struct dsa_switch *ds, int port,
  }
-@@ -523,11 +523,10 @@ static int ctrl_cmd_new_server(struct sockaddr_qrtr *from,
- 		return -EINVAL;
+ EXPORT_SYMBOL(b53_get_tag_protocol);
  
- 	if (srv->node == qrtr_ns.local_node) {
-+		/* The lookups below still need to hear about the server */
- 		ret = service_announce_new(&qrtr_ns.bcast_sq, srv);
--		if (ret < 0) {
-+		if (ret < 0)
- 			pr_err("failed to announce new service\n");
--			return ret;
--		}
++static u16 b53_mirror_capture_port_mask(struct b53_device *dev)
++{
++	if (is5325(dev) || is5365(dev))
++		return CAP_PORT_MASK_25;
++
++	return CAP_PORT_MASK;
++}
++
++static u16 b53_mirror_port_mask(struct b53_device *dev, int port)
++{
++	/* These switches use a bitmap with the CPU port at bit 8. */
++	if ((is5325(dev) || is5365(dev)) && port == B53_CPU_PORT_25)
++		port = B53_CPU_PORT;
++
++	return BIT(port);
++}
++
++static u16 b53_mirror_capture_port(struct b53_device *dev, int port)
++{
++	if (is5325(dev) || is5365(dev))
++		return b53_mirror_port_mask(dev, port);
++
++	return port;
++}
++
+ int b53_mirror_add(struct dsa_switch *ds, int port,
+ 		   struct dsa_mall_mirror_tc_entry *mirror, bool ingress,
+ 		   struct netlink_ext_ack *extack)
+@@ -2408,12 +2433,12 @@ int b53_mirror_add(struct dsa_switch *ds, int port,
+ 		loc = B53_EG_MIR_CTL;
+ 
+ 	b53_read16(dev, B53_MGMT_PAGE, loc, &reg);
+-	reg |= BIT(port);
++	reg |= b53_mirror_port_mask(dev, port);
+ 	b53_write16(dev, B53_MGMT_PAGE, loc, reg);
+ 
+ 	b53_read16(dev, B53_MGMT_PAGE, B53_MIR_CAP_CTL, &reg);
+-	reg &= ~CAP_PORT_MASK;
+-	reg |= mirror->to_local_port;
++	reg &= ~b53_mirror_capture_port_mask(dev);
++	reg |= b53_mirror_capture_port(dev, mirror->to_local_port);
+ 	reg |= MIRROR_EN;
+ 	b53_write16(dev, B53_MGMT_PAGE, B53_MIR_CAP_CTL, reg);
+ 
+@@ -2435,7 +2460,7 @@ void b53_mirror_del(struct dsa_switch *ds, int port,
+ 
+ 	/* Update the desired ingress/egress register */
+ 	b53_read16(dev, B53_MGMT_PAGE, loc, &reg);
+-	reg &= ~BIT(port);
++	reg &= ~b53_mirror_port_mask(dev, port);
+ 	if (!(reg & MIRROR_MASK))
+ 		loc_disable = true;
+ 	b53_write16(dev, B53_MGMT_PAGE, loc, reg);
+@@ -2454,7 +2479,7 @@ void b53_mirror_del(struct dsa_switch *ds, int port,
+ 	/* Both no longer have ports, let's disable mirroring */
+ 	if (loc_disable && other_loc_disable) {
+ 		reg &= ~MIRROR_EN;
+-		reg &= ~mirror->to_local_port;
++		reg &= ~b53_mirror_capture_port_mask(dev);
  	}
+ 	b53_write16(dev, B53_MGMT_PAGE, B53_MIR_CAP_CTL, reg);
+ }
+diff --git a/drivers/net/dsa/b53/b53_regs.h b/drivers/net/dsa/b53/b53_regs.h
+index 628fdfae47c84..f71206a0a74ff 100644
+--- a/drivers/net/dsa/b53/b53_regs.h
++++ b/drivers/net/dsa/b53/b53_regs.h
+@@ -227,6 +227,7 @@
+ /* Mirror capture control register (16 bit) */
+ #define B53_MIR_CAP_CTL			0x10
+ #define  CAP_PORT_MASK			0xf
++#define  CAP_PORT_MASK_25		0x7ff
+ #define  BLK_NOT_MIR			BIT(14)
+ #define  MIRROR_EN			BIT(15)
  
- 	/* Notify any potential lookups about the new server */
 -- 
 2.53.0
 
