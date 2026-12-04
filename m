@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382849;
-	b=vg+o6eqArc2+XMMquMQdAWEY5JiqPJRpJAIJl3KZmFZTjqun6ZtUfwQ9ztvXFHrYSmfn
-	 h/E9T7BG9iz0GHrhD4dNc28JhVkfZPOuSyPmJ6lCqEHpLAkj3r87iQQZP93Z2s7ZOSC6q
-	 7EAy3t9uUqw8E5YFa7JiXYHbQHUWYfzeLyo+6kfCLuEOTazzvxjobH3KS/amYdlAkFGK4
-	 oVDsxE4Gez9bdybeD5SVi0YsFI5/d1YnyaBdtLKvLJp8yq7viuT1OwC+UWf0agdg9XJs0
-	 vcTGrxtcDgzD43YVDEaYdWHhxbQHHERnrtnNj9uyyT7/Df95jIsfv1jV+mO/DvkxiSA==
+	t=1796382852;
+	b=3xSIcpzNFBgmjt513Ggr7Dv7uSUO+iLLVNLkScrSzZMFmtpYIfhgfIdw5ueQUDxsTN16
+	 8C0j3wsYiV/ODtJcAJWGHstiueGKOhTUBRsAdLB6iBIrgts5ZTHxR9P1zMC4gIWwxkKSW
+	 oqZyxy4zg+5qjyDN1i0xsoxNktT4Yr3aMK9QcnXvh/VCirYe+dCzUpcRF7nYbMvJi4ylr
+	 g5YV78VyfIiw+tOLwXABAD3wHhRUZtLZwXwoT6YWbzQR9leBr6UjgTpgK7wf0mNYNAFWA
+	 Ump1iB+CVQdg2NQoQ2ncLmLLdsqssr2AeNRGtqnXxmTtMN1sjFrEHM/WEYq3yuwPT1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382849;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382852;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=GwJPNBupDaaG+57u/Mm2XaBjDXc8iQOgivHIjwq3NPM=;
-	b=i7R7V8Cwa20rqTMDkzOqUNWkxaxBhsK8VKAA9AL3Khrk4hfWG+fIn9lGax6n9l7BD85C
-	 6bsNzBlmcV0BjbZ6QClR6hx1rvIUlidDC3CZ5wGJQCMTDBF0brO+GBqj8pgnZzGRlswTs
-	 2KJLoS1P8oqvjpbJ9gJDHcd9Gjv6fCE4w5HYr42gFIRqv5A1VrPwITS5aJCRSIiG6b3Rt
-	 //+W1tB89/ChDyruK0DtcIjdYyVUxM1VYyXujKfxfnJpHADbneA+HeS1cDGjcb0ZPP71z
-	 2DvJD1NewmEx4iqOeiZg4OsQf11oiQPvNM551HNSwEFKu9r6N18FpXvWwIxYMTaEvtQ==
+	bh=rFCdARUFawzZk6xMA223DuMKm43FhC+Bzu+IQAHkU7o=;
+	b=c8WApoLEu2WaVYwd+5fWTk7xxV5JCQvFt/ni87q3JZqsMkplBlmNuRKh41o6nJE1Vs/D
+	 9GKv7987cCVvxEtTDfnBM3GROivRz9eFhIISBX9YeIOx/Q05fTFnyG+0mZB1CW6IOQmXs
+	 dpSm696OyWkljmpvD9nF13g952cG6lnLa8AXvL2VfbrDw5gQFoy1/opYQTEQgB+GgmxkI
+	 GggCp3AYC2rtowi04YABeFGVUl2H9WkKyo+3pbHp2m3ER1tmNGp59seZrNd0RpwGOocwc
+	 JuYejOfbBXYids4YVlrBes61+u5zWcgH2ayJqG5i6TT/gPkPk3+ip+1CL2143c24Oqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KVQwhhDG;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CvU0Dqoh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87CE3606A322;
-	Fri,  4 Dec 2026 11:14:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAC06606A32C;
+	Fri,  4 Dec 2026 11:14:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KVQwhhDG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B5C21F00934;
-	Fri,  4 Dec 2026 11:14:08 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CvU0Dqoh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4DC811F00934;
+	Fri,  4 Dec 2026 11:14:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382849;
-	bh=GwJPNBupDaaG+57u/Mm2XaBjDXc8iQOgivHIjwq3NPM=;
+	s=korg; t=1796382851;
+	bh=rFCdARUFawzZk6xMA223DuMKm43FhC+Bzu+IQAHkU7o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KVQwhhDG3aAK5HQUVjswVpmdvY/ho/98a2dD+hLAcDOHp3id7gWQzWrLU0NM69sve
-	 KQcmj+z7r8+KzxIrdcHDAnJnuuJvceNyO+GB6QL9IONrOckzbuCaSiQW7ySWTLWcv5
-	 rNQ+ZXn+HuN9bJG3l2cigjvZdshAria9gqoJ5VAU=
+	b=CvU0DqohXYNjmtukmiORKxHXAbgDbWA6fq0Z6Jv7DuuWDvVMV/ie1/jzOpXAckqXL
+	 DJelVGhEip0RqdUF84CNy48HXY2K5THJhPBLS6a/Vd7OaEWuVDi5wR2EczeaQFrVbE
+	 V8H0RHqEyauO0IONgPYCY4SNR1q4OKoSiQVNJv0A=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	David Carlier <devnexen@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>
-Subject: [PATCH 6.18 585/703] tracing/user_events: Dont free an event that a dynamic event still references
-Date: Fri,  4 Dec 2026 19:08:04 +0900
-Message-ID: <20261204100643.319308235@linuxfoundation.org>
+	stable <stable@kernel.org>,
+	syzbot+df868600fe111c5ff79f@syzkaller.appspotmail.com,
+	Vasileios Almpanis <vasilisalmpanis@gmail.com>
+Subject: [PATCH 6.18 621/703] usb: gadget: f_uac1_legacy: fix double close of the ALSA devices
+Date: Fri,  4 Dec 2026 19:08:40 +0900
+Message-ID: <20261204100644.304379032@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -67,63 +68,114 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: David Carlier <devnexen@gmail.com>
+From: Vasileios Almpanis <vasilisalmpanis@gmail.com>
 
-commit 0fbdc293697a5d72dc985e533eef5155a1b264cc upstream.
+commit ba4bbac98e65c6998cac4ea2b63baf2159d00a8c upstream.
 
-An eprobe takes a reference on the call of the event it attaches to,
-and kprobe, uprobe, fprobe and synth events all refuse to go away while
-trace_event_dyn_busy() says such a reference exists. user_events never
-checks it, so a user event can be freed under an eprobe:
+f_audio_bind() records that the ALSA files are open in the function
+instance flag opts->bound, but keeps the file pointers in the
+per-function gaudio card. Its error path calls gaudio_cleanup(), which
+closes the files without clearing the filp pointers or opts->bound.
+A failed bind does not destroy the usb_function, configfs_composite_bind()
+puts it back on cfg->func_list, so the next write to UDC binds the same
+f_audio, skips gaudio_setup() because opts->bound is still set, and on
+failure closes the files a second time. Dropping the config symlink after
+a failed bind closes them again via f_audio_free().
 
-  echo 'u:test u32 a' >> dynamic_events
-  echo 'e:ep user_events/test a=$a' >> dynamic_events
-  echo '-:user_events/test u32 a' >> dynamic_events
-  echo '-:eprobes/ep' >> dynamic_events
+BUG: KASAN: slab-use-after-free in filp_flush+0x31/0x190 fs/open.c:1464
+Read of size 8 at addr ffff888045f01990 by task syz-executor659/5617
+Call Trace:
+ filp_close+0x1d/0x40 fs/open.c:1484
+ gaudio_close_snd_dev drivers/usb/gadget/function/u_uac1_legacy.c:263 [inline]
+ gaudio_cleanup+0x54/0xf0 drivers/usb/gadget/function/u_uac1_legacy.c:305
+ f_audio_bind+0x4a0/0x630 drivers/usb/gadget/function/f_uac1_legacy.c:792
+ usb_add_function+0x290/0x930 drivers/usb/gadget/composite.c:333
+ configfs_composite_bind+0xde0/0x1410 drivers/usb/gadget/configfs.c:1802
+ gadget_bind_driver+0x2ca/0x9e0 drivers/usb/gadget/udc/core.c:1662
+ gadget_dev_desc_UDC_store+0x1c9/0x2f0 drivers/usb/gadget/configfs.c:300
 
-The last write drops the reference on the freed call.
+Clear filp, substream and card in gaudio_close_snd_dev() so cleanup is
+idempotent, and close the devices on the bind error path only if that
+bind opened them, resetting opts->bound as well.
 
-If the last fd of a non-persistent event closes while such a reference
-is held, the delayed destroy now fails. Mark the event persistent then,
-so it can still be deleted once the reference is gone instead of being
-leaked.
-
-Return -EBUSY from destroy_user_event() in that case.
-
-Fixes: 7f5a08c79df3 ("user_events: Add minimal support for trace_event into ftrace")
-Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/20261031212453.16116-1-devnexen@gmail.com
-Signed-off-by: David Carlier <devnexen@gmail.com>
-Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
+Fixes: f3a3406b3f56 ("usb: gadget: f_uac1: convert to new function interface with backward compatibility")
+Cc: stable <stable@kernel.org>
+Reported-by: syzbot+df868600fe111c5ff79f@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=df868600fe111c5ff79f
+Signed-off-by: Vasileios Almpanis <vasilisalmpanis@gmail.com>
+Link: https://patch.msgid.link/20260731-alsa-v1-1-95eb93ba32ec@gmail.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/trace/trace_events_user.c |    9 +++++++++
- 1 file changed, 9 insertions(+)
+ drivers/usb/gadget/function/f_uac1_legacy.c |    8 +++++++-
+ drivers/usb/gadget/function/u_uac1_legacy.c |   17 ++++++++++++++---
+ 2 files changed, 21 insertions(+), 4 deletions(-)
 
---- a/kernel/trace/trace_events_user.c
-+++ b/kernel/trace/trace_events_user.c
-@@ -256,6 +256,11 @@ static void delayed_destroy_user_event(s
- 		 * attempt to delete it later.
- 		 */
- 		pr_warn("user_events: Unable to delete event\n");
-+		/*
-+		 * Keep it as persistent so it can be still deleted
-+		 * since nobody own this event
-+		 */
-+		user->reg_flags |= USER_EVENT_REG_PERSIST;
- 		refcount_set(&user->refcnt, 1);
+--- a/drivers/usb/gadget/function/f_uac1_legacy.c
++++ b/drivers/usb/gadget/function/f_uac1_legacy.c
+@@ -732,6 +732,7 @@ f_audio_bind(struct usb_configuration *c
+ 	int			status;
+ 	struct usb_ep		*ep = NULL;
+ 	struct f_uac1_legacy_opts	*audio_opts;
++	bool			bound_here = false;
+ 
+ 	audio_opts = container_of(f->fi, struct f_uac1_legacy_opts, func_inst);
+ 	audio->card.gadget = c->cdev->gadget;
+@@ -741,6 +742,7 @@ f_audio_bind(struct usb_configuration *c
+ 		if (status < 0)
+ 			return status;
+ 		audio_opts->bound = true;
++		bound_here = true;
  	}
- out:
-@@ -1516,6 +1521,10 @@ static int destroy_user_event(struct use
+ 	us = usb_gstrings_attach(cdev, uac1_strings, ARRAY_SIZE(strings_uac1));
+ 	if (IS_ERR(us))
+@@ -789,7 +791,11 @@ f_audio_bind(struct usb_configuration *c
+ 	return 0;
  
- 	lockdep_assert_held(&event_mutex);
+ fail:
+-	gaudio_cleanup(&audio->card);
++	/* Only tear down the ALSA devices if this bind opened them; the */
++	if (bound_here) {
++		gaudio_cleanup(&audio->card);
++		audio_opts->bound = false;
++	}
+ 	return status;
+ }
  
-+	/* If there is a reference to a dynamic event */
-+	if (trace_event_dyn_busy(&user->call))
-+		return -EBUSY;
-+
- 	/*
- 	 * Detach the fields before removing the call. Removing the event
- 	 * frees the field list memory (trace_destroy_fields() is run on
+--- a/drivers/usb/gadget/function/u_uac1_legacy.c
++++ b/drivers/usb/gadget/function/u_uac1_legacy.c
+@@ -259,18 +259,29 @@ static int gaudio_close_snd_dev(struct g
+ 
+ 	/* Close control device */
+ 	snd = &gau->control;
+-	if (snd->filp)
++	if (snd->filp) {
+ 		filp_close(snd->filp, NULL);
++		snd->filp = NULL;
++		snd->card = NULL;
++	}
+ 
+ 	/* Close PCM playback device and setup substream */
+ 	snd = &gau->playback;
+-	if (snd->filp)
++	if (snd->filp) {
+ 		filp_close(snd->filp, NULL);
++		snd->filp = NULL;
++		snd->substream = NULL;
++		snd->card = NULL;
++	}
+ 
+ 	/* Close PCM capture device and setup substream */
+ 	snd = &gau->capture;
+-	if (snd->filp)
++	if (snd->filp) {
+ 		filp_close(snd->filp, NULL);
++		snd->filp = NULL;
++		snd->substream = NULL;
++		snd->card = NULL;
++	}
+ 
+ 	return 0;
+ }
 
 
