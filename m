@@ -1,50 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388471;
-	b=SO82mkoG84+i6GkcYhZ3eUumYBFpQmZZ5R2V+UbMeR491VufbEOFNUENImf4Y14lkCDR
-	 HLafYSu4CNkfJVF1LPQ1Bm2Ko75QtgdeTEmOt3CrimfacGEJYzN0s3bUgUUmaeEOLvuCn
-	 7NsopcpW6klgAmVq48d3avrxCAW2nzrG67At50yhjZJdA6gQgqzNWoMk9d+7/X2JaqeQh
-	 78yVfmeQeDD9CxHpj7Cqd03Rub92BWQ4om4S5pVomYAWPoZlJXJfQ8Al/qO81k3+0It1H
-	 T7d82h4pD8ohIMmiCKQ9mMr5Ti+46KpouGP4WHqHAo7mPpImH5QDA/SsalRGEafsM5g==
+	t=1796388473;
+	b=FlJMTaLrz4uqHr4eGyNe6tWPu8WkGmFXmBn5A8Zxo3x/03T31bdeKVhyPHHpxxcvOv5o
+	 imt7R4GMxfZz2uRfPCbrhC9EsxwLqw/a2FsT6G2LklWGjF4VojRO6uqTVsKGqgWB9ZVpO
+	 8oOxGctVSItRDsqTnH1kHjAIcbUHrZCW0Yy+fy9lbq6a1nRjlmnsQJlhKvAyzlGTS21Gv
+	 mKRhPFm0+4tvVE7A6h5a4ntmc/n6NkB9FzwOIKOssx5RtLeitYLIU7FAFbwM3RQJrthwF
+	 CPls6CinCS67x/As8maos0O3OcocYe3vU0+1o6gkwmvmsH4mOOZoADkk1rNa9VQHFCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388471;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388473;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=6r8n1EZGOb8WuGx3UzmwBYFBU594Dg7kh75u4CsRxv4=;
-	b=tjhEXDQV5PkSJ4dGyNSSzDvT5pLzXW9fIX91VjPd42wBtDkymMbykKspGMl0jwa8SA+I
-	 KqD8wvmp/4/HRVJvLUUOeQNu7mWqpWi/l6KzKw0g08fsfouNFjcA5/wpHNZwYwNgg7d4c
-	 sF7s7Jyh38qiQTvZndxw7zwLQQ5kpCGxcWoLVtJz/X3A7OddMwzrxltnulvnZpxnylr2m
-	 24UG7C362SExhB4DDgnAviv/z53fCUmXlEs/AbacPHVm/72jOiMprrea+zS+ItDNxFiKO
-	 U5Y1VURJDotOQ9s2hHFc+S2AFUQGKAijP1kl5W2cC5c2S0BXwvUHsNXVH/aqSsJgOWA==
+	bh=4bcLJvgy3TU//xHHruQrvVeZYGQWqyrp19/0/O84ltw=;
+	b=r6AKqCnluhL33hEl+vUnuqcS7QkECUzviPUKVG4RTyjgsoDaV4i81L/yaH8aRBMuKf3A
+	 X+YtCjRW1iYT4eGJLPuUxOwu467pTxxvmcARltfYz7F7JAmCyeJDArJlTCMA1CIdjQY4J
+	 Etr4hQWt/C56g5XsuwqonBOeU4CkV3vYSvRD5koVpw6l44N/FkET/ZDwWApuf7FEZ4X5/
+	 PWeFInamn1P+L6YpNubx3tH8/3AAG0ubEkubJ4mhbphOXVUtyW0sqwmaHb+BoRovaa5ok
+	 oFexKhYCQ8l2tZ4/zV7CrpsWT14r2AKY2oeaynEKhIaOLJkPIQd6WME0mju0ynAWAfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EuuBhLH0;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fYs6LX+v;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E402E606A32C;
-	Fri,  4 Dec 2026 12:47:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D332606A32C;
+	Fri,  4 Dec 2026 12:47:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EuuBhLH0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 499AA1F000C2;
-	Fri,  4 Dec 2026 12:47:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fYs6LX+v
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8BC491F00897;
+	Fri,  4 Dec 2026 12:47:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388470;
-	bh=6r8n1EZGOb8WuGx3UzmwBYFBU594Dg7kh75u4CsRxv4=;
+	s=korg; t=1796388473;
+	bh=4bcLJvgy3TU//xHHruQrvVeZYGQWqyrp19/0/O84ltw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EuuBhLH01ISxavElFKDG6N0PUOH7XU3GxVgPGffuvNSjXEblzy7a8M98uDsvDkgYU
-	 vhJclJao5Dz3hmA3Vti8i2KSxqAs8G6twcNR8mKXGl1fdDHUfRYl6wUoygLCgjowL2
-	 4lEnJ2oy8DiBibVC0EpFNJUtnCeNKt+v68kJ4D74=
+	b=fYs6LX+vqq3Zs571pKSTac3vVtMqr1lXlDflP105+UCrMaspTYSXuYGOR/4EkwlUt
+	 /s1ZPFfZaXfLZZ9R30F4gQYEd5zWFEoUqXlXy9kiDckbEpmEOAwBh0rUo7MjRmtxCs
+	 foD1Jc0o4pjwZzK3Hehp9/wEL7Tgr+v16Ot1Bqo0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Guangshuo Li <lgs201920130244@gmail.com>
-Subject: [PATCH 6.1 0586/1059] misc: bcm-vk: fix DMA allocation memory leak
-Date: Fri,  4 Dec 2026 19:01:57 +0900
-Message-ID: <20261204100659.330402710@linuxfoundation.org>
+	stable <stable@kernel.org>,
+	Jiale Yao <yaojiale02@163.com>
+Subject: [PATCH 6.1 0587/1059] misc: ibmvmc: initialize HMC state before device registration
+Date: Fri,  4 Dec 2026 19:01:58 +0900
+Message-ID: <20261204100659.356066849@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -66,106 +67,58 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Guangshuo Li <lgs201920130244@gmail.com>
+From: Jiale Yao <yaojiale02@163.com>
 
-commit a36b3db60466d44eefcc5c252ce927c043429922 upstream.
+commit 2022f170e5655c40b93ed98629f7d0adb98cea49 upstream.
 
-bcm_vk_dma_alloc() leaks dma->pages and pinned user-page references
-when page pinning or coherent SG allocation fails. DMA mapping
-failures can also leave the SG list and earlier mappings unreleased,
-as bcm_vk_sg_alloc() skips the partially initialized slot.
+misc_register() exposes the IBM VMC device before the HMC state and
+spinlocks are initialized. A userspace operation racing module
+initialization can therefore access an HMC through an uninitialized
+spinlock.
 
-This issue was found by our static analysis tool under development.
+Initialize all HMC state before registering the misc device.
 
-Fixes: 111d746bb476 ("misc: bcm-vk: add VK messaging support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Guangshuo Li <lgs201920130244@gmail.com>
-Link: https://patch.msgid.link/20261027150921.137189-1-lgs201920130244@gmail.com
+Fixes: 0eca353e7ae7 ("misc: IBM Virtual Management Channel Driver (VMC)")
+Cc: stable <stable@kernel.org>
+Signed-off-by: Jiale Yao <yaojiale02@163.com>
+Link: https://patch.msgid.link/20261028044828.96177-5-yaojiale02@163.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/misc/bcm-vk/bcm_vk_sg.c |   43 +++++++++++++++++++++++++++++++++-------
- 1 file changed, 36 insertions(+), 7 deletions(-)
+ drivers/misc/ibmvmc.c |   16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
---- a/drivers/misc/bcm-vk/bcm_vk_sg.c
-+++ b/drivers/misc/bcm-vk/bcm_vk_sg.c
-@@ -80,7 +80,8 @@ static int bcm_vk_dma_alloc(struct devic
- 		dma->nr_pages = (err >= 0) ? err : 0;
- 		dev_err(dev, "get_user_pages_fast, err=%d [%d]\n",
- 			err, dma->nr_pages);
--		return err < 0 ? err : -EINVAL;
-+		err = err < 0 ? err : -EINVAL;
-+		goto err_pages;
+--- a/drivers/misc/ibmvmc.c
++++ b/drivers/misc/ibmvmc.c
+@@ -2367,14 +2367,6 @@ static int __init ibmvmc_module_init(voi
+ 	ibmvmc.state = ibmvmc_state_initial;
+ 	pr_info("ibmvmc: version %s\n", IBMVMC_DRIVER_VERSION);
+ 
+-	rc = misc_register(&ibmvmc_miscdev);
+-	if (rc) {
+-		pr_err("ibmvmc: misc registration failed\n");
+-		goto misc_register_failed;
+-	}
+-	pr_info("ibmvmc: node %d:%d\n", MISC_MAJOR,
+-		ibmvmc_miscdev.minor);
+-
+ 	/* Initialize data structures */
+ 	memset(hmcs, 0, sizeof(struct ibmvmc_hmc) * MAX_HMCS);
+ 	for (i = 0; i < MAX_HMCS; i++) {
+@@ -2384,6 +2376,14 @@ static int __init ibmvmc_module_init(voi
+ 			hmcs[i].queue_outbound_msgs[j] = VMC_INVALID_BUFFER_ID;
  	}
  
- 	/* Max size of sg list is 1 per mapped page + fields at start */
-@@ -92,8 +93,10 @@ static int bcm_vk_dma_alloc(struct devic
- 					 dma->sglen,
- 					 &dma->handle,
- 					 GFP_KERNEL);
--	if (!dma->sglist)
--		return -ENOMEM;
-+	if (!dma->sglist) {
-+		err = -ENOMEM;
-+		goto err_pages;
++	rc = misc_register(&ibmvmc_miscdev);
++	if (rc) {
++		pr_err("ibmvmc: misc registration failed\n");
++		goto misc_register_failed;
 +	}
- 
- 	dma->sglist[SGLIST_NUM_SG] = 0;
- 	dma->sglist[SGLIST_TOTALSIZE] = vkdata->size;
-@@ -110,8 +113,8 @@ static int bcm_vk_dma_alloc(struct devic
- 			       dma->direction);
- 	transfer_size = size;
- 	if (unlikely(dma_mapping_error(dev, sg_addr))) {
--		__free_page(dma->pages[0]);
--		return -EIO;
-+		err = -EIO;
-+		goto err_sglist;
- 	}
- 
- 	for (i = 1; i < dma->nr_pages; i++) {
-@@ -123,8 +126,8 @@ static int bcm_vk_dma_alloc(struct devic
- 				    size,
- 				    dma->direction);
- 		if (unlikely(dma_mapping_error(dev, addr))) {
--			__free_page(dma->pages[i]);
--			return -EIO;
-+			err = -EIO;
-+			goto err_unmap;
- 		}
- 
- 		/*
-@@ -169,6 +172,32 @@ static int bcm_vk_dma_alloc(struct devic
- #endif
- 
- 	return 0;
++	pr_info("ibmvmc: node %d:%d\n", MISC_MAJOR,
++		ibmvmc_miscdev.minor);
 +
-+err_unmap:
-+	/*
-+	 * Unmap completed SG entries and the in-progress DMA range,
-+	 * which has not been written to the SG list yet.
-+	 */
-+	sgdata = (struct _vk_data *)&dma->sglist[SGLIST_VKDATA_START];
-+	for (i = 0; i < dma->sglist[SGLIST_NUM_SG]; i++) {
-+		size = sgdata[i].size;
-+		addr = get_unaligned(&sgdata[i].address);
-+		dma_unmap_page(dev, addr, size, dma->direction);
-+	}
-+	dma_unmap_page(dev, sg_addr, transfer_size, dma->direction);
-+
-+err_sglist:
-+	dma_free_coherent(dev, dma->sglen, dma->sglist, dma->handle);
-+
-+err_pages:
-+	for (i = 0; i < dma->nr_pages; i++)
-+		put_page(dma->pages[i]);
-+	kfree(dma->pages);
-+	dma->pages = NULL;
-+	dma->sglist = NULL;
-+	dma->sglen = 0;
-+	dma->nr_pages = 0;
-+	return err;
- }
+ 	/* Sanity check module parms */
+ 	ibmvmc_scrub_module_parms();
  
- int bcm_vk_sg_alloc(struct device *dev,
 
 
