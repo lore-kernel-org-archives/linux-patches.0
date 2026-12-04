@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387709;
-	b=Lml1/UoCeqQI+BnzVWfJhw+9zXcJ6nWxzLcDklDpo9hZdtB8d0Qja0MY7N4D1Asl9A3A
-	 0A1ixO0XCEMQHY8gqk9YmZFM0MbA6TrjCDVVK9Ba54Xgp8gOUl+uf3McWPTv+vfdie0ep
-	 g8H77rzVCknX6HXK1RXXO20rVJJDMQF1QfsBGlaROkXe20IvLoAbOhVU0qQ2R20QXqzCQ
-	 v7hnIp0DGxRp3PP64tFfVY9/p9tzKhKuCaZE3c7J1ZSQh0mqYFtoL20/MzysbUsy3AWfk
-	 f+KnCEFGyklBtDMtNFpVhg62IChjdJQx9Kq9e4nFbPaCIIad+g7hZsRkqnV0LurOy/Q==
+	t=1796387711;
+	b=RqLjCeEDjoH2J1ZLmWLNMg/9CGGSZqls2e21F5hrBuQ/h578BWEcw+oRv4zsGbfoFDzY
+	 x29hkNQ3X8BioLnhCxmoh/wU/U07wBHyBNnkJ0kkDPggiVN4m6fg4cLAVfvGetX9F7/xw
+	 19FE/265rNOD4+/mLnBqehEwM0u/k/PyJrq0QykOFdNOI/hs94Xinl1AfZNWe5VZJhFZz
+	 S5GzfHDraaFIcrsab5rTUDcJ4OEYGnPO7l8cLeiseDsJgR8OWDNTvOUhZLgmvfZeLvJsZ
+	 C032gBZMAUXn68iNzs016WMzCN2HInt7ZlmovSCmsa/Uhnt0xxSo1makY8pBqWuGeSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387709;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387711;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=GszgI89rqo/Iz+88m3nr+2lvEAAyE2Y4bG9Mcb7rj2Y=;
-	b=GRQV4Hf+ULIPOahaAyBHo4HIdLqEvHZFZeEjpo5bFPRfOcuprNwQHYVz5wBwGWuNxAhG
-	 GmEUW+VW8LYXX/5n7Z5PZiAQzCnsK03YP2krrAMzgCZTs91NwhmNfTkC++KLGJsSTC4Ls
-	 EP09kLj3Cm3xEp/5DJlO5mxNJoYi6WkCxNhXyIMzHF5WLFVW5BDEpQ2Ty6jq22/alcuF1
-	 joRPfeyekc2tJIXRCko4bdwsQYDmgYGYxijdiV+vC/0XuQR3l2xE0yDyLRQfNxpfrj3AB
-	 2XxSTARGtmnhHGPcNC/LYS0+bYFimqVajOu4Fusx5nEZrzquYAnsciURxQ8/16M/JGw==
+	bh=xY/zOiN3QZdCytD5igsPMTS95XPx6Y4Cze7XakXAY6Y=;
+	b=4w6asaTl+0+2G/g8WPlLkOut24PoCaLriRyRYtOUKK9NQ/4xnMvbCCkK93nCl598YIzK
+	 mL4/8KCU3qul5vNU4yjElfn1PRTAqEw1GLKQb3cp4l2QUNXPf3rZd4KwcZaAytp1uZCfu
+	 XQ8OpD2CmaMSqplK64pqnZx9rpivIVaQBfOgxOfjQggRdG3EgAzHzhG9Dv/RJiSiVLip5
+	 KgvrSbPGqM6FVtwkDsEn+rL7yD2lNKnOLhshBnZDBCfBiUgos+4hJ1j62zt/W8L3TmwKs
+	 44YA2JiZB+atZ1galhK/9bYmec0y04+z1RrHUox3CIsr4L8afuyCG1T7+xK25/JD8QA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iOlZUJ2t;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SqkfpJGL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C7E9606A322;
-	Fri,  4 Dec 2026 12:35:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8257606A322;
+	Fri,  4 Dec 2026 12:35:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iOlZUJ2t
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD40C1F000C2;
-	Fri,  4 Dec 2026 12:35:08 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SqkfpJGL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 228C41F000C2;
+	Fri,  4 Dec 2026 12:35:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387709;
-	bh=GszgI89rqo/Iz+88m3nr+2lvEAAyE2Y4bG9Mcb7rj2Y=;
+	s=korg; t=1796387711;
+	bh=xY/zOiN3QZdCytD5igsPMTS95XPx6Y4Cze7XakXAY6Y=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iOlZUJ2tp65A1kB9gAV6qbXTBkajGkT0VR4N0j8fdBZbIaCz9vNoHZ7oHNvV3g1uE
-	 C6kl8vfWqt0pqyjjmFr2I+Rk9Gbv/F6xSkxwrvfHqCDAE2iXBL3BCLitoHOr892TRh
-	 pLV9ZwVg+AFl33H31DQ3YBDqPW1pGmi9m53eCjWk=
+	b=SqkfpJGLWspSGCcjbIh7Tl8jgSVw/EsNtmrgbU0ZFHC0YdvfK1R43cTzvUup7PlGh
+	 /kELYVrllHYV+PKL5ZFvOs9EeuFgEIgPgnCGYLyRFIBAchKtVor8teoJz9gKmH7D+p
+	 Cv2WCETrGMAY0LEYHOvkHdE4aGL1K1Vb3GXil2yw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Liu Dalin <liudalin@kylinsec.com.cn>,
-	Linus Walleij <linusw@kernel.org>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Ryan Leung <untilscour@protonmail.com>,
+	Felix Fietkau <nbd@nbd.name>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0321/1059] rtc: ftrtc010: use devm clock APIs to fix use-after-disable in remove
-Date: Fri,  4 Dec 2026 18:57:32 +0900
-Message-ID: <20261204100652.582971333@linuxfoundation.org>
+Subject: [PATCH 6.1 0357/1059] wifi: mt76: fix wcid->pktid corruption in mt76_wcid_cleanup()
+Date: Fri,  4 Dec 2026 18:58:08 +0900
+Message-ID: <20261204100653.517049713@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,146 +68,57 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Liu Dalin <liudalin@kylinsec.com.cn>
+From: Ryan Leung <untilscour@protonmail.com>
 
-[ Upstream commit d41ee317c9907d714014d0d5e4726fbd6acf338e ]
+[ Upstream commit 158c1145fe7ddd82914011a00de7cc3262616b16 ]
 
-The driver mixes devm_rtc_register_device() with manual clock
-disabling in ftrtc010_rtc_remove(). Because the RTC device was
-registered via devm, it remains registered until devres cleanup
-runs after .remove() returns. An unprivileged process holding an
-open /dev/rtc0 file descriptor could issue ioctl(RTC_RD_TIME)
-during this window, triggering MMIO reads on clock-gated hardware
-and causing a synchronous external abort.
+mt76_wcid_cleanup() releases dev->status_lock before calling
+idr_destroy(&wcid->pktid) to tear down the pktid idr. Meanwhile,
+mt76_tx_status_skb_add() from tx.c can concurrently insert into
+that same idr during tx completion handling:
 
-Replace devm_clk_get() + clk_prepare_enable() with
-devm_clk_get_enabled() to tie clock lifecycle to devres. Remove
-the manual .remove() callback and the corresponding error handling
-labels in ftrtc010_rtc_probe().
+	spin_lock_bh(&dev->status_lock);
 
-Fixes: 1d61d2592c1f ("rtc: ftrtc010: Rename to Faraday FTRTC010")
-Assisted-by: Sashiko AI [static analysis]
-Signed-off-by: Liu Dalin <liudalin@kylinsec.com.cn>
-Reviewed-by: Linus Walleij <linusw@kernel.org>
-Tested-by: Liu Dalin <liudalin@kylinsec.com.cn>
-Link: https://patch.msgid.link/0238203A74C9B9F6+20260827080320.3351155-3-liudalin@kylinsec.com.cn
-Signed-off-by: Alexandre Belloni <alexandre.belloni@bootlin.com>
-[ sashal: Changed static void remove signature to static int in the deleted ftrtc010_rtc_remove() context, plus shifted context offsets from earlier changes to this file. ]
+	pid = idr_alloc(&wcid->pktid, skb, MT_PACKET_ID_FIRST,
+			MT_PACKET_ID_MASK, GFP_ATOMIC);
+
+Since idr_destroy() runs outside the lock, it can execute concurrently
+with idr_alloc() on the same idr, corrupting its internal data
+structures. Because idr nodes are freed through the generic slab
+allocator, this corruption can resurface later as an unrelated-looking
+crash anywhere in the kernel that happens to reuse the same freed
+memory.
+
+Fix this by calling idr_destroy() before releasing dev->status_lock,
+so that the table teardown and any concurrent insertion are mutually
+exclusive.
+
+Closes: https://github.com/openwrt/openwrt/issues/24594
+Fixes: bd1e3e7b693c ("mt76: introduce packet_id idr")
+Signed-off-by: Ryan Leung <untilscour@protonmail.com>
+Link: https://patch.msgid.link/20260820-mt76-pktid-idr-race-v1-1-451f176a6495@protonmail.com
+Signed-off-by: Felix Fietkau <nbd@nbd.name>
+[ sashal: Moved idr_destroy(&wcid->pktid) inside the status lock in mt76_packet_id_flush() in mt76.h, since the upstream function mt76_wcid_cleanup() doesn't exist here. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/rtc/rtc-ftrtc010.c | 69 +++++++++-----------------------------
- 1 file changed, 16 insertions(+), 53 deletions(-)
+ drivers/net/wireless/mediatek/mt76/mt76.h | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/drivers/rtc/rtc-ftrtc010.c b/drivers/rtc/rtc-ftrtc010.c
-index 92458e7864d1a..c989574b1fbc6 100644
---- a/drivers/rtc/rtc-ftrtc010.c
-+++ b/drivers/rtc/rtc-ftrtc010.c
-@@ -121,51 +121,33 @@ static int ftrtc010_rtc_probe(struct platform_device *pdev)
- 		return -ENOMEM;
- 	platform_set_drvdata(pdev, rtc);
+diff --git a/drivers/net/wireless/mediatek/mt76/mt76.h b/drivers/net/wireless/mediatek/mt76/mt76.h
+index 6bae36e4f25a7..e6a4bea9f2e3c 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt76.h
++++ b/drivers/net/wireless/mediatek/mt76/mt76.h
+@@ -1452,9 +1452,8 @@ mt76_packet_id_flush(struct mt76_dev *dev, struct mt76_wcid *wcid)
  
--	rtc->pclk = devm_clk_get(dev, "PCLK");
--	if (IS_ERR(rtc->pclk)) {
-+	rtc->pclk = devm_clk_get_enabled(dev, "PCLK");
-+	if (IS_ERR_OR_NULL(rtc->pclk)) {
- 		dev_err(dev, "could not get PCLK\n");
--	} else {
--		ret = clk_prepare_enable(rtc->pclk);
--		if (ret) {
--			dev_err(dev, "failed to enable PCLK\n");
--			return ret;
--		}
-+		return PTR_ERR_OR_ZERO(rtc->pclk);
- 	}
--	rtc->extclk = devm_clk_get(dev, "EXTCLK");
--	if (IS_ERR(rtc->extclk)) {
-+	rtc->extclk = devm_clk_get_enabled(dev, "EXTCLK");
-+	if (IS_ERR_OR_NULL(rtc->extclk)) {
- 		dev_err(dev, "could not get EXTCLK\n");
--	} else {
--		ret = clk_prepare_enable(rtc->extclk);
--		if (ret) {
--			dev_err(dev, "failed to enable EXTCLK\n");
--			goto err_disable_pclk;
--		}
-+		return PTR_ERR_OR_ZERO(rtc->extclk);
- 	}
- 
- 	rtc->rtc_irq = platform_get_irq(pdev, 0);
--	if (rtc->rtc_irq < 0) {
--		ret = rtc->rtc_irq;
--		goto err_disable_extclk;
--	}
-+	if (rtc->rtc_irq < 0)
-+		return rtc->rtc_irq;
- 
- 	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
--	if (!res) {
--		ret = -ENODEV;
--		goto err_disable_extclk;
--	}
-+	if (!res)
-+		return -ENODEV;
- 
- 	rtc->rtc_base = devm_ioremap(dev, res->start,
- 				     resource_size(res));
--	if (!rtc->rtc_base) {
--		ret = -ENOMEM;
--		goto err_disable_extclk;
--	}
-+	if (!rtc->rtc_base)
-+		return -ENOMEM;
- 
- 	rtc_dev = devm_rtc_allocate_device(dev);
--	if (IS_ERR(rtc_dev)) {
--		ret = PTR_ERR(rtc_dev);
--		goto err_disable_extclk;
--	}
-+	if (IS_ERR(rtc_dev))
-+		return PTR_ERR(rtc_dev);
- 
- 	rtc_dev->ops = &ftrtc010_rtc_ops;
- 
-@@ -180,29 +162,11 @@ static int ftrtc010_rtc_probe(struct platform_device *pdev)
- 	ret = devm_request_irq(dev, rtc->rtc_irq, ftrtc010_rtc_interrupt,
- 			       IRQF_SHARED, pdev->name, dev);
- 	if (unlikely(ret))
--		goto err_disable_extclk;
-+		return ret;
- 
- 	ret = devm_rtc_register_device(rtc_dev);
- 	if (ret)
--		goto err_disable_extclk;
+ 	mt76_tx_status_lock(dev, &list);
+ 	mt76_tx_status_skb_get(dev, wcid, -1, &list);
+-	mt76_tx_status_unlock(dev, &list);
 -
--	return 0;
--
--err_disable_extclk:
--	clk_disable_unprepare(rtc->extclk);
--err_disable_pclk:
--	clk_disable_unprepare(rtc->pclk);
--	return ret;
--}
--
--static int ftrtc010_rtc_remove(struct platform_device *pdev)
--{
--	struct ftrtc010_rtc *rtc = platform_get_drvdata(pdev);
--
--	if (!IS_ERR(rtc->extclk))
--		clk_disable_unprepare(rtc->extclk);
--	if (!IS_ERR(rtc->pclk))
--		clk_disable_unprepare(rtc->pclk);
-+		return ret;
- 
- 	return 0;
+ 	idr_destroy(&wcid->pktid);
++	mt76_tx_status_unlock(dev, &list);
  }
-@@ -220,7 +184,6 @@ static struct platform_driver ftrtc010_rtc_driver = {
- 		.of_match_table = ftrtc010_rtc_dt_match,
- 	},
- 	.probe		= ftrtc010_rtc_probe,
--	.remove		= ftrtc010_rtc_remove,
- };
  
- module_platform_driver_probe(ftrtc010_rtc_driver, ftrtc010_rtc_probe);
+ #endif
 -- 
 2.53.0
 
