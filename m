@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382320;
-	b=vtjpdzty5kU86lfVmzJp1QVeX6PuSjlZCdwcemhUYn8qju5Uxx3VwGEaWSYnATHSyrfk
-	 0KRZHfTWmWSPyIXXEcFjFaDISwJPE87gYdW0E22kJxapoQo6Qxas7JFjSdOaCkse4XhK/
-	 WbIbdFqCs4PnmyovD3S8sMqv7wySTN8tEQgPsbD5UzbsGWb/a8mkj+VA79Yx+T8Vu5sso
-	 uezqFuVzrIFb48emIYEMHjc0FxfNmzqAai592LiEe4wjPAvdA7iRbNH6+VNE6c2kJQrR1
-	 CWyp71bTxbiTcapyb7MLF6FVSDAei0O0r3FG4Qgp9/DRwgnM27snVm+LwAd2NkmWl4A==
+	t=1796382323;
+	b=Vbd4bXcD+Bd2M4uTSkn9djoztFJ7J5fAU5U55eztS5zRZ+kw7OuQMKCBJe/Ne6Jqvmca
+	 Vtl2qq/OIPgdL9CDGOxioKWyeX6xhOfa+QxactWXg+B3KFh3njaJbtKlLKmdvJJ0wh8+f
+	 kt+3rImnpCubPIKAFmol57Xyf1BKRPtinUbqYIY1dNKCRMB0hZJFDoqdZ/0YRvrkMDrEH
+	 Q3n6Ay4c5dkz5AfkTKpNsmSl/h7GtmKMObtMg2U0dRVswFzsL8uKdxQBK0TJSbmOO+scs
+	 AF2qldjZA4elErTUOIDyYGpCQqdoj5j1UU4xUqSgqAaUY4iE50g2dtES9yNUt6b9TPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382320;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382323;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=aY6nuzY77rBRysxktnokRrUqcfIRlWAkhqGHUAqE5Bc=;
-	b=WZTcKPz7bQurHJ+YevqncMM8L67XreQvE5su8TH9p+Bi3ZjaGZUnrdIlIqI//vEb0Fnn
-	 rS8DxkeTy+ncOMByjRCiQ2ABhNk9Cb59FZHpxPSZvpA7M4AiSzij48JDInl23vRkP1a7v
-	 ync1MByS6lH6QoyXrXfeUiTMY65ECvDJS3bo8hVp2cXiZ0y73Hg67vBjJK1NygC3f2MFn
-	 iLDnLFUBaS6+woK28S+2Fc+/1a2LzbxGnQirY/KedKRoX4itnoP3hORoNwaAPoZxYy2+v
-	 y3kNsZGH7eVDb/MxmKyE377J5u/PQ4m9n34iLtIQdf2PRumTa3vVvba7IE9lWq1Imxw==
+	bh=nnRCjBzsi0SrCQblag7SF7zHZXwf7PhjMDm3JoQB5Yo=;
+	b=c1/IMEzOG+0pSiz8lRSj4p5h0AsUcgEgg/FD2hnzTWzpb5Bor8ku3PAR6o3fvg96Hy7g
+	 yPhiZ2OyDAWMboszZA0uJ72uydv3gdAEwxrZC2GxPvteY7FISxa6uSxGJ7d0oO6X7zd95
+	 J17eXMJ+jyT9heFP+3Z6S80BlyWMFt/TJf/dT9yT2nHvsZAyqHJdv+HHJkZ58TJUpgaaE
+	 EjCwhEVtM4zTV7EhL2PEH1p6LtNJn3aw5343dwxjbjkATQQ68cSnjWT9ld6l1WwWBODng
+	 jlpEi47vC0bfGb85TwPN/KB5DJ/xdw7i+ZH94xlmiLC5OWixTCGhO1mdasgE840qp3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fMWp1TzS;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IW788A0w;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F6B8606A322;
-	Fri,  4 Dec 2026 11:05:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11E23606A322;
+	Fri,  4 Dec 2026 11:05:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fMWp1TzS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0741D1F0092C;
-	Fri,  4 Dec 2026 11:05:19 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IW788A0w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4215B1F000C2;
+	Fri,  4 Dec 2026 11:05:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382320;
-	bh=aY6nuzY77rBRysxktnokRrUqcfIRlWAkhqGHUAqE5Bc=;
+	s=korg; t=1796382322;
+	bh=nnRCjBzsi0SrCQblag7SF7zHZXwf7PhjMDm3JoQB5Yo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fMWp1TzSkPjaJN4ZqhahD2N3h1pFt8xwZqk7P0OZU6f1pJmZ4pOw8+87w+p8p4/EP
-	 /FPxe5V7mDasi3DYiLRm5aRwH9uf0oYfpwBqaHjALHv6KadingwekLxl8OxOgXQzt1
-	 i5DOX2UXROFJyoDOlhLlv6/+t2se7l39mS96VNo4=
+	b=IW788A0wL/C0vdwoZMeEYpHJ9DAfKyw80qCNkvpuaHT+3iCSfpQxd1vX/P2uxbgJA
+	 I3Uci+RDZxY0y7yzzb6Kbnh8OmpsonIxzZj70tRoYEEoSdQpWh9r2keaYNWglfNZnh
+	 1S6oH+49PIBu2AbUeg/LZ7RPcPRGu5bNQctBmVXc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chen Yuxi <chenyuxi19@huawei.com>,
-	Charles Keepax <ckeepax@opensource.cirrus.com>,
-	Sebastian Krzyszkowiak <sebastian.krzyszkowiak@puri.sm>,
-	Mark Brown <broonie@kernel.org>
-Subject: [PATCH 6.18 401/703] ASoC: wm8962: Fix broken headset button caused by wrong guard constant
-Date: Fri,  4 Dec 2026 19:05:00 +0900
-Message-ID: <20261204100638.494074232@linuxfoundation.org>
+	Justinien Bouron <jbouron@amazon.com>,
+	Gunnar Kudrjavets <gunnarku@amazon.com>,
+	Damien Le Moal <dlemoal@kernel.org>,
+	Niklas Cassel <cassel@kernel.org>
+Subject: [PATCH 6.18 402/703] ata: libata-core: Add max sector quirk to INTEL SSDSCKKB240G8
+Date: Fri,  4 Dec 2026 19:05:01 +0900
+Message-ID: <20261204100638.521937667@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -69,48 +69,49 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chen Yuxi <chenyuxi19@huawei.com>
+From: Justinien Bouron <jbouron@amazon.com>
 
-commit fd3b0fc97ea72d027359e7603a1224703cec1864 upstream.
+commit a12cc63129380a5364e787d92b30a3257f66c250 upstream.
 
-Commit e59075211902 ("ASoC: wm8962: Don't report a microphone if
-it's shorted to ground on plug") guards the mic short report by
-testing wm8962->mic_status against WM8962_MICDET_STS.  But mic_status
-stores the reported jack status, composed of SND_JACK_MICROPHONE and
-SND_JACK_BTN_0, which never has WM8962_MICDET_STS set.  The guard is
-therefore always true, so every mic short event reports nothing.
+INTEL SSDSCKKB240G8 with firmware version XC311102 runs into FPDMA
+timeout errors when queue/max_sectors_kb is set to
+BLK_DEF_MAX_SECTORS_CAP = 4096KiB / 8192 sectors. Similar to model
+SSDSC2KG480G8, the issue disappears when setting this max size to 8191
+sectors, thus apply the same quirk.
 
-Pressing the button on a TRRS headset shorts the mic pin to ground,
-which used to be reported as SND_JACK_BTN_0.  After that commit the
-button press is silently dropped, breaking the headset button on all
-wm8962 boards using the mic detect path.
+Firmware version X5A1ME59 for SSDSCKKB240G8 is un-affected by this bug
+thus keep the quirk specific to firmware XC311102.
 
-Test mic_status against SND_JACK_MICROPHONE instead, restoring the
-intended behaviour: suppress the report only when no microphone was
-previously detected, i.e. a TRS plug in a TRRS socket.
-
-Fixes: e59075211902 ("ASoC: wm8962: Don't report a microphone if it's shorted to ground on plug")
+Fixes: 9b8b84879d4a ("block: Increase BLK_DEF_MAX_SECTORS_CAP")
+Signed-off-by: Justinien Bouron <jbouron@amazon.com>
+Reviewed-by: Gunnar Kudrjavets <gunnarku@amazon.com>
 Cc: stable@vger.kernel.org
-Signed-off-by: Chen Yuxi <chenyuxi19@huawei.com>
-Reviewed-by: Charles Keepax <ckeepax@opensource.cirrus.com>
-Reviewed-by: Sebastian Krzyszkowiak <sebastian.krzyszkowiak@puri.sm>
-Link: https://patch.msgid.link/20261117070516.3861828-1-chenyuxi19@huawei.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
+Link: https://lore.kernel.org/r/20261116205430.44305-1-jbouron@amazon.com
+Signed-off-by: Niklas Cassel <cassel@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- sound/soc/codecs/wm8962.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/ata/libata-core.c |    3 +++
+ 1 file changed, 3 insertions(+)
 
---- a/sound/soc/codecs/wm8962.c
-+++ b/sound/soc/codecs/wm8962.c
-@@ -3083,7 +3083,7 @@ static void wm8962_mic_work(struct work_
- 		/* Don't report a microphone if it's shorted right after
- 		 * plugging in, as this may be a TRS plug in a TRRS socket.
- 		 */
--		if (!(wm8962->mic_status & WM8962_MICDET_STS))
-+		if (!(wm8962->mic_status & SND_JACK_MICROPHONE))
- 			status = 0;
- 	}
+--- a/drivers/ata/libata-core.c
++++ b/drivers/ata/libata-core.c
+@@ -4131,6 +4131,7 @@ static const struct ata_dev_quirk_value
+ 	{ "LITEON EP1-*",		NULL,		1024 },
+ 	{ "DELLBOSS VD",		"MV.R00-0",	8191 },
+ 	{ "INTEL SSDSC2KG480G8",	"XCV10120",	8191 },
++	{ "INTEL SSDSCKKB240G8",	"XC311102",	8191 },
+ 	{ },
+ };
  
+@@ -4401,6 +4402,8 @@ static const struct ata_dev_quirks_entry
+ 						ATA_QUIRK_MAX_SEC },
+ 	{ "INTEL*SSDSC2CT*",		NULL,	ATA_QUIRK_ZERO_AFTER_TRIM |
+ 						ATA_QUIRK_NO_FUA },
++	{ "INTEL SSDSCKKB240G8", "XC311102",	ATA_QUIRK_ZERO_AFTER_TRIM |
++						ATA_QUIRK_MAX_SEC },
+ 	{ "INTEL*SSD*",			NULL,	ATA_QUIRK_ZERO_AFTER_TRIM },
+ 	{ "SSD*INTEL*",			NULL,	ATA_QUIRK_ZERO_AFTER_TRIM },
+ 	{ "Samsung*SSD*",		NULL,	ATA_QUIRK_ZERO_AFTER_TRIM },
 
 
