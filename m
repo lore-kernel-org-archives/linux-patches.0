@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384306;
-	b=ob8nb3ZqbR3NPw4fpEZFEhmYx9rLAuJ4cYpaewtQZvmdNe3r6tNc62WtpiWElgaXy0LM
-	 MzhMvNbsqaGQX3zp5LwaAmSBlFTr9iqhlbwguOc3aJ5k7uzKfO/h5mm5eI+dqMVUs9kox
-	 zwlJwX0r1YrgFWw10aWt0lrxKPYamI3JfSr7zRyg70Ibw9e4pZIYho7Tst0M76sMIAgTi
-	 AnG6sZHKOMM0V85IOLcAC/y2dfOFEonI080ZsCxUi/JpVFR53xIPGEaSL7mMGZ65287vQ
-	 lA2A1k8uru7djOmO6RuUw8Y1PDp1Qq04HlcDary8SaRp1NxAx6qXsiCJYFVne0RE+VQ==
+	t=1796384308;
+	b=BzL6hYEuGzjYiJgkXlsqYWeg3dyldEAdoduxCfscF8oKBJmVPVWb8LxQK8eVg+IERZwm
+	 vF/kR3D7FeMmVsOB5QOgJZdN6wXCKEIPI4jJ+wYCcyf54QYYIOKyjH9HmqA6GZyGhQo1a
+	 kXKdYrXvitEI3bQWtA8kr94jZISEwY76cnOgVjTLlTUo/ajWh41bnm6FDCNss14gXZpii
+	 Jk9IiYT1a4663YA2QpE/EHmahCZmm7qby8gcDs9+BgPPzxHNerqGwf8B3+I28NhkF2SVU
+	 Ca80cZd/3bdM/upUdIWurFPYj2fimYaS1Co4MA1fXagG0s9iwl4MsDtBI09iQn+YB7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384306;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384308;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=d6/96DEZEKMjZJjW9YoaddOS3W2dFhXl/31z9YFZhn0=;
-	b=wPO+70CjJhu5VwFW631WtNEVT2yOn4mFpNXzfUAjDpExjarb90Oz+fVcD8K75/166IFR
-	 1HAuVX5IKPyu11zuE+MhcYoNSOgq2C843L66WuHwDgSl1FcQTV6rgcnq7MC7m/EAhFrzG
-	 8LfOdKZcq4OIa/ZPIS6GVw1rxyN7EIn1Ks700Wz8hcCO0T7/4eAyoeBSR5fS9AdUtdzXA
-	 zm4p1M35jF5kP/l+JRFeaVIP6DaAHMqxfq5jUxCk70RNEGQzfr8Vt7bLZDRbwIhzDso3R
-	 hqixI2JvmhjExQJ24gQnN8ouXxsVeRaXrslw1OvHefFEg6WYi0pK/r1YZ1lBEYtv9RA==
+	bh=lejauQSPbeozUxdkvQ0ozAK/YQ/x8XaG/SHgBQTmzyQ=;
+	b=o0wQ3ZasEVnrCrX4WKMezaU0Q9inVeniBn80pB548Ukd8Z0IDV0gzb73rwaCr/AfKTZX
+	 fv78rO9izoNjT8zHxQQVLg5r4rFMQLxZRFjaCl4V6eodeYdwMB3Jqsex5woRHud1fElrm
+	 iyeFM+ai/q7CQrJ0kdoE+PxcoVQYvlPZsqjV57Sn52hYijB9GvYqPr7Yw321wGfPbh9YP
+	 iNVpg8pTcS8ZsWHnLwbw1Ho9UBNEgpBqPAypxRfUIJjw6n5yt3RcPIscxo3Y9dtgNcVWP
+	 7V3OMx2JeM/7LKUgnoU0pdM3yGQOgNDqKhRVJEkzhtzqTw59kkK4LIT08p6FaC82CGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Utm2HL9N;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iqGgpXUV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3445A606A322;
-	Fri,  4 Dec 2026 11:38:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E9F0606A322;
+	Fri,  4 Dec 2026 11:38:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Utm2HL9N
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A14AC1F000C2;
-	Fri,  4 Dec 2026 11:38:25 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iqGgpXUV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBA171F000CE;
+	Fri,  4 Dec 2026 11:38:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384306;
-	bh=d6/96DEZEKMjZJjW9YoaddOS3W2dFhXl/31z9YFZhn0=;
+	s=korg; t=1796384308;
+	bh=lejauQSPbeozUxdkvQ0ozAK/YQ/x8XaG/SHgBQTmzyQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Utm2HL9Niwu56wpzmZmLvwkP3KK4KFOeYS5B83G/4YXzM+iYezkr5rxBAoUDsNV3Q
-	 G29rduPOxXX4upxz7GkVPEE1ZLSGXduZE8oBtC0/wqMZ6xCAk4Ay/5ncUF8xEsawFH
-	 r5nxdVJ8X2z3gAPLM57i53o4uTND9mjmZVWHqwD8=
+	b=iqGgpXUVmnWz/Dnh7FFoyHfq/gnSIx8q8f7cGn9A8bwM83AQPvc1jtwN52EX86Hiv
+	 LXFVAMU8PWOIE5pM7TsvkqapSLgOUTlM7BxY1SfX8OKU67TXpyC1OqByk+caJGXhUy
+	 RUtwVu/wGDDpvPkhdb5hGw3RfcMJQOQpHUc4xljQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Linfeng Sun <linfeng.sun.dev@gmail.com>,
-	"Michael S. Tsirkin" <mst@redhat.com>,
+	Chris Mason <mason@kernel.org>,
+	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0095/1167] vdpa_sim: serialize IOTLB updates with dataplane access
-Date: Fri,  4 Dec 2026 18:52:02 +0900
-Message-ID: <20261204100704.573746314@linuxfoundation.org>
+Subject: [PATCH 6.6 0069/1167] bpf: Limit the SRH length in bpf_lwt_seg6_adjust_srh()
+Date: Fri,  4 Dec 2026 18:51:36 +0900
+Message-ID: <20261204100703.876969937@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,94 +68,46 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Linfeng Sun <linfeng.sun.dev@gmail.com>
+From: Chris Mason <mason@kernel.org>
 
-[ Upstream commit 8517ed4429a2eefd002dce00ea46e23e6714350b ]
+[ Upstream commit ac159f39b252971141c49b68a27de0b637debfad ]
 
-The simulator translates IOTLB entries into iovecs or bvecs under
-iommu_lock, then drops the lock before copying data. A concurrent DMA
-unmap can delete the mapping and release its pinned backing pages while
-the copy is still in progress, leading to a UAF in _copy_from_iter().
+bpf_lwt_seg6_adjust_srh() lets an End.BPF prog change the size of the TLVs
+in the SRH. The helper keeps the SRH length in srh_state->hdrlen, in bytes
+and without the first 8 bytes. Later seg6_bpf_has_valid_srh() writes it to
+srh->hdrlen, an 8-bit field in units of 8 bytes. But srh_state->hdrlen has
+no upper limit, and the cast to u8 can truncate it. After that,
+seg6_validate_srh() gets the SRH length from srh->hdrlen, and thus it can
+accept the SRH. Then srh->hdrlen is too small, and a parser reads TLVs as
+the subsequent header.
 
-Use the existing simulator mutex to serialize DMA map changes with the
-full backend work function. Also make vhost-vdpa stop device access before
-unpinning the backing pages. Otherwise, waiting in the simulator DMA unmap
-callback happens after the pages have already been released and cannot
-protect their lifetime.
+Return -EFAULT when the new srh_state->hdrlen is larger than 2040, the
+largest length that srh->hdrlen can hold. To replace a TLV in the largest
+SRH, a prog can no longer add bytes first. It must remove bytes first.
 
-Keep iommu_lock for the IOTLB table itself and avoid adding a second
-long-lived lock to the simulator.
-
-I found this bug myself, though the patch was written with AI assistance.
-
-Fixes: 2c53d0f64c06 ("vdpasim: vDPA device simulator")
-Assisted-by: OpenAI-Codex:GPT-5
-Signed-off-by: Linfeng Sun <linfeng.sun.dev@gmail.com>
-Message-ID: <20260911-fix-vdpa-iotlb-lifetime-v3-1-8766d371748e@gmail.com>
-Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+Fixes: fe94cc290f53 ("bpf: Add IPv6 Segment Routing helpers")
+Signed-off-by: Chris Mason <mason@kernel.org>
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://patch.msgid.link/20261101190535.1454146-19-alexei.starovoitov@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/vdpa/vdpa_sim/vdpa_sim.c | 4 ++++
- drivers/vhost/vdpa.c             | 3 ++-
- 2 files changed, 6 insertions(+), 1 deletion(-)
+ net/core/filter.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/vdpa/vdpa_sim/vdpa_sim.c b/drivers/vdpa/vdpa_sim/vdpa_sim.c
-index b7d24faa8af3e..f11e73123f403 100644
---- a/drivers/vdpa/vdpa_sim/vdpa_sim.c
-+++ b/drivers/vdpa/vdpa_sim/vdpa_sim.c
-@@ -671,6 +671,7 @@ static int vdpasim_dma_map(struct vdpa_device *vdpa, unsigned int asid,
- 	if (asid >= vdpasim->dev_attr.nas)
- 		return -EINVAL;
+diff --git a/net/core/filter.c b/net/core/filter.c
+index 50078e5549d79..4b6b45da40400 100644
+--- a/net/core/filter.c
++++ b/net/core/filter.c
+@@ -6710,6 +6710,9 @@ BPF_CALL_3(bpf_lwt_seg6_adjust_srh, struct sk_buff *, skb, u32, offset,
+ 		return -EFAULT;
+ 	if (unlikely(len < 0 && (void *)((char *)ptr - len) > srh_end))
+ 		return -EFAULT;
++	/* The length field of the SRH has 8 bits, in units of 8 bytes. */
++	if (unlikely(len > (U8_MAX << 3) - srh_state->hdrlen))
++		return -EFAULT;
  
-+	mutex_lock(&vdpasim->mutex);
- 	spin_lock(&vdpasim->iommu_lock);
- 	if (vdpasim->iommu_pt[asid]) {
- 		vhost_iotlb_reset(&vdpasim->iommu[asid]);
-@@ -679,6 +680,7 @@ static int vdpasim_dma_map(struct vdpa_device *vdpa, unsigned int asid,
- 	ret = vhost_iotlb_add_range_ctx(&vdpasim->iommu[asid], iova,
- 					iova + size - 1, pa, perm, opaque);
- 	spin_unlock(&vdpasim->iommu_lock);
-+	mutex_unlock(&vdpasim->mutex);
- 
- 	return ret;
- }
-@@ -691,6 +693,7 @@ static int vdpasim_dma_unmap(struct vdpa_device *vdpa, unsigned int asid,
- 	if (asid >= vdpasim->dev_attr.nas)
- 		return -EINVAL;
- 
-+	mutex_lock(&vdpasim->mutex);
- 	spin_lock(&vdpasim->iommu_lock);
- 	if (vdpasim->iommu_pt[asid]) {
- 		vhost_iotlb_reset(&vdpasim->iommu[asid]);
-@@ -698,6 +701,7 @@ static int vdpasim_dma_unmap(struct vdpa_device *vdpa, unsigned int asid,
- 	}
- 	vhost_iotlb_del_range(&vdpasim->iommu[asid], iova, iova + size - 1);
- 	spin_unlock(&vdpasim->iommu_lock);
-+	mutex_unlock(&vdpasim->mutex);
- 
- 	return 0;
- }
-diff --git a/drivers/vhost/vdpa.c b/drivers/vhost/vdpa.c
-index 72a60ab7465e4..f0d63e3b5f176 100644
---- a/drivers/vhost/vdpa.c
-+++ b/drivers/vhost/vdpa.c
-@@ -916,6 +916,8 @@ static void vhost_vdpa_pa_unmap(struct vhost_vdpa *v, struct vhost_iotlb *iotlb,
- 	unsigned long pfn, pinned;
- 
- 	while ((map = vhost_iotlb_itree_first(iotlb, start, last)) != NULL) {
-+		/* Stop device access before releasing the pinned pages. */
-+		vhost_vdpa_general_unmap(v, map, asid);
- 		pinned = PFN_DOWN(map->size);
- 		for (pfn = PFN_DOWN(map->addr);
- 		     pinned > 0; pfn++, pinned--) {
-@@ -925,7 +927,6 @@ static void vhost_vdpa_pa_unmap(struct vhost_vdpa *v, struct vhost_iotlb *iotlb,
- 			unpin_user_page(page);
- 		}
- 		atomic64_sub(PFN_DOWN(map->size), &dev->mm->pinned_vm);
--		vhost_vdpa_general_unmap(v, map, asid);
- 		vhost_iotlb_map_free(iotlb, map);
- 	}
- }
+ 	if (len > 0) {
+ 		ret = skb_cow_head(skb, len);
 -- 
 2.53.0
 
