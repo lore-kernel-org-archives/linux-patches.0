@@ -1,51 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384195;
-	b=ke+MYmyd2I6J+QiWNhbTLSKvw60RX/r4AG7/ovn7j5POK2YIiTroKGtLuICUUDyGPV5W
-	 DyMzS6BpFIAAw24gdHlmaVMYYMhQVcvqnE7ZsyY3jeD8hwz2nli7XdDrXjOMgGuqbdqoz
-	 /1gayTpPrZ26+yiekP3Ef3Vg4QRU3c5Kvn7zLwUrjbQS1FNQSg9z0M+blXQ74VcShqCqH
-	 5iMn6b5orxJzTYU1t59DZkLeBNz6q0wgd4sUxiYUjCc0piYyW6cPpdU/UysmzW9kVM7MU
-	 8pXGfCcBJncfoy7TaWStUQ6htXytRXQe3ruNaSPFOVkEGKXDlgU2uln8kFvSZG2v85A==
+	t=1796384197;
+	b=MDvzdhZqayT7zx6xfoda5QecRd4SzfNCI+vsOpMCrKbh/eEsprdgTRAmANFcZ26zYX8y
+	 7J+DtW4Dz5PAM4tfgpheQkFL5yi5znq9yVruwn+nL/IEWZNHJO4uzPMj6+quOF8GpztWF
+	 LZoaGejG2FyPrkPY6W1glcvmHyxYS5T1Gc14wvKoxwPW5Yt+ycKgmUejqOimS6Oa4Muil
+	 4olCdida+XLzDQuNd4041Lp5sefTYXLiDeyL0PH77zTMLHkUA1qFtRT4cQW5ejAcl9lmQ
+	 jv/OXRFpgYCBMsj1cdqhMDPc3nwit5F2YVand0HTr5Ne/6nAuXHYHDNou3fm3SGE4hQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384195;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384197;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=tQmH/xPw7UYOybpHXVBIrKtmJJeC1wobrn94tyRg1Ng=;
-	b=W41FA3v9jVXHz1uciL5fdbOkN8TAARucnz15E9C0RGz004s7/U1KCFAvD6n9w99b4lp9
-	 5SBJJEA6w679VDXPyColR2kQQhrMnl1E8p8mZ5QGfXuSfs9jxyg/xHQckQhiuagjMHHSn
-	 4XBO0s5LZfLTyY0Yp4wlKEQOHkSyuS6i7181Fbze1n+UkJE48TnnNixj53/vg1Eq1q+iY
-	 b7f1+TVvkOp+vUG3UpBVXb3YCc0e0kuYI+TL8XxQMV2I4GRnrD3iUR760ahUsDgEaOCyP
-	 fxkPqzt9ndzdvktruE33/FgN2aUtWUTE7BXHX67IQA8rr4mn+NVBNa7ANwTHD5/b2+w==
+	bh=fNPHmlBSoJp/YAd/+GdCfoaNrdCK/KHU8g1a/T8swzo=;
+	b=UxOvmTfjl3owxC5FJdtip9fO0Qi/wmgBXhIStEbVTYt8FATZpYbsOb+TcYiQhocvAKPu
+	 dC+DSZSW6IFE79nYkNYR7vy3b1DJ1oIvbe/0fdgQHroBvhCCsh2JbMf81nNuZ+20iMtdE
+	 pXqmIWI6mFPHOVvgugxiuUjS5DJIP+AKjfVUYgjihtbiOsTDioUTzuJ1TkzfTMGf/ruXM
+	 rS3a0xZowF6xtaIPw5oCios274LUHlZPs2ugw3t6KqwxL/QuOPE/ZBKvX+C3vcjayraJZ
+	 o2FV6Ti8Ih5bprK0Q1eWLIpr6gGFhjyDSCUTjDxW2NNFpDMksAfXUpbUXRv62ak6ppg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MmzT+YoH;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="JZ+8s4/J";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBA0F606A322;
-	Fri,  4 Dec 2026 11:36:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6029606A338;
+	Fri,  4 Dec 2026 11:36:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MmzT+YoH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12B3F1F000C2;
-	Fri,  4 Dec 2026 11:36:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JZ+8s4/J
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D6491F00931;
+	Fri,  4 Dec 2026 11:36:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384195;
-	bh=tQmH/xPw7UYOybpHXVBIrKtmJJeC1wobrn94tyRg1Ng=;
+	s=korg; t=1796384197;
+	bh=fNPHmlBSoJp/YAd/+GdCfoaNrdCK/KHU8g1a/T8swzo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MmzT+YoHAgtU/mPvNld/gYmwWZwtUxiexsoAWferG4Z9prV75dxQmEEiSAcln6Rzt
-	 yC9Vy4FXaejxZmIPXHQ5+CYZWgn3MstGSV8Nd9Hj0XSDVSExoMrFcsqTuHE2HXAq9M
-	 48C/31PFrCjw398en2OsSqRgDRoGII2TTbT6nG68=
+	b=JZ+8s4/JOMZpWt17sgm3W+ueHboF5kxddCQ+5Elauk/VvWuhggMewIkMeER9rNgGQ
+	 T6/cv02EjFapVUpNX5lz7F9cyHBUZ/bSyUR4jJtWfFNAKCVM8K0LgVNwqIEZmsSVeZ
+	 It4q1zKNuJ/c4NXP7Lfn4a9HvAWtRctGHrpwxja0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sinan Turunc <enscrpt@pm.me>,
 	Jarkko Sakkinen <jarkko@kernel.org>
-Subject: [PATCH 6.12 536/555] KEYS: serialise key instantiation against keyctl_chown_key()
-Date: Fri,  4 Dec 2026 19:09:39 +0900
-Message-ID: <20261204100629.080618355@linuxfoundation.org>
+Subject: [PATCH 6.12 537/555] KEYS: trusted: Update static calls before init
+Date: Fri,  4 Dec 2026 19:09:40 +0900
+Message-ID: <20261204100629.107250291@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -67,104 +66,51 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Sinan Turunc <enscrpt@pm.me>
+From: Jarkko Sakkinen <jarkko@kernel.org>
 
-commit 899af9ffd2671351e5402d572934dd59b5e91ae5 upstream.
+commit f8b462c497549e9991299156ed0e019eae8524f1 upstream.
 
-keyctl_chown_key() looks up the target key by calling lookup_user_key()
-with the KEY_LOOKUP_PARTIAL flag. That flag lets a caller with
-CAP_SYS_ADMIN change the UID of an uninstantiated key during construction.
-When the UID changes, keyctl_chown_key() replaces key->user under key->sem
-and drops the old reference with key_user_put().
+Given that the static calls are updated only after ->init() returns, an
+added trusted key can race with the callback initializations. This can
+ultimately lead into null dereference as static_call() is used unchecked.
 
-__key_instantiate_and_link() and key_reject_and_link() hold
-key_construction_mutex during instantiation, but neither function takes
-key->sem. Both functions increment key->user->nikeys, and
-__key_instantiate_and_link() also calls key->type->instantiate() without
-holding key->sem. When a key is in quota and its size changes,
-key_payload_reserve() reads key->user seven times without key->sem. Those
-reads include spin_lock_irqsave(&key->user->lock, flags) at the start and
-spin_unlock_irqrestore(&key->user->lock, flags) at the end.
+Address the bug by updating the static calls before invoking ->init(), and
+roll back on failure.
 
-If keyctl_chown_key() swaps key->user between those two calls,
-key_payload_reserve() unlocks the new owner's spinlock and leaves the old
-spinlock held. By source inspection, key_user_put() can also kfree() the
-old struct key_user while instantiation still dereferences it. That struct
-key_user use-after-free was found by reading the code and did not trigger
-during our KASAN runs.
-
-  =====================================
-  WARNING: bad unlock balance detected!
-  7.4.0-rc2-g23c62304dde2 #3 Not tainted
-  -------------------------------------
-  request-key/163 is trying to release lock (&candidate->lock) at:
-  [<ffffffff82698fff>] key_payload_reserve+0x29f/0x370
-  but there are no more locks to release!
-
-  other info that might help us debug this:
-  locks held by request-key/163: 2, on CPU#3:
-   #0: ffffffff871c10a0 (key_construction_mutex){+.+.}-{4:4}, at: __key_instantiate_and_link+0x38/0x370
-   #1: ffff88800de4a8b8 (&candidate->lock){..-.}-{3:3}, at: key_payload_reserve+0x160/0x370
-
-  Call Trace:
-   lock_release+0x286/0x2e0
-   _raw_spin_unlock_irqrestore+0x1a/0x50
-   key_payload_reserve+0x29f/0x370
-   generic_key_instantiate+0x42/0x230
-   __key_instantiate_and_link+0xd7/0x370
-   key_instantiate_and_link+0x40d/0x4b0
-   keyctl_instantiate_key_common+0x2d2/0x450
-   keyctl_instantiate_key+0x167/0x180
-   __do_sys_keyctl+0x391/0x550
-
-Take key->sem for write with down_write_nested(&key->sem, 2) inside
-key_construction_mutex in __key_instantiate_and_link() and
-key_reject_and_link().
-
-Fixes: 5801649d8b83 ("[PATCH] keys: let keyctl_chown() change a key's owner")
-Cc: stable@vger.kernel.org
-Signed-off-by: Sinan Turunc <enscrpt@pm.me>
-Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
-Link: https://lore.kernel.org/r/20261121111246.3478-1-enscrpt@pm.me
+Cc: stable@vger.kernel.org # v5.15+
+Fixes: 31de287345f4 ("KEYS: trusted: Rollback init_trusted() consistently")
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- security/keys/key.c |    4 ++++
- 1 file changed, 4 insertions(+)
+ security/keys/trusted-keys/trusted_core.c |   15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
---- a/security/keys/key.c
-+++ b/security/keys/key.c
-@@ -440,6 +440,7 @@ static int __key_instantiate_and_link(st
- 	ret = -EBUSY;
+--- a/security/keys/trusted-keys/trusted_core.c
++++ b/security/keys/trusted-keys/trusted_core.c
+@@ -362,14 +362,19 @@ static int __init init_trusted(void)
+ 		if (!get_random)
+ 			get_random = kernel_get_random;
  
- 	mutex_lock(&key_construction_mutex);
-+	down_write_nested(&key->sem, 2);
- 
- 	/* can't instantiate twice */
- 	if (key->state == KEY_IS_UNINSTANTIATED) {
-@@ -472,6 +473,7 @@ static int __key_instantiate_and_link(st
++		static_call_update(trusted_key_seal, trusted_key_sources[i].ops->seal);
++		static_call_update(trusted_key_unseal, trusted_key_sources[i].ops->unseal);
++		static_call_update(trusted_key_get_random, get_random);
++		migratable = trusted_key_sources[i].ops->migratable;
++
+ 		ret = trusted_key_sources[i].ops->init();
+ 		if (!ret) {
+-			static_call_update(trusted_key_seal, trusted_key_sources[i].ops->seal);
+-			static_call_update(trusted_key_unseal, trusted_key_sources[i].ops->unseal);
+-			static_call_update(trusted_key_get_random, get_random);
+-
+ 			trusted_key_exit = trusted_key_sources[i].ops->exit;
+-			migratable = trusted_key_sources[i].ops->migratable;
++		} else {
++			static_call_update(trusted_key_seal, NULL);
++			static_call_update(trusted_key_unseal, NULL);
++			static_call_update(trusted_key_get_random, NULL);
++			migratable = 0;
  		}
- 	}
  
-+	up_write(&key->sem);
- 	mutex_unlock(&key_construction_mutex);
- 
- 	/* wake up anyone waiting for a key to be constructed */
-@@ -608,6 +610,7 @@ int key_reject_and_link(struct key *key,
- 	}
- 
- 	mutex_lock(&key_construction_mutex);
-+	down_write_nested(&key->sem, 2);
- 
- 	/* can't instantiate twice */
- 	if (key->state == KEY_IS_UNINSTANTIATED) {
-@@ -631,6 +634,7 @@ int key_reject_and_link(struct key *key,
- 			key_invalidate(authkey);
- 	}
- 
-+	up_write(&key->sem);
- 	mutex_unlock(&key_construction_mutex);
- 
- 	if (keyring && link_ret == 0)
+ 		if (!ret || ret != -ENODEV)
 
 
