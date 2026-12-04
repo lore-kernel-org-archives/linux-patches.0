@@ -1,50 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385746;
-	b=XTUVRtbXbFMZYbf5XyOyVfsa6pqzFWRRe9lZy3XJOOEzezlhNtvuWa2bssPaDsPvuoFt
-	 6v3d2vMpn59TFVKWCWLSeU7dbatbM1ROkQys/SuJWVGlqdaMHx49tR/8PBpUPPIwVGxUb
-	 qmAYzVdD689zXxyxGP1m14L7Tjqrw03azM/DcPwoYP4nXWl2LOGLCaj+N8ZHPoSbCR9Ar
-	 lQ3jSYdyYaFQpkbu1AgcfyZMOFfr8Arl1VL/8pHvSDcTxoaF7nzuQhWYTMCN9FA4UobdQ
-	 iAsjtPHrDNk1EFaxnTzHSwBFb80JB/ixvwMHtmltf337OjVkP/z75RF9sLlN6O9mVqw==
+	t=1796385748;
+	b=l+MEmIRTODwAV7QNDCZ+SJH5qUXWr/SDeTmtPw5T//zJzqovM5xJkLCa8gKX2UDSW3kP
+	 2yuWwPlKGxzBJcbv6mwKIPJda2bXlHhRIcQFUfQaiLKippE9vbxzjTJIyvnoqZqoygARx
+	 JKjaadyMThVMfm3CZaSoKFInLVXGHTW2hLtx3tsF0xFgLAaCnYz5lXHnWxAhn3+JLmkie
+	 1dqzmhREnRVpZnxePR0p4H/3twzusPnZgr3u3hBV0ttFj5o0tRAAvnK1hhAEoQAdI9fI1
+	 flzR2Wf+RUYtqncytI3K6+MhrP/M4IsrGZ411vZpFsAmuimSjdMTwRgHl5U0GyUe+xg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385746;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385748;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=17y09g8sA6lml/GHW42hLOi9zSqZCxuhUs6UcGKzUTU=;
-	b=pdMybF+/ruXoqTHcegGpiU1DYeP8o9OWZw6pFXWu9lykoxDw9OH2oY/FOIQt7NPE5Ctv
-	 XpWK4YKNRKb9iptq0Z66tNUzNho93Hc9s587Kjhmgd6NwljzY49aG5UVlANaMjs0TwF+y
-	 OvkIrOA//Aw3TNyIv946Sk1QIfxIXio7j+mBuFnRv5lqzoCXgNXF1byNi3SUe9qFFBt2G
-	 qnNR200ZhERhSO5oyIsZGiFOH+15eX4ssM6pewMU/gOnNP+EjvcGQyZbYbJK1oIMGHaJs
-	 8A/eePuH7+frVEHxbOYS6ZwR/JgGrFtE5cZJhKZEok1tnFEVy/AyCqetAanpN7ey+Yw==
+	bh=miXXs5bJQP8Z4jJlQDcSavc4ydOt+tf9HiRiDwxyh1E=;
+	b=ua5l20dtIYaOlWHTCg4G3FU0J91Khgyvt7gPf6kjbN/SXX2VXtR0V6sDwktYDxs5U0+B
+	 2uo1mhiGVxu8XLUHiwjPMnBgGaqWezCLD1NSTA7Z/qr1BB1f9TMnlQGk3JzgiaWvVJTsS
+	 8Vjz0YfyT3B4Tw5pr19WL3WGMYKGgRSM8J7vODAfThI/avKHDBOBa/Cj+NLwzOQ9IuS59
+	 qrM3QMIjUcfJfaEN/xgwaWiA/hCrqfDteEQCbhe/VaVrEB2zNkdpQLdNLSz6mN1AgBkJz
+	 8B+MmjowW6wam6RdXZNqe7yA4eAKGUNnLqauVZTaXdicsmENHunt/zGaDgiJh3hRcDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dnouGjCd;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RxYbDtW0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F033E606A32F;
-	Fri,  4 Dec 2026 12:02:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2553C606A330;
+	Fri,  4 Dec 2026 12:02:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dnouGjCd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C6001F000CE;
-	Fri,  4 Dec 2026 12:02:25 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RxYbDtW0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 993FD1F000C2;
+	Fri,  4 Dec 2026 12:02:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385745;
-	bh=17y09g8sA6lml/GHW42hLOi9zSqZCxuhUs6UcGKzUTU=;
+	s=korg; t=1796385748;
+	bh=miXXs5bJQP8Z4jJlQDcSavc4ydOt+tf9HiRiDwxyh1E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dnouGjCdECbL8bCKRGsVWgod0HbwrUQRPaMZSTgKbmLheSOTnCIEaOoiDd27hXOGU
-	 NzrqWesjLFRejENEkVa7+ly/X6XO5A7KoxsQfjv4gMBtga3VRsD/y13pxRGz5GQkoi
-	 FQwX9sZ06QMHBotbWXBcOzZF8rYyfwK6Sy2UVjVU=
+	b=RxYbDtW00Eqc1uluDPZ+IR28xLDiD4wjRdjpq5MUG6svmJhqK4Z8LifTH9Zf35Q0y
+	 xuo9UsECTA0/OcPp8vGeUBIZ9T7WbNc5y312xI9gFa1n+l85uKJFiQ2NSWYcLoOj+Q
+	 vNA0G8CDJMPU1rjgAoEPDThDe8dhaWT+5VGBUo+0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Jiri Slaby (SUSE)" <jirislaby@kernel.org>
-Subject: [PATCH 6.6 0637/1167] tty: fix misapplied compat_ptr() in tty_compat_ioctl()
-Date: Fri,  4 Dec 2026 19:01:04 +0900
-Message-ID: <20261204100718.648865045@linuxfoundation.org>
+	stable <stable@kernel.org>,
+	Dan Drown <dan-netdev@drown.org>,
+	Johan Hovold <johan@kernel.org>
+Subject: [PATCH 6.6 0638/1167] USB: cdc-acm: fix NULL-deref on hangup
+Date: Fri,  4 Dec 2026 19:01:05 +0900
+Message-ID: <20261204100718.676758057@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -66,44 +68,63 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jiri Slaby (SUSE) <jirislaby@kernel.org>
+From: Johan Hovold <johan@kernel.org>
 
-commit 895dc0eaa2779ff46a0b2a20b5ce9eb0b1125cb2 upstream.
+commit bc9dd21ec61acd152d9e7c12cb07db37c63ad41a upstream.
 
-Since commit f0193d3ea73b below, `cmd` was converted with compat_ptr(),
-while `arg` was passed to ld->ops->ioctl() unmodified. Fix it so `cmd`
-stays `cmd` and `arg` gets converted through compat_ptr() as intended.
+Make sure to take a reference to the port tty when processing carrier
+detect changes to avoid dereferencing a NULL pointer when the port is
+being hung up.
 
-Notes:
-2) compat_ptr() did nothing to `cmd`, provided it is uint,
-1) compat_ptr() is no-op everywhere (was different on s390 before
-   8e0b986c59c6 ("s390: Remove compat support")),
-3) `arg` might not have been chopped correctly until 8e0b986c59c6. But I
-   am not sure why noone noticed all those (7) years (from f0193d3ea73b
-   to 8e0b986c59c6)?
-
-Fixes: f0193d3ea73b ("change semantics of ldisc ->compat_ioctl()")
-Signed-off-by: Jiri Slaby (SUSE) <jirislaby@kernel.org>
-Cc: stable@vger.kernel.org # applicable from 4.20 to 6.18 incl
-Assisted-by: LLM
-Link: https://patch.msgid.link/63e9d84a1e8e23852423206cf3f8907aafc88f17.1793704520.git.jirislaby@kernel.org
+Fixes: 3b563b901eef ("usb: cdc-acm: add PPS support")
+Cc: stable <stable@kernel.org>
+Cc: Dan Drown <dan-netdev@drown.org>
+Signed-off-by: Johan Hovold <johan@kernel.org>
+Link: https://patch.msgid.link/20261019123755.2008384-1-johan@kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/tty/tty_io.c |    3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ drivers/usb/class/cdc-acm.c | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
 
---- a/drivers/tty/tty_io.c
-+++ b/drivers/tty/tty_io.c
-@@ -2983,8 +2983,7 @@ static long tty_compat_ioctl(struct file
- 	if (ld->ops->compat_ioctl)
- 		retval = ld->ops->compat_ioctl(tty, cmd, arg);
- 	if (retval == -ENOIOCTLCMD && ld->ops->ioctl)
--		retval = ld->ops->ioctl(tty, (unsigned long)compat_ptr(cmd),
--				arg);
-+		retval = ld->ops->ioctl(tty, cmd, (unsigned long)compat_ptr(arg));
- 	tty_ldisc_deref(ld);
+diff --git a/drivers/usb/class/cdc-acm.c b/drivers/usb/class/cdc-acm.c
+index 489575d40bd1..666969ffd194 100644
+--- a/drivers/usb/class/cdc-acm.c
++++ b/drivers/usb/class/cdc-acm.c
+@@ -294,6 +294,7 @@ static void acm_process_notification(struct acm *acm, unsigned char *buf)
+ 	unsigned long flags;
+ 	struct usb_cdc_notification *dr = (struct usb_cdc_notification *)buf;
+ 	unsigned char *data = buf + sizeof(struct usb_cdc_notification);
++	struct tty_struct *tty;
  
- 	return retval;
+ 	switch (dr->bNotificationType) {
+ 	case USB_CDC_NOTIFY_NETWORK_CONNECTION:
+@@ -320,12 +321,17 @@ static void acm_process_notification(struct acm *acm, unsigned char *buf)
+ 
+ 		difference = acm->ctrlin ^ newctrl;
+ 
+-		if ((difference & USB_CDC_SERIAL_STATE_DCD) && acm->port.tty) {
+-			struct tty_ldisc *ld = tty_ldisc_ref(acm->port.tty);
+-			if (ld) {
+-				if (ld->ops->dcd_change)
+-					ld->ops->dcd_change(acm->port.tty, newctrl & USB_CDC_SERIAL_STATE_DCD);
+-				tty_ldisc_deref(ld);
++		if (difference & USB_CDC_SERIAL_STATE_DCD) {
++			tty = tty_port_tty_get(&acm->port);
++			if (tty) {
++				struct tty_ldisc *ld = tty_ldisc_ref(tty);
++
++				if (ld) {
++					if (ld->ops->dcd_change)
++						ld->ops->dcd_change(tty, newctrl & USB_CDC_SERIAL_STATE_DCD);
++					tty_ldisc_deref(ld);
++				}
++				tty_kref_put(tty);
+ 			}
+ 		}
+ 
+-- 
+2.56.1
+
 
 
