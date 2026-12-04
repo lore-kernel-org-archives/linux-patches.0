@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385099;
-	b=zqkU52a9P/fIZR0kkxnqVBfDvcjcMvU5mx0GwhvPHeX0JYMaYLt2LU1PQNSouJLDQZZZ
-	 +1AJ+aRckOhAb8c61WlCRLoPlJ6gUvrEsf0L3E6GcZPyv3xTJjj4fcApoQ+4hVUNsMab7
-	 5DHUQG8J8P/nDYqav+Go1id0J13hsefuU6gszH5/Xcvz+a8TF+dGQzD5fxC2VDnLWhyFS
-	 Qp3x/vrDZwG+N7G8a5yX9uhNnZBMPrN1eI64yT553r1iK48XgAVRQI1umaimz/GqtqeE8
-	 Hl/Frh12OKp7PJkHwgZnhjDr3bs/ou91wHNGrMj5jNMrHe3JikTxUiyXAkW/HMza1OQ==
+	t=1796385102;
+	b=G/87Eb2ByJWFHvSpXkYcGlTledwzHWRysMNqD283uTj4WwUwzFl2DHXNiFLfGeSqrVNB
+	 +EV+DY1ZIScKOXqjXngRj+KONTZp0VATLYaVGkhuOn7fkSkR2yxFsdwlM1Ma439Fginmj
+	 +0bNX18Sc4J4orIGStBgkuBgKPw9qeWuqHBg1taHzFxNgL89cIUzEZTCeO4GsYo7CPtJS
+	 dzf1GPzLTtR+2FtXzilb/kHGsjg6NK7J02jxqxOPdvZ/Jo9XZQvR4Sn1cvZYH8yeUv1vH
+	 hwHFgEYOZ2tJ1iX8ZnDP3BS3f3PIwPuY6ML+FCmQy4w5K3DQnVlHVZ2n/zdqnrTogoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385099;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385102;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=fg9IpyNvNnJKMdeW/hhryKH9vHg14iSA2okmeU23JKM=;
-	b=XttLzZe9qbX5mlxwwydQJ7kygcKxQc/QSjuI21S8C0x1AWW5DrUVVgBmeD3jzZSyyezC
-	 i0s02LMgL5myHW6DMW86XRBeWnOwHxg7zcBE2Tc59n+JB63EzCMXlT2/iaZjbbd7zThB7
-	 6vAorVPRK0YGizMHbViUIvZSaDsHFvTn89dP0Uk1+p+BNUu8kBfz6G3cTKpllGj3/Pvxb
-	 2O3G2ldFz2Ggoj8aIxvpXQ90WQ4WDqaQF1uZP8NY6SxBAFc7HEa5Ldf3mm7D/X7GeQwxI
-	 +xs3PytH0xdJUxMoCUYrX8gcEFy/qpxzTDp6PctCwnNDFqGZ2HUBdY3QNRzZV8utfBA==
+	bh=1DP8a/nmf1MFJTlAld3GF6YttwxIJQVROU98Xktj1QU=;
+	b=EJo9su1EFARzQQtuX2MSrWYyiFFwvweEQXlpW+cFLERQEDoJMNWx346s/tSZ8RkWrCGz
+	 CDHQ9bJ3iEZ+ir7kqAi6z5jHkV2e7VMqZsbjBmdUg5vVNmAgTpgP7fvMlOeWcH+i1eeda
+	 keFRIlU2OU+5iV/lJyFem/gbN9DGS93B/DBpHyuNJgtvSBzRF4EYr98Beh4iS5gV4n2+9
+	 WinT4fG/xOXy/oDopdJnaYIUR80IDFb/kh8K+16/ZDsh+tYCPC882ZjQTszou1JZhdnUk
+	 BpFmZpqyu8quuMPWc6hj2ydGgxc30irOtFMwcewnzYDMtGQ7mruzeSsvOuzXhPxqrAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WzowPjlT;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="OXLIZ1j/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59FAC606A33C;
-	Fri,  4 Dec 2026 11:51:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F277606A32D;
+	Fri,  4 Dec 2026 11:51:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WzowPjlT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B78461F00A08;
-	Fri,  4 Dec 2026 11:51:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OXLIZ1j/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BA651F00897;
+	Fri,  4 Dec 2026 11:51:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385099;
-	bh=fg9IpyNvNnJKMdeW/hhryKH9vHg14iSA2okmeU23JKM=;
+	s=korg; t=1796385101;
+	bh=1DP8a/nmf1MFJTlAld3GF6YttwxIJQVROU98Xktj1QU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WzowPjlTH/Ny+zdLRvv4vsrZW/qKS6XQkK32oLP7fDggo1Z1W4InPAy3DfKHqd4YX
-	 d8gLcv0PABi4UycgbPgsOVSM5rbkIWvW6g57KTqYf/lnDtZNd5r7f40zdKUg3zts7y
-	 Bo9b9bEtNJjIcrIy0RG0q9Gv1L1btCNSKpj/LN3E=
+	b=OXLIZ1j/CL+fBsJze5du8hmNZqbJPiVsRcmKtbKpXcL/OD+Yl4bGH0wY/Qt1kSb/s
+	 ZWT9AclpjB6VzyKw+81R8z/H4MgqN87nAQCyPwxxvJF9b1plCw4upIgSPvbwuGHvIl
+	 qqtSlWvGWg2LFr1NxFjsAWTuj7htKjzY62tFUaVo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Nicolin Chen <nicolinc@nvidia.com>,
-	Mostafa Saleh <smostafa@google.com>,
-	Will Deacon <will@kernel.org>,
+	Kevin Dewald <kevin@simpleble.org>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0367/1167] iommu/arm-smmu-v3: Dont rb_erase() a never-inserted stream node
-Date: Fri,  4 Dec 2026 18:56:34 +0900
-Message-ID: <20261204100711.544835610@linuxfoundation.org>
+Subject: [PATCH 6.6 0412/1167] Bluetooth: hci_event: Fix LE link drop on remote features command status
+Date: Fri,  4 Dec 2026 18:57:19 +0900
+Message-ID: <20261204100712.757002112@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,73 +68,81 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Nicolin Chen <nicolinc@nvidia.com>
+From: Kevin Dewald <kevin@simpleble.org>
 
-[ Upstream commit 2888520bdcbe0599cfc77b2fad8dc6c95505a3cb ]
+[ Upstream commit 91638f53ff2b8234195ff27ec913e068269a28e9 ]
 
-arm_smmu_insert_master() skips inserting a stream whose StreamID duplicates
-one the same master already owns (bridged PCI devices can present duplicate
-IDs), leaving that master->streams[i].node zeroed and unlinked from the
-smmu->streams rb-tree.
+When the local controller supports peripheral-initiated features
+exchange, the LE Read Remote Features procedure also runs for incoming
+connections, and it fails with Unsupported Remote Feature (0x1a) if the
+central does not support that feature. hci_le_remote_feat_complete_evt()
+and hci_le_read_all_remote_features_evt() handle this and let the
+connection transition into connected state.
 
-Both the insert error-rollback loop and arm_smmu_remove_master() then call
-rb_erase() on every master->streams[i].node unconditionally. rb_erase() on
-a zeroed node sees a NULL parent, treats the node as the tree root and sets
-root->rb_node = NULL, silently emptying the whole SID tree and breaking SID
-lookups (and DMA) for every other master on the SMMU.
+A controller can also return that error in the Command Status event
+instead. An Intel controller does so for a central that does not
+support peripheral-initiated features exchange, presumably because it
+already has the features of the central. hci_cs_le_read_remote_features()
+and hci_cs_le_read_all_remote_features() then confirm the connection as
+failed while it is still in BT_CONFIG, and the hci_conn_drop() in
+le_read_features_complete() disconnects it right away:
 
-Mark each node with RB_CLEAR_NODE() after sort_nonatomic() reorders the
-array, since sorting relocates the entries and would leave the earlier
-self-referential RB_CLEAR_NODE() pointer stale. An un-inserted node then
-stays RB_EMPTY_NODE() and is skipped in both erase loops; inserted nodes
-are linked by rb_find_add() and erased as before.
+  > HCI Event: LE Meta Event (0x3e) plen 31
+      LE Enhanced Connection Complete (0x0a)
+        Status: Success (0x00)
+        Role: Peripheral (0x01)
+  < HCI Command: LE Read Remote Used Features (0x08|0x0016) plen 2
+  > HCI Event: Command Status (0x0f) plen 4
+      LE Read Remote Used Features (0x08|0x0016) ncmd 1
+        Status: Unsupported Remote Feature / Unsupported LMP Feature (0x1a)
+  < HCI Command: Disconnect (0x01|0x0006) plen 3
+        Reason: Remote User Terminated Connection (0x13)
 
-Fixes: b00d24997a11 ("iommu/arm-smmu-v3: Fix iommu_device_probe bug due to duplicated stream ids")
-Assisted-by: LLM
-Signed-off-by: Nicolin Chen <nicolinc@nvidia.com>
-Reviewed-by: Mostafa Saleh <smostafa@google.com>
-Signed-off-by: Will Deacon <will@kernel.org>
-[ sashal: Placed the RB_CLEAR_NODE() loop right after master->num_streams is set, since this tree has no sort() call, no up-front ID fill and no build_invs, and dropped the sort comment. ]
+Data the central sends afterwards is reported as:
+
+  Bluetooth: hci0: ACL packet for unknown connection handle 3585
+
+Handle Unsupported Remote Feature in the command status the same way as
+in the complete events.
+
+Fixes: 0fe29fd1cd77 ("Bluetooth: Read LE remote features during connection establishment")
+Fixes: a106e50be74b ("Bluetooth: HCI: Add support for LL Extended Feature Set")
+Assisted-by: Claude:claude-opus-5.5
+Signed-off-by: Kevin Dewald <kevin@simpleble.org>
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+[ sashal: Dropped the hunk for the missing all-remote-features handler and added the fix inside the older nested if (conn) / BT_CONFIG structure, keeping its existing hci_conn_drop(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ net/bluetooth/hci_event.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-diff --git a/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c b/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c
-index b9b1703a0132c..3131f86f143c2 100644
---- a/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c
-+++ b/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c
-@@ -2611,6 +2611,9 @@ static int arm_smmu_insert_master(struct arm_smmu_device *smmu,
- 		return -ENOMEM;
- 	master->num_streams = fwspec->num_ids;
- 
-+	for (i = 0; i < fwspec->num_ids; i++)
-+		RB_CLEAR_NODE(&master->streams[i].node);
+diff --git a/net/bluetooth/hci_event.c b/net/bluetooth/hci_event.c
+index af1592b82d299..4bdf1199dbb16 100644
+--- a/net/bluetooth/hci_event.c
++++ b/net/bluetooth/hci_event.c
+@@ -2886,6 +2886,22 @@ static void hci_cs_le_read_remote_features(struct hci_dev *hdev, u8 status)
+ 	conn = hci_conn_hash_lookup_handle(hdev, __le16_to_cpu(cp->handle));
+ 	if (conn) {
+ 		if (conn->state == BT_CONFIG) {
++			/* If the local controller supports peripheral-initiated
++			 * features exchange, but the remote controller does not,
++			 * then the controller may already return the error code
++			 * 0x1a for unsupported remote feature in the command
++			 * status.
++			 *
++			 * Handle it as hci_le_remote_feat_complete_evt() does and
++			 * allow the connection to transition into connected state.
++			 */
++			if (!conn->out &&
++			    status == HCI_ERROR_UNSUPPORTED_REMOTE_FEATURE &&
++			    (hdev->le_features[0] & HCI_LE_PERIPHERAL_FEATURES)) {
++				conn->state = BT_CONNECTED;
++				status = 0x00;
++			}
 +
- 	mutex_lock(&smmu->streams_mutex);
- 	for (i = 0; i < fwspec->num_ids; i++) {
- 		struct arm_smmu_stream *new_stream = &master->streams[i];
-@@ -2646,7 +2649,9 @@ static int arm_smmu_insert_master(struct arm_smmu_device *smmu,
- 
- 	if (ret) {
- 		for (i--; i >= 0; i--)
--			rb_erase(&master->streams[i].node, &smmu->streams);
-+			if (!RB_EMPTY_NODE(&master->streams[i].node))
-+				rb_erase(&master->streams[i].node,
-+					 &smmu->streams);
- 		kfree(master->streams);
- 	}
- 	mutex_unlock(&smmu->streams_mutex);
-@@ -2665,7 +2670,8 @@ static void arm_smmu_remove_master(struct arm_smmu_master *master)
- 
- 	mutex_lock(&smmu->streams_mutex);
- 	for (i = 0; i < fwspec->num_ids; i++)
--		rb_erase(&master->streams[i].node, &smmu->streams);
-+		if (!RB_EMPTY_NODE(&master->streams[i].node))
-+			rb_erase(&master->streams[i].node, &smmu->streams);
- 	mutex_unlock(&smmu->streams_mutex);
- 
- 	kfree(master->streams);
+ 			hci_connect_cfm(conn, status);
+ 			hci_conn_drop(conn);
+ 		}
 -- 
 2.53.0
 
