@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388662;
-	b=GoJn6FNmChMrKymEo6p3lXZvICw6OZIJ8Ke64fk2ODdlm6g/jxW3vaO/5YQcW12gbVkh
-	 UmKvNiSPP8oa5hjJtF+/GnFcwuHlfYLPeGdIyvLrzbhbmo4c1B3tCb3l+ei7C7DhNp/gY
-	 wo8R/yMN+l0TlWymhNrq9ro2xVLJ9/icbfKPTzOMjf+53BfDuKXmEgbcKCtu4IqAbw6no
-	 yPFD50LqvtMQy3PDK20qTyEEtW59UwQFLKj5TNCZIUe21GYcIsbNzr2qNW7kKpII5fAu5
-	 uiY8Oi7t0EUsNXncNgvVbsPsewmVG8gAFzZisAQ80ywU9/7+YVdg/oI3+tsxE+ZgwQg==
+	t=1796388665;
+	b=rhyiB8Bd5SHvnDRPM3jIM0GXtVWb3tkcCcZDXmx4fq7J9X+mnBRTdUg+EDPdXQv8TjC9
+	 9rRL+tQX80PVi3A5LF5m2+Sj56X5EQC78BjpZV+eCVui54mxqsVnxySAh0FZiGSzk4+0w
+	 yDx+/CMwIDQKU8QZDmBiJN1If+ootmos0niiUi4HbDnLGyNxr7bzYFWgWQckp8jxihO81
+	 1T1U3xcYfcMu6aHJPe4FDzwQJ1lFSjD9KahxKbUKw24y9fbieTq6umIYKpzExrnUPnjrc
+	 09bnRfT7Zg4VWVW9KsHIclZANSyVqdHbOVwSZh1IzNvkH6gjDmaLhab4jN11FlpoEqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388662;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388665;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=/e2V1v20F9/iHgUxEllvuOpMKYixov4xuTZRrU5NfWE=;
-	b=QQUKNtaA6xTrTdk0dOSm3BjJ8K9jsPx9ZGnwcSPklScufXzVdwQUGRo4ewwnOPtj+p5H
-	 RG9kL4LEMoMXtmDEximT7vAT9Bx3EGpXx+M3SM6vGGr5cYgozd5nf6va4XvTYBsY0EoVW
-	 n7A4K8czLpnke2p/d3+qALweihNgJsUWGFD16dNgftQoDbQZ40aHii1yQ3w6GOFw4icdk
-	 8ci0KUypzQiQQ64WR5vU68b+LWL6XeoU9gZLDpZgtBHVx1RV38Li4esDD787gxZi/ggZh
-	 ztze8LMcO/wHDdrOrSxT86pRwAuVrL9GuYCxCgTZMULp3u/WuiYiVFc/9URrUv2UIWw==
+	bh=LAOurCyS3S7CrspVx5qFfMmRTsEUH1ib5Cltr7BnKuA=;
+	b=2fLdso3wO/TPj66nsm3uKbNHUoVCJWnE60qSz3NMl2jFYmiggYe5BwrVmrYpbeaDyCDt
+	 99vUc7jrHCAIlKatIPvtNRKMtrxwd+PYrI/kSsf6vnPB8SVqIxs9m7fFXtq/ou0bqpJlI
+	 9CJ/yRQ+jlpmQCbsuSFB/v6B+wbbEfwFuUFLNGO98abwyScO3IRQUDcfSxuriaENpIRC4
+	 50BIFl74+AkfSrgAKA3fhdQX/EThLYGeL2Px5tANoMig0w8r6VloYpq93PdXcGiVAdMB7
+	 gUmPQZQowxH3V/H2yzJSxUjV2G+Wtcc+TLJIpqhnfZ38Oth2v5ZUkVWBf94PDGWUH1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Qm/lBj2E";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BzbVBrzy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BFB6606A330;
-	Fri,  4 Dec 2026 12:51:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29121606A682;
+	Fri,  4 Dec 2026 12:51:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Qm/lBj2E
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 190CF1F00A0D;
-	Fri,  4 Dec 2026 12:51:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BzbVBrzy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 77A7B1F000C2;
+	Fri,  4 Dec 2026 12:51:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388662;
-	bh=/e2V1v20F9/iHgUxEllvuOpMKYixov4xuTZRrU5NfWE=;
+	s=korg; t=1796388664;
+	bh=LAOurCyS3S7CrspVx5qFfMmRTsEUH1ib5Cltr7BnKuA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Qm/lBj2EA4PIcn6slxCJSytCddAIp4Hui9rZXZs9X047+FuuCUf+Lb4hqI9v8xB9m
-	 SSI+5w0QibHa0Qf3rv4g8ygsCkZHlpoeiqGNheqqY9P6/GCWJ3v7DnxzU5f5CeDaCS
-	 y9m7ti9BDu7um3Tts4gJXAQ3+2JXpTdtwoPp5xi8=
+	b=BzbVBrzygE/AFc98/cfeVFXUJH5suz8rFmW9MwydaSYPXw7BMx67AG91YZsoWqxgH
+	 bB/EL0IqaSm9LBTej0DyMl4Oca0U75y7oMdAMAz/pVYuChSSpqkUQioGZiVlOqOoi6
+	 ItmJ60WY/N0xYbAsSDs/YG9RKdmKop3t0m4QrFqk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Ian Ray <ian.ray@gehealthcare.com>,
-	Haibo Chen <haibo.chen@nxp.com>,
-	Ulf Hansson <ulfh@kernel.org>,
+	Zijun Hu <quic_zijuhu@quicinc.com>,
+	Jeff Layton <jlayton@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0704/1059] mmc: sdhci-esdhc-imx: map unsupported driver type to Type B
-Date: Fri,  4 Dec 2026 19:03:55 +0900
-Message-ID: <20261204100702.213444280@linuxfoundation.org>
+Subject: [PATCH 6.1 0705/1059] errseq: eliminate special limitation for macro MAX_ERRNO
+Date: Fri,  4 Dec 2026 19:03:56 +0900
+Message-ID: <20261204100702.239292384@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -70,75 +69,87 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ian Ray <ian.ray@gehealthcare.com>
+From: Zijun Hu <quic_zijuhu@quicinc.com>
 
-[ Upstream commit d35d93c2902592a84347a15deac4d67a323694c9 ]
+[ Upstream commit 3eff6a3e574c2f704f9be1f4867c3d0b3d804435 ]
 
-Since commit 5a52c5701a67 ("mmc: core: Fix host controller programming
-for fixed driver type"), the eMMC driver strength is passed directly to
-mmc_set_driver_type(), which propagates the value through ios.drv_type
-all the way to sdhci_set_ios().  For value 4, SDHCI correctly warns:
+Current errseq implementation depends on a very special precondition that
+macro MAX_ERRNO must be (2^n - 1).
 
-  mmc2: invalid driver type, default to driver type B
+Eliminate the limitation by
 
-The host driver type has no effect on this controller: esdhc_writew_le()
-never programs the driver-type field of SDHCI_HOST_CONTROL2.  Hook
-set_ios() and force drv_type to the always-valid Type B, so that SDHCI
-never sees an unsupported value.
+- redefining macro ERRSEQ_SHIFT
+- defining a new macro ERRNO_MASK instead of MAX_ERRNO for errno mask.
 
-Tested on i.MX8MP (usdhc3, eMMC in HS400) with
-`fixed-emmc-driver-type = <4>`: the warning is gone and the HS_TIMING
-register contains 0x43 as expected.
+There is no plan to change the value of MAX_ERRNO, but this makes the
+implementation more generic and eliminates the BUILD_BUG_ON().
 
-Fixes: 5a52c5701a67 ("mmc: core: Fix host controller programming for fixed driver type")
-Link: https://lore.kernel.org/all/20260926122908.866-1-ian.ray@gehealthcare.com/
-Cc: stable@vger.kernel.org
-Suggested-by: Adrian Hunter <adrian.hunter@intel.com>
-Signed-off-by: Ian Ray <ian.ray@gehealthcare.com>
-Acked-by: Adrian Hunter <adrian.hunter@intel.com>
-Reviewed-by: Haibo Chen <haibo.chen@nxp.com>
-Signed-off-by: Ulf Hansson <ulfh@kernel.org>
-[ sashal: Hunks were placed by hand with different context: the new set_ios function goes before esdhc_reset_tuning() (no usdhc_init_card() here), and the probe hook goes after the usdhc execute_tuning setup. ]
+Link: https://lkml.kernel.org/r/20250407-improve_errseq-v1-1-7b27cbeb8298@quicinc.com
+Signed-off-by: Zijun Hu <quic_zijuhu@quicinc.com>
+Reviewed-by: Jeff Layton <jlayton@kernel.org>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Stable-dep-of: 94defd41d80f ("errseq: don't let errseq_check_and_advance() hide later errors")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/mmc/host/sdhci-esdhc-imx.c | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ lib/errseq.c | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/mmc/host/sdhci-esdhc-imx.c b/drivers/mmc/host/sdhci-esdhc-imx.c
-index 3c7b32c0d3f3f..39d0799c563ec 100644
---- a/drivers/mmc/host/sdhci-esdhc-imx.c
-+++ b/drivers/mmc/host/sdhci-esdhc-imx.c
-@@ -1198,6 +1198,20 @@ static void esdhc_set_strobe_dll(struct sdhci_host *host)
- 		"warning! HS400 strobe DLL status REF/SLV not lock in 50us, STROBE DLL status is %x!\n", v);
- }
+diff --git a/lib/errseq.c b/lib/errseq.c
+index 93e9b94358dc6..13a2581c5a878 100644
+--- a/lib/errseq.c
++++ b/lib/errseq.c
+@@ -34,11 +34,14 @@
+  */
  
-+static void sdhci_esdhc_imx_set_ios(struct mmc_host *mmc, struct mmc_ios *ios)
-+{
-+	/*
-+	 * This controller has no driver-type control: esdhc_writew_le()
-+	 * discards the driver-type field when writing SDHCI_HOST_CONTROL2.
-+	 * The programmed value is therefore irrelevant, but SDHCI rejects
-+	 * non-SD values such as 4 (eMMC 40 ohm, from fixed-emmc-driver-type).
-+	 * Force an always-valid Type B.
-+	 */
-+	ios->drv_type = MMC_SET_DRIVER_TYPE_B;
+ /* The low bits are designated for error code (max of MAX_ERRNO) */
+-#define ERRSEQ_SHIFT		ilog2(MAX_ERRNO + 1)
++#define ERRSEQ_SHIFT		(ilog2(MAX_ERRNO) + 1)
+ 
+ /* This bit is used as a flag to indicate whether the value has been seen */
+ #define ERRSEQ_SEEN		(1 << ERRSEQ_SHIFT)
+ 
++/* Leverage macro ERRSEQ_SEEN to define errno mask macro here */
++#define ERRNO_MASK		(ERRSEQ_SEEN - 1)
 +
-+	sdhci_set_ios(mmc, ios);
-+}
-+
- static void esdhc_reset_tuning(struct sdhci_host *host)
+ /* The lowest bit of the counter */
+ #define ERRSEQ_CTR_INC		(1 << (ERRSEQ_SHIFT + 1))
+ 
+@@ -60,8 +63,6 @@ errseq_t errseq_set(errseq_t *eseq, int err)
  {
- 	struct sdhci_pltfm_host *pltfm_host = sdhci_priv(host);
-@@ -1674,6 +1688,9 @@ static int sdhci_esdhc_imx_probe(struct platform_device *pdev)
- 		host->mmc_host_ops.execute_tuning = usdhc_execute_tuning;
- 	}
+ 	errseq_t cur, old;
  
-+	/* No SDHCI driver type control */
-+	host->mmc_host_ops.set_ios = sdhci_esdhc_imx_set_ios;
-+
- 	if (imx_data->socdata->flags & ESDHC_FLAG_MAN_TUNING)
- 		sdhci_esdhc_ops.platform_execute_tuning =
- 					esdhc_executing_tuning;
+-	/* MAX_ERRNO must be able to serve as a mask */
+-	BUILD_BUG_ON_NOT_POWER_OF_2(MAX_ERRNO + 1);
+ 
+ 	/*
+ 	 * Ensure the error code actually fits where we want it to go. If it
+@@ -79,7 +80,7 @@ errseq_t errseq_set(errseq_t *eseq, int err)
+ 		errseq_t new;
+ 
+ 		/* Clear out error bits and set new error */
+-		new = (old & ~(MAX_ERRNO|ERRSEQ_SEEN)) | -err;
++		new = (old & ~(ERRNO_MASK | ERRSEQ_SEEN)) | -err;
+ 
+ 		/* Only increment if someone has looked at it */
+ 		if (old & ERRSEQ_SEEN)
+@@ -148,7 +149,7 @@ int errseq_check(errseq_t *eseq, errseq_t since)
+ 
+ 	if (likely(cur == since))
+ 		return 0;
+-	return -(cur & MAX_ERRNO);
++	return -(cur & ERRNO_MASK);
+ }
+ EXPORT_SYMBOL(errseq_check);
+ 
+@@ -200,7 +201,7 @@ int errseq_check_and_advance(errseq_t *eseq, errseq_t *since)
+ 		if (new != old)
+ 			cmpxchg(eseq, old, new);
+ 		*since = new;
+-		err = -(new & MAX_ERRNO);
++		err = -(new & ERRNO_MASK);
+ 	}
+ 	return err;
+ }
 -- 
 2.53.0
 
