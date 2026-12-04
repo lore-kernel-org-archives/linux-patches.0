@@ -1,53 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379484;
-	b=RkpFF8VfeheS83wJ7iAhiJj5yhYidk6GDF/zwQbcONgtH7xNDjvP4Owq4rTOp17Kc1K1
-	 nYJh13E3KdBhV2uTZZSYYOt/b1Sm18QtlpjwfcsN0VUTbpNeP0rc+Yj1RL5a08xFYYVOW
-	 7uIeZtGhmtcRDIqiwDV6jd4kez4xY2nrYOjxNtsR1VZ6o5/Ay0a62ro5ilJZg9KKodJNJ
-	 6X+tugXDvbCDTj+CLLMRijfog0eyFZuQXyobogMm0NeKWiuasCAU+aq1ykM/p57aTZKfr
-	 hswMm6z0bB6ulAGFDdSrKGFDmIbs45cdiuYzgfalqBRPg4cpoDGE/DFCJyZCP0hSFCQ==
+	t=1796379486;
+	b=gnSXGp/CeSdFFVscyJKAa8d1k2rYSnj5m5gv+bKxbXE36dcBFd7r5Q8nu1y4GRauvmi6
+	 AQq0/utx+Oin3CqmnqOmD5QZXzJp6sjASi6CpZs19cjv6+ROl2VhPZxFAfSKLBhFGnLIS
+	 WuWnfS89RlDgCUpYB8gk/EMgcM6tjoQLOPq1+cyS5ovY8jaiu16DTAeyITvrXYXuH8lXV
+	 L5Ilk3jyWXdUBwTIxuKy/M0q0Uobs/ffN8vsBcmC3uBjUvbYIm2qDxHjESQfZqHfcE+U4
+	 qoIb8XTSHUz3s1oAwKq5wz5ksPh5/Pt1pyK1mBwchMDU+hnD68Di/hZW2HHhuhcRkXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379484;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379486;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=s+oKyVchwr22YZQyIxlhTzOAflSle6KjK2v2ZpVs6H4=;
-	b=yY9Q442Q6f5FnuE7rPthwcubzdcEwMOJJmAKHxpRR1EG8rsxfL6D35gLKO6A6E/9YqYU
-	 NVjKOCJBuXVT66LKa+wWsEssWXumVHqC/ojfnJqax7CMf1K1Ic8ypDp3B8IOuXOPoSy2d
-	 20C5rF/YWedIugoZHyYbhX9W9bw9ju97geeque66O4ChgHE56FaeBO8GNoX1C9MmXvlZW
-	 q09rPIKJD9e9Etf2koNAVFB0CFAyONM5ATKSiMvx7Z2YtLKqtIkSlOBiEZ5TYpILBqD+Y
-	 A5zYeUd16eL/4cJ8lMBiuTIgXIpyYsHzuA637lnXAJ5PQClMzH8p8wUn17Ur4eTIe4A==
+	bh=06Uv1IMyuaDbGOKLUp/7QN93SYOywXEgnKFf3r67mT0=;
+	b=chaeUpYd2AiaSuWA2E5gG1Cegtb/YSG+qKPJLtAlR+eqsZ/NiD577jAr5iXc9G77n7Zs
+	 ppHYdoV4FqPrhT71ahKwMVjKQP4GSI1pbagbgK3ugV3NyBtU/LNX6wyZv/Xp0ZYITvZSb
+	 zyaXx0KcXSP5XFpub4P8Px7kf/n+oAqpSjZPodh8rmbg5oVograa55RLU009iQMUJIBAr
+	 qmzDL8oQn6fOYZolNIw6dJ/s4+VC6fHPEPUNka3HUkYXJtN2DpPhUfFdh1z8mFjQbZtv8
+	 HJ/oiPSoZ2Tvn13BAVquZ2ApXZg7+0OsvCRGgLcpsiD1F1YKlcoLEetI3/jOIKV5RvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Cxh+Zgle;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MZ2Bhjcv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34299606A322;
-	Fri,  4 Dec 2026 10:18:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F822606A322;
+	Fri,  4 Dec 2026 10:18:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Cxh+Zgle
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A77601F000C2;
-	Fri,  4 Dec 2026 10:18:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MZ2Bhjcv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0CF91F000C2;
+	Fri,  4 Dec 2026 10:18:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796379484;
-	bh=s+oKyVchwr22YZQyIxlhTzOAflSle6KjK2v2ZpVs6H4=;
+	s=korg; t=1796379486;
+	bh=06Uv1IMyuaDbGOKLUp/7QN93SYOywXEgnKFf3r67mT0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Cxh+ZgleWaIfK9qY8lzyCGE9Y6oP6W63N0tWVxf9WZRAZa2oVNNLF+yGwBb4JPCeY
-	 lzlcmwV1pSiwmE8HhbsNmm/IGTrF29zyPVRkilkPArA3DaAgQKUnACwGGIakcbXBMv
-	 s/8UFWMVhGEacdBGQirUWf6pXbG9uKZj1foKHraM=
+	b=MZ2BhjcvTi7Wv8NKKEAvr+sy2KWRgq5HSi51BR++BQ7szC7fz8DpuBAIYZcN9L8+7
+	 PhbyvYwHe7TXJsyhUBxQUyG2Ry3TsLzKrFoSFVe41F/q0VRhvwmZM+1sn+rp7SSx+i
+	 rk2DBPhtkL7/mzwbSfTUOrnXrJCvoGpQvwHAKuUI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Bas Nieuwenhuizen <bas@basnieuwenhuizen.nl>,
-	Faith Ekstrand <faith.ekstrand@collabora.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
+	Chris Mason <mason@kernel.org>,
+	Pedro Falcato <pfalcato@suse.de>,
+	"Gregory Price (Meta)" <gourry@gourry.net>,
+	Muhammad Usama Anjum <usama.anjum@arm.com>,
+	Lance Yang <lance.yang@linux.dev>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	"David Hildenbrand (Arm)" <david@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0004/1167] drm/amdgpu: Check cs flags.
-Date: Fri,  4 Dec 2026 18:50:31 +0900
-Message-ID: <20261204100702.165594932@linuxfoundation.org>
+Subject: [PATCH 6.6 0003/1167] mm/khugepaged: preserve dirty bits when collapsing PTE-mapped THPs
+Date: Fri,  4 Dec 2026 18:50:30 +0900
+Message-ID: <20261204100702.141833581@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,41 +73,65 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Bas Nieuwenhuizen <bas@basnieuwenhuizen.nl>
+From: Chris Mason <mason@kernel.org>
 
-[ Upstream commit f5ea64f9fcd921bc4e2307a262e19450b8a58524 ]
+[ Upstream commit fe2817e3d5ea347214342c9a5cd8bcbff20c0574 ]
 
-Had no validation before. libdrm_amdgpu memsets this, even
-for the raw/raw2 functions.
+try_collapse_pte_mapped_thp() clears PTEs without transferring their dirty
+bits to the folio. A shmem read fault can map a clean folio writable, so
+a later store only dirties the PTE. Losing that dirty bit allows reclaim
+to discard modified data.
 
-We have a lot of functions touching the ioctl struct, no
-strong opinion on where this is placed, but I thought
-early would be good.
+The assumption that regular files are read-only is also obsolete since
+commit 1b6444331bebb ("mm/khugepaged: enable clean pagecache folio collapse
+for writable files"). In any case, transferring PTE dirty bits to the folio
+when removing mappings (and while the folio is still mapped) is the right
+thing to do.
 
-Signed-off-by: Bas Nieuwenhuizen <bas@basnieuwenhuizen.nl>
-Reviewed-by: Faith Ekstrand <faith.ekstrand@collabora.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 4d01e15e76358f60ef6734462d2b6d9972b9dfbc)
+Use get_and_clear_ptes() to collect the dirty bits and mark the folio
+dirty before unmapping it. Update the comment.
+
+This was reproduced with shmem using MADV_COLLAPSE followed by
+MADV_PAGEOUT.
+
+Fix generated by an LLM and sent by Chris Mason in private.
+
+Fixes: 27e1f8273113 ("khugepaged: enable collapse pmd for pte-mapped THP")
+Fixes: 1b6444331bebb ("mm/khugepaged: enable clean pagecache folio collapse for writable files")
 Cc: stable@vger.kernel.org
+Signed-off-by: Chris Mason <mason@kernel.org>
+[ david: adjust comment; simplify description; cover file-thp as well ]
+Reviewed-by: Pedro Falcato <pfalcato@suse.de>
+Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
+Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+Tested-by: Muhammad Usama Anjum <usama.anjum@arm.com>
+Link: https://patch.msgid.link/20261031-fixes_core-v3-17-d6437171ecc3@kernel.org
+Reviewed-by: Lance Yang <lance.yang@linux.dev>
+Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+[ sashal: adapted batched folio-based PTE handling to the existing per-PTE loop using ptep_get_and_clear() and set_page_dirty() ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c | 3 +++
- 1 file changed, 3 insertions(+)
+ mm/khugepaged.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c
-index 6d42290d68fb3..f4e983d8e3fe2 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c
-@@ -208,6 +208,9 @@ static int amdgpu_cs_pass1(struct amdgpu_cs_parser *p,
- 	int ret;
- 	int i;
- 
-+	if (cs->in.flags)
-+		return -EINVAL;
-+
- 	chunk_array = memdup_array_user(u64_to_user_ptr(cs->in.chunks),
- 					cs->in.num_chunks,
- 					sizeof(uint64_t));
+diff --git a/mm/khugepaged.c b/mm/khugepaged.c
+index 25fb56d4d13f9..76a1145d2f191 100644
+--- a/mm/khugepaged.c
++++ b/mm/khugepaged.c
+@@ -1612,9 +1612,10 @@ int collapse_pte_mapped_thp(struct mm_struct *mm, unsigned long addr,
+ 		/*
+ 		 * Must clear entry, or a racing truncate may re-remove it.
+ 		 * TLB flush can be left until pmdp_collapse_flush() does it.
+-		 * PTE dirty? Shmem page is already dirty; file is read-only.
+ 		 */
+-		ptep_clear(mm, addr, pte);
++		ptent = ptep_get_and_clear(mm, addr, pte);
++		if (pte_dirty(ptent))
++			set_page_dirty(page);
+ 		page_remove_rmap(page, vma, false);
+ 		nr_ptes++;
+ 	}
 -- 
 2.53.0
 
