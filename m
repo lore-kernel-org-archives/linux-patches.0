@@ -1,57 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384137;
-	b=jnLEmd35cr2CDaBCpoYb2SIxvE2bNLS5itbfY0KNSVj8MYjO/SRhOKwCxCuWAv+Ag6fq
-	 LHxoxVqNRl13LTlcUGGySqTdRq9vhrlHGr7xtl/g0jmO3pWeH8wkRn+Ql6XARmMyLqKYF
-	 xYuIKQUMXvRVykVVzuthbHhuLQUe8JWaGEWlD6MlNglXiylX2NrQKM+ZKVlHjLnCBcGTX
-	 XEGCK9QUdqrYTnvowboioLeA+XazmaXi07rqKrHo2BEwr4UURv5QcSMuPnHzzRxwwze01
-	 7mF4gIvW8VK11qIZehSGxONRjca0Hu3ZGQV+v6KRqmkWpHLVRyEr5BR3amG5W3cBtOQ==
+	t=1796384139;
+	b=GQDgPmJFQ70ZqLKBGkb1arLeuQv9FMLCpcuFnimVQeP+Kpuv30byikm9RBZqIyHOLGU8
+	 Z5O67w2A3Klk5EllUTTvUaq2xntYtYzGwfAOg7iKZn96iysGR99o822v9CCVhKyMO7Oys
+	 EjHslkNruplZ2YamsrA7az8tHAvl6cjG9p1vccFyTKEs9iLP954C1SsV+xIt/8o0fIFrm
+	 B3giKYCi3HyrGpswj71jqveyuotn3cyK+I+WcXoyyHECR4nDNpjuf3FodO6Y8YxOxf2Wx
+	 nMjKrtgEAmcz0mnHn5AH8tr3DcnjnVsyQeIyIcCjFfhd4OC7at0s/MEj1wbkCIkEh8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384137;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384139;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=jsdMmpQT7sogedgjXd+syOcbFgRt9V6cT6MZWgDVfLE=;
-	b=Wwj+7K8Z5qExLqXGkGvET5XtDvgdiz7fVl7FRNlvHZcV2gA5JrONBUJUyNSl9BhyjLu3
-	 5nJrYEl9JhQs1PjSLrDqypZdK+piFCF4vleFHQR+FEjvfRO0eT6uitEcZgwkwRooc5XyL
-	 ZTqS0QYRpcEHdU41PlKGV2NR55fwgMR09++io16wTBVUJuqcgfX2uYwAh8ioiH9H7xrFk
-	 1IlXzYxwgaXQsiRq6gTCC/IjoIyrLhQq9CLnMvlJfkuOcr8sDdPwijm/GCxiwqiJXcfsG
-	 ANpk4MVnMOJTiv3ucahZkbBWR0G0sU/fI9g6HbwhBeMABks0Pni3iIw/Kx8YP+oULoA==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Tz2Yc0n6FEktvB2mXI4qSYrcMEARBejHXLag1rTXNDY=;
+	b=kcDxpY43ywbUsCnni3Yq6xlnbeNdP0Gs4egUzFbyP/VFDuLuxLPrYwN/kY9JlR3u2u70
+	 ZperRR5ape8Lnl8WRTGa1lhWrpCNFPR+6x1BHhXE5hEBSZXZLAy+5dfmjWHcuFlbB/Jpq
+	 Bn+Ycf12w07sYZI12l8E6tR1EflwquXFPqBELR1zHDNnvb7WfbpCSuV03MOu5TGA8eFx8
+	 m14yLMHpEYipMeg6M8CZIYz3e+WdyueAz5vdLuxXG+oP49LkIPpZxRQGLFHOWUOYx7NQl
+	 mrUgmhTRtsCnIDTC3iQ2K1XjvB9yz6FJZkCa8KFNMtbzewPgEYbOshRMRpCdliSOh6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=erylIfoy;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="UGD8h/dm";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F048C606A322;
-	Fri,  4 Dec 2026 11:35:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7ED39606A322;
+	Fri,  4 Dec 2026 11:35:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=erylIfoy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F52A1F00897;
-	Fri,  4 Dec 2026 11:35:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UGD8h/dm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 996CD1F00897;
+	Fri,  4 Dec 2026 11:35:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384136;
-	bh=jsdMmpQT7sogedgjXd+syOcbFgRt9V6cT6MZWgDVfLE=;
+	s=korg; t=1796384139;
+	bh=Tz2Yc0n6FEktvB2mXI4qSYrcMEARBejHXLag1rTXNDY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=erylIfoyEzNe+TZxkXbTtnMMxqEJep9FvGOK2n17gq2TuOhbqDJ2Osy6W9o/AS+bv
-	 kJzlCetIyUE0HNx/g3XZypYVaGdOcEsISiZDYmWcaj6ktSEF4LSEVWx21qBetbS+dv
-	 OnKlQtX/2wFNqGft4RaUQlTcKRizfvCdyNX+NAeA=
+	b=UGD8h/dmI+mRSmpR1Sg+ScfB+VE2og8gR8OGKcpNG4RxEWj5NqQ1gtoZl4qhg0fXJ
+	 AEwa7DaZAJTrRWqt5NFT3db7Qbmep6X9Is4A21To1OggPy0IqvxPaHMGipocDWG3mS
+	 4eMmscHrvKrL1RVKhxGRfd2S41IxpGxJonov4Ot4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Vega <vega@nebusec.ai>,
-	Eric Dumazet <edumazet@google.com>,
-	Victor Nogueira <victor@mojatatu.com>,
-	Jamal Hadi Salim <jhs@mojatatu.com>,
-	=?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Ido Schimmel <idosch@nvidia.com>,
 	Jakub Kicinski <kuba@kernel.org>,
-	Artem Dinaburg <artem@trailofbits.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 513/555] net/sched: codel: bound the dropping loop per dequeue call
-Date: Fri,  4 Dec 2026 19:09:16 +0900
-Message-ID: <20261204100628.375638914@linuxfoundation.org>
+Subject: [PATCH 6.12 514/555] ipv6: Prevent rt6_insert_exception() for dying fib6_info.
+Date: Fri,  4 Dec 2026 19:09:17 +0900
+Message-ID: <20261204100628.407526591@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -67,134 +63,91 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.12-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Jamal Hadi Salim <jhs@mojatatu.com>
+From: Kuniyuki Iwashima <kuniyu@google.com>
 
-[ Upstream commit 7f4a5ec6258fd7c92633ec4b0493fc51166d9398 ]
+[ Upstream commit 0346ec2f080b40d95ed05b853bb9226289e75212 ]
 
-The CoDel control law schedules the next drop one interval/sqrt(count)
-after the previous drop, using the configured interval
-(codel_params.interval). For very small intervals the scheduled step
-rounds down to zero, so the dropping loop in codel_dequeue() never
-advances and drains the entire backlog under the qdisc lock in one
-call - an unprivileged user can trigger a soft lockup this way.
+Before the cited commit, fib6_nh_flush_exceptions() always set
+from->exception_bucket_flushed = 1 under rt6_exception_lock to
+prevent rt6_insert_exception() from inserting a new exception
+for a dying fib6_info.
 
-Fix in the shared codel code used by both codel and fq_codel:
+The flag was replaced with the FIB6_EXCEPTION_BUCKET_FLUSHED
+bit stored in nh->rt6i_exception_bucket.
 
-1. Make the control-law step at least 1 tick so the dropping loop
-   always moves forward.
+The problem is that now the bit is only set when the bucket
+is not NULL and fib6_nh_flush_exceptions() is called from
+fib6_nh_release() after fib6_ref has already reached zero.
 
-2. Cap the dropping loop at CODEL_MAX_DROPS_PER_DEQUEUE (256) drops
-   per codel_dequeue() call, resyncing drop_next to now when the cap
-   is hit: the catch-up owed to the loop grows with the idle gap and
-   the backlog, which no interval threshold can bound. This is a
-   deliberate behaviour change after long idle gaps.
+If rt6_insert_exception() is called while the target fib6_info
+is being removed via fib6_purge_rt(), a new exception could be
+created successfully because rt6_flush_exceptions() no longer
+sets the bit.
 
-The cap applies to fq_codel (4b549a2ef4be) and the mac80211 TXQ path
-(fixed interval, cap only).
+This creates a reference cycle between the fib6_info and the
+exception route, leaking the fib6_info, its nexthop device,
+and all per-CPU routes in fib6_nh->rt6i_pcpu, which stalls netdev
+unregistration.
 
-The target sojourn delay (codel_params.target) is not validated: it
-does not feed the control law, so a sub-tick value is aggressive
-rather than deadlock-prone.
+[   34.680602] unregister_netdevice: waiting for gre6 to become free. Usage count = 68
+[   44.920675] unregister_netdevice: waiting for gre6 to become free. Usage count = 68
+[   55.176582] unregister_netdevice: waiting for gre6 to become free. Usage count = 68
 
-Conditions to recreate the bug:
-  - tc qdisc add dev lo root handle 1: tbf rate 1kbit burst 2kb limit 1000000
-  - tc qdisc add dev lo parent 1:1 handle 10: codel interval 2us target 1ms noecn limit 1000000 (same for fq_codel)
-  - unpatched kernel: tc accepts it; a UDP flood under the 1kbit tbf
-    soft-lockups (watchdog: BUG: soft lockup) while one
-    codel_dequeue() call drops the backlog under the qdisc lock
-  - patched kernel: same setup, at most 256 drops per dequeue call,
-    no soft lockup
+Let's call fib6_drop_pcpu_from() before rt6_flush_exceptions(),
+to set fib6_destroying before rt6_exception_lock, and check
+f6i->fib6_destroying in rt6_insert_exception().
 
-Testing: claim reproducer and interval 2us/3us variants run clean;
-tdc qdisc category passes (see the selftests patch).
+Note that FIB6_EXCEPTION_BUCKET_FLUSHED logic is dead and
+we can clean it up in net-next.
 
-Fixes: 76e3cc126bb2 ("codel: Controlled Delay AQM")
-Reported-by: Vega <vega@nebusec.ai>
-Reviewed-by: Eric Dumazet <edumazet@google.com>
-Tested-by: Victor Nogueira <victor@mojatatu.com>
-Signed-off-by: Jamal Hadi Salim <jhs@mojatatu.com>
-Reviewed-by: Toke Høiland-Jørgensen <toke@toke.dk>
-Link: https://patch.msgid.link/QDISC-1L5H.v1.20260912080102@mojatatu.com
+Fixes: cc5c073a693f ("ipv6: Move exception bucket to fib6_nh")
+Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
+Reviewed-by: Ido Schimmel <idosch@nvidia.com>
+Link: https://patch.msgid.link/20260918082209.2853582-1-kuniyu@google.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ Backport to 6.12.y: context adjusted in codel_dequeue(); 6.12.y lacks
-  the upstream WRITE_ONCE() annotations of the codel state. The added
-  code is unchanged. ]
-Signed-off-by: Artem Dinaburg <artem@trailofbits.com>
+[ sashal: Kept this tree's fib6_drop_pcpu_from(rt, table) signature while applying the swap with rt6_flush_exceptions(), since the surrounding rt->nh context differs. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/net/codel.h      |  5 +++++
- include/net/codel_impl.h | 16 +++++++++++++++-
- 2 files changed, 20 insertions(+), 1 deletion(-)
+ net/ipv6/ip6_fib.c | 2 +-
+ net/ipv6/route.c   | 5 +++++
+ 2 files changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/include/net/codel.h b/include/net/codel.h
-index aa80f744826cd..183d43c2bd434 100644
---- a/include/net/codel.h
-+++ b/include/net/codel.h
-@@ -140,6 +140,11 @@ struct codel_vars {
- /* needed shift to get a Q0.32 number from rec_inv_sqrt */
- #define REC_INV_SQRT_SHIFT (32 - REC_INV_SQRT_BITS)
+diff --git a/net/ipv6/ip6_fib.c b/net/ipv6/ip6_fib.c
+index aab1dddf1f59f..0406488b4327d 100644
+--- a/net/ipv6/ip6_fib.c
++++ b/net/ipv6/ip6_fib.c
+@@ -1073,8 +1073,8 @@ static void fib6_purge_rt(struct fib6_info *rt, struct fib6_node *fn,
+ 	struct fib6_table *table = rt->fib6_table;
  
-+/* Cap on drops per codel_dequeue() call: the loop's work depends on the
-+ * idle gap and backlog, both outside our control; resync when exceeded.
-+ */
-+#define CODEL_MAX_DROPS_PER_DEQUEUE 256
+ 	/* Flush all cached dst in exception table */
+-	rt6_flush_exceptions(rt);
+ 	fib6_drop_pcpu_from(rt, table);
++	rt6_flush_exceptions(rt);
+ 
+ 	if (rt->nh && !list_empty(&rt->nh_list))
+ 		list_del_init(&rt->nh_list);
+diff --git a/net/ipv6/route.c b/net/ipv6/route.c
+index 3c0c0e1cb82a7..bc7cd0e8940b3 100644
+--- a/net/ipv6/route.c
++++ b/net/ipv6/route.c
+@@ -1741,6 +1741,11 @@ static int rt6_insert_exception(struct rt6_info *nrt,
+ 
+ 	spin_lock_bh(&rt6_exception_lock);
+ 
++	if (f6i->fib6_destroying) {
++		err = -ENOENT;
++		goto out;
++	}
 +
- /**
-  * struct codel_stats - contains codel shared variables and stats
-  * @maxpacket:	largest packet we've seen so far
-diff --git a/include/net/codel_impl.h b/include/net/codel_impl.h
-index b2c359c6dd1b8..4d5e471472f6a 100644
---- a/include/net/codel_impl.h
-+++ b/include/net/codel_impl.h
-@@ -93,12 +93,17 @@ static void codel_Newton_step(struct codel_vars *vars)
-  * CoDel control_law is t + interval/sqrt(count)
-  * We maintain in rec_inv_sqrt the reciprocal value of sqrt(count) to avoid
-  * both sqrt() and divide operation.
-+ *
-+ * Clamp the increment to at least 1 tick: a very small interval (or a
-+ * large count) can truncate it to zero, stalling the dropping loop.
-  */
- static codel_time_t codel_control_law(codel_time_t t,
- 				      codel_time_t interval,
- 				      u32 rec_inv_sqrt)
- {
--	return t + reciprocal_scale(interval, rec_inv_sqrt << REC_INV_SQRT_SHIFT);
-+	return t + max_t(u32, 1,
-+			 reciprocal_scale(interval,
-+					  rec_inv_sqrt << REC_INV_SQRT_SHIFT));
- }
- 
- static bool codel_should_drop(const struct sk_buff *skb,
-@@ -154,6 +159,7 @@ static struct sk_buff *codel_dequeue(void *ctx,
- 				     codel_skb_dequeue_t dequeue_func)
- {
- 	struct sk_buff *skb = dequeue_func(vars, ctx);
-+	unsigned int drops = 0;
- 	codel_time_t now;
- 	bool drop;
- 
-@@ -180,6 +186,14 @@ static struct sk_buff *codel_dequeue(void *ctx,
- 			 */
- 			while (vars->dropping &&
- 			       codel_time_after_eq(now, vars->drop_next)) {
-+				if (++drops > CODEL_MAX_DROPS_PER_DEQUEUE) {
-+					/* fell far behind the schedule */
-+					WRITE_ONCE(vars->drop_next,
-+						   codel_control_law(now,
-+								     params->interval,
-+								     vars->rec_inv_sqrt));
-+					break;
-+				}
- 				vars->count++; /* dont care of possible wrap
- 						* since there is no more divide
- 						*/
+ 	bucket = rcu_dereference_protected(nh->rt6i_exception_bucket,
+ 					  lockdep_is_held(&rt6_exception_lock));
+ 	if (!bucket) {
 -- 
 2.53.0
 
