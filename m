@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382015;
-	b=ocnfwccfmehvhtFNdmVkJ6QCDwvTZCBwj+uO0aMfsdZAbuXZf/5TyW8o0al8weKDAQFG
-	 L1fezOjRSU7k4Ez1QPwnu8dl2nGL+nL2Tb910StQa/NJr0K6V7GMunDgm1zfTskhHdR3z
-	 TZ/srXUwryz+kcBYIvQei5FsS2ff4Ka9StjGXBuJ59ywnZkweJXDVZoxbKC4gaqInInzi
-	 iMoekA6t3CJQ7EuyyIDfwtkgBIfFs2a3qKUmsH6ObhwUWOGuHngaPaFJ7tKXKNoQPBzZ/
-	 7ZmEk6lNkYNBX9ZYeHYtbzH7BirnLbHT/k++AmhpQsaurVbuDWLnyvAcyJWUAUWgyKw==
+	t=1796382017;
+	b=j2ev+ZvKTOUtzhVhZZF3E6LUHiHLxgKXtR0820LEK0Vv06VyBTLeyfOWPIgOFNxgq/UL
+	 mkh+gdi42uFTiUvkSZ1u2G4WNqwEbaS5HaW456mDaoEiIWfdMifI38O1HduYlGK5TZPtR
+	 pTdC9ErBiIYkgxiZ0Gkgz9GQJg2cRrZz8g7egfxrVMt2oKtbmph5Acusxyrd8WmKXMhpY
+	 AdyPBmaUPNJ9ZwBJFgyeApwLJ3kI9gye1pAhSUWE1Q0rNS2zNBP5BLICEnG7ttrud8cl9
+	 5FqkUfCzsqxk40Cnyzp/Zs32J8+3np3XCuz9VqG2SFB5Bhrk8c0IhVqbcVdo/GVDo3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382017;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=TIYKf+ypU2IifLWXchiWwGDWT/HDx/oiMMU7oPx7YBc=;
-	b=DQzV0/9A7fc/S/xhTFE/0HMoGmgnDCWky3t6PnqbOm8CWby26gM9qQCO76ss9nAw4vA0
-	 W8PxKK8ENDPRUUbqsYkJCiTQzJTkyamHAFE3+xXmnkrQ2jrSIr8WXVVnGAYwYRwTewDMf
-	 RIKNzUxMsunwKQjXHAxNT3dO/oT1WRlrunFC1s4hCUWv75QJgpVYFXngfsKvu/fXeq7K6
-	 uQ3ec7Ewh2lXJd/fAQSffQLBvKLvD94H8yQ0a67Egv8kvxf6H5iIIPl7/8twpcbhdgcB/
-	 EtGh5vRutApgxbtBbF9oLpa8/QtiH9jTGftFcCF0UVeBgV77xPVLOY6KVAH5Z5X/btA==
+	bh=xwOeGINLvUBpQRWE3eN7Lv3X3axPYVQ+2EeTHChvaM4=;
+	b=CKN4SIuXPfWiHc1KQ2exgN5oI1OYMG1QGxHat1exmYYOqN9tXG26p3S5KKspBXBB6f8K
+	 UQ9qf/HlfbvXSRh9pMo8MqIs1Un/NLWa1Yy6ZZLRru28N27Rowxz4sXWQnmCIERv8b/9q
+	 zAOgEhlRoU/TD9lx98ix5vilYH2mR8OtAaQdz2K23juitu5Jh8V1ENsgftziqm7r7+SNA
+	 O+7RgdLbTDPtEz5LkoQ8VRZGfLJ53DGEvy0XNQvqUF16CoLSEa4p/54/K1FuGa9VFlEVm
+	 sp1AH4KNu9VT7QeCCE76Ss5dNISsU1B+k6CWa7XErNZGqHnpJllVOw1m5I+pCj3Fc2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cIKqNE0y;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BHY0pRLo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F8B4606A32D;
-	Fri,  4 Dec 2026 11:00:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD084606A335;
+	Fri,  4 Dec 2026 11:00:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cIKqNE0y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4AA31F000C2;
-	Fri,  4 Dec 2026 11:00:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BHY0pRLo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13FCD1F000C2;
+	Fri,  4 Dec 2026 11:00:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382015;
-	bh=TIYKf+ypU2IifLWXchiWwGDWT/HDx/oiMMU7oPx7YBc=;
+	s=korg; t=1796382017;
+	bh=xwOeGINLvUBpQRWE3eN7Lv3X3axPYVQ+2EeTHChvaM4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cIKqNE0yJIw+o+hq7LwSFj0TPEO9WwdXxpg+4bEJovnV01U2gx9EwJT/7+YH3312W
-	 YBM9O/SbCkMlEBFCXUydhbiMZL1Mw+r+DDvKRcFk3cr+HAKxYK9m1W9VlikblM3krh
-	 Hl/6N90x/Ha+s0KJRTUSzYBdqaWRFJo2k6nmMi6g=
+	b=BHY0pRLoSvvBCRU8sEx+MpVynSjanpxF5JsZwqn5F/RGWpZE26pt8HeHo//2tgEo6
+	 ZnbxMOt5/jZyzWgXZxNRzBA+lpg9tHeaobYrzuKayqKBmGrQw7+gVh8rwENfb2nd59
+	 ec70GLn655vOccFMa7mUjUFH7GC6US/vHXJp+2Nw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Jasmeet (Jazz) Bhatia" <jasmeet.bhatia.us@gmail.com>,
-	Ard Biesheuvel <ardb@kernel.org>,
+	"Borah, Chaitanya Kumar" <chaitanya.kumar.borah@intel.com>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 269/703] efi/tpm: Allocate the event log from EFI loader data again
-Date: Fri,  4 Dec 2026 19:02:48 +0900
-Message-ID: <20261204100634.937264019@linuxfoundation.org>
+Subject: [PATCH 6.18 270/703] cpufreq: intel_pstate: Use dedicated lock in set_power_ctl_ee_state()
+Date: Fri,  4 Dec 2026 19:02:49 +0900
+Message-ID: <20261204100634.964505122@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -68,90 +68,92 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ard Biesheuvel <ardb@kernel.org>
+From: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 
-[ Upstream commit cc919b0db7d322c65067801869bc6354669726dc ]
+[ Upstream commit 569e1eb36b033f42a9c363ffe4bfbf50bdadae51 ]
 
-The EFI stub currently allocates the TPM event log as
-EFI_ACPI_RECLAIM_MEMORY. On x86, this becomes an ACPI data entry
-in the E820 map.
+Commit eee2a44e4e2b ("cpufreq: Improve suspend-resume synchronization")
+caused lockdep to complain about a possible circular locking dependency
+because intel_pstate_resume() is now called under cpus_read_lock, and it
+calls set_power_ctl_ee_state() that acquires intel_pstate_driver_lock
+which can be held around CPU hotplug locking.
 
-On a Framework Laptop 16 (AMD Ryzen AI 300 Series), the EFI allocator
-can place this allocation at different physical addresses across boots.
-Since x86 hibernation validates architecture-specific data from
-the firmware E820 map, this causes an otherwise valid hibernation image
-to be rejected on resume with the following error:
+Fortunately, this cannot lead to a real deadlock because
+intel_pstate_resume() does not run in parallel with the other holders
+of intel_pstate_driver_lock, but in fact set_power_ctl_ee_state() need
+not use that particular lock either.  Moreover, the original purpose of
+that lock is different, so using it in set_power_ctl_ee_state() is
+questionable.
 
-  Hibernate inconsistent memory map detected!
-  PM: hibernation: Image mismatch: architecture specific data
+Accordingly, introduce a dedicated mutex for protecting MSR_IA32_POWER_CTL
+updates and power_ctl_ee_state accesses and make set_power_ctl_ee_state()
+use it instead of intel_pstate_driver_lock.  Also take it directly in
+intel_pstate_resume() around the EE state restore.
 
-Allocating the event log as EFI_LOADER_DATA avoids changing the E820
-map, but doing that alone would regress the kexec corruption issue fixed
-by commit 77d48d39e991 ("efistub/tpm: Use ACPI reclaim memory for event
-log to avoid corruption"): the E820 map that kexec passes on to the next
-kernel describes EFI loader data as ordinary RAM, and so the event log
-may get clobbered before the next kernel gets around to reserving it.
-
-So use the x86 implementation of efi_config_table_is_usable() to
-disregard the TPM event log table after kexec, just like the INITRD
-table, and go back to allocating it as EFI_LOADER_DATA. This is simpler
-than preserving the event log across kexec, e.g., by installing the
-memreserve table on x86 and using efi_mem_reserve_persistent(), and the
-utility of the event log after kexec is questionable to begin with.
-
-This also protects kexec'd kernels from a clobbered event log if the
-previous kernel predates the change above, and allocated the table from
-EFI loader data as well. The kexec issue was specific to x86, so other
-architectures can use EFI loader data as before.
-
-Tested-by: Jasmeet (Jazz) Bhatia <jasmeet.bhatia.us@gmail.com>
-Fixes: 77d48d39e991 ("efistub/tpm: Use ACPI reclaim memory for event log to avoid corruption")
-Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
+Fixes: eee2a44e4e2b ("cpufreq: Improve suspend-resume synchronization")
+Reported-by: "Borah, Chaitanya Kumar" <chaitanya.kumar.borah@intel.com>
+Closes: https://lore.kernel.org/linux-pm/efcb1647-46fd-442a-bbda-283560d9df53@intel.com/
+Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Link: https://patch.msgid.link/2862244.mvXUDI8C0e@rafael.j.wysocki
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/x86/platform/efi/efi.c        | 8 ++++++++
- drivers/firmware/efi/libstub/tpm.c | 2 +-
- 2 files changed, 9 insertions(+), 1 deletion(-)
+ drivers/cpufreq/intel_pstate.c | 24 +++++++++++++++++-------
+ 1 file changed, 17 insertions(+), 7 deletions(-)
 
-diff --git a/arch/x86/platform/efi/efi.c b/arch/x86/platform/efi/efi.c
-index 2c48a72b2a099..f217a441c5ab7 100644
---- a/arch/x86/platform/efi/efi.c
-+++ b/arch/x86/platform/efi/efi.c
-@@ -443,6 +443,13 @@ static int __init efi_systab_init(unsigned long phys)
-  *   data, which is released to the page allocator once the kernel is up and
-  *   running, and so the table is stale by the time kexec boots the next kernel.
-  *
-+ * - The TPM event log table is installed by the EFI stub too. It is allocated
-+ *   from EFI loader data rather than ACPI reclaim memory, as the latter would
-+ *   create an E820 entry that may move around between boots, which breaks
-+ *   resume from hibernation. It is reserved by the kernel, but the E820 map
-+ *   that kexec passes on describes it as ordinary RAM, and so it may get
-+ *   clobbered before the next kernel gets around to reserving it.
-+ *
-  * - The Memory Attributes table may reside in EFI boot services data, which is
-  *   released to the page allocator as well. Even if it is still intact, the
-  *   sanity check in efi_memattr_init() may fail spuriously, given that only
-@@ -456,6 +463,7 @@ bool __init x86_efi_config_table_is_usable(const efi_guid_t *guid,
- 		return true;
+diff --git a/drivers/cpufreq/intel_pstate.c b/drivers/cpufreq/intel_pstate.c
+index 23262ce56c246..a7c877c668c01 100644
+--- a/drivers/cpufreq/intel_pstate.c
++++ b/drivers/cpufreq/intel_pstate.c
+@@ -1385,13 +1385,14 @@ static void intel_pstate_hwp_offline(struct cpudata *cpu)
+ /* Enable bit for Dynamic Efficiency Control (DEC) */
+ #define POWER_CTL_DEC_ENABLE	27
  
- 	return efi_guidcmp(*guid, LINUX_EFI_INITRD_MEDIA_GUID) &&
-+	       efi_guidcmp(*guid, LINUX_EFI_TPM_EVENT_LOG_GUID) &&
- 	       efi_guidcmp(*guid, EFI_MEMORY_ATTRIBUTES_TABLE_GUID);
++static DEFINE_MUTEX(power_ctl_update_lock);
+ static int power_ctl_ee_state;
+ 
+-static void set_power_ctl_ee_state(bool input)
++static void __set_power_ctl_ee_state(bool input)
+ {
+ 	u64 power_ctl;
+ 
+-	guard(mutex)(&intel_pstate_driver_lock);
++	lockdep_assert_held(&power_ctl_update_lock);
+ 
+ 	rdmsrq(MSR_IA32_POWER_CTL, power_ctl);
+ 	if (input) {
+@@ -1404,6 +1405,13 @@ static void set_power_ctl_ee_state(bool input)
+ 	wrmsrq(MSR_IA32_POWER_CTL, power_ctl);
  }
  
-diff --git a/drivers/firmware/efi/libstub/tpm.c b/drivers/firmware/efi/libstub/tpm.c
-index 73f0011147323..b8183bfdbaa3d 100644
---- a/drivers/firmware/efi/libstub/tpm.c
-+++ b/drivers/firmware/efi/libstub/tpm.c
-@@ -96,7 +96,7 @@ static void efi_retrieve_tcg2_eventlog(int version, efi_physical_addr_t log_loca
- 	}
++static void set_power_ctl_ee_state(bool input)
++{
++	guard(mutex)(&power_ctl_update_lock);
++
++	__set_power_ctl_ee_state(input);
++}
++
+ static void intel_pstate_hwp_enable(struct cpudata *cpudata);
  
- 	/* Allocate space for the logs and copy them. */
--	status = efi_bs_call(allocate_pool, EFI_ACPI_RECLAIM_MEMORY,
-+	status = efi_bs_call(allocate_pool, EFI_LOADER_DATA,
- 			     sizeof(*log_tbl) + log_size, (void **)&log_tbl);
+ static void intel_pstate_hwp_reenable(struct cpudata *cpu)
+@@ -1432,11 +1440,13 @@ static int intel_pstate_resume(struct cpufreq_policy *policy)
  
- 	if (status != EFI_SUCCESS) {
+ 	pr_debug("CPU %d resuming\n", cpu->cpu);
+ 
+-	/* Only restore if the system default is changed */
+-	if (power_ctl_ee_state == POWER_CTL_EE_ENABLE)
+-		set_power_ctl_ee_state(true);
+-	else if (power_ctl_ee_state == POWER_CTL_EE_DISABLE)
+-		set_power_ctl_ee_state(false);
++	scoped_guard(mutex, &power_ctl_update_lock) {
++		/* Only restore if the system default has changed */
++		if (power_ctl_ee_state == POWER_CTL_EE_ENABLE)
++			__set_power_ctl_ee_state(true);
++		else if (power_ctl_ee_state == POWER_CTL_EE_DISABLE)
++			__set_power_ctl_ee_state(false);
++	}
+ 
+ 	if (cpu->suspended && hwp_active) {
+ 		mutex_lock(&intel_pstate_limits_lock);
 -- 
 2.53.0
 
