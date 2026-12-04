@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384696;
-	b=l0RyFyuZCuI/j46FPGIq7fRUFdUIoOvcBNdvraCviU0/E5KfCSFg1TsR8TYK3PShbslr
-	 /UQLpBiICiDpS7zK82OacKrUtgBkKbNZdRiH59ET8U1SShHVZBum3e/OW1PwxgnRhjQBd
-	 f/J5Z94oNMN9nSqcomoue27D+AHu4lgYBzsFZXjPOtCSRSxmty2BxcINLyr2D6XqIvmL3
-	 w6z16YzarPHfV26Jgw7YdiDjn+0wuOWK3JQQ8xZ93E4pSV8I3CCmL6RnKKEOB23XSuLlw
-	 hEamozmr+nz01wAgGwQfQif05trvlgeHrcGm+cEJE0UkW6lb9j3LMVM/iCZSU9Udt5w==
+	t=1796384691;
+	b=jxFszMWEeXnH7qBK+1REAJNNFM3hmxR2PcwxhW3PacPBAJ907mZQYwgR2hddZdfe4gWW
+	 ahxBcMFegW5RSvyeJgdJ+cfTINVCSccR9/zWrh/tw2VRzU4+Vt/aDsq4ppt3tnpYBuht/
+	 H7Pf7jociEN0IVWWI0zKJc8sMuLnAqx4AitoTXzipko3pf8gHJfytPzd2DNPUFRgXygvt
+	 jWs8LN+MfBCxbr+EAiiGbeSTzv0ybO1BI8EjVJKhU/qekmj0hq8Nxkts/61DP6DPSC4NT
+	 D6bwfUvulh0WmWi8nqH42nZPE53PrsA+pLRxHgxmN04hiAMuntbV0MJWDUDmOWR1/yA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384696;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384691;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=iN5JOhTx94YufceoDbR6dEK9YUyQTJoQMJ9VIzlrYSU=;
-	b=slLKmSuyLTGVkBAmARMEM7biOAdRANtSQys2jhCfFkepBwxTvL8gbaEJrmJiPDlfi1EG
-	 y1DMFmEFKbfb4fHikTkcgL1pCYqFuWaig5l7tNtVvV/sFcEfpu00mXtsWZWYahqD6rAyp
-	 FWxes3lil1wRihAGqrJRrYGRNk17yB32m6atm0byPtiPyJU4rCQtsBNZXlLCtAkHENbey
-	 sW4j/DtBkIv+2hXFRrdZ4xKbZI8BzqBKkbHa3oZhig/+tvY0wf6sKYyIfmPZfQAJ+LyQv
-	 aWNE73LJKrIsba1QLdq5YAV6QNJouuzp7tQScQZTle5OLDxltFrdmJJGzOtVzZ7Y00Q==
+	bh=PJqbTid6kyEfMGJMn6sLBsc8mwuebRZNA2lUJzdYfQw=;
+	b=H7b+Qp7aJ2HIuUKrKqpNi6tcj9iRRBd/vWFEwdoL7hK+hZDSGqItQr2dFGkZsfds7brE
+	 ILpCDi9jRGQ1dxiV5YTVXbKRjgmQ875HRwsp3wda/rM3BvDKk5j3kU0gYl5ACKCpEctdL
+	 7In9WZSqqK3P/4cn8ZoH13h7Lo+2Zve2X+WYuq9gARb6GYMvS5ihPIbk/3Ni9YdJHPzSZ
+	 9olMilwFqZEfzkjraajdHBSgBozcL5O763yax5ePLN7PUkMHF5eoQFdWMZIXTis0+zsUC
+	 FZFovC4RzRJAuIpmkA0mkHV3qphKtOFXByuRD72c9KnRV5Lnllwb50cYJhbk2ijLW3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LxNayDKN;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AAi3oixU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5413606A32C;
-	Fri,  4 Dec 2026 11:44:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD104606A32D;
+	Fri,  4 Dec 2026 11:44:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LxNayDKN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D89B11F00931;
-	Fri,  4 Dec 2026 11:44:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AAi3oixU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 418501F000C2;
+	Fri,  4 Dec 2026 11:44:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384696;
-	bh=iN5JOhTx94YufceoDbR6dEK9YUyQTJoQMJ9VIzlrYSU=;
+	s=korg; t=1796384691;
+	bh=PJqbTid6kyEfMGJMn6sLBsc8mwuebRZNA2lUJzdYfQw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LxNayDKNpVnFGwujJIcvEmTk3RLyLkFLeVI4FL3ycuo/kCQNg1rdDyxK3ayHdavV6
-	 sJUPzM5CT4/yV7rNQN4d3Tz9mLwYQgGnZkYv34ZRqT/mYOos1U21gqCbTY5SoDzmbe
-	 Doaq5LT05iMe1xY8uZLBnj8DIo4K+xpkhW0MXNHo=
+	b=AAi3oixUeu/YPDWQJy3jihGv1qCxHzg/OmXHwV+qaIIrT+QYRlH53eAT4oxE/acam
+	 xjK8dak59SStSTStm8chES80PnRjPnbirhHD3ro1Ql7W3uLmMLg1hlOIIt2GeVlaTB
+	 Q5NQQUvOjduf7b5N2WxJMmy5MhFczKNUmOtoL7rE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Eric Dumazet <edumazet@kernel.org>,
+	Breno Leitao <leitao@debian.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0237/1167] bonding: fix slave_cnt leak on XDP enslave failure
-Date: Fri,  4 Dec 2026 18:54:24 +0900
-Message-ID: <20261204100708.243948311@linuxfoundation.org>
+Subject: [PATCH 6.6 0253/1167] net: ena: Keep the RX buffer mapped if skb allocation fails
+Date: Fri,  4 Dec 2026 18:54:40 +0900
+Message-ID: <20261204100708.655078226@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,85 +68,76 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Eric Dumazet <edumazet@kernel.org>
+From: Breno Leitao <leitao@debian.org>
 
-[ Upstream commit a978095699641d4f83a32b499a981c419c94abca ]
+[ Upstream commit 3e8e22a1007a6337ba2400b3ea87077947005c20 ]
 
-bond_enslave() increments bond->slave_cnt before setting up XDP on the
-new slave. If that setup fails (slave has no XDP support, already has
-an XDP program, or dev_xdp_propagate() fails), the error path jumps to
-err_sysfs_del, which never decrements slave_cnt.
+We are seeing the following issue in production on arm64 EC2 hosts
+(m8g.metal-24xl, 64K pages, SMMUv3 in strict mode, 6.18 based kernel).
+Right after a global OOM, the SMMU reports F_TRANSLATION write faults
+from the ENA device, followed by a burst of:
 
-Each failed enslave therefore leaves slave_cnt one too high:
-- SIOCBONDINFOQUERY reports a wrong num_slaves,
-- balance-rr picks slave ids beyond the end of the slave list, so
-  bond_get_slave_by_id() falls back to the first usable slave and
-  transmit is skewed toward it.
+  WARNING: CPU: 48 PID: 1656834 at drivers/iommu/dma-iommu.c:1242 iommu_dma_unmap_phys+0xf4/0x108
+  Call trace:
+   iommu_dma_unmap_phys+0xf4/0x108 (P)
+   dma_unmap_phys+0x194/0x2a8
+   dma_unmap_page_attrs+0x1c/0x38
+   ena_io_poll+0x7bc/0x1790 [ena]
+   __napi_poll+0x54/0x220
+   net_rx_action+0x250/0x520
 
-Reproducer:
+ena_rx_skb() unmaps the RX buffer, or takes an extra page reference to
+reuse it, before napi_build_skb() allocates the skb. If the allocation
+fails, it returns NULL with rx_info->page still set. ena_clean_rx_irq()
+then puts the req_id back on the free list, and ena_alloc_rx_buffer()
+treats the buffer as still mapped and posts its old DMA address to the
+device again.
 
-  ip link add bond0 type bond mode balance-rr
-  ip link set bond0 xdpdrv obj xdp_dummy.bpf.o sec xdp
-  for i in 0 1 2; do
-    ip link add d$i type dummy
-    ip link set d$i master bond0   # fails: Slave does not support XDP
-  done
+With the IOMMU in strict mode, the device then writes to an unmapped
+IOVA, and the next completion of that buffer unmaps it a second time.
+If the IOVA was handed to a new mapping in between, the device can
+write into that buffer instead. On the reuse path, the extra page
+reference is never dropped.
 
-num_slaves read via SIOCBONDINFOQUERY is 3 before this patch, 0 after.
+Allocate the skb before touching rx_info, so that a failed allocation
+leaves the buffer mapped and unchanged for the refill.
 
-Add an err_dec_slave_cnt label ahead of err_sysfs_del and use it from
-the three XDP failure paths, which are the only failures after the
-increment.
-
-Fixes: 9e2ee5c7e7c3 ("net, bonding: Add XDP support to the bonding driver")
-Signed-off-by: Eric Dumazet <edumazet@kernel.org>
-Link: https://patch.msgid.link/20261104092851.688361-1-edumazet@kernel.org
+Fixes: 9e5269a915a8 ("net: ena: use build_skb() in RX path")
+Fixes: f7d625adeb7b ("net: ena: Add dynamic recycling mechanism for rx buffers")
+Signed-off-by: Breno Leitao <leitao@debian.org>
+Link: https://patch.msgid.link/20261109-ena-rx-skb-alloc-fail-v1-1-aee2927cb51f@debian.org
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/bonding/bond_main.c | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ drivers/net/ethernet/amazon/ena/ena_netdev.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
-index e3b10368b149c..32b3de334ec27 100644
---- a/drivers/net/bonding/bond_main.c
-+++ b/drivers/net/bonding/bond_main.c
-@@ -2287,7 +2287,7 @@ int bond_enslave(struct net_device *bond_dev, struct net_device *slave_dev,
- 			SLAVE_NL_ERR(bond_dev, slave_dev, extack,
- 				     "Slave does not support XDP");
- 			res = -EOPNOTSUPP;
--			goto err_sysfs_del;
-+			goto err_dec_slave_cnt;
- 		}
- 	} else if (bond->xdp_prog) {
- 		struct netdev_bpf xdp = {
-@@ -2301,14 +2301,14 @@ int bond_enslave(struct net_device *bond_dev, struct net_device *slave_dev,
- 			SLAVE_NL_ERR(bond_dev, slave_dev, extack,
- 				     "Slave has XDP program loaded, please unload before enslaving");
- 			res = -EOPNOTSUPP;
--			goto err_sysfs_del;
-+			goto err_dec_slave_cnt;
- 		}
+diff --git a/drivers/net/ethernet/amazon/ena/ena_netdev.c b/drivers/net/ethernet/amazon/ena/ena_netdev.c
+index 2242fb1f3e0d7..f3a8b2f432248 100644
+--- a/drivers/net/ethernet/amazon/ena/ena_netdev.c
++++ b/drivers/net/ethernet/amazon/ena/ena_netdev.c
+@@ -1006,6 +1006,10 @@ static struct sk_buff *ena_rx_skb(struct ena_ring *rx_ring,
  
- 		res = slave_dev->netdev_ops->ndo_bpf(slave_dev, &xdp);
- 		if (res < 0) {
- 			/* ndo_bpf() sets extack error message */
- 			slave_dbg(bond_dev, slave_dev, "Error %d calling ndo_bpf\n", res);
--			goto err_sysfs_del;
-+			goto err_dec_slave_cnt;
- 		}
- 		if (bond->xdp_prog)
- 			bpf_prog_inc(bond->xdp_prog);
-@@ -2330,6 +2330,9 @@ int bond_enslave(struct net_device *bond_dev, struct net_device *slave_dev,
- 	return 0;
+ 	buf_len = SKB_DATA_ALIGN(len + buf_offset + tailroom);
  
- /* Undo stages on error */
-+err_dec_slave_cnt:
-+	WRITE_ONCE(bond->slave_cnt, bond->slave_cnt - 1);
++	skb = ena_alloc_skb(rx_ring, buf_addr, buf_len);
++	if (unlikely(!skb))
++		return NULL;
 +
- err_sysfs_del:
- 	bond_sysfs_slave_del(new_slave);
+ 	/* If XDP isn't loaded try to reuse part of the RX buffer */
+ 	reuse_rx_buf_page = !is_xdp_loaded &&
+ 			    ena_try_rx_buf_page_reuse(rx_info, buf_len, len, pkt_offset);
+@@ -1013,10 +1017,6 @@ static struct sk_buff *ena_rx_skb(struct ena_ring *rx_ring,
+ 	if (!reuse_rx_buf_page)
+ 		ena_unmap_rx_buff_attrs(rx_ring, rx_info, DMA_ATTR_SKIP_CPU_SYNC);
  
+-	skb = ena_alloc_skb(rx_ring, buf_addr, buf_len);
+-	if (unlikely(!skb))
+-		return NULL;
+-
+ 	/* Populate skb's linear part */
+ 	skb_reserve(skb, buf_offset);
+ 	skb_put(skb, len);
 -- 
 2.53.0
 
