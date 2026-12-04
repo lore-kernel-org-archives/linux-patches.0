@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385113;
-	b=YCqAX23po19Z7F4N1esJu2n4Vga2J/1ndbp8P3DzysXreBSqHOKK9bfmzwc/yR/LmiNk
-	 LhU9VuFVqJGtom6LTmIsr796Q5oN4PHzQ6KeNHRHIyIYKwrhkk4d4/l5KZjqjaBShV4oF
-	 tS0OknUSh58IYqvkO54wGqx9SSzplZE5X4dftlqnt+Jl3MQejqi9ZEUtu2CvOPOrosfLY
-	 qr5N4Eo1WMknFkFWl/z3Zt6yZfGhfDtSOBI4g5hqWUp6wvbL4N1EkZN22Kx4abVek2BUR
-	 W2vhIscznRzHMRI3HPZzR47V+qXHHGNE8pV63K70ya49vKd8YEzcoXK5Qc2pl4EAvSw==
+	t=1796385115;
+	b=o9J9KTFq+UYFTRqh5tI3vrZrlP7cy9MPBsOrVfNfCv+paVwyIBsq7HOL0BssuKsfn/Tm
+	 iMmrDsgIRAd5FPu3NGvBXe4gG7gHonnC0NFIMlZXizNjKz+igRbwhnm03ABPVAufaJWcN
+	 p/GjavJRpl8PeUpUWo+znOhUX79DpqoQCObZja4Ar4kJ9g4aT5q9a2EcFBH0HWfFGYGKk
+	 h4muUgasqZx2a9hVDMpNwYFfHY2uIi40n5cYz6kV7Y6furr4kns0RdZgJ5KwMOQQywl6l
+	 Avj9StOQdnsAKEwOwkLC2h/ousOMAvpsdvW2n/JTktY1XmdpFiY+K8hbZZrbTa0OWKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385113;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385115;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=LqWfXN9Hw1zyp1IB0HpsR+C7RXdjGHQiIGZRHQbGDzY=;
-	b=XcXrPrcMK5aPw5StCK2mXpZxynM0pF25Q4HnHef2yQqbrOJPNVA6nv7P7dUILsjF7iKF
-	 EN0SvKR+OWcdKxXXu7193cbY8EBliLRK687FJpnHvMK2wxDXohwbqd0ZvKi4fyO/43A/S
-	 VZ0RjYwWlGl7UItOuryyqQP2T/WUASsJSW5gsSU/ryMUM6mXwH01jHaArLJeScaeu81Gz
-	 GQlLv6Qr6n685INc20WlYagUpCeWeGAuquDt9TqS9kWpFPHZqZ9JyUqg5jFOd873vyjrQ
-	 Swl61625eLt3uu/D/DZvcTLLYgJAJs+mw+RQRCYx03BSssVW/XdlQllDmzS96PJEU1g==
+	bh=vd0MN2X8eoyJIFP0eiRDrzPEpgL8C5BsRqmWy5qGbGo=;
+	b=Lr9V8J9yXjVlRIFyMH38eQP8pO7jc9ypAa1+JcbN9ZcM2vOhz/cwPoLTXuMp7Z73EHok
+	 LkQjBeN+pr1ReyGa4/hldx/+IHUTQHXrT7ZrJwmDhQjMbVPvLBl43Ab/f9OJSpfLG6Pss
+	 xNvpYYp8F+RktbVIV8A4uZSJIya8WlPtXjnzjdRuyAHZhw/rQyK3UDaXfprE+F3YDJBSb
+	 NwQ/VYGg22s6/48h6CSaNG8rHEhx7MEtVxjvnQBqO01WXIZ0dGcX1M3zF885GB6T8E4sX
+	 WozBzjNfMdxivDatfQ0eoYPl0xW+SkceNbm/tGkF56y3mMItm5bd7cD24tkXjL9gB4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=a9DTXWSj;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jmsuZq+m;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16C01606A339;
-	Fri,  4 Dec 2026 11:51:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F23A606A322;
+	Fri,  4 Dec 2026 11:51:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=a9DTXWSj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86EBD1F00933;
-	Fri,  4 Dec 2026 11:51:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jmsuZq+m
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE12C1F00937;
+	Fri,  4 Dec 2026 11:51:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385112;
-	bh=LqWfXN9Hw1zyp1IB0HpsR+C7RXdjGHQiIGZRHQbGDzY=;
+	s=korg; t=1796385115;
+	bh=vd0MN2X8eoyJIFP0eiRDrzPEpgL8C5BsRqmWy5qGbGo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=a9DTXWSjTZbCeqZZUQyPrRkTM2xhfGBkAYQfVWjUgiGz3xqQQWGQsDVc65WYUFRlz
-	 ifkZMZgA1ITfsrIgWGfpDsLhJA/Vu03lzpQKghnOFw9/z81nZOnBVAzma/agvObh4L
-	 eKbyH7M+lh/uL3gZkNwSCTK2GkM1C8unc9mvykf8=
+	b=jmsuZq+moUjIOhy1JBDOIj5HNfBqCSV3z0DM0Xq+KzR61gX0PYQtD4rMElM/8ochF
+	 8fPSMsWyJIP7YCBwjIeevzbRxxApWuDjgg0OzJzeBuXKsQ70HeapbCaO5kcaK5J546
+	 jr9zP1VE/inTBumouHyaYBrU7VNgnqpUOonx9POM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Tal Zussman <tz2294@columbia.edu>,
 	David Sterba <dsterba@suse.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0424/1167] btrfs: drop the extent maps of the written part of a failed ordered extent
-Date: Fri,  4 Dec 2026 18:57:31 +0900
-Message-ID: <20261204100713.063895858@linuxfoundation.org>
+Subject: [PATCH 6.6 0425/1167] btrfs: update the inode item when removing a free space inode
+Date: Fri,  4 Dec 2026 18:57:32 +0900
+Message-ID: <20261204100713.089916383@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -70,43 +70,86 @@ Content-Transfer-Encoding: 8bit
 
 From: Tal Zussman <tz2294@columbia.edu>
 
-[ Upstream commit bca2cf55a7331e6b0ff95ad47fc2a7e8ecc7dc74 ]
+[ Upstream commit 4e89aff9ad6fcbec555c38169807c4023f93450f ]
 
-If a truncated ordered extent fails to complete, the extent maps for the
-part that was written are kept while the extent itself is freed below.
-A later read can follow them to blocks that have been reallocated.
-Drop the maps for the whole range on error.
+btrfs_remove_free_space_inode() adds an orphan item for the free space
+inode and clears its link count in memory, but never writes the inode
+item. The item is only removed once the delayed iput evicts the inode,
+which happens in a later transaction, from the cleaner thread or a
+throttled transaction end.
 
-Fixes: 77cef2ec5484 ("Btrfs: allow partial ordered extent completion")
+If we crash in between, or if evict can't reserve space for the
+truncation and leaves the orphan item for the next mount, the on-disk
+inode still has a link count of 1. btrfs_orphan_cleanup() then treats it
+as an inode with links and only deletes the orphan item. The free space
+header item is already gone at that point, so nothing ever finds the
+inode again, and its data extents are leaked.
+
+Write the zero link count to the inode item in the same transaction as
+the orphan item, so the orphan cleanup evicts the inode instead. Account
+for the extra tree root item update when removing a block group.
+
+Fixes: 455757c322cc ("Btrfs: delay iput when deleting a block group")
 Assisted-by: LLM
 Signed-off-by: Tal Zussman <tz2294@columbia.edu>
 Signed-off-by: David Sterba <dsterba@suse.com>
-[ sashal: adjusted the hunk to the existing unwritten_start declaration at the top of the if (ret || truncated) block, so the condition change also widens the clear_extent_uptodate() range on error. ]
+[ sashal: Changed the new btrfs_update_inode() error branch to goto out instead of upstream's return ret, so the path is freed without the upstream scope-based auto-free cleanup. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/btrfs/inode.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ fs/btrfs/block-group.c      |  6 ++++--
+ fs/btrfs/free-space-cache.c | 10 ++++++++++
+ 2 files changed, 14 insertions(+), 2 deletions(-)
 
-diff --git a/fs/btrfs/inode.c b/fs/btrfs/inode.c
-index b6d40f0f0fb28..b99f485ce0516 100644
---- a/fs/btrfs/inode.c
-+++ b/fs/btrfs/inode.c
-@@ -3329,12 +3329,14 @@ int btrfs_finish_one_ordered(struct btrfs_ordered_extent *ordered_extent)
- 					     &ordered_extent->flags))
- 			mapping_set_error(ordered_extent->inode->i_mapping, -EIO);
+diff --git a/fs/btrfs/block-group.c b/fs/btrfs/block-group.c
+index 4ea1fb222ba90..fc44c65f1cbbb 100644
+--- a/fs/btrfs/block-group.c
++++ b/fs/btrfs/block-group.c
+@@ -1328,12 +1328,14 @@ struct btrfs_trans_handle *btrfs_start_trans_remove_block_group(
+ 	ASSERT(em && em->start == chunk_offset);
  
--		if (truncated)
-+		if (truncated && !ret)
- 			unwritten_start += logical_len;
- 		clear_extent_uptodate(io_tree, unwritten_start, end, NULL);
+ 	/*
+-	 * We need to reserve 3 + N units from the metadata space info in order
++	 * We need to reserve 4 + N units from the metadata space info in order
+ 	 * to remove a block group (done at btrfs_remove_chunk() and at
+ 	 * btrfs_remove_block_group()), which are used for:
+ 	 *
+ 	 * 1 unit for adding the free space inode's orphan (located in the tree
+ 	 * of tree roots).
++	 * 1 unit for updating the free space inode's item (located in the tree
++	 * of tree roots).
+ 	 * 1 unit for deleting the block group item (located in the extent
+ 	 * tree).
+ 	 * 1 unit for deleting the free space item (located in tree of tree
+@@ -1347,7 +1349,7 @@ struct btrfs_trans_handle *btrfs_start_trans_remove_block_group(
+ 	 * btrfs_remove_chunk() through a call to check_system_chunk().
+ 	 */
+ 	map = em->map_lookup;
+-	num_items = 3 + map->num_stripes;
++	num_items = 4 + map->num_stripes;
+ 	free_extent_map(em);
  
- 		/*
- 		 * Drop extent maps for the part of the extent we didn't write.
-+		 * On error the written part is freed below as well, so drop
-+		 * its maps too.
- 		 *
- 		 * We have an exception here for the free_space_inode, this is
- 		 * because when we do btrfs_get_extent() on the free space inode
+ 	return btrfs_start_transaction_fallback_global_rsv(root, num_items);
+diff --git a/fs/btrfs/free-space-cache.c b/fs/btrfs/free-space-cache.c
+index eb6d335493b16..6179a9c94d7f7 100644
+--- a/fs/btrfs/free-space-cache.c
++++ b/fs/btrfs/free-space-cache.c
+@@ -269,6 +269,16 @@ int btrfs_remove_free_space_inode(struct btrfs_trans_handle *trans,
+ 		goto out;
+ 	}
+ 	clear_nlink(inode);
++	/*
++	 * Persist the zero link count, so that if the delayed iput below
++	 * doesn't get to evict the inode, the orphan cleanup on the next mount
++	 * evicts it instead of only deleting the orphan item.
++	 */
++	ret = btrfs_update_inode(trans, BTRFS_I(inode));
++	if (ret) {
++		btrfs_add_delayed_iput(BTRFS_I(inode));
++		return ret;
++	}
+ 	/* One for the block groups ref */
+ 	spin_lock(&block_group->lock);
+ 	if (test_and_clear_bit(BLOCK_GROUP_FLAG_IREF, &block_group->runtime_flags)) {
 -- 
 2.53.0
 
