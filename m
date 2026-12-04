@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384103;
-	b=MtQby/yyeG4o2W6gaYlA4gHw8moVy7DW4X8mbebOxjbb98JvzjSSQFStTuMtlV0d1/el
-	 daJb7eU3Yxr64sOgvR9/PB5gvSAqX9abXnJxWmSSF0ZEPX4uqqUCospn2S+igu6vIgQYj
-	 cSASHll6D6jYaoXkgRHDLKQQloxHd2EO7huTYdzC1iuSOrDbkrYCzXa7tIMr+3U59x+NB
-	 WcABSBTYLyeyDTmotl+1tlIpAWNQEkDrtm+NPm4LusDHoxOCIodTgGjow4zerHo5+BuM6
-	 nXTzAKMnJr5UZoAcFtLoc+Gxg+gslkHVsGwdySh9eYAHpoa5pcDAOQSzSqt9JKpefdA==
+	t=1796384105;
+	b=dHBCf4OoxWJkV9DKFmPu7ja2x6DzAZ7dZLGopsgXKEOZ8LJj4cnXv9ZBq9OIjG8ozXr+
+	 QEe9kv9GRNVFpaNnDmt7RCIy9ne+KxIPIkX+aMorofl/TUNCFnO8TIQBSHobPnwtIQw4q
+	 /PSKqBH1eNpbIIC+YzPbmg7g5VBJolBJhXZlcXR9Wu+FU8APewrCLUEVNuYstJw0iQqq8
+	 FzOuqQ+Y5JuSShGSiUguNPD7s+rIvY0rrAuig5Egpu5Qpp2yeWU+QfjtreFfbVSoWo+aw
+	 TshNzOZ59upNx1JV8Sx5c+Z7esJOavfLaX3NJautJAs26cZSoK8dBP02NR/674vaGTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384103;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384105;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=YqINkQM7iUl+mv7Xaz71qw8EvvCD0epxL/AMRgYud2c=;
-	b=pOFo2rVlkbyEHvobzYUepvMSK75VICrqodgWZfDfHUDmPKLYXOjrIpZsVF4E5jJ5lD6v
-	 W/YnycXSv7H7k/hTnhce0XyMvqJzAuleZlhjI9CnXdw/vVej+vfqwgybpdR+/lMNed0eG
-	 TDtzu97n84opx2kFC95J7t58IzCiEj7/fSUsUIACKNDfs2q+w9+YDOVDJtc+HCztpGZaz
-	 J+RAup1ySjJa6gy5rgBFrBt0gUnsZgGDkwt8ca5wXkGliQmykZNGk+lQ6lZdZ5O1mfUaD
-	 BdYRZCc1P1MH+FvIRH9xNhTTqDuh4ndJiRLOlS9OAGte85IiCx20brlNFZi9xcZWx+g==
+	bh=NOiUp4RQAve9TVMVN6SAdTrMILvKQ2wBm3HIQL3l+xk=;
+	b=JKh94NDPQcTYDObNgLnSZvLcmrMr+IvlfvPW8ltKRv4PMpilPxd9w/gOWLS3YDVw0GdF
+	 7OflW6nb3m09ezdgCljQdhD2S89lCaq7VuGV6t3xJXjt+nKnxK6QwmiHgiSbteyTAHoTF
+	 nDIOvPncHxRu2QKpb1Q5b3jLzbPOHj1znbMDxjy2+g7JAk3A0EUn2Rne/N4K2xbzQKXzs
+	 utnfE2B4R98pjfTM2+KKvLOWgftu7jBoVmzeQp5i/SDUzeiUa84wEC+uXm/LmgUR4eXxA
+	 4LtEAH4rMslX6v9eWYDyymZzCuiTexTeeK58O8jvmKI8JR1e2v0O8mk2YlwnwDUWJaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D8Iko0E8;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qnZRH5D2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44BAE606A322;
-	Fri,  4 Dec 2026 11:35:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7BC2606A322;
+	Fri,  4 Dec 2026 11:35:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D8Iko0E8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B27911F000CE;
-	Fri,  4 Dec 2026 11:35:02 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qnZRH5D2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1531A1F000CE;
+	Fri,  4 Dec 2026 11:35:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384103;
-	bh=YqINkQM7iUl+mv7Xaz71qw8EvvCD0epxL/AMRgYud2c=;
+	s=korg; t=1796384105;
+	bh=NOiUp4RQAve9TVMVN6SAdTrMILvKQ2wBm3HIQL3l+xk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=D8Iko0E81phZ+lqM86CDECg6ZdWCVycQeuyWld0WVvS/EjfSWo1iJE6lgzjIoT4tJ
-	 snrkFork18ebxJU9CUQM5YlJpKJB/HdQ470Ab+DvbVGV5DIzQ6Hr67gmnOTA5eaggU
-	 kdwco0gUE1kJPH5h3bRkU0FuPAZ/k+FeWBYyBCGE=
+	b=qnZRH5D2mASZ+4gUSpK0zLMrlNsaD3Zugb/WLsNk0jP9JdwbOlns/e5+AT0nTXRWZ
+	 tOQd/GF/sgyd6upqe6QhhF73y8H3Z5hHCZwCeruG9UuqWSqN+4i4XGL1FUx07wxMoi
+	 7vhMuPYgtHlyYwageOH8X56Zeqv0Ejc+A5WQ/pxY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Weitao Wang <WeitaoWang-oc@zhaoxin.com>,
-	"Borislav Petkov (AMD)" <bp@alien8.de>,
-	Koichiro Den <den@valinux.co.jp>,
-	Thomas Gleixner <tglx@linutronix.de>
-Subject: [PATCH 6.12 460/555] x86/apic/msi: Fix MSI interrupt affinity configuration
-Date: Fri,  4 Dec 2026 19:08:23 +0900
-Message-ID: <20261204100626.908002523@linuxfoundation.org>
+	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>
+Subject: [PATCH 6.12 496/555] tracing/filters: Check for missing operand after operator in parse_pred()
+Date: Fri,  4 Dec 2026 19:08:59 +0900
+Message-ID: <20261204100627.896123353@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -69,65 +67,45 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: WeitaoWang-oc <WeitaoWang-oc@zhaoxin.com>
+From: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
-commit 068d82afd070beb8ea32c8ee64d685af7d3f36e2 upstream.
+commit 42647658bdd8434a90c1b63391081396f36820ba upstream.
 
-The two step update sequence in msi_set_affinity() is required for MSI
-interrupts which cannot be migrated atomically, i.e. devices which do not
-provide MSI masking.
+In parse_pred(), after matching the operator and skipping whitespace,
+the filter string may terminate (str[i] == '\0') if the operand is
+missing (e.g. "ip ==" or "common_pid ==").
 
-The MSI message update writes address and data registers separately, so such
-a device can raise an interrupt in between, which results in a message built
-from half updated state: a stray interrupt on a stale vector and a possibly
-lost device interrupt.
+For function events, the loop 'for (i++; str[i]; i++)' unconditionally
+increments 'i' past the NUL terminator, causing an out-of-bounds read.
+For other event types, allocating a predicate only to fail later during
+value parsing is wasteful.
 
-The update sequence is selected by a per interrupt quirk flag, which is set
-for interrupts which cannot use reservation mode. Reservation mode is only
-enabled for maskable interrupts, i.e. devices which provide MSI-X or
-mask support, so the quirk flag is the inverse of the reservation mode
-bit.
+Check if 'str[i]' is NUL immediately after skipping whitespace after
+the operator, and report FILT_ERR_INVALID_FILTER.
 
-The removal of the quirk flag replaced the flag check with a reservation mode
-check, but dropped the negation of the removed condition:
-
-   - if (!irqd_msi_nomask_quirk(irqd) || ...)
-   + if (!irqd_can_reserve(irqd) || ...)
-
-As the quirk flag is the inverse of the reservation mode bit, the replacement
-inverted the condition and selects the wrong update path for every interrupt:
-non-maskable interrupts take the direct update path again, which reopens the
-race, while maskable interrupts needlessly go through the two step update.
-
-Restore the original condition so that the direct update path is selected when
-reservation mode is enabled, which also matches the comment above the check:
-direct update is possible when the MSI is maskable, which is the case when the
-reservation mode bit is set.
-
-  [ bp: Massage commit message. ]
-
-Fixes: b56ebe7c896d ("x86/apic/msi: Fix misconfigured non-maskable MSI quirk")
-Signed-off-by: Weitao Wang <WeitaoWang-oc@zhaoxin.com>
-Signed-off-by: Borislav Petkov (AMD) <bp@alien8.de>
-Reviewed-by: Koichiro Den <den@valinux.co.jp>
-Acked-by: Thomas Gleixner <tglx@linutronix.de>
-Cc: stable@vger.kernel.org # v6.1+
-Link: https://patch.msgid.link/20261016181016.3850-1-WeitaoWang-oc@zhaoxin.com
+Cc: stable@vger.kernel.org
+Fixes: 80765597bc58 ("tracing: Rewrite filter logic to be simpler and faster")
+Link: https://patch.msgid.link/179323789181.740114.16161070743864669086.stgit@devnote2
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/x86/kernel/apic/msi.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ kernel/trace/trace_events_filter.c |    5 +++++
+ 1 file changed, 5 insertions(+)
 
---- a/arch/x86/kernel/apic/msi.c
-+++ b/arch/x86/kernel/apic/msi.c
-@@ -62,7 +62,7 @@ msi_set_affinity(struct irq_data *irqd,
- 	 * - The interrupt is not yet started up
- 	 * - The new destination CPU is the same as the old destination CPU
- 	 */
--	if (!irqd_can_reserve(irqd) ||
-+	if (irqd_can_reserve(irqd) ||
- 	    cfg->vector == old_cfg.vector ||
- 	    old_cfg.vector == MANAGED_IRQ_SHUTDOWN_VECTOR ||
- 	    !irqd_is_started(irqd) ||
+--- a/kernel/trace/trace_events_filter.c
++++ b/kernel/trace/trace_events_filter.c
+@@ -1583,6 +1583,11 @@ static int parse_pred(const char *str, v
+ 	while (isspace(str[i]))
+ 		i++;
+ 
++	if (!str[i]) {
++		parse_error(pe, FILT_ERR_INVALID_FILTER, pos + i);
++		goto err_free;
++	}
++
+ 	s = i;
+ 
+ 	pred = kzalloc(sizeof(*pred), GFP_KERNEL);
 
 
