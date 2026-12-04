@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387269;
-	b=40x6tfXYCru5jFceqhil5585xKClVCi+BCYnTpuEIcE+Zzi+bp3449OiGE+ZUxwLJ05U
-	 K9Mz2zkSUUQZSJVqzsgt4q5RgfRHl/cjPvmDAPVCcLF42OlHAa17FPTPyC6/jInDGY0zf
-	 6qdGIHFvuBgeSG7pOCjFV/vYV8564CNbX3M9/77XAc86Z0B8i4SQVFSMMWRqPgZqu34e5
-	 hzePoJE5zSAeqRvRefrR4UonJH7eV/csyn8Cl8Xy4tXxu0CCdoGf9oVtqCe0QQ4BHJgL/
-	 eL2wDsqdol9tVxbXrTSgBMwy8HyCaYZX2D2e3vzcjD/qc72ppdSaOQkrMVzAJBjKO0g==
+	t=1796387271;
+	b=29ZaO1gXlxr6a/4cU6F/aDZdzT9ICOL0sWY+ACrA6VC2OurJPTWyY5tlxxA6iffsT75E
+	 WQJVYRxJjiqawgQBjM7lpsCiaw94p9FbuDmojZQhHjM6vwJ37BVUEEATNrkzCHZdrhPn/
+	 /QSRyjOAUHuUlFWg558CO6/9TxZVfIg2wNldui9udqFrVvgnnQohDKEBGRmHrZZY85UNT
+	 d3U8n4OQQLAETcvg+g9aWyEVemj9WuqjUJ5usg5Pugc/clzIebZ/cHdzg2Zo1nCTOtnZs
+	 wzbn55JXS4QJ0cVGBteJCccfONvqCMkSVz4LS/2Nj45PtiXCG94Y3j04bJAmuoqDTig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387269;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387271;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=xZKVSC96MYVIPCiFDU2fmbX6CBFLLwsn3sVn2oJoZ34=;
-	b=m9hUuBmVEe/0U1iwaBhtgQ6Ni/rwRzVh4yoEafdWBO6GEPjjJdIBKfTrk29140Mq1LXq
-	 pLMuZ8qCm78jeVrtgPcNqLS3G7eV9y+pnVYvdBMmuKWYdsih+DR8+7tOpwpslHWA2ztD7
-	 43F/5xyClVVwAwrN5NBOgakWnz5Ircb1mPMgBzbRLjf5QjIuStcVs/6tk8CQs+nOTer9P
-	 zCd1V45ETYoqX13g6gMMxEb88uiT6inrn5ISNZFlwrxqzms2XFEL1+AhhtiKAUbR8AgEa
-	 vqtdFdKcq6poNONJyPZk5Zv/NM4rtmBe2PA1HqWvb9TTPQXNdM3C+iCO7xm4evuLBlg==
+	bh=psp78nAU0dwnoEB3rXDcCGAas+IuiG1E7E7BF4+8LCA=;
+	b=kzlRXr3CRYhNavCw+jbRnNRax8NwkKWWvdOOx/S8e+aaLCKB8uk0uBw52gHv8mNSEq8Z
+	 bW96v/gQG2tqQnu8Z0CcnhL4w5Tm/bkzuTj+nIX2Ih37JeO16071NHMRvBk5LSp/hNuf4
+	 bYKFX3zwmHRGvNIYAKzJuf7MjqniBPuRK3pON/TCkS6OvZLb3NlZnUaH5rC/Oi6kSQGKA
+	 QaQpBiC3HE7uLmqQ8JY7blKeOeXx+rcYPTNLvaMGbii/Rrgd6d9n+06rfQcfSnuEtk7MP
+	 kkHqfHswmghYs9vDsQj8E5Bl9Yq2XkiWzaZcixODIfLMobsam1EAIjVkRAd9qGl4lOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Y8x+ra1c;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="aCyG/j3h";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B634606A33E;
-	Fri,  4 Dec 2026 12:27:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BBBD606A336;
+	Fri,  4 Dec 2026 12:27:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Y8x+ra1c
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C7B11F00897;
-	Fri,  4 Dec 2026 12:27:48 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aCyG/j3h
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD7931F00935;
+	Fri,  4 Dec 2026 12:27:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387268;
-	bh=xZKVSC96MYVIPCiFDU2fmbX6CBFLLwsn3sVn2oJoZ34=;
+	s=korg; t=1796387271;
+	bh=psp78nAU0dwnoEB3rXDcCGAas+IuiG1E7E7BF4+8LCA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Y8x+ra1cy4UoZaHHCAXJ5HdI/9tp0OTPYID9865MvoFJNXCvGDud8jPgIl855Ulca
-	 7/ta+bttIKRjC8uSk3FI35gJiqKOQuVaB5JfXDJGjK92tCIqE7biiFCeOZlqADum+Y
-	 ItqfTfgZXpJ3zqswrZH11b85EAb/U7YKV4qfMKrE=
+	b=aCyG/j3hP8KCGT4aRN2p24x/A07p5AI+g3KiMGybNTzklR56Fakf08yhhgmsoBDq/
+	 2KcqdliHybEeCoXg6kZDODIGS+3yszxTYVbKfzqB+1Rox/4h2JvLUaPXixjMHMPVvP
+	 hsgzExea1adX9JlFMSSeZl6Yj6qJZbyOJu5fSatA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Yaroslav Dudkov <aroslavdudkov622@gmail.com>,
-	Hangbin Liu <liuhangbin@kylinos.cn>,
-	Ido Schimmel <idosch@nvidia.com>,
+	"Nikola Z. Ivanov" <zlatistiv@gmail.com>,
+	Simon Horman <horms@kernel.org>,
+	Jiri Pirko <jiri@nvidia.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0173/1059] ipv6: ignore link state in gateway check
-Date: Fri,  4 Dec 2026 18:55:04 +0900
-Message-ID: <20261204100648.729605269@linuxfoundation.org>
+Subject: [PATCH 6.1 0174/1059] team: Add matching error label for failed action
+Date: Fri,  4 Dec 2026 18:55:05 +0900
+Message-ID: <20261204100648.760063130@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -70,82 +70,48 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yaroslav Dudkov <aroslavdudkov622@gmail.com>
+From: Nikola Z. Ivanov <zlatistiv@gmail.com>
 
-[ Upstream commit b76bcf3fff9332076d92de47a80d12fd3d5268e2 ]
+[ Upstream commit aee0f01b4f118844cb126a5f27e91c2adf087c59 ]
 
-IPv6 route cannot be added in table when all
-following conditions are true:
-- gateway is not link-local address
-- ignore_routes_with_linkdown=1 on device
-- nexthop has no carrier
-- gateway is not present or covered by any route in table already
-Also multipath routes addition is invalidated by kernel even
-if only one of added nexthops satisfies all above conditions.
+Follow the "action" - "err_action" pairing of labels
+found across the source code of team net device.
 
-Reproducer:
+Currently in team_port_add the err_set_slave_promisc
+label is reused for exiting on error when setting
+allmulti level of the new slave.
 
-  ip netns add t
-  ip -n t link add va type veth peer name vb
-  ip -n t link set va up
-  ip -n t addr add fd00::1/64 dev va nodad
-  ip netns exec t sysctl -w \
-    net.ipv6.conf.va.ignore_routes_with_linkdown=1
-  ip -n t -6 route add 2001:db8::/64 via fd00::2 dev va
-  # added
-  ip -n t -6 route add 2001:db8::/64 table 100 via fd00::2 dev va
-  # RTNETLINK answers: No route to host
-  ip -n t -6 route show table all
-  ip netns del t
-
-Route should be added because:
-- RT6_LOOKUP_F_IGNORE_LINKSTATE in commit d5d32e4b7668
-("net: ipv6: Do not consider link state for nexthop validation")
-was added for this
-- the same route is valid in main table (when no specifying table id
-while adding route)
-- fib6_nh_init() initializes nexthops with no carrier
-- IPv4 already does this (fib_check_nh_v4_gw() ignores link state
-using the FIB_LOOKUP_IGNORE_LINKSTATE flag)
-
-Before commit b2c709cce682 ("ipv6: Convert gateway validation to
-use fib6_info") rt6_lookup() was used for checking if nexthop is
-valid, rt6_lookup called rt6_device_match() which does not check the
-link state. After change rt6_lookup() to fib6_lookup()
-find_match() under fib6_lookup() started to invalidate linkdown
-devices, because RT6_LOOKUP_F_IGNORE_LINKSTATE is not passed to it.
-
-Adding RT6_LOOKUP_F_IGNORE_LINKSTATE to flags for ip6_route_check_nh()
-solves the problem. RT6_LOOKUP_F_IGNORE_LINKSTATE is already used
-inside the first search ip6_nh_lookup_table() and fixes the
-bug in second search fib6_lookup(). Also RT6_LOOKUP_F_IGNORE_LINKSTATE
-isn't read inside fib6_select_path().
-
-Fixes: b2c709cce682 ("ipv6: Convert gateway validation to use fib6_info")
-Signed-off-by: Yaroslav Dudkov <aroslavdudkov622@gmail.com>
-Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
-Reviewed-by: Ido Schimmel <idosch@nvidia.com>
-Link: https://patch.msgid.link/20261104195655.1406837-2-aroslavdudkov622@gmail.com
+Signed-off-by: Nikola Z. Ivanov <zlatistiv@gmail.com>
+Reviewed-by: Simon Horman <horms@kernel.org>
+Reviewed-by: Jiri Pirko <jiri@nvidia.com>
+Link: https://patch.msgid.link/20251128072544.223645-1-zlatistiv@gmail.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Stable-dep-of: ff618cb00a64 ("team: fix promisc/allmulti leak in team_port_add error path")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv6/route.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/net/team/team.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/net/ipv6/route.c b/net/ipv6/route.c
-index 9ae14920e761a..5e2326f5c941b 100644
---- a/net/ipv6/route.c
-+++ b/net/ipv6/route.c
-@@ -3431,9 +3431,9 @@ static int ip6_route_check_nh(struct net *net,
- 			      struct net_device **_dev,
- 			      struct inet6_dev **idev)
- {
-+	int flags = RT6_LOOKUP_F_IFACE | RT6_LOOKUP_F_IGNORE_LINKSTATE;
- 	const struct in6_addr *gw_addr = &cfg->fc_gateway;
- 	struct net_device *dev = _dev ? *_dev : NULL;
--	int flags = RT6_LOOKUP_F_IFACE;
- 	struct fib6_result res = {};
- 	int err = -EHOSTUNREACH;
+diff --git a/drivers/net/team/team.c b/drivers/net/team/team.c
+index 63bb2e88c1a63..27067c38962c9 100644
+--- a/drivers/net/team/team.c
++++ b/drivers/net/team/team.c
+@@ -1312,7 +1312,7 @@ static int team_port_add(struct team *team, struct net_device *port_dev,
+ 		if (err) {
+ 			if (dev->flags & IFF_PROMISC)
+ 				dev_set_promiscuity(port_dev, -1);
+-			goto err_set_slave_promisc;
++			goto err_set_slave_allmulti;
+ 		}
+ 	}
+ 
+@@ -1339,6 +1339,7 @@ static int team_port_add(struct team *team, struct net_device *port_dev,
+ 	return 0;
+ 
+ err_set_dev_type:
++err_set_slave_allmulti:
+ err_set_slave_promisc:
+ 	__team_option_inst_del_port(team, port);
  
 -- 
 2.53.0
