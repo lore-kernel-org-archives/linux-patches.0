@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387417;
-	b=DCBoYr8eOyIPkyon9W/78AgK9owURlghpTQa3S9ea7A1NE7Ne3DJveHifwjtLVTRmgOP
-	 7s3su3Hz3RGrm1bGsqXP5P5Q8Z6wgBza/BnuzqCMYhiobtblL5VUD4chm3UhULrNBOcNq
-	 9ceS+QwiEFETzSupUexPRdI634t3ZCm3CMGyrEPjZhdMn4uCtLcTTRdvG+ZesXhfCkpPi
-	 evgOEqHWqwiaWEbWr2vfXglgNhIfJfQWluTcygr5vcZpWtnKBPe7WS8toLpRiGXb4l48b
-	 Y3UC9CAV1vvRBwPo6foTXrWz0ylxgITKmyolADnfiD5jVNwLj7VmDLK9rUMFs4SMkvQ==
+	t=1796387421;
+	b=2D/LiRZes0EZM4RPgzv/LaiDenpQtDB+5JolnbGr7CejvQH+pJ+Cmbdme2Jh2vVyHdkG
+	 VnKZcAuL9mGW9gHy8vGqqrl9rZg7ZYkMo/8lbE9O1VuTwl0ESvHmf0CWakcngn3Fmd8ZL
+	 SFIFUlP3LqrcpBqs1cqzysRPHCA6bT5iBDxW9AZIDEtT5ZBquJHAZ6/aVnJWyqUKTPjaR
+	 pWeBt6lWx40dJVAyohzfWpmbFF8a+zME5M3DLGN5FI+gtWmj40WeW4uG6rqDOl/LLqyx1
+	 9GcQ5HvtAAP82++dqrkCqCdE7JKh80t0L9nMF6PeYMPUP4PYTDNuJHwzGEZNrmtqWsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387417;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387421;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=7dnw2pIAK7xwFuL6aZa311uzGzsanM/X//xmgTP3Z4Y=;
-	b=G0K8FmCTlwHfKDr694HcwsCEVNX0a+bdTDGUfIMzSo5MFiyJBKjoOrbDyPfRqartEzLM
-	 4gt9FIEyLe2ghwouyjnccBwzIFGVN0h8VFSnZvYZ55UC96gDC2SHAvQU7iFcG1W9k6lFX
-	 D3r5zH4hpFYUggCHGL+HzIXrH2s6Z0KBpnttqEQWLfUfRfNLBPN+wkeGghKtY2JksSlWG
-	 RqI+SFD+I0TAQ2omGuFQ9ryuxs/SbyaHcqeO8vSB7OJNwDZDg3h/tFFqXwGYGyTwvkatJ
-	 2a4pZ7qxz8AGAogEYRrF1oX5aX/zVF+wjm8C/M2kMuXg9cw0DXN3697O8WE0cib7ylA==
+	bh=vjJNCgBXpbA08khV4i0/eXlutWFTs4UAY4YOqOq3RPA=;
+	b=kgRqu8Dmji7+ZSJ+Eebqxf3s1InLdfFIRWk2InVuOvKfVObmSPeWcumi5AvPocSZLDxb
+	 nFsI1MMxo/lvrfBMSGKR+B+JUzxem6Sr9yTMKGkfbMB/D7m2iH1DvuBFI9x+fU9R5KHHu
+	 wF6Dl3AXe3zdiVs7/kmeDZKQmihrsi2h3APpfMvTTVwsRud9BZttRqpWzyqVMzSBE2nj9
+	 HFjvvYm1647horY9+nWAi5UX7mBepqmoxwwiJa57Sp/Gs8Z2dBwmQ9+K0nTsaHNWWRmh8
+	 KWIshIfqpGzfXGtU1eFfw3dXLudH3FWG9bX4OCdpUtiaEX5+BlkUtpEnZsw4uyHddgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AGs4syNE;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CCdtznvK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55B14606A335;
-	Fri,  4 Dec 2026 12:30:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2991606A334;
+	Fri,  4 Dec 2026 12:30:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AGs4syNE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96A3C1F000C2;
-	Fri,  4 Dec 2026 12:30:16 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CCdtznvK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 73B271F000CE;
+	Fri,  4 Dec 2026 12:30:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387417;
-	bh=7dnw2pIAK7xwFuL6aZa311uzGzsanM/X//xmgTP3Z4Y=;
+	s=korg; t=1796387421;
+	bh=vjJNCgBXpbA08khV4i0/eXlutWFTs4UAY4YOqOq3RPA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AGs4syNE9MuUtXODmZcNM/D+wvXVc5umQVaIvE8CZO7D7RpJduflH/YQY1U5+Ta8x
-	 XU+kQGNNh3IUhofn4CAcHGewqGOUk7ymWyPCj98QnNLfUkVeRbyLNymj039noEWdXC
-	 tDpUC8gNWXtmOJ2HbP8wE9yhMYcTe+1nM8/w/bW8=
+	b=CCdtznvK97o2J8w3W+h4uASv+kmxv6aoEPcJ7a4CWWlW7S/lBGqM8bhOyEOryiG9/
+	 Q88lMaZDqJRlyZ4FoDl19gj5rKZCPxHes7aCkbu0iVWb6/XQUHGPxcpeDuRN4IHqmq
+	 oweSNI1LT3b067DpxLKPSKaON+8HlsHvMSUqfGho=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Omar Ramadan <omar@blockcast.net>,
-	Simon Horman <horms@kernel.org>,
+	Breno Leitao <leitao@debian.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0194/1059] amt: tear down every amt device on an unregistering lower
-Date: Fri,  4 Dec 2026 18:55:25 +0900
-Message-ID: <20261204100649.308774167@linuxfoundation.org>
+Subject: [PATCH 6.1 0195/1059] net: ena: Keep the RX buffer mapped if skb allocation fails
+Date: Fri,  4 Dec 2026 18:55:26 +0900
+Message-ID: <20261204100649.334159464@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,145 +68,76 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Omar Ramadan <omar@blockcast.net>
+From: Breno Leitao <leitao@debian.org>
 
-[ Upstream commit 7262e999ebec0a10ecc97ba4739f12255b7c6da8 ]
+[ Upstream commit 3e8e22a1007a6337ba2400b3ea87077947005c20 ]
 
-amt_device_event() acts only on the amt device that
-amt_lookup_upper_dev() returns, which is the first amt device bound to
-the event's lower. Several amt devices can share one lower, for
-example two gateways.
+We are seeing the following issue in production on arm64 EC2 hosts
+(m8g.metal-24xl, 64K pages, SMMUv3 in strict mode, 6.18 based kernel).
+Right after a global OOM, the SMMU reports F_TRANSLATION write faults
+from the ENA device, followed by a burst of:
 
-On NETDEV_UNREGISTER, only the first device is unlinked and
-unregistered. The others stay upper-linked to the lower, and
-unregister_netdevice_many_notify() warns, because the notifier chain
-must detach every upper device. They also still hold a reference on
-the lower, so each is torn down only when netdev_wait_allrefs_any(),
-called from netdev_run_todo(), rebroadcasts NETDEV_UNREGISTER. By then
-the lower's sysfs directory is gone, so unlinking it trips a kernfs
-WARN, and unregistering it from inside the rebroadcast trips the WARN
-in __rtnl_unlock(). On NETDEV_CHANGEMTU, only the first device is
-resized.
+  WARNING: CPU: 48 PID: 1656834 at drivers/iommu/dma-iommu.c:1242 iommu_dma_unmap_phys+0xf4/0x108
+  Call trace:
+   iommu_dma_unmap_phys+0xf4/0x108 (P)
+   dma_unmap_phys+0x194/0x2a8
+   dma_unmap_page_attrs+0x1c/0x38
+   ena_io_poll+0x7bc/0x1790 [ena]
+   __napi_poll+0x54/0x220
+   net_rx_action+0x250/0x520
 
-Walk every amt device in the lower's netns and act on each one bound
-to the lower. On NETDEV_UNREGISTER, queue them all and unregister them
-in one batch. amt_dellink() unlinks each device but leaves it on the
-netns device list until unregister_netdevice_many(), so the walk stays
-valid under RTNL.
+ena_rx_skb() unmaps the RX buffer, or takes an extra page reference to
+reuse it, before napi_build_skb() allocates the skb. If the allocation
+fails, it returns NULL with rx_info->page still set. ena_clean_rx_irq()
+then puts the req_id back on the free list, and ena_alloc_rx_buffer()
+treats the buffer as still mapped and posts its old DMA address to the
+device again.
 
-To reproduce:
+With the IOMMU in strict mode, the device then writes to an unmapped
+IOVA, and the next completion of that buffer unmaps it a second time.
+If the IOVA was handed to a new mapping in between, the device can
+write into that buffer instead. On the reuse path, the extra page
+reference is never dropped.
 
-  ip link add lower0 type dummy
-  ip link add amtg1 type amt mode gateway local 192.0.2.1 \
-          discovery 192.0.2.2 dev lower0
-  ip link add amtg2 type amt mode gateway local 192.0.2.1 \
-          discovery 192.0.2.2 dev lower0
-  ip link del lower0
+Allocate the skb before touching rx_info, so that a failed allocation
+leaves the buffer mapped and unchanged for the refill.
 
-Without this patch, the last command logs:
-
-  WARNING: net/core/dev.c:12773 at unregister_netdevice_many_notify+0x13e5/0x1940, CPU#3: ip/216
-  kernfs: can not remove 'upper_amtg2', no directory
-  WARNING: fs/kernfs/dir.c:1784 at kernfs_remove_by_name_ns+0xc9/0xd0, CPU#0: ip/216
-  WARNING: net/core/rtnetlink.c:141 at __rtnl_unlock+0xb2/0xf0, CPU#0: ip/216
-  WARNING: net/core/rtnetlink.c:141 at __rtnl_unlock+0xb2/0xf0, CPU#0: ip/216
-
-With it, the commands log nothing and remove both amt devices, and
-tools/testing/selftests/net/amt.sh passes on a KASAN and lockdep
-kernel.
-
-Found by a selftest for our upcoming AMT offload RFC, which deletes a
-lower carrying two amt gateways, on our 6.18-based driver. The
-commands above reproduce it on net.
-
-Fixes: b9022b53adad ("amt: add control plane of amt interface")
-Signed-off-by: Omar Ramadan <omar@blockcast.net>
-Reviewed-by: Simon Horman <horms@kernel.org>
-Link: https://patch.msgid.link/20261105232302.494171-1-omar@blockcast.net
+Fixes: 9e5269a915a8 ("net: ena: use build_skb() in RX path")
+Fixes: f7d625adeb7b ("net: ena: Add dynamic recycling mechanism for rx buffers")
+Signed-off-by: Breno Leitao <leitao@debian.org>
+Link: https://patch.msgid.link/20261109-ena-rx-skb-alloc-fail-v1-1-aee2927cb51f@debian.org
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/amt.c | 56 ++++++++++++++++++++---------------------------
- 1 file changed, 24 insertions(+), 32 deletions(-)
+ drivers/net/ethernet/amazon/ena/ena_netdev.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/net/amt.c b/drivers/net/amt.c
-index ad855130b4300..d318dd9bf7671 100644
---- a/drivers/net/amt.c
-+++ b/drivers/net/amt.c
-@@ -3377,22 +3377,6 @@ static struct rtnl_link_ops amt_link_ops __read_mostly = {
- 	.fill_info      = amt_fill_info,
- };
+diff --git a/drivers/net/ethernet/amazon/ena/ena_netdev.c b/drivers/net/ethernet/amazon/ena/ena_netdev.c
+index b46bf8bf06605..87219ce075028 100644
+--- a/drivers/net/ethernet/amazon/ena/ena_netdev.c
++++ b/drivers/net/ethernet/amazon/ena/ena_netdev.c
+@@ -1525,6 +1525,10 @@ static struct sk_buff *ena_rx_skb(struct ena_ring *rx_ring,
  
--static struct net_device *amt_lookup_upper_dev(struct net_device *dev)
--{
--	struct net_device *upper_dev;
--	struct amt_dev *amt;
--
--	for_each_netdev(dev_net(dev), upper_dev) {
--		if (netif_is_amt(upper_dev)) {
--			amt = netdev_priv(upper_dev);
--			if (amt->stream_dev == dev)
--				return upper_dev;
--		}
--	}
--
--	return NULL;
--}
--
- static int amt_device_event(struct notifier_block *unused,
- 			    unsigned long event, void *ptr)
- {
-@@ -3402,26 +3386,34 @@ static int amt_device_event(struct notifier_block *unused,
- 	LIST_HEAD(list);
- 	int new_mtu;
+ 	buf_len = SKB_DATA_ALIGN(len + buf_offset + tailroom);
  
--	upper_dev = amt_lookup_upper_dev(dev);
--	if (!upper_dev)
--		return NOTIFY_DONE;
--	amt = netdev_priv(upper_dev);
-+	/* amt_dellink() leaves each device on the netns device list until
-+	 * unregister_netdevice_many(), so the walk stays valid.
-+	 */
-+	for_each_netdev(dev_net(dev), upper_dev) {
-+		if (!netif_is_amt(upper_dev))
-+			continue;
-+		amt = netdev_priv(upper_dev);
-+		if (amt->stream_dev != dev)
-+			continue;
- 
--	switch (event) {
--	case NETDEV_UNREGISTER:
--		amt_dellink(amt->dev, &list);
--		unregister_netdevice_many(&list);
--		break;
--	case NETDEV_CHANGEMTU:
--		if (amt->mode == AMT_MODE_RELAY)
--			new_mtu = dev->mtu - AMT_RELAY_HLEN;
--		else
--			new_mtu = dev->mtu - AMT_GW_HLEN;
-+		switch (event) {
-+		case NETDEV_UNREGISTER:
-+			amt_dellink(amt->dev, &list);
-+			break;
-+		case NETDEV_CHANGEMTU:
-+			if (amt->mode == AMT_MODE_RELAY)
-+				new_mtu = dev->mtu - AMT_RELAY_HLEN;
-+			else
-+				new_mtu = dev->mtu - AMT_GW_HLEN;
- 
--		dev_set_mtu(amt->dev, new_mtu);
--		break;
-+			dev_set_mtu(amt->dev, new_mtu);
-+			break;
-+		}
- 	}
- 
-+	if (event == NETDEV_UNREGISTER)
-+		unregister_netdevice_many(&list);
++	skb = ena_alloc_skb(rx_ring, buf_addr, buf_len);
++	if (unlikely(!skb))
++		return NULL;
 +
- 	return NOTIFY_DONE;
- }
+ 	/* If XDP isn't loaded try to reuse part of the RX buffer */
+ 	reuse_rx_buf_page = !is_xdp_loaded &&
+ 			    ena_try_rx_buf_page_reuse(rx_info, buf_len, len, pkt_offset);
+@@ -1532,10 +1536,6 @@ static struct sk_buff *ena_rx_skb(struct ena_ring *rx_ring,
+ 	if (!reuse_rx_buf_page)
+ 		ena_unmap_rx_buff_attrs(rx_ring, rx_info, DMA_ATTR_SKIP_CPU_SYNC);
  
+-	skb = ena_alloc_skb(rx_ring, buf_addr, buf_len);
+-	if (unlikely(!skb))
+-		return NULL;
+-
+ 	/* Populate skb's linear part */
+ 	skb_reserve(skb, buf_offset);
+ 	skb_put(skb, len);
 -- 
 2.53.0
 
