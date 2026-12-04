@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388104;
-	b=alTj13QnltVobKTdqoOm92qgbx0Us1Fb1NLDId4x5pliRLZk2I+gJkyThGRPPKJzEStQ
-	 Rf74AX9poc6RNpKoBdAGe25a2GaBf8PksDGEEQYUi9eZO1qqun4IaDaR+Sf/YwhtEAPwT
-	 gn5M4RF0oVMASSRWN3CXIufItm8fRFNbjGHthg6eQOQFvJpq7SnVtJoAeHfDJ7ncRtqDo
-	 bEktGRbeOVJ1u7Hhhg9tKq0xCJjyYvg8X8LCjMTMw/a1tWxcuWp+mauPjevh/THIXO39T
-	 6g8u4rntGS+0E1gByuL+Qwj6BZ9kyyBFCDGPVZLbm4SLg5ieN5Xy6fNl92dHGrmeuCg==
+	t=1796388106;
+	b=pfwpzAqt0eepEUnXFzTStJtpkiBYTCK0jDqGTep/hhbFz25AWWOq9QEBYv2rDJ5WNWmP
+	 2HbNqgDLLayavBx+x5zJH1OesVWcwMVlFAx9Zy08Fdc8ocqeoPAD10qx2QjdU5IzXNMDM
+	 m7JPt1eP9uAcQMwIcwJuBsYVzU6FFJXyWMVYT7kyowt8F1/o5V61eI6Uj0fPDaflT/w5g
+	 sx9EojSw/QoLAO0OJa3IpdevEKUM4t8TxUaFuJ99ZvvYEleCpEBQPGopQMB5ljtzZdoT5
+	 LFYoOpZ6fGu1ngZcxxcD/wDqI5f3MxSKNg06xu96J4Q2kINyYqKQvFhfJ/VjN6fxwMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388104;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388106;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=o6ImbnconjBOk+jar3gq0YNFQK5sSy1MaDXU3X1mOkA=;
-	b=BkDnGFTTsMrsBqKvc2awFJ8NpB+83lkn6U6Jyvz2jHeRW91uW9xMasPV8gZNAJpzyl6s
-	 W+PyR1D/ebqb0hhvGCsRN7ljeXc/e17OYetTv8GbBYZ8pJDP1hWbH2k2/sjEs35/zyYhv
-	 CNoxNKTVpRHpVg8UAmmHZrSYoKWUZkhvS3fZouW1zgviC9Idi0D9XEYDbhIXXt4epoTYX
-	 5oILFYxmRXDIaEvdHH56LuogqU8tjiWFuM0+gngcTjjNrrTROciAbj+v2lqPqk6r0d2DA
-	 iOyd+01191uHv+CK7wKn+8SGLF8a/WEXwAiSmSCKKBOGalIZnwPiD4LINjf3ObRCebw==
+	bh=zoZgQjqjFhLPheLCCaB9DYyp1dXdy1+1jijuOgff2HI=;
+	b=szlEpZPzfmSJe2nY113K+GR8Vq/2gWc+q9dye+vicI32WrhCYo4oX89I+p8xOsOUnw3n
+	 YHBV+pu7JfKwObITof1fkF1vWi8dLSYnJHaxxbzj13W5OqxBRUZZxE4UNH1tuC+m8Clmb
+	 JY+3A5bV6oPqmAe9sdN9vAQLsoTFT0Y6Tct9iyi20ZWPRglpypUWm+OVnIW5ryKLcKhPV
+	 lWz4w0iO5WqwK4TNAK0vGE0t62BnOA+7fB1eOoRTlIWMcS6D7PsuDHBvPtk++v/BGyUSI
+	 XzCkwcOdE4qF9GQP6Fyyb+jTtcsiaqKq7zk8IGEvM4TuZNPcIMOQTbmRb0bKTKS1SVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="KZ6W/8iy";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pxWcKD7U;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43F1B606A322;
-	Fri,  4 Dec 2026 12:41:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 568FC606A322;
+	Fri,  4 Dec 2026 12:41:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KZ6W/8iy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 84E0B1F000C2;
-	Fri,  4 Dec 2026 12:41:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pxWcKD7U
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C7C541F000CE;
+	Fri,  4 Dec 2026 12:41:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388103;
-	bh=o6ImbnconjBOk+jar3gq0YNFQK5sSy1MaDXU3X1mOkA=;
+	s=korg; t=1796388106;
+	bh=zoZgQjqjFhLPheLCCaB9DYyp1dXdy1+1jijuOgff2HI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KZ6W/8iyp2Nf8ZoEiCgLaKOQqmkhZjlx75WbYG0uEJobdjwnoT8jtpORAODDKv/gZ
-	 +sCsfC+iXRypZ2uUE9cOuzvX5kNH7LuPVmKDtdK1pCp9YLfpFOpABCaxwUXsVy7xh8
-	 0Rente4iwFFMw++S9c74MAwJtJiYNDg9JTWfUBQc=
+	b=pxWcKD7UfaaJ+PvTM4Lw2H6D8ByoW1ra7uTpNmLENVAbo5kEVk9OforK3FfUTRg7e
+	 ZDrMgek37bUl1GXu2dLh7ds0kw2N23KPL4Ad0PZnxWQicVtmCT1r3WdcNy3qa3pTQi
+	 djQicchD8aRJMiRODuKpaxHOspOVhy5yzaqXUP3g=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ilya Maximets <i.maximets@ovn.org>,
-	Sasha Levin <sashal@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Sridhar Samudrala <sridhar.samudrala@intel.com>,
-	Kees Cook <kees@kernel.org>,
-	Jean-Paul Sergent <jpsergent@gmail.com>
-Subject: [PATCH 6.1 0484/1059] net: dst_metadata: fix memcmp overread in skb_metadata_dst_cmp
-Date: Fri,  4 Dec 2026 19:00:15 +0900
-Message-ID: <20261204100656.779038654@linuxfoundation.org>
+	syzbot+512459401510e2a9a39f@syzkaller.appspotmail.com,
+	syzbot+1659aaaaa8d9d11265d7@syzkaller.appspotmail.com,
+	Edward Adam Davis <eadavis@qq.com>,
+	Jan Kara <jack@suse.cz>,
+	Theodore Tso <tytso@mit.edu>,
+	stable@kernel.org,
+	Bin Lan <lanbincn@139.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1 0485/1059] ext4: avoid infinite loops caused by residual data
+Date: Fri,  4 Dec 2026 19:00:16 +0900
+Message-ID: <20261204100656.805001176@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -75,59 +73,88 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jean-Paul Sergent <jpsergent@gmail.com>
+From: Edward Adam Davis <eadavis@qq.com>
 
-commit 74a7db839308dd7d1c3f72dd1e3299784df3affb upstream.
+[ Upstream commit 5422fe71d26d42af6c454ca9527faaad4e677d6c ]
 
-Commit 3fcece12bc1b6 ("net: store port/representator id in
-metadata_dst") dropped the options_len equality check when converting
-skb_metadata_dst_cmp() to a type switch, so the memcmp length is taken
-from skb a alone.  When skb b carries fewer options than a, the
-comparison reads past b's allocation.
+On the mkdir/mknod path, when mapping logical blocks to physical blocks,
+if inserting a new extent into the extent tree fails (in this example,
+because the file system disabled the huge file feature when marking the
+inode as dirty), ext4_ext_map_blocks() only calls ext4_free_blocks() to
+reclaim the physical block without deleting the corresponding data in
+the extent tree. This causes subsequent mkdir operations to reference
+the previously reclaimed physical block number again, even though this
+physical block is already being used by the xattr block. Therefore, a
+situation arises where both the directory and xattr are using the same
+buffer head block in memory simultaneously.
 
-Hit in practice with Cilium geneve GRO aggregation, comparing an skb
-carrying 12 bytes of tunnel options against one carrying none:
+The above causes ext4_xattr_block_set() to enter an infinite loop about
+"inserted" and cannot release the inode lock, ultimately leading to the
+143s blocking problem mentioned in [1].
 
-  memcmp: detected buffer overflow: 108 byte read of buffer size 96
-  WARNING: CPU: 0 PID: 15 at lib/string_helpers.c:1036 __fortify_report
-   __fortify_panic+0x9/0x10
-   skb_metadata_dst_cmp+0x11b/0x120
-   dev_gro_receive+0x303/0x620
-   gro_cell_poll+0x67/0xa0
+If the metadata is corrupted, then trying to remove some extent space
+can do even more harm. Also in case EXT4_GET_BLOCKS_DELALLOC_RESERVE
+was passed, remove space wrongly update quota information.
+Jan Kara suggests distinguishing between two cases:
 
-Restore the check: unequal options_len means different metadata and no
-aggregation; the memcmp only runs when both sides carry the same
-options length.
+1) The error is ENOSPC or EDQUOT - in this case the filesystem is fully
+consistent and we must maintain its consistency including all the
+accounting. However these errors can happen only early before we've
+inserted the extent into the extent tree. So current code works correctly
+for this case.
 
-Fixes: 3fcece12bc1b6 ("net: store port/representator id in metadata_dst")
-Cc: stable@vger.kernel.org
-Cc: Ilya Maximets <i.maximets@ovn.org>
-Cc: Sasha Levin <sashal@kernel.org>
-Cc: Jakub Kicinski <kuba@kernel.org>
-Cc: "David S. Miller" <davem@davemloft.net>
-Cc: Eric Dumazet <edumazet@kernel.org>
-Cc: Paolo Abeni <pabeni@redhat.com>
-Cc: Simon Horman <horms@kernel.org>
-Cc: Sridhar Samudrala <sridhar.samudrala@intel.com>
-Cc: Kees Cook <kees@kernel.org>
-Signed-off-by: Jean-Paul Sergent <jpsergent@gmail.com>
-Link: https://patch.msgid.link/20261109082410.206140-1-jpsergent@gmail.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+2) Some other error - this means metadata is corrupted. We should strive to
+do as few modifications as possible to limit damage. So I'd just skip
+freeing of allocated blocks.
+
+[1]
+INFO: task syz.0.17:5995 blocked for more than 143 seconds.
+Call Trace:
+ inode_lock_nested include/linux/fs.h:1073 [inline]
+ __start_dirop fs/namei.c:2923 [inline]
+ start_dirop fs/namei.c:2934 [inline]
+
+Reported-by: syzbot+512459401510e2a9a39f@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=1659aaaaa8d9d11265d7
+Tested-by: syzbot+1659aaaaa8d9d11265d7@syzkaller.appspotmail.com
+Reported-by: syzbot+1659aaaaa8d9d11265d7@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=512459401510e2a9a39f
+Tested-by: syzbot+1659aaaaa8d9d11265d7@syzkaller.appspotmail.com
+Signed-off-by: Edward Adam Davis <eadavis@qq.com>
+Reviewed-by: Jan Kara <jack@suse.cz>
+Tested-by: syzbot+512459401510e2a9a39f@syzkaller.appspotmail.com
+Link: https://patch.msgid.link/tencent_43696283A68450B761D76866C6F360E36705@qq.com
+Signed-off-by: Theodore Ts'o <tytso@mit.edu>
+Cc: stable@kernel.org
+[ Minor context conflict resolved. ]
+Signed-off-by: Bin Lan <lanbincn@139.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/net/dst_metadata.h |    2 ++
- 1 file changed, 2 insertions(+)
+ fs/ext4/extents.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
---- a/include/net/dst_metadata.h
-+++ b/include/net/dst_metadata.h
-@@ -114,6 +114,8 @@ static inline int skb_metadata_dst_cmp(c
- 		return memcmp(&a->u.port_info, &b->u.port_info,
- 			      sizeof(a->u.port_info));
- 	case METADATA_IP_TUNNEL:
-+		if (a->u.tun_info.options_len != b->u.tun_info.options_len)
-+			return 1;
- 		return memcmp(&a->u.tun_info, &b->u.tun_info,
- 			      sizeof(a->u.tun_info) +
- 					 a->u.tun_info.options_len);
+diff --git a/fs/ext4/extents.c b/fs/ext4/extents.c
+index d95bc66f07433..174cc15e3b260 100644
+--- a/fs/ext4/extents.c
++++ b/fs/ext4/extents.c
+@@ -4389,9 +4389,13 @@ int ext4_ext_map_blocks(handle_t *handle, struct inode *inode,
+ 
+ 	err = ext4_ext_insert_extent(handle, inode, &path, &newex, flags);
+ 	if (err) {
+-		if (allocated_clusters) {
++		/*
++		 * Gracefully handle out of space conditions. If the filesystem
++		 * is inconsistent, we'll just leak allocated blocks to avoid
++		 * causing even more damage.
++		 */
++		if (allocated_clusters && (err == -EDQUOT || err == -ENOSPC)) {
+ 			int fb_flags = 0;
+-
+ 			/*
+ 			 * free data blocks we just allocated.
+ 			 * not a good idea to call discard here directly,
+-- 
+2.53.0
+
 
 
