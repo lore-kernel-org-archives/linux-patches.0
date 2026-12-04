@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388411;
-	b=rBmKMlijM26Dy80MOZLAgSDhIiQnCODolZXOor9JIn5cIC5qVgzAUF6q9QYpQ536LX/2
-	 dL8iQKynl35fc5uWHR9vxBLSzDXsPvJVnl5Bbh46WcAaZRXR2jdE8yw+a0IThfhrtYuuQ
-	 +hLcoBvQAShLVbAGNieO0PCsfZOhoKMRInIR2e+htsN1POx91hLy5SJFThfI38J/MMwtK
-	 +ClbR/4qICtBaVzmay7/NCCs4ZQluTK1TonW6e1aFlbuZmw8/5z1pTdlNWQH6OMh7FyiX
-	 Dp9T0maDGLed+7NNPNlrMJyzAe6gmDqU3PD4iaeUAbvkqab4xTxl81V9KyZXJDAskNw==
+	t=1796388413;
+	b=QB0EE6enX43ZoC+N+P/R1MH2DH7sNJdZLkBrpwnSXtAyzCrto3jjN7bUEymMOpS+DyuE
+	 PfMFkLZAnvqr5k9ZRCpg4tvQPmA2ay1NhRMmXrYpwr20MScGOZc/EMLMw8ve2AXg0d6b2
+	 oDuhP+oh6VcvhcxDnfWp6G62GSdIIvxotLVQaH4XDHN7VHv5DEslTULknNuDXpaTlQBfI
+	 y/ClqSDOHRUea5mspULl3O0bJ4boHkZY8pnUj0Qho5X5padEKVvxKBz03PniN30id4dk8
+	 CQ55TfpdiMTraK0vNlpZLAnJSvxATdgT6Bj/sNfu2PXe9pVQUHarj3RYMDdvRtkFfKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388411;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388413;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=J+Y28g2T68O6ULFUEyDPvksdY1OUkVurGgqoUDtI2ho=;
-	b=VZrTTtsIqmWM+Re56GgE49HpQGRoLepm76Trpvexbslaw4Tn80snRSrVp6FIZuCnpJNs
-	 6p4rBbW9n/W1SJUGqJW9QlIaix8k/rRypE3sZ5yWZY62FZtmDdkkpy/HsOQymu8WwEu4p
-	 WDwHtlPDtYWYDHEHneJjF1suHc43bDRyGCxt6QSaJpQPFPfCf8DNFpHtvmmBUVNJ8ZbTo
-	 77jh5yc2BMxjIGdNhwbs/PYrVBjPuX5c8c6M2L3fhwVf7F0kOuvEy3F6cu9HtUxIfs9Eh
-	 zcShghyHODLoGtDI5WXXN0ENFZBZfknnI+U7OW38/0pLuEDZ7LQWhyMngGmiYpf4KiQ==
+	bh=Q7sktN2gHcUaaflaxbjM40/KzJ7yPQ3qYLUiMMGdxKk=;
+	b=khWCKjw/FMGNH6PZhiFxMpVSI/hhIEWvzHMn8gcotYX2NAMuXDjh4EtdT3Gf4mjV/r8Y
+	 qyluulCws6c/Bx7QZrst7kn5zHvl0jsJfjhQPirdaMz3pbYe+/c7KHVVxkyWuhZlA8U0w
+	 pETjD5ZGrCG3ReKXuMk9HkBh8bhwxFsScL7FRNlsOYi6M3RkVLrRYxvUc4Eac+CU7JBBk
+	 SmofnqfKD+/BXX0DYNICS4U8UQRu1GJLZQ0XOAO35us0pIR1r/sdpkC5tsZEDn4kxlw3m
+	 lVRikEzVJbdV4XLLR7NNuuVMNTMSNYLCgfnqPwErNqoqKuECjk5iDlSxNe8yRRC6gqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LtTObBsX;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Gc6p6vjW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 388E1606A32F;
-	Fri,  4 Dec 2026 12:46:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 765B2606A32C;
+	Fri,  4 Dec 2026 12:46:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LtTObBsX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A32921F000C2;
-	Fri,  4 Dec 2026 12:46:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Gc6p6vjW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E60CF1F000CE;
+	Fri,  4 Dec 2026 12:46:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796388411;
-	bh=J+Y28g2T68O6ULFUEyDPvksdY1OUkVurGgqoUDtI2ho=;
+	s=korg; t=1796388413;
+	bh=Q7sktN2gHcUaaflaxbjM40/KzJ7yPQ3qYLUiMMGdxKk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LtTObBsXB8/1SKX7bhA8AqJLTDHKv5+H/6TWK+NbOKE6hRJdmuR6ZFIDgNSOWevOt
-	 RjBcrLkUZ8wF/CZDgieSdR/1bOmMtk+UtHqEjG1w2QyJjAcrPGcxftUYvIXLQwI3tX
-	 3WS4eEdeLo5ZjS5qqmAO/g8z+J31m/3MKSb6dVvY=
+	b=Gc6p6vjWRLN1nXdRJwsgpM8C3cw/I+TKXoOkPhDDyO7YuKapb/Nkc5z7NRxbPgA9z
+	 HjIMj2rhSDOypfot8CNakP2jxnPhTGPLiIAy1h9iiBhq6Ow5ZifONmH8v6B33XWGh9
+	 KsnhwGNEA/49/bDAvQH7p4qMOQPZ+fZvCfQUZCU8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable <stable@kernel.org>,
-	Thinh Nguyen <Thinh.Nguyen@synopsys.com>
-Subject: [PATCH 6.1 0602/1059] usb: dwc3: gadget: Clear delayed stop on End Transfer completion
-Date: Fri,  4 Dec 2026 19:02:13 +0900
-Message-ID: <20261204100659.719563711@linuxfoundation.org>
+	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
+	stable <stable@kernel.org>
+Subject: [PATCH 6.1 0603/1059] usb: dwc3: gadget: Recover from End Transfer timeout
+Date: Fri,  4 Dec 2026 19:02:14 +0900
+Message-ID: <20261204100659.743234161@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -69,35 +69,41 @@ Content-Transfer-Encoding: 8bit
 
 From: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
 
-commit f2bd20f92a7dc68980a6098397503067192ce63a upstream.
+commit 61575534fb05d52d36979f38976ece74649f091a upstream.
 
-When an End Transfer command times out outside of the SETUP phase, the
-driver sets DWC3_EP_DELAY_STOP to retry it on the next SETUP phase. If
-the command completes in the meantime, the flag is left set. Requests
-queued to the endpoint are then deferred, and the retry may end a
-transfer that is started later.
+If the End Transfer command times out, the endpoint resource is never
+released and every subsequent Start Transfer to the endpoint fails with
+"No Resource". Schedule an error recovery to reset the controller.
 
-Clear DWC3_EP_DELAY_STOP when the End Transfer command completes.
-
-Fixes: 4db0fbb60136 ("usb: dwc3: gadget: Don't delay End Transfer on delayed_status")
-Cc: stable <stable@kernel.org>
 Signed-off-by: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
-Link: https://patch.msgid.link/c28a9660f7b6bfa626077ddcfbadd50e6b503f86.1792542945.git.Thinh.Nguyen@synopsys.com
+Cc: stable <stable@kernel.org>
+Link: https://patch.msgid.link/7523e9a11303a33acd0b92a092fb0e8218d509d2.1792542945.git.Thinh.Nguyen@synopsys.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/dwc3/gadget.c |    1 +
- 1 file changed, 1 insertion(+)
+ drivers/usb/dwc3/gadget.c |    5 +++++
+ 1 file changed, 5 insertions(+)
 
 --- a/drivers/usb/dwc3/gadget.c
 +++ b/drivers/usb/dwc3/gadget.c
-@@ -3663,6 +3663,7 @@ static void dwc3_gadget_endpoint_command
- 	if (dep->stream_capable)
- 		dep->flags |= DWC3_EP_IGNORE_NEXT_NOSTREAM;
+@@ -1702,6 +1702,8 @@ static int __dwc3_gadget_get_frame(struc
+ 	return DWC3_DSTS_SOFFN(reg);
+ }
  
-+	dep->flags &= ~DWC3_EP_DELAY_STOP;
- 	dep->flags &= ~DWC3_EP_END_TRANSFER_PENDING;
- 	dep->flags &= ~DWC3_EP_TRANSFER_STARTED;
- 	dwc3_gadget_ep_cleanup_cancelled_requests(dep);
++static void dwc3_schedule_err_recovery(struct dwc3 *dwc);
++
+ /**
+  * __dwc3_stop_active_transfer - stop the current active transfer
+  * @dep: isoc endpoint
+@@ -1740,6 +1742,9 @@ static int __dwc3_stop_active_transfer(s
+ 		dev_err_ratelimited(dep->dwc->dev,
+ 				"end transfer failed: %d\n", ret);
+ 
++	if (ret == -ETIMEDOUT && dep->dwc->err_state == DWC3_ERR_NONE)
++		dwc3_schedule_err_recovery(dep->dwc);
++
+ 	dep->resource_index = 0;
+ 
+ 	if (!interrupt)
 
 
