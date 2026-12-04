@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383987;
-	b=377BirXc2KliduhE5Xu3SobE0kXxj3V0U0byp6dOWDjq+ZFmSbHrpXrCB1Wek39PgJEe
-	 k64ccCE5JCjy6utZP/8g7FrMkF/iuqCYhg1Ary1gaWxM8UHIm4W1jCrpsmT4gKNZ7t2pl
-	 1NlB+GNycC9uOlO3E2FOxIiG2Rev4nrHFrLYHzzlqsYl/WpcXvS7I1ZPZPAAebulNVLKo
-	 LPVR/+z4Xe7cV1PsIqubM5u7D3IAeN7XhHHG1p5fHnLKRozzIzITN7SzXHJpMDtOHUlp2
-	 FpSMpk7VusJ2cs1wjDVoNA9jZhW95Uyka0880Ua/iaMtubZq743HTZhvSziwEjErEUQ==
+	t=1796383990;
+	b=gpl1XhJp4wqP03432EJlPaUql9oHEDtEpNkZK7acY1UdMzn+3LIjQpgAYnAHer+hfQA5
+	 1zi6hIA0hIFGnMOizgzPibGtpvAHmXAI++JGRWjknPMPecIoIB9OCy8quiOM3rXjqSN9x
+	 bBlLgyxr9fUSmhZvBBo/rBXPn2V/gkrENAu232tqVtf+x60gbk+e2BNHdQcCuJDGwKtrt
+	 th7OWRH1mqNNdRZiC5zGOFoh8R3YNW89UQ0WP8HiHDgpGhzf2IUUoZ86cdk86il1LzuDu
+	 FUmxVAqdbZv/hZqzZ9rqN+mHsKMY0sSHmX2hpG51ep5k3JZl0ur36gntsAZJhoaiejQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383987;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383990;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=VP8RNCigEpq6P1f0amM2QtfmSMw06PRMIuZMTAZBtcY=;
-	b=eJncS6NtUUEWTHv6k5yRPXiCLmlwtgQQRNA/SzJJ6ck2XNnjt5JqmQh2Fc+YUgpR63Ji
-	 QlH3DZlzZG+oOfbGx+x6qVaeZNvGoU6nlTe60X9BRrq4TUjWgqMwrsjYiNKCVrQiRe70n
-	 p7lXeAXPvMIWg/WV7W+y3yATWy7OhBSCPyePAD80dUbMSGcIrnoeRtE27X2sKx2Efeekf
-	 mQ2kEQ2dXITch4UhS+5oDuOBJfbsiKu0JZY+pguIRW9PzwXfrN/LI8lO19PdY9/Nz3XEu
-	 sqn1jfo9nASxGmTGHmyP4bfPaHsVzrZADEHu35cnSPeicUy3laPHKdnwe17x0GkfnEw==
+	bh=cDce9e5PEQLtZAqmYuH14kCMYAXz4pc+XNs9AGfJSFA=;
+	b=1toebKR1d791skKk1wj83wCEnIKfiS9Qp8GF2GOwbaAFrzHaaPXaepTwVejzJPMUuAZo
+	 kB5YRzrqsKXAx3f+iGrVqhLTql3avAR5XLfY44NNIggnZwhNyCut8eT+hy1iZNROlr9fH
+	 0h7qc50XYGzKVJWYlm/nGTWo6RFfxe34Jh0/F+7pwTVUEH+mr87sfvKBWzzfIEUOZg3eh
+	 XLWBhAn0WvwhVSEjMhIF5SN6jMzzILtmruVMiqv9g6HCzmQ+0rUkBQ8wm7MwG27qbVBtg
+	 AU3HtS9HQv6Ci9/0zzAU3sn6K8EWkwmIKCPXa/XQh3T/Z6SVrRMwbTELLnAeA6tfU1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Zr00Nzxb;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=X53iWuOV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B555F606A322;
-	Fri,  4 Dec 2026 11:33:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39F19606A32D;
+	Fri,  4 Dec 2026 11:33:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Zr00Nzxb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D96771F00897;
-	Fri,  4 Dec 2026 11:33:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=X53iWuOV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1FBB91F000CE;
+	Fri,  4 Dec 2026 11:33:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383987;
-	bh=VP8RNCigEpq6P1f0amM2QtfmSMw06PRMIuZMTAZBtcY=;
+	s=korg; t=1796383990;
+	bh=cDce9e5PEQLtZAqmYuH14kCMYAXz4pc+XNs9AGfJSFA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Zr00NzxbaMLaInTM4+HYqzlHccpIIESvoVHyAUL5gSXH+cdZ62Dn3S1XNVj3tHArG
-	 smVPwm1RMS17no5jbeF+s4fPWtQEfuulXIO20E0TP/Dl+v0WUmSpQWZF/U5A+j8c5Z
-	 NpuocS12u0X0JwhLKGnColvasfv6kWOtV3Jf7ui4=
+	b=X53iWuOV1fxI2kVTJzYO8y/Ltyz4E0Bt8wXTSa6H5uEAqeWaN+aILscQtUUxbLLyr
+	 guODX+kM/DpiqVLqWDtYgRL1MBch/Ew3ndTGffH9X/5qW91kSnf/88E5/uUuKRhEe6
+	 NR7v1nXN9Uy6pFKo/DkIjat+xEwDrA/b1kaIgv84=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Cen Zhang <zzzccc427@gmail.com>,
+	Zhiyuan Zhang <zhiyuanzhang912@gmail.com>,
 	Andrew Morton <akpm@linux-foundation.org>,
+	syzbot+42984127d45ad96219de@syzkaller.appspotmail.com,
 	Joseph Qi <joseph.qi@linux.alibaba.com>,
+	Heming Zhao <heming.zhao@suse.com>,
 	Mark Fasheh <mark@fasheh.com>,
 	Joel Becker <jlbec@evilplan.org>,
-	Heming Zhao <heming.zhao@suse.com>,
-	Jia-Ju Bai <baijiaju1990@gmail.com>,
-	jjzuming@gmail.com
-Subject: [PATCH 6.12 447/555] ocfs2: advance locking_state through the live cursor
-Date: Fri,  4 Dec 2026 19:08:10 +0900
-Message-ID: <20261204100626.520180928@linuxfoundation.org>
+	yangwenfang <vicky.yangwenfang@huawei.com>
+Subject: [PATCH 6.12 448/555] ocfs2: fix kernel BUG in ocfs2_page_mkwrite() when write_end fails
+Date: Fri,  4 Dec 2026 19:08:11 +0900
+Message-ID: <20261204100626.546460943@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -73,229 +73,88 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Cen Zhang <zzzccc427@gmail.com>
+From: Zhiyuan Zhang <zhiyuanzhang912@gmail.com>
 
-commit fffc86cbe3ebfd7fea3937f8698e4322b3137984 upstream.
+commit 5158f371faceb185235ba42882e67a840cfd7f48 upstream.
 
-locking_state copies each lock resource under ocfs2_dlm_tracking_lock so
-its containing inode or quota object can be freed during the dump.  The
-copied l_debug_list pointers do not have that lifetime protection.  Yet
-ocfs2_dlm_seq_next() follows them to find the next record.
+syzbot reported a kernel BUG in the ocfs2 write fault path:
 
-Remounting read-only can free a quota-info object while a debugfs read is
-between the snapshot and the next iterator callback:
+  (syz.0.17,5578,0):ocfs2_write_end_nolock:1945 ERROR: status = -30
+  kernel BUG at fs/ocfs2/mmap.c:106!
+  Call Trace:
+   do_page_mkwrite+0x147/0x310 mm/memory.c:3879
+   do_shared_fault mm/memory.c:6145 [inline]
+   handle_mm_fault+0x1a53/0x3750 mm/memory.c:6943
 
-  locking_state reader                Quota suspension
-  --------------------                ----------------
-  snapshot current lock resource
-    copy l_debug_list.next
-                                      remove next resource from live list
-                                      free quota-info object
-  seq_next(): follow copied link
-    read freed lock resource
+__ocfs2_page_mkwrite() calls ocfs2_write_begin_nolock() and then
+ocfs2_write_end_nolock(), and uses BUG_ON() to assert that the latter
+returns the full length.  But ocfs2_write_end_nolock() can fail: since
+commit 7f27ec978b0e ("ocfs2: call ocfs2_journal_access_di() before
+ocfs2_journal_dirty() in ocfs2_write_end_nolock()") it gets journal
+access to the inode buffer again, because the handle may have been
+restarted since ocfs2_write_begin_nolock().  That fails with -EROFS or
+-EIO once the journal has been aborted or jbd2 has seen write errors
+on the device.  The syzbot reproducer gets there by shrinking the
+backing loop device to zero with LOOP_SET_STATUS while writing to a
+shared file mapping.
 
-Advance through the live dummy cursor instead.  List removal updates its
-links under the tracking lock.  Position it after the resource being
-copied before releasing the lock, and never walk the snapshot's links.
-Reuse the per-open snapshot for a nonzero seq_start() position, including
-read continuation and buffer retries.  Rewind the live cursor only when
-seq_file starts at index zero; seq_lseek() traverses from there through
-seq_next().  Clear the snapshot's l_ops marker at end of list so later
-reads remain at EOF.  This avoids replaying the list prefix under the
-tracking lock on each read, without adding a new cursor or position field.
+Handle the failure instead of crashing.  ocfs2_write_end_nolock()
+leaves the mmap folio locked, because ocfs2_unlock_folios() skips it
+when w_target_locked is set so that it can be returned with
+VM_FAULT_LOCKED, and do_page_mkwrite() does not unlock it either when
+->page_mkwrite() returns an error.  So unlock it and fail the fault;
+the faulting task gets SIGBUS, like for the other errors in this
+function.
 
-KASAN report as below:
+For an mmap write ocfs2_write_end_nolock() returns either len or a
+negative errno: inline data has already been converted to extents by
+ocfs2_write_begin_nolock(), and copied is equal to len.
 
-    BUG: KASAN: slab-use-after-free in ocfs2_dlm_next_res.isra.0+0x1b1/0x1d0
-    Read of size 8 at addr ffff888117ea9838 by task python3/489
+The BUG matters for local mounts, where the filesystem is expected to
+go read-only and keep running after a journal abort.  On clustered
+mounts ocfs2_abort() panics the node anyway as soon as it notices the
+aborted journal.
 
-    CPU: 3 UID: 0 PID: 489 Comm: python3 Not tainted 7.3.0-rc4-next-20260921-pmb-bt-functional-v1+ #1 PREEMPT(lazy)
-    Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-    Call Trace:
-     <TASK>
-     dump_stack_lvl+0x93/0xd0
-     print_report+0xce/0x630
-     ? ocfs2_dlm_next_res.isra.0+0x1b1/0x1d0
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __virt_addr_valid+0x20e/0x420
-     ? ocfs2_dlm_next_res.isra.0+0x1b1/0x1d0
-     kasan_report+0xe0/0x110
-     ? ocfs2_dlm_next_res.isra.0+0x1b1/0x1d0
-     ocfs2_dlm_next_res.isra.0+0x1b1/0x1d0
-     ? __pfx_ocfs2_dlm_next_res.isra.0+0x10/0x10
-     ? __pfx_do_raw_spin_lock+0x10/0x10
-     ocfs2_dlm_seq_next+0xb8/0x4c0
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     seq_read_iter+0x92f/0x1110
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     seq_read+0x362/0x5a0
-     ? __pfx_seq_read+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? selinux_file_permission+0x11d/0x540
-     full_proxy_read+0x11f/0x180
-     ? __pfx_full_proxy_read+0x10/0x10
-     vfs_read+0x1a0/0xc20
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? kmem_cache_free+0x242/0x580
-     ? __pfx_vfs_read+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? putname+0x93/0xe0
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? do_sys_openat2+0x12a/0x1b0
-     ? __pfx_do_sys_openat2+0x10/0x10
-     ksys_read+0x111/0x200
-     ? __pfx_ksys_read+0x10/0x10
-     ? irqentry_exit+0xbe/0x820
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? trace_hardirqs_on_prepare+0x11d/0x150
-     do_syscall_64+0x114/0x620
-     entry_SYSCALL_64_after_hwframe+0x77/0x7f
-    RIP: 0033:0x7f0266dbb687
-    Code: 48 89 fa 4c 89 df e8 58 b3 00 00 8b 93 08 03 00 00 59 5e 48 83 f8 fc 74 1a 5b c3 0f 1f 84 00 00 00 00 00 48 8b 44 24 10 0f 05 <5b> c3 0f 1f 80 00 00 00 00 83 e2 39 83 fa 08 75 de e8 23 ff ff ff
-    RSP: 002b:00007ffccf76fc40 EFLAGS: 00000202 ORIG_RAX: 0000000000000000
-    RAX: ffffffffffffffda RBX: 00007f0266d27780 RCX: 00007f0266dbb687
-    RDX: 0000000000000001 RSI: 00007f0266a53200 RDI: 0000000000000004
-    RBP: 00007f0266d27700 R08: 0000000000000000 R09: 0000000000000000
-    R10: 0000000000000000 R11: 0000000000000202 R12: 0000000000000001
-    R13: 00007f0266a53200 R14: 0000000000000004 R15: 00007f0266b651e0
-     </TASK>
-
-    Allocated by task 547:
-     kasan_save_stack+0x33/0x60
-     kasan_save_track+0x14/0x30
-     __kasan_kmalloc+0xaa/0xb0
-     __kmalloc_cache_noprof+0x28d/0x610
-     ocfs2_local_read_info+0x181/0x1580
-     dquot_load_quota_sb+0x68b/0x1000
-     dquot_load_quota_inode+0x227/0x3e0
-     ocfs2_enable_quotas+0x27c/0x520
-     ocfs2_fill_super+0x21f9/0x38f0
-     get_tree_bdev_flags+0x35d/0x5f0
-     vfs_get_tree+0x93/0x320
-     fc_mount+0x1d/0x200
-     path_mount+0x592/0x1e00
-     __x64_sys_mount+0x24b/0x2d0
-     do_syscall_64+0x114/0x620
-     entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-    Freed by task 577:
-     kasan_save_stack+0x33/0x60
-     kasan_save_track+0x14/0x30
-     kasan_save_free_info+0x3b/0x60
-     __kasan_slab_free+0x5f/0x80
-     kfree+0x308/0x580
-     ocfs2_local_free_info+0x47b/0x800
-     dquot_disable+0x5d9/0x17a0
-     ocfs2_susp_quotas.isra.0+0x22c/0x2b0
-     ocfs2_reconfigure+0x284/0xd00
-     reconfigure_super+0x3ca/0xa70
-     path_mount+0x16ae/0x1e00
-     __x64_sys_mount+0x24b/0x2d0
-     do_syscall_64+0x114/0x620
-     entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-    The buggy address belongs to the object at ffff888117ea9800
-     which belongs to the cache kmalloc-1k of size 1024
-    The buggy address is located 56 bytes inside of
-     freed 1024-byte region [ffff888117ea9800, ffff888117ea9c00)
-
-    The buggy address belongs to the physical page:
-    page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0x117ea8
-    head: order:3 mapcount:0 entire_mapcount:0 nr_pages_mapped:0 pincount:0
-    flags: 0x200000000000040(head|node=0|zone=2)
-    page_type: f5(slab)
-    raw: 0200000000000040 ffff888100042dc0 dead000000000100 dead000000000122
-    raw: 0000000000000000 0000000000100010 00000000f5000000 0000000000000000
-    head: 0200000000000040 ffff888100042dc0 dead000000000100 dead000000000122
-    head: 0000000000000000 0000000000100010 00000000f5000000 0000000000000000
-    head: 0200000000000003 fffffffffffffe01 00000000ffffffff 00000000ffffffff
-    head: 0000000000000000 0000000000000000 00000000ffffffff 0000000000000000
-    page dumped because: kasan: bad access detected
-
-    Memory state around the buggy address:
-     ffff888117ea9700: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
-     ffff888117ea9780: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
-    >ffff888117ea9800: fa fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-                                            ^
-     ffff888117ea9880: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-     ffff888117ea9900: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-    ==================================================================
-
-Link: https://lore.kernel.org/pm-ocfs2-objects-candidate-0053-v7-ec41d4bbd38bb4d795a8@gmail.com
-Fixes: ccd979bdbce9 ("[PATCH] OCFS2: The Second Oracle Cluster Filesystem")
-Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
+Link: https://lore.kernel.org/20261111023444.22688-1-zhiyuanzhang912@gmail.com
+Fixes: 7f27ec978b0e ("ocfs2: call ocfs2_journal_access_di() before ocfs2_journal_dirty() in ocfs2_write_end_nolock()")
+Signed-off-by: Zhiyuan Zhang <zhiyuanzhang912@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Suggested-by: Joseph Qi <joseph.qi@linux.alibaba.com>
+Reported-by: <syzbot+42984127d45ad96219de@syzkaller.appspotmail.com>
+Closes: https://syzkaller.appspot.com/bug?extid=42984127d45ad96219de
 Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
+Reviewed-by: Heming Zhao <heming.zhao@suse.com>
 Cc: Mark Fasheh <mark@fasheh.com>
 Cc: Joel Becker <jlbec@evilplan.org>
-Cc: Heming Zhao <heming.zhao@suse.com>
-Cc: Jia-Ju Bai <baijiaju1990@gmail.com>
-Cc: <jjzuming@gmail.com>
+Cc: yangwenfang <vicky.yangwenfang@huawei.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 
- fs/ocfs2/dlmglue.c |   19 ++++++++++++++++---
- 1 file changed, 16 insertions(+), 3 deletions(-)
+ fs/ocfs2/mmap.c |   12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 ---
- fs/ocfs2/dlmglue.c |   19 ++++++++++++++++---
- 1 file changed, 16 insertions(+), 3 deletions(-)
+ fs/ocfs2/mmap.c |   12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
---- a/fs/ocfs2/dlmglue.c
-+++ b/fs/ocfs2/dlmglue.c
-@@ -3095,9 +3095,17 @@ static void *ocfs2_dlm_seq_start(struct
- {
- 	struct ocfs2_dlm_seq_priv *priv = m->private;
- 	struct ocfs2_lock_res *iter;
-+	struct ocfs2_lock_res *dummy = &priv->p_iter_res;
-+
-+	/* Continue or retry the snapshot left by ->next(). */
-+	if (*pos)
-+		return priv->p_tmp_res.l_ops ? &priv->p_tmp_res : NULL;
- 
-+	/* Reads from zero and seek traversal start at the list head. */
- 	spin_lock(&ocfs2_dlm_tracking_lock);
--	iter = ocfs2_dlm_next_res(&priv->p_iter_res, priv);
-+	list_move(&dummy->l_debug_list,
-+		  &priv->p_dlm_debug->d_lockres_tracking);
-+	iter = ocfs2_dlm_next_res(dummy, priv);
- 	if (iter) {
- 		/* Since lockres' have the lifetime of their container
- 		 * (which can be inodes, ocfs2_supers, etc) we want to
-@@ -3106,8 +3114,11 @@ static void *ocfs2_dlm_seq_start(struct
- 		 * trust any pointers on the copy returned, but that's
- 		 * ok as the information we want isn't typically held
- 		 * in them. */
-+		list_move(&dummy->l_debug_list, &iter->l_debug_list);
- 		priv->p_tmp_res = *iter;
- 		iter = &priv->p_tmp_res;
-+	} else {
-+		priv->p_tmp_res.l_ops = NULL;
+--- a/fs/ocfs2/mmap.c
++++ b/fs/ocfs2/mmap.c
+@@ -103,7 +103,17 @@ static vm_fault_t __ocfs2_page_mkwrite(s
+ 		goto out;
  	}
- 	spin_unlock(&ocfs2_dlm_tracking_lock);
- 
-@@ -3121,17 +3132,19 @@ static void ocfs2_dlm_seq_stop(struct se
- static void *ocfs2_dlm_seq_next(struct seq_file *m, void *v, loff_t *pos)
- {
- 	struct ocfs2_dlm_seq_priv *priv = m->private;
--	struct ocfs2_lock_res *iter = v;
-+	struct ocfs2_lock_res *iter;
- 	struct ocfs2_lock_res *dummy = &priv->p_iter_res;
- 
- 	(*pos)++;
- 	spin_lock(&ocfs2_dlm_tracking_lock);
--	iter = ocfs2_dlm_next_res(iter, priv);
-+	iter = ocfs2_dlm_next_res(dummy, priv);
- 	list_del_init(&dummy->l_debug_list);
- 	if (iter) {
- 		list_add(&dummy->l_debug_list, &iter->l_debug_list);
- 		priv->p_tmp_res = *iter;
- 		iter = &priv->p_tmp_res;
-+	} else {
-+		priv->p_tmp_res.l_ops = NULL;
- 	}
- 	spin_unlock(&ocfs2_dlm_tracking_lock);
- 
+ 	err = ocfs2_write_end_nolock(mapping, pos, len, len, fsdata);
+-	BUG_ON(err != len);
++	if (err != len) {
++		/*
++		 * ocfs2_write_end_nolock() keeps the mmap folio locked so
++		 * that it can be returned to the VM with VM_FAULT_LOCKED.
++		 * On failure nobody else will unlock it, so do it here.
++		 */
++		folio_unlock(locked_folio);
++		mlog_errno(err);
++		ret = vmf_error(err);
++		goto out;
++	}
+ 	ret = VM_FAULT_LOCKED;
+ out:
+ 	return ret;
 
 
