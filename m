@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383260;
-	b=PL1IHbGXor05DsocH9Z4MeBRcfOkybvw0KUYlFfiNeDtkFeREgPxqI6v3gEtuUZWvdHa
-	 xqtzmuElH+7bEio70o8oeYsEI6YdGMmXPZF8MomWfIuwDe6ya9g3vA3T3tu+jv9Me6NhH
-	 RawOvdqBpRdN4xS/wSvzqUnIJong7o1/oHrlG8RtNM79TN9Sw1JfSM2JvqQqAkgK1v9d4
-	 RhFyJg6zLiaQvnmuQvbSFCUfK/rSYYB2mY2WMx4bQiqBz5pBIhSmL3+sUy9aFVAY5j9bH
-	 urVsegQAnaK2VVd65cStpn8C8T9bYLAhCovCEHqqNVQFhrN3D6gUg7DYK+eW044jKwg==
+	t=1796383263;
+	b=YxL1pk8yCapQN+Ytrh0HAos0EAJz73qyQzxWpR8dGMchm7pchnhlz4A7fGEwwgD0a56t
+	 b0c1qODKwVJ3hD7zfn2vKruUejVE6FI3MJOwl2Y3ga2RvSpsPa+TEozjKQdW6t7r3pj2V
+	 HX7d8AkV5iD0U9jI5fGq2Xb8wx4VkomSZ9l9/eiiz/KBAitLaJIdBYV/9El/rj5u4AQ3+
+	 qbm5g31gDvRQjrB8Th7CmxgIPl75W93sCer0XsIxKIT7N6eFUw2EfSaxotGNGFG2p5K/U
+	 XpxNEFbM8SXvcb6oLAhEIpnqR7SvP2Rj026F61279caCgud7VpTkHmCy3tffqvwbKyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383260;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383263;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=kGRHwLJWeSp/dThUCS90XOCFv+zG0x/nOEiq5WxrO+A=;
-	b=4pmLpMHRJETbYVGZbZYxzhzmK2sHPLXew9Bm7YFKRQwOodGcnNJ8MMIAgmM7RbVYbFaN
-	 ZbAhfzI28FrpRN/y/poI9mW5Fl3tYgYS9japOJQL1+G3inQM6jFOeLSSWw+owuq4fSPc+
-	 WktawH47C2Nxk5lzM1hOJSlQWXzpYHjVwmsc61bdDdC2xPF7D4xySZWtjIJQ8qpr6JTO2
-	 oEpN3D9ONxnA4cyU7acpW8+/dnAIYBgbjVXbRWWmX/EMWOkRfMGJfZYo3g2YbQhp9/zg7
-	 dXBujvkU9lb5c9em41OzoQOjAqkzuAlRuX1/Q9MAtHXeyS3n0xt8G7/om4/wF7Lb9Hw==
+	bh=IUwjuXPpIgIIesdod+OGLHWGVk1vVTNjOHcwa6pv9ds=;
+	b=R90CAxym2+GUEcRR2EsdWYeWzoU5UhjnH1p0lfWRMDNLMZFGooxnQVxhkA0roc8wnjJh
+	 zMYiGLG47whEsrghEDwO/Lw1Z4RjrMbs70ScwiaRScl1HaGLe32UOnv65UGd+FELma+HP
+	 KExg4wNSK1hXMZGYn6boa3cs0hgr2kDJgZGE69wR4zXBmAPchZjV4232YOe/ecGmDxCFp
+	 /cns6nSmcx3kwFKLpL/1wQuhTCPs8Wffye2WSmHM8YMjWaemD4E6AnysZiw3KlGgspWuG
+	 ByIy3uDYYCIKc4leyOdp7Avz5TtLptp8yIguFlUSa3yjgr3gcp5GWuMD//CZKNoelpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ClFXF0iO;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PMw107sA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8037606A333;
-	Fri,  4 Dec 2026 11:21:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F34E606A689;
+	Fri,  4 Dec 2026 11:21:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ClFXF0iO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 772AD1F0092C;
-	Fri,  4 Dec 2026 11:21:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PMw107sA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E41D1F00931;
+	Fri,  4 Dec 2026 11:21:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796383260;
-	bh=kGRHwLJWeSp/dThUCS90XOCFv+zG0x/nOEiq5WxrO+A=;
+	s=korg; t=1796383263;
+	bh=IUwjuXPpIgIIesdod+OGLHWGVk1vVTNjOHcwa6pv9ds=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ClFXF0iOjSW1KgedSHreosFL/qsgu37rT21AkrgbFAjmqINa7VKEVBoY9C6v5g0tJ
-	 HEPK5rShxyOM3gGPHGpuRuLvOPfukhaG9NDQ7TXrfaFG2exMhqXLln01TadT8rr4UR
-	 c1OU809ql2BzBpsiX3D9Mv+Uva/t0cfnUsIDh7No=
+	b=PMw107sAyJ0JJeRYTnBTn1ZclOtPkynG3QqnZykMVYpaMLtFiSUS6lF1UUhJrtepv
+	 ToeBNvn9MiCZr4pwuBVj8XrVxkxnv6MsjlfiZ0W1Or0BVKNOlKVsG7kzxhfHW9K6jp
+	 FhvEAJIXExJsOcbfHBgpKpJR40234wQWqqbC6L9Q=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ijae Kim <ae878000@gmail.com>,
-	Myeonghun Pak <mhun512@gmail.com>,
-	Sashiko <sashiko-bot@kernel.org>,
+	Selby Mashiki <mashikiselby@gmail.com>,
 	Krzysztof Kozlowski <krzk@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 151/555] memory: tegra: Shut down Tegra210 EMC timers before teardown
-Date: Fri,  4 Dec 2026 19:03:14 +0900
-Message-ID: <20261204100614.020600082@linuxfoundation.org>
+Subject: [PATCH 6.12 152/555] memory: tegra: fix device_node leak in tegra186_mc_probe_device()
+Date: Fri,  4 Dec 2026 19:03:15 +0900
+Message-ID: <20261204100614.052979845@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -70,78 +68,38 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Myeonghun Pak <mhun512@gmail.com>
+From: Selby Mashiki <mashikiselby@gmail.com>
 
-[ Upstream commit c5f343c189aa30285e7c73dbf2f185720467794b ]
+[ Upstream commit 21250426a8469d3bc43c2f0c69ed5497ee9ff7d4 ]
 
-The training and refresh timers can outlive the EMC state on removal
-or probe failure after clock attachment, causing use-after-free.
+tegra186_mc_probe_device() iterates over the "interconnects" phandles
+using of_parse_phandle_with_args(), which increments the reference count
+of args.np on each successful call, but never drops the reference with
+of_node_put(args.np).
 
-Shut down both timers before detaching the clock provider and releasing
-the timing tables to wait for callbacks and prevent rearming. Initialize
-them before clock attachment, since set_rate() can start training.
+Call of_node_put(args.np) at the end of each loop iteration.
 
-Fixes: 10de21148f7d ("memory: tegra: Add EMC scaling support code for Tegra210")
-Co-developed-by: Ijae Kim <ae878000@gmail.com>
-Signed-off-by: Ijae Kim <ae878000@gmail.com>
-Signed-off-by: Myeonghun Pak <mhun512@gmail.com>
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-47538f77-fb50-4a06-b49b-92dbee8b538b
-Link: https://patch.msgid.link/20261015002852.2159841-1-mhun512@gmail.com
+Fixes: fe3b082a6eb8 ("memory: tegra: Add SID override programming for MC clients")
+Signed-off-by: Selby Mashiki <mashikiselby@gmail.com>
+Link: https://patch.msgid.link/20261025190322.449324-1-mashikiselby@gmail.com
 Signed-off-by: Krzysztof Kozlowski <krzk@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/memory/tegra/tegra210-emc-core.c | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+ drivers/memory/tegra/tegra186.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/memory/tegra/tegra210-emc-core.c b/drivers/memory/tegra/tegra210-emc-core.c
-index 78ca1d6c09774..c363c4a198b5d 100644
---- a/drivers/memory/tegra/tegra210-emc-core.c
-+++ b/drivers/memory/tegra/tegra210-emc-core.c
-@@ -1946,12 +1946,6 @@ static int tegra210_emc_probe(struct platform_device *pdev)
- 			config->same_freq = true;
+diff --git a/drivers/memory/tegra/tegra186.c b/drivers/memory/tegra/tegra186.c
+index 1b3183951bfe5..07fad3a9ec2f3 100644
+--- a/drivers/memory/tegra/tegra186.c
++++ b/drivers/memory/tegra/tegra186.c
+@@ -134,6 +134,7 @@ static int tegra186_mc_probe_device(struct tegra_mc *mc, struct device *dev)
+ 			}
+ 		}
+ 
++		of_node_put(args.np);
+ 		index++;
  	}
- 
--	err = tegra210_clk_emc_attach(emc->clk, &emc->provider);
--	if (err < 0) {
--		dev_err(&pdev->dev, "failed to attach to EMC clock: %d\n", err);
--		goto release;
--	}
--
- 	emc->clkchange_delay = 100;
- 	emc->training_interval = 100;
- 	dev_set_drvdata(emc->dev, emc);
-@@ -1963,6 +1957,12 @@ static int tegra210_emc_probe(struct platform_device *pdev)
- 
- 	timer_setup(&emc->training, tegra210_emc_train, 0);
- 
-+	err = tegra210_clk_emc_attach(emc->clk, &emc->provider);
-+	if (err < 0) {
-+		dev_err(&pdev->dev, "failed to attach to EMC clock: %d\n", err);
-+		goto release;
-+	}
-+
- 	tegra210_emc_debugfs_init(emc);
- 
- 	cd = devm_thermal_of_cooling_device_register(emc->dev, np, "emc", emc,
-@@ -1978,6 +1978,8 @@ static int tegra210_emc_probe(struct platform_device *pdev)
- 
- detach:
- 	debugfs_remove_recursive(emc->debugfs.root);
-+	timer_shutdown_sync(&emc->training);
-+	timer_shutdown_sync(&emc->refresh_timer);
- 	tegra210_clk_emc_detach(emc->clk);
- release:
- 	of_reserved_mem_device_release(emc->dev);
-@@ -1990,6 +1992,8 @@ static void tegra210_emc_remove(struct platform_device *pdev)
- 	struct tegra210_emc *emc = platform_get_drvdata(pdev);
- 
- 	debugfs_remove_recursive(emc->debugfs.root);
-+	timer_shutdown_sync(&emc->training);
-+	timer_shutdown_sync(&emc->refresh_timer);
- 	tegra210_clk_emc_detach(emc->clk);
- 	of_reserved_mem_device_release(emc->dev);
- }
+ #endif
 -- 
 2.53.0
 
