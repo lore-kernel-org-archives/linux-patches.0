@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384154;
-	b=BhD5itxDKiDcCJG318TYVhMfVGlxMEq0nwpfW6XXK1pd1s/ii/PBp9zlEu28x6dh3wU2
-	 zcA8beknMU/0rwXThf/IN8Y7RsJ8Vm1ouvW+c83EvD7zbwG9bDNSYMq7qFWWnO9NCQtIZ
-	 HIO800nZyAYUUNTlxJCaEGLpmkIwtj65EU8DvBdzR1KmcB9BXuhpEHAJnE/I5Yo8t2EH0
-	 cO/syRGlPoW+jyMv4GTEvM8Dve5SxIUTz2C3+Zx6kRb5Q9kMnNq3xWoAi/n0NhRluGMBi
-	 Yny5t8rccRsZGoHDVzh+wVmYmx/9txdijvnD60y6VxlfX8BqT0hrgZbAncdUvRJl4uQ==
+	t=1796384156;
+	b=qT/s7HGo6zC2zdjZ/WJrn4Mc1Mu6Eudyb5atiwWmzdQzG+gY5K4OC4wDm0Pyqj/N79fB
+	 +y+Qr8Cubs5ljY75Jf2kUGP3vujRukvU9UmK9yDjSnlV/B5hZjTnmNmHNtwZASC4yePLT
+	 v6dywdgocpkjVY5LVwJkCHN9TvTO359WwE9cJjtaDbPaTSeRXhTUgHw6581vXPWszYC0k
+	 RNQMdtn4F0TloCDSagvOS8yaj9kHqyhw0WFZImMATNIUFOMVpMQnSUQbpzp+Vyi+XxWWw
+	 oUvu0g4WVtzGlUCSkFUAO1WjcHrHZuCvJjJ/ydTHocx9afGub4lKvkXT/4igO4KgFPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384154;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384156;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=H6ZrX7V4XhSInYcCJFVDLoecKYUYWTNqoUpBmXAeXA0=;
-	b=r2koya3P2Desnil330wl/8NxEKO0au/d+FcQ9PzOyz88gQa8+YOb8SKHKt8Vw0QBbczU
-	 ctpY7m3aDo1Vp8xDLIgmPgMWESNtN+VcJ0VSZwfbMay2DUA3ZhPXe66lG9PR0Op5eJCKl
-	 KrRrkKu8Bszs+znM7cVS0rviyzuJgrr7hsavbkGxsRlJkk+ktiFi4wVb7FIoFn+vPmL/r
-	 XzYAQibL++kstnIkvvUONEFgZs83/TnSCYchChY/oOPCUhf4lb23f6f3cGU6jxpqlnGo3
-	 O9mdMtsQr/4H9GPaNroP6V6fNJPwQyWZmwECejQQVdWopqESIAZ+FhDkXTr1iBL58DA==
+	bh=E9uHn9WUQ8owgBjT30Tm+Wh83KnnpaKpLCdnNFNrVRM=;
+	b=oKCf6kcqEnJ/akLMUWGMr1ouQaf7TFxSvKCl3X1kYFxk8zhRlgATc67nOHHHyhC1Rh06
+	 Fj4QPgX3yZbk0OEqjntjYDGdVNCHDwLQhKvujd4djmZpPiO3KwqLLgbbfKp/N20nKEppW
+	 ZTjMSVyfB4j7XFC+pnq9fZQWgOKDLjjSJWO1pqbygq1/j3cDAOyFntKf1Xx2rddbvD3fC
+	 lv8DOANScdFyhwTEF644MYGuEHlJBoGxfmHWOFIa0N5NvWGTvIRXCHHZ1jUAjmXgFwOv2
+	 IOZYTU1Y/v8eajj63ZNzvV8YY4zJ/M9m0pV14+HlUFXwOSgFbLbLI3zYVSFy3FM8yqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fFfKcQhv;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XTdhjWT+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03648606A32C;
-	Fri,  4 Dec 2026 11:35:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D292606A337;
+	Fri,  4 Dec 2026 11:35:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fFfKcQhv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E7491F00897;
-	Fri,  4 Dec 2026 11:35:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XTdhjWT+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5EE51F000CE;
+	Fri,  4 Dec 2026 11:35:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384153;
-	bh=H6ZrX7V4XhSInYcCJFVDLoecKYUYWTNqoUpBmXAeXA0=;
+	s=korg; t=1796384156;
+	bh=E9uHn9WUQ8owgBjT30Tm+Wh83KnnpaKpLCdnNFNrVRM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fFfKcQhv3LE4iuhP0eQTSVLuoCpDinbkHsvAAL3qR2PZPMbL1ZpoSFN6UloF6fUwn
-	 949TLq0/tw8sPKRcG9lr3FFnaoT+HFcT1rGdbl458ciQ57akYGRt7kMJAgWtl2sRG1
-	 KyjTB0vjfaQ2LPJUuDhWmuLVG5Nc0D0HgY1QJzRI=
+	b=XTdhjWT++dHrYZeIL6/HZm1mMIdj+SwCPpnNaB6PEIQfc1s3PF094xaCPHCQi26Lr
+	 fqoeyNBhYggZ3SZCrLEGfJHjuC8Df3zMFbqZ1Ae5P1dQa8mYDY2VCzoyqINyUKFNaG
+	 cK8LxJZ8Gd6YOLbqf3G+W/xmvXJDWjGcwP/ziXqg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	David Carlier <devnexen@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>
-Subject: [PATCH 6.12 502/555] tracing: Drop the synthetic event ref when clearing hist triggers
-Date: Fri,  4 Dec 2026 19:09:05 +0900
-Message-ID: <20261204100628.059019690@linuxfoundation.org>
+	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>,
+	Pedro Falcato <pfalcato@suse.de>,
+	"David Hildenbrand (Arm)" <david@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.12 520/555] mm/gup: limit pagecache folio refcount when grabbing references
+Date: Fri,  4 Dec 2026 19:09:23 +0900
+Message-ID: <20261204100628.577557991@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -67,100 +69,140 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: David Carlier <devnexen@gmail.com>
+From: David Hildenbrand (Arm) <david@kernel.org>
 
-commit 2b3bed9617bb71c9b1893d9f54ef8df59a239224 upstream.
+commit 2d9bcd380585abc436f055fbb618b34f98882004 upstream.
 
-clear_event_triggers() frees a hist trigger on a synthetic event without
-dropping the se->ref taken by event_hist_trigger_parse(). Removing an
-instance with such a trigger leaves the synthetic event busy forever.
+Let's add __folio_ref_count_over_limit() checks in fast and slow GUP
+before acquiring additional references or pins.
 
+Keep it simple and use the check for all folio types.
+
+Also propagate try_grab_folio() errors when grabbing additional
+references in __get_user_pages() and in memfd_pin_folios(), so hitting
+the limit returns -ENOMEM instead of -EFAULT and -EINVAL, respectively.
+
+Keep the existing invalid-refcount warnings.
+
+Fixes: 800d8c63b2e9 ("shmem: add huge pages support")
+Fixes: 99cb0dbd47a1 ("mm,thp: add read-only THP support for (non-shmem) FS")
+Fixes: 793917d997df ("mm/readahead: Add large folio readahead")
 Cc: stable@vger.kernel.org
-Fixes: 4b147936fa50 ("tracing: Add support for 'synthetic' events")
-Link: https://patch.msgid.link/20261022205405.1228742-1-devnexen@gmail.com
-Signed-off-by: David Carlier <devnexen@gmail.com>
-Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Reviewed-by: Pedro Falcato <pfalcato@suse.de>
+Link: https://patch.msgid.link/20261112-refcount_overflow_stable-v4-5-ad3deef0bd23@kernel.org
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Signed-off-by: Pedro Falcato <pfalcato@suse.de>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/trace/trace.h                |    2 ++
- kernel/trace/trace_events_hist.c    |   20 +++++++++++++-------
- kernel/trace/trace_events_trigger.c |    2 ++
- 3 files changed, 17 insertions(+), 7 deletions(-)
+ include/linux/mm.h | 11 +++++------
+ mm/gup.c           | 32 +++++++++++++++++++++-----------
+ 2 files changed, 26 insertions(+), 17 deletions(-)
 
---- a/kernel/trace/trace.h
-+++ b/kernel/trace/trace.h
-@@ -1683,9 +1683,11 @@ extern const struct file_operations even
- #ifdef CONFIG_HIST_TRIGGERS
- extern int register_trigger_hist_cmd(void);
- extern int register_trigger_hist_enable_disable_cmds(void);
-+extern void hist_put_synth_event(struct trace_event_file *file);
- #else
- static inline int register_trigger_hist_cmd(void) { return 0; }
- static inline int register_trigger_hist_enable_disable_cmds(void) { return 0; }
-+static inline void hist_put_synth_event(struct trace_event_file *file) { }
- #endif
+diff --git a/include/linux/mm.h b/include/linux/mm.h
+index e8c676fe84511..b46deb18495e0 100644
+--- a/include/linux/mm.h
++++ b/include/linux/mm.h
+@@ -1474,6 +1474,9 @@ bool folio_ref_count_over_limit_slowpath(const struct folio *folio,
+  * to pagecache folios (!hugetlb), either before acquiring references or
+  * afterwards with rollback if the operation is refused.
+  *
++ * Also required when pinning folios without a dedicated pincount that use
++ * GUP_PIN_COUNTING_BIAS.
++ *
+  * Checking other folios does no harm.
+  *
+  * This check is an approximation; we leave some headroom such that concurrent
+@@ -2030,12 +2033,8 @@ static inline bool folio_maybe_dma_pinned(struct folio *folio)
+ 		return atomic_read(&folio->_pincount) > 0;
  
- extern int register_trigger_cmds(void);
---- a/kernel/trace/trace_events_hist.c
-+++ b/kernel/trace/trace_events_hist.c
-@@ -6721,6 +6721,17 @@ static bool hist_trigger_check_refs(stru
- 	return false;
- }
- 
-+void hist_put_synth_event(struct trace_event_file *file)
-+{
-+	struct synth_event *se;
-+
-+	lockdep_assert_held(&event_mutex);
-+
-+	se = find_synth_event_call(file->event_call);
-+	if (se)
-+		se->ref--;
-+}
-+
- static void hist_unregister_trigger(char *glob,
- 				    struct event_trigger_data *data,
- 				    struct trace_event_file *file)
-@@ -6776,7 +6787,6 @@ static void hist_unreg_all(struct trace_
+ 	/*
+-	 * folio_ref_count() is signed. If that refcount overflows, then
+-	 * folio_ref_count() returns a negative value, and callers will avoid
+-	 * further incrementing the refcount.
+-	 *
+-	 * Here, for that overflow case, use the sign bit to count a little
+-	 * bit higher via unsigned math, and thus still get an accurate result.
++	 * Use unsigned math so even an unexpected negative refcount is
++	 * treated as possibly pinned.
+ 	 */
+ 	return ((unsigned int)folio_ref_count(folio)) >=
+ 		GUP_PIN_COUNTING_BIAS;
+diff --git a/mm/gup.c b/mm/gup.c
+index 01a6408055102..7c607ba3bbb86 100644
+--- a/mm/gup.c
++++ b/mm/gup.c
+@@ -78,10 +78,14 @@ static inline void sanity_check_pinned_pages(struct page **pages,
+ static inline struct folio *try_get_folio(struct page *page, int refs)
  {
- 	struct event_trigger_data *test, *n;
- 	struct hist_trigger_data *hist_data;
--	struct synth_event *se;
+ 	struct folio *folio;
++	int ref_count;
  
- 	lockdep_assert_held(&event_mutex);
+ retry:
+ 	folio = page_folio(page);
+-	if (WARN_ON_ONCE(folio_ref_count(folio) < 0))
++	ref_count = folio_ref_count(folio);
++	if (WARN_ON_ONCE(ref_count < 0))
++		return NULL;
++	if (unlikely(__folio_ref_count_over_limit(folio, ref_count)))
+ 		return NULL;
+ 	if (unlikely(!folio_ref_try_add(folio, refs)))
+ 		return NULL;
+@@ -146,7 +150,13 @@ static void gup_put_folio(struct folio *folio, int refs, unsigned int flags)
+ int __must_check try_grab_folio(struct folio *folio, int refs,
+ 				unsigned int flags)
+ {
+-	if (WARN_ON_ONCE(folio_ref_count(folio) <= 0))
++	const int ref_count = folio_ref_count(folio);
++
++	if (WARN_ON_ONCE(ref_count <= 0))
++		return -ENOMEM;
++
++	if ((flags & (FOLL_GET | FOLL_PIN)) &&
++	    unlikely(__folio_ref_count_over_limit(folio, ref_count)))
+ 		return -ENOMEM;
  
-@@ -6789,9 +6799,7 @@ static void hist_unreg_all(struct trace_
- 			list_del_rcu(&test->list);
- 			trace_event_trigger_enable_disable(file, 0);
+ 	if (unlikely(!(flags & FOLL_PCI_P2PDMA) && is_pci_p2pdma_page(&folio->page)))
+@@ -1547,17 +1557,17 @@ static long __get_user_pages(struct mm_struct *mm,
+ 				struct folio *folio = page_folio(page);
  
--			se = find_synth_event_call(file->event_call);
--			if (se)
--				se->ref--;
-+			hist_put_synth_event(file);
+ 				/*
+-				 * Since we already hold refcount on the
+-				 * large folio, this should never fail.
++				 * Grabbing more references can fail once we
++				 * hit folio refcount limits.
+ 				 */
+-				if (try_grab_folio(folio, page_increm - 1,
+-						   gup_flags)) {
++				ret = try_grab_folio(folio, page_increm - 1,
++						     gup_flags);
++				if (ret) {
+ 					/*
+-					 * Release the 1st page ref if the
+-					 * folio is problematic, fail hard.
++					 * Release the folio reference we
++					 * already took.
+ 					 */
+ 					gup_put_folio(folio, 1, gup_flags);
+-					ret = -EFAULT;
+ 					goto out;
+ 				}
+ 			}
+@@ -3796,10 +3806,10 @@ long memfd_pin_folios(struct file *memfd, loff_t start, loff_t end,
+ 					break;
+ 				}
  
- 			update_cond_flag(file);
- 			if (hist_data->enable_timestamps)
-@@ -6906,9 +6914,7 @@ static int event_hist_trigger_parse(stru
- 		}
+-				if (try_grab_folio(folio, 1, FOLL_PIN)) {
++				ret = try_grab_folio(folio, 1, FOLL_PIN);
++				if (ret) {
+ 					folio_unlock(folio);
+ 					folio_batch_release(&fbatch);
+-					ret = -EINVAL;
+ 					goto err;
+ 				}
  
- 		event_trigger_unregister(cmd_ops, file, glob+1, trigger_data);
--		se = find_synth_event_call(file->event_call);
--		if (se)
--			se->ref--;
-+		hist_put_synth_event(file);
- 		ret = 0;
- 		goto out_free;
- 	}
---- a/kernel/trace/trace_events_trigger.c
-+++ b/kernel/trace/trace_events_trigger.c
-@@ -560,6 +560,8 @@ clear_event_triggers(struct trace_array
- 		list_for_each_entry_safe(data, n, &file->triggers, list) {
- 			trace_event_trigger_enable_disable(file, 0);
- 			list_del_rcu(&data->list);
-+			if (data->cmd_ops->trigger_type == ETT_EVENT_HIST)
-+				hist_put_synth_event(file);
- 			if (data->cmd_ops->free)
- 				data->cmd_ops->free(data);
- 		}
+-- 
+2.53.0
+
 
 
