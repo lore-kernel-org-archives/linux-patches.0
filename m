@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381648;
-	b=03EhE+4+Qkd5NdBnEEcy1xU76qyFkl2mXxsGyMVmwNJ3gX45u9PVSZIylAWs1hoDu6E5
-	 m2Wp9D7t1Z+yCsceIUkKPz+BCQcOV7ErKQ0UNosqq2KYvVJnCGAtncSpD9X+ZpaHc5w8b
-	 VAKjzBfpPvnXaMall8sUvUjwA842an+mIVoeH4QphnBQ3ugOI8n2weZZBhNA5wY8RO1EJ
-	 o9lbr0fxqlohXzv0AGRYI7KoQ3kHatbv/l6LLxohubTLHV1b7Ta8GxW0BHdkrF8pCV0Hn
-	 6CvYIWr+2ZLOpnTRcUcaqma614TQzKg4uXDXEYz7R2SrYfo6popb8eHHeowKkTW1X+g==
+	t=1796381650;
+	b=rQMDe5QUy6CODucpDQEGo+AUERrS/jOpO2gisKHa6MCV7sNr3ld2/qCRI/c4EOZxURK3
+	 WN6piWm4v5PwYThpnrekUqz/C7ywO4aKLXt3kKxW1TKMmZXMve9qK+cywdmKFzz1U2oqI
+	 W9a2/gTZM4PKeaF81+6hnYA86er8JxvIQGDpiH3D+zC8+NvEvjHYzO94IWqY0qGfPpWmT
+	 AP4tHLgjnsubn+cG4DXb+g2rCiLEpQYAGjG85hzIwE/Cp2X3tyPNc382yCjd8gs6yqaHB
+	 LpSsOz7eEQNobwEgEO/zXcEnfQQj5narJK3G/6lV6d2v4LQpEPCgQk5cEOzYx9kHhWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381648;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381650;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=CUm8Esgcl4KbIkYzcEH64D5FQR1NCbDYtMvIcLFE0cY=;
-	b=Qe/+BS9iWFs7A8ARDV467sLK4ltUUaOfjh67vnsBbbY6CCq6aPRvBwdKxPKVdve03O8K
-	 Yn5Vu5RXWvbpsQjRyxtXyGq5d4DkeiIH2XmKrDH2A3uV4pB9gtRKzbiXsWwA19n9KF4aw
-	 metTwXqrIJ70//2QAx98pOX/lwGwpoUC55E/wfZWYBXSamZwN8kRQmTeZmV78v2S8+utx
-	 JLTDb6P1QwSeKnojmHx5eGWijSbSlhQgMUuJYIdLLY7yIh5zodE2Wc0LFI30noCezVz2O
-	 ytRfHuyanNboJ7Jjeh/J20bYcDKv5R4ByUR+6U47RMpVjm69DcJxW17+Id2EcTrIJQg==
+	bh=3OuKcukAJE9557n4G4/yLKEailSK38ZyDKxgZpR7lHM=;
+	b=0ti9CAnq4RhZAdt89JmayhdvWtmZ1g/q7ewDrOudjgA5xqGGojmmtTZlm+uOolYt+KCk
+	 3/MXegxtWm8F9dN602A/cpS+S1b21xwiH0KrAorZDgP4djU4i4p1VXmY6l/qOSAjDy/FO
+	 r80kRpTSe81CkSJDXq03QAlPDdlM0L2JSHfSK+whAzw3ojoEf32UClzO84nTS1qCYyHFi
+	 swNsCJg07OBMZolwdbKWiTMZ0qFwMa/dLBWx36Ur8iZOi2C+y+z0FTCfGeVOBuYrO0Dj5
+	 N6/v2cYokUVMtlyN3ujcxzhQyzS7rv4zVP0yKuC+eIiVS8+bsACr+5FoGaDA1OkwP6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QfN7tlnt;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=terxeHYj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98390606A334;
-	Fri,  4 Dec 2026 10:54:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBDDF606A32F;
+	Fri,  4 Dec 2026 10:54:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QfN7tlnt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D99F1F00931;
-	Fri,  4 Dec 2026 10:54:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=terxeHYj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51EC21F00933;
+	Fri,  4 Dec 2026 10:54:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381648;
-	bh=CUm8Esgcl4KbIkYzcEH64D5FQR1NCbDYtMvIcLFE0cY=;
+	s=korg; t=1796381650;
+	bh=3OuKcukAJE9557n4G4/yLKEailSK38ZyDKxgZpR7lHM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QfN7tlntwLsnwyZTHXNmm7wKwra6y0169nWdob/9RtKO1XmGBOkquMZQZCDYc+lvT
-	 x1FpGJ50rqwhWF/5mHwHOCoUQ5nWfhC88NEek351TgmASKlq7apzTdjDvNCUPyrQMd
-	 MiQuI66hl9HYgBmaJUaH0cl/Eng1ygIwEMCH6Y2c=
+	b=terxeHYjaqNwrAnmVUUJuxmbt9RLyn2AftIlVpJ4NgG4qIFQ0GGUasevFwbe5u1Fs
+	 xBBzt2yyZyDocWwTDWPu03cw0xiK0em4y3Mbs0rYvnOWtHYpXVXBpKH3G2umLIN2xS
+	 9Na2jk3WNbCMr4+ANOm0L7QD/1EYVyUbvtbKb+ns=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable <stable@kernel.org>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+	David Cemin <dcemin@nvidia.com>,
+	Sudeep Holla <sudeep.holla@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 097/703] w1: w1_therm: lock the list of slaves for the bulk read
-Date: Fri,  4 Dec 2026 18:59:56 +0900
-Message-ID: <20261204100630.343835497@linuxfoundation.org>
+Subject: [PATCH 6.18 115/703] firmware: arm_ffa: Compare notify_id when looking up notifier callbacks
+Date: Fri,  4 Dec 2026 19:00:14 +0900
+Message-ID: <20261204100630.866863064@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -69,111 +68,94 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Josef Bacik <josef@toxicpanda.com>
+From: David Cemin <dcemin@nvidia.com>
 
-[ Upstream commit 1e46334d38e0217f5d255dc6fd63243593052f8e ]
+[ Upstream commit 8ab2e426762d199ce8b799d029edafbfb981f5c6 ]
 
-The callbacks of the file therm_bulk_read walk the list of the slaves of
-the master, trigger_bulk_read() three times and therm_bulk_read_show()
-once, without the list_mutex which protects it.  In the meantime the
-thread of the master may find out that a sensor has gone:
+The notifier callbacks are kept in a hash table keyed by notification ID,
+but struct notifier_cb_info does not store the ID and none of the lookup
+helpers compare it. hash_for_each_possible() walks the whole bucket, so
+any two IDs that hash to the same bucket are treated as the same
+registration.
 
-  write to therm_bulk_read              w1_process()
-  trigger_bulk_read()                     w1_slave_detach()
-    list_for_each_entry(sl, ...)            w1_unref_slave()
-      bulk_read_slave(sl)                     list_del()
-                                              w1_therm_remove_slave()
-                                                kfree(sl->family_data)
-                                              kfree(sl)
-      SLAVE_CONVERT_TRIGGERED(sl) = 1
+With the 64-bucket table, hash_32() maps IDs 2 and 36 to the same
+bucket. A driver that requests notifications sequentially therefore
+fails at the 37th request:
 
-The walk reads, and writes to, memory which has been freed, and follows
-the poisoned list pointers.
+  ARM FF-A: Failed to register callback for 36 - -22
 
-Take list_mutex around each of the four walks.  No pointer to a slave is
-kept from one walk to the next.
+because update_notifier_cb() finds the node registered for ID 2 and
+rejects the new registration as a duplicate. The same lookup is used on
+the delivery path, so a notification for a colliding ID can also be
+dispatched to the callback registered for the other ID.
 
-This could not be done as long as w1_unref_slave() held the mutex while
-it waited, in w1_therm_remove_slave(), for these very callbacks and for
-the readers of the sensor, who need the bus_mutex which
-trigger_bulk_read() holds around its second walk.  Now nothing is waited
-for with list_mutex held, and none of the other mutexes of the subsystem
-is taken under it, so it can be nested inside bus_mutex.
+Store the notification ID in the node and compare it in all three
+lookup helpers.
 
-Fixes: 57c76221d5af ("w1_therm: adding bulk read support to trigger multiple conversion on bus")
-Cc: stable <stable@kernel.org>
-Signed-off-by: Josef Bacik <josef@toxicpanda.com>
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Link: https://patch.msgid.link/20261027-llm-char-misc-w1-v1-8-d2e6bfafb6a4@linuxfoundation.org
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+This was found on an arm64 laptop whose embedded controller partition
+declares 38 notifications: the EC driver failed to probe and every
+EC event (AC, battery, lid, hotkeys) was lost.
+
+Fixes: e0573444edbf ("firmware: arm_ffa: Add interfaces to request notification callbacks")
+Fixes: c10debfe7f02 ("firmware: arm_ffa: Add support for {un,}registration of framework notifications")
+Signed-off-by: David Cemin <dcemin@nvidia.com>
+Link: https://patch.msgid.link/20261020220902.611138-1-dcemin@nvidia.com
+Signed-off-by: Sudeep Holla <sudeep.holla@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/w1/slaves/w1_therm.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ drivers/firmware/arm_ffa/driver.c | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/w1/slaves/w1_therm.c b/drivers/w1/slaves/w1_therm.c
-index 8e0e6f122b08c..f06f87bf976da 100644
---- a/drivers/w1/slaves/w1_therm.c
-+++ b/drivers/w1/slaves/w1_therm.c
-@@ -1509,6 +1509,7 @@ static int trigger_bulk_read(struct w1_master *dev_master)
- 	 * and compute duration of conversion for these devices
- 	 * so we can apply a strong pullup if required
- 	 */
-+	mutex_lock(&dev_master->list_mutex);
- 	list_for_each_entry(sl, &dev_master->slist, w1_slave_entry) {
- 		if (bulk_read_slave(sl)) {
- 			int t_cur = conversion_time(sl);
-@@ -1520,6 +1521,7 @@ static int trigger_bulk_read(struct w1_master *dev_master)
- 					w1_strong_pullup));
- 		}
- 	}
-+	mutex_unlock(&dev_master->list_mutex);
+diff --git a/drivers/firmware/arm_ffa/driver.c b/drivers/firmware/arm_ffa/driver.c
+index 1d0bd586da4d6..e7cc536bdef3a 100644
+--- a/drivers/firmware/arm_ffa/driver.c
++++ b/drivers/firmware/arm_ffa/driver.c
+@@ -1214,6 +1214,7 @@ struct notifier_cb_info {
+ 	ffa_fwk_notifier_cb fwk_cb;
+ 	ffa_notifier_cb cb;
+ 	void *cb_data;
++	u16 notify_id;
+ };
  
- 	/*
- 	 * t_conv is the max conversion time required on the bus
-@@ -1546,11 +1548,13 @@ static int trigger_bulk_read(struct w1_master *dev_master)
- 			w1_write_8(dev_master, W1_CONVERT_TEMP);
+ static int
+@@ -1293,7 +1294,8 @@ notifier_hnode_get_by_vmid(u16 notify_id, int vmid)
+ 	struct notifier_cb_info *node;
  
- 			/* set a flag to instruct that converT pending */
-+			mutex_lock(&dev_master->list_mutex);
- 			list_for_each_entry(sl,
- 				&dev_master->slist, w1_slave_entry) {
- 				if (bulk_read_slave(sl))
- 					SLAVE_CONVERT_TRIGGERED(sl) = -1;
- 			}
-+			mutex_unlock(&dev_master->list_mutex);
+ 	hash_for_each_possible(drv_info->notifier_hash, node, hnode, notify_id)
+-		if (node->fwk_cb && vmid == node->dev->vm_id)
++		if (node->notify_id == notify_id && node->fwk_cb &&
++		    vmid == node->dev->vm_id)
+ 			return node;
  
- 			if (strong_pullup) { /* some device need pullup */
- 				sleep_rem = msleep_interruptible(t_conv);
-@@ -1576,10 +1580,12 @@ static int trigger_bulk_read(struct w1_master *dev_master)
- 	mutex_unlock(&dev_master->bus_mutex);
- set_flag:
- 	/* set a flag to register convsersion is done */
-+	mutex_lock(&dev_master->list_mutex);
- 	list_for_each_entry(sl, &dev_master->slist, w1_slave_entry) {
- 		if (bulk_read_slave(sl))
- 			SLAVE_CONVERT_TRIGGERED(sl) = 1;
- 	}
-+	mutex_unlock(&dev_master->list_mutex);
- error:
- 	return ret;
- }
-@@ -1944,6 +1950,7 @@ static ssize_t therm_bulk_read_show(struct device *device,
- 	struct w1_slave *sl = NULL;
- 	int ret = 0;
+ 	return NULL;
+@@ -1308,7 +1310,8 @@ notifier_hnode_get_by_vmid_uuid(u16 notify_id, int vmid, const uuid_t *uuid)
+ 		return notifier_hnode_get_by_vmid(notify_id, vmid);
  
-+	mutex_lock(&dev_master->list_mutex);
- 	list_for_each_entry(sl, &dev_master->slist, w1_slave_entry) {
- 		if (bulk_read_slave(sl)) {
- 			if (SLAVE_CONVERT_TRIGGERED(sl) == -1) {
-@@ -1956,6 +1963,7 @@ static ssize_t therm_bulk_read_show(struct device *device,
- 		}
- 	}
- show_result:
-+	mutex_unlock(&dev_master->list_mutex);
- 	return sprintf(buf, "%d\n", ret);
- }
+ 	hash_for_each_possible(drv_info->notifier_hash, node, hnode, notify_id)
+-		if (node->fwk_cb && vmid == node->dev->vm_id &&
++		if (node->notify_id == notify_id && node->fwk_cb &&
++		    vmid == node->dev->vm_id &&
+ 		    uuid_equal(&node->dev->uuid, uuid))
+ 			return node;
  
+@@ -1321,7 +1324,8 @@ notifier_hnode_get_by_type(u16 notify_id, enum notify_type type)
+ 	struct notifier_cb_info *node;
+ 
+ 	hash_for_each_possible(drv_info->notifier_hash, node, hnode, notify_id)
+-		if (node->cb && type == ffa_notify_type_get(node->dev->vm_id))
++		if (node->notify_id == notify_id && node->cb &&
++		    type == ffa_notify_type_get(node->dev->vm_id))
+ 			return node;
+ 
+ 	return NULL;
+@@ -1413,6 +1417,7 @@ static int __ffa_notify_request(struct ffa_device *dev, bool is_per_vcpu,
+ 
+ 	cb_info->dev = dev;
+ 	cb_info->cb_data = cb_data;
++	cb_info->notify_id = notify_id;
+ 	if (is_framework)
+ 		cb_info->fwk_cb = cb;
+ 	else
 -- 
 2.53.0
 
