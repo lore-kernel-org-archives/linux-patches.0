@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389539;
-	b=WuUM4GpIBiUL7DLHR/mqxOQF2CX31hfXm/PxUa8qSCDlz9SGP9KL9e19PmrN1p77Qhmy
-	 gYhhdNJe2HqamoWPLCBVPrhDtCa7ebu74tpv0lSGj1TOFWyCRiR3P1kDDxfre9Qc20zYs
-	 3bo2gQwrKnNlGzpgfmJBQ5nsoqgOHC1Zf3OUL5pwMQTEDBYyikn05ao26slwpE6g5Vjxj
-	 AWXkA6NpVGhOPlytl7l+WlPT2R0O5v9uVwKfU4hH2xUavgwJl1O8XN3cQ+AbDdA0MTkKb
-	 ts+yDW90h0V7RTJrBEHh7GMfSCDpWaCp9Iu4VeXIZy/FBUXxIeujE5sk0YtOsINqQeg==
+	t=1796389541;
+	b=xpLQb8q7fLSS33PToPd++Jch/mkLKaZo6qOk8wsAsaO3vxlD5CYPzRnLChPY5xt4HwHx
+	 ZswDy1K85/XKx65nDV/sgRlqwSfaWbFE5SnFremmd8cDRgSc5NnKBwJut/qapld73GM/D
+	 XOHyO+unMBNpeMGHnIXrmdx6m27aoCCBKedjdxoVp6qeGA+wOMZVwAA8qLTCXsYUIgCxm
+	 2STv0dERPnQSRsl/KKwQPR98neOSuGbemG9L3q3n6WBIHLKp+wW+f00jDgzXP+yjsOM/1
+	 NnjZ7hP05EiCMcTfQUpk7TEFhIbUEdnceUgs80UWke5NhY89pj1rm65tulXKb2AbvwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389539;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389541;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=jA10MOw6+vhOiCmjGR93Z018Jerg7+6QFHvrE+IdRC0=;
-	b=K6ogWxxaWCtSMTMqDIgxS0+scywOS6TsLn3XbUW25aZIM7ZkOoekqcQjorPNX/azUSXI
-	 zOOId8lnYKMlkdeuCtMJzB7S+XSj5Jz8Bzdx3QGqe5lRPNuRNnh1CteBfED8zNRiSJNg3
-	 wDmY9nZiWdlVsCubAwi5MA/ANY69c+Xa7+R44UKcOODhxMclJojnDmzsJ9L3B7N7y5c1Y
-	 YzDer4YYiNeL/7ZKBDbC6FTe4TmmVFPnob9G3mXrwosFGIEkXcAfO4FV6Ltx66OasDvP8
-	 rUgWXAh7MdCwrLIt31llyKy22ajKsVPDmDxJlTzCHqrJ3i78X76BmybGdwfjnY2yjqQ==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=uAmpSfMIKLBVfrBqAQWJdNv/vdViep6mZTJC2t+SMyA=;
+	b=upJfpPTYavc8RTbiiehDSZibNj6jF8UJUGJ7i6sStOGl1uaM14pWTiDqVz9GQZSc4xn6
+	 0DQ8WhujLah4nPJgE48s+zlufXGP6IMufykWs/iY+GI4IH2vh6SONOSgWiyA83OTLiMki
+	 RYYKy6PYA9SUFY67+XzIgJvnig/e59fMu1yB0sA887YPqZi+iB1cl8in9Nh28uK3ohf3j
+	 j9+BqxsQutHTLRJpv7xmWxywU1TmCvOqpcUTQXVqEcRTpOgxJ9QDZNRPt89wX9L3ilicv
+	 b49lUI5Ez7J/i5uJlB7hvypElR64RNt1kIleWUhRkBat9ihKYvwkHTnLrOu0vBxLoaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="tKhKYjG/";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DSEe+laS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 595EE606A322;
-	Fri,  4 Dec 2026 13:05:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB412606A32D;
+	Fri,  4 Dec 2026 13:05:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tKhKYjG/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB8E81F000C2;
-	Fri,  4 Dec 2026 13:05:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DSEe+laS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 14F091F00931;
+	Fri,  4 Dec 2026 13:05:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796389539;
-	bh=jA10MOw6+vhOiCmjGR93Z018Jerg7+6QFHvrE+IdRC0=;
+	s=korg; t=1796389541;
+	bh=uAmpSfMIKLBVfrBqAQWJdNv/vdViep6mZTJC2t+SMyA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=tKhKYjG/KgJOj6eaPeMGyGkLOBIuaYoxwdnhMO4Lcnslr0jv7slr6mWdOeKDLVwYN
-	 si7CHcWRkIH55CHL4Emnp3b7qiq+orlp2S5L9j8KONAFt6DSccWCok3aaVqZ9DstOJ
-	 YT282KcYpJQSXzeeMwy+VvqTt65+u1yE0O2+d834=
+	b=DSEe+laSODlNTwwN3GkW7CehRTB5LTnsHOT2jhoCHlMNo217ZSzKxsElpzQz4/W0Y
+	 bB0KofRmzSD9qp8lR+BtPCKz6t7l3iV1iphJxmXDo1TyaRZeE1T05sUjNWpBZzumnZ
+	 yHCmJWM8HXf/DgJTwZJ8CAX3szPWcHz+wvfaOHJE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jason Zhang <jdz@google.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 1032/1059] ipv6: Flush exception route while replacing nexthop.
-Date: Fri,  4 Dec 2026 19:09:23 +0900
-Message-ID: <20261204100710.701119592@linuxfoundation.org>
+	Xu Rao <raoxu@uniontech.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	Willem de Bruijn <willemb@google.com>
+Subject: [PATCH 6.1 1033/1059] vhost/net: Fix receive queue test in busy poll
+Date: Fri,  4 Dec 2026 19:09:24 +0900
+Message-ID: <20261204100710.725688702@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -64,121 +62,68 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.1-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Kuniyuki Iwashima <kuniyu@google.com>
+From: Xu Rao <raoxu@uniontech.com>
 
-[ Upstream commit 9401b428b5d4dfe1fd5752973fd02b4e9cd05536 ]
+commit cdf84b850584574fc81bd80990d3bf1cf81b6a00 upstream.
 
-The following creates a cyclic reference between IPv6 route
-and nexthop:
+sock_has_rx_data() returns a positive value when receive data is
+available. For sockets without a peek_len() callback, however, its
+fallback returns skb_queue_empty(), which has the opposite meaning.
 
-  1. create a nexthop A
-  2. create a nexthop group w/ A
-  3. create an IPv6 route with the nexthop group
-  4. create an exception route w/ A
-  5. replace A with a new nexthop B in the nexthop group
-  6. remove the IPv6 route
-  7. replace B with A in the nexthop group
-  8. remove the nexthop group
+An AF_PACKET SOCK_RAW socket is accepted by get_raw_socket() as a
+vhost-net backend, and its socket operations do not provide peek_len().
+With busy polling enabled for this backend, an empty receive queue is
+treated as ready and a nonempty queue as not ready. This can make
+vhost_net_busy_poll() stop polling prematurely or fail to stop for
+queued receive data, and invert its receive-side scheduling decision.
+TUN and TAP backends provide peek_len() and are unaffected.
 
-Then, removing a device tied to the route gets stuck and
-triggers the splat below. [0]
+Negate skb_queue_empty() so the fallback matches the callback and the
+readiness checks in vhost_net_busy_poll().
 
-At 5., fib6_nh_release_dsts() is called, but it does not
-flush exception routes, so the nexthop A continues to grab
-the IPv6 route reference.
+The issue was found during AI-assisted code review. The helper's
+incorrect result was confirmed on x86_64 running 6.6.0-amd64-desktop
+using a temporary diagnostic module containing the original and fixed
+helpers. An AF_PACKET SOCK_RAW socket, without PACKET_RX_RING, was
+bound to loopback in a private network namespace. Across three cycles
+of sending and receiving a 60-byte frame, the original helper returned
+1 for an empty queue and 0 for a queued frame. The fixed helper returned
+0 and 1 respectively, matching socket readability in all nine checks.
+This tests helper copies on real sockets, not the running vhost-net
+busy-poll path; the vhost-net module was not replaced.
 
-  nh_A->rt6i_exception_bucket[] -> rt6_ex->rt6i->from
+The patched drivers/vhost/net.o was also build-tested on the net tree
+with x86_64 GCC 12.3 and W=1 under allmodconfig and allyesconfig.
+No end-to-end vhost tests or kernel selftests were run.
 
-At 6., fib6_purge_rt() calls rt6_flush_exceptions(), but it
-only purges exceptions tied to nexthop B.  Also, the route is
-unlinked from the nexthop group by list_del_init(&rt->nh_list).
-
-  -> f6i->nh -> nhg->nh_entries[]
-
-At 8., __remove_nexthop_fib() cannot find the IPv6 route, and
-remove_nexthop_group() calls list_del_init(&nhge->nh_list) to
-unlink the group from the nexthop A's nhe->grp_list.
-
-  nhg->nh_entries[] -> nh_A -> ... -> f6i
-
-Here, the nexthop A is reachable from net->nexthop.devhash[],
-but remove_nexthop_from_groups() cannot find the nexthop group,
-leaking the whole chain.
-
-Let's call fib6_nh_flush_exceptions() in fib6_nh_release_dsts().
-
-[0]:
-unregister_netdevice: waiting for gre6 to become free. Usage count = 4
-ref_tracker: netdev@000000009652f190 has 1/3 users at
-     dst_alloc+0x14b/0x490
-     ip6_rt_cache_alloc+0x27b/0x670
-     __ip6_rt_update_pmtu+0x572/0x850
-     ip6_tnl_xmit+0x8c5/0x1b70
-     __gre6_xmit+0x7af/0xaa0
-     ip6gre_tunnel_xmit+0x685/0xdc0
-     dev_hard_start_xmit+0x204/0x5a0
-     __dev_queue_xmit+0xe8a/0x2550
-     ip6_finish_output+0x232/0x570
-     ip6_output+0x226/0x3b0
-     ip6_send_skb+0x133/0x250
-     rawv6_push_pending_frames+0x503/0x6f0
-     rawv6_sendmsg+0xdf0/0x1310
-     sock_sendmsg_nosec+0xde/0x130
-     __sys_sendto+0x27f/0x320
-     __x64_sys_sendto+0xd9/0xf0
-
-Fixes: 7bf4796dd099 ("nexthops: add support for replace")
-Reported-by: Jason Zhang <jdz@google.com>
-Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
-Link: https://patch.msgid.link/20261101064418.2055158-2-kuniyu@google.com
-Reviewed-by: Ido Schimmel <idosch@nvidia.com>
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: 1576d9860599 ("tun: switch to use skb array for tx")
+Cc: stable@vger.kernel.org
+Signed-off-by: Xu Rao <raoxu@uniontech.com>
+Acked-by: Eugenio Pérez <eperezma@redhat.com>
+Link: https://patch.msgid.link/1B3A1B72438119BC+20261120033824.681219-1-raoxu@uniontech.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/ipv6/route.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ drivers/vhost/net.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/net/ipv6/route.c b/net/ipv6/route.c
-index 8b69050e4bec1..66d0cb3a9e483 100644
---- a/net/ipv6/route.c
-+++ b/net/ipv6/route.c
-@@ -3665,9 +3665,10 @@ void fib6_nh_release(struct fib6_nh *fib6_nh)
- {
- 	struct rt6_exception_bucket *bucket;
+--- a/drivers/vhost/net.c
++++ b/drivers/vhost/net.c
+@@ -515,7 +515,7 @@ static int sock_has_rx_data(struct socke
+ 	if (sock->ops->peek_len)
+ 		return sock->ops->peek_len(sock);
  
-+	fib6_nh_release_dsts(fib6_nh);
-+
- 	rcu_read_lock();
+-	return skb_queue_empty(&sock->sk->sk_receive_queue);
++	return !skb_queue_empty(&sock->sk->sk_receive_queue);
+ }
  
--	fib6_nh_flush_exceptions(fib6_nh, NULL);
- 	bucket = fib6_nh_get_excptn_bucket(fib6_nh, NULL);
- 	if (bucket) {
- 		rcu_assign_pointer(fib6_nh->rt6i_exception_bucket, NULL);
-@@ -3676,7 +3677,6 @@ void fib6_nh_release(struct fib6_nh *fib6_nh)
- 
- 	rcu_read_unlock();
- 
--	fib6_nh_release_dsts(fib6_nh);
- 	free_percpu(fib6_nh->rt6i_pcpu);
- 
- 	fib_nh_common_release(&fib6_nh->nh_common);
-@@ -3686,6 +3686,8 @@ void fib6_nh_release_dsts(struct fib6_nh *fib6_nh)
- {
- 	int cpu;
- 
-+	fib6_nh_flush_exceptions(fib6_nh, NULL);
-+
- 	if (!fib6_nh->rt6i_pcpu)
- 		return;
- 
--- 
-2.53.0
-
+ static void vhost_net_busy_poll_try_queue(struct vhost_net *net,
 
 
