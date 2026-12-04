@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382630;
-	b=ndN5WuPYsPYVM/RqNwLn7obXB+Haj6H+lyIIWR7ktpgDSHobNzLye3AKuL8cBR4wujkB
-	 YVwkPFxhvPDpTWp2/KlDgdagy/3zQW1GpX+h4+giJH01GEl82I0Mg+vFnmPHv3v7MxNCi
-	 3gIFfcrIXEnpK8utUSHinHwubToWPR5rLC7S+tTalgCp7RsAOCMyleb0iVU0z3e+uce8W
-	 BmJNcxELnEj1ZfC/Ct2qhq9DPjjt6x9JCNZjIaGYO5zz85xT5RTrlnnlT3AiebM4JOKX7
-	 FtJaagcjCcGgEKe2scWwzDUYDfnLTdwEyYkNvUADUEOciNhlXVKBEYXTnduzzWe5ypg==
+	t=1796382632;
+	b=rzGkajrvwgKg9nAJuIaV2hynLbHPx4JsdRGx8/EDQ5Czksa0RjaxsDlUWNtJ7LGy6W6q
+	 cdNmB8I//VK1KZL9OO3WtLwK4tlvj5zKL3u1HT62ICDtyejmXG2ezNQzHV8N/nNb9uqXG
+	 vtO2EX0i7IU7DNpPU6GsUZmKmHniFIGEWPTw93Yw8Net7M7DMfVARX7ISXfcFWDtCjU3q
+	 YGuvSQdtchkx0zUShLPD7bIzlR+utLiImVeUuskZ4r+4r92ZBlUF3vdb+cBzatW2Dgecv
+	 6B4T9lp5Ddm6GxkroeZ+MJGZRXwMuwqLinMf4CtK3j7/NVPgEOXUt1APkm4rw63ba8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382630;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382632;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=DVfXoe5nHx8UwUcukHeEIL3nmSbMdhQ7RyOKE1yaVDI=;
-	b=1uy+dzbcp5Xqh3NWrbxs3apv/92nkctgEXqqz39/bwXv8BEpltEvbBET/TyLm0ZO2tLe
-	 eO9dpTMqqFfR+ooFNB4pVbT4JoLXT2uHrJ93Fx6NGMJ2Kt1u35yTweFZL6tL0Rf8oP5p3
-	 +nCo89Y1XvzJQuplUXzJSNzDwsZyiujcyPxTyxCD6XUoyPqRIGQfUBGZnVtIlgOucupLT
-	 sLwRHPXnsMh/+fyp8GA1sSOOmo+hSAB3o6NYoq5XixzOEXBD7t3bIs0DQagtUfYKxYLc9
-	 EBAC/dLR6AWD9IU4GTz5D9z1xyJ4JVmUp/EYJPe7C4mtSu2z5QkvIpdkJqBPV/7nADg==
+	bh=7seMHIsLuVGRT9VTp7ssmGYLxfUDT8W+tid1OwhR0p0=;
+	b=uwmFlqNphCuiW9qo2kWGn2u7pDDeq8hhUhYm6mU7oEZNGTeb5/x8X5egXEIOAZi04oum
+	 OjkyZU3NC6G1KYD1g9A6QVuolNY0v0p3iM3+nqLp1phETr6/BpOYxeNmIVaynUZiVaFIG
+	 rTOnwC2i6PyBVoL08tY5NvIYPVgpOGQA9qxS0AhyfiVWdTs31TnTw0dVy04y2gAWOMfbD
+	 4iej9Q786iL5iZTKXf/IX9EFUE3vit8kfYb756prQXaJICMEt0zlyBJos5o8nI+KA3U/F
+	 C46qUm4mymOR4X+3U3A5TqJ73A1v2LCTyrl9KASx0PQAlf0UuoQwQ74rMx5y9YeJpWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="P7lk/wP/";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cIMMxcTQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24C83606A32C;
-	Fri,  4 Dec 2026 11:10:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C157606A696;
+	Fri,  4 Dec 2026 11:10:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=P7lk/wP/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E80F1F000C2;
-	Fri,  4 Dec 2026 11:10:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cIMMxcTQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B75901F000C2;
+	Fri,  4 Dec 2026 11:10:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382629;
-	bh=DVfXoe5nHx8UwUcukHeEIL3nmSbMdhQ7RyOKE1yaVDI=;
+	s=korg; t=1796382632;
+	bh=7seMHIsLuVGRT9VTp7ssmGYLxfUDT8W+tid1OwhR0p0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=P7lk/wP/sG+c9P9f3E6XjSRDLYIkT/Rto7XVlzSGnItDHMN8Zs2A5n8z2WMc9/0nU
-	 QQAtoqjuUWvO5miB+IyXz31Nh+x6DO3JJWc/VkVRTioC/xO7fUx+LmDYnQ55AH4WAC
-	 gTOIiuVt2AQiFxtVGHnLAUA+FrLWmyDGYCgc96nI=
+	b=cIMMxcTQuEFZ6XiQDInLFXkWqYdpLVvUZ4VkTYKraJChgb+BxHWecm6QhXubW0YkH
+	 r2EMWjCj3Cq9wmWf2pZmO/Nu9ycO7fnOQ5Hda2BbHXEf5OM8vrhnl7JEC57IMYwukE
+	 +aTMV0Yqtk1o4nWppOK8QNKMIa2Yj7A+lZGijcHs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Matt Turner <mattst88@gmail.com>,
-	Magnus Lindholm <linmag7@gmail.com>,
-	Helge Deller <deller@gmx.de>
-Subject: [PATCH 6.18 534/703] vgacon: Fall back to the dummy console if mapping VGA memory fails
-Date: Fri,  4 Dec 2026 19:07:13 +0900
-Message-ID: <20261204100641.993695498@linuxfoundation.org>
+	Seohyeon Maeng <bioloidgp@gmail.com>,
+	minki@morningstarsec.dev,
+	Jason Wang <jasowangio@gmail.com>,
+	"Michael S. Tsirkin" <mst@redhat.com>
+Subject: [PATCH 6.18 535/703] vhost: split out-of-order used ring batches at every wrap
+Date: Fri,  4 Dec 2026 19:07:14 +0900
+Message-ID: <20261204100642.021140341@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -68,45 +69,63 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Matt Turner <mattst88@gmail.com>
+From: Michael S. Tsirkin <mst@redhat.com>
 
-commit e3512c7628621f7048a9615d21fd7cf63173c518 upstream.
+commit 5570a998b884c988dbe105430d7e2d8e9411e37e upstream.
 
-On Alpha, setup_arch() registers vgacon whenever CONFIG_VGA_CONSOLE is
-enabled. On Marvel (EV7) systems whose SRM console is serial, no VGA
-hose is set, so marvel_ioremap() finds no hose for 0xb8000 and returns
-NULL. vgacon_startup() then probes video memory through that NULL
-pointer and oopses in console_init():
+When a completion batch larger than the remaining space in the used
+ring is added without VIRTIO_F_IN_ORDER, vhost_add_used_n_ooo() splits
+it at the ring boundary only once. vhost-net can batch up to
+VHOST_NET_BATCH TX completions, so with a queue smaller than half the
+batch the tail of the second chunk runs past the end of the used ring
+and into whatever follows it in the vhost owner's address space: with
+a 32 entry queue, last_used_idx % 32 == 3 and a 64 entry batch, three
+used entries are written past the ring.
 
-  Unable to handle kernel paging request at virtual address 0000000000000000
-  pc is at vgacon_startup+0x174/0x910
-
-VGA_MAP_MEM() is ioremap() on Alpha and powerpc and can fail. Treat
-failure like a failed probe and fall back to the dummy console. If a
-VGA card is present, locate_and_init_vga() still switches to vgacon
-once PCI is up.
+To fix, keep splitting the remaining batch at each wrap until it is
+exhausted.
 
 Cc: stable@vger.kernel.org
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Matt Turner <mattst88@gmail.com>
-Reviewed-by: Magnus Lindholm <linmag7@gmail.com>
-Tested-by: Magnus Lindholm <linmag7@gmail.com>
-Signed-off-by: Helge Deller <deller@gmx.de>
+Reported-by: Seohyeon Maeng <bioloidgp@gmail.com>
+Cc: minki@morningstarsec.dev
+Fixes: 2b3b35eb989 ("vhost_net: batch used ring update in rx")
+Fixes: 4afb52c2af44 ("vhost_net: batch update used ring for datacopy TX")
+Cc: Jason Wang <jasowangio@gmail.com>
+Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/video/console/vgacon.c |    2 ++
- 1 file changed, 2 insertions(+)
+ drivers/vhost/vhost.c |   15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
---- a/drivers/video/console/vgacon.c
-+++ b/drivers/video/console/vgacon.c
-@@ -324,6 +324,8 @@ static const char *vgacon_startup(void)
- 	}
+--- a/drivers/vhost/vhost.c
++++ b/drivers/vhost/vhost.c
+@@ -3110,18 +3110,21 @@ static int vhost_add_used_n_ooo(struct v
+ 				struct vring_used_elem *heads,
+ 				unsigned count)
+ {
+-	int start, n, r;
++	unsigned int n;
++	int r;
  
- 	vga_vram_base = VGA_MAP_MEM(vga_vram_base, vga_vram_size);
-+	if (!vga_vram_base)
-+		goto no_vga;
- 	vga_vram_end = vga_vram_base + vga_vram_size;
+-	start = vq->last_used_idx & (vq->num - 1);
+-	n = vq->num - start;
+-	if (n < count) {
++	do {
++		unsigned int start = vq->last_used_idx & (vq->num - 1);
++
++		n = min(vq->num - start, count);
+ 		r = __vhost_add_used_n(vq, heads, n);
+ 		if (r < 0)
+ 			return r;
+ 		heads += n;
+ 		count -= n;
+-	}
+-	return __vhost_add_used_n(vq, heads, count);
++	} while (count);
++
++	return 0;
+ }
  
- 	/*
+ static int vhost_add_used_n_in_order(struct vhost_virtqueue *vq,
 
 
