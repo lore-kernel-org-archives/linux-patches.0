@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387581;
-	b=rQ5beyHMp3QnxyR5Kd8RRjHZQPKtcuXmABlSMj6slJj9ax/H9kNQ2RuFjzUO2VV7IHFQ
-	 TGRAPYqSVsMLIzyEYWBu5P1Vfg4APGqYHj4KJWILnt2ElHzWgfQEIiKS0Mumd44MKHJgs
-	 0ez0o1xHMm+/IUvT42yO34jMmhW9Sp3yFW3nAimsbPhRLI1PdtqAh2LnjDs9RuWizCjsH
-	 e0IffyzPPHlrTuu+3PYYLeqEhe7Vlt75gWj08+JRz2zpocuplYWfkBwVq18CDh0fEf9T7
-	 G3umo2ZsJdj02MtO9cZZTfAeHJndPDeaItSy5e4cHjaipRors2ZPI1ig+SoCDlxNqhg==
+	t=1796387583;
+	b=CTHWiSILgu3JPGexC5F+szPObUznBes77bZrqbJGVMLAeaovyJPJfZGnL1VU+5HV5Tzj
+	 ifFsIQDHR8bvCV9NJXKkU9kSTX07hvrnMXqn6oYX7cCJs012crvXzhPCbkWd4xZz8G5pP
+	 2yzQCtPn6vsMObAudc6zrUo0VIqZOtfbAYdvAjNSOJ6tFPhaP4i9ldCUbF2TQOC4MH31d
+	 dIAxPx8JwIwh3/CnxK2xtJsKTBRRljEG8eNtylvKsVwa9GcsXs2xjr7La9WLeK5NuCrSY
+	 KuNhg9ocXx/he73B7Q4bnDijl3IfO5bJ1coTBwP41chrosxGZCjshdgQ3tYviGUswNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387581;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387583;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=p9czwNlsF4oORt5kXcYZ1ssarYOXHO1e7WTBL1p7EgU=;
-	b=NLFuaj2ifzN3aCrsMtF+np2FpH96FZqVaigLW3UBH5wg1bIn34/H5gawRmsMi3Rd4P/O
-	 8F3MQxohBjmM0vStzVwJToRqAANJJX+2fCDr90Qcq+L1Wd6yQrzLy+7lmPmDy412bTHgZ
-	 dcY0UFfcK3Bc9UVRInhGp/zg9AhJRLiHxl6VEQ3gH6VkzH9UdbW5+FkwSBdjIrK82FRKh
-	 yI+Y4zpd1kAiBVpajC2KHqCRhve4vsos4Fhb1fPknrw7oHmBEPwkWwJu/wOHczRTa3ZLx
-	 zq0G9/gehqZnqwvXTKgdBN/D+niHUv+2hbxzPZ85ykt6SUbYKyahYbl8jxRWzki8Ppg==
+	bh=bjbHUZ2uJjX6lw6Oxla8vzvpcvCwJSVNEjaF0qwaYPA=;
+	b=bGrfitSGxhRkGR5+/hq6LBVbz1NdlWU+n8GyH47Axundo7OvV05EedPNXs9sS5ao+CxX
+	 qAQu+35QEF066mS7xQ7tjr/h1B2N8z/m3JsBSppHxc3m4l+9+BbtvbAWqDVdHZkTlp464
+	 h9ShkRFnJj8A1EGdqRm6gHl5cFqRnQ9a3vQQs8Up1jFg9qUoJi2ssMwYmWCdy6JAHyL2U
+	 KdPKlKjVIsEKrxeSoDEWUeuLUJia0A9MM1mPmZPxSAKZSy0hS8YfTkT6j2Tuv9mGnxPgo
+	 9JOhGanS4LthlE5pK2yNQCkOfGVoKPTyMQzXo3bfeMLmzhIPqA/HTYXTEPHCsseIG5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Wnajzoq4;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kN7B3o0I;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B57F606A322;
-	Fri,  4 Dec 2026 12:33:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B557E606A322;
+	Fri,  4 Dec 2026 12:33:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Wnajzoq4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01B831F00897;
-	Fri,  4 Dec 2026 12:33:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kN7B3o0I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 318F91F000C2;
+	Fri,  4 Dec 2026 12:33:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387581;
-	bh=p9czwNlsF4oORt5kXcYZ1ssarYOXHO1e7WTBL1p7EgU=;
+	s=korg; t=1796387583;
+	bh=bjbHUZ2uJjX6lw6Oxla8vzvpcvCwJSVNEjaF0qwaYPA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Wnajzoq4zONVVk4dpZjkYzHcDZ5XL9metKMJzJcIMUAN5e/xZjkbJrMOlINThiElw
-	 qfuXMT0RfDp0yeD8b6RVXUonCE5hJgGLRa7pTl1pXHzbmhlARVNLdoM1k4assIVzXD
-	 cJ1I2iZh6DKJj5p1b/VPmaVyJAvCcAWCDBk61vXw=
+	b=kN7B3o0IYhWGBF79GeSQ0qWPBEDA8jD2j1Akm1AeuU1GH2fOsR/gTEzeQ414WCy5O
+	 LXJcE7piWQ59TX/lvA6wwx5lkZLRFtMg6ekm+TKuqIkYun3+OLJPRbcI9/N/igGuxs
+	 By/D2ZaSciWZH8Pi3JN/hyZJXgPkKdSzMNxqKhZw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Takahiro Kuwano <takahiro.kuwano@infineon.com>,
-	Michael Walle <mwalle@kernel.org>,
+	Paul Sajna <sajattack@postmarketos.org>,
+	David Heidelberg <david@ixit.cz>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Bjorn Andersson <andersson@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0277/1059] mtd: spi-nor: spansion: Remove s25fs256s0
-Date: Fri,  4 Dec 2026 18:56:48 +0900
-Message-ID: <20261204100651.449613215@linuxfoundation.org>
+Subject: [PATCH 6.1 0304/1059] arm64: dts: qcom: sdm845-lg: fix sdcard pinctrl nodes
+Date: Fri,  4 Dec 2026 18:57:15 +0900
+Message-ID: <20261204100652.149352969@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,43 +70,75 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Takahiro Kuwano <takahiro.kuwano@infineon.com>
+From: Paul Sajna <sajattack@postmarketos.org>
 
-[ Upstream commit f917d9edf54c3dd578efc231b8fbcd35744f99cd ]
+[ Upstream commit e57d572ed779eb53e7eb5b8f9546731eff21bc93 ]
 
-The Spansion ID table lists s25fs256s0 and s25fs256s1 as variants
-distinguished by id[4] (0x00 for 256 KB sectors and 0x01 for 64 KB
-sectors), following an incorrect statement in the datasheet.
+sdcard was previously rather unreliable during boot on sdm845-lg-judyln
 
-The sector size of s25fs256s is configurable between 256 KB and 64 KB.
-The factory default is 64 KB, and id[4] is always 0x01 regardless of the
-configured sector size. Remove the invalid s25fs256s0 entry from the ID
-table.
+Identified and applied correct settings from downstream lineageos kernel.
 
-Fixes: 075fd6dff24a ("mtd: spi-nor: spansion: Differentiate between s25fl256s and s25fs256s")
-Signed-off-by: Takahiro Kuwano <takahiro.kuwano@infineon.com>
-Signed-off-by: Michael Walle <mwalle@kernel.org>
-[ sashal: Removed the s25fs256s0 entry using the older INFO6 macro form in place of the upstream SNOR_ID struct block, since the hunk context didn't match. ]
+Verified card was properly detected over 5 reboots with rootfs on sdcard.
+
+Refer to downstream: https://github.com/LineageOS/android_kernel_lge_sdm845/blob/efa8458f79dffeb380d43b38b9403407f87d9f05/arch/arm64/boot/dts/qcom/sdm845-pinctrl.dtsi#L148-L303
+
+Fixes: 28ae8aa3923c ("arm64: dts: qcom: add device tree for LG G7 and LG V35")
+Signed-off-by: Paul Sajna <sajattack@postmarketos.org>
+Reviewed-by: David Heidelberg <david@ixit.cz>
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Link: https://patch.msgid.link/20260802-judyln-sdcard-fix-v1-1-b3477cfc42cc@postmarketos.org
+Signed-off-by: Bjorn Andersson <andersson@kernel.org>
+[ sashal: Adapted the changes to the older nested pinconf/pinmux pinctrl node style in this tree instead of the flat -state style used upstream. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/mtd/spi-nor/spansion.c | 4 ----
- 1 file changed, 4 deletions(-)
+ arch/arm64/boot/dts/qcom/sdm845-lg-common.dtsi | 13 +++----------
+ 1 file changed, 3 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/mtd/spi-nor/spansion.c b/drivers/mtd/spi-nor/spansion.c
-index cd2d6a95d66e1..ffee510d4b2e4 100644
---- a/drivers/mtd/spi-nor/spansion.c
-+++ b/drivers/mtd/spi-nor/spansion.c
-@@ -452,10 +452,6 @@ static const struct flash_info spansion_nor_parts[] = {
- 		NO_SFDP_FLAGS(SPI_NOR_DUAL_READ | SPI_NOR_QUAD_READ)
- 		MFR_FLAGS(USE_CLSR)
- 		.fixups = &s25fs_s_nor_fixups, },
--	{ "s25fs256s0", INFO6(0x010219, 0x4d0081, 256 * 1024, 128)
--		NO_SFDP_FLAGS(SPI_NOR_DUAL_READ | SPI_NOR_QUAD_READ)
--		MFR_FLAGS(USE_CLSR)
--	},
- 	{ "s25fs256s1", INFO6(0x010219, 0x4d0181, 64 * 1024, 512)
- 		NO_SFDP_FLAGS(SPI_NOR_DUAL_READ | SPI_NOR_QUAD_READ)
- 		MFR_FLAGS(USE_CLSR)
+diff --git a/arch/arm64/boot/dts/qcom/sdm845-lg-common.dtsi b/arch/arm64/boot/dts/qcom/sdm845-lg-common.dtsi
+index 84a6438cedfd4..c0b38cac1b615 100644
+--- a/arch/arm64/boot/dts/qcom/sdm845-lg-common.dtsi
++++ b/arch/arm64/boot/dts/qcom/sdm845-lg-common.dtsi
+@@ -557,14 +557,6 @@ sdc2_clk: sdc2-clk {
+ 		pinconf {
+ 			pins = "sdc2_clk";
+ 			bias-disable;
+-
+-			/*
+-			 * It seems that mmc_test reports errors if drive
+-			 * strength is not 16 on clk, cmd, and data pins.
+-			 *
+-			 * TODO: copy-pasted from mtp, try other values
+-			 * on these devices.
+-			 */
+ 			drive-strength = <16>;
+ 		};
+ 	};
+@@ -573,7 +565,7 @@ sdc2_cmd: sdc2-cmd {
+ 		pinconf {
+ 			pins = "sdc2_cmd";
+ 			bias-pull-up;
+-			drive-strength = <16>;
++			drive-strength = <10>;
+ 		};
+ 	};
+ 
+@@ -581,7 +573,7 @@ sdc2_data: sdc2-data {
+ 		pinconf {
+ 			pins = "sdc2_data";
+ 			bias-pull-up;
+-			drive-strength = <16>;
++			drive-strength = <10>;
+ 		};
+ 	};
+ 
+@@ -594,6 +586,7 @@ pinmux {
+ 		pinconf {
+ 			pins = "gpio126";
+ 			bias-pull-up;
++			drive-strength = <2>;
+ 		};
+ 	};
+ };
 -- 
 2.53.0
 
