@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387683;
-	b=uSWiXeILL2FuOTtPofjuiZY9X8T4rpzBDtOtey6HAZgOHOcA2xfkziOixYm9HV7Mws+H
-	 fSS2KhiBE7XW51BsNLiK9OyKhyIoszdeooERjfDd9LowFwpssGOlGjFdjPXh/gGA9MfXc
-	 0oKcLCmKawGdbR3DzzKhx/0kDXoJFPg0mWpBLkzr9sOmQzkGF1kOqfRdVbRQ7TX7dvjiG
-	 M0r98VEKPHsFqICbtm+XBEGEWp8ieAoBCMTd9mhk0GLuU3sbp9p379YQyw2q/+fgnRUq6
-	 zUSKAy3v6mgC0778wypADsptD1WlJL4mpjoc3qNjLo1kyjYPdtH3TueBhzitts0+E9Q==
+	t=1796387686;
+	b=TajamPYqOGcR5aZVUOzw/uwTTD4fUw+2RwLr5HYdQI3cPukqq4NYDDJ1UzwGV8hRPxBU
+	 mWYRUwanUWY6IhUMPN2k5BZNTOh1GCpPtcotaOafmqWbVr0R+U5dnXbzncMLtFQyCo/PT
+	 skSnHZAnyf5u5EpMWhHYGsAi4x6PcDUCwfnfgB29hO6GOx0xc3eTqNB3M5X716qUxlHzi
+	 kMkBe/F9O6CT7lEmRzDR9rLgYCGlrUIrFtnbrDFDdh7M1RdugYzuHhC60jKXPg/6zGe9T
+	 KjTJbZAIgpw6WimZo4rDz9GamxE7YehAvONzcvI5UtxLgLTJFH1HK+O8FmtdzBdMF/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387683;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387686;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=rFMER1hu520N02U+OS39MDlCHFfD2eaCUa+0xteVfJs=;
-	b=3lzUAG5u6MkC+vs/D6vqqm79ND88TrGakSVaizqEqdwBd1RhN4gNfDcjsRs/ELCsurkz
-	 c9wTWC44Wp7o/CHDMMcdeX6/MgAYrnrriT24bvtzoG011iP4D+w+y70pWeRc2K6OmwaAF
-	 K1qFEAt+idPLsoeR5Aqkm1FujIal7enUCHWOjkd8LnsurwIU7kQTIqI5JcJsWdvTepnme
-	 OcvZT8aILwHO1+5yIpFAgvZd9Q+d9V/9y7D9ZlYv9sVtju8XS00V++l5SSNHBGhVug8xV
-	 5zFRZklI+ioV8CmD7mhXQg2A7WAoyOuc4jRBowLrQZVSDTpX7DNAF7fckwi+PnTwcHg==
+	bh=hOCx523VSQvCDSENAXnH1YKQzWgZ7rG21zyqXcgxdY0=;
+	b=iy8uHXw0RIbN7jnCovdAT2SdehjdPmLzh8p6TT2xNk1xDvNWeYOB4BpqwNuHR4UhuhMa
+	 sWNtIeTdmVow77eXHAYKSnUgrvpKRY7H+72//dKn/g4GnAt+E7tJmm0Tj5dw/GBkPXKl4
+	 +ELiH+3TdZmTo5Yu2VZuQszxwxK2jxgkwDb3eNXuFGcP4t2vGPNsFim40ZIkeExyoL04c
+	 KxbEfgxlseOQ6wLTvM0axD42/F76KPNCXG57W58PB1ocS7zjBfwjzCvi5OyYzKNTvghMy
+	 r3m56qy/Ll62aGUF8EldBCwcHnVdPGdQG/eZ10qC3NdPx5bq9pHRvHSawzQa/qn1/MQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TqIMljCL;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QAcS1lP0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6A7D606A32C;
-	Fri,  4 Dec 2026 12:34:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FE7D606A322;
+	Fri,  4 Dec 2026 12:34:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TqIMljCL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25A831F000C2;
-	Fri,  4 Dec 2026 12:34:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QAcS1lP0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A872B1F00897;
+	Fri,  4 Dec 2026 12:34:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796387683;
-	bh=rFMER1hu520N02U+OS39MDlCHFfD2eaCUa+0xteVfJs=;
+	s=korg; t=1796387686;
+	bh=hOCx523VSQvCDSENAXnH1YKQzWgZ7rG21zyqXcgxdY0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TqIMljCLBUOZN6SyBIIlg+HZoDqit+vnNsJh/sr7mRRnImQ3XinGX3q4AaqJwdwzY
-	 TtRIelxSP55B6vHzbpKg0IB0tZaBdVirS7/2omRtBiCW4xPiRpS/6LyKrtGLbB2Mpd
-	 xXLvPu5C0IkCew+ZsTnippelNrpYhyhZhohcpV40=
+	b=QAcS1lP0H/BayhX/DIzGbaqfMQSgbhyVcBvEAGvj59mrjM9qFfAMIzPZBw8TWGhrj
+	 dlw9M+YcctxYjLDNS+wHN0VtIloD8EqSwu1NdbEPG+R96TufvhZ4ZTliEGYs1Ignlt
+	 pkT2QjzRHw9LpBCoxE+Vlah9WejHn60oTSfE48oE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Zipdox <zipdox@zipdox.net>,
-	Takashi Iwai <tiwai@suse.de>,
+	sashiko-bot@kernel.org,
+	Frank Li <Frank.Li@nxp.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 0320/1059] ALSA: usb-audio: Fix UAC2 mixer unit request handling
-Date: Fri,  4 Dec 2026 18:57:31 +0900
-Message-ID: <20261204100652.556787862@linuxfoundation.org>
+Subject: [PATCH 6.1 0347/1059] dmaengine: ste_dma40: Validate fixed physical channel indexes
+Date: Fri,  4 Dec 2026 18:57:58 +0900
+Message-ID: <20261204100653.253681678@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100643.980430235@linuxfoundation.org>
 References: <20261204100643.980430235@linuxfoundation.org>
@@ -68,105 +70,50 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Takashi Iwai <tiwai@suse.de>
+From: Linus Walleij <linusw@kernel.org>
 
-[ Upstream commit 0458d97859840506c3688a963dcd4f72b4a23083 ]
+[ Upstream commit 884e01160bc727509b4fdf04e763a86b936df464 ]
 
-For a request for a Mixer Unit on UAC2 (also UAC3), the wValue is
-different from UAC1 and an incompatible value must be passed.
-Namely, UAC1 takes a word consisting of 1-based input channel in the
-high byte and 1-based output channel in the low byte.
-Meanwhile, UAC2/3 takes UAC2_MU_MIXER in the high byte and a MCN
-(0-based bit position of input/output channels) in the low byte.
-The current driver implementation blindly assumes the UAC1 way, hence
-it would cause a firmware error.
+Fixed physical memcpy allocation uses dma_cfg.phy_channel directly as an
+index into phy_res when use_fixed_channel is set. d40_validate_conf()
+validates dev_type but not the fixed physical channel, allowing an invalid
+configuration to access memory outside the array.
 
-This patch attempts to implement the conversion to UAC2 MCN at
-get_ctl_value_v2() and snd_usb_mixer_set_ctl_value() for mixer units.
-At the points above, the old wValue containing ICN and OCN is
-converted to the corresponding MCN, and it's used as the proper
-wValue.
+Validate the fixed physical channel centrally before accepting the channel
+configuration.
 
-Reported-by: Zipdox <zipdox@zipdox.net>
-Closes: https://lore.kernel.org/d46fcac6-bd7e-4fc4-95e1-4e8d39f92ad3@zipdox.net
-Fixes: 23caaf19b11e ("ALSA: usb-mixer: Add support for Audio Class v2.0")
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
-Link: https://patch.msgid.link/20260930155356.348608-3-tiwai@suse.de
-[ sashal: Context line adjusted in the struct header because get_cur_broken is missing here, and the return statement context in get_ctl_value_v1() differs; the added code is otherwise identical. ]
+Fixes: f000df8c5a0e ("dmaengine: ste_dma40: support fixed physical channel allocation")
+Reported-by: sashiko-bot@kernel.org
+Closes: https://lore.kernel.org/dmaengine/20260819225008.5F9651F000E9@smtp.kernel.org/
+Assisted-by: LLM
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Signed-off-by: Linus Walleij <linusw@kernel.org>
+Link: https://patch.msgid.link/20260927-dma40-fixes-v7-23-89f595e8851d@kernel.org
+Signed-off-by: Vinod Koul <vkoul@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/usb/mixer.c | 23 +++++++++++++++++++++++
- sound/usb/mixer.h |  2 ++
- 2 files changed, 25 insertions(+)
+ drivers/dma/ste_dma40.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/sound/usb/mixer.c b/sound/usb/mixer.c
-index 9b61c8b45a842..85d4a31e2ed84 100644
---- a/sound/usb/mixer.c
-+++ b/sound/usb/mixer.c
-@@ -340,6 +340,17 @@ static int get_ctl_value_v1(struct usb_mixer_elem_info *cval, int request,
- 	return err;
- }
- 
-+/* convert the given UAC1 wValue (ICN|OCN) to UAC2 MCN */
-+static unsigned char to_mcn(const struct usb_mixer_elem_info *cval,
-+			    unsigned int validx)
-+{
-+	unsigned char m = (validx >> 8) & 0xff; /* 1-based input channel */
-+	unsigned char v = validx & 0xff; /* 1-based output channel */
-+
-+	/* num_inputs * num_outputs is guaranteed to be < 256 */
-+	return (m - 1) * cval->num_outputs + (v - 1);
-+}
-+
- static int get_ctl_value_v2(struct usb_mixer_elem_info *cval, int request,
- 			    int validx, int *value_ret)
- {
-@@ -352,6 +363,10 @@ static int get_ctl_value_v2(struct usb_mixer_elem_info *cval, int request,
- 
- 	val_size = uac2_ctl_value_size(cval->val_type);
- 
-+	/* correct wValue for UAC2 mixer control with MCN */
-+	if (cval->v2_mixer)
-+		validx = (UAC2_MU_MIXER << 8) | to_mcn(cval, validx);
-+
- 	if (request == UAC_GET_CUR) {
- 		bRequest = UAC2_CS_CUR;
- 		size = val_size;
-@@ -476,6 +491,10 @@ int snd_usb_mixer_set_ctl_value(struct usb_mixer_elem_info *cval,
- 		}
- 
- 		request = UAC2_CS_CUR;
-+
-+		/* correct wValue for UAC2 mixer control with MCN */
-+		if (cval->v2_mixer)
-+			validx = (UAC2_MU_MIXER << 8) | to_mcn(cval, validx);
+diff --git a/drivers/dma/ste_dma40.c b/drivers/dma/ste_dma40.c
+index 321e277cdf621..14d36b9dca5c5 100644
+--- a/drivers/dma/ste_dma40.c
++++ b/drivers/dma/ste_dma40.c
+@@ -1878,6 +1878,14 @@ static int d40_validate_conf(struct d40_chan *d40c,
+ 		res = -EINVAL;
  	}
  
- 	value_set = convert_bytes_value(cval, value_set);
-@@ -2205,6 +2224,10 @@ static void build_mixer_unit_ctl(struct mixer_build *state,
- 
- 	snd_usb_mixer_elem_init_std(&cval->head, state->mixer, unitid);
- 	cval->control = in_ch + 1; /* based on 1 */
-+	if (state->mixer->protocol == UAC_VERSION_2 ||
-+	    state->mixer->protocol == UAC_VERSION_3)
-+		cval->v2_mixer = true;
-+	cval->num_outputs = num_outs;
- 	cval->val_type = USB_MIXER_S16;
- 	for (i = 0; i < num_outs; i++) {
- 		__u8 *c = uac_mixer_unit_bmControls(desc, state->mixer->protocol);
-diff --git a/sound/usb/mixer.h b/sound/usb/mixer.h
-index 36cb4f7daee58..d9e8a0453d676 100644
---- a/sound/usb/mixer.h
-+++ b/sound/usb/mixer.h
-@@ -94,6 +94,8 @@ struct usb_mixer_elem_info {
- 	int cache_val[MAX_CHANNELS];
- 	u8 initialized;
- 	u8 min_mute;
-+	u8 num_outputs;
-+	bool v2_mixer;
- 	void *private_data;
- };
- 
++	if (conf->use_fixed_channel &&
++	    (conf->phy_channel < 0 ||
++	     conf->phy_channel >= d40c->base->num_phy_chans)) {
++		chan_err(d40c, "Invalid physical channel (%d)\n",
++			 conf->phy_channel);
++		res = -EINVAL;
++	}
++
+ 	if (conf->dir == DMA_DEV_TO_DEV) {
+ 		/*
+ 		 * DMAC HW supports it. Will be added to this driver,
 -- 
 2.53.0
 
