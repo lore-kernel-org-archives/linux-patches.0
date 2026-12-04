@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386524;
-	b=nxp7ft7fvMQa6yihnJ3vGzP3DAIgaPqdzHk5YdeKl/sFqWq6Jyo4qcU3L7+XTC9aOJ3D
-	 LmiXbvOMBy9faDnxN1nQKPLrYYrYDEBQhHVJykFUizskEw45oGoVZUV7jD7XKCw7nuRy5
-	 jKP4THLLMQrCL/B1gzZzusiBmECasnG8T5+wuObl2Ktcuu3V2KfGyQTH2kLM8oiWq+agm
-	 2CBt0YPMPlIV2yi+6zYLVTsXTcj9kcs2xi8s4LzBDZynLMfcLr2aSo/3wcHFvuv50io25
-	 pR4kuugLF5w2oLYZsPUcHC1YcV2baH+0bgLV5p6CCx1B790aF44Z1tEkBw4lQGjGBYQ==
+	t=1796386526;
+	b=Tm6YYD+BWX4ZFv+IP4obpKxsYMkLXATQ3EWzTbmHktugj27jfq2UYijA//gJ8EU4poTf
+	 pT8kIylR5nBybe88k9uWNyr/j/ZkH8wV/F5VDxPGA3KvBk3mN/d7R+9F7/N0JfntrPqpT
+	 5r7hirAZc6KEKDWRQz4Y1B0DmRcpgjUJnT40IHp5djD76xrJDFSaJWZZd18crUwlz+NIF
+	 8S4K+oOo4fP62W3iGGzD/FBCHmZFW2uNaI4+MvOgn7geY6d6JhcH2TNIG65BAi8as7riF
+	 FuzS3u/IVygCnl9j5z3SdXCQOfBUo46QsjlQvTOtfFzF4bSGOO29yi/vT7F+nZoFRQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386524;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386526;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=og34mNUWxVhGt2AgvUBZDTh9MBmgA8VsCmyrY8l6wTg=;
-	b=BFLUxoIOEfBzATKPp/PeF93XAZ3fRPJZtHcWi2aU1X5C6xS+GMFa3BCMadS0aYvfUgFC
-	 X0XGeEJDu1oFXuGUErlAvZ6yP4ga52UK5J88dB9GUVSGQvs/yfIBz9hd6oLs+6A872gr2
-	 wxY13N5LdzP7wmlIZ0eNfNIc3hjX+3kqD++kVF4aK+0v5xmtxoc14SAh4yBHkFXE5zPaN
-	 To7HxN3pIqCD4RK8Y7KbpGk5nmMnzFQ5ig7oau3WXmTJn/dN9H+6OdAwKw3Di5zgTXDzF
-	 r8dBCUFaqr7MopazYTq3zLtxSYaglDx9LrsKVlUGySHZodmL6abxYI36faAwA4pbPxw==
+	bh=nkJvFxGGpRoexZw5GovRR/5/yUjK0o9Gn+2cjXG0d44=;
+	b=kMXC17aw/IdTQ1r/koPTBqI8PynP86gYwcr/+mOrkCP8EvXCw0FPUap02NdCv411MO9P
+	 /lRMWvO0tJjpyoFU5ruOVsAb3rlDZDjz9TKXjAyM4WBAPcs/o0oMd+KKRNZLu99+vrA9U
+	 XAbEnzMW+NxAxlE55ipfDfPVPeQJ81glTqXlAc3WiH1EYx59QQqo0Y2jdaHCIjEGYlLKv
+	 yGiSi9Qlskq1OZaY7lWAy/x1NZEr0QF1n0GknRMne5PqJXyiTcG6T9JXRT4IMRMVJBBTD
+	 7rVx6uINLM6Q7WkkCZAbqe4MIqlBPFsda2CQFm/2rGQcx6xOLSnvVnnukEmS3Z8ws3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="HS/rz3KR";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kmw9r9Tz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48C83606A332;
-	Fri,  4 Dec 2026 12:15:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F03F606A333;
+	Fri,  4 Dec 2026 12:15:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HS/rz3KR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF4ED1F00897;
-	Fri,  4 Dec 2026 12:15:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kmw9r9Tz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07EA41F00934;
+	Fri,  4 Dec 2026 12:15:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386524;
-	bh=og34mNUWxVhGt2AgvUBZDTh9MBmgA8VsCmyrY8l6wTg=;
+	s=korg; t=1796386526;
+	bh=nkJvFxGGpRoexZw5GovRR/5/yUjK0o9Gn+2cjXG0d44=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HS/rz3KRQHYmwwS+AMayD5Zzqa7Au5rWs5TYk98M8iaQEHWO475102bhbNRa6siyS
-	 TMBGhFPWyRn2mLIADJfGLduYg9V7cvTBKDLntD9Xr+zOHRxSSK1chWcXuf1LeXy9Cd
-	 l+tYSkTp/aPA/cQSokxe6ke+1HxvK0NsroRmgKOo=
+	b=kmw9r9TzRWHaEqj34iA6CH5d9M3r8pDQ0dIzgqEIyX/hUOo/s0iNAcNKgYsl8moW3
+	 aAPtgsUO3hPobK/+BHPjQNwraKtGTIlAsVYM43sIX1qdS3mK5LB44VHUmBi5jtBrTa
+	 XeJTdXICAgOOEXzHNb75PQuuuPMYOysCpcbKCGWs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sechang Lim <rhkrqnwk98@gmail.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0982/1167] bpf, sockmap: Clear the redirect target after the stream parser runs
-Date: Fri,  4 Dec 2026 19:06:49 +0900
-Message-ID: <20261204100727.779124407@linuxfoundation.org>
+	Zack Rusin <zack.rusin@broadcom.com>,
+	Maaz Mombasawala <maaz.mombasawala@broadcom.com>
+Subject: [PATCH 6.6 1000/1167] drm/vmwgfx: bound MKSSTAT lengths before rounding to pages
+Date: Fri,  4 Dec 2026 19:07:07 +0900
+Message-ID: <20261204100728.257632863@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,53 +67,72 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Sechang Lim <rhkrqnwk98@gmail.com>
+From: Zack Rusin <zack.rusin@broadcom.com>
 
-[ Upstream commit 14f6b10422d640695803c621687f790f6f3d2401 ]
+commit 9725b0454e65f15ae76788f2004a7ba8b493362a upstream.
 
-A stream parser can call bpf_sk_redirect_{map,hash}(), which store the
-target socket in skb->_sk_redir. sk_psock_strp_parse() never clears it,
-and it shares storage with skb->_skb_refdst, so skb_dst_drop() later
-passes the socket to dst_release():
+vmw_mksstat_add_ioctl rounds the user-supplied 64bit lengths to page
+counts before comparing them with the descriptors page arrays. PFN_UP
+can wrap for lengths near U64_MAX. On 32bit kernels, storing a large page
+count in size_t can also truncate it to a value that passes the checks.
 
-  KASAN: null-ptr-deref in range [0x0000000000000128-0x000000000000012f]
-  RIP: 0010:percpu_counter_add_batch+0x24/0x220
-  Call Trace:
-   dst_release.part.0+0xc9/0x180
-   skb_release_head_state+0x1cc/0x2f0
-   sk_skb_reason_drop+0xbc/0x420
-   strp_done+0xcf/0x150
-   sk_psock_destroy+0x85e/0xb10
+A render-node client can therefore register a descriptor with lengths
+that exceed its pinned page arrays, including nonzero lengths with no
+backing pages.
 
-Drop the dst before the parser runs, as the verdict paths do, and clear
-the redirect after it. The parser's redirect was never used.
+Compare each byte length with its page array's capacity before rounding
+or narrowing it. Compute those capacities in 64 bits and calculate the
+page counts only after all three lengths have passed validation.
 
-Fixes: e3526bb92a20 ("skmsg: Move sk_redir from TCP_SKB_CB to skb")
-Signed-off-by: Sechang Lim <rhkrqnwk98@gmail.com>
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-Link: https://patch.msgid.link/20261126101950.1682160-1-rhkrqnwk98@gmail.com
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Sashiko reported this while reviewing the i386 hypercall changes.
+
+Fixes: 7a7a933edd6c ("drm/vmwgfx: Introduce VMware mks-guest-stats")
+Cc: stable@vger.kernel.org
+Closes: https://sashiko.dev/#/patchset/4ab10678a8f50053934b62b56af81f881c1d3798.1788414669.git.zack.rusin%40broadcom.com
+Signed-off-by: Zack Rusin <zack.rusin@broadcom.com>
+Reviewed-by: Maaz Mombasawala <maaz.mombasawala@broadcom.com>
+Link: https://patch.msgid.link/20261029215738.3010276-2-zack.rusin@broadcom.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/core/skmsg.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/gpu/drm/vmwgfx/vmwgfx_msg.c |   19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
 
-diff --git a/net/core/skmsg.c b/net/core/skmsg.c
-index 3791405b49acb..68e6ae176174c 100644
---- a/net/core/skmsg.c
-+++ b/net/core/skmsg.c
-@@ -1155,7 +1155,9 @@ static int sk_psock_strp_parse(struct strparser *strp, struct sk_buff *skb)
- 	prog = READ_ONCE(psock->progs.stream_parser);
- 	if (likely(prog)) {
- 		skb->sk = psock->sk;
-+		skb_dst_drop(skb);
- 		ret = bpf_prog_run_pin_on_cpu(prog, skb);
-+		skb_bpf_redirect_clear(skb);
- 		skb->sk = NULL;
- 	}
- 	rcu_read_unlock();
--- 
-2.53.0
-
+--- a/drivers/gpu/drm/vmwgfx/vmwgfx_msg.c
++++ b/drivers/gpu/drm/vmwgfx/vmwgfx_msg.c
+@@ -990,9 +990,12 @@ int vmw_mksstat_add_ioctl(struct drm_dev
+ 
+ 	struct vmw_private *const dev_priv = vmw_priv(dev);
+ 
+-	const size_t num_pages_stat = PFN_UP(arg->stat_len);
+-	const size_t num_pages_info = PFN_UP(arg->info_len);
+-	const size_t num_pages_strs = PFN_UP(arg->strs_len);
++	const u64 max_stat_len = (u64)MKS_GUEST_STAT_INSTANCE_MAX_STAT_PPNS * PAGE_SIZE;
++	const u64 max_info_len = (u64)MKS_GUEST_STAT_INSTANCE_MAX_INFO_PPNS * PAGE_SIZE;
++	const u64 max_strs_len = (u64)MKS_GUEST_STAT_INSTANCE_MAX_STRS_PPNS * PAGE_SIZE;
++	size_t num_pages_stat;
++	size_t num_pages_info;
++	size_t num_pages_strs;
+ 	long desc_len;
+ 	long nr_pinned_stat;
+ 	long nr_pinned_info;
+@@ -1016,11 +1019,15 @@ int vmw_mksstat_add_ioctl(struct drm_dev
+ 	if (!arg->description)
+ 		return -EINVAL;
+ 
+-	if (num_pages_stat > ARRAY_SIZE(pdesc->statPPNs) ||
+-		num_pages_info > ARRAY_SIZE(pdesc->infoPPNs) ||
+-		num_pages_strs > ARRAY_SIZE(pdesc->strsPPNs))
++	if (arg->stat_len > max_stat_len ||
++	    arg->info_len > max_info_len ||
++	    arg->strs_len > max_strs_len)
+ 		return -EINVAL;
+ 
++	num_pages_stat = PFN_UP(arg->stat_len);
++	num_pages_info = PFN_UP(arg->info_len);
++	num_pages_strs = PFN_UP(arg->strs_len);
++
+ 	/* Find an available slot in the mksGuestStats user array and reserve it */
+ 	for (slot = 0; slot < ARRAY_SIZE(dev_priv->mksstat_user_pids); ++slot)
+ 		if (!atomic_cmpxchg(&dev_priv->mksstat_user_pids[slot], 0, MKSSTAT_PID_RESERVED))
 
 
