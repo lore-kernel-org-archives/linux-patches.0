@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382887;
-	b=1+UXuNAdKsOlwFfcisAQLEje/L3EynmCysC7pHRCqxt+pWwEmsnP1BY8PGIcKvbZEwfs
-	 YZtFyPcaXZ16/0j0oj7XswSh3OgqMHWlel2bEstJXk+ueXSNxYDimBDqgL7hE4+AUGpdz
-	 2NJPu+hSy3YlbsBCa+WXfajwoWg07g9vELEMSHX8gVy8769y68pXHU3fWTbNzsX2MEnFt
-	 ZXc7b6w89v6qbOUfmqb1XUf4b0nfgdnIovNUXi4o4+cvuA3hYB2IPv8Rs6MH2UgxNCMaa
-	 OMo4tsdDzqnFGUXMAc2Ng4Y+tzURz3kx6Nq/AzubGi14WI9vr6JawJ6XdkOR1+vxpdg==
+	t=1796382889;
+	b=Z0K9kQ86bRitikGPmcexKlE31VrpTctuknCa2N5V+9jrxz2YrggB0ZTayYowu4tF1IFN
+	 uhMiUQ7JtD238GrC6XqyCj0lEp9+waf/yOuWIPmZcxZqoGbN8IIKRmoOalHeVb/LA9Z4B
+	 /XvUkEZUPItLyzoOSmrkVxFL6ThUOXd0kkO8gceglXhMrJ3q9RoUfa/Eatc2+u60Bp61u
+	 jzn289nXNDKNsRHOs0ZCUCRKYoeE8QF9+yJEXemtwFPlyf5Q1iOmX29//QkAw3dXTAtO5
+	 lzZZCrPqY4g2IJRnrfXHHYM/DmaujpaswSYFJJODSinZrZ7LK78Jx+eKVdvJHxcGLlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382887;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382889;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=gBJJc7iGI5V/y0eMhqgTJwDNRyFlV/yCHWe++1/l1kI=;
-	b=suG6B3SeF+e6ADJA9uYWEG1YzgZyENj/oZ3K5BkOVTSeR71I+C0PxX5I19EM01dcQYsA
-	 pQn2dedskh6ZEXt44DmIDWhtmEFk9o22+xJrHFxtT80WztX+pOgDgQEaktse219rTrjfx
-	 M34gukqNcCArQTsT4WgOmSKIrR0TmEkzhEkkaBBm9qIelEGP0cUImMIyI91SI/rd+4Fwe
-	 1vUNdW+zOef1/kIF4xjWfK+usssPcEuABKkZ0jAlu7LFS2UPM47NlmwMUFD2Kz84mzXOr
-	 TFZfnDxTjhwVPQWQZbs9hu49ipvIEzD2vzELuDQVBGceg1UdlEFFUsjbWW+blVI6cmg==
+	bh=m2Sq96pzX15XlR+MffNRMudrzZFRlPiTG+b3Ypc5Awc=;
+	b=Pw0/jvYcDE4lc/5mWu5NyyLEyhTgWx8tvvs9beuUv3tAUBjiZjk43UMWpPPQ492GScuy
+	 jsrQ1npWMLPRhcFebXTpfazqpxLZg1LPKdpO0ek6ltrTNzO0VE657BqQMdai9cLTZQ7kw
+	 PF8I2UO+E9oHdNgB4gsXHaeCM6ZG+wNe2ermhPn8i1Eyutlj5AAAE3cCezfAYbEXrzuFx
+	 r3E5aLUuy5jb2ovEvvV9p2CoBM3DJl629f2ZJtpZes9gyldmHul6bGtoY8pHvGnPqW5Cq
+	 R1mf5ahYBn58UJoihQGgqh9pkXrEf4bwUBmCpk7Vab2LiF8PVhQAdUo7XsapU4WeCgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tRAaM2IM;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rgQtfYZw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B7A3606A330;
-	Fri,  4 Dec 2026 11:14:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBA08606A32D;
+	Fri,  4 Dec 2026 11:14:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tRAaM2IM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01E0A1F00936;
-	Fri,  4 Dec 2026 11:14:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rgQtfYZw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 453001F000C2;
+	Fri,  4 Dec 2026 11:14:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382887;
-	bh=gBJJc7iGI5V/y0eMhqgTJwDNRyFlV/yCHWe++1/l1kI=;
+	s=korg; t=1796382889;
+	bh=m2Sq96pzX15XlR+MffNRMudrzZFRlPiTG+b3Ypc5Awc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=tRAaM2IMMaVW5lJdpe9UC/GV6IpEhO7Q+EKPGTJ0Jn+Y1zoPUmOHrrAhyS6Cgtbyi
-	 ZyEkZBP/4UGZssMHEGx85WkpCUs93WeR5Q+DG5UvysU7POPU7JOvX/v9CfAFeX8/19
-	 6In1I2/f135Og/cSadZ4ovkSoGAKIHU90WT01v1A=
+	b=rgQtfYZwkez2igyTBw2rBuBZ1xhkWxUXvbb/W5He7Ga1hopfS8/A4qr8S1u5kIvR8
+	 yvZKUYvpKib2J9r+3w1T+ysDDoTytAnkVdm4zLl1HnJD1pA/hVwfIxoquyABs36N7U
+	 Qr8n5CtpwHXlVU8epe2WYYGBnoY9RElDw/jXuRL4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Carlos Bilbao <carlos.bilbao@kernel.org>,
-	Dmitry Bogdanov <d.bogdanov@yadro.com>,
-	"Martin K. Petersen" <martin.petersen@oracle.com>,
+	Ray Wu <ray.wu@amd.com>,
+	Hugo Sales <hugo@hsal.es>,
+	Wayne Lin <Wayne.Lin@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 638/703] scsi: target: iscsi: reject invalid size Extended CDB AHS
-Date: Fri,  4 Dec 2026 19:08:57 +0900
-Message-ID: <20261204100644.757862085@linuxfoundation.org>
+Subject: [PATCH 6.18 639/703] drm/amd/display: Add the AUX backlight minimum once on the custom curve
+Date: Fri,  4 Dec 2026 19:08:58 +0900
+Message-ID: <20261204100644.783060892@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -69,80 +70,64 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Carlos Bilbao <carlos.bilbao@kernel.org>
+From: Hugo Sales <hugo@hsal.es>
 
-[ Upstream commit 2f3835771dff512750205aa5f5f61aec0f2b8cb7 ]
+commit 988ab04d773ac089588ce17742f491e9ee8b1793 upstream.
 
-If ecdb_ahdr->ahslength is zero, two bugs follow:
+On an AUX backlight, convert_brightness_from_user() maps the user level
+through the ATIF custom brightness curve with
+convert_custom_brightness(), which rescales the result to
+user_min..user_max. convert_brightness_from_user() then rescales it
+again, from 0..user_max to user_min..user_max, so the minimum goes in
+twice. On the 1..512 nits AUX fallback range, a request for 0 gives
+1998 millinits instead of 1000
 
-  kmalloc(be16_to_cpu(ecdb_ahdr->ahslength) + 15, ...)
+Rescale the curve's output to 0..user_max and leave the offset to the
+caller
 
-allocates 15 bytes, but the immediately following memcpy writes
-ISCSI_CDB_SIZE (16) bytes into it, a one-byte heap overflow. Also:
-
-  memcpy(cdb + ISCSI_CDB_SIZE, ecdb_ahdr->ecdb,
-           be16_to_cpu(ecdb_ahdr->ahslength) - 1);
-
-(u16)0 - 1 promotes to (int)-1 which converts to SIZE_MAX as size_t,
-causing a massive out-of-bounds write.
-
-Reject ahslength == 0 with ISCSI_REASON_PROTOCOL_ERROR before the kmalloc.
-Also reject ahslength values that exceed the actual AHS buffer advertised.
-
-Fixes: 8f1f7d297bce ("scsi: target: iscsi: Add support for extended CDB AHS")
-Signed-off-by: Carlos Bilbao <carlos.bilbao@kernel.org>
-Reviewed-by: Dmitry Bogdanov <d.bogdanov@yadro.com>
-Link: https://patch.msgid.link/20260415040728.187680-1-carlos.bilbao@kernel.org
-Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Fixes: 8dbd72cb7900 ("drm/amd/display: Export full brightness range to userspace")
+Reviewed-by: Ray Wu <ray.wu@amd.com>
+Signed-off-by: Hugo Sales <hugo@hsal.es>
+Signed-off-by: Wayne Lin <Wayne.Lin@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit 5f95ef2cfd208ca7efe446abfc9e3144dc5ce4fa)
+Cc: stable@vger.kernel.org
+[ In 6.18 the code is in amdgpu_dm.c and there are no KUnit tests, so
+  drop the test hunks ]
+Signed-off-by: Hugo Sales <hugo@hsal.es>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/target/iscsi/iscsi_target.c | 22 ++++++++++++++++++----
- 1 file changed, 18 insertions(+), 4 deletions(-)
+ drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/target/iscsi/iscsi_target.c b/drivers/target/iscsi/iscsi_target.c
-index ce90f3d6194c2..5f8efbef3b765 100644
---- a/drivers/target/iscsi/iscsi_target.c
-+++ b/drivers/target/iscsi/iscsi_target.c
-@@ -995,6 +995,7 @@ int iscsit_setup_scsi_cmd(struct iscsit_conn *conn, struct iscsit_cmd *cmd,
- 	int data_direction, payload_length;
- 	struct iscsi_ecdb_ahdr *ecdb_ahdr;
- 	struct iscsi_scsi_req *hdr;
-+	u16 ahslength, cdb_length;
- 	int iscsi_task_attr;
- 	unsigned char *cdb;
- 	int sam_task_attr;
-@@ -1108,14 +1109,27 @@ int iscsit_setup_scsi_cmd(struct iscsit_conn *conn, struct iscsit_cmd *cmd,
- 				ISCSI_REASON_CMD_NOT_SUPPORTED, buf);
- 		}
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
+index d3ec5c11abb18..8124d554431f6 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
+@@ -4981,10 +4981,10 @@ static inline u32 scale_input_to_fw(int max, u64 input)
+ 	return DIV_ROUND_CLOSEST_ULL(input * AMDGPU_MAX_BL_LEVEL, max);
+ }
  
--		cdb = kmalloc(be16_to_cpu(ecdb_ahdr->ahslength) + 15,
--			      GFP_KERNEL);
-+		ahslength = be16_to_cpu(ecdb_ahdr->ahslength);
-+		if (!ahslength) {
-+			pr_err("Extended CDB AHS with zero length, protocol error.\n");
-+			return iscsit_add_reject_cmd(cmd,
-+				ISCSI_REASON_PROTOCOL_ERROR, buf);
-+		}
-+		if (ahslength > (hdr->hlength * 4) - 3) {
-+			pr_err("Extended CDB AHS length %u exceeds available PDU buffer.\n",
-+			       ahslength);
-+			return iscsit_add_reject_cmd(cmd,
-+				ISCSI_REASON_PROTOCOL_ERROR, buf);
-+		}
-+
-+		cdb_length = ahslength - 1 + ISCSI_CDB_SIZE;
-+
-+		cdb = kmalloc(cdb_length, GFP_KERNEL);
- 		if (cdb == NULL)
- 			return iscsit_add_reject_cmd(cmd,
- 				ISCSI_REASON_BOOKMARK_NO_RESOURCES, buf);
- 		memcpy(cdb, hdr->cdb, ISCSI_CDB_SIZE);
--		memcpy(cdb + ISCSI_CDB_SIZE, ecdb_ahdr->ecdb,
--		       be16_to_cpu(ecdb_ahdr->ahslength) - 1);
-+		memcpy(cdb + ISCSI_CDB_SIZE, ecdb_ahdr->ecdb, cdb_length - ISCSI_CDB_SIZE);
- 	}
+-/* Rescale from [0..AMDGPU_MAX_BL_LEVEL] to [min..max] */
+-static inline u32 scale_fw_to_input(int min, int max, u64 input)
++/* Rescale from [0..AMDGPU_MAX_BL_LEVEL] to [0..max] */
++static inline u32 scale_fw_to_input(int max, u64 input)
+ {
+-	return min + DIV_ROUND_CLOSEST_ULL(input * (max - min), AMDGPU_MAX_BL_LEVEL);
++	return DIV_ROUND_CLOSEST_ULL(input * max, AMDGPU_MAX_BL_LEVEL);
+ }
  
- 	data_direction = (hdr->flags & ISCSI_FLAG_CMD_WRITE) ? DMA_TO_DEVICE :
+ static void convert_custom_brightness(const struct amdgpu_dm_backlight_caps *caps,
+@@ -5047,8 +5047,7 @@ static void convert_custom_brightness(const struct amdgpu_dm_backlight_caps *cap
+ 						    (brightness - lower_signal),
+ 						    upper_signal - lower_signal);
+ scale:
+-	*user_brightness = scale_fw_to_input(min, max,
+-					     DIV_ROUND_CLOSEST(lum * brightness, 101));
++	*user_brightness = scale_fw_to_input(max, DIV_ROUND_CLOSEST(lum * brightness, 101));
+ }
+ 
+ static u32 convert_brightness_from_user(const struct amdgpu_dm_backlight_caps *caps,
 -- 
 2.53.0
 
