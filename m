@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384161;
-	b=zezlXMkTxarotH79A0w6lYw4cJNqHNE4aovyknJyvkYcof5++epo5x6QJPOReaxwepld
-	 t4BH6EW5KECaNoEmuI7ZlsU6kc+1jzTnJyj60nx7CN9WJXFAyt8A5yHOcvEt8dsCVciZE
-	 e5XLZrh4I7KWDe0vCYFADzLvP2DCW6pZvc8wQZgg73KKJpLi5fOR8mtFzM1Jkz7zYMkUe
-	 3yrnespDFwg2o60WDROTW8DKUB+DJ/OAw4DqaWcohVTvfgKX9MZUcfn6u4XICDGMhGVf5
-	 /0CSo0morzJaZ91iaJD1ux9A1IOVuaeQt8aEsR0qalTF4sY3j17gNHzZ5lQ2zQNhWNw==
+	t=1796384163;
+	b=fqO6JUIq9RVRvcK5Ha8ywEpjv4KLXJxYXgNauyX4SRTJuXvwRH187LnDiiK4KiNTCJ0w
+	 zeo0FQGRjuCyJ0LHCQiO5oN8w27GpigyMGFrT9oiPVuv7/1Tr3fAiUysGHB7WxQxZIRvv
+	 byJyanM/22yPNgU8ETvTQCqidVusm+ysIU+MjrLJqPO1bYzauDRafOK1tvdHmeXUP/7L9
+	 vAO9loZt0OUJ24158WlAesuWUIbiFmMOU3aXAnLlmfM5Ioqn7NW9uLETi7r8bxUkKKujn
+	 SwNM4Q9zb9baSAeFLtFIhoB/AeF3JcXpDKiKY5PfwNSA8JILAa75jMoD2B5SKk56gJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384161;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384163;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ptG2aXKQU4g0fmXV4UCJcMoDCKOYvOs7DbyJnZkJEt4=;
-	b=0DOP+woVwUs4IRSSIScGeksivVwJqbPPe0qbnu9gklxCqQ7d+EWEWotbulmUpuNBeIuf
-	 jAS8aV3haDt5WrHaot7RT9CjGRIXwX/GfSlkJbcRdOanXPyj91AmEenibnqxO5PxXvSp1
-	 sjp4HsXeIzpYQZGelWW9MsOTzZgUv2I/78aQMCr4OhXSd9j2Mq5WdmQQ7xCT4zeCQobas
-	 1qmIM5aEY67xibAj6myfsGe1gOxUeNxJBEwchl0EE5e2atgBL3SSsDGqnngoZz52/7nSo
-	 jx3/VD2k5cT3pHqiiZDh8yVTkXt1GlO2TNgJLwmTilEhQ42GuyudOaF+I0YlbGn3cEQ==
+	bh=AMOZJtXW5X+l6WQMlHvDvz+74XjoKsRntF7BXQS2lq8=;
+	b=15ASvTZDu/+Og9vihvlWntFwSKvHNcStLShd+LnYciyb/kuDMJZ9r+8XKfWaZf4ezDGv
+	 EsSX8U5c1oSQGWPrRjKtDlQf0X1EQ4619xMYTQkFdG7IU/qV6TPDlhjZz7LXnZVYXkHeN
+	 WtYPz2ZVDQ0xx37Ty5kNNOtQYRevHvc9J19vkHsx/nZqqak4R8GOUGX3DaTyVErm9j2yx
+	 5YGCmyNs0S2uwEhLN39x+tISoKRDpmSvXKzfDuoYd04zdL4OQIi6ndo39TapNjMjiR+Ml
+	 bkXgbV5dvb4tyRzHe/LZrOQPIpqpCm67d5mAI8TbJgPc3d7KDDFDmMMUB82wa/Kv6Uw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mc9G7OgN;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DSSYIpVO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 848D0606A338;
-	Fri,  4 Dec 2026 11:36:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7898B606A32C;
+	Fri,  4 Dec 2026 11:36:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mc9G7OgN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9AA301F000CE;
-	Fri,  4 Dec 2026 11:36:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DSSYIpVO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA6F41F000CE;
+	Fri,  4 Dec 2026 11:36:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384160;
-	bh=ptG2aXKQU4g0fmXV4UCJcMoDCKOYvOs7DbyJnZkJEt4=;
+	s=korg; t=1796384163;
+	bh=AMOZJtXW5X+l6WQMlHvDvz+74XjoKsRntF7BXQS2lq8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mc9G7OgNHAAYlqdoC8SUxHyCXrlIky59HigCIlDIw6z0+vxWnOJKuX4OQVtdXrVnz
-	 Y02daQ4okV7xgsVODtxk8Dcbp5V7OuAECJ+KuAImshT9A4QR5lz9GPcKowwt92ZUWQ
-	 1fperGn2fweg21N1VXX4E5eqhZ84a0DpOH0iuRTQ=
+	b=DSSYIpVODXxVHMrXhpgiA0Q6Ti1Vlt880UADott3BpFVlTnYhYYkROJ3ShJQg8uf9
+	 7bIsOe7OD4yq+5KgkPfpIsdZc9nCnwPaOLPrhbxl8ZRVa9kP6oab/f0knXcvx0EZMU
+	 eeZQD4W/VRpkdoHtrpw+6DMIrLPi0GWANmydHFng=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jason Zhang <jdz@google.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Paolo Abeni <pabeni@redhat.com>,
+	Peter Ujfalusi <peter.ujfalusi@linux.intel.com>,
+	Bard Liao <yung-chuan.liao@linux.intel.com>,
+	Kai Vehmanen <kai.vehmanen@linux.intel.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 522/555] ipv6: Flush exception route while replacing nexthop.
-Date: Fri,  4 Dec 2026 19:09:25 +0900
-Message-ID: <20261204100628.633528969@linuxfoundation.org>
+Subject: [PATCH 6.12 523/555] ASoC: SOF: Intel: lnl: Enable offload for UAOL link
+Date: Fri,  4 Dec 2026 19:09:26 +0900
+Message-ID: <20261204100628.662906272@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -70,113 +70,96 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kuniyuki Iwashima <kuniyu@google.com>
+From: Peter Ujfalusi <peter.ujfalusi@linux.intel.com>
 
-[ Upstream commit 9401b428b5d4dfe1fd5752973fd02b4e9cd05536 ]
+commit fdfbd9ff86a145f09978ab49305ed7acfad66a1d upstream.
 
-The following creates a cyclic reference between IPv6 route
-and nexthop:
+The handling of UAOL (USB Audio Offload Link) is similar to SSP and DMIC,
+it is handled by the DSP firmware.
+Set the offload enable for it similar to SSP and DMIC.
 
-  1. create a nexthop A
-  2. create a nexthop group w/ A
-  3. create an IPv6 route with the nexthop group
-  4. create an exception route w/ A
-  5. replace A with a new nexthop B in the nexthop group
-  6. remove the IPv6 route
-  7. replace B with A in the nexthop group
-  8. remove the nexthop group
-
-Then, removing a device tied to the route gets stuck and
-triggers the splat below. [0]
-
-At 5., fib6_nh_release_dsts() is called, but it does not
-flush exception routes, so the nexthop A continues to grab
-the IPv6 route reference.
-
-  nh_A->rt6i_exception_bucket[] -> rt6_ex->rt6i->from
-
-At 6., fib6_purge_rt() calls rt6_flush_exceptions(), but it
-only purges exceptions tied to nexthop B.  Also, the route is
-unlinked from the nexthop group by list_del_init(&rt->nh_list).
-
-  -> f6i->nh -> nhg->nh_entries[]
-
-At 8., __remove_nexthop_fib() cannot find the IPv6 route, and
-remove_nexthop_group() calls list_del_init(&nhge->nh_list) to
-unlink the group from the nexthop A's nhe->grp_list.
-
-  nhg->nh_entries[] -> nh_A -> ... -> f6i
-
-Here, the nexthop A is reachable from net->nexthop.devhash[],
-but remove_nexthop_from_groups() cannot find the nexthop group,
-leaking the whole chain.
-
-Let's call fib6_nh_flush_exceptions() in fib6_nh_release_dsts().
-
-[0]:
-unregister_netdevice: waiting for gre6 to become free. Usage count = 4
-ref_tracker: netdev@000000009652f190 has 1/3 users at
-     dst_alloc+0x14b/0x490
-     ip6_rt_cache_alloc+0x27b/0x670
-     __ip6_rt_update_pmtu+0x572/0x850
-     ip6_tnl_xmit+0x8c5/0x1b70
-     __gre6_xmit+0x7af/0xaa0
-     ip6gre_tunnel_xmit+0x685/0xdc0
-     dev_hard_start_xmit+0x204/0x5a0
-     __dev_queue_xmit+0xe8a/0x2550
-     ip6_finish_output+0x232/0x570
-     ip6_output+0x226/0x3b0
-     ip6_send_skb+0x133/0x250
-     rawv6_push_pending_frames+0x503/0x6f0
-     rawv6_sendmsg+0xdf0/0x1310
-     sock_sendmsg_nosec+0xde/0x130
-     __sys_sendto+0x27f/0x320
-     __x64_sys_sendto+0xd9/0xf0
-
-Fixes: 7bf4796dd099 ("nexthops: add support for replace")
-Reported-by: Jason Zhang <jdz@google.com>
-Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
-Link: https://patch.msgid.link/20261101064418.2055158-2-kuniyu@google.com
-Reviewed-by: Ido Schimmel <idosch@nvidia.com>
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Cc: <stable@vger.kernel.org> # 6.12.x
+Signed-off-by: Peter Ujfalusi <peter.ujfalusi@linux.intel.com>
+Reviewed-by: Bard Liao <yung-chuan.liao@linux.intel.com>
+Reviewed-by: Kai Vehmanen <kai.vehmanen@linux.intel.com>
+Link: https://patch.msgid.link/20260520150639.25301-3-peter.ujfalusi@linux.intel.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
+[ Peter: Adjusted to the int returning hdac_bus_eml_enable_offload() as
+  commit 978152b2cab5 ("ASoC: SOF: Intel: hda-mlink/lnl: Convert offload
+  enable functions to void") is not backported. The helper is renamed from
+  hdac_bus_offload_dmic_ssp() to hdac_bus_set_dsp_offload() to match
+  upstream, since it now also handles UAOL.
+  Firmware built with UAOL support reads the UAOL registers and crashes if
+  the host has not granted the DSP access to them. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv6/route.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ sound/soc/sof/intel/lnl.c | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
 
-diff --git a/net/ipv6/route.c b/net/ipv6/route.c
-index 25a055763bd1b..4255f6b920254 100644
---- a/net/ipv6/route.c
-+++ b/net/ipv6/route.c
-@@ -3687,9 +3687,10 @@ void fib6_nh_release(struct fib6_nh *fib6_nh)
+diff --git a/sound/soc/sof/intel/lnl.c b/sound/soc/sof/intel/lnl.c
+index 3d5a1f8b17e5c..0d5ab01d7555e 100644
+--- a/sound/soc/sof/intel/lnl.c
++++ b/sound/soc/sof/intel/lnl.c
+@@ -31,8 +31,8 @@ static const struct snd_sof_debugfs_map lnl_dsp_debugfs[] = {
+ 	{"fw_regs", HDA_DSP_BAR,  MTL_SRAM_WINDOW_OFFSET(0), 0x1000, SOF_DEBUGFS_ACCESS_D0_ONLY},
+ };
+ 
+-/* this helps allows the DSP to setup DMIC/SSP */
+-static int hdac_bus_offload_dmic_ssp(struct hdac_bus *bus, bool enable)
++/* Configure DSP offload for DMIC/SSP/UAOL */
++static int hdac_bus_set_dsp_offload(struct hdac_bus *bus, bool enable)
  {
- 	struct rt6_exception_bucket *bucket;
+ 	int ret;
  
-+	fib6_nh_release_dsts(fib6_nh);
+@@ -46,6 +46,9 @@ static int hdac_bus_offload_dmic_ssp(struct hdac_bus *bus, bool enable)
+ 	if (ret < 0)
+ 		return ret;
+ 
++	hdac_bus_eml_enable_offload(bus, true,
++				    AZX_REG_ML_LEPTR_ID_INTEL_UAOL, enable);
 +
- 	rcu_read_lock();
+ 	return 0;
+ }
  
--	fib6_nh_flush_exceptions(fib6_nh, NULL);
- 	bucket = fib6_nh_get_excptn_bucket(fib6_nh, NULL);
- 	if (bucket) {
- 		rcu_assign_pointer(fib6_nh->rt6i_exception_bucket, NULL);
-@@ -3698,7 +3699,6 @@ void fib6_nh_release(struct fib6_nh *fib6_nh)
+@@ -57,17 +60,17 @@ static int lnl_hda_dsp_probe(struct snd_sof_dev *sdev)
+ 	if (ret < 0)
+ 		return ret;
  
- 	rcu_read_unlock();
+-	return hdac_bus_offload_dmic_ssp(sof_to_bus(sdev), true);
++	return hdac_bus_set_dsp_offload(sof_to_bus(sdev), true);
+ }
  
--	fib6_nh_release_dsts(fib6_nh);
- 	free_percpu(fib6_nh->rt6i_pcpu);
- 
- 	fib_nh_common_release(&fib6_nh->nh_common);
-@@ -3708,6 +3708,8 @@ void fib6_nh_release_dsts(struct fib6_nh *fib6_nh)
+ static void lnl_hda_dsp_remove(struct snd_sof_dev *sdev)
  {
- 	int cpu;
+ 	int ret;
  
-+	fib6_nh_flush_exceptions(fib6_nh, NULL);
-+
- 	if (!fib6_nh->rt6i_pcpu)
- 		return;
+-	ret = hdac_bus_offload_dmic_ssp(sof_to_bus(sdev), false);
++	ret = hdac_bus_set_dsp_offload(sof_to_bus(sdev), false);
+ 	if (ret < 0)
+ 		dev_warn(sdev->dev,
+-			 "Failed to disable offload for DMIC/SSP: %d\n", ret);
++			 "Failed to disable offload for DMIC/SSP/UAOL: %d\n", ret);
  
+ 	hda_dsp_remove(sdev);
+ }
+@@ -80,7 +83,7 @@ static int lnl_hda_dsp_resume(struct snd_sof_dev *sdev)
+ 	if (ret < 0)
+ 		return ret;
+ 
+-	return hdac_bus_offload_dmic_ssp(sof_to_bus(sdev), true);
++	return hdac_bus_set_dsp_offload(sof_to_bus(sdev), true);
+ }
+ 
+ static int lnl_hda_dsp_runtime_resume(struct snd_sof_dev *sdev)
+@@ -91,7 +94,7 @@ static int lnl_hda_dsp_runtime_resume(struct snd_sof_dev *sdev)
+ 	if (ret < 0)
+ 		return ret;
+ 
+-	return hdac_bus_offload_dmic_ssp(sof_to_bus(sdev), true);
++	return hdac_bus_set_dsp_offload(sof_to_bus(sdev), true);
+ }
+ 
+ static int lnl_dsp_post_fw_run(struct snd_sof_dev *sdev)
 -- 
 2.53.0
 
