@@ -1,60 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384017;
-	b=tWCqhsliHz5qMVEShfvj0ZMOsdg9mvIcC815spdPw6P8NsWnc7/Ys2cmD5um6E5cGQUg
-	 edoGvId9/8XiPthoe5NT0oOu3lIUeOP4Cr5hi3Ad9Wd374lUwXaVimAGBazFjpPQbj9lR
-	 VvjB2PR9x/NulT9SLP/q0B+Ew2yiMmmdEzkimhr2nJGrc1CJ9XyVqGrVPVJX21NrhqffP
-	 Enmc0udu8NBpOyclbNdduzX6WI7CVhCRwn3Kc7yTY0cxMM99BRNzwTDtARPKCCZ3XnUxA
-	 ODWEuuKxf8xs9dg2svTxDigQ+H95YP2lfpc6tXyOr+br+5ZGPUF71ltnn2Bv1JNIxtw==
+	t=1796384019;
+	b=ASlktV6Q9rLzzYusaJaD3bOQRKjP5rlmRE1lL3kO2dSCAjY91Mv3NL9wyEUqkUoyazER
+	 sbriEJ7U/hz65dIunegkTv/lhCa8WJKjKB9vuPO5BWpmMHbBAvBbYATA3lEEIHdq3zJ2x
+	 5grbRrMGkpoMfBrKniA2pqi05xt8/R4i68xethLLBQVtt+SasGvJJdzX8BDFZB1wxFvg1
+	 L2iJFQ7v37L+sonNIDDFOW6PtAlm4Jho07G0zjgjz1gbo3iV9R+73dJ4D+BZsYDmVJzLu
+	 PoklPSB8tZuFSRTt+opqxizfbD26CyrZ7LUXhayIMWMMvHWhjNiKgr4iDzKkJ/BfgqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384017;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384019;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=axjtLqML01Zl1aSmlz422fr1HKMu9I0JM8g3okEPOJg=;
-	b=cvXOaV3HzebmpiI0U6uZMoAAsNhkhNYAkuz1PdbrXk+qSERlhxOOviOtnCFqP9YQ40pn
-	 AlZpoFLdM4G4XRivYcK1q2rMlUI6HiFV1W1F6i+9JkiFm2ZD6huXBMrgTYmA5RzUxuIYR
-	 lRASl2K1ApKKd+I4u55FzOefj0M4TIO8vICeXSowcI+5U26s0aT6EakPHs3427miefVOA
-	 HGN6pwldP8WB/rQrQ7f5oW7VeFjvL1//hULkC1bfiGiI4DpRdZ+ZdQA6r1jVUQAxB8lCD
-	 cACRJXwU9lHtNjDeHL8CM/RzschRWL6zs6RVKRTtcswq0y1fK6qjd0PaCSMhimmJc3g==
+	bh=pJIVEZmgpZ70wRXF7iE/J4JHFrGj+EjM1VScXDz7QQw=;
+	b=x663KLpsYYnFbGkyxtyql/cWfuLo195MmOehNJKL3iplsRaksowaqt1lZ0aDEayp+vff
+	 QEpVZr3TnxbcpMWkaW6O37Y4kwzLPfb+AZpdaF+3aZvg64VucoGxEY9AQ4NlC+dE2bBhO
+	 xkbchrW2k/n+ik58YFTzvTbkiD4hPo97W8opnJNpKvhWVnYs2NVSmEBoxXNtN3SdXUiHq
+	 7lCRN5FzMBttxGTb5YV0bbaFI1QsfFG0kDWrfmq8JM1xvgqb5pz3KQZN2Y8nunYeBDde2
+	 fGLXi7lGXhyRj+ghqGXh6C1fDQ86cZeBmR39o7yjdx/nSTgpYyOQA09wgeJ7Ib3V8Gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N8UmzqQO;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TzT3SMEx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17556606A322;
-	Fri,  4 Dec 2026 11:33:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EB3A606A32F;
+	Fri,  4 Dec 2026 11:33:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N8UmzqQO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CE851F000C2;
-	Fri,  4 Dec 2026 11:33:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TzT3SMEx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 823891F000C2;
+	Fri,  4 Dec 2026 11:33:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384016;
-	bh=axjtLqML01Zl1aSmlz422fr1HKMu9I0JM8g3okEPOJg=;
+	s=korg; t=1796384018;
+	bh=pJIVEZmgpZ70wRXF7iE/J4JHFrGj+EjM1VScXDz7QQw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=N8UmzqQO0PVTUT1dbCmIp/Y+CMjn0YBnI7K+naPTccLy/NnXbls14AwvUDH+aV1jn
-	 hO0pUm/hZ+aJHJJ4OK/JAt8zWdj3vsIzkmtMtZNYjHsvCzSFdJbIgd4ecnGdjfQQMX
-	 COh+hxD8vSz0mLd8kjol9jcFSSvkINns+vR+0eDE=
+	b=TzT3SMExq7eRVMG0EvtE6Oa1lYB+36nRc7gL79sHkSCIoLQ1p8hIx32wYPmyN5kPr
+	 A0So1sjB59pEvfxzJj1wC2Ui7TPFbjlZTMWNStI6GuC/PwnJx0FGZWBD/oTFVBLOSd
+	 aGXTW/Z9Jyxk0i1tb4TwwUmAifZJcgP7wCPPF8JY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Wang Xiaolei <xiaoleiwangxiaolei@gmail.com>,
-	SJ Park <sj@kernel.org>,
+	"Jose Fernandez (Anthropic)" <jose.fernandez@linux.dev>,
 	Andrew Morton <akpm@linux-foundation.org>,
-	Michal Hocko <mhocko@suse.com>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Brendan Higgins <brendan.higgins@linux.dev>,
-	David Gow <davidgow@davidgow.net>,
-	Aveline Noir <jm5905938@gmail.com>
-Subject: [PATCH 6.12 420/555] mm/damon/tests/sysfs-kunit: fix leaked pid reference in add_targets test
-Date: Fri,  4 Dec 2026 19:07:43 +0900
-Message-ID: <20261204100625.734904077@linuxfoundation.org>
+	Jan Kara <jack@suse.cz>,
+	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
+	David Hildenbrand <david@kernel.org>,
+	Krystian Kaniewski <krystianmkaniewski@gmail.com>,
+	Pedro Falcato <pfalcato@suse.de>
+Subject: [PATCH 6.12 421/555] mm/filemap: stop fault-around when the walk steps back
+Date: Fri,  4 Dec 2026 19:07:44 +0900
+Message-ID: <20261204100625.776038992@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
 References: <20261204100603.988357525@linuxfoundation.org>
@@ -76,69 +72,54 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Wang Xiaolei <xiaoleiwangxiaolei@gmail.com>
+From: Jose Fernandez (Anthropic) <jose.fernandez@linux.dev>
 
-commit 9d2cc214935ad78b8f54bf886f0b4e3f387fa44f upstream.
+commit cf5518aa1832d82b391ac2492863ae6a7315827c upstream.
 
-damon_sysfs_test_add_targets() creates its monitoring context with
-damon_new_ctx(), which leaves ctx->ops zero-initialized.  Since
-DAMON_OPS_VADDR is zero, damon_target_has_pid() returns true for the
-context, and damon_sysfs_add_targets() therefore calls
-damon_set_target_pid() for each target it adds.  That function grabs a
-reference to the target's struct pid via find_get_pid().
+filemap_map_pages() can dereference a PTE pointer outside the page table
+it locked.  KASAN has reported this as a use-after-free read [1].  The
+same path can also write out of bounds.  When the stray entry reads as
+none, the fault-around loop maps a page there with set_pte_range().
 
-The test then tears the context down with damon_destroy_ctx(), which
-releases such a reference from ctx->ops.cleanup_target().  For the vaddr
-operations set that callback is damon_va_cleanup_target(), and it is the
-only place where the reference is put.  The test never selects an
-operations set, though, so cleanup_target is NULL and both references --
-one for each of the two damon_sysfs_add_targets() calls -- are leaked on
-every run of the test.  Running the test with CONFIG_DEBUG_KMEMLEAK
-enabled reports the leaked struct pid objects as unreferenced.
+Its fault-around loop walks the page cache and moves vmf->pte by the
+change in index.  A lower index moves it back.  xas_find() can step back
+to a lower index when a multi-index entry is split during the walk.
 
-Fix this by selecting the vaddr operations set for the context before
-adding the targets, mirroring what the sysfs interface does.
-damon_select_ops() fails if the vaddr operations set is not registered,
-in which case the test cannot exercise the pid handling and skips
-itself.
+[1] fixes xas_find(), but the loop still relies on the walk never stepping
+back.  Stop the fault-around when the walk steps back.  ->fault() maps the
+faulting page if the loop did not.
 
-Link: https://lore.kernel.org/20261102144627.88843-3-sj@kernel.org
-Fixes: b8ee5575f763 ("mm/damon/sysfs-test: add a unit test for damon_sysfs_set_targets()")
-Signed-off-by: Wang Xiaolei <xiaoleiwangxiaolei@gmail.com>
-Signed-off-by: SJ Park <sj@kernel.org>
+Link: https://lore.kernel.org/20261031-jf-mm-filemap-map-pages-lower-bound-v2-1-21029744e589@linux.dev
+Link: https://lore.kernel.org/20260904121301.200049-1-krystianmkaniewski@gmail.com [1]
+Fixes: 6b24ca4a1a8d ("mm: Use multi-index entries in the page cache")
+Signed-off-by: Jose Fernandez (Anthropic) <jose.fernandez@linux.dev>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: SJ Park <sj@kernel.org>
-Cc: Michal Hocko <mhocko@suse.com>
-Cc: Mike Rapoport <rppt@kernel.org>
-Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: "Liam R. Howlett" <liam@infradead.org>
-Cc: Brendan Higgins <brendan.higgins@linux.dev>
-Cc: David Gow <davidgow@davidgow.net>
-Cc: Aveline Noir <jm5905938@gmail.com>
-Cc: <stable@vger.kernel.org> # 6.7.x
+Reviewed-by: Jan Kara <jack@suse.cz>
+Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Krystian Kaniewski <krystianmkaniewski@gmail.com>
+Cc: Pedro Falcato <pfalcato@suse.de>
+Cc: <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- mm/damon/tests/sysfs-kunit.h |    9 +++++++++
- 1 file changed, 9 insertions(+)
+ mm/filemap.c |    7 +++++++
+ 1 file changed, 7 insertions(+)
 
---- a/mm/damon/tests/sysfs-kunit.h
-+++ b/mm/damon/tests/sysfs-kunit.h
-@@ -81,6 +81,15 @@ static void damon_sysfs_test_add_targets
- 		kunit_skip(test, "ctx alloc fail");
- 	}
+--- a/mm/filemap.c
++++ b/mm/filemap.c
+@@ -3684,6 +3684,13 @@ vm_fault_t filemap_map_pages(struct vm_f
+ 	do {
+ 		unsigned long end;
  
-+	if (damon_select_ops(ctx, DAMON_OPS_VADDR)) {
-+		damon_destroy_ctx(ctx);
-+		kfree(sysfs_targets->targets_arr);
-+		kfree(sysfs_targets);
-+		kfree(sysfs_target->regions);
-+		kfree(sysfs_target);
-+		kunit_skip(test, "vaddr ops not registered");
-+	}
++		/* A lower index could move vmf->pte out of its page table. */
++		if (unlikely(xas.xa_index < last_pgoff)) {
++			folio_unlock(folio);
++			folio_put(folio);
++			break;
++		}
 +
- 	damon_sysfs_add_targets(ctx, sysfs_targets);
- 	KUNIT_EXPECT_EQ(test, 1u, nr_damon_targets(ctx));
- 
+ 		addr += (xas.xa_index - last_pgoff) << PAGE_SHIFT;
+ 		vmf->pte += xas.xa_index - last_pgoff;
+ 		last_pgoff = xas.xa_index;
 
 
