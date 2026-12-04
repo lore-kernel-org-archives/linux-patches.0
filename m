@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384737;
-	b=O7B6OIck7Zqmfkq8eHBPWLq3jTzxq5UMICoEKeSGyfBq7AiUDTnXDafRDNU5eLXKiOz0
-	 TMldEcG9AMVcYqoM7AJ3OqB8EJ2WeG34yLOTaVjSVRu9SeMFXmEKzSXEf2XXvLHhML5hV
-	 vnSgLer6bCI7bCmjwIdS7PFK/dsHOKFM9dkF7UVrq+8TluTjxWySpyslzjmT28xsEKt9y
-	 AdRsjQ9euOeb0WPduN9ECTnrIFZzv5ygbXeoKYIhNn8hRtbS24HXLSIL3+YXo7h28pmPB
-	 +K7QCCYC/FhwfNLh/EbEiQKwYL+5Oi3lpKCuKPz6KfgH/EnVHsALHS2PDCoE9ioikuQ==
+	t=1796384740;
+	b=0oh6EM2mIYmI7oQgnW3G5g8Lg/jhKPK6AEzwnOauZDvZpUJ+gsK2fiau0m3lhWVaS2zX
+	 BDYu3ZjmWZero+eoRYJrkP+a+buRTrKbfmxYvZT1QcLvseCrHwpBkvok2t7ojDDFBZwsn
+	 nHm4DSZRhHZuAahb5nWj2QN6D4fIJgdu6Cge/dUwqbJK/af1n4kJIhX+OvBcXhMc70TJh
+	 hRRkncBqOf4A6xvJ6MpmzNm848MHbfs5mB5RDzIKuRmgQx7rEQ2lOojYNyUfGoMqtad/F
+	 ZXXgYuRK5t6KjeFywOBVfRjX59+yBE5acJqrBA6j75OZ77hCYKDrBiBhn5VDoARrEHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384737;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384740;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=bjXwbROxBIAO8hEmZPzb/IsCAVmtvUQzPiVBVgVlbM4=;
-	b=djkdQ9jJtRFH/YyscATleTfA/Z57TB5nVNjMEUxv8OaoeKeRlMlbEf9HVJAMxzIY519z
-	 eL/mcPK5dZe6LOk/3bAZlRXOSiS8K1Gv2kMkWUfcGvq2GnpMFfTJlen4NP68/cekmus+3
-	 AboUC49x/3fZPFxcB2ec+5YaIBW/+GVEwbn/p9uzTXL6+mmsFQJKzjhf27Wn6SrzCGWRp
-	 JUtnlukxDCCd6as0iLKRGyddDxHAMZDi2m6f3I78fw3vk/r5W4YvCbx5jZtpj547YBTj4
-	 XL99tBu1uHonVZhldlhhyViBABghHOWpr5kq2JzNNyb2p+MzQ+Ad5SebqAu/UGAb5Ag==
+	bh=2ZHyTDVOAgLFYM7Y5RTsEYS9atBoh63SrNmhNuWIy20=;
+	b=WEQG7AL9MWn2Z2TsVhCGQ+IL1vY0HYnZ3M/cv6A80c83zQ8p3G7OaWJydQundSDWDy1W
+	 7zBUG29urwGKziB6yveoGxfVUmNpL1epOcIaDIZ63UQbDRXdsZ4flbSDgB9Aik+gvIEI6
+	 mDYwpoc9QCeRLEJWMaQS77CsegCXymm6a2sQYd/c5hf7pQ5iG7/fDKvkTmaUc2/CRE2lc
+	 N2rL9Q6wlgiBClG8phJ5obstEVDNxiOxFXZj9FAbjZNjbUq2UBgvuzABDDxwfFfk+uG9z
+	 XDO6CnNy+mzGWQhFIAiD5qDwx8mB8y97P/f1M4rIJYbexdcUYFgCrb0Rfn5e1y13yAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=S0AAdVqC;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=S5U0hYgT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C202A606A322;
-	Fri,  4 Dec 2026 11:45:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AB4D606A322;
+	Fri,  4 Dec 2026 11:45:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=S0AAdVqC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3748A1F000C2;
-	Fri,  4 Dec 2026 11:45:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=S5U0hYgT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A0591F000CE;
+	Fri,  4 Dec 2026 11:45:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384737;
-	bh=bjXwbROxBIAO8hEmZPzb/IsCAVmtvUQzPiVBVgVlbM4=;
+	s=korg; t=1796384739;
+	bh=2ZHyTDVOAgLFYM7Y5RTsEYS9atBoh63SrNmhNuWIy20=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=S0AAdVqCmS3suEx45iICPMNHh8D0ALVLTTEGPSl7dA+/wxiu9lSdaK2HtxmZhakox
-	 f9HzpapmKHSIyaVshRZAXVGJZGMHtAO6u7xoR8/MuaUDugsNSxSWBYtBbrwF6wsjX0
-	 uBHY5UVNSy70oOp+CFxeoJ9wH3vtWpT2s9PYHQBw=
+	b=S5U0hYgT4i7rwodVcV6opB8A0pE6Kp7FfgApp6Adl7RneAK0MaRsqEQxdkaIxUs8p
+	 LfPrrKICR+FsJvtIpoLQqatAo+CEMRWQXCaRvkU+z/xXJoHVtCCzf8wcu3nsWW99QO
+	 kFoaL1HP+/xZEx8L4waE7TCDnj+rponrVom+ko5I=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Aamir Ahmed <elb12345@hotmail.co.uk>,
-	Namjae Jeon <linkinjeon@kernel.org>,
+	Fan Wu <fanwu01@zju.edu.cn>,
+	Hans Verkuil <hverkuil+cisco@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0271/1167] ksmbd: deny access for an empty DACL instead of granting the request
-Date: Fri,  4 Dec 2026 18:54:58 +0900
-Message-ID: <20261204100709.115925884@linuxfoundation.org>
+Subject: [PATCH 6.6 0272/1167] media: marvell: mcam: stop DMA and cancel s_bh_work before freeing DMA buffers
+Date: Fri,  4 Dec 2026 18:54:59 +0900
+Message-ID: <20261204100709.141247183@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -68,109 +68,82 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Aamir Ahmed <elb12345@hotmail.co.uk>
+From: Fan Wu <fanwu01@zju.edu.cn>
 
-[ Upstream commit de0cffef897c1c232ed973f89928cd6c93d0b1e3 ]
+[ Upstream commit 0f29f84317c1e35f6a9265277be33e60d3fc8c1c ]
 
-smb_check_perm_dacl() returns the access mask it computes to the SMB2
-CREATE handler, which uses it as the granted access for the open. For a
-security descriptor whose DACL is present but contains no ACEs, the
-function is supposed to deny access: an empty (non-NULL) DACL grants no
-access to anyone except the object owner's implicit READ_CONTROL and
-WRITE_DAC (MS-DTYP 2.4.5).
+In vmalloc mode the frame-completion IRQ queues mcam_frame_work() on
+cam->s_bh_work, which memcpy()s from the dma_bufs[] that
+mcam_free_dma_bufs() frees with dma_free_coherent().  mccic_shutdown()
+frees those buffers without stopping the controller, so while streaming
+a late frame IRQ can re-arm the work after the buffers are gone, causing a
+use-after-free.
 
-The empty-DACL branch only denies when both
+Stop the controller in mccic_shutdown() when streaming is still active
+(gated on an open fd, which holds a runtime-PM reference, so the device
+is powered), cancel s_bh_work in mcam_free_dma_bufs(), and move
+INIT_WORK() into mccic_register() before the device can be published.
 
-  - the DACL has no trailing bytes (pdacl_size == sizeof(struct smb_acl)),
-    and
-  - the request contains bits beyond READ_CONTROL / WRITE_DAC.
-
-In every other case it takes the shared "goto err_out" with rc still 0,
-which returns success without modifying *pdaccess, so the caller grants
-the full requested access. Three problems follow:
-
-  - The READ_CONTROL / WRITE_DAC carve-out models the owner's implicit
-    rights, but the check runs before is_owner is computed, so those
-    rights are handed to *every* caller, not just the owner. For
-    READ_CONTROL the SMB2 CREATE path does not fall back to
-    inode_permission(), so any user can read the security descriptor of
-    an object whose empty DACL is meant to deny them.
-
-  - A request of exactly READ_CONTROL and/or WRITE_DAC is granted to any
-    caller. WRITE_DAC lets the handle rewrite the DACL.
-
-  - A DACL that declares zero ACEs but carries trailing bytes
-    (pdacl_size > sizeof(struct smb_acl)) skips the deny entirely and is
-    granted whatever was requested.
-
-On shares where the NT ACL is the authoritative access control -- e.g.
-"force user" shares, where every client maps to one POSIX identity so
-POSIX cannot distinguish users -- this is an access-control bypass.
-
-Compute is_owner before the empty-DACL branch and deny access from an
-empty DACL unless the caller is the owner requesting no more than
-READ_CONTROL / WRITE_DAC.
-
-Fixes: e2f34481b24d ("cifsd: add server-side procedures for SMB3")
+Fixes: 67a8dbbc4e04 ("[media] marvell-cam: Basic working MMP camera driver")
 Cc: stable@vger.kernel.org
-Assisted-by: LLM
-Signed-off-by: Aamir Ahmed <elb12345@hotmail.co.uk>
-Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
-[ sashal: Moved the sid/is_owner/vfsuid setup ahead of the empty-DACL check and added the is_owner and vfsuid declarations, since the older context lacked them. ]
+Signed-off-by: Fan Wu <fanwu01@zju.edu.cn>
+Signed-off-by: Hans Verkuil <hverkuil+cisco@kernel.org>
+[ sashal: Replaced cancel_work_sync() and INIT_WORK() on the bottom-half work item with tasklet_kill() and tasklet_setup() on the existing s_tasklet, since this tree still uses a tasklet. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/smb/server/smbacl.c | 26 ++++++++++++++++++--------
- 1 file changed, 18 insertions(+), 8 deletions(-)
+ drivers/media/platform/marvell/mcam-core.c | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
 
-diff --git a/fs/smb/server/smbacl.c b/fs/smb/server/smbacl.c
-index 6147322bb4b0d..0fe46d3dd9f81 100644
---- a/fs/smb/server/smbacl.c
-+++ b/fs/smb/server/smbacl.c
-@@ -1469,6 +1469,8 @@ int smb_check_perm_dacl(struct ksmbd_conn *conn, const struct path *path,
- 	struct posix_acl_entry *pa_entry;
- 	unsigned int sid_type = SIDOWNER;
- 	unsigned short ace_size;
-+	bool is_owner;
-+	vfsuid_t vfsuid;
+diff --git a/drivers/media/platform/marvell/mcam-core.c b/drivers/media/platform/marvell/mcam-core.c
+index 555f560238c9a..a1d5ea4b82889 100644
+--- a/drivers/media/platform/marvell/mcam-core.c
++++ b/drivers/media/platform/marvell/mcam-core.c
+@@ -406,6 +406,8 @@ static void mcam_free_dma_bufs(struct mcam_camera *cam)
+ {
+ 	int i;
  
- 	ksmbd_debug(SMB, "check permission using windows acl\n");
- 	pntsd_size = ksmbd_vfs_get_sd_xattr(conn, idmap,
-@@ -1489,19 +1491,27 @@ int smb_check_perm_dacl(struct ksmbd_conn *conn, const struct path *path,
- 	if (pdacl_size > acl_size || pdacl_size < sizeof(struct smb_acl))
- 		goto err_out;
- 
-+	if (!uid)
-+		sid_type = SIDUNIX_USER;
-+	id_to_sid(uid, sid_type, &sid);
-+	vfsuid = i_uid_into_vfsuid(idmap, d_inode(path->dentry));
-+	is_owner = uid == from_kuid(&init_user_ns, vfsuid_into_kuid(vfsuid));
++	tasklet_kill(&cam->s_tasklet);
 +
- 	if (!pdacl->num_aces) {
--		if (!(pdacl_size - sizeof(struct smb_acl)) &&
--		    *pdaccess & ~(FILE_READ_CONTROL_LE | FILE_WRITE_DAC_LE)) {
-+		/*
-+		 * An empty (present, zero-ACE) DACL grants no access to
-+		 * anyone except the object owner's implicit READ_CONTROL
-+		 * and WRITE_DAC (MS-DTYP 2.4.5). Deny every other caller,
-+		 * deny the owner any access beyond those two bits, and do
-+		 * not let trailing bytes after a zero-ACE DACL become an
-+		 * implicit grant.
-+		 */
-+		if (!is_owner ||
-+		    (*pdaccess & ~(FILE_READ_CONTROL_LE | FILE_WRITE_DAC_LE)))
- 			rc = -EACCES;
--			goto err_out;
--		}
- 		goto err_out;
+ 	for (i = 0; i < cam->nbufs; i++) {
+ 		dma_free_coherent(cam->dev, cam->dma_buf_size,
+ 				cam->dma_bufs[i], cam->dma_handles[i]);
+@@ -1310,7 +1312,6 @@ static int mcam_setup_vb2(struct mcam_camera *cam)
+ 		break;
+ 	case B_vmalloc:
+ #ifdef MCAM_MODE_VMALLOC
+-		tasklet_setup(&cam->s_tasklet, mcam_frame_tasklet);
+ 		vq->ops = &mcam_vb2_ops;
+ 		vq->mem_ops = &vb2_vmalloc_memops;
+ 		cam->dma_setup = mcam_ctlr_dma_vmalloc;
+@@ -1868,6 +1869,12 @@ int mccic_register(struct mcam_camera *cam)
+ 		goto out;
  	}
  
--	if (!uid)
--		sid_type = SIDUNIX_USER;
--	id_to_sid(uid, sid_type, &sid);
--
- 	if (*pdaccess & FILE_MAXIMAL_ACCESS_LE) {
- 		access_bits = READ_CONTROL | WRITE_DAC | FILE_READ_ATTRIBUTES |
- 			DELETE;
++#ifdef MCAM_MODE_VMALLOC
++	/* Init before sensor bind: armed by IRQ, cancelled on probe-error paths. */
++	if (cam->buffer_mode == B_vmalloc)
++		tasklet_setup(&cam->s_tasklet, mcam_frame_tasklet);
++#endif
++
+ 	mutex_init(&cam->s_mutex);
+ 	cam->state = S_NOTREADY;
+ 	mcam_set_config_needed(cam, 1);
+@@ -1926,10 +1933,15 @@ void mccic_shutdown(struct mcam_camera *cam)
+ 	 * take it down again will wedge the machine, which is frowned
+ 	 * upon.
+ 	 */
++	mutex_lock(&cam->s_mutex);
+ 	if (!list_empty(&cam->vdev.fh_list)) {
+ 		cam_warn(cam, "Removing a device with users!\n");
++		/* Stop so the IRQ can't re-arm s_tasklet after the buffers are freed. */
++		if (cam->state == S_STREAMING)
++			mcam_ctlr_stop_dma(cam);
+ 		sensor_call(cam, core, s_power, 0);
+ 	}
++	mutex_unlock(&cam->s_mutex);
+ 	if (cam->buffer_mode == B_vmalloc)
+ 		mcam_free_dma_bufs(cam);
+ 	v4l2_ctrl_handler_free(&cam->ctrl_handler);
 -- 
 2.53.0
 
