@@ -1,56 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381959;
-	b=DCmIRJJSToYPFQI7fqDcfE//06XiIfdy8Pud0i7pnUiEvpKI7+6aOWwRJJn0iddmr4K6
-	 EummKig4vjeVFnrLt6GWieCtH77Te5txrZXjqcmdzRIBKknzxgDGiL+boto9Eyo6ss44K
-	 6Bbylri1mDrps+UP20vE62klmjFIAhJzRP6pSoKOS7Fu+/9GIClGZggykaFJFdTnNuDMs
-	 ujWRGaAgK0lNYgvn7yPQGDYPcIuDvv7uasPUDChasuRF0HeV/gy02sxI9BzNZWCT4FtYY
-	 YDtCpNYvWW1kPJW5O01X098nSWfxVo+vkPXe8E+/YFapEKYDR/fOHAO5A8zhJumJ/LA==
+	t=1796381961;
+	b=QeoR75vH2kvuOa10m2CKnN+Eqke4Ck+EGUKHIfGVObGvokwYmJd+1WdVoiNj52Cj8/Hk
+	 hz+koD+T0ri290X5yVXh6pRHAuQjaTXt2J0aszIcwg3iaAXFtCA461VXyJI2hKm+EKg4U
+	 G0xrEL39HpFExYKdgwZpSERSrES3Mbw+nQMpJHGIWTQlXGn+JKewlX3JO2jvmIbh0kDGT
+	 X2sBN9aj4th3jWV2KrOxWqBOiPpgZEHXWw3wzpwz3SSnb4x0uYf7BzoBPA5dc2bh+2Amy
+	 kD9ObuCbJW/5A65/EusN08TEBPj2a32ZtiL10wM4Q9RMjGxtQVt6ypwz4q+7byGhkGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381959;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381961;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=r73z+W9K0nJ9VNpfs3vG7h5Q0094YYo9aHRD1gLBtgo=;
-	b=WlImHLyuuQsbKOQ0N6G1o+DFN/7qVup03Y8glg8cWX7OGRnUOW4mjQcBHO3g4nIBSHfZ
-	 h07Wt7R48UOmBGeBAr4uWYMaBTItMZ/p3Qil12KCHQUzPoejIBSZncfOZ2TssSh02/2D+
-	 NcGxrA2DCAJvd6zNNvQlEbnkEaGTSHePE0m9NQkDi0VrRb7XplJtQvalF4IbZGZpFPW7U
-	 zBsUTJZbDqo0j2l4QoK/eYjdDIa78NeiQZaperBpahibEI18IC9RXPKgrjA8l6F8NkIF6
-	 tqmKCd1z8SPckRkVdxPeiuSNghkyh5ad0pzLnd6uIJMCb60Wh/jOg0cBMrFJFY0kaWg==
+	bh=hJmWSb+VRfyt68I91AphfHPpfpk/RNw21hyIJ6etTpo=;
+	b=FXdU2vKbMSt7N2c1WmFkfhc2fqxW7+UzIRFc+tw5h4QxQQJobUDobHbWCeMi2gZUhIH1
+	 rnKwefjFUVV9PdrnArHrHPxnbneYOhoXWRwg0EXT/W2Af3ikqLHom4AXY+f+X2OWWvLNr
+	 VsNz4BdnBzMwGSfDbiE4XgYjNbUS7O3TklsYpUJXCZ53NLHGvqnNePyYP/lWraO0yTL+Y
+	 WZ+8bizTWoG6uDlhe/Ki1Jmze7X+I6q1O/RuGC6SoGCBzBbiO7hAq2jk1a2nuVjT4WLwr
+	 Y5QzrcF6bdTP9rJfxsRqBSZo9PY+p9SpKPnSWX1L3s7SBIQYbKKCp33G095iYuwPYVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HHxgKp9t;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=R+dERsd3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81A8B606A32C;
-	Fri,  4 Dec 2026 10:59:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B85BA606A322;
+	Fri,  4 Dec 2026 10:59:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HHxgKp9t
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 05ADA1F000C2;
-	Fri,  4 Dec 2026 10:59:18 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=R+dERsd3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33EDC1F000C2;
+	Fri,  4 Dec 2026 10:59:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796381959;
-	bh=r73z+W9K0nJ9VNpfs3vG7h5Q0094YYo9aHRD1gLBtgo=;
+	s=korg; t=1796381961;
+	bh=hJmWSb+VRfyt68I91AphfHPpfpk/RNw21hyIJ6etTpo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HHxgKp9tz0Wq/BK8eGEKXvQQY65Y5lumQnbeAvJStugG/04dJDrzKLrKuVZEmi6eM
-	 A2Iv8O7O/QmaAw/OKHlc3vaUJ3VJvVJ2NEXO2zeFhcWkuvu+3Aqjyj1e4WALWFAVTR
-	 NblUI5d7nM/7Sfu/j+DdSIqK//WJ0F/8OS7/C3/Y=
+	b=R+dERsd3Htq4zqQmJOl1wL7TT/Z6cME6KKfubnqiCsXAFB/TAtNeCBdJ0B48Y+4uc
+	 3IXHtrmn3BbXMESuevCbECbxnsuxWsIYxz8TEnTd0KONLccUmkawsByLzmPyjKPth3
+	 D5b05dARgida7UFLQSgNoRz8XQNVHg4EsVPIo2pM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Petr Oros <poros@redhat.com>,
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
-	Jacob Keller <jacob.e.keller@intel.com>,
-	Alexander Nowlin <alexander.nowlin@intel.com>,
-	Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Stefan Ghetu <stefan.ghetu@nxp.com>,
+	Shengjiu Wang <shengjiu.wang@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 230/703] ice: allow reading the last byte of the NVM and Shadow RAM regions
-Date: Fri,  4 Dec 2026 19:02:09 +0900
-Message-ID: <20261204100633.942414441@linuxfoundation.org>
+Subject: [PATCH 6.18 248/703] ASoC: fsl_asrc_m2m: allow only one task at a time per stream
+Date: Fri,  4 Dec 2026 19:02:27 +0900
+Message-ID: <20261204100634.395596852@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -72,50 +69,61 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Petr Oros <poros@redhat.com>
+From: Stefan Ghetu <stefan.ghetu@nxp.com>
 
-[ Upstream commit dc84cae413bdcebfe130803022b8e02abc2ffa83 ]
+[ Upstream commit f0277994dbd09cc45d600c2f86cbfde9c17c6fcf ]
 
-ice_devlink_nvm_read() rejects a read whose end lands exactly on the
-region size, so feeding back the size devlink itself reports fails:
+All tasks of a stream share one pair and one set of DMA channels, and
+get_caps() advertises a single fragment, but the compress core allows
+up to 64 tasks. A second task requests the pair again and overwrites the
+DMA channels. Freeing both tasks then releases the same channels twice
+and leaves a stale asrc->pair[] entry after close.
 
-  devlink region show pci/0000:04:00.0/nvm-flash
-  pci/0000:04:00.0/nvm-flash: size 10485760 snapshot [] max 1
+Return -EBUSY from task_create() while a task exists, and clear the DMA
+channel pointers once they are released.
 
-  devlink region read pci/0000:04:00.0/nvm-flash address 0 length 10485760
-  Error: ice: Cannot read beyond the region size.
-
-shadow-ram behaves the same. The regions are created with those sizes, so
-a read ending on the size is the whole region and has to be allowed.
-ice_read_flat_nvm() uses > for its own Shadow RAM check, and so does
-ixgbe, which grew its region support from this code.
-
-Fixes: 3af4b40b0f2f ("ice: implement direct read for NVM and Shadow RAM regions")
-Signed-off-by: Petr Oros <poros@redhat.com>
-Reviewed-by: Przemek Kitszel <przemyslaw.kitszel@intel.com>
-Acked-by: Jacob Keller <jacob.e.keller@intel.com>
-Tested-by: Alexander Nowlin <alexander.nowlin@intel.com>
-Signed-off-by: Tony Nguyen <anthony.l.nguyen@intel.com>
-Link: https://patch.msgid.link/20261113231225.1864810-7-anthony.l.nguyen@intel.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Fixes: 24a01710f627 ("ASoC: fsl_asrc_m2m: Add memory to memory function")
+Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
+Reviewed-by: Shengjiu Wang <shengjiu.wang@gmail.com>
+Link: https://patch.msgid.link/20261116093751.138455-6-stefan.ghetu@nxp.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/intel/ice/devlink/devlink.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ sound/soc/fsl/fsl_asrc_m2m.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/drivers/net/ethernet/intel/ice/devlink/devlink.c b/drivers/net/ethernet/intel/ice/devlink/devlink.c
-index 4bd377a668421..2566fabf78559 100644
---- a/drivers/net/ethernet/intel/ice/devlink/devlink.c
-+++ b/drivers/net/ethernet/intel/ice/devlink/devlink.c
-@@ -1947,7 +1947,7 @@ static int ice_devlink_nvm_read(struct devlink *devlink,
- 		return -EOPNOTSUPP;
- 	}
+diff --git a/sound/soc/fsl/fsl_asrc_m2m.c b/sound/soc/fsl/fsl_asrc_m2m.c
+index 181aefa9be8f2..d338859629e48 100644
+--- a/sound/soc/fsl/fsl_asrc_m2m.c
++++ b/sound/soc/fsl/fsl_asrc_m2m.c
+@@ -463,6 +463,10 @@ static int fsl_asrc_m2m_comp_task_create(struct snd_compr_stream *stream,
+ 	struct device *dev = &asrc->pdev->dev;
+ 	int ret;
  
--	if (offset + size >= nvm_size) {
-+	if (offset + size > nvm_size) {
- 		NL_SET_ERR_MSG_MOD(extack, "Cannot read beyond the region size");
- 		return -ERANGE;
- 	}
++	/* All tasks share the pair and DMA channels: one task at a time */
++	if (pair->dma_chan[IN])
++		return -EBUSY;
++
+ 	exp_info_in.ops = &fsl_asrc_m2m_dma_buf_ops;
+ 	exp_info_in.size = ASRC_M2M_BUFFER_SIZE;
+ 	exp_info_in.flags = O_RDWR;
+@@ -517,6 +521,7 @@ static int fsl_asrc_m2m_comp_task_create(struct snd_compr_stream *stream,
+ 
+ err_dma_channel_out:
+ 	dma_release_channel(pair->dma_chan[IN]);
++	pair->dma_chan[IN] = NULL;
+ err_dma_channel_in:
+ 	if (asrc->m2m_unprepare)
+ 		asrc->m2m_unprepare(pair);
+@@ -561,6 +566,8 @@ static int fsl_asrc_m2m_comp_task_free(struct snd_compr_stream *stream,
+ 		dma_release_channel(pair->dma_chan[IN]);
+ 	if (pair->dma_chan[OUT])
+ 		dma_release_channel(pair->dma_chan[OUT]);
++	pair->dma_chan[IN] = NULL;
++	pair->dma_chan[OUT] = NULL;
+ 
+ 	return 0;
+ }
 -- 
 2.53.0
 
