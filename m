@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384585;
-	b=AzE5B0hJPlyTy0oRQABma0ie+SW+vGbr1qTlIG33FlgiUPIwL39ojJFtW9aLm+mc6QTu
-	 St9rpF4v3VytQuVkFQ4k7I+DD9nCgAjfpZsd1MLzJzOl5h2Axe3BiiULFKR+mT4H+tbxF
-	 6XbqNYZRmQG8HzDJDcm6cgNeu+Th+xzkjw7P9OQnAyrZDXK7N+TWHi79w2fxOJK3WNqt7
-	 /XL5wy7woof2PTxw5ua4kJXleyFZqwmxQ73EAAa/S+e4tSJCA1a/C+xPy4ookud8BxZ2B
-	 lIQiOLiTPF8XQi+eomhFzIfcfxpV5VLQJmP9XXSnhHEtebu9pBwJnl2xEw5lyYj1H4A==
+	t=1796384588;
+	b=CcbTZm/1hiYa024YUKejMlyf+0CXWb71qQ+l09POICCDSgRsam93C31wsUvziqncwmZ4
+	 rTJiTPWjLyYKIjE7U7rnkdUtLAZiGzfaela+z4oqC76+cp1PVvYrvXxkmbZ7BhEaMroPP
+	 GioCytoM1y3jl8pCaubQCp8IvW4H3Tg2Hhq9CwzmRryx/f8wopWVMrUwHy3if2julbXBM
+	 /ltW84qobHFDdhZobhJ2ZFVCMmJJ2L5PFjhNfMZMdb+BsVmAANMzHU9SFEgkcRaRxttVq
+	 rGFOILT83xWGMA9oXEeXYU4osBq7tOrQLXcnEzCn32bU1TprCywlOtNhxEuCR2OBWSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384585;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384588;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=wc+kXJwBvxBvTn0iT81GJuhIk7BS/E5wawTfF5hylOA=;
-	b=IC5qDADogFZruNkswlrb3pyRfwXZQz8lh2XYZFTlaODfH2tUcR2HMlBKZeYJo4fqU2JH
-	 qeJC9TKIabx+q6STkEZmrhYVagnETMPIzaqaGuhulSxpmFvyq+nc1BYDwLpREZ2sD/yVZ
-	 6yILO3rtlZivSzaVZbWp15y8QLwyN7NpYYzn9AqLK5heRSKH0G0/OE2Vwx9oX4A+nQy3g
-	 /54ytOdrWOmDQhnxvBP4ocx+PpA0iOoF4HwIzl1pfhEozWSbvij/lu9PQ8/sf4XFVTeUj
-	 2FgkZ8OgkYrbqb0htTwq1uXFs55o2/s/8Ar+X7gyRi/vBnXwLl/NWc6RXTlzwm/C8BQ==
+	bh=ubGie+fI4eEFofiAZml2dvI8E68rtmHuaFWBScUeTME=;
+	b=sY4AVMtsfe+s14A7hMAailXbgEKJBRYz9w0ciPS4eVUFs6PqjHDr2Uw/WdxkHAQ2K+m9
+	 iZ1HsDsExaYEI0kvSc7a+1yfz/jTjBXDHKeIXh3PFMmltZHJ50xyVjS+LC4x2a7oPyxlL
+	 aAs5qu3WcR6YydvR3MIj6dXsiRRTtNVaOS/aZQJfcchF8QI370XyAkZGdiSjFrgFD7QrZ
+	 yBx1c4UHn8Tx/Yr/26/V6DYHYMWBafnxCkq5dfmdNDK5th5Z3F1uDcLN1J5sWLPKjcPlQ
+	 VO+wn5BmTqSSHU3RoiXa7Bg6xfVO2W9348vp3cqK+2KGZMC0RASLlqFu8ZBgVXd3hHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EmInIiJM;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ybtAHPgT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56D91606A689;
-	Fri,  4 Dec 2026 11:43:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEBF3606A322;
+	Fri,  4 Dec 2026 11:43:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EmInIiJM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 761B51F00897;
-	Fri,  4 Dec 2026 11:43:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ybtAHPgT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 172B81F00897;
+	Fri,  4 Dec 2026 11:43:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796384584;
-	bh=wc+kXJwBvxBvTn0iT81GJuhIk7BS/E5wawTfF5hylOA=;
+	s=korg; t=1796384587;
+	bh=ubGie+fI4eEFofiAZml2dvI8E68rtmHuaFWBScUeTME=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EmInIiJMx2+TPPbVFgLsHg4CWz6PfxVraXa4Uy1wEodTQolJ+pJSj02Cj6ULs8ecZ
-	 krxlT7W2ObNawy6SSU64o2RO9bLfdEOWYI5ePJKPX2mAtcHnDXPu2L2VcXqzxJrcQY
-	 vTI33nFDByipLqe+oNRakZglGENN4v+/CI2zJdAU=
+	b=ybtAHPgT1vTT3aiNNqDbIGCICUI020Q14RoI3T+PFxQl/dEw1eRTdiKgr5mn1lrAf
+	 E5Tj241yCNESNXVrdlkvph2CJpB1lxV0Lkg+Jix6vumlzNeUyDI7A/7kwc/WaAr70f
+	 WFJIb2qvWsIDb2EHwA5RkgaWhhaZUVpCDHqksmC4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Shao Mingyin <shao.mingyin@zte.com.cn>,
-	Damien Le Moal <dlemoal@kernel.org>,
-	Niklas Cassel <cassel@kernel.org>,
+	Yifan Zhang <yfzhang23@stu.pku.edu.cn>,
+	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0212/1167] ata: libata-scsi: set the field pointer when rejecting CDL
-Date: Fri,  4 Dec 2026 18:53:59 +0900
-Message-ID: <20261204100707.590078661@linuxfoundation.org>
+Subject: [PATCH 6.6 0213/1167] tracing/probes: bound symstr stores to reserved length
+Date: Fri,  4 Dec 2026 18:54:00 +0900
+Message-ID: <20261204100707.615224680@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -69,49 +68,64 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Shao Mingyin <shao.mingyin@zte.com.cn>
+From: Yifan Zhang <yfzhang23@stu.pku.edu.cn>
 
-[ Upstream commit 7c972e73641cbe5f77f63c336de15c7a30268d49 ]
+[ Upstream commit 2fc0b3070d6d5dcecfed43cd0e62aa0fd4b4315c ]
 
-ata_mselect_control_ata_feature() rejects enabling CDL while NCQ
-priority is enabled, but unlike its other error branches it returns
-without setting *fp.
+Traceprobe calculates dynamic string sizes before storing the values.  A
+probed pointer can change between those passes, so
+fetch_store_symstrlen() can reserve space for a short symbol while
+fetch_store_symstring() observes a longer one.  The store path then
+overwrites the trace record.
 
-ata_scsi_mode_select_xlat() initializes fp to 0xffff and, when the
-handler fails, adds the offset of the mode page in the parameter list
-to it, i.e. the length of the mode parameter header and of the block
-descriptors. As fp is a u16, this wraps around, so the resulting sense
-data reports the byte before the mode page, i.e. the last byte of the
-mode parameter header or of the block descriptors, as the FIELD
-POINTER, instead of the byte containing the CDL_CTRL field that
-requests enabling CDL.
+Format the symbol into a temporary KSYM_SYMBOL_LEN buffer and copy only
+the bytes that fit in the reserved field, including a trailing NUL.
+Update __data_loc with the length actually stored so consumers do not
+read beyond the truncated value.
 
-Set *fp to 4, i.e. to the byte containing the CDL_CTRL field, like the
-branch rejecting an invalid CDL_CTRL value does.
+Link: https://lore.kernel.org/all/179378621331.55520.2052332247156241151@stu.pku.edu.cn/
 
-Fixes: df60f9c64576 ("scsi: ata: libata: Add ATA feature control sub-page translation")
-Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
-[cassel: set *fp to 4, the offset of CDL_CTRL in the mode page]
-Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
-Link: https://lore.kernel.org/r/20261103205448.931471-17-cassel@kernel.org
-Signed-off-by: Niklas Cassel <cassel@kernel.org>
+Fixes: b26a124cbfa8 ("tracing/probes: Add symstr type for dynamic events")
+Signed-off-by: Yifan Zhang <yfzhang23@stu.pku.edu.cn>
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/ata/libata-scsi.c | 1 +
- 1 file changed, 1 insertion(+)
+ kernel/trace/trace_probe_tmpl.h | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/ata/libata-scsi.c b/drivers/ata/libata-scsi.c
-index 74a3c7aedca91..b56f71948f701 100644
---- a/drivers/ata/libata-scsi.c
-+++ b/drivers/ata/libata-scsi.c
-@@ -3887,6 +3887,7 @@ static int ata_mselect_control_ata_feature(struct ata_queued_cmd *qc,
- 		if (dev->flags & ATA_DFLAG_NCQ_PRIO_ENABLED) {
- 			ata_dev_err(dev,
- 				"NCQ priority must be disabled to enable CDL\n");
-+			*fp = 4;
- 			return -EINVAL;
- 		}
- 		ata_dev_dbg(dev, "Enabling CDL\n");
+diff --git a/kernel/trace/trace_probe_tmpl.h b/kernel/trace/trace_probe_tmpl.h
+index 2caf0d2afb322..6991ab3b9e0b9 100644
+--- a/kernel/trace/trace_probe_tmpl.h
++++ b/kernel/trace/trace_probe_tmpl.h
+@@ -87,15 +87,27 @@ fetch_store_symstrlen(unsigned long addr)
+ static nokprobe_inline int
+ fetch_store_symstring(unsigned long addr, void *dest, void *base)
+ {
++	char namebuf[KSYM_SYMBOL_LEN];
+ 	int maxlen = get_loc_len(*(u32 *)dest);
+ 	void *__dest;
++	int len;
+ 
+ 	if (unlikely(!maxlen))
+ 		return -ENOMEM;
+ 
+ 	__dest = get_loc_data(dest, base);
++	len = sprint_symbol(namebuf, addr);
++	if (len < 0) {
++		*(u32 *)dest = make_data_loc(0, __dest - base);
++		return 0;
++	}
++
++	len = min(len, maxlen - 1);
++	memcpy(__dest, namebuf, len);
++	((char *)__dest)[len] = '\0';
++	*(u32 *)dest = make_data_loc(len + 1, __dest - base);
+ 
+-	return sprint_symbol(__dest, addr);
++	return len + 1;
+ }
+ 
+ /* common part of process_fetch_insn*/
 -- 
 2.53.0
 
