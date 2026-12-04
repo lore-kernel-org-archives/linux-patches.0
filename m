@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385285;
-	b=s6ZCFUvhlyd81Khqs6CXl2zd+iVIZCw0DDmf8m0dI20ECGx6cWKc6y/eEeV2p+tyf+zd
-	 io4FIa9T+Bg1mUhwkUylyc4V0gjCs9YmZrxpLjhuXHTT63f3Ez2aB6+paW6TvvLR2OFde
-	 LThFvlN5N0SLVb6vEgPHrJRy8zuNegX26l90h5ooZnIOvEcYZ3LiTVy8+QkcHBe0/RGqh
-	 IK3AbV4XLCbGiTgyK+S7jH7yodSn0IuWnAfH/99ofAUWYV3x01bb6XtmvMpZQBdJfpN52
-	 ZrLNqOD/tmzpuN6PWFfuiPK/MMHHUIX+2/ffYxGncVLWWlA0EQBXMD2FXw1JuOhkvzA==
+	t=1796385287;
+	b=rcDIc98Dm8+hbzssSJ5olr0112AH67FSS+Q3KQ+DscexuGmxm9+m1wz5UEavZI5bGZim
+	 1rEBMrYmKPkW/AN/l/2miphuhhYGoFnniwJPSV9iEQwuZqOm0MOSQ4dhhY1/DOuk6jHgL
+	 yvklb6TLhIOftBnV76YlsiBvuxETTuqYZvUO/2e2lYyq32vGBbKxnaUdaDnfW74velQF8
+	 WD2FfpY/KA3q2NSNjjY0W0RRZdl08RN6aZyN7pNBSHaZGpcr/kGGZoC06fcgzdoVj6Xnn
+	 a0z4pec3aABxHvfoJ9KQtUNCIzBv2aQ49nGpZIIFT/Ita3zd3jRkHAW0cWi3Zley/Xw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385285;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385287;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=MEtLO+yBYFUTZR4jLLQm8AzuomCO+I33mMFm/ihChBM=;
-	b=Jt7QJVB9iNnc8UoDVbEGj28xsfWTh0zdWG+VMl7hd8xccVTHEAFp5N2C7lmZpofgmuEi
-	 Ence4GekUQdJMlSpR//KU1VBspIDYRPv6XbG6lTNrEe/tqMkOAXsB3G3Mds8KQWMSJEVv
-	 Ma1ejBv6jm8afuBqnDS8VKnDpbne2B7n/WLxTrVUZCSg3Xmkr5m9+kry+e3qxN6v1t0UM
-	 g1q+JkmzAGB85T2FtjpzfuCou/UYevoZXDKEmt5EFaID4ocHHhqazwxXQm9wn5axsTy1o
-	 671LSo3ZWuXnUQMhuHr9iczb44PJbLXr+VbUXj8UzBMS7ayHIolwH+V8TjvqUW3BM9g==
+	bh=mQTFdzDQjm5EJ8/5LBKiFvcVVHZGqprzPowvxFs55lE=;
+	b=DaB52CksnM9FiFhlvHFczYwzOHZdil8ouDV24VQp7pd1TBNApZJtcA5p5c+zIwKWJ8Qo
+	 Nlbg+/rmkr6iZOoVaZbiJK2VA0mbrrRgdapgbr6Ru8zofQSUzXzLXPo/MLsNq5UQ69/pN
+	 IoK9+ddYgtts1POA2r4s7kTqJY6xjDPZx45O3zvV09UTAn0roOzZTlQVJoHfGnB43wZ1h
+	 zPIsoHTZetPDdBNcrcFIk5eGCRTOXbEkg0HnreGNIYaghI3UlG1PvnXReJ2SQAibW2r7p
+	 MHr+JDABr6dp3R0DwdzBgYwTL1JVVTGeQgbreXZJzB0YN/iUEGiMoaJRW2jr/u9gvuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IKL1gGTv;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="K5J+/OCQ";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAF24606A33A;
-	Fri,  4 Dec 2026 11:54:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC7A1606A330;
+	Fri,  4 Dec 2026 11:54:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IKL1gGTv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F8B71F0092C;
-	Fri,  4 Dec 2026 11:54:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=K5J+/OCQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 051E81F000C2;
+	Fri,  4 Dec 2026 11:54:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385284;
-	bh=MEtLO+yBYFUTZR4jLLQm8AzuomCO+I33mMFm/ihChBM=;
+	s=korg; t=1796385287;
+	bh=mQTFdzDQjm5EJ8/5LBKiFvcVVHZGqprzPowvxFs55lE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IKL1gGTvEumoTJDQOTcrMyCoUJszTklIfixD72BbXUrA1MrJb+6FT45Vj7Egw0hQW
-	 Orq0jFdr9c9cewzGr+9WgxvCAVdfeMEPm3xo2MzyYgmk9yjtitEh8tBl9QSadQpigg
-	 9TBsNTPhFN1oNRnAJuUVjyBvfIoLAH9yXF/SJxTY=
+	b=K5J+/OCQtwbEN4OBcTdLCvXdJizkKmXAogx+KBHwSpuBXhnJetLsyFotWu29OKWMh
+	 tr2S/Fa+y9W+cEXiVj5IZ6E7c98CIa/blk7Wm3ueFIHblglsYnV6e+pljUs+dZDfFz
+	 YFuaTRlGwxWoWB5c8kxFrviQ2i21jOowsNQnU5Nc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Anfernee Cao <anferneemelokc5@gmail.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	Ian Ray <ian.ray@gehealthcare.com>,
+	Haibo Chen <haibo.chen@nxp.com>,
 	Ulf Hansson <ulfh@kernel.org>
-Subject: [PATCH 6.6 0491/1167] mmc: mmci: fix DMA channel leak when mmc_add_host() fails
-Date: Fri,  4 Dec 2026 18:58:38 +0900
-Message-ID: <20261204100714.851440989@linuxfoundation.org>
+Subject: [PATCH 6.6 0492/1167] mmc: sdhci-esdhc-imx: map unsupported driver type to Type B
+Date: Fri,  4 Dec 2026 18:58:39 +0900
+Message-ID: <20261204100714.877803188@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -67,48 +69,71 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Anfernee Cao <anferneemelokc5@gmail.com>
+From: Ian Ray <ian.ray@gehealthcare.com>
 
-commit 2d8927fadbf95e2d2dfa95bcc73882d6e19c2ce4 upstream.
+commit d35d93c2902592a84347a15deac4d67a323694c9 upstream.
 
-mmci_probe() calls mmci_dma_setup(), which acquires the RX and TX DMA
-channels via dma_request_chan(). These channels are not managed by
-devres, and are released only by mmci_dma_release().
+Since commit 5a52c5701a67 ("mmc: core: Fix host controller programming
+for fixed driver type"), the eMMC driver strength is passed directly to
+mmc_set_driver_type(), which propagates the value through ios.drv_type
+all the way to sdhci_set_ios().  For value 4, SDHCI correctly warns:
 
-If the following mmc_add_host() fails, probe jumps to the clk_disable
-label, which only disables the clock. As probe then fails,
-mmci_remove() is never called, so both DMA channels are leaked.
+  mmc2: invalid driver type, default to driver type B
 
-Release them by adding a dedicated unwind label, reached only after
-mmci_dma_setup().
+The host driver type has no effect on this controller: esdhc_writew_le()
+never programs the driver-type field of SDHCI_HOST_CONTROL2.  Hook
+set_ios() and force drv_type to the always-valid Type B, so that SDHCI
+never sees an unsupported value.
 
-This issue was found by manual code inspection.
+Tested on i.MX8MP (usdhc3, eMMC in HS400) with
+`fixed-emmc-driver-type = <4>`: the warning is gone and the HS_TIMING
+register contains 0x43 as expected.
 
-Fixes: b38a20f29a49 ("mmc: mmci: fix return value check of mmc_add_host()")
+Fixes: 5a52c5701a67 ("mmc: core: Fix host controller programming for fixed driver type")
+Link: https://lore.kernel.org/all/20260926122908.866-1-ian.ray@gehealthcare.com/
 Cc: stable@vger.kernel.org
-Signed-off-by: Anfernee Cao <anferneemelokc5@gmail.com>
+Suggested-by: Adrian Hunter <adrian.hunter@intel.com>
+Signed-off-by: Ian Ray <ian.ray@gehealthcare.com>
+Acked-by: Adrian Hunter <adrian.hunter@intel.com>
+Reviewed-by: Haibo Chen <haibo.chen@nxp.com>
 Signed-off-by: Ulf Hansson <ulfh@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/mmc/host/mmci.c |    4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/mmc/host/sdhci-esdhc-imx.c |   17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
---- a/drivers/mmc/host/mmci.c
-+++ b/drivers/mmc/host/mmci.c
-@@ -2418,11 +2418,13 @@ static int mmci_probe(struct amba_device
+--- a/drivers/mmc/host/sdhci-esdhc-imx.c
++++ b/drivers/mmc/host/sdhci-esdhc-imx.c
+@@ -1088,6 +1088,20 @@ static void esdhc_reset_tuning(struct sd
+ 	}
+ }
  
- 	ret = mmc_add_host(mmc);
- 	if (ret)
--		goto clk_disable;
-+		goto dma_release;
++static void sdhci_esdhc_imx_set_ios(struct mmc_host *mmc, struct mmc_ios *ios)
++{
++	/*
++	 * This controller has no driver-type control: esdhc_writew_le()
++	 * discards the driver-type field when writing SDHCI_HOST_CONTROL2.
++	 * The programmed value is therefore irrelevant, but SDHCI rejects
++	 * non-SD values such as 4 (eMMC 40 ohm, from fixed-emmc-driver-type).
++	 * Force an always-valid Type B.
++	 */
++	ios->drv_type = MMC_SET_DRIVER_TYPE_B;
++
++	sdhci_set_ios(mmc, ios);
++}
++
+ static void usdhc_init_card(struct mmc_host *mmc, struct mmc_card *card)
+ {
+ 	struct sdhci_host *host = mmc_priv(mmc);
+@@ -1735,6 +1749,9 @@ static int sdhci_esdhc_imx_probe(struct
+ 		host->mmc_host_ops.init_card = usdhc_init_card;
+ 	}
  
- 	pm_runtime_put(&dev->dev);
- 	return 0;
- 
-+dma_release:
-+	mmci_dma_release(host);
-  clk_disable:
- 	clk_disable_unprepare(host->clk);
-  host_free:
++	/* No SDHCI driver type control */
++	host->mmc_host_ops.set_ios = sdhci_esdhc_imx_set_ios;
++
+ 	if (imx_data->socdata->flags & ESDHC_FLAG_MAN_TUNING)
+ 		sdhci_esdhc_ops.platform_execute_tuning =
+ 					esdhc_executing_tuning;
 
 
