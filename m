@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382696;
-	b=fgnyU8CHU5XGf8hJKVhK1m54t/oCjwbxI47onWXoSKys/wmgxrRXctZinq/6iw5HTq3u
-	 BgwPn3PmwvO9hyCFHhqzAiKjDvcVvW3c3mD+xa04xpWnpExyOkeSX4NX3Jf/rjDTrMQGv
-	 Jf0K0qG59Kq6KYaHoAQKdcucanBlyBHjczb1p4i3Gibt7mZc7j3kEEAV+PDXtSBhLKdvo
-	 LN2e7wYJ1KzJjjYSl6SqC+b1gu1omR7D/n3wqVYIbabEKx+wMNTwuz9RHo+vzgoIclfqd
-	 plgib4ek51Stnn3z/pVQv9mP4z9KCPGaUrKVYPIIdanf5XntlpxoanH3Bt9mpRnm7pw==
+	t=1796382699;
+	b=1zRdyh1h1EFP73NBs4zXxITHnldBjgoGI4sPQN0lnozY8ybdfZ3gWNtIP5GQmnHxl+LV
+	 4xY/c7hFJj2/LxCaR1gHuL0L5s5TVdtgltcgG09Et+Rftidnui4LUzDTEUIBq8Re+Uan7
+	 wQcMH7dNX12ToSs8altmyYzQ3GFbL0PgNKp5X6U0rpBL96FJv4YZrPaTi34RgFwmESoT3
+	 RoFwA5KSQR9hwrleN1mtfF8sdM+Zb9KiHRyCxlSZ8pOsVjEOtI4d5RF7Iy0EZsutVykKB
+	 RlNDty3s/cAb6DZ1KovvBnJPUrDi+UFZIHwmMLe6C16yG88Zwb/IEJPCuRbrZH2OoJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382696;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382699;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=6ivhWSE0JTwLm106DLyafNOd2UyNXlkPUJZBupyfT2g=;
-	b=Fdnk9AgqRLVgx70+qg4YN6VQd0ldJJdcLwwaHkzvjRUL9Rl8WaV3CGdqsQY7nHsd8dGK
-	 +/UEYF5aU9HIx37Y0aSSne01/+x+rER/or2Qj0Vrm2fsleGppctDBpL3R6rpDTN9kT3Wj
-	 Y5//XtRu2zAbcY7Y/Jo4AbvoW5PcbuHwaVBz3RNVYq/u3kllHqlk52hwXSH4B1cy3W33N
-	 dBS5Cwv7yo949CS4kuPHfgV9EgK6mPNUze9zzGWbgVHdqqTLUOpSMRxdMfejdLbORgtPY
-	 xzzWpj2thxiopbGsxJsXSQA1fPLr8mRmNs3LHGlUaIaxrj187lE5cNqJsoTcnCwwrnA==
+	bh=Rxpr0w665kn1WTJyxv3sZxI2Ek6yRvHkHeJvupthWAc=;
+	b=I4lrJsLyL6eytRUUJ33rmd2OYtnSYhgBoSDW6k/zDHfp2zGb48mNuEcL5kTHKtdRndVU
+	 G9TlFTTxOkA5s6C1VkkFpEpamAuDA71aaXSZ33W+QCFtBDEQ3F/PgTKXEUOScrG0MQX8b
+	 OwVgHI00fpg4KIlnrY4lcNFrhdRijdF5LqIDfscRhxaWP7a94q3wJq6ZSH0JVt7AM8PXi
+	 yEmHF6sgHw78rvwoFtGMc41m7eM7alJ+IaJ5Ia6GDjH0aammMe9jPdyzUa1SCHwj4TibK
+	 libXTo67j1wMTjvD9SOhN1x+Z33WPbVRystGJr+cuzq+kXnRovU3Lkvu4EoUwtELZow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="1/qix+ps";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Np6/qxrH";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAF8D606A322;
-	Fri,  4 Dec 2026 11:11:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61A2F606A322;
+	Fri,  4 Dec 2026 11:11:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1/qix+ps
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 512831F000C2;
-	Fri,  4 Dec 2026 11:11:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Np6/qxrH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D44F51F000C2;
+	Fri,  4 Dec 2026 11:11:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796382696;
-	bh=6ivhWSE0JTwLm106DLyafNOd2UyNXlkPUJZBupyfT2g=;
+	s=korg; t=1796382699;
+	bh=Rxpr0w665kn1WTJyxv3sZxI2Ek6yRvHkHeJvupthWAc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=1/qix+ps4Nzy4T7JsXzd42pB9NVuKspm97YIr5D8ouWTuEZC5YL64tnL1ufvP0dN0
-	 x42FtIt2sfO8hCYutY5xNhAWskGPHrQFBX/5roiqtXcs7UbziJTuTG3UXLA41R7NIS
-	 APkQYdzcAfHsj3Q8h7J+vFKBHJ0LqB5VResBeIGM=
+	b=Np6/qxrH65vjrpZFH4Tv9HgoFmi6KyLq1nUsdFLplQg4aRoNSMMez4O6Qvq9CfmQy
+	 qRcSk3Si13d6vfUPc3P2GCuAk3FrheBvu+NnS+gp9+8oU8HJVYWlGB19NrWO+wRsz9
+	 GdieW6zjg6/fYPDCwvHX5Z+8NfOL6KuX20gZjZUw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Yaohan Li <shunsheng1218@gmail.com>,
 	Christoph Hellwig <hch@lst.de>,
+	Shao Mingyin <shao.mingyin@zte.com.cn>,
 	Keith Busch <kbusch@kernel.org>
-Subject: [PATCH 6.18 565/703] nvme: stop asynchronous event work before ANA teardown
-Date: Fri,  4 Dec 2026 19:07:44 +0900
-Message-ID: <20261204100642.801094733@linuxfoundation.org>
+Subject: [PATCH 6.18 566/703] nvmet-fc: reject duplicate queue IDs on Create Connection
+Date: Fri,  4 Dec 2026 19:07:45 +0900
+Message-ID: <20261204100642.825304928@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100627.522266145@linuxfoundation.org>
 References: <20261204100627.522266145@linuxfoundation.org>
@@ -68,65 +68,61 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yaohan Li <shunsheng1218@gmail.com>
+From: Shao Mingyin <shao.mingyin@zte.com.cn>
 
-commit 9b657c565984f28976b1e471e3ce2f81cc269238 upstream.
+commit 153eac284ebf68be74993643e9b2fe2f9b2b1d88 upstream.
 
-NVMe ANA work has several producers, including ANA AER completion,
-namespace scanning and failover processing.
+nvmet_fc_alloc_target_queue() stores the new queue with
 
-An AER completion can queue ana_work for an ANA notice and can
-separately queue async_event_work, which sends the AEN uevent and
-submits the next asynchronous event request.  These work items access
-controller-owned state during asynchronous processing.
+	WARN_ON(assoc->queues[qid]);
+	assoc->queues[qid] = queue;
 
-This issue was investigated and the fix was developed with AI
-assistance (ZCode/GLM-4).
+The queue ID comes straight from the Create Connection LS and is only
+checked against NVMET_NR_QUEUES.  A remote initiator can send a second
+Create Connection for a queue ID that already exists, or send queue ID 0
+which was already created as the admin queue by Create Association.  The
+WARN fires and the old pointer is overwritten: the old queue's base
+reference is never put, so its workqueue, nvmet_sq and nvmet_cq are
+never released.  For the admin queue this also leaves the controller
+reference unreachable from nvmet_fc_delete_target_assoc(), so the
+controller and its subsystem reference leak permanently.
 
-Fixes: 0d0b660f214dc ("nvme: add ANA support")
+Publish the queue with cmpxchg() and destroy the newly created queue if
+the slot is already taken, returning the normal queue allocation error
+to the initiator.  This keeps the existing error path and makes both
+duplicate and admin queue IDs fail cleanly.
+
+Fixes: c53432030d86 ("nvme-fabrics: Add target support for FC transport")
 Cc: stable@vger.kernel.org
-Signed-off-by: Yaohan Li <shunsheng1218@gmail.com>
 Reviewed-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
 Signed-off-by: Keith Busch <kbusch@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/nvme/host/core.c      |    9 +++++++++
- drivers/nvme/host/multipath.c |    7 +++++++
- 2 files changed, 16 insertions(+)
+ drivers/nvme/target/fc.c |   13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
---- a/drivers/nvme/host/core.c
-+++ b/drivers/nvme/host/core.c
-@@ -5063,6 +5063,15 @@ EXPORT_SYMBOL_GPL(nvme_start_ctrl);
- void nvme_uninit_ctrl(struct nvme_ctrl *ctrl)
- {
- 	nvme_stop_keep_alive(ctrl);
-+
-+	/*
-+	 * An AER completion can queue async_event_work; drain it before the
-+	 * controller's final release.  Note that ana_work has additional
-+	 * producers (namespace scanning via nvme_scan_work, and the failover
-+	 * path in nvme_failover_req), which is why nvme_mpath_uninit()
-+	 * separately cancels ana_work after this point.
-+	 */
-+	cancel_work_sync(&ctrl->async_event_work);
- 	nvme_hwmon_exit(ctrl);
- 	nvme_fault_inject_fini(&ctrl->fault_inject);
- 	dev_pm_qos_hide_latency_tolerance(ctrl->device);
---- a/drivers/nvme/host/multipath.c
-+++ b/drivers/nvme/host/multipath.c
-@@ -1406,6 +1406,13 @@ out_uninit:
+--- a/drivers/nvme/target/fc.c
++++ b/drivers/nvme/target/fc.c
+@@ -821,8 +821,17 @@ nvmet_fc_alloc_target_queue(struct nvmet
+ 	if (ret)
+ 		goto out_fail_iodlist;
  
- void nvme_mpath_uninit(struct nvme_ctrl *ctrl)
- {
+-	WARN_ON(assoc->queues[qid]);
+-	assoc->queues[qid] = queue;
 +	/*
-+	 * ANA work can be queued by nvme_handle_aen_notice, nvme_scan_work,
-+	 * and nvme_failover_req. Drain remaining work before releasing the ANA
-+	 * resources.
++	 * Publish the queue only if the slot is still free.  A Create
++	 * Connection may arrive twice for the same queue ID, or with the
++	 * admin queue ID that was created by Create Association; replacing
++	 * the old pointer would leak that queue and its controller
++	 * reference forever.
 +	 */
-+	cancel_work_sync(&ctrl->ana_work);
-+
- 	kvfree(ctrl->ana_log_buf);
- 	ctrl->ana_log_buf = NULL;
- 	ctrl->ana_log_size = 0;
++	if (cmpxchg(&assoc->queues[qid], NULL, queue)) {
++		nvmet_sq_destroy(&queue->nvme_sq);
++		goto out_fail_iodlist;
++	}
+ 
+ 	return queue;
+ 
 
 
