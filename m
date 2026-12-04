@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386476;
-	b=evWeMF8D2K8f5KLKMTNakj37F5ISSQDCiw2XxztOUCP6Ihbnb16Mmrveu1yjZqwEUmdL
-	 uOkzD5P8Tk/GwAM/d8Ed6dKsjkYuyP+FJguiUP9uvwzMYwc+qwAcAEdIv3wcX50lTJDLp
-	 DekJHK6lKyrx10ebpjDLwZakHJIhNtZTNGoFtxG5VCE/pKJWTjZ/L+5PTJYV6ybYg/zaM
-	 9VGD0q9wb379e3SwY/AF1j5wankg5QVE5bYgXvp69wWrrsHJLnZMzmAx4dTm/iTu9EnC8
-	 bJxAFE3smbvNf85M+H3jSK6CMr87H+41hkbQsWpgPa2l1rF3XwoLw5Pl8MN6urwBTdQ==
+	t=1796386478;
+	b=Ir3DNj8WPDShg+i0o1Ufc/ccqZ6a7HM2+eVUeOFvL2hhEQJKT3PqX0V8QSIoIYe5jygi
+	 aTFTNI7xxVnCj9SCc6nJ0rQ5g2r84epeWQn45Qysr1UI1wYvvI1tRjjn6x5jtvtYXns/2
+	 JZfA1SieyxAIbBN4rME744cpgnZArQkbpveInjerI0LECuwsUFGKECKNjkXmEy2f0LL7a
+	 k7YGLghSj5wMThR94103XSFmD8K3vMhFHgPs9yunWBgbtosQqvuY9/aFm+Dk62iD9sbTU
+	 L6DEdQ3MbMoLm5e5E37e+RvBOF2l8w0Et8qmDXWmXBZE6Z44oD11TccS2Cu+JWrnGAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386476;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386478;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=tasiy2WJkdexvBzLZc2U7dnUvtTOzRtYKatZqjM5eWQ=;
-	b=T2imZEwwK1JplvKiAH6QdHPqjhCMo3uZSgNik+7cIhvGgym5EsbIGZxF6CjZNKpKC4az
-	 Scs/+YnzlzFfN1NQEPvkeszBiHjLH+Yq1SO3jLSXUW4naACb3e3mdhCgVyTNQco6Ccj2+
-	 fUGvDaHDFncIo8jcorR7v+vH8ofxUpePROjVO7Vl8n/Lus5HMH0kGvsWAiUR0VgQcoPIn
-	 qpudFm0FfYgv1qz8D3M1FmuW42YtsM0TG+eICSVFshePptZxqY1ekwdeOX8itPrIH7fkW
-	 J3N8ohAU7tADXyosGoHAAfGG8Zy6c0+dmtn2O9lNzBxTq93pArK0ddwmTkTxIxuUYaw==
+	bh=fyhSv9vB4kSx1y2mt1ttgZtRCOjLZsDeoaG3GjuBZz0=;
+	b=37dcwMkA7xP36RNG05MA+3xsxri8YKgc3AlleVwFcIRQOIKR+xWyCJvq5iLnewcQBmff
+	 Mghdy4UvOoxvgByELb1gUsz211Ar/x0ziywkX9Az6BOWoIZdRhWZYzB5j5rWDjBtTLK83
+	 hnIZuG3JDGLTFS8LerQ6c9g5Fg4ITKyTFnDtI2TP6rY55AXYvZ1w1NpEzBtzTVDkaVum3
+	 fI3igwArfWzvX3t1VidshRmkvY3BIQoH2ely+fmEx8Ac/KAbed+nujstcLFGE1XxsqXLy
+	 BhgGg+5haQlK543JkwfUxTnUq+4iEn1BwcSzdjOx5uXp4GcpuIp19rvs+PKbU13YSlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IZ3avc2l;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WdKI70s+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 374CC606A322;
-	Fri,  4 Dec 2026 12:14:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AF8E606A322;
+	Fri,  4 Dec 2026 12:14:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IZ3avc2l
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A93A01F00935;
-	Fri,  4 Dec 2026 12:14:35 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WdKI70s+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8D111F00935;
+	Fri,  4 Dec 2026 12:14:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796386476;
-	bh=tasiy2WJkdexvBzLZc2U7dnUvtTOzRtYKatZqjM5eWQ=;
+	s=korg; t=1796386478;
+	bh=fyhSv9vB4kSx1y2mt1ttgZtRCOjLZsDeoaG3GjuBZz0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IZ3avc2l/0m/XJ8UfIAzPnChfKPmu/HRVOrSl1XplcetJ+qeWEeZui9VAraFity/o
-	 RNObC1HHYeF71dnr1ldYyXoDUKO4HjqthBw+i9vHCh29gMdrBQNLCDhjHJsi55lN1y
-	 T0/sZTDN34WTTQXqSf0F7CzDJVAUx7UNVoEeW4KI=
+	b=WdKI70s+chIl6YnKRU3+7RlIP38ZIJ0CSgQZKS5Qube/ThRz/mcnUJpA+xi2unFVP
+	 L2wG10C+u8jn7TolvtrGetGSDKRjOlRTBjnZN/daskyETYfIsdwibkqmL4sFrsRFNu
+	 WW6KOFzjc0cvnL8it2PTKO8QPVm9wfgtT8pGPrWo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Rui Salvaterra <rsalvaterra@gmail.com>,
 	Pavan Chebbi <pavan.chebbi@broadcom.com>,
 	Simon Horman <horms@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0977/1167] tg3: Dont fail probe if 31-bit coherent DMA mask is unsupported
-Date: Fri,  4 Dec 2026 19:06:44 +0900
-Message-ID: <20261204100727.645125586@linuxfoundation.org>
+Subject: [PATCH 6.6 0978/1167] tg3: Skip management FW version when APE firmware is not ready
+Date: Fri,  4 Dec 2026 19:06:45 +0900
+Message-ID: <20261204100727.672703190@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
 References: <20261204100702.047403948@linuxfoundation.org>
@@ -72,97 +71,79 @@ Content-Transfer-Encoding: 8bit
 
 From: Pavan Chebbi <pavan.chebbi@broadcom.com>
 
-[ Upstream commit 686b8dbcedf8773dc505f9f315a0551c0bca70a3 ]
+[ Upstream commit 70e57e1255e06fd7a22d45dd2bf854200fcbd575 ]
 
-Commit 614f4d166eee ("tg3: Set coherent DMA mask bits to 31 for
-BCM57766 chipsets") lowered the coherent DMA mask to 31 bits as a
-workaround for a spurious address overflow error in the hardware.
-The result of dma_set_coherent_mask() is fatal to probe, so on
-platforms that cannot satisfy such a mask the device fails to probe:
+When the APE firmware is not present or not ready, for example when
+the NCSI component is missing in the NVRAM, tg3_read_fw_ver() still
+calls tg3_read_dash_ver() after tg3_probe_ncsi().  The signature and
+ready checks that tg3_read_dash_ver() used to make were moved into
+tg3_probe_ncsi(), which only sets the NCSI flag and does not stop the
+caller.  The driver then reads the APE firmware version register, which
+holds no valid data in this state, and ethtool -i shows an invalid
+"DASH" string with a garbage version.
 
-  tg3 0000:01:00.0: Unable to obtain 64 bit DMA for consistent allocations
-  tg3 0000:01:00.0: probe with driver tg3 failed with error -5
+Make tg3_probe_ncsi() return whether valid, ready APE firmware was
+found, and read the version only in that case.  Otherwise just report
+the bootcode version.
 
-This was reported on a Mac mini (Macmini6,2, BCM57766) running a
-kernel built without CONFIG_ZONE_DMA and with IOMMU passthrough as
-the default. Without CONFIG_ZONE_DMA, dma_direct_supported() only
-accepts a mask narrower than 32 bits if it covers the highest
-physical memory address, so with direct mapping a 31-bit coherent
-mask is rejected whenever memory extends above 2GB.
+This was seen by a user on BCM5719/BCM5720 with no NCSI component in
+the NVRAM.  With this change, ethtool -i displays only the bootcode
+version.
 
-Treat the 31-bit mask as best effort.  If it is refused, warn and fall
-back to the mask used before 614f4d166eee, so that the device still
-probes.  Platforms that accept the mask are unaffected.  Where it is
-refused, 614f4d166eee never protected the device, it only stopped it
-from probing, so this restores the behaviour of kernels before that
-commit.  Warn when a status block lands at an address matching the
-pattern described in 614f4d166eee, so that a resulting TX timeout can
-be identified.
-
-Fixes: 614f4d166eee ("tg3: Set coherent DMA mask bits to 31 for BCM57766 chipsets")
-Reported-by: Rui Salvaterra <rsalvaterra@gmail.com>
-Link: https://lore.kernel.org/netdev/CALjTZvYKHWrD5m+RXimjxODvpFPw7Cq_EOEuzRi1PZT9_JxF+g@mail.gmail.com/
+Fixes: 165f4d1cb3d7 ("tg3: Fix the setting of the APE_HAS_NCSI flag")
 Signed-off-by: Pavan Chebbi <pavan.chebbi@broadcom.com>
 Reviewed-by: Simon Horman <horms@kernel.org>
-Link: https://patch.msgid.link/20261118105408.1076095-2-pavan.chebbi@broadcom.com
+Link: https://patch.msgid.link/20261118105408.1076095-3-pavan.chebbi@broadcom.com
 Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/broadcom/tg3.c | 21 ++++++++++++++++++---
- 1 file changed, 18 insertions(+), 3 deletions(-)
+ drivers/net/ethernet/broadcom/tg3.c | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
 diff --git a/drivers/net/ethernet/broadcom/tg3.c b/drivers/net/ethernet/broadcom/tg3.c
-index 6983e0680e4b9..682c1420fa5a7 100644
+index 682c1420fa5a7..a5777722c527d 100644
 --- a/drivers/net/ethernet/broadcom/tg3.c
 +++ b/drivers/net/ethernet/broadcom/tg3.c
-@@ -8769,6 +8769,13 @@ static int tg3_alloc_consistent(struct tg3 *tp)
- 		if (!tnapi->hw_status)
- 			goto err_out;
+@@ -15913,20 +15913,26 @@ static void tg3_read_mgmtfw_ver(struct tg3 *tp)
+ 	}
+ }
  
-+		if (tg3_asic_rev(tp) == ASIC_REV_57766 &&
-+		    (lower_32_bits(tnapi->status_mapping) & 0xffff0000) ==
-+		    0xffff0000)
-+			dev_warn(&tp->pdev->dev,
-+				 "Status block at DMA address %pad may cause TX timeouts on this device\n",
-+				 &tnapi->status_mapping);
+-static void tg3_probe_ncsi(struct tg3 *tp)
++/* Returns true if valid, ready APE firmware is present, regardless of
++ * whether it advertises NCSI (it may be DASH or SMASH).  Sets APE_HAS_NCSI
++ * if the NCSI feature is advertised.
++ */
++static bool tg3_probe_ncsi(struct tg3 *tp)
+ {
+ 	u32 apedata;
+ 
+ 	apedata = tg3_ape_read32(tp, TG3_APE_SEG_SIG);
+ 	if (apedata != APE_SEG_SIG_MAGIC)
+-		return;
++		return false;
+ 
+ 	apedata = tg3_ape_read32(tp, TG3_APE_FW_STATUS);
+ 	if (!(apedata & APE_FW_STATUS_READY))
+-		return;
++		return false;
+ 
+ 	if (tg3_ape_read32(tp, TG3_APE_FW_FEATURES) & TG3_APE_FW_FEATURE_NCSI)
+ 		tg3_flag_set(tp, APE_HAS_NCSI);
 +
- 		sblk = tnapi->hw_status;
++	return true;
+ }
  
- 		if (tg3_flag(tp, ENABLE_RSS)) {
-@@ -17602,6 +17609,7 @@ static int tg3_init_one(struct pci_dev *pdev,
- 	u64 dma_mask, persist_dma_mask;
- 	netdev_features_t features = 0;
- 	u8 addr[ETH_ALEN] __aligned(2);
-+	u64 test_dma_mask = 0;
+ static void tg3_read_dash_ver(struct tg3 *tp)
+@@ -16005,8 +16011,7 @@ static void tg3_read_fw_ver(struct tg3 *tp)
  
- 	err = pci_enable_device(pdev);
- 	if (err) {
-@@ -17741,15 +17749,22 @@ static int tg3_init_one(struct pci_dev *pdev,
- 		persist_dma_mask = dma_mask = DMA_BIT_MASK(64);
- 
- 	if (tg3_asic_rev(tp) == ASIC_REV_57766)
--		persist_dma_mask = DMA_BIT_MASK(31);
-+		test_dma_mask = DMA_BIT_MASK(31);
- 
- 	/* Configure DMA attributes. */
- 	if (dma_mask > DMA_BIT_MASK(32)) {
- 		err = dma_set_mask(&pdev->dev, dma_mask);
- 		if (!err) {
- 			features |= NETIF_F_HIGHDMA;
--			err = dma_set_coherent_mask(&pdev->dev,
--						    persist_dma_mask);
-+			if (!test_dma_mask ||
-+			    dma_set_coherent_mask(&pdev->dev,
-+						  test_dma_mask)) {
-+				if (test_dma_mask)
-+					dev_warn(&pdev->dev,
-+						 "Unable to set 31 bit coherent DMA mask, workaround not applied\n");
-+				err = dma_set_coherent_mask(&pdev->dev,
-+							    persist_dma_mask);
-+			}
- 			if (err < 0) {
- 				dev_err(&pdev->dev, "Unable to obtain 64 bit "
- 					"DMA for consistent allocations\n");
+ 	if (tg3_flag(tp, ENABLE_ASF)) {
+ 		if (tg3_flag(tp, ENABLE_APE)) {
+-			tg3_probe_ncsi(tp);
+-			if (!vpd_vers)
++			if (tg3_probe_ncsi(tp) && !vpd_vers)
+ 				tg3_read_dash_ver(tp);
+ 		} else if (!vpd_vers) {
+ 			tg3_read_mgmtfw_ver(tp);
 -- 
 2.53.0
 
