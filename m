@@ -1,84 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796430554;
-	b=BtHpkcrrYZexwC+zXRm55uQE32eKXXmfAFP5lpdbSuuih+WnbqIxzMIz89vIuAujk5Nu
-	 rQGptuiZO65bBTuswq8IPtUZzVsEOHiJR0xnGU5ilY3+fLv+2b7OUNNzpmsWbjD329hIA
-	 SViybSAeWsOPapYxJiCaquNbsXRIoL1XH4IVRVcbVbMYh9O8ccJv3NkwIQMPFG01d8mCF
-	 pJj8/khAFsoIrMzr/BF+F+UID7IIHMQ/6nF9Z8mksanXf3fiCtMRgNbglHTl1UuCoaOgm
-	 ssfxNvPYXgahdSZIJu5x1HODBpewTYZmMB9tbXbOcCe7kwW/kspuGxE6h4iDqwu70Xg==
+	t=1796432789;
+	b=zwn6MnL3+RFzlDFXZG1j5iTWzPL0z4eU0eORG5ZFvefQERiTlQ1AuSnkwULdJY3Ve8XA
+	 f9nhIQfIHdGAf5UC24HJrxn4BT75vZH3QtleG7eMkYjgU9h6zAvUj4O5uNedTG5ecBRyS
+	 6+hCCE2KD0pQRRgKLHbpH08io/nLl3blm5g7YMOYEFHkpgQFVQ620YEi3JAgFJk/rtywG
+	 0dUX1xoyf4VwGc2Ez7SeAqdXdhdBrKM6iG1v9oO/bjFg1dW2SANhh7ycOHDR/1vMkHbwc
+	 us6nyyP5PDU5ENyEM4TKTDtO4ZYSP3y3juNS2QlDuclGRuMYJfAfyxonOhaLJ+Kk3wA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796430554;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
-	 X-Spam-Checker-Version;
-	bh=bZ+dfe5DAalpGB9NCHuBmwiRNm13yzKfNXhG3m6pwOw=;
-	b=eZERz04tafqmJnTH6L0uGa4yuaUYAt0a0tRFrqLCUvpqmTCNYY5B5ceDEVWIxPfo8MUy
-	 aPAmqgt474kNjJwd71F1SL/Sa8Src3/rCty1ep9St4N+ou9WV2KyWRes4N/w/YFaFed7S
-	 2sGx0mxajT19FeXAiwclkqPEw4BTICqPsgUO2Nf1UuTdvrjuzeQphkQrBRFstonEwOy6L
-	 PYUgsjN5uYRluNzVVUiFlwDRwn5oAHDidhxdfje/wQWVW5WGBVfzBtoRYAh/7qej3v60p
-	 gCpezcARkKmgcPKhWlz6MLMmEzrtm5bbQbaPQnW6vh1YTCCNNRY1gSK+c0nc3/mL2KQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796432789;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=xwt5BJig0com8/i+3wrbMgwRxRTbzcFtlA7CPiJrIOM=;
+	b=T8ZBBlumId+Lg/xemMNnSCYgxD9NRI9FXdvtTXHgtkr0bsVfTIJ71ZU3gz6tOq89BijX
+	 hmfK9wWl5YL12JYJN8WI8OemtwsAVoh2PxUXAHXPNxmshcRXXzi0zAsQrP16j3zn3zzD5
+	 kopBNZZ5U8ea7wosDpf5yPgtUjstbg/K0TS1H5ku6eVnER3Xe7rKlfGDMqoqko3XnPgqT
+	 yCmnNvN6vpf46bkiLRSGmY2pi5N55uJ7icxm9rbTqcwIf7jE3O/0N7skn6x2Llxwsntwx
+	 V5eE9br4T+LC5WYQY6Fd7HZGtu79OnbcvPfdTfbwoxhkcn1O0EGB4C2xPJHI3q1Zthw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=SDuTOV3y;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 166DF606A322;
-	Sat,  5 Dec 2026 00:29:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 166DF606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jSr3cJeW;
+	arc=none smtp.remote-ip=209.85.160.173
+Received: from mail-qt1-f173.google.com (mail-qt1-f173.google.com [209.85.160.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8C5D606A32D
+	for <patches@lists.linux.dev>; Sat,  5 Dec 2026 01:06:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8C5D606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=SDuTOV3y
-Received: from localhost (unknown [4.194.122.162])
-	by linux.microsoft.com (Postfix) with ESMTPSA id 19D4920B7178;
-	Fri,  4 Dec 2026 16:28:59 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 19D4920B7178
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796430552;
-	bh=bZ+dfe5DAalpGB9NCHuBmwiRNm13yzKfNXhG3m6pwOw=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
-	b=SDuTOV3y9tyXJEgNy4iS39UeenCHzah8/oM17nxpYle44HwfmApmYbPcFSkBq0OtI
-	 tD5dxcTZ4ipu2KirFrY5Dm6OSpjbAPWv7K8PsaFjoF///T7kiQHOwYkXj/ZlP6hkaj
-	 lO/amItJlW1B/9cJ0JuFAfQqZZX6bRia3yrhYt+Y=
-Date: Fri, 4 Dec 2026 16:28:55 -0800
-From: Jacob Pan <jacob.pan@linux.microsoft.com>
-To: "Tian, Kevin" <kevin.tian@intel.com>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>, "Aneesh Kumar K.V (Arm)"
- <aneesh.kumar@kernel.org>, "linux-coco@lists.linux.dev"
- <linux-coco@lists.linux.dev>, Alex Williamson <alex@shazbot.org>, Alexey
- Kardashevskiy <aik@amd.com>, Bjorn Helgaas <bhelgaas@google.com>, Catalin
- Marinas <catalin.marinas@arm.com>, Joerg Roedel <joro@8bytes.org>,
- "Jonathan Cameron" <jic23@kernel.org>, Jonathan Hunter
- <jonathanh@nvidia.com>, "Krishna Reddy" <vdumpa@nvidia.com>, Lukas Wunner
- <lukas@wunner.de>, Nicolin Chen <nicolinc@nvidia.com>, Robin Murphy
- <robin.murphy@arm.com>, Samuel Ortiz <sameo@rivosinc.com>, Shameer Kolothum
- <shameerali.kolothum.thodi@huawei.com>, Steven Price
- <steven.price@arm.com>, Suravee Suthikulpanit
- <suravee.suthikulpanit@amd.com>, Suzuki K Poulose <suzuki.poulose@arm.com>,
- Thierry Reding <thierry.reding@kernel.org>, "Vasant Hegde"
- <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>, Xu Yilun
- <yilun.xu@linux.intel.com>, Ashish Kalra <ashish.kalra@amd.com>, Herbert Xu
- <herbert@gondor.apana.org.au>, Jonathan Cameron
- <jonathan.cameron@huawei.com>, Tom Lendacky <thomas.lendacky@amd.com>,
- "kvm@vger.kernel.org" <kvm@vger.kernel.org>, "iommu@lists.linux.dev"
- <iommu@lists.linux.dev>, "linux-arm-kernel@lists.infradead.org"
- <linux-arm-kernel@lists.infradead.org>, "linux-pci@vger.kernel.org"
- <linux-pci@vger.kernel.org>, "linux-tegra@vger.kernel.org"
- <linux-tegra@vger.kernel.org>, "patches@lists.linux.dev"
- <patches@lists.linux.dev>, jacob.pan@linux.microsoft.com
-Subject: Re: [PATCH v10 14/18] iommufd/viommu: Identify physical IOMMU
- backing with a tag
-Message-ID: <20261204162855.00002cfc@linux.microsoft.com>
-In-Reply-To: <CO1PR11MB4835B828576D75D3BB1E62CA8C4A2@CO1PR11MB4835.namprd11.prod.outlook.com>
-References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
-	<20261125081121.379481-15-aneesh.kumar@kernel.org>
-	<CO1PR11MB4835458425AAF082CFFBAFF68C4B2@CO1PR11MB4835.namprd11.prod.outlook.com>
-	<20261203155422.GE1074888@ziepe.ca>
-	<CO1PR11MB4835B828576D75D3BB1E62CA8C4A2@CO1PR11MB4835.namprd11.prod.outlook.com>
-Organization: LSG
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.51; x86_64-w64-mingw32)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jSr3cJeW
+Received: by mail-qt1-f173.google.com with SMTP id d75a77b69052e-55d03bfd477so14485251cf.1
+        for <patches@lists.linux.dev>; Fri, 04 Dec 2026 17:06:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796432788; x=1797037588; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=xwt5BJig0com8/i+3wrbMgwRxRTbzcFtlA7CPiJrIOM=;
+        b=jSr3cJeWGxtx7/fwRAF+QXuGOT2rMTvfjx7F1d3SBarkwuNgJy9ARLbsOzKdesjn3e
+         PzcN30WJiLi8jsPj3pWHkMDPe45lRiaY8fgb8WZwQU5ej6emT2WZ2rFWoXjA8u8Y0pv3
+         JCmeNw5CiGs6lDYN7wDF/nEUfcRiZszFBzH16/FHM6qQLzhM92ufwV1OdIn1L0DqWyqd
+         XvZftF+5isjR33g9n0X7LnRRID8t30TWSsS9qd3ulgIPsymkDQ7iHdcyPiuHqXOKJHJi
+         dpHRJqS2zQBAjPz4h6Z0VdyAtHefirhL07m2qarFM8633PBTMUOgxflUmR9951sjvziL
+         Ynkg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796432788; x=1797037588;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=xwt5BJig0com8/i+3wrbMgwRxRTbzcFtlA7CPiJrIOM=;
+        b=PJgEdNdYl41GFs2RxsmFgG8NHLIKoTq5x6XsX23Z3lv5Oi5YPnIYMX00NZUS/fA6tZ
+         dgGTS9kTLwSJ0oiEIWluPXGJAt0qdodPR84mlOhkzr8VeFqnbgJldfhPm2hkBGO/oX/B
+         5rX3dIlfv8j7CohFRyaKntiXzOVkNfnrQbCPLs4UpWCU5zNu/rqslJJ2V5LAByqu+XSR
+         9laOmOXIBwYPSgPQA8eibcPnntvEYVaViya6pFqGsYy7E00fq7zxjJsAL1AI+JL++jtZ
+         r9/LqNdfNPyR+/X0eYhl+sZmF08p9j8XLPVb64Prjaf0DuWq/Kzi6WKPKFjsjDf/Pq/T
+         gvMA==
+X-Gm-Message-State: APuU4Z9HJ1QIFeW9KMKwMZURklRH7VEfq3a1/54qLlZgcwsd7McxoI/u
+	d32KoMQhC/r3WapodqjBMRANZAWt2u7frgVAMbMZP51rhczfLPguFH03
+X-Gm-Gg: AZFdTZf7UT6bOvEAmuYSP6mBBYFrPf5jOeUMHbk398LYbh8c5a6TGRNVP0aMxdpJ6xZ
+	zl1Va8IIEGpEyX7DcmmWmFZkhrS5kt+7s70fsRZmOjNLUTVdskUyS/ZmiqdZB03eYhdelXS3JEn
+	O2fwEKtMXvqPERRpV/QpswMG2uAE16ngVYpGKxYBBtYjyhimsLshvjvSdoW9uUh78MDeuVZtPGQ
+	kjDhxC96vBeaudNJPSNu4rX1biPr5eQ4LlgGJJdAt6pgG5B2AC3kvwzURrqo+rEJyCEebISqjGL
+	0jJsvLAydZEGONXmjWTMOleLjHak5t4AYAgIfm1xX8ia+086YROGOjIKqExhoBRfEaH90f0U3G8
+	pY3dYYpJSYDsqfu3TxhtvUhBCg0TaJ1o6YQNQ3wlBkOu31eqGC59a+vJ3GXQ7p71PVd7c6FFuHj
+	741KMhZu0dDMdemAO/F8d2WiEESk2LalUxd4uBDMzRNyAFOkXcq35p8KlUbFqEd1uFEU35hJ9M1
+	6nFHfK8q1TP2bOO45ofd7kNNnpO2HavII2tWZSDt64ruaXWLL2KXJ17LfwOswCgBVBQxNVekSR5
+	IUHAcYjSkrYy1+/St7bQiCExhHj90Zzykb4ShvIJGv8EClVFAZUaBm0=
+X-Received: by 2002:a05:622a:64b:b0:533:3d48:37ff with SMTP id d75a77b69052e-55e38d63d20mr68560861cf.49.1796432787601;
+        Fri, 04 Dec 2026 17:06:27 -0800 (PST)
+Received: from [10.67.48.245] ([192.19.223.252])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e3666ee05sm33539071cf.20.2026.12.04.17.06.24
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 04 Dec 2026 17:06:26 -0800 (PST)
+Message-ID: <de4bfcb4-ecab-459b-8846-81c94ced00ef@gmail.com>
+Date: Fri, 4 Dec 2026 17:06:23 -0800
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -88,70 +90,44 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 6.12 000/555] 6.12.121-rc1 review
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
+Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
+ torvalds@linux-foundation.org, akpm@linux-foundation.org,
+ linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
+ lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
+ sudipm.mukherjee@gmail.com, rwarsow@gmx.de, conor@kernel.org,
+ hargar@microsoft.com, broonie@kernel.org, achill@achill.org,
+ sr@sladewatkins.com
+References: <20261204100603.988357525@linuxfoundation.org>
+Content-Language: en-US, fr-FR
+From: Florian Fainelli <f.fainelli@gmail.com>
+In-Reply-To: <20261204100603.988357525@linuxfoundation.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-Hi Kevin,
-
-On Fri, 4 Dec 2026 02:49:22 +0000
-"Tian, Kevin" <kevin.tian@intel.com> wrote:
-
-> > From: Jason Gunthorpe <jgg@ziepe.ca>
-> > Sent: Thursday, December 3, 2026 11:54 PM
-> > 
-> > On Thu, Dec 03, 2026 at 06:42:51AM +0000, Tian, Kevin wrote:
-> >   
-> > > this patch and next intend to put that constraint only on the
-> > > legacy usage, probably based on the observation that there is
-> > > only one tsm in a platform so one tsm viommu can support all
-> > > kinds of devices behind different  
-> > physical  
-> > > IOMMUs.  
-> > 
-> > That won't be true for ARM or AMD. Any viommu that has a direct
-> > bypass command queue to the guest must have viommu 1:1 with piommu.
-> > 
-> > For these tsm cases the viommu driver should be selecting if it is
-> > compatible
-> > 
-> > And maybe that is the proper generalization, make all the drivers
-> > work that way and the physical drivers simple always require 1:1  
+On 12/4/26 02:00, Greg Kroah-Hartman wrote:
+> This is the start of the stable review cycle for the 6.12.121 release.
+> There are 555 patches in this series, all will be posted as a response
+> to this one.  If anyone has any issues with these being applied, please
+> let me know.
 > 
-> yes, that way we keep the current semantics. No need of various
-> backing tags as done here.
+> Responses should be made by Sun, 06 Dec 2026 10:04:57 +0000.
+> Anything received after that time might be too late.
 > 
-> >   
-> > > We have two options here. One is to inherit the current uapi
-> > > definition for tsm then abandon this patch. otherwise to not
-> > > break the existing uapi we'd better introduce a new viommu_alloc
-> > > flag to explicitly mark the viommu as CC type which then can be
-> > > defined with a different semantics from legacy.  
-> > 
-> > Not sure I see the uAPI issue? The VMM basically needs to know the
-> > rules for the viommu it selected when it selects it. If it is a 1:1
-> > with physical or not is baked into the selection, I Think, or should
-> > be returned by one of the driver's GET_INFOs ?
-> >   
+> The whole patch series can be found in one patch at:
+> 	https://www.kernel.org/pub/linux/kernel/v6.x/stable-review/patch-6.12.121-rc1.gz
+> or in the git tree and branch at:
+> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-6.12.y
+> and the diffstat can be found below.
 > 
-> the 1:1 restriction is written in current uAPI description, while
-> this patch seems to violate it for tsm viommu in iommufd core.
+> thanks,
 > 
-> I'd opt for inheriting the 1:1 restriction for all tsm viommus. It's
-> simpler.
+> greg k-h
 
-I think mshv/pkvm use case of viommu may present a subtle exception
-here.
-
-In case of attaching device to a VM with hypervisor owned S2, it is mshv
-or pkvm that owns the pIOMMU, so host IOMMUFD has no visibility into the
-mapping of 1:1 mapping. As we discussed earlier [1], we could fish the
-viommu ops from partition vm file. viommu is per VM[2]. So in this case,
-the iommu_dev is synthetic, does not represent a physical slice of the
-hw iommu.
-
-I think this restriction "device->iommu_dev == viommu->iommu_dev" still
-works for mshv but just wanted to see if there are things I missed.
-
-[1] https://lore.kernel.org/all/20261109184901.GQ663069@ziepe.ca/
-[2]
-https://lore.kernel.org/all/20260925190742.1575380-3-jacob.pan@linux.microsoft.com/
+Seeing a regression with suspend to DRAM that is not present on 
+6.12.120, I will bisect and report later tonight whether this is a local 
+merge resolution gone wrong or a real bug.
+-- 
+Florian
