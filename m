@@ -1,60 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.251.229.89
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796592273;
-	b=GfNKRhrr3wy0jb2cZJfIMxVL/oCFAFJ37/D2XiTa0GWQ7PRajZHvVawzAHWLDRPt7f9a
-	 m6GDL6P1fieLlnXFFZ9FS+3dlidXVEb5b+uVoTdTBAnmethPuHnit1E5uDNF4muGciSDa
-	 NK06UzZ1CconTCr0l83IpxHdMotQvizDR9zFkxQA9zb7BO9HNNCGtOg+U/glZstFVB54K
-	 8h6crdTmN6tth5CPX3WAvNNZim33377+OtadPIf438g7Q/RDFSRtZ4tMpeXSH81Bvt8Hh
-	 nxvVeBJj9/P8GzOHzNrSY/y//hDLP/ZDMdt6p5GOmJ8ze7gvUJYkiH/pyHNRe4mYOhw==
+	t=1796595359;
+	b=3VNOjXZZNJBM2cpQAZJ29CMKlE/Uq/0Qpvtqh9yN8Vc2RWeh4HuSYtD4+o8H7mRAwH2W
+	 YH1RrKNK6a8FLKSmWvXN/WVP+KY9KGZZ80lbbeN0RrOYlxI07vQT85wxjR5LEgWsQz+fl
+	 4tKMJUTp0/0ELt8EXHlTFBEloaLIgK7ZIiC8A0v3+hoku1AzHsT41YB7Fm8++4AvAxw5b
+	 CHzEvA0VeVJK6EoveVp5o8u9lchhg5bZeXgwrXk4jKU7lYzsjQUKRVU6+6aJA16RSaT4y
+	 wpOVu2cuq5cqfWzaWrbWO72r4qK88jcZdxDwYY6DKF1wyI0Ega4AaP0HiquHQZbrIMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796592273;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=6OPYt/DkaGrKz4cDqzZv/BNCfxHYiufKZHua84Sw804=;
-	b=wPmZiye2Owk8ANw156tMjaqXPO8ELWtW9FjAePfG2SFxlMDx5l3ywC/dWT+R7kTWi41A
-	 bHUuWVvc1HAvj4nw13DVdSXBc/ykx/V0RoKS0QnQD90ukmgQ6QpyF/MpnbtM7PFQT66nS
-	 HWqdovKp82t1YUil2WZ7y/9BR+srMuFIIi72GcNT3fpadn+P0k7X0G/BnxB49usQYKx0F
-	 3km1BGWcOXdw/wpbVjfNXb7zFXrb0vSPQkr0QBaQUEX+LhokVuzGWPIFlCzqVYbZLVPOr
-	 8UCb4juG+AMR3E21cwaL2VrGswhHGFvzof2RR+/GZUDVOrRIT5A7v0SYViBFN77aQHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796595359;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Last-TLS-Session-Version;
+	bh=9bdhdNdH8RU9jHABvHw233wCqWmMpVoylB4pJD7yuLg=;
+	b=tvyLJS4ktkHaQyIkNIHKErNDXvTvhUyz+7eiJ+Eq7Q6HrKBc3/RRtjMHS931dzSifIWP
+	 w9f8m5ziQs46uvqhGawWA2kCkeyA8zchyBJxYIQH5XduC//NVBsya7N/a0J5gR0rPQcZc
+	 9RrfGNBJn8fzapqLNFg3C64gRpuBOb+D482sghKTcAKlzGmgjCO1tuXcsC2Usyl2ZzDxf
+	 uOfhfyhLjJQ3yx4bla9qEwc492VG3uo8RbHxctdmJ75cqJsDqaFEsG7/8sEk8cOCbx6RG
+	 dTVVJYvMR7LZbWrSA7WEBkuSCCspikRpLe/SRt2pBMnyt39gtjIM0VxmlPlXuReyIUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZOArZMop;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=nabladev.com;
+	spf=pass smtp.mailfrom=nabladev.com;
+	dkim=pass header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=hhgez0no;
+	arc=none smtp.remote-ip=178.251.229.89
+Received: from mx.nabladev.com (mx.nabladev.com [178.251.229.89])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 520C9606A322;
-	Sun,  6 Dec 2026 21:24:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED328606A330
+	for <patches@lists.linux.dev>; Sun,  6 Dec 2026 22:15:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED328606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nabladev.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nabladev.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZOArZMop
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 389521F0092B;
-	Sun,  6 Dec 2026 21:24:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796592273;
-	bh=6OPYt/DkaGrKz4cDqzZv/BNCfxHYiufKZHua84Sw804=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZOArZMoptn+MxjX+BJo/k7+EbVk6xpW7+tpZ9G88arQc5/9n73FdB4+Cs9xTGEBs6
-	 0efkV+6EJGnfIbFCaWQ+NUyyXvOU2WLp2F4psZf3oiptrFsCnhHKnomMu7VyEY+tXE
-	 EQwYfp7enZsjyzw6OAeZmVdfYIND+ZNjQcXo/Nwb+yPpH5Lbc/UV70dSfmpAlOFvEt
-	 eJX93o7dGGSTTV9vb5fthzyoGwp/sUZ/IddSEHbBE4vMG4kYScYbJFtnn8aDmPuhxt
-	 Nx6ydr1ulC8wqxSOPED/Q45nYk78hsHyTum4upt7QFYtQuptS3hSW3999LlqHDG0ja
-	 C7rsWFKbUBaZA==
-From: Sasha Levin <sashal@kernel.org>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	stable@vger.kernel.org
-Cc: Sasha Levin <sashal@kernel.org>,
-	patches@lists.linux.dev,
-	=?utf-8?b?VmlsbGUgU3lyasOkbMOk?= <ville.syrjala@linux.intel.com>,
-	Mika Kahola <mika.kahola@intel.com>,
-	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
-	regressions@lists.linux.dev,
-	"Barry K. Nathan" <barryn@pobox.com>
-Subject: Re: [PATCH 7.3 338/742] drm/i915/cdclk: Ignore SWF18 in SKL CDCLK sanitization
-Date: Sun,  6 Dec 2026 16:24:09 -0500
-Message-ID: <2026-12-06-1-daily-reply-0018@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <1909629e-0e1e-4642-93b1-1996459f7616@pobox.com>
-References: <1909629e-0e1e-4642-93b1-1996459f7616@pobox.com>
+	dkim=pass (2048-bit key) header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=hhgez0no
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A02EB110F1F;
+	Sun, 06 Dec 2026 23:15:43 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nabladev.com;
+	s=dkim; t=1796595345;
+	h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 in-reply-to:references; bh=9bdhdNdH8RU9jHABvHw233wCqWmMpVoylB4pJD7yuLg=;
+	b=hhgez0no2EC3faVrQD3gbDm0EXRpdrc5lkRS19h0/QUbanHwUWF052JatQThaeRHruuOE5
+	nuDXY3RgMLLpLyligUR1NeVvc3yIuaXs7YDlhPCpt0DzEArFTX0TYO2xvn0GKbtMmOg/rX
+	RgPXnuStw5xwXkmKhiwlzUBfLTnP4BxUVGqnAEB2yVDhj5hLvw4HyWX2F4IHlnV4tHIO6g
+	bg4Vt9PsSJv91l6AU6vh7DmeuCfhAoOGLT5CNbH9o50U8SLeYrhzJ5OsjdruiJ2mDdL/vb
+	Fs2zPVsoZ76KDktUOTDSLi9D4PA2A8vjiTyWVEcH51aYtZPfJDwS4LU0l1dP9g==
+Date: Sun, 6 Dec 2026 23:15:41 +0100
+From: Pavel Machek <pavel@nabladev.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: stable@vger.kernel.org, patches@lists.linux.dev,
+	linux-kernel@vger.kernel.org, torvalds@linux-foundation.org,
+	akpm@linux-foundation.org, linux@roeck-us.net, shuah@kernel.org,
+	patches@kernelci.org, lkft-triage@lists.linaro.org,
+	pavel@nabladev.com, jonathanh@nvidia.com, f.fainelli@gmail.com,
+	sudipm.mukherjee@gmail.com, rwarsow@gmx.de, conor@kernel.org,
+	hargar@microsoft.com, broonie@kernel.org, achill@achill.org,
+	sr@sladewatkins.com
+Subject: Re: [PATCH 7.3 000/742] 7.3.8-rc1 review
+Message-ID: <axXejSDJeFUIlhiX@duo.ucw.cz>
+References: <20261204100635.034361255@linuxfoundation.org>
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -64,22 +67,41 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature"; boundary="Mv7PlIwxIxD0K8mW"
+Content-Disposition: inline
+In-Reply-To: <20261204100635.034361255@linuxfoundation.org>
+X-Last-TLS-Session-Version: TLSv1.3
 
-> git bisect says:
-> # first bad commit: [39fdc94eced6f42fd25c21e7344012262dc743c2] drm/i915/cdclk: Ignore SWF18 in SKL CDCLK sanitization
->
-> When I revert this patch on 7.3.8, the splat no longer happens.
 
-Ville posted a fix for this, "drm/i915/cdclk: Ignore the DPLL0 override
-bit on SKL/derivatives":
+--Mv7PlIwxIxD0K8mW
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-https://lore.kernel.org/all/20261204231720.922-1-ville.syrjala@linux.intel.com/
+Hi!
 
-It isn't in mainline yet. Could you try it on top of 7.3.8 and see if
-it fixes the splat on S3 resume? I'd rather take that fix for 7.3 once
-it lands than revert this one.
+> This is the start of the stable review cycle for the 7.3.8 release.
+> There are 742 patches in this series, all will be posted as a response
+> to this one.  If anyone has any issues with these being applied, please
+> let me know.
 
--- 
-Thanks,
-Sasha
+CIP testing did not find any problems here:
+
+https://gitlab.com/cip-project/cip-testing/linux-stable-rc-ci/-/tree/linux-7.3.y
+
+Tested-by: Pavel Machek (CIP) <pavel@nabladev.com>
+
+Best regards,
+                                                                Pavel
+
+--Mv7PlIwxIxD0K8mW
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iF0EABECAB0WIQRPfPO7r0eAhk010v0w5/Bqldv68gUCaxXejQAKCRAw5/Bqldv6
+8uPJAJwKlJ6po5M69c10p1SKtz9mmr9+lgCgn1tNIOhFDxSJZcZHZ2LkZhKYRDY=
+=rYAB
+-----END PGP SIGNATURE-----
+
+--Mv7PlIwxIxD0K8mW--
