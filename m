@@ -1,73 +1,95 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796658561;
-	b=XDQvaXI+1qy33da87t2cGrxjCWPdYrmAOMvUknrpZYRxKLJsjWHBhR+XVc6pK9S8w1lc
-	 UzYeeZaxl0I3Cbwss44Ym/b9TLmOgSP47GyuoFrErHC1QAecDXHN+YvCvQMDraEaLQHg0
-	 RwAnA+cP3AgiUwss6q52UhIGrsBE/GA5HNIcmU08yKvXymAilJqRRx054ovwcj8BmhyH5
-	 XnPmDMthWOGWzJS/7gCJIPqgWVHp/ivcJ+lieMyFBHZ/bquwR14rqaXDIj57eYRdd6CuK
-	 Fc4IpwDrWpCqG6w/y36p6EwWZJUlz7g1a6uh5pghwX+KnmbLzW2tJrjOUbmMkQdabBQ==
+	t=1796659116;
+	b=O5sn+CeVeREW9ZPZ3xhzFAew6t+6zd7Ng+/1tSCWBiFUiLPVL0jb03ciHfTdYdKrppXF
+	 fWWrhEcodFSvAitOJRBJ1w9J66DW4mbN55QZ0TAl1BROtkmZunsgjL07y+1zXxBQ4NgH7
+	 aeJW0OspTM8FpG3kDQWXceAaz5b5PPjRjVkuNPVdPxnM4e3T56nS1wmvhVzK+aFoAirCv
+	 t7tqgbt1+TP/rM6oOcR3Dw3lP9jglARUQm9jfbEmt5XZhqdhYzPTIsvB4jLzjWL2bbw2g
+	 Votsu61dykfryLQL5xZ2PWwlkxa2aGC4FjlXoA2FCoFWux+89BWNr3vptGArfU7Cvbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796658561;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
-	 Subject:Content-Type:Content-Transfer-Encoding;
-	bh=ugmTL/XJrOj3w7m+RI3UdGBqw23sjQuiPUYGPX1yX8c=;
-	b=vNubOu+tQxhh6fwD1TXe6vyqqGIw4D19ihzoyCr6SXjN79Jx9l3852VKSiduZytI4Nf1
-	 Vf67OdNocNrM4JeJ/ppKjoERgeLVe+XrYbdl6lzj71QGw+8Yp4TCNdyiVX0+CkCBX2zbn
-	 890UlArhtyEsXIIPbz9RXOf4fVqaqXDbFdZ2Gm8YuAQqvxPjg+fIJv+uVsZAyQcsKzXXc
-	 HXkP6MNSrQnEnVFDLKyzIzrWEQyuOAvcZTkEl35pHlby2ynnNWUHwbvi+VfCVp5xMWZuW
-	 v5UK2I4ZaJFEPtUp6LMERetLkwLacNasj+rvGVHBc9nc5gMPbMYoydzRc339KSwuazg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796659116;
+	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=7g3OxjcNhjD1vkQOWuHSioqXfXEOBWGHVtC4AhJ1pY8=;
+	b=qYZ6vUUMcT5ol69XA5w8LLF3MDDTqoCwVpZ3of68FxvK32Ne7GAJ6FdffokMP6DJCXup
+	 XA8Qq2Spd/l3opsj6RtJh3Q6RAUTybY3YVFPxi/Pbmq0wgvakqE4v6smyJFp5JerPH/Pt
+	 TzXucaAlcveddrFt6pkslRTUIGqZh9qi0TyGojVE0aqkgJF4uHfTmJ4Pe/Hj2Phf+NFsN
+	 vD8p01d/9MMSsdy6tb8wFG/sM5t9M/1XagXwkmy6B1T7jPrOSIT/qxZDQ+Wv6BQtbNpoL
+	 BElQYrMVu/v/8fl71DuXXlxEK7ccQ2Ydw8XxL5M10GJfATh2EV0BGe1nW4l/59zrQeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j0wFwKXS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QOaQjjx2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 443F7606A324;
-	Mon,  7 Dec 2026 15:49:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D48B606A31D;
+	Mon,  7 Dec 2026 15:58:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j0wFwKXS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DAC201F00A13;
-	Mon,  7 Dec 2026 15:49:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QOaQjjx2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 395621F00936;
+	Mon,  7 Dec 2026 15:58:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796658560;
-	bh=ugmTL/XJrOj3w7m+RI3UdGBqw23sjQuiPUYGPX1yX8c=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=j0wFwKXSlBSA9aqmW6789X6bOOeoSXJWOAWXHSR5NXM2alKND6ukVWK5BNxafVZ1K
-	 6vpbZgHOtk/uZKlxrsBxgOMYV2qTY9QeZEQ5T/o7ofhCAKisDHu0nhnC+zOZrW8RjU
-	 sm0Phl1e6eByc3/LLH+UEaAEz+CANJtF3VGbpzTPVkZI6UXGuRZ8lsTO4dbESzX70I
-	 qQBFDW9i0o+YWIbm0StYmIIjhkc2oDlhNL7e/IvcNW4jffPBEWEKGlXFlWnLJ0SXqp
-	 kLCFuetwL+Ow/fkd25/lj6aB9oCBeQxyU1tn9X7Ey9MsizMK4cY3SGIWQKeTfPl8pz
-	 vGFG52+yzWXSg==
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 38324198003A;
-	Mon,  7 Dec 2026 10:49:17 -0500 (EST)
-Received: from ams-imap-11 ([10.64.2.31])
-  by ams-compute-02.internal (MEProxy); Mon, 07 Dec 2026 10:49:17 -0500
-X-ME-Sender: <xms:eNUWayN5vikp4PugrdYy6IrSHhf1t9WUfXVXupdHi_PvMcnI2NVi_g>
-    <xme:eNUWa6Y7dJpk1wlGf6Ic4iQyLJUI3rvxtWbkiD2zu_h8aMPE4NFVXvpvPumgOWvH3
-    _RZcdjNrJ-vX11M2X5skJ6EJheo6gxBehns4X5bG8b_QLWiyOQ6VvTg>
-X-ME-Proxy-Cause: dmFkZTE2a6DqUWkz6+OA/JI10iMeSMO+NgwmbEHxz2Qjp0RnV6pCMZFmF3dHCf43KZbS3T
-    SKjswWa0qmNtEIfcy1icDphMFoTxXM7LIxTY4jibAKUym2dSuRaxJE33NeRJYQIJj/XaZd
-    BurbvTd7V3JbGIkSUslvhyp6wb2Ev9r/Djv80c8ctQooL+lWQO7BaAEBrShEGDNtUtM9LZ
-    GzTEBUUa+lmGzb102DZZS0fPw2UQF6XgwBWvjQk6gAgWwoUrBICN5Ni9Ku1XOUYIEfvfNq
-    l4huhryNZjbpnxLA7OVJ90h4xsPu0RLqn5j8Wg/2+Mq4TSjmSqQHQzjpG71ZZJA6apq8ny
-    yYRGeegGoQZHI4CgFnKjmiqaqbGpTqPfLU1gGwg3GNI3+DIeWWPypAfO0gD7XpZTbEVxo7
-    rUK+7HCbEAAdUL8GB9d3XR1ALdTSc4NqPQfpiHMYhh+Ls/uvyAbag7WOiMST6ralGrCLc5
-    P/LCAsDoa5LwiVqPWeTG9Nf9J1zM19oOANoSZQimspWASKJ1SQ8wULtUHph3iKQdFBILAP
-    bQOHuZU6q4U515FHbaFoCc7xq0hYTzLqckUK/VJgEDzYLWTQFqkHG/TN8IKKGbc/CpqY4M
-    Mxvl6l1WO1ZDx0nLbldo6PK+F5EiRSE9jTsS35hcT//u6yLWShnJ4oCUSpHQ
-X-ME-Proxy: <xmx:fdUWa5Ffalj59k0MNL6hiyd7yIhCGMLLSownUZ9gVVoMRnbbaraDJg>
-    <xmx:fdUWa5KIC97MsfZMKvqB_DnTol34E1oK20gcH0TprAaUzgn5SJEWjg>
-    <xmx:fdUWa5YeXDzdX2U__EW8Be1uIjnco5B2wfgsHzRmcdxHIcKN2qC5ag>
-    <xmx:fdUWa-qB48a2lVINhb6mhPxu6-uCnL6pZY95XxJtaOiJdRRIdRTiGA>
-    <xmx:fdUWa5EN3qi0zniclRwIqMuEmoUX8JYQ6r7M15wIkbJo6YOTYqPa-Q6D>
-Feedback-ID: ice86485a:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id E1EAAF80093; Mon,  7 Dec 2026 10:49:12 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	s=k20260515; t=1796659116;
+	bh=7g3OxjcNhjD1vkQOWuHSioqXfXEOBWGHVtC4AhJ1pY8=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=QOaQjjx2KsBbTY2Mg0OvE6xJ5CWKPWCMqWsXP6udGfmSdrtyN+WbcMPq9dtDmEFOP
+	 Yredx/t0+GoahKOzG87kmSMc83BbfhKmqyWMrJ+dgNjdkyemY4hPJDEfT0ABe4vHcP
+	 NA5vi07JDu5PVj9rXINX7MSf6Xex+BswTx6U4oMOrPu+QWLEohr2w1vMJrBQg2BkxO
+	 gxH4xl/9QtNggcyr30tijYmhXmj5roBjMadfKo82lU/k6jQQ/fK0/Sg6d9GJGQOT5Z
+	 SUJGUQeUfxfHRfi66dvLdw/AWM0OtyRnaopcOcvQ9VuM+vQMlXFSuLncO+1bJiptYX
+	 IQOt+hmCc/tqA==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: Marek Szyprowski <m.szyprowski@samsung.com>,
+	linux-coco@lists.linux.dev,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
+	Joerg Roedel <joro@8bytes.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Will Deacon <will@kernel.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-media@vger.kernel.org, linux-mm@kvack.org,
+	kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v11 15/23] dma-contiguous: Derive shared alignment from
+ DMA attributes
+In-Reply-To: <20261207133015.GL1074888@ziepe.ca>
+References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+ <CGME20261202095833eucas1p2ce446fc9ff49bb38124133a1604e4e2d@eucas1p2.samsung.com>
+ <20261202095446.2029567-16-aneesh.kumar@kernel.org>
+ <c70f20e8-ae51-490f-b85a-03dc73acb930@samsung.com>
+ <20261203153644.GA1074888@ziepe.ca> <yq5aa4mhterq.fsf@kernel.org>
+ <20261207133015.GL1074888@ziepe.ca>
+Date: Mon, 07 Dec 2026 21:28:19 +0530
+Message-ID: <yq5a7bhlt750.fsf@kernel.org>
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -77,52 +99,87 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 07 Dec 2026 16:48:52 +0100
-From: "Ard Biesheuvel" <ardb@kernel.org>
-To: "Jason Gunthorpe" <jgg@nvidia.com>, "Alexandre Ghiti" <alex@ghiti.fr>,
- "Albert Ou" <aou@eecs.berkeley.edu>,
- "Catalin Marinas" <catalin.marinas@arm.com>,
- "Jonathan Corbet" <corbet@lwn.net>,
- "Ilias Apalodimas" <ilias.apalodimas@linaro.org>,
- "Justin Stitt" <justinstitt@google.com>,
- linux-arm-kernel@lists.infradead.org, linux-doc@vger.kernel.org,
- linux-efi@vger.kernel.org, linux-riscv@lists.infradead.org,
- llvm@lists.linux.dev, "Mark Rutland" <mark.rutland@arm.com>,
- "Bill Wendling" <morbo@google.com>, "Nathan Chancellor" <nathan@kernel.org>,
- "Nick Desaulniers" <ndesaulniers@google.com>,
- "Palmer Dabbelt" <palmer@dabbelt.com>, "Paul Walmsley" <pjw@kernel.org>,
- "Randy Dunlap" <rdunlap@infradead.org>,
- "Shuah Khan" <skhan@linuxfoundation.org>, "Will Deacon" <will@kernel.org>,
- "Leif Lindholm" <leif.lindholm@oss.qualcomm.com>
-Cc: "Jonathan Cameron" <jonathan.cameron@oss.qualcomm.com>,
- linux-integrity@vger.kernel.org, patches@lists.linux.dev,
- =?UTF-8?Q?Piotr_Kr=C3=B3l?= <piotr.krol@3mdeb.com>,
- "Ross Philipson" <ross.philipson@gmail.com>
-Message-Id: <e1175843-d73d-4fc5-9b13-42008cbefa22@app.fastmail.com>
-In-Reply-To: <10-v3-22d1a1eb7d2e+17de-arm64_drtm_jgg@nvidia.com>
-References: <10-v3-22d1a1eb7d2e+17de-arm64_drtm_jgg@nvidia.com>
-Subject: Re: [PATCH v3 10/11] efi/arm64: Add a way to detect if SMCC 1.1 can be used
 Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
 
-Hi Jason,
+Jason Gunthorpe <jgg@ziepe.ca> writes:
 
-(cc Leif)
-
-On Fri, 20 Nov 2026, at 18:52, Jason Gunthorpe wrote:
-> DRTM is defined over SMCs, but if the stub blindly issues an SMC the
-> machine might crash. To do this safely and automatically, the stub has to
-> extract the ACPI_FADT_PSCI_COMPLIANT (without HVC) from the ACPI table,
-> then check with PSCI if SMCC 1.1 is supported
+> On Mon, Dec 07, 2026 at 06:43:29PM +0530, Aneesh Kumar K.V wrote:
+>> > This helper is quite close to what __dma_direct_alloc_pages() does, so
+>> > perhaps there is some room for further sharing in this twisty maze of
+>> > allocator paths we have :\
+>> 
+>> I can make that switch for the atomic pools. Backing memory successfully
+>> added to a pool is never released, so we only need to remember whether
+>> it came from CMA or alloc_cc_shared() locally, for pool expansion failure
+>> cleanup.
+>> 
+>> For dma_direct_alloc(), the allocations are freed later. On release, CMA
+>> backing needs its size rounded to the sharing granule, restored to
+>> private state, and released to CMA. Buddy backing from alloc_cc_shared()
+>> needs free_cc_shared(), which restores and releases the entire
+>> allocation.
+>> 
+>> Even if we open-code free_cc_shared(), the backing sizes can differ. CMA
+>> rounds to the sharing granule, while alloc_cc_shared() rounds further to
+>> a power-of-two number of pages for the compound allocation.
 >
-> Implement a really basic ACPI walk down to the FACP and pull it out.  Be
-> strict about parsing the ACPI. Put it in the drtm file for now as it is
-> the only expected user.
+> Just like the normal allocator this should all be hidden inside CMA's
+> API and not leak out.
+>
+> Since the CMA free takes a size it should also be able to compute the
+> matching rounding that the alloc did.
+>
+>> To use the same size when making either allocation private, we would
+>> also need to round CMA allocations to that power-of-two size. Otherwise,
+>> we still need to distinguish CMA from buddy backing before freeing it.
+>
+> ? We already have dedicated free paths from CMA, you need just to
+> trigger a CC free in all these case.
 >
 
-This is fine as proof of concept code, but not for production.
+The current allocation path tries CMA:
 
-We shouldn't have to parse ACPI tables to find out something that the firmware
-should be able to tell us directly. If no protocol exists today that can help
-here, we should define it and make it mandatory for systems that support DRTM.
+	page = dma_alloc_contiguous(dev, size, gfp);
 
+and falls back to:
+
+	va = alloc_pages_exact_nid(node, size, gfp);
+
+For shared memory, both use the same granule-rounded size. The free
+path can therefore make the memory private before identifying the
+backing:
+
+	dma_set_encrypted(dev, lm_addr, size);
+
+	if (cma_release(dev->cma_area, page, count))
+		return;
+
+	free_pages_exact(page_address(page), size);
+
+If we replace the buddy fallback with alloc_cc_shared(), the shared
+free path would conceptually become:
+
+	cma = find_cma_area_for_page(dev, page);
+	if (cma) {
+		if (cc_shared_round_size(size, &size))
+			return;
+
+		if (cc_make_private(page_address(page), size))
+			return;
+
+		cma_release(cma, page, size >> PAGE_SHIFT);
+	} else {
+		free_cc_shared(page_address(page));
+	}
+
+Here, find_cma_area_for_page() determines whether the memory was
+allocated from a CMA area, allowing us to compute the correct size for
+cc_make_private() before calling cma_release().
+
+The distinction I was trying to explain is that the current code
+identifies CMA backing by trying cma_release() after making the memory
+private. With the shared allocator, we need to identify the backing
+before that transition: CMA uses the granule-rounded size, while
+free_cc_shared() restores and frees the entire compound allocation.
+
+-aneesh
