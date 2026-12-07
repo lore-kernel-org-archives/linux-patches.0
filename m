@@ -1,115 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.158
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796611834;
-	b=eG13zO38/GEf/1Bm79wQFwyN7gSaI5tPcCy91Z40EGMQg4X3HJOTh1DYx5wPmB4O2oyP
-	 ggD49ov+LNQ6eB95w9DnkaQyFDWfsQGvdN22ZgHOtj1GdjFtrFWvXBr6dWteEW0UrMChS
-	 6DgA8rpOZNWwNF6UTgFuruS1avQxtaoYprd4BigX8z3kdEIukh5qAAw3NjcFJy1mlEIKL
-	 Oq5PqmUiIUM7eVFv8rkerd+P/8B3f0qDw1XtirY7tETK7Bnwv4kWHaq8OsZrRo3RHIx2A
-	 B4or3tT1ptXfSTQ/vnSQ/cRTTF9wddFle9vX+8SJNgAcR1GMHN2b8u7prU9cssWepaQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796611834;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=NL58EAgyIT6wWZ3YdtHSEJBccw9moXZIQVNVlYMB320=;
-	b=hPwNto0cmra8e/yznJGh+nDJZkB5pfc54npu2eqoD7YAXMvz15BDosPvb+pXVCcQGzZB
-	 dCGx2g3XelbFlNAYsJS1P+IUSbMvjlMc92RFkJ67KobuQ5fSlEuMxVR4sgGXE748mlpmX
-	 WiqgN3U+vYfqi+bVjYdYXSHJCB1N6aK1voRXeWSruUpDCoZTWxZ5hkXnPA9I2Ce6FkSpk
-	 E5HVgm0KSl/63w/q5gSVV8EFtuAN64d8dJVA9A/wJg8wl3jtmmJzC6b/DpFIM42+JJzwr
-	 Dz+G98pxYFGzM5cAz+gXNDOAvvr0xKp75aTAoBTBIyfFJJhVIQvMCto6UXqZPk0a1/Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pobox.com;
-	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=kYqJWjdf;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=lbjnXfEp;
-	arc=none smtp.remote-ip=202.12.124.158
-Received: from fhigh-b7-smtp.messagingengine.com (fhigh-b7-smtp.messagingengine.com [202.12.124.158])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.21
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796619170;
+	b=rsNzIsxHyRNU2Fsqz1+1nw7ubcMPgzexGFW4Ui1TcL7JklMjkIw2kPyjkSRetluZYayG
+	 QKYTELvZRaBFQvg7wyHctfIRl2GoidjNhbD8g7va4EmV7SWxj+cUU8eVHrzQSJq0IDQqt
+	 mDx31IuTcx+GVA+JdXbGMGChum164xE727szEpZ5hAaSH//v6Y2Ktm3e5Af1Ocvbzwq22
+	 7LPhZZ+CRBS1AGoNKsTPknk8cBtU7aZ+vunNhgFplwcpRFBmUA8YMMDVYksptC9DCAkio
+	 LXzw5hIcIA7uVBLF68wG6KN5ri2TNi7LcDOhwQ6S2A02ipsCa1AUttV0ab7g/9RUCrg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796619170;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=yWZWwfmgIikWx2UvHwPet9PbzIvpXNaqm40r1sSAh4I=;
+	b=gY0IUtMtmIodIbmM+pGNQgK8Oo/7Kt5J9AeYRJPeBuM6U7qwq3ETnP5wimnCmag/5W3v
+	 FzYI6rnRGxu0z6rvDI4XXWrTVaM3X0CAT23yfz+HE2R+mOMGUBadJcxGirUXCwTRAqYpO
+	 4vg+b02YpMy3WtQJgp9+1AG96MmYuXHK0EWY5BsTH5kY3ICWr3uHDnzS2xxFpeXzrNqRR
+	 bjoElL8ySnc2MyDUHtiZZzLw2022UnQs7pZ7zByMy7l9sUNfkWVVa9828L0y3lM8df5Ws
+	 uxqWhVffBWtwJM2tpcZbg/OqJJs9ysu6jI06oQKy2xF7sJEAtb4MFGHiPWbHK75FRmg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=ikN2Yhd1;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.21
+Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11010021.outbound.protection.outlook.com [52.101.56.21])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C664606A321
-	for <patches@lists.linux.dev>; Mon,  7 Dec 2026 02:50:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C664606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B10C606A321;
+	Mon,  7 Dec 2026 04:52:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B10C606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=kYqJWjdf;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=lbjnXfEp
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 259727A029B
-	for <patches@lists.linux.dev>; Sun,  6 Dec 2026 21:50:33 -0500 (EST)
-Received: from phl-frontend-02 ([10.202.2.161])
-  by phl-compute-10.internal (MEProxy); Sun, 06 Dec 2026 21:50:33 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796611832;
-	 x=1796698232; bh=NL58EAgyIT6wWZ3YdtHSEJBccw9moXZIQVNVlYMB320=; b=
-	kYqJWjdfBwpMVdhbZoEUuolg+GSBQNXsSmCSHEqsPu9reiLVO9aGEr7hXQP2Ktbs
-	zE6vH7N6ZkGbG0sjB5ik3pkHseB/ARaU7bxP+T6qFFewxw1KW1/CeZxl7NaVs7PG
-	TfmpwhE0WUKfkFToUIAnXkzpIsAuwv5henNVOagyKiIg2fiXFWBMiRXJHCZfNf9d
-	hoBt42T8jkg6GhbVUIS61mj8vicMfAQeg5FLM/1AFkYm7yD/iE0b0obPj6zMfsCb
-	ds+2dBllPnim89XoUxiiNALQwgZCeK+nkvhCyHazkHCUJmIF5mBnTXmlBLWcTFuW
-	tPiGhjc/ddESgNmuB+5RjQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796611832; x=
-	1796698232; bh=NL58EAgyIT6wWZ3YdtHSEJBccw9moXZIQVNVlYMB320=; b=l
-	bjnXfEpP7ZpVgKq/uzGCq10OnJRGWWibIwz9k4RFGPD9QnymtujflhFU5I5jyOV2
-	UJt1pnrLwpnp64rhwLjruQw3jXebrFH7ZRAoNGCcgFLhKgL8WEzli1pi4sdLKXDn
-	SYzyH+q/OAIW4NNKIncjadcUKdFO61ZDF4zTy9MSgo0M+FOsFhHVIVI+1Xr1wSL2
-	0EW9yr7+FUFXSrR733/vGoab62LsjO3nDGLZzOVRKRmvlfuNTzU/SHTJvLiwmWEy
-	1Z3usnhOykpjWScrGlPN7Df6pRdli+ep2y8agtr/FRmE70/3BN35PYnqdwsKnJM/
-	KPDydTE2r/3IvSkUs3kUQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796611832; d=pobox.com;
-	mf=PGJhcnJ5bkBwb2JveC5jb20+;
-	rt=PHBhdGNoZXNAbGlzdHMubGludXguZGV2Pg==;
-	s=fm3:rsa-sha256:rqwzwax89bdesAO3Sw/+VaD+h+XSMzfrrKg1Fb3jwBAeFOX
-	oVOuMIroO0TZrDfzvXnMFQgxloAfg2Qt8a8Nts1yaBNtziAOKiSOxv1jAw0kGzeN
-	uTrCqWcDPbyGzBIMXWH3zEK0vGzbF7ejZ3c4RXdOJOCM9eg9e0U8P96pgzark/Ws
-	b5nctS6f1T1n8lAVY6gd65ZMuZi3qrc89KthbvC/75qlzxvRJhX/BhsHl7Ozpk87
-	S9+a4LQE9TKTVUtI03AFlVYhQGy3VgS/PzOaW/HKYIZ6zgeygu6Q/XenD0G3TZOY
-	j0Objs9DkPr9FXsWErqXKEvJWOVXvQKwUBb/Few==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=14;
-	hn=cc,content-language,content-transfer-encoding,content-type,
-	date,feedback-id,from,in-reply-to,message-id,mime-version,
-	references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:8m21ZVjkTivKgEJHIPQtdQXkDAQzHlwGLX5hRCQwHIs=:+IyneYqFnsPiFskK1SDCZ76MpKioqxgOLPWoYMBNuWo=;
-X-ME-Sender: <xms:-B4Wa15zXD_zjru1Jmws15yMWZbTI_rkbgMy9UsSt20gAxiawk1R1Q>
-    <xme:-B4Wa1-UIBnyFbo4ig3T3jxGt7q5LJwqdX4KrmAXfL-ZCQUBSFwApIYj3H8VWwptp
-    SoiosVKDkze2U1TM_vdyetjad_q7H3OnBY9fVzHSRqgqiWN4xR1meQ4>
-X-ME-Received: <xmr:-B4Wa3Fe3n1pgXm7Odq7_vHS7mqG29wScwkeeriksRnRUiH6VHj0jp4S6qtEMRMr-AM39p6q5wayKzNwF6Xqt07i16Qtf92g>
-X-ME-Proxy-Cause: dmFkZTFVkQ3BTAK2RzogRSh1cij7v2wob+AfMCMZX2H7Y/BrKJ1n/N8ksrxrw885rYh90R
-    rzsqRYBjmAVDblO44W0d/567qNkevv9ZqGNr2Dtk1OAU2QNJcWzxUIpxUiP+9M/5k+5lnX
-    w6CYNzgxKL8+yfw90Ieb51QIQuZyugO6LpvgrX3AL+ra5Df/PhOQg9+U6rGHnTqH2PmYkg
-    OXw92AAY5P6EOfLPri8qgFCBIY/8A2PupQvrgqebUO0X5MbjUocUll4BxEsiMz9xSOZBOt
-    fFammey8fIv6s5jslpnSIynaoBx+hqwAi2Bo4J9oDhctKELeOmHXSBnV031+tqX6nQNerQ
-    NQVzX9pk3pFCnmIlcCcICTXA6YzJDl58v9+XklhRG90Mm7i8wqaAkuR8LUCM/YrKC0aGnn
-    keEHQ6Q/nwVDPfA/BZXhbiRLrz240jqsrLO2/G18HeJeNCpHi2qoRulCuC+GWpQRrW9nmZ
-    6lK7mFE22Wjszte7d5lJG/28mRhP4L+5EnKe1xtUwTWevasooLzKJP9Sb6x8FIN9raWDAE
-    ZJNPk541udMj4hTCPyrd4CDo/FSuHzDOMXF0WBSzkT3a08dtRTp0wdWUNxh3iTbnVww0rl
-    Vse3GRt18T62eoCqFuzD9iUXaOMccnDc/7wBUrzSio0oMWvTowcX9cGM5lKA
-X-ME-Proxy: <xmx:-B4Wa6Uztkfnerz2MV166QR7Xo7xRbWE9mz6fVruuf_SBEthxrjtxw>
-    <xmx:-B4Waz-k1oCf1oUm4f25h44f_IB8MREIjQMzFbxAQhhJElcuShaauA>
-    <xmx:-B4Wa36ZeoELp3n1G9oA04RrcAwuMpuT39ueu950I1Il9IfW1pd7_g>
-    <xmx:-B4Wa8lQvZTwfvKkfVVrw3OTgNDRir1DEboDGQXTjnNp9ISuUjOASQ>
-    <xmx:-B4WawIIeAUL2EYQuLFgOo_SCRk-xxR8SyB-KPCc9R_Sisno8ij7x1Pl>
-Feedback-ID: i6289494f:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
- 6 Dec 2026 21:50:30 -0500 (EST)
-Message-ID: <09aed2a3-bf4e-43b0-822b-f0dffaa86207@pobox.com>
-Date: Sun, 6 Dec 2026 18:50:29 -0800
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=ikN2Yhd1
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=IRgzcj6IG7QU/zkDZiWQmneXRqwl+8WIxwGd+94uFap8W6U4v1LXaKjYUnd2euXj3PaTxy1aWTRDa2j+nSN7yQ1FwWkzf9xy6lNeXda8fyUG7b766SbArhUsdJnTAoMXZ2kVJP4yHmTp/4LnKl2ZoItZQPVJ1+PEA/HBAlo7IrZbQaA4veoXvoKK0gvujqDam9PR9LHbEQvo2kiVYQFXMvRfrspu1P/UVcAEjMT4lgjhi3lnmiGk4ZLVEUpqMlyu7gRLPb97uLVlXdqTJ35gqv6eLRW2RcC8X/O+4TJDXH2xmt+R9UpKYux7H+5Vq0AZ35ECtnVuIq5PtS/mGRPirA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=yWZWwfmgIikWx2UvHwPet9PbzIvpXNaqm40r1sSAh4I=;
+ b=hn8T2bs5YhV2eRRrmYcDFNM2oWUArdazqGRSHjZSQQ9/k9o+heryYzAeF/ZtXmed1WKCzlvB1MZgAAp+OVh9JYfe4gor4ci09YiP9boyvoBt+3if6KBtNbIPwkIyL5+/53PqsnPyIVEkPIccndeeO0cLgFwPGsJJZZUidUUaH9yUu2bA3MXt4YTzzSVIevJPGn/tkT8xuKfKxcpBu3TlOtsln3oBbzIAEDFI/KHmSSvI3dp4jEe6sy6t5QfxAwcIaS2deccUqfd9V0GVPa307BwxrEoWd50F6nebrK6+DlbcgQibc/Y7yFf68s1Xl3Gml/u1OUmqdl6C6D2iRHDXYw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=yWZWwfmgIikWx2UvHwPet9PbzIvpXNaqm40r1sSAh4I=;
+ b=ikN2Yhd1mCISXaZOac2qpI+aO1aEm7t5ecPhM/mEWiGvYpSIeBeD2RTNOm4sj74rifzxHq2nMLcBFZ78HVstQq6htnox6tR1AtPmW1F50glRhz+cr2aco41givDUxPyMlvUUEfAmEzRrzz+bJV88nhg2Btl2Kipz6KOI0x7b9oA=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from SA1PR12MB999228.namprd12.prod.outlook.com
+ (2603:10b6:806:4db::10) by CH3PR12MB8660.namprd12.prod.outlook.com
+ (2603:10b6:610:177::5) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
+ 2026 04:52:42 +0000
+Received: from SA1PR12MB999228.namprd12.prod.outlook.com
+ ([fe80::4dba:119e:8e7c:37b3]) by SA1PR12MB999228.namprd12.prod.outlook.com
+ ([fe80::4dba:119e:8e7c:37b3%6]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
+ 04:52:42 +0000
+Message-ID: <0a5cd563-bcc3-49df-aca5-9f0765990a45@amd.com>
+Date: Mon, 7 Dec 2026 15:52:34 +1100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v1 08/10] PCI/TSM: Add sysfs lock and unlock for
+ guest-assigned devices
+To: Jason Gunthorpe <jgg@ziepe.ca>,
+ "Reshetova, Elena" <elena.reshetova@intel.com>
+Cc: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+ "linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
+ Dan Williams <djbw@kernel.org>, Leon Romanovsky <leon@kernel.org>,
+ Bjorn Helgaas <bhelgaas@google.com>,
+ Jonathan Cameron <jonathan.cameron@huawei.com>,
+ Xu Yilun <yilun.xu@linux.intel.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ "Rafael J . Wysocki" <rafael@kernel.org>, Steven Price
+ <steven.price@arm.com>, Suzuki K Poulose <suzuki.poulose@arm.com>,
+ Lukas Wunner <lukas@wunner.de>, Ashish Kalra <ashish.kalra@amd.com>,
+ Tom Lendacky <thomas.lendacky@amd.com>,
+ Herbert Xu <herbert@gondor.apana.org.au>,
+ "driver-core@lists.linux.dev" <driver-core@lists.linux.dev>,
+ "linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
+ "kvm@vger.kernel.org" <kvm@vger.kernel.org>,
+ "patches@lists.linux.dev" <patches@lists.linux.dev>
+References: <20261123083337.2731019-1-aneesh.kumar@kernel.org>
+ <20261123083337.2731019-9-aneesh.kumar@kernel.org>
+ <20261123152738.GF179082@ziepe.ca> <yq5ao6bd9tb5.fsf@kernel.org>
+ <DS4PPFA84FA90FCA130DC05201B99F39CE9E74E2@DS4PPFA84FA90FC.namprd11.prod.outlook.com>
+ <20261201133245.GE1856591@ziepe.ca>
+From: Alexey Kardashevskiy <aik@amd.com>
+Content-Language: en-US
+In-Reply-To: <20261201133245.GE1856591@ziepe.ca>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: SY5P282CA0026.AUSP282.PROD.OUTLOOK.COM
+ (2603:10c6:10:202::19) To SA1PR12MB999228.namprd12.prod.outlook.com
+ (2603:10b6:806:4db::10)
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -119,43 +116,107 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 7.3 338/742] drm/i915/cdclk: Ignore SWF18 in SKL CDCLK
- sanitization
-To: Sasha Levin <sashal@kernel.org>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
-Cc: patches@lists.linux.dev, =?UTF-8?B?VmlsbGUgU3lyasOkbMOk?=
- <ville.syrjala@linux.intel.com>, Mika Kahola <mika.kahola@intel.com>,
- Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
- regressions@lists.linux.dev, hrprv@freenet.de
-References: <1909629e-0e1e-4642-93b1-1996459f7616@pobox.com>
- <2026-12-06-1-daily-reply-0018@kernel.org>
-Content-Language: en-US
-From: "Barry K. Nathan" <barryn@pobox.com>
-In-Reply-To: <2026-12-06-1-daily-reply-0018@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SA1PR12MB999228:EE_|CH3PR12MB8660:EE_
+X-MS-Office365-Filtering-Correlation-Id: a82e00ae-9ee1-484f-4a66-08df541ded4f
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|7416014|11063799006|4143699003|22082099003|18002099003|56012099006|10067099003|261102123227099003|261026121527099003|261022115727099003|261021121427099003|261009223027099003;
+X-Microsoft-Antispam-Message-Info:
+	btKtPHimM5wUyBPPhhtjd4bAOpPV2MAnBtffNaD76SYmw3anqDaemvKXttnKSrfBn/+BofQm92rD4fNPTKpxC6qyjtErqtohDH+RSuZJ6j/hYyG0SDfCKi5e8Q0vgSaQIteDg7j/jWTuA1ra5BM5PxUIe/YkBKMi2BPBEEc7fhLKDNC9jAPJXq6bAx/ehOrIzjtthuwLqi6Avr66S+uCB1OJ2HBteHs9r4ln+/h11nk3YiQkdl96W5KpAlZGuIlfYp+mdOLg6qNxqr3psEn6Hz7N5pR4oUnvW43gMV8qBfYiYCJ8+RkUr4/SLvfRi+8Wob2d/rD+2pnL+a0fPxq6dEa+ODAm1BjjZNxD2kJgsMiBn/BicLZJgE0b+WFo19lcNIxBQzQcZIZedw5NmfSB7PUkdArPiQ+g1wew2dZ/7WnXU3PwzSfwZnkNYkZgHTMzMk47rPREmgEJW6yXgzC03PFafeTpO/DHZhROH/XSJ0cBMMlA/4SibmTP0214cMQA8AMBhFwzg7mkTc9XRxhskw7N74vcCGyXb48yRx8VCQkUUb5MQgTb8q5OJvVf6vSXNS8Xz9e03XwL0bi7Vi4tUFuod6gwIVskos8IlGW1b8/ORFpHD7bq9bPFu86TRkg4B9Wo8KuMuK5xFMsBwwCyz9TPSbYoP8kHma+74G7A27g=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR12MB999228.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(7416014)(11063799006)(4143699003)(22082099003)(18002099003)(56012099006)(10067099003)(261102123227099003)(261026121527099003)(261022115727099003)(261021121427099003)(261009223027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?bjJzdUtCSncxakdCUlhmNnNtYklmYWN4UjUzcHJ2aFc4cHVPWUkwYiswNXFm?=
+ =?utf-8?B?eXpsQVNrc0xud0RrM29YMzJJMnljQlQvUk1pVGVOaFpZSkdGTWFtSGFtaysy?=
+ =?utf-8?B?UllYMEt0MzZYRFVzVGg3aGl1ZklSNUNKVzVqTEJQMkZRWC81V3hBaFNocStw?=
+ =?utf-8?B?TEl2ak1ZemZFVnZIenM1Ty9xNTVtdDdidUhMcUttZk55RVR0ZHVabC9UTXNL?=
+ =?utf-8?B?Mm82N0p0VXFobll3dGVuTUFJWnc1VGNUWENoZGdldGNFd2JxSnNFb0taeFZH?=
+ =?utf-8?B?T2FRU0g2MElFeHhuZmZoWHMrMVE5b2czLzgyeHp3TWxFSnZ6UDB1eEVHYUZh?=
+ =?utf-8?B?emxrQzExNEVlNWkzcXRiN0tKVmxwQ0ZmRzlJSjIxcmM3VUhiNFdKTW9qSUdG?=
+ =?utf-8?B?TzJqc3k4eHhqMlhIMHZMOUI3dm01alY4T2NTWlRQamFtZzc2K0JlZ3UzVjgy?=
+ =?utf-8?B?YjhNdjZqRk5wWUxpMlowQkdwV2N1cjRFUjJ1eWJIUkVweG5USVJuQktDUkIx?=
+ =?utf-8?B?eVozaXhydXNkQkZEeDQzYTdCYWxGNlI3bUJFYVNVODJXMThJUlpIQjZpbnBa?=
+ =?utf-8?B?aVRuOHFhazk0WmdTRXhaalpIMWdmOHlTVklkY1dCaVJuaXFZYzgxeithMGd5?=
+ =?utf-8?B?T3NSRExFZlBSU2VqbFlWMmxFdzVzeWxzcTNwaU5zWU5GSE50TVpUcWlpYWxa?=
+ =?utf-8?B?RVZsOTZ6Tis5VndiNkxoV250aUhlZnQwUWZIUzh4c3c5KzUzam1ZYUdqVU5T?=
+ =?utf-8?B?UFVON3Q2S1N0WkltMVNrNzh5bjVtRnJvMzVYYlVsYmFCSUxYZnQ1ZFJ5OXBX?=
+ =?utf-8?B?Mmkxc2dXS0tvc0dPL0t1djdLVHFUc1UxeTVaOUFKdktDOGJ4SFV5MXRhaWQ0?=
+ =?utf-8?B?VmV3dmtoRktMZWhLRFFwZUxrUUgxcS9EakMxRC82cUgvcS92aWJUY2dzNGdk?=
+ =?utf-8?B?dkE4dGF5S2Vpa3Bsdmg0bHdMNWZkSk5DYlRGTTRxTndkeTFtNVNyU0tXZ0Jy?=
+ =?utf-8?B?SUF4R1dTN1NkeWRxbG1Yd2hlRkVob3JYRzZIZjRXQmc3VmxBdXFiMFRnSUp3?=
+ =?utf-8?B?blQ4RnZ6UC9tZjlyTkJiTzU3cVk2aWt3bVl4REFiNGdXT2VvYjg2QlZmUGVM?=
+ =?utf-8?B?QzBteVA0VWltZlE0UFZEWlVVOWhDZ0pyVm50ZjZLQTlpMy9mZ0xneGM4TzRK?=
+ =?utf-8?B?RlNNb1dmVW5oY1pzSlRlbDkyb0hCMGh3R3FqZ0F6djUzQjJzWkhXRi9PZTY3?=
+ =?utf-8?B?YkhVVzVINXdUM3hLTUR3aE01d2h0VkpnNVQ5ejNyT2luQXh5cDhlVFdldEM0?=
+ =?utf-8?B?d2h5THg0VitQb1pobndONjl1VXIxNUovbDJTWmhYRGdydFZzZ0ExcFFtcHFZ?=
+ =?utf-8?B?Tk8rZm52WmhSVXlYbWlJWGR3UGs5TlBvWWxUV1NDOGhWV2llMVZvbHc1Zi8x?=
+ =?utf-8?B?Vld1c2tlS1kvK1lScEJsbklHeE9SZE5KWFFtcElTN1Z5UmdHMEVTdEF6TG1q?=
+ =?utf-8?B?MkJ3djlnT0xrOUlnK1dPZXVVWTRZUkU0R3dvNEE3WWN0WXFFT0dIMGVnSjVt?=
+ =?utf-8?B?eWZVY3pRR2d1SWxpZWFZMGZkOW1mdFZYVEVYSVVuTFd5Vy9zS2dVcGRwOWFm?=
+ =?utf-8?B?TU5JOFBsNFBhWHRBb20wWHM1TW5LWXIzWW5uMEpITGxmaWJkQkcvVGk5UktR?=
+ =?utf-8?B?ZDZJdFRBSDRXSnFPQ1YrWUc5NFVSdW42S2hIKzlzbDU5Q3loZzduZ2g1VklF?=
+ =?utf-8?B?VjBLblp5MW85N3lFVi8xMWR6Rm5ZV21NM0t0em1oUkpNRE4vbkFySkZPaTlm?=
+ =?utf-8?B?OEJDNzdjZ0phRjJWMWdKU3J1dzMxdjhiV213ZEVxVXR2N1ZJNzVLQlRMVFJo?=
+ =?utf-8?B?REZsdXpmUVZabUdDVFJGM1NtN01NQUdUOWtxMktxMjVacmgzUzgwYTVXYzZs?=
+ =?utf-8?B?d1NUc1RpWnMrV2E1SjI2amdXZlVjaGVIMmEvTmd0b3MyeVBpVGhpaUpqZU02?=
+ =?utf-8?B?NXJ5Sjh1dXgzTnY3Sm43a3RKczdMTGRjcDFVR3Z6Yzl5OG9QYng4MWhwNlRZ?=
+ =?utf-8?B?ZW5TaHNEQk56WGlnWHRBaVUrTjRMZjhrdEgycnQxY2JmcCswSlQvRzI1YkpW?=
+ =?utf-8?B?L0VpSFpRWW1yQ0JRRTIyMUJGVXR4UEhsZ0QyQndVNnJTVXR3L1hRLy8vZmhk?=
+ =?utf-8?B?cEpMaUxBUWdweWxWMC9OUkJhUjgwZmFBb0REWDAzMUVXVkJsbDhjdWwwYXBD?=
+ =?utf-8?B?MXpSazk0UjcwNEJEcWtrQVZoRFp0T0R5R2c4eU9FSkpJdTRScjNiNEpSZ0JV?=
+ =?utf-8?Q?kSA2jbHveYweUibjzU?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: a82e00ae-9ee1-484f-4a66-08df541ded4f
+X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB999228.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 04:52:42.4648
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: EbHwJn9BFnM471uRJahCd2diKRxKqaUUI/plKV/JQlHxclJimCyxXBbhFkrajqSEZwxS00E0/l4+0xppsJNvsA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB8660
 
-On 12/6/26 1:24 PM, Sasha Levin wrote:
->> git bisect says:
->> # first bad commit: [39fdc94eced6f42fd25c21e7344012262dc743c2] drm/i915/cdclk: Ignore SWF18 in SKL CDCLK sanitization
+On 2/12/26 00:32, Jason Gunthorpe wrote:
+> On Mon, Nov 30, 2026 at 04:18:28PM +0000, Reshetova, Elena wrote:
+> 
+>> I have a question on this:
+>> "Independent host audit must not change guest-visible
+>> data; current CCA has no separate host-audit measurement operation."
 >>
->> When I revert this patch on 7.3.8, the splat no longer happens.
+>> TDX is the same, i.e. there is a single command on the host to collect
+>> measurements from the device with a supplied nonce
+>> (RMI_VDEV_GET_MEASUREMENTS in your case, TDH.SPDM.MNG
+>> (GET_MEASUREMENTS) in our case).
 > 
-> Ville posted a fix for this, "drm/i915/cdclk: Ignore the DPLL0 override
-> bit on SKL/derivatives":
+> TDX is not quite the same, RMI_VDEV_GET_MEASUREMENTS requires a realm
+> to exist before you can even call it, so it is impossible for the host
+> to get measurements at all. This is obviously broken and ARM will fix
+> it.
 > 
-> https://lore.kernel.org/all/20261204231720.922-1-ville.syrjala@linux.intel.com/
+> TDX at least doesn't seem to have that limitation, but it does have
+> the issue that the TDH.SPDM.MNG always changes guest visible
+> information.
 > 
-> It isn't in mainline yet. Could you try it on top of 7.3.8 and see if
-> it fixes the splat on S3 resume? I'd rather take that fix for 7.3 once
-> it lands than revert this one.
+> So the TSM driver must block the host from calling TDH.SPDM.MNG once
+> an iommufd vdevice exists, to prevent guest corruption. Intel should
+> correct this so they can have full host audit as well. I imagine this
+> will just be some simple ERRNO return.
+> 
+> AMD seems to be similar to Intel.
 
-I just tested "drm/i915/cdclk: Ignore the DPLL0 override bit on
-SKL/derivatives" on top of 7.3.8 and it successfully fixes the
-splat for me.
+This "similar" confuses me. On AMD, the host calls the PSP for measurement for itself and for a guest (and there is an additional guest request for the digest), nonce is generated by whoever wants the measurements, I will need to take care of a race (because it is 2 requests to the PSP) but other that that - host + guest or 2 guests - the measurements fetching works the same so existance of vdevice cannot be a blocker.
 
-Tested-by: Barry K. Nathan <barryn@pobox.com>
+So, a silly question: what is that exact guest visible information which corrupts the guest if the HV reads the measurements and changes that?
+
+Thanks,
+
+> 
+> Jason
 
 -- 
--Barry K. Nathan  <barryn@pobox.com>
+Alexey
+
