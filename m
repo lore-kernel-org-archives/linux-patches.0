@@ -1,135 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.175
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796691866;
-	b=fZz1Pk5BMUkKKX18UViJ9wWaD1AFzEHPTzE/3ebE/GgRYtFWHRiwQD3NM2xGcypDw9yo
-	 FzLgk6U+15krKloeUDpNbdyrYfoV2fUsm+L6a4k7bA+4lIE87m4t0FWZlOflFWDN+dacW
-	 ZYM5F3jCmmvkNeeBdv7pvG5dP3byVqDAYsMnLCQzgsn3QMVkapSQfdJAOL/1vSHSq3MLs
-	 UbKsQ/Xgxasc0A4r2L7BRuQiaHQseejUq2uyJBbT4UpykRbCKRX4Ngz9RfEtWb+UMRUPK
-	 317ZHDexv/m2v+5ybm55mOx/pcjqbW8iQyqDasegDV5XOobAbppZyO8vq9GrbHpTULw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796691866;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=P4UtnTmlFPWLJyX8KT/9GceaSgXBjKHdoq+s/uoVUlM=;
-	b=bS3s65VMYSqaXcQ7wqB3oN8y46Oh7iCcXa4IpxjxGlbE6+jJrUL9Wpko4bIJQ82oaZ3w
-	 GcTc4E/vsgWJIbKfsf9zSPurn+pUra/Rmi6tAjO8bxbbyGjxNZ2cuwLq1ruBFQBW8R8uX
-	 TJfeM+bEi20kt1xqgUOkH6QCnYIDEe6AGqHVOhFB+2knzR9ts6TRZBH4s0eXR1caPgSxO
-	 naUd1AHNsm58jLIVfI3dWG2OzPY9tG49a+JzRzn6rji5hVaC51OTo45ULbkjdjXWrwXkk
-	 ed+jPhHHhMBlMWZi+8TwbbHqipKOkKM9ZKDjVS/UvO0sc/PCiUa8H/6vGEwXb5ozZ/g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ziepe.ca;
-	spf=pass smtp.mailfrom=ziepe.ca;
-	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=SFDVdHFC;
-	arc=none smtp.remote-ip=209.85.160.175
-Received: from mail-qt1-f175.google.com (mail-qt1-f175.google.com [209.85.160.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.67
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796698334;
+	b=toYzPfEnvgwF6045Igpf36WMD4UPydv/AeuVq6Hwa1GIwsDHJnR1aIEDT905EeurfXHK
+	 +v+ExBvBCnKzli+waHkVb7byaXJJZYXpQ9J/+NXpK+bPT6k5Usm2F1CehuxTyRnSgIhBG
+	 7bEP+wvb4C/xNm7soO/EwkPYITLXGKgybvg1w1wP5DgYIUhjWqNtCizoSziQNj8K6yEqj
+	 ch+O5dvX8swKSOZFwNIgTN0ygEc41K/8S2kVWhuH2+fWE8b2R/oon9awDondmfdMsBEvv
+	 jdGSeCltnWFbLEbNSOibmyA/aU4xgv+IXOjvqc7iVdm04rjDRXg3N+CwnskosAymz8w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796698334;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=kWD9G3aA5NOCt/7UGvAbRdGCS+0nPaw35ZzlQZ6F9Kc=;
+	b=JBcs6SKcwFMbAwbRKcKWAzoWa08L/IN2x3s6ZHaad8PPWSPmp+2QNBOx9USGEWL3Aclp
+	 CGIhZiuS5rvpVWgcfkL/2AIlQhi7o+euReC8S8e33rGtEith6u5gPI9JzL8X76v7rFx7/
+	 nEAQ/zmLoRcZumap0wRO/0IRKmZEPKO/Kj7ZKFedZz2c3EfZqLuniHnazNs3c1gnqw1Az
+	 jzsHqVNqjkOFWbNNoQzJSbD9HA92szBshexybgSWSLVYls5l79h0dWD1y5k72lJ9ETccg
+	 MURJY126rVY50fBsV2liZKMbpfXb2g/AuyOcP0lkXpdYc89fSbj59jCiylY+4ddu9kQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=5aYt2KkE;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.67
+Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11012067.outbound.protection.outlook.com [52.101.48.67])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4265E606A31D
-	for <patches@lists.linux.dev>; Tue,  8 Dec 2026 01:04:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4265E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 045AF606A333;
+	Tue,  8 Dec 2026 02:52:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 045AF606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=SFDVdHFC
-Received: by mail-qt1-f175.google.com with SMTP id d75a77b69052e-55c5b6584ceso30610011cf.2
-        for <patches@lists.linux.dev>; Mon, 07 Dec 2026 17:04:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ziepe.ca; s=google; t=1796691865; x=1797296665; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=P4UtnTmlFPWLJyX8KT/9GceaSgXBjKHdoq+s/uoVUlM=;
-        b=SFDVdHFCHD6q4coijpfoNvJnDrDxi+lmTggcyKBgSXCmOCgeuOlagmbvG7/Y8U7op+
-         gc0y+NZf7YGEnlnHyMnvEHz5suaV41gwfrGRQer+QuB36hw3gIfxMCUSk3GzAR1ykmdd
-         1lhSfCBs9sIMf5QoVZaphStYZiwZBgKZ1C4eHFkANNz8RBObte1S/i13y6lB0WMOU2m2
-         RhwYW/Cn05hBo/0K33hbOLWp9GE9iBeEVKpw2bYBfwunVsno+wQqx6gJv4qaOyGs0DsA
-         tIYbone7CpAPwCigK9d5hE4PazeEEVKAeHS9v3Ycr4PanHbBS6wZ70jPDp3zHMvII8gx
-         gEaQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796691865; x=1797296665;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=P4UtnTmlFPWLJyX8KT/9GceaSgXBjKHdoq+s/uoVUlM=;
-        b=g0DZFm8b17B4z0Xp8+bZQTVnpeLJUMFMi1ZrmPSNX4Tz5Qka3lAfT2yqAH9/P4J7Wz
-         +0cjcQ7BqWJP2mhEzotr0HBoWqGQsCG2L9Kqbe7MtrlTSzQ8Sxe27wh84SmecF/qqChB
-         +dHvnHM8hvlZ4LUA/9ueW102wNsrXEIYrMIgQ13zqOX9+N4ExSUrM54sLb6mHBzCWFeC
-         3ADqbQqRG+m2oNmEmAxawa++9yVWldFcvSDg1MQhaAR9nhxLDjs5Jhce4uvPCv220OLP
-         oeP3GHR2tOGvrryADGXWJN0RjegugoXdNChzHqrkAmWi0NbsCqDbsa39FzWU5YXKPJck
-         As4Q==
-X-Forwarded-Encrypted: i=1; AL+hErFXX+GJ6gbqp9SIr3navfLgdVZJLXlG5+7Ey62TsNHkrqXQe8D+98+kcFeiYacIooYssJ2afRIL@lists.linux.dev
-X-Gm-Message-State: APuU4Z+YMO7L+TX3bNDDv2caImDdFRd2rtxJIfzHXMlO11xEvxwOumnT
-	eYMubyHb9lceKhz9URBRL5gOtgutyqbJZCqX/Ty6nnVKGWdfe2LYi22Hea9CJ+ob4Ow=
-X-Gm-Gg: AZFdTZc+tyxMUvZEVBAZRn1rpt1EWje+GafA7TbrHOU17W65GJqX2IwMf1eKtWA8G10
-	Gi4NBRpplxdakVTOij6HemVj6VHeE5v/s1n7FM+xUQ39qYb4jFNMYaskBd9Xy+JckyDQjhDTyI9
-	A3zxq1FloZyRDVC5vuIznJO/hMcutMXb+Dd3IUdirLnZ4caFSQuI/IOhoqcbxCJgDR0OMTXOx5v
-	wHwZAute3aWpZ10Fza+Tshz8A2Cfgy9TgH1O2cgXw2jwcaRXyWPJyqq8P4+Z9XHmi6XptiYe8XK
-	MYJiohi+UyKQ0ArBq3AOtfmA6/LsSeEIGwqPl/bDYA7Cj9SKolZYTc9GoxF7yWRIE/ZC5X7dTy1
-	eY/ckUxIHL5Clc/bB7D2LfffyBnsEe9Kbx5tElo4KgMLnDaXuCHa1PrbpDzjl3wGyddNDLyRxxE
-	OCXLpz/xiAjFsf5n92fX3YVqTXnVn8si0TEkuEScjeSZbG/MPsBDkrShUQR9hZe5F/nEv8eRx9v
-	GpltMZxwWpEuxsMy6ZTb4sj59RpeCsj6P6bx5j5mrgK+DHzVfIF1s20zH/Bq9rJC2oytqUUMoCL
-	QlIWMlRzfdx7XI6fxm9JZ4Wmthy4e7FU3qMy5wsQBLBUKLAj5Pk0iVsdJX3Cw3VkZopeM1fM3jh
-	/wcV3XivUIQ==
-X-Received: by 2002:a05:622a:5c0d:b0:536:990d:79a2 with SMTP id d75a77b69052e-55e3896b2c7mr181468671cf.17.1796691865151;
-        Mon, 07 Dec 2026 17:04:25 -0800 (PST)
-Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e366238f3sm103669971cf.9.2026.12.07.17.04.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 17:04:24 -0800 (PST)
-Received: from jgg by wakko with local (Exim 4.97)
-	(envelope-from <jgg@ziepe.ca>)
-	id 1xajd1-00000001lVc-1rh8;
-	Mon, 07 Dec 2026 21:04:23 -0400
-Date: Mon, 7 Dec 2026 21:04:23 -0400
-From: Jason Gunthorpe <jgg@ziepe.ca>
-To: "Tian, Kevin" <kevin.tian@intel.com>
-Cc: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
-	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
-	Alex Williamson <alex@shazbot.org>,
-	Alexey Kardashevskiy <aik@amd.com>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Jacob Pan <jacob.pan@linux.microsoft.com>,
-	Joerg Roedel <joro@8bytes.org>, Jonathan Cameron <jic23@kernel.org>,
-	Jonathan Hunter <jonathanh@nvidia.com>,
-	Krishna Reddy <vdumpa@nvidia.com>, Lukas Wunner <lukas@wunner.de>,
-	Nicolin Chen <nicolinc@nvidia.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Samuel Ortiz <sameo@rivosinc.com>,
-	Shameer Kolothum <shameerali.kolothum.thodi@huawei.com>,
-	Steven Price <steven.price@arm.com>,
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Thierry Reding <thierry.reding@kernel.org>,
-	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
-	Xu Yilun <yilun.xu@linux.intel.com>,
-	Ashish Kalra <ashish.kalra@amd.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Jonathan Cameron <jonathan.cameron@huawei.com>,
-	Tom Lendacky <thomas.lendacky@amd.com>,
-	"kvm@vger.kernel.org" <kvm@vger.kernel.org>,
-	"iommu@lists.linux.dev" <iommu@lists.linux.dev>,
-	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
-	"linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
-	"linux-tegra@vger.kernel.org" <linux-tegra@vger.kernel.org>,
-	"patches@lists.linux.dev" <patches@lists.linux.dev>,
-	Lu Baolu <baolu.lu@linux.intel.com>
-Subject: Re: [PATCH v10 08/18] iommufd: Add a vDEVICE operation ioctl
- framework
-Message-ID: <20261208010423.GS1074888@ziepe.ca>
-References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
- <20261125081121.379481-9-aneesh.kumar@kernel.org>
- <SA2PR11MB4844600B28BE9E496F1AE3038C4B2@SA2PR11MB4844.namprd11.prod.outlook.com>
- <yq5a1p7y4w3k.fsf@kernel.org>
- <CO1PR11MB48352BF9E5D80789C08B345F8C4B2@CO1PR11MB4835.namprd11.prod.outlook.com>
- <20261203160113.GF1074888@ziepe.ca>
- <CO1PR11MB483538DA67A1F219CE2024508C4A2@CO1PR11MB4835.namprd11.prod.outlook.com>
- <20261204180444.GK1074888@ziepe.ca>
- <CO1PR11MB4835DF264E9146331CC14A738C572@CO1PR11MB4835.namprd11.prod.outlook.com>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=5aYt2KkE
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=t/tdlZVnMBC6cxkXoQjbTWZSTQPvOSEQp7BQV9VOtD5yqX00Tw7wXZ10KgcaLQ86jsm0pdvFf4nsOAi4KTwwlo3JSFjDIWbV+DfkYqot8phuoaNUjSqL0slPHFkVG4uVgQist3P7sxRJWo4Jf1tWOuEBvnEYqM4N4vebe16UkiVHdsPyOiqyZ3yJ5WFXWatCt8ZSV4cT7YPwuD4pKrQPIzjR5axCJfQuk/yY8gEk6gtf+WMyV+QG190bJnmgIOeSf/IminKbeYJrG/zPYLk13ZczZVIkgZmDXoJnbTMUkCAcVJfC6/K0Vz/BXXqygh04kcHrH0MZl0J1o3ujPtRxJg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=kWD9G3aA5NOCt/7UGvAbRdGCS+0nPaw35ZzlQZ6F9Kc=;
+ b=Gvrc8j3l3NTc7Qch9aXVCIE0TuhKKZtBXLlKDA4SDknjQiLXpK77hIxqErxfZDi+5aOn6dW6g4VPXnj52mzLYs0WUIadk72G26QpMHyG8O4c+bQxjDX9TSQnb2Ur32KOmo/etUlrZNW8k07IWueZL1N+71G6w+lg6w98x/LF9fWEop18zyo6OTd9o2ZMIRU4DeFo87ZZmWifC2BormFOz9GX9h0LPPF3+yPtExKhoAAdrLIAhHft7gS7fZ7QiJOjmf7d/CmJcAcsizbdP2rJPGuNoJiDCzhkwidNV26ltblET651gTlyjXKxrdeABCj3TCUzivxbL5sF/T4hZba2qA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=kWD9G3aA5NOCt/7UGvAbRdGCS+0nPaw35ZzlQZ6F9Kc=;
+ b=5aYt2KkEwwAtyPSKDYnEPUpNvdpKpqZq1LAZU4Yw4+esQRQoVTD6Doi23cine/ibJqpF4U3yEBuBi4rVIEsEpXrbiJhk6N0EsteKVfSN0qeY0SGOP7nVEEDTjBINgdnF94QUoI2YndzYCnV7xjg38EVOGI/egZqenVneP+OvfKU=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from SA1PR12MB999228.namprd12.prod.outlook.com
+ (2603:10b6:806:4db::10) by MW3PR12MB4347.namprd12.prod.outlook.com
+ (2603:10b6:303:2e::10) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
+ 2026 02:52:10 +0000
+Received: from SA1PR12MB999228.namprd12.prod.outlook.com
+ ([fe80::4dba:119e:8e7c:37b3]) by SA1PR12MB999228.namprd12.prod.outlook.com
+ ([fe80::4dba:119e:8e7c:37b3%6]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
+ 02:52:10 +0000
+Message-ID: <fb363146-6261-4c1c-86cc-37cc41e209df@amd.com>
+Date: Tue, 8 Dec 2026 13:52:02 +1100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v1 08/10] PCI/TSM: Add sysfs lock and unlock for
+ guest-assigned devices
+To: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: "Reshetova, Elena" <elena.reshetova@intel.com>,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+ "linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
+ Dan Williams <djbw@kernel.org>, Leon Romanovsky <leon@kernel.org>,
+ Bjorn Helgaas <bhelgaas@google.com>,
+ Jonathan Cameron <jonathan.cameron@huawei.com>,
+ Xu Yilun <yilun.xu@linux.intel.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ "Rafael J . Wysocki" <rafael@kernel.org>, Steven Price
+ <steven.price@arm.com>, Suzuki K Poulose <suzuki.poulose@arm.com>,
+ Lukas Wunner <lukas@wunner.de>, Ashish Kalra <ashish.kalra@amd.com>,
+ Tom Lendacky <thomas.lendacky@amd.com>,
+ Herbert Xu <herbert@gondor.apana.org.au>,
+ "driver-core@lists.linux.dev" <driver-core@lists.linux.dev>,
+ "linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
+ "kvm@vger.kernel.org" <kvm@vger.kernel.org>,
+ "patches@lists.linux.dev" <patches@lists.linux.dev>
+References: <20261123083337.2731019-1-aneesh.kumar@kernel.org>
+ <20261123083337.2731019-9-aneesh.kumar@kernel.org>
+ <20261123152738.GF179082@ziepe.ca> <yq5ao6bd9tb5.fsf@kernel.org>
+ <DS4PPFA84FA90FCA130DC05201B99F39CE9E74E2@DS4PPFA84FA90FC.namprd11.prod.outlook.com>
+ <20261201133245.GE1856591@ziepe.ca>
+ <0a5cd563-bcc3-49df-aca5-9f0765990a45@amd.com>
+ <20261207135024.GN1074888@ziepe.ca>
+From: Alexey Kardashevskiy <aik@amd.com>
+Content-Language: en-US
+In-Reply-To: <20261207135024.GN1074888@ziepe.ca>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: SYYP282CA0008.AUSP282.PROD.OUTLOOK.COM
+ (2603:10c6:10:b4::18) To SA1PR12MB999228.namprd12.prod.outlook.com
+ (2603:10b6:806:4db::10)
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -139,116 +118,141 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CO1PR11MB4835DF264E9146331CC14A738C572@CO1PR11MB4835.namprd11.prod.outlook.com>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SA1PR12MB999228:EE_|MW3PR12MB4347:EE_
+X-MS-Office365-Filtering-Correlation-Id: 61a96806-6fb7-432f-2fb3-08df54d64122
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|376014|7416014|366016|23010399003|22082099003|18002099003|10067099003|261102123227099003|56012099006|261022115727099003|261026121527099003|261021121427099003|261009223027099003|4143699003|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	HmIRiGz3HLGlQ5r81CEqmuseSNDNyOwfgglmtprk6aWwxmULEY1CqhdJVT9TgHC5PxeLZwJUndF3PE+RM1bZXsPkp6b7wfmMsKe4bias2T8XITT9N8eMuOEziYppooYzimdYpdRojlX1+2/T1OKU5x7rGRVEwUmy7Z9z7dHyWAGYOC12Dk+mRb4rGiA5LVgr3CJvmSo4OSXNHpJahuy6KxSj90+d32nQ1HTJ8RD2eOxx+4oHrZC9cgseJ1uGN7y4AMgAdcQcXdvdROfg/bwcPMrM+WXhzoecT2OsdTUiY9vp4RW6Qd7ZfDcVyd/mWmYLfPBgA896SzblUY3nomUWIdQWhaE6W6qkBt/OKUeKVfYbgdjCI9H1q+kP75kZPnGtQm+1QIM+7LWXoGljranpz5voE9gU2cmT0qYaqQNSZNk+cgbeIwD7TUygbmhOo5lTJ9Mbq3W027mallpc56S3JtOgrUj+WjiDezjOrjgfAn0XJRWXbSAuS0Ih7hYdWyMV1WfS0Ulm9zK+IGtgb5MOjV6yJdjwavrgun76nl2a6ziINGE5MIE9SIXd2G4PtsppGZHaH+q5LLK/4STochozdCCd9TkVS9emw0yBuv4N+SN7wR9S62704q+w2vhk6fxv0Ka4j8GHCBdP9Dt6+hOfc+VEeI//ydURAGwIX98XfZ4=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR12MB999228.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(7416014)(366016)(23010399003)(22082099003)(18002099003)(10067099003)(261102123227099003)(56012099006)(261022115727099003)(261026121527099003)(261021121427099003)(261009223027099003)(4143699003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?T2xPZmd1SFVUY3QyVjJSMVhsRW5nd2s3VWRSMDZBdlYwM2t6UnFKeWROTnpa?=
+ =?utf-8?B?MDN0bDhpRGhINHRIWGtQL2pmSGFpMzJXY0dPZk9GNUVoYlpyRDB2VnZvenk0?=
+ =?utf-8?B?SzBwQjY2ZXY1M05PSndjcXFGS3NpMXh4ZWhZb1EzSEczcXROTVFrUGpYNWV2?=
+ =?utf-8?B?TlB1Z0ptS3BkS1BtdVdoUjlhQVpEM1pyajBGTStsV2hFSndtTG05cWhHd0Zx?=
+ =?utf-8?B?OWpYU3YxYUZIZjRhWkJraUJ3dUV6eVAwSSt0RjEzOHBDL2p1elMxbXVsR0cv?=
+ =?utf-8?B?dUdBMS92WGd3QUZORWRBemhYOGI4STlNNk4rWkNrNVVwSy9qRGlBZjYzTmI0?=
+ =?utf-8?B?QWhwQ1BOOEhmVkZlS3A3NHJ3YzdNcWNYSXRnN1BYWUYxcXZXa2ZFZkwyTEdw?=
+ =?utf-8?B?U3o1bWNNc2VtcC9xck1Ma0laMDFFb3UrVGwrVWNNeTFQdCttQ2Z3enhpeVZ0?=
+ =?utf-8?B?TDBnZGJKcWxGalNHN0MrMzQwKzZaSE9OOXNsbGd1RDNUMW8rRUwybnM4ZUNw?=
+ =?utf-8?B?bFBBb2pkTjJmWURLdnkvZFZWcTN2MTZ5UDBCUHNpN3psS1NhWHBXakR6dHZp?=
+ =?utf-8?B?V3Z3bHhGVDZEWXR5YnV3N2VSbW1yc1Qya1RtNlhqVUt4cGI5RzZKYUhlbUFD?=
+ =?utf-8?B?cHpqMVVCeEFaN2R4dUd0Z0ZhbXMvdTBiRW5PVGp5cXg5cEs5OHNVK1AyRHJU?=
+ =?utf-8?B?R21mS0hEQVlPSFgyc29vSm9VRklLNXQ4Q1dPc1RBVENsdUwrQTViV20yL1dD?=
+ =?utf-8?B?UFNHWGdQcmd1OGtmYk85ek00Q0tLaVAyM1pLbWJZa2xnY0NPdzI0TTAza3M5?=
+ =?utf-8?B?TWNlVmRTUmVWdnR4Rk1zc2ZFL2J4YWFubVpzZkp1bWExb2ljWUtsRE5mSVcw?=
+ =?utf-8?B?b282K0o1Y3Y0NE5ackRqL09MQ1NZMWYzWW1mMHdrdVpaWUNPQ0ZRMWxZQjBx?=
+ =?utf-8?B?K1NaT2VyS3V3TE9wRUFWZDBITjZMdTJhMU5LRXpSYk5ENmRZcEZyeHVvMnVk?=
+ =?utf-8?B?NUtRMjJIZzZYYnc3VVRUUDY5NW1FTjRVbnVhUGZDVTFnRGU2Y1N3eUR0OUQ3?=
+ =?utf-8?B?N25SSXpBTzR3ekxCRXlQckRuclFiOGdscW9lSlFpUzRwdGVMS0xmT1UzeUdP?=
+ =?utf-8?B?SDFkRkdUT29SS1llbW5XS0JWQmxJRXdEWWhrMWYzUzVqbWs1Y2hJcTJNWEph?=
+ =?utf-8?B?REtMNmVGV1RORG1PYXZHcGRFWjdKVDJpamljWHU5eFBmQ3N6STREUHppOUFo?=
+ =?utf-8?B?TVo5RzN1NktjdTM0dXg0cE5iN0p4L285QjBvU2I0VGZLSjFnRysvdTVma2M1?=
+ =?utf-8?B?SXFQbU1id2lGc3BHck9oUnVodCthUmJaYXU2U2ZnQTBvRE8ybFBJRmdmcGVp?=
+ =?utf-8?B?eXQwM3BUQlRJT3FnUHp0a0toWUZpb0VmcktxRUZ4VUh1TWFxODhkZlNua2lz?=
+ =?utf-8?B?MmNTWmJSaitiU21Ia3VnN1pIUG9FbUpzbS8wRURIeUVoTHpPMlNxQytYUlp0?=
+ =?utf-8?B?KytPbGZ3QU1oUE9uZEYyemVqVzQrdnpaaEc5S29Ib01qT1plVVhlZ2theVpR?=
+ =?utf-8?B?NFo3eFVXN1MvK05nSEtOMk5mL0paUVlsbm9jbXJmKzRjdlFROHE3ZWtaWDFh?=
+ =?utf-8?B?bGU2TGVYUGJNQ01yNEVXWVR1YW1tcnQ4c0VLaHM4NTlsZ3E1NnhzWjdNNGhS?=
+ =?utf-8?B?dnBuUElxZ0F4UjI1K05INGpaM2xRVEdoTU5qSnp1L3p5TU83aTU1czBqdkZs?=
+ =?utf-8?B?ZXJZeDNma3RtaTQ3UXBmeDNWSDRXZjV2eEkyTEZ5LzMrRkx5TW5CL1orWkk0?=
+ =?utf-8?B?eURwTE1wV1Y1MVJ0M3VUdlB3MVdHYzh5SFFPS2FNSkVrWHk4NWozeEhCTDM1?=
+ =?utf-8?B?WjNKaWFuRFdzSTU2UlViOHhLdEV0SlcyRERQcHFhcllpa2VibTc3NnF5USs4?=
+ =?utf-8?B?U0dYQUp6N2NIdU9aaXIyaDMyQXJTVEJaNVp6OTRTcWNDNEpKcUpXWXhxQkRk?=
+ =?utf-8?B?ZHVxTVo4aGZZL3NTZUN5RHF5TUZiVHJXa2JpOE1ndG1ERHBNZm9WNG1lL01J?=
+ =?utf-8?B?Uy8wOE9uTWF3UHRYL2FIUjgvd1R0S2d0T2tHbW5FYUtZeFJxanQ5dlRqUjd1?=
+ =?utf-8?B?NWxDajAwcWNzZ2RVRDY1YzFoVjBTOThjdllpaW9RYnArb0M5UVdMak9MZllE?=
+ =?utf-8?B?Sys4VG5ITmJhRmg0VFdkWWRYbFVKUFR2UXpSSDZpaElWZ0dBVXphcjdLdHdC?=
+ =?utf-8?B?bUJuMlVoZDFuOU5sNnViMWJ4eE9sL3N1LzlJb29vdVZPUktkNVQ1aUx4R3R1?=
+ =?utf-8?Q?JH5uFTGDlCcJ7vIAGU?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 61a96806-6fb7-432f-2fb3-08df54d64122
+X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB999228.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 02:52:10.3531
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: eecHlRjxmXB59WbvoCmPZvK/2ga9d5xemzh3Letx1HikaveH70v8PczDSmVG6btpeSvxSte16Axb322Ai9019Q==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW3PR12MB4347
 
-On Mon, Dec 07, 2026 at 07:03:41AM +0000, Tian, Kevin wrote:
-> > From: Jason Gunthorpe <jgg@ziepe.ca>
-> > Sent: Saturday, December 5, 2026 2:05 AM
-> > 
-> > On Fri, Dec 04, 2026 at 03:24:55AM +0000, Tian, Kevin wrote:
-> > 
-> > > I didn't follow the attestation part closely, so may need more background
-> > > to better understand the open here. I vaguely remember you gave an idea
-> > > about returning a ctlv fd in vdev creation, but not sure whether you already
-> > > covered all your thoughts there.
-> > 
-> > Yeah, that's a bit separate
-> > 
-> > But you can imagine the system as a tunnel,
-> >  1) The host gets an attestation FD it reports SPDM information and
-> >     the host accepts it
-> >  2) The VMM gets an attestation FD and it gives the same SPDM
-> >     information and maybe a bit more, scoped to the VDEVICE, not the
-> >     physical device. So collection actions on this FD (only) cause
-> >     guest visible changes.
+On 8/12/26 00:50, Jason Gunthorpe wrote:
+> On Mon, Dec 07, 2026 at 03:52:34PM +1100, Alexey Kardashevskiy wrote:
+>> On 2/12/26 00:32, Jason Gunthorpe wrote:
+>>> On Mon, Nov 30, 2026 at 04:18:28PM +0000, Reshetova, Elena wrote:
+>>>
+>>>> I have a question on this:
+>>>> "Independent host audit must not change guest-visible
+>>>> data; current CCA has no separate host-audit measurement operation."
+>>>>
+>>>> TDX is the same, i.e. there is a single command on the host to collect
+>>>> measurements from the device with a supplied nonce
+>>>> (RMI_VDEV_GET_MEASUREMENTS in your case, TDH.SPDM.MNG
+>>>> (GET_MEASUREMENTS) in our case).
+>>>
+>>> TDX is not quite the same, RMI_VDEV_GET_MEASUREMENTS requires a realm
+>>> to exist before you can even call it, so it is impossible for the host
+>>> to get measurements at all. This is obviously broken and ARM will fix
+>>> it.
+>>>
+>>> TDX at least doesn't seem to have that limitation, but it does have
+>>> the issue that the TDH.SPDM.MNG always changes guest visible
+>>> information.
+>>>
+>>> So the TSM driver must block the host from calling TDH.SPDM.MNG once
+>>> an iommufd vdevice exists, to prevent guest corruption. Intel should
+>>> correct this so they can have full host audit as well. I imagine this
+>>> will just be some simple ERRNO return.
+>>>
+>>> AMD seems to be similar to Intel.
+>>
+>> This "similar" confuses me. On AMD, the host calls the PSP for
+>> measurement for itself and for a guest (and there is an additional
+>> guest request for the digest), nonce is generated by whoever wants
+>> the measurements, I will need to take care of a race (because it is
+>> 2 requests to the PSP) but other that that - host + guest or 2
+>> guests - the measurements fetching works the same so existance of
+>> vdevice cannot be a blocker.
+>>
+>> So, a silly question: what is that exact guest visible information
+>> which corrupts the guest if the HV reads the measurements and
+>> changes that?
 > 
-> so this is expected to be collected only when the vdevice is unlocked?
-
-I don't think it matters, guest can do collections whenever it likes
-after it starts.
-
-> >  3) The guest guest an attestaion FD, and it shows the same
-> >     information as #1, in the same way
+> AMD has two messages to transfer the information.
 > 
-> I guess the info is closer to #2 instead of #1, as the guest must know
-> vdevice-scoped info e.g. the tdi report while #1 is purely spdm...
+> The decrypted 'guest to host' operation to read the interface report
+> bytes itself.
 
-Yes, the TDI report would also be present.  In theory the host could
-see the tdi report too, just nobody will implement that and it seems
-useless. The extra things on the #2 FD should not be presented to
-guest userspace, which is why I pointed to #1.
+Right. Which the host handles by asking the psp for the blob.
 
-> > The attestation FD is reflecting standards based stuff, so it turns
-> > out all the vendors have or can align to it, in all three
-> > presentations.
-> > 
-> > Then there are four attestation ops:
-> >               Physical                  Guest
-> >  prepare      VERSION .. GET_DIGESTS    TDISP LOCKED
-> >  start        KEY_EXCHANGE .. FINISH    no change
+> The encrypted TIO_MSG_TDI_INFO which carries CERTS_DIGEST,
+> MEAS_DIGEST, INTERFACE_REPORT_DIGEST
 > 
-> 'no change' implies  no-op?
+> You cannot allow any host operation under /dev/attestationX to modify
+> the three digests in TIO_MSG_TDI_INFO. It is the exact same issue TDX
+> has.>
+> Given the guest can legally issue TIO_MSG_TDI_INFO at any time, there
+> is no locking way to fix this.
 
-yes
- 
-> >  get evidence GET_MEASUREMENTS          GET_MEASUREMENTS
-> >      	      				TDISP INTERFACE_REPORT
-> >  accept       Load IDE Keys             TDISP RUN
-> > 
-> > and the device trust sequence:
-> >  trust=full
-> >  bind         pIOMMU to DMA             DMA_ENABLE
-> >                                         vIOMMU to DMA
+It is multiple guests talking to the PSP with their own measurements nonces => multiple vdevices => the HV will have to do some locking. And if it does so, then it can lock itself out of get_measurements if a guest request is in flight.
+
+
+> Since TIO_MSG_TDI_INFO can only be issued by a guest, you would enable
+> the blocking of /dev/attestationX when a vdevice is created, meaning a
+> guest is going to be using TDI_INFO and now the host is disallowed to
+> do any operations that mutate those digests.
+
+> The FW fix is trivial, just provide a bit to not update the digests
+> that the host can use.
 > 
-> why is DMA_ENABLE not required on physical when transiting trust
-> from none to full?
+> Jason
 
-There is no such thing as DMA_ENABLE on physical. DMA_ENABLE is the
-command to the secure monitor to permit T=1 DMA.
+-- 
+Alexey
 
-physical uses the pIOMMU driver to enforce this.
-
-> btw how does mmio accept fit in above sequence? I can't tell
-> whether it's relevant to attestation/trust or free to be done at
-> any proper point in tsm driver.
-
-I don't know we had that settled, Ankit had some sketches.. AT some
-point along this path we have to validate that the guest understanding
-of the device matches the trusted understanding and check the
-interface report.
-
-That can be done wherever it is convenient after we do accept.
-
-> > I don't know how the VMM will relay the TDISP locked/run ops right
-> > now, but the guest/host side seems to be working out.
-> 
-> seems relay is all via vendor specific protocol right now, though a new
-> discussion just arose on whether to standardize it in another thread.
-
-Yeah, but it seems like AMD has a "forward encrypted RPC" as their
-primary protocol, so it is different..
-
-> > This is also convient because the session binding from LOCKED -> RUN,
-> > that proves nothing unlocked it, is contained entirely with a single
-> > FD under a single cookie, which seems much more robust than what we
-> > had with sysfs..
-> > 
-> 
-> btw there is one open (not sure whether it's discussed somewhere). Do you
-> expect this LOCKED state recorded in struct pci_dev so other drivers (pci core,
-> vfio-pci, etc.) can block certain operations which may change the locked
-> device state as defined by tdisp while a device is LOCKED. 
-
-I was not expecting to have to do this? If guest userspace does it
-wrong they get to be sad.. The driver trust level is the tool to keep
-the device isolated.
-
-I know the host has to do things like revoke the MMIO, but what else?
-
-If the host is buggy and plonks something then falls out of LOCKED/RUN
-then host is buggy.. AFAIK nothing happens autonomously so the VMM
-would have done it?
-
-Jason
