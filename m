@@ -1,16 +1,16 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.8
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796848150;
-	b=vnEiuNiDYg3laNWOzkPXOpo2/e71yc1L+4rUNeD6z/ZnpwkVK4lJAS42FQ63S1j/TQ/u
-	 M3Rzl8NJ+CqjavamLdOnOBKa6V+h+uQ+SKTKxEnA9BHHQUPowo2maw/+FD/FSzlAVK7gw
-	 GIH9mwJ/dvXYcSXFIWGJqx5MasrcV4bApPp+njOWKeNSFBntl6Dw7Qn3gyv65y9fbsRSj
-	 MdecU1nHJcCvltT2OaiOX0ebfV8H2OBFRrTNA0pAWP2voC47OyXHlUDWGeL3LHtdwSsKr
-	 1c0soCeBUeEK9BhZQC4MKfuscj5f0SKVvHPz07of6qCGRIHM2m8uTBW7ZGLM/xTNRzw==
+	t=1796848152;
+	b=KaktqxZf3x+KYEWKNt7sOBIVE0pVShewN8dKWFbD2sMgosbd7FBPwPFagO/auLuCmhgx
+	 Gf3tEmHDB6eI+7zv/wst60uSlzeRpkOmgcHH1Bob0eN0DQUWP+KqKQUaBxzqa797zo3yw
+	 xWwJu5Z+s2CkTm/VNQbi64aXQbgBV5x8f5KszjN92AM3CzebMC/cnzi7FBGA6yNI90RVX
+	 drV4EhzPbsNhozGRM5qVR311qdxn6aQ3hwxpf06ndAOveOi0nvRTc93Fe26NaEy+rcHo1
+	 Bhu6oBiGSgDXErktoB9UGQgqfQ7l3keYELAfI0LP9wbib8iqsNNJX+deLwOLcWsMjrA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796848150;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796848152;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:Content-Transfer-Encoding:Content-Type:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 Date:Message-ID:In-Reply-To:References:Content-Transfer-Encoding:
+	 Content-Type:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
 	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
 	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
 	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
@@ -24,43 +24,43 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=wxTTfPcjNxEYU3XCXksY7WJWLbuvX3eJSJgjzSgDTsA=;
-	b=YDb2YR2b/19xfXHdZ6H55qQqJDJc83pHnNkDdmoVsr7ZuEWSUI7zSPm57IAwvjVjAVLS
-	 LnoJdwgkHUamUd46fMu0fnNolgQW5Qw+v+fQO4CSCJT8tInNoXS2Y2HvcgrrcF2Q7E89P
-	 Pf0drEcaO7hRzjGTI9AmYlqXF6jmFAhmjs6bgu1ZOVfH/eajcgNIk5p63DZPJCmwmNKGc
-	 OXsSuxpAUF0l584lDizSl1IXpocHWKBURgUiv7yVXgflsqRVZ0Sf888l8DRyNWqi9qgJA
-	 6evt0QFC4hhfD9aFqYhuknNcB0TN1G5jhlDQ3BgG3RiCZj9HVcuX63oEdlVVkyatIDA==
+	bh=bvbOZkjKxxGeW/qnz3nO9Lvabl8PXBlPis9p5TtCQg8=;
+	b=DA+EcjeFidJpQdGFz80Rb0kx3NZU/3kowu8HHh383vZCxXIPrk+eMhMnSWJcMppHaB62
+	 Y+50JGuG2qvg0wPOs0mb/jkZ8s3atCVR77kXnWL9jnPHRLdReHG7kL6PsM+dMP+UoaIJO
+	 aBSu3VPE1D3WcBTlaJSSAjLOAbp1wYZlGTDfFB5jJXJKP7eqiANbJIPeYQ7VjaUgpRDpc
+	 n1YiRvEbCxSEtB39Hi4ZesFoR78ZI/HF+/HOG73qa9tvP6EOHwxHYMFdAOeYNYfvFM+Gl
+	 83IZKNJwUu2tYJNnuR3ewC0efcS8iJ6ocwWhVaUv47hzmrLb2X0VFfwe+9TahsIro8g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=hubp0tJY;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=o2jzvfgb;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.8
 Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011008.outbound.protection.outlook.com [52.101.57.8])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3AA3606A681;
-	Wed,  9 Dec 2026 20:29:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3AA3606A681
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3213A606A33C;
+	Wed,  9 Dec 2026 20:29:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3213A606A33C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=hubp0tJY
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=o2jzvfgb
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=inaSLSoqwZgL6rbT+358bAKXNjYT7ldBk4PQjxmwdX23qMP+qHgBFjriegtwrCPqU3SA7JCc0LUsMRvk7OytZdrh3E8ByP/O7edbJ5n3W6ZbXWnutpaTKY3w98eaJIvEgmo9G30HmN9KExbjElyLm6MRkQRd518O6fImaqRp00D42J/jh5FPlwywb/YNWFCfZ1rukgTEwttE2OVk7bSi9iH4KW749gaOu/gKF7duhzGipCL3xVuPM/kuiQd7IS2pkMalrWFCnmHhen37fHHEn9pdNltwEoE3Ytoutp8eL7yrHe4QK1XLZ/dUDF1Wsw4jJ7CWOLuftWBlMVlPrR3D7g==
+ b=icueSx2uWMM+IruTq2OtmSXEVP8EYLDriKDodh6Bs6+Y3OLnwV6CNBf6Day6pWU802bcCwtowhLsEi9J7Imuwxm2vxzOgzsH8DDh8a7mF+KZ3uiWdT04oMHtxg1ySbMEerqrZl4Tko1XfCnrE8Bm/mrEjh3Y9pMVjcNB4xsX5b5HAjiP1hijStkcgLXFLonxiFYmjWAlPrMjZ9rhEA0iQFwvC/ky+xRMBOTItNBPZh7QNPcpXC91RXgCyTnRFwoWEl7TfM4Hqggkah3V5dkW+VVr+iS9b5dL1KF5AM26OUrf35a38IXzTn7lXvyRm37f4UBDo5NBUKxL40r/EM7Yrw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=wxTTfPcjNxEYU3XCXksY7WJWLbuvX3eJSJgjzSgDTsA=;
- b=l5/yLLu9GV6D43AW3Irg0k2LvwHNq5xg4CO93UmzhdZAB9dJcsDpZmqV6CoOoFzyxe/mgXZyV+hiy/UzhjbWFtlI+ftp/Wg3KBdOiN2p0JgVB1xxr9JhFm9WjHGvC0K2jyOTXjNxdggWPvpmOVVI4D7VnVAaklwX6rCiFI6sBKQ/SAPClwiytVXYD822ejlfhMP0Of34zoQnNkuxxyIu6IM+XlbGLPmbJCQl7J81yIPQ29CebdBUbIhsNUzkWPzr0z0vEDjdmLgTb2gPgH7cef17q+tNSQzRAINwCtXNob5zxZ8dW45nrlrs+VDnocFVwZ0tSLrzagmi0Vpvvb6KAw==
+ bh=bvbOZkjKxxGeW/qnz3nO9Lvabl8PXBlPis9p5TtCQg8=;
+ b=KGcyRLDof2E0cdJNzdr63UQQGrdX55GBjvAmqYcCSCzu1PlW8MlHHvJgxSb6tzF52APWHV68k0IZJcOHwhIq5wWTgdcsd09r2pWOFktPtYb3b+KHa1Za2rOL7gFw/jnmWEqF7cQkyOInmJ7Ih2dF32mL6EFLXoyEasU5Gg3lVO/saup04MXZwXs01kfQCVW02mXNtqfkglEVbK7EHcFJyj/V7wltWLhtiPmXkkZ6ybvTKSrBXFJgZNcIkUSoIAQDZBllZFojf5Rn5VaA0w+S7Qn7+odK6cvhkDVzsCgnrSwj2sd0jVTKwuqJjIwTtc0k/oOmdg90rvwFNASJJ0Vg6Q==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
  dkim=pass header.d=nvidia.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=wxTTfPcjNxEYU3XCXksY7WJWLbuvX3eJSJgjzSgDTsA=;
- b=hubp0tJY26vSMJKcmQvhe2eaWZi1oM0zNhufjXXXfuueLMuV4v6GNM6SzQj927spG02YW2k0V29R+zdB9g5D9mOrcRw7fJnCHIVX1x7BI6NudweP8Nq6H4QPrHIftr7a39wp5zdfbN3pzIYUjSFl8BamRUhbroV1EZVt3dWRiKg67U3CJPbidMHHUWHOelzf85yyPPzWhhvz6A8tHNGo/bA9DN63Kf8l48CGeQfvAP4ZZlu3kaL/8J6s06b4a+ERiGpkusj/ujBplwy0dz0NKvw2rzuhZWkn64eQ9ITqypmAVrPbEi6oWE9166i3SDhsOQDheY3qw6YJ1ZRvLNmN5A==
+ bh=bvbOZkjKxxGeW/qnz3nO9Lvabl8PXBlPis9p5TtCQg8=;
+ b=o2jzvfgbweZsnlMbPKfpTFDKpAJ/xDrEGIWG2wAgq6CoJJsAgGprY9KeIJrEl2WC0gYKiMlsPwxpdm9Pd5B8iI9DtOUMDa6Gm9XbLCu55JGNofTqMcIWg5AcwLwHuVLflP9gwv28ompXDjxsJz+T/vHK5ze0LADRQclFyuFLOILalkFA3cJOygHJTTEx9qgSZDaWK2n+1cYWxZ1j6LQSPn3hUPPuivmoTEoBUHxI8VdvfAeY+cflOmlAHIzSh6FnEkV0A8kR+jSAToWCdfga9dPUjvcXdrjbPjokcDMlaMKVn1JjETAvtwIgIAfIXoJeIAy3qOQjTGt1/cwB+NEgvg==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=nvidia.com;
 Received: from CHBPR12MB731189.namprd12.prod.outlook.com
@@ -95,13 +95,15 @@ To: Alexey Kardashevskiy <aik@amd.com>,
 Cc: Jiri Pirko <jiri@nvidia.com>,
 	patches@lists.linux.dev,
 	Yeoreum Yun <yeoreum.yun@arm.com>
-Subject: [PATCH tsm v2 0/4] Start building drivers/attestation
-Date: Wed,  9 Dec 2026 16:28:59 -0400
-Message-ID: <0-v2-f24a29e72636+3bb3-att_start_jgg@nvidia.com>
+Subject: [PATCH tsm v2 3/4] attestation: Move Intel TDX Guest tsm_report and mr driver
+Date: Wed,  9 Dec 2026 16:29:02 -0400
+Message-ID: <3-v2-f24a29e72636+3bb3-att_start_jgg@nvidia.com>
+In-Reply-To: <0-v2-f24a29e72636+3bb3-att_start_jgg@nvidia.com>
+References:
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: YT2PR01CA0015.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:38::20) To CHBPR12MB731189.namprd12.prod.outlook.com
+X-ClientProxiedBy: YT2PR01CA0006.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:38::11) To CHBPR12MB731189.namprd12.prod.outlook.com
  (2603:10b6:610:33d::12)
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
@@ -114,163 +116,258 @@ Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|LV1PR12MB999305:EE_
-X-MS-Office365-Filtering-Correlation-Id: 1cf90ca1-f531-4bf4-a010-08df5633112e
+X-MS-Office365-Filtering-Correlation-Id: bbf68a3a-0ca9-45cb-8710-08df56331136
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|1800799024|366016|7416014|376014|11063799006|6133799003|18002099003|921020|261022105027099003|10067099003|261022075727099003|56012099006|261022113327099003|261026121527099003|261028144727099003|261021121427099003|261026140227099003|261102123227099003|261021123027099003|261009223027099003;
+	BCL:0;ARA:13230040|23010399003|1800799024|366016|7416014|376014|11063799006|6133799003|18002099003|22082099003|921020|261022105027099003|10067099003|261022075727099003|56012099006|261022113327099003|261021135927099003|261026121527099003|261028144727099003|261021121427099003|261026140227099003|261102130727099003|261102123227099003|261021123027099003|261009223027099003;
 X-Microsoft-Antispam-Message-Info:
-	EjU5xFLo0QxC7/EnDkHOCUmXOG+MaA8v9FXW4oG6f/52BH+JiS5DKUEZOJUS0Q5yY2OsfwcmiW3pmPvpdeA7tORz4GdcTaODlM0ymftR3ZYcmMhL9Sg5dxm6p6r5ed4DmVY/QimxqQzv5aBdbOOIlslAeMcN3pgD9gWPYlOUaucwqjzbG7SV7Ki1wMF4M27JCn4TIXDcg8pSulUQ6jDZgG00ffWb9gdRW45TlOt/0mED1nWNz79aiJdjbJOXlBSaaZP41NpzLJm9l/QG9soU1BeBzPqNdmJ36pRG/VzuG+6n1FLpblDX9iQVX141GWb/KEqY1ua8IBCriN9VUL1AZtWZfaPzwnrRXqU5ixOTbTAtQ9DxO9D+aZ9Bmxm9bpaheyTN3ogQ0CW45rxAkKgfoXQOY3Nad+6UFBTJ1rE909UnmH20/nMWD92ujHri48G7L/2WVB8tEmwu5Nt5cGcux3bjP204lWNpRn3tjcg8kVupyOUv1ZU+WS10jwcYsBFVCzxhqP0YglRbDBF+oNe+A8vouDagBrOtNPCMTBGqWX8icnrW/JwuR5aAU9014d8cnOVjdPB0MlRYU3l8yLenuilwt7me2WmxEVYkx/vIcNW/aSSu8hoOh2sPZ1JfeUbxpHckTo49AE2An601eforuka4NTY6Hz9eqQ5WK3/1cPQ/fq40Wn5MTu0Nvyr558r+K8rfz8D0CcmH+ta6pYnHFg==
+	nOeNE5v+Lq6FDc068itqEfLiG3bhYd097nSkCOwhustvbuxP0V3m8MZx/hT9/j7fSnxDGlTPqumBjdkGJkC9aqzG+I8zda+yg7oVatFFWqqSDzM1c8pOUhXPO4l9IygsMXMnXnZS+gBqUo5i5Z1LomFGFGTmEKFUe8+3zWmuZRj0+E3BKFoVZ9vxu589eZaGxgkMDk2z2akxIbvcVp49JICnZt1/5/AWLfxMzVvG68lKaRMIEuvqVkTrPMRM+Pctv2tod933z6NOI1uigYxeLhcWY+94dj8FNZuQpXGRp4Ub5HeCYQVKVKu5zKTq5ikpaAYnxqflIDVszfWKVxE8P8xN46IhXMIDGBYqrEcvKI5gpVdmH7v0jG78GwRG3OZWHgHK/BsHb1l9BX5ULw21bTCpNXQgKgUba7uZGrDGuZ507wnllQTFDoeybhvK9CMLnoQ07yrREsR8BklG25BSmXes8ZLm0CtM599p5CJ5r5NE12NNJ8I0ZG5JZBuoxDQqNScg49OO9aQOMeGsYMolNxBt/LSEVJUCQLEdCCEhQbas4OlVyi78SuyjcZ+Y79qXaCvHCVlwHDzxYq1CCJn8ToDS3z45TcQtCEleyjfLClOHVnDLfjyrI8vz2w+0bXZj0sxyQbyoAs3SBQSnHwhqT5mdjdk4olC9JwSJpFDXeUeB13xETFauPDV+qMMtChLV/RZdwmH+qBvq4g8sg2GPVg==
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(7416014)(376014)(11063799006)(6133799003)(18002099003)(921020)(261022105027099003)(10067099003)(261022075727099003)(56012099006)(261022113327099003)(261026121527099003)(261028144727099003)(261021121427099003)(261026140227099003)(261102123227099003)(261021123027099003)(261009223027099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(7416014)(376014)(11063799006)(6133799003)(18002099003)(22082099003)(921020)(261022105027099003)(10067099003)(261022075727099003)(56012099006)(261022113327099003)(261021135927099003)(261026121527099003)(261028144727099003)(261021121427099003)(261026140227099003)(261102130727099003)(261102123227099003)(261021123027099003)(261009223027099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?h0ghnCgJv6xLJNtxYNePUmdAzO+p+3DItPNx3lcZh73/dFSPjmHpGqmayDUO?=
- =?us-ascii?Q?6rJy1ifIRHYsJgmeclXcvbekZiMXz3F8cz9Zv/LHIwppFWT4C0sSIjj4//lm?=
- =?us-ascii?Q?SDMHNVWz5+HduA7dDmTAw2oCwC1lsV5qMcqQLLpi/zC+nzlHsouGHzxYFFxn?=
- =?us-ascii?Q?N1YbPKx2AdWsP+zYTKwA6t7ku2naXZ8po7oxTKB05mLMdMFP2Y63KegzCNk4?=
- =?us-ascii?Q?lSjNlJ4+6dQZLLnf8ZCy0iJ6MpxHV5xPJqaAfmAqGRsob6HfRxudbd0AxFuY?=
- =?us-ascii?Q?RaHCQb+/iebiXmTkEaFEWoCItXUsT1ZxjxuvSTsB9O/SUwMQklnBUSKQiU4k?=
- =?us-ascii?Q?pLYCJNEtUJKEKfz23cqU1QI4tMUhZLm7mopRu65fhEMULd0uwUmJcjEr0rg3?=
- =?us-ascii?Q?RiN7b8cDhao8i7oDMpTMD6+DYqIlqWMyAP0ukKQY47J0yNyzCiwNXbBda2pu?=
- =?us-ascii?Q?3gjHt9aunJ05N6dgQwqhx2o90i3EOJxu5gg03/fK8ekyCFhq1JHxuZCcMvna?=
- =?us-ascii?Q?rMZ4g6STbGZ5i0MS/WQIwFbmsUzBquqerIbP6s4lMR3PHYs2BkM1Y9kgSCFo?=
- =?us-ascii?Q?Cd+YzPLv74wu8Z4mLuIXZUCyqgc8a7tFLzW/3YEh23lGfTxFxL5iWYZTP5sC?=
- =?us-ascii?Q?5f20hIpoBI1QiNUFaNGb5GtkJ6SF8AXRv96dFzEF+PpjhyXffKrWnAUZszH4?=
- =?us-ascii?Q?xCbellZiUhHBnW5Dr4UBDw7yP9pIWCeqsxjNaH84F1UIW4zVR4UFaTN4HNUy?=
- =?us-ascii?Q?mIMl5x09v6t0usCKtzBSIP6vsH0wSmWtdZNjuGBXtZ27BWMHSCTGM6f8Bn4P?=
- =?us-ascii?Q?pCMJLfLeaa0pKKFhphEIl9SwglQm7bg/WOrN9vaVumouu9xRpmP6ZA6ZE6VA?=
- =?us-ascii?Q?PH0dnbwcZK+63mRFlSf/uJICdBsLd7JoKcigYtO6qdiTCU9g1NuS6hQCnhY5?=
- =?us-ascii?Q?5mtiLd9SijuZCGAzSIFTGY3/gUz04upcwjsL3qkiTMqUTyU6LsNt4TVtIiZ8?=
- =?us-ascii?Q?p5PfpJ6wfaxMwprvLZxwu2QMp7iae6LLajHPUZddbyCZFw4CJ+1DaZ4sMn9x?=
- =?us-ascii?Q?Vx4cqKJTOpQhfNFvpSe9uAmwvi1BFXcDMCvPyNLShfeTyZ2ukQWIodmyVECH?=
- =?us-ascii?Q?sAg6v5/AOEFIKKVisaMqlygyqNhV7gAGm3/sLUIIESxLnbvjZugQSfmsdCBZ?=
- =?us-ascii?Q?ah3VMnCqehIFt60FFcToYI0PGp+Kq6a8dGEyDLxwQ0UhZAiVb7Mdsl4dwMrU?=
- =?us-ascii?Q?1NPOxlX6dAEd+PbH/L3faqhRDuLuOs4PYjiE3PfxU9N4QUDrg9sEEwMSLVwc?=
- =?us-ascii?Q?TcyVI8Lr9WHDE6O5ab1QfxD4f4IFHmPKWfEvNeJ6m86Agt5nDqeczs91BqNf?=
- =?us-ascii?Q?X4TxcXQgCJGoe5iMekfYr+O9yzz+4xzFyuatl6Y+V1Nov3j2s0Xlken6RKav?=
- =?us-ascii?Q?1rkECSyTLuVaDQwf4dVp5h6KC79QqkWkjfOtW0CQ5smd9ku1IX9AMqVeRWMV?=
- =?us-ascii?Q?wk2xDQs9o84+g39cEdoYPhic4Hx92341FscBQNVj6QoO9kYBtSGa2TyC0Lpd?=
- =?us-ascii?Q?yjtZ6JGc4NqH1W6SqpLJoOnlCRNK72UiOoYzSaoQX6rQ/Wc33NmBXVRgrXtP?=
- =?us-ascii?Q?3AfFAMo8wmou99HbGnlX1uYudDE7TnZduLU0FcOryNvbVN7oPQsO72sf580+?=
- =?us-ascii?Q?DRM8H9S5a31jqnzEoUOpBvMc+qWebo2lFSEe1GycpEu9gyz6?=
+	=?us-ascii?Q?GJ+T+lY+0NYDrIuzW1wNnh21T/Fs8wCbHDa1qnaNYOo/8b6iu21KKDZket8H?=
+ =?us-ascii?Q?U/lHOjKZciTfiMdAb2nAtrQHz1xK029hVAEQbyGI6+46WlOGY8uT7iTSyEpe?=
+ =?us-ascii?Q?yRpC9UsSXuiMDaSbWLAhLXU1Jjo3pkiXx+X0tBaPuQ/smR5ADW2CT002hqA9?=
+ =?us-ascii?Q?8oLUdDI75Hu/wwfgXJDEllNHcnhDu5co2Hx2KDQtvm/YmkjNTy41BQHE5RB6?=
+ =?us-ascii?Q?sDcoWLhf7MlGcK9awqw7cozq+ZtPIciZ8sOWesA/7IOLSlF5I3Z5iCWhtFV2?=
+ =?us-ascii?Q?K6djRWAh4t1aquyTzGlverZMYyRqNZ7alpYmory0ZV1Dy9zzoar7qsXe6op/?=
+ =?us-ascii?Q?ueZgcUaZXx7+fjVzMAWxkjOWiRK1Xj+JbloPJyTRgBw5gKEXoVJ+c3e8ACQo?=
+ =?us-ascii?Q?u2LYWYvuJwju1flb+5ABq1SVbdKcDgR6WaJqmLzSHDJqptv9Tg6yByTYMpEJ?=
+ =?us-ascii?Q?qPgHyTSoqkO8/IYzgA9rYwaabuVyYnI2fxUnsisEgR/HNFrh0JzXWz90A0dX?=
+ =?us-ascii?Q?+pgksaMeu8khPx4MFzb7UeDTKN8XpIfLhQD8CIrNdSlAlydMBI2c5BTjjCMV?=
+ =?us-ascii?Q?uoItft0StwDsCPBEv+kLv0TazPN74pJ/dplzj5dhtCCVawFFDa1nfTeoNYMT?=
+ =?us-ascii?Q?fsIdsJecTDsFXeYHGOPPssN841515jp4126IRxlAG3fFRU/SD5CK1Qn78v0s?=
+ =?us-ascii?Q?pAM0pl+Q2lnrBY1dcDNA2Jo2y18eIh6A4Z5DaoSHJmREbCbk4ZMeYdqCb3/b?=
+ =?us-ascii?Q?q6JUO5nAI36uBWqOeVLmRqc0FIRRMPTJL6SiIWIaLzEeAsJWI+1aFOko580B?=
+ =?us-ascii?Q?lvZGG6e01rLVINaEmHvC69RIpz8q/raXiuH3rMqYduuojifqRoeqIoVzdZrg?=
+ =?us-ascii?Q?YttIEqqTmC0IMp517yS1s0BUQV0WN+TopKPB08g7RAR/524W+zC5gL+yq4zu?=
+ =?us-ascii?Q?pVWnYXI8srnBUHqFge4StnK3IQhQ1kRuhrlXcfMVJc/xe4NnBMJuUXV0FGiO?=
+ =?us-ascii?Q?p1DhNNj4ASRk4aaepWnfdnvWjxUzPCO+U9+GUZ1O2PGJrZ3b0x0ZqCmS9xsk?=
+ =?us-ascii?Q?yr2hpt3v63YLAdgtyX9QyB+G/bfLMgheujk8Cxy8g5m8Q+/Anm4IkWWtSWZI?=
+ =?us-ascii?Q?P5MisrQNlVXawhPdaZAT3JaA32qTPelISDEMM0CRaVSj6MtbcGlErjiS3C3b?=
+ =?us-ascii?Q?BDL13oo7gWz7cnlulWujgIG09u02r54ggMn2QcyEKNQP5v3IMWPU4HWkA1vG?=
+ =?us-ascii?Q?ylIXj/ikkfZPUfZDQ2NM92oWS8q9OPQpV+5yguDmjzZLtA4yQNaRgXih49tP?=
+ =?us-ascii?Q?BnLUdDlyb15I76d0pStD7/ovnLq55kBDxFA819/bfJt9jAgRoAtFDk3xWPWb?=
+ =?us-ascii?Q?xrqCLPLh1uJx00bJhQvVrrIy4bkgYRUTaN5sMg/g+UZBr3VmYtopdTxk0sCO?=
+ =?us-ascii?Q?krF9eIxG4Wwaf25L28Fn41RnV/nczLHTDCJ/J0bSSsO/PeGdTIZuk/LuTCx6?=
+ =?us-ascii?Q?7Yc3DyB/b1htFIc2U4TGZigLxecA6NP1hyj4Lg78Irne7R43hFFysNrz7jHw?=
+ =?us-ascii?Q?CwCOc9h47R7QqhGm+onDhmEaF7wkU6MGJLxyoL13gv3wmD3RdRb+XfIGH1jk?=
+ =?us-ascii?Q?Rj9dk0PDSZlHYrVwv9WQJrKQt7MeIJCuV7+v3hQ+frx30dDXhaQ+EZa/C1Rk?=
+ =?us-ascii?Q?dA+EDUOiTLaNynM+BLyvRSZsY0baveCXEoiZYvWTjAb+BHTb?=
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 1cf90ca1-f531-4bf4-a010-08df5633112e
+X-MS-Exchange-CrossTenant-Network-Message-Id: bbf68a3a-0ca9-45cb-8710-08df56331136
 X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 20:29:04.2352
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 20:29:04.3286
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Hf3Z/PjsyHJ8m3t7bgeKk63Yr4AYhPlurPtZq2Hmohx5PyYnTXWFZIoe2Pw+aul4
+X-MS-Exchange-CrossTenant-UserPrincipalName: //nxeX+y1ILGJ4QBpPbnQU/x8wgEFCcNsGarbYFnFgKeBnT88MPrRF09S9jbjLw0
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV1PR12MB999305
 
-Move tsm_report and tsm_mr, along with all their drivers, into
-drivers/attestation. There are no functional changes, but some modules
-are renamed to consistent attestation_* names.
+tdx-guest.c is the driver for the Root of Trust inside the TDX module
+accessed by the guest.
 
-This largely just moves drivers/virt/coco/* stuff to drivers/attestation
-and makes some adjustments to have per-arch subdirectories to hold all the
-stuff. virt/coco was OK when this was only going to be used inside
-confidential VMs, but with the new coming needs for bare metal and host
-support under the same umbrella it isn't a good place to build an entire
-subsystem.
+The Intel TDX spec supports two token formats and 4 measurement registers.
 
-The attestation subsystem is intended to support drivers for all Roots of
-Trust (ROTs), both local to the CPU and on-device ROTs accessed through
-SPDM. A well-known example of a ROT is a Trusted Platform Module, though
-many different specifications for much simpler ROTs now exist.
+Move it into drivers/attestation/intel/tdx-guest.c.
 
-The existing drivers are all for the ROTs integrated into confidential
-VMs. AMD, Intel and ARM each have an attestation ROT linked to their
-respective implementations.
+Module autoloading continues to be triggered by the x86_cpu_id match
+mechanism.
 
-A following set of drivers, like ARM FIRME, will start to bring in non-TPM
-ROTs on bare metal systems. The kernel SPDM implementation will also live
-here and use the upcoming enhanced uAPI.
-
-Eventually we hope to provide a kernel multiplexer so that in-kernel
-users, like IMA, can access any attestation measurement register instead
-of being hardwired to use only the TPM.
-
-Several reorganization and cleanup passes will be needed after this to
-turn it into a well-formed subsystem.
-
-v2:
- - Update TDX kconfig text
- - Preserve sev-guest.ko module name in the unlikely case case someone is
-   using vmpck_id
-v1: https://patch.msgid.link/r/0-v1-56c8df81fd64+16c-att_start_jgg@nvidia.com
-
-Jason Gunthorpe (4):
-  attestation: Start the new subsystem using tsm_report and mr
-  attestation: Move the ARM Realm Token tsm_report driver
-  attestation: Move Intel TDX Guest tsm_report and mr driver
-  attestation: Move AMD SEV Guest tsm_report driver
-
- .../sysfs-devices-virtual-misc-tdx_guest      |  2 +-
- Documentation/driver-api/attestation.rst      | 36 +++++++++++++++++++
- Documentation/driver-api/coco/index.rst       | 10 ------
- .../driver-api/coco/measurement-registers.rst | 12 -------
- Documentation/driver-api/index.rst            |  2 +-
- MAINTAINERS                                   |  5 ++-
- arch/x86/coco/tdx/tdx.c                       |  8 ++---
- drivers/Kconfig                               |  2 ++
- drivers/Makefile                              |  2 ++
- drivers/attestation/Kconfig                   | 23 ++++++++++++
- drivers/attestation/Makefile                  |  9 +++++
- drivers/attestation/amd/Kconfig               | 15 ++++++++
- drivers/attestation/amd/Makefile              |  2 ++
- .../sev-guest => attestation/amd}/sev-guest.c |  2 +-
- drivers/attestation/arm/Kconfig               | 12 +++++++
- drivers/attestation/arm/Makefile              |  4 +++
- .../main.c => attestation/arm/cca-guest.c}    |  2 +-
- drivers/attestation/intel/Kconfig             | 13 +++++++
- drivers/attestation/intel/Makefile            |  4 +++
- .../intel}/tdx-guest.c                        |  4 +--
- .../{virt/coco/guest => attestation}/tsm-mr.c |  0
- .../report.c => attestation/tsm-report.c}     |  0
- drivers/virt/coco/Kconfig                     |  8 -----
- drivers/virt/coco/Makefile                    |  4 ---
- drivers/virt/coco/arm-cca-guest/Kconfig       | 11 ------
- drivers/virt/coco/arm-cca-guest/Makefile      |  4 ---
- drivers/virt/coco/guest/Kconfig               | 16 ---------
- drivers/virt/coco/guest/Makefile              |  4 ---
- drivers/virt/coco/sev-guest/Kconfig           | 13 -------
- drivers/virt/coco/sev-guest/Makefile          |  2 --
- drivers/virt/coco/tdx-guest/Kconfig           | 12 -------
- drivers/virt/coco/tdx-guest/Makefile          |  2 --
- samples/Kconfig                               |  3 +-
- tools/testing/selftests/tdx/config            |  2 +-
- 34 files changed, 136 insertions(+), 114 deletions(-)
- create mode 100644 Documentation/driver-api/attestation.rst
- delete mode 100644 Documentation/driver-api/coco/index.rst
- delete mode 100644 Documentation/driver-api/coco/measurement-registers.rst
- create mode 100644 drivers/attestation/Kconfig
- create mode 100644 drivers/attestation/Makefile
- create mode 100644 drivers/attestation/amd/Kconfig
- create mode 100644 drivers/attestation/amd/Makefile
- rename drivers/{virt/coco/sev-guest => attestation/amd}/sev-guest.c (99%)
- create mode 100644 drivers/attestation/arm/Kconfig
- create mode 100644 drivers/attestation/arm/Makefile
- rename drivers/{virt/coco/arm-cca-guest/main.c => attestation/arm/cca-guest.c} (99%)
+Reviewed-by: Jiri Pirko <jiri@nvidia.com>
+Signed-off-by: Jason Gunthorpe <jgg@nvidia.com>
+---
+ arch/x86/coco/tdx/tdx.c                             |  8 ++++----
+ drivers/attestation/Kconfig                         |  1 +
+ drivers/attestation/Makefile                        |  1 +
+ drivers/attestation/intel/Kconfig                   | 13 +++++++++++++
+ drivers/attestation/intel/Makefile                  |  4 ++++
+ .../tdx-guest => attestation/intel}/tdx-guest.c     |  4 ++--
+ drivers/virt/coco/Kconfig                           |  2 --
+ drivers/virt/coco/Makefile                          |  1 -
+ drivers/virt/coco/tdx-guest/Kconfig                 | 11 -----------
+ drivers/virt/coco/tdx-guest/Makefile                |  2 --
+ tools/testing/selftests/tdx/config                  |  2 +-
+ 11 files changed, 26 insertions(+), 23 deletions(-)
  create mode 100644 drivers/attestation/intel/Kconfig
  create mode 100644 drivers/attestation/intel/Makefile
  rename drivers/{virt/coco/tdx-guest => attestation/intel}/tdx-guest.c (99%)
- rename drivers/{virt/coco/guest => attestation}/tsm-mr.c (100%)
- rename drivers/{virt/coco/guest/report.c => attestation/tsm-report.c} (100%)
- delete mode 100644 drivers/virt/coco/arm-cca-guest/Kconfig
- delete mode 100644 drivers/virt/coco/arm-cca-guest/Makefile
- delete mode 100644 drivers/virt/coco/guest/Kconfig
- delete mode 100644 drivers/virt/coco/guest/Makefile
- delete mode 100644 drivers/virt/coco/sev-guest/Kconfig
- delete mode 100644 drivers/virt/coco/sev-guest/Makefile
  delete mode 100644 drivers/virt/coco/tdx-guest/Kconfig
  delete mode 100644 drivers/virt/coco/tdx-guest/Makefile
 
-
-base-commit: 08b2d931027c237d749c934bcad406a79818123b
+diff --git a/arch/x86/coco/tdx/tdx.c b/arch/x86/coco/tdx/tdx.c
+index 8bacbef62891fd..55124b201b3c1a 100644
+--- a/arch/x86/coco/tdx/tdx.c
++++ b/arch/x86/coco/tdx/tdx.c
+@@ -139,7 +139,7 @@ int tdx_mcall_get_report0(u8 *reportdata, u8 *tdreport)
+ 
+ 	return 0;
+ }
+-EXPORT_SYMBOL_FOR_MODULES(tdx_mcall_get_report0, "tdx-guest");
++EXPORT_SYMBOL_FOR_MODULES(tdx_mcall_get_report0, "attestation_intel_tdx_guest");
+ 
+ /**
+  * tdx_mcall_extend_rtmr() - Wrapper to extend RTMR registers using
+@@ -175,7 +175,7 @@ int tdx_mcall_extend_rtmr(u8 index, u8 *data)
+ 
+ 	return 0;
+ }
+-EXPORT_SYMBOL_FOR_MODULES(tdx_mcall_extend_rtmr, "tdx-guest");
++EXPORT_SYMBOL_FOR_MODULES(tdx_mcall_extend_rtmr, "attestation_intel_tdx_guest");
+ 
+ /**
+  * tdx_hcall_get_quote() - Wrapper to request TD Quote using GetQuote
+@@ -196,7 +196,7 @@ u64 tdx_hcall_get_quote(void *buf, size_t size)
+ 	/* Since buf is a shared memory, set the shared (decrypted) bits */
+ 	return _tdx_hypercall(TDVMCALL_GET_QUOTE, cc_mkdec(virt_to_phys(buf)), size, 0, 0);
+ }
+-EXPORT_SYMBOL_FOR_MODULES(tdx_hcall_get_quote, "tdx-guest");
++EXPORT_SYMBOL_FOR_MODULES(tdx_hcall_get_quote, "attestation_intel_tdx_guest");
+ 
+ /*
+  * Ask the TDX module what the largest Quote on the host platform might be.
+@@ -213,7 +213,7 @@ int tdx_get_max_quote_size(u64 *max_quote_size)
+ 
+ 	return 0;
+ }
+-EXPORT_SYMBOL_FOR_MODULES(tdx_get_max_quote_size, "tdx-guest");
++EXPORT_SYMBOL_FOR_MODULES(tdx_get_max_quote_size, "attestation_intel_tdx_guest");
+ 
+ /*
+  * The kernel cannot handle #VEs when accessing normal kernel memory. Ensure
+diff --git a/drivers/attestation/Kconfig b/drivers/attestation/Kconfig
+index c71b6e1e5a501e..d632503a55f85a 100644
+--- a/drivers/attestation/Kconfig
++++ b/drivers/attestation/Kconfig
+@@ -18,4 +18,5 @@ menuconfig ATTESTATION
+ 
+ if ATTESTATION
+ source "drivers/attestation/arm/Kconfig"
++source "drivers/attestation/intel/Kconfig"
+ endif # ATTESTATION
+diff --git a/drivers/attestation/Makefile b/drivers/attestation/Makefile
+index c48d12d31c6579..e12162cb55e30b 100644
+--- a/drivers/attestation/Makefile
++++ b/drivers/attestation/Makefile
+@@ -5,3 +5,4 @@ attestation-y := \
+ obj-$(CONFIG_ATTESTATION) += attestation.o
+ 
+ obj-$(CONFIG_ATTESTATION_ARM_CCA_GUEST) += arm/
++obj-$(CONFIG_ATTESTATION_INTEL_TDX_GUEST) += intel/
+diff --git a/drivers/attestation/intel/Kconfig b/drivers/attestation/intel/Kconfig
+new file mode 100644
+index 00000000000000..3fd5bb1b5c96e3
+--- /dev/null
++++ b/drivers/attestation/intel/Kconfig
+@@ -0,0 +1,13 @@
++# SPDX-License-Identifier: GPL-2.0-only
++config ATTESTATION_INTEL_TDX_GUEST
++	tristate "Intel TDX Guest Attestation Driver"
++	depends on INTEL_TDX_GUEST
++	help
++	  Driver for the TDX guest signed evidence from the Root of Trust of the
++	  TDX platform for confidential VMs. The quote includes 4 extendable
++	  measurement registers.
++
++	  Reports are available in user-created directories under
++	  /sys/kernel/config/tsm/report/ with provider "tdx_guest".
++	  Measurement registers are exposed under
++	  /sys/devices/virtual/misc/tdx_guest/measurements/.
+diff --git a/drivers/attestation/intel/Makefile b/drivers/attestation/intel/Makefile
+new file mode 100644
+index 00000000000000..43ba77b6bfa012
+--- /dev/null
++++ b/drivers/attestation/intel/Makefile
+@@ -0,0 +1,4 @@
++# SPDX-License-Identifier: GPL-2.0
++attestation_intel_tdx_guest-y := tdx-guest.o
++
++obj-$(CONFIG_ATTESTATION_INTEL_TDX_GUEST) += attestation_intel_tdx_guest.o
+diff --git a/drivers/virt/coco/tdx-guest/tdx-guest.c b/drivers/attestation/intel/tdx-guest.c
+similarity index 99%
+rename from drivers/virt/coco/tdx-guest/tdx-guest.c
+rename to drivers/attestation/intel/tdx-guest.c
+index 11d741da3b35f5..1ccc81f507141e 100644
+--- a/drivers/virt/coco/tdx-guest/tdx-guest.c
++++ b/drivers/attestation/intel/tdx-guest.c
+@@ -403,7 +403,7 @@ static const struct attribute_group *tdx_attr_groups[] = {
+ };
+ 
+ static struct miscdevice tdx_misc_dev = {
+-	.name = KBUILD_MODNAME,
++	.name = "tdx_guest",
+ 	.minor = MISC_DYNAMIC_MINOR,
+ 	.fops = &tdx_guest_fops,
+ 	.groups = tdx_attr_groups,
+@@ -416,7 +416,7 @@ static const struct x86_cpu_id tdx_guest_ids[] = {
+ MODULE_DEVICE_TABLE(x86cpu, tdx_guest_ids);
+ 
+ static const struct tsm_report_ops tdx_tsm_ops = {
+-	.name = KBUILD_MODNAME,
++	.name = "tdx_guest",
+ 	.report_new = tdx_report_new,
+ 	.report_attr_visible = tdx_report_attr_visible,
+ 	.report_bin_attr_visible = tdx_report_bin_attr_visible,
+diff --git a/drivers/virt/coco/Kconfig b/drivers/virt/coco/Kconfig
+index cc5fa179f2e850..5329f82c2b1e6d 100644
+--- a/drivers/virt/coco/Kconfig
++++ b/drivers/virt/coco/Kconfig
+@@ -9,8 +9,6 @@ source "drivers/virt/coco/efi_secret/Kconfig"
+ source "drivers/virt/coco/pkvm-guest/Kconfig"
+ 
+ source "drivers/virt/coco/sev-guest/Kconfig"
+-
+-source "drivers/virt/coco/tdx-guest/Kconfig"
+ endif
+ 
+ source "drivers/virt/coco/tdx-host/Kconfig"
+diff --git a/drivers/virt/coco/Makefile b/drivers/virt/coco/Makefile
+index acda2e49d5e173..ea4e27a5ce5040 100644
+--- a/drivers/virt/coco/Makefile
++++ b/drivers/virt/coco/Makefile
+@@ -5,6 +5,5 @@
+ obj-$(CONFIG_EFI_SECRET)	+= efi_secret/
+ obj-$(CONFIG_ARM_PKVM_GUEST)	+= pkvm-guest/
+ obj-$(CONFIG_SEV_GUEST)		+= sev-guest/
+-obj-$(CONFIG_INTEL_TDX_GUEST)	+= tdx-guest/
+ obj-$(CONFIG_INTEL_TDX_HOST)	+= tdx-host/
+ obj-$(CONFIG_TSM) 		+= tsm-core.o
+diff --git a/drivers/virt/coco/tdx-guest/Kconfig b/drivers/virt/coco/tdx-guest/Kconfig
+deleted file mode 100644
+index bfb7e6787ffc88..00000000000000
+--- a/drivers/virt/coco/tdx-guest/Kconfig
++++ /dev/null
+@@ -1,11 +0,0 @@
+-config TDX_GUEST_DRIVER
+-	tristate "TDX Guest driver"
+-	depends on INTEL_TDX_GUEST
+-	depends on ATTESTATION
+-	help
+-	  The driver provides userspace interface to communicate with
+-	  the TDX module to request the TDX guest details like attestation
+-	  report.
+-
+-	  To compile this driver as module, choose M here. The module will
+-	  be called tdx-guest.
+diff --git a/drivers/virt/coco/tdx-guest/Makefile b/drivers/virt/coco/tdx-guest/Makefile
+deleted file mode 100644
+index 775cb463f9c876..00000000000000
+--- a/drivers/virt/coco/tdx-guest/Makefile
++++ /dev/null
+@@ -1,2 +0,0 @@
+-# SPDX-License-Identifier: GPL-2.0
+-obj-$(CONFIG_TDX_GUEST_DRIVER) += tdx-guest.o
+diff --git a/tools/testing/selftests/tdx/config b/tools/testing/selftests/tdx/config
+index aa1edc829ab679..c5382d0cbcbad1 100644
+--- a/tools/testing/selftests/tdx/config
++++ b/tools/testing/selftests/tdx/config
+@@ -1 +1 @@
+-CONFIG_TDX_GUEST_DRIVER=y
++CONFIG_ATTESTATION_INTEL_TDX_GUEST=y
 -- 
 2.43.0
 
