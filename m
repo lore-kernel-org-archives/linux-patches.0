@@ -1,132 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796830096;
-	b=TtooLc5XskNQ0pXNaFD43Sr4/m3YXDKn/morqVepK+KaAgyLTpfWeGobPTVZeeQL/9wU
-	 7fdrEkIEPXyy4GPTfjtuLFtdZ4UDDBxOdulesjlN3JXJbGcnTdb0yFAiVmTYdYmz76Dc2
-	 z0+okGdxto8OJZL5paIX48qe1uqzizf9WiQWCX3/cJ6IoIIYhOKYQLvNGBo9iQbVDgpEl
-	 R0s3g4/cNH8eRkmOxDKXTltOhBhvb+QxK+4Xb3uo0gnfOYk1mzw6KwN+uiq6OhFuruGGX
-	 03MAHDHgdHfqJg6K6lSvXZAYwEjqWi2beTnmmwPJJ5eVxJsJJNPT43bwmdsUINxVFeg==
+	t=1796832292;
+	b=EhhodUS7uvpZNcxE69/8mZzOlTIym3kSXT1popRU3eI0He/BkCsv0BWqIUZT8obhgekk
+	 jQG8IcWxPgYQhKGBJn/2SDOYUS7SX3OYNIuaA9f3tnLBPWYba/cLPB3R8ipLUHLzb+TuW
+	 deOTrEChdWN7yKsL5Dymt1vZ98vefhxIJdIgt9VSIHw/Tqj7OglvJ0aKUA3i5Mgp9M0ou
+	 Al1YA5UDPG7GuEjLTl0R4gUnFqr7wQo9fqG+eYi6BEOV2ETtPrKogVAxQw5s5q6jS/Tuk
+	 9tRxgm6Y9vq8ysSUhnB+BQkvkvP0tAzU5dLQy6W2m/BjZ8IE+wrCYKfg93GRS1h7BRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796830096;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796832292;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
 	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=Nh3ElKYbYOXVmqrsBEXMhk4WdfjthkCV8OOQDsv0iRw=;
-	b=BPDLPHuIiTrmVRMbJxQcBg3c4ne1ukgWYG9s9HEg5RNNwSj0/3w9v7Hgjs53Fu75a+uE
-	 4zaA6VZgA4933pG3vnj7FFdzWTyroWSoYH1vbyy4gPcBeClAVhpZhlER+a0kUIoDvhZZm
-	 znerLjqe74P96Y1VMbF2lCwi/Mx37wT/waM74zqcqqAu+4hdVmrLv4nQBGtb/zv3UPnTd
-	 aauim1t2H2ojAnai11cqbQwUkpydHw6fHdTfzNBPmhCawoBqvFX3SLc1XKZmlv/yftVBE
-	 m0adHFtYEbAfEJ6LajCh10n2s4E+PQ39cynjBaGtzp2BbFAimnyH7QsNvMDjD+o6x7w==
+	bh=ZPB7r2YHHCOniEvjIHqC2iP4qBQsaG9OEcDdOUUhrXI=;
+	b=U+Q+pxdtCbaNLEZ94eVIVxJ+++oo6FewLKsMzguiVsgAYTOlB38IJgGGwaLY1b2/GWOD
+	 9Vgpr4dzg0HV+f2U5SwO/5NYo1wLOzvY2vFpw41VS+YYg8/fmNlX/OdupffDm5vTIem4C
+	 Exxv/W6G9Gi8k0GcUZsnu9PSdJWpUo5IfYykOyucQGwAgaIo4eZdIxEIImaOTZIbXn4I8
+	 3xGY7bnvr+LMiLI7eAHzZBpxaVf05rGgaZPUKr5NJTaRzbv5FY+Ru1ecoEVFzQkJhMJrp
+	 /LPIx79oNJP0O6Jl8wTY3N3TFj1h/Ui5izFBkiBYGV3fp1IgjyN7PKt76XEF5Y8t5Zw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ziepe.ca;
-	spf=pass smtp.mailfrom=ziepe.ca;
-	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=PhoiqWnb;
-	arc=none smtp.remote-ip=209.85.222.181
-Received: from mail-qk1-f181.google.com (mail-qk1-f181.google.com [209.85.222.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=alien8.de;
+	spf=pass smtp.mailfrom=alien8.de;
+	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=ADYdLREE;
+	arc=none smtp.remote-ip=65.109.113.108
+Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75D78606A691
-	for <patches@lists.linux.dev>; Wed,  9 Dec 2026 15:28:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75D78606A691
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6665606A68B;
+	Wed,  9 Dec 2026 16:04:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6665606A68B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=PhoiqWnb
-Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-94960131b30so73122985a.0
-        for <patches@lists.linux.dev>; Wed, 09 Dec 2026 07:28:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ziepe.ca; s=google; t=1796830095; x=1797434895; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Nh3ElKYbYOXVmqrsBEXMhk4WdfjthkCV8OOQDsv0iRw=;
-        b=PhoiqWnbWVlXNO4XQzLqTFvXegMjhe0lwjnJoIlzjCMH/hw2dHbZ9v0qINfMhcRx0k
-         27ABPlWFQJd40fedCQE08XKQLh54PIBVijkBxs4tlKqgNTuG1zTshlJBRI3C3NgRm7GD
-         AOTZa/DE2x1yMerWfwTrboaspm+t2IpcjZ6fA1S9C1LH//z8dNxQUnaYTfGtfqmJZryJ
-         M0SdCblNJLsFqIDUEeEJAwu4DUEh0CZbqL7s8HcPZmx+2PzQ0ACavKoaSE82eryzX6AY
-         ALj9usW9P2pDXN9z6OQGmWLNyH7dI6Zl0lwKwF/2N3X+Yl/VhBzltvhiKULmntUFmwrS
-         9SUQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796830095; x=1797434895;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Nh3ElKYbYOXVmqrsBEXMhk4WdfjthkCV8OOQDsv0iRw=;
-        b=0JBA5L20ciL4Q0O2hiB3q/amYhXi5JXtnMVMfzPFXhQ8/RoAjq4je20PVXaYIXvlhn
-         X4ftgjGX+QHpxxgnTTiiBw59xAmHcdygyIO7OoxD3i7kLK8S474and/mwD+CBAjIwu3l
-         vgURhCmi9OTPdjSSlnkJeXc4GiPCUTxUY1PVvQXfXi1ypFAE5RRxtVWTUTroeebJk3+/
-         D/XBqDGSP9xp5rPS89om6scxvgRsjXhJ7LEcgnxB3mZE+FWe3rYg/O0d/+AYIOoHzKge
-         YRtS/6fRKtIHpT42vlYiRydL3IIxDK7eClVmgx6YrZOr8CDx8HzocKi8Fr/RYvh2NeR+
-         gqYQ==
-X-Forwarded-Encrypted: i=1; AL+hErG4wFGdRAsRmCDMVQthW5+vQucph42ZSq6JysCxOlfyC3yQa/Kk8K7USv7RRBNHfos8GuLUKhYd@lists.linux.dev
-X-Gm-Message-State: APuU4Z9vMmFu1EEC/a/PAWM2i9xEIPfpVtXUz4Dom5i9uOtB+gX7Imaf
-	AWxA1/7Q0+eUGE7h76G/7WvzdIGYQeKcBVcLG/zEdtpgJu78gYAo5TYFoWi2EiHHnzg=
-X-Gm-Gg: AZFdTZffJeFjyC306dfTrEThox4PYQT25aRlPwD0MpgqlIHSrlAoIqOoJgcLpsAFXJm
-	N3y1RFRSd/Y51bHkqvfj2WHy42A13I+mzVQEiCerBMuYwFRwLecMIGsa7S4XzcgeaDB38DYWYUq
-	bOIPpCyfRPmnwJb4jm3ramxtGIlDBLhkw2tbSBWyVxQteKhVqVyCJ7J2PPz2Zs1wfOLu5pLwXOv
-	p6YkRhXbS557sqh+vksYUmtqsvqGR0HtzW2DU7ETpEroXcVm8JTfXTu8yzI8HUTEv95BnICr3xF
-	BVRahDwAhpa2JJTZTje1bYm7BvSKKuK/WZ9zm8JXyXEgqw6gq6kS8SFzqXORq2jdoGmPjGInf1K
-	KLxunumud0Zo/JguDIdvJiPVFcYryVQTYivoYiZwn/DVRQ5JkBlfBsYzXlajLI0x5Y5guR/NIFq
-	bY6dZkXTdr6hUfAy4xVpla/wglkOiLgOoLQZmvmQ9QF15rq2jlFZYffiB3fkzMc+OkNByAKRTA6
-	Tu8cZEgYUGZiEtoxUzhjj5NpcphN+9WSNj+GxYcPggVouMmxYJco7qIP9vK7smGfF4w8cNA8HHD
-	gfIrbETl6w98zjq5tjjidh/ndtHX3McjpDpDux2FRLA9KU8/E3HSvRgXew4UxuCLGA2kcU2yLB5
-	HrU7BHXyJ
-X-Received: by 2002:a05:620a:488f:b0:949:3f0b:4cd5 with SMTP id af79cd13be357-94ac2ea58dbmr572409485a.71.1796830095242;
-        Wed, 09 Dec 2026 07:28:15 -0800 (PST)
-Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ac43f9b34sm202370485a.12.2026.12.09.07.28.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 07:28:14 -0800 (PST)
-Received: from jgg by wakko with local (Exim 4.97)
-	(envelope-from <jgg@ziepe.ca>)
-	id 1xbJaY-00000007BMD-0Z85;
-	Wed, 09 Dec 2026 11:28:14 -0400
-Date: Wed, 9 Dec 2026 11:28:14 -0400
-From: Jason Gunthorpe <jgg@ziepe.ca>
-To: "Tian, Kevin" <kevin.tian@intel.com>
-Cc: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
-	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
-	Alex Williamson <alex@shazbot.org>,
-	Alexey Kardashevskiy <aik@amd.com>,
-	Bjorn Helgaas <bhelgaas@google.com>,
+	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=ADYdLREE
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id A783B40E0268;
+	Wed,  9 Dec 2026 16:04:48 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
+	with ESMTP id b48BPOLk8cvc; Wed,  9 Dec 2026 16:04:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
+	t=1796832285; bh=ZPB7r2YHHCOniEvjIHqC2iP4qBQsaG9OEcDdOUUhrXI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=ADYdLREEDY/wEEdNY5xloPsVyjY4yczRUvl1FAsHPFTH0rLrImzNNhXx1N2gRY33p
+	 W8rOXJK6k9bPF9xRviPEoF+YGB31jWOIfnL9ftWLMo4P7PCLgoczrbugQF+7qc53Og
+	 Cmk7PA/bpAk2ek6TGYElQtLNATa5a+nvQWRXnaTY1D08Aqq6yQxCFNw8SyoUUPOFcl
+	 wEkjtAcwD4WyZixd80P7Vz1V1eIaQFxN1z56XXS5sCAn0Ruaa7NyD6rpX2Yti7gebi
+	 g20Lf8+Wh2V20g4QlPGV7fBp0CVg2mFazPt1PMKIIjTJycSR74EUH1TYBOFwB2vJGZ
+	 h6mbiE+DpduDwE8SZgF9klnuEMIHaRdXPeU1GFMQKfQg8Y1LHqfGOa7TCwzNfAO9Nu
+	 UJw1ss39eLesIkt0nSA91gUY9zLZa7yUjU5W9EJ8oYPVJZYkQdBNsB40iAqZJaSuk4
+	 yFNgyfAUFSzSrao659Y1ovQQ2ij7DHlCf31/qKRG2mClS4pfx6365kFpzurlCrel5O
+	 qXEat6HxelZJgdViCI8OvQOluaHOTDm8Z8L/UyNbxMtSmbp8Os+PS9xVt+3zoVZRze
+	 zGADi9bC3Y50CA15/+Su8BdjmOWs3Q9+ts2te5R+3DW7w9AROZcIT1pae5F5gcjqmL
+	 mZsAHOgOLNwMKG/q/JkR8+Zg=
+Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 6A0B640E0244;
+	Wed,  9 Dec 2026 16:04:02 +0000 (UTC)
+Date: Wed, 9 Dec 2026 08:03:59 -0800
+From: Borislav Petkov <bp@alien8.de>
+To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: linux-coco@lists.linux.dev, Andrew Morton <akpm@linux-foundation.org>,
 	Catalin Marinas <catalin.marinas@arm.com>,
-	Jacob Pan <jacob.pan@linux.microsoft.com>,
-	Joerg Roedel <joro@8bytes.org>, Jonathan Cameron <jic23@kernel.org>,
-	Jonathan Hunter <jonathanh@nvidia.com>,
-	Krishna Reddy <vdumpa@nvidia.com>, Lukas Wunner <lukas@wunner.de>,
-	Nicolin Chen <nicolinc@nvidia.com>,
+	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
 	Robin Murphy <robin.murphy@arm.com>,
-	Samuel Ortiz <sameo@rivosinc.com>,
-	Shameer Kolothum <shameerali.kolothum.thodi@huawei.com>,
 	Steven Price <steven.price@arm.com>,
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
 	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Thierry Reding <thierry.reding@kernel.org>,
-	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
-	Xu Yilun <yilun.xu@linux.intel.com>,
-	Ashish Kalra <ashish.kalra@amd.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Jonathan Cameron <jonathan.cameron@huawei.com>,
-	Tom Lendacky <thomas.lendacky@amd.com>,
-	"kvm@vger.kernel.org" <kvm@vger.kernel.org>,
-	"iommu@lists.linux.dev" <iommu@lists.linux.dev>,
-	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
-	"linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
-	"linux-tegra@vger.kernel.org" <linux-tegra@vger.kernel.org>,
-	"patches@lists.linux.dev" <patches@lists.linux.dev>
-Subject: Re: [PATCH v10 14/18] iommufd/viommu: Identify physical IOMMU
- backing with a tag
-Message-ID: <20261209152814.GG1074888@ziepe.ca>
-References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
- <20261125081121.379481-15-aneesh.kumar@kernel.org>
- <CO1PR11MB4835458425AAF082CFFBAFF68C4B2@CO1PR11MB4835.namprd11.prod.outlook.com>
- <yq5azeul1pfl.fsf@kernel.org>
- <CO1PR11MB4835E28E0DD69128E26D11BC8C572@CO1PR11MB4835.namprd11.prod.outlook.com>
- <yq5ay0a1bnqd.fsf@kernel.org>
- <CO1PR11MB4835213FB8A3A4FE1944ADE38C572@CO1PR11MB4835.namprd11.prod.outlook.com>
+	Will Deacon <will@kernel.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
+	linux-mm@kvack.org, kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v11 07/23] x86/mm: Clear memory after successful
+ decryption transitions
+Message-ID: <20261209160359.GAaxl774VMtTFOAMH-@fat_crate.local>
+References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+ <20261202095446.2029567-8-aneesh.kumar@kernel.org>
+ <20261209064954.GHaxj6ErRX06c_GdtI@fat_crate.local>
+ <yq5a1p7qud3z.fsf@kernel.org>
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -136,27 +111,24 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <CO1PR11MB4835213FB8A3A4FE1944ADE38C572@CO1PR11MB4835.namprd11.prod.outlook.com>
+In-Reply-To: <yq5a1p7qud3z.fsf@kernel.org>
 
-On Mon, Dec 07, 2026 at 08:05:13AM +0000, Tian, Kevin wrote:
+On Wed, Dec 09, 2026 at 12:58:32PM +0530, Aneesh Kumar K.V wrote:
+> For x86, clearing after __set_memory_enc_dec() succeeds ensures that the
+> final shared mapping contains zeros.
 
-> IMHO the iommu_dev association is fixed in hardware, no matter which
-> software component manages the vIOMMU. It's simple to follow the
-> current uAPI definition to keep the 1:1 restriction in the core. Then the tsm
-> driver may add more restrictions on their own.
+Sounds to me like something you decided. And you're changing the behavior of
+an interface which might not need to zero the memory. Instead of adding the
+*choice* for callers of that interface to make and not touch existing users.
 
-I think we can start here because it keeps things simple
+Or better yet do explicit clearing calls where it is absolutely needed.
 
-But I forsee an expansion where some TSMs will be able to support a
-single vIOMMU per-TVM and that single VIOMMU can handle devices from
-all the pIOMMUs.
+So no, not what you're doing now.
 
-Intel might implement this because they don't have iommu command queue
-offload and it will give them huge performance gains for certain
-system configurations vs a 1:1 approach.
+-- 
+Regards/Gruss,
+    Boris.
 
-But it is easy enough to add on top an all:1 mode later.
-
-Jason
+https://people.kernel.org/tglx/notes-about-netiquette
