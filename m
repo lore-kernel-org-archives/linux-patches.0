@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917977;
-	b=XXXdHC4MciUb1rYB7RqTsuDWmuI3AYiL+vttB6Y0YatKm5ufVLTSI7+T0zD5c4rvIRI+
-	 xeGB6WXCUdNK6LP2+6Kbd15SjwE2n1277B9pMnsmIa9kQAI+fAH9rZXTqq3nqac9i3ghX
-	 v8yBaJcwLjBc6F1+fyDX0Cf3F/MPV4Bkceq7klGEU4fkCWCQsjlQJfkb1s+qx0ffPkydd
-	 urAHLSpLEiy1+NjIHz8LpOIFFa81ZPTA5ghwqXOP3Wd71c9bkxoen3vXDLnefvcoM8rdn
-	 tSVJbMHKXjnp2hYVTTOyGpZQdIdUbB7uNKI8FibmCKqgoduUTu/h8DBW4JX+4rtsEbw==
+	t=1796917980;
+	b=lnu1hrBQpuEUXIB00TEGD7PbKXHPvdq4sdKBVgYHR93AJpKOsiK2HlSKmk0F3dfpa3zm
+	 BHmD7xXcQ9/dIXKXd4d18fKLrLI10Ui20g+v3rTnlsli/1eQH7OVNzDtoUuRWqmttoNKj
+	 8+2Y5F+j+VoCsfkge3HZLvFJ6BqyzaROHUwopZMJMcd7G5YcTItvD32Rgb7Gps6Bzl7RR
+	 fWwZl08sRzGZ274ArIJgLf3RiD+vtKNgWOx8fUHqSX/73WXq5YI1EAwCfqMt5uDYRbR3+
+	 f9NnVYCyTDpJoXdHsrq88JatzgSOyJYj6zj5cSlqPadYxUrQRH/X0DfBs17RpUvxA5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917977;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917980;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=CAsT6+gsdz1RpxFsxdXWnQpOQwN+S0SoRupbcJVqGgw=;
-	b=25tmVl9itNZxdALYRL2jWpcIvXXEXUcPAvNHiW46Yu/U1jMG/Yh7Wx6ZMwq3QZf7uCrG
-	 qELm9eopA/mn+3opmswm709ybiroGIokcLTT2t51YQPwV6dDlaU1deMNwRdRvy2+tV+mM
-	 eNydgSdPk9S/9qW0QcE8hsa4GOaGvOkuqNDtmnX1XfsMI0Ae2F0eW4Ngn7EG8NQb8waNN
-	 3WuhaZOb1104X8NtL0XnbY6xlFh3EtKl7yFama6+yyn9X8u9Hy5ZZXxB/3+rfh+jwCoAJ
-	 bBWlEigPp2j92pekkEq2/WETGtGQNEspaMtDLVzvfd5C0YXFgdDk5a9/VqAP2u9/DNQ==
+	bh=fjl7RpAWT26naD0kvZlXq/5ambyVmhTe4E4dPZFwlkw=;
+	b=jFgoRdT62VNjXWLQwx59piRY77iW9MOn7roY5KPXWRc+NN7DDuR73VJMnT8s5w/gUYTl
+	 ZlYYMGdVPVSziwPzwbAOLRi7BJwGmfqQiQrHMQ+z+WSb6DtBMCMJvQXsa9TXPCK2P5l6z
+	 W+Mt+OI0HsucuyExy9rcGNcoaLHUz9XXbgVU279NLWuW49hXZ5iVh/nGs6tT4J8PuAEWU
+	 aWaAg6W9MN+x7OAX/9VbVo3/OBIz9kcNiHC0jTMUStQ9c/JFGcrzLHstRHF2KqC4Dz4Nm
+	 9dB9cE29bBmCoYNUXDLNm4Ej4LAb3HQvJI8mtSC2x3R/TziB6/S1HbIOIZsg8CWqnGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IrvlZ9kT;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IvLs6K8J;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2B67606A325;
-	Thu, 10 Dec 2026 15:52:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4337606A31A;
+	Thu, 10 Dec 2026 15:53:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IrvlZ9kT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 225171F0092B;
-	Thu, 10 Dec 2026 15:52:56 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IvLs6K8J
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB55B1F00936;
+	Thu, 10 Dec 2026 15:52:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917977;
-	bh=CAsT6+gsdz1RpxFsxdXWnQpOQwN+S0SoRupbcJVqGgw=;
+	s=korg; t=1796917980;
+	bh=fjl7RpAWT26naD0kvZlXq/5ambyVmhTe4E4dPZFwlkw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IrvlZ9kTAb1X1x6UXR8Szr8d8DvVOWGo7rDS5d9rmzpPFjoXE/N+SmCtCvWFH1QMD
-	 d5xROBfo24KLFV8K5JDQlNxp84puxmNOAKKOAUwX9zTtPthkIwLoLR1dAizuyCiudx
-	 CXKE7uoLgPHDrdJ3nxGaXxNuOkW0CYmsE3j2fG3k=
+	b=IvLs6K8JMu0RnlLf2Rd29gmapluChNxgy3kZjlfIjRKipDW5QtAzidn5wGJfnT/eU
+	 L0RrU1pfdmL93Lz7Jv7tJaGEZnPhqD8NoAAX1A0mxGTsarHf6Es40LYpSgaUABNgb0
+	 ij4GpHYQEt+Js/nqBbK0tMrrolsWWHO6kbQFPOyg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Quanye Yang <quanyeyang@proton.me>,
-	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>
-Subject: [PATCH 6.1 421/443] mptcp: push pending data after a sendmsg copy fault
-Date: Thu, 10 Dec 2026 14:40:24 +0100
-Message-ID: <20261210134031.266574353@linuxfoundation.org>
+	Lee Jones <lee@kernel.org>,
+	Guenter Roeck <linux@roeck-us.net>
+Subject: [PATCH 6.1 422/443] watchdog: npcm: Enable clock before checking running state in probe
+Date: Thu, 10 Dec 2026 14:40:25 +0100
+Message-ID: <20261210134031.292648973@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -68,56 +67,72 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Quanye Yang <quanyeyang@proton.me>
+From: Lee Jones <lee@kernel.org>
 
-commit 68f465e3d9ce46bf78c8543aadf147eefa9f9cf4 upstream.
+commit 737d492255e0cc77fed41d15bc2c2c7dd409becd upstream.
 
-mptcp_sendmsg() copies into the msk write queue first, then
-__mptcp_push_pending() on the success path. tcp_sendmsg_locked()
-does the opposite: its do_error path jumps to out, and out
-calls tcp_push() when copied > 0.
+npcm_wdt_probe() obtains the watchdog clock via
+devm_clk_get_optional_prepared() and immediately calls
+npcm_is_running(), reading the watchdog register before clk_enable() has
+been invoked.  On platforms with a gated peripheral clock, this causes
+an unclocked MMIO access during probe.
 
-A later iovec fault (copy_from_iter / -EFAULT) after a successful
-iteration therefore returns the partial byte count but leaves the
-already-queued dfrag on rtx_queue. No subflow packet is sent, no
-retransmission timer is armed, and DATA_FIN stays blocked on
-first_pending.
+Enable the clock before calling npcm_is_running(), start the watchdog
+via __npcm_wdt_start() if it is already running (disabling the clock
+otherwise), and disable the clock on subsequent probe error paths if it
+was left enabled.
 
-Push in do_error when copied is already non-zero. Do not move
-the push to out: copied is a size_t, and sk_stream_error()
-stores a negative errno there.
-
-The issue was spot by Sashiko, but easy to reproduce with Packetdrill:
-
-  writev(4, [{..., 32728}, {NULL, 4096}], 2) = 32728
-
-Fixes: d9ca1de8c0cd ("mptcp: move page frag allocation in mptcp_sendmsg()")
+Fixes: af084fdccfaf ("watchdog: npcm: Enable clock if provided")
+Closes: https://sashiko.dev/#/bug/linux-119dbba3-5231-4944-9d7e-e954378626c9
 Cc: stable@vger.kernel.org
-Closes: https://github.com/multipath-tcp/mptcp_net-next/issues/640
-Signed-off-by: Quanye Yang <quanyeyang@proton.me>
-Reviewed-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Fixes: d9ca1de8c0cd ("mptcp: move page frag allocation in mptcp_sendmsg()")
-Link: https://patch.msgid.link/20261116-net-mptcp-misc-fixes-7-4-rc4-v1-2-bf7656de653e@kernel.org
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Lee Jones <lee@kernel.org>
+Link: https://patch.msgid.link/20261203173039.1142495-4-lee@kernel.org
+Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/mptcp/protocol.c |    4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/watchdog/npcm_wdt.c |   17 ++++++++++++++---
+ 1 file changed, 14 insertions(+), 3 deletions(-)
 
---- a/net/mptcp/protocol.c
-+++ b/net/mptcp/protocol.c
-@@ -1971,8 +1971,10 @@ out:
- 	return copied;
+--- a/drivers/watchdog/npcm_wdt.c
++++ b/drivers/watchdog/npcm_wdt.c
+@@ -236,24 +236,35 @@ static int npcm_wdt_probe(struct platfor
+ 	/* Ensure timeout is able to be represented by the hardware */
+ 	npcm_wdt_set_timeout(&wdt->wdd, wdt->wdd.timeout);
  
- do_error:
--	if (copied)
-+	if (copied) {
-+		__mptcp_push_pending(sk, msg->msg_flags);
- 		goto out;
-+	}
++	ret = clk_enable(wdt->clk);
++	if (ret)
++		return ret;
++
+ 	if (npcm_is_running(&wdt->wdd)) {
+ 		/* Restart with the default or device-tree specified timeout */
+-		npcm_wdt_start(&wdt->wdd);
++		__npcm_wdt_start(&wdt->wdd);
+ 		set_bit(WDOG_HW_RUNNING, &wdt->wdd.status);
++	} else {
++		clk_disable(wdt->clk);
+ 	}
  
- 	copied = sk_stream_error(sk, msg->msg_flags, ret);
- 	goto out;
+ 	ret = devm_request_irq(dev, irq, npcm_wdt_interrupt, 0, "watchdog",
+ 			       wdt);
+ 	if (ret)
+-		return ret;
++		goto err_disable_clk;
+ 
+ 	ret = devm_watchdog_register_device(dev, &wdt->wdd);
+ 	if (ret)
+-		return ret;
++		goto err_disable_clk;
+ 
+ 	dev_info(dev, "NPCM watchdog driver enabled\n");
+ 
+ 	return 0;
++
++err_disable_clk:
++	if (watchdog_hw_running(&wdt->wdd))
++		clk_disable(wdt->clk);
++	return ret;
+ }
+ 
+ #ifdef CONFIG_OF
 
 
