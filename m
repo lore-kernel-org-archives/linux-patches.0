@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916824;
-	b=XEH0vyW8YHhlc2P27MyoS44y+aLI/pkngbtLd6LA7g3mHS01dFL9vUhA2SQ5ZeBIG1kK
-	 Kjm4XMjeTSvx8pFqWdSrf95oU+i/91W3LtLAjYW5FA19zvxo3+sAxrW/7ZRraHuKU8O25
-	 3n4adGJeTAsZdi9E6xgHCvOfjGvHEdDv5RnBnEXhagi/jX+QmWIR7hBPoYDX0KInBZ/pD
-	 gcxDlTunBUlr+ZjXXJ2Xi6pqz1BbEurrm/MNedbJpZPASePq5KVy8bPVTFfGH1GZIFg6Z
-	 cAmN8ivSULjs7Pw79Wycv/UNuoBNVjF9Uar6QzeoljdlrD0M031FNZDeU73An+1SE1A==
+	t=1796916827;
+	b=Vq5koLByp1Opp00miHiJS7jAsQTv3adnUDofKZJcya4AxLQahZPvG74yp6A5TJ+oaj5o
+	 Bt+WjgA7aA4ECtorZgvATIV0tik01Ifjcrsbdd71ywJnUF4j3sCsy18AYolMTGfCPJC22
+	 d/Rn97wYCXJrYQiDIUX9ppmOn7PnpbOCDobel5zLa4v8mT5QeVZdULRJB9y7VvmQTjTBP
+	 /aRE4fn2SAH7NIwpOzecs5glh4I8o2Uanb3Z3aZtnrfLzfJ2szJMgDeZEU73zVJW9i0Zq
+	 dMcspSYBaqn4AGd0iyJXMK5hwGwrlwUVMLJFpZPmjNAvNPPyRkS5PQr/JpPcEa3Tt8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916824;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916827;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Wg8uYeCY5TRWZviYiS06qq6DEX0fsqGxGoAY6lRtNSI=;
-	b=YtT+wl8eiGCTL2Q0Zb4135Lf85g+j7iCDej7B3JFlLhdBNIPG89yR57z1fMR6QOhhm/l
-	 OU71Mh/3QQxIif2XwTvSOBixc3euf7qHYMpfkgE9/Rx5gaOc5KbDYRAVoVACM9hqW+B2W
-	 A4Cz/ScS5HgV54JTzZGW/a1HYXZ+I2b+ifmNSOCtQT1z03YmgS21P5sNJQsrCI01ymBm0
-	 MQELkcOB3G4+xTIXZaC1ZVmukiWTe2RCKL4Y44XNDUiPwTVPy9s83mPXwpA9stWd9nR5p
-	 dqK8gz5cJ0kYFHrSgg8jEGIjzNLG39lQ33bM3dBePvWdkBapED/U/1fzWBDEeYtjKmQ==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=5tPFpv83aasjbra0bIYccUAWciIMVTilOFZNb1J6lnw=;
+	b=v3CJgAo4HNIKK6olz6US63agrGW8iFyxO+J0QJsAJZ2Ddl5Bn+ddY0HHKoUXUNvt0aU7
+	 vdSExyK9q9K1zoGmVmE/ldtggjTQHuhXu97CtSHsuUfUR7tVG8DBegld6ueuQ0lW3FRqp
+	 ThWCG8i9bvYn4xK8q93QqHmcReqa8U4EjQ/bflzuPE6lnCc4s2F9KGTBPFGGEzGWRWjM6
+	 5ExbQo4Xti627AtHCbnFYRhEh7g8jWxv3YrAXLCmXOrWepySP21QQYHFutzvrxTPNfNRk
+	 TGvihi88ziB/URPgaTd74uLi6NiCZ/qWoBgfp07RlhmVw6BZnxwhWjwGenjdhFk9z0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YhMzLO64;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eMgkP1f2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32DAA606A334;
-	Thu, 10 Dec 2026 15:33:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 263F7606A31A;
+	Thu, 10 Dec 2026 15:33:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YhMzLO64
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50A3E1F00A17;
-	Thu, 10 Dec 2026 15:33:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eMgkP1f2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 368B41F00A14;
+	Thu, 10 Dec 2026 15:33:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916823;
-	bh=Wg8uYeCY5TRWZviYiS06qq6DEX0fsqGxGoAY6lRtNSI=;
+	s=korg; t=1796916826;
+	bh=5tPFpv83aasjbra0bIYccUAWciIMVTilOFZNb1J6lnw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YhMzLO64J1TJn3gVB8CQDiarfdGtG9ZdGkdokJYhk5jydm9lrVkWODz9z3I240N+m
-	 AlZqZ6hnPz9SR5ZaSbr+Y48dKqz4wZJj/tdACfBfQhDEvVeD2ynIcCrfqB9XQ9awa9
-	 AD0PJFWHG2oGvOyi2sqZ+oiEduj2qIn2e/DxcHeI=
+	b=eMgkP1f2Xh1asLgCT77TTER6qRPgIRj1nxj+ofIsoMOiz+MbfNuNhAc6HtRCTkyR/
+	 nRXCL9JQKIbVtq1ZDeg+ILQiK7JQgcCqUFm57KBetaRVIfrTOZh/mqzrqsiTAS6Y38
+	 UWs4EqU4sIQYc4lJt/Bgge3YvjhDoX7TnxdVW2bM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
-	Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Iago Toral Quiroga <itoral@igalia.com>,
+	=?UTF-8?q?Ma=C3=ADra=20Canal?= <mcanal@igalia.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 013/443] cpufreq: Skip inactive policies in cpufreq_driver_target()
-Date: Thu, 10 Dec 2026 14:33:36 +0100
-Message-ID: <20261210134020.192636414@linuxfoundation.org>
+Subject: [PATCH 6.1 014/443] drm/vc4: Hold a runtime PM reference while allocating the binner BO
+Date: Thu, 10 Dec 2026 14:33:37 +0100
+Message-ID: <20261210134020.218530344@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -63,79 +62,66 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.1-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
+From: Maíra Canal <mcanal@igalia.com>
 
-[ Upstream commit c5bdb87573726d3a10c58bb3ae09daf017be2297 ]
+[ Upstream commit a7d7a25b566635ac1ee6af1c3ef06484cf752c3f ]
 
-A policy obtained with cpufreq_cpu_get() may become inactive before
-cpufreq_driver_target() acquires its rwsem, which may lead to a NULL
-pointer dereference:
+bin_bo_alloc() arms the out-of-memory interrupt once it has allocated the
+binner BO, and accessing a V3D register requires the block to be powered.
+vc4_submit_cl_ioctl() already holds a runtime PM reference by the time it
+reaches vc4_get_bcl(), but vc4_create_bo_ioctl() reaches vc4_grab_bin_bo()
+without one, so the write can land on a suspended device.
 
-  CPU X                      CPU Y (last CPU in policy)
-  cpufreq_cpu_get()
-                             cpufreq_offline()
-                               __cpufreq_offline()
-                                 ->exit()  /* frees freq_table */
-                                 policy->freq_table = NULL
-  cpufreq_driver_target()
-    __cpufreq_driver_target()
-      __target_index()
-        policy->freq_table[index]  /* NULL dereference */
+Take the reference in vc4_v3d_bin_bo_get(), which covers both callers, and
+take it before bin_bo_lock so that runtime PM is never waited for with the
+mutex held.
 
-Before commit 2372784542cb ("cpufreq: Drop 'freq_table' argument of
-__target_index()"), __cpufreq_driver_target() returned an error if
-policy->freq_table was NULL. Since the offline path clears it under the
-policy rwsem, which cpufreq_driver_target() also holds, that check was
-sufficient to prevent the crash.
-
-The race has been reachable in-tree since commit c210063b40ac
-("cpufreq: mediatek: Add opp notification support"), which added the
-first caller of cpufreq_driver_target() that can run concurrently with
-CPU offline.
-
-Address this by making cpufreq_driver_target() return -EBUSY if the
-policy is inactive after acquiring its rwsem, in analogy with the checks
-in cpufreq_get(), refresh_frequency_limits() and the sysfs show() and
-store() callbacks.
-
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/patchset/20261104153042.3987338-1-zhongqiu.han%40oss.qualcomm.com
-Fixes: 2372784542cb ("cpufreq: Drop 'freq_table' argument of __target_index()")
-Fixes: c210063b40ac ("cpufreq: mediatek: Add opp notification support")
-Cc: 5.19+ <stable@vger.kernel.org> # v5.19+
-Signed-off-by: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
-Link: https://patch.msgid.link/20261110135814.621355-1-zhongqiu.han@oss.qualcomm.com
-Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Cc: stable@vger.kernel.org
+Fixes: 35c8b4b2c0fe ("drm/vc4: Allocate binner bo when starting to use the V3D")
+Reviewed-by: Iago Toral Quiroga <itoral@igalia.com>
+Link: https://patch.msgid.link/20261111-vc4-irq-cleanup-v2-1-aa757bb742f2@igalia.com
+Signed-off-by: Maíra Canal <mcanal@igalia.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/cpufreq/cpufreq.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ drivers/gpu/drm/vc4/vc4_v3d.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
-index 8fda458d38bce..67de4897067d5 100644
---- a/drivers/cpufreq/cpufreq.c
-+++ b/drivers/cpufreq/cpufreq.c
-@@ -2395,6 +2395,14 @@ int cpufreq_driver_target(struct cpufreq_policy *policy,
- {
- 	guard(cpufreq_policy_write)(policy);
+diff --git a/drivers/gpu/drm/vc4/vc4_v3d.c b/drivers/gpu/drm/vc4/vc4_v3d.c
+index 1dd41e2855d11..052389c8f895b 100644
+--- a/drivers/gpu/drm/vc4/vc4_v3d.c
++++ b/drivers/gpu/drm/vc4/vc4_v3d.c
+@@ -324,11 +324,15 @@ static int bin_bo_alloc(struct vc4_dev *vc4)
  
-+	/*
-+	 * The last CPU in the policy may have gone offline after the caller
-+	 * obtained it, in which case the policy is inactive and must not be
-+	 * used for changing the frequency.
-+	 */
-+	if (unlikely(policy_is_inactive(policy)))
-+		return -EBUSY;
+ int vc4_v3d_bin_bo_get(struct vc4_dev *vc4, bool *used)
+ {
+-	int ret = 0;
++	int ret;
+ 
+ 	if (WARN_ON_ONCE(vc4->is_vc5))
+ 		return -ENODEV;
+ 
++	ret = vc4_v3d_pm_get(vc4);
++	if (ret)
++		return ret;
 +
- 	return __cpufreq_driver_target(policy, target_freq, relation);
+ 	mutex_lock(&vc4->bin_bo_lock);
+ 
+ 	if (used && *used)
+@@ -344,6 +348,7 @@ int vc4_v3d_bin_bo_get(struct vc4_dev *vc4, bool *used)
+ 
+ complete:
+ 	mutex_unlock(&vc4->bin_bo_lock);
++	vc4_v3d_pm_put(vc4);
+ 
+ 	return ret;
  }
- EXPORT_SYMBOL_GPL(cpufreq_driver_target);
 -- 
 2.53.0
 
