@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910171;
-	b=LmqndI9TFsUZV/0uhVqkzwu39Thm5/d/73vrIULsrgGX7sSKvKoc1LXRDXrP7tvJkEAF
-	 pDD97JnQ2rNU9thPqpBK+/w9ahU2HNDNcaVweX9dAEuWoKSMb3AZyuDOOkdK48Vw2AG0B
-	 PfIaPhlFnBDe+eGc6AwJMldm/7Bf5DP5R7a/TuIzZeYza2PjPH644J/FfD2zpyEhk39VO
-	 AKCNxM4yIW8f4GPwa6/qvhuCDGYND1qbqlC9EDpKFpMY1poFvDfIeamkdcOgCCJQDW24N
-	 T4tP+xNxNVBXNSIb9EoQ4/OAoQFt6620XscebxKqw2CrSde89wf7XUrF4cr7adFterw==
+	t=1796910174;
+	b=Oc5JsVkkjCuZGTtA/iv0xwc6rUnUOb2hxmwixCdXKWfkFISXK7UOos7Zco9Jw2lGaQmF
+	 +86wamYe6BOB+6tZ38HTduWRtZHiVi8RxSojqRrNjlOvfbXtpXTizjbrpe8T4NTqfi1Ns
+	 H56Z73/alUQzmbBxOMIG37/59rlH4t+uguFkizeIDFHkCxyzMQnctl75B684FDbRi0dIi
+	 pxF5maXKidMy7CAitDHrTAh66dFbf1l90ktg8UTfclYMIzC3OTvpZvE6ISnYbDmV53YSH
+	 OXJd0mg4LnMHWWVIXnZW9VYXl/y5NVJe7l2d9UGNdYMPbL0T08rIJCKsT53utL2S04w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910171;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910174;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=XGEQUP5CLHW0/cRTuOrRuDqEufvFvc1dOo1PjCAB1ro=;
-	b=CbBRt7+YIorhPmJ7R619Msk0E+k7eZO6Ue4qV30wwcnNWc7tiPQnyjL4BrgwW+u7z5ML
-	 uXOe8oTuCOHOT1EDZts9KegmHn+pfGiKzf3sW0gtM0lqib3TV0ikcZshSMl5Jsdm/Wfr7
-	 sJtchZlr9tR2Kgb28O7CimmZCPPykvFrPiGetqKeIeoygE0RRoIIUUCR4I/fekQe7ZOhl
-	 wFO173+20fjKGlaF/VjJR0obnuLAIximMOVTetJIjwIzeo0+l8VgyXNukmvkfRPjIARbL
-	 MxVtUImqxoCSCj7ZO6aU9vf26uEaz/p1mWQWePuzF3czSkkdiePprocK5bHscpLiaGg==
+	bh=HFkk/mHyAWMz5teGBMoKdUVmlU6F0YEXCm+4pffSz2M=;
+	b=BQA9a3RSPkxbJYoCJXf5x0UaTDMDggYZXeJC/G8KHddOv1je6jqXjiR42RUlE58qeHEn
+	 DOUzYl0NSJ4UvxVpOLxfr5xctvUpJDQWXNIYHz7YH1r6L4L0DS3VZpCMgFzepWJ13lHtB
+	 JKjBUColAqJoger5qZW/jI/Hoy91xftJ3xIEnXuZubiOiEd3cod9IY7YrjDsMNzP//GtT
+	 vRqXrArlrP7QL7Y4Rhw8GnR5EtwwMpI4Lxmof2wMFL73Own2p0DhsSHuPtK2jGPrAezC7
+	 9KF3sKVO+679Ya279YbGzO5kqqhxb/OoGUBVK2NtFQd7G7wq8nFSc2pAPtLUniOxveQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oUYuFyX+;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wbOcvc5d;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 950EA606A31A;
-	Thu, 10 Dec 2026 13:42:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D290606A31A;
+	Thu, 10 Dec 2026 13:42:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oUYuFyX+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F23EF1F0092B;
-	Thu, 10 Dec 2026 13:42:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wbOcvc5d
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9F091F00936;
+	Thu, 10 Dec 2026 13:42:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910171;
-	bh=XGEQUP5CLHW0/cRTuOrRuDqEufvFvc1dOo1PjCAB1ro=;
+	s=korg; t=1796910174;
+	bh=HFkk/mHyAWMz5teGBMoKdUVmlU6F0YEXCm+4pffSz2M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oUYuFyX+tN/j2flBT6OpIyoY9P2QpKLvAGYs8a+3t7BfZaTJ4RIFBtGK2ipygwwSf
-	 VAzKA8kVmTj9wwrGJuW+ClWaJxKpJ6XgGBJX5cc3xFWpLJ46vYkzSsMkhs/2BRJ8zA
-	 dLpTR124JvAuhpVq751uU3+sw3ejxd8sHlm0w9so=
+	b=wbOcvc5dTWOMj/IyHLK17jV8efEof/l/Mf/XZv7vbGLX3/Q7mGY1zM+M3M22lKfeS
+	 euOG8Gm/Cv/Wmo0FYlxeH6sm2rckUVcqvEFH95v1vgpIOYq8QeltGI4G8wXh3nMA+x
+	 701a+zsIksoUz5kBaXtvhVDzbm8VezzGrXY2Jd8g=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -50,9 +50,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Dave Hansen <dave.hansen@linux.intel.com>,
 	Sean Christopherson <seanjc@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 019/509] x86/fpu: Clear XSTATE_BV[i] in guest XSAVE state if guest FPU isnt in-use
-Date: Thu, 10 Dec 2026 14:32:46 +0100
-Message-ID: <20261210134023.774329225@linuxfoundation.org>
+Subject: [PATCH 7.3 020/509] x86/fpu: Ensure guest FPU is resident in hardware when updating actual XFD MSR
+Date: Thu, 10 Dec 2026 14:32:47 +0100
+Message-ID: <20261210134023.803647792@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -76,73 +76,63 @@ Content-Transfer-Encoding: 8bit
 
 From: Sean Christopherson <seanjc@google.com>
 
-[ Upstream commit 28743b52a883547367ca1a8de86ecbc30fd9a660 ]
+[ Upstream commit 98d7c3da6a83babc4b209656411adde144ba9ece ]
 
-When updating a guest FPU's XFD, manually clear affected XSTATE_BV[i] state
-if the FPU isn't in-use, otherwise a subsequent load of the guest's FPU
-may trigger an #NM due to XSTATE_BV[i] being stale with respect to the XFD
-value loaded in hardware.
+When updating a guest FPU's XFD, ensure the guest FPU state is resident in
+hardware.  Failure to do so means updating XFD may effectively clobber XFD,
+and in the worst case scenario can lead to an #NM due to failing to update
+XFD.  Specifically, if the guest FPU is in-use (associated with the current
+task) and the current task has TIF_NEED_FPU_LOAD, then lock and load the
+task's FPU regs.
 
-  Oops: unexpected #NM exception: 0000 [#1] SMP
-  CPU: 63 UID: 1000 PID: 1139 Comm: guest_xfd_nm Tainted: G        W
-  Tainted: [W]=WARN
-  Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 0.0.0 02/06/2015
-  RIP: 0010:restore_fpregs_from_fpstate+0x36/0xa0
-  Call Trace:
-   <TASK>
-   fpu_swap_kvm_fpstate+0x64/0x130
-   kvm_arch_vcpu_ioctl_run+0x334/0x21e0 [kvm]
-   kvm_vcpu_ioctl+0x2c7/0x960 [kvm]
-   __x64_sys_ioctl+0x90/0xd0
-   do_syscall_64+0x9c/0x4d0
-   entry_SYSCALL_64_after_hwframe+0x4b/0x53
-   </TASK>
+The underlying issue is that TIF_NEED_FPU_LOAD doesn't actually mean the
+FPU isn't resident in hardware, it only says the FPU *might* not be resident
+in hardware and *may* need a reload.  E.g. if the current task was tagged
+with TIF_NEED_FPU_LOAD by switch_fpu(), but never evicted from hardware,
+then KVM's call to switch_fpu_return() will elide the xfd_update_state()
+call (and the XRSTOR) due to the FPU being valid, and run the vCPU with a
+stale XFD.
 
-Arguably, failure to ensure the FPU is loaded is a KVM bug, but addressing
-that issue is non-trivial due to quirks in KVM's uABI.  KVM saves/restores
-INIT and SIPI events via MP_STATE (where valid states are RUNNING, HALTED,
-SHUTDOWN, WFS, etc.) instead of saving/restoring the raw INIT/SIPI events.
-To avoid losing pending INIT/SIPI events, KVM processes pending INIT/SIPIs
-when userspace is getting MP_STATE, i.e. outside of the KVM_RUN flow and
-thus outside of kvm_arch_vcpu_ioctl_run()'s kvm_{load,put}_guest_fpu() pair.
+E.g. on a single pCPU 'A', timeshared by two vCPUs:
 
-Combined with KVM's emulation of VMX's VM-Exit MSR load/store lists (when
-the vCPU is running nested), KVM will inadvertently trigger an emulated XFD
-write when emulating an INIT VM-Exit outside of KVM_RUN:
+  vcpu0 / fpu0                          vcpu1 / fpu1
+                                        TIF_NEED_FPU_LOAD = 1
+                                        <schedules out>
+  dirty TMM0 (XINUSE[18] == 1)
+  wrmsr(MSR_IA32_XFD, 0x40000)
+  fpu_sync_guest_vmexit_xfd_state()
+  <schedules out>
+  TIF_NEED_FPU_LOAD = 1 (switch_fpu())
+  fpu_fpregs_owner_ctx = fpu0
+  fpu0->last_cpu = A
+                                        <schedules in>
+                                        fpu_update_guest_xfd(fpu1, 0)
+                                        wrmsrq(MSR_IA32_XFD, 0)
+  fpregs_state_valid() == true
+  |
+  -> switch_fpu_return() skips
+     restore_fpregs_from_fpstate() and
+     xfd_update_state()
 
-  kvm_arch_vcpu_ioctl_get_mpstate()
-    -> kvm_apic_accept_events()
-      -> vmx_check_nested_events()
-        -> nested_vmx_vmexit(vcpu, EXIT_REASON_INIT_SIGNAL, 0, 0)
-          -> load_vmcs12_host_state()
-            -> nested_vmx_load_msr(vcpu, vmcs12->vm_exit_msr_load_addr, vmcs12->vm_exit_msr_load_count)
-              -> kvm_set_msr(vcpu, MSR_IA32_XFD, 0x40000)
-                -> kvm_set_msr_common()
-                  -> fpu_update_guest_xfd(&vcpu->arch.guest_fpu, 0x40000)
+  fpu_swap_kvm_fpstate() (exit to user)
+  |
+  -> fpu0->regs.xsave.header.xfeatures
+     is saved with XSTATE_BV[18] = 1
 
-Unconditionally doing kvm_{load,put}_guest_fpu() around INIT emulation when
-handling KVM_GET_MP_STATE would fix this specific variant, but the nVMX MSR
-load/store lists are problematic in general and can be reached by even more
-subtle methods outside of KVM_RUN.  E.g. if userspace disables VMX entirely
-by stuffing MSR_IA32_FEAT_CTL via KVM_SET_MSRS or KVM_SET_ONE_REG while L2
-is active, then KVM will force the vCPU out of L2 via a (non-architectural)
-nested VM-Exit.  For now, fix the immediate, urgent issue, and temporarily
-defer a more complete fix for the KVM mess.
+  fpu_swap_kvm_fpstate() (entry from user)
+  |
+  -> restore_fpregs_from_fpstate() => #NM
 
-Deliberately handle the !in_use case separately in anticipation of fixing
-another, similar bug for the in_use=true case.  If the guest FPU isn't in
-use, i.e. isn't associated with the current task (or *any* task), then
-locking the FPU regs and checking TIF_NEED_FPU_LOAD is meaningless and
-unnecessary, and trying to juggle TIF_NEED_FPU_LOAD vs. in_use in the same
-flow makes the entire mess inscrutable.
-
-Similarly, duplicate the fpstate->xfd update as well (although this one is
-unfortunately more likely to be permanent).  If the FPU is in-use, then XFD
-needs to be updated *after* locking the FPU, otherwise trying to load FPU
-state saved with the old XFD using new XFD will #NM if the old state
-contains valid data for any newly-disabled features.
+Alternatively, fpu_update_guest_xfd() could skip xfd_update_state() *and*
+force an invalidation of the current FPU (set last_cpu = -1) to ensure the
+correct XFD is loaded when doing switch_fpu_return().  However, that gets
+all kinds of convoluted, and emulating an XFD write with TIF_NEED_FPU_LOAD=1
+is very uncommon, and in all likelihood the guest FPU is going to be loaded
+into hardware in the near future anyways, i.e. avoiding (maybe) loading the
+guest FPU buys nothing but complexity.
 
 Fixes: b45f72177594 ("x86/fpu: Clear XSTATE_BV[i] in guest XSAVE state whenever XFD[i]=1")
+Cc: stable@vger.kernel.org
 Reported-by: Stefan Teodorescu <fane@google.com>
 Suggested-by: Stefan Teodorescu <fane@google.com>
 Reported-by: Chris Mason <mason@kernel.org>
@@ -152,64 +142,48 @@ Cc: Paolo Bonzini <pbonzini@redhat.com>
 Cc: David Woodhouse <dwmw2@infradead.org>
 Cc: Jim Mattson <jmattson@google.com>
 Acked-by: Dave Hansen <dave.hansen@linux.intel.com>
-Reviewed-by: Jim Mattson <jmattson@google.com>
 Signed-off-by: Sean Christopherson <seanjc@google.com>
-Link: https://patch.msgid.link/20261119001506.64568-3-seanjc@google.com
+Link: https://patch.msgid.link/20261119001506.64568-4-seanjc@google.com
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/x86/kernel/fpu/core.c | 23 +++++++++++++++++------
- 1 file changed, 17 insertions(+), 6 deletions(-)
+ arch/x86/kernel/fpu/core.c | 21 ++++++++++-----------
+ 1 file changed, 10 insertions(+), 11 deletions(-)
 
 diff --git a/arch/x86/kernel/fpu/core.c b/arch/x86/kernel/fpu/core.c
-index c2eeca6261dae..9fad65933416c 100644
+index 9fad65933416c..ce16f019c27de 100644
 --- a/arch/x86/kernel/fpu/core.c
 +++ b/arch/x86/kernel/fpu/core.c
-@@ -326,13 +326,24 @@ void fpu_update_guest_xfd(struct fpu_guest *guest_fpu, u64 xfd)
- 		return;
+@@ -344,19 +344,18 @@ void fpu_update_guest_xfd(struct fpu_guest *guest_fpu, u64 xfd)
  	}
  
--	fpregs_lock();
--
  	/*
- 	 * KVM's guest ABI is that setting XFD[i]=1 *can* immediately revert the
- 	 * save state to its initial configuration.  Likewise, KVM_GET_XSAVE does
- 	 * the same as XSAVE and returns XSTATE_BV[i]=0 whenever XFD[i]=1.
- 	 *
-+	 * If the guest's FPU state isn't in-use, i.e. if the host FPU state is
-+	 * active, then the guest FPU isn't associated with the current task and
-+	 * *can't* be resident in hardware.  Update the in-memory guest fpstate
-+	 * and clear all disabled components to prevent an #NM on XRSTOR if/when
-+	 * the guest FPU is next loaded into hardware.
+-	 * If the guest's FPU state is in hardware, just update XFD: the XSAVE
+-	 * in fpu_swap_kvm_fpstate will clear XSTATE_BV[i] whenever XFD[i]=1.
+-	 *
+-	 * If however the guest's FPU state is NOT resident in hardware, clear
+-	 * disabled components in XSTATE_BV now, or a subsequent XRSTOR will
+-	 * attempt to load disabled components and generate #NM _in the host_.
++	 * If the guest's FPU state is in-use, then ensure the state is resident
++	 * in hardware and simply update XFD.  The guest is responsible for
++	 * clearing disabled components when doing its own XRSTOR operations,
++	 * and the XSAVE in fpu_swap_kvm_fpstate() when putting the guest FPU
++	 * will clear XSTATE_BV[i] whenever XFD[i]=1.
 +	 */
-+	if (!fpstate->in_use) {
-+		fpstate->xfd = xfd;
-+		fpstate->regs.xsave.header.xfeatures &= ~xfd;
-+		return;
-+	}
-+
++	fpregs_lock_and_load();
 +	/*
- 	 * If the guest's FPU state is in hardware, just update XFD: the XSAVE
- 	 * in fpu_swap_kvm_fpstate will clear XSTATE_BV[i] whenever XFD[i]=1.
- 	 *
-@@ -340,13 +351,13 @@ void fpu_update_guest_xfd(struct fpu_guest *guest_fpu, u64 xfd)
- 	 * disabled components in XSTATE_BV now, or a subsequent XRSTOR will
- 	 * attempt to load disabled components and generate #NM _in the host_.
++	 * Update XFD *after* loading FPU state, otherwise XRSTOR would try to
++	 * load XSTATE saved with the old XFD, but using the new XFD.
  	 */
-+	fpregs_lock();
-+	fpstate->xfd = xfd;
-+
- 	if (xfd && test_thread_flag(TIF_NEED_FPU_LOAD))
- 		fpstate->regs.xsave.header.xfeatures &= ~xfd;
- 
--	fpstate->xfd = xfd;
--	if (fpstate->in_use)
--		xfd_update_state(fpstate);
+-	fpregs_lock();
+ 	fpstate->xfd = xfd;
 -
-+	xfd_update_state(fpstate);
+-	if (xfd && test_thread_flag(TIF_NEED_FPU_LOAD))
+-		fpstate->regs.xsave.header.xfeatures &= ~xfd;
+-
+ 	xfd_update_state(fpstate);
  	fpregs_unlock();
  }
- EXPORT_SYMBOL_FOR_KVM(fpu_update_guest_xfd);
 -- 
 2.53.0
 
