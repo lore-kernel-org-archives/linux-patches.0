@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912410;
-	b=Fix2zYw5GhQLXlBhh1A4vZKD8DXzCJ0UfW3UNS7W+IGLe9vwvjsaK4ADkmRkmqyiTjFb
-	 UDFLXsYME6DGi68kVHs30COybcD5BASjkR++G326ocrRcI3yxyW96fP3itNWLpBL0vX0o
-	 WtY7DYSEsr+9qjjSaheYh63VXPy9Z+1/56aCdaCfP7AXO7an7UFQRcle3whzESoSNFXn8
-	 WcId3rEaKM+xosZbZbuoDogLAEND5vP0jbAmNtThXqFEBLOzfOTCvWbN+EkT1Bkqaj0Sa
-	 J8vd4V+TY021kwdkMlqFEVnrAHHM7KOJw4dBOG7NvXggn/753xII/lx2uREVOjQl83w==
+	t=1796912413;
+	b=T4VkqYqNzb0OECAXPsJof4AsXRNi+ZpeZsPvTum+BAe/LbCmuMvKz5vUHoexfQYcLPMO
+	 kJJwxtYXn14YXNl/V2HcDzfJ+gXlVPhHemex/4gc4iwOfYGK4SNiAQ77uijnKqlYJyIPy
+	 Ba2WCg0c1SQ3wN2D7sdgjzASPrw7vwXl+uav+WRPyZq68oNKey5U6ej8MpY7eDHQhVmVb
+	 8F7eEgobWlhksXkXVXD+1Z853C9tPTpcmbVHpEhSKxS8VULpRxNXkDVqPHj963G43glOn
+	 J9w6HBTwEXBQd2vD52cChA2elXFNzWnC+N4nu4YpxnQMtNJ1SRhy/QIwmQkvwUJOckA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912410;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912413;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=PDsoQzXY6gpO0vOLOpaGQpP23og2y5GM/tsUDXzhA7E=;
-	b=PyexOTEn0G4e0uAbkKOThmXypVaLxpovpsTgAqzJMFgEBllGh/pOnFvGLjY+Glu9oQ20
-	 Sf6k1dnQHcZgkdygQe2KAkEeXiJM/gbdxBnLiRFO/AmauQB6BP4TrlxzorhKVdU+f+pNt
-	 tfEyrys+IZpeYtvhS0Aw9aFea9IydIO6UDBT2yysbsdwMwdJjiGM+0nGwluhNpzLPYXYM
-	 +jJGbT5n7d9j7Vb0E0a1n2PUOIGjfNq3nOrXVsuaFOOfNWD8bjxdwFBpRDwh2pq4cwxdB
-	 F7W5XDLM72BMem84cjrsDE+yhyMYjNUX9XWRriXjBJolbpxOpQOuz0SLF+4p7l7XDsA==
+	bh=Ih91S+DMrHPsba87S4QmRX3TiAPx6kKN5Uivz0EaxuU=;
+	b=VVgR0za/oW6FROit5SXBSH2TYuVKxeRgDKVcffGLiDTSPUVS/1TZrw9LnLzXLV1ayzT1
+	 rSy0QlECgFRAoy7QK2fXZGVsVU1o3zOdGpWorUem4Uj7otRocYg3jBacstWKffDHIt+NC
+	 PHx4bM2fr0sx72j4tsRi9hZtEIF+gWN0ykY0NX0Uq61r19Krn/zZvM6LgDM05EVXkJG4m
+	 E4xv5R+ac9D/8FeiXL7QIS4RZRsDmnby3dQVc6SGJdYpSXxRZLW5gBaF9NYBqMyGvNePW
+	 tza9OCsgbj58LLvg6LBt9rKS87cpIMGyoI5bb4UnXb/qvwQZHViQmXpkgtrT8w5Rphw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vqFDbT2n;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zYZLtFA2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21444606A31A;
-	Thu, 10 Dec 2026 14:20:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0F33606A31D;
+	Thu, 10 Dec 2026 14:20:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vqFDbT2n
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 748631F0092B;
-	Thu, 10 Dec 2026 14:20:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zYZLtFA2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3EF4A1F00936;
+	Thu, 10 Dec 2026 14:20:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912410;
-	bh=PDsoQzXY6gpO0vOLOpaGQpP23og2y5GM/tsUDXzhA7E=;
+	s=korg; t=1796912412;
+	bh=Ih91S+DMrHPsba87S4QmRX3TiAPx6kKN5Uivz0EaxuU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=vqFDbT2ncWfLddQz+TeQ+FKnsnfD6hoF+0xnMi99pEf90TFNXbHirN06KJD0vlP04
-	 J+7cp4CRTXfmEm5liC1Lun8lb366G5KH2ulB4qRB/qipbAAwTXQAf4HekUZw3w10KQ
-	 ardIglxtU8cFvUT4kS5fIeSAXLFubJcLdQNSWGwI=
+	b=zYZLtFA2WQRrtEQ9iw4Y5lsl/EjPoYJDljf19px2DTSj+2mVtL1sOFwy2ljague9s
+	 8F+DD+vWT4Y1t2dwU6BhTZLuWHiyIwoFFUghDfJYu5kDdFPODAlldvzT1WkYsVyiAY
+	 pVkFEhz7StjidkLhci1AC23M4fzCwGKS3rdU+H1o=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Lin Tzu Yang <rongh7426@gmail.com>,
+	Tian Xuechen <202300460064@mail.sdu.edu.cn>,
 	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 303/588] gpio: virtuser: refuse the atomic attributes for lines that can sleep
-Date: Thu, 10 Dec 2026 14:36:15 +0100
-Message-ID: <20261210134039.824496474@linuxfoundation.org>
+Subject: [PATCH 6.18 304/588] gpio: pxa: Publish the legacy IRQ domain after GPIO setup succeeds
+Date: Thu, 10 Dec 2026 14:36:16 +0100
+Message-ID: <20261210134039.848195889@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -68,131 +68,99 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Lin Tzu Yang <rongh7426@gmail.com>
+From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
 
-[ Upstream commit d6b9cf7be9315cde6470a760d047c3b358625dc1 ]
+[ Upstream commit f4379936003e4a233ed8d7b8ab299630bae85fec ]
 
-The *_atomic debugfs attributes run the non-sleeping GPIO calls from a
-hard irq_work, but they are created for every line, also for lines on
-chips that can sleep. Using them on such a line, for example one of
-gpio-sim, makes gpiolib warn and the chip driver sleep in hard
-interrupt context. Reading value_atomic of a gpio-sim line gives:
+Probe errors and manual unbind can leave the legacy IRQ domain pointing
+to the old GPIO controller.
 
-  WARNING: drivers/gpio/gpiolib.c:3689 at gpiod_get_value+0xb4/0x128
-  BUG: sleeping function called from invalid context at kernel/locking/mutex.c:623
-  [ BUG: Invalid wait context ]
-  cat/108 is trying to lock:
-   (mutex_){+.+.}-{4:4}, at: gpio_sim_get+0x30/0xb4
-   ...
-   gpio_sim_get+0x30/0xb4
-   gpiochip_get+0x78/0x150
-   gpiod_get_raw_value_commit+0x10c/0x2ac
-   gpiod_get_value+0x74/0x128
-   gpio_virtuser_get_value_atomic+0x34/0x9c
-   irq_work_single+0xb0/0x1e0
+Avoid leaving the IRQ domain behind on probe errors by creating it after
+the last fallible GPIO setup step. Defer GPIO-to-IRQ lookups until then
+and keep the built-in system GPIO controller bound once its IRQ and
+syscore users are active.
 
-and value_atomic writes and values_atomic reads and writes hit the
-matching warnings in gpiod_set_value() and the array helpers.
-
-Return -EOPNOTSUPP from the atomic variants when a line can sleep,
-before queueing the irq_work. Lines on chips that don't sleep behave
-as before.
-
-Fixes: 91581c4b3f29 ("gpio: virtuser: new virtual testing driver for the GPIO API")
-Signed-off-by: Lin Tzu Yang <rongh7426@gmail.com>
-Link: https://patch.msgid.link/20261201144950.901806-1-rongh7426@gmail.com
+Fixes: 7a4d5079baf2 ("gpio: pxa: parse gpio from DTS file")
+Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+Link: https://patch.msgid.link/20261129094739.1691742-1-202300460064@mail.sdu.edu.cn
 Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpio/gpio-virtuser.c | 33 +++++++++++++++++++++++++++++++++
- 1 file changed, 33 insertions(+)
+ drivers/gpio/gpio-pxa.c | 25 ++++++++++++++++++-------
+ 1 file changed, 18 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/gpio/gpio-virtuser.c b/drivers/gpio/gpio-virtuser.c
-index 2735a9e711eea..917f57b16f5a4 100644
---- a/drivers/gpio/gpio-virtuser.c
-+++ b/drivers/gpio/gpio-virtuser.c
-@@ -118,6 +118,22 @@ static void gpio_virtuser_dbgfs_emit_value_array(char *buf,
- 	buf[i++] = '\n';
+diff --git a/drivers/gpio/gpio-pxa.c b/drivers/gpio/gpio-pxa.c
+index 664cf1eef494c..0f24b2745882a 100644
+--- a/drivers/gpio/gpio-pxa.c
++++ b/drivers/gpio/gpio-pxa.c
+@@ -248,8 +248,15 @@ static bool pxa_gpio_has_pinctrl(void)
+ static int pxa_gpio_to_irq(struct gpio_chip *chip, unsigned offset)
+ {
+ 	struct pxa_gpio_chip *pchip = chip_to_pxachip(chip);
++	struct irq_domain *domain;
+ 
+-	return irq_find_mapping(pchip->irqdomain, offset);
++	/* The GPIO chip is visible before the legacy domain is initialized. */
++	domain = smp_load_acquire(&pchip->irqdomain);
++
++	if (!domain)
++		return -EPROBE_DEFER;
++
++	return irq_find_mapping(domain, offset);
  }
  
-+/*
-+ * The *_atomic attributes call the GPIO API from hard interrupt context,
-+ * which only works for lines whose chip doesn't sleep.
-+ */
-+static bool gpio_virtuser_descs_cansleep(struct gpio_descs *descs)
-+{
-+	unsigned int i;
-+
-+	for (i = 0; i < descs->ndescs; i++) {
-+		if (gpiod_cansleep(descs->desc[i]))
-+			return true;
-+	}
-+
-+	return false;
-+}
-+
- static void gpio_virtuser_get_value_array_atomic(struct irq_work *work)
- {
- 	struct gpio_virtuser_irq_work_context *ctx =
-@@ -139,6 +155,9 @@ static int gpio_virtuser_get_array_value(struct gpio_descs *descs,
- 						      descs->desc,
- 						      descs->info, values);
+ static int pxa_gpio_direction_input(struct gpio_chip *chip, unsigned offset)
+@@ -371,7 +378,7 @@ static int pxa_init_gpio_chip(struct pxa_gpio_chip *pchip, int ngpio, void __iom
+ 		bank->regbase = regbase + BANK_OFF(i);
+ 	}
  
-+	if (gpio_virtuser_descs_cansleep(descs))
-+		return -EOPNOTSUPP;
-+
- 	gpio_virtuser_init_irq_work_context(&ctx);
- 	ctx.work = IRQ_WORK_INIT_HARD(gpio_virtuser_get_value_array_atomic);
- 	ctx.descs = descs;
-@@ -217,6 +236,9 @@ static int gpio_virtuser_set_array_value(struct gpio_descs *descs,
- 	if (!atomic)
- 		return gpiod_multi_set_value_cansleep(descs, values);
+-	return gpiochip_add_data(&pchip->chip, pchip);
++	return devm_gpiochip_add_data(pchip->dev, &pchip->chip, pchip);
+ }
  
-+	if (gpio_virtuser_descs_cansleep(descs))
-+		return -EOPNOTSUPP;
-+
- 	gpio_virtuser_init_irq_work_context(&ctx);
- 	ctx.work = IRQ_WORK_INIT_HARD(gpio_virtuser_set_value_array_atomic);
- 	ctx.descs = descs;
-@@ -346,6 +368,8 @@ static ssize_t gpio_virtuser_direction_do_read(struct file *file,
- 
- 	if (!atomic)
- 		dir = gpiod_get_direction(desc);
-+	else if (gpiod_cansleep(desc))
-+		return -EOPNOTSUPP;
- 	else
- 		dir = gpio_virtuser_get_direction_atomic(desc);
- 	if (dir < 0)
-@@ -378,6 +402,9 @@ static int gpio_virtuser_set_direction_atomic(struct gpio_desc *desc,
- {
- 	struct gpio_virtuser_irq_work_context ctx;
- 
-+	if (gpiod_cansleep(desc))
-+		return -EOPNOTSUPP;
-+
- 	gpio_virtuser_init_irq_work_context(&ctx);
- 	ctx.work = IRQ_WORK_INIT_HARD(gpio_virtuser_do_set_direction_atomic);
- 	ctx.desc = desc;
-@@ -524,6 +551,9 @@ static int gpio_virtuser_value_atomic_get(void *data, u64 *val)
- 	struct gpio_virtuser_line_data *ld = data;
- 	struct gpio_virtuser_irq_work_context ctx;
- 
-+	if (gpiod_cansleep(ld->ad.desc))
-+		return -EOPNOTSUPP;
-+
- 	gpio_virtuser_init_irq_work_context(&ctx);
- 	ctx.work = IRQ_WORK_INIT_HARD(gpio_virtuser_get_value_atomic);
- 	ctx.desc = ld->ad.desc;
-@@ -555,6 +585,9 @@ static int gpio_virtuser_value_atomic_set(void *data, u64 val)
- 	if (val > 1)
+ /* Update only those GRERx and GFERx edge detection register bits if those
+@@ -613,6 +620,7 @@ static int pxa_gpio_probe(struct platform_device *pdev)
+ 	struct pxa_gpio_bank *c;
+ 	struct clk *clk;
+ 	struct pxa_gpio_platform_data *info;
++	struct irq_domain *domain;
+ 	void __iomem *gpio_reg_base;
+ 	int gpio, ret;
+ 	int irq0 = 0, irq1 = 0, irq_mux;
+@@ -638,11 +646,6 @@ static int pxa_gpio_probe(struct platform_device *pdev)
+ 	if (!pxa_last_gpio)
  		return -EINVAL;
  
-+	if (gpiod_cansleep(ld->ad.desc))
-+		return -EOPNOTSUPP;
+-	pchip->irqdomain = irq_domain_create_legacy(dev_fwnode(&pdev->dev), pxa_last_gpio + 1,
+-						    irq_base, 0, &pxa_irq_domain_ops, pchip);
+-	if (!pchip->irqdomain)
+-		return -ENOMEM;
+-
+ 	irq0 = platform_get_irq_byname_optional(pdev, "gpio0");
+ 	irq1 = platform_get_irq_byname_optional(pdev, "gpio1");
+ 	irq_mux = platform_get_irq_byname(pdev, "gpio_mux");
+@@ -669,6 +672,13 @@ static int pxa_gpio_probe(struct platform_device *pdev)
+ 	if (ret)
+ 		return ret;
+ 
++	domain = irq_domain_create_legacy(dev_fwnode(&pdev->dev), pxa_last_gpio + 1,
++					  irq_base, 0, &pxa_irq_domain_ops, pchip);
++	if (!domain)
++		return -ENOMEM;
++	/* Publish the fully initialized domain to concurrent GPIO-to-IRQ lookups. */
++	smp_store_release(&pchip->irqdomain, domain);
 +
- 	gpio_virtuser_init_irq_work_context(&ctx);
- 	ctx.work = IRQ_WORK_INIT_HARD(gpio_virtuser_set_value_atomic);
- 	ctx.desc = ld->ad.desc;
+ 	/* clear all GPIO edge detects */
+ 	for_each_gpio_bank(gpio, c, pchip) {
+ 		writel_relaxed(0, c->regbase + GFER_OFFSET);
+@@ -723,6 +733,7 @@ static struct platform_driver pxa_gpio_driver = {
+ 	.probe		= pxa_gpio_probe,
+ 	.driver		= {
+ 		.name	= "pxa-gpio",
++		.suppress_bind_attrs = true,
+ 		.of_match_table = of_match_ptr(pxa_gpio_dt_ids),
+ 	},
+ 	.id_table	= gpio_id_table,
 -- 
 2.53.0
 
