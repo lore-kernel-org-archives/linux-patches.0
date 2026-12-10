@@ -1,56 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917187;
-	b=UwM8zLeRIe4tANahNp3ihH6NSzA9/rxNPu+2MnsfPdSeEWasyPMQNvHLy+tjHvT91Ikf
-	 2tD9fmka+7WNavZ5m8KZq2ucIHzzRQG5E1vSAU+3mpKwC9F27xyirL4GoA+xds8rE1q2Q
-	 8V4jRAX4j5E6zI50DPusNLuvCsCdei3FtyYH7RjsjU9w09gfSazhErKBg2Zv3+7yNXFWN
-	 sxcIUx3CGvEZimZS6aR4dRiWL2coV08ZS1Iso0g4Q/g7oW7YiEhQk7mj3Oi10l79myX8a
-	 ShsIZTAHrvkNnFKzDPNJPm0q0jCXxr5Urd1HICHluZ6qd/KqkO3mjIeXdyT44SLkwtg==
+	t=1796917190;
+	b=OwcaZ1VJaXFczp7sidkXJ5FMJ+b6SxNZd71RQmgvAoctCsVmOKNjll5jqiM+mR4Ctkbp
+	 mKEv9PtC7ImjRDDu0d65zzf31JdymaMojSxVNrhVZU5saDhPSwONVkskfnr6hCEdZZU/b
+	 OcBUItioXLz2hEy20Bq0O9DW3Qu/UCKxk4SXSd/2wgtj1Ac3SgY8GwHgDsXbdQD+93POx
+	 Vf80JJpHdSmiJ7rGng3I7dpgjbTcN2UXce/zUP4onpgWEoLW0zTmOy6IQIwJRAoMYhNuV
+	 sKPrSoJ0sInN5IYH7nnFsrvQsSj3Ksn+kvqS02myEKzN/8uI+JgCi9trvHCi7lCKlEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917187;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917190;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ItbyipBeHxrg2JVo1JDCA80XfLW5e0dGxm33LW2WWzQ=;
-	b=qR3TyZMQkVrgc9QWRp7WpmRZB637v1ogOMQu/Bd6RJ6NYAV4kooVk8wSrr2s9pF5LlW5
-	 xBq/j+D52vRi9ZapGXs9VMDrQjvQFY004KSjPuVdkcTo5HnZ6ucRMdWG/0P6kBJ+82IyN
-	 3LvO9rdQOGGkVI+Cic0Nid5A5mT3/HXi89tWJbZpVFS31w5Sv++IgJLC/mIbeCDvWgN79
-	 cdfK8MxH1a0/p7fWVu5fXH64ibUhNyjJVZ6Y3+MEXkS7I9jLnu+g/RYFovAeZ7TABP4ii
-	 m4yQX/soBRKzBlfeebItpKOkijn7pXamDjJEg94n9blrvBfGoLEJKRPGNlBG7mely2w==
+	bh=34EI0eVQWu9zzb/uNmOVxVZgckhnxSzfIid06HLLP7k=;
+	b=bME5qxYRoADBh2BMUhhye/P7sVfOfterl5/ZWyudMvOJyCWRcicF+EQLmnkzh+iFY69o
+	 Aa1eHzuvSs1j0cVK3ql3g3yK9UeZlw5QJ8TUsDrVl1KuuUDOgn7kRbVA29ZpZQ2Da02qd
+	 KCvg7SA/dNEMnAgTMdE50zMxOh7uFGXWEev8JET3u6cZ9r/BrNea6OJn2+Mfq78udhG8N
+	 nhHbOXhyyvI1oh2wR8G1NmlLdXCaMDhhrgBKSceCgm+GGnx0PG7vpY+KeeQkF8BFa8M3h
+	 LZdDgd8P/6BbT7rUF1myoqhqm7au3nMm9WxxGq48jfI6sfQNVxX6Sdn3se8UcA3tzFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="SGjZ+eT/";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qNqxOiCa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DC32606A331;
-	Thu, 10 Dec 2026 15:39:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AF20606A329;
+	Thu, 10 Dec 2026 15:39:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SGjZ+eT/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D47C61F00A07;
-	Thu, 10 Dec 2026 15:39:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qNqxOiCa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9DB961F0092B;
+	Thu, 10 Dec 2026 15:39:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917187;
-	bh=ItbyipBeHxrg2JVo1JDCA80XfLW5e0dGxm33LW2WWzQ=;
+	s=korg; t=1796917190;
+	bh=34EI0eVQWu9zzb/uNmOVxVZgckhnxSzfIid06HLLP7k=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SGjZ+eT/9CvuE9DFPFIt0KxxMI1JO7oZ58s23rmlCpq1aQURRyojJ3QhEP23yswiv
-	 Ov+UmseBW5SWXU+Fz1XQGCtiS0R5exJAfOU1ngz7S8GOFA25dikvaQrhtJHI75+J5f
-	 AB33PMIdKyis4gscGWaPbrpjMmcjWO8IEaui00Lk=
+	b=qNqxOiCa0+YKk7+H/cJsXoXvGwS6WxAxCjA/jNmUSYaioq5XTPZ7JaK0s47KIpo0i
+	 2DusSFVo6TU5qIYSBN3bLIvkxsTWHi5yBpyxwYqi1N0mz92WsxWT1SvXTl8Kip7nkI
+	 EKHkG0NgbcP4DohxpCvuHIqQuZXCAPQl53qlo5Nc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
-	Chris Mason <mason@kernel.org>,
-	Michal Hocko <mhocko@suse.com>,
-	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
-	Bradley Morgan <bradley.morgan@linux.dev>,
-	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
-	"David Hildenbrand (Arm)" <david@kernel.org>
-Subject: [PATCH 6.1 104/443] fork: clear p->mm when copy_process() fails
-Date: Thu, 10 Dec 2026 14:35:07 +0100
-Message-ID: <20261210134022.783656342@linuxfoundation.org>
+	Filipe Manana <fdmanana@suse.com>,
+	Qu Wenruo <wqu@suse.com>,
+	David Sterba <dsterba@suse.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1 140/443] btrfs: fix anon_dev leak when snapshot creation races with a root read
+Date: Thu, 10 Dec 2026 14:35:43 +0100
+Message-ID: <20261210134023.773553767@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -72,94 +69,125 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chris Mason <mason@kernel.org>
+From: Qu Wenruo <wqu@suse.com>
 
-commit dab101c9414da2c0efed8b8db07ba79d88fe2fbe upstream.
+[ Upstream commit 3d636a60fcafca5fa70a5d419111708429c53d48 ]
 
-When copy_process() fails after copy_mm(), the error path drops the mm
-reference but leaves p->mm set. Perf and BPF can still reach the
-task, and take a reference on the already freed mm through get_task_mm()
-or bpf_find_vma(), resulting in a use-after-free:
+[BUG]
+When create_snapshot() fails after the new snapshot root is already
+cached (e.g. by a backref lookup), an anonymous block device ID can be
+leaked.
 
-    copy_process()               PERF_EVENT_IOC_SET_FILTER
-    ==============               =========================
-    perf_event_init_task(p)
-    copy_mm(p)
-    a later step fails
-    mmput(p->mm)
-      /* frees the mm */
-                                 perf_event_addr_filters_apply()
-                                   get_task_mm(p)
-                                     /* use-after-free */
+[CAUSE]
+The leak call chain looks like the following:
 
-Similarly, a BPF program on the task_free LSM hook can call bpf_find_vma(p)
-before the task is freed.
+ create_snapshot()
+ |- btrfs_commit_transaction()
+ |  \- create_pending_snapshot()
+ |     \- pending->snap = btrfs_get_new_fs_root()
+ |        \- btrfs_get_root_ref()
+ |           |- free_anon_bdev(*anon_dev);
+ |           |- *anon_dev = 0;
+ |           |  ^^^ found the cached root, freeing the preallocated
+ |           |      anon_dev and retry
+ |           |
+ |           |- root = btrfs_lookup_fs_root()
+ |           \- return root;
+ |              ^^^ now pending->snap is the cache root.
+ |
+ |- btrfs_orphan_cleanup() fails
+ \- fail:
+    \- pending_snapshot->snap->anon_dev = 0
+       ^^^ clears the cached root's ID which is not the preallocated ID.
+           Furthermore, the old ID is not released, causing a leak.
 
-Fix it by clearing p->mm under task_lock() before dropping the reference,
-just like exit_mm() does.
+[FIX]
+Make the ownership of the preallocated ID explicit: btrfs_get_root_ref()
+now sets *anon_dev to 0 whenever it consumes the ID.
 
-Further, if copy_process() fails before copy_mm(), p->mm is still the
-parent's mm pointer copied by dup_task_struct(), without having taken a
-reference. While nobody can access it concurrently, there is the
-chance that it might get accessed later when a BPF program is attached
-to free_task().
+This makes pending_snapshot->anon_dev non-zero only if it has not been
+consumed, so the "prevent double freeing" hack in create_snapshot() is no
+longer needed.
 
-With CONFIG_MEMCG the task is freed after an RCU grace period, so the
-parent might already be gone and p->mm in the child points at something
-that was already freed. So let's just clear p->mm before freeing the
-task. No lock is required as there cannot be concurrent access (and we
-might not even have the lock initialized yet).
+Remove it, along with the now redundant anon_dev resets in
+create_snapshot() and create_subvol().
 
-This has medium urgency.
+Thankfully this is really hard to hit, the window is pretty small, so
+it's just to make the ID ownership more explicit and consistent.
 
-Fixes: 375637bc5249 ("perf/core: Introduce address range filtering")
-Fixes: 7c7e3d31e785 ("bpf: Introduce helper bpf_find_vma")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/sashiko-outbox-180866@kernel.org/
-Cc: stable@vger.kernel.org
-Signed-off-by: Chris Mason <mason@kernel.org>
-[ david: simplify description and comments ]
-Acked-by: Michal Hocko <mhocko@suse.com>
-Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Reviewed-by: Bradley Morgan <bradley.morgan@linux.dev>
-Link: https://patch.msgid.link/20261119-mm_failed_fork-v1-1-b3019f43d197@kernel.org
-Acked-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Fixes: 2dfb1e43f57d ("btrfs: preallocate anon block device at first phase of snapshot creation")
+Assisted-by: LLM (planning and coding)
+Reviewed-by: Filipe Manana <fdmanana@suse.com>
+Signed-off-by: Qu Wenruo <wqu@suse.com>
+Signed-off-by: David Sterba <dsterba@suse.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/fork.c |   15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
+ fs/btrfs/disk-io.c | 7 +++++++
+ fs/btrfs/ioctl.c   | 8 +-------
+ 2 files changed, 8 insertions(+), 7 deletions(-)
 
---- a/kernel/fork.c
-+++ b/kernel/fork.c
-@@ -2620,8 +2620,14 @@ bad_fork_cleanup_namespaces:
- 	exit_task_namespaces(p);
- bad_fork_cleanup_mm:
- 	if (p->mm) {
--		mm_clear_owner(p->mm, p);
--		mmput(p->mm);
-+		struct mm_struct *mm = p->mm;
-+
-+		/* Perf events and BPF programs can still reach p. */
-+		task_lock(p);
-+		p->mm = NULL;
-+		task_unlock(p);
-+		mm_clear_owner(mm, p);
-+		mmput(mm);
+diff --git a/fs/btrfs/disk-io.c b/fs/btrfs/disk-io.c
+index e7b7e852b7aaa..d2e638453e354 100644
+--- a/fs/btrfs/disk-io.c
++++ b/fs/btrfs/disk-io.c
+@@ -1613,6 +1613,8 @@ void btrfs_free_fs_info(struct btrfs_fs_info *fs_info)
+  * @objectid:	root id
+  * @anon_dev:	preallocated anonymous block device number for new roots,
+  *		pass NULL for a new allocation.
++ *		If the ID is consumed, *@anon_dev is set to 0.
++ *		Otherwise the caller needs to release the ID.
+  * @check_ref:	whether to check root item references, If true, return -ENOENT
+  *		for orphan roots
+  */
+@@ -1689,6 +1691,9 @@ static struct btrfs_root *btrfs_get_root_ref(struct btrfs_fs_info *fs_info,
+ 		}
+ 		goto fail;
  	}
- bad_fork_cleanup_signal:
- 	if (!(clone_flags & CLONE_THREAD))
-@@ -2651,6 +2657,11 @@ bad_fork_cleanup_count:
- 	dec_rlimit_ucounts(task_ucounts(p), UCOUNT_RLIMIT_NPROC, 1);
- 	exit_creds(p);
- bad_fork_free:
-+	/*
-+	 * If set, p->mm points at the parent's mm without a reference. Nobody
-+	 * can access it concurrently anymore, but prevent later access.
-+	 */
-+	p->mm = NULL;
- 	WRITE_ONCE(p->__state, TASK_DEAD);
- 	exit_task_stack_account(p);
- 	put_task_stack(p);
++	/* The new root owns the preallocated anon_dev now. */
++	if (anon_dev)
++		*anon_dev = 0;
+ 	return root;
+ fail:
+ 	/*
+@@ -1723,6 +1728,8 @@ struct btrfs_root *btrfs_get_fs_root(struct btrfs_fs_info *fs_info,
+  * @objectid:	tree objectid
+  * @anon_dev:	if NULL, allocate a new anonymous block device or use the
+  *		parameter value if not NULL
++ *		Check the comment of btrfs_get_root_ref() on the lifespan
++ *		of @anon_dev if not NULL.
+  */
+ struct btrfs_root *btrfs_get_new_fs_root(struct btrfs_fs_info *fs_info,
+ 					 u64 objectid, dev_t *anon_dev)
+diff --git a/fs/btrfs/ioctl.c b/fs/btrfs/ioctl.c
+index 42aef738c867e..150557118af70 100644
+--- a/fs/btrfs/ioctl.c
++++ b/fs/btrfs/ioctl.c
+@@ -731,10 +731,8 @@ static noinline int create_subvol(struct user_namespace *mnt_userns,
+ 		btrfs_abort_transaction(trans, ret);
+ 		goto out;
+ 	}
+-	/* anon_dev is owned by new_root now. */
+-	anon_dev = 0;
+ 	BTRFS_I(new_inode_args.inode)->root = new_root;
+-	/* ... and new_root is owned by new_inode_args.inode now. */
++	/* new_root is owned by new_inode_args.inode now. */
+ 
+ 	ret = btrfs_record_root_in_trans(trans, new_root);
+ 	if (ret) {
+@@ -891,11 +889,7 @@ static int create_snapshot(struct btrfs_root *root, struct inode *dir,
+ 
+ 	d_instantiate(dentry, inode);
+ 	ret = 0;
+-	pending_snapshot->anon_dev = 0;
+ fail:
+-	/* Prevent double freeing of anon_dev */
+-	if (ret && pending_snapshot->snap)
+-		pending_snapshot->snap->anon_dev = 0;
+ 	btrfs_put_root(pending_snapshot->snap);
+ 	btrfs_block_rsv_release(fs_info, block_rsv, (u64)-1, NULL);
+ 	if (qgroup_reserved)
+-- 
+2.53.0
+
 
 
