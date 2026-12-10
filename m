@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911351;
-	b=NqEa69fG4LTsCFM+LF24F/aU62lQ1A9HBLcCAz9ZB+supMd5qNXwsSJpWo472j/7i+9p
-	 oiscObrR1vQR62lQL6QIQvtl0/qwdmds6HKsxUb3oKyj+ejmesYAOE2BC8PFribYSvkyd
-	 iRUgNtxMjswgbddqaSX2jU1SfjeawDp7RzJMVAm3aq3bLji0+GpvhMjIEbX0QKlWMBzo+
-	 fZcw0yfOuKYoNCPootZpduHpye7ZD6dAJdMY3T6iv0Aep0aNzAy4bB//ZJv6Xe6w5MfNb
-	 medNfarjLjmcqLko+Q5QfHebOR+V9LihE07vAzic8Ecg3jRxt7c8D231XZ0djejVnaA==
+	t=1796911353;
+	b=rQ9GWoHxNwWwLdktn/0W7KRKMO9GEGuQiYXTMHjEWbY/CL//RAVTO+IlWwgCnmsDNcY1
+	 ayT9gQI/2ey4VU5bUL+qilVMPkemoKTQcHgD1ySsoVvn4uyS/vmAboWwew6Zkmku0dTFN
+	 SQrtYct56Tl/xkK/sJ5+z5e156AHQUhtDyKGgt7r7lHezdn7oQum7Cvy0J+Nhfbg1G9eE
+	 6mY+IREgiZiQpOXJUFsrGg4efkkTUl3/7oAprIQDA26NgGHWRSV9ahT1/bFojMyiXdKmi
+	 dZp+A0fHpvPRTwdt4hWJZZy6IgDoXF+kScv2kIqHmi1I3er86kk204/R1E1iYG3Ry2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911351;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911353;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=YCF5pa45f+tq2VqNsEKnbVTgaLhP1DnalSD8sfHNkug=;
-	b=QlewpP5r7xCK0zPISljaBBdpgQ9eqofuuxAg4IbxsZBGko4L7ZEJY0w6dbPq4bvJgMjA
-	 liT9rZleVr9Rp6Zfzi26UN7zP7xhEApsJNCFaw6oz4n/5MmBKXE64hUbLi72aT+tinORh
-	 npAvneFpgmvzly+//rhTIeUgLT4nLUcvncYGVlr8i5tUoutaq4R3EBYexFJ1+gXpE/LLH
-	 9mI5ITQuKoKHvouBSlu3EeOWr5+dv06m/98noiMxbmfWiEQtawkRqnf+5j34JP5DkUvUV
-	 czKr3cntDvw1JN2RKBU4LuO/5qG16QJRrtzXjmeNnwxjql7PdzKlhzAe2iTaDHIYGtg==
+	bh=7+HCixxKHjH2zvqL8RQ4b2GuRFE20J5ZnkCyn9IZEk4=;
+	b=RI7xLsmF9VIEcQ1jcmQoXNB8Buoc+yHoIZxLTP3Rz9ozl/blKgQqCkR1+Y7xDYCAp13C
+	 fjjpmYbYrxAbKPmUSp35R25keIZIvalrnewc6jVaCGFz/eLQgCyIfhqgV3iaf89cgkR5p
+	 6pDp02tQuysARHmPspV2y+CxS3Ydj+/HlNs0/aDiyu8Tqerzw4adMUASZ05TXAVp7jdSL
+	 XENWxkApeX5k7dR9nP5KW8taQ+hug4gxCSf2xgkpNVyEes3MfHCDoeHkLAdiqgPzgpoEq
+	 r+uhw/EYvNupqee62VUpeJMIDCLncbk2CXLy5Dr6mx84TIKNF9cx9TTmmxLztEAIjBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LLq6ygyg;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UzHUmJeJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4523B606A31A;
-	Thu, 10 Dec 2026 14:02:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9A3C606A31A;
+	Thu, 10 Dec 2026 14:02:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LLq6ygyg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 573D11F0092B;
-	Thu, 10 Dec 2026 14:02:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UzHUmJeJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 350731F00936;
+	Thu, 10 Dec 2026 14:02:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911350;
-	bh=YCF5pa45f+tq2VqNsEKnbVTgaLhP1DnalSD8sfHNkug=;
+	s=korg; t=1796911353;
+	bh=7+HCixxKHjH2zvqL8RQ4b2GuRFE20J5ZnkCyn9IZEk4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LLq6ygygDn56LTyv+rpDh4s/aPHNOTe1CAE4BwNAOMYKK+KuT+3JbXuI6Bd/EUlpj
-	 LK5yNkyPus3txGr/W5/kepGm4lCP0aDWIx63BN8YeiOV4K7k6bbmHcngJVttuyWcIK
-	 LNjZtY0Y1VV36w5/tYYplM7LIyJd639Me/qez4yE=
+	b=UzHUmJeJYtR/QhBXbrg4dnUyb7jVza0+axZqL37QebHDaPS4huYIqXddlC+e71URR
+	 pZ3Y63TQZQ23pAwJaIUueeh1fbnn4Zd8gEFS4NqZwY9uZwt8wGNVkIJkBuSSKjquWf
+	 7OjSacGqnAQ/OKuYAS6+T0AQSileKHDvlszf+ot0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Vega <vega@nebusec.ai>,
-	Zhiling Zou <zhilinz@nebusec.ai>,
-	Steffen Klassert <steffen.klassert@secunet.com>
-Subject: [PATCH 7.3 435/509] xfrm: ipcomp: account full fragment pages in truesize
-Date: Thu, 10 Dec 2026 14:39:42 +0100
-Message-ID: <20261210134034.889532022@linuxfoundation.org>
+	Shuangpeng Bai <shuangpeng.kernel@gmail.com>,
+	Chad Aldreda <ca@modelmiser.com>,
+	David Woodhouse <dwmw@amazon.co.uk>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 7.3 409/509] ptp: vmclock: keep the device state until the last file is closed
+Date: Thu, 10 Dec 2026 14:39:16 +0100
+Message-ID: <20261210134034.232375871@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -68,43 +70,204 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Zhiling Zou <zhilinz@nebusec.ai>
+From: Chad Aldreda <ca@modelmiser.com>
 
-commit 66a8ea84d849423c832910f3be3cabe1f2dd0d56 upstream.
+[ Upstream commit e6474ead54b8acecb8b0462dde2d77f46d2b7dc1 ]
 
-ipcomp_post_acomp() allocates order-0 pages for decompressed skb
-fragments, but on input charges truesize by the decompressed byte count.
-When the output ends partway through a page, the unused tail of its final
-page is not accounted to the receiving socket. Repeated IPComp packets
-can therefore retain more memory than the socket receive-memory limits
-charge.
+vmclock_probe() allocates struct vmclock_state with devm_kzalloc_obj()
+and maps the shared page with devm_memremap(), so both are released
+when the driver is unbound, but an open /dev/vmclockN keeps using them
+through its file state. After an unbind, read() runs on the freed
+struct and reads through the released mapping, and a poll() in
+progress sleeps on a wait queue in the freed struct. KASAN reports a
+slab-use-after-free in vmclock_miscdev_read(). In testing, the same
+read() faulted on the unmapped page once the device had been bound
+again.
 
-Round the decompressed length up to page size when charging input skb
-truesize, matching the pages attached to the skb. Leave output accounting
-unchanged.
+Allocate the state with kzalloc_obj() and map the page with memremap(),
+and release both on the last reference: open() takes a reference and
+release() drops it, and a devm action drops the device's own reference
+after vmclock_remove() has called misc_deregister(). misc_open() calls
+open() with misc_mtx held, and misc_deregister() takes misc_mtx, so
+open() always runs while the device's reference is held.
 
-Fixes: 7d7e5a60c62e ("ipsec: ipcomp - Decompress into frags if necessary")
-Cc: stable@vger.kernel.org
-Reported-by: Vega <vega@nebusec.ai>
-Link: https://bugtracker.nebusec.ai/f/13830
-Assisted-by: LLM
-Signed-off-by: Zhiling Zou <zhilinz@nebusec.ai>
-Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
+vmclock_remove() now marks the device as removed and wakes every waiter
+on the wait queue. A read() or mmap() on a file that is still open fails
+with -ENODEV once it sees the mark. On a device that supports
+notifications, poll() returns EPOLLHUP | EPOLLERR, including a poll()
+that was already waiting; it tests the mark after poll_wait(), so it
+cannot miss the wake-up. The wake-up uses wake_up_interruptible_all(),
+because no later notification will reach a waiter that the remove-time
+wake-up skips, such as a second epoll instance that registered the file
+with EPOLLEXCLUSIVE. Without notifications poll() already returns
+POLLHUP.
+
+Separately from the report below, the bug was also found by a
+Coccinelle script that reports device nodes in devm-allocated memory,
+posted at
+https://lore.kernel.org/r/20261106193517.3267013-2-ca@modelmiser.com,
+and reproduced in QEMU 10.2.4 with -device vmclock. There is no access
+to EC2 hardware with this device, so the fix has only been tested in
+QEMU. QEMU's device has no notifications, so the poll() path was tested
+with a local change that lets poll() wait without them.
+
+Fixes: 205032724226 ("ptp: Add support for the AMZNC10C 'vmclock' device")
+Reported-by: Shuangpeng Bai <shuangpeng.kernel@gmail.com>
+Closes: https://lore.kernel.org/all/178144969601.60470.14493569608271069160@gmail.com/
+Cc: stable@vger.kernel.org # 7.0+
+Signed-off-by: Chad Aldreda <ca@modelmiser.com>
+Reviewed-by: David Woodhouse <dwmw@amazon.co.uk>
+Link: https://patch.msgid.link/20261119061517.1142436-2-ca@modelmiser.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+[ sashal: Adjusted the allocation hunk in vmclock_probe() to match the existing devm_kzalloc() call. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/xfrm/xfrm_ipcomp.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/ptp/ptp_vmclock.c |   63 ++++++++++++++++++++++++++++++++++++++++------
+ 1 file changed, 55 insertions(+), 8 deletions(-)
 
---- a/net/xfrm/xfrm_ipcomp.c
-+++ b/net/xfrm/xfrm_ipcomp.c
-@@ -67,7 +67,7 @@ static int ipcomp_post_acomp(struct sk_b
+--- a/drivers/ptp/ptp_vmclock.c
++++ b/drivers/ptp/ptp_vmclock.c
+@@ -17,6 +17,7 @@
+ #include <linux/io.h>
+ #include <linux/interrupt.h>
+ #include <linux/kernel.h>
++#include <linux/kref.h>
+ #include <linux/miscdevice.h>
+ #include <linux/mm.h>
+ #include <linux/module.h>
+@@ -51,6 +52,8 @@ struct vmclock_state {
+ 	enum clocksource_ids cs_id, sys_cs_id;
+ 	int index;
+ 	char *name;
++	struct kref kref;
++	bool removed;
+ };
  
- 	/* Only update truesize on input. */
- 	if (!hlen)
--		skb->truesize += dlen;
-+		skb->truesize += PAGE_ALIGN(dlen);
- 	skb->data_len = dlen;
- 	skb->len += dlen;
+ #define VMCLOCK_MAX_WAIT ms_to_ktime(100)
+@@ -369,6 +372,9 @@ static int vmclock_miscdev_mmap(struct f
+ 	struct vmclock_file_state *fst = fp->private_data;
+ 	struct vmclock_state *st = fst->st;
  
++	if (READ_ONCE(st->removed))
++		return -ENODEV;
++
+ 	if ((vma->vm_flags & (VM_READ|VM_WRITE)) != VM_READ)
+ 		return -EROFS;
+ 
+@@ -398,6 +404,9 @@ static ssize_t vmclock_miscdev_read(stru
+ 	uint32_t seq, old_seq;
+ 	size_t max_count;
+ 
++	if (READ_ONCE(st->removed))
++		return -ENODEV;
++
+ 	if (*ppos >= PAGE_SIZE)
+ 		return 0;
+ 
+@@ -450,6 +459,10 @@ static __poll_t vmclock_miscdev_poll(str
+ 
+ 	poll_wait(fp, &st->disrupt_wait, wait);
+ 
++	/* After poll_wait(), so vmclock_remove()'s wake-up is not missed */
++	if (READ_ONCE(st->removed))
++		return EPOLLHUP | EPOLLERR;
++
+ 	seq = le32_to_cpu(st->clk->seq_count);
+ 	if (atomic_read(&fst->seq) != seq)
+ 		return POLLIN | POLLRDNORM;
+@@ -466,6 +479,12 @@ static int vmclock_miscdev_open(struct i
+ 	if (!fst)
+ 		return -ENOMEM;
+ 
++	/*
++	 * misc_open() calls this with misc_mtx held, and vmclock_remove()
++	 * calls misc_deregister(), which takes misc_mtx, before the device's
++	 * own reference is dropped.
++	 */
++	kref_get(&st->kref);
+ 	fst->st = st;
+ 	atomic_set(&fst->seq, 0);
+ 
+@@ -474,9 +493,22 @@ static int vmclock_miscdev_open(struct i
+ 	return 0;
+ }
+ 
++static void vmclock_free(struct kref *kref)
++{
++	struct vmclock_state *st =
++		container_of(kref, struct vmclock_state, kref);
++
++	if (st->clk)
++		memunmap(st->clk);
++	kfree(st);
++}
++
+ static int vmclock_miscdev_release(struct inode *inode, struct file *fp)
+ {
+-	kfree(fp->private_data);
++	struct vmclock_file_state *fst = fp->private_data;
++
++	kref_put(&fst->st->kref, vmclock_free);
++	kfree(fst);
+ 	return 0;
+ }
+ 
+@@ -649,9 +681,20 @@ static void vmclock_remove(void *data)
+ 	if (st->miscdev.minor != MISC_DYNAMIC_MINOR)
+ 		misc_deregister(&st->miscdev);
+ 
++	/* Files still open now fail, and a poll() in progress returns */
++	WRITE_ONCE(st->removed, true);
++	wake_up_interruptible_all(&st->disrupt_wait);
++
+ 	dev->driver_data = NULL;
+ }
+ 
++static void vmclock_put(void *data)
++{
++	struct vmclock_state *st = data;
++
++	kref_put(&st->kref, vmclock_free);
++}
++
+ static void vmclock_put_idx(void *data)
+ {
+ 	struct vmclock_state *st = data;
+@@ -665,9 +708,15 @@ static int vmclock_probe(struct platform
+ 	struct vmclock_state *st;
+ 	int ret;
+ 
+-	st = devm_kzalloc(dev, sizeof(*st), GFP_KERNEL);
++	/* Open files can outlive the device, so st is not devm memory */
++	st = kzalloc_obj(*st);
+ 	if (!st)
+ 		return -ENOMEM;
++	kref_init(&st->kref);
++
++	ret = devm_add_action_or_reset(dev, vmclock_put, st);
++	if (ret)
++		return ret;
+ 
+ #if IS_ENABLED(CONFIG_ACPI)
+ 	if (has_acpi_companion(dev))
+@@ -686,13 +735,11 @@ static int vmclock_probe(struct platform
+ 			 resource_size(&st->res));
+ 		return -EINVAL;
+ 	}
+-	st->clk = devm_memremap(dev, st->res.start, resource_size(&st->res),
+-				MEMREMAP_WB | MEMREMAP_DEC);
+-	if (IS_ERR(st->clk)) {
+-		ret = PTR_ERR(st->clk);
++	st->clk = memremap(st->res.start, resource_size(&st->res),
++			   MEMREMAP_WB | MEMREMAP_DEC);
++	if (!st->clk) {
+ 		dev_info(dev, "failed to map shared memory\n");
+-		st->clk = NULL;
+-		return ret;
++		return -ENXIO;
+ 	}
+ 
+ 	if (le32_to_cpu(st->clk->magic) != VMCLOCK_MAGIC ||
 
 
