@@ -1,52 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910887;
-	b=nYm0rgDCUmPYerqsvTbbpj1fJDnv2bovQXwXn9ZcgsydmwzIzZkSfmAiWNlBBM4YR8F7
-	 deAP6te/NpxOrdG1tgJpxSOXr+HQDb9DUZ56SossPJcX4uFLNgTF0ngLGCFDL8eWJWrgk
-	 YVon9fMXDh5c08b9D4KITkPK7clAiXUdwFeJNkaSf6eN+/eVhnP2QfxBVy2QkJP6Buy55
-	 nRzLvEnMm8zoYlAKzvlSz1gIcP2KLoDqpaXJu4KRs1STfQyM3ai4lY9fXcUKROkg1H4t4
-	 oAHM4Lv6Q/egGQOvsvjD0Zqg2yvmPXpSGYuVPlXv2CwV//FyB18Vwlqv1Ad9OA4iGHw==
+	t=1796910890;
+	b=BKc3tB6OxR9WzFVSgCerH7xJ9aXges8xCenfzRDSQjEhr8FU6qWzQWl2ZQG6IWe+Xa/y
+	 w54bmId5G6FXCyiQDBJvmOvUQqblx/CwAK72Cvue4fEkt3TuCZ1TByWOg/hyPCwDd3qek
+	 zt6BxBMA3YA6kR8xM3o7w5ODRwT90CUrY+7k/GD3EyaJ5u7UncXCNYd1nIDf/l/Fo/bX/
+	 3dQ/Axkys1OyYrin8YxMb1eTDv6ckZfe3epTXBRc+lusqAvpX90wGp1j9pmXSeJb5T1vy
+	 j5ipwdheq+bNixAwda6lGtmVgfGVuRoT1BVTVrhIuJ8zUbVEYSmo9/8XqqAE8ljY5gA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910887;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910890;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=wDnQXk/QI89c2NInxI4vCrYPOkcjNlFFupf1nfglJ4s=;
-	b=QD6xp+bRQT2ErqeNHbEOrod1jmSuvPzFP+volEL9bizo3lCCu/HWWXbP4qgr+X4SN2At
-	 CbVIZA+3Ir2lD0FeI0SCBiRAddsEnacZdZLtIMBlWfPnAKE4u3V3/BJcKJWUyfuhrHAL3
-	 ASPNJSQO2mYD3AFqCS7AZcDnkMhjep4OLiKV5Ux+eCpimPxXY/yehUG51zGd/8mlC1Cfr
-	 E/xD8JC9T57Hkch/kFxmGPd0Lik0HV641vMt3ZhLk1n66hhB/8to4zpu1Lugqzx/phYv6
-	 3gXq8fPUiwq4ZRQsietuYZpMKam8jl6vwqDCRbJ1yM003ylgtihsbArtSH8SWc2UMNw==
+	bh=GYxZ2T7VEc0OxRXrqtr5qnv6nAWD1WjgS69NneCNG6U=;
+	b=KWc8fotXxqEqjHTBm0MmFAHv2XOEfrix2x4r9CtBwL1accAVJfdaiPbipU9JGcF3ubSz
+	 iCMX4YJN81OiCvc+Jxr4kZFha9cMVqXuwNv9oOcyqqrGpE/Tl2bKy4ciJRByVhMW8Y15k
+	 N5w8MUQGhMYH6vMhWLxAWminxo0lkm5qKi6atJp/4+lSs5MSj5GNfaCnCR8C6q3Dz5fBj
+	 0xZZZmlQYPNxOlPL42qfxVm9kf5SA5Bo+ubVkVF0zyvqDAwQ5vq47whSYbmC9KUwkh/gd
+	 k0VpxJnMH1VWKXCpE3UkYfj9adbYyh0oMR+SfW+oVZmd4s/Wnge8/ytZOt7znPEXZrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KHxSZyef;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Dwys+LgL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 977F6606A329;
-	Thu, 10 Dec 2026 13:54:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B5C3606A31D;
+	Thu, 10 Dec 2026 13:54:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KHxSZyef
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E859F1F0092B;
-	Thu, 10 Dec 2026 13:54:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Dwys+LgL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B795A1F0092B;
+	Thu, 10 Dec 2026 13:54:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910887;
-	bh=wDnQXk/QI89c2NInxI4vCrYPOkcjNlFFupf1nfglJ4s=;
+	s=korg; t=1796910890;
+	bh=GYxZ2T7VEc0OxRXrqtr5qnv6nAWD1WjgS69NneCNG6U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KHxSZyefeZL5PWmqzemmgofkQ64hvH0My3CSciM8IlE2uanuiEvjxaMxRboBSDhmF
-	 V+AhCyGqgbKM8DFhMmiLNP8djbQ2T2opQbNFaQpTYiSyM+7kAFGT4ClSKYSxOEXHn2
-	 808ijL/x74gjbEDH+oN968ut7J2oxeeW+bAlLY3Q=
+	b=Dwys+LgLM4Lhs2VkAuSF25zsuNVVl5Mht1MkWVf436INRhrqJUrgbwSRYKJYxEnHl
+	 xtCYYkP9e9ALJD+OAVEgxzEEYWsINnCz1njPhipBA2/PP05uHTQGommRp1B0EhOCAX
+	 gIh3qCRpXjyUOuKXjllaw+jMeRzLDHOy//lJ2xJ4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
+	syzbot+d7795c8487ca4e20ed88@syzkaller.appspotmail.com,
+	syzbot+d0d2f1a65f45b319d25d@syzkaller.appspotmail.com,
+	Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>,
+	Fernando Fernandez Mancera <fmancera@suse.de>,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 271/509] ASoC: dt-bindings: qcom,sm8250: add arduino,monza-sndcard compatible
-Date: Thu, 10 Dec 2026 14:36:58 +0100
-Message-ID: <20261210134030.541016032@linuxfoundation.org>
+Subject: [PATCH 7.3 272/509] netfilter: nft_synproxy: only handle pure SYN and ACK packets
+Date: Thu, 10 Dec 2026 14:36:59 +0100
+Message-ID: <20261210134030.565714495@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -68,41 +71,74 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+From: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
 
-[ Upstream commit bace70c91d6c6015036c574841bc569a13861fcc ]
+[ Upstream commit b3d348de3e99733c0791740914ad387e25145243 ]
 
-Arduino VENTUNO Q (Monza) uses a board-specific MAX98091 analog audio
-topology that should not be tied to the generic "qcom,qcs8275-sndcard"
-compatible shared by other QCS8275 boards such as Monaco EVK.
+nft_synproxy treats any segment with SYN set as a client's initial SYN
+and any segment with ACK set as the client's final ACK. A SYN-ACK thus
+gets answered with a fresh SYN-ACK cookie.
 
-Add "arduino,monza-sndcard" with "qcom,qcs8275-sndcard" as fallback so
-the Monza sound card can match its own board configuration while keeping
-forward and backward Device Tree compatibility.
+If that reply is routed back to the same host, e.g. to a peer address
+covered by an address on lo, it re-enters the input hook, is answered
+again, and never stops. Every such SYN starts its own endless loop over
+the loopback backlog, so NET_RX softirq keeps the CPU busy and memory
+fills with skbs and rtable entries until workqueues stall and the
+machine OOMs.
 
-Fixes: 4ba2678ad03e ("ASoC: qcom: sc8280xp: add monaco/monza controls for qcs8275")
-Signed-off-by: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
-Link: https://patch.msgid.link/20261130012014.181326-2-gianfranco.mariotti94@gmail.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Use the same flag checks as ip(6)t_SYNPROXY: SYN without ACK, FIN or
+RST is an initial SYN; ACK without SYN, FIN or RST is the client ACK.
+Anything else falls through to the next expression.
+
+Fixes: ad49d86e07a4 ("netfilter: nf_tables: Add synproxy support")
+Reported-by: syzbot+d7795c8487ca4e20ed88@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=d7795c8487ca4e20ed88
+Reported-by: syzbot+d0d2f1a65f45b319d25d@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=d0d2f1a65f45b319d25d
+Signed-off-by: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
+Reviewed-by: Fernando Fernandez Mancera <fmancera@suse.de>
+Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- Documentation/devicetree/bindings/sound/qcom,sm8250.yaml | 3 +++
- 1 file changed, 3 insertions(+)
+ net/netfilter/nft_synproxy.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/sound/qcom,sm8250.yaml b/Documentation/devicetree/bindings/sound/qcom,sm8250.yaml
-index 1536fcd96d687..54168ef67d4b2 100644
---- a/Documentation/devicetree/bindings/sound/qcom,sm8250.yaml
-+++ b/Documentation/devicetree/bindings/sound/qcom,sm8250.yaml
-@@ -16,6 +16,9 @@ description:
- properties:
-   compatible:
-     oneOf:
-+      - items:
-+          - const: arduino,monza-sndcard
-+          - const: qcom,qcs8275-sndcard
-       - items:
-           - enum:
-               - lenovo,yoga-c630-sndcard
+diff --git a/net/netfilter/nft_synproxy.c b/net/netfilter/nft_synproxy.c
+index 554a96a000f40..ad43faf1dd1bc 100644
+--- a/net/netfilter/nft_synproxy.c
++++ b/net/netfilter/nft_synproxy.c
+@@ -53,13 +53,13 @@ static void nft_synproxy_eval_v4(const struct nft_synproxy *priv,
+ 	struct synproxy_net *snet = synproxy_pernet(net);
+ 	struct sk_buff *skb = pkt->skb;
+ 
+-	if (tcp->syn) {
++	if (tcp->syn && !(tcp->ack || tcp->fin || tcp->rst)) {
+ 		/* Initial SYN from client */
+ 		nft_synproxy_tcp_options(opts, tcp, snet, &info);
+ 		synproxy_send_client_synack(net, skb, tcp, opts);
+ 		consume_skb(skb);
+ 		regs->verdict.code = NF_STOLEN;
+-	} else if (tcp->ack) {
++	} else if (tcp->ack && !(tcp->fin || tcp->rst || tcp->syn)) {
+ 		/* ACK from client */
+ 		if (synproxy_recv_client_ack(net, skb, tcp, opts,
+ 					     ntohl(tcp->seq))) {
+@@ -84,13 +84,13 @@ static void nft_synproxy_eval_v6(const struct nft_synproxy *priv,
+ 	struct synproxy_net *snet = synproxy_pernet(net);
+ 	struct sk_buff *skb = pkt->skb;
+ 
+-	if (tcp->syn) {
++	if (tcp->syn && !(tcp->ack || tcp->fin || tcp->rst)) {
+ 		/* Initial SYN from client */
+ 		nft_synproxy_tcp_options(opts, tcp, snet, &info);
+ 		synproxy_send_client_synack_ipv6(net, skb, tcp, opts);
+ 		consume_skb(skb);
+ 		regs->verdict.code = NF_STOLEN;
+-	} else if (tcp->ack) {
++	} else if (tcp->ack && !(tcp->fin || tcp->rst || tcp->syn)) {
+ 		/* ACK from client */
+ 		if (synproxy_recv_client_ack_ipv6(net, skb, tcp, opts,
+ 						  ntohl(tcp->seq))) {
 -- 
 2.53.0
 
