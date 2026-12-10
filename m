@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914190;
-	b=pGgvFY9ZCXglaz0OcgbjoUH4fdYxA+AAMHe2hJE+Jgdaj+L0EwlWxb52dQxpmXipZMt1
-	 oVslZW9U51QfSmS1I/gr5Ak2gA8fjX/n2VG5+J20iwVesD9jW3IUIOLizwWGGgTyoNvRg
-	 eTGLFm7ueW6ob+8eGat8GYr5caeDGTxyD/9j7ERrAnSdfHIYxiCGqg0bMPVY3S1eNIDdK
-	 OwbpzkVgKtLRIo0g9g5QNYt0D0JuSWhPGHtL1R9KZdPzDJ/QQiaFFNHH1Zh9+bSBIQ9qS
-	 p/5hWP1HQCJtF+9+W5ny3feDxvco7eDVQyuJhBPLxfU0B4yssDpMjrZXO/F2otajuyg==
+	t=1796914193;
+	b=Nq0jiXyavJ/ZutkrzrJS7rudAB3imHUjTrCimTU+9TsvQQC+7buiVTvt2G/hgoiaIg+D
+	 eVF77SmTNRqepusooqJ86eRQlA2H1sVHKB3WBdRF251wjb81wbG+TtRNhF9xMm9zldEBE
+	 Dnrz5Sk1h8D9zjEZS6oy1i9fErNuk4LQMkj3Urd8N7xb8BzXdWGTiWYWa6kYlDUg1RMi/
+	 IJQLak17k1DOntzIaVsoPLlwxOoaxEo7HIm3zevDDBMAnUIK1uygezPIKgyqdEGMGEFcq
+	 mYTO9AmwoQlMOeR1uALc4iWgUeWq7VbZ8Xfd0u8404YdzUHtB+i0ea6kx0i3/sHwolQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914190;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914193;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=VkEhUOP55BhaGiBFo/d5Mfkb0aIEtmAgwfDQZPfnGKs=;
-	b=LetEDwhilqE/3fYywd47Cfm0D0Aft9jHDgEYH4X7y/Ht0j2ieaFTGJfH5IvrTWhKjAV8
-	 3UeH3Zfwzh7/0/aBoxnQxAQbYSmVeq6g7IyVq9Rj52RhxmgibAYhqHEJTQJUUnZGy+iik
-	 +lN7g/NkEshDyxTsTqUJena3N6aAd8GJAQZqei7bPPIWXALfmK1MIqCEkIBvhoGtqdahl
-	 dhgR1SwGm4YbjNMSgbgIsStw7LkA3ydVRI+gEcLjnS05VnP4TKYy4e5plYfP4y+VmOzMA
-	 Jpv1R8YN9I5JcpovAtrKzl3mkBq9Sb1AZL2eUgPMQ40my7cgfiw55psZ4XW1zolxz8A==
+	bh=8gdFFAMmbfBPnA5t7iU5WsYWa97WiO5kP5tfwx0W934=;
+	b=uodVtL67yavHTGuFX0EI6p58JY74OULO3oXRbSHAA9cmnFE+eXQg1MPf5iwCY9UFkCZB
+	 f3RnB4rdDFJvfiB7sxneI6MBQDANJYXW6ZFHejUimX1l4SbWuGLFSpAGoFO4502ZMCyxv
+	 CH2qnUs6jZFOXKA2pdXvvb1rsflsDLAbmvzHMFveGE/0d1HO9UagYyg/M/9HmeK8gjy/k
+	 kJvfa3Xc1bYU5wCfQqP9EL1p3jrMh5Bjt3efzcdO1HTGJtLyBeIG6u2AFYw/JoNrWdZ+k
+	 IJ0RX4SvGqMW1vGLRXZvZlGWnfawnlegLFF12rebl6ry/dbPpKvyzCqb43JynnwQECQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=I7pgKXRV;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mtctorof;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C0C4606A327;
-	Thu, 10 Dec 2026 14:49:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 327FC606A327;
+	Thu, 10 Dec 2026 14:49:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=I7pgKXRV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B79F51F00936;
-	Thu, 10 Dec 2026 14:49:49 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mtctorof
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8579F1F0092B;
+	Thu, 10 Dec 2026 14:49:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914190;
-	bh=VkEhUOP55BhaGiBFo/d5Mfkb0aIEtmAgwfDQZPfnGKs=;
+	s=korg; t=1796914193;
+	bh=8gdFFAMmbfBPnA5t7iU5WsYWa97WiO5kP5tfwx0W934=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=I7pgKXRV+VzLLRfXOO6BNVIMzLhxD2GDFrx4vKOzE2cCjfqM1xkrU2MeSCxJt2QSd
-	 lbjvmPawBs92wnQF4terZdwCnT2nc9QAjJMPUBTqkqzow/rAqjw5ngurC7cr1puH6L
-	 afK92oR59qlXTbHGBhYTwCsO5s8bsfWm4suoZkJE=
+	b=mtctorofjRCeVRUNMEM1spsKkZOn9PlHMci0aIS9MpJP/a+rN3mhKJboZd7o/4YgZ
+	 +26LyXmJLszQOSueMbHAYa1bXsFRTEJWAwGREqXzRzoGTpcjT6jZGlJhIB8HjcEblB
+	 sxlRS6zehV5h0EQdK63blLbRmRH6+w5r/2ke3jwQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Shao Mingyin <shao.mingyin@zte.com.cn>,
-	Christoph Hellwig <hch@lst.de>,
-	Keith Busch <kbusch@kernel.org>
-Subject: [PATCH 6.12 142/592] nvmet: validate the LBA format count of a passthrough namespace
-Date: Thu, 10 Dec 2026 14:33:33 +0100
-Message-ID: <20261210134036.061999261@linuxfoundation.org>
+	Juan Raul Rodriguez Gil <jrodriiguezgmaker@gmail.com>,
+	Mark Brown <broonie@kernel.org>
+Subject: [PATCH 6.12 178/592] ASoC: amd: yc: Add DMI quirk for MSI Crosshair A16 HX D8WGKG
+Date: Thu, 10 Dec 2026 14:34:09 +0100
+Message-ID: <20261210134037.006351942@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -68,50 +67,37 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Shao Mingyin <shao.mingyin@zte.com.cn>
+From: Juan Raul Rodriguez Gil <jrodriiguezgmaker@gmail.com>
 
-commit 063f5831d8c123d28967568768cf30255741e28c upstream.
+commit 6112677a4669683646ec0a73d8e4919573490e86 upstream.
 
-nvmet_passthru_override_id_ns() clears the metadata size of every LBA
-format reported by the backing controller:
+Add DMI quirk entry for MSI Crosshair A16 HX D8WGKG (MS-15PL) to enable
+the internal digital microphone (DMIC) on the AMD Audio Coprocessor.
 
-	for (i = 0; i < (id->nlbaf + 1); i++)
-		if (id->lbaf[i].ms)
-			memset(&id->lbaf[i], 0, sizeof(id->lbaf[i]));
-
-The Identify Namespace data comes from the backing controller and nlbaf
-is a u8 in that structure, while the LBA format table has only 64
-entries.  A broken or malicious backing controller can report nlbaf =
-0xff, which makes the loop clear the vendor specific fields that follow
-the LBA format table and return an inconsistent identify structure to
-the host, e.g. a format count that does not match the table.
-
-Reject such an identify data structure and return an internal error
-instead of rewriting unrelated fields.
-
-Fixes: c1fef73f793b ("nvmet: add passthru code to process commands")
 Cc: stable@vger.kernel.org
-Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Keith Busch <kbusch@kernel.org>
+Signed-off-by: Juan Raul Rodriguez Gil <jrodriiguezgmaker@gmail.com>
+Link: https://patch.msgid.link/20261128205832.18165-1-jrodriiguezgmaker@gmail.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/nvme/target/passthru.c |    5 +++++
- 1 file changed, 5 insertions(+)
+ sound/soc/amd/yc/acp6x-mach.c |    7 +++++++
+ 1 file changed, 7 insertions(+)
 
---- a/drivers/nvme/target/passthru.c
-+++ b/drivers/nvme/target/passthru.c
-@@ -195,6 +195,11 @@ static u16 nvmet_passthru_override_id_ns
- 	if (status)
- 		goto out_free;
- 
-+	if (id->nlbaf >= ARRAY_SIZE(id->lbaf)) {
-+		status = NVME_SC_INTERNAL;
-+		goto out_free;
-+	}
-+
- 	for (i = 0; i < (id->nlbaf + 1); i++)
- 		if (id->lbaf[i].ms)
- 			memset(&id->lbaf[i], 0, sizeof(id->lbaf[i]));
+--- a/sound/soc/amd/yc/acp6x-mach.c
++++ b/sound/soc/amd/yc/acp6x-mach.c
+@@ -587,6 +587,13 @@ static const struct dmi_system_id yc_acp
+ 	{
+ 		.driver_data = &acp6x_card,
+ 		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Micro-Star International Co., Ltd."),
++			DMI_MATCH(DMI_PRODUCT_NAME, "Crosshair A16 HX D8WGKG"),
++		}
++	},
++	{
++		.driver_data = &acp6x_card,
++		.matches = {
+ 			DMI_MATCH(DMI_BOARD_VENDOR, "HP"),
+ 			DMI_MATCH(DMI_PRODUCT_NAME, "OMEN by HP Gaming Laptop 16z-n000"),
+ 		}
 
 
