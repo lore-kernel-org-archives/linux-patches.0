@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914082;
-	b=SbQY+Yy9ISome9gLJSkd63on4bg1m2q4HaOSQHMS8wX3kxBO50JIXbRj2Ur6g6WlUkWt
-	 EPlmcDnlcdIGjILXRCgn0FAJdB2uyrnjwRgJn1SEJEX8CWzh0jHwlGC69PFDuk0jnaECX
-	 nXGvnbwTnA7q+BkMan79rs6hsqwnKiGGcWmKFBEaaezGoCcpDW+PJzm2wrgowDfQwiuuG
-	 MKYn+McnOc8eJoUKNUCjcq4yfczlSH6Dy6cNxT3p7UE4E63acFLDHHS12od+FgJNAfIUq
-	 oy9r5cuK8kuR15WCN1ni0FD+ekk1UvPSstOD0DdhR60gTMUHHIGi1DUCsotL9ju5TQA==
+	t=1796914085;
+	b=wqK9buG6tyE3ra6a4OlbwGzpLQ9j+UeBU8dUfvApD0KfVmMrfqwIVRAMcr/hwdiGtlV0
+	 gcVEAkJaaQaauOm879hUCrA60BDXLwuLlXTPIkgB+/F7lvJzbkQU52d3+RnfcR1LX/PSz
+	 MXa6oQ2MO3A2w8L0UIinpGL4xQijiCs+xnqQwtWE7AJRX3QvFUljgrg/CL5pfxDSvRn/M
+	 hrH6BlP4OghwDHdO/f1QKZaRaQfoYRVhdO2mkndNpti7F+YnfCG6L6ZLS2AxIQ+/HZTq6
+	 Q8HgQUD02bWH0X1bnXequpmDqXnVkXA34n2zCpmQ+pc7bW2QMikwqhVv02yDVxSFgGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914082;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914085;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=frSnHiPbkuQpis+tjVrUudzYyJrRP1uCsFAdB+qJzjQ=;
-	b=OFt/0QAsR/NWB7EC2j9cx9BA+4yoR1CmPjzZ5wNaeDr6d4Hl2w23BWJHjmkuQMBTBtjW
-	 CHuwrJ6nYOZrvPBsdxA2bVqeRM2RUY4EDE8e76tD3Xrgm9L8+/V9glHHfS+VpwuSTBZor
-	 XZxb5nppytjdWSDCQqCzn0DCpC+f8QUpaJe+irNDHI0G4ZtroYclWXuF5B+IwStYQcknL
-	 ehlAB62OlxumxwVUmSFABt5cCV2qBTi2vaXCqgmPPfDPAq/KCVd+TIgx7E3eZ+DjXEfD5
-	 uK7b+ZUMdEg+PjaFpDtUMU/rjCPiLoKecUv15YVnVOIfLD3UQM2PPmgW/UyQfusGOtA==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=j4IjJ7CYegpmt2AaoS7DHRXVfq4uLMJtPey8S9jKgy0=;
+	b=aJ7jlxFGI3ZwKF2/7ZZjWN15p5O28T3igL3c5fEevKHIxP0GAYEpOaDdmFhfh6jignqR
+	 JuLS3z/tA4OvLLmh+YYDSzVnTBbdzq/Yu7P2jSSPhRrX1pNbmMwOkNYYrBNdV77FUibvX
+	 Ki56HZ4ohKYSYkvZZr3Z9xwnQrfaJ5i1bUgcOGTXbvBEv7GMIjvkUZEflIq/yf/j5bHY6
+	 XDYI3pkoWDi1MU/rhTKEgjoyYPYEp+6hpk6NugYAhNiIZ03jwWFvX/wjeQZElIedOCcjF
+	 iziTym/3ANytON/d3mYv+fnpVqhK0kZlh9gJ78kxpo07EdP4xAwT4UeqdyrEXrgUvqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="wFZ/HfPG";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hv14owIe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AC27606A33A;
-	Thu, 10 Dec 2026 14:48:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E051606A32D;
+	Thu, 10 Dec 2026 14:48:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wFZ/HfPG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B16671F00A2C;
-	Thu, 10 Dec 2026 14:48:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hv14owIe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FC651F00936;
+	Thu, 10 Dec 2026 14:48:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914082;
-	bh=frSnHiPbkuQpis+tjVrUudzYyJrRP1uCsFAdB+qJzjQ=;
+	s=korg; t=1796914085;
+	bh=j4IjJ7CYegpmt2AaoS7DHRXVfq4uLMJtPey8S9jKgy0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=wFZ/HfPG4EhTscKI8A+9lHROh4Uf3OIol3x7sDnMbJAxmu4b4o8Pn+KvYto/Visk6
-	 qQLG3vZUPzrh+Fnevv1Nvdn9ToD56WCQxxJRNF5Eftovt246PHj06kW5TosBuIPBBy
-	 6tmZr3N2Zyi1H4uSfiQwjoJ/uK72F5KnssqulLZI=
+	b=hv14owIe8d+JbNj18D22Px/fGbEoLW1oUFSD1VnvSNykuEj6XkNWy+6UF/ngaILY7
+	 Mk0rUB2EYS3/VLWuPaKU2w55uxNUAXgyemeWcbxgeNlx1QkhHI+pLXehlRctdPaHav
+	 dN1XQJrTbPFlg+fdDph9XvLVMnhBcA3l5OjfBWfM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Mason <mason@kernel.org>,
-	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
-	Lance Yang <lance.yang@linux.dev>,
-	"David Hildenbrand (Arm)" <david@kernel.org>,
+	=?UTF-8?q?Michal=20Such=C3=A1nek?= <msuchanek@suse.de>,
+	Vincent Donnefort <vdonnefort@google.com>,
+	Amit Machhiwal <amachhiw@linux.ibm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 102/592] mm/memfd: handle GUP pins more reliably when write-sealing
-Date: Thu, 10 Dec 2026 14:32:53 +0100
-Message-ID: <20261210134034.981041946@linuxfoundation.org>
+Subject: [PATCH 6.12 103/592] ring-buffer: Do not check si_mem_available() before deferred init completes
+Date: Thu, 10 Dec 2026 14:32:54 +0100
+Message-ID: <20261210134035.006546544@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -64,66 +64,81 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.12-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: David Hildenbrand (Arm) <david@kernel.org>
+From: Amit Machhiwal <amachhiw@linux.ibm.com>
 
-[ Upstream commit d369ba5a46c65c54b94c94713ca1fb4ad6a87ebf ]
+[ Upstream commit abf7185109d3986c1f945641d2fb20e44527f7c6 ]
 
-memfd_wait_for_pins() detects GUP references by comparing a folio's
-actual refcount with its expected refcount. As spelled out by
-folio_expected_ref_count(), obtaining the expected refcount when there
-can be concurrent folio (un)mapping is racy.
+With CONFIG_DEFERRED_STRUCT_PAGE_INIT=y, only about one memory section
+per node is initialized early in boot (16 MiB on powerpc).  The rest is
+initialized on demand by deferred_grow_zone() when an allocation would
+otherwise fail, or later by page_alloc_init_late().
 
-So it is possible that a changing folio mapcount can race with our
-check for GUP references, and F_SEAL_WRITE might succeed even if there
-are some, allowing file contents to be modified after sealing.
+Until then NR_FREE_PAGES can be close to zero, because early allocations
+(SLUB, vmalloc, ftrace records) use up the first section.
+si_mem_available() is derived from NR_FREE_PAGES, so it under-reports.
 
-For folios with a reliable pincount, detect FOLL_PIN references using
-folio_maybe_dma_pinned() before falling back to the refcount comparison.
-For small folios without that, the 1024 pinning BIAS makes it very hard
-(although not impossible) to misguide the refcount comparison.
+__rb_allocate_pages() returns -ENOMEM when si_mem_available() is below
+the requested size.  This check wrongly fails the buffers allocated for
+the boot CPU in early_trace_init() and for secondary CPUs in smp_init(),
+both of which run before page_alloc_init_late().  The resulting boot log
+shows:
 
-This improves FOLL_PIN detection for folios with a pincount. Handling
-FOLL_GET and small folios requires a more fundamental change.
+  ERROR: Failed to allocate trace buffer
+  ERROR: tracer: failed to allocate ring buffer!
 
-Fortunately, most interfaces that allow for GUP'ing such pages use
-FOLL_PIN, in particular interfaces using FOLL_LONGTERM. However, we
-still have some FOLL_GET leftovers ...
+Skip the check until SYSTEM_FREEING_INITMEM on
+CONFIG_DEFERRED_STRUCT_PAGE_INIT kernels.  The allocation itself still
+fails if memory really is short.
 
-Fixes: 05f65b5c7090 ("shm: wait for pins to be released when sealing")
+This is the second half of the fix for the early boot crash reported on
+ppc64le KVM guests.  Commit b3b974008388 ("tracing: Do not initialize
+tracefs work if tracing is disabled") stopped the NULL pointer
+dereference in __find_event_file() that followed the failed allocation.
+This patch fixes the allocation failure itself.
+
 Cc: stable@vger.kernel.org
-Cc: Chris Mason <mason@kernel.org>
-Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Link: https://patch.msgid.link/20261103-fixes_core_2-v1-1-f332954f1df4@kernel.org
-Reviewed-by: Lance Yang <lance.yang@linux.dev>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Fixes: 2a872fa4e9c8 ("ring-buffer: Check if memory is available before allocation")
+Link: https://patch.msgid.link/20261118183235.63310-1-amachhiw@linux.ibm.com
+Reported-by: Michal Suchánek <msuchanek@suse.de>
+Closes: https://lore.kernel.org/all/arYskzbiaNzBR9MD@kunlun.suse.cz/
+Reviewed-by: Vincent Donnefort <vdonnefort@google.com>
+Signed-off-by: Amit Machhiwal <amachhiw@linux.ibm.com>
+Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
+[ sashal: adjusted context for an older __rb_allocate_pages() layout, where the si_mem_available() check compares against nr_pages with less indentation instead of nr_pages << subbuf_order. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- mm/memfd.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ kernel/trace/ring_buffer.c | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/mm/memfd.c b/mm/memfd.c
-index 5ca501e505ea7..5878744f2bd7f 100644
---- a/mm/memfd.c
-+++ b/mm/memfd.c
-@@ -31,6 +31,13 @@
- 
- static bool memfd_folio_has_extra_refs(struct folio *folio)
- {
-+	/*
-+	 * Use the precise pincount where available to avoid racy refcount
-+	 * comparisons.
-+	 */
-+	if (folio_has_pincount(folio) && folio_maybe_dma_pinned(folio))
-+		return true;
+diff --git a/kernel/trace/ring_buffer.c b/kernel/trace/ring_buffer.c
+index a203c19cebce2..1d2580f923cf9 100644
+--- a/kernel/trace/ring_buffer.c
++++ b/kernel/trace/ring_buffer.c
+@@ -2150,8 +2150,17 @@ static int __rb_allocate_pages(struct ring_buffer_per_cpu *cpu_buffer,
+ 	 * memory. It may not be accurate. But we don't care, we just want
+ 	 * to prevent doing any allocation when it is obvious that it is
+ 	 * not going to succeed.
++	 *
++	 * With CONFIG_DEFERRED_STRUCT_PAGE_INIT, si_mem_available()
++	 * will reflect the actual available memory only after
++	 * SYSTEM_FREEING_INITMEM.
+ 	 */
+-	i = si_mem_available();
++	if (IS_ENABLED(CONFIG_DEFERRED_STRUCT_PAGE_INIT) &&
++	    unlikely(system_state < SYSTEM_FREEING_INITMEM))
++		i = LONG_MAX;
++	else
++		i = si_mem_available();
 +
- 	return folio_ref_count(folio) != folio_expected_ref_count(folio);
- }
+ 	if (i < nr_pages)
+ 		return -ENOMEM;
  
 -- 
 2.53.0
