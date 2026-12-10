@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917337;
-	b=MdbAzN/9gi6J8qXHyHPYIu6rovwrlRstCMAitGjvKPScxNDv5TNjeTZQYq9JOlNVYNdk
-	 A2rcIvLvymB4Paslhf9zqsloREIHDp2TfHuVwLRBKPTmQtF8VKfBIL5QVJhSAzps0TURF
-	 1oUIBfkNc3qCbZZ1B1p5eDlV/p4kEskR6QXBFi6rixFrOBzouHCn8g6YekPhhsh4x3+ml
-	 FIk9F8IEQ8RkpeekI5w3SVqtHHc5y+SDuitEigu7dhm9gUjPtN12WoB5pbesCXTAeZkr8
-	 mAWckxTaw3DyG416d4mghgnuK/BQ0jKlT3SHWet9Hz5zF4MSgw9mfKCTkMzjZvGd7IA==
+	t=1796917340;
+	b=3MSIjnVQc+RPYl0UVgb577K52ZrngnafmE9iqZzHMyoBkaI8EaCFJzSom6acXHHNP+My
+	 qKN2Acl+oa+xZ04+SrEMqstJAPcxAckCTL8Ht8XAs5eZgQ3nx+l1N2BOyv6RgG+2CF+nh
+	 fQtZDVtsVMy28iWdQRGYaGLseurDE/hBrL8Q3EpeY5X8oL5P32LnOMIU2xgJeZjVvG60P
+	 Okq0YKDMM+rCEuMq4Y/XDr410r/XEtK/BvfbDXVrtzGKwS56GzepsKRQxrgMUjgiW9YKS
+	 jQucITKNi+u0dkMkTmb8vESmFOTtYEpsUV8ykSQqB/VKlVfD3j2NFWbLtQfmclSFDaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917337;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917340;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Xtm8kNbaJs9Q5+D8quE4EKdRjxLCWiR+BJVf6DIRzbg=;
-	b=akLxZQTZTLW0WL8TfQyld2PKCFqhJ2nzupV/1DHgNqy3q9p+MXhpCmu6VHoP/shI7oVp
-	 IGTN6xW6oZCrz99WnW3UR0v7mnIU7RFNRdmLDrP/peSukgG1RkXvlRIDYQ7CPwIat8g4n
-	 yLHpVJrLuWOLqQad7T08h5OOS4lgm6EaOH0ykkrmWegb6Z+JoRO0fPTwpb5Aq7HRFV3Ml
-	 97DVMDU5vvkU5UZ7LqxhL3UPMDcongJpJh8MFAF9M0jqsUMscMcMGA57DD/HyZeJyx7p0
-	 t7VMBPvoqsc9PSUYKZlwwHoE3JQpibI183lOnAYEOA6trwpE/PWfInow5R2jZIGNubw==
+	bh=E9Aac2ySA2PP/Nn4G+EdkaFrokr7fErHnoXHJFFdm1g=;
+	b=h6SexcKSKkHANxTQZDvW+fI3qzsn8S8LOzjmm9AH3T3OckZlYyRkNFRS2M6VL7aW9zlu
+	 zdWfGXWHpDnmaqZ1tJEsRc+FhlG87WFuxWeQ4tvoCBy79Atsf2muw8S/0fuYNMSpix9Hb
+	 GYOnXGZblsQ52GykZAXhTZ7jxwfwmiM5dAqxly3GR8fio2kF5RS6b9z1ylce3LI5XbS4k
+	 HI+ADfEoYoF9EtYdq2uARO/4MU7IZFDeOj0J8blBz7Q2XFy8bw3VM/J6RTKmV9BqrHAXS
+	 qs5uN2OEQRG0XtG8CBhxXTly2tBWoPonbckQIgfmc7jiRruE5kbOcg/bxtQQzi8SgsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ArbmZLeR;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZxUbwsKA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF114606A31A;
-	Thu, 10 Dec 2026 15:42:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A5AA606A31D;
+	Thu, 10 Dec 2026 15:42:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ArbmZLeR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09DD51F00A04;
-	Thu, 10 Dec 2026 15:42:16 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZxUbwsKA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD6041F0092B;
+	Thu, 10 Dec 2026 15:42:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917337;
-	bh=Xtm8kNbaJs9Q5+D8quE4EKdRjxLCWiR+BJVf6DIRzbg=;
+	s=korg; t=1796917340;
+	bh=E9Aac2ySA2PP/Nn4G+EdkaFrokr7fErHnoXHJFFdm1g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ArbmZLeRaeVSfhuczr7kOajJP6S0NDJhcWdcHY1Y3QuwcKDjArq7eP5T9VpiiyBiV
-	 bzNOb/O7LttUpvHRKT61HoxlBCWGVIM4D2j5jtiQtnMWkrzJQ8f+p10kNb2PW3kNkr
-	 oQegZQITsx1/rvUo446BesFvQKVDoaKQVHSW4UOU=
+	b=ZxUbwsKAV/8ZhDhswNqbN5cimb+vcOcL1bP+uGQGq3hS+zLJwQmqPqQiqPOMM15fh
+	 fvqc8hU1z1nr4Rso3faVvY7GoROL446tjvlIOQzY+ohugCMn4r3nyTiq+/WOeDXAWN
+	 1lCvXZQpslyHhkkEE4xf4+QrjEMDcoEOUwq2FuOg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Andrew Stellman <astellman@stellman-greene.com>,
-	Christoph Hellwig <hch@lst.de>,
-	Keith Busch <kbusch@kernel.org>,
+	Chris Mason <mason@kernel.org>,
+	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 195/443] nvme-hwmon: clamp threshold input before Kelvin conversion
-Date: Thu, 10 Dec 2026 14:36:38 +0100
-Message-ID: <20261210134025.307023229@linuxfoundation.org>
+Subject: [PATCH 6.1 196/443] bpf: Reject raw tracepoint links on coming modules
+Date: Thu, 10 Dec 2026 14:36:39 +0100
+Message-ID: <20261210134025.335114069@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -69,39 +68,62 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Andrew Stellman <astellman@stellman-greene.com>
+From: Chris Mason <mason@kernel.org>
 
-[ Upstream commit d647c9807cc0b0d3ae6fc4258ee473bb326603a7 ]
+[ Upstream commit fd535e97a1f3718bb744a6da9ba83ec80c6beb54 ]
 
-nvme_set_temp_thresh() calls millicelsius_to_kelvin() before clamping
-the value. From reading the code, an input close to LONG_MAX
-overflows in that conversion, so the clamp then programs 0 K instead
-of the maximum.
+bpf_raw_tp_link_release() hits a use-after-free on link->btp if the
+tracepoint's module fails to load after the link was created.
 
-Clamp the millidegree input before converting it.
+link->btp points into the module's data, and the link holds a module
+reference to keep it valid. But a failed load frees the module without
+checking refcnt, and try_module_get() in bpf_get_raw_tracepoint_module()
+succeeds for a module in MODULE_STATE_COMING:
 
-Fixes: 52deba0f02a9 ("nvme: hwmon: provide temperature min and max values for each sensor")
-Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Keith Busch <kbusch@kernel.org>
+    module load                       raw tracepoint link
+    ===========                       ===================
+    prepare_coming_module()
+      bpf_event_notify()
+        list_add()
+                                      bpf_raw_tp_link_attach()
+                                        bpf_get_raw_tracepoint()
+                                          try_module_get()
+                                        link->btp = btp
+    do_init_module()
+      mod->init() fails
+      free_module()
+                                      bpf_raw_tp_link_release()
+                                        bpf_probe_unregister()
+                                          btp->tp
+                                            /* use after free */
+
+The fix used here is to pin a module only once it is live, as
+btf_try_get_module() does.
+
+Fixes: a38d1107f937 ("bpf: support raw tracepoints in modules")
+Signed-off-by: Chris Mason <mason@kernel.org>
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://patch.msgid.link/20261203202617.31741-2-mason@kernel.org
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/nvme/host/hwmon.c | 2 ++
- 1 file changed, 2 insertions(+)
+ kernel/trace/bpf_trace.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/nvme/host/hwmon.c b/drivers/nvme/host/hwmon.c
-index 316f3e4ca7cc6..cbaaa61c9164f 100644
---- a/drivers/nvme/host/hwmon.c
-+++ b/drivers/nvme/host/hwmon.c
-@@ -43,6 +43,8 @@ static int nvme_set_temp_thresh(struct nvme_ctrl *ctrl, int sensor, bool under,
- 	unsigned int threshold = sensor << NVME_TEMP_THRESH_SELECT_SHIFT;
- 	int ret;
- 
-+	temp = clamp_val(temp, ABSOLUTE_ZERO_MILLICELSIUS,
-+			 kelvin_to_millicelsius(NVME_TEMP_THRESH_MASK));
- 	temp = millicelsius_to_kelvin(temp);
- 	threshold |= clamp_val(temp, 0, NVME_TEMP_THRESH_MASK);
- 
+diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
+index 2e0769b7f2fb2..52c39297e953d 100644
+--- a/kernel/trace/bpf_trace.c
++++ b/kernel/trace/bpf_trace.c
+@@ -59,7 +59,9 @@ static struct bpf_raw_event_map *bpf_get_raw_tracepoint_module(const char *name)
+ 		for (i = 0; i < btm->module->num_bpf_raw_events; ++i) {
+ 			btp = &btm->module->bpf_raw_events[i];
+ 			if (!strcmp(btp->tp->name, name)) {
+-				if (try_module_get(btm->module))
++				/* A failed load frees the module despite references */
++				if (btm->module->state == MODULE_STATE_LIVE &&
++				    try_module_get(btm->module))
+ 					ret = btp;
+ 				goto out;
+ 			}
 -- 
 2.53.0
 
