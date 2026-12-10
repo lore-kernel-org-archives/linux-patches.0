@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911969;
-	b=FmaPy0Gq1Dgmhv1anfl3Px0Ba1wYUXXqeWDouGvdvHa0LJI76Hlt1Ze9/CFdcHI5fK3A
-	 uvbbRI9Kjo01WqGeOPZSBYqzefzR3IYeuHvV+afl9vO7WYfHmurbcghzfuntCZblDF5Gy
-	 qIN+nmYltA2xq0AIMcakUQwiXTEdzEdGBEJEDTY2yc4c7ONMg2ELhIFZgt2cq6VgBNpcm
-	 zT63T1xUr13MIGJ5VYmW89+FMVQgzRdwtS0f7h4JNHX5d8+ndNofJZVHNU8RRkyFrswQs
-	 gXbcFuZiX7j8OvI/HBGFbs3n7QQVuN+pxXLRPAsI9cNl+TH1FLsDWVqhSPwL4BTFzrg==
+	t=1796911972;
+	b=O9EeoBkrPy3wWxnxvIg2SiK3p16NVnvFuL79L6qdn9eyxiI3UPISaM5+jnFPX8rwysi1
+	 0l3So4UvPFVajeIdLThHNC6jYcvTwvFnIqJOJPb2p1ctlxJa9zL9wuvGgwoMcF3icKh9R
+	 LnvWt/h1vrgaljiRJpJtnRMfYJjP4Jdr/m6FyKwwyV58fz0MPZ5uiqmukwPvbduGJhshd
+	 0mQJgjO/ISG28EGVZsV5gsmPv6uhhXdKAXsjGGTaGISqyiitFKuEjmb7tud2C9i4KLyl8
+	 wCCN8fu546hqH9nqYV/TDSFponxM79TzBbtUl2rvRE03G7SqW2aEALuFSvTRxHaTwUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911969;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911972;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=8gQvOFmKZWgbKq97CsVU7xZ4pTP1rCwhFsIXi6tZYLo=;
-	b=QLCFkrrS+BI2M25kVn3StcGAHeH6iH7RtDHdGHkHl4w/92vWvnkctow6wpp1lTmcygD8
-	 k0BppSXaHeryEkJ8gQDt+RJilbD3zHPjtUyXaSpdgflUa2IqD+BhCUSqvP9hGB22/rgl0
-	 gNZ/qIoNvgEKc8bjFhcvp2d8D/cIDnnXX+r/2TYF07Yz52djxnG9QMUSvuMq9eILt0I+G
-	 gBFjfXP3VFfxaZW3dOUY2ULt5L9vdWzJDRwZ9EhWGyK3MR3tV7CufoFazip1TzPQYOW2h
-	 masbubWQVstNQQs1b2+seqDhM3OQMqf9KqPcVKvxL07DX+FXUWNEmrM2jrbe/AzH+fQ==
+	bh=/EhTq0zONUideU1ZGlJgeKtb/EK/zeZh3/26xxBiosw=;
+	b=WmyZMFy1OoZZTo0+pLtRVrYBTx3dgZTPZ2ovBHgS8u6mPRbvN2hKnzoWlxGd8glWzkWC
+	 0YJFSj8SBvXc65cO97zzFtufL04ycsO2RA7lpzAlao8AomdQaSqOAnfbT4svAOuAGVvxh
+	 2De1pm6LtlOzri1Cd7Xb7ZZ3RHClI+2zAy7fFj7bFFbU0b+uvtO5znFNxDL4U0Q4bRLS2
+	 dPupjp1vhpViYz7lfYt3Wvb3BO9KU751Lh8aR6HZSAAs1qxGKvYpCaxIN/1MYL7SVBZF0
+	 Aw+0fSCPvFRm/ZZresP9XaechwBxw3FTmypiSy1ZypJuF68FYmJjxpuYxdsnsmOx/XQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kgtdX0JR;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hvf49hPk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD063606A684;
-	Thu, 10 Dec 2026 14:12:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EC05606A33E;
+	Thu, 10 Dec 2026 14:12:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kgtdX0JR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B7291F00936;
-	Thu, 10 Dec 2026 14:12:49 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hvf49hPk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F37C61F00936;
+	Thu, 10 Dec 2026 14:12:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911969;
-	bh=8gQvOFmKZWgbKq97CsVU7xZ4pTP1rCwhFsIXi6tZYLo=;
+	s=korg; t=1796911972;
+	bh=/EhTq0zONUideU1ZGlJgeKtb/EK/zeZh3/26xxBiosw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kgtdX0JRIM1ieCilSabCGxPMvgsNcOKm90brn7Sq8rc72W7sjxE2QzgBXypJKZrLC
-	 0o5aL6cjMttp1YpsiyFiNReZKPI+5QVUo1Snt9Us8B35x9FZy8w+Rv87GgQg7pkxp3
-	 5A1JJmXfLSVvYrJ94BMbKmOSNHmlEqthxMscls9E=
+	b=hvf49hPk7e5ZxGZhjIVgtINjIQKI22vrYKLl2XGT6YrWjbInDymk5CArRwnO3knXP
+	 gOiTdUu3AoBMWU2YynzhiBqd7ttYQysIO92PCAOcm2okdn+jhCu+TxvWLJYVW9EPSq
+	 6C51kdsCqvlkuUpk3C6ndnlHKHYKhiLSa7DkWjC8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Yasuaki Torimaru <yasuakitorimaru@gmail.com>,
-	Steffen Klassert <steffen.klassert@secunet.com>,
+	kevinshq <kevinshq@163.com>,
+	Shuai Liu <847807867@qq.com>,
+	Miquel Raynal <miquel.raynal@bootlin.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 141/588] xfrm: account XFRMA_MARK in xfrm_sa_len()
-Date: Thu, 10 Dec 2026 14:33:33 +0100
-Message-ID: <20261210134035.711682139@linuxfoundation.org>
+Subject: [PATCH 6.18 150/588] mtd: rawnand: samsung: fix pages_per_eraseblock calculation
+Date: Thu, 10 Dec 2026 14:33:42 +0100
+Message-ID: <20261210134035.956150876@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -68,62 +69,57 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yasuaki Torimaru <yasuakitorimaru@gmail.com>
+From: Shuai Liu <847807867@qq.com>
 
-[ Upstream commit c5236b0f752149e2a537f4a1ca81e8f2043399f9 ]
+[ Upstream commit 50ac56fbcb843c706265b2bd82db5842e304e190 ]
 
-xfrm_notify_sa() sizes its netlink message with xfrm_sa_len(), while
-copy_to_user_state_extra() appends XFRMA_MARK whenever the state carries
-a mark.  xfrm_sa_len() does not count that attribute.  Only the
-XFRM_MSG_DELSA path adds it to the length separately, so for a marked
-state the XFRM_MSG_NEWSA and XFRM_MSG_UPDSA messages are sized short by
-nla_total_size(sizeof(struct xfrm_mark)), 12 bytes.  The other length
-calculations in this file already account for the mark; xfrm_sa_len() is
-the only one that does not.
+In samsung_nand_decode_id(), the division by memorg->pagesize binds
+tighter than the left shift due to C operator precedence, so the
+expression is evaluated as:
 
-Instrumenting xfrm_notify_sa() on an x86-64 KASAN build under qemu to
-print the accounted length while adding a marked state confirms the gap:
-accounting the mark raises the computed length by exactly 12 bytes
-(348 -> 360), matching nla_total_size(sizeof(struct xfrm_mark)).
+    (128 * 1024) << (shift / pagesize)
 
-Whether the shortfall is reached depends on the skb allocation, which is
-rounded up: xfrm_notify_sa() fails with -EMSGSIZE only when that slack is
-exhausted.  km_state_notify() discards the return value, so such a
-failure would be silent.  This was not reproduced.
+The shift amount is at most 7 while pagesize is at least 2048, so the
+integer division always yields 0 and pages_per_eraseblock ends up
+being 131072 regardless of the actual chip geometry.
 
-Count the mark in xfrm_sa_len() for every event and drop the now
-redundant addition in the DELSA path.  The message content is unchanged;
-only the computed length changes.
+nanddev_init() later computes mtd->erasesize as
+pagesize * pages_per_eraseblock, overwriting the correct value set in
+this function with an astronomic value (e.g. 0x20000000, 512 MiB, for
+a chip with 4096-byte pages).  MTD then rejects partitions not
+starting on such an eraseblock boundary and forces them read-only,
+breaking the rootfs on affected boards.
 
-Fixes: 6f26b61e177e ("xfrm: Allow user space config of SAD mark")
-Signed-off-by: Yasuaki Torimaru <yasuakitorimaru@gmail.com>
-Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
+Add parentheses around the shift expression so that the eraseblock
+size is computed before being divided by the page size.
+
+Reported-by: kevinshq <kevinshq@163.com>
+Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222140
+Fixes: 629a442cad5f ("mtd: rawnand: Fill memorg during detection")
+Signed-off-by: Shuai Liu <847807867@qq.com>
+Signed-off-by: Miquel Raynal <miquel.raynal@bootlin.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/xfrm/xfrm_user.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/mtd/nand/raw/nand_samsung.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/net/xfrm/xfrm_user.c b/net/xfrm/xfrm_user.c
-index 5926f2aa196a6..2646ac6e7a1db 100644
---- a/net/xfrm/xfrm_user.c
-+++ b/net/xfrm/xfrm_user.c
-@@ -3661,6 +3661,8 @@ static inline unsigned int xfrm_sa_len(struct xfrm_state *x)
- 		l += nla_total_size(sizeof(*x->encap));
- 	if (x->tfcpad)
- 		l += nla_total_size(sizeof(x->tfcpad));
-+	if (x->mark.v | x->mark.m)
-+		l += nla_total_size(sizeof(struct xfrm_mark));
- 	if (x->replay_esn)
- 		l += nla_total_size(xfrm_replay_state_esn_len(x->replay_esn));
- 	else
-@@ -3716,7 +3718,6 @@ static int xfrm_notify_sa(struct xfrm_state *x, const struct km_event *c)
- 	if (c->event == XFRM_MSG_DELSA) {
- 		len += nla_total_size(headlen);
- 		headlen = sizeof(*id);
--		len += nla_total_size(sizeof(struct xfrm_mark));
- 	}
- 	len += NLMSG_ALIGN(headlen);
+diff --git a/drivers/mtd/nand/raw/nand_samsung.c b/drivers/mtd/nand/raw/nand_samsung.c
+index 0be6b75638058..765c0a7d8b573 100644
+--- a/drivers/mtd/nand/raw/nand_samsung.c
++++ b/drivers/mtd/nand/raw/nand_samsung.c
+@@ -63,9 +63,9 @@ static void samsung_nand_decode_id(struct nand_chip *chip)
  
+ 		/* Get blocksize */
+ 		extid >>= 2;
+-		memorg->pages_per_eraseblock = (128 * 1024) <<
+-					       (((extid >> 1) & 0x04) |
+-						(extid & 0x03)) /
++		memorg->pages_per_eraseblock = ((128 * 1024) <<
++						(((extid >> 1) & 0x04) |
++						 (extid & 0x03))) /
+ 					       memorg->pagesize;
+ 		mtd->erasesize = (128 * 1024) <<
+ 				 (((extid >> 1) & 0x04) | (extid & 0x03));
 -- 
 2.53.0
 
