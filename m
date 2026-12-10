@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917201;
-	b=tquhMog2wGkkffxOn0o9oTp34i9bnB16/0gnlZV9/+SurHRLGTo7ozeenid2fPZ8zDGg
-	 C/YT/sLNGzPqMV3wjhq6bSsFAeuUzvQKNyV3CmfnDrWzdBmKEuE94gwJ4xWfyB/pw4GtB
-	 fl5JRj5YWnfPftluzef8gwgxibwcJLgP5uYpx1AhjaR9Jh2PJxMGvgX4+b55M3RA1pfBS
-	 mRMryxjeHVEzERnbrt38Dnjq4pOR+qhgxl2q0Kqt00fzMeEkhNj9pw3FaiY6KWkpfsh8n
-	 nKNoC/gvJeCV4A+bLXvVfFHw2PnQV3Z/6lEnEtnj9e29bcRVCfCShJpYH7fZfdmbjFg==
+	t=1796917204;
+	b=ryPQmhg2MTzybY5qv/q9ZvWzM6RotKJFqspGJE876fYRzdeDR5zlc5ZvaPMtTVA9HZgh
+	 dkAXD3NQDQeYWbV2u9AvKduTaYuOVqiOeuWDPtw5ZW2sS/sJaAMqWHRcMn0KR/VSthqIz
+	 VB2ELWxHNK/RYin5AfGp6rTces+tUBcxjLVDIKe8gVWSTXmUGC4RMuxULnTOeJN4gVnk/
+	 9QFOWfA1GZ+bQXjpQf/PH4NjkGo8YTnJDaHgi3WlCXtigytp52b6EQ1/PsuOf72Ux/jvG
+	 qgFOXSJFPkXE83BSM0oPCH5C3nqLxfiWYwEb8rPxwqxZsd7hD4Q3Jv8CkSP7yeYYPZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917201;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917204;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=VBSwX7Dgzvr0iF8IeNt/xSEOrU4SrxmUM2HI8/kPf0o=;
-	b=L9KfzK+gWhW5eAYD79kmL/Zbtu6/KGJ8oG4aEiJNWMCg+Rwpt9kFD7LwN/xTZgWP5v0N
-	 V8kR4muQ/3QAv1m1V2qVNLE0pXWARaz9TGWz1TSJbmGIHlm2kBomygjn9pyFHrMBUSxeW
-	 3S9DdS9F6tOMgszCj5IjjgxRmTTIArPgreU0CFPCYBLKrMYRKTGI2DT3UGiEKFAGb3F+L
-	 75EvONBqvp6BcsiZ46JWqTgBCybWzRYXHXeixzij166n3sAwAwxQaYe38SuTCQgmT0uXr
-	 E2hVovk18HqISD5q2tKA/LP37rmZHPv5R5cZsu959wlnuDZoUaYZO9CPduqJMKPvQlg==
+	bh=IPKiy6TIZ2YQjuxMN1zU8JpC7rXlt06p14FpNqdYgV8=;
+	b=VFsRT6PscnPzmQ9iVo7wLcDhAmFZuvYITn9kDrSuSZgB0UBIi9yv+wfusAjJGUukddE9
+	 12v4wx+0WqybKU8bZQydzjiVsu1ZMJDCUqvtm+sx42wG+QdKWa/Xe+ur6SRq5mVcA7umS
+	 o41Fkvkdjv3ioaiYrPWjT5qwSIkp/XGCPVoJ8SMyb0s0LNf8RCmrqD/IJ4rCuaqPdeIet
+	 CMKv32s0b3bPFbqXv9t0QT19crZNZk2gx5h3zz7lCnCFKNoWgOwZVKIYyAFCy3JJZEVMD
+	 qaY/irhwe3pbyHl8PywMS9N2nb01xa2891J8loTEXarhXVn6BcpeOw8yHIS317RMXMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WxNBlokH;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=r8bR7RDE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EEDA606A329;
-	Thu, 10 Dec 2026 15:40:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D3C3606A335;
+	Thu, 10 Dec 2026 15:40:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WxNBlokH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CBC491F0092B;
-	Thu, 10 Dec 2026 15:40:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=r8bR7RDE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6EC5E1F0092B;
+	Thu, 10 Dec 2026 15:40:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917201;
-	bh=VBSwX7Dgzvr0iF8IeNt/xSEOrU4SrxmUM2HI8/kPf0o=;
+	s=korg; t=1796917204;
+	bh=IPKiy6TIZ2YQjuxMN1zU8JpC7rXlt06p14FpNqdYgV8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WxNBlokHdKmw5Z3bRbTxl4mRhTZH6flgv9g5J7i7IFjXNMKZlnzLMG8ilNh2/dxOE
-	 Ks5kw6Df6WaGRZdbqSxZmB4wHZL/y/WFQZly4xKUAWjh/cuBtLimHlJLo+FyBnbz0v
-	 ht5fSdQl+B1ovKX8x/BysnFcxwNfWNOmqH14cBOM=
+	b=r8bR7RDEPFxpJ7PyVtAEaowCyJ0P0dXi4YXKqU/im6APTzp4rrGKzfW/7zUZ0bU6o
+	 oBxtAnHQQ8ThcdyIF7466yJroIx0mh1DM6KUuwNzgKGSu+SKEQkWQ20T846BPHeDwW
+	 /6DiQhtnlQdWlhPeQo6S++YZOd8uco8ydy4dQFgU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	stable <stable@kernel.org>,
-	"William A. Kennington III" <william@wkennington.com>,
-	Oliver Neukum <oneukum@suse.com>
-Subject: [PATCH 6.1 107/443] USB: cdc-acm: refuse writes after disconnect
-Date: Thu, 10 Dec 2026 14:35:10 +0100
-Message-ID: <20261210134022.873601764@linuxfoundation.org>
+	Valentina Manea <valentina.manea.m@gmail.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Hongren Zheng <i@zenithal.me>,
+	Josef Bacik <josef@toxicpanda.com>
+Subject: [PATCH 6.1 108/443] usbip: vudc: free the unlink item if the send fails
+Date: Thu, 10 Dec 2026 14:35:11 +0100
+Message-ID: <20261210134022.898842437@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -68,107 +70,49 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: William A. Kennington III <william@wkennington.com>
+From: Josef Bacik <josef@toxicpanda.com>
 
-commit b92566b2648c5661a571f693336dba7a32d5dc3b upstream.
+commit 12b2057f6e6f5d7887cb9c3b3d2466514fee0f61 upstream.
 
-Commit 7fb57a019f94 ("USB: cdc-acm: Fix potential deadlock (lockdep
-warning)") stopped clearing acm->dev in acm_disconnect() and replaced
-ACM_READY() with acm->disconnected, but left the write path checking
-!acm->dev and dropped the disconnect check from acm_tty_write_room().
-Because acm_disconnect() frees the write buffers with
-usb_free_coherent() and acm_probe() only pins acm->control, a late
-acm_tty_write() call dereferences freed memory.
+v_send_ret() takes an item off udc->tx_queue, hands what it carries to
+v_send_ret_submit() or v_send_ret_unlink(), and frees only the item
+itself. v_send_ret_submit() releases its urbp on all paths behind the
+first check; v_send_ret_unlink() frees the struct v_unlink only after a
+complete send. When the connection breaks while a RET_UNLINK is being
+sent, the v_unlink is leaked.
 
-This can happen when a CDC-ACM device disconnects while a file
-descriptor remains open with a line discipline such as mctp-serial
-attached. Hangup closes the line discipline, but a subsequent reopen of
-the hung-up TTY calls tty_reopen() -> tty_ldisc_reinit() from the saved
-c_line before acm_tty_open() fails with -ENODEV. Because the original
-descriptor keeps tty->count non-zero, the reinitialized mctp-serial
-instance stays attached and faults in memcpy() inside acm_tty_write() on
-the freed wb->buf when transmitting.
+The reply has been built from it before the send: free it right after
+kernel_sendmsg().
 
-Pin acm->data alongside acm->control until acm_port_destruct() so the
-unlocked dev_vdbg() in acm_tty_write() stays valid across disconnect,
-check acm->disconnected at the start of the write_lock critical section,
-report zero room in acm_tty_write_room() once disconnected, and set
-acm->disconnected under write_lock in acm_disconnect() so any concurrent
-writer finishes before the URBs are poisoned and the buffers are freed.
-
-Fixes: 7fb57a019f94 ("USB: cdc-acm: Fix potential deadlock (lockdep warning)")
+Fixes: d62ba981a9de ("usbip: vudc: Add vudc_tx")
 Cc: stable <stable@kernel.org>
-Signed-off-by: William A. Kennington III <william@wkennington.com>
-Acked-by: Oliver Neukum <oneukum@suse.com>
-Link: https://patch.msgid.link/20261120070353.956978-1-william@wkennington.com
+Cc: Valentina Manea <valentina.manea.m@gmail.com>
+Cc: Shuah Khan <shuah@kernel.org>
+Cc: Hongren Zheng <i@zenithal.me>
+Signed-off-by: Josef Bacik <josef@toxicpanda.com>
+Link: https://patch.msgid.link/20261027-llm-usb-v1-3-b9751ddb9c7c@linuxfoundation.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/class/cdc-acm.c |   18 ++++++++++++------
- 1 file changed, 12 insertions(+), 6 deletions(-)
+ drivers/usb/usbip/vudc_tx.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/drivers/usb/class/cdc-acm.c
-+++ b/drivers/usb/class/cdc-acm.c
-@@ -745,6 +745,7 @@ static void acm_port_destruct(struct tty
- 	if (acm->minor != ACM_MINOR_INVALID)
- 		acm_release_minor(acm);
- 	usb_put_intf(acm->control);
-+	usb_put_intf(acm->data);
- 	kfree(acm->country_codes);
- 	kfree(acm);
- }
-@@ -830,6 +831,11 @@ static int acm_tty_write(struct tty_stru
- 	dev_vdbg(&acm->data->dev, "%d bytes from tty layer\n", count);
+--- a/drivers/usb/usbip/vudc_tx.c
++++ b/drivers/usb/usbip/vudc_tx.c
+@@ -59,13 +59,13 @@ static int v_send_ret_unlink(struct vudc
  
- 	spin_lock_irqsave(&acm->write_lock, flags);
-+	if (acm->disconnected) {
-+		spin_unlock_irqrestore(&acm->write_lock, flags);
-+		return -ENODEV;
-+	}
-+
- 	wbn = acm_wb_alloc(acm);
- 	if (wbn < 0) {
- 		spin_unlock_irqrestore(&acm->write_lock, flags);
-@@ -837,12 +843,6 @@ static int acm_tty_write(struct tty_stru
+ 	ret = kernel_sendmsg(udc->ud.tcp_socket, &msg, iov,
+ 			     1, txsize);
++	kfree(unlink);
+ 	if (ret != txsize) {
+ 		usbip_event_add(&udc->ud, VUDC_EVENT_ERROR_TCP);
+ 		if (ret >= 0)
+ 			return -EPIPE;
+ 		return ret;
  	}
- 	wb = &acm->wb[wbn];
+-	kfree(unlink);
  
--	if (!acm->dev) {
--		wb->use = false;
--		spin_unlock_irqrestore(&acm->write_lock, flags);
--		return -ENODEV;
--	}
--
- 	count = (count > acm->writesize) ? acm->writesize : count;
- 	dev_vdbg(&acm->data->dev, "writing %d bytes\n", count);
- 	memcpy(wb->buf, buf, count);
-@@ -872,6 +872,9 @@ static int acm_tty_write(struct tty_stru
- static unsigned int acm_tty_write_room(struct tty_struct *tty)
- {
- 	struct acm *acm = tty->driver_data;
-+
-+	if (acm->disconnected)
-+		return 0;
- 	/*
- 	 * Do not let the line discipline to know that we have a reserve,
- 	 * or it might get too enthusiastic.
-@@ -1369,6 +1372,7 @@ made_compressed_probe:
- 	acm->data = data_interface;
- 
- 	usb_get_intf(acm->control); /* undone in destruct() */
-+	usb_get_intf(acm->data);
- 
- 	minor = acm_alloc_minor(acm);
- 	if (minor < 0) {
-@@ -1596,7 +1600,9 @@ static void acm_disconnect(struct usb_in
- 	if (!acm)
- 		return;
- 
-+	spin_lock_irq(&acm->write_lock);
- 	acm->disconnected = true;
-+	spin_unlock_irq(&acm->write_lock);
- 	/*
- 	 * there is a circular dependency. acm_softint() can resubmit
- 	 * the URBs in error handling so we need to block any
+ 	return txsize;
+ }
 
 
