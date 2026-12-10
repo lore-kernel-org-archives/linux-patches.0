@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914335;
-	b=peR9Q+Bt4H/sl8Y9n+avHKjVaU04UvHcnvL5FsGkF5x/wNDKiZgItI6BAXhCjpIPgVrX
-	 PHcKGI4IB8FEYPtdVbJ9F3d8WAM3iNDR0EsYzeEfKu/XjFOSGsI53lIQRpvUdnclyejqc
-	 7XTTc13vNL64sJ8eAnUL7HUJFB5QYKncZmzhK/ehzSLUWxOzINsha+WnBfgLitBFVec6z
-	 0TSdQq2xXTrJ/obZQ7z7Y6DrY72t0rK0u7qicd2Lrcg7cRmNDP/2Rf9gWblQJcZmIey8N
-	 /vJl3PcDVfrKV9DnSU/ejAtu74IjFZy6BeQVA2pjBRjH4Hz7dSM5ZRB/wJXlCNBXqUg==
+	t=1796914337;
+	b=qflF8yxUunhwwXGxHPi3VUnWJL/LTN3sGDcFhpG/01545wHFw1cKaWEXoDQwlLsNHO/k
+	 8wBtNqCVD/oAZ7bqiDMwZdPra+m43BfbAcmV9PMMw8udl491WtJHKNp2FdYancZUX+c7z
+	 wcQNFGbuzAdxQFt8zmnUKIIkpgKLgEHPMaUzm6+42JRgXKiV/82543DSm85AwWimGINj6
+	 h9KLFhd+1p+4E7BBJEu8VXIK3eSmV3ry40aDkr6N2Lt96D+pmNJoSRrncBdcz2yNaQLjK
+	 JGes/cPx1ZUZCPHdISKglwqW8dTAf4YyWpv6AM78pwkRUN7Q+2wNM/H79IWIkC5W2jg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914335;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914337;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=aR+4j4gfiYWhSiimq9YAHJk/RrBQk55C4+IzT8qNhaE=;
-	b=kgqPrna1bcRDlEppp8gUDN8CXDzcsyQRyFz+p+6Hm1D7VBQJ8iCHD33taGvOcHwKSPlP
-	 iajo5BvhjMN1rwrZrl/ZG/Hghv/Tpth3G6c08NBLaK38FlKwG66lMAJYNpvdeU9BbUATp
-	 z63OTceWONRVnY0yMWzGai+0QLCM60rZDWEeEmuJcdcZqyklTbAWLagYPrVWRl4KxdRtw
-	 xSBfr6ntAuJGZVRFpcYbK4LuNfvumukbhjRpylCKh8pWWvz/KigzzPoR/9c/ym/MXYa3F
-	 oOOLA4H5v+78O141ldy2AMy1fxh8kwDcZXvpfoO/5hAxdon73q+5m6GOxJUd/lCbtRw==
+	bh=Xj0x53I6BBLmhcIAsmi23vMXkxkqwJoPeuTnDjKqS5A=;
+	b=Nh4um+tO/b2vBwHY5jxWFrJ51YL0NIWUagDexuDF3vhOgb74gmdvcaa/kjPoZ0OlFS58
+	 pTLLi6B9EZ9axTcF/FlZPYY8e6kk2Zd5/lY0c5tJLCoJy/X6lpO8gTUwHfdAueMcM3WMe
+	 jc7IjI5pEE5xFQArH9Q5ZpwjrkA/54HGwYUmFPt+eyJQq1GiUhuQ5zVK/GB+X9KbdmYlh
+	 RpqnMJYQRTv+Y667f7gcpsX1eMr8ubrCQ7pVHC8YKzhG0Gf82MUuYfpsltE2aLAnMgrli
+	 ow/A8cz6Og1y7cUdEcihnDF3uvGm4xIkqxhPOcd3/Sffr0Q4GyA9MRLGsnoQozl4BBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=i3UUlhLT;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lUhxWR8h;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F33CE606A31A;
-	Thu, 10 Dec 2026 14:52:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72405606A31A;
+	Thu, 10 Dec 2026 14:52:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=i3UUlhLT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F26A21F0092B;
-	Thu, 10 Dec 2026 14:52:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lUhxWR8h
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C50E61F00936;
+	Thu, 10 Dec 2026 14:52:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914334;
-	bh=aR+4j4gfiYWhSiimq9YAHJk/RrBQk55C4+IzT8qNhaE=;
+	s=korg; t=1796914337;
+	bh=Xj0x53I6BBLmhcIAsmi23vMXkxkqwJoPeuTnDjKqS5A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=i3UUlhLTBVGTlSJ2pPK9NRlBQBAfUnQpsE+bFKKsnJiH07RHqoHwWofZ7pRbIcORx
-	 hPWf/SAVzS5HBCYOgn1fvlu5KzXTD8+mL73xhqywxv+kmPl47fgBfjNnaJVuqUa1tg
-	 72udvpssfq9/a9XlwrXtkbA5OdavU8KgoeM35QWs=
+	b=lUhxWR8hsEUdWzGpWxi/LeR5uZlXWoFKuTdqXdXBjjHJmi8bjvKk+eJJwmTD1KX6K
+	 fVckggmqR+ghIuez77gm21pV/cYWXoLXEztNBCk7BmAY2pHQiHCmns/ATvZZh6IfM2
+	 lZ9LGi0VaguTZ6uGeRftIdctHsZRdXia8ukpf0LQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	FUJITA Tomonori <fujita.tomonori@gmail.com>,
-	Andrew Lunn <andrew@lunn.ch>,
+	Ryan Prinz <rc4d5a@protonmail.com>,
+	Alexander Aring <aahringo@redhat.com>,
 	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 232/592] net: tn40xx: terminate the PHY software node property array
-Date: Thu, 10 Dec 2026 14:35:03 +0100
-Message-ID: <20261210134038.360272133@linuxfoundation.org>
+Subject: [PATCH 6.12 233/592] ieee802154: 6lowpan: validate fragment offset against datagram size
+Date: Thu, 10 Dec 2026 14:35:04 +0100
+Message-ID: <20261210134038.384254891@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -69,93 +69,52 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: FUJITA Tomonori <fujita.tomonori@gmail.com>
+From: Ryan Prinz <rc4d5a@protonmail.com>
 
-[ Upstream commit 274e154322b0c09a986a20f5932151be15c90702 ]
+[ Upstream commit 9e16b3557ceded4a21ceee30ab8d39cefed3ee6b ]
 
-The PHY software node uses phy_props[] as its property array. The array
-has three entries and no empty entry at the end. Property lookups walk
-the array until they find an entry with a NULL name, so they read past
-the end of phy_props[].
+A 6LoWPAN fragment carries the datagram's total size (d_size) and its
+own offset within it. lowpan_frag_queue() never checks that the
+offset, or offset plus length, fits inside d_size, and never rejects
+an empty fragment.
 
-This happens on every probe of a TN9510 card. When the AQR105 PHY is
-registered, mdio_device_register_reset() looks up "reset-gpios" and
-"reset-assert-us", and the PHY node has neither of them.
+A datagram is considered complete once enough bytes have been counted
+(fq->q.meat) toward d_size, regardless of whether those bytes actually
+form a contiguous range. So an out-of-range or empty fragment's length
+still counts toward completion, even though it doesn't belong anywhere
+in the datagram.
 
-On 32-bit kernels, the walk reads napi.weight in struct tn40_priv as a
-name pointer. napi.weight is 64 at this point, so strcmp()
-dereferences address 0x40 and the kernel crashes.
+IPv6's ip6_frag_queue() already bounds each fragment's end against
+IPV6_MAXPLEN and rejects zero-length fragments; 6LoWPAN had no
+equivalent checks.
 
-On 64-bit kernels, there is no crash only because of the struct
-layout: the NULL entry at the end of group[] happens to be at the
-offset of a name field, so the walk stops there.
+Fixed by rejecting any fragment that is empty, or whose offset (or
+offset + length) exceeds d_size.
 
-All the properties are constant. Define them in a static const array
-with an empty entry at the end, which is the usual way to define
-software node properties.
-
-Found by code inspection. The 32-bit crash was reproduced in QEMU with
-a test module that sets up the software nodes in struct tn40_priv in
-the same way as the driver. The fix was tested on a TN9510 card on
-x86_64.
-
-Fixes: 25b6a6d29d40 ("net: tn40xx: create swnode for mdio and aqr105 phy and add to mdiobus")
-Signed-off-by: FUJITA Tomonori <fujita.tomonori@gmail.com>
-Reviewed-by: Andrew Lunn <andrew@lunn.ch>
-Link: https://patch.msgid.link/20261124072646.3438910-1-tomo@flapping.org
+Fixes: 7240cdec60b1 ("6lowpan: handling 6lowpan fragmentation via inet_frag api")
+Signed-off-by: Ryan Prinz <rc4d5a@protonmail.com>
+Acked-by: Alexander Aring <aahringo@redhat.com>
+Link: https://patch.msgid.link/20261124074531.1701179-1-rc4d5a@protonmail.com
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/tehuti/tn40.h      |  1 -
- drivers/net/ethernet/tehuti/tn40_mdio.c | 14 ++++++++------
- 2 files changed, 8 insertions(+), 7 deletions(-)
+ net/ieee802154/6lowpan/reassembly.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/net/ethernet/tehuti/tn40.h b/drivers/net/ethernet/tehuti/tn40.h
-index 25da8686d4691..73c81cb3e23e8 100644
---- a/drivers/net/ethernet/tehuti/tn40.h
-+++ b/drivers/net/ethernet/tehuti/tn40.h
-@@ -127,7 +127,6 @@ enum tn40_swnodes {
- struct tn40_nodes {
- 	char phy_name[32];
- 	char mdio_name[32];
--	struct property_entry phy_props[3];
- 	struct software_node swnodes[SWNODE_MAX];
- 	const struct software_node *group[SWNODE_MAX + 1];
- };
-diff --git a/drivers/net/ethernet/tehuti/tn40_mdio.c b/drivers/net/ethernet/tehuti/tn40_mdio.c
-index 5bb0cbc87d064..a0a2b8424b415 100644
---- a/drivers/net/ethernet/tehuti/tn40_mdio.c
-+++ b/drivers/net/ethernet/tehuti/tn40_mdio.c
-@@ -113,6 +113,13 @@ static int tn40_mdio_write_c45(struct mii_bus *mii_bus, int addr, int devnum,
- 	return  tn40_mdio_write(mii_bus->priv, addr, devnum, regnum, val);
- }
+diff --git a/net/ieee802154/6lowpan/reassembly.c b/net/ieee802154/6lowpan/reassembly.c
+index d4b983d170382..ed8e5ee5e9cc4 100644
+--- a/net/ieee802154/6lowpan/reassembly.c
++++ b/net/ieee802154/6lowpan/reassembly.c
+@@ -103,6 +103,9 @@ static int lowpan_frag_queue(struct lowpan_frag_queue *fq,
+ 	offset = lowpan_802154_cb(skb)->d_offset << 3;
+ 	end = lowpan_802154_cb(skb)->d_size;
  
-+static const struct property_entry tn40_phy_props[] = {
-+	PROPERTY_ENTRY_STRING("compatible", "ethernet-phy-id03a1.b4a3"),
-+	PROPERTY_ENTRY_U32("reg", 1),
-+	PROPERTY_ENTRY_STRING("firmware-name", AQR105_FIRMWARE),
-+	{ }
-+};
++	if (!skb->len || offset > end || skb->len > end - offset)
++		goto err;
 +
- /* registers an mdio node and an aqr105 PHY at address 1
-  * tn40_mdio-%id {
-  *	ethernet-phy@1 {
-@@ -139,14 +146,9 @@ static int tn40_swnodes_register(struct tn40_priv *priv)
- 
- 	swnodes[SWNODE_MDIO] = NODE_PROP(nodes->mdio_name, NULL);
- 
--	nodes->phy_props[0] = PROPERTY_ENTRY_STRING("compatible",
--						    "ethernet-phy-id03a1.b4a3");
--	nodes->phy_props[1] = PROPERTY_ENTRY_U32("reg", 1);
--	nodes->phy_props[2] = PROPERTY_ENTRY_STRING("firmware-name",
--						    AQR105_FIRMWARE);
- 	swnodes[SWNODE_PHY] = NODE_PAR_PROP(nodes->phy_name,
- 					    &swnodes[SWNODE_MDIO],
--					    nodes->phy_props);
-+					    tn40_phy_props);
- 
- 	nodes->group[SWNODE_PHY] = &swnodes[SWNODE_PHY];
- 	nodes->group[SWNODE_MDIO] = &swnodes[SWNODE_MDIO];
+ 	/* Is this the final fragment? */
+ 	if (offset + skb->len == end) {
+ 		/* If we already have some bits beyond end
 -- 
 2.53.0
 
