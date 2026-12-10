@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913547;
-	b=p0AeBYu71BjjKUvWT81SZj6B4D/2GPFUcBmSKzVsUymMZ2dmtKMZll6e5BfW3vr4GeUU
-	 wHotVjloR8hS3BKUGyBDn6gTlW8L2o7/KQnWBQMPDlIr/7J7mG2glpZaJKUNa8rDVYB4g
-	 BHbrVbd20WR4KPQah0/c7l6fkz5SOSp3HCsDPyBzO1J4bdM0aXUCul5Tae5hE12N0Ou0Q
-	 7s2Glgxa1fh6gEugjl129rcWEoOR12ryFyU6eQVF7YeL6LG2twEYi9+j+iPiIg54EASR7
-	 BBK2CJTseS6kO0R/9uWZQL224V4WaXEoHMvYXKL6LE3JomHAD3Qfai2liUYJx/Iy/Dg==
+	t=1796913550;
+	b=G3YIywE4J/GBkGDc3RkhaluL2602m3cZuDh/fKih90k/1ywR3v8eX9ZRBIPe1Ar4jAsd
+	 /oqjGvCciFo/MS18Cx0wMlXp7lToxD5yCJxiFzZD4mx1l056fhwhu9ALDqeAbNhrLGUIL
+	 aXwIyKqf02gT8ew2SN2c4xiPYXIpkZjsdnT5WRj+w99A+N64v+C7bvoWYQwMMki0QJBmm
+	 ieBY2I2rpTSSj3NQ4J4lc02k6ZIAruuOHlR8a7gI8dpEvQ4XKTEv1PIsuCDpHR//xz0oW
+	 HYg98Um5gwDD+dBZi7w8o9bmUMD60YGdRGFrAqMU6405BRN0cY2XeuMOH41ECUDKHLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913547;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913550;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=nUsL6ScbOkJf1FJ+5Y9LenlDIJ+Dw40XBJmFDGwnnbg=;
-	b=048rSg+4//cdnHPBM9onzGxjoHv5TqFzzNbnbq1+XFK0x43k+vKeE5G2M8BemJxk8UMB
-	 YeR9Q4wxhm68gXzLd0PKoZwhNgK+z/ftrsSbVuO8+10IfA8/TVH0HiJ1owydh8mH5tIXE
-	 CI8dVkpkCB43mSs4pHqeojyBE2uAD9M5TXVyXGaMOtBzP4WrCLb47oPwPzyoDx4FEIxpj
-	 8+nVfK5n2KVTt33OGtyASD0hxtyJzjqHmTE5M2SXPKpM/TTXAd4lwjZRvkpV+uTjysyLB
-	 CVHBhxw7TLDcOyg2eOcGhbfcaxI+1QZ+jxBcjB8J2F4KZJ+S1467dg3zArpmPUbt5MQ==
+	bh=5oLzmuZJ2vvM8zIxm1b4Te2Ara9ASj95gSS6Tqx7Vn4=;
+	b=XG2e4hICnfccNhbryslc2sDvLsfknPV2kEuNLaZ1MO0ihajSA/DNroH0RTwyqlSuwySH
+	 mx6uEWjLi7Qt8DjW1Mlu3SeeBbJ/e+Nsl+X118kZIBpvuH/r+s7WzS6KUZjW8ykNlxTR6
+	 FO7q9TrYOQvp0u0V2HX9mNvhQOr59CSxeGnhllGPk+OEip81o7aY1YactSKwSwCacCL5z
+	 PT3/k0XBV2ijl69Q/tt3McJ0mfW5zxHuBuMf02JDGgCG4s8Qjaj2k8Ynl42Jala79vF+c
+	 KyVWB4kTXhe0OZ5uHxMauxpmdUbt293Gea/AWowbP+TnAyi010nYpTHmURIpYtYXqaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="U/g4CscE";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qkKRkmGu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FC61606A31D;
-	Thu, 10 Dec 2026 14:39:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FC60606A31A;
+	Thu, 10 Dec 2026 14:39:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=U/g4CscE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 674BB1F00A06;
-	Thu, 10 Dec 2026 14:39:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qkKRkmGu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34A8A1F00A04;
+	Thu, 10 Dec 2026 14:39:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913546;
-	bh=nUsL6ScbOkJf1FJ+5Y9LenlDIJ+Dw40XBJmFDGwnnbg=;
+	s=korg; t=1796913549;
+	bh=5oLzmuZJ2vvM8zIxm1b4Te2Ara9ASj95gSS6Tqx7Vn4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=U/g4CscEIWWUTZhFpkxVmgh3wFWtYEAEutspkoDSY54l6LaTSxMWKeiSm373VJZQU
-	 /W2e+8MC9BoKYgQZPWk7Ub7gWzhG3EfOZ/oYM16E6YVMD6oNz+unx5d2E0R75GEMKN
-	 9eTC6MUY4TBwGIGQAg3Tgc0vwwHJJaYyKK7tf3xg=
+	b=qkKRkmGuID8XyZJPvdDkQxpUWDMCVBM4f5f9nq10gW6w6SchPWNPFQhwK340dzbqi
+	 +JGPwFLi5idWeURkdyI4BuyNEq55WqNsAHd0dwbkoltBSgtWn4WMJkZElsHWTSw7j0
+	 AOn1sx9WBL5asuuwQygVOabeaIkoUj0qkxhZYR10=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ashish Kalra <ashish.kalra@amd.com>,
-	"Borislav Petkov (AMD)" <bp@alien8.de>
-Subject: [PATCH 6.18 536/588] x86/sev: Handle DR7 accesses in the #VC handler after GHCB teardown
-Date: Thu, 10 Dec 2026 14:40:08 +0100
-Message-ID: <20261210134045.527787609@linuxfoundation.org>
+	Lukas Wunner <lukas@wunner.de>,
+	Nicolas Brainez <nicolas@brainez.net>,
+	Ard Biesheuvel <ardb@kernel.org>
+Subject: [PATCH 6.18 537/588] efistub/x86: Fix the size type of the Apple properties protocol
+Date: Thu, 10 Dec 2026 14:40:09 +0100
+Message-ID: <20261210134045.550400984@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -67,119 +68,96 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ashish Kalra <ashish.kalra@amd.com>
+From: Nicolas Brainez <nicolas@brainez.net>
 
-commit a7505e93b280feef120376e17e0c7fd2839c2f42 upstream.
+commit b2210d8ad09eaad479a91835493cfbc54e5384f3 upstream.
 
-machine_kexec() calls hw_breakpoint_disable(), which writes DR7. On
-SEV-ES/SNP guests that do not have DebugSwap enabled, DR7 accesses are
-intercepted and delivered to the guest as a #VC exception, which is
-normally serviced using a GHCB.
+The size argument of the get(), set() and get_all() methods of the
+Apple device properties protocol is a UINTN, not a u32. The reverse
+engineered declaration added by commit 58c5475aba67 ("x86/efi: Retrieve
+and assign Apple device properties") uses u32, and
+retrieve_apple_device_properties() passes the address of a u32 on the
+stack to get_all(). 64-bit Apple firmware writes 8 bytes through that
+pointer, so the upper half of the store lands on whatever the compiler
+placed next to the variable. OpenCore's
+Include/Apple/Protocol/DevicePathPropertyDatabase.h declares the same
+methods with UINTN, and a u32 canary placed right after the u32 size
+is zeroed by both get_all() calls on a Mac mini 2018 (Macmini8,1).
 
-By the time machine_kexec() runs, snp_kexec_finish() (called from
-native_machine_shutdown()) has already converted the per-CPU GHCBs and
-the boot GHCB back to private, set boot_ghcb to NULL and cleared
-sev_cfg.ghcbs_initialized. The DR7 write therefore raises a #VC that
-dereferences a NULL GHCB pointer and kexec fails.
+With clang and CONFIG_EFI_MIXED=n, the neighbour is the protocol
+pointer p: the first get_all() call zeroes its low half, the second
+call jumps through the corrupted pointer, and the machine powers off
+before printing anything. A GCC build leaves padding in that slot, and
+a clang build with CONFIG_EFI_MIXED=y places the setup_data pointer
+there; neither crashes, so the bug went unnoticed since 2016. Talos
+Linux, which builds its kernel with clang, reported it on several Mac
+generations.
 
-Before
+Declare the size as unsigned long, as the stub does for every other
+UINTN. No mixed mode argument mapping is needed: 32-bit firmware
+writes the low 32 bits of the zero-initialised value, and the upper
+half stays zero across both calls.
 
-  3645eb7e3915 ("x86/fred: Fix early boot failures on SEV-ES/SNP guests"),
+Tested on a Macmini8,1 with v6.18.51, clang 22.1.8 and LLD,
+CONFIG_EFI_MIXED=n, booted as EFI/BOOT/BOOTX64.EFI: the machine powers
+off without the patch and boots with it. Builds with clang and GCC,
+with and without CONFIG_EFI_MIXED. Mixed mode was not boot tested (no
+32-bit EFI Mac at hand).
 
-__sev_get_ghcb() returned the per-CPU GHCB in this window. That page had
-already been converted back to private, so the hypervisor could not read
-the request nor write a response, and the guest treated its own stale
-GHCB contents as a successful reply. The DR7 write was silently dropped
-and the kexec only worked by accident. Since that commit, __sev_get_ghcb()
-returns the now NULL boot_ghcb instead.
+Claude Code assisted with reading the disassembly, writing the debug
+patches and drafting this changelog; the tests ran on the hardware
+above.
 
-The GHCB MSR protocol cannot help here: apart from CPUID, it has no
-request that corresponds to an intercepted instruction, so a DR7 access
-cannot be forwarded to the hypervisor without a GHCB.
-
-So, handle the #VC without a GHCB: verify that it is a genuine DR7
-access and complete it locally, returning the reset value for reads and
-dropping writes.
-
-This is safe because, without DebugSwap, the hypervisor only tracks the
-DR7 value and cannot load it into the encrypted VMSA, and the kexec'ed
-kernel writes DR7 again in cpu_init(). Only DR7 accesses are currently
-handled this way; any other #VC in that window terminates the guest with
-a new, specific reason code instead of dereferencing a NULL GHCB.
-
-  [ bp: Massage commit message. ]
-
-Fixes: 3074152e56c9 ("x86/sev: Convert shared memory back to private on kexec")
-Signed-off-by: Ashish Kalra <ashish.kalra@amd.com>
-Signed-off-by: Borislav Petkov (AMD) <bp@alien8.de>
+Fixes: 58c5475aba67 ("x86/efi: Retrieve and assign Apple device properties")
 Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/4f8dc645aafd49c65dfa5456f097b4d3122862e4.1796158168.git.ashish.kalra@amd.com
+Cc: Lukas Wunner <lukas@wunner.de>
+Link: https://github.com/siderolabs/talos/issues/13231
+Link: https://github.com/siderolabs/talos/issues/13579
+Signed-off-by: Nicolas Brainez <nicolas@brainez.net>
+Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/x86/coco/sev/vc-handle.c     |   35 +++++++++++++++++++++++++++++++++++
- arch/x86/include/asm/sev-common.h |    1 +
- 2 files changed, 36 insertions(+)
+ drivers/firmware/efi/libstub/efistub.h  |    8 +++++---
+ drivers/firmware/efi/libstub/x86-stub.c |    4 ++--
+ 2 files changed, 7 insertions(+), 5 deletions(-)
 
---- a/arch/x86/coco/sev/vc-handle.c
-+++ b/arch/x86/coco/sev/vc-handle.c
-@@ -890,6 +890,39 @@ static __always_inline bool vc_from_inva
- 	return is_vc2_stack(sp) && !is_vc2_stack(prev_sp);
- }
- 
-+static bool vc_handle_no_ghcb(struct pt_regs *regs, unsigned long exit_code)
-+{
-+	struct es_em_ctxt ctxt;
-+	long *reg;
-+
-+	/* Without a GHCB, only DR7 accesses are currently handled */
-+	if (exit_code != SVM_EXIT_READ_DR7 && exit_code != SVM_EXIT_WRITE_DR7)
-+		goto fail;
-+
-+	if (sev_status & MSR_AMD64_SNP_DEBUG_SWAP)
-+		goto fail;
-+
-+	if (vc_init_em_ctxt(&ctxt, regs, exit_code) != ES_OK)
-+		goto fail;
-+
-+	if (vc_check_opcode_bytes(&ctxt, exit_code) != ES_OK)
-+		goto fail;
-+
-+	reg = vc_insn_get_rm(&ctxt);
-+	if (!reg)
-+		goto fail;
-+
-+	if (exit_code == SVM_EXIT_READ_DR7)
-+		*reg = DR7_RESET_VALUE;
-+
-+	vc_finish_insn(&ctxt);
-+
-+	return true;
-+
-+fail:
-+	sev_es_terminate(SEV_TERM_SET_LINUX, GHCB_TERM_VC_NO_GHCB);
-+}
-+
- static bool vc_raw_handle_exception(struct pt_regs *regs, unsigned long error_code)
+--- a/drivers/firmware/efi/libstub/efistub.h
++++ b/drivers/firmware/efi/libstub/efistub.h
+@@ -808,15 +808,17 @@ union apple_properties_protocol {
+ 		unsigned long version;
+ 		efi_status_t (__efiapi *get)(apple_properties_protocol_t *,
+ 					     struct efi_dev_path *,
+-					     efi_char16_t *, void *, u32 *);
++					     efi_char16_t *, void *,
++					     unsigned long *);
+ 		efi_status_t (__efiapi *set)(apple_properties_protocol_t *,
+ 					     struct efi_dev_path *,
+-					     efi_char16_t *, void *, u32);
++					     efi_char16_t *, void *,
++					     unsigned long);
+ 		efi_status_t (__efiapi *del)(apple_properties_protocol_t *,
+ 					     struct efi_dev_path *,
+ 					     efi_char16_t *);
+ 		efi_status_t (__efiapi *get_all)(apple_properties_protocol_t *,
+-						 void *buffer, u32 *);
++						 void *buffer, unsigned long *);
+ 	};
+ 	struct {
+ 		u32 version;
+--- a/drivers/firmware/efi/libstub/x86-stub.c
++++ b/drivers/firmware/efi/libstub/x86-stub.c
+@@ -156,10 +156,10 @@ static void setup_efi_pci(struct boot_pa
+ static void retrieve_apple_device_properties(struct boot_params *boot_params)
  {
- 	struct ghcb_state state;
-@@ -899,6 +932,8 @@ static bool vc_raw_handle_exception(stru
- 	bool ret = true;
+ 	static efi_guid_t guid = APPLE_PROPERTIES_PROTOCOL_GUID;
++	apple_properties_protocol_t *p;
+ 	struct setup_data *data, *new;
++	unsigned long size = 0;
+ 	efi_status_t status;
+-	u32 size = 0;
+-	apple_properties_protocol_t *p;
  
- 	ghcb = __sev_get_ghcb(&state);
-+	if (!ghcb)
-+		return vc_handle_no_ghcb(regs, error_code);
- 
- 	vc_ghcb_invalidate(ghcb);
- 	result = vc_init_em_ctxt(&ctxt, regs, error_code);
---- a/arch/x86/include/asm/sev-common.h
-+++ b/arch/x86/include/asm/sev-common.h
-@@ -209,6 +209,7 @@ struct snp_psc_desc {
- #define GHCB_TERM_SECURE_TSC		10	/* Secure TSC initialization failed */
- #define GHCB_TERM_SVSM_CA_REMAP_FAIL	11	/* SVSM is present but CA could not be remapped */
- #define GHCB_TERM_SAVIC_FAIL		12	/* Secure AVIC-specific failure */
-+#define GHCB_TERM_VC_NO_GHCB		13	/* #VC that can't be handled without a GHCB */
- 
- #define GHCB_RESP_CODE(v)		((v) & GHCB_MSR_INFO_MASK)
- 
+ 	status = efi_bs_call(locate_protocol, &guid, NULL, (void **)&p);
+ 	if (status != EFI_SUCCESS)
 
 
