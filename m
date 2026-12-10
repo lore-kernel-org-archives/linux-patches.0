@@ -1,53 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911292;
-	b=NWzfzWTPnjmh2dqvd+F6J4A73FGvGCnVTq7/KlOBgBJCzbEHbCZQOVLQJ2OsNzJiB5Dw
-	 pIPe2uWv/WdXVvYpZjgKISZhv3RHXNKy1rCKzwJ6HQFC3zHyxrPp1Drr9b3Ue4MtqJg7q
-	 +Eye85Ndbqz+kBXydZxn1q/J7a0IrqwKqlkZVbfj72XFbugQL1vzP/ROqu+LjmSefajea
-	 ZmbEH5100WsXjynMGkmOZLF5BLQsUukNWoIEU5xdfYG8dL8nFV1XW2mVgzb/M92Gl43KA
-	 +Iz0jeG3NV1Yblwy9AXxMs55eTp2j3eM8POkIDjgsr415mXxKHrp6exA5DOW6sT6cQA==
+	t=1796911294;
+	b=5pxr/un/z/tOYY59JzXOfCHHOZFoM3kbeOZCSfzQoqBCLQhmtdlq29AG49/WgoVTiCcg
+	 2EtbUHQMzVQg1zoVed9N7B0LFGxR0sGqU1DjWx1Sm1PIwPHpQ5d6yKHSptcDPHUd7AbUp
+	 whKYYquUrsjuZQKCc/jDaiOn+xYM7qijCVwmcgZLeK7dGqIJQ4W6fYZqWadFX6leOwgyi
+	 s4ezXwVrmD4C8jX2IDhxrYD0q7DuQHLTCgkqf3YkVot36WhQQ1xnwjDKhMF9KCBr+QptT
+	 QfWydRDvO249c5Z3ue/OsTqJ4Fp+bePQ5KkFKPQMhJ2KcAnx3zg77/ci54tsh+TRgng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911292;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911294;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=aWTa6Xu8UVBeaTZMG26q299cMpBYPIlH3YU8dCuhRNk=;
-	b=h4ENVgVuASU2YT+OHd0eM0M3mK5ym7QlVNn9rhZ1D3q2zRsb/PVCSM2g3wa+O5VQoXhi
-	 dZ7M66KPA87ys2680fKOHa3dmKRDLNuS38ev6O9NYy93UNqeVF+LGUSfM+3xDUWSSRKfY
-	 IiYXoTUcP4wYERp7vUdryIaj7+jPctF6uhDbaT+26zw3kUmkm6UA8zrs6pfbtRRdHe0sV
-	 z2lHtgxng4imlcV7UmRTIs0zcWfeSP56dzg5C0iQIb4qvVJ3KZgv5d1Fbbb2i51AKru0D
-	 ErLDW4IzwJ39mAHI/viaKbfYxiBMoJ0vWIXMVMODmBKeRZ6gSlL5UWy0ASKUdds7EAA==
+	bh=0upnFnp+OtF6WXGXOM7AXhcQy+AWq0VFPOai4LNA+XA=;
+	b=RWiJSJ1guPLpp42cLi/LdreMcB3DDT4VCziTbpbZJlQxwjhBZFGQW/WTAgMJB1n6pLua
+	 kdxCpKUBnCsFBHX/RQ0JuDHgTyqUDjD6HXM/w4qDiRlpWtrvlC0wITBG4fEOl7BVLp3dM
+	 aXF0p3Ez/HtXODRUAYdVrrtkas62EXshjvzF4xsYagpWDWfHMiVUs3Ii3SmPIYJgG9QJW
+	 EK99PxH9rDyemHkFp9qxneOvCSD+NucGPPhJJshbUZ30ZWNiYDmltbZnZdxjkEwLrVvB8
+	 mZQ1Mq4Z9p9eDA7RGY+zA2gek6vlLW7nJCb8gp6qr8EB1dQnlhqONbSUi44cDY+/sew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="fG/jttAI";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VCy85LbD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2985F606A32E;
-	Thu, 10 Dec 2026 14:01:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB02A606A31D;
+	Thu, 10 Dec 2026 14:01:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fG/jttAI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FA591F00A06;
-	Thu, 10 Dec 2026 14:01:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VCy85LbD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CEBC1F0092B;
+	Thu, 10 Dec 2026 14:01:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911292;
-	bh=aWTa6Xu8UVBeaTZMG26q299cMpBYPIlH3YU8dCuhRNk=;
+	s=korg; t=1796911294;
+	bh=0upnFnp+OtF6WXGXOM7AXhcQy+AWq0VFPOai4LNA+XA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fG/jttAI3lJaeyZW9nNq0XQdbzw9DYBFmt95ULLp8fee82ZzBTgjnmH/Veakanfta
-	 k7e8Jm4GWaNTLLKLz2Q7RBMHyyHe+jXRRFVefvcDUAv53+f9INkfuUlyYKdPpngb+n
-	 sV/hEHUBuKp2+KtnJPP/BEJJU6DZTRLR6ZVLGhQE=
+	b=VCy85LbDTZQIdk/GQCrCbCaKyGjKWdTPzLrtiHybB3fBLS0iWSzPB7a0cJN9unSOk
+	 rLpmXKgz4TrgOJK0eUb5hRpahX98IbgO+ReqbgB8Dze9gI1WagTE2Sy3StGjKxMws7
+	 tTTzHlyQKQ5yQacDaiLSnHXitdlBUzTtxEAn9070=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Lauri Gates <lauri.gates@gmail.com>,
-	Carlos Maiolino <cmaiolino@redhat.com>,
-	Christoph Hellwig <hch@lst.de>,
-	Carlos Maiolino <cem@kernel.org>
-Subject: [PATCH 7.3 407/509] xfs: force all shared extent swap to use rmap shared path
-Date: Thu, 10 Dec 2026 14:39:14 +0100
-Message-ID: <20261210134034.180816318@linuxfoundation.org>
+	Chris Mason <mason@kernel.org>,
+	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>,
+	"Gregory Price (Meta)" <gourry@gourry.net>,
+	Barry Song <baohua@kernel.org>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Zi Yan <ziy@nvidia.com>,
+	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+	Chris Down <chris@chrisdown.name>,
+	"David Hildenbrand (Arm)" <david@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 7.3 416/509] mm/huge_memory: use NOFS when allocating while splitting folios
+Date: Thu, 10 Dec 2026 14:39:23 +0100
+Message-ID: <20261210134034.413008401@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -69,127 +75,106 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Carlos Maiolino <cem@kernel.org>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
 
-commit c4f79502c168f1694109ab91afa5e57a678787e1 upstream.
+[ Upstream commit b4f63023d7cc2cd824f982a6f76ceb462b51fed7 ]
 
-Currently when swapping inodes with shared extents in a rmap enabled FS,
-we enforce the rmap updates to use the rmap_shared path only when the
-target inode has shared extents, but we should also be using the
-rmap_shared path for the case when only the source inode's extent is
-shared.
+Splitting a file folio might allocate memory for the xarray and call
+filemap_release_folio(). If either ends up in direct reclaim or
+compaction with __GFP_FS, we can deadlock on the folio lock.
 
-Reported-by: Lauri Gates <lauri.gates@gmail.com>
-Fixes: 1f08af52e7c9 ("xfs: implement swapext for rmap filesystems")
+For example, when reclaim evicts the inode through the dcache shrinker
+it can wait in truncate_inode_pages_final() for the folio that we hold
+locked:
+
+    try_split_folio()
+      folio_lock(A)
+      split_folio_to_list(A)
+        xas_split_alloc()
+          try_to_free_pages()
+            super_cache_scan()
+              prune_dcache_sb()
+                iput_final()
+                  evict()
+                    truncate_inode_pages_final()
+                      folio_lock(A)
+
+This example requires that nothing else holds a reference on the inode,
+and can be triggered most easily with FUSE, which evicts inodes on the
+last reference.
+
+We really must not allocate with __GFP_FS while holding a folio lock. As
+Willy explains [1], direct compaction can also trigger deadlocks.
+
+Further, xas_split_alloc() charges the XArray nodes to the memcg, and on
+cgroup v1, memcg reclaim waits for file folios under writeback if
+__GFP_FS is set. That can deadlock if writeback waits for a folio lock
+that we hold, for example with ext4.
+
+Let's fix it by splitting folios in a NOFS scope, so callers don't have
+to care. A NOFS scope also covers allocations that filesystems make with
+their own gfp flags, for example in filemap_release_folio().
+
+On NFS, splitting folios with pending writes or ongoing writes to
+fscache might now fail slightly more often, until these writes have
+completed. On netfs, only folios that are being written to fscache are
+affected. All fairly irrelevant.
+
+This has medium urgency.
+
+Fixes: 6b24ca4a1a8d ("mm: Use multi-index entries in the page cache")
+Fixes: eef88fe45ac9 ("s390/uv: Split large folios in gmap_make_secure()")
+Fixes: 789763523fb4 ("xarray: honor XA_FLAGS_ACCOUNT in xas_split_alloc()")
 Cc: stable@vger.kernel.org
-Signed-off-by: Carlos Maiolino <cmaiolino@redhat.com>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Carlos Maiolino <cem@kernel.org>
+Reported-by: Chris Mason <mason@kernel.org>
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
+Reviewed-by: Barry Song <baohua@kernel.org>
+Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+Reviewed-by: Zi Yan <ziy@nvidia.com>
+Acked-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Reviewed-by: Chris Down <chris@chrisdown.name>
+Link: https://lore.kernel.org/r/awSgk1VTUsiVQOAT@casper.infradead.org [1]
+Link: https://patch.msgid.link/20261124-migrate_reclaim_deadlock-v2-1-03cc147e1e36@kernel.org
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+[ sashal: Declared nofs_flags immediately before ret in __folio_split() to preserve the existing nr_shmem_dropped, ttu_flags, and end declarations. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/xfs/xfs_bmap_util.c |   60 +++++++++++++++++++++++++++++++------------------
- 1 file changed, 39 insertions(+), 21 deletions(-)
+ mm/huge_memory.c |   10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
---- a/fs/xfs/xfs_bmap_util.c
-+++ b/fs/xfs/xfs_bmap_util.c
-@@ -1289,17 +1289,6 @@ xfs_swap_extent_rmap(
- 	xfs_filblks_t			ilen;
- 	xfs_filblks_t			rlen;
- 	int				nimaps;
--	uint64_t			tip_flags2;
--
--	/*
--	 * If the source file has shared blocks, we must flag the donor
--	 * file as having shared blocks so that we get the shared-block
--	 * rmap functions when we go to fix up the rmaps.  The flags
--	 * will be switch for reals later.
--	 */
--	tip_flags2 = tip->i_diflags2;
--	if (ip->i_diflags2 & XFS_DIFLAG2_REFLINK)
--		tip->i_diflags2 |= XFS_DIFLAG2_REFLINK;
+--- a/mm/huge_memory.c
++++ b/mm/huge_memory.c
+@@ -4280,11 +4280,20 @@ static int __folio_split(struct folio *f
+ 	int nr_shmem_dropped = 0;
+ 	enum ttu_flags ttu_flags = 0;
+ 	pgoff_t end = 0;
++	unsigned int nofs_flags;
+ 	int ret;
  
- 	offset_fsb = 0;
- 	end_fsb = XFS_B_TO_FSB(ip->i_mount, i_size_read(VFS_I(ip)));
-@@ -1386,12 +1375,10 @@ xfs_swap_extent_rmap(
- 		offset_fsb += ilen;
- 	}
+ 	VM_WARN_ON_ONCE_FOLIO(!folio_test_locked(folio), folio);
+ 	VM_WARN_ON_ONCE_FOLIO(!folio_test_large(folio), folio);
  
--	tip->i_diflags2 = tip_flags2;
- 	return 0;
- 
- out:
- 	trace_xfs_swap_extent_rmap_error(ip, error, _RET_IP_);
--	tip->i_diflags2 = tip_flags2;
- 	return error;
++	/*
++	 * We might allocate memory while holding the folio lock. Direct
++	 * reclaim or compaction could try evicting the inode, isolating and
++	 * locking our folio, or wait for writeback on cgroup v1, to then
++	 * deadlock on folio locks.
++	 */
++	nofs_flags = memalloc_nofs_save();
++
+ 	if (folio != page_folio(split_at) || folio != page_folio(lock_at)) {
+ 		ret = -EINVAL;
+ 		goto out_no_memcg;
+@@ -4458,6 +4467,7 @@ out_no_memcg:
+ 	if (is_pmd_order(old_order))
+ 		count_vm_event(!ret ? THP_SPLIT_PAGE : THP_SPLIT_PAGE_FAILED);
+ 	count_mthp_stat(old_order, !ret ? MTHP_STAT_SPLIT : MTHP_STAT_SPLIT_FAILED);
++	memalloc_nofs_restore(nofs_flags);
+ 	return ret;
  }
  
-@@ -1534,6 +1521,41 @@ xfs_swap_change_owner(
- 	return error;
- }
- 
-+/*
-+ * If either file has shared blocks, both may own shared blocks once the extents
-+ * are exchanged, so set reflink flag on both and init the CoW fork.
-+ *
-+ * rmap code chooses how to process each extent based on the reflink flag on the
-+ * inode being remapped.  Both at runtime and when log recovery attempts to
-+ * replay deferred bmap intents.
-+ */
-+static int
-+xfs_extents_set_reflink(
-+	struct xfs_trans	**tpp,
-+	struct xfs_inode	*ip,
-+	struct xfs_inode	*tip)
-+{
-+	int			error;
-+
-+	if (xfs_is_reflink_inode(ip) == xfs_is_reflink_inode(tip))
-+		return 0;
-+
-+	ip->i_diflags2 |= XFS_DIFLAG2_REFLINK;
-+	tip->i_diflags2 |= XFS_DIFLAG2_REFLINK;
-+	xfs_ifork_init_cow(ip);
-+	xfs_ifork_init_cow(tip);
-+	xfs_trans_log_inode(*tpp, ip, XFS_ILOG_CORE);
-+	xfs_trans_log_inode(*tpp, tip, XFS_ILOG_CORE);
-+
-+	error = xfs_trans_roll(tpp);
-+	if (error)
-+		return error;
-+
-+	xfs_trans_ijoin(*tpp, ip, 0);
-+	xfs_trans_ijoin(*tpp, tip, 0);
-+	return 0;
-+}
-+
- int
- xfs_swap_extents(
- 	struct xfs_inode	*ip,	/* target inode */
-@@ -1692,6 +1714,10 @@ xfs_swap_extents(
- 	src_log_flags = XFS_ILOG_CORE;
- 	target_log_flags = XFS_ILOG_CORE;
- 
-+	error = xfs_extents_set_reflink(&tp, ip, tip);
-+	if (error)
-+		goto out_trans_cancel;
-+
- 	if (xfs_has_rmapbt(mp))
- 		error = xfs_swap_extent_rmap(&tp, ip, tip);
- 	else
-@@ -1700,14 +1726,6 @@ xfs_swap_extents(
- 	if (error)
- 		goto out_trans_cancel;
- 
--	/* Either inode may now own shared blocks; flag both, with CoW forks. */
--	if ((ip->i_diflags2 | tip->i_diflags2) & XFS_DIFLAG2_REFLINK) {
--		ip->i_diflags2 |= XFS_DIFLAG2_REFLINK;
--		tip->i_diflags2 |= XFS_DIFLAG2_REFLINK;
--		xfs_ifork_init_cow(ip);
--		xfs_ifork_init_cow(tip);
--	}
--
- 	/* Swap the cow forks. */
- 	if (xfs_has_reflink(mp)) {
- 		ASSERT(!ip->i_cowfp ||
 
 
