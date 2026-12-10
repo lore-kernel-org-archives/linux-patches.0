@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916462;
-	b=AgP50UTOTnhuGRhsrIGhOF2ORztVhTYDlEYYFQ8+tvgs7wlcA/4ZOCYDpMXNxA+lXNrR
-	 HPSqKJenfwLFQ+QuEHM3PC8AsYlGIwSEZfgJW6E75Lht+U2VXenrs6yZ0zklZ9E/1avlM
-	 IfrspQM4GGGaSwbTsZz7uUsIpj92yVFcJnxYpD3GwSHD1HlhRtju8SsltDYVemN9PA9Te
-	 nKikJQkvI/8Vtcqt4ChR/wGbSjllyXdbT1B+lSPLnq95xKCs6V/6vYuSCAUdo8GnM6jii
-	 eHYRTnOlzf45EBI3eoT1ACmzOGaWq8M+ZEw3lcNXGXKgF4511eDO8kpp+4m4Id3O5Ew==
+	t=1796916465;
+	b=Y2pE8vVNygPG0Z11xxxww5PhvpsWcG9a+3DsNu5cWzCT9b1L+GO85/q5xJmhahdYsIxN
+	 wOhaML6cNDhhKRit7XCCDKhJb0BAg+0diMBzIlBlViJOrINHReJNSTyxu4etEa9PwdCAH
+	 NxqinyXM5KQk2McT2MGhWIlDqd31F/d9xEOrij4yvljQjPvIAUL7I2uRChJ6QpiAN0RDm
+	 R0EM4jEhLOL/MKzagrLBivjK7yQZ4WCJKb3w3dyhnCoWu8SGza/tMcbgCh4wp2M5GpHg5
+	 OCqNlYAEAVOdkEUHWb/VL+R842cNcU/aFIvhHFW7zVG0GCX9BzlOt6pgVWn/r6p7Wvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916462;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916465;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ujE5q84SHP2O3IKtLcx2Xinf8Yh9W8/GVM7BqEAmMiU=;
-	b=Iky+906bnwkU+UAX5Kc2lpKo33nk5Blt/pIzAYZO5Gn18OsLkCIl+CEobxg0bhGBvaU/
-	 48Ox1K8WD9Mrm04WnjzbWwS2GDAYZfC/RYJXcHdspw53hhgQ/3rvporKPzwSXuxRPAHWw
-	 lsrVL6P06EBYXxN7nYjMKDLss01dokz1tdhPHnnzdxQFIcE4W3gtcT3/H7ylEVbdPn9jF
-	 6wxB4j7UmGq1akwc9hmLjWY733MK5VOf7t/xFMRHYCdKmJW98xkxytACI/7kskt5igcZw
-	 m3WCiFMzM9AF5rkT4jtQsZoUA4BdRSD+ggTxmnv1/8XzyUeIGUuPlXQDaPxd5cHJLjw==
+	bh=ztKhgq7Yc3aLYElqKXkSw6S8f7W9AmTTK0bXLqk82LU=;
+	b=4uEEowlpSpBrD6OhU5YFrl/qGEiZGRKOtq18sZnttJRDG35gm2uyiW9kp1izBSsY7zWi
+	 0gOl94/LfT5FmDT4s3jR/RpOTsys0l8QjPJBYvJY/iI/3Ew+sVO6XUHOIFzRyi2iXWzu9
+	 79JwlC0gO6zrhjE/HWKc0BiZsanpZ+gop0oX9oz+pQXLLrINBdindni3c4NoyzQaJVFCS
+	 ioc9vGzUsX49hjRZ+1yWu3RJn6y0cQOzgF9sGuF8ktnEfQQeEIelzYQFHi0cLoZm2CoYS
+	 tcxxcjih2Y6rXD/oXwmWhzYdX70fhLBzcJZks2pNDfzTn1YXmSbAGW/5U60F7fY++mw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nT5BJtF0;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cty5HAFT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B106C606A325;
-	Thu, 10 Dec 2026 15:27:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 860D8606A327;
+	Thu, 10 Dec 2026 15:27:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nT5BJtF0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 130AC1F0092B;
-	Thu, 10 Dec 2026 15:27:41 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cty5HAFT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D77DD1F00936;
+	Thu, 10 Dec 2026 15:27:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916462;
-	bh=ujE5q84SHP2O3IKtLcx2Xinf8Yh9W8/GVM7BqEAmMiU=;
+	s=korg; t=1796916465;
+	bh=ztKhgq7Yc3aLYElqKXkSw6S8f7W9AmTTK0bXLqk82LU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nT5BJtF0zILkAh3aqfmeDQK8Wqg9mdiwBtb4ISMQDurDVWeSgKiAGKjmHRxi21oxp
-	 IrBi8CWI4jaioxKXrEtRkA1MkL/HEd8vbvga1TsVafGv/dRjc1BTN1Z8jTScYGkUAQ
-	 JUxL9Qv9A94Z+KvTpfkW1tYThAtZTSPQaAf6SnWg=
+	b=cty5HAFTwIBjYiw4NqMzAtWTSnQN/jp10hEwxaNDLQaHz527By31c0j/XVrhOzEhC
+	 ZLL7nK8byyx0yRCBrX/mjAJ4/JCgA/u1TV/3yhmV68qwRrkXePzrOPCgxReEaifwcy
+	 FpekiQqQbXJlZAdoBFN3fGVDi7Adu343a6qmTcrc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 383/502] bpf: Take a neighbour of the L3 master in bpf_redirect_neigh()
-Date: Thu, 10 Dec 2026 14:38:51 +0100
-Message-ID: <20261210134033.321412309@linuxfoundation.org>
+Subject: [PATCH 6.6 384/502] bpf, sockmap: Keep the parser and sk_data_ready in sync
+Date: Thu, 10 Dec 2026 14:38:52 +0100
+Message-ID: <20261210134033.347102837@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -69,42 +69,90 @@ Content-Transfer-Encoding: 8bit
 
 From: Alexei Starovoitov <ast@kernel.org>
 
-[ Upstream commit c1b5decc73149f69db0b8d28ebcea204249e3b0b ]
+[ Upstream commit b3a433f20f0a247cb2c4664b6e1400253287da63 ]
 
-bpf_redirect_neigh() takes the neighbour from the route, the skb gets
-the device that the program has named. They are not always the same for
-IPv4, and the queue of a neighbour is purged with its own device only.
+sk_psock_strp_data_ready() takes the psock that the socket has at the
+call. An update from a program does not wait for the owner of the
+socket, so that is not always the psock that has set the callback, and
+it may have no parser. strp_data_ready() dereferences a NULL strp->sk
+then. Look at SK_PSOCK_RX_STRP_ENABLED, it is set under
+sk_callback_lock. The event is dropped, as it is when the socket has no
+psock.
 
-When a L3 master was named take a neighbour of that device, as IPv6
-does. Its driver drops the header and routes the packet, one entry does
-for all.
+A socket can be in a map with a verdict program and not have it, the
+program was attached after the update. Another map can start the parser
+then. The delete from the first map restores sk_data_ready and nobody
+stops the parser:
 
-Fixes: ba452c9e996d ("bpf: Fix bpf_redirect_neigh helper api to support supplying nexthop")
+  WARNING: net/strparser/strparser.c:451 at strp_done+0xef/0x130
+
+Stop the parser when its callback goes away. The psock can outlive the
+stop, and a later update must not run strp_init() on works that are
+still pending. Start the stopped parser again instead.
+
+Fixes: 0126240f448d ("bpf: sockmap: Allow update from BPF")
+Fixes: ef5659280eb1 ("bpf, sockmap: Allow skipping sk_skb parser program")
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261125032938.670542-43-alexei.starovoitov@gmail.com
-[ sashal: Retained the existing route lookup using skb_dst(skb) and container_of() in place of skb_rtable(skb). ]
+Link: https://patch.msgid.link/20261125032938.670542-45-alexei.starovoitov@gmail.com
+[ sashal: Adapted parser checks to the existing callback locks, preserving the separate TLS receive path and rechecking saved_data_ready under the write lock with a READ_ONCE() load of the parser pointer. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/core/filter.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ net/core/skmsg.c    | 12 +++++++++---
+ net/core/sock_map.c |  4 +++-
+ 2 files changed, 12 insertions(+), 4 deletions(-)
 
-diff --git a/net/core/filter.c b/net/core/filter.c
-index 354e91a5b5ba4..e40806b2c14bf 100644
---- a/net/core/filter.c
-+++ b/net/core/filter.c
-@@ -2358,7 +2358,11 @@ static int bpf_out_neigh_v4(struct net *net, struct sk_buff *skb,
+diff --git a/net/core/skmsg.c b/net/core/skmsg.c
+index 68e6ae176174c..eb0dc9e7aa976 100644
+--- a/net/core/skmsg.c
++++ b/net/core/skmsg.c
+@@ -1178,7 +1178,9 @@ static void sk_psock_strp_data_ready(struct sock *sk)
+ 			psock->saved_data_ready(sk);
+ 		} else {
+ 			read_lock_bh(&sk->sk_callback_lock);
+-			strp_data_ready(&psock->strp);
++			/* This psock may be not the one that has set the callback */
++			if (likely(sk_psock_test_state(psock, SK_PSOCK_RX_STRP_ENABLED)))
++				strp_data_ready(&psock->strp);
+ 			read_unlock_bh(&sk->sk_callback_lock);
+ 		}
  	}
+@@ -1187,7 +1189,7 @@ static void sk_psock_strp_data_ready(struct sock *sk)
  
- 	rcu_read_lock();
--	if (!nh) {
-+	if (!nh && netif_is_l3_master(dev)) {
-+		/* The route leads to another device, this one looks it up again */
-+		skb_dst_drop(skb);
-+		neigh = ip_neigh_gw4(dev, htonl(INADDR_ANY));
-+	} else if (!nh) {
- 		struct dst_entry *dst = skb_dst(skb);
- 		struct rtable *rt = container_of(dst, struct rtable, dst);
+ int sk_psock_init_strp(struct sock *sk, struct sk_psock *psock)
+ {
+-	int ret;
++	int ret = 0;
  
+ 	static const struct strp_callbacks cb = {
+ 		.rcv_msg	= sk_psock_strp_read,
+@@ -1195,7 +1197,11 @@ int sk_psock_init_strp(struct sock *sk, struct sk_psock *psock)
+ 		.parse_msg	= sk_psock_strp_parse,
+ 	};
+ 
+-	ret = strp_init(&psock->strp, sk, &cb);
++	/* A stopped parser keeps its works and its skb until strp_done() */
++	if (sk_psock_test_state(psock, SK_PSOCK_RX_STRP_ENABLED))
++		psock->strp.stopped = 0;
++	else
++		ret = strp_init(&psock->strp, sk, &cb);
+ 	if (!ret)
+ 		sk_psock_set_state(psock, SK_PSOCK_RX_STRP_ENABLED);
+ 
+diff --git a/net/core/sock_map.c b/net/core/sock_map.c
+index 7aaa2b8f4aff2..a2bf71df274dc 100644
+--- a/net/core/sock_map.c
++++ b/net/core/sock_map.c
+@@ -163,7 +163,9 @@ static void sock_map_del_link(struct sock *sk,
+ 	spin_unlock_bh(&psock->link_lock);
+ 	if (strp_stop || verdict_stop) {
+ 		write_lock_bh(&sk->sk_callback_lock);
+-		if (strp_stop)
++		/* The parser can be from another map, it loses sk_data_ready too */
++		if (strp_stop || (psock->saved_data_ready &&
++				  READ_ONCE(psock->progs.stream_parser)))
+ 			sk_psock_stop_strp(sk, psock);
+ 		if (verdict_stop)
+ 			sk_psock_stop_verdict(sk, psock);
 -- 
 2.53.0
 
