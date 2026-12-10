@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917226;
-	b=38A4/PGOPDn3VdjPHQ2bb3jphbm5n8qhypaDL0GbhpcesHEXxLwZdWaGPd6JiqKRS5Ei
-	 qJOGqNK9YiBii2PJHcalDKcQsGxKyLNnjWQtZkZuQePvGk7/SEsZef9MyZBDiQ/Ksd+L7
-	 TKxkkHSOBsCGkHo9Ry5ljoy8qGPNvef9lqOEl2dT3mOn9IoKfL4G1dajiGaHDNTGFqrko
-	 v13C6k5Aa6jBthpFlxG+QRejoKCrOuYTMvJYeM9yMGoKIBSoaQDDUaE1rzhVpra2+9CZ/
-	 /3/FVpbnhSCnFxRExIoeyX4e44aoCMVHhXKR88opoRZh8/otezy+ce10DuRmyk7lldg==
+	t=1796917229;
+	b=KoQwlut1INjzcQirCjkjTR6+kk1MVwJygMjRKpvne0phlGiWHZ7DtOL5fvkHWh6tGdTU
+	 uy5wiZd0HfJm7Sv7PMiMJjHpcYrvOtIyK/pa6qzeFh4A9eik9aMrggFWaO7WgWiLOntDv
+	 jZgE4z4qu/tFbV9mLKyc3WZ8oy7KQjSlQ8DRkmHhpXRFeHQQlOtgGO9IPR13pWoOJiG/Y
+	 uwTTB0oeMfqm8XfHBSGxG25lO6SPpPx7FoTiWzlgqkfXR4HnrSUkAT9uAgphVx9DMwAxz
+	 FOeWJ/mKi9yP8R3woQdtGM8R1DH0O+vn0NUYfRmusQ5AhVO8LGO0GdlebhJVUvqwGtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917226;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917229;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=1en81CUfsT6rvnEkFsmmHGET/ERVks2elozFFJ9/Pnk=;
-	b=LRrBzTNpBepxiRjhOrurw08SMJgC+FFAuHBb9KSTUhCDTrGJal52ipwpU8LJIU+Hz88W
-	 jD5HMIv8NQlEKCl/M93PfYZAuGXAukkhyrwQDN+uTA4iJyAFZi99ZGtABwxgnYdzDt+XW
-	 gmKEvHhWlACGm4bwTTsQuqcJEZEumtXlmSlituzjHCxl+cTHUuzrwXFSQnuC8myuQaFIP
-	 Z2dFq1aRrGlQu3IrLvgyEhY1ifYFVDY1wGbGhrxw+KFDE+Evy8GJjfWeNDnX45odUR1TS
-	 zM91vSRMYn5yEqPe46Jq1n9kPsksdl5IX2PyEG74BAh4REhMvLJMA0oLliFU5P2z6aA==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=jZLdgjeA0gl+nGl/UtKiG6JFvoqNyr8NRekTPVL5yfk=;
+	b=aREltGTGaesz5+YbFlwK9zWW9vx9K7CsviOmONlM+IWGV+mVqMA9xgre4VeCW8fq4b1e
+	 EgEBQCWiINZzAIYyi8PNMP+VtMrDkpOn7+Pn5P/bjbzH8zZ7Dw1d8t2/vcQ9c+ot8dpRC
+	 q6qnvnQTe+xu4zQXtKJvHwDPt6XurRlHT8hiwaq7d6J2+TcE4Trmh5vW/IqNtOGS+3hpA
+	 DUaemjyJi0q/k6Bumy6+DLGIJS25aQ6t+OxDqrUfs8OmwWCvo7swdN4u2wEtw45BXeKJv
+	 09fLwaMpR5wZx0S/od5c4tcmuGbzUsSjLba/1K9hDArsyRwFCPii+Ae6BtlCRb0Wg5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="mjrb/3sl";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cBVxkqCy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8689B606A31D;
-	Thu, 10 Dec 2026 15:40:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D1EE606A31D;
+	Thu, 10 Dec 2026 15:40:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mjrb/3sl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA8CE1F00936;
-	Thu, 10 Dec 2026 15:40:25 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cBVxkqCy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7BE61F0092B;
+	Thu, 10 Dec 2026 15:40:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917226;
-	bh=1en81CUfsT6rvnEkFsmmHGET/ERVks2elozFFJ9/Pnk=;
+	s=korg; t=1796917229;
+	bh=jZLdgjeA0gl+nGl/UtKiG6JFvoqNyr8NRekTPVL5yfk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mjrb/3sl4O/wkKLQ36cL4Uxc+t867VJx9mPeMLl/HYHZbMDDppnpCLqZBCwM1B4Ri
-	 sqV50twma82xdTsEQaF1CUqVKoBFuaRCIEaklvcn6fBBG37nzMoFE9cNYeTkMTERIZ
-	 t7HjZwqs2huL1B2r+kARBi5IlmXNeRvGtGfTB3Ac=
+	b=cBVxkqCyF8+TIrrI2VlPFbEcI7LU4246Xv5BEFMlFOcpu5+U8QgwahvU+KUvI5u9S
+	 qObbo0HKeXHSlaDfKkuZ6JS+1QW/ewXrb4x1jwum/rLphcvpa/SEClu1f4d1WnQRzZ
+	 zKLESZv1INkY9pjixQ7S4MmUi3gzzPkZWQq/GtXc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sihyeon Park <me@7xz.dev>,
-	Willem de Bruijn <willemb@google.com>,
+	Stjepan Poljak <stjepan.poljak@gmail.com>,
+	Francesco Valla <francesco@valla.it>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 156/443] net/ncsi: bound channel walks by a valid Channel Count
-Date: Thu, 10 Dec 2026 14:35:59 +0100
-Message-ID: <20261210134024.213042477@linuxfoundation.org>
+Subject: [PATCH 6.1 157/443] virtio_ring: reject a split ring size that is not a power of two again
+Date: Thu, 10 Dec 2026 14:36:00 +0100
+Message-ID: <20261210134024.237506509@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -62,135 +64,61 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.1-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Sihyeon Park <me@7xz.dev>
+From: Stjepan Poljak <stjepan.poljak@gmail.com>
 
-[ Upstream commit c37dc36c4bfbf145289be686bd5fe8950c66d83e ]
+[ Upstream commit 2449b912a6d200ec09c25dc597ec42d22d2eea56 ]
 
-ncsi_probe_channel() and ncsi_suspend_channel() (state
-ncsi_dev_state_suspend_gls) walk the channels of a package by
-incrementing ndp->channel_probe_id until it equals ndp->channel_count.
-channel_count is a single device-wide value, copied unchecked from the
-Channel Count field of the most recent Get Capabilities response in
-ncsi_rsp_handler_gc(). A controller reporting a value outside the valid
-range breaks these walks:
+The split ring indexes its avail and used rings with num - 1 as a mask,
+so its size must be a power of two. Commit 2a2d1382fe9d ("virtio: Add
+improved queue allocation API") moved that check from
+vring_new_virtqueue() into the new allocation path, which
+vring_new_virtqueue() does not use.
 
-- Channel Count 0: in the suspend_gls state channel_probe_id is already
-  1 when it is first compared, so the walk never ends. The driver keeps
-  sending Get Link Status to channel IDs 0, 1, 2, ..., a single
-  link-down AEN never completes the reconfiguration, and NC-SI does not
-  recover when the link returns. A down/up/down flap in that window also
-  logs "Wrong NCSI state 0x100 in workqueue" and stops channel
-  monitoring. Because the value is not reset between packages, the next
-  package's probe also stops after Clear Initial State on channel 0,
-  so its version, capabilities and link state are never read.
+remoteproc calls vring_new_virtqueue() with a ring size from the
+firmware, checked only to be non-zero. With 100 entries, for example,
+the driver would put buffers 4 and 8 in avail slot 0. The device would
+look for them at slots 4 and 8, possibly reading the wrong data.
 
-- Channel Count above NCSI_RESERVED_CHANNEL: the walks send commands to
-  channel IDs past the 5-bit channel field. NCSI_TO_CHANNEL() does not
-  mask the channel, so channel 31 becomes the reserved channel and
-  channel 32 on package 0 goes out as package 1, channel 0. If a second
-  package answers that Clear Initial State before it has been added by
-  the Select Package response, ncsi_rsp_handler_cis() calls
-  ncsi_add_channel() with a NULL package and the kernel oopses.
+Put the check back for the split ring; the packed ring has no such
+restriction.
 
-DSP0222 defines Channel Count as the number of channels the controller
-supports, so a conforming controller reports a value from 1 to 31; these
-are robustness fixes for non-conforming controllers, firmware bugs and
-emulators (libslirp's NC-SI responder, used by QEMU user networking on
-the Aspeed machines, reports 0).
-
-Clamp the stored value to [1, NCSI_RESERVED_CHANNEL] and warn when the
-controller reports something else: a controller that answered on a
-channel has at least one, and channel IDs stop at 0x1e. Also terminate
-both walks with ">=" instead of "==", so that a later Get Capabilities
-response that lowers channel_count in the middle of a walk cannot make
-it run past the new bound.
-
-Tested on QEMU 11.1.3 romulus-bmc (aspeed_g5_defconfig; unpatched: net
-tree at e203d8a4751d, patched: af6737b90668, no net/ncsi changes in
-between) with a minimal initramfs and a loopback NC-SI controller
-emulator with one or two packages of one channel each (pN = Channel
-Count reported by package N):
-
-  kernel     count       event   result
-  unpatched  p0=33, p1=1  boot    oops: ncsi_add_channel(NULL package)
-  patched    p0=33, p1=1  boot    warning; p0 and p1 probed normally
-  unpatched  p0=0,  p1=1  boot    p1 channel 0 gets CIS only
-  patched    p0=0,  p1=1  boot    warning; p1 gets CIS, GVI, GC, GLS
-  unpatched  p0=0         A, B    no recovery (GLS to ch 0,1,2,...)
-  patched    p0=0         A, B    recovers; same commands as count 1
-  patched    p0=1         A, B    unchanged; ch0 GLS 58 per 60 s
-
-(A) link-down AEN, link-up 15 s later; (B) down, up, down 0.5 s apart,
-link-up 15 s later; measured 180 s after the final link-up.
-
-(CIS: Clear Initial State, GVI: Get Version ID, GC: Get Capabilities,
-GLS: Get Link Status)
-
-An AI coding assistant (Claude Code) was used to analyze the problem,
-reproduce it in QEMU and draft this patch; I reviewed the change and
-the test results.
-
-Fixes: e85e271dec02 ("net/ncsi: Fix the multi thread manner of NCSI driver")
-Signed-off-by: Sihyeon Park <me@7xz.dev>
-Link: https://patch.msgid.link/20261123122732.2971-1-me@7xz.dev
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Fixes: 2a2d1382fe9d ("virtio: Add improved queue allocation API")
+Signed-off-by: Stjepan Poljak <stjepan.poljak@gmail.com>
+Reviewed-by: Francesco Valla <francesco@valla.it>
+Tested-by: Francesco Valla <francesco@valla.it> # AM67A, rpmsg with R5F
+Acked-by: Eugenio Pérez <eperezma@redhat.com>
+Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+Message-ID: <20261112154927.4004184-2-stjepan.poljak@gmail.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ncsi/ncsi-manage.c |  4 ++--
- net/ncsi/ncsi-rsp.c    | 12 +++++++++++-
- 2 files changed, 13 insertions(+), 3 deletions(-)
+ drivers/virtio/virtio_ring.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/net/ncsi/ncsi-manage.c b/net/ncsi/ncsi-manage.c
-index 82030281e60ac..93656d13be0d7 100644
---- a/net/ncsi/ncsi-manage.c
-+++ b/net/ncsi/ncsi-manage.c
-@@ -520,7 +520,7 @@ static void ncsi_suspend_channel(struct ncsi_dev_priv *ndp)
- 			goto error;
- 		ndp->channel_probe_id++;
+diff --git a/drivers/virtio/virtio_ring.c b/drivers/virtio/virtio_ring.c
+index dda4d229ef651..41e3178aacc98 100644
+--- a/drivers/virtio/virtio_ring.c
++++ b/drivers/virtio/virtio_ring.c
+@@ -2714,6 +2714,13 @@ struct virtqueue *vring_new_virtqueue(unsigned int index,
+ 	if (virtio_has_feature(vdev, VIRTIO_F_RING_PACKED))
+ 		return NULL;
  
--		if (ndp->channel_probe_id == ndp->channel_count) {
-+		if (ndp->channel_probe_id >= ndp->channel_count) {
- 			ndp->channel_probe_id = 0;
- 			nd->state = ncsi_dev_state_suspend_dcnt;
- 		}
-@@ -1491,7 +1491,7 @@ static void ncsi_probe_channel(struct ncsi_dev_priv *ndp)
- 			ndp->channel_probe_id++;
- 		}
- 
--		if (ndp->channel_probe_id == ndp->channel_count) {
-+		if (ndp->channel_probe_id >= ndp->channel_count) {
- 			ndp->channel_probe_id = 0;
- 			nd->state = ncsi_dev_state_probe_dp;
- 		}
-diff --git a/net/ncsi/ncsi-rsp.c b/net/ncsi/ncsi-rsp.c
-index 0be1059371de4..2ba9aa2686ee8 100644
---- a/net/ncsi/ncsi-rsp.c
-+++ b/net/ncsi/ncsi-rsp.c
-@@ -830,7 +830,17 @@ static int ncsi_rsp_handler_gc(struct ncsi_request *nr)
- 	 */
- 	nc->vlan_filter.bitmap = U64_MAX;
- 	nc->vlan_filter.n_vids = rsp->vlan_cnt;
--	np->ndp->channel_count = rsp->channel_cnt;
-+	/* Channel Count bounds the per-channel walks in ncsi-manage.c, and
-+	 * the channel ID is only 5 bits wide with 0x1f reserved. A controller
-+	 * that answered on this channel has at least one channel, so keep
-+	 * the value in [1, NCSI_RESERVED_CHANNEL].
-+	 */
-+	if (!rsp->channel_cnt || rsp->channel_cnt > NCSI_RESERVED_CHANNEL)
-+		netdev_warn(ndp->ndev.dev,
-+			    "NCSI: Package %u reports invalid Channel Count %u\n",
-+			    np->id, rsp->channel_cnt);
-+	ndp->channel_count = clamp_t(unsigned char, rsp->channel_cnt, 1,
-+				     NCSI_RESERVED_CHANNEL);
- 
- 	return 0;
- }
++	/* The split ring indexes its rings with num - 1 as a mask. */
++	if (!is_power_of_2(num)) {
++		dev_err(&vdev->dev,
++			"Bad virtqueue length %u (not a power of two)\n", num);
++		return NULL;
++	}
++
+ 	vring_init(&vring_split.vring, num, pages, vring_align);
+ 	return __vring_new_virtqueue(index, &vring_split, vdev, weak_barriers,
+ 				     context, notify, callback, name);
 -- 
 2.53.0
 
