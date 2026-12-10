@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915714;
-	b=JxIRNOOabsti6E0zWR+P4A8Fr7h0XFFLn3kLiHFWjtq5LjH2jgeLumI36taIHhqi/0ek
-	 ol4EMz6Vs8RyVdvk9EVvfbBaaohXdXix/4AtDcnsDXyitVhbvEctyElQ9sXO4G7343utL
-	 2O9IVbVpaYqui9qy37eoV46Lplf4gmmK131CIlJ1a+9568mImwUwoea2boZPSB69wAPs2
-	 sl+byWSSCQTKZjxjCBXQ1jjZcSqwo9IaGOQCSWD76ZWs+I2VUAlqbIKzMUQC5wRK4E+z2
-	 PxBQPJG2LWVcymDX0DZJfazWQBXG6f1PbJELMNj+GgqfgwvQFSdDIpdHm29wd3vv3aw==
+	t=1796915718;
+	b=Lf2Pad2/VLEN3oFgkxD187fHlgQFPqW+/OqtxTBg67GQSleqZxwHqUKzWBX0Xmivw5LO
+	 l+laLyfLdHSENGzmKNROsn8wMlkuc0rPbhPs8jct1NU4HIm8QGW7NrKDhsUnlhSKxylN4
+	 MMz44Ix418LXj3Kv3yTxl312vavODAFkxIvmYcd+Y1eQvf1jlFQztHNTEYAri6qtxZoia
+	 CY+eVQ57bbIpZm5b0O5k/DSAqC9CW5GTbpTyD2V4Rm3E9hEqop18zcqKe1HxrLWwDFziR
+	 m/ax1HtfaJUfnHqgzjIIiBT0aNK8SGbg4KiEPG5qtMB5exet/+/KwELFBDZmKQ3G4uQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915714;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915718;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=nrcoYABwtQV9qx5sru8ShmKHeyIsmm/2eGrAs11DzEs=;
-	b=0mWL7SixpPv7DDHvPqoVrCS6EM+Ui/RK9Iu0uLYHFIl41evqGBsL0AlxtuiCircV6Rx+
-	 +VYC8Mn8YEIQvAu5aOT5J0Fe7yMmvnV3j78K/i1c/fO2VfoHWC7qAZl8BXbeIWQMeM44s
-	 aT3yWlRRHicw2njPHJKhIcez8R4kZLXtZP/YVqw7SDjzojOH9W8X6/K7Hsl8C5y32Kojq
-	 Es+jnlGqM4gZqbaCnXB2Ryl/agk9trWTib8LZofZbb6ZTHESBewY87hqgVHY50jslXF+b
-	 NF8FXXlL27Ka4Ux5PnjR1vCtdlXoTE8V9nH80Rk/6O1UhHUb9bpXehAKgO6K6EqS8Kg==
+	bh=dhvR2NWhj/woz5DyfaGd33ccuhDL1Tdi6bcULcwMISo=;
+	b=2moFK4Jl8ThXZVcWK6Ha7m+FK6vUwIhQ7FV4s5ySNaFyMIEKlklKIGf7jJfjW/8sc6YC
+	 Lgokcj32Dmd4QWbyG0J4Em4zKRRln/AIxGeRN7bxkDZw7gbv9S9dw87mmN+GvkKt+GIYx
+	 +ru/7JkrFTwziNPCiLaHa6W7PzZB1mj/bhBxLJhIzN8uXfDoqieOo6tiH5ZVqfvFza2yi
+	 tHOpkgSJtDsZPg6l4PyLBGvq1TxLWjGgDuUS2JKQvkaCXx23U6EbnR5Pcd6dOHLhbVsmE
+	 V3BLKjUNfJxBg6Pff7Y666O8nJzEDJ4yAFqk8pwdOhO7O090mej80K6rUn6CTrfcLBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xKDevL6+;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zc31d4jL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D9BD606A325;
-	Thu, 10 Dec 2026 15:15:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16A97606A327;
+	Thu, 10 Dec 2026 15:15:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xKDevL6+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 399351F00936;
-	Thu, 10 Dec 2026 15:15:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zc31d4jL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 474461F0092B;
+	Thu, 10 Dec 2026 15:15:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915714;
-	bh=nrcoYABwtQV9qx5sru8ShmKHeyIsmm/2eGrAs11DzEs=;
+	s=korg; t=1796915717;
+	bh=dhvR2NWhj/woz5DyfaGd33ccuhDL1Tdi6bcULcwMISo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=xKDevL6+o+0kWmGhrnp8YcUlODw86TrlSXCGos9sYs/WOgDRUOaWM/VtgeMPDEipH
-	 EvOx6f2yqCGE4PIhaEIq908CNd+7tHiQyhIjlAhZ56zWjPOXCS4b+5KuXGjU0B2Fx2
-	 yt0U8CGdDh6OXOHFmPQKYn8qyT7K/i7I9sBjzUuM=
+	b=zc31d4jLvUu6i0G+GauWXO76b0jTgAyOq8QdWS9zeSNumA9zzJrcUxHbgGSW2TIqN
+	 9gYTOpzPqlGzr1Bc5e8r6GElzVHdZT2Gp4J22x1eI6IGnoYJJN7cbw4dVhuWHFjQjz
+	 RCDgmWVDwB6GavPXMSD6FEZcG8c1vijWo397unmI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sumit Garg <sumit.garg@oss.qualcomm.com>,
-	Jarkko Sakkinen <jarkko@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 102/502] KEYS: trusted: TEE: Synchronize session lifetime
-Date: Thu, 10 Dec 2026 14:34:10 +0100
-Message-ID: <20261210134025.915512134@linuxfoundation.org>
+	Victor Nogueira <victor@mojatatu.com>,
+	Jamal Hadi Salim <jhs@mojatatu.com>,
+	Eyal Birger <eyal.birger@gmail.com>,
+	Steffen Klassert <steffen.klassert@secunet.com>
+Subject: [PATCH 6.6 129/502] net: xfrm: interface: restore dst_orig on every xfrm interface
+Date: Thu, 10 Dec 2026 14:34:37 +0100
+Message-ID: <20261210134026.626299070@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -68,234 +69,182 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jarkko Sakkinen <jarkko@kernel.org>
+From: Jamal Hadi Salim <jhs@mojatatu.com>
 
-[ Upstream commit b8d381d5ed7980db0bcdccdb61bb65f10f08f907 ]
+commit 552253ba07f65a23689423aabede8e56bf1b64c0 upstream.
 
-The parent TEE device can remove the client device while live instances
-keep trusted.ko loaded.
+Found while auditing the xfrm metadata consumers of a steered packet. One
+of them is an xfrm interface, which restores the original route before the
+xfrm lookup; the swap warned on the metadata dst still installed in the
+skb, and only the collect_md arm restored the route at all.
 
-Guard session context state with a mutex, publish pvt_data.dev before
-registering key_type_trusted and sanitize pvt_data on probe failure and
-removal.
+The issue:
+An xfrm interface takes the if_id and the underlying device either from its
+configuration or, in collect_md mode, from the xfrm metadata on the skb.
+When that metadata also carries the route the packet arrived through,
+xfrmi_xmit2() puts the route back on the skb, because the xfrm lookup takes
+the address family from it. skb_dst_set() expects the dst slot to be empty
+for a reference counted dst and warns when it is not, so the route landed
+over a metadata dst that was still there; a kernel built with
+CONFIG_DEBUG_NET=y panics on the first packet that takes this path when
+panic_on_warn is set.
 
-When an active TEE has not been bound, reject seal, unseal and get_random
-with -ENODEV.
+Two more defects sit in the same place. An interface with a configured
+if_id never restores the route: it takes the metadata dst as it is, whose
+address family is AF_UNSPEC, so the lookup finds no policy and the packet
+is dropped as a link failure instead of being transformed. And the restore
+moved the route out of the metadata dst, which a clone of the skb shares,
+so the clone that reached the interface first left the original packet with
+nothing to restore.
 
-Cc: stable@vger.kernel.org # v5.15+
-Fixes: 0a95ebc91305 ("KEYS: trusted: Introduce TEE based Trusted Keys")
-Reviewed-by: Sumit Garg <sumit.garg@oss.qualcomm.com>
-Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
-[ sashal: Kept the older probe(struct device *dev) and int remove() signatures, so rng_device comes from to_tee_client_device(dev) and remove ends with return 0 instead of upstream's void form. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+The same slot overwrite is in the unstable helper a tc-bpf program uses to
+attach that metadata: bpf_skb_set_xfrm_info() records the route as dst_orig
+and installs a per-cpu metadata dst over it. The per-cpu dst is shared by
+every invocation of the program, so the restore cannot keep anything in it.
+
+The Fix:
+Restore dst_orig in both arms of xfrmi_xmit2(), taking a reference with
+dst_clone() so the metadata dst keeps its own, and empty the counted slot
+with skb_dst_drop() before the route is installed. The helper allocates a
+metadata dst per skb instead of a per-cpu one, so the route it records
+belongs to that skb and is released with it; the per-cpu allocation is no
+longer used and goes away.
+
+Conditions to recreate the bug:
+A tc-bpf program that records the route as dst_orig with
+bpf_skb_set_xfrm_info() is self-contained: the overwrite is in the helper,
+so the first packet that calls it panics inside bpf_skb_set_xfrm_info() on
+a CONFIG_DEBUG_NET=y build with panic_on_warn=1.
+
+An interface with a configured if_id shows its own defect without any
+other patch: it drops the packet as a link failure without consulting the
+outbound policy. And a clone made after the metadata was attached consumes
+the route before the original packet arrives.
+
+Fixes: 94151f5aa966 ("xfrm: interface: Add unstable helpers for setting/getting XFRM metadata from TC-BPF")
+Link: https://lore.kernel.org/netdev/DMZJS8O5A4YX.9T2P4DT0DAB7@gmail.com/
+Cc: stable@vger.kernel.org
+Reviewed-by: Victor Nogueira <victor@mojatatu.com>
+Signed-off-by: Jamal Hadi Salim <jhs@mojatatu.com>
+Reviewed-by: Eyal Birger <eyal.birger@gmail.com>
+Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- security/keys/trusted-keys/trusted_tee.c | 86 ++++++++++++++++++------
- 1 file changed, 65 insertions(+), 21 deletions(-)
+ include/net/xfrm.h             |    2 --
+ net/core/filter.c              |    8 --------
+ net/xfrm/xfrm_interface_bpf.c  |   19 ++++++++-----------
+ net/xfrm/xfrm_interface_core.c |   22 ++++++++++++----------
+ 4 files changed, 20 insertions(+), 31 deletions(-)
 
-diff --git a/security/keys/trusted-keys/trusted_tee.c b/security/keys/trusted-keys/trusted_tee.c
-index aa3d477de6db5..fd887ee1d710c 100644
---- a/security/keys/trusted-keys/trusted_tee.c
-+++ b/security/keys/trusted-keys/trusted_tee.c
-@@ -9,6 +9,7 @@
- #include <linux/err.h>
- #include <linux/key-type.h>
- #include <linux/module.h>
-+#include <linux/mutex.h>
- #include <linux/slab.h>
- #include <linux/string.h>
- #include <linux/tee_drv.h>
-@@ -56,6 +57,8 @@ struct trusted_key_tee_private {
- };
+--- a/include/net/xfrm.h
++++ b/include/net/xfrm.h
+@@ -2175,8 +2175,6 @@ static inline bool xfrm6_local_dontfrag(
+ #if (IS_BUILTIN(CONFIG_XFRM_INTERFACE) && IS_ENABLED(CONFIG_DEBUG_INFO_BTF)) || \
+     (IS_MODULE(CONFIG_XFRM_INTERFACE) && IS_ENABLED(CONFIG_DEBUG_INFO_BTF_MODULES))
  
- static struct trusted_key_tee_private pvt_data;
-+/* Do not hold this mutex across key type registration or unregistration. */
-+static DEFINE_MUTEX(trusted_key_tee_mutex);
- 
- /*
-  * Have the TEE seal(encrypt) the symmetric key
-@@ -67,6 +70,12 @@ static int trusted_tee_seal(struct trusted_key_payload *p, char *datablob)
- 	struct tee_param param[4];
- 	struct tee_shm *reg_shm = NULL;
- 
-+	mutex_lock(&trusted_key_tee_mutex);
-+	if (!pvt_data.ctx) {
-+		ret = -ENODEV;
-+		goto out_unlock;
-+	}
-+
- 	memset(&inv_arg, 0, sizeof(inv_arg));
- 	memset(&param, 0, sizeof(param));
- 
-@@ -74,7 +83,8 @@ static int trusted_tee_seal(struct trusted_key_payload *p, char *datablob)
- 					      sizeof(p->key) + sizeof(p->blob));
- 	if (IS_ERR(reg_shm)) {
- 		dev_err(pvt_data.dev, "shm register failed\n");
--		return PTR_ERR(reg_shm);
-+		ret = PTR_ERR(reg_shm);
-+		goto out_unlock;
- 	}
- 
- 	inv_arg.func = TA_CMD_SEAL;
-@@ -100,7 +110,8 @@ static int trusted_tee_seal(struct trusted_key_payload *p, char *datablob)
- 	}
- 
- 	tee_shm_free(reg_shm);
+-extern struct metadata_dst __percpu *xfrm_bpf_md_dst;
 -
-+out_unlock:
-+	mutex_unlock(&trusted_key_tee_mutex);
- 	return ret;
- }
+ int register_xfrm_interface_bpf(void);
  
-@@ -114,6 +125,12 @@ static int trusted_tee_unseal(struct trusted_key_payload *p, char *datablob)
- 	struct tee_param param[4];
- 	struct tee_shm *reg_shm = NULL;
+ #else
+--- a/net/core/filter.c
++++ b/net/core/filter.c
+@@ -5958,14 +5958,6 @@ static const struct bpf_func_proto bpf_b
  
-+	mutex_lock(&trusted_key_tee_mutex);
-+	if (!pvt_data.ctx) {
-+		ret = -ENODEV;
-+		goto out_unlock;
-+	}
-+
- 	memset(&inv_arg, 0, sizeof(inv_arg));
- 	memset(&param, 0, sizeof(param));
+ #ifdef CONFIG_XFRM
  
-@@ -121,7 +138,8 @@ static int trusted_tee_unseal(struct trusted_key_payload *p, char *datablob)
- 					      sizeof(p->key) + sizeof(p->blob));
- 	if (IS_ERR(reg_shm)) {
- 		dev_err(pvt_data.dev, "shm register failed\n");
--		return PTR_ERR(reg_shm);
-+		ret = PTR_ERR(reg_shm);
-+		goto out_unlock;
- 	}
- 
- 	inv_arg.func = TA_CMD_UNSEAL;
-@@ -147,7 +165,8 @@ static int trusted_tee_unseal(struct trusted_key_payload *p, char *datablob)
- 	}
- 
- 	tee_shm_free(reg_shm);
+-#if (IS_BUILTIN(CONFIG_XFRM_INTERFACE) && IS_ENABLED(CONFIG_DEBUG_INFO_BTF)) || \
+-    (IS_MODULE(CONFIG_XFRM_INTERFACE) && IS_ENABLED(CONFIG_DEBUG_INFO_BTF_MODULES))
 -
-+out_unlock:
-+	mutex_unlock(&trusted_key_tee_mutex);
- 	return ret;
- }
- 
-@@ -161,13 +180,20 @@ static int trusted_tee_get_random(unsigned char *key, size_t key_len)
- 	struct tee_param param[4];
- 	struct tee_shm *reg_shm = NULL;
- 
-+	mutex_lock(&trusted_key_tee_mutex);
-+	if (!pvt_data.ctx) {
-+		ret = -ENODEV;
-+		goto out_unlock;
-+	}
-+
- 	memset(&inv_arg, 0, sizeof(inv_arg));
- 	memset(&param, 0, sizeof(param));
- 
- 	reg_shm = tee_shm_register_kernel_buf(pvt_data.ctx, key, key_len);
- 	if (IS_ERR(reg_shm)) {
- 		dev_err(pvt_data.dev, "key shm register failed\n");
--		return PTR_ERR(reg_shm);
-+		ret = PTR_ERR(reg_shm);
-+		goto out_unlock;
- 	}
- 
- 	inv_arg.func = TA_CMD_GET_RANDOM;
-@@ -189,7 +215,8 @@ static int trusted_tee_get_random(unsigned char *key, size_t key_len)
- 	}
- 
- 	tee_shm_free(reg_shm);
+-struct metadata_dst __percpu *xfrm_bpf_md_dst;
+-EXPORT_SYMBOL_GPL(xfrm_bpf_md_dst);
 -
-+out_unlock:
-+	mutex_unlock(&trusted_key_tee_mutex);
- 	return ret;
- }
- 
-@@ -205,50 +232,67 @@ static int optee_ctx_match(struct tee_ioctl_version_data *ver, const void *data)
- static int trusted_key_probe(struct device *dev)
+-#endif
+-
+ BPF_CALL_5(bpf_skb_get_xfrm_state, struct sk_buff *, skb, u32, index,
+ 	   struct bpf_xfrm_state *, to, u32, size, u64, flags)
  {
- 	struct tee_client_device *rng_device = to_tee_client_device(dev);
-+	struct tee_context *ctx;
- 	int ret;
- 	struct tee_ioctl_open_session_arg sess_arg;
+--- a/net/xfrm/xfrm_interface_bpf.c
++++ b/net/xfrm/xfrm_interface_bpf.c
+@@ -70,16 +70,9 @@ __bpf_kfunc int bpf_skb_set_xfrm_info(st
+ 	if (unlikely(skb_metadata_dst(skb)))
+ 		return -EINVAL;
  
-+	mutex_lock(&trusted_key_tee_mutex);
-+	if (pvt_data.ctx) {
-+		ret = -EBUSY;
-+		goto out_unlock;
-+	}
-+
- 	memset(&sess_arg, 0, sizeof(sess_arg));
- 
--	pvt_data.ctx = tee_client_open_context(NULL, optee_ctx_match, NULL,
--					       NULL);
--	if (IS_ERR(pvt_data.ctx))
--		return -ENODEV;
-+	ctx = tee_client_open_context(NULL, optee_ctx_match, NULL, NULL);
-+	if (IS_ERR(ctx)) {
-+		ret = -ENODEV;
-+		goto out_unlock;
-+	}
- 
- 	memcpy(sess_arg.uuid, rng_device->id.uuid.b, TEE_IOCTL_UUID_LEN);
- 	sess_arg.clnt_login = TEE_IOCTL_LOGIN_REE_KERNEL;
- 	sess_arg.num_params = 0;
- 
--	ret = tee_client_open_session(pvt_data.ctx, &sess_arg, NULL);
-+	ret = tee_client_open_session(ctx, &sess_arg, NULL);
- 	if ((ret < 0) || (sess_arg.ret != 0)) {
- 		dev_err(dev, "tee_client_open_session failed, err: %x\n",
- 			sess_arg.ret);
- 		ret = -EINVAL;
- 		goto out_ctx;
- 	}
-+	pvt_data.ctx = ctx;
- 	pvt_data.session_id = sess_arg.session;
+-	if (!xfrm_bpf_md_dst) {
+-		struct metadata_dst __percpu *tmp;
 -
--	ret = register_key_type(&key_type_trusted);
--	if (ret < 0)
--		goto out_sess;
--
- 	pvt_data.dev = dev;
-+	mutex_unlock(&trusted_key_tee_mutex);
+-		tmp = metadata_dst_alloc_percpu(0, METADATA_XFRM, GFP_ATOMIC);
+-		if (!tmp)
+-			return -ENOMEM;
+-		if (cmpxchg(&xfrm_bpf_md_dst, NULL, tmp))
+-			metadata_dst_free_percpu(tmp);
+-	}
+-	md_dst = this_cpu_ptr(xfrm_bpf_md_dst);
++	md_dst = metadata_dst_alloc(0, METADATA_XFRM, GFP_ATOMIC);
++	if (unlikely(!md_dst))
++		return -ENOMEM;
  
--	return 0;
-+	ret = register_key_type(&key_type_trusted);
-+	if (!ret)
-+		return 0;
+ 	info = &md_dst->u.xfrm_info;
  
--out_sess:
--	tee_client_close_session(pvt_data.ctx, pvt_data.session_id);
-+	mutex_lock(&trusted_key_tee_mutex);
-+	tee_client_close_session(ctx, pvt_data.session_id);
- out_ctx:
--	tee_client_close_context(pvt_data.ctx);
--
-+	tee_client_close_context(ctx);
-+	pvt_data.ctx = NULL;
-+	pvt_data.dev = NULL;
-+	pvt_data.session_id = 0;
-+out_unlock:
-+	mutex_unlock(&trusted_key_tee_mutex);
- 	return ret;
- }
+@@ -88,7 +81,11 @@ __bpf_kfunc int bpf_skb_set_xfrm_info(st
+ 	skb_dst_force(skb);
+ 	info->dst_orig = skb_dst(skb);
  
- static int trusted_key_remove(struct device *dev)
- {
- 	unregister_key_type(&key_type_trusted);
-+
-+	mutex_lock(&trusted_key_tee_mutex);
- 	tee_client_close_session(pvt_data.ctx, pvt_data.session_id);
- 	tee_client_close_context(pvt_data.ctx);
-+	pvt_data.ctx = NULL;
-+	pvt_data.dev = NULL;
-+	pvt_data.session_id = 0;
-+	mutex_unlock(&trusted_key_tee_mutex);
- 
+-	dst_hold((struct dst_entry *)md_dst);
++	/* The metadata dst releases dst_orig when it is freed, so the
++	 * reference the skb held is stolen rather than dropped. The dst
++	 * allocated above is handed to the skb with its single reference.
++	 */
++	skb_dstref_steal(skb);
+ 	skb_dst_set(skb, (struct dst_entry *)md_dst);
  	return 0;
  }
--- 
-2.53.0
-
+--- a/net/xfrm/xfrm_interface_core.c
++++ b/net/xfrm/xfrm_interface_core.c
+@@ -425,6 +425,7 @@ static int xfrmi_rcv_cb(struct sk_buff *
+ static int
+ xfrmi_xmit2(struct sk_buff *skb, struct net_device *dev, struct flowi *fl)
+ {
++	struct xfrm_md_info *md_info = skb_xfrm_md_info(skb);
+ 	struct xfrm_if *xi = netdev_priv(dev);
+ 	struct dst_entry *dst = skb_dst(skb);
+ 	unsigned int length = skb->len;
+@@ -435,25 +436,26 @@ xfrmi_xmit2(struct sk_buff *skb, struct
+ 	int mtu;
+ 
+ 	if (xi->p.collect_md) {
+-		struct xfrm_md_info *md_info = skb_xfrm_md_info(skb);
+-
+ 		if (unlikely(!md_info))
+ 			return -EINVAL;
+ 
+ 		if_id = md_info->if_id;
+ 		fl->flowi_oif = md_info->link;
+-		if (md_info->dst_orig) {
+-			struct dst_entry *tmp_dst = dst;
+-
+-			dst = md_info->dst_orig;
+-			skb_dst_set(skb, dst);
+-			md_info->dst_orig = NULL;
+-			dst_release(tmp_dst);
+-		}
+ 	} else {
+ 		if_id = xi->p.if_id;
+ 	}
+ 
++	/* The metadata dst carries the route the packet is still to be
++	 * transformed for, and the lookup below takes the address family from
++	 * the dst it is given. Put that route back, taking our own reference:
++	 * the metadata dst keeps its own, as a clone of this skb shares it.
++	 */
++	if (md_info && md_info->dst_orig) {
++		dst = dst_clone(md_info->dst_orig);
++		skb_dst_drop(skb);
++		skb_dst_set(skb, dst);
++	}
++
+ 	dst_hold(dst);
+ 	dst = xfrm_lookup_with_ifid(xi->net, dst, fl, NULL, 0, if_id);
+ 	if (IS_ERR(dst)) {
 
 
