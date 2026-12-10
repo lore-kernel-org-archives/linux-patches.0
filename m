@@ -1,54 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915179;
-	b=t9qI7Em1O6btmLKoSlpENCEPOn6Zq4vJM5JqUFB3qWBAa/EN/0kooAtRqR3+QghWYmN1
-	 bWrB3s9axiNHHxHdnSeS4zWpfKRdn+4hLtmLdxMsBgjcR9EyZL8171fALilzBj5UvQV58
-	 ySd+KQpHTYoonfS5doknBByrVA6sPsKw/zcdIqWwSoql7JjV22xp94xb9bLZjP47gcfam
-	 VKszWr4iEIJ6c3Q6Dgq3DmuKzrrabcCprygNBGFT88Y9mCl7OhIyvVNpUpPidc+fF3NrX
-	 DaSMLGLz2XfxVoaNYGzmaeNE5O4yFp/VFDotoyhcTeA6m4MT4v3Xybt/ey2d0T7CPbg==
+	t=1796915182;
+	b=xTGx9Yr6UJToJVG5esZgJB8CLsI44zmpfZCcJG7nmUhE75JQdX2J1biFTOS7sw/RzvC1
+	 iLYua7l1v1T4tR37Hj0ahNggecOPxgHnkAKztKeHlwLOS2JSOaMB5f69hWqLAjath+z8D
+	 prwZZIVdOfqL1+f22CNijCdtlPzgB8KhQ1qqe3agafkPwXiI7KMWdFWDnxmwkw/00+EcL
+	 MpCziLnq+p4aG7Pp36LRuupzMjDldqRlyO6V89QOf/nPxOrqPqPWg7fuVQOhDG68O6ppl
+	 GjzEoZy9DBEd5x9VL2rnLUk30m0lCdZ6xe5pBZwqo3t0zPVkYVXCR1QbnbfKhV3KTVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915179;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915182;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=CynJSYqxIN5f6lLgjVd8sfVIGeh/zpK/H8JD/QtvcFU=;
-	b=XccUrHr/fBXz1tHwZskQEI+ihlpPXBEq6Njd0ml9xlcFKyp/eMUScXVAiH1NatIPufLL
-	 b7PiEatxT/r7TELXegvgVc2cV2U+9Vznh9XQmyZoeQQadar+Y7o/PnW3AzjT7Q7If9UdI
-	 aPoiTtwpPLSnw1RteRL6ld6sxr2ptOd+9nh2eX8fCPQxwWCR1Cu5zNFmAU7ggioA0+FCY
-	 K+cHjOc16j3l7ieC8MxzwueuL4/dDf3zvMXNcCeGaDZdFNmUIoL0Ig113Y7IQKzvFoJII
-	 2ZtGqqJZRUZP448BLHdu6Aja3NwASez4hiRvcUObZ9cIUAxYaU44hSYIAG4Y2C2ondw==
+	bh=xy81VOCB6r/Q2yKA/3Hss1AksCokMI43UZbBr4JFvVg=;
+	b=J/6ZSgAHyP6xigkc59bhkcV9U39Vv29h10IRL39ZVwQuBOi9Hs3DkUMa30mFv0EUuTeA
+	 t2mi7VcR/bSnRhNeaVXc4HedcSXpS5ofhi/o90EcfOKG3nIX+pN/nKoX47wlC6FGfZZ7S
+	 98cao9lK5TnjRU8LWsErGf6A6uUxwJVZ0Nooln5Nf/368qwGVoRKRFiv/Oe0LvT/V9o7x
+	 N+CTw6+fPKRLBCxsP98I9K9KLRf1JfviBxlCMLOebS4MHrUKdPWfaDSH7EVEK92RDA9hL
+	 +cLVqiD0d6amu6fkRQFmPxKHxGbsnZjTvxbejBaFu4DJR5IdNOD08nmbpLiG1xbCaLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kwe1I4Ee;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1SYnYvFq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF1D1606A31A;
-	Thu, 10 Dec 2026 15:06:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95964606A31A;
+	Thu, 10 Dec 2026 15:06:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kwe1I4Ee
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 159C91F0092B;
-	Thu, 10 Dec 2026 15:06:18 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1SYnYvFq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E49091F0092B;
+	Thu, 10 Dec 2026 15:06:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915179;
-	bh=CynJSYqxIN5f6lLgjVd8sfVIGeh/zpK/H8JD/QtvcFU=;
+	s=korg; t=1796915182;
+	bh=xy81VOCB6r/Q2yKA/3Hss1AksCokMI43UZbBr4JFvVg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kwe1I4EeDQGr/zQBGYzIxnAh34edTcTjXl6+HlAfiJLiPDZCg17jaj6AXd95/wM+6
-	 Kvv/tjZgEcB+iLTagETNv5dqYBA6S4TaVVx1tn3BNPvsQO4AjsbV5qzUj+h5CukdJ7
-	 UC+d3mepT1U1q6BvcODXpML2ddMFWjT+gzGq2PcI=
+	b=1SYnYvFqapGYk+E/IBS05HslhyzMPS8Vf04ICAOb67QFBvK6HLvaIwnuCvp+T/0gJ
+	 P6+aBfXA62r0VgRvz8UKUeH9L+/w7D4LZH5oG2rwzaVdT1L8ZIaG/P6ndtg2uXAuyT
+	 Ik/j2t9FC0CRzqI48yLgxE7UBk7nsfpXpVOQ56ro=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Pin-yen Lin <treapking@google.com>,
-	Joshua Washington <joshwash@google.com>,
-	Harshitha Ramamurthy <hramamurthy@google.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 514/592] gve: Fix link flap after ethtool ops
-Date: Thu, 10 Dec 2026 14:39:45 +0100
-Message-ID: <20261210134045.261109557@linuxfoundation.org>
+	Chris Down <chris@chrisdown.name>,
+	Tejun Heo <tj@kernel.org>
+Subject: [PATCH 6.12 532/592] cgroup: Fix divide error on long fractions in cgroup_parse_float()
+Date: Thu, 10 Dec 2026 14:40:03 +0100
+Message-ID: <20261210134045.695561471@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -70,152 +67,132 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Pin-yen Lin <treapking@google.com>
+From: Chris Down <chris@chrisdown.name>
 
-[ Upstream commit b1a53c452457d003909ea5a55fb8190012dac947 ]
+commit 4ac4766e93f3873844ce4522d84c95e67f6dd2ad upstream.
 
-When modifying device features via ethtool, GVE causes a short link-down
-after the ethtool command completes, which can break scripts that use
-the network interface right after the ethtool command.
+cgroup_parse_float() parses the decimal values written to
+cpu.uclamp.min, cpu.uclamp.max and io.cost.qos. When there are too many
+digits, it rounds the fraction with:
 
-This issue was discovered and actually triggered by the
-drivers/net/ping.py selftest. Modifying checksum offload features via
-ethtool caused a transient carrier drop ("Lost carrier", DHCP lease lost),
-causing the immediate ping invocation to fail.
+  frac = DIV_ROUND_CLOSEST_ULL(frac, power_of_ten(flen - dec_shift));
 
-Fix it by calling gve_turnup_and_check_status() in gve_queues_start()
-instead of deferring the link status update to the service task, so the
-carrier status is updated synchronously before returning to userspace.
+do_div() takes a 32-bit divisor, so power_of_ten() is
+truncated to its low 32 bits. That gives the wrong divisor from
+10^10 onwards and zero at 10^32, because 2^32 divides 10^32.
 
-Take netdev_lock() around the link status update in gve_service_task(),
-so that it is serialized with the synchronous update. All other callers
-of gve_handle_link_status() already hold the instance lock.
-Still queue the service task after the synchronous update, so that a
-reset requested while the service task was disabled during gve_reset()
-or suspend is handled once the queues come back up.
+This means that as it is now, writing "0." followed by 34 zeros to
+cpu.uclamp.min or cpu.uclamp.max divides by zero.
 
-This change was tested using the DQO RDA queue format.
+The files belong to whoever owns the cgroup, so the owner of a
+delegated subtree can do the same without any privilege:
 
+  # mkdir /sys/fs/cgroup/d
+  # cd /sys/fs/cgroup/d
+  # chown 1000:1000 . cgroup.procs cgroup.subtree_control cgroup.threads
+  # echo +cpu > cgroup.subtree_control
+  # setpriv --reuid=1000 --regid=1000 --clear-groups sh
+  $ mkdir x
+  $ echo 0.0000000000000000000000000000000000 > x/cpu.uclamp.min
+
+  Oops: divide error: 0000 [#1] SMP KASAN NOPTI
+  CPU: 3 UID: 1000 PID: 178 Comm: sh Not tainted 7.4.0-rc1
+  RIP: 0010:cgroup_parse_float (kernel/cgroup/cgroup.c:7553)
+  RCX: 0000000000000000
+  Call Trace:
+   cpu_uclamp_write (kernel/sched/core.c:9677 kernel/sched/core.c:9700)
+   kernfs_fop_write_iter (fs/kernfs/file.c:345)
+   vfs_write (fs/read_write.c:595 fs/read_write.c:687)
+   ksys_write (fs/read_write.c:739)
+   do_syscall_64 (arch/x86/entry/syscall_64.c:84)
+   entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
+
+Unfortunately the writer dies holding the kernfs active reference on
+cpu.uclamp.min, so subsequent operations deadlock in kernfs_drain(),
+even in unrelated cgroups:
+
+  task:rmdir state:D
+   kernfs_drain (fs/kernfs/dir.c:539)
+   __kernfs_remove (fs/kernfs/dir.c:1578)
+   kernfs_remove_by_name_ns (fs/kernfs/dir.c:1796)
+   cgroup_addrm_files (kernel/cgroup/cgroup.c:4596)
+   css_clear_dir (kernel/cgroup/cgroup.c:1770)
+   kill_css_sync (kernel/cgroup/cgroup.c:6274)
+   cgroup_destroy_locked (kernel/cgroup/cgroup.c:6394)
+   cgroup_rmdir (kernel/cgroup/cgroup.c:6442)
+   [...]
+  task:mkdir state:D
+   __mutex_lock (kernel/locking/mutex.c:821)
+   cgroup_kn_lock_live (kernel/cgroup/cgroup.c:1713)
+   cgroup_mkdir (kernel/cgroup/cgroup.c:6161)
+   [...]
+
+To fix this, stop scanning the fraction as a number, and leave any
+trailing digits alone. That avoids needing to divide, and thus the risk
+of overflow.
+
+(Dividing with div64_u64() and capping the exponent would also solve
+this, but it would keep scanning the fraction into an s64, which long
+fractions can still overflow. kstrtodec64() truncates rather than
+rounds and is inconveniently too new for most stable trees, so let's do
+it this way.)
+
+Fixes: a5e112e6424a ("cgroup: add cgroup_parse_float()")
 Cc: stable@vger.kernel.org
-Fixes: 3b7cc73628ff ("gve: Use link status register to report link status")
-Signed-off-by: Pin-yen Lin <treapking@google.com>
-Reviewed-by: Joshua Washington <joshwash@google.com>
-Signed-off-by: Harshitha Ramamurthy <hramamurthy@google.com>
-Link: https://patch.msgid.link/20261109182036.2910559-5-hramamurthy@google.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ Pin-yen: no ctrl_ops or instance lock; read device_status directly and
-  hold rtnl_lock() for the service task's link update ]
-Signed-off-by: Pin-yen Lin <treapking@google.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Signed-off-by: Chris Down <chris@chrisdown.name>
+Signed-off-by: Tejun Heo <tj@kernel.org>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/net/ethernet/google/gve/gve_main.c | 63 ++++++++++++----------
- 1 file changed, 36 insertions(+), 27 deletions(-)
+ kernel/cgroup/cgroup.c |   29 ++++++++++++++++++++---------
+ 1 file changed, 20 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/net/ethernet/google/gve/gve_main.c b/drivers/net/ethernet/google/gve/gve_main.c
-index 34e1e421cef85..892bed5000a29 100644
---- a/drivers/net/ethernet/google/gve/gve_main.c
-+++ b/drivers/net/ethernet/google/gve/gve_main.c
-@@ -1399,6 +1399,34 @@ static void gve_queues_mem_remove(struct gve_priv *priv)
- 	gve_queues_mem_free(priv, &tx_alloc_cfg, &rx_alloc_cfg);
- }
+--- a/kernel/cgroup/cgroup.c
++++ b/kernel/cgroup/cgroup.c
+@@ -32,6 +32,7 @@
  
-+static void gve_handle_link_status(struct gve_priv *priv, bool link_status)
-+{
-+	ASSERT_RTNL();
+ #include <linux/bpf-cgroup.h>
+ #include <linux/cred.h>
++#include <linux/ctype.h>
+ #include <linux/errno.h>
+ #include <linux/init_task.h>
+ #include <linux/kernel.h>
+@@ -7143,18 +7144,28 @@ static u64 power_of_ten(int power)
+ int cgroup_parse_float(const char *input, unsigned dec_shift, s64 *v)
+ {
+ 	s64 whole, frac = 0;
+-	int fstart = 0, fend = 0, flen;
++	int wlen = 0;
++	unsigned int i;
++	const char *p;
+ 
+-	if (!sscanf(input, "%lld.%n%lld%n", &whole, &fstart, &frac, &fend))
+-		return -EINVAL;
+-	if (frac < 0)
++	if (sscanf(input, "%lld%n", &whole, &wlen) != 1)
+ 		return -EINVAL;
+ 
+-	flen = fend > fstart ? fend - fstart : 0;
+-	if (flen < dec_shift)
+-		frac *= power_of_ten(dec_shift - flen);
+-	else
+-		frac = DIV_ROUND_CLOSEST_ULL(frac, power_of_ten(flen - dec_shift));
++	p = input + wlen;
++	if (*p == '.')
++		p++;
 +
-+	if (!gve_get_napi_enabled(priv))
-+		return;
++	for (i = 0; i <= dec_shift; i++) {
++		int digit = 0;
 +
-+	if (link_status == netif_carrier_ok(priv->dev))
-+		return;
++		if (isdigit(*p))
++			digit = *p++ - '0';
 +
-+	if (link_status) {
-+		netdev_info(priv->dev, "Device link is up.\n");
-+		netif_carrier_on(priv->dev);
-+	} else {
-+		netdev_info(priv->dev, "Device link is down.\n");
-+		netif_carrier_off(priv->dev);
++		if (i < dec_shift)
++			frac = frac * 10 + digit;
++		else if (digit >= 5)
++			frac++;
 +	}
-+}
-+
-+static void gve_turnup_and_check_status(struct gve_priv *priv)
-+{
-+	u32 status;
-+
-+	gve_turnup(priv);
-+	status = ioread32be(&priv->reg_bar0->device_status);
-+	gve_handle_link_status(priv, GVE_DEVICE_STATUS_LINK_STATUS_MASK & status);
-+}
-+
- /* The passed-in queue memory is stored into priv and the queues are made live.
-  * No memory is allocated. Passed-in memory is freed on errors.
-  */
-@@ -1460,7 +1488,7 @@ static int gve_queues_start(struct gve_priv *priv,
- 			  round_jiffies(jiffies +
- 				msecs_to_jiffies(priv->stats_report_timer_period)));
  
--	gve_turnup(priv);
-+	gve_turnup_and_check_status(priv);
- 	queue_work(priv->gve_wq, &priv->service_task);
- 	priv->interface_up_cnt++;
+ 	*v = whole * power_of_ten(dec_shift) + frac;
  	return 0;
-@@ -1603,23 +1631,6 @@ static int gve_add_xdp_queues(struct gve_priv *priv)
- 	return err;
- }
- 
--static void gve_handle_link_status(struct gve_priv *priv, bool link_status)
--{
--	if (!gve_get_napi_enabled(priv))
--		return;
--
--	if (link_status == netif_carrier_ok(priv->dev))
--		return;
--
--	if (link_status) {
--		netdev_info(priv->dev, "Device link is up.\n");
--		netif_carrier_on(priv->dev);
--	} else {
--		netdev_info(priv->dev, "Device link is down.\n");
--		netif_carrier_off(priv->dev);
--	}
--}
--
- static int gve_set_xdp(struct gve_priv *priv, struct bpf_prog *prog,
- 		       struct netlink_ext_ack *extack)
- {
-@@ -2015,15 +2026,6 @@ static void gve_turnup(struct gve_priv *priv)
- 	gve_set_napi_enabled(priv);
- }
- 
--static void gve_turnup_and_check_status(struct gve_priv *priv)
--{
--	u32 status;
--
--	gve_turnup(priv);
--	status = ioread32be(&priv->reg_bar0->device_status);
--	gve_handle_link_status(priv, GVE_DEVICE_STATUS_LINK_STATUS_MASK & status);
--}
--
- static struct gve_notify_block *gve_get_tx_notify_block(struct gve_priv *priv,
- 							unsigned int txqueue)
- {
-@@ -2285,7 +2287,14 @@ static void gve_service_task(struct work_struct *work)
- 	gve_handle_status(priv, status);
- 
- 	gve_handle_reset(priv);
-+
-+	/* Serialize with the synchronous link status updates, which all run
-+	 * under rtnl_lock.
-+	 */
-+	rtnl_lock();
-+	status = ioread32be(&priv->reg_bar0->device_status);
- 	gve_handle_link_status(priv, GVE_DEVICE_STATUS_LINK_STATUS_MASK & status);
-+	rtnl_unlock();
- }
- 
- static void gve_set_netdev_xdp_features(struct gve_priv *priv)
--- 
-2.53.0
-
 
 
