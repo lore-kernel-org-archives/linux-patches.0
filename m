@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910963;
-	b=KQn1f8Ve9x+brITBgSOC3R+sUsYEGofJ+tpIDzXIpO7qB8kLzOp+ZH8zzZhxr/Ubk2Xc
-	 7ECJyX86LsSx8E/MI/ASbDBOMJYckNIB1A9PL+RtSfRxzldaYyAjQP4cdUpi2peOAzC7s
-	 EFqLDHt68AEXeKpR4dWByUsQlpjdj8bOCD64rzIGaR27CcVc6i9Tf3FlTER3hHLBkYOcB
-	 83ZFyskmdlvqs40DXP4XHyizTwutzHOX0UxLI4hPRVqqeobj2OlMhNkuKvKWywAAxk0cE
-	 lJPdkr9O42OS7TUzBBhmdMq9mBvJ+2RmGlo2ta2nGbD8HyI9rwNREM7SU9OH9Hj5m6A==
+	t=1796910966;
+	b=PEIICguvFq0zJs5zgwowWi1FeEny/ZsvF36i1Ifwv7hxIZdzt22lJ7EzYjo3BUPhpwMx
+	 O5WEgvKE+1I3ExvLkjvyzsTk2FGsvX1iG+bofBHwzfhzlYKxdkdgbSoLTzproNw8qFxN/
+	 N3y1QnNquqiyBx/S6xPUqbK8Ykbixz7YdsvfZ72cY5IJFbiZnFLVtKuxzcQKKWjyZw7U7
+	 tS9gXPZ5acQJHT395WVgv0B0t47jqJq9d3mX5jNFG+/QAl3TcA91Bjs/yhO/RqUTBxPMm
+	 bPBO1WX/7NZVUDObqSP3rThoi5XXkv+aJqpXni6wcgGFJrty4A3aLn1mgmGJt9aWVTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910963;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910966;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=5hc2xAzvNE5bMZ7J0w0aXj9F1PUCvmiZuAyl3jE6pqk=;
-	b=Vc/h1FSMR/dShzhERoC9UYqgOpEk30/BiRYdMVq6WBP5K16K7GKv6KV0NkErgMwL5K6N
-	 tWkBm20W440klv6gaN7g42TFVSBlqueAfgTkLG2aVz/uDPi1bI2T/V5Dr+Cfvc7+YdOQH
-	 Zzq1LbzI0ln2EqSGjQwI/ib7gZD9Vx6mrfbUQpWXUiSFhGj3b1gTxSZ52lsCN8OhCf4AK
-	 J5mLoMGmvYrG+yjr1cuI34N1r22BYj0jAB5pSNSpw8R1C5vOllmVrmi+/DA70F6VBJnYE
-	 +FH7sV/3edWADRFEdLaCUVKUByRMV4azFte2oU4vrXixmkc7srodohnvhblm3alyQEA==
+	bh=ei3eH5Mx2jCIqvtRK1hZzQH0fi+q9NT8vr3gId6wPco=;
+	b=c9UnI3j31kyqfWsg1+G9OOiw+Ju3AbkoqR3uzX1zAotfXJkt2EexbMoASlyQ4uEOTwVA
+	 gfBpgT8nXBq7dhZV39Sm48HPCsylMvGmUMQ5Zoq7vRtMRhMKAHz7zIMpdcv5kUYE2tM0q
+	 onQ/7bJwy6MIwK7bTSeS8mMcZoK4jmKzdH8LEweFtErD+9AhuXs29H57piOO/FDQAt5CJ
+	 EjovAqiJta829zbqqAy371fAwUBTiPZn6nTsLbPSYhwhCzvMYE3mtWI1tQxWG/+f841Ft
+	 MJ53TeeA8fzbMb3l9dPIi0/0w1AnWzDx0KQVlNSs67XeTwuWzp62fO0l7e04j+Nn4pA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YJdpSSzQ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lpSNC6eY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3FD6606A32D;
-	Thu, 10 Dec 2026 13:56:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1AA6606A31A;
+	Thu, 10 Dec 2026 13:56:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YJdpSSzQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 223991F0092B;
-	Thu, 10 Dec 2026 13:56:02 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lpSNC6eY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5B301F00A06;
+	Thu, 10 Dec 2026 13:56:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910963;
-	bh=5hc2xAzvNE5bMZ7J0w0aXj9F1PUCvmiZuAyl3jE6pqk=;
+	s=korg; t=1796910966;
+	bh=ei3eH5Mx2jCIqvtRK1hZzQH0fi+q9NT8vr3gId6wPco=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YJdpSSzQJJp38+9zd8i11jrwmyhsrDEd5llH+8w7A/luzq1DRPqlsM9KOC5lTFnN0
-	 bQRqEoi/2x1Ipu+R63q3ntGow/KxJAcrIBmy8nR5SEFyTh1B7qMXNkU1m3yQhkjNLA
-	 HHlz5mmklxRNC6Y605HkgHYQfGlNpY5/8jPOclY4=
+	b=lpSNC6eY4BxJfodBSTFmPpyLtc9XMbZp3xOrr6pzq0r/sDKv0lE2PifnBdmf9HglF
+	 Corz10xQDtzi4NhsqXAPmYQmsduZ6QpVjDqSkFNiTvAgjNgFYSgf1cGl0sD66BwbJY
+	 lKPLcSy4/dfrVPeMPE+G+0I8w5/MFD5Hs8dX2lbM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Tariq Toukan <tariqt@nvidia.com>,
-	Jianbo Liu <jianbol@nvidia.com>,
-	Willem de Bruijn <willemb@google.com>,
+	Nguyen Thanh Nhat <nguyenthanhnhat397@gmail.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 300/509] net/mlx5e: TC, Fix parse_attr leak on branch attr alloc failure
-Date: Thu, 10 Dec 2026 14:37:27 +0100
-Message-ID: <20261210134031.304365285@linuxfoundation.org>
+Subject: [PATCH 7.3 283/509] ALSA: hda/realtek: Restore headset mic COEF and restart HP JD on init
+Date: Thu, 10 Dec 2026 14:37:10 +0100
+Message-ID: <20261210134030.845843681@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -69,59 +68,69 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Tariq Toukan <tariqt@nvidia.com>
+From: Nguyen Thanh Nhat <nguyenthanhnhat397@gmail.com>
 
-[ Upstream commit ce0791c3406eebf7e969c635da3b2feb30c302b5 ]
+[ Upstream commit 097bfe6923615945822c00eb7a1f6a2e00f63d98 ]
 
-alloc_branch_attr() gets the branch attribute from
-mlx5e_clone_flow_attr_for_post_act(), which also allocates its
-parse_attr. When the branch action cannot be offloaded, the error path
-frees the attribute but not its parse_attr, leaking it.
+alc2xx_fixup_headset_mic() configures vendor COEF 0x45 for CTIA
+combo-jack headset mic routing only during HDA_FIXUP_ACT_PRE_PROBE.
+Because COEF 0x45 is not preserved across S3 suspend/resume, the
+headset microphone stops working after waking from sleep.
 
-This happens, for example, when a police action's conform and exceed
-actions are both jumps: the exceed action fails with "Cannot offload
-flows with nested jumps".
+Commit 655a830a248d ("ALSA: hda/realtek: Fix distorted headphone audio
+on Acer Predator PHN16-71") pulses Reset HP JD (COEF 0x4a BIT(15)) on
+HDA_FIXUP_ACT_INIT for Acer Predator PHN16-71 (Realtek ALC245,
+1025:170f). However, restoring COEF 0x45 alone (0xc689 -> 0x5289) or
+pulsing COEF 0x4a BIT(15) before restoring COEF 0x45 still leaves
+headphone audio distorted and the headset mic non-working until the
+headset is unplugged and replugged. Restoring COEF 0x45 first and then
+pulsing COEF 0x4a BIT(15) restores both cleanly.
 
-Free the parse_attr too.
+Add 0x10ec0245 to alc_combo_jack_hp_jd_restart() and invoke both the
+COEF 0x45 update and alc_combo_jack_hp_jd_restart() during
+HDA_FIXUP_ACT_INIT in alc2xx_fixup_headset_mic(). This makes the
+PHN16-71-specific ALC245_FIXUP_ACER_HP_JD_RESET wrapper redundant, so
+remove it and point 1025:170f back to ALC245_FIXUP_ACER_MICMUTE_LED
+(which chains to ALC2XX_FIXUP_HEADSET_MIC).
 
-Found by LLM-assisted code inspection, while reviewing a fix for a
-double free on the same error path.
+Verified on Acer Predator PHN16-71 with a custom build of this tree
+across cold boot, S3 suspend/resume, and unplug/replug.
 
-Reproduced on ConnectX-6 Dx in switchdev mode, with kmemleak, by
-failing 50 times to offload such a filter on the uplink representor:
+An AI coding assistant was used to analyze the codec driver behavior
+and interpret COEF register values.
 
-  tc filter add dev $UPLINK ingress protocol ip flower skip_sw \
-          dst_ip 192.0.2.2 action police rate 1mbit burst 20k \
-          conform-exceed jump 1 / jump 1 action pass action drop
-
-Without this patch, kmemleak reported 29 unreferenced 4096-byte
-objects, all allocated by mlx5e_clone_flow_attr_for_post_act() from
-alloc_branch_attr(). With it, kmemleak reported none.
-
-Fixes: f86488cb4685 ("net/mlx5e: TC, initialize branch flow attributes")
-Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
-Reviewed-by: Jianbo Liu <jianbol@nvidia.com>
-Link: https://patch.msgid.link/20261126122316.599831-1-tariqt@nvidia.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Fixes: c8c0a03ec1be ("ALSA: hda/realtek - Fixed ASUS platform headset Mic issue")
+Signed-off-by: Nguyen Thanh Nhat <nguyenthanhnhat397@gmail.com>
+Link: https://patch.msgid.link/20261129162120.38166-1-nguyenthanhnhat397@gmail.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/mellanox/mlx5/core/en_tc.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ sound/hda/codecs/realtek/alc269.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-index 38dbda82c7496..ec38f15e17ea1 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-@@ -3915,7 +3915,8 @@ alloc_branch_attr(struct mlx5e_tc_flow *flow,
- 
- 	return err;
- out_err:
--	kfree(*cond_attr);
-+	kvfree(attr->parse_attr);
-+	kfree(attr);
- 	*cond_attr = NULL;
- 	return err;
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index b029250ee7d98..dccd6761b12a5 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -2880,6 +2880,7 @@ static void alc285_fixup_invalidate_dacs(struct hda_codec *codec,
+ static void alc_combo_jack_hp_jd_restart(struct hda_codec *codec)
+ {
+ 	switch (codec->core.vendor_id) {
++	case 0x10ec0245:
+ 	case 0x10ec0274:
+ 	case 0x10ec0294:
+ 	case 0x10ec0225:
+@@ -3788,6 +3789,10 @@ static void alc2xx_fixup_headset_mic(struct hda_codec *codec,
+ 		alc_update_coef_idx(codec, 0x45, 0xf<<12 | 1<<10, 5<<12);
+ 		spec->parse_flags |= HDA_PINCFG_HEADSET_MIC;
+ 		break;
++	case HDA_FIXUP_ACT_INIT:
++		alc_update_coef_idx(codec, 0x45, 0xf<<12 | 1<<10, 5<<12);
++		alc_combo_jack_hp_jd_restart(codec);
++		break;
+ 	}
  }
+ 
 -- 
 2.53.0
 
