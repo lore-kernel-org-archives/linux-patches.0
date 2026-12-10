@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916700;
-	b=1f0NkQrFGo/bYZuEp1w/gMFtPg9gfkp1PTNpClVKmuvq7w4yH03ZHgq0B2vN6cHsVc76
-	 RBFO3EH8Cogk0a6qImgiFb5wLJY8NT5ObsgusgiuU2TlVG/cZw6T2BO3auGyfv4Xea+e5
-	 PDL9Oh5KF4hvcqS63+zJFtgfnCpfieL17euz33vrEvwLoYVZd3nT2Xf7nwYNKOlB3K6Vp
-	 jUFQAqmZaKWMV0qWIEndq+styBam1Ig+z9oHHkrvZxKkVQ11e2aROnFtAjKzRthfV7w2X
-	 WSEqxrsec7yobbmFR//v7slCEIwL7Vo9/81iLxSbv32yqgPSbXW8zGeU/3oD9qVbbfg==
+	t=1796916703;
+	b=3IMxlW8BroU8YXGGXDUzCS1H8tCHqlsTYEzOhQnJJ/1qovdE29sKgAQuIptXqCjYsvmE
+	 Ko+NHDD8S/UyZp4i0rQZ6YIFNDL8FO6zg+ernN8TegpRjJJsQpaHsTOcPTf55aQsLGZJG
+	 W/3Pp64Lr2pIh/4QR3Gijs72/ShYueP4KkmMOjeXNa1tUKVVs3MnXtTAnlNeyIKCJ1hn6
+	 YinDGZ76PDET4kKSLyOHtGdlN9ZhSsTQVyi/BXUjsBNoTydU1T0EGAQbleWGc5N/4LtU9
+	 lKfP+0XIX7JWCrFTlG11X1LdEwIZYlNdpK0SYHATEoh+IyoPu/aMedewB6hfq9vYYRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916700;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916703;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=lvxJh6NmglWEmGYZ0vNqVdp1wKKunRsK4J3S8aI3noI=;
-	b=RDzHy/DwnjXKULshFS55kgje4MAqmYIEBFS3imyhp4tlcuFse2+9LEuSwHz+gbXYuEHD
-	 70Vv7Q3RHExOTkuB8csBi6oNoz62cN3ISpOsNOo/6IH+z9TbVM+w7gWmb9IohzDE4qtif
-	 IaZpHWmuim77vrSiD6YOUPxu8Z10AZKMyz7ZZdMiHm5kdi7K6e7A+IBMz72ZsscTlYjp0
-	 LUrJsipCJ2RPjoFTaE+czDhDgBpf5I3k7+71YN/pXA4ytq0q32fP6dKzKk7VY224B6nBV
-	 gAZgd9dzXe9Ou3wmUmiSy1fdXG/pViHe2f5+zovCpmCiF2ruiwqskHTRB/eckkofxng==
+	bh=X/nj6mx0zjpMfrBqp+lwSy4GACJmGQbZxcJENI3ls6g=;
+	b=n3TQfIhjqCszF+tuWgYmeR1qcjY8Rm1Dgr+/SG0GVWpGTvMGSm8WSN9a+v9uBzOJG64c
+	 V8ScIAIR48Bk/NIxRM84JKloN3Ma0dYyKsIjwbWisKrcVsKJd4vig5Sn4aa4+MayqQdQA
+	 3Zv9CQ7kHAz9CkFhs14lp1hJGEbmKIHqp3xIf/3HHT3DIhZ40Lhx9VK5P75KT9L2fWYFG
+	 JG+3OAPU1i4Kfo3EtEavBgJJX57OMjCJ0yLN/cRDzWCeOg0joMYoN5QFJA9BFUzGiLIqO
+	 C5BQK91Gs4e2T94/HhBWdhnQQJRF5Q52vxI99WwYTUXUtT26fWi7VomA26GzjtrOsnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=muj1dtl1;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iaS428ZW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 874A5606A32E;
-	Thu, 10 Dec 2026 15:31:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84801606A31D;
+	Thu, 10 Dec 2026 15:31:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=muj1dtl1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC6FB1F0092B;
-	Thu, 10 Dec 2026 15:31:39 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iaS428ZW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE3DF1F00A04;
+	Thu, 10 Dec 2026 15:31:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916700;
-	bh=lvxJh6NmglWEmGYZ0vNqVdp1wKKunRsK4J3S8aI3noI=;
+	s=korg; t=1796916703;
+	bh=X/nj6mx0zjpMfrBqp+lwSy4GACJmGQbZxcJENI3ls6g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=muj1dtl10aRRqg0jXQXLLk4UQ4I1efYigkcOaEdStKrKSnYVOm6k/q6FaqDTjAa8q
-	 3KHG02Mm0W06tRrKNkfqCVCVS9KWZYmIGn2Iaw5e/8r9xDSPNItoLuFooUM0S+BpAE
-	 ROkULpdzhCuki6/3D1LIVSME0q1QpXn+tbwmwsJM=
+	b=iaS428ZWLIavWxkswNz5Ymq0w8w1GRQD3B8cUls/VbT5zXcpmtKeAuWdThNtj3XaY
+	 P033iogRzZpHUSQ0gvdL4Cr11r/jIOWMjRpcrbDce8RqZxbEU/7Su4ANieTJZcd3KT
+	 oosbkl5VjpUxuL7fxNEFgdPefqfjWnfN/GCpNy98=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Shance Luo <luoshance@hygon.cn>,
-	"Borislav Petkov (AMD)" <bp@alien8.de>,
-	stable@kernel.org
-Subject: [PATCH 6.6 467/502] x86/CPU: Fix FPDSS on Hygon
-Date: Thu, 10 Dec 2026 14:40:15 +0100
-Message-ID: <20261210134035.494394171@linuxfoundation.org>
+	Alexei Starovoitov <alexei.starovoitov@gmail.com>,
+	Jerome Mohm <jrmmhm.kernel@eldare.de>,
+	Stefano Garzarella <sgarzare@redhat.com>,
+	Jakub Kicinski <kuba@kernel.org>
+Subject: [PATCH 6.6 468/502] vsock/bpf: fix zero-length, MSG_OOB and MSG_ERRQUEUE reads
+Date: Thu, 10 Dec 2026 14:40:16 +0100
+Message-ID: <20261210134035.522240622@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -68,36 +69,53 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Shance Luo <luoshance@hygon.cn>
+From: Jerome Mohm <jrmmhm.kernel@eldare.de>
 
-commit 4c2abd86d10720ce4a2330c2ca01cca39bd727ab upstream.
+commit a4b5c8d6de914d4a9d78b1f5a30e0e66c031d650 upstream.
 
-Hygon family 0x18 CPUs are affected by the same floating-point divider issue
-as AMD Zen1: the divider can leave partial results of previous operations
-behind, which another attacker thread can sample.
+On a vsock socket in a sockmap, vsock_bpf_recvmsg() sends zero-length,
+MSG_OOB and MSG_ERRQUEUE reads down the sockmap path whenever the psock
+queue has data or nothing is queued at all. That path copies from the
+psock queue and waits for data, and it handles none of these reads:
 
-Enable the mitigation.
+ - a zero-length read with data in the psock queue spins with the
+   socket lock held, and the delivery worker blocks on that lock;
+ - MSG_ERRQUEUE consumes stream bytes from the psock queue, and the
+   zero-length MSG_ERRQUEUE read that MSG_ZEROCOPY users make to collect
+   completions gets -EAGAIN or blocks instead of reading the error
+   queue;
+ - MSG_OOB consumes ordinary stream bytes or waits for data, where a
+   connected native socket returns -EOPNOTSUPP.
 
-Signed-off-by: Shance Luo <luoshance@hygon.cn>
-Signed-off-by: Borislav Petkov (AMD) <bp@alien8.de>
-Cc: <stable@kernel.org>
-Link: https://patch.msgid.link/20261119075330.961-1-luoshance@hygon.cn
+Hand these reads to __vsock_recvmsg(), the path of a socket outside a
+sockmap, which does not wait for any of them. They now take one path,
+so the order of the checks no longer matters.
+
+Discovered by an LLM.
+
+Fixes: 634f1a7110b4 ("vsock: support sockmap")
+Suggested-by: Alexei Starovoitov <alexei.starovoitov@gmail.com>
+Cc: stable@vger.kernel.org
+Signed-off-by: Jerome Mohm <jrmmhm.kernel@eldare.de>
+Acked-by: Stefano Garzarella <sgarzare@redhat.com>
+Link: https://patch.msgid.link/20261114-kbh3-1-022-fix-v2-v6-1-96b6029bbffa@eldare.de
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/x86/kernel/cpu/hygon.c |    3 +++
+ net/vmw_vsock/vsock_bpf.c |    3 +++
  1 file changed, 3 insertions(+)
 
---- a/arch/x86/kernel/cpu/hygon.c
-+++ b/arch/x86/kernel/cpu/hygon.c
-@@ -354,6 +354,9 @@ static void init_hygon(struct cpuinfo_x8
+--- a/net/vmw_vsock/vsock_bpf.c
++++ b/net/vmw_vsock/vsock_bpf.c
+@@ -80,6 +80,9 @@ static int vsock_bpf_recvmsg(struct sock
+ 	struct vsock_sock *vsk;
+ 	int copied;
  
- 	/* Hygon CPUs don't need fencing after x2APIC/TSC_DEADLINE MSR writes. */
- 	clear_cpu_cap(c, X86_FEATURE_APIC_MSRS_FENCE);
++	if (unlikely(!len || (flags & (MSG_OOB | MSG_ERRQUEUE))))
++		return __vsock_recvmsg(sk, msg, len, flags);
 +
-+	pr_notice_once("Hygon FPDSS bug detected, enabling mitigation.\n");
-+	msr_set_bit(MSR_AMD64_FP_CFG, MSR_AMD64_FP_CFG_ZEN1_DENORM_FIX_BIT);
- }
- 
- static void cpu_detect_tlb_hygon(struct cpuinfo_x86 *c)
+ 	psock = sk_psock_get(sk);
+ 	if (unlikely(!psock))
+ 		return __vsock_recvmsg(sk, msg, len, flags);
 
 
