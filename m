@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915704;
-	b=MD9hnTak15XasMbwqjyukzAl1XKoNSvfJS0mXdW5ulJ3fMRyEsphb0er8ybNWmeF4XDE
-	 ZuptRXw/J01cOm09j/aMWeAhwffWNY4AF0XfZ4OCPT/nNxfqyC6c+WIhgDtpGGc5jlLry
-	 vXbPlTzhRsSQv7b/TRL9TpY+U7wBp7HWFVuARo6VSypj6Fq3Q57W6u+xD1BG4SkDv1MTQ
-	 ynWTExvEy8MRKQc/fL2Ft9Eo9ISKD1EfshG0o2+AglRgp9DVPPZj+Sf4PdM5xbj7mKa08
-	 MuzEKVssHIPoG+RHsmGm3DsnNpe/pLFOO5mbtt+PH2qQqZjy+hFkJpaKs3a3CNDuQVQ==
+	t=1796915707;
+	b=x0KYOyfAB1MokB3nZeGjIxrYyRxFzVah/V5Ypk1tL9rWITF6o+bG/LuGcdVmg6Fz0MwK
+	 WrD/+mOOIck4ZcE9lvbyfK/A321oM9rldtWGsK7M8SJrwqclJSJbN53gTePB127Lk4ya2
+	 pWHM9aNdUCDMPpUhHFv8Cr7TV4n8MEs3F7z1Vb7UWaq+PwMuMfi0GU0yKrrAYy+bz1T98
+	 5mIcLIfcMvL7k03zDIotCo0lCN4K7pjwbc1gNkEEykZOS9u0rueO3t6XZZg/6b7ZKQMhu
+	 /vvCA4FZzQQ+3mH2Ocgig1iq34rSls/JJQPJhf9e7BEOXqGrKOchj1DSzHOa9K61wNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915704;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915707;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=CV4+gudRI7dsReTCmVclmL8AM2JV1GC90dzF4znkLDE=;
-	b=bBDHzImKbQaoIPjD2A/zR+IG9kkgIWGhJut8d9df+DDv3OwpjjOZ2nJQjkeYIxNL0j5O
-	 8Gzex7xO6qiPnqA78uSXIb9oKD7A1UtuVHS9xL1+X2TtvFuq9PT+nrk7jooY07ZULwOuX
-	 Ka/TUriolHNQ9Pvr01lISwKZnYa6qXClSIwml9BOqJuYgEDbXX8iw+OJ8/5i6v/vyHa2e
-	 2zR1uujUkQyqaPb5ODW8PT1JZvWmN2MBIjkokWit02eOi4Au7b0Xt02R+iV/m9I2UT2uW
-	 SIaHs9+AZo5SQvaLa1RNZ5e9UWtUrXHhclWtjcLOyeNBJgQimEm5GxFAWSzDka9Fk0Q==
+	bh=w1R79mbNJwRFSf0RSabnjA5vh8cvLjMQZS2qIGVALnU=;
+	b=QsAQt+oQ6QkqhY54HpPkGFpttUHPptwuAFSFbszcjhRKZsvWbyhypJ2CThsMXxPBEjG3
+	 YJV+dauJCUvWgbR4PJ228cEIJAifAhkI6vluThFFPul3ZniyZY0KUjkeCpo1i25KM0XSO
+	 IdekzbpQ8BajxaclYU64MTXCOhtnEFMShYgV8zIr0Y3QHhKre8S3Hf0a3dHylkStIrk9w
+	 Kl8kEzOuf86nPlD94icH308BqJ83qdFRenRYWdPJr9IbfuAnBMzavoi67KEnuWIpWtca4
+	 gS4kzd5a84w/886cRoVBs7bz3gpVCF3Wre1H0OBJbm1gTpZH7sIO3aKRRN7CO1v5Lwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hGYEVLwi;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yYB8znML;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1063606A325;
-	Thu, 10 Dec 2026 15:15:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96844606A32D;
+	Thu, 10 Dec 2026 15:15:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hGYEVLwi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A1551F0092B;
-	Thu, 10 Dec 2026 15:15:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yYB8znML
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED62E1F00A07;
+	Thu, 10 Dec 2026 15:15:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915704;
-	bh=CV4+gudRI7dsReTCmVclmL8AM2JV1GC90dzF4znkLDE=;
+	s=korg; t=1796915707;
+	bh=w1R79mbNJwRFSf0RSabnjA5vh8cvLjMQZS2qIGVALnU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hGYEVLwip7S4xSX5hqrY+3SyjaaZBX48FggKnRkvkL2t39+qnhq8/rdlcHyR5hrce
-	 9TqW9eMeqeSfs2LRcsKa5DVNiNOY8PcyuHz3pbO8HwyY+/whAsrSCzocq1W0kBKgEP
-	 wrMuIDgbwyOjNpMnTce4WTDvq4t6ZuCLRsJuPB7c=
+	b=yYB8znMLk/bOYbIuvW22WtdRFAR1Hek9L6cVK2uG+5I1bmjeV5YnFuC7Mhz8OrMy4
+	 tBwKNXTRuBaQgOFsB9521laDDuXqKmxoV0okXowikC43TtVEyLBhA7St0c+bKslV0V
+	 BdkwfdUq1k0KszCRueZMD91rQSEUJo61EMnHinww=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ilya Maximets <i.maximets@ovn.org>,
-	Kyle Zeng <kylebot@openai.com>,
-	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH 6.6 126/502] net: openvswitch: make transport checksums writable
-Date: Thu, 10 Dec 2026 14:34:34 +0100
-Message-ID: <20261210134026.546647335@linuxfoundation.org>
+	SeungJong Ha <engineer.jjhama@gmail.com>,
+	Paolo Abeni <pabeni@redhat.com>
+Subject: [PATCH 6.6 127/502] net: release netpoll dev_lock when NETDEV_PRE_UP vetoes an open
+Date: Thu, 10 Dec 2026 14:34:35 +0100
+Message-ID: <20261210134026.571701397@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -68,211 +67,61 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kyle Zeng <kylebot@openai.com>
+From: SeungJong Ha <engineer.jjhama@gmail.com>
 
-commit a428e36d7c614bf147c0b02253bd071d21f3c910 upstream.
+commit a233b32f1a124a0b878071aa75f3f85a6f1bccde upstream.
 
-OVS can still rewrite an IP address after transport-header extraction
-fails. The checksum helpers check skb->len, which includes non-linear
-data, before directly accessing the L4 checksum. If the transport header
-was not pulled into the linear head, the checksum update can read or
-write beyond it.
+When netpoll is attached to a device, __dev_open() takes
+npinfo->dev_lock through netpoll_poll_disable() before calling the
+NETDEV_PRE_UP notifiers, but returns without releasing it when a
+notifier vetoes the open. The next attempt to open the device then
+sleeps in down() with RTNL held, and every other RTNL user blocks
+behind it.
 
-Call skb_ensure_writable() before IPv4 TCP/UDP and IPv6 TCP/UDP/ICMPv6
-checksum updates. Save the original addresses and reload header pointers,
-since even a failed pull can move the skb head.
+For example, with netconsole on a wireless interface, cfg80211 vetoes
+the open while the wiphy is rfkill-blocked. Release the lock on that
+path, as the ndo_open() error path does.
 
-Keep failures nonfatal to preserve the existing policy of rewriting IP
-addresses when the transport header is unavailable. A failed pull or
-unshare may leave a stale checksum or CHECKSUM_PARTIAL seed; the receiver
-may discard the packet.
+Found by an AI coding assistant reviewing __dev_open(). Reproduced in
+QEMU on an unmodified net tree with mac80211_hwsim built in and
+netconsole bound to wlan0:
 
-The issue was found by an LLM.
+  ip link set wlan0 down
+  echo 1 > /sys/class/ieee80211/phy0/rfkill0/soft
+  ip link set wlan0 up    # fails: RF-kill
+  echo 0 > /sys/class/ieee80211/phy0/rfkill0/soft
+  ip link set wlan0 up    # hangs in D state:
+    down
+    __dev_open
+    __dev_change_flags
+    netif_change_flags
+    do_setlink
 
-Fixes: ccb1352e76cf ("net: Add Open vSwitch kernel components.")
-Fixes: 3fdbd1ce11e5 ("openvswitch: add ipv6 'set' action")
-Suggested-by: Ilya Maximets <i.maximets@ovn.org>
+With this patch the last command succeeds. Selftests were not run.
+
+Fixes: ca99ca14c95a ("netpoll: protect napi_poll and poll_controller during dev_[open|close]")
 Cc: stable@vger.kernel.org
-Signed-off-by: Kyle Zeng <kylebot@openai.com>
-Reviewed-by: Ilya Maximets <i.maximets@ovn.org>
-Link: https://patch.msgid.link/20261120191115.39932-1-kylebot@openai.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Signed-off-by: SeungJong Ha <engineer.jjhama@gmail.com>
+Link: https://patch.msgid.link/20261118-netpoll-preup-veto-v1-1-7d3fdf101d3a@gmail.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/openvswitch/actions.c |   80 +++++++++++++++++++++++++++++-----------------
- 1 file changed, 52 insertions(+), 28 deletions(-)
+ net/core/dev.c |    4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
---- a/net/openvswitch/actions.c
-+++ b/net/openvswitch/actions.c
-@@ -343,20 +343,22 @@ static int pop_nsh(struct sk_buff *skb,
- 	return 0;
- }
+--- a/net/core/dev.c
++++ b/net/core/dev.c
+@@ -1507,8 +1507,10 @@ static int __dev_open(struct net_device
  
--static void update_ip_l4_checksum(struct sk_buff *skb, struct iphdr *nh,
--				  __be32 addr, __be32 new_addr)
-+static void update_ip_l4_checksum(struct sk_buff *skb, __be32 addr,
-+				  __be32 new_addr)
- {
--	int transport_len = skb->len - skb_transport_offset(skb);
-+	struct iphdr *nh = ip_hdr(skb);
- 
- 	if (nh->frag_off & htons(IP_OFFSET))
- 		return;
- 
- 	if (nh->protocol == IPPROTO_TCP) {
--		if (likely(transport_len >= sizeof(struct tcphdr)))
-+		if (likely(!skb_ensure_writable(skb, skb_transport_offset(skb) +
-+						sizeof(struct tcphdr))))
- 			inet_proto_csum_replace4(&tcp_hdr(skb)->check, skb,
- 						 addr, new_addr, true);
- 	} else if (nh->protocol == IPPROTO_UDP) {
--		if (likely(transport_len >= sizeof(struct udphdr))) {
-+		if (likely(!skb_ensure_writable(skb, skb_transport_offset(skb) +
-+						sizeof(struct udphdr)))) {
- 			struct udphdr *uh = udp_hdr(skb);
- 
- 			if (uh->check || skb->ip_summed == CHECKSUM_PARTIAL) {
-@@ -369,32 +371,37 @@ static void update_ip_l4_checksum(struct
- 	}
- }
- 
--static void set_ip_addr(struct sk_buff *skb, struct iphdr *nh,
--			__be32 *addr, __be32 new_addr)
-+/* May move the skb head; callers must reload packet pointers. */
-+static void set_ip_addr(struct sk_buff *skb, __be32 new_addr, bool saddr)
- {
--	update_ip_l4_checksum(skb, nh, *addr, new_addr);
--	csum_replace4(&nh->check, *addr, new_addr);
-+	__be32 old_addr = saddr ? ip_hdr(skb)->saddr : ip_hdr(skb)->daddr;
-+
-+	update_ip_l4_checksum(skb, old_addr, new_addr);
-+	csum_replace4(&ip_hdr(skb)->check, old_addr, new_addr);
-+
- 	skb_clear_hash(skb);
- 	ovs_ct_clear(skb, NULL);
--	*addr = new_addr;
-+
-+	if (saddr)
-+		ip_hdr(skb)->saddr = new_addr;
-+	else
-+		ip_hdr(skb)->daddr = new_addr;
- }
- 
-+/* Neither addr nor new_addr may point into the skb, since
-+ * skb_ensure_writable() can move the skb head even on failure.
-+ */
- static void update_ipv6_checksum(struct sk_buff *skb, u8 l4_proto,
- 				 __be32 addr[4], const __be32 new_addr[4])
- {
--	int transport_len;
--
--	if (l4_proto == NEXTHDR_FRAGMENT)
--		return;
--
--	transport_len = skb->len - skb_transport_offset(skb);
--
- 	if (l4_proto == NEXTHDR_TCP) {
--		if (likely(transport_len >= sizeof(struct tcphdr)))
-+		if (likely(!skb_ensure_writable(skb, skb_transport_offset(skb) +
-+						sizeof(struct tcphdr))))
- 			inet_proto_csum_replace16(&tcp_hdr(skb)->check, skb,
- 						  addr, new_addr, true);
- 	} else if (l4_proto == NEXTHDR_UDP) {
--		if (likely(transport_len >= sizeof(struct udphdr))) {
-+		if (likely(!skb_ensure_writable(skb, skb_transport_offset(skb) +
-+						sizeof(struct udphdr)))) {
- 			struct udphdr *uh = udp_hdr(skb);
- 
- 			if (uh->check || skb->ip_summed == CHECKSUM_PARTIAL) {
-@@ -405,7 +412,8 @@ static void update_ipv6_checksum(struct
- 			}
- 		}
- 	} else if (l4_proto == NEXTHDR_ICMP) {
--		if (likely(transport_len >= sizeof(struct icmp6hdr)))
-+		if (likely(!skb_ensure_writable(skb, skb_transport_offset(skb) +
-+						sizeof(struct icmp6hdr))))
- 			inet_proto_csum_replace16(&icmp6_hdr(skb)->icmp6_cksum,
- 						  skb, addr, new_addr, true);
- 	}
-@@ -420,16 +428,28 @@ static void mask_ipv6_addr(const __be32
- 	masked[3] = OVS_MASKED(old[3], addr[3], mask[3]);
- }
- 
-+/* May move the skb head; callers must reload packet pointers. */
- static void set_ipv6_addr(struct sk_buff *skb, u8 l4_proto,
--			  __be32 addr[4], const __be32 new_addr[4],
-+			  const __be32 new_addr[4], bool saddr,
- 			  bool recalculate_csum)
- {
--	if (recalculate_csum)
--		update_ipv6_checksum(skb, l4_proto, addr, new_addr);
-+	struct ipv6hdr *nh = ipv6_hdr(skb);
-+	__be32 old_addr[4];
-+
-+	if (recalculate_csum) {
-+		memcpy(old_addr, saddr ? &nh->saddr : &nh->daddr,
-+		       sizeof(old_addr));
-+		update_ipv6_checksum(skb, l4_proto, old_addr, new_addr);
-+		nh = ipv6_hdr(skb);
+ 	ret = call_netdevice_notifiers_extack(NETDEV_PRE_UP, dev, extack);
+ 	ret = notifier_to_errno(ret);
+-	if (ret)
++	if (ret) {
++		netpoll_poll_enable(dev);
+ 		return ret;
 +	}
  
- 	skb_clear_hash(skb);
- 	ovs_ct_clear(skb, NULL);
--	memcpy(addr, new_addr, sizeof(__be32[4]));
-+
-+	if (saddr)
-+		memcpy(&nh->saddr, new_addr, sizeof(nh->saddr));
-+	else
-+		memcpy(&nh->daddr, new_addr, sizeof(nh->daddr));
- }
+ 	set_bit(__LINK_STATE_START, &dev->state);
  
- static void set_ipv6_dsfield(struct sk_buff *skb, struct ipv6hdr *nh, u8 ipv6_tclass, u8 mask)
-@@ -503,16 +523,18 @@ static int set_ipv4(struct sk_buff *skb,
- 		new_addr = OVS_MASKED(nh->saddr, key->ipv4_src, mask->ipv4_src);
- 
- 		if (unlikely(new_addr != nh->saddr)) {
--			set_ip_addr(skb, nh, &nh->saddr, new_addr);
-+			set_ip_addr(skb, new_addr, true);
- 			flow_key->ipv4.addr.src = new_addr;
-+			nh = ip_hdr(skb);
- 		}
- 	}
- 	if (mask->ipv4_dst) {
- 		new_addr = OVS_MASKED(nh->daddr, key->ipv4_dst, mask->ipv4_dst);
- 
- 		if (unlikely(new_addr != nh->daddr)) {
--			set_ip_addr(skb, nh, &nh->daddr, new_addr);
-+			set_ip_addr(skb, new_addr, false);
- 			flow_key->ipv4.addr.dst = new_addr;
-+			nh = ip_hdr(skb);
- 		}
- 	}
- 	if (mask->ipv4_tos) {
-@@ -557,10 +579,11 @@ static int set_ipv6(struct sk_buff *skb,
- 		mask_ipv6_addr(saddr, key->ipv6_src, mask->ipv6_src, masked);
- 
- 		if (unlikely(memcmp(saddr, masked, sizeof(masked)))) {
--			set_ipv6_addr(skb, flow_key->ip.proto, saddr, masked,
-+			set_ipv6_addr(skb, flow_key->ip.proto, masked, true,
- 				      true);
- 			memcpy(&flow_key->ipv6.addr.src, masked,
- 			       sizeof(flow_key->ipv6.addr.src));
-+			nh = ipv6_hdr(skb);
- 		}
- 	}
- 	if (is_ipv6_mask_nonzero(mask->ipv6_dst)) {
-@@ -579,10 +602,11 @@ static int set_ipv6(struct sk_buff *skb,
- 							     NULL, &flags)
- 					       != NEXTHDR_ROUTING);
- 
--			set_ipv6_addr(skb, flow_key->ip.proto, daddr, masked,
-+			set_ipv6_addr(skb, flow_key->ip.proto, masked, false,
- 				      recalc_csum);
- 			memcpy(&flow_key->ipv6.addr.dst, masked,
- 			       sizeof(flow_key->ipv6.addr.dst));
-+			nh = ipv6_hdr(skb);
- 		}
- 	}
- 	if (mask->ipv6_tclass) {
 
 
