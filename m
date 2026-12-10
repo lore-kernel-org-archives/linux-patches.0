@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911205;
-	b=Ag+nEcWowJJTkajLyM9WbYlpssKY53wEGT5ZUKIjQKPhaotg7EUDX7XiumYRMe1k4NHa
-	 SdTdYKolKuAtpUpqA/zaAgl3Zqz4YpWNgKl1ujUWy+Ho2IyvThAxY7e1yI4Sw7TGVFoCA
-	 F8v8c4v5+mtPKzc+WIkECAxS93OfEe5TwGgPJ7IQJjXvVIygqydxEhItkQz0JC6S2Gl/P
-	 L+qJ+uVaFk/tRDonTiINfQOWTtkjAO4WLE9EaSqchTrzb30/Ze8U8+w7+V8KSEahbN8zJ
-	 yOAFK8HROrvEzHhaQePRUmc/H+n6Ue8LyZSNphqVihhdVgas4EalgRihg1kucqL+CbA==
+	t=1796911208;
+	b=Hb8dVOr+6dV+R1EcNOWcGcLWiWeJqtL7AsP58CNbL2h4DM1bPKDJ7KYWaeE0BVDo4uYb
+	 F8GhLpC0xZRKLm8qMFrdtEUu0qYS6dYKHiyNOGMDpXacFHCCwG1wnkeHGKaY1uSvKrx/3
+	 zyujUJAo6FghQ4YD8BMAChp7/j3N1dFYYzFVSQZlrKxteFyiqNp4T+T1HpwRHxMpBceD6
+	 m0hkTZhf4TnBfMy+cKEFRn/RnUr9cz6Y+XFrbanxxelHzVBA2G2hbyg8Udve7AwTG4T4d
+	 r13BzzNfC4eiCTl24AIbmyOJQpenbmFVV2QJPqAu1dGoNjo/75MRqdPH0F3g6ds5qJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911205;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911208;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=DpjQrWHGbxqsMyTzqwP2yMNpiKgpfb0Gr3vTh314t1k=;
-	b=5EXqPZvFBb2op8k8q86Tv5GzWL1FuXZa/JHMe7QjrztsymkgLpc3qgouflO+SLWyoFGG
-	 J+5CJbXwJWaKdubXBn1i7uoOn0lV6ZvTn1h133B14nqzvVy94YMAWkWHq2/DWBE7wYgBw
-	 Rv+h0Wb8yloMTMvtX85wNKE5xn+8u2IxDTtgA2mRSQhpmnL/OID2H3PNYxbYmx/v8+2Tq
-	 b3x3yqdL7Nc6k+MbMkCqGtZtBHkFLGYIjzcFKDSotTHJdXMZLEsQUWvrZY0WiTsepJ5dp
-	 P0IGq0Q7ckR7d/I2CuRh5sNhkB3EQDAfd5dy0hRUx1S+2ZPQHOHTdXvbxm8Ue9/fv4Q==
+	bh=poP+ogxnzkPzmt7Se/C63LT2MdiIysHwbf1GEcNj4O4=;
+	b=gZEyjntNQasvN9mZ82+ufJEJyNPa3JzuWcXseCnHS+S1ooaRnjsCWZ2ndOuJmDV67ngG
+	 +8XVQGZkNnz2HujHzB37nfnrVuOKSn8vZzs22fAzC02RAm4g9s0zoLN2SzVCOPHhU3AtF
+	 9i5LuBnta9VZT/JYjoyx7j5Vq5EGHM2rLt07kMzK7s9CHzGwXN54NQMjTjaKsJB3I4WkD
+	 GQfMd34WRRvl6zelVaY50+grie3QvVu5K70lJDEeKTvHAibhwX4vWCIsp+7/cRqZbLqny
+	 C4iX6z/tFDIbuOYi5wbgZbhFp+GCFvUVX6jTTGZkglnWeQQNY8ecLuYNlBdnpfw7NSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=okswwemA;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FGAM4cDT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FE4E606A329;
-	Thu, 10 Dec 2026 14:00:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25180606A331;
+	Thu, 10 Dec 2026 14:00:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=okswwemA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C0E91F00A06;
-	Thu, 10 Dec 2026 14:00:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FGAM4cDT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 762D71F0092B;
+	Thu, 10 Dec 2026 14:00:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911205;
-	bh=DpjQrWHGbxqsMyTzqwP2yMNpiKgpfb0Gr3vTh314t1k=;
+	s=korg; t=1796911208;
+	bh=poP+ogxnzkPzmt7Se/C63LT2MdiIysHwbf1GEcNj4O4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=okswwemAIkNITSRYWGwxvu0HWRYUwrjAFNmGzCf76DZuqsunbjk8Htqi9gqCpfdmM
-	 1t8jcpBOWphvAbh0dMNtBbf94PYNH6Gzslqv9kFkqn1RHgXraXEAmTFGgcGc4epsoq
-	 kUAOlnUsJ9VQ63U0bcFk0lxLsURVgGyT1BcvWLF4=
+	b=FGAM4cDTcUBFQKnYJj/oaYgCHONXpSRc8d2jLFOuipOnb9PBfpGHi+FsOqJltZ7Nx
+	 ecwtv/67PW/U23BobwBTviU/CntonZTV9IByEOMJ7iM4MsHwI8IqDIwj4jUwagN4yQ
+	 bGUqQsGa2As1Wt9kLuGX2VaqSxufLB5hqiHnVzgU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Nathan Malo <nathan.malo@ovhcloud.com>,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 366/509] bpf: Fix stale skb->csum in bpf_redirect_neigh()
-Date: Thu, 10 Dec 2026 14:38:33 +0100
-Message-ID: <20261210134033.050478938@linuxfoundation.org>
+	Yifan Feng <evanfengff@gmail.com>,
+	SJ Park <sj@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	David Carlier <devnexen@gmail.com>
+Subject: [PATCH 7.3 384/509] mm/damon/core: fix damos_walk() hang with zero watermarks interval
+Date: Thu, 10 Dec 2026 14:38:51 +0100
+Message-ID: <20261210134033.534870548@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -69,97 +69,77 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
+From: Yifan Feng <evanfengff@gmail.com>
 
-[ Upstream commit e52523bdef238da29c42b6eff1dce00b09685fe3 ]
+commit c66912d6e0beb291786154849f4ab69901d1e607 upstream.
 
-Nathan Malo reported a "hw csum failure" splat on a veth peer when a
-tc ingress program redirects packets from a NIC with
-bpf_redirect_neigh().
+kdamond_wait_activation() cancels damos_walk() requests while all
+schemes are deactivated by their watermarks.  But it returns without
+waiting when the watermarks check interval of a deactivated scheme is
+zero, which is the default of the DAMON sysfs interface.  The kdamond
+main loop then runs with all schemes deactivated.
 
-A CHECKSUM_COMPLETE skb carries the checksum of the whole packet in
-skb->csum, as computed by the NIC. When such a skb is redirected with
-bpf_redirect_neigh() from tc ingress, skb->csum ends up wrong:
+In that state, kdamond_apply_schemes() finds no scheme to apply and
+returns before it calls damos_walk_complete().  The walk request is
+neither completed nor cancelled, so damos_walk() waits until the
+watermarks activate a scheme again, possibly forever.
 
-- __bpf_redirect_neigh() calls bpf_push_mac_rcsum(), which adds the
-  received L2 header to skb->csum, and then drops that header with a
-  plain skb_pull(), so it is never subtracted again.
+For example, with a scheme that has the free_mem_rate metric, zero
+interval_us and a high watermark below the current free memory rate,
+writing update_schemes_tried_regions to the kdamond state file never
+returns and cannot be killed.  The writer holds damon_sysfs_lock, so all
+other DAMON sysfs writes including "off" fail with -EBUSY meanwhile.
 
-- neigh_output() then pushes the new L2 header without adding it to
-  skb->csum.
+Cancel the walk request in kdamond_apply_schemes() when no scheme is
+activated, as kdamond_wait_activation() does for a non-zero interval.
 
-The packet itself is fine, only skb->csum no longer matches it. This
-is a transmit path and nobody validates a packet against skb->csum
-there, so nothing notices as long as the target is a real NIC.
+Link: https://patch.msgid.link/20261123150049.81317-3-sj@kernel.org
+Link: https://lore.kernel.org/20261121025626.75981-1-evanfengff@gmail.com
+Fixes: bf0eaba0ff9c ("mm/damon/core: implement damos_walk()")
+Signed-off-by: Yifan Feng <evanfengff@gmail.com>
+Signed-off-by: SJ Park <sj@kernel.org>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Suggested-by: SJ Park <sj@kernel.org>
+Reviewed-by: SJ Park <sj@kernel.org>
+Cc: David Carlier <devnexen@gmail.com>
+Cc: <stable@vger.kernel.org> # 6.14.x
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 
-A veth target is different, the skb is received by the peer as is,
-still marked CHECKSUM_COMPLETE. The peer then validates the packet
-against the stale skb->csum:
-
-  v1: hw csum failure
-  csum(0x401e814 start=59412 offset=1025 ip_summed=2 complete_sw=0 valid=0 level=0)
-  Call Trace:
-   <IRQ>
-   dump_stack_lvl+0xc1/0xf0
-   dump_stack+0x10/0x20
-   netdev_rx_csum_fault+0x6c/0x80
-   __skb_checksum_complete+0x285/0x2f0
-   udp_rcv+0x125b/0x2e80
-   ip_protocol_deliver_rcu+0x23b/0x4a0
-   ip_local_deliver_finish+0x369/0x5c0
-   ip_local_deliver+0x165/0x1d0
-   ip_rcv+0x284/0x320
-   __netif_receive_skb_one_core+0x16b/0x1c0
-   __netif_receive_skb+0x21/0x150
-   process_backlog+0x3ec/0x14d0
-   __napi_poll.constprop.0+0xa5/0x5e0
-   net_rx_action+0x4ed/0xeb0
-   handle_softirqs+0x251/0xa70
-   __do_softirq+0x10/0x18
-   do_softirq.part.0+0xab/0x100
-   </IRQ>
-
-The NIC driver is not at fault here, the value is broken by
-bpf_redirect_neigh().
-
-Keeping skb->csum correct is not really an option, the new L2 header
-is pushed deep inside neigh_output(). This is a forwarding path, so do
-what ip_forward() does and call skb_forward_csum(). skb->csum is not
-used after that, so drop the bpf_push_mac_rcsum() call as well.
-
-Fixes: b4ab31414970 ("bpf: Add redirect_neigh helper as redirect drop-in")
-Reported-by: Nathan Malo <nathan.malo@ovhcloud.com>
-Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Tested-by: Nathan Malo <nathan.malo@ovhcloud.com>
-Link: https://patch.msgid.link/20261204102812.36739-1-jiayuan.chen@linux.dev
-Closes: https://lore.kernel.org/netdev/F6F168C5-A1C7-4029-90D3-CD402BC11E33@corp.ovh.com/
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+ mm/damon/core.c |   10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 ---
- net/core/filter.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ mm/damon/core.c |   10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/net/core/filter.c b/net/core/filter.c
-index 432b6939b25ff..86aaf4caf545d 100644
---- a/net/core/filter.c
-+++ b/net/core/filter.c
-@@ -2469,13 +2469,13 @@ static int __bpf_redirect_neigh(struct sk_buff *skb, struct net_device *dev,
- 	if (unlikely(skb_network_offset(skb) < ETH_HLEN ||
- 		     !pskb_may_pull(skb, ETH_HLEN)))
- 		goto out;
--	bpf_push_mac_rcsum(skb);
- 	if (is_multicast_ether_addr(eth_hdr(skb)->h_dest))
- 		goto out;
+--- a/mm/damon/core.c
++++ b/mm/damon/core.c
+@@ -3308,9 +3308,13 @@ static void kdamond_apply_schemes(struct
+ 	struct damon_target *t;
+ 	struct damos *s;
+ 	bool has_schemes_to_apply = false;
++	bool has_activated_schemes = false;
+ 	unsigned long max_region_sz;
  
- 	skb_pull(skb, ETH_HLEN);
- 	skb_unset_mac_header(skb);
- 	skb_reset_network_header(skb);
-+	skb_forward_csum(skb);
+ 	damon_for_each_scheme(s, c) {
++		if (s->wmarks.activated)
++			has_activated_schemes = true;
++
+ 		if (time_before(c->passed_sample_intervals, s->next_apply_sis))
+ 			continue;
  
- 	if (skb->protocol == htons(ETH_P_IP))
- 		return __bpf_redirect_neigh_v4(skb, dev, nh);
--- 
-2.53.0
-
+@@ -3322,8 +3326,12 @@ static void kdamond_apply_schemes(struct
+ 		damos_adjust_quota(c, s);
+ 	}
+ 
+-	if (!has_schemes_to_apply)
++	if (!has_schemes_to_apply) {
++		/* The walk cannot be completed while no scheme is activated */
++		if (!has_activated_schemes)
++			damos_walk_cancel(c);
+ 		return;
++	}
+ 
+ 	max_region_sz = damon_region_sz_limit(c);
+ 	mutex_lock(&c->walk_control_lock);
 
 
