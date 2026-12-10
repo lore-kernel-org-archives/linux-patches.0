@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917125;
-	b=g478F+aUWtnew8whftBT3KaIxNx9mHsDdDwtOZuW4WRH+rjwp9RKsj22WljYJ1CFomNM
-	 ctkga3LCjunjurUoCPtzWrNuiIo1POGfARjKaM/uOXu5m++AqLcZnRTGl63JK/nTZZoYu
-	 a5vkFNvjFI8/ivLpTK4GH9Ubkp1Xa8nQpzZNlS/Ne8FkiCM5EjpY8u3PS0GHaxFzsoxIR
-	 i47yYWDQgi2AjaP9HRXdeTO5fZeyxXutRiYtD90uutkQ5kxW/40N9ImeBkRqKsR75sh6V
-	 Cj/G3vkzSxj9+RoE5qHTH0tfp1WJJQ5VZwipkLCog3MUGTypMB4qGZy3TBQtEJ+BFPg==
+	t=1796917128;
+	b=l1tmSh7gWprHYZNkwvdH60ONydNf96lsWtAqOAsfsGv7FrTHLpUxxFAWCSSxTE11iwtl
+	 aH+wV+wV9LYVtTQqgW74MURjoqh8HQyl7xjgTHqLpkl8TY3Qhg/ps5TSWGYAGEQ9SJI/e
+	 PsbPobZSP6X1s6v0yVgs2vqvRIhC/Pod1JjymtiNCmWnSIPaVachlT1OA37RcYBtQKctj
+	 pbyGl3GSNLEGgv0wOFI47e2y+s7E4VvLZ57NBQQn3yNYriah7L9H6pkTHgZGbhwFIyv/e
+	 8o25R/uX66xuNrrY2V+qoqTAjQD5VHPylBdX7PI9xTH0ltJFNr1ldVP5EZq8QxQLbvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917125;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917128;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=fqea+RbSDDLYwxcCdwR+Zo+dmrfVPruC4ja8ASakraY=;
-	b=tZSvNppxGnqvh4fZkxmpcdaeeD6N/DoXv9/iIzDRtf4aJODwCLl/dV30xjvFu5W8q+oE
-	 9I7MoiI05rs9NevkguQFnqfUI9AyKmbtKsBHoLGocXnuhp+PceiajlKfPbcL+JwLW/RKI
-	 8vNfTqZNV3vhTG8bzX6X3Pj+eJcbExF7UIO5+o7S2T3BAONi/0MaWSjdtIJHf30WnI+/V
-	 wxCOB5mvjBWjro69E7ieOtIKaeanTts1uGht5GENcU2np5wNKsTRiARyq7Oa7Ca6Gn4y6
-	 Fa/QeEE0/QHXEllXtU/eABRkhjX8AltMVVE8TLTcbVmjTT+xE7kQYJDGqgtK2fnm4/A==
+	bh=3nRvXlbFIzvlSiTPL1USv+Kx6Pefw6ig+L4Is3buc6I=;
+	b=d7iHyQrpKZtcEYGzlKufnnauNwOqjeG4eKH+/bMtplbh7X5/2+O6iBqjBEAIrG9jZxCm
+	 ntPsQ1WT/GlJS25fRdXARnHh+uB+fh1ym73OhHEYdo+PBFXWqGlL2sZFHkVhGvkAXoZHe
+	 h356RDrnw9gyeoglI8nwqDwWiLpiZHxFxSHMnuxIpe9lDq8ATk0Wk9Sh452g3hDLchmxY
+	 ZSALYoNWfBXOkeXngZikFmUVxFv4XldAFVUu0hBCJDDxqlk4YmbRhetlVsf/T/q5GuJ1P
+	 Z5uXaR68WoRQgHmnnXM2Pnx3jfWU+9LhkaNfRzkasIRbX5lDeSVzqzlCi5zRKje2RjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eHPIzA7O;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GlYSD21b;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53530606A33E;
-	Thu, 10 Dec 2026 15:38:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18601606A33C;
+	Thu, 10 Dec 2026 15:38:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eHPIzA7O
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9BA81F00936;
-	Thu, 10 Dec 2026 15:38:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GlYSD21b
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E3311F00936;
+	Thu, 10 Dec 2026 15:38:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917125;
-	bh=fqea+RbSDDLYwxcCdwR+Zo+dmrfVPruC4ja8ASakraY=;
+	s=korg; t=1796917127;
+	bh=3nRvXlbFIzvlSiTPL1USv+Kx6Pefw6ig+L4Is3buc6I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=eHPIzA7OqrnqiIwvaPSpVdWuCrXcWQluBhUjpGiR+kSe/mPNenN5bu7AQp/nEgjEq
-	 uTF2pbmjBZBXVTEhuCrszv0AH3U8TqRY5hY2WFoHlP4VAIdZUQFsWi6FLorQ9Sq0w0
-	 U9hHhgqIax8BW7DJoOILfIH6HoXZhAuJzoqAfiYU=
+	b=GlYSD21bgDgq+lFvBrgcT+wvTt3HwV4PhKqCQHEFN+kV3sR3/UfSUhWKXGsLeEOyg
+	 uk2V4PG5dJIuNvLG/OQHAY30Y78Hvhii+Plx6R4gESI5Q2v4X5i/Dz9Ujx4DcYjirx
+	 9NFG/AH+cu+UPLuqrDDRXez3fQ+116EG5rHW6Mlc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Sashiko (gemini)" <sashiko-bot@kernel.org>,
-	Victor Nogueira <victor@mojatatu.com>,
-	Simon Horman <horms@kernel.org>,
-	Jamal Hadi Salim <jhs@mojatatu.com>,
-	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH 6.1 102/443] net/sched: sch_teql: unshare the header before writing and fix retry strip
-Date: Thu, 10 Dec 2026 14:35:05 +0100
-Message-ID: <20261210134022.728134793@linuxfoundation.org>
+	Cen Zhang <zzzccc427@gmail.com>,
+	Steffen Klassert <steffen.klassert@secunet.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1 120/443] xfrm: keep old state references until migration deletion completes
+Date: Thu, 10 Dec 2026 14:35:23 +0100
+Message-ID: <20261210134023.216944456@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -70,188 +68,137 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jamal Hadi Salim <jhs@mojatatu.com>
+From: Cen Zhang <zzzccc427@gmail.com>
 
-commit 5e3ff7927b61387cca90e4da7c5f63e3feddd8b8 upstream.
+[ Upstream commit 8c031a30a93c09e5f7db9499de7622d3b8b34d57 ]
 
-This is a followup of commit dc4b95b8fee9 ("net/sched: sch_teql: restore
-skb->dev on the slave failure path") as reported by Sashiko.
+xfrm_migrate() must retain the references returned by
+xfrm_migrate_state_find() until it finishes using the old states. The
+successful migration path instead calls xfrm_states_put() before
+xfrm_states_delete(), leaving the latter to use unreferenced pointers
+from x_cur[].
 
-The issue:
-teql_master_xmit() writes the slave's link header into the skb in
-teql_resolve() and on retry pulls it back with __skb_pull().  Two bugs:
+With CONFIG_XFRM_MIGRATE enabled, a privileged XFRM_MSG_MIGRATE or
+SADB_X_MIGRATE request can reach this path for an SA with a finite hard
+lifetime and no other users. If migration is preempted after the put,
+the old SA can expire and be reclaimed before deletion resumes:
 
-1. When the skb's header is cloned (e.g. a tc-mirred action on a
-   physical device's clsact egress redirects to the teql master), the
-   write corrupts the other clone.  Call skb_cow_head() first.
+  Migration task                 Hard-expiry timer / GC worker
+  --------------                 -----------------------------
+  xfrm_migrate_state_find()
+    hold old SA in x_cur[]
+  migrate state and policy
+  xfrm_states_put(x_cur, ...)
+    drop lookup reference
+                                 xfrm_timer_handler()
+                                   __xfrm_state_delete(old SA)
+                                     drop SAD reference
+                                 xfrm_state_gc_task()
+                                   synchronize_rcu()
+                                   free old SA
+  xfrm_states_delete(x_cur, ...)
+    xfrm_state_delete(old SA)
+      spin_lock_bh(&x->lock) /* use after free */
 
-2. The pull always removes skb_network_offset() bytes.  For an
-   AF_PACKET/SOCK_RAW frame with no dst entry, teql_resolve() adds no
-   header, so the retry strips the user-supplied one.  Pull back only
-   the length this slave added.
+The configuration mutex does not serialize migration with the timer or
+GC worker, and migration holds no RCU read lock across this interval.
+xfrm_state_delete() accesses the freed lock before it can check whether
+the state is already dead. Expiry before the migration put can open the
+same window, with that put dropping the last reference.
 
-The Fix:
-Unshare the header before the neighbour is asked to send the skb, so the
-skb is private whether the neighbour writes the link header at once or
-parks it on its arp_queue and writes it when the entry resolves.  Start
-every attempt from the network header, as neigh_resolve_output() does,
-so an skb that arrives with link-layer bytes in front of its network
-header is given one link header rather than a second one.  Track the
-added length per iteration; an AF_PACKET frame retries with its header
-intact.
+Delete the old states before putting their lookup references. Each state
+then remains allocated through the lock access and the dead-state check,
+including when expiry has already removed it from the SAD.
 
-Conditions to recreate the bug:
-CONFIG_NET_SCH_TEQL=y and CONFIG_VETH=y, run as root. A teql master with
-two veth slaves, the first slave returning NETDEV_TX_BUSY without
-consuming the skb so that teql retries the frame on the second one:
+KASAN report as below:
 
-  ip link add vethBAD type veth peer name vethBADp
-  ip link add vethGOOD type veth peer name vethGOODp
-  ip link set vethBAD up;  ip link set vethBADp up
-  ip link set vethGOOD up; ip link set vethGOODp up
-  tc qdisc add dev vethBAD root teql0
-  tc qdisc add dev vethGOOD root teql0
-  ip link set teql0 up
+    ==================================================================
+    BUG: KASAN: slab-use-after-free in _raw_spin_lock_bh+0x38/0x50
+    Read of size 1 at addr ffff88810967af48 by task python3/443
 
-Send a SOCK_RAW frame that carries its own link header on teql0 and
-capture it on the second slave's peer. A veth transmit does not return
-NETDEV_TX_BUSY on its own; to hold the skb pending this reproduction used
-a test-only IFF_DEBUG accelerator in veth_xmit(), which is not part of
-this patch and was applied to both the unfixed and the fixed build.
+    Call Trace:
+     <TASK>
+     dump_stack_lvl+0x93/0xd0
+     print_report+0xce/0x630
+     kasan_report+0xe0/0x110
+     __kasan_check_byte+0x36/0x50
+     lock_acquire+0x113/0x2f0
+     _raw_spin_lock_bh+0x38/0x50
+     xfrm_state_delete+0x26/0x60
+     xfrm_migrate+0xd26/0x1950
+     xfrm_do_migrate+0x797/0xad0
+     xfrm_user_rcv_msg+0x3b3/0xc20
+     netlink_rcv_skb+0x133/0x390
+     xfrm_netlink_rcv+0x76/0x90
+     netlink_unicast+0x504/0x840
+     netlink_sendmsg+0x7f7/0xcf0
+     __sys_sendto+0x425/0x470
+     __x64_sys_sendto+0xe5/0x1c0
+     do_syscall_64+0x115/0x6a0
+     entry_SYSCALL_64_after_hwframe+0x77/0x7f
+     </TASK>
 
-On the unfixed tree the captured frame arrives with its header stripped
-(176 of the 208 bytes sent, starting at the payload) because the retry
-pulls skb_network_offset() bytes while this slave added none. With the
-patch the frame arrives intact.
+    Allocated by task 424:
+     kasan_save_stack+0x33/0x60
+     kasan_save_track+0x14/0x30
+     __kasan_slab_alloc+0x89/0x90
+     kmem_cache_alloc_noprof+0x20b/0x5f0
+     xfrm_state_alloc+0x28/0x5d0
+     xfrm_add_sa+0xb81/0x5660
+     xfrm_user_rcv_msg+0x3b3/0xc20
+     netlink_rcv_skb+0x133/0x390
+     xfrm_netlink_rcv+0x76/0x90
+     netlink_unicast+0x504/0x840
+     netlink_sendmsg+0x7f7/0xcf0
+     ____sys_sendmsg+0x88b/0x9d0
+     ___sys_sendmsg+0x125/0x1d0
+     __sys_sendmsg+0x13e/0x1e0
+     do_syscall_64+0x115/0x6a0
+     entry_SYSCALL_64_after_hwframe+0x77/0x7f
 
-The shared headroom case needs a second reference to the skb to survive
-the transmit. A PF_PACKET tap on the master whose socket is never
-drained keeps one alive; a kprobe on eth_header then reports cloned=1
-without the patch and cloned=0 with it. The parked path needs the
-unshare before the queue: a tc-mirred mirror on a physical device's
-clsact egress parks the clone on the teql slave's unresolved neighbour,
-so hold the original frame in a netem delay on that device and then
-resolve the slave's neighbour through a changed lladdr. Without the
-unshare the arp-queue drain writes the new link header over the original
-frame's first bytes, and a listener on the peer sees a frame addressed
-to the new lladdr instead of to itself; with the patch the queued frame
-keeps its own destination address.
+    Freed by task 66:
+     kasan_save_stack+0x33/0x60
+     kasan_save_track+0x14/0x30
+     kasan_save_free_info+0x3b/0x60
+     __kasan_slab_free+0x5f/0x80
+     kmem_cache_free+0x242/0x580
+     xfrm_state_gc_task+0x534/0x780
+     process_one_work+0x908/0x19c0
+     worker_thread+0x65c/0xe40
+     kthread+0x34f/0x460
+     ret_from_fork+0x659/0x940
+     ret_from_fork_asm+0x1a/0x30
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Reported-by: Sashiko (gemini) <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/patchset/20260824115928.4099988-1-victor@mojatatu.com
-Reported-by: Sashiko (nipa) <sashiko-bot@kernel.org>
-Link: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/QDISC-6HS9.v4.r0.20261111094338-1%40mojatatu.com
-Link: https://lore.kernel.org/netdev/20260824115928.4099988-1-victor@mojatatu.com/
-Link: https://lore.kernel.org/netdev/20261110101908.2e64e8e9@kernel.org/
-Link: https://lore.kernel.org/netdev/DN09UU4NHKLV.29WR92GGDPBP5@gmail.com/
-Link: https://lore.kernel.org/netdev/179543888086.3135.17583427226707859195@kernel.org/
-Cc: stable@vger.kernel.org
-Reviewed-by: Victor Nogueira <victor@mojatatu.com>
-Reviewed-by: Simon Horman <horms@kernel.org>
-Signed-off-by: Jamal Hadi Salim <jhs@mojatatu.com>
-Link: https://patch.msgid.link/QDISC-6HS9.v7.r0.20261123194720-1@mojatatu.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+    The buggy address belongs to the object at ffff88810967aec0
+     which belongs to the cache xfrm_state of size 936
+    The buggy address is located 136 bytes inside of
+     freed 936-byte region [ffff88810967aec0, ffff88810967b268)
+    ==================================================================
+
+Fixes: 80c9abaabf42 ("[XFRM]: Extension for dynamic update of endpoint address(es)")
+Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
+Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/sched/sch_teql.c |   30 +++++++++++++++++++++++++-----
- 1 file changed, 25 insertions(+), 5 deletions(-)
+ net/xfrm/xfrm_policy.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/net/sched/sch_teql.c
-+++ b/net/sched/sch_teql.c
-@@ -260,7 +260,7 @@ static int teql_qdisc_init(struct Qdisc
- static int
- __teql_resolve(struct sk_buff *skb, struct sk_buff *skb_res,
- 	       struct net_device *dev, struct netdev_queue *txq,
--	       struct dst_entry *dst)
-+	       struct dst_entry *dst, int *hlen)
- {
- 	struct neighbour *n;
- 	int err = 0;
-@@ -279,6 +279,18 @@ __teql_resolve(struct sk_buff *skb, stru
- 		n = mn;
+diff --git a/net/xfrm/xfrm_policy.c b/net/xfrm/xfrm_policy.c
+index 4a1242716724d..fbb1a9d67f459 100644
+--- a/net/xfrm/xfrm_policy.c
++++ b/net/xfrm/xfrm_policy.c
+@@ -4509,8 +4509,8 @@ int xfrm_migrate(const struct xfrm_selector *sel, u8 dir, u8 type,
+ 
+ 	/* Stage 4 - delete old state(s) */
+ 	if (nx_cur) {
+-		xfrm_states_put(x_cur, nx_cur);
+ 		xfrm_states_delete(x_cur, nx_cur);
++		xfrm_states_put(x_cur, nx_cur);
  	}
  
-+	/* Unshare the head before the neighbour can write or queue it. */
-+	if (skb_cow_head(skb, LL_RESERVED_SPACE(dev)) < 0) {
-+		err = -ENOMEM;
-+		goto out;
-+	}
-+
-+	/* Each attempt starts from the network header, as
-+	 * neigh_resolve_output() does.
-+	 */
-+	if (skb_network_offset(skb) > 0)
-+		__skb_pull(skb, skb_network_offset(skb));
-+
- 	if (neigh_event_send(n, skb_res) == 0) {
- 		char haddr[MAX_ADDR_LEN];
- 
-@@ -286,9 +298,12 @@ __teql_resolve(struct sk_buff *skb, stru
- 		if (dev_hard_header(skb, dev, ntohs(skb_protocol(skb, false)),
- 				    haddr, NULL, skb->len) < 0)
- 			err = -EINVAL;
-+		/* The bytes prepended above skb->data, pulled back on retry. */
-+		*hlen = skb_network_offset(skb);
- 	} else {
- 		err = (skb_res == NULL) ? -EAGAIN : 1;
- 	}
-+out:
- 	neigh_release(n);
- 	return err;
- }
-@@ -296,11 +311,13 @@ __teql_resolve(struct sk_buff *skb, stru
- static inline int teql_resolve(struct sk_buff *skb,
- 			       struct sk_buff *skb_res,
- 			       struct net_device *dev,
--			       struct netdev_queue *txq)
-+			       struct netdev_queue *txq,
-+			       int *hlen)
- {
- 	struct dst_entry *dst = skb_dst(skb);
- 	int res;
- 
-+	*hlen = 0;
- 	if (rcu_access_pointer(txq->qdisc) == &noop_qdisc)
- 		return -ENODEV;
- 
-@@ -308,7 +325,7 @@ static inline int teql_resolve(struct sk
- 		return 0;
- 
- 	rcu_read_lock();
--	res = __teql_resolve(skb, skb_res, dev, txq, dst);
-+	res = __teql_resolve(skb, skb_res, dev, txq, dst, hlen);
- 	rcu_read_unlock();
- 
- 	return res;
-@@ -322,6 +339,7 @@ static netdev_tx_t teql_master_xmit(stru
- 	struct Qdisc *start, *q;
- 	unsigned long flags;
- 	int nores;
-+	int hlen;
- 	int busy;
- 
- restart:
-@@ -348,7 +366,7 @@ restart:
- 			continue;
- 		}
- 
--		switch (teql_resolve(skb, skb_res, slave, slave_txq)) {
-+		switch (teql_resolve(skb, skb_res, slave, slave_txq, &hlen)) {
- 		case 0:
- 			if (__netif_tx_trylock(slave_txq)) {
- 				unsigned int length = qdisc_pkt_len(skb);
-@@ -395,8 +413,10 @@ restart:
- 			nores = 1;
- 			break;
- 		}
-+		/* Pull back only the header this slave added. */
-+		if (hlen > 0)
-+			__skb_pull(skb, hlen);
- 		skb->dev = dev;
--		__skb_pull(skb, skb_network_offset(skb));
- 	} while ((q = rcu_dereference(NEXT_SLAVE(q))) != start);
- 
- 	if (nores && skb_res == NULL) {
+ 	/* Stage 5 - announce */
+-- 
+2.53.0
+
 
 
