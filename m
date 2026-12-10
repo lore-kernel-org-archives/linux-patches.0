@@ -1,53 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917281;
-	b=qYQR7SrysQVz0OsvJ0p3WpU7X96rIUdvKU9Di0Unw6E3gRr9vVQA6KKgVUdXXPwEYV3+
-	 qeGVfvMt0WLjzlleme+tn28/ik66mCN5HE8o87Uq8GRKaGBmH8oRHtbquGtXcwHx9oQ4v
-	 jHZGwk+X/GEJJwc16SjwNOnVajKOVQbalBRIt+ckhdA4pNoyBa+vuKO3xOoEMualVaBPI
-	 NBtbtOjmo9i1GclDmsWjes/+LR8Vl4do+dxJiFqMeVtJ+mPtWKaQCYBNVSU5sTBKrfe5W
-	 4Lmmq3ru++XF/3SGb5AFaHyHMnLjKHBv3XMnseKawDbKI5RXi5Tmed3Xpz87FrOpI/g==
+	t=1796917284;
+	b=BIog9IiA4GpzHTNzCva2hNj2Ra6LogYtLiHq7vGENbPkkikBEGgf5okTUZcmmexVU88y
+	 LoAvL+XxzHniHet8WapkAHB31PGBcNnIzfnciSLHbvrXuo8rvh6cvg4fGftGkCy15Khvw
+	 iTKeWB34Cvr20g9T2NBh/uIlTLrae6xNPsJOGIg4U/hoHhMANC0KEk57qEy24Vv3yl0D4
+	 9/IfOnCqz4V6OXe6YhQ4QA0GOZw3SlAARsWrb3pHjmS9QbyM1LfwUYPDOVEl1V6QmFxWt
+	 IINtuNum9TF/ccSJEvPZPGw66TPxOhAPE5SxphDtNFN+lJWg8Vyxe2xIfCUek8Fo5QA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917281;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917284;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=CiBCCTbUN6uZRMA82QYjUm3E7bdH9u7Q0GLRxjHDCgY=;
-	b=Mi/yA2nNV/vq3wA1FwMCP3NU8HDc73YheEc/GIvgYl2WRLEcTXR5Q4QFGainB/r3Ymb2
-	 uDHS4AaYEmqLG0ms+JmGmYVQlOBHJs/WCVye600iKZg/vWyWXV6g1czq+ejm7gnjCajiN
-	 fQJYMm59Dkv8t7K8jmqojZ+mct+E6wT53oPz76XaeyNLfdXea+LM+6hyWdpllOROKC+5w
-	 K3oD69ilcOpI+x6BMmlB9sk/SKm5Jq0lRnJEUvEvnH8tw2lE4gDrAvX1IVvcghSuK74W4
-	 9ARIeJ58xOU/tRelO9ONjocKiA/uo5XMjGTthyKkYQUZPGD86eoFhgp2YCAQHIZiVkg==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=Hl4MLQ5oT1RUGyyELYyaNBFckobqKvcYiFGQ1WPFbaw=;
+	b=06mR/9RHTvKCwyme3oZky0qVm/XdA8/KYpZORNoXJ/MFGliylOrmJzbWOECB5Zh6Vwcw
+	 uKMXx5yTPij3KXQYFPhRCeD+kcndJu0LomvRYgIohUCHFvNhAhlnOli2ze2dLCNTTU6In
+	 dRO383F/PMY9kw3pOy5imlfdEEXzWmICdG0YlaXYEDYvVfw0WV1tOecRNFv+nbI2Fp2AG
+	 rUQECAr6H5qBQFCUQwVAwL+5zmNZV6yPC+c/wt7Iig9bMUpkBl3AMkMlyXqHWPSitZjXU
+	 7l4pH6P0/wkccFb+emh3kvNL6Y3alff4BDnNGHYN0GqWnOrXaxEMGYA0qLPhKnBhm6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=t9WBQLAx;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HC5IxEYO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA4A5606A684;
-	Thu, 10 Dec 2026 15:41:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30CDE606A327;
+	Thu, 10 Dec 2026 15:41:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=t9WBQLAx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C0A191F00A06;
-	Thu, 10 Dec 2026 15:41:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HC5IxEYO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B4721F0092B;
+	Thu, 10 Dec 2026 15:41:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917281;
-	bh=CiBCCTbUN6uZRMA82QYjUm3E7bdH9u7Q0GLRxjHDCgY=;
+	s=korg; t=1796917284;
+	bh=Hl4MLQ5oT1RUGyyELYyaNBFckobqKvcYiFGQ1WPFbaw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=t9WBQLAxI8xqh/X8LMzRSZ0Pb97yu5OcO/NAGTo+lbyZYMn0lrBQ8rpCmfWhkMO+m
-	 pPHVR9Lk8NYX2le3FEK1ar8oYB9iocmH6ZIDBoM/u8gMiaiyPlYT4UA/j6yCawu/gn
-	 WWST2le/0673uPzsZg0e9FoqbfSQNK0gHnuX4M4M=
+	b=HC5IxEYOFTWD4AlHTjTHxqDiwFFHiEAV4MjziYO9ligzsZVjPaX/TSvtj3tmuxBf7
+	 ncIL4a20hHKcB9qIPE6FO+gDe7V3tvDU2aC27p2zfjNYHrSM3m53i+++5OS0M0JVuA
+	 5ndIoQ5hCAARfljhG+JyPu/8V34pQxnt26Zlp+1I=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Sashiko <sashiko-bot@kernel.org>,
 	Kyuwon Cho <kyuwoncho18@gmail.com>,
-	Tung Nguyen <tung.quang.nguyen@est.tech>,
+	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	Jason Xing <kerneljasonxing@gmail.com>,
 	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 173/443] tipc: initialize the whole connect retry delay
-Date: Thu, 10 Dec 2026 14:36:16 +0100
-Message-ID: <20261210134024.673262493@linuxfoundation.org>
+Subject: [PATCH 6.1 174/443] xsk: keep the charged page count when pinning a umem fails
+Date: Thu, 10 Dec 2026 14:36:17 +0100
+Message-ID: <20261210134024.702194103@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -63,6 +66,7 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.1-stable review patch.  If anyone has any objections, please let me know.
@@ -71,54 +75,78 @@ Content-Transfer-Encoding: 8bit
 
 From: Kyuwon Cho <kyuwoncho18@gmail.com>
 
-[ Upstream commit b978a3a745a650488570a957256f9c1d06621bf7 ]
+[ Upstream commit 1bff9e356e997676a19d3fe439a36b8c5d7668c7 ]
 
-When a connecting socket gets TIPC_ERR_OVERLOAD and still has its SYN,
-tipc_sk_filter_connect() schedules a retry after a random delay:
+xdp_umem_reg() charges umem->npgs pages to the user's locked_vm before
+it pins the umem. When pin_user_pages() pins fewer pages than asked,
+xdp_umem_pin_pages() overwrites umem->npgs with the pinned count so that
+xdp_umem_unpin_pages() releases only those, and xdp_umem_unaccount_pages()
+then gives back only that many. The rest of the charge is never returned.
 
-	get_random_bytes(&delay, 2);
-	...
-	delay %= (tsk->conn_timeout / 4);
+A short pin happens when the tail of the umem area is not mapped. With
+RLIMIT_MEMLOCK at 16 pages, three registrations of an 8-page area whose
+last 4 pages are unmapped leave the user able to register only 4 pages,
+for as long as the user has a process running.
 
-delay is an unsigned long, so only two of its bytes are random and the
-rest are whatever was on the stack:
+Unpin the pinned pages directly and leave umem->npgs as charged.
 
-  BUG: KMSAN: uninit-value in tipc_sk_filter_rcv (net/tipc/socket.c:2244)
-   tipc_sk_filter_rcv (net/tipc/socket.c:2244 net/tipc/socket.c:2379)
-   tipc_sk_backlog_rcv (net/tipc/socket.c:2422)
-   __release_sock (net/core/sock.c:3344)
-   release_sock (net/core/sock.c:3941)
-   tipc_wait_for_connect (net/tipc/socket.c:2559)
-   tipc_connect (net/tipc/socket.c:2658)
-   __sys_connect (net/socket.c:2185)
-  Local variable delay.i created at:
-   tipc_sk_filter_rcv (net/tipc/socket.c:2207 net/tipc/socket.c:2379)
-
-Use get_random_u16(), which gives the same range.
-
-Fixes: 6787927475e5 ("tipc: buffer overflow handling in listener socket")
+Fixes: c0c77d8fb787 ("xsk: add user memory registration support sockopt")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/all/20260421172951.A7052C2BCB5@smtp.kernel.org/
 Signed-off-by: Kyuwon Cho <kyuwoncho18@gmail.com>
-Reviewed-by: Tung Nguyen <tung.quang.nguyen@est.tech>
-Link: https://patch.msgid.link/179553307367.1670514.861086873017775410@gmail.com
+Reviewed-by: Björn Töpel <bjorn@kernel.org>
+Acked-by: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
+Reviewed-by: Jason Xing <kerneljasonxing@gmail.com>
+Link: https://patch.msgid.link/179562059260.3381969.13546710565371160648@gmail.com
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/tipc/socket.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ net/xdp/xdp_umem.c | 22 +++++++---------------
+ 1 file changed, 7 insertions(+), 15 deletions(-)
 
-diff --git a/net/tipc/socket.c b/net/tipc/socket.c
-index f141efd6d67e8..e6d75186126b9 100644
---- a/net/tipc/socket.c
-+++ b/net/tipc/socket.c
-@@ -2238,7 +2238,7 @@ static bool tipc_sk_filter_connect(struct tipc_sock *tsk, struct sk_buff *skb,
- 		/* Prepare for new setup attempt if we have a SYN clone */
- 		if (skb_queue_empty(&sk->sk_write_queue))
- 			break;
--		get_random_bytes(&delay, 2);
-+		delay = get_random_u16();
- 		if (tsk->conn_timeout < 4)
- 			tsk->conn_timeout = 4;
- 		delay %= (tsk->conn_timeout / 4);
+diff --git a/net/xdp/xdp_umem.c b/net/xdp/xdp_umem.c
+index 561290f9e68b5..2f69826bdf3a6 100644
+--- a/net/xdp/xdp_umem.c
++++ b/net/xdp/xdp_umem.c
+@@ -95,7 +95,6 @@ static int xdp_umem_pin_pages(struct xdp_umem *umem, unsigned long address)
+ {
+ 	unsigned int gup_flags = FOLL_WRITE;
+ 	long npgs;
+-	int err;
+ 
+ 	umem->pgs = kvcalloc(umem->npgs, sizeof(*umem->pgs), GFP_KERNEL | __GFP_NOWARN);
+ 	if (!umem->pgs)
+@@ -106,23 +105,16 @@ static int xdp_umem_pin_pages(struct xdp_umem *umem, unsigned long address)
+ 			      gup_flags | FOLL_LONGTERM, &umem->pgs[0], NULL);
+ 	mmap_read_unlock(current->mm);
+ 
+-	if (npgs != umem->npgs) {
+-		if (npgs >= 0) {
+-			umem->npgs = npgs;
+-			err = -ENOMEM;
+-			goto out_pin;
+-		}
+-		err = npgs;
+-		goto out_pgs;
+-	}
+-	return 0;
++	if (npgs == umem->npgs)
++		return 0;
++
++	if (npgs > 0)
++		unpin_user_pages(umem->pgs, npgs);
+ 
+-out_pin:
+-	xdp_umem_unpin_pages(umem);
+-out_pgs:
+ 	kvfree(umem->pgs);
+ 	umem->pgs = NULL;
+-	return err;
++
++	return npgs < 0 ? npgs : -ENOMEM;
+ }
+ 
+ static int xdp_umem_account_pages(struct xdp_umem *umem)
 -- 
 2.53.0
 
