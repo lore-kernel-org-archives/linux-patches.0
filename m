@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917467;
-	b=L8ktL8g5p1wwMn3CIqjrtZ9x5VnQnyHIO7TK1+/jRBQxYXbcd2DR9umWYhWazkV3Dtta
-	 zdc/k2Bus56w3OkYkW0ojk51zSTYtNN9GbM1czV3qrgfV9NqWUbIBhSQbCxjwN39feW8j
-	 IK4O6WOXVM0mRx+bpArpJPCLWFmdsgEJqSxvg/SMDgYg8JZVrs1qPGEOgwXmFS0zR6E4A
-	 8I7an9JXQsYWEGhIiT7ucf9cDQucOGWDzhOKtuV5Z5y9i4F+ck5MmEXhATFkKben6nQY9
-	 ErFrr0uQFYHX63lI7Lh+aIjIgF67h4DwAdUh51sEsDnIpHTUkiMB4w44pRfzqbTMBtg==
+	t=1796917469;
+	b=qg3xQHQc7YPJG3jmf5Mx4640M1K6acSkkGzXXS+Lpnjei7NbpJbJ/xdEEsoD/2uchPLZ
+	 SnEzd0vSnibLY5GJ2mIovT90jyZ26wSSUiC2oGSjrC4oZJ5qpzkzyTA96kmzvE3PChtGZ
+	 0oM0dOVTItF8qVqLdsZETsCQI//97sxB+HlQcueycwl+Z0p8GBDkKlLF/YMJ1rajfApt/
+	 73MjwFeB7ACWwCf53tQ0NG76PakKsV0UiF5ZNWiUVoFrL+e3C9H8hQoAwZUUV1YHzTjkY
+	 as0LQuPbrKUCtqjwsoZmbRtC2kxlXcpLB/AIyn5UcGgUr14IqqX96VMSAq5RfUQhFcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917467;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917469;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=+Oxcgh25eO8bhvmpuZBSXqtT7x5EsGcNH0F6hxgNMBw=;
-	b=u/ehxHZE32k4NBYAB0zLbzLtjdLcIKPmpEk5iLjeNDhrfJ29F15+tD1CjLoUTyz2+TgT
-	 9vsmJ/3MMPBmflEVMRpXTbo8WT5Lc3w+2P5YcVNXIz1uUq9Fvdreswf1PSJfZD3rdlqJw
-	 yyuswJ04WXdmN0YKmgyHHheblnMeY3ZEQaAJ2a4ZlNi85jnoK9SFryoe7P//Td1OnzS3M
-	 8eDEiTCiCPfdP1wfV1TdCYj2dtMbateKxHOGsiuwpCpxdKC9O96v4C2ktbgSI0aMDVHDi
-	 BGb2Bi71nGRJME2/1CZapJ0KHWQksaSwaYjGlMnX6aoXVfl7Yg76jN4hVSWWy4ievGQ==
+	bh=p0v3r2b6+9QzarWaSnUNzYR1+xTiCmdFB/MpNX77MIM=;
+	b=TDkUsn+klvpUfS9hfCTmDZVtedwSzvGkJwOHd37aMJKaHnvEfpfdWUO3Jz2txtU3CGk0
+	 aWJRADobWSyp9XTwZ6lq2u6jTVGmfQyVA71jcnp/2IdJrKJArFF1wwGVoC4TiGGqoE8qk
+	 Z2TeJGKNeCLVbhoSTlgE8PRwvcwXsVu648Jpxk23qQFH8mRPStn2O0CiUGsJgVWNsiPQs
+	 DvQV5DHcN8MJltkEqEGjXhcQ0YtWaJRFqOcKbRktL48qLfSeS9sdGO00gvsr99LLXoNzq
+	 Mbln+aX9RcEwHPpntgCCNkI/7jmoit8clEFsqdQCKRejKp8A6oDgqshtUVSHBBjSGRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sqqdMoxa;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HlQ7puAM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F6C9606A31A;
-	Thu, 10 Dec 2026 15:44:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB9EE606A31A;
+	Thu, 10 Dec 2026 15:44:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sqqdMoxa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 614D91F00936;
-	Thu, 10 Dec 2026 15:44:26 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HlQ7puAM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 350471F0092B;
+	Thu, 10 Dec 2026 15:44:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917466;
-	bh=+Oxcgh25eO8bhvmpuZBSXqtT7x5EsGcNH0F6hxgNMBw=;
+	s=korg; t=1796917469;
+	bh=p0v3r2b6+9QzarWaSnUNzYR1+xTiCmdFB/MpNX77MIM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=sqqdMoxaG+cB63s3LvlHxqTyDAeD4NSH+4ZGljzdKR6odA7vuhkQ0cZqrAHmpIsw3
-	 MA3BodETnkjF6tOXesLKhgHGPckt7vmAeczyBBdgk7JEQiHlJm7Id0b4FJJXq0xAYG
-	 p9Yn4fXa/D1RaFnsbEJGvmtgpSt8z8pgDtyMkz8s=
+	b=HlQ7puAM99GKdZ0p9+NodzovKqP2JSX7AzF99BQS+jix7ZtqY11EWgmwsfnrdTMzF
+	 EFmfaokocPx7VIenPDuwb7X2OwDkME6u1WR2ULWLgXaKzAkQG5yJCVvnOR9EY3pO5e
+	 QnmSEVTTj/7D/Z6Z0Ow0UV1Gmi6d8MqQ3uWOb598=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Andrea Parri <parri.andrea@gmail.com>,
+	Siddharth Chintamaneni <sidchintamaneni@gmail.com>,
 	Jan Kara <jack@suse.cz>,
 	"Christian Brauner (Amutable)" <brauner@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 241/443] iov_iter: take an unsigned long segment count in import_iovec()
-Date: Thu, 10 Dec 2026 14:37:24 +0100
-Message-ID: <20261210134026.535022415@linuxfoundation.org>
+Subject: [PATCH 6.1 242/443] fs: reject negative offsets for SEEK_DATA and SEEK_HOLE in default_llseek()
+Date: Thu, 10 Dec 2026 14:37:25 +0100
+Message-ID: <20261210134026.560632732@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -69,91 +69,88 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Andrea Parri <parri.andrea@gmail.com>
+From: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
 
-[ Upstream commit 965e5e451146a19f69523fbcbc73d07e401a3775 ]
+[ Upstream commit 7a5783cfac71b3c12e7fb1c2894dd4538d57d513 ]
 
-readv(), writev() and their positional variants, process_vm_readv(),
-process_vm_writev(), vmsplice(), process_madvise(), vectored aio and
-the btrfs encoded I/O ioctls all take a full-width segment count, and
-all of them hand it to import_iovec() or __import_iovec().  Those take
-an unsigned int count, so on 64-bit kernels the upper 32 bits are
-dropped before iovec_from_user() checks the count against UIO_MAXIOV.
+In default_llseek(), the range checks for SEEK_DATA and SEEK_HOLE compare
+the signed loff_t offset directly against inode->i_size:
 
-A count of 0x100000001 is therefore imported as one segment: writev()
-on a pipe writes a byte and readv() reads it back, instead of both
-failing with EINVAL.  A count of 0x100000000 returns 0 as an empty
-vector.
+	if (offset >= inode->i_size) {
+		retval = -ENXIO;
+		goto out;
+	}
 
-import_iovec() was added with an unsigned int count, but the helper it
-wrapped, rw_copy_check_uvector(), took an unsigned long, as does
-iovec_from_user() today.  Until v4.1, readv(), writev(), preadv(),
-pwritev(), process_vm_readv(), process_vm_writev() and vectored aio
-therefore failed these counts with EINVAL, as did vmsplice() until
-v4.18.
+When a negative offset is supplied to SEEK_HOLE (e.g. lseek(fd, -10,
+SEEK_HOLE) on a sysctl file in /proc/sys), the signed comparison evaluates
+to false and execution proceeds to:
 
-Widen nr_segs in both import helpers so the UIO_MAXIOV check sees the
-count the caller passed.  Callers with 32-bit counts are unaffected.
+	offset = inode->i_size;
 
-AI assistance was used to find the bug, develop the fix, and run the
-reproducers.
+This overwrites the negative offset with a non-negative value before the
+final `if (offset >= 0 || unsigned_offsets(file))` check, causing
+default_llseek() to update file->f_pos and return inode->i_size instead of
+failing with -ENXIO. Similarly, for SEEK_DATA on a file with
+FOP_UNSIGNED_OFFSET, a negative offset bypasses the range check and
+succeeds via unsigned_offsets(file).
 
-Fixes: bc917be81059 ("saner iov_iter initialization primitives")
-Signed-off-by: Andrea Parri <parri.andrea@gmail.com>
-Link: https://patch.msgid.link/20261026180619.4147910-1-parri.andrea@gmail.com
+Read the inode size once via i_size_read(inode) after acquiring the inode
+lock and compare (unsigned long long)offset >= eof for both SEEK_DATA and
+SEEK_HOLE, matching must_set_pos().
+
+Fixes: 982d816581ee ("fs: add SEEK_HOLE and SEEK_DATA flags")
+Signed-off-by: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
+Link: https://patch.msgid.link/20261101060049.81441-2-sidchintamaneni@gmail.com
 Reviewed-by: Jan Kara <jack@suse.cz>
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
-[ sashal: Widened nr_segs to unsigned long in import_iovec() and __import_iovec(), with context adjusted for the older unsigned nr_segs, unsigned fast_segs wording and the missing import_ubuf(). ]
+[ sashal: Kept the older inode_lock() call instead of upstream's inode_lock_killable() with its return-value check, since this tree lacks that conversion; the eof logic is otherwise identical. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/linux/uio.h | 8 ++++----
- lib/iov_iter.c      | 6 +++---
- 2 files changed, 7 insertions(+), 7 deletions(-)
+ fs/read_write.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/include/linux/uio.h b/include/linux/uio.h
-index 87fc3d0dda98f..76a9bacb82185 100644
---- a/include/linux/uio.h
-+++ b/include/linux/uio.h
-@@ -333,11 +333,11 @@ struct iovec *iovec_from_user(const struct iovec __user *uvector,
- 		unsigned long nr_segs, unsigned long fast_segs,
- 		struct iovec *fast_iov, bool compat);
- ssize_t import_iovec(int type, const struct iovec __user *uvec,
--		 unsigned nr_segs, unsigned fast_segs, struct iovec **iovp,
--		 struct iov_iter *i);
-+		 unsigned long nr_segs, unsigned int fast_segs,
-+		 struct iovec **iovp, struct iov_iter *i);
- ssize_t __import_iovec(int type, const struct iovec __user *uvec,
--		 unsigned nr_segs, unsigned fast_segs, struct iovec **iovp,
--		 struct iov_iter *i, bool compat);
-+		 unsigned long nr_segs, unsigned int fast_segs,
-+		 struct iovec **iovp, struct iov_iter *i, bool compat);
- int import_single_range(int type, void __user *buf, size_t len,
- 		 struct iovec *iov, struct iov_iter *i);
- 
-diff --git a/lib/iov_iter.c b/lib/iov_iter.c
-index c3ca28ca68a65..885cfbd6ef70d 100644
---- a/lib/iov_iter.c
-+++ b/lib/iov_iter.c
-@@ -1763,8 +1763,8 @@ struct iovec *iovec_from_user(const struct iovec __user *uvec,
- }
- 
- ssize_t __import_iovec(int type, const struct iovec __user *uvec,
--		 unsigned nr_segs, unsigned fast_segs, struct iovec **iovp,
--		 struct iov_iter *i, bool compat)
-+		 unsigned long nr_segs, unsigned int fast_segs,
-+		 struct iovec **iovp, struct iov_iter *i, bool compat)
+diff --git a/fs/read_write.c b/fs/read_write.c
+index e0f5debf89f50..977322e62dc2f 100644
+--- a/fs/read_write.c
++++ b/fs/read_write.c
+@@ -231,11 +231,13 @@ loff_t default_llseek(struct file *file, loff_t offset, int whence)
  {
- 	ssize_t total_len = 0;
- 	unsigned long seg;
-@@ -1832,7 +1832,7 @@ ssize_t __import_iovec(int type, const struct iovec __user *uvec,
-  * Return: Negative error code on error, bytes imported on success
-  */
- ssize_t import_iovec(int type, const struct iovec __user *uvec,
--		 unsigned nr_segs, unsigned fast_segs,
-+		 unsigned long nr_segs, unsigned int fast_segs,
- 		 struct iovec **iovp, struct iov_iter *i)
- {
- 	return __import_iovec(type, uvec, nr_segs, fast_segs, iovp, i,
+ 	struct inode *inode = file_inode(file);
+ 	loff_t retval;
++	loff_t eof;
+ 
+ 	inode_lock(inode);
++	eof = i_size_read(inode);
+ 	switch (whence) {
+ 		case SEEK_END:
+-			offset += i_size_read(inode);
++			offset += eof;
+ 			break;
+ 		case SEEK_CUR:
+ 			if (offset == 0) {
+@@ -250,7 +252,7 @@ loff_t default_llseek(struct file *file, loff_t offset, int whence)
+ 			 * long as offset isn't at the end of the file then the
+ 			 * offset is data.
+ 			 */
+-			if (offset >= inode->i_size) {
++			if ((unsigned long long)offset >= eof) {
+ 				retval = -ENXIO;
+ 				goto out;
+ 			}
+@@ -261,11 +263,11 @@ loff_t default_llseek(struct file *file, loff_t offset, int whence)
+ 			 * as long as offset isn't i_size or larger, return
+ 			 * i_size.
+ 			 */
+-			if (offset >= inode->i_size) {
++			if ((unsigned long long)offset >= eof) {
+ 				retval = -ENXIO;
+ 				goto out;
+ 			}
+-			offset = inode->i_size;
++			offset = eof;
+ 			break;
+ 	}
+ 	retval = -EINVAL;
 -- 
 2.53.0
 
