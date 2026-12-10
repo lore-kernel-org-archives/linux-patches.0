@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912513;
-	b=g4c4g09m3woGzBhX2X7hc3uPpIXuq6PeazbI/7iWhZ+qzTl9bBg1zR0FSRQtRxAflRGA
-	 7fDzVSUuGmuhx5KmurBu6kLncT2+xB2b6uG61sO2Vv/Jwgmr78P77MfkNMm42ahNtxm+v
-	 M6yLprtrOMi2tfeNbouSOW3UxbwyKBDbF5bZ2Q2JJs0SyuJp4wyV8bEOfkXPk0fx7Def1
-	 Dd6kIXBIUpN888gx+mVq+c9R845+vK9VFw/TMt+3tvLFjEHOOia4qkdEMNr7KF11u1I46
-	 SPNIA4cH1M5vyJ86SC9rXRiAlr9IaY9yEciV8ccu6yiawzReC3dDrDkEOBlKzBG7elw==
+	t=1796912516;
+	b=p1YGmCTo7qk7683usPEHSvPytYhXQj3vln7C4eJ7gpLwV/+NC4m4x/HgdtjYd+hehV5d
+	 OQ3bbUT7oHiuRhcqYa0pfWYCh7FBMjMV5AJcB0l3JS5TUG4ICHX0vT2HVUFvnmuwg11eA
+	 E9Qnirw7pWr26I2bb8tP7pTOBT3Dnx/McZv1DptVBjvymtsW+mYd7diZlThO6JABkCl25
+	 uFN0p+oRy3BZDKlKw3dupn9j01FJL3ADLqmTUz3JOX7lQjNrt3v+bo+2ejMWgtxxtfPlq
+	 Y/FoOqnEqCQDrcPXst/IQdxlwrEcrbMHe99MvrmGhdz8GRH/OyuEPlfAy1OrbXorYGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912513;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912516;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=a9/fJJO+SQhOcIF5UF6LtEYFtTc7YwDBZ1aF9PvW4+M=;
-	b=VvHypLBr798Rx7zep0Y4P9JERMkG2UMh381cbx3Fcfe6tgZPYd1noJra/vHrKyVWYGo5
-	 gLj4knvohB76uB7EXCykO99RYcr1goa719jCo0MPML9GoJML/Y4pY0MooCX5IQPPRP4xk
-	 t2OHjn2gWQhA9hx8awdU1N50E7uIVwGq6BLscdfje8skNuu5R61hWSOdhxMBIJ3iPtzO5
-	 JI/iwOsjk43C/ie68Kkfg8ltrcZb/Ui3f4t0774KIYs4VRxTcBdBYRLU3HWppwr0aXUZX
-	 KnrLWfSys05o8rv8uLO1AGLGLd6W0npKZo/bzu/MXfCkefMRJ14Pzb6DkmY08FLVJsg==
+	bh=dFmRbAX15o9cqg/5Pptx9HakoNoFJiEpcQPfD9W9j2k=;
+	b=ar5gwCgh+BZzOS1cZSqGAUH1ASBHmHk7nXh6fJwXLoGjbN093N6bveW0Suuogkv8VWT/
+	 y9P3EOTnJbfve+Dkj4cwtZ7F36RFGJ9FcA3mde5sX5GCVOAIJqoNGKtWcnpgEKsGEk01G
+	 wbwcb+zJGhiimfTVkJk1O6W8Mi+8AtzmIuj8Z6rlGVtu25fWNuioLaUFamZWc/BrOuS4C
+	 FlzmmfdJJAhm1ZFQTOeCKdte3qPFIq8IBnpWWb86n+/ZMBn6U0wigUncg2zX04OZbPMOi
+	 Kt6Uyr8TYS0KUaRL/lUOvMJXBS9wCPhvvHgtuGCYOLJHO+HWTgaqpb+PG9nZRPbMWFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EY4euCA4;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xC+4ce12;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 939A4606A68A;
-	Thu, 10 Dec 2026 14:21:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7416C60A3823;
+	Thu, 10 Dec 2026 14:21:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EY4euCA4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C441A1F00936;
-	Thu, 10 Dec 2026 14:21:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xC+4ce12
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 922221F00ACB;
+	Thu, 10 Dec 2026 14:21:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912513;
-	bh=a9/fJJO+SQhOcIF5UF6LtEYFtTc7YwDBZ1aF9PvW4+M=;
+	s=korg; t=1796912516;
+	bh=dFmRbAX15o9cqg/5Pptx9HakoNoFJiEpcQPfD9W9j2k=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EY4euCA4zoFxwjWXzDZdNXpV2hc9cdZEsb8rwVzwcAop/v3dvx8BvohdRLzc0SGUk
-	 pX68oUd1YXOkBpCuJ9phLtCr5cOom8KW1gumQXGlolKZLYCnP5sjJSZGJ+7mxyhBDy
-	 8v6/OZGBGT/ofkpi7HFlAZZyX4ZUin9rBxeL+IQU=
+	b=xC+4ce12OkgZzzN406pziEmaSAEEFUAkM+QmqxaTkOBl43pwNYi+BUs4A4/ENTBoH
+	 9ZFrnlLidmLMSX+8pGhwf8edZSML3BovBav/xRKLZQAAF2cooaJDmIbS8QlilXtC1Q
+	 6YA569cr3MUmFjoAooCqGPEO59spBhSx2J5yHo+k=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Chris Mason <mason@kernel.org>,
-	Alexei Starovoitov <ast@kernel.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 311/588] bpf: Read the pid ns once in bpf_task_from_vpid()
-Date: Thu, 10 Dec 2026 14:36:23 +0100
-Message-ID: <20261210134040.020221622@linuxfoundation.org>
+Subject: [PATCH 6.18 312/588] lib/buildid: Check FMODE_READ before __kernel_read()
+Date: Thu, 10 Dec 2026 14:36:24 +0100
+Message-ID: <20261210134040.044156981@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -70,68 +70,46 @@ Content-Transfer-Encoding: 8bit
 
 From: Chris Mason <mason@kernel.org>
 
-[ Upstream commit 22d31f270ef63db85c939a16224282aa199dfd78 ]
+[ Upstream commit cb634df2b91e1f9c9ee476458b2757ca31188cc9 ]
 
-bpf_task_from_vpid() dereferences a NULL pid namespace if another CPU
-reaps current during the call.
+freader_fetch() hits the WARN_ON_ONCE() in __kernel_read() if a sleepable
+program reads a file dynptr whose file is not open for reading.
 
-Commit 50dff0061552 ("bpf: Fix NULL pointer dereference in
-bpf_task_from_vpid()") made the kfunc return early if current has no pid
-namespace. But find_task_by_vpid() reads current's namespace again. A
-program can run on a task that is between exit_notify() and its last
-context switch, and release_task() does not wait for that switch:
+__kernel_read() expects its caller to check FMODE_READ: without the flag
+it warns and returns -EINVAL. The sleepable branch of freader_fetch()
+passes r->file to it and doesn't check f_mode. Neither does
+bpf_dynptr_from_file(), which sets up a freader for any file the program
+passes in.
 
-    bpf_task_from_vpid()               wait_task_zombie()
-    ====================               ==================
-    task_active_pid_ns(current)
-      is not NULL
-                                       release_task()
-                                         __exit_signal()
-                                           __unhash_process()
-                                             detach_pid()
-                                               thread_pid = NULL
-    find_task_by_vpid()
-      task_active_pid_ns(current)
-        is NULL
-      find_task_by_pid_ns()
-        find_pid_ns()
-          idr_find(&ns->idr)
+The fix used here is to check FMODE_READ in freader_fetch() and fail the
+fetch.
 
-The fix used here is to read current's namespace once, and to use that
-value for both the test and the lookup.
-
-Fixes: 675c3596ff32 ("bpf: Add bpf_task_from_vpid() kfunc")
+Fixes: 777a8560fd29 ("lib/buildid: use __kernel_read() for sleepable context")
 Signed-off-by: Chris Mason <mason@kernel.org>
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261203201328.28379-1-mason@kernel.org
+Signed-off-by: Andrii Nakryiko <andrii@kernel.org>
+Link: https://lore.kernel.org/bpf/20261203163126.48697-2-mason@kernel.org
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/bpf/helpers.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ lib/buildid.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/kernel/bpf/helpers.c b/kernel/bpf/helpers.c
-index fe1082782962d..e8c147d82e52d 100644
---- a/kernel/bpf/helpers.c
-+++ b/kernel/bpf/helpers.c
-@@ -2684,13 +2684,16 @@ __bpf_kfunc struct task_struct *bpf_task_from_pid(s32 pid)
-  */
- __bpf_kfunc struct task_struct *bpf_task_from_vpid(s32 vpid)
- {
-+	struct pid_namespace *ns;
- 	struct task_struct *p;
+diff --git a/lib/buildid.c b/lib/buildid.c
+index 015a1f9d2b48b..123faf1257d68 100644
+--- a/lib/buildid.c
++++ b/lib/buildid.c
+@@ -120,6 +120,12 @@ static const void *freader_fetch(struct freader *r, loff_t file_off, size_t sz)
+ 	if (r->may_fault) {
+ 		ssize_t ret;
  
- 	guard(rcu)();
--	if (!task_active_pid_ns(current))
-+	/* A zombie current can be reaped at any time, so read its ns once. */
-+	ns = task_active_pid_ns(current);
-+	if (!ns)
- 		return NULL;
- 
--	p = find_task_by_vpid(vpid);
-+	p = find_task_by_pid_ns(vpid, ns);
- 	if (p)
- 		p = bpf_task_acquire(p);
- 
++		/* __kernel_read() warns if the file is not open for reading */
++		if (!(r->file->f_mode & FMODE_READ)) {
++			r->err = -EINVAL;
++			return NULL;
++		}
++
+ 		ret = __kernel_read(r->file, r->buf, sz, &file_off);
+ 		if (ret != sz) {
+ 			r->err = (ret < 0) ? ret : -EIO;
 -- 
 2.53.0
 
