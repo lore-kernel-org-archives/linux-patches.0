@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911752;
-	b=g7f3PVt866jgyp1Njm0z9j4alQiRLLFYdy5yNheoMBd6JobRHQq9AFAQrRMmzWmpGo6q
-	 50RZIoSu+LXs8aqaJj+5ddjxwkVgyS01/9IoBN5DmIAzE0o3t4QIfp4puIz3x4wbMsJ40
-	 RyCIxCCar6mlXhrjn/LTnIj4jeoKKy+8v3V+a9QpZqhHKh/UU3skVxWYQyZIu0rRq4U0l
-	 +LEa6x47JBhBqJcxLhhxB1PCN2NHuA/sXug0yC2y4mWK9n79Y3mzveMmAK0hK7vy79wYU
-	 umh8avoHGA1fCsST4Nwxxie1nBbG9UZve5kJ0V4XMxltW40xJtZnt2KPH351PDB99Qw==
+	t=1796911755;
+	b=dWGOOe2Iicu9s+qcuCTWxkhZj6Rxzs+z8qp6XTm9CmznqAvyJJ42sj0Qv0P4WrOW5cXo
+	 igtrAw0NCQzFCaoTQFihF3/cdiYOvOL2VjiJfmfgqj0FH8QgdGjzTSECdLO+Qn+u/oRho
+	 o/DaaGa2izhqzsiOjV4nyfV2hAY7rjt432WKvoYmtfByBFdrHZXQRrtvu9OwKXrlANWM3
+	 yrYS/0otNbL7Cs8KDTXxd/587iT1DtC/gv6XVolUFbBnJA7jn4jR1Oa1CQYFcFvhguoIA
+	 CuEvh/pAaq+FEKbMss1aR5Tpq8gPfpapKFYWivsMgkw/cFiW8hif+I7WGHP83Ly46Yw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911752;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911755;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=cxTKmQiK40MhSCzEyLdTwC6t+HFG3NhMghhHTgH46lM=;
-	b=2DP51HBFQH5hNXwjW/7v+ryTqr9FD9pmFZ5YTLiHBM3zN1MQPtHp7P3U7U1a5TNHXPX7
-	 fg6sCkKm3Glh4WoeI5WCM5rJ6wosQue3VEdYfpVi/Ezl8eoxH+1TpJEQ0YEWbMvXU/O6z
-	 7keBcQmKd9Z/JJx8yuEI2jI8SVnAt8ewkNBNdwCEPaP2OBweOtom0735HeceaCvvj6iDk
-	 afPcmAPwMoSfG/Hdl3IYj4FBI3p5EPfsNbcxqmS1X2mMssJ5nzTxWvW7oImJdkRBGWyxF
-	 1U6+9Aw5soeV50hTOh2k4WJFXSTUhtFqLC6GVAZTctIrJTnFb3K/X6HnxBOh22NG0Ww==
+	bh=noVhppeGKvvhYu49Y63b95/kNo5koEonU+DDjLibI1w=;
+	b=ejUnrSTFyJ10ugNCailtVUSYIve/8nMFrORpreKaIzxsfAGcNKKcClRShDoZ5J/qf7gu
+	 tVRoI2+LEUjZs8KJp3NTUbnyURSYguUcl1OGiHPjN3hMVtAOFuAczsocAz44ERyBjScEf
+	 ygk+yY1gaCq7dnyUC0H+Or8Cjri8FJBG/9YKNgn53l9nZVvVD1j8rvHObhJmQ5wkg2nJ4
+	 28TwV2jJFYfUS0VMDJbQ3NINtM6GcT+cgEVOAnU0l01tO+Bh2JWVzOWg0mFLirZlSq+c4
+	 7Xmzbqg8ClqzyYojX83+6v35mGX3uo8SKbSJwMpNtNg7bK5ckQoO7+LLHSKyRGRojDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TiIYPAnl;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MkV2Y95V;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53CF6606A31D;
-	Thu, 10 Dec 2026 14:09:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 489E8606A31A;
+	Thu, 10 Dec 2026 14:09:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TiIYPAnl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 76F4C1F00A1A;
-	Thu, 10 Dec 2026 14:09:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MkV2Y95V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5997A1F00A11;
+	Thu, 10 Dec 2026 14:09:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911752;
-	bh=cxTKmQiK40MhSCzEyLdTwC6t+HFG3NhMghhHTgH46lM=;
+	s=korg; t=1796911754;
+	bh=noVhppeGKvvhYu49Y63b95/kNo5koEonU+DDjLibI1w=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TiIYPAnlPkcsaAXt8rVwiT1wtbAu4HP72T0vr6LRPFq1tN39sy5oaQetMRvywfMMx
-	 +nCk5bCAeCwg6mnbUioAGRg+kX9zCKdp0C2vRgmG+GzSX+81ZgSoKUufXVw0X6xK6v
-	 rnImXz4DoW3+RuTNm2OucrnI5WGAFDRZyIRvMa/Q=
+	b=MkV2Y95V9garM46Y5BzuFyfKU2FiRVDouxFue3sgQwel/8ubU/RmaBsQKXY+ZsK15
+	 ajfeYG56txR4Bvp+ZKHu2L7oOSaCoILNacdRfiO/mp5IGkj13HIOffTIbnqmqVxPla
+	 GFFR5gWmOBNDQhHiE3DluIjsuGewdejclhZc2FaE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Mason <mason@kernel.org>,
-	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
+	Kyuwon Cho <kyuwoncho18@gmail.com>,
+	Eric Dumazet <edumazet@kernel.org>,
 	Jiayuan Chen <jiayuan.chen@linux.dev>,
 	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH 6.18 071/588] tcp: do not pass a BPF reqsk to an MPTCP listener
-Date: Thu, 10 Dec 2026 14:32:23 +0100
-Message-ID: <20261210134033.867863978@linuxfoundation.org>
+Subject: [PATCH 6.18 072/588] tcp: fix shift-out-of-bounds in inet_csk_rto_backoff()
+Date: Thu, 10 Dec 2026 14:32:24 +0100
+Message-ID: <20261210134033.893791903@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -69,89 +69,105 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chris Mason <mason@kernel.org>
+From: Jiayuan Chen <jiayuan.chen@linux.dev>
 
-commit 84050f6a68923399b51c67bfb2275f6740fd3ddf upstream.
+commit c5de2ce2fccdb7d3b48946179634eaa3d7ce2e7e upstream.
 
-A slab-out-of-bounds write and a panic can occur if a tc BPF program
-that validates SYN cookies assigns an ACK to a TCP listener, and the ACK
-then goes to an MPTCP listener of the same SO_REUSEPORT group.
+icsk_backoff is used as a shift amount in inet_csk_rto_backoff():
 
-bpf_sk_assign_tcp_reqsk() attaches a plain TCP request sock to the skb,
-and returns -EINVAL if the program passes in an MPTCP listener. But
-inet_steal_sock() and inet6_steal_sock() select a listener again from
-the SO_REUSEPORT group of the listener that was passed in, and the
-result can be an MPTCP listener. cookie_bpf_check() then passes the
-request sock to mptcp_subflow_init_cookie_req(), which writes to members
-of the larger struct mptcp_subflow_request_sock, so the writes can land
-in the next object of the slab.
+	u64 when = (u64)icsk->icsk_rto << icsk->icsk_backoff;
 
-The fix used here is to drop the segment in cookie_bpf_check() if the
-listener is an MPTCP listener. The connection then fails, instead of
-corrupting the memory.
+It can go past 63 on the paths of both callers:
 
-This issue has been found with the help of an LLM, and reproduced in a
-VM, with the reproducer shared with the original version of this patch:
-a tc BPF program validating SYN cookies -- the one from the BPF
-selftests -- and an SO_REUSEPORT group with a TCP listener and an MPTCP
-one, the latter being selected. With KASAN, the original version of this
-patch reported:
+ - RTO: tcp_retransmit_timer() increments it on every backed-off RTO
+   with no cap of its own, then an ICMP unreachable goes through
+   tcp_ld_RTO_revert().
+ - zero window probe: tcp_send_probe0() increments it up to
+   tcp_retries2, and tcp_probe_timer() calls the helper in its orphan
+   check. commit 6d4634d1b091 ("net: Limit logical shift left of TCP
+   probe0 timeout") clamped tcp_probe0_when() but not this one.
 
-  BUG: KASAN: slab-out-of-bounds in mptcp_subflow_init_cookie_req
-  Write of size 1 at addr ... by task python3
-   mptcp_subflow_init_cookie_req
-   cookie_bpf_check
-   cookie_v4_check
-   tcp_v4_do_rcv
-   tcp_v4_rcv
+Seen on the RTO path with tcp_retries2=255 and a silent peer:
 
-Without debug options, and with request sockets of half-open connections
-next to the corrupted one, the kernel panicked a second later, when the
-timer of a request socket fired:
-
-  BUG: kernel NULL pointer dereference, address: 000000000000058f
-  #PF: supervisor read access in kernel mode
-  #PF: error_code(0x0000) - not-present page
-  Oops: Oops: 0000 [#1] SMP NOPTI
-  CPU: 3 UID: 0 PID: 0 Comm: swapper/3 Not tainted 7.4.0-rc1+ #1 PREEMPT(lazy)
-  RIP: 0010:tcp_syn_ack_timeout+0xd/0x30
+  UBSAN: shift-out-of-bounds in ./include/net/inet_connection_sock.h:258:40
+  shift exponent 73 is too large for 64-bit type 'long long unsigned int'
   Call Trace:
    <IRQ>
-   reqsk_timer_handler+0x22e/0x500
-   call_timer_fn+0x2a/0x140
-   __run_timers+0x1f7/0x280
-   run_timer_softirq+0x49/0xf0
-   handle_softirqs+0xfa/0x300
-   __irq_exit_rcu+0xb5/0xf0
-   sysvec_apic_timer_interrupt+0x73/0x80
+   dump_stack_lvl+0xc1/0xf0
+   dump_stack+0x10/0x20
+   __ubsan_handle_shift_out_of_bounds+0x1d1/0x390
+   tcp_ld_RTO_revert.cold+0x16/0x92
+   tcp_v4_err+0xdb3/0x13e0
+   icmp_socket_deliver+0x1a7/0x390
+   icmp_unreach+0x2dd/0xe50
+   icmp_rcv+0x93e/0xe30
+   ip_protocol_deliver_rcu+0x36b/0x3e0
+   ip_local_deliver_finish+0x37d/0x620
+   ip_local_deliver+0x165/0x1d0
+   ip_rcv+0x284/0x320
+   __netif_receive_skb_one_core+0x16b/0x1c0
+   __netif_receive_skb+0x21/0x150
+   process_backlog+0x37e/0x1200
+   __napi_poll.constprop.0+0xa5/0x5e0
+   net_rx_action+0x4c0/0xf70
+   handle_softirqs+0x204/0x9b0
+   __irq_exit_rcu+0x13c/0x220
+   irq_exit_rcu+0xe/0x20
+   sysvec_apic_timer_interrupt+0x92/0xd0
    </IRQ>
-  Kernel panic - not syncing: Fatal exception in interrupt
 
-Fixes: e472f88891ab ("bpf: tcp: Support arbitrary SYN Cookie.")
+tcp_retries2 does not need to be changed for the RTO path: with
+TCP_USER_TIMEOUT and TCP_RTO_MAX_MS set on the socket,
+retransmits_timed_out() only looks at the elapsed time.
+
+The zero window probe path gives the same splat from tcp_probe_timer().
+
+On x86-64 the shift count is masked, and the u64 can already be 0
+before that (e.g. icsk_rto == 200 and icsk_backoff == 61). An orphan
+that should be dead can then be seen as alive in tcp_probe_timer(), and
+tcp_ld_RTO_revert() can end up with a smaller RTO than intended.
+
+Cap the shift at 32: any non-zero icsk_rto << 32 exceeds TCP_RTO_MAX, so
+the min_t() result is what the unbounded math would give. The
+ilog2(TCP_RTO_MAX / TCP_RTO_MIN) + 1 bound of tcp_probe0_when() does not
+fit here, as icsk_rto has no TCP_RTO_MIN floor the way tcp_probe0_base()
+has.
+
+Found by checking sysctl ranges against their users. Reproduced the RTO
+path in a VM with UBSAN: a - r - b netns, tcp_retries2=255 and
+tcp_rto_max_ms=1000 on a, blackhole route on r for 75s, then switch it
+to unreachable. With this patch the splat is gone on both paths.
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Reported-by: Kyuwon Cho <kyuwoncho18@gmail.com>
+Closes: https://lore.kernel.org/netdev/179499954853.1440581.6627074959099619480@gmail.com/
+Suggested-by: Eric Dumazet <edumazet@kernel.org>
+Link: https://lore.kernel.org/netdev/CANn89i+=QRibXsm6tw-eVwhB3wjOtgF-MtVu0G--K5=oWP97+A@mail.gmail.com/
 Cc: stable@vger.kernel.org
-Signed-off-by: Chris Mason <mason@kernel.org>
-[ Shorter comment. Commit message: how the issue was found, its
-  symptoms, and that the connection then fails. ]
-Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-Link: https://patch.msgid.link/20261123-net-mptcp-misc-fixes-7-4-rc5-v1-10-278042217e8d@kernel.org
+Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+Tested-by: Kyuwon Cho <kyuwoncho18@gmail.com>
+Reviewed-by: Eric Dumazet <edumazet@kernel.org>
+Link: https://patch.msgid.link/20261120040447.195446-2-jiayuan.chen@linux.dev
 Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/ipv4/syncookies.c |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ include/net/inet_connection_sock.h |    5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
---- a/net/ipv4/syncookies.c
-+++ b/net/ipv4/syncookies.c
-@@ -310,7 +310,8 @@ struct request_sock *cookie_bpf_check(st
- 	skb->sk = NULL;
- 	skb->destructor = NULL;
+--- a/include/net/inet_connection_sock.h
++++ b/include/net/inet_connection_sock.h
+@@ -256,9 +256,10 @@ static inline unsigned long
+ inet_csk_rto_backoff(const struct inet_connection_sock *icsk,
+ 		     unsigned long max_when)
+ {
+-        u64 when = (u64)icsk->icsk_rto << icsk->icsk_backoff;
++	u8 backoff = min_t(u8, 32U, icsk->icsk_backoff);
++	u64 when = (u64)icsk->icsk_rto << backoff;
  
--	if (cookie_tcp_reqsk_init(sk, skb, req)) {
-+	/* reuseport can pick an MPTCP listener: req is too small for it */
-+	if (sk_is_mptcp(sk) || cookie_tcp_reqsk_init(sk, skb, req)) {
- 		reqsk_free(req);
- 		req = NULL;
- 	}
+-        return (unsigned long)min_t(u64, when, max_when);
++	return (unsigned long)min_t(u64, when, max_when);
+ }
+ 
+ struct sock *inet_csk_accept(struct sock *sk, struct proto_accept_arg *arg);
 
 
