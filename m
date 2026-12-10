@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910641;
-	b=EPzbT4g7XkzmBs5a+eRmKZcsAjxTIE2wWRmFlfQM1qb3y7TTGOv6sFpbqKZ9J0eIXDJB
-	 cxLNkYWIFlZ4u/Vv9m8G45XSLf36p9RB28YP+02Rbm1ueOYUNwFWFoSXjPwEJdMkiz0nf
-	 XOX/eQQGaR+lfKReWAbEJYLXDj/TymRE9jUWlJTzRK/iU1lCtxXrMzFAQncrdqmqnUJqe
-	 wFpIROy1MHj9x+GaFSe1qKQDSGOUm7V+mthIvTQA/EckTMIJfHIyJUTnlXa/z5z3A+NNl
-	 HlpIg8Ph7mpPBxD8kyLa/XLO6O8Q0XYO28tYFVoqMgNVq6BuKJEx62Qa09P+B1dd9kA==
+	t=1796910644;
+	b=L8X4rX5Po5MWdVEGgZ2Wy1FXWHDnm51TX/vXPc2eYQ5XbxWzCSfEq9CyVBrhZhUJRWFJ
+	 sxOmjGCozUbYsndx3eehH6g0A9WU1HJT3Sl7YUh61arGhNUZlr3m0qWPriZ/HpGXKmo6m
+	 xkEH5ZWWwTzgqWUhg/XnGFX6Mam7aukMwRqzWcbt1mXI66Ua/BnL4oQCFgJ0x4FdlmzWP
+	 LDJMDKrIagG9ypLlq6iPzg5qgJYeyT4cjVH9vdDCUg9V47F64X7ytJw/coA9WfU4Qu6gL
+	 lBPknmo/fZoI+RRMHSSc+x0XrOLLsAMH0RFli7tQt+2Tz60afUaIUnl/0g0viY2zz1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910641;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910644;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=0/tgyAOHCZb3HUcM8kyhbFZ5vUGdtorOVxAmouWhEpY=;
-	b=P3J8RpHUyZVhLvI4E3DexHKpdmP8vs5tS46CpXYT0d43TKWwd0eXO3NAbS2YxpAjHKYf
-	 pwaE0qee9JtVLCaDFhwfEOJ2cqVwpv6/4w7h9GaIGaRhSmaki17RFEldUhgHslD2PE/68
-	 cYrYHvVXvybMoejnPzh2IuyfyF+2xXpuOtgXbx79+yS5IXxyWUTHN76gvsBxJM0sXkkft
-	 k6606xEV9+51b3J3xOunaBwo5xoM/4TIHrVMXmqEwjaf/ErQ1ENuebgUHHGhbx1QOz7pt
-	 7DP7tDso05+SubZSnoRQJ0gK2EaDshhBi9IPKPqBTJZKuEw90FUhrTNSPb/UfmVG1ig==
+	bh=HL22sEVw8bk6MWeKQA0/PlU+vll8YZSQC1uc5FM+Xks=;
+	b=Xx1q4L+sdIMyEJq5HDAcUeTIhagV0FFX4OdDw87qPyaCJ1doTIXvsm/RxKpsNhrR7JnO
+	 AxY7M22Q5pURFU0PDbpfr5MlneQ1kk4Oip07Rool1KYBvv3mnV2uuQNU3ItmG5lwBKEVO
+	 7pZjywg2zxo2e7/GTXiY/277cBC3FfWy8eQWbQSmSGOARChl1o4jHBopQ0nViKoiVZQ6b
+	 dNx9WzppkMWg0sgzobmp+uwAET1RsjIK8BKqyn7azHALnu/qDz9xr0vAlkVt8/FafZEG2
+	 /X0eimow431ZEZEQTH7/zM4F/AKvnz55puR/G43O/lxJM51ywSifkwyXgDYxvnQ3Wqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bhLjW2b7;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="kF1yEt/A";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D22DD606A31A;
-	Thu, 10 Dec 2026 13:50:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94C15606A31A;
+	Thu, 10 Dec 2026 13:50:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bhLjW2b7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2EFD01F0092B;
-	Thu, 10 Dec 2026 13:50:41 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kF1yEt/A
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E9CCA1F0092B;
+	Thu, 10 Dec 2026 13:50:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910641;
-	bh=0/tgyAOHCZb3HUcM8kyhbFZ5vUGdtorOVxAmouWhEpY=;
+	s=korg; t=1796910644;
+	bh=HL22sEVw8bk6MWeKQA0/PlU+vll8YZSQC1uc5FM+Xks=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bhLjW2b7HhjvVAnBZ+obD9m5JrAH9CBfx87iLxq71fotHRUdAa8lh4D2bI0hoPI8U
-	 Dm5xHFdNlrJXUiHnfGJzNiM/3EEAwhH958vXTUw/9J0oZhLXbzeZ0wMAgxqUgoELKO
-	 A62ggQ4UsBMOC1VoOm5qZ6Gnyy103lXvx1ci7K0M=
+	b=kF1yEt/AlEoAuuDKUnKHj5Xy6VJ+lWoDceL7HYfeetGJg+BPugdCm/6Etl/JZ7PRd
+	 ju/M88EmEMTzcL388iRT0jJZjaSdqd5KtRayDS63m8xYuTkGT7OCjHcceo0rQALrlr
+	 P38pmZAU2ftb2xPzDxy2yNwaYishMef7l/vmt0Io=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Yasuaki Torimaru <yasuakitorimaru@gmail.com>,
-	Steffen Klassert <steffen.klassert@secunet.com>,
+	Simon Mikuda <simon.mikuda@streamunlimited.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 158/509] xfrm: account XFRMA_MARK in xfrm_sa_len()
-Date: Thu, 10 Dec 2026 14:35:05 +0100
-Message-ID: <20261210134027.553128783@linuxfoundation.org>
+Subject: [PATCH 7.3 185/509] Bluetooth: hci_sync: Sync to an RPA broadcaster without its IRK
+Date: Thu, 10 Dec 2026 14:35:32 +0100
+Message-ID: <20261210134028.273763208@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -68,62 +68,103 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yasuaki Torimaru <yasuakitorimaru@gmail.com>
+From: Simon Mikuda <simon.mikuda@streamunlimited.com>
 
-[ Upstream commit c5236b0f752149e2a537f4a1ca81e8f2043399f9 ]
+[ Upstream commit 02466e0aeba6e59cb621305739cd8864f1a5b4e3 ]
 
-xfrm_notify_sa() sizes its netlink message with xfrm_sa_len(), while
-copy_to_user_state_extra() appends XFRMA_MARK whenever the state carries
-a mark.  xfrm_sa_len() does not count that attribute.  Only the
-XFRM_MSG_DELSA path adds it to the length separately, so for a marked
-state the XFRM_MSG_NEWSA and XFRM_MSG_UPDSA messages are sized short by
-nla_total_size(sizeof(struct xfrm_mark)), 12 bytes.  The other length
-calculations in this file already account for the mark; xfrm_sa_len() is
-the only one that does not.
+hci_le_pa_create_sync() waits for an extended advertising report of the
+broadcaster to learn its SID, and while HCI_PA_SYNC is set the passive
+scan filters on an accept list that holds only the broadcaster's
+address. hci_update_accept_list_sync() then enables address resolution
+as for any other accept list. A broadcaster that advertises from an RPA
+nobody has the IRK for cannot be resolved, and a Synaptics controller
+drops its reports at that point instead of matching the address as it
+is against the accept list. No report reaches the host, and the PA sync
+times out although the broadcaster is in range.
 
-Instrumenting xfrm_notify_sa() on an x86-64 KASAN build under qemu to
-print the accounted length while adding a marked state confirms the gap:
-accounting the mark raises the computed length by exactly 12 bytes
-(348 -> 360), matching nla_total_size(sizeof(struct xfrm_mark)).
+Leave address resolution disabled while the accept list holds a PA sync
+target that is an RPA the host has no IRK for. Such a broadcaster can
+only be found by the address it advertises from anyway. A broadcaster
+known by its identity address, which a bonded one is, still needs
+resolution and keeps it. Resolution comes back with the next accept
+list update.
 
-Whether the shortfall is reached depends on the skb allocation, which is
-rounded up: xfrm_notify_sa() fails with -EMSGSIZE only when that slack is
-exhausted.  km_state_notify() discards the return value, so such a
-failure would be silent.  This was not reproduced.
+This needs no quirk, because it costs nothing on a controller that
+matches such an RPA as it is. The resolving list cannot resolve the
+target, and the accept list drops the reports of every other device
+with or without resolution. Nothing else needs resolution in that
+window: hci_le_pa_create_sync() holds the cmd_sync queue until the sync
+is established or times out, so no LE connection is created, and
+le_conn_complete_evt() maps the RPA of an incoming connection to its
+identity in the host.
 
-Count the mark in xfrm_sa_len() for every event and drop the now
-redundant addition in the DELSA path.  The message content is unchanged;
-only the computed length changes.
+Own advertising is resumed with resolution off. The stack already
+advertises that way: hci_pause_addr_resolution() keeps advertising
+paused during an active scan while the host uses an RPA, but
+hci_stop_discovery_sync() resumes it before the next accept list update
+enables resolution again. It works because with privacy the host
+programs the set's random address with an RPA from the same local IRK,
+and own address type 0x03 falls back to that address when the
+controller does not generate one from the resolving list.
 
-Fixes: 6f26b61e177e ("xfrm: Allow user space config of SAD mark")
-Signed-off-by: Yasuaki Torimaru <yasuakitorimaru@gmail.com>
-Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
+Steps to reproduce:
+1. On a Synaptics controller with LL privacy support, listen for a
+   broadcaster that advertises from an RPA and is not bonded.
+2. The PA sync times out with no advertising report of the broadcaster.
+
+Fixes: bba71ef13b20 ("Bluetooth: hci_sync: Use address filtering when HCI_PA_SYNC is set")
+Signed-off-by: Simon Mikuda <simon.mikuda@streamunlimited.com>
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/xfrm/xfrm_user.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ net/bluetooth/hci_sync.c | 20 +++++++++++++++++---
+ 1 file changed, 17 insertions(+), 3 deletions(-)
 
-diff --git a/net/xfrm/xfrm_user.c b/net/xfrm/xfrm_user.c
-index 8858940205bac..69283cf78efdb 100644
---- a/net/xfrm/xfrm_user.c
-+++ b/net/xfrm/xfrm_user.c
-@@ -4053,6 +4053,8 @@ static inline unsigned int xfrm_sa_len(struct xfrm_state *x)
- 		l += nla_total_size(sizeof(*x->encap));
- 	if (x->tfcpad)
- 		l += nla_total_size(sizeof(x->tfcpad));
-+	if (x->mark.v | x->mark.m)
-+		l += nla_total_size(sizeof(struct xfrm_mark));
- 	if (x->replay_esn)
- 		l += nla_total_size(xfrm_replay_state_esn_len(x->replay_esn));
- 	else
-@@ -4108,7 +4110,6 @@ static int xfrm_notify_sa(struct xfrm_state *x, const struct km_event *c)
- 	if (c->event == XFRM_MSG_DELSA) {
- 		len += nla_total_size(headlen);
- 		headlen = sizeof(*id);
--		len += nla_total_size(sizeof(struct xfrm_mark));
- 	}
- 	len += NLMSG_ALIGN(headlen);
+diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
+index 4b25403c8bf6d..b5b71bb012fe7 100644
+--- a/net/bluetooth/hci_sync.c
++++ b/net/bluetooth/hci_sync.c
+@@ -3144,6 +3144,7 @@ static u8 hci_update_accept_list_sync(struct hci_dev *hdev)
+ 	struct conn_params *params;
+ 	u8 num_entries = 0;
+ 	bool pend_conn, pend_report;
++	bool resolve = true;
+ 	u8 filter_policy;
+ 	size_t i, n;
+ 	int err;
+@@ -3186,6 +3187,16 @@ static u8 hci_update_accept_list_sync(struct hci_dev *hdev)
  
+ 			rcu_read_unlock();
+ 
++			/* With address resolution enabled, a controller may
++			 * drop the advertising reports of an RPA it has no IRK
++			 * for instead of matching the address as it is against
++			 * the accept list. The SID the PA sync waits for then
++			 * never arrives. Match a broadcaster without an IRK by
++			 * the address it advertises from.
++			 */
++			resolve = !hci_bdaddr_is_rpa(&pa.addr, pa.addr_type) ||
++				  hci_find_irk_by_rpa(hdev, &pa.addr);
++
+ 			/* Clear first since there could be addresses left
+ 			 * behind.
+ 			 */
+@@ -3311,9 +3322,12 @@ static u8 hci_update_accept_list_sync(struct hci_dev *hdev)
+ 	filter_policy = err ? 0x00 : 0x01;
+ 
+ 	/* Enable address resolution when LL Privacy is enabled. */
+-	err = hci_le_set_addr_resolution_enable_sync(hdev, 0x01);
+-	if (err)
+-		bt_dev_err(hdev, "Unable to enable LL privacy: %d", err);
++	if (resolve) {
++		err = hci_le_set_addr_resolution_enable_sync(hdev, 0x01);
++		if (err)
++			bt_dev_err(hdev, "Unable to enable LL privacy: %d",
++				   err);
++	}
+ 
+ 	/* Resume advertising if it was paused */
+ 	if (ll_privacy_capable(hdev))
 -- 
 2.53.0
 
