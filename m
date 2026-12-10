@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917855;
-	b=ArRpvIxm1mMBiMkc/thbR2yDXCivrdE5vBCPh7NliwBlocp9Obdo+33RhGIZ0Cd2XQGb
-	 TpIyG+oM9iSmVk9uzz/ode/7G63fhowxJZgbhS3wYadJA/3blieNOnZsRNWduTTwnVzYo
-	 4C9xWWmNUVtXy2/NgT/fFzyAkvPHHPm5vIp5d6pZ4ADvJsb+pFjzEH1ko5F+uPy1LcaEi
-	 PO1rtEKND7dzaW+VGOx10grj6KfZ/kary16riVDb3GzGfr0HqerpKjFZVSpJ5nrtTxtTT
-	 yUTyUfnlgRd33jR0eMc5bOZBVKCwyTBgFrnxhOIsT5odfmRhX/nh7WQTI5OYcjXUmSQ==
+	t=1796917858;
+	b=fzz6fg8keldkXyjLbawzNSlCgryuwxZlKddlteviMa1Ko8cjiurFYK2jznc4hF2eluwI
+	 dwGiDR/asctC2GyV2pO0ZMuX9BkJZLzPR5qWQy35hnYWuW5XlHvNUwh98Iracdq96xG46
+	 Dy4bydQtck8Gd3TopcBauNFTcvO6rNigEKI/1iPyUreR+9FrXPwz1bQVKp/c0j74MvC51
+	 pePDkiSckIQeftTNgKmiI+k7rDvWPpd6bhWlY/vgenYLkKUQIUTn8Q3i6Hs8+IVyyvSb8
+	 tUIqKIkbkEVTGGp/b+GXkt/py7uLu1+qjdHxVZ2AGwQ0QDaZ0yGtE3IpNQZ7uTbLiOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917855;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917858;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=t4DEwhOuUHSbBuja8EUFnAYJr6Rdcgs3rpvwqXC+yP0=;
-	b=eiWZ4oSOaXgrixoPek/4fP0msaUo3qY6HszMt15lU/ghCo+/gWR/bpLJL8Q6XekjwbB+
-	 SpIdIxtbm3AqGdKkHLgPCleRI2cgwed+VavlnKGpZMhWv6P1W6gx09m8o15Q2qPoqwcIt
-	 z/fWziw9tFldtyyFXTM4SxD0pg6zWpYuzFmv50K/9UnKADMqim3VlrlZhEiDzo1T4tat9
-	 zMHmikSC8w+L7NOke2dt0sHxV8oduCE7/01xXvwHirRKwGjBKa2pG+UB/eBjlaJqGwQvR
-	 UjhnRAE/aPSBKlk65QTKI8Ff36QkQDJgS/8KFTY6Hj6ekebFPtynyCoMCE5IjMuFilg==
+	bh=JGszYok/1Gz7sLC99MZK3GeNshwsrxGYNS6PSL0JW1s=;
+	b=4ZndCovx7wo/Y2brynzuqJS7thXrsE+OTYfgsF9EOdy5Mf7j3s6c/hJa6g8ZkwFVwdt4
+	 7ETOkF4BFPIq6wW92R/30GGIE0BLM03ex0rIuQNp9vuwvGTCol43/TmqkIrCGaTLn6DfL
+	 RVrVX6opff/ayHGY/pXp3FazCZphwuo0B5DTraYT9RYZHlK6bM6AVeu4UthbxampWA4q6
+	 9ZxBhKdqMinPHUHIEkplI6lXpiMwD25/ga95xmOxqcNhiix897u3YQA9lwTozpYIcSULg
+	 OpNEyzv+z8Gzo2ZCwvSRsBIPoscRAwsDhwdxC+TfbZU8oNFnOP/0Vx2+dI6tgxzevNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sA8eWV8o;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kqcjH1E2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1729606A325;
-	Thu, 10 Dec 2026 15:50:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A68AE606A31A;
+	Thu, 10 Dec 2026 15:50:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sA8eWV8o
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 302B61F00936;
-	Thu, 10 Dec 2026 15:50:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kqcjH1E2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 029941F0092B;
+	Thu, 10 Dec 2026 15:50:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917855;
-	bh=t4DEwhOuUHSbBuja8EUFnAYJr6Rdcgs3rpvwqXC+yP0=;
+	s=korg; t=1796917858;
+	bh=JGszYok/1Gz7sLC99MZK3GeNshwsrxGYNS6PSL0JW1s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=sA8eWV8ocg3Dx0cpvLRo/v3GgaW5WoMVHBho0bPKDWnOHgY6rj++mAflPCLWL82Si
-	 QHcaNNIdCpt2kmPFhTl65acjoas89DirYnEmDWOoiu3qWiHB3hNQrMbgjwy54wXaEt
-	 NrhwtvkFPVNllcVUM++0bFLdz5p7l3oQw3O152x0=
+	b=kqcjH1E2oDlMvmch9GxiZITzxdxU24KLJ13oqWoeHD+FtWemq93Rxi2F3AwNtACNq
+	 vK3X7Dfd3gbFWeNxgbsP+w9RMIXhexcIdhtAo7gm5EnYWQALgaCmFIHhF2yBYowe1w
+	 GcMMNtUfhZ7j0fsoy46jkc2ljcIeQyOt5bb2izCg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Zhao Li <enderaoelyther@gmail.com>,
-	Johannes Berg <johannes.berg@intel.com>,
+	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 378/443] wifi: mac80211: fix use-after-free when MLO link setup is rolled back
-Date: Thu, 10 Dec 2026 14:39:41 +0100
-Message-ID: <20261210134030.139818785@linuxfoundation.org>
+Subject: [PATCH 6.1 379/443] usb: gadget: f_tcm: Track BOT command kref
+Date: Thu, 10 Dec 2026 14:39:42 +0100
+Message-ID: <20261210134030.165369962@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -68,55 +67,44 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Zhao Li <enderaoelyther@gmail.com>
+From: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
 
-commit a155ef2ef79531c139244289c5b8f15c05d16a0e upstream.
+[ Upstream commit de92fb3fc2bd20ac9ad267af4dfb075b8e792fbc ]
 
-Rolling back an MLO link addition can free link containers while RCU
-readers still hold pointers to them. ieee80211_vif_update_links()
-publishes new links before checking for duplicate addresses and calling
-drv_change_vif_links(). If either fails, it restores the old pointers
-and frees the new containers without waiting for readers.
+Set TARGET_SCF_ACK_KREF flag and allow f_tcm to take the BOT command
+reference. A usb request may be canceled, the f_tcm knows this. Let it
+decides if the command should be freed. This is the same as how the UAS
+interface is done.
 
-During a non-MLO to MLO transition, the published link 0 replaces the
-deflink, so existing link 0 users can acquire the new container. Readers
-such as ieee80211_csa_finish() and
-ieee80211_obss_color_collision_notify() can also queue work embedded in
-the link. If they queue after ieee80211_link_stop() cancels that work,
-it remains queued when the container is freed.
-
-Wait for RCU readers after restoring the old pointers and before
-stopping the new links, so their work is queued before it is cancelled.
-
-Fixes: d3e2439b0f33 ("wifi: mac80211: fix link manipulation")
-Cc: stable@vger.kernel.org # 7.2.x
-Signed-off-by: Zhao Li <enderaoelyther@gmail.com>
-Link: https://patch.msgid.link/20261026152654.80697-1-enderaoelyther@gmail.com
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
-[Zhao: Backport to 6.1.y, which lacks the later per-link rollback
-cleanup added by commit 952c02b33f56 ("wifi: mac80211: tear down new
-links on vif update error path"). Wait after restoring the old pointers
-and before freeing the new links. On this branch, the CSA and OBSS
-completion paths queue work on deflink.]
-Signed-off-by: Zhao Li <enderaoelyther@gmail.com>
+Signed-off-by: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
+Link: https://lore.kernel.org/r/e791c639e91b5d91a8787f5d6902e8c58f1dc172.1733876548.git.Thinh.Nguyen@synopsys.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/mac80211/link.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/usb/gadget/function/f_tcm.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/net/mac80211/link.c b/net/mac80211/link.c
-index 271bbb05bfde9..ff7232cc57ca9 100644
---- a/net/mac80211/link.c
-+++ b/net/mac80211/link.c
-@@ -263,6 +263,8 @@ static int ieee80211_vif_update_links(struct ieee80211_sub_if_data *sdata,
- 		memcpy(sdata->link, old_data, sizeof(old_data));
- 		memcpy(sdata->vif.link_conf, old, sizeof(old));
- 		ieee80211_set_vif_links_bitmaps(sdata, old_links);
-+		/* drain readers before freeing the newly published links */
-+		synchronize_rcu();
- 		/* and free (only) the newly allocated links */
- 		memset(to_free, 0, sizeof(links));
- 		goto free;
+diff --git a/drivers/usb/gadget/function/f_tcm.c b/drivers/usb/gadget/function/f_tcm.c
+index 26ad1651c677d..c4520064877be 100644
+--- a/drivers/usb/gadget/function/f_tcm.c
++++ b/drivers/usb/gadget/function/f_tcm.c
+@@ -1162,6 +1162,7 @@ static void bot_cmd_work(struct work_struct *work)
+ 	struct se_cmd *se_cmd;
+ 	struct tcm_usbg_nexus *tv_nexus;
+ 	struct usbg_tpg *tpg;
++	int flags = TARGET_SCF_ACK_KREF;
+ 	int dir;
+ 
+ 	se_cmd = &cmd->se_cmd;
+@@ -1186,7 +1187,7 @@ static void bot_cmd_work(struct work_struct *work)
+ 
+ 	target_submit_cmd(se_cmd, tv_nexus->tvn_se_sess,
+ 			  cmd->cmd_buf, cmd->sense_iu.sense, cmd->unpacked_lun,
+-			  cmd->data_len, cmd->prio_attr, dir, 0);
++			  cmd->data_len, cmd->prio_attr, dir, flags);
+ 	return;
+ 
+ out:
 -- 
 2.53.0
 
