@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912041;
-	b=bYcDztTFnk6ikZUrWcSTm3ulvoGD6R+xrItfQZNGRl9+WN62imgf9oYEKH15wO0iYYFP
-	 DKz2moC1m0Yo792M6A9CMfK99MUz0JfiAxB6RhaQp/emYoKc71lmCMOnNX9YssvbzEFqZ
-	 SOLBtN8rdx2LJtvb2GQpnq/Ytx0srdCfsz6bWVcjvCGCYv7MXsd1gf/fjSjKpSXARt9/K
-	 CDslzNmb8Kymy70pGQf0bd/1MrcFG+5RJ7lv8erUUCzqvHt5nAfgL/Z83GvWB/3cLbnrv
-	 vVQyElNAbsQmJVCihuUHBfh5QNqLB0Hdlqq7sVsEqoI8VVRsKN2CffMSbZDveChqnWA==
+	t=1796912044;
+	b=Ehg5xviLkSbTVE8xs09WSo4qkY8auLqSOJRTJUSWS6ICt+b141oM2IaNSiH7mk0muHgm
+	 2ov+ZXEbjW1sniok/sHIipXSxoJaZWnR003TX5SZ/hRZ66koFml550BgAC7eN1a7vMO6V
+	 xjSod4fU4FuBv608hpgbeRr3FSbevSe6qpDpOFCnNM8H9Qra7TWllwrD7Oecw/Rw2JG2o
+	 wnslF57RfkDp+2yvvgFSgixt2u/JjSzmjfDJLLetB121VF8k/DTou0WDgL295GvA/KPQ/
+	 9wu53pnhTZTTWzM9lXnQcn5rXDMVPKJk4KtTXv2ZpjqyN2FsDxFZnQEFw7R/uuxM5EQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912041;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912044;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ocxseoOCzoCFkt2+nXqOAbdwizS2YYBaXKbxAWE9mYc=;
-	b=Vi25jaRjJt18HQdcaeGRaLgEQmz4IAkqTbzUaP5+uNtmrpapaf+CtiS8nf+cgDh9qP5i
-	 9V1uIqY+qQVgG2fMtOKkcKdwl64I3PjaP46BBYsjWc+YaKyLAYqP+mPujjLhSGK2aSBEb
-	 xzbMPhurGcF53AuG8OB0TU4QXIIwXhyBGFmtDCnWBlgcGTeUJazThW+NgnulAX946swzF
-	 58vk/hjH98e1ce8vtqQ85XxzB16saZs60XLKlYof3h7mEjxymU5AgPMJs8cg6A2FVv7WR
-	 f1YcB6gJaywVzVcW/Ygd+luYiGcHGwPpxwzz9TMlMEGE/7UGZjYez8W7Cp6vZq1FuYw==
+	bh=RDQD8Rh9GrwTJwY/zYbg+mX1DR9USU6bXmWHwF4CAas=;
+	b=1FwQRYcKo0l7d/QhzSMt3oV/HfYR2IsbqmgvRfhE8Z4PdrKSDYEJuORur9UYCPnWdA77
+	 W1GJ/+osdX0g/yuQDpqaCZaA5/m0BaaQb/RHghXy0nZnKpw/MiserFbmJ6B/uLpvph8XM
+	 ZNtANnuzELeTmriRGy65ZCxTekJ0/WPHfC2fyBwvj/ZHagmRmAd+hi6s7CeNv1q3nxbIn
+	 dw6uNOhvKwyoaOJOqvCLHIOXdjCIyaMzdSpa+HsljJxPw/86PaoGo4T5Pr2iHwagq01bE
+	 kqDdedxhhEQLc1vwN6WyG8jIEd2PuVVtkt3MOaU3FW+xdFFgL8rvijya/BkWDUOxW1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Bo9yA/Mi";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sK5JyG+P;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59A1A606A32F;
-	Thu, 10 Dec 2026 14:14:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E9B4606A325;
+	Thu, 10 Dec 2026 14:14:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Bo9yA/Mi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AEDF71F0092B;
-	Thu, 10 Dec 2026 14:14:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sK5JyG+P
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8104A1F00A07;
+	Thu, 10 Dec 2026 14:14:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912041;
-	bh=ocxseoOCzoCFkt2+nXqOAbdwizS2YYBaXKbxAWE9mYc=;
+	s=korg; t=1796912044;
+	bh=RDQD8Rh9GrwTJwY/zYbg+mX1DR9USU6bXmWHwF4CAas=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Bo9yA/MiRXvlSAGBml6cU+jawBcLNk5tsFuN6pZY0A3EkpI4t+ib5uMGMg9s24GMj
-	 xpSXvkBfu2KttqBVRZAcBYSFzNozp96Uhsz/TwDztFQMOJkJDv9SbctGJO9NuyutZS
-	 dJ5IuoVmYWc51UziEtvMoI9Xt+Mu4bKE/JQFt8Ws=
+	b=sK5JyG+PntOIFoynIgMKbQyXfWF7LcaouOCN2NaMGheca+epz9slP7npz7+3antxv
+	 1AwClVAcfha53WpjwqXA/xOaOGdrt3UmE1z6FQToI8QfQQuDaSUbGt6IgTXMTPtPFp
+	 +ooVmLa5ha9nL3E0M2wbWdKsJxuXhHUozj7SsFDA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Simon Mikuda <simon.mikuda@streamunlimited.com>,
 	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 172/588] Bluetooth: hci_sync: Sync to an RPA broadcaster without its IRK
-Date: Thu, 10 Dec 2026 14:34:04 +0100
-Message-ID: <20261210134036.528860271@linuxfoundation.org>
+Subject: [PATCH 6.18 173/588] Bluetooth: hci_sync: Write the default page timeout to the controller
+Date: Thu, 10 Dec 2026 14:34:05 +0100
+Message-ID: <20261210134036.558155594@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -70,101 +70,109 @@ Content-Transfer-Encoding: 8bit
 
 From: Simon Mikuda <simon.mikuda@streamunlimited.com>
 
-[ Upstream commit 02466e0aeba6e59cb621305739cd8864f1a5b4e3 ]
+[ Upstream commit 807f90650d22ab96dc8182f223fe99eaf75fb52f ]
 
-hci_le_pa_create_sync() waits for an extended advertising report of the
-broadcaster to learn its SID, and while HCI_PA_SYNC is set the passive
-scan filters on an accept list that holds only the broadcaster's
-address. hci_update_accept_list_sync() then enables address resolution
-as for any other accept list. A broadcaster that advertises from an RPA
-nobody has the IRK for cannot be resolved, and a Synaptics controller
-drops its reports at that point instead of matching the address as it
-is against the accept list. No report reaches the host, and the PA sync
-times out although the broadcaster is in range.
+MGMT Set Default System Configuration takes a page timeout (0x0007),
+and Read Default System Configuration reports it back, but nothing
+sends it to the controller: HCI_OP_WRITE_PG_TIMEOUT is defined and
+never used. BlueZ's PageTimeout in main.conf therefore has no effect,
+and the controller pages for its default 5.12 s. A page sent without a
+clock offset can need longer than that, so connecting to a device fails
+with a page timeout that a longer setting was meant to avoid.
 
-Leave address resolution disabled while the accept list holds a PA sync
-target that is an RPA the host has no IRK for. Such a broadcaster can
-only be found by the address it advertises from anyway. A broadcaster
-known by its identity address, which a bonded one is, still needs
-resolution and keeps it. Resolution comes back with the next accept
-list update.
-
-This needs no quirk, because it costs nothing on a controller that
-matches such an RPA as it is. The resolving list cannot resolve the
-target, and the accept list drops the reports of every other device
-with or without resolution. Nothing else needs resolution in that
-window: hci_le_pa_create_sync() holds the cmd_sync queue until the sync
-is established or times out, so no LE connection is created, and
-le_conn_complete_evt() maps the RPA of an incoming connection to its
-identity in the host.
-
-Own advertising is resumed with resolution off. The stack already
-advertises that way: hci_pause_addr_resolution() keeps advertising
-paused during an active scan while the host uses an RPA, but
-hci_stop_discovery_sync() resumes it before the next accept list update
-enables resolution again. It works because with privacy the host
-programs the set's random address with an RPA from the same local IRK,
-and own address type 0x03 falls back to that address when the
-controller does not generate one from the resolving list.
+Write the page timeout during BR/EDR init when one is set, as every
+reset puts the controller back to its default, and write it at once
+when it is set while the controller is up. Zero, its value until it is
+set, leaves the controller's default.
 
 Steps to reproduce:
-1. On a Synaptics controller with LL privacy support, listen for a
-   broadcaster that advertises from an RPA and is not bonded.
-2. The PA sync times out with no advertising report of the broadcaster.
+1. Set PageTimeout = 16384 in the [BR] section of BlueZ's main.conf
+   and restart bluetoothd.
+2. btmon shows no HCI Write Page Timeout, and connecting to a device
+   that is out of range still ends with Page Timeout after 5.12 s.
 
-Fixes: bba71ef13b20 ("Bluetooth: hci_sync: Use address filtering when HCI_PA_SYNC is set")
+Fixes: 17896406ff35 ("Bluetooth: implement read/set default system parameters mgmt")
 Signed-off-by: Simon Mikuda <simon.mikuda@streamunlimited.com>
 Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/bluetooth/hci_sync.c | 20 +++++++++++++++++---
- 1 file changed, 17 insertions(+), 3 deletions(-)
+ include/net/bluetooth/hci_sync.h |  1 +
+ net/bluetooth/hci_sync.c         | 16 ++++++++++++++++
+ net/bluetooth/mgmt_config.c      |  8 ++++++++
+ 3 files changed, 25 insertions(+)
 
+diff --git a/include/net/bluetooth/hci_sync.h b/include/net/bluetooth/hci_sync.h
+index d6552b5790872..490d21e403451 100644
+--- a/include/net/bluetooth/hci_sync.h
++++ b/include/net/bluetooth/hci_sync.h
+@@ -134,6 +134,7 @@ int hci_read_tx_power_sync(struct hci_dev *hdev, __le16 handle, u8 type);
+ int hci_write_sc_support_sync(struct hci_dev *hdev, u8 val);
+ int hci_read_clock_sync(struct hci_dev *hdev, struct hci_cp_read_clock *cp);
+ 
++int hci_write_page_timeout_sync(struct hci_dev *hdev);
+ int hci_write_fast_connectable_sync(struct hci_dev *hdev, bool enable);
+ int hci_update_scan_sync(struct hci_dev *hdev);
+ int hci_update_scan(struct hci_dev *hdev);
 diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
-index bec585c5a7229..00c990e45b9a6 100644
+index 00c990e45b9a6..168fff8c6e21c 100644
 --- a/net/bluetooth/hci_sync.c
 +++ b/net/bluetooth/hci_sync.c
-@@ -3005,6 +3005,7 @@ static u8 hci_update_accept_list_sync(struct hci_dev *hdev)
- 	struct conn_params *params;
- 	u8 num_entries = 0;
- 	bool pend_conn, pend_report;
-+	bool resolve = true;
- 	u8 filter_policy;
- 	size_t i, n;
- 	int err;
-@@ -3047,6 +3048,16 @@ static u8 hci_update_accept_list_sync(struct hci_dev *hdev)
+@@ -3703,6 +3703,20 @@ static int hci_write_auth_enable_sync(struct hci_dev *hdev)
+ 				     HCI_CMD_TIMEOUT);
+ }
  
- 			rcu_read_unlock();
- 
-+			/* With address resolution enabled, a controller may
-+			 * drop the advertising reports of an RPA it has no IRK
-+			 * for instead of matching the address as it is against
-+			 * the accept list. The SID the PA sync waits for then
-+			 * never arrives. Match a broadcaster without an IRK by
-+			 * the address it advertises from.
-+			 */
-+			resolve = !hci_bdaddr_is_rpa(&pa.addr, pa.addr_type) ||
-+				  hci_find_irk_by_rpa(hdev, &pa.addr);
++int hci_write_page_timeout_sync(struct hci_dev *hdev)
++{
++	__le16 timeout;
 +
- 			/* Clear first since there could be addresses left
- 			 * behind.
- 			 */
-@@ -3172,9 +3183,12 @@ static u8 hci_update_accept_list_sync(struct hci_dev *hdev)
- 	filter_policy = err ? 0x00 : 0x01;
++	if (!hdev->def_page_timeout || !lmp_bredr_capable(hdev))
++		return 0;
++
++	timeout = cpu_to_le16(hdev->def_page_timeout);
++
++	return __hci_cmd_sync_status(hdev, HCI_OP_WRITE_PG_TIMEOUT,
++				     sizeof(timeout), &timeout,
++				     HCI_CMD_TIMEOUT);
++}
++
+ int hci_write_fast_connectable_sync(struct hci_dev *hdev, bool enable)
+ {
+ 	struct hci_cp_write_page_scan_activity cp;
+@@ -4308,6 +4322,8 @@ static const struct hci_init_stage hci_init2[] = {
+ 	HCI_INIT(hci_read_local_ext_features_1_sync),
+ 	/* HCI_OP_WRITE_AUTH_ENABLE */
+ 	HCI_INIT(hci_write_auth_enable_sync),
++	/* HCI_OP_WRITE_PG_TIMEOUT */
++	HCI_INIT(hci_write_page_timeout_sync),
+ 	{}
+ };
  
- 	/* Enable address resolution when LL Privacy is enabled. */
--	err = hci_le_set_addr_resolution_enable_sync(hdev, 0x01);
--	if (err)
--		bt_dev_err(hdev, "Unable to enable LL privacy: %d", err);
-+	if (resolve) {
-+		err = hci_le_set_addr_resolution_enable_sync(hdev, 0x01);
-+		if (err)
-+			bt_dev_err(hdev, "Unable to enable LL privacy: %d",
-+				   err);
-+	}
+diff --git a/net/bluetooth/mgmt_config.c b/net/bluetooth/mgmt_config.c
+index bfc317604b222..61cd631266af3 100644
+--- a/net/bluetooth/mgmt_config.c
++++ b/net/bluetooth/mgmt_config.c
+@@ -121,6 +121,11 @@ int read_def_system_config(struct sock *sk, struct hci_dev *hdev, void *data,
+ 	return ret;
+ }
  
- 	/* Resume advertising if it was paused */
- 	if (ll_privacy_capable(hdev))
++static int page_timeout_sync(struct hci_dev *hdev, void *data)
++{
++	return hci_write_page_timeout_sync(hdev);
++}
++
+ #define TO_TLV(x)		((struct mgmt_tlv *)(x))
+ #define TLV_GET_LE16(tlv)	le16_to_cpu(*((__le16 *)(TO_TLV(tlv)->value)))
+ #define TLV_GET_U8(tlv)		(*((__u8 *)(TO_TLV(tlv)->value)))
+@@ -250,6 +255,9 @@ int set_def_system_config(struct sock *sk, struct hci_dev *hdev, void *data,
+ 			break;
+ 		case 0x0007:
+ 			hdev->def_page_timeout = TLV_GET_LE16(buffer);
++			if (test_bit(HCI_UP, &hdev->flags))
++				hci_cmd_sync_queue(hdev, page_timeout_sync,
++						   NULL, NULL);
+ 			break;
+ 		case 0x0008:
+ 			hdev->sniff_min_interval = TLV_GET_LE16(buffer);
 -- 
 2.53.0
 
