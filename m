@@ -1,55 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915202;
-	b=KtZ2An6Qa2q+VJ3ntIO5ofIYWU2i0IsB2/ozgWdE1O32gncWSd0oJkR6F5IGaiHdkMCm
-	 U7i96TudMqOBEXUAVhquADBIB6g7dGCEFi8fx3uSRKx7awJW0HVNkYpiRLCVkNaIWAQtS
-	 WiE1wSoc+j6EXTeg3ptuU10PER2xuRe4DNVtl7K99xSURqJwqXauROGl67ZXPrwB450sE
-	 hHSHmYwlFqnUzaUI6piwoxeuvR/Xb+SG1JNSssqWYIxLPe9VOmB86RYUbKqcOm/7k9yT5
-	 wiGDVJ5i77xLbR+2Z0spqpaOd3Q7P44y3QO3NbvRKAykB2+Ge2/1DLnLPTYddrYh3Yg==
+	t=1796915205;
+	b=oIv4Yv6nWGih4FjGUiWyS2v64iXR4RcWYM7/VCD1uvUlBFQeEmwSysM2p/x20cK9wP6U
+	 yZ893pKO8IjqgnrF0s1EDbGz22EFmbhY4GqTr8dBmLy31/BHPouPucWOoEQhqiZaE2Izb
+	 qt/aGLDMjoNssA9y4O3yvHf1bSD6qMyjkYBB4kitgp7cjCB4akjUbErNxb+qDH8TUmLOq
+	 G5NPdDEzz5t1sAA/KV+B0pXykw9iveU03aasQUGtC3gScg9E3D6arqu+76lGG0vTYZvyU
+	 ntnw8B1/e8SaY09fPwUMyafzcmGUgN/w03f6sL1tlu8ajbgpVlA+dMVbdf/+QoblIhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915202;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915205;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=hMMJaP2WBzRCnEQ5Ql3N7Bedi5tmB7bxk4i7UFFT1kM=;
-	b=VB5/uJr/qIW8WO8ziC8VdEnVV2LUUxyuzVWvaYipeUYRgCLkMhV+ksSY2I1UIrwM80lM
-	 rxNLe7sgeaTkZt19i1YA1eNXToKqEBNHzKbe35DHa4WYCByKJK7051nuYFkAdp2Ai/RJa
-	 0ugxXkA/6vXeUXrtpn0Cm7yVyoTlIWhQZNUg+KeVX02aELuNuSauve8KA/IzUwJ4Z5xQK
-	 ZhZwRnDwl8n55apJ3sCiw1kAye+1tIO0LVWeNfFxzLEtzPH3ZiKdM7DRUkiv7ZeQFW9yM
-	 0Mw6Thkz5x8mfeC/K6DHaIRPQajdxa5jNyqHr3irirIeZk9tiTnGJ/wQY+V0ASJPw1w==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=RPAI+CcLC4WSVBt3h+TlkSwCP+HHh6RCvPIj0ce0PIg=;
+	b=EVN3CieYiUW2cKsMJk49u3Nqv+gPVQaAz+ZmsqqejtyfPLSIPk9rdBd9RIO4ey63vIKW
+	 thSP61VlBsaq+nqeM8edVPSI5NHOXXEv2g69uzN7u8Kb+MBFkzFXd5Qfy4dbIo06uim/g
+	 98c2jNYVqw5KIDD+hPv3WygHoEK/6GIGXyBkC5MY1kDyG/H0/qXdWhFFsyuSwKcY7n0Pn
+	 e/bBZmtzGVZLKDYkkskYRxyQ++D8XjbPo/P/6WTe0Ik8pWHwXHFePVzDTnqrPltaTiEz6
+	 McemTQPW5TcDr2UIbMjezVnKfkb5/FxgDgWVaWCKKa/CEi/R0Zux/+2P0M/zDXx7Rhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Bdh7gFrQ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="YPvrQ/4N";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50E2F606A331;
-	Thu, 10 Dec 2026 15:06:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 294A0606A31A;
+	Thu, 10 Dec 2026 15:06:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Bdh7gFrQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADA311F00A04;
-	Thu, 10 Dec 2026 15:06:41 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YPvrQ/4N
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A62A1F00A06;
+	Thu, 10 Dec 2026 15:06:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915202;
-	bh=hMMJaP2WBzRCnEQ5Ql3N7Bedi5tmB7bxk4i7UFFT1kM=;
+	s=korg; t=1796915205;
+	bh=RPAI+CcLC4WSVBt3h+TlkSwCP+HHh6RCvPIj0ce0PIg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Bdh7gFrQJdbEEpB9zG8Fr51Z/asMgdjl8FjUmZ7mEGKD8IDkFWvu3J3FbiHd1VQA4
-	 peChNMJ12iw6/zpRJ5ECcQiOqcguqEleDQ4nctVSLtzf3hQyUIikYULecNoXNGew9D
-	 W5EKJ3K0PhUwbTJ28qYvNvOFoMjjidlzQShyFNVY=
+	b=YPvrQ/4NF0Evyn7krKwnR3qmBYbPtmGMhCgPl+wCI0XJbSSDN9BJf7sKc8XiDhMvN
+	 1nGVCwpT6yr1rGv4vDZ5coXgj9EH6CbRUi79KefcudwawOlq2PApoZAP/3YCK3KSP6
+	 Aq6EmEXR1JpQTL7zhsU4EDgbP7fF5iykNKw96R50=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	VEGA <vega@nebusec.ai>,
-	Sashiko <sashiko-bot@kernel.org>,
-	Luxiao Xu <rakukuip@gmail.com>,
-	Ren Wei <weir@nebusec.ai>,
-	Florian Westphal <fw@strlen.de>,
-	Pablo Neira Ayuso <pablo@netfilter.org>
-Subject: [PATCH 6.12 539/592] netfilter: bridge: detach conntrack template on invalid IP frames
-Date: Thu, 10 Dec 2026 14:40:10 +0100
-Message-ID: <20261210134045.863726466@linuxfoundation.org>
+	=?UTF-8?q?J=C3=A9r=C3=A9my=20Jean?= <Jeremy.Jean@oss.cyber.gouv.fr>,
+	Steffen Klassert <steffen.klassert@secunet.com>
+Subject: [PATCH 6.12 540/592] xfrm: fix IPv6 first-fragment protocol decode
+Date: Thu, 10 Dec 2026 14:40:11 +0100
+Message-ID: <20261210134045.888186973@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -65,100 +61,98 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.12-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Luxiao Xu <rakukuip@gmail.com>
+From: Jérémy Jean <Jeremy.Jean@oss.cyber.gouv.fr>
 
-commit 75dc1bad7897766e722e1552e5408e2497d6be36 upstream.
+commit a1fcc50e87dc2d42f8b11059f875ed99d1ee250b upstream.
 
-A bridge rule such as nftables `ct zone set` can attach a conntrack
-template with IP_CT_NEW to an skb before nf_ct_bridge_pre() runs. When
-a frame has an ETH_P_IP or ETH_P_IPV6 protocol, nf_ct_bridge_pre()
-performs header pull, length trimming, and nf_ct_br_ip_check() /
-nf_ct_br_ipv6_check() validation before invoking defragmentation and
-nf_conntrack_in().
+Commit 7a0207094f1b ("xfrm: policy: replace session decode with flow
+dissector") replaced XFRM session decoding with the flow dissector.
+While the old IPv6 decoder kept walking past an IPv6 Fragment
+extension header, the flow dissector stops unless the caller sets
+FLOW_DISSECTOR_F_PARSE_1ST_FRAG. For an atomic fragment followed by
+extension headers, inbound policy lookup can therefore see the header
+after Fragment instead of the actual upper-layer protocol and miss
+protocol selectors.
 
-If any of those six checks fails, nf_ct_bridge_pre() returns NF_ACCEPT
-immediately without passing the skb to nf_conntrack_in(), which would
-normally clear skb->_nfct and drop the template reference on parse
-failure. Because nft_ct_get_eval() evaluates NFT_CT_STATE from ct and
-ctinfo before rejecting template objects, the retained template causes
-malformed, truncated, or wrong-version IP frames to match `ct state new`
-instead of `ct state invalid`.
+Make the dissector continue through first IPv6 fragments. Keep the port,
+ICMPv6 and GRE selector fields zero for all fragments, as the old decoder
+did. This also keeps the result the same when a BPF flow dissector fills
+ports for a first fragment.
 
-Jump to a shared error path that calls nf_reset_ct(skb) before returning
-NF_ACCEPT on all IPv4 and IPv6 header/length rejection paths so the
-template reference is released and the frame is treated as invalid,
-even on kernels without downstream template filtering in ct readers.
-
-[ While at it, drop packet if pskb_trim_rcsum() fails, when memory is
-  exhausted. --pablo ]
-
-Fixes: 3c171f496ef5 ("netfilter: bridge: add connection tracking system")
+Fixes: 7a0207094f1b ("xfrm: policy: replace session decode with flow dissector")
 Cc: stable@vger.kernel.org
-Reported-by: VEGA <vega@nebusec.ai>
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/patchset/3cf187b612fd78f8835fa9dad870326ce380f82f.1785479514.git.zhilinz@nebusec.ai
-Signed-off-by: Luxiao Xu <rakukuip@gmail.com>
-Signed-off-by: Ren Wei <weir@nebusec.ai>
-Acked-by: Florian Westphal <fw@strlen.de>
-Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Signed-off-by: Jérémy Jean <Jeremy.Jean@oss.cyber.gouv.fr>
+Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/bridge/netfilter/nf_conntrack_bridge.c |   16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+ net/xfrm/xfrm_policy.c |   35 ++++++++++++++++++++++-------------
+ 1 file changed, 22 insertions(+), 13 deletions(-)
 
---- a/net/bridge/netfilter/nf_conntrack_bridge.c
-+++ b/net/bridge/netfilter/nf_conntrack_bridge.c
-@@ -258,28 +258,28 @@ static unsigned int nf_ct_bridge_pre(voi
- 	switch (skb->protocol) {
- 	case htons(ETH_P_IP):
- 		if (!pskb_may_pull(skb, sizeof(struct iphdr)))
--			return NF_ACCEPT;
-+			goto invalid;
+--- a/net/xfrm/xfrm_policy.c
++++ b/net/xfrm/xfrm_policy.c
+@@ -3481,23 +3481,29 @@ decode_session6(const struct xfrm_flow_k
+ 	if (reverse) {
+ 		fl6->saddr = flkeys->addrs.ipv6.dst;
+ 		fl6->daddr = flkeys->addrs.ipv6.src;
+-		fl6->fl6_sport = flkeys->ports.dst;
+-		fl6->fl6_dport = flkeys->ports.src;
+ 	} else {
+ 		fl6->saddr = flkeys->addrs.ipv6.src;
+ 		fl6->daddr = flkeys->addrs.ipv6.dst;
+-		fl6->fl6_sport = flkeys->ports.src;
+-		fl6->fl6_dport = flkeys->ports.dst;
+ 	}
  
- 		len = skb_ip_totlen(skb);
- 		if (pskb_trim_rcsum(skb, len))
--			return NF_ACCEPT;
-+			return NF_DROP;
- 
- 		if (nf_ct_br_ip_check(skb))
--			return NF_ACCEPT;
-+			goto invalid;
- 
- 		bridge_state.pf = NFPROTO_IPV4;
- 		ret = nf_ct_br_defrag4(skb, &bridge_state);
- 		break;
- 	case htons(ETH_P_IPV6):
- 		if (!pskb_may_pull(skb, sizeof(struct ipv6hdr)))
--			return NF_ACCEPT;
-+			goto invalid;
- 
- 		len = sizeof(struct ipv6hdr) + skb_ipv6_payload_len(skb);
- 		if (pskb_trim_rcsum(skb, len))
--			return NF_ACCEPT;
-+			return NF_DROP;
- 
- 		if (nf_ct_br_ipv6_check(skb))
--			return NF_ACCEPT;
-+			goto invalid;
- 
- 		bridge_state.pf = NFPROTO_IPV6;
- 		ret = nf_ct_br_defrag6(skb, &bridge_state);
-@@ -294,6 +294,10 @@ static unsigned int nf_ct_bridge_pre(voi
- 		return ret;
- 
- 	return nf_conntrack_in(skb, &bridge_state);
+-	switch (flkeys->basic.ip_proto) {
+-	case IPPROTO_GRE:
+-		fl6->fl6_gre_key = flkeys->gre.keyid;
+-		break;
+-	case IPPROTO_ICMPV6:
+-		fl6->fl6_icmp_type = flkeys->icmp.type;
+-		fl6->fl6_icmp_code = flkeys->icmp.code;
+-		break;
++	if (!(flkeys->control.flags & FLOW_DIS_IS_FRAGMENT)) {
++		if (reverse) {
++			fl6->fl6_sport = flkeys->ports.dst;
++			fl6->fl6_dport = flkeys->ports.src;
++		} else {
++			fl6->fl6_sport = flkeys->ports.src;
++			fl6->fl6_dport = flkeys->ports.dst;
++		}
 +
-+invalid:
-+	nf_reset_ct(skb);
-+	return NF_ACCEPT;
- }
++		switch (flkeys->basic.ip_proto) {
++		case IPPROTO_GRE:
++			fl6->fl6_gre_key = flkeys->gre.keyid;
++			break;
++		case IPPROTO_ICMPV6:
++			fl6->fl6_icmp_type = flkeys->icmp.type;
++			fl6->fl6_icmp_code = flkeys->icmp.code;
++			break;
++		}
+ 	}
  
- static unsigned int nf_ct_bridge_in(void *priv, struct sk_buff *skb,
+ 	fl6->flowi6_proto = flkeys->basic.ip_proto;
+@@ -3508,10 +3514,13 @@ int __xfrm_decode_session(struct net *ne
+ 			  unsigned int family, int reverse)
+ {
+ 	struct xfrm_flow_keys flkeys;
++	unsigned int flags = FLOW_DISSECTOR_F_STOP_AT_ENCAP;
+ 
+ 	memset(&flkeys, 0, sizeof(flkeys));
++	if (family == AF_INET6)
++		flags |= FLOW_DISSECTOR_F_PARSE_1ST_FRAG;
+ 	__skb_flow_dissect(net, skb, &xfrm_session_dissector, &flkeys,
+-			   NULL, 0, 0, 0, FLOW_DISSECTOR_F_STOP_AT_ENCAP);
++			   NULL, 0, 0, 0, flags);
+ 
+ 	switch (family) {
+ 	case AF_INET:
 
 
