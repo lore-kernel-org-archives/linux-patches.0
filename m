@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916689;
-	b=hPDEi9UB3cQgvLqfVmYAY8H1rhmsaqLVV4ZU4fXs1q37XOKZzoHCi11hYjDT/t7Ea/H6
-	 QWhokF7Qhw9SDw8H70AKyyGa97QgCrgLvhMfmzDM0Nd+akT7LbM4aui3r8zDovvEimtF3
-	 P+BZR6epsfizyOiSv9jnnLmgB8a0++y+wZHNCBVYPtEGHgXvjG8m3mo0S09Kax0ZWLpOO
-	 U0aHU4SZMjTSUihE8uOuPnPVdzSDiV4n477J9ycTMZNagTJI/bAO/YG/KTxTwYa59ksX1
-	 uMYFLiUK91bIUdbLXAeu0j86J19FuR1ctblsFlDYKhtIuNiVZ0I6DLcGbwFbXlgK/8A==
+	t=1796916692;
+	b=Sox4b8tbyKcu694liracqlAkRY7BByp8T00zkR5lEU0OUc9B2YF4wG8Nqlnd8XsuhNx2
+	 D/GkqEonN9s2UGoYBIiRwYJravI4fqGJh/DKFZLoGAV0ASGx3g12ra0Uhslbv9sqDovvg
+	 cLM24ipgFEeOcw3C0S9Z1zGAmtl2+Cvwe1bhpiP0mgTU6ZGEQzHDe7lEIA9T4Yy64GvQj
+	 KcfuRgRqoEhIzVMYmASGTeBJAO6enC5Sdg3FwgV8bnBv1Fk7+74TMlQLnGYZT+CWfMNHk
+	 U/ORAITzPgrjzZ3nLfNaJv2EuvGNX+RgfOBkPeiKyb2d8pHq5tcQGVjGQVoj2j7tkoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916689;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916692;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=qPKAeeTnMYIIxtHBtX3mddoK98Mxpgkel8ZVLdfgeJc=;
-	b=yY49fo7iYcC/At0M+9c/N+BvA+OTTV6NcwC0wjy3VAYARsSNLY+PO0r2NsfypbHGD9G8
-	 VXFA9JAktpVeZtwquy2ctYQIywZiu4sevfSGhVdyrFPb1LM4pyR+8LUolKPBUQe+00lCw
-	 FPn/J2ZRVJlU1DOPAxXFQzgExpFGtW2ZGz2DATnIWSytcMTKXyBPOOOljZdUqdDhN8LpB
-	 bTUEZ3hiYvgvCl/wg4oYbw8BMTSjRc58oXmTasHiYkRYegp+KV1GMeTJoTvQyRJEipWR3
-	 rHb0mQ05qGHskT6kQRDvp87PfoXKTHszbmS9aW5EE76rAPrUsZy4NsB4FAcvLDixr3A==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=xJ10MigdDMtAclmK+j/eMX3fsiU1ZjKZ0POIX7F/J1w=;
+	b=opYI7/yiCgRSO6SftOlu4+2P4vU+rMb0JjXqm7nc/oR7JcjQd0f2GrBzj8yx0UUjD8oo
+	 DexALNPKSf5grNPdcfZ7mN6WmQm730Ku7AYBevYNy4DZPMEGcdUKMtUlu9Du16F3/vEek
+	 sB0xe8KGu9sw4ar1J1UfrL2HxisoBspAe7PhowY6q7yRHHWAQ/yFMnr9xcFVjzLWV5EkR
+	 NJ7CHS6EnWKLMFhNm3DEkUlsADRGHqj74r4NCiWyK2LJtjBaujFqGTxGxqZ4j8RXdVADR
+	 zQuoP/bRS2rpzpW5cm6eZijk9ILccLk5RE5O7QbQQL3pBF+GLPhHZqqDjKi/LBSHpjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cDGlbiZP;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nqMmknAj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93BD1606A31D;
-	Thu, 10 Dec 2026 15:31:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20C42606A31A;
+	Thu, 10 Dec 2026 15:31:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cDGlbiZP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A69A11F0092B;
-	Thu, 10 Dec 2026 15:31:28 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nqMmknAj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 71BA11F0092B;
+	Thu, 10 Dec 2026 15:31:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916689;
-	bh=qPKAeeTnMYIIxtHBtX3mddoK98Mxpgkel8ZVLdfgeJc=;
+	s=korg; t=1796916692;
+	bh=xJ10MigdDMtAclmK+j/eMX3fsiU1ZjKZ0POIX7F/J1w=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cDGlbiZPTefRNB6UoNccbMKGYoS3S0kjUelRyvTDKFmGmBJP6NtqHHU13dBsN8wn2
-	 sKNCRE8klD2nOPG4jGEvp2z67biqxnQHMzoh7Azr1iJNGVjytJCqS7GLKfAcYroLe1
-	 G2hnl99mrftpB2k1PcpgYHfPaQeyJN8WR8w2WALg=
+	b=nqMmknAjGMkAKztLWrVDTLhx+jFlAyVlzRdRk0Q52cZFI0kHPViS6JSwu5f8lElqB
+	 bE5fuVVR6glNaQD8mhf7Te2dMX3/F2AfWPonvur/hVxDsM7ZyvJtX0S0tf8NcJ0Pqt
+	 RzmIzPzCOQUSnB1BcpTv97Dy7tbFt9xma1d58FEA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	VEGA <vega@nebusec.ai>,
-	Sashiko <sashiko-bot@kernel.org>,
-	Luxiao Xu <rakukuip@gmail.com>,
-	Ren Wei <weir@nebusec.ai>,
-	Florian Westphal <fw@strlen.de>,
-	Pablo Neira Ayuso <pablo@netfilter.org>
-Subject: [PATCH 6.6 463/502] netfilter: bridge: detach conntrack template on invalid IP frames
-Date: Thu, 10 Dec 2026 14:40:11 +0100
-Message-ID: <20261210134035.386634484@linuxfoundation.org>
+	=?UTF-8?q?Maciej=20=C5=BBenczykowski?= <maze@google.com>,
+	Lorenzo Colitti <lorenzo@google.com>,
+	Sewook Seo <sewookseo@google.com>,
+	Steffen Klassert <steffen.klassert@secunet.com>
+Subject: [PATCH 6.6 464/502] xfrm: check inner family via skb_dst for small_ipv6 DF clearing
+Date: Thu, 10 Dec 2026 14:40:12 +0100
+Message-ID: <20261210134035.414562949@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -65,100 +63,79 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.6-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Luxiao Xu <rakukuip@gmail.com>
+From: Sewook Seo <sewookseo@google.com>
 
-commit 75dc1bad7897766e722e1552e5408e2497d6be36 upstream.
+commit fdec80191ba24cfa4f6f374156efa2dab3828bc1 upstream.
 
-A bridge rule such as nftables `ct zone set` can attach a conntrack
-template with IP_CT_NEW to an skb before nf_ct_bridge_pre() runs. When
-a frame has an ETH_P_IP or ETH_P_IPV6 protocol, nf_ct_bridge_pre()
-performs header pull, length trimming, and nf_ct_br_ip_check() /
-nf_ct_br_ipv6_check() validation before invoking defragmentation and
-nf_conntrack_in().
+Commit 6821ad877034 ("xfrm: do not set IPv4 DF flag when encapsulating
+IPv6 frames <= 1280 bytes.") intended to clear the outer IPv4 DF bit in
+xfrm4_tunnel_encap_add() when encapsulating inner IPv6 frames of at most
+IPV6_MIN_MTU (1280) bytes, by checking skb->protocol == htons(ETH_P_IPV6).
 
-If any of those six checks fails, nf_ct_bridge_pre() returns NF_ACCEPT
-immediately without passing the skb to nf_conntrack_in(), which would
-normally clear skb->_nfct and drop the template reference on parse
-failure. Because nft_ct_get_eval() evaluates NFT_CT_STATE from ct and
-ctinfo before rejecting template objects, the retained template causes
-malformed, truncated, or wrong-version IP frames to match `ct state new`
-instead of `ct state invalid`.
+However, its caller xfrm4_prepare_output() overwrites skb->protocol with
+htons(ETH_P_IP) before invoking xfrm4_tunnel_encap_add(), since
+commit 0c620e97b349 ("xfrm: remove output indirection from xfrm_mode").
+As a result, small_ipv6 always evaluates to false, leaving IP_DF set on
+outer IPv4 tunnel packets even when encapsulating <= 1280-byte IPv6
+frames.
 
-Jump to a shared error path that calls nf_reset_ct(skb) before returning
-NF_ACCEPT on all IPv4 and IPv6 header/length rejection paths so the
-template reference is released and the frame is treated as invalid,
-even on kernels without downstream template filtering in ct readers.
+This issue was observed on devices in production use over IPv6-in-IPv4
+ESP-in-UDP tunnels where an intermediate IPv4 link has an MTU smaller
+than the encapsulated packet size (e.g. < 1362 bytes) and ICMPv4
+Fragmentation Needed errors are either filtered or not actionable below
+IPV6_MIN_MTU, causing encapsulated <= 1280-byte IPv6 packets to be
+dropped instead of fragmented by the outer IPv4 router.
 
-[ While at it, drop packet if pskb_trim_rcsum() fails, when memory is
-  exhausted. --pablo ]
+At the time xfrm4_tunnel_encap_add() runs, skb_dst(skb) has not been
+popped yet and still represents the inner packet destination entry, as
+already used a few lines below to set top_iph->protocol via
+xfrm_af2proto(skb_dst(skb)->ops->family), while skb->len still holds the
+unencapsulated inner packet length. Check dst->ops->family == AF_INET6
+instead of skb->protocol so small_ipv6 works as intended.
 
-Fixes: 3c171f496ef5 ("netfilter: bridge: add connection tracking system")
+Tested on User-Mode Linux (ARCH=um) with a four-namespace IPv6-over-IPv4
+XFRM ESP tunnel reproducer across a 1300-byte MTU router link with ICMPv4
+Fragmentation Needed filtered (verifying 1280-byte inner IPv6 frames fail
+before the fix and pass via outer IPv4 fragmentation with the fix, while
+larger frames still preserve outer IP_DF), and verified all tests pass in
+tools/testing/selftests/net/xfrm_state.sh.
+
+Fixes: 6821ad877034 ("xfrm: do not set IPv4 DF flag when encapsulating IPv6 frames <= 1280 bytes.")
 Cc: stable@vger.kernel.org
-Reported-by: VEGA <vega@nebusec.ai>
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/patchset/3cf187b612fd78f8835fa9dad870326ce380f82f.1785479514.git.zhilinz@nebusec.ai
-Signed-off-by: Luxiao Xu <rakukuip@gmail.com>
-Signed-off-by: Ren Wei <weir@nebusec.ai>
-Acked-by: Florian Westphal <fw@strlen.de>
-Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Cc: Maciej Żenczykowski <maze@google.com>
+Cc: Lorenzo Colitti <lorenzo@google.com>
+Assisted-by: LLM
+Signed-off-by: Sewook Seo <sewookseo@google.com>
+Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/bridge/netfilter/nf_conntrack_bridge.c |   16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+ net/xfrm/xfrm_output.c |    5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
---- a/net/bridge/netfilter/nf_conntrack_bridge.c
-+++ b/net/bridge/netfilter/nf_conntrack_bridge.c
-@@ -258,28 +258,28 @@ static unsigned int nf_ct_bridge_pre(voi
- 	switch (skb->protocol) {
- 	case htons(ETH_P_IP):
- 		if (!pskb_may_pull(skb, sizeof(struct iphdr)))
--			return NF_ACCEPT;
-+			goto invalid;
+--- a/net/xfrm/xfrm_output.c
++++ b/net/xfrm/xfrm_output.c
+@@ -276,11 +276,14 @@ static int xfrm4_beet_encap_add(struct x
+  */
+ static int xfrm4_tunnel_encap_add(struct xfrm_state *x, struct sk_buff *skb)
+ {
+-	bool small_ipv6 = (skb->protocol == htons(ETH_P_IPV6)) && (skb->len <= IPV6_MIN_MTU);
+ 	struct dst_entry *dst = skb_dst(skb);
+ 	struct iphdr *top_iph;
++	bool small_ipv6;
+ 	int flags;
  
- 		len = skb_ip_totlen(skb);
- 		if (pskb_trim_rcsum(skb, len))
--			return NF_ACCEPT;
-+			return NF_DROP;
- 
- 		if (nf_ct_br_ip_check(skb))
--			return NF_ACCEPT;
-+			goto invalid;
- 
- 		bridge_state.pf = NFPROTO_IPV4;
- 		ret = nf_ct_br_defrag4(skb, &bridge_state);
- 		break;
- 	case htons(ETH_P_IPV6):
- 		if (!pskb_may_pull(skb, sizeof(struct ipv6hdr)))
--			return NF_ACCEPT;
-+			goto invalid;
- 
- 		len = sizeof(struct ipv6hdr) + skb_ipv6_payload_len(skb);
- 		if (pskb_trim_rcsum(skb, len))
--			return NF_ACCEPT;
-+			return NF_DROP;
- 
- 		if (nf_ct_br_ipv6_check(skb))
--			return NF_ACCEPT;
-+			goto invalid;
- 
- 		bridge_state.pf = NFPROTO_IPV6;
- 		ret = nf_ct_br_defrag6(skb, &bridge_state);
-@@ -294,6 +294,10 @@ static unsigned int nf_ct_bridge_pre(voi
- 		return ret;
- 
- 	return nf_conntrack_in(skb, &bridge_state);
++	small_ipv6 = (dst->ops->family == AF_INET6) &&
++		     (skb->len <= IPV6_MIN_MTU);
 +
-+invalid:
-+	nf_reset_ct(skb);
-+	return NF_ACCEPT;
- }
- 
- static unsigned int nf_ct_bridge_in(void *priv, struct sk_buff *skb,
+ 	if (!skb->inner_protocol) {
+ 		skb_set_inner_network_header(skb, skb_network_offset(skb));
+ 		skb_set_inner_transport_header(skb, skb_transport_offset(skb));
 
 
