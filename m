@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917097;
-	b=pHsQLGiYjrpXK7UvNO8OFbIE4Uir5y5vxZQXemb77qfm6qUb73pCSCF2Z9yLkrKdAAbE
-	 1G6BeAs2YBnplvUuvQovJrnMFpqEYLpSbuDJJjNoHfPXjel+tJu8hSqGZnp50BcjYt4uG
-	 MBRY8gsNhclPKfMh/J5D9YSRgtchFe6Orb+jhZnqlKOKcsn4taN6GD4hDcJt7O3HNVoyA
-	 jqB+7d6FagP+Z/Ux03JNFgJyug88s2AffBAw7YblKMkYMQ0GHtdSfv6W8UEXmqoZTVFNJ
-	 VP6JuOr8w7pKFTkc5Pq+3QrbsGJsBjIu3IN1pjXSNmpKlSlFEVxUbXljEK2jBklnZuw==
+	t=1796917100;
+	b=qndP2cEZ9sH+G4BfVhnzYCLSlSMyAshnfHowa5WaPaLqIr3LazwViR0p08h+/NTGrs+A
+	 kQ3o1zQ6DN6sLzsMwryygpllg8KbjQ8yUcv/HTF51NbODzdvEcoUmBWH5jQ5KFJX8hLRk
+	 ZkUIrEcsvgFYrvDiI5aB2kKDLmebULfyb8WvPk67Wmf7KXRr9g3tqoVOqkR0CUbRHiD2C
+	 qLpuMpZ3fKctzCV7j56Bsglp4t5+ZxG58VZO3BGJVfXzA/aIm/Cag3kuaIgcCYkl7LGTZ
+	 pCWd8ZkxR46sfrcT6XhTF7YwYT0U5BMxZH6VJs668obCcU9+OdnDCNi4HiKjmcoHcFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917097;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917100;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=+3B0zRGG3HjOx0uKCDvDR4BxdA7qgA2uPCtPcrtZEkk=;
-	b=FhUgPGPDJc6UT4u5lumsyIcq5YF97ib9bZV+pHyiCtbLg6LF7RsNash3JIh++sOv1ZBa
-	 lUou8JGFHsKFtkt8TAZNSiBwK8OJBH3rCqKkCRjzTvpbQB9KDwWQJScL4EEBzhuomUpie
-	 tuNlPJp8E5TWPCkI3fWd/EOdzlbDYMgqJNjbNJpsYPixPuBTeOWDLFeilF/QSPj9VeDE8
-	 yt37vgT4xiBbRHmEM8X2EkYqwpljmEBAGNvmZ1l0IMn/i9L/jCGBjJUZORiqDjnOR46RC
-	 lieIPWAyqC4nd/ngl5JC6MsbSxI4c4bSvucUMXcBq04Gzic8wFa6rZNknem0+GEqJUQ==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=VVtVF7gZHBDvXazhoQcUKhc29inaEBnDppu79FZDO0g=;
+	b=uT3Wi5i1y/9//P3PQW8euRNrDpSDC/eP+CsVJqvggllBu65hxMqrsAf1/dc+eTuoxUtu
+	 eiOodnhBOG0gfa0/AUEnLLYusc3RTCfjnxEYVa0XayFyCwHLkj3VxFf4VdZPrwIh6ycyD
+	 9y6LXvBa+R04pDAGDxHnggdS8DGBJrreJeGKU16vf0OYK03yI57oZK6nGba7GNffuTpM8
+	 w2qF7mAe9oKO2caQv01DbcDYmgZhpqgnfMRqtTZtHhly4BTuNPVzGb+FXAwsRGbB34bW7
+	 ViPnXCYcaMuAu2+iG8uwoIQOBePnQhgpaw949brDaeIPQwaADXWg9v0KvnTfM9H7Buw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sn7trous;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="eU/nkyZM";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56AE5606A32F;
-	Thu, 10 Dec 2026 15:38:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E03FE606A325;
+	Thu, 10 Dec 2026 15:38:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sn7trous
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75C0E1F00A04;
-	Thu, 10 Dec 2026 15:38:16 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eU/nkyZM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41D321F0092B;
+	Thu, 10 Dec 2026 15:38:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917097;
-	bh=+3B0zRGG3HjOx0uKCDvDR4BxdA7qgA2uPCtPcrtZEkk=;
+	s=korg; t=1796917099;
+	bh=VVtVF7gZHBDvXazhoQcUKhc29inaEBnDppu79FZDO0g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=sn7trousre4LUTUEkM1RzFB3dbuzzMCk22CNOIKM81F9EBsXPthBIjwHdfJT0j7XB
-	 2iOrZwDXPPi3aZYy4c9u9z0bkA3iu8G19bqr/vrUfQdMmkOqc3HjJbXa/Yu5K2Hdig
-	 QoVbZ+xEb1JMf+xmmLq5hfI17lnKMgj5JTWPGifA=
+	b=eU/nkyZM1ooLrsuQ2gxGXzsB+ScYuZMGe7hC1qbwgBXFYKa1xvB8Xn0gKQnsJ0s5L
+	 dcesC0BJwu7dhGMFORGkQpi9LkeqXmoNspsv7iqmhUC3r2BXqvjMVF1GS7J8TnpUhn
+	 qbKfkYyVBU0uVapw1KrYNlglbGcu3ia/nIehCBjU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Tejun Heo <tj@kernel.org>,
-	Fan Wu <fanwu01@zju.edu.cn>,
-	Andrew Morton <akpm@linux-foundation.org>,
+	=?UTF-8?q?Ozan=20A=C4=9Fdepe=20 ?= <agdepeozan@gmail.com>,
+	Serge Hallyn <serge@hallyn.com>,
 	"Christian Brauner (Amutable)" <brauner@kernel.org>
-Subject: [PATCH 6.1 110/443] kernfs: recheck of->released after acquiring the active reference
-Date: Thu, 10 Dec 2026 14:35:13 +0100
-Message-ID: <20261210134022.954637230@linuxfoundation.org>
+Subject: [PATCH 6.1 111/443] user: dont let a chrooted task join a user namespace
+Date: Thu, 10 Dec 2026 14:35:14 +0100
+Message-ID: <20261210134022.981163438@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -63,92 +62,58 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.1-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Fan Wu <fanwu01@zju.edu.cn>
+From: Christian Brauner <brauner@kernel.org>
 
-commit 8996b7c8174a28ea4a490833c04b99bb08c3f84f upstream.
+commit 2f5b01184af4dc16db2beb0baef57daaba74ec19 upstream.
 
-kernfs_get_active_of(), added by commit 3c9ba2777d6c ("kernfs: Fix UAF
-in polling when open file is released"), tests @of->released before
-acquiring the active reference on @of->kn. A hide/drain/show cycle can
-run between the two steps: the drain path releases the open file, and
-the reactivation lets kernfs_get_active() succeed again, so a file
-operation can run on an already released open file. On the cgroup
-pressure files, the poll callback dereferences of->priv while forming
-&ctx->psi.trigger and can hit either stale, freed memory or NULL.
+create_user_ns() refuses chrooted callers because CAP_SYS_CHROOT in the
+new user namespace would let them chroot() their way out. Joining a user
+namespace hands out the same capabilities but userns_install() never
+checks. So a chrooted task can setns() into any user namespace owned by
+its uid, e.g., one an unchrooted process of the same user created, and
+escape. It doesn't need any capabilities for that and with pidfds it
+doesn't need access to /proc either.
 
-Re-check @of->released after the successful acquisition and drop the
-active reference again if it has been set. No lock is needed:
-@of->released is only ever set to true, the drain which sets it
-precedes the reactivation under kernfs_rwsem, and the fully-ordered
-RMW on @kn->active in kernfs_get_active() then orders the read after
-that reactivation.
+Refuse it unless the caller has CAP_SYS_CHROOT in its current user
+namespace. Such a caller can chroot() its way out anyway and this way we
+don't break root in a chroot that uses nsenter to join a user namespace.
 
-To allow the lockless reads to use READ_ONCE(), drop the :1 storage
-from @released and store it with WRITE_ONCE() to match.
-
-This issue was found by an in-house static analysis tool.
-
-Fixes: 3c9ba2777d6c ("kernfs: Fix UAF in polling when open file is released")
+Fixes: 3151527ee007 ("userns:  Don't allow creation if the user is chrooted")
 Cc: stable@vger.kernel.org
-Suggested-by: Tejun Heo <tj@kernel.org>
-Acked-by: Tejun Heo <tj@kernel.org>
-Signed-off-by: Fan Wu <fanwu01@zju.edu.cn>
-Link: https://patch.msgid.link/20260828040348.1809278-1-fanwu01@zju.edu.cn
-Tested-by: Andrew Morton <akpm@linux-foundation.org>
+Reported-by: Ozan Ağdepe (NullSecurityX) <agdepeozan@gmail.com>
+Closes: https://lore.kernel.org/20261121193446.105396-1-agdepeozan@gmail.com
+Link: https://patch.msgid.link/20261201-work-mount-empty_mntns_chroot-v1-1-070c96c234bc@kernel.org
+Reviewed-by: Serge Hallyn <serge@hallyn.com>
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/kernfs/file.c       |   10 ++++++++--
- include/linux/kernfs.h |    2 +-
- 2 files changed, 9 insertions(+), 3 deletions(-)
+ kernel/user_namespace.c |    9 +++++++++
+ 1 file changed, 9 insertions(+)
 
---- a/fs/kernfs/file.c
-+++ b/fs/kernfs/file.c
-@@ -74,12 +74,18 @@ static struct kernfs_open_node *of_on(st
- static struct kernfs_open_file *kernfs_get_active_of(struct kernfs_open_file *of)
- {
- 	/* Skip if file was already released */
--	if (unlikely(of->released))
-+	if (unlikely(READ_ONCE(of->released)))
- 		return NULL;
+--- a/kernel/user_namespace.c
++++ b/kernel/user_namespace.c
+@@ -1351,6 +1351,15 @@ static int userns_install(struct nsset *
+ 	if (current->fs->users != 1)
+ 		return -EINVAL;
  
- 	if (!kernfs_get_active(of->kn))
- 		return NULL;
- 
-+	/* @of may have been drained in between: recheck. */
-+	if (unlikely(READ_ONCE(of->released))) {
-+		kernfs_put_active(of->kn);
-+		return NULL;
-+	}
++	/*
++	 * Joining grants CAP_SYS_CHROOT in @user_ns, which lets a chrooted
++	 * caller leave its chroot. Ask for CAP_SYS_CHROOT in the caller's
++	 * user namespace then, like chroot() does.
++	 */
++	if (current_chrooted() &&
++	    !ns_capable(current_user_ns(), CAP_SYS_CHROOT))
++		return -EPERM;
 +
- 	return of;
- }
- 
-@@ -804,7 +810,7 @@ static void kernfs_release_file(struct k
- 		 * and being drained.  Don't use kernfs_ops().
- 		 */
- 		kn->attr.ops->release(of);
--		of->released = true;
-+		WRITE_ONCE(of->released, true);
- 		of_on(of)->nr_to_release--;
- 	}
- }
---- a/include/linux/kernfs.h
-+++ b/include/linux/kernfs.h
-@@ -262,7 +262,7 @@ struct kernfs_open_file {
- 
- 	size_t			atomic_write_len;
- 	bool			mmapped:1;
--	bool			released:1;
-+	bool			released;
- 	const struct vm_operations_struct *vm_ops;
- };
+ 	if (!ns_capable(user_ns, CAP_SYS_ADMIN))
+ 		return -EPERM;
  
 
 
