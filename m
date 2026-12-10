@@ -1,53 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916505;
-	b=CYy79Hv1BzPjVT3GAC8b2SCDPmU/BpH4YYSpWC/vNUy14ygGp41sFn3oGrfuC7c2HLbf
-	 UDfuy4G2mVEtOq4JgkY8ktlsjmHjvXl2IYSY5DbH2t9JIelo4c4fTG2UpBAKCO0xvspoY
-	 BN8P3wUEODjz++MJPRNb4S1AexkEJ2ZdKHGZJw94koigSW4NFDei1nnPfA7BFmZFnFcDV
-	 EvxHrj6bDnjKk7du+I6Hd+r0dtaRHeSmN5Mc7SpKQGbimBowVVt55YzrXi9ci7g+pYi74
-	 iPvoJwb+wScQZGaxTQ+3P+uMn0nnzhcnArAOzLI1g7CMIuQ/FaPJuzFiQvp4wDt+OkQ==
+	t=1796916507;
+	b=hiJJIXm4018FbhhNxROhJnr/Vh0FQiuMpBMG5oF1BKM1oQqaB0DuiRgc5rs7yCOlbrZm
+	 5pcr+k1zE91ABB4Pa7lcoazRNcCfjSxnVk62grCTG052PU2gMX0yinNwlcoccaUYDGcWY
+	 mJFDoaNuoo1eTqWGu9XjE9INCfLY/+KkRCtKIFXtomC6M75Wog+IawDW2KFmHj1nIl9yl
+	 o4UC2yZLonRhTSzuG/0z5KYChqs+4zhhnlU1phb3o2On5j6oqD1taG4CHbK0tvZg28fm7
+	 l7jnHu1v0yj6+UnujN9KNkA+r1Ic1ziCn1o1QeK/GrI6upqQJm+5Jqv7rp85KeReZsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916505;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916507;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=sjeTb3QDyJrIkPNGP6QdslKGTt/uRvH62QU226th1xw=;
-	b=nJ+KLr0FPF4+/AIBxPyTHN4eCzq5tpH9DiBKTGOsB8GgcKOpot3pI2id9ERODYsR7VF4
-	 Yky62n+1/RotghdrUe+SvLA9u/mjNZSHPUnSxET1OohquM7s7oZsYaI3vMmhV7+WiL4BM
-	 1j5E7xXlpXvVNqhZgC54P++bYAqn0Btqh1QgmcslJTzjY1yvgPr8ydWdeuQ+gmGCMfh3r
-	 Fq975pezqW4lfabyxU0k0FK4NxlnEb55zLWIBQrLXFsGDIXc+CaN55VrghnlvUwHYfC1D
-	 0Ph+jvGpt5BjaAW0qPK9Jxx8FQvHw6qhCvbbaAaJZy9HiDAsY88BsnCb8rSjrRN61XQ==
+	bh=slp4D3bq9VxNWU/5aN7O3v90J6uFOfbewHej4inBCe8=;
+	b=HPe8DZ4dhYIm8R/vNnR3EUWY12Ik2bDGHDWv5KIsaTjNItELt4Y2JjFRuA2bmzhiy1ei
+	 jwPE5kSLt34EnLhysUnwzY/HlF90Rwxlw1rIGxrTFKa+v9C1RLqktRGNcVHynTd5nNpQV
+	 hQ/0WDj2abtbVesuKZeImGxd4BBwpXZAbxIEvEu4l8MPOpb9rtUhy5m+S30iE2w8vCDfI
+	 JAu687UjrXR9TIyig0yux121Avysx4ZVddwz4RA+wheMHJp2UZowhBXuplCsbqf4traLu
+	 iBmT7LomBNXWI6NNmzShRYK389DQfdCO+be1Q05qRM+IcW7d8t8QsZfiCysM87faqiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=x2rsjCCN;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WJ0sIfOs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 194FD606A31D;
-	Thu, 10 Dec 2026 15:28:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CBB4606A32D;
+	Thu, 10 Dec 2026 15:28:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=x2rsjCCN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A1801F00A25;
-	Thu, 10 Dec 2026 15:28:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WJ0sIfOs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E87FE1F0092B;
+	Thu, 10 Dec 2026 15:28:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916504;
-	bh=sjeTb3QDyJrIkPNGP6QdslKGTt/uRvH62QU226th1xw=;
+	s=korg; t=1796916507;
+	bh=slp4D3bq9VxNWU/5aN7O3v90J6uFOfbewHej4inBCe8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=x2rsjCCNAn87zzUMJQk0/UOpPVqkNywRgSrJgqwapb5I3Ye8s+iIcE+0RQtnadSoN
-	 sKKzIdd5xNFaDW9o+qYgEa4XQWWphzTt++sOqLCZPuFeavV7K0iOk2byAvBySrSzL7
-	 DNGGR7eO1rdsSSf0KeImuiKOA9m2iIUkO+8MrCYo=
+	b=WJ0sIfOshGFgiVvwt0fwy011vF+g3O3WE27AGtwgd573jlJZbH6UkFcJYz5tWgC2c
+	 DjHaTbQyNalsW0wWtMw8YcYFaob2GeuCZGRfD+KS73Btyhux+6BqjbX8odwojorURM
+	 dSfE6cmEZbYnm9nCE/SBfjXEb9WnknNCTTKq29xQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Emily Deng <Emily.Deng@amd.com>,
-	Philip Yang <Philip.Yang@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
+	"Liam R. Howlett (Google)" <liam@infradead.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Chris Mason <mason@kernel.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Andrew Ballance <andrewjballance@gmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 392/502] drm/amdkfd: Fix partial migrate issue
-Date: Thu, 10 Dec 2026 14:39:00 +0100
-Message-ID: <20261210134033.551360203@linuxfoundation.org>
+Subject: [PATCH 6.6 401/502] maple_tree: fix rcu reader NULL dereference after the tree is emptied
+Date: Thu, 10 Dec 2026 14:39:09 +0100
+Message-ID: <20261210134033.782536976@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -69,90 +72,220 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Emily Deng <Emily.Deng@amd.com>
+From: Liam R. Howlett (Google) <liam@infradead.org>
 
-[ Upstream commit b5f022fe8ec58540e29a32e328f89b7298f70313 ]
+[ Upstream commit e8a71f284ba7eeddd9475bb0b65200e95428b497 ]
 
-For partial migrate from ram to vram, the migrate->cpages is not
-equal to migrate->npages, should use migrate->npages to check all needed
-migrate pages which could be copied or not.
+Patch series "maple_tree fixes for 7.3", v2.
 
-And only need to set those pages could be migrated to migrate->dst[i], or
-the migrate_vma_pages will migrate the wrong pages based on the migrate->dst[i].
+Two bugs found by an LLM review, and one problem Lorenzo Stoakes
+reported off list.
 
-v2:
-Add mpages to break the loop earlier.
+An RCU reader that restarts after its node dies can dereference NULL if
+the tree was emptied, or holds a single entry in the root pointer.
+Patch 1 fixes it and patch 2 adds a test.
 
-v3:
-Uses MIGRATE_PFN_MIGRATE to identify whether page could be migrated.
+With CONFIG_DEBUG_MAPLE_TREE, MT_WARN_ON() and the other WARN macros
+print the tree and call dump_stack() rather than WARN(), so syzbot never
+sees them.  Patch 3 makes them WARN once per call site, after the dump,
+and makes the BUG macros BUG() after theirs.  The userspace tests make
+WARN() fatal to keep failing as they did on dump_stack().
 
-v4:
-Correct the error part.
+This patch (of 3):
 
-Signed-off-by: Emily Deng <Emily.Deng@amd.com>
-Reviewed-by: Philip Yang<Philip.Yang@amd.com>
-Suggested-by: Alex Deucher <alexander.deucher@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-Stable-dep-of: 8cd5429d429e ("drm/amdkfd: Don't reuse a VRAM page that is still referenced")
+RCU readers may hit a NULL dereference if the tree is emptied while the
+walker is restarted from a dead node.  Avoid the NULL dereference by
+checking for an emptied/pointer tree (0->ptr, 1-ULONG_MAX -> NULL) and
+set the maple state limits correctly.
+
+A reader of /proc/<pid>/maps racing with an munmap() of the whole
+address space can hit this.  The first implementation has the same
+problem in both directions.
+
+Initial fix was generated by LLM and sent by Chris Mason in private.
+
+[akpm@linux-foundation.org: fix reverse iterator state when the root disappears]
+  Link: https://lore.kernel.org/20261104104137.2058705ac29734a7ab5666c1@linux-foundation.org
+Link: https://lore.kernel.org/20261103020724.2614498-1-liam@infradead.org
+Link: https://lore.kernel.org/20261103020724.2614498-2-liam@infradead.org
+Fixes: 54a611b60590 ("Maple Tree: add new data structure")
+Signed-off-by: Liam R. Howlett (Google) <liam@infradead.org>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reported-by: Chris Mason <mason@kernel.org>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: Alice Ryhl <aliceryhl@google.com>
+Cc: Andrew Ballance <andrewjballance@gmail.com>
+Cc: <stable@vger.kernel.org>
+[ sashal: Adapted the recovery logic to use mas->node directly in both existing iterators. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/amd/amdkfd/kfd_migrate.c | 22 ++++++++++++++--------
- 1 file changed, 14 insertions(+), 8 deletions(-)
+ lib/maple_tree.c | 86 +++++++++++++++++++++++++++++++-----------------
+ 1 file changed, 56 insertions(+), 30 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_migrate.c b/drivers/gpu/drm/amd/amdkfd/kfd_migrate.c
-index 912209fd7dd7d..3a294f8c9caf7 100644
---- a/drivers/gpu/drm/amd/amdkfd/kfd_migrate.c
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_migrate.c
-@@ -282,10 +282,11 @@ svm_migrate_copy_to_vram(struct kfd_node *node, struct svm_range *prange,
- 			 struct migrate_vma *migrate, struct dma_fence **mfence,
- 			 dma_addr_t *scratch, uint64_t ttm_res_offset)
- {
--	uint64_t npages = migrate->cpages;
-+	uint64_t npages = migrate->npages;
- 	struct amdgpu_device *adev = node->adev;
- 	struct device *dev = adev->dev;
- 	struct amdgpu_res_cursor cursor;
-+	uint64_t mpages = 0;
- 	dma_addr_t *src;
- 	uint64_t *dst;
- 	uint64_t i, j;
-@@ -299,14 +300,16 @@ svm_migrate_copy_to_vram(struct kfd_node *node, struct svm_range *prange,
+diff --git a/lib/maple_tree.c b/lib/maple_tree.c
+index db30cf319a4ac..903f710ddedf6 100644
+--- a/lib/maple_tree.c
++++ b/lib/maple_tree.c
+@@ -4300,16 +4300,6 @@ static inline void mas_rewalk(struct ma_state *mas, unsigned long index)
+ 		goto retry;
+ }
  
- 	amdgpu_res_first(prange->ttm_res, ttm_res_offset,
- 			 npages << PAGE_SHIFT, &cursor);
--	for (i = j = 0; i < npages; i++) {
-+	for (i = j = 0; (i < npages) && (mpages < migrate->cpages); i++) {
- 		struct page *spage;
- 
--		dst[i] = cursor.start + (j << PAGE_SHIFT);
--		migrate->dst[i] = svm_migrate_addr_to_pfn(adev, dst[i]);
--		svm_migrate_get_vram_page(prange, migrate->dst[i]);
--		migrate->dst[i] = migrate_pfn(migrate->dst[i]);
+-static inline bool mas_rewalk_if_dead(struct ma_state *mas,
+-		struct maple_node *node, const unsigned long index)
+-{
+-	if (unlikely(ma_dead_node(node))) {
+-		mas_rewalk(mas, index);
+-		return true;
+-	}
+-	return false;
+-}
 -
-+		if (migrate->src[i] & MIGRATE_PFN_MIGRATE) {
-+			dst[i] = cursor.start + (j << PAGE_SHIFT);
-+			migrate->dst[i] = svm_migrate_addr_to_pfn(adev, dst[i]);
-+			svm_migrate_get_vram_page(prange, migrate->dst[i]);
-+			migrate->dst[i] = migrate_pfn(migrate->dst[i]);
-+			mpages++;
-+		}
- 		spage = migrate_pfn_to_page(migrate->src[i]);
- 		if (spage && !is_zone_device_page(spage)) {
- 			src[i] = dma_map_page(dev, spage, 0, PAGE_SIZE,
-@@ -360,9 +363,12 @@ svm_migrate_copy_to_vram(struct kfd_node *node, struct svm_range *prange,
- out_free_vram_pages:
- 	if (r) {
- 		pr_debug("failed %d to copy memory to vram\n", r);
--		while (i--) {
-+		for (i = 0; i < npages && mpages; i++) {
-+			if (!dst[i])
-+				continue;
- 			svm_migrate_put_vram_page(adev, dst[i]);
- 			migrate->dst[i] = 0;
-+			mpages--;
- 		}
- 	}
+ /*
+  * mas_prev_node() - Find the prev non-null entry at the same level in the
+  * tree.  The prev value will be mas->node[mas->offset] or MAS_NONE.
+@@ -4414,14 +4404,14 @@ static void *mas_prev_slot(struct ma_state *mas, unsigned long min, bool empty,
+ 	node = mas_mn(mas);
+ 	type = mte_node_type(mas->node);
+ 	pivots = ma_pivots(node, type);
+-	if (unlikely(mas_rewalk_if_dead(mas, node, save_point)))
+-		goto retry;
++	if (unlikely(ma_dead_node(node)))
++		goto dead;
  
+ 	if (mas->min <= min) {
+ 		pivot = mas_safe_min(mas, pivots, mas->offset);
+ 
+-		if (unlikely(mas_rewalk_if_dead(mas, node, save_point)))
+-			goto retry;
++		if (unlikely(ma_dead_node(node)))
++			goto dead;
+ 
+ 		if (pivot <= min)
+ 			goto underflow;
+@@ -4433,10 +4423,8 @@ static void *mas_prev_slot(struct ma_state *mas, unsigned long min, bool empty,
+ 		mas->last = mas->index - 1;
+ 		mas->index = mas_safe_min(mas, pivots, mas->offset);
+ 	} else  {
+-		if (mas_prev_node(mas, min)) {
+-			mas_rewalk(mas, save_point);
+-			goto retry;
+-		}
++		if (mas_prev_node(mas, min))
++			goto dead;
+ 
+ 		if (mas_is_none(mas))
+ 			goto underflow;
+@@ -4450,8 +4438,8 @@ static void *mas_prev_slot(struct ma_state *mas, unsigned long min, bool empty,
+ 
+ 	slots = ma_slots(node, type);
+ 	entry = mas_slot(mas, slots, mas->offset);
+-	if (unlikely(mas_rewalk_if_dead(mas, node, save_point)))
+-		goto retry;
++	if (unlikely(ma_dead_node(node)))
++		goto dead;
+ 
+ 	if (likely(entry))
+ 		return entry;
+@@ -4469,6 +4457,32 @@ static void *mas_prev_slot(struct ma_state *mas, unsigned long min, bool empty,
+ 	if (set_underflow)
+ 		mas->node = MAS_UNDERFLOW;
+ 	return NULL;
++
++dead:
++	mas_rewalk(mas, save_point);
++	if (likely(mas_is_active(mas)))
++		goto retry;
++
++	mas->index = 0;
++	if (mas_is_none(mas)) {
++		mas->last = ULONG_MAX;
++		return NULL;
++	}
++
++	mas->last = 0;
++	if (!save_point || min)
++		return NULL;
++
++	entry = mas_root(mas);
++	if (!entry) {
++		mas->node = MAS_NONE;
++		mas->last = ULONG_MAX;
++	}
++
++	if (unlikely(xa_is_node(entry))) /* The root changed again */
++		goto dead;
++
++	return entry;
+ }
+ 
+ /*
+@@ -4580,8 +4594,8 @@ static void *mas_next_slot(struct ma_state *mas, unsigned long max, bool empty,
+ 	type = mte_node_type(mas->node);
+ 	pivots = ma_pivots(node, type);
+ 	data_end = ma_data_end(node, type, pivots, mas->max);
+-	if (unlikely(mas_rewalk_if_dead(mas, node, save_point)))
+-		goto retry;
++	if (unlikely(ma_dead_node(node)))
++		goto dead;
+ 
+ 	if (mas->max >= max) {
+ 		if (likely(mas->offset < data_end))
+@@ -4589,8 +4603,8 @@ static void *mas_next_slot(struct ma_state *mas, unsigned long max, bool empty,
+ 		else
+ 			goto overflow;
+ 
+-		if (unlikely(mas_rewalk_if_dead(mas, node, save_point)))
+-			goto retry;
++		if (unlikely(ma_dead_node(node)))
++			goto dead;
+ 
+ 		if (pivot >= max)
+ 			goto overflow;
+@@ -4605,10 +4619,8 @@ static void *mas_next_slot(struct ma_state *mas, unsigned long max, bool empty,
+ 		else
+ 			mas->last = mas->max;
+ 	} else  {
+-		if (mas_next_node(mas, node, max)) {
+-			mas_rewalk(mas, save_point);
+-			goto retry;
+-		}
++		if (mas_next_node(mas, node, max))
++			goto dead;
+ 
+ 		if (WARN_ON_ONCE(mas_is_none(mas))) {
+ 			mas->node = MAS_OVERFLOW;
+@@ -4626,8 +4638,8 @@ static void *mas_next_slot(struct ma_state *mas, unsigned long max, bool empty,
+ 
+ 	slots = ma_slots(node, type);
+ 	entry = mt_slot(mas->tree, slots, mas->offset);
+-	if (unlikely(mas_rewalk_if_dead(mas, node, save_point)))
+-		goto retry;
++	if (unlikely(ma_dead_node(node)))
++		goto dead;
+ 
+ 	if (entry)
+ 		return entry;
+@@ -4647,6 +4659,20 @@ static void *mas_next_slot(struct ma_state *mas, unsigned long max, bool empty,
+ 	if (set_overflow)
+ 		mas->node = MAS_OVERFLOW;
+ 	return NULL;
++
++dead:
++	mas_rewalk(mas, save_point);
++	if (likely(mas_is_active(mas)))
++		goto retry;
++
++	if (mas_is_ptr(mas))
++		mas->index = 1;
++	else
++		mas->index = 0;
++
++	mas->last = ULONG_MAX;
++	mas->node = MAS_NONE;
++	return NULL;
+ }
+ 
+ /*
 -- 
 2.53.0
 
