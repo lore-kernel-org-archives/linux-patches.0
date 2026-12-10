@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914502;
-	b=kZQr5M40KkZH9PVsQfBFoj8N6iGvm1FeC1nrRgY1Xyv9dbXhVucHloAiqMczO3KpJtQY
-	 Z+KjOpz38qb8yAph5RQ6IPBwDdhZ3ctKSG4pe8xMCh+E7P9qXwg2QglDdR1tJsz8UqsrQ
-	 9Mzsk1GKZoXnCOhLecmQFEj9VrDIefsK3Qx/5d8ap5K3JUQYfC+kb1KqEfi6/d1mtOUvb
-	 XF50x/2CQCpjTvCSmJufS33Ctm2C4bweMTXCv5FQ9MN5oysTb+bDXvrhTFHX3vCxpGFH7
-	 61/hWspeD7DVQJVmfOnpKU5z/28U/1DCins/8gcDPC8nlJtN9MyiEJPJT6QzupuUOAQ==
+	t=1796914504;
+	b=SfJZuArEC2GYTzdUStw0XvfB/gJozqJEC5ktihG1skbYkBUwYf0RlR4etrK86zMyXpT1
+	 3K52h6prfmN5a/B+4Uks+HbPGzmjn9CfgX+xg6tcMduwB/7SoWbSRR3l9TaHX2GwT7a3Q
+	 8OK5SgX+Kert+k8Kw8I4jHHFZKs8KKDKLiLINoDmPGyEtcslw++K6GJvtLVEbIXcAVv0y
+	 bSRni8Z/RFAnnacnHHLiadwtgUf51JB1UczmoRUxR1QuxtHQblS4hWDBQ1YQB9N1MMXnQ
+	 I0YELcRToLgjpSsQbcxX9g0B430Ju8+Dk37OArYN/EzwTO8zW8+2kqr+lw46C2ty0EQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914502;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914504;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=6v6cugZxnOSqjDxy1kAJtwlU3NX1hphOe/62XTZ3NY0=;
-	b=UJl92QSODr6mpPdNu79OEkVrb9qqUpQYTVyUWXv7CDs3y5+UJ/ppncfMxVEoNCmh8B/w
-	 LwU1BbrHlFhsV10siHHTcybZLdfGPlFjncdvmvSRsHiF9t70bUZGufR+LTyBcd4XQR5hb
-	 oYBaasxwhyvqztYh5I/rwWBOJCVqSyWkNaYGrslqiJL07Bs2WXEnw9EduZmJcQFxY6vPT
-	 bG+kKgWHoljBzNYLkgAnWAoR9FT9MeMIZ0XIt12z9VODfV+gscFzahylou5F2z+ai3ioC
-	 sTOD61QuFiSlqOomq/iIEpVpHLSrylXZjG9KrNmjUb4pKp7/JmfDZPwIt1s+G1aO2yg==
+	bh=Ydtpr57pGDQij+N78dReSU1GzKYTSJ3zcuYUbBIacPE=;
+	b=ZvXEZPNfsisEMt632IC3kx752jj/yHwrOJyN5PXXjOyChM8L/DktYXVgkzI+UvEmVw/D
+	 iRoKdY+pF8o90rLUdb6tIi90DyNkVeQ6uAYJRJ8MhUFprDRcsU2AVFmPnQp8PIXPqF4sL
+	 3fbgbL5jZKtpPuM1Rq9aA4cvVbbpcmTXpDz0HtrNXjIWBAP/Lmndo6v+GRjwPtUJ935dV
+	 1oiCONNO6tckxHPEiS+fLFfrOC4VXTXlZwu63VVmlezxVFvt4AZZyYExebVol3/mF4kvw
+	 y/2Or8u1I5K/6yUl0dnSC2p+V/8LiDYDbEf4Dt/onS2c1RxEDS9mK69VFivUBSO6O3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H+2qVyXV;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RAhodMG2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21BAE606A31A;
-	Thu, 10 Dec 2026 14:55:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D11DA606A31A;
+	Thu, 10 Dec 2026 14:55:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H+2qVyXV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 77CE61F00936;
-	Thu, 10 Dec 2026 14:55:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RAhodMG2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B1A21F00A06;
+	Thu, 10 Dec 2026 14:55:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914501;
-	bh=6v6cugZxnOSqjDxy1kAJtwlU3NX1hphOe/62XTZ3NY0=;
+	s=korg; t=1796914504;
+	bh=Ydtpr57pGDQij+N78dReSU1GzKYTSJ3zcuYUbBIacPE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=H+2qVyXVvSrlrUN0hAzdcLx7CsDQMkCTozc/GU3c3ixPyrGpr7jgUWf6ke9X2YI2d
-	 GAeYWe3fPtAldXSfCxpjMWlb8vhy7YLg8L6sgpeLwxO2y7lKQ92uCdWs8UMzjXF2aP
-	 P2bWkWBhFtT4E1JsfITqdrldD4grvSqwnrdRYJJA=
+	b=RAhodMG23XKihR9a5SUMEj6WuRvqs8kUm7Kj7f6uPrOZxx6wXGtbm7JIfoGe/7HyI
+	 cWvQh1rAwDzwM9wF9quUhBmEtQQSFpT1Ato8vhNTp9DxTRR1LfGt3nbXbRQs/67FAe
+	 7+VhX+MGEEEuzNeuaMrVtQPIqS+79JwwiBtrwIW4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Martin Hodo <martin.hodo@intel.com>,
-	Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>,
-	Jesus Narvaez <jesus.narvaez@intel.com>,
-	Matthew Brost <matthew.brost@intel.com>,
+	Brad Fitzpatrick <bradfitz@tailscale.com>,
+	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 290/592] drm/xe/guc: Reject a duplicate deregister-done G2H
-Date: Thu, 10 Dec 2026 14:36:01 +0100
-Message-ID: <20261210134039.800280517@linuxfoundation.org>
+Subject: [PATCH 6.12 291/592] um: time-travel: dont use uninitialized fds from START ACK
+Date: Thu, 10 Dec 2026 14:36:02 +0100
+Message-ID: <20261210134039.824573158@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -70,53 +68,83 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>
+From: Brad Fitzpatrick <bradfitz@tailscale.com>
 
-[ Upstream commit a8b342430e3529cb1773be45115a708213430517 ]
+[ Upstream commit 5223181839096ad60d55b98d98497e939247bd0c ]
 
-The registered bit is cleared by the first deregister-done, but the
-guc_id is only freed once the deferred destroy work has run, so there is
-a small window of time where a duplicate deregister can go through
-before the guc id is freed. Add an additional check to block a duplicate
-deregister.
+When the kernel connects to an external time-travel controller, it
+expects the ACK of its UM_TIMETRAVEL_START message to carry two file
+descriptors: the shared memory area and a log file. It reads them with
+os_rcv_fd_msg() into an uninitialized on-stack array, and then uses
+both array elements whenever the message itself was received in full.
 
-Discovered using AI-assisted static analysis confirmed by Intel Product
-Security.
+os_rcv_fd_msg() leaves the array untouched if the message came without
+an SCM_RIGHTS control message. That is what any controller that does
+not implement the shared memory extension sends, which the protocol
+allows: such controllers are why the kernel falls back to message
+based scheduling. In that case the kernel passes stack garbage to
+mmap() and then close()s both values.
 
-Reported-by: Martin Hodo <martin.hodo@intel.com>
-Fixes: dd08ebf6c352 ("drm/xe: Introduce a new DRM driver for Intel GPUs")
-Signed-off-by: Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>
-Reviewed-by: Jesus Narvaez <jesus.narvaez@intel.com>
-Link: https://patch.msgid.link/20260908231854.1218934-5-umesh.nerlige.ramappa@intel.com
-(cherry picked from commit aa3a67aa98495200ef8ad5e765907954c7673f77)
-Signed-off-by: Matthew Brost <matthew.brost@intel.com>
+With CONFIG_INIT_STACK_ALL_ZERO, the default where the compiler
+supports it, the garbage is 0, so the kernel closes its own stdin. The
+next file descriptor it opens, the epoll instance used for IRQs, then
+becomes fd 0:
+
+  $ ls -l /proc/$(pidof linux)/fd
+  0 -> anon_inode:[eventpoll]
+  1 -> /tmp/uml.log
+  2 -> /tmp/uml.log
+  3 -> /dev/shm/#200843
+  4 -> socket:[216518625]
+
+Without stack initialization the kernel may instead close, or map as
+the scheduling area, any file descriptor at all.
+
+Initialize the array to -1 and only use the descriptors that were
+actually received. With the fix, fd 0 stays what it was and the epoll
+instance gets the next free number.
+
+Fixes: bfb80d8bc92f ("um: add shared memory optimisation for time-travel=ext")
+Signed-off-by: Brad Fitzpatrick <bradfitz@tailscale.com>
+Link: https://patch.msgid.link/20261116-bradfitz-um-tt-start-ack-fds-v1-1-c98901dfba85@tailscale.com
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/xe/xe_guc_submit.c | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ arch/um/kernel/time.c | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/gpu/drm/xe/xe_guc_submit.c b/drivers/gpu/drm/xe/xe_guc_submit.c
-index ed95176b0e1e8..d93db036cf765 100644
---- a/drivers/gpu/drm/xe/xe_guc_submit.c
-+++ b/drivers/gpu/drm/xe/xe_guc_submit.c
-@@ -1992,8 +1992,15 @@ int xe_guc_deregister_done_handler(struct xe_guc *guc, u32 *msg, u32 len)
- 	if (unlikely(!q))
- 		return -EPROTO;
+diff --git a/arch/um/kernel/time.c b/arch/um/kernel/time.c
+index 29b27b90581fb..82ec268877844 100644
+--- a/arch/um/kernel/time.c
++++ b/arch/um/kernel/time.c
+@@ -129,15 +129,23 @@ static void time_travel_handle_message(struct um_timetravel_msg *msg,
+ 	}
  
--	if (!exec_queue_destroyed(q) || exec_queue_pending_disable(q) ||
--	    exec_queue_pending_enable(q) || exec_queue_enabled(q)) {
-+	/*
-+	 * The registered bit is cleared by the first deregister-done, but the
-+	 * guc_id is only freed once the deferred destroy work has run, so the
-+	 * lookup above still resolves in between. Checking it here makes a
-+	 * duplicate notification an error rather than a second destroy.
-+	 */
-+	if (!exec_queue_registered(q) || !exec_queue_destroyed(q) ||
-+	    exec_queue_pending_disable(q) || exec_queue_pending_enable(q) ||
-+	    exec_queue_enabled(q)) {
- 		xe_gt_err(guc_to_gt(guc),
- 			  "DEREGISTER_DONE: Unexpected engine state 0x%04x, guc_id=%d",
- 			  atomic_read(&q->guc->state), q->guc->id);
+ 	if (unlikely(mode == TTMH_READ_START_ACK)) {
+-		int fd[UM_TIMETRAVEL_SHARED_MAX_FDS];
++		int fd[UM_TIMETRAVEL_SHARED_MAX_FDS] = {
++			[0 ... UM_TIMETRAVEL_SHARED_MAX_FDS - 1] = -1,
++		};
+ 
+ 		ret = os_rcv_fd_msg(time_travel_ext_fd, fd,
+ 				    ARRAY_SIZE(fd), msg, sizeof(*msg));
+ 		if (ret == sizeof(*msg)) {
+-			time_travel_setup_shm(fd[UM_TIMETRAVEL_SHARED_MEMFD],
+-					      msg->time & UM_TIMETRAVEL_START_ACK_ID);
++			/*
++			 * A controller without shared memory support
++			 * sends no file descriptors with its ACK.
++			 */
++			if (fd[UM_TIMETRAVEL_SHARED_MEMFD] >= 0)
++				time_travel_setup_shm(fd[UM_TIMETRAVEL_SHARED_MEMFD],
++						      msg->time & UM_TIMETRAVEL_START_ACK_ID);
+ 			/* we don't use the logging for now */
+-			os_close_file(fd[UM_TIMETRAVEL_SHARED_LOGFD]);
++			if (fd[UM_TIMETRAVEL_SHARED_LOGFD] >= 0)
++				os_close_file(fd[UM_TIMETRAVEL_SHARED_LOGFD]);
+ 		}
+ 	} else {
+ 		ret = os_read_file(time_travel_ext_fd, msg, sizeof(*msg));
 -- 
 2.53.0
 
