@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912468;
-	b=0vJ6WF8GtEYOknpiOxq0VLmX5DAyGQx1UvoTsgH3wMhjnlELepVHleU7zzKuaA1eCntC
-	 QQHE/j2F1oqym4ZxtWV2LRHKzBOnO3Jp6CPbOt6BvqGTC2fn/Ur7iKYkvLWuUESyTPBaK
-	 mvWB067PW23jQ0Rf5hg5SGlX7eu/jjOUeuoBu+9gqOnPvEiIAZE2sFzopndwjgsudPI4x
-	 hPkpyYQOModyRLzGzXjbk7g2HTHryR3dXYHWgCLzgNBVSy7tV3JdGC5D/iPKje3QpyzfE
-	 vmLhvLwJdGURjt3KbcxhEazYNnIFgKIIco2yM8YgBzfJ3VrARsCB4xIP6yyzOXrTv3w==
+	t=1796912471;
+	b=Fv+stCS9AHBdAFX2vsoB0dCEM/l0VdbzSXMCYmnOKqDndRl7VSUeDQ8Iu7ZjjX9qTopD
+	 3lW/Mu2W0A1rXs3swxXQj0tAOrsiB3bxroWz0PLiD5qR42B253efyx+LNpsdYQqXrKZhU
+	 huj1c+5SxLdasMwXAxZjtqNHifr2i4cO2HY6r6jT0Eo1PxGqgDe8nwVq04HrkBrWsnMHn
+	 T3qowzlSa4A9xWvMqjexcN7CuPSDUKV/Vq3T9gSAY18qjDKXAj8kYOs/9zg6i5CISCcDR
+	 gIJbqZceWkf65lWRJ+EgtK8PaUbTh1bDBSWsbdjvqF8QMJ7/kV1THMo4illOUFpWbDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912468;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912471;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=3TvZFFjc6Ym7JeGDzOKZgeu4BwpaYVcLMr5AizzQJ14=;
-	b=WNpax3ft9XgrjyEpyWAnNP+HpQsmJLJd2uToVf2F1CM4555f+X4QdNQPRbM6Fl7wae3W
-	 UoTeX95yucbM1cFBh7UAGU0HOhPrkrMqb/Vi/wE9aXvsgs2Y1h6WntpBi/zlZbIRbbnBS
-	 tfcq1bVuxhhoZIwT+0N88Eao8Iufx2N/jdXSQwH/crcIT33JfIFbFpmBhF+2ynCfHliwX
-	 butU9dH2hxR2rEz45g6Lj9iJOa5btfT1GgA7Fd2UarvpvKRFHlvlNJ5zpM5CIwwXnr5eb
-	 7s7260cuSPUvIeM0Jtj4GsNmgsyDm2Wdb+aGQ7EH9ox4XHqnb511rdQhjEv+v0U4J6A==
+	bh=nCGwmQJ34uvAfysTFu1g7mpGuEpGo5gx6lcYKsZseaQ=;
+	b=KQXsbfdL+MAYJEXS0Y3H9pkMtnnKtA+ATxFVzrc8GnmEwARfPYG9KqcLfJPpW+r2APdx
+	 CaqbxTsMenJ3w0iWwRCc1PSklRB4RYRp5MC0sVLFpioCWTjCGA7C0AZfxY4ff9xoZ3Fti
+	 deaaZoQ5qbdIppx3kOOXVgrQ2PwUAQ6dh2tDmYQfgW1rq+tAk0U0z0kUqEjJH2O+ggL6L
+	 +ouWGRyaUB7TXWy1YxuKwQGclB6id8ab+S+ucwjJHsK29Y8DYht3q7JiTTGTS0pVYnDLz
+	 wHkiXPDV9wh+u0rVdaA+BXykj2qFm00IW+xU8XdgM9H2XgD2V03P64K774yie9fZmaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=C7cY7ZDe;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EnL6jnmR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92C3B606A31A;
-	Thu, 10 Dec 2026 14:21:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59D2E606A339;
+	Thu, 10 Dec 2026 14:21:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=C7cY7ZDe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E90CF1F00A04;
-	Thu, 10 Dec 2026 14:21:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EnL6jnmR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADB1E1F00A11;
+	Thu, 10 Dec 2026 14:21:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912468;
-	bh=3TvZFFjc6Ym7JeGDzOKZgeu4BwpaYVcLMr5AizzQJ14=;
+	s=korg; t=1796912471;
+	bh=nCGwmQJ34uvAfysTFu1g7mpGuEpGo5gx6lcYKsZseaQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=C7cY7ZDeY6/H9QUHVMqDKdfAIIENKwoRmdHkQgxwJaaRZrKs8syKMHj3nlmqQZ5Zg
-	 5cqBoDdiSfVQbK3eG8jib0bsfySIjpwBoys6u6t6ty5X8S/8l5kSBS9sqWhMVB/P8E
-	 ftg0fiC6A3Q1T6NJp/KWvAS7CM4X18j7f2Nb2O78=
+	b=EnL6jnmRf5ofV+4vyHAUCBvZRCwOa6r6Rh+sA63672kYYO8U2nVpd+uV2TQ76tWif
+	 i4HM/NWuMfv4VGIdTdPbfM7DR8yDUfhFBwXjP+t0rdap3Vv4R4xMaEfn30aqDoIeBq
+	 Ct5cDnFDixAXq7v/4VNCm+BhvufctuHSaF7oJnIA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Daejun Park <daejun7.park@samsung.com>,
-	Gao Xiang <xiang@kernel.org>,
+	Chris Mason <mason@kernel.org>,
+	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 326/588] erofs: apply the stacked fs check to extra file-backed devices
-Date: Thu, 10 Dec 2026 14:36:38 +0100
-Message-ID: <20261210134040.391643383@linuxfoundation.org>
+Subject: [PATCH 6.18 309/588] bpf: Reject raw tracepoint links on coming modules
+Date: Thu, 10 Dec 2026 14:36:21 +0100
+Message-ID: <20261210134039.970060589@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -68,69 +68,61 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Daejun Park <daejun7.park@samsung.com>
+From: Chris Mason <mason@kernel.org>
 
-[ Upstream commit e9aeaa63fd94b0d2bb9b303be5774b33ca9c01cf ]
+[ Upstream commit fd535e97a1f3718bb744a6da9ba83ec80c6beb54 ]
 
-erofs_fc_fill_super() rejects a file-backed mount whose image is on a
-file-backed EROFS or on a filesystem with s_stack_depth set. This
-bounds the nesting of reads. Extra devices given by device= are not
-checked. File-backed mounts can still nest through them without limit.
+bpf_raw_tp_link_release() hits a use-after-free on link->btp if the
+tracepoint's module fails to load after the link was created.
 
-Apply the same check to extra devices.
+link->btp points into the module's data, and the link holds a module
+reference to keep it valid. But a failed load frees the module without
+checking refcnt, and try_module_get() in bpf_get_raw_tracepoint_module()
+succeeds for a module in MODULE_STATE_COMING:
 
-Fixes: fb176750266a ("erofs: add file-backed mount support")
-Signed-off-by: Daejun Park <daejun7.park@samsung.com>
-Reviewed-by: Gao Xiang <xiang@kernel.org>
-Signed-off-by: Gao Xiang (Docker) <xiang@kernel.org>
-[ sashal: Kept the existing fileio-mode guard around the stacked-fs check and placed the new helper after the z_erofs_parse_cfgs() stub, due to context differences. ]
+    module load                       raw tracepoint link
+    ===========                       ===================
+    prepare_coming_module()
+      bpf_event_notify()
+        list_add()
+                                      bpf_raw_tp_link_attach()
+                                        bpf_get_raw_tracepoint()
+                                          try_module_get()
+                                        link->btp = btp
+    do_init_module()
+      mod->init() fails
+      free_module()
+                                      bpf_raw_tp_link_release()
+                                        bpf_probe_unregister()
+                                          btp->tp
+                                            /* use after free */
+
+The fix used here is to pin a module only once it is live, as
+btf_try_get_module() does.
+
+Fixes: a38d1107f937 ("bpf: support raw tracepoints in modules")
+Signed-off-by: Chris Mason <mason@kernel.org>
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://patch.msgid.link/20261203202617.31741-2-mason@kernel.org
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/erofs/super.c | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
+ kernel/trace/bpf_trace.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/fs/erofs/super.c b/fs/erofs/super.c
-index e6725e9847bed..b48aadd8ccb54 100644
---- a/fs/erofs/super.c
-+++ b/fs/erofs/super.c
-@@ -133,6 +133,14 @@ static int z_erofs_parse_cfgs(struct super_block *sb,
- }
- #endif
- 
-+/* see the comment in erofs_fc_fill_super() */
-+static bool erofs_is_stacked_file(struct file *file)
-+{
-+	struct super_block *sb = file_inode(file)->i_sb;
-+
-+	return (sb->s_op == &erofs_sops && !sb->s_bdev) || sb->s_stack_depth;
-+}
-+
- static int erofs_init_device(struct erofs_buf *buf, struct super_block *sb,
- 			     struct erofs_device_info *dif, erofs_off_t *pos)
- {
-@@ -178,6 +186,11 @@ static int erofs_init_device(struct erofs_buf *buf, struct super_block *sb,
- 		} else if (!S_ISREG(file_inode(file)->i_mode)) {
- 			fput(file);
- 			return -EINVAL;
-+		} else if (erofs_is_stacked_file(file)) {
-+			erofs_err(sb, "%s: file-backed devices cannot be on stacked fses",
-+				  dif->path);
-+			fput(file);
-+			return -EINVAL;
- 		}
- 		if (!dif->dax_dev && test_opt(&sbi->opt, DAX_ALWAYS)) {
- 			erofs_info(sb, "DAX unsupported by %s. Turning off DAX.",
-@@ -660,10 +673,7 @@ static int erofs_fc_fill_super(struct super_block *sb, struct fs_context *fc)
- 		 * may also require adjusting FILESYSTEM_MAX_STACK_DEPTH.
- 		 */
- 		if (erofs_is_fileio_mode(sbi)) {
--			inode = file_inode(sbi->dif0.file);
--			if ((inode->i_sb->s_op == &erofs_sops &&
--			     !inode->i_sb->s_bdev) ||
--			    inode->i_sb->s_stack_depth) {
-+			if (erofs_is_stacked_file(sbi->dif0.file)) {
- 				erofs_err(sb, "file-backed mounts cannot be applied to stacked fses");
- 				return -ENOTBLK;
+diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
+index cc4686070003e..ac0b5bf221442 100644
+--- a/kernel/trace/bpf_trace.c
++++ b/kernel/trace/bpf_trace.c
+@@ -63,7 +63,9 @@ static struct bpf_raw_event_map *bpf_get_raw_tracepoint_module(const char *name)
+ 		for (i = 0; i < btm->module->num_bpf_raw_events; ++i) {
+ 			btp = &btm->module->bpf_raw_events[i];
+ 			if (!strcmp(btp->tp->name, name)) {
+-				if (try_module_get(btm->module))
++				/* A failed load frees the module despite references */
++				if (btm->module->state == MODULE_STATE_LIVE &&
++				    try_module_get(btm->module))
+ 					ret = btp;
+ 				goto out;
  			}
 -- 
 2.53.0
