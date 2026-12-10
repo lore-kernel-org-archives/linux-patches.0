@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917207;
-	b=yPoxtM4nCqCKCGVpIoMPdcv5pegAdvI9vq3kTOBMG/kwurksjMeCrYRyRTwd3wRkopzq
-	 Dvrsb+3sie7tPHARgSe3LpbLKLclaktiqQ0qfXCbK6YOy2IBQKY6QY3f6AFY8KMoD4vLn
-	 1yQAG9SPQWg2K0FwKcAeg/jIW2AvN7ylsZT/VY6iVn/FByCydbkplKgks51JPAKD3ddQR
-	 RxYBAUdLXCuEFwrZGW9zDtJ5Ba0RghLTnWjliYGNvLnwRx0RrJ9MkVbWvSSRcqrXblP7O
-	 232zWjoxbJ5nwY64DzXCVcJgItrH70U3Fp4CzorwlJsHVn41GdA+5f4oRdvekyAjMwQ==
+	t=1796917209;
+	b=O6ROxIJM6fxStj3D8y4eZ3kyrAFWqocSAjMEiDsUYYQ452M1UmTfEj1w2oeymEaoKLdY
+	 ZV2Ttc1TCnu/gHWarApQi1WQFvbmAqSVl0fPxpamSgm1ARzPjHCr1TTvsFhR01YWlghAu
+	 EUk5sDxb2i1plWgHAfC5RA5iiTWNV6UTA9q2T3W6piGDFhgsTgP+lXgpU2jPvUVexbbw+
+	 sO9GwGzImFWcqMITEfQMx9/uPV1Mmp7N4mAbyH2Sj1/PUP07cAE4KuXhc3w4gQE2AqSE2
+	 z/MtzCbH6Zgz9+SJw/i6bp5TWsXaz0oC+1hD5da6FLB2Rxv5FDe7Mdtx1aRBkN89EOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917207;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917209;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=VjTp3/ijr3fhze5IQ09TJ20+YxXqoRYOSOUbP+jfozw=;
-	b=wyTk4+pA4zxSR+vEPaGDu8CqF7bxmXINF1ZDPHUmbYM3n8Z4HtyAmyoyx0DZXU/QrRIB
-	 AhQKAB2TFnqSYq8ci2M6FEEEdUkEqlTL/TJzqCaRrngnZCdLeLVAR5ytz7Zki/k2wLba8
-	 GOVp0yOltYNWg5Rs0eznI2Bow/vBcgjFdHj2fMKIemMh8bdcxOrEXHZ5l7CLqejCZh8C9
-	 b2JnL7rV7v9HrqnFC2rDwdmqG3sD74Bsn+IyNuAL0yAwqytGEt/uM4porvRexhm0ukSsG
-	 YSOYsR9+TMAeOOfVB4RSm6V136QXoaQzm8Gip6kJskY9EtZNGZAXq2LIq83rCunr4vw==
+	bh=OcFA7ACpBZC5/mFZx6dnnKBDpgY6NjiakTtbIFGjBvc=;
+	b=oeMswQnIlCdKf+5+fQcX/H9czdK0EwOkP8XkMyBMCo11kYgFrdejoAh/WkuOMhmNrW5O
+	 yr5H9covuHqIfjEZqOcx89ZIXoxx0YWwZ70BQ5jUdY15wKesxD4BbbqK5S7hPLu2uc92i
+	 j/aiq64uPI+pKSEbWU0RpDcZl2VZA+U4yOl1CFAMS3lszbShQER6Eq2PK15vGO5vRdd/D
+	 4Y1zfcPqGTrOn8RMegXr6iTFOAHRUzQ7hqSuDZL0L2jKzzZae3SqgTkhXcRl7jaRLG9S2
+	 F2UwOB4IqF44+f5t6A2/0e/wJupgSKHi2Nk8Qwq/LRfbBuNtO9I8pwbYkD3O1GHlIlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="qj7Ml/cf";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VPIHoqxD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E14C9606A329;
-	Thu, 10 Dec 2026 15:40:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB9AB606A329;
+	Thu, 10 Dec 2026 15:40:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qj7Ml/cf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DF981F0092B;
-	Thu, 10 Dec 2026 15:40:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VPIHoqxD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AFFD1F0092B;
+	Thu, 10 Dec 2026 15:40:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917206;
-	bh=VjTp3/ijr3fhze5IQ09TJ20+YxXqoRYOSOUbP+jfozw=;
+	s=korg; t=1796917209;
+	bh=OcFA7ACpBZC5/mFZx6dnnKBDpgY6NjiakTtbIFGjBvc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=qj7Ml/cf0VKk8+g71hIrbvb4BrJw5XMvjiVwXeUp9l8Jii4RdpJFz9tbZ+NSGG34N
-	 JJMP4tQcW9frmijt9xWae9/43fxkriEwqAcoGOwcq0+manuvAzKzzXaviKzw18ko57
-	 bAi0iYhHy5BemYWyvlV1bSGfHHzpn5jytPQJPyoc=
+	b=VPIHoqxDLXK+toq+0tvj+XphRGlSJEe5P2n/HRPaos+anTAhjljoSx5sPSZ0qAOLy
+	 7pQUsH9awfSebPWRRZXnzHtEEmqRKOQ7GmEsVYeTrQptfnv3AeeGeMEIxkwODaK6TN
+	 Nw6nl4JdYjkpY++Ho22yHL/R12NW+g9JnF1y612E=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable <stable@kernel.org>,
-	Cheng Yongkang <teel4res@gmail.com>,
-	Shuah Khan <skhan@linuxfoundation.org>
-Subject: [PATCH 6.1 109/443] usbip: clear actual_length after a failed receive
-Date: Thu, 10 Dec 2026 14:35:12 +0100
-Message-ID: <20261210134022.926565085@linuxfoundation.org>
+	Kaixuan Li <kaixuan.li@ntu.edu.sg>,
+	Suyuan Wang <stevewong@hust.edu.cn>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Willem de Bruijn <willemb@google.com>
+Subject: [PATCH 6.1 100/443] net: reuseport: honour SO_LOCK_FILTER in SO_DETACH_REUSEPORT_BPF
+Date: Thu, 10 Dec 2026 14:35:03 +0100
+Message-ID: <20261210134022.642733701@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -68,46 +69,47 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Cheng Yongkang <teel4res@gmail.com>
+From: Suyuan Wang <stevewong@hust.edu.cn>
 
-commit f55a3f02ab4162121d275125a96d74e6e96d721c upstream.
+commit 2b63c96c723cad8a69dc01a40789166199c98275 upstream.
 
-vhci_recv_ret_submit() receives the transfer buffer for an IN URB.  When
-usbip_recv_xbuff() fails, it sets urb->status to -EPROTO and gives the URB
-back, but leaves urb->actual_length at the value supplied by the usbip
-peer.  A malicious peer can set actual_length larger than
-transfer_buffer_length; usbfs then copies that many bytes from the
-kmalloc(transfer_buffer_length) buffer to userspace:
+SO_LOCK_FILTER lets a process lock the filters on a socket before
+handing it to a less privileged one. Once it is set, the existing attach
+and detach paths reject changes to the socket's BPF filters with -EPERM,
+but SO_DETACH_REUSEPORT_BPF does not check SOCK_FILTER_LOCKED. So an
+unprivileged process that receives a locked socket can still remove the
+reuseport program, which then changes how packets and connections are
+spread over the whole reuseport group.
 
-  BUG: KASAN: slab-out-of-bounds in _copy_to_user+0x79/0xb0
-  Read of size 88 at addr ...
-  copy_urb_data_to_user+0x36f/0x480
+Return -EPERM from reuseport_detach_prog() when the filter is locked,
+like sk_detach_filter() does.
 
-Clear actual_length on the failure path so the failed URB never carries a
-peer-controlled length.  The URB is completed with -EPROTO and userspace
-observes a zero-length, failed transfer.
+Found with a static analysis tool and checked by hand.
 
-Fixes: aabb5b833872 ("usbip: Fix error path of vhci_recv_ret_submit()")
-Cc: stable <stable@kernel.org>
-Assisted-by: LLM
-Signed-off-by: Cheng Yongkang <teel4res@gmail.com>
-Reviewed-by: Shuah Khan <skhan@linuxfoundation.org>
-Link: https://patch.msgid.link/179328314074.648427.388274461758949120@gmail.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Fixes: 99f3a064bc2e ("bpf: net: Add SO_DETACH_REUSEPORT_BPF")
+Cc: stable@vger.kernel.org
+Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
+Link: https://patch.msgid.link/20261122-reuseport-lock-filter-v1-1-a3e5324c8d55@gmail.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/usbip/vhci_rx.c |    1 +
- 1 file changed, 1 insertion(+)
+ net/core/sock_reuseport.c |    3 +++
+ 1 file changed, 3 insertions(+)
 
---- a/drivers/usb/usbip/vhci_rx.c
-+++ b/drivers/usb/usbip/vhci_rx.c
-@@ -79,6 +79,7 @@ static void vhci_recv_ret_submit(struct
- 	/* recv transfer buffer */
- 	if (usbip_recv_xbuff(ud, urb) < 0) {
- 		urb->status = -EPROTO;
-+		urb->actual_length = 0;
- 		goto error;
- 	}
+--- a/net/core/sock_reuseport.c
++++ b/net/core/sock_reuseport.c
+@@ -731,6 +731,9 @@ int reuseport_detach_prog(struct sock *s
+ 	struct sock_reuseport *reuse;
+ 	struct bpf_prog *old_prog;
  
++	if (sock_flag(sk, SOCK_FILTER_LOCKED))
++		return -EPERM;
++
+ 	old_prog = NULL;
+ 	spin_lock_bh(&reuseport_lock);
+ 	reuse = rcu_dereference_protected(sk->sk_reuseport_cb,
 
 
