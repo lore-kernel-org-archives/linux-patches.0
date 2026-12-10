@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916402;
-	b=FceIMx+KUH5ejL+nklBpIemklihxTjjA+0672sXXndzolGq1jDaogCxDGfjFiSAhWQF/
-	 U3QArbg9e1fmFnWcyskSn7f7vTBXjmIOkU0lhtfeV51QSLJ18rdVWd52rqvIfglyB0n9t
-	 2xDlKNA5YUkb5eER12wYyb8kF1pgT+6KpVpmWD85n9N78bHW8rmWMGApeE4tZ61Ht50Z7
-	 JY1hSbuUED31AuqY2yfXjoQRPkL6bFIxmv4mbQ4GSc1PBwLiQ8oOgjy2P70/Yz+0VIFMl
-	 BrpNKXXX9DZd2Xrnb+ocFCdJpBWAHLl1OGldaxJ9887f6WsllbCUy3cf+q4J+xxzAgA==
+	t=1796916405;
+	b=BGE3FEEJb0MSirZHHrW9WLHxEMqVqfCPcJbUbq9g58sC1CZmPbeH3oR6rhVkGDuKdl8Q
+	 eqUVQKDiI09bMZe0GkiiNvOOtaFnrtqr/Bh4YJiBTs9TNgWi/lixvyqtdZiLgeCwVxd7A
+	 35zboM8FZt+dUis5wgRWzKRtzzBi0R260YKwFh0swk+J49WBadB2dUCJQqmNqe55wbxe1
+	 WZ82gttVLzga+doJFccQ2UUhLU4dMxBc2iSFdilGTOZmwIHYpcAKB0npGDm+h3ySMNQ0T
+	 VGWy53ZLQ2IamMYNUdTOqpfuAoFJFWcazarEu9JoVP4ldBQoGi4sJEB3ebfgSSybrww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916402;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916405;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=BMZc9zVQH6sjHV/THjknsK9eBeJdgpRFqs/9zFtEd/0=;
-	b=uPo/m+2JVH8OzHT7KWtL0zBUZZVSYufpa04P80jtlnGb688jDjU723kp28Z4jLFxV+27
-	 HLmcqWlnzA3zTOEzo95JUtKe++85pKwAwrzdqo0PrwEqPbMOZwgWe6Q+1VmBonwoulYjM
-	 KfI4/SPahumGTSZOrMJKr3idV/IKqjNWWY/R3Xv41Ex4+FsOeF9QStilaBcVkQHMq236c
-	 CtbL9GhqMhanuO9NkMnm2UIPXpoWgNzIJ7PrHa0tLK9SSYhkZknczFlcxwoBoSiSbH4+A
-	 RkP8z9mT1wtiJ5gaeDb5hHfZ9jUSN+6V+5sGIjM92isem4pCUolvC50xIdO42NEtC4Q==
+	bh=jqEatldSIUz25MorKwaDeHoiqDFUdGkLJutBXCNEXg0=;
+	b=uzDuT4y4nu6oEhKvv5H+v1RgCdfaOlq2yJWZKDdNJwNF2/xAwdoovnIdop//3azGL0wM
+	 E89iuZACNnEBLTc4AGugRHQ+3iEwlaJ+zSiYkyOC6W1pwKIVC/gseq6sL8qMX8Pc/1PhP
+	 IMbMlscA9BoqcSsW3wZQbO048oFk6Do5E8VO3SB6+8CdN2To8FSB1BlJwRB2sf+nEnRMj
+	 wbX8Wkvm3k+VbII3/+YB5AdG3Aq8o/9v/7qzbND9jcuWNOL0jRxC314hfQ8sM6sP5CaJU
+	 4TQ0xq9quiAJILP2igMFNSw62QKxZd3DnRzWhdpqth/7+OAI1VLogII0vismtqwvYSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nOOCuR7i;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="q/SbTWdm";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB88F606A327;
-	Thu, 10 Dec 2026 15:26:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA1B5606A31A;
+	Thu, 10 Dec 2026 15:26:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nOOCuR7i
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 05A7E1F00936;
-	Thu, 10 Dec 2026 15:26:41 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=q/SbTWdm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0DB3F1F00936;
+	Thu, 10 Dec 2026 15:26:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916402;
-	bh=BMZc9zVQH6sjHV/THjknsK9eBeJdgpRFqs/9zFtEd/0=;
+	s=korg; t=1796916405;
+	bh=jqEatldSIUz25MorKwaDeHoiqDFUdGkLJutBXCNEXg0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nOOCuR7iWxcFW6spHIfY6cJC0HexHUbnhZf+ruHGFQ50sBPOzx6pgG72kRNdeVxng
-	 0uuQ+Kcd+fOlBO3LbVUpesvEbP2gILubVW68C07Kru4a/npNCQgpwjFDCw42uU0eLd
-	 nbJGVcovITgT+mgA5AsbQTYWLzWT+M35GOra32XY=
+	b=q/SbTWdm66BBpcyLGbURlmcTqV4Z+MJ0UB8mCQ1ngxkaLG97X1mN04hK1E54M41Af
+	 ecjdPbzW6OBJVAgbKHvaQG3uQ7SpYPQtQViePrJuIdlSHDE1d60NYbnk8OkAHtGuiI
+	 kbS6XDkfgfjmuhvqQKSrK88f19/9pnQvy+IoDQt0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Jasmeet (Jazz) Bhatia" <jasmeet.bhatia.us@gmail.com>,
-	Ard Biesheuvel <ardb@kernel.org>,
+	Saurabh Sengar <ssengar@linux.microsoft.com>,
+	Tejun Heo <tj@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 364/502] efi/tpm: Allocate the event log from EFI loader data again
-Date: Thu, 10 Dec 2026 14:38:32 +0100
-Message-ID: <20261210134032.814838885@linuxfoundation.org>
+Subject: [PATCH 6.6 365/502] workqueue: Skip redundant unbound updates during CPU bringup
+Date: Thu, 10 Dec 2026 14:38:33 +0100
+Message-ID: <20261210134032.839760508@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -68,90 +68,90 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ard Biesheuvel <ardb@kernel.org>
+From: Saurabh Sengar <ssengar@linux.microsoft.com>
 
-[ Upstream commit cc919b0db7d322c65067801869bc6354669726dc ]
+[ Upstream commit edf1066ba69c89c42c3007e4230c7b9cb13405a8 ]
 
-The EFI stub currently allocates the TPM event log as
-EFI_ACPI_RECLAIM_MEMORY. On x86, this becomes an ACPI data entry
-in the E820 map.
+Before workqueue_init_topology(), all CPUs share the SYSTEM pod,
+which contains every possible CPU. The effective cpumask and the
+per-pod cpumask of an unbound workqueue are therefore identical,
+regardless of which CPUs are online.
 
-On a Framework Laptop 16 (AMD Ryzen AI 300 Series), the EFI allocator
-can place this allocation at different physical addresses across boots.
-Since x86 hibernation validates architecture-specific data from
-the firmware E820 map, this causes an otherwise valid hibernation image
-to be rejected on resume with the following error:
+During this stage, workqueue_online_cpu() walks every possible CPU for
+every unbound workqueue each time a secondary CPU comes online. The
+pwq mappings cannot change yet, so this repeats redundant work that
+scales quadratically with CPU count.
 
-  Hibernate inconsistent memory map detected!
-  PM: hibernation: Image mismatch: architecture specific data
+On a 640-vCPU Hyper-V VM, each of the 639 secondary CPU-online
+callbacks walks all 640 possible CPUs for each of the 8 unbound
+workqueues, giving 3,271,680 unbound_wq_update_pwq() calls that took
+about 975 ms in total.
 
-Allocating the event log as EFI_LOADER_DATA avoids changing the E820
-map, but doing that alone would regress the kexec corruption issue fixed
-by commit 77d48d39e991 ("efistub/tpm: Use ACPI reclaim memory for event
-log to avoid corruption"): the E820 map that kexec passes on to the next
-kernel describes EFI loader data as ordinary RAM, and so the event log
-may get clobbered before the next kernel gets around to reserving it.
+Skip these updates until workqueue_init_topology(). The pwq mappings
+already match the effective cpumask, and wq_update_node_max_active()
+does nothing before topology initialization. workqueue_init_topology()
+will apply the topology-specific mappings and node limits once ready.
 
-So use the x86 implementation of efi_config_table_is_usable() to
-disregard the TPM event log table after kexec, just like the INITRD
-table, and go back to allocating it as EFI_LOADER_DATA. This is simpler
-than preserving the event log across kexec, e.g., by installing the
-memreserve table on x86 and using efi_mem_reserve_persistent(), and the
-utility of the event log after kexec is questionable to begin with.
+Keep worker rebinding and restoration of unbound worker affinity before
+the guard. CPU hotplug after topology initialization is unchanged.
 
-This also protects kexec'd kernels from a clobbered event log if the
-previous kernel predates the change above, and allocated the table from
-EFI loader data as well. The kexec issue was specific to x86, so other
-architectures can use EFI loader data as before.
+On the same VM running a v7.3 kernel, smp_init() took 1054 ms with this
+change, compared to 2008 ms without it, a 47.5% reduction.
 
-Tested-by: Jasmeet (Jazz) Bhatia <jasmeet.bhatia.us@gmail.com>
-Fixes: 77d48d39e991 ("efistub/tpm: Use ACPI reclaim memory for event log to avoid corruption")
-Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
+                                 Before    After    Reduction
+  smp_init()                     2008 ms   1054 ms      47.5%
+
+Fixes: 84193c07105c ("workqueue: Generalize unbound CPU pods")
+Signed-off-by: Saurabh Sengar <ssengar@linux.microsoft.com>
+Signed-off-by: Tejun Heo <tj@kernel.org>
+[ sashal: Added the missing wq_topo_initialized flag and set it under wq_pool_mutex after all pod types are initialized. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/x86/platform/efi/efi.c        | 8 ++++++++
- drivers/firmware/efi/libstub/tpm.c | 2 +-
- 2 files changed, 9 insertions(+), 1 deletion(-)
+ kernel/workqueue.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/arch/x86/platform/efi/efi.c b/arch/x86/platform/efi/efi.c
-index 4366f8e5ea832..4fc2465836ae5 100644
---- a/arch/x86/platform/efi/efi.c
-+++ b/arch/x86/platform/efi/efi.c
-@@ -451,6 +451,13 @@ static int __init efi_systab_init(unsigned long phys)
-  *   data, which is released to the page allocator once the kernel is up and
-  *   running, and so the table is stale by the time kexec boots the next kernel.
-  *
-+ * - The TPM event log table is installed by the EFI stub too. It is allocated
-+ *   from EFI loader data rather than ACPI reclaim memory, as the latter would
-+ *   create an E820 entry that may move around between boots, which breaks
-+ *   resume from hibernation. It is reserved by the kernel, but the E820 map
-+ *   that kexec passes on describes it as ordinary RAM, and so it may get
-+ *   clobbered before the next kernel gets around to reserving it.
-+ *
-  * - The Memory Attributes table may reside in EFI boot services data, which is
-  *   released to the page allocator as well. Even if it is still intact, the
-  *   sanity check in efi_memattr_init() may fail spuriously, given that only
-@@ -464,6 +471,7 @@ bool __init x86_efi_config_table_is_usable(const efi_guid_t *guid,
- 		return true;
+diff --git a/kernel/workqueue.c b/kernel/workqueue.c
+index 66baaf1babe47..e467eb2488e76 100644
+--- a/kernel/workqueue.c
++++ b/kernel/workqueue.c
+@@ -368,6 +368,7 @@ static bool wq_power_efficient = IS_ENABLED(CONFIG_WQ_POWER_EFFICIENT_DEFAULT);
+ module_param_named(power_efficient, wq_power_efficient, bool, 0444);
  
- 	return efi_guidcmp(*guid, LINUX_EFI_INITRD_MEDIA_GUID) &&
-+	       efi_guidcmp(*guid, LINUX_EFI_TPM_EVENT_LOG_GUID) &&
- 	       efi_guidcmp(*guid, EFI_MEMORY_ATTRIBUTES_TABLE_GUID);
- }
+ static bool wq_online;			/* can kworkers be created yet? */
++static bool wq_topo_initialized __read_mostly;
  
-diff --git a/drivers/firmware/efi/libstub/tpm.c b/drivers/firmware/efi/libstub/tpm.c
-index 95da291c3083e..7acbac16eae0b 100644
---- a/drivers/firmware/efi/libstub/tpm.c
-+++ b/drivers/firmware/efi/libstub/tpm.c
-@@ -115,7 +115,7 @@ void efi_retrieve_tpm2_eventlog(void)
+ /* buf for wq_update_unbound_pod_attrs(), protected by CPU hotplug exclusion */
+ static struct workqueue_attrs *wq_update_pod_attrs_buf;
+@@ -5645,6 +5646,13 @@ int workqueue_online_cpu(unsigned int cpu)
+ 		mutex_unlock(&wq_pool_attach_mutex);
  	}
  
- 	/* Allocate space for the logs and copy them. */
--	status = efi_bs_call(allocate_pool, EFI_ACPI_RECLAIM_MEMORY,
-+	status = efi_bs_call(allocate_pool, EFI_LOADER_DATA,
- 			     sizeof(*log_tbl) + log_size, (void **)&log_tbl);
++	/*
++	 * Before topology initialization, the SYSTEM pod covers all possible
++	 * CPUs, so CPU onlining does not require updating pwq mappings.
++	 */
++	if (!wq_topo_initialized)
++		goto out_unlock;
++
+ 	/* update pod affinity of unbound workqueues */
+ 	list_for_each_entry(wq, &workqueues, list) {
+ 		struct workqueue_attrs *attrs = wq->unbound_attrs;
+@@ -5658,6 +5666,7 @@ int workqueue_online_cpu(unsigned int cpu)
+ 		}
+ 	}
  
- 	if (status != EFI_SUCCESS) {
++out_unlock:
+ 	mutex_unlock(&wq_pool_mutex);
+ 	return 0;
+ }
+@@ -6893,6 +6902,7 @@ void __init workqueue_init_topology(void)
+ 	init_pod_type(&wq_pod_types[WQ_AFFN_NUMA], cpus_share_numa);
+ 
+ 	mutex_lock(&wq_pool_mutex);
++	wq_topo_initialized = true;
+ 
+ 	/*
+ 	 * Workqueues allocated earlier would have all CPUs sharing the default
 -- 
 2.53.0
 
