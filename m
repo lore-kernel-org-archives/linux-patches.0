@@ -1,51 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913428;
-	b=W9y65fwYPXDexjqVVMPCb6IhlkUCqoMhS4gn6q4JoAzQcBOlRluYskKkzQT3PVmIxIne
-	 lCRU0kS0VKn5q9uz7+zMicVfJnv7lv7TFZIMBc/o3c0e+PT8mR/IRw36+JUa8Pt/pDNuk
-	 awYzV46xKLaNx4FPV527COaC9Hd0Z2mNt+BjINyraMJYDiV9OX/jwDxQLDkMYaSdcLbHo
-	 Lh1bse3xAvP5Wlle6Vt77NgKEvBbpl9+4kpxP9ip9zoBN9u1ZhY0iQdoz9boemVTWLRVD
-	 PAwsIs9gZSk4jAwgDhgh5ue9iPigwI9bOkfoucMeU1Pyrdu63jl2zMjhQSTJ9Zet0IA==
+	t=1796913431;
+	b=lFpZi0vV4LXIDz3Mdfi8aRRt9ZiJj4GKkqNAvKEMTwugK9HeO+kP6c8+pBfPQMdVj17w
+	 9NBTFGUZ+Frzf+BakY3KsR4OKb+OvCuOSWK9+O97rtRiCdK1lzTvIx4VBmEwFuvSX47FU
+	 KnF7IgK0LEy1myyiS1qDjpAO/tUItQZ8UVrF/cHbEKWvQlLTCiFBdP2iGPbfEujYm644V
+	 IkubklGFousomf8UnsAHjNCjdnDipPsMJ1T7cflkCtrBo3q8rlfqBnOOMf/V3A5Z4atAH
+	 Pxhd5pvj7XAKkez4Nkwy0weA/nBAAHrO/IVwy0KaA09qwCMi10I2vGseOoLF646O4/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913428;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913431;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=c9P3m7JE6IG2rPNxoytvpv9EtvtyO5Nk2tn98WdcxxE=;
-	b=B7mGrkUaaVsUNLhxRtDbK12b5B6+zePRIgTZDBQ64ivHX8swhRFb5dZjA6HrfUIV62X5
-	 pWrqtQPUsxcAYnjxBZHJtxq0CyzYfBfgGFVpieqU45cuU3FjWJbv4pNdAc+kEsMAfawso
-	 EMW263TiD5lozb5PJiKqtKYQri1DCqwMfVHz3ttjYIdgVguj9MJazx/TsuRvZZjAHgOif
-	 SKWBiqmdZNui+aW2hoahPeiDX7kxctVWctTmdJ9bs/jxi2XnMzQkQbezXSG4I02uQGOFS
-	 MNTkuYwuHKEapikCaba72QqgU91QPN7jd16T6LqZLB4gHgCHXzR8mNgmqOWBXoFEMlg==
+	bh=LdDJzQpa4N1o+L1Hpguek9mXW/wmHOK50ZK1XOedloE=;
+	b=GruHTH/YQi1arFD0qAuBVVp16dIJ6u1xRIexlRbN+ZYccJFkVv/3Z4FGtmN4kDpBIdu4
+	 7neXk6qcrWjbgqKsCgur+dTk8HgXJVjLkpCN09a43KJ+0jeY4srQ/AKJCz49La5E9stVH
+	 L+muL+qtcgmz+xdFf0FXl9CaV39LBc/LQ3/lyRiaMV+bQN10n+SQVlt0B76rkHxejUfTs
+	 OubrdOVZTeYvHrWGauuRqzUrGcZwaXTyQT1pukC/17KfrZ4sjZSYb4DcluoGKNXkmntSY
+	 KihtLGgAak932XFuSDOGWk/CfoPzgEfymE0cAcmtbu9Jw4AqOw92bsUMdpT6dqMemyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W9REeIxb;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ShCUaCQ7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28396606A687;
-	Thu, 10 Dec 2026 14:37:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 026DF606A687;
+	Thu, 10 Dec 2026 14:37:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W9REeIxb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7857D1F0092B;
-	Thu, 10 Dec 2026 14:37:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ShCUaCQ7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5617C1F0092B;
+	Thu, 10 Dec 2026 14:37:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913428;
-	bh=c9P3m7JE6IG2rPNxoytvpv9EtvtyO5Nk2tn98WdcxxE=;
+	s=korg; t=1796913430;
+	bh=LdDJzQpa4N1o+L1Hpguek9mXW/wmHOK50ZK1XOedloE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=W9REeIxbfTMYXY735AJ9Mx2JgWMTwI5yTrSVSt/hE7uYAO4aaBxJD6HlbcYIiVJEk
-	 ldF82UtwZ8IUYcxMlYsltDqpm3QiOEh2M8nWvUF98VRBsQGDuVIfklnzQ0Cv4Cdp5O
-	 fG8Rc8rMCAkZgfZZT8sn1dBhCeS+QMkWNG7sbr1s=
+	b=ShCUaCQ7vZ7XgzLDjctGNrNVFTzuDlzSFEI6F29TXmZGT1oqxY+F0lS4msX3ARLkZ
+	 bd0vmWKOLdtNhTE2/9X0xqcsR9K5onNOqkO14iEBJ5RAFAw+vjTXpRvuniXLziXe4l
+	 l8VtTxWBOJA3nQqzyCREQEmSZrM/Nlrh8tPD9jRA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Lee Jones <lee@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>
-Subject: [PATCH 6.18 476/588] tracing/histograms: Reject non-string fields for synthetic string fields
-Date: Thu, 10 Dec 2026 14:39:08 +0100
-Message-ID: <20261210134044.028819984@linuxfoundation.org>
+	Sashiko AI review <netdev-bot+sashiko@kernel.org>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Hyunwoo Kim <imv4bel@gmail.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18 494/588] tcp: purge Fast Open RST queue when listen() fails
+Date: Thu, 10 Dec 2026 14:39:26 +0100
+Message-ID: <20261210134044.485083554@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -67,79 +71,119 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Lee Jones <lee@kernel.org>
+From: Eric Dumazet <edumazet@kernel.org>
 
-commit c7868604fda5e937678653b8a7f67bdbeed3cb3c upstream.
+[ Upstream commit 342e62fd34c2674e82bffc89cb5c7091924986d9 ]
 
-In check_synth_field(), when a synthetic event field is a string
-(field->is_string) and the histogram field does not match the "char["
-dynamic string shortcut, validation falls through to the generic size
-comparison (which also skips signedness checks for string fields).
+inet_csk_listen_start() moves the socket to TCP_LISTEN before calling
+->get_port() and ->hash(). If one of them fails, the socket goes back
+to TCP_CLOSE without going through inet_csk_listen_stop().
 
-Because a dynamic string synthetic field ("__data_loc char[]") has a
-size of sizeof(u64), any 8-byte scalar histogram field, constant, or
-pointer field (including FILTER_PTR_STRING fields that
-create_hist_field() intentionally excludes from HIST_FIELD_FL_STRING)
-passes the fallback check.  Its scalar value is then dereferenced as a
-string pointer in get_field_size() and trace_string().  Likewise, an
-8-byte scalar can match a char[8] static string synthetic field, or a
-char[8] static string field can match an 8-byte scalar synthetic field
-and leak a kernel pointer address.
+If the socket was a Fast Open listener in a previous life, and was
+stopped with shutdown(SHUT_RD) or connect(AF_UNSPEC) while an accepted
+Fast Open child was still in TCP_SYN_RECV state, the request_sock of
+this child still points to the listener.
 
-Propagate HIST_FIELD_FL_STRING to variable references and field
-variables (matching HIST_FIELD_FL_STACKTRACE, with variable aliases
-already excluded from per-element string capture), and reject any
-mismatch between HIST_FIELD_FL_STRING and field->is_string in
-check_synth_field().
+A valid RST received for this child while the listener is transiently
+in TCP_LISTEN state makes reqsk_fastopen_remove() queue the
+request_sock in rskq_rst_head. When listen() fails, for instance with
+-EADDRINUSE because another SO_REUSEADDR socket started listening on
+the same port, nothing reclaims it:
 
-Cc: stable@vger.kernel.org
-Fixes: b05e89ae7cf3 ("tracing: Accept different type for synthetic event fields")
-Link: https://patch.msgid.link/20261201142918.1849179-2-lee@kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
-Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
+- __tcp_close(), tcp_disconnect() and tcp_abort() only call
+  inet_csk_listen_stop() for sockets in TCP_LISTEN state.
+
+- A later successful listen() overwrites rskq_rst_head in
+  reqsk_queue_alloc().
+
+The request_sock is leaked, together with the reference it holds
+on the listener.
+
+Move the rskq_rst_head purge to a helper, and call it from the
+inet_csk_listen_start() error path as well, after the socket state
+has been set back to TCP_CLOSE: reqsk_fastopen_remove() checks
+sk_state under fastopenq.lock, so it either queued the request before
+the purge acquires the lock, or does not queue it at all.
+
+Reported-by: Sashiko AI review <netdev-bot+sashiko@kernel.org>
+Closes: https://lore.kernel.org/netdev/179450310167.2199510.18107423940014989443@kernel.org/
+Fixes: 0536fcc039a8 ("tcp: prepare fastopen code for upcoming listener changes")
+Signed-off-by: Eric Dumazet <edumazet@kernel.org>
+Reviewed-by: Hyunwoo Kim <imv4bel@gmail.com>
+Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
+Link: https://patch.msgid.link/20261114111247.21995-1-edumazet@kernel.org
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Stable-dep-of: 90fecf474972 ("tcp: drain the queues of a listen() that fails")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/trace/trace_events_hist.c |   11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ net/ipv4/inet_connection_sock.c |   35 ++++++++++++++++++++++++-----------
+ 1 file changed, 24 insertions(+), 11 deletions(-)
 
---- a/kernel/trace/trace_events_hist.c
-+++ b/kernel/trace/trace_events_hist.c
-@@ -2143,7 +2143,7 @@ static int init_var_ref(struct hist_fiel
- 	ref_field->is_signed = var_field->is_signed;
- 	ref_field->flags |= var_field->flags &
- 		(HIST_FIELD_FL_TIMESTAMP | HIST_FIELD_FL_TIMESTAMP_USECS |
--		 HIST_FIELD_FL_STACKTRACE);
-+		 HIST_FIELD_FL_STRING | HIST_FIELD_FL_STACKTRACE);
+--- a/net/ipv4/inet_connection_sock.c
++++ b/net/ipv4/inet_connection_sock.c
+@@ -1375,6 +1375,22 @@ static int inet_ulp_can_listen(const str
+ 	return 0;
+ }
  
- 	if (system) {
- 		ref_field->system = kstrdup(system, GFP_KERNEL);
-@@ -3348,7 +3348,8 @@ static struct field_var *create_field_va
- 		ret =  -ENOMEM;
- 		goto err;
- 	}
--	var->flags |= val->flags & HIST_FIELD_FL_STACKTRACE;
-+	var->flags |= val->flags &
-+		(HIST_FIELD_FL_STRING | HIST_FIELD_FL_STACKTRACE);
- 
- 	field_var->var = var;
- 	field_var->val = val;
-@@ -3958,13 +3959,15 @@ static int check_synth_field(struct synt
- 
- 	field = event->fields[field_pos];
- 
-+	if (!!(hist_field->flags & HIST_FIELD_FL_STRING) != field->is_string)
-+		return -EINVAL;
++/* Free all the reqs queued in rskq_rst_head. */
++static void reqsk_fastopen_purge_rst(struct request_sock_queue *queue)
++{
++	struct request_sock *next, *req;
 +
- 	/*
- 	 * A dynamic string synth field can accept static or
- 	 * dynamic. A static string synth field can only accept a
- 	 * same-sized static string, which is checked for later.
- 	 */
--	if (strstr(hist_field->type, "char[") && field->is_string
--	    && field->is_dynamic)
-+	if (field->is_string && field->is_dynamic)
- 		return 0;
++	spin_lock_bh(&queue->fastopenq.lock);
++	req = queue->fastopenq.rskq_rst_head;
++	queue->fastopenq.rskq_rst_head = NULL;
++	spin_unlock_bh(&queue->fastopenq.lock);
++	while (req != NULL) {
++		next = req->dl_next;
++		reqsk_put(req);
++		req = next;
++	}
++}
++
+ static void reqsk_queue_alloc(struct request_sock_queue *queue)
+ {
+ 	queue->fastopenq.rskq_rst_head = NULL;
+@@ -1424,6 +1440,12 @@ int inet_csk_listen_start(struct sock *s
+ 	}
  
- 	if (!!(hist_field->flags & HIST_FIELD_FL_STACKTRACE) != field->is_stack)
+ 	inet_sk_set_state(sk, TCP_CLOSE);
++
++	/* A Fast Open child accepted before a previous shutdown() of this
++	 * listener might have queued its request in rskq_rst_head while
++	 * we were transiently in TCP_LISTEN state.
++	 */
++	reqsk_fastopen_purge_rst(&icsk->icsk_accept_queue);
+ 	return err;
+ }
+ 
+@@ -1529,7 +1551,7 @@ void inet_csk_listen_stop(struct sock *s
+ {
+ 	struct inet_connection_sock *icsk = inet_csk(sk);
+ 	struct request_sock_queue *queue = &icsk->icsk_accept_queue;
+-	struct request_sock *next, *req;
++	struct request_sock *req;
+ 
+ 	/* Following specs, it would be better either to send FIN
+ 	 * (and enter FIN-WAIT-1, it is normal close)
+@@ -1585,16 +1607,7 @@ skip_child_forget:
+ 		if (!has_current_bpf_ctx())
+ 			cond_resched();
+ 	}
+-	/* Free all the reqs queued in rskq_rst_head. */
+-	spin_lock_bh(&queue->fastopenq.lock);
+-	req = queue->fastopenq.rskq_rst_head;
+-	queue->fastopenq.rskq_rst_head = NULL;
+-	spin_unlock_bh(&queue->fastopenq.lock);
+-	while (req != NULL) {
+-		next = req->dl_next;
+-		reqsk_put(req);
+-		req = next;
+-	}
++	reqsk_fastopen_purge_rst(queue);
+ 	WARN_ON_ONCE(sk->sk_ack_backlog);
+ }
+ EXPORT_SYMBOL_GPL(inet_csk_listen_stop);
 
 
