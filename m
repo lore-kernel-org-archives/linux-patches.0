@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915210;
-	b=e3XsF82KsdTFXgiaJtlvfoxUKa0rsMNrkOXkgmB0XIpTUIpXw4wfivHdjbh4s4ptQk2r
-	 kQTfl8UmDMwepNGgjy4ajCO4KMwAuEXWn2UJXOKEJHFEzeuQ8GVeR3vhpFMDH46/3k3tE
-	 2xomc0OgFb60BSY57HAOPjstb/tiLm77XJ5zolQrIbh/50moWp9zagdrPMmroKQkPIVda
-	 4zOzYy5740aa8d6xh8Qdd7eAkxN/kIoNrlMB6wDKOTaL5EhjAJ9h/1Mn4pIo8EODmLMcK
-	 yZgQ6Fz4ysKJfiPBaMX6OE5cPKmjnAAuWGc3FrRvKyVvYsdZJ9zB4E7jU8pWzKawFMw==
+	t=1796915213;
+	b=hz2gTW0JXSbrQBXmQVzbYUrTYGHW/EXs+I1R5+cHQ1BvmrpsnTbuS74Sx4gfCbaGu3+0
+	 egn9QIFgkXIp2skKlYhaDFIjwqbekWvp/RdNUE2dm8Bic6AtXForPX8A9dVvPYQFCL/qu
+	 llybiZGLJhy0v36Ba05z3Q1ktAO6B7Tb8r1U4wYIe5WOwE2cYWOUF9JENCJkpUuVb3zn4
+	 wZpUfO9DzUmBi1cvEZTY84CBs8RmvW9t/FxPHXNpz0wvF+gEf7M0pmLRuP8uAytWLKEwb
+	 eFUKswNKjOxdRBYuednkA/C7i8EBIcRFZQYasvj8nAIYTm/KgUVbVLnOzMHPhZE0rAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915210;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915213;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=oW7u+A6mtzSmwnsZBQkZnzFgbMy6+6a6fWJ1FCWe7iM=;
-	b=MbBtqZziVlnw5kCEVRFLOWwR8Xhgxam4JiFPCILc4I7+VbpT0pcD2znwtklbH5K7xYlD
-	 sAN8+XntUbCJATYNys7sHZ+BwA6wTujwt7+YGUn2l8wZNjliKP2W1srWXSUV5VgTNm62I
-	 KYMiTpBZVn6KY38JxoHMWu4zdDZORRB8fcrxm610OVxpbxbdSMELugFxnP1sZ3Eaug42F
-	 VMGSpwtH1iOGGV6o1iYw/VPKRNbReFztOKC+gsWDyDfQFMiUM1DbVpJDdYXsq7uieTDrZ
-	 5jn9pMM4MDzPo5o+TaG3UuMV6+ZgZa4QQQE7X/D+55czJS4wFPacpGU908wPDHX1D9g==
+	bh=HXN2gXQwcB1+xgDmjhhExDqqPpR1MwxT5DZo0xm10HI=;
+	b=dqVpsKcYMhQfWRZlmFWve2TdQ+C0w+salmkMdrZ+IqPxPSFUjkrpQ41kUyruRbdUKvTc
+	 a+jBK9tGj7xSeIfZZekX8515p33tXvkhaw3cAFufgFWjd+Y6DIrHHjRJDJIG2Kt9ssAWf
+	 oyFMsJOtXp7sRPiiQQTxiJhI0yaH4dAR/BiYJAcFxXJJSUX7dqsbWCTos5vEaXHmRjffI
+	 u5DcZSoD92oXEeK1BLCAi8ZSs7UFzeXYj4WRmOyuIz9+wN3V03FhGhbHb76p+loKXKxFy
+	 iPaTinVbwpCHc8abAEOJbxKJCwTR9yoJzV+EYzL7Dy3aov64zrz7qaXlKZOMtBjR2KQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Nsj++kbW;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ge+YzJ74;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6B00606A31D;
-	Thu, 10 Dec 2026 15:06:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5F89606A338;
+	Thu, 10 Dec 2026 15:06:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Nsj++kbW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 069991F00A04;
-	Thu, 10 Dec 2026 15:06:49 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ge+YzJ74
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD6B01F0092B;
+	Thu, 10 Dec 2026 15:06:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915210;
-	bh=oW7u+A6mtzSmwnsZBQkZnzFgbMy6+6a6fWJ1FCWe7iM=;
+	s=korg; t=1796915213;
+	bh=HXN2gXQwcB1+xgDmjhhExDqqPpR1MwxT5DZo0xm10HI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Nsj++kbWGqgH1ApWOPZf8y5jirtfvFFt+Pq2kOrvV2cdG9d06aOlBNW0jK1WwzpkY
-	 alYDvDRqBsRNxRpRTLqEZX2tVc1tecgQ1dVfsDSoMwXORdimv5Xlwp0jKLNAEMh7Wg
-	 SO5x5k6t4ONpUSNYr9b4OLU5/Bh6fewiTgUEOLsg=
+	b=ge+YzJ74R1Q6A9MhdE1kMOkCC2++lSIlSe4msV2IAtCTyvn86u+9Q6MLWu7DlBkYT
+	 P5OnnPsoUfqs3V39iOFOASgcfS3+1CP6tGeLzbhXP4m6WT5GYzuFDVspTGcVB/fSUf
+	 UVi4A8fGJohR+m3AlsMK3ihoNWZ6BZgUfuJTyYlI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ivy Lopez <skunkolee@gmail.com>,
-	Simon Horman <horms@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 515/592] net: starfire: fix ioaddr sign-extension causing ioremap() failure
-Date: Thu, 10 Dec 2026 14:39:46 +0100
-Message-ID: <20261210134045.285132281@linuxfoundation.org>
+	Andrii Tereshchenko <opensource@andrii.net>,
+	Steffen Klassert <steffen.klassert@secunet.com>
+Subject: [PATCH 6.12 542/592] xfrm/compat: pass on the translated length of a socket policy
+Date: Thu, 10 Dec 2026 14:40:13 +0100
+Message-ID: <20261210134045.934774059@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -69,61 +67,93 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ivy Lopez <skunkolee@gmail.com>
+From: Andrii Tereshchenko <opensource@andrii.net>
 
-[ Upstream commit f5f0fcfcb30c677c1069c131f8e00e728e0a4fc5 ]
+commit 1213df0bc5993e479706c5eba5830243d778f164 upstream.
 
-ioaddr is declared as a signed long, but is assigned the result of
-pci_resource_start(), which returns an unsigned resource_size_t.
-On configurations where the BAR address has its high bit set, the
-value sign-extends when passed to ioremap(), producing a bogus
-64-bit address and causing device probe to fail:
+xfrm_user_policy() compiles a 32-bit task's translated socket policy
+with the untranslated length, 4 bytes short, so the policy loses its
+last template: an ESP-required socket policy then sends in clear
+text. Have the translator return the translated length.
 
-  ioremap: invalid physical address fffffffffe480000
-  starfire 0000:08:04.0: cannot Remap 0x80000 @ 0xfe480000, aborting
+Made with an AI coding assistant, reviewed by the submitter.
 
-Change ioaddr to resource_size_t, matching both the return type of
-pci_resource_start() and the type ioremap() expects for its physical
-address argument, rather than unsigned long, which is not guaranteed
-to be wide enough on all configurations. Switch the associated error
-print to %pa accordingly.
-
-Link: https://bugzilla.kernel.org/show_bug.cgi?id=198035
-Signed-off-by: Ivy Lopez <skunkolee@gmail.com>
-Reviewed-by: Simon Horman <horms@kernel.org>
-Link: https://patch.msgid.link/20260909002829.224639-1-skunkolee@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: 96392ee5a13b ("xfrm/compat: Translate 32-bit user_policy from sockptr")
+Cc: stable@vger.kernel.org
+Signed-off-by: Andrii Tereshchenko <opensource@andrii.net>
+Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/net/ethernet/adaptec/starfire.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ include/net/xfrm.h     |    2 +-
+ net/xfrm/xfrm_compat.c |   18 ++++++++++++++----
+ net/xfrm/xfrm_state.c  |    2 +-
+ 3 files changed, 16 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/net/ethernet/adaptec/starfire.c b/drivers/net/ethernet/adaptec/starfire.c
-index e1b8794b14c90..80a3eda9402ae 100644
---- a/drivers/net/ethernet/adaptec/starfire.c
-+++ b/drivers/net/ethernet/adaptec/starfire.c
-@@ -634,7 +634,7 @@ static int starfire_init_one(struct pci_dev *pdev,
- 	int i, irq, chip_idx = ent->driver_data;
- 	struct net_device *dev;
- 	u8 addr[ETH_ALEN];
--	long ioaddr;
-+	resource_size_t ioaddr;
- 	void __iomem *base;
- 	int drv_flags, io_size;
- 	int boguscnt;
-@@ -664,8 +664,8 @@ static int starfire_init_one(struct pci_dev *pdev,
+--- a/include/net/xfrm.h
++++ b/include/net/xfrm.h
+@@ -2183,7 +2183,7 @@ struct xfrm_translator {
+ 			struct netlink_ext_ack *extack);
  
- 	base = ioremap(ioaddr, io_size);
- 	if (!base) {
--		dev_err(d, "cannot remap %#x @ %#lx, aborting\n",
--			io_size, ioaddr);
-+		dev_err(d, "cannot remap %#x @ %pa, aborting\n",
-+			io_size, &ioaddr);
- 		goto err_out_free_res;
- 	}
+ 	/* Translate 32-bit user_policy from sockptr */
+-	int (*xlate_user_policy_sockptr)(u8 **pdata32, int optlen);
++	int (*xlate_user_policy_sockptr)(u8 **pdata32, int *optlen);
  
--- 
-2.53.0
-
+ 	struct module *owner;
+ };
+--- a/net/xfrm/xfrm_compat.c
++++ b/net/xfrm/xfrm_compat.c
+@@ -633,16 +633,25 @@ static struct nlmsghdr *xfrm_user_rcv_ms
+ 	return h64;
+ }
+ 
+-static int xfrm_user_policy_compat(u8 **pdata32, int optlen)
++static int xfrm_user_policy_compat(u8 **pdata32, int *optlen)
+ {
+ 	struct compat_xfrm_userpolicy_info *p = (void *)*pdata32;
+ 	u8 *src_templates, *dst_templates;
+ 	u8 *data64;
+ 
+-	if (optlen < sizeof(*p))
++	/* The 64-bit layout only adds tail padding, and the templates
++	 * after it are the same in both layouts.
++	 */
++	BUILD_BUG_ON(sizeof(struct xfrm_userpolicy_info) -
++		     sizeof(struct compat_xfrm_userpolicy_info) != 4);
++	BUILD_BUG_ON(offsetof(struct xfrm_userpolicy_info, share) !=
++		     offsetof(struct compat_xfrm_userpolicy_info, share));
++	BUILD_BUG_ON(__alignof__(struct xfrm_user_tmpl) > 4);
++
++	if (*optlen < sizeof(*p))
+ 		return -EINVAL;
+ 
+-	data64 = kmalloc_track_caller(optlen + 4, GFP_USER | __GFP_NOWARN);
++	data64 = kmalloc_track_caller(*optlen + 4, GFP_USER | __GFP_NOWARN);
+ 	if (!data64)
+ 		return -ENOMEM;
+ 
+@@ -651,10 +660,11 @@ static int xfrm_user_policy_compat(u8 **
+ 
+ 	src_templates = *pdata32 + sizeof(*p);
+ 	dst_templates = data64 + sizeof(*p) + 4;
+-	memcpy(dst_templates, src_templates, optlen - sizeof(*p));
++	memcpy(dst_templates, src_templates, *optlen - sizeof(*p));
+ 
+ 	kfree(*pdata32);
+ 	*pdata32 = data64;
++	*optlen += 4;
+ 	return 0;
+ }
+ 
+--- a/net/xfrm/xfrm_state.c
++++ b/net/xfrm/xfrm_state.c
+@@ -2942,7 +2942,7 @@ int xfrm_user_policy(struct sock *sk, in
+ 			return -EOPNOTSUPP;
+ 		}
+ 
+-		err = xtr->xlate_user_policy_sockptr(&data, optlen);
++		err = xtr->xlate_user_policy_sockptr(&data, &optlen);
+ 		xfrm_put_translator(xtr);
+ 		if (err) {
+ 			kfree(data);
 
 
