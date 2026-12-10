@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911708;
-	b=QKPV1gxpDlzr7bWPvATIyO0wFheoRFD2yYDDC/yV8AHHcALaG1t05y3V2MamAGQSugco
-	 Y5PjZhFP+Xn5PgXo2XTYV5D5ebmKyiQp/blf+HJH3sQwCcbEdDOXl1ad2LlbkBCHDsS/+
-	 c+Cx2D72a3ALDoo7jB5vGOza/ByCC3ZmCsmP98aWAK5Z/e3/LP2XN8JnXCzf2RLYdQLh1
-	 Ig7LIhBqlg/hRh0OkgGbCdwz+wLkay9uBf6BttsqnJ9JYj65utl+k7gKt/lTBjNugEtqZ
-	 e8+9cELhwYODSBPGl3rmh0dP+qluc/bcDwIF6o2LGvhGncJNGmfkkWjuCXG/7OQrdgw==
+	t=1796911711;
+	b=E125ZvpBwIBq5/DbGSLpd6pdlT6SoaFll2iCUe1JV7Hql2fe68yCyDv51maWcfELfhGn
+	 d6JWSpb1sMIlVh2Ec9vbJ34Ts2qxjDkoygmB3VhAX3FjS0rQAukAPxI0xquOkWpV9ydoP
+	 8n/+SFOEAWng2aqfucEW/3lgMr8UcLraXUSm88TRA2CG11YigqaOedkiOE2trVJ3rlTYt
+	 GOEUTrBqbg0My4/hpznTyEPrmROCdxY3WAM4uX7yh0boTo/28ZkDgVtmm6Q0sg9p5jRWs
+	 ln0mQg7oOHmuveAiiBAHwp2hsVGooZwsHAwqWhkoIoQfveTgyjVY/JYzdue/YD7WHSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911708;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911711;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=jzrz8U4HUXGk2+v2WTwGPFvFvTXlu11wN27GmLMBT94=;
-	b=gebPWgN6Duy2K3fBC+tKCz3HTy1KBFb+WwQHNijVyzt+f9D4gCAtnWg3ek0t0Gdrtb/X
-	 qb01nFG5A1GbG9dPzyvMGxl695dBIQgPlbipZ9Pru2sEETML8arpnaCWYeMCDMbJUS3ua
-	 WwYlmXzNpFsht6Z4BMkK4CDy83XHLTOsJn94yMDY7KtDRGs8Q9crgqn2vmj3GAWqv6Qwu
-	 DR48U5O0E/YaIKLIlbcbQay6wnZDcM9gsIzNkrwCbfil4GCVwSv3bCoL6bSW8sfYYD1og
-	 hrRBFw9p2hJ0Cz/Eenrhpc/l02acUXeiHdwCcQnS13ukkHGQM5h+3CkzTg7O5nZUmIQ==
+	bh=KXKazfqhhiml8J9YPvHwzTSu/tKyicfJkjNVKXDrHVE=;
+	b=c9SUxKUolVyx/tiVVaQM/5KK0De99LUh1dkZ6gKjGhqs8csedQjKLlqs2vpQTjWT5X9x
+	 ykk7Nm+XFeOnZ8OYUDH8Ra01XBjrN4yxzvVJmWL0PmeLthpz8MgML6JRmW705CzDhJd4T
+	 FelFnm42dj85WUa/iHe10Yk/H+jv4i0Fwd4stsIGz4aArCbUpaKxE57LOYekOGour1al1
+	 aNID5aS27oEudiSCx0L+sZ8tFwPvM3xZIWhaOz7O1z2rfTTNZui6XIxf454n530+wH9as
+	 E0FfP6nXpHFv6+6oWqsfKCXY/y6zJfMzivarIKyvjOtIivseKvTdE/9iaF7cUqa1btw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lKyeUcEi;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0nipVWnX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DACD8606A33F;
-	Thu, 10 Dec 2026 14:08:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 900FD606A339;
+	Thu, 10 Dec 2026 14:08:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lKyeUcEi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBBC41F00A07;
-	Thu, 10 Dec 2026 14:08:27 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0nipVWnX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BBC421F0092B;
+	Thu, 10 Dec 2026 14:08:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911708;
-	bh=jzrz8U4HUXGk2+v2WTwGPFvFvTXlu11wN27GmLMBT94=;
+	s=korg; t=1796911711;
+	bh=KXKazfqhhiml8J9YPvHwzTSu/tKyicfJkjNVKXDrHVE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lKyeUcEiifsw4L5SlLGCRUemtui11xRHIuvg4k74goyQcGxb3N2uKMs26UYx4KWpU
-	 r+9l3+gmb/JK2SSxs/RPrCJOZMYDSky3cPiCdXSuynDaDxaM/UNgAz9LMni7NGzo/9
-	 YoxjYxyYgkYuw5iXKqnbjNxRAnbE65FhXiXn+guk=
+	b=0nipVWnXTQ747Wf+lslW1N91o9wgsYxKUPzFRQKOA//dqCaVMJVMZoVCnT2j4LTJc
+	 Pak084MqXaEZDJEBIje3t0/UqGr66O53ozyDAK+HzSsnPqpzIXGxGufk0a8SvuYJix
+	 cU+5D7bbDeHc2a7c/bjp8bKBdTzkk1MCeHzwXqdc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Hiroaki Yamamoto <hrak1529@gmail.com>,
-	Ping-Ke Shih <pkshih@realtek.com>,
+	Jim Mattson <jmattson@google.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 054/588] wifi: rtw88: Add BUFFALO WI-U3-866DHP to the USB ID list
-Date: Thu, 10 Dec 2026 14:32:06 +0100
-Message-ID: <20261210134033.419149247@linuxfoundation.org>
+Subject: [PATCH 6.18 019/588] x86/fpu: Bail early from guest XFD update if XFD isnt supported
+Date: Thu, 10 Dec 2026 14:31:31 +0100
+Message-ID: <20261210134032.496437854@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -68,35 +69,48 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Hiroaki Yamamoto <hrak1529@gmail.com>
+From: Sean Christopherson <seanjc@google.com>
 
-[ Upstream commit 8adb609f645b42148c14989066a971bbb5f3587e ]
+[ Upstream commit 389bafa29e91827ee95127c40893e64295e4499f ]
 
-BUFFALO WI-U3-866DHP (0411:03d0) is based on rtl8812bu. I locally tested
-this patch with a retail sample and it worked fine.
+As is, KVM allows userspace to set guest XFD to 0 even if XFD isn't
+supported; KVM unarguably shouldn't try to update guest XFD when the
+kernel doesn't support XFD/XSAVE, but fixing that flaw could potentially
+impact KVM's uABI.  Thus, ignore KVM-requested guest XFD updates if the
+kernel doesn't support XFD.
 
-Signed-off-by: Hiroaki Yamamoto <hrak1529@gmail.com>
-Acked-by: Ping-Ke Shih <pkshih@realtek.com>
-Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
-Link: https://patch.msgid.link/20251031111641.33653-1-hrak1529@gmail.com
+The current code is subtly fine and does not corrupt guest_fpu->fpstate
+by interpreting it as an xstate structure; xsave.header.xfeatures is
+modified if and only if xfd != 0, which KVM does reject.  Still, it's
+more defensive to return early and WARN if XFD is not set to 0.
+
+Cc: stable@vger.kernel.org
+Reported-by: Jim Mattson <jmattson@google.com>
+Signed-off-by: Sean Christopherson <seanjc@google.com>
+Link: https://patch.msgid.link/20261119001506.64568-2-seanjc@google.com
+Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/wireless/realtek/rtw88/rtw8822bu.c | 2 ++
- 1 file changed, 2 insertions(+)
+ arch/x86/kernel/fpu/core.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/drivers/net/wireless/realtek/rtw88/rtw8822bu.c b/drivers/net/wireless/realtek/rtw88/rtw8822bu.c
-index 44e28e583964c..2769b86ce1b2a 100644
---- a/drivers/net/wireless/realtek/rtw88/rtw8822bu.c
-+++ b/drivers/net/wireless/realtek/rtw88/rtw8822bu.c
-@@ -79,6 +79,8 @@ static const struct usb_device_id rtw_8822bu_id_table[] = {
- 	  .driver_info = (kernel_ulong_t)&(rtw8822b_hw_spec) }, /* D-Link DWA-T185 rev. A1 */
- 	{ USB_DEVICE_AND_INTERFACE_INFO(0x0411, 0x03d1, 0xff, 0xff, 0xff),
- 	  .driver_info = (kernel_ulong_t)&(rtw8822b_hw_spec) }, /* BUFFALO WI-U2-866DM */
-+	{ USB_DEVICE_AND_INTERFACE_INFO(0x0411, 0x03d0, 0xff, 0xff, 0xff),
-+	  .driver_info = (kernel_ulong_t)&(rtw8822b_hw_spec) }, /* BUFFALO WI-U3-866DHP */
- 	{},
- };
- MODULE_DEVICE_TABLE(usb, rtw_8822bu_id_table);
+diff --git a/arch/x86/kernel/fpu/core.c b/arch/x86/kernel/fpu/core.c
+index 9badb21e5a5bc..023f0f8da527b 100644
+--- a/arch/x86/kernel/fpu/core.c
++++ b/arch/x86/kernel/fpu/core.c
+@@ -320,6 +320,11 @@ void fpu_update_guest_xfd(struct fpu_guest *guest_fpu, u64 xfd)
+ {
+ 	struct fpstate *fpstate = guest_fpu->fpstate;
+ 
++	if (!cpu_feature_enabled(X86_FEATURE_XFD)) {
++		WARN_ON_ONCE(xfd);
++		return;
++	}
++
+ 	fpregs_lock();
+ 
+ 	/*
 -- 
 2.53.0
 
