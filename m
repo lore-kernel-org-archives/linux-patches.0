@@ -1,52 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910695;
-	b=Vxb68ZpUUIF4N4vbljjMu20r3nxhdzMSH4Bb0b/mWcZmR6AJN5/+FMjlmETYhoAFFeKY
-	 tau25p1hb1h8Luus1Y/ZqNgENF0ztBzdpY3Ytc4AWvZ+7Siyx7nA5Kx/NapY7wFexAG0E
-	 lLzTMEK3in/T9mjEmdMaFRJlo5t2vbbeJNrBs3OOMUiubVlmaLs8cGtMCnL8tsl89gHjo
-	 v61MqUutJEFEnMC9a04R/8lqZwSFm8b693bqljT2zQSHRy62uD7bZmTQvYRhmgqSZRzOV
-	 7LhT9S9ZypSl+wJcC1+Vl2gaSrlxMHd6DMiBcQAzUFmxulPoZgmEJR3ke/CZbf6X3Kg==
+	t=1796910697;
+	b=pBxdJ86jMj2Zq7wa4sSqY3AV6b81PpZRdvp2zHBnJTdjOG9HZaQr8i7wzN+JejYV4sKU
+	 +NShvWWdnh2y9V5sNSRoDM2Z2iGXJQOxoqtzDyiIMf5VxL0HgiGSY7UispUy99Gb8tOBd
+	 KBAurSfsVGXoBCqYMAJ6IU0TIXzAJO3MPUHxwuRiYeNTM/YbKoNJjbtqKRXKXgAJnjS7p
+	 qR41cXoyI4t7RCuA6Ho8t3QkJUGYMEaugVxEnTCXuq11lj09+SwY4AH0LEhyoFjmRu/eJ
+	 25IM/1totJNgDSYzWIstH2b7Ovp0ZwjLFZ8vbsPM+XPEypH9xpbMsslRUcqRznd3yWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910695;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910697;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=JBazBYXexCGDjiw8/tKWmmTLDbE8nFj0NSYb4hG/tFQ=;
-	b=13R4wDthTkO5ZCBCx6ZJWjr4FQndT3yyDlyimMYU3oM5B0pN3V1yJHXoJNBBxx22gHoN
-	 Cn0nZCxAo2Ic4C73uCSFzchk1Hn4JjBFKQcCDIuKPtQfKwdazxxJWhiDc9YFY1mEKQ7yz
-	 ZscFQ2/8+hPZTs7Xm+JS0Kc3naBHTkDGCWHCCS7S4n03T3hXRZygkNHyOc/l80M+Z0AmH
-	 FolsaR31WLCCHFRl2Nz0fCZDEiqB9SON6Sdn2IM7HxIu+2agyzbyy6zYTZfadPIO/laFs
-	 NzivgucqK5JoVDrpW3l1jl/7xtH04AR3sXRKgJ4KiOAFs/uH9eIynwFTPs+OCNe7yLA==
+	bh=dGppeXmvcRujb8RBkv2hRUbmF1rHYhg5boM+EUYHafg=;
+	b=Kvp8q5CCDX1GZ3bcQmOakwvALI0boEYo+bXKaTMEkNVNpIrL5xVb71NSKQCPH2Lwih4t
+	 4Ze98aaAMf12+UPSutxNsZRdu8gR+2hghk6+lZZsdaWt8pZBAYechj3CtV1UxyJzoHVzp
+	 9cwKqYmLLTIg5ZYts0LWKpA8ie8VhYETH/xUeW38DYh5tbklWPVoceHlIie272jMJvMLf
+	 CMcMZuTKOnCRfnXJjN3lg8VAVdzxOf2ulN5vEMM/K+gttIbrrFOl7hFikP+3vP0Qe+smk
+	 MxIWTyAF2sA2MPqhk2fVgCkovngXNs0L8GOdO+N/odB8ToN5MbJ9ngr3QWZHM96sq/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZwjsMYc1;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=G++qSQP2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12B19606A6AA;
-	Thu, 10 Dec 2026 13:51:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD447606A31A;
+	Thu, 10 Dec 2026 13:51:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZwjsMYc1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B4031F00A10;
-	Thu, 10 Dec 2026 13:51:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=G++qSQP2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C6F31F00A04;
+	Thu, 10 Dec 2026 13:51:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910694;
-	bh=JBazBYXexCGDjiw8/tKWmmTLDbE8nFj0NSYb4hG/tFQ=;
+	s=korg; t=1796910697;
+	bh=dGppeXmvcRujb8RBkv2hRUbmF1rHYhg5boM+EUYHafg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZwjsMYc1gXtiDws0YwjObCFdRtUbdp6tEru+5g3+qHUFpuR5O+o//sNE2ntSamr4p
-	 oLzuoGijATTpDh7LM67FutQOg7wJx0xrThPzEyj+59I1OxH5XQtO3Tk/I2xKbHbP/U
-	 7Ruju2JeQkAvKrtDz6ZOaYUiT1ZLYdaHpmLSNexc=
+	b=G++qSQP2iG1TyrJPMpohVNO3T2M94Lui0n6N+iULzONlnMsG0tjgvsx5trA8hIC+M
+	 2ACuUsBVxNKHPtWfklAMTA2YnBlm4EXXNZs2hO4cy3XsH+zd6ouM9w3TtQHo90Kff8
+	 qmyP7pOotqvFb2NDtiT9nR8uqzxjt8ehoiiqDcUo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Cen Zhang <zzzccc427@gmail.com>,
-	Steffen Klassert <steffen.klassert@secunet.com>,
+	Chris Mason <mason@kernel.org>,
+	Tal Zussman <tz2294@columbia.edu>,
+	Jan Kara <jack@suse.cz>,
+	Christian Brauner <brauner@kernel.org>,
+	Carlos Maiolino <cem@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 155/509] xfrm: hold migrated states through rollback
-Date: Thu, 10 Dec 2026 14:35:02 +0100
-Message-ID: <20261210134027.474412737@linuxfoundation.org>
+Subject: [PATCH 7.3 198/509] fs: validate atomic writes after O_APPEND and limits
+Date: Thu, 10 Dec 2026 14:35:45 +0100
+Message-ID: <20261210134028.618688154@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -68,171 +71,123 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Cen Zhang <zzzccc427@gmail.com>
+From: Chris Mason <mason@kernel.org>
 
-[ Upstream commit f0e68014f4ac1653b2980ab76744f4dfdffdbac5 ]
+[ Upstream commit bca5d7312f3772083a84f1fd172d11b7fc893701 ]
 
-xfrm_migrate() needs to keep each new state alive until it either commits
-or rolls back the migration. xfrm_state_migrate() publishes the successor
-using its initial reference as SAD ownership, then returns it without a
-caller reference. The pointer saved in x_new[] can therefore outlive the
-state.
+An RWF_ATOMIC write on XFS with reflink can expose stale disk contents
+if O_APPEND or RLIMIT_FSIZE leaves it sector aligned but not block
+aligned.
 
-A legacy migration can find an existing policy with no matching templates,
-install a successor and then fail xfrm_policy_migrate() with -ENODATA. If
-the successor inherits a finite hard lifetime and the migration task is
-delayed before rollback, expiry and GC can finish first:
+XFS and ext4 call generic_atomic_write_valid() on the range that the
+caller passed. But generic_write_checks() changes the range later:
+O_APPEND moves the position, and RLIMIT_FSIZE cuts the length. XFS can
+then fill only a part of a new block, and still map the whole block into
+the file:
 
-  Migration task                  Timer / GC
-  xfrm_state_migrate()
-    publish xc, arm mtimer
-  save xc in x_new[]
-  xfrm_policy_migrate()
-    return -ENODATA
-  <task delayed>                  xfrm_timer_handler(xc)
-                                    __xfrm_state_delete(xc)
-                                    drop SAD reference
-                                  xfrm_state_gc_task()
-                                    synchronize_rcu()
-                                    free xc
-  xfrm_states_delete(x_new)
-    xfrm_state_delete(xc)
-      spin_lock_bh(&xc->lock)
+    block size 4096, i_size 512, O_APPEND
+    validated:        0 to 4095
+    written:          512 to 4607
+    new blocks:       0 to 8191
+    stale below EOF:  0 to 511
 
-The control mutex does not serialize the timer or GC, and migration holds
-no RCU read lock across this interval. Rollback consequently accesses the
-freed state's lock. This also affects the PF_KEY migration entry, which
-uses the same helpers.
+The fix used here is to validate an atomic write in
+generic_write_checks(), after its range is final, and to refuse one that
+was cut. XFS no longer picks the path of an atomic write by the
+alignment of the range that the caller passed.
 
-Take a caller reference before installing the successor, and release it
-on installation failure or after the transaction succeeds. On rollback,
-delete the successors before dropping their caller references. This keeps
-each allocation alive even if its timer has already removed it from the
-SAD.
-
-The reported execution used trace probes and paused the netlink migration
-before the rollback lock access while the normal timer and GC ran. The
-userspace setup installed an SA with a five-second hard lifetime and a
-policy without templates using ordinary XFRM requests.
-
-KASAN report as below:
-
-    ==================================================================
-    BUG: KASAN: slab-use-after-free in _raw_spin_lock_bh+0x38/0x50
-    Read of size 1 at addr ffff8881076d6248 by task python3/417
-
-    Call Trace:
-     <TASK>
-     dump_stack_lvl+0x93/0xd0
-     print_report+0xce/0x630
-     kasan_report+0xe0/0x110
-     __kasan_check_byte+0x36/0x50
-     lock_acquire+0x113/0x2f0
-     _raw_spin_lock_bh+0x38/0x50
-     xfrm_state_delete+0x26/0x60
-     xfrm_migrate+0x11af/0x18a0
-     xfrm_do_migrate+0x797/0xad0
-     xfrm_user_rcv_msg+0x3b3/0xc20
-     netlink_rcv_skb+0x133/0x390
-     xfrm_netlink_rcv+0x76/0x90
-     netlink_unicast+0x504/0x840
-     netlink_sendmsg+0x7f7/0xcf0
-     __sys_sendto+0x425/0x470
-     __x64_sys_sendto+0xe5/0x1c0
-     do_syscall_64+0x115/0x6a0
-     entry_SYSCALL_64_after_hwframe+0x77/0x7f
-     </TASK>
-
-    Allocated by task 417:
-     kasan_save_stack+0x33/0x60
-     kasan_save_track+0x14/0x30
-     __kasan_slab_alloc+0x89/0x90
-     kmem_cache_alloc_noprof+0x20b/0x5f0
-     xfrm_state_alloc+0x28/0x5d0
-     xfrm_state_migrate_create+0x55/0x2470
-     xfrm_state_migrate+0x37/0x450
-     xfrm_migrate+0x80b/0x18a0
-     xfrm_do_migrate+0x797/0xad0
-     xfrm_user_rcv_msg+0x3b3/0xc20
-     netlink_rcv_skb+0x133/0x390
-     xfrm_netlink_rcv+0x76/0x90
-     netlink_unicast+0x504/0x840
-     netlink_sendmsg+0x7f7/0xcf0
-     __sys_sendto+0x425/0x470
-     __x64_sys_sendto+0xe5/0x1c0
-     do_syscall_64+0x115/0x6a0
-     entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-    Freed by task 11:
-     kasan_save_stack+0x33/0x60
-     kasan_save_track+0x14/0x30
-     kasan_save_free_info+0x3b/0x60
-     __kasan_slab_free+0x5f/0x80
-     kmem_cache_free+0x242/0x580
-     xfrm_state_gc_task+0x533/0x730
-     process_one_work+0x908/0x19c0
-     worker_thread+0x65c/0xe40
-     kthread+0x34f/0x460
-     ret_from_fork+0x659/0x940
-     ret_from_fork_asm+0x1a/0x30
-
-    The buggy address belongs to the object at ffff8881076d61c0
-     which belongs to the cache xfrm_state of size 936
-    The buggy address is located 136 bytes inside of
-     freed 936-byte region [ffff8881076d61c0, ffff8881076d6568)
-    ==================================================================
-
-Fixes: 80c9abaabf42 ("[XFRM]: Extension for dynamic update of endpoint address(es)")
-Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
-Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
+Fixes: f096207d3276 ("xfs: Validate atomic writes")
+Fixes: 43c696f9d094 ("ext4: Check for atomic writes support in write iter")
+Signed-off-by: Chris Mason <mason@kernel.org>
+Reviewed-by: Tal Zussman <tz2294@columbia.edu>
+Reviewed-by: Jan Kara <jack@suse.cz>
+Acked-by: Christian Brauner <brauner@kernel.org>
+Signed-off-by: Carlos Maiolino <cem@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/xfrm/xfrm_policy.c | 5 ++++-
- net/xfrm/xfrm_state.c  | 6 +++++-
- 2 files changed, 9 insertions(+), 2 deletions(-)
+ fs/ext4/file.c    |  4 ----
+ fs/read_write.c   | 13 +++++++++++++
+ fs/xfs/xfs_file.c | 17 +++++++++++------
+ 3 files changed, 24 insertions(+), 10 deletions(-)
 
-diff --git a/net/xfrm/xfrm_policy.c b/net/xfrm/xfrm_policy.c
-index 510dcfd3ee992..1c547709cf537 100644
---- a/net/xfrm/xfrm_policy.c
-+++ b/net/xfrm/xfrm_policy.c
-@@ -4736,6 +4736,7 @@ int xfrm_migrate(const struct xfrm_selector *sel, u8 dir, u8 type,
- 	/* Stage 5 - announce */
- 	km_migrate(sel, dir, type, m, num_migrate, k, net, encap);
+diff --git a/fs/ext4/file.c b/fs/ext4/file.c
+index 374b4bc25bd5d..6750d46fe31c4 100644
+--- a/fs/ext4/file.c
++++ b/fs/ext4/file.c
+@@ -784,10 +784,6 @@ ext4_file_write_iter(struct kiocb *iocb, struct iov_iter *from)
+ 		if (len < EXT4_SB(inode->i_sb)->s_awu_min ||
+ 		    len > EXT4_SB(inode->i_sb)->s_awu_max)
+ 			return -EINVAL;
+-
+-		ret = generic_atomic_write_valid(iocb, from);
+-		if (ret)
+-			return ret;
+ 	}
  
-+	xfrm_states_put(x_new, nx_new);
- 	xfrm_pol_put(pol);
+ 	if (iocb->ki_flags & IOCB_DIRECT)
+diff --git a/fs/read_write.c b/fs/read_write.c
+index a7043e234e2f6..97a11b67f6252 100644
+--- a/fs/read_write.c
++++ b/fs/read_write.c
+@@ -1777,6 +1777,19 @@ ssize_t generic_write_checks(struct kiocb *iocb, struct iov_iter *from)
+ 	if (ret)
+ 		return ret;
  
- 	return 0;
-@@ -4747,8 +4748,10 @@ int xfrm_migrate(const struct xfrm_selector *sel, u8 dir, u8 type,
- 		xfrm_pol_put(pol);
- 	if (nx_cur)
- 		xfrm_states_put(x_cur, nx_cur);
--	if (nx_new)
-+	if (nx_new) {
- 		xfrm_states_delete(x_new, nx_new);
-+		xfrm_states_put(x_new, nx_new);
++	/*
++	 * O_APPEND has moved the position and the file size limits have
++	 * shortened the write by now, so this is the range to validate.  An
++	 * atomic write is all or nothing, so refuse it if it got shorter.
++	 */
++	if (iocb->ki_flags & IOCB_ATOMIC) {
++		if (count != iov_iter_count(from))
++			return -EINVAL;
++		ret = generic_atomic_write_valid(iocb, from);
++		if (ret)
++			return ret;
 +	}
- 
- 	return err;
++
+ 	iov_iter_truncate(from, count);
+ 	return iov_iter_count(from);
  }
-diff --git a/net/xfrm/xfrm_state.c b/net/xfrm/xfrm_state.c
-index 43d4653c18b28..16a10c1068024 100644
---- a/net/xfrm/xfrm_state.c
-+++ b/net/xfrm/xfrm_state.c
-@@ -2247,8 +2247,12 @@ struct xfrm_state *xfrm_state_migrate(struct xfrm_state *x,
+diff --git a/fs/xfs/xfs_file.c b/fs/xfs/xfs_file.c
+index 59bd9a24b3eff..5b201c8dffbe4 100644
+--- a/fs/xfs/xfs_file.c
++++ b/fs/xfs/xfs_file.c
+@@ -969,12 +969,21 @@ xfs_file_dio_write(
+ 	if ((iocb->ki_pos | count) & target->bt_logical_sectormask)
+ 		return -EINVAL;
  
- 	xfrm_migrate_sync(xc, x);
- 
--	if (xfrm_state_migrate_install(x, xc, m, extack) < 0)
-+	/* Hold a reference for the caller before publishing the state. */
-+	xfrm_state_hold(xc);
-+	if (xfrm_state_migrate_install(x, xc, m, extack) < 0) {
-+		xfrm_state_put(xc);
- 		return NULL;
++	/*
++	 * An atomic write is at least one block long, and generic_write_checks()
++	 * refuses it unless its final position is a multiple of its length.  So
++	 * there is no unaligned case to handle for it.
++	 */
++	if (iocb->ki_flags & IOCB_ATOMIC) {
++		if (xfs_is_zoned_inode(ip))
++			return xfs_file_dio_write_zoned(ip, iocb, from);
++		return xfs_file_dio_write_atomic(ip, iocb, from);
 +	}
- 
- 	return xc;
++
+ 	if ((iocb->ki_pos | count) & ip->i_mount->m_blockmask)
+ 		return xfs_file_dio_write_unaligned(ip, iocb, from);
+ 	if (xfs_is_zoned_inode(ip))
+ 		return xfs_file_dio_write_zoned(ip, iocb, from);
+-	if (iocb->ki_flags & IOCB_ATOMIC)
+-		return xfs_file_dio_write_atomic(ip, iocb, from);
+ 	return xfs_file_dio_write_aligned(ip, iocb, from,
+ 			&xfs_direct_write_iomap_ops, &xfs_dio_write_ops, NULL);
  }
+@@ -1171,10 +1180,6 @@ xfs_file_write_iter(
+ 
+ 		if (ocount > xfs_get_atomic_write_max(ip))
+ 			return -EINVAL;
+-
+-		ret = generic_atomic_write_valid(iocb, from);
+-		if (ret)
+-			return ret;
+ 	}
+ 
+ 	if (IS_DAX(inode))
 -- 
 2.53.0
 
