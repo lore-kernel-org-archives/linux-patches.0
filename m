@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911230;
-	b=s66S/rVXkZMpSTqUXlTfw8njMjcbZobhV05tqzP+KnwWdGaJCfgbQACm28xcH0DBl+ce
-	 95vqFsWBwTHNwt4e5llr7NWhpxaNFh8AXw2VYqAkKkIiODJi/1wpvklM246bCPSH9FX+G
-	 RmN05DnyiWyelGP/Oy+FNr4sKhZ2csPDjEwQFIm5m4GWwpr7O9zAP1Q+MFI0jwT/70x5e
-	 aVUPRdCvlseAYkunWQQIYAhrw3HGkn2T9mRbH8Hf82ocVNm69JAtOIjPe2FW90ycTPKMJ
-	 zBVCGicnh9w4uOaLZIfXf69SvG4GtwbEKx1B71HUJKBvfkmenLo37Hy1STPH2LVGy3A==
+	t=1796911233;
+	b=VhrWK7q7RN1z8vf4XAOcPEZVumF4FCB/fzKr/bw30qSivkcsfbcsXkbWgAVyg2/zCoqJ
+	 49sH44k4zbNesQqGfBYIuEog0qs5Pdhyrkf1iNOqq5bIgtxV34zkL3ycqNdU4QpyoXm6z
+	 pItEOV2jbCqnBiP2raNqBABriXBhw04Dk25zPz7bIRyQkmS5GgMP8NXfIQduWJv1f8FeS
+	 KRuH/GaxPC00yAHb57hfnM9Zx2HXKQtBoiMBBxM3a3/DvR5NCXtaEi46eL/JKm5x0kMjp
+	 JC9qdo64QmJQYuP0lXMkUn1NNtDqOKsDLxX+d+PjILNP3ppYLHdbrMHkCU8ZqBJhbvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911230;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911233;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ps2v5VqhwQmgpWC/zeirAzAYrHyTAft9xX0+rSmXi4M=;
-	b=OIKwKNoaro1DrihUDmTquF+Ysljfm3/tmjFjuNqYrD7gb4n29lakUK5N84yqI8JDiYsh
-	 fdncZZtUcPoh1Q/asyKd/4Tfngcpy+bmjS4BwWdUOYKnM15g7FpdsXf6UIzbg3vDMQyZ+
-	 TslUST6KrOdC3Ut0ZVxg7lsiYV+uo2YluuSjiPlonF+fDwj4lWK8G0zHk3Z0bLf8zyar4
-	 XB+ScgKIUFoShsatswulUSkvhASol0NlplMfG/3TCcZ7M1oNNixB8qjh0xWGRlH//vfwE
-	 gAn+d8AHYyoutw82klQwcNWy54se++cinJDO6Sv+0e2rOXf6AlrMsGKT3lN1ztTNudg==
+	bh=KJ1RubeHYkTWSbHwoBahOO8cX7DgWHq/zFa6Vu07HGk=;
+	b=UPKi2RxWFIb0zyw7mf5NR0PY5OIoS3I6zIFPJHcXsJvnUxZ8yhRtcmNH2V1Gx1IiKrQp
+	 tO+KHeBf7abKhqYcD8WfXZE/eFESuSoZ4uu5PKzRG3Zn+kZeDy0Fo+oh86D8IDDcrxfpO
+	 wQlRJkgQWdB6ZqYnCB4FLO3Pumqt1ml+AqQ3sMOlsK55A98fBNSIsE6um+MjghMUoF6Ja
+	 Dk35X4IB2uaFdcP88bprsgQggEUT35yyU81V74v6G8RY/Ff0FUVCGnjE6vMCfI6sjJ4Cc
+	 zSneKZVDkRJJc9AiQezPe88W4YarFMudkq3Ir5LzSmRu4s2a+QcBEdz7ntFmB6cgDrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PvB93uLF;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vQtDcxDw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC726606A329;
-	Thu, 10 Dec 2026 14:00:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C9BC606A32E;
+	Thu, 10 Dec 2026 14:00:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PvB93uLF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C7C961F0092B;
-	Thu, 10 Dec 2026 14:00:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vQtDcxDw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 914661F0092B;
+	Thu, 10 Dec 2026 14:00:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911230;
-	bh=ps2v5VqhwQmgpWC/zeirAzAYrHyTAft9xX0+rSmXi4M=;
+	s=korg; t=1796911233;
+	bh=KJ1RubeHYkTWSbHwoBahOO8cX7DgWHq/zFa6Vu07HGk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PvB93uLFhZ9aHieAjqTF3umLRdiUoA1d6JPN63wyBGE12wExxL3Bl31c86rX/xOOb
-	 pvitDrnMBKJrP1rAjpzb46L9g0HvbsSGb0yvDiGugeiHNVPjaIf2u1ILthNOPZAgwP
-	 xAARM5mx9OBLVXbK+S84wi28+aN3yxcDOYkmRwHI=
+	b=vQtDcxDwOKJKwWE9qDRIwsrs6iGO/P9iTasR25UIGSxZkwnxfQcvAXofwXz/BOmOT
+	 yt6rW6iP8ZrXGxIHqq1ga6cH5nSqqOvNA6hvs3ClfZJygLqH/r74uOsNS9yGTAb09F
+	 tgUH6Vi2xBC8NVQSL3gL7QaIO7vXT0owbDf31okI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
 	Steven Rostedt <rostedt@goodmis.org>
-Subject: [PATCH 7.3 392/509] tracing: Fix deadlock and UAF when rmdir races with backup autoremove
-Date: Thu, 10 Dec 2026 14:38:59 +0100
-Message-ID: <20261210134033.749294102@linuxfoundation.org>
+Subject: [PATCH 7.3 393/509] tracing: Return EOF on empty readonly instances
+Date: Thu, 10 Dec 2026 14:39:00 +0100
+Message-ID: <20261210134033.775110147@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -69,186 +69,119 @@ Content-Transfer-Encoding: 8bit
 
 From: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
-commit f19be31878d4ad53a0ff709056a697109aec4bce upstream.
+commit 659f10eef1b71b734fc06fc23ee36c680c182c40 upstream.
 
-__remove_instance() is called with event_mutex and trace_types_lock held
-and calls trace_array_cancel_autoremove(), which invokes
-cancel_work_sync(&tr->autoremove_work) when work_pending() is true.
-However, trace_array_autoremove() calls trace_array_destroy(), which
-acquires event_mutex and trace_types_lock.
+Commit 2c79da099aac ("tracing: Make the backup instance non-reusable")
+marked backup instances with TRACE_ARRAY_FL_RDONLY so that no new events
+can ever be written to them.
 
-When a manual rmdir (or trace_array_destroy()) races with a queued
-autoremove_work, this creates two bugs:
+However, when no data is available and update_last_data_if_empty()
+returns false, blocking pipe readers still hang indefinitely in
+wait_on_pipe() / ring_buffer_wait(), non-blocking readers return -EAGAIN
+as if more events might arrive later, and poll() waits indefinitely (or
+fails to report readable when unread data is below buffer_percent). This
+happens in several cases:
 
-1. ABBA deadlock: if the worker dequeues autoremove_work between
-   work_pending() and cancel_work_sync() and blocks on event_mutex,
-   instance_rmdir() blocks forever inside cancel_work_sync() while
-   holding event_mutex and trace_types_lock. Lockdep also flags the
-   circular dependency:
+- Reading a per-CPU trace_pipe or trace_pipe_raw on a CPU whose buffer
+  is empty while another CPU still holds previous-boot data.
 
-   WARNING: possible circular locking dependency detected
-   repro_rmdir/89 is trying to acquire lock:
-   ((work_completion)(&tr->autoremove_work)), at: __flush_work
-   but task is already holding lock:
-   (trace_types_lock), at: instance_rmdir
+- Calling splice() on trace_pipe or trace_pipe_raw when the CPU buffer
+  is empty or only contains a partial commit page (which cannot be
+  spliced as a full sub-buffer).
 
-   Chain exists of:
-     (work_completion)(&tr->autoremove_work)
-     --> event_mutex --> trace_types_lock
+- Reading an empty readonly instance after TRACE_ARRAY_FL_LAST_BOOT has
+  already been cleared (for example, while another file descriptor still
+  keeps the backup instance alive).
 
-2. Use-after-free / ABA race: if autoremove_work has already been
-   dequeued (so work_pending() returns false) and is waiting on
-   event_mutex, trace_array_cancel_autoremove() skips cancellation and
-   __remove_instance() frees tr while the work item is still executing
-   in the worker. If another trace_array is later allocated at the same
-   address before the worker acquires event_mutex, trace_array_destroy()
-   could also destroy the wrong instance.
+- Issuing a blocking TRACE_MMAP_IOCTL_GET_READER ioctl on a readonly
+  trace_pipe_raw file.
 
-Remove trace_array_cancel_autoremove() and let trace_array_autoremove()
-exclusively destroy tr once tr->autoremove_queued is set. Consolidate
-trace_array_destroy() and instance_rmdir() so that if tr->autoremove_queued
-is set, they release the locks, wait for autoremove_wq to flush, and
-return -ENODEV (avoiding double dentry removal in vfs_rmdir()).
+Check trace_array_is_readonly() before the non-blocking checks and
+blocking waits in the pipe read, splice, and mmap reader ioctl paths so
+they return EOF (or -ENODEV for the ioctl) instead of blocking or
+returning -EAGAIN. Also call update_last_data_if_empty() on the splice
+EOF paths so draining a backup instance via splice() schedules
+autoremove, and return EPOLLIN | EPOLLRDNORM in trace_poll() for
+readonly instances since their buffers are static.
 
-Fixes: eca33fdab47b ("tracing: Remove the backup instance automatically after read")
 Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/179636442838.1289712.13795618409820116708.stgit@mhiramat.c.googlers.com
+Fixes: 2c79da099aac ("tracing: Make the backup instance non-reusable")
+Link: https://patch.msgid.link/179636442070.1289712.13693367599119586413.stgit@mhiramat.c.googlers.com
 Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/trace/trace.c |   82 +++++++++++++++++++++++++++++++--------------------
- 1 file changed, 51 insertions(+), 31 deletions(-)
+ kernel/trace/trace.c |   25 +++++++++++++++++++------
+ 1 file changed, 19 insertions(+), 6 deletions(-)
 
 --- a/kernel/trace/trace.c
 +++ b/kernel/trace/trace.c
-@@ -575,11 +575,14 @@ void trace_set_ring_buffer_expanded(stru
- 	tr->ring_buffer_expanded = true;
- }
+@@ -5337,8 +5337,8 @@ trace_poll(struct trace_iterator *iter,
+ {
+ 	struct trace_array *tr = iter->tr;
  
-+static int __trace_array_destroy(struct trace_array *this_tr, const char *name,
-+				 bool from_autoremove);
+-	/* Iterators are static, they should be filled or empty */
+-	if (trace_buffer_iter(iter, iter->cpu_file))
++	/* Iterators and readonly instances are static, they are filled or empty */
++	if (trace_buffer_iter(iter, iter->cpu_file) || trace_array_is_readonly(tr))
+ 		return EPOLLIN | EPOLLRDNORM;
+ 
+ 	if (tr->trace_flags & TRACE_ITER(BLOCK))
+@@ -5367,6 +5367,13 @@ static int tracing_wait_pipe(struct file
+ 
+ 	while (trace_empty(iter)) {
+ 
++		if (update_last_data_if_empty(iter->tr))
++			return 0;
 +
- static void trace_array_autoremove(struct work_struct *work)
- {
- 	struct trace_array *tr = container_of(work, struct trace_array, autoremove_work);
- 
--	trace_array_destroy(tr);
-+	__trace_array_destroy(tr, NULL, true);
- }
- 
- static struct workqueue_struct *autoremove_wq;
-@@ -594,16 +597,6 @@ static void trace_array_kick_autoremove(
- 	}
- }
- 
--static void trace_array_cancel_autoremove(struct trace_array *tr)
--{
--	/*
--	 * Since this can be called inside trace_array_autoremove(),
--	 * it has to avoid deadlock of the workqueue.
--	 */
--	if (work_pending(&tr->autoremove_work))
--		cancel_work_sync(&tr->autoremove_work);
--}
--
- static void trace_array_init_autoremove(struct trace_array *tr)
- {
- 	INIT_WORK(&tr->autoremove_work, trace_array_autoremove);
-@@ -8933,7 +8926,6 @@ static int __remove_instance(struct trac
- 			set_tracer_flag(tr, 1ULL << i, 0);
++		/* Readonly instances can never receive new events. */
++		if (trace_array_is_readonly(iter->tr))
++			return 0;
++
+ 		if ((filp->f_flags & O_NONBLOCK)) {
+ 			return -EAGAIN;
+ 		}
+@@ -5455,9 +5462,6 @@ tracing_read_pipe(struct file *filp, cha
  	}
  
--	trace_array_cancel_autoremove(tr);
- 	tracing_set_nop(tr);
- 	clear_ftrace_function_probes(tr);
- 	event_trace_del_tracer(tr);
-@@ -8963,39 +8955,67 @@ static int __remove_instance(struct trac
- 	return 0;
- }
- 
--int trace_array_destroy(struct trace_array *this_tr)
-+static int try_remove_instance(struct trace_array *this_tr, const char *name,
-+			       bool from_autoremove)
- {
- 	struct trace_array *tr;
- 
--	if (!this_tr)
--		return -EINVAL;
+ waitagain:
+-	if (update_last_data_if_empty(iter->tr))
+-		return 0;
 -
-+	/* Making sure trace array exists before destroying it. */
- 	guard(mutex)(&event_mutex);
- 	guard(mutex)(&trace_types_lock);
+ 	sret = tracing_wait_pipe(filp);
+ 	if (sret <= 0)
+ 		return sret;
+@@ -7158,6 +7162,9 @@ again:
+ 			if (update_last_data_if_empty(iter->tr))
+ 				return 0;
  
--
--	/* Making sure trace array exists before destroying it. */
--	list_for_each_entry(tr, &ftrace_trace_arrays, list) {
--		if (tr == this_tr)
--			return __remove_instance(tr);
-+	if (name) {
-+		tr = trace_array_find(name);
-+		if (!tr)
-+			return -ENODEV;
-+	} else {
-+		list_for_each_entry(tr, &ftrace_trace_arrays, list) {
-+			if (tr == this_tr)
-+				break;
-+		}
-+		if (list_entry_is_head(tr, &ftrace_trace_arrays, list))
-+			return -ENODEV;
- 	}
- 
--	return -ENODEV;
-+	if (!tr->autoremove_queued || from_autoremove)
-+		return __remove_instance(tr);
++			if (trace_array_is_readonly(iter->tr))
++				return 0;
 +
-+	/* Return positive to flush autoremove work queue */
-+	return 1;
- }
--EXPORT_SYMBOL_GPL(trace_array_destroy);
+ 			if ((filp->f_flags & O_NONBLOCK))
+ 				return -EAGAIN;
  
--static int instance_rmdir(const char *name)
-+static int __trace_array_destroy(struct trace_array *this_tr, const char *name,
-+				 bool from_autoremove)
- {
--	struct trace_array *tr;
-+	int ret;
+@@ -7377,6 +7384,12 @@ ssize_t tracing_buffers_splice_read(stru
+ 		if (woken)
+ 			goto out;
  
--	guard(mutex)(&event_mutex);
--	guard(mutex)(&trace_types_lock);
-+	if ((!this_tr && !name) || (this_tr && name))
-+		return -EINVAL;
- 
--	tr = trace_array_find(name);
--	if (!tr)
--		return -ENODEV;
-+	ret = try_remove_instance(this_tr, name, from_autoremove);
-+	if (ret <= 0)
-+		return ret;
++		if (!iter->snapshot && update_last_data_if_empty(iter->tr))
++			goto out;
 +
-+	/*
-+	 * Wait outside event_mutex and trace_types_lock for
-+	 * trace_array_autoremove() to finish destroying this instance,
-+	 * then return -ENODEV so vfs_rmdir() will not run d_delete_notify()
-+	 * on the dentry already removed by tracefs_remove().
-+	 */
-+	flush_workqueue(autoremove_wq);
++		if (trace_array_is_readonly(iter->tr))
++			goto out;
 +
-+	return -ENODEV;
-+}
+ 		ret = -EAGAIN;
+ 		if ((file->f_flags & O_NONBLOCK) || (flags & SPLICE_F_NONBLOCK))
+ 			goto out;
+@@ -7409,7 +7422,7 @@ static long tracing_buffers_ioctl(struct
+ 	int err;
  
--	return __remove_instance(tr);
-+int trace_array_destroy(struct trace_array *this_tr)
-+{
-+	return __trace_array_destroy(this_tr, NULL, false);
-+}
-+EXPORT_SYMBOL_GPL(trace_array_destroy);
-+
-+static int instance_rmdir(const char *name)
-+{
-+	return __trace_array_destroy(NULL, name, false);
- }
- 
- static __init void create_trace_instances(struct dentry *d_tracer)
+ 	if (cmd == TRACE_MMAP_IOCTL_GET_READER) {
+-		if (!(file->f_flags & O_NONBLOCK)) {
++		if (!(file->f_flags & O_NONBLOCK) && !trace_array_is_readonly(iter->tr)) {
+ 			err = ring_buffer_wait(iter->array_buffer->buffer,
+ 					       iter->cpu_file,
+ 					       iter->tr->buffer_percent,
 
 
