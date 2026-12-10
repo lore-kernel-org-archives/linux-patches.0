@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916513;
-	b=kk/qUubVNTly4CmKiztAvJ1eWhJ3a/joHZocS2LFeLH0MFV3g5zoMC5crqSoEbLcbHdX
-	 cLsGCpp2Lf22eMWqcg8gJp5s474HcorT370C3dHbAl7nmm3UUC6r1scmnknV19edi104q
-	 0ciMzsGIbHkJPXqH7pKe0d3J3dBzXZN+ehxPVHgT2t0LzNYdV94Ek3zEakcQahkD08DxV
-	 dvNCpeFZkH8xhQDseAG8zMXXI8QqvujX/zLoP18Z96+BzStrIzdYJaLec646DelMG4lC4
-	 5doDVhmxNq4hnNhLnaFPoWBaMwS9qfMDoHGBGkW7RmUJZG4AqZfjKkgH3uz9yRRyT3A==
+	t=1796916516;
+	b=Vrg7zJSk3Z5wZ65qeHLGbIZTOm6q+f7NTPROgFps4uGLfPLT4U1NWMlwLzp56Kghc8VR
+	 Wc4swOXGmUInP96TEtbhK481pQXfY2+PaYuVI9qeOT6PH5UIpNyOQJDBTH+nrWbn48R64
+	 e6eGtkE8Oy3OU1LJRuPng8F0c7gInEqy9Pi2Z6Ab7F4ZfzvtmvcMZP5oBEFcOBkDDanzp
+	 FPBs1NSyfYCXJJ7YZVSMVjGJczCAvUXyOhtmLnYpl5HBCdjLOg/u8VDQ9JVnLeRaLf9l3
+	 cdYAwYmU3RJFkXmSaKJFFmYO+MnMIEw5bgr/y5Op71cpvT66R9S7+n5ghvbbFL4a5ag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916513;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916516;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=8TAnJ7MwDdcnR2YhRBmhhXmD+1dJmxa+wEjVFhHZyNs=;
-	b=ggTJ9AgDhfN7lEQc5xd6MzjKBVE96ldF/u5oNRTrEYQ4Qc31D+CuND1VHH2LAOQQIsJ1
-	 XqY8iY7RnWtdauodVD9NcDNX0Z98N8iU5KSwqPgEmx/3ujjHzUsT0DPv5W3iOlBTxEFCp
-	 7x252O3k+p/xOayjALzSlC+wPkSlt37M+aS5pdPO9blOOm3Zq3kvOGz3EAxA3HwfDZdcv
-	 RHTSaDLToa2h54W0/HxWn8Xj+YIxl0Aq503BCfWQrYkwjoXfpjFyhurjBwqVO2IYKwzlL
-	 wcUYhnFLM9V2m7n5+FNeIWHUnM1+ZwSHoOvmBIcXUJUnYk6Dt5Kiko+P2Kop+K8RBvA==
+	bh=K6/WaihiVH2u616T0volgxg5590JkxvyaKEzEh1HDjo=;
+	b=TE485CGboYGJr31ouJkJyIpDN81UW6c+CrjoLOWDc+lpdfYTQ+joEfBR46/G1DGM7avC
+	 HeTVa/Y0xg23aUxYG6ZYcvNdYFaB4KYZqn5WWHBlNebOQ7O7ThCPHuORQ4zoVImyRuACK
+	 gSJR5QxXyrS7LSegGBASnj7Gh7fqkFj6MQiFSDlUNINTum/aqHuGyO1c0e31Leat9zu4A
+	 SZ93hBg47Kt7fDdl/MOb+nTK2MxqRBLUTlLFiyHHKdVqCoqkTbXwmk2ACAgA/AkSAIAYY
+	 +z0FAdFyczLuQDp8Pzg/2FcXfYhHXWQEUeq27WDYA1/QYlzFdFz/ZTkwGepm4EtWqYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=C7WLikNI;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pLZ9gISa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 176DF606A31D;
-	Thu, 10 Dec 2026 15:28:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2ABC606A31A;
+	Thu, 10 Dec 2026 15:28:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=C7WLikNI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 69C301F00A21;
-	Thu, 10 Dec 2026 15:28:32 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pLZ9gISa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 410F41F00A04;
+	Thu, 10 Dec 2026 15:28:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916512;
-	bh=8TAnJ7MwDdcnR2YhRBmhhXmD+1dJmxa+wEjVFhHZyNs=;
+	s=korg; t=1796916515;
+	bh=K6/WaihiVH2u616T0volgxg5590JkxvyaKEzEh1HDjo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=C7WLikNIhbezTCbPWQNILMIqbjppWHMMwPrVqstgQFU1hsTJSKUWbvmUL/trEuglD
-	 6lhHtUEATwwXToGWXttRZSacdpi8CDHMHMzeZRTmXaxATmRvMMX5gn8xau+1oJF5hZ
-	 /+818HUIgv7ITxp/8oJ/koq524dWmSExoviqqOv8=
+	b=pLZ9gISaaWuNhZrA68KfqRxOXS9vCPCCaG9sRZ7JdX4IHFXHHz/LFteud3VqIyWM+
+	 g6wS3FyybFvyEAvRmmQ91RDyAqIajTmV4lPbTdSnuHfpauK82r9ro/hdEWA8/KId6J
+	 yLWh0tHp7XT2OpJ/QRbHUjOJEiPE1M4awR6kTC74=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Chris Mason <mason@kernel.org>,
-	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>,
 	Lance Yang <lance.yang@linux.dev>,
+	Pedro Falcato <pfalcato@suse.de>,
 	"David Hildenbrand (Arm)" <david@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 403/502] mm/memfd: handle GUP pins more reliably when write-sealing
-Date: Thu, 10 Dec 2026 14:39:11 +0100
-Message-ID: <20261210134033.832253494@linuxfoundation.org>
+Subject: [PATCH 6.6 404/502] mm/mmu_gather: flush pending references early before the folio limit
+Date: Thu, 10 Dec 2026 14:39:12 +0100
+Message-ID: <20261210134033.861369461@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -72,73 +73,110 @@ Content-Transfer-Encoding: 8bit
 
 From: David Hildenbrand (Arm) <david@kernel.org>
 
-[ Upstream commit d369ba5a46c65c54b94c94713ca1fb4ad6a87ebf ]
+[ Upstream commit 317bd7d28b248fd4d4e14614d7c30b17a36ef4d7 ]
 
-memfd_wait_for_pins() detects GUP references by comparing a folio's
-actual refcount with its expected refcount. As spelled out by
-folio_expected_ref_count(), obtaining the expected refcount when there
-can be concurrent folio (un)mapping is racy.
+When a task zaps mappings (e.g., MADV_DONTNEED), it can drop the PT lock
+and defer dropping the folio references. In the meantime, page faults
+can refault pagecache folios, creating more references for the same
+folios. These deferred references can build up over multiple VMAs.
 
-So it is possible that a changing folio mapcount can race with our
-check for GUP references, and F_SEAL_WRITE might succeed even if there
-are some, allowing file contents to be modified after sealing.
+Let's just request a flush after enqueueing folios whose refcount reached
+a certain threshold. Start flushing well before new references are refused,
+regardless of the caller's privileges.
 
-For folios with a reliable pincount, detect FOLL_PIN references using
-folio_maybe_dma_pinned() before falling back to the refcount comparison.
-For small folios without that, the 1024 pinning BIAS makes it very hard
-(although not impossible) to misguide the refcount comparison.
+When returning "true" from __tlb_remove_folio_pages_size(), PTE zapping
+will flush the TLB before dropping the PT lock, but drop the references
+afterwards. Refaults can still race with that, but flushing early reduces
+the risk of letting others hit the limit.
 
-This improves FOLL_PIN detection for folios with a pincount. Handling
-FOLL_GET and small folios requires a more fundamental change.
+This is a temporary measure until we have something better.
 
-Fortunately, most interfaces that allow for GUP'ing such pages use
-FOLL_PIN, in particular interfaces using FOLL_LONGTERM. However, we
-still have some FOLL_GET leftovers ...
-
-Fixes: 05f65b5c7090 ("shm: wait for pins to be released when sealing")
+Reported-by: Chris Mason <mason@kernel.org>
+Fixes: 800d8c63b2e9 ("shmem: add huge pages support")
+Fixes: 99cb0dbd47a1 ("mm,thp: add read-only THP support for (non-shmem) FS")
+Fixes: 793917d997df ("mm/readahead: Add large folio readahead")
 Cc: stable@vger.kernel.org
-Cc: Chris Mason <mason@kernel.org>
-Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Link: https://patch.msgid.link/20261103-fixes_core_2-v1-1-f332954f1df4@kernel.org
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 Reviewed-by: Lance Yang <lance.yang@linux.dev>
+Reviewed-by: Pedro Falcato <pfalcato@suse.de>
+Link: https://patch.msgid.link/20261112-refcount_overflow_stable-v4-3-ad3deef0bd23@kernel.org
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-[ sashal: Applied the check inline in both the initial and retry scans because memfd_folio_has_extra_refs() is absent. ]
+[ sashal: Moved the refcount check from the multi-page folio path to just after each single-page enqueue in __tlb_remove_page_size(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- mm/memfd.c | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ include/asm-generic/tlb.h |  6 +++---
+ include/linux/mm.h        |  2 ++
+ mm/memory.c               |  4 ++--
+ mm/mmu_gather.c           | 10 ++++++----
+ 4 files changed, 13 insertions(+), 9 deletions(-)
 
-diff --git a/mm/memfd.c b/mm/memfd.c
-index 2ab352f60cd99..af7a18ffca8c1 100644
---- a/mm/memfd.c
-+++ b/mm/memfd.c
-@@ -44,8 +44,13 @@ static void memfd_tag_pins(struct xa_state *xas)
- 		    PageTransHuge(page) && !PageHuge(page))
- 			cache_count = HPAGE_PMD_NR;
+diff --git a/include/asm-generic/tlb.h b/include/asm-generic/tlb.h
+index 4a8a0e363af50..9cbcf89840ab9 100644
+--- a/include/asm-generic/tlb.h
++++ b/include/asm-generic/tlb.h
+@@ -72,9 +72,9 @@
+  *  - tlb_remove_page_size() / __tlb_remove_page_size()
+  *
+  *    __tlb_remove_page_size() is the basic primitive that queues a page for
+- *    freeing. __tlb_remove_page() assumes PAGE_SIZE. Both will return a
+- *    boolean indicating if the queue is (now) full and a call to
+- *    tlb_flush_mmu() is required.
++ *    freeing. __tlb_remove_page() assumes PAGE_SIZE. Both return true when
++ *    a call to tlb_flush_mmu() is required, either because the queue is
++ *    full or a folio is near its refcount limit.
+  *
+  *    tlb_remove_page() and tlb_remove_page_size() imply the call to
+  *    tlb_flush_mmu() when required and has no return value.
+diff --git a/include/linux/mm.h b/include/linux/mm.h
+index 8bce7f49b6e99..edd6e52e85ee2 100644
+--- a/include/linux/mm.h
++++ b/include/linux/mm.h
+@@ -1444,6 +1444,8 @@ static inline bool put_devmap_managed_page(struct page *page)
+ #define folio_ref_zero_or_close_to_overflow(folio) \
+ 	((unsigned int) folio_ref_count(folio) + 127u <= 127u)
  
-+		/*
-+		 * Use the precise pincount where available to avoid racy
-+		 * refcount comparisons.
-+		 */
- 		if (!xa_is_value(page) &&
--		    page_count(page) - total_mapcount(page) != cache_count)
-+		    ((PageCompound(page) && page_maybe_dma_pinned(page)) ||
-+		     page_count(page) - total_mapcount(page) != cache_count))
- 			xas_set_mark(xas, MEMFD_TAG_PINNED);
- 		if (cache_count != 1)
- 			xas_set(xas, page->index + cache_count);
-@@ -103,8 +108,9 @@ static int memfd_wait_for_pins(struct address_space *mapping)
- 			    PageTransHuge(page) && !PageHuge(page))
- 				cache_count = HPAGE_PMD_NR;
++#define FOLIO_REF_COUNT_FLUSH_LIMIT	(INT_MAX - (1U << 27))
++
+ /**
+  * folio_get - Increment the reference count on a folio.
+  * @folio: The folio.
+diff --git a/mm/memory.c b/mm/memory.c
+index a3f48457a2446..35a9457042bad 100644
+--- a/mm/memory.c
++++ b/mm/memory.c
+@@ -1523,8 +1523,8 @@ static unsigned long zap_pte_range(struct mmu_gather *tlb,
+ 	pte_unmap_unlock(start_pte, ptl);
  
--			if (!xa_is_value(page) && cache_count !=
--			    page_count(page) - total_mapcount(page)) {
-+			if (!xa_is_value(page) &&
-+			    ((PageCompound(page) && page_maybe_dma_pinned(page)) ||
-+			     page_count(page) - total_mapcount(page) != cache_count)) {
- 				/*
- 				 * On the last scan, we clean up all those tags
- 				 * we inserted; but make a note that we still
+ 	/*
+-	 * If we forced a TLB flush (either due to running out of
+-	 * batch buffers or because we needed to flush dirty TLB
++	 * If we forced a TLB flush (either to release batched
++	 * references or because we needed to flush dirty TLB
+ 	 * entries before releasing the ptl), free the batched
+ 	 * memory too. Come back again if we didn't do everything.
+ 	 */
+diff --git a/mm/mmu_gather.c b/mm/mmu_gather.c
+index f1989cdadca4a..985be8c34f903 100644
+--- a/mm/mmu_gather.c
++++ b/mm/mmu_gather.c
+@@ -126,11 +126,13 @@ bool __tlb_remove_page_size(struct mmu_gather *tlb, struct encoded_page *page, i
+ #endif
+ 
+ 	batch = tlb->active;
+-	/*
+-	 * Add the page and check if we are full. If so
+-	 * force a flush.
+-	 */
++	/* Add the page before deciding whether we need to flush. */
+ 	batch->encoded_pages[batch->nr++] = page;
++	/* Flush pending references well before the refcount can overflow. */
++	if (unlikely((unsigned int)page_count(encoded_page_ptr(page)) >=
++		     FOLIO_REF_COUNT_FLUSH_LIMIT))
++		return true;
++
+ 	if (batch->nr == batch->max) {
+ 		if (!tlb_next_batch(tlb))
+ 			return true;
 -- 
 2.53.0
 
