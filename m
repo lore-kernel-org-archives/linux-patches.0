@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915657;
-	b=f0eNgZKvJHfQi3VRV+wxasawYH4ecEAFzGiroz8WZa6JMRLedSsPeKhpmlgxEt4VyfK2
-	 kISUaFQrfSLLo7IVohLUcyd0hQ8o9OJTQfEscyZZ1i/QJvLToYAoD6IPvURA9d/x7iban
-	 P1zFpbHaihvTEcQ54JASEBj41ftj/+6U0rXbtTJphlG//dW65exNHxvvsX4H5g88Cq+yg
-	 6LyfgSxtvcrAXXosCYDyXvleS6zbQdJER8EbLT3h8Qk0HxMWgKWRlG/Bhjf/iPYAPzxlI
-	 S3VbteORSOJ3tmbgsImU18BuYbsloKYsGdbVE8lTwdtOdkNn5qsAxEohMiS+7Be7fFA==
+	t=1796915660;
+	b=jydWYF/1xwFAcIn/wLanCRjo6F/MWGHAwA9SCfIKo66XndHJprXQJ3OGsTccDSkLW1Gy
+	 GCmw7IZEry7Gt8/ZK5oCTHLXcAcY4PCpYLxysmPryM247N6qllsGUfAtrVwZZmoE5pn5P
+	 wLhFByMc2aDGkE2exke0iRoz0enXZILEH1VLX5m0E+4DxCpBBS0U0LKPF52fQI1P+DSy+
+	 lxAu/1IiWRljrfTwgo3B2ARTNqzcwAh0CZ5tnXS1/6W/fMxh4y8JHyGfdmeOVccywfenZ
+	 5cNUf8YFARxidhOG8v5sHpeWhIHoFJaZzNnzJj2W6Qjzuo80HpsQhDNS/NjaWazfN4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915657;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915660;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=61OlS+qPyojZajX8/BlBu5Z4USawDLb8xWyHCcBROQc=;
-	b=HmEfwwdmhOYcJnHdQxQXFXugKM9WMOGVnzReLiT/alh5vCLB8KrplphoY1/6dU6v1aac
-	 qo9I6kTVC+BSm+3mTsU+VD5o+rHSkTWveQLFzia+hZA73oFKL+zQbyVeNe8MpJGf7EJ0Z
-	 gCKVoQGjCcVKNfc2JHpALXLU7HesVRLW2lZSsYEVlCcqDMsa2rG8YWeNjj3RoKT7xQKtF
-	 hOqmoHUci30ppVjeytsH7YzwKo6GNND8BNO4ajIe3kOgWJik+8/RNOtPYJaucjGHRCiuf
-	 RWRjDAudn73Z8hYcUj1vnDw5hev3iiPgqEOwrQtmyZY9t5N5crOjjx0GVatlIdvWtHQ==
+	bh=mxP2GG6hkBQDMITSdxNrKMSEP8PjONjOz1PkSwxV9Mk=;
+	b=jopsuwx/MaOtVd4fRcQFjZC5iIw6cHPSkIZ7thIIAVc+jLI2EvnGWUBzFUwAFDFvLPFh
+	 /3veG/76frdzFug9BZTylygqOBJNIMAIPq7SspePKvDUpgLpKhKIFSAmU/9WXbQEi8Apb
+	 NwTwdFS7MPN+Iel38EHoA41R0zlgikdQHvJwCrPaJmORTt4sTvwxUI/0ZqWZiaSIkYN1A
+	 2qZgFof9ufvti8KhqvXZg+qrUgNC5sQoEyrTx2gCREDBHF+/41j28XEIxUG/YOR1A/I2Q
+	 up/oXW04pQhcI7NLuSe19gIDX3R+o2BIZCmJsEpMtgzh04HsChP5tQaiPwGcWXBjQGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wIFSXbQo;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1fUt9snr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B040606A31D;
-	Thu, 10 Dec 2026 15:14:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61A8D606A31A;
+	Thu, 10 Dec 2026 15:14:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wIFSXbQo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4CA161F0092B;
-	Thu, 10 Dec 2026 15:14:16 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1fUt9snr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 84D1F1F00936;
+	Thu, 10 Dec 2026 15:14:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915657;
-	bh=61OlS+qPyojZajX8/BlBu5Z4USawDLb8xWyHCcBROQc=;
+	s=korg; t=1796915660;
+	bh=mxP2GG6hkBQDMITSdxNrKMSEP8PjONjOz1PkSwxV9Mk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=wIFSXbQoIDj2qC6wgPEuBK1dKLyfEgr/Y4JT3R/eGX1ongHtv69u19CUUrylvKzK9
-	 3OzywAdoXG6jS6iTyHKJ+crVBnu8FlFNcgoWNNx3zkKJp4w+oUUQ5LsTU1k7Z3C32o
-	 78llXDjqnMXbeGKLYp/IzBDVOuhqBHmyiKGTQr9Y=
+	b=1fUt9snrpY+j6OrMwxaY/+conJ8juEz35ul+KkbOA98z7EAV2boyAezgQuOVLoLoF
+	 bNK08daWib36NFM+eWA5t+agHGATfDqsW0lobbERw0aAQwlKYu2fP8u35HITf0WfmO
+	 QMiR8uA/RrERHM6lNlgm2g+amlgNgZHmAXFVku1M=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Eddy Tsalolikhin <eddsterxyz@gmail.com>,
-	Kyle Zeng <kylebot@openai.com>,
-	Juan Agustin Niccolini <juanagusnicco@gmail.com>,
+	Kaixuan Li <kaixuan.li@ntu.edu.sg>,
+	Suyuan Wang <stevewong@hust.edu.cn>,
+	Tung Nguyen <tung.quang.nguyen@est.tech>,
 	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH 6.6 112/502] tls: set the copy cursor before cloning plaintext
-Date: Thu, 10 Dec 2026 14:34:20 +0100
-Message-ID: <20261210134026.180406904@linuxfoundation.org>
+Subject: [PATCH 6.6 113/502] tipc: restore write readiness when a sockets group goes away
+Date: Thu, 10 Dec 2026 14:34:21 +0100
+Message-ID: <20261210134026.205479050@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -69,77 +69,87 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Juan Agustin Niccolini <juanagusnicco@gmail.com>
+From: Suyuan Wang <stevewong@hust.edu.cn>
 
-commit 80a141905909ae1f46938180e7fb8c7291363c9a upstream.
+commit 39738c813c716c64a55767bfbe30da13f17e6dc3 upstream.
 
-tls_sw_sendmsg_locked() copies into the open record by cloning space
-with tls_clone_plaintext_msg() and filling it with
-sk_msg_memcopy_from_iter(), which starts at sg.curr and sg.copybreak
-as left by whatever last added to the record. The copy trusts other
-paths to leave that cursor in the right state, and they have not.
+tipc_group_create() sets tsk->group_is_open to false, and tipc_poll()
+only reports EPOLLOUT for a socket in TIPC_OPEN state when that flag is
+true. Commit 1b22bcad7e39 ("tipc: correct initial value for group
+congestion flag") made sure the flag is true for sockets that never
+join a group, since otherwise "SOCK_RDM/DGRAM sockets sending datagrams
+never receive POLLOUT".
 
-Since commit d829e9c4112b ("tls: convert to generic sk_msg interface"),
-the path that adds the caller's own pages (sendpage, later splice) did
-not move sg.curr, so the next copy wrote into those pages. Commit
-c5a595000e26 ("net: tls, update curr on splice as well") fixed that by
-making the splice path leave sg.curr at sg.end with copybreak 0. That
-is only correct if the clone adds a new element. sk_msg_clone() instead
-grows the last element when the cloned range is contiguous with it, so
-sg.end does not move, and the copy starts at an unused slot, wraps
-around the ring and writes from sg.start, into the spliced pages again.
+The flag is not set back when the group goes away again, though:
 
-The spliced pages can be page cache pages of a file the caller opened
-read-only, so an unprivileged user can change the cached contents of a
-file it cannot write.
+- tipc_group_create() clears the flag and then fails when the topology
+  subscription cannot be created, for example when TIPC_MAX_SUBSCR
+  subscriptions exist already;
+- tipc_sk_join() deletes the new group when tipc_sk_publish() fails,
+  for example when the node's publication limit is reached;
+- tipc_sk_leave() deletes the group while the flag may still be false,
+  e.g. because of group congestion, or because the group has no other
+  members yet.
 
-The copy path always appends after the data already in the record, so
-set the cursor there before cloning: on the last element with copybreak
-at its length, or at sg.start when the record is empty, as
-sk_msg_reset_curr() does. That holds whether the clone grows the last
-element or adds a new one, and it covers every path that adds to the
-record, whatever state it left the cursor in.
+In all three cases the socket is back to an ordinary RDM/DGRAM socket,
+but poll() never reports EPOLLOUT for it again. Before commit
+60c253069632 ("tipc: fix race between poll() and setsockopt()"),
+tipc_poll() also reported EPOLLOUT when tsk->group was NULL, so
+deleting the group was enough; since then the flag has to be reset.
 
-This is where the cursor should have been set all along. With it set
-here, the copy never depended on the splice path moving sg.curr, so
-neither the original bug nor the one introduced by its fix would
-have existed.
+Set tsk->group_is_open to true in these three places, as it is for a
+socket that never had a group, and call sk_write_space() so that a
+task already waiting for EPOLLOUT is woken up, as tipc_sk_filter_rcv()
+does when a group becomes open again.
 
-I found this bug during an LLM-based audit. Kyle Zeng and Eddy
-Tsalolikhin independently reported it before and are credited below.
+Found with a static analysis tool and checked by hand.
 
-Fixes: d829e9c4112b ("tls: convert to generic sk_msg interface")
-Fixes: c5a595000e26 ("net: tls, update curr on splice as well")
-Reported-by: Eddy Tsalolikhin <eddsterxyz@gmail.com>
-Reported-by: Kyle Zeng <kylebot@openai.com>
-Closes: https://lore.kernel.org/all/20261030042138.73739-1-kylebot@openai.com/
+Fixes: 60c253069632 ("tipc: fix race between poll() and setsockopt()")
 Cc: stable@vger.kernel.org
-Signed-off-by: Juan Agustin Niccolini <juanagusnicco@gmail.com>
-Link: https://patch.msgid.link/20261123063842.64536-1-juanagusnicco@gmail.com
+Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+Reviewed-by: Tung Nguyen <tung.quang.nguyen@est.tech>
+Link: https://patch.msgid.link/20261119-tipc-group-open-v1-1-cb725145da51@gmail.com
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/tls/tls_sw.c |   11 +++++++++++
- 1 file changed, 11 insertions(+)
+ net/tipc/socket.c |   10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
---- a/net/tls/tls_sw.c
-+++ b/net/tls/tls_sw.c
-@@ -349,6 +349,17 @@ static int tls_clone_plaintext_msg(struc
- 	 */
- 	skip = prot->prepend_size + msg_pl->sg.size;
- 
-+	if (msg_pl->sg.size) {
-+		u32 i = msg_pl->sg.end;
-+
-+		sk_msg_iter_var_prev(i);
-+		msg_pl->sg.curr = i;
-+		msg_pl->sg.copybreak = msg_pl->sg.data[i].length;
-+	} else {
-+		msg_pl->sg.curr = msg_pl->sg.start;
-+		msg_pl->sg.copybreak = 0;
+--- a/net/tipc/socket.c
++++ b/net/tipc/socket.c
+@@ -3103,8 +3103,12 @@ static int tipc_sk_join(struct tipc_sock
+ 	if (grp)
+ 		return -EACCES;
+ 	grp = tipc_group_create(net, tsk->portid, mreq, &tsk->group_is_open);
+-	if (!grp)
++	if (!grp) {
++		/* tipc_group_create() may have cleared it before failing */
++		tsk->group_is_open = true;
++		tsk->sk.sk_write_space(&tsk->sk);
+ 		return -ENOMEM;
 +	}
-+
- 	return sk_msg_clone(sk, msg_pl, msg_en, skip, len);
+ 	tsk->group = grp;
+ 	msg_set_lookup_scope(hdr, mreq->scope);
+ 	msg_set_nametype(hdr, mreq->type);
+@@ -3116,6 +3120,8 @@ static int tipc_sk_join(struct tipc_sock
+ 	if (rc) {
+ 		tipc_group_delete(net, grp);
+ 		tsk->group = NULL;
++		tsk->group_is_open = true;
++		tsk->sk.sk_write_space(&tsk->sk);
+ 		return rc;
+ 	}
+ 	/* Eliminate any risk that a broadcast overtakes sent JOINs */
+@@ -3139,7 +3145,9 @@ static int tipc_sk_leave(struct tipc_soc
+ 	ua.scope = scope;
+ 	tipc_group_delete(net, grp);
+ 	tsk->group = NULL;
++	tsk->group_is_open = true;
+ 	tipc_sk_withdraw(tsk, &ua);
++	tsk->sk.sk_write_space(&tsk->sk);
+ 	return 0;
  }
  
 
