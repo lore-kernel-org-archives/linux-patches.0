@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910862;
-	b=A+MDu+0quj1PESD+m1k/Bqyxh2xBvIePyPajRGzBHNJxADzHMKaGF2WSZOoxCNjbcQfN
-	 c5P7A3Ustf9Gx/3PNqGAIG42yV/AavGOysVr7IFyBG3Hpgaxm6pT6pTO/0LQTBVWHOyX4
-	 MeWzkxH44QLv8ql2wFiNr6mpyp/cpNYtbp6LekgyvnmK/+fB1j6ZtW+OBjqRiVb/576+U
-	 uLCV6vRRWgc7CbcpsNxBZVDM7JR3jKEDMqe1t3wArBIq5EHnMIGQD/cVxzp4YRweHCbrk
-	 ApMeDBInkszyErJfFr3NOymvIiqpKGB3XZN1x2DlZ6iXJ7J/IOVNEF2tkT6TPK424ng==
+	t=1796910865;
+	b=g2p2jY5fuApA6ZSYF+KEH5RRZW0ltXxBC74xa3f+3waUxs8c3zYpUwEfeYiLOtn2P0y9
+	 d4CDaw0mfX/oM/94HbxRKd3IKlAY0mD33p03nI8t2A3WofBctzNe724GRFcvgPVAKBKUO
+	 OD8Yxm/7RcpHgvdv77Pn8sstTQOI9OUhxewVcukvojtB5YK6TmDtdXVDxDuIFUrHrQYkt
+	 Z9uA5VYq9+3eROld24WHFGlYT5PEbzfw/vgbmtMAl/ftM7VJLgZ74Twypp7VbaKWVP9Jc
+	 BRgoF5NiKB5sBA3VGuX2vCJK564BuOgxJtuibkS6unaoT58Toma/QMQh7D2c+GVt9VA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910862;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910865;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=uCrjBj1gAyTXtsNq2bGgw587Yn+14ewRSpYiyffE0fk=;
-	b=t2C4bH9DeCmQDrOsIz8AnKBa+1BBRZcWbK7npejYU5zZJhNk65LlGVRUuWkuqGVvJHXe
-	 GV9Mf65kXRoLDox39+tvvYCFpmSjDfaTw6Jkg6DSmqxn9oWRqM31cG71Mu/P1XABCZ7ro
-	 7bD+5E/keivOv7UruaQUu3Hl8TRysFTOlCNl/jJyTFkolsXg9AIFeFkHYkNfRnJ6bqEdq
-	 N1lWDWrOBhpXq/INrFENdbHtL/BWGvHJjyOw+EYFmrJFkLA9L7piQ/Ttqv31oNwUtQyC/
-	 VLjj3kqcm5lrUMEyivIlR3lgnRgVbCjpZhrsULqxNdna4wmwctc97TawLoA8gKuU4fg==
+	bh=HH2vkWdfBe3SO7eQrXYudfyDHz3mKWRwZ9qof5xjPnw=;
+	b=butIEjgc/Gy2Jn8+54CZZ82a8u9G2GnftengT4JL1SMQ2T1iNhD94jHFj6tY4fgqxfEy
+	 LoW1D5lJYNZ2yU9qT7LOq+sif4iNoT8IcyNc/d2EPsVCIJSiAlNbP3zC87O1UpC1MSXBK
+	 QHvWx5biZgCNY5ueRI/3m2QbpEKMNhuOq3YdKrdFfyj7sL+UR+veEX1UXp0RddoreFBbU
+	 Vtu7QEyPow0LmwBPtXHml98i4kfV3tzRtdVtyJMmyunMqe9nN4NdSrAKE9JCb+aR64gSf
+	 D4m5UCVAZBzm/HA1lrzlowGppOrTK6kF8Dsgz3uGy7mHDFwokBwzsdDTDHtch4JxthA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="H/E0QYm9";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=O6N6nf+z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88734606A31A;
-	Thu, 10 Dec 2026 13:54:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5040E606A325;
+	Thu, 10 Dec 2026 13:54:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H/E0QYm9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC24C1F0092B;
-	Thu, 10 Dec 2026 13:54:21 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=O6N6nf+z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A35821F0092B;
+	Thu, 10 Dec 2026 13:54:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910862;
-	bh=uCrjBj1gAyTXtsNq2bGgw587Yn+14ewRSpYiyffE0fk=;
+	s=korg; t=1796910865;
+	bh=HH2vkWdfBe3SO7eQrXYudfyDHz3mKWRwZ9qof5xjPnw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=H/E0QYm9cI+GaCtV0KFiqZfLx7a83lTTesX3DOfONFv4DhKciNwHoYf4NM1xKHckq
-	 PNyVCXHV+ptc4OZX0MLES1lWI5bWwPJlwenVCqrNyfvyOL6Xf3oR/UNi0X7t/uxTpz
-	 WPvynOoM1O2+Fw/mI4S8xga2vW+jryjVapfRHpTM=
+	b=O6N6nf+zzMXP09Yr3DZ5j/ggXl3k6EzO9bdiK+E5U83eqly4KzSGHQBT94D/DK8nP
+	 vyKx5ufwbhIps96rjPcZtK6RQVyZ2X2jZNbhamK6qr86ED/hNjN8raemnupinCraa+
+	 yVrqBQYawPGW81LiTj1hr16rcKSuE8U3mz941S3o=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jin Qi <jinvas@126.com>,
-	Tariq Toukan <tariqt@nvidia.com>,
-	Daniel Machon <daniel.machon@microchip.com>,
+	Sihyeon Park <me@7xz.dev>,
 	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 263/509] net/mlx5e: fix NULL pointer dereference in arfs_create_groups()
-Date: Thu, 10 Dec 2026 14:36:50 +0100
-Message-ID: <20261210134030.337603284@linuxfoundation.org>
+Subject: [PATCH 7.3 264/509] net/ncsi: bound channel walks by a valid Channel Count
+Date: Thu, 10 Dec 2026 14:36:51 +0100
+Message-ID: <20261210134030.363223360@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -70,94 +68,129 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jin Qi <jinvas@126.com>
+From: Sihyeon Park <me@7xz.dev>
 
-[ Upstream commit 21a41535cf1730fb2dceed58d6fbd53f6d297f8a ]
+[ Upstream commit c37dc36c4bfbf145289be686bd5fe8950c66d83e ]
 
-arfs_create_groups() creates up to two flow groups in ft->g[], and
-increments ft->num_groups for each group that was created successfully.
-If creating the second group fails, the error path frees ft->g and sets
-it to NULL, but leaves ft->num_groups at 1.
+ncsi_probe_channel() and ncsi_suspend_channel() (state
+ncsi_dev_state_suspend_gls) walk the channels of a package by
+incrementing ndp->channel_probe_id until it equals ndp->channel_count.
+channel_count is a single device-wide value, copied unchecked from the
+Channel Count field of the most recent Get Capabilities response in
+ncsi_rsp_handler_gc(). A controller reporting a value outside the valid
+range breaks these walks:
 
-The only caller, arfs_create_table(), calls mlx5e_destroy_flow_table() on
-the error path, which calls mlx5e_destroy_groups(). The latter walks
-ft->g[] from ft->num_groups - 1 down to 0 and dereferences ft->g[0].
-Since ft->g was freed and set to NULL, this is a NULL pointer
-dereference, and the kernel oopses.
+- Channel Count 0: in the suspend_gls state channel_probe_id is already
+  1 when it is first compared, so the walk never ends. The driver keeps
+  sending Get Link Status to channel IDs 0, 1, 2, ..., a single
+  link-down AEN never completes the reconfiguration, and NC-SI does not
+  recover when the link returns. A down/up/down flap in that window also
+  logs "Wrong NCSI state 0x100 in workqueue" and stops channel
+  monitoring. Because the value is not reset between packages, the next
+  package's probe also stops after Clear Initial State on channel 0,
+  so its version, capabilities and link state are never read.
 
-The same error path also leaks the flow group that was created
-successfully before the failure, since ft->g is freed without the group
-being destroyed.
+- Channel Count above NCSI_RESERVED_CHANNEL: the walks send commands to
+  channel IDs past the 5-bit channel field. NCSI_TO_CHANNEL() does not
+  mask the channel, so channel 31 becomes the reserved channel and
+  channel 32 on package 0 goes out as package 1, channel 0. If a second
+  package answers that Clear Initial State before it has been added by
+  the Select Package response, ncsi_rsp_handler_cis() calls
+  ncsi_add_channel() with a NULL package and the kernel oopses.
 
-Freeing ft->g here was added by commit 3c6d5189246f ("net/mlx5e: fix a
-double-free in arfs_create_groups"). Before that commit, the group
-failure path did not touch ft->g at all, so the caller destroyed the
-flow groups that had been created and then freed the array. That
-commit fixed a double free in the allocation failure path by freeing
-ft->g here as well, and in doing so changed the group failure path
-too.
+DSP0222 defines Channel Count as the number of channels the controller
+supports, so a conforming controller reports a value from 1 to 31; these
+are robustness fixes for non-conforming controllers, firmware bugs and
+emulators (libslirp's NC-SI responder, used by QEMU user networking on
+the Aspeed machines, reports 0).
 
-Rather than also resetting ft->num_groups, leave the free of ft->g to
-the caller: mlx5e_destroy_flow_table() frees ft->g exactly once, and
-also destroys the flow groups that were created. This fixes the NULL
-pointer dereference and the leak, while keeping the double free fixed.
+Clamp the stored value to [1, NCSI_RESERVED_CHANNEL] and warn when the
+controller reports something else: a controller that answered on a
+channel has at least one, and channel IDs stop at 0x1e. Also terminate
+both walks with ">=" instead of "==", so that a later Get Capabilities
+response that lowers channel_count in the middle of a walk cannot make
+it run past the new bound.
 
-The bug was hit on a virtual mlx5 device whose firmware answers host
-mailbox commands. The device took longer than the firmware's own
-timeout to answer one CREATE_FLOW_GROUP command, so the firmware
-reported the command as failed even though the device had completed it.
-The host then took the error path and oopsed:
+Tested on QEMU 11.1.3 romulus-bmc (aspeed_g5_defconfig; unpatched: net
+tree at e203d8a4751d, patched: af6737b90668, no net/ncsi changes in
+between) with a minimal initramfs and a loopback NC-SI controller
+emulator with one or two packages of one channel each (pN = Channel
+Count reported by package N):
 
-  Oops [#1]
-  epc : mlx5e_destroy_groups+0x38/0x6c
-   ra : mlx5e_destroy_flow_table+0x10/0x30
-  status: 0000000200000120 badaddr: 0000000000000000 cause: 000000000000000d
+  kernel     count       event   result
+  unpatched  p0=33, p1=1  boot    oops: ncsi_add_channel(NULL package)
+  patched    p0=33, p1=1  boot    warning; p0 and p1 probed normally
+  unpatched  p0=0,  p1=1  boot    p1 channel 0 gets CIS only
+  patched    p0=0,  p1=1  boot    warning; p1 gets CIS, GVI, GC, GLS
+  unpatched  p0=0         A, B    no recovery (GLS to ch 0,1,2,...)
+  patched    p0=0         A, B    recovers; same commands as count 1
+  patched    p0=1         A, B    unchanged; ch0 GLS 58 per 60 s
 
-Note that the host oopses on any error returned by CREATE_FLOW_GROUP,
-no matter where the error comes from, so the trigger is not specific to
-that firmware.
+(A) link-down AEN, link-up 15 s later; (B) down, up, down 0.5 s apart,
+link-up 15 s later; measured 180 s after the final link-up.
 
-The fix has not been tested: the patched kernel was not booted, only the
-original crash was reproduced.
+(CIS: Clear Initial State, GVI: Get Version ID, GC: Get Capabilities,
+GLS: Get Link Status)
 
-Fixes: 3c6d5189246f ("net/mlx5e: fix a double-free in arfs_create_groups")
-Signed-off-by: Jin Qi <jinvas@126.com>
-Reviewed-by: Tariq Toukan <tariqt@nvidia.com>
-Reviewed-by: Daniel Machon <daniel.machon@microchip.com>
-Link: https://patch.msgid.link/20261124091455.1714-2-jinvas@126.com
+An AI coding assistant (Claude Code) was used to analyze the problem,
+reproduce it in QEMU and draft this patch; I reviewed the change and
+the test results.
+
+Fixes: e85e271dec02 ("net/ncsi: Fix the multi thread manner of NCSI driver")
+Signed-off-by: Sihyeon Park <me@7xz.dev>
+Link: https://patch.msgid.link/20261123122732.2971-1-me@7xz.dev
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/mellanox/mlx5/core/en_arfs.c | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+ net/ncsi/ncsi-manage.c |  4 ++--
+ net/ncsi/ncsi-rsp.c    | 12 +++++++++++-
+ 2 files changed, 13 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_arfs.c b/drivers/net/ethernet/mellanox/mlx5/core/en_arfs.c
-index c5e62d7d4908c..6baffc76de3a0 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_arfs.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_arfs.c
-@@ -265,10 +265,8 @@ static int arfs_create_groups(struct mlx5e_flow_table *ft,
- 		return -ENOMEM;
+diff --git a/net/ncsi/ncsi-manage.c b/net/ncsi/ncsi-manage.c
+index 54d0df0a9efe6..c43449ec6f8eb 100644
+--- a/net/ncsi/ncsi-manage.c
++++ b/net/ncsi/ncsi-manage.c
+@@ -520,7 +520,7 @@ static void ncsi_suspend_channel(struct ncsi_dev_priv *ndp)
+ 			goto error;
+ 		ndp->channel_probe_id++;
  
- 	in = kvzalloc(inlen, GFP_KERNEL);
--	if (!in) {
--		err = -ENOMEM;
--		goto err_free_g;
--	}
-+	if (!in)
-+		return -ENOMEM;
+-		if (ndp->channel_probe_id == ndp->channel_count) {
++		if (ndp->channel_probe_id >= ndp->channel_count) {
+ 			ndp->channel_probe_id = 0;
+ 			nd->state = ncsi_dev_state_suspend_dcnt;
+ 		}
+@@ -1491,7 +1491,7 @@ static void ncsi_probe_channel(struct ncsi_dev_priv *ndp)
+ 			ndp->channel_probe_id++;
+ 		}
  
- 	mc = MLX5_ADDR_OF(create_flow_group_in, in, match_criteria);
- 	outer_headers_c = MLX5_ADDR_OF(fte_match_param, mc,
-@@ -338,9 +336,6 @@ static int arfs_create_groups(struct mlx5e_flow_table *ft,
- 	ft->g[ft->num_groups] = NULL;
- err_free_in:
- 	kvfree(in);
--err_free_g:
--	kfree(ft->g);
--	ft->g = NULL;
- 	return err;
+-		if (ndp->channel_probe_id == ndp->channel_count) {
++		if (ndp->channel_probe_id >= ndp->channel_count) {
+ 			ndp->channel_probe_id = 0;
+ 			nd->state = ncsi_dev_state_probe_dp;
+ 		}
+diff --git a/net/ncsi/ncsi-rsp.c b/net/ncsi/ncsi-rsp.c
+index fbd84bc8026a3..1e5a880d6348b 100644
+--- a/net/ncsi/ncsi-rsp.c
++++ b/net/ncsi/ncsi-rsp.c
+@@ -830,7 +830,17 @@ static int ncsi_rsp_handler_gc(struct ncsi_request *nr)
+ 	 */
+ 	nc->vlan_filter.bitmap = U64_MAX;
+ 	nc->vlan_filter.n_vids = rsp->vlan_cnt;
+-	np->ndp->channel_count = rsp->channel_cnt;
++	/* Channel Count bounds the per-channel walks in ncsi-manage.c, and
++	 * the channel ID is only 5 bits wide with 0x1f reserved. A controller
++	 * that answered on this channel has at least one channel, so keep
++	 * the value in [1, NCSI_RESERVED_CHANNEL].
++	 */
++	if (!rsp->channel_cnt || rsp->channel_cnt > NCSI_RESERVED_CHANNEL)
++		netdev_warn(ndp->ndev.dev,
++			    "NCSI: Package %u reports invalid Channel Count %u\n",
++			    np->id, rsp->channel_cnt);
++	ndp->channel_count = clamp_t(unsigned char, rsp->channel_cnt, 1,
++				     NCSI_RESERVED_CHANNEL);
+ 
+ 	return 0;
  }
- 
 -- 
 2.53.0
 
