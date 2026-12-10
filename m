@@ -1,51 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917936;
-	b=ivBszw1I+WOgyC07AfGkgzvNkatlfX4ZBRezID2OMf27GyoGnYRpTIXhk5GeGnqq7Gj7
-	 fuNfxLW0IPLp/uIPsd5HJzPSuzHA+CT5jMvMsipdcbGAbcs6pddijfeeEt/OUHLD2FZs+
-	 bIR75pR9Ll4J6fPVLj4kEH+16p2bFo4FysJQJ5uaZg5VY/SUmuxbYNa6wPWJoxMBOPzSg
-	 YgyWRXouMemUH1IxogLC+Y0rZ33ngo0zR2ZTT+qZKqj4mNKIoAOhqGKZWP8wUJahGiiNH
-	 REGfiymZPry8xVgT3xxCSF4APLd7avT9dtIcZIMuL0gFCGxsh3Jc+Mg1/UDL7oqCjyA==
+	t=1796917939;
+	b=0CV1918AyWH2PZ5tRFaTmmtFrevl32BAwCndSJFE26cDKnSDIxsfHKAlbKQVdZA46haU
+	 98eV/H45sA7ctmw/oMMB3KUoxmR2VaUlz894B+jYcXBoLsC9Xg+Wb69AUEYD6rqPry6w7
+	 xQ9QW1RFlfFx8N0/5bbCemdBscqVelKWEE2AHOgN0jjz4MRYhv4e7LQO8HxtJvnCc24fU
+	 1n+CPAVbqDzX58NbAK5iK1qQJYc5zz59FBYah9DGlVsE9SLEdRLrgXYLm5x3AzoAiyO9P
+	 R1Q4isrGuW6tV4NcOzro5CWROT3NZgg18xXYxdinXkieip+9uujZdEmLmuyxw66QnEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917936;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917939;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=1lSRm6n1vqkxjb79NJ+d8bwk2gHWslEZ0VAmKQa4TdA=;
-	b=VXw6vch/6wmCAWL5sKzYIoaSrW3mFJODTtL5FKFn0t+DkcnTLG8Z6A/Owrkk200zvfYk
-	 yKyHHXCPf5nWXR0nQ4+Bvawy2MVjGFEgjaHopftYFDPrLlepW8qRerSFhxmOJq3wgo33f
-	 50J+YLenOi9h3HSmS7NW25THVxh0JabQGbT5kC8Pxky7LkDilrLgXttETuQo0NMpgMBo9
-	 PottWBR9SKsjnNsooOHwZel8XWims74ek40kgBntXNjRLeVhtzVWD1dYbBL+SWFJ9nFMK
-	 P+4yBHZb5fef76LrG80/BUzYZBDTEPTyhCZpjKnCd7UENMyzqvcgut+F+ndHMlnouwg==
+	bh=70VGzSCNZihyQAGyHHtWOvRoqjrgyCUogmzO2EWaypE=;
+	b=ARmq8fttCiNXiot6Ox+pYqYxAzO/77vvjV+2aChW1SeeT/3HDHMI9vWPypuRIazhayVG
+	 cmk+tbfyDOxzejEef+uUcCq17/Dbwhw+oNAknsgaAIotFxZ08Oac/E1VSM1+KaKCqGwje
+	 2EDEz82tGsZsO6NSo2gCr9MZH9qQCMM7ZwlutM1oWU3MHaXbveL+9VBriG1kA1VnMqw+e
+	 ILv5rSxSSyGV5AGuFATBI5rWxvc20+gEhI0Iz/6d55egDgmXWYbWkb9N3aHMk0HA+U27s
+	 JfN9n5pKxf7kSquAWiZ02h/nKAygeb2kN786V7KAgyrsRkhgIHwz9rdPCbSaxqq5gVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="eAKLr/sH";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0qykUWAe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED0CC606A31D;
-	Thu, 10 Dec 2026 15:52:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1219606A31A;
+	Thu, 10 Dec 2026 15:52:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eAKLr/sH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F1CE1F0092B;
-	Thu, 10 Dec 2026 15:52:15 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0qykUWAe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F03A1F0092B;
+	Thu, 10 Dec 2026 15:52:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917935;
-	bh=1lSRm6n1vqkxjb79NJ+d8bwk2gHWslEZ0VAmKQa4TdA=;
+	s=korg; t=1796917938;
+	bh=70VGzSCNZihyQAGyHHtWOvRoqjrgyCUogmzO2EWaypE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=eAKLr/sHS6EFauwr7MD6sj4zpDtUrjTGKul/+RWYZoIPRa+s8JuLe6ytm1vCa0L6/
-	 l3dP6kcrNLnnEfEUczIYvBdNmPKf3EgcKX2T0c+tBNHSGTnJ8NorVyceUg0Q4cogZp
-	 v6Mpg3M1rGozh0bY/a6cmvjiKoUP6h4fL7HHAzQM=
+	b=0qykUWAeGKhJ7L82SqcdOqVT22qlleagPF/ipYhvtCWxJPLkvS5mt7O3OIMBKyGKC
+	 Y8xvTgt9cYyPSiBT5n9TKxO2guFVdLhWX42Y190HnCErK9Yjr9kJfxi/RO4JRN6K2m
+	 fM366kFcHPrXE9EXlI44GzUNmEjnevhAufZupyKU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	yong liu <pkfxxxing@gmail.com>,
-	"Martin K. Petersen (Oracle)" <mkp@kernel.org>
-Subject: [PATCH 6.1 407/443] scsi: target: core: Disable protection processing for zero-block transfers
-Date: Thu, 10 Dec 2026 14:40:10 +0100
-Message-ID: <20261210134030.880434188@linuxfoundation.org>
+	stable <stable@kernel.org>,
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>,
+	YuanZhe Liu <25031212351@stu.xidian.edu.cn>,
+	Alan Stern <stern@rowland.harvard.edu>
+Subject: [PATCH 6.1 408/443] usb: storage: shuttle_usbat: set the ATA sector size at device init
+Date: Thu, 10 Dec 2026 14:40:11 +0100
+Message-ID: <20261210134030.905761813@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -67,51 +70,67 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: yong liu <pkfxxxing@gmail.com>
+From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
 
-commit 6b745a4ae88a38871421eef2fd995cd308abce0a upstream.
+commit 39cbb13df4c3eebd3285407ea3c6df0ad7f22136 upstream.
 
-A READ(10) with its TRANSFER LENGTH field set to zero on a PI-enabled LUN
-can select TARGET_PROT_DIN_STRIP while leaving cmd->prot_length at
-zero. transport_generic_new_cmd() then allocates an empty protection
-scatterlist, causing a target-side Oops, which can also lead to
-use-after-free during subsequent iSCSI connection cleanup. A logged-in
-iSCSI initiator can trigger this on a FILEIO LUN with protection
-information enabled.
+usbat_flash_read_data() and usbat_flash_write_data() divide the transfer
+length by info->ssize to turn it into an ATA sector count.  info->ssize is
+only assigned in the READ CAPACITY handler, so it is still zero when a
+read request arrives earlier.
 
-After validating PROTECT, reset the protection operation, type and checks
-for zero-block commands in sbc_check_prot(). This avoids the empty
-allocation and prevents backends and fabrics from selecting PI processing
-without a protection payload. Preserve the existing data-length adjustment
-for commands carrying PI over the wire.
+Such a request is sent during device scan: sd_probe() starts with
+media_present set and usb-storage sets read_before_ms for every device, so
+sd_revalidate_disk() calls sd_read_block_zero() right after
+sd_read_capacity(), even when READ CAPACITY failed, because
+read_capacity_error() deliberately keeps media_present set for drives that
+fail it with media loaded.  A CompactFlash reader that does not complete
+the READ CAPACITY sequence, for example because a register access is
+stalled, therefore reaches usbat_flash_read_data() with info->ssize == 0:
 
-The issue was discovered and fixed by Qihoo 360's Tulongfeng multi-agent
-system.
+  Oops: divide error
+  RIP: 0010:usbat_flash_read_data+0x2a4/0x5c0
 
-Fixes: 5835812f13e5 ("target: ensure se_cmd->t_prot_sg is allocated when required")
-Cc: stable@vger.kernel.org
-Signed-off-by: yong liu <pkfxxxing@gmail.com>
-Link: https://patch.msgid.link/20261111030544.1216434-1-pkfxxxing@gmail.com
-Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
+The ATA sector size of these readers is fixed at 512 bytes, so record it
+when the USBAT flash transport is selected, instead of waiting for a READ
+CAPACITY command to succeed.  The datafab and jumpshot drivers, which
+share this code, already set it during device identification for the same
+reason.
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Cc: stable <stable@kernel.org>
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+Acked-by: Alan Stern <stern@rowland.harvard.edu>
+Link: https://patch.msgid.link/20261117012707.5858-1-25031212351@stu.xidian.edu.cn
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/target/target_core_sbc.c |    6 ++++++
- 1 file changed, 6 insertions(+)
+ drivers/usb/storage/shuttle_usbat.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
---- a/drivers/target/target_core_sbc.c
-+++ b/drivers/target/target_core_sbc.c
-@@ -718,6 +718,12 @@ sbc_check_prot(struct se_device *dev, st
- 	if (sbc_set_prot_op_checks(protect, fabric_prot, pi_prot_type, is_write, cmd))
- 		return TCM_INVALID_CDB_FIELD;
+--- a/drivers/usb/storage/shuttle_usbat.c
++++ b/drivers/usb/storage/shuttle_usbat.c
+@@ -1038,6 +1038,8 @@ static int usbat_set_transport(struct us
+ 		break;
  
-+	if (!sectors) {
-+		cmd->prot_op = TARGET_PROT_NORMAL;
-+		cmd->prot_checks = 0;
-+		pi_prot_type = TARGET_DIF_TYPE0_PROT;
-+	}
-+
- 	cmd->prot_type = pi_prot_type;
- 	cmd->prot_length = dev->prot_length * sectors;
+ 	case USBAT_DEV_FLASH:
++		/* The ATA sector size of these readers is fixed at 512 bytes */
++		info->ssize = 0x200;
+ 		us->transport = usbat_flash_transport;
+ 		break;
+ 	}
+@@ -1703,8 +1705,6 @@ static int usbat_flash_transport(struct
+ 		if (rc != USB_STOR_TRANSPORT_GOOD)
+ 			return rc;
+ 
+-		/* hard coded 512 byte sectors as per ATA spec */
+-		info->ssize = 0x200;
+ 		usb_stor_dbg(us, "READ_CAPACITY: %ld sectors, %ld bytes per sector\n",
+ 			     info->sectors, info->ssize);
  
 
 
