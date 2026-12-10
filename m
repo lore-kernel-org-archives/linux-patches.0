@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913408;
-	b=wCv+2O6HzBDMEKFw4DRWzWK1WzMaDTEs8TQCnsoR1Flal3eGv6okyICJeM9kOl73uBMt
-	 ++V6kMhEGRCdKpWYAuyAjbO1WlHaQ6gcRbrLXO7wglMhC3cL/rpDAn8SxQejHTiky6Jbm
-	 NKXd8ZcweN3YBUyi/BNqgWArSY237iSy/oZCDhXn1ajIbUhm7oDzEIamcno0dUE2vM2Es
-	 Y95HB/2+/c5pj0xSK9DT26AEVybjhw68tBLqQp9BvGewqoWjVJQDr20oto2FCTplcsQpU
-	 CrSYnAgFkeMMfA+lWGc3f14IOq7BgNfyCVyKDn5uQXq1m551wN5oVSC0OCHd04a0WEw==
+	t=1796913411;
+	b=SSijm37HflMP5O5w9Sp7a9bp4+97FOzWMTGDX3Zz+4+n+VxvV5KBMTDv9gf2IpAi3iog
+	 2ZH8Uz65HU6BIvzisqv1jAg+deLwO/vtJcohghWeCKbphiq+JiW1hRJJ9pebnTpzqsu5G
+	 /DpAurTsGo+01zt83+/fK1RqfHriUWUu3t53NK2KaB1JlidntUBiW3L9HC4apSjXj6zLh
+	 ktBr5yUjUptBzdMO8Uz08+XDoJuDxKtCXkr2fPw/O3/+hRHpSiEwS8Dm2+Y/VKDLShqJp
+	 OXXukP/FomNtPC9wjjl3cKovxFrvFq/xymXKzWUYsXau4JDelMvNhy+tXAAGoeAU1ng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913408;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913411;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Zmjo+vF52Vh0OX8MME2LaKiEIO2fDChKA65odg/k/mI=;
-	b=AcCxZ0WfCJXrHiS6/3AXRDtGduBN7V9BDxAVGLsCsihc9/vAPkNN4nE64KDBIgGViS4P
-	 oWEJ6h4373Zdb5znwgyLe4N6yQ17qWhh2a/eaTTcx34660zACsQGTY1n/m6fS0W6Rsg8N
-	 KDKEJe3Uau0k1kjSa0bqmw90042k9gkbQk92cg/Pq/G7sJSHoQwzUalvLpvMZNIRrrBJa
-	 ZPIuwrDE3LvWxLijmnpyosB47OJCHKJYeJHuG4zp8lQ9MrL0enIDomoY1f1wZ+SAKSCgv
-	 zpvyxlqTDaveuWu4nwPT7YzPfW6h/rUFfyl+jBTi6e2DkbLxVahIqn+lnToDoapFanA==
+	bh=i0CaQdPOOC+NR3FGURgWnfvwr+AJOyl4wMzoyHCvNTs=;
+	b=neIPJY/OQCtDQ4nXUN/BV69+RoxWavDpZIMqXCmN8lhju+zjb16eGZadcng1UrOZYjMY
+	 sX8zo1VSj8ZIiXpQ1ujamkc5azOw34DANJJ7i9chie7FR0vQc0U0NHRMl4wBWnu0Hp+sv
+	 b3wDwAQoAzrrYFpvTY+2xQ6RcH+wVOB6qnlt+46VcU/dsATy7o6vH8ihhRuA7BdFgp71V
+	 lg0qfrZok1vjXHW1FNDP2N1w1TUTHVodXNYdvk63vjNWDAa22ONeS3cKxcfR4gadlZg0A
+	 FfM96EvGbmqPpyb8LP+NgJh6t4+3VQIgzRQDC5aZfa4PsyCqhd2cZfbVJs3RwBCFecw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NUM7CtiK;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IE2YB9dc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D2A3606A31D;
-	Thu, 10 Dec 2026 14:36:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EFF5606A31D;
+	Thu, 10 Dec 2026 14:36:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NUM7CtiK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDEED1F0092B;
-	Thu, 10 Dec 2026 14:36:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IE2YB9dc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C183C1F0092B;
+	Thu, 10 Dec 2026 14:36:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913408;
-	bh=Zmjo+vF52Vh0OX8MME2LaKiEIO2fDChKA65odg/k/mI=;
+	s=korg; t=1796913411;
+	bh=i0CaQdPOOC+NR3FGURgWnfvwr+AJOyl4wMzoyHCvNTs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NUM7CtiKl5CHzVDmi4qFw6IAajLVtFygzDVVlochz2B5SUhJEhoNPIdJro8pFX3sq
-	 5/4spCUg1QxdspzVdpPSs6ld4hbtEeBmsOI540cDOlunpgACMBiaZnJZpbi9Td2ty4
-	 sQ8CRBTRHpRFMeupIvCQv8Y2b9V6DvTgfb6BzVyQ=
+	b=IE2YB9dcqRnyLR75QV1pf6MsGcNE0Ouv+vPgdCirtO6p9KAl2Ac3sNUPBWP+LDhkl
+	 Ez6TtarHhLiI0YzAZj0gqLU0JLtvBpi3Oz44GPmsk2Vvgtn/D3QoP4mSoMGiBK+OQ1
+	 uv+SipV/OUWmSVhmtHL4NBRR1zNxUMSTjq+vOu94=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Yehyeong Lee <yhlee@isslab.korea.ac.kr>,
+	Lauri Gates <lauri.gates@gmail.com>,
+	Carlos Maiolino <cmaiolino@redhat.com>,
 	Christoph Hellwig <hch@lst.de>,
-	Hannes Reinecke <hare@kernel.org>,
-	Keith Busch <kbusch@kernel.org>
-Subject: [PATCH 6.18 487/588] nvme: reject a controller type change on reinitialization
-Date: Thu, 10 Dec 2026 14:39:19 +0100
-Message-ID: <20261210134044.306882114@linuxfoundation.org>
+	Carlos Maiolino <cem@kernel.org>
+Subject: [PATCH 6.18 488/588] xfs: force all shared extent swap to use rmap shared path
+Date: Thu, 10 Dec 2026 14:39:20 +0100
+Message-ID: <20261210134044.330438050@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -69,89 +69,127 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
+From: Carlos Maiolino <cem@kernel.org>
 
-commit b7fa6736fdffd4a04ba18f4c96d926b4e96b66a5 upstream.
+commit c4f79502c168f1694109ab91afa5e57a678787e1 upstream.
 
-nvme_init_identify() caches id->cntrltype on every initialization, and the
-Identify Controller data is read again on every reconnect.  A fabrics
-controller that reported itself as an I/O controller on the first connect
-can therefore report itself as an administrative controller on a reconnect,
-after its namespaces are in use.
+Currently when swapping inodes with shared extents in a rmap enabled FS,
+we enforce the rmap updates to use the rmap_shared path only when the
+target inode has shared extents, but we should also be using the
+rmap_shared path for the case when only the source inode's extent is
+shared.
 
-nvme_init_ctrl_finish() then overrides queue_count to 1, so the transport
-skips I/O queue setup and the queues that error recovery freed are never
-reallocated, leaving queue->sock NULL.  The controller is switched to LIVE
-anyway with the namespaces still present, and nvme_check_ready() lets any
-request through once the state is LIVE, so blk-mq dispatches to the freed
-queue:
-
-  Oops: general protection fault, probably for non-canonical address 0xdffffc0000000003: 0000 [#1] SMP KASAN NOPTI
-  KASAN: null-ptr-deref in range [0x0000000000000018-0x000000000000001f]
-  CPU: 0 UID: 0 PID: 81 Comm: kworker/0:1H Not tainted 7.4.0-rc4 #1 PREEMPT(lazy)
-  Workqueue: kblockd blk_mq_run_work_fn
-  RIP: 0010:selinux_socket_sendmsg+0x76/0x2f0
-  RSP: 0018:ffffc900008ef528 EFLAGS: 00010206
-  RAX: dffffc0000000000 RBX: ffffc900008ef730 RCX: ffffffff822ab089
-  RDX: 0000000000000003 RSI: 0000000000000000 RDI: ffffc900008ef738
-  RBP: 0000000000000000 R08: 0000000000000005 R09: 0000000000000000
-  R10: 0000000000000001 R11: ffffffff84c14740 R12: 0000000000000000
-  R13: 0000000000000018 R14: 0000000000000000 R15: 0000000000000000
-  FS:  0000000000000000(0000) GS:ffff8880e6931000(0000) knlGS:0000000000000000
-  CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-  CR2: 00007f52b4001b78 CR3: 0000000009275003 CR4: 0000000000770ef0
-  PKRU: 55555554
-  Call Trace:
-   <TASK>
-   security_socket_sendmsg+0x6f/0x90
-   sock_sendmsg+0x117/0x390
-   nvme_tcp_try_send_cmd_pdu+0x4b7/0x9d0
-   nvme_tcp_try_send+0x20e/0xbf0
-   nvme_tcp_queue_rq+0x1148/0x1510
-   blk_mq_dispatch_rq_list+0x3e3/0x1e30
-   __blk_mq_sched_dispatch_requests+0x218/0x15c0
-   blk_mq_sched_dispatch_requests+0xd7/0x1b0
-   blk_mq_run_work_fn+0xe4/0x190
-   process_one_work+0x747/0x11c0
-   worker_thread+0x57c/0xcb0
-   kthread+0x327/0x430
-   ret_from_fork+0x394/0x770
-   ret_from_fork_asm+0x1a/0x30
-
-Reject any controller type change on a controller that has already been
-initialized.
-
-Fixes: e715b8733df60a ("nvme: add capability to connect to an administrative controller")
+Reported-by: Lauri Gates <lauri.gates@gmail.com>
+Fixes: 1f08af52e7c9 ("xfs: implement swapext for rmap filesystems")
 Cc: stable@vger.kernel.org
-Signed-off-by: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
+Signed-off-by: Carlos Maiolino <cmaiolino@redhat.com>
 Reviewed-by: Christoph Hellwig <hch@lst.de>
-Reviewed-by: Hannes Reinecke <hare@kernel.org>
-Signed-off-by: Keith Busch <kbusch@kernel.org>
+Signed-off-by: Carlos Maiolino <cem@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/nvme/host/core.c |   12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ fs/xfs/xfs_bmap_util.c |   60 +++++++++++++++++++++++++++++++------------------
+ 1 file changed, 39 insertions(+), 21 deletions(-)
 
---- a/drivers/nvme/host/core.c
-+++ b/drivers/nvme/host/core.c
-@@ -3636,6 +3636,18 @@ static int nvme_init_identify(struct nvm
- 	ctrl->max_namespaces = le32_to_cpu(id->mnan);
- 	ctrl->ctratt = le32_to_cpu(id->ctratt);
+--- a/fs/xfs/xfs_bmap_util.c
++++ b/fs/xfs/xfs_bmap_util.c
+@@ -1259,17 +1259,6 @@ xfs_swap_extent_rmap(
+ 	xfs_filblks_t			ilen;
+ 	xfs_filblks_t			rlen;
+ 	int				nimaps;
+-	uint64_t			tip_flags2;
+-
+-	/*
+-	 * If the source file has shared blocks, we must flag the donor
+-	 * file as having shared blocks so that we get the shared-block
+-	 * rmap functions when we go to fix up the rmaps.  The flags
+-	 * will be switch for reals later.
+-	 */
+-	tip_flags2 = tip->i_diflags2;
+-	if (ip->i_diflags2 & XFS_DIFLAG2_REFLINK)
+-		tip->i_diflags2 |= XFS_DIFLAG2_REFLINK;
  
-+	/*
-+	 * The controller type fixes whether the controller has I/O queues,
-+	 * so it must not change while the controller is in use.
-+	 */
-+	if (ctrl->identified && ctrl->cntrltype != id->cntrltype) {
-+		dev_err(ctrl->device,
-+			"controller type changed from %u to %u on reinitialization\n",
-+			ctrl->cntrltype, id->cntrltype);
-+		ret = -EINVAL;
-+		goto out_free;
-+	}
+ 	offset_fsb = 0;
+ 	end_fsb = XFS_B_TO_FSB(ip->i_mount, i_size_read(VFS_I(ip)));
+@@ -1356,12 +1345,10 @@ xfs_swap_extent_rmap(
+ 		offset_fsb += ilen;
+ 	}
+ 
+-	tip->i_diflags2 = tip_flags2;
+ 	return 0;
+ 
+ out:
+ 	trace_xfs_swap_extent_rmap_error(ip, error, _RET_IP_);
+-	tip->i_diflags2 = tip_flags2;
+ 	return error;
+ }
+ 
+@@ -1504,6 +1491,41 @@ xfs_swap_change_owner(
+ 	return error;
+ }
+ 
++/*
++ * If either file has shared blocks, both may own shared blocks once the extents
++ * are exchanged, so set reflink flag on both and init the CoW fork.
++ *
++ * rmap code chooses how to process each extent based on the reflink flag on the
++ * inode being remapped.  Both at runtime and when log recovery attempts to
++ * replay deferred bmap intents.
++ */
++static int
++xfs_extents_set_reflink(
++	struct xfs_trans	**tpp,
++	struct xfs_inode	*ip,
++	struct xfs_inode	*tip)
++{
++	int			error;
 +
- 	ctrl->cntrltype = id->cntrltype;
- 	ctrl->dctype = id->dctype;
++	if (xfs_is_reflink_inode(ip) == xfs_is_reflink_inode(tip))
++		return 0;
++
++	ip->i_diflags2 |= XFS_DIFLAG2_REFLINK;
++	tip->i_diflags2 |= XFS_DIFLAG2_REFLINK;
++	xfs_ifork_init_cow(ip);
++	xfs_ifork_init_cow(tip);
++	xfs_trans_log_inode(*tpp, ip, XFS_ILOG_CORE);
++	xfs_trans_log_inode(*tpp, tip, XFS_ILOG_CORE);
++
++	error = xfs_trans_roll(tpp);
++	if (error)
++		return error;
++
++	xfs_trans_ijoin(*tpp, ip, 0);
++	xfs_trans_ijoin(*tpp, tip, 0);
++	return 0;
++}
++
+ int
+ xfs_swap_extents(
+ 	struct xfs_inode	*ip,	/* target inode */
+@@ -1662,6 +1684,10 @@ xfs_swap_extents(
+ 	src_log_flags = XFS_ILOG_CORE;
+ 	target_log_flags = XFS_ILOG_CORE;
  
++	error = xfs_extents_set_reflink(&tp, ip, tip);
++	if (error)
++		goto out_trans_cancel;
++
+ 	if (xfs_has_rmapbt(mp))
+ 		error = xfs_swap_extent_rmap(&tp, ip, tip);
+ 	else
+@@ -1670,14 +1696,6 @@ xfs_swap_extents(
+ 	if (error)
+ 		goto out_trans_cancel;
+ 
+-	/* Either inode may now own shared blocks; flag both, with CoW forks. */
+-	if ((ip->i_diflags2 | tip->i_diflags2) & XFS_DIFLAG2_REFLINK) {
+-		ip->i_diflags2 |= XFS_DIFLAG2_REFLINK;
+-		tip->i_diflags2 |= XFS_DIFLAG2_REFLINK;
+-		xfs_ifork_init_cow(ip);
+-		xfs_ifork_init_cow(tip);
+-	}
+-
+ 	/* Swap the cow forks. */
+ 	if (xfs_has_reflink(mp)) {
+ 		ASSERT(!ip->i_cowfp ||
 
 
