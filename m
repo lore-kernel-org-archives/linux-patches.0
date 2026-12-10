@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916243;
-	b=noNTHD825bzOvNV4C27KXuL7Z/vjLP74eOcqjFA7Xd+7wD1Lwa9dTwXwcl56AqlO9UYw
-	 emmFNn0KCg9eBwKfDAC/KfzpmsM+W6rak1BItZpSAXtQTYV58yy7RzJAML8upyW0jtrnw
-	 4PyWMxUpBdMUrBUH9BV5MrKepa6srcBEM/2VfG8l0RlK2zN9+31SRaswIk+xrwraFwuY/
-	 az2yI58805zOjAUtXS6wK8W2R+Vncjt1P7aEeWh38S/28HtaXpOmWoty6E660NXHL7FVZ
-	 Mp/fizheY0G3nN1XnLmmuxBKxIRJVO7Vlm6X/gwH0TmZoh5fZ++6aou2E8x5FLdarsQ==
+	t=1796916246;
+	b=bKhnur6YlDl2Uj5FUQPZhASzC9dK6gT8saOBbd5AKgyW4jfx9X3jq+lbGvvxUj54h5o6
+	 Vf0l1Yh17L2mqoAomyut8f6lJDIQm234lLh5xWMey8CQl3fKsoi4MFc9PyCFib6vM7Uq6
+	 2xQC+LzQgOmEAGN1uDQRL/0vztH5rQZhdpsq7SW7eowuExxa1lenLb2SRDpzkMKVHfo6/
+	 sh2zKcSfmnRjsPurATZE4L3+UTTwA/HymonmJlyeb3H2S3uR+3KvYpRGyIpXNHGCLH+XG
+	 ixKOUM4WTMQYhDJQm851YG8It2vpg7Z/xMxOAaMEumP/JGwoxnNK244UmL/NwVWCI6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916243;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916246;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=HeYKLXC5jEcYurb6UDNN1h7PnZQNeUyHJH3vdxFSUxo=;
-	b=cMIJTPJi6wTgvGdI4EpXsEDD95Gche4+Q8qrXU82ikhRCTtgU6snLaUGekHpjF0pEdry
-	 PdrE2+Z3W//hO9/fc+xJVl15d+wR8McOqMGaC3DoRkIbTxJXh84ZNzVZ5ornGf7RqcBE3
-	 R1upqmQ8eweNnP+bkNkrpoa7h5FZaMy/XY4mfDfibBf1bUtggGgCuBiC2ed8tj21MlxT6
-	 C4jZQbl9zFiL8jEvrqZdEPq/LkNMfRqXAzlbrDaZObkG7AaCucR9HJtuEUNLIKDClDzOz
-	 NWXO7ikW/qebhyjDkv83ize4WpvEVjhvzOPXKOwbkDB5LHrqu7AKAbZZH67S9kve0Vg==
+	bh=9yXaCya1pS7DVEs86JbXm2XyxrFbUj44qV/n5tbi/a0=;
+	b=mckBL0othm0FmerOzmNQ0LrtcLME8870KUKO8n94Qwgr7rJosfQHl/Wtu0THsO41js1k
+	 kUSnSFeVaPIrbMsYwRIWrK8ONfpdfQHZv4M2NDIv6VsTW/SjrvyjGjAmDVm3gl4Nr+3I7
+	 sPmltRrXU1hL2YBJvXqfbtlKceMlQroK7OicqyIQ0ms4BrnNb8i1vIxIzeONJzHuoZK/K
+	 ZTydB4r2YKRf/w8gTSX/3x6//MyHzDlEAtdIADxNRlWEN8Us/ZXxEN3U8M5EcynhuPr6T
+	 WpbXnVGCA9PMK+SHZBTGaivjXdncdu9KQmPWtTJDR0Vgd8SPbBrTVtknkCdDwHOVduA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QNpiux79;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Pzi/i1fn";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A664606A31A;
-	Thu, 10 Dec 2026 15:24:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E05CA606A31A;
+	Thu, 10 Dec 2026 15:24:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QNpiux79
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 482551F0092B;
-	Thu, 10 Dec 2026 15:24:02 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Pzi/i1fn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41D351F0092B;
+	Thu, 10 Dec 2026 15:24:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916243;
-	bh=HeYKLXC5jEcYurb6UDNN1h7PnZQNeUyHJH3vdxFSUxo=;
+	s=korg; t=1796916245;
+	bh=9yXaCya1pS7DVEs86JbXm2XyxrFbUj44qV/n5tbi/a0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QNpiux79aXH5LNlNnN25xJoUA5z+CHwInIcj8Ep7+8ikr5aFhUTzvhjV6rm8jN35K
-	 KPDLlXvkN8ch+yxu2AUgBMZVUG01HWcPsnSST/pkNEf/l3GW+WQUoFIhMD8b7zCrdk
-	 ek16khdD5GwRN9plQlocUcvoHZfmtFFWlmaFGx8I=
+	b=Pzi/i1fnSktiAyCPZTatEqCQ5nmOQSg3+JviWLRkeJ7389g2Klos20gQUFSJJdKL1
+	 fLiQAHlLxMaYApwOzbc48hVxMglYxdVfX31oJtvdMocQ6l1oNSv/etYEkvHeNmAPn2
+	 37skPDmSUNe3m45A1SyF/2c3druMLWfu2htix7UQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
-	Waiman Long <longman@redhat.com>,
-	Ridong Chen <ridong.chen@linux.dev>,
-	Tejun Heo <tj@kernel.org>,
+	ChunYuZhiQiang <chunyuzhiqiang@yinhe.ht>,
+	Vincent Mailhol <mailhol@kernel.org>,
+	Marc Kleine-Budde <mkl@pengutronix.de>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 307/502] cgroup/cpuset: Protect current->mems_allowed read in cpuset_fork()
-Date: Thu, 10 Dec 2026 14:37:35 +0100
-Message-ID: <20261210134031.320922887@linuxfoundation.org>
+Subject: [PATCH 6.6 271/502] can: dev: can_tdc_fill_info(): dont read automatic TDCV if interface is down
+Date: Thu, 10 Dec 2026 14:36:59 +0100
+Message-ID: <20261210134030.376123257@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -70,61 +69,58 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Waiman Long <longman@redhat.com>
+From: ChunYuZhiQiang <chunyuzhiqiang@yinhe.ht>
 
-[ Upstream commit a25cc4c75fdd8921f160bc3950665889eba7374b ]
+[ Upstream commit f5128a76726105f398d7ee70ee523dd4f68d62f4 ]
 
-Reading mems_allowed of the current task outside of cpuset_mutex critical
-section should be protected by using mems_allowed_seq seqlock as the
-nodemask can be updated concurrently leading to a torn read. Such
-protection is currently not implemented in cpuset_fork() for the
-!CLONE_INTO_CGROUP case. As a result, the child task may inherit an empty
-or corrupted mems_allowed nodemask. This violates NUMA memory policy
-constraints and causes subsequent page allocations to unconditionally
-fail, potentially leading to crashes or spurious OOM killer invocations
-for the child task.
+The automatic TDCV readback calls into the driver via do_get_auto_tdcv().
+Some drivers, such as xcan_get_auto_tdcv(), read controller registers
+without taking a runtime PM reference, so calling this while the
+interface is down can touch registers whose clocks are gated.
 
-Fix that by using a read_mems_allowed_begin/read_mems_allowed_retry()
-loop to protect the mems_allowed read.
+Gate do_get_auto_tdcv() on netif_running() in can_tdc_fill_info() and
+adjust can_tdc_get_size() and can_data_bittiming_get_size() so that only
+the automatic TDCV size is skipped when the interface is down. The other
+TDC parameters are still reported, as they are meaningful while the
+interface is down.
 
-Fixes: 06f4e9489891 ("cpuset: make sure new tasks conform to the current config of the cpuset")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Link: https://sashiko.dev/#/bug/linux-601100b4-fa77-45fd-99f9-bfbd4385201f
-Signed-off-by: Waiman Long <longman@redhat.com>
-Reviewed-by: Ridong Chen <ridong.chen@linux.dev>
-Signed-off-by: Tejun Heo <tj@kernel.org>
-[ sashal: Used same_cs in place of the direct cs == oldcs test so the comparison stays under the RCU read lock. ]
+This is a defensive hardening based on code inspection; the automatic
+TDCV path has not been triggered on hardware.
+
+Signed-off-by: ChunYuZhiQiang <chunyuzhiqiang@yinhe.ht>
+Reviewed-by: Vincent Mailhol <mailhol@kernel.org>
+Fixes: e8060f08cd69 ("can: netlink: add can_priv::do_get_auto_tdcv() to retrieve tdcv from device")
+Link: https://patch.msgid.link/20261027065012.191348-2-chunyuzhiqiang@yinhe.ht
+[mkl: fix open parenthesis alignment]
+Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
+[ sashal: Reused the dev argument already available in both TDC helpers, avoiding changes to can_data_bittiming_get_size(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/cgroup/cpuset.c | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ drivers/net/can/dev/netlink.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
-index ad1727f3390e7..9b7fa85cbe54c 100644
---- a/kernel/cgroup/cpuset.c
-+++ b/kernel/cgroup/cpuset.c
-@@ -3291,11 +3291,20 @@ static void cpuset_fork(struct task_struct *task)
- 	rcu_read_unlock();
+diff --git a/drivers/net/can/dev/netlink.c b/drivers/net/can/dev/netlink.c
+index 884313a5cdd31..2b53989e3ceca 100644
+--- a/drivers/net/can/dev/netlink.c
++++ b/drivers/net/can/dev/netlink.c
+@@ -425,7 +425,7 @@ static size_t can_tdc_get_size(const struct net_device *dev)
  
- 	if (same_cs) {
-+		unsigned int seq;
-+
- 		if (cs == &top_cpuset)
- 			return;
- 
- 		set_cpus_allowed_ptr(task, current->cpus_ptr);
--		task->mems_allowed = current->mems_allowed;
-+		/*
-+		 * A cpuset.mems update can update current->mems_allowed
-+		 * concurrently, so retry it again if it really happens.
-+		 */
-+		do {
-+			seq = read_mems_allowed_begin();
-+			task->mems_allowed = current->mems_allowed;
-+		} while (read_mems_allowed_retry(seq));
- 		return;
- 	}
- 
+ 	if (can_tdc_is_enabled(priv)) {
+ 		if (priv->ctrlmode & CAN_CTRLMODE_TDC_MANUAL ||
+-		    priv->do_get_auto_tdcv)
++		    (priv->do_get_auto_tdcv && netif_running(dev)))
+ 			size += nla_total_size(sizeof(u32));	/* IFLA_CAN_TDCV */
+ 		size += nla_total_size(sizeof(u32));		/* IFLA_CAN_TDCO */
+ 		if (priv->tdc_const->tdcf_max)
+@@ -511,7 +511,7 @@ static int can_tdc_fill_info(struct sk_buff *skb, const struct net_device *dev)
+ 		if (priv->ctrlmode & CAN_CTRLMODE_TDC_MANUAL) {
+ 			tdcv = tdc->tdcv;
+ 			err = 0;
+-		} else if (priv->do_get_auto_tdcv) {
++		} else if (priv->do_get_auto_tdcv && netif_running(dev)) {
+ 			err = priv->do_get_auto_tdcv(dev, &tdcv);
+ 		}
+ 		if (!err && nla_put_u32(skb, IFLA_CAN_TDC_TDCV, tdcv))
 -- 
 2.53.0
 
