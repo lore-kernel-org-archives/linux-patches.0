@@ -1,60 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913444;
-	b=v5hg+95tfMsJFN8GcUK7wC/Zl+Akx2yjiQVRiBOihjHg6sDJ1dAOfjEyUTiczaofUKlR
-	 7nQKbqkKsgR8342RGePlpknILoW/wPWBs/qOKU0Nb/sICcIfWKRklcW875xUnSmW1ZAna
-	 cDE0Bvja3z/E+OHOgwshtNawhMPa1k8jg0upb84bN9W5ocm83lTY0JIlyChFWGprxc1ii
-	 I4UlWqsQ624rhINJxQbvkShMZPeWG7xMIJvI3DnbYz4UclHkNewS2lPJYY2eT/tvNS9lI
-	 q3QK7vDYODoWaRjlQCFT/7EQ0xzqhEM19Jpr3S5K5duBYyuCyHfkf5TQhAY2QV8ZLcA==
+	t=1796913447;
+	b=5Y53ldznbHpPMLQFIL58hYo1W+D2RPtHXgmZrWC6kZXHT5AWxLHa3uWUtC/nqUpLI31M
+	 jnCRzqgvnObmWakfZ4lZxBqgBdXJbXcrGr0/zq1MQL+JFjjqepacLtgj1fROihTW09f8j
+	 az3IRkSOa9PuwImJvB5mkMNYqYri+10utq86zQoMfSwRV2zZ5dvbz3cR7KOOj6WeHHtu7
+	 pIDSFzSUWaxhlitWPPVPOnNPN0PpKKdnJ8cjF6Um/z1aASGuMKykNClVYTyuLWOHghLbv
+	 3XoghI2glurfHCB54tEKknlyQSsVWQDIXo1BzVgp8LiYFOnE+wYbCEpQIan2X26NNAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913444;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913447;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=9gQ3/0eHvisvm0sq0CEBzVsVBMtdt10eBR9i5pACfW0=;
-	b=m22oxeJybeH3y5yjCDuMY9tbFpwGodLaoxWwr7hhJ46NLF6sq/4p+9npBTiKhbsf7qD+
-	 DqSQYAXtjRpEpjSd6CPGfvaUl+OXwJDd14VKJ5FGiseWuonwoVxigqXzBfryz3yR+KL13
-	 6Wfv71yH9AMjnbW1eOOdj1ZQl8RRYNEsrn3tCZhsTT90/4C+p6U6CM/RZTP6BRnNlwxqJ
-	 83TtyBdpnMJshjpAYZ1zx/uZKibWtxfwbpmySMMzayfnnFqPAkkfol2L34t7p381XrVql
-	 iwW4VMyTvWSwsiWe+4neBQq/2vn92S9fpWZPweygcnzFsSMO1IyS8CtCDCcTcZNJUkg==
+	bh=Hgn+K4Z8gizuOl2mxdYN+jE+xDdP/UBulSrn4phiDpA=;
+	b=xArB0n5j2qh2tW1n42eknFrPRhWitflPsN4CqRqFK9a3oa5N3qt847fDshB/YfEWleQi
+	 bDRa7LHRI2FOGeyDIisIOL/DUEiN59nrFGQy2POwT15utaDn48T6zhSDLMkI4gvE2L3sU
+	 m+QlTFvc2hkTlBDBo4R3g8FtiNxKyJsktuOOGug0yWWSAWa21FskA6h/B4oLHzJd8Pw55
+	 av9X5ya2YGFylSOHSWXrYbos/umHu+3Lg5fcftWhk6fd5ZtZdvNI7aCCPzn5q+ObpZ6Lf
+	 k7cLcm8bITAJ8B7vFHwDsShX3witlgmF0rhP6nNdAoL+s82D/YVHmU5T8HOov7ySWRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MbnVoJpH;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fnMngpFw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEBC6606A31A;
-	Thu, 10 Dec 2026 14:37:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8414C606A31A;
+	Thu, 10 Dec 2026 14:37:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MbnVoJpH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21B721F00A04;
-	Thu, 10 Dec 2026 14:37:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fnMngpFw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8E181F00936;
+	Thu, 10 Dec 2026 14:37:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913444;
-	bh=9gQ3/0eHvisvm0sq0CEBzVsVBMtdt10eBR9i5pACfW0=;
+	s=korg; t=1796913447;
+	bh=Hgn+K4Z8gizuOl2mxdYN+jE+xDdP/UBulSrn4phiDpA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MbnVoJpH8bnM6KDaBKx8qt2btcoIyMZhA6dew9oPvy4bEQWUYvhmRwY2gDd+HwRLd
-	 uLGxzTY/dFqRUWbnp4/cPayyOYnQwbQsIwPZ1rgBQJM/dQA9JEJyxx1PoIO9Ya7OVG
-	 YOeglFIziNZW5WZcN9dp5zMFO0pEGlolg4Pkgn5g=
+	b=fnMngpFwYNhcAnyKLDuJ5H714En7oJ4JKQGmzHHv6SanBeikN7Lq5bsvAwKz2IuqR
+	 8obkgi3Td+A7GEQl63hrsG5uMJhWI5gndwscTj61cZDiVqGBpOz6Pl8bzlugiuq4T/
+	 Vae4sg+MTmTOsyX6xydU8Zpj4q1GuJl19EHcy6j0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Chris Mason <mason@kernel.org>,
-	"Muchun Song (ByteDance)" <muchun.song@linux.dev>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	"Harry Yoo (Meta)" <harry@kernel.org>,
-	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
-	David Hildenbrand <david@kernel.org>,
-	Michal Hocko <mhocko@kernel.org>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
+	"David Hildenbrand (Arm)" <david@kernel.org>,
+	Daniel Wade <danjwade95@gmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 499/588] memcg: flush nr_charged_bytes when the obj stock trylock fails
-Date: Thu, 10 Dec 2026 14:39:31 +0100
-Message-ID: <20261210134044.637104536@linuxfoundation.org>
+Subject: [PATCH 6.18 500/588] mm/memory: mark unshare copies dirty to fix MADV_FREE data loss
+Date: Thu, 10 Dec 2026 14:39:32 +0100
+Message-ID: <20261210134044.660980493@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -76,59 +68,52 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Shakeel Butt <shakeel.butt@linux.dev>
+From: Daniel Wade <danjwade95@gmail.com>
 
-[ Upstream commit 391f7207cb876b1f68368f2f7aed5abfb242a5ea ]
+[ Upstream commit e81dfb6df941a84ec004b1eff0a5492ca919d537 ]
 
-When interrupt code, such as an RCU callback in softirq, runs on top of a
-task that holds the obj stock lock, its trylock fails and the bytes go to
-objcg->nr_charged_bytes.  Nothing empties that counter while every CPU
-using the objcg keeps it in its stock, so it can grow without limit.
+wp_page_copy() only calls pte_mkdirty() for write faults, so the copy it
+makes for FAULT_FLAG_UNSHARE comes out clean. Nothing marks the folio
+dirty either and there is no swap entry.
 
-Users see memory.current and the "kernel" field of memory.stat keep
-growing while the cgroup's real usage does not.  With memory.high or
-memory.max set, the cgroup is reclaimed, throttled or even OOM-killed for
-memory it does not use.  The counter is 32-bit, so after 4 GiB it wraps,
-and those 4 GiB stay charged to the cgroup and its ancestors until reboot,
-even after the cgroup is removed.
+Unshare faults come from R/O GUP pins, like process_vm_readv() on a page
+shared with a child. If the process forks after the pin is gone,
+MADV_FREE in one of them marks the folio lazyfree and reclaim frees it.
+The other process then reads zeroes.
 
-Fix it by uncharging the whole pages in nr_charged_bytes whenever the
-trylock fails.
+Mark the copy's PTE dirty. pte_mkdirty() also sets soft-dirty on x86, so
+take soft-dirty from the old PTE in both directions.
 
-Link: https://patch.msgid.link/20261112013220.4064478-1-shakeel.butt@linux.dev
-Fixes: 200577f69f29 ("memcg: objcg stock trylock without irq disabling")
-Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Chris Mason <mason@kernel.org>
-Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
-Reviewed-by: Johannes Weiner <hannes@cmpxchg.org>
-Reviewed-by: Harry Yoo (Meta) <harry@kernel.org>
-Acked-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Michal Hocko <mhocko@kernel.org>
-Cc: Roman Gushchin <roman.gushchin@linux.dev>
-Cc: <stable@vger.kernel.org>
+Side effect: smaps and numa_maps count an unshare copy as Private_Dirty
+or Shared_Dirty rather than _Clean.
 
- mm/memcontrol.c |    2 ++
- 1 file changed, 2 insertions(+)
-
-[ sashal: Moved the two added lines from the NULL-stock branch in __refill_obj_stock() to the trylock failure branch in refill_obj_stock(). ]
+Fixes: c89357e27f20 ("mm: support GUP-triggered unsharing of anonymous pages")
+Suggested-by: David Hildenbrand (Arm) <david@kernel.org>
+Cc: stable@vger.kernel.org
+Signed-off-by: Daniel Wade <danjwade95@gmail.com>
+Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
+Link: https://patch.msgid.link/20261117100622.807-1-danjwade95@gmail.com
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+[ sashal: Retained the existing pte_uffd_wp() handling in wp_page_copy() in place of upstream's newer userfaultfd helpers. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- mm/memcontrol.c |    2 ++
- 1 file changed, 2 insertions(+)
+ mm/memory.c |    3 +++
+ 1 file changed, 3 insertions(+)
 
---- a/mm/memcontrol.c
-+++ b/mm/memcontrol.c
-@@ -3069,6 +3069,8 @@ static void refill_obj_stock(struct obj_
- 	if (!local_trylock(&obj_stock.lock)) {
- 		if (pgdat)
- 			mod_objcg_mlstate(objcg, pgdat, idx, nr_acct);
-+		nr_bytes += atomic_read(&objcg->nr_charged_bytes)
-+			? atomic_xchg(&objcg->nr_charged_bytes, 0) : 0;
- 		nr_pages = nr_bytes >> PAGE_SHIFT;
- 		nr_bytes = nr_bytes & (PAGE_SIZE - 1);
- 		atomic_add(nr_bytes, &objcg->nr_charged_bytes);
+--- a/mm/memory.c
++++ b/mm/memory.c
+@@ -3776,8 +3776,11 @@ static vm_fault_t wp_page_copy(struct vm
+ 		entry = folio_mk_pte(new_folio, vma->vm_page_prot);
+ 		entry = pte_sw_mkyoung(entry);
+ 		if (unlikely(unshare)) {
++			entry = pte_mkdirty(entry);
+ 			if (pte_soft_dirty(vmf->orig_pte))
+ 				entry = pte_mksoft_dirty(entry);
++			else
++				entry = pte_clear_soft_dirty(entry);
+ 			if (pte_uffd_wp(vmf->orig_pte))
+ 				entry = pte_mkuffd_wp(entry);
+ 		} else {
 
 
