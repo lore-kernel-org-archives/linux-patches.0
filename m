@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917523;
-	b=EV4slhxRAy1S849KA9z5BlWkf9QhrenfHxl3p5XU+9Rbb6htpHhUYmCKCuYbh0ksCEI0
-	 r5FQbERAjXafK/IdaqL567fdV9iBOgKYAlSur8QbyKtdO+OrU/y55fm4RE71ZVYrsI2Jf
-	 GX0A/K6w+0ZJ6SgrGWhHhItI4k7xwXVXWfoKpzrkMQPSU3x8PjvKm978TXZ0Tw0tnwOZj
-	 fuxuQzkuwoDwkAMuI69hQ93n4XmVsmAZJlUosfVsJ6W3ZYkwEbh8ZBexhF5r19nRJHzIE
-	 IjZlH1UoyXJZwrFTsKpBnNkpHYZJvR+yl55Hctrb3jsQSjXHBx83jqVHqbNhGPnE7lQ==
+	t=1796917526;
+	b=uHxbA1hMsa246m+mrAKIh0sDDhq9R2BcR9MAJK5gXfRxY8xM2VdP0qG42OSf4b3nbOqx
+	 wDlZHoFaY3S9k/lEfCaql+pTWXhhs2beEaGe24tyDd0UE5kwJAlNl7zN3OVzs8DSkJIqk
+	 gSfvNdioNMC2Abc+lpWAiPPZN4qKA5At/jaJ+LFo0vBOc3UhggdUH7cKTwBslKxzImP+9
+	 TKd3Uevy3qxdQdFsNF8pw1BNVfC/HWn0ma72qPIJpoJdnu9hpaF/fyiimqnUAhIiRHkCE
+	 a35Ia1q6a30ZD8sli60YWvbByi8uO3dGdXW54qrvCe4EwPCi2gNWWiIP7TI6BpDdGsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917523;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917526;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=nIfCP1+fgpWjCME7KXVPMM1rwzI9pRCpM3riGZCXBa4=;
-	b=JOwjBNaQjx4Qghox860tcNCB5cgccACNCy9/nghhuWbBLhpjqhNlFgnePRMqQgHNgTog
-	 TzkU+FQ81nRTg7dXmBE/Ebp2TP98bvxTgobv76XLRwIUFGb5pn1/XGWJNPU4lrZESsgb2
-	 Bc80+2PfBJdbyGLQWWpjaU3zC8HUfT0FXPaQwuvMJNFg26cbsOwzwVKVsCOBzYH9U+17L
-	 1RvoRpYEqNfEqihSG/VASrCiab4pq/v1n/7nb3t7mFP7TsgVstMxgESRfCAICOAibYo9u
-	 McmmT/OQuFxPASmiX2rjc3e6qN0gSrcfhTLOfmuFB+3SliVCV2hJXeK4YIS+IN2d4mQ==
+	bh=8g0lENQPrXazhRL3cV/9evA0i0b37kqBj428RqSrHDE=;
+	b=Mii/M7fjix28vdGIc+BoBzaUW+GLNsnc4IaCuxoA3Z17hUuYoxvq051fidog32UrRz6W
+	 XqyqzMaAyFSHNFt9uF1U9AboL8dPRDR7m4fX0WpKn3QYrVyQ8+E1U2rsaIc2mLwk+k2wR
+	 M5sVEEvb2R5G8mkbK2m940prKWYpcXU2gv/+dA+3N/huKwMg8BPQ3wcrsn5tBfLBL/wqS
+	 nng/mYd5ZbsnTJfMTXKx7wdo+D88oxcxGccxEVUE5lSCZSvbnMO2/vEeCWhz8n3KRkNPK
+	 J3HyVV/0EZVGFKn+45xok9vRqzCqsuv0JOVmHZVPu8o6yEByXBlF/Ubcz6y8w7irD8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N7eEhKcg;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Vx7Ddqmf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C616A606A32D;
-	Thu, 10 Dec 2026 15:45:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BFA5606A31A;
+	Thu, 10 Dec 2026 15:45:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N7eEhKcg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAEA71F0092B;
-	Thu, 10 Dec 2026 15:45:22 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Vx7Ddqmf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B19AB1F0092B;
+	Thu, 10 Dec 2026 15:45:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917523;
-	bh=nIfCP1+fgpWjCME7KXVPMM1rwzI9pRCpM3riGZCXBa4=;
+	s=korg; t=1796917526;
+	bh=8g0lENQPrXazhRL3cV/9evA0i0b37kqBj428RqSrHDE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=N7eEhKcg56oLhlUEJFZSXZwD1dLok2zejpqNp2zY4Qug0yX/DbehQT+87ycQyPaOq
-	 2JusGJsf+nj5h6wiO1q1AoHsoLD0o5guqpEK8Jr7u6U2H3x/I/zfd6anyjktR12gct
-	 2A3KEFO1A0VgJEh2NDa5JCPAG2XE5yaLab6WFWcM=
+	b=Vx7DdqmfAh/zTc9DeuReAfEq32lg0El2k/W1OOvDotyXir+xUzMUobodWQ9Js0vfo
+	 N+yJgFJ+/P7WNhP4i4IyE4ihG5H5Ca4BPew5t5NH7RY4EyLcDJPFxYdtvmqW9EQ3zD
+	 Td2SeLL5UeG0IP5lCyIVrNfXLqDgQawTkuE5RoLI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Olga Kornievskaia <okorniev@redhat.com>,
-	Anna Schumaker <anna.schumaker@hammerspace.com>,
+	Alexander Duyck <alexanderduyck@fb.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 259/443] NFSv4: remember that the server may send CB_NOTIFY_LOCK
-Date: Thu, 10 Dec 2026 14:37:42 +0100
-Message-ID: <20261210134027.000930903@linuxfoundation.org>
+Subject: [PATCH 6.1 260/443] net: Segment CHECKSUM_UNNECESSARY GSO skbs other than fraglist
+Date: Thu, 10 Dec 2026 14:37:43 +0100
+Message-ID: <20261210134027.027161497@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -68,76 +69,76 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Olga Kornievskaia <okorniev@redhat.com>
+From: Alexander Duyck <alexanderduyck@fb.com>
 
-[ Upstream commit 4fdc29eb6730207b4a6f63f81575c7aa5c2a4ff1 ]
+[ Upstream commit fdca4b030c78fa2773a94fda3a6dc3ce5558a727 ]
 
-Two processes contending for a POSIX lock on one file see occasional
-acquisitions of almost exactly 1, 3 or 7 seconds when the client holds a
-delegation, although the holder releases within microseconds.
+The netif_needs_gso function lets a GSO skb reach the device unsegmented
+when it is CHECKSUM_PARTIAL or CHECKSUM_UNNECESSARY. The second case was
+added for FCoE, whose transmit path marked CRC offload that way at the
+time. Commit 253aab0597d9 ("fcoe: Use CHECKSUM_PARTIAL to indicate CRC
+offload") moved FCoE back to CHECKSUM_PARTIAL but left the exemption in
+place, with nothing left that needed it. Fraglist GSO, added later, is
+its only user today, as its segments already carry valid checksums.
 
-nfs4_retry_setlk() only parks a waiter on clp->cl_lock_waitq when
-NFS_STATE_MAY_NOTIFY_LOCK is set. Otherwise it uses
-nfs4_retry_setlk_simple(), which has no waitqueue at all and sleeps on a
-bare timeout starting at NFS4_LOCK_MINTIMEOUT and doubling, so a waiter
-that loses one poll waits a second, then two, then four.
+A TCP GSO skb can still arrive as CHECKSUM_UNNECESSARY without being
+fraglist. Hardware LRO builds its aggregates that way, for example mlx5
+sets SKB_GSO_TCPV4 or SKB_GSO_TCPV6 and CHECKSUM_UNNECESSARY, without
+SKB_GSO_DODGY. IP forwarding and bridging turn LRO off, but a tc mirred
+redirect does not, so such an skb can be sent out another device. It
+has no csum_start and its TCP checksum field is whatever the aggregate
+left there. Drivers that only set up TSO for CHECKSUM_PARTIAL, such as
+fbnic, i40e and ice, then send the whole skb as one oversized frame
+with a bad checksum.
 
-NFS_STATE_MAY_NOTIFY_LOCK is set in _nfs4_open_and_get_state() from the
-OPEN reply rflags. It describes the server, but is recorded per
-nfs4_state and can only be learned from a reply. Once a delegation is
-held, further opens are satisfied from it with no OPEN on the wire, so
-o_res.rflags is zero and the new state starts out believing no callback
-can arrive, even though the open that obtained the delegation was told
-otherwise.
+Have the validate_xmit_skb function mark any CHECKSUM_UNNECESSARY GSO
+skb other than fraglist as CHECKSUM_NONE, which means the same on
+transmit but is not exempt in the netif_needs_gso function. The
+__skb_gso_segment function then unshares the header and the TCP GSO
+code sets the skb up as CHECKSUM_PARTIAL, so a device with TSO segments
+it in hardware. Without TSO, and for UDP, it is segmented in software.
+The callers of the netif_needs_gso function that decide on segmentation
+for themselves, such as tap, are left as they are.
 
-Record the capability on the nfs_client the first time an OPEN reply
-carries it, and apply it to every state built for that client.
-nfs_client is the right scope: the flag describes one server,
-CB_NOTIFY_LOCK arrives on that client's backchannel, and cl_lock_waitq
-is per nfs_client.
+Found by code inspection. In QEMU with an emulated fbnic, TCPv4 and
+TCPv6 GSO skbs built this way each went out as a single 11 KB frame
+with a bad TCP checksum. With this change they are segmented into
+MSS-sized frames with valid checksums.
 
-This also covers a case the per-state flag misses. After the delegation
-is recalled the state has neither NFS_DELEGATED_STATE nor
-NFS_STATE_MAY_NOTIFY_LOCK, so locks go to the server and the server does
-send CB_NOTIFY_LOCK, but the client is in the backoff loop and ignores
-it.
-
-Fixes: a8ce377a5db8 ("nfs: track whether server sets MAY_NOTIFY_LOCK flag")
-Assisted-by: Claude Opus 5
-Signed-off-by: Olga Kornievskaia <okorniev@redhat.com>
-Signed-off-by: Anna Schumaker <anna.schumaker@hammerspace.com>
-[ sashal: Placed the new cl_may_notify_lock field in nfs_fs_sb.h outside the CONFIG_NFS_V4_1 block, to fit this tree's different surrounding context; the code change is otherwise identical. ]
+Fixes: 253aab0597d9 ("fcoe: Use CHECKSUM_PARTIAL to indicate CRC offload")
+Signed-off-by: Alexander Duyck <alexanderduyck@fb.com>
+Reviewed-by: Willem de Bruijn <willemb@google.com>
+Link: https://patch.msgid.link/179372577673.49909.11253315483074546903.stgit@ahduyck-xeon-server.home.arpa
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+[ sashal: Dropped the validate_xmit_unreadable_skb() context lines that this tree lacks and inserted the same 12-line check at the top of validate_xmit_skb(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/nfs/nfs4proc.c         | 2 ++
- include/linux/nfs_fs_sb.h | 1 +
- 2 files changed, 3 insertions(+)
+ net/core/dev.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/fs/nfs/nfs4proc.c b/fs/nfs/nfs4proc.c
-index 634b4002a0768..1856667561249 100644
---- a/fs/nfs/nfs4proc.c
-+++ b/fs/nfs/nfs4proc.c
-@@ -3088,6 +3088,8 @@ static int _nfs4_open_and_get_state(struct nfs4_opendata *opendata,
- 	if (server->caps & NFS_CAP_POSIX_LOCK)
- 		set_bit(NFS_STATE_POSIX_LOCKS, &state->flags);
- 	if (opendata->o_res.rflags & NFS4_OPEN_RESULT_MAY_NOTIFY_LOCK)
-+		server->nfs_client->cl_may_notify_lock = true;
-+	if (server->nfs_client->cl_may_notify_lock)
- 		set_bit(NFS_STATE_MAY_NOTIFY_LOCK, &state->flags);
- 	if (opendata->o_res.rflags & NFS4_OPEN_RESULT_PRESERVE_UNLINKED)
- 		set_bit(NFS_INO_PRESERVE_UNLINKED, &NFS_I(state->inode)->flags);
-diff --git a/include/linux/nfs_fs_sb.h b/include/linux/nfs_fs_sb.h
-index 877d5523239cf..fae8ab5e4cf87 100644
---- a/include/linux/nfs_fs_sb.h
-+++ b/include/linux/nfs_fs_sb.h
-@@ -115,6 +115,7 @@ struct nfs_client {
- #if IS_ENABLED(CONFIG_NFS_V4_1)
- 	wait_queue_head_t	cl_lock_waitq;
- #endif /* CONFIG_NFS_V4_1 */
-+	bool			cl_may_notify_lock;
- #endif /* CONFIG_NFS_V4 */
+diff --git a/net/core/dev.c b/net/core/dev.c
+index 5210ea9676050..dc0d2bf3c3a76 100644
+--- a/net/core/dev.c
++++ b/net/core/dev.c
+@@ -3803,6 +3803,18 @@ static struct sk_buff *validate_xmit_skb(struct sk_buff *skb, struct net_device
+ {
+ 	netdev_features_t features;
  
- 	/* Our own IP address, as a null-terminated string.
++	/* Only fraglist GSO, whose segments already carry valid checksums,
++	 * can be handed to a device as CHECKSUM_UNNECESSARY. Any other GSO
++	 * skb has no csum_start for the device to segment from. NONE means
++	 * the same on transmit, but makes netif_needs_gso() send it to the
++	 * GSO code, which turns TCP into CHECKSUM_PARTIAL for TSO and
++	 * segments anything the device cannot offload in software.
++	 */
++	if (unlikely(skb->ip_summed == CHECKSUM_UNNECESSARY &&
++		     skb_is_gso(skb) &&
++		     !(skb_shinfo(skb)->gso_type & SKB_GSO_FRAGLIST)))
++		skb->ip_summed = CHECKSUM_NONE;
++
+ 	features = netif_skb_features(skb);
+ 	skb = validate_xmit_vlan(skb, features);
+ 	if (unlikely(!skb))
 -- 
 2.53.0
 
