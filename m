@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914686;
-	b=HYCkjA6pcIykGGd39lEQPBfU6rTFiHVNV/4zSQx627p/OfXN/rDdufFDY9XfLtXsKMRe
-	 cSjuHB4DOnHFF0hg1GmY2b38DTOcauJ0gnsrzvyhyf7yLFrHNeEO7Thi/0cIWaZbAqnWs
-	 q87Lib+B3thOKCzmXZtiyFHxNQfSZeTfM4MztdvTVybxvu6sollkOULFd2uYkpyUZ5e/G
-	 iLHpyFMyopyYHbAY0YkJiuc0y0bxV6QlCyaJ7/Scgv/6pdmBHFPtvnV/9cYJ8BXAq2ETR
-	 86eW5ZS8biYDtgfZaaTjtaGfp3K5FtzZZA3J7UR/NHTEOrE1oesHewoSkFmf0kNTf3w==
+	t=1796914689;
+	b=fttqIkEvlZADd9LZ5LD5Ii2O77AFjS/8UBsgkF3X5igPL2Fnbthr0paG5tTnhAMxTBsU
+	 8+bdw45BGFGSAq2LF3PNHt4FTFlcuAMe7/BaxE3+rzAMRZGnssd+jSxppMxUgEABoq+IC
+	 6QuG4utrSm/JIISWIqOXJx57T4sXMYq4LrqyU43UO1FXJsX1bkC54XuVcv5ZxSxNm3WcN
+	 zjmJJOFjxTFoXMtNFM3JW0nS6KHGnrBwEU2hffeYzI48l0E126l1En/bholrGFod272yE
+	 G2MKBgsliLFwkrIlWYDKVlQEGf3o4DF77OfvYsIYeioUL0zmBGeau4hrLI8nQ5Yntag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914686;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914689;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=yVdyGauqGaATUtlDKlDOlnxT3zWmN42WbUtcOMek0HQ=;
-	b=Hyb0M3UwmoC3rfxbQOr39WR5ssbEW7l8HK7QAlsGj7ivG80hOONwdYt7/kab2L+Avw15
-	 P3BkfFJ1uE9jvABaCPu5o6ZUnQC7AbiuCnPZBTf+aCc62OinawGCk2rgkXYumhUC30HuV
-	 vrjTb/cZFba+gSvLMN0mw8Aa2+Ht6331Efvqt7AdL8v4tauZluQvjvK29cQC6nE7ya3G/
-	 s5ngNdQ+japZJl0XUfFMYxmy63z3Qjz4aQb5xwjqV8AnsVSYH9F0WPZryfhpfo9Mb5awH
-	 Gc/9Uo3omp8rJHocgeyOPzWrvx36C64AQ0c9WTpnopN2oxa8ooZRwD6vUrDjZmxeMMQ==
+	bh=WlovtA/BpQLEMpkOvCdf6lVREpkHlgWHgHg0kY1tuzo=;
+	b=J0/WsmskSUgkyUXqOrRhc2RWqrMHI3pJ0HmkM2GtaQQkNMXIM+ZkfFfoTUvzrs/BZQkQ
+	 SUdw4nHQY447BSkxeklHIIG9sSaCq9s8eeZYj5N1eYvPH4u19wD2U06PzHdDFY6/iU5Vi
+	 ZwCzkGLDJzrbquYsbUaXaAZCsm99xy9itvbqu/xS9tHjkQ0+e7lmuh2n1UFIsQmaRpR6o
+	 E8oklGqY/K9m8mXIqBQsqGOkDHYTe21Rfu/9Axf4hyhWa+IDCQENCwwMtd1qC1Nr/UihN
+	 dmpkIUCbPOFRjqqF+aMrq9FG2/eiCWtIZoXu7xjBNWzd2WvYIvUIz/LAtJmUc07KhMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SKZs+Uxn;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ONPJK7Gu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED5BB606A33E;
-	Thu, 10 Dec 2026 14:58:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFC43606A325;
+	Thu, 10 Dec 2026 14:58:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SKZs+Uxn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D66D1F00936;
-	Thu, 10 Dec 2026 14:58:05 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ONPJK7Gu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 142AD1F00A04;
+	Thu, 10 Dec 2026 14:58:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914685;
-	bh=yVdyGauqGaATUtlDKlDOlnxT3zWmN42WbUtcOMek0HQ=;
+	s=korg; t=1796914688;
+	bh=WlovtA/BpQLEMpkOvCdf6lVREpkHlgWHgHg0kY1tuzo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SKZs+UxnjJ+q3zHmzWW8g+cebHCbqzT3QbrdDcCY/HdoFwoE/44xnb4nbKvAz1OE/
-	 o9NCwzx/zBKVUznT70IIVi+5TXizp5gJAQGr5+JoMoeaGrUh5T4XviBydf/5Dz+nGV
-	 ksvEwZ0/ZA45QSDzG4xqI8svMlEuR0v/LJ+LE+ZE=
+	b=ONPJK7GucMvXhZoGvCQf336o/SwyOnDSQ9RVwBy1zuzyjBYsjk2SMdgX99/AYAKY6
+	 ZfuQu9QurJKEfN+14QifXPFUpwlska5pwOp/E4E+umIWgtEnHj7CB2cY4S3MidlyC5
+	 WNzlB/ub6394B3zXzkmX6AB2G4bzZR3RtJjLyehY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Furong Xu <0x1207@gmail.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 357/592] Bluetooth: L2CAP: Hold incoming data until encryption key size is known
-Date: Thu, 10 Dec 2026 14:37:08 +0100
-Message-ID: <20261210134041.422911011@linuxfoundation.org>
+Subject: [PATCH 6.12 358/592] net: stmmac: Unexport stmmac_rx_offset() from stmmac.h
+Date: Thu, 10 Dec 2026 14:37:09 +0100
+Message-ID: <20261210134041.446518324@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -67,138 +69,68 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+From: Furong Xu <0x1207@gmail.com>
 
-[ Upstream commit 5d005ded2cb14531c4d4ab5d02383407c75dbee6 ]
+[ Upstream commit e62de01008bd6581788aa155ada043cba0261332 ]
 
-Once encryption is enabled on an ACL link, the encryption key size is
-read from the controller, using hdev->min_enc_key_size in the meantime.
-Data received before the reply is processed with that key size, so a
-peer starting SMP over BR/EDR right after encryption, which it may do,
-gets its Pairing Request rejected with "Encryption Key Size" whenever
-the pending security level is FIPS, as that requires a 16 octet key:
+stmmac_rx_offset() is referenced in stmmac_main.c only,
+let's move it to stmmac_main.c.
 
-  > HCI Event: Encryption Change (0x08) plen 4
-  > ACL Data RX: Handle 1 flags 0x02 dlen 11
-        BR/EDR SMP: Pairing Request (0x01) len 6
-  @ MGMT Event: Authentication Failed (0x0011) plen 8
-        Status: Authentication Failed (0x05)
-  < HCI Command: Read Encryption Key Size (0x05|0x0008) plen 2
-  > HCI Event: Command Complete (0x0e) plen 7
-        Key size: 16
-  < ACL Data TX: Handle 1 flags 0x00 dlen 6
-        BR/EDR SMP: Pairing Failed (0x05) len 1
-        Reason: Encryption key size (0x06)
+Drop the inline keyword by the way, it is better to let the compiler
+to decide.
 
-Mark the connection with HCI_CONN_ENC_KEY_SIZE_PEND while the key size
-is read and hold incoming L2CAP data back in pending_rx meanwhile,
-processing it once the reply is handled.
+Compile tested only.
+No functional change intended.
 
-Found with mgmt-tester "Pairing Acceptor - SMP over BR/EDR 2" under User
-Mode Linux time travel, where the emulated peer always replies before
-the key size is read.
-
-Fixes: e3f6a257a73d ("Bluetooth: Use actual encryption key size for SMP over BR/EDR")
-Assisted-by: OpenCode:claude-opus-5.5
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
-[ sashal: Replaced bitmap bit 33 with a per-connection boolean accessed through READ_ONCE() and WRITE_ONCE() because the flags field is a single unsigned long. ]
+Signed-off-by: Furong Xu <0x1207@gmail.com>
+Reviewed-by: Andrew Lunn <andrew@lunn.ch>
+Link: https://patch.msgid.link/20250107075448.4039925-1-0x1207@gmail.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Stable-dep-of: 6d9b7c85af57 ("net: stmmac: set XDP metadata length on the page_pool RX path")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/net/bluetooth/hci_core.h |  1 +
- net/bluetooth/hci_event.c        | 12 +++++++++++-
- net/bluetooth/l2cap_core.c       | 16 ++++++++++++++--
- 3 files changed, 26 insertions(+), 3 deletions(-)
+ drivers/net/ethernet/stmicro/stmmac/stmmac.h      | 8 --------
+ drivers/net/ethernet/stmicro/stmmac/stmmac_main.c | 8 ++++++++
+ 2 files changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/include/net/bluetooth/hci_core.h b/include/net/bluetooth/hci_core.h
-index e76f6f96770a1..d1e7ebc15152d 100644
---- a/include/net/bluetooth/hci_core.h
-+++ b/include/net/bluetooth/hci_core.h
-@@ -698,6 +698,7 @@ struct hci_conn {
- 	__u8		pending_sec_level;
- 	__u8		pin_length;
- 	__u8		enc_key_size;
-+	bool		enc_key_size_pending;
- 	__u8		io_capability;
- 	__u32		passkey_notify;
- 	__u8		passkey_entered;
-diff --git a/net/bluetooth/hci_event.c b/net/bluetooth/hci_event.c
-index 241535ff76c74..2fa87e8b4b886 100644
---- a/net/bluetooth/hci_event.c
-+++ b/net/bluetooth/hci_event.c
-@@ -736,6 +736,8 @@ static u8 hci_cc_read_enc_key_size(struct hci_dev *hdev, void *data,
- 		goto done;
- 	}
+diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac.h b/drivers/net/ethernet/stmicro/stmmac/stmmac.h
+index e5e5d8b1f1d87..0827cf1256786 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/stmmac.h
++++ b/drivers/net/ethernet/stmicro/stmmac/stmmac.h
+@@ -429,14 +429,6 @@ static inline bool stmmac_xdp_is_enabled(struct stmmac_priv *priv)
+ 	return !!priv->xdp_prog;
+ }
  
-+	WRITE_ONCE(conn->enc_key_size_pending, false);
+-static inline unsigned int stmmac_rx_offset(struct stmmac_priv *priv)
+-{
+-	if (stmmac_xdp_is_enabled(priv))
+-		return XDP_PACKET_HEADROOM;
+-
+-	return 0;
+-}
+-
+ void stmmac_disable_rx_queue(struct stmmac_priv *priv, u32 queue);
+ void stmmac_enable_rx_queue(struct stmmac_priv *priv, u32 queue);
+ void stmmac_disable_tx_queue(struct stmmac_priv *priv, u32 queue);
+diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+index 740d67aac0c05..b7bd3bd6c4573 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
++++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+@@ -1324,6 +1324,14 @@ static void stmmac_display_rings(struct stmmac_priv *priv,
+ 	stmmac_display_tx_rings(priv, dma_conf);
+ }
+ 
++static unsigned int stmmac_rx_offset(struct stmmac_priv *priv)
++{
++	if (stmmac_xdp_is_enabled(priv))
++		return XDP_PACKET_HEADROOM;
 +
- 	/* While unexpected, the read_enc_key_size command may fail. The most
- 	 * secure approach is to then assume the key size is 0 to force a
- 	 * disconnection.
-@@ -3127,6 +3129,7 @@ static int hci_read_enc_key_size(struct hci_dev *hdev, struct hci_conn *conn)
++	return 0;
++}
++
+ static int stmmac_set_bfsize(int mtu, int bufsize)
  {
- 	struct hci_cp_read_enc_key_size cp;
- 	u8 *key_enc_size = hci_conn_key_enc_size(conn);
-+	int err;
- 
- 	if (!read_key_size_capable(hdev)) {
- 		conn->enc_key_size = HCI_LINK_KEY_SIZE;
-@@ -3148,7 +3151,14 @@ static int hci_read_enc_key_size(struct hci_dev *hdev, struct hci_conn *conn)
- 	else
- 		conn->enc_key_size = hdev->min_enc_key_size;
- 
--	return hci_send_cmd(hdev, HCI_OP_READ_ENC_KEY_SIZE, sizeof(cp), &cp);
-+	/* L2CAP holds incoming data back until the key size is known */
-+	WRITE_ONCE(conn->enc_key_size_pending, true);
-+
-+	err = hci_send_cmd(hdev, HCI_OP_READ_ENC_KEY_SIZE, sizeof(cp), &cp);
-+	if (err)
-+		WRITE_ONCE(conn->enc_key_size_pending, false);
-+
-+	return err;
- }
- 
- static void hci_conn_complete_evt(struct hci_dev *hdev, void *data,
-diff --git a/net/bluetooth/l2cap_core.c b/net/bluetooth/l2cap_core.c
-index 7325111518a79..57cab57cc3205 100644
---- a/net/bluetooth/l2cap_core.c
-+++ b/net/bluetooth/l2cap_core.c
-@@ -7167,7 +7167,11 @@ static void l2cap_recv_frame(struct l2cap_conn *conn, struct sk_buff *skb)
- 	u16 cid, len;
- 	__le16 psm;
- 
--	if (hcon->state != BT_CONNECTED) {
-+	/* Also hold data back while the encryption key size is read, as
-+	 * the security of the link, e.g. for SMP over BR/EDR, depends on it.
-+	 */
-+	if (hcon->state != BT_CONNECTED ||
-+	    READ_ONCE(hcon->enc_key_size_pending)) {
- 		BT_DBG("queueing pending rx skb");
- 		skb_queue_tail(&conn->pending_rx, skb);
- 		return;
-@@ -7230,7 +7234,11 @@ static void process_pending_rx(struct work_struct *work)
- 
- 	mutex_lock(&conn->lock);
- 
--	while ((skb = skb_dequeue(&conn->pending_rx)))
-+	/* l2cap_recv_frame() would queue it all again while the encryption
-+	 * key size is read, l2cap_security_cfm() schedules this once known.
-+	 */
-+	while (!READ_ONCE(conn->hcon->enc_key_size_pending) &&
-+	       (skb = skb_dequeue(&conn->pending_rx)))
- 		l2cap_recv_frame(conn, skb);
- 
- 	mutex_unlock(&conn->lock);
-@@ -7808,6 +7816,10 @@ static void l2cap_security_cfm(struct hci_conn *hcon, u8 status, u8 encrypt)
- 	}
- 
- 	mutex_unlock(&conn->lock);
-+
-+	/* Process data held back while the encryption key size was read */
-+	if (!skb_queue_empty(&conn->pending_rx))
-+		queue_work(hcon->hdev->workqueue, &conn->pending_rx_work);
- }
- 
- /* Append fragment into frame respecting the maximum len of rx_skb */
+ 	int ret = bufsize;
 -- 
 2.53.0
 
