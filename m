@@ -1,55 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917461;
-	b=Nhw3ly6odTpYlGilFitleIcr33MYdpBwHTm/f3qRdIIIX8wt+Eh+OvsMPCpQbjomdey/
-	 AhGEP2uPcWGI7uDzWAt4kwAU2X5n/bVPRnEO+uCrEUIA/7mhoSu0S/W5WL79RDdA0idLG
-	 Ov7OHbNF6j9S4sgKCHN+6o1yPvrFP88pq0c2s8ldOm2kBM2QjPlVVHiDJikMx/sxwyGJ7
-	 CKkUflQUZkH8llQU+h2djTx8fBl6rvbutEDiYPoR1DWNoCNi19Z2AVVXWKqYZag1N5GGo
-	 Vx1TAmtqWXPfq7YAu9yyMtxET6XAdkq4SZSN4MLFvdxBMERKp5XMQrQdiPhjdUbrcEA==
+	t=1796917464;
+	b=fDFneRR6QEYMMza5GpAWVsd6PE2JY29YU90bECEOAIyyoJOVjjEdo30jGhYEiTCQbLPy
+	 nTzL+Vrq/hgmoKiZ2256zr62pLaYonXfe+9fupgXZDfWqBNXeJTE3vWTzv/U9QJl8dUpZ
+	 z5TsxajPpVYbGXoLkdFHv+nYNta1Co6ZGJKp0tXqx2zj80frZG9kZ39P4dz45AMg0VXb5
+	 YYqn3b0tsCUrpFVAg2M+PIucjmFJnThi9x/gm3ckYb+TupTyxgn1Zi8FlRPOR+HqqmIFt
+	 syQ8OErafYnWsF8xszrzaGtUMXs8/S8RTnuVxuq/UlpwIUPqN+9WyltWobSN2LAX9pQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917461;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917464;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=rsvZeQpo8SX2i2Td53CT3Tb4gECoVXRQ6KOgfqKsw5I=;
-	b=w3bCmcwR9h0AKxV3BK2zScNNveoy5bFgU+OqZgZPBw2wRdVSxZkGPjXhK2oyIYxX9tgC
-	 8ypflYhL9W2rTYa//O+S8sxbkCoyp5D3z5TSDIcDRgWTSnFdXUwaS6rP7y7g6ASnB7U/J
-	 FzM9/ya5KYTau9pKNCoEYA/81Ng7bPzd+ZDVfIdawmC+ILbvAhpFuGocJyLRmMznoFE3u
-	 u0RP8lr9oO68XSZuj43ShOcDh61pPGlPUDnZSIGzRS8VM1l51vh6eGWTi1LlW16eBhBQ7
-	 7PM9wiKQqgeSfCId/aFCNigSZ4Fm9VAfi0HZpEao+a3TcPbjNNMM1qS1JNrTlqvUY3Q==
+	bh=NYGm2rZQrLa30M6SPbD2q7L/Vys/CBuf2bTq/g29b6I=;
+	b=arWiOhrrpMUYXlGJEVvbIPfhq5JBYFfTXO2RNYCCPT6VCnvdp8bO3/awmF9m28P5SzoV
+	 gDaPoEqu3TSjvedgsToi4STbvDufuMqYY99y2qzKV49btIHd3oTiLOosXSQHy9pPdYakB
+	 mZVgKaUSOzbwdmNKz2sf9sFN2M3Pj+maEQxcmKcdYaOugSjRK6+nev6Dgy/VUGNpdScn0
+	 rkzc+HNKpMYEn7wl08DBjLU6F/2WDeo2/FqyUxIHHX18jmI/inkqBKuDgS2qKhjMY8XZp
+	 WQKlaSqaTMIYz60qLLGsT7qP0v3SmfSqJJ767VZx0Jh+MxjjWFFBolkMgVhCcjRhYrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="s/mLLy0i";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gCmm7TYF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F788606A331;
-	Thu, 10 Dec 2026 15:44:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 492AA606A31D;
+	Thu, 10 Dec 2026 15:44:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=s/mLLy0i
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB9701F00A10;
-	Thu, 10 Dec 2026 15:44:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gCmm7TYF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92D021F0092B;
+	Thu, 10 Dec 2026 15:44:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917461;
-	bh=rsvZeQpo8SX2i2Td53CT3Tb4gECoVXRQ6KOgfqKsw5I=;
+	s=korg; t=1796917464;
+	bh=NYGm2rZQrLa30M6SPbD2q7L/Vys/CBuf2bTq/g29b6I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=s/mLLy0iKQBXmMmgxiB8XmEKUQpZAygZmw+hm4VQ424wUEkI+kIi/tJjQH7Rp5J9d
-	 Dmbp5frlteNcjT2O0NnSrz26pzWTBDJVnxeGjpPByC2+TCsa2XcdQsDjp2VXtTE1Zu
-	 a7hpv5hD4se1ewzuhGFLmYL8owKd7AZnaG/H/EN8=
+	b=gCmm7TYFAlYkkGxyPOfUdHdwuFXQedjDZ6n1dX4RygromckHz29/CGf4jCCR9fqmc
+	 QlPKruyT4GMCMkK+ERzBbXzs9+yi6DUEHFZQgRVWmlBQFebTS4EqVCWeax/2tfX66E
+	 CNTfkaSwSbHdL92uxnA22zOnAEiqnD0rARM6EmJs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Qingfang Deng <qingfang.deng@linux.dev>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Neal Cardwell <ncardwell@google.com>,
-	Paolo Abeni <pabeni@redhat.com>,
+	Abbott Liu <liuwenliang@huawei.com>,
+	"Christian Brauner (Amutable)" <brauner@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 239/443] tcp: initialize send sequence numbers before deferring TFO
-Date: Thu, 10 Dec 2026 14:37:22 +0100
-Message-ID: <20261210134026.484429850@linuxfoundation.org>
+Subject: [PATCH 6.1 240/443] initrd: flush deferred fput() before mounting root
+Date: Thu, 10 Dec 2026 14:37:23 +0100
+Message-ID: <20261210134026.509563812@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -71,51 +68,82 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Qingfang Deng <qingfang.deng@linux.dev>
+From: Abbott Liu <liuwenliang@huawei.com>
 
-[ Upstream commit 57889a8f6d49fc153aa0017d13086ab736567f8a ]
+[ Upstream commit 807c1d7125a2b3ca5705a803aa2e19f9d53d1ea3 ]
 
-TCP_FASTOPEN_CONNECT can return from connect() before tcp_connect_init()
-when a cached cookie or cookieless Fast Open allows deferring the SYN.
-At this point write_seq contains the initial sequence number, while
-snd_una and snd_nxt have not been initialized to that sequence number.
+Booting an old-style initrd, i.e. a filesystem image instead of a cpio
+archive, with "root=/dev/ram rootfstype=squashfs" can fail to mount the
+root filesystem:
 
-Consequently, inet_diag and /proc/net/tcp{,6} report the initial
-sequence number as the send queue length despite no SYN or payload being
-queued.
+    RAMDISK: squashfs filesystem found at block 0
+    RAMDISK: Loading 68449KiB [1 disk] into ram disk... done.
+    No filesystem could mount root, tried:
+     squashfs
+    Kernel panic - not syncing: VFS: Unable to mount root fs on
+    "/dev/ram" or unknown-block(1,0)
 
-Initialize snd_una and snd_nxt to write_seq before marking the
-connection as deferred. Both sequence-based queue lengths then remain
-zero until the first write starts the connection and runs
-tcp_connect_init().
+rd_load_image() copies the image into /dev/ram with kernel_write() and
+then drops the file with fput(). The data only reaches the ramdisk once
+the final __fput() releases the block device and bdev_release() calls
+sync_blockdev(). But that __fput() is deferred. Since commit
+343f4c49f243 ("kthread: Don't allocate kthread_struct for init and
+umh") init is a user mode task, so the __fput() is queued as task work
+and only runs once init returns to userspace, i.e. long after
+mount_root(). Before that it ran as delayed fput work at least a jiffy
+later, which doesn't help either.
 
-Fixes: 19f6d3f3c842 ("net/tcp-fastopen: Add new API support")
-Signed-off-by: Qingfang Deng <qingfang.deng@linux.dev>
-Reviewed-by: Eric Dumazet <edumazet@kernel.org>
-Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
-Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
-Reviewed-by: Neal Cardwell <ncardwell@google.com>
-Link: https://patch.msgid.link/20261102035943.9700-1-qingfang.deng@linux.dev
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-[ sashal: Replaced the inet_set_bit(DEFER_CONNECT, sk) context line with the older inet_sk(sk)->defer_connect = 1; so the two added WRITE_ONCE lines apply. ]
+Whether the mount survives this depends on the block size. Squashfs
+calls sb_min_blocksize() first and set_blocksize() syncs and drops the
+page cache when the requested block size differs from the current one.
+That hides the problem for most configurations. With
+CONFIG_SQUASHFS_4K_DEVBLK_SIZE=y and 4K pages both block sizes are 4K
+because set_init_blocksize() gives a page-aligned ramdisk a PAGE_SIZE
+block size on the first open. So set_blocksize() does nothing and
+squashfs reads the superblock with bios that bypass the page cache. brd
+has no page for that range yet and returns zeroes, so the magic check
+fails and the mount returns -EINVAL. With rootfstype= naming a single
+filesystem there is nothing left to retry and mount_root_generic()
+panics.
+
+Fixing this in squashfs would be the wrong end. Most block-backed
+filesystems read their superblock or their file data with bios that
+bypass the block device page cache, so they are exposed to the same
+race, just less loudly.
+
+So flush the deferred fput() in rd_load_image() right after dropping the
+ramdisk file, the same way mount_root_generic() already does before it
+retries with another filesystem type. All deferred closes at this point
+belong to files the boot itself created.
+
+Verified on arm64 QEMU with an openEuler Embedded rootfs image packed as
+squashfs.
+
+Fixes: 93e72b3c612a ("squashfs: migrate from ll_rw_block usage to BIO")
+Signed-off-by: Abbott Liu <liuwenliang@huawei.com>
+Link: https://patch.msgid.link/20260930084632.2965573-1-liuwenliang@huawei.com
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv4/tcp_fastopen.c | 2 ++
- 1 file changed, 2 insertions(+)
+ init/do_mounts_rd.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/net/ipv4/tcp_fastopen.c b/net/ipv4/tcp_fastopen.c
-index bb40b42f13d7b..f336553d4ab41 100644
---- a/net/ipv4/tcp_fastopen.c
-+++ b/net/ipv4/tcp_fastopen.c
-@@ -455,6 +455,8 @@ bool tcp_fastopen_defer_connect(struct sock *sk, int *err)
- 
- 	if (tp->fastopen_connect && !tp->fastopen_req) {
- 		if (tcp_fastopen_cookie_check(sk, &mss, &cookie)) {
-+			WRITE_ONCE(tp->snd_una, tp->write_seq);
-+			WRITE_ONCE(tp->snd_nxt, tp->write_seq);
- 			inet_sk(sk)->defer_connect = 1;
- 			return true;
- 		}
+diff --git a/init/do_mounts_rd.c b/init/do_mounts_rd.c
+index ac021ae6e6fa7..285afe68dbc76 100644
+--- a/init/do_mounts_rd.c
++++ b/init/do_mounts_rd.c
+@@ -270,6 +270,11 @@ int __init rd_load_image(char *from)
+ 	fput(in_file);
+ noclose_input:
+ 	fput(out_file);
++	/*
++	 * The image only reaches the ramdisk when the deferred __fput()
++	 * syncs the block device. Flush it before mount_root() reads it.
++	 */
++	init_flush_fput();
+ out:
+ 	kfree(buf);
+ 	init_unlink("/dev/ram");
 -- 
 2.53.0
 
