@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917572;
-	b=usUPEH/kvEUpZiVqX17v3Ymx7NK0VF+OiAGFzKScGoCrYetUGtfirHXa5zzW7ZBVpqU/
-	 b37pHWlXrLhMoJsAS3Jwr8Iu7cgyiOg6j/id+ZL/SDaDXE00N90y6US9e07NSgarPQmx6
-	 nRUOVnJ1A6qMPkhhtm4PjvVO99LFqqHEWD3/tSxQfV9imMWYRmw43nWwM8b6QXz6dvrDU
-	 82RG1mbBaznIgZ6P4e09Jp098kg6u2nG7CbD0q8N4awJWMXe0tF7MzLWZDobAeWH0iiW4
-	 86N5pn2FZSLWLq7hkb8sJjTGcySjRmoeQTCq35LneCN7TxgyHvu2DOmyt6IxWUwxmAg==
+	t=1796917575;
+	b=sJB1jhaMa8EcZanfjt3NiSg41Hc6YG6ZWx7VOTPD39zNsUbw9YpmjqUBMmm6mKQbiMhQ
+	 6Im3AbmuvbT4+3nlp0MKrTCj1IGAUnO2zRE5jPnLTjrwH/3NyrJtEZrhol7b78Njysk54
+	 GKFi6TBUrnFkVBqUgEEzYpGXCoFYSEtLlZonKtazF9/5n7Dc2f7SxlamKnFHuh1sTQkJX
+	 K3EIEdslWNgtNM+udvbXoQiKGObAJsem0UqV/xNxS8nVv/fUN67xgw3NrGefLLwm3QkpK
+	 f2DmGIyhKxnZIcWwA6jMobQTIQkxArv/xx5x26O2Ges3JrKTVW4rtiDXWLChAIjongw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917572;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917575;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=fpf+JPwCTq2KA661Sw8Xxt+6Yz2H4ojoZiza5hvKH5o=;
-	b=dyW0U8mE2XhnPykJU13oxA6OZ2i+84yJE/JaQ3Pbii2fgheSmapg9lQAISBh5vCtG07d
-	 bshvJHAIvxJbvTafg5IGtloO9yPA1RSK69Xr7otP1MrGc/Nbuz5jHJYbZkZn60/6nqpw/
-	 /hv537m+f8cVF0Yfi3ETU35Tj5nFBRr25SSL9mMlgDSAWcFLX1xL0mBmhdfLAt2YdC5Vy
-	 7ZoyONwSpGmQn9YqO1nhnqvg6uoJuQnmGvurs66JCNV2Znv5G9+BaU4AP3WjwOd3Q5Mcz
-	 Yg+/gxnfZ8jXQE18tRvhXZeBkqOjL32HivE9p+Xpxmx0fQdGgr79CuEyoLJpUSIL3vw==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=hNaPWY8TAhmf9kFznGb6BacxHcsaOqtTarbeAp71mBE=;
+	b=mswCg/Ili/p+J02Nc0XMNTClk6TWXD/Ad+Zpz6Okam+sjQnXGBCu0UnrtLrNW0Bg/l1i
+	 PAVS8GmRwuKPQvbjdPxwv9mk+LGDD0vQD025kjJU6N+ReKk4NYmMwuw0yEoFrS1ttNVRE
+	 WSU6rfeJOtw2mo0iK98iHylh9+evKwERBtfYN6aZfqBC4K+WHI41KRnnjaCVS+13K2x/c
+	 ijLh1voAfyLyWklKZtqfSIsyCnlHXgg1loMftOWH0mFa/6mT9V96x+py/KRsBGoWQKYWp
+	 2mh5ZPGbY9HBaEJNcpUSgUbLRvZVw1LQYamBylzEtFRsA8uoF5U3nkXXIcjdlnI1ugw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Tk7qsgF0;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Oqmr4i5A;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B4D1606A325;
-	Thu, 10 Dec 2026 15:46:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44626606A31A;
+	Thu, 10 Dec 2026 15:46:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Tk7qsgF0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D159C1F0092B;
-	Thu, 10 Dec 2026 15:46:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Oqmr4i5A
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 993BC1F0092B;
+	Thu, 10 Dec 2026 15:46:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917572;
-	bh=fpf+JPwCTq2KA661Sw8Xxt+6Yz2H4ojoZiza5hvKH5o=;
+	s=korg; t=1796917575;
+	bh=hNaPWY8TAhmf9kFznGb6BacxHcsaOqtTarbeAp71mBE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Tk7qsgF0I/Mm+Ri/JzBt/3A+QJiVObXDWoYPj8kRAtPqDYIC5Bsj611Ks/6QgzLBf
-	 QqfKR9VNJ0QYTG8jqLev7mFSJlKkluzIRbngzEuqYKPvp266NUsJwxgIKYLKfvlcbM
-	 p0zCZymIN9grxgcWsPXDM+YPdzH70hIf23Vebf7Q=
+	b=Oqmr4i5A8O8OImX4w0xRhKvLawVAvNvwOCnAq2piVqXCe0cxQJTjF15PIuJekTAEp
+	 uDxHoPoV1sj5/jWEqeMt6zTNW3OedXIg0XxR8fNPwZcC0Hl2WJBn5XZElybrGs9X2w
+	 uITmjdZ6Wy4wrwIcYBA9KLtLdbaQ5qhx1o1zwFBo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Fredric Cover <fredric.cover.lkernel@gmail.com>,
+	Namjae Jeon <linkinjeon@kernel.org>,
 	Paulo Alcantara <pc@manguebit.org>,
-	David Howells <dhowells@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 278/443] smb: client: dont block dying tasks waiting for writeback on fsync
-Date: Thu, 10 Dec 2026 14:38:01 +0100
-Message-ID: <20261210134027.502740031@linuxfoundation.org>
+Subject: [PATCH 6.1 279/443] smb: client: fix out-of-bounds read in dfs_parse_target_referral()
+Date: Thu, 10 Dec 2026 14:38:02 +0100
+Message-ID: <20261210134027.529419689@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -62,137 +63,80 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.1-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Paulo Alcantara <pc@manguebit.org>
+From: Fredric Cover <fredric.cover.lkernel@gmail.com>
 
-[ Upstream commit 0df0f24803061b6c2bef0d24de7c63c9cce46a49 ]
+[ Upstream commit 86aacc2f3f6ba18e1d87feee24f37c94b3ce863a ]
 
-cifs_fsync() and cifs_strict_fsync() wait uninterruptibly for writeback
-through file_write_and_wait_range().  As with close, a task killed in
-fsync(2) on a hard mount with an unresponsive server is stuck in D state
-until the server comes back.
+dfs_parse_target_referral() decides whether a prefix path remains after
+the consumed part of full_path with:
 
-Wait killably instead, using the same helper as cifs_flush().  The
-writeback keeps going and its errors stay in the mapping; only the dying
-caller stops waiting for it.
+	if (strlen(full_path) - ref->path_consumed)
 
-Signed-off-by: Paulo Alcantara <pc@manguebit.org>
-Reviewed-by: David Howells <dhowells@redhat.com>
+strlen() returns size_t, so if path_consumed is larger than the length
+of full_path, the subtraction wraps around to a huge non-zero value.
+The branch is then taken, prepath is set to a pointer past the
+terminating NUL of full_path, and *prepath reads out of bounds.
+
+path_consumed can exceed strlen(full_path) when the mount charset is
+not utf8.  The referral code derives path_consumed from the canonical
+path, which is in the DFS cache charset (utf8), but it is applied here
+to full_path, which is in the mount charset.  Each non-ASCII character
+in the consumed part of the path that is longer in utf8 than in the
+mount charset makes the count too large by the difference.
+
+This was reproduced with iocharset=iso8859-1 against a Samba DFS root
+containing a link named "café", mounting with the single Latin-1 byte
+0xe9 in the path.  On an unmodified tree such a mount fails earlier
+with -ENOENT because the path is converted to utf8 twice in
+setup_dfs_ref(); with that fixed ("smb: client: fix double conversion
+of DFS path in setup_dfs_ref()"), the mount reaches this code.
+full_path was 29 bytes while path_consumed was 30:
+
+  BUG: KASAN: slab-out-of-bounds in dfs_parse_target_referral+0x26a/0x270
+  Read of size 1 at addr ffff88810db89d5f by task mount/1743
+  ...
+  The buggy address is located 0 bytes to the right of
+   allocated 31-byte region [ffff88810db89d40, ffff88810db89d5f)
+
+Compare path_consumed against the string length instead of subtracting,
+so that no prefix path is used when the consumed count covers the whole
+string.  With the bounds check in place the same mount succeeds and no
+KASAN report is produced.
+
+This only prevents the out-of-bounds access.  path_consumed is still in
+the wrong units, so a non-ASCII link followed by a path component can
+still produce a wrong prefix path.  That needs a separate fix.
+
+Signed-off-by: Fredric Cover <fredric.cover.lkernel@gmail.com>
 Cc: stable@vger.kernel.org
-[ sashal: adjusted hunk anchors and context to the older function layout (e.g. CIFS_FILE_SB in cifs_fsync, local variable layout in cifs_strict_fsync); the code changes themselves match upstream. ]
+Reviewed-by: Namjae Jeon <linkinjeon@kernel.org>
+Signed-off-by: Paulo Alcantara <pc@manguebit.org>
+[ sashal: Adapted the fix to cifs_compose_mount_options() in cifs_dfs_ref.c (variable fullpath), since dfs.c and dfs_parse_target_referral() don't exist in this tree. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/smb/client/file.c | 64 +++++++++++++++++++++++++++++---------------
- 1 file changed, 42 insertions(+), 22 deletions(-)
+ fs/smb/client/cifs_dfs_ref.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/fs/smb/client/file.c b/fs/smb/client/file.c
-index 101013bac0668..9b19917b57f25 100644
---- a/fs/smb/client/file.c
-+++ b/fs/smb/client/file.c
-@@ -3055,6 +3055,45 @@ static int cifs_write_end(struct file *file, struct address_space *mapping,
- 	return rc;
- }
+diff --git a/fs/smb/client/cifs_dfs_ref.c b/fs/smb/client/cifs_dfs_ref.c
+index d8a20283de0df..cddc655db7ace 100644
+--- a/fs/smb/client/cifs_dfs_ref.c
++++ b/fs/smb/client/cifs_dfs_ref.c
+@@ -154,7 +154,7 @@ char *cifs_compose_mount_options(const char *sb_mountdata,
+ 		if (WARN_ON_ONCE(!ref->node_name || ref->path_consumed < 0))
+ 			return ERR_PTR(-EINVAL);
  
-+static int cifs_wait_writeback_killable(struct address_space *mapping,
-+					loff_t start, loff_t end)
-+{
-+	pgoff_t end_index = end >> PAGE_SHIFT;
-+	pgoff_t index = start >> PAGE_SHIFT;
-+	struct folio_batch fbatch;
-+	int rc = 0;
-+
-+	folio_batch_init(&fbatch);
-+	while (!rc &&
-+	       filemap_get_folios_tag(mapping, &index, end_index,
-+				      PAGECACHE_TAG_WRITEBACK, &fbatch)) {
-+		for (unsigned int i = 0;
-+		     !rc && i < folio_batch_count(&fbatch); i++)
-+			rc = folio_wait_writeback_killable(fbatch.folios[i]);
-+		folio_batch_release(&fbatch);
-+		cond_resched();
-+	}
-+	return rc;
-+}
-+
-+static int cifs_file_write_and_wait_killable(struct file *file,
-+					     loff_t start, loff_t end)
-+{
-+	struct address_space *mapping = file->f_mapping;
-+	int rc, rc2;
-+
-+	if (end < start)
-+		return 0;
-+
-+	rc = filemap_fdatawrite_range(mapping, start, end);
-+	if (cifs_wait_writeback_killable(mapping, start, end))
-+		return -EINTR;
-+	rc2 = file_check_and_advance_wb_err(file);
-+	if (!rc)
-+		rc = rc2;
-+	return rc;
-+}
-+
- int cifs_strict_fsync(struct file *file, loff_t start, loff_t end,
- 		      int datasync)
- {
-@@ -3066,7 +3105,7 @@ int cifs_strict_fsync(struct file *file, loff_t start, loff_t end,
- 	struct inode *inode = file_inode(file);
- 	struct cifs_sb_info *cifs_sb = CIFS_SB(inode->i_sb);
- 
--	rc = file_write_and_wait_range(file, start, end);
-+	rc = cifs_file_write_and_wait_killable(file, start, end);
- 	if (rc) {
- 		trace_cifs_fsync_err(inode->i_ino, rc);
- 		return rc;
-@@ -3119,7 +3158,7 @@ int cifs_fsync(struct file *file, loff_t start, loff_t end, int datasync)
- 	struct inode *inode = file_inode(file);
- 	struct cifs_sb_info *cifs_sb = CIFS_FILE_SB(file);
- 
--	rc = file_write_and_wait_range(file, start, end);
-+	rc = cifs_file_write_and_wait_killable(file, start, end);
- 	if (rc) {
- 		trace_cifs_fsync_err(file_inode(file)->i_ino, rc);
- 		return rc;
-@@ -3154,25 +3193,6 @@ int cifs_fsync(struct file *file, loff_t start, loff_t end, int datasync)
- 	return rc;
- }
- 
--static int cifs_wait_writeback_killable(struct address_space *mapping)
--{
--	struct folio_batch fbatch;
--	pgoff_t index = 0;
--	int rc = 0;
--
--	folio_batch_init(&fbatch);
--	while (!rc &&
--	       filemap_get_folios_tag(mapping, &index, (pgoff_t)-1,
--				      PAGECACHE_TAG_WRITEBACK, &fbatch)) {
--		for (unsigned int i = 0;
--		     !rc && i < folio_batch_count(&fbatch); i++)
--			rc = folio_wait_writeback_killable(fbatch.folios[i]);
--		folio_batch_release(&fbatch);
--		cond_resched();
--	}
--	return rc;
--}
--
- /*
-  * As file closes, flush all cached write data for this inode checking
-  * for write behind errors.
-@@ -3186,7 +3206,7 @@ int cifs_flush(struct file *file, fl_owner_t id)
- 	if (file->f_mode & FMODE_WRITE) {
- 		rc = filemap_fdatawrite(mapping);
- 		if (fatal_signal_pending(current) ||
--		    cifs_wait_writeback_killable(mapping))
-+		    cifs_wait_writeback_killable(mapping, 0, LLONG_MAX))
- 			return 0;
- 		rc2 = filemap_check_errors(mapping);
- 		if (!rc)
+-		if (strlen(fullpath) - ref->path_consumed) {
++		if ((size_t)ref->path_consumed < strlen(fullpath)) {
+ 			prepath = fullpath + ref->path_consumed;
+ 			/* skip initial delimiter */
+ 			if (*prepath == '/' || *prepath == '\\')
 -- 
 2.53.0
 
