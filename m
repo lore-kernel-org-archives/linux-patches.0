@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917955;
-	b=00NwSB1axwEOn9JFV4XqZtX5ggaWctqKgo8SJNn7Ir+1fz1cEX8wLonotCS+p3Ve0LrJ
-	 bcq23o79fWrPj3uTF3jqI94I7gAzxd6KmS4D0QKCLC33lGbKdugCN1oS8sHfbvuBaXKCh
-	 FgICJgnUVoYZSZ1I1ofiWABxxfYYR6B/g2NCi2JSMt9uogblNhSsn5DuyRiPvOVXpYST0
-	 H4M7/IZ2iWgG/ey4XgIrIHXSGd1yr1i6uGgfjcbeCA1hqmEc/CGZ9KT00NtdLHcGsZUm2
-	 5hl07kQl8lhoBVIKqbPvP+KfVcILn8EvSuCJ27jTkTLWWh2JHYxNrLLfgPAOTykPIHw==
+	t=1796917958;
+	b=m3gQDS8etdrG2DOl4lSaM7LJzIIS0p+pbREUrSo/qPyW/EzCtnMb7mMGTO+FuegLpJhg
+	 gmHnZVaJWBCuvHjHA397CuVxWYTS/cpUmY/P8FocD5t7M4UXVWfOSmNCk87hBC8cPh0Bv
+	 2AgSGp4Uq+Ca7boVGzV9u0VNoboGqhfOjBREnDaEYQdfE9tVgz7PWUZTh/segHLdK/kuJ
+	 ySfa/oGEfFEh/OsGAKL/SuJZ3TnQ3S085M7bXaCFYYn+Z3OQYINupyH/4KRiDPR5jAULM
+	 oqwHhgHWUp+2iV2wbssEqJyOwTkS+yjJVt3E3SuXU+HLhU77dYNKUf3FlREaOpE7KAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917955;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917958;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=qDzTqN3G07Yz+NSN1ijmV2TBvmQ1NVzlxGGsBeXKTZc=;
-	b=v1MVm5Oo4YJxmFCUtIdLtMeeJnKceu53HuQe1R+kHHLRzcv9EE7c/pTBRDREIkMua8nd
-	 Qtqray6d3MXANnmjoqzyEiV6v+AZMhcPqaKroTPZFdu5P5PdEJi9RXbLybyGhY//WyxlQ
-	 6/XDQgeJY4r3Pmws+pqTRt7Mgrxmfk8ZT9xbPXs3Zv9CDdUszTm06yi7iJePmD3AzJd7H
-	 5ybwXK+B6Zp6isnBAxep2bMwxtjO5pafn9QED8zeKIuEANDfrdV7RO9wYSuV/ofVDxWW8
-	 SCybJdeWLMaTBqAHcW/vH+Lq+m+wSYrtM24lOEBJBIkJJsxfMUpKXUPEcP4qciaMAjg==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=GDz8qiNSj/7kSV7WWKWsG7Myft8mMWFS9egNFp7Zq9A=;
+	b=yETqwb9YFvByEPdRLUeRi1/8H3uEx0gAYwZoR6k7ByywzltpM9Ld1GI5Heqt9ZVPvTAF
+	 UlnHgJLZ7T3cvfq5a5XmQb7aYY53u1CRCOIQW4DVYU6GfztC9FITOcNx4TERImS7F5T1Y
+	 0CfOVRo0Szbx21nGDDQcai0dDDedADr0xAYrlv4IvPCoS8mxX80+9Haf9abSDRznFPvz0
+	 Pk5mwxy6g84KDjs3U5DdKvUuOVVav2fNs7Dxmry06/k373ReiyYdFuumE89TWjWfT+aXe
+	 uQxcEoigEBBC+HijZ6Pqd2R9481VOHRZC/z4nhwsyW2/+urEsriHIz4NUGBOOb6kQMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nP50oEnn;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=J4n1BJVe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80E75606A31A;
-	Thu, 10 Dec 2026 15:52:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3ADB6606A31D;
+	Thu, 10 Dec 2026 15:52:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nP50oEnn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D09C01F0092B;
-	Thu, 10 Dec 2026 15:52:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=J4n1BJVe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 90DC71F0092B;
+	Thu, 10 Dec 2026 15:52:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917955;
-	bh=qDzTqN3G07Yz+NSN1ijmV2TBvmQ1NVzlxGGsBeXKTZc=;
+	s=korg; t=1796917958;
+	bh=GDz8qiNSj/7kSV7WWKWsG7Myft8mMWFS9egNFp7Zq9A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nP50oEnnxKT7cNpuYRJH+7PgDKBHWy0thr9Ilhb9CvckTowdyqQJb3JhWPdRn+QYK
-	 EbN+sBJT5eO2ceZR/VxGNlQ89qC0NL4pIzpI3ZJ6dNq9qYa71EidTUqFdaW+hUQbXU
-	 /hCZHWuXOCbfynibqdN/qfcYD+KPYxp9I86t5oVE=
+	b=J4n1BJVeAUouD3keI/q8YUcYTOV3l9xWlN2sDAne0F260VqWU0ad0yWXnx1NQ3Jbr
+	 2zYqqFEZJLbgB7T8mxniDbqEle2VQZ/hf4TGHhWVm6NVBzhrZSB+7wAO390/SW6/yq
+	 sUa0inOmaO2cza04SFzb5mp2r5JUmHEV1N8KmzXg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Mason <clm@meta.com>,
-	Jeff Layton <jlayton@kernel.org>,
-	Chuck Lever <chuck.lever@oracle.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 396/443] nfsd: RCU-protect cl_cb_session to fix use-after-free on session teardown
-Date: Thu, 10 Dec 2026 14:39:59 +0100
-Message-ID: <20261210134030.601651724@linuxfoundation.org>
+	Jaeyeong Lee <iostreampy@proton.me>,
+	Pablo Neira Ayuso <pablo@netfilter.org>
+Subject: [PATCH 6.1 414/443] netfilter: conntrack: prevent helper extension relocation
+Date: Thu, 10 Dec 2026 14:40:17 +0100
+Message-ID: <20261210134031.076014734@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -63,341 +61,110 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.1-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Jeff Layton <jlayton@kernel.org>
+From: Jaeyeong Lee <iostreampy@proton.me>
 
-[ Upstream commit 01c5d5f58a5db9b0ee5afba2e49d3157788687b2 ]
+commit 9efdefb098e568d077a0a6223b1de27aab44dcd1 upstream.
 
-After a DESTROY_SESSION the per-session teardown path can free a
-session while rpciod still holds an inflight callback rpc_task that
-dereferences clp->cl_cb_session.  nfsd4_probe_callback_sync() flushes
-cl_callback_wq, but once nfsd4_run_cb_work() has called
-rpc_call_async() the rpc_task lives on rpciod; flushing the workqueue
-does not wait for it.  rpc_shutdown_client() does drain rpciod tasks,
-but uses a 1-second wait_event_timeout — tasks stuck in rpc_delay()
-(e.g. 2-second NFS4ERR_DELAY retries) can outlive the drain.
+nf_ct_ext_add() may relocate an unconfirmed conntrack's extension blob
+when the current allocation is too small. struct nf_conn_help embeds the
+hlist head for the master's expectations. The first expectation's
+lnode.pprev therefore points into that extension blob.
 
-    destroy path                       rpciod
-    ------------                       ------
-    unhash_session(ses)
-    nfsd4_probe_callback_sync(clp)
-      flush_workqueue(cl_callback_wq)
-      /* returns; rpc_task still live */
-    nfsd4_put_session_locked(ses)
-    free_session(ses) -> kfree(ses)
-                                       nfsd4_cb_sequence_done()
-                                         reads cb_clp->cl_cb_session
-                                         /* freed slab */
+An nftables CT expectation object can link an expectation before a later
+NAT expression adds extensions to the same unconfirmed conntrack. If an
+addition relocates the blob, the copied hlist head still points to the
+expectation, but the expectation's pprev continues to point into the
+freed old blob. Removing the expectation later executes hlist_del_rcu()
+and writes through this stale pointer.
 
-A second window exists in nfsd4_process_cb_update().  When
-__nfsd4_find_backchannel() returns NULL because unhash_session() has
-already removed the destroyed session from cl_sessions,
-setup_callback_client() takes the v4.1 early return so
-clp->cl_cb_session = ses never fires and the field retains a pointer
-to the about-to-be-freed session.
+Reserve enough storage for every extension whenever the helper extension
+is added. Account for the alignment padding that may be required between
+extensions so the reservation is independent of their addition order.
+No expectation can be linked before its master has a helper extension,
+so subsequent additions fit in the existing allocation and cannot
+invalidate expectation list pointers. Conntracks without helpers are
+unaffected.
 
-Fix both by converting cl_cb_session to an RCU-protected pointer:
-
-  - Move the cl_cb_session = ses assignment in setup_callback_client()
-    to after rpc_create() succeeds, so it is only published when a
-    working backchannel exists.  Clear cl_cb_session on the error
-    return in nfsd4_process_cb_update().  Both stores use
-    rcu_assign_pointer().
-
-  - Annotate cl_cb_session with __rcu.  All rpciod-side readers use
-    rcu_read_lock()/rcu_dereference() and check for NULL, bailing to
-    the appropriate error or requeue path:
-    encode_cb_sequence4args(), decode_cb_sequence4resok(),
-    nfsd41_cb_get_slot(), nfsd41_cb_release_slot(),
-    nfsd4_cb_prepare(), and nfsd4_cb_sequence_done().
-
-  - Switch __free_session() from kfree() to kfree_rcu() so the
-    session slab is not reclaimed until after an RCU grace period,
-    guaranteeing that rpciod readers inside rcu_read_lock() never
-    dereference freed memory.
-
-  - Pass the session pointer to the nfsd_cb_seq_status and
-    nfsd_cb_free_slot tracepoints instead of having them re-read
-    cl_cb_session.
-
-  - nfsd4_cb_prepare() calls rpc_exit() when the session is NULL,
-    routing through the done/release path to requeue the callback.
-
-Fixes: dcbeaa68dbbd ("nfsd4: allow backchannel recovery")
+Fixes: 857b46027d6f ("netfilter: nft_ct: add ct expectations support")
 Cc: stable@vger.kernel.org
-Reported-by: Chris Mason <clm@meta.com>
-Signed-off-by: Chris Mason <clm@meta.com>
-Signed-off-by: Jeff Layton <jlayton@kernel.org>
-Link: https://patch.msgid.link/20260530-nfsd-fixes-v2-2-f27e8eb4d974@kernel.org
-Signed-off-by: Chuck Lever <chuck.lever@oracle.com>
-[ adapted RCU session handling to the single-slot callback model and flexible-array session layout ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Signed-off-by: Jaeyeong Lee <iostreampy@proton.me>
+Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/nfsd/nfs4callback.c | 73 +++++++++++++++++++++++++++++++++++-------
- fs/nfsd/nfs4state.c    |  4 +--
- fs/nfsd/state.h        |  3 +-
- 3 files changed, 66 insertions(+), 14 deletions(-)
+ net/netfilter/nf_conntrack_extend.c |   31 +++++++++++++++++++++----------
+ 1 file changed, 21 insertions(+), 10 deletions(-)
 
-diff --git a/fs/nfsd/nfs4callback.c b/fs/nfsd/nfs4callback.c
-index b2ef9e48d492e..2368f8a1c45a6 100644
---- a/fs/nfsd/nfs4callback.c
-+++ b/fs/nfsd/nfs4callback.c
-@@ -373,12 +373,19 @@ static void encode_cb_sequence4args(struct xdr_stream *xdr,
- 				    const struct nfsd4_callback *cb,
- 				    struct nfs4_cb_compound_hdr *hdr)
- {
--	struct nfsd4_session *session = cb->cb_clp->cl_cb_session;
-+	struct nfsd4_session *session;
- 	__be32 *p;
- 
- 	if (hdr->minorversion == 0)
- 		return;
- 
-+	rcu_read_lock();
-+	session = rcu_dereference(cb->cb_clp->cl_cb_session);
-+	if (!session) {
-+		rcu_read_unlock();
-+		return;
-+	}
-+
- 	encode_nfs_cb_opnum4(xdr, OP_CB_SEQUENCE);
- 	encode_sessionid4(xdr, session);
- 
-@@ -390,6 +397,7 @@ static void encode_cb_sequence4args(struct xdr_stream *xdr,
- 	xdr_encode_empty_array(p);		/* csa_referring_call_lists */
- 
- 	hdr->nops++;
-+	rcu_read_unlock();
- }
- 
- /*
-@@ -416,21 +424,32 @@ static void encode_cb_sequence4args(struct xdr_stream *xdr,
- static int decode_cb_sequence4resok(struct xdr_stream *xdr,
- 				    struct nfsd4_callback *cb)
- {
--	struct nfsd4_session *session = cb->cb_clp->cl_cb_session;
-+	struct nfsd4_session *session;
- 	int status = -ESERVERFAULT;
- 	__be32 *p;
- 	u32 dummy;
- 
-+	rcu_read_lock();
-+	session = rcu_dereference(cb->cb_clp->cl_cb_session);
-+	if (!session) {
-+		rcu_read_unlock();
-+		cb->cb_seq_status = -NFS4ERR_BADSESSION;
-+		return -NFS4ERR_BADSESSION;
-+	}
-+
- 	/*
- 	 * If the server returns different values for sessionID, slotID or
- 	 * sequence number, the server is looney tunes.
- 	 */
- 	p = xdr_inline_decode(xdr, NFS4_MAX_SESSIONID_LEN + 4 + 4 + 4 + 4);
--	if (unlikely(p == NULL))
-+	if (unlikely(p == NULL)) {
-+		rcu_read_unlock();
- 		goto out_overflow;
-+	}
- 
- 	if (memcmp(p, session->se_sessionid.data, NFS4_MAX_SESSIONID_LEN)) {
- 		dprintk("NFS: %s Invalid session id\n", __func__);
-+		rcu_read_unlock();
- 		goto out;
- 	}
- 	p += XDR_QUADLEN(NFS4_MAX_SESSIONID_LEN);
-@@ -438,18 +457,21 @@ static int decode_cb_sequence4resok(struct xdr_stream *xdr,
- 	dummy = be32_to_cpup(p++);
- 	if (dummy != session->se_cb_seq_nr) {
- 		dprintk("NFS: %s Invalid sequence number\n", __func__);
-+		rcu_read_unlock();
- 		goto out;
- 	}
- 
- 	dummy = be32_to_cpup(p++);
- 	if (dummy != 0) {
- 		dprintk("NFS: %s Invalid slotid\n", __func__);
-+		rcu_read_unlock();
- 		goto out;
- 	}
- 
- 	/*
- 	 * FIXME: process highest slotid and target highest slotid
- 	 */
-+	rcu_read_unlock();
- 	status = 0;
- out:
- 	cb->cb_seq_status = status;
-@@ -988,9 +1010,8 @@ static int setup_callback_client(struct nfs4_client *clp, struct nfs4_cb_conn *c
- 	} else {
- 		if (!conn->cb_xprt || !ses)
- 			return -EINVAL;
--		clp->cl_cb_session = ses;
- 		args.bc_xprt = conn->cb_xprt;
--		args.prognumber = clp->cl_cb_session->se_cb_prog;
-+		args.prognumber = ses->se_cb_prog;
- 		args.protocol = conn->cb_xprt->xpt_class->xcl_ident |
- 				XPRT_TRANSPORT_BC;
- 		args.authflavor = ses->se_cb_sec.flavor;
-@@ -1008,8 +1029,10 @@ static int setup_callback_client(struct nfs4_client *clp, struct nfs4_cb_conn *c
- 		return -ENOMEM;
- 	}
- 
--	if (clp->cl_minorversion != 0)
-+	if (clp->cl_minorversion != 0) {
- 		clp->cl_cb_conn.cb_xprt = conn->cb_xprt;
-+		rcu_assign_pointer(clp->cl_cb_session, ses);
-+	}
- 	clp->cl_cb_client = client;
- 	clp->cl_cb_cred = cred;
- 	rcu_read_lock();
-@@ -1153,8 +1176,14 @@ static void nfsd4_cb_prepare(struct rpc_task *task, void *calldata)
- 	 */
- 	cb->cb_seq_status = 1;
- 	cb->cb_status = 0;
--	if (minorversion && !nfsd41_cb_get_slot(cb, task))
--		return;
-+	if (minorversion) {
-+		if (!rcu_access_pointer(clp->cl_cb_session)) {
-+			rpc_exit(task, -EIO);
-+			return;
-+		}
-+		if (!nfsd41_cb_get_slot(cb, task))
-+			return;
-+	}
- 	rpc_call_start(task);
- }
- 
-@@ -1162,12 +1191,19 @@ static void nfsd4_cb_prepare(struct rpc_task *task, void *calldata)
- static bool nfsd4_cb_sequence_done(struct rpc_task *task, struct nfsd4_callback *cb)
- {
- 	struct nfs4_client *clp = cb->cb_clp;
--	struct nfsd4_session *session = clp->cl_cb_session;
-+	struct nfsd4_session *session;
- 	bool ret = false;
- 
- 	if (!cb->cb_holds_slot)
- 		goto requeue;
- 
-+	rcu_read_lock();
-+	session = rcu_dereference(clp->cl_cb_session);
-+	if (!session) {
-+		rcu_read_unlock();
-+		goto requeue;
-+	}
-+
- 	switch (cb->cb_seq_status) {
- 	case 0:
- 		/*
-@@ -1194,18 +1230,24 @@ static bool nfsd4_cb_sequence_done(struct rpc_task *task, struct nfsd4_callback
- 		fallthrough;
- 	case -NFS4ERR_BADSESSION:
- 		nfsd4_mark_cb_fault(cb->cb_clp, cb->cb_seq_status);
-+		rcu_read_unlock();
- 		goto requeue;
- 	case -NFS4ERR_DELAY:
- 		cb->cb_seq_status = 1;
--		if (RPC_SIGNALLED(task) || !rpc_restart_call(task))
-+		if (RPC_SIGNALLED(task) || !rpc_restart_call(task)) {
-+			rcu_read_unlock();
- 			goto requeue;
-+		}
- 		rpc_delay(task, 2 * HZ);
-+		rcu_read_unlock();
- 		return false;
- 	case -NFS4ERR_BADSLOT:
-+		rcu_read_unlock();
- 		goto retry_nowait;
- 	case -NFS4ERR_SEQ_MISORDERED:
- 		if (session->se_cb_seq_nr != 1) {
- 			session->se_cb_seq_nr = 1;
-+			rcu_read_unlock();
- 			goto retry_nowait;
- 		}
- 		break;
-@@ -1215,6 +1257,7 @@ static bool nfsd4_cb_sequence_done(struct rpc_task *task, struct nfsd4_callback
- 			cb->cb_seq_status);
- 	}
- 
-+	rcu_read_unlock();
- 	nfsd41_cb_release_slot(cb);
- 	return ret;
- retry_nowait:
-@@ -1347,7 +1390,14 @@ static struct nfsd4_conn * __nfsd4_find_backchannel(struct nfs4_client *clp)
-  * Note there isn't a lot of locking in this code; instead we depend on
-  * the fact that it is run from the callback_wq, which won't run two
-  * work items at once.  So, for example, callback_wq handles all access
-- * of cl_cb_client and all calls to rpc_create or rpc_shutdown_client.
-+ * of cl_cb_client, and all calls to rpc_create or rpc_shutdown_client.
-+ *
-+ * cl_cb_session is written only from callback_wq (via rcu_assign_pointer)
-+ * and read from rpciod under rcu_read_lock (via rcu_dereference) by
-+ * encode_cb_sequence4args(), decode_cb_sequence4resok(), and
-+ * nfsd4_cb_sequence_done().  Sessions are freed with kfree_rcu() so that
-+ * rpciod readers in an RCU read-side critical section never dereference a
-+ * freed session.
-  */
- static void nfsd4_process_cb_update(struct nfsd4_callback *cb)
- {
-@@ -1394,6 +1444,7 @@ static void nfsd4_process_cb_update(struct nfsd4_callback *cb)
- 		nfsd4_mark_cb_down(clp, err);
- 		if (c)
- 			svc_xprt_put(c->cn_xprt);
-+		rcu_assign_pointer(clp->cl_cb_session, ses);
- 		return;
- 	}
- }
-diff --git a/fs/nfsd/nfs4state.c b/fs/nfsd/nfs4state.c
-index 2493b82843fe4..ef38ef7156957 100644
---- a/fs/nfsd/nfs4state.c
-+++ b/fs/nfsd/nfs4state.c
-@@ -2059,7 +2059,7 @@ static void nfsd4_del_conns(struct nfsd4_session *s)
- static void __free_session(struct nfsd4_session *ses)
- {
- 	free_session_slots(ses);
--	kfree(ses);
-+	kfree_rcu(ses, rcu_head);
- }
- 
- static void free_session(struct nfsd4_session *ses)
-@@ -3043,7 +3043,7 @@ static struct nfs4_client *create_client(struct xdr_netobj name,
- 	clear_bit(0, &clp->cl_cb_slot_busy);
- 	copy_verf(clp, verf);
- 	memcpy(&clp->cl_addr, sa, sizeof(struct sockaddr_storage));
--	clp->cl_cb_session = NULL;
-+	RCU_INIT_POINTER(clp->cl_cb_session, NULL);
- 	clp->net = net;
- 	clp->cl_nfsd_dentry = nfsd_client_mkdir(
- 		nn, &clp->cl_nfsdfs,
-diff --git a/fs/nfsd/state.h b/fs/nfsd/state.h
-index 10d1b418e0c7c..649ca2c0844b0 100644
---- a/fs/nfsd/state.h
-+++ b/fs/nfsd/state.h
-@@ -273,6 +273,7 @@ struct nfsd4_session {
- 	struct list_head	se_conns;
- 	u32			se_cb_prog;
- 	u32			se_cb_seq_nr;
-+	struct rcu_head		rcu_head;
- 	struct nfsd4_slot	*se_slots[];	/* forward channel slots */
+--- a/net/netfilter/nf_conntrack_extend.c
++++ b/net/netfilter/nf_conntrack_extend.c
+@@ -56,35 +56,38 @@ static const u8 nf_ct_ext_type_len[NF_CT
+ #endif
  };
  
-@@ -381,7 +382,7 @@ struct nfs4_client {
- #define NFSD4_CB_FAULT		3
- 	int			cl_cb_state;
- 	struct nfsd4_callback	cl_cb_null;
--	struct nfsd4_session	*cl_cb_session;
-+	struct nfsd4_session	__rcu *cl_cb_session;
++#define NF_CT_EXT_TYPE_SIZE(type) \
++	ALIGN(sizeof(type), __alignof__(struct nf_ct_ext))
++
+ static __always_inline unsigned int total_extension_size(void)
+ {
+ 	/* remember to add new extensions below */
+ 	BUILD_BUG_ON(NF_CT_EXT_NUM > 10);
  
- 	/* for all client information that callback code might need: */
- 	spinlock_t		cl_lock;
--- 
-2.53.0
-
+ 	return sizeof(struct nf_ct_ext) +
+-	       sizeof(struct nf_conn_help)
++	       NF_CT_EXT_TYPE_SIZE(struct nf_conn_help)
+ #if IS_ENABLED(CONFIG_NF_NAT)
+-		+ sizeof(struct nf_conn_nat)
++		+ NF_CT_EXT_TYPE_SIZE(struct nf_conn_nat)
+ #endif
+-		+ sizeof(struct nf_conn_seqadj)
+-		+ sizeof(struct nf_conn_acct)
++		+ NF_CT_EXT_TYPE_SIZE(struct nf_conn_seqadj)
++		+ NF_CT_EXT_TYPE_SIZE(struct nf_conn_acct)
+ #ifdef CONFIG_NF_CONNTRACK_EVENTS
+-		+ sizeof(struct nf_conntrack_ecache)
++		+ NF_CT_EXT_TYPE_SIZE(struct nf_conntrack_ecache)
+ #endif
+ #ifdef CONFIG_NF_CONNTRACK_TIMESTAMP
+-		+ sizeof(struct nf_conn_tstamp)
++		+ NF_CT_EXT_TYPE_SIZE(struct nf_conn_tstamp)
+ #endif
+ #ifdef CONFIG_NF_CONNTRACK_TIMEOUT
+-		+ sizeof(struct nf_conn_timeout)
++		+ NF_CT_EXT_TYPE_SIZE(struct nf_conn_timeout)
+ #endif
+ #ifdef CONFIG_NF_CONNTRACK_LABELS
+-		+ sizeof(struct nf_conn_labels)
++		+ NF_CT_EXT_TYPE_SIZE(struct nf_conn_labels)
+ #endif
+ #if IS_ENABLED(CONFIG_NETFILTER_SYNPROXY)
+-		+ sizeof(struct nf_conn_synproxy)
++		+ NF_CT_EXT_TYPE_SIZE(struct nf_conn_synproxy)
+ #endif
+ #if IS_ENABLED(CONFIG_NET_ACT_CT)
+-		+ sizeof(struct nf_conn_act_ct_ext)
++		+ NF_CT_EXT_TYPE_SIZE(struct nf_conn_act_ct_ext)
+ #endif
+ 	;
+ }
+@@ -114,6 +117,14 @@ void *nf_ct_ext_add(struct nf_conn *ct,
+ 	newlen = newoff + nf_ct_ext_type_len[id];
+ 
+ 	alloc = max(newlen, NF_CT_EXT_PREALLOC);
++	/*
++	 * nf_conn_help contains the expectation list head.  Once an
++	 * expectation is linked, its lnode.pprev points into this allocation,
++	 * so later extension additions must not be allowed to relocate it.
++	 */
++	if (id == NF_CT_EXT_HELPER)
++		alloc = max(alloc, total_extension_size());
++
+ 	new = krealloc(ct->ext, alloc, gfp);
+ 	if (!new)
+ 		return NULL;
 
 
