@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911454;
-	b=ZX4PFnUFzjbjH4v0zxHSkzslJgKk2tXoLTxrTMVkOYt6QkYcpzC/gB1G0GVYCMz512xG
-	 Fl7yuY8DzkPeOCqoIJ+JQeqB+/8coyoz/BemihdomhHi4n2CzvITcg/5Dduh2L+jfYkKI
-	 S81ebbvIJw4GO0F6zxn0zLkJfw0by4+9Hxb6PH981M42VuKJPra6L1aByqasR3oypqBEg
-	 rLAyFWd0p07C08CMKXCsiHjKcIVkFhMvnTX3ZryFlmVKX/LlFFjvZVV+q85Qf20IpjwAE
-	 lgoRjxIWorQS9T7syaoUrjuHYuLgOygv58NqXnixuENXPz56923EAoT9CRPxHaqqQdg==
+	t=1796911456;
+	b=eNQKxn8NYrd4eIS/34DSqq1SnVZOh4Z9fiBHODT1ByrmF2RPgtcU/0/+uZI/uqiwH8w8
+	 xQzMHdKpffheatoURqUWPI4m1mr+f7DoKyPwpYVNfNZxsZCIEOm/n2gQ2Je7nHAk8xGjM
+	 hE/wv4VVC3A4HJcA83hDOt6nGz38NDpUgU4Df9tHVjd9iUNhcuPHZcGGTg0B/ynD/sT1M
+	 8olk81Kr9qWEEfyMdQqpQ/An1wIcbzAiorsP2bq9PBBxkVPUnO5Ax1k4TL/imYK0Xf6oN
+	 5FYw3X/mvbte0o1k1SB/IPQn8eFKkGzv/NDW2vTD/y+ejJm90p6IcouRvx/J0EisWDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911454;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911456;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=N4oGUcXCvfAgTvynSc+uAsLZ6Lu4RNXVmZREhemuMHk=;
-	b=NRPp60YY2FdQirPGRPb5x3TvSgHij57aqE7uaRe0M1JOHX1AJKrmbxwO22g3AFz/jBow
-	 MW5cAKUhB0ct7UVAEaMhg5xR+DwSRJfVn+8SNC2JzZdMBFvfSSlkHRaeS35eTUzZlMWNT
-	 Jnsdn9G/XpLnMaOnEbDUKI2bOTslog/F2aJuRzZMDMft7i2g5cVTyA8MnpQsJw8euz1u9
-	 4b3IjZjf6spIs2vdtue8eJfRjG38p1WoKT7oGyFmgM16tNw/obdQTZFhUqclagMDBihqT
-	 CcG2bqQaCUeHN0XPOLg+O63V6/ncNu50X3TitqRjwtJkM95j17z8R90wNoqlZxQilCQ==
+	bh=X792OIZe90M2Si6IGplWBhwQlZXYQDE/C4qbrGnAl7c=;
+	b=azg9lgl5k3nMOBmX1cZGnQyFn1y6WDCgBXsOdZTssxAEftTr5zy/GcDzfywNeGD/jhCb
+	 WBB1jmVzVxjViA6ZbsDHEL5esGYqXgQ2QHtWEliWaZt7gSFG2PI0qqGOCohiQEMhmakEA
+	 FdNpoNU18D+AtUQ/IS2OMDXkxVayUlGjEzxLkM0v95ZsX1E9BDTjGfEKVgE01iBNy1AUw
+	 dKft8WB/gOxQzl6rVltDFUXZROSY2FehQ8gUTxMPA5pnObCcrxOYPYF2NM9/7PH2Ahy/H
+	 8ZGCooAAioOrJ9xi4sEyXDhxMTM7eKstAhjAmNfZAA7qYfPyrTHfQS31b3MWMHP1ovQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=L4ZUrLN3;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mQPUm66s;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECAC1606A68F;
-	Thu, 10 Dec 2026 14:04:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5088606A33E;
+	Thu, 10 Dec 2026 14:04:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=L4ZUrLN3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2EBF91F00A15;
-	Thu, 10 Dec 2026 14:04:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mQPUm66s
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDB2B1F0092B;
+	Thu, 10 Dec 2026 14:04:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911453;
-	bh=N4oGUcXCvfAgTvynSc+uAsLZ6Lu4RNXVmZREhemuMHk=;
+	s=korg; t=1796911456;
+	bh=X792OIZe90M2Si6IGplWBhwQlZXYQDE/C4qbrGnAl7c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=L4ZUrLN3SQWeZ8PeXhxD4pW+E/gxA8MH/fNJeAaJXfKizQAM0mosNlL6T16MVoRPU
-	 9EXUmV1haKPTKt7Epi8tvsISYvNvJ3cQIucHMkYg6nYGkeoruolZvitcQNii3qSfnN
-	 oouvQgImUyxMlc8tZI6wFbNc1LlAnMTQ2ZNQH5l4=
+	b=mQPUm66s/Yo1DXmI8rL3PlMNyMmfqrPSo0Ao+QRlZ2DpxwEiWPfBAQlWsHGJZQmRG
+	 fbpZbqObWzalVmc8mtaWlx8kxO0padI4Shq0q/nkuDao59xcU0YRwvhybnuHNcF/7V
+	 tdGDZ2sAdrc1A+XHrWlDjqnS3AsuV1oqrLzqFCOs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Guenter Roeck <linux@roeck-us.net>,
-	Nhat Tran <nhat.tranminhk2@gmail.com>
-Subject: [PATCH 7.3 471/509] watchdog: core: Dont report time left for a stopped watchdog
-Date: Thu, 10 Dec 2026 14:40:18 +0100
-Message-ID: <20261210134035.844641091@linuxfoundation.org>
+	Lee Jones <lee@kernel.org>,
+	Guenter Roeck <linux@roeck-us.net>
+Subject: [PATCH 7.3 472/509] watchdog: npcm: Enable clock before checking running state in probe
+Date: Thu, 10 Dec 2026 14:40:19 +0100
+Message-ID: <20261210134035.870160106@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -67,79 +67,72 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Nhat Tran <nhat.tranminhk2@gmail.com>
+From: Lee Jones <lee@kernel.org>
 
-commit 7ad760b1be330ae39e67fa0f405bb6518f82c861 upstream.
+commit 737d492255e0cc77fed41d15bc2c2c7dd409becd upstream.
 
-watchdog_get_timeleft() calls the driver's ->get_timeleft() regardless
-of whether the watchdog is running. It is reachable through the sysfs
-timeleft attribute, which is world readable with CONFIG_WATCHDOG_SYSFS=y,
-and through WDIOC_GETTIMELEFT, also after the watchdog was stopped with
-WDIOS_DISABLECARD while the device is still open.
+npcm_wdt_probe() obtains the watchdog clock via
+devm_clk_get_optional_prepared() and immediately calls
+npcm_is_running(), reading the watchdog register before clk_enable() has
+been invoked.  On platforms with a gated peripheral clock, this causes
+an unclocked MMIO access during probe.
 
-Drivers may not be able to access the hardware while the watchdog is
-stopped. omap_wdt only holds a runtime PM reference while the watchdog
-is running, so on a BeagleBone Black (AM335x) reading the counter of a
-stopped watchdog triggers an external abort. Any unprivileged user can
-hit it through sysfs:
+Enable the clock before calling npcm_is_running(), start the watchdog
+via __npcm_wdt_start() if it is already running (disabling the clock
+otherwise), and disable the clock on subsequent probe error paths if it
+was left enabled.
 
-  $ cat /sys/class/watchdog/watchdog0/timeleft
-  Unhandled fault: external abort on non-linefetch (0x1028) at 0xf9e35028
-  Internal error: : 1028 [#1] SMP ARM
-  PC is at omap_wdt_get_timeleft+0x4/0x14
-  LR is at watchdog_get_timeleft+0x24/0x130
-  Call trace:
-   omap_wdt_get_timeleft from watchdog_get_timeleft+0x24/0x130
-   watchdog_get_timeleft from timeleft_show+0x3c/0x80
-   timeleft_show from dev_attr_show+0x18/0x4c
-   dev_attr_show from sysfs_kf_seq_show+0xa0/0x138
-   ...
-
-and the same happens with WDIOS_DISABLECARD followed by
-WDIOC_GETTIMELEFT on the open device, once the module has idled:
-
-  Call trace:
-   omap_wdt_get_timeleft from watchdog_get_timeleft+0x24/0x130
-   watchdog_get_timeleft from watchdog_ioctl+0x494/0x668
-   watchdog_ioctl from sys_ioctl+0x128/0xbcc
-   sys_ioctl from ret_fast_syscall+0x0/0x54
-
-If the ioctl comes before the module has idled, the read succeeds but
-reports 59 seconds left for a watchdog that is stopped.
-
-A stopped watchdog will not reboot the system, so report 0 time left
-when neither WDOG_ACTIVE nor WDOG_HW_RUNNING is set, without calling
-into the driver. This matches the software fallback for drivers without
-->get_timeleft(), which already decays to 0 once the watchdog is no
-longer pinged.
-
-Tested on a BeagleBone Black: with the watchdog stopped, both the sysfs
-attribute and WDIOC_GETTIMELEFT after WDIOS_DISABLECARD return 0; with
-the watchdog started through /dev/watchdog0, timeleft counts down as
-before (59, then 56 three seconds later).
-
-Fixes: 452fafed839e ("watchdog: omap_wdt: implement get_timeleft")
+Fixes: af084fdccfaf ("watchdog: npcm: Enable clock if provided")
+Closes: https://sashiko.dev/#/bug/linux-119dbba3-5231-4944-9d7e-e954378626c9
 Cc: stable@vger.kernel.org
-Suggested-by: Guenter Roeck <linux@roeck-us.net>
-Signed-off-by: Nhat Tran <nhat.tranminhk2@gmail.com>
-Link: https://patch.msgid.link/20261121052950.287506-1-nhat.tranminhk2@gmail.com
+Signed-off-by: Lee Jones <lee@kernel.org>
+Link: https://patch.msgid.link/20261203173039.1142495-4-lee@kernel.org
 Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/watchdog/watchdog_dev.c |    3 +++
- 1 file changed, 3 insertions(+)
+ drivers/watchdog/npcm_wdt.c |   17 ++++++++++++++---
+ 1 file changed, 14 insertions(+), 3 deletions(-)
 
---- a/drivers/watchdog/watchdog_dev.c
-+++ b/drivers/watchdog/watchdog_dev.c
-@@ -430,6 +430,9 @@ static void watchdog_get_timeleft(struct
- {
- 	*timeleft = 0;
+--- a/drivers/watchdog/npcm_wdt.c
++++ b/drivers/watchdog/npcm_wdt.c
+@@ -448,24 +448,35 @@ static int npcm_wdt_probe(struct platfor
  
-+	if (!watchdog_active(wdd) && !watchdog_hw_running(wdd))
-+		return;
+ 	npcm_get_reset_status(wdt, dev, data, start);
+ 
++	ret = clk_enable(wdt->clk);
++	if (ret)
++		return ret;
 +
- 	if (wdd->ops->get_timeleft) {
- 		*timeleft = wdd->ops->get_timeleft(wdd);
- 	} else {
+ 	if (npcm_is_running(&wdt->wdd)) {
+ 		/* Restart with the default or device-tree specified timeout */
+-		npcm_wdt_start(&wdt->wdd);
++		__npcm_wdt_start(&wdt->wdd);
+ 		set_bit(WDOG_HW_RUNNING, &wdt->wdd.status);
++	} else {
++		clk_disable(wdt->clk);
+ 	}
+ 
+ 	ret = devm_request_irq(dev, irq, npcm_wdt_interrupt, 0, "watchdog",
+ 			       wdt);
+ 	if (ret)
+-		return ret;
++		goto err_disable_clk;
+ 
+ 	ret = devm_watchdog_register_device(dev, &wdt->wdd);
+ 	if (ret)
+-		return ret;
++		goto err_disable_clk;
+ 
+ 	dev_info(dev, "NPCM watchdog driver enabled\n");
+ 
+ 	return 0;
++
++err_disable_clk:
++	if (watchdog_hw_running(&wdt->wdd))
++		clk_disable(wdt->clk);
++	return ret;
+ }
+ 
+ #ifdef CONFIG_OF
 
 
