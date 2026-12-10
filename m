@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914884;
-	b=2KkgSzrFxx30G/5GPvBGe/HDyC0e7mqbYNwvoBTyLNUSdDvvi+/aYlWEB8LzyS6tcBAi
-	 hfReBRHb2x1w3iuKNyBD9J0oC9djap+OD764RlI2SrkFHzOFrIrienunLD6EwcpuBVkf2
-	 wHDOrSu+M2JasxiMVnLY7zzBucqJu2vITRSgvY4I9Mlmfh1/u4e5OgMsmZ5KwuzF/SNPw
-	 hHXBwZ/GcgyPD083LYYbNeVgsqrf5crbMe8jwT16Mk9yY55r4z73Bf8hTMJ5VWnRY59y7
-	 Dgz3ZD4EAejpIrhT+MPRO2R0TftP8tqnTaQbiM+u2acPK+7IoLRJ6M275lc1uF9B6UQ==
+	t=1796914887;
+	b=sxTRCZW6MRfemf1q1LTMfF8j83CpCv33HUGkcwokoA0oQWQEerg/yXhvluVHOI0XPnJG
+	 KRGJXiqHTC3QU/hit5vKXSPFiTidAvy+UvJjOaehngjbe5UMQk1aCcez5v4a+PwMB2Osy
+	 vkk1oDeMbt8PCdUjr+SPDgDMYEgycilyhyrtyc9wZog7g62HjEn60ODNpFOMM3MRg1wQU
+	 LIxE8yJTRq70mjH/bcoc6llM3omJAKnz/LQmuu5EQXhnXBEr3Y1yvdOJWicDPK66DFZw3
+	 w+ktnN+c3iY3O5rgmUISlPUvuudYkw/+us7zoCDD5+Wn7wv33D3RMff6c+IIkj6KAWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914884;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914887;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=QR0chaadC+HIA52nLZwa7RVnFJ4uFpzlkT3hoy5KFEY=;
-	b=m+fu4Pt36ON3eq883jaD77zuEVPE7TyLcvVy58/WrG5A4TWS6u9ADPxTa5/VU35/xnBY
-	 ddPITrPCLdt9Xb8tp0WrASnV5jO5UGU/0MF0t91VaFL/FtA+/huBqEgrnvCWNnl9wc4v1
-	 SMpcArSrqf8xfI95NhqPr/73oL8Ykt9MAqgj+nHLnYXYuLp55XR/t4hHsJSCXarkchZkk
-	 UVhlmdycv5VdYhkNfNvCBEPFHPMVPLkAiOQ7XY5hI61fAsotNm8EbYehEIfdVo17gFxT3
-	 IT49fVuRAWK9Uc3oMlY+76icNQM3FecPJku+Dg3H2ZIFhA6YJgBuxbPuxUiErwCrQVw==
+	bh=9WiOnXPIVrwOvaKmiU93nHeX6Fyuo632B7ciO4eED4I=;
+	b=mVbF08TL88RyojEogmF41pnTp+XljsQq/dn12myl99TNRpvlmhvEfa3Q+0eTu4FKkoBs
+	 vZwjv+ZQo63wd1dZ5icUMsZxo/YiPhrZTM0urZaPKuQ2rT+WriexfCoORcwWzHPqQuL0K
+	 /0T9mx30dD8KKb2LuRuN3vjYlccvIvCGm6lBOHQiJNtXxBEoTs1O+yudTzzvK9DySSBbE
+	 lil9Y21jZujh8G8ZbFgOYs5ac1L0bme4bmx19uAMrxqtoY42Wz8jdDz6becw4SXO5S4IQ
+	 0PzsDPSTL8M0ILlIULW2I/0nmM4j4CNGR0HNfKPllbb/IbAkHbOTVEXMm+A7QrIEgEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tRmgNYTD;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=x9gDOyj1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 895EB60A2610;
-	Thu, 10 Dec 2026 15:01:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3A5C606A69E;
+	Thu, 10 Dec 2026 15:01:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tRmgNYTD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9913E1F00A12;
-	Thu, 10 Dec 2026 15:01:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=x9gDOyj1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57FB31F0092B;
+	Thu, 10 Dec 2026 15:01:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914884;
-	bh=QR0chaadC+HIA52nLZwa7RVnFJ4uFpzlkT3hoy5KFEY=;
+	s=korg; t=1796914886;
+	bh=9WiOnXPIVrwOvaKmiU93nHeX6Fyuo632B7ciO4eED4I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=tRmgNYTDN2BwsA7xKoxKJFKQehBSs6lGI5fVB+zC+9cZRBExZl/osjhFFIeXnqBby
-	 WLV4cbPVzeFTNoABK5WXzgU0MV/57w48o6YSUlXmRr0rzpyaqAGBB2KSt5sf3dpsDZ
-	 BEV2OznjQswcdZGPrADRSE/Sfa81hYGkyU5YrThs=
+	b=x9gDOyj1/noTOZ7FkhMlQTTwvzWDg1pTu4wLgHJlGEDZnzzSFbELiMEmenS0CxahN
+	 5aeyHBkGNY7EKLYWR1CCC7yxqmZCG8L0VbHiJg7OL06kuucnzYzkXNzPZWd3qxp52j
+	 +DKAOFK0zWyU05XboWXtrbMKRQwvhZuE2VK5XKGU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Jarkko Sakkinen <jarkko@kernel.org>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 425/592] s390/cert_store: Unlink before invalidate in invalidate_keyring_keys()
-Date: Thu, 10 Dec 2026 14:38:16 +0100
-Message-ID: <20261210134043.042919938@linuxfoundation.org>
+Subject: [PATCH 6.12 426/592] Bluetooth: hci_debugfs: Fix racy toggling of debugfs controlled flags
+Date: Thu, 10 Dec 2026 14:38:17 +0100
+Message-ID: <20261210134043.065313440@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -69,44 +68,159 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Heiko Carstens <hca@linux.ibm.com>
+From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 
-[ Upstream commit a1e3a45cac3d847e8ae81cc7e9db1b7b2c547a0e ]
+[ Upstream commit b49abf5f92ea0e03ebc0fe41ce4af87b094fe9b5 ]
 
-If a key is invalidated, the key garbage collector may remove its link
-from the keyring at any time. If that happens the subsequent key_unlink()
-fails.
+The debugfs writers checked the current state of the flag, then blindly
+inverted it with hci_dev_change_flag(). Two concurrent writers both pass
+the check and the second inversion undoes the first one, leaving the flag
+out of sync with the actual controller/SMP channel state (e.g. DUT mode
+flag vs controller, or the BR/EDR SMP channel being leaked or removed
+twice).
 
-invalidate_keyring_keys() would then incorrectly return an error, which
-would lead to unregistering the cert_store key type.
+Set or clear the flag explicitly instead, redo the dut_mode check under
+hci_req_sync_lock() and serialize smp_force_bredr() with hdev->lock. The
+same applies to the quirk attributes.
 
-Unlink the key first and invalidate it afterwards to avoid this race.
-
-Fixes: 8cf57d7217c3 ("s390: add support for user-defined certificates")
-Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
-Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
-Signed-off-by: Alexander Gordeev <agordeev@linux.ibm.com>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Link: https://sashiko.dev/#/bug/linux-442108d5-76ce-44a1-a84d-16b44d6a26a6
+Fixes: 4b4148e9acc1 ("Bluetooth: Add support for setting DUT mode")
+Fixes: b55d1abf568c ("Bluetooth: Expose quirks through debugfs")
+Assisted-by: OpenCode:claude-fable-5.2
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+[ sashal: Changed the bitmap argument in assign_bit() from hdev->quirk_flags to &hdev->quirks. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/s390/kernel/cert_store.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ net/bluetooth/hci_debugfs.c | 32 +++++++++++++++++++++++++-------
+ net/bluetooth/smp.c         | 25 +++++++++++++++++++------
+ 2 files changed, 44 insertions(+), 13 deletions(-)
 
-diff --git a/arch/s390/kernel/cert_store.c b/arch/s390/kernel/cert_store.c
-index 27a3cec32d4f9..4443683166396 100644
---- a/arch/s390/kernel/cert_store.c
-+++ b/arch/s390/kernel/cert_store.c
-@@ -365,10 +365,10 @@ static int invalidate_keyring_keys(struct key *keyring)
- 			continue;
- 		pr_dbf_msg("Invalidating key %08x", current_key->serial);
+diff --git a/net/bluetooth/hci_debugfs.c b/net/bluetooth/hci_debugfs.c
+index 621f0edd885f2..050d066794c88 100644
+--- a/net/bluetooth/hci_debugfs.c
++++ b/net/bluetooth/hci_debugfs.c
+@@ -62,7 +62,7 @@ static ssize_t __name ## _write(struct file *file,			      \
+ 	if (enable == test_bit(__quirk, &hdev->quirks))			      \
+ 		return -EALREADY;					      \
+ 									      \
+-	change_bit(__quirk, &hdev->quirks);				      \
++	assign_bit(__quirk, &hdev->quirks, enable);			      \
+ 									      \
+ 	return count;							      \
+ }									      \
+@@ -780,7 +780,10 @@ static ssize_t force_static_address_write(struct file *file,
+ 	if (enable == hci_dev_test_flag(hdev, HCI_FORCE_STATIC_ADDR))
+ 		return -EALREADY;
  
--		key_invalidate(current_key);
- 		rc = key_unlink(keyring, current_key);
- 		if (rc)
- 			pr_dbf_msg("Couldn't unlink key %08x: %ld", current_key->serial, rc);
-+		key_invalidate(current_key);
- 		key_put(current_key);
- 		if (rc)
- 			break;
+-	hci_dev_change_flag(hdev, HCI_FORCE_STATIC_ADDR);
++	if (enable)
++		hci_dev_set_flag(hdev, HCI_FORCE_STATIC_ADDR);
++	else
++		hci_dev_clear_flag(hdev, HCI_FORCE_STATIC_ADDR);
+ 
+ 	return count;
+ }
+@@ -1184,7 +1187,10 @@ static ssize_t force_no_mitm_write(struct file *file,
+ 	if (enable == hci_dev_test_flag(hdev, HCI_FORCE_NO_MITM))
+ 		return -EALREADY;
+ 
+-	hci_dev_change_flag(hdev, HCI_FORCE_NO_MITM);
++	if (enable)
++		hci_dev_set_flag(hdev, HCI_FORCE_NO_MITM);
++	else
++		hci_dev_clear_flag(hdev, HCI_FORCE_NO_MITM);
+ 
+ 	return count;
+ }
+@@ -1310,20 +1316,32 @@ static ssize_t dut_mode_write(struct file *file, const char __user *user_buf,
+ 		return -EALREADY;
+ 
+ 	hci_req_sync_lock(hdev);
++
++	/* Check again now that concurrent writers are excluded */
++	if (enable == hci_dev_test_flag(hdev, HCI_DUT_MODE)) {
++		hci_req_sync_unlock(hdev);
++		return -EALREADY;
++	}
++
+ 	if (enable)
+ 		skb = __hci_cmd_sync(hdev, HCI_OP_ENABLE_DUT_MODE, 0, NULL,
+ 				     HCI_CMD_TIMEOUT);
+ 	else
+ 		skb = __hci_cmd_sync(hdev, HCI_OP_RESET, 0, NULL,
+ 				     HCI_CMD_TIMEOUT);
+-	hci_req_sync_unlock(hdev);
+-
+-	if (IS_ERR(skb))
++	if (IS_ERR(skb)) {
++		hci_req_sync_unlock(hdev);
+ 		return PTR_ERR(skb);
++	}
+ 
+ 	kfree_skb(skb);
+ 
+-	hci_dev_change_flag(hdev, HCI_DUT_MODE);
++	if (enable)
++		hci_dev_set_flag(hdev, HCI_DUT_MODE);
++	else
++		hci_dev_clear_flag(hdev, HCI_DUT_MODE);
++
++	hci_req_sync_unlock(hdev);
+ 
+ 	return count;
+ }
+diff --git a/net/bluetooth/smp.c b/net/bluetooth/smp.c
+index e1d3cb5c8609c..053f42dc5116e 100644
+--- a/net/bluetooth/smp.c
++++ b/net/bluetooth/smp.c
+@@ -3404,8 +3404,14 @@ static void smp_del_chan(struct l2cap_chan *chan)
+ 
+ int smp_force_bredr(struct hci_dev *hdev, bool enable)
+ {
+-	if (enable == hci_dev_test_flag(hdev, HCI_FORCE_BREDR_SMP))
+-		return -EALREADY;
++	int err = 0;
++
++	hci_dev_lock(hdev);
++
++	if (enable == hci_dev_test_flag(hdev, HCI_FORCE_BREDR_SMP)) {
++		err = -EALREADY;
++		goto unlock;
++	}
+ 
+ 	/* The channels are only registered while the controller is powered
+ 	 * and LE capable. Otherwise just record the flag, smp_register() will
+@@ -3416,8 +3422,10 @@ int smp_force_bredr(struct hci_dev *hdev, bool enable)
+ 
+ 		if (hdev->smp_data && !hdev->smp_bredr_data) {
+ 			chan = smp_add_cid(hdev, L2CAP_CID_SMP_BREDR);
+-			if (IS_ERR(chan))
+-				return PTR_ERR(chan);
++			if (IS_ERR(chan)) {
++				err = PTR_ERR(chan);
++				goto unlock;
++			}
+ 
+ 			hdev->smp_bredr_data = chan;
+ 		}
+@@ -3431,9 +3439,14 @@ int smp_force_bredr(struct hci_dev *hdev, bool enable)
+ 		}
+ 	}
+ 
+-	hci_dev_change_flag(hdev, HCI_FORCE_BREDR_SMP);
++	if (enable)
++		hci_dev_set_flag(hdev, HCI_FORCE_BREDR_SMP);
++	else
++		hci_dev_clear_flag(hdev, HCI_FORCE_BREDR_SMP);
+ 
+-	return 0;
++unlock:
++	hci_dev_unlock(hdev);
++	return err;
+ }
+ 
+ int smp_register(struct hci_dev *hdev)
 -- 
 2.53.0
 
