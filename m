@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911621;
-	b=3pluWmgz0SSrDcN7VPJQmc/MsFgT1yAbloqWhjKLNR/+7uIWYvxe4hZa+oi26QrGhlK8
-	 z41Fp8UJuf/Q9smlIypxFXcNx8Baual8FF9qtwv9veSiNoiSfkhYCI+u9x+4PL8ju3WCe
-	 xFCjDl6zK9MiPTTvQxqTuVi2e+3Pw1bS30GlYXFoga80bZY1qlL1Sl2QHTNQi+3K2B3vn
-	 k7FT7WliDxegz7/m5lsDc+UPVh/fIJnSgkk2IAVvFMoziPzroYvUwWoIMUMekhu/u2UBG
-	 3uGJf70HPkmjPkGqe2f21NUvVbW1sgUG9x4gViEqgu5qR+wahC9QHiXkEiVQUvEeLKQ==
+	t=1796911624;
+	b=Sf4exiZo7WRglZ4VwjZ7sDxQbKpCAAyxRvMCNt6kgicWM8HF/QKrQ6Rq+Wq+HsQd3wsb
+	 DMCtMG/24rXm43w40+N47CWhFRK8e+bdci6zqZqVoOfQ+VAHhpf6n12/oZdIwR/AcAkQT
+	 PORuxtGQ5Zt6S6aknogYNr9viscbfLB279EnZnw8GcysCxaYY7k7mA2NyptnsW8EKBJTz
+	 23DS+FtkrQF4P3SFJ1UZVDTL75pyRi4wS+TVP2UGZHYRCa7DncayQqCoXTNKXZHnHoz+d
+	 IKz+D34a99et2uFnByp0GfhmgcUIvmaBOgVdYBngrb52oaFVYISzGC3GdiWNncyjWLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911621;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911624;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=GbKIY7gM8mGVkk2be4YVmbC8mRsmxQHXujXOHf54Jfg=;
-	b=X+2q4l5X9jOlffVuIxUgeIW80JxevNSMMu4wV1rOHB9kzxbHM67C//V4kzs/HUswdUxN
-	 MhhfuhSbke3lo9Kpq56FsmcAhrtZGI+4An5Qhotc4bHggnSymmlxsvhkWR1rGCPAW71D+
-	 /Q4OFpx0UegQlQZ4Pp1bj4m9eIuGqHBV0rJ88iU3KeGqDV7cC42+eK29bqNNYMvms4lck
-	 eVpZz3XJ+y7EnMPOivEBiuoeyNG0Aflm4zozKYFELgLAm7H9aZd5cb86e84r3uGXlB1W9
-	 L2v2iw+JDxYtmNSSBKMgj2T9gLPD6irBeaEz6xHJp7BBke3RGWwZnlWuPj9JosRrH1A==
+	bh=0QBPoMIHMBJrdrIF+eQwQ8vgkrO5JiNETaYqXJmu+UE=;
+	b=I814mbG0N22OFj+pDyXeJ1qLoXQpwEzu0ioocpsDeGmUsiMYu4nOmC6beADdREEeQ7/a
+	 Z0ncr0ZZwOxDxbEcaPfiVE73xVybUZx1MGth5B32LrLwJMy6mxokfxlvWMt9MB1wGX3pw
+	 96F+aGQi6yGVuGbAgF/7AOVMgbyqdni591mXxtz09fwjxag85anLMGv/y3U2MKuhN2ZLq
+	 deZrHGmKdEHasvQXJJ6cfY375r/L+SRHnm9lgpM2oy4rjK+bwI2JqRs88cU+cn3PZ4Voc
+	 4Wyo4xNlNZBYe3qZxGhMDrxuQ60P3j5Np6aOmzv3GBSaI3Yd7n/ShBsPa+B/OHadC6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="dtvcl/Y3";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2dEa3sgs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB7C6606A32F;
-	Thu, 10 Dec 2026 14:07:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79435606A32E;
+	Thu, 10 Dec 2026 14:07:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dtvcl/Y3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D1121F0092B;
-	Thu, 10 Dec 2026 14:07:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2dEa3sgs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB6E81F00936;
+	Thu, 10 Dec 2026 14:07:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911621;
-	bh=GbKIY7gM8mGVkk2be4YVmbC8mRsmxQHXujXOHf54Jfg=;
+	s=korg; t=1796911624;
+	bh=0QBPoMIHMBJrdrIF+eQwQ8vgkrO5JiNETaYqXJmu+UE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dtvcl/Y36sW84cl9dHB+raj6ob8ScJ29safQddBXweaK2G/JLciBsNmBID51EYMaC
-	 qb4xpEpq9wFMcoLTKFjasVUGJeFo5anCmQ/uJYsnnXKFWhPB+2pQrc7T5l7FebN/vS
-	 /9S+4gfgoE+NSi4Ata3sgsE5Np72tO7MJw5mcJPk=
+	b=2dEa3sgsMFfbTIh+zMrIJQRJlRc9/4m+7HUQHJjqyE/Xb5L5vYMnW86LLsiNiFP0b
+	 cSYALUQXOea0lxkCTM457h/0eG/ocPGD4/5nRI48MUQ1Le3dlIu5aj7mFGAHFUSId7
+	 0b4QlmL60tGhOozJYZlZW/qkBwhVDVX8OZbzzCfg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Bernard Pidoux <bernard.f6bvp@gmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 025/588] rose: test the length before the next byte in the facility loops
-Date: Thu, 10 Dec 2026 14:31:37 +0100
-Message-ID: <20261210134032.655215414@linuxfoundation.org>
+Subject: [PATCH 6.18 026/588] rose: count the length byte when checking the facilities length
+Date: Thu, 10 Dec 2026 14:31:38 +0100
+Message-ID: <20261210134032.679922154@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -69,57 +69,50 @@ Content-Transfer-Encoding: 8bit
 
 From: Bernard Pidoux <bernard.f6bvp@gmail.com>
 
-rose_parse_national() and rose_parse_ccitt() end their loop with
+Both callers pass rose_parse_facilities() a pointer to the facilities
+length byte and packet_len = skb->len - ROSE_CALL_REQ_FACILITIES_OFF,
+which counts that length byte too. At most packet_len - 1 bytes of
+facilities can follow it, but the check only rejects
 
-	} while (*p != 0x00 && len > 0);
+	facilities_len > packet_len
 
-so *p is read before len is tested. Once the last facility has been
-taken, len is 0 and p points just past the facilities field: one more
-byte is read. With nothing after the facilities, which is how a CALL
-REQUEST usually ends, that byte is past the end of the skb data. The
-loop still stops (len > 0 is false), so the byte only gets read.
+so a length equal to packet_len is accepted, and the parsers are
+allowed one byte past the end of the skb data. A CALL REQUEST with
+facilities "03 00 F6" and nothing after them, for instance, is
+accepted although its last byte is missing.
 
-Test len first.
+Reject facilities_len >= packet_len.
 
 Tested in user space with AddressSanitizer, by building
 rose_parse_facilities(), rose_parse_national() and rose_parse_ccitt()
-unchanged: a well-formed facilities field at the very end of the
-buffer, 04 00 00 01 02, gives a one byte heap-buffer-overflow read in
-rose_parse_national() before the change and nothing after it. The
-result of the parse cannot change: the byte was only looked at when
-len was 0 or less, and then the loop stopped anyway.
+unchanged: "04 00 00 01" in a 4 byte buffer was accepted after a read
+past the buffer, and is now refused with no read. On 3 million random
+facilities fields, compared with the code before the change, the only
+different results are fields whose length byte equals packet_len.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Fixes: e0bccd315db0 ("rose: Add length checks to CALL_REQUEST parsing")
 Signed-off-by: Bernard Pidoux <bernard.f6bvp@gmail.com>
 Assisted-by: Claude:claude-opus-5-5
-(cherry picked from commit 04f81e5c5bed9fc856d459cb6f0819ce219b911b)
+(cherry picked from commit b4451d3df3d2fc0194ede1656bd3246ef6c64b68)
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/rose/rose_subr.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ net/rose/rose_subr.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/net/rose/rose_subr.c b/net/rose/rose_subr.c
-index 4dbc437a9e229..eee86b4fd15b1 100644
+index eee86b4fd15b1..3f5effe7977f0 100644
 --- a/net/rose/rose_subr.c
 +++ b/net/rose/rose_subr.c
-@@ -325,7 +325,7 @@ static int rose_parse_national(unsigned char *p, struct rose_facilities_struct *
- 			len -= l + 2;
- 			break;
- 		}
--	} while (*p != 0x00 && len > 0);
-+	} while (len > 0 && *p != 0x00);
+@@ -399,7 +399,8 @@ int rose_parse_facilities(unsigned char *p, unsigned packet_len,
  
- 	return n;
- }
-@@ -387,7 +387,7 @@ static int rose_parse_ccitt(unsigned char *p, struct rose_facilities_struct *fac
- 			len -= l + 2;
- 			break;
- 		}
--	} while (*p != 0x00 && len > 0);
-+	} while (len > 0 && *p != 0x00);
+ 	facilities_len = *p++;
  
- 	return n;
- }
+-	if (facilities_len == 0 || (unsigned int)facilities_len > packet_len)
++	/* packet_len counts the length byte itself */
++	if (facilities_len == 0 || (unsigned int)facilities_len >= packet_len)
+ 		return 0;
+ 
+ 	while (facilities_len >= 3 && *p == 0x00) {
 -- 
 2.53.0
 
