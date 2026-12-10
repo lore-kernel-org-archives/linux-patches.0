@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916925;
-	b=m2fS6JthmrcaTeUAB2sR/ThL2hoBhtZmudrwLMrA6oLlQpgNmS8PwCnHogw+zQ5g64+p
-	 F9ItWceybBJfIiaNkYY2navMP046dZnp+mRd+X6tLvpsO3nKAq4W/ONuhXYU5LHTWFh2E
-	 hLH2wmwI6ADufqmySj6Onw7TXundEdO3LU6PRxaCGq9dNISgcshhFCCZ+diSDMBtaiSlp
-	 2BfDQj9e34uQKk6ErXg64Hym7W/3taM+PDgsll+uUFGECEOku+dfYeGR21f16+cXmnbe+
-	 tSD5fAadPGT53885MZAajTCixc2u0N0z0ft16v7YlVmRSvMUpapupiFpNIUkcJDv+3g==
+	t=1796916927;
+	b=Fhgngc5icj3TTzurN9hSBlybAK0KKX66at7/xdtIWoKw9H3jeILxi+PbezVWx6MeOXUd
+	 gJzATx8efxMq9nN4AH516dTEsw8y0nQDMvR51Gp8ob4LjVIqedIQ1g84v6vMZgLf5nflz
+	 I5hXd8oPaSTHGHgCNcbCz7/HZs/tCgOf7I1h7v9y9HQ77CSG0Dill8ZGmTjZVeMHrsYHl
+	 KN5ztj0HDDnYsYRX3kI7Tbwz963A2zGsms0P4M4jYirw6XtgXYREs4cjxKzVxiZ0AyvB7
+	 +oVBg60mhAldfKQTu82auFNqOchw6f48ECAzquxOVtsz6BFi3AYlM3ibF5wOW91ZVRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916925;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916927;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=xEN42jB5B4lJoe4wUjP/B159AB1KynN33m/9jCuE3SM=;
-	b=mT0WVI491SPSfe4K9A33fFhDRDS/Z7A6ECYW0RAW5GFiLfV3F5g50ZKheBPtdam9dUdw
-	 7SS4IPGnLX5v7EJx4LxhQDuQH0nlrYn6ksvmN9GgAo457QUKkcgAZOMCxZUiz+/ejzEju
-	 sHW4L3MwP6HCXr1orZ/1m++BARm/XQPiYfG8f2iscSex2QNx/3BfO6fqZUFE3DSckDYSw
-	 y6/OEVuuhERzfdj8BBao/D3pjjC5wiJkr4zfOTZLUa1beirqXM7Tp3uaUpqJRQufzq8as
-	 idxMsbEOdBXsVABfNekJ+if62zl6EWfdglQYBDhGiUM1VlUPEAB2EDJj8TXEdoivG6g==
+	bh=Oh7d9uOsSNfRe1IJZW12O6TbGUBGBtoS+ZIPhl4bD8c=;
+	b=CAXSASsLG+dn/A4DVYU6pv5kPF1tFh6GrDYQoVZ8MuUCq8cNV50kVoLyXoaBjG1vDbkT
+	 mlVJbJO/WvQ4MFRP2ZbeuDTeshduv8/zlTVVbm36KQadKImlxPMEsguzYfv0mTL+SHpbV
+	 Yc0CpNZF9NuFxeU0WXUrUc7Dr0E7TJwmVLSg5CLhWhrU3Cqa1SMGVrqwiF0Rq4amz/S9/
+	 thNVlFCr8uNvlteKWgMtil25PwamLfccpDhwMX44aXNBXrzo8iFB5J+EVeGAfQUwqdYDS
+	 Xc4LaGUHFJI4sblVC05ZgP6F6z+H/YJw7S3Lq+t5iwzffq1zaZA/0+zdFPU8+xtXx8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qFIudTn3;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kEEBq3aG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8FAB606A329;
-	Thu, 10 Dec 2026 15:35:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E334606A325;
+	Thu, 10 Dec 2026 15:35:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qFIudTn3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED6A61F0092B;
-	Thu, 10 Dec 2026 15:35:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kEEBq3aG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD6631F0092B;
+	Thu, 10 Dec 2026 15:35:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916924;
-	bh=xEN42jB5B4lJoe4wUjP/B159AB1KynN33m/9jCuE3SM=;
+	s=korg; t=1796916927;
+	bh=Oh7d9uOsSNfRe1IJZW12O6TbGUBGBtoS+ZIPhl4bD8c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=qFIudTn3l7pw0CsqAwDMbjpOv60kByFTPcMyKNK4qYLiAO+oV4VhOERIO1/kJjUv3
-	 4IIGcYjnoM28l7YphS6CZAx9vVuAB5f0nB/3y/YQueTI/79UPulp9q2KDT62uBOIOQ
-	 VPKhuwqIAlSwQpsIgbc5gEuPD6iQLYITUeWHYw0M=
+	b=kEEBq3aG1YFO/RlzkvKjZPEmCaVMuVRAeDp/yXV9rOL4q/lWfDFtZyyBezglJfyhq
+	 1ULzaoDH3BGMLghOy/wjbmXYmXdhaPQg2JZRES3RIygUMMpnlgccluEVly8C0VRvT9
+	 LczpwPBbcZAQqkWTlkdyQeKEKUNmUdvCuiTzw2xg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Paul Moore <paul@paul-moore.com>,
+	Stanley Jhu <stanleyjhu@google.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Peter Wang <peter.wang@mediatek.com>,
+	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 047/443] selinux: check MAP_SHARED_VALIDATE mappings as shared
-Date: Thu, 10 Dec 2026 14:34:10 +0100
-Message-ID: <20261210134021.069258465@linuxfoundation.org>
+Subject: [PATCH 6.1 048/443] scsi: ufs: core: Introduce ufshcd_rpm_resume_and_get() helper
+Date: Thu, 10 Dec 2026 14:34:11 +0100
+Message-ID: <20261210134021.111146148@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -68,52 +70,96 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Stephen Smalley <stephen.smalley.work@gmail.com>
+From: Stanley Jhu <stanleyjhu@google.com>
 
-[ Upstream commit beb0ae6bcd7505e2e61babe5d98a8dd3b3f03c7f ]
+[ Upstream commit cbab12e5b4a7f49d5add4301de275351269cd431 ]
 
-selinux_mmap_file() only recognizes MAP_SHARED as a shared mapping,
-but MAP_SHARED_VALIDATE is also a shared mapping type. The mmap flags
-reach this hook before the mm code processes the mapping type.
+ufshcd_clkscale_enable_store() and ufshcd_auto_hibern8_update() resume the
+UFS device W-LUN with ufshcd_rpm_get_sync() and ignore its return value.
 
-Consequently, a writable MAP_SHARED_VALIDATE mapping was failing to
-check the file write permission at mmap time, and a writable
-executable file mapping was wrongly checking process execmem
-permission as if it were private.
+For clkscale_enable:
 
+ 1. The W-LUN is runtime suspended and clock scaling is disabled.
+ 2. User space writes 1 to clkscale_enable.
+ 3. ufshcd_clkscale_enable_store() calls ufshcd_rpm_get_sync().
+ 4. The W-LUN runtime resume fails and the W-LUN stays suspended.
+ 5. ufshcd_rpm_get_sync() returns a negative errno, which is ignored.
+ 6. ufshcd_clkscale_enable_store() enables clock scaling and resumes
+    devfreq while the W-LUN is still suspended.
+
+For auto_hibern8:
+
+ 1. The W-LUN starts a runtime suspend.
+ 2. User space writes a new value to auto_hibern8.
+ 3. ufshcd_auto_hibern8_update() sees that the W-LUN is not yet
+    suspended and calls ufshcd_rpm_get_sync().
+ 4. ufshcd_rpm_get_sync() waits for the runtime suspend to finish and
+    then runs the W-LUN runtime resume.
+ 5. The W-LUN runtime resume fails and the W-LUN stays suspended.
+ 6. ufshcd_rpm_get_sync() returns a negative errno, which is ignored.
+ 7. ufshcd_auto_hibern8_update() writes REG_AUTO_HIBERNATE_IDLE_TIMER
+    while the W-LUN is still suspended.
+
+Add ufshcd_rpm_resume_and_get() wrapping pm_runtime_resume_and_get() so
+failed resumes drop the usage reference automatically, and return early in
+ufshcd_clkscale_enable_store() and ufshcd_auto_hibern8_update() when it
+fails.
+
+Fixes: b294ff3e3449 ("scsi: ufs: core: Enable power management for wlun")
 Cc: stable@vger.kernel.org
-Link: https://github.com/SELinuxProject/selinux-kernel/issues/78
-Fixes: 1c9725974074 ("mm: introduce MAP_SHARED_VALIDATE, a mechanism to safely define new mmap flags")
-Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
-Signed-off-by: Paul Moore <paul@paul-moore.com>
-[ sashal: Replaced the upstream selinux_mmap_file_common() edit with an inline change in selinux_mmap_file(), adding a map_type local and passing it to file_map_prot_check(), since the refactor is absent. ]
+Signed-off-by: Stanley Jhu <stanleyjhu@google.com>
+Reviewed-by: Bart Van Assche <bvanassche@acm.org>
+Reviewed-by: Peter Wang <peter.wang@mediatek.com>
+Link: https://patch.msgid.link/20261029040003.2100003-3-stanleyjhu@google.com
+Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
+[ sashal: Replaced the ignored ufshcd_rpm_get_sync() calls with ufshcd_rpm_resume_and_get(), using the older ufshcd_hold(hba, false) signature and a hand-edited older ufshcd_auto_hibern8_update(), with the helper placed after ufshcd_rpm_get_sync(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- security/selinux/hooks.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/ufs/core/ufshcd-priv.h | 5 +++++
+ drivers/ufs/core/ufshcd.c      | 7 +++++--
+ 2 files changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
-index 299d7721ca9f7..6775c8e1279ab 100644
---- a/security/selinux/hooks.c
-+++ b/security/selinux/hooks.c
-@@ -3810,6 +3810,7 @@ static int selinux_mmap_addr(unsigned long addr)
- static int selinux_mmap_file(struct file *file, unsigned long reqprot,
- 			     unsigned long prot, unsigned long flags)
- {
-+	const unsigned long map_type = (flags & MAP_TYPE);
- 	struct common_audit_data ad;
- 	int rc;
- 
-@@ -3826,7 +3827,8 @@ static int selinux_mmap_file(struct file *file, unsigned long reqprot,
- 		prot = reqprot;
- 
- 	return file_map_prot_check(file, prot,
--				   (flags & MAP_TYPE) == MAP_SHARED);
-+				   (map_type == MAP_SHARED ||
-+				    map_type == MAP_SHARED_VALIDATE));
+diff --git a/drivers/ufs/core/ufshcd-priv.h b/drivers/ufs/core/ufshcd-priv.h
+index f68ca33f6ac78..8802f16487413 100644
+--- a/drivers/ufs/core/ufshcd-priv.h
++++ b/drivers/ufs/core/ufshcd-priv.h
+@@ -267,6 +267,11 @@ static inline int ufshcd_rpm_get_sync(struct ufs_hba *hba)
+ 	return pm_runtime_get_sync(&hba->ufs_device_wlun->sdev_gendev);
  }
  
- static int selinux_file_mprotect(struct vm_area_struct *vma,
++static inline int ufshcd_rpm_resume_and_get(struct ufs_hba *hba)
++{
++	return pm_runtime_resume_and_get(&hba->ufs_device_wlun->sdev_gendev);
++}
++
+ static inline int ufshcd_rpm_put_sync(struct ufs_hba *hba)
+ {
+ 	return pm_runtime_put_sync(&hba->ufs_device_wlun->sdev_gendev);
+diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
+index 24d1321a9b519..509f9f4d96b5a 100644
+--- a/drivers/ufs/core/ufshcd.c
++++ b/drivers/ufs/core/ufshcd.c
+@@ -1574,7 +1574,9 @@ static ssize_t ufshcd_clkscale_enable_store(struct device *dev,
+ 	if (value == hba->clk_scaling.is_enabled)
+ 		goto out;
+ 
+-	ufshcd_rpm_get_sync(hba);
++	err = ufshcd_rpm_resume_and_get(hba);
++	if (err)
++		goto out;
+ 	ufshcd_hold(hba, false);
+ 
+ 	hba->clk_scaling.is_enabled = value;
+@@ -4282,7 +4284,8 @@ void ufshcd_auto_hibern8_update(struct ufs_hba *hba, u32 ahit)
+ 
+ 	if (update &&
+ 	    !pm_runtime_suspended(&hba->ufs_device_wlun->sdev_gendev)) {
+-		ufshcd_rpm_get_sync(hba);
++		if (ufshcd_rpm_resume_and_get(hba))
++			return;
+ 		ufshcd_hold(hba, false);
+ 		ufshcd_auto_hibern8_enable(hba);
+ 		ufshcd_release(hba);
 -- 
 2.53.0
 
