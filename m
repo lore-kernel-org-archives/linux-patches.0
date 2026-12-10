@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914345;
-	b=rTVSe0+ba3hg0b2DzJwwxm1E7c5zBLU8/6UDSIyp2e3Xi6fVmXyd1DX5YwMoH1TJi/mN
-	 9c5ZVBAn4iY8SI6MYHtW+Ly5ZC9NOjfo6/JhWgp0SiS1dYSywHu/V22mmJqyrVhhNBguf
-	 gF1b2rN4VthpfTP/1UrdOZIB9OTSS7CnGchLe5LYvJfuirwiRQ8Pvwt4SL8eI9fZLlBwX
-	 SJcgcQJIJaRfpf9I4exmeqogfDcuUbjr0CPQuC9zdprbfxumlrxslIh92XN0SKNAifTA9
-	 +Hd8MdcF1AnzABmIrdTveq8zEE6FptnZjNnseedcUtTsoBN2UwBRgO8SZy8N0Ch9VsQ==
+	t=1796914348;
+	b=s8u9lgpc1eN1bP2n0JE22PWG6vzbveS8rkTAWUJ/RuHMpQBABAdIt5xuTQZ6GzGb3Q+P
+	 yxEhRmniCg5PaU0AL8KPkNFAMhaBVLITzns0vOqu0SenDyYrUkoo3Onu27hM44uocYhIm
+	 Alou9xbF/+yMKTBVewz9h3sZbHyfN68MlUq5FCw/kgDunQNKNLJvi6AAFUV3ymQfpw6nx
+	 ZeHgF7whzTP+qjRtCbuzX+9dWTB/tWPTh1Bu98rLqEyOq+E4TS0TCQoSM20KRwJP2h9Fh
+	 lkMblk84YulU/4etwmZjRSqhds/87wSt/PiD/oTkhYjmRTmXbNl7/ngZke8QOUgdjDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914345;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914348;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=/VNjVcKeLFPVaxjKlG9ArArgpwdUaZVbo2S7xqWbStw=;
-	b=JyErVePzUT/S6E8FwAqfC9RvAgjW1KeJ1SNpgzlAEFCDXFk0nI0Or2m8jdJPrAuAiqCx
-	 t5M+NECzQS7BSAQLBCF/tWwwE0ypTMrUkQrqItP00ex8KtGKFWzJUb/ag5FB7ZnKDDq2Y
-	 t5Bvgj9qDZElLt2ZBTIv+taTT2vxE0uJGS4NJ2ClhWnyF2C7A3zB/+xAa8FTsRsgz12+x
-	 41pFSDi4NtIne6eBAwV7voMhRtdcDUI6/Cg1ejOFP9yqbX0dVcYnByumTdxVc8zWygEQD
-	 AM8xmo9/V10iKIyU/8wygWyPXXP2+IxBzzIKEL42pcCvu2HwTT5qdu4kEzHpJvXaDsw==
+	bh=NRQS4WXU3bN0nnVS+0GjUjr7W2jFLz69eg1xUUgolJA=;
+	b=TCnvRwPWgysiHw6s7JRVXUziCqOfS9xfV6ZXuxx8XD2Lox/0FF7BN3EsokIo4C5p54DJ
+	 ufVAWwIHiQqPiUJHv2ciPoswc8al/Sah1hfhGII9DjMz4rGoFja1+uAyRKvRMUgy5Rdl/
+	 rfElQ/7pWR8zt6S1s/LlNsDKAvF1IuZzYvEa1/SBjMZ7PxLZEo7MHag85agAhF5M9VAw3
+	 qwPmDzEkRl/bLmo2Jn7uSrBgow6tP1LGjINZsvJ8TgihmBjPUTb2mbXHmFNbWgWZ3IQ+L
+	 fBDrQedTVAhMzgKao/rHbwpwcGF7zs7RnxZPu0RQ3r451aukihrQPAbaDqqknuRWOzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="a/Ii3NtO";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=adiIPqTO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA238606A31D;
-	Thu, 10 Dec 2026 14:52:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C160E606A31D;
+	Thu, 10 Dec 2026 14:52:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=a/Ii3NtO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 376D01F00936;
-	Thu, 10 Dec 2026 14:52:25 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=adiIPqTO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19D071F00936;
+	Thu, 10 Dec 2026 14:52:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914345;
-	bh=/VNjVcKeLFPVaxjKlG9ArArgpwdUaZVbo2S7xqWbStw=;
+	s=korg; t=1796914348;
+	bh=NRQS4WXU3bN0nnVS+0GjUjr7W2jFLz69eg1xUUgolJA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=a/Ii3NtOAg84ttt2xvJ8CX+Lij5lM+RxCz5fm4T1Scm9HMN2j+6BpX3xHzVCNXTJN
-	 rb5qov6R+kD/jhXZOMreRL0BfK/2DbP/EBQq18amNL0/dS1nuM+kj0YDYPExm5Nhtm
-	 SkG+J58STJwLXaYmUvZR+9gOy607RoDnS9dnIR0c=
+	b=adiIPqTObohyP/C96khTwGLjPfg9e3bIIUJlTef/gFzTQdhtPiep+d0K/lr6ElBi0
+	 WykWrR1oo/2jzosIt60xoUpAzPHqNPINucwisipaATo++b3XP7N6WwBypnj6Wr7/fl
+	 p0Oa6abWeCeGHAGetEtJ1zlre5GMET9ot6YGk56U=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jianbo Liu <jianbol@nvidia.com>,
-	Carolina Jubran <cjubran@nvidia.com>,
-	Steffen Klassert <steffen.klassert@secunet.com>,
+	Qiliang Yuan <qiliang.yuan@linux.dev>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 236/592] xfrm: Give GC list nodes their own storage
-Date: Thu, 10 Dec 2026 14:35:07 +0100
-Message-ID: <20261210134038.461566608@linuxfoundation.org>
+Subject: [PATCH 6.12 237/592] ipv6: reject released nexthop object routes in ip6_dst_check()
+Date: Thu, 10 Dec 2026 14:35:08 +0100
+Message-ID: <20261210134038.485785851@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -69,79 +69,61 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jianbo Liu <jianbol@nvidia.com>
+From: Qiliang Yuan <qiliang.yuan@linux.dev>
 
-[ Upstream commit ae12bd0175b218deb33f013587d56e17dcd7d2bb ]
+[ Upstream commit 86b669b1d3f045cd803687f2576b888fec91702b ]
 
-gclist currently shares storage with bydst, and dev_gclist
-shares storage with bysrc.
+A per-cpu IPv6 route through a nexthop object records the fib6_sernum of
+its netns, and ip6_dst_check() accepts it as long as that value matches
+the fib6_sernum of the netns of its device, without looking at
+dst->obsolete as it does for per-cpu routes without a nexthop object.
 
-This is unsafe for bydst and bysrc, which can be traversed under
-RCU without holding xfrm_state_lock. __xfrm_state_delete() unlinks
-these nodes with hlist_del_init_rcu(), so a reader that started before
-the unlink may still be following their linkage after the state has
-been removed from the hash table.
+When such a route is released with dst_dev_put(), for example when its
+nexthop is deleted from a group or replaced in place and the old
+nexthop is freed, it is pointed to blackhole_netdev, which belongs to
+init_net. For a socket in init_net the recorded fib6_sernum stays
+current until something else changes the IPv6 routes there, so the
+socket keeps sending into blackhole_netdev: send() succeeds and every
+datagram is dropped.
 
-Later, when the last reference is dropped, __xfrm_state_destroy()
-adds x->gclist to xfrm_state_gc_list. Since gclist and bydst
-currently share the same storage, adding the state to the GC list can
-overwrite the bydst linkage while an RCU reader is still using it.
-The same issue applies to dev_gclist and bysrc.
+Reject routes that dst_dev_put() marked DST_OBSOLETE_DEAD in
+rt6_is_valid(), as ipv4_dst_check() does, so that the socket looks up
+its route again.
 
-Give gclist, bydst, and bysrc separate storage so their hash-list
-linkage remains valid for outstanding RCU readers. Share dev_gclist
-with byseq instead. byseq has no RCU readers, only
-__xfrm_find_acq_byseq() under xfrm_state_lock, and the state is
-unlinked from byseq before dev_gclist is used. Sharing keeps the
-growth of struct xfrm_state at 16 bytes rather than 32.
+A connected UDP socket in init_net sends 3000 datagrams, one per ms, to
+a route through group {nh 1, nh 2} taking nh 1, and nh 1 is deleted, or
+replaced in place by one through the gateway of nh 2, after 1 s, with no
+other IPv6 route change in init_net. Datagrams that arrived through
+neither nexthop, 5 trials, median and range:
 
-Fixes: d737a5805581 ("xfrm: state: don't use lock anymore unless acquire operation is needed")
-Signed-off-by: Jianbo Liu <jianbol@nvidia.com>
-Reviewed-by: Carolina Jubran <cjubran@nvidia.com>
-Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
+               before (datagrams)   after (datagrams)   change
+  delete         2060 (2049-2064)                   0    -100%
+  replace        2061 (2059-2065)                   0    -100%
+
+Fixes: 8f34e53b60b33 ("ipv6: Use global sernum for dst validation with nexthop objects")
+Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
+Reviewed-by: Ido Schimmel <idosch@nvidia.com>
+Link: https://patch.msgid.link/20261123-bug-net-ipv6-dst-check-released-v1-1-769d320a2470@linux.dev
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/net/xfrm.h    | 10 ++++------
- net/xfrm/xfrm_state.c |  1 +
- 2 files changed, 5 insertions(+), 6 deletions(-)
+ net/ipv6/route.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/include/net/xfrm.h b/include/net/xfrm.h
-index 208270ab654ff..b3d43c0772f5b 100644
---- a/include/net/xfrm.h
-+++ b/include/net/xfrm.h
-@@ -174,16 +174,14 @@ enum xfrm_replay_mode {
- /* Full description of state of transformer. */
- struct xfrm_state {
- 	possible_net_t		xs_net;
--	union {
--		struct hlist_node	gclist;
--		struct hlist_node	bydst;
--	};
-+	struct hlist_node	bydst;
-+	struct hlist_node	bysrc;
-+	struct hlist_node	gclist;
- 	union {
- 		struct hlist_node	dev_gclist;
--		struct hlist_node	bysrc;
-+		struct hlist_node	byseq;
- 	};
- 	struct hlist_node	byspi;
--	struct hlist_node	byseq;
- 	struct hlist_node	state_cache;
- 	struct hlist_node	state_cache_input;
+diff --git a/net/ipv6/route.c b/net/ipv6/route.c
+index 4255f6b920254..4f5693ccff9b5 100644
+--- a/net/ipv6/route.c
++++ b/net/ipv6/route.c
+@@ -1444,7 +1444,8 @@ static struct rt6_info *ip6_rt_pcpu_alloc(const struct fib6_result *res)
  
-diff --git a/net/xfrm/xfrm_state.c b/net/xfrm/xfrm_state.c
-index 701b5163b6b15..0d726727d880b 100644
---- a/net/xfrm/xfrm_state.c
-+++ b/net/xfrm/xfrm_state.c
-@@ -683,6 +683,7 @@ struct xfrm_state *xfrm_state_alloc(struct net *net)
- 		INIT_HLIST_NODE(&x->state_cache);
- 		INIT_HLIST_NODE(&x->bydst);
- 		INIT_HLIST_NODE(&x->bysrc);
-+		INIT_HLIST_NODE(&x->gclist);
- 		INIT_HLIST_NODE(&x->byspi);
- 		INIT_HLIST_NODE(&x->byseq);
- 		hrtimer_init(&x->mtimer, CLOCK_BOOTTIME, HRTIMER_MODE_ABS_SOFT);
+ static bool rt6_is_valid(const struct rt6_info *rt6)
+ {
+-	return rt6->sernum == rt_genid_ipv6(dev_net(rt6->dst.dev));
++	return READ_ONCE(rt6->dst.obsolete) == DST_OBSOLETE_FORCE_CHK &&
++	       rt6->sernum == rt_genid_ipv6(dev_net(rt6->dst.dev));
+ }
+ 
+ /* It should be called with rcu_read_lock() acquired */
 -- 
 2.53.0
 
