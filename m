@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910282;
-	b=DKMwSf3wKmEeHc04//VUXwXJHcQWEfOYS5VT9/px4soUWpBR3vg+gsMrYmgVXJLnktG9
-	 /Lb2zWd8bSM59caQLKvurvZ7rwXUtcRhTcCVU4Jp5rZlrGaB2zVGRVv+hWitWFw3/KpMF
-	 kU7LzZ6/ZnHqTLYiP6pSPyeQ2xXRoZs3F8NfpCvNX6WhyI1m+9KLIRWhubv/TF8501tdD
-	 MKDCP5y6ing1RhShjyS8eVio6n3K5QpoucxFCgdIpaDq3zNSE9vSmKgDXuhTj4EBZ7qPe
-	 Umtf7m4Y+eOc4AAI8iQJn6vWjtrzpapw9sLdNqF473tsBXm4rT81kb0FIqlWon8f26w==
+	t=1796910285;
+	b=oB8iGVp/q7APnYfQpyOrI4cllFL8imKt5JpdsJF2SDAi6sJJEvbIbcX/Pmn4zn9Epyv9
+	 ObMTVPh2AR7qdQFay/w3ziwpXF/TxzvG73MYX3AvZ04JsyMscaqR1Vydp8qqIJcLlz7UD
+	 3KhJPmKVUzFI5Fa5kFf/smjweoEZ13naFEbDo3uPsRioqGSCjZBUovmQux776aqxO/Acz
+	 7k25VG4GcvE9yTjODzX7af0Ryzf7eDV7LvEdpVzEQkyAVHqRxhOHhwEq3fMRvvGyUAGQC
+	 fT5MPceuobyjHlsVnSBqUM/2ymm+/CSv24QbD03FD4+MMa9CROVd65p8sJfLfKGrsAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910282;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910285;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=L9mRVxzIgLY1githUvfP1f2uqqp7TqZnxolBr+y6Hfs=;
-	b=OolX+wkBKkHno7kpi+a/MQdqCk/7mJ/QsRH3iSbLA2oCNxmfcvn8ztLphSfQiyCp9l98
-	 T+CzgIZKI/21HLlTTNJV/yEfqZmGbZ3uc4Cl3QX5SzNhWL8TG3TNvGkU6S6RDmaQVTSIv
-	 pcde7xNiPJbNmNT9jDnOINwVG3fUqb/UGtcJ9wFwy2kZl+Qxa2hrNahgqHdkJ0tooFekR
-	 xFsy8+3Brs2s5DZKk9+gg6i8v/R1FM4k9mU/M9CEik+owl3FBIHu0EoyIodymfPoW8n1R
-	 UZAGVfOws/+6coWmxOpgPZt5Lq+Q+dRNsiQ1MX9UIfNJEVVMn5LnfOjCS8QtipyBZFw==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=iJX14pn3Yal8gyXaxvnQYh9RS5NHB5aNwVQZ0mqYM48=;
+	b=L+rsO39E/1mDIWOOxL3xsygf1l8/a0C7LSbqgzVROyWkQscSycOCxLXzZDXM0DDvJMXq
+	 x68dbZC72gUGCBaw8tvnu44U9atR5DaNxnI48zNys1HR1daEB3DvWNjdZ70tPPIVPZ2Zs
+	 us8CKh5vgtdTqUq9V3GUkh+2MMe2DT1+BB02671KzWaTKUpjhb0RaHFiDjnE316Di3E5r
+	 qR1xZzdfv4MM6Mj94wSsUiJsUT8lFfKHBmO7KI2zb2INTTQVcssO69ODilFajaApTM6J8
+	 69DcNbNw5xMFNQJFTkC9T/S2LoBmvvySEblve+0gi1vRej1rY/XQe3axHEStgON2InA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=o0miL5Xz;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DA9fx9zM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71BAE606A31A;
-	Thu, 10 Dec 2026 13:44:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A4C3606A31A;
+	Thu, 10 Dec 2026 13:44:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=o0miL5Xz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C1E3B1F00A04;
-	Thu, 10 Dec 2026 13:44:41 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DA9fx9zM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E7D01F0092B;
+	Thu, 10 Dec 2026 13:44:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910282;
-	bh=L9mRVxzIgLY1githUvfP1f2uqqp7TqZnxolBr+y6Hfs=;
+	s=korg; t=1796910285;
+	bh=iJX14pn3Yal8gyXaxvnQYh9RS5NHB5aNwVQZ0mqYM48=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=o0miL5Xzvfp9mfpFcjRsEuOjuaQ9sBQEV13ESW2MeI+EhKfoetUsVPvIp8NJ7TLa/
-	 FIIFqTGHt3PLpyKzZPThuBEbYVVrZyEXnLDIzhGerVX/m9P/wCAkBNnZm4U1u2wcra
-	 ix1wCD8BmJ7a/yWatv6ouxB9Mfep8IjnUL5tVg00=
+	b=DA9fx9zMvxIO0HwGHhddAGXixMR9UgmwPYwSnQpRdUAabaQXWUA/MQJzTYFlMq/tz
+	 VRL0ojMd/KNElT5zQ8A7qWcrdfb3brUrO4GEytXX0iIVoBPSgMXpawyQFFFZREvXfk
+	 6xJBEqYjn6fn2p/ZeUmjAONmMtMEnkqdybfmGcJU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable@kernel.org,
-	TencentOS Corvus AI <corvus@tencent.com>,
-	Jun Yang <junvyyang@tencent.com>,
-	David Howells <dhowells@redhat.com>,
-	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH 7.3 057/509] rxrpc: Fix kvec overflow when padding a path-MTU probe ACK
-Date: Thu, 10 Dec 2026 14:33:24 +0100
-Message-ID: <20261210134024.820886329@linuxfoundation.org>
+	Elkin Cruz <elkin@google.com>,
+	=?UTF-8?q?R=C3=A9mi=20Denis-Courmont?= <courmisch@gmail.com>,
+	Willem de Bruijn <willemb@google.com>
+Subject: [PATCH 7.3 058/509] phonet: fix use-after-free in can_respond()
+Date: Thu, 10 Dec 2026 14:33:25 +0100
+Message-ID: <20261210134024.851921102@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -64,114 +62,56 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Jun Yang <junvyyang@tencent.com>
+From: Elkin Cruz <elkin@google.com>
 
-commit 90ae4042bd9f35a9098d14b1a12a43df9b326e2b upstream.
+commit 250b42eb17b7986e9a2cf7f1de6142aced72b64f upstream.
 
-rxrpc_send_ACK() pads a PMTUD PING ACK out to call->peer->pmtud_trial +
-sizeof(struct rxrpc_wire_header) by appending one PAGE_SIZE zeropage kvec
-per page.  The table it fills is call->local->kvec[], sized
-1 + RXRPC_MAX_NR_JUMBO == 47 entries so that it can also hold a
-maximum-size jumbo DATA packet.  rxrpc_alloc_ack() has already used three
-entries, so only 44 zeropage entries fit, and the loop has no upper
-bound: a probe larger than 44 * PAGE_SIZE writes past the end of the
-rxrpc_local allocation.
+In can_respond(), ph is cached before pskb_may_pull(skb, 5). When
+ph->pn_res == PN_PREFIX and pskb_may_pull() reallocates skb->head,
+the check `if (ph->pn_res == PN_COMMGR)` dereferences the dangling ph
+pointer before the code re-acquires ph = pn_hdr(skb).
 
-pmtud_trial can be driven that large because rxrpc_assess_MTU_size()
-takes the peer MTU straight from dst_mtu().  An IPv4 output XFRM policy
-with an unresolvable ESP template makes xfrm_lookup_route() return a
-blackhole dst; ipv4_blackhole_route() points it at the loopback device
-and dst_blackhole_mtu() returns dst_dev(dst)->mtu without the
-IP_MAX_MTU clamp that ip_dst_mtu_maybe_forward() applies to ordinary
-IPv4 dsts.  With loopback's MTU raised inside a netns,
-peer->pmtud_bad = if_mtu - hdrsize + 1 becomes huge and the probe search
-in rxrpc_input_probe_for_pmtud() moves pmtud_trial far beyond 64K.
+Check for PN_COMMGR before calling pskb_may_pull() to avoid accessing
+the potentially invalidated header pointer.
 
-The XFRM policy only has to match the sport 7001 / dport 7000 that
-rxrpc_assess_MTU_size() hardcodes, so it blackholes the route assessment
-without affecting the call's own packets.  CAP_NET_ADMIN in a new netns
-is enough, which an unprivileged user obtains with
-unshare(CLONE_NEWUSER|CLONE_NEWNET).
+This issue was found while trying out new Clang static analysis checks for
+kernel bug classes. The finding was triaged and fixed, and this commit
+description was drafted with the help of AI, then verified by code
+inspection and compile-tested against linux-next (not reproduced and not
+runtime-tested on hardware).
 
-Clamp the route MTU to the maximum size of an IP datagram in
-rxrpc_assess_MTU_size(), which keeps pmtud_bad bounded, and skip the
-probe altogether in rxrpc_send_ACK() if its padding would not fit the
-kvec table.
-
-BUG: KASAN: slab-out-of-bounds in rxrpc_send_ACK (net/rxrpc/output.c:333)
-Write of size 8 at addr ffff8880312f3630 by task krxrpcio/0/10441
-
-Call Trace:
- rxrpc_send_ACK (net/rxrpc/output.c:333)
- rxrpc_input_call_event (net/rxrpc/call_event.c:484)
-
-Fixes: eeaedc5449d9 ("rxrpc: Implement path-MTU probing using padded PING ACKs (RFC8899)")
-Cc: stable@kernel.org
-Reported-by: TencentOS Corvus AI <corvus@tencent.com>
-Signed-off-by: Jun Yang <junvyyang@tencent.com>
-Acked-by: David Howells <dhowells@redhat.com>
-Link: https://patch.msgid.link/20261125071652.56790-1-juny24602@gmail.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Fixes: c3a90c788b74 ("Phonet: do not reply to indication reset packets")
+Cc: stable@vger.kernel.org
+Signed-off-by: Elkin Cruz <elkin@google.com>
+Acked-by: Rémi Denis-Courmont <courmisch@gmail.com>
+Link: https://patch.msgid.link/20261125221627.1419412-1-elkin@google.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/rxrpc/output.c      |    4 ++++
- net/rxrpc/peer_object.c |    6 +++++-
- 2 files changed, 9 insertions(+), 1 deletion(-)
+ net/phonet/af_phonet.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
---- a/net/rxrpc/output.c
-+++ b/net/rxrpc/output.c
-@@ -327,6 +327,10 @@ void rxrpc_send_ACK(struct rxrpc_call *c
+--- a/net/phonet/af_phonet.c
++++ b/net/phonet/af_phonet.c
+@@ -294,10 +294,10 @@ static inline int can_respond(struct sk_
+ 		return 0;
  
- 		if (len > probe_mtu)
- 			goto skip;
-+		/* The zeropage padding must fit in the kvec table. */
-+		if (probe_mtu - len >
-+		    (ARRAY_SIZE(call->local->kvec) - nr_kv) * PAGE_SIZE)
-+			goto skip;
- 		while (len < probe_mtu) {
- 			size_t part = umin(probe_mtu - len, PAGE_SIZE);
+ 	ph = pn_hdr(skb);
+-	if (ph->pn_res == PN_PREFIX && !pskb_may_pull(skb, 5))
+-		return 0;
+ 	if (ph->pn_res == PN_COMMGR) /* indications */
+ 		return 0;
++	if (ph->pn_res == PN_PREFIX && !pskb_may_pull(skb, 5))
++		return 0;
  
---- a/net/rxrpc/peer_object.c
-+++ b/net/rxrpc/peer_object.c
-@@ -156,6 +156,7 @@ void rxrpc_assess_MTU_size(struct rxrpc_
- 	struct rtable *rt;
- 	struct flowi fl;
- 	struct flowi4 *fl4 = &fl.u.ip4;
-+	unsigned int max_mtu;
- #ifdef CONFIG_AF_RXRPC_IPV6
- 	struct flowi6 *fl6 = &fl.u.ip6;
- #endif
-@@ -179,6 +180,7 @@ void rxrpc_assess_MTU_size(struct rxrpc_
- 			return;
- 		}
- 		dst = &rt->dst;
-+		max_mtu = IP_MAX_MTU;
- 		break;
- 
- #ifdef CONFIG_AF_RXRPC_IPV6
-@@ -195,6 +197,7 @@ void rxrpc_assess_MTU_size(struct rxrpc_
- 			_leave(" [route err %d]", dst->error);
- 			return;
- 		}
-+		max_mtu = IP6_MAX_MTU;
- 		break;
- #endif
- 
-@@ -202,7 +205,8 @@ void rxrpc_assess_MTU_size(struct rxrpc_
- 		BUG();
- 	}
- 
--	peer->if_mtu = dst_mtu(dst);
-+	/* A blackhole dst reports the device MTU with no IP_MAX_MTU clamp. */
-+	peer->if_mtu = umin(dst_mtu(dst), max_mtu);
- 	peer->hdrsize += dst->header_len + dst->trailer_len;
- 	peer->tx_seg_max = dst->dev->gso_max_segs;
- 	dst_release(dst);
+ 	ph = pn_hdr(skb); /* re-acquires the pointer */
+ 	pm = pn_msg(skb);
 
 
