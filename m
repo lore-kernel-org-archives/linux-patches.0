@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915693;
-	b=XB/PPeVLyOF4fZ/sKhWvkr/aOwG9xqP4ELhQUeH3RWFZInc38A+uNapi+GofPOWesBRS
-	 3/CUjsjwDAC0FJafJ+Nx+Fw37jvQhz03hpq8czw9Ziq2yvQrjRZ/NRaSpSueQ8bVBdzEP
-	 tjqcELW7f6HBlPJHC4NiToBBbAParHjclUTKABltztH917DZvgeDEONl0w5H9xKF8b2VO
-	 srD44VpRSp+w0UMFTO8f5JLT1Mh3iwxBkxrGsp/JuztvGTQNbiaSWKjxjSLc9yMWGN6ze
-	 htFGIKSBt80S+AUylVgsJsXuGKTk169asO/qY4PVnDV1aWY2eFYxzLgRreGSePQbeEQ==
+	t=1796915696;
+	b=qa/e/hwEcYr+W+REkqckmIKrRkc73RNjKDYI5Y4QhdrgKU/UHgkXBOLrdZss/QXaFq2G
+	 0vsF65jnasMW8OITmRyInHFL7Wjm6C1NuNUHtsJT57oRYQXkQBH1TI9QciUwjfXc6/87R
+	 nFTVdvZnbm3bNrHFUWPT7+DgI3HOMOtpSes/GPUq2d5Mz/zc4sGjmY4R4grPnz+MuGciM
+	 3PWjIx6jtEclXAlZwMuuSM5HfqQuqmi4F+QoOh2D7HtNCiIY3dcRz+loEqTAU26P+0c97
+	 F5TDL8Y8nq9DQU43sO+drmvD7DtvPTmdnRB7rPveWfu5sxNyiB4ZS6Be0wWaFu1m6+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915693;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915696;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=iD69QPRhPJXDHXt5HuYUgFAv5u4HdRp5wiqZyYP0uAA=;
-	b=sSOoURcruLal3R0z06KvHJxSzTexQwQFySx1+T4AiBb6UQjHOcLw17O1fElq8QYuuBAV
-	 BzrwJmNK0+/AAJHTIbhw3QVat4aPalx0RlFrAt0E6DZiimpOUlkEn6WEI3Tr79qD5TKpD
-	 rQ3hYiN4I3x/IpLweTBlzOnCluUgzfGKWVEbJ/o2ynobZvDTMjFUdshbeFcHivNU2ycnH
-	 peMfxKDip56Q0NVPnFcMCAGwL2fbGNxG/wUp/7WziZAndoStW/1DtXGw+ujugTru2fdXN
-	 UU4IhJ6De/DpC6K7GI77KHGzV+WvdeFHZg16Vauvibf+yVP5frUVh41xt96kfyeAwbg==
+	bh=Bu7v09ScpsbgruLs1a/GBLq94FKCj9W+3DFXLnnsCmg=;
+	b=WC2odXxp4soF3J7TD2lHyGC4Hun4arSw2giG0VWmwsUMXP0EnQRvx0W8LkZZe2ISnD8t
+	 Vy/lS4jUUSf4eNQ11/0asPlqz2szZlBqxa3xnPqgBdBV5Zw9Um+4cEol51J2Cu+uZvi3O
+	 yrSs6Mr7Otufq8H/L53zwldOU6FngGZuvcUiL7kbXGf+m/5gDvjoWE4n/06O9u3WwHfD9
+	 V16IkA+itMYTsWA+PYbEhzrXyzhB5Vrs9LdTXRS8ASWbBe0xZI7TLulJj4fiKqHowqmYP
+	 IGKvdq1lxI+g1Dp658IU7eCh8uGv03VDRs31pT+j32JS3MKZpZior0lqJdKKcMZhvXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ohSGnhNj;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="CsNv/TQg";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63825606A31D;
-	Thu, 10 Dec 2026 15:14:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4921F606A31A;
+	Thu, 10 Dec 2026 15:14:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ohSGnhNj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B59741F0092B;
-	Thu, 10 Dec 2026 15:14:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CsNv/TQg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95BF11F0092B;
+	Thu, 10 Dec 2026 15:14:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915693;
-	bh=iD69QPRhPJXDHXt5HuYUgFAv5u4HdRp5wiqZyYP0uAA=;
+	s=korg; t=1796915696;
+	bh=Bu7v09ScpsbgruLs1a/GBLq94FKCj9W+3DFXLnnsCmg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ohSGnhNjhAdGyB6zWPt6OsJ7MNhjeCaqs+RjavkJIyZuG2eCq1omm7xgOra99gM0e
-	 UX/fHIkHikgAxUDLs/7mlHeyraNnhbXFMxw+HOCnCY+8kn1WYFsH1h9RJMqPAEPo2p
-	 DlM3CTAhpaF7BUapJseoK70AkZj9YIOwtO9mgzhw=
+	b=CsNv/TQgC3SAu4AO0uf8DOECGOus24z5fT4pB+ZvjgJAR6jbim/1DGCnvfgJxda9l
+	 RDpDKihYhA7bG+5ioRiDsHg0Hmoy4tYhTYYDAFdwehS1nRgJ7TB/aAxo97q8M8Hh0q
+	 OoeOW1pA5NV59Ni0eQsaQ1JdSq+s64iyUoAEXjBE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Blake Alexander <blake.alexander@airbus.com>,
-	Andrew Lunn <andrew@lunn.ch>,
+	Willem de Bruijn <willemb@google.com>,
 	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH 6.6 123/502] net: dsa: mv88e6xxx: do not override PHYIDs on external MDIO
-Date: Thu, 10 Dec 2026 14:34:31 +0100
-Message-ID: <20261210134026.469273602@linuxfoundation.org>
+Subject: [PATCH 6.6 124/502] net: gso: cow head on tcp fraglist fallback to skb_segment
+Date: Thu, 10 Dec 2026 14:34:32 +0100
+Message-ID: <20261210134026.494859774@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -68,60 +67,73 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Blake Alexander <blake.alexander@airbus.com>
+From: Willem de Bruijn <willemb@google.com>
 
-commit dd206ec7ed36be3883d08def9eca8faab7a38ee5 upstream.
+commit 3f137feaad8e56597493fc7dd2bc70a6248f9a69 upstream.
 
-Some variants of the Marvell 88E6xxx family (such as MV88E6390) support
-an external MDIO bus (in addition to the internal MDIO bus for
-configuring internal PHYs). A typical use-case for the external bus is
-to configure PHYs that are external to the switch. On switches that do
-not assign a PHYID for internal PHYs (i.e. the value is 0), the
-mv88e6xxx_mdio_read() function traps read calls to the PHYID registers
-and sets the PHYID equal to the family ID of the switch.
+When tcp4_gso_segment() or tcp6_gso_segment() cannot use
+skb_segment_list(), they fall back to tcp_gso_segment(), first resetting
+th->check to the pseudo-header sum. This writes to skb->head without
+unsharing it. If the skb is cloned, e.g., by a packet socket on a bridge
+port, the other holders see the rewritten checksum.
 
-The mv88e6xxx_mdio_read() function is reused for both internal and mdio
-bus operations. The PHYID overwrite trap does not check whether the MDIO
-bus is internal or external and wrongly modifies the PHYID of devices on
-the external bus when their PHYID2 register reports a value of 0. When a
-C22 device reports a PHYID of 0, get_phy_device() will reprobe the
-device as C45 and if successful create a C45 device. Overriding the
-PHYID in this case will prevent a C45 device (such as Aquantia AQR115)
-from being reprobed and their driver will fail to bind.
+Call skb_cow_head(), like skb_segment_list() and the UDP fallback
+already unshare the head with skb_unclone() and __skb_linearize().
+skb_header_cloned() is equivalent to skb_cloned() here, as GRO does not
+set nohdr on the head of fraglist skbs.
 
-This was observed on a development board during the bring-up phase. The
-board included an MV88E6393X with external AQR115 PHYs. The MDIO bus of
-the PHYs was connected to the external MDIO bus of the Marvell switch.
-Prior to applying this patch, the aquantia driver failed to detect the
-AQR115 and instead detected a generic C22 device (as a PHYID of
-0x00000393 does not match a known PHY). After applying this fix, the
-external AQR115s were detected correctly and their respective driver
-bound to them successfully.
+Discovered by an AI code review agent. Reproduced on an unmodified
+kernel with bridged veth devices and an AF_PACKET socket, and verified
+in virtme-ng.
 
-Do not modify the returned PHYID in mv88e6xxx_mdio_read() when reading
-from a device on the external MDIO bus.
-
-Fixes: da9f33018e2c ("net: dsa: mv88e6xxx: Workaround missing PHY ID on mv88e6390")
+Fixes: 17bd3bd82f9f ("net: gso: fix tcp fraglist segmentation after pull from frag_list")
 Cc: stable@vger.kernel.org
-Signed-off-by: Blake Alexander <blake.alexander@airbus.com>
-Reviewed-by: Andrew Lunn <andrew@lunn.ch>
-Link: https://patch.msgid.link/20261119-mv88e6xxx-fix-v1-1-2db604f3516f@airbus.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
+Link: https://patch.msgid.link/20261120044733.222627-2-willemdebruijn.kernel@gmail.com
 Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/net/dsa/mv88e6xxx/chip.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ net/ipv4/tcp_offload.c   |    5 +++++
+ net/ipv6/tcpv6_offload.c |    5 +++++
+ 2 files changed, 10 insertions(+)
 
---- a/drivers/net/dsa/mv88e6xxx/chip.c
-+++ b/drivers/net/dsa/mv88e6xxx/chip.c
-@@ -3661,7 +3661,7 @@ static int mv88e6xxx_mdio_read(struct mi
- 	mv88e6xxx_reg_unlock(chip);
+--- a/net/ipv4/tcp_offload.c
++++ b/net/ipv4/tcp_offload.c
+@@ -106,11 +106,16 @@ static struct sk_buff *tcp4_gso_segment(
  
- 	/* Some internal PHYs don't have a model number. */
--	if (reg == MII_PHYSID2 && !(val & 0x3f0) &&
-+	if (!mdio_bus->external && reg == MII_PHYSID2 && !(val & 0x3f0) &&
- 	    chip->info->family < ARRAY_SIZE(family_prod_id_table)) {
- 		prod_id = family_prod_id_table[chip->info->family];
- 		if (prod_id)
+ 	if (skb_shinfo(skb)->gso_type & SKB_GSO_FRAGLIST) {
+ 		struct tcphdr *th = tcp_hdr(skb);
++		int err;
+ 
+ 		if ((skb_pagelen(skb) - th->doff * 4 == skb_shinfo(skb)->gso_size) &&
+ 		    !(skb_shinfo(skb)->gso_type & SKB_GSO_DODGY))
+ 			return __tcp4_gso_segment_list(skb, features);
+ 
++		err = skb_cow_head(skb, 0);
++		if (err < 0)
++			return ERR_PTR(err);
++
+ 		skb->ip_summed = CHECKSUM_NONE;
+ 	}
+ 
+--- a/net/ipv6/tcpv6_offload.c
++++ b/net/ipv6/tcpv6_offload.c
+@@ -108,11 +108,16 @@ static struct sk_buff *tcp6_gso_segment(
+ 
+ 	if (skb_shinfo(skb)->gso_type & SKB_GSO_FRAGLIST) {
+ 		struct tcphdr *th = tcp_hdr(skb);
++		int err;
+ 
+ 		if ((skb_pagelen(skb) - th->doff * 4 == skb_shinfo(skb)->gso_size) &&
+ 		    !(skb_shinfo(skb)->gso_type & SKB_GSO_DODGY))
+ 			return __tcp6_gso_segment_list(skb, features);
+ 
++		err = skb_cow_head(skb, 0);
++		if (err < 0)
++			return ERR_PTR(err);
++
+ 		skb->ip_summed = CHECKSUM_NONE;
+ 	}
+ 
 
 
