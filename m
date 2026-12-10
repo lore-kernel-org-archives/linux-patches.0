@@ -1,51 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913079;
-	b=dXR6O4EAc9XX6a/XCTM1EoFh/fzGNl9LfAUNEXs/5BbhZxry+22tQXnC8gmLe/U9pHjK
-	 vBPxxbOnBhfUhNYkDCpZk73aUJCVZDJMjTBWmAU5XSSqhvSXYPHZkykybFOlBTTflHgFh
-	 7UqwGG9gRuZtkfAqZX+65myIdoM6JPFgJVrzTuNm1pZImKb0zsk2aRE60hUx0ytVvnGVk
-	 BP83lgtDfbhdRAcUVMWmFdJ/8f/qCuAj+cr/2WSsme24ryEeGPo3XPD36r+Rmg2y9VGO4
-	 xtwjiekWFABTACOvMPUZa+S2SqofZuRQ6+3J1aCQJNZqC7mZLirXmdTcY68pxFGc+PQ==
+	t=1796913081;
+	b=BcPay03h5iUZwaN6lh1GKhBVi6Am+8jVJYA9FdbCWHRzll60nhRMskhjGsNRQpGGrfRy
+	 el5gk/p+zU+x9EHbfssjlm6rdprnkUqRHDXsgWqdYOusNSpH+w2J/WyHKY3rqO2b/ggHl
+	 MvlzpzxYBKMh6RkwyDqhZfCd76v2CqbOQAhdK+DFNBRBGMCVL6yUvmQVIRptku5jDoccO
+	 VA7AcnQI5zNTnU8a0ve6NmYRzpA6E9b4RK8pG/YEa+t8Pthp4UsY5b1Wan/vkB2bldJsy
+	 1v+ubxDiSlBSCHLNt3uLRx3GUHMC5vJRtKL+PaeKWNzB2kIhwpikHZA7yPmjjw58pNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913079;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913081;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=3YFMe7pkivbhQMHX2a8qAb6bhATq6aFZtl+lfRWWIr0=;
-	b=Kx/ypAPtpyJ1Wwyi9A8MwlHW4TcuT53GFH5Vlfm523KI3kuBUuOKmJg82F2ye5Np55wz
-	 OrBbtC16r2ns5hUqGMtASQX2XT/mZH3il3zeIyq8Nzr1Rr2Mmu0fDDt9iZGVpfQfW0vip
-	 BdsVf8yZwCRzMmBJXsWBfCEaVgfCN+3qt4lzxtUVZctZut0c01IW8xcXSzUeHyEROZcBd
-	 s+Bo38Y8uxKkE7hFVerp90iC+s2Tm5mg/jvhBDie11iYK3DfNGLNIyltmK4oWivQdRtB/
-	 pp6E0MVOTc2SHp1YqU/WD3H3CG74Z4tQPsDx5fFhamUJcabPTv2ilCRK9KBdyTD15Wg==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=dNZaHsqTCzDch8y26lytW4SBU9E+PVrhb5Jc7KJyFyk=;
+	b=jiJy7R+FhW4TxxmYjO7Hj2xEHeYjd2p86c7CZZ8FRU5GEO+lvoJzLb9Ym6mD8v4LolVM
+	 sgKqG0LgieV8wA092myobwe7J557c6AYcruPPEu62noIvDwd8LMCYLyukPh1keymY+KS8
+	 xLtAVjSiI3Wj6r0fB6nc8dwzdAieYmJmG9j7PzY5IvihMiZ6DmW5I1H9+RlcAh+NQ6kgw
+	 asQF1CGX4V2nJ1jzIFsPMkI6jYfTryz/GzGuvGz9aqvyx4awKaw7GB028wAxbGg5CBaJp
+	 87JkAgrzW0+45PVlPRuXxipIbxUuh1qU4wEYIKJCDXj1UG3cNc6mvMYmi3/8ehN/ipQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CeTvoWAT;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=e1D2noFr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F79B606A338;
-	Thu, 10 Dec 2026 14:31:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A21A606A334;
+	Thu, 10 Dec 2026 14:31:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CeTvoWAT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 127451F00936;
-	Thu, 10 Dec 2026 14:31:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=e1D2noFr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C673B1F00A10;
+	Thu, 10 Dec 2026 14:31:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913078;
-	bh=3YFMe7pkivbhQMHX2a8qAb6bhATq6aFZtl+lfRWWIr0=;
+	s=korg; t=1796913081;
+	bh=dNZaHsqTCzDch8y26lytW4SBU9E+PVrhb5Jc7KJyFyk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CeTvoWATd2eu/i/d19+MrDRhzr4Z2Appct+CmOswXiS1WS9bdT1C2KKNfA0oSPkz5
-	 6SkBhmg+A9Wtl5CP72KZ8YPOZSRmd9q3WYva2SaqR07Ex0n6/PXtCAphkS85mWSCqi
-	 IPlOpQzrbCOZLyhut5QBsiayZj07E2BOC3dKFfIQ=
+	b=e1D2noFrq9EHH/Lq6/7imnaQnnMLS4a6hh4WSS+sGdb9opGRbgWpCcHf+bAPprzGS
+	 ja49AhyVNmdN9BAnQOibkATuO7Khb3xkVMsIEOVG5p/0koRLY5ErkIlnoYhkE0AL2x
+	 yepEafJqXyuyXZu9fyziv4weMviYroJWkjhOneWE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Paulo Alcantara <pc@manguebit.org>,
+	=?UTF-8?q?Roger=20Alas=C3=A0?= <vonbloom@gmail.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Tito Duarte <duartito@gmail.com>,
+	Qu Wenruo <wqu@suse.com>,
+	David Sterba <dsterba@suse.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 385/588] smb: client: dont replay handle reopens inside SMB2_open()
-Date: Thu, 10 Dec 2026 14:37:37 +0100
-Message-ID: <20261210134041.798370040@linuxfoundation.org>
+Subject: [PATCH 6.18 386/588] btrfs: fix the fsverity callback where unexpected range is verified
+Date: Thu, 10 Dec 2026 14:37:38 +0100
+Message-ID: <20261210134041.824744374@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -61,347 +65,76 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Paulo Alcantara <pc@manguebit.org>
+From: Qu Wenruo <wqu@suse.com>
 
-[ Upstream commit 9bd8ee0c16146a3d0a401b39dc4cb1a84144c956 ]
+[ Upstream commit 254e15591ee4590064e0c55285cdcb4f4519133c ]
 
-cifs_reopen_file_retry() reopens a read's or write's handle with backoff,
-per the hard and retrans mount options, giving up on umount -f.  It calls
-cifs_reopen_file() -> SMB2_open(), which replays replayable errors on its
-own, also per hard and retrans.  So each reopen is retried at both
-layers: up to (retrans + 1)^2 opens on a soft mount, and, on a hard
-mount, forever inside SMB2_open() without ever returning to
-cifs_reopen_file_retry() to notice umount -f - a worker doing writeback
-then can't be stopped.
+[BUG]
+There is a bug report that on v7.2 kernel, compressed extents with
+fsverity enabled can lead to warnings like the following:
 
-Have cifs_reopen_file_retry() tell SMB2_open() not to replay, so these
-reopens are bounded and stopped only by cifs_reopen_file_retry().  Other
-callers of cifs_reopen_file() keep SMB2_open()'s replay; SMB1 opens are
-unchanged.
+ fs-verity (dm-3, inode 257): FILE CORRUPTED! pos=7471104, level=-1, want_hash=sha256:bedf0e7bc93b48694db719001a8d3e79229cc58ee638b41d4149193505090774, real_hash=sha256:ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7
 
-A reopen reconnects the durable handle or, if the server lost it, opens
-the file afresh.  Without SMB2_open()'s loop, a retry must open afresh
-again rather than reconnect, which the server would reject, and replay
-its last create, with the same GUID and access and keeping its access
-fallbacks, if that create may have been processed, or it leaks or loses
-a handle.  Track both on the open file under fh_mutex, so concurrent
-reopens agree: replay only after a create that SMB2_open() built and
-that failed with no answer from the server, or only a retryable one to
-its replay, and leave the state alone after an attempt that was
-interrupted or never built.
+The read itself eventually succeeds, and no read error is returned to
+user space.
 
-SMB2_open()'s own loop retried a failed durable reconnect as a fresh open
-with a stale GUID, and smb2_open_file()'s retry without
-FILE_READ_ATTRIBUTES as a fresh open, skipping the relock; have both
-reissue the same create, only replay a create that was built, and don't
-leave SMB2_open()'s own replay state behind for the caller's next create.
+[CAUSE]
+Since v7.2 btrfs has enabled large data folio support, now a folio can
+contain multiple blocks even if the page size matches the fs block size.
+And even before that, btrfs already has block size < page size support,
+thus all involved code should assume a folio can contain multiple
+blocks.
 
-Fixes: 69c3c023af25 ("cifs: Implement netfslib hooks")
-Fixes: 4f1fffa23769 ("cifs: commands that are retried should have replay flag set")
-Fixes: 79520587fe42 ("cifs: update the same create_guid on replay")
-Fixes: e255612b5ed9 ("cifs: Add fallback for SMB2 CREATE without FILE_READ_ATTRIBUTES")
-Signed-off-by: Paulo Alcantara <pc@manguebit.org>
-Cc: stable@vger.kernel.org
-[ sashal: Adjusted one hunk in cifs_reopen_persistent_handles() to keep this tree's cifs_sb assignment line as context around the new cifs_reopen_file(open_file, false, 0) call. ]
+However the function btrfs_verify_folio() calls fsverity_verify_folio(),
+which verifies the whole folio, even if the read range only covers part
+of the folio.
+
+This forces fsverity to verify garbage data that is not yet read from
+disk, and causes verification failure.
+
+This is a long-standing bug, but previously it only affected bs < ps
+cases which is not that common.
+Now with the large folio support, it's much easier to trigger with bs ==
+ps cases.
+
+[FIX]
+Instead of calling fsverity_verify_folio(), call
+fsverity_verify_blocks() to verify only the read range.
+
+Reported-by: Roger Alasà <vonbloom@gmail.com>
+Link: https://lore.kernel.org/linux-btrfs/CAELqY9==Ter2XQPRp=gjW5T75T+7kcZCXpn5roF2L6tY6mQNxw@mail.gmail.com/
+Fixes: 146054090b08 ("btrfs: initial fsverity support")
+Tested-by: Roger Alasà <vonbloom@gmail.com>
+Reviewed-by: Eric Biggers <ebiggers@kernel.org>
+Tested-by: Tito Duarte <duartito@gmail.com>
+Signed-off-by: Qu Wenruo <wqu@suse.com>
+Signed-off-by: David Sterba <dsterba@suse.com>
+[ sashal: Replaced fsverity_verify_folio(folio) with fsverity_verify_blocks(folio, len, offset_in_folio(folio, start)), dropping the upstream vi argument because this tree's fsverity API doesn't take it. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/smb/client/cifsglob.h |  5 +++++
- fs/smb/client/file.c     | 45 ++++++++++++++++++++++++++++++----------
- fs/smb/client/smb2file.c | 18 +++++++++++-----
- fs/smb/client/smb2pdu.c  | 45 +++++++++++++++++++++++++++++++++-------
- 4 files changed, 89 insertions(+), 24 deletions(-)
+ fs/btrfs/extent_io.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/fs/smb/client/cifsglob.h b/fs/smb/client/cifsglob.h
-index 61fc355829ae2..0d40e4184275c 100644
---- a/fs/smb/client/cifsglob.h
-+++ b/fs/smb/client/cifsglob.h
-@@ -1422,6 +1422,8 @@ struct cifs_open_parms {
- 	umode_t mode;
- 	bool reconnect:1;
- 	bool replay:1; /* indicates that this open is for a replay */
-+	bool no_replay:1; /* don't replay this open internally */
-+	bool pending:1; /* in/out: last built create had no answer */
- 	struct kvec *ea_cctx;
- 	__le32 lease_flags;
- };
-@@ -1474,6 +1476,9 @@ struct cifsFileInfo {
- 	spinlock_t file_info_lock; /* protects four flag/count fields above */
- 	struct mutex fh_mutex; /* prevents reopen race after dead ses*/
- 	unsigned int reopens;
-+	bool reopen_fresh; /* durable handle gone: reopen opens afresh */
-+	bool reopen_replay; /* reopen replays its last create */
-+	int reopen_access; /* desired access of that create */
- 	struct cifs_search_info srch_inf;
- 	struct work_struct oplock_break; /* work for oplock breaks */
- 	struct work_struct put; /* work for the final part of _put */
-diff --git a/fs/smb/client/file.c b/fs/smb/client/file.c
-index 64762a58aa3f9..f634908ca6f5b 100644
---- a/fs/smb/client/file.c
-+++ b/fs/smb/client/file.c
-@@ -38,7 +38,11 @@
- #include "cached_dir.h"
- #include <trace/events/netfs.h>
- 
--static int cifs_reopen_file(struct cifsFileInfo *cfile, bool can_flush);
-+/* flags for cifs_reopen_file() */
-+#define CIFS_REOPEN_BOUND	BIT(0)	/* caller bounds the retries */
-+
-+static int cifs_reopen_file(struct cifsFileInfo *cfile, bool can_flush,
-+			    unsigned int flags);
- 
- static bool cifs_writeback_dying(struct netfs_io_subrequest *subreq)
- {
-@@ -177,7 +181,7 @@ static int cifs_reopen_file_retry(struct cifsFileInfo *cfile, bool can_flush,
- 			return -EIO;
- 		retrying = true;
- 		reconnects = cifs_ses_reconnects(ses);
--		rc = cifs_reopen_file(cfile, can_flush);
-+		rc = cifs_reopen_file(cfile, can_flush, CIFS_REOPEN_BOUND);
- 		if (!rc || is_interrupt_error(rc) ||
- 		    cifs_writeback_dying(&subreq->subreq))
- 			return rc;
-@@ -1555,7 +1559,7 @@ static bool reopen_aborted(struct cifs_tcon *tcon, int aborts)
+diff --git a/fs/btrfs/extent_io.c b/fs/btrfs/extent_io.c
+index f808134f60f55..669b3341dcf80 100644
+--- a/fs/btrfs/extent_io.c
++++ b/fs/btrfs/extent_io.c
+@@ -485,7 +485,7 @@ static bool btrfs_verify_folio(struct folio *folio, u64 start, u32 len)
+ 	    btrfs_folio_test_uptodate(fs_info, folio, start, len) ||
+ 	    start >= i_size_read(folio->mapping->host))
+ 		return true;
+-	return fsverity_verify_folio(folio);
++	return fsverity_verify_blocks(folio, len, offset_in_folio(folio, start));
  }
  
- static int
--cifs_reopen_file(struct cifsFileInfo *cfile, bool can_flush)
-+cifs_reopen_file(struct cifsFileInfo *cfile, bool can_flush, unsigned int flags)
- {
- 	int rc = -EACCES;
- 	unsigned int xid;
-@@ -1573,6 +1577,7 @@ cifs_reopen_file(struct cifsFileInfo *cfile, bool can_flush)
- 	struct cifs_open_parms oparms;
- 	int rdwr_for_fscache = 0;
- 	int aborts;
-+	bool fresh;
- 
- 	tcon = tlink_tcon(cfile->tlink);
- 	aborts = atomic_read(&tcon->umount_aborts);
-@@ -1646,6 +1651,10 @@ cifs_reopen_file(struct cifsFileInfo *cfile, bool can_flush)
- 	if (cifs_fscache_enabled(inode) && (cfile->f_flags & O_ACCMODE) == O_WRONLY)
- 		rdwr_for_fscache = 1;
- 
-+	if (cfile->reopen_replay && rdwr_for_fscache == 1 &&
-+	    !(cfile->reopen_access & GENERIC_READ))
-+		rdwr_for_fscache = 2;
-+
- 	desired_access = cifs_convert_flags(cfile->f_flags, rdwr_for_fscache);
- 	create_options |= cifs_open_create_options(cfile->f_flags,
- 						   create_options);
-@@ -1654,15 +1663,20 @@ cifs_reopen_file(struct cifsFileInfo *cfile, bool can_flush)
- 		server->ops->get_lease_key(inode, &cfile->fid);
- 
- retry_open:
-+	fresh = cfile->reopen_fresh;
- 	oparms = (struct cifs_open_parms) {
- 		.tcon = tcon,
- 		.cifs_sb = cifs_sb,
--		.desired_access = desired_access,
-+		.desired_access = cfile->reopen_replay ?
-+				  cfile->reopen_access : desired_access,
- 		.create_options = cifs_create_options(cifs_sb, create_options),
- 		.disposition = disposition,
- 		.path = full_path,
- 		.fid = &cfile->fid,
--		.reconnect = true,
-+		.reconnect = !fresh,
-+		.replay = cfile->reopen_replay,
-+		.pending = cfile->reopen_replay,
-+		.no_replay = !!(flags & CIFS_REOPEN_BOUND),
- 	};
- 
- 	/*
-@@ -1676,16 +1690,24 @@ cifs_reopen_file(struct cifsFileInfo *cfile, bool can_flush)
- 		rc = -EHOSTDOWN;
- 	else
- 		rc = server->ops->open(xid, &oparms, &oplock, NULL);
--	if (rc == -ENOENT && oparms.reconnect == false) {
-+	if (rc == -ENOENT && !fresh && !oparms.reconnect && !oparms.pending) {
- 		/* durable handle timeout is expired - open the file again */
-+		fresh = true;
-+		oparms.desired_access = desired_access;
-+		oparms.replay = false;
- 		if (reopen_aborted(tcon, aborts))
- 			rc = -EHOSTDOWN;
- 		else
- 			rc = server->ops->open(xid, &oparms, &oplock, NULL);
--		/* indicate that we need to relock the file */
--		oparms.reconnect = true;
- 	}
--	if (rc == -EACCES && rdwr_for_fscache == 1) {
-+	cfile->reopen_fresh = rc && fresh;
-+	cfile->reopen_replay = rc && oparms.pending;
-+	if (cfile->reopen_replay)
-+		cfile->reopen_access = oparms.desired_access;
-+	/* indicate that we need to relock the file */
-+	if (fresh)
-+		oparms.reconnect = true;
-+	if (rc == -EACCES && rdwr_for_fscache == 1 && !oparms.pending) {
- 		desired_access = cifs_convert_flags(cfile->f_flags, 0);
- 		rdwr_for_fscache = 2;
- 		goto retry_open;
-@@ -1863,7 +1885,8 @@ cifs_reopen_persistent_handles(struct cifs_tcon *tcon)
- 
- 	list_for_each_entry_safe(open_file, tmp, &tmp_list, rlist) {
- 		cifs_sb = CIFS_SB(open_file->dentry->d_sb);
--		if (cifs_reopen_file(open_file, false /* do not flush */))
-+		/* do not flush */
-+		if (cifs_reopen_file(open_file, false, 0))
- 			tcon->need_reopen_files = true;
- 		list_del_init(&open_file->rlist);
- 		cifsFileInfo_put(open_file);
-@@ -3004,7 +3027,7 @@ cifs_get_writable_file(struct cifsInodeInfo *cifs_inode, int flags,
- 			*ret_file = inv_file;
- 			return 0;
- 		}
--		rc = cifs_reopen_file(inv_file, false);
-+		rc = cifs_reopen_file(inv_file, false, 0);
- 		if (!rc) {
- 			*ret_file = inv_file;
- 			return 0;
-diff --git a/fs/smb/client/smb2file.c b/fs/smb/client/smb2file.c
-index 865bfd0b07a20..b4f958e58f13c 100644
---- a/fs/smb/client/smb2file.c
-+++ b/fs/smb/client/smb2file.c
-@@ -175,6 +175,7 @@ int smb2_open_file(const unsigned int xid, struct cifs_open_parms *oparms,
- 	struct cifs_fid *fid = oparms->fid;
- 	struct network_resiliency_req nr_ioctl_req;
- 	bool retry_without_read_attributes = false;
-+	bool reconnect = oparms->reconnect;
- 
- 	smb2_path = cifs_convert_path_to_utf16(oparms->path, oparms->cifs_sb);
- 	if (smb2_path == NULL)
-@@ -186,23 +187,30 @@ int smb2_open_file(const unsigned int xid, struct cifs_open_parms *oparms,
- 	 * FILE_READ_ATTRIBUTES when not needed and prevent calling code path
- 	 * for retry_without_read_attributes.
- 	 */
--	if (!(oparms->desired_access & FILE_READ_ATTRIBUTES) &&
--	    !(oparms->desired_access & GENERIC_READ) &&
-+	if (!(oparms->desired_access & GENERIC_READ) &&
- 	    !(oparms->desired_access & GENERIC_EXECUTE) &&
- 	    !(oparms->desired_access & GENERIC_ALL) &&
- 	    !(oparms->desired_access & MAXIMUM_ALLOWED)) {
--		oparms->desired_access |= FILE_READ_ATTRIBUTES;
--		retry_without_read_attributes = true;
-+		if (oparms->replay) {
-+			retry_without_read_attributes =
-+				oparms->desired_access & FILE_READ_ATTRIBUTES;
-+		} else if (!(oparms->desired_access & FILE_READ_ATTRIBUTES)) {
-+			oparms->desired_access |= FILE_READ_ATTRIBUTES;
-+			retry_without_read_attributes = true;
-+		}
- 	}
- 	smb2_oplock = SMB2_OPLOCK_LEVEL_BATCH;
- 
- 	rc = SMB2_open(xid, oparms, smb2_path, &smb2_oplock, data, NULL, &err_iov,
- 		       &err_buftype);
--	if (rc == -EACCES && retry_without_read_attributes) {
-+	if (rc == -EACCES && retry_without_read_attributes &&
-+	    !oparms->pending) {
- 		free_rsp_buf(err_buftype, err_iov.iov_base);
- 		memset(&err_iov, 0, sizeof(err_iov));
- 		err_buftype = CIFS_NO_BUFFER;
- 		oparms->desired_access &= ~FILE_READ_ATTRIBUTES;
-+		oparms->reconnect = reconnect;
-+		oparms->replay = false;
- 		rc = SMB2_open(xid, oparms, smb2_path, &smb2_oplock, data, NULL, &err_iov,
- 			       &err_buftype);
- 	}
-diff --git a/fs/smb/client/smb2pdu.c b/fs/smb/client/smb2pdu.c
-index 1076343f37c69..318ca2c2aa178 100644
---- a/fs/smb/client/smb2pdu.c
-+++ b/fs/smb/client/smb2pdu.c
-@@ -3267,14 +3267,25 @@ SMB2_open(const unsigned int xid, struct cifs_open_parms *oparms, __le16 *path,
- 	int flags = 0;
- 	int retries = 0, cur_sleep = 0;
- 	struct smb2_file_all_info *file_info = buf ? &buf->fi : NULL;
-+	bool reconnect = oparms->reconnect;
-+	bool replay = oparms->replay;
-+	bool unanswered = replay;
-+	bool answered;
-+	bool sent;
- 
- replay_again:
- 	/* reinitialize for possible replay */
-+	answered = false;
-+	sent = false;
- 	resp_buftype = CIFS_NO_BUFFER;
- 	memset(&rsp_iov, 0, sizeof(rsp_iov));
- 	flags = 0;
- 	server = cifs_pick_channel(ses);
--	oparms->replay = !!(retries);
-+	/* reissue the same create: a durable reconnect clears ->reconnect */
-+	oparms->reconnect = reconnect;
-+	/* with no_replay the caller owns oparms->replay */
-+	if (!oparms->no_replay)
-+		oparms->replay = unanswered;
- 
- 	cifs_dbg(FYI, "create/open\n");
- 	if (!ses || !server)
-@@ -3292,21 +3303,22 @@ SMB2_open(const unsigned int xid, struct cifs_open_parms *oparms, __le16 *path,
- 			    &rqst, oplock, oparms, path);
- 	if (rc)
- 		goto creat_exit;
-+	sent = true;
- 
- 	trace_smb3_open_enter(xid, tcon->tid, tcon->ses->Suid, oparms->path,
- 		oparms->create_options, oparms->desired_access);
- 
--	if (retries) {
--		/* Back-off before retry */
--		if (cur_sleep)
--			msleep(cur_sleep);
-+	/* Back-off before retry */
-+	if (cur_sleep)
-+		msleep(cur_sleep);
-+	if (oparms->replay)
- 		smb2_set_replay(server, &rqst);
--	}
- 
- 	rc = cifs_send_recv(xid, ses, server,
- 			    &rqst, &resp_buftype, flags,
- 			    &rsp_iov);
- 	rsp = (struct smb2_create_rsp *)rsp_iov.iov_base;
-+	answered = rsp;
- 
- 	if (rc != 0) {
- 		cifs_stats_fail_inc(tcon, SMB2_CREATE_HE);
-@@ -3360,10 +3372,27 @@ SMB2_open(const unsigned int xid, struct cifs_open_parms *oparms, __le16 *path,
- 	SMB2_open_free(&rqst);
- 	free_rsp_buf(resp_buftype, rsp);
- 
--	if (is_replayable_error(rc) &&
--	    smb2_should_replay(tcon, &retries, &cur_sleep))
-+	if (sent) {
-+		if (!rc || (answered && (!oparms->replay ||
-+					 !is_replayable_error(rc))))
-+			unanswered = false;
-+		else if (!answered && !is_interrupt_error(rc))
-+			unanswered = true;
-+		oparms->pending = unanswered;
-+	}
-+
-+	if (!oparms->no_replay && is_replayable_error(rc) &&
-+	    smb2_should_replay(tcon, &retries, &cur_sleep)) {
-+		if (err_iov && answered && !rsp) {
-+			free_rsp_buf(*buftype, err_iov->iov_base);
-+			*err_iov = (struct kvec){};
-+			*buftype = CIFS_NO_BUFFER;
-+		}
- 		goto replay_again;
-+	}
- 
-+	if (!oparms->no_replay)
-+		oparms->replay = replay;
- 	return rc;
- }
- 
+ static void end_folio_read(struct folio *folio, bool uptodate, u64 start, u32 len)
 -- 
 2.53.0
 
