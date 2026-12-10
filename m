@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916414;
-	b=jBogH5PJMmNdqRkYdh//M+XMfYya0vYHX9ZG0xiOKtZ0xIYhJDAxgP+sUuuzc+BOY0My
-	 E8PpvmA2BrdqfE19Zx5JuaERUyI5dcf1qbssNncFRGn4mNl81HYZXTh24X61MzV081Qmm
-	 e6ot194wR+BdZhGHqiLaVZewozS5SubPmDRZR1SDGQu5IvMBEA0IJZe+Mq8YbYn4RfIMc
-	 3IGt5X7rZYJshhSETzTi4BKMnEfiq8A3v3uUDyga+DO+S1saMMyBuM6IDIe2iSAnFBC89
-	 l4rgJNddG7bXRi0QCvtZSY9P1UE4MKdU2jPQjpsIRM9FDl4JYSvwHsJfQq8DFHhyLCQ==
+	t=1796916417;
+	b=K24iJI2suKPqZT/H/FqJd7lRtaE7gmmddbnAgB5jEXE0wZiYRxa79/29B/j/kVD737u7
+	 ib3bXh+aDwn5EOVJmxwOKzj4GnvQGA7epJokUtHIKicsPqDEG4M91bnhoq3gvgaaiefSk
+	 kuCVc5iVpEabRFHfJgvi+p/+EnziyJZoNbn7c71BNVCvSmrCRnrv0qSjAT2kq77gGOvQe
+	 YvuIY99kGVg1iEhvYnp/rqzymACfMefJzVLZHHW3EgdoyKIiFVUStkZeSbazXsRrvvR6W
+	 /BtQhwDnYSwIhn0ahG8NRYOIIs7MIRtgKelfMCT8IOy+NKHyQleiK2n+6aQvMVkAyWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916414;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916417;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=nNKUzJoIXew8L3tZzZtCX+/G69Ibo6yX9W9Zb4IJPsI=;
-	b=peCy0pbyOGKY5nQ4LvVo2lRMMttsdaDNPoQxwFuOqKnpF//TEZ3RrtUZRLTv+IW64N/4
-	 siqPLnppVyPACOV1mH9PEd+lJp/FVVMKlYKuyr/cnSsF/xj5cHdMtluPO/OqbCBfxEos9
-	 ixEcxEsXOoO/sW0HJi91XbiYejihfWn33MMTcl0q+hPUealHqJb6Cu3TlKR/Ua61dXrRq
-	 5tAg0p2WY8p3vl4PlCONzlwT1hlvMrOjT2rJmBUbY5VLH/zaMaAPNEgNI16FjoRtolQqi
-	 JRa2hn0eh0hov3FI8yIHntM8AksPz+AYPpaivlGP8D9LXQhuggIaIfKOZ8MVoeLcV0A==
+	bh=fvGaKjyqE9AAQXXW2RuXWUyjTmH9dgEbnRpWVnNCpdU=;
+	b=wVeZiK1kq3rUxTTBfiD0PpXmeB+uumnKGSsmIhvgJR16CvJ4Aty30n0X3ukSjtK6IUgA
+	 WCUO2jg8IVHL6n6qrsZjU1FEjfCtLbhN3hvt/TWZGs+iQkaUW41QXRiqyk0HYeb97ztD0
+	 gP4VHqtzPHBCNzUIpb6z1Bk0nlLi0fDIkR35030NXzT0fbs4Pbgv7Hv2kbw7Qg5K7gyaM
+	 q4EHts3sAh1LauTVpfI5iULXuubPbKPyZ/FClksNunSpsLQ9p3JxVDkFlVnDHqBL0ToId
+	 4pzFBYq666GiOwxXG73z2Bn8PgzlNDmp6l6zq9C74s6TNMNyFRJNWf0jYPAmFpJAkEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2OQtVrZC;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kpXDHkEg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70F56606A31A;
-	Thu, 10 Dec 2026 15:26:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76F3E606A31D;
+	Thu, 10 Dec 2026 15:26:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2OQtVrZC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE7731F00A04;
-	Thu, 10 Dec 2026 15:26:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kpXDHkEg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B382B1F00936;
+	Thu, 10 Dec 2026 15:26:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916414;
-	bh=nNKUzJoIXew8L3tZzZtCX+/G69Ibo6yX9W9Zb4IJPsI=;
+	s=korg; t=1796916417;
+	bh=fvGaKjyqE9AAQXXW2RuXWUyjTmH9dgEbnRpWVnNCpdU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=2OQtVrZC+sBzrVBZRyMbfgfHbhglQiUF7HYGeV5Ie0h1QUzPRNo5ECcI2WELV1dyo
-	 1F9knVf6OziN1k2FKJedu2pee9JmC5SDCedF6LFWX6+N86NSVUl8MtqFt5poHYQO/h
-	 jzHZ1MG5MfW3i9wOxFcjWqHJAAX2TXuf/Bu7ZIgs=
+	b=kpXDHkEgZyNtVHidaqBJZy93c8h941Ls3TgrZLvcSxdE7nPXW9q3HKAXhVdBtzOym
+	 WPHMtq2nui6nf2xHHWfEMdWFJ4YtfL1c9WqCfEb4M9kp8I4ej1pImGL2pmcP79NBpP
+	 vGNQ6cpKkIczuhAP4VNZuixki03c0OZlUsIj5BCE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Joseph Telaak <joseph@telaak.dev>,
-	Willem de Bruijn <willemb@google.com>,
+	Piyus Kedia <piyus@iiitd.ac.in>,
+	Kapil Vaswani <kapil@presceralabs.ai>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 368/502] net: dsa: b53: fix mirror destination and source state tracking
-Date: Thu, 10 Dec 2026 14:38:36 +0100
-Message-ID: <20261210134032.919019755@linuxfoundation.org>
+Subject: [PATCH 6.6 351/502] net: clear skb->mac_len in skb_unset_mac_header()
+Date: Thu, 10 Dec 2026 14:38:19 +0100
+Message-ID: <20261210134032.478705093@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -69,302 +70,93 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Florian Fainelli <florian.fainelli@broadcom.com>
+From: Eric Dumazet <edumazet@kernel.org>
 
-[ Upstream commit 320bc9b8e2bc8a5fc75537082529b534ace633e3 ]
+[ Upstream commit 7a505bb0168a132c2a3ab4efff4c6d6474ca3aa1 ]
 
-The mirror capture control register selects one destination for all
-ingress and egress sources. Adding a rule for another destination
-currently redirects existing rules. Multiple matchall filters can also
-share one source bit, but deleting any one of them clears that bit and
-can disable mirroring while other filters still need it.
+skb_unset_mac_header() marks the mac header as unset but leaves
+skb->mac_len alone, so an skb can end up with no mac header and a
+non-zero mac_len. Code that uses mac_len to decide whether a mac
+header is present is then misled.
 
-Reject a different destination while either source mask is occupied, and
-reference count each port's ingress and egress source bit under RTNL.
-Program a source on its first reference and clear it on its last one.
-Check every mirror register access and record a first reference only
-after programming succeeds. Select the destination before enabling the
-source, and log deletion failures because the callback returns no error.
-Use the source masks to retain the destination after a failed source
-deletion and allow a new destination after a failed capture-control clear.
+end_dt_vrf_rcv() (SRv6 End.DT4/End.DT6) unsets the mac header of the
+decapsulated packet so that the VRF device can rebuild it. The VRF
+device only does so when a packet sniffer is attached, so without one
+the skb continues up the stack with mac_len == 14. In
+xfrm4_remove_tunnel_encap() and xfrm6_remove_tunnel_encap(),
+skb_mac_header_rebuild() is a no-op for such an skb, and the following
 
-Not all supported switches receive a hardware reset during setup, so
-clear stale capture and source registers before accepting mirror rules.
-Introduce b53_mirror_init() together with its b53 and bcm_sf2 setup
-callers. Rebuild active sources and their destination from the reference
-counts when setup runs again, preserving rules across bcm_sf2 resume.
-Propagate initialization failures instead of accepting stale state.
+        if (skb->mac_len)
+                eth_hdr(skb)->h_proto = skb->protocol;
 
-This depends on "net: dsa: b53: fix mirror port encoding on BCM5325 and
-BCM5365" for the chip-specific source and capture-port helpers.
+writes two bytes at skb->head + 0xffff + offsetof(struct ethhdr, h_proto):
 
-Fixes: ed3af5fd08eb ("net: dsa: b53: Add support for port mirroring")
-Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
-Tested-by: Joseph Telaak <joseph@telaak.dev>
-Signed-off-by: Willem de Bruijn <willemb@google.com>
-[ sashal: Adjusted the context for b53_mirror_init() because b53_reset_mib() follows the switch reset without an intervening VLAN setup block. ]
+  BUG: KASAN: slab-out-of-bounds in xfrm4_remove_tunnel_encap+0x17d/0x220
+  Write of size 2 at addr ffff88805f85800b by task syz-executor/10831
+   xfrm4_remove_tunnel_encap
+   xfrm_input
+   xfrm4_esp_rcv
+   ip_protocol_deliver_rcu
+   ip_local_deliver_finish
+   seg6_local_input_core
+   lwtunnel_input
+   __netif_receive_skb
+   netif_receive_skb
+   tun_rx_batched
+   tun_get_user
+
+__input_process_payload() in net/xfrm/xfrm_iptfs.c has the same three
+lines and reported as a use-after-free rather than an out-of-bounds. The
+address written is fixed relative to skb->head, so what it lands in is
+whatever the allocator placed sixteen pages past the skb: a live object
+gives slab-out-of-bounds, a freed one or a page back on the buddy free
+list gives use-after-free, and a different live object gives no report at
+all. Clearing mac_len at the source makes the guard false at all three
+sites.
+
+Clear mac_len in skb_unset_mac_header() so that all callers leave the
+skb in a consistent state, and remove the now redundant assignment in
+skb_carve_reset_headers(). The other callers are on egress paths
+(__bpf_redirect_neigh(), bpf_lwt_push_ip_encap()) or only reach the
+helper when the mac header was already unset (bpf_update_srh_state()),
+and do not read mac_len afterwards. vrf_prepare_mac_header(), the rebuild
+end_dt_vrf_rcv() unsets the header for, pushes ETH_HLEN and then calls
+skb_reset_mac_header() and skb_reset_mac_len(), so it recomputes mac_len
+itself and never reads the stale value.
+
+The issue was reported on the list by Piyus Kedia and Kapil Vaswani,
+who found it by fuzzing with AI assistance and reproduced the KASAN
+splat on v7.4-rc3. Their reproducer was not published.
+
+Fixes: 664d6f86868b ("seg6: add support for the SRv6 End.DT4 behavior")
+Reported-by: Piyus Kedia <piyus@iiitd.ac.in>
+Reported-by: Kapil Vaswani <kapil@presceralabs.ai>
+Closes: https://lore.kernel.org/netdev/20261116174531.2540348-2-piyus@iiitd.ac.in/
+Suggested-by: Kapil Vaswani <kapil@presceralabs.ai>
+Suggested-by: Piyus Kedia <piyus@iiitd.ac.in>
+Tested-by: Piyus Kedia <piyus@iiitd.ac.in>
+Signed-off-by: Eric Dumazet <edumazet@kernel.org>
+Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
+Link: https://patch.msgid.link/20261117143612.95112-1-piyus@iiitd.ac.in
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+[ sashal: Omitted the deletion of skb->mac_len = 0 because skb_carve_reset_headers() is absent. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/dsa/b53/b53_common.c | 170 ++++++++++++++++++++++++-------
- drivers/net/dsa/b53/b53_priv.h   |   4 +
- drivers/net/dsa/bcm_sf2.c        |   4 +
- 3 files changed, 141 insertions(+), 37 deletions(-)
+ include/linux/skbuff.h | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/net/dsa/b53/b53_common.c b/drivers/net/dsa/b53/b53_common.c
-index 3719149892977..5cd4bb030fc04 100644
---- a/drivers/net/dsa/b53/b53_common.c
-+++ b/drivers/net/dsa/b53/b53_common.c
-@@ -1194,6 +1194,10 @@ static int b53_setup(struct dsa_switch *ds)
- 		return ret;
- 	}
- 
-+	ret = b53_mirror_init(ds);
-+	if (ret)
-+		return ret;
-+
- 	b53_reset_mib(dev);
- 
- 	ret = b53_apply_config(dev);
-@@ -2281,27 +2285,103 @@ static u16 b53_mirror_capture_port(struct b53_device *dev, int port)
- 	return port;
- }
- 
-+int b53_mirror_init(struct dsa_switch *ds)
-+{
-+	struct b53_device *dev = ds->priv;
-+	u16 ingress = 0, egress = 0, cap_ctl = 0;
-+	unsigned int port;
-+	int ret;
-+
-+	/* A switch reset may leave the previous mirror configuration intact. */
-+	ret = b53_write16(dev, B53_MGMT_PAGE, B53_MIR_CAP_CTL, 0);
-+	if (ret)
-+		return ret;
-+
-+	ret = b53_write16(dev, B53_MGMT_PAGE, B53_IG_MIR_CTL, 0);
-+	if (ret)
-+		return ret;
-+
-+	ret = b53_write16(dev, B53_MGMT_PAGE, B53_EG_MIR_CTL, 0);
-+	if (ret)
-+		return ret;
-+
-+	/* DSA retains matchall filters across suspend and resume. */
-+	for (port = 0; port < dev->num_ports; port++) {
-+		if (dev->ports[port].mirror_count[true])
-+			ingress |= b53_mirror_port_mask(dev, port);
-+		if (dev->ports[port].mirror_count[false])
-+			egress |= b53_mirror_port_mask(dev, port);
-+	}
-+
-+	if (!(ingress | egress))
-+		return 0;
-+
-+	cap_ctl = MIRROR_EN | b53_mirror_capture_port(dev, dev->mirror_port);
-+	ret = b53_write16(dev, B53_MGMT_PAGE, B53_MIR_CAP_CTL, cap_ctl);
-+	if (ret)
-+		return ret;
-+
-+	ret = b53_write16(dev, B53_MGMT_PAGE, B53_IG_MIR_CTL, ingress);
-+	if (ret)
-+		return ret;
-+
-+	return b53_write16(dev, B53_MGMT_PAGE, B53_EG_MIR_CTL, egress);
-+}
-+EXPORT_SYMBOL(b53_mirror_init);
-+
- int b53_mirror_add(struct dsa_switch *ds, int port,
- 		   struct dsa_mall_mirror_tc_entry *mirror, bool ingress,
- 		   struct netlink_ext_ack *extack)
+diff --git a/include/linux/skbuff.h b/include/linux/skbuff.h
+index dc8d0ab5fd1e4..28c87acecd72e 100644
+--- a/include/linux/skbuff.h
++++ b/include/linux/skbuff.h
+@@ -2996,6 +2996,7 @@ static inline u32 skb_mac_header_len(const struct sk_buff *skb)
+ static inline void skb_unset_mac_header(struct sk_buff *skb)
  {
- 	struct b53_device *dev = ds->priv;
--	u16 reg, loc;
-+	unsigned int *mirror_count = &dev->ports[port].mirror_count[ingress];
-+	u16 reg, other_reg, loc, other_loc, cap_ctl;
-+	u16 cap_mask = b53_mirror_capture_port_mask(dev);
-+	u16 cap_port = b53_mirror_capture_port(dev, mirror->to_local_port);
-+	int ret;
- 
--	if (ingress)
--		loc = B53_IG_MIR_CTL;
--	else
--		loc = B53_EG_MIR_CTL;
-+	loc = ingress ? B53_IG_MIR_CTL : B53_EG_MIR_CTL;
-+	other_loc = ingress ? B53_EG_MIR_CTL : B53_IG_MIR_CTL;
-+
-+	ret = b53_read16(dev, B53_MGMT_PAGE, loc, &reg);
-+	if (ret)
-+		return ret;
-+
-+	ret = b53_read16(dev, B53_MGMT_PAGE, other_loc, &other_reg);
-+	if (ret)
-+		return ret;
-+
-+	ret = b53_read16(dev, B53_MGMT_PAGE, B53_MIR_CAP_CTL, &cap_ctl);
-+	if (ret)
-+		return ret;
-+
-+	if (((reg | other_reg) & MIRROR_MASK) &&
-+	    (cap_ctl & cap_mask) != cap_port) {
-+		NL_SET_ERR_MSG_MOD(extack,
-+				   "Only one mirroring destination is supported");
-+		return -EOPNOTSUPP;
-+	}
-+
-+	if (*mirror_count) {
-+		(*mirror_count)++;
-+		return 0;
-+	}
- 
--	b53_read16(dev, B53_MGMT_PAGE, loc, &reg);
--	reg |= b53_mirror_port_mask(dev, port);
--	b53_write16(dev, B53_MGMT_PAGE, loc, reg);
-+	/* Select the destination before enabling the new source. */
-+	cap_ctl &= ~cap_mask;
-+	cap_ctl |= cap_port;
-+	cap_ctl |= MIRROR_EN;
-+	ret = b53_write16(dev, B53_MGMT_PAGE, B53_MIR_CAP_CTL, cap_ctl);
-+	if (ret)
-+		return ret;
- 
--	b53_read16(dev, B53_MGMT_PAGE, B53_MIR_CAP_CTL, &reg);
--	reg &= ~b53_mirror_capture_port_mask(dev);
--	reg |= b53_mirror_capture_port(dev, mirror->to_local_port);
--	reg |= MIRROR_EN;
--	b53_write16(dev, B53_MGMT_PAGE, B53_MIR_CAP_CTL, reg);
-+	ret = b53_write16(dev, B53_MGMT_PAGE, loc,
-+			  reg | b53_mirror_port_mask(dev, port));
-+	if (ret)
-+		return ret;
-+
-+	(*mirror_count)++;
-+	dev->mirror_port = mirror->to_local_port;
- 
- 	return 0;
+ 	skb->mac_header = (typeof(skb->mac_header))~0U;
++	skb->mac_len = 0;
  }
-@@ -2311,38 +2391,54 @@ void b53_mirror_del(struct dsa_switch *ds, int port,
- 		    struct dsa_mall_mirror_tc_entry *mirror)
- {
- 	struct b53_device *dev = ds->priv;
--	bool loc_disable = false, other_loc_disable = false;
--	u16 reg, loc;
-+	unsigned int *mirror_count =
-+		&dev->ports[port].mirror_count[mirror->ingress];
-+	u16 reg, other_reg, loc, other_loc;
-+	int ret;
  
--	if (mirror->ingress)
--		loc = B53_IG_MIR_CTL;
--	else
--		loc = B53_EG_MIR_CTL;
-+	if (!*mirror_count)
-+		return;
-+
-+	if (--(*mirror_count))
-+		return;
-+
-+	loc = mirror->ingress ? B53_IG_MIR_CTL : B53_EG_MIR_CTL;
-+	other_loc = mirror->ingress ? B53_EG_MIR_CTL : B53_IG_MIR_CTL;
- 
- 	/* Update the desired ingress/egress register */
--	b53_read16(dev, B53_MGMT_PAGE, loc, &reg);
-+	ret = b53_read16(dev, B53_MGMT_PAGE, loc, &reg);
-+	if (ret)
-+		goto err;
-+
- 	reg &= ~b53_mirror_port_mask(dev, port);
--	if (!(reg & MIRROR_MASK))
--		loc_disable = true;
--	b53_write16(dev, B53_MGMT_PAGE, loc, reg);
-+	ret = b53_write16(dev, B53_MGMT_PAGE, loc, reg);
-+	if (ret)
-+		goto err;
- 
- 	/* Now look at the other one to know if we can disable mirroring
- 	 * entirely
- 	 */
--	if (mirror->ingress)
--		b53_read16(dev, B53_MGMT_PAGE, B53_EG_MIR_CTL, &reg);
--	else
--		b53_read16(dev, B53_MGMT_PAGE, B53_IG_MIR_CTL, &reg);
--	if (!(reg & MIRROR_MASK))
--		other_loc_disable = true;
--
--	b53_read16(dev, B53_MGMT_PAGE, B53_MIR_CAP_CTL, &reg);
--	/* Both no longer have ports, let's disable mirroring */
--	if (loc_disable && other_loc_disable) {
--		reg &= ~MIRROR_EN;
--		reg &= ~b53_mirror_capture_port_mask(dev);
--	}
--	b53_write16(dev, B53_MGMT_PAGE, B53_MIR_CAP_CTL, reg);
-+	ret = b53_read16(dev, B53_MGMT_PAGE, other_loc, &other_reg);
-+	if (ret)
-+		goto err;
-+
-+	if ((reg | other_reg) & MIRROR_MASK)
-+		return;
-+
-+	ret = b53_read16(dev, B53_MGMT_PAGE, B53_MIR_CAP_CTL, &reg);
-+	if (ret)
-+		goto err;
-+
-+	reg &= ~(MIRROR_EN | b53_mirror_capture_port_mask(dev));
-+	ret = b53_write16(dev, B53_MGMT_PAGE, B53_MIR_CAP_CTL, reg);
-+	if (ret)
-+		goto err;
-+
-+	return;
-+
-+err:
-+	dev_err(dev->dev, "Failed to delete mirror rule for port %d: %d\n",
-+		port, ret);
- }
- EXPORT_SYMBOL(b53_mirror_del);
- 
-diff --git a/drivers/net/dsa/b53/b53_priv.h b/drivers/net/dsa/b53/b53_priv.h
-index 97d8a18f754ec..dc062c127d99a 100644
---- a/drivers/net/dsa/b53/b53_priv.h
-+++ b/drivers/net/dsa/b53/b53_priv.h
-@@ -94,6 +94,8 @@ struct b53_pcs {
- #define B53_N_PCS	2
- 
- struct b53_port {
-+	/* References to each egress/ingress mirror source mask bit. */
-+	unsigned int mirror_count[2];
- 	u16		vlan_ctl_mask;
- 	struct ethtool_eee eee;
- };
-@@ -142,6 +144,7 @@ struct b53_device {
- 
- 	/* run time configuration */
- 	bool enable_jumbo;
-+	unsigned int mirror_port;
- 
- 	unsigned int num_vlans;
- 	struct b53_vlan *vlans;
-@@ -386,6 +389,7 @@ int b53_mdb_add(struct dsa_switch *ds, int port,
- int b53_mdb_del(struct dsa_switch *ds, int port,
- 		const struct switchdev_obj_port_mdb *mdb,
- 		struct dsa_db db);
-+int b53_mirror_init(struct dsa_switch *ds);
- int b53_mirror_add(struct dsa_switch *ds, int port,
- 		   struct dsa_mall_mirror_tc_entry *mirror, bool ingress,
- 		   struct netlink_ext_ack *extack);
-diff --git a/drivers/net/dsa/bcm_sf2.c b/drivers/net/dsa/bcm_sf2.c
-index b3feb6e36629a..e17d9e736c5b9 100644
---- a/drivers/net/dsa/bcm_sf2.c
-+++ b/drivers/net/dsa/bcm_sf2.c
-@@ -1052,6 +1052,10 @@ static int bcm_sf2_sw_setup(struct dsa_switch *ds)
- 	unsigned int port;
- 	int ret;
- 
-+	ret = b53_mirror_init(ds);
-+	if (ret)
-+		return ret;
-+
- 	/* Enable all valid ports and disable those unused */
- 	for (port = 0; port < priv->hw_params.num_ports; port++) {
- 		/* IMP port receives special treatment */
+ static inline void skb_reset_mac_header(struct sk_buff *skb)
 -- 
 2.53.0
 
