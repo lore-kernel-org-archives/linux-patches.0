@@ -1,56 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916841;
-	b=CVnIi/YnxOUMka3lhhfRtk8gyAIBxHUbIfJkMU4dX43foH8fPVeh5QT6efJZhXqdT+bY
-	 8UHdMlryeZtdtchnwpZSrAi0gJ+dSRc0iLtHGdZ8Q8bnw4MUZB8vmB+t6ZrulEpB5F+w/
-	 Hzbcz1VvxeUHypwDh8O8YEfiw/jD7xYbfly6NiRPcRfQnl8hrPPTC7rZJ1xpCVwNXLV3y
-	 cEjVxP+35smFQX/8bSVBgdibLwCr8h39t8YopjYfe+0FWWltSIBBA5F4UNdRYm7a1ECpJ
-	 HUSuAnBfVYAaXp9d1AgbgVMT/sJFxeoeCiw7Q6vXxak9+pe5a3CGj5zpX5POeKxpxWw==
+	t=1796916843;
+	b=feVqvllgmoVmdpo2QhhK9wZ7DfjKf2MYVtl8Vg0e/dwuYRWV4HX/tCSXRNwSsoGmKN9v
+	 TvpaICZc+Ih3GC+vaQveFqKbkeSlqrxIDzs6LwpB73+/eUq3hfsYL6BKw2oI49wfMd8h/
+	 GT4+4yQXoQ4CC3ZfntsR14eW/Yp3sHKyXHmlVQxcJeyRUTgjBsnutXX8G5AzkhaPV25RL
+	 wQpmKHVVr19WXDgiG8Pv+JmulyIwLsKjkzEcmlr9NblUrQ13y1L0q9VbpuuuMIjgM8R3d
+	 Xr6SjSz6SUm4LIqzO6hIEz8B0IOc/eq3gh2XVrkOIt2/Dg73zoqvb4EmMj6p36jHY/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916841;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916843;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=wNBC2igManRHr/CTm89+a/fg24dPpTCLObIq8FL5qOU=;
-	b=sydeYJwmD95KrwvANhVz/y3c5mVNtcfpUaua2XUAtGNqPtw62FNsqvZMBB2ZPu8d16JP
-	 jyjhLBZqnhux/3JVJXRJZ6cctSF17Sau6VccmtIyFoGPhUYvX3BGhsBW3W11Vomp3QTbi
-	 7oksGE8jI5jpMz11SItMOx7NpzKty1x6Ycgz3nJLUeRDjONzVm00HL03VYf+VyXbDU94Y
-	 taYwJtY8kX50yN7fOrnqCM0/BunAh8suDT3uq73TlYZ01/D+FDqsbr74HMBrdh1K/G2MQ
-	 CQxUt0oeh+qdooBUC32NZNSgsGgtGSiHlz/tcKU67GfWE3Ce7+WgMmKOPb1+TNRpSVg==
+	bh=aNsIz9wxf1vznKZb8pIBKGy7WHGqu29j3OIm+Qp/VsM=;
+	b=juCRjX4uXOcMAfZ78Q+9u3jd+4ln5Kh5cdZgNUEb6zsm92z05/xs+V2hqhT5CxSgiceh
+	 fst02jaozE5USlhHh+Dhg8s9B9tgJ/8w91i+zQ19iPoxPdNCL5bvMm407pQhmcgGey13B
+	 ErudrhgPNts8WDNKXkf4udKpZKbCJIxvp8h0Wg+XphYRB83t34fqMXvnYQLwYJvXyUDcI
+	 jHODc9n8Arv42srVUsHD/YWk1mhN0Lh14geitDk7+naGbHP1ThSRF50X4lEL7S8Z+/Ltz
+	 nM9ZqDKBquTPORdUr0rWqWRQ7ic+7ooXJwpz26cPDq1yzfxe2rloCwJ7+YpKkpQ7AUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0eJbhz88;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ibBe2+d0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AFD7606A331;
-	Thu, 10 Dec 2026 15:34:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCA33606A331;
+	Thu, 10 Dec 2026 15:34:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0eJbhz88
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 20F821F00A14;
-	Thu, 10 Dec 2026 15:33:59 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ibBe2+d0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 112CA1F00A04;
+	Thu, 10 Dec 2026 15:34:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916840;
-	bh=wNBC2igManRHr/CTm89+a/fg24dPpTCLObIq8FL5qOU=;
+	s=korg; t=1796916843;
+	bh=aNsIz9wxf1vznKZb8pIBKGy7WHGqu29j3OIm+Qp/VsM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=0eJbhz885oHoWhzbHiR2xAPxzvuk1+5AG6lfp7H9KxfzLVn08d1xCZI8E242uCnCO
-	 ujdMyZww5lPMIxfJRVBIHW0ca4WFJOTMdVtekHsI8vJwrAYmchQ6eEVOUSk/eBt7g2
-	 7qFf+fY9nygMgqBlTQxrK9MdYmbOZPVX8fWW3qi4=
+	b=ibBe2+d0R/UF+ISl99ermSYPDyve4v3rEQzMmZaMC8UvW1xj9KpTX6sO8WoC3S/SB
+	 710jMxwTOAv/wsef1F2ecYxVtPr4W+aTW7mCgyVqktCQ7qz+NMxTpR8hzV2Dcy8A49
+	 FltvHClxnL2rZVhAXUdlFUjCNZzRkaG8HcRsZBQE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	CKI Project <cki-project@redhat.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	James Morse <james.morse@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Ard Biesheuvel <ardb@kernel.org>,
+	Kees Cook <kees@kernel.org>,
+	Ben Cressey <ben@cressey.dev>,
 	Catalin Marinas <catalin.marinas@arm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 007/443] arm64: avoid executing padding bytes during kexec / hibernation
-Date: Thu, 10 Dec 2026 14:33:30 +0100
-Message-ID: <20261210134020.041339874@linuxfoundation.org>
+Subject: [PATCH 6.1 008/443] arm64: kexec: use a typed entry to fix kCFI oops
+Date: Thu, 10 Dec 2026 14:33:31 +0100
+Message-ID: <20261210134020.065237152@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -72,139 +69,145 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Mark Rutland <mark.rutland@arm.com>
+From: Ben Cressey <ben@cressey.dev>
 
-[ Upstream commit dc4824faa265db1bc93449e8ec386a0245404fa6 ]
+[ Upstream commit b059e957d07b3cab92eef4656988244043f5769a ]
 
-Currently we rely on the HIBERNATE_TEXT section starting with the entry
-point to swsusp_arch_suspend_exit, and the KEXEC_TEXT section starting
-with the entry point to arm64_relocate_new_kernel. In both cases we copy
-the entire section into a dynamically-allocated page, and then later
-branch to the start of this page.
+An arm64 Linux kernel built with CONFIG_CFI=y oopses after "Bye!" on
+every kexec that relocates the image. Crash images load in place and are
+not affected. The oops reproduces under QEMU:
 
-SYM_FUNC_START() will align the function entry points to
-CONFIG_FUNCTION_ALIGNMENT, and when the linker later processes the
-assembled code it will place padding bytes before the function entry
-point if the location counter was not already sufficiently aligned. The
-linker happens to use the value zero for these padding bytes.
+ Unable to handle kernel paging request at virtual address 00000000544bfffc
+ pc : machine_kexec+0x104/0x274
+ Code: d5182008 d5033fdf aa1303e0 f9418a68 (b85fc110)
 
-This padding may end up being applied whenever CONFIG_FUNCTION_ALIGNMENT
-is greater than 4, which can be the case with
-CONFIG_DEBUG_FORCE_FUNCTION_ALIGN_64B=y or
-CONFIG_DYNAMIC_FTRACE_WITH_CALL_OPS=y.
+b85fc110 is "ldur w16, [x8, #-4]", the kCFI check's load of the type
+hash in front of the callee. Commit efc2d0f20a9d ("arm64: kexec: keep
+MMU enabled during kexec relocation") made machine_kexec() call the
+control page's copy of arm64_relocate_new_kernel() indirectly, while
+TTBR0 maps only that page. The copy starts at the page's first byte, so
+the load faults. SYM_CODE_START() also gives the routine no hash.
 
-When such padding is applied, attempting to kexec or resume from
-hibernate will result ina crash: the kernel will branch to the padding
-bytes as the start of the dynamically-allocated page, and as those bytes
-are zero they will decode as UDF #0, which reliably triggers an
-UNDEFINED exception. For example:
+SYM_TYPED_FUNC_START() emits the hash inside .kexec_relocate.text, and
+machine_kexec_post_load() already copies that whole section, at most
+4 KiB, to the page's start, so the mapped page holds both hash and
+entry.
 
-| # ./kexec --reuse-cmdline -f Image
-| [   46.965800] kexec_core: Starting new kernel
-| [   47.143641] psci: CPU1 killed (polled 0 ms)
-| [   47.233653] psci: CPU2 killed (polled 0 ms)
-| [   47.323465] psci: CPU3 killed (polled 0 ms)
-| [   47.324776] Bye!
-| [   47.327072] Internal error: Oops - Undefined instruction: 0000000002000000 [#1] SMP
-| [   47.328510] Modules linked in:
-| [   47.329086] CPU: 0 PID: 259 Comm: kexec Not tainted 6.2.0-rc5+ #3
-| [   47.330223] Hardware name: QEMU KVM Virtual Machine, BIOS 0.0.0 02/06/2015
-| [   47.331497] pstate: 604003c5 (nZCv DAIF +PAN -UAO -TCO -DIT -SSBS BTYPE=--)
-| [   47.332782] pc : 0x43a95000
-| [   47.333338] lr : machine_kexec+0x190/0x1e0
-| [   47.334169] sp : ffff80000d293b70
-| [   47.334845] x29: ffff80000d293b70 x28: ffff000002cc0000 x27: 0000000000000000
-| [   47.336292] x26: 0000000000000000 x25: 0000000000000000 x24: 0000000000000000
-| [   47.337744] x23: ffff80000a837858 x22: 0000000048ec9000 x21: 0000000000000010
-| [   47.339192] x20: 00000000adc83000 x19: ffff000000827000 x18: 0000000000000006
-| [   47.340638] x17: ffff800075a61000 x16: ffff800008000000 x15: ffff80000d293658
-| [   47.342085] x14: 0000000000000000 x13: ffff80000d2937f7 x12: ffff80000a7ff6e0
-| [   47.343530] x11: 00000000ffffdfff x10: ffff80000a8ef8e0 x9 : ffff80000813ef00
-| [   47.344976] x8 : 000000000002ffe8 x7 : c0000000ffffdfff x6 : 00000000000affa8
-| [   47.346431] x5 : 0000000000001fff x4 : 0000000000000001 x3 : ffff80000a0a3008
-| [   47.347877] x2 : ffff80000a8220f8 x1 : 0000000043a95000 x0 : ffff000000827000
-| [   47.349334] Call trace:
-| [   47.349834]  0x43a95000
-| [   47.350338]  kernel_kexec+0x88/0x100
-| [   47.351070]  __do_sys_reboot+0x108/0x268
-| [   47.351873]  __arm64_sys_reboot+0x2c/0x40
-| [   47.352689]  invoke_syscall+0x78/0x108
-| [   47.353458]  el0_svc_common.constprop.0+0x4c/0x100
-| [   47.354426]  do_el0_svc+0x34/0x50
-| [   47.355102]  el0_svc+0x34/0x108
-| [   47.355747]  el0t_64_sync_handler+0xf4/0x120
-| [   47.356617]  el0t_64_sync+0x194/0x198
-| [   47.357374] Code: bad PC value
-| [   47.357999] ---[ end trace 0000000000000000 ]---
-| [   47.358937] Kernel panic - not syncing: Oops - Undefined instruction: Fatal exception
-| [   47.360515] Kernel Offset: disabled
-| [   47.361230] CPU features: 0x002000,00050108,c8004203
-| [   47.362232] Memory Limit: none
+The ASSERT from commit dc4824faa265 ("arm64: avoid executing padding
+bytes during kexec / hibernation") kept the entry first, since C
+branched to the page's start. Relax it, so the entry need only be in the
+section.
 
-Note: Unfortunately the code dump reports "bad PC value" as it attempts
-to dump some instructions prior to the UDF (i.e. before the start of the
-page), and terminates early upon a fault, obscuring the problem.
+Fix by typing the routine with SYM_TYPED_FUNC_START() and a C prototype,
+and entering the copy at the symbol's offset in the section.
 
-This patch fixes this issue by aligning the section starter markes to
-CONFIG_FUNCTION_ALIGNMENT using the ALIGN_FUNCTION() helper, which
-ensures that the linker never needs to place padding bytes within the
-section. Assertions are added to verify each section begins with the
-function we expect, making our implicit requirement explicit.
+The code is Kees Cook's, as posted in review, with two comments and the
+ASSERT message reworded.
 
-In future it might be nice to rework the kexec and hibernation code to
-decouple the section start from the entry point, but that involves much
-more significant changes that come with a higher risk of error, so I've
-tried to keep this fix as simple as possible for now.
+An LLM diagnosed the oops.
 
-Fixes: 47a15aa54427 ("arm64: Extend support for CONFIG_FUNCTION_ALIGNMENT")
-Reported-by: CKI Project <cki-project@redhat.com>
-Link: https://lore.kernel.org/linux-arm-kernel/29992.123012504212600261@us-mta-139.us.mimecast.lan/
-Signed-off-by: Mark Rutland <mark.rutland@arm.com>
-Cc: James Morse <james.morse@arm.com>
-Cc: Will Deacon <will@kernel.org>
-Reviewed-by: Ard Biesheuvel <ardb@kernel.org>
+Fixes: efc2d0f20a9d ("arm64: kexec: keep MMU enabled during kexec relocation")
+Cc: stable@vger.kernel.org
+Suggested-by: Kees Cook <kees@kernel.org>
+Link: https://lore.kernel.org/linux-arm-kernel/202609241804.BB23BF10@keescook/
+Signed-off-by: Ben Cressey <ben@cressey.dev>
 Signed-off-by: Catalin Marinas <catalin.marinas@arm.com>
-Stable-dep-of: b059e957d07b ("arm64: kexec: use a typed entry to fix kCFI oops")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/arm64/kernel/vmlinux.lds.S | 6 ++++++
- 1 file changed, 6 insertions(+)
+ arch/arm64/include/asm/kexec.h      |  2 ++
+ arch/arm64/kernel/machine_kexec.c   |  7 +++++--
+ arch/arm64/kernel/relocate_kernel.S | 11 +++++++----
+ arch/arm64/kernel/vmlinux.lds.S     |  5 +++--
+ 4 files changed, 17 insertions(+), 8 deletions(-)
 
+diff --git a/arch/arm64/include/asm/kexec.h b/arch/arm64/include/asm/kexec.h
+index 559bfae267153..f2596f1e6c3af 100644
+--- a/arch/arm64/include/asm/kexec.h
++++ b/arch/arm64/include/asm/kexec.h
+@@ -100,6 +100,8 @@ void cpu_soft_restart(unsigned long el2_switch, unsigned long entry,
+ 		      unsigned long arg0, unsigned long arg1,
+ 		      unsigned long arg2);
+ 
++void arm64_relocate_new_kernel(struct kimage *kimage);
++
+ int machine_kexec_post_load(struct kimage *image);
+ #define machine_kexec_post_load machine_kexec_post_load
+ 
+diff --git a/arch/arm64/kernel/machine_kexec.c b/arch/arm64/kernel/machine_kexec.c
+index 906bd97eeeb68..19ec86bb8b479 100644
+--- a/arch/arm64/kernel/machine_kexec.c
++++ b/arch/arm64/kernel/machine_kexec.c
+@@ -148,9 +148,12 @@ int machine_kexec_post_load(struct kimage *kimage)
+ 	kimage->arch.ttbr1 = __pa(trans_pgd);
+ 	kimage->arch.zero_page = __pa_symbol(empty_zero_page);
+ 
++	/* Copy the whole section: a kCFI hash may precede the entry point */
+ 	reloc_size = __relocate_new_kernel_end - __relocate_new_kernel_start;
+ 	memcpy(reloc_code, __relocate_new_kernel_start, reloc_size);
+-	kimage->arch.kern_reloc = __pa(reloc_code);
++	kimage->arch.kern_reloc = __pa(reloc_code) +
++		((unsigned long)arm64_relocate_new_kernel -
++		 (unsigned long)__relocate_new_kernel_start);
+ 	rc = trans_pgd_idmap_page(&info, &kimage->arch.ttbr0,
+ 				  &kimage->arch.t0sz, reloc_code);
+ 	if (rc)
+@@ -205,7 +208,7 @@ void machine_kexec(struct kimage *kimage)
+ 		restart(is_hyp_nvhe(), kimage->start, kimage->arch.dtb_mem,
+ 			0, 0);
+ 	} else {
+-		void (*kernel_reloc)(struct kimage *kimage);
++		typeof(arm64_relocate_new_kernel) *kernel_reloc;
+ 
+ 		if (is_hyp_nvhe())
+ 			__hyp_set_vectors(kimage->arch.el2_vectors);
+diff --git a/arch/arm64/kernel/relocate_kernel.S b/arch/arm64/kernel/relocate_kernel.S
+index 413f899e4ac63..897d86994e3a0 100644
+--- a/arch/arm64/kernel/relocate_kernel.S
++++ b/arch/arm64/kernel/relocate_kernel.S
+@@ -8,6 +8,7 @@
+  * Pasha Tatashin <pasha.tatashin@soleen.com>
+  */
+ 
++#include <linux/cfi_types.h>
+ #include <linux/kexec.h>
+ #include <linux/linkage.h>
+ 
+@@ -32,11 +33,13 @@
+  * new image to its final location.  To assure that the
+  * arm64_relocate_new_kernel routine which does that copy is not overwritten,
+  * all code and data needed by arm64_relocate_new_kernel must be between the
+- * symbols arm64_relocate_new_kernel and arm64_relocate_new_kernel_end.  The
+- * machine_kexec() routine will copy arm64_relocate_new_kernel to the kexec
++ * symbols __relocate_new_kernel_start and __relocate_new_kernel_end.  The
++ * machine_kexec_post_load() routine will copy that whole region to the kexec
+  * safe memory that has been set up to be preserved during the copy operation.
++ *
++ * Called indirectly by machine_kexec(), this routine needs a kCFI type hash.
+  */
+-SYM_CODE_START(arm64_relocate_new_kernel)
++SYM_TYPED_FUNC_START(arm64_relocate_new_kernel)
+ 	/*
+ 	 * The kimage structure isn't allocated specially and may be clobbered
+ 	 * during relocation. We must load any values we need from it prior to
+@@ -97,4 +100,4 @@ SYM_CODE_START(arm64_relocate_new_kernel)
+ 	mov	x2, xzr
+ 	mov	x3, xzr
+ 	br	x28				/* Jumps from el1 */
+-SYM_CODE_END(arm64_relocate_new_kernel)
++SYM_FUNC_END(arm64_relocate_new_kernel)
 diff --git a/arch/arm64/kernel/vmlinux.lds.S b/arch/arm64/kernel/vmlinux.lds.S
-index a2fb4241f5fbe..1eadea9aa758a 100644
+index 1eadea9aa758a..f3fa1ddfe91f8 100644
 --- a/arch/arm64/kernel/vmlinux.lds.S
 +++ b/arch/arm64/kernel/vmlinux.lds.S
-@@ -93,6 +93,7 @@ jiffies = jiffies_64;
- 
- #ifdef CONFIG_HIBERNATION
- #define HIBERNATE_TEXT					\
-+	ALIGN_FUNCTION();				\
- 	__hibernate_exit_text_start = .;		\
- 	*(.hibernate_exit.text)				\
- 	__hibernate_exit_text_end = .;
-@@ -102,6 +103,7 @@ jiffies = jiffies_64;
- 
- #ifdef CONFIG_KEXEC_CORE
- #define KEXEC_TEXT					\
-+	ALIGN_FUNCTION();				\
- 	__relocate_new_kernel_start = .;		\
- 	*(.kexec_relocate.text)				\
- 	__relocate_new_kernel_end = .;
-@@ -343,6 +345,8 @@ ASSERT(__idmap_text_end - (__idmap_text_start & ~(SZ_4K - 1)) <= SZ_4K,
- #ifdef CONFIG_HIBERNATION
- ASSERT(__hibernate_exit_text_end - __hibernate_exit_text_start <= SZ_4K,
-        "Hibernate exit text is bigger than 4 KiB")
-+ASSERT(__hibernate_exit_text_start == swsusp_arch_suspend_exit,
-+       "Hibernate exit text does not start with swsusp_arch_suspend_exit")
- #endif
- #ifdef CONFIG_UNMAP_KERNEL_AT_EL0
- ASSERT((__entry_tramp_text_end - __entry_tramp_text_start) <= 3*PAGE_SIZE,
-@@ -369,4 +373,6 @@ ASSERT(swapper_pg_dir - tramp_pg_dir == TRAMP_SWAPPER_OFFSET,
+@@ -373,6 +373,7 @@ ASSERT(swapper_pg_dir - tramp_pg_dir == TRAMP_SWAPPER_OFFSET,
  ASSERT(__relocate_new_kernel_end - __relocate_new_kernel_start <= SZ_4K,
         "kexec relocation code is bigger than 4 KiB")
  ASSERT(KEXEC_CONTROL_PAGE_SIZE >= SZ_4K, "KEXEC_CONTROL_PAGE_SIZE is broken")
-+ASSERT(__relocate_new_kernel_start == arm64_relocate_new_kernel,
-+       "kexec control page does not start with arm64_relocate_new_kernel")
+-ASSERT(__relocate_new_kernel_start == arm64_relocate_new_kernel,
+-       "kexec control page does not start with arm64_relocate_new_kernel")
++ASSERT(arm64_relocate_new_kernel >= __relocate_new_kernel_start &&
++       arm64_relocate_new_kernel < __relocate_new_kernel_end,
++       "kexec relocation code does not contain arm64_relocate_new_kernel")
  #endif
 -- 
 2.53.0
