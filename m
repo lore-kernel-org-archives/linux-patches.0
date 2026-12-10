@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917885;
-	b=RCcMAcXuMpXyGdlaeKWFk7mp/mNY/AuOd+1dTeHQvYclgv1RLr0Gs/cgSL7IM9N201T5
-	 F5NA5czBWMSbKxgEO6p9S95E5E86FPSuiSvhhI/IYm2LKKXY3nBKMy1vAF8AWbEkxJG5W
-	 62Mg++U9Te9jFY/ls+mpqTtowS0wzu8DVjovYbIrvThKm4rejb+gTMShl5/Y0paFVcsqR
-	 j9OuAqMeBhLD/bVylQrzMZgkiNDgb5N3mKcBFXK8Nfy72qBKj0vAIeKSbk1Of1u7hJ/P7
-	 JO+A9kEWuMJHbqFeRoZ3OJvpySZbKc3q8/TXc9VcXkBgWIlMWME9Vzf5+mvPiAJoF2A==
+	t=1796917888;
+	b=N3D2V6ahHSMjO7tODTCMANjYd6QhfvSZpIMZCtDpKz+f9mtaYrBI8S8e8UYeQCUPBOU6
+	 cT2OFjpZHRBL5/bprtDwIM+cbsqm98i83Cbth+OZvC2nfGoJad4VI3Dde31vOmpw4399A
+	 +lnUR72I7G+tn3BJbC0RHDzNTUYYmCgV10qTOF9oQ4Nfo03fE1ucIUVVkPaKxFHcQfcMU
+	 ohN02q/C6X0rrzeZwA8gjYT61uJmKRsSr/2jPUMfHqCuSy7I69jn+raSLOYtibBxN/lSz
+	 RF24d2/UrWnJPsyBuVXyiE3H+iTDatSB3HtmazUIRPFqdYDxAkBDKvO/Vy1kAKbG3UA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917885;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917888;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=i+0du7eX7jsl7cI200L3D65DMZoFw2xc0opnk6Scgu0=;
-	b=d0nuMKAKWTegQqJRR0B152C02oaZNqK7wqyX3zkFgCO96sIaDMHtRrP38QG60ZdYqxeX
-	 gIGWuS+/rbbOD4kHkSOrzpEoh+hnrsM2wIyZFwOgd5dAR+XSlifvbi0Tl/oWrF5CYymjp
-	 jYpcNTX/57yvap16U/DGt6inQbkkV+80nTNHjUTyrc9hFbsQvfr50PVmkKZ200LRm1iFk
-	 B0SKND31NdMQMhKXU6/BB4TKSvBz5smj5qaF8YAAWBsjadsDGWPn3HNkwR2RwkxNgF8ZC
-	 JmToeo0KzNS1zvfq2TZvgN+TNTcDXjT7OHxo4xgVSOWIHKN3Q2esoz6uCOw+/vm3W8A==
+	bh=ubxEVd0sGxFWVpaiV8rG90mYUmiCG2uLHsFEjleP9OE=;
+	b=VnsRQsu/GwgtpvqaeHy7rVNXpp63OaIT8PvhBEuDkscQkucmqI3m4pxBRO+rIl/yMuYR
+	 BGeYzNlknu42yn8mvrtCRyJiLlPaJeDoOWB6IxAXBcC9HZCcIp940DtyJtEvJQgYnMIXX
+	 pBD/QTlzaaaL1ganPGuIr+0+rgILCPnc/aBafIv6ZNeylJP5b4n7lCK7Djy3um6YYOman
+	 d6sFFAcxKm8r9wHBOLD5DePxhIZqXznfaLg+deNFH8W5VE/Xb98k9bX8FtgFL93QpMBxQ
+	 /Iyw734bMp4DYt6aEsiQ2ZlVqGakeDRQFp39Uqd75+/sijVFGJUFHAhcazqMvCOkYTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=g2pJYKvp;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=w0LZmPml;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C79E9606A31A;
-	Thu, 10 Dec 2026 15:51:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BAC0606A31A;
+	Thu, 10 Dec 2026 15:51:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=g2pJYKvp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2933F1F0092B;
-	Thu, 10 Dec 2026 15:51:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=w0LZmPml
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE2081F00936;
+	Thu, 10 Dec 2026 15:51:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917885;
-	bh=i+0du7eX7jsl7cI200L3D65DMZoFw2xc0opnk6Scgu0=;
+	s=korg; t=1796917888;
+	bh=ubxEVd0sGxFWVpaiV8rG90mYUmiCG2uLHsFEjleP9OE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=g2pJYKvpvUrBW14sthxC396g806pbfjTr1SG6LFgCyxGyCi1Kl4xS3KR/Vte+BrsO
-	 0ko5QntLAsD0oAgzB+G85kWmVcfwgIAfx9qserl7OVJb07OijavqVKJ9XequxRqoRs
-	 RHmI6dJ3O1gPGpzAzR/O/c1REIAOGh0Y9FEGcW90=
+	b=w0LZmPmlQ4RHMOEyXp2RMtwkKREcRT7KJ5SqouGFB1SIFM9hicx5qx1LJ6WHA/9mG
+	 zTTXklyHKsvbnQ7Ps6rz/p9/4fxXzYwGI3sOVmkEPeMddxDOi+aqaQzdrI/Wf1zsE/
+	 f0OJ8XKewq1T3dzS3ODvQ0ln/KDZqam/yyzotTRc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Debarghya Kundu <debarghyak@google.com>,
 	Pin-yen Lin <treapking@google.com>,
+	Joshua Washington <joshwash@google.com>,
 	Harshitha Ramamurthy <hramamurthy@google.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 387/443] gve: Fix backward stats when interface goes down or configuration is adjusted
-Date: Thu, 10 Dec 2026 14:39:50 +0100
-Message-ID: <20261210134030.370863370@linuxfoundation.org>
+Subject: [PATCH 6.1 388/443] gve: Fix link flap after ethtool ops
+Date: Thu, 10 Dec 2026 14:39:51 +0100
+Message-ID: <20261210134030.395323937@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -70,140 +70,134 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Debarghya Kundu <debarghyak@google.com>
+From: Pin-yen Lin <treapking@google.com>
 
-[ Upstream commit 6752dfc316b94ce02998a79509df62a3aba51d1c ]
+[ Upstream commit b1a53c452457d003909ea5a55fb8190012dac947 ]
 
-gve_get_base_stats() sets all the stats to 0, so the stats go backwards
-when interface goes down or configuration is adjusted.
-ndo_get_stats64 has the same problem, since gve_get_stats() only sums
-the live rings, which are freed when the interface goes down.
+When modifying device features via ethtool, GVE causes a short link-down
+after the ethtool command completes, which can break scripts that use
+the network interface right after the ethtool command.
 
 This issue was discovered and actually triggered by the
-drivers/net/stats.py selftest (check_down test case). Bringing down the
-interface caused statistics counters to reset to 0, triggering selftest
-assertion failures because netdevice stats must not go backwards.
+drivers/net/ping.py selftest. Modifying checksum offload features via
+ethtool caused a transient carrier drop ("Lost carrier", DHCP lease lost),
+causing the immediate ping invocation to fail.
 
-Fix this by persisting baseline stats across queue teardown in
-gve_queues_mem_remove() and single-queue stop in gve_rx_queue_stop().
-The baseline is reported by both ndo_get_stats64 and
-gve_get_base_stats().
+Fix it by calling gve_turnup_and_check_status() in gve_queues_start()
+instead of deferring the link status update to the service task, so the
+carrier status is updated synchronously before returning to userspace.
 
-Also report the live XDP TX ring counters in gve_get_base_stats(), as
-those rings are not exposed as netdev queues.
+Take netdev_lock() around the link status update in gve_service_task(),
+so that it is serialized with the synchronous update. All other callers
+of gve_handle_link_status() already hold the instance lock.
+Still queue the service task after the synchronous update, so that a
+reset requested while the service task was disabled during gve_reset()
+or suspend is handled once the queues come back up.
 
 This change was tested using the DQO RDA queue format.
 
 Cc: stable@vger.kernel.org
-Fixes: f5cedc84a30d ("gve: Add transmit and receive support")
-Fixes: 2e5e0932dff5 ("gve: add support for basic queue stats")
-Signed-off-by: Debarghya Kundu <debarghyak@google.com>
-Co-developed-by: Pin-yen Lin <treapking@google.com>
+Fixes: 3b7cc73628ff ("gve: Use link status register to report link status")
 Signed-off-by: Pin-yen Lin <treapking@google.com>
+Reviewed-by: Joshua Washington <joshwash@google.com>
 Signed-off-by: Harshitha Ramamurthy <hramamurthy@google.com>
-Link: https://patch.msgid.link/20261109182036.2910559-3-hramamurthy@google.com
+Link: https://patch.msgid.link/20261109182036.2910559-5-hramamurthy@google.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ Pin-yen: only the ndo_get_stats64 part applies; fold ring stats when
-  clearing priv->tx/rx in gve_free_rings() ]
+[ Pin-yen: no ctrl_ops or gve_queues_start(); check link status in
+  gve_open() and hold rtnl_lock() for the service task's link update ]
 Signed-off-by: Pin-yen Lin <treapking@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/google/gve/gve.h      |  2 ++
- drivers/net/ethernet/google/gve/gve_main.c | 42 ++++++++++++++++++++++
- 2 files changed, 44 insertions(+)
+ drivers/net/ethernet/google/gve/gve_main.c | 54 ++++++++++++++--------
+ 1 file changed, 36 insertions(+), 18 deletions(-)
 
-diff --git a/drivers/net/ethernet/google/gve/gve.h b/drivers/net/ethernet/google/gve/gve.h
-index ab5aad3dd7d6b..53b3eb7060838 100644
---- a/drivers/net/ethernet/google/gve/gve.h
-+++ b/drivers/net/ethernet/google/gve/gve.h
-@@ -570,11 +570,13 @@ struct gve_priv {
- 	struct work_struct stats_report_task;
- 	/* Protects the priv->tx/priv->rx arrays against stats readers that
- 	 * do not hold rtnl_lock.
-+	 * Also protects base_net_stats.
- 	 */
- 	spinlock_t stats_lock;
- 	unsigned long service_task_flags;
- 	unsigned long state_flags;
- 
-+	struct rtnl_link_stats64 base_net_stats;
- 	struct gve_stats_report *stats_report;
- 	u64 stats_report_len;
- 	dma_addr_t stats_report_bus; /* dma address for the stats report */
 diff --git a/drivers/net/ethernet/google/gve/gve_main.c b/drivers/net/ethernet/google/gve/gve_main.c
-index fb84f6710c627..f5df568eae0a5 100644
+index f5df568eae0a5..8ac72912b50e3 100644
 --- a/drivers/net/ethernet/google/gve/gve_main.c
 +++ b/drivers/net/ethernet/google/gve/gve_main.c
-@@ -40,6 +40,45 @@ static netdev_tx_t gve_start_xmit(struct sk_buff *skb, struct net_device *dev)
- 		return gve_tx_dqo(skb, dev);
- }
+@@ -987,6 +987,34 @@ static int gve_reset_recovery(struct gve_priv *priv, bool was_up);
+ static void gve_turndown(struct gve_priv *priv);
+ static void gve_turnup(struct gve_priv *priv);
  
-+static void gve_add_base_stats(struct gve_priv *priv,
-+			       struct rtnl_link_stats64 *s)
++static void gve_handle_link_status(struct gve_priv *priv, bool link_status)
 +{
-+	struct rtnl_link_stats64 *base_stats = &priv->base_net_stats;
++	ASSERT_RTNL();
 +
-+	s->rx_packets += base_stats->rx_packets;
-+	s->rx_bytes += base_stats->rx_bytes;
-+	s->tx_packets += base_stats->tx_packets;
-+	s->tx_bytes += base_stats->tx_bytes;
-+}
++	if (!gve_get_napi_enabled(priv))
++		return;
 +
-+static void gve_save_ring_stats(struct gve_priv *priv, int tx_start,
-+				int tx_end, bool save_rx)
-+{
-+	struct rtnl_link_stats64 *base_stats = &priv->base_net_stats;
-+	int ring;
++	if (link_status == netif_carrier_ok(priv->dev))
++		return;
 +
-+	if (priv->tx) {
-+		for (ring = tx_start; ring < tx_end; ring++) {
-+			struct gve_tx_ring *tx = &priv->tx[ring];
-+
-+			base_stats->tx_packets += tx->pkt_done;
-+			base_stats->tx_bytes += tx->bytes_done;
-+			tx->pkt_done = 0;
-+			tx->bytes_done = 0;
-+		}
-+	}
-+	if (save_rx && priv->rx) {
-+		for (ring = 0; ring < priv->rx_cfg.num_queues; ring++) {
-+			struct gve_rx_ring *rx = &priv->rx[ring];
-+
-+			base_stats->rx_packets += rx->rpackets;
-+			base_stats->rx_bytes += rx->rbytes;
-+			rx->rpackets = 0;
-+			rx->rbytes = 0;
-+		}
++	if (link_status) {
++		netdev_info(priv->dev, "Device link is up.\n");
++		netif_carrier_on(priv->dev);
++	} else {
++		netdev_info(priv->dev, "Device link is down.\n");
++		netif_carrier_off(priv->dev);
 +	}
 +}
 +
- static void gve_get_stats(struct net_device *dev, struct rtnl_link_stats64 *s)
++static void gve_turnup_and_check_status(struct gve_priv *priv)
++{
++	u32 status;
++
++	gve_turnup(priv);
++	status = ioread32be(&priv->reg_bar0->device_status);
++	gve_handle_link_status(priv, GVE_DEVICE_STATUS_LINK_STATUS_MASK & status);
++}
++
+ static int gve_open(struct net_device *dev)
  {
  	struct gve_priv *priv = netdev_priv(dev);
-@@ -74,6 +113,7 @@ static void gve_get_stats(struct net_device *dev, struct rtnl_link_stats64 *s)
- 			s->tx_bytes += bytes;
- 		}
- 	}
-+	gve_add_base_stats(priv, s);
+@@ -1028,7 +1056,7 @@ static int gve_open(struct net_device *dev)
+ 			  round_jiffies(jiffies +
+ 				msecs_to_jiffies(priv->stats_report_timer_period)));
+ 
+-	gve_turnup(priv);
++	gve_turnup_and_check_status(priv);
+ 	queue_work(priv->gve_wq, &priv->service_task);
+ 	priv->interface_up_cnt++;
+ 	return 0;
+@@ -1396,23 +1424,6 @@ void gve_handle_report_stats(struct gve_priv *priv)
  	spin_unlock_bh(&priv->stats_lock);
  }
  
-@@ -765,6 +805,7 @@ static void gve_free_rings(struct gve_priv *priv)
- 		gve_tx_free_rings(priv);
- 		tx = priv->tx;
- 		spin_lock_bh(&priv->stats_lock);
-+		gve_save_ring_stats(priv, 0, priv->tx_cfg.num_queues, false);
- 		priv->tx = NULL;
- 		spin_unlock_bh(&priv->stats_lock);
- 		kvfree(tx);
-@@ -777,6 +818,7 @@ static void gve_free_rings(struct gve_priv *priv)
- 		gve_rx_free_rings(priv);
- 		rx = priv->rx;
- 		spin_lock_bh(&priv->stats_lock);
-+		gve_save_ring_stats(priv, 0, 0, true);
- 		priv->rx = NULL;
- 		spin_unlock_bh(&priv->stats_lock);
- 		kvfree(rx);
+-static void gve_handle_link_status(struct gve_priv *priv, bool link_status)
+-{
+-	if (!gve_get_napi_enabled(priv))
+-		return;
+-
+-	if (link_status == netif_carrier_ok(priv->dev))
+-		return;
+-
+-	if (link_status) {
+-		netdev_info(priv->dev, "Device link is up.\n");
+-		netif_carrier_on(priv->dev);
+-	} else {
+-		netdev_info(priv->dev, "Device link is down.\n");
+-		netif_carrier_off(priv->dev);
+-	}
+-}
+-
+ /* Handle NIC status register changes, reset requests and report stats */
+ static void gve_service_task(struct work_struct *work)
+ {
+@@ -1423,7 +1434,14 @@ static void gve_service_task(struct work_struct *work)
+ 	gve_handle_status(priv, status);
+ 
+ 	gve_handle_reset(priv);
++
++	/* Serialize with the synchronous link status updates, which all run
++	 * under rtnl_lock.
++	 */
++	rtnl_lock();
++	status = ioread32be(&priv->reg_bar0->device_status);
+ 	gve_handle_link_status(priv, GVE_DEVICE_STATUS_LINK_STATUS_MASK & status);
++	rtnl_unlock();
+ }
+ 
+ static int gve_init_priv(struct gve_priv *priv, bool skip_describe_device)
 -- 
 2.53.0
 
