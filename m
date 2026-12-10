@@ -1,52 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912242;
-	b=R4iLNFUB/RPj79DASE+68RTCfwr1X5rPksGgsBTMWzKOhU90P8NABLIWDwstrst0v2ja
-	 jWlMDx6HVNNKYCR4RiU9kcti+A+FVbWGUote77rO0kugEC5tec5f3b7OYrv3RWCRQseUG
-	 lCIIiWPvmaPhRP3zoO7Pjo0DxJc9BVMWr02/UGdPMD7t3isB5ihLFmlWVBeAVNXkmjyWE
-	 MXizEa9oWsI85OMKK6EcpKqhoB/3F/YF8VNow19hFxMa3MIZwuVMQgPqhHljuHKcBzCLJ
-	 x2a/bKHPtwZyJ+FP3Y6XpfwR+b75sPoaUNBI9rsAb/WG2tmk7U8vs/SzCsX/Uv3Mljg==
+	t=1796912245;
+	b=QiUWuR7h9Yx+hZPmGz9QwpijbXKw55tm3aDvfIOoz1Z5iKjvVAfbLFzZGiBk1ifCraMA
+	 D/2BenNO2FCzW4NZgm4qQ+WOtO9LZmxdyS7dOj/9M9SJHwCnZqawXNAZQ4I3H/tdOO1RJ
+	 HqbdOGL574ZkN4PhusbR6Bqw1BTjsRCtDNwJe3hKCpHERrWS8JfP4gzv2C2ecF60cKcWw
+	 uet7wOn1B3IN3GRtEohXivAvCz75K9L4DaMboxpVySXFCWzAl/RqN8N/RIe+I2Dj7XtTb
+	 /xpIUF/210QBbg1hTANBphLE3Ezfd52MsZ6nYUeIbXSVloV3amum4b+OOUTDZWDMZBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912242;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912245;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=XLL64j98bpYCi5IrlFE2YavXHfZlx4U89j3GIxG8tqY=;
-	b=0zmsiZBTSoB4bRWKWAo1nEdb6Ia2EeXokvYW4SxiKGGyexkdOxlHZzkcRwmS9Dg9V08B
-	 gcZ+7gJsiVcFoD7W8rKbFdDjG9DMPsWXbpVgO84cYa1Xkx4l4hn5SoFsrL97Q9evBHA4a
-	 nKPJ6sx45Y+IzEGadnYJtr4uRN0v3zln/jS3yFh9LJbrDr5jiM0W8FiYdhzTBLV1JJYdL
-	 8nojH1HOydYHoLEtnBj+wQv69mnnWqWuK6mXFfP373rHmEM77Yd9tKimMOf61hwH4GJ1W
-	 stDXNVyVC+Mlg96Lwa+Bo9muR1o+lf9co6uXbHpUtdLF2/NjGf9xxBcAarJHskUIIhQ==
+	bh=k39O1nowkWtVPrHvwQwLm70r5XJ9cgUX/hwvWYw9e9U=;
+	b=yL4tHSo/o1ufTcbV+A1+0tmhE1x02fvkCE48YmMw1icqiJZ+CPq0WZ0iOSrGwhQUdW1O
+	 b/S8fntuXt6Zaewp1+aF3U9ermTmIJLsPQ7rFQye3HSyxqNLn7K2Yt6R6UTdln8kheBmj
+	 PAvmQZSIDuif+PP2jaWTxkm5/9Xev7Zayt5qoDUCqITNfVuFWFDCjdjShwetl3Co+TMOh
+	 IyC3r0uqWxwkfBCTH+Em9SnFi9MKaAE9uw3TyfD7J5c4ZGDt/WFDnu9nEgwJNdvOuzeMW
+	 bN0Xx43H9y/KOi33mNn9/RXMo0fBLbYvEAYnBKnljhzJkfDSGsdIPRe+ryovs90X7hg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dPPJ6k7y;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="JkV/kH4t";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD12B606A32D;
-	Thu, 10 Dec 2026 14:17:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 759DF606A31A;
+	Thu, 10 Dec 2026 14:17:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dPPJ6k7y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0758B1F00936;
-	Thu, 10 Dec 2026 14:17:21 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JkV/kH4t
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CEBBB1F0092B;
+	Thu, 10 Dec 2026 14:17:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912242;
-	bh=XLL64j98bpYCi5IrlFE2YavXHfZlx4U89j3GIxG8tqY=;
+	s=korg; t=1796912245;
+	bh=k39O1nowkWtVPrHvwQwLm70r5XJ9cgUX/hwvWYw9e9U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dPPJ6k7ybFQlYxyjgzqe1v8P9qflYMmWiTcgil+qtDQZ+GoJbHLOmM0JmHZfs7Jd3
-	 UteRKu8sy7BD48ay5QInRcdZ2Ig+RHuVFzXLM9UWb1nPRkJ4k4nPpAPv0OgRkN711e
-	 tZMHs3aQhw9x9ZS0gerokKOWQE8YryX9o4jdG9BU=
+	b=JkV/kH4tkqsKG4zl8RBzI6OTkFUjGunjJjii3T6tyRas18Sb8afZ4vWh50sCubok3
+	 sKF7bHTYBCy99rNufndILZiTNqziP3EuEtrI4fVIqNKvcmRSM3vka71Wn9xqByXZoc
+	 6Ea3LhvTguAzZzmSEU2Ns2JDXliNMs4RXtGToEaY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Andrew Stellman <astellman@stellman-greene.com>,
-	Keith Busch <kbusch@kernel.org>,
+	syzbot+d7795c8487ca4e20ed88@syzkaller.appspotmail.com,
+	syzbot+d0d2f1a65f45b319d25d@syzkaller.appspotmail.com,
+	Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>,
+	Fernando Fernandez Mancera <fmancera@suse.de>,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 245/588] nvme-fc: initialize result on transport failure
-Date: Thu, 10 Dec 2026 14:35:17 +0100
-Message-ID: <20261210134038.380717552@linuxfoundation.org>
+Subject: [PATCH 6.18 246/588] netfilter: nft_synproxy: only handle pure SYN and ACK packets
+Date: Thu, 10 Dec 2026 14:35:18 +0100
+Message-ID: <20261210134038.406422628@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -68,42 +71,74 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Andrew Stellman <astellman@stellman-greene.com>
+From: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
 
-[ Upstream commit d6beb0073327394bce5777bcb6c7583f9e91714c ]
+[ Upstream commit b3d348de3e99733c0791740914ad387e25145243 ]
 
-nvme_fc_fcpio_done() declares result without an initializer. When a
-command is aborted, it jumps to done without setting result and passes
-it to nvme_try_complete_req(). For a passthrough command, the ioctl
-then copies that uninitialized value to user space along with the host
-aborted status.
+nft_synproxy treats any segment with SYN set as a client's initial SYN
+and any segment with ACK set as the client's final ACK. A SYN-ACK thus
+gets answered with a fresh SYN-ACK cookie.
 
-Initialize result to zero.
+If that reply is routed back to the same host, e.g. to a peer address
+covered by an address on lo, it re-enters the input hook, is answered
+again, and never stops. Every such SYN starts its own endless loop over
+the loopback backlog, so NET_RX softirq keeps the CPU busy and memory
+fills with skbs and rtable entries until workqueues stall and the
+machine OOMs.
 
-Found with Quality Playbook
-(https://github.com/andrewstellman/quality-playbook).
+Use the same flag checks as ip(6)t_SYNPROXY: SYN without ACK, FIN or
+RST is an initial SYN; ACK without SYN, FIN or RST is the client ACK.
+Anything else falls through to the next expression.
 
-Fixes: 27fa9bc54541 ("nvme: split nvme status from block req->errors")
-Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
-Signed-off-by: Keith Busch <kbusch@kernel.org>
+Fixes: ad49d86e07a4 ("netfilter: nf_tables: Add synproxy support")
+Reported-by: syzbot+d7795c8487ca4e20ed88@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=d7795c8487ca4e20ed88
+Reported-by: syzbot+d0d2f1a65f45b319d25d@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=d0d2f1a65f45b319d25d
+Signed-off-by: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
+Reviewed-by: Fernando Fernandez Mancera <fmancera@suse.de>
+Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/nvme/host/fc.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ net/netfilter/nft_synproxy.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/nvme/host/fc.c b/drivers/nvme/host/fc.c
-index 186d1beecf32b..a01f7582b1b58 100644
---- a/drivers/nvme/host/fc.c
-+++ b/drivers/nvme/host/fc.c
-@@ -1901,7 +1901,7 @@ nvme_fc_fcpio_done(struct nvmefc_fcp_req *req)
- 	struct nvme_completion *cqe = &op->rsp_iu.cqe;
- 	struct nvme_command *sqe = &op->cmd_iu.sqe;
- 	__le16 status = cpu_to_le16(NVME_SC_SUCCESS << 1);
--	union nvme_result result;
-+	union nvme_result result = {};
- 	bool terminate_assoc = true;
- 	int opstate;
+diff --git a/net/netfilter/nft_synproxy.c b/net/netfilter/nft_synproxy.c
+index a6253595a1676..5520a7986f09b 100644
+--- a/net/netfilter/nft_synproxy.c
++++ b/net/netfilter/nft_synproxy.c
+@@ -52,13 +52,13 @@ static void nft_synproxy_eval_v4(const struct nft_synproxy *priv,
+ 	struct synproxy_net *snet = synproxy_pernet(net);
+ 	struct sk_buff *skb = pkt->skb;
  
+-	if (tcp->syn) {
++	if (tcp->syn && !(tcp->ack || tcp->fin || tcp->rst)) {
+ 		/* Initial SYN from client */
+ 		nft_synproxy_tcp_options(opts, tcp, snet, &info);
+ 		synproxy_send_client_synack(net, skb, tcp, opts);
+ 		consume_skb(skb);
+ 		regs->verdict.code = NF_STOLEN;
+-	} else if (tcp->ack) {
++	} else if (tcp->ack && !(tcp->fin || tcp->rst || tcp->syn)) {
+ 		/* ACK from client */
+ 		if (synproxy_recv_client_ack(net, skb, tcp, opts,
+ 					     ntohl(tcp->seq))) {
+@@ -83,13 +83,13 @@ static void nft_synproxy_eval_v6(const struct nft_synproxy *priv,
+ 	struct synproxy_net *snet = synproxy_pernet(net);
+ 	struct sk_buff *skb = pkt->skb;
+ 
+-	if (tcp->syn) {
++	if (tcp->syn && !(tcp->ack || tcp->fin || tcp->rst)) {
+ 		/* Initial SYN from client */
+ 		nft_synproxy_tcp_options(opts, tcp, snet, &info);
+ 		synproxy_send_client_synack_ipv6(net, skb, tcp, opts);
+ 		consume_skb(skb);
+ 		regs->verdict.code = NF_STOLEN;
+-	} else if (tcp->ack) {
++	} else if (tcp->ack && !(tcp->fin || tcp->rst || tcp->syn)) {
+ 		/* ACK from client */
+ 		if (synproxy_recv_client_ack_ipv6(net, skb, tcp, opts,
+ 						  ntohl(tcp->seq))) {
 -- 
 2.53.0
 
