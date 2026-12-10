@@ -1,52 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916617;
-	b=2y0SDv6ackTEe9SHovS/SKYCwvU7xdz8YH8ViaLX/Y+SxoQebfFEcpKx7dWIjrnIz8RT
-	 S/gX+swVddnS4Mc/HXOPEbGW0ZmQQxuxvMs4s/m9c1FqczrpBwsDRSZKeYIC5+TIhmRTg
-	 Hnj3V8nugxhIyLGJYeJNl8+8om1F8I3TLygKf5k51QXPyxRGcV8cTZRUj5Rij86dkiwhj
-	 sc0ajOPCcBF6U9l5EWfUk6sjCRtuhD2T7vdQx2tv3vkzFWmLrZjcST+p2YHqEwtUK/mCQ
-	 aPpF4/tHsaOIvFlpTDY9Pg0QB+RNcGK857ia+b2RhkSjIALv938fixyufbGwLFT8O1w==
+	t=1796916620;
+	b=nNRCQ2yJ58y+UGwcHBOTpkWcZbSwuPL2MZvWqJuiVvDHu8m20QvKHHUhKMTx8wK7hWbE
+	 VWGOoOgZ09aJTKOrkPRrO2niiU32qO9ZbxBE7bVsZzy18c4WnX0rUHuaCpEhahDWhmQTb
+	 liySxIxRGqd32MyqPin0tVhgkrrCC4JxnvJ4r+BxMTfInHVn9D4ZwiBYL52UdPjBiM6WP
+	 4XuVQaj1WbfF+/kWImnva4xxXgCZEZQ6qd1xnUOGFmOPKy1xKldWMhI5B/2rMcCxbwnQF
+	 lW+LCY0ZMDGYpDftCeakj8zqQOnssdxB9y6IdLhdEXHbJYi8jiGxtci4wdCQV+26fUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916617;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916620;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=svtBYk7NB27K1yG24gOZ9WbjHf4XJtGsuAtMa8bIHHk=;
-	b=grXX1MUe0WjxEzy8SEne50xJBif+KCFwloI8ZEOIWl0Zdos55S5drGkf7b7qoqsZtFDS
-	 MfAd5FTIqam6mAWe4SUVOU0kf7hSvW+0EiSIzn7cWIIhxtYuVPrHEViH3qm6PPgkoFkkB
-	 7uvGL9TBOnbjSpAylKwGw31T/bhHCsqrLp2uOPLL3UQ2nWCvz4PxSylUxydgFA3E2L6sD
-	 kvspwSQlO1sI8AIN+iMu/XLDGiZj8og3JqtStPVNatcsE9aZa3HV+46U0K0xZNWfLxO2q
-	 2byp47YsByoWCwTdQO2uPZuSEp39XgbDpSPbgzuNS4Uu2rQOpXoxSivegWhC7BKLUig==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=ERugbSKyfmR6FQbykoME57Q0ALi5eA4NI9RNad/FJIY=;
+	b=DuKN3Va5FMik9miyMPb/O930c//BEFYIjbbygg7j2unfwmdiq92DcydNCvEfUAtY8PNQ
+	 1EZGJnIgiIf4EzQq1GIKkn9X9opOAPRXvtUyg9gAu09WRn3J/pYrHdeEBN9MuPLXu57Mz
+	 lB6bLUJHtUoW+HR36jrual+fswRAItSYlf0yV1hQTCMXR42rf5fz4E4BTVXlN4eEgEWoB
+	 D3Ylg4t2iatCDrtaF915AaMG5N+KzNlNBEMoG+vG9lx1pOyhtLD2NY/AMUtJ/CeD9yatX
+	 x6aqSj2E90pkzeU9AhfA4DItFP4n8fI57CBrson1AYtQDgqFtjqSOgREFBid9V4evTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0bVw5ZlE;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hBsmwhRd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F2E7606A31A;
-	Thu, 10 Dec 2026 15:30:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E28B606A32D;
+	Thu, 10 Dec 2026 15:30:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0bVw5ZlE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92F181F00A04;
-	Thu, 10 Dec 2026 15:30:16 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hBsmwhRd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C8321F00A06;
+	Thu, 10 Dec 2026 15:30:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916617;
-	bh=svtBYk7NB27K1yG24gOZ9WbjHf4XJtGsuAtMa8bIHHk=;
+	s=korg; t=1796916620;
+	bh=ERugbSKyfmR6FQbykoME57Q0ALi5eA4NI9RNad/FJIY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=0bVw5ZlE/jTyswdYeu83FxbxxWujP1/bMUeFqNcpP26BWsnvrrGuetJP+psDb0epc
-	 jJf2fMkB6UwlwUV9LVgu195l15tPOuT5d0RwFf49f0vg5q0r19AQhsS5IYn7LKluwj
-	 ZFlMZvzcG7ZlWKubhn9NB2HOr6O6fPdsE4SaJIAI=
+	b=hBsmwhRdycZE2fbTKzcXvwZypO4a1kc+WoUwaJCrd0gxAhoLK2F7tun2Sh6C1ygdw
+	 nFtJ4pJpqa+B8YxiPwETajEKJSi60eVvXASw4kqBEGowU4q1Trn+tCKF5R/4y9DpiW
+	 AXppb0P05mu1T3OxbOmD1yw8XSGrUlyj4NzPUS3k=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alex Deucher <alexander.deucher@amd.com>,
-	Jiaming Fan <fan.jiaming@hotmail.com>,
+	Masahiro Yamada <masahiroy@kernel.org>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Stephen Rothwell <sfr@canb.auug.org.au>,
+	=?UTF-8?q?Thomas=20Wei=C3=9Fschuh?= <linux@weissschuh.net>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Linus Torvalds <torvalds@linux-foundation.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 391/502] drm/amdgpu: unwind module init on failure
-Date: Thu, 10 Dec 2026 14:38:59 +0100
-Message-ID: <20261210134033.526371273@linuxfoundation.org>
+Subject: [PATCH 6.6 433/502] Make cc-option work correctly for the -Wno-xyzzy pattern
+Date: Thu, 10 Dec 2026 14:39:41 +0100
+Message-ID: <20261210134034.631162476@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -62,77 +66,71 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.6-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Jiaming Fan <fan.jiaming@hotmail.com>
+From: Linus Torvalds <torvalds@linux-foundation.org>
 
-[ Upstream commit be94997dd5558a0e53bee97306d659e9327dcab9 ]
+commit 550ccb178de2f379f5e1a1833dd6f4bdafef4b68 upstream.
 
-amdgpu_init() registers the ATPX handler with vga_switcheroo and
-allocates the ACPI XCC/NUMA info before it initializes KFD, but its
-error paths do not undo any of that:
+This is the follow-up to commit a79be02bba5c ("Fix mis-uses of
+'cc-option' for warning disablement") where I mentioned that the best
+fix would be to just make 'cc-option' a bit smarter, and work for all
+compiler options, including the '-Wno-xyzzy' pattern that it used to
+accept unknown options for.
 
-- when amdgpu_amdkfd_init() fails, only amdgpu_sync_fini() is called;
-- when pci_register_driver() fails, its result is returned as is, so
-  KFD, the ATPX handler, the ACPI info and the sync slab cache are all
-  left behind.
+It turns out that fixing cc-option is pretty straightforward: just
+rewrite any '-Wno-xyzzy' option pattern to use '-Wxyzzy' instead for
+testing.
 
-A failed module init frees the module, so vga_switcheroo keeps a
-pointer to a handler in freed memory and /dev/kfd keeps file operations
-that point into it. A later amdgpu load cannot register its own ATPX
-handler, and vga_switcheroo_enable() calls into the stale one.
+That makes the whole artificial distinction between 'cc-option' and
+'cc-disable-warning' go away, and we can happily forget about the odd
+build rule that you have to treat compiler options that disable warnings
+specially.
 
-The KFD path is easy to reach since KFD init failures are no longer
-ignored: kfd_init() returns -EINVAL for an out of range sched_policy or
-max_num_of_queues_per_device module parameter.
+The 'cc-disable-warning' helper remains as a backwards compatibility
+syntax for now, but is implemented in terms of the new and improved
+cc-option.
 
-Unwind in the reverse order of initialization, starting from the last
-step that succeeded, with the same calls and in the same order as
-amdgpu_exit().
-amdgpu_amdkfd_fini() is a no-op when KFD was not initialized, which
-covers the ignored -ENOENT case, and amdgpu_unregister_atpx_handler()
-only removes a handler that amdgpu registered itself.
-
-Fixes: 4259a25341ab ("amdkfd: Only ignore -ENOENT for KFD init failuires")
-Fixes: d38ceaf99ed0 ("drm/amdgpu: add core driver (v4)")
-Reviewed-by: Alex Deucher <alexander.deucher@amd.com>
-Signed-off-by: Jiaming Fan <fan.jiaming@hotmail.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit c2c34905fb40d3bddae0d2539830975781715e25)
-Cc: stable@vger.kernel.org
-[ sashal: Scoped the new cleanup to pci_register_driver() failures because KFD initialization errors remain nonfatal. ]
+Acked-by: Masahiro Yamada <masahiroy@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Arnd Bergmann <arnd@arndb.de>
+Cc: Stephen Rothwell <sfr@canb.auug.org.au>
+Cc: Thomas Weißschuh <linux@weissschuh.net>
+Cc: Nathan Chancellor <nathan@kernel.org>
+Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Nathan Chancellor <nathan@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ scripts/Makefile.compiler | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
-index 1f8171c148ee6..72170c279df3a 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
-@@ -2932,8 +2932,17 @@ static int __init amdgpu_init(void)
- 	amdgpu_amdkfd_init();
+diff --git a/scripts/Makefile.compiler b/scripts/Makefile.compiler
+index 2d40a7b3cf10d..e0685c025b751 100644
+--- a/scripts/Makefile.compiler
++++ b/scripts/Makefile.compiler
+@@ -43,7 +43,7 @@ as-instr = $(call try-run,\
+ # __cc-option
+ # Usage: MY_CFLAGS += $(call __cc-option,$(CC),$(MY_CFLAGS),-march=winchip-c6,-march=i586)
+ __cc-option = $(call try-run,\
+-	$(1) -Werror $(2) $(3) -c -x c /dev/null -o "$$TMP",$(3),$(4))
++	$(1) -Werror $(2) $(3:-Wno-%=-W%) -c -x c /dev/null -o "$$TMP",$(3),$(4))
  
- 	/* let modprobe override vga console setting */
--	return pci_register_driver(&amdgpu_kms_pci_driver);
-+	r = pci_register_driver(&amdgpu_kms_pci_driver);
-+	if (r)
-+		goto error_fini_kfd;
-+
-+	return 0;
+ # cc-option
+ # Usage: cflags-y += $(call cc-option,-march=winchip-c6,-march=i586)
+@@ -57,7 +57,7 @@ cc-option-yn = $(if $(call cc-option,$1),y,n)
  
-+error_fini_kfd:
-+	amdgpu_amdkfd_fini();
-+	amdgpu_acpi_release();
-+	amdgpu_unregister_atpx_handler();
-+	amdgpu_fence_slab_fini();
- error_fence:
- 	amdgpu_sync_fini();
+ # cc-disable-warning
+ # Usage: cflags-y += $(call cc-disable-warning,unused-but-set-variable)
+-cc-disable-warning = $(if $(call cc-option,-W$(strip $1)),-Wno-$(strip $1))
++cc-disable-warning = $(call cc-option,-Wno-$(strip $1))
  
+ # gcc-min-version
+ # Usage: cflags-$(call gcc-min-version, 70100) += -foo
 -- 
 2.53.0
 
