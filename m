@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914196;
-	b=VkuvUNehE8o1xv1Jn4SQclJNDsGQ6oghImak/TN6mvXF5Cet7daISzs4EIsp7IrMB2OD
-	 EdiONZl8o29vdFj+fyOt3jUi0Tr8XQugcNQhxg6Y/LWmFa/2Z0yFst/pzqnXUDNLJtGCZ
-	 trcXs3V7oUFfXiuMRwcAlzTRxP1VrzwI7Vwkp2nmGOC1WMJyxTOqzmvFyh7X9kl/RhJ0Z
-	 Yy+mdbudyhSirJsu0+WTSJ4Em62wuHaJIdkIkvbx2GF8KwzDScmH9SHN0avtwAXH8hq+v
-	 j+tdtlg3jnWjdvjEaXTpDlFx/sCPumgYZwk8i+okrXn261d6G0hqlFuSTo9Zj5WYxdA==
+	t=1796914198;
+	b=cZVZ6EzN33Vu0hV8UsN4R/byS6uYHZGaxKevOO++BiuEYnLYjm1d2KjekGazaQDIlAFw
+	 Ta/sqqdbPj5QiaVWXws8DyPKOs5lXCdTqkndaTFvuGKtzJ3xKlms2JH80LxYfpDKUy27G
+	 6ocMvwOWv+oBR5czYdcbS0MspBbHzvH2MIGg2yAyvjll/JVXbbmm1rNLatK9mnocLgKVe
+	 tA9XqNQmKM0SOyP99Iu/drcd8UXZ/exppvIj+ofDNIo3RHcORED7DGZxljM7sVIVH0M0V
+	 +aeQx20py1zQTcIE1LTG9S/zVgViusRtYDAeqVi/w/HqwokHBlghMCb49K4YdTe9LhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914196;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914198;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=WbaV0zlzQ5o35x01veiCCLHrHgOpL4j263EgbUy/KGE=;
-	b=KUbeUC0c+JUcCI//uuPzy6w92VtvRMjBGqLycr90luFAsnpGXC73ZNmM61KBMI96yrtv
-	 Bis5Cr76O2GHUt8qNbcP3TjM9SrPi0Yzgu1iLD35po49R6pP4QxWiZXnyhK99hLQHscpe
-	 3oxVIjINdTxqlsZRmYGEOLtNjsZdP/RNQ44JpozudBabdJy1M6QFqo1Oo+ZHmFTRAAmNl
-	 VjQaXwZbeHbC5QTkThdAIodM42ydHKByftfHKVltNUI591oOkPYuucnSwSsCHnL5Uhhma
-	 eM6WmiXlrERo6YRdxAGOIxBbsENrgS1SYgMFV9MAcZyp/A6kpaKeMRovfvVQAT/mfyA==
+	bh=I+HTItqmP+Z6MkaoFMYY1HAe1vNZpiDovksquCozFbE=;
+	b=zk41hTIe/xSU4hNfvIwOmZp8NDrtzUbSKWcbakhMIaauvFI+85WFgXNAJlM3UqdTsZRk
+	 NvCQBBZHSwbmTE4H6S0JCRSMiVu+gU3G8ThFb9S3FaT945gKNKsyGMy+g+gbfIGeGt+gx
+	 vXs028bMOxkwxkhZWpR3U5PIXWUqGY8yQTL1R3fmj4qii7FxWY/gUm9lQDKXbJSLQmjzd
+	 RdoKv8nI7LruvQE+aC8ik3Qjylf8zgQwR/cM0Urapl9a4kx/AwxBZCXgkhvR6Gws4coLz
+	 837ebtqKfQDCRybVS1LUdjjJuES9JA4en4UdurwtwGvxsnQQpuzEXxwP95eMDO5dJdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XEbw9+w7;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=01Ggpuet;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB601606A33E;
-	Thu, 10 Dec 2026 14:49:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADA90606A31D;
+	Thu, 10 Dec 2026 14:49:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XEbw9+w7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4CFCF1F0092B;
-	Thu, 10 Dec 2026 14:49:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=01Ggpuet
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0DDEC1F00936;
+	Thu, 10 Dec 2026 14:49:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914195;
-	bh=WbaV0zlzQ5o35x01veiCCLHrHgOpL4j263EgbUy/KGE=;
+	s=korg; t=1796914198;
+	bh=I+HTItqmP+Z6MkaoFMYY1HAe1vNZpiDovksquCozFbE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XEbw9+w70DUBbR0e5WdDwoedlExGBnCwpAE1CYMrjRz699/QBEoxalJxzeK0S4T8e
-	 C5JXxVJ3hmaqNkEN6BLpU2rilsvcxs103Q2cbipceI1pxhmJxST/nM7sGZhwimzERD
-	 qHPqxzhF78KdQz9i/LDCWxDipFRPM6gUnqKvF6e0=
+	b=01GgpuetQFxGMosGOdlSo5+F1fECcHgl2stvdG5k/HGtNVOQXPJ5ch+lToQV70u4Z
+	 TZw7MTUElicl7PhdMCYbUr2WHD7OQsM5C/10PucVajVUdQO/9rEGiOAgakisBvNrby
+	 HdLQtlwlm8Zi1YxisThpBH9tORahhhxXbyDNgiFM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Hungyu Lin <dennylin0707@gmail.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Dmitry Safonov <0x7f454c46@gmail.com>,
+	Kaixuan Li <kaixuan.li@ntu.edu.sg>,
+	Suyuan Wang <stevewong@hust.edu.cn>,
+	Martin Schiller <ms@dev.tdt.de>,
+	Paul Moore <paul@paul-moore.com>,
 	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH 6.12 143/592] net/tcp-ao: fix reset key lookup for IPv4 segments on IPv6 listeners
-Date: Thu, 10 Dec 2026 14:33:34 +0100
-Message-ID: <20261210134036.086650606@linuxfoundation.org>
+Subject: [PATCH 6.12 144/592] net/x25: inherit the listening sockets security label on accept
+Date: Thu, 10 Dec 2026 14:33:35 +0100
+Message-ID: <20261210134036.111897030@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -69,68 +70,45 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Hungyu Lin <dennylin0707@gmail.com>
+From: Suyuan Wang <stevewong@hust.edu.cn>
 
-commit ef3e21c61baa74e39a49b75318bd4541562ec43f upstream.
+commit c972b41fe1a548842a262f6ea2bc5efcf413c0a3 upstream.
 
-tcp_ao_prepare_reset() looks up the key for a reset that is sent on
-behalf of a listener by the address of the peer. It takes that address
-from the IPv6 header whenever the listener is an AF_INET6 socket, also
-when the segment is an IPv4 one that arrived on a dual-stack listener.
-The address is then read from the middle of the IPv4 header, the key of
-the peer is not found and the reset is not sent.
+x25_make_new() creates the socket that accept() returns by copying
+fields from the listening socket, but it never clones the listening
+socket's LSM security state -- there is no security_sk_clone(osk, sk).
+The accepted socket therefore keeps the security state that was newly
+allocated for it in x25_alloc_socket(), instead of inheriting the
+listening socket's security state.
 
-The v4-mapped check that follows does not help: it looks at
-sk->sk_v6_daddr, which is the unspecified address for a listener, and
-it runs after the address has been picked.
+Other accept paths (bluetooth, tipc, vsock, iucv) call
+security_sk_clone() for this. Do the same for X.25.
 
-Take the family and the address from the protocol of the segment
-instead of the family of the socket.
+Found with a static analysis tool and checked by hand.
 
-Fixes: 06b22ef29591 ("net/tcp: Wire TCP-AO to request sockets")
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Cc: stable@vger.kernel.org
-Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
-Reviewed-by: Eric Dumazet <edumazet@kernel.org>
-Acked-by: Dmitry Safonov <0x7f454c46@gmail.com>
-Link: https://patch.msgid.link/20261123034047.56745-1-dennylin0707@gmail.com
+Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+Acked-by: Martin Schiller <ms@dev.tdt.de>
+Reviewed-by: Paul Moore <paul@paul-moore.com>
+Link: https://patch.msgid.link/20261123-x25-v1-1-4432d3892f8b@gmail.com
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/ipv4/tcp_ao.c |   14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ net/x25/af_x25.c |    1 +
+ 1 file changed, 1 insertion(+)
 
---- a/net/ipv4/tcp_ao.c
-+++ b/net/ipv4/tcp_ao.c
-@@ -743,8 +743,8 @@ int tcp_ao_prepare_reset(const struct so
- 		return -ENOTCONN;
+--- a/net/x25/af_x25.c
++++ b/net/x25/af_x25.c
+@@ -605,6 +605,7 @@ static struct sock *x25_make_new(struct
+ 	sk->sk_state       = TCP_ESTABLISHED;
+ 	sk->sk_backlog_rcv = osk->sk_backlog_rcv;
+ 	sock_copy_flags(sk, osk);
++	security_sk_clone(osk, sk);
  
- 	if ((1 << sk->sk_state) & (TCPF_LISTEN | TCPF_NEW_SYN_RECV)) {
--		unsigned int family = READ_ONCE(sk->sk_family);
- 		union tcp_ao_addr *addr;
-+		unsigned int family;
- 		__be32 disn, sisn;
- 
- 		if (sk->sk_state == TCP_NEW_SYN_RECV) {
-@@ -757,14 +757,14 @@ int tcp_ao_prepare_reset(const struct so
- 			sisn = th->seq;
- 			disn = 0;
- 		}
--		if (IS_ENABLED(CONFIG_IPV6) && family == AF_INET6)
-+		if (IS_ENABLED(CONFIG_IPV6) &&
-+		    skb->protocol == htons(ETH_P_IPV6)) {
-+			family = AF_INET6;
- 			addr = (union tcp_md5_addr *)&ipv6_hdr(skb)->saddr;
--		else
--			addr = (union tcp_md5_addr *)&ip_hdr(skb)->saddr;
--#if IS_ENABLED(CONFIG_IPV6)
--		if (family == AF_INET6 && ipv6_addr_v4mapped(&sk->sk_v6_daddr))
-+		} else {
- 			family = AF_INET;
--#endif
-+			addr = (union tcp_md5_addr *)&ip_hdr(skb)->saddr;
-+		}
- 
- 		sk = sk_const_to_full_sk(sk);
- 		ao_info = rcu_dereference(tcp_sk(sk)->ao_info);
+ 	ox25 = x25_sk(osk);
+ 	x25->t21        = ox25->t21;
 
 
