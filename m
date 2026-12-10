@@ -1,55 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915052;
-	b=NNkUZ+Q6wEvX3+xz8vyTsVtSbNLd5U4sTLbOcB8KQm0bNu3A0e0jOaJf65lSfX+hvANZ
-	 d3EppzFdnqkcgSmSkoCLfjNfnr/pqtgvfsFZm+B5pSA5ae9k+US70ztcJmiFgUsiZEAmu
-	 ZgNBq0+mrMZeBxpZQuGRLNHGYBIsdEEpRcylAlvoVP/Bj0MCwJVQ4sSkWTaSZlYPu+mbA
-	 47HpJChb+WO5bGdf/spOrm+tOQ2y2Py7Uv1lkZMqFAiFJhVPcXEHZboIXSMmDormFHGdb
-	 A8SHz9fs1pXHy7Jq9HaSAYNRosjtiq6S/FBVzdW3wvzmh7faakWCBuSNCqSD+O1unkQ==
+	t=1796915055;
+	b=2cmz1Ee11xR27ORkp+17AKyJXPH186avCwdAr66Gp20+c1eWjDaz7j+g1XgxQhSfsTko
+	 Fy90e/FdlTCTy8Mf0xJGfnEChI6iWYWZ0vHbTygqSqDXv52XMDh+XDxyhG6R5f28jzKZu
+	 H+UiFEO1VS1lg42S7GBSzM4fqgb3vCJGduxdFLoaZp89RrwWE6TaZviW7A7PA34cPdhHz
+	 ddk09KWvs5LVgyl8cIc9qJn46UsdUMWRBbE/l5WquDFltMqAf87FF5Tam0sxkUuXQDJ3E
+	 kVXgYCST9KgyS6230gbHFV9RjOBCm514XyAIYFEEu7dTGSmoXw7P0BbjK4cMe5wVznQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915052;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915055;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=GpO/4G9GPxGxNPSaamox+E/2+rNZgyRZABdngZet7UM=;
-	b=Q+1BRVkGcpbDMX2EAEA4kdMXh2j8qXY7G7WVtg3dCjR7qAa57PyiDmVrdEbKK0E1fGpN
-	 PH4K/9BdSnANU4fCZdb163MKku8QtBw75PM8/knmZN8xjscQgzrYVWufRj95qu1fwlQ7T
-	 3q430dkkK7SEs4v6/t1G14e2XKzcxNX9PV6i0RqXSoeZJ/f6Ex7AlYYbB9rm0Xeiz9LL6
-	 vMJaVbzzyoAi/2ujCHekorax1eUmEpNGKzPAP7dCgguJq2i0H9tYwfwRmooSYvzXLCpLl
-	 6dg7EyEqibQTaLNPITjMGAk7KVT6xE6nzizHmvAEO+oEM5fK5vox3CmNVLXEazXOOYQ==
+	bh=kYZfvlY811NBHTUpRPPKjzb7oQMSyMp/1OpZAYcdfyI=;
+	b=maR6i95P7GgRaB9v/PO6HHyAv6aJMd56efgSOxizrtFuz0o5+/05bKhVqyhukWzjMPjd
+	 grDCWfS4zR3n2zv+50R48045BNuZpZZzUcmvjnz2J4qTTN4hroFdnFiu5gcNe/9qNQ6Y6
+	 QfOoBWoG4rOettJSk6+WlowZ0VLDnLFwDvPws/v46/CD0wa9OrjqhpkNcfEpbNSPbC/gw
+	 Wk5GgMMIXcIlbfN3ZtAvAb5jMZY7e9wpOUBVw3PQ6xjT8YUtzkSVVy0lwTkDrR5KF+l45
+	 iXdnugN0faFG94yWv8XKqcyUmAnS98HjrhX0qlFTGeKaB5SjRO47wdVnd4/HdZxUy8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jXZWkqdB;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="TK1qDm3/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03FAA606A31D;
-	Thu, 10 Dec 2026 15:04:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D7C5606A31A;
+	Thu, 10 Dec 2026 15:04:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jXZWkqdB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 611391F0092B;
-	Thu, 10 Dec 2026 15:04:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TK1qDm3/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B4F61F0092B;
+	Thu, 10 Dec 2026 15:04:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915051;
-	bh=GpO/4G9GPxGxNPSaamox+E/2+rNZgyRZABdngZet7UM=;
+	s=korg; t=1796915054;
+	bh=kYZfvlY811NBHTUpRPPKjzb7oQMSyMp/1OpZAYcdfyI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jXZWkqdBT4hjg//CpdbiNbISU9/N3WSpk2e8n5QD7DSsIAgJ/o44NjzrnFnoX0umY
-	 fHWDwoPmJWkaeY8SNvJSkwUiti0Vcc8v1UMyjrC8EvoCEmzgIeZZCA4N4Lvv3HNKKQ
-	 sBrg0s03jb49a4zFCWTuyOsykzd9JQ0lAncaIMjU=
+	b=TK1qDm3/EMrKaE+pUWzKpSqwASSrdHLDo/34GVJFQB1iBjbm9zRrVOrVUQEwz9Ru8
+	 xi0Zxa/j7sCCLLrFq91qQgddXWXw5Ja5ZCtbbdYTnww7dR+V2UiPEXJ+HNbxQwnYtN
+	 d3nBOIrrbFc0gTVGY06rL8pnlYyLqHYFsf1LL9PU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Vega <vega@nebusec.ai>,
-	Luxing Yin <root@tr0jan.top>,
-	Zihan Xi <zihanx@nebusec.ai>,
-	Julian Anastasov <ja@ssi.bg>,
-	Pablo Neira Ayuso <pablo@netfilter.org>,
+	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
+	Will Deacon <will@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 487/592] ipvs: avoid stack overflow from recursive connection expiration
-Date: Thu, 10 Dec 2026 14:39:18 +0100
-Message-ID: <20261210134044.616521287@linuxfoundation.org>
+Subject: [PATCH 6.12 488/592] arm64: cputype: Add Cortex-A720AE definitions
+Date: Thu, 10 Dec 2026 14:39:19 +0100
+Message-ID: <20261210134044.638153498@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -71,103 +68,47 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Zihan Xi <zihanx@nebusec.ai>
+From: Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>
 
-[ Upstream commit d4e4cd04de2c47ed05f837a26edd20c56be3f097 ]
+[ Upstream commit f38c2c3e572ce0ce5c01de0358ed70328e0cb5af ]
 
-When a controlled IPVS connection expires, its controller may be expired
-synchronously if it has no remaining controlled connections. A chain of
-controlled connections can then recurse through ip_vs_conn_expire() and
-exhaust the kernel stack during namespace cleanup.
+Add cputype definitions for Cortex-A720AE. These will be used for errata
+detection in subsequent patches.
 
-Continue expiration with the controller after the current connection has
-been fully cleaned up instead of calling ip_vs_conn_del() recursively. Keep
-the expiration walk under RCU, preserve the immediate-drop timeout for a
-controller with its own controller, and switch to deletion mode before the
-next iteration.
+These values can be found in the Cortex-A720AE TRM:
 
-This keeps controlled-connection cleanup synchronous while using one stack
-frame for the whole chain. The timer callback race during connection
-deletion is handled by the preceding connection-deletion fix.
+https://developer.arm.com/documentation/102828/0001/
 
-This patch depends on "ipvs: fix problems during connection deletion" to
-protect the iterative controller cleanup from the timer callback race.
+... in Table A-187
 
-Fixes: f9200a52eedf ("ipvs: avoid expiring many connections from timer")
-Cc: stable@vger.kernel.org
-Reported-by: Vega <vega@nebusec.ai>
-Co-developed-by: Luxing Yin <root@tr0jan.top>
-Signed-off-by: Luxing Yin <root@tr0jan.top>
-Signed-off-by: Zihan Xi <zihanx@nebusec.ai>
-Signed-off-by: Julian Anastasov <ja@ssi.bg>
-Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
-[ sashal: Inlined the upstream timer-reference check in ip_vs_conn_expire() using del_timer() in place of timer_delete(). ]
+Signed-off-by: Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>
+Signed-off-by: Will Deacon <will@kernel.org>
+[ sashal: Adjusted the insertion context to fit the Cortex-A720AE definitions between the existing Cortex-A725 and C1-Ultra definitions. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/netfilter/ipvs/ip_vs_conn.c | 19 +++++++++++++++----
- 1 file changed, 15 insertions(+), 4 deletions(-)
+ arch/arm64/include/asm/cputype.h | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/net/netfilter/ipvs/ip_vs_conn.c b/net/netfilter/ipvs/ip_vs_conn.c
-index fe0c04b8bdf1c..f4933b19a8663 100644
---- a/net/netfilter/ipvs/ip_vs_conn.c
-+++ b/net/netfilter/ipvs/ip_vs_conn.c
-@@ -838,6 +838,9 @@ static void ip_vs_conn_expire(struct timer_list *t)
- 	struct ip_vs_conn *cp = from_timer(cp, t, timer);
- 	struct netns_ipvs *ipvs = cp->ipvs;
- 
-+	rcu_read_lock();
-+
-+repeat:
- 	/*
- 	 *	do I control anybody?
- 	 */
-@@ -847,19 +850,20 @@ static void ip_vs_conn_expire(struct timer_list *t)
- 	/* Unlink conn if not referenced anymore */
- 	if (likely(ip_vs_conn_unlink(cp))) {
- 		struct ip_vs_conn *ct = cp->control;
-+		bool next = false;
- 
- 		/* does anybody control me? */
- 		if (ct) {
--			rcu_read_lock();
- 			ip_vs_control_del(cp);
- 			/* Drop CTL or non-assured TPL if not used anymore */
- 			if (!cp->timeout && !atomic_read(&ct->n_control) &&
- 			    (!(ct->flags & IP_VS_CONN_F_TEMPLATE) ||
- 			     !(ct->state & IP_VS_CTPL_S_ASSURED))) {
- 				IP_VS_DBG(4, "drop controlling connection\n");
--				ip_vs_conn_del(ct);
-+				next = timer_delete(&ct->timer);
-+				if (next && ct->control)
-+					ct->timeout = 0;
- 			}
--			rcu_read_unlock();
- 		}
- 
- 		if ((cp->flags & IP_VS_CONN_F_NFCT) &&
-@@ -883,7 +887,11 @@ static void ip_vs_conn_expire(struct timer_list *t)
- 		else
- 			call_rcu(&cp->rcu_head, ip_vs_conn_rcu_free);
- 		atomic_dec(&ipvs->conn_count);
--		return;
-+		if (next) {
-+			cp = ct;
-+			goto repeat;
-+		}
-+		goto out;
- 	}
- 
-   expire_later:
-@@ -898,6 +906,9 @@ static void ip_vs_conn_expire(struct timer_list *t)
- 		ip_vs_sync_conn(ipvs, cp, sysctl_sync_threshold(ipvs));
- 
- 	__ip_vs_conn_put_timer(cp);
-+
-+out:
-+	rcu_read_unlock();
- }
- 
- /* Modify timer, so that it expires as soon as possible.
+diff --git a/arch/arm64/include/asm/cputype.h b/arch/arm64/include/asm/cputype.h
+index 62bcd8ff1e637..befb9c62621ae 100644
+--- a/arch/arm64/include/asm/cputype.h
++++ b/arch/arm64/include/asm/cputype.h
+@@ -97,6 +97,7 @@
+ #define ARM_CPU_PART_NEOVERSE_V3	0xD84
+ #define ARM_CPU_PART_CORTEX_X925	0xD85
+ #define ARM_CPU_PART_CORTEX_A725	0xD87
++#define ARM_CPU_PART_CORTEX_A720AE	0xD89
+ #define ARM_CPU_PART_C1_ULTRA		0xD8C
+ #define ARM_CPU_PART_NEOVERSE_N3	0xD8E
+ #define ARM_CPU_PART_C1_PREMIUM		0xD90
+@@ -188,6 +189,7 @@
+ #define MIDR_NEOVERSE_V3 MIDR_CPU_MODEL(ARM_CPU_IMP_ARM, ARM_CPU_PART_NEOVERSE_V3)
+ #define MIDR_CORTEX_X925 MIDR_CPU_MODEL(ARM_CPU_IMP_ARM, ARM_CPU_PART_CORTEX_X925)
+ #define MIDR_CORTEX_A725 MIDR_CPU_MODEL(ARM_CPU_IMP_ARM, ARM_CPU_PART_CORTEX_A725)
++#define MIDR_CORTEX_A720AE MIDR_CPU_MODEL(ARM_CPU_IMP_ARM, ARM_CPU_PART_CORTEX_A720AE)
+ #define MIDR_C1_ULTRA MIDR_CPU_MODEL(ARM_CPU_IMP_ARM, ARM_CPU_PART_C1_ULTRA)
+ #define MIDR_NEOVERSE_N3 MIDR_CPU_MODEL(ARM_CPU_IMP_ARM, ARM_CPU_PART_NEOVERSE_N3)
+ #define MIDR_C1_PREMIUM MIDR_CPU_MODEL(ARM_CPU_IMP_ARM, ARM_CPU_PART_C1_PREMIUM)
 -- 
 2.53.0
 
