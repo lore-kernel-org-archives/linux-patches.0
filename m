@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913417;
-	b=ci06haYgrt4+1qAEXY4wo/Cvo05v0ju5Q+fFCf8995RRUkXfZUnHSs57nu+7UrLyv4Ml
-	 EEgJTnnqCm+qNR6+A4EuqM/FuuwmQOgRpRvOLxkXGjH46TaTJ6hJFoaLlK7XTt/juHcXQ
-	 01bylyH6ljHPOp9F4z0SefspBkPNBYeZzShRM3/95GXqmi6tMrMmj1kxMPFJo3unVo+Jm
-	 5KZ5h1woMVEqVLmAwWGfYgzUe6OAj/8IJ7U1/NiBUjR38jqqyXvY7KL9dSLvKfwGJS4h2
-	 7r5mNBem0c8bVCW16CuEm4kLyy4ejXDo1jQTMoU3mzt986mTxYSPu+Q3G3jGYwlevsw==
+	t=1796913420;
+	b=oydG0J+aot69CGbBmiZ9G7Rlyo504L8QirmFcZOTHGy+Pzxqrix8mFln/mTVPyfVs3sY
+	 AMeOd8xUMMnwimnEfv6TMlXTNEEq/Ubgwcxza7ytJsGSdW64/wT3uaYwy/FJyE6DJyXVY
+	 GRRPlp5FI2LBZcyiZc/gnE7ig/Ox7GtJc8kOnnd++/gLty29Qn9Mx3TgcK/y0Gih2Ro7O
+	 wiX4PFUWMB1OudCLgEWYJqb/hEsYqgCmHqxBPn7arMOZriNtWMV1OtBT8Ozds5CWWputZ
+	 zrbDvLz/6WOvZAkK8QeiYtxsgtXCAThBTuyGu6vXYOqzDgvShhqzYZoThlW3LUmMsrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913417;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913420;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=bfyTgbF6x+bh1siZC7TawyXzCIuqw2viGYw0rbl+5Us=;
-	b=nYSO5ZxhuuEqMY5b99dVv4EDlfHgQ+IWNEmgvlRgQHNs79LRka2ItinSvqJAT8BGw6bb
-	 FcPi8o/A6hLLlgl7wUGxoachpZgH6JeJCWasQcruNzGlIu6WgbeREhxQ1WVlle7mQHZVw
-	 cvWD9oUJ4nhb2+S6ONBI+QrATTiEYiH3ASC8Gk1EldM3dBQZBZ2aZfPBLsIuw8pYF4usD
-	 Lkz9f2wmi+wcBBoyFmAOTfDKZr6H1PE/vM/ax0Sr0r5oHUaRB6Bra8gr3OYepJAovi7WK
-	 nERslq50112J3Pj7xbMY5cmXzZ12ApdiUGmu1wkBjTAl6ujPFciF4XgtaFv2pemRN0w==
+	bh=y0uQJWRuIwzekFyWClRCGx4pwOg6kSrvbfmaYTnkJ+E=;
+	b=JUF6RE3hakftGGS5dzy/IqDH2gAtotKo5xqL31YPO6Jbs+qao0BxYws7IcyTo/QY7P+S
+	 s+/Y81PjFAspv2oji1pGSiM0we5FRHwdZLGkzNcIlujsUOBj8UDzEpKiDX39yYJI4hoBf
+	 M1pqV6yGuh3p3NMNyPhBt4SA8BhA8L+90e2w7wOk4cKD+1ptLZW5GuFquePHAalXwHpVZ
+	 37OVrwUgr7b7Z/4+bzFawtf0m4/GyPRstn2Y5i6Uoud4acDZjVSJWZEwJVeDLklNu1GOZ
+	 6rIa1yzNUzh3+CEnzkk4vMEcAW/Iq6PHyBrOOR278l2avhn96Ss2unfr00mGhb/YqWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DJvgX4n1;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aoqFDVRc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 196C0606A31A;
-	Thu, 10 Dec 2026 14:36:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7533606A31A;
+	Thu, 10 Dec 2026 14:36:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DJvgX4n1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D9BF1F0092B;
-	Thu, 10 Dec 2026 14:36:56 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aoqFDVRc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4384B1F0092B;
+	Thu, 10 Dec 2026 14:36:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913417;
-	bh=bfyTgbF6x+bh1siZC7TawyXzCIuqw2viGYw0rbl+5Us=;
+	s=korg; t=1796913419;
+	bh=y0uQJWRuIwzekFyWClRCGx4pwOg6kSrvbfmaYTnkJ+E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DJvgX4n17cz2Y04Aobhe3cA3YMlmDMGR1yRbFa0rNXQ6vhp+g3z3MaujDIA8lbFJi
-	 WHwomsOKOyWf52Axj6GUOBXh1pI5KNeIPGx2P99ZrOx5ykLHpTUobpu/E1hhz+I7H4
-	 87Ueh5x3wY+ceh63rejJ38kf+6a2WOtY1P8wGQhA=
+	b=aoqFDVRc+Q2gxFZbDdIHlR8rcZMjcAwpJ4BeMOfYT5IwFPzRCx4kkWzyl1d7HQZLS
+	 IwC2vj4u1Sc95Cu7C+B81B2SwAR33Rg/hKrdgnvlgXnbRvFPE4rYSU3ib0jiOc6YUq
+	 yX21ETwtm3KCeLm1FbCt1miO3O7GXigruwFFVxiw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
+	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 490/588] tcp: fix shift-out-of-bounds in SYN-ACK retransmit timers
-Date: Thu, 10 Dec 2026 14:39:22 +0100
-Message-ID: <20261210134044.381391112@linuxfoundation.org>
+Subject: [PATCH 6.18 491/588] tools/bootconfig: Consolidate xbc_init() to error message wrapper
+Date: Thu, 10 Dec 2026 14:39:23 +0100
+Message-ID: <20261210134044.405252963@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -69,163 +67,170 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
 
-[ Upstream commit 9f2264b0730ab53993fa67460597824edae708bf ]
+[ Upstream commit 78715511921cc8f331a2de79655f9850a71ae48c ]
 
-req->num_timeout counts the SYN-ACK timeouts of a request and is used as
-a shift amount:
+Use init_xbc_with_error() for all bootconfig initialization in the
+bootconfig tool instead of showing errors in different way.
 
-	/* tcp_reqsk_timeout() */
-	u64 timeout = (u64)req->timeout << req->num_timeout;
-	/* tcp_fastopen_synack_timer() */
-	req->timeout << req->num_timeout
+This simplifies the code logic and make it easy to maintain.
 
-Once it climbs past the width of the shifted type the shift is UB. Seen
-with tcp_synack_retries=255 and a peer that never completes the
-handshake:
+Link: https://lore.kernel.org/all/178913599508.248794.10388592925402087434.stgit@devnote2/
 
-  UBSAN: shift-out-of-bounds in ./include/net/tcp.h:917:34
-  shift exponent 64 is too large for 64-bit type 'long long unsigned int'
-  Call Trace:
-   <TASK>
-   dump_stack_lvl+0xc1/0xf0
-   dump_stack+0x10/0x20
-   __ubsan_handle_shift_out_of_bounds+0x1d1/0x390
-   reqsk_timer_handler.cold+0x1c/0x5d
-   call_timer_fn+0x17d/0x510
-   __run_timers+0x662/0xab0
-   run_timer_softirq+0xdf/0x260
-   handle_softirqs+0x204/0x9b0
-   __irq_exit_rcu+0x13c/0x220
-   irq_exit_rcu+0xe/0x20
-   sysvec_apic_timer_interrupt+0x40/0xd0
-   asm_sysvec_apic_timer_interrupt+0x1b/0x20
-
-The sysctl is not needed: TCP_SYNCNT=127 on the listener gets there
-too, and the TFO shift is 32-bit, so it is UB from num_timeout 32.
-
-The value can also wrap to 0 before the shift count is out of range,
-which arms a zero-length timer. E.g. with HZ=1000 and req->timeout ==
-1000, (u64)1000 << 61 and (u32)1000 << 29 are both 0.
-
-num_timeout is a 7-bit field. Once a retransmit limit is above 127 the
-"num_timeout >= limit" check can never be true, the request is never
-expired by that limit, and after the field wraps to 0
-reqsk_timer_handler() decrements queue->young again on the next expiry.
-
- - split tcp_reqsk_timeout() into tcp_reqsk_timeout_sk() and cap the
-   shift at 32 there, same as inet_csk_rto_backoff() in the next patch.
-   req->timeout << 32 is already above tcp_rto_max(), so the clamped
-   result does not change.
- - cap max_retries / max_syn_ack_retries at MAX_TCP_SYNCNT (127), the
-   largest value the field can hold. The sysctl range is left alone:
-   narrowing it would make setups that write 128..255 fail with
-   -EINVAL, and the caps are needed anyway for TCP_DEFER_ACCEPT and the
-   TFO "+ 1". 128..255 now act as 127.
- - cap the TCP_DEFER_ACCEPT conversion in secs_to_retrans() at 127 too;
-   larger values kept an acked request from ever expiring. getsockopt()
-   now reports at most 14527 instead of 29887 seconds.
- - route the TFO path through the same helper.
- - document that tcp_synack_retries values above 127 act as 127.
-
-Found by checking sysctl ranges against their users. Reproduced in a VM
-with UBSAN: tcp_synack_retries=255 and tcp_rto_max_ms=1000 on the
-server, and an iptables rule dropping the final ACK of the handshake.
-The splat shows up after about 64 seconds, and is gone with this patch.
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Fixes: e6c022a4fa2d ("tcp: better retrans tracking for defer-accept")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-Reviewed-by: Eric Dumazet <edumazet@kernel.org>
-Link: https://patch.msgid.link/20261120040447.195446-1-jiayuan.chen@linux.dev
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Stable-dep-of: a89ca0d6e5c0 ("bootconfig: Exclude alignment padding from bootconfig max size")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- Documentation/networking/ip-sysctl.rst |    2 +-
- include/net/tcp.h                      |   14 ++++++++++----
- net/ipv4/inet_connection_sock.c        |    1 +
- net/ipv4/tcp.c                         |    2 +-
- net/ipv4/tcp_timer.c                   |    3 ++-
- 5 files changed, 15 insertions(+), 7 deletions(-)
+ tools/bootconfig/main.c |  100 ++++++++++++++++++++----------------------------
+ 1 file changed, 43 insertions(+), 57 deletions(-)
 
---- a/Documentation/networking/ip-sysctl.rst
-+++ b/Documentation/networking/ip-sysctl.rst
-@@ -916,7 +916,7 @@ tcp_stdurg - BOOLEAN
+--- a/tools/bootconfig/main.c
++++ b/tools/bootconfig/main.c
+@@ -21,6 +21,39 @@
+ #define BOOTCONFIG_FOOTER_SIZE	\
+ 	(sizeof(uint32_t) * 2 + BOOTCONFIG_MAGIC_LEN)
  
- tcp_synack_retries - INTEGER
- 	Number of times SYNACKs for a passive TCP connection attempt will
--	be retransmitted. Should not be higher than 255. Default value
-+	be retransmitted. Values above 127 are treated as 127. Default value
- 	is 5, which corresponds to 31seconds till the last retransmission
- 	with the current initial RTO of 1second. With this the final timeout
- 	for a passive TCP connection will happen after 63seconds.
---- a/include/net/tcp.h
-+++ b/include/net/tcp.h
-@@ -838,12 +838,18 @@ static inline u32 __tcp_set_rto(const st
- 	return usecs_to_jiffies((tp->srtt_us >> 3) + tp->rttvar_us);
- }
- 
--static inline unsigned long tcp_reqsk_timeout(struct request_sock *req)
-+static inline unsigned long tcp_reqsk_timeout_sk(const struct sock *sk,
-+						 const struct request_sock *req)
- {
--	u64 timeout = (u64)req->timeout << req->num_timeout;
-+	/* timeout << 32 is already above tcp_rto_max(). */
-+	u64 timeout = (u64)req->timeout << min_t(u8, req->num_timeout, 32);
-+
-+	return (unsigned long)min_t(u64, timeout, tcp_rto_max(sk));
-+}
- 
--	return (unsigned long)min_t(u64, timeout,
--				    tcp_rto_max(req->rsk_listener));
-+static inline unsigned long tcp_reqsk_timeout(struct request_sock *req)
++static void show_xbc_error(const char *data, const char *msg, int pos)
 +{
-+	return tcp_reqsk_timeout_sk(req->rsk_listener, req);
++	int lin = 1, col, i;
++
++	if (pos < 0) {
++		pr_err("Error: %s.\n", msg);
++		return;
++	}
++
++	/* Note that pos starts from 0 but lin and col should start from 1. */
++	col = pos + 1;
++	for (i = 0; i < pos; i++) {
++		if (data[i] == '\n') {
++			lin++;
++			col = pos - i;
++		}
++	}
++	pr_err("Parse Error: %s at %d:%d\n", msg, lin, col);
++
++}
++
++static int init_xbc_with_error(char *buf, int len)
++{
++	const char *msg;
++	int ret, pos;
++
++	ret = xbc_init(buf, len, &msg, &pos);
++	if (ret < 0)
++		show_xbc_error(buf, msg, pos);
++
++	return ret;
++}
++
+ static int xbc_show_value(struct xbc_node *node, bool semicolon)
+ {
+ 	const char *val, *eol;
+@@ -216,7 +249,6 @@ static int load_xbc_from_initrd(int fd,
+ 	int ret;
+ 	uint32_t size = 0, csum = 0, rcsum;
+ 	char magic[BOOTCONFIG_MAGIC_LEN];
+-	const char *msg;
+ 
+ 	ret = fstat(fd, &stat);
+ 	if (ret < 0)
+@@ -268,52 +300,9 @@ static int load_xbc_from_initrd(int fd,
+ 		return -EINVAL;
+ 	}
+ 
+-	ret = xbc_init(*buf, size, &msg, NULL);
+-	/* Wrong data */
+-	if (ret < 0) {
+-		pr_err("parse error: %s.\n", msg);
+-		return ret;
+-	}
++	ret = init_xbc_with_error(*buf, size);
+ 
+-	return size;
+-}
+-
+-static void show_xbc_error(const char *data, const char *msg, int pos)
+-{
+-	int lin = 1, col, i;
+-
+-	if (pos < 0) {
+-		pr_err("Error: %s.\n", msg);
+-		return;
+-	}
+-
+-	/* Note that pos starts from 0 but lin and col should start from 1. */
+-	col = pos + 1;
+-	for (i = 0; i < pos; i++) {
+-		if (data[i] == '\n') {
+-			lin++;
+-			col = pos - i;
+-		}
+-	}
+-	pr_err("Parse Error: %s at %d:%d\n", msg, lin, col);
+-
+-}
+-
+-static int init_xbc_with_error(char *buf, int len)
+-{
+-	char *copy = strdup(buf);
+-	const char *msg;
+-	int ret, pos;
+-
+-	if (!copy)
+-		return -ENOMEM;
+-
+-	ret = xbc_init(buf, len, &msg, &pos);
+-	if (ret < 0)
+-		show_xbc_error(copy, msg, pos);
+-	free(copy);
+-
+-	return ret;
++	return ret < 0 ? ret : size;
  }
  
- u32 tcp_delack_max(const struct sock *sk);
---- a/net/ipv4/inet_connection_sock.c
-+++ b/net/ipv4/inet_connection_sock.c
-@@ -1115,6 +1115,7 @@ static void reqsk_timer_handler(struct t
- 	net = sock_net(sk_listener);
- 	max_syn_ack_retries = READ_ONCE(icsk->icsk_syn_retries) ? :
- 		READ_ONCE(net->ipv4.sysctl_tcp_synack_retries);
-+	max_syn_ack_retries = min_t(int, max_syn_ack_retries, MAX_TCP_SYNCNT);
- 	/* Normally all the openreqs are young and become mature
- 	 * (i.e. converted to established socket) for first timeout.
- 	 * If synack was not acknowledged for 1 second, it means
---- a/net/ipv4/tcp.c
-+++ b/net/ipv4/tcp.c
-@@ -372,7 +372,7 @@ static u8 secs_to_retrans(int seconds, i
- 		int period = timeout;
+ static int show_xbc(const char *path, bool list)
+@@ -405,9 +394,8 @@ static int apply_xbc(const char *path, c
+ 	char *buf, *data;
+ 	size_t total_size;
+ 	struct stat stat;
+-	const char *msg;
+ 	uint32_t size, csum;
+-	int pos, pad;
++	int pad;
+ 	int ret, fd;
  
- 		res = 1;
--		while (seconds > period && res < 255) {
-+		while (seconds > period && res < MAX_TCP_SYNCNT) {
- 			res++;
- 			timeout <<= 1;
- 			if (timeout > rto_max)
---- a/net/ipv4/tcp_timer.c
-+++ b/net/ipv4/tcp_timer.c
-@@ -469,6 +469,7 @@ static void tcp_fastopen_synack_timer(st
- 	 */
- 	max_retries = READ_ONCE(icsk->icsk_syn_retries) ? :
- 		READ_ONCE(sock_net(sk)->ipv4.sysctl_tcp_synack_retries) + 1;
-+	max_retries = min_t(int, max_retries, MAX_TCP_SYNCNT);
+ 	ret = load_xbc_file(xbc_path, &buf);
+@@ -418,6 +406,13 @@ static int apply_xbc(const char *path, c
+ 	size = strlen(buf) + 1;
+ 	csum = xbc_calc_checksum(buf, size);
  
- 	if (req->num_timeout >= max_retries) {
- 		tcp_write_err(sk);
-@@ -490,7 +491,7 @@ static void tcp_fastopen_synack_timer(st
- 	if (!tp->retrans_stamp)
- 		tp->retrans_stamp = tcp_time_stamp_ts(tp);
- 	tcp_reset_xmit_timer(sk, ICSK_TIME_RETRANS,
--			  req->timeout << req->num_timeout, false);
-+			     tcp_reqsk_timeout_sk(sk, req), false);
- }
++	/* Verify the data format */
++	ret = init_xbc_with_error(buf, size);
++	if (ret < 0) {
++		free(buf);
++		return ret;
++	}
++
+ 	/* Backup the bootconfig data */
+ 	data = calloc(size + BOOTCONFIG_ALIGN + BOOTCONFIG_FOOTER_SIZE, 1);
+ 	if (!data) {
+@@ -426,15 +421,6 @@ static int apply_xbc(const char *path, c
+ 	}
+ 	memcpy(data, buf, size);
  
- static bool tcp_rtx_probe0_timed_out(const struct sock *sk,
+-	/* Check the data format */
+-	ret = xbc_init(buf, size, &msg, &pos);
+-	if (ret < 0) {
+-		show_xbc_error(data, msg, pos);
+-		free(data);
+-		free(buf);
+-
+-		return ret;
+-	}
+ 	printf("Apply %s to %s\n", xbc_path, path);
+ 	xbc_get_info(&ret, NULL);
+ 	printf("\tNumber of nodes: %d\n", ret);
 
 
