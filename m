@@ -1,59 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913485;
-	b=gyNNwtPjVagiRbKQQpLsIp+h0ev4vRck3yaAlmGP1HhxaMEUFOzlycMWbo3NpBKHyRhR
-	 DvWcD76pgCcwOZV54/YvhPHiamYG3F+NiGw6x3vDCSvytRrzY7Xt+l8gTVabzTF0XI6QI
-	 RuLPRXxe87htU6XyxIwXQZxMpkpdTrXZfu0FwBJYkFuRrDkJDecZFSWq+rspO2MDI20Ng
-	 4zvo3MvqgP5xSbadirk+S0fwrwNKmW9Vh/YJTTyzF+NSluSD9VhpOzxHubMel/U9wrq8g
-	 Ofwo5L969YFzNXI0kFLw3yKhguM4NuR3awW9Phry8NMLmPduOGjPgM+dNhOob2Av7MA==
+	t=1796913488;
+	b=YzwSMgUSA/iBvoFNzX8EDf6N4Y4G6O5bmPKVR7ojLOo8ZaQTXvYSnrMX9I+wSeosEzjc
+	 kLlBWtWgIR89/ZHGsA1F09QJBHG0bZ43n2XUdRACaveCu+dgkqSvHKAO2wlqPpJCdqEkj
+	 LfN+bxOFFzrEuxK5y9IweDQGjHTbEJc8K4skCemwO8Al2+04BxsvNS/PotbmHZMkbRK3R
+	 6MBeksBXILNpRt9kPPp7LD7fDs3TV13WVlzc3eGFJT8dqRWWI9h0pFAbyz37GyS2+D/3a
+	 ++bdffVcyL00K/cGSeVrBEEUiQ+7xxq9qHkXw6qrrcXaA7oNh1wklTW/G2cVjoC5zTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913485;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913488;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=c793/skb9yDvw7SMNgtCyw6saC+nSMqJQcHY52Uuy0M=;
-	b=WYBVzuSXhUrj7hb8n5E54dhtUCSvquX8FqWHg2EtkAjb1A7CwgtcGsh/GIgm84PC1sUW
-	 v8cVIhftlOp6UIobt9Qg2mQxTY/8JrGs51/AzW8OlqluE+3nELMr0wIxVfyeJD6M8PM8F
-	 Fzj6O7wQks4bM52Ujc8tKjc/gPe2VDZA0wtCv7uO0Fgb8BV6OzKZaJW78FrTqtnslphUe
-	 ltFAv5hoxJVX6izs0HIUusl0LxMmaoobauI0Gt9K43E8HBD1l1js+87a64towU8T3oEZT
-	 zRctILnIS47NuC2uASGjFa/BhP4o2weQkOCkqLPwH+HwtGwKFtKeaQT+nFVKggGKOXQ==
+	bh=qI26u+SfJm2K9gWy4eKwILxkwR0Twn581CC2TF+oSEQ=;
+	b=b1WA15Fxr5lDJxVxnuI51dhZuirnuPzqz3N2HaBt+uw3LX5/booNe3JjBzVUoGK+Mrne
+	 wJ3lFAyTDBiPCSc0FHOnhmECwmA0t9n/XA1WxMEYrAvuSaDKisprVMFs4gE929bML10dq
+	 jgZhyQ1DdH2CYRgHr3J7oumJo4QsERMhyfdsZpiYhPNrxaYMwcov2HzIjE5qVMmvozET3
+	 TwnFy9JPCdqCV26OejwmF1lSWAqzhQH3UDUcoI6EmzUT6qVYPoGne/DL56FbvnwLkdU/T
+	 izwCo2aJwGhamauTSJ+EV3MFsFBeLpBdcVOWzpqpoqwjEOVxdlsEjAOZ9i8JmVJZaMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VxpXZz3I;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=f+o7HJfy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9016606A31A;
-	Thu, 10 Dec 2026 14:38:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CC4B606A325;
+	Thu, 10 Dec 2026 14:38:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VxpXZz3I
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1EAF71F00A06;
-	Thu, 10 Dec 2026 14:38:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=f+o7HJfy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD6C31F00936;
+	Thu, 10 Dec 2026 14:38:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913485;
-	bh=c793/skb9yDvw7SMNgtCyw6saC+nSMqJQcHY52Uuy0M=;
+	s=korg; t=1796913488;
+	bh=qI26u+SfJm2K9gWy4eKwILxkwR0Twn581CC2TF+oSEQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VxpXZz3IOEVHsyn7eJi/wDeA/PuDxsX5c73UUsJHRyf1JWGyU1UCvWfpUhL39fm97
-	 xz80MlWw3StMZra/hd7nBvCqbhwdxKmI0lrEUZHKwyjs98TQ0LED0mwfP3P89pzoiO
-	 IL54s8TTKgaCdkoheNt8xp/CW+RnMA8VBTKaTT8M=
+	b=f+o7HJfy5M0pR4ZlqwWBzXRIIDAUmATM402etLHG/LV3LVyysw9cFLK0MBxlbEPIQ
+	 O/Nmr+MOFU5iUO9IPjDffnLl/qhheoO+uYMTOp5tJk9d1PySymiZSPMsoT+psBnEmA
+	 6WJplcROw6ByMynXzYULU/6AFj4JiPEuJOeDnNcA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Mason <mason@kernel.org>,
-	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>,
-	"Gregory Price (Meta)" <gourry@gourry.net>,
-	Barry Song <baohua@kernel.org>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Zi Yan <ziy@nvidia.com>,
-	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
-	Chris Down <chris@chrisdown.name>,
-	"David Hildenbrand (Arm)" <david@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 513/588] mm/huge_memory: use NOFS when allocating while splitting folios
-Date: Thu, 10 Dec 2026 14:39:45 +0100
-Message-ID: <20261210134044.974665962@linuxfoundation.org>
+	Guannan Wang <wgnbuaa@gmail.com>,
+	Mykyta Yatsenko <yatsenko@meta.com>,
+	Alexei Starovoitov <ast@kernel.org>
+Subject: [PATCH 6.18 478/588] bpf: Use array_map_meta_equal for percpu array inner map replacement
+Date: Thu, 10 Dec 2026 14:39:10 +0100
+Message-ID: <20261210134044.080536521@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -75,106 +68,105 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: "David Hildenbrand (Arm)" <david@kernel.org>
+From: Guannan Wang <wgnbuaa@gmail.com>
 
-[ Upstream commit b4f63023d7cc2cd824f982a6f76ceb462b51fed7 ]
+commit 593980175389a05793f6060aa20e626330960395 upstream.
 
-Splitting a file folio might allocate memory for the xarray and call
-filemap_release_folio(). If either ends up in direct reclaim or
-compaction with __GFP_FS, we can deadlock on the folio lock.
+percpu_array_map_ops.map_meta_equal points to the generic
+bpf_map_meta_equal(), which does not compare max_entries.  When a
+percpu array serves as an inner map, replacing it with one that has
+fewer max_entries bypasses the check.  Since percpu_array_map_gen_lookup()
+inlines the original template's index_mask as a JIT immediate, a lookup
+on the replacement map can access pptrs[] out of bounds.
 
-For example, when reclaim evicts the inode through the dcache shrinker
-it can wait in truncate_inode_pages_final() for the folio that we hold
-locked:
+Point percpu_array_map_ops.map_meta_equal to array_map_meta_equal(),
+which already enforces the max_entries equality check.
 
-    try_split_folio()
-      folio_lock(A)
-      split_folio_to_list(A)
-        xas_split_alloc()
-          try_to_free_pages()
-            super_cache_scan()
-              prune_dcache_sb()
-                iput_final()
-                  evict()
-                    truncate_inode_pages_final()
-                      folio_lock(A)
+Add a selftest to verify that replacing a percpu array inner map with
+a differently-sized one is rejected.
 
-This example requires that nothing else holds a reference on the inode,
-and can be triggered most easily with FUSE, which evicts inodes on the
-last reference.
-
-We really must not allocate with __GFP_FS while holding a folio lock. As
-Willy explains [1], direct compaction can also trigger deadlocks.
-
-Further, xas_split_alloc() charges the XArray nodes to the memcg, and on
-cgroup v1, memcg reclaim waits for file folios under writeback if
-__GFP_FS is set. That can deadlock if writeback waits for a folio lock
-that we hold, for example with ext4.
-
-Let's fix it by splitting folios in a NOFS scope, so callers don't have
-to care. A NOFS scope also covers allocations that filesystems make with
-their own gfp flags, for example in filemap_release_folio().
-
-On NFS, splitting folios with pending writes or ongoing writes to
-fscache might now fail slightly more often, until these writes have
-completed. On netfs, only folios that are being written to fscache are
-affected. All fairly irrelevant.
-
-This has medium urgency.
-
-Fixes: 6b24ca4a1a8d ("mm: Use multi-index entries in the page cache")
-Fixes: eef88fe45ac9 ("s390/uv: Split large folios in gmap_make_secure()")
-Fixes: 789763523fb4 ("xarray: honor XA_FLAGS_ACCOUNT in xas_split_alloc()")
-Cc: stable@vger.kernel.org
-Reported-by: Chris Mason <mason@kernel.org>
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
-Reviewed-by: Barry Song <baohua@kernel.org>
-Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
-Reviewed-by: Zi Yan <ziy@nvidia.com>
-Acked-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Reviewed-by: Chris Down <chris@chrisdown.name>
-Link: https://lore.kernel.org/r/awSgk1VTUsiVQOAT@casper.infradead.org [1]
-Link: https://patch.msgid.link/20261124-migrate_reclaim_deadlock-v2-1-03cc147e1e36@kernel.org
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-[ sashal: Adjusted context in __folio_split() to match the out_no_memcg error path and the direct comparison with HPAGE_PMD_ORDER. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: db69718b8efa ("bpf: inline bpf_map_lookup_elem() for PERCPU_ARRAY maps")
+Signed-off-by: Guannan Wang <wgnbuaa@gmail.com>
+Acked-by: Mykyta Yatsenko <yatsenko@meta.com>
+Link: https://lore.kernel.org/r/20260514074454.77491-1-wgnbuaa@gmail.com
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- mm/huge_memory.c |   10 ++++++++++
- 1 file changed, 10 insertions(+)
+ kernel/bpf/arraymap.c                                           |    2 
+ tools/testing/selftests/bpf/prog_tests/percpu_array_inner_map.c |   57 ++++++++++
+ 2 files changed, 58 insertions(+), 1 deletion(-)
+ create mode 100644 tools/testing/selftests/bpf/prog_tests/percpu_array_inner_map.c
 
---- a/mm/huge_memory.c
-+++ b/mm/huge_memory.c
-@@ -3867,11 +3867,20 @@ static int __folio_split(struct folio *f
- 	int nr_shmem_dropped = 0;
- 	enum ttu_flags ttu_flags = 0;
- 	pgoff_t end = 0;
-+	unsigned int nofs_flags;
- 	int ret;
+--- a/kernel/bpf/arraymap.c
++++ b/kernel/bpf/arraymap.c
+@@ -817,7 +817,7 @@ const struct bpf_map_ops array_map_ops =
+ };
  
- 	VM_WARN_ON_ONCE_FOLIO(!folio_test_locked(folio), folio);
- 	VM_WARN_ON_ONCE_FOLIO(!folio_test_large(folio), folio);
- 
-+	/*
-+	 * We might allocate memory while holding the folio lock. Direct
-+	 * reclaim or compaction could try evicting the inode, isolating and
-+	 * locking our folio, or wait for writeback on cgroup v1, to then
-+	 * deadlock on folio locks.
-+	 */
-+	nofs_flags = memalloc_nofs_save();
+ const struct bpf_map_ops percpu_array_map_ops = {
+-	.map_meta_equal = bpf_map_meta_equal,
++	.map_meta_equal = array_map_meta_equal,
+ 	.map_alloc_check = array_map_alloc_check,
+ 	.map_alloc = array_map_alloc,
+ 	.map_free = array_map_free,
+--- /dev/null
++++ b/tools/testing/selftests/bpf/prog_tests/percpu_array_inner_map.c
+@@ -0,0 +1,57 @@
++// SPDX-License-Identifier: GPL-2.0
++#include <test_progs.h>
 +
- 	if (folio != page_folio(split_at) || folio != page_folio(lock_at)) {
- 		ret = -EINVAL;
- 		goto out_no_memcg;
-@@ -4172,6 +4181,7 @@ out_no_memcg:
- 	if (old_order == HPAGE_PMD_ORDER)
- 		count_vm_event(!ret ? THP_SPLIT_PAGE : THP_SPLIT_PAGE_FAILED);
- 	count_mthp_stat(old_order, !ret ? MTHP_STAT_SPLIT : MTHP_STAT_SPLIT_FAILED);
-+	memalloc_nofs_restore(nofs_flags);
- 	return ret;
- }
- 
++/*
++ * Test that replacing an inner percpu array map with one that has different
++ * max_entries is rejected.  percpu_array_map_gen_lookup() inlines the
++ * template's index_mask, so allowing a smaller replacement would cause OOB.
++ */
++void test_percpu_array_inner_map(void)
++{
++	LIBBPF_OPTS(bpf_map_create_opts, opts);
++	int outer_fd, tmpl_fd, good_fd, bad_fd, err;
++	int zero = 0;
++
++	/* Create template: percpu array with 8 entries */
++	tmpl_fd = bpf_map_create(BPF_MAP_TYPE_PERCPU_ARRAY, "tmpl",
++				 sizeof(int), sizeof(long), 8, NULL);
++	if (!ASSERT_OK_FD(tmpl_fd, "create_tmpl"))
++		return;
++
++	/* Create outer array-of-maps using template */
++	opts.inner_map_fd = tmpl_fd;
++	outer_fd = bpf_map_create(BPF_MAP_TYPE_ARRAY_OF_MAPS, "outer",
++				  sizeof(int), sizeof(int), 1, &opts);
++	if (!ASSERT_OK_FD(outer_fd, "create_outer"))
++		goto close_tmpl;
++
++	/* Insert template as initial inner map */
++	err = bpf_map_update_elem(outer_fd, &zero, &tmpl_fd, 0);
++	if (!ASSERT_OK(err, "insert_tmpl"))
++		goto close_outer;
++
++	/* Replacement with same max_entries should succeed */
++	good_fd = bpf_map_create(BPF_MAP_TYPE_PERCPU_ARRAY, "good",
++				 sizeof(int), sizeof(long), 8, NULL);
++	if (!ASSERT_OK_FD(good_fd, "create_good"))
++		goto close_outer;
++
++	err = bpf_map_update_elem(outer_fd, &zero, &good_fd, 0);
++	ASSERT_OK(err, "replace_same_max_entries");
++	close(good_fd);
++
++	/* Replacement with fewer max_entries must fail */
++	bad_fd = bpf_map_create(BPF_MAP_TYPE_PERCPU_ARRAY, "bad",
++				sizeof(int), sizeof(long), 2, NULL);
++	if (!ASSERT_OK_FD(bad_fd, "create_bad"))
++		goto close_outer;
++
++	err = bpf_map_update_elem(outer_fd, &zero, &bad_fd, 0);
++	ASSERT_ERR(err, "replace_smaller_max_entries");
++	close(bad_fd);
++
++close_outer:
++	close(outer_fd);
++close_tmpl:
++	close(tmpl_fd);
++}
 
 
