@@ -1,61 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913876;
-	b=M3T7wyXrIcXPynVzyKGnueP90Nq30+Mdx+aoPTPkCENVyozSC/ajQw6XtEzJMhhWQgdo
-	 W86s6xZriB3hEZMZIspxdUZ12ogdrqI8L5qPgUONyNmVncjbK05QRM8pZQ3qBXp1+PD/O
-	 Z4xzDfMh9vqwBhUqqggYbar7LXw0PmF9ccdv+v8x/dQ2POceJ1OXg15asxY7yRno0gY/x
-	 VzrN8TJswSrrXoqwLn4+OzgDhSXy1JbqcphxyWwAQM6JLo9f/uJpEt14258FIKveu2CxS
-	 J4wLpczkb/MscDyW7B+Zl/RX5I9d5iiUGuotICG55M9JhycRXAt700dY6QJGPJsCjyQ==
+	t=1796913879;
+	b=vviN8pPMg7YdJ8dILPdeX5gwZlHgKsBoogX04gG4DuzJpxiHVmXmq8VgruzXopjApK0W
+	 o9IEHnd0J1Xwlfs6qsGpJk4xjYgqWMMd4gttyFf6+xUEX4gGa5CaNx7ptvgZkJav7RyHX
+	 FbWii1G1Hr/gvcWnplDmhtapbD6Oyu1aKLsojar3wvmK611826Ssdb0kDxp1B/0Ve5Jv+
+	 t6nBjQGk+a2qtwJdoVwbyD0zKgtY23on1s4jcLDym0tsv/stGAApaklkIc4pNk+v/BZMF
+	 uJlJvwsAkMw4567bmQIQvqrSNhncFov+zNoVFQiyynHJexy4bf5Ck/LS3a76GKUrVqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913876;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913879;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=8ilXY6X86qoKxyCK9Zg6vgsdQNj9WVjejK54VQOKnVg=;
-	b=1zADQl7z7Z+uhuWkcTtwDnjcpSYfRR1n3nPQbEvTr1NntPEPbvS59xTgcR5/9rNwcoW7
-	 D40GQI0JvFwlDooFIac3QTnyi7uvXTnZ85ZH1/vvGulm2kixof19b5AM8PtCMXwezUAjy
-	 SsmFd/AIjesSQi8bzijbox32FXTHWbQqCgeQy+2WsLxAb/2AGuLKXzV8ED3HTzi+2vRC8
-	 3XnYZatXcDCEWhWRhN+wlx+XnyooFEDLL1b+80QVQ+y1jeMD6VnJ92dyDysD4Y6JhsWtX
-	 w5ikZONVe1PlIx9MLE+1HBBG27hnn2bAMMb7pcdB8EEyrFJVNBcgpgTqvhklh2AYQhw==
+	bh=PzJbaKgMmNrjbC2lvjsKupEu3mtlZxMQ+TZMal8sLFg=;
+	b=EwIjGZr2u7HrQ9+qJbdo1DsUe1b4vQiKqzT5QCk7JPw5f4zfI0UEaTaYTtfjxt/C4AR4
+	 rOpl0QcWu2XMsUM9CXcxu2Y2FxSPJCe063MRmdKB/I3nIJM9wAlc+0VDJzJSxzg0pPzAq
+	 RewahKhGdfokB4Y9TQ0/d6Uk2tB8nm6pLHfMexw889poF/JULwa2ezZ1WKVduWTMX64KF
+	 b6KVlV7N83SI5x1PvsfxjGmm+ZzXgNjY8UncWLuvafTJIdavoSV7Rn4CfF947FDNEaMEb
+	 SFEZKn6oukPnizz2Vv6RXSVckpsu0g3gDc0xiUP6wup36tfuj8oZwxWN2vQzld4ztKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EfVgHgdf;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=v1MCneKR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53073606A31A;
-	Thu, 10 Dec 2026 14:44:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FBA6606A31D;
+	Thu, 10 Dec 2026 14:44:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EfVgHgdf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A0331F00A10;
-	Thu, 10 Dec 2026 14:44:35 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=v1MCneKR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F3E8C1F00A1C;
+	Thu, 10 Dec 2026 14:44:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913876;
-	bh=8ilXY6X86qoKxyCK9Zg6vgsdQNj9WVjejK54VQOKnVg=;
+	s=korg; t=1796913879;
+	bh=PzJbaKgMmNrjbC2lvjsKupEu3mtlZxMQ+TZMal8sLFg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EfVgHgdfn0ZqhWqbCP3PsQ1ePnqGPJWq3xwYuquk6a/q8ACnpNr4ggqs+JOVreID9
-	 eOXjXCGgf2v9WmzvZxfeH9qdiC5cbXisg1tR4DRvG8FwHhSUPysWNd1r7yAsC+G8gV
-	 gnccWle9XaYSWgFGh4ytSR11Rt2PTcy7SJurbI0Y=
+	b=v1MCneKRJRgtJC4Eg/KUxNqrwqXgPww7F9vGBRDNgVUzAjYLJCse7ThfPMODeZWno
+	 LSVnn6Q05hsBUQ4F7HME4i4f6rf/QblnSrHA1Ycsv/J5iO8r9AJnBVqIw0xFQm923B
+	 3kvh+TkIEKtf9rcPXFC5pZb2p+SaQ7dd1P7a2gns=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Mike Rapoport (Microsoft)" <rppt@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Noah Weinberger <NoahWeinberger2003@proton.me>,
-	Tal Zussman <tz2294@columbia.edu>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	David Hildenbrand <david@kernel.org>,
-	Jann Horn <jannh@google.com>,
-	Pedro Falcato <pfalcato@suse.de>,
-	Peter Xu <peterx@redhat.com>,
-	Vlastimil Babka <vbabka@kernel.org>,
+	ozgun kultekin <ozgunkultekin@gmail.com>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Paulo Alcantara <pc@manguebit.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 068/592] mm/vma: undo userfaultfd unmap preparation when unmapping fails
-Date: Thu, 10 Dec 2026 14:32:19 +0100
-Message-ID: <20261210134034.123564938@linuxfoundation.org>
+Subject: [PATCH 6.12 069/592] smb: client: do not let the server grow a write subrequest
+Date: Thu, 10 Dec 2026 14:32:20 +0100
+Message-ID: <20261210134034.149748423@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -77,185 +69,88 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Mike Rapoport (Microsoft) <rppt@kernel.org>
+From: ozgun kultekin <ozgunkultekin@gmail.com>
 
-[ Upstream commit f987d9f38a46216d45326b7a61c619c574b45837 ]
+[ Upstream commit f834c81f108f8bdb0e3aa8375a536fb6dda56c70 ]
 
-vms_gather_munmap_vmas() collects VMAs to unmap and calls
-userfaultfd_unmap_prep() for each of these VMAs. This takes a reference
-to the userfaultfd context, raises ctx->mmap_changing and queues an
-UFFD_EVENT_UNMAP on the caller's list.
+smb2_writev_callback() takes the byte count from the SMB2 WRITE
+response, masks it with 0xFFFF if it is larger than the request (for
+old OS/2 servers), and then copies it into wdata->subreq.len.  A server
+can return a count that is still larger than the request after the
+mask, for example 0x8002 for a 5-byte write or 0xFFFF for a 4 KiB
+write, and the subrequest then covers data that was never sent.
 
-If gathering fails half way, e.g. because one of the VMAs is sealed, or
-the operation fails after the VMAs were gathered, the original mappings
-stay intact but the queued events remain on the list.
+netfs uses the subrequest length to decide how far the write collector
+may advance.  With a grown subrequest the collector moves collected_to
+past the data that was issued: netfs_writeback_unlock_folios() walks
+folio_queue slots that were never filled, and
+rolling_buffer_delete_spent() frees folio_queue segments that later
+in-flight subrequests still use.  This is a use-after-free that a
+malicious or broken server triggers from an ordinary write:
 
-Depending on the caller they are either delivered although nothing was
-unmapped (munmap(), mremap(), mmap(MAP_FIXED)), or silently dropped
-(brk()). In the latter case the userfaultfd context and the mm_struct it
-pins are leaked and mmap_changing is never lowered, so UFFDIO_COPY,
-UFFDIO_ZEROPAGE and all other ioctls that check mmap_changing fail with
--EAGAIN forever.
+  BUG: KASAN: slab-use-after-free in netfs_limit_iter+0xed4/0x1040
+  Read of size 1 at addr ff11000010561511 by task kworker/u8:4/63
+  Workqueue: events_unbound netfs_write_collection_worker
+   netfs_limit_iter+0xed4/0x1040
+   netfs_retry_writes+0x1410/0x1e90
+   netfs_write_collection+0x2647/0x3880
+   netfs_write_collection_worker+0x1cd/0x3e0
+  Allocated by task 141:
+   netfs_folioq_alloc+0x39a/0x470
+   rolling_buffer_init+0x29/0xc0
+   netfs_create_write_req+0x12f/0x840
+  Freed by task 42:
+   rolling_buffer_delete_spent+0xb1/0x220
+   netfs_write_collection+0x1f62/0x3880
 
-With mseal() this is trivially triggered by an unprivileged process.
+Never change the subrequest length from the response.  If the count is
+still larger than the request after the mask, fail the write with -EIO
+and record it with a new write_overlarge trace point, like the read
+path does with read_overlarge.  A short count still returns -ENOSPC as
+before.
 
-Collect the events in do_vmi_align_munmap() on a local list and splice
-it to the caller's list only when the unmap completes, because mremap()
-may already have events for earlier unmaps on that list.
+The folio_queue form of the use-after-free exists since
+commit cd0277ed0c18 ("netfs: Use new folio_queue data type and
+iterator instead of xarray iter").
 
-Drop the pending events with a new userfaultfd_unmap_abort() helper when
-do_vmi_align_munmap() or __mmap_setup() fail.
-
-Link: https://lore.kernel.org/20261101-uffd-unmap-abort-v1-1-1588d7a7c61a@kernel.org
-Fixes: 65ac132027a8 ("userfaultfd: fix regression in userfaultfd_unmap_prep()")
-Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Noah Weinberger <NoahWeinberger2003@proton.me>
-Reviewed-by: Tal Zussman <tz2294@columbia.edu>
-Tested-by: Tal Zussman <tz2294@columbia.edu>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Lorenzo Stoakes <ljs@kernel.org>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Jann Horn <jannh@google.com>
-Cc: Pedro Falcato <pfalcato@suse.de>
-Cc: Peter Xu <peterx@redhat.com>
-Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: <stable@vger.kernel.org>
-[ sashal: Moved the UFFD unmap-abort calls from upstream's __mmap_setup() failure paths into __mmap_region(), calling abort only when clear_ptes is still set, plus a return error; to avoid fallthrough. ]
+Fixes: 3ee1a1fc3981 ("cifs: Cut over to using netfslib")
+Cc: stable@vger.kernel.org
+Signed-off-by: ozgun kultekin <ozgunkultekin@gmail.com>
+Reviewed-by: Namjae Jeon <linkinjeon@kernel.org>
+Signed-off-by: Paulo Alcantara <pc@manguebit.org>
+[ sashal: Replaced smb_EIO2() trace call with plain -EIO, dropped the trace.h hunk, and kept the older write-completion tail (wdata->result = -ENOSPC) instead of the newer restructured form. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/userfaultfd.c                 | 19 +++++++++++++++++++
- include/linux/userfaultfd_k.h    |  5 +++++
- mm/mmap.c                        |  4 ++++
- mm/vma.c                         | 14 +++++++++++++-
- tools/testing/vma/vma_internal.h |  4 ++++
- 5 files changed, 45 insertions(+), 1 deletion(-)
+ fs/smb/client/smb2pdu.c | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/fs/userfaultfd.c b/fs/userfaultfd.c
-index 77b295cb39906..3f836108047a8 100644
---- a/fs/userfaultfd.c
-+++ b/fs/userfaultfd.c
-@@ -857,6 +857,25 @@ void userfaultfd_unmap_complete(struct mm_struct *mm, struct list_head *uf)
- 	}
- }
+diff --git a/fs/smb/client/smb2pdu.c b/fs/smb/client/smb2pdu.c
+index 19d3de220e394..c8d273cb3fb1d 100644
+--- a/fs/smb/client/smb2pdu.c
++++ b/fs/smb/client/smb2pdu.c
+@@ -4964,12 +4964,20 @@ smb2_writev_callback(struct mid_q_entry *mid)
+ 		if (written > wdata->subreq.len)
+ 			written &= 0xFFFF;
  
-+void userfaultfd_unmap_abort(struct list_head *uf)
-+{
-+	struct userfaultfd_unmap_ctx *unmap_ctx, *n;
++		/*
++		 * The server must not report more bytes than were sent.  netfs
++		 * uses the subrequest length to work out which folios this
++		 * write has finished with, so it must not be changed here.
++		 */
++		if (written > wdata->subreq.len) {
++			result = -EIO;
++			break;
++		}
 +
-+	if (!uf)
-+		return;
-+
-+	list_for_each_entry_safe(unmap_ctx, n, uf, list) {
-+		struct userfaultfd_ctx *ctx = unmap_ctx->ctx;
-+
-+		atomic_dec(&ctx->mmap_changing);
-+		VM_WARN_ON_ONCE(atomic_read(&ctx->mmap_changing) < 0);
-+		userfaultfd_ctx_put(ctx);
-+
-+		list_del(&unmap_ctx->list);
-+		kfree(unmap_ctx);
-+	}
-+}
-+
- static int userfaultfd_release(struct inode *inode, struct file *file)
- {
- 	struct userfaultfd_ctx *ctx = file->private_data;
-diff --git a/include/linux/userfaultfd_k.h b/include/linux/userfaultfd_k.h
-index 630a46b62dd81..a8b42e03b09ec 100644
---- a/include/linux/userfaultfd_k.h
-+++ b/include/linux/userfaultfd_k.h
-@@ -279,6 +279,7 @@ extern int userfaultfd_unmap_prep(struct vm_area_struct *vma,
- 		unsigned long start, unsigned long end, struct list_head *uf);
- extern void userfaultfd_unmap_complete(struct mm_struct *mm,
- 				       struct list_head *uf);
-+void userfaultfd_unmap_abort(struct list_head *uf);
- extern bool userfaultfd_wp_unpopulated(struct vm_area_struct *vma);
- extern bool userfaultfd_wp_async(struct vm_area_struct *vma);
+ 		cifs_stats_bytes_written(tcon, written);
  
-@@ -401,6 +402,10 @@ static inline void userfaultfd_unmap_complete(struct mm_struct *mm,
- {
- }
- 
-+static inline void userfaultfd_unmap_abort(struct list_head *uf)
-+{
-+}
-+
- static inline bool uffd_disable_fault_around(struct vm_area_struct *vma)
- {
- 	return false;
-diff --git a/mm/mmap.c b/mm/mmap.c
-index e2c51c6ed83d2..388d0ab2c4907 100644
---- a/mm/mmap.c
-+++ b/mm/mmap.c
-@@ -1595,8 +1595,12 @@ static unsigned long __mmap_region(struct file *file, unsigned long addr,
- 		vm_unacct_memory(charged);
- 
- abort_munmap:
-+	if (vms.clear_ptes)
-+		userfaultfd_unmap_abort(uf);
- 	vms_abort_munmap_vmas(&vms, &mas_detach);
-+	return error;
- gather_failed:
-+	userfaultfd_unmap_abort(uf);
- 	return error;
- }
- 
-diff --git a/mm/vma.c b/mm/vma.c
-index 6f50712eb9b6d..4d2854cebef57 100644
---- a/mm/vma.c
-+++ b/mm/vma.c
-@@ -1364,9 +1364,18 @@ int do_vmi_align_munmap(struct vma_iterator *vmi, struct vm_area_struct *vma,
- 	mt_init_flags(&mt_detach, vmi->mas.tree->ma_flags & MT_FLAGS_LOCK_MASK);
- 	mt_on_stack(mt_detach);
- 	struct vma_munmap_struct vms;
-+	struct list_head *uf_unmaps;
-+	LIST_HEAD(uf_new_unmaps);
- 	int error;
- 
--	init_vma_munmap(&vms, vmi, vma, start, end, uf, unlock);
-+	/*
-+	 * @uf may already hold events of earlier successful unmaps, e.g. in
-+	 * mremap().
-+	 * Collect new events on a separate list so they can be dropped if this
-+	 * unmap fails, and splice them into @uf on success.
-+	 */
-+	uf_unmaps = uf ? &uf_new_unmaps : NULL;
-+	init_vma_munmap(&vms, vmi, vma, start, end, uf_unmaps, unlock);
- 	error = vms_gather_munmap_vmas(&vms, &mas_detach);
- 	if (error)
- 		goto gather_failed;
-@@ -1376,12 +1385,15 @@ int do_vmi_align_munmap(struct vma_iterator *vmi, struct vm_area_struct *vma,
- 		goto clear_tree_failed;
- 
- 	/* Point of no return */
-+	if (uf)
-+		list_splice_tail(&uf_new_unmaps, uf);
- 	vms_complete_munmap_vmas(&vms, &mas_detach);
- 	return 0;
- 
- clear_tree_failed:
- 	reattach_vmas(&mas_detach);
- gather_failed:
-+	userfaultfd_unmap_abort(&uf_new_unmaps);
- 	validate_mm(mm);
- 	return error;
- }
-diff --git a/tools/testing/vma/vma_internal.h b/tools/testing/vma/vma_internal.h
-index 213e40afa8ee3..a472f1b1c4fb2 100644
---- a/tools/testing/vma/vma_internal.h
-+++ b/tools/testing/vma/vma_internal.h
-@@ -834,6 +834,10 @@ static inline int userfaultfd_unmap_prep(struct vm_area_struct *vma,
- 	return 0;
- }
- 
-+static inline void userfaultfd_unmap_abort(struct list_head *)
-+{
-+}
-+
- static inline void mmap_write_downgrade(struct mm_struct *)
- {
- }
+ 		if (written < wdata->subreq.len)
+ 			wdata->result = -ENOSPC;
+-		else
+-			wdata->subreq.len = written;
+ 		break;
+ 	case MID_REQUEST_SUBMITTED:
+ 	case MID_RETRY_NEEDED:
 -- 
 2.53.0
 
