@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914901;
-	b=yEunY5VSydQ8YCTEFAxo0JKCbndgxC3nb4RIGVj17GiN5Np4ONapYc+XFz0mjnedc9/m
-	 sjsoSxlEJqAmgoLT1pTQWN22Y8HM+i/APaTuZfD2obNosoDCTFLJMOnMxhCTh7XCILoBt
-	 BEVK8DUQvMV1Ta4TiENPgONcTXmbCX0R8sGjNi+az+PFI/QislOuQzMsU6Sa25L+mdxXz
-	 a52GNrhZpeZ9Az1hpyAVOrq416IoJy2R2Ku80VNsx9x/oebn11OQFY8EIF0bKPVLWptLh
-	 FljFbMdCbzJLJEANYYCK56KAOjYVuzMUyYHHouSIW5otJ/ae4ELMV097pQnPTDtamlw==
+	t=1796914903;
+	b=K34ILyodkMk1x7c/VEId+8MK1WmVOjarWX4TkSATlWgGNAZD08cCfioRL5cYAvXC6mA6
+	 loDElWk0HtgDHT4xB5ps3tihCS8CrwRPTMbk+/vWSOkH9CKrmyLkFLTXCpoErTqYPbwBT
+	 GyCTtHXy4Jflrze81GxKMnZQR6NlyCiwmkX+ts6+4F0UNKHOxP+7UwZseuobaOy1qey2N
+	 qubPUycND+SwgedrEJhOuibCY8ujuNY9O/b3uh2BqnHh2lD+7JZHiZzln5/1v6yjuF6jo
+	 6Op0gyeS8zvYUr1QprqbmZKzdR9urqwqF2/R8QFzT9ZAnQyaAxKvDfeEUL50he/XT5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914901;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914903;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=7xG/J5I4NqG+7LknGB7VSP4hqq+54r3lhAuM0qyqe3E=;
-	b=K1SrBKfmZbKthfimhxUTVYLxqcRW3sXKe57VHowvy/+c3gHl3NUBv6MMetfIOOqe4kqm
-	 p4Ck7VWkdYGgE5UHaKJr6F+xw9ehrDpiRcOgb5O+k3sERG5vTKvCmz5lFms27b4ZQPxvG
-	 HoYMrsJ6YUegZgWZuM4MNbE7BOgpHzcTH7z2O+/cPvEuSpbbc/1ARltEpejgiO0zZki8N
-	 gDZK4zFpM77dfWXDOaqjcPw+jrqYk69t7nT/GP5Mcy/AYqXmINAvwWYUAceJ9/k6625+c
-	 F9o0irtS9Ef1Iqe55+UKXZho5BfynmGdjHUdX2sXLpJlTRW6WzBXWSEumglGjbWehGg==
+	bh=8BWbN8j1o5puW7xDYgJCMToJm3C9q4W44XlC1SGF5As=;
+	b=ujLX5nj0bGL6xyfWXKfyBglIOjvfONHa5GrWIUAwXt9Hhbo1I9CBxzrC+M+mOnzX0qH8
+	 igR9WRkfmVO2B4kOS0YT4xCD2TQ8S7jJPkVWz9x3uoG7k4GzIwNjqAf0WUZbTLoRhI7yw
+	 UeayQA97+QefIHvYXU4r3UDSRyzoKd0uth3P22cmL0PzokBgOSnJyxPgX7SQcrIkWse3c
+	 Gq2XWF9rDy2RHADtGp1CK//OxWmbdIHWp5/Qw19xDVFQbLuNbLAvqOq4eIY5rUJ293XIw
+	 U6/sfwdGLElxbo93x0kfzYLKnrYyKVhiqMBdkxq41kiZRrwotrX1Z3Gue6pmkGWDBEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YlU1fwvc;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NnbkkZM6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5454D606A684;
-	Thu, 10 Dec 2026 15:01:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA501606A32D;
+	Thu, 10 Dec 2026 15:01:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YlU1fwvc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7582F1F0092B;
-	Thu, 10 Dec 2026 15:01:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NnbkkZM6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3694E1F0092B;
+	Thu, 10 Dec 2026 15:01:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914901;
-	bh=7xG/J5I4NqG+7LknGB7VSP4hqq+54r3lhAuM0qyqe3E=;
+	s=korg; t=1796914903;
+	bh=8BWbN8j1o5puW7xDYgJCMToJm3C9q4W44XlC1SGF5As=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YlU1fwvcRyYLyYPAuk5tl45c+hK22dUdCmeYIemGAmfZEFYr7ge+FcYZ18xnZpTEt
-	 gUWgC71UMUh/QKV4dyaimIHq1JQ7KWl8lx1i11A5nnSZS9k5FUh6EKj+03+bpRRuAC
-	 QfAUcnyWeFQCQ7CqxreTqgoG+Js9ztVdittdokUQ=
+	b=NnbkkZM6guYYGWdo27YSL8AQrmwO1AfnK2NWpre+0kNYoerGEqKRmSbq0YOo5oQfz
+	 lq0g/b7Ex3L82rjpTyod3dFzhEUtBj67TVvKiMlLuH9bUFl8U9wtHgT7h5fyYEqpHS
+	 yyoo4QA3gb+cz+V8eKV3OQfmDL9h474Rd+mTGdwQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Cosmin Ratiu <cratiu@nvidia.com>,
-	Dragos Tatulea <dtatulea@nvidia.com>,
-	Jianbo Liu <jianbol@nvidia.com>,
-	Tariq Toukan <tariqt@nvidia.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 393/592] net/mlx5e: Block E-Switch mode changes during IPsec state creation
-Date: Thu, 10 Dec 2026 14:37:44 +0100
-Message-ID: <20261210134042.277097776@linuxfoundation.org>
+Subject: [PATCH 6.12 394/592] tcp: Clear DEFER_CONNECT before tcp_connect() and in tcp_abort().
+Date: Thu, 10 Dec 2026 14:37:45 +0100
+Message-ID: <20261210134042.299382061@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -71,122 +69,171 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Cosmin Ratiu <cratiu@nvidia.com>
+From: Kuniyuki Iwashima <kuniyu@google.com>
 
-[ Upstream commit 0d09de8e4f11391e8468219dbbc7af027e39e9b8 ]
+[ Upstream commit 93723db43e5185404e7d637357d07ffbb38e8b65 ]
 
-mlx5e_xfrm_add_state() reads priv->ipsec before blocking eswitch mode
-changes. A concurrent profile change can free the saved IPsec context
-and cause use-after-free.
+When TFO is enabled, tcp_v[46]_connect() sets sk->sk_state to
+TCP_SYN_SENT and puts the socket into ehash without calling
+tcp_connect().
 
-The temporary mode reservation was added in commit 22239eb258bc
-("net/mlx5e: Prevent tunnel reformat when tunnel mode not allowed")
-after saving priv->ipsec but the race was actually enabled by the
-"Fixes" commit.
-Extend the reservation to cover obtaining the context as well.
+Then, tcp_fastopen_defer_connect() sets DEFER_CONNECT, and
+the first write()/sendmsg() will call tcp_connect() and send
+SYN with data if possible.
 
-Use mlx5_eswitch_block_mode(mdev, false) for the temporary reservation,
-as policy creation does, to check operation ownership under mode_lock
-without rejecting existing eswitch users. This allows reusing existing
-IPsec tables while TC rules exist on VF representors.
+If tcp_abort() kills a socket before the first write()/sendmsg(),
+the unhashed socket can still call it and send SYN in TCP_CLOSE.
 
-Check the context only after taking the mode reservation, so a
-concurrent mode change consistently returns -EBUSY and a missing context
-returns -EOPNOTSUPP, preserving software fallback for crypto offload.
-Keep the atomic acquire-placeholder path exempt, since it creates no
-hardware state and cannot take sleeping locks.
+Also, DEFER_CONNECT is cleared after __inet_stream_connect().
 
-This was found by Sashiko, during review of the last patch in the
-series. No reproduction attempted, as it seems quite a tricky race to
-successfully trigger.
+So, blocking write()/sendmsg() can release lock_sock() in
+inet_wait_for_connect() while DEFER_CONNECT is set, and
+tcp_poll() could set EPOLLOUT even after SYN is sent.
 
-Fixes: 7a9fb35e8c3a ("net/mlx5e: Do not reload ethernet ports when changing eswitch mode")
-Signed-off-by: Cosmin Ratiu <cratiu@nvidia.com>
-Reviewed-by: Dragos Tatulea <dtatulea@nvidia.com>
-Reviewed-by: Jianbo Liu <jianbol@nvidia.com>
-Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
-Link: https://patch.msgid.link/20261105211637.1083978-8-tariqt@nvidia.com
+Let's clear DEFER_CONNECT in tcp_abort() and right before
+tcp_connect() in tcp_sendmsg_fastopen().
+
+Note that the last argument of __inet_stream_connect() is
+changed from is_sendmsg to defer_connect as DEFER_CONNECT
+is already cleared when __inet_stream_connect() is called.
+
+This change is also needed for the next patch.
+
+Fixes: 19f6d3f3c842 ("net/tcp-fastopen: Add new API support")
+Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
+Acked-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+Link: https://patch.msgid.link/20261107235720.3129212-2-kuniyu@google.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ sashal: Added a temporary E-Switch mode reservation before reading priv->ipsec because the existing reservation was taken later during flow-table creation. ]
+[ sashal: Adapted __inet_stream_connect() and its TCP Fast Open caller to retain the existing struct sockaddr * parameter and uaddr argument. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- .../mellanox/mlx5/core/en_accel/ipsec.c       | 33 ++++++++++++++-----
- 1 file changed, 25 insertions(+), 8 deletions(-)
+ include/net/inet_common.h |  2 +-
+ net/ipv4/af_inet.c        | 10 ++++++----
+ net/ipv4/tcp.c            |  9 +++++++--
+ net/mptcp/protocol.c      |  5 +++--
+ 4 files changed, 17 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.c b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.c
-index f34d36226b5c7..9a588332fdad4 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.c
-@@ -768,6 +768,7 @@ static int mlx5e_ipsec_create_dwork(struct mlx5e_ipsec_sa_entry *sa_entry)
- static int mlx5e_xfrm_add_state(struct xfrm_state *x,
- 				struct netlink_ext_ack *extack)
+diff --git a/include/net/inet_common.h b/include/net/inet_common.h
+index c17a6585d0b0b..21a384bdef72e 100644
+--- a/include/net/inet_common.h
++++ b/include/net/inet_common.h
+@@ -26,7 +26,7 @@ int inet_release(struct socket *sock);
+ int inet_stream_connect(struct socket *sock, struct sockaddr *uaddr,
+ 			int addr_len, int flags);
+ int __inet_stream_connect(struct socket *sock, struct sockaddr *uaddr,
+-			  int addr_len, int flags, int is_sendmsg);
++			  int addr_len, int flags, bool defer_connect);
+ int inet_dgram_connect(struct socket *sock, struct sockaddr *uaddr,
+ 		       int addr_len, int flags);
+ int inet_accept(struct socket *sock, struct socket *newsock,
+diff --git a/net/ipv4/af_inet.c b/net/ipv4/af_inet.c
+index 7d092f2d01079..1b79dffb7e4e4 100644
+--- a/net/ipv4/af_inet.c
++++ b/net/ipv4/af_inet.c
+@@ -621,7 +621,7 @@ static long inet_wait_for_connect(struct sock *sk, long timeo, int writebias)
+  *	TCP 'magic' in here.
+  */
+ int __inet_stream_connect(struct socket *sock, struct sockaddr *uaddr,
+-			  int addr_len, int flags, int is_sendmsg)
++			  int addr_len, int flags, bool defer_connect)
  {
-+	bool is_acq = x->xso.flags & XFRM_DEV_OFFLOAD_FLAG_ACQ;
- 	struct mlx5e_ipsec_sa_entry *sa_entry = NULL;
- 	struct net_device *netdev = x->xso.real_dev;
- 	struct mlx5_core_dev *mdev;
-@@ -784,21 +785,34 @@ static int mlx5e_xfrm_add_state(struct xfrm_state *x,
- 		NL_SET_ERR_MSG_MOD(extack, "Eswitch busy, can't add state");
- 		return -EBUSY;
- 	}
--	if (!priv->ipsec)
--		return -EOPNOTSUPP;
-+
-+	if (!is_acq) {
-+		err = mlx5_eswitch_block_mode(mdev, false);
-+		if (err)
-+			return err;
-+	}
+ 	struct sock *sk = sock->sk;
+ 	int err;
+@@ -656,8 +656,10 @@ int __inet_stream_connect(struct socket *sock, struct sockaddr *uaddr,
+ 		err = -EISCONN;
+ 		goto out;
+ 	case SS_CONNECTING:
+-		if (inet_test_bit(DEFER_CONNECT, sk))
+-			err = is_sendmsg ? -EINPROGRESS : -EISCONN;
++		if (defer_connect)
++			err = -EINPROGRESS;
++		else if (inet_test_bit(DEFER_CONNECT, sk))
++			err = -EISCONN;
+ 		else
+ 			err = -EALREADY;
+ 		/* Fall out of switch with err, set for this state */
+@@ -744,7 +746,7 @@ int inet_stream_connect(struct socket *sock, struct sockaddr *uaddr,
+ 	int err;
  
- 	ipsec = priv->ipsec;
--	gfp = (x->xso.flags & XFRM_DEV_OFFLOAD_FLAG_ACQ) ? GFP_ATOMIC : GFP_KERNEL;
-+	if (!ipsec) {
-+		err = -EOPNOTSUPP;
-+		goto unblock_mode;
-+	}
-+
-+	gfp = is_acq ? GFP_ATOMIC : GFP_KERNEL;
- 	sa_entry = kzalloc(sizeof(*sa_entry), gfp);
--	if (!sa_entry)
--		return -ENOMEM;
-+	if (!sa_entry) {
-+		err = -ENOMEM;
-+		goto unblock_mode;
-+	}
- 
- 	sa_entry->x = x;
- 	sa_entry->dev = netdev;
- 	sa_entry->ipsec = ipsec;
- 	/* Check if this SA is originated from acquire flow temporary SA */
--	if (x->xso.flags & XFRM_DEV_OFFLOAD_FLAG_ACQ)
--		goto out;
-+	if (is_acq) {
-+		x->xso.offload_handle = (unsigned long)sa_entry;
-+		return 0;
-+	}
- 
- 	err = mlx5e_xfrm_validate_state(mdev, x, extack);
- 	if (err)
-@@ -869,8 +883,8 @@ static int mlx5e_xfrm_add_state(struct xfrm_state *x,
- 		xa_unlock_bh(&ipsec->sadb);
- 	}
- 
--out:
- 	x->xso.offload_handle = (unsigned long)sa_entry;
-+	mlx5_eswitch_unblock_mode(mdev);
- 	return 0;
- 
- err_add_rule:
-@@ -888,6 +902,9 @@ static int mlx5e_xfrm_add_state(struct xfrm_state *x,
- err_xfrm:
- 	kfree(sa_entry);
- 	NL_SET_ERR_MSG_WEAK_MOD(extack, "Device failed to offload this state");
-+unblock_mode:
-+	if (!is_acq)
-+		mlx5_eswitch_unblock_mode(mdev);
+ 	lock_sock(sock->sk);
+-	err = __inet_stream_connect(sock, uaddr, addr_len, flags, 0);
++	err = __inet_stream_connect(sock, uaddr, addr_len, flags, false);
+ 	release_sock(sock->sk);
  	return err;
  }
+diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
+index 61de22eba2a8a..691044b3a445e 100644
+--- a/net/ipv4/tcp.c
++++ b/net/ipv4/tcp.c
+@@ -1008,6 +1008,7 @@ int tcp_sendmsg_fastopen(struct sock *sk, struct msghdr *msg, int *copied,
+ 	struct tcp_sock *tp = tcp_sk(sk);
+ 	struct inet_sock *inet = inet_sk(sk);
+ 	struct sockaddr *uaddr = msg->msg_name;
++	bool defer_connect = false;
+ 	int err, flags;
  
+ 	if (!(READ_ONCE(sock_net(sk)->ipv4.sysctl_tcp_fastopen) &
+@@ -1027,6 +1028,9 @@ int tcp_sendmsg_fastopen(struct sock *sk, struct msghdr *msg, int *copied,
+ 	tp->fastopen_req->uarg = uarg;
+ 
+ 	if (inet_test_bit(DEFER_CONNECT, sk)) {
++		inet_clear_bit(DEFER_CONNECT, sk);
++		defer_connect = true;
++
+ 		err = tcp_connect(sk);
+ 		/* Same failure procedure as in tcp_v4/6_connect */
+ 		if (err) {
+@@ -1037,14 +1041,13 @@ int tcp_sendmsg_fastopen(struct sock *sk, struct msghdr *msg, int *copied,
+ 	}
+ 	flags = (msg->msg_flags & MSG_DONTWAIT) ? O_NONBLOCK : 0;
+ 	err = __inet_stream_connect(sk->sk_socket, uaddr,
+-				    msg->msg_namelen, flags, 1);
++				    msg->msg_namelen, flags, defer_connect);
+ 	/* fastopen_req could already be freed in __inet_stream_connect
+ 	 * if the connection times out or gets rst
+ 	 */
+ 	if (tp->fastopen_req) {
+ 		*copied = tp->fastopen_req->copied;
+ 		tcp_free_fastopen_req(tp);
+-		inet_clear_bit(DEFER_CONNECT, sk);
+ 	}
+ 	return err;
+ }
+@@ -4948,6 +4951,8 @@ int tcp_abort(struct sock *sk, int err)
+ 		/* Don't race with userspace socket closes such as tcp_close. */
+ 		lock_sock(sk);
+ 
++	inet_clear_bit(DEFER_CONNECT, sk);
++
+ 	/* Avoid closing the same socket twice. */
+ 	if (sk->sk_state == TCP_CLOSE) {
+ 		if (!has_current_bpf_ctx())
+diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
+index d558183bb22e9..d510459b942a7 100644
+--- a/net/mptcp/protocol.c
++++ b/net/mptcp/protocol.c
+@@ -1839,10 +1839,12 @@ static int mptcp_sendmsg_fastopen(struct sock *sk, struct msghdr *msg,
+ 	msg->msg_flags = saved_flags;
+ 	release_sock(ssk);
+ 
++	inet_clear_bit(DEFER_CONNECT, sk);
++
+ 	/* do the blocking bits of inet_stream_connect outside the ssk socket lock */
+ 	if (ret == -EINPROGRESS && !(msg->msg_flags & MSG_DONTWAIT)) {
+ 		ret = __inet_stream_connect(sk->sk_socket, msg->msg_name,
+-					    msg->msg_namelen, msg->msg_flags, 1);
++					    msg->msg_namelen, msg->msg_flags, true);
+ 
+ 		/* Keep the same behaviour of plain TCP: zero the copied bytes in
+ 		 * case of any error, except timeout or signal
+@@ -1860,7 +1862,6 @@ static int mptcp_sendmsg_fastopen(struct sock *sk, struct msghdr *msg,
+ 			sk->sk_socket->state = SS_UNCONNECTED;
+ 		}
+ 	}
+-	inet_clear_bit(DEFER_CONNECT, sk);
+ 
+ 	return ret;
+ }
 -- 
 2.53.0
 
