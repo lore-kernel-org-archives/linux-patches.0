@@ -1,62 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911732;
-	b=20NYYWb0VE4hA1Dg2hjmPoJNCrbqaeLjjjJRi8YmZcvqzNpbZA70YkEvb2n1GS8yr8P2
-	 1vaEZzktAzpTXuIFxgQyl0MJIr0MEFKhlFw/+8V0xtGFYiI6tLlBT66KbahfOd/RjgTtn
-	 gRu8WSUa7Ts3s4870VQlhA1nrX3hEmos0EK3i2SorYuqMz47wIZ0x7L2wEVQm68ZV1mS8
-	 ddGV99am2k09Tb33wX4Efe0eXNv19HEr5iD5/W8WK8mAf4sRuKPQdn9IZF8ArSMDCBGGF
-	 /0Frdpi4+9Rf0xmjR4F+U3H7vKcyAIpbZR6fudUzMEqfHIvUz+sMCNd27cKfIuRRr3A==
+	t=1796911735;
+	b=zwAXEPHnc0LnJ0fKhVQPTELuL6/nRFmYYZSFmEc5HeNZZqulV2TgbNuWuLHPT765/J35
+	 CatcCLT6eXU0y0Ng/xiJxN+cFAScpngvNXr38la2YbWHDi7gNSwdPPypxBxAJlUf+RQUc
+	 bar56oKkHf0TNfdgucSafWsJxnpkyC3ZzyejwnaORXWvO4AmiFR8W+uHfaII9Mv69C6mK
+	 Y8Z7fkMccQJ3Soo00eUiVsnjVRIkK/I6u9Sb1NS8W0reOKHebu+ikUQihWPBXC2VW5UjV
+	 RcYL5K7LNE4KOSMMdZ0SCUEIi7TzLKspAkfsI0A4fvDKMT5OdKKXT1d69kZda62mW9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911732;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911735;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=vXRD3FUdl6nw+YhrqkaSdeAf4wrcaTkft5sPSdRYalE=;
-	b=yDYiABQ07ipMzHguuJzNik9V+dkaxwl6Fp0cx28D2trX5zDUYcNUdeLjan3Z6OFToVDY
-	 4oD30JIsh+ubCvr0JaUOTrW8vaidgtZebmRODdDfs7l+ymAriqEEeD2L6MBuYe3z1e3lA
-	 Yo+OdCBjIUZyVQZXxc7QBPWvtLTekJVshnbQHU1INLw+LQR3Xq04RejSGC3Eo5eEzJFH/
-	 eg3iUYIj3ygNVrJbFkL0Epg989pPeUwjeIrH4VDPsDlK8fRbZYSIxFIWnCs7brkeaNrGZ
-	 bAEcJBS85h6ELlIxNW47LxUyT7BgfVz67i+FPmQQJ/6is7Spe+i3Ap69tXQiWgKX9jw==
+	bh=F8+HWZvhpvtWSmBJx7vpCLVIgc99db+XrkrvfzCIYjk=;
+	b=piaIu2eWg83e+ekRUBW4NVihSNsxW6nRz5PCyDSsQO6ahW8uTlOqA/DKsHKwlTQL9tK0
+	 aL/aS8wQGZDZKCz0EO0g1y3/G1ml/NjuaZUTwofVgB0qr78QiYm7wcGgL0pV+cQ0f5sur
+	 nV3fQ++mpkZMGqyZ6hRVVptffuhN5SpkK95bZ76TR821ET+c3aVFym0dJmYcNn+ouleuD
+	 rfRN9u6OamVosHJhTvsUYuz6/KuKHVAj7seu/IWWY8b/8sWUGdj3i7g9Jmwp/lEQrFRDt
+	 0NpemctnnbJvxbINZPdYDoMLo37gNpaflUJnVxxQptchhl2kG4l2sZpBG6FoelSqlTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qzTUqjTl;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PgGlEc+L;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71478606A325;
-	Thu, 10 Dec 2026 14:08:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C6A6606A327;
+	Thu, 10 Dec 2026 14:08:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qzTUqjTl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BFA551F0092B;
-	Thu, 10 Dec 2026 14:08:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PgGlEc+L
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A2CD1F00936;
+	Thu, 10 Dec 2026 14:08:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911732;
-	bh=vXRD3FUdl6nw+YhrqkaSdeAf4wrcaTkft5sPSdRYalE=;
+	s=korg; t=1796911735;
+	bh=F8+HWZvhpvtWSmBJx7vpCLVIgc99db+XrkrvfzCIYjk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=qzTUqjTl/WuHcvveE6jrKFLduS058gXSffh+HrnVcDzPvYS3MtUF0ikFMFJ0Jx/r+
-	 sdZQrOl2OhXlxz9KNpV+cJE7SVsaZTJrYzcjtKvb6OMkPkY3DfhpxsPRYRwJBDxLem
-	 z4qQfpQ+LesI5ji/mq7/SDJNZlYzPKI1hSkU1uOg=
+	b=PgGlEc+LtyGChcv6NfUlBXffCVyv/74ifCmJ8Hf2Jr7HL5ufgxIstSfAHHN8TipSx
+	 qiInIHLzAgePANMm2QjBb+unXFCi1xEJW8ce7WG+OqyAaPC4yvSLGIRfsUgkMlfWTL
+	 ZAC3dN4ZpAT13ItqOKpR8Fj8vuFtavRvbwCEG94o=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ye Liu <ye.liu@linux.dev>,
-	Sashiko <sashiko-bot@kernel.org>,
-	Zi Yan <ziy@nvidia.com>,
-	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
-	Brendan Jackman <jackmanb@google.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Michal Hocko <mhocko@suse.com>,
-	Suren Baghdasaryan <surenb@google.com>,
-	"David Hildenbrand (Arm)" <david@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Artem Dinaburg <artem@trailofbits.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 024/588] mm/page_owner: use memcg_data snapshot to avoid TOCTOU in print_page_owner_memcg()
-Date: Thu, 10 Dec 2026 14:31:36 +0100
-Message-ID: <20261210134032.631522831@linuxfoundation.org>
+Subject: [PATCH 6.18 015/588] KVM: Fold kvm_flush_shadow_all() into kvm_mmu_notifier_release()
+Date: Thu, 10 Dec 2026 14:31:27 +0100
+Message-ID: <20261210134032.394214483@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -78,93 +68,57 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ye Liu <ye.liu@linux.dev>
+From: Sean Christopherson <seanjc@google.com>
 
-[ Upstream commit 90f095b816e25c6a9e4446d299bac5007fdcb3df ]
+[ Upstream commit c9c6a91ce0371a7f951c3d2f2bad7bcead6a4840 ]
 
-print_page_owner_memcg() reads page->memcg_data via READ_ONCE() at the
-start to guard against tail pages and NULL data.  However, it later
-re-reads page->memcg_data locklessly in two places:
+Fold kvm_flush_shadow_all() into kvm_mmu_notifier_release() now that all
+all architectures use the generic mmu_notifier, i.e. all flow through
+.release() when the VM and/or process is dying.  This will allow setting
+mn_active_invalidate_count and _leaving_ it set when all SPTEs are zapped,
+without having to worry about hypothetical scenarios where future KVM could
+invoke kvm_flush_shadow_all() prior to the VM/process dying.
 
-1: page_memcg_check(page)
+No functional change intended.
 
-2: PageMemcgKmem(page) (via folio_memcg_kmem(), which includes
-   VM_BUG_ON assertions for tail pages and MEMCG_DATA_OBJEXTS)
-
-If the page is concurrently freed and reallocated as a THP tail page or
-slab page between these calls, the VM_BUG_ON assertions can trigger on
-CONFIG_DEBUG_VM=y builds, crashing the kernel.
-
-Fix both TOCTOU issues by using the memcg_data snapshot throughout.
-
-Link: https://lore.kernel.org/20260714015117.78351-10-ye.liu@linux.dev
-Fixes: fcf8935832b8 ("mm/page_owner: print memcg information")
-Signed-off-by: Ye Liu <ye.liu@linux.dev>
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Reviewed-by: Zi Yan <ziy@nvidia.com>
-Reviewed-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
-Cc: Brendan Jackman <jackmanb@google.com>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Lorenzo Stoakes <ljs@kernel.org>
-Cc: Michal Hocko <mhocko@suse.com>
-Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: David Hildenbrand (Arm) <david@kernel.org>
-Cc: <stable@vger.kernel.org>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-[ Backport to 6.18.y: Commit f1cf8d2f36dc ("mm: memcontrol: eliminate
-the problem of dying memory cgroup for LRU folios") changed ordinary
-folio charges to use obj_cgroup pointers upstream. On 6.18.y, only
-MEMCG_DATA_KMEM denotes an obj_cgroup. Use the same snapshot for the
-charge and its label. For ordinary charges, use the direct mem_cgroup
-pointer. Keep the existing CSS_ONLINE test. ]
-Signed-off-by: Artem Dinaburg <artem@trailofbits.com>
+Cc: stable@vger.kernel.org
+Signed-off-by: Sean Christopherson <seanjc@google.com>
+Link: https://patch.msgid.link/20261120195742.55768-3-seanjc@google.com
+Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- mm/page_owner.c | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ virt/kvm/kvm_main.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/mm/page_owner.c b/mm/page_owner.c
-index 4862fc52c5ec8..e4bdaaaa9ae21 100644
---- a/mm/page_owner.c
-+++ b/mm/page_owner.c
-@@ -504,6 +504,7 @@ static inline int print_page_owner_memcg(char *kbuf, size_t count, int ret,
+diff --git a/virt/kvm/kvm_main.c b/virt/kvm/kvm_main.c
+index 723463fe60380..eadd20efad5fd 100644
+--- a/virt/kvm/kvm_main.c
++++ b/virt/kvm/kvm_main.c
+@@ -338,11 +338,13 @@ void kvm_flush_remote_tlbs_memslot(struct kvm *kvm,
+ 	kvm_flush_remote_tlbs_range(kvm, memslot->base_gfn, memslot->npages);
+ }
+ 
++#ifndef CONFIG_KVM_GENERIC_MMU_NOTIFIER
+ static void kvm_flush_shadow_all(struct kvm *kvm)
  {
- #ifdef CONFIG_MEMCG
- 	unsigned long memcg_data;
-+	struct obj_cgroup *objcg;
- 	struct mem_cgroup *memcg;
- 	bool online;
- 	char name[80];
-@@ -513,11 +514,18 @@ static inline int print_page_owner_memcg(char *kbuf, size_t count, int ret,
- 	if (!memcg_data || PageTail(page))
- 		goto out_unlock;
+ 	kvm_arch_flush_shadow_all(kvm);
+ 	kvm_arch_guest_memory_reclaimed(kvm);
+ }
++#endif
  
--	if (memcg_data & MEMCG_DATA_OBJEXTS)
-+	if (memcg_data & MEMCG_DATA_OBJEXTS) {
- 		ret += scnprintf(kbuf + ret, count - ret,
- 				"Slab cache page\n");
-+		goto out_unlock;
-+	}
+ #ifdef KVM_ARCH_NR_OBJS_PER_MEMORY_CACHE
+ static inline void *mmu_memory_cache_alloc_obj(struct kvm_mmu_memory_cache *mc,
+@@ -881,7 +883,8 @@ static void kvm_mmu_notifier_release(struct mmu_notifier *mn,
+ 	int idx;
  
--	memcg = page_memcg_check(page);
-+	if (memcg_data & MEMCG_DATA_KMEM) {
-+		objcg = (void *)(memcg_data & ~OBJEXTS_FLAGS_MASK);
-+		memcg = objcg ? obj_cgroup_memcg(objcg) : NULL;
-+	} else {
-+		memcg = (void *)(memcg_data & ~OBJEXTS_FLAGS_MASK);
-+	}
- 	if (!memcg)
- 		goto out_unlock;
+ 	idx = srcu_read_lock(&kvm->srcu);
+-	kvm_flush_shadow_all(kvm);
++	kvm_arch_flush_shadow_all(kvm);
++	kvm_arch_guest_memory_reclaimed(kvm);
+ 	srcu_read_unlock(&kvm->srcu, idx);
+ }
  
-@@ -525,7 +533,7 @@ static inline int print_page_owner_memcg(char *kbuf, size_t count, int ret,
- 	cgroup_name(memcg->css.cgroup, name, sizeof(name));
- 	ret += scnprintf(kbuf + ret, count - ret,
- 			"Charged %sto %smemcg %s\n",
--			PageMemcgKmem(page) ? "(via objcg) " : "",
-+			(memcg_data & MEMCG_DATA_KMEM) ? "(via objcg) " : "",
- 			online ? "" : "offline ",
- 			name);
- out_unlock:
 -- 
 2.53.0
 
