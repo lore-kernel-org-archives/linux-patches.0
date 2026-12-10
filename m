@@ -1,55 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910653;
-	b=MlxD8x8O7tAsgFVTB8HJ0TtZo1NpyzkQXsXsIFJWw/VeenZc4GtFZjmzs4J0I+2QpTd7
-	 nFq3f+/j1x0VpUO7iKsAAV7oL9xZfIeNXufCTsESVEvSn1MvGALXXFx3SjSEbs/bG5LRV
-	 u3vVeQsu6g0FUCJLun7xLw6MQrIvlA+yGt5sca2ZvYHORtOpm39LEhIVXnwQCfYw1IpBn
-	 lzq5BA09V3mq7c32u5FIraVMelwIYvu3bGWPYWxnM85AMW407wzSpeEhAAjkP1v+z23YZ
-	 i03sL33dJ5aile8EhNx3mrAYaQGt5dIhvjzWWqlm2Z5xovsKsysUDXmre1XBkGhHCcw==
+	t=1796910656;
+	b=fKOLHtJ/FoscaVv3crj4FcgOB/RXxFtD+FL6gWT1KeGUMIQE1mWzkyzondSIQpySQoNM
+	 uoxYkiMnJTLnbZGsE8EXKtx4kIw3JEfwLZ5RFINSxaDBncqktyMDckucmeMRNYs3zE1BM
+	 nNEUSeR6Bgp/UzDHWfYSt5Hk9UO4+PgzOt1y+WflbgtwAb2YEkh9oynGm2mp3S5qkmWDn
+	 4boKBuZTFSwqP468YanquIVC6IQSDNgWv2YEKTE+ZwjhUIedp0OZqlXz9M8HORR6F9QVS
+	 dxFjaymApZV3WE7dqPJPemQ5O9LEqTYA0SEPsm+RthXDkjDv97NmU9EiDlcfowkBXtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910653;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910656;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=MguUI12cGIftztX/0otMcIeOyr6cdLnKuGmQg6X/H8g=;
-	b=UZURC4NEbdhypi5nG9CJ2H/wVr5NnjG8+0usow9gsNrDv1qVf86eDUaTAW7yCC3DpCc9
-	 W1DhOXON6ttWTTEcfLMdqiix9fvIF6bxJXqVNe7Q1vRfPudXIAnzRoikgWfT2CyDHDI20
-	 rMLJur9Abg0pSm+xYDsjq1czxF1nIxV4647xDPDz/u9eA4aXiSHKd4tb1abhV4PoTyCOL
-	 sNn8mzO5W4ElJ3MK7zuU5Indcq2XQMJx1Srr5IfmgAiISnH9WbWmCb6zZ6tsE4MFrNtcs
-	 aGIi0Zlwnsa5AXQbp6ND82naxOQYlCogL+1RFUXFUL3rA5nZZBUUIHiR1M7EjonTkSw==
+	bh=hxqGQazyZcx+5XlxUR4+NZTexupVOT9mYguAWFF0saI=;
+	b=lLNQYTeMoKJi8MomCx88MGXyhIomZRcbRTYfjbQoOrGzKmRKpwGhLbj/wXvdllk4TB3k
+	 vMRNKYcSbsEX0zFqUp1SjaW8+N3g0jm1KUS9VDh35OSGgYltjaqgEE0HsEuJRKyOYKm4u
+	 s5hA1x1fTJWlwm1xc93rWOookHBpNI5sze27id5IGpP20J+X7Kr7tsgZ9DR5xWP+MT1bY
+	 St270vgXI/MjA1ivLD4ANATo3u62Oru23TKq+eFiBFZVkQidZt7CsafEmK2iODv+lt6r6
+	 4xL3l+92XZyNyRj9s/R+T9ragQ5IER1eNTo8r8re7kQNCmDIvc7gqFLHL3HWNHRg7Xw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rdyPZPhX;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="R/5QKmsC";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F899606A31A;
-	Thu, 10 Dec 2026 13:50:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E09F6606A31A;
+	Thu, 10 Dec 2026 13:50:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rdyPZPhX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B3061F0092B;
-	Thu, 10 Dec 2026 13:50:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=R/5QKmsC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C27F1F00A04;
+	Thu, 10 Dec 2026 13:50:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910652;
-	bh=MguUI12cGIftztX/0otMcIeOyr6cdLnKuGmQg6X/H8g=;
+	s=korg; t=1796910655;
+	bh=hxqGQazyZcx+5XlxUR4+NZTexupVOT9mYguAWFF0saI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=rdyPZPhXrw8YmTxUqjP9WFN3TJ9ptVgktcxSci+Z8mhxkvfjjaELTyJ5ys/ioLgWB
-	 63bD0jijxqmggZ0WBDSkuHc5pEeNmjfrn94TRYoKW/GZDSsi6VeVUnQhu6FxxM2bHO
-	 1qAyA3+otkGAqVKBzPzlciBRm56IenNiLepM9eDg=
+	b=R/5QKmsCKZC1ZNd+0YC4LrawN26R/V+qOAgwTcOXcvqt2R+TjB9v5/DEUKWMSS5Ol
+	 rrdmsBSlUjZcCpoSmpzkCOZPKtW5bFzhd+hftvrFCk2AIrw6YDnb9czzIHpZFsp+xn
+	 GxMwSTStHwBW1Wsr3tPhvd+NMpFJIvpLN1nTbqPs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	syzbot+11542ff1d167fdffa1fc@syzkaller.appspotmail.com,
-	Jinning Zhang <25031212117@stu.xidian.edu.cn>,
-	Bin Yu <byu@xidian.edu.cn>,
-	Haoli Zhang <26031212468@stu.xidian.edu.cn>,
+	Cen Zhang <zzzccc427@gmail.com>,
 	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 188/509] Bluetooth: RFCOMM: hold port reference during TTY registration
-Date: Thu, 10 Dec 2026 14:35:35 +0100
-Message-ID: <20261210134028.356217941@linuxfoundation.org>
+Subject: [PATCH 7.3 189/509] Bluetooth: RFCOMM: Hold the listener across child unlink
+Date: Thu, 10 Dec 2026 14:35:36 +0100
+Message-ID: <20261210134028.381984322@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -71,130 +68,162 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Haoli Zhang <26031212468@stu.xidian.edu.cn>
+From: Cen Zhang <zzzccc427@gmail.com>
 
-[ Upstream commit 3f785ac73b3abdc9c2f8353df4c5565fac7f1bc0 ]
+[ Upstream commit 22d1972f683493227c5c07da3c90daa232e644f8 ]
 
-rfcomm_dev_add() registers the TTY after __rfcomm_dev_add() has made
-the device visible through rfcomm_dev_list. A concurrent TTY open can
-acquire a reference to the newly listed device while registration is
-still in progress. For RFCOMM_RELEASE_ONHUP devices,
-rfcomm_tty_install() can drop the initial tty_port reference. A
-subsequent close can then free dev while rfcomm_dev_add() is still
-using it.
+rfcomm_sk_state_change() saves the listener pointer, unlinks a closed
+unaccepted child, and then notifies the listener. Once the child is no
+longer on the accept queue, listener release can finish without waiting
+for that callback:
 
-Hold an extra tty_port reference across TTY registration and the
-remaining initialization. If registration fails, drop the initial
-reference only if the TTY has not already taken it, then drop the
-registration reference. Save the device id before dropping the
-registration reference so the return path does not access dev after it
-may have been freed.
+  RFCOMM callback                   Listener release
+  lock child socket
+  save parent
+  bt_accept_unlink(child)
+                                    drain the empty accept queue
+                                    drop the last listener reference
+  parent->sk_data_ready(parent)
 
-The DLC state callback can run before tty_dev is published. Publish
-tty_dev with WRITE_ONCE() and use READ_ONCE() in the shutdown and
-reparent paths. Skip reparenting while tty_dev is unavailable;
-rfcomm_dev_add() calls the reparent helper again after publishing it.
+Take a listener reference before unlinking and release it after the
+notification. Track that reference separately from SOCK_ZAPPED so a
+different state does not release a reference it never acquired. Drop
+the DLC lock before either socket can be destroyed.
 
-Fixes: 5b899241874d ("Bluetooth: Release RFCOMM port when the last user closes the TTY")
-Reported-by: syzbot+11542ff1d167fdffa1fc@syzkaller.appspotmail.com
-Closes: https://syzbot.org/bug?extid=11542ff1d167fdffa1fc
-Co-developed-by: Jinning Zhang <25031212117@stu.xidian.edu.cn>
-Signed-off-by: Jinning Zhang <25031212117@stu.xidian.edu.cn>
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Haoli Zhang <26031212468@stu.xidian.edu.cn>
+The excerpt below retains the headline and stack traces.
+
+Keep the socket reference across accept-queue unlink, as commit
+4bd0b274054f ("Bluetooth: fix UAF in bt_accept_dequeue()") does for
+the dequeued socket.
+
+KASAN report as below:
+
+    BUG: KASAN: slab-use-after-free in rfcomm_sk_state_change+0x3a4/0x3f0
+    Read of size 8 at addr ffff88810bc8b188 by task krfcommd/75
+
+    Call Trace:
+     <TASK>
+     dump_stack_lvl+0x93/0xd0
+     print_report+0xce/0x630
+     ? rfcomm_sk_state_change+0x3a4/0x3f0
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? __virt_addr_valid+0x20d/0x410
+     ? rfcomm_sk_state_change+0x3a4/0x3f0
+     kasan_report+0xe0/0x110
+     ? rfcomm_sk_state_change+0x3a4/0x3f0
+     rfcomm_sk_state_change+0x3a4/0x3f0
+     __rfcomm_dlc_close+0x1a6/0x6d0
+     rfcomm_run+0x1b7c/0x5390
+     ? __pfx_rfcomm_run+0x10/0x10
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? __pfx_woken_wake_function+0x10/0x10
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? lock_release+0xc8/0x280
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? trace_hardirqs_on+0x18/0x160
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? __kthread_parkme+0x175/0x220
+     ? __pfx_rfcomm_run+0x10/0x10
+     kthread+0x34f/0x460
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? __pfx_kthread+0x10/0x10
+     ret_from_fork+0x659/0x940
+     ? __pfx_ret_from_fork+0x10/0x10
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? __switch_to+0x74f/0xf80
+     ? __pfx_kthread+0x10/0x10
+     ret_from_fork_asm+0x1a/0x30
+     </TASK>
+
+    Allocated by task 513:
+     kasan_save_stack+0x33/0x60
+     kasan_save_track+0x14/0x30
+     __kasan_kmalloc+0xaa/0xb0
+     __kmalloc_noprof+0x2d7/0x770
+     sk_prot_alloc+0x13e/0x260
+     sk_alloc+0x37/0xb40
+     bt_sock_alloc+0x40/0x3b0
+     rfcomm_sock_alloc.constprop.0+0x56/0x290
+     rfcomm_sock_create+0xe6/0x170
+     bt_sock_create+0x171/0x330
+     __sock_create+0x2c4/0x730
+     __sys_socket+0x141/0x210
+     __x64_sys_socket+0x77/0xc0
+     do_syscall_64+0x115/0x6a0
+     entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+    Freed by task 515:
+     kasan_save_stack+0x33/0x60
+     kasan_save_track+0x14/0x30
+     kasan_save_free_info+0x3b/0x60
+     __kasan_slab_free+0x5f/0x80
+     kfree+0x307/0x580
+     __sk_destruct+0x64f/0x790
+     sk_destruct+0xb3/0xd0
+     __sk_free+0xdd/0x370
+     sk_free+0x51/0x80
+     rfcomm_sock_kill+0x108/0x310
+     rfcomm_sock_release+0x122/0x1a0
+     __sock_release+0xb8/0x270
+     sock_close+0x21/0x30
+     __fput+0x39f/0xa60
+     fput_close_sync+0xff/0x200
+     __x64_sys_close+0x8c/0xf0
+     do_syscall_64+0x115/0x6a0
+     entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
 Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/bluetooth/rfcomm/tty.c | 34 ++++++++++++++++++++--------------
- 1 file changed, 20 insertions(+), 14 deletions(-)
+ net/bluetooth/rfcomm/sock.c | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
 
-diff --git a/net/bluetooth/rfcomm/tty.c b/net/bluetooth/rfcomm/tty.c
-index 3a61c45b5b51c..309d54dab1dea 100644
---- a/net/bluetooth/rfcomm/tty.c
-+++ b/net/bluetooth/rfcomm/tty.c
-@@ -127,9 +127,10 @@ static bool rfcomm_dev_carrier_raised(struct tty_port *port)
- static void rfcomm_dev_shutdown(struct tty_port *port)
+diff --git a/net/bluetooth/rfcomm/sock.c b/net/bluetooth/rfcomm/sock.c
+index e91a129a67baf..2f43c75350350 100644
+--- a/net/bluetooth/rfcomm/sock.c
++++ b/net/bluetooth/rfcomm/sock.c
+@@ -65,7 +65,8 @@ static void rfcomm_sk_data_ready(struct rfcomm_dlc *d, struct sk_buff *skb)
+ static void rfcomm_sk_state_change(struct rfcomm_dlc *d, int err)
+ 	__must_hold(&d->lock)
  {
- 	struct rfcomm_dev *dev = container_of(port, struct rfcomm_dev, port);
-+	struct device *tty_dev = READ_ONCE(dev->tty_dev);
+-	struct sock *sk = d->owner, *parent;
++	struct sock *sk = d->owner, *parent, *parent_ref = NULL;
++	bool kill;
  
--	if (dev->tty_dev && dev->tty_dev->parent)
--		device_move(dev->tty_dev, NULL, DPM_ORDER_DEV_LAST);
-+	if (tty_dev && tty_dev->parent)
-+		device_move(tty_dev, NULL, DPM_ORDER_DEV_LAST);
+ 	if (!sk)
+ 		return;
+@@ -82,6 +83,9 @@ static void rfcomm_sk_state_change(struct rfcomm_dlc *d, int err)
+ 	parent = bt_sk(sk)->parent;
+ 	if (parent) {
+ 		if (d->state == BT_CLOSED) {
++			/* Keep the listener alive across unlink. */
++			sock_hold(parent);
++			parent_ref = parent;
+ 			sock_set_flag(sk, SOCK_ZAPPED);
+ 			bt_accept_unlink(sk);
+ 		}
+@@ -95,11 +99,14 @@ static void rfcomm_sk_state_change(struct rfcomm_dlc *d, int err)
  
- 	/* close the dlc */
- 	rfcomm_dlc_close(dev->dlc, 0);
-@@ -173,6 +174,11 @@ static void rfcomm_reparent_device(struct rfcomm_dev *dev)
- {
- 	struct hci_dev *hdev;
- 	struct hci_conn *conn;
-+	struct device *tty_dev = READ_ONCE(dev->tty_dev);
-+
-+	/* The connection can become active before TTY registration completes. */
-+	if (!tty_dev)
-+		return;
+ 	release_sock(sk);
  
- 	hdev = hci_get_route(&dev->dst, &dev->src, BDADDR_BREDR);
- 	if (!hdev)
-@@ -188,7 +194,7 @@ static void rfcomm_reparent_device(struct rfcomm_dev *dev)
- 	 * guarantee the sysfs device has been added ...
- 	 */
- 	if (conn && device_is_registered(&conn->dev))
--		device_move(dev->tty_dev, &conn->dev, DPM_ORDER_DEV_AFTER_PARENT);
-+		device_move(tty_dev, &conn->dev, DPM_ORDER_DEV_AFTER_PARENT);
- 
- 	hci_dev_unlock(hdev);
- 	hci_dev_put(hdev);
-@@ -319,7 +325,7 @@ static int rfcomm_dev_add(struct rfcomm_dev_req *req, struct rfcomm_dlc *dlc)
- {
- 	struct rfcomm_dev *dev;
- 	struct device *tty;
--	int id;
-+	int err, id;
- 
- 	BT_DBG("id %d channel %d", req->dev_id, req->channel);
- 
-@@ -329,28 +335,28 @@ static int rfcomm_dev_add(struct rfcomm_dev_req *req, struct rfcomm_dlc *dlc)
- 		return PTR_ERR(dev);
+-	if (parent && sock_flag(sk, SOCK_ZAPPED)) {
+-		/* We have to drop DLC lock here, otherwise
+-		 * rfcomm_sock_destruct() will dead lock. */
++	kill = parent && sock_flag(sk, SOCK_ZAPPED);
++	if (kill || parent_ref) {
++		/* Socket destruction takes a DLC lock. */
+ 		rfcomm_dlc_unlock(d);
+-		rfcomm_sock_kill(sk);
++		if (kill)
++			rfcomm_sock_kill(sk);
++		if (parent_ref)
++			sock_put(parent_ref);
+ 		rfcomm_dlc_lock(d);
  	}
- 
-+	id = dev->id;
- 	tty = tty_port_register_device(&dev->port, rfcomm_tty_driver,
- 			dev->id, NULL);
- 	if (IS_ERR(tty)) {
-+		err = PTR_ERR(tty);
- 		if (!test_and_set_bit(RFCOMM_TTY_OWNED, &dev->status))
--			tty_port_put(&dev->port);
--		tty_port_put(&dev->port);
--		return PTR_ERR(tty);
-+			tty_port_put(&dev->port); /* Drop the initial reference. */
-+		tty_port_put(&dev->port); /* Drop the registration reference. */
-+		return err;
- 	}
- 
--	dev->tty_dev = tty;
-+	WRITE_ONCE(dev->tty_dev, tty);
- 	rfcomm_reparent_device(dev);
--	dev_set_drvdata(dev->tty_dev, dev);
-+	dev_set_drvdata(tty, dev);
- 
--	if (device_create_file(dev->tty_dev, &dev_attr_address) < 0)
-+	if (device_create_file(tty, &dev_attr_address) < 0)
- 		BT_ERR("Failed to create address attribute");
- 
--	if (device_create_file(dev->tty_dev, &dev_attr_channel) < 0)
-+	if (device_create_file(tty, &dev_attr_channel) < 0)
- 		BT_ERR("Failed to create channel attribute");
- 
--	id = dev->id;
--	tty_port_put(&dev->port);
--
-+	tty_port_put(&dev->port); /* Drop the registration reference. */
- 	return id;
  }
- 
 -- 
 2.53.0
 
