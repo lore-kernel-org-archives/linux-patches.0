@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912505;
-	b=eluSSt/pVz8hYGPUbS1X2YDeH3ll5+O5FV79Z32ERqh4NQYUSs5kbLcM9cv2Vcc9hnaN
-	 s3dsEXA/wnc6Jh0HwysSiHn5VqTEGC4PTk1JrXwFTRudyz1xQYqjLEHOim3HAPzF4QFan
-	 Uy3O+Y4HE6BHuelYukfpG4ppQvzXX906RYc14EqBsorV95OoR5YatRYtoZw6asQ523eFW
-	 ug+y7ohNZPwnDAvTrLSCF4TNXAuKLYQGbrjgxAPgLddlZIPHx1s/ILT3t7ZnfpQhH5tTa
-	 OdaWaL9OkKRYvoz6LBlbn+jHz42L1wzK9V6LDoSgrhh1G/VsWDyYoyIRLHFK6hhk7zQ==
+	t=1796912508;
+	b=E/OSWgJ/nwllJVLUwxSuwzE9sxpATkGqde3cvd4kTqW1dKqe0Iyb6Dm0ndAJNLqNzYEh
+	 alG1//4+mi/NAiAXNozohEt4sxleUgNukx0zsuF+eGZRtgTMgdETGcYqqS98WVLIG4dLO
+	 0NegkpopDdfvDSU+5SFhXnewqgiHGDNMPZjZoN9EHGzqI30NMGxiZnVGJbaMxn38OvfuF
+	 MMuspOsteL/obNVXSQRFvuAxaMdMnaWjIB1T0bl+5zdqtqnWiiBcDMIYn8SvHoG6S4isk
+	 RjwjVa59j1c5I6N7Ff6W18DuJJbWsKYmaHF3XWR9jxbxUv9SkqsxIG1Mij2TumdVvNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912505;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912508;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Dn4L04NOT3v0aWTl9UFNZ/poHpW8EF/ywsTAZ2hd6Jo=;
-	b=jVzK5Kg7rsMYTtuNSTIf50ZCbG32iNnuGSekwNdBBWFTOdKvWudxW0Pj8W6i8OS67C8j
-	 HEMdBe4HNlC5m1Ye8I7hgELei/iqu8Uii2l3Wun28pYWH0D6J1JGXQgwnctuga/LEzKwN
-	 UXCxpAAeMg1+0pT5EBYpBaP4MhtdxDhxzcRBQ4wK9LA3o+QHpyYDpP5i+9eNi01epufXF
-	 YtvpqiomOZkI6V8U3W7eEXUckdGeNRduXvqokSLLyACQo8v/IfbX4ODVxG7qIgwt4SfZu
-	 rhKdQ9TjNDhTgRuM2bP9wbV9rGer30hr6f1EjzkE7ewin6G6gbcEwdfmSgzQjw8YIfw==
+	bh=+3H6j+2GJBKvrrTdCBxbNGoxVupm3fzITzVyd8jVsA0=;
+	b=EUYRhAe4HGbO/CbFZTbXGGNlBjJLXJ8/pQT/Ix8JoipKzLrzIe0470qXNRX++GgUDAXb
+	 IGvX25KQrKBJol0m5BVrusSbs/Kac39z1tPJzmyTz8LAPUEkt/WGmGmh7bB5HtoV2Os1E
+	 PouUzzmbux+pnxI8QzyOg3DOSqoqyCtONbUhRuu36KQEKiOBh0s+G7qoK4VSusD+EB7fM
+	 DbI6gvFCxqqYlfRD0bLQcHMKTSFWD8uIkbGPHBLVhaQGErgQRgOyX4Sb0mPwtZRq3IHst
+	 G+/GxZrSo06jCSbFk9efdQhPeAxU3wWeSVcKvV1oqmxgCAHFuBwuD1vwOUMWejNJEgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PMP88Ji8;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UQTpVT3o;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59758606A33C;
-	Thu, 10 Dec 2026 14:21:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05A2B60A2631;
+	Thu, 10 Dec 2026 14:21:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PMP88Ji8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65CE61F00A22;
-	Thu, 10 Dec 2026 14:21:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UQTpVT3o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D3331F00A10;
+	Thu, 10 Dec 2026 14:21:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912504;
-	bh=Dn4L04NOT3v0aWTl9UFNZ/poHpW8EF/ywsTAZ2hd6Jo=;
+	s=korg; t=1796912507;
+	bh=+3H6j+2GJBKvrrTdCBxbNGoxVupm3fzITzVyd8jVsA0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PMP88Ji8fGR1zAa7G5iyhkq56NmTMWogOc0zJrYElO71BkBGW3o42NuF8Cr6DvnhH
-	 A6sP+t1Smxz8mNgf1uLY4Q0wL/x9+mLM3CRI1lOaMwRFVOl4O5uGUk/lp6XVxQ5/d0
-	 eQm7UHIXyvrzumiu7h2/u2ojgMMyu+QpI8tfEypE=
+	b=UQTpVT3okCpzbImmDuPpteUoIE4RS6woTv89+PnT/283UqKUKN/Yt6r1X6fgCHTM+
+	 eFaYzILTKumd5z2HdhWRugl0at/WGfes5lLOCyA54fcAxZrHIuWdmMbxP/Zl7/jSpc
+	 TjKyek1MP8cpd7WmiqQVNK12UN/RgCxXHV6VNMbE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Yunye Zhao <yunye.zhao@linux.alibaba.com>,
-	Stefan Hajnoczi <stefanha@redhat.com>,
-	Jens Axboe <axboe@kernel.dk>,
+	ChunYuZhiQiang <chunyuzhiqiang@yinhe.ht>,
+	Vincent Mailhol <mailhol@kernel.org>,
+	Marc Kleine-Budde <mkl@pengutronix.de>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 337/588] virtio_blk: freeze the virtqueue layout at probe time
-Date: Thu, 10 Dec 2026 14:36:49 +0100
-Message-ID: <20261210134040.656534106@linuxfoundation.org>
+Subject: [PATCH 6.18 338/588] can: dev: can_tdc_fill_info(): dont read automatic TDCV if interface is down
+Date: Thu, 10 Dec 2026 14:36:50 +0100
+Message-ID: <20261210134040.680079452@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -69,110 +69,97 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yunye Zhao <yunye.zhao@linux.alibaba.com>
+From: ChunYuZhiQiang <chunyuzhiqiang@yinhe.ht>
 
-[ Upstream commit d53c1a12ff1cfdb12770ddcfdf5603915d0ba0d8 ]
+[ Upstream commit f5128a76726105f398d7ee70ee523dd4f68d62f4 ]
 
-init_vq() reads the writable num_request_queues and poll_queues module
-parameters both at probe and when recreating virtqueues after suspend
-or reset. However, virtio-blk does not update the blk-mq hardware queue
-count or queue maps on restore.
+The automatic TDCV readback calls into the driver via do_get_auto_tdcv().
+Some drivers, such as xcan_get_auto_tdcv(), read controller registers
+without taking a runtime PM reference, so calling this while the
+interface is down can touch registers whose clocks are gated.
 
-Increasing poll_queues can therefore remove the completion callback
-from a virtqueue still used for interrupt-driven I/O, leaving requests
-uncompleted. Reducing the effective request queue count through
-num_request_queues can instead leave existing hardware contexts
-indexing beyond the reallocated vblk->vqs array.
+Gate do_get_auto_tdcv() on netif_running() in can_tdc_fill_info() and
+adjust can_tdc_get_size() and can_data_bittiming_get_size() so that only
+the automatic TDCV size is skipped when the interface is down. The other
+TDC parameters are still reported, as they are meaningful while the
+interface is down.
 
-Determine the virtqueue count and the split between interrupt-driven
-and polling queues once at probe, and reuse this layout when
-recreating the virtqueues. Changes to these module parameters then
-affect only subsequently probed devices.
+This is a defensive hardening based on code inspection; the automatic
+TDCV path has not been triggered on hardware.
 
-Fixes: 0989c41bed96 ("virtio-blk: add num_request_queues module parameter")
-Signed-off-by: Yunye Zhao <yunye.zhao@linux.alibaba.com>
-Reviewed-by: Stefan Hajnoczi <stefanha@redhat.com>
-Link: https://patch.msgid.link/20261102133740.88919-1-yunye.zhao@linux.alibaba.com
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
-[ sashal: Replaced kmalloc_objs(*vblk->vqs, num_vqs) with kmalloc_array(num_vqs, sizeof(*vblk->vqs), GFP_KERNEL) since the newer helper doesn't exist in this tree. ]
+Signed-off-by: ChunYuZhiQiang <chunyuzhiqiang@yinhe.ht>
+Reviewed-by: Vincent Mailhol <mailhol@kernel.org>
+Fixes: e8060f08cd69 ("can: netlink: add can_priv::do_get_auto_tdcv() to retrieve tdcv from device")
+Link: https://patch.msgid.link/20261027065012.191348-2-chunyuzhiqiang@yinhe.ht
+[mkl: fix open parenthesis alignment]
+Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
+[ sashal: Dropped the CAN XL hunks (xl data bittiming size and PWM size calls) since this branch lacks CAN XL, and kept the non-XL IFLA_CAN_TDC comment while adding the dev argument. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/block/virtio_blk.c | 31 +++++++++++++++++++++++--------
- 1 file changed, 23 insertions(+), 8 deletions(-)
+ drivers/net/can/dev/netlink.c | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/block/virtio_blk.c b/drivers/block/virtio_blk.c
-index 8ee96de512395..b75b5ebbec998 100644
---- a/drivers/block/virtio_blk.c
-+++ b/drivers/block/virtio_blk.c
-@@ -963,16 +963,13 @@ static void virtblk_config_changed(struct virtio_device *vdev)
- 	queue_work(virtblk_wq, &vblk->config_work);
+diff --git a/drivers/net/can/dev/netlink.c b/drivers/net/can/dev/netlink.c
+index f4ab494b91518..7aeeb25c1ec0b 100644
+--- a/drivers/net/can/dev/netlink.c
++++ b/drivers/net/can/dev/netlink.c
+@@ -518,7 +518,8 @@ static int can_changelink(struct net_device *dev, struct nlattr *tb[],
+ 	return 0;
  }
  
--static int init_vq(struct virtio_blk *vblk)
-+/* Keep the queue layout unchanged for the lifetime of the tag set. */
-+static int virtblk_init_queue_layout(struct virtio_blk *vblk)
+-static size_t can_tdc_get_size(struct data_bittiming_params *dbt_params,
++static size_t can_tdc_get_size(const struct net_device *dev,
++			       struct data_bittiming_params *dbt_params,
+ 			       u32 tdc_flags)
  {
--	int err;
--	unsigned short i;
--	struct virtqueue_info *vqs_info;
--	struct virtqueue **vqs;
-+	struct virtio_device *vdev = vblk->vdev;
- 	unsigned short num_vqs;
- 	unsigned short num_poll_vqs;
--	struct virtio_device *vdev = vblk->vdev;
--	struct irq_affinity desc = { 0, };
-+	int err;
- 
- 	err = virtio_cread_feature(vdev, VIRTIO_BLK_F_MQ,
- 				   struct virtio_blk_config, num_queues,
-@@ -990,6 +987,7 @@ static int init_vq(struct virtio_blk *vblk)
- 
- 	num_poll_vqs = min_t(unsigned int, poll_queues, num_vqs - 1);
- 
-+	vblk->num_vqs = num_vqs;
- 	vblk->io_queues[HCTX_TYPE_DEFAULT] = num_vqs - num_poll_vqs;
- 	vblk->io_queues[HCTX_TYPE_READ] = 0;
- 	vblk->io_queues[HCTX_TYPE_POLL] = num_poll_vqs;
-@@ -999,6 +997,20 @@ static int init_vq(struct virtio_blk *vblk)
- 				vblk->io_queues[HCTX_TYPE_READ],
- 				vblk->io_queues[HCTX_TYPE_POLL]);
- 
-+	return 0;
-+}
-+
-+static int init_vq(struct virtio_blk *vblk)
-+{
-+	int err;
-+	unsigned short i;
-+	struct virtqueue_info *vqs_info;
-+	struct virtqueue **vqs;
-+	unsigned short num_vqs = vblk->num_vqs;
-+	unsigned short num_poll_vqs = vblk->io_queues[HCTX_TYPE_POLL];
-+	struct virtio_device *vdev = vblk->vdev;
-+	struct irq_affinity desc = { 0, };
-+
- 	vblk->vqs = kmalloc_array(num_vqs, sizeof(*vblk->vqs), GFP_KERNEL);
- 	if (!vblk->vqs)
- 		return -ENOMEM;
-@@ -1054,7 +1066,6 @@ static int init_vq(struct virtio_blk *vblk)
- 		spin_lock_init(&vblk->vqs[i].lock);
- 		vblk->vqs[i].vq = vqs[i];
+ 	bool tdc_manual = tdc_flags & CAN_CTRLMODE_TDC_MANUAL_MASK;
+@@ -540,7 +541,8 @@ static size_t can_tdc_get_size(struct data_bittiming_params *dbt_params,
  	}
--	vblk->num_vqs = num_vqs;
  
- out:
- 	kfree(vqs);
-@@ -1515,6 +1526,10 @@ static int virtblk_probe(struct virtio_device *vdev)
+ 	if (tdc_flags) {
+-		if (tdc_manual || dbt_params->do_get_auto_tdcv)
++		if (tdc_manual ||
++		    (dbt_params->do_get_auto_tdcv && netif_running(dev)))
+ 			size += nla_total_size(sizeof(u32));	/* IFLA_CAN_TDCV */
+ 		size += nla_total_size(sizeof(u32));		/* IFLA_CAN_TDCO */
+ 		if (dbt_params->tdc_const->tdcf_max)
+@@ -550,7 +552,8 @@ static size_t can_tdc_get_size(struct data_bittiming_params *dbt_params,
+ 	return size;
+ }
  
- 	INIT_WORK(&vblk->config_work, virtblk_config_changed_work);
+-static size_t can_data_bittiming_get_size(struct data_bittiming_params *dbt_params,
++static size_t can_data_bittiming_get_size(const struct net_device *dev,
++					  struct data_bittiming_params *dbt_params,
+ 					  u32 tdc_flags)
+ {
+ 	size_t size = 0;
+@@ -562,7 +565,7 @@ static size_t can_data_bittiming_get_size(struct data_bittiming_params *dbt_para
+ 	if (dbt_params->data_bitrate_const)		/* IFLA_CAN_DATA_BITRATE_CONST */
+ 		size += nla_total_size(sizeof(*dbt_params->data_bitrate_const) *
+ 				       dbt_params->data_bitrate_const_cnt);
+-	size += can_tdc_get_size(dbt_params, tdc_flags);/* IFLA_CAN_TDC */
++	size += can_tdc_get_size(dev, dbt_params, tdc_flags);/* IFLA_CAN_TDC */
  
-+	err = virtblk_init_queue_layout(vblk);
-+	if (err)
-+		goto out_free_vblk;
-+
- 	err = init_vq(vblk);
- 	if (err)
- 		goto out_free_vblk;
+ 	return size;
+ }
+@@ -599,7 +602,7 @@ static size_t can_get_size(const struct net_device *dev)
+ 	size += sizeof(priv->bitrate_max);			/* IFLA_CAN_BITRATE_MAX */
+ 	size += can_ctrlmode_ext_get_size();			/* IFLA_CAN_CTRLMODE_EXT */
+ 
+-	size += can_data_bittiming_get_size(&priv->fd,
++	size += can_data_bittiming_get_size(dev, &priv->fd,
+ 					    priv->ctrlmode & CAN_CTRLMODE_FD_TDC_MASK);
+ 
+ 	return size;
+@@ -677,7 +680,7 @@ static int can_tdc_fill_info(struct sk_buff *skb, const struct net_device *dev,
+ 		if (tdc_manual) {
+ 			tdcv = tdc->tdcv;
+ 			err = 0;
+-		} else if (dbt_params->do_get_auto_tdcv) {
++		} else if (dbt_params->do_get_auto_tdcv && netif_running(dev)) {
+ 			err = dbt_params->do_get_auto_tdcv(dev, &tdcv);
+ 		}
+ 		if (!err && nla_put_u32(skb, IFLA_CAN_TDC_TDCV, tdcv))
 -- 
 2.53.0
 
