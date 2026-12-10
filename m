@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913841;
-	b=nPO+PyKyssOsgUwnmzsJgEzh+TBOrEPes+UP8IlnEVgdIl/QWtnhqCBjfHhlncYddaDA
-	 zufb8hCfg2HLIfBTewleAbbEzsfcgw5m2aDc+HHYmTajG5YmenAWvQxeKOkYI01sjN4RY
-	 AMjlQWPnZ6bc+rm93MEWmUwo3bsd6H4xineliSh9Tz3sK0o3bDnkMsS8F6tjz6WmcomXe
-	 Cer8d2glRIVDdN+SgHmOGzQ5Iqru1LpWPMAroB0BK/JRzUG0zY8CXjAXpvVhUa5biBlLb
-	 m5ZJiZ4cAI6VaQjZLiUakaWTe1L+OZ40gqUlTUFtx3LPY+ukmIg8A+l6Sv4A3Z9vwdg==
+	t=1796913844;
+	b=D0yNenWAGIQ2wb8LOUVp7LpbUr4J8FFpqWRN10EV92GvIcFS1eWG+VdpkgeOLTqo9/3S
+	 IIsRPEJAzE45rDp3zlSCdcOZ0hilV4IlFqsOOzpvaV9b3gH76+P6SULGONFLji4ZHYBBu
+	 rCxK2yqfEDfwb6JSlc9ThRO45wPjp4/MUULXCRl16fQ2dkeSwPiEwBPvABBysEKXUv+Zi
+	 +Y5SdqgvO/NcfHfKZ48/yyKFw9yLq9CdoDhrRGuQPrUK/EmkDn6/c6XeOn4nEh3cfXgmQ
+	 020hPsKosFmUWfqn6eho1d7qtm5vw95H1hnOdJWd2DITqKt8OtDB8I1bvtY0Os0VYfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913841;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913844;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=WSCXzlRMBsKYulZVx+0Qr2AHfNXQk45fCSrFrzIJ8Cw=;
-	b=2BAIJTQYJnXiCOHy6u0GJ2xTgXTtDpbAki5foctgm+6QddAuDyz94prjUFkrCfNWpaLn
-	 a/NsXvJ3hpfi5F4IfyU92fj7eMqG9ehq8Vhfo+dago7H0K3jjWxOeX90BVjr22zY2+W0u
-	 MBFR9cXa8Wt9/rST1eDS1FmNnhAPJvKH2Aq7gwfHPzqsyMsnzNnq6cuiA6lw8AAZl2li1
-	 Ye27hFuItxwco/MJs+ULDJB/IS1Q7wMYC76Ro7ydE3S9dIs/NMousAeTE3TD+d7WjU8GW
-	 FfyH1RoV8klV9jL+ZYbGhu0IwsBNqr9Mi1nSirmd1s10FJgew0wmpMFh+5KpFMlfGkg==
+	bh=xNER37oFftRD4pmmcmY4l6Z1hyXH0OzijAHDNUYuWvA=;
+	b=1z7rmnqEqBvxM7sYcI7XAvrVx7efYJESbwFvs/KImcLVCosdUmIO9RBlS4yBsMfq655z
+	 xxxwrvb+tdqqMwYAHfiOhzOCkhk98gkvmk4tmfbACxJY4dxqrKkwEROg4XCd8QR+mUUxW
+	 OZuVovkH40lo6bbn3ZX8cJfdlubk/bqbG72HWpPeBe5O3PJ7YcxhyaGYpfvFU6Y1IlB1j
+	 EudMrj0FtqRE4pxVUa+3mFqWoUDwZj/FohzbAsvzflJbN7N5Hw8HqWEYB1pdg9pOMpQki
+	 IaE9AWUThyTQUtpTK6/V1cvWGNrn9NlYnEOvmKnyjbVhGOgKrZ7rHrsiuqCRtW60Hiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=T8ZtM8Fq;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MDiYEwc4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7542606A31A;
-	Thu, 10 Dec 2026 14:44:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E4C6606A336;
+	Thu, 10 Dec 2026 14:44:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=T8ZtM8Fq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 198F21F0092B;
-	Thu, 10 Dec 2026 14:44:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MDiYEwc4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2AD81F0092B;
+	Thu, 10 Dec 2026 14:44:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913841;
-	bh=WSCXzlRMBsKYulZVx+0Qr2AHfNXQk45fCSrFrzIJ8Cw=;
+	s=korg; t=1796913844;
+	bh=xNER37oFftRD4pmmcmY4l6Z1hyXH0OzijAHDNUYuWvA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=T8ZtM8FqQZ7gCLtcvB/NZRKq7GMOlHv07P1/fkROxL9k6eTzUtnkkhAwooX9e9BBn
-	 A18NqVG2rIz214nvJeH/Rh0X82mpo5ZtDfN67eXlDPSf0IMlMR7JvqUNJa9wBpdQmW
-	 frfm3atFY4PKneTdV7fNMlLbGpsHuUKa/ObPlpMs=
+	b=MDiYEwc4qLYueIOYOGHpAlG2Uu4dHrv3rPEvwGisV6ElXgvCUoCxRdxTAqwqUbRI2
+	 mFnLhP7TcXRvVsA4YDPbiezKeDXtB+DW1/WlJNPWOOBsKbMwfrQWhlEPny6W27Zo/B
+	 IS2ZEsIDHG+12eEHTXZYsu8Prv9nOXSCe/WD3GZM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	Maxime Ripard <mripard@kernel.org>,
 	Louis Chauvet <louis.chauvet@bootlin.com>,
+	Matthew Brost <matthew.brost@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 053/592] drm/managed: Add DRM-managed alloc_ordered_workqueue
-Date: Thu, 10 Dec 2026 14:32:04 +0100
-Message-ID: <20261210134033.698423505@linuxfoundation.org>
+Subject: [PATCH 6.12 054/592] drm: Simplify drmm_alloc_ordered_workqueue return
+Date: Thu, 10 Dec 2026 14:32:05 +0100
+Message-ID: <20261210134033.726456386@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -69,60 +68,56 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Louis Chauvet <louis.chauvet@bootlin.com>
+From: Matthew Brost <matthew.brost@intel.com>
 
-[ Upstream commit c367b772e6d89d8c7b560c7df7e3803ce6b8bcea ]
+[ Upstream commit 86c947b363f003153768d879ee15f8358cbf29c5 ]
 
-Add drmm_alloc_ordered_workqueue(), a helper that provides managed ordered
-workqueue cleanup. The workqueue will be destroyed with the final
-reference of the DRM device.
+Rather than returning ERR_PTR or NULL on failure, replace the NULL
+return with ERR_PTR(-ENOMEM). This simplifies error handling at the
+caller. While here, add kernel documentation for
+drmm_alloc_ordered_workqueue.
 
-Reviewed-by: Thomas Zimmermann <tzimmermann@suse.de>
-Reviewed-by: Maxime Ripard <mripard@kernel.org>
-Link: https://patchwork.freedesktop.org/patch/msgid/20250116-google-vkms-managed-v9-3-3e4ae1bd05a0@bootlin.com
-Signed-off-by: Louis Chauvet <louis.chauvet@bootlin.com>
+Cc: Louis Chauvet <louis.chauvet@bootlin.com>
+Signed-off-by: Matthew Brost <matthew.brost@intel.com>
+Reviewed-by: Louis Chauvet <louis.chauvet@bootlin.com>
+Link: https://lore.kernel.org/r/20250702232831.3271328-2-matthew.brost@intel.com
+[ sashal: Backport omits the vkms_crtc.c hunk because this tree's vkms uses plain alloc_ordered_workqueue() rather than the drmm helper; the drm_managed.h change is identical to upstream. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/drm_managed.c |  8 ++++++++
- include/drm/drm_managed.h     | 12 ++++++++++++
- 2 files changed, 20 insertions(+)
+ include/drm/drm_managed.h | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/drm_managed.c b/drivers/gpu/drm/drm_managed.c
-index 79ce86a5bd67a..cc4c463daae7c 100644
---- a/drivers/gpu/drm/drm_managed.c
-+++ b/drivers/gpu/drm/drm_managed.c
-@@ -310,3 +310,11 @@ void __drmm_mutex_release(struct drm_device *dev, void *res)
- 	mutex_destroy(lock);
- }
- EXPORT_SYMBOL(__drmm_mutex_release);
-+
-+void __drmm_workqueue_release(struct drm_device *device, void *res)
-+{
-+	struct workqueue_struct *wq = res;
-+
-+	destroy_workqueue(wq);
-+}
-+EXPORT_SYMBOL(__drmm_workqueue_release);
 diff --git a/include/drm/drm_managed.h b/include/drm/drm_managed.h
-index f547b09ca0239..53017cc609ac6 100644
+index 53017cc609ac6..72bfac002c062 100644
 --- a/include/drm/drm_managed.h
 +++ b/include/drm/drm_managed.h
-@@ -127,4 +127,16 @@ void __drmm_mutex_release(struct drm_device *dev, void *res);
- 	drmm_add_action_or_reset(dev, __drmm_mutex_release, lock);	     \
- })									     \
+@@ -129,14 +129,25 @@ void __drmm_mutex_release(struct drm_device *dev, void *res);
  
-+void __drmm_workqueue_release(struct drm_device *device, void *wq);
-+
-+#define drmm_alloc_ordered_workqueue(dev, fmt, flags, args...)					\
-+	({											\
-+		struct workqueue_struct *wq = alloc_ordered_workqueue(fmt, flags, ##args);	\
-+		wq ? ({										\
-+			int ret = drmm_add_action_or_reset(dev, __drmm_workqueue_release, wq);	\
-+			ret ? ERR_PTR(ret) : wq;						\
-+		}) :										\
-+			wq;									\
-+	})
-+
+ void __drmm_workqueue_release(struct drm_device *device, void *wq);
+ 
++/**
++ * drmm_alloc_ordered_workqueue - &drm_device managed alloc_ordered_workqueue()
++ * @dev: DRM device
++ * @fmt: printf format for the name of the workqueue
++ * @flags: WQ_* flags (only WQ_FREEZABLE and WQ_MEM_RECLAIM are meaningful)
++ * @args: args for @fmt
++ *
++ * This is a &drm_device-managed version of alloc_ordered_workqueue(). The
++ * allocated workqueue is automatically destroyed on the final drm_dev_put().
++ *
++ * Returns: workqueue on success, negative ERR_PTR otherwise.
++ */
+ #define drmm_alloc_ordered_workqueue(dev, fmt, flags, args...)					\
+ 	({											\
+ 		struct workqueue_struct *wq = alloc_ordered_workqueue(fmt, flags, ##args);	\
+ 		wq ? ({										\
+ 			int ret = drmm_add_action_or_reset(dev, __drmm_workqueue_release, wq);	\
+ 			ret ? ERR_PTR(ret) : wq;						\
+-		}) :										\
+-			wq;									\
++		}) : ERR_PTR(-ENOMEM);								\
+ 	})
+ 
  #endif
 -- 
 2.53.0
