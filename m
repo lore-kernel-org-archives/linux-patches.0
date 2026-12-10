@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910088;
-	b=YccrARaodvUn1LsGvLLjYDHDZ/ipzhBMYWPluXkmEBESXMnRzoIsUcK7Ru/CVRFwRtAk
-	 YdkIeTxg4+0uCYnOnDovgzvYL5AW32j8LtKxF7dM3Lo0Ei0k7X2zc8HEKz6nggdc+OwoH
-	 C8flyRwco3MHmLiONW3RmutzHLwHNkvD63GnY2YlDzKw2uWyuDJeSDBCG8ga/Z8JoLrr8
-	 Nw/tb+CER6H01aH+kcipecsOeqpEC5YjmuR9LfKbXXnNoHMZ3nB8X5RnhGdh2otVGHwUN
-	 kbxWLRHSUthHW3BGOnI266eh+/SIjX3vZbjCTOm9gP1qapvx/kGKjgXfxz5t0tg3lkQ==
+	t=1796910090;
+	b=gjK5onjusZ6YUvy/uEAGaTg7VBTbWFvSYiAMwdT8akA500vuOOOynMjKUW/me2ap9nej
+	 z6lF7wQbkD49qVU5GuQtQUHw7W+wlSX3V/Ci6PNl+AE1riUAsKH5+lnkRG+bkvG6abyPI
+	 oHvRFvnH/NWx5TCqZAOVIDtiGdyL2Z5NmEDXreV2XODSSUc87QIWb9u/ft7Ak0BgRWa45
+	 doxsr74Oo4LR+HKKLY7WbL5LJeiNLtgGlse/UxvBq0NBGDn8Zvlz9+Io5SoQHbLjTxgts
+	 vGz7N1/whxEFir4s+obEBhSTVQqJvE6zDCZU6GXVa1MNe7ckPBRegx3+8CZH8xAkwyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910088;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910090;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=SV/mcSRcdHIeKZz5ph1T+jvF6AhvEesu4apml+gwISU=;
-	b=cMaYNTxJCYvBrOIjwMpE5rrqLf0Feyfcv/GdkT3dtNxAnS5wPweQkDg47Z3WwqiRaIFm
-	 s2fcrEDBcjyBh8LrGPKFbCnddcEeUjApZZb1bQ2hRau9O3rV3Q3P7NBf1RZu8g8kXcO6M
-	 VfIAC1cOaLiH/ZE6A6mQBOaIhMxj5POu6ro781VDo1ZP69uDALtrOjbBzSJhvKKKVmYbX
-	 LHiVf+8ANQlqdt/K7GXnzSnGwvLa6YF03rb6W3SZ8wGs4MrW//FSUBil+kEBSaoEWXTfa
-	 jSUvYDdCLQH2sVng3csLpiZhNeKrej2GyC8Z8SDhXjItvhMbeHuaA/D8S7nLBh4wI9w==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=LsdcDCexuTW45vOSu4SbXcag+VaUOXC637yd2QD2RPc=;
+	b=qN2C3+pNnFDjwxGKUA6GwJcDtgtJI31G1tKZtl1v4zL7ahe0ZoRQpYZ+82QWxg385+ZN
+	 5iJadVJ0SkahvyZegyK6fkTmAt6i23ABgojTkrDFoDd36MklnksZcPUO8fpY712FVTVkX
+	 Wn4k0ptzG1RQkIo8IDp6DB9XAtpPyVaOY7lvpZPzVWB9WPKSH7dQbKY9PO/bwOq/CcIp6
+	 alpgl+2zgZZoQ0hLWuO2A7foPXyfzrwkQaRq0/KA36mjG9duIXLlQnOFsu39bxFb+zOzG
+	 uq+QWcxnbupKrxoU/G7cmlJhEHsdMAi0Csce/UjfIXUElsUDXLzOmgfPsNjfvfiw4NQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FdKpN98p;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KzekP3W8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14E8B606A32D;
-	Thu, 10 Dec 2026 13:41:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3475606A329;
+	Thu, 10 Dec 2026 13:41:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FdKpN98p
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 477C41F00A07;
-	Thu, 10 Dec 2026 13:41:27 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KzekP3W8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1851C1F00A06;
+	Thu, 10 Dec 2026 13:41:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910087;
-	bh=SV/mcSRcdHIeKZz5ph1T+jvF6AhvEesu4apml+gwISU=;
+	s=korg; t=1796910090;
+	bh=LsdcDCexuTW45vOSu4SbXcag+VaUOXC637yd2QD2RPc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FdKpN98p/hMKh0H++BOVIfS7JxS4AsvydAJ1DHKzBpdUon+vJD/Amy2vfpoRvG1qf
-	 cZ/ZJtLLfh02/xsffUmlIFRdpf5cIloh1BP3J0cqFlRCaJolMSf3oR0IzMwx3uGlfg
-	 ytfHjwvPkUfcfDadx0wnZnhj+Icq+0woCcYAR21A=
+	b=KzekP3W8zJ+dez+utk6FufczNjjBY7BBRXtZHEewgzjkdjp33g2nC2SsJsR52cxxb
+	 TRccWFpwVnlRZibcAtK7rtaF5allfAXX9Vvu2U9eVNZGaIRJQvggcFhlVK/3cxHUQD
+	 O0nagnLMb0Kz6oSVDHyEE9ZzZBjDfe4Mj5A4E/h8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Shao Mingyin <shao.mingyin@zte.com.cn>,
-	Keith Busch <kbusch@kernel.org>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Thadeu Lima de Souza Cascardo <cascardo@igalia.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 001/443] nvme: reject invalid reconnect_delay sysfs values
-Date: Thu, 10 Dec 2026 14:33:24 +0100
-Message-ID: <20261210134019.870708513@linuxfoundation.org>
+Subject: [PATCH 6.1 002/443] drm/amdgpu: clear the entire mapping when partially unmapping
+Date: Thu, 10 Dec 2026 14:33:25 +0100
+Message-ID: <20261210134019.914625811@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -62,59 +63,67 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.1-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Shao Mingyin <shao.mingyin@zte.com.cn>
+From: Thadeu Lima de Souza Cascardo <cascardo@igalia.com>
 
-commit f92fe8dea19c743eb9e4d998ae0384344dd40091 upstream.
+commit 8b899b15cb3f210f476e044760f0208f3182f9a5 upstream.
 
-nvme_ctrl_reconnect_delay_store() stores whatever kstrtou32() accepted
-into opts->reconnect_delay without validating it.  The nvme-fabrics
-option parser refuses reconnect_delay values that are zero or negative,
-and the rest of the driver relies on that: nvme_ctrl_loss_tmo_store()
-computes
+When we partially clear a BO mapping, we only add the partially unmapped
+region to the freed list. That will update the page table to clear that
+mapping and leave the other endpoints mapped.
 
-	opts->max_reconnects = DIV_ROUND_UP(ctrl_loss_tmo,
-					    opts->reconnect_delay);
+However, we move the endpoints to the invalids list. When later closing
+that BO, it will simply free the mapping and not clear the GPU page
+tables.
 
-Writing 0 to reconnect_delay and then a positive value to ctrl_loss_tmo
-therefore divides by zero in the kernel.  In addition, a value larger
-than INT_MAX is truncated to a negative int in the assignment and
-silently bypasses the checks done by the fabrics parser.
+Drop the optimization and clear the entire mapping from the page tables.
+As the endpoints are already in the invalids list, when that BO mapping
+needs to be accessed, the page tables will be updated.
 
-Reject zero and values that do not fit into the signed int field.
+Though that may clear, then write page table entries and even lead to
+new page table allocations in certain situations, those would already
+happen in the clear path.
 
-This is a backport to 6.1.y, where the attribute is still defined in
-drivers/nvme/host/core.c and drivers/nvme/host/sysfs.c does not exist.
-The validation is unchanged.
+When measuring a given workload, it was noticed an extra allocation in
+less than 10% of the cases, but no noticeable extra latency. In any
+case, correctness is more important and this fixes the scenario
+described.
 
-Fixes: 764075fdcb2f ("nvme: expose reconnect_delay and ctrl_loss_tmo via sysfs")
+Fixes: 387f49e54672 ("drm/amdgpu: fix clear_all and replace handling in the VM (v2)")
+Reviewed-by: Christian König <christian.koenig@amd.com>
+Signed-off-by: Thadeu Lima de Souza Cascardo <cascardo@igalia.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit 3940c19c6371c54a2a503431a4ad736c75cc56ac)
 Cc: stable@vger.kernel.org
-Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
-Signed-off-by: Keith Busch <kbusch@kernel.org>
+Signed-off-by: Thadeu Lima de Souza Cascardo <cascardo@igalia.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/nvme/host/core.c | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c | 6 ------
+ 1 file changed, 6 deletions(-)
 
-diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
-index f35165aa0bb7b..2188472be3ac2 100644
---- a/drivers/nvme/host/core.c
-+++ b/drivers/nvme/host/core.c
-@@ -3785,6 +3785,9 @@ static ssize_t nvme_ctrl_reconnect_delay_store(struct device *dev,
- 	if (err)
- 		return err;
- 
-+	if (!v || v > INT_MAX)
-+		return -EINVAL;
-+
- 	ctrl->opts->reconnect_delay = v;
- 	return count;
- }
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
+index 3f2b0f192ef41..240089053cf49 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
+@@ -1675,12 +1675,6 @@ int amdgpu_vm_bo_clear_mappings(struct amdgpu_device *adev,
+ 	list_for_each_entry_safe(tmp, next, &removed, list) {
+ 		amdgpu_vm_it_remove(tmp, &vm->va);
+ 		list_del(&tmp->list);
+-
+-		if (tmp->start < saddr)
+-		    tmp->start = saddr;
+-		if (tmp->last > eaddr)
+-		    tmp->last = eaddr;
+-
+ 		tmp->bo_va = NULL;
+ 		list_add(&tmp->list, &vm->freed);
+ 		trace_amdgpu_vm_bo_unmap(NULL, tmp);
 -- 
 2.53.0
 
