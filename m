@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914739;
-	b=3omBaY/R/4SqocchsJJzqfzx899MUCBolsjkr47yC1bsXFbjgQA3T4NwxAF+0nWk/3Uy
-	 XEG6dUr9pnNbX/zFbYHwpk8w+4mXrRiXrOSbQeebvJhmx7UcVZcrUv7fAIrznrXLSOhrt
-	 h45+EZQOTcZVwY6mBK2ZXDBhFbfLWWcjmSWMZ6mURq56TrQ4NZht9U5A/d0RJq2Kk0PrB
-	 zIwwvhsflxc2pqr2mLaZcHEawZd4sWnyIjjTKcxAxsXN5fM2OrU/0dLzMtByB0V+DWOt9
-	 LysAc4LBaINJRkGPKWZXjvv346IZauFpa9h/yHVwG/aMyK78A9AsmgVy8vij9y4h1hg==
+	t=1796914742;
+	b=BCz9y55hTlWNi7juPbZtgN0CYQQ68eiTn/TCxoi76MbK8CkAvoHidqR5VP1EMpg0kNar
+	 pTidy2hP60k56WBGkat01OQCPZBuK/WoWdXad9BiD2WvB/VF91/n2Ak0G3Akoi+kMgMIH
+	 oMtgbMAN5tOxrXu52X9tDdZE4EznFhnV11vBUgMA/lHgVdPkFRdAkf+dkQgk7lOkNYuPv
+	 XHsnk6ItuaL4v3pSRRePuCr78CmYXDb3CBdY3mtyvScNX2H9M37oV2ygtsFKTKJ8k8/p9
+	 ud7bI970/64Iah5dTe1fAfxKUpHl7s7TXSCiG3LjDcZlLbfXxkoqYPhMqxEhTh0TN6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914739;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914742;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=H3S9TQAzSuByaRqWjq9q0WJMwmOCt3GPsdUYIzw27Lc=;
-	b=4KmhDO6HYeXVwL4y6+zzrL5fVTX2p4Aqjpi0MGmcxParYsB74xKMw052ScpkKDQnwsmZ
-	 fx1R8GRY6Qkps5jU1uaQf0tIeNoLwG4jWXy3waVzk0m3/nNDJlpaReaJ/FMerOz9auMGZ
-	 U4u+Us+i4J095xAA4PdzvspycD5X7/zhcTUI9QcbYnB+LjWXHM4KgoPFt/SdXO64c8E5Y
-	 pviOr+/9jdqo46CAtKlyPnoBZvjVXyjNgyTVyKG24m7Jh20Q3mVMuf/slWUFyZsDJnnYz
-	 o41RWxn31Z8FhH2ViC5pfjnlXha37VWHVnIgYcnpiMPgCGxjoGhkeFvI4+HHPJuQM7w==
+	bh=AvL+c/Pp/83XVsK2wEcobGAn3R6wyVHeNui2M//vZH4=;
+	b=JRBbX8ssCoTT/H+ZxO4kxZ4jEZ8o4bFUFsq5eZFWIu0t45HTGqovwk3PXUcfh8Snr86G
+	 IP7k665eSx9bwneIhOurzohS6mA9PKiFxcief9BuHKnzX7hq9RS2nfW8IyiyC4Eyl6iyL
+	 hYpZeVG2ABDa6sSZ+5bmblE+b2y312Q5fO9q+Jp0F3GkuGeGLaSInpU4DhwHRVKKFBi4t
+	 GBG3zRANzAipibBXUbK7n2WdQkHu29qXrAwS0HosZCJD74ZrypIb+UGMTxXtL9JoI1jud
+	 G3LeUS3CqaNab6QlP/gAF7vfD0hwmkCDPABtggtzdeKCvLOUmLSjzZDv6Gtaun8sS9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mGi2E9op;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="EO/guJT1";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 036DC606A33F;
-	Thu, 10 Dec 2026 14:58:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2169E60A262E;
+	Thu, 10 Dec 2026 14:59:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mGi2E9op
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57BDC1F00A04;
-	Thu, 10 Dec 2026 14:58:58 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EO/guJT1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1EE981F00A11;
+	Thu, 10 Dec 2026 14:59:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914738;
-	bh=H3S9TQAzSuByaRqWjq9q0WJMwmOCt3GPsdUYIzw27Lc=;
+	s=korg; t=1796914741;
+	bh=AvL+c/Pp/83XVsK2wEcobGAn3R6wyVHeNui2M//vZH4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mGi2E9opXcjKtXVgUdzmYa0T/llIY7c8VPNSHCnNTTj7D4Fa4fZuqytjuPBb+oyDr
-	 dTQ+iUTwLRP2Bn0qsnk4IEq6qZy7OFIWt0ErcIKwVWP7eka0qK2uEGBKj5rFXnqyt9
-	 hHb+4UiVTzY1SBXaIn3Q1gQOrZ9b7rEBKz+Mquyk=
+	b=EO/guJT1eUU+/9YccvvJfR/E5ZnIoWmZ3vo/XInJZidGj1csSgFhBSJ7/Aw8A+X04
+	 +8RHWwsmP5y66HzhnXVJju/Yf3VTkQHEvvnHO5Jl8CjMYg+tcE6EYOEG4ZQmTq/+Xc
+	 P8RYJ+Xz92X92AEgqvjuYzClV5rhh42Hjga7gk28=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Qu Wenruo <wqu@suse.com>,
-	Filipe Manana <fdmanana@suse.com>,
-	David Sterba <dsterba@suse.com>,
+	Jude Gyimah <jude.gyimah87@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 375/592] btrfs: zstd: prevent leak of workspace below maximum level
-Date: Thu, 10 Dec 2026 14:37:26 +0100
-Message-ID: <20261210134041.847686407@linuxfoundation.org>
+Subject: [PATCH 6.12 349/592] ASoC: rockchip_pdm: select REGMAP_MMIO
+Date: Thu, 10 Dec 2026 14:37:00 +0100
+Message-ID: <20261210134041.228265472@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -69,48 +68,50 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Filipe Manana <fdmanana@suse.com>
+From: Jude Gyimah <jude.gyimah87@gmail.com>
 
-[ Upstream commit bb66a38f5812f2c04abd4eb6e586a12b5a95172a ]
+[ Upstream commit 420c7918a61b97b8cd99e402e7e5a857edb097ee ]
 
-When putting a workspace we always protect the workspace for the maximum
-level from reclaim, since it can be used not just for that level but as
-well for any level below it. However the logic is flawed because if we do
-the put for a workspace at level 10 for example (maximum is level 15) and
-there is currently no idle workspace for the maximum level because all
-are currently being used, we don't add the workspace to the LRU list and
-that can result in leaking it if we don't get more compression or
-decompression requests for level 10 or any level below 10.
+rockchip_pdm calls __devm_regmap_init_mmio_clk, which
+drivers/base/regmap/regmap-mmio.c provides under REGMAP_MMIO.
 
-Fix this by skipping the addition to the LRU list only if the level of
-the workspace matches the maximum level too (besides the list of idle
-workspaces for the maximum level being empty).
+  rockchip_pdm.c:(.text+0xef4): undefined reference to
+    `__devm_regmap_init_mmio_clk'
 
-Fixes: 3f93aef535c8 ("btrfs: add zstd compression level support")
-Reviewed-by: Qu Wenruo <wqu@suse.com>
-Signed-off-by: Filipe Manana <fdmanana@suse.com>
-Reviewed-by: David Sterba <dsterba@suse.com>
-Signed-off-by: David Sterba <dsterba@suse.com>
-[ sashal: Changed the maximum-level check to compare workspace->level with compression level 15 instead of its zero-based index 14. ]
+The driver can be built into vmlinux while REGMAP_MMIO is a module, in
+which case the symbol is not there at link time.
+
+Select rather than depend on: REGMAP_MMIO has no prompt of its own and is
+only ever enabled by a select, so a depends on would leave
+SND_SOC_ROCKCHIP_PDM unselectable.
+
+Reproduced on v7.3, x86_64, with CONFIG_SND_SOC_ROCKCHIP_PDM=y and
+CONFIG_REGMAP_MMIO=m.
+
+Found with kreach, a static check that compares what Kconfig allows
+against the symbols the compiled objects actually reference.
+
+Fixes: fc05a5b22253 ("ASoC: rockchip: add support for pdm controller")
+Signed-off-by: Jude Gyimah <jude.gyimah87@gmail.com>
+Link: https://patch.msgid.link/20261103132537.3717496-4-jude.gyimah87@gmail.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/btrfs/zstd.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ sound/soc/rockchip/Kconfig | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/fs/btrfs/zstd.c b/fs/btrfs/zstd.c
-index 732a84c0f6b1e..9b3e60663f464 100644
---- a/fs/btrfs/zstd.c
-+++ b/fs/btrfs/zstd.c
-@@ -328,7 +328,8 @@ void zstd_put_workspace(struct list_head *ws)
- 	/* A node is only taken off the lru if we are the corresponding level */
- 	if (workspace->req_level == workspace->level) {
- 		/* Hide a max level workspace from reclaim */
--		if (list_empty(&wsm.idle_ws[ZSTD_BTRFS_MAX_LEVEL - 1])) {
-+		if (workspace->level == ZSTD_BTRFS_MAX_LEVEL &&
-+		    list_empty(&wsm.idle_ws[ZSTD_BTRFS_MAX_LEVEL - 1])) {
- 			INIT_LIST_HEAD(&workspace->lru_list);
- 		} else {
- 			workspace->last_used = jiffies;
+diff --git a/sound/soc/rockchip/Kconfig b/sound/soc/rockchip/Kconfig
+index 7fea1557fed54..d0f081179d5bf 100644
+--- a/sound/soc/rockchip/Kconfig
++++ b/sound/soc/rockchip/Kconfig
+@@ -25,6 +25,7 @@ config SND_SOC_ROCKCHIP_I2S_TDM
+ 
+ config SND_SOC_ROCKCHIP_PDM
+ 	tristate "Rockchip PDM Controller Driver"
++	select REGMAP_MMIO
+ 	select SND_SOC_GENERIC_DMAENGINE_PCM
+ 	select RATIONAL
+ 	help
 -- 
 2.53.0
 
