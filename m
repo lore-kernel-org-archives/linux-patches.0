@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914702;
-	b=p4bo6hErqIAmXwCLDq4nLLz6Y3xnWfW/G3OowAwI+3XU6pQvFKh0aUW0myjYYB+ByEuc
-	 x2RcBpYCNcHT4jVgAORYjDty3GDVsYKh6kgFOQqZQru02x+lFjwL9+sFsN+PiBJP1THIu
-	 HhmOwYfLpjcAq6zfxuV6cR/dudInzFuVjhmOzdnCxzOr7mEYDs/CXoLVz9dK7PhuoXodr
-	 yTP4w6IyNyZLE5X2dSe2TFtKg2oqEviUUSapUZ01/XtgrgFUOp/hBCD6z0+7iJ16PYjJ+
-	 rm30sS/8/ugUFFl1RoOTSwnGgQ7p40BMD+jNuqxGri+uAMLoGxE2DSzYKt2kGpKfahA==
+	t=1796914705;
+	b=gfl04YnfU3dVdpL/YNYm/NY8TLPF/XtjRCfmq1MdS+pIHiRslxzMNti9tLh7AJJ+gFxc
+	 dupw1ViCdo3BHomdsbRYF8lgmUFcgcOyrLjHEZtyHn0iaCwckb8WNO6j8v/CfnaH7M73p
+	 KdmtRerqUl5IShb+ExbYH6PDQpDW/i/U7+xNs7YZCjQtLGlhieRuinh8YvQkZZ07VmRYt
+	 j9YoUiTCtziCLHH+ZTsVAO4+xQDz2x9pKlOa/UiMdT7mycWGFAAxEaObPir/BVG/Zdl9d
+	 yvYcIPKKJgxOjUrbaDJuzMTutA3QNqz6Yl843B6htYRwwFlHSIVgoBAYlII4QJzK6iQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914702;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914705;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=sq24X+yA9baleicXNGzLu60PLi0n1aIq8r1omJE+L0g=;
-	b=U+YJRF96AvrF9V4xTmuFQCF6q9TkX3anfZ70DE4SAD2xaMNR4oYOJKkTAw5+Gin33dA9
-	 Q6wpUcc+r/akJXAIl+KSHMi5EsQgatMChzyZJGzrHfLWMJSGpSUg4Kv/fiqkJFla1DHCV
-	 HqsztbORREqFdyQH8ekIi+O3BtUIn6wXYeCBNfoSXNAPo2wPwZyiU+a/hEu+3dTQeCDq8
-	 uq39GIoYt77QgM2VyA3ZxdW4qLFD88UI2RF1NxPGzs3tIjSbtU5TUmOe5itnInokCWTdO
-	 sgZHS3mSlb1TJA9PCndcLFOScfJL4pR2DgG2YhlVwTLU/wYxEFJacqxiK3/wlbEDNtA==
+	bh=tExKtWeCUt7xo7u9167nU3azMBW/tmnYrK2cvcRDQtQ=;
+	b=BivbIPw4qW7KNHoveZTKtV9o2H0L3/8YwgPqw16vWSCgUnqUFeFVWLXL3QsNc89xbUMV
+	 F8DjYCTHZt9YbXojvB7aFwQrzM3rAYqvZiQshN0oz/ATpBruigptTEs3tfbu5Q5bWxvf6
+	 H+dP/lZvwS957EqkYG6aQEskvku4wEP5G/XPsLjyiK/6FubO6l0zZhVo583YHuCY9xu5g
+	 kU7vU62SU978x1vZz90EOFLjORAiKAFhWt7abJTQJSbGgShdDDXmK2k+OkehL0oJ/Pk/5
+	 PyJko0ggV5zBtDFQvnyTApD+MXsYWUKRNUjcoYYQam2fvv1eESLojfyc2G77vb5S0kA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QTz98s6b;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=w2JikTxW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BB4D606A31D;
-	Thu, 10 Dec 2026 14:58:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64A1B60A2606;
+	Thu, 10 Dec 2026 14:58:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QTz98s6b
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBE351F00A04;
-	Thu, 10 Dec 2026 14:58:21 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=w2JikTxW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B99D11F00936;
+	Thu, 10 Dec 2026 14:58:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914702;
-	bh=sq24X+yA9baleicXNGzLu60PLi0n1aIq8r1omJE+L0g=;
+	s=korg; t=1796914705;
+	bh=tExKtWeCUt7xo7u9167nU3azMBW/tmnYrK2cvcRDQtQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QTz98s6buU/KzLiLCH4orVCZMJGcqPWJsU44JjmDBTTnJdUHidTu62cUoM3mu/wSV
-	 ynKgZAOWjL1cXWbSuMs03sp5QHtaINhvoYhPYiMEJIOCnn3UjG+rlus9hV5GrGJbKX
-	 Y5sIrnsT7+E5vsyIgBGlhh//J2cYAAlCbt7gGHSM=
+	b=w2JikTxW1heRHeNmvgogrN7LWSQPsWuqiFv2+0eehoEeEzSseRwmTo1CcL2fJa8Sj
+	 m7vuWa1tpn+oIZGYyGMeBWa6ZJeEcF7D+rN3eFkBQIT0aPapErg47HtiUvO3iNo8U6
+	 yB3OwgiayVfZ3xEFzP/Vbzb29vbLlVxzssYTBcsY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chuck Lever <cel@kernel.org>,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>,
+	Nickolai Zeldovich <nickolai@csail.mit.edu>,
+	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
+	Ingo Molnar <mingo@kernel.org>,
+	Juri Lelli <juri.lelli@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 363/592] libfs: end offset readdir at positions past DIR_OFFSET_EOD
-Date: Thu, 10 Dec 2026 14:37:14 +0100
-Message-ID: <20261210134041.562904425@linuxfoundation.org>
+Subject: [PATCH 6.12 364/592] sched/deadline: Fix this_bw on class change of a dying task
+Date: Thu, 10 Dec 2026 14:37:15 +0100
+Message-ID: <20261210134041.587130762@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -68,43 +70,55 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Christian Brauner <brauner@kernel.org>
+From: Nickolai Zeldovich <nickolai@csail.mit.edu>
 
-[ Upstream commit 45eb9737058fa78a73f17a5da55c8cb482c6d5bb ]
+[ Upstream commit 0c93e25ef11a9dee43f6076bd1f09771dc2b167e ]
 
-offset_dir_llseek() takes any position up to LONG_MAX but
-offset_readdir() only skips the walk for DIR_OFFSET_EOD itself. For a
-position past it mas_find_rev() starts the walk at the highest offset
-in the directory. So an lseek() past the end makes the next
-getdents64() return the whole directory again.
+Moving a SCHED_DEADLINE task out of the class with sched_setscheduler(2)
+after it stored TASK_DEAD in do_task_dead(), but before __schedule()
+dequeued it, subtracts its bandwidth from the runqueue's this_bw twice.
+this_bw then stays short until reboot: __sub_rq_bw() warns about the
+underflow or about running_bw > this_bw, and GRUB reclaim for
+SCHED_FLAG_RECLAIM tasks on that CPU is miscomputed.
 
-Before commit b9b588f22a0c ("libfs: Use d_children list to iterate
-simple_offset directories") the walk went up from the position and
-found nothing past the end, and dcache_readdir() returns nothing there
-either. So only walk for positions below DIR_OFFSET_EOD.
+The class change dequeues the still queued task with DEQUEUE_SAVE, which
+removes its bandwidth from running_bw and this_bw. switched_from_dl()
+then calls task_non_contending(), which, if the 0-lag time has passed,
+removes it from this_bw again because the task is TASK_DEAD. That
+removal is meant for the dying task's own DEQUEUE_SLEEP dequeue, which
+has removed nothing before it.
 
-Fixes: b9b588f22a0c ("libfs: Use d_children list to iterate simple_offset directories")
-Link: https://patch.msgid.link/20261101-work-libfs-offset_readdir-v2-3-c621125b56d1@kernel.org
-Reviewed-by: Chuck Lever <cel@kernel.org>
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Do the TASK_DEAD removal only on that dequeue path.
+
+Reproduced under QEMU on x86_64 and riscv64 by moving exiting deadline
+tasks to SCHED_OTHER in a loop; with this patch there is no warning.
+
+Fixes: 8fd27231c330 ("sched/deadline: Track the "total rq utilization" too")
+Signed-off-by: Nickolai Zeldovich <nickolai@csail.mit.edu>
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Acked-by: Juri Lelli <juri.lelli@redhat.com>
+Tested-by: Juri Lelli <juri.lelli@redhat.com>
+Link: https://patch.msgid.link/20261025124657.836229-1-nickolai@csail.mit.edu
+[ sashal: Replaced the upstream Boolean parameter check in task_non_contending() with dl_task(p). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/libfs.c | 2 +-
+ kernel/sched/deadline.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/fs/libfs.c b/fs/libfs.c
-index 028f2cf729d5d..b4664a864689d 100644
---- a/fs/libfs.c
-+++ b/fs/libfs.c
-@@ -559,7 +559,7 @@ static int offset_readdir(struct file *file, struct dir_context *ctx)
+diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
+index 2da68de709135..4061d23104912 100644
+--- a/kernel/sched/deadline.c
++++ b/kernel/sched/deadline.c
+@@ -453,7 +453,7 @@ static void task_non_contending(struct sched_dl_entity *dl_se)
+ 			if (!dl_task(p) || READ_ONCE(p->__state) == TASK_DEAD) {
+ 				struct dl_bw *dl_b = dl_bw_of(task_cpu(p));
  
- 	if (!dir_emit_dots(file, ctx))
- 		return 0;
--	if (ctx->pos != DIR_OFFSET_EOD)
-+	if (ctx->pos < DIR_OFFSET_EOD)
- 		offset_iterate_dir(file, ctx);
- 	return 0;
- }
+-				if (READ_ONCE(p->__state) == TASK_DEAD)
++				if (dl_task(p) && READ_ONCE(p->__state) == TASK_DEAD)
+ 					sub_rq_bw(dl_se, &rq->dl);
+ 				raw_spin_lock(&dl_b->lock);
+ 				__dl_sub(dl_b, dl_se->dl_bw, dl_bw_cpus(task_cpu(p)));
 -- 
 2.53.0
 
