@@ -1,58 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917591;
-	b=qSFwE1KVttxYwlsD7wpBaG1FHN0EsRmNfnXEvTpcMbVqJrhyZoqrUYa6q6L60p/6JVyX
-	 BsbisBtebDMugqnKqmuvCzM3EooUljCSa1MDDL9Pu0wgvle8gnnI6Zj8wXjGJ8aEF7DgX
-	 lyNYb+PkUqOfhMUXjKdqVZcfoxRh1C93h3EELiscLcCLW74Rcvsvr1qRFlRrjAvr+bdAb
-	 T/pCfFqy8leOVeIDkdBfBJ9yoOBqI+E7spJBagrPpx+d/LMSf90calgE3TvnKK/RXSJwD
-	 gRT6kITqEIqmZX4eJixvsvHAPKVbMgC4xyHrn9ywDNNNfIWNfQChsrlfi9IMqrLadCg==
+	t=1796917595;
+	b=DRPKeMPQcQve2YgA5m9J5tXZYtFZgOKV8EIOPcJDnGuFfhzqOOseS3LFhRl/KYnOhZfd
+	 QfhW09xfk5X7S6x0fGYIzXbE/5Kx0TstFWmbGFrHyfcPyDEQk4MShsXrjBQs5oF9xm3v/
+	 RJmhFZQFz6UXxDFDdV+ZNeiFMCJwtAi3KG8CT+2loPMKlx3I85r+5rq+UI47YRYuaXaCC
+	 2dl0qMvpBMLdTdU4RHPVywa5QeXFW5WI9eXm90hml4Beqnhu7BcmMgxthQm8RKn+7ggI1
+	 Ugmkzl4UulZo32ItLztgsty70TDAh8xzs324J1SnLLVioS/e5FRpBMmfBWQpMB21XjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917591;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917595;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ynpS4PRxHIQPBnAun+N7nMU/MjmMzaP82utxGp/q99g=;
-	b=paK/liMTtGRa9zbEx869uruovOQ6DFAtVyujeaCeJwkfpp48Rl6QAYks2QvZqoT2x/zl
-	 zlAjzgIvQBUKyFnTlwTkBATZTxiFPmmy+TIJX+SUQhA7Eyt4+zE4l4OjLv2jcW2fUWwdC
-	 atBzUDRLTPa3YXMxd0B5U3fjRBVHw7Sor2CAvOWzIVn2PuF2eqfQNo3BexM0+nI4I466M
-	 92+rE0f81WpRBdGN4JizE9ZBnw9ArWqnaWk651KuQ4myLPdgxHnCpry4999Pw/U1bbPAX
-	 0y5brnA1bIoXjTQb+g9ZeMeLMZlhnqKIs7J/wFQ7AMojmPEScNJm7PGCaU7/WsJU/ug==
+	bh=mY/PYA3TX9tMcIp4DIp9OIhXGb0YCnHQF1jEizP3W04=;
+	b=i81lt1m8yTF8NlzmyxEl6D2nsyOkAcSB62k/luhC1WYcKKPjLuUQO2p1ODf8mbhelUoE
+	 ge8G30iEWf4Xn0c8i4VBrnWET2iFaXDvk8TcEdJNqtRpmqV0sEl+6YVfkv7x0//qgI7nH
+	 kXdWxxZprcpaKzyyHMTC2cg2Jc7cR61XFFJiDU5crdaAmYZgVuvs0DWNK1YSuB1hNXvG1
+	 lhL+Kn+EUqjCQow3dArdo6laegkxNR+Yo4EC8C1TSXHunpLTGM3nG2MfAxPvJ5vVi65dB
+	 AZhd2PUxGgw/vIrlgYGyE64xPp5hUf1jPyOEpCZcgmgiFSKArxu2gwT8CgOr7YPyM7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0EF0S4Qc;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NGfnrz8l;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7B17606A31A;
-	Thu, 10 Dec 2026 15:46:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54B2A606A31A;
+	Thu, 10 Dec 2026 15:46:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0EF0S4Qc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E9AD1F00936;
-	Thu, 10 Dec 2026 15:46:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NGfnrz8l
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 034971F0092B;
+	Thu, 10 Dec 2026 15:46:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917591;
-	bh=ynpS4PRxHIQPBnAun+N7nMU/MjmMzaP82utxGp/q99g=;
+	s=korg; t=1796917594;
+	bh=mY/PYA3TX9tMcIp4DIp9OIhXGb0YCnHQF1jEizP3W04=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=0EF0S4QczLMq8HTca5WLGIV96sN6QdWpbwxI9x9JCJOLgePl5pJJ7W7kYuwWTvKhV
-	 Pqxo4I2EH3UYP6B3u12x8MwmFNu9ZgogVVEE+r3mm+378t5JY8A+dWG7lILllKI5na
-	 YVBWE/mnCCyz77tfuCvLwq/3rdf9UPVRFh3S1BzI=
+	b=NGfnrz8l05DYur01GWBK1rKSgk/2ArnJKret3QlUVoWlgnzz70zg9GSe3liSU4Clk
+	 XTKuUDdTliokomYgumS3O/kYYhgoIoCkHr6BGK06m7hUX5c7ajdlab8e90YpuNDSQU
+	 X1shadSn/f4jShYwwjkoGVrN0a+uNJ5PnuFPpAao=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Qiqi Liu <liuqiqi@kylinos.cn>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
-	Brendan Jackman <brendan.jackman@linux.dev>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Hocko <mhocko@suse.com>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Zi Yan <ziy@nvidia.com>,
+	NeilBrown <neilb@suse.de>,
+	Trond Myklebust <trond.myklebust@hammerspace.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 285/443] mm/page_alloc: apply per-task GFP context in bulk allocator
-Date: Thu, 10 Dec 2026 14:38:08 +0100
-Message-ID: <20261210134027.689526398@linuxfoundation.org>
+Subject: [PATCH 6.1 286/443] NFS: avoid spurious warning of lost lock that is being unlocked.
+Date: Thu, 10 Dec 2026 14:38:09 +0100
+Message-ID: <20261210134027.717707457@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -74,57 +68,84 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Qiqi Liu <liuqiqi@kylinos.cn>
+From: NeilBrown <neilb@suse.de>
 
-[ Upstream commit 1372648980b8524a5747a2732e90b20d3db10c3c ]
+[ Upstream commit ef8d98f20dfc79777d2b66a30926533225dc6efa ]
 
-alloc_pages_bulk_noprof() does not call current_gfp_context(), so per-task
-scoped allocation constraints (PF_MEMALLOC_NOIO, PF_MEMALLOC_NOFS,
-PF_MEMALLOC_PIN) are not applied on the bulk fast path.
+When the NFSv4 state manager recovers state after a server restart, it
+reports that locks have been lost if it finds any lock state for which
+recovery hasn't been successful.  i.e. any for which
+NFS_LOCK_INITIALIZED is not set.
 
-By ignoring PF_MEMALLOC_NOIO and PF_MEMALLOC_NOFS, the allocation can
-theoretically result in a deadlock.
+However it only tries to recover locks that are still linked to
+inode->i_flctx.  So if a lock has been removed from inode->i_flctx, but
+the state for that lock has not yet been destroyed, then a spurious
+warning results.
 
-Ignoring PF_MEMALLOC_PIN also has consequences: without clearing
-__GFP_MOVABLE, prepare_alloc_pages() selects MIGRATE_MOVABLE for the PCP
-list, and a task with PF_MEMALLOC_PIN set receives movable pages from the
-bulk allocator.  Once pinned, these pages can no longer be migrated but
-remain in MOVABLE pageblocks, violating the mobility contract.  This can
-increase fragmentation and interfere with compaction or contiguous-memory
-allocations, eventually surfacing as higher allocation latency or
-allocation failures under memory pressure.
+nfs4_proc_unlck() calls locks_lock_inode_wait() - which removes the lock
+from ->i_flctx - before sending the unlock request to the server and
+before the final nfs4_put_lock_state() is called.  This allows a window
+in which a spurious warning can be produced.
 
-Found via review of the bulk allocation tracepoint hooks [1].
+So add a new flag NFS_LOCK_UNLOCKING which is set once the decision has
+been made to unlock the lock.  This will prevent it from triggering any
+warning.
 
-Link: https://sashiko.dev/#/patchset/20260907120949.418450-1-liuqiqi%40kylinos.cn
-Link: https://lore.kernel.org/all/20260907120949.418450-1-liuqiqi@kylinos.cn/ [1]
-Link: https://lore.kernel.org/20260915074928.327471-1-liuqiqi@kylinos.cn
-Fixes: 387ba26fb1cb ("mm/page_alloc: add a bulk page allocator")
-Signed-off-by: Qiqi Liu <liuqiqi@kylinos.cn>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
-Cc: Brendan Jackman <brendan.jackman@linux.dev>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Michal Hocko <mhocko@suse.com>
-Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: Zi Yan <ziy@nvidia.com>
+Signed-off-by: NeilBrown <neilb@suse.de>
+Signed-off-by: Trond Myklebust <trond.myklebust@hammerspace.com>
+Stable-dep-of: e8433473eca2 ("NFSv4: wake blocking lock waiters when a delegated lock is released")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- mm/page_alloc.c | 1 +
- 1 file changed, 1 insertion(+)
+ fs/nfs/nfs4_fs.h   | 1 +
+ fs/nfs/nfs4proc.c  | 3 ++-
+ fs/nfs/nfs4state.c | 3 ++-
+ 3 files changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index 0ef368f209c27..402c9e739d2e9 100644
---- a/mm/page_alloc.c
-+++ b/mm/page_alloc.c
-@@ -5541,6 +5541,7 @@ unsigned long __alloc_pages_bulk(gfp_t gfp, int preferred_nid,
- 
- 	/* May set ALLOC_NOFRAGMENT, fragmentation will return 1 page. */
- 	gfp &= gfp_allowed_mask;
-+	gfp = current_gfp_context(gfp);
- 	if (!prepare_alloc_pages(gfp, 0, preferred_nid, nodemask, &ac, &gfp, &alloc_flags))
+diff --git a/fs/nfs/nfs4_fs.h b/fs/nfs/nfs4_fs.h
+index 5a52401a60b4a..70f58a07572dc 100644
+--- a/fs/nfs/nfs4_fs.h
++++ b/fs/nfs/nfs4_fs.h
+@@ -149,6 +149,7 @@ struct nfs4_lock_state {
+ 	struct nfs4_state *	ls_state;	/* Pointer to open state */
+ #define NFS_LOCK_INITIALIZED 0
+ #define NFS_LOCK_LOST        1
++#define NFS_LOCK_UNLOCKING   2
+ 	unsigned long		ls_flags;
+ 	struct nfs_seqid_counter	ls_seqid;
+ 	nfs4_stateid		ls_stateid;
+diff --git a/fs/nfs/nfs4proc.c b/fs/nfs/nfs4proc.c
+index 1856667561249..3aac136c403e4 100644
+--- a/fs/nfs/nfs4proc.c
++++ b/fs/nfs/nfs4proc.c
+@@ -7103,12 +7103,13 @@ static int nfs4_proc_unlck(struct nfs4_state *state, int cmd, struct file_lock *
+ 		mutex_unlock(&sp->so_delegreturn_mutex);
  		goto out;
- 
+ 	}
++	lsp = request->fl_u.nfs4_fl.owner;
++	set_bit(NFS_LOCK_UNLOCKING, &lsp->ls_flags);
+ 	up_read(&nfsi->rwsem);
+ 	mutex_unlock(&sp->so_delegreturn_mutex);
+ 	if (status != 0)
+ 		goto out;
+ 	/* Is this a delegated lock? */
+-	lsp = request->fl_u.nfs4_fl.owner;
+ 	if (test_bit(NFS_LOCK_INITIALIZED, &lsp->ls_flags) == 0)
+ 		goto out;
+ 	alloc_seqid = NFS_SERVER(inode)->nfs_client->cl_mvops->alloc_seqid;
+diff --git a/fs/nfs/nfs4state.c b/fs/nfs/nfs4state.c
+index 52903757beacc..dfd61b389d2d5 100644
+--- a/fs/nfs/nfs4state.c
++++ b/fs/nfs/nfs4state.c
+@@ -1662,7 +1662,8 @@ static int __nfs4_reclaim_open_state(struct nfs4_state_owner *sp, struct nfs4_st
+ 		spin_lock(&state->state_lock);
+ 		list_for_each_entry(lock, &state->lock_states, ls_locks) {
+ 			trace_nfs4_state_lock_reclaim(state, lock);
+-			if (!test_bit(NFS_LOCK_INITIALIZED, &lock->ls_flags))
++			if (!test_bit(NFS_LOCK_INITIALIZED, &lock->ls_flags) &&
++			    !test_bit(NFS_LOCK_UNLOCKING, &lock->ls_flags))
+ 				*lost_locks += 1;
+ 		}
+ 		spin_unlock(&state->state_lock);
 -- 
 2.53.0
 
