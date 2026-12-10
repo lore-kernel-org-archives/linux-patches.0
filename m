@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910352;
-	b=iQM58sLSSrjiP80w6bEd3DU1FM4wDx6/0KCVcp7WGZ5NimKEEZ9HhS7ZZ1ZttOdP5uo+
-	 nILjCFT3KoJjzlS4FqdHiVQ80BUY548vjTLS6RoBtQ5S7Hf88x+0Uiu0VjSs/5pVI+Nsh
-	 5vWhl8w53dWhGxNnVtKJlZ/B35ac5xqhnlEQLFsOL9v5VMZbv4vbsPeZCkO3AzP4eTvGO
-	 cuAMT31GbuENbURXlH3KwRVY0OAoeGKlx+6BKLte/Lqt6wEPmd74ClRImTawSWUMMQbf/
-	 v61SiZG1J7RYggtkkLcKhoZLso2XW8gRQpmw1EzK8UkPJJhhI8Tzy9cp6FZrmgIz5Tg==
+	t=1796910355;
+	b=HDULWmbBP3h0LVOTTfBUpDj9p+1oAjLpY7GWwysOOSjDP+6PhZitBkN995z1JlW3XlUV
+	 eJXGuySQyAP1/wkaTxce6li94nu2LG2ghzfpUNoRDt4NqvJGwpL3ooVmiDx9pvw1lIfjG
+	 ESytr1szDPYURgp0AtgldZaBLb6Oto+ohGte5kvS2ZpWNE/J4iQkAKCuOIKoZXwHNigbB
+	 dRgaJGtm4f0GqIuXVfnX0PJfUvzuUq8ilqdCqcDxtN/Y8ibdeLHECLiOE1oozeW8d5WCE
+	 qmoixm31xgOtOw5sTFM4BIK3hA71nyOEaUBODXYfH+HlQkZ+kYrEZxiHyWoPA7JILqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910352;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910355;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Bc8LiGPKdngUXWcJI/Fvq/y1UTYPT2vYU1C3EqY3Xqs=;
-	b=A9XfPHiKnD4R+27A3dwQThCV5tibkDrAM5Lh+0v8FxQmhR9fvr1aOqYl8NJr6mWICKdf
-	 FHu3gPcE/ntJX1llGMsPTMxxF/iGFkeGfHxq29K7X/f9q+bplru0RWAB36ucXB71y0P0f
-	 3Iu9FtaQ9WyOpbS44p+oSTJ6O3HDuyaXAM4xPxFTtYBkAFnsjM8RSRn0Kbe7lCauJqN46
-	 LXZZ5xn2LjVkjoK/cUhCvyRNtE0w68O18ZWNejwYXiAhOJq0chrYiPcZn5yuKq1tf8Pqo
-	 ul+Co9w8TNP4PDU5k6RTRA9fa6ewnJ9C+ELqfY/QBBqGg2R2qPtzrdCA/FAebbqzGYA==
+	bh=ehv4JyQ9PrDZ4twddyJCHjSp17CSbEvmfFQ40U4B4+c=;
+	b=dsyu+HyK7qYmZfA5Wr8Fo7d0AUQCNe6plC4R+zNnzIQJb6J3T6bIa7KbReURdZcYrSd/
+	 CAmbp/7+gqXg5/dP+gnakiAalCeaJltu9Y0RXOhMxE5bYup4p+MfWkWRdwSqAGhVmxi81
+	 eiCl5M+69BkpxcwShtXhJKBm8m1olnmOoBMfXQr60EsYuYJNfQJ1tjRo8waIC5B68VTqZ
+	 pKslqmA8SSI+fQu+4qW/M6QZErDHv8yJFSbc8T4eCrtwYzQ64r+1eHYiLypbOB8M2yzrV
+	 sraIrAow9hTZ7jw26bTzyXRfRfyTwsDe9RkzN0PjRjzuemL8x7zjjX+N4X2vjdcQLXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c6RC5PXQ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DDH+h5jy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ACFD606A329;
-	Thu, 10 Dec 2026 13:45:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 550D9606A32D;
+	Thu, 10 Dec 2026 13:45:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c6RC5PXQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF8E81F0092B;
-	Thu, 10 Dec 2026 13:45:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DDH+h5jy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA70A1F0092B;
+	Thu, 10 Dec 2026 13:45:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910352;
-	bh=Bc8LiGPKdngUXWcJI/Fvq/y1UTYPT2vYU1C3EqY3Xqs=;
+	s=korg; t=1796910355;
+	bh=ehv4JyQ9PrDZ4twddyJCHjSp17CSbEvmfFQ40U4B4+c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=c6RC5PXQDWvlrcknpDZj2jWHn2ZR2sheseX9ZPNn56aalsCMelZ3llIki1JxcGGKe
-	 BPOfwnp5HD1iHH9m4Ds4f+rUmCWHvivOYHBhota7sqb4MxxO+GSx4Msj892AMEqtKy
-	 69QmqEmo3+SpuFrB/ohqm8DjfACZ38v//jtXTYzs=
+	b=DDH+h5jykSsQSo32XvJ7Zw1o0/L+D0fT4sxcpoSxJIJQaKlExrk4NzNyvMKKUuhV6
+	 mapYuxamT4tMfHxyYgNoLFhMzolH7Yt59b1uYxSS1ESsG7YpWDrRODzZUqwQ/wwlV5
+	 WAqkRKiXlgMhh4oxLbsl6aeihQPjHe0LUvFRs6xk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	James Clark <jjc@jclark.com>,
-	Maxime Chevallier <maxime.chevallier@bootlin.com>,
-	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH 7.3 083/509] net: stmmac: dwmac-socfpga: disable split header on Agilex 5
-Date: Thu, 10 Dec 2026 14:33:50 +0100
-Message-ID: <20261210134025.559202810@linuxfoundation.org>
+	Victor Nogueira <victor@mojatatu.com>,
+	Jamal Hadi Salim <jhs@mojatatu.com>,
+	Eyal Birger <eyal.birger@gmail.com>,
+	Steffen Klassert <steffen.klassert@secunet.com>
+Subject: [PATCH 7.3 084/509] net: xfrm: interface: restore dst_orig on every xfrm interface
+Date: Thu, 10 Dec 2026 14:33:51 +0100
+Message-ID: <20261210134025.586784913@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -68,52 +69,182 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: James Clark <jjc@jclark.com>
+From: Jamal Hadi Salim <jhs@mojatatu.com>
 
-commit aad22dd62f2ee666ed8f750a56f94d982240c9ef upstream.
+commit 552253ba07f65a23689423aabede8e56bf1b64c0 upstream.
 
-On Agilex 5, received IPv4 fragments are corrupted when RX checksum
-offload is on.
+Found while auditing the xfrm metadata consumers of a steered packet. One
+of them is an xfrm interface, which restores the original route before the
+xfrm lookup; the swap warned on the metadata dst still installed in the
+skb, and only the collect_md arm restored the route at all.
 
-This was observed as corrupted downloads on a Terasic DE25-Nano over
-a PPPoE connection with TCP MSS not clamped. It can be reproduced by
-running ping -s 2000 to another host on the LAN: ping reports every
-reply as corrupted.
+The issue:
+An xfrm interface takes the if_id and the underlying device either from its
+configuration or, in collect_md mode, from the xfrm metadata on the skb.
+When that metadata also carries the route the packet arrived through,
+xfrmi_xmit2() puts the route back on the skb, because the xfrm lookup takes
+the address family from it. skb_dst_set() expects the dst slot to be empty
+for a reference counted dst and warns when it is not, so the route landed
+over a metadata dst that was still there; a kernel built with
+CONFIG_DEBUG_NET=y panics on the first packet that takes this path when
+panic_on_warn is set.
 
-Agilex 5 has an XGMAC core, and stmmac turns split header on whenever
-RX checksum offload is on.
+Two more defects sit in the same place. An interface with a configured
+if_id never restores the route: it takes the metadata dst as it is, whose
+address family is AF_UNSPEC, so the lookup finds no policy and the packet
+is dropped as a link failure instead of being transformed. And the restore
+moved the route out of the metadata dst, which a clone of the skb shares,
+so the clone that reached the interface first left the original packet with
+nothing to restore.
 
-Set STMMAC_FLAG_SPH_DISABLE for Agilex 5. Other glue drivers set this
-flag already. The same failure with fragmented ping is described in
-commit 47f753c1108e ("net: stmmac: disable Split Header (SPH) for Intel
-platforms"), which noted that according to the DesignWare Ethernet
-QoS (not XGMAC) datasheet, split header is not supported for IPv4
-fragments.
+The same slot overwrite is in the unstable helper a tc-bpf program uses to
+attach that metadata: bpf_skb_set_xfrm_info() records the route as dst_orig
+and installs a per-cpu metadata dst over it. The per-cpu dst is shared by
+every invocation of the program, so the restore cannot keep anything in it.
 
-With the flag set, fragments are received intact.
+The Fix:
+Restore dst_orig in both arms of xfrmi_xmit2(), taking a reference with
+dst_clone() so the metadata dst keeps its own, and empty the counted slot
+with skb_dst_drop() before the route is installed. The helper allocates a
+metadata dst per skb instead of a per-cpu one, so the route it records
+belongs to that skb and is released with it; the per-cpu allocation is no
+longer used and goes away.
 
-Fixes: 93d46ea3e984 ("net: stmmac: socfpga: Agilex5 EMAC platform configuration")
+Conditions to recreate the bug:
+A tc-bpf program that records the route as dst_orig with
+bpf_skb_set_xfrm_info() is self-contained: the overwrite is in the helper,
+so the first packet that calls it panics inside bpf_skb_set_xfrm_info() on
+a CONFIG_DEBUG_NET=y build with panic_on_warn=1.
+
+An interface with a configured if_id shows its own defect without any
+other patch: it drops the packet as a link failure without consulting the
+outbound policy. And a clone made after the metadata was attached consumes
+the route before the original packet arrives.
+
+Fixes: 94151f5aa966 ("xfrm: interface: Add unstable helpers for setting/getting XFRM metadata from TC-BPF")
+Link: https://lore.kernel.org/netdev/DMZJS8O5A4YX.9T2P4DT0DAB7@gmail.com/
 Cc: stable@vger.kernel.org
-Signed-off-by: James Clark <jjc@jclark.com>
-Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Link: https://patch.msgid.link/20261126031300.211248-1-jjc@jclark.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Reviewed-by: Victor Nogueira <victor@mojatatu.com>
+Signed-off-by: Jamal Hadi Salim <jhs@mojatatu.com>
+Reviewed-by: Eyal Birger <eyal.birger@gmail.com>
+Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c |    3 +++
- 1 file changed, 3 insertions(+)
+ include/net/xfrm.h             |    2 --
+ net/core/filter.c              |    8 --------
+ net/xfrm/xfrm_interface_bpf.c  |   19 ++++++++-----------
+ net/xfrm/xfrm_interface_core.c |   22 ++++++++++++----------
+ 4 files changed, 20 insertions(+), 31 deletions(-)
 
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c
-@@ -575,6 +575,9 @@ static void socfpga_agilex5_setup_plat_d
- 	/* Enable TSO */
- 	plat_dat->flags |= STMMAC_FLAG_TSO_EN;
+--- a/include/net/xfrm.h
++++ b/include/net/xfrm.h
+@@ -2370,8 +2370,6 @@ static inline bool xfrm6_local_dontfrag(
+ #if (IS_BUILTIN(CONFIG_XFRM_INTERFACE) && IS_ENABLED(CONFIG_DEBUG_INFO_BTF)) || \
+     (IS_MODULE(CONFIG_XFRM_INTERFACE) && IS_ENABLED(CONFIG_DEBUG_INFO_BTF_MODULES))
  
-+	/* Disable split header */
-+	plat_dat->flags |= STMMAC_FLAG_SPH_DISABLE;
+-extern struct metadata_dst __percpu *xfrm_bpf_md_dst;
+-
+ int register_xfrm_interface_bpf(void);
+ 
+ #else
+--- a/net/core/filter.c
++++ b/net/core/filter.c
+@@ -6342,14 +6342,6 @@ static const struct bpf_func_proto bpf_b
+ 
+ #ifdef CONFIG_XFRM
+ 
+-#if (IS_BUILTIN(CONFIG_XFRM_INTERFACE) && IS_ENABLED(CONFIG_DEBUG_INFO_BTF)) || \
+-    (IS_MODULE(CONFIG_XFRM_INTERFACE) && IS_ENABLED(CONFIG_DEBUG_INFO_BTF_MODULES))
+-
+-struct metadata_dst __percpu *xfrm_bpf_md_dst;
+-EXPORT_SYMBOL_GPL(xfrm_bpf_md_dst);
+-
+-#endif
+-
+ BPF_CALL_5(bpf_skb_get_xfrm_state, struct sk_buff *, skb, u32, index,
+ 	   struct bpf_xfrm_state *, to, u32, size, u64, flags)
+ {
+--- a/net/xfrm/xfrm_interface_bpf.c
++++ b/net/xfrm/xfrm_interface_bpf.c
+@@ -68,16 +68,9 @@ __bpf_kfunc int bpf_skb_set_xfrm_info(st
+ 	if (unlikely(skb_metadata_dst(skb)))
+ 		return -EINVAL;
+ 
+-	if (!xfrm_bpf_md_dst) {
+-		struct metadata_dst __percpu *tmp;
+-
+-		tmp = metadata_dst_alloc_percpu(0, METADATA_XFRM, GFP_ATOMIC);
+-		if (!tmp)
+-			return -ENOMEM;
+-		if (cmpxchg(&xfrm_bpf_md_dst, NULL, tmp))
+-			metadata_dst_free_percpu(tmp);
+-	}
+-	md_dst = this_cpu_ptr(xfrm_bpf_md_dst);
++	md_dst = metadata_dst_alloc(0, METADATA_XFRM, GFP_ATOMIC);
++	if (unlikely(!md_dst))
++		return -ENOMEM;
+ 
+ 	info = &md_dst->u.xfrm_info;
+ 
+@@ -86,7 +79,11 @@ __bpf_kfunc int bpf_skb_set_xfrm_info(st
+ 	skb_dst_force(skb);
+ 	info->dst_orig = skb_dst(skb);
+ 
+-	dst_hold((struct dst_entry *)md_dst);
++	/* The metadata dst releases dst_orig when it is freed, so the
++	 * reference the skb held is stolen rather than dropped. The dst
++	 * allocated above is handed to the skb with its single reference.
++	 */
++	skb_dstref_steal(skb);
+ 	skb_dst_set(skb, (struct dst_entry *)md_dst);
+ 	return 0;
+ }
+--- a/net/xfrm/xfrm_interface_core.c
++++ b/net/xfrm/xfrm_interface_core.c
+@@ -423,6 +423,7 @@ static int xfrmi_rcv_cb(struct sk_buff *
+ static int
+ xfrmi_xmit2(struct sk_buff *skb, struct net_device *dev, struct flowi *fl)
+ {
++	struct xfrm_md_info *md_info = skb_xfrm_md_info(skb);
+ 	struct xfrm_if *xi = netdev_priv(dev);
+ 	struct dst_entry *dst = skb_dst(skb);
+ 	unsigned int length = skb->len;
+@@ -433,25 +434,26 @@ xfrmi_xmit2(struct sk_buff *skb, struct
+ 	int mtu;
+ 
+ 	if (xi->p.collect_md) {
+-		struct xfrm_md_info *md_info = skb_xfrm_md_info(skb);
+-
+ 		if (unlikely(!md_info))
+ 			return -EINVAL;
+ 
+ 		if_id = md_info->if_id;
+ 		fl->flowi_oif = md_info->link;
+-		if (md_info->dst_orig) {
+-			struct dst_entry *tmp_dst = dst;
+-
+-			dst = md_info->dst_orig;
+-			skb_dst_set(skb, dst);
+-			md_info->dst_orig = NULL;
+-			dst_release(tmp_dst);
+-		}
+ 	} else {
+ 		if_id = xi->p.if_id;
+ 	}
+ 
++	/* The metadata dst carries the route the packet is still to be
++	 * transformed for, and the lookup below takes the address family from
++	 * the dst it is given. Put that route back, taking our own reference:
++	 * the metadata dst keeps its own, as a clone of this skb shares it.
++	 */
++	if (md_info && md_info->dst_orig) {
++		dst = dst_clone(md_info->dst_orig);
++		skb_dst_drop(skb);
++		skb_dst_set(skb, dst);
++	}
 +
- 	/* Enable TBS */
- 	switch (plat_dat->tx_queues_to_use) {
- 	case 8:
+ 	dst_hold(dst);
+ 	dst = xfrm_lookup_with_ifid(xi->net, dst, fl, NULL, 0, if_id);
+ 	if (IS_ERR(dst)) {
 
 
