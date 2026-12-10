@@ -1,51 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916558;
-	b=ET6PXAcQNLOqOEHJIGDSCKFoNzzZUakoMw1I0Pf0jtxDkjGfGvNQpvgyxM4xxAyRrDKK
-	 18S6mSdBvmxXqpJ/rPEaqwb0ggG6NGKhR87+tWDfDhIV0f6KcXi103L+PsleXVoHsGo21
-	 etGm1e+jchPIzy8ZugxVKuBVPSzM/yLmxKE3eyrKRLvMxOGDJnBZceK0cJNqLpme101Je
-	 JcYJTCtO6B8Z+DaWFuY5TvD1CuxzudG9vWpdyHAYj95jiZAZ+2auH34Qg7fYWws1grpoq
-	 yhrlxgWv8skCsM7OkPAV8cbCf0xjS94/zZS1yhvAliLhuQ+8qJp3OZQmzxXdxtTNccg==
+	t=1796916560;
+	b=s15ZTJVFniKSrHd66GMY9IOx5Ne3oymYs2eAoPTcclGm7ZMWuPTkaDFanZ9kXJIqt5Ll
+	 aTXKl+WcdxqapxVGxaZdB8gMqGi4tAwb4s+OxVnZzGVhfYmDWrL5ejuoZLfdhjiuhD0a+
+	 WuxifECgdpBCrxVt63Sn1MFhIX8mNQ4jMBJNMoRj4brEo2uFV9Nr1edj0LNFbRzwkWzE5
+	 alvqp5YjretiIdAgokdFPbG/es0134Qb/UZtFNfrKAzQGg9uXiovCMVVQfjgaKFUy2PVy
+	 WlRO5YmttbgWQgvkaMoRc7Qh0uqOr+2zyUFo0KKYCuYlbUr8rIHPt1rhnxIXO3A7s3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916558;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916560;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=1V/lKSx1WuFhQN2V8r17wGfUMt/fgPi23XPq5JV8Fd0=;
-	b=Lbg7B7AIhNe5c7aoUzpNm+Wn/Qp29rT07MPNMRKgAV1WqghpoMURydFR4fMSJ+IAWs9w
-	 J7xmMwU4NIEcMsDtKGW2dXx7K341LeQ6u2f+vj7R2I7mzsrvYXxkaffb76SxgUMoZvIYH
-	 UqSNsrh/EDnOodHkXQ5RwvQNo8Xqze8WoehIx0Ceumh4/94jwMpMkKo30AJnMnF6sV2d1
-	 +fAPKELyQR6g8NFq/hH80dnhBOybzRSygBgFz8j2qfKoZJJOjoeZPS9RTNLfooQoQp7fu
-	 kYWIdB8fPa6k/z7d46PUWOee3AIZGTRwgFM5hE3lmuYxUgEe7PVejd7IaALmXGA0e+g==
+	bh=8FHRsehOzSSGG6jKcG2061wafC5aFkr0skpNrOl9R9U=;
+	b=SAg9LVdY9bdowVTBqyzWGF0fToA17tmzUqSlzbv+1IK7LiSSSmqChTGUI5cuE9DE5vMN
+	 Tt92S6V03VmBwiSGDRxMRyO7h2yKUf1DqdoPsD62vtt7PoBxcStsfNlVjryzHnNUy2iZC
+	 vC/pScJfGimVM+U3SLA5feQfepcbs0O+UDKqWB9idZPXqv8oRuxXIT/8FOXmxcx/cJt6q
+	 8s27USv7/mxyMdToXjQCn0mVPrz8ERcQ5WSZKdWj3pDivu9F2dWz1oaAkxW20dkEgVXdO
+	 JpQ1aH2GIZTuYoBfOuka7Mjc4Arc3e7AYDNUXcI6YH7eRBk0CvC08+u4t52t1fl9iQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tfEZuMmg;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XII+8LwA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1DA4606A31A;
-	Thu, 10 Dec 2026 15:29:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD455606A31A;
+	Thu, 10 Dec 2026 15:29:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tfEZuMmg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48FD91F00A06;
-	Thu, 10 Dec 2026 15:29:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XII+8LwA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 294A81F00A06;
+	Thu, 10 Dec 2026 15:29:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916557;
-	bh=1V/lKSx1WuFhQN2V8r17wGfUMt/fgPi23XPq5JV8Fd0=;
+	s=korg; t=1796916560;
+	bh=8FHRsehOzSSGG6jKcG2061wafC5aFkr0skpNrOl9R9U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=tfEZuMmgDmkQy51XvYNJnBJeU1D7YAXV/OUxLQalfv95JeTdT0fIW2FbinOq+Ipag
-	 6wNKUKchzHCn1ELXucCqVWOfvXRbtVbCOhKNjyLCDE7/LkvVFIi5bPBDL6jBEc8fPY
-	 /JfvxVBpJIq4aGEuIwXPJ/9K4Ka+ZZPmx3yXsIM4=
+	b=XII+8LwAq+Qf2kq+rNbHfMhi5aXZ9REpeRu/y5Nk23K0grg6Y3J/68/lFguw2M6f6
+	 9dRyohigHUZ4VxJFyIFmh23/hYyAONiaY7snFBKAKRJMXTGtbQdlxU0N6Aeeg6RNvn
+	 pXoNEDujMavCXf2hmzIr48/RSrxkD0B9xAbF4re8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
+	Steffen Klassert <steffen.klassert@secunet.com>,
+	"Xiang Mei (Microsoft)" <xmei5@asu.edu>,
+	AutonomousCodeSecurity@microsoft.com,
+	"Cen Zhang (Microsoft Security FORGE Labs)" <blbllhy@gmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 418/502] usb: gadget: f_tcm: Track BOT command kref
-Date: Thu, 10 Dec 2026 14:39:26 +0100
-Message-ID: <20261210134034.261455700@linuxfoundation.org>
+Subject: [PATCH 6.6 419/502] xfrm: hold net_device reference under RCU in bundle creation
+Date: Thu, 10 Dec 2026 14:39:27 +0100
+Message-ID: <20261210134034.285752498@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -67,44 +70,101 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
+From: Cen Zhang (Microsoft Security FORGE Labs) <blbllhy@gmail.com>
 
-[ Upstream commit de92fb3fc2bd20ac9ad267af4dfb075b8e792fbc ]
+[ Upstream commit 9fa903b24b1f46b4ff5443bcd4aca23e5c57f9c1 ]
 
-Set TARGET_SCF_ACK_KREF flag and allow f_tcm to take the BOT command
-reference. A usb request may be canceled, the f_tcm knows this. Let it
-decides if the command should be freed. This is the same as how the UAS
-interface is done.
+xfrm_bundle_create() and xfrm_create_dummy_bundle() read dst->dev into
+a local pointer without taking a device reference, then pass it to
+xfrm_fill_dst(). A concurrent RTM_DELLINK replaces dst->dev via
+dst_dev_put() and frees the old net_device, causing a use-after-free
+when xfrm6_fill_dst() later dereferences the stale dev pointer.
 
-Signed-off-by: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
-Link: https://lore.kernel.org/r/e791c639e91b5d91a8787f5d6902e8c58f1dc172.1733876548.git.Thinh.Nguyen@synopsys.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+  BUG: KASAN: slab-use-after-free in xfrm6_fill_dst+0x82c/0x860
+  (net/ipv6/xfrm6_policy.c:86 netdev_hold())
+  Read of size 8 at addr ffff8880142fe588 by task exploit/153
+  Call Trace:
+   xfrm6_fill_dst+0x82c/0x860
+   xfrm_resolve_and_create_bundle+0x21d4/0x2bd0
+   xfrm_lookup_with_ifid+0x485/0x1640
+   ip6_dst_lookup_flow+0x19b/0x1e0
+   udpv6_sendmsg+0x1443/0x2dd0
+
+Fix this by reading dst->dev via dst_dev_rcu() and keeping the RCU
+read-side critical section active until xfrm_fill_dst() has taken the
+required device references.
+
+Fixes: 25ee3286dcbc ("[IPSEC]: Merge common code into xfrm_bundle_create")
+Fixes: a0073fe18e71 ("xfrm: Add a state resolution packet queue")
+Suggested-by: Steffen Klassert <steffen.klassert@secunet.com>
+Reported-by: Xiang Mei (Microsoft) <xmei5@asu.edu>
+Link: https://lore.kernel.org/all/20260820200245.44312-1-blbllhy@gmail.com/
+Cc: AutonomousCodeSecurity@microsoft.com
+Assisted-by: GitHub-Copilot:claude-opus-4.6
+Signed-off-by: Cen Zhang (Microsoft Security FORGE Labs) <blbllhy@gmail.com>
+Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/usb/gadget/function/f_tcm.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ net/xfrm/xfrm_policy.c | 20 +++++++++++++++-----
+ 1 file changed, 15 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/usb/gadget/function/f_tcm.c b/drivers/usb/gadget/function/f_tcm.c
-index 96ff55f6bc2ec..190d0699a00b3 100644
---- a/drivers/usb/gadget/function/f_tcm.c
-+++ b/drivers/usb/gadget/function/f_tcm.c
-@@ -1162,6 +1162,7 @@ static void bot_cmd_work(struct work_struct *work)
- 	struct se_cmd *se_cmd;
- 	struct tcm_usbg_nexus *tv_nexus;
- 	struct usbg_tpg *tpg;
-+	int flags = TARGET_SCF_ACK_KREF;
- 	int dir;
+diff --git a/net/xfrm/xfrm_policy.c b/net/xfrm/xfrm_policy.c
+index f7a485ee6acd7..9e54c00ba646a 100644
+--- a/net/xfrm/xfrm_policy.c
++++ b/net/xfrm/xfrm_policy.c
+@@ -2750,9 +2750,12 @@ static struct dst_entry *xfrm_bundle_create(struct xfrm_policy *policy,
+ 	xdst0->path = dst;
  
- 	se_cmd = &cmd->se_cmd;
-@@ -1186,7 +1187,7 @@ static void bot_cmd_work(struct work_struct *work)
+ 	err = -ENODEV;
+-	dev = dst->dev;
+-	if (!dev)
++	rcu_read_lock();
++	dev = dst_dev_rcu(dst);
++	if (!dev) {
++		rcu_read_unlock();
+ 		goto free_dst;
++	}
  
- 	target_submit_cmd(se_cmd, tv_nexus->tvn_se_sess,
- 			  cmd->cmd_buf, cmd->sense_iu.sense, cmd->unpacked_lun,
--			  cmd->data_len, cmd->prio_attr, dir, 0);
-+			  cmd->data_len, cmd->prio_attr, dir, flags);
- 	return;
+ 	xfrm_init_path(xdst0, dst, nfheader_len);
+ 	xfrm_init_pmtu(bundle, nx);
+@@ -2760,8 +2763,10 @@ static struct dst_entry *xfrm_bundle_create(struct xfrm_policy *policy,
+ 	for (xdst_prev = xdst0; xdst_prev != (struct xfrm_dst *)dst;
+ 	     xdst_prev = (struct xfrm_dst *) xfrm_dst_child(&xdst_prev->u.dst)) {
+ 		err = xfrm_fill_dst(xdst_prev, dev, fl);
+-		if (err)
++		if (err) {
++			rcu_read_unlock();
+ 			goto free_dst;
++		}
  
- out:
+ 		xdst_prev->u.dst.header_len = header_len;
+ 		xdst_prev->u.dst.trailer_len = trailer_len;
+@@ -2769,6 +2774,7 @@ static struct dst_entry *xfrm_bundle_create(struct xfrm_policy *policy,
+ 		trailer_len -= xdst_prev->u.dst.xfrm->props.trailer_len;
+ 	}
+ 
++	rcu_read_unlock();
+ 	return &xdst0->u.dst;
+ 
+ put_states:
+@@ -3038,11 +3044,15 @@ static struct xfrm_dst *xfrm_create_dummy_bundle(struct net *net,
+ 	xfrm_init_path((struct xfrm_dst *)dst1, dst, 0);
+ 
+ 	err = -ENODEV;
+-	dev = dst->dev;
+-	if (!dev)
++	rcu_read_lock();
++	dev = dst_dev_rcu(dst);
++	if (!dev) {
++		rcu_read_unlock();
+ 		goto free_dst;
++	}
+ 
+ 	err = xfrm_fill_dst(xdst, dev, fl);
++	rcu_read_unlock();
+ 	if (err)
+ 		goto free_dst;
+ 
 -- 
 2.53.0
 
