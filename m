@@ -1,52 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916974;
-	b=xcFcKIhI3OBqQI8lodFLVyA8TkKcLWwxRmdAjYpV991wQ/BHyI/CiExNVeEmlZxsrx6M
-	 GMMjUZA6+M4WxwO45vx/lznDo33vs/p5e12N2sEbE7qx7Y7JJLxZq5BVz6AoqUk5qo8+D
-	 rlrQBiDKdfq7G7ypI9waxRnksUfzuypVdeAACkQQi+Xa8bXcLhCk8+CBmZSr6BLdTae7v
-	 Yd5nd+JSWch85VcufeWV43wF9pZPNDOjfAMCIaXE1WKQfN2k55WMFQOPd8MBim9Q8fAPo
-	 WBU2WNIZY+ZPbny10cYhn0sq/21wzYdRUXhR8witUisMAcWkjco7ztum54gUIi8oiUA==
+	t=1796916977;
+	b=2v7CEzd9P5m4dw/rTNRxV5mOxNI5otJqs8cFhZtx34+LiIB5QycSMEAERP+1+2X+Wkc0
+	 CySB9fbfDUnLQV2y6Oj44VFOyKqkUOmaH6TYcJn9WEUqik8AZcJGa22RY+1aGxMmlrEkF
+	 cW101cgVcDCYNR/GptRLeDOcnu+UmGugypvfT4wrQtlsRdkfjdsWDnNvUt9Krx24OAxpo
+	 SYdCxQEDj8+jDK6Od6YQPMIg8TMREJeI73HxB0rZTO1uC3WiqMtQtp2ytCKoOJP8P5/A5
+	 7lEk2PT2O4NM9b+LTfR9lwQahGbRZt4HNxEKX0Ma+DoWFJgKWC7diuPzMd3hSmren1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916974;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916977;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZwhZ6dOV0KsvnuQi1b1ZBwG0tSsqxf7qe2uwf6lspJQ=;
-	b=dmdb7QQdud71E+Vu3MDmHTOXqE8CY1lWrnyamTEtkufMieEPVsQq8R1kqN8Lbx0oCqtT
-	 IiuLWMTHWVRQ5eMA8TfzB0oylofX+zDAK2xU/1BDIajZHlhfAgFB+C37wHnhsEFIS5PlS
-	 XfOADh8QOnEO7znrrWUgHUsvzZR2hONbNEIs0WhbNlvlNJrW1XaFwf9Y4nt9RnlYvzzBf
-	 JAggor16UtpSh6SJQ0rAXhIunwrv4RAdkgFeGcS06UFXRKPhkgohdHPsEPrj8JOeQ3LPA
-	 4Ql0HknOhwRCgLWJLBwU0CZ6+wFZH+q8t7NJ2hM21pqnqBCyXahTZaqn7O5IyP2O9fA==
+	bh=fRvKV+rxFEKBs/w+1lOm50IzFdjHxPiGyhbMvJg25v8=;
+	b=UmeM3loyVIAIsPPpmlmo3Coxm9YteQP2oYFmK5jz885LdLgg8kIzFpk9z2YGpsKelAXg
+	 GK4IZyEb1C8JagIRVoRPSZytCxzt2l2BnPE4LtTc/rESzkQ5RaAP57qMfcMsdKu3TzfrC
+	 A5hWO1MH96PBvCHGVUaWrThv3UUiPvSIkrIhgOUNAPUE4/2GcGNNL+w4fyV4ypreKyuyS
+	 zgB67aFh8xX4HH5LUiq1FghIbv0655w2Dh6eC++cVI2usKfnamaTQj9WE1JeQC1Wu5L2M
+	 w27WLaSQ2k5ha7VwPVvLrOd6lmJoYygQXzR7nNW3wyyynGtS2XfxeDKNJkhuAyJq9Fw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=E8qLRuwP;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DiL18ibR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A390606A336;
-	Thu, 10 Dec 2026 15:36:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 425EE606A31D;
+	Thu, 10 Dec 2026 15:36:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=E8qLRuwP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 881E71F0092B;
-	Thu, 10 Dec 2026 15:36:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DiL18ibR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F7CA1F00936;
+	Thu, 10 Dec 2026 15:36:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916974;
-	bh=ZwhZ6dOV0KsvnuQi1b1ZBwG0tSsqxf7qe2uwf6lspJQ=;
+	s=korg; t=1796916976;
+	bh=fRvKV+rxFEKBs/w+1lOm50IzFdjHxPiGyhbMvJg25v8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=E8qLRuwPPOl3AK7eqlzPl7NqdRtZiD4Jw7n8KQtF2/tq3g57Gby7NuGZXT4EUQ/E8
-	 N9IeJTnTbh8k9hzNVAnqamSKwxSrZajTNKVD5fNAm6uhkjeGdGupoddOmjDrboY76I
-	 cdk36rsidyctvWOrI8vWCdgXVmyGvEBGJM9WA2KE=
+	b=DiL18ibRXx1AMrXHpR+pZkrr0Ryh1b84B/VkZ6+hBblOpWVMN5yvuTkB1e+4cHvvE
+	 HAV9+IbuX2A7/hU+03xepkgcygo8/7uTNMO64+yHS24r+AM2WRUsEZcncy4YEOTDBV
+	 PWcJfyDqRxJaKnX7AzcN3R6u3xsmx/7SKtPpfJyM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Zack Rusin <zack.rusin@broadcom.com>,
-	Maaz Mombasawala <maaz.mombasawala@broadcom.com>,
+	Jason Gunthorpe <jgg@nvidia.com>,
+	Michael Kelley <mhklinux@outlook.com>,
+	Mostafa Saleh <smostafa@google.com>,
+	"Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 026/443] drm/vmwgfx: bound MKSSTAT lengths before rounding to pages
-Date: Thu, 10 Dec 2026 14:33:49 +0100
-Message-ID: <20261210134020.522371278@linuxfoundation.org>
+Subject: [PATCH 6.1 017/443] dma-pool: fix page leak in atomic_pool_expand() cleanup
+Date: Thu, 10 Dec 2026 14:33:40 +0100
+Message-ID: <20261210134020.293815672@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -68,75 +71,74 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Zack Rusin <zack.rusin@broadcom.com>
+From: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
 
-[ Upstream commit 9725b0454e65f15ae76788f2004a7ba8b493362a ]
+[ Upstream commit 0510cb5b23037dbaaf57b8ddd6af32cbfc173ef2 ]
 
-vmw_mksstat_add_ioctl rounds the user-supplied 64bit lengths to page
-counts before comparing them with the descriptors page arrays. PFN_UP
-can wrap for lengths near U64_MAX. On 32bit kernels, storing a large page
-count in size_t can also truncate it to a value that passes the checks.
+atomic_pool_expand() frees the allocated pages from the remove_mapping
+error path only when CONFIG_DMA_DIRECT_REMAP is enabled.
 
-A render-node client can therefore register a descriptor with lengths
-that exceed its pinned page arrays, including nonzero lengths with no
-backing pages.
+When CONFIG_DMA_DIRECT_REMAP is disabled, failures after page allocation,
+such as gen_pool_add_virt(), jump to remove_mapping and return without
+freeing the pages.
 
-Compare each byte length with its page array's capacity before rounding
-or narrowing it. Compute those capacities in 64 bits and calculate the
-page counts only after all three lengths have passed validation.
+Move __free_pages(page, order) out of the CONFIG_DMA_DIRECT_REMAP block so
+that cleanup paths always release the allocation.
 
-Sashiko reported this while reviewing the i386 hypercall changes.
-
-Fixes: 7a7a933edd6c ("drm/vmwgfx: Introduce VMware mks-guest-stats")
-Cc: stable@vger.kernel.org
-Closes: https://sashiko.dev/#/patchset/4ab10678a8f50053934b62b56af81f881c1d3798.1788414669.git.zack.rusin%40broadcom.com
-Signed-off-by: Zack Rusin <zack.rusin@broadcom.com>
-Reviewed-by: Maaz Mombasawala <maaz.mombasawala@broadcom.com>
-Link: https://patch.msgid.link/20261029215738.3010276-2-zack.rusin@broadcom.com
+Reviewed-by: Jason Gunthorpe <jgg@nvidia.com>
+Tested-by: Michael Kelley <mhklinux@outlook.com>
+Tested-by: Mostafa Saleh <smostafa@google.com>
+Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
+Link: https://lore.kernel.org/r/20260717180442.110954-3-aneesh.kumar@kernel.org
+Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
+Stable-dep-of: ca010d38da7b ("dma-pool: release CMA pages on atomic_pool_expand() error path")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/vmwgfx/vmwgfx_msg.c | 19 +++++++++++++------
- 1 file changed, 13 insertions(+), 6 deletions(-)
+ kernel/dma/pool.c | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_msg.c b/drivers/gpu/drm/vmwgfx/vmwgfx_msg.c
-index c3c9a36dfddd2..1fe03705ad6b4 100644
---- a/drivers/gpu/drm/vmwgfx/vmwgfx_msg.c
-+++ b/drivers/gpu/drm/vmwgfx/vmwgfx_msg.c
-@@ -1014,9 +1014,12 @@ int vmw_mksstat_add_ioctl(struct drm_device *dev, void *data,
+diff --git a/kernel/dma/pool.c b/kernel/dma/pool.c
+index 3037a260ad36d..47cd8c6df9362 100644
+--- a/kernel/dma/pool.c
++++ b/kernel/dma/pool.c
+@@ -81,6 +81,7 @@ static int atomic_pool_expand(struct gen_pool *pool, size_t pool_size,
+ {
+ 	unsigned int order;
+ 	struct page *page = NULL;
++	bool leak_pages = false;
+ 	void *addr;
+ 	int ret = -ENOMEM;
  
- 	struct vmw_private *const dev_priv = vmw_priv(dev);
- 
--	const size_t num_pages_stat = PFN_UP(arg->stat_len);
--	const size_t num_pages_info = PFN_UP(arg->info_len);
--	const size_t num_pages_strs = PFN_UP(arg->strs_len);
-+	const u64 max_stat_len = (u64)MKS_GUEST_STAT_INSTANCE_MAX_STAT_PPNS * PAGE_SIZE;
-+	const u64 max_info_len = (u64)MKS_GUEST_STAT_INSTANCE_MAX_INFO_PPNS * PAGE_SIZE;
-+	const u64 max_strs_len = (u64)MKS_GUEST_STAT_INSTANCE_MAX_STRS_PPNS * PAGE_SIZE;
-+	size_t num_pages_stat;
-+	size_t num_pages_info;
-+	size_t num_pages_strs;
- 	long desc_len;
- 	long nr_pinned_stat;
- 	long nr_pinned_info;
-@@ -1040,11 +1043,15 @@ int vmw_mksstat_add_ioctl(struct drm_device *dev, void *data,
- 	if (!arg->description)
- 		return -EINVAL;
- 
--	if (num_pages_stat > ARRAY_SIZE(pdesc->statPPNs) ||
--		num_pages_info > ARRAY_SIZE(pdesc->infoPPNs) ||
--		num_pages_strs > ARRAY_SIZE(pdesc->strsPPNs))
-+	if (arg->stat_len > max_stat_len ||
-+	    arg->info_len > max_info_len ||
-+	    arg->strs_len > max_strs_len)
- 		return -EINVAL;
- 
-+	num_pages_stat = PFN_UP(arg->stat_len);
-+	num_pages_info = PFN_UP(arg->info_len);
-+	num_pages_strs = PFN_UP(arg->strs_len);
-+
- 	/* Find an available slot in the mksGuestStats user array and reserve it */
- 	for (slot = 0; slot < ARRAY_SIZE(dev_priv->mksstat_user_pids); ++slot)
- 		if (!atomic_cmpxchg(&dev_priv->mksstat_user_pids[slot], 0, MKSSTAT_PID_RESERVED))
+@@ -115,8 +116,10 @@ static int atomic_pool_expand(struct gen_pool *pool, size_t pool_size,
+ 	 */
+ 	ret = set_memory_decrypted((unsigned long)page_to_virt(page),
+ 				   1 << order);
+-	if (ret)
++	if (ret) {
++		leak_pages = true;
+ 		goto remove_mapping;
++	}
+ 	ret = gen_pool_add_virt(pool, (unsigned long)addr, page_to_phys(page),
+ 				pool_size, NUMA_NO_NODE);
+ 	if (ret)
+@@ -130,14 +133,15 @@ static int atomic_pool_expand(struct gen_pool *pool, size_t pool_size,
+ 				   1 << order);
+ 	if (WARN_ON_ONCE(ret)) {
+ 		/* Decrypt succeeded but encrypt failed, purposely leak */
+-		goto out;
++		leak_pages = true;
+ 	}
+ remove_mapping:
+ #ifdef CONFIG_DMA_DIRECT_REMAP
+ 	dma_common_free_remap(addr, pool_size);
+ free_page:
+-	__free_pages(page, order);
+ #endif
++	if (!leak_pages)
++		__free_pages(page, order);
+ out:
+ 	return ret;
+ }
 -- 
 2.53.0
 
