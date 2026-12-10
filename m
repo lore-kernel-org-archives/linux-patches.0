@@ -1,52 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917010;
-	b=1IeelydJxzOVFjW17KMJudS2wHDvag1vvflDwdFUkSZPnNwy4ZW+4mVzjL53q6SveYAW
-	 6p43SO6wpcE5KIg52XqTYvBcWLCEKV8NQErE2dM+cdYOv9LxzEEFfeCJAD1s9o9ZU6OqB
-	 geWEEC0fGIXSjHYsaUiDAKvx+j6p42B54U8k3rC9Bsu9pYSnf6hNRMfFmpk+lxkhoW1qA
-	 3976huPp7G2KuoZO+7mt4Y3Y2i8Ad6veajGr6USbu62o3ucNyBlaixzE0P6gE0Y8KG1Sp
-	 GINNw+NaNdzn7DdapcnufpH2sfSIpsVejK8Q+cu+UjjeKhuulPGPSwtxhdhdpsqJ4Eg==
+	t=1796917013;
+	b=VkMXOSQJX4lesi7N8PUn8DTUZBGNYzIlsekt0SeyR1kAEEiRW9gvJtjXmkSoxTjnWsDU
+	 xYpciTM4tpHMwnpd1lGclqW5It2nH+uqXr40bARrchN4wRRBGkWGRMvNaahnOnigpkS3o
+	 rTuYfgLXlNCeyDnEpomkku9tKtici8asQmAq8+pLwHj6KJUU7lt23yADA8zFjEZ3Z8IS8
+	 oyi5gDsSQRsn5mMK2HtfrgtYpVTdR7WZolz5NikMYDN+hz4sjyyzhSVHgmU9PT0+0Iodf
+	 +5QzAExR7sd4bGaqLCDyEFM2UHO0fKGnUtcC8JkSg/ty5ji9uuibgCQC324SQ05hoJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917010;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917013;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=wc1RxSsqOs1s6QoF3rX9mMChE8ZIc92sT1r84W6JiUM=;
-	b=ot4aC4S+yLRwHyqKixnqjhcUJr6nEQvBzyht9iJvL4Vj6/vBIFGz7tOn3xyvZ55fivXY
-	 kriZHOBeY6BeuBTCtMThXeN+Ulti+/vX2Vn1ol4s8QbEynstNW7LJO1EEVWjE1wchGPBw
-	 vOAYCtinaURQJtvPNZpTnqxlbHytjjzZOEtafK8kgEN6OhkaoZlxuecxT4yo4rDTrpwPD
-	 Q+xL0GVggNL/hWU9N9lP3bC5EO9oKTFoCGbiqO8aiOHNTTqJmxF6B9BtjjxSQqFqVS94+
-	 djBPt/ItiBXpH77V99kX5283PS18Hxr/pxq3mLVs+j6IJ44FMW83oVtTZGly9bt3dvQ==
+	bh=n4Xwtc1XOUtQN1tNB5COLxxjMmeIRL0KAld/AL16x6Y=;
+	b=qEo3AHv1PAHgwIqUfvPdyYuhs8mEnDAh2++23lThsz+x/kcb/u3mCbBCeVOKYVVCcFHs
+	 +Jdi/xZfLVbbnwZaDG0t1E1BzxzsQcwjU099jlDYeZwEZxVhbBZ5RTO/wzQkzgqaLR+Ha
+	 0MLC24grqMdbtOKvjv+/17UeLCD+dWGKexARbSKf+R2tPeuDbFDaoYtUHRpJPm5lfW7ja
+	 1F1URySHcvRtonjzTm28ylyby4LBtHHrQVhb6lkiXNzapDCh2e76bMrI0uUMbzloI5OJ6
+	 pew2bGcVBP4gIsq2U5T2VxY0V2sjnTdB88lMrQ63k3t+cgQaVMmIGZ6DjbKYniGPZ9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=I8ogISli;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QvfmdOxJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79EF4606A31A;
-	Thu, 10 Dec 2026 15:36:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EF56606A31D;
+	Thu, 10 Dec 2026 15:36:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=I8ogISli
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF90A1F0092B;
-	Thu, 10 Dec 2026 15:36:49 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QvfmdOxJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A08381F0092B;
+	Thu, 10 Dec 2026 15:36:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917010;
-	bh=wc1RxSsqOs1s6QoF3rX9mMChE8ZIc92sT1r84W6JiUM=;
+	s=korg; t=1796917013;
+	bh=n4Xwtc1XOUtQN1tNB5COLxxjMmeIRL0KAld/AL16x6Y=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=I8ogISlilA9Hl5sSu1MAD1tUSDaG4WgAh7ZmU2qLcNmg4BF4QqbvYNVUO5t6EQFHJ
-	 L9a0iuMzw05NNHXynpTEeKOzETO5mIaviQvzxblg9kXH6CYQBXPZX+PSsSDlCnETMd
-	 wIsZTidVFGx86RV+uu33OV2WrSG2/q+JXsFzLSfc=
+	b=QvfmdOxJX2dbogQ5d4KxyyGfKVAC+qH5LWlvV11EbCAhcEQBQLPL6hH0ENp4vJdtN
+	 rU/bEtmV1gdh4ZnflUGKYp7n8lZGsD2DWCa80fMy2JcCFOlb/H9T1SjYnOXA/8/yD7
+	 zZFtdUHBVAyqEP3u0iB8METqmvnPNPeRF3mx3DWk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Mason <mason@kernel.org>,
-	Jens Axboe <axboe@kernel.dk>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 061/443] io_uring/cancel: always walk links under timeout_lock
-Date: Thu, 10 Dec 2026 14:34:24 +0100
-Message-ID: <20261210134021.525090122@linuxfoundation.org>
+Subject: [PATCH 6.1 079/443] Revert "drm/vc4: Rebuild the V3D interrupt mask on every power transition"
+Date: Thu, 10 Dec 2026 14:34:42 +0100
+Message-ID: <20261210134022.075856681@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -68,82 +66,88 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chris Mason <mason@kernel.org>
+This reverts commit 3a34615e8f187d54041528a818578a89bb77f534.
 
-Commit a6b53de207d3472f209e71fd4990be3dd3133d1f upstream.
-
-The exit of a single thread that races with the close of its
-IORING_SETUP_DEFER_TASKRUN ring can cause a use-after-free of a linked
-timeout, if io-wq is the first to issue the request that the timeout is
-linked to.
-
-When io-wq calls io_match_task_safe(), ->timeout_lock alone protects the
-walk of the link chain against the removal of a linked timeout. The
-function takes the lock only if the head has REQ_F_LINK_TIMEOUT. But the
-first issue sets that flag. If that happens in an io-wq worker,
-cancellation can find the request as the current work of the worker
-before the flag is set:
-
-    io_match_task_safe()          io-wq worker, timer, task_work
-    ====================          ==============================
-    REQ_F_LINK_TIMEOUT is clear
-    io_match_linked()
-      req = head->link
-                                  __io_issue_sqe()
-                                    __io_prep_linked_timeout()
-                                    io_queue_linked_timeout()
-                                  io_link_timeout_fn()
-                                  io_req_task_link_timeout()
-                                  __io_req_caches_free()
-      req = req->link
-
-The fix used here is to take ->timeout_lock for every walk, whatever the
-flags of the head say.
-
-Signed-off-by: Chris Mason <mason@kernel.org>
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
-[axboe: 6.1 has io_match_task_safe() in io_uring.c]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- io_uring/io_uring.c | 18 ++++++++----------
- 1 file changed, 8 insertions(+), 10 deletions(-)
+ drivers/gpu/drm/vc4/vc4_irq.c | 37 +++++++++++++++--------------------
+ 1 file changed, 16 insertions(+), 21 deletions(-)
 
-diff --git a/io_uring/io_uring.c b/io_uring/io_uring.c
-index 3ccc108cf8355..3464997b90a81 100644
---- a/io_uring/io_uring.c
-+++ b/io_uring/io_uring.c
-@@ -187,6 +187,7 @@ static bool io_match_linked(struct io_kiocb *head)
- bool io_match_task_safe(struct io_kiocb *head, struct task_struct *task,
- 			bool cancel_all)
+diff --git a/drivers/gpu/drm/vc4/vc4_irq.c b/drivers/gpu/drm/vc4/vc4_irq.c
+index c4578b2ac6157..e1e50198d9698 100644
+--- a/drivers/gpu/drm/vc4/vc4_irq.c
++++ b/drivers/gpu/drm/vc4/vc4_irq.c
+@@ -264,7 +264,6 @@ void
+ vc4_irq_enable(struct drm_device *dev)
  {
-+	struct io_ring_ctx *ctx = head->ctx;
- 	bool matched;
+ 	struct vc4_dev *vc4 = to_vc4_dev(dev);
+-	u32 mask = V3D_INT_FLDONE | V3D_INT_FRDONE;
  
- 	if (task && head->task != task)
-@@ -194,16 +195,13 @@ bool io_match_task_safe(struct io_kiocb *head, struct task_struct *task,
- 	if (cancel_all)
- 		return true;
+ 	if (WARN_ON_ONCE(vc4->is_vc5))
+ 		return;
+@@ -272,18 +271,10 @@ vc4_irq_enable(struct drm_device *dev)
+ 	if (!vc4->v3d)
+ 		return;
  
--	if (head->flags & REQ_F_LINK_TIMEOUT) {
--		struct io_ring_ctx *ctx = head->ctx;
+-	/* Arming the OOM interrupt before there is a binner BO would raise an
+-	 * interrupt nothing can clear.
++	/* Enable the render done interrupts. The out-of-memory interrupt is
++	 * enabled as soon as we have a binner BO allocated.
+ 	 */
+-	if (vc4->bin_bo)
+-		mask |= V3D_INT_OUTOMEM;
 -
--		/* protect against races with linked timeouts */
--		raw_spin_lock_irq(&ctx->timeout_lock);
--		matched = io_match_linked(head);
--		raw_spin_unlock_irq(&ctx->timeout_lock);
--	} else {
--		matched = io_match_linked(head);
--	}
-+	/*
-+	 * Protect against races with linked timeouts. REQ_F_LINK_TIMEOUT can't
-+	 * tell if there is one: an io-wq worker may set it during the walk.
-+	 */
-+	raw_spin_lock_irq(&ctx->timeout_lock);
-+	matched = io_match_linked(head);
-+	raw_spin_unlock_irq(&ctx->timeout_lock);
- 	return matched;
+-	/* Clear any pending interrupts someone might have left around for us. */
+-	V3D_WRITE(V3D_INTCTL, mask);
+-
+-	/* Enable our set of interrupts, masking out any others. */
+-	V3D_WRITE(V3D_INTDIS, ~mask);
+-	V3D_WRITE(V3D_INTENA, mask);
++	V3D_WRITE(V3D_INTENA, V3D_INT_FLDONE | V3D_INT_FRDONE);
  }
  
+ void
+@@ -298,14 +289,14 @@ vc4_irq_disable(struct drm_device *dev)
+ 		return;
+ 
+ 	/* Disable sending interrupts for our driver's IRQs. */
+-	V3D_WRITE(V3D_INTDIS, ~0);
++	V3D_WRITE(V3D_INTDIS, V3D_DRIVER_IRQS);
++
++	/* Clear any pending interrupts we might have left. */
++	V3D_WRITE(V3D_INTCTL, V3D_DRIVER_IRQS);
+ 
+ 	/* Finish any interrupt handler still in flight. */
+ 	synchronize_irq(vc4->irq);
+ 
+-	/* Clear any pending interrupts we might have left. */
+-	V3D_WRITE(V3D_INTCTL, ~0);
+-
+ 	cancel_work_sync(&vc4->overflow_mem_work);
+ }
+ 
+@@ -351,12 +342,16 @@ void vc4_irq_reset(struct drm_device *dev)
+ 	if (WARN_ON_ONCE(vc4->is_vc5))
+ 		return;
+ 
+-	/* bin_bo_alloc() may arm OUTOMEM between the bin_bo check and the
+-	 * INTDIS write in vc4_irq_enable(), which would then mask it again.
++	/* Acknowledge any stale IRQs. */
++	V3D_WRITE(V3D_INTCTL, V3D_DRIVER_IRQS);
++
++	/*
++	 * Turn all our interrupts on.  Binner out of memory is the
++	 * only one we expect to trigger at this point, since we've
++	 * just come from poweron and haven't supplied any overflow
++	 * memory yet.
+ 	 */
+-	scoped_guard(mutex, &vc4->bin_bo_lock) {
+-		vc4_irq_enable(dev);
+-	}
++	V3D_WRITE(V3D_INTENA, V3D_DRIVER_IRQS);
+ 
+ 	spin_lock_irqsave(&vc4->job_lock, irqflags);
+ 	vc4_cancel_bin_job(dev);
 -- 
 2.53.0
 
