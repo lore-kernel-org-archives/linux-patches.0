@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915015;
-	b=aY6aFuG/GX2L+DKaSbTgNOocMouCu1xlrd4urRdPnOU6O2er8QbrCpkI1Wt1ivr+Ixlv
-	 3bPXXRt2mIKHmcK7NmY7G70jtDd5PzEcAHvDCDEpX5S2mX7E0GAWKMRcbkxRsMczAVAkZ
-	 08q/peaCeBr9LoiMengyV66OmLfI9xea7BGJTUeUHbAZWKBO6TPMs4dE3+q/0SKPEkf/Z
-	 i9Fauin9DZXrEUIgOcDHXpcdaMS8Np6ga7FExBUSQ/J1jHxmhOq9+INTWU0XXFI2hzYrr
-	 XfHOvFV5M+/sWLW3MZ+bMZ4XEMBGX//9VzJCFq1eJ3DuOC8lPoy0bojz0IqElwtxUoA==
+	t=1796915018;
+	b=J0BeY9+dCRp0hIPI76dQQraZFbkxsFwg18dj1d3yaCapvVwssMtV1NqsGctJZHj/DZEL
+	 V34/hWgRjWAbq6zYJ4t29aO4RP2xs2+ilrjmpdbueC1MvclUx0/bfvtF142MSLs/BkFz9
+	 8LI7Gw/g2lTRIObIOHEyXlEynwIiFFLpuQHcC/fqOSxCzv/wTuyheVUB/izUEiin09PSk
+	 l6NuaO7MjPIwUpGVKeFBFItIFU2I7SsOXP8QhrQY1kv8EKHvi3wICuxbw7ISatdILflLH
+	 lSg0E/Esck4pXZhWrRnt+6oTXKL7zy+yTu1/YkEHG5TdjTQjIwGFt03EnadzVQRZjmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915018;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=lfzb/juToy1u+pxS40tfD2kn4bKU5dwvZ42IU0I7MyA=;
-	b=3vICCW/MvFhW6neRVA3QHVUYXzsJH6yrg7Ntv+RH6vOHFHD9DwItmDdYvrGTfVpFeP7A
-	 GFwAxKpZjRqBgkRQD/iOIgvX1XymU961P5b0cX/0+6+9TkQrAxbB+xTNuwxhRVrgF75Wu
-	 D0E59k56iIgBDCO3H5GUSVnq068NtsGv1SQJqGeTG0PKUgclI/Vn+h3YjyF1OQoxh6Qq+
-	 p5bH1AnuyEcMnuMK1T+by0kRLuZUf4CFzVupnnSHFK9RwrKzl1mnlc0sGlVeIu96lbIUQ
-	 8HCo53Up4ZxU3rzkMWRkv7avbNEMd8a3hEIhiHSxbk9SH9Y1pBG3MxrkZge50JnZivQ==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=N0ZpOPBU1K7uoGzRcofZIeYDXPqUyib88nF1ZnKRktI=;
+	b=Vw7/a8FpVTAnKt+zrPPAyQRiJHSUEgjAz+5G7JB1L3I3fZLwwRfAshaW6NVVchrws46f
+	 8bATx/PmaAETqQYE/+0flqoECjOVd2fbvXwsDlx7ElSgx+//yu0zS83DUOhHDSim8KX9I
+	 ZStuX6fB9wsW7tsoq3VlxrvNUyBEiIKYLcvQ+1HlNSdrfRTfT8q68cINmtozjs7RKVxwi
+	 V38J1wrqScdDHK3fpqWL8IQ8EyKvTV3d6grUIywkFZn/nBL6c/eZX9UQ0z+mrzmZbgZrE
+	 HMtT7I9UoY+k7n59QbUYmjVg58iIrEBQDMmhYofJdDMAs0FfkLouekwKh+vLn+vpr6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YoGACBg7;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=r8g1YRJU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73E61606A31A;
-	Thu, 10 Dec 2026 15:03:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57D0E606A31A;
+	Thu, 10 Dec 2026 15:03:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YoGACBg7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA1A01F00936;
-	Thu, 10 Dec 2026 15:03:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=r8g1YRJU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A66161F0092B;
+	Thu, 10 Dec 2026 15:03:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915015;
-	bh=lfzb/juToy1u+pxS40tfD2kn4bKU5dwvZ42IU0I7MyA=;
+	s=korg; t=1796915018;
+	bh=N0ZpOPBU1K7uoGzRcofZIeYDXPqUyib88nF1ZnKRktI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YoGACBg7z2krdOHtQaD3RLBW45Ex9J3oqaeQFEWa1GrUkLjomUtC07FogA8ESej9T
-	 5f00xYCnCiccMBQbsmWqzclIEFeF/PdumN5kIAzpPdOjSw24/p7CmhKzfJyNBJYTXA
-	 3tuebURnkpw9Usa3RV9rmCe4cF3g3HEOsmiCHFTI=
+	b=r8g1YRJU2DTHtn/a9TVfaqwtWuJ85s539HvZ8LnFRW41uVmphoUsNLwMOCPjgi1jU
+	 N0MOVchCfb7zYTl2OLFRs5I6PpXjEZyEiG2SP7cfWC/mKkqvK1TgmreaSbGG8L++qA
+	 mNLRAfHO7WykMiYIkn7OpL/hJZ4dlx2iV3DM5AiQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ximing Zhang <xzhangjr@gmail.com>,
-	Hugo Sales <hugo@hsal.es>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Qu Wenruo <wqu@suse.com>,
+	Filipe Manana <fdmanana@suse.com>,
+	David Sterba <dsterba@suse.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 435/592] cpufreq: intel_pstate: Refresh cpuinfo.max_freq when a CPU goes online
-Date: Thu, 10 Dec 2026 14:38:26 +0100
-Message-ID: <20261210134043.287730559@linuxfoundation.org>
+Subject: [PATCH 6.12 436/592] btrfs: zstd: fix UAF due to race between putting workspace and reclaim
+Date: Thu, 10 Dec 2026 14:38:27 +0100
+Message-ID: <20261210134043.313602478@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -63,95 +63,81 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.12-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Hugo Sales <hugo@hsal.es>
+From: Filipe Manana <fdmanana@suse.com>
 
-[ Upstream commit a636989f93b4f70df0e44dd3025ba13c05266053 ]
+[ Upstream commit 2d8b3d9b210a388129e41757372d70c66ae20a5b ]
 
-A write to no_turbo or a change in the HWP capabilities updates
-policy->cpuinfo.max_freq through intel_pstate_update_max_freq(), which
-gets the policy with cpufreq_cpu_get(). That returns NULL for an offline
-CPU, so its policy keeps the old value. When the CPU comes back, the
-core reuses the policy and calls ->online(), and
-intel_pstate_cpu_online() doesn't recompute cpuinfo.max_freq either.
-Before commit 4adcf2e5829f ("cpufreq: intel_pstate: Add ->offline and
-->online callbacks"), ->init() ran on every online and set it
+When we put a workspace with a level matching the requested level, we add
+it back to the lru list of the workspace manager and set the timer to
+run the reclaim function (zstd_reclaim_timer_fn()). If that workspace than
+gets used by some other task, obtained with zstd_find_workspace(), for
+some compression level lower than the workspace's level, we set the
+workspace's req_level field to the requested level (done in
+zstd_find_workspace()) and leave it in the lru list without updating the
+last_used field of the workspace. Once the last_used field ages past the
+ZSTD_BTRFS_RECLAIM_JIFFIES value, when zstd_put_workspace() is called it
+skips the lru update branch because the workspace's req_level does not
+match its level, and then it sets its req_level to 0 before releasing
+the workspace manager's lock - and after that and before
+zstd_put_workspace() does:
 
-Turning turbo on while a CPU is offline leaves that CPU at the non-turbo
-maximum once it's back, while the other CPUs report the turbo frequency.
-In the reverse order the CPU keeps the turbo maximum with turbo off
+  if (workspace->level == clip_level(ZSTD_BTRFS_MAX_LEVEL))
+       cond_wake_up(&zwsm->wait);
 
-Set cpuinfo.max_freq at the end of intel_pstate_cpu_online(), after HWP
-is enabled again, the same way __intel_pstate_update_max_freq() does.
-cpufreq_online() applies the policy limits after that. Hold the CPU
-hotplug lock in store_no_turbo(), so a CPU can't come online between
-the no_turbo store and the update of the online CPUs
+the reclaim function, zstd_reclaim_timer_fn(), can run, see the workspace
+in the lru list and see that it has a req_level of 0 and an expired
+last_used time, and therefore call zstd_free_workspace() to free the
+workspace, right before the task that is putting the workspace executes
+the code above to read its level.
 
-Fixes: 4adcf2e5829f ("cpufreq: intel_pstate: Add ->offline and ->online callbacks")
-Reported-by: Ximing Zhang <xzhangjr@gmail.com>
-Closes: https://lore.kernel.org/all/20261108071225.54656-1-xzhangjr@gmail.com/
-Signed-off-by: Hugo Sales <hugo@hsal.es>
-Tested-by: Ximing Zhang <xzhangjr@gmail.com>
-[ rjw: Renamed the new function ]
-Link: https://patch.msgid.link/20261114-intel-pstate-online-max-freq-v1-1-1bbdae2b4986@hsal.es
-Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
-[ sashal: Reused intel_pstate_get_max_freq() and released the CPU hotplug read lock at the existing common exit in store_no_turbo(). ]
+Fix this by reading the workspace's level before unlocking the workspace
+manager in zstd_put_workspace().
+
+Link: https://sashiko.dev/#/bug/linux-92b08485-a86c-4bb5-9138-fa80c84389f0
+Fixes: 3f93aef535c8 ("btrfs: add zstd compression level support")
+Reviewed-by: Qu Wenruo <wqu@suse.com>
+Signed-off-by: Filipe Manana <fdmanana@suse.com>
+Reviewed-by: David Sterba <dsterba@suse.com>
+Signed-off-by: David Sterba <dsterba@suse.com>
+[ sashal: Replaced the per-filesystem manager’s clip_level() check with the global wsm manager’s direct comparison of workspace->level to ZSTD_BTRFS_MAX_LEVEL. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/cpufreq/intel_pstate.c | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ fs/btrfs/zstd.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/cpufreq/intel_pstate.c b/drivers/cpufreq/intel_pstate.c
-index 68576e2258914..4f4bfdb00ba3f 100644
---- a/drivers/cpufreq/intel_pstate.c
-+++ b/drivers/cpufreq/intel_pstate.c
-@@ -1530,6 +1530,12 @@ static ssize_t store_no_turbo(struct kobject *a, struct kobj_attribute *b,
- 		return -EINVAL;
- 
- 	mutex_lock(&intel_pstate_driver_lock);
-+	/*
-+	 * intel_pstate_update_limits_for_all() skips offline CPUs, and a CPU
-+	 * coming online reads global.no_turbo in intel_pstate_cpu_online().
-+	 * Keep CPUs from coming online until every online CPU has the new limit.
-+	 */
-+	cpus_read_lock();
- 
- 	if (!intel_pstate_driver) {
- 		count = -EAGAIN;
-@@ -1571,6 +1577,7 @@ static ssize_t store_no_turbo(struct kobject *a, struct kobj_attribute *b,
- 	arch_set_max_freq_ratio(no_turbo);
- 
- unlock_driver:
-+	cpus_read_unlock();
- 	mutex_unlock(&intel_pstate_driver_lock);
- 
- 	return count;
-@@ -2952,6 +2959,8 @@ static int intel_pstate_cpu_online(struct cpufreq_policy *policy)
+diff --git a/fs/btrfs/zstd.c b/fs/btrfs/zstd.c
+index 9b3e60663f464..f6a0b38315e99 100644
+--- a/fs/btrfs/zstd.c
++++ b/fs/btrfs/zstd.c
+@@ -322,6 +322,7 @@ struct list_head *zstd_get_workspace(unsigned int level)
+ void zstd_put_workspace(struct list_head *ws)
  {
- 	struct cpudata *cpu = all_cpu_data[policy->cpu];
+ 	struct workspace *workspace = list_to_workspace(ws);
++	bool wakeup;
  
-+	lockdep_assert_held_write(&policy->rwsem);
-+
- 	pr_debug("CPU %d going online\n", cpu->cpu);
+ 	spin_lock_bh(&wsm.lock);
  
- 	intel_pstate_init_acpi_perf_limits(policy);
-@@ -2965,8 +2974,13 @@ static int intel_pstate_cpu_online(struct cpufreq_policy *policy)
- 		cpu->suspended = false;
+@@ -344,9 +345,14 @@ void zstd_put_workspace(struct list_head *ws)
+ 	list_add(&workspace->list, &wsm.idle_ws[workspace->level - 1]);
+ 	workspace->req_level = 0;
  
- 		hybrid_update_capacity(cpu);
-+
-+		/* HWP capabilities may have changed while the CPU was offline. */
-+		intel_pstate_get_hwp_cap(cpu);
- 	}
++	/*
++	 * Check if we should wakeup before releasing the lock because after
++	 * that the reclaim function can run and free the workspace.
++	 */
++	wakeup = (workspace->level == ZSTD_BTRFS_MAX_LEVEL);
+ 	spin_unlock_bh(&wsm.lock);
  
-+	policy->cpuinfo.max_freq = intel_pstate_get_max_freq(cpu);
-+
- 	return 0;
+-	if (workspace->level == ZSTD_BTRFS_MAX_LEVEL)
++	if (wakeup)
+ 		cond_wake_up(&wsm.wait);
  }
  
 -- 
