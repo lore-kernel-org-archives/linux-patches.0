@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916409;
-	b=b1RRYmZyaT1kvRJ11vRRbmGAqO1yAHwg2ebcNdmHKTPjbWLJk9IG7n75MHzxxBNjH33L
-	 F6C608fbaZLlmnlrEktb1U4EHYwosZTHnmhcp0p5hUwVnBLsH8CoJhmMiL9Z6cPJHFdjo
-	 TaR36OgYwNDRqxz5apuaD8HTyCQVdQ/6WwdxJbGLTFy1EKLgr2YpVekzM5gRlNyyqoqV1
-	 EVvh0tNzCkyYelJsiv3LtJw2xfwx6RcCJwJUSg4oerOat3dfzYmCB7zn5nEvlSQZOqN+n
-	 oAVJTja6tOeo8zMWOVEu2YN1RsquX33mwx8IgffpeH/eFj/1DVYozXiQ1STt/B6gECQ==
+	t=1796916411;
+	b=OGus/3vRlzRUROldP7hYJg2SUdMv9ZOkJnCjT38hLewXdlu1QgWjbMT19PNP1CfqnfLY
+	 tVeVOGUWcA52vt7G9NNW/qApUek43zIVp3ImOVNBR41vJtndp2UnYFM9IfyGc0+eiE5DG
+	 2wBz2wz/kgnwcqUVxPCIyoVGTo1y8cl/T6rmUCXf8iwW2SlyVsG2WzUEjzVaZJdHzoYBW
+	 AmDH/JCf3Oxek0A0vVBSDi3jtRG79zzJ/VeW+3d8ACSHGsJ/e7Cby5I/YplqkNJ2XHnwu
+	 e8doqDZwUFLOFsGQleMQamXFuUhPBvUjqLEDBOFuEv06HTHo0EAcrPGzhowwL7AyjNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916409;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916411;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=94U746DQXLrbYF9i7dxmJ7zTb+02GVk0l32W6i5UON0=;
-	b=qB4okgt2akCMnI36V8RTaC+DG8T303hnawFeXpJwR55w1EtdKAbW8zmSUVBdFikSQ366
-	 bMrgjt5B58qj6jmgESUc4UoV/D2vzy8Nl0o97klqb9DkZ1ffQ53jHd9sTVtjeEjQ8Nu1w
-	 +K5A/2X6PvYdu4KRlm50/p2yTbJVYvGH0vz0ZzlRJL44HBQo55CSSswIcgEc8lwHRr4sM
-	 6Pr6mdNCFQW+3Dddh6DmML6xR986CBwXAJ5WDtRIPJbRVjWSWJ9kIi0Zff78qbAPVpXOK
-	 HR8QEWXygu9KxGr06gG1dRh5zaJ1QdsfyNIZzaBAKpfrbRaoIJd+yqVREhPeTLT0k5g==
+	bh=TUSLEy7NX0depC2xUJjKRm0Bc95oUKfo4sgDOKg4uNI=;
+	b=ZwhrYGV8uul3gUQ7SRL87WHoFWw998EkgXMTOVor1W5Yc4EA+tDucqxgrMqJEklc9u+7
+	 89otSf/UXzeRlOzz8WQuC5aj9EroGuYZvxbrEliehhwAEVj1G+hAnnmjNgxilIqgVKJ71
+	 9yC8vwzjKk25Vsqu9zsF3EasSUL07yMyV9KymxRIGF+p9hpsxDO00O9TJhDWR9SLvEQux
+	 DQf0z+FHb0VWX/NEjKeAscy9aqcWq+e8mavnkKF4dEVIc+5kcppIkMijeFA3RYMgyTWM3
+	 N57+TpTv6yDmbCn3eMsczbgkmC2tfwI88PLE7YX2LMZse7tjNeZdsz1wJlb5kaioc7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1MMo3Nqk;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hTkqHZy9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA9CE606A31A;
-	Thu, 10 Dec 2026 15:26:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6B9D606A31A;
+	Thu, 10 Dec 2026 15:26:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1MMo3Nqk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 095011F0092B;
-	Thu, 10 Dec 2026 15:26:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hTkqHZy9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA8381F00936;
+	Thu, 10 Dec 2026 15:26:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916408;
-	bh=94U746DQXLrbYF9i7dxmJ7zTb+02GVk0l32W6i5UON0=;
+	s=korg; t=1796916411;
+	bh=TUSLEy7NX0depC2xUJjKRm0Bc95oUKfo4sgDOKg4uNI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=1MMo3Nqk+qK82WpQBOKQU7J0RBUD0QEXg3BAhuq2WizYxGK28k3M6uoEVbcXDFeFN
-	 nqgesRXKkaz4TAXfCycvahVqvbrApYgcgSkz3QiUDkjfP8r5v1AzEE2IJjvew6h2BQ
-	 9LiU6BM2uZ+2Ii5CjJpNGB7BbYU24V4+wvj/onsc=
+	b=hTkqHZy9PhJnkyUzBrcer1xUK5uXgBRd58BhgZHwkSqd3suwpxVvLx00nBrWisgUb
+	 74U+TVOK/xZgryKh5rm6em5HlJOHtTcFzTy8enM2mxZToKdLU1KXsidad/C7TO/FgR
+	 nbZktRdQaJZIJrFyp7wqCWM0cb7UE+43spVh4+QE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jonas Gorski <jonas.gorski@gmail.com>,
 	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 366/502] net: dsa: b53: b53_arl_read{,25}(): use the entry for comparision
-Date: Thu, 10 Dec 2026 14:38:34 +0100
-Message-ID: <20261210134032.867013333@linuxfoundation.org>
+Subject: [PATCH 6.6 367/502] net: dsa: b53: clear stale state when creating an ARL entry
+Date: Thu, 10 Dec 2026 14:38:35 +0100
+Message-ID: <20261210134032.892073817@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -69,78 +68,43 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jonas Gorski <jonas.gorski@gmail.com>
+From: Florian Fainelli <florian.fainelli@broadcom.com>
 
-[ Upstream commit a6e4fd38bf2f2e2363b61c27f4e6c49b14e4bb07 ]
+[ Upstream commit c6f0992ff6c2c138ffb1b64f406a66d42615770b ]
 
-Align the b53_arl_read{,25}() functions by consistently using the
-parsed arl entry instead of parsing the raw registers again.
+When an ARL lookup does not find the requested MAC and VID, b53_arl_read()
+returns the first free bin index but leaves the entry populated with the
+last bin examined. The multicast add path then ORs the requested port into
+that unrelated entry's forwarding bitmap, potentially forwarding packets
+to ports which are not members of the multicast group.
 
-Signed-off-by: Jonas Gorski <jonas.gorski@gmail.com>
-Reviewed-by: Florian Fainelli <florian.fainelli@broadcom.com>
-Link: https://patch.msgid.link/20251107080749.26936-2-jonas.gorski@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Clear the entry before creating a new one. Also return without writing
+anything when deleting an entry which is not present, instead of writing
+back stale bin contents. The return value for that case is unchanged (0).
 
-Use the decoded ARL entry to test validity and match the MAC and VLAN in
-b53_arl_read(). Keep the 12-bit VLAN mask because the decoder copies all
-16 upper register bits into the entry. Only the common reader is present
-here.
-
-Drop the redundant clear of fwd_entry after a lookup miss.
-b53_arl_from_entry() overwrites it before the hardware write. This leaves
-the miss path ready for the follow-up fix to clear the decoded entry.
-
-Stable-dep-of: c6f0992ff6c2 ("net: dsa: b53: clear stale state when creating an ARL entry")
+Fixes: 5d65b64a3d97 ("net: dsa: b53: Add support for MDB")
+Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/dsa/b53/b53_common.c | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+ drivers/net/dsa/b53/b53_common.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/drivers/net/dsa/b53/b53_common.c b/drivers/net/dsa/b53/b53_common.c
-index 0a9fed7717590..1bf57aebc7e5c 100644
+index 1bf57aebc7e5c..3719149892977 100644
 --- a/drivers/net/dsa/b53/b53_common.c
 +++ b/drivers/net/dsa/b53/b53_common.c
-@@ -1726,7 +1726,7 @@ static int b53_arl_rw_op(struct b53_device *dev, unsigned int op)
- 	return b53_arl_op_wait(dev);
- }
- 
--static int b53_arl_read(struct b53_device *dev, u64 mac,
-+static int b53_arl_read(struct b53_device *dev, const u8 *mac,
- 			u16 vid, struct b53_arl_entry *ent, u8 *idx)
- {
- 	DECLARE_BITMAP(free_bins, B53_ARLTBL_MAX_BIN_ENTRIES);
-@@ -1750,14 +1750,13 @@ static int b53_arl_read(struct b53_device *dev, u64 mac,
- 			   B53_ARLTBL_DATA_ENTRY(i), &fwd_entry);
- 		b53_arl_to_entry(ent, mac_vid, fwd_entry);
- 
--		if (!(fwd_entry & ARLTBL_VALID)) {
-+		if (!ent->is_valid) {
- 			set_bit(i, free_bins);
- 			continue;
- 		}
--		if ((mac_vid & ARLTBL_MAC_MASK) != mac)
-+		if (!ether_addr_equal(ent->mac, mac))
- 			continue;
--		if (dev->vlan_enabled &&
--		    ((mac_vid >> ARLTBL_VID_S) & ARLTBL_VID_MASK) != vid)
-+		if (dev->vlan_enabled && (ent->vid & ARLTBL_VID_MASK) != vid)
- 			continue;
- 		*idx = i;
- 		return 0;
-@@ -1788,7 +1787,7 @@ static int b53_arl_op(struct b53_device *dev, int op, int port,
- 	if (ret)
- 		return ret;
- 
--	ret = b53_arl_read(dev, mac, vid, &ent, &idx);
-+	ret = b53_arl_read(dev, addr, vid, &ent, &idx);
- 
- 	/* If this is a read, just finish now */
- 	if (op)
-@@ -1805,7 +1804,6 @@ static int b53_arl_op(struct b53_device *dev, int op, int port,
+@@ -1801,9 +1801,13 @@ static int b53_arl_op(struct b53_device *dev, int op, int port,
+ 			addr, vid);
+ 		return is_valid ? ret : 0;
+ 	case -ENOENT:
++		if (!is_valid)
++			return 0;
++
  		/* We could not find a matching MAC, so reset to a new entry */
  		dev_dbg(dev->dev, "{%pM,%.4d} not found, using idx: %d\n",
  			addr, vid, idx);
--		fwd_entry = 0;
++		memset(&ent, 0, sizeof(ent));
  		break;
  	default:
  		dev_dbg(dev->dev, "{%pM,%.4d} found, using idx: %d\n",
