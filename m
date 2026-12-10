@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917941;
-	b=rpAs/xWTYGN4Hx/1+X17xdJfwcPe+Y7R87JJU4ojbSSB9p49yUgwWGEyhNVb8f7/a2rq
-	 GeKdMmS+0K1MyeJSxIa9Hexl12x2oH9HurFo83dDaJ/k+7VlbUrKWyKUHsVQ+eGzoomvJ
-	 6SqgGCZcvg+Sac5t4I2VjEBwL7soKcKC1Zu4OHSPiB1utXX1aMpDWy6pp7cbBojcLAnXt
-	 exNogKe7vl0D3ggkZSwC/niOMHWJBvl0Ypw8sLep3dDdvJVCLoH+CUoAuYAEU5Jj/qI2g
-	 UlT9rEF7Lcm7OggHPu56Y9J+r+rxt+xgCGOIi9BDo42aWYy2rJsHawGQrt1uuvwkLgQ==
+	t=1796917944;
+	b=K1f1gZGEyzt+ffH9H6n59je7GyedUxuC7sLBZEK9CBPbmzK4ny+iKe9qimuekpOWf1qA
+	 pmy3moYlf0mZh0NQjVlO1hOCkt0atoK/5UVscI1Zj6yBc4eoFH0L0XPStEURvBJ8hsDrv
+	 Tii/jFf3nsClRyzPJCAdGIpbJpchqO/y41baR9jYw6b5c83JI6XVH1/wLlr1DHDodHA0w
+	 Z3mDJ3SL2crek/m9tFb/Agti5JDoWQbU/KhWJSytykgeDZ32BfZTZBggWTKQZAmWiDGo+
+	 yv+Nd6jjxOPc2Sb7hFBPvMdchZWlLRoC4BOH2zOQaHwxNLe7A3kUF57NevpnwLcNpvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917941;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917944;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=fyr9HLPpG/mtnE/3tR5ISfzF8CImajTkdH7ek9AuE6s=;
-	b=IIwCh5XavM6GbxT6dXbi6i+J1wIww1bqTrskOKkw/bNbcexwLiTujioIP/4mlkf5xqIA
-	 6HbkZmva1dY83jRhQSY7utT01EdsmhpZRKhOL2mOGFDeDzd1AJOS36y2Bgv/1OzLdppyd
-	 hsDmIQJrcbHilAnhi/IWrZsZbK9MGPg7w6V9eCBGaMNVbLpoji/zYHcOS6YCufoUEXM6x
-	 T4XVYwpR0qsHFApsPsV5yHh3rVJGr4NvDahI1x28sTSDKF6JFxBFidEW4mBm2Xo+iuS9P
-	 On825mJxnkyv0T9DUX6uUMvCxgxqzoggGDTxKwdrwSlCWZyBGqJQDMUe/OxtIT0BLqg==
+	bh=Wvy+U2i19hcKMTbQXhVhBnVOuZ9K2ynsulxC2msRj58=;
+	b=qPW07ggw0UEAxOG7z1ETn13MEhz63HXxPO58MloWQ2dkuimKOvC3wi9h5MCmxoLwB7b7
+	 qpiC+ObT7iOGFgp2XctEUcHvC9RLa0OaItwh/wjkBw1/1ndZnp6k9CM9AvetV3RoCXoIC
+	 QKj+EbrDrwWQSA50CrmJCAok402/1gmPQiq9A7fs+46nGsZ4jwFye2qljsv+LlU5i6rzB
+	 Jc93f6iP4B8rQdXvzxvzSd/rEhB1U01GO0lsA8x6saPignNWU27Knbqk4hNNngILPJEy0
+	 z6Xv3Iq03LxHPoaKDr0JQNBHGDSFeVGISn0smlAO0fMu1VW8Re2yC5fBkyDXDLwxX5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sVXcGqOp;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nN0DPNx1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86DF2606A31A;
-	Thu, 10 Dec 2026 15:52:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49927606A31A;
+	Thu, 10 Dec 2026 15:52:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sVXcGqOp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D61641F0092B;
-	Thu, 10 Dec 2026 15:52:20 +0000 (UTC)
+	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nN0DPNx1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C4781F0092B;
+	Thu, 10 Dec 2026 15:52:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917941;
-	bh=fyr9HLPpG/mtnE/3tR5ISfzF8CImajTkdH7ek9AuE6s=;
+	s=korg; t=1796917944;
+	bh=Wvy+U2i19hcKMTbQXhVhBnVOuZ9K2ynsulxC2msRj58=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=sVXcGqOpGHynVUoEuW3O74nzV33QxJdtXbt7iHqo41oPCKWpMBZQ95kWLyHHedsXP
-	 exJgLSXGyUE0WYOCFjTm+VG2UL07zDAgmKmOy8hUZGQ/LUuQSAtMUAr2QzRrkwQ1E3
-	 PUmms78trsq2LmJRC3ItvIxcC4rJiIW8sTnJIPMk=
+	b=nN0DPNx1fprbXdJFVKLrx5XbEusV88fJxic25OViOWQVxb7Bv1LCpNc9wn1ojTctK
+	 AxK/3KaPiuoOdy5DRM8TzmKJyxcDctzxTeuJ6h6NKotSMGTrI1AcpbHPjy1u9mnQvW
+	 aAGVytdjKq9KoJeFETItd18CwmNkZ3+MBhA3YzOU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Down <chris@chrisdown.name>,
-	Tejun Heo <tj@kernel.org>
-Subject: [PATCH 6.1 409/443] cgroup: Fix divide error on long fractions in cgroup_parse_float()
-Date: Thu, 10 Dec 2026 14:40:12 +0100
-Message-ID: <20261210134030.931150394@linuxfoundation.org>
+	Guoshuai Yang <yangguoshuai@gmail.com>,
+	Steffen Klassert <steffen.klassert@secunet.com>
+Subject: [PATCH 6.1 410/443] xfrm: esp: reset outer TCP GSO metadata on espintcp input
+Date: Thu, 10 Dec 2026 14:40:13 +0100
+Message-ID: <20261210134030.963568047@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -67,132 +67,213 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chris Down <chris@chrisdown.name>
+From: Guoshuai Yang <yangguoshuai@gmail.com>
 
-commit 4ac4766e93f3873844ce4522d84c95e67f6dd2ad upstream.
+commit 49d6c6c88b9d6f495f45dcf622f86de65ade5eaa upstream.
 
-cgroup_parse_float() parses the decimal values written to
-cpu.uclamp.min, cpu.uclamp.max and io.cost.qos. When there are too many
-digits, it rounds the fraction with:
+When ESP packets are received over TCP (RFC 8229 espintcp), strparser
+slices individual length-prefixed ESP records from the outer TCP stream by
+cloning the incoming TCP skb(s) in __strp_recv().
 
-  frac = DIV_ROUND_CLOSEST_ULL(frac, power_of_ten(flen - dec_shift));
+If the outer TCP skb was GRO-coalesced before reaching strparser, its
+skb_shinfo carries the outer TCP stream's GSO metadata (gso_size, gso_segs,
+and gso_type). When an ESP record spans two outer TCP segments, strparser
+chains the spillover clone onto skb_shinfo(head)->frag_list.
 
-do_div() takes a 32-bit divisor, so power_of_ten() is
-truncated to its low 32 bits. That gives the wrong divisor from
-10^10 onwards and zero at 10^32, because 2^32 divides 10^32.
+Subsequently in esp_input() and esp6_input(), skb_cow_data() unshares the
+head skb via pskb_expand_head() (preserving the outer TCP gso_size and
+gso_type in the new private skb_shinfo) and calls skb_copy() on each cloned
+frag_list member, which copies the outer TCP GSO fields via
+skb_copy_header() onto a linear frag_list child skb allocated from slab
+with head_frag == 0.
 
-This means that as it is now, writing "0." followed by 34 zeros to
-cpu.uclamp.min or cpu.uclamp.max divides by zero.
+Furthermore, on kernels with TCP fraglist GRO support, if an outer TCP GRO
+aggregate carrying SKB_GSO_FRAGLIST reaches the espintcp socket unsegmented
+(for example, when rx-gro-list is enabled on a device in an outer netns
+where tcp4/6_check_fraglist_gro() finds no local socket and the aggregate
+is forwarded across a NETIF_F_GSO_FRAGLIST-capable veth device into the
+netns hosting the espintcp socket) and is chained onto
+skb_shinfo(head)->frag_list by __strp_recv(), skb_cow_data() invokes
+skb_copy() / skb_copy_expand() on that frag_list member and hits
+WARN_ON_ONCE(skb_shinfo(skb)->gso_type & SKB_GSO_FRAGLIST), failing with
+-ENOMEM before decryption even begins. (On older stable trees without TCP
+fraglist GRO, the pre-pass is a no-op.)
 
-The files belong to whoever owns the cgroup, so the owner of a
-delegated subtree can do the same without any privilege:
+After ESP decryption and header removal, the resulting single inner packet
+still has skb_is_gso(skb) == true with the stale outer TCP gso_size, while
+skb_headlen(head_skb) is now smaller than that gso_size due to stripping
+the outer framing and ESP header. When this packet passes through
+gro_cells_receive() (which flushes frag_list packets via GRO_NORMAL
+without resetting gso_size) and is forwarded, validate_xmit_skb() invokes
+tcp_gso_segment() -> skb_segment(). Because head_skb is shorter than the
+stale gso_size and SKB_GSO_DODGY is not set, skb_segment() attempts to map
+the slab-backed frag_list member as a scatter-gather page fragment where
+list_skb->head_frag == 0. On current mainline kernels, skb_segment()
+triggers DEBUG_NET_WARN_ON_ONCE(1) and fails with -EINVAL, causing
+validate_xmit_skb() to drop all multi-segment espintcp packets. On stable
+kernels prior to the removal of BUG_ON(!list_skb->head_frag) in
+skb_segment() (such as 6.12.94 where this trace was captured), it crashes
+the kernel:
 
-  # mkdir /sys/fs/cgroup/d
-  # cd /sys/fs/cgroup/d
-  # chown 1000:1000 . cgroup.procs cgroup.subtree_control cgroup.threads
-  # echo +cpu > cgroup.subtree_control
-  # setpriv --reuid=1000 --regid=1000 --clear-groups sh
-  $ mkdir x
-  $ echo 0.0000000000000000000000000000000000 > x/cpu.uclamp.min
+  Internal error: Oops - undefined instruction: 0 [#1] SMP ARM
+  PC is at skb_segment+0x574/0xd20
+  LR is at skb_segment+0x884/0xd20
+  Call trace:
+   skb_segment from tcp_gso_segment
+   tcp_gso_segment from inet_gso_segment
+   inet_gso_segment from skb_mac_gso_segment
+   skb_mac_gso_segment from __skb_gso_segment
+   __skb_gso_segment from validate_xmit_skb
+   validate_xmit_skb from __dev_queue_xmit
+   __dev_queue_xmit from ip_finish_output2
+   ip_finish_output2 from ip_output
+   ip_output from ip_sublist_rcv_finish
+   ip_sublist_rcv_finish from ip_sublist_rcv
+   ip_list_rcv from __netif_receive_skb_list_core
+   __netif_receive_skb_list_core from __netif_receive_skb_list
+   __netif_receive_skb_list from gro_normal_list
+   gro_normal_list from gro_cell_poll
 
-  Oops: divide error: 0000 [#1] SMP KASAN NOPTI
-  CPU: 3 UID: 1000 PID: 178 Comm: sh Not tainted 7.4.0-rc1
-  RIP: 0010:cgroup_parse_float (kernel/cgroup/cgroup.c:7553)
-  RCX: 0000000000000000
-  Call Trace:
-   cpu_uclamp_write (kernel/sched/core.c:9677 kernel/sched/core.c:9700)
-   kernfs_fop_write_iter (fs/kernfs/file.c:345)
-   vfs_write (fs/read_write.c:595 fs/read_write.c:687)
-   ksys_write (fs/read_write.c:739)
-   do_syscall_64 (arch/x86/entry/syscall_64.c:84)
-   entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
+Similarly, if a decrypted inner packet with a frag_list later takes the
+ip_do_fragment() frag_list fast path, each detached frag_list member is
+transmitted as a standalone IP fragment and would still carry the stale
+outer TCP GSO state when reaching validate_xmit_skb(). And even when an
+ESP record does not have a frag_list, leaving the stale outer TCP gso_size
+on the decrypted inner skb prevents dev_gro_receive() from initializing
+gso_size to the inner packet's skb_gro_len().
 
-Unfortunately the writer dies holding the kernfs active reference on
-cpu.uclamp.min, so subsequent operations deadlock in kernfs_drain(),
-even in unrelated cgroups:
+We cannot reset GSO state earlier in espintcp_rcv() / handle_esp() because
+the skb may still be a clone sharing skb_shinfo with the outer TCP skb held
+by strparser. Instead, in esp_input() and esp6_input():
+1. Prior to skb_cow_data(), unshare/unclone and reset GSO metadata on any
+   frag_list member carrying SKB_GSO_FRAGLIST (unsharing any shared
+   predecessor frag_list members along the walk) so skb_copy() /
+   skb_copy_expand() inside skb_cow_data() does not hit WARN_ON_ONCE() and
+   drop the packet.
+2. At skip_cow, where the head skb and all frag_list members are guaranteed
+   to be uncloned with private skb_shinfo, call skb_gso_reset() on both the
+   head skb and each skb_walk_frags() member.
 
-  task:rmdir state:D
-   kernfs_drain (fs/kernfs/dir.c:539)
-   __kernfs_remove (fs/kernfs/dir.c:1578)
-   kernfs_remove_by_name_ns (fs/kernfs/dir.c:1796)
-   cgroup_addrm_files (kernel/cgroup/cgroup.c:4596)
-   css_clear_dir (kernel/cgroup/cgroup.c:1770)
-   kill_css_sync (kernel/cgroup/cgroup.c:6274)
-   cgroup_destroy_locked (kernel/cgroup/cgroup.c:6394)
-   cgroup_rmdir (kernel/cgroup/cgroup.c:6442)
-   [...]
-  task:mkdir state:D
-   __mutex_lock (kernel/locking/mutex.c:821)
-   cgroup_kn_lock_live (kernel/cgroup/cgroup.c:1713)
-   cgroup_mkdir (kernel/cgroup/cgroup.c:6161)
-   [...]
-
-To fix this, stop scanning the fraction as a number, and leave any
-trailing digits alone. That avoids needing to divide, and thus the risk
-of overflow.
-
-(Dividing with div64_u64() and capping the exponent would also solve
-this, but it would keep scanning the fraction into an s64, which long
-fractions can still overflow. kstrtodec64() truncates rather than
-rounds and is inconveniently too new for most stable trees, so let's do
-it this way.)
-
-Fixes: a5e112e6424a ("cgroup: add cgroup_parse_float()")
+Fixes: e27cca96cd68 ("xfrm: add espintcp (RFC 8229)")
 Cc: stable@vger.kernel.org
-Signed-off-by: Chris Down <chris@chrisdown.name>
-Signed-off-by: Tejun Heo <tj@kernel.org>
+Signed-off-by: Guoshuai Yang <yangguoshuai@gmail.com>
+Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/cgroup/cgroup.c |   29 ++++++++++++++++++++---------
- 1 file changed, 20 insertions(+), 9 deletions(-)
+ include/net/esp.h |   51 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ net/ipv4/esp4.c   |    9 +++++++++
+ net/ipv6/esp6.c   |    9 +++++++++
+ 3 files changed, 69 insertions(+)
 
---- a/kernel/cgroup/cgroup.c
-+++ b/kernel/cgroup/cgroup.c
-@@ -32,6 +32,7 @@
+--- a/include/net/esp.h
++++ b/include/net/esp.h
+@@ -28,6 +28,57 @@ static inline void esp_output_fill_trail
+ 	tail[plen - 1] = proto;
+ }
  
- #include <linux/bpf-cgroup.h>
- #include <linux/cred.h>
-+#include <linux/ctype.h>
- #include <linux/errno.h>
- #include <linux/init_task.h>
- #include <linux/kernel.h>
-@@ -6997,18 +6998,28 @@ static u64 power_of_ten(int power)
- int cgroup_parse_float(const char *input, unsigned dec_shift, s64 *v)
- {
- 	s64 whole, frac = 0;
--	int fstart = 0, fend = 0, flen;
-+	int wlen = 0;
-+	unsigned int i;
-+	const char *p;
- 
--	if (!sscanf(input, "%lld.%n%lld%n", &whole, &fstart, &frac, &fend))
--		return -EINVAL;
--	if (frac < 0)
-+	if (sscanf(input, "%lld%n", &whole, &wlen) != 1)
- 		return -EINVAL;
- 
--	flen = fend > fstart ? fend - fstart : 0;
--	if (flen < dec_shift)
--		frac *= power_of_ten(dec_shift - flen);
--	else
--		frac = DIV_ROUND_CLOSEST_ULL(frac, power_of_ten(flen - dec_shift));
-+	p = input + wlen;
-+	if (*p == '.')
-+		p++;
++static inline int esp_reset_espintcp_fraglist_gso(struct sk_buff *skb)
++{
++	struct sk_buff **fragp;
++	struct sk_buff *frag;
 +
-+	for (i = 0; i <= dec_shift; i++) {
-+		int digit = 0;
-+
-+		if (isdigit(*p))
-+			digit = *p++ - '0';
-+
-+		if (i < dec_shift)
-+			frac = frac * 10 + digit;
-+		else if (digit >= 5)
-+			frac++;
++	skb_walk_frags(skb, frag) {
++		if (skb_shinfo(frag)->gso_type & SKB_GSO_FRAGLIST)
++			break;
 +	}
++	if (!frag)
++		return 0;
++
++	if (skb_unclone(skb, GFP_ATOMIC))
++		return -ENOMEM;
++
++	for (fragp = &skb_shinfo(skb)->frag_list; (frag = *fragp);
++	     fragp = &frag->next) {
++		if (skb_shared(frag)) {
++			struct sk_buff *nfrag;
++
++			nfrag = skb_clone(frag, GFP_ATOMIC);
++			if (!nfrag)
++				return -ENOMEM;
++
++			nfrag->next = frag->next;
++			consume_skb(frag);
++			frag = nfrag;
++			*fragp = frag;
++		}
++
++		if (!(skb_shinfo(frag)->gso_type & SKB_GSO_FRAGLIST))
++			continue;
++
++		if (skb_unclone(frag, GFP_ATOMIC))
++			return -ENOMEM;
++
++		skb_gso_reset(frag);
++	}
++
++	return 0;
++}
++
++static inline void esp_reset_espintcp_gso(struct sk_buff *skb)
++{
++	struct sk_buff *iter;
++
++	skb_gso_reset(skb);
++	skb_walk_frags(skb, iter)
++		skb_gso_reset(iter);
++}
++
+ struct esp_info {
+ 	struct	ip_esp_hdr *esph;
+ 	__be64	seqno;
+--- a/net/ipv4/esp4.c
++++ b/net/ipv4/esp4.c
+@@ -888,6 +888,12 @@ static int esp_input(struct xfrm_state *
+ 		}
+ 	}
  
- 	*v = whole * power_of_ten(dec_shift) + frac;
- 	return 0;
++	if (x->encap && x->encap->encap_type == TCP_ENCAP_ESPINTCP) {
++		err = esp_reset_espintcp_fraglist_gso(skb);
++		if (err)
++			goto out;
++	}
++
+ 	err = skb_cow_data(skb, 0, &trailer);
+ 	if (err < 0)
+ 		goto out;
+@@ -895,6 +901,9 @@ static int esp_input(struct xfrm_state *
+ 	nfrags = err;
+ 
+ skip_cow:
++	if (x->encap && x->encap->encap_type == TCP_ENCAP_ESPINTCP)
++		esp_reset_espintcp_gso(skb);
++
+ 	err = -ENOMEM;
+ 	tmp = esp_alloc_tmp(aead, nfrags, seqhilen);
+ 	if (!tmp)
+--- a/net/ipv6/esp6.c
++++ b/net/ipv6/esp6.c
+@@ -936,6 +936,12 @@ static int esp6_input(struct xfrm_state
+ 		}
+ 	}
+ 
++	if (x->encap && x->encap->encap_type == TCP_ENCAP_ESPINTCP) {
++		ret = esp_reset_espintcp_fraglist_gso(skb);
++		if (ret)
++			goto out;
++	}
++
+ 	nfrags = skb_cow_data(skb, 0, &trailer);
+ 	if (nfrags < 0) {
+ 		ret = -EINVAL;
+@@ -943,6 +949,9 @@ static int esp6_input(struct xfrm_state
+ 	}
+ 
+ skip_cow:
++	if (x->encap && x->encap->encap_type == TCP_ENCAP_ESPINTCP)
++		esp_reset_espintcp_gso(skb);
++
+ 	ret = -ENOMEM;
+ 	tmp = esp_alloc_tmp(aead, nfrags, seqhilen);
+ 	if (!tmp)
 
 
