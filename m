@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915444;
-	b=oNOuaFZWMaj0lPnLd+7ysn5NkewyrHFeBDvEWKJljtQ8CShflbct8gIGTvR4vFVP/CAU
-	 ja0uvzisQRJiOeSUt9M6UBafRTIFd6VuOrXoT/n+6Wbyb73iyj1IJAShqqtaRlcObALhW
-	 UnfhIok7nEogXyhLJo8oUZHP7WnYJwoWAC8MgTui2lXww9JG2cSgnLHea6bvWBK+JtPDf
-	 uAJSRjOe9I932R3xW07AN4cE1CPX5Lc4o7wzeYsRNVksFgwhDuzP5sHElxQaqm7aMXYY3
-	 eEZnWwQx1GcAajR1qjwLptRYMD3HcNStWULB62ccp9ZksL1rkHwGRyQBTUk2LwMqmjg==
+	t=1796915446;
+	b=O1rRdhHC57VPd2jG+9YoJd7BQ6kkwygJTS4Ib6jR76ckgmwyIhomvutauhVmRJEWyia3
+	 OUcyH9UhqjVkjq4AxFMyrpo2YLsUFOk+HAFKqwDmLRkvKaxCnXkhbr/vyZBQUPj1gbOiC
+	 TN6K4xwU2Ame7+s558BREUZXqE149T3z+sOKEv04c80zbBPkIkmxXky/3dx6gbRpdfTao
+	 RFnE1ztZMR1qE1gU3cKfi0SJH1EEOVW9wg20B+Qio145kMdLNbReeoRS+PClXc8be43ID
+	 EIBrwwrMQ8zA/76DjNjnRVZndgzreeYA7tvvZ1lPML1sMAmLQGpOKVw2oDK+0Ow1iTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915444;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915446;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=mbK1BiDsL8B5BxN+OmmdGiqxHTEd2Int3ri4pUwxLJA=;
-	b=PuKWsvrqjhFg6B9UfPE0e1T6LuCvdL6A2ZaoXRL6Z7Xh1hn6iwwuWphl4651nkibIam/
-	 QyOtTZntneKIz5phGc9bE91u8XYH6Gwvpe1MBXW7US46BAYxeHi7xZYuPZ+c2AWPC/D0p
-	 9y3deTBhhcbbZ5lecKCbLxxgdrK/GsaqULXb1pKTHhsY1zq1ZUVHHM5omittRHob6vv4I
-	 BHzWyim05znMnG3FV+pnZAWlEsA3FarGmIbEx64mMbnxr/V30PZbYSZ653wRj7uoeEkao
-	 JtxgZldXvXY3NqaXVENuxqXIK3LmxYeKLRClKTA4oZ0dwbuP3KEVNCOL3UDzgsqOmAg==
+	bh=pO73Hrld+HCfpsVDlgODIPUW4TLd5MzbU2pY26JZT5A=;
+	b=WF/VvC8My6O6yBhm7W1HYvN+tCXCu+XEhE19DNUKK1YCIFsC2zPN8FWS60Hr5dTnBoOa
+	 m8wUirCNZTOHb7hSLn6ynv6zu5N2fsDjW+N6WbxzROGunTDS0mZf/bI4UGQwYvdiGmwQ4
+	 UO6yforxmmzSP7PCvCWmzeuNrevcMRMpTc9/AZNujKAr7vheMB521empwkv46ECSvuHhg
+	 vheh6wAxrl8oHQ0mqaVES2VSs9ibzJLlDfkyueGTKOdRndUjnVZB3E5W0Yjq7sPdQYwDY
+	 Js4NzXPCtCmXiXP31mYpboRDmjxVZQGQYGMSMFl3THSDH+DBTOwL8tTQKqLv/KCDvgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iWNS6IyR;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jIsPTcTT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2224D606A31A;
-	Thu, 10 Dec 2026 15:10:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB9CB606A31A;
+	Thu, 10 Dec 2026 15:10:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iWNS6IyR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 776B71F00936;
-	Thu, 10 Dec 2026 15:10:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jIsPTcTT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C3031F0092B;
+	Thu, 10 Dec 2026 15:10:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915444;
-	bh=mbK1BiDsL8B5BxN+OmmdGiqxHTEd2Int3ri4pUwxLJA=;
+	s=korg; t=1796915446;
+	bh=pO73Hrld+HCfpsVDlgODIPUW4TLd5MzbU2pY26JZT5A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iWNS6IyRcuK4gc7MCrJkPsAw71Q2IxZOj2VQYLCsexIJ6KdELQgySm6bVNCOfGbde
-	 uRFEmrheC/tJvEcc/Er4W/1Pjyu/aCn2Tu2v9Dx1eb0HPPKta1ILq6THOyO9G8agWK
-	 EtGIWRVgVTB0FTgX2iiDOHcZaW9xSzWsooLKh1+w=
+	b=jIsPTcTTSAduL5VML81uuoLSKoNi1c0V5aQMOME/MQFvLAnr54UXHiwkIsJi+OEzi
+	 dkqt0YGcOHRHU2bJFk+NtMZ2tMr2aPWgb36cp4c590xrn1/hPlVOsUo4A9VWEb1Jbi
+	 IEiocWvLXWwt3SKsrcSllR9kRt+Q0xRuu/cJDvQs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sean Christopherson <seanjc@google.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
+	Yao Yiqi <yaoyiqi3@huawei.com>,
+	Helge Deller <deller@gmx.de>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 018/502] KVM: x86/mmu: Propagate the return from kvm_zap_all_rmap_sptes() out of __rmap_add()
-Date: Thu, 10 Dec 2026 14:32:46 +0100
-Message-ID: <20261210134023.608117000@linuxfoundation.org>
+Subject: [PATCH 6.6 036/502] fbcon: Avoid cancel_delayed_work_sync() in atomic context
+Date: Thu, 10 Dec 2026 14:33:04 +0100
+Message-ID: <20261210134024.097203103@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -68,48 +68,151 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Sean Christopherson <seanjc@google.com>
+From: Yao Yiqi <yaoyiqi3@huawei.com>
 
-[ Upstream commit 4e29a0c758a9ef3668f7e52305a6727796ff516b ]
+[ Upstream commit b3a3f241dace3d4a775e1401b53a3f6d304534f0 ]
 
-When recycling all rmaps, propagate the result of kvm_zap_all_rmap_sptes()
-out of __rmap_add() instead of unconditionally returning "true", to make it
-more obvious why a TLB flush is required.  Barring a KVM bug elsewhere that
-corrupts the rmaps (mmu_lock is held for write), it's impossible for
-kvm_zap_all_rmap_sptes() to return "false".  And if rmaps are corrupted,
-KVM has far bigger problems then potentially leaving behind stale TLB
-entries.
+fbcon_cursor() can be reached from the console printing path, which runs
+in atomic context. When the VT software cursor is enabled
+(vc_cursor_type & CUR_SW), it calls fbcon_del_cursor_work(), which uses
+cancel_delayed_work_sync() and therefore may sleep.
 
-Assuming there are no egregious, fatals bug elsewhere in KVM, no functional
-change intended.
+With CONFIG_DEBUG_ATOMIC_SLEEP enabled, the following is reported:
 
-Signed-off-by: Sean Christopherson <seanjc@google.com>
-Link: https://patch.msgid.link/20261113155010.442816-3-seanjc@google.com
-Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
-Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+  BUG: sleeping function called from invalid context at kernel/workqueue.c:4722
+  in_atomic(): 1, irqs_disabled(): 1, non_block: 0
+  ...
+  __cancel_work_sync
+  fbcon_del_cursor_work
+  fbcon_cursor
+  hide_cursor
+  vt_console_print
+  console_unlock
+  ...
+
+Make the default helper safe: fbcon_del_cursor_work() only stops
+blinking, using cancel_delayed_work(), which is allowed in any context.
+Every "stop blinking" call site keeps using it, including fbcon_cursor().
+Only fbcon_release(), which is about to free @par and must ensure that no
+callback is still using it, calls the separate
+fbcon_del_cursor_work_sync(). New call sites therefore get the safe
+variant by default.
+
+cancel_delayed_work() does not wait for a callback that is already
+running. Since fb_flashcursor() re-arms itself, a callback that has
+already been dequeued by process_one_work() can queue the work again
+after fbcon_del_cursor_work() returns. Add a cursor_blink_on flag to
+struct fbcon_par: fbcon_add_cursor_work() sets it, fbcon_del_cursor_work()
+clears it, and fb_flashcursor() checks it after taking console_lock and
+returns without drawing or re-arming once blinking has been stopped.
+Keep the requeue inside the console_lock section so that the flag check
+and the requeue are not split by a concurrent stop.
+
+Fixes: 3b0fb6ab25dd ("fbcon: Use delayed work for cursor")
+Cc: stable@vger.kernel.org
+Assisted-by: Opencode:deepseek-v4.1-flash
+Signed-off-by: Yao Yiqi <yaoyiqi3@huawei.com>
+Signed-off-by: Helge Deller <deller@gmx.de>
+[ sashal: Adapted to the older fbcon API: the blink flag is fbcon_cursor_noblink (inverted checks), and par->cursor(... get_color ...) replaces par->bitops->cursor(... get_fg_color ...). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/x86/kvm/mmu/mmu.c | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ drivers/video/fbdev/core/fbcon.c | 41 +++++++++++++++++++++++++++-----
+ drivers/video/fbdev/core/fbcon.h |  1 +
+ 2 files changed, 36 insertions(+), 6 deletions(-)
 
-diff --git a/arch/x86/kvm/mmu/mmu.c b/arch/x86/kvm/mmu/mmu.c
-index df613193ae4cf..b79f937dd59ed 100644
---- a/arch/x86/kvm/mmu/mmu.c
-+++ b/arch/x86/kvm/mmu/mmu.c
-@@ -1639,10 +1639,9 @@ static bool __rmap_add(struct kvm *kvm,
+diff --git a/drivers/video/fbdev/core/fbcon.c b/drivers/video/fbdev/core/fbcon.c
+index 72c39eafecbdb..b4b926af21041 100644
+--- a/drivers/video/fbdev/core/fbcon.c
++++ b/drivers/video/fbdev/core/fbcon.c
+@@ -374,7 +374,8 @@ static void fb_flashcursor(struct work_struct *work)
+ 	if (par->currcon != -1)
+ 		vc = vc_cons[par->currcon].d;
  
- 	if (rmap_count > kvm->stat.max_mmu_rmap_size)
- 		kvm->stat.max_mmu_rmap_size = rmap_count;
--	if (rmap_count > RMAP_RECYCLE_THRESHOLD) {
--		kvm_zap_all_rmap_sptes(kvm, rmap_head);
--		return true;
--	}
-+	if (rmap_count > RMAP_RECYCLE_THRESHOLD)
-+		return kvm_zap_all_rmap_sptes(kvm, rmap_head);
-+
- 	return false;
+-	if (!vc || !con_is_visible(vc) ||
++	if (!par->cursor_blink_on ||
++	    !vc || !con_is_visible(vc) ||
+ 	    fbcon_info_from_console(vc->vc_num) != info ||
+ 	    vc->vc_deccm != 1) {
+ 		console_unlock();
+@@ -386,25 +387,53 @@ static void fb_flashcursor(struct work_struct *work)
+ 		CM_ERASE : CM_DRAW;
+ 	par->cursor(vc, info, mode, get_color(vc, info, c, 1),
+ 		    get_color(vc, info, c, 0));
+-	console_unlock();
+ 
++	/*
++	 * Re-arm under console_lock so that a concurrent
++	 * fbcon_del_cursor_work() cannot race with this requeue.
++	 */
+ 	queue_delayed_work(system_power_efficient_wq, &par->cursor_work,
+ 			   par->cur_blink_jiffies);
++	console_unlock();
  }
  
+ static void fbcon_add_cursor_work(struct fb_info *info)
+ {
+ 	struct fbcon_par *par = info->fbcon_par;
+ 
+-	if (!fbcon_cursor_noblink)
+-		queue_delayed_work(system_power_efficient_wq, &par->cursor_work,
+-				   par->cur_blink_jiffies);
++	if (fbcon_cursor_noblink)
++		return;
++
++	par->cursor_blink_on = true;
++	queue_delayed_work(system_power_efficient_wq, &par->cursor_work,
++			   par->cur_blink_jiffies);
+ }
+ 
++/*
++ * Stop the cursor blink.
++ *
++ * Does not wait for a callback that is already running, so it is safe to
++ * call from any context.
++ *
++ * console_lock serializes this with the requeue in fb_flashcursor();
++ * otherwise a running callback could re-arm the work.
++ */
+ static void fbcon_del_cursor_work(struct fb_info *info)
+ {
+ 	struct fbcon_par *par = info->fbcon_par;
+ 
++	par->cursor_blink_on = false;
++	cancel_delayed_work(&par->cursor_work);
++}
++
++/*
++ * Stop the cursor blink and wait for a running callback to finish before
++ * @par is freed.  May sleep, only for teardown paths.
++ */
++static void fbcon_del_cursor_work_sync(struct fb_info *info)
++{
++	struct fbcon_par *par = info->fbcon_par;
++
+ 	cancel_delayed_work_sync(&par->cursor_work);
+ }
+ 
+@@ -707,7 +736,7 @@ static void fbcon_release(struct fb_info *info)
+ 	if (info->fbcon_par) {
+ 		struct fbcon_par *par = info->fbcon_par;
+ 
+-		fbcon_del_cursor_work(info);
++		fbcon_del_cursor_work_sync(info);
+ 		kfree(par->cursor_state.mask);
+ 		kfree(par->cursor_data);
+ 		kfree(par->cursor_src);
+diff --git a/drivers/video/fbdev/core/fbcon.h b/drivers/video/fbdev/core/fbcon.h
+index 95d2399fe8fc5..834a6ced12a93 100644
+--- a/drivers/video/fbdev/core/fbcon.h
++++ b/drivers/video/fbdev/core/fbcon.h
+@@ -77,6 +77,7 @@ struct fbcon_par {
+ 	int    graphics;
+ 	int    save_graphics; /* for debug enter/leave */
+ 	bool   initialized;
++	bool   cursor_blink_on;
+ 	int    rotate;
+ 	int    cur_rotate;
+ 	char  *cursor_data;
 -- 
 2.53.0
 
