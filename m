@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911051;
-	b=CalNPHwJyckKLQtfRcRrv+lVq61wPMcDXH3tu5jdmn0mUgzUmpokccWyEHSniquKGBpM
-	 eZtpXzB4XtVQBucZ7Pqz2eW0lVy9TLlzsK12IJYDsXgYfkYVQrYRyhghuPsagTrTlRR4R
-	 x0urSiWE1y25tC+uTVeHE3x+vr7Qr9FqZgh+/hg6G6fR/yt3XwZ3xzMNwShU9Qlc2XHiA
-	 msOSu5/M2s2uwMVm/QpLqymq7FLFaSwDz+YBg+yoTSFlLzkm7hzpbAqzGs53kGqGg1BSK
-	 G8A13S8yJOBKZhPtZLlAU23FIPyZqYg8SqdpN4SAp5Pz6eN0Vw8uwS7hA+GUiMwoGJw==
+	t=1796911054;
+	b=3BTKhT8U1JjZ/mLQoJW1S65GfdYzXrSuKNXEJFoWT7mznkrhokC3kV8FV2Pfde+V3EDy
+	 bc2YVDwVII3Kx+UmcD/CtElwstJHJ0eyCy9J01I71gZH/HJoBx5SkM2QzbkLCrUqhlwiH
+	 EfKTZWaCht7/+UiRTI/zXD2uCrAAgM006tOWuk9rK1WeocMA9bWMPc5y479bttdF0W+vr
+	 FhrljrDMx55mf94Dz+pYfm7iTYMHVWyPcX7g+3IyX75Is+2QaNvqp/hhwKiAH0vwP8KKR
+	 XgkJfyNcEt+kaqb+oU0Zyq6fwLgUp8ZXS2H6vaqUae7CHj34TENpv4f58nzSX7hYFcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911051;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911054;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=rhRt4CSEO9jtP7/Nhfa3KLTaqfZJetVmYGtE/mclkdc=;
-	b=vngD4xtIIsoZn1ryeaZKdP9AQxzvesp830O7e2bp76NejDg2BmbrJ+adq+5SCeSQF8A1
-	 7UlqDgdN/fecXED1sA3PNNRUxeGgfULh7QSzg0frxGNC6V/OK5SgbhlhDN6qZEBexHTQH
-	 eiCbBU8IB2iu161VKnDXWrygkpi7Mkj+JK4flPjvAR6JZdA9Pd2e5cu3et9UX7yvkmxn2
-	 dHwmdqRgAJXC+gbC8R4MDg+VNwGtePxp8O1kPTKCJaF0LxNAcCpap9xMyNbvIrmaquDhQ
-	 N1aN+4N1CMLpDNBOps3IdOkce92Zbc9gEkBvGa7wdJpDD9hzqWXjQxdx0+0MxRbZA3A==
+	bh=ql9AKjKugewLVHVC86h5l7ok+E0ElEMUy4LdTd2mWXw=;
+	b=xnGjIqPJZ8o5aj5uvVUxgNveyhH+qTivCEoHO6wgmVMI5zx89R4/j6MlCNyrZcrzrayL
+	 S2qV39CA4kIG7iomGHw6J7r8hR52Oh9FoAmAjZiuiGvuJhIojNXB4sorwzRExZO+s3EUz
+	 Kg9hSrHZdFhfgfKx//JixUzYAAJYav7E2K5YpKfiBVgkZVP3e524FCBWKk6Vk69YWC7Ye
+	 LlpbWf+B7qYjgOc6xpMQMTAnLvg3bgB+7z4cZfTvf3UnrC9D6Yg7zMz2xRbmLfWu+UYiL
+	 M/ot45oaCaNHjr1R2e89TH61iTIub6PMcfNDEU9DwCU3YpTv/m2bRlBH1krcev95Wgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1d1f88rR;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=woWqGLBN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4E04606A327;
-	Thu, 10 Dec 2026 13:57:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5E56606A31D;
+	Thu, 10 Dec 2026 13:57:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1d1f88rR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 374711F0092B;
-	Thu, 10 Dec 2026 13:57:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=woWqGLBN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03BBF1F00A04;
+	Thu, 10 Dec 2026 13:57:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911051;
-	bh=rhRt4CSEO9jtP7/Nhfa3KLTaqfZJetVmYGtE/mclkdc=;
+	s=korg; t=1796911054;
+	bh=ql9AKjKugewLVHVC86h5l7ok+E0ElEMUy4LdTd2mWXw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=1d1f88rRElGXsfzVbcJIuvJ6JctEVFRaNvguhytf3xVftPQgWfnjJJuA2dvQl5VR+
-	 5pc7So8tP4Z2cgTEHlvztMDPwuM7m2Oh2YUnshZNO2lOUgc2SnQyNtX4UzJ+qufphK
-	 j+p1yrHAD9l94C5FFxhzZtJF6fWTihba/yq7gMzY=
+	b=woWqGLBN4C/HTiS39HqINMB+C9snB8JYmTFC9oP72yVprxgVrAn6ZKTRGvr3ezVNS
+	 NighS7rGlG9wT4Ba5FHE3RpNop6Wguso+HvR9uccgMVHOMvwnZosdrE4DR2g12V5bX
+	 ik40m7hhblaEZsM0d+q36h3cKVaDkFkCP2q/xpEo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Nguyen Thanh Nhat <nguyenthanhnhat397@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Mani Tofigh <mt4022@columbia.edu>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 281/509] ALSA: hda/realtek: Add quirk for Acer Predator PHN16-71
-Date: Thu, 10 Dec 2026 14:37:08 +0100
-Message-ID: <20261210134030.793053636@linuxfoundation.org>
+Subject: [PATCH 7.3 324/509] net: dont leave napi->timer queued when deleting a napi
+Date: Thu, 10 Dec 2026 14:37:51 +0100
+Message-ID: <20261210134031.936210201@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -68,36 +69,141 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Nguyen Thanh Nhat <nguyenthanhnhat397@gmail.com>
+From: Mani Tofigh <mt4022@columbia.edu>
 
-[ Upstream commit d54c3cc224dab59cb6b4db43cceaf84a4b39c87a ]
+[ Upstream commit c1c39137dcc3134010566ff29a81c93124efa539 ]
 
-The Acer Predator PHN16-71 (subsystem ID 1025:170f) with a Realtek
-ALC245 codec does not detect external headset microphone on the 3.5mm
-combo jack because 0x19 pin is marked as unconnected (0x411111f0). Add a
-quirk using ALC2XX_FIXUP_HEADSET_MIC.
+A napi can be freed with its timer still queued.  napi_disable()
+cancels napi->timer, but napi_complete_done(), busy_poll_stop() and
+napi_suspend_irqs() start it without owning the napi and can do so
+right after the cancel.  netif_napi_del() only waits for that start to
+finish:
 
-Signed-off-by: Nguyen Thanh Nhat <nguyenthanhnhat397@gmail.com>
-Link: https://patch.msgid.link/20261105130330.6797-1-nguyenthanhnhat397@gmail.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
-Stable-dep-of: 097bfe692361 ("ALSA: hda/realtek: Restore headset mic COEF and restart HP JD on init")
+  Task A (epoll_wait)                  Task B (queue reset)
+  napi_suspend_irqs()
+    rcu_read_lock()
+    napi = napi_by_id(id)
+                                       napi_disable_locked(napi)
+                                         hrtimer_cancel(&napi->timer)
+                                         napi_hash_del(napi)
+                                       netif_napi_del_locked(napi)
+                                         synchronize_net()
+                                         /* waits for Task A */
+    hrtimer_start(&napi->timer)
+    rcu_read_unlock()
+                                       kfree(rq)
+                                         /* timer still queued */
+
+With netdevsim and debug objects:
+
+  [    3.073483] ODEBUG: free active (active state 0) object: 000000001504358f object type: hrtimer hint: napi_watchdog+0x0/0xa0
+  [    3.073515] WARNING: lib/debugobjects.c:629 at debug_print_object+0x1a4/0x3b0, CPU#0: napitimer/66
+  [    3.079603] CPU: 0 UID: 0 PID: 66 Comm: napitimer Tainted: G        W            7.3.0-17087-gd865f2677c44 #1 PREEMPT
+  [    3.084822] RIP: 0010:debug_print_object+0x1ae/0x3b0
+  ...
+  [    3.103822] Call Trace:
+  [    3.104408]  <TASK>
+  [    3.105933]  debug_check_no_obj_freed+0x496/0x5f0
+  [    3.109988]  kfree+0x33a/0x510
+  [    3.110715]  netdev_rx_queue_reconfig+0x357/0x580
+  [    3.111780]  netdev_rx_queue_restart+0x8f/0xc0
+  [    3.113924]  nsim_qreset_write+0x24d/0x350
+  [    3.117832]  full_proxy_write+0x109/0x1d0
+  [    3.118741]  vfs_write+0x1e3/0x1250
+  [    3.124758]  __x64_sys_pwrite64+0x18c/0x250
+  [    3.129645]  do_syscall_64+0xfb/0x590
+  [    3.131385]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+Without debug objects, napi_watchdog() later runs on freed memory.
+
+Cancel the timer in __netif_napi_del_locked() right after clearing
+NAPI_STATE_LISTED, and start it in the three callers through a helper
+that cancels it again if LISTED is already clear.  Either the delete
+sees the queued timer or the start sees LISTED cleared.  The helper
+uses hrtimer_cancel() since hrtimer_try_to_cancel() doesn't dequeue a
+timer that is queued again while napi_watchdog() runs.  This also covers
+__netif_napi_del() callers that run their own grace period, and
+free_netdev().  With the fix, debug objects don't report a freed active
+timer anymore.
+
+Fixes: 6f8b12d661d0 ("net: napi: add hard irqs deferral feature")
+Fixes: 3fcbecbdeb04 ("net: Add control functions for irq suspension")
+Fixes: 58e2330bd455 ("net: napi: Avoid gro timer misfiring at end of busypoll")
+Suggested-by: Eric Dumazet <edumazet@kernel.org>
+Signed-off-by: Mani Tofigh <mt4022@columbia.edu>
+Link: https://patch.msgid.link/20261123-napi-timer-cancel-v2-1-00e6fc1be30f@columbia.edu
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/hda/codecs/realtek/alc269.c | 1 +
- 1 file changed, 1 insertion(+)
+ net/core/dev.c | 27 +++++++++++++++++++++------
+ 1 file changed, 21 insertions(+), 6 deletions(-)
 
-diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
-index ae2cfdc337b6c..b8f62ac5fd705 100644
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@ -7361,6 +7361,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x1025, 0x166c, "Acer Predator PH16-71", ALC2XX_FIXUP_HEADSET_MIC),
- 	SND_PCI_QUIRK(0x1025, 0x1679, "Acer Nitro 16 AN16-41", ALC2XX_FIXUP_HEADSET_MIC),
- 	SND_PCI_QUIRK(0x1025, 0x169a, "Acer Swift SFG16", ALC256_FIXUP_ACER_SFG16_MICMUTE_LED),
-+	SND_PCI_QUIRK(0x1025, 0x170f, "Acer Predator PHN16-71", ALC2XX_FIXUP_HEADSET_MIC),
- 	SND_PCI_QUIRK(0x1025, 0x171e, "Acer Nitro ANV15-51", ALC245_FIXUP_ACER_MICMUTE_LED),
- 	SND_PCI_QUIRK(0x1025, 0x172c, "Acer Nitro ANV16-41", ALC2XX_FIXUP_HEADSET_MIC),
- 	SND_PCI_QUIRK(0x1025, 0x1731, "Acer Predator PHN16-72", ALC245_FIXUP_ACER_MICMUTE_LED),
+diff --git a/net/core/dev.c b/net/core/dev.c
+index 1f78e7cf8383d..168b1f4478814 100644
+--- a/net/core/dev.c
++++ b/net/core/dev.c
+@@ -6913,6 +6913,19 @@ void __napi_schedule_irqoff(struct napi_struct *n)
+ }
+ EXPORT_SYMBOL(__napi_schedule_irqoff);
+ 
++/* Callers do not own @n, which can be deleted concurrently. */
++static void napi_timer_start(struct napi_struct *n, unsigned long timeout)
++{
++	hrtimer_start(&n->timer, ns_to_ktime(timeout),
++		      HRTIMER_MODE_REL_PINNED);
++	/* Pairs with test_and_clear_bit(NAPI_STATE_LISTED)
++	 * in __netif_napi_del_locked().
++	 */
++	smp_mb();
++	if (unlikely(!test_bit(NAPI_STATE_LISTED, &n->state)))
++		hrtimer_cancel(&n->timer);
++}
++
+ bool napi_complete_done(struct napi_struct *n, int work_done)
+ {
+ 	unsigned long flags, val, new, timeout = 0;
+@@ -6977,8 +6990,7 @@ bool napi_complete_done(struct napi_struct *n, int work_done)
+ 	}
+ 
+ 	if (timeout)
+-		hrtimer_start(&n->timer, ns_to_ktime(timeout),
+-			      HRTIMER_MODE_REL_PINNED);
++		napi_timer_start(n, timeout);
+ 	return ret;
+ }
+ EXPORT_SYMBOL(napi_complete_done);
+@@ -7065,8 +7077,7 @@ static void busy_poll_stop(struct napi_struct *napi, void *have_poll_lock,
+ 		gro_flush_normal(&napi->gro, HZ >= 1000);
+ 
+ 		clear_bit(NAPI_STATE_SCHED, &napi->state);
+-		hrtimer_start(&napi->timer, ns_to_ktime(timeout),
+-			      HRTIMER_MODE_REL_PINNED);
++		napi_timer_start(napi, timeout);
+ 	} else {
+ 		/* Use driver poll to re-enable device interrupts. */
+ 		rc = napi->poll(napi, budget);
+@@ -7203,8 +7214,7 @@ void napi_suspend_irqs(unsigned int napi_id)
+ 		unsigned long timeout = napi_get_irq_suspend_timeout(napi);
+ 
+ 		if (timeout)
+-			hrtimer_start(&napi->timer, ns_to_ktime(timeout),
+-				      HRTIMER_MODE_REL_PINNED);
++			napi_timer_start(napi, timeout);
+ 	}
+ 	rcu_read_unlock();
+ }
+@@ -7857,6 +7867,11 @@ void __netif_napi_del_locked(struct napi_struct *napi)
+ 	if (!test_and_clear_bit(NAPI_STATE_LISTED, &napi->state))
+ 		return;
+ 
++	/* Full barrier implied by test_and_clear_bit()
++	 * pairs with napi_timer_start().
++	 */
++	hrtimer_cancel(&napi->timer);
++
+ 	/* Make sure NAPI is disabled (or was never enabled). */
+ 	WARN_ON(!test_bit(NAPI_STATE_SCHED, &napi->state));
+ 
 -- 
 2.53.0
 
