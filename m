@@ -1,54 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910108;
-	b=YnRW58nWDtTq+NBpcDc1IZ+9pMo2m87LJ4XO3uk36H0fMlzO2XyFIODwyrUASClP2Jl5
-	 zfR46qvhulD80wNcQBrOzQRVxBCJXJ+x3JQKjbIeF9b/l9L7UrEldFNatahs4BNF2CmLQ
-	 yEUkU+Ne95qi01s8dCboLKEeSGdhkNqAxYyFBHs1te98hXkt4wRsx8+GC4iNXHImzDrkh
-	 eTL+ONmdPbnRi9r1iDena6Rpj1SCX/cQ/MRbH8PBs6W310iUlI+fwT8bdKiAsiXoi9DmN
-	 KcKHKCv8ekAfYPpSxP44hNC0Gte9W3WYmgPGsjYZpPIrFRgKxKttevdh0+5PrppSLwA==
+	t=1796910111;
+	b=16dVj3Fggb5u8gLEt+7V8Lz8M6R5pKjuOLA32fMk3g3MZdz+D5NEFOb+eO5/gKmOqR/l
+	 2xVvPztLpQZrEUdXLvgHhCNRnsNOKNlOCzt/XafvMxPj5Yg/AV14V21RDpOwigd5uc77/
+	 JEtMM9Q/pS3JFxFSDiSg1r5OMDiOBJWysLpJzWLra9MZ3BON5iK2UinumwIEsYUM6KRmp
+	 IMGoaUSBayECD5RqZT8L4XAKUWtxMfX1eFNP3V6YLrysQxDsSmc2L9jnova36XuU/Avne
+	 i6erf7vQGl/baxbiUHad+hPHrI5XII+A1Gg8fklzgQaTCAps8a3jzkroSYwD0apcBKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910108;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910111;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=es+slRnQAofag1P97tW1S7YvUEudW69jfkGY8f4WLuU=;
-	b=NDTAKC5ltmU5Qo1uo7qHFNFEdde+/bY1RFdvgzcKMwVz7+QNovevUbAGrcyWpKRDvp31
-	 0uZ5ik8qGeCQtNXs4XS1b4xdxciNVz/oTj+PKdacEkIhpOpn1rCzhYyyfjeT7p6hou3zm
-	 QGzLBwwBY33jpxRWyhFYeQQS+AVjkxEJdvwZIVSfGLlDR6muokqLvNQwFSCX7jtQx7XTI
-	 jvjgcm+qO15yKPF3Sl5fwX/Cxzsn+Xy5okgkPCXOAgCBItmh6y0IWLn5iShyEHuydKrsm
-	 re4+uxJC/CdUveKMK8BnGDm/jvONldqElCqsbVZD29jCwMqSKJefKosZ6icpxAARM7w==
+	bh=usmrqjPS2TEclCXMP1WjYRiRJMgaLM+NHHG/UL1QNVc=;
+	b=YzyKozTlAfxvu+st87X6oBcPYfhFwSpuRhe6cSX80YM8XPtf67w9qFI5TiCwZYMwAc57
+	 nvDmscMxUg84CNHEjT0EcAIgRWzfR8VMjonuUDjdbBXNnipNGI4GWB2vLOpuXkp+6VQyi
+	 xJ7NlVcQZrp9e3UYK2Ig7jmKIrIvneiIOjYa/xITzW+6HlrAZgAPJcgmimVb7GUbAYAyN
+	 rl0mjKZHc6SOc/te3BvLOO+vfwsFAsIMqPJKdrjOjoq8n1eGnrOS8jR/lcvaJb/07FrMU
+	 ZkVbUVGd88jr4F1uaSYdCoWquXz9uOchXxlamcaVPtkFwQlb/kGyd3tihMPob3Eno6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fbNLc9Dm;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QZMoy+a+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C30BD606A331;
-	Thu, 10 Dec 2026 13:41:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EDFB606A339;
+	Thu, 10 Dec 2026 13:41:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fbNLc9Dm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD7BD1F00A12;
-	Thu, 10 Dec 2026 13:41:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QZMoy+a+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABD821F00A12;
+	Thu, 10 Dec 2026 13:41:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910108;
-	bh=es+slRnQAofag1P97tW1S7YvUEudW69jfkGY8f4WLuU=;
+	s=korg; t=1796910111;
+	bh=usmrqjPS2TEclCXMP1WjYRiRJMgaLM+NHHG/UL1QNVc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fbNLc9DmQ4xLCYqzSzPRb1UiU27npfn8OL9H2G9D8yng+/JQhZBD01EdAd/GMEehO
-	 REtxRWsX168aG71AvOocAJ2DoRNns7KJI3/j+POi72eKkzDlCKUKyhThfPniyJaqpr
-	 wcHX5h9mpHmV1LpAQ46Y6TSuu4lLiZQMjwV75Z7I=
+	b=QZMoy+a+iszIDjPxC6nq77hRisGmGG5Uv4TvNY+Klo4z/mVTQLBcOeP9EPd3injRT
+	 Mj6Hrk7lyZjCLeeU+9VcRqHrlpjPGQs9vHV693Ukv+vKl2lKvp5/XeRoCDlzpYMa6F
+	 /JaIaT9NJQi3vC4Nh3tNO42bjZAgMQkFdYHdcHpQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Benjamin Coddington <bcodding@redhat.com>,
-	Jeff Layton <jlayton@kernel.org>,
-	Christian Brauner <brauner@kernel.org>,
-	Salvatore Bonaccorso <carnil@debian.org>,
+	Bernard Pidoux <bernard.f6bvp@gmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 002/592] fs: Introduce FOP_ASYNC_LOCK
-Date: Thu, 10 Dec 2026 14:31:13 +0100
-Message-ID: <20261210134032.339913388@linuxfoundation.org>
+Subject: [PATCH 6.12 001/592] rose: answer a packet on a logical channel we do not know
+Date: Thu, 10 Dec 2026 14:31:12 +0100
+Message-ID: <20261210134032.310842035@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -70,74 +67,224 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Benjamin Coddington <bcodding@redhat.com>
+From: Bernard Pidoux <bernard.f6bvp@gmail.com>
 
-commit 8cf9a01edc216b16b5839eb793ac544d2c97ce97 upstream.
+rose_route_frame() drops any packet, other than a Call Request, that
+comes in on a logical channel with neither a socket nor a through route.
+The neighbour is not told, so it keeps a call we no longer have: Data,
+RR, Reset Request and the like on a dead call get no answer at all, and
+the call stays open on the other side.
 
-Some lock managers (NLM, kNFSD) fastidiously avoid blocking their
-kernel threads while servicing blocking locks.  If a filesystem supports
-asynchronous lock requests those lock managers can use notifications to
-quickly inform clients they have acquired a file lock.
+The same holds on a through route of which one half is already gone and
+for which we wait for the Clear Confirmation of the other half: a Clear
+Request crossing ours is dropped, and the route then stays for good.
 
-Historically, only posix_lock_file() was capable of supporting asynchronous
-locks so the check for support was simply file_operations->lock(), but with
-recent changes in DLM, both GFS2 and OCFS2 also support asynchronous locks
-and have started signalling their support with EXPORT_OP_ASYNC_LOCK.
+With routing turned off, the opposite happens: every such packet gets a
+Clear Request, even a Clear Confirmation, which may bring another Clear
+Request back from a neighbour that does not know the channel either.
 
-We recently noticed that those changes dropped the checks for whether a
-filesystem simply defaults to posix_lock_file(), so async lock
-notifications have not been attempted for NLM and NFSv4.1+ for most
-filesystems.  While trying to fix this it has become clear that testing
-both the export flag combined with testing ->lock() creates quite a
-layering mess.  It seems appropriate to signal support with a fop_flag.
+Clear the channel for any packet other than a Clear Request or a Clear
+Confirmation (local procedure error, diagnostic 36: packet on unassigned
+logical channel), and say nothing to those two. A Clear Request on an
+unknown channel is not confirmed: a Linux neighbour without this patch
+and with net.rose.routing_control set to 0 answers a Clear Confirmation
+on a channel it does not know with a Clear Request, and the two nodes
+would then exchange Clear Requests and Clear Confirmations without end.
+That neighbour frees the channel when its T3 expires, as today.
+On a half route, the route is known: treat a Clear Request as the end
+of the route, confirm it and remove the route.
 
-Add FOP_ASYNC_LOCK so that filesystems with ->lock() can signal their
-capability to handle lock requests asynchronously.  Add a helper for
-lock managers to properly test that support.
+Tested on two QEMU guests (KASAN, lockdep) linked by KISS: A speaks ROSE
+itself over an AX.25 socket, B runs the module.
 
-Signed-off-by: Benjamin Coddington <bcodding@redhat.com>
-Link: https://lore.kernel.org/r/3330d5a324abe2ce9c1dafe89cacdc6db41945d1.1726083391.git.bcodding@redhat.com
-Reviewed-by: Jeff Layton <jlayton@kernel.org>
-Signed-off-by: Christian Brauner <brauner@kernel.org>
-[Salvatore Bonaccorso: Resolve conflict in include/linux/fs.h. v6.12
-already defines FOP_UNSIGNED_OFFSET as bit 5, so FOP_ASYNC_LOCK goes in
-as (1 << 6), its value in v6.13.]
-Signed-off-by: Salvatore Bonaccorso <carnil@debian.org>
+  packet from A on an unknown LCI  before         after
+  Data, RR, Reset Request          nothing        Clear Request 0x13/36
+  Clear Request                    nothing        nothing
+  Clear Confirmation               nothing        nothing
+  routing off: Data, RR, Reset     Clear Request  Clear Request 0x13/36
+  routing off: Clear Request       Clear Request  nothing
+  routing off: Clear Confirmation  Clear Request  nothing
+
+When A plays an unpatched neighbour with routing_control set to 0 (it
+answers every packet on the channel with a Clear Request) and sends one
+Clear Request on a free channel, B sends nothing back; with v1 of this
+patch, B sent 785 Clear Confirmations in 6 s.
+
+The half route part is unchanged from v1, where it was tested: a Clear
+Request crossing ours is confirmed and the route removed, where it was
+dropped and the route kept before.
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Signed-off-by: Bernard Pidoux <bernard.f6bvp@gmail.com>
+Assisted-by: Claude:claude-opus-5-5
+(cherry picked from commit 7d6fb7e4d14f62ac4604f7f53602275a063e7d97)
+[ v2: don't confirm a Clear Request on an unknown logical channel; this
+  folds in the mod-orphan follow-up "rose: don't confirm a Clear
+  Request on a logical channel we do not know", pull request #110, not
+  merged yet ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/linux/filelock.h | 5 +++++
- include/linux/fs.h       | 2 ++
- 2 files changed, 7 insertions(+)
+ include/net/rose.h    |  1 +
+ net/rose/rose_link.c  | 32 ++++++++++++++++++++++
+ net/rose/rose_route.c | 62 +++++++++++++++++++++++++++++++++++++++----
+ 3 files changed, 90 insertions(+), 5 deletions(-)
 
-diff --git a/include/linux/filelock.h b/include/linux/filelock.h
-index bb44224c66763..c412ded9171ed 100644
---- a/include/linux/filelock.h
-+++ b/include/linux/filelock.h
-@@ -180,6 +180,11 @@ static inline void locks_wake_up(struct file_lock *fl)
- 	wake_up(&fl->c.flc_wait);
+diff --git a/include/net/rose.h b/include/net/rose.h
+index b60d2dd5d2995..996732bf613d8 100644
+--- a/include/net/rose.h
++++ b/include/net/rose.h
+@@ -241,6 +241,7 @@ void rose_link_rx_restart(struct sk_buff *, struct rose_neigh *,
+ 			  unsigned short);
+ void rose_transmit_clear_request(struct rose_neigh *, unsigned int,
+ 				 unsigned char, unsigned char);
++void rose_transmit_clear_confirmation(struct rose_neigh *neigh, unsigned int lci);
+ void rose_link_restart(struct rose_neigh *neigh);
+ void rose_link_bring_up(struct rose_neigh *neigh);
+ void rose_transmit_link(struct sk_buff *, struct rose_neigh *);
+diff --git a/net/rose/rose_link.c b/net/rose/rose_link.c
+index c544157944f57..08a0ebfd141f4 100644
+--- a/net/rose/rose_link.c
++++ b/net/rose/rose_link.c
+@@ -339,6 +339,38 @@ void rose_link_bring_up(struct rose_neigh *neigh)
+ 	rose_start_t0timer(neigh);
  }
  
-+static inline bool locks_can_async_lock(const struct file_operations *fops)
++/*
++ * This routine is called when a Clear Confirmation is needed outside of the
++ * context of a connected socket.
++ */
++void rose_transmit_clear_confirmation(struct rose_neigh *neigh, unsigned int lci)
 +{
-+	return !fops->lock || fops->fop_flags & FOP_ASYNC_LOCK;
++	struct sk_buff *skb;
++	unsigned char *dptr;
++	int len;
++
++	if (!neigh->dev)
++		return;
++
++	len = AX25_BPQ_HEADER_LEN + AX25_MAX_HEADER_LEN + ROSE_MIN_LEN + 1;
++
++	skb = alloc_skb(len, GFP_ATOMIC);
++	if (!skb)
++		return;
++
++	skb_reserve(skb, AX25_BPQ_HEADER_LEN + AX25_MAX_HEADER_LEN);
++
++	dptr = skb_put(skb, ROSE_MIN_LEN + 1);
++
++	*dptr++ = AX25_P_ROSE;
++	*dptr++ = ((lci >> 8) & 0x0F) | ROSE_GFI;
++	*dptr++ = ((lci >> 0) & 0xFF);
++	*dptr++ = ROSE_CLEAR_CONFIRMATION;
++
++	if (!rose_send_frame(skb, neigh))
++		kfree_skb(skb);
 +}
 +
- /* fs/locks.c */
- void locks_free_lock_context(struct inode *inode);
- void locks_free_lock(struct file_lock *fl);
-diff --git a/include/linux/fs.h b/include/linux/fs.h
-index fc63611ac3c6c..57a9f2e1e23ca 100644
---- a/include/linux/fs.h
-+++ b/include/linux/fs.h
-@@ -2177,6 +2177,8 @@ struct file_operations {
- #define FOP_HUGE_PAGES		((__force fop_flags_t)(1 << 4))
- /* Treat loff_t as unsigned (e.g., /dev/mem) */
- #define FOP_UNSIGNED_OFFSET	((__force fop_flags_t)(1 << 5))
-+/* Supports asynchronous lock callbacks */
-+#define FOP_ASYNC_LOCK		((__force fop_flags_t)(1 << 6))
+ void rose_transmit_link(struct sk_buff *skb, struct rose_neigh *neigh)
+ {
+ 	unsigned char *dptr;
+diff --git a/net/rose/rose_route.c b/net/rose/rose_route.c
+index d23f8d30067ba..a76b70135c633 100644
+--- a/net/rose/rose_route.c
++++ b/net/rose/rose_route.c
+@@ -994,6 +994,34 @@ static bool rose_same_call(const struct rose_route *rose_route,
+ 	       ax25cmp(&facilities->source_call, &rose_route->dest_call) == 0;
+ }
  
- /* Wrap a directory iterator that needs exclusive inode access */
- int wrap_directory_iterator(struct file *, struct dir_context *,
++/*
++ *	A packet for a logical channel we have no call on, neither a socket
++ *	nor a through route: tell the neighbour, as X.25 does, so that it
++ *	does not keep a dead call. Any packet gets a Clear Request (local
++ *	procedure error, diagnostic 36: unassigned logical channel), except
++ *	the two that end a call.
++ *
++ *	A Clear Request is not confirmed, although X.25 would: a Linux
++ *	neighbour without this code and with routing_control off answers
++ *	a Clear Confirmation on a channel it does not know with a Clear
++ *	Request, and the two would go on for ever. The neighbour frees the
++ *	channel when its T3 expires.
++ *	Never called for a Call Request.
++ */
++static void rose_unknown_lci(struct rose_neigh *rose_neigh, unsigned int lci,
++			     unsigned short frametype)
++{
++	switch (frametype) {
++	case ROSE_CLEAR_REQUEST:
++	case ROSE_CLEAR_CONFIRMATION:
++		break;
++	default:
++		rose_transmit_clear_request(rose_neigh, lci,
++					    ROSE_LOCAL_PROCEDURE, 36);
++		break;
++	}
++}
++
+ /*
+  *	Route a frame to an appropriate AX.25 connection.
+  *	A NULL ax25_cb indicates an internally generated frame.
+@@ -1109,7 +1137,11 @@ int rose_route_frame(struct sk_buff *skb, ax25_cb *ax25)
+ 		}
+ 
+ 	if (!sysctl_rose_routing_control) {
+-		rose_transmit_clear_request(rose_neigh, lci, ROSE_NOT_OBTAINABLE, 0);
++		if (frametype == ROSE_CALL_REQUEST)
++			rose_transmit_clear_request(rose_neigh, lci,
++						    ROSE_NOT_OBTAINABLE, 0);
++		else
++			rose_unknown_lci(rose_neigh, lci, frametype);
+ 		goto out;
+ 	}
+ 
+@@ -1174,7 +1206,17 @@ int rose_route_frame(struct sk_buff *skb, ax25_cb *ax25)
+ 				res = 1;
+ 				goto out;
+ 			} else {
+-				if (frametype == ROSE_CLEAR_CONFIRMATION)
++				/*
++				 *	The other half is gone and we wait for
++				 *	the Clear Confirmation of this one. A
++				 *	Clear Request crossing ours ends the
++				 *	route too: confirm it.
++				 */
++				if (frametype == ROSE_CLEAR_REQUEST)
++					rose_transmit_clear_confirmation(rose_neigh,
++									 lci);
++				if (frametype == ROSE_CLEAR_CONFIRMATION ||
++				    frametype == ROSE_CLEAR_REQUEST)
+ 					rose_remove_route(rose_route);
+ 				goto out;
+ 			}
+@@ -1225,7 +1267,17 @@ int rose_route_frame(struct sk_buff *skb, ax25_cb *ax25)
+ 				res = 1;
+ 				goto out;
+ 			} else {
+-				if (frametype == ROSE_CLEAR_CONFIRMATION)
++				/*
++				 *	The other half is gone and we wait for
++				 *	the Clear Confirmation of this one. A
++				 *	Clear Request crossing ours ends the
++				 *	route too: confirm it.
++				 */
++				if (frametype == ROSE_CLEAR_REQUEST)
++					rose_transmit_clear_confirmation(rose_neigh,
++									 lci);
++				if (frametype == ROSE_CLEAR_CONFIRMATION ||
++				    frametype == ROSE_CLEAR_REQUEST)
+ 					rose_remove_route(rose_route);
+ 				goto out;
+ 			}
+@@ -1238,8 +1290,8 @@ int rose_route_frame(struct sk_buff *skb, ax25_cb *ax25)
+ 	 *	1. The frame isn't for us,
+ 	 *	2. It isn't "owned" by any existing route.
+ 	 */
+-	if (frametype != ROSE_CALL_REQUEST) {	/* XXX */
+-		res = 0;
++	if (frametype != ROSE_CALL_REQUEST) {
++		rose_unknown_lci(rose_neigh, lci, frametype);
+ 		goto out;
+ 	}
+ 
 -- 
 2.53.0
 
