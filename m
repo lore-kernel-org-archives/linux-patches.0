@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916044;
-	b=hfGsiPpF81FQercye7Dh5NDOlAn79nYtGYu9Ap4gNLYbmhGz0G5v0/KpwOMGgSwRAurY
-	 amah5KwM1ZGda4joT1WqmiqnMmVPNclPraTz5AbheKgB9OqPGTyuH1iuBXyph8pVsnOAZ
-	 J+gW1X1x8ZogFzW9B7jvlIGR+T2wqph1E/0Qnn6JGG90j4QGQqJV5kmlxFcXskP730QkJ
-	 GzFGAFcqt3muN+dJzIPTPpX/UjRkWe2BuJKvsd9KDz5y+zjgF1lOctBPMEggmdCH9WmHi
-	 eOK9vwDo41Ta+Ua6Rl/BgfdCfqMqopeXKqKB1dKKi0w08wuhE2J1M4OtLyZna7RmhlQ==
+	t=1796916047;
+	b=ASCMDC8vvStJdM5PW1i8YvQF/3P9iSOnCqAroHNFLd+Zr55APO+iESRGLsftRBQRml+U
+	 LVTehB/rntrwlNKsNRB6oglH0j4eE/1WVnZw1GvNi8yhLDiHYakgJDQWoaLGyuf7gO40V
+	 2fQqCKsiecpetEXb2NzPuYiLSokRLR7Fui0v0nsE4fP80SrkpWyAUfZ9KPZ55RdPyJPmH
+	 BMnIBBanfHIQew7jHWGJCHMjOS+Kf/E/0ynwxtJdHxxwcxbbNh+onoB6c5M50OPXjovX2
+	 R3L0ovtyNbiJH3v47Ow8TwD0b5Alax9JEUvKoWod7bH006Lb9dSyMldMsCeDPh5X/Zg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916044;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916047;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=bOFHzOn2Os2SLzXU8GoINVkD9LJzmW0KJja+FCP/tJQ=;
-	b=tEz7aC9MpFyR27m7SFKlbvRdQryRqr5IRnlcA0LZMsnbtzFSIu+nu6DOeOS8gcMVGrlr
-	 Pfobw2rlCfRvFVURv7EWV4kxqqgVVu1CVPvLkPEO0P9eJzb5v8kPyq6RC7EXZzOROjb5U
-	 0ZuRMDZGPyVDyu2v74tLWhrXOV5znUxew0VAxSGXIGLBb4W6Xjd0E7VMZ4rg65UMVmPZK
-	 uI6PuBVvkvklJ1M+p6kNlZ1htK/lkg2j2H4g484ayf6BpOxLIZ60I0S2NfAucrTQcd+vV
-	 tEvaNrqFXEW4GdX1BOz6WAYWEGBJ1chhbkgtoTDVtEVPvtyUZSGBL13lzquYLwwWilw==
+	bh=B+jpiIAKDMT9EzUkR2WE0AX7qBndQNOqYqJ0c/aclVc=;
+	b=4Wcg4xjqYwJClzAECv0x3Jq2B1xqI7U8M6J3DCkNnt0y3DeD31UNXDpUlPENmC5aS+ip
+	 pIs7meQY4GvjnhD5kx6cDLPMRmXd3ufvVOXprUSncCZ1qaa63jYbv1OOuyfRp4x5D9E/H
+	 f3/1dmMJYHmZWYisOXPFluAZN9FivXzddNNzbj7VMD/fk2Y5nsmRJ6cZcXKJgrck3hZ5C
+	 +B47eeK9TXyg5Rq+6wOjdn+pb049oGFoINLhgB3mfXMRObWgjJLnlPX+XrZHs8SFRIr87
+	 BkOoBjdeW9p6clImleXunzmzuGtnDtC4g9/pJB+ors5n7StTEkKMhJ0RCGviVp2GNTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SPKnpc83;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DyFE6YTI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D194606A330;
-	Thu, 10 Dec 2026 15:20:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04ED0606A330;
+	Thu, 10 Dec 2026 15:20:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SPKnpc83
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88A481F00A04;
-	Thu, 10 Dec 2026 15:20:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DyFE6YTI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 58C7B1F00A04;
+	Thu, 10 Dec 2026 15:20:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916044;
-	bh=bOFHzOn2Os2SLzXU8GoINVkD9LJzmW0KJja+FCP/tJQ=;
+	s=korg; t=1796916046;
+	bh=B+jpiIAKDMT9EzUkR2WE0AX7qBndQNOqYqJ0c/aclVc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SPKnpc83/166BwVs5IBwjNy7Pggis1Gyk84iD4YrEfhbAvR4izHMW7rieTUsc2QIU
-	 BWc3v5ESdjYxVgIM02JgWxsXo6w0pkjZLLIJiGnd8jmHACel+aZRo6c1Dq9m15JDqI
-	 PQhsNvYuK09zJ7HHkDTKS2jS2xkgysq2x4lHZpNY=
+	b=DyFE6YTImjpPq0ulH6rzW9gJJqtP0o+oiOoKVvOOa23G4RNfF3lpV8V/wAFfCqTuJ
+	 FrISSOFOQjq6ords0kHCQKiAQ4eddMg5lTH1KEZPp2BwoEzns35Vlen0P34BW0QXjb
+	 UVjQlV2IIptmQJBo8rDnEV4pyXgXWZX7PEusAs7M=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Filippo Falezza <effeffe99@gmail.com>,
-	Loic Poulain <loic.poulain@oss.qualcomm.com>,
-	Jeff Johnson <jeff.johnson@oss.qualcomm.com>,
+	Qu Wenruo <wqu@suse.com>,
+	Filipe Manana <fdmanana@suse.com>,
+	David Sterba <dsterba@suse.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 242/502] wifi: ath10k: Stop unanswered temperature reads
-Date: Thu, 10 Dec 2026 14:36:30 +0100
-Message-ID: <20261210134029.629688917@linuxfoundation.org>
+Subject: [PATCH 6.6 243/502] btrfs: fix fiemap merging compressed extents
+Date: Thu, 10 Dec 2026 14:36:31 +0100
+Message-ID: <20261210134029.655255352@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -69,97 +69,85 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Filippo Falezza <effeffe99@gmail.com>
+From: Filipe Manana <fdmanana@suse.com>
 
-[ Upstream commit 2a87e367c62856b87a90f745c6b7d2eb91e0c51f ]
+[ Upstream commit 980fbbd041ac2538fdbe7cfda4253dfc28fdcad1 ]
 
-Reading the ath10k hwmon temperature sends WMI_PDEV_GET_TEMPERATURE and
-waits up to 5 s (ATH10K_THERMAL_SYNC_TIMEOUT_HZ) for the reply event,
-holding conf_mutex. Not all firmware answers: the WCN3990 firmware
-WLAN.HL.3.3.1-00694-QCAHLSWMTPLZ-1 on a Motorola Moto G 5G Plus
-codename nairo (SM7250) never sends the event, so every read of
-temp1_input stalls for 5 s, logs
+Compressed extents are never supposed to be merged by the fiemap code and
+reported as a single extent, as each extent's content comes from a
+different compression stream and has its own header and context.
 
-  ath10k_snoc 18800000.wifi: failed to synchronize thermal read
+We currently rely on checking the logical and physical address adjacency
+to prevent merging compressed extents but that is broken. Consider the
+following reproducer which explains why the merging happens:
 
-and returns -ETIMEDOUT. Tools that read all hwmon sensors, such as
-lm-sensors, hang for 5 s on every run, and configuration changes of the
-interface wait for conf_mutex in the meantime.
+  $ cat test.sh
+  #!/bin/bash
 
-Whether the firmware answers cannot be told from the chip: firmware that
-answers and firmware that does not both advertise
-WMI_SERVICE_THERM_THROT, and WCN3990 firmware differs between devices.
-Instead, remember that the running firmware did not answer, and return
--EOPNOTSUPP right away on later reads. Forget it when the firmware
-starts, so that a restarted or updated firmware is asked again.
+  DEV=/dev/sdi
+  MNT=/mnt/sdi
 
-The first read after each firmware start still takes 5 s when the
-firmware does not answer. Reads on firmware that answers are unchanged.
+  mkfs.btrfs -s 4K -f $DEV
+  mount -o compress $DEV $MNT
 
-Fixes: e98199a8c27f ("ath10k: enable QCA6174/QCA9377 to read the chip temperature")
-Signed-off-by: Filippo Falezza <effeffe99@gmail.com>
-Reviewed-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
-Link: https://patch.msgid.link/20261027-ath10k-temperature-v2-1-0793e80d73bc@gmail.com
-Signed-off-by: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
+  # Do a write that compresses to a single 4K extent and represents the
+  # maximum compressed chunk size (128K).
+  xfs_io -f -c "pwrite 0 128K" $MNT/foo
+
+  # Sync to flush delalloc and allocate the 4K extent.
+  sync -f $MNT
+
+  # Now allocate a 124K extent in some other file, which will be adjacent
+  # (to the right) of the 4K extent previously allocated.
+  xfs_io -f -c "falloc 0 124K" $MNT/filler
+
+  # Do another write to the main file at its current EOF that is
+  # compressible and fits in a 4K extent.
+  xfs_io -c "pwrite 128K 128K" $MNT/foo
+  # Sync to flush delalloc and allocate the 4K extent.
+  sync -f $MNT
+
+  # Run fiemap which should report 2 encoded extents, each with a
+  # logical size of 128K.
+  xfs_io -c "fiemap -v" $MNT/foo
+
+  umount $MNT
+
+Running this, fiemap will report a single extent:
+
+  $ ./test.sh
+  (...)
+  /mnt/sdi/foo:
+   EXT: FILE-OFFSET      BLOCK-RANGE      TOTAL FLAGS
+     0: [0..511]:        26624..27135       512   0x9
+
+Fix this by never attempting to merge extents if the flags contain
+FIEMAP_EXTENT_ENCODED.
+
+Fixes: 4751832da990 ("btrfs: fiemap: Cache and merge fiemap extent before submit it to user")
+Reviewed-by: Qu Wenruo <wqu@suse.com>
+Signed-off-by: Filipe Manana <fdmanana@suse.com>
+Signed-off-by: David Sterba <dsterba@suse.com>
+[ sashal: Applied the upstream hunk verbatim at the original location of emit_fiemap_extent(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/wireless/ath/ath10k/core.c    | 1 +
- drivers/net/wireless/ath/ath10k/thermal.c | 9 ++++++++-
- drivers/net/wireless/ath/ath10k/thermal.h | 2 ++
- 3 files changed, 11 insertions(+), 1 deletion(-)
+ fs/btrfs/extent_io.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/wireless/ath/ath10k/core.c b/drivers/net/wireless/ath/ath10k/core.c
-index c3a8b3496be2a..fac4abe847006 100644
---- a/drivers/net/wireless/ath/ath10k/core.c
-+++ b/drivers/net/wireless/ath/ath10k/core.c
-@@ -2927,6 +2927,7 @@ int ath10k_core_start(struct ath10k *ar, enum ath10k_firmware_mode mode,
- 	clear_bit(ATH10K_FLAG_CRASH_FLUSH, &ar->dev_flags);
- 
- 	ar->running_fw = fw;
-+	ar->thermal.broken = false;
- 
- 	if (!test_bit(ATH10K_FW_FEATURE_NON_BMI,
- 		      ar->running_fw->fw_file.fw_features)) {
-diff --git a/drivers/net/wireless/ath/ath10k/thermal.c b/drivers/net/wireless/ath/ath10k/thermal.c
-index 31c8d7fbb0955..f816142dd8888 100644
---- a/drivers/net/wireless/ath/ath10k/thermal.c
-+++ b/drivers/net/wireless/ath/ath10k/thermal.c
-@@ -75,6 +75,12 @@ static ssize_t ath10k_thermal_show_temp(struct device *dev,
- 		goto out;
- 	}
- 
-+	/* Don't stall every read on firmware that never answers */
-+	if (ar->thermal.broken) {
-+		ret = -EOPNOTSUPP;
-+		goto out;
-+	}
-+
- 	reinit_completion(&ar->thermal.wmi_sync);
- 	ret = ath10k_wmi_pdev_get_temperature(ar);
- 	if (ret) {
-@@ -90,7 +96,8 @@ static ssize_t ath10k_thermal_show_temp(struct device *dev,
- 	time_left = wait_for_completion_timeout(&ar->thermal.wmi_sync,
- 						ATH10K_THERMAL_SYNC_TIMEOUT_HZ);
- 	if (!time_left) {
--		ath10k_warn(ar, "failed to synchronize thermal read\n");
-+		ath10k_warn(ar, "failed to synchronize thermal read, not asking again until the firmware restarts\n");
-+		ar->thermal.broken = true;
- 		ret = -ETIMEDOUT;
- 		goto out;
- 	}
-diff --git a/drivers/net/wireless/ath/ath10k/thermal.h b/drivers/net/wireless/ath/ath10k/thermal.h
-index 1f4de9fbf2b30..d1fb5b958c37c 100644
---- a/drivers/net/wireless/ath/ath10k/thermal.h
-+++ b/drivers/net/wireless/ath/ath10k/thermal.h
-@@ -19,6 +19,8 @@ struct ath10k_thermal {
- 	/* protected by conf_mutex */
- 	u32 throttle_state;
- 	u32 quiet_period;
-+	/* the running firmware did not answer a temperature request */
-+	bool broken;
- 	/* temperature value in Celsius degree
- 	 * protected by data_lock
+diff --git a/fs/btrfs/extent_io.c b/fs/btrfs/extent_io.c
+index 536c400e5964f..6d28cce43266b 100644
+--- a/fs/btrfs/extent_io.c
++++ b/fs/btrfs/extent_io.c
+@@ -2685,7 +2685,8 @@ static int emit_fiemap_extent(struct fiemap_extent_info *fieinfo,
+ 	 *
+ 	 * 3) Share same flags
  	 */
+-	if (cache->offset + cache->len  == offset &&
++	if (!(flags & FIEMAP_EXTENT_ENCODED) &&
++	    cache->offset + cache->len == offset &&
+ 	    cache->phys + cache->len == phys  &&
+ 	    cache->flags == flags) {
+ 		cache->len += len;
 -- 
 2.53.0
 
