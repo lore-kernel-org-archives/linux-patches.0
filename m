@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915319;
-	b=H+gPbsUSxCv3KtOMyyscZnD7Z3SShOzWWbl6i4zOTHskNRd1QdeUA1HYHIRjemQH5ixg
-	 s+h8AHV1wNGJ9Ou8wG+Dj37VRxtkYBghA9v50vd/GhwgqKgbfxa7aCvi3iaVVQh7I5IXW
-	 w96RJQS9WepMMUVL63bxdrxARjglhLjRNSd+9QrNJpPsw/HHDQj09ikoUS9Y2nirtg6Kb
-	 0BZrLmNtIGV1JDQxnQtnQnNx8y33OOmoI5mIDDxfavF0vVGjllH8YEnrOD7fNZ1bayU/K
-	 2nvmhJJ92/8KoXCdEfRKsrmgrMxaJMzoweOzslCEZBA9Br9RinMYUcXFW366SCWCu1w==
+	t=1796915322;
+	b=W2eP2T29SFheCFezl0+XlPRSQ35d4CPXvNVb1dG7hr1qp4yBAg1PfA5sSSuU38sAA7bK
+	 1xO6mUduZhFrIxP5m68EeEuYenusGALNhkbtOkCBZccXy7DLgvQ9qSPPvsWVNZ5C8kL0I
+	 VHiR0Ub08xpbvraQ4R+jKNJb/XgyXwAj3n1BZ4rwzSrSFE7WxVZzZDVf2TpxvNHgBXSTh
+	 C18uiV+7qG5QZxsFeIGKjroGdU+EhAF33qGNM26E5osETqCSz4ben+6ww7urZEsMr1A0S
+	 zWM/BKDmHr+q/yWEEBldULV3xsmqPOYfgsRtIcT9JnGxXeTmYh8IHpvZyM4/xoOkiMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915319;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915322;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=syMfJAmB7JRPVZdhBE4jyGk0+MsAE4aYTqzDVbfg9oc=;
-	b=Cf/es7wf2EBVSEbNobe6iu6Yeu7p81Qpn3D9OxsVIDj3lGj/Tbf8sbG5BYp7p3D+3qPD
-	 q6DIQ5gPkGcdnfCs5Znh1xZuei4cDXBpgizeRIoCGyfTs9wputFu1/cVUSH3lwPjBqF1k
-	 c5aW6Tt4596JWxS6QCrrnvyz3fdUMiddQTmvIN2GX+hojuQ41gPSuVj7E65F/zshjirIJ
-	 OEUCDDXOXMJjUlrGbgp7+OCNzCJ+R9uSioN877k01zs+2e3QyhQdyhvQxd4k8Ilvd33re
-	 ZiFSWxbNOyGTEEbXXD4QTdMDG/6BCLsqIPe/IMTyIhlaLoUqmy1SiP6QECXL1oL9/iw==
+	bh=1m29QprWWtnlLBylPNmSt4zdUyUzSt/C4fnthNSnUpA=;
+	b=Hs0jeYR6PzD5QANqhoYak9jVhSW5GzG9euYZ0rwjc9N8sQ2UWJWsU+lloNaaXJ76N1NA
+	 JfQIvPLJZcleb/WI4C2kAlwweXTWDJF4s4OAWpZb8cN+8/z5rYRs3qNrbnCILeHBMPfz5
+	 C4ghpuJFc5Gd0PW4a43o54+sBqTjXNuxuvdIzZI2uXYhjBCZdTYVH7VJP9tEWv1W2VXm+
+	 0llNDbvqVamUpuNyfquXDRLFY2pw1YIGttQ/fXdYTiiJrIDRAnKdDlcVIMKqLqGBY3Z/t
+	 eKnpVJbr4Y4HH7d/t7/nOcBcnPul2En5r5Dt6L46G35AJUw1C39jxXblG00BI30/s6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tBAOoXCn;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TXBprSH3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2C18606A31D;
-	Thu, 10 Dec 2026 15:08:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3523E606A325;
+	Thu, 10 Dec 2026 15:08:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tBAOoXCn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB4541F0092B;
-	Thu, 10 Dec 2026 15:08:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TXBprSH3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 928D41F00936;
+	Thu, 10 Dec 2026 15:08:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915319;
-	bh=syMfJAmB7JRPVZdhBE4jyGk0+MsAE4aYTqzDVbfg9oc=;
+	s=korg; t=1796915322;
+	bh=1m29QprWWtnlLBylPNmSt4zdUyUzSt/C4fnthNSnUpA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=tBAOoXCnEE3+Q9Oz/YmDyxlICUZgsrk2RO38z1NLFDKJgyanVcfhPZm38rzLm0HQn
-	 pZ4zuLQ9CCs19Jo841FUNNRZsEEPaANcvnD3I6Z4hmWHDTAHVmZqEWVKd0HC+Bevz+
-	 RkowY9mz0LbZJkXxcOOwkUzktScIw9LfLVjrJRyk=
+	b=TXBprSH3IZjjVgYvfj7t3l1EnPSzuYW0bBKsdLmle2krn+xu8AJ5pGaawYwRPg0GJ
+	 9+ixdFhVmASK6llgwBUAhij0nafFVsW1V2QDRIsNm6SRq0gBLLEdUs2pZ73WszkNI9
+	 eNiRqCByf32lYYV04j5MRnZnGXxLjMYjlGWr+1hQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable@kernel.org,
-	Ijae Kim <ae878000@gmail.com>,
-	Myeonghun Pak <mhun512@gmail.com>,
-	Thinh Nguyen <Thinh.Nguyen@synopsys.com>
-Subject: [PATCH 6.12 581/592] usb: dwc3-am62: shut down refclk on remove
-Date: Thu, 10 Dec 2026 14:40:52 +0100
-Message-ID: <20261210134046.854278466@linuxfoundation.org>
+	stable <stable@kernel.org>,
+	Justin Chen <justin.chen@broadcom.com>,
+	Al Cooper <alcooperx@gmail.com>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Neill Kapron <nkapron@google.com>,
+	Josef Bacik <josef@toxicpanda.com>
+Subject: [PATCH 6.12 582/592] usb: gadget: bdc: the resume callback is optional
+Date: Thu, 10 Dec 2026 14:40:53 +0100
+Message-ID: <20261210134046.885308881@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -69,54 +71,40 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Myeonghun Pak <mhun512@gmail.com>
+From: Josef Bacik <josef@toxicpanda.com>
 
-commit 9fb790aeb56b91c7c8a62dcc4bb64497b52f164c upstream.
+commit f859addb3f88d69e2a27c7361a3178e33951a99a upstream.
 
-dwc3_ti_remove() relies on pm_runtime_put_sync() to invoke the
-runtime-suspend callback and disable the USB2 reference clock.  The
-callback is not guaranteed to run: autosuspend may defer it, and a
-reference held by pm_runtime_forbid() keeps the usage count above zero.
-The following pm_runtime_disable() then cancels pending work while the
-clock remains enabled.
+handle_link_state_change() tests gadget_driver->suspend before it calls
+it and sets DEVICE_SUSPENDED, but calls gadget_driver->resume untested
+when the link comes back. gadgetfs has a suspend callback and no resume
+callback: with it the first bus resume ends in a call of NULL.
 
-Balance only the reference acquired by remove without requesting a suspend,
-then disable runtime PM to drain any operation in progress.  Disable the
-clock explicitly when the stable runtime status shows that the device was
-not already suspended.  This also handles CONFIG_PM=n, where the runtime-PM
-calls are stubs, without double-disabling the clock after a failed resume.
-
-This issue was identified during our ongoing static-analysis research while
-reviewing kernel code.
-
-Fixes: 6661befe4100 ("usb: dwc3-am62: fix module unload/reload behavior")
-Cc: stable@kernel.org
-Assisted-by: OpenAI:GPT-5.6
-Co-developed-by: Ijae Kim <ae878000@gmail.com>
-Signed-off-by: Ijae Kim <ae878000@gmail.com>
-Signed-off-by: Myeonghun Pak <mhun512@gmail.com>
-Acked-by: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
-Link: https://patch.msgid.link/CAGEsz8EXYLRxnOFOD=FxKn6QFFFTGhqDpsvs3q_dZw5dna8fTg@mail.gmail.com
+Fixes: efed421a94e6 ("usb: gadget: Add UDC driver for Broadcom USB3.0 device controller IP BDC")
+Cc: stable <stable@kernel.org>
+Cc: Justin Chen <justin.chen@broadcom.com>
+Cc: Al Cooper <alcooperx@gmail.com>
+Cc: Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>
+Cc: Neill Kapron <nkapron@google.com>
+Signed-off-by: Josef Bacik <josef@toxicpanda.com>
+Link: https://patch.msgid.link/20261027-llm-usb-v1-7-b9751ddb9c7c@linuxfoundation.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/dwc3/dwc3-am62.c |    4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/usb/gadget/udc/bdc/bdc_udc.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
---- a/drivers/usb/dwc3/dwc3-am62.c
-+++ b/drivers/usb/dwc3/dwc3-am62.c
-@@ -309,9 +309,11 @@ static void dwc3_ti_remove(struct platfo
- 	reg &= ~USBSS_MODE_VALID;
- 	dwc3_ti_writel(am62, USBSS_MODE_CONTROL, reg);
- 
--	pm_runtime_put_sync(dev);
-+	pm_runtime_put_noidle(dev);
- 	pm_runtime_disable(dev);
- 	pm_runtime_dont_use_autosuspend(dev);
-+	if (!pm_runtime_status_suspended(dev))
-+		clk_disable_unprepare(am62->usb2_refclk);
- 	pm_runtime_set_suspended(dev);
- }
- 
+--- a/drivers/usb/gadget/udc/bdc/bdc_udc.c
++++ b/drivers/usb/gadget/udc/bdc/bdc_udc.c
+@@ -218,7 +218,8 @@ static void handle_link_state_change(str
+ 	case BDC_LINK_STATE_RESUME:
+ 		dev_dbg(bdc->dev, "Resumed from Suspend\n");
+ 		if (bdc->devstatus & DEVICE_SUSPENDED) {
+-			bdc->gadget_driver->resume(&bdc->gadget);
++			if (bdc->gadget_driver->resume)
++				bdc->gadget_driver->resume(&bdc->gadget);
+ 			bdc->devstatus &= ~DEVICE_SUSPENDED;
+ 		}
+ 		break;
 
 
