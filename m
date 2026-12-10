@@ -1,52 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913817;
-	b=Vj1YCQ7mPwQtLkl9V8nsx6k0imSfDQbzUFMbiUH6R7T46Yz1rilwdNS/MtJcgQxgfByR
-	 hknafAHRY+K1VJimKF1zj1RCIZmiZXXk0kyWQnbHDFZEo6SoPN+mD95Cv0el0aeVGCUct
-	 JD+AhEhxTEf6YMhiMJ0aqpcXf9/ApXJIV7Q20tCSzzsRT4NZMhhx6t98J9DUvl482AuVA
-	 HR86KfK3KPmHb5BUtktUD9laWa8h2zoqo/1MuollLccJMKkfrT0X/AdiFBpQWIuCOlcd8
-	 eepgAPRFRC1yHCan8w+02RK/KG2U8waGc1MwJM1zNxl9SCy+W2QvHwE+mCyVj2/kZbA==
+	t=1796913819;
+	b=KFgHMZzFBeRY6gfMkRZQIR3XEcYBf/6Of45cxw8kQW2+vs+8DuZry2HHe3aSQgvlbcAc
+	 zun+xNfAtDYgLLMsp9rGWMd19XALKVYq/+VEWZKoZ6cY94GK/m4CftGbGx21vzib82zsd
+	 GtgGEuO98G7sB6UWe54ybe0Pmfe0NVRRciTcDVSyBAizWiPwpEemZrggu65Sc8P3o4KP5
+	 7zRTo2HbHaPYB7lCg3Q9bLS/MIaYQSKFtQsAj+ix/cxQXdQyS3qxzOsgDvxjNVQ2bpbfm
+	 Xi36qJZ1aeTkRky7OLtNjNsj1+q5ezdTSjGJeza+IuBYLVaFseE3IPnaLkCz7oHhxKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913817;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913819;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=RNtXNohRPcoQ91Zy9NqKuHWiweMladqlrpi6EuIqTGM=;
-	b=z1Z419+JErRGUOS7xHpuy4gT8/KnDgrTFdFJPaLic+kOqCM80aAX2ls44lZ15CXPhmJk
-	 4f5NJ85kES+jq9hX9PyslmhSlo0rLbDnNXEhRnKHt2mhXNVBUY0p25/flkcWkdAeCmwPd
-	 qGervJkjiA/ELtgVpXIWLrUYxZfYd9+LhrxODerQBt50c7pP4uY9KzOF8rMN8hb2Irdnp
-	 7YbzPf4fRBEDS+/bqNLqlRy54i5+syrC6HkZDDBRYFZakb2jN/tQfe4ERDTOwrhE636Hs
-	 2glgPMu1jOS4tEzMFRKd323YufRal6oDyqt788uK7gggFJiDQP1XxNGuMl8X53zcrQw==
+	bh=20ZVpBN5aXC+1356v7CWjdp/oxfmF9PXFOXASsVk9jM=;
+	b=UFp1k/LGS6jao2FZZNWwofx+saCp92391XV7lEoRaaNphX4WqyiVr+xDdW7BWhfEUm4V
+	 O8u2Eh2xK/CnNrLcJ2N9sdH2FcDmxLkpZHGVuBpqwxkgr/5GouIc+TWazyiRn6lXvwdeF
+	 NgyAwhyuPqhmboPyeaout0XCsFKj7Xl4AuhtoyNNdtYhYFPKNNE92TPQDQIPBD1Q2CXAO
+	 /ltVHtnaHrhnR026We2xUCsZ9WdhGwgOJK3MTM3kAXgEKFEDCDB9YanqUZnqfogTGVQCb
+	 ndlIPkAXghaf/wtT3z41MlRBBFW+dtpz15gkaRLE0gMUDy6BNhKXx94N0Qa8W1RuzGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VqviXhBT;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PL90RDac;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0A83606A31D;
-	Thu, 10 Dec 2026 14:43:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95DA0606A31D;
+	Thu, 10 Dec 2026 14:43:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VqviXhBT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F5B31F00A11;
-	Thu, 10 Dec 2026 14:43:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PL90RDac
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00F811F00936;
+	Thu, 10 Dec 2026 14:43:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913816;
-	bh=RNtXNohRPcoQ91Zy9NqKuHWiweMladqlrpi6EuIqTGM=;
+	s=korg; t=1796913819;
+	bh=20ZVpBN5aXC+1356v7CWjdp/oxfmF9PXFOXASsVk9jM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VqviXhBTpYaEC7AcnPHtuuzdF1KMhnWu6/6eWPUUTg+yGdEAv+65ekyN7NE+lCSpv
-	 q9guRMUGKYyLKt95Z4BJV9uAf94qM7sg7OscQHAOGQFEB2fa/y5UZiCFEMC/f1X6O5
-	 Eh0qphu8xqRqxaFr+UOBRUEzoc48I6XNwY0pjvOI=
+	b=PL90RDacPdtobI0spXQb0n44QYRjgcZ3yg9hUfBDg0aToW9+AfISl2hWf6Pkla1Kx
+	 qrnwXE2xE+wqPjDdeLC/robxTxIoXzOhLvdwBiqhk1/ZtckCgzbdZBwx2PF9HtGfPB
+	 FYfMssubJ18WXEitHj+FqdqwmkOUS5vgdS2GV+fY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Joe Finzel <joe@sudmix.de>,
-	Dave Airlie <airlied@redhat.com>,
+	Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>,
+	Matthew Brost <matthew.brost@intel.com>,
+	Rodrigo Vivi <rodrigo.vivi@intel.com>,
+	Aleksander Czerwionka <aleksander.czerwionka@intel.com>,
+	Sanjay Yadav <sanjay.kumar.yadav@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 045/592] drm/nouveau/gsp: only handle GSP interrupts routed to the host
-Date: Thu, 10 Dec 2026 14:31:56 +0100
-Message-ID: <20261210134033.485430089@linuxfoundation.org>
+Subject: [PATCH 6.12 046/592] drm/xe/query: Use ordered clock reads for engine cycles cpu_delta
+Date: Thu, 10 Dec 2026 14:31:57 +0100
+Message-ID: <20261210134033.512387439@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -68,106 +71,70 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Joe Finzel <joe@sudmix.de>
+From: Sanjay Yadav <sanjay.kumar.yadav@intel.com>
 
-[ Upstream commit 54d3ff1b5ac08d0e28029b93a1719ddd9ff670a4 ]
+[ Upstream commit 65ef9dec511c018bcbe5993e9749c52c26e573e2 ]
 
-The GSP's interrupt handler takes every pending interrupt the RISC-V
-IRQMASK enables as its own, without looking at IRQDEST, which says
-whether an interrupt goes to the host or to the GSP itself. One that
-belongs to GSP-RM, pending when the host's handler runs for the message
-queue, is reported as unknown, cleared and masked off with IRQMCLR,
-taking it away from the firmware:
+cpu_delta is meant to bound the time taken to read the engine timestamp
+register, but it is measured with local_clock(), which on x86 is a plain
+RDTSC that is not ordered against loads. Either end of the window can
+thus be sampled while an earlier MMIO read is still in flight.
 
-  nouveau 0000:01:00.0: gsp: intr 00040000
+A reproducer looping on DRM_XE_DEVICE_QUERY_ENGINE_CYCLES on BMG reports
+cpu_delta as low as 18 ns, while the MMIO read alone takes > 1.5 us.
 
-NVIDIA's driver reads the interrupts routed to the host as
-IRQSTAT & IRQMASK & IRQDEST (kflcnRiscvReadIntrStatus_TU102() and
-_GA102()). Do the same, with IRQDEST from NVIDIA's register headers
-next to IRQMASK on each falcon.
+Use ktime_get_raw_ns() at both ends instead. Its clocksource read is
+ordered (rdtsc_ordered() on x86).
+With this, the reproducer reports min/median cpu_delta of 1567/1745 ns
+and no short values.
 
-Seen once in a few boots on an RTX 3070 Ti (GA104, GSP-RM 570.144),
-before the login prompt. There IRQMASK reads 0x01049042 and IRQDEST
-0x01000040: 0x00040000 is enabled but routed to the GSP.
-
-Fixes: 830531e94712 ("drm/nouveau/gsp/r535: add interrupt handling")
-Cc: stable@vger.kernel.org
-Signed-off-by: Joe Finzel <joe@sudmix.de>
-Reviewed-by: Dave Airlie <airlied@redhat.com>
-Signed-off-by: Dave Airlie <airlied@redhat.com>
-Link: https://patch.msgid.link/20261023-nouveau-gsp-irqdest-v1-1-5dd6131faa14@sudmix.de
+Fixes: 7793d00d1bf5 ("drm/xe: Correlate engine and cpu timestamps with better accuracy")
+Cc: <stable@vger.kernel.org> # v6.8+
+Cc: Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>
+Cc: Matthew Brost <matthew.brost@intel.com>
+Cc: Rodrigo Vivi <rodrigo.vivi@intel.com>
+Suggested-by: Aleksander Czerwionka <aleksander.czerwionka@intel.com>
+Signed-off-by: Sanjay Yadav <sanjay.kumar.yadav@intel.com>
+Reviewed-by: Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>
+Signed-off-by: Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>
+Link: https://patch.msgid.link/20261111090401.975803-2-sanjay.kumar.yadav@intel.com
+(cherry picked from commit 146dec4ce1f0794fefe5ad1d549655745358b515)
+Signed-off-by: Matthew Brost <matthew.brost@intel.com>
+[ sashal: applied to __read_timestamps(), which this tree has instead of hwe_read_timestamp(), without the xe_mmio conversion and the hwe_read_timestamp() move ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/nouveau/include/nvkm/engine/falcon.h | 1 +
- drivers/gpu/drm/nouveau/nvkm/subdev/gsp/ga100.c      | 1 +
- drivers/gpu/drm/nouveau/nvkm/subdev/gsp/ga102.c      | 1 +
- drivers/gpu/drm/nouveau/nvkm/subdev/gsp/r535.c       | 4 +++-
- drivers/gpu/drm/nouveau/nvkm/subdev/gsp/tu102.c      | 1 +
- 5 files changed, 7 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/xe/xe_query.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/gpu/drm/nouveau/include/nvkm/engine/falcon.h b/drivers/gpu/drm/nouveau/include/nvkm/engine/falcon.h
-index 341f133dc38c2..eb8adaf07fe5b 100644
---- a/drivers/gpu/drm/nouveau/include/nvkm/engine/falcon.h
-+++ b/drivers/gpu/drm/nouveau/include/nvkm/engine/falcon.h
-@@ -63,6 +63,7 @@ struct nvkm_falcon_func {
- 	int (*select)(struct nvkm_falcon *);
- 	u32 addr2;
- 	u32 riscv_irqmask;
-+	u32 riscv_irqdest;
- 	bool reset_pmc;
- 	int (*reset_eng)(struct nvkm_falcon *);
- 	int (*reset_prep)(struct nvkm_falcon *);
-diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/ga100.c b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/ga100.c
-index 223f68b532ef5..ff8167dcee844 100644
---- a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/ga100.c
-+++ b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/ga100.c
-@@ -27,6 +27,7 @@ ga100_gsp_flcn = {
- 	.enable = gm200_flcn_enable,
- 	.addr2 = 0x1000,
- 	.riscv_irqmask = 0x2b4,
-+	.riscv_irqdest = 0x2b8,
- 	.reset_eng = gp102_flcn_reset_eng,
- 	.reset_wait_mem_scrubbing = gm200_flcn_reset_wait_mem_scrubbing,
- 	.bind_inst = gm200_flcn_bind_inst,
-diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/ga102.c b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/ga102.c
-index 4c4b4168a266b..490aa9c179c34 100644
---- a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/ga102.c
-+++ b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/ga102.c
-@@ -140,6 +140,7 @@ ga102_gsp_flcn = {
- 	.select = ga102_flcn_select,
- 	.addr2 = 0x1000,
- 	.riscv_irqmask = 0x528,
-+	.riscv_irqdest = 0x52c,
- 	.reset_eng = gp102_flcn_reset_eng,
- 	.reset_prep = ga102_flcn_reset_prep,
- 	.reset_wait_mem_scrubbing = ga102_flcn_reset_wait_mem_scrubbing,
-diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/r535.c b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/r535.c
-index 5952f0abc070c..d400e4aede17a 100644
---- a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/r535.c
-+++ b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/r535.c
-@@ -838,7 +838,9 @@ r535_gsp_intr(struct nvkm_inth *inth)
- 	u32 intr = nvkm_falcon_rd32(&gsp->falcon, 0x0008);
- 	u32 inte = nvkm_falcon_rd32(&gsp->falcon, gsp->falcon.func->addr2 +
- 						  gsp->falcon.func->riscv_irqmask);
--	u32 stat = intr & inte;
-+	u32 dest = nvkm_falcon_rd32(&gsp->falcon, gsp->falcon.func->addr2 +
-+						  gsp->falcon.func->riscv_irqdest);
-+	u32 stat = intr & inte & dest;
+diff --git a/drivers/gpu/drm/xe/xe_query.c b/drivers/gpu/drm/xe/xe_query.c
+index 46e37957fb493..15a93962d39ee 100644
+--- a/drivers/gpu/drm/xe/xe_query.c
++++ b/drivers/gpu/drm/xe/xe_query.c
+@@ -6,7 +6,6 @@
+ #include "xe_query.h"
  
- 	if (!stat) {
- 		nvkm_debug(subdev, "inte %08x %08x\n", intr, inte);
-diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/tu102.c b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/tu102.c
-index 59c5f2b9172ad..c4d522674e0b3 100644
---- a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/tu102.c
-+++ b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/tu102.c
-@@ -152,6 +152,7 @@ tu102_gsp_flcn = {
- 	.enable = gm200_flcn_enable,
- 	.addr2 = 0x1000,
- 	.riscv_irqmask = 0x2b4,
-+	.riscv_irqdest = 0x2b8,
- 	.reset_eng = gp102_flcn_reset_eng,
- 	.reset_wait_mem_scrubbing = gm200_flcn_reset_wait_mem_scrubbing,
- 	.bind_inst = gm200_flcn_bind_inst,
+ #include <linux/nospec.h>
+-#include <linux/sched/clock.h>
+ 
+ #include <drm/ttm/ttm_placement.h>
+ #include <generated/xe_wa_oob.h>
+@@ -94,13 +93,14 @@ __read_timestamps(struct xe_gt *gt,
+ 		  __ktime_func_t cpu_clock)
+ {
+ 	u32 upper, lower, old_upper, loop = 0;
++	u64 delta_start;
+ 
+ 	upper = xe_mmio_read32(gt, upper_reg);
+ 	do {
+-		*cpu_delta = local_clock();
++		delta_start = ktime_get_raw_ns();
+ 		*cpu_ts = cpu_clock();
+ 		lower = xe_mmio_read32(gt, lower_reg);
+-		*cpu_delta = local_clock() - *cpu_delta;
++		*cpu_delta = ktime_get_raw_ns() - delta_start;
+ 		old_upper = upper;
+ 		upper = xe_mmio_read32(gt, upper_reg);
+ 	} while (upper != old_upper && loop++ < 2);
 -- 
 2.53.0
 
