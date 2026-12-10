@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914532;
-	b=3E1EB8p56/OjMoeIT5f8HfNOveLK9qBqBmR4Plf4qpAWso0j2DedN1aPFiRSiERbWaYy
-	 AheKKeGBQR2uHFt+/ezRkb2c3aeC097pgyE7d1SVu7X5EJcuQRdqheKxK0AIQx6iRAlQl
-	 gGyVreqiDnvdilADl6pL2zjE+S2UaqPxOHcbbLm03RDdqBub3ZrZ0eP6rvgV1SoiaPJqL
-	 SvMVnNxqBzBs5R+vsaRJBMWsv5qocR+YIYw/j7inGcXj/pnTQ9vNzTYKV/9ZJAwGIyRHk
-	 iAqlc2LKUzk+H2a+RptFNbd5X2s6jGC8ALXyA6SEJIyrwL3soakOZ9efunxj9ma4/Kg==
+	t=1796914535;
+	b=q1vmnQSDPINBt0d8KnBDYlu7I0byp5gDsLws6Tc5N869w5pDhgC253H1/0xOPptbA1TI
+	 BNIqTBrihbu/I6utpKC3N2ouatpaUk2XisIqpuPEcDspZYkfG46YQ5eF6D+WBnY5uW39l
+	 luSB7f3LK/wu39jLbxKxRHrD0U5S+9SkmF7NJCCE6zaUzhNvsrh2QzcTl72KyiaKznS7b
+	 MPldqZ5mzq/mu8/WgvOPBpnC29AxJ2yI7GLHd49tTNwq+9YHkuwAhBp4wGU++F3r/oxVC
+	 oaTtY7mV8Q363s9lLdP9vfqWKu3iav7fWXiY1mYF5QKM4HITCRdwqw3/I5Oj7crok0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914532;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914535;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=v2mCexrMWxXYnW8Pms2yI/Hn5VSo4t8Pm5mXu+WZQ20=;
-	b=RcHSY7oJxYRjXI3XV9neH0x+decyd5ZF/G+dw1rZ15wmVvDDesHfO03mUAa7huo87ifr
-	 cWz26BwVd4GIqKDuguEmcJt6Yvc9lDPF5XH0u53BJo3GKVCsih+VSd/vebUrKscvRToQd
-	 IyKR/wLxt34+uHneyLude4jIv2xjs2o32CRLynJ6do9PR6EXTNoOvM59m984gIkotp1I8
-	 swnS9A0AiGceKe78hxJvu8DSY/u1Mg7s8gxEWh4F1ByKiIgUMTVWE/ZGuiXyaFwkm5KD0
-	 q8apaoYPqPckkW+45/Yj9WGGudhV4nriqaxG31sh8klbwMz9e2pfbGO45ivqaHp7ysQ==
+	bh=wATP7uZh7Ub5AOZ6u4pkOsANtySIMc4NzyGWlbJVQRo=;
+	b=JmSyAuqdhfYdiyXDFZXaypA0dXyq6NLLPHNBy2ifU+C8A90OQHHSxgubk9yFV5KPYJNu
+	 VN3H1R7agb88z5eXRKZJ1mIv9BQoykr/S7WTXXqX2S0wRmJjqUBfwLrgNqsT/1p82xLBi
+	 da/pzBAZ6hC7vJZS+1cWWjWiqqf8RRhb0bLHIpzMmtx6aAWTfxfYs8LCx676JPSAMN4Ps
+	 BcykIvzK8EIXtUXS5fXQZBMsvQJg23PjpkSzYvNKNWPATxWXQ8LeLZuT+aN57nkORMo1E
+	 gu8PHQYMcBdmIJuj+TX/mMWCu/xXhy+/h/sawxL6sRpAQIWvxt44VgWrmA6yctXMSFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Oj8bAffz;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fJ3G1eaZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6D39606A336;
-	Thu, 10 Dec 2026 14:55:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FE23606A32F;
+	Thu, 10 Dec 2026 14:55:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Oj8bAffz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBA0F1F00A06;
-	Thu, 10 Dec 2026 14:55:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fJ3G1eaZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3DA41F00A06;
+	Thu, 10 Dec 2026 14:55:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914532;
-	bh=v2mCexrMWxXYnW8Pms2yI/Hn5VSo4t8Pm5mXu+WZQ20=;
+	s=korg; t=1796914535;
+	bh=wATP7uZh7Ub5AOZ6u4pkOsANtySIMc4NzyGWlbJVQRo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Oj8bAffznWLnefNd6KA8mcORj+exQIfJJieQaoDVccBEVgGWNZwq6K5BeX4I7aUZl
-	 Fly6Yi45G+1M+9KbPqerQUkNYE8QaiQ9s4rcO5rpFl2Dzz94YeQGSZlq7KXGLRK5Wg
-	 pk9BGnXfPq2ZRALMGJjtf4SAL2mxAUixk74p8Ylg=
+	b=fJ3G1eaZhDlKN67vovLnD12OhrHot7XhoaPpob5CYoDmGX1PxcEYgqXyRRfnFCIVA
+	 9+HUqlPmbTlsnh9yyNGhtA2pyKYJFdVQ2Z4ddG0pKo7Q8I/shEbOBZkhvxXpEN9CJv
+	 5Zixn8C5WyKWb5OmbXQ47gjIH+oczZQvSEmck0C8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Gwanhyun Lee <gwanhyunlee@gmail.com>,
-	Junyoung Jang <graypanda.inzag@gmail.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Willem de Bruijn <willemb@google.com>,
+	"Baek Kyu, Kim" <pocj8ur4in@gmail.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 300/592] tcp: do not BUG on an unreadable urgent byte
-Date: Thu, 10 Dec 2026 14:36:11 +0100
-Message-ID: <20261210134040.044162211@linuxfoundation.org>
+Subject: [PATCH 6.12 301/592] gpio: avoid undersized array bitmap in get fastpath
+Date: Thu, 10 Dec 2026 14:36:12 +0100
+Message-ID: <20261210134040.067099314@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -70,63 +69,44 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Junyoung Jang <graypanda.inzag@gmail.com>
+From: Baek Kyu, Kim <pocj8ur4in@gmail.com>
 
-[ Upstream commit 7382c17cf306b95e4cdc118b6be1288855d87ede ]
+[ Upstream commit 539b7b053a247ccc6cd2eec6978d794730cd6d64 ]
 
-tcp_urg() checks that the urgent byte offset is within skb->len and
-then calls skb_copy_bits(). The byte can still lie in an unreadable
-Device Memory fragment. In that case skb_copy_bits() returns -EFAULT
-and tcp_urg() calls BUG().
+The array get fast path passes the caller's value bitmap directly to
+get_multiple(). The bitmap is sized for the requested array, but
+providers such as gpio-sim process it for the entire chip. With a
+128-line chip and a one-line array on a 64-bit kernel, gpio-sim's
+bitmap_replace() reads and writes two words when the caller has
+allocated only one. The second word is accessed even though its mask
+is zero.
 
-Mark the byte as TCP_URG_READ when the copy fails. Leaving
-TCP_URG_NOTYET pending lets a later segment retry the old urgent
-pointer: the unsigned offset can wrap into that segment's TCP header
-and return a header byte through MSG_OOB. Clearing urg_data instead
-would drop the urgent-byte hole and make ordinary recvmsg() hit
--EFAULT on the unreadable byte. TCP_URG_READ prevents the retry and
-lets the receive path skip the hole until copied_seq passes urg_seq.
+Use the existing per-chip path when the chip needs more bitmap words
+than the caller provides. That path uses a chip-sized temporary bitmap
+and copies only the requested values back.
 
-A custom LLM agent developed by the authors found this issue.
-The author manually reviewed the root cause and tested the reproducer
-and fix. A test-only netfilter module put a loopback MSG_OOB byte
-in an unreadable skb fragment. On a 7.4.0-rc2 KASAN kernel, the
-original code hit BUG(). The return-only fix avoided the BUG but let
-a later MSG_OOB read return a byte from the next TCP header. With
-this fix, that read returned -EINVAL, and a normal MSG_OOB control
-still returned its byte. A test-only KUnit case seeded TCP_URG_READ
-on a synthetic NET_IOV_DMABUF skb and confirmed that a successful
-MSG_SOCK_DEVMEM read clears it. Device Memory hardware was not tested.
-
-Fixes: 65249feb6b3d ("net: add support for skbs with unreadable frags")
-Co-developed-by: Gwanhyun Lee <gwanhyunlee@gmail.com>
-Signed-off-by: Gwanhyun Lee <gwanhyunlee@gmail.com>
-Signed-off-by: Junyoung Jang <graypanda.inzag@gmail.com>
-Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
-Link: https://patch.msgid.link/20261125124212.4145820-1-graypanda.inzag@gmail.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Fixes: b17566a6b08b ("gpiolib: Implement fast processing path in get/set array")
+Signed-off-by: Baek Kyu, Kim <pocj8ur4in@gmail.com>
+Reviewed-by: Linus Walleij <linusw@kernel.org>
+Link: https://patch.msgid.link/179599846717.10686.17869004160600605139.c258-v2@gmail.com
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv4/tcp_input.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ drivers/gpio/gpiolib.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
-index 203465c787a67..a053e24f52e92 100644
---- a/net/ipv4/tcp_input.c
-+++ b/net/ipv4/tcp_input.c
-@@ -5983,8 +5983,10 @@ static void tcp_urg(struct sock *sk, struct sk_buff *skb, const struct tcphdr *t
- 		/* Is the urgent pointer pointing into this packet? */
- 		if (ptr < skb->len) {
- 			u8 tmp;
--			if (skb_copy_bits(skb, ptr, &tmp, 1))
--				BUG();
-+			if (skb_copy_bits(skb, ptr, &tmp, 1)) {
-+				WRITE_ONCE(tp->urg_data, TCP_URG_READ);
-+				return;
-+			}
- 			WRITE_ONCE(tp->urg_data, TCP_URG_VALID | tmp);
- 			if (!sock_flag(sk, SOCK_DEAD))
- 				READ_ONCE(sk->sk_data_ready)(sk);
+diff --git a/drivers/gpio/gpiolib.c b/drivers/gpio/gpiolib.c
+index 129b8345b5d4c..6fc37b5e2c93d 100644
+--- a/drivers/gpio/gpiolib.c
++++ b/drivers/gpio/gpiolib.c
+@@ -3156,6 +3156,7 @@ int gpiod_get_array_value_complex(bool raw, bool can_sleep,
+ 	 */
+ 	if (array_info && array_info->desc == desc_array &&
+ 	    array_size <= array_info->size &&
++	    BITS_TO_LONGS(array_info->gdev->ngpio) <= BITS_TO_LONGS(array_size) &&
+ 	    (void *)array_info == desc_array + array_info->size) {
+ 		if (!can_sleep)
+ 			WARN_ON(array_info->gdev->can_sleep);
 -- 
 2.53.0
 
