@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913197;
-	b=CVLHBGhOoMLIwx4PvtV1T5yVWkOKO62S1KocKsVdX+KEowF/aOmz9K0s1isjaBhZGtF2
-	 lFJ3AI1yQhYtLwTt6Ky8PyCk/BR2eVQLX6vSzuhVw5/vtiuEsfFIepuENbXUfT8Wlr02n
-	 wST3NCBblE8up5YVaNh+KVhRuNV5LaCad0MJMz3q75FjaKTadfPwbyjikWyUQn4dZ1LFG
-	 MuKky33pLUmzSfMOweztNVMdOppSHWRpIwSOeYu4Aued/lIsM8Z/E0FeTkS62y7GwQt/j
-	 rGUfJxgMzkvNcQ8x3pIlJXNyrcYZObGmVBrrNWQSRafaU8QYRplP/FqPp8C/RKCmoPw==
+	t=1796913200;
+	b=tC2FVaob/NGHVD4FvV12Kw7lppYaEVQEeZTPaOjg1r2IdeRS9l1pZeanEjmeIFBLv3JA
+	 86xMcuL5+4fOLgBD+/ZRH/8AXQ/6NPu8JpMcvfDsz/1V2lRY5UaG/YaMe1Xw9JgGWxi9z
+	 wj8ujPIc9WT57P4KJC4GIB5n+7Q2md6Kwa5tSYpS7F1aLUzSyS6+wtw+hoU40xaOSbl/H
+	 lZ5CpZn8dXrqHlfqfb0CSyhKDcZHBI+EQ1srsa7WgbURiHIqhiPNufQq32WVNtNFbmnYZ
+	 ItnHTeWLEXQGqpjK3fSy28zjcB+pfX07+Wb0O7RU2lJ5XJ2JnmfWNUFRUOJiEfVyBVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913197;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913200;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=nwGfaRXtB/IOVAa7scAhsyY+SWyBi9+PZrYylutD1ec=;
-	b=sEmDXnNhaZc16ScT3Gh5tP1UiY6byZim4+L3mWGgrmM5Lku1MUCuW/FsATrmacMdDyED
-	 shBMJ54llK5DpIiVhOU3NFm8uElQIt/tgaEBfxivYxY1fGBLTbqSee2TQTyCNPqvb4JtC
-	 DPCMbkDpqaPkx5DbSObAaKNjWXxRGNrGfFBJJLMpbKFnIaxYsM97NH7cYDgVkrWzVoKNq
-	 L7QKFNOa/OKjb9rvRprB0p8flhjPG7YPUm6eDHE7nTfdyFHNk5aNFolliiZNcXsrU7btS
-	 fdkTK+O9/xEo+xmziDg2QCC6Ss8YXMLMm0GyDncmpgaT23bFUU/DULlopJ/uThIp9fQ==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=4PwGQAhrmdi+2is7NiNVpakw/C645vArhpvgQwE+b24=;
+	b=tLX72oEmAPYhuCcmg/Tt+GODSxcciXhk3uqP40Ky72ePXFBYW94xWXiJwrJdduhuhmXL
+	 1a9ZPTeOdv0Wn09K18sz3orjYY4DBGMxloPdjnJT1aCqus+6eLRPNycGW6rWJRIhm8Aku
+	 hJyoTR6T2TIOkxrjKz7qFA07hAafED4xVOs7MOv9GsiLmkeCZX+5A+hEsF6d6wTrJa3lK
+	 oRdU9WqBZ8cLs6v0SPEace44P9T50btOTE+/fT7fDqP0bJN1OxAXng8ZCiAD5IZ1h60BX
+	 lxqTlVwTKm0mkpetKPolG5nqD6knzyAYGOI9hBfTk6EXmttxFf9LpoiwdP7+epUTGrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hF8I5RTR;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=I86obZCT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1813606A327;
-	Thu, 10 Dec 2026 14:33:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D57F2606A327;
+	Thu, 10 Dec 2026 14:33:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hF8I5RTR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F3B421F00936;
-	Thu, 10 Dec 2026 14:33:16 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=I86obZCT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1A071F00A06;
+	Thu, 10 Dec 2026 14:33:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913197;
-	bh=nwGfaRXtB/IOVAa7scAhsyY+SWyBi9+PZrYylutD1ec=;
+	s=korg; t=1796913200;
+	bh=4PwGQAhrmdi+2is7NiNVpakw/C645vArhpvgQwE+b24=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hF8I5RTR8jqEvhdRgE9yaRGZ79OUtRr6RV73oL+v3m8MMi22R/saAkQcaY9O48Yss
-	 YlDTsehkMRS30skRO8H7Yu4IgyhPES4MBvh76n5b9CD0qtZQ/NKr5s2kyqbAA1tYFT
-	 oPqgOzHKOk+kdx5TPOWTuyuu6AB75qz3GUJj/uVU=
+	b=I86obZCT8LHRLeZYMpiuzmk4yt0djLdwm2P4r2r6394vYAEciLUFf9DF3X6J5S3mK
+	 bkxvJcUq7WcCYpoSl8oU23LUJXp2cUhw12wPD7Q9ymfNu4EJQx5zbh9KptwtT052ux
+	 dlkxUdN3xiqqEhfemv4fqOsG+kDq2SejqAnI8UC8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Benjamin Cheng <benjamin.cheng@amd.com>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
 	Alex Deucher <alexander.deucher@amd.com>,
-	Jiaming Fan <fan.jiaming@hotmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 427/588] drm/amdgpu: unwind module init on failure
-Date: Thu, 10 Dec 2026 14:38:19 +0100
-Message-ID: <20261210134042.800874105@linuxfoundation.org>
+Subject: [PATCH 6.18 428/588] drm/amdgpu: wait for tlb flush before freeing BO
+Date: Thu, 10 Dec 2026 14:38:20 +0100
+Message-ID: <20261210134042.827888141@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -62,86 +63,67 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Jiaming Fan <fan.jiaming@hotmail.com>
+From: Benjamin Cheng <benjamin.cheng@amd.com>
 
-[ Upstream commit be94997dd5558a0e53bee97306d659e9327dcab9 ]
+[ Upstream commit 11f1080ba1bd3df2b2539dab878b3e2a0a89681f ]
 
-amdgpu_init() registers the ATPX handler with vga_switcheroo and
-allocates the ACPI XCC/NUMA info before it initializes KFD, but its
-error paths do not undo any of that:
+On gem object close, we previously only attached the fence of its own
+clear_freed() call to the BO's resv. If an unmap of this BO happened
+prior to the close call, clear_freed() would be invoked, leaving
+vm->freed empty, and no meaningful fence to be attached to the resv.
+Because of that the memory may be freed before the TLB flush is
+complete, and give a running userq potential access to a stale
+address translation.
 
-- when amdgpu_amdkfd_init() fails, only amdgpu_sync_fini() is called;
-- when pci_register_driver() fails, its result is returned as is, so
-  KFD, the ATPX handler, the ACPI info and the sync slab cache are all
-  left behind.
+Fix this by attaching the last_tlb_inv fence to the BO's resv.
 
-A failed module init frees the module, so vga_switcheroo keeps a
-pointer to a handler in freed memory and /dev/kfd keeps file operations
-that point into it. A later amdgpu load cannot register its own ATPX
-handler, and vga_switcheroo_enable() calls into the stale one.
-
-The KFD path is easy to reach since KFD init failures are no longer
-ignored: kfd_init() returns -EINVAL for an out of range sched_policy or
-max_num_of_queues_per_device module parameter.
-
-Unwind in the reverse order of initialization, starting from the last
-step that succeeded, with the same calls and in the same order as
-amdgpu_exit().
-amdgpu_amdkfd_fini() is a no-op when KFD was not initialized, which
-covers the ignored -ENOENT case, and amdgpu_unregister_atpx_handler()
-only removes a handler that amdgpu registered itself.
-
-Fixes: 4259a25341ab ("amdkfd: Only ignore -ENOENT for KFD init failuires")
-Fixes: d38ceaf99ed0 ("drm/amdgpu: add core driver (v4)")
-Reviewed-by: Alex Deucher <alexander.deucher@amd.com>
-Signed-off-by: Jiaming Fan <fan.jiaming@hotmail.com>
+Fixes: a1d201e16940 ("drm/amdgpu: enable GFX-V11 userqueue support")
+Signed-off-by: Benjamin Cheng <benjamin.cheng@amd.com>
+Reviewed-by: Christian König <christian.koenig@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit c2c34905fb40d3bddae0d2539830975781715e25)
+(cherry picked from commit ab88e18030a1f2c340f64172287af19d1a48d3cc)
 Cc: stable@vger.kernel.org
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
-index 5276a4122c3f2..ac2769864cb01 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
-@@ -3186,7 +3186,7 @@ static int __init amdgpu_init(void)
- 	/* Ignore KFD init failures when CONFIG_HSA_AMD is not set. */
- 	r = amdgpu_amdkfd_init();
- 	if (r && r != -ENOENT)
--		goto error_fini_sync;
-+		goto error_release_acpi;
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c
+index c80c8f1e008c5..c2d8a34f891bf 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c
+@@ -315,7 +315,7 @@ static void amdgpu_gem_object_close(struct drm_gem_object *obj,
  
- 	if (amdgpu_pp_feature_mask & PP_OVERDRIVE_MASK) {
- 		add_taint(TAINT_CPU_OUT_OF_SPEC, LOCKDEP_STILL_OK);
-@@ -3195,9 +3195,17 @@ static int __init amdgpu_init(void)
- 	}
+ 	drm_exec_init(&exec, DRM_EXEC_IGNORE_DUPLICATES, 0);
+ 	drm_exec_until_all_locked(&exec) {
+-		r = drm_exec_prepare_obj(&exec, &bo->tbo.base, 1);
++		r = drm_exec_prepare_obj(&exec, &bo->tbo.base, 2); /* clear_freed + last_tlb_inv */
+ 		drm_exec_retry_on_contention(&exec);
+ 		if (unlikely(r))
+ 			goto out_unlock;
+@@ -346,11 +346,14 @@ static void amdgpu_gem_object_close(struct drm_gem_object *obj,
+ 		dev_err(adev->dev, "failed to clear page "
+ 			"tables on GEM object close (%ld)\n", r);
+ 	if (r || !fence)
+-		goto out_unlock;
++		goto out_tlb;
  
- 	/* let modprobe override vga console setting */
--	return pci_register_driver(&amdgpu_kms_pci_driver);
-+	r = pci_register_driver(&amdgpu_kms_pci_driver);
-+	if (r)
-+		goto error_fini_kfd;
+ 	amdgpu_bo_fence(bo, fence, true);
+ 	dma_fence_put(fence);
+ 
++out_tlb:
++	amdgpu_bo_fence(bo, vm->last_tlb_inv, true);
 +
-+	return 0;
- 
--error_fini_sync:
-+error_fini_kfd:
-+	amdgpu_amdkfd_fini();
-+error_release_acpi:
-+	amdgpu_acpi_release();
-+	amdgpu_unregister_atpx_handler();
- 	amdgpu_sync_fini();
- 	return r;
- }
+ out_unlock:
+ 	if (r)
+ 		dev_err(adev->dev, "leaking bo va (%ld)\n", r);
 -- 
 2.53.0
 
