@@ -1,55 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911118;
-	b=uxY+dI4ALTA/RdnWltWqI0INOXZesPTJm9b5K8m5TsuiTJ31qWRaU6EzpVHjzs4In+LA
-	 00ef47eh8fE0rqGeGEaHrdyYPQZp1YsSrTbnTAUa/YX+kjITVMEZ88QuwDvwtUOr1cvRG
-	 onG5fB7tWYAOt3KAsbSVY6MOnN61fsI2oUTbJNDhgVER4TAVkz3ZJ3oTzg2kSGEoIJ5jO
-	 wMHP9qSPfmzAahQnNgqwFhJlLbhRE1IwD3iJTY3FASj0blmw6iP2hNG6HlyiGqz9FIZo3
-	 5HCe79UtieuInreu+5RxhQ7tokdHncNDy5t9P2CwI2jTuTMxB6tq717sGQ2Bvyr5G4A==
+	t=1796911121;
+	b=sK0OR2fcOTpjQ4cp/9pP/BWc0g8nLF6Tutk1AG1IcQLbCRYSz0wTtdJQnEFG11KTrffS
+	 xVFoMY7O9jkRBP8/UFDUL4UxGU4bEwqqswogdmWs85tRx1GxjmEaQyAyrRc1lWU+uY50Y
+	 nx9tLDVMDko1HSSn8HWqCx7oWQG1DGUkorS9gmwcgLfyW1Rl2RLe04QVKwpt1DjWl+kCR
+	 e/Zfw/fsBVkDRtbl4tOAUJhxxWcGM811/rjDQ4uvNRz5fAwuHrNWM9s1spEY8c+vY8FvX
+	 rOk0ClRdhFKgLG+v/8T/Yy3MtowrdXzIk28yQ39UZqJwfTztFWtEk6H0SXq7WehGUPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911118;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911121;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=EiNkRnVzwljMIrjA0AGDYLPtsUNuByIsaaS0DjKtTeY=;
-	b=dC+L3FxEaF1kXjaMj73NBi0N9G7cjeinpF+PWxl/mXKd8W79mm2DZ9PLvLxNbCxdr7YO
-	 KTr9oxI5xd1SLBMfiHUfU0YmFOU2G/sAolcLI1Qf6JJ1RHJ4cgg25BCgmm9Po1KDan1hK
-	 VPrI7UUocmpykq/hcIYKGFxmVS0raJKs4nqAdsQj2ViqqvLnTrhJeqRwpVhspCnENhoiB
-	 4ztfwtt9Nr7oyz5nAJaxBtjnnNHfjJMZcEyl71uHk1X+XgjHW/IoPRjsoEhZASi9A0s6/
-	 xDrnqEsoq9bWNrJYiit7WwZ4EoUCAGOHNUiynWUDVYCto658mMNSJsJoOIBSNfmc/dA==
+	bh=4fisgbjXJqDMx7Wd4SfHAaeJ4ojwxwEXb/Kb51dMigM=;
+	b=alwYbdnm3u2TSGph+QeeqokYg/Yv6GBS5U621Gk6Bs9EsdPEs5QpIVAWc7cy2SAn+xNA
+	 SsYJ5PqKzVIKvxYvfh1d3wultR00Tjk7OuOPUW5eNwqHuiAKVuLoNUACNtBRilQCDqf/L
+	 YeSNKNZmBe9793WvgSgVAOFwXQiGhUTDlU4RKunTzLb/0kuvboCW7N5e2nXYlH9Oe6WrT
+	 Yujm/TYPQN3cqqBDOAegwyN6z0P4kP3rRZkp/ghznbSNFHfsXTsGYsyDUM1UFMBZqhqgU
+	 Md1GjexZaHP/1fUkguVKwOF39pI7GUiE9s93YTvJKEgT0RBZB9UK0MYHTPMzkbewkXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="LMTpvt/K";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qGr0mOMH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 246E2606A32D;
-	Thu, 10 Dec 2026 13:58:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9E35606A325;
+	Thu, 10 Dec 2026 13:58:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LMTpvt/K
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 539961F00936;
-	Thu, 10 Dec 2026 13:58:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qGr0mOMH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 403F41F00936;
+	Thu, 10 Dec 2026 13:58:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911118;
-	bh=EiNkRnVzwljMIrjA0AGDYLPtsUNuByIsaaS0DjKtTeY=;
+	s=korg; t=1796911120;
+	bh=4fisgbjXJqDMx7Wd4SfHAaeJ4ojwxwEXb/Kb51dMigM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LMTpvt/KDD+C86P7ioXfA5bZCU1Ggco9EPKiZeLgNnBUFzHZZq8u7puIXe8crd0NM
-	 P1WVWSPknvhmaDtvFCzQR7dIcXrEwcV+GCwp8z31TYHnIZdJ138B4bKZ0elt/G+/dp
-	 wcHt5jP9IlwloHt+659dWsOnRj2yVkpDZ+U/4tcM=
+	b=qGr0mOMHlbyTEH4fBCUslpc+c0VqtTx783dAWoxrZ9fyfZxT/GcHz9oHaCNpOGk7v
+	 EkE9ldCc8hMkz3gZJ3C0OTcbMZ+//awqyo59nr0ObZMWSQtnHrWSg3Kjtsjk2ThsaR
+	 L7dN8xWyr9vM12NZ9y2iiEwOa4so8nD0b9U80+uc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Michal Wajdeczko <michal.wajdeczko@intel.com>,
-	Rodrigo Vivi <rodrigo.vivi@intel.com>,
-	Riana Tauro <riana.tauro@intel.com>,
-	Aravind Iddamsetty <aravind.iddamsetty@intel.com>,
-	Mallesh Koujalagi <mallesh.koujalagi@intel.com>,
+	Tian Xuechen <202300460064@mail.sdu.edu.cn>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 326/509] drm/xe/survivability: Report sysfs failure in one place
-Date: Thu, 10 Dec 2026 14:37:53 +0100
-Message-ID: <20261210134031.990963456@linuxfoundation.org>
+Subject: [PATCH 7.3 353/509] gpio: pxa: Publish the legacy IRQ domain after GPIO setup succeeds
+Date: Thu, 10 Dec 2026 14:38:20 +0100
+Message-ID: <20261210134032.702929539@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -71,83 +68,99 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Michal Wajdeczko <michal.wajdeczko@intel.com>
+From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
 
-[ Upstream commit 33cc29e3dc0e6530a1eb0a318ff7a414c0c21068 ]
+[ Upstream commit f4379936003e4a233ed8d7b8ab299630bae85fec ]
 
-If we fail to create any of the survivability sysfs files, actual
-error is reported by the caller. Move that reporting to sysfs helper.
+Probe errors and manual unbind can leave the legacy IRQ domain pointing
+to the old GPIO controller.
 
-Signed-off-by: Michal Wajdeczko <michal.wajdeczko@intel.com>
-Cc: Rodrigo Vivi <rodrigo.vivi@intel.com>
-Cc: Riana Tauro <riana.tauro@intel.com>
-Cc: Aravind Iddamsetty <aravind.iddamsetty@intel.com>
-Cc: Mallesh Koujalagi <mallesh.koujalagi@intel.com>
-Reviewed-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
-Link: https://patch.msgid.link/20260814171801.13347-22-michal.wajdeczko@intel.com
-Signed-off-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
-Stable-dep-of: 90cdfd6f1f64 ("drm/xe/vsec: VSEC requires soc-remapper")
+Avoid leaving the IRQ domain behind on probe errors by creating it after
+the last fallible GPIO setup step. Defer GPIO-to-IRQ lookups until then
+and keep the built-in system GPIO controller bound once its IRQ and
+syscore users are active.
+
+Fixes: 7a4d5079baf2 ("gpio: pxa: parse gpio from DTS file")
+Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+Link: https://patch.msgid.link/20261129094739.1691742-1-202300460064@mail.sdu.edu.cn
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/xe/xe_survivability_mode.c | 19 ++++++++++---------
- 1 file changed, 10 insertions(+), 9 deletions(-)
+ drivers/gpio/gpio-pxa.c | 25 ++++++++++++++++++-------
+ 1 file changed, 18 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/gpu/drm/xe/xe_survivability_mode.c b/drivers/gpu/drm/xe/xe_survivability_mode.c
-index 4c506027fa94c..732d784772548 100644
---- a/drivers/gpu/drm/xe/xe_survivability_mode.c
-+++ b/drivers/gpu/drm/xe/xe_survivability_mode.c
-@@ -17,6 +17,7 @@
- #include "xe_mmio.h"
- #include "xe_nvm.h"
- #include "xe_pcode_api.h"
-+#include "xe_printk.h"
- #include "xe_vsec.h"
+diff --git a/drivers/gpio/gpio-pxa.c b/drivers/gpio/gpio-pxa.c
+index 2b5da973f51fe..5dbbab81af887 100644
+--- a/drivers/gpio/gpio-pxa.c
++++ b/drivers/gpio/gpio-pxa.c
+@@ -248,8 +248,15 @@ static bool pxa_gpio_has_pinctrl(void)
+ static int pxa_gpio_to_irq(struct gpio_chip *chip, unsigned offset)
+ {
+ 	struct pxa_gpio_chip *pchip = chip_to_pxachip(chip);
++	struct irq_domain *domain;
  
- /**
-@@ -294,24 +295,26 @@ static int create_survivability_sysfs(struct pci_dev *pdev)
- 	int ret;
- 
- 	ret = device_create_file(dev, &dev_attr_survivability_mode);
--	if (ret) {
--		dev_warn(dev, "Failed to create survivability sysfs files\n");
--		return ret;
--	}
-+	if (ret)
-+		goto failed;
- 
- 	ret = devm_add_action_or_reset(xe->drm.dev,
- 				       xe_survivability_mode_fini, xe);
- 	if (ret)
--		return ret;
-+		goto failed;
- 
- 	/* Survivability info is not required if enabled via configfs */
- 	if (!xe_configfs_get_survivability_mode(pdev)) {
- 		ret = devm_device_add_group(dev, &survivability_info_group);
- 		if (ret)
--			return ret;
-+			goto failed;
- 	}
- 
- 	return 0;
+-	return irq_find_mapping(pchip->irqdomain, offset);
++	/* The GPIO chip is visible before the legacy domain is initialized. */
++	domain = smp_load_acquire(&pchip->irqdomain);
 +
-+failed:
-+	xe_err(xe, "Failed to create survivability sysfs files: %pe\n", ERR_PTR(ret));
-+	return ret;
++	if (!domain)
++		return -EPROBE_DEFER;
++
++	return irq_find_mapping(domain, offset);
  }
  
- static int enable_boot_survivability_mode(struct pci_dev *pdev)
-@@ -417,9 +420,7 @@ void xe_survivability_mode_runtime_enable(struct xe_device *xe)
+ static int pxa_gpio_direction_input(struct gpio_chip *chip, unsigned offset)
+@@ -371,7 +378,7 @@ static int pxa_init_gpio_chip(struct pxa_gpio_chip *pchip, int ngpio, void __iom
+ 		bank->regbase = regbase + BANK_OFF(i);
  	}
  
- 	populate_survivability_info(xe);
--
--	if (create_survivability_sysfs(pdev))
--		dev_err(&pdev->dev, "Failed to create survivability sysfs\n");
-+	create_survivability_sysfs(pdev);
+-	return gpiochip_add_data(&pchip->chip, pchip);
++	return devm_gpiochip_add_data(pchip->dev, &pchip->chip, pchip);
+ }
  
- 	survivability->type = XE_SURVIVABILITY_TYPE_RUNTIME;
- 	dev_err(&pdev->dev, "Runtime Survivability mode enabled\n");
+ /* Update only those GRERx and GFERx edge detection register bits if those
+@@ -613,6 +620,7 @@ static int pxa_gpio_probe(struct platform_device *pdev)
+ 	struct pxa_gpio_bank *c;
+ 	struct clk *clk;
+ 	struct pxa_gpio_platform_data *info;
++	struct irq_domain *domain;
+ 	void __iomem *gpio_reg_base;
+ 	int gpio, ret;
+ 	int irq0 = 0, irq1 = 0, irq_mux;
+@@ -638,11 +646,6 @@ static int pxa_gpio_probe(struct platform_device *pdev)
+ 	if (!pxa_last_gpio)
+ 		return -EINVAL;
+ 
+-	pchip->irqdomain = irq_domain_create_legacy(dev_fwnode(&pdev->dev), pxa_last_gpio + 1,
+-						    irq_base, 0, &pxa_irq_domain_ops, pchip);
+-	if (!pchip->irqdomain)
+-		return -ENOMEM;
+-
+ 	irq0 = platform_get_irq_byname_optional(pdev, "gpio0");
+ 	irq1 = platform_get_irq_byname_optional(pdev, "gpio1");
+ 	irq_mux = platform_get_irq_byname(pdev, "gpio_mux");
+@@ -669,6 +672,13 @@ static int pxa_gpio_probe(struct platform_device *pdev)
+ 	if (ret)
+ 		return ret;
+ 
++	domain = irq_domain_create_legacy(dev_fwnode(&pdev->dev), pxa_last_gpio + 1,
++					  irq_base, 0, &pxa_irq_domain_ops, pchip);
++	if (!domain)
++		return -ENOMEM;
++	/* Publish the fully initialized domain to concurrent GPIO-to-IRQ lookups. */
++	smp_store_release(&pchip->irqdomain, domain);
++
+ 	/* clear all GPIO edge detects */
+ 	for_each_gpio_bank(gpio, c, pchip) {
+ 		writel_relaxed(0, c->regbase + GFER_OFFSET);
+@@ -723,6 +733,7 @@ static struct platform_driver pxa_gpio_driver = {
+ 	.probe		= pxa_gpio_probe,
+ 	.driver		= {
+ 		.name	= "pxa-gpio",
++		.suppress_bind_attrs = true,
+ 		.of_match_table = of_match_ptr(pxa_gpio_dt_ids),
+ 	},
+ 	.id_table	= gpio_id_table,
 -- 
 2.53.0
 
