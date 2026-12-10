@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914948;
-	b=njvAaOWJUVjbePB49od/PT3KPyAENzUbPpsVqnt+Z9DA3LirPvoFASW+/MTlefwR43+6
-	 AG0gK8d7FgDeWJB57g1XpNwQm78pxk18woEibXzhBfEcVoIbQAI+E760vyQGQ5BlPf+sd
-	 93u/G1Q40SJtnYOyQ0nj7lBG63VTc/ye5j7kMhB3IvVd29W+ihlo+a3OqIwI6fFUu00k3
-	 NyeHmayRu4cD4wcY1HjM4bbxuhtuuqaQxx2BS32eb9gBGMzErO5J0BRi9QnaElDGdqh2z
-	 2ugc4jMqikAJs9fh6BEF922aPr9sw7ciD1AEH5fIop2nDrdn6szaxKQIESnRmeViCAA==
+	t=1796914951;
+	b=jBmIwe+TUtoWPujPAl+Yhpi1H4N22nfZqKJ54iW8o65XT1D8p++k40VDMIT0zk2vYQW9
+	 UTwXi8rxctzsuL2Txo/PqdUMWCiRo/Y0DBU69OpryxWZR6IFZnBW+vDspMfJCHmr9oJw6
+	 6ezp7EGJnKlSaVsm/HSIM75lXyLy4D1FG2lczEvlZ+g4wVzaLE8EfE2vuulv0teK/c7Uk
+	 Yg8JGKbKHlt4fuOuKHDRmzv4sogyYlwDzBC91BtG1lGEivHsqFBjNqoCt5IjE28BZuIBH
+	 iQQZ84cv8E0HAbVvVOD8bDRANEoqUCBD2/+nm5pSrV9h/TOXDBto2gkM+Z6E8bYNFAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914948;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914951;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=xfOZcYGcnk0xAG1kEKKWFjHmiVpNSu1GFSKaVPIC6AM=;
-	b=kg/WkR+0XmsRzmuRqtly44grrG+SX69cPFWSCv+uGFHhBY/QCPTUq0w3QaZD6FqH9g4B
-	 tUji1VyVI9r3ummB44Vsbubwyx2zIPecZaR5Kkjjnbwi0SizM0Iqcop6eybczPw6GqM8N
-	 kPHqFJcZtQtvfmd4Ll0CJDwWYZgaEG4GDPeDvca7du+GNaJlGLUUOQ+v2zTaE7yGCXUp4
-	 NchcyQZD3KFkBiGwg6ELy075oj64b+SPoQo1SLSNweRma4XE4HBMRhBvbbe8ApraVTQLe
-	 RnpYtiOz1DnZMT9X0Yx3gUp6fZt8DtSPsleuVog9EPO3aVphlABI/q46f9qxLIsBuEA==
+	bh=DGevoOlYHhaDPXFPPZrvnLn2pcPhh1i7Cc6H9n0F+Jk=;
+	b=hCVjP/5Svf6RRiSbVV1SsGhK3jk7g181eZg9zuXu8IaAx3bL/VWnB0kQpgxKJl5qLnX8
+	 PFZ5z+kOn9ahsB366upKM2FNSEs6FdtWKsbbj/m+ldgxoF/GMqS7WhpstY9NMuYGufBim
+	 eBQ1vJGl48iE5Gh0Y0xsHTqf3kYzArN5J9UKnjkGJRx3VOFzGREKEHvXk75c2mBewKy5y
+	 us+ojxYwjHNT1cdaNNVr/p5Dps+1BdC/rBPtxtrttaXBr6JwUceoZDXSr7MUFDnv/N859
+	 GgHIuX7uShIrxpxA9GNP7eCrYD6wTtvy2y3uM60aqvRZ/XtWQizqzQd4BU5iaW5Y9Ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Pe6d5/9y";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zCEcU0Z+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9918D606A33F;
-	Thu, 10 Dec 2026 15:02:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34B0E606A334;
+	Thu, 10 Dec 2026 15:02:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Pe6d5/9y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E82AB1F00A06;
-	Thu, 10 Dec 2026 15:02:27 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zCEcU0Z+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B30691F0092B;
+	Thu, 10 Dec 2026 15:02:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914948;
-	bh=xfOZcYGcnk0xAG1kEKKWFjHmiVpNSu1GFSKaVPIC6AM=;
+	s=korg; t=1796914951;
+	bh=DGevoOlYHhaDPXFPPZrvnLn2pcPhh1i7Cc6H9n0F+Jk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Pe6d5/9yVs2YlpXTiG28n9sjqRj5ZRhTdQHfG8N2NOtiahhcExzQm61ZQ+StQ/TIM
-	 em5Kjx2uRsFlNRNSzb3kVy/fAjAgbQw2e6Fnm0SIILBE348dboCiiUjs18QOXCkaGV
-	 IwZBTJ/Ur1Lrja1+OSmrYmGDcXTO62eKWf+fWa9E=
+	b=zCEcU0Z+P2Hl2sTzoljwvOIIfRsWR1mlx5LGceEuC6Jok0xWlza+pde0AqSFkMm4u
+	 xBAcX/5ZBa+1IQtfEqYbComaRogrZVyoxzv+I6O0IgsUnRshiLcFUObgtHaOUrgCA9
+	 RxkzhGCEkjnNjeeEEh/G3piHjx0xUauQCvcZ7XVU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 449/592] bpf: Check that a program and a struct_ops map are for the same struct
-Date: Thu, 10 Dec 2026 14:38:40 +0100
-Message-ID: <20261210134043.641692722@linuxfoundation.org>
+Subject: [PATCH 6.12 450/592] bpf: Do not trust the neighbour of tp_btf/neigh_create
+Date: Thu, 10 Dec 2026 14:38:41 +0100
+Message-ID: <20261210134043.668064120@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -69,40 +69,51 @@ Content-Transfer-Encoding: 8bit
 
 From: Alexei Starovoitov <ast@kernel.org>
 
-[ Upstream commit 80184a7381c11eae0103f0c432e2adf6a5fd476f ]
+[ Upstream commit 2c517088d2ef5f9b17fcb2e44a296e36c5a91843 ]
 
-A map takes a program when the id of the struct and the index of the
-member are the same. Ids of types are not unique among modules. Compare
-BTF too.
+___neigh_create() calls the tracepoint before it tests the result of
+neigh_alloc(). It is NULL when the table is full. The verifier takes it
+for a trusted pointer, and a load through it oopses:
 
-BPF_PROG_ASSOC_STRUCT_OPS takes any struct_ops map, and the callers of
-bpf_prog_get_assoc_struct_ops() take the result for their own struct.
-Pass the struct_ops that the caller wants, return NULL for another one.
-The callers are scx_prog_sched() of sched_ext and bpf_testmod, they
-change with the prototype.
+  BUG: kernel NULL pointer dereference, address: 000000000000013c
+  RIP: 0010:bpf_prog_56e3384dcafb1b5b_on_create+0x61/0xc4
 
-Fixes: f6be98d19985 ("bpf, net: switch to dynamic registration")
-Fixes: b5709f6d26d6 ("bpf: Support associating BPF program with struct_ops")
+Mark it untrusted, loads through it are probed then. PTR_MAYBE_NULL
+would refuse programs like bpftune, which pass &n->parms to
+bpf_probe_read_kernel() without a check. The pointer cannot be passed
+as memory or as a trusted argument any more.
+
+Fixes: 838a10bd2ebf ("bpf: Augment raw_tp arguments with PTR_MAYBE_NULL")
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261125032938.670542-10-alexei.starovoitov@gmail.com
-[ sashal: Omitted changes to bpf_prog_get_assoc_struct_ops() and its callers because the association API is absent. ]
+Link: https://patch.msgid.link/20261125032938.670542-12-alexei.starovoitov@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/bpf/bpf_struct_ops.c | 1 +
- 1 file changed, 1 insertion(+)
+ kernel/bpf/btf.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/kernel/bpf/bpf_struct_ops.c b/kernel/bpf/bpf_struct_ops.c
-index 582128fbc1d0c..9dc4a0222bd4c 100644
---- a/kernel/bpf/bpf_struct_ops.c
-+++ b/kernel/bpf/bpf_struct_ops.c
-@@ -782,6 +782,7 @@ static long bpf_struct_ops_map_update_elem(struct bpf_map *map, void *key,
+diff --git a/kernel/bpf/btf.c b/kernel/bpf/btf.c
+index 414b91fd1c75a..94ad886503643 100644
+--- a/kernel/bpf/btf.c
++++ b/kernel/bpf/btf.c
+@@ -6584,6 +6584,8 @@ static const struct bpf_raw_tp_null_args raw_tp_null_args[] = {
+ 	{ "mm_page_pcpu_drain", 0x1 },
+ 	/* .. from mm_page event class */
+ 	{ "mm_page_alloc_zone_locked", 0x1 },
++	/* neigh */
++	{ "neigh_create", 0x4000 },
+ 	/* netfs */
+ 	{ "netfs_failure", 0x10 },
+ 	/* power */
+@@ -6812,6 +6814,9 @@ bool btf_ctx_access(int off, int size, enum bpf_access_type type,
+ 			/* Is the current arg IS_ERR? */
+ 			if (raw_tp_null_args[i].mask & (0x2ULL << (arg * 4)))
+ 				ptr_err_raw_tp = true;
++			/* It can be NULL, and programs that do not check it have to load */
++			if (raw_tp_null_args[i].mask & (0x4ULL << (arg * 4)))
++				info->reg_type = PTR_TO_BTF_ID | PTR_UNTRUSTED;
+ 			break;
  		}
- 
- 		if (prog->type != BPF_PROG_TYPE_STRUCT_OPS ||
-+		    prog->aux->attach_btf != st_map->btf ||
- 		    prog->aux->attach_btf_id != st_ops_desc->type_id ||
- 		    prog->expected_attach_type != i) {
- 			bpf_prog_put(prog);
+ 		/* If we don't know NULL-ness specification and the tracepoint
 -- 
 2.53.0
 
