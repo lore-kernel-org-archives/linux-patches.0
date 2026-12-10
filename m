@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910658;
-	b=EU5CJ4YlBtO+aQOR9Y90hfW29BUlJh61A+WGaU7hiMHp+ZDC3x6V4BtUirx5r/s8rC6c
-	 oQGshdfUVjIkk8IeLZocVu/AL/6Teo7X8+JZLZ0QKyEUpnrqVmQ/AkZu0De8Tb2zncUn3
-	 u4UQEm0eDAaX0XWiaLQ/jaBtQHImUiwKa9jb3aOKtMIjFQGpNNMvvdW7XifMt7LQrEHOV
-	 76AG8d6zkdo3GjJov+U1dNy3IIFng9Tiyz3ylJGqcotcPwFDeKeijh45pKFWvULTiE1mj
-	 ojXczPCx4MQt8lZ3f0aSkBbShNBNJ/Z5sOVCWTwIY64aSJ0mYZO6pNrPYpSO/d5oEcQ==
+	t=1796910661;
+	b=DmSdZPP8MOYTOIGUDUHyQ0nutcrGhZ/v86R4ShYNPUL9PSAN551vCnOSB4F7LAafi4YR
+	 ZkuWCZenCTVQc7fWr6mYr5nBNOykbQT9APUXLtzV+GsHljoKM/GBt8LfowPmkgNir0/Vy
+	 XwmfsP6f+kBflPsxYJ0JqY1Zd5xK0Wi0YfRwY4Re+2It8gw/bMiP4hzhmZfVYeiAKx1ki
+	 nPbFPxuEvwf6XA2A1kpefbYC34V8DusXMNZq2x4pClpgltWd5+SU8pgijNmeVZ69+WLG+
+	 4b2KJZNuScTRJR6geWee+1Qx7e1RvHwOkbjhjQ+zB8hnbg93H17BMa6/fBqBOQyV4pQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910658;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910661;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=r098MPEMjoGn8CQ+UUy3s6qYtm6Pt3NCW7ChIos+bHQ=;
-	b=P0VHXi5RxoebqHSlF2ApsRT1+VuSla/DdJZ1mP8JBuIZR9p1jilP+JflJXT+eol6k4K9
-	 hekF6cwNZ+GJId1fp2ggygSWxgxnxoV1dESQ8RNHISvfTXKPgs3JPfa2zF58/V7lBw5q4
-	 KrWFle+Bd65b/BCVZfj5zYofw2DOjhitNu3aevNG0wnBTB9aUx2o86brOCJiurh5jLAJp
-	 Onll7DZ6dtXetrGhfQmvIlUzBe7F/z/V4fYDDvqjuVVqgcrk4iiYnNgWAfAjdj+7sFUvo
-	 HuwXZ0GtEk8gTZY/SAgUtFX4dWk8CqUIeaGU/IXWukl3b6gT447LD6/FUfUjbWkWnTw==
+	bh=hxT3W7/tgtkq5ARaFC+twKey8eSDth9KVvB8J1Odi54=;
+	b=r+IhQDJ8+Vj7SBhYir7KNFdrkU33BkW2SJxI6YUYSyAibSht4TZ/MH5fZ31R4r/90LJn
+	 kdh/6iZffvl5VyLTI0ke1+up/3zPBwUXub0BwWBgD4R3WFcCoWtwzNciSTjcYhVrrs8Eu
+	 HPQutAf0Z/NCW9edKrlcLEbC3EzkR1pZdBhgT4lji/5bgDjTbe1BfqX0huG2JKhQ+Cmt1
+	 ZXoCHKHAEcQ4dzrqrspBNrZlXlqf7H7657dPx1XWZuRO9WgYdvX8xD23vdLCRuMVug0DX
+	 /5XnWNNV8VIn9mMFEPlAB079KGcoD2bZTNPXUyuCkLm/G8T94hSO827n4mka2nwwfPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=T0TK4t8m;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=d5IFDYYz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD7AC606A31A;
-	Thu, 10 Dec 2026 13:50:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7234D606A31A;
+	Thu, 10 Dec 2026 13:51:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=T0TK4t8m
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D8D91F0092B;
-	Thu, 10 Dec 2026 13:50:57 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=d5IFDYYz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6E051F0092B;
+	Thu, 10 Dec 2026 13:51:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910658;
-	bh=r098MPEMjoGn8CQ+UUy3s6qYtm6Pt3NCW7ChIos+bHQ=;
+	s=korg; t=1796910661;
+	bh=hxT3W7/tgtkq5ARaFC+twKey8eSDth9KVvB8J1Odi54=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=T0TK4t8mO0tB4elW8tR5f0uk3rKxGxtwYWn4io4AuU5MlAJwL1uucU9M15bWTuVQ/
-	 mu0u8MyrTIowXC3WOeTdPFrlZh5S6kAxR7JT2OinT62KPh9XBG96pRu4FuyXhJLAMi
-	 Yt9b4wB/XTMyDWX3MsO7bZBvKUy2DDCTaFCb2CJY=
+	b=d5IFDYYzQJ4iYukgbzjV/VKR0rUI7uGRQm/R95hsVJkA273ySB2OZr7oJQ17/vAlR
+	 XmmbAEJYvu8BaCCVUuVZibv83Ptw+Ed32kSX/pXqJ8UY6rL7I9IazZGKffJds/S1YK
+	 moi+Z/ncpCLgGRaOnvyH1HlCd0v7if60xU4RLTVM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Cen Zhang <zzzccc427@gmail.com>,
+	Simon Mikuda <simon.mikuda@streamunlimited.com>,
 	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 190/509] Bluetooth: RFCOMM: Close the socket before transferring its DLC
-Date: Thu, 10 Dec 2026 14:35:37 +0100
-Message-ID: <20261210134028.407405935@linuxfoundation.org>
+Subject: [PATCH 7.3 191/509] Bluetooth: SMP: Check the key size against le_min_key_size
+Date: Thu, 10 Dec 2026 14:35:38 +0100
+Message-ID: <20261210134028.434022734@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -68,117 +68,39 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Cen Zhang <zzzccc427@gmail.com>
+From: Simon Mikuda <simon.mikuda@streamunlimited.com>
 
-[ Upstream commit 56bc551ef79c96a4cf6d71ea75c86109e57d7524 ]
+[ Upstream commit 770318402e35b44bd9271cdcad76529c793d7db8 ]
 
-RFCOMM_REUSE_DLC changes the DLC owner and callbacks to the TTY before
-marking the old socket closed, without waiting for that socket's lock.
-RFCOMM_CONNINFO can have passed its state check before this handoff:
+The minimum LE encryption key size can be raised through the
+le_min_key_size debugfs entry, but pairing still checks the peer's
+maximum key size against SMP_MIN_ENC_KEY_SIZE, so the setting has no
+effect and a shorter key is accepted.
 
-  Socket getter                     TTY handoff / RFCOMM worker
-  lock socket; check CONNECTED
-                                    replace owner and callbacks
-                                    close and free the session
-  follow dlc->session->sock
+Check against le_min_key_size. PTS test GAP/SEC/SEM/BI-10-C needs the
+minimum raised this way.
 
-The replacement TTY callback does not serialize with the old socket, so
-the getter's socket lock no longer protects session teardown. Close the
-old socket under its lock before replacing the callbacks. Existing
-getters finish first and later getters reject the closed socket.
-
-The excerpt below retains the headline and stack traces.
-
-KASAN report as below:
-
-    KASAN: null-ptr-deref in range [0x0000000000000010-0x0000000000000017]
-
-    RIP: 0010:rfcomm_sock_getsockopt+0x60a/0x950
-
-    Call Trace:
-     <TASK>
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __pfx_rfcomm_sock_getsockopt+0x10/0x10
-     ? __might_fault+0x135/0x190
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? free_zapped_rcu+0xd0/0x1e0
-     ? __might_fault+0xdd/0x190
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __might_fault+0x14e/0x190
-     do_sock_getsockopt+0x342/0xa20
-     ? __pfx_do_sock_getsockopt+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? _copy_to_user+0x7b/0x90
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     __sys_getsockopt+0x113/0x1a0
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __x64_sys_getsockopt+0xc2/0x160
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     __x64_sys_getsockopt+0xc2/0x160
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? trace_hardirqs_on+0x18/0x160
-     do_syscall_64+0x115/0x6a0
-     entry_SYSCALL_64_after_hwframe+0x77/0x7f
-    RIP: 0033:0x7ff8b2e9007a
-
-     </TASK>
-
-    RIP: 0010:rfcomm_sock_getsockopt+0x60a/0x950
-
-Fixes: 08d1914293da ("Bluetooth: RFCOMM: FIX possible deadlock in rfcomm_sk_state_change")
-Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
+Fixes: b1f663c91c9d ("Bluetooth: Add debugfs support for min LE encryption key size")
+Signed-off-by: Simon Mikuda <simon.mikuda@streamunlimited.com>
 Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/bluetooth/rfcomm/tty.c | 20 ++++++++------------
- 1 file changed, 8 insertions(+), 12 deletions(-)
+ net/bluetooth/smp.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/net/bluetooth/rfcomm/tty.c b/net/bluetooth/rfcomm/tty.c
-index 309d54dab1dea..745cf1e4bb2c3 100644
---- a/net/bluetooth/rfcomm/tty.c
-+++ b/net/bluetooth/rfcomm/tty.c
-@@ -292,6 +292,13 @@ static struct rfcomm_dev *__rfcomm_dev_add(struct rfcomm_dev_req *req,
- 			skb_queue_tail(&dev->pending, skb);
- 			atomic_sub(skb->len, &sk->sk_rmem_alloc);
- 		}
-+
-+		/* Finish RFCOMM_CONNINFO before replacing the callback
-+		 * which serializes session teardown with the socket.
-+		 */
-+		lock_sock(sk);
-+		sk->sk_state = BT_CLOSED;
-+		release_sock(sk);
- 	}
+diff --git a/net/bluetooth/smp.c b/net/bluetooth/smp.c
+index 33445d1988a26..3731abbacab8f 100644
+--- a/net/bluetooth/smp.c
++++ b/net/bluetooth/smp.c
+@@ -712,7 +712,7 @@ static u8 check_enc_key_size(struct l2cap_conn *conn, __u8 max_key_size)
+ 		return SMP_ENC_KEY_SIZE;
  
- 	dlc->data_ready   = rfcomm_dev_data_ready;
-@@ -404,7 +411,6 @@ static int __rfcomm_create_dev(struct sock *sk, void __user *arg)
- {
- 	struct rfcomm_dev_req req;
- 	struct rfcomm_dlc *dlc;
--	int id;
+ 	if (max_key_size > hdev->le_max_key_size ||
+-	    max_key_size < SMP_MIN_ENC_KEY_SIZE)
++	    max_key_size < hdev->le_min_key_size)
+ 		return SMP_ENC_KEY_SIZE;
  
- 	if (copy_from_user(&req, arg, sizeof(req)))
- 		return -EFAULT;
-@@ -433,17 +439,7 @@ static int __rfcomm_create_dev(struct sock *sk, void __user *arg)
- 			return -ENOMEM;
- 	}
- 
--	id = rfcomm_dev_add(&req, dlc);
--	if (id < 0)
--		return id;
--
--	if (req.flags & (1 << RFCOMM_REUSE_DLC)) {
--		/* DLC is now used by device.
--		 * Socket must be disconnected */
--		sk->sk_state = BT_CLOSED;
--	}
--
--	return id;
-+	return rfcomm_dev_add(&req, dlc);
- }
- 
- static int __rfcomm_release_dev(void __user *arg)
+ 	smp->enc_key_size = max_key_size;
 -- 
 2.53.0
 
