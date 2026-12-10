@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911624;
-	b=Sf4exiZo7WRglZ4VwjZ7sDxQbKpCAAyxRvMCNt6kgicWM8HF/QKrQ6Rq+Wq+HsQd3wsb
-	 DMCtMG/24rXm43w40+N47CWhFRK8e+bdci6zqZqVoOfQ+VAHhpf6n12/oZdIwR/AcAkQT
-	 PORuxtGQ5Zt6S6aknogYNr9viscbfLB279EnZnw8GcysCxaYY7k7mA2NyptnsW8EKBJTz
-	 23DS+FtkrQF4P3SFJ1UZVDTL75pyRi4wS+TVP2UGZHYRCa7DncayQqCoXTNKXZHnHoz+d
-	 IKz+D34a99et2uFnByp0GfhmgcUIvmaBOgVdYBngrb52oaFVYISzGC3GdiWNncyjWLg==
+	t=1796911627;
+	b=OsOoVhMj5fyAoR4fSGGfr4Y48+DXuUtQsGLtsZucLnryw+1uCxK8GEmho9Al0a6VvSM5
+	 tBw99+QiQkUHDTDH54MOT1egjZFxz4TGBWEWxebHbXn3ZrFZ61Hw6uofM4aFTV7i3chB/
+	 DrrEfX6p6klUPMw+I/SJr9FnFyCmLtqb0RYDletrmDGiUuYD4bn82mdhj7mAfNKTr8nv6
+	 N5rEjN7jZttPt9UdL057oVcCYLjwzdTCn7T4TMRr4+4IXCybA/OrMe6CqxOQzFG9gjUQC
+	 1INDKGewQZTxu8y48wdguU9jECYnWnr05WjcESwjtLzHbODCPX8ExOuxmqYX3SoMXWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911624;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911627;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=0QBPoMIHMBJrdrIF+eQwQ8vgkrO5JiNETaYqXJmu+UE=;
-	b=I814mbG0N22OFj+pDyXeJ1qLoXQpwEzu0ioocpsDeGmUsiMYu4nOmC6beADdREEeQ7/a
-	 Z0ncr0ZZwOxDxbEcaPfiVE73xVybUZx1MGth5B32LrLwJMy6mxokfxlvWMt9MB1wGX3pw
-	 96F+aGQi6yGVuGbAgF/7AOVMgbyqdni591mXxtz09fwjxag85anLMGv/y3U2MKuhN2ZLq
-	 deZrHGmKdEHasvQXJJ6cfY375r/L+SRHnm9lgpM2oy4rjK+bwI2JqRs88cU+cn3PZ4Voc
-	 4Wyo4xNlNZBYe3qZxGhMDrxuQ60P3j5Np6aOmzv3GBSaI3Yd7n/ShBsPa+B/OHadC6w==
+	bh=IddvSXpbTJB5peWa4sN9L8SwjfpZbmqyJoUskJt7m1g=;
+	b=W3+koQgXaK+SZG7oTPhs9ZzQ6TVFtXDtpddKmEPVSfPp20IBv6fDSc2yOCuByeAiiGaR
+	 EaFKwBpFRg+tUQhcizx4O5Cfb5Wh3t+ccxYBliYyulgL9RvPAerbPaDdJm0UEWbR1AKcp
+	 g+NY10M/QKKjMlAvl2+d4EBIr/vtSrP9JYN9+O8yHDN9F/kC09e0jxng2fDTXOEv4IdhG
+	 /xZ/U7Hwo85aqIBBSiLEp3+HpkAVuIf1WmOJQMdfeXT7FdrG6gCIcGCeinRFXB6BXqvb2
+	 sQeETMCOZhTWHXPxaCE4jdJz9OCm4GDICmEqcCWsg2eqCeHRDaUkejvKvt2CUYe80og==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2dEa3sgs;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JU43UA8l;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79435606A32E;
-	Thu, 10 Dec 2026 14:07:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47869606A31D;
+	Thu, 10 Dec 2026 14:07:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2dEa3sgs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB6E81F00936;
-	Thu, 10 Dec 2026 14:07:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JU43UA8l
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99DCE1F0092B;
+	Thu, 10 Dec 2026 14:07:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911624;
-	bh=0QBPoMIHMBJrdrIF+eQwQ8vgkrO5JiNETaYqXJmu+UE=;
+	s=korg; t=1796911627;
+	bh=IddvSXpbTJB5peWa4sN9L8SwjfpZbmqyJoUskJt7m1g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=2dEa3sgsMFfbTIh+zMrIJQRJlRc9/4m+7HUQHJjqyE/Xb5L5vYMnW86LLsiNiFP0b
-	 cSYALUQXOea0lxkCTM457h/0eG/ocPGD4/5nRI48MUQ1Le3dlIu5aj7mFGAHFUSId7
-	 0b4QlmL60tGhOozJYZlZW/qkBwhVDVX8OZbzzCfg=
+	b=JU43UA8lAYLhhhajLiJ4/Ht27P6jIB/QuA84+dR1D3ITxi50dMvzSOpHH1U8iu3Ij
+	 bLFDn3FhADeF7b3jlGbyHUG+3dF7Y3tTXPoonYww0yGQXk1hhMIp8jsK9OVlv2s4G/
+	 T1kn1nXlzUg6Fpg0SFmjjw1MadC9woWkrI6m8aT8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Bernard Pidoux <bernard.f6bvp@gmail.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 026/588] rose: count the length byte when checking the facilities length
-Date: Thu, 10 Dec 2026 14:31:38 +0100
-Message-ID: <20261210134032.679922154@linuxfoundation.org>
+	Tanuj Sharma <ertanuj96@gmail.com>,
+	Sasha Levin <sashal@kernel.org>,
+	"Claude Opus 4.6" <noreply@anthropic.com>
+Subject: [PATCH 6.18 027/588] net: rose: fix OOB read in CCITT facility parsing
+Date: Thu, 10 Dec 2026 14:31:39 +0100
+Message-ID: <20261210134032.703711358@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -67,52 +69,55 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Bernard Pidoux <bernard.f6bvp@gmail.com>
+From: Tanuj Sharma <ertanuj96@gmail.com>
 
-Both callers pass rose_parse_facilities() a pointer to the facilities
-length byte and packet_len = skb->len - ROSE_CALL_REQ_FACILITIES_OFF,
-which counts that length byte too. At most packet_len - 1 bytes of
-facilities can follow it, but the check only rejects
+In rose_parse_ccitt(), the 0xC0 (variable-length) case validates that
+len >= 2 and that the length field l is in range [10, 20], but does not
+check that the remaining buffer can actually hold l + 2 bytes before
+performing memcpy operations at offsets p+7 and p+12.
 
-	facilities_len > packet_len
+With a short facilities field (e.g. 2 bytes) and l=10, the memcpy calls
+read up to 15 bytes past the buffer into adjacent heap memory. The
+overread itself does not reach userspace: rose_parse_facilities()
+catches the overshoot with WARN_ON(len >= facilities_len) and returns 0,
+so the facilities struct (a local variable) is dropped before
+getsockname()/getpeername() can see it. However, any ROSE neighbour can
+trigger the WARN remotely (over the air or via AXUDP) with a crafted
+CALL REQUEST, which causes a reboot on systems with panic_on_warn set.
 
-so a length equal to packet_len is accepted, and the parsers are
-allowed one byte past the end of the skb data. A CALL REQUEST with
-facilities "03 00 F6" and nothing after them, for instance, is
-accepted although its last byte is missing.
+Add the same bounds check that rose_parse_national() already uses for
+its own 0xC0 case: if (len < 2 + l) return -1.
 
-Reject facilities_len >= packet_len.
+Found by manual code inspection during a security audit of bounds
+checking patterns in facility parsing. Confirmed with a userspace ASan
+reproduction of the same code path.
 
-Tested in user space with AddressSanitizer, by building
-rose_parse_facilities(), rose_parse_national() and rose_parse_ccitt()
-unchanged: "04 00 00 01" in a 4 byte buffer was accepted after a read
-past the buffer, and is now refused with no read. On 3 million random
-facilities fields, compared with the code before the change, the only
-different results are fields whose length byte equals packet_len.
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Cc: stable@vger.kernel.org
+Reviewed-by: Bernard Pidoux <bernard.f6bvp@gmail.com>
+Signed-off-by: Tanuj Sharma <ertanuj96@gmail.com>
 
-Fixes: e0bccd315db0 ("rose: Add length checks to CALL_REQUEST parsing")
+Co-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>
 Signed-off-by: Bernard Pidoux <bernard.f6bvp@gmail.com>
-Assisted-by: Claude:claude-opus-5-5
-(cherry picked from commit b4451d3df3d2fc0194ede1656bd3246ef6c64b68)
+(cherry picked from commit 781bf5939b1a3203916f43e8240af20f0fd56c15)
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/rose/rose_subr.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ net/rose/rose_subr.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/net/rose/rose_subr.c b/net/rose/rose_subr.c
-index eee86b4fd15b1..3f5effe7977f0 100644
+index 3f5effe7977f0..cd9201eeaee0e 100644
 --- a/net/rose/rose_subr.c
 +++ b/net/rose/rose_subr.c
-@@ -399,7 +399,8 @@ int rose_parse_facilities(unsigned char *p, unsigned packet_len,
+@@ -369,6 +369,8 @@ static int rose_parse_ccitt(unsigned char *p, struct rose_facilities_struct *fac
+ 			/* Prevent overflows*/
+ 			if (l < 10 || l > 20)
+ 				return -1;
++			if (len < 2 + l)
++				return -1;
  
- 	facilities_len = *p++;
- 
--	if (facilities_len == 0 || (unsigned int)facilities_len > packet_len)
-+	/* packet_len counts the length byte itself */
-+	if (facilities_len == 0 || (unsigned int)facilities_len >= packet_len)
- 		return 0;
- 
- 	while (facilities_len >= 3 && *p == 0x00) {
+ 			if (*p == FAC_CCITT_DEST_NSAP) {
+ 				memcpy(&facilities->source_addr, p + 7, ROSE_ADDR_LEN);
 -- 
 2.53.0
 
