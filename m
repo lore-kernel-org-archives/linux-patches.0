@@ -1,52 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915598;
-	b=KJdR4tBKhMQopapWqKFKG15Cvlnl0DQkuIuTCDod9g1VhGN3Vl7jlr42ETCiV/QP2UiE
-	 GmFBJ0/pI6j0P+pdkqcLiqL3OSxZQFg2HD6qNHjY5crC3n7J2fe2rGjq34714cR4aVAav
-	 Q+I6m6xEQgFB8lTu65BgB4fQBv7tS1P+yUfvGRYblNAjCcTbqRX3RK61sxwkkcRiwjkRd
-	 MWElEgEbDhbr2ufktpftgSftDiFldnZfqzL6DdPEkyqcBs1eQ6q48oRdyGYeMZbJwt8lr
-	 4tZ/JkbFOkPR5Mtp4DMRciV5hQgPgsxSn9bCV4C7ssaXyCxne+BU2joKDZAAQng0B8Q==
+	t=1796915600;
+	b=Ju9JdFaewXVlw/5YE7JrNtiliLmCMlsHy2lI6GOJKIFax/Rvr7rHrwzO9j2UXlC2DBGI
+	 tlJ6f2zqr8X0eoE7xWmtzM9Yw65ZnJS6+WPQ7P1A4G5JZp+swO3IMFQWjj0DuxvgVw0Yd
+	 6xK7uwfZMA0VGxV08nIvfwgh+MoV9xXsY1Y/jDVpOmCDPk+YaSWcuidl1F92QAvI02UWd
+	 6m6oOXv/jwcKt17iF5sv2nNjUYhAMQq2CZx2Yd/+BnX9KEmL+Rj1aXZViBSQZHYSvHut1
+	 uaH+0QFzkrCqqwUbHGuHsly3T1SkLdEqAzvCAvfDrLEtqadi0TdwpBxQMZF5xxfekFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915598;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915600;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=y1517G5ESGmAZN/sP5JqIdQBcm3mY1MwnXuF4gn43Is=;
-	b=hXSc6JxpD9myogmxW54m0om897QYMJKL2v2JhDXyCnaW7139jdvXTw3uhQtDKUr5lV+K
-	 3YFrqSYm/jnDy5ypbCYbLkHgBcyMM16GIU9S5s17EgtqBArw6oaY2wNgyWz0joRiNrVLN
-	 TKmDa0sKwTxhYKDlQv1/h0sw6eulsPphucQKliBIS2XCKvxX7Jj41KLPMkNY33kUI6u5k
-	 4bG8fXTBODKtZxHURo8w+xTgqhWwDVfFUMc1v7MJ1oE4Avx6qY5Q7vplDHNoFMy96GKiO
-	 2Az4IrDc3pKFeaU4mxGKSuGAorM5C33lhISh0g5lXded401+HEQCVi2L/pVhb6vkdhA==
+	bh=Y7iLbZfqT869Hn49AfSFCuk5RfH28HeBsYastc6mXwQ=;
+	b=RlhWE/3OEILW2+/49s2vwFPSh2weca67L/NX+Zc9QCx4OjoG+lzLt61nIui/QmceAcRG
+	 QQ7C2Cl04P3NdFRvm0/6uiEETCLzxQKBcqhud8TxJA3FmG2bgwAQ1N4FuqdKBmr63a1b4
+	 vW6ktIVKkj/pwe8mgdHhcgyC2G/QgFY1uGjLURQFhS/z/olPBM/vdaSFhPjeqWf+dKe5f
+	 RUKN+vZmjiW78CEcaZ/rVygT0WMhM5adFBtA/r1baiWj2CA0RI4ynmID8rS65Gy+g5oR/
+	 HpZJ7j2LzXPlU/cO4CQiV4AmCXCWKYWjJiOS+amHUBXvrtIJIJFW36wReI0Uq1CC0gA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TfOpkvmU;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ujp4osHV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05C91606A31A;
-	Thu, 10 Dec 2026 15:13:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEB0F606A31D;
+	Thu, 10 Dec 2026 15:13:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TfOpkvmU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5AB511F00936;
-	Thu, 10 Dec 2026 15:13:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ujp4osHV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 024FA1F00936;
+	Thu, 10 Dec 2026 15:13:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915597;
-	bh=y1517G5ESGmAZN/sP5JqIdQBcm3mY1MwnXuF4gn43Is=;
+	s=korg; t=1796915600;
+	bh=Y7iLbZfqT869Hn49AfSFCuk5RfH28HeBsYastc6mXwQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TfOpkvmU0ZZv4YptNorBpRIPACVcqquLjmHWC6qR9Tfc4WcyOdb8zznMXP36MHd88
-	 /XXeDktsiz7R+4VD0iAfht6wLDdqBOyHth3pqhjdFafzeJbJ9F1Cp003gUCQnN2Ksd
-	 QfoCLuoVGOugqWi44TBk+etLNutg3a08w+iioj1k=
+	b=ujp4osHVn8UoxfEDFRactAxBtwusW1MVlL+K+E9vkunTt7g5X6CjpQQIdH8afZ4lt
+	 6bPCNbOYTPq0Afq1XlBTl+OENGbNpTQP1xGhNwtVJDfTSlLENG43ZE9AWebCj+4Z+p
+	 3K9JA6DmyUMM+ttFwWLIvseZjg8HPVygx/q8FT7M=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Paul Walmsley <pjw@kernel.org>,
+	Umang Pokhriyal <umangpokhriyall@gmail.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"Mike Rapoport (Microsoft)" <rppt@kernel.org>,
+	Peter Xu <peterx@redhat.com>,
+	David Hildenbrand <david@kernel.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 089/502] riscv: mm: reserve the DTB before scanning reserved memory
-Date: Thu, 10 Dec 2026 14:33:57 +0100
-Message-ID: <20261210134025.559304280@linuxfoundation.org>
+Subject: [PATCH 6.6 090/502] userfaultfd: validate the whole range before changing write protection
+Date: Thu, 10 Dec 2026 14:33:58 +0100
+Message-ID: <20261210134025.584776187@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -68,63 +76,81 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Marek Szyprowski <m.szyprowski@samsung.com>
+From: Umang Pokhriyal <umangpokhriyall@gmail.com>
 
-[ Upstream commit fc91dacd0c2b4f9ca7e0ce30016f5aee6256cba5 ]
+[ Upstream commit 28ae0385b638f095109d282b927ac1a51f75c530 ]
 
-early_init_fdt_scan_reserved_mem() allocates memory from memblock while
-it scans /reserved-memory: the reserved_mem array, and the regions that
-are placed dynamically by size. On RISC-V the DTB was only reserved
-after that scan, so memblock could hand out the memory the DTB occupies
-while the DTB was still being parsed.
+mwriteprotect_range() checks each VMA as it walks the range.  When a later
+VMA is not registered for write protection, or is a hugetlb VMA the range
+is not aligned to, the call fails after the earlier VMAs were already
+changed.  When unprotecting, userfaultfd_writeprotect() then skips
+wake_userfault(), so threads blocked on those pages are not woken although
+the pages are writable again.
 
-Reserve the DTB before the scan, so that memblock never allocates from
-it.
+An unprivileged process can trigger this with a range that spans an
+unregistered VMA.  It hasn't been seen in practice; it was found while
+reviewing the userfaultfd range ioctls with an LLM.
 
-Fixes: ef69d2559fe9 ("riscv: Move early dtb mapping into the fixmap region")
-Closes: https://lore.kernel.org/all/b71ac175-fba5-4f61-bbdb-0b98dec9ccee@samsung.com/
-Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
-Link: https://patch.msgid.link/20261104104604.3370384-1-m.szyprowski@samsung.com
-Cc: stable@vger.kernel.org
-Signed-off-by: Paul Walmsley <pjw@kernel.org>
-[ sashal: adjusted context: the early_init_fdt_scan_reserved_mem() call is placed after the DTB memblock_reserve, directly before dma_contiguous_reserve(), since the backport lacks the upstream trailing context. ]
+Validate the whole range first, as mrwprotect_range() already does.
+
+Link: https://lore.kernel.org/20261104093457.152245-1-umangpokhriyall@gmail.com
+Fixes: a1b92a3f1498 ("mm/userfaultfd: support WP on multiple VMAs")
+Signed-off-by: Umang Pokhriyal <umangpokhriyall@gmail.com>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reviewed-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+Cc: Peter Xu <peterx@redhat.com>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Suren Baghdasaryan <surenb@google.com>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: <stable@vger.kernel.org>
+[ sashal: the added and removed lines are upstream's; only the context differs: this tree has is_vm_hugetlb_page() for the hugetlb check and the mmap_changing pointer check of the older mwriteprotect_range() signature. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/riscv/mm/init.c | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ mm/userfaultfd.c | 21 +++++++++++++--------
+ 1 file changed, 13 insertions(+), 8 deletions(-)
 
-diff --git a/arch/riscv/mm/init.c b/arch/riscv/mm/init.c
-index 70d06dfa2a868..64750fb2f091d 100644
---- a/arch/riscv/mm/init.c
-+++ b/arch/riscv/mm/init.c
-@@ -281,13 +281,6 @@ static void __init setup_bootmem(void)
- 
- 	reserve_initrd_mem();
- 
--	/*
--	 * No allocation should be done before reserving the memory as defined
--	 * in the device tree, otherwise the allocation could end up in a
--	 * reserved region.
--	 */
--	early_init_fdt_scan_reserved_mem();
--
- 	/*
- 	 * If DTB is built in, no need to reserve its memblock.
- 	 * Otherwise, do reserve it but avoid using
-@@ -297,6 +290,13 @@ static void __init setup_bootmem(void)
- 	if (!IS_ENABLED(CONFIG_BUILTIN_DTB))
- 		memblock_reserve(dtb_early_pa, fdt_totalsize(dtb_early_va));
+diff --git a/mm/userfaultfd.c b/mm/userfaultfd.c
+index 99438f0950e3c..0a5c1dc97f62a 100644
+--- a/mm/userfaultfd.c
++++ b/mm/userfaultfd.c
+@@ -862,21 +862,26 @@ int mwriteprotect_range(struct mm_struct *dst_mm, unsigned long start,
+ 	if (mmap_changing && atomic_read(mmap_changing))
+ 		goto out_unlock;
  
 +	/*
-+	 * No allocation should be done before reserving the memory as defined
-+	 * in the device tree, otherwise the allocation could end up in a
-+	 * reserved region.
++	 * Validate every spanned VMA before changing any of them, so an
++	 * invalid range is rejected without changing part of it.
 +	 */
-+	early_init_fdt_scan_reserved_mem();
-+
- 	dma_contiguous_reserve(dma32_phys_limit);
- 	if (IS_ENABLED(CONFIG_64BIT))
- 		hugetlb_cma_reserve(PUD_SHIFT - PAGE_SHIFT);
+ 	err = -ENOENT;
+ 	for_each_vma_range(vmi, dst_vma, end) {
+-
+-		if (!userfaultfd_wp(dst_vma)) {
+-			err = -ENOENT;
+-			break;
+-		}
++		if (!userfaultfd_wp(dst_vma))
++			goto out_unlock;
+ 
+ 		if (is_vm_hugetlb_page(dst_vma)) {
+-			err = -EINVAL;
+ 			page_mask = vma_kernel_pagesize(dst_vma) - 1;
+-			if ((start & page_mask) || (len & page_mask))
+-				break;
++			if ((start & page_mask) || (len & page_mask)) {
++				err = -EINVAL;
++				goto out_unlock;
++			}
+ 		}
++	}
+ 
++	vma_iter_set(&vmi, start);
++	for_each_vma_range(vmi, dst_vma, end) {
+ 		_start = max(dst_vma->vm_start, start);
+ 		_end = min(dst_vma->vm_end, end);
+ 
 -- 
 2.53.0
 
