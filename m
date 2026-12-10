@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916130;
-	b=1hcidVOfAsx6hgu84HEztPnfCBK0PkVBWzFdm0p0RHTuPkm5AC+r7ob1ApR3sviU0yxl
-	 OhFCLzlYnM9dBBrBtDo+ccmoy4K3THobJr+dKXFS2ujOPc0ilBbrC9kiehbiN2IsALotj
-	 3AVb5v/xfxsjA9wO7xeqyPezdO0J3FkMCJY1+sSSOt7cu0F9LaemO+QuGusLqM6NH1s9s
-	 UpeHYPS69p36YQwij1zPg+oOXTf8rkod04GOF7CkRRfgABmvFe7vTiWKW6PKhAX61JWPt
-	 9jyKWm1QPrLxQxdow/4XDCb9Hryv+MOAq/NNJ84qrVRNhLmHPx3q0YlTKsvLgztTp6w==
+	t=1796916133;
+	b=mGE6GSgCmLNaseBWbkvfmxU76DYafKPFktLrxUh2NFEifC1iVhoife9Q4gf4oAehTRhb
+	 Z7ncwwVFeoPUPriS1mJN0e6l7KQnTJ1rPpR2qr9NMrXQgqThbxZchYccDCZ9dhQwr/2AX
+	 r4WNMbGQczndsk02sVsBF79+niVxTeJo6ZxwnJJY/TLVMdinUJnWvTYxOqqh4r34f1sX/
+	 DLg7FSSMs4K47EdLSTH1Zn4Yz0hNhdR5PiuJ6bsfC/hM0xkBwzYBMdIWoc5OfGBvHKVDB
+	 wD7VJr32ZPOb8J0qPlCoQz126V8TMMH5PrxQHmrAcDfS8c7wn05zwxEGtoDYRg3GZFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916130;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916133;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=aVRWFp3WmTRik7ekN/Zb/v18k4OKA82vpDJizcnbt7g=;
-	b=zBpcpVoKjxoa7RdZGxnmyg/XIvX5Etc8qKSVLRP9JkkFJm3uBQ0Pgslid3qzZzS7F+xP
-	 3mNPSVOqw/Sbqi6hUUSgCz8W3M8AmqyopNu4g/PIwzneBzdhxRUDiMl660pzZ20bwMe2O
-	 +AcWGyP5n6e/OmcS3w8o7AMjqaKqiNvjM1tcZuzDGHzLmlTk9ojmvNcWPkGI03yB9DAs9
-	 2PV/GXTpIdTeWW9rf15XF84cYZ7SWNxUoxHo5hLqwC/1UclJj7as+W7oTEVT1d3414aQD
-	 1Mv8XkDWTn57JqxUBY3RzKB15+KF1+LGxdInpkihm3jSYSLkLdsWs5yZ/RKSueia4+A==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=btUNtAC4x4s/LGNG8wEuemxqWjxbCgPPAenug+BGRvg=;
+	b=vKvloUD2e+u/tUJW6VdEn42tD52rMDPYPyPYNkYTtMDcPfWc5wJ0Nu4OQtOH/1z56vfB
+	 izK4NMcyZjl3MiGWXGQffxW/bkqCjLaMAyNunQGbxjJX5kJExw8Ybx+PnsC3MFCYwBlIs
+	 I3qHUOPHKdnTVkUxYKSmnbnvAmF2CvM17EANIIQwt/R8kfLuhiUTQZ7cR9l3tFD7XyZ47
+	 gBSXkGV2HAtJlb5vJliPymjZZcO5JK6BYMARR4A4l1FW1ju47+ECGGWv9D4O71D1QnLgf
+	 Aeo9buJC/+ruVEfwo/x5+/iWjPdPDo6UoXsdt4/bAfRmN4znknFM5OWazKBJ1qbWXow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gSif4bEz;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hpAFfwU1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7F1C606A31D;
-	Thu, 10 Dec 2026 15:22:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0CEB606A32D;
+	Thu, 10 Dec 2026 15:22:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gSif4bEz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29A4B1F0092B;
-	Thu, 10 Dec 2026 15:22:10 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hpAFfwU1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 031671F00A06;
+	Thu, 10 Dec 2026 15:22:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916130;
-	bh=aVRWFp3WmTRik7ekN/Zb/v18k4OKA82vpDJizcnbt7g=;
+	s=korg; t=1796916133;
+	bh=btUNtAC4x4s/LGNG8wEuemxqWjxbCgPPAenug+BGRvg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gSif4bEz7ReNgxXk52pOvLaD6r7SThy5omSj95TFTxE1yYKtqyxBOcD7sqfkAdUQy
-	 y1yoUdADqUoU6E5NtOa3hhtrnLrYsFY+4wLQjJxRFwMGr/effw/3hOnq+pIcdPGiln
-	 7yBuXVWDvfj/hOL+WGcJcbuJpSkw1wfFX6mrTZl0=
+	b=hpAFfwU17puMQoQhNzMLyy6CTGc5W9egL8Z0vF/+U7S3ibxtoJ5gYRk38d9mucmh8
+	 aty2BwPUiu2Lp1OQrMMFSu5SEUxoq6A3oQfJdpEcbgKJ/AbQMyFU/S3Jup+3iz8y+V
+	 7CSbpUFvJUuiAMzdxgUV6nqiOZhRyZ/CjV2nA/tQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Alice Mikityanska <alice.kernel@fastmail.im>,
-	Paolo Abeni <pabeni@redhat.com>,
+	"Jiri Slaby (SUSE)" <jirislaby@kernel.org>,
+	Thomas Gleixner <tglx@linutronix.de>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 232/502] bpf: Use the checked TCP header length in the syncookie helpers
-Date: Thu, 10 Dec 2026 14:36:20 +0100
-Message-ID: <20261210134029.366986237@linuxfoundation.org>
+Subject: [PATCH 6.6 233/502] gpio: Switch to irq_domain_create_*()
+Date: Thu, 10 Dec 2026 14:36:21 +0100
+Message-ID: <20261210134029.393428769@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -64,205 +62,278 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.6-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Björn Töpel <bjorn@kernel.org>
+From: Jiri Slaby (SUSE) <jirislaby@kernel.org>
 
-[ Upstream commit a4a304f126da4e4bc8122b6cedce4f28b4868e25 ]
+[ Upstream commit 9cf19f061ccc98b63367b16551c290016b7d6b13 ]
 
-Each call to bpf_tcp_gen_syncookie(), bpf_tcp_raw_gen_syncookie_ipv4()
-or bpf_tcp_raw_gen_syncookie_ipv6() reads th->doff twice. The helper
-first checks that th->doff matches th_len, the header length that the
-verifier allowed. tcp_parse_mss_option(), called directly or through
-tcp_get_syncookie_mss(), then reads th->doff again to find the end of
-the options.
+irq_domain_add_*() interfaces are going away as being obsolete now.
+Switch to the preferred irq_domain_create_*() ones. Those differ in the
+node parameter: They take more generic struct fwnode_handle instead of
+struct device_node. Therefore, of_fwnode_handle() is added around the
+original parameter.
 
-The header can change between the two reads when userspace can write
-the memory it lives in. That is the case for packets in the UMEM of an
-AF_XDP zero-copy socket, and for values of a BPF_F_MMAPABLE array map.
-If th->doff grows from 5 to 15 in between, the option walk reads 40
-bytes past the header that the verifier allowed, and faults when the
-header ends a mapping.
+Note some of the users can likely use dev->fwnode directly instead of
+indirect of_fwnode_handle(dev->of_node). But dev->fwnode is not
+guaranteed to be set for all, so this has to be investigated on case to
+case basis (by people who can actually test with the HW).
 
-Pass the checked length to tcp_parse_mss_option(), so that each call
-reads th->doff once.
+[ tglx: Fix up subject prefix ]
 
-A header that changes during the call can still give another MSS or
-cookie, as any rewritten packet would, but the walk stays within
-th_len. The helpers that check cookies read no length from the header
-and stay as they are. The functions that take the new argument have no
-other callers.
-
-Overhead; This costs nothing measurable. A BPF_PROG_TEST_RUN loop that
-calls bpf_tcp_raw_gen_syncookie_ipv4() on a 40-byte header takes 136
-ns per run with and without this patch.
-
-Found by an AI code review agent, and reproduced in QEMU without
-kernel changes. An XDP program on an igb zero-copy queue calls the raw
-IPv4 helper on a header in the last 20 bytes of the UMEM, while a
-userspace thread flips th->doff between 5 and 15. The kernel oopses in
-tcp_parse_mss_option() on the guard page after the UMEM within
-seconds. A BPF_PROG_TEST_RUN program with the header at the end of an
-mmap()ed array map value oopses the same way. With this patch, neither
-oopses, and the test_progs tests xdp_synproxy, btf_skc_cls_ingress,
-tcp_custom_syncookie and cls_redirect pass.
-
-Fixes: 70d66244317e ("bpf: add bpf_tcp_gen_syncookie helper")
-Fixes: 33bf9885040c ("bpf: Add helpers to issue and check SYN cookies in XDP")
-Signed-off-by: Björn Töpel <bjorn@kernel.org>
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Acked-by: Alice Mikityanska <alice.kernel@fastmail.im>
-Acked-by: Paolo Abeni <pabeni@redhat.com>
-Link: https://patch.msgid.link/20261201091755.1130605-1-bjorn@kernel.org
+Signed-off-by: Jiri Slaby (SUSE) <jirislaby@kernel.org>
+Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
+Link: https://lore.kernel.org/all/20250319092951.37667-18-jirislaby@kernel.org
+Stable-dep-of: f4379936003e ("gpio: pxa: Publish the legacy IRQ domain after GPIO setup succeeds")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/net/tcp.h    | 8 ++++----
- net/core/filter.c    | 8 ++++----
- net/ipv4/tcp_input.c | 8 ++++----
- net/ipv4/tcp_ipv4.c  | 4 ++--
- net/ipv6/tcp_ipv6.c  | 4 ++--
- 5 files changed, 16 insertions(+), 16 deletions(-)
+ drivers/gpio/gpio-brcmstb.c   | 2 +-
+ drivers/gpio/gpio-davinci.c   | 5 ++---
+ drivers/gpio/gpio-em.c        | 5 +++--
+ drivers/gpio/gpio-grgpio.c    | 2 +-
+ drivers/gpio/gpio-lpc18xx.c   | 8 +++-----
+ drivers/gpio/gpio-mvebu.c     | 2 +-
+ drivers/gpio/gpio-mxc.c       | 2 +-
+ drivers/gpio/gpio-mxs.c       | 4 ++--
+ drivers/gpio/gpio-pxa.c       | 6 +++---
+ drivers/gpio/gpio-rockchip.c  | 2 +-
+ drivers/gpio/gpio-sa1100.c    | 2 +-
+ drivers/gpio/gpio-sodaville.c | 2 +-
+ drivers/gpio/gpio-tb10x.c     | 2 +-
+ drivers/gpio/gpio-twl4030.c   | 5 ++---
+ include/linux/gpio/driver.h   | 5 +++--
+ 15 files changed, 26 insertions(+), 28 deletions(-)
 
-diff --git a/include/net/tcp.h b/include/net/tcp.h
-index 72a333c4d160e..e4ebfe4723d08 100644
---- a/include/net/tcp.h
-+++ b/include/net/tcp.h
-@@ -438,13 +438,13 @@ const u8 *tcp_parse_md5sig_option(const struct tcphdr *th);
-  *	BPF SKB-less helpers
-  */
- u16 tcp_v4_get_syncookie(struct sock *sk, struct iphdr *iph,
--			 struct tcphdr *th, u32 *cookie);
-+			 struct tcphdr *th, u32 th_len, u32 *cookie);
- u16 tcp_v6_get_syncookie(struct sock *sk, struct ipv6hdr *iph,
--			 struct tcphdr *th, u32 *cookie);
--u16 tcp_parse_mss_option(const struct tcphdr *th, u16 user_mss);
-+			 struct tcphdr *th, u32 th_len, u32 *cookie);
-+u16 tcp_parse_mss_option(const struct tcphdr *th, u32 th_len, u16 user_mss);
- u16 tcp_get_syncookie_mss(struct request_sock_ops *rsk_ops,
- 			  const struct tcp_request_sock_ops *af_ops,
--			  struct sock *sk, struct tcphdr *th);
-+			  struct sock *sk, struct tcphdr *th, u32 th_len);
- /*
-  *	TCP v4 functions exported for the inet6 API
-  */
-diff --git a/net/core/filter.c b/net/core/filter.c
-index c5171351da242..6c1d63c0a3522 100644
---- a/net/core/filter.c
-+++ b/net/core/filter.c
-@@ -7606,7 +7606,7 @@ BPF_CALL_5(bpf_tcp_gen_syncookie, struct sock *, sk, void *, iph, u32, iph_len,
- 		if (sk->sk_family == AF_INET6 && ipv6_only_sock(sk))
+diff --git a/drivers/gpio/gpio-brcmstb.c b/drivers/gpio/gpio-brcmstb.c
+index 3b13cc2c16c94..43e1cfd277a8a 100644
+--- a/drivers/gpio/gpio-brcmstb.c
++++ b/drivers/gpio/gpio-brcmstb.c
+@@ -439,7 +439,7 @@ static int brcmstb_gpio_irq_setup(struct platform_device *pdev,
+ 	int err;
+ 
+ 	priv->irq_domain =
+-		irq_domain_add_linear(np, priv->num_gpios,
++		irq_domain_create_linear(of_fwnode_handle(np), priv->num_gpios,
+ 				      &brcmstb_gpio_irq_domain_ops,
+ 				      priv);
+ 	if (!priv->irq_domain) {
+diff --git a/drivers/gpio/gpio-davinci.c b/drivers/gpio/gpio-davinci.c
+index 49c92e18b98dc..730958e2da626 100644
+--- a/drivers/gpio/gpio-davinci.c
++++ b/drivers/gpio/gpio-davinci.c
+@@ -525,9 +525,8 @@ static int davinci_gpio_irq_setup(struct platform_device *pdev)
+ 			return irq;
+ 		}
+ 
+-		irq_domain = irq_domain_add_legacy(dev->of_node, ngpio, irq, 0,
+-							&davinci_gpio_irq_ops,
+-							chips);
++		irq_domain = irq_domain_create_legacy(of_fwnode_handle(dev->of_node), ngpio, irq, 0,
++						      &davinci_gpio_irq_ops, chips);
+ 		if (!irq_domain) {
+ 			dev_err(dev, "Couldn't register an IRQ domain\n");
+ 			clk_disable_unprepare(clk);
+diff --git a/drivers/gpio/gpio-em.c b/drivers/gpio/gpio-em.c
+index 858e6ebbb584c..acde056fddb20 100644
+--- a/drivers/gpio/gpio-em.c
++++ b/drivers/gpio/gpio-em.c
+@@ -328,8 +328,9 @@ static int em_gio_probe(struct platform_device *pdev)
+ 	irq_chip->irq_release_resources = em_gio_irq_relres;
+ 	irq_chip->flags	= IRQCHIP_SKIP_SET_WAKE | IRQCHIP_MASK_ON_SUSPEND;
+ 
+-	p->irq_domain = irq_domain_add_simple(dev->of_node, ngpios, 0,
+-					      &em_gio_irq_domain_ops, p);
++	p->irq_domain = irq_domain_create_simple(of_fwnode_handle(dev->of_node),
++						 ngpios, 0,
++						 &em_gio_irq_domain_ops, p);
+ 	if (!p->irq_domain) {
+ 		dev_err(dev, "cannot initialize irq domain\n");
+ 		return -ENXIO;
+diff --git a/drivers/gpio/gpio-grgpio.c b/drivers/gpio/gpio-grgpio.c
+index 637a4d45f8c77..fb86ff0db363f 100644
+--- a/drivers/gpio/gpio-grgpio.c
++++ b/drivers/gpio/gpio-grgpio.c
+@@ -389,7 +389,7 @@ static int grgpio_probe(struct platform_device *ofdev)
  			return -EINVAL;
+ 		}
  
--		mss = tcp_v4_get_syncookie(sk, iph, th, &cookie);
-+		mss = tcp_v4_get_syncookie(sk, iph, th, th_len, &cookie);
- 		break;
+-		priv->domain = irq_domain_add_linear(np, gc->ngpio,
++		priv->domain = irq_domain_create_linear(of_fwnode_handle(np), gc->ngpio,
+ 						     &grgpio_irq_domain_ops,
+ 						     priv);
+ 		if (!priv->domain) {
+diff --git a/drivers/gpio/gpio-lpc18xx.c b/drivers/gpio/gpio-lpc18xx.c
+index ed3f653a1dfcc..8af8ef2f39aeb 100644
+--- a/drivers/gpio/gpio-lpc18xx.c
++++ b/drivers/gpio/gpio-lpc18xx.c
+@@ -241,11 +241,9 @@ static int lpc18xx_gpio_pin_ic_probe(struct lpc18xx_gpio_chip *gc)
  
- #if IS_BUILTIN(CONFIG_IPV6)
-@@ -7617,7 +7617,7 @@ BPF_CALL_5(bpf_tcp_gen_syncookie, struct sock *, sk, void *, iph, u32, iph_len,
- 		if (sk->sk_family != AF_INET6)
- 			return -EINVAL;
+ 	raw_spin_lock_init(&ic->lock);
  
--		mss = tcp_v6_get_syncookie(sk, iph, th, &cookie);
-+		mss = tcp_v6_get_syncookie(sk, iph, th, th_len, &cookie);
- 		break;
- #endif /* CONFIG_IPV6 */
- 
-@@ -7948,7 +7948,7 @@ BPF_CALL_3(bpf_tcp_raw_gen_syncookie_ipv4, struct iphdr *, iph,
- 	if (unlikely(th_len < sizeof(*th) || th_len != th->doff * 4))
- 		return -EINVAL;
- 
--	mss = tcp_parse_mss_option(th, 0) ?: TCP_MSS_DEFAULT;
-+	mss = tcp_parse_mss_option(th, th_len, 0) ?: TCP_MSS_DEFAULT;
- 	cookie = __cookie_v4_init_sequence(iph, th, &mss);
- 
- 	return cookie | ((u64)mss << 32);
-@@ -7977,7 +7977,7 @@ BPF_CALL_3(bpf_tcp_raw_gen_syncookie_ipv6, struct ipv6hdr *, iph,
- 	if (unlikely(th_len < sizeof(*th) || th_len != th->doff * 4))
- 		return -EINVAL;
- 
--	mss = tcp_parse_mss_option(th, 0) ?: mss_clamp;
-+	mss = tcp_parse_mss_option(th, th_len, 0) ?: mss_clamp;
- 	cookie = __cookie_v6_init_sequence(iph, th, &mss);
- 
- 	return cookie | ((u64)mss << 32);
-diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
-index c44ddc308cbb9..f0e177f4fab23 100644
---- a/net/ipv4/tcp_input.c
-+++ b/net/ipv4/tcp_input.c
-@@ -4146,10 +4146,10 @@ static bool smc_parse_options(const struct tcphdr *th,
- /* Try to parse the MSS option from the TCP header. Return 0 on failure, clamped
-  * value on success.
-  */
--u16 tcp_parse_mss_option(const struct tcphdr *th, u16 user_mss)
-+u16 tcp_parse_mss_option(const struct tcphdr *th, u32 th_len, u16 user_mss)
- {
- 	const unsigned char *ptr = (const unsigned char *)(th + 1);
--	int length = (th->doff * 4) - sizeof(struct tcphdr);
-+	int length = th_len - sizeof(struct tcphdr);
- 	u16 mss = 0;
- 
- 	while (length > 0) {
-@@ -7128,7 +7128,7 @@ static void tcp_reqsk_record_syn(const struct sock *sk,
-  */
- u16 tcp_get_syncookie_mss(struct request_sock_ops *rsk_ops,
- 			  const struct tcp_request_sock_ops *af_ops,
--			  struct sock *sk, struct tcphdr *th)
-+			  struct sock *sk, struct tcphdr *th, u32 th_len)
- {
- 	struct tcp_sock *tp = tcp_sk(sk);
- 	u16 mss;
-@@ -7145,7 +7145,7 @@ u16 tcp_get_syncookie_mss(struct request_sock_ops *rsk_ops,
+-	ic->domain = irq_domain_add_hierarchy(parent_domain, 0,
+-					      NR_LPC18XX_GPIO_PIN_IC_IRQS,
+-					      dev->of_node,
+-					      &lpc18xx_gpio_pin_ic_domain_ops,
+-					      ic);
++	ic->domain = irq_domain_create_hierarchy(parent_domain, 0, NR_LPC18XX_GPIO_PIN_IC_IRQS,
++						 of_fwnode_handle(dev->of_node),
++						 &lpc18xx_gpio_pin_ic_domain_ops, ic);
+ 	if (!ic->domain) {
+ 		pr_err("unable to add irq domain\n");
+ 		ret = -ENODEV;
+diff --git a/drivers/gpio/gpio-mvebu.c b/drivers/gpio/gpio-mvebu.c
+index ede802d8a1c24..fbfd4e1f5b0de 100644
+--- a/drivers/gpio/gpio-mvebu.c
++++ b/drivers/gpio/gpio-mvebu.c
+@@ -1291,7 +1291,7 @@ static int mvebu_gpio_probe(struct platform_device *pdev)
  		return 0;
+ 
+ 	mvchip->domain =
+-	    irq_domain_add_linear(np, ngpios, &irq_generic_chip_ops, NULL);
++	    irq_domain_create_linear(of_fwnode_handle(np), ngpios, &irq_generic_chip_ops, NULL);
+ 	if (!mvchip->domain) {
+ 		dev_err(&pdev->dev, "couldn't allocate irq domain %s (DT).\n",
+ 			mvchip->chip.label);
+diff --git a/drivers/gpio/gpio-mxc.c b/drivers/gpio/gpio-mxc.c
+index 5feac844c70bb..af56ba9d786d3 100644
+--- a/drivers/gpio/gpio-mxc.c
++++ b/drivers/gpio/gpio-mxc.c
+@@ -499,7 +499,7 @@ static int mxc_gpio_probe(struct platform_device *pdev)
+ 		goto out_bgio;
  	}
  
--	mss = tcp_parse_mss_option(th, READ_ONCE(tp->rx_opt.user_mss));
-+	mss = tcp_parse_mss_option(th, th_len, READ_ONCE(tp->rx_opt.user_mss));
- 	if (!mss)
- 		mss = af_ops->mss_clamp;
+-	port->domain = irq_domain_add_legacy(np, 32, irq_base, 0,
++	port->domain = irq_domain_create_legacy(of_fwnode_handle(np), 32, irq_base, 0,
+ 					     &irq_domain_simple_ops, NULL);
+ 	if (!port->domain) {
+ 		err = -ENODEV;
+diff --git a/drivers/gpio/gpio-mxs.c b/drivers/gpio/gpio-mxs.c
+index 024ad077e98d7..b418fbccb26c0 100644
+--- a/drivers/gpio/gpio-mxs.c
++++ b/drivers/gpio/gpio-mxs.c
+@@ -303,8 +303,8 @@ static int mxs_gpio_probe(struct platform_device *pdev)
+ 		goto out_iounmap;
+ 	}
  
-diff --git a/net/ipv4/tcp_ipv4.c b/net/ipv4/tcp_ipv4.c
-index 19d1aa7fc46be..edca911af99bf 100644
---- a/net/ipv4/tcp_ipv4.c
-+++ b/net/ipv4/tcp_ipv4.c
-@@ -1696,12 +1696,12 @@ static struct sock *tcp_v4_cookie_check(struct sock *sk, struct sk_buff *skb)
- }
+-	port->domain = irq_domain_add_legacy(np, 32, irq_base, 0,
+-					     &irq_domain_simple_ops, NULL);
++	port->domain = irq_domain_create_legacy(of_fwnode_handle(np), 32, irq_base, 0,
++						&irq_domain_simple_ops, NULL);
+ 	if (!port->domain) {
+ 		err = -ENODEV;
+ 		goto out_iounmap;
+diff --git a/drivers/gpio/gpio-pxa.c b/drivers/gpio/gpio-pxa.c
+index 91cea97255fa6..c3dfaed45c431 100644
+--- a/drivers/gpio/gpio-pxa.c
++++ b/drivers/gpio/gpio-pxa.c
+@@ -636,9 +636,9 @@ static int pxa_gpio_probe(struct platform_device *pdev)
+ 	if (!pxa_last_gpio)
+ 		return -EINVAL;
  
- u16 tcp_v4_get_syncookie(struct sock *sk, struct iphdr *iph,
--			 struct tcphdr *th, u32 *cookie)
-+			 struct tcphdr *th, u32 th_len, u32 *cookie)
+-	pchip->irqdomain = irq_domain_add_legacy(pdev->dev.of_node,
+-						 pxa_last_gpio + 1, irq_base,
+-						 0, &pxa_irq_domain_ops, pchip);
++	pchip->irqdomain = irq_domain_create_legacy(of_fwnode_handle(pdev->dev.of_node),
++						    pxa_last_gpio + 1, irq_base, 0,
++						    &pxa_irq_domain_ops, pchip);
+ 	if (!pchip->irqdomain)
+ 		return -ENOMEM;
+ 
+diff --git a/drivers/gpio/gpio-rockchip.c b/drivers/gpio/gpio-rockchip.c
+index 73ba9d521ee22..d963581bb5361 100644
+--- a/drivers/gpio/gpio-rockchip.c
++++ b/drivers/gpio/gpio-rockchip.c
+@@ -512,7 +512,7 @@ static int rockchip_interrupts_register(struct rockchip_pin_bank *bank)
+ 	struct irq_chip_generic *gc;
+ 	int ret;
+ 
+-	bank->domain = irq_domain_add_linear(bank->of_node, 32,
++	bank->domain = irq_domain_create_linear(of_fwnode_handle(bank->of_node), 32,
+ 					&irq_generic_chip_ops, NULL);
+ 	if (!bank->domain) {
+ 		dev_warn(bank->dev, "could not init irq domain for bank %s\n",
+diff --git a/drivers/gpio/gpio-sa1100.c b/drivers/gpio/gpio-sa1100.c
+index 242dad763ac4d..3f3ee36bc3cb1 100644
+--- a/drivers/gpio/gpio-sa1100.c
++++ b/drivers/gpio/gpio-sa1100.c
+@@ -319,7 +319,7 @@ void __init sa1100_init_gpio(void)
+ 
+ 	gpiochip_add_data(&sa1100_gpio_chip.chip, NULL);
+ 
+-	sa1100_gpio_irqdomain = irq_domain_add_simple(NULL,
++	sa1100_gpio_irqdomain = irq_domain_create_simple(NULL,
+ 			28, IRQ_GPIO0,
+ 			&sa1100_gpio_irqdomain_ops, sgc);
+ 
+diff --git a/drivers/gpio/gpio-sodaville.c b/drivers/gpio/gpio-sodaville.c
+index 4b16b73878828..8f8a1c8b35c09 100644
+--- a/drivers/gpio/gpio-sodaville.c
++++ b/drivers/gpio/gpio-sodaville.c
+@@ -172,7 +172,7 @@ static int sdv_register_irqsupport(struct sdv_gpio_chip_data *sd,
+ 	if (ret)
+ 		return ret;
+ 
+-	sd->id = irq_domain_add_legacy(pdev->dev.of_node, SDV_NUM_PUB_GPIOS,
++	sd->id = irq_domain_create_legacy(of_fwnode_handle(pdev->dev.of_node), SDV_NUM_PUB_GPIOS,
+ 				sd->irq_base, 0, &irq_domain_sdv_ops, sd);
+ 	if (!sd->id)
+ 		return -ENODEV;
+diff --git a/drivers/gpio/gpio-tb10x.c b/drivers/gpio/gpio-tb10x.c
+index f96d260a4a19d..45478370f0d1c 100644
+--- a/drivers/gpio/gpio-tb10x.c
++++ b/drivers/gpio/gpio-tb10x.c
+@@ -183,7 +183,7 @@ static int tb10x_gpio_probe(struct platform_device *pdev)
+ 		if (ret != 0)
+ 			return ret;
+ 
+-		tb10x_gpio->domain = irq_domain_add_linear(np,
++		tb10x_gpio->domain = irq_domain_create_linear(of_fwnode_handle(np),
+ 						tb10x_gpio->gc.ngpio,
+ 						&irq_generic_chip_ops, NULL);
+ 		if (!tb10x_gpio->domain) {
+diff --git a/drivers/gpio/gpio-twl4030.c b/drivers/gpio/gpio-twl4030.c
+index bcd692229c7c7..0d17985a5fdc4 100644
+--- a/drivers/gpio/gpio-twl4030.c
++++ b/drivers/gpio/gpio-twl4030.c
+@@ -502,7 +502,6 @@ static void gpio_twl4030_power_off_action(void *data)
+ static int gpio_twl4030_probe(struct platform_device *pdev)
  {
- 	u16 mss = 0;
- #ifdef CONFIG_SYN_COOKIES
- 	mss = tcp_get_syncookie_mss(&tcp_request_sock_ops,
--				    &tcp_request_sock_ipv4_ops, sk, th);
-+				    &tcp_request_sock_ipv4_ops, sk, th, th_len);
- 	if (mss) {
- 		*cookie = __cookie_v4_init_sequence(iph, th, &mss);
- 		tcp_synq_overflow(sk);
-diff --git a/net/ipv6/tcp_ipv6.c b/net/ipv6/tcp_ipv6.c
-index 5c7a992f291c1..1b42fc0e1ac80 100644
---- a/net/ipv6/tcp_ipv6.c
-+++ b/net/ipv6/tcp_ipv6.c
-@@ -1132,12 +1132,12 @@ static struct sock *tcp_v6_cookie_check(struct sock *sk, struct sk_buff *skb)
- }
+ 	struct twl4030_gpio_platform_data *pdata;
+-	struct device_node *node = pdev->dev.of_node;
+ 	struct gpio_twl4030_priv *priv;
+ 	int ret, irq_base;
  
- u16 tcp_v6_get_syncookie(struct sock *sk, struct ipv6hdr *iph,
--			 struct tcphdr *th, u32 *cookie)
-+			 struct tcphdr *th, u32 th_len, u32 *cookie)
- {
- 	u16 mss = 0;
- #ifdef CONFIG_SYN_COOKIES
- 	mss = tcp_get_syncookie_mss(&tcp6_request_sock_ops,
--				    &tcp_request_sock_ipv6_ops, sk, th);
-+				    &tcp_request_sock_ipv6_ops, sk, th, th_len);
- 	if (mss) {
- 		*cookie = __cookie_v6_init_sequence(iph, th, &mss);
- 		tcp_synq_overflow(sk);
+@@ -524,8 +523,8 @@ static int gpio_twl4030_probe(struct platform_device *pdev)
+ 		return irq_base;
+ 	}
+ 
+-	irq_domain_add_legacy(node, TWL4030_GPIO_MAX, irq_base, 0,
+-			      &irq_domain_simple_ops, NULL);
++	irq_domain_create_legacy(of_fwnode_handle(pdev->dev.of_node), TWL4030_GPIO_MAX, irq_base, 0,
++				 &irq_domain_simple_ops, NULL);
+ 
+ 	ret = twl4030_sih_setup(&pdev->dev, TWL4030_MODULE_GPIO, irq_base);
+ 	if (ret < 0)
+diff --git a/include/linux/gpio/driver.h b/include/linux/gpio/driver.h
+index d6e38a500833f..ee5455e3e1876 100644
+--- a/include/linux/gpio/driver.h
++++ b/include/linux/gpio/driver.h
+@@ -284,8 +284,9 @@ struct gpio_irq_chip {
+ 	/**
+ 	 * @first:
+ 	 *
+-	 * Required for static IRQ allocation. If set, irq_domain_add_simple()
+-	 * will allocate and map all IRQs during initialization.
++	 * Required for static IRQ allocation. If set,
++	 * irq_domain_create_simple() will allocate and map all IRQs
++	 * during initialization.
+ 	 */
+ 	unsigned int first;
+ 
 -- 
 2.53.0
 
