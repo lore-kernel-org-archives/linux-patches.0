@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911091;
-	b=JvAV3V30znxQbH63WTB7HKNIigFMYTGj2uFpPMe49qhHXmyiTA5Oet2yFq8oW+oBjg8q
-	 kvTwWjhLy5G1KKznxrROYLsKIqbEbW68qg3uFUGirC6ON04x0gr4Ixqyvqt6fKXxmtWGv
-	 xwncUzmPoPnkRUkyKS2Y/8/EdGT96Yzy8pVNy5QnWl2t6WBerlbktTMCCM/ulPsQAPB6U
-	 uCKsakBbnUDPKcMuWlUEoanN3jZKfQ5Xszbeh25I8YG6xQcNqVCSe2vlk3xfabgzAYtNs
-	 VYJlVjt5fj+vYMnLkxcckbPkYVcP4wvBS3MBn8h+9HQ16xDJAKB7tCJgaTaKU70RZZw==
+	t=1796911094;
+	b=frsYKJyFPoXWR2ES4xwxA1Fo1xWdzePMKEAbp2YLqRaxOICLZVzQ5AkKKMgTOMxQHpV3
+	 YKi0o16luHE2DJapirBdLbSTgjsEaYWNwN6sMQEPzgpfK+GW0aotZuzXr2E4QeyDj3yqW
+	 jq47aXiaG6bQ1HXHKUSVzYoG7n+Ze0fNeMumbMALDOBQDjAtIUyYq3a6dMCxNASpzvMJ3
+	 aputQY2/cuTRd5UM4z+ACL7mcjwA8YVh4TWHzkIBQi92/4qcJEPpS7ogc9QMomcun2LAA
+	 zR3kJaqMprH0YhnyKr7PrsTnMzvsSnrnzkU+5ADMAVtm0flmYSZjxTzrGqzdpEqh2/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911091;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911094;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=S73O5RLVFcaTiDN83I2/s05zkenFJbSmDjq9z+6qjZg=;
-	b=FFBsMAluv76uGiwzb6BgjMEMYickup5BVJRNumfX+Z6h7pqsq6FAzJiT8TkHVT2LhVUx
-	 RQaW4L7Ng5dkFYzEhN14sv0Q4+A0vyJTRx7VEN2mbL/jKuX/4BUtyMo6xI41Hnc29dAdQ
-	 v3Hdyoo4NOrPHHWKsmI41F/rVOpqt3DQ7oCa42hinDnWzF/VoMh733z4rR/p2cej+leQB
-	 xH1TYvx7J4KDY05FSC0fZ1y7kLL7JeO64JB8mQX3i90i+9a+pQOtpJEptG15vXq3+Umll
-	 PcAfiuH4dkPL6UWGefZAgqxsOwUDXoQzDrGoV3uI/gO8AgFbfe2FJfSxgKSkUiMYtig==
+	bh=NInFH8bdT55aRsIeaBtsMIYObIEdUKopUOmtgd1NRM8=;
+	b=upvefodZvmh90l+3BN8M4O+RdDKEwVVoV0uhPIvfU+/8pJ5dQsj2HfoTrG8m1ERsMrc7
+	 Fv/JYjcse0qiMEh2k6h1Uv+VzHoQ8wMrhL2cKlo2b3cRdzTulkA3DK78oQHMoXZoq65tq
+	 cwrKlffPETflBflbIGxPya8/hR39eNXYjPz9bVV0qRIv+E4d1ZVvf92PzqyEX5HeH33iq
+	 U6eH2PaTcAQViatzISWx2wOouQDNuuSkBqDHDau35spXzdRL0rCJw+g/o2q7faosq7MGb
+	 zBvPUn12gVS3IzTY4tY2+bzUNK+bVfDRdnf82TYpCZjJaAclWex3lu+OeDghhiM9XEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NR3vQtQk;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bawR9I8X;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D97C606A31D;
-	Thu, 10 Dec 2026 13:58:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EE5E606A31A;
+	Thu, 10 Dec 2026 13:58:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NR3vQtQk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80E6C1F0092B;
-	Thu, 10 Dec 2026 13:58:10 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bawR9I8X
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 538701F00936;
+	Thu, 10 Dec 2026 13:58:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911091;
-	bh=S73O5RLVFcaTiDN83I2/s05zkenFJbSmDjq9z+6qjZg=;
+	s=korg; t=1796911093;
+	bh=NInFH8bdT55aRsIeaBtsMIYObIEdUKopUOmtgd1NRM8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NR3vQtQkA0/Dhf9nTFpfov7BhrMh97P3+xcVcvD5elyXxSvjPD5JXx/Kb0OPWo+V2
-	 86v19ewnvqLMONNGJQzjxt41/Le5+sv0ETFi229psS8jNpq9cjzaGIrIID/RG25sTb
-	 yxQ7oHYr1P+In10PRB/HcSctmOTwKn8xjSqTSsu0=
+	b=bawR9I8XivgNqpcjO/OWYeGVMHwFL9CPNggZB97fCBaEKLx4o9hyrRP0gvvIAbJrn
+	 NWjHjf92jfHfDx1UPIbdJlN55eLX14YxE3TUfW2lqOnj6rzBqkwFVqBn3jIUNJ88mJ
+	 GAQQPgvFJgTaUNaXqeue+rXaNv3OObglHJCsFtV8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
+	Ralf Lici <ralf@mandelbit.com>,
+	Xia Yan <yanxia@cmss.chinamobile.com>,
+	David Ahern <dsahern@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>,
 	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 344/509] tcp: fix spurious RST when SYN_RECV race is lost
-Date: Thu, 10 Dec 2026 14:38:11 +0100
-Message-ID: <20261210134032.467965206@linuxfoundation.org>
+Subject: [PATCH 7.3 345/509] ipv6: advance the serial after rebalancing in fib6_ifup and fib6_ifdown
+Date: Thu, 10 Dec 2026 14:38:12 +0100
+Message-ID: <20261210134032.494146397@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -69,64 +71,77 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
+From: Ralf Lici <ralf@mandelbit.com>
 
-[ Upstream commit 7e11cfaed2bd4eb2784b2ac43a9d054db64e9bdb ]
+[ Upstream commit 2ff07dc136d6c9aed4fa63d7eeea9f51e187b623 ]
 
-When the last ACK of 3WHS and the first data packet are processed on
-different cpus, both can find the same req. The winner creates the
-child and adds it to the accept queue. If this makes the accept queue
-full, syn_recv_sock() fails for the loser and tcp_check_req() sends a
-RST when tcp_abort_on_overflow is set. Only after that it finds the
-req was stolen, and the packet is fed to the child.
+fib6_ifup and fib6_ifdown update the node serial before calling
+rt6_multipath_rebalance. A lookup that runs between the two can select a
+nexthop using the old ECMP upper bounds and read the new serial as its
+cookie. The cached dst then passes dst_check although it was selected
+from the old state, until the next relevant change.
 
-The client gets a RST for a connection the server has accepted, and
-the server application can even read the data.
+Update the serial after rt6_multipath_rebalance, so that it is published
+only after the routing state it describes. fib6_new_sernum allocates the
+serial with a fully ordered atomic_try_cmpxchg, which orders the
+rebalance before the serial update. The invalidation scope is unchanged:
+fib6_ifup still updates the node and its ancestors, fib6_ifdown only the
+node.
 
-Drop the req first, and do not send the RST if another cpu already
-took it.
+Validating dsts against the generation sampled before the lookup, as
+proposed in "ipv6: validate cached dsts against the netns route
+generation", relies on this order as well: a lookup that reads the new
+generation must also observe the routing change it describes.
 
-Fixes: 079096f103fa ("tcp/dccp: install syn_recv requests into ehash table")
-Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
-Link: https://patch.msgid.link/20261125124653.289409-1-jiayuan.chen@linux.dev
+Reported by Sashiko while reviewing an earlier version of this change.
+
+Fixes: d7dedee184e7 ("ipv6: Calculate hash thresholds for IPv6 nexthops")
+Fixes: 4bc852006b62 ("ipv6: update route serial number on NETDEV_CHANGE")
+Link: https://lore.kernel.org/netdev/cover.1795642432.git.dahern@nvidia.com/
+Signed-off-by: Ralf Lici <ralf@mandelbit.com>
+Reviewed-by: Xia Yan <yanxia@cmss.chinamobile.com>
+Reviewed-by: David Ahern <dsahern@kernel.org>
+Reviewed-by: Ido Schimmel <idosch@nvidia.com>
+Link: https://patch.msgid.link/20261126081353.55240-1-ralf@mandelbit.com
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv4/tcp_minisocks.c | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ net/ipv6/route.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/net/ipv4/tcp_minisocks.c b/net/ipv4/tcp_minisocks.c
-index a05bb02e204c3..934012cdac276 100644
---- a/net/ipv4/tcp_minisocks.c
-+++ b/net/ipv4/tcp_minisocks.c
-@@ -962,6 +962,13 @@ struct sock *tcp_check_req(struct sock *sk, struct sk_buff *skb,
+diff --git a/net/ipv6/route.c b/net/ipv6/route.c
+index 57892b98df70d..6c92c9f9c6dbd 100644
+--- a/net/ipv6/route.c
++++ b/net/ipv6/route.c
+@@ -4909,8 +4909,8 @@ static int fib6_ifup(struct fib6_info *rt, void *p_arg)
+ 	if (rt != net->ipv6.fib6_null_entry && !rt->nh &&
+ 	    rt->fib6_nh->fib_nh_dev == arg->dev) {
+ 		rt->fib6_nh->fib_nh_flags &= ~arg->nh_flags;
+-		fib6_update_sernum_upto_root(net, rt);
+ 		rt6_multipath_rebalance(rt);
++		fib6_update_sernum_upto_root(net, rt);
  	}
  
- embryonic_reset:
-+	if (!fastopen) {
-+		if (!inet_csk_reqsk_queue_drop(req->rsk_listener, req)) {
-+			*req_stolen = true;
-+			return NULL;
-+		}
-+		__NET_INC_STATS(sock_net(sk), LINUX_MIB_EMBRYONICRSTS);
-+	}
- 	if (!(flg & TCP_FLAG_RST)) {
- 		/* Received a bad SYN pkt - for TFO We try not to reset
- 		 * the local connection unless it's really necessary to
-@@ -973,13 +980,6 @@ struct sock *tcp_check_req(struct sock *sk, struct sk_buff *skb,
- 		reqsk_fastopen_remove(sk, req, true);
- 		tcp_reset(sk, skb);
+ 	return 0;
+@@ -5013,8 +5013,8 @@ static int fib6_ifdown(struct fib6_info *rt, void *p_arg)
+ 			}
+ 			rt6_multipath_nh_flags_set(rt, dev, RTNH_F_DEAD |
+ 						   RTNH_F_LINKDOWN);
+-			fib6_update_sernum(net, rt);
+ 			rt6_multipath_rebalance(rt);
++			fib6_update_sernum(net, rt);
+ 		}
+ 		return -2;
+ 	case NETDEV_CHANGE:
+@@ -5022,8 +5022,8 @@ static int fib6_ifdown(struct fib6_info *rt, void *p_arg)
+ 		    rt->fib6_flags & (RTF_LOCAL | RTF_ANYCAST))
+ 			break;
+ 		rt->fib6_nh->fib_nh_flags |= RTNH_F_LINKDOWN;
+-		fib6_update_sernum(net, rt);
+ 		rt6_multipath_rebalance(rt);
++		fib6_update_sernum(net, rt);
+ 		break;
  	}
--	if (!fastopen) {
--		bool unlinked = inet_csk_reqsk_queue_drop(req->rsk_listener, req);
--
--		if (unlinked)
--			__NET_INC_STATS(sock_net(sk), LINUX_MIB_EMBRYONICRSTS);
--		*req_stolen = !unlinked;
--	}
- 	return NULL;
- }
  
 -- 
 2.53.0
