@@ -1,50 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916594;
-	b=Q/q5Czn9SEDIZuXlduUqYm4vrn3Exj95OvkFeyxUdOSKG8DfTqx6aeytqkFCrWISYOoF
-	 zhpuQoJLHH9eawbEQ89pM2w4AA3fbXSfVFrgxGW9iUePUf3RBcBgidwoUScU7y6e1ejzM
-	 pCGfPtunYWxes69041ibkR3WZpUgBFW6ZJyL4gP5FGTGyQEAOrzy3aKlS0i9mwVD9osf5
-	 6eYet1gUNiaNQGCJfoddMuPaxEZFtaoknBGnMFQ6VPh28kQhxMexNhDxsEMXYuXoAyJqO
-	 4IHBjfzNqV1pbv6kAUEyCtiIXX+glCscXMRez61VztJkjOkz5UX+/Etl4I9ujqg66sg==
+	t=1796916597;
+	b=XHlapqMg90QS8zbntfzWZ2sYn4FBdF2pGAD0E8oC9KHh4vfY/ETO94KfNYHRhx6U1GLY
+	 SNcE/z3s7NkPaBRoZfZM7ykluwZUUZzF/rUNT3Rd+McJwU2k7EPXeFhdHVBcX1RLFTFSP
+	 ruS3swD8/5lXbsoGMCpyH4ZWrw11B+T3oj/v7xLJDe4TwokgaKLVPYPA2GNjeZvk0Md+f
+	 w8gfVKBUgsn34YGAeCMG5laUzcbm+kBWQQ4p7S/g5zR7w75coqEcgMeL5XsPCl/ilhAAb
+	 JBV80dR0kbPElE9pcFrx8un/nvEVjZg1ePAwFFVDD4Jjqdo53E52PquB8TyMJdMiouA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916594;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916597;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=50Ewobg5oKNTOIgc0byt6pfoybyS6sOOkJXzMJ1Nl9I=;
-	b=M+wjlsj5gC1ihj94L/qBLpJ9gFnTKjmSP+hdArd038kw+GXTaB+TdQkZwLlX/JoBpMCj
-	 ewnz4+pm0jTSB0fJIQOK7ItRfm0w7y+KdPv9LVFv51wZicBr11lf6cz1FBbSOR0RfrPRY
-	 Z+cfMllXIw0KW/J3jPiKCe4pG9NbMd+Rs6Kzn0SxR/r7nKxlwU4ZsYgZjz0EUWAl21ylz
-	 MtS/WMYNvBbSPZDAt5N9tLubfuYF6CseZUPbw63wBNQ37yiAd4Mx7IQfbTsGWVtvJY/bf
-	 ZTchrH0B8FKk0vyiGKdntbudctcrf55ev1J4UlIB6GXMhLAfy/yGJjNBN7TT2REOAAw==
+	bh=yeT+64G2i8Qy2oDPe2kTDz/r2Qo3uSxDGgoy3Ydisw0=;
+	b=lgkxxRMp3A6r+RcUt6WwHcPVWLj9VrqNO+T0VPPE4iQIznBqWEp82/hfAxOeTcAYqwjV
+	 3SodvwjPfedoQSk5evq2BZ9B2Y73gpaV4NvlaGdrG1FQCuarAE3d0dFLTER1cTe+kc5gv
+	 G4hFLwHbwxThVeVkTK7c6KCz2OALIwD1suNMxAv8UWMl5Yu+VvO6/ktqAL5lyw0fZCEkt
+	 Zr2quoZDxuHH6QttDo1a8Xw/nPVYd4Bze7WojiUh47m60QKr00Wxm8ntNij+HSkcdhNQf
+	 /A8xxEnqv+bXoLSENVcR0VMrAYZqwZfKvwVorTbIW2vkJgwlS4komRPOWIAw9fqI0Cw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hPxhIW8U;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ieVW0gE6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 758B4606A325;
-	Thu, 10 Dec 2026 15:29:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B80F2606A325;
+	Thu, 10 Dec 2026 15:29:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hPxhIW8U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC1861F00A07;
-	Thu, 10 Dec 2026 15:29:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ieVW0gE6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA53D1F00A13;
+	Thu, 10 Dec 2026 15:29:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916594;
-	bh=50Ewobg5oKNTOIgc0byt6pfoybyS6sOOkJXzMJ1Nl9I=;
+	s=korg; t=1796916597;
+	bh=yeT+64G2i8Qy2oDPe2kTDz/r2Qo3uSxDGgoy3Ydisw0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hPxhIW8U+f1MuUen9s4mV7leUa0k19ZTwJOfQB4ja+tmCKoXdd2cuUS4asdr8Y/0c
-	 bDQLzQEjitfSveggXNRDNWwCEtExNbwqZd0EcXxHMke5k2tIiBmiGlXxhJvQSZliZx
-	 xUdMyf4zhRhJLkiQ/9QMT9rv0ahvG+l1nVspASJ0=
+	b=ieVW0gE66oUIgMb2ORKB/1LLS5x2CHyoVLs77EfDAmr78Aw2Uy2PbSPYieEwm5Woc
+	 gatHPRYBBfQrpnRtTUK+g2thnpJ3HCkcm6Z1/H44bQILZV2ZdgAteUjZwP3opVS0CI
+	 SNIrbie/M+V5qri+p045E49P80kvul2GXKIvCAxc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Qiang Han <qiangh@amd.com>,
+	Philip Yang <Philip.Yang@amd.com>,
+	Felix Kuehling <felix.kuehling@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 430/502] Revert "ACPI: PM: Avoid initializing power management for absent devices"
-Date: Thu, 10 Dec 2026 14:39:38 +0100
-Message-ID: <20261210134034.554593205@linuxfoundation.org>
+Subject: [PATCH 6.6 395/502] drm/amdkfd: wait for the queue quiesce in concurrent SVM evictions
+Date: Thu, 10 Dec 2026 14:39:03 +0100
+Message-ID: <20261210134033.629225870@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -66,75 +70,125 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-This reverts commit edb71bf09cc4e58aaa4de6240e8f0b2a6cd0bb59.
+From: Qiang Han <qiangh@amd.com>
 
+[ Upstream commit 8c417209754a9d2cd8dc1e78c0dfadefd0ad0e82 ]
+
+With XNACK off, svm_range_evict() leaves the GPU page tables in place
+and relies on the process's queues being stopped before the MMU
+notifier returns.
+
+Only the first eviction (evicted_ranges == 1) calls
+kgd2kfd_quiesce_mm(). The quiesce preempts every GPU the process has
+opened and takes milliseconds. Any other range invalidated in the
+meantime sees evicted_ranges > 1 and returns at once. The core mm then
+frees, migrates or reuses the page while the queues still run, and an
+in-flight SDMA or blit copy accesses it through the old GPU PTE. The
+result is silent corruption of the copy, or of whatever process now
+owns the page.
+
+Hold a new svms->evict_lock across the first evictor's quiesce, so that
+concurrent evictions return only after the queues have stopped. This is
+the scheme amdgpu_amdkfd_evict_userptr() uses with
+process_info->notifier_lock. evict_lock nests inside prange->lock and
+is taken nowhere else. Under it, the quiesce path takes the dqm lock,
+which is already used in MMU notifiers (memalloc_noreclaim).
+
+One way to reach this: a pageable hipMemcpy() larger than 1 MiB. ROCclr
+pins the buffer with hsa_amd_memory_lock(), libhsakmt registers it as
+a KFD SVM range, and host memory pressure (reclaim, compaction,
+allocator purge) invalidates the range.
+
+Fixes: 8a7c184a16d7 ("drm/amdkfd: svm range eviction and restore")
+Signed-off-by: Qiang Han <qiangh@amd.com>
+Signed-off-by: Philip Yang <Philip.Yang@amd.com>
+Reviewed-by: Felix Kuehling <felix.kuehling@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit d443bd2512c04a5d34c4473ce9ce2f2a6f7bf8f5)
+Cc: stable@vger.kernel.org
+[ sashal: Retained schedule_delayed_work() in place of the upstream queue_delayed_work(system_freezable_wq, ...) call. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/acpi/device_pm.c | 15 ++-------------
- drivers/acpi/glue.c      |  8 ++++++--
- 2 files changed, 8 insertions(+), 15 deletions(-)
+ drivers/gpu/drm/amd/amdkfd/kfd_priv.h |  2 ++
+ drivers/gpu/drm/amd/amdkfd/kfd_svm.c  | 35 ++++++++++++++++++---------
+ 2 files changed, 25 insertions(+), 12 deletions(-)
 
-diff --git a/drivers/acpi/device_pm.c b/drivers/acpi/device_pm.c
-index 7723cee100ec3..368a495e6f5dc 100644
---- a/drivers/acpi/device_pm.c
-+++ b/drivers/acpi/device_pm.c
-@@ -365,25 +365,14 @@ int acpi_bus_init_power(struct acpi_device *device)
- 	 * fails, ACPI power management will not be used for the device going
- 	 * forward.
- 	 */
--	if (!acpi_device_is_present(device)) {
--		acpi_handle_debug(device->handle,
--				  "Device not present, ACPI PM disabled\n");
--		result = -ENXIO;
--		goto fail;
--	}
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_priv.h b/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
+index b2683275ed017..4241446f84b5e 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
+@@ -866,6 +866,8 @@ struct svm_range_list {
+ 	struct list_head		deferred_range_list;
+ 	struct list_head                criu_svm_metadata_list;
+ 	spinlock_t			deferred_list_lock;
++	/* serializes XNACK-off evictions with the queue quiesce */
++	struct mutex			evict_lock;
+ 	atomic_t			evicted_ranges;
+ 	atomic_t			drain_pagefaults;
+ 	struct delayed_work		restore_work;
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_svm.c b/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
+index cd248f6e29c63..7144704769f49 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
+@@ -1980,21 +1980,30 @@ svm_range_evict(struct svm_range *prange, struct mm_struct *mm,
+ 		if (prange->start <= last && prange->last >= start)
+ 			atomic_inc(&prange->invalid);
+ 
++		/* The MMU notifier must not return before the GPU has stopped
++		 * accessing the invalidated pages. Only the first eviction stops
++		 * the queues, which takes milliseconds (HWS preemption on every
++		 * GPU of the process). Serialize all evictions of this process so
++		 * that a concurrent invalidation of another range waits until
++		 * that quiesce has completed instead of returning while queues
++		 * still run on stale PTEs.
++		 */
++		mutex_lock(&svms->evict_lock);
+ 		evicted_ranges = atomic_inc_return(&svms->evicted_ranges);
+-		if (evicted_ranges != 1)
+-			return r;
 -
- 	result = acpi_device_init_power(device);
- 	if (result) {
-+		device->flags.power_manageable = 0;
-+		device->power.state = ACPI_D_STATE_INVALID;
- 		acpi_handle_info(device->handle,
- 				 "Initial power state undetermined, ACPI PM disabled\n");
--		goto fail;
+-		pr_debug("evicting svms 0x%p range [0x%lx 0x%lx]\n",
+-			 prange->svms, prange->start, prange->last);
++		if (evicted_ranges == 1) {
++			pr_debug("evicting svms 0x%p range [0x%lx 0x%lx]\n",
++				 prange->svms, prange->start, prange->last);
+ 
+-		/* First eviction, stop the queues */
+-		r = kgd2kfd_quiesce_mm(mm, KFD_QUEUE_EVICTION_TRIGGER_SVM);
+-		if (r)
+-			pr_debug("failed to quiesce KFD\n");
++			/* First eviction, stop the queues */
++			r = kgd2kfd_quiesce_mm(mm, KFD_QUEUE_EVICTION_TRIGGER_SVM);
++			if (r)
++				pr_debug("failed to quiesce KFD\n");
+ 
+-		pr_debug("schedule to restore svm %p ranges\n", svms);
+-		schedule_delayed_work(&svms->restore_work,
+-			msecs_to_jiffies(AMDGPU_SVM_RANGE_RESTORE_DELAY_MS));
++			pr_debug("schedule to restore svm %p ranges\n", svms);
++			schedule_delayed_work(&svms->restore_work,
++				msecs_to_jiffies(AMDGPU_SVM_RANGE_RESTORE_DELAY_MS));
++		}
++		mutex_unlock(&svms->evict_lock);
+ 	} else {
+ 		unsigned long s, l;
+ 		uint32_t trigger;
+@@ -3229,6 +3238,7 @@ void svm_range_list_fini(struct kfd_process *p)
+ 		svm_range_free(prange, true);
  	}
  
--	return 0;
--
--fail:
--	device->flags.power_manageable = 0;
--	device->power.state = ACPI_D_STATE_INVALID;
- 	return result;
- }
++	mutex_destroy(&p->svms.evict_lock);
+ 	mutex_destroy(&p->svms.lock);
  
-diff --git a/drivers/acpi/glue.c b/drivers/acpi/glue.c
-index d2c1f969cef27..f915a7c0e7cca 100644
---- a/drivers/acpi/glue.c
-+++ b/drivers/acpi/glue.c
-@@ -105,10 +105,14 @@ static bool acpi_dev_has_children(struct acpi_device *adev)
+ 	pr_debug("pasid 0x%x svms 0x%p done\n", p->pasid, &p->svms);
+@@ -3241,6 +3251,7 @@ int svm_range_list_init(struct kfd_process *p)
  
- static int find_child_checks(struct acpi_device *adev, bool check_children)
- {
-+	unsigned long long sta;
-+	acpi_status status;
-+
- 	if (check_children && !acpi_dev_has_children(adev))
- 		return -ENODEV;
- 
--	if (!acpi_has_method(adev->handle, METHOD_NAME__STA)) {
-+	status = acpi_evaluate_integer(adev->handle, "_STA", NULL, &sta);
-+	if (status == AE_NOT_FOUND) {
- 		/*
- 		 * Special case: backlight device objects without _STA are
- 		 * preferred to other objects with the same _ADR value, because
-@@ -120,7 +124,7 @@ static int find_child_checks(struct acpi_device *adev, bool check_children)
- 		return FIND_CHILD_MIN_SCORE;
- 	}
- 
--	if (!acpi_device_is_present(adev))
-+	if (ACPI_FAILURE(status) || !(sta & ACPI_STA_DEVICE_ENABLED))
- 		return -ENODEV;
- 
- 	/*
+ 	svms->objects = RB_ROOT_CACHED;
+ 	mutex_init(&svms->lock);
++	mutex_init(&svms->evict_lock);
+ 	INIT_LIST_HEAD(&svms->list);
+ 	atomic_set(&svms->evicted_ranges, 0);
+ 	atomic_set(&svms->drain_pagefaults, 0);
 -- 
 2.53.0
 
