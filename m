@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915333;
-	b=179dPW0jjFD2gan5n4UgZeo5tXY99hvuNVkj4jQHSMPjWel74N9EUtNyrv6wr7RR0Krn
-	 yiq+i//sM2FteeJKKj4HHzWErp335kBRyz17m9R2YcnOyJDtZKmI6QY4Fe1bK9hpu3uNb
-	 kgrlYjvtb56m4YTQjq4JIlhaxiaFJ3B/R6BX8fX/5TbRWMIbXgPuXA4Dd0iMx4jB7ijgH
-	 rZmDxIeP/NlyoIHSwXgO/J6oZl18W/GJkghtP49q/v2R2hSOEw90YPvj0Z+TYDs//OxIp
-	 3oCkGcxqIcbulj8MIwGQa0Gu/so7Ds72sIX+Ks/ECVgiWLx1TQV6k756TR1oxBlHxFA==
+	t=1796915336;
+	b=Jdx8lUpqLxkDSiGQgmLMGJu7IukEC2QcD9ZbeRkA8xetGgT+ejpPSiYaI/v+aleJVUCp
+	 IBumQuL6In/HPks2g+BtjBkYn8ryRkSlW8LQAb9k2Or061BJBI7835Yk+WAJgyP30A5ui
+	 0V5zLDX1bITUiktMWcHKJ0EvZVq44wH1jH/Ms5g2uDuDwfmVXxg19rjdYj9T5Dr9UMCw/
+	 rP01MA0zqPBSZeZDMp6likoaJaGg6JrJDv70VK+rLrGNIdkMSvTkZEiaexy9A54VqOi0w
+	 GHMAfNZhH4H3HPImkenqvnbQHpZNXFZRuuK+PKnpduYnRKGWKM6RNuUx3NcVIrYQi8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915333;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915336;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=WPfD0eZPUDZ3bFQrzppMMexRZIVhfZGMFoVw49R9ztM=;
-	b=O0QiLkhK7tZI+u4wrS1Z4yh0XSl4owhENv1t1rBlwzINlmbzH3Ed21IsdsUtmIR2h1Z3
-	 D3BqgVa+FZWjPlUW954fVzPQ8A5g7cCSzfOSxgtDa/uuVvifaUp8KOvDHgygxQ7d1Vl6i
-	 9MRAbddb1dBVX2IXT3mOlC4WATVuU61wD/Y4y2OCPzWzzMGXxttFGGVf+ssJn9LQB5YM+
-	 MKSH/WLdWzC1FseugZUMp0xJcFebJJ0T1dfgqTXHcXDCjC2W9d+cNnonyoXaFWDj2huCK
-	 WHzLy4FCfWejmN7A017HXtbkdHBxna5VMWYJ/c1l64t6Pa29xmoDSiAuhNqxpIGmq9A==
+	bh=/7ghtNYMIOjDND1eGNCVKGvdEZpIniHF6zzBquzbCP8=;
+	b=RFx9JjjQWOu/S4SAU/FT1b5OjjVIfTWjBihLxRgj4g2QME8h2JzvCTcTZUx42fs4XSjE
+	 ez2D+ObkL4aSM1FQujWQ45hbJXT4p9syREwk1ia8rQ/76OGBVYD5jy1Kk3Dpzyarwzc0m
+	 Zh/vFz4tL4z6ZSr/waY8UyClW0UNwYo6GhqA3Fn/A82UEl73+X1aj/EHoJ+tP82LgSxZT
+	 BGEyuDQrawEFQhRSvxZ4xHy+GrWwin9faNjLdZG3uWFnkzNymB8cZ0Z+3g5zCNTUakbns
+	 H9USNsNN0PlYicZGYZCucM3mVrAZ30tcMi668Xdm6dbQMSIWpUBF08x6Fq0TUVya5mQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PYr4Fw48;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ahunaQKi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A656B606A31A;
-	Thu, 10 Dec 2026 15:08:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9907F606A31A;
+	Thu, 10 Dec 2026 15:08:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PYr4Fw48
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1BD41F0092B;
-	Thu, 10 Dec 2026 15:08:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ahunaQKi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD0C41F0092B;
+	Thu, 10 Dec 2026 15:08:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915333;
-	bh=WPfD0eZPUDZ3bFQrzppMMexRZIVhfZGMFoVw49R9ztM=;
+	s=korg; t=1796915336;
+	bh=/7ghtNYMIOjDND1eGNCVKGvdEZpIniHF6zzBquzbCP8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PYr4Fw48JXpI6lwE0XaZuhpX++IhwAY5vdDmogZ4srtc02+CnpH/32HF5GZAI4iTH
-	 teN3EKUK3KS5H1iE+VIYdNd43HoU5tf3+CnQasGWXxDPGdLQK+ZqzV7aPtjtsUkGh3
-	 pLAdBSLFIfO3/PkkQ7ZFvVGyEkxKqkMrWa1PI7Wk=
+	b=ahunaQKi4JOvheu9G9DZtRd7MdgTlNQcI4oHyM6AluLc9n6pmT+nnyopbJO8irfWs
+	 1uDVlEe9kBMFr8BieVkdZZobX1zKOShOsjhcTZF3G8Iht5H+yfAMwZc5NGblH4qQPH
+	 onKjQSTX8+WdkuJ6cpx/PR2jxO7ZROh7xcGUpAoY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	stable <stable@kernel.org>,
-	Josef Bacik <josef@toxicpanda.com>
-Subject: [PATCH 6.12 585/592] usb: host: oxu210hp-hcd: fix oxu_qh_alloc() deadlock
-Date: Thu, 10 Dec 2026 14:40:56 +0100
-Message-ID: <20261210134046.968859925@linuxfoundation.org>
+	Josef Bacik <josef@toxicpanda.com>,
+	Rui Miguel Silva <rui.silva@linaro.org>
+Subject: [PATCH 6.12 586/592] usb: isp1760: wait for the TT clear in endpoint_disable
+Date: Thu, 10 Dec 2026 14:40:57 +0100
+Message-ID: <20261210134046.996104094@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -69,67 +70,64 @@ Content-Transfer-Encoding: 8bit
 
 From: Josef Bacik <josef@toxicpanda.com>
 
-commit 97002d33afe7c66aea1c76c783fbb2e8712a9564 upstream.
+commit 49d3668edddfb442836558963de2797ab5ee076e upstream.
 
-oxu_qh_alloc() calls ehci_qtd_alloc() with mem_lock held, and that
-function takes the same spinlock.
+The driver sets qh->tt_buffer_dirty and calls usb_hub_clear_tt_buffer()
+when a transfer to a full or low speed device fails or is unlinked while
+it is running. The hub driver stores urb->ep in its list and
+hub_tt_work() hands it back to isp1760_clear_tt_buffer_complete() after
+the CLEAR_TT_BUFFER request to the hub.
 
-Allocate the dummy qtd before taking the lock, and give it back, without
-the lock, if there is no free queue head.
+Nothing keeps the endpoint until then. isp1760_endpoint_disable() frees
+the QH at once. If the device is unplugged, the unlink of a running URB
+queues such a request, and usb_disconnect() goes on to free the
+usb_device and its configurations, which hold the struct
+usb_host_endpoint. The callback then reads ep->hcpriv from freed memory
+and, if it is not NULL, writes to whatever it points to. A change of the
+configuration or altsetting only frees the QH, under a callback which
+has loaded ep->hcpriv without the lock.
 
-Fixes: b92a78e582b1 ("usb host: Oxford OXU210HP HCD driver.")
+The HCD has to wait, like ehci_endpoint_disable(),
+xhci_endpoint_disable() and fotg210_endpoint_disable() do. hub_tt_work()
+calls the callback for every entry, also if the request failed, and
+hub_quiesce() flushes the work, so the wait ends.
+
+Fixes: 74ad60292bf0 ("usb/isp1760: Clear TT buffer on interrupted low & full speed transfers")
 Cc: stable <stable@kernel.org>
 Signed-off-by: Josef Bacik <josef@toxicpanda.com>
-Link: https://patch.msgid.link/20261027-llm-usb-v1-4-b9751ddb9c7c@linuxfoundation.org
+Acked-by: Rui Miguel Silva <rui.silva@linaro.org>
+Link: https://patch.msgid.link/20261027-llm-usb-v1-18-b9751ddb9c7c@linuxfoundation.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/host/oxu210hp-hcd.c |   23 +++++++++++++----------
- 1 file changed, 13 insertions(+), 10 deletions(-)
+ drivers/usb/isp1760/isp1760-hcd.c |   11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
---- a/drivers/usb/host/oxu210hp-hcd.c
-+++ b/drivers/usb/host/oxu210hp-hcd.c
-@@ -1033,6 +1033,14 @@ static struct ehci_qh *oxu_qh_alloc(stru
- {
+--- a/drivers/usb/isp1760/isp1760-hcd.c
++++ b/drivers/usb/isp1760/isp1760-hcd.c
+@@ -2071,12 +2071,23 @@ static void isp1760_endpoint_disable(str
+ 	struct isp1760_qh *qh, *qh_iter;
  	int i;
- 	struct ehci_qh *qh = NULL;
-+	struct ehci_qtd *dummy;
-+
-+	/* dummy td enables safe urb queuing; this takes mem_lock */
-+	dummy = ehci_qtd_alloc(oxu);
-+	if (!dummy) {
-+		oxu_dbg(oxu, "no dummy td\n");
-+		return NULL;
+ 
++rescan:
+ 	spin_lock_irqsave(&priv->lock, spinflags);
+ 
+ 	qh = ep->hcpriv;
+ 	if (!qh)
+ 		goto out;
+ 
++	/*
++	 * The hub driver still has a pointer to the endpoint. Wait until it
++	 * has called isp1760_clear_tt_buffer_complete().
++	 */
++	if (qh->tt_buffer_dirty) {
++		spin_unlock_irqrestore(&priv->lock, spinflags);
++		schedule_timeout_uninterruptible(1);
++		goto rescan;
 +	}
- 
- 	spin_lock(&oxu->mem_lock);
- 
-@@ -1048,21 +1056,16 @@ static struct ehci_qh *oxu_qh_alloc(stru
- 		qh->oxu = oxu;
- 		qh->qh_dma = virt_to_phys(qh);
- 		INIT_LIST_HEAD(&qh->qtd_list);
--
--		/* dummy td enables safe urb queuing */
--		qh->dummy = ehci_qtd_alloc(oxu);
--		if (qh->dummy == NULL) {
--			oxu_dbg(oxu, "no dummy td\n");
--			oxu->qh_used[i] = 0;
--			qh = NULL;
--			goto unlock;
--		}
-+		qh->dummy = dummy;
- 
- 		oxu->qh_used[i] = 1;
- 	}
--unlock:
 +
- 	spin_unlock(&oxu->mem_lock);
+ 	WARN_ON(!list_empty(&qh->qtd_list));
  
-+	if (!qh)
-+		oxu_qtd_free(oxu, dummy);
-+
- 	return qh;
- }
- 
+ 	for (i = 0; i < QH_END; i++)
 
 
