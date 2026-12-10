@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912203;
-	b=cFvoTjn1Hk1IrNIt+UPqEhxH4k9CWzd1HuKzblstk9Q/tqYIURXLxRz0p5NpYHzHuceF
-	 6K6BK5uJ7wbOOxt2cMX9xy05Mn3GJnl398Bdu4bnXxp3xNVOZpTlfsEffZ7VQ5CrjkTol
-	 9UqG8NXkO1QTCVmIEYdkz34VyQz/aOmOkywF088XtHIuSsCZ8qjOGEENMvJoHDznd6clp
-	 ExJdMrqatmY4ZzDYnAIxgEDUdDRa1ahq9ykHrMmF+m2ZCTIjK9zeXxID3o692Zn/c+O+9
-	 AdJxaP1zb79dii0k/x1GRqU2JZbu7+dup7X/cH1lYh3+FXJyAa58gSQBLKvBQWTJ3Vg==
+	t=1796912206;
+	b=j1F83VaKsy7c8mAqXQh3So2INEPLE+9mGRnlsU5e6Fv4g8glCYN0GNg05PYvAwe95rH3
+	 7W0m0rcpYJ1w+oFZ0lCApj5rTooDgNZjy2srA7QxWT5syVeXsWzfasM6oJFkqEKVslMgG
+	 B5QiacnCEyl1OmGAJTkmPrPO2gUoo9nFBn9fu/4kLzUNfUgykiSHEDRHD1Uhy3sBY2CTd
+	 Zh3I20BncKNMSeT7fti6JDO3uwEJXwDQMGOxeyNrcsLKYCBSu3zD7A0k9jrK1J9qvauws
+	 596MpbOuVvHfYWsUjXb9wu8o86ocjld/I/teAWeugdC9rpfrRs9YW5MQRcZiJKqjS1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912203;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912206;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=iY1laJkRvquHrFzm0+eToRqZ4+5fD2EC58ECvVumlwc=;
-	b=Yd09pjH7bq462jkt9d7P3r7Bd8IrQzg08JZG2OS2adUTkR+chCuDd9f85cxBpzc+u/1g
-	 LmF1R7AgA51/idLqlQCHnDeFDFvi4oFnoGw4lDkcyBtxPkroFLTTWzrM2xX2JPnmBt0za
-	 5iiyHi/cQoolwGQSJbsrtI86P2OTQQdaiDJltLfSbU0YiWV46MOMcfm/6PggKfKC33E+t
-	 PwyDtYFsLq4bO3qZPk/3s9wSAEpNoHEgxrjt/AC9SxnLGcPme8zxozhuY7uS8v23KvMaA
-	 VCEcJJ1iGqJqCAl+ZC4YI/e+fMW3YPtwWb9gxfkPntkJ0tpEEqg4AwOxa7bSSD6Z7KA==
+	bh=iMUddiu+uJRz9onzugHTFRbEbUoQITvRWhYi9EfCPnY=;
+	b=Q+5MMHpipp8+VIQHjfWVvgQN3ucog9JTxYf3DdKqstLqjlv+UxD86NHFAJ2j0sj92gLn
+	 cByu0dXOcl9XoCZcfAFMvguCi5MBsAthVxVZc0KVNU0w9HzqfjLsmL3HMQ5nk8KnCFTEH
+	 5b4/oj7RD9PAoU0Ybr0JHr0VPviNwzLdxLIeXxoPjtf3N+hn0mF1JOAT16CMaczTiCcwj
+	 MhddYSQjcJ8gA9i91XWX4aeQMKBaZsRJQ6TjD0/KsXBSBTQmEScXTtKJOC+Mroupr1hPC
+	 nOgRfOkSy6MKSsJbbGs6z2U94PGdlEaM4+gOHZeE0mW+83o5Hyeb5hxTJKR5805oefQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IAcNaknk;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DA3IVLRS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92AAD606A31A;
-	Thu, 10 Dec 2026 14:16:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC582606A31A;
+	Thu, 10 Dec 2026 14:16:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IAcNaknk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E36D91F0092B;
-	Thu, 10 Dec 2026 14:16:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DA3IVLRS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B52231F0092B;
+	Thu, 10 Dec 2026 14:16:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912203;
-	bh=iY1laJkRvquHrFzm0+eToRqZ4+5fD2EC58ECvVumlwc=;
+	s=korg; t=1796912206;
+	bh=iMUddiu+uJRz9onzugHTFRbEbUoQITvRWhYi9EfCPnY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IAcNaknk7fiSQokUzmgEGIfQ1TZpoqyoFepuPV+Wlvr8uXh3OnYP7zLLQKUOZ/Byi
-	 gExocd2N7VlNnnzN7y29T2gRhVqsA4oFxQ25v1LoqFaFFv9Kdlww3P5KD3AhU8eK9u
-	 ZB341wzAtVNvDX3r+zjdrIZoT70fhWyTR6VRqhwE=
+	b=DA3IVLRSXw6X0dQdvO5iQ6PGlPzBe5s+0T4RGbE/iWor/KDMDbNxPpOlZpsny9oTk
+	 BXq2cCoW2fZbZLlf4ZlyLy8It6cqTryaqSLKI+Cl+CSPLX6mdrRJ3JFHef7Uou9FQV
+	 xCSyzTzTDVbDnPimY1uiKDBG7Suuf+XKkFgfDG2Y=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Simon Mikuda <simon.mikuda@streamunlimited.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Ryan Prinz <rc4d5a@protonmail.com>,
+	Alexander Aring <aahringo@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 182/588] Bluetooth: hci_conn: Fix BIG cleanup while BISes are still bound
-Date: Thu, 10 Dec 2026 14:34:14 +0100
-Message-ID: <20261210134036.798669909@linuxfoundation.org>
+Subject: [PATCH 6.18 225/588] ieee802154: 6lowpan: validate fragment offset against datagram size
+Date: Thu, 10 Dec 2026 14:34:57 +0100
+Message-ID: <20261210134037.877721452@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -68,112 +69,52 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Simon Mikuda <simon.mikuda@streamunlimited.com>
+From: Ryan Prinz <rc4d5a@protonmail.com>
 
-[ Upstream commit a803233ce7a020f8156bf7ebf44ca3b7babf34ad ]
+[ Upstream commit 9e16b3557ceded4a21ceee30ab8d39cefed3ee6b ]
 
-When a broadcast source BIS is closed, bis_cleanup() calls
-hci_le_terminate_big() unless another BIS of that BIG is in
-BT_CONNECTED, BT_CONNECT or BT_OPEN. Until LE BIG Complete the BISes of
-a BIG are in BT_BOUND, so one that is closed in that time does not see
-the others, and the teardown is queued while they still wait to be
-connected. The BIG is not marked as created yet, so it is not
-terminated: terminate_big_sync() only disables the periodic advertising
-and removes the advertising set the BIG is being created on.
-hci_le_create_big_complete() then connects the BISes that are still
-bound, in a BIG that has lost its advertising.
+A 6LoWPAN fragment carries the datagram's total size (d_size) and its
+own offset within it. lowpan_frag_queue() never checks that the
+offset, or offset plus length, fits inside d_size, and never rejects
+an empty fragment.
 
-Steps to reproduce, with btmon running:
+A datagram is considered complete once enough bytes have been counted
+(fq->q.meat) toward d_size, regardless of whether those bytes actually
+form a contiguous range. So an out-of-range or empty fragment's length
+still counts toward completion, even though it doesn't belong anywhere
+in the datagram.
 
-1. Open two ISO sockets for one BIG as BlueZ does: BT_ISO_QOS and
-   BT_ISO_BASE on both, BT_DEFER_SETUP on the first, then connect()
-   both, the second one non-blocking. That connect() sends LE Create
-   BIG.
-2. close() the second socket right after its connect().
-3. Keep the first socket open for 12 s and scan for broadcast sources
-   with another device in that time.
+IPv6's ip6_frag_queue() already bounds each fragment's end against
+IPV6_MAXPLEN and rejects zero-length fragments; 6LoWPAN had no
+equivalent checks.
 
-With the Zephyr controller (on an nRF54L15) and a 7.3-rc2 based kernel:
+Fixed by rejecting any fragment that is empty, or whose offset (or
+offset + length) exceeds d_size.
 
-  < HCI Command: LE Create Broadcast Isochronous Group (0x08|0x0068)
-  > HCI Event: Command Status (0x0f) plen 4
-          Status: Success (0x00)
-  < HCI Command: LE Set Periodic Advertising Enable (0x08|0x0040)
-          Periodic advertising: Disabled (0x00)
-  > HCI Event: Command Complete (0x0e) plen 4
-          Status: Success (0x00)
-  < HCI Command: LE Set Extended Advertising Enable (0x08|0x0039)
-          Extended advertising: Disabled (0x00)
-  > HCI Event: Command Complete (0x0e) plen 4
-          Status: Success (0x00)
-  < HCI Command: LE Remove Advertising Set (0x08|0x003c)
-  > HCI Event: Command Complete (0x0e) plen 4
-          Status: Command Disallowed (0x0c)
-  > HCI Event: LE Meta Event (0x3e) plen 23
-        LE Broadcast Isochronous Group Complete (0x1b)
-          Status: Success (0x00)
-          Connection Handle #0: 16
-          Connection Handle #1: 17
-  < HCI Command: LE Setup Isochronous Data Path (0x08|0x006e)
-          Handle: 16
-  > HCI Event: Command Complete (0x0e) plen 6
-          Status: Success (0x00)
-
-  Bluetooth: hci1: Opcode 0x203c failed: -16
-
-The first socket becomes writable, and LE Terminate BIG is sent only
-when it is closed, 11.8 s later. The scanning device did not find the
-broadcast in 5 of 5 runs.
-
-A Synaptics SYN43756 controller, with a 6.18.2 based vendor kernel,
-answers LE Remove Advertising Set with Success. In 3 of 5 runs the BIS
-was connected as above, and when its socket was closed the controller
-answered LE Terminate BIG with a Command Status, then sent 2690 vendor
-events instead of LE Terminate BIG Complete and answered no command
-after that:
-
-  < HCI Command: LE Terminate Broadcast Isochronous Group (0x08|0x006a)
-          BIG Handle: 0x01
-  > HCI Event: Command Status (0x0f) plen 4
-          Status: Success (0x00)
-  > HCI Event: Vendor (0xff) plen 244
-
-In the other 2 runs the set was removed before LE BIG Complete, which
-then never came, and the first socket was neither connected nor given
-an error.
-
-hci_le_create_big_complete() connects every BIS in BT_BOUND, so count
-them as users of the BIG too. They were counted until the lookup of any
-BIS of the BIG was replaced with lookups by state. With that, neither
-controller gets an advertising command before the last BIS is closed,
-and the scanning device found the broadcast in 5 of 5 runs with each.
-
-Fixes: d36349ea73d8 ("Bluetooth: hci_conn: Fix running bis_cleanup for hci_conn->type PA_LINK")
-Signed-off-by: Simon Mikuda <simon.mikuda@streamunlimited.com>
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Fixes: 7240cdec60b1 ("6lowpan: handling 6lowpan fragmentation via inet_frag api")
+Signed-off-by: Ryan Prinz <rc4d5a@protonmail.com>
+Acked-by: Alexander Aring <aahringo@redhat.com>
+Link: https://patch.msgid.link/20261124074531.1701179-1-rc4d5a@protonmail.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/bluetooth/hci_conn.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ net/ieee802154/6lowpan/reassembly.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/net/bluetooth/hci_conn.c b/net/bluetooth/hci_conn.c
-index 706699071368a..692b4b58d4797 100644
---- a/net/bluetooth/hci_conn.c
-+++ b/net/bluetooth/hci_conn.c
-@@ -948,6 +948,13 @@ static void bis_cleanup(struct hci_conn *conn)
- 		if (bis)
- 			return;
+diff --git a/net/ieee802154/6lowpan/reassembly.c b/net/ieee802154/6lowpan/reassembly.c
+index ddb6a5817d098..4edd307000c88 100644
+--- a/net/ieee802154/6lowpan/reassembly.c
++++ b/net/ieee802154/6lowpan/reassembly.c
+@@ -103,6 +103,9 @@ static int lowpan_frag_queue(struct lowpan_frag_queue *fq,
+ 	offset = lowpan_802154_cb(skb)->d_offset << 3;
+ 	end = lowpan_802154_cb(skb)->d_size;
  
-+		bis = hci_conn_hash_lookup_big_state(hdev,
-+						     conn->iso_qos.bcast.big,
-+						     BT_BOUND,
-+						     HCI_ROLE_MASTER);
-+		if (bis)
-+			return;
++	if (!skb->len || offset > end || skb->len > end - offset)
++		goto err;
 +
- 		hci_le_terminate_big(hdev, conn);
- 	} else {
- 		hci_le_big_terminate(hdev, conn);
+ 	/* Is this the final fragment? */
+ 	if (offset + skb->len == end) {
+ 		/* If we already have some bits beyond end
 -- 
 2.53.0
 
