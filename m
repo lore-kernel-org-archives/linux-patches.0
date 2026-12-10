@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917119;
-	b=Wkpr07dOCQdh/Zz0CnGAI26Nee94ghaNJx2urJCNfdNta7Xv8sjqJ/ylPn4dxEvhaHkn
-	 szByN2FM/K3i24UZz4GuL9KMP3G4R3syyn3GpOZqlP5vulasmD83IYLgNeCIEoGmnWXgs
-	 uxli2WiHX9nsOpFpKv0cKJKF45rcJsseNhMItTvMaJH7JALfJYmB2JueyAIkG2m32AqIz
-	 upjB0X+sO/wX+9loAIb2TFH7UAMPs/JLltFwYDC/G/8YEklgRruD4AjIsQOVHW3H4aWO2
-	 Noj9nKghriBLxw2qLjmb43zutPWeiggR+/Xz41rRSFrAkOlDbP3fxWg3EAU8Bu9jy8A==
+	t=1796917122;
+	b=VxfV/BMSHCmylnDvTAA4yY4ENCkt8LnFo5zXlRonKoienZc2AeTwAYpjrPHH6LqKE9MT
+	 hH1hP7AlCuRC1P9Yf2SRB8T/2ZO3BchTinVhzeSfCTn9gtD2fyVm/JHkzqFQBdnOKfMFL
+	 7yobmrXhxI3G5qMGBboTGQc7ewvpqEad1kNB6tDztd4KwW7S6UWp8dV9GmyOICFLleN+R
+	 1M1PztC4vA6UYJtlkH2LT/rU33SnfiEgPiG8YyvF5FFsmRmkiSbTgAkVgKaIj12zk+3+o
+	 tKx3FVvvnqFFT1mA6xLJDQwj+jrm6QO7+aQCCG+8v052Gcu8xSap++kaSfjnlMvaP8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917119;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917122;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=1ULSlZlepNV13O5M7h1Y9kJWLX7tDdY8yCWazV7oHzo=;
-	b=2SFxhT9nr0bF1lTa1ofbvIMDGnzaeu5uK/li+ePJSNHOfErKow15PUdkr/JDLZXM2O/M
-	 syouJp4lHFc2pSb9GqQM6E8nY9OV/38hH9YhQrC0XBU4CNWUP7wKZ1z+mWmLTjX9wjczD
-	 92gBqfACQ5Yj4GphPk+XiJbm+cO3Zq8Z4b1U2+wo9FmbGAWXL+V2yYPWe5ccnlmOf1YTo
-	 EJgs6jCwhhDG84KHL5XU8XrKT2HHsJZXpiOu0pYpKLIhv6qUKjYvOj1WjQehq/JHLqA14
-	 WCZs36SuQMLs3S5PpU0cnXr341Lk+Sa/MYobB/0uB7kWv0MB9dEG+7z2X5tNFkIUkiA==
+	bh=SqGLYSLCHqPSxYZY8wcCBJ4tAmImo4E18zHrTo7ATWk=;
+	b=HhQdrFrsZQnqqUqD3Ja/hD0vF1UJJ4C4y2vjY7QKaGrcpkpncqHr/fMl0gdegcpy9ijP
+	 tRuqnxu02Dp/l8S4S5q3uY8Jd2ZVRdBPwd6um95zuRvNVAFLWpYnGbjkSskBYwJlJY2mQ
+	 BnBOPFy9FeFhOEICoS/QW3mOxyJ+Gw1cedN/1CWSOpLA2r/rwmre5fiYdA6tnF1+Zg1oN
+	 cFbghZmakYsFoDsj7Z+XBmxXsCie/O4z3X+oJ5dnAsxlYq26Zj2Y93OXavYrzDkVyZCyN
+	 ezKmwZM7HKYgui+0XOkUPiuG/mF8L9u23TkYeqrxKD5KK0ASLbg86uKXavmnd+tZPzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BkkwObdB;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D8yfSSQH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C44C6606A339;
-	Thu, 10 Dec 2026 15:38:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D872606A31D;
+	Thu, 10 Dec 2026 15:38:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BkkwObdB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A4531F00936;
-	Thu, 10 Dec 2026 15:38:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D8yfSSQH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E0DC21F00A07;
+	Thu, 10 Dec 2026 15:38:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917119;
-	bh=1ULSlZlepNV13O5M7h1Y9kJWLX7tDdY8yCWazV7oHzo=;
+	s=korg; t=1796917122;
+	bh=SqGLYSLCHqPSxYZY8wcCBJ4tAmImo4E18zHrTo7ATWk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BkkwObdBBdSUJzHzlL6MdluqTmRHEIyjH4lc3tKvSaw+oH+nf1vklxEvKDrMgKuEW
-	 3RSLS0C+few0kJwfljADwJgJ9SFq7+ah1XysH+lXqVe3566ndtIQFjg+LybpmQioIH
-	 sqSbVJLNczaHVekBdsCZXQj3McP8hcD7L4I+rhro=
+	b=D8yfSSQHtGnkyrkkJv6wL0fcTP1Im8h3KcUZBF7bBVIzHSlY10BBxAGm03Bep39fz
+	 AXysFWQa73yTzmkWoWCEUZP07uvviYqAT+KC/N1P8Kwqtc/63tQ+nXqYtdw588tVjf
+	 OUlYl1GpMoTGZ7IYVl1Fz41m01N+Aclv3vfGgGEU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jiwoo Kim <arpe1618@gmail.com>,
-	Thomas Gleixner <tglx@kernel.org>
-Subject: [PATCH 6.1 118/443] futex: Dont check lock_ptr of an unqueued requeue-PI waiter
-Date: Thu, 10 Dec 2026 14:35:21 +0100
-Message-ID: <20261210134023.163539485@linuxfoundation.org>
+	Kyle Zeng <kylebot@openai.com>,
+	Steffen Klassert <steffen.klassert@secunet.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1 119/443] xfrm: serialize SA activation with state deletion
+Date: Thu, 10 Dec 2026 14:35:22 +0100
+Message-ID: <20261210134023.189301067@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -67,87 +68,50 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jiwoo Kim <arpe1618@gmail.com>
+From: Kyle Zeng <kylebot@openai.com>
 
-commit 8c85b034ff02a8fa6ec0111c68a049e992ca29ef upstream.
+[ Upstream commit d393ddcdd7e9ee247718bce0e8530759a3b89c54 ]
 
-Since commit bc7304f3ae20 ("futex: Prevent lockup in requeue-PI during
-signal/ timeout wakeup"), futex_proxy_trylock_atomic() unqueues a top
-waiter in Q_REQUEUE_PI_IGNORE state from hb1 itself, and
-handle_early_requeue_pi_wakeup() only unqueues the futex_q when it is still
-queued.
+xfrm_add_sa() publishes a newly constructed state and arms its lifetime
+timer before marking it VALID. The final VOID-to-VALID test and store
+are not serialized with state deletion. If hard expiry deletes the state
+between the test and the store, the store resurrects the unlinked state.
 
-A futex_q unqueued this way keeps q->lock_ptr pointing to the lock of
-its hash bucket. futex_rehash_private() only moves futex_qs which are
-on a hash bucket chain, so a resize of the private hash before the
-waiter gets to handle_early_requeue_pi_wakeup() leaves q->lock_ptr
-pointing into the old hash:
+An input lookup which found the state before it was removed can then add
+it to the per-CPU cache after deletion has removed the cache entries.
+Once the remaining references are dropped, the cache points to freed
+memory.
 
-  Task A (waiter)                 Task B (requeue), Task C (resize)
-  futex_wait_requeue_pi()
-    times out, requeue_state
-    = Q_REQUEUE_PI_IGNORE
-                                  B: futex_proxy_trylock_atomic()
-                                       unqueues A from hb1
-                                  C: futex_rehash_private()
-                                       does not move A
-    locks its hash bucket in
-    the new hash
-    handle_early_requeue_pi_wakeup()
-      WARN_ON_ONCE(&hb->lock != q->lock_ptr)
+Take x->lock around the conditional transition, with bottom halves
+disabled as in xfrm_state_delete(). This preserves DEAD if expiry won
+the race. The same protection covers UPDSA when it installs a replacement
+for an ACQ state.
 
-The warning triggers, although the futex_q is not queued anymore and
-q->lock_ptr is not used. Besides PR_FUTEX_HASH_SET_SLOTS, the private
-hash is also resized when threads are created, see
-futex_hash_allocate_default().
-
-This was observed as an unprivileged user in a QEMU guest, with threads
-of one process doing FUTEX_WAIT_REQUEUE_PI with short timeouts,
-FUTEX_CMP_REQUEUE_PI and PR_FUTEX_HASH_SET_SLOTS at the same time:
-
-  WARNING: kernel/futex/requeue.c:734 at futex_wait_requeue_pi+0x67a/0x6f0
-
-It did not trigger with the requeue or the resize left out.
-
-Only check q->lock_ptr while the futex_q is queued.
-
-This was found with an AI coding assistant, which also drafted this
-patch and its changelog. The problem was reproduced in a QEMU guest,
-and the fix was tested there.
-
-Fixes: bc7304f3ae20 ("futex: Prevent lockup in requeue-PI during signal/ timeout wakeup")
-Signed-off-by: Jiwoo Kim <arpe1618@gmail.com>
-Signed-off-by: Thomas Gleixner <tglx@kernel.org>
-Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/20261117152428.1477-1-arpe1618@gmail.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Fixes: cc01572e2fb0 ("xfrm: Add SA to hardware at the end of xfrm_state_construct()")
+Signed-off-by: Kyle Zeng <kylebot@openai.com>
+Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/futex/requeue.c |   11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ net/xfrm/xfrm_user.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
---- a/kernel/futex/requeue.c
-+++ b/kernel/futex/requeue.c
-@@ -713,14 +713,17 @@ int handle_early_requeue_pi_wakeup(struc
- 	 * wakeup code can't change q.key from uaddr to uaddr2 if we hold hb.
- 	 * It can't be requeued from uaddr2 to something else since we don't
- 	 * support a PI aware source futex for requeue.
--	 */
--	WARN_ON_ONCE(&hb->lock != q->lock_ptr);
--
--	/*
-+	 *
- 	 * We were woken prior to requeue by a timeout or a signal.
- 	 * Conditionally unqueue the futex_q and determine which it was.
-+	 *
-+	 * If futex_proxy_trylock_atomic() unqueued the futex_q already, a
-+	 * resize of the private hash since then did not move it, so
-+	 * q->lock_ptr can still point into the old hash, which may have
-+	 * been freed.
- 	 */
- 	if (!plist_node_empty(&q->list)) {
-+		WARN_ON_ONCE(&hb->lock != q->lock_ptr);
- 		plist_del(&q->list, &hb->chain);
- 		futex_hb_waiters_dec(hb);
+diff --git a/net/xfrm/xfrm_user.c b/net/xfrm/xfrm_user.c
+index 9041a9885854f..a5623ec400a43 100644
+--- a/net/xfrm/xfrm_user.c
++++ b/net/xfrm/xfrm_user.c
+@@ -811,8 +811,10 @@ static int xfrm_add_sa(struct sk_buff *skb, struct nlmsghdr *nlh,
+ 		goto out;
  	}
+ 
++	spin_lock_bh(&x->lock);
+ 	if (x->km.state == XFRM_STATE_VOID)
+ 		x->km.state = XFRM_STATE_VALID;
++	spin_unlock_bh(&x->lock);
+ 
+ 	c.seq = nlh->nlmsg_seq;
+ 	c.portid = nlh->nlmsg_pid;
+-- 
+2.53.0
+
 
 
