@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913152;
-	b=tzyO5BZIMjtJo+nybxCj0CgGw05IoI/GsrM95+Mh4rrCDqFNlR8bXy1vJJCIErJGz6LE
-	 tHzrVE7/Eco0xnNu6vx0j/VEU8nPefMvhmqbgsSisZ8lCWuOHAmcXt5XY5LLLGMPSaGE5
-	 7QCO0oBdD4S5nADJbOhorNXGMmotKAlIsXDSLJciITHvRd9I8qr5eqmqU5snHy+rsjihr
-	 slbft5IDFQnB2VG7IPhkC6txNaCwE3VltL7bUEPouyrx3FqGcUMhyRFepKVe2DJcSGmGS
-	 +U9+dNNHn7BhNxW9q8SNHsCzmiCIbFPJqUQC0Sya6cD1ZCG5g+CwegTnSoWoTppt3rA==
+	t=1796913155;
+	b=1Grkjo1tnF8GAenfxfeG+CaSWtgmTjkyAuHWzornmhHhyXP3f+sMosEdu00cSoDsdioY
+	 4Czw7ezvY/IHfZIShfGD8nkjqZKKczLDbRQK1UIj3TYwK2N7B5BOAnq4jCtQhF9ngPoGi
+	 66JcNFLh59KPqqqTheIhb4c6JbX77PXGBykRMRSdeGdSfIARCVpVqz82q9qnHsredjlnz
+	 cPZTo9TDO9/sJQHrvtPHb1y67ckFAceDEgqKQ/F9q15MBCi30KYyIrDTLIdP7xUBhg2FF
+	 ThjN25Nh05zhZudMd8thvjD5xGsfEZOQd4ezDa9ecXNVL72vUXJi8YPzaqpursEzVkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913152;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913155;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Xg+ZtSkPWgK4Br/kKz9NYSUihmF2VQBskgmMnNKkrpg=;
-	b=1T64Y84PD9Rf1t8A9BnmXUDkYXUSvSbQtZ19I7SpXeEPzWWxpkp4YDKAkpvI9lvVA7w3
-	 Zhf/9Ciq06enCDIP11kDv86nKMEeCOnSca4l4iZBUTssdIjnZVoL3RY1PVwKsZDe0G4KK
-	 +7vVrPQoenS39qYZOhvwWbhvIxJ97ey1XpX1Jx1j6rmzzTvQ9bZlgujIkASMZxpjS9DAK
-	 Sswe6DU2BaYD0H7BI7EgkWQOmnEyZarW/A3Bu8K8z3um5QH0UTTQ0EFh9OjOCz1sa7Xn+
-	 AXM6VzMxzIfEqAWvpWfnE2A009iC1CtCI3Ogu6HW+usWfPFcwt4kjRb1obyIMrif3Gg==
+	bh=ctxVPAWbvSGQAEhOdXeXJhUUHabjWAFibx4NWp2lSHA=;
+	b=uAdOd6ZcYr6Ky1C6PWvEF5KH4iI9H3rrkKA0fC9rpQtzcgIefRpd45Ou461GRkkVcrOx
+	 VBr1Dx8K1xQSN7GVIUlvEGJDyG6SOrcHKWZ8pSq5J4reKIqu6rI9XkdC339qVok9K+AuE
+	 CSxw4UzzEJ7b8eXIczErUjy4nZxuyIN240mG9xl5+hY5bWHjD0QuutZgSyEBC/WnvIyBS
+	 TOoc+UhVQsxAUIrKn5qbXs8cRJ+rY9iLlVnNTDkX542vwoTgHOMwPoF1esRm15w386+6e
+	 UZkeUkcGL3u/kuKuHyHZOC8rl6VdZuYGAzi+G6hehBK6/p7ko0WSmLZGSBo72DAAMiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0lFi36BZ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hjyRToPp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF5A5606A31D;
-	Thu, 10 Dec 2026 14:32:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99388606A331;
+	Thu, 10 Dec 2026 14:32:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0lFi36BZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C9681F0092B;
-	Thu, 10 Dec 2026 14:32:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hjyRToPp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBDDF1F00A04;
+	Thu, 10 Dec 2026 14:32:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913152;
-	bh=Xg+ZtSkPWgK4Br/kKz9NYSUihmF2VQBskgmMnNKkrpg=;
+	s=korg; t=1796913155;
+	bh=ctxVPAWbvSGQAEhOdXeXJhUUHabjWAFibx4NWp2lSHA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=0lFi36BZ/it7kOJwT2yRsgVFWPB6MVMBosrjpb+1YO/PbieEOL3ZrVudHPjsV/7aS
-	 Jwacpg7B7WfsMkMIfCWKLU+UT1LnWlcuohlLbfiGl5NfannTrGimW0GX8Lyh7bWRJ3
-	 prCYgRsPjwkkjKkQdisMMihbpP7LZ8ONa1uA5S4U=
+	b=hjyRToPpIn4IFmPpPtOtPnGyBcJ7a8Q8amg05qY38WKWFkBbGK77OGOLDGBp5RtYl
+	 z53jo28JmyP0rHSXfq/pV8eOAJLiqK2D6LeFmMntQ9WTi7hc8IM+fhZ4lyHEvCyrgq
+	 3eEgbRzg3y8awslWN3Sam6nplrF5SpV44+Dvfm4A=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 412/588] bpf, arm64: Restore the shadow call stack pointer after an exception
-Date: Thu, 10 Dec 2026 14:38:04 +0100
-Message-ID: <20261210134042.446847150@linuxfoundation.org>
+Subject: [PATCH 6.18 413/588] bpf: Fix slices behind the end of an XDP packet
+Date: Thu, 10 Dec 2026 14:38:05 +0100
+Message-ID: <20261210134042.469125274@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -69,67 +69,61 @@ Content-Transfer-Encoding: 8bit
 
 From: Alexei Starovoitov <ast@kernel.org>
 
-[ Upstream commit 918bea2c6b682405b20cde0f44e76b0161dde912 ]
+[ Upstream commit 2fc7a1733992e28d4c89f57e2c237b85b236d83c ]
 
-bpf_throw() does not return, its return address stays on the shadow
-call stack. The caller of the program takes it for its own.
-test_progs -t exceptions crashes the kernel with
-CONFIG_SHADOW_CALL_STACK:
+A dynptr keeps the size that the packet had at bpf_dynptr_from_xdp().
+When the packet has shrunk since, bpf_dynptr_slice() takes the error of
+bpf_xdp_pointer() for "not linear" and copies from the frags. A linear
+packet has none, its skb_shared_info is what the buffer held before.
 
-  Internal error: Oops - FPAC: 0000000072000000 [#1]  SMP
-  pc : bpf_test_run+0x410/0x968
+Return NULL. Don't look at the frags of a linear packet for a length of
+0 at its end either.
 
-JITed code puts nothing on the shadow call stack, and bpf_throw() skips
-only frames of JITed code. So that address is the only entry that is
-left behind. Pop it in the prologue of the exception callback.
-
-Fixes: 22fc0e80aeb5 ("bpf, arm64: support exceptions")
+Fixes: 66e3a13e7c2c ("bpf: Add bpf_dynptr_slice and bpf_dynptr_slice_rdwr")
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261125032938.670542-38-alexei.starovoitov@gmail.com
-[ sashal: Adapted the bpf_exception_cb() call context in bpf_throw() to this tree's call without stack_arg_sp_adjust, then added the upstream comment above it. ]
+Link: https://patch.msgid.link/20261125032938.670542-41-alexei.starovoitov@gmail.com
+[ sashal: Replaced buffer__nullable with buffer__opt in the bpf_dynptr_slice() hunk, since this tree already renamed that parameter; offset stays u32 where upstream uses u64. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/arm64/net/bpf_jit_comp.c | 7 +++++++
- kernel/bpf/helpers.c          | 1 +
- 2 files changed, 8 insertions(+)
+ kernel/bpf/helpers.c | 4 +++-
+ net/core/filter.c    | 2 +-
+ 2 files changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/arch/arm64/net/bpf_jit_comp.c b/arch/arm64/net/bpf_jit_comp.c
-index f2ed5e511acb9..f16b623144069 100644
---- a/arch/arm64/net/bpf_jit_comp.c
-+++ b/arch/arm64/net/bpf_jit_comp.c
-@@ -14,6 +14,7 @@
- #include <linux/filter.h>
- #include <linux/memory.h>
- #include <linux/printk.h>
-+#include <linux/scs.h>
- #include <linux/slab.h>
- 
- #include <asm/asm-extable.h>
-@@ -591,6 +592,12 @@ static int build_prologue(struct jit_ctx *ctx, bool ebpf_from_cbpf)
- 		 * 12 registers are on the stack
- 		 */
- 		emit(A64_SUB_I(1, A64_SP, A64_FP, 96), ctx);
-+		/*
-+		 * Pop the return address of bpf_throw() from the shadow call
-+		 * stack. The frames of the JIT put nothing there.
-+		 */
-+		if (scs_is_enabled())
-+			emit(A64_SUB_I(1, A64_R(18), A64_R(18), 8), ctx);
- 		/* The callback may use its own BPF stack, set up fp for it. */
- 		ctx->fp_used = true;
- 	}
 diff --git a/kernel/bpf/helpers.c b/kernel/bpf/helpers.c
-index 67139aa831723..1fc94928ca2a6 100644
+index 1fc94928ca2a6..3af043f2d8d9b 100644
 --- a/kernel/bpf/helpers.c
 +++ b/kernel/bpf/helpers.c
-@@ -3081,6 +3081,7 @@ __bpf_kfunc notrace __no_sanitize_address void bpf_throw(u64 cookie)
- 		WARN_ON_ONCE(!ctx.aux->exception_boundary);
- 	WARN_ON_ONCE(!ctx.bp);
- 	WARN_ON_ONCE(!ctx.cnt);
-+	/* arm64 drops one entry of the shadow call stack, don't move the call to a callee */
- 	ctx.aux->bpf_exception_cb(cookie, ctx.sp, ctx.bp, 0, 0);
- 	WARN(1, "A call to BPF exception callback should never return\n");
- }
+@@ -13,6 +13,7 @@
+ #include <linux/sched.h>
+ #include <linux/uidgid.h>
+ #include <linux/filter.h>
++#include <net/xdp.h>
+ #include <linux/ctype.h>
+ #include <linux/jiffies.h>
+ #include <linux/pid_namespace.h>
+@@ -2760,7 +2761,8 @@ __bpf_kfunc void *bpf_dynptr_slice(const struct bpf_dynptr *p, u32 offset,
+ 		if (!IS_ERR_OR_NULL(xdp_ptr))
+ 			return xdp_ptr;
+ 
+-		if (!buffer__opt)
++		/* the packet may be shorter than it was for bpf_dynptr_from_xdp() */
++		if (!buffer__opt || ptr->offset + offset + len > xdp_get_buff_len(ptr->data))
+ 			return NULL;
+ 		bpf_xdp_copy_buf(ptr->data, ptr->offset + offset, buffer__opt, len, false);
+ 		return buffer__opt;
+diff --git a/net/core/filter.c b/net/core/filter.c
+index 5e535bfb8dc07..97c190ee0f83c 100644
+--- a/net/core/filter.c
++++ b/net/core/filter.c
+@@ -4182,7 +4182,7 @@ void *bpf_xdp_pointer(struct xdp_buff *xdp, u32 offset, u32 len)
+ 	if (unlikely(offset + len > xdp_get_buff_len(xdp)))
+ 		return ERR_PTR(-EINVAL);
+ 
+-	if (likely(offset < size)) /* linear area */
++	if (likely(offset < size || !xdp_buff_has_frags(xdp))) /* linear area */
+ 		goto out;
+ 
+ 	sinfo = xdp_get_shared_info_from_buff(xdp);
 -- 
 2.53.0
 
