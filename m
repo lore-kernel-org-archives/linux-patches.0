@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917760;
-	b=CAUD86lxNqpm4Rtq9t1xCcENo5u6mTYG5ofMtPREieS0JgzOrYO84nakTzZYgqGkt/KG
-	 Uo48HG4Art7kdP7Mf7BUtRkGe6L5Ta4SP0X6SINRsdtfEJ1cVHzTfJhogtPVGfbz45hFA
-	 U6P09HP01Vdn6rjsgIz0AwREYrAO2jH+aCrVnUxJwF5MVq7HTwiU44xbgTcZHUT6H24HY
-	 fbjr6Tbt3O8Dv6hr3aF6DysxkDeidutSRDVwj1nWIlmdQfUNbB7ak+LNCoROQf2YuSSmZ
-	 2qF+BXbemY0JK+SRt2/F1mNjPvW8kenR7excuC7gBJPTA7WJGjAX7I3clZjxzogPlHw==
+	t=1796917763;
+	b=ldR2/xv40Rd76lJC/dC9DxDqRaK+oAwQUtSeogtUQUCXw3dkVhlUAJdiVLtrahcEkm38
+	 acPBm7vksBds1eXep5g00sLo/3/raRoYCP9oWZbUKjULuWDAPpssG5RYCrZIVny/vqGSl
+	 Nkc5/1lCIrnbJ9AYiknUgmjQfixFgNognS3odscEB3bZmweiswpaCBv8mhI59rnE4e6r0
+	 +mcKF+hvhCOC/27k4YzHDRBUGTLjygj17nvY+MjKWf9ow0XJnjkfczN/+Hwp4grqnUp8Y
+	 QbM/VviWCWMbKIo7sqtwJwbnUbDZRX51IbyaDrHm5gKc4crcZ3qBtliO5FjFxRWWd0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917760;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917763;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=+we/iwSJ7lOMDdBz1oiARMaBzb1jp143VDr4+UCFUqU=;
-	b=Y9n9C4vmQ8LEVmjOYLVqGfImTJXhzwWzkBBE3vsR4u2mUJ69e/8vnfhla6/Kfsup2NiW
-	 Qf875tnJcfDuCS7HfwuOqPLdTtmysRHZegYT7SroFfvDK/5JbF9JeRAJ1eb9caCRQ+zuF
-	 D9eoRFRxyjws/ZvJh1kWqKWNwdUz/PH3k/g3+EtB20F8moDKGmRtvcmHqxsa1vY6U9r3X
-	 mEQ97XJx2cbuN/bNU9/EiZgCcGTe/8sPk2Kt8h83SI53AdKHNRadcXj2bDI2LIk3bykDC
-	 LUgDgNVd1tFkZskgNBbblDX8ZZKwZrv1udalPcBhR+raOQU8eywDulSe7WuJEcw4R+A==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=8Rypdh826Rj/enArWtTdjrKEMAmztgdPj1qZJ5ToVdU=;
+	b=OLx7Q9qHLYg8qRxVKk/vDyE5EgdGpDbEMEt/Imxs7s2DPippDlIxkL7YlTNkiaePq68e
+	 62e9/efRgulAYG1sFrC7toOP/d3pFyP4Gjb/wujIWxcM7+1K7gMkiebdlXMw/+GiN9wEF
+	 Bxq8UMl20x1dVOwKXjgalDDVOqullwoUF88WNUKfRJAPQwd+BIfUP0MoETlep1H4MZ4s5
+	 Nh+D9IlnwxJGV0elNcvAeQ55qYjiCahW1GtGyI2+Tj9QAraqYMcrC/DZsoGXrKKcaxH11
+	 5U2UvN55kbLOcasV0CJkmgEvivyUUEe/FB4NAodhT6UQSLlGGP0sORhAGCR8LzjrDow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=donz4jN3;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Qpecr59P;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D69FA606A31A;
-	Thu, 10 Dec 2026 15:49:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0677606A31A;
+	Thu, 10 Dec 2026 15:49:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=donz4jN3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32E841F00936;
-	Thu, 10 Dec 2026 15:49:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Qpecr59P
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 184DB1F0092B;
+	Thu, 10 Dec 2026 15:49:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917760;
-	bh=+we/iwSJ7lOMDdBz1oiARMaBzb1jp143VDr4+UCFUqU=;
+	s=korg; t=1796917763;
+	bh=8Rypdh826Rj/enArWtTdjrKEMAmztgdPj1qZJ5ToVdU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=donz4jN3BfIs9uKmZgp59GJG3mOQc1CdKQKPFMptuidSJ25Z9oLIlhhzygcaZzP/F
-	 zJf5PdH2cJuoJ95FEXc9DP/LDDtUfJe8/jEvoVk8oru+H6z5xoPQLSyDwSLlLPuh+a
-	 YuK3QYy6jDXX+vhejLMGXcv1f+FRV25Cep/GcDxY=
+	b=Qpecr59PdrZ5mRP7sg7jfhZGh7IeESyDh9txBtj6OHf3le6j4+kHBublpf6EGmTwX
+	 CX5dG4L8jm+iNvLUtM5Ajf6LxVYh68bTKZ2erhXvJU0otwQI6raVA5SuA8OpbAeMy2
+	 GtfiqXX8NsoN9Ka5baI0SVTNkv7pWBvORihzLGtM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 343/443] bpf: Require CAP_PERFMON to read pinned maps with special fields
-Date: Thu, 10 Dec 2026 14:39:06 +0100
-Message-ID: <20261210134029.218791508@linuxfoundation.org>
+Subject: [PATCH 6.1 344/443] bpf: Require CAP_PERFMON for the dump of all storages of sockets
+Date: Thu, 10 Dec 2026 14:39:07 +0100
+Message-ID: <20261210134029.244215045@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -61,6 +61,7 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.1-stable review patch.  If anyone has any objections, please let me know.
@@ -69,37 +70,39 @@ Content-Transfer-Encoding: 8bit
 
 From: Alexei Starovoitov <ast@kernel.org>
 
-[ Upstream commit 398557b30b9cd673a762d284c714b5c6b2769fbe ]
+[ Upstream commit f9e4fda5eb350f4a310eb266cad83d55c14b3e1c ]
 
-A read of a pinned map prints values as they are in memory. bpf_timer,
-bpf_wq, bpf_list_head and bpf_rb_root are arrays of u64 for BTF and have
-addresses. Refuse open() of the file. BPF_OBJ_GET works as before.
+inet_diag dumps values of all sk_storage maps when the request names no
+map. It takes CAP_BPF and no fd. These are data of other programs, and
+tracing programs keep addresses and memory of the kernel there.
 
-Fixes: b00628b1c7d5 ("bpf: Introduce bpf timers.")
+Ask for CAP_PERFMON. "ss --bpf-maps" needs it then. A request with fds of
+maps works as before.
+
+Fixes: 2c78ee898d8f ("bpf: Implement CAP_BPF")
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261125032938.670542-32-alexei.starovoitov@gmail.com
-[ sashal: Replaced the btf_record_has_field() check with map_value_has_timer(map) || map_value_has_kptrs(map). ]
+Link: https://patch.msgid.link/20261125032938.670542-34-alexei.starovoitov@gmail.com
+[ sashal: Adjusted the patch context to preserve the existing kzalloc(struct_size(...), GFP_KERNEL) call in place of upstream’s kzalloc_flex(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/bpf/inode.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ net/core/bpf_sk_storage.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/kernel/bpf/inode.c b/kernel/bpf/inode.c
-index 924d858b7224b..07680f0c2b10d 100644
---- a/kernel/bpf/inode.c
-+++ b/kernel/bpf/inode.c
-@@ -278,6 +278,11 @@ static int bpffs_map_open(struct inode *inode, struct file *file)
- 	struct seq_file *m;
- 	int err;
+diff --git a/net/core/bpf_sk_storage.c b/net/core/bpf_sk_storage.c
+index a1215f5cc2798..0858069a3f3aa 100644
+--- a/net/core/bpf_sk_storage.c
++++ b/net/core/bpf_sk_storage.c
+@@ -514,6 +514,10 @@ bpf_sk_storage_diag_alloc(const struct nlattr *nla_stgs)
+ 		}
+ 	}
  
-+	/* Special fields are printed as they are. Most have addresses. */
-+	if ((map_value_has_timer(map) || map_value_has_kptrs(map)) &&
-+	    !perfmon_capable())
-+		return -EPERM;
++	/* It's a dump of all maps, see bpf_sk_storage_diag_put() */
++	if (!nr_maps && !perfmon_capable())
++		return ERR_PTR(-EPERM);
 +
- 	iter = map_iter_alloc(map);
- 	if (!iter)
- 		return -ENOMEM;
+ 	diag = kzalloc(struct_size(diag, maps, nr_maps), GFP_KERNEL);
+ 	if (!diag)
+ 		return ERR_PTR(-ENOMEM);
 -- 
 2.53.0
 
