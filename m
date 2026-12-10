@@ -1,55 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913788;
-	b=LAbQuYLOL80BN4a4v51SCmWTfV0S2+ruWcfVAYTX8A4hr81s5Q/whLcSILtaRyKVsDl0
-	 Agh4YQf5nrgwpg4VdWmFT/tSxqM1V6bsJ5VGdeEBJvIDMC5uiwmiM3sf7Xzfx+1jwXwgE
-	 6OIIDvfizcIyGv4sHPiheMQbkm1Y+/TIjXZwla0jSIJxkaYpGHSJr9u6q60/ewB6Y3DJd
-	 xSUTTJb1dk7Vrynq8bDkj9AxQYLcK5ZjJVJKqlNhDQk/WiXmNUbEUEOye5ap/fB095sZK
-	 GgAgqsRdpqhGkL71Bkf5qWJzR7JXOXbeNueOR052HbVTBg8q/XrCrznqL7Fi7Xp0Gbg==
+	t=1796913791;
+	b=U3ziJhFtaj5KOmMjpyIEXZVjc2x1SXkZWCZGV+N2lr/lW0kBK4+oQAvyVcVt8OmefKIH
+	 3cowFBZftHe8xoN3AesgFFzLNUbRjIIrNjpYNxmDJ0vPFiAb0OOSCFksAjo9SpuxPD8kG
+	 YDhv/PdoCv4ExLIExzn4UxU6dK+65n3xfaP+69ggbmwhhKrtfBBHHtxof7OxQgzsWzhN8
+	 kgcv12xupI4GYTKvy44dfep9vpHwd1DLfYA4CQVFoW4eXGA1VuiKhHB6MivT7TyLO2QKQ
+	 ryj/fWsF34PJBcsEO1G9zFddko8+0+/Xxa1Mpp0Z+tVVXQ2Bf8HU1xAKrHiiZgTCb5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913788;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913791;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=rF+WD4h6HvDId5NSbDbqmXVz1PLpZEoUHZzYyf0MfPI=;
-	b=AR8qJ8SZzAuCHLDJA3idsJuxnbAO2TXwMIRixWhZ9h7T1vMAHm5RDWMKF+ZcI5sdsU+z
-	 yW5TAJhKDswr4a0+POhqlpCMGCnWNSYd6HFRoThQjxSVDgvshhtt82XkADPYbwgRfnWCD
-	 LdX3GMPre3u4eMueTJt0eWnDsY38rOIW3hFVYacFyZmYxlAVF6KY2+cGQUyMazxLnQd3A
-	 50xD/EB6EUYm42sjvJd0pz8zuupnNn5D5IJ3+Uter4VRnfDnSg0nl/dZRX3fg8DjBDZvW
-	 +TAO0UwoGODbvpUJjZpG4B2FUg+olhk6t3DuiTQgMJv+3rTTZSUtBCimzSroSioTKFw==
+	bh=SpFZ4SFk5ReNOPoAdEL0+UgRtLLsgiuenRLFTwFWkcg=;
+	b=NQwF4U/kE/rvrHM9Z09EHX2mNgZzncaAqdXNMk6mIvPbEcg8s9wMleTqKsyz+YzG8v1Y
+	 7mSUoG1YTK3PwJxdOSCApqwa20d5cOtAm0E2RF4V1NmxoZZ6az7VD4j09Bwuo3Qblvl5T
+	 dnS2adJ+iEFEuOGyUY3tGID5tpPKxhMksGG098RzkmmODan8keUXzg+tlCveUPOZ+/21B
+	 DIIe/595ORv3/XoufZlbyLO0s7KVzBroRu3GMNY9m0MQTFZDyr5lTCq3FVPxBpX7imXRD
+	 IF8TTvIJC1MgQJ14rRmP9D1wRRTsNR+TQSvr69Y+mjPO1EhOc6OVBzF88RQt/+tkc0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OKo6vRY5;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="SwE8h/xu";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD366606A31D;
-	Thu, 10 Dec 2026 14:43:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D11A606A32E;
+	Thu, 10 Dec 2026 14:43:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OKo6vRY5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 433091F00936;
-	Thu, 10 Dec 2026 14:43:08 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SwE8h/xu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2CBF1F00A04;
+	Thu, 10 Dec 2026 14:43:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913788;
-	bh=rF+WD4h6HvDId5NSbDbqmXVz1PLpZEoUHZzYyf0MfPI=;
+	s=korg; t=1796913791;
+	bh=SpFZ4SFk5ReNOPoAdEL0+UgRtLLsgiuenRLFTwFWkcg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OKo6vRY5IiRkc5A2ZIKBkVsMWpwBI8kxMoV9xaPgDxvHHOlIu9SzothDSgxpROb2p
-	 kr5JxiI+TCwvtC9xnPNumm4oHXGLoTeisd0YB6woRuqfTFhDzK7xcUAfO6pzPUqN5v
-	 yFG3bICSYXxba2c7Es+76+lJl7pTxzxtlGwGb6p4=
+	b=SwE8h/xubaWTmQ75ep53eoa25vKVYR6q8kmbAZUCPEcPoCAWJOzrkEWpcsuirfcfG
+	 wYgpQMeu4YAawSYfnS9LuejSHNHzrvuFwQ6682oSSBIsmiSrz0mvQDpi5McGL7Ik+a
+	 fhV26h1U/fhbXb3o/8Tf335xS48T9c4PKt8Jdt6k=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jason Gunthorpe <jgg@nvidia.com>,
-	Michael Kelley <mhklinux@outlook.com>,
-	Mostafa Saleh <smostafa@google.com>,
-	"Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
 	Marek Szyprowski <m.szyprowski@samsung.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 036/592] dma-pool: fix page leak in atomic_pool_expand() cleanup
-Date: Thu, 10 Dec 2026 14:31:47 +0100
-Message-ID: <20261210134033.244421305@linuxfoundation.org>
+Subject: [PATCH 6.12 037/592] dma-pool: release CMA pages on atomic_pool_expand() error path
+Date: Thu, 10 Dec 2026 14:31:48 +0100
+Message-ID: <20261210134033.271808172@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -71,74 +67,44 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
+From: Marek Szyprowski <m.szyprowski@samsung.com>
 
-[ Upstream commit 0510cb5b23037dbaaf57b8ddd6af32cbfc173ef2 ]
+[ Upstream commit ca010d38da7bf05a4572a54c2c16d6d64a758c3a ]
 
-atomic_pool_expand() frees the allocated pages from the remove_mapping
-error path only when CONFIG_DMA_DIRECT_REMAP is enabled.
+atomic_pool_expand() may allocate the pool backing pages from CMA via
+dma_alloc_from_contiguous(), but the error path unconditionally frees
+them with __free_pages(). This hands CMA pages to the buddy allocator
+while leaving them marked as allocated in the CMA bitmap, permanently
+leaking CMA capacity on every failed expansion.
 
-When CONFIG_DMA_DIRECT_REMAP is disabled, failures after page allocation,
-such as gen_pool_add_virt(), jump to remove_mapping and return without
-freeing the pages.
+Try dma_release_from_contiguous() first and fall back to __free_pages()
+only for pages that did not come from CMA, as the code did before CMA
+allocation was temporarily removed from the pool.
 
-Move __free_pages(page, order) out of the CONFIG_DMA_DIRECT_REMAP block so
-that cleanup paths always release the allocation.
-
-Reviewed-by: Jason Gunthorpe <jgg@nvidia.com>
-Tested-by: Michael Kelley <mhklinux@outlook.com>
-Tested-by: Mostafa Saleh <smostafa@google.com>
-Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
-Link: https://lore.kernel.org/r/20260717180442.110954-3-aneesh.kumar@kernel.org
+Fixes: d7e673ec2c8e ("dma-pool: Only allocate from CMA when in same memory zone")
+Closes: https://sashiko.dev/#/bug/linux-fdfc6e83-15e4-4980-9818-691b034397e7
+Cc: stable@vger.kernel.org
+Link: https://lore.kernel.org/r/20261026095423.966856-5-m.szyprowski@samsung.com
 Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
-Stable-dep-of: ca010d38da7b ("dma-pool: release CMA pages on atomic_pool_expand() error path")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/dma/pool.c | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ kernel/dma/pool.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/kernel/dma/pool.c b/kernel/dma/pool.c
-index 985d6aa102b67..c7bbf32adeacf 100644
+index c7bbf32adeacf..eeac181dcc4f4 100644
 --- a/kernel/dma/pool.c
 +++ b/kernel/dma/pool.c
-@@ -81,6 +81,7 @@ static int atomic_pool_expand(struct gen_pool *pool, size_t pool_size,
- {
- 	unsigned int order;
- 	struct page *page = NULL;
-+	bool leak_pages = false;
- 	void *addr;
- 	int ret = -ENOMEM;
- 
-@@ -115,8 +116,10 @@ static int atomic_pool_expand(struct gen_pool *pool, size_t pool_size,
- 	 */
- 	ret = set_memory_decrypted((unsigned long)page_to_virt(page),
- 				   1 << order);
--	if (ret)
-+	if (ret) {
-+		leak_pages = true;
- 		goto remove_mapping;
-+	}
- 	ret = gen_pool_add_virt(pool, (unsigned long)addr, page_to_phys(page),
- 				pool_size, NUMA_NO_NODE);
- 	if (ret)
-@@ -130,14 +133,15 @@ static int atomic_pool_expand(struct gen_pool *pool, size_t pool_size,
- 				   1 << order);
- 	if (WARN_ON_ONCE(ret)) {
- 		/* Decrypt succeeded but encrypt failed, purposely leak */
--		goto out;
-+		leak_pages = true;
- 	}
- remove_mapping:
- #ifdef CONFIG_DMA_DIRECT_REMAP
+@@ -140,7 +140,8 @@ static int atomic_pool_expand(struct gen_pool *pool, size_t pool_size,
  	dma_common_free_remap(addr, pool_size);
  free_page:
--	__free_pages(page, order);
  #endif
-+	if (!leak_pages)
-+		__free_pages(page, order);
+-	if (!leak_pages)
++	if (!leak_pages &&
++	    !dma_release_from_contiguous(NULL, page, 1 << order))
+ 		__free_pages(page, order);
  out:
  	return ret;
- }
 -- 
 2.53.0
 
