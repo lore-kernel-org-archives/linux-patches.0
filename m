@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917027;
-	b=v7xNOn6rywks0/aSsMMb2IAMXuWP5zyl11MhcTF3Z3uDyItJ6Tbc9pIYjCXiRoE98pSL
-	 +IBj+rWO8nOYvi1dlPZX5+0u22Lhe0NGLbJKOcRdoklQ+qn5TvUYFjqWOPZedM8dynJfc
-	 FKVptJ0jUtiJpdr4iTR24q94TA/LI1gt+XFNlJo2EM3/wMmkWZMmhHYgCUM4XSCrsvFt/
-	 7Hgd7AidpUxQPoV+oYHkEdjpWlZe8hdL5YSW1p8dvKWP/Ql6pLHWBmzk/8t7O1Gx1a36+
-	 22+p/ndUR2rD+et4cdZL0v+ickd7ziM9Hc4BruTDvxcBo9o0e+LCZ0uc3TAiVjz39IQ==
+	t=1796917030;
+	b=F5vhRdlgXfSYyMgJf67W6TyxqBo9xIbQboyeQ7mFzHpPMRds4cC/1YP/guCPhFryr+dT
+	 gYq0jpCPOtUjjCN2CCeXP6FBMrzsY058zG0CZY9fGNLYVP7DlS5oiJmMq/Mgigm02HWW+
+	 ofIMqK8HD3kW6nghCAjGYP60MEqFxuUuyWWRUbpAtrM4ysX9BTjOERRmAUVE21WPZo24d
+	 gPG3X7XiAcCe20X+njzk7Q4fhXwuI0p5SLEVYVTYgO3H4cgpaiUnmeXbGjkj6rZZtWgJS
+	 Yps6xB8fN6b+KL1uRVTW8KGz9j10pdfQZD4FnBlY0jEkC4EWFXjGyrAcNWc5UvQA4sA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917027;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917030;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=0/+xC++eAY3WvkijgMuMhLa+e45/FbLimYiJ3F5+A14=;
-	b=XFv++FSCItk6B16Db73gktMppANhX6grrAZjLOg+k+BlKsvMuA71p+xwx2+AY5MC3MDt
-	 vb7Xlv4ZNPBbuBLL9GI05S+okS5ZsRmkaeBs56Cw+C6ZacadeldJBh8L65epgpC+O/HGH
-	 doZ51Kob+OWmkBAOrmwU4ewP01UYaAvr19ZtFFP8e6QC0CoDun0ujqBNT3UGeZxB5pTV8
-	 FyCjdb1eE2v3RFL8XSz4V2+034Y8b4Ofuo1zdglcRbgyfDzui0dWyqiMpKnf9WuXSueLN
-	 Yq1/dfF7FYIj41P0NEVXFimmlBA/VNy7MADDKHxrRiIQQviOlHWFqZsrCMFYnv9pIow==
+	bh=bLVm2wjh7RzdrwAuPk1b9fajqBhBHMXOKb8/7+Hhbi8=;
+	b=vBfvYEE+tzs7bZAkZwdxtNLzrc1492zCcaYTrJE6zygXWI0lsT1pWM74HIraF/UcCr8E
+	 rBfGlz9uQBzxw9J708nV/bAkqdNGbcGcY2on5/qdPaVwA0Mfi7DscxrescoFYCygUYmPy
+	 3UJFMzcRqu/KWY9aGpAWbxOyVffsiKGlhC7lrPb805J0YLZvOHgLXBjXPoNe8GKbkeLuN
+	 CHLQSleLMpN3wLD5ZbDtT4GgB4X3x37ov65Gr5As9sY6OkCvSPtyKcu8lJUl0pScU8myS
+	 mtX7idRdmMXt940Kf+eCN14Se6kAyvblx8b5M+3OzCMdg+kvyGCi6nRYatxJezEKj7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xeqzl8Q9;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RHJN5yyT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58C79606A31A;
-	Thu, 10 Dec 2026 15:37:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31594606A329;
+	Thu, 10 Dec 2026 15:37:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xeqzl8Q9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F74D1F00A07;
-	Thu, 10 Dec 2026 15:37:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RHJN5yyT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7161C1F00A11;
+	Thu, 10 Dec 2026 15:37:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917027;
-	bh=0/+xC++eAY3WvkijgMuMhLa+e45/FbLimYiJ3F5+A14=;
+	s=korg; t=1796917030;
+	bh=bLVm2wjh7RzdrwAuPk1b9fajqBhBHMXOKb8/7+Hhbi8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=xeqzl8Q9uM8l50dikOzBnw9reh9jRuaMh0ztr3nbWfCblsffjru6zxb2aZsxa4pTS
-	 nh5S2I7HQ9Ft9x+o9I5uLUQ838peE/sVKpbDwiRaInkWweuftrltGP2bGzK0luwAUt
-	 hY5P20q9cwlzs5y+VawDtpYozZ17T2m4IHDQXgGU=
+	b=RHJN5yyTR1SyUFBuDrTxNaEsbP19qqcU7sHQ8g40p2hSZhrwlWedXHzAFlNWTVbLd
+	 G4ZTQSAqgmc5NbPS6YMIMt2SygtBWYAKl6n5TESydQLbwFNhM7LszXBy/7wV+Ly2bF
+	 Kqf+27cvHe3bUCyCoK4N5JQrM/QFjtzSYX8qRWCA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Zhu Jun <zhujun2@cmss.chinamobile.com>,
 	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-Subject: [PATCH 6.1 084/443] tools/bootconfig: Reject short reads of configuration data
-Date: Thu, 10 Dec 2026 14:34:47 +0100
-Message-ID: <20261210134022.208932172@linuxfoundation.org>
+Subject: [PATCH 6.1 085/443] tools/bootconfig: Report initrd append failures
+Date: Thu, 10 Dec 2026 14:34:48 +0100
+Message-ID: <20261210134022.236332474@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -69,41 +69,49 @@ Content-Transfer-Encoding: 8bit
 
 From: Zhu Jun <zhujun2@cmss.chinamobile.com>
 
-commit a33ffa8462808547aef24ca557451411d4ce2efc upstream.
+commit 56bb11fe6aacc7666938e8e6765b44aa0cf1fcdd upstream.
 
-load_xbc_fd() places the terminator at the requested size even when
-read() returns less. Its initrd caller then computes a checksum over
-bytes that were never read, while the plain file callers can parse a
-partial configuration. Reject a short read and release the allocated
-buffer on both read failure paths.
+The signed return value of write() is compared against a size_t.
+A negative return becomes an unsigned value and bypasses the error
+path, so applying a bootconfig can claim success without appending
+it. Check for a negative return before comparing the byte count.
 
-Link: https://lore.kernel.org/all/20261120061912.98156-1-zhujun2@cmss.chinamobile.com/
+Link: https://lore.kernel.org/all/20261120061917.98169-1-zhujun2@cmss.chinamobile.com/
 
-Fixes: 950313ebf79c ("tools: bootconfig: Add bootconfig command")
+Fixes: a995e6bc0524 ("tools/bootconfig: Fix to check the write failure correctly")
 Cc: stable@vger.kernel.org
 Signed-off-by: Zhu Jun <zhujun2@cmss.chinamobile.com>
 Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- tools/bootconfig/main.c |    8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ tools/bootconfig/main.c |   16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
 
 --- a/tools/bootconfig/main.c
 +++ b/tools/bootconfig/main.c
-@@ -162,8 +162,12 @@ static int load_xbc_fd(int fd, char **bu
- 		return -ENOMEM;
+@@ -481,14 +481,16 @@ static int apply_xbc(const char *path, c
+ 	total_size = p - data;
  
- 	ret = read(fd, *buf, size);
--	if (ret < 0)
--		return -errno;
-+	if (ret != size) {
-+		ret = ret < 0 ? -errno : -EIO;
-+		free(*buf);
-+		*buf = NULL;
-+		return ret;
+ 	ret = write(fd, data, total_size);
+-	if (ret < total_size) {
+-		if (ret < 0)
+-			ret = -errno;
++	if (ret < 0) {
++		ret = -errno;
+ 		pr_err("Failed to apply a boot config: %d\n", ret);
+-		if (ret >= 0)
+-			goto out_rollback;
+-	} else
+-		ret = 0;
++		goto out;
 +	}
- 	(*buf)[size] = '\0';
++	if ((size_t)ret != total_size) {
++		pr_err("Failed to apply a boot config: %d\n", ret);
++		goto out_rollback;
++	}
++	ret = 0;
  
- 	return ret;
+ out:
+ 	close(fd);
 
 
