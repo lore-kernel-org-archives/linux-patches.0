@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912393;
-	b=iOXNFjz4NJCqV+v3f9K1G3vaAC4YNRtvEGWOeP/TZpoTijx9r9YOF6bx0giNapmgGjLW
-	 0ULnSsHx1m6njARgMj3IweDuzT2Sn+bpJIVTCScmGrAs3ia3vq2DI44ZCyrA1B37cVvgC
-	 e2iqu3eAq7Vs1itSl2X+dj3mE3eY4ztc0/btv+zZw7DmYPsL6VxcBZJP/4xHnSUY77t69
-	 Xsp7RVRt1l/97LxvizsJEW77sl74EV3btkxjDPx4UDVWzcucl5kjX7qjCEjkVkRoORxIm
-	 b235f1x7CSSkgUhL3dmsSfOlO7qA8zKnGEncaSa4QW7u9D/kn1eREp46ppR0aT17z0w==
+	t=1796912396;
+	b=QL+u1pG2I1kX1MY7eibEojpXWRuruE9Gi2efxgnBRD1tg0qoYQVJLXeqQodkIgbCqy4l
+	 eXKp/aYZWs27pCBsWLlGRQHEflAt4PMhTN6V7awYyeN3y3hpRM1ZQn+rb1jOWWi5JPSis
+	 SJMWFCoOQlG/cI+Rq57hIclmf7Nv1ZL121mi+SEZb5eTTndOURJL/nbPlAvWq8yqmAHlo
+	 N5yec4vikxdJkDHOKrFcSzuciccKc4rWCtPxd/YdQpwVnGV2tPHdqPoSC2ALaAfA+d761
+	 2ThvIeAO3Jtr0R6fhZ83uSHUAy1qSs+BM8bPS837j7q75vQKPsRKVjZKkajG6sYMlTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912393;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912396;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=w4eXvNdTe2NJKjJ/6KrsZw4ok/cIvdUrtIoMEQiojxw=;
-	b=ddD5RmUMBR/NbJ1ANDkYdGOLTwH2nFRfiCp41HNasyHEnMh5uyR7XixpXOXO+1W5qiG0
-	 QbN3Pr+NK+YNMPSSYpSyOTeBUTd2QjA2Zbfv4nEDg45CWLFSk9E2TviHZ8B1rqByztlxC
-	 JD7XDmmEjKK8KM35MWUPuXEhm6VxQlURymKFdTWh9dH7SeEB8pRcEyxFEp7T2NMzDeivp
-	 eWfjf2Tk6HZQbDi7+Id71mqWCtIXNieWs5UVzseSUXXcMZTJaGlSDDfORHsQB1++mWMlQ
-	 fF59i0gFcMeHkZ1/rq7qJBrdwdaKwi2HnxyZySO9799rqylUc4F3MyNjD1DRVTzTgbA==
+	bh=yM51pepH3I0kcilkxszk4pJIk0AQxfcCBaldO7uPqzU=;
+	b=MyY7z8xbz149RdGErSRDKGTIacc2+lMrZ4qt0I8QdaS0CGf3rjloKrvdpIMKoPEUXUA6
+	 iAksTTBYZFd8ZRnIuJIG0cXljnkvq9eL6OiJfrz/z6v9z6fWfltq91r3W/CfQYQ5Na6Io
+	 hUunX/afaxIWLkubS9vsWQyrG/SWw1p42lK3y1LPDr9+e9yzUqmNJfJeUx69zYZ1/Z19I
+	 zVBW9diaGuTR9oRZ4jwPJfbWbI/daXLMnw29x3cvglJBr47g45XHAS+y4bIbAg6vd5dKo
+	 GQWtFqovbb3bbYN4fJB9a09WFugVUSkGoQb1aMerqvvXqsNFbHpmrSEjF0U+Bf7WCSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wVDI3MRf;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1XL06Ul4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BACE606A31A;
-	Thu, 10 Dec 2026 14:19:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28BE6606A31D;
+	Thu, 10 Dec 2026 14:19:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wVDI3MRf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A82B61F0092B;
-	Thu, 10 Dec 2026 14:19:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1XL06Ul4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A7941F0092B;
+	Thu, 10 Dec 2026 14:19:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912393;
-	bh=w4eXvNdTe2NJKjJ/6KrsZw4ok/cIvdUrtIoMEQiojxw=;
+	s=korg; t=1796912396;
+	bh=yM51pepH3I0kcilkxszk4pJIk0AQxfcCBaldO7uPqzU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=wVDI3MRfZFbk+0GdbUbaneI4oLQ2bxg5J+FcBqmB/wDJwk9zFSc/IO7L5htJXDu5E
-	 3OLNE0ZvdGUNYkmf/5BrAkmvyXE8jJuSRUiclLPdHiezfj7PVQq+dKmx9hvoZQO1DQ
-	 EeVj/V/tg6qzbdV/s4na6HzxvN9zxCSEhQqXsdLw=
+	b=1XL06Ul4RUNsAmZAmlL+YKsLyCQYUHyPFOZLq2+3sp3Z5n37HR1dJ+dfpo+lag+tb
+	 78XVM8uaJerS78Mp0yTfCb22dSKy1EubL+nzHJ76oBPhh9zZt54IrtoBwukBB6qdMI
+	 TgpGHQlxCdU+KTLxA8+kpPuT00jB7Ed3eTrKiOog=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ilia Snezhkov <iasnezhkov@gmail.com>,
-	CK Hu <ck.hu@mediatek.com>,
-	Chun-Kuang Hu <chunkuang.hu@kernel.org>,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 297/588] drm/mediatek: dsi: return tx_len for write transfers in mtk_dsi_host_transfer()
-Date: Thu, 10 Dec 2026 14:36:09 +0100
-Message-ID: <20261210134039.680884639@linuxfoundation.org>
+Subject: [PATCH 6.18 298/588] tcp: fix spurious RST when SYN_RECV race is lost
+Date: Thu, 10 Dec 2026 14:36:10 +0100
+Message-ID: <20261210134039.702905109@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -69,46 +69,65 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ilia Snezhkov <iasnezhkov@gmail.com>
+From: Jiayuan Chen <jiayuan.chen@linux.dev>
 
-[ Upstream commit 9f2c6b69cb73d3317f89b53a62dd0a9d7414be4f ]
+[ Upstream commit 7e11cfaed2bd4eb2784b2ac43a9d054db64e9bdb ]
 
-Per struct mipi_dsi_host_ops .transfer() documentation in
-include/drm/drm_mipi_dsi.h, on success .transfer() must return the
-number of bytes transmitted for write packets or the number of bytes
-received for read packets.
+When the last ACK of 3WHS and the first data packet are processed on
+different cpus, both can find the same req. The winner creates the
+child and adds it to the accept queue. If this makes the accept queue
+full, syn_recv_sock() fails for the loser and tcp_check_req() sends a
+RST when tcp_abort_on_overflow is set. Only after that it finds the
+req was stolen, and the packet is fed to the child.
 
-mtk_dsi_host_transfer() currently sets recv_cnt = 0 for non-read
-messages, returning 0 instead of msg->tx_len. Callers checking for short
-writes against msg->tx_len observe a spurious 0-byte transfer.
+The client gets a RST for a connection the server has accepted, and
+the server application can even read the data.
 
-Return msg->tx_len on successful write transfers.
+Drop the req first, and do not send the RST if another cpu already
+took it.
 
-Found and drafted with an AI coding assistant.
-
-Fixes: 21898816831f ("drm/mediatek: add dsi transfer function")
-Signed-off-by: Ilia Snezhkov <iasnezhkov@gmail.com>
-Reviewed-by: CK Hu <ck.hu@mediatek.com>
-Link: https://patchwork.kernel.org/project/linux-mediatek/patch/20261126003311.49008-1-iasnezhkov@gmail.com/
-Signed-off-by: Chun-Kuang Hu <chunkuang.hu@kernel.org>
+Fixes: 079096f103fa ("tcp/dccp: install syn_recv requests into ehash table")
+Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
+Link: https://patch.msgid.link/20261125124653.289409-1-jiayuan.chen@linux.dev
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/mediatek/mtk_dsi.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ net/ipv4/tcp_minisocks.c | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/gpu/drm/mediatek/mtk_dsi.c b/drivers/gpu/drm/mediatek/mtk_dsi.c
-index a37c64b7df0d1..0abbe0d37944c 100644
---- a/drivers/gpu/drm/mediatek/mtk_dsi.c
-+++ b/drivers/gpu/drm/mediatek/mtk_dsi.c
-@@ -1141,7 +1141,7 @@ static ssize_t mtk_dsi_host_transfer(struct mipi_dsi_host *host,
- 		goto restore_dsi_mode;
- 
- 	if (!MTK_DSI_HOST_IS_READ(msg->type)) {
--		recv_cnt = 0;
-+		recv_cnt = msg->tx_len;
- 		goto restore_dsi_mode;
+diff --git a/net/ipv4/tcp_minisocks.c b/net/ipv4/tcp_minisocks.c
+index accd276830e2e..02246a2b8c23f 100644
+--- a/net/ipv4/tcp_minisocks.c
++++ b/net/ipv4/tcp_minisocks.c
+@@ -968,6 +968,13 @@ struct sock *tcp_check_req(struct sock *sk, struct sk_buff *skb,
  	}
  
+ embryonic_reset:
++	if (!fastopen) {
++		if (!inet_csk_reqsk_queue_drop(req->rsk_listener, req)) {
++			*req_stolen = true;
++			return NULL;
++		}
++		__NET_INC_STATS(sock_net(sk), LINUX_MIB_EMBRYONICRSTS);
++	}
+ 	if (!(flg & TCP_FLAG_RST)) {
+ 		/* Received a bad SYN pkt - for TFO We try not to reset
+ 		 * the local connection unless it's really necessary to
+@@ -979,13 +986,6 @@ struct sock *tcp_check_req(struct sock *sk, struct sk_buff *skb,
+ 		reqsk_fastopen_remove(sk, req, true);
+ 		tcp_reset(sk, skb);
+ 	}
+-	if (!fastopen) {
+-		bool unlinked = inet_csk_reqsk_queue_drop(req->rsk_listener, req);
+-
+-		if (unlinked)
+-			__NET_INC_STATS(sock_net(sk), LINUX_MIB_EMBRYONICRSTS);
+-		*req_stolen = !unlinked;
+-	}
+ 	return NULL;
+ }
+ EXPORT_IPV6_MOD(tcp_check_req);
 -- 
 2.53.0
 
