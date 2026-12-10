@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914582;
-	b=YWDub+rZ5Jy3ip7TfyiSpxuN4jTMO7HGe2BGzd2Hwrxv2LVba0z5rxiwuhWVIcKgA4zx
-	 ZNTUhVtETDvC5mS6pVXO8Dx14KRNDy98Q/QZdPSPh+PuEN1OOpspnQ1OydPXRkCnIvLWQ
-	 UcW4EaMjha0SV2+p1jAvtstG1F8W0mk1kkej5eHqFI/IeNV/f0kkMezfcN0O7BY8iRKCO
-	 R9y94BIr7/veTHxTtopPQeq2dGpVKIj6zRDkkldyObJyZQt2Zaup9bMvGYyy94S4NKFkv
-	 kLcfHYgUDeFxhLVOUwyfhP9BDh0CBXHWPFWhAA00W13j/Xue6Uo5QCxNdutAVjNVMCQ==
+	t=1796914585;
+	b=POEWBmf+gummDgaD3CFYww9yZq/H2TesrtBOdAmpXzW9AFROQ+/LX/Fc2Vyy5wlP2AiO
+	 ku9KbVnjyPXdIQHhjyzit6PU1N93tpN1vrgwHpGrNhDsWYbD06A5+5mNgtoGYOKMnxz6H
+	 4z3NZPt4HvjtC531bP2yDUqi3UnZbCqcdUh0R3vbhV6KdktXe0U6rxMd3LEjWf1YEfDDX
+	 cKKR72Gh4yA+x5NbwGKPPnQdYkpX9BQ5+vrbTLzADAIyyQKK/X3RtFu0QbMBticbmuPqq
+	 kYP/uP6FH6BmhGN4IC/PrarTCoWYrWKaFiII3QrE7rfN7AtnNLg3a6B3GmMQIeGWsww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914582;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914585;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ccQyzYzfwM5BZZbJCAix9MFdZwmZF/fSlZuWkqWVGZI=;
-	b=g/+hXvD3QpzgS+wDAeLJfkYYq/F0tMU6YqhhJEM1cv81Kr2Ht9xduPJbVGr22JPIUowl
-	 6uGAPDJyNCg776JGVoYtZ2gKCiZapJxrDwSIGoFASR2hqNrTPAkKBQl3gBN3OQYpjcGvK
-	 4uoVLH5gSfM2ZuKSVxUPbA5efqstetgduWTYYkYpILxC2WdkitxbmIbIrXjJzNk8DbF84
-	 LsW6N676LjFxMpn6OqVqYLDamTSHuAfBuZZDbBXt41Jpje35kUVroesWCRqw0K4uGb7Dv
-	 5au458lBA3UwWoQf3FSmYFuX3Eg5jUtjcPlEgmecgan6IZ5Qm3Z43Vs+A1KVrr6bn7g==
+	bh=MtmVIbsSd6S7YtCG8BhZUXLPPbHCSuM+MeGtsA6meiE=;
+	b=y1ikjvBGoYU9pJn+Z93hLZC946cG8e0H4elVGXHXlxv1a1QhjeoYC6lZEUPfAoufxnCd
+	 lxytSEWcuGPRBCAOXQCsfwq7B5/zhfRsioc+jEoNbPQR/+oBzy2lSwHvgfA+5wtxlgLgW
+	 FenSua2emHhQeB1u+31iAblkB61RQLlKSixip0Fjuwfnw7q0r0QdUG8vGc0xmYSI+jp7b
+	 kNijuAmGAToEga14dslGvLBTED6ziyMpxjK3I+g5X7xc8mvPqXIudGPVBUbF/8SjBWKd8
+	 LcgpDnZBjA/YU8txS9abWAHLjKaz3bR+dGFhjRf69vxI/Emh9MN+jIn0XmDLwvrm+CA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=v5jVUbss;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=grnFfwSj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92DB3606A331;
-	Thu, 10 Dec 2026 14:56:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68A5F606A327;
+	Thu, 10 Dec 2026 14:56:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=v5jVUbss
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E50781F00A13;
-	Thu, 10 Dec 2026 14:56:21 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=grnFfwSj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B99411F00A06;
+	Thu, 10 Dec 2026 14:56:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914582;
-	bh=ccQyzYzfwM5BZZbJCAix9MFdZwmZF/fSlZuWkqWVGZI=;
+	s=korg; t=1796914585;
+	bh=MtmVIbsSd6S7YtCG8BhZUXLPPbHCSuM+MeGtsA6meiE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=v5jVUbssKVW6be7XTGR+/LVrFTftaojTL7KqwTFcg4MHzkI602umrN8AarGjF2GhW
-	 cz3EGiqQ5vdbovqeHspNKU+Szv2MG4AxyLfnD8GgcR+ApxhAYDMhjFljl9joU61Vcx
-	 feCc0SI/BVJSp6/TiGdmC3LikQn8LCYd0vJcI5Jg=
+	b=grnFfwSjBKqFLGfgKalKPVzBhkJijVJG9QYsUmngCHNJM7nikT+xSgFIfTY/j/bRw
+	 lJKBfqV5X0IuxRWxCCcM19LPs+J4UtGm2XkmBlelXdGZb/YP25Ke6XdwVp/qWJVxCk
+	 es1dU3MHr+R9f/YR0lfKExungqLRlyiZ6VOX0pLk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com>,
-	Dominique Martinet <asmadeus@codewreck.org>,
+	Filippo Falezza <effeffe99@gmail.com>,
+	Loic Poulain <loic.poulain@oss.qualcomm.com>,
+	Jeff Johnson <jeff.johnson@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 320/592] 9p: fix kernel-doc warning for enum p9_session_flags
-Date: Thu, 10 Dec 2026 14:36:31 +0100
-Message-ID: <20261210134040.533950045@linuxfoundation.org>
+Subject: [PATCH 6.12 321/592] wifi: ath10k: Stop unanswered temperature reads
+Date: Thu, 10 Dec 2026 14:36:32 +0100
+Message-ID: <20261210134040.558042610@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -68,97 +69,97 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com>
+From: Filippo Falezza <effeffe99@gmail.com>
 
-[ Upstream commit d037e9c1b40c28eb57ea10947141cad3781b91a7 ]
+[ Upstream commit 2a87e367c62856b87a90f745c6b7d2eb91e0c51f ]
 
-kernel-doc cannot parse enum p9_session_flags, since its documentation
-comment is followed by #define lines instead of the enum declaration:
+Reading the ath10k hwmon temperature sends WMI_PDEV_GET_TEMPERATURE and
+waits up to 5 s (ATH10K_THERMAL_SYNC_TIMEOUT_HZ) for the reply event,
+holding conf_mutex. Not all firmware answers: the WCN3990 firmware
+WLAN.HL.3.3.1-00694-QCAHLSWMTPLZ-1 on a Motorola Moto G 5G Plus
+codename nairo (SM7250) never sends the event, so every read of
+temp1_input stalls for 5 s, logs
 
-  fs/9p/v9fs.h:31 : error: Cannot parse enum!
+  ath10k_snoc 18800000.wifi: failed to synchronize thermal read
 
-Move the three #define lines below the enum whose values they are
-derived from, and give V9FS_ACCESS_ANY and V9FS_ACCESS_MASK their own
-kernel-doc comments with the descriptions they had in the enum comment.
+and returns -ETIMEDOUT. Tools that read all hwmon sensors, such as
+lm-sensors, hang for 5 s on every run, and configuration changes of the
+interface wait for conf_mutex in the meantime.
 
-Also document the four enum members that had no description, using the
-corresponding mount option wording from
-Documentation/filesystems/9p.rst.
+Whether the firmware answers cannot be told from the chip: firmware that
+answers and firmware that does not both advertise
+WMI_SERVICE_THERM_THROT, and WCN3990 firmware differs between devices.
+Instead, remember that the running firmware did not answer, and return
+-EOPNOTSUPP right away on later reads. Forget it when the firmware
+starts, so that a restarted or updated firmware is asked again.
 
-Fixes: 76381a42e4a5 ("fs/9p: Add access = client option to opt in acl evaluation.")
-Assisted-by: LLM
-Signed-off-by: Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com>
-Message-ID: <20261002035837.39703-1-emmaonana18@gmail.com>
-[Dominique: slight reword, also fixed typo in Doc/ for access=client]
-Signed-off-by: Dominique Martinet <asmadeus@codewreck.org>
-[ sashal: Dropped the V9FS_NDENTRY_TIMEOUT_SET doc lines and enum context because that member doesn't exist in this tree, so the enum ends at V9FS_SYNC. ]
+The first read after each firmware start still takes 5 s when the
+firmware does not answer. Reads on firmware that answers are unchanged.
+
+Fixes: e98199a8c27f ("ath10k: enable QCA6174/QCA9377 to read the chip temperature")
+Signed-off-by: Filippo Falezza <effeffe99@gmail.com>
+Reviewed-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
+Link: https://patch.msgid.link/20261027-ath10k-temperature-v2-1-0793e80d73bc@gmail.com
+Signed-off-by: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- Documentation/filesystems/9p.rst |  2 +-
- fs/9p/v9fs.h                     | 26 ++++++++++++++++++--------
- 2 files changed, 19 insertions(+), 9 deletions(-)
+ drivers/net/wireless/ath/ath10k/core.c    | 1 +
+ drivers/net/wireless/ath/ath10k/thermal.c | 9 ++++++++-
+ drivers/net/wireless/ath/ath10k/thermal.h | 2 ++
+ 3 files changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/Documentation/filesystems/9p.rst b/Documentation/filesystems/9p.rst
-index 2bbf68b56b0d7..7bbf2dd7adf3d 100644
---- a/Documentation/filesystems/9p.rst
-+++ b/Documentation/filesystems/9p.rst
-@@ -231,7 +231,7 @@ Options
- 			any
- 				v9fs does single attach and performs all
- 				operations as one user
--			clien
-+			client
- 				 ACL based access check on the 9p client
- 			         side for access validation
+diff --git a/drivers/net/wireless/ath/ath10k/core.c b/drivers/net/wireless/ath/ath10k/core.c
+index f9b51d98d20bb..e3dcf034c8725 100644
+--- a/drivers/net/wireless/ath/ath10k/core.c
++++ b/drivers/net/wireless/ath/ath10k/core.c
+@@ -2979,6 +2979,7 @@ int ath10k_core_start(struct ath10k *ar, enum ath10k_firmware_mode mode,
+ 	clear_bit(ATH10K_FLAG_CRASH_FLUSH, &ar->dev_flags);
  
-diff --git a/fs/9p/v9fs.h b/fs/9p/v9fs.h
-index 135598d5a68f2..5c3d25e8b6b59 100644
---- a/fs/9p/v9fs.h
-+++ b/fs/9p/v9fs.h
-@@ -21,18 +21,14 @@
-  * @V9FS_ACCESS_SINGLE: only the mounting user can access the hierarchy
-  * @V9FS_ACCESS_USER: a new attach will be issued for every user (default)
-  * @V9FS_ACCESS_CLIENT: Just like user, but access check is performed on client.
-- * @V9FS_ACCESS_ANY: use a single attach for all users
-- * @V9FS_ACCESS_MASK: bit mask of different ACCESS options
-  * @V9FS_POSIX_ACL: POSIX ACLs are enforced
-+ * @V9FS_NO_XATTR: do not offer xattr functions on this mount
-+ * @V9FS_IGNORE_QV: ignore qid.version==0 as a marker to disable data cache
-+ * @V9FS_DIRECT_IO: disable data read/write cache
-+ * @V9FS_SYNC: disable data write cache
-  *
-  * Session flags reflect options selected by users at mount time
-  */
--#define	V9FS_ACCESS_ANY (V9FS_ACCESS_SINGLE | \
--			 V9FS_ACCESS_USER |   \
--			 V9FS_ACCESS_CLIENT)
--#define V9FS_ACCESS_MASK V9FS_ACCESS_ANY
--#define V9FS_ACL_MASK V9FS_POSIX_ACL
--
- enum p9_session_flags {
- 	V9FS_PROTO_2000U    = 0x01,
- 	V9FS_PROTO_2000L    = 0x02,
-@@ -46,6 +42,20 @@ enum p9_session_flags {
- 	V9FS_SYNC           = 0x200
- };
+ 	ar->running_fw = fw;
++	ar->thermal.broken = false;
  
-+/**
-+ * V9FS_ACCESS_ANY - use a single attach for all users
-+ */
-+#define	V9FS_ACCESS_ANY (V9FS_ACCESS_SINGLE | \
-+			 V9FS_ACCESS_USER |   \
-+			 V9FS_ACCESS_CLIENT)
+ 	if (!test_bit(ATH10K_FW_FEATURE_NON_BMI,
+ 		      ar->running_fw->fw_file.fw_features)) {
+diff --git a/drivers/net/wireless/ath/ath10k/thermal.c b/drivers/net/wireless/ath/ath10k/thermal.c
+index 8b15ec07b1071..9b81f9ae58d74 100644
+--- a/drivers/net/wireless/ath/ath10k/thermal.c
++++ b/drivers/net/wireless/ath/ath10k/thermal.c
+@@ -75,6 +75,12 @@ static ssize_t ath10k_thermal_show_temp(struct device *dev,
+ 		goto out;
+ 	}
+ 
++	/* Don't stall every read on firmware that never answers */
++	if (ar->thermal.broken) {
++		ret = -EOPNOTSUPP;
++		goto out;
++	}
 +
-+/**
-+ * V9FS_ACCESS_MASK - bit mask of different ACCESS options
-+ */
-+#define V9FS_ACCESS_MASK V9FS_ACCESS_ANY
-+
-+#define V9FS_ACL_MASK V9FS_POSIX_ACL
-+
- /**
-  * enum p9_cache_shortcuts - human readable cache preferences
-  * @CACHE_SC_NONE: disable all caches
+ 	reinit_completion(&ar->thermal.wmi_sync);
+ 	ret = ath10k_wmi_pdev_get_temperature(ar);
+ 	if (ret) {
+@@ -90,7 +96,8 @@ static ssize_t ath10k_thermal_show_temp(struct device *dev,
+ 	time_left = wait_for_completion_timeout(&ar->thermal.wmi_sync,
+ 						ATH10K_THERMAL_SYNC_TIMEOUT_HZ);
+ 	if (!time_left) {
+-		ath10k_warn(ar, "failed to synchronize thermal read\n");
++		ath10k_warn(ar, "failed to synchronize thermal read, not asking again until the firmware restarts\n");
++		ar->thermal.broken = true;
+ 		ret = -ETIMEDOUT;
+ 		goto out;
+ 	}
+diff --git a/drivers/net/wireless/ath/ath10k/thermal.h b/drivers/net/wireless/ath/ath10k/thermal.h
+index 1f4de9fbf2b30..d1fb5b958c37c 100644
+--- a/drivers/net/wireless/ath/ath10k/thermal.h
++++ b/drivers/net/wireless/ath/ath10k/thermal.h
+@@ -19,6 +19,8 @@ struct ath10k_thermal {
+ 	/* protected by conf_mutex */
+ 	u32 throttle_state;
+ 	u32 quiet_period;
++	/* the running firmware did not answer a temperature request */
++	bool broken;
+ 	/* temperature value in Celsius degree
+ 	 * protected by data_lock
+ 	 */
 -- 
 2.53.0
 
