@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916614;
-	b=1kcvJPYVjGfpTzJLjQSHEcQG4/m9p8GxJMwfkBr2JDUoIX2Fk/i1rM1zcqt1krj+IrYM
-	 1Hyna6qLebl2np78T5wLkVThf3sc4kz0NptZb8zhmLfmtQdQ/kkuPDcfivjt79dXP/WLy
-	 XsB23KSPpZjroXaLtb/R0SwIgYHtX4KuUZbc7YZJeieuDCO5LfSd1NNb/wlYCOX6yCSq/
-	 dG3B1xVTXScbqZ6Ua+DOx0q8AjPbi9+amodglWfBFBDeEITis4+wQpnsBx0k8QEFG66OS
-	 TP8zmI3Z+lAWj+kNPOUBmi+D5pw6tS6y9AeCwCuZMAtAqKpV9wcKolhpGwD0xU9Tupg==
+	t=1796916617;
+	b=2y0SDv6ackTEe9SHovS/SKYCwvU7xdz8YH8ViaLX/Y+SxoQebfFEcpKx7dWIjrnIz8RT
+	 S/gX+swVddnS4Mc/HXOPEbGW0ZmQQxuxvMs4s/m9c1FqczrpBwsDRSZKeYIC5+TIhmRTg
+	 Hnj3V8nugxhIyLGJYeJNl8+8om1F8I3TLygKf5k51QXPyxRGcV8cTZRUj5Rij86dkiwhj
+	 sc0ajOPCcBF6U9l5EWfUk6sjCRtuhD2T7vdQx2tv3vkzFWmLrZjcST+p2YHqEwtUK/mCQ
+	 aPpF4/tHsaOIvFlpTDY9Pg0QB+RNcGK857ia+b2RhkSjIALv938fixyufbGwLFT8O1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916614;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916617;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=gzLbpJbH7dl1ujt0tM0ZUVVPIkzg4W6ltHqSDXMSs9A=;
-	b=x24Lt8VJR5u5WqfG+d3Wy+qeNaCfZZiLRzLDXBib4HvLJHmNSwYIIgrhi4WUUHt2JhHd
-	 M/KK3KICcHCzVQCIhYORYkMi7CER8gB9kdo/ud8eKxaX2JjgzN1XSISvJbWHDRYidAxJg
-	 JSN78rJa0ouHWE13UlSeHlXNyMz0Vra3kJcqt4ZPn8vOSd54RYVc2owpQMfUJVBRcr0xs
-	 zWodNjYYgaE7dA9XNSNaWpFEV2UM1UwlcrAmi63JxHLs7Ce0MicKYCbi+r4paaRjRiy7f
-	 2gHCRqJ8BJ9otzndiqmRTy2PbRPco3K8idyi8l1AvYJJXm5mUgdNYa4XP+skrCKGgMQ==
+	bh=svtBYk7NB27K1yG24gOZ9WbjHf4XJtGsuAtMa8bIHHk=;
+	b=grXX1MUe0WjxEzy8SEne50xJBif+KCFwloI8ZEOIWl0Zdos55S5drGkf7b7qoqsZtFDS
+	 MfAd5FTIqam6mAWe4SUVOU0kf7hSvW+0EiSIzn7cWIIhxtYuVPrHEViH3qm6PPgkoFkkB
+	 7uvGL9TBOnbjSpAylKwGw31T/bhHCsqrLp2uOPLL3UQ2nWCvz4PxSylUxydgFA3E2L6sD
+	 kvspwSQlO1sI8AIN+iMu/XLDGiZj8og3JqtStPVNatcsE9aZa3HV+46U0K0xZNWfLxO2q
+	 2byp47YsByoWCwTdQO2uPZuSEp39XgbDpSPbgzuNS4Uu2rQOpXoxSivegWhC7BKLUig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1pqxYEkm;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0bVw5ZlE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 768E9606A32E;
-	Thu, 10 Dec 2026 15:30:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F2E7606A31A;
+	Thu, 10 Dec 2026 15:30:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1pqxYEkm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C542B1F00936;
-	Thu, 10 Dec 2026 15:30:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0bVw5ZlE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92F181F00A04;
+	Thu, 10 Dec 2026 15:30:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916614;
-	bh=gzLbpJbH7dl1ujt0tM0ZUVVPIkzg4W6ltHqSDXMSs9A=;
+	s=korg; t=1796916617;
+	bh=svtBYk7NB27K1yG24gOZ9WbjHf4XJtGsuAtMa8bIHHk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=1pqxYEkm+rOKzGvPxnXaw4pqpYdaWJGnN3kJDjsn/XqcWQPpCfnZNr2HbgrrQGdVc
-	 qcdg616Wk6S+hrrBs9WPAJB9uwMRwnVDGUHRasC7+hliXL3ltoEA1JnB0CBfPtg9Tp
-	 7bgxg7eGpF8IPF69KEfCYImxhzYplXSSrAC6MADA=
+	b=0bVw5ZlE/jTyswdYeu83FxbxxWujP1/bMUeFqNcpP26BWsnvrrGuetJP+psDb0epc
+	 jJf2fMkB6UwlwUV9LVgu195l15tPOuT5d0RwFf49f0vg5q0r19AQhsS5IYn7LKluwj
+	 ZFlMZvzcG7ZlWKubhn9NB2HOr6O6fPdsE4SaJIAI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Juan Parrado <jparrado1817@gmail.com>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
+	Jiaming Fan <fan.jiaming@hotmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 400/502] Input: xpad.c - add support for Hyperkin Xenon, Hori Taiko Controller DX, and 8BitDo M30
-Date: Thu, 10 Dec 2026 14:39:08 +0100
-Message-ID: <20261210134033.755312945@linuxfoundation.org>
+Subject: [PATCH 6.6 391/502] drm/amdgpu: unwind module init on failure
+Date: Thu, 10 Dec 2026 14:38:59 +0100
+Message-ID: <20261210134033.526371273@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -68,53 +68,71 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Juan Parrado <jparrado.1817@gmail.com>
+From: Jiaming Fan <fan.jiaming@hotmail.com>
 
-[ Upstream commit 9def7caa2e55d0c5708385ae0d0039e9eaa26c47 ]
+[ Upstream commit be94997dd5558a0e53bee97306d659e9327dcab9 ]
 
-Add specific support to various controllers:
-- HORI Taiko Controller DX
-- 8BitDo M30 Wired Controller for Xbox
-- Hyperkin Xenon Controller
+amdgpu_init() registers the ATPX handler with vga_switcheroo and
+allocates the ACPI XCC/NUMA info before it initializes KFD, but its
+error paths do not undo any of that:
 
-Signed-off-by: Juan Parrado <jparrado1817@gmail.com>
-Link: https://patch.msgid.link/20261109102127.9417-1-jparrado1817@gmail.com
+- when amdgpu_amdkfd_init() fails, only amdgpu_sync_fini() is called;
+- when pci_register_driver() fails, its result is returned as is, so
+  KFD, the ATPX handler, the ACPI info and the sync slab cache are all
+  left behind.
+
+A failed module init frees the module, so vga_switcheroo keeps a
+pointer to a handler in freed memory and /dev/kfd keeps file operations
+that point into it. A later amdgpu load cannot register its own ATPX
+handler, and vga_switcheroo_enable() calls into the stale one.
+
+The KFD path is easy to reach since KFD init failures are no longer
+ignored: kfd_init() returns -EINVAL for an out of range sched_policy or
+max_num_of_queues_per_device module parameter.
+
+Unwind in the reverse order of initialization, starting from the last
+step that succeeded, with the same calls and in the same order as
+amdgpu_exit().
+amdgpu_amdkfd_fini() is a no-op when KFD was not initialized, which
+covers the ignored -ENOENT case, and amdgpu_unregister_atpx_handler()
+only removes a handler that amdgpu registered itself.
+
+Fixes: 4259a25341ab ("amdkfd: Only ignore -ENOENT for KFD init failuires")
+Fixes: d38ceaf99ed0 ("drm/amdgpu: add core driver (v4)")
+Reviewed-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Jiaming Fan <fan.jiaming@hotmail.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit c2c34905fb40d3bddae0d2539830975781715e25)
 Cc: stable@vger.kernel.org
-Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-[ sashal: Adjusted the insertion context because three neighboring device IDs were absent. ]
+[ sashal: Scoped the new cleanup to pci_register_driver() failures because KFD initialization errors remain nonfatal. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/input/joystick/xpad.c | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/input/joystick/xpad.c b/drivers/input/joystick/xpad.c
-index 1f0fa308051f1..ae965f91b5d99 100644
---- a/drivers/input/joystick/xpad.c
-+++ b/drivers/input/joystick/xpad.c
-@@ -289,6 +289,7 @@ static const struct xpad_device {
- 	{ 0x0f0d, 0x00dc, "HORIPAD FPS for Nintendo Switch", MAP_TRIGGERS_TO_BUTTONS, XTYPE_XBOX360 },
- 	{ 0x0f0d, 0x0151, "Hori Racing Wheel Overdrive for Xbox Series X", 0, XTYPE_XBOXONE },
- 	{ 0x0f0d, 0x0152, "Hori Racing Wheel Overdrive for Xbox Series X", 0, XTYPE_XBOXONE },
-+	{ 0x0f0d, 0x01b1, "HORI Taiko Controller DX", 0, XTYPE_XBOX360 },
- 	{ 0x0f30, 0x010b, "Philips Recoil", 0, XTYPE_XBOX },
- 	{ 0x0f30, 0x0202, "Joytech Advanced Controller", 0, XTYPE_XBOX },
- 	{ 0x0f30, 0x8888, "BigBen XBMiniPad Controller", 0, XTYPE_XBOX },
-@@ -406,6 +407,7 @@ static const struct xpad_device {
- 	{ 0x294b, 0x3404, "Snakebyte GAMEPAD RGB X", 0, XTYPE_XBOXONE },
- 	{ 0x2993, 0x2001, "TECNO Pocket Go", 0, XTYPE_XBOX360 },
- 	{ 0x2dc8, 0x2000, "8BitDo Pro 2 Wired Controller fox Xbox", 0, XTYPE_XBOXONE },
-+	{ 0x2dc8, 0x200a, "8BitDo M30 Wired Controller for Xbox", MAP_SHARE_BUTTON, XTYPE_XBOXONE },
- 	{ 0x2dc8, 0x201e, "8BitDo Pro 2 Wired Controller for Xbox", MAP_SHARE_BUTTON, XTYPE_XBOXONE },
- 	{ 0x2dc8, 0x3106, "8BitDo Ultimate Wireless / Pro 2 Wired Controller", 0, XTYPE_XBOX360 },
- 	{ 0x2dc8, 0x3109, "8BitDo Ultimate Wireless Bluetooth", 0, XTYPE_XBOX360 },
-@@ -413,6 +415,7 @@ static const struct xpad_device {
- 	{ 0x2dc8, 0x310b, "8BitDo Ultimate 2 Wireless Controller", 0, XTYPE_XBOX360 },
- 	{ 0x2dc8, 0x6001, "8BitDo SN30 Pro", 0, XTYPE_XBOX360 },
- 	{ 0x2e24, 0x0652, "Hyperkin Duke X-Box One pad", 0, XTYPE_XBOXONE },
-+	{ 0x2e24, 0x072e, "Hyperkin Xenon Controller", MAP_SHARE_BUTTON, XTYPE_XBOXONE },
- 	{ 0x2e24, 0x1688, "Hyperkin X91 X-Box One pad", 0, XTYPE_XBOXONE },
- 	{ 0x2e95, 0x0504, "SCUF Gaming Controller", MAP_SHARE_BUTTON, XTYPE_XBOXONE },
- 	{ 0x31e3, 0x1100, "Wooting One", 0, XTYPE_XBOX360 },
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
+index 1f8171c148ee6..72170c279df3a 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
+@@ -2932,8 +2932,17 @@ static int __init amdgpu_init(void)
+ 	amdgpu_amdkfd_init();
+ 
+ 	/* let modprobe override vga console setting */
+-	return pci_register_driver(&amdgpu_kms_pci_driver);
++	r = pci_register_driver(&amdgpu_kms_pci_driver);
++	if (r)
++		goto error_fini_kfd;
++
++	return 0;
+ 
++error_fini_kfd:
++	amdgpu_amdkfd_fini();
++	amdgpu_acpi_release();
++	amdgpu_unregister_atpx_handler();
++	amdgpu_fence_slab_fini();
+ error_fence:
+ 	amdgpu_sync_fini();
+ 
 -- 
 2.53.0
 
