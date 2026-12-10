@@ -1,53 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915589;
-	b=z+RVZltr3ekY1mpJwPQrmbCbmvynD9hR9CASgAcoxsAj/zd8jlEsXhZohW8hgezzhjIy
-	 WwIaHYrVtkCQQ3+mmQBX+6vd73wOTxQJopyJ/U4Tr4eVmMCs3tzqlU/kjpjvwTo9l8WIN
-	 yIqzezSNDlcFVFmUXyoaHi2nHSO0tVkf+HWIT8FHWHYcuQpVBaacBdumbXXdDrCONJu9L
-	 L4fA7/bYWsU7XDARlieO74+/7IioVKnOfQLK3+L1y3PW+TzMDxM9s6at26NSHHZTjwvci
-	 CSl/VX+RcWPytb6CB3wfRLs35TxVwGSh0/HPO4OnsF9jbx1mIcOX91K8anSaIXcAesg==
+	t=1796915592;
+	b=SF6ZrIbNkKTGGYvovur+C7kgLHTTl/ZuRBbWzyP+fOXsuoQ/PlgsTODVrExH9PHPLw/1
+	 e99NlL9v5Qlz0Nq7ujxqsJB6fpmyiK/JDrshslXhn1HaX5Pioh0bsFLLCO0yPbel5XF4n
+	 ftADGXWJ1XpMV+ILnN+/wJinhng7BWlYn1LShGSdxHPraz8EuICw0SzLwUynIbX9Rvd+F
+	 iIEPFos6qt3NC8EvMM1oycN1XRboJzCggPQcPyAXgGKYl8fovMub78ZtoLBU+yI8BXFZ8
+	 qDO4HafBopkdUWLBzQgEQhL+sWTm2R6XX1lO7tyXb4F0WrJvdgYIV2fLDkdMkk2j5WQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915589;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915592;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=HRvQdVe7pu2fTV8w7q4n9vZYDiveLt3wztg1WyKIOFI=;
-	b=q1uaFGgC+HH5F7wncKgRNeCcpBj2HP/XYVPz78XbWIqvknLSBHdk76QB11s0SxzIzfyy
-	 tCmrtUCbf3lPbOLxqI1G3cH9AwbRdFqTC5QwMKFr14siLU3OrHkNxCu1t03rDbz8/5cbu
-	 dQAzbWe/vrwDX+AMXcGjENlTNujMk0nBPSrPVGeL0UYw6c10p74c25HJ3lX5xHduab8R7
-	 k9OjxPzHoMOVIJcfn1FhSn77heGSxGl6T3vn/Wkkihz40osVWdoEiEo0lxJzItcEvmiVp
-	 KUXslNj5U16gRBSQYbsevV2zhjUQsgVNXSLqlShaxxJNZ7gtSqhM5cSkAeXt2s9OAYQ==
+	bh=gKU5sv2DjClAEUEJYoAQ7DpXlTQcTPFc8xi1F1Tv18c=;
+	b=g3xHG1LR5ZBIggVljOoBHGt8tD6xEkE1e63OAiJAhG2C5c13dQjz9g0vr2arRZuIBfIA
+	 hnnwTUApLO3tlKVSNx8ZX+ZG4QngGNmH4VVHY4eaqv2nMHqLN9XXgwIZK5byT5tkJkKS7
+	 82PyKErEr1ymqOr3DOsLp+zRSTJU4n2H9Xo5zA29ZcDrQK3IjOttN6UCZwaazVBgylpBM
+	 ag4bUTZSVe3pKFi7e0/Gb791RRSC3Bxq/F/icW8dhusBubkPnEB/zTr6sgu3w6fraf9Tp
+	 hG+WdP+kh2280/pUumPA50jpTSnt7C2Vs7RuyO1Uhg+a+molca7X8gkyGtjS59GjMBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2UgNRWu9;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=krap+5vi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFA4C606A32D;
-	Thu, 10 Dec 2026 15:13:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41F38606A31D;
+	Thu, 10 Dec 2026 15:13:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2UgNRWu9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1C8D1F0092B;
-	Thu, 10 Dec 2026 15:13:08 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=krap+5vi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A0DA1F00936;
+	Thu, 10 Dec 2026 15:13:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915589;
-	bh=HRvQdVe7pu2fTV8w7q4n9vZYDiveLt3wztg1WyKIOFI=;
+	s=korg; t=1796915592;
+	bh=gKU5sv2DjClAEUEJYoAQ7DpXlTQcTPFc8xi1F1Tv18c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=2UgNRWu9xoKfD+ocfQnrAPHfv2aj7ieZvNk4JDr1jz20dalKtXRiEHwSqIFSg0TLe
-	 VjD2Jgz+h3cjtJM2EaCp1Z4hyVSGxRtzWcbePiJJfpAlDAvTvdWqf1v0kLlxvKvDq1
-	 mp4qQRpxpdAnW1H5VvmTeP7qSeoUd95fTuIAZboU=
+	b=krap+5viKWRlreLZM9FsG0tYm/pHNvBEOkgPWeTZfuP0Nn/iUgkab//OmQRqY9rZ9
+	 LFDQUkjdONFU+DScxUYmccvicSbhtHv91mXGj3oC7iza76aCLsZjIzzkOI1HBUy4vb
+	 c3pW2rKqFF1HbbS5u792S9Ij+vCkVs/8CS3BC/2o=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Julian Anastasov <ja@ssi.bg>,
-	Axel Mierczuk <axel.mierczuk@1password.com>,
-	Pablo Neira Ayuso <pablo@netfilter.org>,
+	Paul Moses <p@1g4.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Athira Rajeev <atrajeev@linux.vnet.ibm.com>,
+	Ian Rogers <irogers@google.com>,
+	Ingo Molnar <mingo@redhat.com>,
+	James Clark <james.clark@linaro.org>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Arnaldo Carvalho de Melo <acme@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 087/502] ipvs: skip cport 0 connections in ip_vs_conn_out_get()
-Date: Thu, 10 Dec 2026 14:33:55 +0100
-Message-ID: <20261210134025.504435148@linuxfoundation.org>
+Subject: [PATCH 6.6 061/502] perf record: Reject CPU indices equal to the mask size
+Date: Thu, 10 Dec 2026 14:33:29 +0100
+Message-ID: <20261210134024.788782796@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -69,52 +78,59 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Axel Mierczuk <axel.mierczuk@1password.com>
+From: Paul Moses <p@1g4.org>
 
-[ Upstream commit 5c8d6e2596e0935e2ace0b94e86ffb99e8434cd9 ]
+[ Upstream commit 82b4a28e758816365405e01d9ed09027d13ef77a ]
 
-ip_vs_conn_out_get() does not filter templates. A template with
-cport 0 is matched by a packet sent to client port 0 that traverses
-the out hook, and handle_response() then runs ip_vs_set_state() and
-the timeout update on a connection that must never see packets. A
-backup server receives such templates over the unauthenticated sync
-protocol. An ordinary connection scheduled for a client that uses
-source port 0 has cport 0 as well and is matched the same way.
+record__mmap_cpu_mask_init() rejects CPU indices greater than nbits but
+accepts nbits itself. Valid indices end at nbits - 1. When nbits is a
+multiple of BITS_PER_LONG, __set_bit() accesses the word immediately past
+the bitmap allocation.
 
-Apply the rule used by __ip_vs_conn_in_get(): a lookup for client
-port 0 matches only connections flagged IP_VS_CONN_F_NO_CPORT, which
-still wait for their cport, and a lookup for a nonzero client port
-matches only connections without this flag. Test p->vport, which was
-already compared with cp->cport, instead of reading cp->cport again.
+User specified recording thread masks reach this write before they are
+intersected with the selected CPU mask. For example, an affinity mask
+containing CPU 64 overruns a bitmap allocated for 64 possible CPUs.
 
-ip_vs_ftp_out() relies on the first case: it looks up the data
-connection with client port 0 to find the IP_VS_CONN_F_NO_CPORT entry
-created for an earlier PASV or EPSV reply. That lookup keeps working.
+==40343==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7bbab4000018 at pc 0x6195de57af45 bp 0x7ffe25545d20 sp 0x7ffe25545d18
+READ of size 8 at 0x7bbab4000018 thread T0
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Reject indices greater than or equal to nbits before setting a bit.
+
+Fixes: cbd7bfc7fd99acdd ("tools/perf: Fix out of bound access to cpu mask array")
+Signed-off-by: Paul Moses <p@1g4.org>
+Acked-by: Namhyung Kim <namhyung@kernel.org>
+Cc: Adrian Hunter <adrian.hunter@intel.com>
+Cc: Alexander Shishkin <alexander.shishkin@linux.intel.com>
+Cc: Athira Rajeev <atrajeev@linux.vnet.ibm.com>
+Cc: Ian Rogers <irogers@google.com>
+Cc: Ingo Molnar <mingo@redhat.com>
+Cc: James Clark <james.clark@linaro.org>
+Cc: Jiri Olsa <jolsa@kernel.org>
+Cc: Mark Rutland <mark.rutland@arm.com>
+Cc: Namhyung Kim <namhyung@kernel.org>
+Cc: Peter Zijlstra <peterz@infradead.org>
 Cc: stable@vger.kernel.org
-Suggested-by: Julian Anastasov <ja@ssi.bg>
-Signed-off-by: Axel Mierczuk <axel.mierczuk@1password.com>
-Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
-[ sashal: adapted to the older flat hash-chain loop in ip_vs_conn_out_get(); the condition there still carries cp->ipvs == p->ipvs ]
+Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/netfilter/ipvs/ip_vs_conn.c | 2 ++
- 1 file changed, 2 insertions(+)
+ tools/perf/builtin-record.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/net/netfilter/ipvs/ip_vs_conn.c b/net/netfilter/ipvs/ip_vs_conn.c
-index aa057130653ab..a07b83eece131 100644
---- a/net/netfilter/ipvs/ip_vs_conn.c
-+++ b/net/netfilter/ipvs/ip_vs_conn.c
-@@ -426,6 +426,8 @@ struct ip_vs_conn *ip_vs_conn_out_get(const struct ip_vs_conn_param *p)
- 		if (p->cport == sport && cp->af == p->af &&
- 		    ip_vs_addr_equal(p->af, p->vaddr, &cp->caddr) &&
- 		    ip_vs_addr_equal(p->af, p->caddr, saddr) &&
-+		    (!p->vport ^
-+		     (!(cp->flags & IP_VS_CONN_F_NO_CPORT))) &&
- 		    p->protocol == cp->protocol &&
- 		    cp->ipvs == p->ipvs) {
- 			if (!__ip_vs_conn_get(cp))
+diff --git a/tools/perf/builtin-record.c b/tools/perf/builtin-record.c
+index 30e57aae7f252..492c8568ff179 100644
+--- a/tools/perf/builtin-record.c
++++ b/tools/perf/builtin-record.c
+@@ -3532,8 +3532,8 @@ static int record__mmap_cpu_mask_init(struct mmap_cpu_mask *mask, struct perf_cp
+ 		return 0;
+ 
+ 	perf_cpu_map__for_each_cpu_skip_any(cpu, idx, cpus) {
+-		/* Return ENODEV is input cpu is greater than max cpu */
+-		if ((unsigned long)cpu.cpu > mask->nbits)
++		/* Return ENODEV if the CPU index is outside the mask. */
++		if ((unsigned long)cpu.cpu >= mask->nbits)
+ 			return -ENODEV;
+ 		__set_bit(cpu.cpu, mask->bits);
+ 	}
 -- 
 2.53.0
 
