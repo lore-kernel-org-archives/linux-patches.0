@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914419;
-	b=kjm4AdrS0bgXhARbelTZziteoDdixZoITGlRlKw7sYn6+KIee8VCTPJO1y+PyxYnZILC
-	 deLUbJ3jrMauAzm5AK02UetC3w1hP6IneCTe8VZj4fLNLYvwpE3B9EWQYifrHYmV2ueaD
-	 kFx+bpqndverARpmkdcwY5jbjzqBdzL1WozzkGq+tJ5CxX48WUMeH0zZBZenKxg+Nrcdm
-	 ZlJp2hvvwxKtdCMg3V8N2n1cfwhx7HigdhEtDx9y1NtiskZMlwdq/giS5AWdAJ4En5Cdv
-	 0IeoWvWZXPMl1k/zQZxFUxfQTCdY0ppCHTQJseuXAchnH+3a01A61TKJR1x9XA2f0zg==
+	t=1796914421;
+	b=QRZKhe63JlKq4mW8Mu6LS4vqhoG3USizng1iTQCJ9ElROx5Wdv+6uJ0fTvjJN39z0BDG
+	 vCZQRgHaA43E90KbsOW5U1uAPubxxXQSpFH9f+sD2inQjxH5zZ/dr0YJFLWQraVD02EO8
+	 GyPSX7WEmZ+rjWelMe3GBWLbX1YPm5Vjm++WGv7erY4eFMVOERLXWMrptZpYeMkHgY08J
+	 11f6GwoE22rCnnKOWLaTK4m+2z16i3TOpk1xLB1JkCvqlOx9jfYWsw+gqOHFvT78TGpF0
+	 qR52/ujKScmScrZIWXRKINiu+bKm+gk1VlW0fjM8+2ipnHdpvD5U98Syu/OWjnTiQ0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914419;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914421;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=D4OuD3r81RAIqmnH8UkSvGwWhGbPMGx087w0kaGSjvU=;
-	b=NTMkS0F8gpP3yNakuH1Zg9X/l5V3FuwMko2LcqGbII65Lws9uF1DP0i3qUcL741mi1IS
-	 YW/QJY1b2ZQ77v45ZLdKI+4sYMfXxE5HkoFeUmIAAS1SICk2JxSlWvjhIBs9muIUOLbk2
-	 tj7cgceHhI9dxjc6rIOYJDAec0kpVeZW8tqN9A6VGfL8mdREDNJH2J4REob/of/Wnzs3A
-	 xW5miKVQrt5C2duAJsSj4zG0T9+gslzbGX5WZCyHdxDx4DgGmiGEcXkUoC//a4Kf9ngHQ
-	 pMGFr+QqhsZDn4GaKME5B9dtli/DxAfUYSlymrNkooEeXpUAAx7yT9s5yLYNttkK3Nw==
+	bh=g7JtfXd+0Ine0ntzFLx2Ygax3R7jHUmgQOKELGlU44I=;
+	b=u8BGUppyWkt0rTDaxuRV7FKvpA0OboWdrMFS5ubcbseW1HSqpI4B/ov158Db1uFuclfH
+	 MI/AbnSv4pghj1Sa2IbqGDDXu9uXzthUcXI2Suooy4Ju4tb38vHTf/S9wYNFIxWeBylgv
+	 506H3/u8vR5VL1x++rxeJ0wrYHotzo9BC9xLpg+4fJs5P55t1JWeEj7liETGWJJPgg57Z
+	 hlSgP6alEMEY6tDuQ+9oO7pljzb+44i0oL1GalGXsbmQZJXwkPlL31K3luvqmE/HFFX6X
+	 +qy+xfInLHcVw3W3bktyw0rQS13rnJGvhvH77z8BhiKj/uD0hJ8f10uvtMObVNInyCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Nz6/OKx+";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RmU2jNtq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6788606A31A;
-	Thu, 10 Dec 2026 14:53:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE1E4606A31D;
+	Thu, 10 Dec 2026 14:53:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Nz6/OKx+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 43F511F0092B;
-	Thu, 10 Dec 2026 14:53:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RmU2jNtq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C80F1F00936;
+	Thu, 10 Dec 2026 14:53:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914418;
-	bh=D4OuD3r81RAIqmnH8UkSvGwWhGbPMGx087w0kaGSjvU=;
+	s=korg; t=1796914421;
+	bh=g7JtfXd+0Ine0ntzFLx2Ygax3R7jHUmgQOKELGlU44I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Nz6/OKx+43NJVk3pjcwKLWITM7cmtP4ul6VsNc04X9fUexHhuLhEcP184YJ9w0J/v
-	 nRV1eLzfH85dHU3jGYsN7WPYQjgQz8+MNq/tAALgIUbOoPwOCuT3XYF9s4ZRnaVXkh
-	 si9xBBI5p3S0mSxkn30vHHPJyhTfWaKUSXK/bong=
+	b=RmU2jNtqh4QJww+7DN2wuZYI1bfM1GQQdN6T0/LxCp4ex5hKN+8hDhqZP/9AlaEHl
+	 X3tgTd9C7EdSMeQL0r20KxG/y28U1X5013bdeXYbnSO878ShzBQiWd6lBdOZcJDdG+
+	 dRaiyCJbH1l3z/LtvPaQG6+yi8KAWyVFM1HAdgns=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Avi Weiss <thnkslprpt@gmail.com>,
-	Alexei Starovoitov <ast@kernel.org>,
+	Fernando Fernandez Mancera <fmancera@suse.de>,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 260/592] bpf: Prevent reopening BPF token inodes
-Date: Thu, 10 Dec 2026 14:35:31 +0100
-Message-ID: <20261210134039.091938866@linuxfoundation.org>
+Subject: [PATCH 6.12 225/592] netfilter: synproxy: prevent unbounded recursion in transmit path
+Date: Thu, 10 Dec 2026 14:34:56 +0100
+Message-ID: <20261210134038.176698274@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -68,48 +68,86 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Avi Weiss <thnkslprpt@gmail.com>
+From: Fernando Fernandez Mancera <fmancera@suse.de>
 
-[ Upstream commit 290165095b08c2245d751f9d4a188b5e602c2bb2 ]
+[ Upstream commit 62d0ccd038ec03544d10da71ce8115a252ca9d88 ]
 
-bpf_token_create() assigns bpf_token_fops to the inode,
-but initializes private_data only on the original token
-file. Reopening the token through /proc/self/fd/N creates
-another file with the same operations and NULL
-private_data. Reading its fdinfo or using it as a BPF
-token can dereference the NULL pointer.
+Packets generated at synproxy_send_tcp() and synproxy_send_tcp_ipv6()
+are handled by ip_local_out() and ip6_local_out) which traverse
+LOCAL_OUT and POST_ROUTING. As SYNPROXY hooks are registered on
+POST_ROUTING, a payload mangling rule at OUTPUT with priority raw can
+rewrite the generated ACK to SYN|ACK before conntrack sees it.
 
-Keep the inode's default file operations so fresh opens
-fail with -ENXIO. The original token file continues to use
-bpf_token_fops, while duplicated and transferred token
-descriptors remain valid.
+This leaves the conntrack state in SYN_RECV state and synproxy sends two
+more ACKs repeating the cycle until the IRQ stack guard page is hit:
 
-Reproduced on x86-64 using virtme-ng. The fresh open
-succeeded before the change and returned -ENXIO afterward.
-Also tested all three ordinary open modes, O_PATH,
-dup(), SCM_RIGHTS and token FD lifetime.
+  BUG: IRQ stack guard page was hit
+  Oops: stack guard page: 0000 [#1] SMP NOPTI
+   synproxy_send_tcp
+   ipv4_synproxy_hook
+   nf_hook_slow
+   ip_output
+   ipv4_synproxy_hook
+   ...
 
-Fixes: 35f96de04127 ("bpf: Introduce BPF token object")
-Signed-off-by: Avi Weiss <thnkslprpt@gmail.com>
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261115082641.131459-1-thnkslprpt@gmail.com
+Fix this by applying the per-CPU xmit recursion limit. Note that this
+cannot be triggered with iptables as it is not possible to modify the
+TCP flags from raw priority.
+
+Fixes: ad49d86e07a4 ("netfilter: nf_tables: Add synproxy support")
+Signed-off-by: Fernando Fernandez Mancera <fmancera@suse.de>
+Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/bpf/token.c | 1 -
- 1 file changed, 1 deletion(-)
+ net/netfilter/nf_synproxy_core.c | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
-diff --git a/kernel/bpf/token.c b/kernel/bpf/token.c
-index 26057aa135039..1951507775af5 100644
---- a/kernel/bpf/token.c
-+++ b/kernel/bpf/token.c
-@@ -163,7 +163,6 @@ int bpf_token_create(union bpf_attr *attr)
- 		return PTR_ERR(inode);
+diff --git a/net/netfilter/nf_synproxy_core.c b/net/netfilter/nf_synproxy_core.c
+index 309bee4e1ed65..3da11279cd100 100644
+--- a/net/netfilter/nf_synproxy_core.c
++++ b/net/netfilter/nf_synproxy_core.c
+@@ -20,6 +20,7 @@
+ #include <net/netfilter/nf_conntrack_synproxy.h>
+ #include <net/netfilter/nf_conntrack_zones.h>
+ #include <net/netfilter/nf_synproxy.h>
++#include <net/netfilter/nf_recursion.h>
  
- 	inode->i_op = &bpf_token_iops;
--	inode->i_fop = &bpf_token_fops;
- 	clear_nlink(inode); /* make sure it is unlinked */
+ static DEFINE_MUTEX(synproxy_mutex);
  
- 	file = alloc_file_pseudo(inode, path.mnt, BPF_TOKEN_INODE_NAME, O_RDWR, &bpf_token_fops);
+@@ -438,7 +439,16 @@ synproxy_send_tcp(struct net *net,
+ 		nf_conntrack_get(nfct);
+ 	}
+ 
++	local_bh_disable();
++	if (nf_dev_xmit_recursion()) {
++		local_bh_enable();
++		goto free_nskb;
++	}
++
++	nf_dev_xmit_recursion_inc();
+ 	ip_local_out(net, nskb->sk, nskb);
++	nf_dev_xmit_recursion_dec();
++	local_bh_enable();
+ 	return;
+ 
+ free_nskb:
+@@ -857,7 +867,16 @@ synproxy_send_tcp_ipv6(struct net *net,
+ 		nf_conntrack_get(nfct);
+ 	}
+ 
++	local_bh_disable();
++	if (nf_dev_xmit_recursion()) {
++		local_bh_enable();
++		goto free_nskb;
++	}
++
++	nf_dev_xmit_recursion_inc();
+ 	ip6_local_out(net, nskb->sk, nskb);
++	nf_dev_xmit_recursion_dec();
++	local_bh_enable();
+ 	return;
+ 
+ free_nskb:
 -- 
 2.53.0
 
