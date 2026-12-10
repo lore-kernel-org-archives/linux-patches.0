@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916502;
-	b=FUc7zx09ORKElybBEtDuzdyIs5t41mKuWYo2XrohCn5wrFO7T8skAUCh5lNUi5s0vSgI
-	 9brQp5obrLypmffCunQvT0Q5kGDDKXXMaa2Gig/+P9NWqIG1GJF/tI/myRjRYuT7K4zCC
-	 7ttx7I7fE29jOHxF7W2BGTTgCg8Yy3f8nq5+PTu3/2IVu7FDfWe3sVq8mvABRltkAf6BG
-	 J9lfv6fc9euWqKAtRmc06d5fEliUwg6JuEUqh68xGaiqW0uSOGvvuU3FLkytXHOiLSurR
-	 E4/EXTKJLLdtS1FtUOqvp68P5qGz88fMBzryxpU/LLu7hYU4sy9L4KnY4YQCuCQw5Cg==
+	t=1796916505;
+	b=CYy79Hv1BzPjVT3GAC8b2SCDPmU/BpH4YYSpWC/vNUy14ygGp41sFn3oGrfuC7c2HLbf
+	 UDfuy4G2mVEtOq4JgkY8ktlsjmHjvXl2IYSY5DbH2t9JIelo4c4fTG2UpBAKCO0xvspoY
+	 BN8P3wUEODjz++MJPRNb4S1AexkEJ2ZdKHGZJw94koigSW4NFDei1nnPfA7BFmZFnFcDV
+	 EvxHrj6bDnjKk7du+I6Hd+r0dtaRHeSmN5Mc7SpKQGbimBowVVt55YzrXi9ci7g+pYi74
+	 iPvoJwb+wScQZGaxTQ+3P+uMn0nnzhcnArAOzLI1g7CMIuQ/FaPJuzFiQvp4wDt+OkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916502;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916505;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=tkirqwMsttiYjhok1yvj6Ik5ySDQsTmnDWwPSjZftd8=;
-	b=FqFsWdjLvcQaEJTBNigpfC0w/ugpv+xn7ahNT7LYSFyZlH42PSxm5ko3gk4ORrUtKUb0
-	 eK0nSoWmceQXtIxW3ZJEE1n+RmYZDOqsjffqya+WDEmYiDumNl9ThlsL0v4Geod/k6b3E
-	 Q9/TfFl5aQ43ODbtty0F78RTUULucbXOcPd0DY1KIcT8KZg/XGSa560JfBaytCxCg2Etb
-	 buPH63FG+wfpnF6SephWO0uwQgdHsriswC/tVCEu2qps6L4tGGlMds1bfHPLF+sBsrBbA
-	 ZuPhi+ouc//eQ2vLX22/b2WjppW8AKB2PEnkIum9qRQ8L6cfcKketJCzHUlhGdp7kiA==
+	bh=sjeTb3QDyJrIkPNGP6QdslKGTt/uRvH62QU226th1xw=;
+	b=nJ+KLr0FPF4+/AIBxPyTHN4eCzq5tpH9DiBKTGOsB8GgcKOpot3pI2id9ERODYsR7VF4
+	 Yky62n+1/RotghdrUe+SvLA9u/mjNZSHPUnSxET1OohquM7s7oZsYaI3vMmhV7+WiL4BM
+	 1j5E7xXlpXvVNqhZgC54P++bYAqn0Btqh1QgmcslJTzjY1yvgPr8ydWdeuQ+gmGCMfh3r
+	 Fq975pezqW4lfabyxU0k0FK4NxlnEb55zLWIBQrLXFsGDIXc+CaN55VrghnlvUwHYfC1D
+	 0Ph+jvGpt5BjaAW0qPK9Jxx8FQvHw6qhCvbbaAaJZy9HiDAsY88BsnCb8rSjrRN61XQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="A/6VAt1x";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=x2rsjCCN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFF07606A31D;
-	Thu, 10 Dec 2026 15:28:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 194FD606A31D;
+	Thu, 10 Dec 2026 15:28:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=A/6VAt1x
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 494E01F00A06;
-	Thu, 10 Dec 2026 15:28:21 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=x2rsjCCN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A1801F00A25;
+	Thu, 10 Dec 2026 15:28:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916501;
-	bh=tkirqwMsttiYjhok1yvj6Ik5ySDQsTmnDWwPSjZftd8=;
+	s=korg; t=1796916504;
+	bh=sjeTb3QDyJrIkPNGP6QdslKGTt/uRvH62QU226th1xw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=A/6VAt1xQR7vLoGmU3WVCcH5xJFZKorJmgjtMUpxmR1oZkiA2PA2wGktkQzlECjgN
-	 UkAGjQdBc18+nYzqgLscONspb+YZon65jMx4go+F5iZorhqZYsfYLPlZyx7wGNoaOD
-	 TEtju/uvkrbXhLbZV6PNze374qymsvCOWiOu/XGs=
+	b=x2rsjCCNAn87zzUMJQk0/UOpPVqkNywRgSrJgqwapb5I3Ye8s+iIcE+0RQtnadSoN
+	 sKKzIdd5xNFaDW9o+qYgEa4XQWWphzTt++sOqLCZPuFeavV7K0iOk2byAvBySrSzL7
+	 DNGGR7eO1rdsSSf0KeImuiKOA9m2iIUkO+8MrCYo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Tariq Toukan <tariqt@nvidia.com>,
-	Gal Pressman <gal@nvidia.com>,
-	Cosmin Ratiu <cratiu@nvidia.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Emily Deng <Emily.Deng@amd.com>,
+	Philip Yang <Philip.Yang@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 349/502] net/mlx5e: SHAMPO: Do not merge packets with different kTLS RX state
-Date: Thu, 10 Dec 2026 14:38:17 +0100
-Message-ID: <20261210134032.425285725@linuxfoundation.org>
+Subject: [PATCH 6.6 392/502] drm/amdkfd: Fix partial migrate issue
+Date: Thu, 10 Dec 2026 14:39:00 +0100
+Message-ID: <20261210134033.551360203@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -70,61 +69,90 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Tariq Toukan <tariqt@nvidia.com>
+From: Emily Deng <Emily.Deng@amd.com>
 
-[ Upstream commit e421df3c838692c0c3503768ec3c9183f6df77aa ]
+[ Upstream commit b5f022fe8ec58540e29a32e328f89b7298f70313 ]
 
-HW-GRO (SHAMPO) sessions are not terminated by HW when the kTLS RX
-offload indication in the CQE changes. The driver applies the offload
-metadata of the first packet in the session only, so ciphertext and
-plaintext can end up in the same skb under a single skb->decrypted
-indication, and resync requests carried by non-first packets are lost.
+For partial migrate from ram to vram, the migrate->cpages is not
+equal to migrate->npages, should use migrate->npages to check all needed
+migrate pages which could be copied or not.
 
-Do not merge a CQE whose decryption state differs from skb->decrypted,
-which the first packet of the session sets. Never merge a CQE that
-carries a resync request or a TLS error, so that each of them starts a
-session and is handled.
+And only need to set those pages could be migrated to migrate->dst[i], or
+the migrate_vma_pages will migrate the wrong pages based on the migrate->dst[i].
 
-The failure was reproduced on ConnectX-7 with HW GRO and kTLS RX offload
-on and 0.3% loss added by netem on the sender's egress: TlsDecryptError
-increased and the receiving sockets failed with EBADMSG. With this
-patch, TlsDecryptError stays 0.
+v2:
+Add mpages to break the loop earlier.
 
-Fixes: 92552d3abd32 ("net/mlx5e: HW_GRO cqe handler implementation")
-Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
-Reviewed-by: Gal Pressman <gal@nvidia.com>
-Reviewed-by: Cosmin Ratiu <cratiu@nvidia.com>
-Link: https://patch.msgid.link/20261118144042.1916204-1-tariqt@nvidia.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ sashal: Moved the TLS check from the SHAMPO merge helper into the receive handler, where it uses skb->decrypted directly. ]
+v3:
+Uses MIGRATE_PFN_MIGRATE to identify whether page could be migrated.
+
+v4:
+Correct the error part.
+
+Signed-off-by: Emily Deng <Emily.Deng@amd.com>
+Reviewed-by: Philip Yang<Philip.Yang@amd.com>
+Suggested-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Stable-dep-of: 8cd5429d429e ("drm/amdkfd: Don't reuse a VRAM page that is still referenced")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/mellanox/mlx5/core/en_rx.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ drivers/gpu/drm/amd/amdkfd/kfd_migrate.c | 22 ++++++++++++++--------
+ 1 file changed, 14 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
-index 5df1ec397ddac..566188bf3c63a 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
-@@ -2383,6 +2383,18 @@ static void mlx5e_handle_rx_cqe_mpwrq_shampo(struct mlx5e_rq *rq, struct mlx5_cq
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_migrate.c b/drivers/gpu/drm/amd/amdkfd/kfd_migrate.c
+index 912209fd7dd7d..3a294f8c9caf7 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_migrate.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_migrate.c
+@@ -282,10 +282,11 @@ svm_migrate_copy_to_vram(struct kfd_node *node, struct svm_range *prange,
+ 			 struct migrate_vma *migrate, struct dma_fence **mfence,
+ 			 dma_addr_t *scratch, uint64_t ttm_res_offset)
+ {
+-	uint64_t npages = migrate->cpages;
++	uint64_t npages = migrate->npages;
+ 	struct amdgpu_device *adev = node->adev;
+ 	struct device *dev = adev->dev;
+ 	struct amdgpu_res_cursor cursor;
++	uint64_t mpages = 0;
+ 	dma_addr_t *src;
+ 	uint64_t *dst;
+ 	uint64_t i, j;
+@@ -299,14 +300,16 @@ svm_migrate_copy_to_vram(struct kfd_node *node, struct svm_range *prange,
  
- 	stats->gro_match_packets += match;
+ 	amdgpu_res_first(prange->ttm_res, ttm_res_offset,
+ 			 npages << PAGE_SHIFT, &cursor);
+-	for (i = j = 0; i < npages; i++) {
++	for (i = j = 0; (i < npages) && (mpages < migrate->cpages); i++) {
+ 		struct page *spage;
  
-+#ifdef CONFIG_MLX5_EN_TLS
-+	if (*skb && match) {
-+		u8 tls_offload = get_cqe_tls_offload(cqe);
-+
-+		/* Only the first CQE sets skb->decrypted and handles TLS
-+		 * resync requests and errors.
-+		 */
-+		if (unlikely(tls_offload > CQE_TLS_OFFLOAD_DECRYPTED) ||
-+		    (tls_offload == CQE_TLS_OFFLOAD_DECRYPTED) != (*skb)->decrypted)
-+			match = false;
-+	}
-+#endif
- 	if (*skb && (!match || !(mlx5e_hw_gro_skb_has_enough_space(*skb, data_bcnt)))) {
- 		match = false;
- 		mlx5e_shampo_flush_skb(rq, cqe, match);
+-		dst[i] = cursor.start + (j << PAGE_SHIFT);
+-		migrate->dst[i] = svm_migrate_addr_to_pfn(adev, dst[i]);
+-		svm_migrate_get_vram_page(prange, migrate->dst[i]);
+-		migrate->dst[i] = migrate_pfn(migrate->dst[i]);
+-
++		if (migrate->src[i] & MIGRATE_PFN_MIGRATE) {
++			dst[i] = cursor.start + (j << PAGE_SHIFT);
++			migrate->dst[i] = svm_migrate_addr_to_pfn(adev, dst[i]);
++			svm_migrate_get_vram_page(prange, migrate->dst[i]);
++			migrate->dst[i] = migrate_pfn(migrate->dst[i]);
++			mpages++;
++		}
+ 		spage = migrate_pfn_to_page(migrate->src[i]);
+ 		if (spage && !is_zone_device_page(spage)) {
+ 			src[i] = dma_map_page(dev, spage, 0, PAGE_SIZE,
+@@ -360,9 +363,12 @@ svm_migrate_copy_to_vram(struct kfd_node *node, struct svm_range *prange,
+ out_free_vram_pages:
+ 	if (r) {
+ 		pr_debug("failed %d to copy memory to vram\n", r);
+-		while (i--) {
++		for (i = 0; i < npages && mpages; i++) {
++			if (!dst[i])
++				continue;
+ 			svm_migrate_put_vram_page(adev, dst[i]);
+ 			migrate->dst[i] = 0;
++			mpages--;
+ 		}
+ 	}
+ 
 -- 
 2.53.0
 
