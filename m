@@ -1,52 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911114;
-	b=XufRcxI/qsqGzFlmqOOjtSA1StBxXkiliXvOOaLaZFbTfkvnuYN5FKcmLOGUYFR1NJ7r
-	 EKRsOU12gFhjzXqQ/TeueW3ggjj+IirF19uGb0UbpWxdLhh/YVf9g+83lINKsn9699L07
-	 5BoGv5mf1Bap0rxLok/6MJGsVrb4dptTcW7h3xeeUlz2sdW/wVVUrWVN8vrPqOTD82R/h
-	 X0Uk+8TjY2luYUBToRTgs/K0taMfJTUumMtVaF5N34KTXYvuapMdGATRcAWDSkpNMSn2k
-	 af22Hj8U6OvcDhFkBMEYLz6slXHoAXd7AsKCtHNnRlr3yH7yRx+XukdBdpnDZ7+HPgA==
+	t=1796911118;
+	b=uxY+dI4ALTA/RdnWltWqI0INOXZesPTJm9b5K8m5TsuiTJ31qWRaU6EzpVHjzs4In+LA
+	 00ef47eh8fE0rqGeGEaHrdyYPQZp1YsSrTbnTAUa/YX+kjITVMEZ88QuwDvwtUOr1cvRG
+	 onG5fB7tWYAOt3KAsbSVY6MOnN61fsI2oUTbJNDhgVER4TAVkz3ZJ3oTzg2kSGEoIJ5jO
+	 wMHP9qSPfmzAahQnNgqwFhJlLbhRE1IwD3iJTY3FASj0blmw6iP2hNG6HlyiGqz9FIZo3
+	 5HCe79UtieuInreu+5RxhQ7tokdHncNDy5t9P2CwI2jTuTMxB6tq717sGQ2Bvyr5G4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911114;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911118;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=pYuWetFWMCkYkbdWuEQeM3GCE7V/eWL7pIxVTCqFdAM=;
-	b=zonGjvkRwAjVEr9FHWUweSOCtN6/gTcbjhl7QqzsWQQek2LXVFchafm1wBK2tKqntqN4
-	 cfuWxwcLgCLScb04dWOADcIAHjPiLH4eGwEID/nLhm2a49cRNHSwODyqhmTmhNs/BklfF
-	 BPh+PzcsaGqCiYKBHIkN/nGs6MGTPcqCw0R/INqHcBW6pp8DGBYmFcvHLhydzeTvzst1S
-	 A+xb+fbkuA+qQXK2QiLCXOnwSoYgPmNhf2Fg+jYbkR/Rf7cHWxbUGh5+udCXSzIJz6NYZ
-	 QpSGY4AA6WOHwtWMHl6aeT1l51VWXwqzDxipk/dX0Uzqj6WcoXnt1sBk3xh42lNLOLA==
+	bh=EiNkRnVzwljMIrjA0AGDYLPtsUNuByIsaaS0DjKtTeY=;
+	b=dC+L3FxEaF1kXjaMj73NBi0N9G7cjeinpF+PWxl/mXKd8W79mm2DZ9PLvLxNbCxdr7YO
+	 KTr9oxI5xd1SLBMfiHUfU0YmFOU2G/sAolcLI1Qf6JJ1RHJ4cgg25BCgmm9Po1KDan1hK
+	 VPrI7UUocmpykq/hcIYKGFxmVS0raJKs4nqAdsQj2ViqqvLnTrhJeqRwpVhspCnENhoiB
+	 4ztfwtt9Nr7oyz5nAJaxBtjnnNHfjJMZcEyl71uHk1X+XgjHW/IoPRjsoEhZASi9A0s6/
+	 xDrnqEsoq9bWNrJYiit7WwZ4EoUCAGOHNUiynWUDVYCto658mMNSJsJoOIBSNfmc/dA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lg7DbrNy;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="LMTpvt/K";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32378606A336;
-	Thu, 10 Dec 2026 13:58:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 246E2606A32D;
+	Thu, 10 Dec 2026 13:58:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lg7DbrNy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4CEE31F0092B;
-	Thu, 10 Dec 2026 13:58:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LMTpvt/K
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 539961F00936;
+	Thu, 10 Dec 2026 13:58:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911114;
-	bh=pYuWetFWMCkYkbdWuEQeM3GCE7V/eWL7pIxVTCqFdAM=;
+	s=korg; t=1796911118;
+	bh=EiNkRnVzwljMIrjA0AGDYLPtsUNuByIsaaS0DjKtTeY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lg7DbrNyoi3OReggihvaYmi+2ObHf+tcMS8yFlyMc8wY8PhmuWPUsypdIiDBvh8cC
-	 TJaKZKp3Bdmw0Aq62Wnenvj3yM75UAykQC6+V7iAok1+3TdiWJnvYqayUN7O0sR97v
-	 vCvmwW8mE72PQzq0z+/thDVGqSpz9G3HmoLz0XMk=
+	b=LMTpvt/KDD+C86P7ioXfA5bZCU1Ggco9EPKiZeLgNnBUFzHZZq8u7puIXe8crd0NM
+	 P1WVWSPknvhmaDtvFCzQR7dIcXrEwcV+GCwp8z31TYHnIZdJ138B4bKZ0elt/G+/dp
+	 wcHt5jP9IlwloHt+659dWsOnRj2yVkpDZ+U/4tcM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Lin Tzu Yang <rongh7426@gmail.com>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Michal Wajdeczko <michal.wajdeczko@intel.com>,
+	Rodrigo Vivi <rodrigo.vivi@intel.com>,
+	Riana Tauro <riana.tauro@intel.com>,
+	Aravind Iddamsetty <aravind.iddamsetty@intel.com>,
+	Mallesh Koujalagi <mallesh.koujalagi@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 352/509] gpio: virtuser: refuse the atomic attributes for lines that can sleep
-Date: Thu, 10 Dec 2026 14:38:19 +0100
-Message-ID: <20261210134032.678282883@linuxfoundation.org>
+Subject: [PATCH 7.3 326/509] drm/xe/survivability: Report sysfs failure in one place
+Date: Thu, 10 Dec 2026 14:37:53 +0100
+Message-ID: <20261210134031.990963456@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -68,131 +71,83 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Lin Tzu Yang <rongh7426@gmail.com>
+From: Michal Wajdeczko <michal.wajdeczko@intel.com>
 
-[ Upstream commit d6b9cf7be9315cde6470a760d047c3b358625dc1 ]
+[ Upstream commit 33cc29e3dc0e6530a1eb0a318ff7a414c0c21068 ]
 
-The *_atomic debugfs attributes run the non-sleeping GPIO calls from a
-hard irq_work, but they are created for every line, also for lines on
-chips that can sleep. Using them on such a line, for example one of
-gpio-sim, makes gpiolib warn and the chip driver sleep in hard
-interrupt context. Reading value_atomic of a gpio-sim line gives:
+If we fail to create any of the survivability sysfs files, actual
+error is reported by the caller. Move that reporting to sysfs helper.
 
-  WARNING: drivers/gpio/gpiolib.c:3689 at gpiod_get_value+0xb4/0x128
-  BUG: sleeping function called from invalid context at kernel/locking/mutex.c:623
-  [ BUG: Invalid wait context ]
-  cat/108 is trying to lock:
-   (mutex_){+.+.}-{4:4}, at: gpio_sim_get+0x30/0xb4
-   ...
-   gpio_sim_get+0x30/0xb4
-   gpiochip_get+0x78/0x150
-   gpiod_get_raw_value_commit+0x10c/0x2ac
-   gpiod_get_value+0x74/0x128
-   gpio_virtuser_get_value_atomic+0x34/0x9c
-   irq_work_single+0xb0/0x1e0
-
-and value_atomic writes and values_atomic reads and writes hit the
-matching warnings in gpiod_set_value() and the array helpers.
-
-Return -EOPNOTSUPP from the atomic variants when a line can sleep,
-before queueing the irq_work. Lines on chips that don't sleep behave
-as before.
-
-Fixes: 91581c4b3f29 ("gpio: virtuser: new virtual testing driver for the GPIO API")
-Signed-off-by: Lin Tzu Yang <rongh7426@gmail.com>
-Link: https://patch.msgid.link/20261201144950.901806-1-rongh7426@gmail.com
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Signed-off-by: Michal Wajdeczko <michal.wajdeczko@intel.com>
+Cc: Rodrigo Vivi <rodrigo.vivi@intel.com>
+Cc: Riana Tauro <riana.tauro@intel.com>
+Cc: Aravind Iddamsetty <aravind.iddamsetty@intel.com>
+Cc: Mallesh Koujalagi <mallesh.koujalagi@intel.com>
+Reviewed-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
+Link: https://patch.msgid.link/20260814171801.13347-22-michal.wajdeczko@intel.com
+Signed-off-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
+Stable-dep-of: 90cdfd6f1f64 ("drm/xe/vsec: VSEC requires soc-remapper")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpio/gpio-virtuser.c | 33 +++++++++++++++++++++++++++++++++
- 1 file changed, 33 insertions(+)
+ drivers/gpu/drm/xe/xe_survivability_mode.c | 19 ++++++++++---------
+ 1 file changed, 10 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/gpio/gpio-virtuser.c b/drivers/gpio/gpio-virtuser.c
-index 17bbec8495e11..5bd3e884865e8 100644
---- a/drivers/gpio/gpio-virtuser.c
-+++ b/drivers/gpio/gpio-virtuser.c
-@@ -115,6 +115,22 @@ static void gpio_virtuser_dbgfs_emit_value_array(char *buf,
- 	buf[i++] = '\n';
+diff --git a/drivers/gpu/drm/xe/xe_survivability_mode.c b/drivers/gpu/drm/xe/xe_survivability_mode.c
+index 4c506027fa94c..732d784772548 100644
+--- a/drivers/gpu/drm/xe/xe_survivability_mode.c
++++ b/drivers/gpu/drm/xe/xe_survivability_mode.c
+@@ -17,6 +17,7 @@
+ #include "xe_mmio.h"
+ #include "xe_nvm.h"
+ #include "xe_pcode_api.h"
++#include "xe_printk.h"
+ #include "xe_vsec.h"
+ 
+ /**
+@@ -294,24 +295,26 @@ static int create_survivability_sysfs(struct pci_dev *pdev)
+ 	int ret;
+ 
+ 	ret = device_create_file(dev, &dev_attr_survivability_mode);
+-	if (ret) {
+-		dev_warn(dev, "Failed to create survivability sysfs files\n");
+-		return ret;
+-	}
++	if (ret)
++		goto failed;
+ 
+ 	ret = devm_add_action_or_reset(xe->drm.dev,
+ 				       xe_survivability_mode_fini, xe);
+ 	if (ret)
+-		return ret;
++		goto failed;
+ 
+ 	/* Survivability info is not required if enabled via configfs */
+ 	if (!xe_configfs_get_survivability_mode(pdev)) {
+ 		ret = devm_device_add_group(dev, &survivability_info_group);
+ 		if (ret)
+-			return ret;
++			goto failed;
+ 	}
+ 
+ 	return 0;
++
++failed:
++	xe_err(xe, "Failed to create survivability sysfs files: %pe\n", ERR_PTR(ret));
++	return ret;
  }
  
-+/*
-+ * The *_atomic attributes call the GPIO API from hard interrupt context,
-+ * which only works for lines whose chip doesn't sleep.
-+ */
-+static bool gpio_virtuser_descs_cansleep(struct gpio_descs *descs)
-+{
-+	unsigned int i;
-+
-+	for (i = 0; i < descs->ndescs; i++) {
-+		if (gpiod_cansleep(descs->desc[i]))
-+			return true;
-+	}
-+
-+	return false;
-+}
-+
- static void gpio_virtuser_get_value_array_atomic(struct irq_work *work)
- {
- 	struct gpio_virtuser_irq_work_context *ctx =
-@@ -136,6 +152,9 @@ static int gpio_virtuser_get_array_value(struct gpio_descs *descs,
- 						      descs->desc,
- 						      descs->info, values);
+ static int enable_boot_survivability_mode(struct pci_dev *pdev)
+@@ -417,9 +420,7 @@ void xe_survivability_mode_runtime_enable(struct xe_device *xe)
+ 	}
  
-+	if (gpio_virtuser_descs_cansleep(descs))
-+		return -EOPNOTSUPP;
-+
- 	gpio_virtuser_init_irq_work_context(&ctx);
- 	ctx.work = IRQ_WORK_INIT_HARD(gpio_virtuser_get_value_array_atomic);
- 	ctx.descs = descs;
-@@ -214,6 +233,9 @@ static int gpio_virtuser_set_array_value(struct gpio_descs *descs,
- 	if (!atomic)
- 		return gpiod_multi_set_value_cansleep(descs, values);
+ 	populate_survivability_info(xe);
+-
+-	if (create_survivability_sysfs(pdev))
+-		dev_err(&pdev->dev, "Failed to create survivability sysfs\n");
++	create_survivability_sysfs(pdev);
  
-+	if (gpio_virtuser_descs_cansleep(descs))
-+		return -EOPNOTSUPP;
-+
- 	gpio_virtuser_init_irq_work_context(&ctx);
- 	ctx.work = IRQ_WORK_INIT_HARD(gpio_virtuser_set_value_array_atomic);
- 	ctx.descs = descs;
-@@ -343,6 +365,8 @@ static ssize_t gpio_virtuser_direction_do_read(struct file *file,
- 
- 	if (!atomic)
- 		dir = gpiod_get_direction(desc);
-+	else if (gpiod_cansleep(desc))
-+		return -EOPNOTSUPP;
- 	else
- 		dir = gpio_virtuser_get_direction_atomic(desc);
- 	if (dir < 0)
-@@ -375,6 +399,9 @@ static int gpio_virtuser_set_direction_atomic(struct gpio_desc *desc,
- {
- 	struct gpio_virtuser_irq_work_context ctx;
- 
-+	if (gpiod_cansleep(desc))
-+		return -EOPNOTSUPP;
-+
- 	gpio_virtuser_init_irq_work_context(&ctx);
- 	ctx.work = IRQ_WORK_INIT_HARD(gpio_virtuser_do_set_direction_atomic);
- 	ctx.desc = desc;
-@@ -519,6 +546,9 @@ static int gpio_virtuser_value_atomic_get(void *data, u64 *val)
- 	struct gpio_virtuser_line_data *ld = data;
- 	struct gpio_virtuser_irq_work_context ctx;
- 
-+	if (gpiod_cansleep(ld->ad.desc))
-+		return -EOPNOTSUPP;
-+
- 	gpio_virtuser_init_irq_work_context(&ctx);
- 	ctx.work = IRQ_WORK_INIT_HARD(gpio_virtuser_get_value_atomic);
- 	ctx.desc = ld->ad.desc;
-@@ -550,6 +580,9 @@ static int gpio_virtuser_value_atomic_set(void *data, u64 val)
- 	if (val > 1)
- 		return -EINVAL;
- 
-+	if (gpiod_cansleep(ld->ad.desc))
-+		return -EOPNOTSUPP;
-+
- 	gpio_virtuser_init_irq_work_context(&ctx);
- 	ctx.work = IRQ_WORK_INIT_HARD(gpio_virtuser_set_value_atomic);
- 	ctx.desc = ld->ad.desc;
+ 	survivability->type = XE_SURVIVABILITY_TYPE_RUNTIME;
+ 	dev_err(&pdev->dev, "Runtime Survivability mode enabled\n");
 -- 
 2.53.0
 
