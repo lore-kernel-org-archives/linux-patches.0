@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916569;
-	b=eimaoxnCM4/kdwlW4kQd4O5t7aAw8kXSGyhpTOEIq2aMtGZrAsZS45fbDXctfGVjLcN+
-	 dtzMvsv7NpGmAnlZSfGyvxhFutWoxTjam42yZWozTmlWlAUMtOX6Xwuk1oknhHsyPH//n
-	 rd/mIcd7CAiicQcVn3OKg5Mppfiixq66GP+ISffRtCxC7yy63FWXS5Lg8aCjYMyl+BXzj
-	 ae3Q3Mq4OFQ2G43aFmwRdQId5bUEZnhSxZ0gYi4Tko9q0y/u1MdSunLCVsApep+z9ClIa
-	 9Dmd1JI120f+fmmzvg5ud4obhsuX3sMHGAFoOdTRQ/yjDutIAGWRTULvUV6ehUeUImA==
+	t=1796916572;
+	b=V5Ly+aosthYvDDZ74D3yQpH1yQ9MDtE7Hs4kd0QdAMeT7R3SIta4L1/iWzlbQUYcz3OZ
+	 eaG/YHw9Z2g3GL48z8qXUmtjkvqxnKef6QxyVDD+3++DSlwkOEYjqiQ0YspTzDo3zafqu
+	 Gw3PJW/FtfDYNmy5n9st6eWXwjkg1DI7bIWb0Mz22TwK5WKAZvPF3oi6JWbINftPuvMtF
+	 p3GBgJLtGMQdJeoEiWQoluCrdrQYOcjqKtLVQHbPgnA1FwwsNrxhrF0WOPivqBXX38wdV
+	 j2fb3q/RMty5DlSWMJBwjarLfNfwX5FELM0nAFbdriMwK4kfpHK78GQEi0dDy6FYDTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916569;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916572;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=lEoN3pv4utS6AWazyygVI9uThSdIyAu11vR9l3CccQ4=;
-	b=rvR9GkNTwnw11oC9U1wxgV0cKPrchX0cj4TyN9uwRql6TDk6VqEn+OtbbncdJhxhSIQ0
-	 RTinQWl00TI9Xk7gLbFHSO3fUNVi1ZAzbI8ncvLy6r/UqBJ2Nc9bPYVW2tM1urJ5NNSBm
-	 P78yEKmXmzhyYafQpnUsNs+i7h1f+7hQji/Kil7aXADZoGtPhLHZw6tREsRA3BJJLL8Xt
-	 Kdd6QbrjtqJeA1WxPIwnH4tY6rZsB/0SViUYbR3rTYQ6uKjAXd9PrmRz5FfX0+d53apIZ
-	 SwnBKtvS4r8C780J1XLBsxk8yDgZcXH3RWGvKY+0ZYGLLccmXc+R77g2RNYT3bIKwwA==
+	bh=AoT32+wjAzySkcF9veINWOUJ8gTwoxowzPNvLdKF2d8=;
+	b=mrLCH1yeihqv8ZTZjZ5J1389ePLyDqe9I/3x5F9fmULTgc0VzB71XNFuWwBS92Pa02JT
+	 LaiEbyOq54j/CnGeyABMJyTfR8lz5nQ5DNQl2nZOb+1qyIeZ+QzKhQQRbLq6U5CG/YiKe
+	 SGGiSfe8RYqgAyVWDR8NCZHgYi1J+BPMDAm3ZbI1mfEPuWyjD8VshtoXI9dhRJiQ61qYq
+	 jSLVILM5M2DdQPRaFB/J+IX7blfriy5psPV0LYE2jVT5PAyjsF0i+xieZMGE4jaTxfU6R
+	 qM/rvUVjYzA8pGJwtHoAUpkyFtx0gIVff7xzRrkbFUFTGeOADvcNw98nMlPB198pb9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UEEXdZHP;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gAv5N2H4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39FF2606A31A;
-	Thu, 10 Dec 2026 15:29:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34859606A31A;
+	Thu, 10 Dec 2026 15:29:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UEEXdZHP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8DCAF1F00A07;
-	Thu, 10 Dec 2026 15:29:28 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gAv5N2H4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A0F61F00936;
+	Thu, 10 Dec 2026 15:29:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916569;
-	bh=lEoN3pv4utS6AWazyygVI9uThSdIyAu11vR9l3CccQ4=;
+	s=korg; t=1796916571;
+	bh=AoT32+wjAzySkcF9veINWOUJ8gTwoxowzPNvLdKF2d8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UEEXdZHPQNv9SXGCyiii+MSXNpciiCVvnixEj2N/83Wx402inPsrajTXjY8xszJ4v
-	 VuZjKo7Lt/tNsUpxOR6eqDcIK2TbiG/Vd41pafvlyK6AnDF+CNxwoBgbXdZgEEdTcc
-	 Po0qy8RQz4dqPHf3mPS7cn16r7jd2dzc9xPrpXEI=
+	b=gAv5N2H415vcFrCUGRmjHoS0IgMpNQRyi/m8dr308nLG3le7Q5hf+YPz82g7JTudx
+	 ne0K9J1eEf9i9B5bhJGPIvliJ0Qg5Z8Ls8MajofAWUe16i43+Luy80u9/NLZPbRyQz
+	 hzsYuiBG8jkJVUPYmFOjmvwxgxGllMuLTU6KfV7Q=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -46,9 +46,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Eric Dumazet <edumazet@google.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 421/502] net/ipv6: Drop HBH for BIG TCP on TX side
-Date: Thu, 10 Dec 2026 14:39:29 +0100
-Message-ID: <20261210134034.334960250@linuxfoundation.org>
+Subject: [PATCH 6.6 422/502] net/ipv6: Drop HBH for BIG TCP on RX side
+Date: Thu, 10 Dec 2026 14:39:30 +0100
+Message-ID: <20261210134034.359510916@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -72,99 +72,81 @@ Content-Transfer-Encoding: 8bit
 
 From: Alice Mikityanska <alice@isovalent.com>
 
-[ Upstream commit 741d069aa488866ae8425f87ad270ed3815ccaac ]
+[ Upstream commit 81be30c1f5f2bffda1f04c0efd0746af10b9643a ]
 
-BIG TCP IPv6 inserts a hop-by-hop extension header to indicate the real
-IPv6 payload length when it doesn't fit into the 16-bit field in the
-IPv6 header itself. While it helps tools parse the packet, it also
-requires every driver that supports TSO and BIG TCP to remove this
-8-byte extension header. It might not sound that bad until we try to
-apply it to tunneled traffic. Currently, the drivers don't attempt to
-strip HBH if skb->encapsulation = 1. Moreover, trying to do so would
-require dissecting different tunnel protocols and making corresponding
-adjustments on case-by-case basis, which would slow down the fastpath
-(potentially also requiring adjusting checksums in outer headers).
-
-At the same time, BIG TCP IPv4 doesn't insert any extra headers and just
-calculates the payload length from skb->len, significantly simplifying
-implementing BIG TCP for tunnels.
-
-Stop inserting HBH when building BIG TCP GSO SKBs.
+Complementary to the previous commit, stop inserting HBH when building
+BIG TCP GRO SKBs.
 
 Signed-off-by: Alice Mikityanska <alice@isovalent.com>
 Acked-by: Paolo Abeni <pabeni@redhat.com>
 Reviewed-by: Eric Dumazet <edumazet@google.com>
-Link: https://patch.msgid.link/20260205133925.526371-3-alice.kernel@fastmail.im
+Link: https://patch.msgid.link/20260205133925.526371-4-alice.kernel@fastmail.im
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/linux/ipv6.h  |  1 -
- net/ipv6/ip6_output.c | 18 ++----------------
- 2 files changed, 2 insertions(+), 17 deletions(-)
+ net/core/gro.c         |  2 --
+ net/ipv6/ip6_offload.c | 28 +---------------------------
+ 2 files changed, 1 insertion(+), 29 deletions(-)
 
-diff --git a/include/linux/ipv6.h b/include/linux/ipv6.h
-index 915548699da86..fe63b8ffe9adf 100644
---- a/include/linux/ipv6.h
-+++ b/include/linux/ipv6.h
-@@ -168,7 +168,6 @@ struct inet6_skb_parm {
- #define IP6SKB_L3SLAVE         64
- #define IP6SKB_JUMBOGRAM      128
- #define IP6SKB_SEG6	      256
--#define IP6SKB_FAKEJUMBO      512
- #define IP6SKB_MULTIPATH      1024
- };
+diff --git a/net/core/gro.c b/net/core/gro.c
+index e3bb10468061c..7d902112dde83 100644
+--- a/net/core/gro.c
++++ b/net/core/gro.c
+@@ -121,8 +121,6 @@ int skb_gro_receive(struct sk_buff *p, struct sk_buff *skb)
+ 		if (NAPI_GRO_CB(skb)->proto != IPPROTO_TCP ||
+ 		    NAPI_GRO_CB(skb)->encap_mark ||
+ 		    p->encapsulation ||
+-		    (p->protocol == htons(ETH_P_IPV6) &&
+-		     p->mac_header < sizeof(struct hop_jumbo_hdr)) ||
+ 		    (p->protocol != htons(ETH_P_IPV6) &&
+ 		     p->protocol != htons(ETH_P_IP)))
+ 			return -E2BIG;
+diff --git a/net/ipv6/ip6_offload.c b/net/ipv6/ip6_offload.c
+index 5e8a4eb72dfb8..3cf0ef38bcd03 100644
+--- a/net/ipv6/ip6_offload.c
++++ b/net/ipv6/ip6_offload.c
+@@ -361,40 +361,14 @@ INDIRECT_CALLABLE_SCOPE int ipv6_gro_complete(struct sk_buff *skb, int nhoff)
+ 	const struct net_offload *ops;
+ 	struct ipv6hdr *iph;
+ 	int err = -ENOSYS;
+-	u32 payload_len;
  
-diff --git a/net/ipv6/ip6_output.c b/net/ipv6/ip6_output.c
-index 4b05b714bd84f..ec1ca26677de5 100644
---- a/net/ipv6/ip6_output.c
-+++ b/net/ipv6/ip6_output.c
-@@ -192,7 +192,6 @@ static int __ip6_finish_output(struct net *net, struct sock *sk, struct sk_buff
- 
- 	mtu = ip6_skb_dst_mtu(skb);
- 	if (skb_is_gso(skb) &&
--	    !(IP6CB(skb)->flags & IP6SKB_FAKEJUMBO) &&
- 	    !skb_gso_validate_network_len(skb, mtu))
- 		return ip6_finish_output_gso_slowpath_drop(net, sk, skb, mtu);
- 
-@@ -269,8 +268,6 @@ int ip6_xmit(const struct sock *sk, struct sk_buff *skb, struct flowi6 *fl6,
- 	struct in6_addr *first_hop = &fl6->daddr;
- 	struct dst_entry *dst = skb_dst(skb);
- 	struct inet6_dev *idev = ip6_dst_idev(dst);
--	struct hop_jumbo_hdr *hop_jumbo;
--	int hoplen = sizeof(*hop_jumbo);
- 	struct net *net = sock_net(sk);
- 	unsigned int head_room;
- 	struct net_device *dev;
-@@ -283,7 +280,7 @@ int ip6_xmit(const struct sock *sk, struct sk_buff *skb, struct flowi6 *fl6,
- 	rcu_read_lock();
- 
- 	dev = dst_dev_rcu(dst);
--	head_room = sizeof(struct ipv6hdr) + hoplen + LL_RESERVED_SPACE(dev);
-+	head_room = sizeof(struct ipv6hdr) + LL_RESERVED_SPACE(dev);
- 	if (opt)
- 		head_room += opt->opt_nflen + opt->opt_flen;
- 
-@@ -308,19 +305,8 @@ int ip6_xmit(const struct sock *sk, struct sk_buff *skb, struct flowi6 *fl6,
- 					     &fl6->saddr);
+ 	if (skb->encapsulation) {
+ 		skb_set_inner_protocol(skb, cpu_to_be16(ETH_P_IPV6));
+ 		skb_set_inner_network_header(skb, nhoff);
  	}
  
--	if (unlikely(seg_len > IPV6_MAXPLEN)) {
--		hop_jumbo = skb_push(skb, hoplen);
+-	payload_len = skb->len - nhoff - sizeof(*iph);
+-	if (unlikely(payload_len > IPV6_MAXPLEN)) {
+-		struct hop_jumbo_hdr *hop_jumbo;
+-		int hoplen = sizeof(*hop_jumbo);
 -
--		hop_jumbo->nexthdr = proto;
+-		/* Move network header left */
+-		memmove(skb_mac_header(skb) - hoplen, skb_mac_header(skb),
+-			skb->transport_header - skb->mac_header);
+-		skb->data -= hoplen;
+-		skb->len += hoplen;
+-		skb->mac_header -= hoplen;
+-		skb->network_header -= hoplen;
+-		iph = (struct ipv6hdr *)(skb->data + nhoff);
+-		hop_jumbo = (struct hop_jumbo_hdr *)(iph + 1);
+-
+-		/* Build hop-by-hop options */
+-		hop_jumbo->nexthdr = iph->nexthdr;
 -		hop_jumbo->hdrlen = 0;
 -		hop_jumbo->tlv_type = IPV6_TLV_JUMBO;
 -		hop_jumbo->tlv_len = 4;
--		hop_jumbo->jumbo_payload_len = htonl(seg_len + hoplen);
+-		hop_jumbo->jumbo_payload_len = htonl(payload_len + hoplen);
 -
--		proto = IPPROTO_HOPOPTS;
-+	if (unlikely(seg_len > IPV6_MAXPLEN))
- 		seg_len = 0;
--		IP6CB(skb)->flags |= IP6SKB_FAKEJUMBO;
+-		iph->nexthdr = NEXTHDR_HOP;
 -	}
+-
+ 	iph = (struct ipv6hdr *)(skb->data + nhoff);
+-	ipv6_set_payload_len(iph, payload_len);
++	ipv6_set_payload_len(iph, skb->len - nhoff - sizeof(*iph));
  
- 	skb_push(skb, sizeof(struct ipv6hdr));
- 	skb_reset_network_header(skb);
+ 	nhoff += sizeof(*iph) + ipv6_exthdrs_len(iph, &ops);
+ 	if (WARN_ON(!ops || !ops->callbacks.gro_complete))
 -- 
 2.53.0
 
