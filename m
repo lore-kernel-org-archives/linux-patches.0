@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911649;
-	b=R/g200WWFJDqipIDCoZnXonP5YuhCgXRyLxFkyX0w7PLRRbWiWl8WcEHTZC39CLu1A3l
-	 hwmomZt6+tufxw06zA84Z3Anv/sSDM6nHEdRTiVyUQCPYwHNAkWwGbaIeb41UdVWjShVs
-	 whOS3gfZlUy/rPrEedOyah2QzWravjS/AsA89WshSpbx2bgM2nDNDRHf3/A1JWQjVE8Iu
-	 r0dQ/SU67963ZyYqKTfNyutQy3N9Za4LviYx5zWRjAxnFbDT6PEK6fDHb746jk+J/DNsj
-	 CTNyEn+SCZf5PDxT1Z4JTTwtVYai6zwzkBh+AHT+GlFAwYY/VRZ3RtTI4+dcnpDKp0A==
+	t=1796911652;
+	b=Rp48wYfa42MVX5r6O1FYWgf3nmLHCQPeqW2vNqvy9kcJIYFgq/xnMuGA4Xp5TT7SE0+F
+	 emhTC6E6SCOvBgwCo2d5no7ZWGsvaTRp6I1CEFE8RS9bDcJNs/KytpDV0c5XGm5/SUXlp
+	 zE6HgVDzQxaJe34LhBidcptlcPPCuDPQtUbzJJGdItSgpMcClmg5RRal8MPwpqMqXNDUu
+	 2rA3FB/3P74yxqQkSK3miCNotqvK4FmCvlrqDAzrZf65EAScTiAXAtP8hxgW/RiFHckcp
+	 DrTjA0OOXCMpE5Wkv+skV5qDYnhzA6gBKPKRBXhlfeR7+z+ArLiAxqkH5/D0flx4SqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911649;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911652;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=5VfKbpBnc8swgOSsMetss9pcgOUsRjkp39ygF7lIjrE=;
-	b=nsalFC3pKA1+DZqIoe6pGQbz+wuhAVmQGJA0ncnHHklLO8SPKKrO3y/h4dMg50wFmWHO
-	 4dnlyCUA9Iqn4mwKsD21qs7Ek30eVtD39OIT0iHWESwf4zLztrIA9d5YXpga4XEKCIwyA
-	 Tj6lA9bIvpd/9CiAXwCal/6j8t7DMJWXnlTAo5r/SiOskKn1BcqgK97hQFbcbrV/8Q26q
-	 cvzBngRzvOfRsq7l+6ph1zHcVM4nGk8HmW0zJXZqz9BttGbNVvR53zrDh4wwkaj5g4Qdn
-	 2oCqgSfrdleUF+tcSyPP5Hd4XJPBTaMSeNWT91knpljAlUSH1bBuaKO/65KOlm5MyhQ==
+	bh=gG42n9lUMCJIwWPFi/V3zuXMiyutc3h1oMKM55aoMvo=;
+	b=L0A8KeFKb4uWkDRd9W9txDR3UKxMXDv/uekROAAK4PuaaaNM3T5j2QkY10lFcIHtNLPS
+	 CXoN6P6h6L/ceCVNu4a1YFkez870FGao9jKQuCz3qJ7ySu6lmqcom2l5EW3bnhEb80Qki
+	 gAPPCdZVDQ55v9OM/ikvhas/QHAYN8BzGZbEE2FAKaHJFMMCMy1U4hG54e2HCs1vU9Qe7
+	 0pNekMBWQCGpvgqSK+ky6DCYJFmIt6As8qJS/bJzmdjbQNYKc7TEO8Ndrfh0G/4sGRKUm
+	 mIU/4C/cFuomq7l6hYweCFQXn2VcP7GNIHUEHbvpn9JUaakkmfCNvd/8BxWJAmKW87Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1LyarTXy;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="afKkKwX/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 888FA606A31A;
-	Thu, 10 Dec 2026 14:07:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D2F3606A325;
+	Thu, 10 Dec 2026 14:07:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1LyarTXy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE3CF1F0092B;
-	Thu, 10 Dec 2026 14:07:28 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=afKkKwX/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD9C71F0092B;
+	Thu, 10 Dec 2026 14:07:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911649;
-	bh=5VfKbpBnc8swgOSsMetss9pcgOUsRjkp39ygF7lIjrE=;
+	s=korg; t=1796911652;
+	bh=gG42n9lUMCJIwWPFi/V3zuXMiyutc3h1oMKM55aoMvo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=1LyarTXy8YbvI9LXIXK8ZcHXIWw//flbOo45QYmQI0S+kJvRsHH2O3rYs6oua9Tjv
-	 f9rd+3w90rDUIPNvejUS0q4/wYkzcC5gNZv0xuO/HdZGCcW8hoBRtDpB0l6of4rSnu
-	 Vwsk8rb1eVvaoR/83ONbT+cp8XDwyKxY4O11KMgI=
+	b=afKkKwX/2Rm2rIbYWVXhEcRXMUH1FY3a66B57giWf5SdZAifVda68TFAW6V8i1Xsw
+	 67x3G1YMWvQIx09TxQUalLihHTjvMQ4H0x9VAgY7LGtCYhM22Z+AowOJdljbRXN/B5
+	 cRI0WaGR6DtMUrkHxafZeSgTnY4+cdiOL82U/5OE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sean Christopherson <seanjc@google.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
+	Louis Thiery <thiery.louis@gmail.com>,
+	Pavel Begunkov <asml.silence@gmail.com>,
+	Brian Martin <brayniac@gmail.com>,
+	Jens Axboe <axboe@kernel.dk>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 017/588] KVM: Set mn_active_invalidate_count when the VMs mm is released
-Date: Thu, 10 Dec 2026 14:31:29 +0100
-Message-ID: <20261210134032.447099466@linuxfoundation.org>
+Subject: [PATCH 6.18 035/588] io_uring/net: dont charge the folio offset to truesize for managed frags
+Date: Thu, 10 Dec 2026 14:31:47 +0100
+Message-ID: <20261210134032.915533442@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -68,113 +70,58 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Sean Christopherson <seanjc@google.com>
+From: Louis Thiery <thiery.louis@gmail.com>
 
-[ Upstream commit fca5e4804655f39e40cf302ca37f6bd35445881b ]
+Commit aaa55c8ff9147b1ce1ba50267aa9f080d469a963 upstream.
 
-Set mn_active_invalidate_count permanently (until the VM is destroyed) when
-the VM's mmu_notifier release() hook is called, i.e. when the VM and/or its
-process is dying.  This will allow using gfn_to_pfn_cache_invalidate_start()
-more or less verbatim to invalidate all GPCs on .release(), without having
-to play games with the sequence count.  As pointed out by Sashiko, a racing
-hva_to_pfn_retry() could set its GPC valid after re-acquiring gpc->lock if
-it's not forced to retry.
+Registered buffers backed by huge pages are coalesced into one bvec per
+folio, so bv_offset is relative to the folio, not to a 4K page.
+io_sg_from_iter() adds PAGE_ALIGN(bv_len + bv_offset) to the skb
+truesize, which charges the socket for the whole run-up inside the
+folio. A 64K send from 1.5MB into a 2MB THP folio adds about 1.6MB of
+truesize, and sk_wmem_queued fills long before any real memory is used.
 
-Isolate the mn_active_invalidate_count change on the off chance it causes
-problems.  Elevating mn_active_invalidate_count should be a-ok because it's
-already possible for kvm_mmu_notifier_release() to run while the count is
-elevated *and* cause it to remain elevated, as .release() can be called
-between .invalidate_range_start() and .invalidate_range_end().  If that
-happens, the matching end() will never occur, but kvm_destroy_vm() will
-squash the count before freeing memslots.  Note, there can't be any
-in-flight memslot updates when .release() runs, as KVM only does memslot
-updates from process context (except for the kvm_destroy_vm() case).
+The visible effect is a socket that looks full: with a 2MB send buffer
+only 4 of 128 queued 64K sends complete before the sender blocks,
+versus 30 of 128 with the same buffer registered as 4K pages, and most
+pipelined send_zc requests come back short.
 
-Adjust the sanity check on in-progress invalidations to account for an
-invalidate count of '1' now being the effective baseline when the VM is
-being destroyed.
+Only the in-page part of the offset matters for how much memory a
+fragment ties up, so use offset_in_page(). This matches what
+zerocopy_fill_skb_from_iter() charges for the same data.
 
-Opportunistically tweak the comment to call out that unregistering the MMU
-notifier between start() and end() doesn't *guarantee* KVM should observe
-an in-progress invalidation, because KVM tracks those invalidations if and
-only if there is a relevant memslot.
-
-Opportunistically add a TODO to call out that KVM can stop squashing the
-invalidate count once x86 stops abusing internal memslot updates to unmap
-VMAs for KVM-internal memslots[*].
-
-Link: https://lore.kernel.org/all/20261030212112.2598640-7-seanjc@google.com [*]
+Fixes: 57bebf807e2a ("io_uring/rsrc: optimise registered huge pages")
 Cc: stable@vger.kernel.org
-Signed-off-by: Sean Christopherson <seanjc@google.com>
-Link: https://patch.msgid.link/20261120195742.55768-5-seanjc@google.com
-Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
-Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+Signed-off-by: Louis Thiery <thiery.louis@gmail.com>
+Reviewed-by: Pavel Begunkov <asml.silence@gmail.com>
+Reported-by: Brian Martin <brayniac@gmail.com>
+Closes: https://lore.kernel.org/io-uring/CAC+fX10wVVSqGnfCg+aazorsCxB34sUDV-XJiBPd6R3Kuqc-7Q@mail.gmail.com/
+Tested-by: Brian Martin <brayniac@gmail.com>
+Link: https://patch.msgid.link/20261119232935.1708458-1-thiery.louis@gmail.com
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- virt/kvm/kvm_main.c | 40 +++++++++++++++++++++++++++-------------
- 1 file changed, 27 insertions(+), 13 deletions(-)
+ io_uring/net.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/virt/kvm/kvm_main.c b/virt/kvm/kvm_main.c
-index 7972d8dd2d55d..99020bf848959 100644
---- a/virt/kvm/kvm_main.c
-+++ b/virt/kvm/kvm_main.c
-@@ -890,6 +890,16 @@ static void kvm_mmu_notifier_release(struct mmu_notifier *mn,
- 	 */
- 	WARN_ON_ONCE(rcuwait_active(&kvm->mn_memslots_update_rcuwait));
+diff --git a/io_uring/net.c b/io_uring/net.c
+index e8d5d17fc754b..f9ec1e709ef82 100644
+--- a/io_uring/net.c
++++ b/io_uring/net.c
+@@ -1484,7 +1484,12 @@ static int io_sg_from_iter(struct sk_buff *skb,
+ 		struct bio_vec v = mp_bvec_iter_bvec(from->bvec, bi);
  
-+	/*
-+	 * Elevate the invalidate count to prevent concurrent walks of the user
-+	 * page tables from fully succeeding if they race with teardown of the
-+	 * page tables.  The elevated count will force lookups to always retry,
-+	 * until eventually the lookup fails outright after teardown completes.
-+	 */
-+	spin_lock(&kvm->mn_invalidate_lock);
-+	kvm->mn_active_invalidate_count++;
-+	spin_unlock(&kvm->mn_invalidate_lock);
-+
- 	idx = srcu_read_lock(&kvm->srcu);
- 	kvm_arch_flush_shadow_all(kvm);
- 	kvm_arch_guest_memory_reclaimed(kvm);
-@@ -1304,22 +1314,26 @@ static void kvm_destroy_vm(struct kvm *kvm)
- 	kvm_coalesced_mmio_free(kvm);
- #ifdef CONFIG_KVM_GENERIC_MMU_NOTIFIER
- 	mmu_notifier_unregister(&kvm->mmu_notifier, kvm->mm);
-+
- 	/*
--	 * At this point, pending calls to invalidate_range_start()
--	 * have completed but no more MMU notifiers will run, so
--	 * mn_active_invalidate_count may remain unbalanced.
--	 * No threads can be waiting in kvm_swap_active_memslots() as the
--	 * last reference on KVM has been dropped, but freeing
--	 * memslots would deadlock without this manual intervention.
-+	 * Sanity check KVM's tracking and internal use of start()+end(), e.g.
-+	 * to detect a unpaired start() or end().  KVM increments the count in
-+	 * kvm_mmu_notifier_release(), so the count must be at least 1; and
-+	 * if kvm->mmu_invalidate_in_progress is set, then KVM unregistered
-+	 * its MMU notifier between kvm_mmu_invalidate_range_start() and
-+	 * kvm_mmu_invalidate_range_end(), so kvm->mn_active_invalidate_count must
-+	 * have been elevated further by kvm_mmu_notifier_invalidate_range_start().
-+	 */
-+	WARN_ON_ONCE(kvm->mn_active_invalidate_count < 1 + !!kvm->mmu_invalidate_in_progress);
-+
-+	/*
-+	 * Squash the invalidate count so that arch code can update memslots
-+	 * as part of VM destruction.
- 	 *
--	 * If the count isn't unbalanced, i.e. KVM did NOT unregister its MMU
--	 * notifier between a start() and end(), then there shouldn't be any
--	 * in-progress invalidations.
-+	 * TODO: Drop this once KVM x86 no longer relies on setting internal
-+	 *       memslots to munmap() the corresponding VMAs.
- 	 */
--	if (kvm->mn_active_invalidate_count)
--		kvm->mn_active_invalidate_count = 0;
--	else
--		WARN_ON(kvm->mmu_invalidate_in_progress);
-+	kvm->mn_active_invalidate_count = 0;
- #else
- 	kvm_flush_shadow_all(kvm);
- #endif
+ 		copied += v.bv_len;
+-		truesize += PAGE_ALIGN(v.bv_len + v.bv_offset);
++		/*
++		 * bv_offset is relative to the folio for coalesced huge page
++		 * registrations, so only the in-page part of it matters for
++		 * how much memory this fragment ties up.
++		 */
++		truesize += PAGE_ALIGN(v.bv_len + offset_in_page(v.bv_offset));
+ 		__skb_fill_page_desc_noacc(shinfo, frag++, v.bv_page,
+ 					   v.bv_offset, v.bv_len);
+ 		bvec_iter_advance_single(from->bvec, &bi, v.bv_len);
 -- 
 2.53.0
 
