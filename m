@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915294;
-	b=hK7Z8LFWtBWJLERNpV4mmjhyCuONO1M7N37ifR9Kz+fTCaTBTyeeIBak7mMjk5b9qcx+
-	 oOYVK1M2ZnFIt4aypJ05i6rudJLJXIdOlWB1ITwcuHdzNWajU9bbTSYGC9p4ENSIjq50O
-	 Kgzdg5gKg1J8v3l7PW1Z6oMfTBeRmQQUZw1yoVTrHHs11r0h+SO/FH8BekT1jenC+fN4n
-	 F+HnrI+3ewPw9bHmQA+yCjQ8EqVMyzi6M8zyz3u5fgBAB5yNIA+U6t+/As4LhWL80YrHE
-	 ztvdvtsEKY9PNBAmJOME2XKGUmRB8qpITknE7krhjNr/GL0+wPErN5LmYkDYm2zaumg==
+	t=1796915297;
+	b=2w08FWGM6lf26ON/wpx1a0LB7rA36cUKJmqbNOWmHgWqClaeBQddTgxCkbT3og5k5tiY
+	 d5PAKpUrvRW9puhQ5vo4qQ5BVChW7gIOC+GDRqj7MBR8KyF8ne/+XLeJIye8KrENL7Obl
+	 WoAbA6UuJ07zEozpsbODWGz6QeRIuzFAVrwDUSDeIJRC5rHzexfTayOi2zw/wQwtXjjyU
+	 WmR94Rg4o8LMdWQ1xLuiVvNH8Du9rVdPixp5BU/0Nu3Gnep5JIntEQy1CbwLOfZ4vDy9K
+	 7bC6jb0nwNLzG7UuGOf4C8ihsPZjwC01M2KBHKzAz8rK9Z3DQXH/WbBtYslFi9lVEfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915294;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915297;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=lfkiRD6gPy5ef5uZsts5raoKaX53qGS6+ZcfNUr1uPk=;
-	b=GQzFX3AqsRi/naXJDJiFWVqeBcu1m/zRaAQxAMrdkxGPJ4ClPdMa4uvjrhXVIC8Qxsx8
-	 GywHAZUjTlyrPSFjyQWefVa0rS9pnGvCS+YMIsFXvMC5RTQ2aV8iFVtgIBSfdHUCWoLgE
-	 dMqSZtQOv6/dofqkaG2eieI8eCR/TGX3zV8wZ1LBkEgbaztwEDgqo8qA+SAHSdHDSyUIH
-	 zbfdQhyS5oqOkgVHCSP2ugz0C9j6mPb1ZU3/V5ilmvH3uZ3xE27xAW+VWBd3p5pH+nMC+
-	 gbcTo2aQHbIyfFohB7hJTFWjwdHUZ2xQ+11KwJ7JKxrOhPfV6QyMqoArZYcw2zXa7yg==
+	bh=B7XFVkZiLpD0s1F6BYR6btC3Eje0a+nm8jgWQfGgKsI=;
+	b=JJsz0AMZxKba9cBVq7flih7hywzbd3gDXZP28ZZqqhUJRZ4wK8nIImvAW076cIa6EfQ9
+	 Whlk8arf+ii1gI+cQ62dLJyCfYPK/WSL/raGA3clqPzYQS43hU8rO5SekxLbbVMoBebEI
+	 SbLniCUZy7UuClI2o6Ts0kWN+FdYdXoamHGXfUbC9gXKZ9u//jWQ7aIpzvvIy/dwDgfO2
+	 jiVjwkebIkueWuhQaXzx7+32h32W7mSpJNV2APtmOTza8W/FIa8PgHUAxx8I8XfishthY
+	 1vNY5ghn9Z1/yiXrVrrbr/qDFMhd/+oPrd/NIT/eObGCggn8uuEzmFpCq28mRuakeEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nsaki6RC;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kGukIz9A;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71AC8606A31D;
-	Thu, 10 Dec 2026 15:08:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CB1C606A31A;
+	Thu, 10 Dec 2026 15:08:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nsaki6RC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2B821F0092B;
-	Thu, 10 Dec 2026 15:08:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kGukIz9A
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A3851F00936;
+	Thu, 10 Dec 2026 15:08:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915294;
-	bh=lfkiRD6gPy5ef5uZsts5raoKaX53qGS6+ZcfNUr1uPk=;
+	s=korg; t=1796915297;
+	bh=B7XFVkZiLpD0s1F6BYR6btC3Eje0a+nm8jgWQfGgKsI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nsaki6RC+avRGAumr4O/XmPwEoxpfZYkehCJWcDz0/HUhce3sotq5Sf7UlgHZ4DIH
-	 PAxUCIUJf+gQZXOxhlMs/lEdA81yTE7XnocRdy1zzuG+1O0kqKVuqdT6RzzMIVjMjC
-	 Vw9dIPteYNJ7PpYUG2W8Dpk4A8CvvWp3Dk27NWsk=
+	b=kGukIz9Aj33oDGNGGXCwSqQZ+YTrXPvU+EyZIYulbEWqma8xRcoFmIKuW2lOcxO4v
+	 i7d7Z8Idmwgcl0EN6ZpyjdCyLItTSKMzESQa7dbASPpe6gr+rWST60CusbxgJF9Hz/
+	 wuzinzS/v0BbJsbA23t6UcztXwzG9YBkdDSYgQfU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Mason <mason@kernel.org>,
-	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH 6.12 555/592] mptcp: drain the queues of a listen() that fails
-Date: Thu, 10 Dec 2026 14:40:26 +0100
-Message-ID: <20261210134046.241655969@linuxfoundation.org>
+	stable@kernel.org,
+	Xu Yang <xu.yang_2@nxp.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Peter Chen <peter.chen@kernel.org>
+Subject: [PATCH 6.12 573/592] usb: cdns3: imx: fix kernel panic on remove due to kfree of static platform_data
+Date: Thu, 10 Dec 2026 14:40:44 +0100
+Message-ID: <20261210134046.660892063@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -68,63 +69,65 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chris Mason <mason@kernel.org>
+From: Xu Yang <xu.yang_2@nxp.com>
 
-commit 767e6df884410553d22b576302e9b79487978645 upstream.
+commit ce05cc49d8c4d41549f53c382a1588a43cb1c0be upstream.
 
-Sockets and their network namespace can leak, if a handshake completes
-while listen() fails on an MPTCP socket that has listened before.
+When cdns_imx_remove() calls of_platform_depopulate(), the child
+platform device is destroyed. platform_device_release() then calls
+kfree(pdev->dev.platform_data), but cdns3-imx assigns a pointer to
+a static global variable as platform_data, so kfree() on it triggers
+a kernel panic.
 
-mptcp_listen() passes the first subflow through __inet_listen_sk() to
-inet_csk_listen_start(), which sets TCP_LISTEN, then calls get_port()
-and hash(), and sets TCP_CLOSE again if either fails. Until then the
-subflow is in TCP_LISTEN, so a request sock of a previous listen() that
-still points to it can get a new child and be added to the subflow's
-accept queue. But neither close() nor the next listen() frees what is
-queued, and the earlier commit "tcp: drain the queues of a listen() that
-fails" only purges the RST queue of an MPTCP subflow, which needs
-mptcp_subflow_queue_clean() before a drain.
+[   56.809541] Call trace:
+[   56.811982]  kfree+0x44/0x398 (P)
+[   56.815300]  platform_device_release+0x24/0x4c
+[   56.819747]  device_release+0x3c/0xa0
+[   56.823413]  kobject_put+0xa0/0x120
+[   56.826906]  klist_children_put+0x18/0x28
+[   56.830920]  klist_prev+0xb4/0x1c0
+[   56.834325]  device_for_each_child_reverse+0x7c/0xc8
+[   56.839294]  of_platform_depopulate+0x34/0x80
+[   56.843664]  cdns_imx_remove+0x34/0xcc [cdns3_imx]
 
-The fix used here is to call mptcp_subflow_queue_clean() and then
-inet_csk_listen_stop() on the subflow in mptcp_listen(), if
-__inet_listen_sk() returns an error with the subflow in TCP_CLOSE.
+Fix this by iterating over child devices and clearing platform_data
+to NULL before of_platform_depopulate() is called, preventing the
+invalid kfree().
 
-This issue has been found with the help of an LLM, and reproduced in a
-VM, with the reproducer of the previous commit, modified to use MPTCP
-sockets, on both sides. Without this patch, sockets were leaked, and
-network namespaces too when each round was in its own one, without any
-message from the kernel:
-
-  result: request socks: 10000 made, 1151 left. Sockets: 64982 made, 5755 left
-  [...]
-  result: namespaces: 1000 made, 923 taken down, 77 left
-
-Fixes: 76e2a55d1625 ("mptcp: better msk-level shutdown.")
-Cc: stable@vger.kernel.org
-Signed-off-by: Chris Mason <mason@kernel.org>
-[ Shorter comment. Add a Fixes tag. Commit message: how the issue was
-  found, and its symptoms. ]
-Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Link: https://patch.msgid.link/20261123-net-mptcp-misc-fixes-7-4-rc5-v1-2-278042217e8d@kernel.org
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Fixes: ff6d6e6c6778 ("usb: cdns3: imx: add glue layer runtime pm implementation")
+Cc: stable@kernel.org
+Signed-off-by: Xu Yang <xu.yang_2@nxp.com>
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Acked-by: Peter Chen <peter.chen@kernel.org>
+Link: https://patch.msgid.link/20261019084944.2051097-1-xu.yang_2@oss.nxp.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/mptcp/protocol.c |    5 +++++
- 1 file changed, 5 insertions(+)
+ drivers/usb/cdns3/cdns3-imx.c |    8 ++++++++
+ 1 file changed, 8 insertions(+)
 
---- a/net/mptcp/protocol.c
-+++ b/net/mptcp/protocol.c
-@@ -4148,6 +4148,11 @@ static int mptcp_listen(struct socket *s
+--- a/drivers/usb/cdns3/cdns3-imx.c
++++ b/drivers/usb/cdns3/cdns3-imx.c
+@@ -218,12 +218,20 @@ err:
+ 	return ret;
+ }
  
- 	lock_sock(ssk);
- 	err = __inet_listen_sk(ssk, backlog);
-+	if (err && ssk->sk_state == TCP_CLOSE) {
-+		/* inet_csk_listen_start() leaves this drain to MPTCP */
-+		mptcp_subflow_queue_clean(sk, ssk);
-+		inet_csk_listen_stop(ssk);
-+	}
- 	release_sock(ssk);
- 	mptcp_set_state(sk, inet_sk_state_load(ssk));
++static int cdns_imx_reset_pdata(struct device *dev, void *data)
++{
++	if (device_is_compatible(dev, "cdns,usb3"))
++		dev->platform_data = NULL;
++	return 0;
++}
++
+ static void cdns_imx_remove(struct platform_device *pdev)
+ {
+ 	struct device *dev = &pdev->dev;
+ 	struct cdns_imx *data = dev_get_drvdata(dev);
  
+ 	pm_runtime_get_sync(dev);
++	device_for_each_child(dev, NULL, cdns_imx_reset_pdata);
+ 	of_platform_depopulate(dev);
+ 	clk_bulk_disable_unprepare(data->num_clks, data->clks);
+ 	pm_runtime_disable(dev);
 
 
