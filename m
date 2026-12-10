@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910349;
-	b=p+MN3qqLvwezJu9tU6Zj+GcdjtfBg1pSgn1Ek14KXsUdYzO+3HP444Gr3eO5ibD9Fq6p
-	 r+IFfJeqsQfBnb+o8kZaR8ubt7K/6kvbmBnXQvlae0QBWuewikL4M43ZqGYM+PjDfmt+d
-	 Rxe/kCMzUExTipGltO1cK+hM+1zfXymRBSeP2ajUHB+8ALr4gA5HviR8etv6sv9tA7tAs
-	 n+QUf2selb4o1myngStZUrWT/fXSRDosDg8LMZLsVGq7CvP3BA+fs4e4gmCvN5L6ovmz/
-	 Lj37eAujbLWJdb/Ez9A74EpfB6jAvyXdn8GEB535IAaom/pON013LH8K9OKoMYJGcvg==
+	t=1796910352;
+	b=iQM58sLSSrjiP80w6bEd3DU1FM4wDx6/0KCVcp7WGZ5NimKEEZ9HhS7ZZ1ZttOdP5uo+
+	 nILjCFT3KoJjzlS4FqdHiVQ80BUY548vjTLS6RoBtQ5S7Hf88x+0Uiu0VjSs/5pVI+Nsh
+	 5vWhl8w53dWhGxNnVtKJlZ/B35ac5xqhnlEQLFsOL9v5VMZbv4vbsPeZCkO3AzP4eTvGO
+	 cuAMT31GbuENbURXlH3KwRVY0OAoeGKlx+6BKLte/Lqt6wEPmd74ClRImTawSWUMMQbf/
+	 v61SiZG1J7RYggtkkLcKhoZLso2XW8gRQpmw1EzK8UkPJJhhI8Tzy9cp6FZrmgIz5Tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910349;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910352;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=scfMiFPYwszb6PPxEhYafdnXKo16YPStihn6MNgbBb0=;
-	b=19cd7RdBoYqfxgmwYc5kLvLQM5mEXKn7MuCLEG9UkWEfrVEmNvzOWVdrvlQ71pgfuCSd
-	 lLNYVmqFycYQFDCf2+XuT9VZJmXx+xKS6//xbVrUmYw1hzRExrlcRwC7tfLPLcjtMoyCH
-	 9l+YXWIeWzNiVX5izMPe8FtXuvRaDy6Hi0DkD1OIjdNYzpGyImntjHOw1JRUmNV5zoFma
-	 Hc6NUaB3XxMNja9VBl3xzR84K3A8ua9GPexF2HPfAu+Vkwczj/3F3fNNzbTT4yXQU1cyO
-	 wbdCnDLMiuErg8XldKOuwjIE6q0K8gKmVVv2WbYRNERcO9+nQoPy+zIvo4OP28j68Gw==
+	bh=Bc8LiGPKdngUXWcJI/Fvq/y1UTYPT2vYU1C3EqY3Xqs=;
+	b=A9XfPHiKnD4R+27A3dwQThCV5tibkDrAM5Lh+0v8FxQmhR9fvr1aOqYl8NJr6mWICKdf
+	 FHu3gPcE/ntJX1llGMsPTMxxF/iGFkeGfHxq29K7X/f9q+bplru0RWAB36ucXB71y0P0f
+	 3Iu9FtaQ9WyOpbS44p+oSTJ6O3HDuyaXAM4xPxFTtYBkAFnsjM8RSRn0Kbe7lCauJqN46
+	 LXZZ5xn2LjVkjoK/cUhCvyRNtE0w68O18ZWNejwYXiAhOJq0chrYiPcZn5yuKq1tf8Pqo
+	 ul+Co9w8TNP4PDU5k6RTRA9fa6ewnJ9C+ELqfY/QBBqGg2R2qPtzrdCA/FAebbqzGYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oYEWyHWv;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c6RC5PXQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDC66606A325;
-	Thu, 10 Dec 2026 13:45:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ACFD606A329;
+	Thu, 10 Dec 2026 13:45:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oYEWyHWv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F2AF1F0092B;
-	Thu, 10 Dec 2026 13:45:48 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c6RC5PXQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF8E81F0092B;
+	Thu, 10 Dec 2026 13:45:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910349;
-	bh=scfMiFPYwszb6PPxEhYafdnXKo16YPStihn6MNgbBb0=;
+	s=korg; t=1796910352;
+	bh=Bc8LiGPKdngUXWcJI/Fvq/y1UTYPT2vYU1C3EqY3Xqs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oYEWyHWvYncfG/tifWCJOEoPhroQM28rryLEABFWtumO1P8Ejn84Po48wdrNw0wxX
-	 91erl6XY8/H0IcidPSZjRV3E66IFxD2EpuQ7C2OlnaMhcIWFDiLselVB1Ns5zESDMM
-	 OlKFLS0rdaVe2pVPYMzKsr5jAkGqAfk4+tb47eQM=
+	b=c6RC5PXQDWvlrcknpDZj2jWHn2ZR2sheseX9ZPNn56aalsCMelZ3llIki1JxcGGKe
+	 BPOfwnp5HD1iHH9m4Ds4f+rUmCWHvivOYHBhota7sqb4MxxO+GSx4Msj892AMEqtKy
+	 69QmqEmo3+SpuFrB/ohqm8DjfACZ38v//jtXTYzs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Blake Alexander <blake.alexander@airbus.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH 7.3 074/509] net: dsa: mv88e6xxx: do not override PHYIDs on external MDIO
-Date: Thu, 10 Dec 2026 14:33:41 +0100
-Message-ID: <20261210134025.307940703@linuxfoundation.org>
+	James Clark <jjc@jclark.com>,
+	Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Willem de Bruijn <willemb@google.com>
+Subject: [PATCH 7.3 083/509] net: stmmac: dwmac-socfpga: disable split header on Agilex 5
+Date: Thu, 10 Dec 2026 14:33:50 +0100
+Message-ID: <20261210134025.559202810@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -68,60 +68,52 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Blake Alexander <blake.alexander@airbus.com>
+From: James Clark <jjc@jclark.com>
 
-commit dd206ec7ed36be3883d08def9eca8faab7a38ee5 upstream.
+commit aad22dd62f2ee666ed8f750a56f94d982240c9ef upstream.
 
-Some variants of the Marvell 88E6xxx family (such as MV88E6390) support
-an external MDIO bus (in addition to the internal MDIO bus for
-configuring internal PHYs). A typical use-case for the external bus is
-to configure PHYs that are external to the switch. On switches that do
-not assign a PHYID for internal PHYs (i.e. the value is 0), the
-mv88e6xxx_mdio_read() function traps read calls to the PHYID registers
-and sets the PHYID equal to the family ID of the switch.
+On Agilex 5, received IPv4 fragments are corrupted when RX checksum
+offload is on.
 
-The mv88e6xxx_mdio_read() function is reused for both internal and mdio
-bus operations. The PHYID overwrite trap does not check whether the MDIO
-bus is internal or external and wrongly modifies the PHYID of devices on
-the external bus when their PHYID2 register reports a value of 0. When a
-C22 device reports a PHYID of 0, get_phy_device() will reprobe the
-device as C45 and if successful create a C45 device. Overriding the
-PHYID in this case will prevent a C45 device (such as Aquantia AQR115)
-from being reprobed and their driver will fail to bind.
+This was observed as corrupted downloads on a Terasic DE25-Nano over
+a PPPoE connection with TCP MSS not clamped. It can be reproduced by
+running ping -s 2000 to another host on the LAN: ping reports every
+reply as corrupted.
 
-This was observed on a development board during the bring-up phase. The
-board included an MV88E6393X with external AQR115 PHYs. The MDIO bus of
-the PHYs was connected to the external MDIO bus of the Marvell switch.
-Prior to applying this patch, the aquantia driver failed to detect the
-AQR115 and instead detected a generic C22 device (as a PHYID of
-0x00000393 does not match a known PHY). After applying this fix, the
-external AQR115s were detected correctly and their respective driver
-bound to them successfully.
+Agilex 5 has an XGMAC core, and stmmac turns split header on whenever
+RX checksum offload is on.
 
-Do not modify the returned PHYID in mv88e6xxx_mdio_read() when reading
-from a device on the external MDIO bus.
+Set STMMAC_FLAG_SPH_DISABLE for Agilex 5. Other glue drivers set this
+flag already. The same failure with fragmented ping is described in
+commit 47f753c1108e ("net: stmmac: disable Split Header (SPH) for Intel
+platforms"), which noted that according to the DesignWare Ethernet
+QoS (not XGMAC) datasheet, split header is not supported for IPv4
+fragments.
 
-Fixes: da9f33018e2c ("net: dsa: mv88e6xxx: Workaround missing PHY ID on mv88e6390")
+With the flag set, fragments are received intact.
+
+Fixes: 93d46ea3e984 ("net: stmmac: socfpga: Agilex5 EMAC platform configuration")
 Cc: stable@vger.kernel.org
-Signed-off-by: Blake Alexander <blake.alexander@airbus.com>
-Reviewed-by: Andrew Lunn <andrew@lunn.ch>
-Link: https://patch.msgid.link/20261119-mv88e6xxx-fix-v1-1-2db604f3516f@airbus.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Signed-off-by: James Clark <jjc@jclark.com>
+Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Link: https://patch.msgid.link/20261126031300.211248-1-jjc@jclark.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/net/dsa/mv88e6xxx/chip.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c |    3 +++
+ 1 file changed, 3 insertions(+)
 
---- a/drivers/net/dsa/mv88e6xxx/chip.c
-+++ b/drivers/net/dsa/mv88e6xxx/chip.c
-@@ -3778,7 +3778,7 @@ static int mv88e6xxx_mdio_read(struct mi
- 	mv88e6xxx_reg_unlock(chip);
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c
+@@ -575,6 +575,9 @@ static void socfpga_agilex5_setup_plat_d
+ 	/* Enable TSO */
+ 	plat_dat->flags |= STMMAC_FLAG_TSO_EN;
  
- 	/* Some internal PHYs don't have a model number. */
--	if (reg == MII_PHYSID2 && !(val & 0x3f0) &&
-+	if (!mdio_bus->external && reg == MII_PHYSID2 && !(val & 0x3f0) &&
- 	    chip->info->family < ARRAY_SIZE(family_prod_id_table)) {
- 		prod_id = family_prod_id_table[chip->info->family];
- 		if (prod_id)
++	/* Disable split header */
++	plat_dat->flags |= STMMAC_FLAG_SPH_DISABLE;
++
+ 	/* Enable TBS */
+ 	switch (plat_dat->tx_queues_to_use) {
+ 	case 8:
 
 
