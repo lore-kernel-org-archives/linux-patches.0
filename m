@@ -1,54 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916938;
-	b=30+OOGotOpfj/pGbRNoFEXsxNrgqP36PuveIdg5qxgcfMia7y6AmSgElZhfmRAg2TlH2
-	 8U5ZsD9iU6RE/ZyJjkjYNwkPGL+OAPHDRUlR7T4WnKnubtjLAbyzzNpEaRKFd0CQyRtOU
-	 kU7GWGpYa13/Oxvr61/tfXORmEpvhoSWu/x6bwkt0ERoUJz0LM8nvdUdtbr4hZQz7zWpu
-	 RCOKuh8KbKL6xYGxSaW4l6Uhg0WUjQ6e1U6Lr5F+Qy5PAcWRTq9uS7RhmvL0P8cOlMkc1
-	 8gdj+AKNx7N2grPBIIx2HztdnXqY7KqjOgBeIzZLfYdK+HQufpbIrYLzRmEF2tztzWQ==
+	t=1796916942;
+	b=bME6FpuYvO1NhLgDnbK3NfHkIZb7XyJqf42OP6nS6OsrfDv+b7IICs31Mg8f+sejshYh
+	 3Cfx2vf79nXcsADMmKE7sf99wKoQhhW4T8ZP9Gqmqx658QqTO1O5D7W4vVFKFoFVlr0em
+	 BtaVub5Cq58UA572+2jLQOAo+BvFpXfjBJJlaxWOdxNmBjEv3XKAG40s6zgXm6LX6g0Tm
+	 RlFyhnF5zMowDA2Zky9tneq+A9AtpemmZcc+rU+izYJgl8sWlJ30yfk9w/8+mB/2QVgQF
+	 ef0f3zzoqI4qH0wvbIR9d7KBpCMyh77m4MfaZp3REcunY66ACijF32gXtUjDu/yYC5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916938;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916942;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=TpAdlZJDAVTRv4Lriy88K4eNttxUhFmIQdDpLqFRHEU=;
-	b=Gcf1+YK1MQ384VaGBagNZ7Kbv2aZCdCZmFbwV4TvgVq6qP3H9HGwJH9tSsXjOPm88vHP
-	 ATH5W6O9fXinRT3sPfB7ENBxOQIYHIO5j5Ym725/BCk0GlC0u4M4JVa1dWyjt5vQ6IGEP
-	 y8+2pzsNNZirFUidTgxlbhOmRvt5//NVznSwWnYEakc5vvaJZuMnY/WK31vuJty4xovfQ
-	 WQidcC2U45IhfLD8q0WYEg9qjDLzaqPcjWUxWpPxNWJzT4iLbtQGzwaq8Hb4Ig0jSKOnv
-	 u8V4n37Ok6MIYozkDf4mduBKlRH4EJcz+p7PcDxIAIidsuMFPvM2olYoMmI85R8ZiIQ==
+	bh=5cweLonQpLvy0rA9QglKRJc8xfWvCgTd6UR3hwu4oXs=;
+	b=yVGF5FHxp9oY0uBIHhCjKIup/cobVsuABHw/CGdxPxZcnz12gSrdQ4aqH7Qy0L2ATTMz
+	 v3L6kreD6EbpSbbJA2kpT363uAhT6KkDpGiotpbipSxG61jJXthyE98EnRhvz5W6107qO
+	 /CTnuHVLkYXPAMYBWyAUidamtJ1i41xm+nGOGAihYy0GLGxgzCGOhdnjWRVwCZ0VnGhx0
+	 Y3YlEtAyNu9lHaZblrREP1t/05taKNVouR5YgZ8vjEju2zcK6JoZKJJdP5kRWOhPFAN8i
+	 NJlHN442U0NGqeWTHx5z87Kc2KWTe8Jq50MZFq+fwqKWPpVIIHrEVBY291i/CGdj6Bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SpU0JMJi;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="0/zWA0x1";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACA32606A327;
-	Thu, 10 Dec 2026 15:35:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4E66606A31D;
+	Thu, 10 Dec 2026 15:35:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SpU0JMJi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0EDE41F0092B;
-	Thu, 10 Dec 2026 15:35:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0/zWA0x1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 746B11F00936;
+	Thu, 10 Dec 2026 15:35:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916938;
-	bh=TpAdlZJDAVTRv4Lriy88K4eNttxUhFmIQdDpLqFRHEU=;
+	s=korg; t=1796916942;
+	bh=5cweLonQpLvy0rA9QglKRJc8xfWvCgTd6UR3hwu4oXs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SpU0JMJinESaPDm4pVzLd6IiOFYRmhQcE1usj+rshOMydDDrew3Rwcvqg86sEpbH7
-	 Rue0BQkQ0PjD9S0tV8dD35wdiG3Er22YhP2pUz2gjpRa9dC1pzagslfzgkTr3LZ/+W
-	 umk55Wa05fA7ZQujYnXP7ilxy0K41qiPpejV1S5c=
+	b=0/zWA0x16brYsxR1FnDZhTPaG5DhLXy0aY6I7AM/kUw1EdrawD4pvsGUfXMrNUy38
+	 R+L4woVBcJgjeh5x0g/ed/FAnbTpvVmyU4GO6S3cL4AnxHKcDkNqCQ4AmXxsHwp9aC
+	 5oLbjAoBzFv9kbqOutRec2j9Kl0FK/mmJzLWLnD8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jan Glauber <jglauber@digitalocean.com>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	"Huang, Ying" <ying.huang@intel.com>,
+	Ridong Chen <chenridong@xiaomi.com>,
 	Andrew Morton <akpm@linux-foundation.org>,
+	"David Hildenbrand (Arm)" <david@kernel.org>,
+	Zi Yan <ziy@nvidia.com>,
+	Matthew Brost <matthew.brost@intel.com>,
+	Joshua Hahn <joshua.hahnjy@gmail.com>,
+	Byungchul Park <byungchul@sk.com>,
+	Gregory Price <gourry@gourry.net>,
+	Ying Huang <ying.huang@linux.alibaba.com>,
+	Alistair Popple <apopple@nvidia.com>,
+	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
+	"Garg, Shivank" <shivankg@amd.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 052/443] mm: fix shmem THP counters on migration
-Date: Thu, 10 Dec 2026 14:34:15 +0100
-Message-ID: <20261210134021.276940607@linuxfoundation.org>
+Subject: [PATCH 6.1 053/443] mm/migrate: move NR_FILE_THPS on cross-node migration
+Date: Thu, 10 Dec 2026 14:34:16 +0100
+Message-ID: <20261210134021.302817235@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -70,52 +78,87 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jan Glauber <jglauber@digitalocean.com>
+From: Ridong Chen <chenridong@xiaomi.com>
 
-[ Upstream commit 0b52c420350e8f9873ba62768cd8246827184408 ]
+[ Upstream commit a2108a958143de74b4e5ddca12b01f05ecd030f9 ]
 
-The per node numa_stat values for shmem don't change on page migration for
-THP:
+When a page cache folio is migrated to another node,
+__folio_migrate_mapping() moves the per-node and per-memcg counters
+that are keyed off the folio's node: NR_FILE_PAGES, NR_SHMEM,
+NR_SHMEM_THPS, NR_SWAPCACHE and NR_FILE_DIRTY.  NR_FILE_THPS is not
+moved, although __filemap_add_folio() charges it to the source node and
+filemap_unaccount_folio() takes it off whatever node the folio lives on
+when it is removed.
 
-  grep shmem /sys/fs/cgroup/machine.slice/.../memory.numa_stat:
+Commit 0b52c420350e ("mm: fix shmem THP counters on migration") added
+the NR_SHMEM_THPS case but not its file-backed counterpart.  Now that
+ext4, xfs, btrfs and erofs can all have PMD-sized page cache folios,
+migrating them via NUMA balancing, mbind(), migratepages, demotion or
+memory offlining leaks FileHugePages on the source node and underflows
+it on the destination, in both /sys/devices/system/node/nodeN/meminfo
+and memory.numa_stat.  The global value is unaffected, which is why this
+went unnoticed.
 
-    shmem N0=1092616192 N1=10485760
-    shmem_thp N0=1092616192 N1=10485760
+Reproducer, on a 2-node QEMU guest with THP set to "always":
 
-  migratepages 9181 0 1:
+  1. read a 256M ext4 file through a MADV_HUGEPAGE mapping while bound
+     to node 0, so its page cache is 128 PMD-sized folios on node 0;
+  2. move the mapping to node 1 with mbind(MPOL_MF_MOVE);
+  3. unmap the file and drop its page cache.
 
-    shmem N0=0 N1=1103101952
-    shmem_thp N0=1092616192 N1=10485760
+nr_file_hugepages in /sys/devices/system/node/nodeN/vmstat after each
+step (in units of PMD-sized folios):
 
-Fix that by updating shmem_thp counters likewise to shmem counters on page
-migration.
+                    without this patch     with this patch
+                     node0     node1       node0     node1
+  1. cached           128         0         128         0
+  2. migrated         128         0           0       128
+  3. dropped          128         0 (*)       0         0
 
-[jglauber@digitalocean.com: use folio_test_pmd_mappable instead of folio_test_transhuge]
-  Link: https://lkml.kernel.org/r/20230622094720.510540-1-jglauber@digitalocean.com
-Link: https://lkml.kernel.org/r/20230619103351.234837-1-jglauber@digitalocean.com
-Signed-off-by: Jan Glauber <jglauber@digitalocean.com>
-Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
-Cc: "Huang, Ying" <ying.huang@intel.com>
+  (*) the counter has underflowed to -128; negative values read as 0.
+
+Without the patch the 128 folios stay accounted to node 0 forever, and
+every further round adds another 128.  The same happens to the per-memcg
+per-node counter: after step 3, memory.stat of the cgroup shows
+"file_thp 0", while memory.numa_stat still shows
+"file_thp N0=268435456 N1=0".  With the patch both are 0.
+
+Move NR_FILE_THPS together with NR_FILE_PAGES, using the same condition
+filemap_unaccount_folio() uses to take it off, so that THPs in the swap
+cache are left alone.
+
+Link: https://lore.kernel.org/20261025110209.4105994-1-ridong.chen@linux.dev
+Fixes: d68eccad3706 ("mm/filemap: Allow large folios to be added to the page cache")
+Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Stable-dep-of: a2108a958143 ("mm/migrate: move NR_FILE_THPS on cross-node migration")
+Acked-by: David Hildenbrand (Arm) <david@kernel.org>
+Cc: Zi Yan <ziy@nvidia.com>
+Cc: Matthew Brost <matthew.brost@intel.com>
+Cc: Joshua Hahn <joshua.hahnjy@gmail.com>
+Cc: Byungchul Park <byungchul@sk.com>
+Cc: Gregory Price <gourry@gourry.net>
+Cc: Ying Huang <ying.huang@linux.alibaba.com>
+Cc: Alistair Popple <apopple@nvidia.com>
+Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
+Cc: "Garg, Shivank" <shivankg@amd.com>
+Cc: <stable@vger.kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- mm/migrate.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ mm/migrate.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/mm/migrate.c b/mm/migrate.c
-index 0f3af8eb6356c..2ba17adb14134 100644
+index 2ba17adb14134..c3bb2ac647e99 100644
 --- a/mm/migrate.c
 +++ b/mm/migrate.c
-@@ -480,6 +480,11 @@ int folio_migrate_mapping(struct address_space *mapping,
- 		if (folio_test_swapbacked(folio) && !folio_test_swapcache(folio)) {
- 			__mod_lruvec_state(old_lruvec, NR_SHMEM, -nr);
- 			__mod_lruvec_state(new_lruvec, NR_SHMEM, nr);
-+
-+			if (folio_test_pmd_mappable(folio)) {
-+				__mod_lruvec_state(old_lruvec, NR_SHMEM_THPS, -nr);
-+				__mod_lruvec_state(new_lruvec, NR_SHMEM_THPS, nr);
-+			}
+@@ -485,6 +485,10 @@ int folio_migrate_mapping(struct address_space *mapping,
+ 				__mod_lruvec_state(old_lruvec, NR_SHMEM_THPS, -nr);
+ 				__mod_lruvec_state(new_lruvec, NR_SHMEM_THPS, nr);
+ 			}
++		} else if (!folio_test_swapbacked(folio) &&
++			   folio_test_pmd_mappable(folio)) {
++			mod_lruvec_state(old_lruvec, NR_FILE_THPS, -nr);
++			mod_lruvec_state(new_lruvec, NR_FILE_THPS, nr);
  		}
  #ifdef CONFIG_SWAP
  		if (folio_test_swapcache(folio)) {
