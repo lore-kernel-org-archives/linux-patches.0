@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910929;
-	b=tb0rD91ScqFeV2FeYGGBE5ShPTHsgfMsk/yOtEUFkilfIVk4+aIgN93cfj+vjPzT232L
-	 Xh6470d1h4KIIgYFROGHnEzuu8CVEicKhsPMQ5Xjqm9QYtxUvcN1QziXMrGOHc5LjRLYz
-	 hQ5UlhD6jfB/aLFx4TM+c2hStCLg3E52f20uqVduF+b/FN4Fz0i1ad7Q6Q1OQEQkVAC+c
-	 2PRtmYXwWx7otJaJVBgao5sj/KjTsfOCeaBD+tpEVc5PQOyq8Oo6WjBMxTtFPR4k+dBDq
-	 QF3qJChicSP/MTknWRQVoJ0uU3n5qD5NBVrTUO2oxEVz8kopxQMyhcVoKvz782P3mdg==
+	t=1796910932;
+	b=hsSYSoZBf++h6F/AqzuSOxXrUnjyzG5NxRvpyfhdP1PiL9Dv3gY1r9qQ8sY627vMXNRr
+	 arot+1NOloDyljSS0Ow51ccrH9go6fKJMLhTElRS3gGKRIJqRdKK4N+R4aYwNuFhkStjD
+	 SwbeGV85iHUFZUg4FCE2bn18bTgiJf2y51BpxpSOb0PGYOiC4oSMntyfv7pv7aGuH5EGK
+	 WkBKuMxvdXOrGCQI6/xI+w9JQRsTSXDEUDfNrUQvBBUmjhieBhRgfZICgoHXxTsKApTl+
+	 YFVAYghgC1hgB842HNrkC1YSZm/vQ2TlhkIwQoi6swhgy4STkwibT0F/xxN6vD7StDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910929;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910932;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=XGu73jd0uo0HsYnLs6ytQ6zNnlhXscbxdYvowni88hI=;
-	b=HWPq/hmN8ZoG0FCKHjcm1+ViJN1GuCJLHyh3el8Dr5xvjh0RSCwnWHlSSmuE7vkJ+rsc
-	 mefDY4jMerSt1+MTF/TIT4mp50pd33OmWy8c4s9qe4nGa5WzdIUhehJKvZOCw51v7W8Ag
-	 +k6OyW70R/5CWBYSXOVGEx+/knuE+R0HKUdilm2cQq2M25L2F8+M95ocTHPaUYhdHy3T8
-	 /aRq/21qyIIaI77ntZmf+PnC8J7kFVwzIlb8UDso9FVRQxBZn5R+3pgAILD9Mam8ggSMO
-	 tPlKwj6+rvs3YxdytYdJNqnfC3xr8fIsgkzKgp++BsPeRsOpQIfg94DOYDuSoxtbS6A==
+	bh=RX/Ch4yXp5USItbSteOzIG3mQkVTERrZdtJsOiM2pnA=;
+	b=pGbNAjnCYkuG5XgwVgy+f65g50Y7K+/Q4M4B7x96G1Au/s2hDcDkU0unMKEFDLEirQ/4
+	 Jyz5JwgSn+VpBj2zBrucNRMwe7fv1jL6nbwMoJHr4e0C1PbZCnaz0kQGEopZD8G6r30J3
+	 +PV+0mlffgThPXF+2AlFGG4aOhV3ysZUZWGaPgu9K4n3iUTeBEd+U65eePK12g+Xe40ov
+	 PTdvN/K93HQTFUCaTkNCDGp71Ukva0vcFQSRaED6ptEXRM0zJrV4GTY6FZtokXMzf3o53
+	 6iutiWBrNqlGxYyIJuYc4wAXAdIFknXmCt97PXweo8pBSwEilnGjteII3/zYXt6+6eg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lgqffRwy;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="RHlTG/IH";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA12D606A31A;
-	Thu, 10 Dec 2026 13:55:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FFFC606A31D;
+	Thu, 10 Dec 2026 13:55:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lgqffRwy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AC861F00936;
-	Thu, 10 Dec 2026 13:55:28 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RHlTG/IH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1B281F00936;
+	Thu, 10 Dec 2026 13:55:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910929;
-	bh=XGu73jd0uo0HsYnLs6ytQ6zNnlhXscbxdYvowni88hI=;
+	s=korg; t=1796910932;
+	bh=RX/Ch4yXp5USItbSteOzIG3mQkVTERrZdtJsOiM2pnA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lgqffRwyd1SSa4qEQiRmdUxzIVbbuS1QYMqIaHWRGQdXRabM7NCJmPAni0tUphq08
-	 xYHgpwq0QGZPO6aZY5kiaBLHuayXw0h46kiFWthK3v4GwK2SKJYUi9nPuYKhW9ZS6J
-	 ZBhKla8eWOJFkv/tybMXantiiwPlnhmx4aGtnues=
+	b=RHlTG/IHYjGxYExSpE5xPwS1MOwIhyzix/YaoRGwNkl6uHLDJOedXQMBxDO62rApy
+	 R+ndWjmJtiyiJbCTmsxlMxSe2nvUC6FJ+NjlaxCuWHDkToSYzviG/2UaAAKSAlAuTc
+	 FcNd9HaWbRmiTsAOlQsYyCSNHVV4V4fE9a6x+yJo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ryan Prinz <rc4d5a@protonmail.com>,
-	Alexander Aring <aahringo@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
+	Chris Down <chris@chrisdown.name>,
+	"Mike Rapoport (Microsoft)" <rppt@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 248/509] ieee802154: 6lowpan: validate fragment offset against datagram size
-Date: Thu, 10 Dec 2026 14:36:35 +0100
-Message-ID: <20261210134029.945638902@linuxfoundation.org>
+Subject: [PATCH 7.3 239/509] kho: dont fail kho_init() when debugfs is disabled
+Date: Thu, 10 Dec 2026 14:36:26 +0100
+Message-ID: <20261210134029.705266133@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -69,52 +68,158 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ryan Prinz <rc4d5a@protonmail.com>
+From: Chris Down <chris@chrisdown.name>
 
-[ Upstream commit 9e16b3557ceded4a21ceee30ab8d39cefed3ee6b ]
+[ Upstream commit 5b8a3f8fc1e81bf5ae4c77e8b644a5e6883466a0 ]
 
-A 6LoWPAN fragment carries the datagram's total size (d_size) and its
-own offset within it. lowpan_frag_queue() never checks that the
-offset, or offset plus length, fits inside d_size, and never rejects
-an empty fragment.
+kho_init() fails if kho_debugfs_init() or kho_out_debugfs_init() can't
+create their debugfs entries, and a failed kho_init() turns KHO off.
+That made sense while KHO could only be finalised through debugfs, but
+commit 03d3963464a4 ("kho: make debugfs interface optional") made the
+debugfs interface optional, and these days KHO doesn't need any of its
+files to work.
 
-A datagram is considered complete once enough bytes have been counted
-(fq->q.meat) toward d_size, regardless of whether those bytes actually
-form a contiguous range. So an out-of-range or empty fragment's length
-still counts toward completion, even though it doesn't belong anywhere
-in the datagram.
+This is a problem because debugfs can be disabled at boot with
+debugfs=off, or by default with CONFIG_DEBUG_FS_ALLOW_NONE, in which
+case every attempt to create a debugfs entry returns -EPERM. Given that
+CONFIG_KEXEC_HANDOVER_DEBUGFS defaults to y when KHO is built in, KHO
+and LUO can't be used at all on such a kernel. With kho=on liveupdate=on
+debugfs=off, /dev/liveupdate never appears and a kexec hands nothing
+over. kho_init() doesn't log why, so the only sign of it is the
+WARN_ON_ONCE() that LUO then trips in kho_radix_add_key().
 
-IPv6's ip6_frag_queue() already bounds each fragment's end against
-IPV6_MAXPLEN and rejects zero-length fragments; 6LoWPAN had no
-equivalent checks.
+So, let's carry on without the debugfs entries when they can't be
+created, as kho_in_debugfs_init() already does for the incoming FDT.
 
-Fixed by rejecting any fragment that is empty, or whose offset (or
-offset + length) exceeds d_size.
+Two things then run without KHO's debugfs directories for the first
+time. kho_debugfs_blob_add() would fail and trip the WARN_ON_ONCE() in
+its callers, so let's make it do nothing when it has no directory to add
+the blob to. kho_in_debugfs_init() would log an error on every KHO boot,
+so let's make it return early when the kho directory doesn't exist.
 
-Fixes: 7240cdec60b1 ("6lowpan: handling 6lowpan fragmentation via inet_frag api")
-Signed-off-by: Ryan Prinz <rc4d5a@protonmail.com>
-Acked-by: Alexander Aring <aahringo@redhat.com>
-Link: https://patch.msgid.link/20261124074531.1701179-1-rc4d5a@protonmail.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+With this applied, test_kho and luo_kexec_simple both get their state
+back across a KHO kexec between two kernels booted with debugfs=off.
+
+Fixes: 03d3963464a4 ("kho: make debugfs interface optional")
+Signed-off-by: Chris Down <chris@chrisdown.name>
+Link: https://patch.msgid.link/ea408fb02711a52bdd9aef4650c7079945a2bb71.1795835884.git.chris@chrisdown.name
+Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ieee802154/6lowpan/reassembly.c | 3 +++
- 1 file changed, 3 insertions(+)
+ kernel/liveupdate/kexec_handover.c          |  9 ++-------
+ kernel/liveupdate/kexec_handover_debugfs.c  | 19 +++++++++++--------
+ kernel/liveupdate/kexec_handover_internal.h |  8 ++++----
+ 3 files changed, 17 insertions(+), 19 deletions(-)
 
-diff --git a/net/ieee802154/6lowpan/reassembly.c b/net/ieee802154/6lowpan/reassembly.c
-index ddb6a5817d098..4edd307000c88 100644
---- a/net/ieee802154/6lowpan/reassembly.c
-+++ b/net/ieee802154/6lowpan/reassembly.c
-@@ -103,6 +103,9 @@ static int lowpan_frag_queue(struct lowpan_frag_queue *fq,
- 	offset = lowpan_802154_cb(skb)->d_offset << 3;
- 	end = lowpan_802154_cb(skb)->d_size;
+diff --git a/kernel/liveupdate/kexec_handover.c b/kernel/liveupdate/kexec_handover.c
+index ab55b77119d64..f82fec4bc57f3 100644
+--- a/kernel/liveupdate/kexec_handover.c
++++ b/kernel/liveupdate/kexec_handover.c
+@@ -1835,13 +1835,8 @@ static __init int kho_init(void)
+ 		goto err_free_kho_radix_tree;
+ 	}
  
-+	if (!skb->len || offset > end || skb->len > end - offset)
-+		goto err;
+-	err = kho_debugfs_init();
+-	if (err)
+-		goto err_free_fdt;
+-
+-	err = kho_out_debugfs_init(&kho_out.dbg);
+-	if (err)
+-		goto err_free_fdt;
++	kho_debugfs_init();
++	kho_out_debugfs_init(&kho_out.dbg);
+ 
+ 	err = kho_out_fdt_setup();
+ 	if (err)
+diff --git a/kernel/liveupdate/kexec_handover_debugfs.c b/kernel/liveupdate/kexec_handover_debugfs.c
+index cb330c1a01ac5..7e921aace75e8 100644
+--- a/kernel/liveupdate/kexec_handover_debugfs.c
++++ b/kernel/liveupdate/kexec_handover_debugfs.c
+@@ -59,6 +59,10 @@ int kho_debugfs_blob_add(struct kho_debugfs *dbg, const char *name,
+ 	else
+ 		dir = dbg->sub_fdt_dir;
+ 
++	/* The directories are NULL if they could not be created. */
++	if (!dir)
++		return 0;
 +
- 	/* Is this the final fragment? */
- 	if (offset + skb->len == end) {
- 		/* If we already have some bits beyond end
+ 	return __kho_debugfs_blob_add(&dbg->fdt_list, dir, name, blob, size);
+ }
+ 
+@@ -101,6 +105,9 @@ __init void kho_in_debugfs_init(struct kho_debugfs *dbg, const void *fdt)
+ 
+ 	INIT_LIST_HEAD(&dbg->fdt_list);
+ 
++	if (IS_ERR(debugfs_root))
++		return;
++
+ 	dir = debugfs_create_dir("in", debugfs_root);
+ 	if (IS_ERR(dir)) {
+ 		err = PTR_ERR(dir);
+@@ -129,7 +136,7 @@ __init void kho_in_debugfs_init(struct kho_debugfs *dbg, const void *fdt)
+ 	}
+ }
+ 
+-__init int kho_out_debugfs_init(struct kho_debugfs *dbg)
++__init void kho_out_debugfs_init(struct kho_debugfs *dbg)
+ {
+ 	struct dentry *dir, *f, *sub_fdt_dir;
+ 
+@@ -137,7 +144,7 @@ __init int kho_out_debugfs_init(struct kho_debugfs *dbg)
+ 
+ 	dir = debugfs_create_dir("out", debugfs_root);
+ 	if (IS_ERR(dir))
+-		return -ENOMEM;
++		return;
+ 
+ 	sub_fdt_dir = debugfs_create_dir("sub_fdts", dir);
+ 	if (IS_ERR(sub_fdt_dir))
+@@ -155,17 +162,13 @@ __init int kho_out_debugfs_init(struct kho_debugfs *dbg)
+ 
+ 	dbg->dir = dir;
+ 	dbg->sub_fdt_dir = sub_fdt_dir;
+-	return 0;
++	return;
+ 
+ err_rmdir:
+ 	debugfs_remove_recursive(dir);
+-	return -ENOENT;
+ }
+ 
+-__init int kho_debugfs_init(void)
++__init void kho_debugfs_init(void)
+ {
+ 	debugfs_root = debugfs_create_dir("kho", NULL);
+-	if (IS_ERR(debugfs_root))
+-		return -ENOENT;
+-	return 0;
+ }
+diff --git a/kernel/liveupdate/kexec_handover_internal.h b/kernel/liveupdate/kexec_handover_internal.h
+index 805d2a76c3881..1e0a1151a67e5 100644
+--- a/kernel/liveupdate/kexec_handover_internal.h
++++ b/kernel/liveupdate/kexec_handover_internal.h
+@@ -23,17 +23,17 @@ extern struct kho_scratch *kho_scratch;
+ extern unsigned int kho_scratch_cnt;
+ 
+ #ifdef CONFIG_KEXEC_HANDOVER_DEBUGFS
+-int kho_debugfs_init(void);
++void kho_debugfs_init(void);
+ void kho_in_debugfs_init(struct kho_debugfs *dbg, const void *fdt);
+-int kho_out_debugfs_init(struct kho_debugfs *dbg);
++void kho_out_debugfs_init(struct kho_debugfs *dbg);
+ int kho_debugfs_blob_add(struct kho_debugfs *dbg, const char *name,
+ 			 const void *blob, size_t size, bool root);
+ void kho_debugfs_blob_remove(struct kho_debugfs *dbg, void *blob);
+ #else
+-static inline int kho_debugfs_init(void) { return 0; }
++static inline void kho_debugfs_init(void) { }
+ static inline void kho_in_debugfs_init(struct kho_debugfs *dbg,
+ 				       const void *fdt) { }
+-static inline int kho_out_debugfs_init(struct kho_debugfs *dbg) { return 0; }
++static inline void kho_out_debugfs_init(struct kho_debugfs *dbg) { }
+ static inline int kho_debugfs_blob_add(struct kho_debugfs *dbg,
+ 				       const char *name, const void *blob,
+ 				       size_t size, bool root) { return 0; }
 -- 
 2.53.0
 
