@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911266;
-	b=EKq8o/5kL1PCaMLxtW7GsI9uTJzK9l/tbTbcy3sL0ejSA8q01/ty1e2hAMNn+4PCBVn1
-	 xIlAYTOzR4ZvrbmUn3PiCj3OiMDHrB3GG6MtOefCPtVxTtMbkXSIAe6D2xIk8xwUonIbR
-	 TvRCOscAKCDUFyKAxBX5XZ7EezH1QnPIlkCZuvLOGOwnMvuVRSRtcD/1H7TeU/L8/FHxm
-	 Al/PrVcjzdaodz3w88xmSoJWa3ZACG+1oF36d/ptQsiiiDKd4YTxoBNRA00gp5089cMJA
-	 N6CgoJeRvfqPIG7GENQL3QLzJiUc3dZ1RfDkouVR8mETdsuOlrIWzOi1HOD1azv+49Q==
+	t=1796911269;
+	b=hHjGCSfPOInmcnxToryFPcIaFk3iqdEZn+wOzRtpDsZFIHhBeHo9yVDJRJzJOS1MjZbv
+	 d3czfWGRGCeHbad7foi1dqbRGEsesOvuRRs++OZ3q//fXS03FUVXh23bQamXez68Q0B4M
+	 pNTcyGCfx2QQIUqRCC7yvRE8KPQG9OjZePe0MdbbOGw3/8Jh/+iJp+z6eAPtdu57nP6Pp
+	 XwaBVLq8Y3uVtRIPcPcAmEngK8ZBiywsDFvywXB31aQd9cDVfdo8wYSjFtIMja8oYRanx
+	 sQkemQl7QxMWSE09OUGHFvR+g8fr46ypwYafER9CMouZrKyjZHRVVuMHZ65QoKwGsBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911266;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911269;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=nDJ/GBZDVkyffGIaWylEvmesCBD5Ui0PZ6ezU4g0+Aw=;
-	b=olxQbh8KZbEbHIXAFxVR9zwKigUDN5YsHuTlzHYYkBybKFSeoR+LaYOhtC4YBh3++6O1
-	 mh/H4mAGMJVAy3V7Qs7y6s4B/2NHa1J6SJv2vxtxfLcuHSyiHVSLGo3YQwQ5J21eCchT+
-	 rp6dqrTUb8JXsfeC+F+3NygoToVOls5MbBdCA4T09wHRImVc9AlKmgrvx9XbSGBrrFqvX
-	 bkSu1+8x8x99I7vt5IHhj6unlpBxQ7iBCPWDJQ9w1ts3cl3DsqLtm4+S6HgUWyTbdRVld
-	 6ieg1N50YObZJnBsRUEaz0SAMho3YQKGSVmti9w9yeVtKwmy4VDDrLToYZ3WpRVJ4yQ==
+	bh=j0ib6DiLe5lyLnNc21LGnRJGgzR7U19189G7CK7giTg=;
+	b=pN0xq3rzmFHbJr6KKgMHc41k8GrzDDsY1akkVC4n6BV+ps6XKDuC1h4v9sBa41yjkJRl
+	 niYWE5lwm+hFcmCX7xXr13NoQCojsCOXRRDnKAZYephZHFJler4eKT36pGlsfXstax16s
+	 Kd3kHpXP7Ot7Wt6nQYjO5H/ReSD8kRWnOPy1Rcj7Iu0uET2H++N/czMfMxYuSVWjGiNa/
+	 rBjT4wbIy/guVZ87s4qTMijh+L2nZqV1Z1wovpIOJRLndZI3TgX+qwmwnQyW26bmFxp+i
+	 NkZAwwOxC4u3VTwwMTYtWx2xy6sv5UjObRSgMv96Fahz1c4bJ6+VPk6kCpCjxFoeRKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WCgak7Qm;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sZ9iCvUp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4D9B606A325;
-	Thu, 10 Dec 2026 14:01:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC7DF606A325;
+	Thu, 10 Dec 2026 14:01:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WCgak7Qm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 30DE91F0092B;
-	Thu, 10 Dec 2026 14:01:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sZ9iCvUp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB4D81F00A07;
+	Thu, 10 Dec 2026 14:01:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911266;
-	bh=nDJ/GBZDVkyffGIaWylEvmesCBD5Ui0PZ6ezU4g0+Aw=;
+	s=korg; t=1796911269;
+	bh=j0ib6DiLe5lyLnNc21LGnRJGgzR7U19189G7CK7giTg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WCgak7QmPVO+W7iZFnc5VJ9/yk2+4971Pxfuo8djTOBYWyrF7GM73CwcTG8JX2TLf
-	 yikYfxXR/sj5IKrxCPx5g4tz15zO2Mx0393OngN55AcnoNh3oTUig04TKKVkXoOiQf
-	 6yiAgQnyVlseJoeGck750NoHM49/ez/TLo5dRQOM=
+	b=sZ9iCvUpc0HVPX4HN3xsBBeQuNzeJGiQ+7130n5/AjbA/248EyxGjp7TWEmmFQpoS
+	 IA8drMkcP9niwqEe4tR0VB4jl2zaxagv3dOm+rKlDfKWdWodNTIxPFt7vm75h3CVuI
+	 7dQYrn0k/kYLBLBBHdzbWM7bbWUVub7/is4s7oDM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Srh P." <sprystaiko@gmail.com>,
-	Takashi Sakamoto <o-takashi@sakamocchi.jp>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 368/509] firewire: core: fix use-after-free in build_tree() error path
-Date: Thu, 10 Dec 2026 14:38:35 +0100
-Message-ID: <20261210134033.109615663@linuxfoundation.org>
+	Chris Down <chris@chrisdown.name>,
+	Tejun Heo <tj@kernel.org>
+Subject: [PATCH 7.3 404/509] cgroup: Fix divide error on long fractions in cgroup_parse_float()
+Date: Thu, 10 Dec 2026 14:39:11 +0100
+Message-ID: <20261210134034.097642925@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -68,44 +67,132 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Takashi Sakamoto <o-takashi@sakamocchi.jp>
+From: Chris Down <chris@chrisdown.name>
 
-[ Upstream commit dc6e8c0b700a8ffc7b1fd5731c8fe8e6727ebc0e ]
+commit 4ac4766e93f3873844ce4522d84c95e67f6dd2ad upstream.
 
-The error path of build_tree() calls free_fw_node() from inside
-for_each_fw_node(). free_fw_node() calls kfree() while for_each_fw_node()
-is still iterating over the nodes. This results in a use-after-free when
-for_each_fw_node() accesses the freed node after the callback returns.
+cgroup_parse_float() parses the decimal values written to
+cpu.uclamp.min, cpu.uclamp.max and io.cost.qos. When there are too many
+digits, it rounds the fraction with:
 
-Instead of kfree(), drop the reference acquired by fw_node_create() with
-fw_node_put(). This allows the final fw_node_put() in for_each_fw_node()
-to release the node safely.
+  frac = DIV_ROUND_CLOSEST_ULL(frac, power_of_ten(flen - dec_shift));
 
-Fixes: 05bfb1327dc5 ("firewire: core: fix memory leak in error path of build_tree()")
-Reported-by: Srh P. <sprystaiko@gmail.com>
-Suggested-by: Srh P. <sprystaiko@gmail.com>
-Link: https://patch.msgid.link/20261205063309.57838-1-o-takashi@sakamocchi.jp
-Signed-off-by: Takashi Sakamoto <o-takashi@sakamocchi.jp>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+do_div() takes a 32-bit divisor, so power_of_ten() is
+truncated to its low 32 bits. That gives the wrong divisor from
+10^10 onwards and zero at 10^32, because 2^32 divides 10^32.
+
+This means that as it is now, writing "0." followed by 34 zeros to
+cpu.uclamp.min or cpu.uclamp.max divides by zero.
+
+The files belong to whoever owns the cgroup, so the owner of a
+delegated subtree can do the same without any privilege:
+
+  # mkdir /sys/fs/cgroup/d
+  # cd /sys/fs/cgroup/d
+  # chown 1000:1000 . cgroup.procs cgroup.subtree_control cgroup.threads
+  # echo +cpu > cgroup.subtree_control
+  # setpriv --reuid=1000 --regid=1000 --clear-groups sh
+  $ mkdir x
+  $ echo 0.0000000000000000000000000000000000 > x/cpu.uclamp.min
+
+  Oops: divide error: 0000 [#1] SMP KASAN NOPTI
+  CPU: 3 UID: 1000 PID: 178 Comm: sh Not tainted 7.4.0-rc1
+  RIP: 0010:cgroup_parse_float (kernel/cgroup/cgroup.c:7553)
+  RCX: 0000000000000000
+  Call Trace:
+   cpu_uclamp_write (kernel/sched/core.c:9677 kernel/sched/core.c:9700)
+   kernfs_fop_write_iter (fs/kernfs/file.c:345)
+   vfs_write (fs/read_write.c:595 fs/read_write.c:687)
+   ksys_write (fs/read_write.c:739)
+   do_syscall_64 (arch/x86/entry/syscall_64.c:84)
+   entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
+
+Unfortunately the writer dies holding the kernfs active reference on
+cpu.uclamp.min, so subsequent operations deadlock in kernfs_drain(),
+even in unrelated cgroups:
+
+  task:rmdir state:D
+   kernfs_drain (fs/kernfs/dir.c:539)
+   __kernfs_remove (fs/kernfs/dir.c:1578)
+   kernfs_remove_by_name_ns (fs/kernfs/dir.c:1796)
+   cgroup_addrm_files (kernel/cgroup/cgroup.c:4596)
+   css_clear_dir (kernel/cgroup/cgroup.c:1770)
+   kill_css_sync (kernel/cgroup/cgroup.c:6274)
+   cgroup_destroy_locked (kernel/cgroup/cgroup.c:6394)
+   cgroup_rmdir (kernel/cgroup/cgroup.c:6442)
+   [...]
+  task:mkdir state:D
+   __mutex_lock (kernel/locking/mutex.c:821)
+   cgroup_kn_lock_live (kernel/cgroup/cgroup.c:1713)
+   cgroup_mkdir (kernel/cgroup/cgroup.c:6161)
+   [...]
+
+To fix this, stop scanning the fraction as a number, and leave any
+trailing digits alone. That avoids needing to divide, and thus the risk
+of overflow.
+
+(Dividing with div64_u64() and capping the exponent would also solve
+this, but it would keep scanning the fraction into an s64, which long
+fractions can still overflow. kstrtodec64() truncates rather than
+rounds and is inconveniently too new for most stable trees, so let's do
+it this way.)
+
+Fixes: a5e112e6424a ("cgroup: add cgroup_parse_float()")
+Cc: stable@vger.kernel.org
+Signed-off-by: Chris Down <chris@chrisdown.name>
+Signed-off-by: Tejun Heo <tj@kernel.org>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/firewire/core-topology.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ kernel/cgroup/cgroup.c |   29 ++++++++++++++++++++---------
+ 1 file changed, 20 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/firewire/core-topology.c b/drivers/firewire/core-topology.c
-index ee6b54f89859e..b3bea653f7737 100644
---- a/drivers/firewire/core-topology.c
-+++ b/drivers/firewire/core-topology.c
-@@ -96,7 +96,7 @@ static void for_each_fw_node(struct fw_card *card, struct fw_node *root,
+--- a/kernel/cgroup/cgroup.c
++++ b/kernel/cgroup/cgroup.c
+@@ -29,6 +29,7 @@
  
- static void free_fw_node(struct fw_card *card, struct fw_node *node, struct fw_node *parent)
+ #include <linux/bpf-cgroup.h>
+ #include <linux/cred.h>
++#include <linux/ctype.h>
+ #include <linux/errno.h>
+ #include <linux/init_task.h>
+ #include <linux/kernel.h>
+@@ -7516,18 +7517,28 @@ static u64 power_of_ten(int power)
+ int cgroup_parse_float(const char *input, unsigned dec_shift, s64 *v)
  {
--	kfree(node);
-+	fw_node_put(node);
- }
+ 	s64 whole, frac = 0;
+-	int fstart = 0, fend = 0, flen;
++	int wlen = 0;
++	unsigned int i;
++	const char *p;
  
- /*
--- 
-2.53.0
-
+-	if (!sscanf(input, "%lld.%n%lld%n", &whole, &fstart, &frac, &fend))
+-		return -EINVAL;
+-	if (frac < 0)
++	if (sscanf(input, "%lld%n", &whole, &wlen) != 1)
+ 		return -EINVAL;
+ 
+-	flen = fend > fstart ? fend - fstart : 0;
+-	if (flen < dec_shift)
+-		frac *= power_of_ten(dec_shift - flen);
+-	else
+-		frac = DIV_ROUND_CLOSEST_ULL(frac, power_of_ten(flen - dec_shift));
++	p = input + wlen;
++	if (*p == '.')
++		p++;
++
++	for (i = 0; i <= dec_shift; i++) {
++		int digit = 0;
++
++		if (isdigit(*p))
++			digit = *p++ - '0';
++
++		if (i < dec_shift)
++			frac = frac * 10 + digit;
++		else if (digit >= 5)
++			frac++;
++	}
+ 
+ 	*v = whole * power_of_ten(dec_shift) + frac;
+ 	return 0;
 
 
