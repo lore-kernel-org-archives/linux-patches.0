@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911540;
-	b=zq2pJSQZDKmpN8eVpPy31t5ijPpYSM4o8vtz0hSgBPqG4V7+Yi9QzbACWXe/UOs45bz2
-	 zsw93LPovSVziGrYaPSsnK7Gg9A4lLK1YE8tCsRTtdXYv+on3CzAuUi2gAZvd3+ZEX7QW
-	 TEirNsAhwW39d3/dBVphLgxbEBvOF3SIDof4KfWcjp22eHnPHdTcer1bQuAYrvTfuoTtP
-	 WyroFl4O25Qp11FDz67rE7YNagTueiSSGmZjL8myOpeqh0Qh+DEKLHvSUzypBkf6b8J7K
-	 lCHWmU4QyM+EzPMlO44L9XkA1GfNVyUw0Ixi7nG9DokJCws5oXMxqtR69lFV1c4EbiA==
+	t=1796911543;
+	b=1j96CRO09Fj1K5cGzrW3lv1Jek+OBej6kbhAlm6bkB/1khAbJ9npz98xQ+kfAYJKqK3J
+	 b4TsB9+BzDUxxi8uxXh+V/H+wj7ypjUe5j3ijw390xtRPLV31hs3qFU+jEVpLUeXa1P9O
+	 Abz69dagR5evFhWBjzT06eJ9t4imqNoA14OHslj1WUjpdA4oY5VDNDTAXA+HjqHJrwXOp
+	 mKvXJNzUI1XHWye5pfTwsojNKI8U6A+wqD+lYWOdID11MJ1bQdIr7E6mbnfAI2qRsCowf
+	 WkUPMTR6ngpJ0Mjh1x3+CM9Sro7UhNq1lAvUv5dsfVsBXv2oGamwF3KAWj8hVGlXi0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911540;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911543;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=4mEqe1G/5r7zDnKTymiFQCei/HAFwr8TYbtbsqZONW4=;
-	b=JTS3kC8T7ItYIB9EC3z7drRwTLsm4YbeJA00TmBKIPoFVgjyMcgchgY5ZugVtCuPln77
-	 VU4FT1aJxFxP7WJOw6yV6DeqQiyn6c/X0nvBG0ypC6kSSbgP2KXRH8iEt/ldYSNyDPT1U
-	 MYrTLrwnwUYG11R+psT5faYQA3ZRL6MTLFjqFZU/NBCbzQd4yW8Fw6DSBeWbHOm0jUjXL
-	 tzi2ICh7knfNOfngMyppV8KCrIfqPERqd4pYGljWiEB6bctVJ5pBD2B6ucQURh8r9Myzt
-	 7FZBKrMCvLVq7nS1oNLGcOY4ytHvuOzHcMS1N62yQN15C1E/h6tCmJ9Em/jYMFQnPiQ==
+	bh=wPhdnlpBCgXTMXlWsnEqVuGMYg3sdGM2cxtHg2rid/k=;
+	b=3R8pxN3YYv2qFc/eqIf+XoSUaJqVDOdEZ4/8FtbXq7K33wUCl/tov2kIN0nDmK0gErBG
+	 i59jjwHxVWGCrf8REKLoHw5JnYSPBO64YzD/2+KM/Xggh5eyUF5xfNYu11f0OxJWgkGuS
+	 QH0We6x+wrGKbH5l+7R00RpEPlCyP5nagQspc+Fw+Fs7MNWUYBqvQNy7miTsAfv+XU5u0
+	 ciQIFRWcoBGk2seb7t4Y9x9grBHm4Y1jfs8sKUjyZrIUCE4+gWi3nxZSkOhVP8UTVljM0
+	 0Vdl43/HDKiUJBOolK+Sap9KkHYN5yaNfUBHxPmGcni+ZO1lbdxTtDHhypJ6YPGGvmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Y1iOEabK;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Ks2/BSNq";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB183606A32F;
-	Thu, 10 Dec 2026 14:05:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D69C606A338;
+	Thu, 10 Dec 2026 14:05:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Y1iOEabK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CC461F00AC9;
-	Thu, 10 Dec 2026 14:05:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ks2/BSNq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E22231F00AC7;
+	Thu, 10 Dec 2026 14:05:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911540;
-	bh=4mEqe1G/5r7zDnKTymiFQCei/HAFwr8TYbtbsqZONW4=;
+	s=korg; t=1796911543;
+	bh=wPhdnlpBCgXTMXlWsnEqVuGMYg3sdGM2cxtHg2rid/k=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Y1iOEabKR+Tes8dsgBaA8QiCXeEfxh+tJB4UmP9JdSb1ADGovEQLyb3zsaeV0RS9c
-	 kEEPXvx8A9VEhzVD5vidoJlxHwu8+XZHplw26xjMYDjhL3b8HwpQMXeFJ//C+Q0Ykv
-	 vx1X2uEJnPoq+ZHSSaNe07UoVppyQEml6S2m2cPQ=
+	b=Ks2/BSNqT8rQ0lEij8Qc6LGcVNg6Ow7jRvtvz99SDw6lzIcQah1V0Tnkq7mX9yUcs
+	 DUKKovUrbfmIXSeFy60mHdtXjKUlpRInGJiQPsApoD3JNFVZb+tP04rGecYt1SAe5d
+	 zGZQmRNYEjzOcs++MUSILmOp+RyFbKccDOCTlgTg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	stable <stable@kernel.org>,
-	Josef Bacik <josef@toxicpanda.com>,
+	Romain Gantois <romain.gantois@bootlin.com>,
 	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Benson Leung <bleung@chromium.org>
-Subject: [PATCH 7.3 503/509] usb: typec: anx7411: zero on-stack alt mode descriptors
-Date: Thu, 10 Dec 2026 14:40:50 +0100
-Message-ID: <20261210134036.690890445@linuxfoundation.org>
+	Josef Bacik <josef@toxicpanda.com>
+Subject: [PATCH 7.3 504/509] usb: typec: mux: tusb1046: fix oops on accessory modes
+Date: Thu, 10 Dec 2026 14:40:51 +0100
+Message-ID: <20261210134036.717224413@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -71,61 +71,62 @@ Content-Transfer-Encoding: 8bit
 
 From: Josef Bacik <josef@toxicpanda.com>
 
-commit 7907f2113796db7ef156911255e18976ec5db83e upstream.
+commit 0baf734efbcc833225e087a4b71bce5c9f402beb upstream.
 
-typec_port_register_altmodes() and anx7411_typec_register_altmode() fill a
-struct typec_altmode_desc on the stack member by member: svid, vdo, mode.
-typec_register_altmode() reads three more members:
+typec_set_mode() passes a state without an alternate mode, and the USB
+and accessory modes (TYPEC_MODE_USB2 ... TYPEC_MODE_DEBUG) start at
+TYPEC_STATE_MODAL like the states of the alternate modes. TCPM and UCSI
+set TYPEC_MODE_AUDIO or TYPEC_MODE_DEBUG when such an accessory is
+attached. tusb1046_mux_set() then reads state->alt->svid: plugging in an
+analog audio adapter is a NULL pointer dereference.
 
- - inactive: a port alternate mode is registered with active = !inactive.
-   If the byte of stack garbage is not 0, the mode starts disabled and
-   typec_altmode_enter() refuses it with -EPERM until somebody writes to
-   the "active" attribute of the port;
- - mode_selection: the DisplayPort and Thunderbolt drivers enter the mode
-   on their own only if it is false. For the partner alternate modes of
-   anx7411, garbage there means that the mode is never entered;
- - roles: decides what supported_roles of the port alternate mode shows.
+The numbers must not reach the switch either: TYPEC_MODE_AUDIO has the
+value of TYPEC_DP_STATE_D. Without an alternate mode connect the
+SuperSpeed lanes for TYPEC_MODE_USB3 and disconnect them for the rest.
 
-typec_port_register_altmodes() is what tcpm and anx7411 register the
-alternate modes of their ports with.
-CONFIG_INIT_STACK_ALL_ZERO=y hides the problem.
-
-Fixes: 183b194d8fb6 ("usb: typec: Make active on port altmode writable")
-Fixes: be727d400066 ("usb: typec: Introduce mode_selection bit")
-Fixes: 7b458a4c5d73 ("usb: typec: Add typec_port_register_altmodes()")
+Fixes: 7c561b8c3e83 ("usb: typec: mux: Add support for the TUSB1046 crosspoint switch")
 Cc: stable <stable@kernel.org>
+Cc: Romain Gantois <romain.gantois@bootlin.com>
+Cc: Heikki Krogerus <heikki.krogerus@linux.intel.com>
 Signed-off-by: Josef Bacik <josef@toxicpanda.com>
-Reviewed-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-Reviewed-by: Benson Leung <bleung@chromium.org>
-Link: https://patch.msgid.link/20261027-llm-usb-v1-13-b9751ddb9c7c@linuxfoundation.org
+Link: https://patch.msgid.link/20261027-llm-usb-v1-15-b9751ddb9c7c@linuxfoundation.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/typec/anx7411.c |    2 +-
- drivers/usb/typec/class.c   |    2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ drivers/usb/typec/mux/tusb1046.c |   14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
---- a/drivers/usb/typec/anx7411.c
-+++ b/drivers/usb/typec/anx7411.c
-@@ -552,7 +552,7 @@ static int anx7411_typec_register_altmod
- 					  int svid, int vdo)
- {
- 	struct device *dev = &ctx->spi_client->dev;
--	struct typec_altmode_desc desc;
-+	struct typec_altmode_desc desc = {};
- 	int err;
- 	int i;
+--- a/drivers/usb/typec/mux/tusb1046.c
++++ b/drivers/usb/typec/mux/tusb1046.c
+@@ -43,11 +43,17 @@ static int tusb1046_mux_set(struct typec
+ 	struct tusb1046_priv *priv = typec_mux_get_drvdata(mux);
+ 	struct i2c_client *client = priv->client;
+ 	struct device *dev = &client->dev;
++	unsigned long req = state->mode;
+ 	int mode, val, ret = 0;
  
---- a/drivers/usb/typec/class.c
-+++ b/drivers/usb/typec/class.c
-@@ -2684,7 +2684,7 @@ void typec_port_register_altmodes(struct
- 	struct typec_altmode **altmodes, size_t n)
- {
- 	struct fwnode_handle *child;
--	struct typec_altmode_desc desc;
-+	struct typec_altmode_desc desc = {};
- 	struct typec_altmode *alt;
- 	size_t index = 0;
- 	u16 svid;
+-	if (state->mode >= TYPEC_STATE_MODAL &&
+-	    state->alt->svid != USB_TYPEC_DP_SID)
+-		return -EINVAL;
++	if (req >= TYPEC_STATE_MODAL) {
++		/* USB and accessory modes: not the DP pin assignments */
++		if (!state->alt)
++			req = req == TYPEC_MODE_USB3 ? TYPEC_STATE_USB :
++						       TYPEC_STATE_SAFE;
++		else if (state->alt->svid != USB_TYPEC_DP_SID)
++			return -EINVAL;
++	}
+ 
+ 	dev_dbg(dev, "mux mode requested: %lu\n", state->mode);
+ 
+@@ -60,7 +66,7 @@ static int tusb1046_mux_set(struct typec
+ 		goto out_unlock;
+ 	}
+ 
+-	switch (state->mode) {
++	switch (req) {
+ 	case TYPEC_STATE_USB:
+ 		mode = TUSB1046_CTLSEL_USB3;
+ 		break;
 
 
