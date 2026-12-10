@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912499;
-	b=ezmA0vHPmwTOuEiYzZGFcQQQzprywx0up5oEklpkYhXEDTqhNr0xvpNXsuXR5cD6Ykh2
-	 da6NzfXnqWRatdgZdm1SWM7tm3hMuIGgjEl26bjYOtrTfbC7r1RAv+Da/g7jmQkW/2nvC
-	 ds2aKlt16YUK5vLaq7S4SIiSpbONe55p5w+WlYRUslpo4VqAYU9+NI7a0lMNDQ2NXENla
-	 AQfD90F+rt6HJN0vy4ze4CPpZThfQrGWEtNgGf0uGsFitDIlSnmHVf6eQMRD3xBFhdKZC
-	 D0LD1cgiBkqY/rC1DLhGYFQogLpgQ2Mzz4C2kn5rmcvIDX4LV9OLOsNDR59oL//rIUg==
+	t=1796912502;
+	b=uc5AVYkP3rhl+sq52iM3fM0NwabjN5priKVAYpWc7qNsBu7HM5W6WBf9xGiLpmnmnGV2
+	 UIlZGPI/l5poPUzof2J58Hzp1kc2gBz41duQiWFHZlQ/DjwYky42Px0t69ftju8j0U+mc
+	 NhXTdHfkIsiy9i+TIw1XhV5PXA/UpokMr+wzwi0ZFLJtRm3bu68EdecPuyNmTU6+7hYob
+	 knxYaM2z9I0skRZZkaPl9mQuSs5engAWVtSs/e4CftX6CA6a35K9v1cikxYEcz3/2vfvC
+	 F74ZAg9zyUiVXA1X25iD82/Rde+5W9eUfPMEG8JKMO7ZJZ9/Xnj6T6ZiOG7I2oU7NQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912499;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912502;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=uu1bhjPUMBmW29dMPL7t1zVFDL4mQnduZ17J8Tb89PA=;
-	b=yn/6/felae2XVDDLysOECbO5tSst13WVVLjQnYDWmm4bSDQAlMNZl6qxOz1oYa0ohn+K
-	 DSeJ0kiz805zTmX3XXyxoBOG7L14irpProW+rUwsmdA/WSj/Q/chohLKWX3HsmhyThqIn
-	 t850Azmf6yxJ7t67XWJtBLl2loaTU2BgXb+P4mmvdhPXdaE3cSpr1E0Yx2vShuQyicCo/
-	 59IIBC428nHcxRHKVwdffNWiPH8MySP13UDEfenGkjS/r/AGnCEbH3n9C7Ht7tVnhmR91
-	 mbCQtqAqRUvkVbe8iZdW2utQYbABFzeqH5W00fggPowHsQDINl59HPWaeCrkbh6RujA==
+	bh=hVBds233yJZJD/g0eYqtMWVzX0l5ihSoSmSSi9e2cK4=;
+	b=dsiDULxPlOZSaPjIkUHYrFhgYwa6BEwpXACuFUC59/7bcQut4jdFFAeJWwZBMuVQtgg0
+	 VVXjcMAsItlJU1vU6lMDq+R/J3C9Ldg1uGA4MmD53yBH1LTaif5sNXlEV1xJSqov3x0ee
+	 ShrnxWFnn+cprlw79Dtc97Mp1UsfqmtF/4eg8kw4oELi0EzyGX+l3Cnip1C+3YeXWcRMU
+	 sYtdweCxI+IiGP/krhBYDpgsdJYJhllY607KMLcnHwEIxSSgjSVIW+Hujz1oaWTCGCCuk
+	 iN35jCl1qhtDrKzZ5TYN8sVKP/tQB1c5mwckBpACjy5c31a9yjH+MrguPVR0GJ/nFMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sUbv52g0;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ArUAQjZg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E84C606A696;
-	Thu, 10 Dec 2026 14:21:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 608CD606A6AC;
+	Thu, 10 Dec 2026 14:21:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sUbv52g0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE27B1F00AD8;
-	Thu, 10 Dec 2026 14:21:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ArUAQjZg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9963F1F00936;
+	Thu, 10 Dec 2026 14:21:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912499;
-	bh=uu1bhjPUMBmW29dMPL7t1zVFDL4mQnduZ17J8Tb89PA=;
+	s=korg; t=1796912502;
+	bh=hVBds233yJZJD/g0eYqtMWVzX0l5ihSoSmSSi9e2cK4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=sUbv52g0dD3bWqF1laf/bwNGCLwN46PENGltgjHb6yAaz3yy3qsdJqA08RhOBRYKu
-	 5gD8serxUTpwisdmTKRnRzsEMj4kq91cHOH29bEIbp/X5mxAQVaLdMkOKtDwcAUnN7
-	 u8pvTA7ixKrBzWbXjrtFgbEsLs+Awxi5KoFiKnyk=
+	b=ArUAQjZgtBNh6qIV45ZJLM/u2yLD98R7rhwFDD6DDqIAsNj3hUs3PsuI+7icCvFi3
+	 VOnfpvaJIix2sH8htdmvQN/nyTLiMoO8v3vejdh9VJ45AYNFHoxYuYgIs0slkAzmCR
+	 pDIatBpgV6wEPsaFoYGGZGH3OTGujk9wsnwn6DKI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Michael S. Tsirkin" <mst@redhat.com>,
-	sungbyeongchan <tjdqudcks0424@naver.com>,
+	Chris Mason <mason@kernel.org>,
+	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 336/588] virtio_ring: use shadow flags when detaching split descriptors
-Date: Thu, 10 Dec 2026 14:36:48 +0100
-Message-ID: <20261210134040.633329701@linuxfoundation.org>
+Subject: [PATCH 6.18 310/588] bpf: Reject kprobe_multi links on coming modules
+Date: Thu, 10 Dec 2026 14:36:22 +0100
+Message-ID: <20261210134039.995099452@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -68,51 +68,60 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: sungbyeongchan <tjdqudcks0424@naver.com>
+From: Chris Mason <mason@kernel.org>
 
-[ Upstream commit e498eb93f961db1a1dfdabd373500f0d4019c9a4 ]
+[ Upstream commit 3d6bc938760f3c228307df6a6e5989d057ed7781 ]
 
-Split virtqueues save descriptor flags and next indexes in desc_extra
-before publishing descriptors to the device. The detach path uses the
-shadow next index, but decides whether to continue by rereading the NEXT
-flag from the shared descriptor.
+bpf_kprobe_multi_link_release() hits a use-after-free on struct module
+if a probed module fails to load.
 
-Use the shadow flags for the continuation decision as well. This keeps
-all detach metadata in the same driver-owned snapshot and avoids an
-unnecessary shared-ring read.
+get_modules_for_addrs() pins each probed module with try_module_get(),
+which also succeeds in MODULE_STATE_COMING. But the error paths of
+load_module() and do_init_module() free the module without checking
+refcnt:
 
-Fixes: 72b5e8958738 ("virtio-ring: store DMA metadata in desc_extra for split virtqueue")
-Acked-by: Michael S. Tsirkin <mst@redhat.com>
-Assisted-by: LLM
-Signed-off-by: sungbyeongchan <tjdqudcks0424@naver.com>
-Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
-Message-ID: <20261008050423.32221-1-tjdqudcks0424@naver.com>
+    module load                         kprobe_multi link
+    ===========                         =================
+    complete_formation()
+      mod->state = MODULE_STATE_COMING
+                                        bpf_kprobe_multi_link_attach()
+                                          get_modules_for_addrs()
+                                            try_module_get()
+    do_init_module()
+      mod->init() fails
+      free_module()
+                                        bpf_kprobe_multi_link_release()
+                                          module_put()
+                                            /* use after free */
+
+The fix used here is to pin a module only once it is live, as
+btf_try_get_module() does.
+
+Fixes: e22061b2d309 ("bpf: Take module reference on kprobe_multi link")
+Signed-off-by: Chris Mason <mason@kernel.org>
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://patch.msgid.link/20261203202617.31741-3-mason@kernel.org
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/virtio/virtio_ring.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ kernel/trace/bpf_trace.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/virtio/virtio_ring.c b/drivers/virtio/virtio_ring.c
-index 22eba36a1c6d1..646a5023cbcf8 100644
---- a/drivers/virtio/virtio_ring.c
-+++ b/drivers/virtio/virtio_ring.c
-@@ -783,7 +783,6 @@ static void detach_buf_split(struct vring_virtqueue *vq, unsigned int head,
- {
- 	struct vring_desc_extra *extra;
- 	unsigned int i;
--	__virtio16 nextflag = cpu_to_virtio16(vq->vq.vdev, VRING_DESC_F_NEXT);
- 
- 	/* Clear data ptr. */
- 	vq->split.desc_state[head].data = NULL;
-@@ -793,7 +792,7 @@ static void detach_buf_split(struct vring_virtqueue *vq, unsigned int head,
- 	/* Put back on free list: unmap first-level descriptors and find end */
- 	i = head;
- 
--	while (vq->split.vring.desc[i].flags & nextflag) {
-+	while (extra[i].flags & VRING_DESC_F_NEXT) {
- 		i = vring_unmap_one_split(vq, &extra[i]);
- 		vq->vq.num_free++;
- 	}
+diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
+index ac0b5bf221442..20827496ad96a 100644
+--- a/kernel/trace/bpf_trace.c
++++ b/kernel/trace/bpf_trace.c
+@@ -2709,7 +2709,10 @@ static int get_modules_for_addrs(struct module ***mods, unsigned long *addrs, u3
+ 				skip_add = true;
+ 				break; /* scoped_guard */
+ 			}
+-			if (!try_module_get(mod))
++			/* A failed load frees the module despite references */
++			if (module_is_coming(mod))
++				err = -EBUSY;
++			else if (mod->state != MODULE_STATE_LIVE || !try_module_get(mod))
+ 				err = -EINVAL;
+ 		}
+ 		if (skip_add)
 -- 
 2.53.0
 
