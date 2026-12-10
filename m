@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915066;
-	b=jAPp87/Env/hW4UTsSZAIb5pok8AFNXaKcA8LT0Z3i4C35D5ROIPYLUuPQKv1KxS2vgv
-	 1zwjo9/WI6WhSHvTyqAzt2gt/h6sxAIqrbsVzMMh0TbWeBMWx6PCBADR3wJB19A7hE9qN
-	 3IRHc8A+vezAHEpYrqM2gasDJhS5dZw06QnxN8zZ1E3SjrWzSEOi+lq4U7qBmnm/962I7
-	 E/vqjtFT5WgF50CG52uq4V4dF/V6Gli8TrDxuV/9cNGTIEt3UsZY3FwiG7teZyWQxjpT7
-	 2jpyNhLUAncaYxKdpwJsn1hYjpfUBCkQIveN8b5FImrETkPMCSCH3LTcjpo5nYSkgyQ==
+	t=1796915069;
+	b=Wf2PR45FOe794C3GeAdAYjKdztCxyaHgiIwC5f3fQc2HCcm0B8hQQVED0kAN0i4ffgOn
+	 8RJFYAuJ79s7wLcvm1Q/mkxhKzbI3MEAG/OTSYo9jNuRkbPba13Nn6WcqZw5w24+kTkfK
+	 fnMvRtNA4rYBy9gH9JkHhi7sc4OheYt9YXOTNCP+KL4MvNqj5l9GA3m5eT5IHPEeGAiRK
+	 JkNfEs6GnA2B0bMAWoa6uTjXoYM81p6GIwPXMiSqXEZa9EaUp5GN1eiJsxqvuOCaZ0N0k
+	 zIKPLobkOU2oyxfIm1qw15+5/LqTGfZgrB/3VSPPgFszwmSAHWWkdoT9XT1v9lINJ8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915066;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915069;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=fF7t6HtEdo5kZZzOWF+nyQcEZUmaA3v3oRSn0fQ4hps=;
-	b=3lqWGLcTBRd6vhgFA95V2AS0ep2+yauZbmJGRjhqMkfwUbhK07bEFxp/ZNF3vN+QnuWf
-	 CRZkYXPZ5IK9NUepPIw6GrM4SQqgXNaboQH9AUwdu2bEYfGAWsTXaTLk8oqSjrvLbsj/7
-	 l/FRfXDOGA5e9hQOnjDPoLLy8XILVIApczDK4DPiIS43Zkmp9TtiwT2xKxVEFQrgj/GzA
-	 3LUdnxJ3LoUFGF9mVQt2hpRWRpcmOvinZ9iY6Vpy4f8GwcEYjfg1sWoZ0baUT0+b4Bizw
-	 4LDfk81r+QkVvZ2lCTCsMJUT7kY8SrYiFskMdaR0+iG/s0VkuQXkoUNFuWEq9lFWtog==
+	bh=Arq8qiBlvv8fwyvxfvkcLa1/8N5p5clBrgZ5qQTMyY8=;
+	b=U48POnqQ6D7EnWvSlGRKQ2A0u544rBewq8l28M7TAkHu6BDkLN7JJNMgeTH/k+g9UmSJ
+	 +WyTq/5y1PVBg1RPN+uSo9XmyYWRCXdfmry3szsBLnpcT9GhS1tn4LjnDWIgGQZIbV/B1
+	 vkeN1Svqmq0PuXkbIP2PXKZcDfdDLAG4r+95Zwr9bJL5oA9PLxfkRHNrsXphlV56UWMQ1
+	 nBnoDRbEych04dYjCCiVTnKl8102fZHPpl9XiCF84foeAeit4pWIV/iyp7dqdzDzhZ7KD
+	 /4ldNQAM+ikWa1KJdAw8310B2vcBtWDWF7WQi3lUPKSNix3XgNq1UllDB9gAyvNJlOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="IOo9e/Ge";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZgYL87OU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26783606A31A;
-	Thu, 10 Dec 2026 15:04:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E25B0606A31A;
+	Thu, 10 Dec 2026 15:04:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IOo9e/Ge
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 751041F00A07;
-	Thu, 10 Dec 2026 15:04:25 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZgYL87OU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41A771F0092B;
+	Thu, 10 Dec 2026 15:04:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915066;
-	bh=fF7t6HtEdo5kZZzOWF+nyQcEZUmaA3v3oRSn0fQ4hps=;
+	s=korg; t=1796915068;
+	bh=Arq8qiBlvv8fwyvxfvkcLa1/8N5p5clBrgZ5qQTMyY8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IOo9e/Ge/UEiiOyOaPoxGklgHW+9wiH9Y23kNNu8edWdaYh9KPfOxNKgf4tbeSagO
-	 NTW5XqXaQeZ1pEtiar2HCvIZ894ztG38ocVs6K7AtmQg7X1D7+K/rOqgvwv7UJBxu9
-	 SovOTFoHo5/iBN6BcW56Ro4qUTBkHXx1BWGGR/Aw=
+	b=ZgYL87OUpw6jGzZ1Bb5RxqTLW/a2B368eWQK7xuERtKYfamBT6fKLBGs/hLyXr9c4
+	 mDJoCA9F0BbjOGMsomtFN3vezwvrXNg9TlG00vMXBaF8EZHC7dhzHzGhIhZ0u5bbdB
+	 3U+uEhAxISYODTIqaSLdpnu7nwaa4NgukwU7ZGXI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Bernard Pidoux <bernard.f6bvp@gmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 491/592] ax25: let the application read data that arrived before DISC
-Date: Thu, 10 Dec 2026 14:39:22 +0100
-Message-ID: <20261210134044.709818781@linuxfoundation.org>
+Subject: [PATCH 6.12 492/592] netrom: let the application read data that arrived before DISC
+Date: Thu, 10 Dec 2026 14:39:23 +0100
+Message-ID: <20261210134044.734034247@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -69,27 +69,28 @@ Content-Transfer-Encoding: 8bit
 
 From: Bernard Pidoux <bernard.f6bvp@gmail.com>
 
-ax25_recvmsg() returns -ENOTCONN as soon as a SOCK_SEQPACKET socket is
-no longer connected, even when frames received before the link was
+nr_recvmsg() returns -ENOTCONN as soon as the socket is no longer
+connected, even when INFO frames received before the circuit was
 closed are still on the receive queue. A peer often sends its last
-message and DISC right after it; an application that reads a moment
-later gets -ENOTCONN and never sees that message.
+message and DISC REQUEST right after it; an application that reads a
+moment later gets -ENOTCONN and never sees that message.
 
 Only return -ENOTCONN when nothing is left to read, or when the head
 of the receive queue is a connection waiting for accept(): a listener
 queues those there, each skb owned by the new socket, and recv() must
 not take them. A socket can stop listening with such connections still
-queued, through connect() or its device going down: ax25_connect()
+queued, through connect() or its device going down: nr_connect()
 now fails with -EINVAL on a listener, as for TCP, and while connections
 are still queued, so that they never end up in front of data.
 
 Tested on two QEMU guests (KASAN, lockdep) linked by KISS:
 
- - A connects to B, writes twelve messages of 200 bytes and closes the
-   socket; B starts reading about 5 s after the connection has ended.
+ - A opens a circuit to B, writes twelve messages of 200 bytes and
+   closes the socket; B starts reading after the circuit has ended.
    before: B's first read returns -ENOTCONN, 0 of the 12 messages
-   after:  B reads the messages that reached it before DISC (2 of 12
-           here, close() on A throws the others away), then -ENOTCONN
+   after:  B reads the messages that reached it before DISC REQUEST
+           (4 of 12 here, close() on A throws the others away), then
+           -ENOTCONN
 
  - B listens without accepting, A connects and sends one message, then
    B calls recv() on the listener: it fails with ENOTCONN, accept()
@@ -111,34 +112,34 @@ No KASAN, lockdep or WARN report.
 Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Signed-off-by: Bernard Pidoux <bernard.f6bvp@gmail.com>
 Assisted-by: Claude:claude-opus-5-5
-(cherry picked from commit be200c68f16b3383940c96e27fc0aed88e747b8b)
+(cherry picked from commit 2741d20a95be96424503f4d5975c72e696684bed)
 [ v3: look at the skb at the head of the queue instead of the socket
   state, and refuse connect() on a listener or while connections are
-  queued; this folds in the mod-orphan follow-ups 94d7db7143b1
-  ("ax25: don't let recvmsg() take a pending connection off a
-  listener") and "ax25: don't hand a former listener's pending
+  queued; this folds in the mod-orphan follow-ups a71ec7dc7672
+  ("netrom: don't let recvmsg() take a pending connection off a
+  listener") and "netrom: don't hand a former listener's pending
   connections to recvmsg()", pull request #111, not merged yet
   v2: keep returning -ENOTCONN on a listening socket ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ax25/af_ax25.c | 38 +++++++++++++++++++++++++++++++++++++-
- 1 file changed, 37 insertions(+), 1 deletion(-)
+ net/netrom/af_netrom.c | 39 ++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 38 insertions(+), 1 deletion(-)
 
-diff --git a/net/ax25/af_ax25.c b/net/ax25/af_ax25.c
-index 6088baf162b15..50e82c966b823 100644
---- a/net/ax25/af_ax25.c
-+++ b/net/ax25/af_ax25.c
-@@ -1247,6 +1247,26 @@ static int ax25_bind(struct socket *sock, struct sockaddr *uaddr, int addr_len)
- /*
-  *	FIXME: nonblock behaviour looks like it may have a bug.
-  */
+diff --git a/net/netrom/af_netrom.c b/net/netrom/af_netrom.c
+index 154367e6aad15..ac316d05b13d2 100644
+--- a/net/netrom/af_netrom.c
++++ b/net/netrom/af_netrom.c
+@@ -651,6 +651,26 @@ static int nr_bind(struct socket *sock, struct sockaddr *uaddr, int addr_len)
+ 	return 0;
+ }
+ 
 +/*
 + * A listener queues its pending connections on sk_receive_queue, at the
 + * head, each skb owned by the new socket; data for this socket is owned by
 + * it. A socket that stopped listening, through connect() or its device
 + * going down, may still hold pending connections there.
 + */
-+static bool ax25_pending_connection(struct sock *sk)
++static bool nr_pending_connection(struct sock *sk)
 +{
 +	struct sk_buff *skb;
 +	unsigned long flags;
@@ -152,10 +153,10 @@ index 6088baf162b15..50e82c966b823 100644
 +	return pending;
 +}
 +
- static int __must_check ax25_connect(struct socket *sock,
- 	struct sockaddr *uaddr, int addr_len, int flags)
+ static int nr_connect(struct socket *sock, struct sockaddr *uaddr,
+ 	int addr_len, int flags)
  {
-@@ -1302,6 +1322,15 @@ static int __must_check ax25_connect(struct socket *sock,
+@@ -684,6 +704,15 @@ static int nr_connect(struct socket *sock, struct sockaddr *uaddr,
  		goto out_release;
  	}
  
@@ -163,29 +164,30 @@ index 6088baf162b15..50e82c966b823 100644
 +	 * Not on a listener, nor while connections it took are still queued:
 +	 * recvmsg() would then hand one of them to the caller as data.
 +	 */
-+	if (sk->sk_state == TCP_LISTEN || ax25_pending_connection(sk)) {
++	if (sk->sk_state == TCP_LISTEN || nr_pending_connection(sk)) {
 +		err = -EINVAL;
 +		goto out_release;
 +	}
 +
- 	/*
- 	 * A connection that failed or ended through ax25_disconnect() left
- 	 * the socket SOCK_DEAD and shut down for sending. The socket is still
-@@ -1792,7 +1821,14 @@ static int ax25_recvmsg(struct socket *sock, struct msghdr *msg, size_t size,
- 	 * 	This works for seqpacket too. The receiver has ordered the
- 	 *	queue for us! We do one quick check first though
+ 	sk->sk_state   = TCP_CLOSE;
+ 	sock->state = SS_UNCONNECTED;
+ 
+@@ -1208,7 +1237,15 @@ static int nr_recvmsg(struct socket *sock, struct msghdr *msg, size_t size,
  	 */
--	if (sk->sk_type == SOCK_SEQPACKET && sk->sk_state != TCP_ESTABLISHED) {
+ 
+ 	lock_sock(sk);
+-	if (sk->sk_state != TCP_ESTABLISHED) {
 +	/*
-+	 * Data that arrived before the link was closed can still be read:
-+	 * the peer often sends its last message just before DISC. A listening
-+	 * socket queues its pending connections there: never read those.
++	 * Data that arrived before the circuit was closed can still be read:
++	 * the peer often sends its last message just before DISC REQUEST.
++	 * A listening socket queues its pending connections there: never
++	 * read those.
 +	 */
-+	if (sk->sk_type == SOCK_SEQPACKET && sk->sk_state != TCP_ESTABLISHED &&
++	if (sk->sk_state != TCP_ESTABLISHED &&
 +	    (skb_queue_empty(&sk->sk_receive_queue) ||
-+	     ax25_pending_connection(sk))) {
- 		err =  -ENOTCONN;
- 		goto out;
++	     nr_pending_connection(sk))) {
+ 		release_sock(sk);
+ 		return -ENOTCONN;
  	}
 -- 
 2.53.0
