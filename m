@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917836;
-	b=QIf6/wWqEzb83lyvjEzP6IfMWAEp1kAzx6U8F0LdzhTBOzHGAZYMLPnChUrvFQ2eWLk4
-	 vNALKhsPLw9G9wS0KDpGqY/0W72LL1HlpoHn9IO53wtcA0oEFtzTtt9B6byiKygnnDtyt
-	 3+QdsqqRfPWkzYz3vzgUAeW+eODjbvIqk8GFq4sG3m1ZImPe5Qm7/zmP/nq0IYEEmrtXZ
-	 QQ+A6acSbxineM0idVHP5fguP/zWg5jjMU/HVaKDIUuLF9tNDQ25zpaPjKCe5wyqanH1i
-	 iwkbY5Z05b5fJzZfcxMn1Sc+kjtz9N+8B1tXXBsl3Jvkh5UGP9EslLzDK8vusq761vw==
+	t=1796917839;
+	b=q2ua0i0UyHN/diPt5PscujkdSYMWR6UFSQ5YCk40pGab8ntqTDHF88FiYP7GYvQUilKr
+	 j2JPz635fEp3yUbb9K6aqcRxPvUeFJllRFLsyLK4+9ynzXpvBg3gH8SneUBC6zwM+zM2V
+	 Z/i7A+uqHyMHBz3KFvHtRGi9GkxoIR+WbMIDE/bPUCt+tYaUvCOBysSjK5JY7AG3YJWWN
+	 pc+6eIbdpEvu7zLI4I/Srq7PC3rUa1b04C3Z7kHP/JKPtd5tuyFo0HjVeH/jdZbSrtdNL
+	 uy8yRfzLBf4n/9l43kGSa699vKENsmCeKr7RyTPsEqcQjCe0ZRnvB/PikEk1jytPnHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917836;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917839;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=tthlsKJuyuKSsstKqNbZ1erf4/5H/Y+Cka6mrIuguZ8=;
-	b=1Vph1voICb93o+DYxK+vkLnqy0Cg19pktA1PsNtdTU6Az3voOsKcWN5M9OehVyEVrUUI
-	 jK+LvzBoslvQQWnGqP7unTtMYAJ7zcTsimKD2t7Mg1xkqtCHIPOUVnuPRVvvE5w4dKxoi
-	 vi9j8akgcBs0XvLbiyVOoHNsRBLjbhr17J4etSeUGJuwxXhogyYpcZ4HOfGPwBMsrpgxf
-	 +f9KAWVmOb4TTcegZ3v0DQHhquFgSgEhgjhATFc69liit0YKDKROczizq8bUp8rXzqwCk
-	 YvAQBITJdBLJMEcGLQq3RGcz1HqMG+Ulml/HVPKbPmynvY757m5zVqMZQLkLQaA2uHA==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=QOkrV8OaZOBBtuxgMnIjoX9nqt+REU5jHvDF9YIfdIo=;
+	b=ZKX7bIpnZW0s7HP5ve2zq2qKm7RHl/N1x4WVYjFBY7/NXLG+ATO1gd+WRGJu1M3lwHea
+	 V3ziVMp2/aZXCllPLfW4L2hlDWvjXiIqsrG9St6XcCe7R4NGWYGzH9+BJDRd/HF0Lih79
+	 EA+A7TmFIKeYLCa7O5Qxn8utkV30fodaXIi/odXlSQNpAVhYDr1awPLUjoJfwjJ91Yo28
+	 1Ns3H+vCIXEZQ6GWtgkZYXpCqCt3g8TTDBcdQrlKSBbKfKPXQoQEY0rk72qeOCNbEuyih
+	 9IUVbz2Ee7nu+peoigc+Z5IoF7PSXr9ZArfSRjss4XBxArYHYubmKxzt5IWOX8JSdiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=m5umJiEk;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lHWspb1o;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A013606A31A;
-	Thu, 10 Dec 2026 15:50:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15E8A606A31A;
+	Thu, 10 Dec 2026 15:50:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=m5umJiEk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98BEE1F0092B;
-	Thu, 10 Dec 2026 15:50:35 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lHWspb1o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 685961F0092B;
+	Thu, 10 Dec 2026 15:50:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917836;
-	bh=tthlsKJuyuKSsstKqNbZ1erf4/5H/Y+Cka6mrIuguZ8=;
+	s=korg; t=1796917838;
+	bh=QOkrV8OaZOBBtuxgMnIjoX9nqt+REU5jHvDF9YIfdIo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=m5umJiEkhxxltG4b9eNGNZCsTs5mtGUVjCVaY9ayHrOxKDd34cm7MekrVLTm6N7GP
-	 bEbCMlCDlaAbT50Nax22WVaIjHH9uVJOV7TmVfpnz+Qpzfibv28kLXW+WrejmHu2zB
-	 49jbXn5oM3fgMle2ggGYBw3VuaGeq3RaxhGAMJEk=
+	b=lHWspb1o3TSC6toLeZM9NLCZrVWVpIHb5vwkHTmdK5/wjnYI14jXxpny8MFk3LuPp
+	 NsHHGsNF2R38rVt4zAOHfyGmI+wL4h3BueLUulMSF5nUrkbQw4qlLrsxRZ8Ht9dF8p
+	 5YWkM34VX130CCRjW9yTK0oE4HUcroVe4qa1BfQc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Apurv Mishra <Apurv.Mishra@amd.com>,
-	Philip Yang <Philip.Yang@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
+	Miloslav Brada <email@miloslavbrada.cz>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 354/443] drm/amdkfd: Dont reuse a VRAM page that is still referenced
-Date: Thu, 10 Dec 2026 14:39:17 +0100
-Message-ID: <20261210134029.506205937@linuxfoundation.org>
+Subject: [PATCH 6.1 372/443] ALSA: usb-audio: Dont queue playback URBs after stop
+Date: Thu, 10 Dec 2026 14:39:35 +0100
+Message-ID: <20261210134029.983024482@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -63,145 +62,61 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.1-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Apurv Mishra <Apurv.Mishra@amd.com>
+From: Takashi Iwai <tiwai@suse.de>
 
-[ Upstream commit 8cd5429d429eced2441173b3306f7e137a4dc31f ]
+[ Upstream commit 5a6fcabe156e91c6ef2435a74f2d16e6dd39f7c7 ]
 
-In svm_migrate_copy_to_vram(), skip VRAM pages with a non-zero refcount
-and leave those pages in system memory for this migration.
+Although we've tried to address the corrupted ready_list for the
+playback URBs due to the concurrent start/stop of streams, there seems
+still a slight race: namely, in snd_complete_urb(), the driver checks
+the EP check via ep_state_running() and process
+push_back_to_ready_list() only when the EP isn't stopped.  But since
+the EP state change can still happen between the EP state check and
+push_back_to_ready_list(), push_back_to_ready_list() may queue the
+URBs unexpectedly even after the EP gets stopped.  This may result in
+a list corruption when the stream is restarted.
 
-When an svm_bo is reused, a VRAM page can still be held by an in-flight
-CPU fault (do_swap_page -> svm_migrate_to_ram). Migrating to VRAM then
-re-initializes the page via zone_device_page_init(), resetting its
-refcount. The fault's late put_page() frees the page mid-migration, so
-migrate_vma_finalize() never restores that PTE. It is left pointing at a
-freed system page and hmm_range_fault() hits BUG_ON in
-pfn_swap_entry_to_page() (swapops.h).
+The addition to the list itself is properly protected by a lock, so as
+a stop-gap, just add the EP state check again before actually adding
+to the list.
 
-Signed-off-by: Apurv Mishra <Apurv.Mishra@amd.com>
-Reviewed-by: Philip Yang <Philip.Yang@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 1f19aa7acacbce35584dd8f75a30880096fda6a4)
-Cc: stable@vger.kernel.org
-[ sashal: Placed the refcount check immediately before svm_migrate_get_vram_page() to fit the loop that visits every destination slot. ]
+In a long-term, we should reorganize the code to cover the EP state
+changes more consistently, but this should suffice for the particular
+race, at least.
+
+Reported-by: Miloslav Brada <email@miloslavbrada.cz>
+Closes: https://lore.kernel.org/awZs88beIhMcOchv@genesis.transkript.cz
+Cc: <stable@vger.kernel.org>
+Link: https://patch.msgid.link/20261125141057.2094719-1-tiwai@suse.de
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
+[ sashal: Replaced the scoped lock’s early return with a conditional list_add_tail() so both paths reach the existing explicit unlock. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/amd/amdkfd/kfd_migrate.c | 45 ++++++++++++++----------
- 1 file changed, 26 insertions(+), 19 deletions(-)
+ sound/usb/endpoint.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_migrate.c b/drivers/gpu/drm/amd/amdkfd/kfd_migrate.c
-index c964850b667f9..917d0f18addf6 100644
---- a/drivers/gpu/drm/amd/amdkfd/kfd_migrate.c
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_migrate.c
-@@ -258,7 +258,7 @@ static unsigned long svm_migrate_successful_pages(struct migrate_vma *migrate)
- 	unsigned long i;
+diff --git a/sound/usb/endpoint.c b/sound/usb/endpoint.c
+index 167eefc14d82d..9c5ae02e5f6ab 100644
+--- a/sound/usb/endpoint.c
++++ b/sound/usb/endpoint.c
+@@ -451,7 +451,9 @@ static void push_back_to_ready_list(struct snd_usb_endpoint *ep,
+ 	unsigned long flags;
  
- 	for (i = 0; i < migrate->npages; i++) {
--		if (migrate->src[i] & MIGRATE_PFN_VALID &&
-+		if (migrate->dst[i] & MIGRATE_PFN_VALID &&
- 		    migrate->src[i] & MIGRATE_PFN_MIGRATE)
- 			cpages++;
- 	}
-@@ -300,14 +300,23 @@ svm_migrate_copy_to_vram(struct amdgpu_device *adev, struct svm_range *prange,
- 	amdgpu_res_first(prange->ttm_res, ttm_res_offset,
- 			 npages << PAGE_SHIFT, &cursor);
- 	for (i = j = 0; i < npages; i++) {
--		struct page *spage;
-+		struct page *spage = migrate_pfn_to_page(migrate->src[i]);
- 
- 		dst[i] = cursor.start + (j << PAGE_SHIFT);
- 		migrate->dst[i] = svm_migrate_addr_to_pfn(adev, dst[i]);
--		svm_migrate_get_vram_page(prange, migrate->dst[i]);
--		migrate->dst[i] = migrate_pfn(migrate->dst[i]);
--
--		spage = migrate_pfn_to_page(migrate->src[i]);
-+		/*
-+		 * A reused svm_bo page may still be held by a CPU fault.
-+		 * Reinitializing it would free it under this migration,
-+		 * so leave this page in system memory.
-+		 */
-+		if (page_ref_count(pfn_to_page(migrate->dst[i]))) {
-+			dst[i] = 0;
-+			migrate->dst[i] = 0;
-+			spage = NULL;
-+		} else {
-+			svm_migrate_get_vram_page(prange, migrate->dst[i]);
-+			migrate->dst[i] = migrate_pfn(migrate->dst[i]);
-+		}
- 		if (spage && !is_zone_device_page(spage)) {
- 			src[i] = dma_map_page(dev, spage, 0, PAGE_SIZE,
- 					      DMA_BIDIRECTIONAL);
-@@ -360,24 +369,20 @@ svm_migrate_copy_to_vram(struct amdgpu_device *adev, struct svm_range *prange,
- out_free_vram_pages:
- 	if (r) {
- 		pr_debug("failed %d to copy memory to vram\n", r);
--		while (i--) {
-+		for (i = 0; i < npages; i++) {
-+			if (!migrate->dst[i])
-+				continue;
- 			svm_migrate_put_vram_page(adev, dst[i]);
- 			migrate->dst[i] = 0;
- 		}
- 	}
- 
- #ifdef DEBUG_FORCE_MIXED_DOMAINS
--	for (i = 0, j = 0; i < npages; i += 4, j++) {
--		if (j & 1)
-+	for (i = 0; i < npages; i++) {
-+		if (((i / 4) & 1) || !migrate->dst[i])
- 			continue;
- 		svm_migrate_put_vram_page(adev, dst[i]);
- 		migrate->dst[i] = 0;
--		svm_migrate_put_vram_page(adev, dst[i + 1]);
--		migrate->dst[i + 1] = 0;
--		svm_migrate_put_vram_page(adev, dst[i + 2]);
--		migrate->dst[i + 2] = 0;
--		svm_migrate_put_vram_page(adev, dst[i + 3]);
--		migrate->dst[i + 3] = 0;
- 	}
- #endif
- 
-@@ -395,6 +400,7 @@ svm_migrate_vma_to_vram(struct amdgpu_device *adev, struct svm_range *prange,
- 	struct dma_fence *mfence = NULL;
- 	struct migrate_vma migrate = { 0 };
- 	unsigned long cpages = 0;
-+	unsigned long mpages = 0;
- 	dma_addr_t *scratch;
- 	void *buf;
- 	int r = -ENOMEM;
-@@ -443,8 +449,9 @@ svm_migrate_vma_to_vram(struct amdgpu_device *adev, struct svm_range *prange,
- 	r = svm_migrate_copy_to_vram(adev, prange, &migrate, &mfence, scratch, ttm_res_offset);
- 	migrate_vma_pages(&migrate);
- 
-+	mpages = svm_migrate_successful_pages(&migrate);
- 	pr_debug("successful/cpages/npages 0x%lx/0x%lx/0x%lx\n",
--		svm_migrate_successful_pages(&migrate), cpages, migrate.npages);
-+		mpages, cpages, migrate.npages);
- 
- 	svm_migrate_copy_done(adev, mfence);
- 	migrate_vma_finalize(&migrate);
-@@ -459,12 +466,12 @@ svm_migrate_vma_to_vram(struct amdgpu_device *adev, struct svm_range *prange,
- out_free:
- 	kvfree(buf);
- out:
--	if (!r && cpages) {
-+	if (!r && mpages) {
- 		pdd = svm_range_get_pdd_by_adev(prange, adev);
- 		if (pdd)
--			WRITE_ONCE(pdd->page_in, pdd->page_in + cpages);
-+			WRITE_ONCE(pdd->page_in, pdd->page_in + mpages);
- 
--		return cpages;
-+		return mpages;
- 	}
- 	return r;
+ 	spin_lock_irqsave(&ep->lock, flags);
+-	list_add_tail(&ctx->ready_list, &ep->ready_playback_urbs);
++	/* don't re-queue after stop_urbs() flushed the list */
++	if (ep_state_running(ep))
++		list_add_tail(&ctx->ready_list, &ep->ready_playback_urbs);
+ 	spin_unlock_irqrestore(&ep->lock, flags);
  }
+ 
 -- 
 2.53.0
 
