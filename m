@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916485;
-	b=d6jLZ87g9XjOd3L6/mC/H581O81cgdA+wiEQFUB4KxFISgRbOGpG3oc88x3kreb5wW9N
-	 0zdtmK+Ayzv82DoZL9SH5cA3uPfhmJ8DquEznoqZTgDDOI2CGARx7ld0entISi+Ib4p24
-	 QDqgSd4A+SlZijVw7oCb4Y1ptls569eNoTplc8wa2QLUlODFDt+mzeD5SfESMxqHgRz7X
-	 j7Ml+MLm4d/Qf0qXQx4itMYBMn8+wAch+XxKyKIPA6BXBzPaEOIVOtUHuUR9dPsVqLBt2
-	 nRiflDRiyqkzDaMzN58rjD9JGaxXCFqUsd5JpOLGbffpe3WzJa0p+TlvMBno9Whd7Yw==
+	t=1796916488;
+	b=kMlhKNZav2kraQ5fe5VN9BZUJLdeLzZzqRwqdIYH9sPkHlua1ed+p2bJKQ3pomNK8K1m
+	 8pgKuz6LjR99HBKsuVGfAXpW1ANtlYcVhXOfJlPeHQBjw8DRKZ2gmzj7iMZiSWb5sQu3Y
+	 4WT8E6DGWwBkcdfpTeYKXFae1MFgz6nMn8DCXZcAzJymrfbBxmRmPoLb8dmhOxF1saRjW
+	 vzK68nRC0mtoJaRpiG0Iiu5yJBq8XtG2htgSn1/Pme+dLv5UmkDzXlVejzIqV7rzHYWLM
+	 2M0suk8OY4KsweyVm0zfYwIGAP91XdBGlTpr25w9S5K5+Waf9hXVQcjSkV7LNF0Vaew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916485;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916488;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Yw3+CearAcIP/tCJ+h3BRMzjBp9sCXE3iLKaJEtR+Zc=;
-	b=UHtncyqpAhnfRuEMFY81NfPHcQlm5kDR/nJUX5E0xoc9fV931px4MlZfxmA6OPNFBrtH
-	 9OCGbOB6RaIJjXE2vniT+DVguPGyPrta03NWabfkMuUbN38w9jrawmdHOE8j5lBnXy8Do
-	 EseIX28EmNTxkuKywx/mgYRyQV0ch8Snsp26priEytOupsD1pSkZAHIPBYnGDwzXhe5ip
-	 BO8RqLz1py/zI5bx9pmo9IPw2BTKqgx8+17vQj7FL+WlMujq8IZfq4Pkh1F2ZKj/0tUBH
-	 Ha50Q27zJMAELI4E2zO6Mvw1c67pNODN50Hn59FXUAll6qwoWooD6KMR2MTVDQQgcDg==
+	bh=Em5TQJg/cGgg5CqUc6F8/59SBIJ+/fPfzqf2Uf6fDGw=;
+	b=j/msy+3/yXTaOe8x6rnJonNXDueUlHldZYMBuGAUJ1wDhlfenE9hg/UJIbp7rD/Obo+1
+	 tN8PhXHeyqOtCOkk1DCeW9ypZR79k9ovG9lA4TKmZswyzCwicJRWqfVvrI6l/9Hf4T2Yd
+	 ls9OAgkN5zLp3xuXxZ5rsirJQwr8FbWdzMJv0+ZVa3Gpzp2v3oBJv1jXkOUSUaEupH4O5
+	 o1WtBWH+Ht68j9xiEvBn38+TI/4avV+4g0gsQl7tMuRF0imPtcbrB3oUbC4U5X36jy3H7
+	 PcLeW/scHzl9//iow8Ip5uh8OTjxdLWSiywKcgrpPmAR54g8oaY4bMjzZRKK0ianTLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KMrrfHeB;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wI7EsqTl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4944D606A327;
-	Thu, 10 Dec 2026 15:28:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DC70606A31A;
+	Thu, 10 Dec 2026 15:28:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KMrrfHeB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98C421F00A04;
-	Thu, 10 Dec 2026 15:28:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wI7EsqTl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66F071F00A04;
+	Thu, 10 Dec 2026 15:28:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916485;
-	bh=Yw3+CearAcIP/tCJ+h3BRMzjBp9sCXE3iLKaJEtR+Zc=;
+	s=korg; t=1796916487;
+	bh=Em5TQJg/cGgg5CqUc6F8/59SBIJ+/fPfzqf2Uf6fDGw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KMrrfHeBYa6Cl6jKXF7Q0fD521v4M/bA/SGwO0CzXW4JSWwrLVLFoN31gz6kwyBnL
-	 pJvM8vYl69CU90HR0XGRrrXWFgKFJHsfSAe74m6S1KSz1UED2dv6AxY70nDvyzxlsJ
-	 D+P2ALSLhLtc9Q8qeTCXfXW9dhbY73+/dj0QsvRM=
+	b=wI7EsqTlL6thkkRoMNaMSBwxdIAVIhzuj+OC4U0eZ3AkjHrb3Ga0ckxRS4fZald1V
+	 xHAPnScGZcS59e2Soxb+prAsu6OwYA1Y/XA38aHBbdnyV3QGvfMO4pH5jhRwCEeY1z
+	 TQp/HHy1GICJ4ojikYDUDphpFpSGn5pIu+nWNi8M=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alex Deucher <alexander.deucher@amd.com>,
-	Jesse Zhang <Jesse.Zhang@amd.com>,
+	Anastasia Eskova <anastasia.eskova@ibm.com>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Heiko Carstens <hca@linux.ibm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 390/502] drm/amdgpu: release the IMU firmware with the other GFX microcode
-Date: Thu, 10 Dec 2026 14:38:58 +0100
-Message-ID: <20261210134033.501724767@linuxfoundation.org>
+Subject: [PATCH 6.6 354/502] s390/cert_store: Allocate keyring with link restriction
+Date: Thu, 10 Dec 2026 14:38:22 +0100
+Message-ID: <20261210134032.554046676@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -68,52 +69,88 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jesse Zhang <Jesse.Zhang@amd.com>
+From: Anastasia Eskova <anastasia.eskova@ibm.com>
 
-[ Upstream commit 85bea8c788852be6fd262381006dabd90946bda4 ]
+[ Upstream commit 602af7b1c19309330a36ffe787336cb95e040ab1 ]
 
-The IMU firmware of GFX11 and GFX12 is only released when loading the
-microcode fails. Every unload or unbind of such a device leaks it. On
-navi31, binding and unbinding the device leaves:
+The keyring is linked into the user session keyring on allocation, but
+keyring_restrict() is only called after all certificates were added.
+Until then a possessor of the keyring can link arbitrary keys into it.
+If keyring_restrict() fails, the error is only logged and the keyring
+stays writable.
 
-  unreferenced object 0xffff88810dd6cd80 (size 32):
-    comm "modprobe", pid 2891, jiffies 4294943088
-    backtrace:
-      _request_firmware+0x207/0xad0
-      request_firmware+0x3b/0x60
-      amdgpu_ucode_request+0x150/0x330 [amdgpu]
-      amdgpu_device_init+0x2d70/0xa650 [amdgpu]
-      amdgpu_driver_load_kms+0x1e/0x140 [amdgpu]
+Allocate the keyring with a restriction which rejects all links, create
+the certificate keys with KEY_ALLOC_BYPASS_RESTRICTION and drop the late
+keyring_restrict() call.
 
-a struct firmware of 132352 bytes, the size of gc_11_0_0_imu.bin.
-Release it in the free_microcode() functions; with that it's gone.
-
-Fixes: 289bcffb9d76 ("drm/amdgpu: support imu for gfx11")
-Fixes: 32d163768989 ("drm/amd/amdgpu: imu fw loading support")
-Fixes: a0f8297068cf ("drm/amdgpu: add imu support for gc 12_1")
-Reviewed-by: Alex Deucher <alexander.deucher@amd.com>
-Signed-off-by: Jesse Zhang <Jesse.Zhang@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit ae8aff53de906d98982e3dc3c691a72eb81c844b)
-Cc: stable@vger.kernel.org
-[ sashal: Omitted the two GFX12 hunks because their drivers are absent. ]
+Fixes: 8cf57d7217c3 ("s390: add support for user-defined certificates")
+Signed-off-by: Anastasia Eskova <anastasia.eskova@ibm.com>
+Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
+Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c | 1 +
- 1 file changed, 1 insertion(+)
+ arch/s390/kernel/cert_store.c | 21 +++++++++++----------
+ 1 file changed, 11 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c b/drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c
-index c3b92ba3f8213..5698a7c08cc63 100644
---- a/drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c
-+++ b/drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c
-@@ -444,6 +444,7 @@ static void gfx_v11_0_free_microcode(struct amdgpu_device *adev)
- 	amdgpu_ucode_release(&adev->gfx.me_fw);
- 	amdgpu_ucode_release(&adev->gfx.rlc_fw);
- 	amdgpu_ucode_release(&adev->gfx.mec_fw);
-+	amdgpu_ucode_release(&adev->gfx.imu_fw);
+diff --git a/arch/s390/kernel/cert_store.c b/arch/s390/kernel/cert_store.c
+index 8d9fa1e5babc5..769800f111c1d 100644
+--- a/arch/s390/kernel/cert_store.c
++++ b/arch/s390/kernel/cert_store.c
+@@ -423,6 +423,7 @@ static void cleanup_cs_keys(void)
  
- 	kfree(adev->gfx.rlc.register_list_format);
+ static struct key *create_cs_keyring(void)
+ {
++	struct key_restriction *restriction;
+ 	struct key *cs_keyring, *us_keyring;
+ 
+ 	/* Cleanup previous cs_keyring and all associated keys if any. */
+@@ -430,13 +431,21 @@ static struct key *create_cs_keyring(void)
+ 	us_keyring = get_user_session_keyring();
+ 	if (IS_ERR(us_keyring))
+ 		return NULL;
++	restriction = kzalloc_obj(*restriction);
++	if (!restriction) {
++		key_put(us_keyring);
++		return NULL;
++	}
++	/* Reject all links, the kernel bypasses the restriction. */
++	restriction->check = restrict_link_reject;
+ 	cs_keyring = keyring_alloc(CERT_STORE_KEYRING_NAME, GLOBAL_ROOT_UID,
+ 				   GLOBAL_ROOT_GID, current_cred(),
+ 				   (KEY_POS_ALL & ~KEY_POS_SETATTR) | KEY_USR_VIEW | KEY_USR_READ,
+ 				   KEY_ALLOC_NOT_IN_QUOTA | KEY_ALLOC_SET_KEEP,
+-				   NULL, us_keyring);
++				   restriction, us_keyring);
+ 	key_put(us_keyring);
+ 	if (IS_ERR(cs_keyring)) {
++		kfree(restriction);
+ 		pr_dbf_msg("Can't allocate cert_store keyring");
+ 		return NULL;
+ 	}
+@@ -499,7 +508,7 @@ static int create_key_from_vce(struct vcssb *vcssb, struct vce *vce,
+ 		desc, (u8 *)vce + vce->vce_hdr.vc_offset,
+ 		vce->vce_hdr.vc_length,
+ 		(KEY_POS_ALL & ~KEY_POS_SETATTR)  | KEY_USR_VIEW | KEY_USR_READ,
+-		KEY_ALLOC_NOT_IN_QUOTA);
++		KEY_ALLOC_NOT_IN_QUOTA | KEY_ALLOC_BYPASS_RESTRICTION);
+ 
+ 	rc = PTR_ERR_OR_ZERO(newkey);
+ 	if (rc) {
+@@ -667,14 +676,6 @@ static int add_certificates_to_keyring(struct vcssb *vcssb, struct key *keyring)
+ 
+ 	pr_info("Added %d of %d keys to cert_store keyring", added, count);
+ 
+-	/*
+-	 * Do not allow to link more keys to certificate store keyring after all
+-	 * the VCEs were processed.
+-	 */
+-	rc = keyring_restrict(make_key_ref(keyring, true), NULL, NULL);
+-	if (rc)
+-		pr_dbf_msg("Failed to set restriction to cert_store keyring (%d)", rc);
+-
+ 	return 0;
  }
+ 
 -- 
 2.53.0
 
