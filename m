@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911869;
-	b=Btt+YW0O1DP1EjsKNJcbGELTiSCZAHN+zL5+pspS0E1PLK9CEtUFt/5+BFFcunYbUcoz
-	 nO+cuMoMdGD2nJMAtQEPRHKsrtQvEWJb+/YGBILARPiS9ULya0W9/ZVdNtMtDmioZifEX
-	 glkVUtA0kW+GLgJBiJ+Q0oUZGdnaIuCbxwkxMcffCEVag12CTuijc0RFZGeevmpEFPTKG
-	 TuB0aAsvZlwinxxxEBuTJSfJ7d4mIfxa3SS1TNS1sNHtXRCiH96TOe2lS0sKmlugxO2BC
-	 1+/S4tbKojhhKSj0bZGh3vdjFUQvoRFvN/w/NvRQW+JsIIW4CgYjh4Evo3WNPzH7GJQ==
+	t=1796911872;
+	b=NryDkGgSaVKbzBh7G6tbhqA1BGP4a3mTQHvFV6vh7FSU9SSO3cHBWqEf0Q5h2Ne0sG+N
+	 V9sOh9XBJ/xcBlW5+R/wGSQ8U1rwbLAD22ZboYbIXHzkGjzraUTH/fILh3g80NOsO1CUr
+	 PTHo2dG6Z8tjfW6J8ADjDrN5vW4DafM9OsUCL2OyG0bHpL/ypcZfjomEMT+pjc1VjO5LW
+	 EjA/T7SPYE2BaEtaMHdbmd04qZgh+hu7z8rkvv1+f6Ag+Et8tX35JnNwlDIw7TRD4tWgX
+	 8KGSe9fLDxG1lDBMFpc/pRC5fuhWWZFqoePTQOHZmmrIBc28seMl0OULHDBPk2L1Y7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911869;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911872;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=nStMKRTB/kIYk6YlBOmlrYB/LRFtZEH2YpK4bTvzTKg=;
-	b=Qg9uy14HKJmPRHHLNKKN2ofFAn4jR7akv7Hxnv9Bun8Yx06DRxInxT56HlVAAOEaIs4L
-	 jMkEzNRz9HVljOqVGExcXA54WcJAriRZG5C0bOF6Ul19BZVNa0Or6SbeKzEDMABqKJIdt
-	 4xGmn797/NYwKsQx2UGB4l8b0KT2n+seevc1cX7UaownVKO0buk6gZGUg5CJvuBFQo5Qd
-	 gVAeMY5mw4TMZn+6n8xd4pcGjiZQhZG8+qE2XRVIN2BYPglodrafcztoQqADPWqg+D94/
-	 0+ei+0g9SI2LvTayTvM8mtUDTuhp+546D5ZAj9r1ZwZ/Br3GGznhDRllJ+GYx3it6QA==
+	bh=g6atDe1rHMBuTGrVp9jWtxuTEmjiF7h/JqSbGKUg7eU=;
+	b=v7B6N3ggC0SYUAGq45p8PMgAqCHlhetcveV/KhSM5SRX2QhCsx0G15vGuO++S2TsfM8M
+	 c4I2tyVao/57+ZHxEFFFdc0a0dUkQ5ZdRrw0FYPtkfK4VQqYDvV2q97xyI+2TAPP7CvTC
+	 i300c8btF+moIvEQMhVccTEMVIDasg6RAIk3JbPImQYIJLN0a/TRMaaQZTyDeklWYLRl1
+	 ZB7WUnz0VXZLSX9zFBNBq7arsxf0IQU6pv9sOPvb8wrqtv++lAovQbMRrbfKhPePIfBlo
+	 9BcJOKnevfvW8+nw9ukjmaVhK/W+qSrQd31A/RZso90CV4VozD1GdIXZHnmiFNOeGfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kwDsvcnv;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=z7cckhSb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65650606A325;
-	Thu, 10 Dec 2026 14:11:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 288DE606A31A;
+	Thu, 10 Dec 2026 14:11:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kwDsvcnv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B73461F00936;
-	Thu, 10 Dec 2026 14:11:08 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=z7cckhSb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CBCF1F0092B;
+	Thu, 10 Dec 2026 14:11:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911869;
-	bh=nStMKRTB/kIYk6YlBOmlrYB/LRFtZEH2YpK4bTvzTKg=;
+	s=korg; t=1796911872;
+	bh=g6atDe1rHMBuTGrVp9jWtxuTEmjiF7h/JqSbGKUg7eU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kwDsvcnvN6vrhE2gGHxwTrH6chwR09Vuhn9slIIVkrIJOuFV5RCd3ahyucZSsLOKU
-	 3qf16m3U7FhGCw+y4Uz9VfsWm9B/GR3+v4D3ls0XTusP95uLDkELENvD5dSVr3Q2Us
-	 XakuIUhyya1OIdB8AafUuvsc9bvGdI5BwN6zK+Xw=
+	b=z7cckhSbuakkv9m9f7EkboI1+qEhqXi4r8lQnYedJq4FXOospFsyHbWXVansEuM4a
+	 MB/3U8z+o/AEE0SDQ5OW/ab2pqmtjLGTzd0E/tEbN4zSQJxZfg9JGeOWnZIhXPM9XB
+	 o0BSZmNxh2EwIfHQrdPEul6PP/t8pTqAMu3IlC3s=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Pedro Falcato <pfalcato@suse.de>,
-	"David Hildenbrand (Arm)" <david@kernel.org>,
-	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH 6.18 113/588] net: skbuff: limit folio refcount when splicing pages into skbs
-Date: Thu, 10 Dec 2026 14:33:05 +0100
-Message-ID: <20261210134034.968905744@linuxfoundation.org>
+	Daniele Palmas <dnlplm@gmail.com>,
+	stable <stable@kernel.org>
+Subject: [PATCH 6.18 114/588] USB: cdc-acm: add control line state quirk for Telit QCX216 modems
+Date: Thu, 10 Dec 2026 14:33:06 +0100
+Message-ID: <20261210134034.992664982@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -68,71 +67,43 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: David Hildenbrand (Arm) <david@kernel.org>
+From: Daniele Palmas <dnlplm@gmail.com>
 
-commit 7cdb6670b716c39b1fdb7e033d2f0f2b5d602ba2 upstream.
+commit e0ae3c49e0b3d6b586da5257ffbb94895235dff0 upstream.
 
-Various networking features use MSG_SPLICE_PAGES to add pages to skbs,
-whereby skb_append_pagefrags() takes a page reference for each fragment it
-adds. Pages spliced from pipes were already checked when entering the
-pipe, but in-kernel users like sunrpc pass pagecache pages directly. This
-allows for exceeding folio refcount limits.
+Add control line state quirk for the diagnostic port of the compositions
+exposed by Telit QCX216-based modems, since the control line state
+requests prevent the modem from sending the diagnostic data.
 
-This is not specific to large pagecache folios, but with them it is a
-lot easier to reach the refcount limit, as page table mappings can cheaply
-create many references.
-
-Let's use try_get_page() in skb_append_pagefrags() and fail with -EFAULT.
-Don't use -EMSGSIZE, as TCP would just retry with a new skb. The only
-caller, skb_splice_from_iter(), handles that.
-
-For nfsd, such a failure while sending a reply tears down the
-connection. That can only happen if someone pushed the refcount of an
-exported folio close to the limit, so it's not relevant in practice;
-nfsd could handle that more gracefully in the future.
-
-Fixes: 800d8c63b2e9 ("shmem: add huge pages support")
-Fixes: 99cb0dbd47a1 ("mm,thp: add read-only THP support for (non-shmem) FS")
-Fixes: 793917d997df ("mm/readahead: Add large folio readahead")
-Cc: stable@vger.kernel.org
-Acked-by: Pedro Falcato <pfalcato@suse.de>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-Link: https://patch.msgid.link/20261126-skb_refcount_overflow-v2-3-a6f600a5634a@kernel.org
-Reviewed-by: Willem de Bruijn <willemb@google.com>
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Signed-off-by: Daniele Palmas <dnlplm@gmail.com>
+Link: https://patch.msgid.link/20261012092730.332531-1-dnlplm@gmail.com
+Cc: stable <stable@kernel.org>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/core/skbuff.c |   12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ drivers/usb/class/cdc-acm.c |   12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
---- a/net/core/skbuff.c
-+++ b/net/core/skbuff.c
-@@ -4614,8 +4614,13 @@ int skb_append_pagefrags(struct sk_buff
- 	if (skb_can_coalesce(skb, i, page, offset)) {
- 		skb_frag_size_add(&skb_shinfo(skb)->frags[i - 1], size);
- 	} else if (i < max_frags) {
-+		/*
-+		 * Don't use -EMSGSIZE, as callers would just retry with a new
-+		 * skb.
-+		 */
-+		if (!try_get_page(page))
-+			return -EFAULT;
- 		skb_zcopy_downgrade_managed(skb);
--		get_page(page);
- 		skb_fill_page_desc_noacc(skb, i, page, offset, size);
- 	} else {
- 		return -EMSGSIZE;
-@@ -7419,8 +7424,9 @@ static void skb_splice_csum_page(struct
-  * possible, copying them to fragments if not possible (such as if they're slab
-  * pages).
-  *
-- * Returns the amount of data spliced/copied or -EMSGSIZE if there's
-- * insufficient space in the buffer to transfer anything.
-+ * Returns the amount of data spliced/copied, -EMSGSIZE if there's
-+ * insufficient space in the buffer to transfer anything, or -EFAULT if we
-+ * could not take a page reference.
-  */
- ssize_t skb_splice_from_iter(struct sk_buff *skb, struct iov_iter *iter,
- 			     ssize_t maxsize)
+--- a/drivers/usb/class/cdc-acm.c
++++ b/drivers/usb/class/cdc-acm.c
+@@ -2049,6 +2049,18 @@ static const struct usb_device_id acm_id
+ 	{ USB_DEVICE(0x1bc7, 0x0023), /* Telit 3G ACM + ECM composition */
+ 	.driver_info = SEND_ZERO_PACKET,
+ 	},
++	{ USB_DEVICE_INTERFACE_NUMBER(0x1bc7, 0x7020, 4), /* Telit LE910Q1 (RNDIS) diag port */
++	.driver_info = QUIRK_CONTROL_LINE_STATE,
++	},
++	{ USB_DEVICE_INTERFACE_NUMBER(0x1bc7, 0x7021, 4), /* Telit LE910Q1 (ECM) diag port */
++	.driver_info = QUIRK_CONTROL_LINE_STATE,
++	},
++	{ USB_DEVICE_INTERFACE_NUMBER(0x1bc7, 0x7028, 4), /* Telit LE310Q1 (RNDIS) diag port */
++	.driver_info = QUIRK_CONTROL_LINE_STATE,
++	},
++	{ USB_DEVICE_INTERFACE_NUMBER(0x1bc7, 0x7029, 4), /* Telit LE310Q1 (ECM) diag port */
++	.driver_info = QUIRK_CONTROL_LINE_STATE,
++	},
+ 
+ 	/* Exclude Goodix Fingerprint Reader */
+ 	{ USB_DEVICE(0x27c6, 0x5395),
 
 
