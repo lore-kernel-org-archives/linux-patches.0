@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911110;
-	b=BIU2RTE5/kklfP5ZilzM1ZaOEgjMTizw30HvHAZJymeROxma8Tfh8M0LmGl5hkEqeax2
-	 xLMMmELzg0Bo0FpIgRMZolwuQYnv42IU1D9o2TaRy/l8+ffXmY6XyoYnjuO6/R6PjBLyK
-	 OsqCg9hbMvT8oFq2k6Kb9PcVAIU39Sd4FHRNYwqPYjZOhLFosiBVQHF5/XvH8GcF9oOXf
-	 i/CT/5cAtCC7i6k1d8uhXPrMh2T11ZeV3DHyEMDXrbgoAoKLvNSMs6l8kLxrcEd4ekAnk
-	 +V6wlrGusjNNbpjj108DGlBS6C8LSJi+JelG8R35Z2WNJYgCbD/WHAfyy7H9qvKMy6g==
+	t=1796911114;
+	b=XufRcxI/qsqGzFlmqOOjtSA1StBxXkiliXvOOaLaZFbTfkvnuYN5FKcmLOGUYFR1NJ7r
+	 EKRsOU12gFhjzXqQ/TeueW3ggjj+IirF19uGb0UbpWxdLhh/YVf9g+83lINKsn9699L07
+	 5BoGv5mf1Bap0rxLok/6MJGsVrb4dptTcW7h3xeeUlz2sdW/wVVUrWVN8vrPqOTD82R/h
+	 X0Uk+8TjY2luYUBToRTgs/K0taMfJTUumMtVaF5N34KTXYvuapMdGATRcAWDSkpNMSn2k
+	 af22Hj8U6OvcDhFkBMEYLz6slXHoAXd7AsKCtHNnRlr3yH7yRx+XukdBdpnDZ7+HPgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911110;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911114;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=tjOHzKKrtg+6SYu5HJbOcK1QcgQi1rr5/5AdQvAetzw=;
-	b=CLN5irLUqS9PfFUveTAbmcqm61wFPrZMK/CyH4b43jv55iblT6Kx4+sjkX/IvJP5KdZH
-	 1Y9wABtFEHoKzfmx4fkeiaocYT6qtvgfFxgt/9A1bieQWod2pGYKdwlXRxqqCvPtknABv
-	 YMUxmnjT70qk9LbUF7fRIF9lYFtklKx9DJLqGRpcPzycbsDdWTZSP+vtO3KWfql5N9sR6
-	 29qB49VnZIw4AVrxZjkRwlJ6M5ZLppZJ2ni+Nlg0ctnR2mjJqf41fsaHBsxWI7a9KGfKY
-	 7b+l4uEGmtyY0TJz2nvgncz+Fn4H8qTCzazjv9qn0wi3SJkGnZS2Ob0y2K+8yuIeAwA==
+	bh=pYuWetFWMCkYkbdWuEQeM3GCE7V/eWL7pIxVTCqFdAM=;
+	b=zonGjvkRwAjVEr9FHWUweSOCtN6/gTcbjhl7QqzsWQQek2LXVFchafm1wBK2tKqntqN4
+	 cfuWxwcLgCLScb04dWOADcIAHjPiLH4eGwEID/nLhm2a49cRNHSwODyqhmTmhNs/BklfF
+	 BPh+PzcsaGqCiYKBHIkN/nGs6MGTPcqCw0R/INqHcBW6pp8DGBYmFcvHLhydzeTvzst1S
+	 A+xb+fbkuA+qQXK2QiLCXOnwSoYgPmNhf2Fg+jYbkR/Rf7cHWxbUGh5+udCXSzIJz6NYZ
+	 QpSGY4AA6WOHwtWMHl6aeT1l51VWXwqzDxipk/dX0Uzqj6WcoXnt1sBk3xh42lNLOLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1LbjBGcD;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lg7DbrNy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B643606A32D;
-	Thu, 10 Dec 2026 13:58:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32378606A336;
+	Thu, 10 Dec 2026 13:58:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1LbjBGcD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF8EA1F00A04;
-	Thu, 10 Dec 2026 13:58:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lg7DbrNy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4CEE31F0092B;
+	Thu, 10 Dec 2026 13:58:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911110;
-	bh=tjOHzKKrtg+6SYu5HJbOcK1QcgQi1rr5/5AdQvAetzw=;
+	s=korg; t=1796911114;
+	bh=pYuWetFWMCkYkbdWuEQeM3GCE7V/eWL7pIxVTCqFdAM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=1LbjBGcDErZOblsJER8OIzIwmHceD6AGq/6AATdFTBESQBA1iDwC02OTYT7IObJGN
-	 Tfe1wg/b/mzQvAraM+vThV0oXoyrBUZ6yJeT3jgCzhOuzSJrmUfGgJ+ufCm6d/rJnF
-	 B4GiI8Dufm60TGB3cv964qOXxZfxcscMbyA4md6w=
+	b=lg7DbrNyoi3OReggihvaYmi+2ObHf+tcMS8yFlyMc8wY8PhmuWPUsypdIiDBvh8cC
+	 TJaKZKp3Bdmw0Aq62Wnenvj3yM75UAykQC6+V7iAok1+3TdiWJnvYqayUN7O0sR97v
+	 vCvmwW8mE72PQzq0z+/thDVGqSpz9G3HmoLz0XMk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alexander Sverdlin <alexander.sverdlin@gmail.com>,
+	Lin Tzu Yang <rongh7426@gmail.com>,
 	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 351/509] gpio: ep93xx: skip IRQ state update before resource request
-Date: Thu, 10 Dec 2026 14:38:18 +0100
-Message-ID: <20261210134032.651056988@linuxfoundation.org>
+Subject: [PATCH 7.3 352/509] gpio: virtuser: refuse the atomic attributes for lines that can sleep
+Date: Thu, 10 Dec 2026 14:38:19 +0100
+Message-ID: <20261210134032.678282883@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -68,58 +68,131 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Alexander Sverdlin <alexander.sverdlin@gmail.com>
+From: Lin Tzu Yang <rongh7426@gmail.com>
 
-[ Upstream commit c4d2c4f14086400519d45ef0611c8ea4b0ac39e4 ]
+[ Upstream commit d6b9cf7be9315cde6470a760d047c3b358625dc1 ]
 
-The GPIO sysfs export path calls gpiod_to_irq() from gpio_is_visible()
-while creating the exported line's sysfs attributes. Installing
-handle_bad_irq for the mapping makes the IRQ core mask and acknowledge it
-before IRQ resources have been requested. The ep93xx mask_ack callback
-then calls gpiochip_disable_irq() on a descriptor not yet marked as used
-as an IRQ, triggering a warning.
+The *_atomic debugfs attributes run the non-sleeping GPIO calls from a
+hard irq_work, but they are created for every line, also for lines on
+chips that can sleep. Using them on such a line, for example one of
+gpio-sim, makes gpiolib warn and the chip driver sleep in hard
+interrupt context. Reading value_atomic of a gpio-sim line gives:
 
-Keep masking and acknowledging the hardware, but only update gpiolib's
-IRQ state when the line has been reserved as an IRQ.
+  WARNING: drivers/gpio/gpiolib.c:3689 at gpiod_get_value+0xb4/0x128
+  BUG: sleeping function called from invalid context at kernel/locking/mutex.c:623
+  [ BUG: Invalid wait context ]
+  cat/108 is trying to lock:
+   (mutex_){+.+.}-{4:4}, at: gpio_sim_get+0x30/0xb4
+   ...
+   gpio_sim_get+0x30/0xb4
+   gpiochip_get+0x78/0x150
+   gpiod_get_raw_value_commit+0x10c/0x2ac
+   gpiod_get_value+0x74/0x128
+   gpio_virtuser_get_value_atomic+0x34/0x9c
+   irq_work_single+0xb0/0x1e0
 
-The warning is triggered by sysfs export:
+and value_atomic writes and values_atomic reads and writes hit the
+matching warnings in gpiod_set_value() and the array helpers.
 
-WARNING: drivers/gpio/gpiolib.c:4350 at gpiochip_disable_irq
-gpiochip_disable_irq
-ep93xx_gpio_irq_mask_ack
-mask_ack_irq
-__irq_do_set_handler
-__irq_set_handler
-gpiochip_irq_map
-...
-gpiod_to_irq
-gpio_is_visible
-...
-export_store
+Return -EOPNOTSUPP from the atomic variants when a line can sleep,
+before queueing the irq_work. Lines on chips that don't sleep behave
+as before.
 
-Fixes: 42509588db15 ("gpio: ep93xx: use handle_bad_irq() as default IRQ handler")
-Signed-off-by: Alexander Sverdlin <alexander.sverdlin@gmail.com>
-Link: https://patch.msgid.link/20261201193107.1001032-1-alexander.sverdlin@gmail.com
+Fixes: 91581c4b3f29 ("gpio: virtuser: new virtual testing driver for the GPIO API")
+Signed-off-by: Lin Tzu Yang <rongh7426@gmail.com>
+Link: https://patch.msgid.link/20261201144950.901806-1-rongh7426@gmail.com
 Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpio/gpio-ep93xx.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/gpio/gpio-virtuser.c | 33 +++++++++++++++++++++++++++++++++
+ 1 file changed, 33 insertions(+)
 
-diff --git a/drivers/gpio/gpio-ep93xx.c b/drivers/gpio/gpio-ep93xx.c
-index 8784e433e1ffb..4568a35849ecc 100644
---- a/drivers/gpio/gpio-ep93xx.c
-+++ b/drivers/gpio/gpio-ep93xx.c
-@@ -152,7 +152,8 @@ static void ep93xx_gpio_irq_mask_ack(struct irq_data *d)
- 	ep93xx_gpio_update_int_params(eic);
- 
- 	writeb(port_mask, eic->base + EP93XX_INT_EOI_OFFSET);
--	gpiochip_disable_irq(gc, hwirq);
-+	if (gpiochip_line_is_irq(gc, hwirq))
-+		gpiochip_disable_irq(gc, hwirq);
+diff --git a/drivers/gpio/gpio-virtuser.c b/drivers/gpio/gpio-virtuser.c
+index 17bbec8495e11..5bd3e884865e8 100644
+--- a/drivers/gpio/gpio-virtuser.c
++++ b/drivers/gpio/gpio-virtuser.c
+@@ -115,6 +115,22 @@ static void gpio_virtuser_dbgfs_emit_value_array(char *buf,
+ 	buf[i++] = '\n';
  }
  
- static void ep93xx_gpio_irq_mask(struct irq_data *d)
++/*
++ * The *_atomic attributes call the GPIO API from hard interrupt context,
++ * which only works for lines whose chip doesn't sleep.
++ */
++static bool gpio_virtuser_descs_cansleep(struct gpio_descs *descs)
++{
++	unsigned int i;
++
++	for (i = 0; i < descs->ndescs; i++) {
++		if (gpiod_cansleep(descs->desc[i]))
++			return true;
++	}
++
++	return false;
++}
++
+ static void gpio_virtuser_get_value_array_atomic(struct irq_work *work)
+ {
+ 	struct gpio_virtuser_irq_work_context *ctx =
+@@ -136,6 +152,9 @@ static int gpio_virtuser_get_array_value(struct gpio_descs *descs,
+ 						      descs->desc,
+ 						      descs->info, values);
+ 
++	if (gpio_virtuser_descs_cansleep(descs))
++		return -EOPNOTSUPP;
++
+ 	gpio_virtuser_init_irq_work_context(&ctx);
+ 	ctx.work = IRQ_WORK_INIT_HARD(gpio_virtuser_get_value_array_atomic);
+ 	ctx.descs = descs;
+@@ -214,6 +233,9 @@ static int gpio_virtuser_set_array_value(struct gpio_descs *descs,
+ 	if (!atomic)
+ 		return gpiod_multi_set_value_cansleep(descs, values);
+ 
++	if (gpio_virtuser_descs_cansleep(descs))
++		return -EOPNOTSUPP;
++
+ 	gpio_virtuser_init_irq_work_context(&ctx);
+ 	ctx.work = IRQ_WORK_INIT_HARD(gpio_virtuser_set_value_array_atomic);
+ 	ctx.descs = descs;
+@@ -343,6 +365,8 @@ static ssize_t gpio_virtuser_direction_do_read(struct file *file,
+ 
+ 	if (!atomic)
+ 		dir = gpiod_get_direction(desc);
++	else if (gpiod_cansleep(desc))
++		return -EOPNOTSUPP;
+ 	else
+ 		dir = gpio_virtuser_get_direction_atomic(desc);
+ 	if (dir < 0)
+@@ -375,6 +399,9 @@ static int gpio_virtuser_set_direction_atomic(struct gpio_desc *desc,
+ {
+ 	struct gpio_virtuser_irq_work_context ctx;
+ 
++	if (gpiod_cansleep(desc))
++		return -EOPNOTSUPP;
++
+ 	gpio_virtuser_init_irq_work_context(&ctx);
+ 	ctx.work = IRQ_WORK_INIT_HARD(gpio_virtuser_do_set_direction_atomic);
+ 	ctx.desc = desc;
+@@ -519,6 +546,9 @@ static int gpio_virtuser_value_atomic_get(void *data, u64 *val)
+ 	struct gpio_virtuser_line_data *ld = data;
+ 	struct gpio_virtuser_irq_work_context ctx;
+ 
++	if (gpiod_cansleep(ld->ad.desc))
++		return -EOPNOTSUPP;
++
+ 	gpio_virtuser_init_irq_work_context(&ctx);
+ 	ctx.work = IRQ_WORK_INIT_HARD(gpio_virtuser_get_value_atomic);
+ 	ctx.desc = ld->ad.desc;
+@@ -550,6 +580,9 @@ static int gpio_virtuser_value_atomic_set(void *data, u64 val)
+ 	if (val > 1)
+ 		return -EINVAL;
+ 
++	if (gpiod_cansleep(ld->ad.desc))
++		return -EOPNOTSUPP;
++
+ 	gpio_virtuser_init_irq_work_context(&ctx);
+ 	ctx.work = IRQ_WORK_INIT_HARD(gpio_virtuser_set_value_atomic);
+ 	ctx.desc = ld->ad.desc;
 -- 
 2.53.0
 
