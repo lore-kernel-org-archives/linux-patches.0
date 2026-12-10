@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917673;
-	b=tS8euhC/9pWPCmRnQzRLKzXeHaOVRRN/QMCdl6IfS3Nm9+zUWDhPtVYRbmicqZcRtG45
-	 hm7aG9IBo3ElRapooxkQGlrBqhGAIQqKTfllzl/4LrXFAyHbVizp27OOLi0UP+mtBmeXr
-	 UXZ88JWZYRJg9p2A6ZxcOPHz5I7P2+8zM63ATpZocrmtHqr0JFjCi+b27fxNx8c0hKB5r
-	 gddVQK4L8X+sH7OmTh1bPVcpRXbDFN7b1ATH/nNBWLPC1w2Fi5F8gDUyYEdjOnuTGdhfc
-	 hFbhUZqXLAycYiazx9sOQuZDLHLtYyiocii3YzSqyqZeSnfX5/UmUok/vjqqnsa2hrQ==
+	t=1796917676;
+	b=bVd2q//nXR/3AOqyUCaQ3a+OX04fqhfGGZc7yoauPCs3MbN1JyNCWxPfI7rHQWERSS/+
+	 CtYU+zxfFPAiKGGd5q+jYjxul2hJhKfSF3BaYqyuseqF86HWpZr/hT75fzZoL4kACTTVv
+	 x83taU3jhkHG/4UvgwZ4+zjuyIToxp2NxBgDSmoeaWBdgTG6bF8WEyg6Eot32QHlQvNJH
+	 ih4jmPNcg2h0TgPn5mX+vKDHw3NAlNff9v9kbAVoNdjusfpVm9vhbb8i3GODOVJRxmixF
+	 +kRZ/flOrYI/Phuw/HuDBdZXEow4pxzQrzM6Iu3lfNCJ/F2xhiAWkGcKS85JsD4pQZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917673;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917676;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=hWyQwhiscmtq83Jwg9ntkeAzzWgge+4bF5uyvYvYX7Q=;
-	b=ckKsygkrd+aRCLxsaFtMQfag1mmQEqh7+taZ6lwJK9FIP/PmixXgULYXYhPFORNvEstB
-	 KeagHt6cQDkLKqGciwnjUv09n1/kWxKgZHSynrS4cUKjP8Qp3K4xPjlP+apJa5gp5YQXK
-	 NdxBG3t4bAD/BwZziO+qEMH7tecD/mbgjaoQ9XfZRnYyeCUwQ0Su8oiV2QZHv2ovvnfEP
-	 dxZyuGMvFQ8YLBmUnF30ABcs+r36lr5e/Q8Wc6Rc+Z6otJwvSZILyJIadGcdXFO3ycEhb
-	 OdQ0AsDjmuBXY85V4c6kXHntlpQ8wg1VtVkbnShsGLwF1uMPFKpAjPa1BFb9giru+2Q==
+	bh=vECyqIjYElo6Hh0bDyRUSm1wUmqdSxiwvUvAJLqtO9c=;
+	b=QnV18NSrPZNuV1mZrn8+hkQu0xNxQwHKFS2JtnT1zzmuMFLXvM1rqc63QuGszFufB8Av
+	 n+Ua2EVrpQa7SxvFHM8wjRLhuZLVUbzLf38LNOeEXW+AVHWzdGC0esY1WMburIK2Jjo98
+	 mEl4cUubvmj1TsK9F4hEJ2E/mD4K9ZcWD/+RFbOsgbSaVALsANvoKTOi6iXRLUpUhHqIp
+	 9JEkklZsv3i7Ikh05o+pq/LeDaehmhHIT4G34dQH6Wd8wkJ4Z9z9f2jrFlFdQkB59KBlT
+	 T9yGVSpBPlFopjxlIC3qM6Jf+bx7/qjmDG9cogQDAb6LXt2qDa0HFwjPslbQqQvWXGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZDdYl7TM;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rxdfrJ4Z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 332CA606A327;
-	Thu, 10 Dec 2026 15:47:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26F69606A327;
+	Thu, 10 Dec 2026 15:47:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZDdYl7TM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 800E31F0092B;
-	Thu, 10 Dec 2026 15:47:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rxdfrJ4Z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 73AD11F00936;
+	Thu, 10 Dec 2026 15:47:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917673;
-	bh=hWyQwhiscmtq83Jwg9ntkeAzzWgge+4bF5uyvYvYX7Q=;
+	s=korg; t=1796917676;
+	bh=vECyqIjYElo6Hh0bDyRUSm1wUmqdSxiwvUvAJLqtO9c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZDdYl7TMN3+OiaJmxE7h4lpVqZAzaYnePP73D0QBPOuorYCfYfvjc+fJZMYERlZTp
-	 5JG9Qb37eGFVVs/P5W8ZT6btQ2JBCDBTZM/2hagiEQM0nsoQzQ0xKqqZ9JIhBtPaWI
-	 j+uu5knjD2XQNWgBkqyXySBkPPIX32OpYYqErDRg=
+	b=rxdfrJ4ZL4GteVTXchTMjFG0EErZzy17KT1IIt8lr/VNfJaGzyF2vSuvvnwvtMVVQ
+	 WdcwEmH4NGkEX22MYF+KgYnhTeG0El8wg6kz/XiozcbepGGRTm3GgPSjp4s6TFQTsN
+	 GjBTyohJ+DW4jmYJ2Y/xt3IfodAy9USoRdDUaEGM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Beata Michalska <beata.michalska@arm.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
+	Vishwaroop A <va@nvidia.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 274/443] arm64: errata: Add Cortex-A715/A720 AMU core counter workaround
-Date: Thu, 10 Dec 2026 14:37:57 +0100
-Message-ID: <20261210134027.396027813@linuxfoundation.org>
+Subject: [PATCH 6.1 275/443] spi: tegra210-quad: Unmap DMA buffers on transfer timeout
+Date: Thu, 10 Dec 2026 14:37:58 +0100
+Message-ID: <20261210134027.422384554@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -68,167 +68,64 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Beata Michalska <beata.michalska@arm.com>
+From: Vishwaroop A <va@nvidia.com>
 
-[ Upstream commit be777145858218f591b4d9d19f3d40d3ecea9de3 ]
+[ Upstream commit d04ad85dd8015713b0b2531b5b934fe67828d741 ]
 
-On Cortex-A715 (erratum 2738462) and Cortex-A720 (erratum 2738461),
-the AMEVCNTR00 counter may continue incrementing while the core
-remains in WFE with the clocks being enabled. The resulting core
-cycle count may become unreliable.
+tegra_qspi_start_dma_based_transfer() maps the client TX/RX buffers with
+dma_map_single() via tegra_qspi_dma_map_xfer(). The matching unmap only
+happens in handle_dma_based_xfer(), which runs from the interrupt bottom
+half.
 
-Add a workaround that effectively treats the AMU counter
-as unavailable.
+When wait_for_completion_timeout() expires and tegra_qspi_handle_timeout()
+cannot establish that the hardware finished, it returns an error without
+the bottom half ever having run. Both transfer paths then abort the
+transfer with tegra_qspi_dma_stop(), reset the controller and clear
+curr_xfer, but never unmap the buffers. Every genuine transfer timeout
+therefore leaks the streaming DMA mappings for that chunk, which
+gradually exhausts the IOVA space on systems with an IOMMU in front of
+QSPI.
 
-Cc: <stable@vger.kernel.org>
-Signed-off-by: Beata Michalska <beata.michalska@arm.com>
-Signed-off-by: Catalin Marinas <catalin.marinas@arm.com>
-[ sashal: Added only the Cortex-A715 #2738462 docs row, since the A715 #2645198 row from the upstream context is missing here, and the docs file sits at its older path. ]
+Unmap the transfer after stopping DMA on both timeout error paths. The
+unmap is placed after tegra_qspi_dma_stop() so the DMA engine is
+quiesced before the mappings go away.
+
+The recovery paths that do reach handle_dma_based_xfer() unmap there
+themselves. The preceding patch makes tegra_qspi_dma_unmap_xfer() a no-op
+once the mapping is released, so this cleanup cannot unmap twice or run
+against a chunk that was never mapped.
+
+Fixes: 921fc1838fb0 ("spi: tegra210-quad: Add support for Tegra210 QSPI controller")
+Cc: stable@vger.kernel.org # with "spi: tegra210-quad: Track DMA mapping state"
+Signed-off-by: Vishwaroop A <va@nvidia.com>
+Link: https://patch.msgid.link/20261026111412.3843954-4-va@nvidia.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- Documentation/arm64/silicon-errata.rst |  4 ++++
- arch/arm64/Kconfig                     | 32 ++++++++++++++++++++++++++
- arch/arm64/kernel/cpu_errata.c         | 20 ++++++++++++++++
- arch/arm64/kernel/cpufeature.c         |  3 ++-
- arch/arm64/kernel/topology.c           |  3 ++-
- arch/arm64/tools/cpucaps               |  1 +
- 6 files changed, 61 insertions(+), 2 deletions(-)
+ drivers/spi/spi-tegra210-quad.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/Documentation/arm64/silicon-errata.rst b/Documentation/arm64/silicon-errata.rst
-index 74ae9e4f637a7..f1066a8fbbe9e 100644
---- a/Documentation/arm64/silicon-errata.rst
-+++ b/Documentation/arm64/silicon-errata.rst
-@@ -149,8 +149,12 @@ stable kernels.
- +----------------+-----------------+-----------------+-----------------------------+
- | ARM            | Cortex-A710     | #4193788        | ARM64_ERRATUM_4118414       |
- +----------------+-----------------+-----------------+-----------------------------+
-+| ARM            | Cortex-A715     | #2738462        | ARM64_ERRATUM_2738461       |
-++----------------+-----------------+-----------------+-----------------------------+
- | ARM            | Cortex-A715     | #3456084        | ARM64_ERRATUM_3194386       |
- +----------------+-----------------+-----------------+-----------------------------+
-+| ARM            | Cortex-A720     | #2738461        | ARM64_ERRATUM_2738461       |
-++----------------+-----------------+-----------------+-----------------------------+
- | ARM            | Cortex-A720     | #3456091        | ARM64_ERRATUM_3194386       |
- +----------------+-----------------+-----------------+-----------------------------+
- | ARM            | Cortex-A725     | #3456106        | ARM64_ERRATUM_3194386       |
-diff --git a/arch/arm64/Kconfig b/arch/arm64/Kconfig
-index 1b8ee28f23830..f3a8a4dd880a3 100644
---- a/arch/arm64/Kconfig
-+++ b/arch/arm64/Kconfig
-@@ -973,6 +973,38 @@ config ARM64_WORKAROUND_BROKEN_AMU_CONSTCNT
- 	# making it unreliable. As a result, AMU users should treat it as
- 	# unavailable rather than relying on misleading counter values.
+diff --git a/drivers/spi/spi-tegra210-quad.c b/drivers/spi/spi-tegra210-quad.c
+index f13daca8d8d4c..04818832d9738 100644
+--- a/drivers/spi/spi-tegra210-quad.c
++++ b/drivers/spi/spi-tegra210-quad.c
+@@ -1162,6 +1162,7 @@ static int tegra_qspi_combined_seq_xfer(struct tegra_qspi *tqspi,
+ 					dma_ctl &= ~QSPI_DMA_EN;
+ 					tegra_qspi_writel(tqspi, dma_ctl,
+ 							  QSPI_DMA_CTL);
++					tegra_qspi_dma_unmap_xfer(tqspi, xfer);
+ 				}
  
-+config ARM64_WORKAROUND_BROKEN_AMU_CORECNT
-+	bool
-+	# Targeting errata affecting AMEVCNTR00, the AMU core cycle counter.
-+	# On affected CPUs the counter may continue incrementing while core
-+	# remains in WFE with the clocks enabled.
-+	# This may lead to readings of said counter being unreliable.
-+	# How much though depends on the sampling intervals.
-+
-+config ARM64_ERRATUM_2738461
-+	bool "Cortex-A715/Cortex-A720: workaround for AMEVCNTR00 incrementing incorrectly"
-+	depends on ARM64_AMU_EXTN
-+	select ARM64_WORKAROUND_BROKEN_AMU_CORECNT
-+	default y
-+	help
-+	  This option adds the workaround for the following errata:
-+
-+	  * ARM Cortex-A715 erratum 2738462
-+	  * ARM Cortex-A720 erratum 2738461
-+
-+	  On affected cores the AMEVCNTR00 counter (AMU core frequency cycles
-+	  counter) may continue incrementing while the core remains in WFE
-+	  with the clocks being enabled.
-+	  This may result in inaccurate counter readings, with the magnitude
-+	  of the discrepancy depending on the sampling interval.
-+
-+	  With this workaround, reads of the affected counter return 0 in
-+	  the relevant paths. This causes users of the counter to treat it
-+	  as unavailable and is functionally equivalent to firmware disabling
-+	  the affected counter.
-+
-+	  If unsure, say Y.
-+
- config ARM64_ERRATUM_2457168
- 	bool "Cortex-A510: 2457168: workaround for AMEVCNTR01 incrementing incorrectly"
- 	depends on ARM64_AMU_EXTN
-diff --git a/arch/arm64/kernel/cpu_errata.c b/arch/arm64/kernel/cpu_errata.c
-index 660b3ff16ebc6..26e9ba2902155 100644
---- a/arch/arm64/kernel/cpu_errata.c
-+++ b/arch/arm64/kernel/cpu_errata.c
-@@ -289,6 +289,18 @@ static const struct midr_range workaround_amu_constcnt_list[] = {
- };
- #endif /* CONFIG_ARM64_WORKAROUND_BROKEN_AMU_CONSTCNT */
- 
-+#ifdef CONFIG_ARM64_WORKAROUND_BROKEN_AMU_CORECNT
-+static const struct midr_range workaround_amu_corecnt_list[] = {
-+#ifdef CONFIG_ARM64_ERRATUM_2738461
-+	/* Cortex-A715 r0p0 - r1p3 */
-+	MIDR_RANGE(MIDR_CORTEX_A715, 0, 0, 1, 3),
-+	/* Cortex-A720 r0p0 - r0p1 */
-+	MIDR_RANGE(MIDR_CORTEX_A720, 0, 0, 0, 1),
-+#endif
-+	{}
-+};
-+#endif /* CONFIG_ARM64_WORKAROUND_BROKEN_AMU_CORECNT */
-+
- #ifdef CONFIG_CAVIUM_ERRATUM_23154
- static const struct midr_range cavium_erratum_23154_cpus[] = {
- 	MIDR_ALL_VERSIONS(MIDR_THUNDERX),
-@@ -759,6 +771,14 @@ const struct arm64_cpu_capabilities arm64_errata[] = {
- 		CAP_MIDR_RANGE_LIST(workaround_amu_constcnt_list)
- 	},
- #endif
-+#ifdef CONFIG_ARM64_WORKAROUND_BROKEN_AMU_CORECNT
-+	{
-+		.desc = "Broken AMU AMEVCNTR00 (core cycle counter)",
-+		.capability = ARM64_WORKAROUND_BROKEN_AMU_CORECNT,
-+		.type = ARM64_CPUCAP_WEAK_LOCAL_CPU_FEATURE,
-+		CAP_MIDR_RANGE_LIST(workaround_amu_corecnt_list)
-+	},
-+#endif
- #ifdef CONFIG_ARM64_ERRATUM_2038923
- 	{
- 		.desc = "ARM erratum 2038923",
-diff --git a/arch/arm64/kernel/cpufeature.c b/arch/arm64/kernel/cpufeature.c
-index 467737615bf31..e8352556dc050 100644
---- a/arch/arm64/kernel/cpufeature.c
-+++ b/arch/arm64/kernel/cpufeature.c
-@@ -1907,7 +1907,8 @@ static void cpu_amu_enable(struct arm64_cpu_capabilities const *cap)
- 		cpumask_set_cpu(smp_processor_id(), &amu_cpus);
- 
- 		/* 0 reference values signal broken/disabled counters */
--		if (!this_cpu_has_cap(ARM64_WORKAROUND_BROKEN_AMU_CONSTCNT))
-+		if (!this_cpu_has_cap(ARM64_WORKAROUND_BROKEN_AMU_CONSTCNT) &&
-+		    !this_cpu_has_cap(ARM64_WORKAROUND_BROKEN_AMU_CORECNT))
- 			update_freq_counters_refs();
- 	}
- }
-diff --git a/arch/arm64/kernel/topology.c b/arch/arm64/kernel/topology.c
-index e712f315af452..4687bba2acf0c 100644
---- a/arch/arm64/kernel/topology.c
-+++ b/arch/arm64/kernel/topology.c
-@@ -262,7 +262,8 @@ static void cpu_read_corecnt(void *val)
- 	 * counter read is properly handled as an error case by the users of the
- 	 * counter.
- 	 */
--	*(u64 *)val = read_corecnt();
-+	*(u64 *)val = this_cpu_has_cap(ARM64_WORKAROUND_BROKEN_AMU_CORECNT) ?
-+		      0UL : read_corecnt();
- }
- 
- static void cpu_read_constcnt(void *val)
-diff --git a/arch/arm64/tools/cpucaps b/arch/arm64/tools/cpucaps
-index f609e8d939378..45521cd7a47f4 100644
---- a/arch/arm64/tools/cpucaps
-+++ b/arch/arm64/tools/cpucaps
-@@ -88,3 +88,4 @@ WORKAROUND_SPECULATIVE_AT
- WORKAROUND_SPECULATIVE_SSBS
- WORKAROUND_SPECULATIVE_UNPRIV_LOAD
- WORKAROUND_BROKEN_AMU_CONSTCNT
-+WORKAROUND_BROKEN_AMU_CORECNT
+ 				/* Reset controller if timeout happens */
+@@ -1270,6 +1271,8 @@ static int tegra_qspi_non_combined_seq_xfer(struct tegra_qspi *tqspi,
+ 				dmaengine_terminate_all(tqspi->tx_dma_chan);
+ 			if (tqspi->is_curr_dma_xfer && (tqspi->cur_direction & DATA_DIR_RX))
+ 				dmaengine_terminate_all(tqspi->rx_dma_chan);
++			if (tqspi->is_curr_dma_xfer)
++				tegra_qspi_dma_unmap_xfer(tqspi, xfer);
+ 			tegra_qspi_handle_error(tqspi);
+ 			ret = -EIO;
+ 			goto complete_xfer;
 -- 
 2.53.0
 
