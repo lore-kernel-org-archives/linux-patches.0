@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912341;
-	b=rFiwNxjVjViqTeqLigrtjt21ILmjBdnpVQBud4TxFUigxnJziNpEjkBX2vewU7SeAnwJ
-	 5Idpx9UZDDxE43LEfd236OR8P40/4X/zz+wTeat7/KGnzwykOVIWMlM6hJYCaVfS5zaim
-	 CRtnLj/tGYC4CzWMOGYKlDTr6yqNTq3NsePCJT1HWFjFY/qGrOu0Y0uJTlhWaQdKcwCUC
-	 uixYEmcLbsC7Zd0OInUNAnXO9WAyEvZh5oKoHhgAhBsr5Ch4uIzLP6UF9NhiqrsL7trYh
-	 lRS72a5kQZisvu4Jyun0HBw1L9MsJrvhY61l48DB+6QMR1cMzzML7Ko7Zp8Aw1grdIw==
+	t=1796912345;
+	b=hU+7f/zUiol7S6bbjEq/q4tH4jAk2DYsSiGjQWzebB2XX6Atem2lrX98DGiVabEDFLcl
+	 /iwej56uYZf8hl1q1FrZ/Fk06eU8Wk3sQ59XHkdEme0ggcHeD8W69V0M87QvHrg/Kotds
+	 G6HeaaHKXxLEtroZCHBkSVgohen1pIuaXmAn3Q49MoUY++9YLeN08/8x4fMaP0LYWu4A4
+	 AttbrPDBWbXdP04nd+kgp4oEkNlG0mMPm3AS9eVUZZGg3ClwtgyEHDjWWCSuEZUaZvHjK
+	 zKZ66lHHxCdCvz5X43a/niJVWAUzzWXnbKOlX6/PZ8T7HygdHNmK7mTFqvRxIj/KIyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912341;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912345;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=jVWutcmTeGFZ8h3N4nBIXNw9FjD/qkgR1dsw5Hl4H/k=;
-	b=yt3qCNtok+kVaL34OnUNBNfR6SWTdbR11MaNaiArq022xifxj6ay3GvkE/R8Um7njRsG
-	 SNrG2xKZq0waixbh6TzS+BCXHbr2mLxyn8CLFOFG66nkd7ci3y2RB0VAZTt2eihKuLm4N
-	 E1Y6fvEYYuYXqevg9644ZvnJH8df6Xa8WCpDfRUBKyP8CSOUUsYp7btHt2ADBmnSEEfdz
-	 eFxRwoq0MICr9Va6CoBLy2ghQXms2yGPe0LybiGy7uASl3Tlxyn6WYM366/QzdVDF3itl
-	 L8cm1/plcZPWobvnLpkRKkvCZXVSfeO2bgE7+Kfz0kMnbJGUG6HLTi/gdS6N286xZeA==
+	bh=PngiPo0ErMqCgk1U/gRPhGZgtb8e8FmLh16DVb+FPsQ=;
+	b=x0Jrhjbz5Sf00oGW+JOUNC5APfD7LWvJ45nT9k3Z3DGqMlytPI5z0T+XBNRxgBEqJzFS
+	 lyMmiOVrXrEcOXyhNlXtR87jzjyzDNDR/TbTFM9W8aF5HUd3Zev3Q7rpLXu/Z74RUiost
+	 3loo/oGPOCTvZAE4WkzIOcD1i/U9+/vItcNxttdEYIEOQ7mh4g3pBUlfCGjVg01mabmrg
+	 u3QpK0VBFfRYhWnpAzYEogCijS0xSJXaN9MSOkwHVFsFXHCySFNU1DqLIc4OE8CyJrthX
+	 Cc4SqL6pV1p6HLEKqHW7PzYYQFGI+CJ2LzhzFUnwjk+sKRO5nbYy0iD3FDZ0+My1ToQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pJzT01bw;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sDYk3SY4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B529606A31A;
-	Thu, 10 Dec 2026 14:19:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 328FF606A31A;
+	Thu, 10 Dec 2026 14:19:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pJzT01bw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B699A1F00936;
-	Thu, 10 Dec 2026 14:19:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sDYk3SY4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F5701F0092B;
+	Thu, 10 Dec 2026 14:19:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912341;
-	bh=jVWutcmTeGFZ8h3N4nBIXNw9FjD/qkgR1dsw5Hl4H/k=;
+	s=korg; t=1796912345;
+	bh=PngiPo0ErMqCgk1U/gRPhGZgtb8e8FmLh16DVb+FPsQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=pJzT01bwQgw1yFN1Hs8HGG3bSYNueucsviA58KsIOLUNAkG6Zy6QiopgcA6EJPdoo
-	 uegRLNErk9XkMGvXG7ix8M0YL98UgVJPZsS8BEtN3iXGgFnQSBUu/kcWV+XNfLl+d5
-	 7DMQHeJFOM9LLIZ4OQb0hz/vAmO+kGQlVUhtKxjU=
+	b=sDYk3SY43aamcLoVr0ld+7NSzBZcYlqF1OBOr/AXmm/jOvJxM15cGzNHYJSShtu+j
+	 ofy7GThXFJ9CwygYbgTnMTQtqt+7nyZmNoDIe4NjTSWF6TvNRL2PHHgYa8Smg1zTh4
+	 d8GnDtPsPtb1agWjt8RNkEZKc1q/FuQwfy8DLLZs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	Andrey Misiurov <amisiurov@cloudlinux.com>,
+	Simon Horman <horms@kernel.org>,
+	Dave Miller <davem@davem-thinkpadp1gen8.ibmlond.csb>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 281/588] drm/bridge: lt9611uxc: report a failed firmware update as a failure
-Date: Thu, 10 Dec 2026 14:35:53 +0100
-Message-ID: <20261210134039.302640685@linuxfoundation.org>
+Subject: [PATCH 6.18 282/588] pfcp: drop packets until the device is initialised
+Date: Thu, 10 Dec 2026 14:35:54 +0100
+Message-ID: <20261210134039.326250823@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -68,41 +69,63 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+From: Andrey Misiurov <amisiurov@cloudlinux.com>
 
-[ Upstream commit c8b47ff592436c2dabd8001c6a5e653f80a40e64 ]
+[ Upstream commit b6c8f45ed340f00bf2004d407cf7316fe3e24c48 ]
 
-The check after flashing is inverted: memcmp() returns 0 when the read
-back matches the image, so a good update is reported as "Firmware
-update failed", with a hex dump and -EINVAL to the sysfs writer (and a
-failed probe-time update for a blank chip), while a mismatch is
-reported as success.
+pfcp_newlink() creates the PFCP UDP socket (port 8805) and publishes it
+(sk_user_data = pfcp, encap_rcv = pfcp_encap_recv) before
+register_netdevice() runs ndo_init, which is where pfcp->dev is set. A
+datagram that arrives in that window passes the "pfcp != NULL" check in
+pfcp_encap_recv() and then dereferences a NULL pfcp->dev:
 
-Treat a mismatch as the failure.
+  BUG: kernel NULL pointer dereference, address: 0000000000000108
+  #PF: supervisor read access in kernel mode
+  Oops: 0000 [#1] SMP PTI
+  CPU: 0 PID: 26516 Comm: pfcp_race
+  RIP: 0010:pfcp_encap_recv+0xeb/0x1d0 [pfcp]
+  Call Trace:
+   <IRQ>
+   udp_queue_rcv_one_skb+0x24a/0x560
+   udp_queue_rcv_skb+0x4f/0x80
+   udp_unicast_rcv_skb+0x78/0xa0
+   __udp4_lib_rcv+0x519/0x5f0
+   udp_rcv+0x25/0x40
+   ip_protocol_deliver_rcu+0xd4/0x210
+   ip_local_deliver_finish+0x86/0x110
+   ip_local_deliver+0x65/0x110
+   ip_rcv+0x17d/0x190
+   __netif_receive_skb_one_core+0x8d/0xa0
 
-Fixes: 0cbbd5b1a012 ("drm: bridge: add support for lontium LT9611UXC bridge")
-Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Reviewed-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
-Link: https://patch.msgid.link/20261125-b4-lt9611uxc-fw-verify-v1-2-7aed8dec8018@oss.qualcomm.com
-Signed-off-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
+The window is wide when register_netdevice() fails before ndo_init (e.g. an
+invalid name): the socket stays live until pfcp_del_sock() on the error
+path. A narrower window also exists on the normal success path.
+
+Drop the packet while pfcp->dev is not yet set or the device is not
+running.
+
+Fixes: 76c8764ef36a ("pfcp: add PFCP module")
+Signed-off-by: Andrey Misiurov <amisiurov@cloudlinux.com>
+Reviewed-by: Simon Horman <horms@kernel.org>
+Signed-off-by: Dave Miller <davem@davem-thinkpadp1gen8.ibmlond.csb>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/bridge/lontium-lt9611uxc.c | 2 +-
+ drivers/net/pfcp.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/bridge/lontium-lt9611uxc.c b/drivers/gpu/drm/bridge/lontium-lt9611uxc.c
-index 685616f2d1521..3160c71d1a92d 100644
---- a/drivers/gpu/drm/bridge/lontium-lt9611uxc.c
-+++ b/drivers/gpu/drm/bridge/lontium-lt9611uxc.c
-@@ -713,7 +713,7 @@ static int lt9611uxc_firmware_update(struct lt9611uxc *lt9611uxc)
- 		goto out;
- 	}
+diff --git a/drivers/net/pfcp.c b/drivers/net/pfcp.c
+index e61bf33c4ce6b..6f31cede42633 100644
+--- a/drivers/net/pfcp.c
++++ b/drivers/net/pfcp.c
+@@ -60,7 +60,7 @@ static int pfcp_encap_recv(struct sock *sk, struct sk_buff *skb)
+ 		goto drop;
  
--	if (!memcmp(readbuf, fw->data, fw->size)) {
-+	if (memcmp(readbuf, fw->data, fw->size)) {
- 		dev_err(lt9611uxc->dev, "Firmware update failed\n");
- 		print_hex_dump(KERN_ERR, "fw: ", DUMP_PREFIX_OFFSET, 16, 1, readbuf, fw->size, false);
- 		ret = -EINVAL;
+ 	pfcp = rcu_dereference_sk_user_data(sk);
+-	if (unlikely(!pfcp))
++	if (unlikely(!pfcp || !pfcp->dev || !netif_running(pfcp->dev)))
+ 		goto drop;
+ 
+ 	unparsed = pfcp_hdr(skb);
 -- 
 2.53.0
 
