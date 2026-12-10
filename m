@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911471;
-	b=JRQAZ34KUU6kmASezWQZ6XhxH1Y/NrFOTgs7MJSNu2dEqwr6Hjh7hPz778icxCTm+R17
-	 pdmE9ysjiR6ZzmRI5FQ60SVccVXgZ2TqKd8b0nDVl521iB6hQBQwHzCog7fmm1HWFcGTs
-	 +GK0Y5fg4hBW3bFp2dso9Tn5XdICKnss07Iee7kvGQSlnNy/VPV9RABLWTPi7IV+I81Zr
-	 sNi2c3Q0XsW558wQX9x5okpGR5tQxqsu2l9gcL14tkbHu7WTGRRbq1bBNeJ2RWzW8if7Y
-	 hPK0nwYJyLPv6QD/P10TyoceLGsRoB+UCe6U9pk159YFilWcnk7P1RxSx83N+m/Yrzw==
+	t=1796911473;
+	b=mK1AqfFXQoA1xiyJ0UW2esGU0yu9XKTNmx3hCBTYpzEjaxH4Cr4q1FKDoVa3Lt8kPgPO
+	 DO7kt0O+doLkqLs5OHclQjhHo/LlahIF0zCemwHCurDh95FtZBwL1ffG+ou0cgeKA/ZMh
+	 v/Mo0SZlJM4RrY0/gs5fO5I8t5KmTivEH25aOoDxZhk1OvTf2L376s111LT2VBsTDMv/e
+	 5mUnqeros06r7amZyV7cCZHMl6UiTebI8AuoUWuFHBMKm8WCJOrOphgjiMRzH4YGFD1Xu
+	 cPoxkzuFmL9p73c0G0iFMoHODdRLuvZtIF9vEl74TQhgYGhfDFhnfKLIFXf8hcNeWCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911471;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911473;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=rvyUJjOFKeiR2o/UagsJpmmoLJ2xZczC4AKIMKzMxV8=;
-	b=23yQvImenV5pvzjQZWyWPPQSx9eefkHlUn/2DxTURslOcn7VUpGzsLeXlVHrJ5QtTh3w
-	 WhhyYEURF4BvhyZ0WA/nT0rWk3sGhWQhvWMPmn7Wbzmz0CSTcx+ynfWwp35Te/qlyqO3d
-	 vwibma3yQ2+VsgsNSdAS2JqY4gLGnqcWiMVf/cO25UzP+jsg1wBXm6PGD8swXwJ4aQJUL
-	 jZ2XYEoiYeR6KANsN2CfPfHjbSoJlgiVAShoDYxtFA760Zf8xTm0vsm0gPYHDBOv7v4Is
-	 8YYT7ivei9HV5CtD+eYM5+lxVoHGjFkV34j/413OmDcOvbI492pK8prZaaGou31W+og==
+	bh=/t8Bu3zeQee5eV5jfHn5Euz/wfJJdeDg/6n4ZZmd5xI=;
+	b=q6B1AryzBAGvWfhD8G1x/lRMNGR/N4KJlJeuZV1yiB5QcS8WHbUb9n7U0dbFCLjLO48h
+	 AwSHBDlOPjt5PUwhoi+rhICXcOjHje++VNnXfZeeUZ6Da2xqZlr86Qi8hd6xcK7i6zyx9
+	 AHXm+bORuf0+q2n5WhwSgFJJMBSH81mo8coFNG9yLnte/MGxBmEMfTS0DQMCGzB78ATLX
+	 utX+jfRk5NZcZ+CU7B0+DohFgLiE7Plfr8uM7H9k+N6jysxiSreN+c4ZRBWx44j5YO49k
+	 25x42axKEvdD4RHY0W8mJQPR/ZliiFeOSTLK+vJQ9S5HefMkj9yuukQt5AoLw8TvpoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yyi7nwJu;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cpjxTsXd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B9EF606A31D;
-	Thu, 10 Dec 2026 14:04:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC9BD606A31A;
+	Thu, 10 Dec 2026 14:04:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yyi7nwJu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E4EC1F0092B;
-	Thu, 10 Dec 2026 14:04:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cpjxTsXd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF6251F0092B;
+	Thu, 10 Dec 2026 14:04:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911470;
-	bh=rvyUJjOFKeiR2o/UagsJpmmoLJ2xZczC4AKIMKzMxV8=;
+	s=korg; t=1796911473;
+	bh=/t8Bu3zeQee5eV5jfHn5Euz/wfJJdeDg/6n4ZZmd5xI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=yyi7nwJucFalJIoWJofYYsDsrM3flzC6BClX9ruv1O2qqEeykd/iv93m47O0ECYne
-	 uwJYK2Cinf6kHLuv0ari5Lhda3+H8sZXjCDbLQCViAlhl3CMdv23qXybQIo4g/ftJF
-	 nhEszJVGIRFh57dsh+DTFOVZEGFEvqp8X6Y9wggI=
+	b=cpjxTsXdTym/fdF3yG12pONOezX62qLGd/qS9nNTjQW76lHlLLQe5/aPOmW4df07v
+	 cTHfGx6ldqxmzUdjW3oU49FXKddeHrvva+S80oCjXG7BKcdxja8mAQdNqZoe18zOG8
+	 Hjteo/uEkN6r+Hfd5DAXgl3VAn9knBuEuGje+pkA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Lukas Wunner <lukas@wunner.de>,
-	Nicolas Brainez <nicolas@brainez.net>,
-	Ard Biesheuvel <ardb@kernel.org>
-Subject: [PATCH 7.3 450/509] efistub/x86: Fix the size type of the Apple properties protocol
-Date: Thu, 10 Dec 2026 14:39:57 +0100
-Message-ID: <20261210134035.274859841@linuxfoundation.org>
+	Yao Zi <me@ziyao.cc>,
+	Ulf Hansson <ulfh@kernel.org>
+Subject: [PATCH 7.3 477/509] pmdomain: rockchip: Only put clocks that have been successfully obtained
+Date: Thu, 10 Dec 2026 14:40:24 +0100
+Message-ID: <20261210134036.010378023@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -68,96 +67,46 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Nicolas Brainez <nicolas@brainez.net>
+From: Yao Zi <me@ziyao.cc>
 
-commit b2210d8ad09eaad479a91835493cfbc54e5384f3 upstream.
+commit c671660ea0afeada9b6694a5a25a276bbb81e2dc upstream.
 
-The size argument of the get(), set() and get_all() methods of the
-Apple device properties protocol is a UINTN, not a u32. The reverse
-engineered declaration added by commit 58c5475aba67 ("x86/efi: Retrieve
-and assign Apple device properties") uses u32, and
-retrieve_apple_device_properties() passes the address of a u32 on the
-stack to get_all(). 64-bit Apple firmware writes 8 bytes through that
-pointer, so the upper half of the store lands on whatever the compiler
-placed next to the variable. OpenCore's
-Include/Apple/Protocol/DevicePathPropertyDatabase.h declares the same
-methods with UINTN, and a u32 canary placed right after the u32 size
-is zeroed by both get_all() calls on a Mac mini 2018 (Macmini8,1).
+Since pd->num_clks represents the number of clocks described in
+devicetree, invoking clk_bulk_put() with it will put invalid pointers
+when some clocks cannot be obtained, triggering a warning in CCF like,
 
-With clang and CONFIG_EFI_MIXED=n, the neighbour is the protocol
-pointer p: the first get_all() call zeroes its low half, the second
-call jumps through the corrupted pointer, and the machine powers off
-before printing anything. A GCC build leaves padding in that slot, and
-a clang build with CONFIG_EFI_MIXED=y places the setup_data pointer
-there; neither crashes, so the bug went unnoticed since 2016. Talos
-Linux, which builds its kernel with clang, reported it on several Mac
-generations.
+  WARNING: drivers/clk/clk.c:4844 at __clk_put+0xf8/0x12c, CPU#0: swapper/0/1
+  Call trace:
+    __clk_put+0xf8/0x12c (P)
+    clk_put+0x10/0x20
+    clk_bulk_put+0x38/0x60
+    rockchip_pm_add_one_domain+0x2b0/0x468
+    rockchip_pm_domain_probe+0xd4/0x2f0
+    platform_probe+0x80/0xac
+    ...
 
-Declare the size as unsigned long, as the stub does for every other
-UINTN. No mixed mode argument mapping is needed: 32-bit firmware
-writes the low 32 bits of the zero-initialised value, and the upper
-half stays zero across both calls.
+Invoke clk_bulk_put() with the counter used in the loop of obtaining
+clocks instead.
 
-Tested on a Macmini8,1 with v6.18.51, clang 22.1.8 and LLD,
-CONFIG_EFI_MIXED=n, booted as EFI/BOOT/BOOTX64.EFI: the machine powers
-off without the patch and boots with it. Builds with clang and GCC,
-with and without CONFIG_EFI_MIXED. Mixed mode was not boot tested (no
-32-bit EFI Mac at hand).
-
-Claude Code assisted with reading the disassembly, writing the debug
-patches and drafting this changelog; the tests ran on the hardware
-above.
-
-Fixes: 58c5475aba67 ("x86/efi: Retrieve and assign Apple device properties")
+Fixes: d8b384777066 ("pmdomain: rockchip: fix clock leak on domain probe failure")
 Cc: stable@vger.kernel.org
-Cc: Lukas Wunner <lukas@wunner.de>
-Link: https://github.com/siderolabs/talos/issues/13231
-Link: https://github.com/siderolabs/talos/issues/13579
-Signed-off-by: Nicolas Brainez <nicolas@brainez.net>
-Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
+Signed-off-by: Yao Zi <me@ziyao.cc>
+Signed-off-by: Ulf Hansson <ulfh@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/firmware/efi/libstub/efistub.h  |    8 +++++---
- drivers/firmware/efi/libstub/x86-stub.c |    4 ++--
- 2 files changed, 7 insertions(+), 5 deletions(-)
+ drivers/pmdomain/rockchip/pm-domains.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/drivers/firmware/efi/libstub/efistub.h
-+++ b/drivers/firmware/efi/libstub/efistub.h
-@@ -838,15 +838,17 @@ union apple_properties_protocol {
- 		unsigned long version;
- 		efi_status_t (__efiapi *get)(apple_properties_protocol_t *,
- 					     struct efi_dev_path *,
--					     efi_char16_t *, void *, u32 *);
-+					     efi_char16_t *, void *,
-+					     unsigned long *);
- 		efi_status_t (__efiapi *set)(apple_properties_protocol_t *,
- 					     struct efi_dev_path *,
--					     efi_char16_t *, void *, u32);
-+					     efi_char16_t *, void *,
-+					     unsigned long);
- 		efi_status_t (__efiapi *del)(apple_properties_protocol_t *,
- 					     struct efi_dev_path *,
- 					     efi_char16_t *);
- 		efi_status_t (__efiapi *get_all)(apple_properties_protocol_t *,
--						 void *buffer, u32 *);
-+						 void *buffer, unsigned long *);
- 	};
- 	struct {
- 		u32 version;
---- a/drivers/firmware/efi/libstub/x86-stub.c
-+++ b/drivers/firmware/efi/libstub/x86-stub.c
-@@ -156,10 +156,10 @@ static void setup_efi_pci(struct boot_pa
- static void retrieve_apple_device_properties(struct boot_params *boot_params)
- {
- 	static efi_guid_t guid = APPLE_PROPERTIES_PROTOCOL_GUID;
-+	apple_properties_protocol_t *p;
- 	struct setup_data *data, *new;
-+	unsigned long size = 0;
- 	efi_status_t status;
--	u32 size = 0;
--	apple_properties_protocol_t *p;
+--- a/drivers/pmdomain/rockchip/pm-domains.c
++++ b/drivers/pmdomain/rockchip/pm-domains.c
+@@ -931,7 +931,7 @@ static int rockchip_pm_add_one_domain(st
+ err_unprepare_clocks:
+ 	clk_bulk_unprepare(pd->num_clks, pd->clks);
+ err_put_clocks:
+-	clk_bulk_put(pd->num_clks, pd->clks);
++	clk_bulk_put(i, pd->clks);
+ 	return error;
+ }
  
- 	status = efi_bs_call(locate_protocol, &guid, NULL, (void **)&p);
- 	if (status != EFI_SUCCESS)
 
 
