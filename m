@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916375;
-	b=oh9HIS1axfoXKJ129f8KKWDvb4w/JUQk3Q/1qV2GI0N6H4gbwVuGEoKf/poc73M90a9s
-	 AzWt4waLFvmaHhAFCMC0N8yGwe90cF0D5QNLABuiGxcs5BTOY19s9pIRBcVHKxud2wYY5
-	 +zCqmYKd0UQQmS6Oj5CqgM35n80FM5fB1Ll5V4hRRguF7hQqNES3gXphEb+Z+7i/Fgd/g
-	 XUZy31BMPQiZpcRZ2VtLuRRa7VJwA4CSKK+WOyGwqwQQ1CY5qI7aZdwJ/ANyMX48bXpT3
-	 lbxjFA79SSmPrIwtXDU1nfXeFmHKPsXeP+76KTntz6dWEf9bGI0sycPyJ+ik+RFmbgQ==
+	t=1796916378;
+	b=X90DR7vk6mHUy3lf7mgE0+w6G/ExAU5ytMpPYGiKgRcUtnEaAlPyEn2JI7A+6FAec+Lh
+	 0BehAMnWHMrGCen1fytzBumMqyzfL2Ra4D9DqU37UwSL3TM2frDN4OGm5FXBt6BD8f/D4
+	 Kc4/REs/1jmcLI9Mbz5xzzZzoqURLKwgM2nu2HWY1eXHNz/wt149RsgkdiqrOxfSJZH9m
+	 +jpoc41vy5qC2cX3cttSK8R7gAR/j0VMroNWVBOZxaoskKpcYWkFHaP/ZqMhka/zKbje/
+	 TyeKpefIpndBWORbTNBi9SlRit/X5fW27yDXT3oubBFctjPfI8KgVclrDPlSNANY3xQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916375;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916378;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=o6nucPu4ngnsc+5xhxXeNaKV1Pvqd1NRTlhc9aDo72g=;
-	b=h7TelMVFnfawUOG1bkaFFZF2fwvOPYg+thJsSCuwK18uRXzH79LdOfIzIkpTuxn4DH6K
-	 tGCqxkPiabMS8k3A0YbCxeWke6nXC+psqM4skjx722ydXGc1TkWgKx8zVWfZHY1mijvUe
-	 2Ym81jMuvSomSV2/x624PhbUA+kgQ3SabZ2QToVv+XME+TbFKWdLsXxtpP/hTJLNtZN2e
-	 9hbBk7Zt+1xrREHCTxeo9jZymxhlh8ALNbqQdnyXdZSkwuRy2NwfSL10B3f2f11KqLrXW
-	 WV3h2BOtknvz27WPGlaH6x1JIMILv/7bnb0PJTp3C+tNnifxlzD84/g2J+qsQP6vD+A==
+	bh=UE3BEWWVzdQe/P1+fiwIV32FsmJCd1RjlpogR9jWHBM=;
+	b=VElzVUdtYPJHqOEOUi0LMVy6HVPYPgSZUE7TTvDWrINNpCYUeHaay6SPAwt8Epm8LghO
+	 9DLubxMapGwk7dMAHxmCE7cInZAAA3YG6b/POeDHyF5Y0CVxtSmUvRiobXv1cggE6sCeX
+	 jgKG3HoUqUoP0RyrvmCtgn+Zwnj1TxvgYufa9EkhiL4BImG9/58s+BeAf4GN52iyBPWWu
+	 lRmrGC3/lUxnruFT6o1aSNOsKt2KZL+x/ukZ1gK92+zvq6O26qwXkyTtjJ7769MKpTq3J
+	 2taRyKcVjWUJm2HBu0zgNzkSHd05CZ9wNK4BFWQjnu2hVE9wvop6MPhikeWdIhdrb+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dZpP0AuG;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=trj95Are;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3E95606A31A;
-	Thu, 10 Dec 2026 15:26:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE628606A31D;
+	Thu, 10 Dec 2026 15:26:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dZpP0AuG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E4C81F00A04;
-	Thu, 10 Dec 2026 15:26:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=trj95Are
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 178321F0092B;
+	Thu, 10 Dec 2026 15:26:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916375;
-	bh=o6nucPu4ngnsc+5xhxXeNaKV1Pvqd1NRTlhc9aDo72g=;
+	s=korg; t=1796916378;
+	bh=UE3BEWWVzdQe/P1+fiwIV32FsmJCd1RjlpogR9jWHBM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dZpP0AuGBzarnyOGAZkf0aAC9+DJTKRw16PB8bu0b9qXJsfvhSBloI57Mc2xiW3jT
-	 0A5APSBPeHnJEz4HOGG0y6OaV3zUP58MiFM54UUoGodFNlnFbpfgDm87OL3EqH10Zi
-	 eqgRTyIFm6dQHjJ2EjdjjEjiS5RNPQz3qAipKr+M=
+	b=trj95AreNJxt7Ai2guB4zg0P+8lq6k+J1jpT42btHwNsbOrrcqAoEqnmqiYaNXWPU
+	 dyOpBfMx9dak+KQ1ITc5F9e2QVuxL5GvnkQL90vNnclAubA1/dPincROKRa/q6d3GC
+	 3rFZ8rnlJEuf9twLg5SbUKUKGad4FuJCsiZuezUg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kyle Zeng <kylebot@openai.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
 	Kuniyuki Iwashima <kuniyu@google.com>,
+	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 316/502] tcp: do not resurrect a former listener with SO_ATTACH_REUSEPORT_[CE]BPF
-Date: Thu, 10 Dec 2026 14:37:44 +0100
-Message-ID: <20261210134031.561321534@linuxfoundation.org>
+Subject: [PATCH 6.6 317/502] tcp: Clear DEFER_CONNECT before tcp_connect() and in tcp_abort().
+Date: Thu, 10 Dec 2026 14:37:45 +0100
+Message-ID: <20261210134031.589162966@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -71,74 +69,171 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Eric Dumazet <edumazet@kernel.org>
+From: Kuniyuki Iwashima <kuniyu@google.com>
 
-[ Upstream commit 8c011697f76abf3b2302718a7a1c50e36d849f28 ]
+[ Upstream commit 93723db43e5185404e7d637357d07ffbb38e8b65 ]
 
-After listen() + shutdown(), a TCP socket is moved to the closed
-section of its reuseport group, while TCP_NEW_SYN_RECV requests
-can still reference it as rsk_listener.
+When TFO is enabled, tcp_v[46]_connect() sets sk->sk_state to
+TCP_SYN_SENT and puts the socket into ehash without calling
+tcp_connect().
 
-If SO_ATTACH_REUSEPORT_[CE]BPF is then used on this socket,
-reuseport_attach_prog() calls reuseport_alloc(), which resurrects
-it into the listening section of a new group, even though the
-socket is still in TCP_CLOSE.
+Then, tcp_fastopen_defer_connect() sets DEFER_CONNECT, and
+the first write()/sendmsg() will call tcp_connect() and send
+SYN with data if possible.
 
-After close(), the socket stays in that group and the pending
-requests keep it allocated. When the final ACK arrives,
-reuseport_migrate_sock() can select this dead socket and
-inet_csk_clone_lock() clones it. With a ULP like espintcp installed
-while in TCP_CLOSE, the child inherits icsk_ulp_data and sk_destruct
-after tcp_cleanup_ulp() cleared icsk_ulp_ops, leading to a
-use-after-free in espintcp_destruct().
+If tcp_abort() kills a socket before the first write()/sendmsg(),
+the unhashed socket can still call it and send SYN in TCP_CLOSE.
 
-As done in commit 8cc3aef0cb19 ("tcp: Do not allow buggy transitions
-between ehash and lhash2."), deny this transition instead of adding
-checks to the fast path.
+Also, DEFER_CONNECT is cleared after __inet_stream_connect().
 
-Only an unhashed former listener is affected. Applications can still
-attach a reuseport prog to a socket that never listened, or to a
-listener (including one that called listen() again after shutdown()).
+So, blocking write()/sendmsg() can release lock_sock() in
+inet_wait_for_connect() while DEFER_CONNECT is set, and
+tcp_poll() could set EPOLLOUT even after SYN is sent.
 
-Fixes: 333bb73f620e ("tcp: Keep TCP_CLOSE sockets in the reuseport group.")
-Reported-by: Kyle Zeng <kylebot@openai.com>
-Signed-off-by: Eric Dumazet <edumazet@kernel.org>
-Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
-Link: https://patch.msgid.link/20261106084300.2029567-1-edumazet@kernel.org
+Let's clear DEFER_CONNECT in tcp_abort() and right before
+tcp_connect() in tcp_sendmsg_fastopen().
+
+Note that the last argument of __inet_stream_connect() is
+changed from is_sendmsg to defer_connect as DEFER_CONNECT
+is already cleared when __inet_stream_connect() is called.
+
+This change is also needed for the next patch.
+
+Fixes: 19f6d3f3c842 ("net/tcp-fastopen: Add new API support")
+Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
+Acked-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+Link: https://patch.msgid.link/20261107235720.3129212-2-kuniyu@google.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+[ sashal: Retained struct sockaddr * in place of struct sockaddr_unsized * for the address argument to __inet_stream_connect(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/core/sock_reuseport.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ include/net/inet_common.h |  2 +-
+ net/ipv4/af_inet.c        | 10 ++++++----
+ net/ipv4/tcp.c            |  9 +++++++--
+ net/mptcp/protocol.c      |  5 +++--
+ 4 files changed, 17 insertions(+), 9 deletions(-)
 
-diff --git a/net/core/sock_reuseport.c b/net/core/sock_reuseport.c
-index 5e92bb96f7bd7..f46c66501f543 100644
---- a/net/core/sock_reuseport.c
-+++ b/net/core/sock_reuseport.c
-@@ -6,6 +6,7 @@
-  * selecting the socket index from the array of available sockets.
+diff --git a/include/net/inet_common.h b/include/net/inet_common.h
+index f50a644d87a98..21f625c2c8dce 100644
+--- a/include/net/inet_common.h
++++ b/include/net/inet_common.h
+@@ -26,7 +26,7 @@ int inet_release(struct socket *sock);
+ int inet_stream_connect(struct socket *sock, struct sockaddr *uaddr,
+ 			int addr_len, int flags);
+ int __inet_stream_connect(struct socket *sock, struct sockaddr *uaddr,
+-			  int addr_len, int flags, int is_sendmsg);
++			  int addr_len, int flags, bool defer_connect);
+ int inet_dgram_connect(struct socket *sock, struct sockaddr *uaddr,
+ 		       int addr_len, int flags);
+ int inet_accept(struct socket *sock, struct socket *newsock, int flags,
+diff --git a/net/ipv4/af_inet.c b/net/ipv4/af_inet.c
+index d299d9a485571..436713ab2399d 100644
+--- a/net/ipv4/af_inet.c
++++ b/net/ipv4/af_inet.c
+@@ -620,7 +620,7 @@ static long inet_wait_for_connect(struct sock *sk, long timeo, int writebias)
+  *	TCP 'magic' in here.
   */
+ int __inet_stream_connect(struct socket *sock, struct sockaddr *uaddr,
+-			  int addr_len, int flags, int is_sendmsg)
++			  int addr_len, int flags, bool defer_connect)
+ {
+ 	struct sock *sk = sock->sk;
+ 	int err;
+@@ -655,8 +655,10 @@ int __inet_stream_connect(struct socket *sock, struct sockaddr *uaddr,
+ 		err = -EISCONN;
+ 		goto out;
+ 	case SS_CONNECTING:
+-		if (inet_test_bit(DEFER_CONNECT, sk))
+-			err = is_sendmsg ? -EINPROGRESS : -EISCONN;
++		if (defer_connect)
++			err = -EINPROGRESS;
++		else if (inet_test_bit(DEFER_CONNECT, sk))
++			err = -EISCONN;
+ 		else
+ 			err = -EALREADY;
+ 		/* Fall out of switch with err, set for this state */
+@@ -743,7 +745,7 @@ int inet_stream_connect(struct socket *sock, struct sockaddr *uaddr,
+ 	int err;
  
-+#include <net/inet_connection_sock.h>
- #include <net/ip.h>
- #include <net/sock_reuseport.h>
- #include <linux/bpf.h>
-@@ -705,6 +706,14 @@ int reuseport_attach_prog(struct sock *sk, struct bpf_prog *prog)
- 		if (!sk->sk_reuseport)
- 			return -EINVAL;
+ 	lock_sock(sock->sk);
+-	err = __inet_stream_connect(sock, uaddr, addr_len, flags, 0);
++	err = __inet_stream_connect(sock, uaddr, addr_len, flags, false);
+ 	release_sock(sock->sk);
+ 	return err;
+ }
+diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
+index 801d7d61251ae..0c64d5c8377c7 100644
+--- a/net/ipv4/tcp.c
++++ b/net/ipv4/tcp.c
+@@ -998,6 +998,7 @@ int tcp_sendmsg_fastopen(struct sock *sk, struct msghdr *msg, int *copied,
+ 	struct tcp_sock *tp = tcp_sk(sk);
+ 	struct inet_sock *inet = inet_sk(sk);
+ 	struct sockaddr *uaddr = msg->msg_name;
++	bool defer_connect = false;
+ 	int err, flags;
  
-+		/* Do not put a shutdown()ed TCP listener back into the
-+		 * listening section of a reuseport group while it is in
-+		 * TCP_CLOSE: requests can still migrate to it.
-+		 */
-+		if (sk_is_tcp(sk) &&
-+		    inet_csk(sk)->unhashed_state == TCP_LISTEN)
-+			return -EINVAL;
+ 	if (!(READ_ONCE(sock_net(sk)->ipv4.sysctl_tcp_fastopen) &
+@@ -1017,6 +1018,9 @@ int tcp_sendmsg_fastopen(struct sock *sk, struct msghdr *msg, int *copied,
+ 	tp->fastopen_req->uarg = uarg;
+ 
+ 	if (inet_test_bit(DEFER_CONNECT, sk)) {
++		inet_clear_bit(DEFER_CONNECT, sk);
++		defer_connect = true;
 +
- 		err = reuseport_alloc(sk, false);
- 		if (err)
- 			return err;
+ 		err = tcp_connect(sk);
+ 		/* Same failure procedure as in tcp_v4/6_connect */
+ 		if (err) {
+@@ -1027,14 +1031,13 @@ int tcp_sendmsg_fastopen(struct sock *sk, struct msghdr *msg, int *copied,
+ 	}
+ 	flags = (msg->msg_flags & MSG_DONTWAIT) ? O_NONBLOCK : 0;
+ 	err = __inet_stream_connect(sk->sk_socket, uaddr,
+-				    msg->msg_namelen, flags, 1);
++				    msg->msg_namelen, flags, defer_connect);
+ 	/* fastopen_req could already be freed in __inet_stream_connect
+ 	 * if the connection times out or gets rst
+ 	 */
+ 	if (tp->fastopen_req) {
+ 		*copied = tp->fastopen_req->copied;
+ 		tcp_free_fastopen_req(tp);
+-		inet_clear_bit(DEFER_CONNECT, sk);
+ 	}
+ 	return err;
+ }
+@@ -4566,6 +4569,8 @@ int tcp_abort(struct sock *sk, int err)
+ 		/* Don't race with userspace socket closes such as tcp_close. */
+ 		lock_sock(sk);
+ 
++	inet_clear_bit(DEFER_CONNECT, sk);
++
+ 	/* Avoid closing the same socket twice. */
+ 	if (sk->sk_state == TCP_CLOSE) {
+ 		if (!has_current_bpf_ctx())
+diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
+index f742c89eab884..9ff9a5a9dd963 100644
+--- a/net/mptcp/protocol.c
++++ b/net/mptcp/protocol.c
+@@ -1816,10 +1816,12 @@ static int mptcp_sendmsg_fastopen(struct sock *sk, struct msghdr *msg,
+ 	msg->msg_flags = saved_flags;
+ 	release_sock(ssk);
+ 
++	inet_clear_bit(DEFER_CONNECT, sk);
++
+ 	/* do the blocking bits of inet_stream_connect outside the ssk socket lock */
+ 	if (ret == -EINPROGRESS && !(msg->msg_flags & MSG_DONTWAIT)) {
+ 		ret = __inet_stream_connect(sk->sk_socket, msg->msg_name,
+-					    msg->msg_namelen, msg->msg_flags, 1);
++					    msg->msg_namelen, msg->msg_flags, true);
+ 
+ 		/* Keep the same behaviour of plain TCP: zero the copied bytes in
+ 		 * case of any error, except timeout or signal
+@@ -1837,7 +1839,6 @@ static int mptcp_sendmsg_fastopen(struct sock *sk, struct msghdr *msg,
+ 			sk->sk_socket->state = SS_UNCONNECTED;
+ 		}
+ 	}
+-	inet_clear_bit(DEFER_CONNECT, sk);
+ 
+ 	return ret;
+ }
 -- 
 2.53.0
 
