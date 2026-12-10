@@ -1,52 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917805;
-	b=SyJ2CR6Nd9XH0nK0uQBhzsztxTHO9IVsLnGGscLdkQ3Kzm8cw5eQ4FK+ioTuKlXBmS+X
-	 8mTL5ckQnfc44CV80+MudEG+4vQCCZcGUsq/LrAZ60uTvC10mntDww9NYd8mbDSi11s9Z
-	 crvPqYzflj6RMAlLCED5Q95tiE9FWDS8tNfjBsPKEHFl1kEY0EVo8S9yKurcvsiqJTR+F
-	 GZoyXA3RAkSZ+DOKxMqHv8x445/h0aGr+LfWYFRgpkT16AJB28BncQtMKsiz6LDzilI0c
-	 JR2ONXw9Gp93/gWaez4jhxXpkJ5+9tCnvSjcqaEJQsAKuLQO86RUrR1bQfAAW6lG9ow==
+	t=1796917808;
+	b=QMFA/26DlhzOytljkU1+4aidKZfJeAcnsX57GT1bTmaPH9Xp4DMEKA1nCptNsbwDd1WO
+	 G+CF1ZJ+dalgH/Vx/LKmDQj8nR0DDXo2KFiPPJ2+vV5GXbtvyUhpeSC7jMpAJojulT6mn
+	 IruaL6yVr4I1UA5OGJITpjSPz4QhP/MRtyD7JOaiJxu+efE5sxUxoskpLfx45xmlpzRh7
+	 9oetEK5Q/aHibQ8SQgeDug0ZDhBNnOIjsnRAW7/0di9RkgYbfY9I87Ku1Q2IE3OFzl0ci
+	 /vLi4uLzITAYlEDf6Hba2f57277v2M7roP/TmBPBRQlveojWNfXmOa0o4sganx+cvgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917805;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917808;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=DSzpKm2gxZQ1XQLrr64MLlc1WpbO3kXA6Uc8FOue1AE=;
-	b=ybqKVmT5LBAH9dIxwMPqRSF0fZLEC+IVsixqK8WQau4M9w6iJw/CmIaR/xMG963EQyQ4
-	 lMFy+SM05w7njp/lCByxaG5GHCaE9FTHm3kbeRUHFnxuoPzYzfFyL00+SAycFCUPGmemY
-	 JpuH1dFNjUBRwDF3gHR3G5CRdOUvzjYhFm5dzRYWjK85YS2GC2voW4ADwiDq71BYgOrae
-	 lx+ADnUiT2jDoPYa8AyV1xerg3BbQrQz8WR8MVqBxQAs7UC7h4EsShLZi22yFsbyhdbzk
-	 3Fe9TNYHHz/s+ab9rgJWAblmr4PhmgQdk5OikUR6tBQV0gfoUV6SEU6X1ccUL6/VEuA==
+	bh=MyzuRuIYBDAA59y5Nm4xNqalwjpadXI8DdQ9WRBER/I=;
+	b=dhNrDz7CN8eiIbkIqDRwqg4BPD2MVkpfoh3MXSC98VQjvJBh4qEkZ2XHL3ZPZn9fayFN
+	 H3OPIE5HzQostLy+sYM94e+r1AW2ktOK/EeYz0SyNiAYQmKeampHKOPUuwlO4+l0gSj+I
+	 Hs+7rMleHT9u5yNAS5FMGOwl7fS13emJwogyEFSo0FgULAhtLTa6JHUdSax/JD7YPWmGQ
+	 d0x2m+EsN1iWSrycAN8tn85/c2jaokYljs00iwoDJNvbCyGFDg+g16WyK17awtzKiCL7V
+	 dALqQXtaVKpTTCugnneUpOqFGGtl8phvWLNd4D6lpg82TdEQDXlYQNmSdU8hwel8qog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=R1frbxqb;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Zj3bod84;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91478606A31D;
-	Thu, 10 Dec 2026 15:50:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62902606A31D;
+	Thu, 10 Dec 2026 15:50:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=R1frbxqb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E022E1F00936;
-	Thu, 10 Dec 2026 15:50:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Zj3bod84
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B05E11F0092B;
+	Thu, 10 Dec 2026 15:50:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917805;
-	bh=DSzpKm2gxZQ1XQLrr64MLlc1WpbO3kXA6Uc8FOue1AE=;
+	s=korg; t=1796917808;
+	bh=MyzuRuIYBDAA59y5Nm4xNqalwjpadXI8DdQ9WRBER/I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=R1frbxqbrEaCJen367tWnP5SoTEJfTCFsHVDwU9P7A2JKJ+9CBia3RlUvqIz72XXA
-	 4pJkPfHLcOfHmIG2oGWOPVhNtfc3J3DAOWqaSmyUBZQarOhxHYXNmc1UaHjSIpExtj
-	 1DKSe686Zu87qJfDlQNOBMOisW16Urjxi/Xe89bs=
+	b=Zj3bod84e6mamqp3Rclquo8NZ8Dr0LCmEVDx2MZgO4Fx31BpNcpGqoU/6ff/jg3G2
+	 QLrNrtejjYGV0IYRjD8Qe7xzn2LTnHx2+yRSevxmP12kU709LQqr/Myj8/koF4YYJC
+	 zvt78QPwi/q7DpwFMqRCUi4h83e9V9vPheG0q6k8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alex Deucher <alexander.deucher@amd.com>,
-	Jiaming Fan <fan.jiaming@hotmail.com>,
+	Chris Mason <mason@kernel.org>,
+	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>,
+	Lance Yang <lance.yang@linux.dev>,
+	Pedro Falcato <pfalcato@suse.de>,
+	"David Hildenbrand (Arm)" <david@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 353/443] drm/amdgpu: unwind module init on failure
-Date: Thu, 10 Dec 2026 14:39:16 +0100
-Message-ID: <20261210134029.479146064@linuxfoundation.org>
+Subject: [PATCH 6.1 362/443] mm/mmu_gather: flush pending references early before the folio limit
+Date: Thu, 10 Dec 2026 14:39:25 +0100
+Message-ID: <20261210134029.718208149@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -68,70 +71,112 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jiaming Fan <fan.jiaming@hotmail.com>
+From: David Hildenbrand (Arm) <david@kernel.org>
 
-[ Upstream commit be94997dd5558a0e53bee97306d659e9327dcab9 ]
+[ Upstream commit 317bd7d28b248fd4d4e14614d7c30b17a36ef4d7 ]
 
-amdgpu_init() registers the ATPX handler with vga_switcheroo and
-allocates the ACPI XCC/NUMA info before it initializes KFD, but its
-error paths do not undo any of that:
+When a task zaps mappings (e.g., MADV_DONTNEED), it can drop the PT lock
+and defer dropping the folio references. In the meantime, page faults
+can refault pagecache folios, creating more references for the same
+folios. These deferred references can build up over multiple VMAs.
 
-- when amdgpu_amdkfd_init() fails, only amdgpu_sync_fini() is called;
-- when pci_register_driver() fails, its result is returned as is, so
-  KFD, the ATPX handler, the ACPI info and the sync slab cache are all
-  left behind.
+Let's just request a flush after enqueueing folios whose refcount reached
+a certain threshold. Start flushing well before new references are refused,
+regardless of the caller's privileges.
 
-A failed module init frees the module, so vga_switcheroo keeps a
-pointer to a handler in freed memory and /dev/kfd keeps file operations
-that point into it. A later amdgpu load cannot register its own ATPX
-handler, and vga_switcheroo_enable() calls into the stale one.
+When returning "true" from __tlb_remove_folio_pages_size(), PTE zapping
+will flush the TLB before dropping the PT lock, but drop the references
+afterwards. Refaults can still race with that, but flushing early reduces
+the risk of letting others hit the limit.
 
-The KFD path is easy to reach since KFD init failures are no longer
-ignored: kfd_init() returns -EINVAL for an out of range sched_policy or
-max_num_of_queues_per_device module parameter.
+This is a temporary measure until we have something better.
 
-Unwind in the reverse order of initialization, starting from the last
-step that succeeded, with the same calls and in the same order as
-amdgpu_exit().
-amdgpu_amdkfd_fini() is a no-op when KFD was not initialized, which
-covers the ignored -ENOENT case, and amdgpu_unregister_atpx_handler()
-only removes a handler that amdgpu registered itself.
-
-Fixes: 4259a25341ab ("amdkfd: Only ignore -ENOENT for KFD init failuires")
-Fixes: d38ceaf99ed0 ("drm/amdgpu: add core driver (v4)")
-Reviewed-by: Alex Deucher <alexander.deucher@amd.com>
-Signed-off-by: Jiaming Fan <fan.jiaming@hotmail.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit c2c34905fb40d3bddae0d2539830975781715e25)
+Reported-by: Chris Mason <mason@kernel.org>
+Fixes: 800d8c63b2e9 ("shmem: add huge pages support")
+Fixes: 99cb0dbd47a1 ("mm,thp: add read-only THP support for (non-shmem) FS")
+Fixes: 793917d997df ("mm/readahead: Add large folio readahead")
 Cc: stable@vger.kernel.org
-[ sashal: Adapted PCI registration failure cleanup to release the fence cache even after a nonfatal KFD initialization error. ]
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Reviewed-by: Lance Yang <lance.yang@linux.dev>
+Reviewed-by: Pedro Falcato <pfalcato@suse.de>
+Link: https://patch.msgid.link/20261112-refcount_overflow_stable-v4-3-ad3deef0bd23@kernel.org
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+[ sashal: Adapted the folio refcount check to run after __tlb_remove_page_size() queues each page. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ include/asm-generic/tlb.h |  6 +++---
+ include/linux/mm.h        |  2 ++
+ mm/memory.c               |  4 ++--
+ mm/mmu_gather.c           | 10 ++++++----
+ 4 files changed, 13 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
-index 3b6688d6687b1..c2b2d554caca5 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
-@@ -2910,8 +2910,16 @@ static int __init amdgpu_init(void)
- 	amdgpu_amdkfd_init();
+diff --git a/include/asm-generic/tlb.h b/include/asm-generic/tlb.h
+index 7fda5a1ff5d3a..ac0c89a6df2c6 100644
+--- a/include/asm-generic/tlb.h
++++ b/include/asm-generic/tlb.h
+@@ -72,9 +72,9 @@
+  *  - tlb_remove_page_size() / __tlb_remove_page_size()
+  *
+  *    __tlb_remove_page_size() is the basic primitive that queues a page for
+- *    freeing. __tlb_remove_page() assumes PAGE_SIZE. Both will return a
+- *    boolean indicating if the queue is (now) full and a call to
+- *    tlb_flush_mmu() is required.
++ *    freeing. __tlb_remove_page() assumes PAGE_SIZE. Both return true when
++ *    a call to tlb_flush_mmu() is required, either because the queue is
++ *    full or a folio is near its refcount limit.
+  *
+  *    tlb_remove_page() and tlb_remove_page_size() imply the call to
+  *    tlb_flush_mmu() when required and has no return value.
+diff --git a/include/linux/mm.h b/include/linux/mm.h
+index 279c121ef6b3c..5f8df67cf32be 100644
+--- a/include/linux/mm.h
++++ b/include/linux/mm.h
+@@ -1133,6 +1133,8 @@ static inline bool put_devmap_managed_page(struct page *page)
+ #define folio_ref_zero_or_close_to_overflow(folio) \
+ 	((unsigned int) folio_ref_count(folio) + 127u <= 127u)
  
- 	/* let modprobe override vga console setting */
--	return pci_register_driver(&amdgpu_kms_pci_driver);
-+	r = pci_register_driver(&amdgpu_kms_pci_driver);
-+	if (r)
-+		goto error_fini_kfd;
++#define FOLIO_REF_COUNT_FLUSH_LIMIT	(INT_MAX - (1U << 27))
 +
-+	return 0;
+ /**
+  * folio_get - Increment the reference count on a folio.
+  * @folio: The folio.
+diff --git a/mm/memory.c b/mm/memory.c
+index ee7faf817fbee..e1d63349fae30 100644
+--- a/mm/memory.c
++++ b/mm/memory.c
+@@ -1513,8 +1513,8 @@ static unsigned long zap_pte_range(struct mmu_gather *tlb,
+ 	pte_unmap_unlock(start_pte, ptl);
  
-+error_fini_kfd:
-+	amdgpu_amdkfd_fini();
-+	amdgpu_unregister_atpx_handler();
-+	amdgpu_fence_slab_fini();
- error_fence:
- 	amdgpu_sync_fini();
+ 	/*
+-	 * If we forced a TLB flush (either due to running out of
+-	 * batch buffers or because we needed to flush dirty TLB
++	 * If we forced a TLB flush (either to release batched
++	 * references or because we needed to flush dirty TLB
+ 	 * entries before releasing the ptl), free the batched
+ 	 * memory too. Restart if we didn't do everything.
+ 	 */
+diff --git a/mm/mmu_gather.c b/mm/mmu_gather.c
+index a6b55fa23fd68..0e7377ed8d7f1 100644
+--- a/mm/mmu_gather.c
++++ b/mm/mmu_gather.c
+@@ -89,11 +89,13 @@ bool __tlb_remove_page_size(struct mmu_gather *tlb, struct page *page, int page_
+ #endif
  
+ 	batch = tlb->active;
+-	/*
+-	 * Add the page and check if we are full. If so
+-	 * force a flush.
+-	 */
++	/* Add the page before deciding whether we need to flush. */
+ 	batch->pages[batch->nr++] = page;
++	/* Flush pending references well before the refcount can overflow. */
++	if (unlikely((unsigned int)folio_ref_count(page_folio(page)) >=
++		     FOLIO_REF_COUNT_FLUSH_LIMIT))
++		return true;
++
+ 	if (batch->nr == batch->max) {
+ 		if (!tlb_next_batch(tlb))
+ 			return true;
 -- 
 2.53.0
 
