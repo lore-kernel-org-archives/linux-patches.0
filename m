@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910544;
-	b=i9ZTRnI/hHz9E5rT8rIC4IKpEXfpWRBDEY7YLWgM2sGTiOBQqN0NGqlsH6KncCvRk493
-	 ra2sfLxBethoL2kgGejd0jsfuMG1VSEBwb6PsTcwOa+vxOOsARUFcWxLHpL0Ng3UTD4b1
-	 hPpxG0HPnDV0OHBTb/IAveHv7GSeZaJKoo1WfM6Uh1DjwhLJcc6X35U1bmJ4WZOMQV+Vp
-	 Mcggu3zKWOY0STWTQ8eBKjH01VBokYXskapEkJM3gvT7g58bI0MXkVFc43vWRoe9EA1J3
-	 Z3xcMXCV0LRZAjs4sq1u3s5A7jsvxZikI6HUUVJvEXo043aW+3wjkN2Am4Oa4Koqjnw==
+	t=1796910547;
+	b=XHyM3zMj8V8Zr76CF9IAPfjXzLhnMUqfu/WkXvtfNF35d5KyXsZazOSvnH0mrVPqGhx4
+	 eD/zxfeS9Oitz5D2wbmE3lQq6qrSgVR+DKeX9Qo7hTBG7VSuzyD3zVCnFeJCdyGoRbKZq
+	 9B8J63+/K1yTdV+5+dKR57Tw/TLJ4ncQ3NPDBkou665aiGTYYbd2ckV+6jV8W2kTSmcLL
+	 Kwu2T8jTqrQuJYJwUM7WvINUf0DU8Aiq4sNLRsD49gpdjO+PjkBcpzCKbnAgJDzinRKhV
+	 fnK2rGIpYQi+xDCRnQFZRdu4V2bWfbmxlVpgA7i8hNGi1ei6gcnfn/MBa/jP1hqCmIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910544;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910547;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=bwtE1bf7B3Ix6TTc7iy3dpsb+D+LrsZ21KCgvftXovs=;
-	b=B7K4ks0H8n3RRnz78chT/NmnKLwAXU/uo0Awx08vP93hKjgPbmVLi0+J8dOHP1hUlrcM
-	 lD+WljoBeK4fSSEySBPvH+WrgHlu2534vtFUItd/ciPpqgU7KDmatfoGKkkQGGMQcpnyb
-	 a8IcCnmr3dOCktZpa5OlOkwcWrcHnMwIWu/g9g7VAlteC2P4DtFXiGQ5KwYEV9t+UmsBq
-	 1gAmjzFQJJl4zguIOvzW5dWGqXz6uvPpxa5xVcMBZquzJmnnss85rXv2NQXa+DcNLE5pi
-	 9+hMhdX5TIIuZhCMtvSdu6FQWdjWUY6Kl6TUxR5Kx+zfG1CmnNXjmVBvBu+MCsHcpXA==
+	bh=2gTEH2gpd1htHpMOGklcZMhqtqr4c80lxS1S/wTuH+8=;
+	b=qVELcu/66qXPIa/BpYPfUrWhWj5SnNwu5/JU4Nyz66RdTCgNpk76w4NLvyK7+JSOy+DS
+	 Ye3xMOZs2n8YmkR3+F5Rq20MuTwNNq7nTOyZAtYUTvJYdBHEJOVDibMaaZl4RaDvBXqlx
+	 cnSr7xm/E+7VmpAxbj5geqlBbj3337Z2K8RJmgdqkW5NRSKchYjODKfswMvDwUXhF4OsE
+	 Whu0RQpvUH66B1dxc03gG3YLqLNvpFmkjdscuyE5CIfukPjYh65N+QQKvc+tj4JyrjKQw
+	 kivtO2seSNFktRad7m6Z7ot6LLiqbqDrkSIr46kyJjJHxovitvDJutNvAXRFwu5QImg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ALV3tTLr;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D1UJdxAB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 724ED606A31A;
-	Thu, 10 Dec 2026 13:49:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 032B1606A31A;
+	Thu, 10 Dec 2026 13:49:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ALV3tTLr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 723181F00936;
-	Thu, 10 Dec 2026 13:49:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D1UJdxAB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52D5D1F0092B;
+	Thu, 10 Dec 2026 13:49:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910544;
-	bh=bwtE1bf7B3Ix6TTc7iy3dpsb+D+LrsZ21KCgvftXovs=;
+	s=korg; t=1796910546;
+	bh=2gTEH2gpd1htHpMOGklcZMhqtqr4c80lxS1S/wTuH+8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ALV3tTLrwLfvuixGpXrZYu0uTvHgHoritPs4gLc4BzJTSh5+mOatv27M8NwiNlTKW
-	 +JPzszQhO8rvb9LLY9sfUVhwe0OgogQOqj1KV4S+4oJ1oGHVkgXblqGBUnTXqWGKHn
-	 kOsEJBV6FVnW207Fxb1pu793trb5ONHdszVOmaW0=
+	b=D1UJdxABX8ACt3Fpw638iXE6aC2xjwrF/kwE97GEzjJKjpZ7ksbl9OXGhTbetlRuS
+	 n+BoKGMn+/rxSkZOXFW4TDbxKDseVWlscW2qCF/oZruBto94KLpMBQopPyqOjwNLln
+	 sEZApl9gTQDcX3/3BcdYZ8VdQAtRLMpiK+cbseVQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Baolin Liu <liubaolin@kylinos.cn>,
 	Hyunchul Lee <hyc.lee@gmail.com>,
 	Namjae Jeon <linkinjeon@kernel.org>
-Subject: [PATCH 7.3 149/509] ntfs: limit MFT mirror comparisons to system records
-Date: Thu, 10 Dec 2026 14:34:56 +0100
-Message-ID: <20261210134027.318463823@linuxfoundation.org>
+Subject: [PATCH 7.3 150/509] ntfs: validate and reserve bad clusters at mount
+Date: Thu, 10 Dec 2026 14:34:57 +0100
+Message-ID: <20261210134027.344207722@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -68,57 +67,370 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Baolin Liu <liubaolin@kylinos.cn>
+From: Namjae Jeon <linkinjeon@kernel.org>
 
-commit f8b648c1ace89bb784febaf09cf2d59cc167f840 upstream.
+commit 8506a8031ebfa0e60aaffe7cf4170826399b1f24 upstream.
 
-Windows 10 can leave $MFTMirr records from record 16 onwards stale on
-volumes with large clusters. Comparing them can falsely report
-corruption.
+The cluster allocator only consults $Bitmap and never loads
+$BadClus:$Bad. A free bitmap bit for a known bad cluster can therefore
+place that cluster in the free-space cache and make it available for
+new file allocations.
 
-Commit 749357bd48c1 ("ntfs: mount hibernated volumes read-only regardless
-of errors=") made these mismatches force a read-only mount even with
-errors=continue.
+Load the named nonresident $Bad stream and map every attribute extent
+before validating full-volume coverage and identity mappings for bad
+runs. Reserve only free bits in $Bitmap on writable mounts and flush
+the corrections before the initial free-space scan. Keep bad-cluster
+counts diagnostic so reservations are accounted for exactly once.
 
-Limit the record checks and comparison to the first 16 records within
-the mirror, following ntfs-3g. Keep reading the full mirror for runlist
-mapping and location checks, and leave mirror writeback unchanged.
+Force read-only mounts with repair advice when $Bad cannot be loaded
+or validated, and prevent read-write remounts after such errors. Leave
+the bitmap unchanged on read-only mounts and fail mounts on memory
+allocation failure. Suppress errors=panic while loading $BadClus so
+damaged metadata can fall back to read-only.
 
-Fixes: 2beaa98b46c4 ("ntfs: restore $MFT mirror contents check")
-Cc: stable@vger.kernel.org
-Link: https://github.com/tuxera/ntfs-3g/commit/85e208176ffd16ce9a51a9f534b194f0ebbde6e3
-Signed-off-by: Baolin Liu <liubaolin@kylinos.cn>
 Reviewed-by: Hyunchul Lee <hyc.lee@gmail.com>
 Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/ntfs/super.c |    9 +++++++++
- 1 file changed, 9 insertions(+)
+ fs/ntfs/bitmap.c |   53 +++++++++++++++++
+ fs/ntfs/bitmap.h |    2 
+ fs/ntfs/super.c  |  163 +++++++++++++++++++++++++++++++++++++++++++++++++++----
+ fs/ntfs/volume.h |    2 
+ 4 files changed, 209 insertions(+), 11 deletions(-)
 
+--- a/fs/ntfs/bitmap.c
++++ b/fs/ntfs/bitmap.c
+@@ -12,6 +12,59 @@
+ #include "bitmap.h"
+ #include "ntfs.h"
+ 
++/*
++ * Check a $BadClus run against $Bitmap and optionally reserve its free bits.
++ * This is only used during mount, before the free-space scan starts. The
++ * scan will account for the repaired bits, so do not use the regular bitmap
++ * setters, which wait for that scan and assume every bit changes state.
++ * @free_bits counts only bits that were free, including on read-only mounts.
++ */
++int ntfs_bitmap_check_used(struct ntfs_volume *vol, s64 start, s64 count,
++		bool repair, s64 *free_bits)
++{
++	struct address_space *mapping = vol->lcnbmp_ino->i_mapping;
++	const unsigned int bits_per_page = PAGE_SIZE * BITS_PER_BYTE;
++	struct folio *folio;
++	u8 *bitmap;
++	unsigned int bit, end, bits;
++	s64 nr_free;
++
++	if (start < 0 || count <= 0 || start >= vol->nr_clusters ||
++	    count > vol->nr_clusters - start || NVolFreeClusterKnown(vol))
++		return -EINVAL;
++	if (repair && sb_rdonly(vol->sb))
++		return -EROFS;
++
++	while (count) {
++		folio = read_mapping_folio(mapping,
++					   start >> (PAGE_SHIFT + 3), NULL);
++		if (IS_ERR(folio))
++			return PTR_ERR(folio);
++
++		folio_lock(folio);
++		bitmap = kmap_local_folio(folio, 0);
++		bit = start & (bits_per_page - 1);
++		bits = min_t(s64, count, bits_per_page - bit);
++		end = bit + bits;
++		nr_free = 0;
++		for (bit = find_next_zero_bit_le(bitmap, end, bit); bit < end;
++		     bit = find_next_zero_bit_le(bitmap, end, bit + 1)) {
++			nr_free++;
++			if (repair)
++				__set_bit_le(bit, bitmap);
++		}
++		kunmap_local(bitmap);
++		if (repair && nr_free)
++			folio_mark_dirty(folio);
++		folio_unlock(folio);
++		folio_put(folio);
++		*free_bits += nr_free;
++		start += bits;
++		count -= bits;
++	}
++	return 0;
++}
++
+ int ntfs_trim_fs(struct ntfs_volume *vol, struct fstrim_range *range)
+ {
+ 	size_t buf_clusters;
+--- a/fs/ntfs/bitmap.h
++++ b/fs/ntfs/bitmap.h
+@@ -13,6 +13,8 @@
+ #include "volume.h"
+ 
+ int ntfs_trim_fs(struct ntfs_volume *vol, struct fstrim_range *range);
++int ntfs_bitmap_check_used(struct ntfs_volume *vol, s64 start, s64 count,
++		bool repair, s64 *free_bits);
+ int __ntfs_bitmap_set_bits_in_run(struct inode *vi, const s64 start_bit,
+ 		const s64 count, const u8 value, const bool is_rollback);
+ 
 --- a/fs/ntfs/super.c
 +++ b/fs/ntfs/super.c
-@@ -1173,6 +1173,14 @@ static bool check_mft_mirror(struct ntfs
- 			++index;
- 		}
+@@ -21,6 +21,7 @@
+ #include "mft.h"
+ #include "ntfs.h"
+ #include "ea.h"
++#include "bitmap.h"
+ #include "volume.h"
  
-+		/*
-+		 * Windows 10 may leave mirror records beyond the system files
-+		 * stale.  Read the full mirror to map its runlist, but only
-+		 * compare the system records, as ntfs-3g does.
-+		 */
-+		if (i >= FILE_first_user)
-+			goto next_record;
+ /* A global default upcase table and a corresponding reference count. */
+@@ -1563,6 +1564,125 @@ upcase_failed:
+ 	return false;
+ }
+ 
++static int ntfs_validate_badclus(struct ntfs_volume *vol,
++		const struct runlist *runlist, s64 *bad_clusters)
++{
++	const struct runlist_element *rl = runlist->rl;
++	s64 next_vcn = 0, bad = 0;
++	size_t i;
 +
- 		/* Do not check the record if it is not in use. */
- 		if (((struct mft_record *)kmft)->flags & MFT_RECORD_IN_USE) {
- 			/* Make sure the record is ok. */
-@@ -1216,6 +1224,7 @@ mft_unmap_out:
- 				   i);
- 			goto mm_unmap_out;
- 		}
-+next_record:
- 		kmft += vol->mft_record_size;
- 		kmirr += vol->mft_record_size;
- 	} while (++i < vol->mftmirr_size);
++	if (!rl)
++		return -EIO;
++
++	for (i = 0; i < runlist->count; i++) {
++		if (!rl[i].length) {
++			if (i != runlist->count - 1 ||
++			    rl[i].vcn != vol->nr_clusters ||
++			    rl[i].lcn != LCN_ENOENT ||
++			    next_vcn != vol->nr_clusters)
++				return -EIO;
++			*bad_clusters = bad;
++			return 0;
++		}
++		if (rl[i].vcn != next_vcn || rl[i].length < 0 ||
++		    rl[i].length > vol->nr_clusters - next_vcn)
++			return -EIO;
++		if (rl[i].lcn != LCN_HOLE) {
++			/* Each bad cluster is mapped to its own volume offset. */
++			if (rl[i].lcn != rl[i].vcn)
++				return -EIO;
++			bad += rl[i].length;
++		}
++		next_vcn += rl[i].length;
++	}
++	return -EIO;
++}
++
++/*
++ * Read the allocation of $BadClus:$Bad, not its data. initialized_size may
++ * be zero even when the runlist contains bad clusters. Validate every run
++ * before repairing $Bitmap, and let the later free-space scan account for
++ * the reservations without subtracting the bad-cluster count again.
++ */
++static int load_and_check_badclus(struct ntfs_volume *vol)
++{
++	static __le16 bad_name[] = {
++		cpu_to_le16('$'), cpu_to_le16('B'),
++		cpu_to_le16('a'), cpu_to_le16('d'),
++	};
++	struct super_block *sb = vol->sb;
++	struct inode *base_ino, *bad_ino;
++	struct ntfs_inode *ni;
++	s64 free_bits = 0;
++	u64 size = ntfs_cluster_to_bytes(vol, vol->nr_clusters);
++	size_t i;
++	int err;
++
++	base_ino = ntfs_iget(sb, FILE_BadClus);
++	if (IS_ERR(base_ino))
++		return PTR_ERR(base_ino);
++	if (!S_ISREG(base_ino->i_mode)) {
++		err = -EIO;
++		goto iput_base;
++	}
++	bad_ino = ntfs_attr_iget(base_ino, AT_DATA, bad_name,
++				 ARRAY_SIZE(bad_name));
++	if (IS_ERR(bad_ino)) {
++		err = PTR_ERR(bad_ino);
++		goto iput_base;
++	}
++	ni = NTFS_I(bad_ino);
++	if (!NInoNonResident(ni) || NInoCompressed(ni) || NInoEncrypted(ni) ||
++	    ni->data_size != size || ni->allocated_size != size) {
++		err = -EIO;
++		goto iput_bad;
++	}
++
++	down_write(&ni->runlist.lock);
++	err = ntfs_attr_map_whole_runlist(ni);
++	if (err)
++		goto unlock;
++	err = ntfs_validate_badclus(vol, &ni->runlist, &vol->bad_clusters);
++	if (err)
++		goto unlock;
++	for (i = 0; i < ni->runlist.count - 1; i++) {
++		struct runlist_element *rl = &ni->runlist.rl[i];
++
++		if (rl->lcn == LCN_HOLE)
++			continue;
++		err = ntfs_bitmap_check_used(vol, rl->lcn, rl->length,
++					     !sb_rdonly(sb), &free_bits);
++		if (err)
++			break;
++	}
++unlock:
++	up_write(&ni->runlist.lock);
++iput_bad:
++	iput(bad_ino);
++iput_base:
++	iput(base_ino);
++	if (err)
++		return err;
++	if (free_bits) {
++		/* A read-only mount must not later remount RW without repair. */
++		if (sb_rdonly(sb))
++			return -EIO;
++		err = filemap_write_and_wait(vol->lcnbmp_ino->i_mapping);
++		if (err)
++			return err;
++		err = blkdev_issue_flush(sb->s_bdev);
++		if (err)
++			return err;
++		ntfs_warning(sb,
++			     "Marked %lld bad clusters as used in $Bitmap.",
++			     free_bits);
++	}
++	if (vol->bad_clusters)
++		pr_info("volume contains %lld bad clusters, dev %s\n",
++			vol->bad_clusters, sb->s_id);
++	return 0;
++}
++
+ /*
+  * The lcn and mft bitmap inodes are NTFS-internal inodes with
+  * their own special locking rules:
+@@ -1578,16 +1698,16 @@ static struct lock_class_key
+  * Open the system files with normal access functions and complete setting up
+  * the ntfs super block @vol.
+  *
+- * Return 'true' on success or 'false' on error.
++ * Return 0 on success and -errno on error.
+  */
+-static bool load_system_files(struct ntfs_volume *vol)
++static int load_system_files(struct ntfs_volume *vol)
+ {
+ 	struct super_block *sb = vol->sb;
+ 	struct mft_record *m;
+ 	struct volume_information *vi;
+ 	struct ntfs_attr_search_ctx *ctx;
+ 	struct restart_page_header *rp;
+-	int err;
++	int err, ret = -EINVAL;
+ 	u8 saved_on_errors;
+ 
+ 	ntfs_debug("Entering.");
+@@ -1800,6 +1920,25 @@ get_ctx_vol_failed:
+ 		    "Errors were recorded during mount.  Mounting read-only.  Run chkdsk.");
+ 	}
+ 
++	/* Check bad clusters after hibernation checks and before any writes. */
++	saved_on_errors = vol->on_errors;
++	if (saved_on_errors == ON_ERRORS_PANIC)
++		vol->on_errors = ON_ERRORS_REMOUNT_RO;
++	err = load_and_check_badclus(vol);
++	vol->on_errors = saved_on_errors;
++	if (err == -ENOMEM) {
++		ret = err;
++		ntfs_warning(sb, "Not enough memory to load $BadClus.");
++		goto iput_root_err_out;
++	}
++	if (err) {
++		sb->s_flags |= SB_RDONLY;
++		NVolSetErrors(vol);
++		ntfs_error(sb,
++			   "Failed to initialize $BadClus (%d). Mounting read-only. Run fsck.ntfs or chkdsk.",
++			   err);
++	}
++
+ 	/* If (still) a read-write mount, empty the logfile. */
+ 	if (!sb_rdonly(sb) &&
+ 	    vol->logfile_ino && !ntfs_empty_logfile(vol->logfile_ino) &&
+@@ -1814,7 +1953,7 @@ get_ctx_vol_failed:
+ 	}
+ 	/* If on NTFS versions before 3.0, we are done. */
+ 	if (unlikely(vol->major_ver < 3))
+-		return true;
++		return 0;
+ 	/* NTFS 3.0+ specific initialization. */
+ 	/* Get the security descriptors inode. */
+ 	vol->secure_ino = ntfs_iget(sb, FILE_Secure);
+@@ -1833,7 +1972,7 @@ get_ctx_vol_failed:
+ 		ntfs_error(sb, "Failed to load $Extend.");
+ 		goto iput_sec_err_out;
+ 	}
+-	return true;
++	return 0;
+ 
+ iput_sec_err_out:
+ 	iput(vol->secure_ino);
+@@ -1869,7 +2008,7 @@ iput_mftbmp_err_out:
+ 	iput(vol->mftbmp_ino);
+ iput_mirr_err_out:
+ 	iput(vol->mftmirr_ino);
+-	return false;
++	return ret;
+ }
+ 
+ static void ntfs_volume_free(struct ntfs_volume *vol)
+@@ -2475,7 +2614,7 @@ static int ntfs_fill_super(struct super_
+ {
+ 	char *boot;
+ 	struct inode *tmp_ino;
+-	int blocksize, result;
++	int blocksize, result, err = -EINVAL;
+ 	pgoff_t lcn_bit_pages;
+ 	struct ntfs_volume *vol = NTFS_SB(sb);
+ 	int silent = fc->sb_flags & SB_SILENT;
+@@ -2647,8 +2786,10 @@ static int ntfs_fill_super(struct super_
+ 	 * Open the system files with normal access functions and complete
+ 	 * setting up the ntfs super block.
+ 	 */
+-	if (!load_system_files(vol)) {
+-		ntfs_error(sb, "Failed to load system files.");
++	result = load_system_files(vol);
++	if (result) {
++		err = result;
++		ntfs_warning(sb, "Failed to load system files (%d).", err);
+ 		goto unl_upcase_iput_tmp_ino_err_out_now;
+ 	}
+ 
+@@ -2757,9 +2898,9 @@ err_out_now:
+ 	kfree(vol->volume_label);
+ 	unload_nls(vol->nls_map);
+ 	kfree(vol);
+-	ntfs_debug("Failed, returning -EINVAL.");
++	ntfs_debug("Failed, returning %d.", err);
+ 	lockdep_on();
+-	return -EINVAL;
++	return err;
+ }
+ 
+ /*
+--- a/fs/ntfs/volume.h
++++ b/fs/ntfs/volume.h
+@@ -86,6 +86,7 @@
+  * @nls_utf8: NLS table for UTF-8.
+  * @free_waitq: Wait queue for threads waiting for free clusters or MFT records.
+  * @free_clusters: Track the number of free clusters.
++ * @bad_clusters: Number of clusters recorded in $BadClus:$Bad.
+  * @free_mft_records: Track the free mft records.
+  * @dirty_clusters: Number of clusters that are dirty.
+  * @sparse_compression_unit: Size of compression/sparse unit in clusters.
+@@ -123,6 +124,7 @@ struct ntfs_volume {
+ 	u32 index_record_size_mask;
+ 	u8 index_record_size_bits;
+ 	s64 nr_clusters;
++	s64 bad_clusters;
+ 	s64 mft_lcn;
+ 	s64 mftmirr_lcn;
+ 	u64 serial_no;
 
 
