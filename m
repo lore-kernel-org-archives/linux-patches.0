@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914870;
-	b=hKW3Vf20BF3PZIobfQ2iRN2vp1WlF4VsIOVVmnOmiXEjeSLege8WwiXfIMWUoO7Epca1
-	 Pp+BUX6rpjW+Xm+5urR9LHvYX9LuRf0jpDPdc5FBQzSjZnE84jHLx+pXuJOOuP3LEwsus
-	 6pjc8JY6Zyaot7zgCctFyg3iWkbG/Rv8OsJ/gwYbLLhClnxfswz/i3IuUYb/fqrBzRkgN
-	 N8imXgK0PnLtkTyZLy7Rk0OPrjcvz44gdC4z7RjnXs8XYzSyVSlR3YBt19GhDILsz9Y3f
-	 aTDdcnzk7yONTeE7hfgyjvdOoato+q6o+97zm6XOJV8+UPoTXRf/k4IEe/Xn5/4z7dA==
+	t=1796914873;
+	b=a7kzRrhxYNHTGZYKSjKF07yECZeZgo+5yir32S2QX30gVnFxn61V5ugIYCxO+9D7XhpD
+	 ysUWrNjg70/mjG+JbQpO4wuxWj78/nit0LrfYg6Q2pMyeqM3qPKGMehmuOVv+1aRAR1F9
+	 TuPiAmcIgWRS1hTWoY4FTWSYZ8ftsPmfyMLzfiEEfXHJCZpyE7CYNYqKnipQqXqDfvE+d
+	 o2RDkx6a6gTGFvNEJZoEKvECMiCK/Y4YSTe4dIzE+nrw7acWXwMJHcRLFE8tr5z1QHhUH
+	 4My7pCkhVa6XC2+zgX5voM3a2188u8gAPzPymvkGfFjSRTDJQ0UjdL1xhEquDMmU/iA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914870;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914873;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=jpCJsbYAK1zGS0O1ggSQj/m4WlHzuVwPk0gmKH3ivjA=;
-	b=2jf39wqddKJ4sucSe1yI2GB3XEaqO1uo3aO7r9exVmLOD++a0zw3vlShlmDv6KNeGH9d
-	 lpxWK43aj0Os/eOBWyvVY70PXf34PRsuJlPoY4ajdxIP5DyY21k9A5VlShH7bjNAzYkfC
-	 plpBtrCgzAEbTuDsrgHMgvkB+lzmPsakuAGMMYhJu9FGdfkCHah+z5IiT4PJk0jZucT9v
-	 ZYVYn1DXxcMNCqtzTwJwgShhd4HyhGbDng+Z/0kkjxtOq0CMPl2VTwgTyrmpwggDLjP0I
-	 HQfy1hciZPlAicV2Kz9ajRLMDGPVBmyDodFdkFlndIGuxTix4G+0CoTcjmH0d4tG8fQ==
+	bh=49IhWL+LES70Zx+jAKf2jmBxJTjSAYaVRmFHt1/nMyE=;
+	b=RwsFpocUChiLz2Sah+9eJ1RFfqzPqI7vCaqIBwrykZNc0VioQL4aSGl15htL+ODDGcXk
+	 eSktWZE/K8IWfcjPJN42FZJgvL9YGGSK3MO/hhsQqOETTPEajb/hBkVg1cwoIvL43XgEQ
+	 W5Yw7ayH1V13TExENyrITFStc3ErSbV8OseIxX7AnozhHPETgtqtZshK0DgneQxlI4Svl
+	 7L6/eg+N/9htYA2JIFt8CGLZcI+6z2VgPEKOE+8bGQ4a2LgPNClaUUvhcTUkvSWiln2Ni
+	 A1NiSuRAt/vtfNRu7Th4yZCGodvMfMbGewuq2P1eFIR9gcEcDyWakUE0PUeTYcF/i3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xpE1PyJ6;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mMwT+jPK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C55C606A31D;
-	Thu, 10 Dec 2026 15:01:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2204B606A31D;
+	Thu, 10 Dec 2026 15:01:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xpE1PyJ6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 763C81F0092B;
-	Thu, 10 Dec 2026 15:01:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mMwT+jPK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 69D081F0092B;
+	Thu, 10 Dec 2026 15:01:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914870;
-	bh=jpCJsbYAK1zGS0O1ggSQj/m4WlHzuVwPk0gmKH3ivjA=;
+	s=korg; t=1796914873;
+	bh=49IhWL+LES70Zx+jAKf2jmBxJTjSAYaVRmFHt1/nMyE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=xpE1PyJ6+LphpElAz+hEplRXt9s3nAdd9wb5qQlIwTv9dhq8JJ2q9SN+rG5Mz6JeZ
-	 dkIXCumMHPJdLvdi5YJOG1CtlSLGcSWUrOm4eZkjRX8G5OS/D7MwGiBtDVroxkx97s
-	 dOpDvqVcrKWlE6gkjuSqSHfnf5zmY8AlYi1xGWcM=
+	b=mMwT+jPKOjpULU+U2foTCKUMIWuj6CBd8wVq9x2asVHO/tJ8i5ZR8rTaAgw6b0zOi
+	 9yQ+W6dpk+TrCCEOsM9izd+gje22XBkg+lrSnun/fvsroTMAOaEBgMUgWZaaPm2qDl
+	 0Kor5mGyKMWR2t0YUVnWRyvJEp77S25Y316LURtE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -45,9 +45,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>,
 	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 420/592] Bluetooth: L2CAP: return LE credits from recvmsg under the conn lock
-Date: Thu, 10 Dec 2026 14:38:11 +0100
-Message-ID: <20261210134042.925363357@linuxfoundation.org>
+Subject: [PATCH 6.12 421/592] Bluetooth: L2CAP: Use a reserved ident for L2CAP_LE_CREDITS
+Date: Thu, 10 Dec 2026 14:38:12 +0100
+Message-ID: <20261210134042.948946254@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -71,102 +71,113 @@ Content-Transfer-Encoding: 8bit
 
 From: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
 
-[ Upstream commit 5beb86f98c3d45f6d64be5b6d6c77480487b41b4 ]
+[ Upstream commit 06b6fbe05f5c81654815ec8d864d792a226cbdac ]
 
-l2cap_chan_le_send_credits() allocates an ident from conn->tx_ida, sends
-L2CAP_LE_CREDITS and frees the ident right away, since the command has
-no response. The RX path frees idents in l2cap_put_ident() under
-conn->lock. That only works if the credits path holds conn->lock too,
-so that no response can be processed between the allocation and the
-free.
+L2CAP_LE_CREDITS has no response, so an ident taken from conn->tx_ida for
+it is never released by l2cap_put_ident() and l2cap_chan_le_send_credits()
+has to free it right away after sending, otherwise the range is exhausted
+after 254 packets and credits would be sent with the invalid ident 0, which
+some remote stacks ignore, stalling the channel.
 
-The RX path does, but l2cap_sock_recvmsg() calls l2cap_publish_rx_avail()
--> l2cap_chan_rx_avail() -> l2cap_chan_le_send_credits() with only the
-socket lock held. If the remote answers the credits packet with
-L2CAP_COMMAND_REJ, l2cap_put_ident() can free the ident first, and the
-credits path then frees it again:
+tx_ida only exists to track requests awaiting a response, so a command
+without one has no business in it: every credit update allocates and
+frees an ident, and the ident is visible in tx_ida while the credits are
+in flight, so an answer to them (a L2CAP_COMMAND_REJ) is processed by
+l2cap_put_ident() like the answer to a request.
 
-  ida_free called for id=3 which is not allocated.
-  WARNING: lib/idr.c:594 at ida_free+0x24c/0x2d4 lib/idr.c:594
-  Call trace:
-   ida_free+0x24c/0x2d4 lib/idr.c:594
-   l2cap_chan_le_send_credits+0x17c/0x29c net/bluetooth/l2cap_core.c:7113
-   l2cap_chan_rx_avail+0xb4/0x134 net/bluetooth/l2cap_core.c:7126
-   l2cap_publish_rx_avail+0x110/0x168 net/bluetooth/l2cap_sock.c
-   l2cap_sock_recvmsg+0x280/0x7b8 net/bluetooth/l2cap_sock.c:1317
+Using a counter that doesn't consult tx_ida is not an option either, it can
+return the ident of a request still outstanding, and a reject of the
+credits would then release that request's ident and close its channel in
+l2cap_le_command_rej().
 
-The same unlocked call also updates chan->rx_credits and reads chan->sdu
-concurrently with the RX path.
-
-Publish rx_avail from recvmsg under conn->lock and chan->lock, taken with
-l2cap_chan_lock_conn() as l2cap_sock_defer() already does, before taking
-the socket lock to keep the conn->lock -> chan->lock -> sk_lock order.
-Assert conn->lock in l2cap_chan_le_send_credits() so that an unlocked
-caller is caught by lockdep.
+Reserve ident 255 for L2CAP_LE_CREDITS instead: l2cap_get_ident() never
+returns it (the BR/EDR range already ends at 128), so it can't collide with
+any request, it doesn't have to be tracked in conn->tx_ida, and a reject of
+it matches no outstanding request.
 
 Fixes: 6e1930ece855 ("Bluetooth: L2CAP: fix tx ident leak for commands without a response")
 Reported-by: syzbot+9dc8780713b11155dd74@syzkaller.appspotmail.com
 Closes: https://syzkaller.appspot.com/bug?extid=9dc8780713b11155dd74
 Signed-off-by: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
+Assisted-by: OpenCode:claude-fable-5.2
 Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
-[ sashal: Replaced the two unavailable locking helpers in l2cap_sock_recvmsg() with existing channel and connection lock primitives. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/bluetooth/l2cap_core.c |  3 +++
- net/bluetooth/l2cap_sock.c | 18 ++++++++++++++++--
- 2 files changed, 19 insertions(+), 2 deletions(-)
+ include/net/bluetooth/l2cap.h |  5 +++++
+ net/bluetooth/l2cap_core.c    | 28 +++++++++++-----------------
+ 2 files changed, 16 insertions(+), 17 deletions(-)
 
+diff --git a/include/net/bluetooth/l2cap.h b/include/net/bluetooth/l2cap.h
+index 784f28410298b..b076fceb877ea 100644
+--- a/include/net/bluetooth/l2cap.h
++++ b/include/net/bluetooth/l2cap.h
+@@ -48,6 +48,11 @@
+ #define L2CAP_DEFAULT_ACC_LAT		0xFFFFFFFF
+ #define L2CAP_BREDR_MAX_PAYLOAD		1019    /* 3-DH5 packet */
+ #define L2CAP_LE_MIN_MTU		23
++
++/* Identifier used by L2CAP_LE_CREDITS, it has no response so it is not
++ * tracked in conn->tx_ida and is never allocated for any other command.
++ */
++#define L2CAP_IDENT_LE_CREDITS		255
+ #define L2CAP_ECRED_CONN_SCID_MAX	5
+ 
+ #define L2CAP_DISC_TIMEOUT		msecs_to_jiffies(100)
 diff --git a/net/bluetooth/l2cap_core.c b/net/bluetooth/l2cap_core.c
-index 57cab57cc3205..d4a12a36f29f0 100644
+index d4a12a36f29f0..ca2f7095728cf 100644
 --- a/net/bluetooth/l2cap_core.c
 +++ b/net/bluetooth/l2cap_core.c
-@@ -6890,6 +6890,9 @@ static void l2cap_chan_le_send_credits(struct l2cap_chan *chan)
+@@ -982,9 +982,11 @@ static int l2cap_get_ident(struct l2cap_conn *conn)
+ 	u8 max;
+ 	int ident;
+ 
+-	/* LE link does not support tools like l2ping so use the full range */
++	/* LE link does not support tools like l2ping so use the full range,
++	 * except for L2CAP_IDENT_LE_CREDITS which is reserved.
++	 */
+ 	if (conn->hcon->type == LE_LINK)
+-		max = 255;
++		max = L2CAP_IDENT_LE_CREDITS - 1;
+ 	/* Get next available identificator.
+ 	 *    1 - 128 are used by kernel.
+ 	 *  129 - 199 are reserved.
+@@ -6872,7 +6874,6 @@ static void l2cap_chan_le_send_credits(struct l2cap_chan *chan)
+ 	struct l2cap_conn *conn = chan->conn;
+ 	struct l2cap_le_credits pkt;
+ 	u16 return_credits = l2cap_le_rx_credits(chan);
+-	int ident;
+ 
+ 	if (chan->mode != L2CAP_MODE_LE_FLOWCTL &&
+ 	    chan->mode != L2CAP_MODE_EXT_FLOWCTL)
+@@ -6890,21 +6891,14 @@ static void l2cap_chan_le_send_credits(struct l2cap_chan *chan)
  	pkt.cid     = cpu_to_le16(chan->scid);
  	pkt.credits = cpu_to_le16(return_credits);
  
-+	/* Keeps l2cap_put_ident() from releasing ident before we do */
-+	lockdep_assert_held(&conn->lock);
-+
- 	ident = l2cap_get_ident(conn);
- 
- 	l2cap_send_cmd(conn, ident, L2CAP_LE_CREDITS, sizeof(pkt), &pkt);
-diff --git a/net/bluetooth/l2cap_sock.c b/net/bluetooth/l2cap_sock.c
-index 4d302ec64d50c..70c16a0136ea8 100644
---- a/net/bluetooth/l2cap_sock.c
-+++ b/net/bluetooth/l2cap_sock.c
-@@ -1233,6 +1233,7 @@ static int l2cap_sock_recvmsg(struct socket *sock, struct msghdr *msg,
- {
- 	struct sock *sk = sock->sk;
- 	struct l2cap_pinfo *pi = l2cap_pi(sk);
-+	struct l2cap_conn *conn;
- 	int err;
- 
- 	lock_sock(sk);
-@@ -1269,9 +1270,22 @@ static int l2cap_sock_recvmsg(struct socket *sock, struct msghdr *msg,
- 	    pi->chan->mode != L2CAP_MODE_EXT_FLOWCTL)
- 		return err;
- 
--	lock_sock(sk);
+-	/* Keeps l2cap_put_ident() from releasing ident before we do */
+-	lockdep_assert_held(&conn->lock);
 -
-+	/* Returning credits must be serialized with the RX path. Once set,
-+	 * chan->conn is held until the channel is destroyed.
-+	 */
-+	l2cap_chan_lock(pi->chan);
-+	conn = pi->chan->conn;
-+	if (conn) {
-+		l2cap_chan_unlock(pi->chan);
-+		mutex_lock(&conn->lock);
-+		l2cap_chan_lock(pi->chan);
-+	}
- 	l2cap_publish_rx_avail(pi->chan);
-+	l2cap_chan_unlock(pi->chan);
-+	if (conn)
-+		mutex_unlock(&conn->lock);
-+
-+	lock_sock(sk);
+-	ident = l2cap_get_ident(conn);
+-
+-	l2cap_send_cmd(conn, ident, L2CAP_LE_CREDITS, sizeof(pkt), &pkt);
+-
+-	/* L2CAP_LE_CREDITS has no response so the ident is never released by
+-	 * l2cap_put_ident() - release it right away, otherwise the tx_ida
+-	 * range is exhausted after 254 packets and from then on credits are
+-	 * sent with the invalid ident 0, which some remote stacks ignore,
+-	 * stalling the channel.
++	/* L2CAP_LE_CREDITS has no response so it uses the reserved ident rather
++	 * than one from conn->tx_ida, which would have to be released right
++	 * away or would be exhausted after 254 packets, and could otherwise
++	 * collide with the ident of a request still outstanding. A reject of it
++	 * can't match any request either.
+ 	 */
+-	if (ident > 0)
+-		ida_free(&conn->tx_ida, ident);
++	l2cap_send_cmd(conn, L2CAP_IDENT_LE_CREDITS, L2CAP_LE_CREDITS,
++		       sizeof(pkt), &pkt);
+ }
  
- 	/* Attempt to put pending rx data in the socket buffer */
- 	while (!list_empty(&pi->rx_busy)) {
+ void l2cap_chan_rx_avail(struct l2cap_chan *chan, ssize_t rx_avail)
 -- 
 2.53.0
 
