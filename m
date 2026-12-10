@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914499;
-	b=aYSk1Xc3k5Viql6FaxeWrqciaGSOcfpp/iyw/8N02VBp5hvTsejLS7yTXlZSmLwIczXf
-	 GNZY1+Tq+w00jA9IwykQsEp2oVCS3gm1BNYa6A5s25am6/B9eR1a48TyOpi1lM6w+9tIm
-	 /3HKLLt5xwoN1MxyUKxEeTTyV+rZDwVWfZtiRfjeNDfLahj4t6zcFdRWUu7cZhVcpAlXF
-	 H0cvEkp3GVmMobKRhVKKM4OL6Leb4VXLNwh6i26SSX3SQVIP1Kc5pGONK3fmapMcNKpxV
-	 B9Mh3Bi1JIufxriNdx6XGTtwhteuoUQAGpTG/4gBfP9/GzhDkctBOMff1HyrN+SpFlQ==
+	t=1796914502;
+	b=kZQr5M40KkZH9PVsQfBFoj8N6iGvm1FeC1nrRgY1Xyv9dbXhVucHloAiqMczO3KpJtQY
+	 Z+KjOpz38qb8yAph5RQ6IPBwDdhZ3ctKSG4pe8xMCh+E7P9qXwg2QglDdR1tJsz8UqsrQ
+	 9Mzsk1GKZoXnCOhLecmQFEj9VrDIefsK3Qx/5d8ap5K3JUQYfC+kb1KqEfi6/d1mtOUvb
+	 XF50x/2CQCpjTvCSmJufS33Ctm2C4bweMTXCv5FQ9MN5oysTb+bDXvrhTFHX3vCxpGFH7
+	 61/hWspeD7DVQJVmfOnpKU5z/28U/1DCins/8gcDPC8nlJtN9MyiEJPJT6QzupuUOAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914499;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914502;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=6i4fTEQ0oaAWWup81s0FtnEE0dlMxr5U4RfyICO7V5k=;
-	b=OoKIhhfefdnSD4/egUURlhJytbE1XBi0ynT9YEJ2ciisZP4P6+X1g+hO/rGxnWKTFmbs
-	 EWDZyflFyjKGxrxhMWOEcikgETSI7QQvs4kiWE+1pJ0SFkg/D3hpboRF2ubm4ljqpAGvx
-	 rY2mFbMjeKtiJSx0xW1HrWGU1aei379I/n+TyXWnAk7G7GSWI0e9Y4RoHhNNToG6M5q4X
-	 kR8qga7Fle2IOePI8MLEVdKiF3uxS3D57XqVL7FDle4ypT21LYC0I3ED7/tTqeAEnM6ls
-	 wBL8jps3y+GHpG3ccmIHDBxBjJc4th7sAyCA5azViNbokb4nqFBf84Wkg2Il0gFdTwg==
+	bh=6v6cugZxnOSqjDxy1kAJtwlU3NX1hphOe/62XTZ3NY0=;
+	b=UJl92QSODr6mpPdNu79OEkVrb9qqUpQYTVyUWXv7CDs3y5+UJ/ppncfMxVEoNCmh8B/w
+	 LwU1BbrHlFhsV10siHHTcybZLdfGPlFjncdvmvSRsHiF9t70bUZGufR+LTyBcd4XQR5hb
+	 oYBaasxwhyvqztYh5I/rwWBOJCVqSyWkNaYGrslqiJL07Bs2WXEnw9EduZmJcQFxY6vPT
+	 bG+kKgWHoljBzNYLkgAnWAoR9FT9MeMIZ0XIt12z9VODfV+gscFzahylou5F2z+ai3ioC
+	 sTOD61QuFiSlqOomq/iIEpVpHLSrylXZjG9KrNmjUb4pKp7/JmfDZPwIt1s+G1aO2yg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yqwlXaMa;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H+2qVyXV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 588BE606A32E;
-	Thu, 10 Dec 2026 14:54:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21BAE606A31A;
+	Thu, 10 Dec 2026 14:55:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yqwlXaMa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ACE9D1F00A04;
-	Thu, 10 Dec 2026 14:54:58 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H+2qVyXV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 77CE61F00936;
+	Thu, 10 Dec 2026 14:55:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914499;
-	bh=6i4fTEQ0oaAWWup81s0FtnEE0dlMxr5U4RfyICO7V5k=;
+	s=korg; t=1796914501;
+	bh=6v6cugZxnOSqjDxy1kAJtwlU3NX1hphOe/62XTZ3NY0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=yqwlXaMaescWdArzOGvq7cOiOcSDjNJbUCLUZGbElNKTWY35SKDz/ybmMbzN4AE+O
-	 pXeITWbfY46BaRCeP9WHgjnyNdrwHYeEQOuKbOSDdLocbcYE7SZuB1jyrxQc5rqZyq
-	 ALqDNwZ7RyL0qNLVhbnvVXNoeoc7GvpY6wNsDZwQ=
+	b=H+2qVyXVvSrlrUN0hAzdcLx7CsDQMkCTozc/GU3c3ixPyrGpr7jgUWf6ke9X2YI2d
+	 GAeYWe3fPtAldXSfCxpjMWlb8vhy7YLg8L6sgpeLwxO2y7lKQ92uCdWs8UMzjXF2aP
+	 P2bWkWBhFtT4E1JsfITqdrldD4grvSqwnrdRYJJA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Raag Jadav <raag.jadav@intel.com>,
-	Mallesh Koujalagi <mallesh.koujalagi@intel.com>,
-	Matt Roper <matthew.d.roper@intel.com>,
+	Martin Hodo <martin.hodo@intel.com>,
+	Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>,
+	Jesus Narvaez <jesus.narvaez@intel.com>,
 	Matthew Brost <matthew.brost@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 289/592] drm/xe: Unplug the drm device on probe failure
-Date: Thu, 10 Dec 2026 14:36:00 +0100
-Message-ID: <20261210134039.776141996@linuxfoundation.org>
+Subject: [PATCH 6.12 290/592] drm/xe/guc: Reject a duplicate deregister-done G2H
+Date: Thu, 10 Dec 2026 14:36:01 +0100
+Message-ID: <20261210134039.800280517@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -70,42 +70,53 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Raag Jadav <raag.jadav@intel.com>
+From: Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>
 
-[ Upstream commit 4051da01a53317543a43efd3721349ac52644353 ]
+[ Upstream commit a8b342430e3529cb1773be45115a708213430517 ]
 
-Currently, xe_device_probe() failure unregisters the drm device
-but doesn't unplug it. This is problematic for code paths that rely
-on drm_dev_enter/exit() until the respective cleanup actions are
-triggered on probe failure.
+The registered bit is cleared by the first deregister-done, but the
+guc_id is only freed once the deferred destroy work has run, so there is
+a small window of time where a duplicate deregister can go through
+before the guc id is freed. Add an additional check to block a duplicate
+deregister.
 
-Explicitly unplug the drm device on probe failure and fix this.
+Discovered using AI-assisted static analysis confirmed by Intel Product
+Security.
 
-Fixes: 60bfb8baf8f0 ("drm/xe: Unregister drm device on probe error")
-Signed-off-by: Raag Jadav <raag.jadav@intel.com>
-Reviewed-by: Mallesh Koujalagi <mallesh.koujalagi@intel.com>
-Link: https://patch.msgid.link/20261126100446.2167521-1-raag.jadav@intel.com
-Signed-off-by: Matt Roper <matthew.d.roper@intel.com>
-(cherry picked from commit 6bb1ece53033f46dcdc83c83e1bd405b3572168f)
+Reported-by: Martin Hodo <martin.hodo@intel.com>
+Fixes: dd08ebf6c352 ("drm/xe: Introduce a new DRM driver for Intel GPUs")
+Signed-off-by: Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>
+Reviewed-by: Jesus Narvaez <jesus.narvaez@intel.com>
+Link: https://patch.msgid.link/20260908231854.1218934-5-umesh.nerlige.ramappa@intel.com
+(cherry picked from commit aa3a67aa98495200ef8ad5e765907954c7673f77)
 Signed-off-by: Matthew Brost <matthew.brost@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/xe/xe_device.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/gpu/drm/xe/xe_guc_submit.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/xe/xe_device.c b/drivers/gpu/drm/xe/xe_device.c
-index 3ce5bf902f700..a5b15bf6f25af 100644
---- a/drivers/gpu/drm/xe/xe_device.c
-+++ b/drivers/gpu/drm/xe/xe_device.c
-@@ -783,7 +783,7 @@ int xe_device_probe(struct xe_device *xe)
- static void xe_device_remove_display(struct xe_device *xe)
- {
- 	xe_display_unregister(xe);
--	drm_dev_unregister(&xe->drm);
-+	drm_dev_unplug(&xe->drm);
+diff --git a/drivers/gpu/drm/xe/xe_guc_submit.c b/drivers/gpu/drm/xe/xe_guc_submit.c
+index ed95176b0e1e8..d93db036cf765 100644
+--- a/drivers/gpu/drm/xe/xe_guc_submit.c
++++ b/drivers/gpu/drm/xe/xe_guc_submit.c
+@@ -1992,8 +1992,15 @@ int xe_guc_deregister_done_handler(struct xe_guc *guc, u32 *msg, u32 len)
+ 	if (unlikely(!q))
+ 		return -EPROTO;
  
- 	drm_dev_unplug(&xe->drm);
- 	xe_display_driver_remove(xe);
+-	if (!exec_queue_destroyed(q) || exec_queue_pending_disable(q) ||
+-	    exec_queue_pending_enable(q) || exec_queue_enabled(q)) {
++	/*
++	 * The registered bit is cleared by the first deregister-done, but the
++	 * guc_id is only freed once the deferred destroy work has run, so the
++	 * lookup above still resolves in between. Checking it here makes a
++	 * duplicate notification an error rather than a second destroy.
++	 */
++	if (!exec_queue_registered(q) || !exec_queue_destroyed(q) ||
++	    exec_queue_pending_disable(q) || exec_queue_pending_enable(q) ||
++	    exec_queue_enabled(q)) {
+ 		xe_gt_err(guc_to_gt(guc),
+ 			  "DEREGISTER_DONE: Unexpected engine state 0x%04x, guc_id=%d",
+ 			  atomic_read(&q->guc->state), q->guc->id);
 -- 
 2.53.0
 
