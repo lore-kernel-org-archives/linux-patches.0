@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911563;
-	b=grRHnGZ1OZk60ThtLH1LwR6wgMR8IJiFEv/Q3GIUoVcyZ7sZkUge0rqxUCDsqj2F/TZb
-	 rfPsQdZXkybUam1jFQZFTxUJcRrdji+QBePGd+3A6nMN4bV228kY3tWV9Mg1O01mp0ps6
-	 wE0vYSkAeKPkIbbLmp4z+y+qCb26NGoU96sD0fNQExBmTgrPeX/9IYlDK2+DlakRnBGTL
-	 7Z3YEAbwB1sG3Edqf88z6NOaXX+WdGq3V6eve+Uh2fFYuIGOb8avfMwJYq28pSYTe6KLg
-	 /D+eTZFWKPqg69k4f17rlDTKzCIZXJBHD4gn9xTSpQy3OO4ETY3GKpyKFyr0mG0ymgg==
+	t=1796911565;
+	b=dkk0zkglejxL9Fv29XF7VRNqy886wp6EnKCTOgWQ9Pv5YYNEEq381Sa4m9hoU0/X4MXh
+	 g8WgX2AWEAD4MUiaSc6qUkwzwTMCNhLNAdzYf2ayFVOhR+8COdqLz1S48DcvLSt+QO5/L
+	 aP/IXF/Gd36c3BFQLYju7mDQuk7gPe1B2dGqM8gwoAEL1+Zd46tWWauvIrZHzKhr0WY/+
+	 vJxKBvCKhU2XU4YBdw+q+bhb7d+fin1Vj6sRq163gy+bASIHMvnsqiuwx9sKKw5cp45Y9
+	 CwQ6FNfqdxS907D9nXGxERVZFiH8BMluNYQAb762VkZ6Vl4Cr20ezqz3r6RnduwxDrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911563;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911565;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=2yPLkkgduiYozIXBI5WS6Q1nX8uHXle1eqg+styqn3w=;
-	b=xnMfWo0qb4WntHVJ92K2EXzNpRAnsFLWUculPmAaZKanIbKB+6P6QD23MA18FhfICKer
-	 dbUICw+hZUSQwCEXjg+8aXYMIK0qJAkJ49sVC5IqW0selLhpFsMGqLEmVZg9/9qrkpLrx
-	 MzEVfNIMtcdMHuyA1wLG1SunFwhw+77Ewt28zihZskFEqze9cq9ib9LpCO2bjVg6E0Tow
-	 iAvJEGcfWx6XHekMHh4QlI0kDdsNpceSGUdAcVxTmd5j1/8ZLQzKpPpTZSSqdkcKGcbuK
-	 sY5NzrzFl+3rTSZo40qS26KE/DDFQ+VK8/YlcDvAExk1bOv8IIjJGYoiz6/oq/pxS8g==
+	bh=e5bg74gUGry+rEvPIFl14CmqfgxfSphzc8f9jGG21uA=;
+	b=5mczxgccqe7FKChb0m4XHTIdCURQ1P4gUh1PwZRSLY7vCaXbT5P/1MApS+ExMqACSzuc
+	 DYQ3jgTik/BKb05Yx3O75OOH1vpzl8EzZJVubSsHp3IAdkkixlAssXNGOOI+mDabPcwVM
+	 gjM6Xr6vIP1DsWXPs44s6Y5HqDBLciba2bYVHAPbmwQekC7SszGRnmxjFxprgm1bBn76N
+	 ZfLexKzC+nXer0ntaaQg6YqbA04Ls905pTPEcrmsO9QTtFNUofQrAtPcZ4vZ3Wj4bOskz
+	 6bik7WxX09IzQez1hCMKBqmsxbDCy0cFcAFEo1f9DFslx7UgV6SNouTmCrl9omW8Nmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tjFwnyJw;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tQ1EzUSP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14BC6606A327;
-	Thu, 10 Dec 2026 14:06:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D254F606A6BD;
+	Thu, 10 Dec 2026 14:06:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tjFwnyJw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 959F91F00A20;
-	Thu, 10 Dec 2026 14:06:02 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tQ1EzUSP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 324EA1F00A10;
+	Thu, 10 Dec 2026 14:06:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911562;
-	bh=2yPLkkgduiYozIXBI5WS6Q1nX8uHXle1eqg+styqn3w=;
+	s=korg; t=1796911565;
+	bh=e5bg74gUGry+rEvPIFl14CmqfgxfSphzc8f9jGG21uA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=tjFwnyJwDdyIOANTZ3lLVtg1p9VFqmFM84kfS4Ml9Lf6So86HEkQsV9FvURq6MXCR
-	 Z44sKgWY2W9UfI6zWbonwRG9Z8BX+a6HLMJEEnLzBOUOxs1mAXl0REQ6PTLRoQUOuS
-	 O51/6fUzjIrjIJRFc9kTsvN+jGYpK644PGpzux/8=
+	b=tQ1EzUSPbPyTGMCSzwfoV/dNdkHmS0PS6V7ReXIP5YbziOzqeRP5R1RzZSF4TE1Cp
+	 9477uw/ZP9Mx8dGP+a2wmiTekEBjcWynbFXV/udKMS4DpyATLYHQlEWqg/bkjW5boL
+	 f3cm+WfddZOlA17wwPQYSfdSNHEoh3zM2Yzug2Sg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable@kernel.org,
-	Fabrice Gasnier <fabrice.gasnier@foss.st.com>,
-	Thinh Nguyen <Thinh.Nguyen@synopsys.com>
-Subject: [PATCH 7.3 492/509] usb: dwc2: wa for isoc packet tx fifo flush at periodic frame boundary
-Date: Thu, 10 Dec 2026 14:40:39 +0100
-Message-ID: <20261210134036.405270499@linuxfoundation.org>
+	stable <stable@kernel.org>,
+	Minas Harutyunyan <hminas@synopsys.com>,
+	Josef Bacik <josef@toxicpanda.com>
+Subject: [PATCH 7.3 493/509] usb: dwc2: wait for the TT clear in endpoint_disable
+Date: Thu, 10 Dec 2026 14:40:40 +0100
+Message-ID: <20261210134036.431592174@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -68,65 +68,68 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
+From: Josef Bacik <josef@toxicpanda.com>
 
-commit 8f89357faa07f99e1b5a9e5a0a92357e29c3e6f1 upstream.
+commit 826d8fe80db5450d5f526d57f33eaf3111428cca upstream.
 
-If an isochronous packet is still being transmitted, when the end of
-periodic frame interval elapses, using dma desc on dwc2 controller,
-the device wrongly flushes the pending packets from the tx fifo.
-This can lead to a huge packet is sent on the bus, leading to the host
-finally reset the bus, and re-enumerate it.
+When a split transaction fails, dwc2_hc_handle_tt_clear() sets
+qh->tt_buffer_dirty and calls usb_hub_clear_tt_buffer(). The hub driver
+stores urb->ep in its list and hub_tt_work() hands it back to
+_dwc2_hcd_clear_tt_buffer_complete() after the CLEAR_TT_BUFFER request to
+the hub, which can take up to a second if the hub does not answer.
 
-Workaround it by tuning the periodic frame interval limit from 80% to 95%,
-on the affected cores (2.70a to 4.00a). It makes the issue very unlikely
-to occur.
+Nothing keeps the endpoint until then. dwc2_hcd_endpoint_disable() only
+waits for the QTD list to drain and frees the QH. If the full or low
+speed device is unplugged, usb_disconnect() goes on to free the
+usb_device and its configurations, which hold the struct
+usb_host_endpoint. The callback then reads ep->hcpriv from freed memory
+and, if it is not NULL, clears a bit in whatever it points to. A change
+of the configuration or altsetting only frees the QH, under a callback
+which has loaded ep->hcpriv without the lock.
 
-Fixes: 540ccba08599 ("usb: dwc2: gadget: Start and complete DDMA isoc transfers")
-Cc: stable@kernel.org
-Signed-off-by: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
-Acked-by: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
-Link: https://patch.msgid.link/20261104-dwc2-fifo-fixes-v2-v2-2-2bb13820f662@foss.st.com
+A device which contains a hub can provoke this: fail a transaction of
+the downstream device, report its disconnection and hold back the answer
+to CLEAR_TT_BUFFER.
+
+The HCD has to wait, like ehci_endpoint_disable(),
+xhci_endpoint_disable() and fotg210_endpoint_disable() do. hub_tt_work()
+calls the callback for every entry, also if the request failed, and
+hub_quiesce() flushes the work, so the wait ends.
+
+Fixes: 7359d482eb4d ("staging: HCD files for the DWC2 driver")
+Cc: stable <stable@kernel.org>
+Cc: Minas Harutyunyan <hminas@synopsys.com>
+Signed-off-by: Josef Bacik <josef@toxicpanda.com>
+Link: https://patch.msgid.link/20261027-llm-usb-v1-19-b9751ddb9c7c@linuxfoundation.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/dwc2/core.h   |    1 +
- drivers/usb/dwc2/gadget.c |   15 +++++++++++++++
- 2 files changed, 16 insertions(+)
+ drivers/usb/dwc2/hcd.c |   15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
---- a/drivers/usb/dwc2/core.h
-+++ b/drivers/usb/dwc2/core.h
-@@ -1108,6 +1108,7 @@ struct dwc2_hsotg {
- 
- 	/* DWC OTG HW Release versions */
- #define DWC2_CORE_REV_4_30a	0x4f54430a
-+#define DWC2_CORE_REV_2_70a	0x4f54270a
- #define DWC2_CORE_REV_2_71a	0x4f54271a
- #define DWC2_CORE_REV_2_72a     0x4f54272a
- #define DWC2_CORE_REV_2_80a	0x4f54280a
---- a/drivers/usb/dwc2/gadget.c
-+++ b/drivers/usb/dwc2/gadget.c
-@@ -3447,6 +3447,21 @@ void dwc2_hsotg_core_init_disconnected(s
- 	if (hsotg->params.ipg_isoc_en)
- 		dcfg |= DCFG_IPG_ISOC_SUPPORDED;
+--- a/drivers/usb/dwc2/hcd.c
++++ b/drivers/usb/dwc2/hcd.c
+@@ -1993,6 +1993,21 @@ static int dwc2_hcd_endpoint_disable(str
+ 		}
+ 	}
  
 +	/*
-+	 * WA for Device Flushes Ongoing ISOC IN Packet at End-of-Periodic-Frame Boundary.
-+	 * Once passed the end of periodic frame, and the controller is transmitting an
-+	 * ISOC IN packet, the device flushes the transmit FIFO. Tune periodic frame
-+	 * interval to 95% instead of 80% to avoid it.
++	 * The hub driver still has a pointer to the endpoint. Wait until it
++	 * has called _dwc2_hcd_clear_tt_buffer_complete().
 +	 */
-+	if (using_desc_dma(hsotg) &&
-+	    ((hsotg->hw_params.snpsid >= DWC2_CORE_REV_2_70a &&
-+	      hsotg->hw_params.snpsid <= DWC2_CORE_REV_4_00a) ||
-+	     hsotg->hw_params.snpsid == DWC2_FS_IOT_REV_1_00a ||
-+	     hsotg->hw_params.snpsid == DWC2_HS_IOT_REV_1_00a)) {
-+		dcfg &= ~DCFG_PERFRINT_MASK;
-+		dcfg |= DCFG_PERFRINT(DCFG_PERFRINT_LIMIT);
++	while (qh->tt_buffer_dirty) {
++		spin_unlock_irqrestore(&hsotg->lock, flags);
++		msleep(20);
++		spin_lock_irqsave(&hsotg->lock, flags);
++		qh = ep->hcpriv;
++		if (!qh) {
++			rc = -EINVAL;
++			goto err;
++		}
 +	}
 +
- 	dwc2_writel(hsotg, dcfg,  DCFG);
+ 	dwc2_hcd_qh_unlink(hsotg, qh);
  
- 	dwc2_hsotg_init_fifo(hsotg);
+ 	/* Free each QTD in the QH's QTD list */
 
 
