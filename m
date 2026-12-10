@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915684;
-	b=jZINLyyfxEFaqHhVLQd4297EwLylPAq0bCJX6X/HRunxPvtE4sM+KStxQOqW9C6qVGmd
-	 mIHVTnW9Gxibc4MpO+9DiyMbzGmwLQ7+toNeeeUlUJFFC3Ber8fanoC/M3x0RSqogvKe5
-	 xMqQoYaKw6Xl4h4eAZ6ezGIyGvFGM1xmgGnZc6h2ZZXJeojTpbs4SDap1qQMNUeV3Ynre
-	 0/AcM272KHGY4bIx77Yxt47A0xB9iNfhNXb8AKn+SYyf+QuXlGCZzJA8bEAjfHnD926cU
-	 TqiLBuzmrb22JYrhcfu91E3quq6+nvAJvhIHMeoSSKQAQ6FzmYuf/so6nJs0eE0BoEQ==
+	t=1796915687;
+	b=pL0xkRw9/N6EJrZU28A3mmdEtxI6nxUQq3Uj8/7DDC90rHdwy/43zI8VqLivkktgJEZ3
+	 lWG4EdqwYgxtzQQ7f9NoQEc3TMSUFLrKHiNxNbRqfOfDxrvseqGGuiKEoEpmRZrfHLtOv
+	 0zD+ZRTvC2IDbfh+bnwUyO0fXclK8Ivi3L9SLb4AlcCVTFdhNrBE8xQIffufuRcCYUCI1
+	 ho4NTrZ/HY8QSfhY9p+Ok/6iBfRXa7oZOA7IlT9S/Gy1gYrqOBgKGSnh8O08dRAYxQWrV
+	 JGyN9oNr2cDL365CGq5bRnd/J8E+nI3os01NN4ZhuqsuYiVKa80QTI64g3maze2mokw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915684;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915687;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Q3Wz6ZS3om1uVrPH4FCx7qiKsQq22TthJKsVGbPOMiQ=;
-	b=g4SlkECEzZg8WfoUdMTxh0HTyKCbQgDiqpRuFNsc0cqv6MH23lUOf//8MM/+imRvUuIB
-	 BkVCb/TB2tgmfJBAIrkcfk668I23hWqSIiqx0VvSVrqncyp78DnO++r/JmtMRCY5293J1
-	 XO1k8O3kdIRxVYruKypt3QsUvFOnt9z8sCLDJ491QfIeSc3pYXl9LfBEF60OYhfPNfQGr
-	 FqZhlKv7nwg1ih/FbWh+mBr662dzPyN4/5aE6eUHqnjj2gkFpIj8zdfkIXfBRTI0kMSa6
-	 ltRIOmRX4+gv9eiP6kP7lQLp5JNou3Xw6C6oz/C93VIUTBRx6kEblpFMehokWZ50uxQ==
+	bh=oBmltvygVEkXaosOTAckA8dzP83NFvf24Xd8cpNFA6g=;
+	b=Zz1ag8W4JxF6BOMfmwBiN4fzwzZELrJL//dFAezC0/zWT7obavwdkVaqDr6rZQ/JDn/j
+	 59FzwqguMVztVSU5vXdSoC3oMKrrQ/BSIgYKh9A6CNp8jQSYSoJzhnNCtc7+mJgAuOVYp
+	 KC9ooeijCl9T/lQ2ZvRnmIDnaOMWao936hQ9J5nKuEPwvXdnEuluwQOVLsTmVRc1qbKHu
+	 +JahkbDVDQN2LdhgRtl0hOktNH9OUGIeMrH79UG8D1ztAhCv2LDZfFtALMb5t0nQnRhVA
+	 z4195v/Cz4W2XPMSkSaudULTJqc53OErOofwIjdRW5r1xdcU1iSvo7XmCbrnV9vblZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EXjlGm1U;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rOvEyCTf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 764A3606A31A;
-	Thu, 10 Dec 2026 15:14:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5800F606A31D;
+	Thu, 10 Dec 2026 15:14:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EXjlGm1U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C78631F0092B;
-	Thu, 10 Dec 2026 15:14:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rOvEyCTf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9F0F1F0092B;
+	Thu, 10 Dec 2026 15:14:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915684;
-	bh=Q3Wz6ZS3om1uVrPH4FCx7qiKsQq22TthJKsVGbPOMiQ=;
+	s=korg; t=1796915687;
+	bh=oBmltvygVEkXaosOTAckA8dzP83NFvf24Xd8cpNFA6g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EXjlGm1UC1wZ7YzJtFJNVwekwsxQZmNyVRBwwNDLJnP+C+kreWyRfA8ntCDfk4Nbi
-	 7qw1YJy7La2O/YH1vLNQKA/qIIouJUeWLxBiE5a+ht2EqAjBQ5dEk7GIQTKJ4XEcZh
-	 VwbdEpbP1IWHRNZbTDH37SeSiSwd7yP/3fJcb1DU=
+	b=rOvEyCTfK8SN6/klMIeL4lCVz4bPhTeIo8fNiIxL08DW1ZWIfo/bA1tpbyo3h6MLZ
+	 H7zUVktY9Ue/nPh2cepFIboy8LofzGBTvUKnJMEACqI/QhXDd+hTz+FGuLJ8mIuXyc
+	 3Vr2h/5f6M7VriqJzzGJauYDIiD33MDXxT1U4FlA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kaixuan Li <kaixuan.li@ntu.edu.sg>,
-	Suyuan Wang <stevewong@hust.edu.cn>,
-	Martin Schiller <ms@dev.tdt.de>,
-	Paul Moore <paul@paul-moore.com>,
-	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH 6.6 120/502] net/x25: inherit the listening sockets security label on accept
-Date: Thu, 10 Dec 2026 14:34:28 +0100
-Message-ID: <20261210134026.389260559@linuxfoundation.org>
+	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Paolo Abeni <pabeni@redhat.com>
+Subject: [PATCH 6.6 121/502] net: add __sk_net_refcnt_upgrade() with a GFP mask
+Date: Thu, 10 Dec 2026 14:34:29 +0100
+Message-ID: <20261210134026.415785104@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -70,45 +68,71 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Suyuan Wang <stevewong@hust.edu.cn>
+From: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 
-commit c972b41fe1a548842a262f6ea2bc5efcf413c0a3 upstream.
+commit fc9aa6e5c0fa57edd281f9e892e300d5c25c5b28 upstream.
 
-x25_make_new() creates the socket that accept() returns by copying
-fields from the listening socket, but it never clones the listening
-socket's LSM security state -- there is no security_sk_clone(osk, sk).
-The accepted socket therefore keeps the security state that was newly
-allocated for it in x25_alloc_socket(), instead of inheriting the
-listening socket's security state.
+sk_net_refcnt_upgrade() gives a kernel socket a reference on its network
+namespace, with a netns tracker allocated with GFP_KERNEL. The next
+commit needs to do that for a socket created in atomic context: the
+child of a kernel MPTCP listener, created when an MP_JOIN request is
+accepted.
 
-Other accept paths (bluetooth, tipc, vsock, iucv) call
-security_sk_clone() for this. Do the same for X.25.
+Add __sk_net_refcnt_upgrade(), taking the GFP mask to use, and make
+sk_net_refcnt_upgrade() call it with GFP_KERNEL: no functional change
+for the existing callers.
 
-Found with a static analysis tool and checked by hand.
+The 'Fixes' tag here below is the same as the one from the next commit:
+this patch is needed to fix the issue introduced by this commit ID.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Fixes: 1729cf186d8a ("mptcp: create the listening socket for new port")
 Cc: stable@vger.kernel.org
-Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
-Acked-by: Martin Schiller <ms@dev.tdt.de>
-Reviewed-by: Paul Moore <paul@paul-moore.com>
-Link: https://patch.msgid.link/20261123-x25-v1-1-4432d3892f8b@gmail.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
+Link: https://patch.msgid.link/20261123-net-mptcp-misc-fixes-7-4-rc5-v1-7-278042217e8d@kernel.org
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/x25/af_x25.c |    1 +
- 1 file changed, 1 insertion(+)
+ include/net/sock.h |    1 +
+ net/core/sock.c    |    9 +++++++--
+ 2 files changed, 8 insertions(+), 2 deletions(-)
 
---- a/net/x25/af_x25.c
-+++ b/net/x25/af_x25.c
-@@ -605,6 +605,7 @@ static struct sock *x25_make_new(struct
- 	sk->sk_state       = TCP_ESTABLISHED;
- 	sk->sk_backlog_rcv = osk->sk_backlog_rcv;
- 	sock_copy_flags(sk, osk);
-+	security_sk_clone(osk, sk);
+--- a/include/net/sock.h
++++ b/include/net/sock.h
+@@ -1912,6 +1912,7 @@ static inline bool sock_allow_reclassifi
+ struct sock *sk_alloc(struct net *net, int family, gfp_t priority,
+ 		      struct proto *prot, int kern);
+ void sk_free(struct sock *sk);
++void __sk_net_refcnt_upgrade(struct sock *sk, gfp_t gfp);
+ void sk_net_refcnt_upgrade(struct sock *sk);
+ void sk_destruct(struct sock *sk);
+ struct sock *sk_clone_lock(const struct sock *sk, const gfp_t priority);
+--- a/net/core/sock.c
++++ b/net/core/sock.c
+@@ -2235,7 +2235,7 @@ static void __sk_destruct(struct rcu_hea
+ 	sk_prot_free(sk->sk_prot_creator, sk);
+ }
  
- 	ox25 = x25_sk(osk);
- 	x25->t21        = ox25->t21;
+-void sk_net_refcnt_upgrade(struct sock *sk)
++void __sk_net_refcnt_upgrade(struct sock *sk, gfp_t gfp)
+ {
+ 	struct net *net = sock_net(sk);
+ 
+@@ -2243,9 +2243,14 @@ void sk_net_refcnt_upgrade(struct sock *
+ 	__netns_tracker_free(net, &sk->ns_tracker, false);
+ 	net_passive_dec(net);
+ 	sk->sk_net_refcnt = 1;
+-	get_net_track(net, &sk->ns_tracker, GFP_KERNEL);
++	get_net_track(net, &sk->ns_tracker, gfp);
+ 	sock_inuse_add(net, 1);
+ }
++
++void sk_net_refcnt_upgrade(struct sock *sk)
++{
++	__sk_net_refcnt_upgrade(sk, GFP_KERNEL);
++}
+ EXPORT_SYMBOL_GPL(sk_net_refcnt_upgrade);
+ 
+ void sk_destruct(struct sock *sk)
 
 
