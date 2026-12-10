@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910435;
-	b=Z7jZse/3R7R9JgIG07XDKuo5sO+ke1569GZb5Ny2MjChvfAUUEvvm+BrOFOPQj14QKuq
-	 jiJOivtm3XeVoJgDRVK3sud/C6RxFkLIdvxR9wynjlLRVovgGnyXcBE73wpu6PsTkfXdz
-	 55QroAnlGsBhGJ5opf+jq3AN+VxWg+GFQ+o5fuWKVKGE+wi9Lx4e3hQPfimO3/pRcXqKm
-	 Hi/cHz/5QWYTPQffxLVlCSLLhOhWcj1ry11D8xq3L20oyTs8S7UFvJ+JT/errmue5R1x1
-	 KjuUTjOQBVQaartzplz+HNQ83OCjg/GF6CI5/FsnxfbpKlp4y+ZSn4sJrN3POTHEsEQ==
+	t=1796910438;
+	b=KpWXyHyV3Ulq0IXM/RTLRaqtSvWRhC0zuzeWleU2bIhXAzZygIZQN8qe+CGuBUXMTM8J
+	 QUcTeSLiDwiovRYUjM23FLYId5S8P4BW3O0obzefzOCDIYk1KigjvQk9P0nkF8SIZDVTY
+	 QMXjGfW+wsVCt/4/P1QyTXqJeKMzmMfC3PoGCKrbmQ6NVSSsRhNj5IK4eX/jdGXIEhAWU
+	 Ez8ldHzM/5AtXOecrEZ+6upy0M+jUNrajg4nZPHeheMj6bF8LDWNJthjNUdiXaLX/R/aJ
+	 RZ/mkIKivq+gm+F4/uQeXhhQdwzO29R0SYK5X4OowvJlsuWbx2ti9UgbIxepZ1GxJDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910435;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910438;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=BLX1cckfT0aUsmqIgd7H3lATvCkhNsnvC0N3mt875Es=;
-	b=2Wsry5BRUfxHbYhBkEC2kL0oRMakq0XOPIkYPsQ6vh1c/ZBQb9PlOMtb/wyu+SkFgvh8
-	 Qxg7ScqCS7JMbvgSk11gq3wH7V6jbqoSpACG9vMryDgz5VqnfXftPw1FXPR9DvesB1nIP
-	 H0KjxU3rve+8wR+txtFfINSLPnHP+NM/902B7DSVNiRGMT/S6/nu/IsENmAbRr4EUpSOo
-	 hi82pFb9EWPmSZYxQJstd76qhEzC4KdEDtfh3Xdh2fQ1gteMAHNBDg64dBeHNnu6RmcWm
-	 JRAeh6I3HoenlCjGSlUp9rOThUe3DUTJ1VNRDPCtSdjTAnxmpCF9G48i5N8SSIZupwA==
+	bh=E8ZOC+/0g9KnSSnLN15zH1jFv2aam7mScavd8/tClSg=;
+	b=q6e2XQyw8BNUQaQKlaK2gkXWR3FHhFHTv1k2+guy5XhZgxoPqt2Nf7n7qbh1hqrTgr5m
+	 Nyn5AbSDSs/w2qfR+lvQw3WYywzrjR+w2bjSAuweP4CB5k+ybu2ezSDTxQ6SPri33kFdf
+	 VZStu8/Ln1UbkqBnhWqwvRgIAaT9wSUpguMHdkSOYW7Qr/fmONioSaGyvFY7h9FYsw4Gl
+	 OSD+VRnrl4aEBxccy/qSqPVv/ye/nx3OG/sY2LqzxVSijgjSCX1DIItsde/9KVxZqgRFc
+	 RHE/CsLa8ZUe+Bwf2CVQPXlhbZhfD3h89URkNFelJq/HfCoNJDT+2fPn6A3EeAF3ssA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lDr6W6cA;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gyQxaJOX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87DF9606A31D;
-	Thu, 10 Dec 2026 13:47:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B37D606A31A;
+	Thu, 10 Dec 2026 13:47:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lDr6W6cA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5A221F0092B;
-	Thu, 10 Dec 2026 13:47:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gyQxaJOX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2CB41F0092B;
+	Thu, 10 Dec 2026 13:47:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910435;
-	bh=BLX1cckfT0aUsmqIgd7H3lATvCkhNsnvC0N3mt875Es=;
+	s=korg; t=1796910438;
+	bh=E8ZOC+/0g9KnSSnLN15zH1jFv2aam7mScavd8/tClSg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lDr6W6cAEc36PLvxdZFnNPm6XEdulk6ssKFyvNxINV+zqB2je0X4VIAYBrWYVGLg8
-	 uTDCAV3yy3mkQlmOcXXevHQJ/ThOYUY9c2/YDyoNAKR1aWEOBq3tnzQ6akOPZEAK5d
-	 h6HeE0Ybt2jaZ9551AOqyK7US7XD/O9KdtrGDUx4=
+	b=gyQxaJOXsI/+9tWf6CUuj824IwU+++FoSkpyZpCdyBruU/SF4BGs/u5oFcwqSQawd
+	 WS56w4vF0ggX9xCjx4+HYzEfko54ytomhqOE7+4xPhSYriYhLpnzWWowC6S4bi+HMN
+	 i3GAGT+RFHaFacwtXk7796sSX6s95VpLj6LMLzpY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Josef Bacik <josef@toxicpanda.com>,
+	Chris Mason <mason@kernel.org>,
 	"Gregory Price (Meta)" <gourry@gourry.net>,
-	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
 	Balbir Singh <balbirs@nvidia.com>,
+	Alistair Popple <apopple@nvidia.com>,
+	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
 	Chris Down <chris@chrisdown.name>,
 	"David Hildenbrand (Arm)" <david@kernel.org>
-Subject: [PATCH 7.3 111/509] mm/migrate_device: dont let go of the fault page
-Date: Thu, 10 Dec 2026 14:34:18 +0100
-Message-ID: <20261210134026.316992723@linuxfoundation.org>
+Subject: [PATCH 7.3 112/509] mm/migrate_device: fix ksmd oops on a migrated KSM page
+Date: Thu, 10 Dec 2026 14:34:19 +0100
+Message-ID: <20261210134026.343739586@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -71,103 +72,55 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Josef Bacik <josef@toxicpanda.com>
+From: Chris Mason <mason@kernel.org>
 
-commit 20365e376b05d942bd9196e5a4b0486470b04b55 upstream.
+commit 0f41c57aae7fb679e77e8a36f22acc34bc097fe8 upstream.
 
-When migrate_vma_split_folio() has split the folio of the fault page,
-the lock and the reference which the fault handler has taken are at the
-former head page.
+After a KSM page is migrated to device private memory, ksmd can oops,
+and KSM then stops until reboot. A process that maps the page can also
+loop in page faults when it next accesses the page.
 
-It then moves them to the folio which now holds the fault page, by
-taking a reference on and locking that folio, then unlocking and putting
-the former head.
+The problem arises because KSM doesn't know not to try to look at device
+private memory that does not exist in the direct map.
 
-split_folio() has unlocked the new folio and has dropped its own
-reference on it, so until folio_get() nothing but the page table entry
-holds it.
+In addition, ksmd skips all device pages when it scans, so it drops its
+rmap of a KSM page which was migrated to device private or device
+coherent memory.
 
-Only the mmap lock is held for read, which does not prevent another thread
-from zapping the entry with MADV_DONTNEED.
+Disallow migrating a KSM page to either by explicitly testing for this
+in __migrate_device_pages().
 
-If this happens the folio is freed which results in folio_get() taking a
-reference on a free device page, which the driver can hand out again at any
-time.
-
-In addition, folio_lock() can sleep here with the lock of the head page
-held.
-
-Utilise split_huge_page() which will leave the lock and reference at the
-fault page correctly.
-
-Fixes: 022a12deda53 ("mm/migrate_device: handle partially mapped folios during collection")
+Fixes: a5430dda8a3a ("mm/migrate: support un-addressable ZONE_DEVICE page in migration")
 Cc: stable@vger.kernel.org
-Signed-off-by: Josef Bacik <josef@toxicpanda.com>
-[ ljs: tweaked commit message ]
+Signed-off-by: Chris Mason <mason@kernel.org>
+[ ljs: tweak commit message, comment, also refuse device coherent ]
 Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+Acked-by: Balbir Singh <balbirs@nvidia.com>
+Reviewed-by: Alistair Popple <apopple@nvidia.com>
 Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Reviewed-by: Balbir Singh <balbirs@nvidia.com>
 Reviewed-by: Chris Down <chris@chrisdown.name>
 Tested-by: Chris Down <chris@chrisdown.name>
 Acked-by: David Hildenbrand (Arm) <david@kernel.org>
-Link: https://patch.msgid.link/20261113-mason-migrate-et-al-fixes-v2-6-50a2ed382b61@kernel.org
+Link: https://patch.msgid.link/20261113-mason-migrate-et-al-fixes-v2-8-50a2ed382b61@kernel.org
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- mm/migrate_device.c |   39 ++++++++++-----------------------------
- 1 file changed, 10 insertions(+), 29 deletions(-)
+ mm/migrate_device.c |    5 +++++
+ 1 file changed, 5 insertions(+)
 
 --- a/mm/migrate_device.c
 +++ b/mm/migrate_device.c
-@@ -87,39 +87,20 @@ static int migrate_vma_split_folio(struc
- {
- 	int ret;
- 	struct folio *fault_folio = fault_page ? page_folio(fault_page) : NULL;
--	struct folio *new_fault_folio = NULL;
--
--	if (folio != fault_folio)
--		folio_lock(folio);
--
--	ret = split_folio(folio);
--	if (ret) {
--		if (folio != fault_folio) {
--			folio_unlock(folio);
--			folio_put(folio);
--		}
--		return ret;
--	}
--
--	new_fault_folio = fault_page ? page_folio(fault_page) : NULL;
+@@ -1202,6 +1202,11 @@ static void __migrate_device_pages(unsig
  
- 	/*
--	 * Ensure the lock is held on the correct
--	 * folio after the split
-+	 * The lock and the reference of the fault handler stay with the
-+	 * folio which holds the fault page after the split.
- 	 */
--	if (!new_fault_folio) {
--		folio_unlock(folio);
--		folio_put(folio);
--	} else if (folio != new_fault_folio) {
--		if (new_fault_folio != fault_folio) {
--			folio_get(new_fault_folio);
--			folio_lock(new_fault_folio);
--		}
--		folio_unlock(folio);
--		folio_put(folio);
--	}
-+	if (folio == fault_folio)
-+		return split_huge_page(fault_page);
-+
-+	folio_lock(folio);
-+	ret = split_folio(folio);
-+	folio_unlock(folio);
-+	folio_put(folio);
- 
--	return 0;
-+	return ret;
- }
- 
- /** migrate_vma_collect_huge_pmd - collect THP pages without splitting the
+ 		if (folio_is_device_private(newfolio) ||
+ 		    folio_is_device_coherent(newfolio)) {
++			/* KSM does not scan or track device pages. */
++			if (folio_test_ksm(folio)) {
++				src_pfns[i] &= ~MIGRATE_PFN_MIGRATE;
++				goto next;
++			}
+ 			if (mapping) {
+ 				/*
+ 				 * For now only support anonymous memory migrating to
 
 
