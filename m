@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913957;
-	b=kMkoprG36oGsX6TU7BeB6342DLfxSKoTwD5t5fQ4WIbmYPo+hr+5tGdbvRQ6yZVaT16w
-	 YazoAiiOMIjO9yuaNh0agQsWqkGJ2xL3TnZpfm7LbK2qyo3A/IBHnsKFKmIPjEdY3i5sE
-	 aWFHyngN+0vzFZOL9EnUhCgXsplcPeT6eIsKuyGXRP3+eYq7WevU2ol9gbbMDBr9T5rjX
-	 hpRRc4ESBKPE3e6V8pneXUGGrUnrXFjumxsyykdxGQ/IRbom8ummpNPBGB93nR3OiQsM4
-	 zCugmGsWgMNsfXpHTvby3i0F32R4P6FVuQNzFjhCB+ogC/yDaUgh2YC8wIP5yxg4JLQ==
+	t=1796913960;
+	b=cfXDv47NLWZMH70rndl2k3FjuoTNnaMS50eNSKQkqMdCwzgHx8uwOZ646c+lQ7aqzAun
+	 W/ob6FgL6W1kb3mA/EMImey2CD51S0xO3k2/+1JaL3+KM+6mHHJ2MZhV/Y/hmJchbOcSv
+	 np7OPEueY/rMV6+hkrEdNe4bezX8nJsvMxPDb5WgrwbLOZldRB2nKFH8Xh58r7YtN2zdz
+	 Usq89G9Y+/xdxLg30clBY5wv9ir3I7B4qUgf+4tH1RhISEPpJ0uDk0yRVpY7KRsKybPxQ
+	 aKmUOywTcZ+//UqcrTfhCROaQB7JnteSGqbjD2MX96qy1upXdSJQCPrFHdLRXcOmnEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913957;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913960;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=7ieQnu1/jOc9qskP6n04GNkbVIXUhcDxgPaRyrUAE+Q=;
-	b=nfkKayYphtxPuh18CrUQqLKQDxHWtsOfHscyl8reSniSkS8BUUdzj0+gFfLjqzLSqwMw
-	 eM7tfg+z9w/VupM++0lXhXkNKVxOilDKE2nOg/N43fHTcdsM8ms7aOdY7w03ZxCOGzcBO
-	 C8pfPuzPveJLZsYLtv1gzH6t58AW/KiilQI6GU+hmJppWhj/o9aVZRPkJ8PZJtRzU7tI6
-	 xnUvGisSRqmC7H9j+XszVW7gUoaNSTwlWB4X+F9xfJBj6wjxyWcTE/fa/jM4v8YC9sCu0
-	 As2bUzhm7AhjLtaqUO0DFBbdyBYYjTvVsBOniIJmODYhI0jJLkZoK3jJS9ghrr/ERIw==
+	bh=I9Ylo7Paaq9doNruGkaQcx2hMRwFxLc9EfzHzYF+KAs=;
+	b=wvcBrulJDtFzDdzTgUdWx3lUlvyrY3iw41FljBA4W+5qQF0JuWRv+M5AXZdrYUt20Z/B
+	 exBWVCrejHzCZ3BgT1SwjL3H/cFFYsMAZbw3JhljgyLNF4ZFuqXfmKhB35jrXo3c1tGw2
+	 9P14KxNCHsEBpRlBkXdtPDuhNr1dJNVHwiTdplOFXHreFG60anqJzHMoBFlOBrL7h1YVa
+	 6qvckBtxkrxjZ2cx6UDaLf79J8+Y4MsMfhpZgC6eurg5NmfOi+Rw10Du+AAF7JPYm71Hj
+	 HZMp74DzRLoO59uSwzqAmn+uiJKPZP7Kr+AeJnwhL+EW/HhHMMKQUA8E3mkoDjBWmLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Nj4xnF6w;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pKCG1Vy1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B032606A31A;
-	Thu, 10 Dec 2026 14:45:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D3AC606A31A;
+	Thu, 10 Dec 2026 14:46:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Nj4xnF6w
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98BC01F0092B;
-	Thu, 10 Dec 2026 14:45:56 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pKCG1Vy1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 73BDE1F0092B;
+	Thu, 10 Dec 2026 14:45:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913957;
-	bh=7ieQnu1/jOc9qskP6n04GNkbVIXUhcDxgPaRyrUAE+Q=;
+	s=korg; t=1796913960;
+	bh=I9Ylo7Paaq9doNruGkaQcx2hMRwFxLc9EfzHzYF+KAs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Nj4xnF6wuzVTJNg9G0RpNXle6qDaKtSCdEx8gPjbDsbTgcyJNTdO8RzLZsFdABJ+R
-	 j1AY7WjCmrnWj/yME8dtxA1IUiTfZO3dvuIfj8gvIJOKmQgdSBoZ+JkvbA2yRGtqCb
-	 LfKFw7dA9Eave7jtOFBPemt5QoW7J0knipvrW1o8=
+	b=pKCG1Vy1WdZ7pqNhso2hmHR6aasnXeGAzkwS34AVtgaFhBCbyebAo0Xw5Qsy+49vn
+	 G0edKBaJGZG74BJ+6VAxQjkvVm7D3DaeDv7gsNyRsTtCKncsoDCXEE7J6ecU+e6+1F
+	 XsdBpKgsno709gz2OrTM6paSbxgLI7MTe/wQBvgI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Zack Rusin <zack.rusin@broadcom.com>,
-	Ian Forbes <ian.forbes@broadcom.com>,
-	Sasha Levin <sashal@kernel.org>,
-	Zero Day Initiative <zdi-disclosures@trendmicro.com>
-Subject: [PATCH 6.12 059/592] drm/vmwgfx: validate backup buffer size in command buffer processing
-Date: Thu, 10 Dec 2026 14:32:10 +0100
-Message-ID: <20261210134033.860400740@linuxfoundation.org>
+	Sashiko <sashiko-bot@kernel.org>,
+	Anton Lundin <glance@ac2.se>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.12 095/592] hwmon: (nct6775) Fix target temp and tolerance for NCT6106/6116/6126
+Date: Thu, 10 Dec 2026 14:32:46 +0100
+Message-ID: <20261210134034.807579272@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -69,92 +69,62 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Zack Rusin <zack.rusin@broadcom.com>
+From: Guenter Roeck <linux@roeck-us.net>
 
-[ Upstream commit c1e6267b9dd3e04f9dc29e500414cc4fc237dec1 ]
+[ Upstream commit 73d857b33cdfaf35f8d3f833b36745d91c18db13 ]
 
-vmw_cmd_res_switch_backup lets userspace bind an arbitrary MOB to a
-resource without checking that the MOB is large enough for the resource's
-guest_memory_size. The dirty-tracking bitmap is allocated based on the
-MOB size, but later accessed using the (larger) surface size, causing an
-out-of-bounds write in the bitmap that corrupts adjacent slab memory.
+In nct6775_probe(), the nct6106, nct6116, and nct6126 chip cases leave
+target_temp_mask, tolerance_mask, and speed_tolerance_limit
+zero-initialized.
 
-Add a check that backup_offset + res->guest_memory_size does not exceed
-the buffer size before allowing the backup switch.
+As a result, reading pwm*_target_temp from sysfs always returns 0,
+writing to pwm*_target_temp, pwm*_temp_tolerance,
+pwm*_crit_temp_tolerance, or fan*_tolerance clamps user-supplied values
+to 0, and pwm_update_registers() fails to clear existing tolerance bits
+in REG_FAN_MODE when updating fan control modes.
 
-DX shaders and stream outputs never set guest_memory_size, and both were
-allocated with kmalloc(), so the check would read uninitialized memory for
-SVGA_3D_CMD_DX_BIND_SHADER and SVGA_3D_CMD_DX_BIND_STREAMOUTPUT and could
-reject valid binds. Allocate both with kzalloc() so their
-guest_memory_size is 0 and the check only bounds the offset.
+Initialize target_temp_mask to 0xff, tolerance_mask to 0x07, and
+speed_tolerance_limit to 63 for NCT6106, NCT6116, and NCT6126, matching
+the hardware register layout shared with NCT5525 and NCT6776+.
 
-Fixes: a97e21923b42 ("drm/vmwgfx: Hook up guest-backed surfaces")
+Fixes: 6c009501ff20 ("hwmon: (nct6775) Add support for NCT6102D/6106D")
+Fixes: 29c7cb485b32 ("hwmon: (nct6775) Integrate new model nct6116")
+Fixes: 437b3c2a4bdc ("hwmon: (nct6775) Add support for NCT6126D")
 Cc: stable@vger.kernel.org
-Reported-by: Zero Day Initiative <zdi-disclosures@trendmicro.com> # ZDI-CAN-34068
-Closes: https://lore.kernel.org/all/BYAPR01MB38301CFC012E873340F77E3D80662@BYAPR01MB3830.prod.exchangelabs.com/
-Signed-off-by: Zack Rusin <zack.rusin@broadcom.com>
-Reviewed-by: Ian Forbes <ian.forbes@broadcom.com>
-Link: https://patch.msgid.link/20261027031533.2241918-1-zack.rusin@broadcom.com
-[ sashal: adapted kmalloc_obj()/kzalloc_obj() allocation helpers to the older kmalloc()/kzalloc() with sizeof and GFP_KERNEL in the shader and streamoutput hunks. ]
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Link: https://sashiko.dev/#/bug/linux-76f191d0-4c79-4982-887e-e5c9a2ed7136
+Cc: Anton Lundin <glance@ac2.se>
+Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+[ sashal: dropped the NCT6126 hunk, NCT6126D support (437b3c2a4bdc) is not in this tree ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c      | 8 ++++++++
- drivers/gpu/drm/vmwgfx/vmwgfx_shader.c       | 2 +-
- drivers/gpu/drm/vmwgfx/vmwgfx_streamoutput.c | 2 +-
- 3 files changed, 10 insertions(+), 2 deletions(-)
+ drivers/hwmon/nct6775-core.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c b/drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c
-index 139efb1a3d898..5a462f52cd659 100644
---- a/drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c
-+++ b/drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c
-@@ -1812,6 +1812,7 @@ static int vmw_cmd_res_switch_backup(struct vmw_private *dev_priv,
- {
- 	struct vmw_bo *vbo;
- 	void *info;
-+	u64 end;
- 	int ret;
+diff --git a/drivers/hwmon/nct6775-core.c b/drivers/hwmon/nct6775-core.c
+index 8d3eff1efe105..3a873a73b2171 100644
+--- a/drivers/hwmon/nct6775-core.c
++++ b/drivers/hwmon/nct6775-core.c
+@@ -3531,6 +3531,9 @@ int nct6775_probe(struct device *dev, struct nct6775_data *data,
  
- 	info = vmw_execbuf_info_from_res(sw_context, res);
-@@ -1822,6 +1823,13 @@ static int vmw_cmd_res_switch_backup(struct vmw_private *dev_priv,
- 	if (ret)
- 		return ret;
+ 		data->fan_from_reg = fan_from_reg13;
+ 		data->fan_from_reg_min = fan_from_reg13;
++		data->target_temp_mask = 0xff;
++		data->tolerance_mask = 0x07;
++		data->speed_tolerance_limit = 63;
  
-+	if (check_add_overflow((u64)backup_offset,
-+			       (u64)res->guest_memory_size, &end) ||
-+	    end > vbo->tbo.base.size) {
-+		VMW_DEBUG_USER("Backup buffer too small for resource.\n");
-+		return -EINVAL;
-+	}
-+
- 	vmw_validation_res_switch_backup(sw_context->ctx, info, vbo,
- 					 backup_offset);
- 	return 0;
-diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_shader.c b/drivers/gpu/drm/vmwgfx/vmwgfx_shader.c
-index bc89a137ab6d9..b53b8e43fa6de 100644
---- a/drivers/gpu/drm/vmwgfx/vmwgfx_shader.c
-+++ b/drivers/gpu/drm/vmwgfx/vmwgfx_shader.c
-@@ -597,7 +597,7 @@ int vmw_dx_shader_add(struct vmw_cmdbuf_res_manager *man,
- 	if (!vmw_shader_id_ok(user_key, shader_type))
- 		return -EINVAL;
+ 		data->temp_label = nct6776_temp_label;
+ 		data->temp_mask = NCT6776_TEMP_MASK;
+@@ -3607,6 +3610,9 @@ int nct6775_probe(struct device *dev, struct nct6775_data *data,
  
--	shader = kmalloc(sizeof(*shader), GFP_KERNEL);
-+	shader = kzalloc(sizeof(*shader), GFP_KERNEL);
- 	if (!shader) {
- 		return -ENOMEM;
- 	}
-diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_streamoutput.c b/drivers/gpu/drm/vmwgfx/vmwgfx_streamoutput.c
-index edcc406590385..7a4bd668ff0d8 100644
---- a/drivers/gpu/drm/vmwgfx/vmwgfx_streamoutput.c
-+++ b/drivers/gpu/drm/vmwgfx/vmwgfx_streamoutput.c
-@@ -284,7 +284,7 @@ int vmw_dx_streamoutput_add(struct vmw_cmdbuf_res_manager *man,
- 	struct vmw_private *dev_priv = ctx->dev_priv;
- 	int ret;
+ 		data->fan_from_reg = fan_from_reg13;
+ 		data->fan_from_reg_min = fan_from_reg13;
++		data->target_temp_mask = 0xff;
++		data->tolerance_mask = 0x07;
++		data->speed_tolerance_limit = 63;
  
--	so = kmalloc(sizeof(*so), GFP_KERNEL);
-+	so = kzalloc(sizeof(*so), GFP_KERNEL);
- 	if (!so) {
- 		return -ENOMEM;
- 	}
+ 		data->temp_label = nct6776_temp_label;
+ 		data->temp_mask = NCT6776_TEMP_MASK;
 -- 
 2.53.0
 
