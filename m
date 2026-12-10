@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916697;
-	b=YLpIYizNUCCtw9nG433gkFdC+WQomogmNQgMymoyJkYXakvX7mldeEF3UtsRO+6z8rRs
-	 FoLG3m1zOvPSpvSryzAsENsUf3AqqNxmF5AItfO0QqXQpgfbVDKbPNAuE3rFpLVGnsDRF
-	 Cwr/+oq4TscAqVPRoDk/2E6abpskdJZEzimhVr2ti7Jtq7bpnmE+3Ru3bU4XfYBZlYISz
-	 vWFievUEZx6EGIpvxZG69CrSroixss8L9UaR/m3lf67SIskjQJPTvRwsfEp9mdSTkptOD
-	 RF7ht6REuFqgt8ZoDhd7UpaNW03/UYVGsg3yoIbse3GjBw3NeL5p18DWFS6fcYtjAjQ==
+	t=1796916700;
+	b=1f0NkQrFGo/bYZuEp1w/gMFtPg9gfkp1PTNpClVKmuvq7w4yH03ZHgq0B2vN6cHsVc76
+	 RBFO3EH8Cogk0a6qImgiFb5wLJY8NT5ObsgusgiuU2TlVG/cZw6T2BO3auGyfv4Xea+e5
+	 PDL9Oh5KF4hvcqS63+zJFtgfnCpfieL17euz33vrEvwLoYVZd3nT2Xf7nwYNKOlB3K6Vp
+	 jUFQAqmZaKWMV0qWIEndq+styBam1Ig+z9oHHkrvZxKkVQ11e2aROnFtAjKzRthfV7w2X
+	 WSEqxrsec7yobbmFR//v7slCEIwL7Vo9/81iLxSbv32yqgPSbXW8zGeU/3oD9qVbbfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916697;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916700;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=WZ92M+qgA7fRxiANKl0VhwtXtpuQwVonadnXFOXXKBk=;
-	b=vmwLVAFjFrZr+LCaSjfOZdXEylY3CnsQ/qawbT3lQ2wZNoeV7X0QYxcd4O7TtNqox1Vm
-	 23xylPsafCjoe187eBblSzhp8Ik6R3gLPNOEdrdFUHWXIxmaFeWQ0IwSsHzdeSPfd8Mhb
-	 N/ae1Jy9tN7GkjfRDXnGGbqm68p2fpNCwzsmJ3YwmNwkFo5z5osMrYO4rxCZYBL4EA+57
-	 1ge9M21a8LjsgUO/OHghHNvXrkItttd14841Esh76bdpZqqKjy4uJPRQjrgGv4s7Tojbz
-	 pTsAADVVDICb/z3wz9zYgFUzBgG3IN7rbxFLPDRO7LiNx4mp8DqGUCXP/8m5xInBmJw==
+	bh=lvxJh6NmglWEmGYZ0vNqVdp1wKKunRsK4J3S8aI3noI=;
+	b=RDzHy/DwnjXKULshFS55kgje4MAqmYIEBFS3imyhp4tlcuFse2+9LEuSwHz+gbXYuEHD
+	 70Vv7Q3RHExOTkuB8csBi6oNoz62cN3ISpOsNOo/6IH+z9TbVM+w7gWmb9IohzDE4qtif
+	 IaZpHWmuim77vrSiD6YOUPxu8Z10AZKMyz7ZZdMiHm5kdi7K6e7A+IBMz72ZsscTlYjp0
+	 LUrJsipCJ2RPjoFTaE+czDhDgBpf5I3k7+71YN/pXA4ytq0q32fP6dKzKk7VY224B6nBV
+	 gAZgd9dzXe9Ou3wmUmiSy1fdXG/pViHe2f5+zovCpmCiF2ruiwqskHTRB/eckkofxng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fmf0yHL+;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=muj1dtl1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C10FF606A31D;
-	Thu, 10 Dec 2026 15:31:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 874A5606A32E;
+	Thu, 10 Dec 2026 15:31:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fmf0yHL+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 201921F00936;
-	Thu, 10 Dec 2026 15:31:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=muj1dtl1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC6FB1F0092B;
+	Thu, 10 Dec 2026 15:31:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916697;
-	bh=WZ92M+qgA7fRxiANKl0VhwtXtpuQwVonadnXFOXXKBk=;
+	s=korg; t=1796916700;
+	bh=lvxJh6NmglWEmGYZ0vNqVdp1wKKunRsK4J3S8aI3noI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fmf0yHL+bCD3jzFcfz9d4N3iM1aZ3GrcAk2kytrU6YZfpKRaV7Yd6ILGOzJK5Bn5K
-	 xq9iMnq9KUi8JE9BhweJeXDe9v9wSF9jfijSDRDRtmbl/vgJ/v2Wd3oSPytGVlA+zC
-	 8+82pQnK59eszZsku1Ha3WbV+wjVmnnF8aoDuEnM=
+	b=muj1dtl10aRRqg0jXQXLLk4UQ4I1efYigkcOaEdStKrKSnYVOm6k/q6FaqDTjAa8q
+	 3KHG02Mm0W06tRrKNkfqCVCVS9KWZYmIGn2Iaw5e/8r9xDSPNItoLuFooUM0S+BpAE
+	 ROkULpdzhCuki6/3D1LIVSME0q1QpXn+tbwmwsJM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>,
-	Paul Moore <paul@paul-moore.com>
-Subject: [PATCH 6.6 466/502] selinux: reject a 65535-byte xfrm context that ctx_len cannot hold
-Date: Thu, 10 Dec 2026 14:40:14 +0100
-Message-ID: <20261210134035.468035026@linuxfoundation.org>
+	Shance Luo <luoshance@hygon.cn>,
+	"Borislav Petkov (AMD)" <bp@alien8.de>,
+	stable@kernel.org
+Subject: [PATCH 6.6 467/502] x86/CPU: Fix FPDSS on Hygon
+Date: Thu, 10 Dec 2026 14:40:15 +0100
+Message-ID: <20261210134035.494394171@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -67,64 +68,36 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+From: Shance Luo <luoshance@hygon.cn>
 
-commit ccdf17db1bca87a0a8cce47d51a3cb21290b8536 upstream.
+commit 4c2abd86d10720ce4a2330c2ca01cca39bd727ab upstream.
 
-Commit 86c8db86af43 ("selinux: fix selinux_xfrm_alloc_user() to set
-correct ctx_len") made ctx_len count the terminating NUL. ctx_len is a
-__u16 and selinux_xfrm_alloc_user() only rejects str_len >= PAGE_SIZE.
-With 64K pages, str_len = 65535 passes, and ctx_len = str_len + 1 wraps
-to 0 (kmalloc_flex() stores the same truncated value first).
+Hygon family 0x18 CPUs are affected by the same floating-point divider issue
+as AMD Zen1: the divider can leave partial results of previous operations
+behind, which another attacker thread can sample.
 
-ctx_str[] is __counted_by(ctx_len), so the following memcpy() of
-str_len bytes is checked against a buffer of size 0. With
-CONFIG_FORTIFY_SOURCE this ends in __fortify_panic():
+Enable the mitigation.
 
-  memcpy: detected buffer overflow: 65535 byte write of buffer size 0
-  kernel BUG at lib/string_helpers.c:1044!
-  ...
-   selinux_xfrm_state_alloc+0x18/0x24
-   security_xfrm_state_alloc+0x3c/0x6c
-
-The memory written stays inside the allocation (65536 bytes for the
-string); without FORTIFY_SOURCE the context is stored with ctx_len 0.
-
-A user context of 65535 bytes can reach this hook through PF_KEY
-(af_key.c only limits sadb_x_ctx_len to PAGE_SIZE); the xfrm netlink
-path cannot, because there uctx->len (a __u16) includes the header.
-
-Reject a str_len that does not leave room for the NUL in ctx_len.
-
-Found while surveying callers of kmalloc_flex() whose __counted_by()
-counter is narrower than the count, with the help of an AI coding
-assistant (Claude); I reviewed the analysis and the fix. Tested on
-v7.4-rc2, arm64 with ARM64_64K_PAGES, FORTIFY_SOURCE and SELinux, under
-QEMU (GCC 15.2.0), with a KUnit case that passes a 65535-byte context to
-security_xfrm_state_alloc(): the unpatched kernel hits the BUG above,
-the patched one returns -ENOMEM. The PF_KEY path itself was not
-exercised.
-
-Cc: stable@vger.kernel.org
-Fixes: 86c8db86af43 ("selinux: fix selinux_xfrm_alloc_user() to set correct ctx_len")
-Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-Signed-off-by: Paul Moore <paul@paul-moore.com>
+Signed-off-by: Shance Luo <luoshance@hygon.cn>
+Signed-off-by: Borislav Petkov (AMD) <bp@alien8.de>
+Cc: <stable@kernel.org>
+Link: https://patch.msgid.link/20261119075330.961-1-luoshance@hygon.cn
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- security/selinux/xfrm.c |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ arch/x86/kernel/cpu/hygon.c |    3 +++
+ 1 file changed, 3 insertions(+)
 
---- a/security/selinux/xfrm.c
-+++ b/security/selinux/xfrm.c
-@@ -86,7 +86,8 @@ static int selinux_xfrm_alloc_user(struc
- 		return -EINVAL;
+--- a/arch/x86/kernel/cpu/hygon.c
++++ b/arch/x86/kernel/cpu/hygon.c
+@@ -354,6 +354,9 @@ static void init_hygon(struct cpuinfo_x8
  
- 	str_len = uctx->ctx_len;
--	if (str_len >= PAGE_SIZE)
-+	/* ctx->ctx_len below includes the NUL and has to fit its type. */
-+	if (str_len >= PAGE_SIZE || str_len >= type_max(ctx->ctx_len))
- 		return -ENOMEM;
+ 	/* Hygon CPUs don't need fencing after x2APIC/TSC_DEADLINE MSR writes. */
+ 	clear_cpu_cap(c, X86_FEATURE_APIC_MSRS_FENCE);
++
++	pr_notice_once("Hygon FPDSS bug detected, enabling mitigation.\n");
++	msr_set_bit(MSR_AMD64_FP_CFG, MSR_AMD64_FP_CFG_ZEN1_DENORM_FIX_BIT);
+ }
  
- 	ctx = kmalloc(struct_size(ctx, ctx_str, str_len + 1), gfp);
+ static void cpu_detect_tlb_hygon(struct cpuinfo_x86 *c)
 
 
