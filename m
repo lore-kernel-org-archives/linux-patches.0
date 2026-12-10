@@ -1,52 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910288;
-	b=AZZh2GimYbfyKLGbSr/PiJXXGqMcB0v6rIt4ou24UIZrcNzenqvkL8OQLBsLotFLW0ZN
-	 jurAO1Nm6690LTq8sVbbjlankqgBfMJqSS4K2tynrlAUI8rRVCCSdGPuuHtsc/yE5kouU
-	 S8Vn0Kcr/3jTdAEsM1/vbEGSwXYK9bfB2FEbKR8DlcS8Q1IQytyb+ApvcZc4dFfvgmVH6
-	 ijTdF0VLwPCugGSlMBGR/vTj2y1/4wz1xCPtnwOD+OHzlpXIt2Bykmhr5gMf/mhhWvdr6
-	 2LJqIDRH/UbZvjkG8kbnHT1o3JNWro2hnjimorUGTTHXB2Aov4e5H0Gu2rpATeWawDA==
+	t=1796910290;
+	b=Ey5dGEyi+wFAElFzfcXroYs+qW3qDwfN36LscNjcTbIORA4yGCOUJBS3yg8EqGRdEpdM
+	 9pZFnTOZnlUNxRPHSTByUViw4Gae/aAVycpUEqJNMTAV4QAhZBjciuqIoF+4ZIe/SVzS0
+	 7AfOarE+2MPWXv6A02ak43BL2Crw9/TKkNGGaCu16dhMZK7YhDpxxOcJwn/fiPYNAhZZZ
+	 AgJ6G8ot2za9F9Wr63QtjSSApR6oqXOyRhRzv9M1bLJiBAHpP6cnFqxv2yf6Jo5b+x3DO
+	 GlTBZh17sitcwZ/4pZ4HlxkDOttqxM+zJ8Dm5svl/vphdhJogAhDMIDgxodk2+jQNGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910288;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910290;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=K5kuc16OkhI2pJjWORXxL5+nz57PeG/GFhctTbsuMw8=;
-	b=2AL3tRBPdckVznIJ1K1EGJPfmOLVgxlmp0J5w8VJBtlY8iLNmiMzhv45q0+D2xu0d/TX
-	 YgU80q5+FUvHkua+XVV72hsRDI0MzUiIyJVKaPsEKkyakc5qUnxgNQBUwL4bOVJIFSQ1w
-	 w4U2I9u6VlTnplXLPxFKKGllEjiJZY7yX9haTUSfJtuVWtM+KXuNBdbCJZEjAL7FPW/bN
-	 hWlMmtzQ1sxigQ+7wPNJD4s3YwADDD4kL1Bkyi/P+/l03sztXBmlQjVHpo5Ro6qXU617+
-	 f+VioQ91nXZQyd1VhdU9rfDrlHvWptIsoiXjUoZQuT20h9mzPuXdU4PvM4jcnVbuwcw==
+	bh=5/dtw1qFSibgO6k2ZWK5PBnAAQTBj8QcJexvqneT22c=;
+	b=XPvceGwnjWVnGMkH7k4Pcs7/bBWP0RvscMdMT78oUYniYU6iTflNMkdNNY4/V/ljqRGV
+	 RHjUHln46Kl0EjA4gjf4a1Gm9oskoWiLyYGspvt5bY8CsCf/l9yaOfig4TyRquaJxD0E0
+	 9aG0IQN+QtFxnTqGqZevCg9j5odBg3znCMmRreelccydnO4dzA3hTii6//2kJmUp81un1
+	 qg4L7sb88tDgc5savwB4ogGwjpk+ORvlbY2SA8ndlgK6ZqhkchZH0l5MNy3ZzYTteFPDo
+	 IYVY2txYuyJbBt5hnW6kxptlM3oiYpw6YOofJwo7ODGep5D92EQ6gKxBIuNqj6ezW/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aSngiXeB;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hbYaVQjk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50772606A31A;
-	Thu, 10 Dec 2026 13:44:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7167606A31A;
+	Thu, 10 Dec 2026 13:44:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aSngiXeB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5087D1F00936;
-	Thu, 10 Dec 2026 13:44:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hbYaVQjk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A7921F0092B;
+	Thu, 10 Dec 2026 13:44:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910287;
-	bh=K5kuc16OkhI2pJjWORXxL5+nz57PeG/GFhctTbsuMw8=;
+	s=korg; t=1796910290;
+	bh=5/dtw1qFSibgO6k2ZWK5PBnAAQTBj8QcJexvqneT22c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aSngiXeB4vyAEl3bSjW2pK6kVtQdgZ1GeqQY1rfKU4Ekir2aPUy8Tz3SV/38lavPE
-	 m6f6N0ADQUtaqqv8d9JTBMxQzm+dgmX+2/ijLlm0neI4CoDRsSM5C8duynfOpzOJ21
-	 k0ndu7wnCQHqEqo9+siHnOhfop9IAdvXO+pk4JTM=
+	b=hbYaVQjkTtKtFGwrCYCyCM9EA3JLCdh4GSL4UJJVKI8G9uWhdv4lbpGQRbTUOBrBA
+	 JJ6NkNiy0dz4MHVrOvqf1+khrWc5uHU0FIBHMoMpU+VHBb3SsEfB3OEFgsgxlX4CID
+	 fmlXN7hLUDp9dKp09HskUm8d0PORkMSXWxok4j3U=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alex Deucher <alexander.deucher@amd.com>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Mario Limonciello <mario.limonciello@amd.com>
-Subject: [PATCH 7.3 059/509] PCI: Cache bridge firmware secondary bus number
-Date: Thu, 10 Dec 2026 14:33:26 +0100
-Message-ID: <20261210134024.884456947@linuxfoundation.org>
+	Zijie Zhao <zzjas98@gmail.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Joseph Qi <joseph.qi@linux.alibaba.com>,
+	Jan Kara <jack@suse.cz>,
+	Mark Fasheh <mark@fasheh.com>,
+	Joel Becker <jlbec@evilplan.org>,
+	Heming Zhao <heming.zhao@suse.com>
+Subject: [PATCH 7.3 060/509] ocfs2: dont free a NULL chunk in ocfs2_local_quota_add_chunk()
+Date: Thu, 10 Dec 2026 14:33:27 +0100
+Message-ID: <20261210134024.909371527@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -68,57 +72,78 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Mario Limonciello <mario.limonciello@amd.com>
+From: Zijie Zhao <zzjas98@gmail.com>
 
-commit c5f687cb477cb7c541d2421592470392874c14be upstream.
+commit f437c9599d6906fd54fd09be6baebd7c6ef03e99 upstream.
 
-Drivers such as amdgpu and radeon need the bus number firmware assigned
-to a device to match it against firmware tables like VFCT. The PCI core
-may renumber buses (e.g. with pci=realloc), after which the runtime
-number no longer reflects what firmware programmed.
+ocfs2_local_quota_add_chunk() allocates the in-memory chunk only after the
+local quota file has been extended.  If ocfs2_extend_no_holes() or
+ocfs2_simple_size_update() fails, for example with -ENOSPC on a full
+filesystem, or if kmem_cache_alloc() fails, the function jumps to the out
+label with chunk still NULL.  The out label then calls
+kmem_cache_free(ocfs2_qf_chunk_cachep, NULL).
 
-Record the bridge's secondary bus number in its struct pci_dev when
-pci_read_bridge_windows() reads the bus number register. This happens
-once, when the bridge is first enumerated and before any renumbering,
-so the value is what firmware left at FW/OS handoff. Devices behind the
-bridge can then retrieve their firmware bus number via their upstream
-bridge.
+Unlike kfree(), kmem_cache_free() does not accept NULL.  It calls
+virt_to_slab() on the pointer and reads the struct page derived from
+address 0.  This can oops, or warn about freeing an object that is not
+from a slab page.
 
-Fixes: 11c141672045 ("drm/amdgpu: Fix VFCT bus number matching with soft filter")
-Fixes: 4059e2f02c8a ("drm/radeon: Fix VFCT bus number matching with soft filter")
-Acked-by: Alex Deucher <alexander.deucher@amd.com>
-Acked-by: Bjorn Helgaas <bhelgaas@google.com>
-Link: https://patch.msgid.link/20261119-vfct-regression-v8-v8-1-12463194e457@amd.com
-Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 03b711fae4ea6071baf96506f56f78c98fbc045d)
-Cc: stable@vger.kernel.org
+Allocate the chunk before the file is extended and return right away if
+the allocation fails.  Every jump to the out label then has a valid chunk
+to free.  A failed allocation also no longer leaves the local quota file
+grown by two unused blocks.
+
+Found by a static analysis tool.
+
+The fix and this changelog were drafted with AI assistance (Claude Code,
+with a second review by OpenAI Codex), then reviewed by the submitter.
+
+Link: https://patch.msgid.link/20261130-kbug-l1059-ocfs2-quota-v1-1-ea88bd28639b@gmail.com
+Fixes: 9e33d69f553a ("ocfs2: Implementation of local and global quota file handling")
+Signed-off-by: Zijie Zhao <zzjas98@gmail.com>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
+Reviewed-by: Jan Kara <jack@suse.cz>
+Cc: Mark Fasheh <mark@fasheh.com>
+Cc: Joel Becker <jlbec@evilplan.org>
+Cc: Heming Zhao <heming.zhao@suse.com>
+Cc: <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- drivers/pci/probe.c |    1 +
- include/linux/pci.h |    2 ++
- 2 files changed, 3 insertions(+)
 
---- a/drivers/pci/probe.c
-+++ b/drivers/pci/probe.c
-@@ -513,6 +513,7 @@ static void pci_read_bridge_windows(stru
- 	res.flags = IORESOURCE_BUS;
- 	res.start = FIELD_GET(PCI_SECONDARY_BUS_MASK, buses);
- 	res.end = FIELD_GET(PCI_SUBORDINATE_BUS_MASK, buses);
-+	bridge->fw_sec_busnr = res.start;
- 	pci_info(bridge, "PCI bridge to %pR%s\n", &res,
- 		 bridge->transparent ? " (subtractive decode)" : "");
+ fs/ocfs2/quota_local.c |   13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
+---
+ fs/ocfs2/quota_local.c |   13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
+
+--- a/fs/ocfs2/quota_local.c
++++ b/fs/ocfs2/quota_local.c
+@@ -999,6 +999,13 @@ static struct ocfs2_quota_chunk *ocfs2_l
+ 	struct buffer_head *bh = NULL, *dbh = NULL;
+ 	u64 p_blkno;
  
---- a/include/linux/pci.h
-+++ b/include/linux/pci.h
-@@ -363,6 +363,8 @@ struct pci_dev {
- 	struct pci_slot	*slot;		/* Physical slot this device is in */
++	chunk = kmem_cache_alloc(ocfs2_qf_chunk_cachep, GFP_NOFS);
++	if (!chunk) {
++		status = -ENOMEM;
++		mlog_errno(status);
++		return ERR_PTR(status);
++	}
++
+ 	/* We are protected by dqio_sem so no locking needed */
+ 	status = ocfs2_extend_no_holes(lqinode, NULL,
+ 				       i_size_read(lqinode) + 2 * sb->s_blocksize,
+@@ -1014,12 +1021,6 @@ static struct ocfs2_quota_chunk *ocfs2_l
+ 		goto out;
+ 	}
  
- 	unsigned int	devfn;		/* Encoded device & function index */
-+	/* Bridge secondary bus number at FW/OS handoff */
-+	unsigned char	fw_sec_busnr;
- 	unsigned short	vendor;
- 	unsigned short	device;
- 	unsigned short	subsystem_vendor;
+-	chunk = kmem_cache_alloc(ocfs2_qf_chunk_cachep, GFP_NOFS);
+-	if (!chunk) {
+-		status = -ENOMEM;
+-		mlog_errno(status);
+-		goto out;
+-	}
+ 	/* Local quota info and two new blocks we initialize */
+ 	handle = ocfs2_start_trans(OCFS2_SB(sb),
+ 			OCFS2_LOCAL_QINFO_WRITE_CREDITS +
 
 
