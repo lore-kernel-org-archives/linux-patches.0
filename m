@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915165;
-	b=G0x0SQVDC6t8MQV/yBQHmwI7IHvfjKhU+VDglgAeX4wSiLemsrny2huiUOSyzwsGom//
-	 MrVxCpwkrRy+9DX4UXZOfGSpGELBFilNg8JOIrOhar3RFhBJsQhnuq0oKBZbmMpmj7O0V
-	 tYInVBwF8lY97SVgChxVFtj8+Mdb3k7CofPAmUG9ZIrsmxQdSLxocCbYJGRfw7E7DvJ+W
-	 D9AK1GhXUzZXjyK+dW0Cj4P8qAh3DG6MmQ3PNZMrMmue+4xECtdvtRixPdBv2MIjj1yva
-	 n+5STdn00LqFtvEcq7JPgcy1K9ZXk9AXZ0/OXVQfa6ZHLkA8/DN8Xxvqou9fo/Z7dZA==
+	t=1796915168;
+	b=qhuNsTvEB4lNVhAzfuydFY+tqbP5lhVwbzVJIiGDbR3SzLd8aTOy4JpDx+0NVs7Vra0V
+	 mVT5A9xjs8ke4+Biu/QElMTF+f7z2kLiccm+OYK8ur5R88nImbISsLshsF3+tf+md+F+M
+	 XgV+CUejNDiyXB5kjARLl7eBY/fLnnpZY6pA5+ANSSrSx+UinkKJVBZWjcfIn4vNrTO1u
+	 OrFLqiE/rUzLMNHZcVV8X0jJ/nzJEsDT1ADs6TjnRhZXn8C89pK2fWvvARzESxy18ynrm
+	 TP15oTWapoCYPc6Ws2hf04n5FEINB64tQUFLEEASvNArMXhqvzg0QI9/71W3h9aHKjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915165;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915168;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=03nHzWW2r/zo+5m2A5wHmLaS9Tx3Tg6j6FpqlvnH/bw=;
-	b=La3l5b51JQO7IC5v4bFoYI0eXKQxtkZF2lV9LN1D86x700z/xkCTacD4BNnk/vaGQHdv
-	 67ZNQnjGTKFezvLvRneJJeJ+23vmW7wJ3vTfyFbU+/2YS4yXQ4OkkdugyY7P4sqeODv76
-	 39FKS4Nuvne8Hd+3IryCvcJHqhZ6ga/xVhH4MBG9t4SK67FkhCvXucsJpxAWgZRi6xDr0
-	 X7NUw8l6bS/uU3QMhmiUKiCFNKg4mlTaM7XFn+S7+/vsbuQSuRg1W2nGu96ZHeypeoPts
-	 Y9egUjUhOsDrVwGFHGh/SbHCCjG6/sSQqoCyh5Yx5bpVe5PCsaw9PnOnLXucLaudSuQ==
+	bh=B2MnJjFpgJ1+omFEd/p1WebXVIkBLvmbXsPY9B2EO/I=;
+	b=xbPinm9A6uy+OzFKDEBYYNJRMx6j/9zzl4tU2m6gtZjjK4+MQ6CRI1O2Jh1bB0A+gcWu
+	 1Tgs6j8Ed6bgJ0j5DDxZhD6M9IyijLMSFfTthtn8rbhzJMuk0PFUs4UUT5jTnX4G21oHC
+	 Wg7fEEoMGj1SgPESLqDFC7ZNTq3UEbo4X2F2JbtB8v2dj63f9Bl6csP+1DkFp7tBIw6QW
+	 w5tc9/scfLixjziawM8HRMFmEMdCFujoii3txitYuHGDlLEI1QKhDBtPqmIIkbGtOeYMj
+	 4n+42cguHCFSyeq674T0Nf5m4phK7hYcb9i50SVDciGcJ3YVIOwG0DKnVtxESmMtESA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iubOXokn;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lKm106EZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78D2E606A31D;
-	Thu, 10 Dec 2026 15:06:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58D04606A31D;
+	Thu, 10 Dec 2026 15:06:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iubOXokn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD4731F00A06;
-	Thu, 10 Dec 2026 15:06:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lKm106EZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7F391F0092B;
+	Thu, 10 Dec 2026 15:06:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915165;
-	bh=03nHzWW2r/zo+5m2A5wHmLaS9Tx3Tg6j6FpqlvnH/bw=;
+	s=korg; t=1796915168;
+	bh=B2MnJjFpgJ1+omFEd/p1WebXVIkBLvmbXsPY9B2EO/I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iubOXokn5B2+e05rfGlf87wige6kzmBsITDBi3hh2M0angZSalg3e6jB6RdzSzdND
-	 52okGSYhR2/iPFAPC75U9P14QBj4xCJzDzjBpfSQggPEPtBZg8+Nhg+udxsJULF6RN
-	 MXDvfSOw508acMlemwLyKKMA1TbH46pTbFq57uAI=
+	b=lKm106EZTjlO410FE3bNYXlPSv3BJUYhxCJ5TcxHTrRep4dNZMXqHDUAi6G4c05ze
+	 gecBv19qCcxC32YPNsiFJpvz8DeDyhxgJBUv8dUJwF8yRqPmGPGXWqo3FVEKrB/QEc
+	 hlPg3Ax4sBe3bdD2EkaIpdJRi6Vn8HUvjvs1gDnU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	sashiko-bot@kernel.org,
+	Lee Jones <lee@kernel.org>,
 	Steven Rostedt <rostedt@goodmis.org>
-Subject: [PATCH 6.12 527/592] tracing: Fix crash on lseek of recursed_functions file in WRONLY mode
-Date: Thu, 10 Dec 2026 14:39:58 +0100
-Message-ID: <20261210134045.574489662@linuxfoundation.org>
+Subject: [PATCH 6.12 528/592] tracing/histograms: Reject non-string fields for synthetic string fields
+Date: Thu, 10 Dec 2026 14:39:59 +0100
+Message-ID: <20261210134045.597929079@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -67,77 +67,79 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Steven Rostedt <rostedt@goodmis.org>
+From: Lee Jones <lee@kernel.org>
 
-commit 498a0cd25dc6beb2df2872dc72c082ff6b4813a8 upstream.
+commit c7868604fda5e937678653b8a7f67bdbeed3cb3c upstream.
 
-The lseek method for the "recursed_functions" file only handles
-seq_lseek() which is for when the file is opened for reading. If the file
-is opened for WRONLY, it will cause a NULL pointer dereferenced:
+In check_synth_field(), when a synthetic event field is a string
+(field->is_string) and the histogram field does not match the "char["
+dynamic string shortcut, validation falls through to the generic size
+comparison (which also skips signedness checks for string fields).
 
-Oops: general protection fault, probably for non-canonical address 0xdffffc0000000012: 0000 [#1] SMP KASAN PTI
- KASAN: null-ptr-deref in range [0x0000000000000090-0x0000000000000097]
- CPU: 5 UID: 0 PID: 1100 Comm: lseek Not tainted 7.4.0-rc4-test-00006-g4dca8a8ee893 #36 PREEMPT(lazy)
- Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.17.0-debian-1.17.0-1 04/01/2014
- RIP: 0010:__mutex_lock+0x162/0x2550
- Code: 08 84 d2 0f 85 a1 1c 00 00 44 8b 0d 38 cb df 03 45 85 c9 75 29 48 b8 00 00 00 00 00 fc ff df 48 8d 7b 58 48 89 fa 48 c1 ea 03 <80> 3c 02 00 0f 85 a6 1c 00 00 48 3b 5b 58 0f 85 3f 0e 00 00 bf 01
- RSP: 0018:ffff8881211afd10 EFLAGS: 00010206
- RAX: dffffc0000000000 RBX: 0000000000000038 RCX: 8000000000000000
- RDX: 0000000000000012 RSI: ffffffff8588bdfb RDI: 0000000000000090
- RBP: ffff8881211afe70 R08: 0000000000000001 R09: 0000000000000000
- R10: ffff8881083f8000 R11: ffffed10247ebc54 R12: 0000000000000000
- R13: 0000000000000000 R14: dffffc0000000000 R15: 1ffff11024235fac
- FS:  00007fb27d236780(0000) GS:ffff8882b4581000(0000) knlGS:0000000000000000
- CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
- CR2: 000055fb6eb6e008 CR3: 000000011d26e006 CR4: 0000000000172ef0
- Call Trace:
-  <TASK>
-  ? seq_lseek+0x60/0x3d0
-  ? kmem_cache_free+0x14b/0x610
-  ? __pfx___mutex_lock+0x10/0x10
-  ? do_sys_openat2+0xd8/0x180
-  ? seq_lseek+0x60/0x3d0
-  seq_lseek+0x60/0x3d0
-  ? __pfx___x64_sys_openat+0x10/0x10
-  ksys_lseek+0x3c/0xb0
-  do_syscall_64+0xcd/0x6f0
-  entry_SYSCALL_64_after_hwframe+0x76/0x7e
- RIP: 0033:0x7fb27d33fa17
- Code: 8b 05 fd 03 0e 00 64 c7 00 0d 00 00 00 eb b2 e8 ef 98 01 00 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 b8 08 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 01 c3 48 8b 15 c9 03 0e 00 f7 d8 64 89 02 48
- RSP: 002b:00007ffd486d0258 EFLAGS: 00000202 ORIG_RAX: 0000000000000008
- RAX: ffffffffffffffda RBX: 0000000000000000 RCX: 00007fb27d33fa17
- RDX: 0000000000000002 RSI: 0000000000000000 RDI: 0000000000000003
- RBP: 00007ffd486d0280 R08: 0000000000000000 R09: 0000000000000000
- R10: 0000000000000000 R11: 0000000000000202 R12: 0000000000000002
- R13: 00007fb27d482000 R14: 00007ffd486d03b0 R15: 000055fb6eb6cdd8
-  </TASK>
- Modules linked in:
- ---[ end trace 0000000000000000 ]---
+Because a dynamic string synthetic field ("__data_loc char[]") has a
+size of sizeof(u64), any 8-byte scalar histogram field, constant, or
+pointer field (including FILTER_PTR_STRING fields that
+create_hist_field() intentionally excludes from HIST_FIELD_FL_STRING)
+passes the fallback check.  Its scalar value is then dereferenced as a
+string pointer in get_field_size() and trace_string().  Likewise, an
+8-byte scalar can match a char[8] static string synthetic field, or a
+char[8] static string field can match an 8-byte scalar synthetic field
+and leak a kernel pointer address.
 
-A helper function "tracing_lseek()" already exists for this use case. Have
-the file_operations for the recursed_functions file use that.
+Propagate HIST_FIELD_FL_STRING to variable references and field
+variables (matching HIST_FIELD_FL_STACKTRACE, with variable aliases
+already excluded from per-element string capture), and reject any
+mismatch between HIST_FIELD_FL_STRING and field->is_string in
+check_synth_field().
 
 Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/20261125162834.2df4c684@gandalf.local.home
-Fixes: 773c16705058e ("ftrace: Add recording of functions that caused recursion")
-Reported-by: sashiko-bot@kernel.org
-Closes: https://sashiko.dev/?list=org.kernel.vger.linux-trace-kernel#/patchset/20260502174741.39636-1-yashsuthar983%40gmail.com
+Fixes: b05e89ae7cf3 ("tracing: Accept different type for synthetic event fields")
+Link: https://patch.msgid.link/20261201142918.1849179-2-lee@kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
 Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/trace/trace_recursion_record.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ kernel/trace/trace_events_hist.c |   11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
---- a/kernel/trace/trace_recursion_record.c
-+++ b/kernel/trace/trace_recursion_record.c
-@@ -219,7 +219,7 @@ static const struct file_operations recu
- 	.open           = recursed_function_open,
- 	.write		= recursed_function_write,
- 	.read           = seq_read,
--	.llseek         = seq_lseek,
-+	.llseek         = tracing_lseek,
- 	.release        = recursed_function_release,
- };
+--- a/kernel/trace/trace_events_hist.c
++++ b/kernel/trace/trace_events_hist.c
+@@ -2126,7 +2126,7 @@ static int init_var_ref(struct hist_fiel
+ 	ref_field->is_signed = var_field->is_signed;
+ 	ref_field->flags |= var_field->flags &
+ 		(HIST_FIELD_FL_TIMESTAMP | HIST_FIELD_FL_TIMESTAMP_USECS |
+-		 HIST_FIELD_FL_STACKTRACE);
++		 HIST_FIELD_FL_STRING | HIST_FIELD_FL_STACKTRACE);
  
+ 	if (system) {
+ 		ref_field->system = kstrdup(system, GFP_KERNEL);
+@@ -3327,7 +3327,8 @@ static struct field_var *create_field_va
+ 		ret =  -ENOMEM;
+ 		goto err;
+ 	}
+-	var->flags |= val->flags & HIST_FIELD_FL_STACKTRACE;
++	var->flags |= val->flags &
++		(HIST_FIELD_FL_STRING | HIST_FIELD_FL_STACKTRACE);
+ 
+ 	field_var->var = var;
+ 	field_var->val = val;
+@@ -3937,13 +3938,15 @@ static int check_synth_field(struct synt
+ 
+ 	field = event->fields[field_pos];
+ 
++	if (!!(hist_field->flags & HIST_FIELD_FL_STRING) != field->is_string)
++		return -EINVAL;
++
+ 	/*
+ 	 * A dynamic string synth field can accept static or
+ 	 * dynamic. A static string synth field can only accept a
+ 	 * same-sized static string, which is checked for later.
+ 	 */
+-	if (strstr(hist_field->type, "char[") && field->is_string
+-	    && field->is_dynamic)
++	if (field->is_string && field->is_dynamic)
+ 		return 0;
+ 
+ 	if (!!(hist_field->flags & HIST_FIELD_FL_STACKTRACE) != field->is_stack)
 
 
