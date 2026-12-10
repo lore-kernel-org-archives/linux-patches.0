@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917597;
-	b=ySsGS3dNdEcTK34mJWo0WRS4WBrFzpqP3LuiBJM/DRIiOhwnB8g8cxZPj+5ZSBrayPri
-	 rKyYgxfCEolYPRPY6dBzvGc2Pb6YoB5oly+IQk8QsQS7rxZTLzkGZ3VGbNuHQXEGqY6TK
-	 ftKgoeHMgQp2e61AtVCfHN+LH+vu2IFRYOnTXBcwv2KB+QljfcDf/t8r+oySlfkb1ch/5
-	 uyLGkzYNujZ+Og9V/ogFrvnNsg481HXWHvzzhV8bKeKk3Zjr4JgebujPsWXZKN3bCTX0M
-	 Rct6IxVOGsz4RctFagmwXDp0GxlljfN9oRHC+u9tAtFlA/ijeZXfFGARYIXiurtjOEA==
+	t=1796917600;
+	b=H4CdymAwJIxNhDLcXHydrTtInQk+ZGYsHNYMcSTleCnGuxwtDfC017MVOQ3TckKJCNQ2
+	 WMS/Jh6YqsfDxsNe1z9uC7+1YTBtlFm7tlbCcIJRClrXj6ajPWP4dhIJqBoeo2GtsUM+3
+	 dKWdlueeXHzLtgZgzKGzV1nkOhYl1J9PBsz+aAJrVc3j3Kg5C3WVKdbm1vT4stYn4c2RP
+	 dqh0KNTL+jBkWVxOA8nYC89ZTdN/mNENXN0d7Wb2C+qZiJxIi1KwpQxDfQmMS5hFiZgJ0
+	 +G5OD2bv/dLzYFrC9AECyD7AKMaufeE1V2U2/q4VzSmRb23GUc+0ZQUe+xpQWg6xAhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917597;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917600;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=bL7kT8nvUSl+mmh+siYMWbiV/mp94TLM8os8O6xxjBM=;
-	b=RctxD3mpQI9HrKQYwloRuDIjaounvglsqhf8i+rJjosH/8VjN6Hp1cyBEi8xFo+5LnR6
-	 K/fS5Z+ilfZA59ekVVVJd/+dIY2VXwZRXodT2b041VPq7l2Xx9iPGmGJJOv5I9NwZXgzJ
-	 RP98C4lKBeNKIf3l2AkrepZKYDxTPW/XNJesqz6PYWtTPzjWg1Lk4Sxu+mxBbDN6QJuD7
-	 f8eOZ4ufZKEIJSym+tmaRAmQbPIMxJji9LWySBqgrAZW+4hR6oC+r40PLdpDezCyTybCU
-	 ug7rfSrkOgF3DFuFOOJt5JtYS1DNBFNyIwg2DWugfrN2CuZh7nhSWIkPVI4Du66jvVA==
+	bh=F4VM2BCHowq4lgFaSP5jag0hkS1xtQubS9ewuttBaUU=;
+	b=ECHhmhdLn02HL4jUam1vqyK7P3N33dMH6wgqAmYa0wklVAGmgfsR2kBst7DQzo69K4La
+	 vQl5lEUUOrZ9wtKHd9P3H1k7DdWbTf/c9XbfIaj+NdsKJC+9gN8QpIWshPb+2M+wL0e3/
+	 nrjewxyvBJ6MC1ecjhQOQKYHvp6lRgb3U2GwswtC4XgGk4cw7R9xe/9gRkJeTV3O2BNGt
+	 PeYA+ItR9pPxUMtSH43lOtPsa/JEsFMq+UBLYvMAV8rPFg2O4+Q6I5hNkQ0EHCYhjvyXn
+	 p6ig0LCXk5lN4JvHqjMV4GHt3B0sns4fMA8p7pWHDtI5AtvqpycdZDOVZn5jiwRJ0aA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qaTxs5jh;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Xg5k14Ir;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA264606A31A;
-	Thu, 10 Dec 2026 15:46:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F968606A31A;
+	Thu, 10 Dec 2026 15:46:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qaTxs5jh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB11D1F0092B;
-	Thu, 10 Dec 2026 15:46:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Xg5k14Ir
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 768B81F0092B;
+	Thu, 10 Dec 2026 15:46:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917597;
-	bh=bL7kT8nvUSl+mmh+siYMWbiV/mp94TLM8os8O6xxjBM=;
+	s=korg; t=1796917600;
+	bh=F4VM2BCHowq4lgFaSP5jag0hkS1xtQubS9ewuttBaUU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=qaTxs5jh0jKjd2ZELfkmlfLHdx05FERah03OlmiKvc91mGXCph8zBtWfns1lp0FhZ
-	 2sPBncv5sBH3ecOzUgFM5f2t2XUPpqxau5SPYXaQTQT37qv9AxFgabTTDhNWRufmHW
-	 48pOFWhhB2aSZnqmqDszxo4cnKWu9yVa7MFBOGhs=
+	b=Xg5k14Ir3ao5QNyfW2lO3VlDSi7rzJp6rpo4hOCkBNRisPmXgXim1/wIKO58O+k/T
+	 nNjo/I/sdTUAabE++BJVtvLQYq0e/ZwV6cdAtFCUwva7yOHZzpmlU9XEmAib2jx9F0
+	 liJkF4GKsa+TXT5geHkOBWKe4BVijPYtGwZfDSGY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Olga Kornievskaia <okorniev@redhat.com>,
-	Anna Schumaker <anna.schumaker@hammerspace.com>,
+	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 287/443] NFSv4: wake blocking lock waiters when a delegated lock is released
-Date: Thu, 10 Dec 2026 14:38:10 +0100
-Message-ID: <20261210134027.743901662@linuxfoundation.org>
+Subject: [PATCH 6.1 270/443] kprobes: Fix double free and NULL deref in unregister_kretprobes()
+Date: Thu, 10 Dec 2026 14:37:53 +0100
+Message-ID: <20261210134027.292480254@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -68,80 +67,59 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Olga Kornievskaia <okorniev@redhat.com>
+From: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
-[ Upstream commit e8433473eca284bc561373d0a0fff632f76aa594 ]
+[ Upstream commit 2053bac1d6e47b33fa2e570c87518395e64f7da0 ]
 
-When the client holds a delegation, _nfs4_proc_setlk() caches POSIX
-locks locally and never sends a LOCK to the server. It has to strip
-FL_SLEEP to do so, since that branch runs holding
-sp->so_delegreturn_mutex and nfsi->rwsem and F_SETLKW can block
-indefinitely. A contending waiter is therefore never placed on the VFS
-blocked-lock list, and locks_wake_up_blocks() does not reach it when the
-holder releases.
+In unregister_kretprobes(), if __unregister_kprobe_top() returns an error
+(e.g., if the kretprobe was not registered or was already unregistered),
+rethook_free(rps[i]->rh) or rcu_assign_pointer(rps[i]->rph->rp, NULL) is
+still executed. For rethook-based kretprobes, calling rethook_free() on an
+already-freed rethook causes a double-free / list corruption in RCU. For
+legacy kretprobes, rps[i]->rph is NULL after previous cleanup, resulting
+in a NULL pointer dereference.
 
-The waiter blocks in nfs4_retry_setlk() on clp->cl_lock_waitq instead,
-whose only waker is nfs4_callback_notify_lock(). The server never saw a
-LOCK for a cached lock, so it does not know anyone is waiting and will
-never send a CB_NOTIFY_LOCK; nfs4_proc_unlck() returns early without
-sending LOCKU for the same reason. The waiter sleeps out the full
-NFS4_LOCK_MAXTIMEOUT of 30s before retrying a lock that is long free.
+Skip rethook_free() and rph cleanup if __unregister_kprobe_top() fails,
+and clear rps[i]->rh after synchronize_rcu() has waited for in-flight
+pre_handler_kretprobe() invocations to complete.
 
-Wake cl_lock_waitq when releasing a cached lock. The releasing thread
-cannot tell which waiter wants the lock, so the wakeup names only the
-inode; make the owner comparison in nfs4_wake_lock_waiter() conditional
-on cbnl_valid so that a CB_NOTIFY_LOCK still wakes exactly the owner it
-names. The inode restriction matters: without it every blocked locker
-for the server is woken, and those on non-delegated state each retry
-with a LOCK RPC.
+Link: https://lore.kernel.org/all/179375031660.247640.6349602689169856649.stgit@devnote2/
 
-Fixes: a1d617d8f134 ("nfs: allow blocking locks to be awoken by lock callbacks")
-Assisted-by: Claude Opus 5
-Signed-off-by: Olga Kornievskaia <okorniev@redhat.com>
-Signed-off-by: Anna Schumaker <anna.schumaker@hammerspace.com>
+Fixes: 73f9b911faa7 ("kprobes: Use rethook for kretprobe if possible")
+Cc: stable@vger.kernel.org
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/nfs/nfs4proc.c | 19 ++++++++++++++++---
- 1 file changed, 16 insertions(+), 3 deletions(-)
+ kernel/kprobes.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/fs/nfs/nfs4proc.c b/fs/nfs/nfs4proc.c
-index 3aac136c403e4..3e7ca8a2bc9ea 100644
---- a/fs/nfs/nfs4proc.c
-+++ b/fs/nfs/nfs4proc.c
-@@ -7110,8 +7110,15 @@ static int nfs4_proc_unlck(struct nfs4_state *state, int cmd, struct file_lock *
- 	if (status != 0)
- 		goto out;
- 	/* Is this a delegated lock? */
--	if (test_bit(NFS_LOCK_INITIALIZED, &lsp->ls_flags) == 0)
-+	if (test_bit(NFS_LOCK_INITIALIZED, &lsp->ls_flags) == 0) {
-+		struct nfs_client *clp = NFS_SERVER(inode)->nfs_client;
-+		struct cb_notify_lock_args cbnl = { .cbnl_valid = false };
-+
-+		/* The server never saw it, so it will not notify waiters */
-+		nfs_copy_fh(&cbnl.cbnl_fh, NFS_FH(inode));
-+		__wake_up(&clp->cl_lock_waitq, TASK_NORMAL, 0, &cbnl);
- 		goto out;
-+	}
- 	alloc_seqid = NFS_SERVER(inode)->nfs_client->cl_mvops->alloc_seqid;
- 	seqid = alloc_seqid(&lsp->ls_seqid, GFP_KERNEL);
- 	status = -ENOMEM;
-@@ -7530,8 +7537,14 @@ nfs4_wake_lock_waiter(wait_queue_entry_t *wait, unsigned int mode, int flags, vo
- 		struct nfs_lowner		*lowner = &cbnl->cbnl_owner,
- 						*wowner = &waiter->owner;
+diff --git a/kernel/kprobes.c b/kernel/kprobes.c
+index b74fb67fb0156..5a86f15baf492 100644
+--- a/kernel/kprobes.c
++++ b/kernel/kprobes.c
+@@ -2360,8 +2360,10 @@ void unregister_kretprobes(struct kretprobe **rps, int num)
+ 	for (i = 0; i < num; i++) {
+ 		guard(mutex)(&kprobe_mutex);
  
--		/* Only wake if the callback was for the same owner. */
--		if (lowner->id != wowner->id || lowner->s_dev != wowner->s_dev)
-+		/*
-+		 * Only wake the owner a CB_NOTIFY_LOCK names. A lock cached
-+		 * under a delegation is released locally, and the releasing
-+		 * thread cannot tell which waiter wants it, so those wakeups
-+		 * (cbnl_valid false) name only the inode and wake them all.
-+		 */
-+		if (cbnl->cbnl_valid &&
-+		    (lowner->id != wowner->id || lowner->s_dev != wowner->s_dev))
- 			return 0;
- 
- 		/* Make sure it's for the right inode */
+-		if (__unregister_kprobe_top(&rps[i]->kp) < 0)
++		if (__unregister_kprobe_top(&rps[i]->kp) < 0) {
+ 			rps[i]->kp.addr = NULL;
++			continue;
++		}
+ #ifdef CONFIG_KRETPROBE_ON_RETHOOK
+ 		rethook_free(rps[i]->rh);
+ #else
+@@ -2373,7 +2375,9 @@ void unregister_kretprobes(struct kretprobe **rps, int num)
+ 	for (i = 0; i < num; i++) {
+ 		if (rps[i]->kp.addr) {
+ 			__unregister_kprobe_bottom(&rps[i]->kp);
+-#ifndef CONFIG_KRETPROBE_ON_RETHOOK
++#ifdef CONFIG_KRETPROBE_ON_RETHOOK
++			rps[i]->rh = NULL;
++#else
+ 			free_rp_inst(rps[i]);
+ #endif
+ 		}
 -- 
 2.53.0
 
