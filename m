@@ -1,58 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914209;
-	b=ZaLaH6jIY8RM1KymUsfOJhlVaO3xn4Wk78CT9qfMqpFtDzz6M6lu3jh+iFmquIihQP9K
-	 Ck7z5vOJgaUw5QOwnNfI4nURyNincEwuiK6XfZ70fcZ4AvvgyXlWQVaVJZ3JS03NjAc/9
-	 obkrvnd2ohp8rGey295j+HP0w2TODvdf8NB0htIYig9LtTuu8u4fJuzCZhm89EpP9/lFt
-	 m4oAMPFEiQRyu1Fl7Y3LzhAByu4L6zypNe6/NU5yqGQN5XqOj0Ex/eBT/s7+VXM+9M6/I
-	 4rV2W7X/3nb7t2lhXLh7lCJmtZEhWXuYIlyiTJGcAA4rhCEb1+uveuJkZzcSIj9Bl+g==
+	t=1796914212;
+	b=CXJkvDnjH8xxatZtroOuKPj3RLM8SQtK1P/TpNep+ErnE3NdBFCjMymuJI6jM61INRf1
+	 7A3jOaXEr0gu3UxkIfeMe6xaRSEA0Y/p6NWBjdNMDPlKDwCptSYVuzmiwpngjPEQrcINZ
+	 UQuD68HDUNTSAHBZhsnfEeqmvdSEQLxWGCu/E+L8hlORsYSVxFtnBceAs7pD7NEF2CsTV
+	 dJkKaQD+Bg9foG62IgyIP4vAlhAnbmnI0WxGoVL1D3xcRUPhvOiFxi15jAT1eoGQUPwos
+	 DsqEQFYDfLuY5aBK6AePegi111mfjIGfXIXpmPIdamqOIT2fBntVElV9F4mCopdseBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914209;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914212;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=CqQrb/rN8AHjOIWH23s2ahbFsYjvVw/7ZObayesHNfI=;
-	b=egbjmdgKvJZNiepqbnzD8nTgjq39M7nM8LdAlG2EBKhgrpRDySpvAI8LZHuMUPIJJ4LE
-	 YIG777S0CH88ll9eVgu6K6C+eZV7GiDSGu/NVAR87FhWgDd2K6LNA5nelyOmOjmFAEh8d
-	 nKtfnl+tqsTZzHqzUuNSwTMtD7TG9ayK3G/XFXNh9lg30cDuI7V7fg7Vygo3jarLv0tIe
-	 j/s5ikfsF62fsmFiDBFzqLJV7RtpARGn71EMZOlzZyREfWNVLpD/crjWtLwPw968FdwY9
-	 bpIoKKtcxum3JaumFsgOn075FsKQr1n7qMfUOCHNty+ZfZZoJPlHLK01JJvtB4Ss/eA==
+	bh=UAayn9L1fWb9XGh2M3DmnIvinLyx7QU4Z6ydMvG1rqY=;
+	b=xjpSwfA1uXe3RfmIqB3WormXp4Y2nc3uoJ43p26v4nRjpSbg56see0HKx0s6PHNuHuEx
+	 FenID88t+JO5V2FZpjx67nMfkwvMwEkMOTjdZoxOx2HYaW1LbXtML6plAgnkmpRFS4XhI
+	 mh6sPhUw4vqCGBGCSUFRKYbbd5/stJ0ach9bgSxQ3H46hppG2qeqbeH9VVcMDKj0VYbZS
+	 kiakN25+84fdNj1ByImuTE3/a8VAdn71Kk2xcJE2IWragGcQK5NiugRVrlkYbw9jmacER
+	 WuZADMLhCpLnLCfh0S4fbQmdKr4mWPrulL6M7bu+Ivd715Oa2X/WpnD9RvmyxzQaQog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SozyAP8x;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wWr2Ge8C;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9AAE606A31A;
-	Thu, 10 Dec 2026 14:50:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C6E1606A31A;
+	Thu, 10 Dec 2026 14:50:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SozyAP8x
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3EC9A1F0092B;
-	Thu, 10 Dec 2026 14:50:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wWr2Ge8C
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F26C11F0092B;
+	Thu, 10 Dec 2026 14:50:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914209;
-	bh=CqQrb/rN8AHjOIWH23s2ahbFsYjvVw/7ZObayesHNfI=;
+	s=korg; t=1796914212;
+	bh=UAayn9L1fWb9XGh2M3DmnIvinLyx7QU4Z6ydMvG1rqY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SozyAP8xiRWnvHSpPsKaJt5lI9CjtAP3zedBhAkH/stjbd4l1Y9zEsCHGoZaB5YdP
-	 UG/AtE56t5sDTjPVpwhh3w5nSCBR3dMbDeLSB3yzF3f7YpbLAEuf0jL7cTlGz7WxkA
-	 wXbnOvYbprDDkgFGDbBggLQGWnAJDdAuhEBEWPyQ=
+	b=wWr2Ge8CPo1Eyj1OqGRJmQrenxDvpNqHhEcbHBfetCfAJhvNN8Jq+5fd0MLzUsiit
+	 ccbS1v+xDZfEC87Yx6T/eadErP9WuZpqRhy80S6uSK4qbWyuLSeRV/Cw83MqlEW3yh
+	 jZl3wRNlnSfT1G4legHkc6ddvd5/M7srcrjXoQdo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Andrew Morton <akpm@linux-foundation.org>,
-	syzbot+38fdbb551940270021f1@syzkaller.appspotmail.com,
-	Joseph Qi <joseph.qi@linux.alibaba.com>,
-	Cen Zhang <zzzccc427@gmail.com>,
-	Mark Fasheh <mark@fasheh.com>,
-	Joel Becker <jlbec@evilplan.org>,
-	Heming Zhao <heming.zhao@suse.com>,
-	Theodore Tso <tytso@mit.edu>,
-	Jan Kara <jack@suse.cz>
-Subject: [PATCH 6.12 138/592] ocfs2: unregister the JBD2 shrinker before journal shutdown
-Date: Thu, 10 Dec 2026 14:33:29 +0100
-Message-ID: <20261210134035.951326308@linuxfoundation.org>
+	Jiwoo Kim <arpe1618@gmail.com>,
+	Thomas Gleixner <tglx@kernel.org>
+Subject: [PATCH 6.12 180/592] futex: Dont check lock_ptr of an unqueued requeue-PI waiter
+Date: Thu, 10 Dec 2026 14:34:11 +0100
+Message-ID: <20261210134037.057765209@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -74,112 +67,87 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Andrew Morton <akpm@linux-foundation.org>
+From: Jiwoo Kim <arpe1618@gmail.com>
 
-commit 3ed969df4756067a7bf633b48a173a2bb3d9b683 upstream.
+commit 8c85b034ff02a8fa6ec0111c68a049e992ca29ef upstream.
 
-sysbot reports a lockdep cycle through shrinker_mutex, filesystem reclaim
-and osb->journal_shutdown_sem.  Unmount holds the superblock's s_umount
-exclusively, while the OCFS2 reclaim path must first get its read side
-with super_trylock_shared().  That excludes the two paths for the same
-superblock; the report does not establish a runtime deadlock.  Still, the
-lock ordering is visible to lockdep and produces the warning.
+Since commit bc7304f3ae20 ("futex: Prevent lockup in requeue-PI during
+signal/ timeout wakeup"), futex_proxy_trylock_atomic() unqueues a top
+waiter in Q_REQUEUE_PI_IGNORE state from hb1 itself, and
+handle_early_requeue_pi_wakeup() only unqueues the futex_q when it is still
+queued.
 
-The write side of journal_shutdown_sem must cover all of
-jbd2_journal_destroy(): ocfs2_clear_inode() can otherwise release a JBD2
-inode through a journal that is being destroyed.  Move only the JBD2
-shrinker unregister operation before taking the semaphore.
-shrinker_free() waits for active shrinker users, so the journal and its
-checkpoint counter remain alive while they finish.  A successfully
-initialized JBD2 journal always has a checkpoint counter.  Destroy it
-after unregistering the shrinker, whether unregistering happened here or
-before taking the OCFS2 semaphore.  The semaphore continues to protect
-JBD2 destruction, removal of osb->journal and freeing the OCFS2 journal.
+A futex_q unqueued this way keeps q->lock_ptr pointing to the lock of
+its hash bucket. futex_rehash_private() only moves futex_qs which are
+on a hash bucket chain, so a resize of the private hash before the
+waiter gets to handle_early_requeue_pi_wakeup() leaves q->lock_ptr
+pointing into the old hash:
 
-The userspace-visible result is removal of this lockdep warning during
-OCFS2 unmount; the report does not demonstrate a hung unmount.
+  Task A (waiter)                 Task B (requeue), Task C (resize)
+  futex_wait_requeue_pi()
+    times out, requeue_state
+    = Q_REQUEUE_PI_IGNORE
+                                  B: futex_proxy_trylock_atomic()
+                                       unqueues A from hb1
+                                  C: futex_rehash_private()
+                                       does not move A
+    locks its hash bucket in
+    the new hash
+    handle_early_requeue_pi_wakeup()
+      WARN_ON_ONCE(&hb->lock != q->lock_ptr)
 
-Link: https://lore.kernel.org/6b0257ca.6ccd1e40.868ea.001a.GAE@google.com
-Fixes: f277230d002d ("ocfs2: serialize inode journal access with shutdown")
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: <syzbot+38fdbb551940270021f1@syzkaller.appspotmail.com>
-Closes: https://syzkaller.appspot.com/bug?extid=38fdbb551940270021f1
-Tested-by: Andrew Morton <akpm@linux-foundation.org>
-  Link: https://lore.kernel.org/20261122093400.b726ecddf154f493dec1c892@linux-foundation.org
-Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
-Cc: Cen Zhang <zzzccc427@gmail.com>
-Cc: Mark Fasheh <mark@fasheh.com>
-Cc: Joel Becker <jlbec@evilplan.org>
-Cc: Heming Zhao <heming.zhao@suse.com>
-Cc: Theodore Ts'o <tytso@mit.edu>
-Cc: Jan Kara <jack@suse.cz>
-Cc: <stable@vger.kernel.org>
+The warning triggers, although the futex_q is not queued anymore and
+q->lock_ptr is not used. Besides PR_FUTEX_HASH_SET_SLOTS, the private
+hash is also resized when threads are created, see
+futex_hash_allocate_default().
+
+This was observed as an unprivileged user in a QEMU guest, with threads
+of one process doing FUTEX_WAIT_REQUEUE_PI with short timeouts,
+FUTEX_CMP_REQUEUE_PI and PR_FUTEX_HASH_SET_SLOTS at the same time:
+
+  WARNING: kernel/futex/requeue.c:734 at futex_wait_requeue_pi+0x67a/0x6f0
+
+It did not trigger with the requeue or the resize left out.
+
+Only check q->lock_ptr while the futex_q is queued.
+
+This was found with an AI coding assistant, which also drafted this
+patch and its changelog. The problem was reproduced in a QEMU guest,
+and the fix was tested there.
+
+Fixes: bc7304f3ae20 ("futex: Prevent lockup in requeue-PI during signal/ timeout wakeup")
+Signed-off-by: Jiwoo Kim <arpe1618@gmail.com>
+Signed-off-by: Thomas Gleixner <tglx@kernel.org>
+Cc: stable@vger.kernel.org
+Link: https://patch.msgid.link/20261117152428.1477-1-arpe1618@gmail.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/jbd2/journal.c    |   17 +++++++++++++----
- fs/ocfs2/journal.c   |    1 +
- include/linux/jbd2.h |    1 +
- 3 files changed, 15 insertions(+), 4 deletions(-)
+ kernel/futex/requeue.c |   11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
---- a/fs/jbd2/journal.c
-+++ b/fs/jbd2/journal.c
-@@ -75,6 +75,7 @@ EXPORT_SYMBOL(jbd2_journal_check_availab
- EXPORT_SYMBOL(jbd2_journal_set_features);
- EXPORT_SYMBOL(jbd2_journal_load);
- EXPORT_SYMBOL(jbd2_journal_destroy);
-+EXPORT_SYMBOL(jbd2_journal_unregister_shrinker);
- EXPORT_SYMBOL(jbd2_journal_abort);
- EXPORT_SYMBOL(jbd2_journal_errno);
- EXPORT_SYMBOL(jbd2_journal_ack_err);
-@@ -2119,6 +2120,16 @@ int jbd2_journal_load(journal_t *journal
- 	return 0;
- }
- 
-+void jbd2_journal_unregister_shrinker(journal_t *journal)
-+{
-+	struct shrinker *shrinker = journal->j_shrinker;
-+
-+	if (!shrinker)
-+		return;
-+	journal->j_shrinker = NULL;
-+	shrinker_free(shrinker);
-+}
-+
- /**
-  * jbd2_journal_destroy() - Release a journal_t structure.
-  * @journal: Journal to act on.
-@@ -2190,10 +2201,8 @@ int jbd2_journal_destroy(journal_t *jour
- 		brelse(journal->j_sb_buffer);
+--- a/kernel/futex/requeue.c
++++ b/kernel/futex/requeue.c
+@@ -717,14 +717,17 @@ int handle_early_requeue_pi_wakeup(struc
+ 	 * wakeup code can't change q.key from uaddr to uaddr2 if we hold hb.
+ 	 * It can't be requeued from uaddr2 to something else since we don't
+ 	 * support a PI aware source futex for requeue.
+-	 */
+-	WARN_ON_ONCE(&hb->lock != q->lock_ptr);
+-
+-	/*
++	 *
+ 	 * We were woken prior to requeue by a timeout or a signal.
+ 	 * Conditionally unqueue the futex_q and determine which it was.
++	 *
++	 * If futex_proxy_trylock_atomic() unqueued the futex_q already, a
++	 * resize of the private hash since then did not move it, so
++	 * q->lock_ptr can still point into the old hash, which may have
++	 * been freed.
+ 	 */
+ 	if (!plist_node_empty(&q->list)) {
++		WARN_ON_ONCE(&hb->lock != q->lock_ptr);
+ 		plist_del(&q->list, &hb->chain);
+ 		futex_hb_waiters_dec(hb);
  	}
- 
--	if (journal->j_shrinker) {
--		percpu_counter_destroy(&journal->j_checkpoint_jh_count);
--		shrinker_free(journal->j_shrinker);
--	}
-+	jbd2_journal_unregister_shrinker(journal);
-+	percpu_counter_destroy(&journal->j_checkpoint_jh_count);
- 	if (journal->j_proc_entry)
- 		jbd2_stats_proc_exit(journal);
- 	iput(journal->j_inode);
---- a/fs/ocfs2/journal.c
-+++ b/fs/ocfs2/journal.c
-@@ -1119,6 +1119,7 @@ void ocfs2_journal_shutdown(struct ocfs2
- 			mlog_errno(status);
- 	}
- 
-+	jbd2_journal_unregister_shrinker(journal->j_journal);
- 	/*
- 	 * Exclude the final JBD2 inode cleanup in ocfs2_clear_inode() while
- 	 * the journal is destroyed and freed.
---- a/include/linux/jbd2.h
-+++ b/include/linux/jbd2.h
-@@ -1563,6 +1563,7 @@ extern void	   jbd2_journal_clear_featur
- 		   (journal_t *, unsigned long, unsigned long, unsigned long);
- extern int	   jbd2_journal_load       (journal_t *journal);
- extern int	   jbd2_journal_destroy    (journal_t *);
-+extern void	   jbd2_journal_unregister_shrinker(journal_t *);
- extern int	   jbd2_journal_recover    (journal_t *journal);
- extern int	   jbd2_journal_wipe       (journal_t *, int);
- extern int	   jbd2_journal_skip_recovery	(journal_t *);
 
 
