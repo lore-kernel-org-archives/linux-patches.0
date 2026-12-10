@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914232;
-	b=uugZOvsQaYNR6xOXhoD0y7ovDvvSqTReSuiJa3bzAiay09bvVXzZ9iSywOWzg7GllfUU
-	 f0FT/NfADi0+wUAx1jHKHD/hH5+eLtEawo9QDhUvSTlo6zVgJsSVLC64G5K2UrcXHpw/6
-	 uotejQAyspg3Lua/IMCRxBgIv4Pwm63JxlFS/rybcRdVf1d3PyltzEnQ82IWn2ABMIFCv
-	 lWeC1InfGNfXaqIBlJ28vRpKQRFUVHh5YBHV/z2OV103a2stGAgcHNOFUdMojaj7+M6Ar
-	 4FHcad4IaGmBnufOcTnq5VKUlgWyKI5HweSfRAOyTBZ5PMVsvdoMsAB9gCAwP793fxw==
+	t=1796914235;
+	b=RaEfl86YCjSmUz6GFRarRopFn53wanCJ+pEe+kI15a6TpDDlvzFT9o/Hk8h4uTwfTYEa
+	 hEzV4Xh82QIIAsUjNNNKT8qBZxE1K8n36jRtAXw7tRYrof4gjGIk0Jaw6AKIFq71m1yw2
+	 FYSyr5BGwVG/c0PRUwB0nN5zO3u8TnadVgQi03DUQGsd1b6T0+N1QtxdqEZpVqHnnqpYA
+	 MKUSKErpOyhuZEGfsWGh3Yu1d/EP4y1fWJZxCOmj0LU/AE4zjqM7JUa7IY2wc0hZpes5B
+	 RilfmMRYLLlaPeLC3q7PwtBVbPHmYZuFCgqYFfEkWYnRi75xpvNGwZkSwTTCtbosl7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914232;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914235;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=pX3lEOAB4Bh2HUpvF8QW+9aO1EROsIVZlHmSF39CXB4=;
-	b=pd5HuypWsGUbprm8hiE39rYtrhL57Nqaq6L4AuS/0zCJyPwhV0jA6++lpX3+hb9YEzHf
-	 SRAwCD8E1zIQ3aeE4eP10VQnxaTQnXPj8H0ncDFmgjOktqHU2bcb9z316cknqA5HHFGBi
-	 X8Suhs5OIGY3pU1aRkmu/Vou7aSZKllf5L6kUsSt9stmVW4nrS643QWo7ZDF6fS50xEmV
-	 yep/O5n3C4peuc77FpRA3CRc/ioOYSnPsEgNGqbyyqX0N5ST4aVX3AWRyJh9BIwMeCkKo
-	 Xf5Cs4m9SrB4C3B/Wwsd87doDCLwCIpegqVVL8EQK6zS4ncOpTr8gnXQNQIQoTPdHiA==
+	bh=OaOvdxqemavwtm56CJ0ms4n8nGyS//4XTbDJjwqI8kE=;
+	b=ejALAEdWrCqTgd+KsPgme99I8LL2dE+tFena0W2ePnhg7SbrSl4IlVlZUqXNYqhf5Nke
+	 KFY9Ku7f2NQ1GrUXxS2u2ChO3pBjmkTEEw/mzBtbshvaQf4bXEU7W6X0n7ca9QJN2t5FD
+	 C/8MLWQr3qJ117tE2kP/WFZR+MrvPbzGN1KFZXxvrZMETYkOD20BDP0THicyDSZJOlOr+
+	 LpTDagvpKnPkD31OuGhtDsbqK3jfiERTKSQp0kY892E3PbaFMevo70H1TuCPBmnVCXZsK
+	 hW7g6ybBLntLcdiyMM5dr3PlCbP+rzkb8QEvKKFnhvLOYiH+ACHRikJQA32xY+uSPWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XvIlRehY;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NXB9vth2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7687D606A31A;
-	Thu, 10 Dec 2026 14:50:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6B00606A31A;
+	Thu, 10 Dec 2026 14:50:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XvIlRehY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81CB91F00A13;
-	Thu, 10 Dec 2026 14:50:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NXB9vth2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 475B31F0092B;
+	Thu, 10 Dec 2026 14:50:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914232;
-	bh=pX3lEOAB4Bh2HUpvF8QW+9aO1EROsIVZlHmSF39CXB4=;
+	s=korg; t=1796914234;
+	bh=OaOvdxqemavwtm56CJ0ms4n8nGyS//4XTbDJjwqI8kE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XvIlRehY9Q5V8mk+NKaUeeOefFIyjj+V7nlJZmbRLUO3VyxKckMvrYiNAaKMVkS0F
-	 iKMGf5Y6Bzv++HeBj0Qb0HWdz8DQil89lB4FOrTAoakMmKBCFkoI7IluSGO9Y64jNn
-	 zzKwFikCFBRS1jEAVW7j1peBj7UIw657AaRn74Os=
+	b=NXB9vth2Z6DMtByDanZVwXTUr2FBrRU6LHOJHZRvJm1OKjQ/sspzIDNhyECeYOxDx
+	 d9IvivjAtK77PpOo2aMg7fbI/LCze9zsmDbJwVNyclc4HfngPc3kq64xzeB/3Zd1rb
+	 fRjhrC4LJvkyPeMM90Kyyc5YVQTJGTq30tZyrxbQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -45,9 +45,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	CK Hu <ck.hu@mediatek.com>,
 	Chun-Kuang Hu <chunkuang.hu@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 195/592] drm/mediatek: mtk_crtc: Look up connector routes in the CRTCs own mmsys
-Date: Thu, 10 Dec 2026 14:34:26 +0100
-Message-ID: <20261210134037.450356170@linuxfoundation.org>
+Subject: [PATCH 6.12 196/592] drm/mediatek: mtk_crtc: Skip the empty connector route slot in destroy
+Date: Thu, 10 Dec 2026 14:34:27 +0100
+Message-ID: <20261210134037.474293282@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -71,73 +71,47 @@ Content-Transfer-Encoding: 8bit
 
 From: zoan37 <agentzoan@gmail.com>
 
-[ Upstream commit a333fa9ddbfc1b716c84de448b0ad7abd32c7cc5 ]
+[ Upstream commit 14356cb3829523f317c05c3929c562b31a4c6cc6 ]
 
-mtk_crtc_update_output() finds the private data of the display
-controller (mmsys) that a CRTC belongs to with
+A CRTC created with connector routes gets one extra ddp_comp[] slot for
+its output component, and ddp_comp_nr counts it, but the slot stays
+NULL until mtk_crtc_update_output() fills it in the first atomic
+enable.
 
-  priv->all_drm_private[drm_crtc_index(crtc)]
+mtk_crtc_destroy() walks all ddp_comp_nr slots and passes each one to
+mtk_ddp_comp_unregister_vblank_cb(), which dereferences it. Tearing
+down a CRTC that was never enabled therefore dereferences NULL: unbinding
+or removing mediatek-drm while that display path was never used, or
+an error in mtk_drm_kms_init() after the CRTC was created.
 
-but all_drm_private[] has one entry per mmsys (mmsys_dev_num entries),
-not one per CRTC. mtk_crtc_create() gets the right entry from its
-priv_data_index argument, and the two only agree when every mmsys
-drives exactly one CRTC and the CRTCs are created in mmsys order.
-
-When a CRTC with connector routes sits on an mmsys that drives more
-than one CRTC, the lookup reads past the end of all_drm_private[] (or
-picks another mmsys' data), and the route component taken from that
-data's ddp_comp[] array is bogus. On an MT8189 board with connector
-routes on the external display path (CRTC 1 on the only mmsys), the
-first HDMI hotplug oopsed in the compositor's atomic commit.
-
-With the route tables currently in the tree (only MT8188 VDOSYS0, whose
-main path is always CRTC 0 and all_drm_private[0]) the two indices
-happen to match, so nothing in-tree hits this yet. It triggers as soon
-as routes are used on a path that is not the first CRTC of the first
-mmsys.
-
-Remember the mmsys private data mtk_crtc_create() used for the CRTC and
-use it in mtk_crtc_update_output().
+Skip the empty slot. Nothing was registered for it anyway: the routed
+components (DSI, DPI, DP_INTF, ...) have no vblank callback.
 
 Fixes: 01389b324c97 ("drm/mediatek: Add connector dynamic selection capability")
 Signed-off-by: zoan37 <agentzoan@gmail.com>
 Reviewed-by: CK Hu <ck.hu@mediatek.com>
-Link: https://patchwork.kernel.org/project/linux-mediatek/patch/20261011004248.1117649-2-agentzoan@gmail.com/
+Link: https://patchwork.kernel.org/project/linux-mediatek/patch/20261011004248.1117649-3-agentzoan@gmail.com/
 Signed-off-by: Chun-Kuang Hu <chunkuang.hu@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/mediatek/mtk_crtc.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/mediatek/mtk_crtc.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/drivers/gpu/drm/mediatek/mtk_crtc.c b/drivers/gpu/drm/mediatek/mtk_crtc.c
-index 337fcff2657ec..e55954914c701 100644
+index e55954914c701..0b0dedb97e332 100644
 --- a/drivers/gpu/drm/mediatek/mtk_crtc.c
 +++ b/drivers/gpu/drm/mediatek/mtk_crtc.c
-@@ -59,6 +59,7 @@ struct mtk_crtc {
- #endif
+@@ -145,6 +145,10 @@ static void mtk_crtc_destroy(struct drm_crtc *crtc)
+ 		struct mtk_ddp_comp *comp;
  
- 	struct device			*mmsys_dev;
-+	struct mtk_drm_private		*mmsys_priv;
- 	struct device			*dma_dev;
- 	struct mtk_mutex		*mutex;
- 	unsigned int			ddp_comp_nr;
-@@ -695,7 +696,7 @@ static void mtk_crtc_update_output(struct drm_crtc *crtc,
- 	if (!mtk_crtc->num_conn_routes)
- 		return;
+ 		comp = mtk_crtc->ddp_comp[i];
++		/* The connector route slot is empty until the first enable */
++		if (!comp)
++			continue;
++
+ 		mtk_ddp_comp_unregister_vblank_cb(comp);
+ 	}
  
--	priv = ((struct mtk_drm_private *)crtc->dev->dev_private)->all_drm_private[crtc_index];
-+	priv = mtk_crtc->mmsys_priv;
- 	dev = priv->dev;
- 
- 	dev_dbg(dev, "connector change:%d, encoder mask:0x%x for crtc:%d\n",
-@@ -1051,6 +1052,7 @@ int mtk_crtc_create(struct drm_device *drm_dev, const unsigned int *path,
- 
- 	mtk_crtc->ddp_comp_nr = path_len;
- 	mtk_crtc->mmsys_dev = priv->mmsys_dev;
-+	mtk_crtc->mmsys_priv = priv;
- 
- 	mtk_crtc->mutex = mtk_mutex_get(priv->mutex_dev);
- 	if (IS_ERR(mtk_crtc->mutex)) {
 -- 
 2.53.0
 
