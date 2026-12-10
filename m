@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915452;
-	b=fR+TsMTqJc0fP0WQJRZzZESG4prt1zEsDNlvRtTA5WboR8Ymn6v5eqOIrU68+BPchmHC
-	 ipxDHCbIncr0Qdat6H1I3bA9OjBWltAvIIaZGI+z9inS3WHXAzOT0VEzGRvppdBXq1IO2
-	 lzmU3SdhG8MC3ISMKzTN8hc5TOo8RVSQE3uxUfGzJxCHpvBobRygqKNL+CGfEYlEfGZZW
-	 zbjRZHR7dzCoJTO2epa41ZEHKLNrDuwuXGcwMcUJal1IaUBvoqsTPV4msSaKyoT0HFK25
-	 wbXoauYvlLFC6Lcv3eckltXf7G6Cu4SXkhH/0RBe5ifNGLt3c6BCSWEEzfffDiOqiQw==
+	t=1796915455;
+	b=iz8XJuQJZAvmLfS4nKKFNquMTLCTMCdevl8iFftKomEFz/+4HX5gq1ux1knKJQbSaiCC
+	 vmKKKvXUmxZvbb1eh59l1sumnyjpdNQn34St9tNe3fqSkW7G8QQjk2LXGp8Z2SzyGi4Da
+	 BT2xdRiy48u3CPm/GMn9+IcDHXwGBeBIpT+7VTUXx1GBAjmX+fQlpA/ZbqrWefAyWgvvd
+	 BdxcxxzWFL+mxNYTp8fB2xiFqgzwXTNx5WYzaGrQm9of+2B85zYMVGkMe23bnqmvjHwbE
+	 6Fsva7tI71722t95W/10+FItxir9qGg8f3IiNr0ty4hWp9o5J+XG1AK2Zul1P0wSRIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915452;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915455;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ql0m/xo5ylLvc1W9erPuFFvKqeoRpoUb+dxBAd9EKo8=;
-	b=3bkZ2lq8tphlEbLCnA0hSYrrSqlB8Qi6pLzNje+e8/LOmvvOT2/gVTfIDUn36LdOT+Z2
-	 5o3n3f7l5Q1GTO+D7fK8GYL7StJIcnXOaEn56un9do3Y5SJe8hnESY2Nbgd//DmBiZ9JJ
-	 P+TN7gIIGFhnWGowfVY13D+t7VfSFirts/QGqNAFBw3lXnM0EGGpEIK0XYgACaX4egKbn
-	 Ee0iFkj4dxYHP+HXW+rkr2i2E9cTkcl/frmHwt4vby/HOUXaTgJ04OdV0iAaVnihmGuoN
-	 KItaN0NIWYnE0foSxzL4F/sBf6qlukyyf89+Gc9oI8edN0b+47M10zOyW/tMLcVqPzQ==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=czJeZDsPP0KYdxpJEpu54DoLWXJh4EdPDzMgkfSKXIM=;
+	b=JlmM29wkVOu/NeJ5RnI/WPrM6n58DQiLxnck5jD8Nf+ww0Kebqs3MonJWju79uD0uPvQ
+	 9NQOtmCLiZ0Vx4yiJKdN05U1e91enqiRB+Z84dTsWKu1UV1UbaU8B+l1qm2qCLjlkPHKE
+	 kAUfYqC3r1+3xbPpdugPsqoaYTiAfranGGE6yv51Sjmdt/bOhJhW1PgeQH/5e7VxpLSdX
+	 Hgd+gEFsO4xkQ6J6dDB9pR2kY7acs/ZBrPOqheq7eVI+CqOJ872yrqRUWqDm0jPFH7TQm
+	 tS4nCEqAkpfHHrlE4Nhm/JPp8T5k52gYKbFSVBUEKULN0Q3xTZuZEtprSDhEyuQjwRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iAWToh2M;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gZc5dooz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76C96606A325;
-	Thu, 10 Dec 2026 15:10:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56F0B606A31A;
+	Thu, 10 Dec 2026 15:10:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iAWToh2M
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CCAD61F0092B;
-	Thu, 10 Dec 2026 15:10:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gZc5dooz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A623B1F00A04;
+	Thu, 10 Dec 2026 15:10:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915452;
-	bh=ql0m/xo5ylLvc1W9erPuFFvKqeoRpoUb+dxBAd9EKo8=;
+	s=korg; t=1796915455;
+	bh=czJeZDsPP0KYdxpJEpu54DoLWXJh4EdPDzMgkfSKXIM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iAWToh2MRaS7JwP7ucRZ57k7oZptO4cBy8hiciYGr5lxJmUGzvcZjF4wBWOwS+GpF
-	 I2DbXcqrCnRWvOG87mNVB+uoFqvzEUcrbvIbER5JP4N0m6uM1ETvZO8GLpoFcwbXiJ
-	 vWYM+sgl+x/L45tkZUHT8bWPrV/IhXIdoRNbLpP0=
+	b=gZc5doozLDZ/Cny/QGhXbTycQpHmNvmkzn9fyC5r8RJF76tQik7WFbW30XQImoiz+
+	 0EcKoPJQIWbmBn+NrITKJJcL4Rb3/vfmznXG+1/PKfEk/YMc9cNn/yjVnYQGatkncm
+	 GAMPCzjmUvLf1wmXCkiKEfXH1IEGpsTO9S4UOMxQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	David Thompson <davthompson@nvidia.com>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	syzbot+95416f957d84e858b377@syzkaller.appspotmail.com,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Fei Yu <fei.yu@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 038/502] gpio: mlxbf2: Disable interrupts around the chip lock in direction ops
-Date: Thu, 10 Dec 2026 14:33:06 +0100
-Message-ID: <20261210134024.151833778@linuxfoundation.org>
+Subject: [PATCH 6.6 039/502] drm/syncobj: Limit the number of handles and use kvmalloc for user-sized arrays
+Date: Thu, 10 Dec 2026 14:33:07 +0100
+Message-ID: <20261210134024.178254649@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -62,157 +63,220 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.6-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: David Thompson <davthompson@nvidia.com>
+From: Fei Yu <fei.yu@intel.com>
 
-[ Upstream commit f95bdff1d53471159e3c7112c5de4f6240772521 ]
+[ Upstream commit 6ca87397aeebcfae3057653c3e7c008ccb0bb926 ]
 
-mlxbf2_gpio_lock_acquire() takes the generic GPIO chip lock with
-gpio_generic_chip_lock(), a plain raw_spin_lock() that leaves
-interrupts enabled. The same lock is also taken with the irqsave
-variant by the IRQ callbacks (irq_set_type, irq_enable, irq_disable),
-which run with the IRQ descriptor lock held.
+The syncobj ioctls allocate several temporary arrays whose size is taken
+directly from the u32 count_handles provided by userspace:
 
-This creates a possible deadlock that lockdep reports as an IRQ lock
-inversion:
+ - handles and syncobjs in drm_syncobj_array_find()
+ - points and entries in drm_syncobj_array_wait_timeout()
+ - points and chains in drm_syncobj_timeline_signal_ioctl()
 
-  CPU0                              CPU1
-  ----                              ----
-  lock(&chip->lock)                 lock(irq_desc->lock)
-  <GPIO interrupt>                  lock(&chip->lock)
-    lock(irq_desc->lock)
+These are kmalloc() allocations, so a count above KMALLOC_MAX_SIZE /
+element size trips the WARN_ON_ONCE_GFP() in ___kmalloc_large_node():
 
-If a GPIO interrupt arrives on CPU0 while it holds the chip lock during
-a direction change, the interrupt handler spins on the descriptor lock
-that CPU1 holds, while CPU1 spins on the chip lock held by CPU0.
+  WARNING: mm/slub.c:5459 at ___kmalloc_large_node+0x10c/0x170 mm/slub.c:5459
+  Call Trace:
+   __kmalloc_large_node_noprof+0x18/0x90 mm/slub.c:5502
+   __do_kmalloc_node mm/slub.c:5519 [inline]
+   __kmalloc_noprof+0x3f6/0x710 mm/slub.c:5556
+   _kmalloc_noprof include/linux/slab.h:995 [inline]
+   _kmalloc_array_noprof include/linux/slab.h:1211 [inline]
+   drm_syncobj_array_find+0x3a/0x440 drivers/gpu/drm/drm_syncobj.c:1241
+   drm_syncobj_timeline_wait_ioctl+0x18a/0x640 drivers/gpu/drm/drm_syncobj.c:1356
+   drm_ioctl_kernel+0x2df/0x3b0 drivers/gpu/drm/drm_ioctl.c:817
+   drm_ioctl+0x70e/0xba0 drivers/gpu/drm/drm_ioctl.c:914
 
-This was seen during probe of pwr-mlxbf. acpi_dev_gpio_irq_get() sets
-the pin to input through mlxbf2_gpio_direction_input(), and then
-irq_set_irq_type() runs with the descriptor lock held.
+The wait entries are 64 bytes each on 64-bit, so with a 4 MiB
+KMALLOC_MAX_SIZE a wait on more than about 64K handles already fails
+today, with a warning.
 
-Use the irqsave variant for the chip lock in mlxbf2_gpio_lock_acquire()
-and its release counterpart, and pass the saved flags from
-mlxbf2_gpio_direction_input() and mlxbf2_gpio_direction_output(). This
-matches the IRQ callbacks, so interrupts stay disabled for the whole
-ModeX update.
+Fix this in two parts:
 
-Fixes: 2b725265cb08 ("gpio: mlxbf2: Introduce IRQ support")
+ - Reject more than DRM_SYNCOBJ_MAX_HANDLES (1M) handles with -EINVAL in
+   drm_syncobj_array_find(), which every ioctl taking a handle array goes
+   through. The limit is a fixed number, so it is the same on all
+   architectures. It is above what these ioctls can handle today: with a
+   4 MiB KMALLOC_MAX_SIZE the 8-byte arrays already fail above 512K
+   handles on 64-bit, so no request that succeeds now is rejected. A
+   static_assert() makes sure that the largest per-handle allocation, the
+   wait entries, stays below the INT_MAX size limit of kvmalloc().
+
+ - Switch the six allocations to kvmalloc(), so that handle counts up to
+   the limit (64 MiB of wait entries for 1M handles) no longer depend on
+   physically contiguous memory.
+
+Using kvmalloc() alone is not enough: the reproducer asks for more than
+INT_MAX bytes, which hits the WARN_ON_ONCE() in __kvmalloc_node_noprof()
+instead.
+
+Fixes: 3e6fb72d6cef ("drm/syncobj: Add a syncobj_array_find helper")
+Reported-by: syzbot+95416f957d84e858b377@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=95416f957d84e858b377
+Suggested-by: Christian König <christian.koenig@amd.com>
 Cc: stable@vger.kernel.org
-Signed-off-by: David Thompson <davthompson@nvidia.com>
-Link: https://patch.msgid.link/20261113184444.3431-1-davthompson@nvidia.com
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-[ sashal: Adapted the chip lock calls from gpio_generic_chip_lock*() helpers on gs->chip to raw_spin_lock_irqsave()/raw_spin_unlock_irqrestore() on gs->gc.bgpio_lock. ]
+Signed-off-by: Fei Yu <fei.yu@intel.com>
+Reviewed-by: Christian König <christian.koenig@amd.com>
+Signed-off-by: Christian König <christian.koenig@amd.com>
+Link: https://lore.kernel.org/r/20261109014852.2127723-1-fei.yu@intel.com
+[ sashal: changed kzalloc_objs/kmalloc_objs allocation helpers to the older kcalloc/kmalloc_array calls converted to kvcalloc/kvmalloc_array, with context adjusted ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpio/gpio-mlxbf2.c | 29 ++++++++++++++++++++---------
- 1 file changed, 20 insertions(+), 9 deletions(-)
+ drivers/gpu/drm/drm_syncobj.c | 45 +++++++++++++++++++++++------------
+ 1 file changed, 30 insertions(+), 15 deletions(-)
 
-diff --git a/drivers/gpio/gpio-mlxbf2.c b/drivers/gpio/gpio-mlxbf2.c
-index c03945af8538e..7c7678296767b 100644
---- a/drivers/gpio/gpio-mlxbf2.c
-+++ b/drivers/gpio/gpio-mlxbf2.c
-@@ -127,12 +127,20 @@ static int mlxbf2_gpio_get_lock_res(struct platform_device *pdev)
-  * Acquire the YU arm_gpio_lock to be able to change the direction
-  * mode. If the lock_active bit is already set, return an error.
-  */
--static int mlxbf2_gpio_lock_acquire(struct mlxbf2_gpio_context *gs)
-+static int mlxbf2_gpio_lock_acquire(struct mlxbf2_gpio_context *gs,
-+				    unsigned long *flags)
- {
- 	u32 arm_gpio_lock_val;
+diff --git a/drivers/gpu/drm/drm_syncobj.c b/drivers/gpu/drm/drm_syncobj.c
+index 484ece4823b25..b8e7eddc524e4 100644
+--- a/drivers/gpu/drm/drm_syncobj.c
++++ b/drivers/gpu/drm/drm_syncobj.c
+@@ -193,6 +193,7 @@
+ #include <linux/file.h>
+ #include <linux/fs.h>
+ #include <linux/sched/signal.h>
++#include <linux/sizes.h>
+ #include <linux/sync_file.h>
+ #include <linux/uaccess.h>
  
- 	mutex_lock(yu_arm_gpio_lock_param.lock);
--	raw_spin_lock(&gs->gc.bgpio_lock);
-+	/*
-+	 * Disable interrupts before taking the chip lock. The GPIO irq
-+	 * callbacks take this lock while holding the irq descriptor lock,
-+	 * and the irq handler takes the descriptor lock in hardirq context.
-+	 * A plain spin_lock() here lets lockdep report an inversion, and
-+	 * can deadlock if a GPIO interrupt arrives on this CPU.
-+	 */
-+	raw_spin_lock_irqsave(&gs->gc.bgpio_lock, *flags);
+@@ -214,6 +215,16 @@ struct syncobj_wait_entry {
+ 	u64    point;
+ };
  
- 	arm_gpio_lock_val = readl(yu_arm_gpio_lock_param.io);
++/*
++ * Upper limit for the number of handles passed to a single ioctl. This is a
++ * fixed number so that the limit is the same on all architectures. The
++ * largest per-handle allocation is the wait entry array, which must stay
++ * below the INT_MAX size limit of kvmalloc().
++ */
++#define DRM_SYNCOBJ_MAX_HANDLES	SZ_1M
++static_assert(DRM_SYNCOBJ_MAX_HANDLES <=
++	      INT_MAX / sizeof(struct syncobj_wait_entry));
++
+ static void syncobj_wait_syncobj_func(struct drm_syncobj *syncobj,
+ 				      struct syncobj_wait_entry *wait);
  
-@@ -140,7 +148,7 @@ static int mlxbf2_gpio_lock_acquire(struct mlxbf2_gpio_context *gs)
- 	 * When lock active bit[31] is set, ModeX is write enabled
- 	 */
- 	if (YU_LOCK_ACTIVE_BIT(arm_gpio_lock_val)) {
--		raw_spin_unlock(&gs->gc.bgpio_lock);
-+		raw_spin_unlock_irqrestore(&gs->gc.bgpio_lock, *flags);
- 		mutex_unlock(yu_arm_gpio_lock_param.lock);
- 		return -EINVAL;
+@@ -1038,7 +1049,7 @@ static signed long drm_syncobj_array_wait_timeout(struct drm_syncobj **syncobjs,
+ 		     DRM_SYNCOBJ_WAIT_FLAGS_WAIT_AVAILABLE))
+ 		lockdep_assert_none_held_once();
+ 
+-	points = kmalloc_array(count, sizeof(*points), GFP_KERNEL);
++	points = kvmalloc_array(count, sizeof(*points), GFP_KERNEL);
+ 	if (points == NULL)
+ 		return -ENOMEM;
+ 
+@@ -1051,7 +1062,7 @@ static signed long drm_syncobj_array_wait_timeout(struct drm_syncobj **syncobjs,
+ 		goto err_free_points;
  	}
-@@ -153,12 +161,13 @@ static int mlxbf2_gpio_lock_acquire(struct mlxbf2_gpio_context *gs)
- /*
-  * Release the YU arm_gpio_lock after changing the direction mode.
-  */
--static void mlxbf2_gpio_lock_release(struct mlxbf2_gpio_context *gs)
-+static void mlxbf2_gpio_lock_release(struct mlxbf2_gpio_context *gs,
-+				     unsigned long flags)
- 	__releases(&gs->gc.bgpio_lock)
- 	__releases(yu_arm_gpio_lock_param.lock)
- {
- 	writel(YU_ARM_GPIO_LOCK_RELEASE, yu_arm_gpio_lock_param.io);
--	raw_spin_unlock(&gs->gc.bgpio_lock);
-+	raw_spin_unlock_irqrestore(&gs->gc.bgpio_lock, flags);
- 	mutex_unlock(yu_arm_gpio_lock_param.lock);
- }
  
-@@ -184,20 +193,21 @@ static int mlxbf2_gpio_direction_input(struct gpio_chip *chip,
- 				       unsigned int offset)
- {
- 	struct mlxbf2_gpio_context *gs = gpiochip_get_data(chip);
-+	unsigned long flags;
+-	entries = kcalloc(count, sizeof(*entries), GFP_KERNEL);
++	entries = kvcalloc(count, sizeof(*entries), GFP_KERNEL);
+ 	if (!entries) {
+ 		timeout = -ENOMEM;
+ 		goto err_free_points;
+@@ -1163,10 +1174,10 @@ static signed long drm_syncobj_array_wait_timeout(struct drm_syncobj **syncobjs,
+ 						  &entries[i].fence_cb);
+ 		dma_fence_put(entries[i].fence);
+ 	}
+-	kfree(entries);
++	kvfree(entries);
+ 
+ err_free_points:
+-	kfree(points);
++	kvfree(points);
+ 
+ 	return timeout;
+ }
+@@ -1246,7 +1257,10 @@ static int drm_syncobj_array_find(struct drm_file *file_private,
+ 	struct drm_syncobj **syncobjs;
  	int ret;
  
- 	/*
- 	 * Although the arm_gpio_lock was set in the probe function, check again
- 	 * if it is still enabled to be able to write to the ModeX registers.
- 	 */
--	ret = mlxbf2_gpio_lock_acquire(gs);
-+	ret = mlxbf2_gpio_lock_acquire(gs, &flags);
- 	if (ret < 0)
- 		return ret;
+-	handles = kmalloc_array(count_handles, sizeof(*handles), GFP_KERNEL);
++	if (count_handles > DRM_SYNCOBJ_MAX_HANDLES)
++		return -EINVAL;
++
++	handles = kvmalloc_array(count_handles, sizeof(*handles), GFP_KERNEL);
+ 	if (handles == NULL)
+ 		return -ENOMEM;
  
- 	writel(BIT(offset), gs->gpio_io + YU_GPIO_MODE0_CLEAR);
- 	writel(BIT(offset), gs->gpio_io + YU_GPIO_MODE1_CLEAR);
+@@ -1256,7 +1270,7 @@ static int drm_syncobj_array_find(struct drm_file *file_private,
+ 		goto err_free_handles;
+ 	}
  
--	mlxbf2_gpio_lock_release(gs);
-+	mlxbf2_gpio_lock_release(gs, flags);
+-	syncobjs = kmalloc_array(count_handles, sizeof(*syncobjs), GFP_KERNEL);
++	syncobjs = kvmalloc_array(count_handles, sizeof(*syncobjs), GFP_KERNEL);
+ 	if (syncobjs == NULL) {
+ 		ret = -ENOMEM;
+ 		goto err_free_handles;
+@@ -1270,16 +1284,16 @@ static int drm_syncobj_array_find(struct drm_file *file_private,
+ 		}
+ 	}
  
- 	return ret;
- }
-@@ -211,6 +221,7 @@ static int mlxbf2_gpio_direction_output(struct gpio_chip *chip,
- 					int value)
- {
- 	struct mlxbf2_gpio_context *gs = gpiochip_get_data(chip);
-+	unsigned long flags;
- 	int ret = 0;
+-	kfree(handles);
++	kvfree(handles);
+ 	*syncobjs_out = syncobjs;
+ 	return 0;
  
- 	/*
-@@ -218,14 +229,14 @@ static int mlxbf2_gpio_direction_output(struct gpio_chip *chip,
- 	 * check again it is still enabled to be able to write to the
- 	 * ModeX registers.
- 	 */
--	ret = mlxbf2_gpio_lock_acquire(gs);
-+	ret = mlxbf2_gpio_lock_acquire(gs, &flags);
- 	if (ret < 0)
- 		return ret;
- 
- 	writel(BIT(offset), gs->gpio_io + YU_GPIO_MODE1_CLEAR);
- 	writel(BIT(offset), gs->gpio_io + YU_GPIO_MODE0_SET);
- 
--	mlxbf2_gpio_lock_release(gs);
-+	mlxbf2_gpio_lock_release(gs, flags);
+ err_put_syncobjs:
+ 	while (i-- > 0)
+ 		drm_syncobj_put(syncobjs[i]);
+-	kfree(syncobjs);
++	kvfree(syncobjs);
+ err_free_handles:
+-	kfree(handles);
++	kvfree(handles);
  
  	return ret;
  }
+@@ -1291,7 +1305,7 @@ static void drm_syncobj_array_free(struct drm_syncobj **syncobjs,
+ 
+ 	for (i = 0; i < count; i++)
+ 		drm_syncobj_put(syncobjs[i]);
+-	kfree(syncobjs);
++	kvfree(syncobjs);
+ }
+ 
+ int
+@@ -1560,8 +1574,8 @@ drm_syncobj_timeline_signal_ioctl(struct drm_device *dev, void *data,
+ 	if (ret < 0)
+ 		return ret;
+ 
+-	points = kmalloc_array(args->count_handles, sizeof(*points),
+-			       GFP_KERNEL);
++	points = kvmalloc_array(args->count_handles, sizeof(*points),
++				GFP_KERNEL);
+ 	if (!points) {
+ 		ret = -ENOMEM;
+ 		goto out;
+@@ -1574,7 +1588,8 @@ drm_syncobj_timeline_signal_ioctl(struct drm_device *dev, void *data,
+ 		goto err_points;
+ 	}
+ 
+-	chains = kmalloc_array(args->count_handles, sizeof(void *), GFP_KERNEL);
++	chains = kvmalloc_array(args->count_handles, sizeof(void *),
++			       GFP_KERNEL);
+ 	if (!chains) {
+ 		ret = -ENOMEM;
+ 		goto err_points;
+@@ -1597,9 +1612,9 @@ drm_syncobj_timeline_signal_ioctl(struct drm_device *dev, void *data,
+ 		dma_fence_put(fence);
+ 	}
+ err_chains:
+-	kfree(chains);
++	kvfree(chains);
+ err_points:
+-	kfree(points);
++	kvfree(points);
+ out:
+ 	drm_syncobj_array_free(syncobjs, args->count_handles);
+ 
 -- 
 2.53.0
 
