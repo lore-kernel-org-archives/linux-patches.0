@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910856;
-	b=xl+RePyVaA0XIvZUba/E/NKtqU5HHpVfcJ1k1x1kTyMh3MlGWw02qOvPulYktinigmTD
-	 ct4Zy5DkNXv2NyxsE//76hE65GNG7bIsaquBOHg9aAravyunnLMEn1Jl60q968RwMV5LG
-	 U2T81MiztBaJoBAPUrW1iw5+oebB/TDia1WUv3EL794cHhER8SvzxTCq0OF9uSS6ZcT86
-	 neCRMp/5PODvnEM0Sb4WOWfRtYuRYE4h/Eb+1VYttzxcsKVmCKC7VcDBEQ+u+SVliygYE
-	 lcHf1QNGoOH0NJjUEUbfVePmaxAH7vePCRkQRLtyjdKjLbdyaTZC/9MINPCe0LOssZA==
+	t=1796910859;
+	b=bDMXKBTwD4q1Nnp3LqhE5o0FciBr378W8HPJhp+ZW1Lz49Avfwt9Wo55JttScUJhBxnJ
+	 5q2frDGD0div4iNXPwNGdZKbm1Ff4ehPioZelhkbbr6AItINlQNOuwitE3pxKWnIgZWJJ
+	 QhBtSZ2jAwRmSisDvC50SJ9lggZuyFY5CXWb/w3T6Skg5qkT2OVfduUicw92wQSW4Aenr
+	 FzaMKGgxFzLMIvU+xop1Ok1/bkJNeKk9txNkIpxh/GS90ttpS/cv9ALgR+uImZlyOyP1b
+	 V/nWPTzqnsqqgYKOwwZjIcRcSA0oU9GTbioS3E/EdVP68Cvm1Da5XGxDrV30VksCTyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910856;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910859;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=emGVLDLXbd5zLbQWMFm5QG74tXMXHWzi/QgEEfZNvBs=;
-	b=Ru7IGoVhErwzNYx2xX1eYpku3F/GymdRV8Vw5hyC9WYS9FMtFL+sqRe4gTn0+8EBJZgI
-	 gl/lxnhGkf7wxN1VAUKbowHGzpcyNq9ypBCaR7/UJBacXINbjXqgJE1u9kDqzD3bbZkxO
-	 uPRARoBvdQTIY9o45SFDz/xJLY+XGM4+ZrTzBdkleDGgCrMUvY8cPkPYIQynw65jU0dlq
-	 9G53oVi4+Kdr5v1mchSx1btjeRuiZNRj0uFY2uw9q9fz1ifPTxxGdxrbE1RtnAwd96iMj
-	 P+DpvvT2OY1NOuD0Q/RsQpSjh71UMpfkSHN5wKXTxQtd533qfUblBJ35ozu0z3eaPBg==
+	bh=GgERWRRHndE/PVC3ArQ7TSKJ8Ifq4M1ybafygGotgb0=;
+	b=LLcV1rAyVaW2FsgPM/7c0qquBx/PQmjyhlegxZRZR+9qCzE/wNk75ez/GwvhwLGsxMPl
+	 4tmzWNM2qocX6WEioyhijqAZ4McfCV+FTpvJwlFw/qz5c/2u86bOL9gZ4YM7l/pZgdeQ7
+	 yckhHnoWJJdejTD/spmBXs0r3orONVUcCBhnjpRytRcbf+By0gEL0q8JdVW+1VHWIw8v4
+	 WKCgagrfPb+NDCUMqbsFUbhItGfquJ5nK8RLrc2Dtpabr76jurEHVTdS5SjznvzJbmcm9
+	 ViBxxHzh0AqU/slXNPT6NywFu+aTTJ5i1XmfrFF+PFI8DxIfNOLO4CAQEEgV5tHo7uA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c3QZqkSU;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Le4kv0Jh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C47A7606A329;
-	Thu, 10 Dec 2026 13:54:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7FF8606A31A;
+	Thu, 10 Dec 2026 13:54:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c3QZqkSU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 227091F0092B;
-	Thu, 10 Dec 2026 13:54:15 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Le4kv0Jh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D29D1F0092B;
+	Thu, 10 Dec 2026 13:54:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910856;
-	bh=emGVLDLXbd5zLbQWMFm5QG74tXMXHWzi/QgEEfZNvBs=;
+	s=korg; t=1796910859;
+	bh=GgERWRRHndE/PVC3ArQ7TSKJ8Ifq4M1ybafygGotgb0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=c3QZqkSU39C/E7gdkdE3CFU0fkMVeFdKHdSxzD4IAZatWG9H4m2fAN7zg9j9QnRSI
-	 Us02FR1NzkkGH3wmseDgBnSWo6djtYO6TJ4vpCuDoL973kC0N16O/B9eORq+Q9uZ8h
-	 pD4nOjcJV98dEkxqhNJbjJv63tCDziEGmxDUHSQc=
+	b=Le4kv0Jh/iGir5fkvuF1xW7PrPL5s2Jqni1pvsi9cIZZrJPDeq/H1bTBYz4QiHmIj
+	 ayxH77BxgBEC5cHefSXzMAYa/XnFoRszUq4glm3h2m+JF+gEO3+DjSbivfKmMG1Gm5
+	 QdCMr+sg9I0pc5X7ExvGMr1XhL6sXEoqRzeqAhbc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Tian Xuechen <202300460064@mail.sdu.edu.cn>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Pengpeng Hou <hppiscas@163.com>,
+	Guenter Roeck <linux@roeck-us.net>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 261/509] gpio: xlp: Unregister the GPIO chip on unbind
-Date: Thu, 10 Dec 2026 14:36:48 +0100
-Message-ID: <20261210134030.287490371@linuxfoundation.org>
+Subject: [PATCH 7.3 262/509] watchdog: atcwdt200: select REGMAP_MMIO
+Date: Thu, 10 Dec 2026 14:36:49 +0100
+Message-ID: <20261210134030.313064611@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -68,38 +68,42 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+From: Pengpeng Hou <hppiscas@163.com>
 
-[ Upstream commit 00d1323b10c6d34d7b47fd9a9da8026c6f43214c ]
+[ Upstream commit ad3ba870704b545a5093f147fdd6fdcb40b92a43 ]
 
-The XLP driver registers its GPIO chip without removing it on unbind.
-The GPIO chip and its IRQ parent array are both managed allocations.
+atcwdt200_wdt.c initializes an MMIO regmap using
+devm_regmap_init_mmio(), but ATCWDT200_WATCHDOG does not select
+REGMAP_MMIO. The driver can therefore be enabled without the
+required register-transport implementation and fail to build.
 
-Use managed GPIO registration so the chip is removed before its
-backing storage is freed.
+Select REGMAP_MMIO so the backend is enabled at the linkage level
+required by this consumer, rather than relying on another driver to
+pull it in.
 
-Fixes: ff7188000679 ("gpio: xlp: GPIO controller for Netlogic XLP SoCs")
-Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
-Link: https://patch.msgid.link/20261128110229.875394-3-202300460064@mail.sdu.edu.cn
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+The issue was found by our static-analysis tool and manually reviewed.
+
+Fixes: e4e0848ad046 ("watchdog: atcwdt200: Add driver for Andes ATCWDT200")
+Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+Link: https://patch.msgid.link/20261130130243.78456-1-hppiscas@163.com
+Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpio/gpio-xlp.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/watchdog/Kconfig | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/gpio/gpio-xlp.c b/drivers/gpio/gpio-xlp.c
-index aede6324387f4..9921869ef015a 100644
---- a/drivers/gpio/gpio-xlp.c
-+++ b/drivers/gpio/gpio-xlp.c
-@@ -293,7 +293,7 @@ static int xlp_gpio_probe(struct platform_device *pdev)
- 	girq->default_type = IRQ_TYPE_NONE;
- 	girq->handler = handle_level_irq;
- 
--	err = gpiochip_add_data(gc, priv);
-+	err = devm_gpiochip_add_data(&pdev->dev, gc, priv);
- 	if (err < 0)
- 		return err;
- 
+diff --git a/drivers/watchdog/Kconfig b/drivers/watchdog/Kconfig
+index f7d0a0c2c0ef1..9123f72b2fae6 100644
+--- a/drivers/watchdog/Kconfig
++++ b/drivers/watchdog/Kconfig
+@@ -2149,6 +2149,7 @@ config WATCHDOG_RTAS
+ config ATCWDT200_WATCHDOG
+ 	tristate "Andes ATCWDT200 Watchdog support"
+ 	depends on ARCH_ANDES || COMPILE_TEST
++	select REGMAP_MMIO
+ 	help
+ 	  Driver for the Andes ATCWDT200 watchdog timer. It provides access to
+ 	  programmable reset and interrupt counters with clock-source dependent
 -- 
 2.53.0
 
