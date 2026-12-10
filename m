@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910494;
-	b=NZi3qkTP8n/pQZVHycs2pOrDrW3d62/ZtmzgiL1ScKvv3CWeKrUqNjwn+tPp4Lao8ogE
-	 IiH4fUfZXzd0U/ELxCJF1PcLQduhp6S1EOdOZXkf6BFLuMOlq9WL6a9rQt4v4tQJdp695
-	 ROAo6rxWdyXhoNahbtyCzYb1mIjBtfNI69KwFi40qMJRD12QMdFaApxiPeOOCCFRpcqYM
-	 8/uYXz7J3i1032vwGlocRESwxfbPKobokpPv4Rxl7pwPVD+yhpZBxgXare+sj2Dbk+rJO
-	 ZV7MGdzeBAPsHz/H+WIpuIKvkyc8qCJFrzNkHd5Mr0+WClpR17cIxdZ/PgVPmFEJH2A==
+	t=1796910497;
+	b=i+dEKDH0t7/JzZctMkZGlC6ejdXtk27UwHV/oNu3w++8tt9yL9daIZH+f+ZHUMx9YdBp
+	 jfoKPw/0nGkwFjKhG8DGv4N7+IlBMnx5x1+MXUl+fRtCSBbH0zMvQHvTF6/adCsn0MdL+
+	 +TxaFEHACW429S9rX1cMBu2Rp8yQYt55K8ovyYNhHFM64FvTo7nihuxHmR55W0wXjuAk+
+	 lAf/4faQPA8BI98OmD9WmBVTgDzRR7QowLRmasosReTY4uRU/MBuDbls2wMBXcm8SSWR/
+	 cswo5L8xFzM9yrwltWNpSUwhkt5U88Sb0jiuKUzZZbz8oEeQ2xL4u5jv8IAuxcRWIOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910494;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910497;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Kt5gGko9GImilMRlvMTFBI/vFP2xd1wj1MpJniljFo8=;
-	b=GPYXJ8PGwgIgGqseKOearp/T6nGEWM6FikkrPdR5gRlNhmRLphrbb4IRBjZ0ENk9nhHd
-	 JPs4m60tZeCcx6x3yfHC4OJu3pMhgGDdBHZi7ZlPZhP1SxFWmIYBosWIBXVS9MeVcaboR
-	 Px8LVEqmsiGAmhRpsv6O2Z3IqGfAsGYu6J+vY4Mu8CCUVe0aOOU1zAXyjpFVbdMO22u1X
-	 eQXXu6i0nAN6nzvZ/WGy/G14/4BOVQCUXHKBmS4iqb+/n0idGfZQsSmFxNUL288uweHhw
-	 eN1F2LG5oYWfVftllykDsCf235GnAWq+0fbahN3cAU0HgS31sYyjXqFY6agqe9ZVFcg==
+	bh=ZZPxlnb4P7tHPIeD8MrFeM5dRpgs/2ZuzGC3m/x7FAM=;
+	b=NlvQX9M4MZRQcWh9VapQ7YCA75FLf+q1PivMkw1IJMWjmbam0XGoIu3iq2OIbA2zGy9A
+	 3DSrSD3VTUaTbdL2BhMi+wV6bk3hQSKjvUCZVr7alEsO9rWBdRPvdp2/6VV3YPDSk76R9
+	 QcHR/5GIm8gbsJFGwzUfjD5rz9eRHNQJTni+GeyrW4LZKM1MUQ9he+05v8uWKuMePk0XH
+	 t3KlDWySDQE5YRX7jJx289UqHdCeSEk8LYCpDJuCM7DF15bPZFU3R0NY9Rrah9KJWEp22
+	 wVpHy5XE9YcI9EmmMtvo3DnGri5pog/ugEahHWZs7WBE2sLGaTtxADtbhFShn1t5jFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ox4aKkmP;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=m7jtqrhb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA9FC606A334;
-	Thu, 10 Dec 2026 13:48:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB434606A327;
+	Thu, 10 Dec 2026 13:48:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ox4aKkmP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DC7A1F00A10;
-	Thu, 10 Dec 2026 13:48:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=m7jtqrhb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DAA6F1F00A07;
+	Thu, 10 Dec 2026 13:48:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910494;
-	bh=Kt5gGko9GImilMRlvMTFBI/vFP2xd1wj1MpJniljFo8=;
+	s=korg; t=1796910497;
+	bh=ZZPxlnb4P7tHPIeD8MrFeM5dRpgs/2ZuzGC3m/x7FAM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ox4aKkmPbkTSRWPy0tXbksI3hlCE7C/LvYK7VdAjvgov4KdH59RlaR+AlDyCylPPb
-	 v3fEGIIGjoM8FQjZvrNNII7rtyZs2cDCcM8wcppbXrntywvfrY6/c68uDyL1bJHZn6
-	 A/yAOpucb+aQB6OKo4e5cAOldPldXfHyw2j5tD1s=
+	b=m7jtqrhbfP5NMbbMCM0VCgCbfLGzMOwI6RJYENiU3GyokEZid00MlFjiSxLOd/SbT
+	 rj5460fUxtA2Fkdtn4CaSCxEtgP1M8W5CLXr5QgXzLn7280HoQJEOdQ3nzRQcvOqJB
+	 9IbzNBtguppj0DbMGjWpba90gpQ0Zn4QbpoYE9Xk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Pedro Falcato <pfalcato@suse.de>,
-	"David Hildenbrand (Arm)" <david@kernel.org>,
-	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH 7.3 116/509] net: skbuff: limit folio refcount when splicing pages into skbs
-Date: Thu, 10 Dec 2026 14:34:23 +0100
-Message-ID: <20261210134026.447130231@linuxfoundation.org>
+	Hyunjung Ko <hj351016@gmail.com>,
+	Hangbin Liu <liuhangbin@kylinos.cn>,
+	Jakub Kicinski <kuba@kernel.org>
+Subject: [PATCH 7.3 134/509] l2tp: reject short IPv6 address attributes
+Date: Thu, 10 Dec 2026 14:34:41 +0100
+Message-ID: <20261210134026.918801291@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -68,71 +68,52 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: David Hildenbrand (Arm) <david@kernel.org>
+From: Hyunjung Ko <hj351016@gmail.com>
 
-commit 7cdb6670b716c39b1fdb7e033d2f0f2b5d602ba2 upstream.
+commit 3bf0ed5695638db7e57b0d42768754bf29c3bb4c upstream.
 
-Various networking features use MSG_SPLICE_PAGES to add pages to skbs,
-whereby skb_append_pagefrags() takes a page reference for each fragment it
-adds. Pages spliced from pipes were already checked when entering the
-pipe, but in-kernel users like sunrpc pass pagecache pages directly. This
-allows for exceeding folio refcount limits.
+L2TP_ATTR_IP6_SADDR and L2TP_ATTR_IP6_DADDR are NLA_BINARY with .len set
+to sizeof(struct in6_addr), which only bounds the attribute from above.
+l2tp_tunnel_sock_create() then copies a full in6_addr out of each one,
+so a shorter attribute makes it read past the payload. If the attribute
+is the last one in the message this picks up whatever lies behind the
+skb tail (stale heap data unless init_on_alloc is set), which ends up
+in the socket address and can be read back with L2TP_CMD_TUNNEL_GET.
 
-This is not specific to large pagecache folios, but with them it is a
-lot easier to reach the refcount limit, as page table mappings can cheaply
-create many references.
+The commands are GENL_UNS_ADMIN_PERM, so this is reachable from a user
+namespace.
 
-Let's use try_get_page() in skb_append_pagefrags() and fail with -EFAULT.
-Don't use -EMSGSIZE, as TCP would just retry with a new skb. The only
-caller, skb_splice_from_iter(), handles that.
+Require the exact length.
 
-For nfsd, such a failure while sending a reply tears down the
-connection. That can only happen if someone pushed the refcount of an
-exported folio close to the limit, so it's not relevant in practice;
-nfsd could handle that more gracefully in the future.
-
-Fixes: 800d8c63b2e9 ("shmem: add huge pages support")
-Fixes: 99cb0dbd47a1 ("mm,thp: add read-only THP support for (non-shmem) FS")
-Fixes: 793917d997df ("mm/readahead: Add large folio readahead")
+Fixes: f9bac8df908d ("l2tp: netlink api for l2tpv3 ipv6 unmanaged tunnels")
 Cc: stable@vger.kernel.org
-Acked-by: Pedro Falcato <pfalcato@suse.de>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-Link: https://patch.msgid.link/20261126-skb_refcount_overflow-v2-3-a6f600a5634a@kernel.org
-Reviewed-by: Willem de Bruijn <willemb@google.com>
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Signed-off-by: Hyunjung Ko <hj351016@gmail.com>
+Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
+Link: https://patch.msgid.link/20261117092157.85513-1-hj351016@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/core/skbuff.c |   12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ net/l2tp/l2tp_netlink.c |   10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
---- a/net/core/skbuff.c
-+++ b/net/core/skbuff.c
-@@ -4676,8 +4676,13 @@ int skb_append_pagefrags(struct sk_buff
- 	if (skb_can_coalesce(skb, i, page, offset)) {
- 		skb_frag_size_add(&skb_shinfo(skb)->frags[i - 1], size);
- 	} else if (i < max_frags) {
-+		/*
-+		 * Don't use -EMSGSIZE, as callers would just retry with a new
-+		 * skb.
-+		 */
-+		if (!try_get_page(page))
-+			return -EFAULT;
- 		skb_zcopy_downgrade_managed(skb);
--		get_page(page);
- 		skb_fill_page_desc_noacc(skb, i, page, offset, size);
- 	} else {
- 		return -EMSGSIZE;
-@@ -7531,8 +7536,9 @@ static void skb_splice_csum_page(struct
-  * possible, copying them to fragments if not possible (such as if they're slab
-  * pages).
-  *
-- * Returns the amount of data spliced/copied or -EMSGSIZE if there's
-- * insufficient space in the buffer to transfer anything.
-+ * Returns the amount of data spliced/copied, -EMSGSIZE if there's
-+ * insufficient space in the buffer to transfer anything, or -EFAULT if we
-+ * could not take a page reference.
-  */
- ssize_t skb_splice_from_iter(struct sk_buff *skb, struct iov_iter *iter,
- 			     ssize_t maxsize)
+--- a/net/l2tp/l2tp_netlink.c
++++ b/net/l2tp/l2tp_netlink.c
+@@ -910,14 +910,8 @@ static const struct nla_policy l2tp_nl_p
+ 	[L2TP_ATTR_MTU]			= { .type = NLA_U16, },
+ 	[L2TP_ATTR_MRU]			= { .type = NLA_U16, },
+ 	[L2TP_ATTR_STATS]		= { .type = NLA_NESTED, },
+-	[L2TP_ATTR_IP6_SADDR] = {
+-		.type = NLA_BINARY,
+-		.len = sizeof(struct in6_addr),
+-	},
+-	[L2TP_ATTR_IP6_DADDR] = {
+-		.type = NLA_BINARY,
+-		.len = sizeof(struct in6_addr),
+-	},
++	[L2TP_ATTR_IP6_SADDR] = NLA_POLICY_EXACT_LEN(sizeof(struct in6_addr)),
++	[L2TP_ATTR_IP6_DADDR] = NLA_POLICY_EXACT_LEN(sizeof(struct in6_addr)),
+ 	[L2TP_ATTR_IFNAME] = {
+ 		.type = NLA_NUL_STRING,
+ 		.len = IFNAMSIZ - 1,
 
 
