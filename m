@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916821;
-	b=Dup+UTG/OzloTIuwTXzX4uzX4xYUZSfvcF10ctVfJEKMDtgjaLMTVxg0AsFsuYoGYfjW
-	 UDxa7juvt5VaHqKsPJ9hZAtIxbbubEKrp1sUx56LDe2VU67O5WPgUDiwl4VMiUedrt9O/
-	 unSAD7jfK+kUd/LumEbjMYtaISjfTk0LAGhEmei9G0JfYIX4spEN6OLUYNmxO7gplOG9M
-	 U2B15vypFskQE9Yx6uT3uwgFTYnhNWWYaaamdNWTs3CHy+e3DrvDlHhl9BpwZSIXLOGET
-	 j8nEG1ZFhbFHXQ6g4MFdxvaea3VbWnssy9uxlEU7hKlED1iK+VoZ0AfN5yPckBZSoig==
+	t=1796916824;
+	b=XEH0vyW8YHhlc2P27MyoS44y+aLI/pkngbtLd6LA7g3mHS01dFL9vUhA2SQ5ZeBIG1kK
+	 Kjm4XMjeTSvx8pFqWdSrf95oU+i/91W3LtLAjYW5FA19zvxo3+sAxrW/7ZRraHuKU8O25
+	 3n4adGJeTAsZdi9E6xgHCvOfjGvHEdDv5RnBnEXhagi/jX+QmWIR7hBPoYDX0KInBZ/pD
+	 gcxDlTunBUlr+ZjXXJ2Xi6pqz1BbEurrm/MNedbJpZPASePq5KVy8bPVTFfGH1GZIFg6Z
+	 cAmN8ivSULjs7Pw79Wycv/UNuoBNVjF9Uar6QzeoljdlrD0M031FNZDeU73An+1SE1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916821;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916824;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=URDYFypr7SgZ7B3g6E8qDBKm7rRHP9BRUafJS20YI4M=;
-	b=gd1xSnDwmloUhBZD4RT37OPkVv55lcr1Q7KQSZIN79wfuZ/POxKgUw7PPx1B9/CGB+KO
-	 ru2yPrXtstmKPsAous8xv8D+j/am1DVx5rLc9pTYZflJmWFjAVgDWno+kFHf51uZGzszJ
-	 3nw6e0mA6ZNir/j44iY/zgHfyn5l6z8VePVKD1oMGePCvOOigjAyJmooyT7qAiHQYD38g
-	 k2kF5Cv5sVnmdfvACuZFxyttOAf+YcJHxGN8fWpwcFsFHTsiJMPXAs02QeBLeXoEZyUcp
-	 Hfv/j3ykZbTTW7ulHB/6cPjujifU44dZIpQ7L6McM8q+y8fkD/5PWMtA9RvOiEx1EuA==
+	bh=Wg8uYeCY5TRWZviYiS06qq6DEX0fsqGxGoAY6lRtNSI=;
+	b=YtT+wl8eiGCTL2Q0Zb4135Lf85g+j7iCDej7B3JFlLhdBNIPG89yR57z1fMR6QOhhm/l
+	 OU71Mh/3QQxIif2XwTvSOBixc3euf7qHYMpfkgE9/Rx5gaOc5KbDYRAVoVACM9hqW+B2W
+	 A4Cz/ScS5HgV54JTzZGW/a1HYXZ+I2b+ifmNSOCtQT1z03YmgS21P5sNJQsrCI01ymBm0
+	 MQELkcOB3G4+xTIXZaC1ZVmukiWTe2RCKL4Y44XNDUiPwTVPy9s83mPXwpA9stWd9nR5p
+	 dqK8gz5cJ0kYFHrSgg8jEGIjzNLG39lQ33bM3dBePvWdkBapED/U/1fzWBDEeYtjKmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="f+Z/3ObT";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YhMzLO64;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B8A1606A31A;
-	Thu, 10 Dec 2026 15:33:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32DAA606A334;
+	Thu, 10 Dec 2026 15:33:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=f+Z/3ObT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A6771F0092B;
-	Thu, 10 Dec 2026 15:33:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YhMzLO64
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50A3E1F00A17;
+	Thu, 10 Dec 2026 15:33:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916821;
-	bh=URDYFypr7SgZ7B3g6E8qDBKm7rRHP9BRUafJS20YI4M=;
+	s=korg; t=1796916823;
+	bh=Wg8uYeCY5TRWZviYiS06qq6DEX0fsqGxGoAY6lRtNSI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=f+Z/3ObTucYF37YZiQAn9Mb2r/+sIcWGFtIQw6uRa0HFxszbiiw/G8Io9QYOYJGS7
-	 Ghi256ln5V2zAbRWJ7/4OktpYqxelaf5hDrQ0L6aoXJj+U58cQ6J/OzKKw2JiXRpwl
-	 QsEBp/RLeWQTNdz+L8SBO/qkDrOwomJmdFG+ME9o=
+	b=YhMzLO64J1TJn3gVB8CQDiarfdGtG9ZdGkdokJYhk5jydm9lrVkWODz9z3I240N+m
+	 AlZqZ6hnPz9SR5ZaSbr+Y48dKqz4wZJj/tdACfBfQhDEvVeD2ynIcCrfqB9XQ9awa9
+	 AD0PJFWHG2oGvOyi2sqZ+oiEduj2qIn2e/DxcHeI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Harshitha Ramamurthy <hramamurthy@google.com>,
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
-	Amaan Cheval <amaan.cheval@gmail.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 004/443] gve: fix RX page refcount overflow from INT_MAX pagecnt_bias
-Date: Thu, 10 Dec 2026 14:33:27 +0100
-Message-ID: <20261210134019.965084754@linuxfoundation.org>
+Subject: [PATCH 6.1 013/443] cpufreq: Skip inactive policies in cpufreq_driver_target()
+Date: Thu, 10 Dec 2026 14:33:36 +0100
+Message-ID: <20261210134020.192636414@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -70,166 +69,73 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Amaan Cheval <amaan.cheval@gmail.com>
+From: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
 
-commit 3946899dbeac2397fdd1727d74a3547d2b13caf3 upstream.
+[ Upstream commit c5bdb87573726d3a10c58bb3ae09daf017be2297 ]
 
-gve's GQI and DQO-QPL RX paths set every RX page's refcount to INT_MAX and
-hand references to the stack by decrementing page_info->pagecnt_bias, to
-avoid an atomic op per packet. This leaves no room for anyone else: while
-a fresh page's buffer sits in an skb its refcount is already INT_MAX, so a
-single get_page() from the stack overflows it to negative.
+A policy obtained with cpufreq_cpu_get() may become inactive before
+cpufreq_driver_target() acquires its rwsem, which may lead to a NULL
+pointer dereference:
 
-splice() of received TCP data into a pipe takes such a reference, and the
-onward splice into a socket then fails: skb_splice_from_iter() sees
-page_count() < 1, sendpage_ok() fails and the send returns -EIO (since
-commit 2e910b95329c ("net: Add a function to splice pages into an
-skbuff for MSG_SPLICE_PAGES")). tee() of the pipe fails with -EFAULT via
-try_get_page(). On GQI the reuse check gve_rx_can_recycle_buffer() also
-sees page_count() < pagecnt_bias, WARNs and calls gve_schedule_reset(),
-so a task that merely pins a fresh RX page (e.g. holds spliced data in
-an undrained tee() pipe) can reset the NIC.
+  CPU X                      CPU Y (last CPU in policy)
+  cpufreq_cpu_get()
+                             cpufreq_offline()
+                               __cpufreq_offline()
+                                 ->exit()  /* frees freq_table */
+                                 policy->freq_table = NULL
+  cpufreq_driver_target()
+    __cpufreq_driver_target()
+      __target_index()
+        policy->freq_table[index]  /* NULL dereference */
 
-Use USHRT_MAX in a u16, as igb, igc, ixgbe, i40e and hns3 do: the bias
-only has to make the per-packet atomic rare, so a small value keeps
-page_count() far below INT_MAX however many references the stack takes.
-Refill by adding a fixed batch and setting the bias to it, which keeps
-the rule `references = page_count() - bias` intact.
+Before commit 2372784542cb ("cpufreq: Drop 'freq_table' argument of
+__target_index()"), __cpufreq_driver_target() returned an error if
+policy->freq_table was NULL. Since the offline path clears it under the
+policy rwsem, which cpufreq_driver_target() also holds, that check was
+sufficient to prevent the crash.
 
-Refilling at 0 hands the driver's last reference to the consumer once
-every USHRT_MAX handoffs rather than once every INT_MAX, which is only
-safe because every consumer on these paths holds its reference until
-the driver has recycled the buffer. The previous patch keeps it that
-way by blocking XDP on DQO-QPL, so this one depends on it. Trees before
-6.17, without commit d8a8ca14c937 ("gve: add XDP_TX and XDP_REDIRECT
-support for DQ RDA"), still refuse XDP on every format but GQI-QPL in
-verify_xdp_configuration(), so there this patch stands alone.
+The race has been reachable in-tree since commit c210063b40ac
+("cpufreq: mediatek: Add opp notification support"), which added the
+first caller of cpufreq_driver_target() that can run concurrently with
+CPU offline.
 
-Reproduced on gVNIC in GQI-QPL mode (GCE n2-standard-8, 6.12) and in
-DQO-RDA mode (GCE c3-standard-8, 6.12, where DQO-RDA still uses the
-bias) with the help of relay.py -- a small splice(2) TCP proxy --
-relaying a download while the RX ring is refilled with fresh pages:
+Address this by making cpufreq_driver_target() return -EBUSY if the
+policy is inactive after acquiring its rwsem, in analogy with the checks
+in cpufreq_get(), refresh_frequency_limits() and the sysfs show() and
+store() callbacks.
 
-  ethtool -G eth0 rx 512 && ethtool -G eth0 rx 1024   # fresh RX pages
-  ./relay.py $HOST 8080 &                             # splice()s both ways
-  for i in $(seq 200); do curl -so /dev/null \
-      --connect-to $HOST:80:127.0.0.1:8080 http://$HOST/file; done
-
-Most downloads failed with EIO before the fix (tee() with EFAULT) and
-all completed after it. relay.py is at the Link below.
-
-This bug was found and fixed with the help of an AI coding assistant
-(Claude Code) over an interactive session; it read the driver and
-splice/pipe code and ran the tests above.
-
-Link: https://github.com/amaanc/kernel-bias
-Fixes: 9b8dd5e5ea48 ("gve: DQO: Add RX path")
-Fixes: 58401b2a46e7 ("gve: Add rx buffer pagecnt bias")
-Fixes: 82fd151d38d9 ("gve: Reduce alloc and copy costs in the GQ rx path")
-Cc: stable@vger.kernel.org
-Reviewed-by: Harshitha Ramamurthy <hramamurthy@google.com>
-Tested-by: Harshitha Ramamurthy <hramamurthy@google.com>
-Reviewed-by: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
-Signed-off-by: Amaan Cheval <amaan.cheval@gmail.com>
-Tested-by on v2:
-Link: https://patch.msgid.link/20261112091451.22969-3-amaan.cheval@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ Amaan: Backport to 6.1.y: this tree predates the GQ QPL copy pool
-  (82fd151d38d9) and DQO-QPL, so only gve_setup_rx_buffer() in gve_rx.c
-  (used for both GQI raw addressing and GQI-QPL) and the DQO-RDA setup
-  in gve_rx_dqo.c take the initial bias.
-  struct gve_rx_slot_page_info has no netmem union or buf_size field.
-  This tree has no XDP support in gve, so the XDP prerequisite (upstream
-  92c569c28b63) is not needed. ]
-Signed-off-by: Amaan Cheval <amaan.cheval@gmail.com>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/patchset/20261104153042.3987338-1-zhongqiu.han%40oss.qualcomm.com
+Fixes: 2372784542cb ("cpufreq: Drop 'freq_table' argument of __target_index()")
+Fixes: c210063b40ac ("cpufreq: mediatek: Add opp notification support")
+Cc: 5.19+ <stable@vger.kernel.org> # v5.19+
+Signed-off-by: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
+Link: https://patch.msgid.link/20261110135814.621355-1-zhongqiu.han@oss.qualcomm.com
+Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/google/gve/gve.h        |  2 +-
- drivers/net/ethernet/google/gve/gve_rx.c     |  4 ++--
- drivers/net/ethernet/google/gve/gve_rx_dqo.c |  4 ++--
- drivers/net/ethernet/google/gve/gve_utils.c  | 12 ++++--------
- drivers/net/ethernet/google/gve/gve_utils.h  |  2 +-
- 5 files changed, 10 insertions(+), 14 deletions(-)
+ drivers/cpufreq/cpufreq.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/drivers/net/ethernet/google/gve/gve.h b/drivers/net/ethernet/google/gve/gve.h
-index 7de492b0d3611..077f0fac73215 100644
---- a/drivers/net/ethernet/google/gve/gve.h
-+++ b/drivers/net/ethernet/google/gve/gve.h
-@@ -63,7 +63,7 @@ struct gve_rx_slot_page_info {
- 	struct page *page;
- 	void *page_address;
- 	u32 page_offset; /* offset to write to in page */
--	int pagecnt_bias; /* expected pagecnt if only the driver has a ref */
-+	u16 pagecnt_bias; /* expected pagecnt if only the driver has a ref */
- 	u8 can_flip;
- };
- 
-diff --git a/drivers/net/ethernet/google/gve/gve_rx.c b/drivers/net/ethernet/google/gve/gve_rx.c
-index 639eb6848c7da..447e8ccc5ebad 100644
---- a/drivers/net/ethernet/google/gve/gve_rx.c
-+++ b/drivers/net/ethernet/google/gve/gve_rx.c
-@@ -74,8 +74,8 @@ static void gve_setup_rx_buffer(struct gve_rx_slot_page_info *page_info,
- 	page_info->page_address = page_address(page);
- 	*slot_addr = cpu_to_be64(addr);
- 	/* The page already has 1 ref */
--	page_ref_add(page, INT_MAX - 1);
--	page_info->pagecnt_bias = INT_MAX;
-+	page_ref_add(page, USHRT_MAX - 1);
-+	page_info->pagecnt_bias = USHRT_MAX;
- }
- 
- static int gve_rx_alloc_buffer(struct gve_priv *priv, struct device *dev,
-diff --git a/drivers/net/ethernet/google/gve/gve_rx_dqo.c b/drivers/net/ethernet/google/gve/gve_rx_dqo.c
-index adae0f5181ead..8b88a775b9773 100644
---- a/drivers/net/ethernet/google/gve/gve_rx_dqo.c
-+++ b/drivers/net/ethernet/google/gve/gve_rx_dqo.c
-@@ -177,8 +177,8 @@ static int gve_alloc_page_dqo(struct gve_priv *priv,
- 	buf_state->last_single_ref_offset = 0;
- 
- 	/* The page already has 1 ref. */
--	page_ref_add(buf_state->page_info.page, INT_MAX - 1);
--	buf_state->page_info.pagecnt_bias = INT_MAX;
-+	page_ref_add(buf_state->page_info.page, USHRT_MAX - 1);
-+	buf_state->page_info.pagecnt_bias = USHRT_MAX;
- 
- 	return 0;
- }
-diff --git a/drivers/net/ethernet/google/gve/gve_utils.c b/drivers/net/ethernet/google/gve/gve_utils.c
-index d57508bc4307f..de116933973c7 100644
---- a/drivers/net/ethernet/google/gve/gve_utils.c
-+++ b/drivers/net/ethernet/google/gve/gve_utils.c
-@@ -86,14 +86,10 @@ void gve_dec_pagecnt_bias(struct gve_rx_slot_page_info *page_info)
+diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
+index 8fda458d38bce..67de4897067d5 100644
+--- a/drivers/cpufreq/cpufreq.c
++++ b/drivers/cpufreq/cpufreq.c
+@@ -2395,6 +2395,14 @@ int cpufreq_driver_target(struct cpufreq_policy *policy,
  {
- 	page_info->pagecnt_bias--;
- 	if (page_info->pagecnt_bias == 0) {
--		int pagecount = page_count(page_info->page);
--
--		/* If we have run out of bias - set it back up to INT_MAX
--		 * minus the existing refs.
-+		/* Out of bias: take another batch. USHRT_MAX keeps this rare
-+		 * while leaving page_count() far below INT_MAX.
- 		 */
--		page_info->pagecnt_bias = INT_MAX - pagecount;
--
--		/* Set pagecount back up to max. */
--		page_ref_add(page_info->page, INT_MAX - pagecount);
-+		page_info->pagecnt_bias = USHRT_MAX;
-+		page_ref_add(page_info->page, USHRT_MAX);
- 	}
+ 	guard(cpufreq_policy_write)(policy);
+ 
++	/*
++	 * The last CPU in the policy may have gone offline after the caller
++	 * obtained it, in which case the policy is inactive and must not be
++	 * used for changing the frequency.
++	 */
++	if (unlikely(policy_is_inactive(policy)))
++		return -EBUSY;
++
+ 	return __cpufreq_driver_target(policy, target_freq, relation);
  }
-diff --git a/drivers/net/ethernet/google/gve/gve_utils.h b/drivers/net/ethernet/google/gve/gve_utils.h
-index 6d98e69fd3b8e..8d77111e4a00f 100644
---- a/drivers/net/ethernet/google/gve/gve_utils.h
-+++ b/drivers/net/ethernet/google/gve/gve_utils.h
-@@ -21,7 +21,7 @@ struct sk_buff *gve_rx_copy(struct net_device *dev, struct napi_struct *napi,
- 			    struct gve_rx_slot_page_info *page_info, u16 len,
- 			    u16 pad, struct gve_rx_ctx *ctx);
- 
--/* Decrement pagecnt_bias. Set it back to INT_MAX if it reached zero. */
-+/* Decrement pagecnt_bias. Top it up by USHRT_MAX if it reached zero. */
- void gve_dec_pagecnt_bias(struct gve_rx_slot_page_info *page_info);
- 
- #endif /* _GVE_UTILS_H */
+ EXPORT_SYMBOL_GPL(cpufreq_driver_target);
 -- 
 2.53.0
 
