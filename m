@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917481;
-	b=0h0SjCjDgCn3Tuy5F+jt0CYupWAQmurv83AzxxU177B+sK4x9dnu2b8gaxfuEevi8Gv1
-	 qM3/cs1i4ld59+TuBE55dKVh30nWQ0OgLZkB+89P38XLNnHy5rlmPP1HahsumGkM+FhL0
-	 1qqdlQgUwu7HlBUq5DFkPstZJMwt5UjHaqYmqjZ+cX8CJg1Qy71q3k88MxCGeG/AD7xo6
-	 mtxXkDfnw67oHi6ungBrLgJDiRykNbrYtwg4GqbjhP6aVgNyQ/fR+8wgtIsJc8kgbHU7I
-	 RWtljW9Zhc/k9e9hscmrvtgKMy/Fs/Wp5l5E9M9jqBi9kWwYyjII4RYo/jtH0HlObJg==
+	t=1796917483;
+	b=VAtT4JFqlcTnpfjwqaJmr4tjarwvgnpHhiwbck+Bfn7EHJxFHxDqAMq4z+wYpAMqVAWy
+	 ZAGsTGZJFNPHVIA8K+fVb6+m0mfaaB+5Q+tR/Cz8NJfj9taGBczohHLJILA9o37PHqR7V
+	 1MCzuOxIAct4ebts/24uTwajkKOonwOBqLYXuFARYQV6RuLR75mnW50Wts+WoaN4CsQGV
+	 xPWFxVcSwh+wf/BxhmXbBwW1IPQ8bJuVoGdP6kKbHzLPADKqWoJkxNgkSqSV17jTwEf5P
+	 bKPOp2bop/4rw5NZOVC4uiXWSB0+S1s6oZlW7bRve7c2GPC1dQGUZSyw6RG2/ju1oqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917481;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917483;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=rf0ND2TQ98IoYznupN8033LWZX48xRPsbV/y+fuD7Ok=;
-	b=RpFzIg4MyQifmMi6W+iP3YTQk06xMJSnxod+aKnRHOETqS2suxQqHj2F1C+UAnRNztaz
-	 S+3k1pHhADswQmAz5f/OGhgWsnOlIVs5Fp8B03DNcAsjrPVs7hVE83+GTCcRxgY8FXfWC
-	 KiMgJJxkt+xvYSaDrrUZEV9FLrsp1apSAZOfjmcnnH7z0MtXlkioEXDI8VbJ2bVQ2iBnj
-	 G040NI8TwZHzAR3svYuqdQGV+mK+8K9RSiU3dpqhwX9sFvk5qxPbR4WokQkz4fut+1Xwq
-	 SOtDM9lha4/AWY65yzTSs8bFJBsbFKD9ffHowWEdqmOD0JyMH3rQPnVIh1IWACH8bYQ==
+	bh=hA5lr9ZzUl6l/BeIeFuWHlLzvfDYf6IV3E9kklTlyFI=;
+	b=MYDXYBdamXXaOcpCBM7SAQsTI4YiylpGj+kuXmTP3AC+ibZYw0QH2tPgzqt1gV8OIcWV
+	 ielaxePSuyRwsaMtEH+CLPmC8NTfuy22nQ2g2ycm/FdYcUa95O7T1JI71/IFGoUiwTxh5
+	 cf3cIirpjJH9skhHwb9Z6J5fHimj8U6LqO62lZUccnn+MenKu8bVAkdRhrhn8KFoepZJR
+	 UWbvDIlmznNt+oyuo/075ihuRNJJOP3+Pf9UssxT96HsGPH23+M5gcvd67Lp5fO2xmmXt
+	 VH4Fs2P4QIwyf3VVqVnkd9RpiZl/QkKVp5/O3C/m1HOg/HNGC20lil7ESk01NtmLbxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SMHrE9Tp;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ttbNzYRg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F681606A327;
-	Thu, 10 Dec 2026 15:44:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D18F4606A31A;
+	Thu, 10 Dec 2026 15:44:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SMHrE9Tp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 606741F0092B;
-	Thu, 10 Dec 2026 15:44:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ttbNzYRg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 309541F0092B;
+	Thu, 10 Dec 2026 15:44:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917480;
-	bh=rf0ND2TQ98IoYznupN8033LWZX48xRPsbV/y+fuD7Ok=;
+	s=korg; t=1796917483;
+	bh=hA5lr9ZzUl6l/BeIeFuWHlLzvfDYf6IV3E9kklTlyFI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SMHrE9Tpnu+VP0gjIQI3kVIs1MLd6C3n/59D++jxYq9kzrQ8H8HrhDNsbsFOG+0Jy
-	 2YapwyLOpuvSN+TBNdjnNdFjCFocG/D5aZ6mmedqLvDnmunjT52w6rkmibrWZ7Ex8d
-	 YXXWy4yxjhJOXViZgXAeM7DwMw5MQS9f/iz8tb+k=
+	b=ttbNzYRg2XRZ6BYtwdYFK/fbUjeuniOn2wo784f4GIBMXC7i19T3KLPKIbyHE/grX
+	 ZpCFG9bMInen2C8pDiA3NsqJ3wdzwEMa9AGOFfD+AMi5njVGKYvDDb28r50/PIUpWh
+	 kab/3dJBAddAfx4yc/WjpXKY4sgzWe3T2pr6MvA8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Damien Le Moal <dlemoal@kernel.org>,
-	Niklas Cassel <cassel@kernel.org>,
+	ChunYuZhiQiang <chunyuzhiqiang@yinhe.ht>,
+	Vincent Mailhol <mailhol@kernel.org>,
+	Marc Kleine-Budde <mkl@pengutronix.de>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 246/443] ata: libata-scsi: fix MODE SELECT field pointer for unsupported subpages
-Date: Thu, 10 Dec 2026 14:37:29 +0100
-Message-ID: <20261210134026.666300847@linuxfoundation.org>
+Subject: [PATCH 6.1 229/443] can: dev: can_tdc_fill_info(): dont read automatic TDCV if interface is down
+Date: Thu, 10 Dec 2026 14:37:12 +0100
+Message-ID: <20261210134026.226764148@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -68,53 +69,58 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Niklas Cassel <cassel@kernel.org>
+From: ChunYuZhiQiang <chunyuzhiqiang@yinhe.ht>
 
-[ Upstream commit 2a4c61cf94d48ec8560473d4fd5383583ce8809c ]
+[ Upstream commit f5128a76726105f398d7ee70ee523dd4f68d62f4 ]
 
-When the mode page of a MODE SELECT parameter list has an unsupported
-SUBPAGE CODE, ata_scsi_mode_select_xlat() sets the FIELD POINTER of the
-INVALID FIELD IN PARAMETER LIST sense data to the SUBPAGE CODE byte of
-the mode page header (byte 1 of the page) if the SPF bit is set, and to
-the PAGE CODE byte (byte 0 of the page) otherwise.
+The automatic TDCV readback calls into the driver via do_get_auto_tdcv().
+Some drivers, such as xcan_get_auto_tdcv(), read controller registers
+without taking a runtime PM reference, so calling this while the
+interface is down can touch registers whose clocks are gated.
 
-However, the SPF bit is tested on p[0] after p has already been advanced
-past the mode page header, so the test reads bit 6 of the first byte of
-the mode page data instead. If the parameter list ends with the mode
-page header, it even reads the byte that follows the parameter list in
-buffer, which is not initialized when no data beyond the parameter list
-was transferred.
+Gate do_get_auto_tdcv() on netif_running() in can_tdc_fill_info() and
+adjust can_tdc_get_size() and can_data_bittiming_get_size() so that only
+the automatic TDCV size is skipped when the interface is down. The other
+TDC parameters are still reported, as they are meaningful while the
+interface is down.
 
-The test is not needed anyway: spg can only be non-zero for a mode page
-in sub_page format, i.e. with the SPF bit set, and the field in error is
-the SUBPAGE CODE. Always set the FIELD POINTER to the SUBPAGE CODE byte,
-which follows the mode parameter header, the block descriptors and the
-PAGE CODE byte.
+This is a defensive hardening based on code inspection; the automatic
+TDCV path has not been triggered on hardware.
 
-Fixes: 7780081c1f04 ("libata-scsi: Set information sense field for invalid parameter")
-Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
-Link: https://lore.kernel.org/r/20261103205448.931471-14-cassel@kernel.org
-Signed-off-by: Niklas Cassel <cassel@kernel.org>
-[ sashal: adjusted context: the 6.1 tree has no ATA_FEATURE_SUB_MPAGE/CDL switch, so the same one-line fp change was applied directly to the bare if (spg) block. ]
+Signed-off-by: ChunYuZhiQiang <chunyuzhiqiang@yinhe.ht>
+Reviewed-by: Vincent Mailhol <mailhol@kernel.org>
+Fixes: e8060f08cd69 ("can: netlink: add can_priv::do_get_auto_tdcv() to retrieve tdcv from device")
+Link: https://patch.msgid.link/20261027065012.191348-2-chunyuzhiqiang@yinhe.ht
+[mkl: fix open parenthesis alignment]
+Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
+[ sashal: Only ported the two netif_running() checks in netlink.c, since the signature and caller changes upstream don't apply to this tree's CAN layout and do_get_auto_tdcv lives in struct can_priv. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/ata/libata-scsi.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ drivers/net/can/dev/netlink.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/ata/libata-scsi.c b/drivers/ata/libata-scsi.c
-index f94dbc60210dc..eadbd177e4bfe 100644
---- a/drivers/ata/libata-scsi.c
-+++ b/drivers/ata/libata-scsi.c
-@@ -3947,8 +3947,7 @@ static unsigned int ata_scsi_mode_select_xlat(struct ata_queued_cmd *qc)
- 	 * No mode subpages are supported.
- 	 */
- 	if (spg) {
--		fp = (p[0] & 0x40) ? 1 : 0;
--		fp += hdr_len + bd_len;
-+		fp = hdr_len + bd_len + 1;
- 		goto invalid_param;
- 	}
- 	if (pg_len > len)
+diff --git a/drivers/net/can/dev/netlink.c b/drivers/net/can/dev/netlink.c
+index e07b6e818a490..efc4d38092560 100644
+--- a/drivers/net/can/dev/netlink.c
++++ b/drivers/net/can/dev/netlink.c
+@@ -390,7 +390,7 @@ static size_t can_tdc_get_size(const struct net_device *dev)
+ 
+ 	if (can_tdc_is_enabled(priv)) {
+ 		if (priv->ctrlmode & CAN_CTRLMODE_TDC_MANUAL ||
+-		    priv->do_get_auto_tdcv)
++		    (priv->do_get_auto_tdcv && netif_running(dev)))
+ 			size += nla_total_size(sizeof(u32));	/* IFLA_CAN_TDCV */
+ 		size += nla_total_size(sizeof(u32));		/* IFLA_CAN_TDCO */
+ 		if (priv->tdc_const->tdcf_max)
+@@ -476,7 +476,7 @@ static int can_tdc_fill_info(struct sk_buff *skb, const struct net_device *dev)
+ 		if (priv->ctrlmode & CAN_CTRLMODE_TDC_MANUAL) {
+ 			tdcv = tdc->tdcv;
+ 			err = 0;
+-		} else if (priv->do_get_auto_tdcv) {
++		} else if (priv->do_get_auto_tdcv && netif_running(dev)) {
+ 			err = priv->do_get_auto_tdcv(dev, &tdcv);
+ 		}
+ 		if (!err && nla_put_u32(skb, IFLA_CAN_TDC_TDCV, tdcv))
 -- 
 2.53.0
 
