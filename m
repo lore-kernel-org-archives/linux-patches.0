@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915508;
-	b=GdQavM34KYor5WLqzugaw59u0+CJay4rJod5NQAlZZ7lbdltP8j6nKVkUPcTzTzAGqZZ
-	 l8xc7v9+0K4CKfJYdad378fxYwo5epx87BZvVtdNHOxEa2ceswfg9jUPzYMwSNlEkrfcH
-	 ntgucsHhbD5luEMCpbpMHDYTleS+racl4vvrJTzbJT0YAW/nRvjBmK9R/kdBhCaAR0zLl
-	 ZRCwR3hZnjRqlYKhBhxcO1cBz+K8aUlLLe5W2lyMd/SIVAT5Dbmvm7mL5q1cplGdCJ/Cr
-	 p4bvg5+CjKI7kuBCnhSG5pRM6Q6hLPAwsGwoVfF6N7kXnikX5lJE5+u/v6a5xx40atg==
+	t=1796915511;
+	b=LniIMSe/M3/bPLA2/5a7mw8Q4IKrAcpywdSLAY/ornQpoXK+RDJAt2UhNrrpLt6ZqS5Y
+	 um2IfsyUkdZ0yFlM2GaDldM08Xf2sIooYvW3sD4a+zH/KZTxrDm295y5Wd+rXcZhuf1Iz
+	 QO8Mk/M+vy67gpzsgvpqGk3AFKDhU1OVEq9akN4+nXG7IB93uPAyypQ27/bMgzxBclTIN
+	 KrHdzz1/T/yYkt7F/eXHES6bhfIIrO5rNw6XgRa2zPf8HFHsSRrTEQWWLt8MVaG6GQRX9
+	 N5pcFhFmqbFcqBG06RPrzACkX8ZadfmILSzRL4oMWg6fVTBiBZxvFAXrzg43xLaQ6Ww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915508;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915511;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=OgTxJIoHCEa9dqWC49i0Cu34Gx7UE0zcedV9w0UEPzQ=;
-	b=plbfCDb+oQ0bmqnrTB0vLMofmWba0sWDDbpYjSs3KZyZPP3NNEIC02QOIDq8UCOLSsU3
-	 n6T7rCvV4twwIpW+cebaAi195sT67uSKWi7djs+qJ02v/hBsBQ89xKK5EgRtpkuJEYT7u
-	 XjBp2rdz5JmLyS5GbJheMbwqYEN7CLHxfQaHWm6NuEmh0R8q4bE1Z9ZoUA1qtQWJAhdNL
-	 icRVNoQZQlJIppk85tdPd2fLkEh+voBt6u1Cjo+iJo0Zznzm0/8FmmFMdpQ8rAXP+LynI
-	 V8TV4AmQoAUX+vPg/zg0CSCwp/r9S02YoxN0W+TDi5uUmwQGsekkarEOdSjxF/zNVoA==
+	bh=CXdC6rc9sVAXPnKxF0ERw+Wg9w9ke9t0ZjmykrnquU4=;
+	b=m76QCGlg0B87HyYr+LpdtiieaWL+WZ/4jD34THdMl/F7/7OCRfggsvvlihzJ1USLf/R0
+	 gtVA15PSU3RUiwIWUZrkibhfu2FD6v+Fw0TOgQSh5WySXfJDwA6PDglK84yzxSJUOvIqA
+	 /47A4H9LnoQjmwhTvTx1Rvnr+YUEgXcctQWXNT7uVgGMa9N3jkGaY1r73tmDyScNY+QC3
+	 fTFGSw5QXbZz6I6MlKQ7Wlsnt1aEqh7917zAk1ca3uzkUsWfCg52cTg0VPGuAiOeJelt2
+	 bgd1TOIJM/a315h6q5eTONLzBs6SPGc8hAlr6PRw4IPIk/gnWNrjUayloTgSPrCbDZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WR7xhfXS;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=osext2Si;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71B78606A31A;
-	Thu, 10 Dec 2026 15:11:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34CBC606A31D;
+	Thu, 10 Dec 2026 15:11:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WR7xhfXS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5FC71F00936;
-	Thu, 10 Dec 2026 15:11:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=osext2Si
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A6E01F0092B;
+	Thu, 10 Dec 2026 15:11:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915508;
-	bh=OgTxJIoHCEa9dqWC49i0Cu34Gx7UE0zcedV9w0UEPzQ=;
+	s=korg; t=1796915511;
+	bh=CXdC6rc9sVAXPnKxF0ERw+Wg9w9ke9t0ZjmykrnquU4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WR7xhfXSTzlVZ9YxCggtqAJ1mp+ESZbsGT36sG5by/rABc26yvXAYddDkKaxy22bi
-	 pTvQ8YnJYWwX7R7aoilAhaGk/tHDc4mcgEUpTJ9NmYdUzYF2tOMilwD/FvNIlPF1Pu
-	 mndpQQ4UyaLsEN/M/CpQ3DSb06guVDo4A4BvQC7c=
+	b=osext2Sim58cTacWkFbo3skdjRIHmDG++4eqHQUxhpFSujsnacP58/oCqTQlaAo1F
+	 egycNNywOTImonZ4tHJ0Fa8klv3unBaI7zb3Ba7DIkPAVeNuAOqvG2Xz52ChEupzTZ
+	 D4qGR3qyMjisWWoFOCsI7549hNrtZFnq+r9arD88=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Daniel Birtwhistle <daniel.birtwhistle@gehealthcare.com>,
-	Kaixuan Li <kaixuan.li@ntu.edu.sg>,
-	Suyuan Wang <stevewong@hust.edu.cn>,
+	Adam Kim <adamkim@microsoft.com>,
+	Siddharth Chintamaneni <sidchintamaneni@gmail.com>,
 	Paulo Alcantara <pc@manguebit.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 056/502] smb: client: fail SMB2 responses with a bad signature
-Date: Thu, 10 Dec 2026 14:33:24 +0100
-Message-ID: <20261210134024.648024245@linuxfoundation.org>
+Subject: [PATCH 6.6 057/502] smb: client: fix busy dentry and inode on unmount from late oplock break
+Date: Thu, 10 Dec 2026 14:33:25 +0100
+Message-ID: <20261210134024.676962398@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -70,98 +69,137 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Suyuan Wang <stevewong@hust.edu.cn>
+From: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
 
-[ Upstream commit 2a5bd7a2bbb787483cd69ecf099e2b591e3633b2 ]
+[ Upstream commit a10ec8dba77799a0460a4b3dfcac040ac452a325 ]
 
-smb2_check_receive() checks the response signature when signing is on,
-but a failed check is only logged:
+During unmount, cifs_kill_sb() flushes cifsoplockd_wq and deferredclose_wq
+before waiting on cifs_sb->outstanding_rreq for in-flight netfs I/O
+requests to finish their cleanup_work in cifs_free_request().
 
-    rc = smb2_verify_signature(&rqst, server);
-    if (rc)
-            cifs_server_dbg(VFS, "SMB signature verification returned ...",
-                            rc);
-    ...
-    return map_smb2_to_linux_error(mid->resp_buf, log_error);
+While cifs_kill_sb() is waiting on outstanding_rreq, any cifsFileInfo
+referenced by an in-flight request (req->cfile) still has cfile->count >= 1
+and remains on tcon->openFileList. If the SMB server sends a lease or
+oplock break for that file during this window, the demultiplex thread
+(cifsd) finds cfile on tcon->openFileList and calls
+cifs_queue_oplock_break(cfile), which takes a new reference on cfile and
+queues cfile->oplock_break onto cifsoplockd_wq after cifsoplockd_wq was
+already flushed:
 
-The status from the response is returned as usual, and the caller goes
-on to use a response whose signature is wrong. This is the path for
-synchronous and compound requests and for smb2_writev_callback(). On a
-signed but unencrypted connection, anyone who can modify the traffic
-can change e.g. a directory listing or file attributes, and the client
-accepts it.
+  Thread 1 (umount)      Thread 2 (cifsd)       Thread 3 (workers)
+  -----------------      ----------------       ------------------
+  cifs_kill_sb()
+  flush(cifsoplockd_wq)
+  flush(deferredclose_wq)
+  wait(outstanding_rreq)
+    [blocks: rreq == 1]
+                         SMB2 Lease Break
+                         finds cfile on list
+                         cifs_queue_oplock_break()
+                           queue(cifsoplockd_wq)
+                           cifsFileInfo_get(cfile)
+                           [cfile->count: 1 -> 2]
+                                                cifs_oplock_break()
+                                                  ihold(inode)
+                                                cifs_free_request()
+                                                  cifsFileInfo_put()
+                                                  [cfile->count: 2 -> 1]
+                                                  dec(outstanding_rreq)
+    [wakes: rreq == 0]
+  flush(serverclose_wq)
+  flush(fileinfo_put_wq)
+  kill_anon_super(sb)
+    -> generic_shutdown_super()
+       BUG: Dentry still in use (1)
+       VFS: Busy inodes after unmount!
 
-Return the verification error instead. That alone is not enough for
-compound_send_recv(), which still hands the response buffer to the
-caller after check_receive() fails. smb2_compound_op() then maps the
-status from that buffer again and copies the payload out, and other
-callers look at the buffer on error too, e.g. smb2_open_file() parses
-a symlink target out of a STATUS_STOPPED_ON_SYMLINK response. So also
-mark the mid MID_RESPONSE_MALFORMED, and have compound_send_recv() handle
-it like a mid in a bad state: mark the earlier mids cancelled, so that a
-CREATE which did succeed gets its handle closed, and don't pass any
-response on.
+Furthermore, cifs_oplock_break() itself holds the inode via ihold() after
+dropping cfile and may initiate writeback via filemap_fdatawrite(),
+spawning new netfs I/O requests.
 
-Unlike the SMB1 fix in commit dc96f01d54cc ("smb: client: terminate
-session upon failed client required signing"), don't reconnect: this
-runs in the thread that sent the request, and only cifsd should call
-cifs_reconnect(). And fail the request whichever side required signing,
-since a response with a bad signature can't be trusted either way.
+Fix this by counting queued oplock breaks in cifs_sb->outstanding_rreq
+from when cifs_queue_oplock_break() queues the work until
+cifs_oplock_break() finishes, so wait_var_event() in cifs_kill_sb() waits
+for both in-flight I/O requests and any late oplock breaks to complete.
 
-Found with a static analysis tool and checked by hand.
-
-Reported-by: Daniel Birtwhistle <daniel.birtwhistle@gehealthcare.com>
-Closes: https://lore.kernel.org/linux-cifs/SN4PR22MB28883DAF57E0B4D4BFB1C22AEEC42@SN4PR22MB2888.namprd22.prod.outlook.com/
-Fixes: 3c1bf7e48e9e ("CIFS: Enable signing in SMB2")
+Fixes: 340cea84f691 ("cifs: open files should not hold ref on superblock")
 Cc: stable@vger.kernel.org
-Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+Reported-by: Adam Kim <adamkim@microsoft.com>
+Signed-off-by: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
 Signed-off-by: Paulo Alcantara <pc@manguebit.org>
+[ sashal: Renamed outstanding_rreq to outstanding_aio, used CIFS_SB(cfile->dentry->d_sb) and CIFS_SB(inode->i_sb) for this tree's API, and kept the local cifs_kill_sb() comment wording with a small addition. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/smb/client/smb2transport.c | 7 +++++--
- fs/smb/client/transport.c     | 8 ++++++++
- 2 files changed, 13 insertions(+), 2 deletions(-)
+ fs/smb/client/cifsfs.c | 8 ++++----
+ fs/smb/client/file.c   | 3 +++
+ fs/smb/client/misc.c   | 6 +++++-
+ 3 files changed, 12 insertions(+), 5 deletions(-)
 
-diff --git a/fs/smb/client/smb2transport.c b/fs/smb/client/smb2transport.c
-index e90d934e1460f..49f4bbf1b72d6 100644
---- a/fs/smb/client/smb2transport.c
-+++ b/fs/smb/client/smb2transport.c
-@@ -887,9 +887,12 @@ smb2_check_receive(struct mid_q_entry *mid, struct TCP_Server_Info *server,
- 		int rc;
+diff --git a/fs/smb/client/cifsfs.c b/fs/smb/client/cifsfs.c
+index fb7ae74bf0d51..aadd026462636 100644
+--- a/fs/smb/client/cifsfs.c
++++ b/fs/smb/client/cifsfs.c
+@@ -302,10 +302,10 @@ static void cifs_kill_sb(struct super_block *sb)
+ 		flush_workqueue(deferredclose_wq);
  
- 		rc = smb2_verify_signature(&rqst, server);
--		if (rc)
-+		if (rc) {
- 			cifs_server_dbg(VFS, "SMB signature verification returned error = %d\n",
--				 rc);
-+					rc);
-+			mid->mid_state = MID_RESPONSE_MALFORMED;
-+			return rc;
-+		}
- 	}
+ 		/*
+-		 * Wait for all in-flight AIO contexts to finish cleanup so
+-		 * that their cifsFileInfo final puts have been queued, then
+-		 * drain the workqueues so the dentry refs are dropped before
+-		 * kill_anon_super().
++		 * Wait for all in-flight AIO contexts and oplock breaks to
++		 * finish cleanup so that their cifsFileInfo final puts have
++		 * been queued, then drain the workqueues so the dentry refs
++		 * are dropped before kill_anon_super().
+ 		 */
+ 		wait_var_event(&cifs_sb->outstanding_aio,
+ 			       !atomic_read(&cifs_sb->outstanding_aio));
+diff --git a/fs/smb/client/file.c b/fs/smb/client/file.c
+index 6fb4578eb0e0b..ee5576db43370 100644
+--- a/fs/smb/client/file.c
++++ b/fs/smb/client/file.c
+@@ -5274,6 +5274,7 @@ void cifs_oplock_break(struct work_struct *work)
+ 	struct cifsFileInfo *cfile = container_of(work, struct cifsFileInfo,
+ 						  oplock_break);
+ 	struct inode *inode = d_inode(cfile->dentry);
++	struct cifs_sb_info *cifs_sb = CIFS_SB(inode->i_sb);
+ 	struct cifsInodeInfo *cinode = CIFS_I(inode);
+ 	struct cifs_tcon *tcon;
+ 	struct TCP_Server_Info *server;
+@@ -5367,6 +5368,8 @@ void cifs_oplock_break(struct work_struct *work)
+ out:
+ 	cifs_done_oplock_break(cinode);
+ 	iput(inode);
++	if (atomic_dec_and_test(&cifs_sb->outstanding_aio))
++		wake_up_var(&cifs_sb->outstanding_aio);
+ }
  
- 	return map_smb2_to_linux_error(mid->resp_buf, log_error);
-diff --git a/fs/smb/client/transport.c b/fs/smb/client/transport.c
-index bba259cebc4ca..c5156c1796aec 100644
---- a/fs/smb/client/transport.c
-+++ b/fs/smb/client/transport.c
-@@ -1290,6 +1290,14 @@ compound_send_recv(const unsigned int xid, struct cifs_ses *ses,
+ /*
+diff --git a/fs/smb/client/misc.c b/fs/smb/client/misc.c
+index 48197d47ee821..9b0d727319bf8 100644
+--- a/fs/smb/client/misc.c
++++ b/fs/smb/client/misc.c
+@@ -649,6 +649,8 @@ void cifs_put_writer(struct cifsInodeInfo *cinode)
+  */
+ void cifs_queue_oplock_break(struct cifsFileInfo *cfile)
+ {
++	struct cifs_sb_info *cifs_sb = CIFS_SB(cfile->dentry->d_sb);
++
+ 	/*
+ 	 * Bump the handle refcount now while we hold the
+ 	 * open_file_lock to enforce the validity of it for the oplock
+@@ -657,8 +659,10 @@ void cifs_queue_oplock_break(struct cifsFileInfo *cfile)
+ 	 *
+ 	 * Only take a reference if the work is actually queued.
+ 	 */
+-	if (queue_work(cifsoplockd_wq, &cfile->oplock_break))
++	if (queue_work(cifsoplockd_wq, &cfile->oplock_break)) {
+ 		cifsFileInfo_get(cfile);
++		atomic_inc(&cifs_sb->outstanding_aio);
++	}
+ }
  
- 		rc = server->ops->check_receive(midQ[i], server,
- 						     flags & CIFS_LOG_ERROR);
-+		if (midQ[i]->mid_state != MID_RESPONSE_READY) {
-+			spin_lock(&server->mid_lock);
-+			for (j = 0; j < i; j++)
-+				midQ[j]->mid_flags |= MID_WAIT_CANCELLED;
-+			spin_unlock(&server->mid_lock);
-+			num_processed = 0;
-+			goto out;
-+		}
- 		num_processed = i + 1;
- 	}
- 
+ void cifs_done_oplock_break(struct cifsInodeInfo *cinode)
 -- 
 2.53.0
 
