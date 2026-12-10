@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914527;
-	b=h4RAogRgkyTshx+2qHlD9ZU2XTwWDbEXL8/D5jWFFugBygBRothHKib5+hcEDNBRog0g
-	 3WVGH4KqTbdOuIYzaaMpTuSfFKqxkpB1XePMRqsBunVb6DMqrcgQldbVoaOzWMU8CF5XJ
-	 Y/faMAi8CRBTY6t7Pz00qWDD30owFTDgP5CrsMxBoPBy8C/MuTJOYmTXQoqi1DBSp9mCV
-	 1QoOlnIckukxO53n/G0VClxcdqw0IVRPoJZ+iQ+5fWBlaylyVmH3x8mvNAg0uMcXMxeuj
-	 HNpxeFySv+t67JmA8nLHX6mLFjnL+H84k5mRQXZXiCAdxVgN/E2JBmOltJd13edVJPw==
+	t=1796914530;
+	b=R3gPfs1AKxDpd+f5eJbtlec7dDrHpocYn/pp50+myXXUNQywGH9FKAvsmXxq8yHTdC4G
+	 JJOo6zO/HGZ177zDZ2M4V8dU6s4FQA5yTRwtVXBX9dqm+ktNDxQAab4F0YU/El6uxj1ia
+	 q2EsUzlVDN1Zz0znexCiNjU3pSmj6SSf5m33M4/pin6LSsoFdHnQO3X2MXsamdmHPD0n2
+	 NEFZaio7hzeU8D91QEhMRXdMphGb9eBKa43IVhRqsrRyVMejSTaziThaWntl/KdYna8Dy
+	 9Q8STgS4a26tRGzLK2/WtvCJ7Gm/FreUW5ELQ4hcVvZpchYYxeK0P39dsERRwJPiy9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914527;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914530;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ncr9ooduttmIHtQZf7xrQtQU+p1s/oPSw2kv6/yr5ok=;
-	b=syCq3U0tFHHdhrXvQBUxTFQmqxd0cEH5IajzF7U049wfF2w3U/fzPap6KgGeop6xpBDx
-	 cX7vyDnQlf6HRajZMN5//sHiQ8nx8pDndGrbs+fEaZE5+v3ap73FELyap2+nk3ExVMgrf
-	 1mFvhHhx21IuDzC6KDtP/qRqP2XLGtSwuVr77UgYltGuxZFaDJEYbQKjtVbUEzwUC5bsv
-	 Ui1ZsGQC1NTHhYV+xs61uk1p5mzqM4VNVmPiSuNmu2s0Ltim1i1nc0zFcUJ8pBqHKIbEx
-	 MgW1sD1U9IwNEAtEAUdfIJtyd2XmzS0nZpNmToI9sH0PIex6GngxZ3m6qug3pcyDnrw==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=FdHsd6MIxZA7SPhwiRlI/OxMTWt4ef3z/ryeNcKWCSc=;
+	b=xMlCSPULKyx96wFR9VBLdLPKYQX2hYlRs9cUkpyyCM8EdHAzHTQTZ+IZZFnuZSi0OSjD
+	 EFYOgTE/aBiXL4VtJHLSVbGF+IqMi/tlq44mKl6+iEFFJ6NkuQSsJpYoWa5Dw0xIP4bJC
+	 Iw+hsvQLQQMQLYcGDI6iKDTGs9PjmFK8T54CNVwOGmK4mfN6nbRBJwZnRP0KujSdmIA2h
+	 vysNP1WJXSu59cnt1M8f4TxA35gJcHIShajsSs4j80Wkq6QsDxYRqo8HOQwhCTl/J7zHF
+	 B1sKIRuICbuO6V9lNEjhGgcwYMqZ+2aCCO2S+8CS/77D3NkvGJCR/Oq5Hbz2sWWYafw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="I/+/zqt5";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=P2D8MZEA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28931606A31A;
-	Thu, 10 Dec 2026 14:55:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B417606A336;
+	Thu, 10 Dec 2026 14:55:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=I/+/zqt5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D8D71F00A04;
-	Thu, 10 Dec 2026 14:55:26 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=P2D8MZEA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 35F051F00A06;
+	Thu, 10 Dec 2026 14:55:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914527;
-	bh=ncr9ooduttmIHtQZf7xrQtQU+p1s/oPSw2kv6/yr5ok=;
+	s=korg; t=1796914529;
+	bh=FdHsd6MIxZA7SPhwiRlI/OxMTWt4ef3z/ryeNcKWCSc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=I/+/zqt5aRFLQiWPUxbzamG0KuNyErj3OcjZsmPrp0m4wlQ6Pnvu5qR69yxXdBjJA
-	 o/pTSZcg/cBaOYejVydqASahdGnZ46F2kczodetvh+X3OFnsrVvY/GMdVWK1ydfTRq
-	 iNl+7Xu0vTEuAeuIbWHqS3UbzFYpXfEUbFPNjwmM=
+	b=P2D8MZEA9L0w+3HrlYiyKP/VN1aZVsC1rK/d08nsh2/0z2eT4QLLlbAVypRZd4pbm
+	 pjIbTiZBveGaaZLadKJKKEHYAYRnaylO0NuWOlyFEupnrdgJqYPDm0whGXrdOVc9Ib
+	 pAC2oLHVu3qCb0iZk/PZRUARE0qHFDlw616/7M1Y=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Eric Dumazet <edumazet@google.com>,
-	Neal Cardwell <ncardwell@google.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Alice Mikityanska <alice.kernel@fastmail.im>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 298/592] tcp: annotate data-races around tp->rx_opt.user_mss
-Date: Thu, 10 Dec 2026 14:36:09 +0100
-Message-ID: <20261210134039.994169534@linuxfoundation.org>
+Subject: [PATCH 6.12 299/592] bpf: Use the checked TCP header length in the syncookie helpers
+Date: Thu, 10 Dec 2026 14:36:10 +0100
+Message-ID: <20261210134040.020214478@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -63,168 +64,205 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.12-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Eric Dumazet <edumazet@google.com>
+From: Björn Töpel <bjorn@kernel.org>
 
-[ Upstream commit d5ffba0f254d29a13908d4510762b31d4247a94c ]
+[ Upstream commit a4a304f126da4e4bc8122b6cedce4f28b4868e25 ]
 
-This field is already read locklessly for listeners,
-next patch will make setsockopt(TCP_MAXSEG) lockless.
+Each call to bpf_tcp_gen_syncookie(), bpf_tcp_raw_gen_syncookie_ipv4()
+or bpf_tcp_raw_gen_syncookie_ipv6() reads th->doff twice. The helper
+first checks that th->doff matches th_len, the header length that the
+verifier allowed. tcp_parse_mss_option(), called directly or through
+tcp_get_syncookie_mss(), then reads th->doff again to find the end of
+the options.
 
-Signed-off-by: Eric Dumazet <edumazet@google.com>
-Reviewed-by: Neal Cardwell <ncardwell@google.com>
-Link: https://patch.msgid.link/20250821141901.18839-2-edumazet@google.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-Stable-dep-of: a4a304f126da ("bpf: Use the checked TCP header length in the syncookie helpers")
+The header can change between the two reads when userspace can write
+the memory it lives in. That is the case for packets in the UMEM of an
+AF_XDP zero-copy socket, and for values of a BPF_F_MMAPABLE array map.
+If th->doff grows from 5 to 15 in between, the option walk reads 40
+bytes past the header that the verifier allowed, and faults when the
+header ends a mapping.
+
+Pass the checked length to tcp_parse_mss_option(), so that each call
+reads th->doff once.
+
+A header that changes during the call can still give another MSS or
+cookie, as any rewritten packet would, but the walk stays within
+th_len. The helpers that check cookies read no length from the header
+and stay as they are. The functions that take the new argument have no
+other callers.
+
+Overhead; This costs nothing measurable. A BPF_PROG_TEST_RUN loop that
+calls bpf_tcp_raw_gen_syncookie_ipv4() on a 40-byte header takes 136
+ns per run with and without this patch.
+
+Found by an AI code review agent, and reproduced in QEMU without
+kernel changes. An XDP program on an igb zero-copy queue calls the raw
+IPv4 helper on a header in the last 20 bytes of the UMEM, while a
+userspace thread flips th->doff between 5 and 15. The kernel oopses in
+tcp_parse_mss_option() on the guard page after the UMEM within
+seconds. A BPF_PROG_TEST_RUN program with the header at the end of an
+mmap()ed array map value oopses the same way. With this patch, neither
+oopses, and the test_progs tests xdp_synproxy, btf_skc_cls_ingress,
+tcp_custom_syncookie and cls_redirect pass.
+
+Fixes: 70d66244317e ("bpf: add bpf_tcp_gen_syncookie helper")
+Fixes: 33bf9885040c ("bpf: Add helpers to issue and check SYN cookies in XDP")
+Signed-off-by: Björn Töpel <bjorn@kernel.org>
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Acked-by: Alice Mikityanska <alice.kernel@fastmail.im>
+Acked-by: Paolo Abeni <pabeni@redhat.com>
+Link: https://patch.msgid.link/20261201091755.1130605-1-bjorn@kernel.org
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- .../net/ethernet/chelsio/inline_crypto/chtls/chtls_cm.c   | 6 ++++--
- .../net/ethernet/chelsio/inline_crypto/chtls/chtls_cm.h   | 2 +-
- net/ipv4/tcp.c                                            | 8 +++++---
- net/ipv4/tcp_input.c                                      | 8 ++++----
- net/ipv4/tcp_output.c                                     | 6 ++++--
- 5 files changed, 18 insertions(+), 12 deletions(-)
+ include/net/tcp.h    | 8 ++++----
+ net/core/filter.c    | 8 ++++----
+ net/ipv4/tcp_input.c | 8 ++++----
+ net/ipv4/tcp_ipv4.c  | 4 ++--
+ net/ipv6/tcp_ipv6.c  | 4 ++--
+ 5 files changed, 16 insertions(+), 16 deletions(-)
 
-diff --git a/drivers/net/ethernet/chelsio/inline_crypto/chtls/chtls_cm.c b/drivers/net/ethernet/chelsio/inline_crypto/chtls/chtls_cm.c
-index 5f9eb030aec9a..28fe7c243fb14 100644
---- a/drivers/net/ethernet/chelsio/inline_crypto/chtls/chtls_cm.c
-+++ b/drivers/net/ethernet/chelsio/inline_crypto/chtls/chtls_cm.c
-@@ -951,6 +951,7 @@ static unsigned int chtls_select_mss(const struct chtls_sock *csk,
- 	struct tcp_sock *tp;
- 	unsigned int mss;
- 	struct sock *sk;
-+	u16 user_mss;
+diff --git a/include/net/tcp.h b/include/net/tcp.h
+index e3b4ccfc86098..0cb5839682f74 100644
+--- a/include/net/tcp.h
++++ b/include/net/tcp.h
+@@ -448,13 +448,13 @@ void tcp_parse_options(const struct net *net, const struct sk_buff *skb,
+  *	BPF SKB-less helpers
+  */
+ u16 tcp_v4_get_syncookie(struct sock *sk, struct iphdr *iph,
+-			 struct tcphdr *th, u32 *cookie);
++			 struct tcphdr *th, u32 th_len, u32 *cookie);
+ u16 tcp_v6_get_syncookie(struct sock *sk, struct ipv6hdr *iph,
+-			 struct tcphdr *th, u32 *cookie);
+-u16 tcp_parse_mss_option(const struct tcphdr *th, u16 user_mss);
++			 struct tcphdr *th, u32 th_len, u32 *cookie);
++u16 tcp_parse_mss_option(const struct tcphdr *th, u32 th_len, u16 user_mss);
+ u16 tcp_get_syncookie_mss(struct request_sock_ops *rsk_ops,
+ 			  const struct tcp_request_sock_ops *af_ops,
+-			  struct sock *sk, struct tcphdr *th);
++			  struct sock *sk, struct tcphdr *th, u32 th_len);
+ /*
+  *	TCP v4 functions exported for the inet6 API
+  */
+diff --git a/net/core/filter.c b/net/core/filter.c
+index abbe8ed0ec979..70c266bd79795 100644
+--- a/net/core/filter.c
++++ b/net/core/filter.c
+@@ -7674,7 +7674,7 @@ BPF_CALL_5(bpf_tcp_gen_syncookie, struct sock *, sk, void *, iph, u32, iph_len,
+ 		if (sk->sk_family == AF_INET6 && ipv6_only_sock(sk))
+ 			return -EINVAL;
  
- 	mss = ntohs(req->tcpopt.mss);
- 	sk = csk->sk;
-@@ -969,8 +970,9 @@ static unsigned int chtls_select_mss(const struct chtls_sock *csk,
- 		tcpoptsz += round_up(TCPOLEN_TIMESTAMP, 4);
+-		mss = tcp_v4_get_syncookie(sk, iph, th, &cookie);
++		mss = tcp_v4_get_syncookie(sk, iph, th, th_len, &cookie);
+ 		break;
  
- 	tp->advmss = dst_metric_advmss(dst);
--	if (USER_MSS(tp) && tp->advmss > USER_MSS(tp))
--		tp->advmss = USER_MSS(tp);
-+	user_mss = USER_MSS(tp);
-+	if (user_mss && tp->advmss > user_mss)
-+		tp->advmss = user_mss;
- 	if (tp->advmss > pmtu - iphdrsz)
- 		tp->advmss = pmtu - iphdrsz;
- 	if (mss && tp->advmss > mss)
-diff --git a/drivers/net/ethernet/chelsio/inline_crypto/chtls/chtls_cm.h b/drivers/net/ethernet/chelsio/inline_crypto/chtls/chtls_cm.h
-index e949e4e580661..22aabbdeb9087 100644
---- a/drivers/net/ethernet/chelsio/inline_crypto/chtls/chtls_cm.h
-+++ b/drivers/net/ethernet/chelsio/inline_crypto/chtls/chtls_cm.h
-@@ -90,7 +90,7 @@ struct deferred_skb_cb {
+ #if IS_BUILTIN(CONFIG_IPV6)
+@@ -7685,7 +7685,7 @@ BPF_CALL_5(bpf_tcp_gen_syncookie, struct sock *, sk, void *, iph, u32, iph_len,
+ 		if (sk->sk_family != AF_INET6)
+ 			return -EINVAL;
  
- #define SND_WSCALE(tp) ((tp)->rx_opt.snd_wscale)
- #define RCV_WSCALE(tp) ((tp)->rx_opt.rcv_wscale)
--#define USER_MSS(tp) ((tp)->rx_opt.user_mss)
-+#define USER_MSS(tp) (READ_ONCE((tp)->rx_opt.user_mss))
- #define TS_RECENT_STAMP(tp) ((tp)->rx_opt.ts_recent_stamp)
- #define WSCALE_OK(tp) ((tp)->rx_opt.wscale_ok)
- #define TSTAMP_OK(tp) ((tp)->rx_opt.tstamp_ok)
-diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
-index c9738fb991eb9..367bca93e740e 100644
---- a/net/ipv4/tcp.c
-+++ b/net/ipv4/tcp.c
-@@ -3730,7 +3730,7 @@ int tcp_sock_set_maxseg(struct sock *sk, int val)
- 	if (val && (val < TCP_MIN_MSS || val > MAX_TCP_WINDOW))
+-		mss = tcp_v6_get_syncookie(sk, iph, th, &cookie);
++		mss = tcp_v6_get_syncookie(sk, iph, th, th_len, &cookie);
+ 		break;
+ #endif /* CONFIG_IPV6 */
+ 
+@@ -8020,7 +8020,7 @@ BPF_CALL_3(bpf_tcp_raw_gen_syncookie_ipv4, struct iphdr *, iph,
+ 	if (unlikely(th_len < sizeof(*th) || th_len != th->doff * 4))
  		return -EINVAL;
  
--	tcp_sk(sk)->rx_opt.user_mss = val;
-+	WRITE_ONCE(tcp_sk(sk)->rx_opt.user_mss, val);
- 	return 0;
- }
+-	mss = tcp_parse_mss_option(th, 0) ?: TCP_MSS_DEFAULT;
++	mss = tcp_parse_mss_option(th, th_len, 0) ?: TCP_MSS_DEFAULT;
+ 	cookie = __cookie_v4_init_sequence(iph, th, &mss);
  
-@@ -4334,6 +4334,7 @@ int do_tcp_getsockopt(struct sock *sk, int level,
- 	struct inet_connection_sock *icsk = inet_csk(sk);
- 	struct tcp_sock *tp = tcp_sk(sk);
- 	struct net *net = sock_net(sk);
-+	int user_mss;
- 	int val, len;
+ 	return cookie | ((u64)mss << 32);
+@@ -8049,7 +8049,7 @@ BPF_CALL_3(bpf_tcp_raw_gen_syncookie_ipv6, struct ipv6hdr *, iph,
+ 	if (unlikely(th_len < sizeof(*th) || th_len != th->doff * 4))
+ 		return -EINVAL;
  
- 	if (copy_from_sockptr(&len, optlen, sizeof(int)))
-@@ -4347,9 +4348,10 @@ int do_tcp_getsockopt(struct sock *sk, int level,
- 	switch (optname) {
- 	case TCP_MAXSEG:
- 		val = tp->mss_cache;
--		if (tp->rx_opt.user_mss &&
-+		user_mss = READ_ONCE(tp->rx_opt.user_mss);
-+		if (user_mss &&
- 		    ((1 << sk->sk_state) & (TCPF_CLOSE | TCPF_LISTEN)))
--			val = tp->rx_opt.user_mss;
-+			val = user_mss;
- 		if (tp->repair)
- 			val = tp->rx_opt.mss_clamp;
- 		break;
+-	mss = tcp_parse_mss_option(th, 0) ?: mss_clamp;
++	mss = tcp_parse_mss_option(th, th_len, 0) ?: mss_clamp;
+ 	cookie = __cookie_v6_init_sequence(iph, th, &mss);
+ 
+ 	return cookie | ((u64)mss << 32);
 diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
-index 1674d10a0c6a7..2d8d4070d4668 100644
+index 2d8d4070d4668..203465c787a67 100644
 --- a/net/ipv4/tcp_input.c
 +++ b/net/ipv4/tcp_input.c
-@@ -6416,7 +6416,7 @@ static bool tcp_rcv_fastopen_synack(struct sock *sk, struct sk_buff *synack,
- 	u16 mss = tp->rx_opt.mss_clamp, try_exp = 0;
- 	bool syn_drop = false;
+@@ -4193,10 +4193,10 @@ static bool smc_parse_options(const struct tcphdr *th,
+ /* Try to parse the MSS option from the TCP header. Return 0 on failure, clamped
+  * value on success.
+  */
+-u16 tcp_parse_mss_option(const struct tcphdr *th, u16 user_mss)
++u16 tcp_parse_mss_option(const struct tcphdr *th, u32 th_len, u16 user_mss)
+ {
+ 	const unsigned char *ptr = (const unsigned char *)(th + 1);
+-	int length = (th->doff * 4) - sizeof(struct tcphdr);
++	int length = th_len - sizeof(struct tcphdr);
+ 	u16 mss = 0;
  
--	if (mss == tp->rx_opt.user_mss) {
-+	if (mss == READ_ONCE(tp->rx_opt.user_mss)) {
- 		struct tcp_options_received opt;
- 
- 		/* Get original SYNACK MSS value if user MSS sets mss_clamp */
+ 	while (length > 0) {
+@@ -7229,7 +7229,7 @@ static void tcp_reqsk_record_syn(const struct sock *sk,
+  */
+ u16 tcp_get_syncookie_mss(struct request_sock_ops *rsk_ops,
+ 			  const struct tcp_request_sock_ops *af_ops,
+-			  struct sock *sk, struct tcphdr *th)
++			  struct sock *sk, struct tcphdr *th, u32 th_len)
+ {
+ 	struct tcp_sock *tp = tcp_sk(sk);
+ 	u16 mss;
 @@ -7246,7 +7246,7 @@ u16 tcp_get_syncookie_mss(struct request_sock_ops *rsk_ops,
  		return 0;
  	}
  
--	mss = tcp_parse_mss_option(th, tp->rx_opt.user_mss);
-+	mss = tcp_parse_mss_option(th, READ_ONCE(tp->rx_opt.user_mss));
+-	mss = tcp_parse_mss_option(th, READ_ONCE(tp->rx_opt.user_mss));
++	mss = tcp_parse_mss_option(th, th_len, READ_ONCE(tp->rx_opt.user_mss));
  	if (!mss)
  		mss = af_ops->mss_clamp;
  
-@@ -7261,7 +7261,7 @@ int tcp_conn_request(struct request_sock_ops *rsk_ops,
- 	struct tcp_fastopen_cookie foc = { .len = -1 };
- 	u32 isn = TCP_SKB_CB(skb)->tcp_tw_isn;
- 	struct tcp_options_received tmp_opt;
--	struct tcp_sock *tp = tcp_sk(sk);
-+	const struct tcp_sock *tp = tcp_sk(sk);
- 	struct net *net = sock_net(sk);
- 	struct sock *fastopen_sk = NULL;
- 	union tcp_seq_and_ts_off st;
-@@ -7309,7 +7309,7 @@ int tcp_conn_request(struct request_sock_ops *rsk_ops,
+diff --git a/net/ipv4/tcp_ipv4.c b/net/ipv4/tcp_ipv4.c
+index 5bc7608fa6c59..8475e57b7f6d6 100644
+--- a/net/ipv4/tcp_ipv4.c
++++ b/net/ipv4/tcp_ipv4.c
+@@ -1875,12 +1875,12 @@ static struct sock *tcp_v4_cookie_check(struct sock *sk, struct sk_buff *skb)
+ }
  
- 	tcp_clear_options(&tmp_opt);
- 	tmp_opt.mss_clamp = af_ops->mss_clamp;
--	tmp_opt.user_mss  = tp->rx_opt.user_mss;
-+	tmp_opt.user_mss  = READ_ONCE(tp->rx_opt.user_mss);
- 	tcp_parse_options(sock_net(sk), skb, &tmp_opt, 0,
- 			  want_cookie ? NULL : &foc);
+ u16 tcp_v4_get_syncookie(struct sock *sk, struct iphdr *iph,
+-			 struct tcphdr *th, u32 *cookie)
++			 struct tcphdr *th, u32 th_len, u32 *cookie)
+ {
+ 	u16 mss = 0;
+ #ifdef CONFIG_SYN_COOKIES
+ 	mss = tcp_get_syncookie_mss(&tcp_request_sock_ops,
+-				    &tcp_request_sock_ipv4_ops, sk, th);
++				    &tcp_request_sock_ipv4_ops, sk, th, th_len);
+ 	if (mss) {
+ 		*cookie = __cookie_v4_init_sequence(iph, th, &mss);
+ 		tcp_synq_overflow(sk);
+diff --git a/net/ipv6/tcp_ipv6.c b/net/ipv6/tcp_ipv6.c
+index d8d3a688c0104..e1b8854875a0f 100644
+--- a/net/ipv6/tcp_ipv6.c
++++ b/net/ipv6/tcp_ipv6.c
+@@ -1300,12 +1300,12 @@ static struct sock *tcp_v6_cookie_check(struct sock *sk, struct sk_buff *skb)
+ }
  
-diff --git a/net/ipv4/tcp_output.c b/net/ipv4/tcp_output.c
-index eadf5956a79df..600b1c6551740 100644
---- a/net/ipv4/tcp_output.c
-+++ b/net/ipv4/tcp_output.c
-@@ -3899,6 +3899,7 @@ static void tcp_connect_init(struct sock *sk)
- 	const struct dst_entry *dst = __sk_dst_get(sk);
- 	struct tcp_sock *tp = tcp_sk(sk);
- 	__u8 rcv_wscale;
-+	u16 user_mss;
- 	u32 rcv_wnd;
- 
- 	/* We'll fix this up when we get a response from the other end.
-@@ -3911,8 +3912,9 @@ static void tcp_connect_init(struct sock *sk)
- 	tcp_ao_connect_init(sk);
- 
- 	/* If user gave his TCP_MAXSEG, record it to clamp */
--	if (tp->rx_opt.user_mss)
--		tp->rx_opt.mss_clamp = tp->rx_opt.user_mss;
-+	user_mss = READ_ONCE(tp->rx_opt.user_mss);
-+	if (user_mss)
-+		tp->rx_opt.mss_clamp = user_mss;
- 	tp->max_window = 0;
- 	tcp_mtup_init(sk);
- 	tcp_sync_mss(sk, dst_mtu(dst));
+ u16 tcp_v6_get_syncookie(struct sock *sk, struct ipv6hdr *iph,
+-			 struct tcphdr *th, u32 *cookie)
++			 struct tcphdr *th, u32 th_len, u32 *cookie)
+ {
+ 	u16 mss = 0;
+ #ifdef CONFIG_SYN_COOKIES
+ 	mss = tcp_get_syncookie_mss(&tcp6_request_sock_ops,
+-				    &tcp_request_sock_ipv6_ops, sk, th);
++				    &tcp_request_sock_ipv6_ops, sk, th, th_len);
+ 	if (mss) {
+ 		*cookie = __cookie_v6_init_sequence(iph, th, &mss);
+ 		tcp_synq_overflow(sk);
 -- 
 2.53.0
 
