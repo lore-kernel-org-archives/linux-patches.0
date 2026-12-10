@@ -1,56 +1,92 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911956;
-	b=ItxP+0u4Yp+QvB5VCwi8k4mckF/Sky+3hgMlX/16Wv71rWrJDAgMj6sWId3UFxQitMFc
-	 wsNAnhsPODHak0pBZYoYUDHAfbt54cBxzRd3eiumjk9SDDgPgBC+TNvvSyaz0hMtAVUyy
-	 3tKJGFYSXVDXUhgI64E+jfMCOHFNWryVS14lpxNmIN/8j8YIqXKJ8PSjf4zrsSOV4Z5uw
-	 l1pTrmFPR2bNnjB/6JY7JZmVucZWd7R89HfkcABERllUQnSZutq/RuGMbiAZ9TNRSudRe
-	 z2tPN/xh4faia3fn3DpY1wA9o5Gmg3ry57v3LxddzmndaFBZ6lrV6FEozU9UPKb2O+g==
+	t=1796911958;
+	b=cMpWzYaZku1XOM0YgrD4qS6GrFFFSdI0fXiaLmHO8h5/qvmpfyK5qxntbQmZFpHRolT6
+	 VvYieyIIhLzo1TrUsl322bYFuavrl5+u/B98zpVUx0qGxz1a09QR6sPFDWIMJCVJrhZae
+	 jmVLFxLCwo/ywfcPGpTjNjLYpoQcxD1oqNEnoVWuAKiNzMxRTwe2VmFWgnuYSHFNWVblP
+	 twZDiUdHNkf1g/WCyE9oDXczuj2lafKb9jpMtJ1vxT9tWcQijFcoD8pQLG9dMmWO0x80N
+	 bk4WxeWQGJzbqWiNV5E7OgibZdI9Kvc6hyUtErtXiytDGkjh5/3CTvPFUrPB5gMZ6ng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911956;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911958;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=j5FiD0F4CyxKz/e530ixQygoSrTarmOHUYPVnt8mW6Y=;
-	b=PIW+KAoay27RB+SZOT6r++HTTVCNzmS8Cp0McDyju0FFXHncZs15NaNPVpWvzchngHCC
-	 nzQwo7LbvK/jCDNLDbBf4Nc0Jgvlfnxq7DgMi+cwSMHEkgNR8wSFUXV16J4WIO2rVm+30
-	 yCaefaqnO9x5qPF0TBdfrtC2ZwEsTASBK52VP3La5C2ghoFzkzlg5ohMetq+4MUCV+Wgw
-	 JQxRZ13dgpNQmBZrz/2qIUXt+8HkdzymYNyoBWg9Wpqnn0GXWFLrSXsFAWRO/p2H9/Em1
-	 ZXfdooypYrDBNGW+v6K6hOvg3rBMQOVTdZ+IdhMxWNjZQm1tBf6mnzjFHJN19XYWaIg==
+	bh=kx/hBTXORzIdlmGe+dCZJS9m8qE8RSIL86lCXrSgdTM=;
+	b=2Z6ttPENlRdv2HI651pwSvzCY8aRd5iuV+dpz3lvaOpuNFKymYvYXjHRqs2yieWqoJqE
+	 80vVWEGTNipLs/Eay7LmB1ClVTGHqosaQUnbLxm9AbUkTd9eOddmYsW1HMwp/oMuSqbn/
+	 UuRw4KtzAUfY8xfLbwWWVXSz/V1hKgYpqnXX9XRfAQ2R5OQyLXp5L0uGKe6yizAoAb/Y/
+	 vD69M7DFMJqTYpJYKdZHqFliGBemCnoxLOlfA8vBoPWnWG7jvKrZzWOB7+10xZ8nL0ceg
+	 NwAPBdg3nPdXZSjWpSytkQOW7Swf4Y053wptONdn/28aChmAN6f+P5IYqSHp2/va1XA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Z6aqC0bb;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="qXhh8/+R";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6124B606A682;
-	Thu, 10 Dec 2026 14:12:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C62B8606A327;
+	Thu, 10 Dec 2026 14:12:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Z6aqC0bb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 745C51F00936;
-	Thu, 10 Dec 2026 14:12:35 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qXhh8/+R
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 074F31F00936;
+	Thu, 10 Dec 2026 14:12:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911956;
-	bh=j5FiD0F4CyxKz/e530ixQygoSrTarmOHUYPVnt8mW6Y=;
+	s=korg; t=1796911958;
+	bh=kx/hBTXORzIdlmGe+dCZJS9m8qE8RSIL86lCXrSgdTM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Z6aqC0bbz6qIcRfKqWfAlxiEyORkjs5jb5au120IRMM6f4eIjIugPQrcWIbtJYmCd
-	 ZcdVGCtV5kKxgKP75Pr/LzpdVgAhYotP8ytUHKUpBa+f323vN8hAW2BnYHj6ad2MBJ
-	 5LHgW6rEPiFVaJqCFvZZ1dUAy4DxUOILjKq8Jo1U=
+	b=qXhh8/+RRo85sN8Q6+OaLB0l2Y5aBxJnVSo/b9WhA+a8BKZ+GwW8Mi8i3MLovP/PI
+	 sl7E2GI5CcB2/3Tkji0NXq1iGt/Ip/pP5O/POemk8yxO60kznNf+yPC+6tPzZt6cjQ
+	 x0tQCn56IpaN27YynrO+0fnTjpID+AKc9lZosavQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
-	Chris Mason <mason@kernel.org>,
+	"David Hildenbrand (Arm)" <david@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	luojiajun <luojiajun3@huawei.com>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Muchun Song <muchun.song@linux.dev>,
+	Ackerley Tng <ackerleytng@google.com>,
+	"Gregory Price (Meta)" <gourry@gourry.net>,
+	Oscar Salvador <osalvador@suse.de>,
+	Naoya Horiguchi <nao.horiguchi@gmail.com>,
+	Mel Gorman <mgorman@suse.de>,
+	Andy Whitcroft <apw@canonical.com>,
+	Miaohe Lin <linmiaohe@huawei.com>,
 	Michal Hocko <mhocko@suse.com>,
-	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
-	Bradley Morgan <bradley.morgan@linux.dev>,
-	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
-	"David Hildenbrand (Arm)" <david@kernel.org>
-Subject: [PATCH 6.18 104/588] fork: clear p->mm when copy_process() fails
-Date: Thu, 10 Dec 2026 14:32:56 +0100
-Message-ID: <20261210134034.745682520@linuxfoundation.org>
+	Rik van Riel <riel@surriel.com>,
+	Hugh Dickins <hughd@google.com>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Vivek Kasireddy <vivek.kasireddy@intel.com>,
+	Dave Airlie <airlied@redhat.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Peter Xu <peterx@redhat.com>,
+	Breno Leitao <leitao@debian.org>,
+	Will Deacon <will@kernel.org>,
+	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Gerd Hoffmann <kraxel@redhat.com>,
+	Chris Mason <mason@kernel.org>,
+	Daehyeon Ko <4ncienth@gmail.com>,
+	Oscar Salvador <osalavador@suse.de>
+Subject: [PATCH 6.18 105/588] hugetlbfs: fix integer overflow in fallocate()
+Date: Thu, 10 Dec 2026 14:32:57 +0100
+Message-ID: <20261210134034.768861037@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -72,94 +108,106 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chris Mason <mason@kernel.org>
+From: David Hildenbrand (Arm) <david@kernel.org>
 
-commit dab101c9414da2c0efed8b8db07ba79d88fe2fbe upstream.
+commit 49b51228a108b243dbe2ac41ae583ad3c7c5b848 upstream.
 
-When copy_process() fails after copy_mm(), the error path drops the mm
-reference but leaves p->mm set. Perf and BPF can still reach the
-task, and take a reference on the already freed mm through get_task_mm()
-or bpf_find_vma(), resulting in a use-after-free:
+hugetlbfs_fallocate() rounds the range end up by adding hpage_size - 1
+to offset + len. vfs_fallocate()'s existing overflow check only makes
+sure that offset + len does not overflow.
 
-    copy_process()               PERF_EVENT_IOC_SET_FILTER
-    ==============               =========================
-    perf_event_init_task(p)
-    copy_mm(p)
-    a later step fails
-    mmput(p->mm)
-      /* frees the mm */
-                                 perf_event_addr_filters_apply()
-                                   get_task_mm(p)
-                                     /* use-after-free */
+Once we overflow for valid endpoints near LLONG_MAX, we can get a
+negative temporary result that is then converted to a very large
+huge page index.
 
-Similarly, a BPF program on the task_free LSM hook can call bpf_find_vma(p)
-before the task is freed.
+A one-byte allocation ending at LLONG_MAX can therefore consume all
+available huge pages. Pages added beyond LLONG_MAX are skipped during
+inode eviction, leaking them and triggering the BUG_ON() in clear_inode().
 
-Fix it by clearing p->mm under task_lock() before dropping the reference,
-just like exit_mm() does.
+To fix it, calculate the end index in a simpler way that cannot
+overflow. This also fixes the signed overflow reported by luojiajun in
+2019.
 
-Further, if copy_process() fails before copy_mm(), p->mm is still the
-parent's mm pointer copied by dup_task_struct(), without having taken a
-reference. While nobody can access it concurrently, there is the
-chance that it might get accessed later when a BPF program is attached
-to free_task().
+Backporting notes: without commit a08c7193e4f18 ("mm/filemap: remove
+hugetlb special casing in filemap.c"), remove_inode_hugepages() must
+include the final huge page during truncate and eviction.
 
-With CONFIG_MEMCG the task is freed after an RCU grace period, so the
-parent might already be gone and p->mm in the child points at something
-that was already freed. So let's just clear p->mm before freeing the
-task. No lock is required as there cannot be concurrent access (and we
-might not even have the lock initialized yet).
-
-This has medium urgency.
-
-Fixes: 375637bc5249 ("perf/core: Introduce address range filtering")
-Fixes: 7c7e3d31e785 ("bpf: Introduce helper bpf_find_vma")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/sashiko-outbox-180866@kernel.org/
-Cc: stable@vger.kernel.org
-Signed-off-by: Chris Mason <mason@kernel.org>
-[ david: simplify description and comments ]
-Acked-by: Michal Hocko <mhocko@suse.com>
-Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Reviewed-by: Bradley Morgan <bradley.morgan@linux.dev>
-Link: https://patch.msgid.link/20261119-mm_failed_fork-v1-1-b3019f43d197@kernel.org
-Acked-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Link: https://lore.kernel.org/20261116-fixes_hugetlb-v2-0-4dd9e94ea9ac@kernel.org
+Link: https://patch.msgid.link/20261116-fixes_hugetlb-v2-1-4dd9e94ea9ac@kernel.org
+Fixes: 70c3547e36f5 ("hugetlbfs: add hugetlbfs_fallocate()")
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reported-by: luojiajun <luojiajun3@huawei.com>
+Closes: https://lore.kernel.org/all/1554775226-67213-1-git-send-email-luojiajun3@huawei.com/
+Reported-by: Josef Bacik <josef@toxicpanda.com>
+Acked-by: Muchun Song <muchun.song@linux.dev>
+Reviewed-by: Ackerley Tng <ackerleytng@google.com>
+Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+  Link: https://lore.kernel.org/20261116-fixes_hugetlb-v2-1-4dd9e94ea9ac@kernel.org
+Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
+Acked-by: Oscar Salvador <osalvador@suse.de>
+Cc: Naoya Horiguchi <nao.horiguchi@gmail.com>
+Cc: Mel Gorman <mgorman@suse.de>
+Cc: Andy Whitcroft <apw@canonical.com>
+Cc: Miaohe Lin <linmiaohe@huawei.com>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: Rik van Riel <riel@surriel.com>
+Cc: Hugh Dickins <hughd@google.com>
+Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
+Cc: Vivek Kasireddy <vivek.kasireddy@intel.com>
+Cc: Dave Airlie <airlied@redhat.com>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Suren Baghdasaryan <surenb@google.com>
+Cc: Jonathan Corbet <corbet@lwn.net>
+Cc: Shuah Khan <skhan@linuxfoundation.org>
+Cc: Randy Dunlap <rdunlap@infradead.org>
+Cc: Peter Xu <peterx@redhat.com>
+Cc: Breno Leitao <leitao@debian.org>
+Cc: Will Deacon <will@kernel.org>
+Cc: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+Cc: Nicholas Piggin <npiggin@gmail.com>
+Cc: Peter Zijlstra <peterz@infradead.org>
+Cc: Heiko Carstens <hca@linux.ibm.com>
+Cc: Vasily Gorbik <gor@linux.ibm.com>
+Cc: Alexander Gordeev <agordeev@linux.ibm.com>
+Cc: Christian Borntraeger <borntraeger@linux.ibm.com>
+Cc: Sven Schnelle <svens@linux.ibm.com>
+Cc: Arnd Bergmann <arnd@arndb.de>
+Cc: Gerd Hoffmann <kraxel@redhat.com>
+Cc: Chris Mason <mason@kernel.org>
+Cc: Daehyeon Ko <4ncienth@gmail.com>
+Cc: Oscar Salvador <osalavador@suse.de>
+Cc: <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- kernel/fork.c |   15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
 
---- a/kernel/fork.c
-+++ b/kernel/fork.c
-@@ -2476,8 +2476,14 @@ bad_fork_cleanup_namespaces:
- 	exit_nsproxy_namespaces(p);
- bad_fork_cleanup_mm:
- 	if (p->mm) {
--		mm_clear_owner(p->mm, p);
--		mmput(p->mm);
-+		struct mm_struct *mm = p->mm;
-+
-+		/* Perf events and BPF programs can still reach p. */
-+		task_lock(p);
-+		p->mm = NULL;
-+		task_unlock(p);
-+		mm_clear_owner(mm, p);
-+		mmput(mm);
- 	}
- bad_fork_cleanup_signal:
- 	if (!(clone_flags & CLONE_THREAD))
-@@ -2509,6 +2515,11 @@ bad_fork_cleanup_count:
- 	dec_rlimit_ucounts(task_ucounts(p), UCOUNT_RLIMIT_NPROC, 1);
- 	exit_creds(p);
- bad_fork_free:
-+	/*
-+	 * If set, p->mm points at the parent's mm without a reference. Nobody
-+	 * can access it concurrently anymore, but prevent later access.
-+	 */
-+	p->mm = NULL;
- 	WRITE_ONCE(p->__state, TASK_DEAD);
- 	exit_task_stack_account(p);
- 	put_task_stack(p);
+ fs/hugetlbfs/inode.c |    8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+---
+ fs/hugetlbfs/inode.c |    8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+--- a/fs/hugetlbfs/inode.c
++++ b/fs/hugetlbfs/inode.c
+@@ -735,11 +735,13 @@ static long hugetlbfs_fallocate(struct f
+ 
+ 	/*
+ 	 * Default preallocate case.
+-	 * For this range, start is rounded down and end is rounded up
+-	 * as well as being converted to page offsets.
++	 * vfs_fallocate() guarantees that offset + len is positive and does
++	 * not overflow. Avoid overflows when calculating the end huge page
++	 * index: set it to one past the index of the huge page containing the
++	 * last byte.
+ 	 */
+ 	start = offset >> hpage_shift;
+-	end = (offset + len + hpage_size - 1) >> hpage_shift;
++	end = ((offset + len - 1) >> hpage_shift) + 1;
+ 
+ 	inode_lock(inode);
+ 
 
 
