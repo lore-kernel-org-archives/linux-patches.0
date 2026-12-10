@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911635;
-	b=Wch/f3MJA1SdJkJ9YBAE4X3ECeUbSta6PorRASAmXMxTunZ/bTpXewmVa5lPcFpWRRu8
-	 vTQ1EbNPnPcpd/1N4dHQKj6dtZZgcuvWLKpdpmm+3/zapXc9oM6+YKjIeHSICblgp4Bnk
-	 QEPM4R+mzwaDvKGO+WNu1h0XT+apLj1sRZWsAZGJOiy1GZ661Fn1mvWgEpkhHGjW/t7LW
-	 qDp6M83ijcJkzh/GwhPB5RuL7VWrIYNoMnPwbTVImudazpB3dvdsH34EyGSEAikhQ/m/6
-	 5CmFUbgdX/RjYg7vnLMJ7UV7tEFn2sOsBvRQhCx9B6kDxFrSdLIbuarvw2O+KTZD0gQ==
+	t=1796911638;
+	b=JVOe3SJW4e4eD1zBNUrKNniT2cMn9CxPTV0I11kGWw6DL4gLeG0ByBW88FmCCiQvDGPj
+	 wO7hDdlxqAmDf1prSE2x4nCNdGHviWvXJYsSipI3uoJaoG5Asa+T3zW/wuKDJE4hEmMKW
+	 TXvRKCql1IBDkoQQfyOxj7/DPKCoFc7OhepXzN5TS5V2SolE6Srjh9uh6xp2sOfYtX4Mi
+	 BBxkE5gEIcRsgwtyirOvtSq8OjfmU0oz6pSOn7ni5pwRrDKXwjAfQR+eIj8hZS2K3YIMA
+	 wx4HSnA6WD4UnyezVKkc7B9cFkVwNjVeICZ7F6QPX5tMbB4txqJisq9WhzaygvU+iaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911635;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911638;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=/RQ5Y2+gu7LvsUAn9OPJTl6sxQb+iZGcaeMzSJpX9W0=;
-	b=np5mI9N61AGzJUhJBeKNNHwSlAX825bSrq4uwOZP698Pyo3MtOqAlatWNgTfc3vVIYkm
-	 Up3CwdtcSx74Z+g2HLrmMYlZsmbr5GqZFyNjroL25Y4fd5o+PWkRWHvxCmfZGjrETwIVQ
-	 JUJCnFCgsRWCFPsdtbnzSHLbnsL+wJBTLKQqdUqJHT0Khae0nfRiasOyaD5YjuxpllGZo
-	 GH7oidK2Dd7LF7m6u+UBDHxxv7A/9Z4cwcuNMWqaCUy08SH5+R3EG062FR7gTgL8Af7ny
-	 H76vQDv1d3jEsCavYLvtumj1TfLd8bpvmozya2mRYSPUNCWj2us64FBrE9CjNmSiRTA==
+	bh=CNaS42sj6vy44pLtuUwOp4SkvuO5UszLw8dvqx5iO0o=;
+	b=PoRgmksebrtXQWbrEaHDE4mKlzP1BYYDRNjI1May7K3vzfazK7as2sPk1zXu6Xu5dmq/
+	 JB47MckMVRuVYzRPhUGujXMZZXbQwgaDknqwDIYkycdUjhiLMUg5NRuhERN1k3zx/N6UL
+	 ooJdsBpNjmBufHOkEyrqkCWwrxhmnapjK7rNk/EZ5lNoJbbLbkgsJHlniVNCSkv5xHRyk
+	 gIWU8bNALO9kXuf16yU56g2JGJThMWomkkB7y6ZOSMx48Dse5pjO15OvZBH1axgxyzg2A
+	 Bpu0FPjQecQyPjUJf2DLCdOPHPq8bRtC9hbZUeTzI6n9Pw8HEc5u84yjBwlufXL0p9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="KeLED/Cv";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="BZWLWd//";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0FB8606A325;
-	Thu, 10 Dec 2026 14:07:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80369606A31A;
+	Thu, 10 Dec 2026 14:07:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KeLED/Cv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 122741F00936;
-	Thu, 10 Dec 2026 14:07:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BZWLWd//
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D588A1F0092B;
+	Thu, 10 Dec 2026 14:07:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911635;
-	bh=/RQ5Y2+gu7LvsUAn9OPJTl6sxQb+iZGcaeMzSJpX9W0=;
+	s=korg; t=1796911638;
+	bh=CNaS42sj6vy44pLtuUwOp4SkvuO5UszLw8dvqx5iO0o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KeLED/Cv9Ky3QrPv9FdWQja9hjEwcRVPMhvheXbNLsDeJR6zQBFi9fEUA57YMdLTe
-	 v8zry7K8lujTygWU7VhzAf7S8TYqA6oUDEFbCHvcylY642uaI2nXwt2PgzQfrTlhJM
-	 LyaDcAXehwuCgYkOi4/zUqrNPVYuS5CBzyc8fJug=
+	b=BZWLWd//k2jUvfiB4KXXe8nX0bKcTPYpk4ZmJm37eqWH8BKMPYnuELLUfegEcApjr
+	 3coPSGSEv/dliasVDgnRIFMNszYHighLP8aCbJC+kGfwfYDVh1Aox3cO3ONZriC0uf
+	 WriACFynug2eD/KwNDO3GtYqvOXBzqweOxXjBMYU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Stefan Teodorescu <fane@google.com>,
-	Raghavendra Rao Ananta <rananta@google.com>,
-	Damiano Melotti <melotti@google.com>,
 	Marc Zyngier <maz@kernel.org>,
+	Damiano Melotti <melotti@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 030/588] KVM: arm64: vgic-its: Bound PINTID during ITE table restore
-Date: Thu, 10 Dec 2026 14:31:42 +0100
-Message-ID: <20261210134032.780414791@linuxfoundation.org>
+Subject: [PATCH 6.18 031/588] irqchip/gic-v4: Contain VMAPTI vINTID to the expected boundaries
+Date: Thu, 10 Dec 2026 14:31:43 +0100
+Message-ID: <20261210134032.805305697@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -70,69 +69,40 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Raghavendra Rao Ananta <rananta@google.com>
+From: Marc Zyngier <maz@kernel.org>
 
-commit 1e9b13ae786d3846a3722e88907e4f3b371c343f upstream.
+commit 6ddf1c750857c66c25bf1e7d13b29bcfd06634f5 upstream.
 
-During ITS table restore (KVM_DEV_ARM_ITS_RESTORE_TABLES), vgic_its_restore_ite()
-validates only that the restored interrupt ID satisfies `lpi_id >= VGIC_MIN_LPI`
-(8192) and fails to validate the upper bound against max_lpis_propbaser(propbaser).
+Do not blindly trust the vINTID field coming from KVM, and reject
+anything that is out of the boundaries that the hardware ITS is
+configured to support. These LPIs can still be injected as purely
+virtual interrupt.
 
-Since the ITE PINTID field is 32-bit (bits 47:16), a guest can plant an
-out-of-range LPI INTID in its own in-memory ITS tables prior to restore.
-When direct MSI forwarding attaches (via kvm_vgic_v4_set_forwarding()), this
-unchecked intid causes two severe consequences:
-
-1. Out-of-Bounds Memory Write:
-   In its_vlpi_map(), lpi_write_config() calculates the configuration byte
-   target address as `page_address(map->vm->vprop_page) + hwirq - 8192`.
-   Since vprop_page is a 64KB page-granular host allocation and hwirq is
-   unbounded, this causes a 1-byte read-modify-write up to 4GB past the
-   allocation into neighboring memory, with both the offset and written value
-   controlled by the guest.
-
-2. Hardware Command Queue Wedge (Host MSI/IRQ DoS):
-   Immediately following the write, its_vlpi_map() issues a physical VMAPTI
-   command with `virt_id = map->vintid`. Because virt_id exceeds the hardware's
-   architected ID limits, the physical GICv4.1 ITS command queue halts on the
-   malformed descriptor. The hardware read pointer becomes stuck, causing all
-   subsequent ITS commands to time out and permanently breaking host-wide MSI
-   handling until reboot:
-
-     ITS cmd its_build_discard_cmd failed
-     ITS queue timeout (24768 24481)
-     ITS cmd its_build_mapd_cmd failed
-     ITS queue timeout (24800 24481)
-     ITS cmd its_build_vmapp_cmd failed
-
-Fix this by validating the upper bound of lpi_id against max_lpis_propbaser()
-in vgic_its_restore_ite(), mirroring the check in vgic_its_cmd_handle_mapi().
-
-Fixes: eff484e0298d ("KVM: arm64: vgic-its: ITT save and restore")
+Fixes: d011e4e654d7f ("irqchip/gic-v3-its: Add VLPI map/unmap operations")
 Reported-by: Stefan Teodorescu <fane@google.com>
 Cc: stable@vger.kernel.org
-Signed-off-by: Raghavendra Rao Ananta <rananta@google.com>
+Signed-off-by: Marc Zyngier <maz@kernel.org>
 Signed-off-by: Damiano Melotti <melotti@google.com>
 Signed-off-by: Marc Zyngier <maz@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/arm64/kvm/vgic/vgic-its.c | 3 ++-
+ drivers/irqchip/irq-gic-v3-its.c | 3 ++-
  1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/arch/arm64/kvm/vgic/vgic-its.c b/arch/arm64/kvm/vgic/vgic-its.c
-index 397c882609314..451acdc0b356d 100644
---- a/arch/arm64/kvm/vgic/vgic-its.c
-+++ b/arch/arm64/kvm/vgic/vgic-its.c
-@@ -2212,7 +2212,8 @@ static int vgic_its_restore_ite(struct vgic_its *its, u32 event_id,
- 	if (!lpi_id)
- 		return 1; /* invalid entry, no choice but to scan next entry */
+diff --git a/drivers/irqchip/irq-gic-v3-its.c b/drivers/irqchip/irq-gic-v3-its.c
+index 9fb9c06b9242e..5ee061bb4ba5d 100644
+--- a/drivers/irqchip/irq-gic-v3-its.c
++++ b/drivers/irqchip/irq-gic-v3-its.c
+@@ -1922,7 +1922,8 @@ static int its_vlpi_map(struct irq_data *d, struct its_cmd_info *info)
+ 	struct its_device *its_dev = irq_data_get_irq_chip_data(d);
+ 	u32 event = its_get_event_id(d);
  
--	if (lpi_id < VGIC_MIN_LPI)
-+	if (lpi_id < VGIC_MIN_LPI ||
-+	    lpi_id >= max_lpis_propbaser(kvm->arch.vgic.propbaser))
+-	if (!info->map)
++	if (!info->map || info->map->vintid < 8192 ||
++	    info->map->vintid >= BIT_ULL(LPI_NRBITS))
  		return -EINVAL;
  
- 	offset = val >> KVM_ITS_ITE_NEXT_SHIFT;
+ 	if (!its_dev->event_map.vm) {
 -- 
 2.53.0
 
