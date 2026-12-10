@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917394;
-	b=ki+TUzW89YTg01B6mdpttls0bBgq9sXuxESqaVf0IkFxF5POYzpffgptnVTq8dbpkj+J
-	 U8CITMtS1qjiM5unY1XyygHZJ8wJxNvGxV1KYR9QFRZsuAR2QzIemrctTZQBX0m/ctl9m
-	 TzQkJLYk4zXYgkjuAXMDwO9SvVz+q4d5mR8Uydqh6vRhzE4m4tdrw9AWCbpeV1EbPsO6X
-	 uzN/OAPV66t6Qk8bmnnrXy51VQ/iNjmVIN34EGriQ78B3ZgyaHuy7T093egvpEuYuPhyQ
-	 sl8RgtKEhwArcp4Vz2XRlnpcZedcOYW6ZuROnp7DzxwpzscuKQyvBopYiqA3qc+9d7g==
+	t=1796917397;
+	b=CoYx0Buz3bxjCrKZMhaeit3dReGvdBjgE7Ds+XMb8x+FhTsWsUi2HvzZWuC1OVaARimV
+	 GYCXOHmIBuKfBoaXLoWrxGBqqBjcrl5/TEEt2iztLG7Uzr6+Tv+9bK+Ze5/99elyBRjoG
+	 m6vn4O437Uay71XEa6oWgoQ+SNJHq13+qBsq4CXAyl3f1+9pZwN4oCZKqCIn6bTvBKmQL
+	 SQtOdP1UI0UNdJUJdRDObT+Z1JUd1ul6w6Zl2QQ49wHGMKghNdwly6SII1/iuJBTdGO0d
+	 CT15qG2iRhnHhzRV7Z1GLQqTGypO+v41lSPB4mOIoAqjbuKjH0c0YuobL7ofFruTvhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917394;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917397;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=k2lC6XODRBqloFT8ImmR9FlLqwKTfMc6vIRliifrh+Y=;
-	b=pR4ODBGiWoJ3wKOVpQg+XBeFihQDWaKgN7TdbsPFaHwkhr6F6M72xB8t7VrY2sI5ObcG
-	 hSPhYn9QPl2NAdotG9w0B7fINZEVAeMq6I0GFuuAO04NEwGhxZVIxlBy7s+PYcYpD0wET
-	 Rf99FgetTLsdoYMoerUUMGYqR0el8QCu82vdi62aFxW431deE0iAh+HSbrPu+/MN8Dvt5
-	 J0Evvde50RUQtfZjgm7Nl2d/zkH/2DAqcdltKnk0fSavjtLfjFB04nlmpsnqYKUIQkQpU
-	 ypF5e8hNukIpy3FdTdVVIz3usFeYCj0p4xrFJUM/oXrdNQPcjdbJffFrNqUPBzBdn6Q==
+	bh=gLEu3Lq754NlgwBrbv+wePaiYA+4Rmn5IzasH8egS6Y=;
+	b=g2/q3PrwyncrGHtgcG+clk8T/rX+ABhRZqrnzHmuYjlqCIYDYdDNbROlHUvtKrVlqf0v
+	 y2q6l2nt86rUTNNFCOgSv++JcyLsDTnDg2Lhe9ARQTgMPQlFzdcoi893aftD1jpqzhiV5
+	 aDkuWGIEWsvLZhG+Kt6t+k8vFL+ZlrBDCYn5BqBa9hG9+65B2uGtPZz8qPcDQOi78H51S
+	 jOcGlApxpt6rMckQPm7GRRP5vDCF92kfscTxE+SoWUg5wkHYyvabgfiKAmUy6L4qLgnks
+	 UZNampcAs9zAXI5fCPVotuYD0nO7vo0jnJy8N+kr1zCdn8U69D/ip1QFCPrLDfbjYhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xQeiKtWa;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fReW2on6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15EB9606A31A;
-	Thu, 10 Dec 2026 15:43:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E810C606A31A;
+	Thu, 10 Dec 2026 15:43:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xQeiKtWa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 650B31F0092B;
-	Thu, 10 Dec 2026 15:43:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fReW2on6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 43B4F1F00A07;
+	Thu, 10 Dec 2026 15:43:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917393;
-	bh=k2lC6XODRBqloFT8ImmR9FlLqwKTfMc6vIRliifrh+Y=;
+	s=korg; t=1796917396;
+	bh=gLEu3Lq754NlgwBrbv+wePaiYA+4Rmn5IzasH8egS6Y=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=xQeiKtWa+C0rBqIqsTDzYALNjrr3vkug9curJpkPJIG4tVwePGYQfH707hmD30DBd
-	 AiUTlJP7Sqw3g191hFp92i1YEZyhPZAAjI8b52T0GgJDhtkgp3jlIrGvZxGLVkKVZr
-	 nNCR+RKNTZplbJuQKWjqzqmy86w22kbe/7C5X44o=
+	b=fReW2on65fW52P6nnPTNqw0xuWlAMCwa5iean+VY+DuDKVqf81c4xkMfxzj9sKZSQ
+	 F3KzoEIDb/KSR+bjL47qD6g/fIH8XWgR5N//NYx0Xd4UlxqW0C5z5+MbGxM5yh28fZ
+	 K0mn5z8KC6oTcoq7HgC15/5vVVPZ3VLIR19QF348=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Willem de Bruijn <willemb@google.com>,
+	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 187/443] tcp: fix spurious RST when SYN_RECV race is lost
-Date: Thu, 10 Dec 2026 14:36:30 +0100
-Message-ID: <20261210134025.082392329@linuxfoundation.org>
+Subject: [PATCH 6.1 214/443] net: stmmac: fix XDP RX buffer DMA sync length
+Date: Thu, 10 Dec 2026 14:36:57 +0100
+Message-ID: <20261210134025.836183025@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -69,65 +68,84 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
+From: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
 
-[ Upstream commit 7e11cfaed2bd4eb2784b2ac43a9d054db64e9bdb ]
+[ Upstream commit 363ff816277d4c7064514b160e655bed1dfb3ed8 ]
 
-When the last ACK of 3WHS and the first data packet are processed on
-different cpus, both can find the same req. The winner creates the
-child and adds it to the accept queue. If this makes the accept queue
-full, syn_recv_sock() fails for the loser and tcp_check_req() sends a
-RST when tcp_abort_on_overflow is set. Only after that it finds the
-req was stolen, and the packet is fed to the child.
+stmmac_rx() bounded the DMA sync length by the largest data_end seen
+before and after the XDP program and passed it to page_pool_put_page()
+on the XDP_CONSUMED path. bpf_xdp_adjust_tail() zeroes the grown area,
+which dirties the CPU cache, but a later negative adjust only moves
+data_end back. If the program grows and then shrinks the tail, both
+endpoints miss the zeroed range, so those dirty cache lines are not
+written back before the page is reused.
 
-The client gets a RST for a connection the server has accepted, and
-the server application can even read the data.
+The length was also wrong since commit 88095728511e ("net: stmmac: fix
+rx Scatter-Gather support") moved the page_pool DMA window to offset 0
+and set max_len to dma_buf_sz + page_offset: the driver still
+subtracted buf->page_offset, so it synced [base, data_end - page_offset)
+instead of [base, data_end).
 
-Drop the req first, and do not send the RST if another cpu already
-took it.
+On a non-coherent platform those dirty lines can be evicted after the
+device has DMA'd the next frame into the recycled page and corrupt it.
 
-Fixes: 079096f103fa ("tcp/dccp: install syn_recv requests into ehash table")
-Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
-Link: https://patch.msgid.link/20261125124653.289409-1-jiayuan.chen@linux.dev
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Sync the whole page_pool DMA window on the XDP_CONSUMED path with
+page_pool_recycle_direct(), as the PASS path and page_pool allocation
+already do. The device only writes [page_offset, page_offset +
+dma_buf_sz), so syncing [base, base + max_len) covers every cache line
+it can touch, regardless of how the program adjusted the packet.
+
+Fixes: be8b38a722e6 ("net: stmmac: Add support for XDP_TX action")
+Fixes: 88095728511e ("net: stmmac: fix rx Scatter-Gather support")
+Signed-off-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+Link: https://patch.msgid.link/20261027-stmmac-xdp-fixes-v2-6-10eae8a093a8@oss.qualcomm.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+[ sashal: Dropped the pre_len/sync_len bookkeeping and the fcs_stripped/ctx.* context lines this tree lacks, leaving only the page_pool_recycle_direct() call on the XDP_CONSUMED path. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv4/tcp_minisocks.c | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ .../net/ethernet/stmicro/stmmac/stmmac_main.c    | 16 ++--------------
+ 1 file changed, 2 insertions(+), 14 deletions(-)
 
-diff --git a/net/ipv4/tcp_minisocks.c b/net/ipv4/tcp_minisocks.c
-index 0b0e40c3b9f9e..fc2e4f6506699 100644
---- a/net/ipv4/tcp_minisocks.c
-+++ b/net/ipv4/tcp_minisocks.c
-@@ -819,6 +819,13 @@ struct sock *tcp_check_req(struct sock *sk, struct sk_buff *skb,
- 	}
+diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+index 182011f1fb74a..37267394d7ae9 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
++++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+@@ -5464,8 +5464,6 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
+ 		}
  
- embryonic_reset:
-+	if (!fastopen) {
-+		if (!inet_csk_reqsk_queue_drop(req->rsk_listener, req)) {
-+			*req_stolen = true;
-+			return NULL;
-+		}
-+		__NET_INC_STATS(sock_net(sk), LINUX_MIB_EMBRYONICRSTS);
-+	}
- 	if (!(flg & TCP_FLAG_RST)) {
- 		/* Received a bad SYN pkt - for TFO We try not to reset
- 		 * the local connection unless it's really necessary to
-@@ -830,13 +837,6 @@ struct sock *tcp_check_req(struct sock *sk, struct sk_buff *skb,
- 		reqsk_fastopen_remove(sk, req, true);
- 		tcp_reset(sk, skb);
- 	}
--	if (!fastopen) {
--		bool unlinked = inet_csk_reqsk_queue_drop(req->rsk_listener, req);
+ 		if (!skb) {
+-			unsigned int pre_len, sync_len;
 -
--		if (unlinked)
--			__NET_INC_STATS(sock_net(sk), LINUX_MIB_EMBRYONICRSTS);
--		*req_stolen = !unlinked;
--	}
- 	return NULL;
- }
- EXPORT_SYMBOL(tcp_check_req);
+ 			dma_sync_single_for_cpu(priv->device, buf->addr,
+ 						buf1_len, dma_dir);
+ 
+@@ -5473,24 +5471,14 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
+ 			xdp_prepare_buff(&ctx.xdp, page_address(buf->page),
+ 					 buf->page_offset, buf1_len, false);
+ 
+-			pre_len = ctx.xdp.data_end - ctx.xdp.data_hard_start -
+-				  buf->page_offset;
+ 			skb = stmmac_xdp_run_prog(priv, &ctx.xdp);
+-			/* Due xdp_adjust_tail: DMA sync for_device
+-			 * cover max len CPU touch
+-			 */
+-			sync_len = ctx.xdp.data_end - ctx.xdp.data_hard_start -
+-				   buf->page_offset;
+-			sync_len = max(sync_len, pre_len);
+-
+ 			/* For Not XDP_PASS verdict */
+ 			if (IS_ERR(skb)) {
+ 				unsigned int xdp_res = -PTR_ERR(skb);
+ 
+ 				if (xdp_res & STMMAC_XDP_CONSUMED) {
+-					page_pool_put_page(rx_q->page_pool,
+-							   virt_to_head_page(ctx.xdp.data),
+-							   sync_len, true);
++					page_pool_recycle_direct(rx_q->page_pool,
++								 virt_to_head_page(ctx.xdp.data));
+ 					buf->page = NULL;
+ 					rx_dropped++;
+ 					goto next;
 -- 
 2.53.0
 
