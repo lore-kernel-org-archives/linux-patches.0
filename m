@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915216;
-	b=EnrBkYOfFKTk5BMKHPfubpofCy3Dc6KP+EVVwutsEeIULXSIBIrFe5gm+xl7YryQh7Y1
-	 hBqLjvSkljm+sH1z+bZKGfjZ6CRCaW/oExEfLAytlnEOH5fTTBTBv9jnjFMy6oiBABbX0
-	 VajNAmywRuAQXVj4db82WWQwXc6KRn9Q0OZZIUhPbESAJ2EY5wTl5mg5r0h/8t3Axugm9
-	 4co13O7HwnIy2PRgM4+I2GjuQIk/pBqUdsPK37UK27L4WghdkFjde8hJc2HIMuLFwZczk
-	 LWsQnRQizgfIWi7zHboQyTMl1gWky4SP86LEi9WEP4OPZMDdrmglHb9mNZXnWgEUGiA==
+	t=1796915219;
+	b=LbjasdFtMFOOMbidSiHghzUfAtyLM1Oism+FNKs8hdJ+L29gGXUT/spvAwHUvpkYymJ6
+	 laCAOSKbQ9vHB7o6Y9EPYxOpJOxHB02dfETyfABHvNc++KJYJa1cb5jQj6r0/oNRcObTm
+	 SOfuhlN+6eIqmshQ97M3zPzv7HpePS5x0uEB6uCdOMjo6xnOdhvZkpOdxqxvCRTp++R9t
+	 THKHGltL3raE0c0Kzf3z5/z5JLeZCaP3OHqmhkYYcyI4Tc6XDmobxhR9+/smV7uDsny6c
+	 Vq8XbAbTF7Z4tMYycJ74Wj3mVYKLp5H5vl3SNOnYmTuV3rrLzIwBsHPmeU8vaIr1L8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915216;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915219;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=AVFK0RlNb5aZ+7ngujDSiiqMvfepAIQaxsmVnzQ7gxE=;
-	b=46uN/tyQHNzZo13wNKR9DrteCdP6GOV7UD5jZVw0fmC/jKs2j+etSALklDPrzvQog04S
-	 n96AuafUp+/mZ+/ApPUR/LKMjUc8YqlEYV3UGcPP3hKgLzlsYVH+2SkbeqjtPVGOECrjH
-	 XF8wXTUVyBaV9Zbe86EDCJJbKUtLZNKr7dWNKkzTSVaTupPHSvnJZv++ZmZDq5djnhKcz
-	 vQbUQP9AkKk5h7bXEACbdEIyB/5Nv+9/1GAzUWUohHNtwOumMEQqyt8n54TgK8jbhbh4+
-	 pSK/nR8ElbBVO9Xowx7xhNR/7Z8pZk43vMqkh5HiEzMhTL3CFhLyb06mfTMr+M8rdhA==
+	bh=HpqF0fqCW4JyEbeABDyzQ2uRZ1f02g51uqVyyG269bY=;
+	b=ceffqwFGqVGKkchucmZnvruNbq/ms4pJ1HmgrQqZywTuYeQtI+Qs/Q+5X6/nGH2DfqLc
+	 t8QJN43H3EWa1GKQsUcBs8QrwuMI1hyuoE+6er5zIsn6y4UKwpEnPgiyWNTzK2OxTXtp4
+	 lNpySuzrsvZgTKH2/0UFwovc1at62vTr16wq1xtBJJdlpF/p0OwsdoBkUl4Rvpj30mSfl
+	 Q+7i22PBUVZr15Kbl0JzCZL9o9LQrA0NwzXypkrGbhewJDzrC13jkkYPpc+bTsVnW4mFZ
+	 L/w56abzpHk1zqMk0DYTUruOY1jZMknAvEpdO4XEQCSlQxjof1oAMiqTotQG0h1ggDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vx0PyM67;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="pm/WzD5Z";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64F02606A31A;
-	Thu, 10 Dec 2026 15:06:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4C87606A31A;
+	Thu, 10 Dec 2026 15:06:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vx0PyM67
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E7821F0092B;
-	Thu, 10 Dec 2026 15:06:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pm/WzD5Z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44D081F0092B;
+	Thu, 10 Dec 2026 15:06:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915216;
-	bh=AVFK0RlNb5aZ+7ngujDSiiqMvfepAIQaxsmVnzQ7gxE=;
+	s=korg; t=1796915218;
+	bh=HpqF0fqCW4JyEbeABDyzQ2uRZ1f02g51uqVyyG269bY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=vx0PyM67PIXuC113DxcE9pUUygfNfo61mDl8GHNVc8r33zuXCE3inwkQ9iv4j5SAq
-	 oGKXfV2y4EfVfrpqXt1Xr+pSR+PYBTZaz9xztKMQZVTE9zKavuVYp//V3iNJlFLEIa
-	 RasmMPIgFjSlVFrswKdaZp2SSJG1NN0aeV8CBYUU=
+	b=pm/WzD5Z2MA7z8eXmina89Wr2aX27kq/+Sj2x/JwNOaUj3A6eIrf8xf7TjfXvEY+l
+	 Z2O01Fr1lOGoYUIiHrm3Csx4Zk7jfcYlDo+MG7auWBatEDB9SCmdmNckePZVv4lOWs
+	 P16nyG+EX931nkgM9mecfzNc4e0b1UyDVMoyROsI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>,
-	Paul Moore <paul@paul-moore.com>
-Subject: [PATCH 6.12 543/592] selinux: reject a 65535-byte xfrm context that ctx_len cannot hold
-Date: Thu, 10 Dec 2026 14:40:14 +0100
-Message-ID: <20261210134045.957638405@linuxfoundation.org>
+	Chris Mason <clm@meta.com>,
+	stable@kernel.org,
+	Aldo Ariel Panzardo <qwe.aldo@gmail.com>
+Subject: [PATCH 6.12 544/592] usb: gadget: composite: pass the validated interface index
+Date: Thu, 10 Dec 2026 14:40:15 +0100
+Message-ID: <20261210134045.985079373@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -67,64 +68,50 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+From: Aldo Ariel Panzardo <qwe.aldo@gmail.com>
 
-commit ccdf17db1bca87a0a8cce47d51a3cb21290b8536 upstream.
+commit a26bd9acee2f35f9d9d7e8772740c8c8329adecb upstream.
 
-Commit 86c8db86af43 ("selinux: fix selinux_xfrm_alloc_user() to set
-correct ctx_len") made ctx_len count the terminating NUL. ctx_len is a
-__u16 and selinux_xfrm_alloc_user() only rejects str_len >= PAGE_SIZE.
-With 64K pages, str_len = 65535 passes, and ctx_len = str_len + 1 wraps
-to 0 (kmalloc_flex() stores the same truncated value first).
+composite_setup() validates the low byte of wIndex as an interface
+number, but passes the full 16-bit wIndex to the function's get_alt and
+set_alt callbacks.  FunctionFS reverse-maps the low byte and then uses
+the original callback argument to index its fixed-size cur_alt array.
 
-ctx_str[] is __counted_by(ctx_len), so the following memcpy() of
-str_len bytes is checked against a buffer of size 0. With
-CONFIG_FORTIFY_SOURCE this ends in __fortify_panic():
+Pass the decoded and validated interface number to the callbacks.  This
+matches the callback contract and prevents an out-of-bounds cur_alt
+access when the high byte of wIndex is nonzero.
 
-  memcpy: detected buffer overflow: 65535 byte write of buffer size 0
-  kernel BUG at lib/string_helpers.c:1044!
-  ...
-   selinux_xfrm_state_alloc+0x18/0x24
-   security_xfrm_state_alloc+0x3c/0x6c
-
-The memory written stays inside the allocation (65536 bytes for the
-string); without FORTIFY_SOURCE the context is stored with ctx_len 0.
-
-A user context of 65535 bytes can reach this hook through PF_KEY
-(af_key.c only limits sadb_x_ctx_len to PAGE_SIZE); the xfrm netlink
-path cannot, because there uctx->len (a __u16) includes the header.
-
-Reject a str_len that does not leave room for the NUL in ctx_len.
-
-Found while surveying callers of kmalloc_flex() whose __counted_by()
-counter is narrower than the count, with the help of an AI coding
-assistant (Claude); I reviewed the analysis and the fix. Tested on
-v7.4-rc2, arm64 with ARM64_64K_PAGES, FORTIFY_SOURCE and SELinux, under
-QEMU (GCC 15.2.0), with a KUnit case that passes a 65535-byte context to
-security_xfrm_state_alloc(): the unpatched kernel hits the BUG above,
-the patched one returns -ENOMEM. The PF_KEY path itself was not
-exercised.
-
-Cc: stable@vger.kernel.org
-Fixes: 86c8db86af43 ("selinux: fix selinux_xfrm_alloc_user() to set correct ctx_len")
-Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-Signed-off-by: Paul Moore <paul@paul-moore.com>
+Fixes: 2f550553e23c ("usb: gadget: f_fs: Add the missing get_alt callback")
+Reported-by: Chris Mason <clm@meta.com>
+Link: https://lore.kernel.org/r/3984c9bd-2ac8-424e-9390-7170fdab3c03@meta.com
+Cc: stable@kernel.org
+Signed-off-by: Aldo Ariel Panzardo <qwe.aldo@gmail.com>
+Link: https://patch.msgid.link/20260915040947.2426239-1-qwe.aldo@gmail.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- security/selinux/xfrm.c |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/usb/gadget/composite.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
---- a/security/selinux/xfrm.c
-+++ b/security/selinux/xfrm.c
-@@ -85,7 +85,8 @@ static int selinux_xfrm_alloc_user(struc
- 		return -EINVAL;
+--- a/drivers/usb/gadget/composite.c
++++ b/drivers/usb/gadget/composite.c
+@@ -1954,7 +1954,7 @@ composite_setup(struct usb_gadget *gadge
+ 			break;
  
- 	str_len = uctx->ctx_len;
--	if (str_len >= PAGE_SIZE)
-+	/* ctx->ctx_len below includes the NUL and has to fit its type. */
-+	if (str_len >= PAGE_SIZE || str_len >= type_max(ctx->ctx_len))
- 		return -ENOMEM;
- 
- 	ctx = kmalloc(struct_size(ctx, ctx_str, str_len + 1), gfp);
+ 		spin_lock(&cdev->lock);
+-		value = f->set_alt(f, w_index, w_value);
++		value = f->set_alt(f, intf, w_value);
+ 		if (value == USB_GADGET_DELAYED_STATUS) {
+ 			DBG(cdev,
+ 			 "%s: interface %d (%s) requested delayed status\n",
+@@ -1974,7 +1974,7 @@ composite_setup(struct usb_gadget *gadge
+ 		if (!f)
+ 			break;
+ 		/* lots of interfaces only need altsetting zero... */
+-		value = f->get_alt ? f->get_alt(f, w_index) : 0;
++		value = f->get_alt ? f->get_alt(f, intf) : 0;
+ 		if (value < 0)
+ 			break;
+ 		*((u8 *)req->buf) = value;
 
 
