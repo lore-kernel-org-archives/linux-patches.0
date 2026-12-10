@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911105;
-	b=YjzCJnTrMFabxf/usrBRWWMtKPfmOTat0jmRsVcaZ2tdbbyejyGJePk62eOVhd0Bf3Rg
-	 7vS5A3PUMf/4w/ZIqalrvYuoF7G2fxSMDnIqYXZq5l7fdW+AZAfOQiM2xsUVx4VucRFCh
-	 4Tg1ciS+VgCyD9y7kM3IELdl7IJmu+c09Ud2HdDbHbKpp3JVUMV7Ab3mLo0KtvSjlr4V5
-	 g/U7KuV3pFUUsf3R7WYvKiB3ZrT7Ct1Kq7eRO39NcwJHTnf3q22bnvBQCfpvtij4K7Bbz
-	 WskgBQCg2f0H8VjhHJxjACEXBxPX/nYOSjUapxB5ehKCurR8BCg+W0/do3Dcts/+zgw==
+	t=1796911108;
+	b=GlBP2qHWimztky6JNS8AN+vJcBRe4vZ65ZIZSOEUQHc6EzckFeHKzCSu28Ih+6t86q3Z
+	 GEBdhssSDh35TJhPPt56fMeDf/vV2xUETz+249Jj1jkGI0FFRTMbGvKnJThOJOgPvoo1h
+	 PBlz/7vxQnLGtvuwtsbF8yXRdn41pL+AtPdZi+v6KjC6uRQs/1qMG1LfFTHToLG3ADXzk
+	 L9yPssPwGidlPEAmGy67ziN4LoDybj6XBfAjVX28uECuof4vBEVExR02iJw7VoKyBlIAK
+	 +8cHrkIT21l+FIqgevI8FKTmG7kxrCkzusB2wzpNrR5mP5z9/jyf050HTLaIxvSA/4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911105;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911108;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=1QfhMmiS9nMNanNXw9mcJTUtNyEwODD1mO2BdlyRyeo=;
-	b=zAkK66Tlp4t6tvVeHsZSj0xsHGHIuOKdLHSs1N071HeOhNqlxF2a6J8iCm4LisW01QHw
-	 fc1cOYQbpFqGq1UL8SIZQapTrnHgqWQTjtkOwUfTDmp7OWWIx+N0j9y5dIM0Y/CSiMfy1
-	 wozwX6Uva18evPO8xilU1AN+zYfXuO5T0TUcWvFypVYNzTCynjaDRy5djIO8S41HJDsEG
-	 DMSr3T5SNK2qT6Nw4hqw16/Oha/AvWe4OJXjmRq0xqnbkvojM38+6sdFcGBjt/TEds1Vc
-	 73NWkYq1RjB7V+G9pU6m2CcPjn+rTamLCz25aU4FTB8PnAHzeFaia5N2UHVHxoaL1KQ==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=wRC2F9K8MAVRdj4TnQbjmFjMjhY7WYgnZEu1LN0TnXI=;
+	b=y7ZHLjRbRrprlbZAiTwgVtmZ0+E55YgzkZTkK16DJ5hTgxaIohhU/AVakI5uJoGDtadg
+	 wMZvERvBGF/oBTJrg1fQFwmdh2wlt6g0uDrO4mytsl87k4Z+2AzwPAoMYcoLSLeOslaR/
+	 xaRI4zL4xf1FcaEKAlIFpq7AoFzwqePwblZuGYhJUfff4eBUa4S7RyBwCuYjRP0+hu7OZ
+	 45HQMVpOtshZQXKGChgIt9F76DjOkanZCRFdwaQhyczfbsHFmaoqNTZj9fNAyHrse8xXH
+	 o0xNZa9Qy7B5m8HN9TwME+ca6eYj4njVjR1gC/dxstQtLV71OpLUXWjNQyi6exYorKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xWIrsdme;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rel0c9GG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E580606A330;
-	Thu, 10 Dec 2026 13:58:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F32E5606A329;
+	Thu, 10 Dec 2026 13:58:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xWIrsdme
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C6481F00A11;
-	Thu, 10 Dec 2026 13:58:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rel0c9GG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 291521F00A13;
+	Thu, 10 Dec 2026 13:58:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911104;
-	bh=1QfhMmiS9nMNanNXw9mcJTUtNyEwODD1mO2BdlyRyeo=;
+	s=korg; t=1796911107;
+	bh=wRC2F9K8MAVRdj4TnQbjmFjMjhY7WYgnZEu1LN0TnXI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=xWIrsdmeL3BWhAE8NqrqFGmJeprtJwaw0ZXzPO8M9ILhKCWRRk261cvpYGqp4Bjr9
-	 2w677WrFH6h8Bfxc48kjxqg8deP9J1GPn45QL5gRUUiwM4Y1Z21u7/XaXR/H2DJAIP
-	 KWbNA1NG+Y2celTZyFRI6r8+goaIXmiOMYvrNgug=
+	b=rel0c9GGbmklqrOB1HbqxU7u27Xx5RyLPqstaE26D9cb6xwL92h0pFxUi60hJnXeY
+	 5mHQujzpvvUdxDkROTF2SsNkUSpA8dqcXlnt3OgkNwd4rEXKO/xuAWN4MeQKrvtNSB
+	 CQtSzlBhfRdQyW4t5uLdUM1c/fGt8mk3UiZMSb6s=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Akash Goel <akash.goel@arm.com>,
-	Liviu Dudau <liviu.dudau@arm.com>,
-	Steven Price <stevne.price@arm.com>,
-	=?UTF-8?q?Adri=C3=A1n=20Larumbe?= <adrian.larumbe@collabora.com>,
-	Boris Brezillon <boris.brezillon@collabora.com>,
+	"Baek Kyu, Kim" <pocj8ur4in@gmail.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 349/509] drm/panthor: Fix iova_mapped_as_huge_page() for imported BOs
-Date: Thu, 10 Dec 2026 14:38:16 +0100
-Message-ID: <20261210134032.597870879@linuxfoundation.org>
+Subject: [PATCH 7.3 350/509] gpio: avoid undersized array bitmap in get fastpath
+Date: Thu, 10 Dec 2026 14:38:17 +0100
+Message-ID: <20261210134032.625772834@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -65,105 +63,50 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Boris Brezillon <boris.brezillon@collabora.com>
+From: Baek Kyu, Kim <pocj8ur4in@gmail.com>
 
-[ Upstream commit b90f0094937e58a8dc46fac574eb85ac8da9b6cc ]
+[ Upstream commit 539b7b053a247ccc6cd2eec6978d794730cd6d64 ]
 
-Imported BOs have no backing.pages array allocated, leading to a NULL
-deref when iova_mapped_as_huge_page() gets called on them.
+The array get fast path passes the caller's value bitmap directly to
+get_multiple(). The bitmap is sized for the requested array, but
+providers such as gpio-sim process it for the entire chip. With a
+128-line chip and a one-line array on a 64-bit kernel, gpio-sim's
+bitmap_replace() reads and writes two words when the caller has
+allocated only one. The second word is accessed even though its mask
+is zero.
 
-Implement this check through and sgt walk to reach the position of the
-sgt targeted by a VA, and check that the DMA address is properly aligned
-and the size remaining in the SG entry is bigger than a huge page.
-This is basically matching the logic in vm_map_pages(), with get_pgsize()
-being replaced by a simpler test, because we don't care about the pgcount
-info.
+Use the existing per-chip path when the chip needs more bitmap words
+than the caller provides. That path uses a chip-sized temporary bitmap
+and copies only the requested values back.
 
-Reported-by: Akash Goel <akash.goel@arm.com>
-Fixes: 8e7460eac786 ("drm/panthor: Support partial unmaps of huge pages")
-Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
-Reviewed-by: Akash Goel <akash.goel@arm.com>
-Reviewed-by: Steven Price <stevne.price@arm.com>
-Reviewed-by: Adrián Larumbe <adrian.larumbe@collabora.com>
-Link: https://patch.msgid.link/20260924-panthor-fix-partial-unmap-v2-2-59a68a1f9e14@collabora.com
-Signed-off-by: Boris Brezillon <boris.brezillon@collabora.com>
+Fixes: b17566a6b08b ("gpiolib: Implement fast processing path in get/set array")
+Signed-off-by: Baek Kyu, Kim <pocj8ur4in@gmail.com>
+Reviewed-by: Linus Walleij <linusw@kernel.org>
+Link: https://patch.msgid.link/179599846717.10686.17869004160600605139.c258-v2@gmail.com
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/panthor/panthor_mmu.c | 44 ++++++++++++++++++++++-----
- 1 file changed, 36 insertions(+), 8 deletions(-)
+ drivers/gpio/gpiolib.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/gpu/drm/panthor/panthor_mmu.c b/drivers/gpu/drm/panthor/panthor_mmu.c
-index 2d25c7481bacb..edaeb5ed1c40f 100644
---- a/drivers/gpu/drm/panthor/panthor_mmu.c
-+++ b/drivers/gpu/drm/panthor/panthor_mmu.c
-@@ -2291,7 +2291,6 @@ iova_mapped_as_huge_page(struct drm_gpuva *mapping, u64 va)
- {
- 	struct panthor_gem_object *bo = to_panthor_bo(mapping->gem.obj);
- 	u64 aligned_va = ALIGN_DOWN(va, SZ_2M);
--	const struct page *pg;
- 	pgoff_t bo_offset;
- 
- 	/* If the 2M-aligned VA is outside the mapping being tested, we know
-@@ -2301,16 +2300,45 @@ iova_mapped_as_huge_page(struct drm_gpuva *mapping, u64 va)
- 		return false;
- 
- 	bo_offset = aligned_va - mapping->va.addr + mapping->gem.offset;
--	pg = bo->backing.pages[bo_offset >> PAGE_SHIFT];
- 
--	/* In case of shmem backing, we know we can only have a huge mapping
--	 * if the bo_offset is 2M aligned, meaning we can skip the folio size
--	 * check if it's not the case.
--	 */
--	if (!IS_ALIGNED(bo_offset, SZ_2M))
-+	if (drm_gem_is_imported(&bo->base)) {
-+		struct sg_table *sgt = bo->dmap.sgt;
-+		struct scatterlist *sgl;
-+		unsigned int count;
-+
-+		/* If this is an imported BO, we have to walk the SGT and
-+		 * check the dma address/size alignment to determine if it's
-+		 * a huge map or not.
-+		 */
-+		for_each_sgtable_dma_sg(sgt, sgl, count) {
-+			size_t len = sg_dma_len(sgl);
-+			dma_addr_t daddr;
-+
-+			if (len <= bo_offset) {
-+				bo_offset -= len;
-+				continue;
-+			}
-+
-+			len -= bo_offset;
-+			daddr = sg_dma_address(sgl) + bo_offset;
-+
-+			return IS_ALIGNED(daddr, SZ_2M) &&
-+			       len >= SZ_2M;
-+		}
-+
- 		return false;
-+	} else {
-+		const struct page *pg = bo->backing.pages[bo_offset >> PAGE_SHIFT];
- 
--	return folio_size(page_folio(pg)) >= SZ_2M;
-+		/* In case of shmem backing, we know we can only have a huge mapping
-+		 * if the bo_offset is 2M aligned, meaning we can skip the folio size
-+		 * check if it's not the case.
-+		 */
-+		if (!IS_ALIGNED(bo_offset, SZ_2M))
-+			return false;
-+
-+		return folio_size(page_folio(pg)) >= SZ_2M;
-+	}
- }
- 
- static void
+diff --git a/drivers/gpio/gpiolib.c b/drivers/gpio/gpiolib.c
+index 67d68806310ee..85e014d7a1ff8 100644
+--- a/drivers/gpio/gpiolib.c
++++ b/drivers/gpio/gpiolib.c
+@@ -3543,6 +3543,7 @@ int gpiod_get_array_value_complex(bool raw, bool can_sleep,
+ 	 */
+ 	if (array_info && array_info->desc == desc_array &&
+ 	    array_size <= array_info->size &&
++	    BITS_TO_LONGS(array_info->gdev->ngpio) <= BITS_TO_LONGS(array_size) &&
+ 	    (void *)array_info == desc_array + array_info->size) {
+ 		if (!can_sleep)
+ 			WARN_ON(array_info->gdev->can_sleep);
 -- 
 2.53.0
 
