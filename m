@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914466;
-	b=x3X2Bj9AipX7uYmUKvBfeYd2yggneYIj8Dd4WA/55HY707GHk2N4f9FrVNY8DJqjBCmi
-	 bNcsvEJnakwXvzZupdnsBUKYvz+AleAJ8xoaxEFYcNvfh3HfZHS0uLY08OOR0zbALxM9s
-	 540BJKrWpdPmFZ80SNWkMbb7cgn4hYOEyg/le5r7yOaSSPp0Ic1v1q8xg7W0o28jFp0P4
-	 kbNMXJahqXVTWAI0NBlcDU5YutTVqJg571a0bPtPj7S/dPPQvk83Q7koe4AiDIxrMIRly
-	 Y7psabu0ohJsGK2PlVz/TajiP0xqYzf+Lm1eG+/CnCHJsHfRGlOCZKzNUFB7iYKb91Q==
+	t=1796914469;
+	b=h0/AK5xULJ5jPKjc/pOr1Xa3KUzUlkMsJkrZodzG4AniyTtv/QIgS4CdtrSN03MMBu4t
+	 7+szCngztKXAOM1H1kSEDe6KHKWUKUkhQGHjrz7FRIiV54hPjylFifpI46tzk4h0q7l3u
+	 4CyJ4q4hy24ODKtFphuDJSMd4OGoZVgPIwq9F0lwqHWOrZYKxTeN5GSMc/8RIEy9J0fZj
+	 yOdXipTAGklK5oD8oyc/p5NGkYitvhE3n+IHCk//1XcaKUrg2+MOJlpo0Lqb0b8TfkSfO
+	 BMM1ZQx0t1TBAlBhCIASk+1ie/5dmyvziDdlfjRXtFG4oasja0czJSershXq59vYOeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914466;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914469;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=tH4vOZvYN7ngoKiCiJA2uCuE+ydx77q6We7+dgngsNM=;
-	b=ZIwwfnJWmwlp5qNsD8z02FjAKswLddLsq5KZZfV1dh1m2iJcTiMqDZ8Tfqo6fQz2VlFT
-	 Awf107AxrIWJJoLp+DHIF2XHAPEcvZu9OBGS9Y58TFUUIKlgdtU4qDiA1TNI8KQtiEeUJ
-	 jYMrCspuuZMc056LRnW8AWIXROaLNAcQJJDL9UOAVuTVK/wmq6pEqdNQdr8huhl3/a5n8
-	 M+kWM/Px/WNO5a/ac9+gbektthbJbkNofh8STD9fgwkXWwze8EEnybbHTPQEwmnYYyYVb
-	 uQM7CFK5q3iuaoOh/679EfOwSVc84J9XQGPZRO0yNeEcuD9UNfw4nyAnZCVbpLnGDHA==
+	bh=+sqXzOf8H18EhgoN7r4OTdv3sNfNXp9m3oGAXURmyxo=;
+	b=TK5fTZcnThjgLZP1wA+ciPbMkmdZQEtrHIqTiuaMdcGpZpR2HbtRDdTeK/+zFLZR5EL0
+	 xtNbeBE31lUsyaqLvhCGwRCe3fHvCLrDH9R/n9SLh7cGN1xPYX0MHcT9Qo8WelhS16jvR
+	 82Q/Mp13kfVw61Nvz8zaQnyGaOFB9ngnY/ruFXaoE9ZgoK0Wed/p4TXn+H33cPSwtVlbW
+	 ZU5jnt5tDSMYm013vdXfl+cyxaAw3h0VeFgBD7ghVboKZlaYCVXNgpbtl/eAkuKoTgjmj
+	 mEqfUbTD26rABcbWt4wvZlRqlvyvR5o+aWNqJ3u+4LBcLwWrUwsnpUZOrW1MkIqM4RQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ppwq79Gm;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HSipBP4h;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 596C4606A31A;
-	Thu, 10 Dec 2026 14:54:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F264606A327;
+	Thu, 10 Dec 2026 14:54:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ppwq79Gm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B17C81F0092B;
-	Thu, 10 Dec 2026 14:54:25 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HSipBP4h
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7499F1F00936;
+	Thu, 10 Dec 2026 14:54:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914466;
-	bh=tH4vOZvYN7ngoKiCiJA2uCuE+ydx77q6We7+dgngsNM=;
+	s=korg; t=1796914469;
+	bh=+sqXzOf8H18EhgoN7r4OTdv3sNfNXp9m3oGAXURmyxo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ppwq79GmmtoBFSr9jfAYh4qbU4Tl8AMe7CjLCH6o+RI/zh3QljBq3FfnXzZtsw2cQ
-	 DyEhjrm2hT5diJKzGMXXf2OHwwL83p+Lavfwq+WOsDnOY0Xr29mBTMsVlVprXXLlBE
-	 xv2SbqUv+aEgFFJnbL01ryfSagvn62uWbdHV+iEY=
+	b=HSipBP4hmRkAWIwFmi3/wSBjJ6/NnSC/KI/wxLUCdH2bN0IPeT4eeq0+zix0El66T
+	 QMbKB04P0VXl4N+K/dmoljcT+5mOzHIjZPr8Edo3U6dxHeH91Q9XC7cn4+QwhwG5XY
+	 eHqEihdlzVW6kdelmlywUNiHH88C41MdkF9uu+jU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Anil Kaushik <anilkaushikwireless@gmail.com>,
-	Nicolas Dichtel <nicolas.dichtel@6wind.com>,
+	Magnus Karlsson <magnus.karlsson@intel.com>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
 	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 279/592] genetlink: Reject joining multicast groups no family owns
-Date: Thu, 10 Dec 2026 14:35:50 +0100
-Message-ID: <20261210134039.537261462@linuxfoundation.org>
+Subject: [PATCH 6.12 280/592] xsk: parse Tx batches in packet units for all shared-UMEM pools
+Date: Thu, 10 Dec 2026 14:35:51 +0100
+Message-ID: <20261210134039.561462661@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -69,148 +69,83 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Anil Kaushik <anilkaushikwireless@gmail.com>
+From: Magnus Karlsson <magnus.karlsson@intel.com>
 
-[ Upstream commit 6671b690dd5ed47ccc88ef2400e6d2de1e9dc5a2 ]
+[ Upstream commit 0d546d385c3045e9b76a3b62e490cb8e0a755baf ]
 
-genl_bind() checks the GENL_MCAST_CAP_* flags of a group only when a
-family owns it. For a group ID that no family owns, it returns 0, so any
-user can join it.
+Zero-copy drivers that use xsk_tx_peek_release_desc_batch() are meant to
+receive only complete packets of at most xdp_zc_max_segs descriptors.
+Single-socket pools and shared-UMEM pools with XDP_UMEM_SG_FLAG get this
+from xskq_cons_read_desc_batch(), which also drains invalid and
+oversized packets. Shared-UMEM pools without XDP_UMEM_SG_FLAG still use
+xsk_tx_peek_release_fallback(), which peeks one descriptor at a time,
+on the assumption that such pools never carry multi-buffer packets.
 
-A family registered later can get that ID, and the socket stays a member:
-nothing checks it again. An unprivileged user can join the free IDs, load
-a family module with CTRL_CMD_GETFAMILY, which calls request_module(),
-and then receive the notifications of a group with
-GENL_MCAST_CAP_NET_ADMIN or GENL_MCAST_CAP_SYS_ADMIN. For example the
-drop_monitor "events" group always gets ID 1, and is free until the
-drop_monitor module is loaded.
+That assumption does not hold. Descriptor validation accepts
+XDP_PKT_CONTD whether or not the UMEM has XDP_UMEM_SG_FLAG, so
+descriptors from such a pool can form multi-buffer packets, as they
+already do on a single-socket pool. The fallback then hands the driver
+a batch that can end in the middle of a packet, packets longer than
+xdp_zc_max_segs, and, as xsk_tx_peek_desc() moves on to another socket
+when the per-socket budget runs out, descriptors of another socket in
+the middle of a packet. On ice, a packet with more than eight data
+descriptors triggers a malicious driver detection event.
 
-Fix by returning -ENOENT from genl_bind() when no family owns the group.
-There are no group flags to check before the family registers, so this
-applies to privileged callers too: a program that joins a fixed ID such
-as NET_DM_GRP_ALERT before the family is loaded no longer gets its
-messages. I don't know of a program that does this. One that resolves
-the family first still joins. Say so in the comments on the static
-IDs.
+Use xsk_tx_peek_release_shared_desc_batch() for all shared-UMEM pools,
+so that they are parsed like a single non-SG socket, and remove the now
+unused fallback.
 
-bind() takes a mask of groups, and most IDs in it can have no owner. Such
-a mask used to work, so keep it working: netlink_bind() skips an ID when
-the bind callback returns -ENOENT, and joins the others. Only genl_bind()
-returns -ENOENT. A skipped ID is not joined, so it is no longer in the
-groups that getsockname() and NETLINK_LIST_MEMBERSHIPS report.
-setsockopt() returns the error, as it asks for one group.
+Implemented a test for this in xskxceiver that opens two sockets in
+shared_umem mode and from one socket sends a packet with too many
+fragments in between two single-fragment packets. Without this patch,
+the NIC resets, but with it the two single-fragment packets are
+received and the test passes.
 
-This does not cover a family that is unregistered between the check and
-the point where the membership bit is set. Hitting it needs a
-privileged module unload at the same time, and the capability check
-already has the same window.
-
-Found by the Sashiko review of the gtp multicast group fix. Tested as an
-unprivileged user who joins all free IDs, then loads gtp and
-drop_monitor:
-
-Before:
-  joins: ok=62 EPERM=2
-  gtp/gtp (ID 15): member
-  NET_DM/events (ID 1): member
-
-After:
-  joins: ok=19 ENOENT=43 EPERM=2
-  gtp/gtp (ID 15): not member
-  NET_DM/events (ID 1): not member
-  bind(), an owned group and free IDs: ok, member of the owned group only
-
-genl_bind() was added, with its first capability check, in the commit
-in the Fixes tag.
-
-Link: https://lore.kernel.org/netdev/179324692107.3134.14443689892607921337@kernel.org/
-Fixes: 4d54cc32112d ("mptcp: avoid lock_fast usage in accept path")
-Signed-off-by: Anil Kaushik <anilkaushikwireless@gmail.com>
-Reviewed-by: Nicolas Dichtel <nicolas.dichtel@6wind.com>
-Link: https://patch.msgid.link/20261127032246.2886407-2-anilkaushikwireless@gmail.com
+Fixes: d5581966040f ("xsk: support ZC Tx multi-buffer in batch API")
+Signed-off-by: Magnus Karlsson <magnus.karlsson@intel.com>
+Acked-by: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
+Link: https://patch.msgid.link/20261124134808.1103307-1-magnus.karlsson@intel.com
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/linux/netlink.h          | 3 +++
- include/uapi/linux/net_dropmon.h | 2 ++
- net/netlink/af_netlink.c         | 6 ++++++
- net/netlink/genetlink.c          | 5 ++++-
- 4 files changed, 15 insertions(+), 1 deletion(-)
+ net/xdp/xsk.c | 17 -----------------
+ 1 file changed, 17 deletions(-)
 
-diff --git a/include/linux/netlink.h b/include/linux/netlink.h
-index b332c2048c755..2d2e009938b7b 100644
---- a/include/linux/netlink.h
-+++ b/include/linux/netlink.h
-@@ -47,6 +47,9 @@ struct netlink_kernel_cfg {
- 	unsigned int	groups;
- 	unsigned int	flags;
- 	void		(*input)(struct sk_buff *skb);
-+	/* -ENOENT means no one owns the group: bind() skips it and joins the
-+	 * others, setsockopt() returns the error.
-+	 */
- 	int		(*bind)(struct net *net, int group);
- 	void		(*unbind)(struct net *net, int group);
- 	void            (*release) (struct sock *sk, unsigned long *groups);
-diff --git a/include/uapi/linux/net_dropmon.h b/include/uapi/linux/net_dropmon.h
-index 84f622a66a7ac..43f1adb9134fc 100644
---- a/include/uapi/linux/net_dropmon.h
-+++ b/include/uapi/linux/net_dropmon.h
-@@ -65,6 +65,8 @@ enum {
+diff --git a/net/xdp/xsk.c b/net/xdp/xsk.c
+index 028791b80fbbc..07523df68cb44 100644
+--- a/net/xdp/xsk.c
++++ b/net/xdp/xsk.c
+@@ -523,18 +523,6 @@ bool xsk_tx_peek_desc(struct xsk_buff_pool *pool, struct xdp_desc *desc)
+ }
+ EXPORT_SYMBOL(xsk_tx_peek_desc);
  
- /*
-  * Our group identifiers
-+ *
-+ * The group can be joined only after the NET_DM family is registered.
-  */
- #define NET_DM_GRP_ALERT 1
- 
-diff --git a/net/netlink/af_netlink.c b/net/netlink/af_netlink.c
-index 9cc71da6dd966..edb9e8b1ec149 100644
---- a/net/netlink/af_netlink.c
-+++ b/net/netlink/af_netlink.c
-@@ -1017,6 +1017,12 @@ static int netlink_bind(struct socket *sock, struct sockaddr *addr,
- 			err = nlk->netlink_bind(net, group + 1);
- 			if (!err)
- 				continue;
-+			/* no one owns this group, still join the others */
-+			if (err == -ENOENT) {
-+				__clear_bit(group, &groups);
-+				err = 0;
-+				continue;
-+			}
- 			netlink_undo_bind(group, groups, sk);
- 			return err;
- 		}
-diff --git a/net/netlink/genetlink.c b/net/netlink/genetlink.c
-index 338e02f5a96a5..a0acc055a0f3f 100644
---- a/net/netlink/genetlink.c
-+++ b/net/netlink/genetlink.c
-@@ -85,6 +85,8 @@ static DEFINE_IDR(genl_fam_idr);
-  * cater to that by giving it a static family and group ID.
-  * Bit 18 is marked as already used since the PMCRAID driver
-  * did the same thing as the VFS quota code (maybe copied?)
-+ * These IDs can be joined only after the family that owns them
-+ * is registered.
-  */
- static unsigned long mc_group_start = 0x3 | BIT(GENL_ID_CTRL) |
- 				      BIT(GENL_ID_VFS_DQUOT) |
-@@ -1826,7 +1828,7 @@ static int genl_bind(struct net *net, int group)
+-static u32 xsk_tx_peek_release_fallback(struct xsk_buff_pool *pool, u32 max_entries)
+-{
+-	struct xdp_desc *descs = pool->tx_descs;
+-	u32 nb_pkts = 0;
+-
+-	while (nb_pkts < max_entries && xsk_tx_peek_desc(pool, &descs[nb_pkts]))
+-		nb_pkts++;
+-
+-	xsk_tx_release(pool);
+-	return nb_pkts;
+-}
+-
+ static void xsk_tx_commit_batch(struct xsk_buff_pool *pool,
+ 				struct xsk_tx_batch *batch)
  {
- 	const struct genl_family *family;
- 	unsigned int id;
--	int ret = 0;
-+	int ret = -ENOENT;
+@@ -683,11 +671,6 @@ u32 xsk_tx_peek_release_desc_batch(struct xsk_buff_pool *pool, u32 nb_pkts)
  
- 	down_read(&cb_lock);
+ 	umem_shared = !list_is_singular(&pool->xsk_tx_list);
  
-@@ -1842,6 +1844,7 @@ static int genl_bind(struct net *net, int group)
- 			continue;
- 
- 		grp = &family->mcgrps[i];
-+		ret = 0;
- 		if ((grp->flags & GENL_MCAST_CAP_NET_ADMIN) &&
- 		    !ns_capable(net->user_ns, CAP_NET_ADMIN))
- 			ret = -EPERM;
+-	if (umem_shared && !(pool->umem->flags & XDP_UMEM_SG_FLAG)) {
+-		rcu_read_unlock();
+-		return xsk_tx_peek_release_fallback(pool, nb_pkts);
+-	}
+-
+ 	/* This is the backpressure mechanism for the Tx path. Try to
+ 	 * reserve space in the completion queue for all packets, but
+ 	 * if there are fewer slots available, just process that many
 -- 
 2.53.0
 
