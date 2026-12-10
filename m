@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916225;
-	b=Zy2cHhaJYJK81275xwjTMJM4O617fx4DHg1etCc6R9fgZP+2DLU1gAeybk+3LPYvqnWU
-	 ApYgAgLFKeB3dEnIY0VUdSVWQguKDprnJDsMUsRX2cJ0xX5wfnE1XQt49jA/nporoy08F
-	 pvmZB2PvAMJeVG9WiuB8c6BJr8y4vgdQaFOCwJo8YWpoxzGfIcItZNOfg3HW8xYKobfpY
-	 Lsbstk4X0j1lYzQFRve82NkhEm1Loqv/dy74TGZeC6D8L/gU717icyrsXyYEbbh/nG21T
-	 vE5nRGucoV+GAdroeL5WTgOYu45cbO1o0zqQlPWILW0QCsZXJNNxDPGcUgKzc2Lm9oQ==
+	t=1796916228;
+	b=sVbBzzyJjyavMbZpJdEZKc8OuY7Fl7ZmPkjJoiyldzWgiN5mIj0rKYY46pid65l56zPp
+	 uB7eUr3r6Cuf3lR6/jBA8Hyx4K+7ctfujTR8Z5UUruwPKHAXM9BRtASwUBYqiYBrmTCV+
+	 lkreo/RO0YA7LBiE7Qe+jV1hX6Yj8xrJJqWXAEVMUwn4JAGZfB9kM6iBy3WTcNYkcyZB2
+	 /LxkTcrYfM1PmpsgUQ8lGrCPWeSn60s5dC5GnHo89sxVvHlZuWQXEiy1zHvgut87RioYD
+	 id0HzuL2UrHM3o4M5jdeFXt0HrCzddsx3MtuD/eSjXi73p/yShXpNOTQeSXZ0NRWlWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916225;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916228;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Oa3IAsf+dyUqhFSWk+Ch7hkSSn6dyUgvDzB14brFt4A=;
-	b=OhknFsXsAtgJgR3ZgfNzFjntQKviPqWdwIcTx3f3C2CWMEQT0aJ6eGdebB9Fqu+YiT3i
-	 ThiwnR9P6jt/fMKOEbNnS3oFb64KAk/TmHR9kpL35mgrvh2HSNJ4Y0PBlh62iEUS6mhTR
-	 9A4eFEfabxEZ/zwfPcfMrjUbm0J+8kglWc4Ce60ORk37ySuFanmGujjY7c1wHx1Rxh85x
-	 H3PJLTxe2NS/RA4IVZzwcw+Qa7Ek1vUAuUIW7JcnR71SwcEeV8KqId3MXFdvaKWa33Tn8
-	 o3LM598b8NOcoZhptpmige5EuvLKmGIO/9CaLzVnDP6VhHXPEiPT8/Pwfhj8mhlmN4w==
+	bh=NNKCfMz3dYbPx4Z78hZ1UuBdVkTyor0jt5jqGi6C7S8=;
+	b=cnaMgXGNt3d8yuPbwLZYrFvh1ANm2w6o9Jspov0ROeBHpkFGLPcAFk9q6PzSK8y5BJI4
+	 fSAIPd/5t0Wk71OL0Hz+6RktCtKzELQ0AJBW5wh5S4EOYWrjgGZXrvibV1TsBOC01SfAk
+	 tPsoJCX5HYoHcYlq/9IE5Wl1So+YQX3HuFNVPMxRAUzBLAXAdOR3xLwk9ok1eeVjz7VA1
+	 /ooEiFsRfdzPKcka1oLRldUJR+EW/15A3892owm3rSIOC7J3vjhEvcebIbZGN33gF9Qlk
+	 aFAYHJaAxwYW8aXR5hSNHzJL9q/RD6Bh9cCJkoLyUOfXVeztPVv0N+lXRP7INsOl9kw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="aZl4qXb/";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mjpmHFNZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1258D606A31D;
-	Thu, 10 Dec 2026 15:23:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1ACC2606A31A;
+	Thu, 10 Dec 2026 15:23:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aZl4qXb/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66DFC1F00936;
-	Thu, 10 Dec 2026 15:23:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mjpmHFNZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 589341F0092B;
+	Thu, 10 Dec 2026 15:23:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916224;
-	bh=Oa3IAsf+dyUqhFSWk+Ch7hkSSn6dyUgvDzB14brFt4A=;
+	s=korg; t=1796916228;
+	bh=NNKCfMz3dYbPx4Z78hZ1UuBdVkTyor0jt5jqGi6C7S8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aZl4qXb/BaiTdBx0Cv1zkF9ARGAwSNanV9cHrkpDPYHkJs/sukoqPxl9U8XsozKBA
-	 0W0OwQnRGT3UEiVunSoA4EBPViFc0PebV13TmYhvYnbGT3ClRNZUqb3B1lYjZgETYY
-	 15ELJ8+vAT+DvCDQNWA1UvVwlySf3dOPGQQw0lkQ=
+	b=mjpmHFNZMfrJm4sTP7T85YDgZjSs04LeMsDTfvIEtXb8vKKFmIc6JeTP6x3j6ox4V
+	 Q3WkrJxIgtNENmr2jUNdIyf1qSMduCFDEmMy8hM+AbOcoqwXKkABrx1ZDj8ssZVrou
+	 XSJEpqi+wlNUQx5dfU9VLUit79GmDgiIxUejmA0o=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
-	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
+	Lim Chanyoun <onleaf322@gmail.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 302/502] ice: xsk: free stashed Rx frame when cleaning the ring
-Date: Thu, 10 Dec 2026 14:37:30 +0100
-Message-ID: <20261210134031.188735405@linuxfoundation.org>
+Subject: [PATCH 6.6 303/502] af_unix: Convert unsigned long to u64 for GC.
+Date: Thu, 10 Dec 2026 14:37:31 +0100
+Message-ID: <20261210134031.216615590@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -70,49 +70,94 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
+From: Kuniyuki Iwashima <kuniyu@google.com>
 
-[ Upstream commit d5e7a86b7cd6c38a628635baace7eb2fdce14a43 ]
+[ Upstream commit d5f898d4c47217ce42506698a3a98741393217b7 ]
 
-ice_clean_rx_irq_zc() stashes a partially received multi-buffer frame
-in rx_ring->xsk, with its frags on pool->xskb_list. next_to_clean is
-already past its buffers, so ice_xsk_clean_rx_ring(), which walks
-next_to_clean..next_to_use, misses the frame, and ice_vsi_cfg_rxq()
-later clears the pointer via ring->xdp.data.
+Lim Chanyoun reported that unix_vertex_max_scc_index could
+wrap around on 32-bit kernels, which confuses GC into purging
+a live socket receive queue.
 
-The buffers are lost to user space and, as the pool outlives the ring
-across ifdown/ifup or a reset, the stale frags are taken as frags of
-the next frame. Before commit 93f53db9f9dc ("ice: switch to Page
-Pool"), the frame was tracked by rx_ring->first_desc and leaked the
-same way.
+I apparently designed GC with u64 in mind to avoid wraparound. [0]
 
-Free the stashed frame when cleaning the ring.
+Let's make it true on 32-bit kernels.
 
-Fixes: 1bbc04de607b ("ice: xsk: add RX multi-buffer support")
-Signed-off-by: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
-Reviewed-by: Björn Töpel <bjorn@kernel.org>
-Link: https://patch.msgid.link/20261102124950.958345-9-maciej.fijalkowski@intel.com
+Note that unix_vertex.{out_degree,index} are converted for
+consistency; they are bounded by the number of allocated
+objects and do not exceed UINT_MAX on 32-bit kernels.
+
+Fixes: 4090fa373f0e ("af_unix: Replace garbage collection algorithm.")
+Link: https://lore.kernel.org/netdev/20240228030508.31297-1-kuniyu@amazon.com/ #[0]
+Reported-by: Lim Chanyoun <onleaf322@gmail.com>
+Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
+Link: https://patch.msgid.link/20261104082058.452188-1-kuniyu@google.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ sashal: Used the buffer at first_desc in place of rx_ring->xsk to locate the partial frame head. ]
+[ sashal: Adapted the type changes to the header-defined struct unix_vertex and the collector’s use of a cycle flag instead of counters. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/intel/ice/ice_xsk.c | 3 +++
- 1 file changed, 3 insertions(+)
+ include/net/af_unix.h |  6 +++---
+ net/unix/garbage.c    | 10 +++++-----
+ 2 files changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/net/ethernet/intel/ice/ice_xsk.c b/drivers/net/ethernet/intel/ice/ice_xsk.c
-index 75f96d02cf2c3..f8c1ac9db0236 100644
---- a/drivers/net/ethernet/intel/ice/ice_xsk.c
-+++ b/drivers/net/ethernet/intel/ice/ice_xsk.c
-@@ -1178,6 +1178,9 @@ void ice_xsk_clean_rx_ring(struct ice_rx_ring *rx_ring)
- 	u16 ntc = rx_ring->next_to_clean;
- 	u16 ntu = rx_ring->next_to_use;
+diff --git a/include/net/af_unix.h b/include/net/af_unix.h
+index d2fa6d9f1e97b..c49b68e0c4a4d 100644
+--- a/include/net/af_unix.h
++++ b/include/net/af_unix.h
+@@ -31,9 +31,9 @@ struct unix_vertex {
+ 	struct list_head edges;
+ 	struct list_head entry;
+ 	struct list_head scc_entry;
+-	unsigned long out_degree;
+-	unsigned long index;
+-	unsigned long scc_index;
++	u64 out_degree;
++	u64 index;
++	u64 scc_index;
+ };
  
-+	if (ntc != rx_ring->first_desc)
-+		xsk_buff_free(*ice_xdp_buf(rx_ring, rx_ring->first_desc));
-+
- 	while (ntc != ntu) {
- 		struct xdp_buff *xdp = *ice_xdp_buf(rx_ring, ntc);
+ struct unix_edge {
+diff --git a/net/unix/garbage.c b/net/unix/garbage.c
+index 9c1afd8507c57..229c77f0b7e1a 100644
+--- a/net/unix/garbage.c
++++ b/net/unix/garbage.c
+@@ -135,8 +135,8 @@ enum unix_vertex_index {
+ 	UNIX_VERTEX_INDEX_START,
+ };
  
+-static unsigned long unix_vertex_unvisited_index = UNIX_VERTEX_INDEX_MARK1;
+-static unsigned long unix_vertex_max_scc_index = UNIX_VERTEX_INDEX_START;
++static u64 unix_vertex_unvisited_index = UNIX_VERTEX_INDEX_MARK1;
++static u64 unix_vertex_max_scc_index = UNIX_VERTEX_INDEX_START;
+ 
+ static void unix_add_edge(struct scm_fp_list *fpl, struct unix_edge *edge)
+ {
+@@ -357,7 +357,7 @@ static bool unix_vertex_dead(struct unix_vertex *vertex)
+ }
+ 
+ static LIST_HEAD(unix_visited_vertices);
+-static unsigned long unix_vertex_grouped_index = UNIX_VERTEX_INDEX_MARK2;
++static u64 unix_vertex_grouped_index = UNIX_VERTEX_INDEX_MARK2;
+ 
+ static bool unix_scc_dead(struct list_head *scc, bool fast)
+ {
+@@ -439,7 +439,7 @@ static bool unix_scc_cyclic(struct list_head *scc)
+ 	return false;
+ }
+ 
+-static void __unix_walk_scc(struct unix_vertex *vertex, unsigned long *last_index,
++static void __unix_walk_scc(struct unix_vertex *vertex, u64 *last_index,
+ 			    struct sk_buff_head *hitlist)
+ {
+ 	LIST_HEAD(vertex_stack);
+@@ -533,7 +533,7 @@ static void __unix_walk_scc(struct unix_vertex *vertex, unsigned long *last_inde
+ 
+ static void unix_walk_scc(struct sk_buff_head *hitlist)
+ {
+-	unsigned long last_index = UNIX_VERTEX_INDEX_START;
++	u64 last_index = UNIX_VERTEX_INDEX_START;
+ 
+ 	unix_graph_maybe_cyclic = false;
+ 	unix_vertex_max_scc_index = UNIX_VERTEX_INDEX_START;
 -- 
 2.53.0
 
