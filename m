@@ -1,91 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915561;
-	b=0Y21RyLg48MVsuPzwvpF98v/pih2t0l9l8WPIZQJlMxKapR9c8/XcyHCmIaObn9/BxoJ
-	 JtHj2lGJC/IycDHmEO5Z7G4pjPCgrMoahdQBm4Do/DmC2I8id2IINogPhZ2TTOxfPaMGr
-	 FnnnCTcZhWg2gkq2yvUrlENX0DzvsZrafFjImFJAzoC+yPZH6P55eOtn/7cJvnxxLX6VV
-	 5NTe8c7a5LzDruDXd8XMUzpr4N1pIxc5LHfT2dJANKa6BOH0JBbJYZXoF90ndUdVKRu9R
-	 5QEMPwu9YmjTza7B8H3/VsNNDbppSLgnshi7IfEpq+/WraxBFMyjQill9YlUDAFZmjA==
+	t=1796915564;
+	b=prUgjuxP6DRRpGsNgK8tOi7qX2Hp4K92+ctixNenS0BTWd7IFPMfLyQGdDCgmOJJBcFS
+	 ooYYxV0mp7ceVT577wj99tqaTh9Ykr7ET/gM8YwYJ0ujz2B/ytITJJvetH5TZQQZ9g1bX
+	 Lx2VKyjcUOaE80UFKKMsuzq7G9BKPvxSY2SFniO21oHuxFvWJuBjO/9en5MV5kdOYNG6N
+	 rZMJZijRrBFjUZ6b1jThZWOdtyPTPZIKvZyQTV4LY/XdjnIhSUe7nTlrNOr/ciudyHVEa
+	 Plrl9GesdTFhAgV/FjQEJc7ovW3+X9I7OB1yagXHNFu/tytt0HHZAYQQuqUppGNt9oA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915561;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915564;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=tZ9en49jt+H688dbaZdvI43BWlVImtn6vgZ2lUOT2rs=;
-	b=tJWO9qMTsjt64NwjqE4ZTExqwitz7hBPtpoB2MTfpFqXnptS6aYnQO8o6meJGxklBDeJ
-	 xgkbM3mhY60qi0X1HPK6XgQ2Lv8JfLmg5fZS3bHdchIcruU8Y8j+ET/cfq/kVOfLuKY11
-	 IHblfTVl+C4461qS34UBQq+iiYFTXUg7eq6ETL0AHeu1Ox75dH12Wzs64aFrpTmkVNFF9
-	 R6GxfyFZRmcXBPNOl8l7wPv3H/YoCpYGACneaaw8ig3YJz2NzIipSI9L7HZTFDPWZmgzX
-	 v3FIMaR7/KA52otWOFGPtJINlsLA5n4/Eue0dN4qY7dYgRzG719NuuvWbNTlQD7U+Jw==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=DRXOrO2XDOQI3CdYPqtO6ZNRmPiBzoZac3/PX7SPwcw=;
+	b=W6d+feQB49tAmLxeUVLOThVF9qZE+BqtXJGsJ6NH/S/7D9kM0RHbeHg9BC9Q7yvW2iRE
+	 l9lLwKaOYHCJDh1pdWlhXa3WQryQu5ZhXx81AAy/0TpixbhR9uKqcrEosNOu7M8qKlk0S
+	 lbOjC+8SfG7KOr69Ga+TJtp6dIqpYAjeUL1VUE9tSOo5jVfuxAPWzEoHnjsjy30U9kRWh
+	 U0O6IDDyJkD39WST6QVHjmU/CaqwgEE3G3mFI20Y7aQRL8rOZOkeFwPjrXQAauZAzP16B
+	 9uIK3LhFriPK4RmdvOrgO3zZi1K6pbhin1J17byo7ift3P/G+iqcftZBtKuInbcUBXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eXI2R4vY;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=my01yPKw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A60E4606A31D;
-	Thu, 10 Dec 2026 15:12:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75E03606A325;
+	Thu, 10 Dec 2026 15:12:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eXI2R4vY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C673C1F00936;
-	Thu, 10 Dec 2026 15:12:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=my01yPKw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C830F1F0092B;
+	Thu, 10 Dec 2026 15:12:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915561;
-	bh=tZ9en49jt+H688dbaZdvI43BWlVImtn6vgZ2lUOT2rs=;
+	s=korg; t=1796915564;
+	bh=DRXOrO2XDOQI3CdYPqtO6ZNRmPiBzoZac3/PX7SPwcw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=eXI2R4vY9XUkATqQavK5TpxLP1xqxjqa2qRRp8eHHVSc68v8iKlXbQ+yQ6FUwoG13
-	 f5DOJVcsjwojmqe63Wrv+fqdmnbt7JoV4rTIY66nu9SMDoPXWODc+Wg91Bmgv3mJXq
-	 3ZYjOWjQbCwL/RfY7MUsGbcyWRVIqZTXTgqwVnpY=
+	b=my01yPKwEJmiS1kMUjMuksK8hXsN27cik46O1WXvfTzNnd1Dk9T6HMYYZe7eji+wu
+	 v4MPlA7S6wvK0rJta/fSu0y7vSSDuarzMIX76tNEisa2jcvP5MBrRAf6OPUFomGH4i
+	 60xEFmLfr+zqvKT9V5p+Tm1nL2PbOdIkcH6+I6+g=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	James Clark <james.clark@arm.com>,
-	Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Alexandre Ghiti <alexghiti@rivosinc.com>,
-	Andrew Jones <ajones@ventanamicro.com>,
-	=?UTF-8?q?Andr=C3=A9=20Almeida?= <andrealmeid@igalia.com>,
-	Athira Jajeev <atrajeev@linux.vnet.ibm.com>,
-	Atish Patra <atishp@rivosinc.com>,
-	Changbin Du <changbin.du@huawei.com>,
-	Darren Hart <dvhart@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	John Garry <john.g.garry@oracle.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	Kajol Jain <kjain@linux.ibm.com>,
-	Kan Liang <kan.liang@linux.intel.com>,
-	Leo Yan <leo.yan@linaro.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Mike Leach <mike.leach@linaro.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Paran Lee <p4ranlee@gmail.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ravi Bangoria <ravi.bangoria@amd.com>,
-	Sandipan Das <sandipan.das@amd.com>,
-	Sean Christopherson <seanjc@google.com>,
-	"Steinar H. Gunderson" <sesse@google.com>,
-	Suzuki Poulouse <suzuki.poulose@arm.com>,
-	Thomas Gleixner <tglx@linutronix.de>,
-	Will Deacon <will@kernel.org>,
-	Yang Jihong <yangjihong1@huawei.com>,
-	Yang Li <yang.lee@linux.alibaba.com>,
-	Yanteng Si <siyanteng@loongson.cn>,
-	bpf@vger.kernel.org,
-	coresight@lists.linaro.org,
-	linux-arm-kernel@lists.infradead.org,
-	Arnaldo Carvalho de Melo <acme@redhat.com>,
+	Chris Mason <mason@kernel.org>,
+	Jens Axboe <axboe@kernel.dk>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 060/502] libperf cpumap: Add for_each_cpu() that skips the "any CPU" case
-Date: Thu, 10 Dec 2026 14:33:28 +0100
-Message-ID: <20261210134024.760173993@linuxfoundation.org>
+Subject: [PATCH 6.6 078/502] io_uring/net: restore the cmsg buffer on recvmsg retry
+Date: Thu, 10 Dec 2026 14:33:46 +0100
+Message-ID: <20261210134025.254093812@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -101,101 +62,99 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.6-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Ian Rogers <irogers@google.com>
+From: Chris Mason <mason@kernel.org>
 
-[ Upstream commit 5805c82513c444333efb086017be8d666336858a ]
+Commit 437e79d6a2a7aba81d56c11198576a72574e6d52 upstream.
 
-When iterating CPUs in a CPU map it is often desirable to skip the "any
-CPU" (aka dummy) case. Add a helper for this and use in builtin-record.
+A single-shot IORING_OP_RECVMSG that is retried after -EAGAIN can report
+the control messages of the failed attempt, and hide those that came
+with the data. On an AF_UNIX stream socket with SO_PASSCRED, the caller
+gets SCM_CREDENTIALS with pid, uid and gid 0, and never sees the
+descriptors that an SCM_RIGHTS message installed.
 
-Reviewed-by: James Clark <james.clark@arm.com>
-Signed-off-by: Ian Rogers <irogers@google.com>
-Cc: Adrian Hunter <adrian.hunter@intel.com>
-Cc: Alexander Shishkin <alexander.shishkin@linux.intel.com>
-Cc: Alexandre Ghiti <alexghiti@rivosinc.com>
-Cc: Andrew Jones <ajones@ventanamicro.com>
-Cc: André Almeida <andrealmeid@igalia.com>
-Cc: Athira Jajeev <atrajeev@linux.vnet.ibm.com>
-Cc: Atish Patra <atishp@rivosinc.com>
-Cc: Changbin Du <changbin.du@huawei.com>
-Cc: Darren Hart <dvhart@infradead.org>
-Cc: Davidlohr Bueso <dave@stgolabs.net>
-Cc: Huacai Chen <chenhuacai@kernel.org>
-Cc: Ingo Molnar <mingo@redhat.com>
-Cc: Jiri Olsa <jolsa@kernel.org>
-Cc: John Garry <john.g.garry@oracle.com>
-Cc: K Prateek Nayak <kprateek.nayak@amd.com>
-Cc: Kajol Jain <kjain@linux.ibm.com>
-Cc: Kan Liang <kan.liang@linux.intel.com>
-Cc: Leo Yan <leo.yan@linaro.org>
-Cc: Mark Rutland <mark.rutland@arm.com>
-Cc: Mike Leach <mike.leach@linaro.org>
-Cc: Namhyung Kim <namhyung@kernel.org>
-Cc: Nick Desaulniers <ndesaulniers@google.com>
-Cc: Paolo Bonzini <pbonzini@redhat.com>
-Cc: Paran Lee <p4ranlee@gmail.com>
-Cc: Peter Zijlstra <peterz@infradead.org>
-Cc: Ravi Bangoria <ravi.bangoria@amd.com>
-Cc: Sandipan Das <sandipan.das@amd.com>
-Cc: Sean Christopherson <seanjc@google.com>
-Cc: Steinar H. Gunderson <sesse@google.com>
-Cc: Suzuki Poulouse <suzuki.poulose@arm.com>
-Cc: Thomas Gleixner <tglx@linutronix.de>
-Cc: Will Deacon <will@kernel.org>
-Cc: Yang Jihong <yangjihong1@huawei.com>
-Cc: Yang Li <yang.lee@linux.alibaba.com>
-Cc: Yanteng Si <siyanteng@loongson.cn>
-Cc: bpf@vger.kernel.org
-Cc: coresight@lists.linaro.org
-Cc: linux-arm-kernel@lists.infradead.org
-Link: https://lore.kernel.org/r/20231129060211.1890454-6-irogers@google.com
-Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
-Stable-dep-of: 82b4a28e7588 ("perf record: Reject CPU indices equal to the mask size")
+io_recvmsg() passes the msghdr that was set up at prep to each attempt,
+so a failed ->recvmsg() has to leave msg_control and msg_controllen as
+they were. recvmsg(2) doesn't depend on that, since it copies the user's
+msghdr for each call. unix_stream_read_generic() calls scm_recv_unix()
+whatever its result is, with a zeroed scm_cookie if the queue was empty,
+and put_cmsg() advances the control buffer. ____sys_recvmsg() then
+counts the reported length from where its call started, but the caller
+reads from the head of its buffer:
+
+    msg_control = C, msg_controllen = 64
+
+    first attempt, the queue is empty
+      put_cmsg(SCM_CREDENTIALS {0, 0, 0}) at C
+      msg_control = C + 32, msg_controllen = 32
+      return -EAGAIN
+
+    second attempt
+      cmsg_ptr = C + 32
+      put_cmsg(SCM_CREDENTIALS of the sender) at C + 32
+      msg_control = C + 64, msg_controllen = 0
+      put_user(msg_control - cmsg_ptr = 32, &umsg->msg_controllen)
+
+The fix used here is to save the control buffer before each attempt, and
+to restore it if the attempt fails with -EAGAIN and will be retried.
+
+The tradeoff: with MSG_WAITALL, a retry whose control buffer the failed
+attempts had used up went on after a short receive until the data buffer
+was full. It now completes short, as every recvmsg with a control buffer
+does since commit 78d0d2063bab ("io_uring/net: disable partial retries
+for recvmsg with cmsg").
+
+Fixes: e54937963fa2 ("net: remove cmsg restriction from io_uring based send/recvmsg calls")
+Signed-off-by: Chris Mason <mason@kernel.org>
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
+[axboe: 6.6 retries through io_setup_async_msg(), which copies the
+msghdr on the first -EAGAIN. Restore the control buffer before that
+call]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- tools/lib/perf/include/perf/cpumap.h | 6 ++++++
- tools/perf/builtin-record.c          | 4 +---
- 2 files changed, 7 insertions(+), 3 deletions(-)
+ io_uring/net.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/tools/lib/perf/include/perf/cpumap.h b/tools/lib/perf/include/perf/cpumap.h
-index e38d859a384d2..4e0e4c3533973 100644
---- a/tools/lib/perf/include/perf/cpumap.h
-+++ b/tools/lib/perf/include/perf/cpumap.h
-@@ -51,6 +51,12 @@ LIBPERF_API bool perf_cpu_map__has_any_cpu(const struct perf_cpu_map *map);
- 	     (idx) < perf_cpu_map__nr(cpus);			\
- 	     (idx)++, (cpu) = perf_cpu_map__cpu(cpus, idx))
+diff --git a/io_uring/net.c b/io_uring/net.c
+index 3705b50673eb6..4f4a386d6a33b 100644
+--- a/io_uring/net.c
++++ b/io_uring/net.c
+@@ -828,6 +828,8 @@ int io_recvmsg(struct io_kiocb *req, unsigned int issue_flags)
+ 	int ret, min_ret = 0;
+ 	bool force_nonblock = issue_flags & IO_URING_F_NONBLOCK;
+ 	bool mshot_finished = true;
++	void __user *control;
++	size_t controllen;
  
-+#define perf_cpu_map__for_each_cpu_skip_any(_cpu, idx, cpus)	\
-+	for ((idx) = 0, (_cpu) = perf_cpu_map__cpu(cpus, idx);	\
-+	     (idx) < perf_cpu_map__nr(cpus);			\
-+	     (idx)++, (_cpu) = perf_cpu_map__cpu(cpus, idx))	\
-+		if ((_cpu).cpu != -1)
-+
- #define perf_cpu_map__for_each_idx(idx, cpus)				\
- 	for ((idx) = 0; (idx) < perf_cpu_map__nr(cpus); (idx)++)
+ 	sock = sock_from_file(req->file);
+ 	if (unlikely(!sock))
+@@ -876,6 +878,8 @@ int io_recvmsg(struct io_kiocb *req, unsigned int issue_flags)
  
-diff --git a/tools/perf/builtin-record.c b/tools/perf/builtin-record.c
-index ddaf38f92898f..30e57aae7f252 100644
---- a/tools/perf/builtin-record.c
-+++ b/tools/perf/builtin-record.c
-@@ -3531,9 +3531,7 @@ static int record__mmap_cpu_mask_init(struct mmap_cpu_mask *mask, struct perf_cp
- 	if (cpu_map__is_dummy(cpus))
- 		return 0;
+ 	kmsg->msg.msg_get_inq = 1;
+ 	kmsg->msg.msg_inq = -1;
++	control = kmsg->msg.msg_control_user;
++	controllen = kmsg->msg.msg_controllen;
+ 	if (req->flags & REQ_F_APOLL_MULTISHOT) {
+ 		ret = io_recvmsg_multishot(sock, sr, kmsg, flags,
+ 					   &mshot_finished);
+@@ -890,6 +894,12 @@ int io_recvmsg(struct io_kiocb *req, unsigned int issue_flags)
  
--	perf_cpu_map__for_each_cpu(cpu, idx, cpus) {
--		if (cpu.cpu == -1)
--			continue;
-+	perf_cpu_map__for_each_cpu_skip_any(cpu, idx, cpus) {
- 		/* Return ENODEV is input cpu is greater than max cpu */
- 		if ((unsigned long)cpu.cpu > mask->nbits)
- 			return -ENODEV;
+ 	if (ret < min_ret) {
+ 		if (ret == -EAGAIN && force_nonblock) {
++			/*
++			 * Don't depend on the control buffer being untouched, a
++			 * protocol may post a cmsg before it finds no data.
++			 */
++			kmsg->msg.msg_control_user = control;
++			kmsg->msg.msg_controllen = controllen;
+ 			ret = io_setup_async_msg(req, kmsg, issue_flags);
+ 			if (ret == -EAGAIN && (issue_flags & IO_URING_F_MULTISHOT)) {
+ 				io_kbuf_recycle(req, issue_flags);
 -- 
 2.53.0
 
