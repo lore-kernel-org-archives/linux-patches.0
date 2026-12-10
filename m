@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916378;
-	b=X90DR7vk6mHUy3lf7mgE0+w6G/ExAU5ytMpPYGiKgRcUtnEaAlPyEn2JI7A+6FAec+Lh
-	 0BehAMnWHMrGCen1fytzBumMqyzfL2Ra4D9DqU37UwSL3TM2frDN4OGm5FXBt6BD8f/D4
-	 Kc4/REs/1jmcLI9Mbz5xzzZzoqURLKwgM2nu2HWY1eXHNz/wt149RsgkdiqrOxfSJZH9m
-	 +jpoc41vy5qC2cX3cttSK8R7gAR/j0VMroNWVBOZxaoskKpcYWkFHaP/ZqMhka/zKbje/
-	 TyeKpefIpndBWORbTNBi9SlRit/X5fW27yDXT3oubBFctjPfI8KgVclrDPlSNANY3xQ==
+	t=1796916381;
+	b=HKwLkiu9BQRK/YUkz3pBWHubffANg7cvtCcoKO583tH7sctVa2z1zQkFENreC+/ax/kh
+	 VY9BHYkfoAfTObwdlQGZN1ZSRbVAc0ir+XH+s6O8b290/rYHocu3SMASf/SEnZclmvQAj
+	 TYwzVWiZGNnKuDbarHZvj2dOQFtVDnN9eL6x2Ljy5IxTaFXuHNts2uBZDXq9OiI3a5xCW
+	 usvf+H/Eef1utoKvABUet/ICAfBLzR3bYLd4/goku5CcwPZM9ZfIvZULKqqYJOIsXLVWJ
+	 kmdD8I5EaiChVt/+XrrTwsWDJvg+SpVZFnzvSmQckGBqWUHN15YepjvETClDLAQ2bAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916378;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916381;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=UE3BEWWVzdQe/P1+fiwIV32FsmJCd1RjlpogR9jWHBM=;
-	b=VElzVUdtYPJHqOEOUi0LMVy6HVPYPgSZUE7TTvDWrINNpCYUeHaay6SPAwt8Epm8LghO
-	 9DLubxMapGwk7dMAHxmCE7cInZAAA3YG6b/POeDHyF5Y0CVxtSmUvRiobXv1cggE6sCeX
-	 jgKG3HoUqUoP0RyrvmCtgn+Zwnj1TxvgYufa9EkhiL4BImG9/58s+BeAf4GN52iyBPWWu
-	 lRmrGC3/lUxnruFT6o1aSNOsKt2KZL+x/ukZ1gK92+zvq6O26qwXkyTtjJ7769MKpTq3J
-	 2taRyKcVjWUJm2HBu0zgNzkSHd05CZ9wNK4BFWQjnu2hVE9wvop6MPhikeWdIhdrb+g==
+	bh=kpjfV9OTA8rmV4OFLLyKMyEg6KwpZsNU/ZBqgWbvCLA=;
+	b=4jwaF4b3H9WMEqXrUDPtPqNNJlY2ra4LOEtj9jrJk1+XxGHVZNfosWXDbE/8dE6QJTYx
+	 6oCMM2U8AFjRD0tNxMGLknFDTx7UgMPwSFSSFJRfqhSj+9lQlN/GLBm1V9yBHRtGKYfgq
+	 UrYBE4JbcKo+pMBdvm1I+DW752jO1m41Vj4LBHgh41nD+cQVCMr1xyA/MYchrHdP4GunJ
+	 lkUJyqkEORvRKyIRF74oKF7NZV4jf99eGX0DHE6SLsNu9BxPEntZxZHyEOzeoVaoxxMDE
+	 qxAKYfaXnA4FH/mUgHzyE7AHXKxFbG/fMro2esg/MC338e+iuwxcK07zlVfEM+JmAsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=trj95Are;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dnGrydA8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE628606A31D;
-	Thu, 10 Dec 2026 15:26:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF931606A31A;
+	Thu, 10 Dec 2026 15:26:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=trj95Are
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 178321F0092B;
-	Thu, 10 Dec 2026 15:26:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dnGrydA8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 192EC1F00936;
+	Thu, 10 Dec 2026 15:26:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916378;
-	bh=UE3BEWWVzdQe/P1+fiwIV32FsmJCd1RjlpogR9jWHBM=;
+	s=korg; t=1796916381;
+	bh=kpjfV9OTA8rmV4OFLLyKMyEg6KwpZsNU/ZBqgWbvCLA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=trj95AreNJxt7Ai2guB4zg0P+8lq6k+J1jpT42btHwNsbOrrcqAoEqnmqiYaNXWPU
-	 dyOpBfMx9dak+KQ1ITc5F9e2QVuxL5GvnkQL90vNnclAubA1/dPincROKRa/q6d3GC
-	 3rFZ8rnlJEuf9twLg5SbUKUKGad4FuJCsiZuezUg=
+	b=dnGrydA8dDp1i8y6Iw+uGs9qCERDfv9ndJvuYH1bRcvOMk9raLwKNPU1GgginWOkZ
+	 ImnZKPNSm6aEaUsDXUx5P2Z/kiH3M9qC8fderUQkfxIbNkIqumHZpmvm0mxA2JOs/g
+	 x8RLseKVx7XMw2oQbyZpMvzb1kMrbQnV42tKStLM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Olga Kornievskaia <okorniev@redhat.com>,
+	Anna Schumaker <anna.schumaker@hammerspace.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 317/502] tcp: Clear DEFER_CONNECT before tcp_connect() and in tcp_abort().
-Date: Thu, 10 Dec 2026 14:37:45 +0100
-Message-ID: <20261210134031.589162966@linuxfoundation.org>
+Subject: [PATCH 6.6 308/502] NFSv4: remember that the server may send CB_NOTIFY_LOCK
+Date: Thu, 10 Dec 2026 14:37:36 +0100
+Message-ID: <20261210134031.348375838@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -69,171 +68,76 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kuniyuki Iwashima <kuniyu@google.com>
+From: Olga Kornievskaia <okorniev@redhat.com>
 
-[ Upstream commit 93723db43e5185404e7d637357d07ffbb38e8b65 ]
+[ Upstream commit 4fdc29eb6730207b4a6f63f81575c7aa5c2a4ff1 ]
 
-When TFO is enabled, tcp_v[46]_connect() sets sk->sk_state to
-TCP_SYN_SENT and puts the socket into ehash without calling
-tcp_connect().
+Two processes contending for a POSIX lock on one file see occasional
+acquisitions of almost exactly 1, 3 or 7 seconds when the client holds a
+delegation, although the holder releases within microseconds.
 
-Then, tcp_fastopen_defer_connect() sets DEFER_CONNECT, and
-the first write()/sendmsg() will call tcp_connect() and send
-SYN with data if possible.
+nfs4_retry_setlk() only parks a waiter on clp->cl_lock_waitq when
+NFS_STATE_MAY_NOTIFY_LOCK is set. Otherwise it uses
+nfs4_retry_setlk_simple(), which has no waitqueue at all and sleeps on a
+bare timeout starting at NFS4_LOCK_MINTIMEOUT and doubling, so a waiter
+that loses one poll waits a second, then two, then four.
 
-If tcp_abort() kills a socket before the first write()/sendmsg(),
-the unhashed socket can still call it and send SYN in TCP_CLOSE.
+NFS_STATE_MAY_NOTIFY_LOCK is set in _nfs4_open_and_get_state() from the
+OPEN reply rflags. It describes the server, but is recorded per
+nfs4_state and can only be learned from a reply. Once a delegation is
+held, further opens are satisfied from it with no OPEN on the wire, so
+o_res.rflags is zero and the new state starts out believing no callback
+can arrive, even though the open that obtained the delegation was told
+otherwise.
 
-Also, DEFER_CONNECT is cleared after __inet_stream_connect().
+Record the capability on the nfs_client the first time an OPEN reply
+carries it, and apply it to every state built for that client.
+nfs_client is the right scope: the flag describes one server,
+CB_NOTIFY_LOCK arrives on that client's backchannel, and cl_lock_waitq
+is per nfs_client.
 
-So, blocking write()/sendmsg() can release lock_sock() in
-inet_wait_for_connect() while DEFER_CONNECT is set, and
-tcp_poll() could set EPOLLOUT even after SYN is sent.
+This also covers a case the per-state flag misses. After the delegation
+is recalled the state has neither NFS_DELEGATED_STATE nor
+NFS_STATE_MAY_NOTIFY_LOCK, so locks go to the server and the server does
+send CB_NOTIFY_LOCK, but the client is in the backoff loop and ignores
+it.
 
-Let's clear DEFER_CONNECT in tcp_abort() and right before
-tcp_connect() in tcp_sendmsg_fastopen().
-
-Note that the last argument of __inet_stream_connect() is
-changed from is_sendmsg to defer_connect as DEFER_CONNECT
-is already cleared when __inet_stream_connect() is called.
-
-This change is also needed for the next patch.
-
-Fixes: 19f6d3f3c842 ("net/tcp-fastopen: Add new API support")
-Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
-Acked-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Link: https://patch.msgid.link/20261107235720.3129212-2-kuniyu@google.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ sashal: Retained struct sockaddr * in place of struct sockaddr_unsized * for the address argument to __inet_stream_connect(). ]
+Fixes: a8ce377a5db8 ("nfs: track whether server sets MAY_NOTIFY_LOCK flag")
+Assisted-by: Claude Opus 5
+Signed-off-by: Olga Kornievskaia <okorniev@redhat.com>
+Signed-off-by: Anna Schumaker <anna.schumaker@hammerspace.com>
+[ sashal: Placed cl_may_notify_lock outside the CONFIG_NFS_V4_1 guard but inside the CONFIG_NFS_V4 block. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/net/inet_common.h |  2 +-
- net/ipv4/af_inet.c        | 10 ++++++----
- net/ipv4/tcp.c            |  9 +++++++--
- net/mptcp/protocol.c      |  5 +++--
- 4 files changed, 17 insertions(+), 9 deletions(-)
+ fs/nfs/nfs4proc.c         | 2 ++
+ include/linux/nfs_fs_sb.h | 1 +
+ 2 files changed, 3 insertions(+)
 
-diff --git a/include/net/inet_common.h b/include/net/inet_common.h
-index f50a644d87a98..21f625c2c8dce 100644
---- a/include/net/inet_common.h
-+++ b/include/net/inet_common.h
-@@ -26,7 +26,7 @@ int inet_release(struct socket *sock);
- int inet_stream_connect(struct socket *sock, struct sockaddr *uaddr,
- 			int addr_len, int flags);
- int __inet_stream_connect(struct socket *sock, struct sockaddr *uaddr,
--			  int addr_len, int flags, int is_sendmsg);
-+			  int addr_len, int flags, bool defer_connect);
- int inet_dgram_connect(struct socket *sock, struct sockaddr *uaddr,
- 		       int addr_len, int flags);
- int inet_accept(struct socket *sock, struct socket *newsock, int flags,
-diff --git a/net/ipv4/af_inet.c b/net/ipv4/af_inet.c
-index d299d9a485571..436713ab2399d 100644
---- a/net/ipv4/af_inet.c
-+++ b/net/ipv4/af_inet.c
-@@ -620,7 +620,7 @@ static long inet_wait_for_connect(struct sock *sk, long timeo, int writebias)
-  *	TCP 'magic' in here.
-  */
- int __inet_stream_connect(struct socket *sock, struct sockaddr *uaddr,
--			  int addr_len, int flags, int is_sendmsg)
-+			  int addr_len, int flags, bool defer_connect)
- {
- 	struct sock *sk = sock->sk;
- 	int err;
-@@ -655,8 +655,10 @@ int __inet_stream_connect(struct socket *sock, struct sockaddr *uaddr,
- 		err = -EISCONN;
- 		goto out;
- 	case SS_CONNECTING:
--		if (inet_test_bit(DEFER_CONNECT, sk))
--			err = is_sendmsg ? -EINPROGRESS : -EISCONN;
-+		if (defer_connect)
-+			err = -EINPROGRESS;
-+		else if (inet_test_bit(DEFER_CONNECT, sk))
-+			err = -EISCONN;
- 		else
- 			err = -EALREADY;
- 		/* Fall out of switch with err, set for this state */
-@@ -743,7 +745,7 @@ int inet_stream_connect(struct socket *sock, struct sockaddr *uaddr,
- 	int err;
+diff --git a/fs/nfs/nfs4proc.c b/fs/nfs/nfs4proc.c
+index 021adf03580de..5f5fc458e2f0f 100644
+--- a/fs/nfs/nfs4proc.c
++++ b/fs/nfs/nfs4proc.c
+@@ -3083,6 +3083,8 @@ static int _nfs4_open_and_get_state(struct nfs4_opendata *opendata,
+ 	if (server->caps & NFS_CAP_POSIX_LOCK)
+ 		set_bit(NFS_STATE_POSIX_LOCKS, &state->flags);
+ 	if (opendata->o_res.rflags & NFS4_OPEN_RESULT_MAY_NOTIFY_LOCK)
++		server->nfs_client->cl_may_notify_lock = true;
++	if (server->nfs_client->cl_may_notify_lock)
+ 		set_bit(NFS_STATE_MAY_NOTIFY_LOCK, &state->flags);
+ 	if (opendata->o_res.rflags & NFS4_OPEN_RESULT_PRESERVE_UNLINKED)
+ 		set_bit(NFS_INO_PRESERVE_UNLINKED, &NFS_I(state->inode)->flags);
+diff --git a/include/linux/nfs_fs_sb.h b/include/linux/nfs_fs_sb.h
+index 4ca77c50e489d..f1da4463c527d 100644
+--- a/include/linux/nfs_fs_sb.h
++++ b/include/linux/nfs_fs_sb.h
+@@ -116,6 +116,7 @@ struct nfs_client {
+ #if IS_ENABLED(CONFIG_NFS_V4_1)
+ 	wait_queue_head_t	cl_lock_waitq;
+ #endif /* CONFIG_NFS_V4_1 */
++	bool			cl_may_notify_lock;
+ #endif /* CONFIG_NFS_V4 */
  
- 	lock_sock(sock->sk);
--	err = __inet_stream_connect(sock, uaddr, addr_len, flags, 0);
-+	err = __inet_stream_connect(sock, uaddr, addr_len, flags, false);
- 	release_sock(sock->sk);
- 	return err;
- }
-diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
-index 801d7d61251ae..0c64d5c8377c7 100644
---- a/net/ipv4/tcp.c
-+++ b/net/ipv4/tcp.c
-@@ -998,6 +998,7 @@ int tcp_sendmsg_fastopen(struct sock *sk, struct msghdr *msg, int *copied,
- 	struct tcp_sock *tp = tcp_sk(sk);
- 	struct inet_sock *inet = inet_sk(sk);
- 	struct sockaddr *uaddr = msg->msg_name;
-+	bool defer_connect = false;
- 	int err, flags;
- 
- 	if (!(READ_ONCE(sock_net(sk)->ipv4.sysctl_tcp_fastopen) &
-@@ -1017,6 +1018,9 @@ int tcp_sendmsg_fastopen(struct sock *sk, struct msghdr *msg, int *copied,
- 	tp->fastopen_req->uarg = uarg;
- 
- 	if (inet_test_bit(DEFER_CONNECT, sk)) {
-+		inet_clear_bit(DEFER_CONNECT, sk);
-+		defer_connect = true;
-+
- 		err = tcp_connect(sk);
- 		/* Same failure procedure as in tcp_v4/6_connect */
- 		if (err) {
-@@ -1027,14 +1031,13 @@ int tcp_sendmsg_fastopen(struct sock *sk, struct msghdr *msg, int *copied,
- 	}
- 	flags = (msg->msg_flags & MSG_DONTWAIT) ? O_NONBLOCK : 0;
- 	err = __inet_stream_connect(sk->sk_socket, uaddr,
--				    msg->msg_namelen, flags, 1);
-+				    msg->msg_namelen, flags, defer_connect);
- 	/* fastopen_req could already be freed in __inet_stream_connect
- 	 * if the connection times out or gets rst
- 	 */
- 	if (tp->fastopen_req) {
- 		*copied = tp->fastopen_req->copied;
- 		tcp_free_fastopen_req(tp);
--		inet_clear_bit(DEFER_CONNECT, sk);
- 	}
- 	return err;
- }
-@@ -4566,6 +4569,8 @@ int tcp_abort(struct sock *sk, int err)
- 		/* Don't race with userspace socket closes such as tcp_close. */
- 		lock_sock(sk);
- 
-+	inet_clear_bit(DEFER_CONNECT, sk);
-+
- 	/* Avoid closing the same socket twice. */
- 	if (sk->sk_state == TCP_CLOSE) {
- 		if (!has_current_bpf_ctx())
-diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-index f742c89eab884..9ff9a5a9dd963 100644
---- a/net/mptcp/protocol.c
-+++ b/net/mptcp/protocol.c
-@@ -1816,10 +1816,12 @@ static int mptcp_sendmsg_fastopen(struct sock *sk, struct msghdr *msg,
- 	msg->msg_flags = saved_flags;
- 	release_sock(ssk);
- 
-+	inet_clear_bit(DEFER_CONNECT, sk);
-+
- 	/* do the blocking bits of inet_stream_connect outside the ssk socket lock */
- 	if (ret == -EINPROGRESS && !(msg->msg_flags & MSG_DONTWAIT)) {
- 		ret = __inet_stream_connect(sk->sk_socket, msg->msg_name,
--					    msg->msg_namelen, msg->msg_flags, 1);
-+					    msg->msg_namelen, msg->msg_flags, true);
- 
- 		/* Keep the same behaviour of plain TCP: zero the copied bytes in
- 		 * case of any error, except timeout or signal
-@@ -1837,7 +1839,6 @@ static int mptcp_sendmsg_fastopen(struct sock *sk, struct msghdr *msg,
- 			sk->sk_socket->state = SS_UNCONNECTED;
- 		}
- 	}
--	inet_clear_bit(DEFER_CONNECT, sk);
- 
- 	return ret;
- }
+ 	/* Our own IP address, as a null-terminated string.
 -- 
 2.53.0
 
