@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912418;
-	b=h8wzeGYM5dNTBd7rC/WR2NyvXorPwFlO2YLlm9zWY36C6JHG50TAFcEJyBXqNpDz+5dS
-	 gKiwZ+zYHvTcFQVkSCc0HxXMyWBXAg4Ae2nWTi9+xv3lXw8NBGcdJtuLIJ+UYimBEGbMi
-	 UTQWgxpEhn9xwRKdBBmpg455XQn3I4FC1QaoCg1yrEOv0lf7O/XZbCf0e6LAmPPT+OTQ9
-	 vCKcuB+igTN4sxJvce7/GCGrvu+lCcGr9RLS+nO73l6y9KiyLqEXqV8EKjZsDxFWw/qKb
-	 EMdjBVLGICkLUWEyPXJwII/we0uESj7Qp6WiUOGc6WEsW1Ihvb0cQYtROHhstWbZTGg==
+	t=1796912421;
+	b=u7ZcbX3bpOVH5L1nuokIYmZuJx7srpkcBo/21RdDlewPeB5t6qDDxBJzcu0aRbJV+aoD
+	 wxgAoQtGuUeQC+n5jBF8dKMhkC2dBObdcJ2fqZI3VVbkKFGQh1yMGaQG361V5Z6ySZiW2
+	 SAYcXhYvxxSpcvaF/ZYCkXrFvsEXluNVtTo+iuAbSHosVdHJTNmJEsJaV9g+UX7h1cKVx
+	 7+eNBhGPurdalL5BFbcS+5/aOTKfXRbm05LSMNxkCMZQUlybWK0Pbyeusf8vZjkrkgl98
+	 yU3e3UiyXsbKO3as9eJE+zkrFJMuLRAT/vMgxE2gpFErAzvvsePhdqqVLHtuYfa+baA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912418;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912421;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZOHtc1rPBbhWJaj2mt1XRgvkUjfJJ9XqIKZmVdln9wE=;
-	b=tOP2wDgIw+so0akApf+gLA4ly2ImGKeiz1cYmKO4b7TfN2zFUQST8+cAQ6RHkm0GEATY
-	 HtqJ6HrGrC5kfdSc/gkg5+mCyFFcYOlWcdccogKt0YpJ0h+cNfTJ2ywzpNVI6nkvWsa6G
-	 b+uDCU/QRjMmGS37FVWZIIHZ7hzLfai1ketFExyOODcXDrNTRfBzp/E7HXnuPVOfU27Ci
-	 eXMUmLP7TEzJdPUBSYahkB9A9FgJaD803vILeFPuMNd2li3/14JKBj5NoAMRRoem0YP+/
-	 PWXaTJCc7++6U7rk7GuaAxyJCqQrdyFaJiNSvmwGmtsjAlsvDF16aI96E1Pdce1xJCg==
+	bh=OeAyNDsUDtxnXbcL3dOBJnFInFuy8Oae1riXD8j7QCk=;
+	b=xVXkqLmXjhbJGlO4HWNA+0SdqmGslVl7bX6TX+W6y2uVeAlwuUxX/eNGxiwcREKMta96
+	 2i35PpcF7VkdU+O8IFN05ffDeijU2L/GxB2bqm65+nnZ1lqsVDeyQb+UQgiNDuiNO6y/w
+	 6PjoSCSDfLi0jS225lZsMPJWHYiQTnz8uW1A8oS3lhL9Lq7Vk2b7ossteUcvGyDn1Y4wJ
+	 Ptp8LQ/IdaVJLQ7KvN8PKo+jhNyJKQkTIGb/Ra46waEs3aDNeOSL9wcwhjjKPMOn5RFB8
+	 TXOpxTCJbPmgWgUGJs1MFnBrpnXPzjBw5Nni19gDg+mwRcVLFXMia6kW9kNRfj6o8qA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W1XW26iY;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=084eFheE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85BCD606A335;
-	Thu, 10 Dec 2026 14:20:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59BCA606A325;
+	Thu, 10 Dec 2026 14:20:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W1XW26iY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DACD21F00936;
-	Thu, 10 Dec 2026 14:20:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=084eFheE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC9F11F00A06;
+	Thu, 10 Dec 2026 14:20:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912418;
-	bh=ZOHtc1rPBbhWJaj2mt1XRgvkUjfJJ9XqIKZmVdln9wE=;
+	s=korg; t=1796912421;
+	bh=OeAyNDsUDtxnXbcL3dOBJnFInFuy8Oae1riXD8j7QCk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=W1XW26iYAoxtdtERpSddxWY4iOiCoemuOXRNI48PMZyf7AN4AhZWLMSXvjGTQFAON
-	 EilsNPjZIIDlQWjufS+uO1jJ1wnUhPuqeFw6S5LQg6qXXI1HY3X8pW78B+rLTWRBVG
-	 S6hTflWDheTr7NqqyamuQHrEJU1uaJFgTB1HkmZU=
+	b=084eFheEc8pJH6RdahK/YA5DLZYdO6iPA+yZ9GnmTWHcQv2+z59i3FA8ZwRp7e9jQ
+	 A6IuHIf0GhZTOXYeJLFcNkEbMVRcFUpKemX7ox4ZYJ3qetfqPgnIaQAf5pRjO6SbHU
+	 HDsbmMt9aVRtrXiJq0psT13A3YiFMadCUmhvDg7E=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ivan Vecera <ivecera@redhat.com>,
-	Petr Oros <poros@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
+	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>,
+	Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 270/588] dpll: send the device delete notification on the last unregistration
-Date: Thu, 10 Dec 2026 14:35:42 +0100
-Message-ID: <20261210134039.042797158@linuxfoundation.org>
+Subject: [PATCH 6.18 306/588] net: stmmac: Advertise TX checksum offload only when supported
+Date: Thu, 10 Dec 2026 14:36:18 +0100
+Message-ID: <20261210134039.898692634@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -69,52 +69,54 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ivan Vecera <ivecera@redhat.com>
+From: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
 
-[ Upstream commit adaec0098d5d81c36e8d85c0b7ccc9298e70741c ]
+[ Upstream commit 1c7d0674647435c06a72da9a331e02103063d8a4 ]
 
-A DPLL device can be registered more than once. mlx5 does this when
-several functions of one NIC share a device. dpll_device_register()
-sends the create notification only on the first registration, but
-dpll_device_unregister() sends the delete notification on every
-unregistration. Removing one function then tells userspace that the
-device is gone while it is still registered and still listed by
-device-get.
+stmmac unconditionally adds IPv4 and IPv6 TX checksum offload to
+hw_features and copies the resulting features to vlan_features. When
+tx_coe is false, for example in threshold DMA mode on hardware with a
+capability register, stmmac_fix_features() removes the flags from the
+active features at registration, but vlan_features retains them.
 
-Send the delete notification only when the last registration goes
-away. Send it before that registration is removed, so the message can
-still be filled.
+DSA user ports inherit vlan_features and can therefore advertise TX
+checksum offload even though the conduit cannot perform it.
 
-Fixes: 9d71b54b65b1 ("dpll: netlink: Add DPLL framework base functions")
-Signed-off-by: Ivan Vecera <ivecera@redhat.com>
-Reviewed-by: Petr Oros <poros@redhat.com>
-Link: https://patch.msgid.link/20261125170234.294969-1-ivecera@redhat.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Only add NETIF_F_IP_CSUM and NETIF_F_IPV6_CSUM to hw_features when
+tx_coe is enabled. This prevents the unsupported features from being
+propagated to DSA user ports and reports them as fixed off on the
+conduit.
+
+The issue was discovered while using stmmac as the DSA CPU port on
+RZ/T2H and RZ/N2H EVKs. The fix was tested with ethtool on the switch
+ports of both EVKs.
+
+Fixes: 6b2c6e4a938f ("net: stmmac: propagate feature flags to vlan")
+Signed-off-by: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Link: https://patch.msgid.link/20261124132802.2003605-1-prabhakar.mahadev-lad.rj@bp.renesas.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/dpll/dpll_core.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/net/ethernet/stmicro/stmmac/stmmac_main.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/dpll/dpll_core.c b/drivers/dpll/dpll_core.c
-index aaa576562ae42..32ada393af653 100644
---- a/drivers/dpll/dpll_core.c
-+++ b/drivers/dpll/dpll_core.c
-@@ -485,12 +485,14 @@ void dpll_device_unregister(struct dpll_device *dpll,
+diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+index 8f24a1072f654..cc57f3618681f 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
++++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+@@ -7686,8 +7686,9 @@ int stmmac_dvr_probe(struct device *device,
+ 	ndev->xdp_metadata_ops = &stmmac_xdp_metadata_ops;
+ 	ndev->xsk_tx_metadata_ops = &stmmac_xsk_tx_metadata_ops;
  
- 	mutex_lock(&dpll_lock);
- 	ASSERT_DPLL_REGISTERED(dpll);
--	dpll_device_delete_ntf(dpll);
- 	reg = dpll_device_registration_find(dpll, ops, priv);
- 	if (WARN_ON(!reg)) {
- 		mutex_unlock(&dpll_lock);
- 		return;
- 	}
-+	/* The device goes away with its last registration */
-+	if (list_is_singular(&dpll->registration_list))
-+		dpll_device_delete_ntf(dpll);
- 	list_del(&reg->list);
- 	__dpll_device_put(dpll);
- 	kfree(reg);
+-	ndev->hw_features = NETIF_F_SG | NETIF_F_IP_CSUM | NETIF_F_IPV6_CSUM |
+-			    NETIF_F_RXCSUM;
++	ndev->hw_features = NETIF_F_SG | NETIF_F_RXCSUM;
++	if (priv->plat->tx_coe)
++		ndev->hw_features |= NETIF_F_IP_CSUM | NETIF_F_IPV6_CSUM;
+ 	ndev->xdp_features = NETDEV_XDP_ACT_BASIC | NETDEV_XDP_ACT_REDIRECT |
+ 			     NETDEV_XDP_ACT_XSK_ZEROCOPY;
+ 
 -- 
 2.53.0
 
