@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911700;
-	b=Ma8h9n5dJnJa5/MslAOsFMSMkNt3rD+M8JHjdN9NicsAwW/RMie8zUDwlgIv+SDb3wLi
-	 JTseSUmejpqhtHjNfbTgcJhF84YMQ21DDvVQ5sllQ68iPckAT4jmvVjOaS3IbwaFLd4mF
-	 sDn0s2TCEQwBp82nM9MpBUO/juWT504318qiPCFGuSN7Ddxm5yl51KElm0/O3SMShFhjQ
-	 7gb/+Drp00yaSw5ZRINHhB2UOfWQ5//oJyND2TfCVsBOnGncVOTzZL7Ii1vmv9ZPu+9IP
-	 GPfgSFpA8QtMLsaZE6nL8q5ASUbx5NVmlexEta5KtWizWoUuaXP/9Q78ENsxLS8pzTg==
+	t=1796911703;
+	b=RlqVxtRv/f+/VDRbRPJgWuj7SuSFRpX8BBqh91ew7sCvvP9EXgLngeBoai6QWziF3SJL
+	 TAQmT84Q/G1rBcd8tm0hqZ/JgOAYC44KXyKs8KHaa/naYhkmirL9SyovCE2wZrJWpuWz4
+	 pDdpfjeJTjqnZKnO5SBJDwrUa08JLOHFwt0quFgTa52VYXF8ckdbh5/3fMKSUch+F20b4
+	 xG+icLAejlCUGE8D44alVJet0o4hoEFT0il5k2dBu5JLeZ75b1wUZxMmW5AdU3qFvRHFQ
+	 IaL7/kzCbfyXxZMg8TWQS8p2v21OSMtBYCb+Hw8SUv0zzkXM+ENClMbMba4Wo7T266A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911700;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911703;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Tpl7ABM0rmNqf+YnKZs0gMMRkVtr0EMHaJl4MU1myE4=;
-	b=vSPAawo8N0n6kKkG0ObKejqFevCqndVXqcsBvIrQdAcqlFojaLf9EwcH6UzTXevtLf/K
-	 GNtCQioLLgjlo/8RXXd1Dg59afhECPLS83WJ8wqjHqaO+QXfZ3RIG1jpTzs6LojL/SQRG
-	 C4bOFZsk82XbryLzN4pFel6cny+t0scHsCt9/iHBYa58r9TxlgO2urcjG8A6raNz+US//
-	 H6KbFoFvhaTrpN4utzbU+IFBqmmIZJhHT57zB+LRz65iMAJP1zOYdtqbgxPJND5A9iq+a
-	 kckAT8XRCKiHXn5C4QHa/CWd0yBJu9VxptDVZJtx0vUBtoD/NhmFPLK+8QXuYJnINnA==
+	bh=OebidCVuIP1BGCsBpituBBiVeUTurtIxp7wjxog+Y8w=;
+	b=n6XzNa+5uHKpQ9ZEn/qK3TJCitA+C5Q4ONmhi6kndrREyvKDc+PAkjx6auRIQZaQ7t41
+	 zTcHq6/J0hACHsvWGEFsbwNygiUZWuyoWUIIyC04IvtombiXRfnZFOdincDS/j1eJV1Xp
+	 JdtbjgaXUDrHjB5XYTb3HVun51C/KrV/7A9iT24IEgVo+hxJsJVhPSFRvCni2Yx/vEpHY
+	 K0sF/5KkG2cnTlukEiGRoyjLTR/C3rKtIWvYbbSXBwLHXHu0jCM/vEyNRmjHTDVNB8Q6T
+	 1PS1kMrZ8Z0NhRar5+K860pwNgxyfXMull7BsC+lFPWHOOkl0pzS6siwrXFBTWefJYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=My6NkUI9;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RjPmqVus;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37E4C606A32F;
-	Thu, 10 Dec 2026 14:08:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3DD5606A338;
+	Thu, 10 Dec 2026 14:08:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=My6NkUI9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85EBD1F00936;
-	Thu, 10 Dec 2026 14:08:19 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RjPmqVus
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55C701F00A07;
+	Thu, 10 Dec 2026 14:08:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911700;
-	bh=Tpl7ABM0rmNqf+YnKZs0gMMRkVtr0EMHaJl4MU1myE4=;
+	s=korg; t=1796911702;
+	bh=OebidCVuIP1BGCsBpituBBiVeUTurtIxp7wjxog+Y8w=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=My6NkUI92DGBHqK0JHqpMmzVSw1u+IcO9dZM2n87WLh5tQHU9g3p93I1ttROoA5JR
-	 dPH1rHdTpgokRbvQJW+3kPA6NNK9CfXcBxZzIiTIr0Jb3RqL6QoM7OLXMx2eir/unE
-	 ZFpv1+ZCay3PNQm1eZmu8jSndVSzAZhaG63o+XAI=
+	b=RjPmqVusVOUtlCgpiqqSiSCkmlJAF9N759z03B488FhKCd8Li5c+NlDjUOEHwNKca
+	 xniND7TUQ29M3PT8AjVM/LOSpW+KtG85bW/Vrr2Fghpd4fYvTRmJJ5WaC8ieuN4fMD
+	 TGcGzY9QpsH06z4lGZvV+Ekuh8vfd5neL/ivzgQE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Willem de Bruijn <willemb@google.com>,
-	Maoyi Xie <maoyi.xie@ntu.edu.sg>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Matthew Brost <matthew.brost@intel.com>,
+	Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>,
 	Dickson Wu <dickson.wu@certik.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 051/588] ipv6: flowlabel: enforce per-netns limit for unprivileged callers
-Date: Thu, 10 Dec 2026 14:32:03 +0100
-Message-ID: <20261210134033.344489976@linuxfoundation.org>
+Subject: [PATCH 6.18 052/588] drm/pagemap: Fix folio allocation fallback and use-after-put
+Date: Thu, 10 Dec 2026 14:32:04 +0100
+Message-ID: <20261210134033.370118969@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -70,130 +69,76 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Maoyi Xie <maoyi.xie@ntu.edu.sg>
+From: Matthew Brost <matthew.brost@intel.com>
 
-commit e68eadffb724b36ffd3d5619e0efcaf29ec2a175 upstream.
+commit df72e55e754c8d449321ddddad19a8bd3cb8d032 upstream.
 
-fl_size, fl_ht and ip6_fl_lock in net/ipv6/ip6_flowlabel.c are
-file scope and shared across netns. mem_check() reads fl_size to
-decide whether to deny non-CAP_NET_ADMIN callers. capable() runs
-against init_user_ns, so an unprivileged user in any non-init
-userns can push fl_size past FL_MAX_SIZE - FL_MAX_SIZE / 4 and
-starve every other unprivileged userns on the host.
+drm_pagemap_migrate_populate_ram_pfn() had two issues when populating
+RAM PFNs with higher-order folios:
 
-Add struct netns_ipv6::flowlabel_count, bumped and decremented
-next to fl_size in fl_intern, ip6_fl_gc and ip6_fl_purge. The new
-field fills the existing 4-byte hole after ipmr_seq, so struct
-netns_ipv6 stays the same size on 64-bit builds.
+1. The higher-order vma_alloc_folio()/folio_alloc() calls did not pass
+   __GFP_NOWARN, so a THP allocation failure under memory pressure
+   would spam the kernel log, and there was no fallback path despite a
+   TODO comment stating one was needed. Add __GFP_NOWARN to the
+   higher-order allocation and, on failure, fall back to order-0
+   allocations for the entire range originally covered by the failed
+   higher-order allocation, leaving MIGRATE_PFN_COMPOUND unset for
+   those PFNs.
 
-Bump FL_MAX_SIZE from 4096 to 8192. It has been 4096 since the
-file was added. Machines and connection counts have grown.
+2. In the free_pages error path, order was computed via
+   folio_order(page_folio(page)) *after* put_page(page) had already
+   dropped the reference, resulting in a use-after-free/put when that
+   was the last reference on the page. Compute order before releasing
+   the page.
 
-mem_check() folds an extra per-netns ceiling into the existing
-non-CAP_NET_ADMIN conditional. The ceiling is half of the total
-budget that unprivileged callers have ever been able to use, i.e.
-(FL_MAX_SIZE - FL_MAX_SIZE / 4) / 2 = 3072 entries. With
-FL_MAX_SIZE doubled, this preserves the original per-user reach
-of 3K (what an unprivileged caller could already obtain before
-this change), while forcing an attacker to spread allocations
-across at least two netns to exhaust the global non-CAP_NET_ADMIN
-budget.
+Introducing the fallback in 1. also requires the source page array
+handed to ->copy_to_ram() to be built differently. Both callers only
+populated the entry at the head of each source folio, relying on the
+copy callback to derive the rest of the folio from the order recorded
+in the matching drm_pagemap_addr. Once the destination has been demoted
+to order-0 folios the drm_pagemap_addr entries are per-page, so a source
+page is needed for every one of them; leaving them NULL makes the copy
+callback stop after the first page and the remainder of the range is
+never copied.
 
-CAP_NET_ADMIN against init_user_ns still bypasses both caps.
+The source folio is only split later, by migrate_vma_pages() /
+migrate_device_pages(), so its order cannot be used to detect the
+demotion - test the destination for MIGRATE_PFN_COMPOUND instead. Factor
+the array population out into drm_pagemap_migrate_populate_src_pages()
+and use it from both drm_pagemap_evict_to_ram() and
+__drm_pagemap_migrate_to_ram().
 
-The previous patch took ip6_fl_lock across mem_check and
-fl_intern, so the new flowlabel_count read in mem_check and the
-new flowlabel_count++ in fl_intern run under the same critical
-section. flowlabel_count is therefore plain int, like fl_size.
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Suggested-by: Willem de Bruijn <willemb@google.com>
-Reviewed-by: Willem de Bruijn <willemb@google.com>
-Cc: stable@vger.kernel.org # v5.15+
-Signed-off-by: Maoyi Xie <maoyi.xie@ntu.edu.sg>
-Link: https://patch.msgid.link/20260506082416.2259567-3-maoyixie.tju@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ adapted to 6.18.y: retain the target ipmr_seq declaration ]
+Fixes: ddeda6136038 ("drm/pagemap: Allocate folios when possible")
+Cc: stable@vger.kernel.org
+Assisted-by: GitHub_Copilot:claude-opus-5
+Signed-off-by: Matthew Brost <matthew.brost@intel.com>
+Reviewed-by: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
+Link: https://patch.msgid.link/20260902063504.3024362-2-matthew.brost@intel.com
+[ adapted to 6.18.y: only the use-after-put hunk; no large device folios ]
 Signed-off-by: Dickson Wu <dickson.wu@certik.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/net/netns/ipv6.h |  1 +
- net/ipv6/ip6_flowlabel.c | 14 +++++++++++---
- 2 files changed, 12 insertions(+), 3 deletions(-)
+ drivers/gpu/drm/drm_pagemap.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/include/net/netns/ipv6.h b/include/net/netns/ipv6.h
-index 47dc70d8100a4..c928445c4d07a 100644
---- a/include/net/netns/ipv6.h
-+++ b/include/net/netns/ipv6.h
-@@ -114,6 +114,7 @@ struct netns_ipv6 {
- 	struct fib_notifier_ops	*notifier_ops;
- 	struct fib_notifier_ops	*ip6mr_notifier_ops;
- 	unsigned int ipmr_seq; /* protected by rtnl_mutex */
-+	int			flowlabel_count;
- 	struct {
- 		struct hlist_head head;
- 		spinlock_t	lock;
-diff --git a/net/ipv6/ip6_flowlabel.c b/net/ipv6/ip6_flowlabel.c
-index d3c9c06e4c087..0fabc8b6fd744 100644
---- a/net/ipv6/ip6_flowlabel.c
-+++ b/net/ipv6/ip6_flowlabel.c
-@@ -36,7 +36,7 @@
- /* FL hash table */
+diff --git a/drivers/gpu/drm/drm_pagemap.c b/drivers/gpu/drm/drm_pagemap.c
+index 4cd5182f82051..59459adf84cc3 100644
+--- a/drivers/gpu/drm/drm_pagemap.c
++++ b/drivers/gpu/drm/drm_pagemap.c
+@@ -532,11 +532,11 @@ static int drm_pagemap_migrate_populate_ram_pfn(struct vm_area_struct *vas,
+ 		if (!page)
+ 			goto next_put;
  
- #define FL_MAX_PER_SOCK	32
--#define FL_MAX_SIZE	4096
-+#define FL_MAX_SIZE	8192
- #define FL_HASH_MASK	255
- #define FL_HASH(l)	(ntohl(l)&FL_HASH_MASK)
++		order = folio_order(page_folio(page));
++
+ 		put_page(page);
+ 		mpfn[i] = 0;
  
-@@ -162,8 +162,9 @@ static void ip6_fl_gc(struct timer_list *unused)
- 				ttd = fl->expires;
- 				if (time_after_eq(now, ttd)) {
- 					*flp = fl->next;
--					fl_free(fl);
- 					fl_size--;
-+					fl->fl_net->ipv6.flowlabel_count--;
-+					fl_free(fl);
- 					continue;
- 				}
- 				if (!sched || time_before(ttd, sched))
-@@ -197,6 +198,7 @@ static void __net_exit ip6_fl_purge(struct net *net)
- 				*flp = fl->next;
- 				fl_free(fl);
- 				fl_size--;
-+				net->ipv6.flowlabel_count--;
- 				continue;
- 			}
- 			flp = &fl->next;
-@@ -243,6 +245,7 @@ static struct ip6_flowlabel *fl_intern(struct net *net,
- 	fl->next = fl_ht[FL_HASH(fl->label)];
- 	rcu_assign_pointer(fl_ht[FL_HASH(fl->label)], fl);
- 	fl_size++;
-+	net->ipv6.flowlabel_count++;
- 	return NULL;
- }
- 
-@@ -475,6 +478,9 @@ static bool fl_sock_at_lease_limit(const struct sock *sk)
- 
- static int mem_check(struct sock *sk)
- {
-+	const int unpriv_total_limit = FL_MAX_SIZE - (FL_MAX_SIZE / 4);
-+	const int unpriv_user_limit = unpriv_total_limit / 2;
-+	struct net *net = sock_net(sk);
- 	int room;
- 	struct ipv6_fl_socklist *sfl;
- 	int count = 0;
-@@ -493,7 +499,9 @@ static int mem_check(struct sock *sk)
- 
- 	if (room <= 0 ||
- 	    ((count >= FL_MAX_PER_SOCK ||
--	      (count > 0 && room < FL_MAX_SIZE/2) || room < FL_MAX_SIZE/4) &&
-+	      (count > 0 && room < FL_MAX_SIZE / 2) ||
-+	      room < FL_MAX_SIZE / 4 ||
-+	      net->ipv6.flowlabel_count >= unpriv_user_limit) &&
- 	     !capable(CAP_NET_ADMIN)))
- 		return -ENOBUFS;
- 
+-		order = folio_order(page_folio(page));
+-
+ next_put:
+ 		i += NR_PAGES(order);
+ 	}
 -- 
 2.53.0
 
