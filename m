@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914912;
-	b=QHPJtzxgzmzovauJaEHysOgAUcfaCVVT7wZeCL9vhp3B1/Sz4Uvh2l8kzsn/rfysxJ1+
-	 CdOmVAk3UhPbCeCWwbNdf0DXCnE0jUeekPbnxpJpkX7V0POvZuuf/EVMa6XJWG/1EfUTE
-	 OCp+YVCAo7yJV+4fdIOuG/3cWU9ACLkJKdPkNs7W/+Y8i7uWeccFY8ahM0WOWZDlXPKLD
-	 DoVA/N8oxmQ0m9FuBLaoAh7M2UPEhcLFPZyB7Nowi5oOS17UXNVFn1qfLNRYYFSDlhn4V
-	 7MN4E+AlnPmaL+NJldPRT7dk01VpE2MytB5wti1R2KaBE2ucAUSjgfhyAI1YbzXaejw==
+	t=1796914915;
+	b=fImasgvHUuQE0k8TASN9KvpTfErxrTT7podI7C2L3i+rKUAQhJbDDT6VpWD9WUrBUtY5
+	 /O30rruzFuzmFGuhXU5jgi8OT6zypeEiQt9quYJGu3ivIovgg2/qj5Cbnmj4HWzs08iqy
+	 ghtSLgA7b2XCueVZuqPQdlPG8/HSmt5kYc+nxLdQQvbNR2VhHjlyomqaKEciCAOs/gKOX
+	 KSLyjwaBVVY7thOGI2TW70zP6VCkULs10U4MNo4kiPkE9mpn3ly7jqP+zBuK8tZAYYX7r
+	 cTAhp2M7Vdo0By9oBf7KuhlxzG+tFSngM27oGCXSaOxDhCi5ZPgPoBWsXxfoW9FHFhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914912;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914915;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=LtOgYrNXEb3DYqpv3PUSIct96aywwalHT6L/Qq1NvaE=;
-	b=QC3DM6WsPvs+LZ6CPUCShLpnagPPfNCBUU42b66hAcuW/CVMmpkXji9lJq6PGXXc/ATS
-	 vLsquJ5H+sTIBTBHZD3F4CvO0LbCT2OLodBaxMcs9R/h/+zWMZ4dAD6DSBok3HRSgNehB
-	 pyJlLGPDaTLb/H95sDTgjLebefE3JPtCLo2bDBSqdePIDHIQwjZ6a0pY507Xu9Jv7Uuuu
-	 IXTczavY42l6xag+tfOOPjy8+6GcL0wPTuAu8SWEirfyDw7r8q4O4zD/W4mYY/eA2qhDB
-	 frfZNcL8vPN31xmdcDLtdbI9/oaM5t3scHfAaibS2BXLNED/8ZZXs64vUVc8iSGt42A==
+	bh=X8VxwM1Gr+xCfKJ5wqylomtQHnlKtpEVgGl4xQb2HDc=;
+	b=ZQW8h1+3wOd7GpRSUHSxq1Gh4ATuW+EnRZSyHvo9GVMp7MIFlZfHVpYeeL6Ee+JvvZkX
+	 IdEtOGWp3Kw6yUmVAL8cWEwX4O84eWAqDxWT7zFcxuIVeUXJOKiDvFwz5dv2Eh1S94x27
+	 aO6juKULNJ75H8pdYfwdlxvJ4XA3FORr6G5Oj/aug93kR5tudtmq/v3Quw2JvSOz+5Ghs
+	 TMfANfUDvCXcbakAsqBTp6zc3wxntzX6z92yPc5fMSfvcZxtZ1QCjuqLueNFoeAzy8nzz
+	 VYr8e9OAdCz4GmrJY9XKPCtwWQUiYl3pZgzuUqNmoO7grGK4gBlT/ODfjVMkLqpfG/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=e+lv4Y7g;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Y6cp4XC3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 334B260A3804;
-	Thu, 10 Dec 2026 15:01:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D760606A6BB;
+	Thu, 10 Dec 2026 15:01:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=e+lv4Y7g
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 89B771F0092B;
-	Thu, 10 Dec 2026 15:01:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Y6cp4XC3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A9091F0092B;
+	Thu, 10 Dec 2026 15:01:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914912;
-	bh=LtOgYrNXEb3DYqpv3PUSIct96aywwalHT6L/Qq1NvaE=;
+	s=korg; t=1796914915;
+	bh=X8VxwM1Gr+xCfKJ5wqylomtQHnlKtpEVgGl4xQb2HDc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=e+lv4Y7g7UPn8YQTb0mfLfqvP7M3O3X492eox9dBJ527tQbxOMVuxzCV3IWeuEORw
-	 m5Dj4Y58U8wmvVdZZ3DHxEhKpSF2OlTyFh517HtR06mQv0BO/4qqF3cjfllQd98v6d
-	 VDWOaLAcrplzQabpxwtJi2FKkjDljGvlKJGTjiJ8=
+	b=Y6cp4XC342vzbusa+rJ38/EbkglT9PFU3XVuW66BDqpSkn0apgQ8e48oEzWRUtfNa
+	 uHLqi5qM0DR9H0dL3jhbnlYZQTiV1N+oLaJ/zODZC8bfFnzsku204EvAZl7uHkB0qt
+	 ifOKcrsky6I76G14XxvklhvWPIOwNN0gsrY087Is=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Olga Kornievskaia <okorniev@redhat.com>,
-	Anna Schumaker <anna.schumaker@hammerspace.com>,
+	Tariq Toukan <tariqt@nvidia.com>,
+	Gal Pressman <gal@nvidia.com>,
+	Cosmin Ratiu <cratiu@nvidia.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 387/592] NFSv4: remember that the server may send CB_NOTIFY_LOCK
-Date: Thu, 10 Dec 2026 14:37:38 +0100
-Message-ID: <20261210134042.137708257@linuxfoundation.org>
+Subject: [PATCH 6.12 430/592] net/mlx5e: SHAMPO: Do not merge packets with different kTLS RX state
+Date: Thu, 10 Dec 2026 14:38:21 +0100
+Message-ID: <20261210134043.166003278@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -68,76 +70,59 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Olga Kornievskaia <okorniev@redhat.com>
+From: Tariq Toukan <tariqt@nvidia.com>
 
-[ Upstream commit 4fdc29eb6730207b4a6f63f81575c7aa5c2a4ff1 ]
+[ Upstream commit e421df3c838692c0c3503768ec3c9183f6df77aa ]
 
-Two processes contending for a POSIX lock on one file see occasional
-acquisitions of almost exactly 1, 3 or 7 seconds when the client holds a
-delegation, although the holder releases within microseconds.
+HW-GRO (SHAMPO) sessions are not terminated by HW when the kTLS RX
+offload indication in the CQE changes. The driver applies the offload
+metadata of the first packet in the session only, so ciphertext and
+plaintext can end up in the same skb under a single skb->decrypted
+indication, and resync requests carried by non-first packets are lost.
 
-nfs4_retry_setlk() only parks a waiter on clp->cl_lock_waitq when
-NFS_STATE_MAY_NOTIFY_LOCK is set. Otherwise it uses
-nfs4_retry_setlk_simple(), which has no waitqueue at all and sleeps on a
-bare timeout starting at NFS4_LOCK_MINTIMEOUT and doubling, so a waiter
-that loses one poll waits a second, then two, then four.
+Do not merge a CQE whose decryption state differs from skb->decrypted,
+which the first packet of the session sets. Never merge a CQE that
+carries a resync request or a TLS error, so that each of them starts a
+session and is handled.
 
-NFS_STATE_MAY_NOTIFY_LOCK is set in _nfs4_open_and_get_state() from the
-OPEN reply rflags. It describes the server, but is recorded per
-nfs4_state and can only be learned from a reply. Once a delegation is
-held, further opens are satisfied from it with no OPEN on the wire, so
-o_res.rflags is zero and the new state starts out believing no callback
-can arrive, even though the open that obtained the delegation was told
-otherwise.
+The failure was reproduced on ConnectX-7 with HW GRO and kTLS RX offload
+on and 0.3% loss added by netem on the sender's egress: TlsDecryptError
+increased and the receiving sockets failed with EBADMSG. With this
+patch, TlsDecryptError stays 0.
 
-Record the capability on the nfs_client the first time an OPEN reply
-carries it, and apply it to every state built for that client.
-nfs_client is the right scope: the flag describes one server,
-CB_NOTIFY_LOCK arrives on that client's backchannel, and cl_lock_waitq
-is per nfs_client.
-
-This also covers a case the per-state flag misses. After the delegation
-is recalled the state has neither NFS_DELEGATED_STATE nor
-NFS_STATE_MAY_NOTIFY_LOCK, so locks go to the server and the server does
-send CB_NOTIFY_LOCK, but the client is in the backoff loop and ignores
-it.
-
-Fixes: a8ce377a5db8 ("nfs: track whether server sets MAY_NOTIFY_LOCK flag")
-Assisted-by: Claude Opus 5
-Signed-off-by: Olga Kornievskaia <okorniev@redhat.com>
-Signed-off-by: Anna Schumaker <anna.schumaker@hammerspace.com>
-[ sashal: Placed cl_may_notify_lock immediately after the CONFIG_NFS_V4_1 guard, inside the CONFIG_NFS_V4 guard. ]
+Fixes: 92552d3abd32 ("net/mlx5e: HW_GRO cqe handler implementation")
+Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
+Reviewed-by: Gal Pressman <gal@nvidia.com>
+Reviewed-by: Cosmin Ratiu <cratiu@nvidia.com>
+Link: https://patch.msgid.link/20261118144042.1916204-1-tariqt@nvidia.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+[ sashal: Placed the kTLS check directly in the receive handler because the upstream SHAMPO merge helper is absent. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/nfs/nfs4proc.c         | 2 ++
- include/linux/nfs_fs_sb.h | 1 +
- 2 files changed, 3 insertions(+)
+ drivers/net/ethernet/mellanox/mlx5/core/en_rx.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/fs/nfs/nfs4proc.c b/fs/nfs/nfs4proc.c
-index adc2af3328571..e45f330a803ac 100644
---- a/fs/nfs/nfs4proc.c
-+++ b/fs/nfs/nfs4proc.c
-@@ -3156,6 +3156,8 @@ static int _nfs4_open_and_get_state(struct nfs4_opendata *opendata,
- 	if (server->caps & NFS_CAP_POSIX_LOCK)
- 		set_bit(NFS_STATE_POSIX_LOCKS, &state->flags);
- 	if (opendata->o_res.rflags & NFS4_OPEN_RESULT_MAY_NOTIFY_LOCK)
-+		server->nfs_client->cl_may_notify_lock = true;
-+	if (server->nfs_client->cl_may_notify_lock)
- 		set_bit(NFS_STATE_MAY_NOTIFY_LOCK, &state->flags);
- 	if (opendata->o_res.rflags & NFS4_OPEN_RESULT_PRESERVE_UNLINKED)
- 		set_bit(NFS_INO_PRESERVE_UNLINKED, &NFS_I(state->inode)->flags);
-diff --git a/include/linux/nfs_fs_sb.h b/include/linux/nfs_fs_sb.h
-index 9b06695c79665..05b51c72422a4 100644
---- a/include/linux/nfs_fs_sb.h
-+++ b/include/linux/nfs_fs_sb.h
-@@ -118,6 +118,7 @@ struct nfs_client {
- #if IS_ENABLED(CONFIG_NFS_V4_1)
- 	wait_queue_head_t	cl_lock_waitq;
- #endif /* CONFIG_NFS_V4_1 */
-+	bool			cl_may_notify_lock;
- #endif /* CONFIG_NFS_V4 */
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
+index 71f0519be09de..14a2de70b31cf 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
+@@ -2368,6 +2368,16 @@ static void mlx5e_handle_rx_cqe_mpwrq_shampo(struct mlx5e_rq *rq, struct mlx5_cq
+ 		flush = true;
+ 	}
  
- 	/* Our own IP address, as a null-terminated string.
++	if (IS_ENABLED(CONFIG_MLX5_EN_TLS) && *skb) {
++		u8 tls_offload = get_cqe_tls_offload(cqe);
++		bool decrypted = tls_offload == CQE_TLS_OFFLOAD_DECRYPTED;
++
++		/* The first CQE sets skb->decrypted and handles resync and TLS errors. */
++		if (unlikely(tls_offload > CQE_TLS_OFFLOAD_DECRYPTED) ||
++		    decrypted != skb_is_decrypted(*skb))
++			match = false;
++	}
++
+ 	if (*skb &&
+ 	    !(match && mlx5e_hw_gro_skb_has_enough_space(*skb, data_bcnt,
+ 							 page_size))) {
 -- 
 2.53.0
 
