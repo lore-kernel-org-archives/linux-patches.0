@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910742;
-	b=Gu+4u8xJHCaP7ySoqh3FrVCVQ+k4FY5En9mFl9cx10DQuYhWDOdnKJPwwMhR3deWAFTe
-	 THKsowo1h//aoEnaV90wKWo2RkYceG2RX/h9/9yx69QHyzsocXiHBYjN2cW2gspHwAR3A
-	 J+nA1VB873uyJBNMrcS70mpyMmI8KiQw9HPukre0BjYlwXbj0q7tEM8ZI5kIU8jH9JZ5A
-	 1VKF4DKnZa+/zQW/2Hb/qBAySXEMTbo/QmMgda155786rVZIVYK6E9kkNbLL8imX/ew+6
-	 rxDgIxzUHmfNxJXo6enej1U/3ZTPNajnhy0AaqZc9cQ0bzsgHmyHSVXvVz6a4kjXf5Q==
+	t=1796910745;
+	b=d6yFNfrX8HDOUfX9NKHRVILGIwy8/y4mK9qt1bPtprvZgSoYu8rVH3euhcq7/ImKNPjA
+	 6/169bGqdthuCQQYrp8op9h9qKKLOOnQYJKeQCLEfK35q3BWZOeaufJZL5IywP26TK3lh
+	 NrrXlHdsIWHhPhDn2FKo4uHC2CO42sH3joVCxqOeFGknKxEjn1G6yuN8Ioc7G9qzs8Czn
+	 8pAR8eNO9m0l1IJ3f+zEiI82uFXSMjUn9rq6b5Ulq442trxR7+DKk+nzWf4/ZC7mR6oB8
+	 J+wXJ69rkHGa1FqXQ8RH9OlogXlCRhk1HWFCdAcNaFIp4TGu4kx1Axrs0LVxTtWba4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910742;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910745;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=gJ5jvUVBWipNkuS84JKQhrtGQzM1She7xsFpdzn2uAU=;
-	b=L2nhJoLRyUmcEcjw76VkLWQjBLzuPM0SWJrLMS8RnjTuj6XzttohRSBLaARCw661q3HB
-	 RxP0Cubs9yYLl7mtkf0HXk7fZy4k9wbrwMeBTtmLSNLmLfAWqpwhScCVLhkCccU2AtrzG
-	 x7daIWrWDYbe3GvxX7QcoQl23atvQl1DSNBPxBnH3c6uSIF9a+ULgEVKxlau2CYWoH1Fu
-	 L6iVY9dbJfDzrT3FR6xBV8XO7Uq5jdMx3Qa7ochk/mgJBhgIz693PgJKLSwNA/vHvwRmg
-	 5IMY/3E1pxb5ses4xblFQTihfeHC1a+tAatuv//IJkdmokoQi/+nVeTu8OpeIVHyktQ==
+	bh=MMJRey/GXfQ++W0mj7VJtL045OaF2jtn7hS15wGjHW4=;
+	b=c6WOwr96LrzrjyBB9dNdsv8boujkAW+W7bC5NQ4qFP//OJlkZMS9jup4gJ0ZTu0lYYT3
+	 Q6Fl2j7wnnryxkcq20bIwN5TQQPll2UpjmOnv52kJ+METlvd5+0+Hrzb3r37LCpl16/SN
+	 9PX0+eYrUXHuvGyLLCGZtr00qYyRk0++R+X52ncDZpNyBKDBtwVNrfXzd5MfCi+MPnTG6
+	 d7csYWLVYjFcusJ5wvJHNh31dY2xLpkidMOsLuB6oZg9ukbTADtq2obCQV0JNP++8gqvZ
+	 FKT6DKlRQyS0dS4u3MzHqEOQuhpQHXY00YlwhkvmIl6n6/jvTxI6LVky36pIbPLAVjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RXsKmr0t;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PQcw7uQV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 752E9606A31D;
-	Thu, 10 Dec 2026 13:52:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EF25606A31A;
+	Thu, 10 Dec 2026 13:52:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RXsKmr0t
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB38A1F0092B;
-	Thu, 10 Dec 2026 13:52:21 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PQcw7uQV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94A981F00936;
+	Thu, 10 Dec 2026 13:52:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910742;
-	bh=gJ5jvUVBWipNkuS84JKQhrtGQzM1She7xsFpdzn2uAU=;
+	s=korg; t=1796910745;
+	bh=MMJRey/GXfQ++W0mj7VJtL045OaF2jtn7hS15wGjHW4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RXsKmr0tHptCxRDNMSgB/bA+LqRzTcQq+rp0RKUxOZeCHZLiy3eUceZZf4ae7If/w
-	 6XovQCr6mVscyYSKzF5ELNJM6IdhfJHmuzfKYMMHcpW2k6dt1qAesVZ9McURb2vgq+
-	 GewqwjZfWWZnE+U/9oUMB1b4zpGhE1wne703ZXkI=
+	b=PQcw7uQVCgYpMQFpZbPT+aX5GJUWxikU+OrBP1GNJcXhFDTdBFKLBEAcLJrOS0feE
+	 GHgtH4loJZkqkrKW5Yhv48xOq3ADjx18GY/ceGdgf1SDSC89s1QNG3xwpSHdwcThIz
+	 ZsWTDs2zR2Shp2kATseUoTZYIVyVvrqtv40W/cIw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Hengyu Liang <hengyul@cs.unc.edu>,
-	Christoph Hellwig <hch@lst.de>,
+	Jan Kara <jack@suse.cz>,
 	"Christian Brauner (Amutable)" <brauner@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 221/509] bdev: do not report a statx block size below the block size
-Date: Thu, 10 Dec 2026 14:36:08 +0100
-Message-ID: <20261210134029.230321670@linuxfoundation.org>
+Subject: [PATCH 7.3 222/509] ext4: dont use the kiocb after a direct read was queued
+Date: Thu, 10 Dec 2026 14:36:09 +0100
+Message-ID: <20261210134029.258359320@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -69,65 +68,94 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Hengyu Liang <hengyul@cs.unc.edu>
+From: Christian Brauner <brauner@kernel.org>
 
-[ Upstream commit e7efca27aa9d143ab5b0aa11cd78d30e99347b55 ]
+[ Upstream commit a63f17c4cacafcc9ff8c88651b42cd62b936d729 ]
 
-Commit 425fbcd62d2e ("bdev: use bdev_io_min() for statx block size")
-made stat() report the minimum I/O size of a block device as
-st_blksize, so that devices with a large minimum I/O size get large
-enough I/O. Commit 777d0961ff95 ("fs: move the bdex_statx call to
-vfs_getattr_nosec") did the same for fstat().
+ext4_dio_read_iter() calls file_accessed(iocb->ki_filp) after it
+submitted the direct read. But once the read was queued the kiocb
+belongs to the completion handler. If the read completes before
+ext4_dio_read_iter() gets to file_accessed() and the completion handler
+frees the kiocb it reads freed memory.
 
-However, the minimum I/O size of most disks is 512 bytes, and
-st_blksize was 4096 for them before. As of now, programs that size
-their buffer by st_blksize, such as stdio, write to these disks 512
-bytes at a time. Each write that covers only part of a block makes the
-kernel read the block from the disk first.
+aio and io_uring hold a reference to the kiocb until the submission
+returned so they don't have that problem. The fileio backend of the
+scsi target with fd_async_io=1 frees the kiocb in the completion
+handler:
 
-The issue can be reproduced on a disk with 512-byte sectors with:
+  BUG: KASAN: slab-use-after-free in ext4_dio_read_iter+0x5e1/0x690
+  Workqueue: target_submission target_queued_submit_work
+  Call Trace:
+   <TASK>
+   dump_stack_lvl+0x5d/0x80
+   print_report+0x14b/0x4b0
+   kasan_report+0x108/0x130
+   ext4_dio_read_iter+0x5e1/0x690
+   fd_execute_rw+0xd30/0x1700
+   __target_execute_cmd+0x53/0x190
+   transport_generic_new_cmd+0x65a/0xdb0
+   __target_submit+0x12c/0x380
+   target_queued_submit_work+0x73/0x270
+   process_one_work+0x946/0x1820
+   worker_thread+0x4f1/0xd60
+   kthread+0x364/0x460
+   ret_from_fork+0x525/0x770
+   ret_from_fork_asm+0x1a/0x30
+   </TASK>
 
-    stat -c %o /dev/vda
+  Allocated by task 59:
+   __kmalloc_noprof+0x223/0x830
+   fd_execute_rw+0x766/0x1700
+   __target_execute_cmd+0x53/0x190
+   transport_generic_new_cmd+0x65a/0xdb0
+   __target_submit+0x12c/0x380
+   target_queued_submit_work+0x73/0x270
 
-Before commit 425fbcd62d2e ("bdev: use bdev_io_min() for statx block
-size"), the result is:
+  Freed by task 14:
+   kfree+0x267/0x6a0
+   blk_update_request+0x3f5/0x1260
+   blk_mq_end_request+0x59/0x450
+   blk_complete_reqs+0xb0/0x130
+   handle_softirqs+0x20c/0x860
+   run_ksoftirqd+0x31/0x60
 
-    4096
+Remember the file before the read is submitted. xfs avoids the same
+problem by calling file_accessed() before it submits the read.
 
-After that commit, the result is:
-
-    512
-
-This patch will report the block size of the block device when it is
-larger than the minimum I/O size.
-
-Fixes: 425fbcd62d2e ("bdev: use bdev_io_min() for statx block size")
-Signed-off-by: Hengyu Liang <hengyul@cs.unc.edu>
-Link: https://patch.msgid.link/20261112174805.1200379-1-hengyul@cs.unc.edu
-Reviewed-by: Christoph Hellwig <hch@lst.de>
+Fixes: b1b4705d54ab ("ext4: introduce direct I/O read using iomap infrastructure")
+Link: https://patch.msgid.link/20261113-work-ext4-dio_read_kiocb-v1-1-172a88be803c@kernel.org
+Reviewed-by: Jan Kara <jack@suse.cz>
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- block/bdev.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ fs/ext4/file.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/block/bdev.c b/block/bdev.c
-index f20f91b3176e8..c9a3d7832c42a 100644
---- a/block/bdev.c
-+++ b/block/bdev.c
-@@ -1430,7 +1430,11 @@ void bdev_statx(const struct path *path, struct kstat *stat, u32 request_mask)
- 			0);
- 	}
+diff --git a/fs/ext4/file.c b/fs/ext4/file.c
+index 6750d46fe31c4..04c8f4ad25569 100644
+--- a/fs/ext4/file.c
++++ b/fs/ext4/file.c
+@@ -68,8 +68,9 @@ static bool ext4_should_use_dio(struct kiocb *iocb, struct iov_iter *iter)
  
--	stat->blksize = bdev_io_min(bdev);
-+	/*
-+	 * A buffered write that covers only part of a block has to read the
-+	 * block first, so do not report less than the block size.
-+	 */
-+	stat->blksize = max(bdev_io_min(bdev), block_size(bdev));
+ static ssize_t ext4_dio_read_iter(struct kiocb *iocb, struct iov_iter *to)
+ {
++	struct file *file = iocb->ki_filp;
++	struct inode *inode = file_inode(file);
+ 	ssize_t ret;
+-	struct inode *inode = file_inode(iocb->ki_filp);
  
- 	blkdev_put_no_open(bdev);
+ 	if (iocb->ki_flags & IOCB_NOWAIT) {
+ 		if (!inode_trylock_shared(inode))
+@@ -96,7 +97,8 @@ static ssize_t ext4_dio_read_iter(struct kiocb *iocb, struct iov_iter *to)
+ 		ret = iomap_dio_rw(iocb, to, &ext4_iomap_ops, NULL, 0, NULL, 0);
+ 	inode_unlock_shared(inode);
+ 
+-	file_accessed(iocb->ki_filp);
++	/* The kiocb may be gone once the read was queued. */
++	file_accessed(file);
+ 	return ret;
  }
+ 
 -- 
 2.53.0
 
