@@ -1,51 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911758;
-	b=XmjD8huMnV29Ztfs+vsZ4cMoRO+IE10FSXtBfbPUWMOcYSpMywoq4cf0vGg10f8nni4L
-	 xNuRXkejxQKah/1px9fOUc6aQGv5R0vTkSlnwtOOTqcnbdYy8SsTNqyt73Lo4BBULSwBA
-	 HMew9IvLeB6QmM66h56W2I8KfiZFpFbTgkx2oqwiDLJsiUm2Qs8wr1LH5rUxGS6JJtt92
-	 L2S0Xf/RcQQZv4DZETTph3QtW07kdhoppR3MyaXJKNmyvb/+2weYS0hdldkfdhouBI5d4
-	 kTSGGrloCJN++m2UZkYbJUjYPqYeNCx3+6JhM0Vx2DiYtrqHrhY063WVcQuepFLMhmg==
+	t=1796911760;
+	b=EhFEZdT/S+C8VmCZExqP4AsrSAbg7T+c7MxtIxl6mqBC93w9lKzCn6o2bVgUfpYIxIQ4
+	 DOz3M9+vXi9lsJZy0J2bw1mjPpXKMAjssYx0/OzWKLuWJ3L182K/fNoOb9+9PKo77vIkE
+	 8+KJCAtr6F4tLOFkkTuTHlEWgiftebpzSZ9Xv4/hH1FKtuMtjYS9y31kc7ZDnDolOCfgp
+	 IbYUP9qcG/rAQxpuA3/qYBgYswqiEsIeBhm0rQRYsZYfBt/qNSFIhVxhUqwZINiD7Aaur
+	 N9zwrXIdbfyn2RHvFsp7O2JH0cvEW43f6ylcQvnyTZ7EYdDC8pOKr74KrbOwtSNirrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911758;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911760;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=vYblR2UT6601kW3r2LGl6LYGo1yqEzS0UXaohkfLEDY=;
-	b=Wd/DEsyS13gbIA1ClxoQ0bxywJUmlm5ThvQ61xAfuGtq+f1yxgQFLXot0Ajkz1zB/QAN
-	 Vqon9CRyapW1kilibN9l3HIKowCPJ7ZXQHGimXE6cpNdDLsBubqAEmEzSVwHpLf0YEEVS
-	 ZJqI9pmK6Lec2srAfLb44EhtbQGkzF0r/gv7e1A/ik38qGFmFPyS1zIxVh2Zy08fajLiq
-	 9Ru8RS4f5G9dwgIyWTOXlN9vKgYe2c7uLHuHGYJzFlcb6hmzNIm0sQSZ/sBr8VFvMKm/0
-	 sJ0cOEQ3Gy7eX7rVZX1eywCbitxFNJ1cAnVYqT0wWRhU6JdIOQHRke8k577B5h+xE3w==
+	bh=c4ym+GyaJoq/6vEsVLwD4+xdtSYKNvCJNSitRyz7Su0=;
+	b=3xqDqjK3goRfwmNbsup1J0agZCYOIkPcMTQaalAUeTrle2eokz1vcXMNCXUyXK7agPbN
+	 kpAsqmMeWJsTf5nQ1kkGWDZRFZjfh97w4mxWJcEDyOdoZAaq2QjrIm8K3ZScbtIsAs3PU
+	 4BOO3wi2g83tds2skMNVnRZXy7uXd+xFxauwvhPM9/+WMI2M1p6MWlEX4EcCwsYN3fbKg
+	 maDzcEh4rdzLqWRZWtpKepAiNfthdoGLqB95Y6z002LVU3VSJK0m0pmnifdvj6YfkCuS5
+	 MOf6iwp6RMa7azrIVV8jgxtACeeoUBvUI/HI3bQpEZCtkZoPgVEN2wtMEkcn/tDwjOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gIk8MCmH;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YfwSj3GT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5143606A31D;
-	Thu, 10 Dec 2026 14:09:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B29C7606A325;
+	Thu, 10 Dec 2026 14:09:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gIk8MCmH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C73C1F0092B;
-	Thu, 10 Dec 2026 14:09:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YfwSj3GT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2DDF1F0092B;
+	Thu, 10 Dec 2026 14:09:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911757;
-	bh=vYblR2UT6601kW3r2LGl6LYGo1yqEzS0UXaohkfLEDY=;
+	s=korg; t=1796911760;
+	bh=c4ym+GyaJoq/6vEsVLwD4+xdtSYKNvCJNSitRyz7Su0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gIk8MCmHv9N0iuqJcGvj0ho4qGoQeCdHP3Ina/xmcfSaSyj3lSoS5RW7J4SZnkGgv
-	 th5v+45eIP16EbCXWbxYZYCBz9HP6ve8Rb6eS0ddCKPP4VexMukz8bX99bmMEPBpe0
-	 h/chgEQVfXvJSXDYa6LLGAIykCW8bLJbSdlmyKso=
+	b=YfwSj3GTB0YtklXFVur74E/rPlrSrKnyjP2PqOPn5GYVoGhcN49E+xNsK7+N16XrV
+	 QyMs9d15W9w03d7UMJgp0STl1w0f5B3TBFvnTilJ7kzG6OzsH9zi0Uhp8DJVKLCaH1
+	 lbOTVpOgrBDGgqB6qSmoIquhfooo3Q+qej0meSeg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jure Rebernik <jure.rebernik@luxonis.com>,
+	stable@kernel.org,
+	TencentOS Corvus AI <corvus@tencent.com>,
+	Jun Yang <junvyyang@tencent.com>,
+	David Howells <dhowells@redhat.com>,
 	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH 6.18 073/588] r8169: clear RxOverflow before unmasking interrupts
-Date: Thu, 10 Dec 2026 14:32:25 +0100
-Message-ID: <20261210134033.923102646@linuxfoundation.org>
+Subject: [PATCH 6.18 074/588] rxrpc: Fix kvec overflow when padding a path-MTU probe ACK
+Date: Thu, 10 Dec 2026 14:32:26 +0100
+Message-ID: <20261210134033.951997326@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -67,97 +70,108 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jure Rebernik <jure.rebernik@luxonis.com>
+From: Jun Yang <junvyyang@tencent.com>
 
-commit 9d71a9bfd9cb92614d171af1b95b83db6a5d1d25 upstream.
+commit 90ae4042bd9f35a9098d14b1a12a43df9b326e2b upstream.
 
-When the RTL8125B runs out of RX descriptors it sets RxOverflow
-(RxDescUnavail in the vendor driver) and stops receiving until
-RxOverflow is cleared in IntrStatus, even after the driver has returned
-the descriptors. Since commit 6994520a3328 ("r8169: disable interrupt
-source RxOverflow") nothing may clear it:
+rxrpc_send_ACK() pads a PMTUD PING ACK out to call->peer->pmtud_trial +
+sizeof(struct rxrpc_wire_header) by appending one PAGE_SIZE zeropage kvec
+per page.  The table it fills is call->local->kvec[], sized
+1 + RXRPC_MAX_NR_JUMBO == 47 entries so that it can also hold a
+maximum-size jumbo DATA packet.  rxrpc_alloc_ack() has already used three
+entries, so only 44 zeropage entries fit, and the loop has no upper
+bound: a probe larger than 44 * PAGE_SIZE writes past the end of the
+rxrpc_local allocation.
 
- 1. The ring fills. The chip completes the last frames (RxOK), then
-    sets RxOverflow and stops receiving.
- 2. rtl8169_interrupt() read IntrStatus before RxOverflow was set, so it
-    clears only RxOK.
- 3. NAPI empties the ring and unmasks the interrupts.
- 4. The stopped receiver raises no new RxOK, and RxOverflow is not an
-    interrupt source, so reception stays stopped until another event,
-    such as TxOK, makes the handler clear all status bits.
+pmtud_trial can be driven that large because rxrpc_assess_MTU_size()
+takes the peer MTU straight from dst_mtu().  An IPv4 output XFRM policy
+with an unresolvable ESP template makes xfrm_lookup_route() return a
+blackhole dst; ipv4_blackhole_route() points it at the loopback device
+and dst_blackhole_mtu() returns dst_dev(dst)->mtu without the
+IP_MAX_MTU clamp that ip_dst_mtu_maybe_forward() applies to ordinary
+IPv4 dsts.  With loopback's MTU raised inside a netns,
+peer->pmtud_bad = if_mtu - hdrsize + 1 becomes huge and the probe search
+in rxrpc_input_probe_for_pmtud() moves pmtud_trial far beyond 64K.
 
-This was observed on an RTL8125B (XID 641) on an arm64 Qualcomm QCS8550
-with a 2.5 Gbit/s link, running v7.2.6 and receiving UDP at
-1500 Mbit/s: reception stopped for seconds in most 30 s runs. During
-stops in earlier runs, RxOverflow was set with all RX descriptors owned
-by the NIC, and clearing only RxOverflow from user space restarted
-reception. The order of steps 1 and 2 is inferred from that state.
-Reproducing the stall needs no kernel change.
+The XFRM policy only has to match the sport 7001 / dport 7000 that
+rxrpc_assess_MTU_size() hardcodes, so it blackholes the route assessment
+without affecting the call's own packets.  CAP_NET_ADMIN in a new netns
+is enough, which an unprivileged user obtains with
+unshare(CLONE_NEWUSER|CLONE_NEWNET).
 
-Clear RxOverflow in rtl8169_poll() whenever rtl_rx() stops at a
-descriptor owned by the NIC, before napi_complete_done(). Clearing it
-only when NAPI completes is not enough: with threaded busy polling NAPI
-never completes and reception would stay stopped.
+Clamp the route MTU to the maximum size of an IP datagram in
+rxrpc_assess_MTU_size(), which keeps pmtud_bad bounded, and skip the
+probe altogether in rxrpc_send_ACK() if its padding would not fit the
+kvec table.
 
-The clear runs on all chips that use rtl8169_poll(), that is all except
-RTL8127 with more than one interrupt vector, but was tested only on
-RTL8125B. Where RxOverflow is not set, the write has no effect.
+BUG: KASAN: slab-out-of-bounds in rxrpc_send_ACK (net/rxrpc/output.c:333)
+Write of size 8 at addr ffff8880312f3630 by task krxrpcio/0/10441
 
-Testing on v7.2.6 with two RTL8125B boards; a stall means reception
-stopped for at least 1 s:
+Call Trace:
+ rxrpc_send_ACK (net/rxrpc/output.c:333)
+ rxrpc_input_call_event (net/rxrpc/call_event.c:484)
 
- - Inbound UDP at 1500 Mbit/s, switching between the old and the new
-   behaviour on the same boot, 40 runs of 30 s each: old, 30 runs
-   stalled and 11% of the datagrams were lost; new, no run stalled and
-   0.012% were lost, almost all counted in rx_missed while the default
-   256-entry ring was briefly full.
- - Threaded busy polling with the NAPI thread starved for 20 ms of every
-   200 ms, inbound UDP at 800 and 1500 Mbit/s, 12 runs of 40 s each:
-   old, no frame was received in any run; new, frames were received
-   throughout.
-
-On this tree the patch was only built. rtl8169_poll() and
-rtl_ack_events() changed since v7.2 for multiple RX queues
-(36af5aac9545, 5df447aee076), but the changed lines behave the same on
-single-vector chips.
-
-The investigation was done with an AI coding assistant (Claude Code):
-it wrote the HIL test scripts, the debugfs instrumentation and the
-register tools used above, proposed this change and drafted this
-changelog. I reviewed the change and the evidence, and the test
-results above come from runs on our hardware.
-
-Fixes: 6994520a3328 ("r8169: disable interrupt source RxOverflow")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jure Rebernik <jure.rebernik@luxonis.com>
-Link: https://patch.msgid.link/20261126083755.1530514-1-jure.rebernik@luxonis.com
+Fixes: eeaedc5449d9 ("rxrpc: Implement path-MTU probing using padded PING ACKs (RFC8899)")
+Cc: stable@kernel.org
+Reported-by: TencentOS Corvus AI <corvus@tencent.com>
+Signed-off-by: Jun Yang <junvyyang@tencent.com>
+Acked-by: David Howells <dhowells@redhat.com>
+Link: https://patch.msgid.link/20261125071652.56790-1-juny24602@gmail.com
 Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/net/ethernet/realtek/r8169_main.c |   13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+ net/rxrpc/output.c      |    4 ++++
+ net/rxrpc/peer_object.c |    6 +++++-
+ 2 files changed, 9 insertions(+), 1 deletion(-)
 
---- a/drivers/net/ethernet/realtek/r8169_main.c
-+++ b/drivers/net/ethernet/realtek/r8169_main.c
-@@ -4744,8 +4744,17 @@ static int rtl8169_poll(struct napi_stru
+--- a/net/rxrpc/output.c
++++ b/net/rxrpc/output.c
+@@ -329,6 +329,10 @@ void rxrpc_send_ACK(struct rxrpc_call *c
  
- 	work_done = rtl_rx(dev, tp, budget);
+ 		if (len > probe_mtu)
+ 			goto skip;
++		/* The zeropage padding must fit in the kvec table. */
++		if (probe_mtu - len >
++		    (ARRAY_SIZE(call->local->kvec) - nr_kv) * PAGE_SIZE)
++			goto skip;
+ 		while (len < probe_mtu) {
+ 			size_t part = umin(probe_mtu - len, PAGE_SIZE);
  
--	if (work_done < budget && napi_complete_done(napi, work_done))
--		rtl_irq_enable(tp);
-+	if (work_done < budget) {
-+		/* At least the RTL8125B stops receiving after running out of
-+		 * RX descriptors until RxOverflow is cleared. All descriptors
-+		 * are back with the chip now, so clear it, also when busy
-+		 * polling keeps NAPI from completing.
-+		 */
-+		rtl_ack_events(tp, RxOverflow);
-+
-+		if (napi_complete_done(napi, work_done))
-+			rtl_irq_enable(tp);
-+	}
+--- a/net/rxrpc/peer_object.c
++++ b/net/rxrpc/peer_object.c
+@@ -156,6 +156,7 @@ void rxrpc_assess_MTU_size(struct rxrpc_
+ 	struct rtable *rt;
+ 	struct flowi fl;
+ 	struct flowi4 *fl4 = &fl.u.ip4;
++	unsigned int max_mtu;
+ #ifdef CONFIG_AF_RXRPC_IPV6
+ 	struct flowi6 *fl6 = &fl.u.ip6;
+ #endif
+@@ -179,6 +180,7 @@ void rxrpc_assess_MTU_size(struct rxrpc_
+ 			return;
+ 		}
+ 		dst = &rt->dst;
++		max_mtu = IP_MAX_MTU;
+ 		break;
  
- 	return work_done;
- }
+ #ifdef CONFIG_AF_RXRPC_IPV6
+@@ -195,6 +197,7 @@ void rxrpc_assess_MTU_size(struct rxrpc_
+ 			_leave(" [route err %d]", dst->error);
+ 			return;
+ 		}
++		max_mtu = IP6_MAX_MTU;
+ 		break;
+ #endif
+ 
+@@ -202,7 +205,8 @@ void rxrpc_assess_MTU_size(struct rxrpc_
+ 		BUG();
+ 	}
+ 
+-	peer->if_mtu = dst_mtu(dst);
++	/* A blackhole dst reports the device MTU with no IP_MAX_MTU clamp. */
++	peer->if_mtu = umin(dst_mtu(dst), max_mtu);
+ 	peer->hdrsize += dst->header_len + dst->trailer_len;
+ 	peer->tx_seg_max = dst->dev->gso_max_segs;
+ 	dst_release(dst);
 
 
