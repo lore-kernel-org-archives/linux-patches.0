@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917914;
-	b=5M/AQDlZ1X++JJh+hQgdN0xUf3zFVJwHSY8bysOAM7R32tYRITjNKA7W+vmaX3P22clN
-	 fmaV2Eg3+x5FLLejz3+81D6u+l0M5LZSGcA21o3MBIuN9LB5oeiWPHyRHhTL9Zpot1o0u
-	 jI+SzqoINV9hPE/9NKDvHSI075fk0quQx3tz6D2IYkhFJ7pVDbbgknskkKMZqEcZLW/YS
-	 /9sgo98zWofxIp/H8ssK+SYSCoUFaz9IkaHDeUr8HH0BRFvAA/YNReFok+2kkp3aDm4SK
-	 DvZ7zPzNmYU/M+iIORHWqyM98OCDHMPXbi3yGawf15HBH/5+S9KIHsijK44mKJK0gAg==
+	t=1796917916;
+	b=TkrNwr2eVkpvuS1foKkI1Kwu/odOkVe/Bxu2ZVlrhNY7AS1vz7DEwvQIGig3RyMERKUV
+	 mCbL2reOdiVEoe4nKsLhisfa5rPlCGXFfABs6lbuh+LzQPrlHALS8vu51EKkZI2E0q0Xz
+	 j546nM1ahQjGVOE7lwV1polQL12iWXjmOCFnbG+oQk4zMmO4C/e4HPdIlwmwqMJlepgQA
+	 w89mZooTmnEpufbVYIdbnHbQH7+nud0dsF9JbNtXRDKIp3+FRpcdRhf/tB3BqJ+v2blV2
+	 cypggsF9wmOHA4fSvSiJMLqx5PeDeYMWxZluK/BXTDgZX5wyt8vdGrl/chruLiCmkWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917914;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917916;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=0OLBr5fO03sFy+7PuOl7zU92IP9PNX0FEwL37Cq3L4Q=;
-	b=HWaZz5Zk+HbT7fPLnyWiFEeqJHFaRkIcplzZEkc5C7lqy1XwCIWtIa/V4nQDw6pCBLk6
-	 tP4kywgSEuZrlkUmjR1pLfwGSZd1gwjl3VIk34i+G/EniltKS6Keew1FJWbzRi+K4r/5n
-	 zoJcN3JpbYciAEa9Y71cMzOq0bHS3lEb0JiJI+ol4oag/tGFh/PcBZNvrCh6mN5z3vScH
-	 oXvLHGZDXEZklKWuIo5TOahcK3wmJHkkFBtEIgRORbxtie6DslbXB6ESIQhCZRybJIIvA
-	 M2HTqMCshS0JQnRslYbrcEyZ4/aePRHwjONcb/PWTQ8XaGEbvQ2i85d5fuZt5Rc3tNQ==
+	bh=S8dfxoPhe+20izZooVfJUHoknBaZsegl7jG5xHdqg0Y=;
+	b=kXXgeFNP2iCMvrm2zYtvTIDPywTOuHRDYZHOEgtivak8gsZLAPPoF5ggxS9iZ63QxE9t
+	 P2YVl4pkGP5WGudJOslwCrp0awmOvZ8z+XrKSexE20c+m2DLheGEJePTRl76R6G7QLpYp
+	 /mDnFimRJdnGFtmt24uBRihcBj/5h8+Zq5vaG5v5Zt37AhXJSTfSGgcJjxyG1/jktEevT
+	 HrXlnpxSHC7eRuIjc30iC0wW0hiIip4QXo/3csdQJPKyCnyywIdN/IGmkR9doJQc644/J
+	 p7VkxEFtx6Ec79iYvOE02sGycdnYVnhVzIHQWhdCd91+jTWx4oZENEe+7G1A2vQObaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SxT6UouW;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RK1HMvix;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A3E5606A31A;
-	Thu, 10 Dec 2026 15:51:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99CC6606A31A;
+	Thu, 10 Dec 2026 15:51:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SxT6UouW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2AFDB1F0092B;
-	Thu, 10 Dec 2026 15:51:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RK1HMvix
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E90BC1F0092B;
+	Thu, 10 Dec 2026 15:51:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917913;
-	bh=0OLBr5fO03sFy+7PuOl7zU92IP9PNX0FEwL37Cq3L4Q=;
+	s=korg; t=1796917916;
+	bh=S8dfxoPhe+20izZooVfJUHoknBaZsegl7jG5xHdqg0Y=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SxT6UouW2dNf/NQJwM5TQ8LUNs04HQG0p9HE4/+S9UdIEYHnXtR7zKSeLKamG5zGG
-	 WoapuDttdvtu3/XZaUpPC58qtj6vTZ+Ow+/rgtRPhs8jeVOMx5dEbGnny2vyPavomI
-	 RYYMJiaDzoetnSu/APPh1D9gtbCIz9PKUhZnJhAc=
+	b=RK1HMvixv6xjTav0t/orixIfTNo9Lv06YQgQTGrgES5O0qfEsqO1s9+z0CCIGqEjX
+	 3TNb+udqqIAHyKkNtByLxWNJgpnO4p0DJoNzWQKTIN93EUb1arIXsDVYwihf77O59y
+	 iYRAw/j+alBbmPSzNzFM0B4wnBRpzNZYIzdxShuw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Rosen Penev <rosenp@gmail.com>,
-	Guenter Roeck <linux@roeck-us.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Justin Iurman <justin.iurman@gmail.com>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 359/443] hwmon: (dell-smm) Reject a fan_max that the BIOS cannot take
-Date: Thu, 10 Dec 2026 14:39:22 +0100
-Message-ID: <20261210134029.636185297@linuxfoundation.org>
+Subject: [PATCH 6.1 360/443] ipv6: mcast: use skb_set_transport_header_careful() in ipv6_mc_check_exthdrs()
+Date: Thu, 10 Dec 2026 14:39:23 +0100
+Message-ID: <20261210134029.665832072@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -68,55 +70,55 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Rosen Penev <rosenp@gmail.com>
+From: Eric Dumazet <edumazet@kernel.org>
 
-[ Upstream commit 69624d7d821ec7d3f9801e86acf555a8edc82f99 ]
+[ Upstream commit 425b1fe50b71628299d33faff28057e7fa4c60c7 ]
 
-The fan_max module parameter is used without any range check, unlike
-fan_mult. dell_smm_init_hwmon() allocates the nominal speed table with
+skb->transport_header is a 16-bit offset from skb->head, and U16_MAX is
+reserved as the "not set" value. skb_set_transport_header() silently
+truncates an offset that does not fit.
 
-	devm_kmalloc_array(dev, data->i8k_fan_max + 1, ...)
+ipv6_mc_check_exthdrs() stores the offset returned by ipv6_skip_exthdr(),
+which depends on the extension headers found in the packet. Should the
+value be truncated, ipv6_mc_check_icmpv6() and ipv6_mc_check_mld_msg()
+would then validate and parse the MLD message at the wrong place.
 
-and fan_max=4294967295 wraps the count to 0. devm_kmalloc() then
-returns ZERO_SIZE_PTR, which the first successful nominal speed call
-writes through.
+Since commit 3744b0964d52 ("ipv6: Implement limits on extension header
+parsing") a single chain is bounded to IP6_MAX_EXT_HDRS_CNT headers
+(24576 bytes), so this needs a large skb->data - skb->head on top of it,
+for instance after several nested decapsulations, each of them possibly
+pulling its own extension header chain. No reproducer was written,
+this is hardening.
 
-Values above 255 are also meaningless: the fan state is passed to the
-BIOS as fan | (speed << 8), so the higher bits end up in other parts of
-the request. Large values that do not wrap still cost one SMM call per
-state and fan while probing.
+Use skb_set_transport_header_careful() and treat such a packet as
+broken (-EINVAL).
 
-Fail probing if the maximum fan state does not fit in a byte, like the
-existing check for fan_mult.
-
-Fixes: 81474fc2fae9 ("i8k: Add support for configurable maximum fan speed value")
-cc: stable@vger.kernel.org
-Signed-off-by: Rosen Penev <rosenp@gmail.com>
-Link: https://patch.msgid.link/6d3b86acf6713e9286e60ecf788582e840946238.1794633179.git.rosenp@gmail.com
-Signed-off-by: Guenter Roeck <linux@roeck-us.net>
-[ sashal: Moved the i8k_fan_max check from dell_smm_init_data() to dell_smm_probe(), using &pdev->dev for dev_err(). ]
+Fixes: 9afd85c9e455 ("net: Export IGMP/MLD message validation code")
+Cc: stable@vger.kernel.org
+Signed-off-by: Eric Dumazet <edumazet@kernel.org>
+Reviewed-by: Ido Schimmel <idosch@nvidia.com>
+Link: https://patch.msgid.link/20261113124625.4010206-3-edumazet@kernel.org
+Reviewed-by: Justin Iurman <justin.iurman@gmail.com>
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+[ sashal: Added an inline 64-bit bounds check before the existing setter because skb_set_transport_header_careful() is unavailable. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/hwmon/dell-smm-hwmon.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ net/ipv6/mcast_snoop.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/hwmon/dell-smm-hwmon.c b/drivers/hwmon/dell-smm-hwmon.c
-index 357aad3d009b4..4110c144e4f8a 100644
---- a/drivers/hwmon/dell-smm-hwmon.c
-+++ b/drivers/hwmon/dell-smm-hwmon.c
-@@ -1408,6 +1408,12 @@ static int __init dell_smm_probe(struct platform_device *pdev)
- 	/* All options must not be 0 */
- 	data->i8k_fan_mult = fan_mult ? : I8K_FAN_MULT;
- 	data->i8k_fan_max = fan_max ? : I8K_FAN_HIGH;
-+	/* The BIOS takes the fan state in a single byte */
-+	if (data->i8k_fan_max > U8_MAX) {
-+		dev_err(&pdev->dev, "maximum fan state %u is too large (max %u)\n",
-+			data->i8k_fan_max, U8_MAX);
-+		return -EINVAL;
-+	}
- 	data->i8k_pwm_mult = DIV_ROUND_UP(255, data->i8k_fan_max);
+diff --git a/net/ipv6/mcast_snoop.c b/net/ipv6/mcast_snoop.c
+index 04d5fcdfa6e00..7f6ec81c0b887 100644
+--- a/net/ipv6/mcast_snoop.c
++++ b/net/ipv6/mcast_snoop.c
+@@ -56,6 +56,8 @@ static int ipv6_mc_check_exthdrs(struct sk_buff *skb)
+ 	if (nexthdr != IPPROTO_ICMPV6)
+ 		return -ENOMSG;
  
- 	fan_control = dmi_first_match(i8k_whitelist_fan_control);
++	if (unlikely((u64)skb_headroom(skb) + offset >= U16_MAX))
++		return -EINVAL;
+ 	skb_set_transport_header(skb, offset);
+ 
+ 	return 0;
 -- 
 2.53.0
 
