@@ -1,54 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917939;
-	b=0CV1918AyWH2PZ5tRFaTmmtFrevl32BAwCndSJFE26cDKnSDIxsfHKAlbKQVdZA46haU
-	 98eV/H45sA7ctmw/oMMB3KUoxmR2VaUlz894B+jYcXBoLsC9Xg+Wb69AUEYD6rqPry6w7
-	 xQ9QW1RFlfFx8N0/5bbCemdBscqVelKWEE2AHOgN0jjz4MRYhv4e7LQO8HxtJvnCc24fU
-	 1n+CPAVbqDzX58NbAK5iK1qQJYc5zz59FBYah9DGlVsE9SLEdRLrgXYLm5x3AzoAiyO9P
-	 R1Q4isrGuW6tV4NcOzro5CWROT3NZgg18xXYxdinXkieip+9uujZdEmLmuyxw66QnEg==
+	t=1796917941;
+	b=rpAs/xWTYGN4Hx/1+X17xdJfwcPe+Y7R87JJU4ojbSSB9p49yUgwWGEyhNVb8f7/a2rq
+	 GeKdMmS+0K1MyeJSxIa9Hexl12x2oH9HurFo83dDaJ/k+7VlbUrKWyKUHsVQ+eGzoomvJ
+	 6SqgGCZcvg+Sac5t4I2VjEBwL7soKcKC1Zu4OHSPiB1utXX1aMpDWy6pp7cbBojcLAnXt
+	 exNogKe7vl0D3ggkZSwC/niOMHWJBvl0Ypw8sLep3dDdvJVCLoH+CUoAuYAEU5Jj/qI2g
+	 UlT9rEF7Lcm7OggHPu56Y9J+r+rxt+xgCGOIi9BDo42aWYy2rJsHawGQrt1uuvwkLgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917939;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917941;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=70VGzSCNZihyQAGyHHtWOvRoqjrgyCUogmzO2EWaypE=;
-	b=ARmq8fttCiNXiot6Ox+pYqYxAzO/77vvjV+2aChW1SeeT/3HDHMI9vWPypuRIazhayVG
-	 cmk+tbfyDOxzejEef+uUcCq17/Dbwhw+oNAknsgaAIotFxZ08Oac/E1VSM1+KaKCqGwje
-	 2EDEz82tGsZsO6NSo2gCr9MZH9qQCMM7ZwlutM1oWU3MHaXbveL+9VBriG1kA1VnMqw+e
-	 ILv5rSxSSyGV5AGuFATBI5rWxvc20+gEhI0Iz/6d55egDgmXWYbWkb9N3aHMk0HA+U27s
-	 JfN9n5pKxf7kSquAWiZ02h/nKAygeb2kN786V7KAgyrsRkhgIHwz9rdPCbSaxqq5gVw==
+	bh=fyr9HLPpG/mtnE/3tR5ISfzF8CImajTkdH7ek9AuE6s=;
+	b=IIwCh5XavM6GbxT6dXbi6i+J1wIww1bqTrskOKkw/bNbcexwLiTujioIP/4mlkf5xqIA
+	 6HbkZmva1dY83jRhQSY7utT01EdsmhpZRKhOL2mOGFDeDzd1AJOS36y2Bgv/1OzLdppyd
+	 hsDmIQJrcbHilAnhi/IWrZsZbK9MGPg7w6V9eCBGaMNVbLpoji/zYHcOS6YCufoUEXM6x
+	 T4XVYwpR0qsHFApsPsV5yHh3rVJGr4NvDahI1x28sTSDKF6JFxBFidEW4mBm2Xo+iuS9P
+	 On825mJxnkyv0T9DUX6uUMvCxgxqzoggGDTxKwdrwSlCWZyBGqJQDMUe/OxtIT0BLqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0qykUWAe;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sVXcGqOp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1219606A31A;
-	Thu, 10 Dec 2026 15:52:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86DF2606A31A;
+	Thu, 10 Dec 2026 15:52:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0qykUWAe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F03A1F0092B;
-	Thu, 10 Dec 2026 15:52:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sVXcGqOp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D61641F0092B;
+	Thu, 10 Dec 2026 15:52:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917938;
-	bh=70VGzSCNZihyQAGyHHtWOvRoqjrgyCUogmzO2EWaypE=;
+	s=korg; t=1796917941;
+	bh=fyr9HLPpG/mtnE/3tR5ISfzF8CImajTkdH7ek9AuE6s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=0qykUWAeGKhJ7L82SqcdOqVT22qlleagPF/ipYhvtCWxJPLkvS5mt7O3OIMBKyGKC
-	 Y8xvTgt9cYyPSiBT5n9TKxO2guFVdLhWX42Y190HnCErK9Yjr9kJfxi/RO4JRN6K2m
-	 fM366kFcHPrXE9EXlI44GzUNmEjnevhAufZupyKU=
+	b=sVXcGqOpGHynVUoEuW3O74nzV33QxJdtXbt7iHqo41oPCKWpMBZQ95kWLyHHedsXP
+	 exJgLSXGyUE0WYOCFjTm+VG2UL07zDAgmKmOy8hUZGQ/LUuQSAtMUAr2QzRrkwQ1E3
+	 PUmms78trsq2LmJRC3ItvIxcC4rJiIW8sTnJIPMk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable <stable@kernel.org>,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>,
-	YuanZhe Liu <25031212351@stu.xidian.edu.cn>,
-	Alan Stern <stern@rowland.harvard.edu>
-Subject: [PATCH 6.1 408/443] usb: storage: shuttle_usbat: set the ATA sector size at device init
-Date: Thu, 10 Dec 2026 14:40:11 +0100
-Message-ID: <20261210134030.905761813@linuxfoundation.org>
+	Chris Down <chris@chrisdown.name>,
+	Tejun Heo <tj@kernel.org>
+Subject: [PATCH 6.1 409/443] cgroup: Fix divide error on long fractions in cgroup_parse_float()
+Date: Thu, 10 Dec 2026 14:40:12 +0100
+Message-ID: <20261210134030.931150394@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -70,67 +67,132 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+From: Chris Down <chris@chrisdown.name>
 
-commit 39cbb13df4c3eebd3285407ea3c6df0ad7f22136 upstream.
+commit 4ac4766e93f3873844ce4522d84c95e67f6dd2ad upstream.
 
-usbat_flash_read_data() and usbat_flash_write_data() divide the transfer
-length by info->ssize to turn it into an ATA sector count.  info->ssize is
-only assigned in the READ CAPACITY handler, so it is still zero when a
-read request arrives earlier.
+cgroup_parse_float() parses the decimal values written to
+cpu.uclamp.min, cpu.uclamp.max and io.cost.qos. When there are too many
+digits, it rounds the fraction with:
 
-Such a request is sent during device scan: sd_probe() starts with
-media_present set and usb-storage sets read_before_ms for every device, so
-sd_revalidate_disk() calls sd_read_block_zero() right after
-sd_read_capacity(), even when READ CAPACITY failed, because
-read_capacity_error() deliberately keeps media_present set for drives that
-fail it with media loaded.  A CompactFlash reader that does not complete
-the READ CAPACITY sequence, for example because a register access is
-stalled, therefore reaches usbat_flash_read_data() with info->ssize == 0:
+  frac = DIV_ROUND_CLOSEST_ULL(frac, power_of_ten(flen - dec_shift));
 
-  Oops: divide error
-  RIP: 0010:usbat_flash_read_data+0x2a4/0x5c0
+do_div() takes a 32-bit divisor, so power_of_ten() is
+truncated to its low 32 bits. That gives the wrong divisor from
+10^10 onwards and zero at 10^32, because 2^32 divides 10^32.
 
-The ATA sector size of these readers is fixed at 512 bytes, so record it
-when the USBAT flash transport is selected, instead of waiting for a READ
-CAPACITY command to succeed.  The datafab and jumpshot drivers, which
-share this code, already set it during device identification for the same
-reason.
+This means that as it is now, writing "0." followed by 34 zeros to
+cpu.uclamp.min or cpu.uclamp.max divides by zero.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable <stable@kernel.org>
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-Acked-by: Alan Stern <stern@rowland.harvard.edu>
-Link: https://patch.msgid.link/20261117012707.5858-1-25031212351@stu.xidian.edu.cn
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+The files belong to whoever owns the cgroup, so the owner of a
+delegated subtree can do the same without any privilege:
+
+  # mkdir /sys/fs/cgroup/d
+  # cd /sys/fs/cgroup/d
+  # chown 1000:1000 . cgroup.procs cgroup.subtree_control cgroup.threads
+  # echo +cpu > cgroup.subtree_control
+  # setpriv --reuid=1000 --regid=1000 --clear-groups sh
+  $ mkdir x
+  $ echo 0.0000000000000000000000000000000000 > x/cpu.uclamp.min
+
+  Oops: divide error: 0000 [#1] SMP KASAN NOPTI
+  CPU: 3 UID: 1000 PID: 178 Comm: sh Not tainted 7.4.0-rc1
+  RIP: 0010:cgroup_parse_float (kernel/cgroup/cgroup.c:7553)
+  RCX: 0000000000000000
+  Call Trace:
+   cpu_uclamp_write (kernel/sched/core.c:9677 kernel/sched/core.c:9700)
+   kernfs_fop_write_iter (fs/kernfs/file.c:345)
+   vfs_write (fs/read_write.c:595 fs/read_write.c:687)
+   ksys_write (fs/read_write.c:739)
+   do_syscall_64 (arch/x86/entry/syscall_64.c:84)
+   entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
+
+Unfortunately the writer dies holding the kernfs active reference on
+cpu.uclamp.min, so subsequent operations deadlock in kernfs_drain(),
+even in unrelated cgroups:
+
+  task:rmdir state:D
+   kernfs_drain (fs/kernfs/dir.c:539)
+   __kernfs_remove (fs/kernfs/dir.c:1578)
+   kernfs_remove_by_name_ns (fs/kernfs/dir.c:1796)
+   cgroup_addrm_files (kernel/cgroup/cgroup.c:4596)
+   css_clear_dir (kernel/cgroup/cgroup.c:1770)
+   kill_css_sync (kernel/cgroup/cgroup.c:6274)
+   cgroup_destroy_locked (kernel/cgroup/cgroup.c:6394)
+   cgroup_rmdir (kernel/cgroup/cgroup.c:6442)
+   [...]
+  task:mkdir state:D
+   __mutex_lock (kernel/locking/mutex.c:821)
+   cgroup_kn_lock_live (kernel/cgroup/cgroup.c:1713)
+   cgroup_mkdir (kernel/cgroup/cgroup.c:6161)
+   [...]
+
+To fix this, stop scanning the fraction as a number, and leave any
+trailing digits alone. That avoids needing to divide, and thus the risk
+of overflow.
+
+(Dividing with div64_u64() and capping the exponent would also solve
+this, but it would keep scanning the fraction into an s64, which long
+fractions can still overflow. kstrtodec64() truncates rather than
+rounds and is inconveniently too new for most stable trees, so let's do
+it this way.)
+
+Fixes: a5e112e6424a ("cgroup: add cgroup_parse_float()")
+Cc: stable@vger.kernel.org
+Signed-off-by: Chris Down <chris@chrisdown.name>
+Signed-off-by: Tejun Heo <tj@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/storage/shuttle_usbat.c |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ kernel/cgroup/cgroup.c |   29 ++++++++++++++++++++---------
+ 1 file changed, 20 insertions(+), 9 deletions(-)
 
---- a/drivers/usb/storage/shuttle_usbat.c
-+++ b/drivers/usb/storage/shuttle_usbat.c
-@@ -1038,6 +1038,8 @@ static int usbat_set_transport(struct us
- 		break;
+--- a/kernel/cgroup/cgroup.c
++++ b/kernel/cgroup/cgroup.c
+@@ -32,6 +32,7 @@
  
- 	case USBAT_DEV_FLASH:
-+		/* The ATA sector size of these readers is fixed at 512 bytes */
-+		info->ssize = 0x200;
- 		us->transport = usbat_flash_transport;
- 		break;
- 	}
-@@ -1703,8 +1705,6 @@ static int usbat_flash_transport(struct
- 		if (rc != USB_STOR_TRANSPORT_GOOD)
- 			return rc;
+ #include <linux/bpf-cgroup.h>
+ #include <linux/cred.h>
++#include <linux/ctype.h>
+ #include <linux/errno.h>
+ #include <linux/init_task.h>
+ #include <linux/kernel.h>
+@@ -6997,18 +6998,28 @@ static u64 power_of_ten(int power)
+ int cgroup_parse_float(const char *input, unsigned dec_shift, s64 *v)
+ {
+ 	s64 whole, frac = 0;
+-	int fstart = 0, fend = 0, flen;
++	int wlen = 0;
++	unsigned int i;
++	const char *p;
  
--		/* hard coded 512 byte sectors as per ATA spec */
--		info->ssize = 0x200;
- 		usb_stor_dbg(us, "READ_CAPACITY: %ld sectors, %ld bytes per sector\n",
- 			     info->sectors, info->ssize);
+-	if (!sscanf(input, "%lld.%n%lld%n", &whole, &fstart, &frac, &fend))
+-		return -EINVAL;
+-	if (frac < 0)
++	if (sscanf(input, "%lld%n", &whole, &wlen) != 1)
+ 		return -EINVAL;
  
+-	flen = fend > fstart ? fend - fstart : 0;
+-	if (flen < dec_shift)
+-		frac *= power_of_ten(dec_shift - flen);
+-	else
+-		frac = DIV_ROUND_CLOSEST_ULL(frac, power_of_ten(flen - dec_shift));
++	p = input + wlen;
++	if (*p == '.')
++		p++;
++
++	for (i = 0; i <= dec_shift; i++) {
++		int digit = 0;
++
++		if (isdigit(*p))
++			digit = *p++ - '0';
++
++		if (i < dec_shift)
++			frac = frac * 10 + digit;
++		else if (digit >= 5)
++			frac++;
++	}
+ 
+ 	*v = whole * power_of_ten(dec_shift) + frac;
+ 	return 0;
 
 
