@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912209;
-	b=nKw6ObNUor4pOwB9VTec+5tj3JhqnRTmMDK5zfaXSjzlGajX8qw9fMsS8RYlEdFw6lzz
-	 wR2iYDplyh2nEjatQ7mijVUvUlMiuayztig+nyJDOguYLDJForC080OFdwvUUKYIxizeY
-	 zewsL6klVLTa3nueeERdSyPiO//Buo7FXB3CBhTCYPAspXbiqZyJ6oOhh2+sR1iImj3c/
-	 MkUrFMR7z3O/JBxhU5kStyC+QjCbLh3UuxqcoNk1F1GUN4oSUQFK9RQA3L/MXV22KsDiH
-	 fu/P/RPgmJxhTQkoGrgiiBxgI6fcf/EAryxixNfsBInyBf0rw/zdRBuEgvv5fZ9pq2w==
+	t=1796912212;
+	b=Tx4nOdgmpQ+nwkYzRvsjzv9Ir6cxfeniwu+0oETo2FdylN5v7SpeHZEv+CkBOiQTrg7B
+	 xev3viUfvVgw83Gd+ahc4nX+voxGPt3Jdkl1fIz9g2rhjje4m7z9KGo17DyvmKXtNGWYN
+	 Vf5By4j36MgA3F5UsYVDMTs/Pq8AS4VMp5hFrWdomE2D8JvgedhzQxGGMXCZSTbVacOBK
+	 we3BtMEcj4vBG9OMJcweXgZGv1MyfCHFG6rgtu/E6LB4os26lvhT/TA6cpI2C6fMTtEkd
+	 ZQxvMW1Ou6keqQsVEr5/feAkaCBym6+mz38R5SxBQjrivDdPhaaGakU2BlPKJzvJmHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912209;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912212;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=G9SU/FhiWfmCE47fpqxw/pQU5TGeAYDMaJ9W73bCoSU=;
-	b=tSvOTfTOtEPz3U+NKJx7o840Y4HXL4YqlvZcNTWxaoD/nQu8s2u4yr3/qp1EZdJQ0pDX
-	 XTW1ivNxjzdH9lDTIRlG1WnP+1+X1+GhLXQoL89z1WKVLTAj+girPvG+fGv+dSAA5p5YY
-	 mTcsOIfzKpFWW+hIWRNN5qiNmPD5MbkdrNCll7TFFQk8mnjSbKkEALwlZWUaIdGgQoszv
-	 CnUTOPZv7kmsZCK8HCJW8ELPX6hZ8K+BAMPBKAfRO4n1NG3cg5iys3W0JjL5v3qVxo/nX
-	 ZPf37C9/XKNv0v3fRp5e0JcEqoL/lMcL+alzv5RmjhlKs9vQ/QoLWJIK3nacsD+IfiQ==
+	bh=ucwUPZaTHzxAhUQCWISyCfIHIIfSJqNtODhf2jUvNpQ=;
+	b=s7Nigf+uEZXjgGdHzeZnXyzB9yuAtHLO1dO9l73NXmjFttqCOca/IpZcpe2N7YY85/cI
+	 SPhmdJf6WIu72qkRIk5Gs8Mao5tx7Evsp4f4ff5d6Q54sLqySv7UDU3qV9gkvcCR6Lg+s
+	 RPPoxeJo0LLPf+qYnFCxnGvO88uuIBWAbsW4++ADpZ+Bmh+is3dNe5a9srIZ/8HIeAisa
+	 IIMCdkxJo+xoWKhQrXSXT0BKBN/1se74iZHm5Ls4d/0fj7bNO6Aql4DnsZgB8K+KmL8M0
+	 nXa0wuZ8Az5ggWdL/HxdQ0pmhNn3vFc9wlzuG4t9fW+vxK8lQFf66bSibVcBDqCC8eA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LSLWJTpZ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vG9AhLdn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 358DC606A31D;
-	Thu, 10 Dec 2026 14:16:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3C36606A31D;
+	Thu, 10 Dec 2026 14:16:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LSLWJTpZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 883221F0092B;
-	Thu, 10 Dec 2026 14:16:48 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vG9AhLdn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52EA11F00936;
+	Thu, 10 Dec 2026 14:16:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912209;
-	bh=G9SU/FhiWfmCE47fpqxw/pQU5TGeAYDMaJ9W73bCoSU=;
+	s=korg; t=1796912211;
+	bh=ucwUPZaTHzxAhUQCWISyCfIHIIfSJqNtODhf2jUvNpQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LSLWJTpZJgExgyng9SichCR9TL/yQUuE5xnFkCEjqo8jwexPsDLX8Tt5U/Lt4XiGJ
-	 WJi6tre//gWtpB/n3mlTXRjhGYnwAiDO41sYOhlY15xt4gbEIcvl5vPWxKKZieUsvt
-	 o7O/tqmNSpH/AEnBHz105xi2XXIAOhUBwXR/6CkM=
+	b=vG9AhLdng54cGTsRmD0vZILWo53LUgTFfdRoP8fyZ1NFJrMA+WZ/RbOzQZLWo1a5d
+	 Cv8ZVvGF2NDApzDXzHoVL0uVGxbH+0ZgMUHCfXK0KprZRIQcjYWRL9rCCggiEOe+o3
+	 ldKxqt2H+knOTcDOPBibqMfm7ibIx20fr9NPryS8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jamal Hadi Salim <jhs@mojatatu.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
+	Tian Xuechen <202300460064@mail.sdu.edu.cn>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 234/588] net/sched: fq_pie: clear memory_usage and flow backlog in fq_pie_reset()
-Date: Thu, 10 Dec 2026 14:35:06 +0100
-Message-ID: <20261210134038.100479032@linuxfoundation.org>
+Subject: [PATCH 6.18 235/588] gpio: loongson: Fix potential use-after-free on unbind
+Date: Thu, 10 Dec 2026 14:35:07 +0100
+Message-ID: <20261210134038.128387168@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -69,54 +68,38 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Eric Dumazet <edumazet@kernel.org>
+From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
 
-[ Upstream commit 911e929f07d35d4ec1727256c6b8b5ddeaf74a86 ]
+[ Upstream commit 001879cb06d3a1ace78a2a36f1c8a1024eb39a14 ]
 
-fq_pie_reset() frees all queued packets but does not update
-q->memory_usage, which is only decremented in fq_pie_qdisc_dequeue().
+The GPIO chip is allocated with devres but its registration is not
+managed. Unbinding the platform driver frees a chip still registered
+with the GPIO core.
 
-After each reset of a non-empty qdisc (dev_deactivate(), parent purge),
-the memory_usage reported in tc statistics is too high, and once it
-exceeds memory_limit the overmemory counter is incremented for every
-enqueued packet.
+Use managed registration to remove the chip before freeing it.
 
-Clear q->memory_usage like fq_codel_reset() does.
-
-Also clear flow->backlog, as fq_pie_timer() keeps feeding it to
-pie_calculate_probability() for flows that no longer hold packets.
-
-Found by code inspection (AI review) while looking at an unrelated
-syzbot KCSAN report in fq_pie_reset(), not reproduced.
-
-Fixes: ec97ecf1ebe4 ("net: sched: add Flow Queue PIE packet scheduler")
-Cc: Jamal Hadi Salim <jhs@mojatatu.com>
-Signed-off-by: Eric Dumazet <edumazet@kernel.org>
-Reviewed-by: Jamal Hadi Salim <jhs@mojatatu.com>
-Link: https://patch.msgid.link/20261123184602.386372-1-edumazet@kernel.org
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Fixes: 70e703e7410c ("gpio: loongson: Create a dynamic platform device")
+Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+Link: https://patch.msgid.link/20261126132802.4091101-1-202300460064@mail.sdu.edu.cn
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/sched/sch_fq_pie.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/gpio/gpio-loongson.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/net/sched/sch_fq_pie.c b/net/sched/sch_fq_pie.c
-index 0d09c7e9f7549..21f87b44043b4 100644
---- a/net/sched/sch_fq_pie.c
-+++ b/net/sched/sch_fq_pie.c
-@@ -548,10 +548,12 @@ static void fq_pie_reset(struct Qdisc *sch)
- 		/* Removes all packets from flow */
- 		rtnl_kfree_skbs(flow->head, flow->tail);
- 		flow->head = NULL;
-+		flow->backlog = 0;
+diff --git a/drivers/gpio/gpio-loongson.c b/drivers/gpio/gpio-loongson.c
+index f3e0559f969d5..ecffd82a9dff9 100644
+--- a/drivers/gpio/gpio-loongson.c
++++ b/drivers/gpio/gpio-loongson.c
+@@ -110,7 +110,7 @@ static int loongson_gpio_probe(struct platform_device *pdev)
+ 	gc->direction_input = loongson_gpio_direction_input;
+ 	gc->direction_output = loongson_gpio_direction_output;
  
- 		INIT_LIST_HEAD(&flow->flowchain);
- 		pie_vars_init(&flow->vars);
- 	}
-+	q->memory_usage = 0;
+-	return gpiochip_add_data(gc, NULL);
++	return devm_gpiochip_add_data(dev, gc, NULL);
  }
  
- static void fq_pie_destroy(struct Qdisc *sch)
+ static struct platform_driver loongson_gpio_driver = {
 -- 
 2.53.0
 
