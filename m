@@ -1,71 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914664;
-	b=4hcht598KnBgh+fb9NnCwPAHkp8O2lx2Qgu183b4gNBqJuMoUJbmq4i2iwdo2NvCtxFL
-	 nldnUhmROx6tvOgoEJtv6yh6VPmn2RhDuX40uTZNr0brsiW3wQcWWdl6IXa3HxeRTwMvB
-	 m8snibFkja4ePsr3GOtdd+hUk5NiJnrHvB5zPCAQWJ7YjfmOA1XOIlCRsBITYhnJZCsx1
-	 MRWyGAI+MTPrAPbqdPDjhD6GP0qppNg1Y4rUaxzU3FG7xvMRl4SJQQcyz0QjUnjEYB82y
-	 O13IvJzgvWliXZFNfxwcjzfRTAufkKfSz8tHeR8fxk3WhkMLsDskxP0ESYEGxm1dCOw==
+	t=1796914666;
+	b=NbidVmGtBf8X1E9cwII7AlY2p6v/xPdOzsztrFOp2ca4gdep5SidFIM0Wd0NuVse5TBg
+	 EAs6rM6YRpq2PRZFB57fWTrNPPDF0qpyMsln8GbyIF/GJKVhAZaqxydkaZH4OJJXCaUcw
+	 cHvTkvl0NdMU7DFSGroH5oOxCIKHswPDVu5uwajsoI+NGpSZ1TvM0ewr57hK3Q5J4HGGq
+	 1MlZT7gA9cQQiypf4rMXB2br6ppOABCM+tpJ+rf8jTx2Zv9qCpHU8p08OqcQDOmUGA6q0
+	 yJGFvKKrA5A8Rc+izNiOPrw2Efos4QKbnp6jui3TS+jWqewR1DDeeh4YdR6d4la4kHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914664;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914666;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=bj15qmFoTmUePOeEBjBKv4poCVpdFb5QQIQEgo82IZE=;
-	b=4Z/lSbSU2TfVv3rfqU8Tgtq9wuQf+hS/NT10FzNRsSxMjQm7uhg7Uqv1+l6U4X0yeY8J
-	 TXzANrU7jWQkmE45syqFbC/JIiw3zWjNMNgZ8Nnv0k661YRrYbLIm5h4x1oEv5udvLldg
-	 FPqL+KVOIq7beiKamIuzKuAjdyhcVOJcKF0VN2nwVgRbuea270nqiRx7IBoI2/KT9pR5v
-	 ySALhAfpCPveeO/3G9d/rbmCfXqBUcqWRYZMFNkwQQg9niUinZwVbxHayZjFF8yhs/72T
-	 TIHbznHsyTtGrQ28QgHi1KHHE8oEplkxeH7tTdkEsutqWhNaTXjAVfsf+mtjCNf8mdw==
+	bh=Mwej1Vb4Rw8zQnh28380siCqW8HwDsGiCAEAeYSh/gs=;
+	b=jozo0lTdmj834gYp0yNgZ7FTXHYnYTyfxHWKfVMapdQP1c3koCBzGcNEdOB7gzDOs8J7
+	 5hY4pqyLkWJgdSWa5AcjsQURf8LlmKJwmXmeoVzZUsf65aOJH8PonNM26z5rnIsioOW4i
+	 zzYdUNLWAwDtKfyCI4SMDli5/eNsYjbzItSP6QlCGUemY0jxrkGsSoqO4AAB4yPMQyXAc
+	 BgaIOhOxdzgmiFnJC0+cgMeMvBvSLkY/1p0OOjtBleoPzPPI5A959m/388RdEXypdURL6
+	 /u37ToPF3dJvJkdm+Ih8pOMfyRZZ3TQjmuamXduPeqBx1htZXURWZr6gdv9g7nyMptg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=i6Vcsyfy;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hoo0bc3x;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09DD2606A31D;
-	Thu, 10 Dec 2026 14:57:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C85C606A31D;
+	Thu, 10 Dec 2026 14:57:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=i6Vcsyfy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAFD91F00936;
-	Thu, 10 Dec 2026 14:57:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hoo0bc3x
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE3E91F00A04;
+	Thu, 10 Dec 2026 14:57:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914663;
-	bh=bj15qmFoTmUePOeEBjBKv4poCVpdFb5QQIQEgo82IZE=;
+	s=korg; t=1796914666;
+	bh=Mwej1Vb4Rw8zQnh28380siCqW8HwDsGiCAEAeYSh/gs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=i6VcsyfygVjO7St1VkmarRM4MkKrU+bR+Y3JNbJrEes1K7/g3ASUm5MX9lIgteI7H
-	 vVK3iYChMdeNN/1qcDSnBFQpyPLnGtzYJzevm3nKY0W2juVfcQ5Z8B4X7Fs9raWv7g
-	 uq2RNVk79YTMrjCKpaVP1laNK+tNID9GkaNxY0rY=
+	b=hoo0bc3xukxLuQE9gn2iBfK7cju+DPiKIAtiqqRvZf+gZWjCLrfkH23OWBOw9r4ki
+	 TJvEpTMtKlLG4QEMrwdIdtxVI4kvoIH2CrJsARwqqt9ml7Rth05dhcxmIG7BU3L+3P
+	 kk7j+DZJL0W+vtC0MsOlQNE+HJqJyw1qgLWLbzFY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Chris Mason <mason@kernel.org>,
 	Alexei Starovoitov <ast@kernel.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Hao Luo <haoluo@google.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Matt Bobrowski <mattbobrowski@google.com>,
-	Song Liu <song@kernel.org>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	bpf@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
-	Petr Pavlu <petr.pavlu@suse.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 310/592] bpf: Use RCU in all users of __module_text_address().
-Date: Thu, 10 Dec 2026 14:36:21 +0100
-Message-ID: <20261210134040.284346065@linuxfoundation.org>
+Subject: [PATCH 6.12 311/592] bpf: Reject kprobe_multi links on coming modules
+Date: Thu, 10 Dec 2026 14:36:22 +0100
+Message-ID: <20261210134040.308452997@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -87,92 +68,60 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+From: Chris Mason <mason@kernel.org>
 
-[ Upstream commit 8c6eb7ca8600a2704b1fb7f1abe1f7c49a0d970a ]
+[ Upstream commit 3d6bc938760f3c228307df6a6e5989d057ed7781 ]
 
-__module_address() can be invoked within a RCU section, there is no
-requirement to have preemption disabled.
+bpf_kprobe_multi_link_release() hits a use-after-free on struct module
+if a probed module fails to load.
 
-Replace the preempt_disable() section around __module_address() with
-RCU.
+get_modules_for_addrs() pins each probed module with try_module_get(),
+which also succeeds in MODULE_STATE_COMING. But the error paths of
+load_module() and do_init_module() free the module without checking
+refcnt:
 
-Cc: Alexei Starovoitov <ast@kernel.org>
-Cc: Andrii Nakryiko <andrii@kernel.org>
-Cc: Daniel Borkmann <daniel@iogearbox.net>
-Cc: Eduard Zingerman <eddyz87@gmail.com>
-Cc: Hao Luo <haoluo@google.com>
-Cc: Jiri Olsa <jolsa@kernel.org>
-Cc: John Fastabend <john.fastabend@gmail.com>
-Cc: KP Singh <kpsingh@kernel.org>
-Cc: Martin KaFai Lau <martin.lau@linux.dev>
-Cc: Masami Hiramatsu <mhiramat@kernel.org>
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: Matt Bobrowski <mattbobrowski@google.com>
-Cc: Song Liu <song@kernel.org>
-Cc: Stanislav Fomichev <sdf@fomichev.me>
-Cc: Steven Rostedt <rostedt@goodmis.org>
-Cc: Yonghong Song <yonghong.song@linux.dev>
-Cc: bpf@vger.kernel.org
-Cc: linux-trace-kernel@vger.kernel.org
-Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-Acked-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-Acked-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://lore.kernel.org/r/20250129084751.tH6iidUO@linutronix.de
-Signed-off-by: Petr Pavlu <petr.pavlu@suse.com>
-Stable-dep-of: 3d6bc938760f ("bpf: Reject kprobe_multi links on coming modules")
+    module load                         kprobe_multi link
+    ===========                         =================
+    complete_formation()
+      mod->state = MODULE_STATE_COMING
+                                        bpf_kprobe_multi_link_attach()
+                                          get_modules_for_addrs()
+                                            try_module_get()
+    do_init_module()
+      mod->init() fails
+      free_module()
+                                        bpf_kprobe_multi_link_release()
+                                          module_put()
+                                            /* use after free */
+
+The fix used here is to pin a module only once it is live, as
+btf_try_get_module() does.
+
+Fixes: e22061b2d309 ("bpf: Take module reference on kprobe_multi link")
+Signed-off-by: Chris Mason <mason@kernel.org>
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://patch.msgid.link/20261203202617.31741-3-mason@kernel.org
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/trace/bpf_trace.c | 24 +++++++++++++-----------
- 1 file changed, 13 insertions(+), 11 deletions(-)
+ kernel/trace/bpf_trace.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
-index ac5799de7fc33..5de91891f8945 100644
+index 5de91891f8945..cc6a8862adc75 100644
 --- a/kernel/trace/bpf_trace.c
 +++ b/kernel/trace/bpf_trace.c
-@@ -2338,10 +2338,9 @@ void bpf_put_raw_tracepoint(struct bpf_raw_event_map *btp)
- {
- 	struct module *mod;
- 
--	preempt_disable();
-+	guard(rcu)();
- 	mod = __module_address((unsigned long)btp);
- 	module_put(mod);
--	preempt_enable();
- }
- 
- static __always_inline
-@@ -2926,18 +2925,21 @@ static int get_modules_for_addrs(struct module ***mods, unsigned long *addrs, u3
- 	u32 i, err = 0;
- 
- 	for (i = 0; i < addrs_cnt; i++) {
-+		bool skip_add = false;
- 		struct module *mod;
- 
--		preempt_disable();
--		mod = __module_address(addrs[i]);
--		/* Either no module or we it's already stored  */
--		if (!mod || has_module(&arr, mod)) {
--			preempt_enable();
--			continue;
-+		scoped_guard(rcu) {
-+			mod = __module_address(addrs[i]);
-+			/* Either no module or it's already stored  */
-+			if (!mod || has_module(&arr, mod)) {
-+				skip_add = true;
-+				break; /* scoped_guard */
-+			}
-+			if (!try_module_get(mod))
-+				err = -EINVAL;
+@@ -2935,7 +2935,10 @@ static int get_modules_for_addrs(struct module ***mods, unsigned long *addrs, u3
+ 				skip_add = true;
+ 				break; /* scoped_guard */
+ 			}
+-			if (!try_module_get(mod))
++			/* A failed load frees the module despite references */
++			if (module_is_coming(mod))
++				err = -EBUSY;
++			else if (mod->state != MODULE_STATE_LIVE || !try_module_get(mod))
+ 				err = -EINVAL;
  		}
--		if (!try_module_get(mod))
--			err = -EINVAL;
--		preempt_enable();
-+		if (skip_add)
-+			continue;
- 		if (err)
- 			break;
- 		err = add_module(&arr, mod);
+ 		if (skip_add)
 -- 
 2.53.0
 
