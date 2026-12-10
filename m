@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917933;
-	b=rWT7RXVBUCIxTlNxZNWuZ2xc85WIh6pDrVgNG8NGWDn8jSvE/W5+AB/oMnd0AC4PpKTQ
-	 p8UdNSTX9Ncpu96bmYjrxN7UP3Dwh/BIaaf4QIXWLUkcNkHm6juWWeO/A9ReqN3h4foO8
-	 DTZMcI+j3NB5a+Xk9xO3O8FwNtnz19AytPqWll2E/ZgBzxe0Vd7SzGp3iDPXBaOMA1qnv
-	 /aAcNAxisWM7HXcuA408xIFztjaoXW/QDIe/EmZV9OWxoevu8e7Ivjgun6Ba1krkbfNRv
-	 sWDky6Xsq7TPF2qPmDlONgGsii2JkqDREMH0anMUipOkGX01X5Lk4fcnh8E5tuemr9w==
+	t=1796917936;
+	b=ivBszw1I+WOgyC07AfGkgzvNkatlfX4ZBRezID2OMf27GyoGnYRpTIXhk5GeGnqq7Gj7
+	 fuNfxLW0IPLp/uIPsd5HJzPSuzHA+CT5jMvMsipdcbGAbcs6pddijfeeEt/OUHLD2FZs+
+	 bIR75pR9Ll4J6fPVLj4kEH+16p2bFo4FysJQJ5uaZg5VY/SUmuxbYNa6wPWJoxMBOPzSg
+	 YgyWRXouMemUH1IxogLC+Y0rZ33ngo0zR2ZTT+qZKqj4mNKIoAOhqGKZWP8wUJahGiiNH
+	 REGfiymZPry8xVgT3xxCSF4APLd7avT9dtIcZIMuL0gFCGxsh3Jc+Mg1/UDL7oqCjyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917933;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917936;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=um2NHBPwVS2BI/WDMGMYHxGSB2y7QHMDYVD6of2PzdU=;
-	b=fjWWjnvxdimUXQYxbimGIGt4Ne5ijUSzVKHWzz5OZGSnt8NHr+/tdseKDNs0dhbGA4Q+
-	 LfClpMhzvHKi9S/SdKcD5K9/JiKebN+uJd3VzxMPxKheGEQnLaxt8m666VyV88CGy3T6A
-	 F9CmIJIJm/lX/jT7G71lpJC4zi0apENHkhAnpar+iur48aKsTDerX6KPq6biZj9LuEi3C
-	 bdxPYt9VGU32eeYyAO/Q7dD7DCBISkk4R7ejGhE6KV0oYTgzvpxciNDKfYGsUL+jBJ+y3
-	 hageIfwQmm2ITqgFqRT9x8P1keri62JROFVs4EZmDRuC7Mq5cwglJa37XV55uwokCUw==
+	bh=1lSRm6n1vqkxjb79NJ+d8bwk2gHWslEZ0VAmKQa4TdA=;
+	b=VXw6vch/6wmCAWL5sKzYIoaSrW3mFJODTtL5FKFn0t+DkcnTLG8Z6A/Owrkk200zvfYk
+	 yKyHHXCPf5nWXR0nQ4+Bvawy2MVjGFEgjaHopftYFDPrLlepW8qRerSFhxmOJq3wgo33f
+	 50J+YLenOi9h3HSmS7NW25THVxh0JabQGbT5kC8Pxky7LkDilrLgXttETuQo0NMpgMBo9
+	 PottWBR9SKsjnNsooOHwZel8XWims74ek40kgBntXNjRLeVhtzVWD1dYbBL+SWFJ9nFMK
+	 P+4yBHZb5fef76LrG80/BUzYZBDTEPTyhCZpjKnCd7UENMyzqvcgut+F+ndHMlnouwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W4arKwox;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="eAKLr/sH";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 728D7606A31A;
-	Thu, 10 Dec 2026 15:52:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED0CC606A31D;
+	Thu, 10 Dec 2026 15:52:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W4arKwox
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A8DB1F0092B;
-	Thu, 10 Dec 2026 15:52:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eAKLr/sH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F1CE1F0092B;
+	Thu, 10 Dec 2026 15:52:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917933;
-	bh=um2NHBPwVS2BI/WDMGMYHxGSB2y7QHMDYVD6of2PzdU=;
+	s=korg; t=1796917935;
+	bh=1lSRm6n1vqkxjb79NJ+d8bwk2gHWslEZ0VAmKQa4TdA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=W4arKwoxPATdycfJ8r9uCfF3DL0xXdMcynApmg35+hONt6qw9IiHO7vNLqQkNM+Xo
-	 eShOtMIdTyT5XcTOsX6rpjOot90zwK1uNFBIwvw0cV2INoWCa6XeD6kF0UcyOgJJuj
-	 S5dscYtKdHuqBDxWnwMC3Qu8dGiSjwY3RJDkiwWk=
+	b=eAKLr/sHS6EFauwr7MD6sj4zpDtUrjTGKul/+RWYZoIPRa+s8JuLe6ytm1vCa0L6/
+	 l3dP6kcrNLnnEfEUczIYvBdNmPKf3EgcKX2T0c+tBNHSGTnJ8NorVyceUg0Q4cogZp
+	 v6Mpg3M1rGozh0bY/a6cmvjiKoUP6h4fL7HHAzQM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	David Carlier <devnexen@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>
-Subject: [PATCH 6.1 406/443] tracing/filters: Fix glob matching on zero size string fields
-Date: Thu, 10 Dec 2026 14:40:09 +0100
-Message-ID: <20261210134030.854432634@linuxfoundation.org>
+	yong liu <pkfxxxing@gmail.com>,
+	"Martin K. Petersen (Oracle)" <mkp@kernel.org>
+Subject: [PATCH 6.1 407/443] scsi: target: core: Disable protection processing for zero-block transfers
+Date: Thu, 10 Dec 2026 14:40:10 +0100
+Message-ID: <20261210134030.880434188@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -67,43 +67,51 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: David Carlier <devnexen@gmail.com>
+From: yong liu <pkfxxxing@gmail.com>
 
-commit 83d6d1287410333dccad24573cbfb1c99b260e44 upstream.
+commit 6b745a4ae88a38871421eef2fd995cd308abce0a upstream.
 
-The "buf" field of the ftrace print event is a char[] of size zero,
-and filter_pred_string() passes that size as the length. The regex
-callbacks take a zero length as a NUL-terminated string of unknown
-length, but since regex_match_glob() was switched to glob_match_len()
-it treats it as an empty string, so a glob never matches:
+A READ(10) with its TRANSFER LENGTH field set to zero on a PI-enabled LUN
+can select TARGET_PROT_DIN_STRIP while leaving cmd->prot_length at
+zero. transport_generic_new_cmd() then allocates an empty protection
+scatterlist, causing a target-side Oops, which can also lead to
+use-after-free during subsequent iSCSI connection cleanup. A logged-in
+iSCSI initiator can trigger this on a FILEIO LUN with protection
+information enabled.
 
-  # echo 'snapshot if buf ~ "st*r*"' > events/ftrace/print/trigger
-  # echo start > trace_marker
+After validating PROTECT, reset the protection operation, type and checks
+for zero-block commands in sbc_check_prot(). This avoids the empty
+allocation and prevents backends and fabrics from selecting PI processing
+without a protection payload. Preserve the existing data-length adjustment
+for commands carrying PI over the wire.
 
-Use glob_match() when the length is zero.
+The issue was discovered and fixed by Qihoo 360's Tulongfeng multi-agent
+system.
 
+Fixes: 5835812f13e5 ("target: ensure se_cmd->t_prot_sg is allocated when required")
 Cc: stable@vger.kernel.org
-Fixes: 0a6070839b1e ("tracing: Prevent out-of-bounds read in glob matching")
-Link: https://patch.msgid.link/20261126215220.1205315-1-devnexen@gmail.com
-Signed-off-by: David Carlier <devnexen@gmail.com>
-Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
+Signed-off-by: yong liu <pkfxxxing@gmail.com>
+Link: https://patch.msgid.link/20261111030544.1216434-1-pkfxxxing@gmail.com
+Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/trace/trace_events_filter.c |    4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/target/target_core_sbc.c |    6 ++++++
+ 1 file changed, 6 insertions(+)
 
---- a/kernel/trace/trace_events_filter.c
-+++ b/kernel/trace/trace_events_filter.c
-@@ -976,6 +976,10 @@ static int regex_match_end_dynstr(char *
+--- a/drivers/target/target_core_sbc.c
++++ b/drivers/target/target_core_sbc.c
+@@ -718,6 +718,12 @@ sbc_check_prot(struct se_device *dev, st
+ 	if (sbc_set_prot_op_checks(protect, fabric_prot, pi_prot_type, is_write, cmd))
+ 		return TCM_INVALID_CDB_FIELD;
  
- static int regex_match_glob(char *str, struct regex *r, int len)
- {
-+	/* Zero is reserved for a NUL-terminated string of unknown length. */
-+	if (!len)
-+		return glob_match(r->pattern, str);
++	if (!sectors) {
++		cmd->prot_op = TARGET_PROT_NORMAL;
++		cmd->prot_checks = 0;
++		pi_prot_type = TARGET_DIF_TYPE0_PROT;
++	}
 +
- 	return glob_match_len(r->pattern, str, len) ? 1 : 0;
- }
+ 	cmd->prot_type = pi_prot_type;
+ 	cmd->prot_length = dev->prot_length * sectors;
  
 
 
