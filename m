@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910715;
-	b=ua0LPRCZgXz2BSb/Fd83tW8S72su2zKwXhyFIGVkwLCgsPqIbDqwS7044u/9DjsIkFeJ
-	 dxjBtmiGdR6kXVuxA+SJs7zMIW3eun+/IfLM4TLEe6CNZZ9KW3qwKnNQKGsxb4mc/Btfq
-	 2kYzx0Wq7WBraoxko18wpJ3mT89Qq9uGdEK+sxOxaL+t7dPv+kyue+KrpbaQ9DPN5dFD5
-	 P9xgbAd322BYVjftfvkPKdDWZWn27CEIINvtZBQDLV4qPCz7c01whkV34WVVfGqlI5GMk
-	 SS//LiHLQ8D3pvo5jSVt9PjWYkr+mnXozjtNt85ywHcprwq7FXqhyFDJXW01SmaWmvA==
+	t=1796910717;
+	b=AA9HXm4yGnvh9PGEQ3mUbMXufxCpqtSLUBfXi/ZGhEh0LYlUb0XHdoxA20rAupuEOS+U
+	 6DHZSJ220d+T4WnGOml4r2SnzIHYeA6Lm2HHJALwAD7RJz46O3sXiDTmfFxGxF0Zr+wlr
+	 5KqD7ZQ89j6K/5L8OuWaVKhK2JZmfABxISIkwG8CgQcH/LgkZRErNO74e/MqS7ql4x3Gv
+	 wBrHVkj3NfJVECNSKlnkv8idIGRoDet3ABvpEpejIJtrW49FX4cXT1gsoRuheC61w8mSb
+	 K0zrHt4ZOC7q6JQ+8Ew34pFsbmHV8aX0nRQUVCG0JT7VU0I4lS4tbLJzlLkSzxDVDfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910715;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910717;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=iPTQcnDsGE+xq4WB36/Dz97q2ZdZRTinsC6JnVtBQto=;
-	b=x/61TpbsiclH2mlStMEjafZafwTAdrCPr/I7LOveeUaAH4R7JKHlwoWAwNJoM6S9o5ZG
-	 nXYpVextj9hBwiTQntk/8vV3xEBPXh+PYf14BMkytIt8KgC637KIOeu1zWPmFTaujAcnf
-	 g+GwMjkQ+k1vE4te7BgNrkJBPtZY1hOAOTMUAevvgRctpTLhPg4wW7C9jAxCykUZHmYMb
-	 vAbNmAJtapM39PXaY3NTyy1K+r4WbESLzz8txeyEPW+Vbl12Uu/DTx0EgLZEeRIEDAGJP
-	 effY8y1a+8LV8YHeBaGE8Be5E0IAU19mzmiIGM00UE3cLOTQcJWPcoiptYtdWePeXTA==
+	bh=kYotNVJiepI6xqoX0W/j3sDvc9uIgyYnAwYY45CnrWg=;
+	b=M9tTB+CvM5W2m/PLyJIbHjDSFPRJRAIAV+RxNf/WS6LAKtsLUrQgEcR2Pe0q6Va6Bc52
+	 9pOC8QAbHhSD0K/e6EbSi/HmJ85w/3RMebmFOn1Md+ZF7X0NrjZYjs5M4eNdVuJU9yyXP
+	 /qAntNLvbS2QSa0U9H9IfSUuv33+WyyC4FF3A5BrKRTJl7tHjCdFZfVXk7x9SOpzXQ3FL
+	 MeeB1M4KdG3Vls2/Iydu/jWFAYT6E3Lll0CDvjVSHwyy6hujBmq9IezWcyyHL1baNpGOC
+	 z5X2gezZ6K6BzOZqZ+y+F8w7QSAet9JuVC8qo9fQIkOZ3s7HMhkgwDdA//pmLJSKTvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="nbRh/GH/";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WOEfV9Mp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E81BD606A31A;
-	Thu, 10 Dec 2026 13:51:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CED2606A31A;
+	Thu, 10 Dec 2026 13:51:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nbRh/GH/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 102431F0092B;
-	Thu, 10 Dec 2026 13:51:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WOEfV9Mp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C40871F0092B;
+	Thu, 10 Dec 2026 13:51:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910714;
-	bh=iPTQcnDsGE+xq4WB36/Dz97q2ZdZRTinsC6JnVtBQto=;
+	s=korg; t=1796910717;
+	bh=kYotNVJiepI6xqoX0W/j3sDvc9uIgyYnAwYY45CnrWg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nbRh/GH/hCd/8WACUpApNu7GMD6OKT1JqYzhjMbXQ7Yuegrg2INcOTxHPm2vHJMY/
-	 jetAeiipbGpiucd/nRZsm6QAf0tvP4WzDN+8UbQ07l0BV1Jdgx7lbWZgLr2tbnOYM/
-	 eKueCbwzPtxMAXjbWvj4E3TsgpKo85aUrvo83y/M=
+	b=WOEfV9MpYtuaueKX0rea//xN0R798LWSw0i3Kg5ElCP4TDDBh05dK0BDlFwn8db4V
+	 mrBlhZlI8Fk1Vl9Z+anMjeiGDMM/zuHOuNpDmWi0blrq7al1Sy0pgwSH2Slu32NV7H
+	 lun+Swe1XZUZvZdaMHHIrxbjGseelnXTDYL8h7k4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Qu Wenruo <wqu@suse.com>,
-	Filipe Manana <fdmanana@suse.com>,
+	Naohiro Aota <naohiro.aota@wdc.com>,
+	Yifan Feng <evanfengff@gmail.com>,
 	David Sterba <dsterba@suse.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 212/509] btrfs: tracepoints: fix wrong order when printing extent map type
-Date: Thu, 10 Dec 2026 14:35:59 +0100
-Message-ID: <20261210134028.988901794@linuxfoundation.org>
+Subject: [PATCH 7.3 213/509] btrfs: tests: zoned: fix NULL check of the active bitmap
+Date: Thu, 10 Dec 2026 14:36:00 +0100
+Message-ID: <20261210134029.014790735@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -69,37 +70,40 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Filipe Manana <fdmanana@suse.com>
+From: Yifan Feng <evanfengff@gmail.com>
 
-[ Upstream commit 059a83670a1e626ca5a44b9f055e4323638a47d8 ]
+[ Upstream commit cde01af6605bad329823b4f073ba3076ff82dec2 ]
 
-If the type is >= EXTENT_MAP_LAST_BYTE we have to print a symbolic string
-defined by __show_map_type(), otherwise we should print "-", however the
-logic is inverted in the show_map_type() macro, so fix the order.
+test_load_zone_info() allocates the active bitmap with bitmap_zalloc()
+but then tests zone_info, which was already checked a few lines above.
+A failed allocation is not detected, and the NULL bitmap is then used
+by __set_bit() and by btrfs_load_block_group_by_raid_type().
 
-Fixes: 1abe9b8a138c ("Btrfs: add initial tracepoint support for btrfs")
-Link: https://sashiko.dev/#/bug/linux-3be22632-2176-447b-b5bc-5906fba873a8
+Check the active bitmap instead.
+
+Fixes: 1ba19a6ea9f2 ("btrfs: tests: zoned: add tests cases for zoned code")
 Reviewed-by: Qu Wenruo <wqu@suse.com>
-Signed-off-by: Filipe Manana <fdmanana@suse.com>
+Reviewed-by: Naohiro Aota <naohiro.aota@wdc.com>
+Signed-off-by: Yifan Feng <evanfengff@gmail.com>
 Signed-off-by: David Sterba <dsterba@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/trace/events/btrfs.h | 2 +-
+ fs/btrfs/tests/zoned-tests.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/include/trace/events/btrfs.h b/include/trace/events/btrfs.h
-index 6ecfab97c1a90..dd862d1f2a2cb 100644
---- a/include/trace/events/btrfs.h
-+++ b/include/trace/events/btrfs.h
-@@ -336,7 +336,7 @@ DEFINE_EVENT(btrfs__inode, btrfs_inode_evict,
- 		{ EXTENT_MAP_INLINE,	"INLINE"	})
+diff --git a/fs/btrfs/tests/zoned-tests.c b/fs/btrfs/tests/zoned-tests.c
+index 2bc3b14baa410..bb99692104442 100644
+--- a/fs/btrfs/tests/zoned-tests.c
++++ b/fs/btrfs/tests/zoned-tests.c
+@@ -65,7 +65,7 @@ static int test_load_zone_info(struct btrfs_fs_info *fs_info,
+ 	}
  
- #define show_map_type(type)			\
--	type, (type >= EXTENT_MAP_LAST_BYTE) ? "-" :  __show_map_type(type)
-+	type, (type >= EXTENT_MAP_LAST_BYTE) ? __show_map_type(type) : "-"
- 
- #define show_map_flags(flag)						\
- 	__print_flags(flag, "|",					\
+ 	active = bitmap_zalloc(test->num_stripes, GFP_KERNEL);
+-	if (!zone_info) {
++	if (!active) {
+ 		test_err("cannot allocate active bitmap");
+ 		return -ENOMEM;
+ 	}
 -- 
 2.53.0
 
