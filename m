@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910842;
-	b=r0XlDA+XtWv+1Zxbsh1JAxdyCqFpSav0JMuRXKxBFDNtKAFZtXCZatP0l1KubY9Tkn7l
-	 S16YxiilY4lO+QzD7RjJs13QdlwXIG3JkuOmYednEX1sewfFXWsGK+ajCfYgpNok1JksA
-	 SMAn/hz9AnQZru+5C21GREMAp/bdRcrbwxeAWsW/LjPqpV+9Tk/Yx8wVB/0B7gH7Zom7t
-	 T5uVzHjQW+PcCLpaiSSyls7QMyTUOC2x20osAIYU3uwTVmmhT2Myh/VRGCOzUevRNpYyW
-	 66GWqRnVTzmo8PyId22wMWAKUwWg/lZcPV/sAgSuQyxFKC47fnp75a6Iy7bFsDC/v9g==
+	t=1796910845;
+	b=azLjtb273XVOVez99jRvkqcgROF09EgCskerrZE8I7pWtdc0BdRZmnFowCyn85OnNfc5
+	 7ciGhAr9OfXb/TW8W75DUHAIfl5aqdDmaNuifQocIHWvCf8d14OFovXO3cv7i3f0NvhQK
+	 5PjNZEHzr6NoiO//0jt6SymXU8rB4Yye8EZSrEB95erwC16gdf1AQOl4oGLHPNNAUR7KN
+	 HaE3DQxKDYQPF2Ofino7r5V+NO2U5K7tQBwMEJPkU9JJ2xGhJ4CIx48ncxgNn4qjU/G+3
+	 TNTTh1JFCYPHibD274K9y9ARzmELImchVf2kWRC4NS52NEHyELxcr3AvyQkIXMrIFmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910842;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910845;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=OHZVDxI4ZowM5ASk2HYq8Vl0eaX7EXGCAeKZdcxGESw=;
-	b=drq+Mb6XBbj+UagyfzwhnaglpHxA/xF8SSbKU07omI4223j2U3PrOk1qWojob+8ZRrZy
-	 nrwMpAr9SO+yp/VhfpF1AR2aUm0VvOuybG/OBa9zKa5hSMtQhjJOdeevila9Pls6Ihi1s
-	 oP2JNkHMOxx38wlfWkBS2SNhr1PONnRfvzGQPP2TzkYMmECvtwBcyG4+wFMfiOGJXumuU
-	 +bsWwk/kXR/f3ujYfLRL6wP2SJZVL0BIQNC+3fSDni9/cWoeTRZmKclzJu0s8nXT+c+a7
-	 YfJwyk5vuzvSjx0paXtUtlaw1gilZofvVD4oQlGIfJep9Vvz0P1XkuUqON6/EiC5ycQ==
+	bh=PT9PcyaMDmZO/miUnOrEh6kUEoQt9rpPjg8hfTzjT3c=;
+	b=Mg2sn5UWmLOAcRcVyhevEBu32O4qNs2cmz2EXsFYn+GOmYJy+HFZULcPkSRAiVpeBceD
+	 0kASpBs7HmFnHgfoZHi0zwok/T8hPXUlOW6z4woswDekDloUIVcgdte3JdfO30DxZ13lV
+	 SFYLyi/Tli4z+5JZshtP/eN9JIpbVMpXKnSRmZE62Ecvq00STicxKweBaJZAC4XX1SkbW
+	 K03kO/9aVh4YW8PpMKmTh9miu3FvHcCNPz448jVR+yvm309YiKg7zJOaMstMuqK5Ts9ou
+	 F2mWolHUdJ4i0UWZ5665WaESFJ/0tw820dv+WMNrGMOsB250NyFRc5u8x8qokAF0aSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yzn999Gp;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=L4x05zAU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD0E8606A31A;
-	Thu, 10 Dec 2026 13:54:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDDC5606A325;
+	Thu, 10 Dec 2026 13:54:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yzn999Gp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4839F1F0092B;
-	Thu, 10 Dec 2026 13:54:02 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=L4x05zAU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5AFF1F00A04;
+	Thu, 10 Dec 2026 13:54:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910842;
-	bh=OHZVDxI4ZowM5ASk2HYq8Vl0eaX7EXGCAeKZdcxGESw=;
+	s=korg; t=1796910845;
+	bh=PT9PcyaMDmZO/miUnOrEh6kUEoQt9rpPjg8hfTzjT3c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=yzn999GphY2jwOANAHRVCtSv+Vg61uU9BoXpoTBMhi9yzOaEEwxIgv69DucG/9nI0
-	 KoetPs1P32U9afuQkDV222K8nFol8KUn66qtmgNw0aSMBCuMAvYan7zDXM3LnlcMss
-	 av4vczlOwOm/SwWmnHknG6ucbIsPE0PghzD4X8AA=
+	b=L4x05zAUR1Fnx+qleC9tzSapgag2fZNk5du+8Da0i5SzJ9d87TD2tikKp7uzjS6Rr
+	 3fsgvbq9B9Sr4X2rt1BSCGpi6fxY5HJIvmJzLJEdrldXvrinN96Wf75IVE/iquftlA
+	 Q3oarl04qnlpF2W0pJD8cqRpHPIuJBNaDIFN4zpY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
+	Jamal Hadi Salim <jhs@mojatatu.com>,
+	Eric Dumazet <edumazet@kernel.org>,
 	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 257/509] tcp: fix CA module refcount underflow in tcp_v4_syn_recv_sock()
-Date: Thu, 10 Dec 2026 14:36:44 +0100
-Message-ID: <20261210134030.182210535@linuxfoundation.org>
+Subject: [PATCH 7.3 258/509] net/sched: fq_pie: clear memory_usage and flow backlog in fq_pie_reset()
+Date: Thu, 10 Dec 2026 14:36:45 +0100
+Message-ID: <20261210134030.209894260@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -69,107 +69,54 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
+From: Eric Dumazet <edumazet@kernel.org>
 
-[ Upstream commit 431f957cb67c29426cd056bb2f3bbcbedb01c314 ]
+[ Upstream commit 911e929f07d35d4ec1727256c6b8b5ddeaf74a86 ]
 
-Issue found by sashiko [1].
+fq_pie_reset() frees all queued packets but does not update
+q->memory_usage, which is only decremented in fq_pie_qdisc_dequeue().
 
-tcp_v4_syn_recv_sock() creates the child with tcp_create_openreq_child(),
-which inherits icsk->icsk_ca_ops from the listener without taking a
-reference. The reference is only taken later in tcp_ca_openreq_child().
-If inet_csk_route_child_sock() fails in between, we go to put_and_exit
-and tcp_done() ends up in tcp_cleanup_congestion_control(), which puts
-the reference unconditionally. The one dropped belongs to the listener.
+After each reset of a non-empty qdisc (dev_deactivate(), parent purge),
+the memory_usage reported in tc statistics is too high, and once it
+exceeds memory_limit the overmemory counter is incremented for every
+enqueued packet.
 
-Seen with a listener using bbr (built as a module) and TCP_DEFER_ACCEPT:
-make the route to the client prohibited once the handshake is done, then
-let the client send data.
+Clear q->memory_usage like fq_codel_reset() does.
 
-  WARNING: kernel/module/main.c:969 at module_put.part.0+0x97/0x160, CPU#1: swapper/1/0
-  Modules linked in: tcp_bbr(OE)
-  RIP: 0010:module_put.part.0+0x97/0x160
-  Call Trace:
-   <IRQ>
-   module_put+0x13/0x30
-   tcp_cleanup_congestion_control+0xae/0xe0
-   tcp_v4_destroy_sock+0x103/0x360
-   inet_csk_destroy_sock+0xb7/0x1e0
-   tcp_done+0x146/0x1e0
-   tcp_v4_syn_recv_sock+0x73a/0x9f0
-   tcp_check_req+0x351/0x1130
-   tcp_v4_rcv+0xe82/0x22e0
-   ip_protocol_deliver_rcu+0x5f/0x340
-   ip_local_deliver_finish+0x19f/0x3a0
-   ip_local_deliver+0xc9/0xf0
-   ip_rcv+0x1b1/0x1c0
-   __netif_receive_skb_one_core+0xc4/0xe0
-   __netif_receive_skb+0x23/0xb0
-   process_backlog+0x27a/0x950
-   __napi_poll.constprop.0+0x61/0x2c0
-   net_rx_action+0x372/0x800
-   handle_softirqs+0x109/0x570
-   </IRQ>
+Also clear flow->backlog, as fq_pie_timer() keeps feeding it to
+pie_calculate_probability() for flows that no longer hold packets.
 
-Options considered:
- 1. Take the reference in tcp_create_openreq_child(), see the diff below
-    the "---". It adds a get/put pair on the passive open path.
- 2. Point the child at tcp_reno (built in, no owner) on this error path,
-    so the put becomes a no-op. It works but looks odd.
+Found by code inspection (AI review) while looking at an unrelated
+syzbot KCSAN report in fq_pie_reset(), not reproduced.
 
-Instead, clear icsk_ca_ops on this error path and make
-tcp_cleanup_congestion_control() skip a socket without a CA.
-
-[1] https://sashiko.dev/#/message/20260606095014.2531B1F00893%40smtp.kernel.org
-
-Fixes: 81164413ad09 ("net: tcp: add per route congestion control")
-Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
-Link: https://patch.msgid.link/20261124062625.264148-1-jiayuan.chen@linux.dev
+Fixes: ec97ecf1ebe4 ("net: sched: add Flow Queue PIE packet scheduler")
+Cc: Jamal Hadi Salim <jhs@mojatatu.com>
+Signed-off-by: Eric Dumazet <edumazet@kernel.org>
+Reviewed-by: Jamal Hadi Salim <jhs@mojatatu.com>
+Link: https://patch.msgid.link/20261123184602.386372-1-edumazet@kernel.org
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv4/tcp_cong.c | 3 +++
- net/ipv4/tcp_ipv4.c | 5 ++++-
- 2 files changed, 7 insertions(+), 1 deletion(-)
+ net/sched/sch_fq_pie.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/net/ipv4/tcp_cong.c b/net/ipv4/tcp_cong.c
-index e3f462f161dd6..0f99405a78b11 100644
---- a/net/ipv4/tcp_cong.c
-+++ b/net/ipv4/tcp_cong.c
-@@ -271,6 +271,9 @@ void tcp_cleanup_congestion_control(struct sock *sk)
- {
- 	struct inet_connection_sock *icsk = inet_csk(sk);
+diff --git a/net/sched/sch_fq_pie.c b/net/sched/sch_fq_pie.c
+index 5982847df8f85..a5e2a83efb679 100644
+--- a/net/sched/sch_fq_pie.c
++++ b/net/sched/sch_fq_pie.c
+@@ -547,10 +547,12 @@ static void fq_pie_reset(struct Qdisc *sch)
+ 		/* Removes all packets from flow */
+ 		rtnl_kfree_skbs(flow->head, flow->tail);
+ 		flow->head = NULL;
++		flow->backlog = 0;
  
-+	if (!icsk->icsk_ca_ops)
-+		return;
-+
- 	if (icsk->icsk_ca_initialized && icsk->icsk_ca_ops->release)
- 		icsk->icsk_ca_ops->release(sk);
- 	icsk->icsk_ca_initialized = 0;
-diff --git a/net/ipv4/tcp_ipv4.c b/net/ipv4/tcp_ipv4.c
-index a58cc080fc9c5..d9a7acdbb1027 100644
---- a/net/ipv4/tcp_ipv4.c
-+++ b/net/ipv4/tcp_ipv4.c
-@@ -1732,7 +1732,7 @@ struct sock *tcp_v4_syn_recv_sock(const struct sock *sk, struct sk_buff *skb,
- 	if (!dst) {
- 		dst = inet_csk_route_child_sock(sk, newsk, req);
- 		if (!dst)
--			goto put_and_exit;
-+			goto clear_ca_and_exit;
- 	} else {
- 		/* syncookie case : see end of cookie_v4_check() */
+ 		INIT_LIST_HEAD(&flow->flowchain);
+ 		pie_vars_init(&flow->vars);
  	}
-@@ -1789,6 +1789,9 @@ struct sock *tcp_v4_syn_recv_sock(const struct sock *sk, struct sk_buff *skb,
- exit:
- 	tcp_listendrop(sk);
- 	return NULL;
-+clear_ca_and_exit:
-+	/* newsk holds no reference on the inherited CA yet. */
-+	inet_csk(newsk)->icsk_ca_ops = NULL;
- put_and_exit:
- 	newinet->inet_opt = NULL;
- 	inet_csk_prepare_forced_close(newsk);
++	q->memory_usage = 0;
+ }
+ 
+ static void fq_pie_destroy(struct Qdisc *sch)
 -- 
 2.53.0
 
