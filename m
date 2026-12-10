@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917357;
-	b=vKmQby3XV9n2nReX2LCvPQaIOzbaURUPUDfVb1lV4iFBP2LARFN+ZCWrYAQomUhYTnYf
-	 DjEsmTsllPeOuGQv0zvKjt/nq/Ju5u3RDl2VxBRAHDpT/lJQmky17p+4NK/2pNB3B8INE
-	 y7bOOUgih4CKeIsuK+Ucbq0AZZwLaa82pBB/WEIUUkEvtb+NryKEDynnXx0sbp/hwkADY
-	 qIQuzevRCSrX0XwQDdx1TkrsDgYnHluYCrjzlB5avwMugNCfwpXfBkEctGLYf5PTuC6tY
-	 bdT56B3BGb9IqGFIq04PccckI7ZkpDC9ypBU3+n2IDR5LvUQWdONuOtHRcpUtfFcBsA==
+	t=1796917360;
+	b=tpbs+4l8232NnnWnAUgIBE10geYlXzyUqEnw4G4fhe1u1x508yBUCfdntyn+JCTaFDgC
+	 F+NfkZ11d46n2pBJdHomsi0eGuIi07DPfgjuoeL816GMEYNReLOj2psZ/JhmIf+ZVHIUf
+	 gSZdbqoKDbEbplURSRZKwcrt4EKau59mPP0xqV7nOSxVkVVLGzHxo4gOXKSl5ik/nbRLQ
+	 xjBCa0srMessgncwEXRtSg4McVD9uviGAmthKDzlsGP3GrUk7hhokpeTx9HGa/1O1z8nv
+	 58P+35qXbuiKyb+a+XuIXTvXqSAkrz4YMeZU7T5tvHeNA37pCRaCM04s3J5QKNta5AQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917357;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917360;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=umhnJuKOhhDeJF0dDKJa7TJaJmau7aMgzBm9Rq3XvcQ=;
-	b=wRviC94puH0thJQnyktJldFkzfj8fiN81Vg/wJnVG1oh3cJnDaxwzfN7Txl6+wnyDu25
-	 zXHjaYzQVVVx+2f8QEJ2h2Q0mf8iEoDkVknR7gBgOzLYM75xRJck+HSo2Atay1eRdRSbO
-	 +iKy95J/v3ltxr4YxmKDchxMBmlfpmdef8FsG+zu6lrdetSY7DGkLaBBFjG+h3dr4FB5V
-	 VPT4nNr2YC2u22Ask5ZTr+988+3JmcWglw8DGO/woSg/HEkmVideBDuE6QEZfVEELsEEj
-	 d137+/Jh/hvRe3ckJwt6IX2hR5XuwaBtr2eb34PnrkKBTKklHT91/afR4KN3nbYbxdg==
+	bh=D8+o1LXnrRcWvaHL2SIIL9nX5KFt+h2kH0Wf72cPMOw=;
+	b=rDo2ZHIzGoyWAKzPmyKd5rjjhLKBZs2jmTGy5sEg56Z8Tt048sFK7DrfAvRlBM/hqNij
+	 L83fROl1Ds54sAFEl9F6kysGH2Wi9ioPK0UzhCfK2pVwmKdGsrbwpQnfju+wn+4UboPdP
+	 bSbDRsX8B+Ifin4ujji0ENzVgX7fRdd4rkc+xjmWprW/x8MKPE2fzjyDePu2XRxucggAU
+	 UXnPelzg49gFgEFhHlINWU0jaq5JMCx/mkU63rz7lxTLlUgyRhGgMeW1thW9oW8g6ys1R
+	 vqgoUGHxb+bJEqBOH+Z9cpVfPxS7JQ7b6BCxMDDRTUdgzlqmfIhcM4oyP3gQVn+JSkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NfKY9zww;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ERq+R3o0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4763D606A31A;
-	Thu, 10 Dec 2026 15:42:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 135DD606A32D;
+	Thu, 10 Dec 2026 15:42:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NfKY9zww
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9AFF81F0092B;
-	Thu, 10 Dec 2026 15:42:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ERq+R3o0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67A3A1F00936;
+	Thu, 10 Dec 2026 15:42:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917357;
-	bh=umhnJuKOhhDeJF0dDKJa7TJaJmau7aMgzBm9Rq3XvcQ=;
+	s=korg; t=1796917359;
+	bh=D8+o1LXnrRcWvaHL2SIIL9nX5KFt+h2kH0Wf72cPMOw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NfKY9zwwYnRzBnhzfvmMiPc93NScwZU5Xc75qIL1D0QcLCOZdaT3iDeCHaZIYTStF
-	 HIGl91N1cazXz45IoJSszXx3Bi7Q6WCq5uYtuqZGlt1HLyOHOXRckCnLy6oijJrUwh
-	 AvBT4MLpp2i36nwQP4bRYyhwDIsUcyqJUTcw0KA0=
+	b=ERq+R3o0BIo5mpqNCZ1PmgAL5vY5ocFkBXcaKqFRbm5hMHrD/6GOOH/JJqNXs1y0e
+	 WfU63CzGjKiasDex5XqtNvqW94nZ1uoZJWmz1yiO2J0qV0JU8RDxcKfx3jkw4h8D1G
+	 TQ+2I0T9LJD+ctQMNPtNHTbT/jxerrUpshu9VQwI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Vadim Fedorenko <vadim.fedorenko@linux.dev>,
-	James Hilliard <james.hilliard1@gmail.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 202/443] ptp: vclock: preserve missing hardware timestamps
-Date: Thu, 10 Dec 2026 14:36:45 +0100
-Message-ID: <20261210134025.501351231@linuxfoundation.org>
+Subject: [PATCH 6.1 203/443] bpf: Clamp the trace length before the skip test in stackid_init()
+Date: Thu, 10 Dec 2026 14:36:46 +0100
+Message-ID: <20261210134025.531477897@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -69,60 +67,59 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: James Hilliard <james.hilliard1@gmail.com>
+From: Alexei Starovoitov <ast@kernel.org>
 
-[ Upstream commit 63787dfd1b5ae720cc30dab5e66c8e4d81ff7391 ]
+[ Upstream commit a08ba2ab79dffd92c32d3f2dadfc7eba03625a2b ]
 
-Socket timestamp delivery converts hardware timestamps to a bound
-virtual clock before checking whether a hardware timestamp is present.
-A zero timestamp means that the packet has no hardware timestamp, but
-timecounter_cyc2time() can turn that zero into a nonzero virtual time.
-The socket then reports a hardware timestamp which was never supplied.
+stackid_init() gives a bucket of the stack map
+min(trace_nr - skip, max_depth - skip) trace entries. Here max_depth is the
+size of a bucket plus skip, but at most perf_event_max_stack. Context
+markers can make trace_nr larger than that, so the skip test can pass when
+max_depth < skip. Then 'max_depth - skip' wraps, and the kernel can write
+after the bucket.
 
-Return zero without conversion when the input timestamp is absent.
-This also covers skb_get_tx_timestamp(), which checks for an absent
-timestamp after the same conversion.
+Clamp trace_nr to max_depth before the skip test, as __bpf_get_stack_pe()
+does. The result changes only when skip >= max_depth. Then it is -EFAULT.
+Until now skip == max_depth could give the id of an empty trace.
 
-This was identified during review of virtual clock sampling changes.
+get_perf_callchain() releases the trace, so an NMI can change trace->nr.
+Use READ_ONCE() in bpf_get_stackid(), so the compiler reads it one time.
 
-Fixes: d7c088265588 ("net: socket: support hardware timestamp conversion to PHC bound")
-Reviewed-by: Vadim Fedorenko <vadim.fedorenko@linux.dev>
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
-Link: https://patch.msgid.link/20261026-ptp-vclock-sampling-v6-5-e705612541f1@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ sashal: Adjusted the kerneldoc comment hunk in ptp_clock_kernel.h for a context mismatch (missing colon after "Returns"); the code hunk is unchanged. ]
+Fixes: 23f852daa4ba ("bpf: Fix stackmap overflow check in __bpf_get_stackid()")
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://patch.msgid.link/20261101190535.1454146-3-alexei.starovoitov@gmail.com
+[ sashal: Applied the clamp-before-skip change inline in __bpf_get_stackid() because stackid_init() and stack_map_calculate_max_depth() don't exist here, with READ_ONCE() folded into the clamp. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/ptp/ptp_vclock.c         | 2 ++
- include/linux/ptp_clock_kernel.h | 2 +-
- 2 files changed, 3 insertions(+), 1 deletion(-)
+ kernel/bpf/stackmap.c | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/ptp/ptp_vclock.c b/drivers/ptp/ptp_vclock.c
-index 16c6eca5d2c16..84e103a951002 100644
---- a/drivers/ptp/ptp_vclock.c
-+++ b/drivers/ptp/ptp_vclock.c
-@@ -326,6 +326,8 @@ ktime_t ptp_convert_timestamp(const ktime_t *hwtstamp, int vclock_index)
- 	u64 ns;
+diff --git a/kernel/bpf/stackmap.c b/kernel/bpf/stackmap.c
+index 3de70a1578ca1..1568b05ca8b1a 100644
+--- a/kernel/bpf/stackmap.c
++++ b/kernel/bpf/stackmap.c
+@@ -229,14 +229,16 @@ static long __bpf_get_stackid(struct bpf_map *map,
+ 	u64 *ips;
+ 	bool hash_matches;
  
- 	ns = ktime_to_ns(*hwtstamp);
-+	if (!ns)
-+		return 0;
- 
- 	srcu_idx = srcu_read_lock(&vclock_srcu);
- 
-diff --git a/include/linux/ptp_clock_kernel.h b/include/linux/ptp_clock_kernel.h
-index 92b44161408ef..d0bce2fa92cd8 100644
---- a/include/linux/ptp_clock_kernel.h
-+++ b/include/linux/ptp_clock_kernel.h
-@@ -387,7 +387,7 @@ int ptp_get_vclocks_index(int pclock_index, int **vclock_index);
-  * @hwtstamp:     timestamp
-  * @vclock_index: phc index of ptp vclock.
-  *
-- * Returns converted timestamp, or 0 on error.
-+ * Returns: converted timestamp, or 0 if @hwtstamp is zero or on error.
-  */
- ktime_t ptp_convert_timestamp(const ktime_t *hwtstamp, int vclock_index);
- #else
+-	if (trace->nr <= skip)
+-		/* skipping more than usable stack trace */
+-		return -EFAULT;
+-
+ 	max_depth = map->value_size / stack_map_data_size(map) + skip;
+ 	if (max_depth > sysctl_perf_event_max_stack)
+ 		max_depth = sysctl_perf_event_max_stack;
+-	trace_nr = min_t(u32, trace->nr - skip, max_depth - skip);
++	/* the entry is released already, an NMI can change trace->nr */
++	trace_nr = min_t(u32, READ_ONCE(trace->nr), max_depth);
++	if (trace_nr <= skip)
++		/* skipping more than usable stack trace */
++		return -EFAULT;
++
++	trace_nr -= skip;
+ 	trace_len = trace_nr * sizeof(u64);
+ 	ips = trace->ip + skip;
+ 	hash = jhash2((u32 *)ips, trace_len / sizeof(u32), 0);
 -- 
 2.53.0
 
