@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916061;
-	b=E1Xn+OQtWeNaAHK7EzGMlKy43qTxK9WItlfooGWq/7ewaG+5XSGIJRxfSgLnaYok1VED
-	 59mLWsxqnzc8nrwCnGmfUSyryZzpukA+eZlKaxroge0+pGcE+3MUFM8SQCAHRzKcDMUvI
-	 FKMkWfJBNFfzDmU+OE+a769EmV8ld316ixs4tqEDA18dZWOhokXGSi+Q1Ohi3KzXEWVtC
-	 MmxPyOMLeOsoRYpPgs/uoffik6h6lRZ3+QVT2jS9lAuWF6snYrAe37pGcE4kMID77bBiQ
-	 SZKiAzzdso21zsgJ/TPXlyBchhKGlAyu18CV90dKUw/UxroJEE4JVbG7wuzFltSwBLQ==
+	t=1796916064;
+	b=kaGHklAZcFXPES129HkSoJOvMFgywnYF8AzJZs0zHHA2zGNQlJrKAoYTYgYb9PJ6rzEL
+	 1IKLbNkx8NT+odGeZBMjAcep2gU/tjF8E5hb43Z+51/7YmPGUxJf60wpy8V0RLFyX5fLY
+	 eGLdKtFn8r8JXiiQAhiKqXc2/ZQ2nH5VJFuWtFyaKTtKzPDx4JIQ0clImLwo6DRzXU5Uu
+	 LqHc3qwEyFZor8yE1/B1aPFhPa9dLoFyywB6zEFnoxUTBACvvJGMI1shP4AatIWLJOBn0
+	 j8y8fM166ZPVaMsg+0M//wqThXBiyg0IemcmxD5reugdnjuvcDu2LKR7/rfKGTn1YXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916061;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916064;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=bU+zDgfpeDy94OU1X2KziIIgvR6NVkzx0lvNLrgJctA=;
-	b=Beua5S5Haothn1pkDNMnNdDyXycsfrD0IW8hLYebC3nVIn6JGF1BG6TjnJ2tgPMarNBl
-	 VQ+tvPfCAXVDt8rmaJBeShdbyAYWq672Q6DU/RkYW/U7l3K22g9uEQzmlxo59DhpS5WOH
-	 ynh8t3er1BKROlIZEzUdlCd+W4LF051E4VFV3740cseBI5NtXSflsgVvmBLkuJnOjMNRI
-	 eGOicuMudA78+XFQmQjUO+ghE2/kk2G8X/H9FiHZxMNdegtv8P/apS7iEn/dDl7LhZsqi
-	 nQu736Rvm42dveqzaeKmaoBLEchUrbhQwpIYLMDeYELFTeaUaVaqkmDb/+zPr3bz/Wg==
+	bh=JJjzZ+wc3qIbVLZwRl73CE3Y7zH7ZV1DJ2DqFv4NpnM=;
+	b=w4SVDbgveD1B+dyyKMRmhVmX7VYcRpsgy6vgfm+gS+8MC1NRgxWx/WE+a77kKMrWDCZq
+	 j73NIUCpFtiQHo3CdCxL1KgwizfwIQihq3JvP3s8YpkFzFA5wXJbaOnTBmqmuYyFgx+W5
+	 kGC8zOi/BADPM4q8mOvRyiwhjTLHa4LhprCxL97Ou8nGHh47Vjs/7DqYdBPuilVxTVHNt
+	 H+vpOtBhCJJysYdnDNIEBSLRmhUtXes+FusxkEQz0ZSBvP0voKJY6Qu1iZBOPH/ZlPat8
+	 xNjN90glKkKWB5luHOvYRR17QSwg1dvkEcLxrhUuXTBk323deb+PTLtEZo7QvFIkQ1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oImAjoW2;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MGVCh7My;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 599F1606A31A;
-	Thu, 10 Dec 2026 15:21:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57615606A31A;
+	Thu, 10 Dec 2026 15:21:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oImAjoW2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A74101F0092B;
-	Thu, 10 Dec 2026 15:21:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MGVCh7My
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7C891F00A04;
+	Thu, 10 Dec 2026 15:21:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916061;
-	bh=bU+zDgfpeDy94OU1X2KziIIgvR6NVkzx0lvNLrgJctA=;
+	s=korg; t=1796916064;
+	bh=JJjzZ+wc3qIbVLZwRl73CE3Y7zH7ZV1DJ2DqFv4NpnM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oImAjoW2cS6jbEO/4zxtVgCsr4ja97MU0CJ3I380clgkOqPNAZgX5DzKewM1Qi/+b
-	 DSdAgSyM6Lrw6EYl+iyq8x3n7ps66RJS7zQJQZpMrLVS5bk2KdI8fRJfrW22uYwru2
-	 K6VqpPkydIDUBGBzqu3re0GiHzrgHL2iDpF5decs=
+	b=MGVCh7MyG5O4xSdTUc0XBR8JadKCPgFRporLB4GErqrvWpmYu9LpOb21rTI4YH/zu
+	 g4BaRD5hCa4xGrWWfUaNrFHBsmfnP1E/Izqq27aGI1iga617jGe85YblaBypn3jcxv
+	 npi7tF/cybOmy965vA70dLt63fajPzELbRZ28QDQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 247/502] bpf: Set a dst for test runs of lwt_in progs
-Date: Thu, 10 Dec 2026 14:36:35 +0100
-Message-ID: <20261210134029.760334220@linuxfoundation.org>
+Subject: [PATCH 6.6 248/502] bpf: Dont let lwt_in progs call into IPv6 when it is disabled
+Date: Thu, 10 Dec 2026 14:36:36 +0100
+Message-ID: <20261210134029.786028876@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -69,40 +69,48 @@ Content-Transfer-Encoding: 8bit
 
 From: Alexei Starovoitov <ast@kernel.org>
 
-[ Upstream commit c1ca06e48e8848743fd876a1dc6b0f57bc76d23e ]
+[ Upstream commit 95f1d5e4abb79fe85a54f7a46b41f297ce533c31 ]
 
-When an lwt prog runs on a route, the skb always has a dst. To push an SRH,
-bpf_lwt_push_encap() reads the device from this dst. But
-bpf_prog_test_run_skb() sets a dst for lwt_xmit progs only. Thus the helper
-dereferences a NULL dst in a test run of an lwt_in prog.
+With ipv6.disable=1, inet6_init() returns before it registers any pernet
+subsystem. Thus net->ipv6.devconf_all and net->ipv6.seg6_data stay NULL.
+IS_ENABLED(CONFIG_IPV6) only says that the code is built in.
+bpf_lwt_input_reroute() and bpf_push_seg6_encap() call into IPv6, but do
+not test ipv6_mod_enabled(). An lwt_in prog also runs with ipv6.disable=1,
+and skb->protocol == htons(ETH_P_IPV6) does not prove that IPv6 is enabled.
+Thus the kernel dereferences NULL and crashes.
 
-Set the same dst, ip6_null_entry, for lwt_in progs. When IPv6 is disabled
-or not built, their test run now fails with -EOPNOTSUPP too. An lwt_out
-prog cannot call this helper.
+Return -EAFNOSUPPORT before these calls if ipv6_mod_enabled() is false.
+BPF_LWT_REROUTE then drops an IPv6 skb. With IPv6 enabled nothing changes.
+
+The first Fixes tag is for bpf_push_seg6_encap(), which never had this
+test. The second tag is for bpf_lwt_input_reroute(). Until that commit it
+used ipv6_stub, which returned -EAFNOSUPPORT with ipv6.disable=1.
 
 Fixes: fe94cc290f53 ("bpf: Add IPv6 Segment Routing helpers")
+Fixes: ad84b1eefe28 ("bpf: remove ipv6_bpf_stub completely and use direct function calls")
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261101190535.1454146-18-alexei.starovoitov@gmail.com
-[ sashal: Retained the existing ipv6_bpf_stub check in place of ipv6_mod_enabled() to support modular IPv6. ]
+Link: https://patch.msgid.link/20261101190535.1454146-25-alexei.starovoitov@gmail.com
+[ sashal: Omitted the runtime check in bpf_lwt_input_reroute() because the routing stub already returns -EAFNOSUPPORT when IPv6 is disabled. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/bpf/test_run.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ net/core/filter.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/net/bpf/test_run.c b/net/bpf/test_run.c
-index 92f2606152343..61fdb4c687f58 100644
---- a/net/bpf/test_run.c
-+++ b/net/bpf/test_run.c
-@@ -1134,7 +1134,8 @@ int bpf_prog_test_run_skb(struct bpf_prog *prog, const union bpf_attr *kattr,
- 		skb->ip_summed = CHECKSUM_COMPLETE;
- 	}
+diff --git a/net/core/filter.c b/net/core/filter.c
+index 0104ae44fe95c..d845f2ab8503c 100644
+--- a/net/core/filter.c
++++ b/net/core/filter.c
+@@ -6502,6 +6502,10 @@ static int bpf_push_seg6_encap(struct sk_buff *skb, u32 type, void *hdr, u32 len
+ 	int err;
+ 	struct ipv6_sr_hdr *srh = (struct ipv6_sr_hdr *)hdr;
  
--	if (prog->type == BPF_PROG_TYPE_LWT_XMIT) {
-+	if (prog->type == BPF_PROG_TYPE_LWT_IN ||
-+	    prog->type == BPF_PROG_TYPE_LWT_XMIT) {
- 		if (!ipv6_bpf_stub) {
- 			pr_warn_once("Please test this program with the IPv6 module loaded\n");
- 			ret = -EOPNOTSUPP;
++	/* With ipv6.disable=1 the netns has no seg6 data and no IPv6 tables. */
++	if (!ipv6_mod_enabled())
++		return -EAFNOSUPPORT;
++
+ 	if (!seg6_validate_srh(srh, len, false))
+ 		return -EINVAL;
+ 
 -- 
 2.53.0
 
