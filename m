@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915208;
-	b=kqGm8OTJ+TxumyDd75ggZfDgqydJFrGgo2YjN9hosKVX0zxkeheBj5Ndj1ItlcGn4UA9
-	 hc0FIVUEdWnsvn3ntcCucvgMiLlYPVwhIcb6v5wVx0lUlrXgoNDNu2LscySfP0fA1bMUA
-	 bP0L+QUu7Tk7Iyxn8pmVWmAArmtENZgHBVQbqc8RRQgj1RBIEyvGiiv59yDN/sjJkL3aO
-	 oQSXvsakzLVQsb4PEyTYNrusbbsNXh2lf+Bw4lJlxF5ThioFe7DwA8bdI9nvW5+u+LHgT
-	 cVa+NUODVzrcey5rFy7RL1GSt3YbKMjrJGWn9vyzTGiiJX5wJEGDVpyvhoLCquobfrA==
+	t=1796915210;
+	b=e3XsF82KsdTFXgiaJtlvfoxUKa0rsMNrkOXkgmB0XIpTUIpXw4wfivHdjbh4s4ptQk2r
+	 kQTfl8UmDMwepNGgjy4ajCO4KMwAuEXWn2UJXOKEJHFEzeuQ8GVeR3vhpFMDH46/3k3tE
+	 2xomc0OgFb60BSY57HAOPjstb/tiLm77XJ5zolQrIbh/50moWp9zagdrPMmroKQkPIVda
+	 4zOzYy5740aa8d6xh8Qdd7eAkxN/kIoNrlMB6wDKOTaL5EhjAJ9h/1Mn4pIo8EODmLMcK
+	 yZgQ6Fz4ysKJfiPBaMX6OE5cPKmjnAAuWGc3FrRvKyVvYsdZJ9zB4E7jU8pWzKawFMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915208;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915210;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=jHO3VJWhKAapgRg0l41a+yyEjdpM9sXmGwJKx/SDf9M=;
-	b=rwJf73PhjDS/w4X6Z+abwPUjjdXuSw2Q0tNqMFUv+muJRiTqLnClaoz5dtzWxPpxJXk9
-	 PbLT/YIrF71yCiiCQEdovc6fYvr7RcDGDq0iA2q5vON3/HIeNsevhXopAXG01AOx5HzAB
-	 HvA87vBhiktqT79THUuUILPo9P9yWsj2AMKNLJkS6sxO/sOy63d/y+SjsFEDG6Iba4mdo
-	 wD2/pTIDIe7H0E4ToUkr90t6WkmTbd7Hx1ffxhEUtI4a8Etaasr8cgQvYl272tfR1f7Rl
-	 8mycuxRozfEx8mRqzbm1KgHcIVwBMVNqnQavAYhj6N0YH5/eev+IlcUTVYYf3P/t6FQ==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=oW7u+A6mtzSmwnsZBQkZnzFgbMy6+6a6fWJ1FCWe7iM=;
+	b=MbBtqZziVlnw5kCEVRFLOWwR8Xhgxam4JiFPCILc4I7+VbpT0pcD2znwtklbH5K7xYlD
+	 sAN8+XntUbCJATYNys7sHZ+BwA6wTujwt7+YGUn2l8wZNjliKP2W1srWXSUV5VgTNm62I
+	 KYMiTpBZVn6KY38JxoHMWu4zdDZORRB8fcrxm610OVxpbxbdSMELugFxnP1sZ3Eaug42F
+	 VMGSpwtH1iOGGV6o1iYw/VPKRNbReFztOKC+gsWDyDfQFMiUM1DbVpJDdYXsq7uieTDrZ
+	 5jn9pMM4MDzPo5o+TaG3UuMV6+ZgZa4QQQE7X/D+55czJS4wFPacpGU908wPDHX1D9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rWCIQgS9;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Nsj++kbW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1A15606A31A;
-	Thu, 10 Dec 2026 15:06:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6B00606A31D;
+	Thu, 10 Dec 2026 15:06:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rWCIQgS9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 428CC1F0092B;
-	Thu, 10 Dec 2026 15:06:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Nsj++kbW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 069991F00A04;
+	Thu, 10 Dec 2026 15:06:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915207;
-	bh=jHO3VJWhKAapgRg0l41a+yyEjdpM9sXmGwJKx/SDf9M=;
+	s=korg; t=1796915210;
+	bh=oW7u+A6mtzSmwnsZBQkZnzFgbMy6+6a6fWJ1FCWe7iM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=rWCIQgS97tqiTqyPQiBGoJYP/JXrIYR3HwpOZizJNJgqneg9Cyb2FW5i0BAIYDomw
-	 yhr9kPdlHwRQPGRXNnWFNies5g3DVG9bZipBFaz/+t+0lV2pB3/tWR7VIT0CZpu+Zq
-	 mOTrJLOYQeB3Z8q/Nkze1rH7o8LXy2hqWW8hqdvs=
+	b=Nsj++kbWGqgH1ApWOPZf8y5jirtfvFFt+Pq2kOrvV2cdG9d06aOlBNW0jK1WwzpkY
+	 alYDvDRqBsRNxRpRTLqEZX2tVc1tecgQ1dVfsDSoMwXORdimv5Xlwp0jKLNAEMh7Wg
+	 SO5x5k6t4ONpUSNYr9b4OLU5/Bh6fewiTgUEOLsg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	=?UTF-8?q?Maciej=20=C5=BBenczykowski?= <maze@google.com>,
-	Lorenzo Colitti <lorenzo@google.com>,
-	Sewook Seo <sewookseo@google.com>,
-	Steffen Klassert <steffen.klassert@secunet.com>
-Subject: [PATCH 6.12 541/592] xfrm: check inner family via skb_dst for small_ipv6 DF clearing
-Date: Thu, 10 Dec 2026 14:40:12 +0100
-Message-ID: <20261210134045.911126831@linuxfoundation.org>
+	Ivy Lopez <skunkolee@gmail.com>,
+	Simon Horman <horms@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.12 515/592] net: starfire: fix ioaddr sign-extension causing ioremap() failure
+Date: Thu, 10 Dec 2026 14:39:46 +0100
+Message-ID: <20261210134045.285132281@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -63,79 +63,67 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.12-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Sewook Seo <sewookseo@google.com>
+From: Ivy Lopez <skunkolee@gmail.com>
 
-commit fdec80191ba24cfa4f6f374156efa2dab3828bc1 upstream.
+[ Upstream commit f5f0fcfcb30c677c1069c131f8e00e728e0a4fc5 ]
 
-Commit 6821ad877034 ("xfrm: do not set IPv4 DF flag when encapsulating
-IPv6 frames <= 1280 bytes.") intended to clear the outer IPv4 DF bit in
-xfrm4_tunnel_encap_add() when encapsulating inner IPv6 frames of at most
-IPV6_MIN_MTU (1280) bytes, by checking skb->protocol == htons(ETH_P_IPV6).
+ioaddr is declared as a signed long, but is assigned the result of
+pci_resource_start(), which returns an unsigned resource_size_t.
+On configurations where the BAR address has its high bit set, the
+value sign-extends when passed to ioremap(), producing a bogus
+64-bit address and causing device probe to fail:
 
-However, its caller xfrm4_prepare_output() overwrites skb->protocol with
-htons(ETH_P_IP) before invoking xfrm4_tunnel_encap_add(), since
-commit 0c620e97b349 ("xfrm: remove output indirection from xfrm_mode").
-As a result, small_ipv6 always evaluates to false, leaving IP_DF set on
-outer IPv4 tunnel packets even when encapsulating <= 1280-byte IPv6
-frames.
+  ioremap: invalid physical address fffffffffe480000
+  starfire 0000:08:04.0: cannot Remap 0x80000 @ 0xfe480000, aborting
 
-This issue was observed on devices in production use over IPv6-in-IPv4
-ESP-in-UDP tunnels where an intermediate IPv4 link has an MTU smaller
-than the encapsulated packet size (e.g. < 1362 bytes) and ICMPv4
-Fragmentation Needed errors are either filtered or not actionable below
-IPV6_MIN_MTU, causing encapsulated <= 1280-byte IPv6 packets to be
-dropped instead of fragmented by the outer IPv4 router.
+Change ioaddr to resource_size_t, matching both the return type of
+pci_resource_start() and the type ioremap() expects for its physical
+address argument, rather than unsigned long, which is not guaranteed
+to be wide enough on all configurations. Switch the associated error
+print to %pa accordingly.
 
-At the time xfrm4_tunnel_encap_add() runs, skb_dst(skb) has not been
-popped yet and still represents the inner packet destination entry, as
-already used a few lines below to set top_iph->protocol via
-xfrm_af2proto(skb_dst(skb)->ops->family), while skb->len still holds the
-unencapsulated inner packet length. Check dst->ops->family == AF_INET6
-instead of skb->protocol so small_ipv6 works as intended.
-
-Tested on User-Mode Linux (ARCH=um) with a four-namespace IPv6-over-IPv4
-XFRM ESP tunnel reproducer across a 1300-byte MTU router link with ICMPv4
-Fragmentation Needed filtered (verifying 1280-byte inner IPv6 frames fail
-before the fix and pass via outer IPv4 fragmentation with the fix, while
-larger frames still preserve outer IP_DF), and verified all tests pass in
-tools/testing/selftests/net/xfrm_state.sh.
-
-Fixes: 6821ad877034 ("xfrm: do not set IPv4 DF flag when encapsulating IPv6 frames <= 1280 bytes.")
-Cc: stable@vger.kernel.org
-Cc: Maciej Żenczykowski <maze@google.com>
-Cc: Lorenzo Colitti <lorenzo@google.com>
-Assisted-by: LLM
-Signed-off-by: Sewook Seo <sewookseo@google.com>
-Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Link: https://bugzilla.kernel.org/show_bug.cgi?id=198035
+Signed-off-by: Ivy Lopez <skunkolee@gmail.com>
+Reviewed-by: Simon Horman <horms@kernel.org>
+Link: https://patch.msgid.link/20260909002829.224639-1-skunkolee@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/xfrm/xfrm_output.c |    5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ drivers/net/ethernet/adaptec/starfire.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
---- a/net/xfrm/xfrm_output.c
-+++ b/net/xfrm/xfrm_output.c
-@@ -276,11 +276,14 @@ static int xfrm4_beet_encap_add(struct x
-  */
- static int xfrm4_tunnel_encap_add(struct xfrm_state *x, struct sk_buff *skb)
- {
--	bool small_ipv6 = (skb->protocol == htons(ETH_P_IPV6)) && (skb->len <= IPV6_MIN_MTU);
- 	struct dst_entry *dst = skb_dst(skb);
- 	struct iphdr *top_iph;
-+	bool small_ipv6;
- 	int flags;
+diff --git a/drivers/net/ethernet/adaptec/starfire.c b/drivers/net/ethernet/adaptec/starfire.c
+index e1b8794b14c90..80a3eda9402ae 100644
+--- a/drivers/net/ethernet/adaptec/starfire.c
++++ b/drivers/net/ethernet/adaptec/starfire.c
+@@ -634,7 +634,7 @@ static int starfire_init_one(struct pci_dev *pdev,
+ 	int i, irq, chip_idx = ent->driver_data;
+ 	struct net_device *dev;
+ 	u8 addr[ETH_ALEN];
+-	long ioaddr;
++	resource_size_t ioaddr;
+ 	void __iomem *base;
+ 	int drv_flags, io_size;
+ 	int boguscnt;
+@@ -664,8 +664,8 @@ static int starfire_init_one(struct pci_dev *pdev,
  
-+	small_ipv6 = (dst->ops->family == AF_INET6) &&
-+		     (skb->len <= IPV6_MIN_MTU);
-+
- 	if (!skb->inner_protocol) {
- 		skb_set_inner_network_header(skb, skb_network_offset(skb));
- 		skb_set_inner_transport_header(skb, skb_transport_offset(skb));
+ 	base = ioremap(ioaddr, io_size);
+ 	if (!base) {
+-		dev_err(d, "cannot remap %#x @ %#lx, aborting\n",
+-			io_size, ioaddr);
++		dev_err(d, "cannot remap %#x @ %pa, aborting\n",
++			io_size, &ioaddr);
+ 		goto err_out_free_res;
+ 	}
+ 
+-- 
+2.53.0
+
 
 
