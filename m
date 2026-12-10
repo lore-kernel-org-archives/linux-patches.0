@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914619;
-	b=QCF1mDnRXihVnLuLTuA5olTZE3PDM+8zx6j+xLZsBHgSLThE6Ojptr08hosMvQI2ghBd
-	 AD/YoT+rF9TRhFrz+4wzZY/wjsiS7I7tG2dg83eYGWg87zSAHmibeFaOhbbffFm0zDbCJ
-	 GiVatYbpZ412/AXSQtTJrWmCbzktcNSoo6fzUJsCTxynCN6Syex5W0TU33WvDeFkR1ndW
-	 X/NpSOQeIsT0J+cACmKhJXXD0EqhSt7jRh9PWuTSxoeoHyLDenD6SZethfGtiTEj1Rr8e
-	 Fx5ZuUR2ifERWYO2+J7JVG3avJrejLXMaw25UmkVqjbfFp+pHU2SzCqQ8TjSuvNLsew==
+	t=1796914621;
+	b=3k7RCoUSPiSylez7oAD7Tvo71ldfDFGOi6jNUNJweIZBcjvaxBDvrc+UTQFrRYGUq67G
+	 zzAmQ4mPJ7vq3hW+Xt79H3vnB11R6nnt2CVR5m0I3eW0sI9IyOefJELteG3DhJEOLsVuc
+	 9aaAsKQZlkZNuG1kK2h+EPL+FxonxAm9mmtOyGx0XpBHKpoAZIDkLY/C9YBVSRLfUce7X
+	 YtvdMv/ZAxrsC3WaEqONCwMx4FofaUWIc63D9leLyAgpbh4cH0WXiUKbgCDokWjbF3BnB
+	 QlQu8trlGTdBFEJNxqnSbgfYMFTRzAF6Wg1korHoaflCSc4wzTnQ6QjB3HlzCFp0EQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914619;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914621;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=1ki5Ql4cA461fWsSg9rqLHoaqdiRz9loejL86H2wHgQ=;
-	b=TV6Vm+59owoGyVapW3I7t1w7A2sz3N5IlkB9p848HNvtGBR94YU7SpomjJ1TpLy83/Gc
-	 sPKNo7KnbMCGwWwZVM/KYCJ43QXnt14SRmXCHG05x0jNDk3ra6+Df+XjSZODBdR5PUNDy
-	 rtnCAwO0zVZjM4aGQNz15b1mVwZmJmjh0iUZw8tfaLVB9w8E08NfC9YRoSqVSuHYtAHyH
-	 T0h0Tf5dY5m/QqsnhbUBjRKF8V0eUwSOhKXP4vEwg7fNrQqbPhZF8KM5Pf8g36JnFWOSX
-	 eKGvcBRXL1jPNJSrzq3VipJvM0oI01rqjIAFfb5x1jrXudqYDxAEq0BTF5OcRi1HyQg==
+	bh=8x2gywXLSu8/WmwgYsN36ocxFvztoOlK47/TiIbcZ3Q=;
+	b=hjFAnM/MzOpKbDpQvzq8gDRck1u45/PSqDCvs89OS2XUdPlHiYiCiTKAn/UR4hR3QuA/
+	 CLXYT2HDOc+FgJhGCLI7LPAy0Mlrq5qhlWo19+oZvs+F6D5UyHuFb91sU/yJswhaQpjbk
+	 oe6aQy6dpdyBqnErrNT9E5KVdOBR29vtaMEbFK8uZ1MlV5KAe6ZeqGjFnm50811+6pgup
+	 iA/A1Ay6YYrUFUx6uz2QFV3iG+cuNZ5pL8NbnXTZYbxlp10mlNbYQm69RjqfJk+SdfOgz
+	 p05xI8IUOOMgqcqPWEG+s6/Ui4QxIAH4/rx0mjOOT8orl9MhZnkma9ONz/GWSTWL5zA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MfPpPbH5;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Z3uNovqh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6197606A31D;
-	Thu, 10 Dec 2026 14:56:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99CCD606A339;
+	Thu, 10 Dec 2026 14:57:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MfPpPbH5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2BC831F00936;
-	Thu, 10 Dec 2026 14:56:58 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Z3uNovqh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E98941F0092B;
+	Thu, 10 Dec 2026 14:57:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914618;
-	bh=1ki5Ql4cA461fWsSg9rqLHoaqdiRz9loejL86H2wHgQ=;
+	s=korg; t=1796914621;
+	bh=8x2gywXLSu8/WmwgYsN36ocxFvztoOlK47/TiIbcZ3Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MfPpPbH5EfvA1r5eDiGqD/Y3HXW9GV5EdM0zODKzuijh858WZM4YyvSo/7RgVxRSE
-	 mbiE7YclD4FgcNWyawUybk5a7ueNWWOEGwr6fcHQXOhCofiNHRERZN2G2XwQX9TRn9
-	 N+4PyWMP0MKxtvCXnaIm8SF45C9aTV6WJkwM07Bg=
+	b=Z3uNovqhrcWtlaDEImhytMzB804ZhYh8mnMtuaPA8ymd4QXCY9oHjWf1ABiwlPm22
+	 JsPKcjXtWogv/hwfXBxxt7FVnH+jwVBOgci+y8+PkrXtlYZPuKPNdo7IGrdptp/zDL
+	 1wZd0EKSoMNi+N+jTw2IQxaOydc7vQcyuXExxVwk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Daejun Park <daejun7.park@samsung.com>,
-	Gao Xiang <xiang@kernel.org>,
+	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 332/592] erofs: apply the stacked fs check to extra file-backed devices
-Date: Thu, 10 Dec 2026 14:36:43 +0100
-Message-ID: <20261210134040.826810140@linuxfoundation.org>
+Subject: [PATCH 6.12 333/592] bpf: Dont move a MAP_FIXED address in arena_get_unmapped_area()
+Date: Thu, 10 Dec 2026 14:36:44 +0100
+Message-ID: <20261210134040.851574748@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -68,70 +67,103 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Daejun Park <daejun7.park@samsung.com>
+From: Alexei Starovoitov <ast@kernel.org>
 
-[ Upstream commit e9aeaa63fd94b0d2bb9b303be5774b33ca9c01cf ]
+[ Upstream commit 92b5ce3ca5b7c641e2678f92419aa7833951bc9d ]
 
-erofs_fc_fill_super() rejects a file-backed mount whose image is on a
-file-backed EROFS or on a filesystem with s_stack_depth set. This
-bounds the nesting of reads. Extra devices given by device= are not
-checked. File-backed mounts can still nest through them without limit.
+The user range of an arena must not cross a 4 GiB boundary. Thus
+arena_get_unmapped_area() asks the mm for 2 * len bytes and rounds the
+result up if necessary. This is correct only if the mm finds a free range.
+With MAP_FIXED the mm does no search and returns addr. For
+MAP_FIXED_NOREPLACE, do_mmap() also sets MAP_FIXED.
 
-Apply the same check to extra devices.
+With MAP_FIXED the arena is not at addr after round_up(). Thus mmap()
+removes mappings outside the range from addr to addr + len. It keeps a part
+of those in this range. Also, round_up() can wrap to address 0, and the
+test for address 0 is before it.
 
-Fixes: fb176750266a ("erofs: add file-backed mount support")
-Signed-off-by: Daejun Park <daejun7.park@samsung.com>
-Reviewed-by: Gao Xiang <xiang@kernel.org>
-Signed-off-by: Gao Xiang (Docker) <xiang@kernel.org>
-[ sashal: Kept the erofs_is_fileio_mode(sbi) guard and placed the helper after the CONFIG_EROFS_FS_ZIP stub, replacing only the inner stacked-fs condition with the helper. ]
+The arch code gets twice the length of the mapping. Thus it can refuse a
+valid MAP_FIXED range. On s390 the arch code also grows the page table for
+the range. With the double length it can omit this step for a valid range.
+
+The test for a crossing is not exact. Because ret is a long, ret >> 32
+extends the sign, but the other side is unsigned. The sides are never equal
+for an address with bit 63 set, and round_up() always runs. Such user
+addresses exist on s390. arena_map_alloc() does the same test with a u64.
+
+With MAP_FIXED, pass len to the mm. Return -EINVAL if the range crosses a
+boundary, as for address 0. Make ret unsigned, so that only these ranges
+get the error. On x86-64, if round_up() gives address 0 today, mmap() now
+fails with -EINVAL or with -ENOMEM from the mm. Today mmap() can also fail
+for the address after round_up(), for example with -ENOMEM, -EEXIST, -EPERM
+or -EBUSY.
+
+Without MAP_FIXED the mm must still find a free range of 2 * len bytes
+inside the address space of the task. The range after round_up() is inside
+it, and round_up() cannot wrap. An address with bit 63 set now moves only
+if its range crosses a boundary.
+
+For an arena, libbpf uses MAP_FIXED only with map_extra, and
+arena_map_alloc() refuses a map_extra range that crosses a boundary. A
+subsequent mmap() must use the range of the first mmap(). For mmap() of the
+map fd, this range comes from arena_get_unmapped_area(), thus it crosses no
+boundary. arena_map_alloc() still accepts a map_extra above TASK_SIZE, and
+mmap() of such an arena fails.
+
+Fixes: 317460317a02 ("bpf: Introduce bpf_arena.")
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://patch.msgid.link/20261102064231.2153879-2-alexei.starovoitov@gmail.com
+[ sashal: Adapted the call to the older mm_get_unmapped_area(current->mm, filp, ...) signature, keeping current->mm as the first argument in the len/len * 2 call. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/erofs/super.c | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
+ kernel/bpf/arena.c | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
-diff --git a/fs/erofs/super.c b/fs/erofs/super.c
-index 1640ebc26ac9c..e34bdaa48666d 100644
---- a/fs/erofs/super.c
-+++ b/fs/erofs/super.c
-@@ -156,6 +156,14 @@ static int z_erofs_parse_cfgs(struct super_block *sb,
- }
- #endif
- 
-+/* see the comment in erofs_fc_fill_super() */
-+static bool erofs_is_stacked_file(struct file *file)
-+{
-+	struct super_block *sb = file_inode(file)->i_sb;
-+
-+	return (sb->s_op == &erofs_sops && !sb->s_bdev) || sb->s_stack_depth;
-+}
-+
- static int erofs_init_device(struct erofs_buf *buf, struct super_block *sb,
- 			     struct erofs_device_info *dif, erofs_off_t *pos)
+diff --git a/kernel/bpf/arena.c b/kernel/bpf/arena.c
+index ddc58f22d1008..d671037a6332a 100644
+--- a/kernel/bpf/arena.c
++++ b/kernel/bpf/arena.c
+@@ -3,6 +3,7 @@
+ #include <linux/bpf.h>
+ #include <linux/btf.h>
+ #include <linux/err.h>
++#include <linux/mman.h>
+ #include <linux/btf_ids.h>
+ #include <linux/vmalloc.h>
+ #include <linux/pagemap.h>
+@@ -321,7 +322,7 @@ static unsigned long arena_get_unmapped_area(struct file *filp, unsigned long ad
  {
-@@ -200,6 +208,11 @@ static int erofs_init_device(struct erofs_buf *buf, struct super_block *sb,
- 		} else if (!S_ISREG(file_inode(file)->i_mode)) {
- 			fput(file);
+ 	struct bpf_map *map = filp->private_data;
+ 	struct bpf_arena *arena = container_of(map, struct bpf_arena, map);
+-	long ret;
++	unsigned long ret;
+ 
+ 	if (pgoff)
+ 		return -EINVAL;
+@@ -338,7 +339,13 @@ static unsigned long arena_get_unmapped_area(struct file *filp, unsigned long ad
  			return -EINVAL;
-+		} else if (erofs_is_stacked_file(file)) {
-+			erofs_err(sb, "%s: file-backed devices cannot be on stacked fses",
-+				  dif->path);
-+			fput(file);
-+			return -EINVAL;
- 		}
- 		dif->file = file;
  	}
-@@ -650,10 +663,7 @@ static int erofs_fc_fill_super(struct super_block *sb, struct fs_context *fc)
- 		 * may also require adjusting FILESYSTEM_MAX_STACK_DEPTH.
- 		 */
- 		if (erofs_is_fileio_mode(sbi)) {
--			inode = file_inode(sbi->dif0.file);
--			if ((inode->i_sb->s_op == &erofs_sops &&
--			     !inode->i_sb->s_bdev) ||
--			    inode->i_sb->s_stack_depth) {
-+			if (erofs_is_stacked_file(sbi->dif0.file)) {
- 				erofs_err(sb, "file-backed mounts cannot be applied to stacked fses");
- 				return -ENOTBLK;
- 			}
+ 
+-	ret = mm_get_unmapped_area(current->mm, filp, addr, len * 2, 0, flags);
++	/*
++	 * Without MAP_FIXED the mm finds a free range. Ask for twice the
++	 * length, so that there is room for round_up(). With MAP_FIXED the mm
++	 * does no search, and the caller wants this address. Thus the range
++	 * cannot move.
++	 */
++	ret = mm_get_unmapped_area(current->mm, filp, addr, flags & MAP_FIXED ? len : len * 2, 0, flags);
+ 	if (IS_ERR_VALUE(ret))
+ 		return ret;
+ 	if (!ret)
+@@ -346,6 +353,8 @@ static unsigned long arena_get_unmapped_area(struct file *filp, unsigned long ad
+ 		return -EINVAL;
+ 	if ((ret >> 32) == ((ret + len - 1) >> 32))
+ 		return ret;
++	if (flags & MAP_FIXED)
++		return -EINVAL;
+ 	return round_up(ret, SZ_4G);
+ }
+ 
 -- 
 2.53.0
 
