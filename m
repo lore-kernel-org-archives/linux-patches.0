@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915912;
-	b=4jskJJlz6ZmWCaHwaJV3u9TFTStbvyn6aNTokmgmMQNRAytzVxNS+JsKFk/cxPW7drwj
-	 bQZkUlmrv4ygQhdw6+J+a4VrrgVCGS43kJ5HugBKFjgfabxvczSaHShstBeD0C+Fh3Bo1
-	 VE1x0JffdcbYFpiJdpTHEDvfPO7m52pKS+G8ib/uvL3QvYzcNrkF1HooBmFPvpP7ufHs/
-	 YbcmfMowEKcipLHi8fqrrBTWRASh/+EXMcQIHhOCbnVe4U/9o5clPbyr0YJKy/0YWCb0m
-	 7oAG/BUZyULVRofn3ZZOXoReu7ixfDHYN6CYlKT4QgsWivQyZlJacrVpQ9pqoLVPs0A==
+	t=1796915915;
+	b=Z9bbiYyUj3uf2CnfFLnGJv5VsJsR71pPfq6dmsMYmMCnzrCGi05erDgdF3vcFcsYuZ6f
+	 jFtYd4ss/mjqmk6/jl/wZ3necRfOpdsjddp2FLQmOug2nCINa9j/MmhYgh584GDimy8vg
+	 fjjXkieR1kRXuKKpX2/aLPqcugWTM/kBnu+bavnJJpgJWZEqFqCQdFv4ZCwi5XZzpfoIO
+	 7P7yfcB33kGvP++BmdUCeemiOCDfm5WmKJf/Lg7gRYiJRzinx+OjTDzLyJckijnIIhOMh
+	 mtzhJXAfLwplFkKxBVGmY/fpugPDKqC4PB/Lv4lEel5Hx0t5IY8nz2ITsw7058Diajw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915912;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915915;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=N3/2VKkSqTTmHMLNN7ecrCvx3tOT8hfyuJeeqmrW1zQ=;
-	b=aLqZAsq5I8W2oZPMijMQb6ygMmboCz5H2BS2RVvkjatqvbSAoDNNcEM9PpE8ZOi7K+CO
-	 4aYYZRZ/7TFp63lvosT9NzhXKebD9f2n6S7DDEsktRkEJKlwHVeIFhmsHlsvjt1aT1YK7
-	 6mt2kjHeb6jiv0ecQM3BDO8cvIYd9KFkLkbx+wia0S0EiAEkoKk6EmsAqnvkDXAH/FhHu
-	 ey28UdbIt9+m1nAUzLHfrPyXJfNJqV6fFlSAioLKtcdK2CZ+MWbMa/VzXvl3494QlAcqw
-	 05h/cQxhaTPF5Jo+ybPYqgosLYZ9RZRU7KxgwTYaC/3rhRAM3cIY4KAcXrTGx5EQlJw==
+	bh=1acZkOgdZHdXMqE8BVto9s7BMWLX91vsXeg/TiSp2JM=;
+	b=eF6GkLOIKxij5DK3EsC+PviB27NiBbsDEeaX6ZqZZFha8XmjiOyCq7EvQ1r9yX/l9E6v
+	 g+jhi4BmfPfaxb+0tQso2c8ju1u5G62VlEH5d1Je5zoJVYuW5YZEDg8ujHaWcqJuz5yNo
+	 FCTWnFbaQbaBkoAZhWye3VQIwqYfTg4K0wzWsXIA32SEFBBsOdNx+xwLzdpvHKOltfvkI
+	 96r6ZKyZ6VrJp4dAdb2xRkX2J4Jqlk5LZ0irBYbftjnzSXrnc+wFl69PhZ+2OOpRkT/dy
+	 6ahrBTDgwcY2WoPeMDYOwCOnw5u+cUJ+PNoCh2zyxyra+M9eeKNmmHW4Qh+6Jr/rqRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LFrfKy70;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Tb48xrfN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCDE1606A325;
-	Thu, 10 Dec 2026 15:18:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1064606A31A;
+	Thu, 10 Dec 2026 15:18:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LFrfKy70
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ECC0D1F0092B;
-	Thu, 10 Dec 2026 15:18:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Tb48xrfN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 027551F00936;
+	Thu, 10 Dec 2026 15:18:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915912;
-	bh=N3/2VKkSqTTmHMLNN7ecrCvx3tOT8hfyuJeeqmrW1zQ=;
+	s=korg; t=1796915915;
+	bh=1acZkOgdZHdXMqE8BVto9s7BMWLX91vsXeg/TiSp2JM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LFrfKy70tofCzYhxZdbF+O8JrzfTZY4LRG+PTMSFT0rbvGU5azDS3v+RMH4zpZdjR
-	 K2d7nLAJQd+eOYx8fdc/GOQeenMPwFSv4THZ6ql9b2HVDoQqwoszXHWJLtr0Ri/f9K
-	 bEPY7uerfLmZzX6LBx1lHOJvrME3Ef2Bw7qiB+d8=
+	b=Tb48xrfNA1M0JvRHfq7Ggom+TtBLGkie8V491cYTJ2+klz3QEEZIwcDnOP8ofH2bU
+	 7w/tSUe3F3G04fjzL906eA6tGJjIsH6anBTpds+SnOGmnYpfoQIFga7u6d3kYMovFt
+	 P7ch5tcjX5v1GvlngQt286ofvyl9YXTKzG3Bepi0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Bin Luo <luob87709@gmail.com>,
+	Seiji Nishikawa <snishika@redhat.com>,
 	Christoph Hellwig <hch@lst.de>,
 	Keith Busch <kbusch@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 198/502] nvmet-fc: put queue ref after FCP IOD cleanup
-Date: Thu, 10 Dec 2026 14:35:46 +0100
-Message-ID: <20261210134028.463413588@linuxfoundation.org>
+Subject: [PATCH 6.6 199/502] nvme-tcp: fix use of a released socket in nvme_tcp_poll()
+Date: Thu, 10 Dec 2026 14:35:47 +0100
+Message-ID: <20261210134028.489483730@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -69,78 +69,107 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Bin Luo <luob87709@gmail.com>
+From: Seiji Nishikawa <snishika@redhat.com>
 
-[ Upstream commit 6d92304f976ec23a7bfcefd505f0993ab5056ef8 ]
+[ Upstream commit dec3191a73935e2ed7eadffaa0bd3b723a7122a8 ]
 
-In nvmet_fc_free_fcp_iod(), the completing IO's queue lookup reference
-is dropped before locking queue->qlock, checking queue->pending_cmd_list,
-returning or reusing the embedded fod, and queuing defer_work on
-queue->work_q.
+A controller reset while polled I/O is running crashes the kernel:
 
-Because nvmet_req_complete() releases the nvme_sq percpu reference as
-soon as queue_response() submits the asynchronous LLDD fcp_op() for
-READDATA or RSP, association teardown in nvmet_fc_delete_target_queue()
-can drop the queue owner reference before the LLDD completion reaches
-nvmet_fc_free_fcp_iod(). In that case, dropping the completing IO's
-reference early frees the queue (and its embedded fod array) before the
-subsequent queue->qlock and list accesses, causing a use-after-free.
+  BUG: kernel NULL pointer dereference, address: 0000000000000018
+  #PF: supervisor read access in kernel mode
+  #PF: error_code(0x0000) - not-present page
+  Oops: Oops: 0000 [#1] SMP PTI
+  CPU: 2 UID: 0 PID: 2585 Comm: fio
+  RIP: 0010:nvme_tcp_poll+0x14/0xd0 [nvme_tcp]
+  Call Trace:
+   <TASK>
+   blk_mq_poll+0x6e/0xc0
+   bio_poll+0x8e/0x140
+   iocb_bio_iopoll+0x2e/0x50
+   io_do_iopoll+0xda/0x470
+   __se_sys_io_uring_enter+0x43f/0x7a0
+   do_syscall_64+0xe9/0x340
+   entry_SYSCALL_64_after_hwframe+0x76/0x7e
 
-Move nvmet_fc_tgt_q_put(queue) to the end of nvmet_fc_free_fcp_iod() so
-both the fod-return and deferred-IO reuse paths finish all queue and fod
-accesses before dropping the completing IO's queue reference. On the
-deferred-IO reuse path, the deferred request's own lookup reference
-taken in nvmet_fc_rcv_fcp_req() remains with the recycled fod.
+nvme_tcp_poll() reads queue->sock->sk before it checks NVME_TCP_Q_LIVE.
+The reset stops the queue and then nvme_tcp_free_queue() releases the
+socket and sets queue->sock to NULL. Nothing keeps nvme_tcp_poll() out
+of the queue while this happens, so it reads a NULL queue->sock.
+Checking NVME_TCP_Q_LIVE before the read of queue->sock does not suffice
+because the socket can be released after the check.
 
-Fixes: 619c62dcc62b ("nvmet-fc: correct ref counting error when deferred rcv used")
-Signed-off-by: Bin Luo <luob87709@gmail.com>
+In the vmcore of the crash above, the controller is in
+NVME_CTRL_CONNECTING, and the queue that was polled has sock == NULL and
+flags == 0. The reset work has freed all I/O queues and waits for the
+admin queue connect command.
+
+The crash is always reproducible by resetting the controller while
+polled I/O is running on a poll queue. For example, connect with
+--nr-poll-queues=4, run fio with --ioengine=io_uring --hipri on the
+device, and run "nvme reset" every 10 seconds.
+
+Take queue_lock in nvme_tcp_poll() and check NVME_TCP_Q_LIVE under it
+before using the socket. nvme_tcp_stop_queue_nowait() clears
+NVME_TCP_Q_LIVE under queue_lock, and nvme_tcp_free_queue() releases the
+socket under queue_lock. So nvme_tcp_poll() sees either NVME_TCP_Q_LIVE
+cleared or a valid socket, and the reset waits until nvme_tcp_poll()
+drops the lock. nvme_tcp_get_address() already uses queue_lock in the
+same way.
+
+Use mutex_trylock() so that nvme_tcp_poll() does not sleep on the lock.
+If the trylock fails, nvme_tcp_poll() returns 0 and the caller polls
+again.
+
+Fixes: 1a9460cef571 ("nvme-tcp: support simple polling")
+Signed-off-by: Seiji Nishikawa <snishika@redhat.com>
 Reviewed-by: Christoph Hellwig <hch@lst.de>
 Signed-off-by: Keith Busch <kbusch@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/nvme/target/fc.c | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ drivers/nvme/host/tcp.c | 22 ++++++++++++++++++----
+ 1 file changed, 18 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/nvme/target/fc.c b/drivers/nvme/target/fc.c
-index 347cad5f8da2d..13b8f14fdc491 100644
---- a/drivers/nvme/target/fc.c
-+++ b/drivers/nvme/target/fc.c
-@@ -741,16 +741,13 @@ nvmet_fc_free_fcp_iod(struct nvmet_fc_tgt_queue *queue,
+diff --git a/drivers/nvme/host/tcp.c b/drivers/nvme/host/tcp.c
+index 5c17ee845f836..20f6aa2cccc86 100644
+--- a/drivers/nvme/host/tcp.c
++++ b/drivers/nvme/host/tcp.c
+@@ -2588,18 +2588,32 @@ static void nvme_tcp_map_queues(struct blk_mq_tag_set *set)
+ static int nvme_tcp_poll(struct blk_mq_hw_ctx *hctx, struct io_comp_batch *iob)
+ {
+ 	struct nvme_tcp_queue *queue = hctx->driver_data;
+-	struct sock *sk = queue->sock->sk;
+-	int ret;
++	struct sock *sk;
++	int ret = 0;
  
- 	tgtport->ops->fcp_req_release(&tgtport->fc_target_port, fcpreq);
+-	if (!test_bit(NVME_TCP_Q_LIVE, &queue->flags))
++	/*
++	 * A controller reset stops the queue and releases the socket under
++	 * queue_lock. Hold queue_lock so that the socket stays valid while it
++	 * is used here. Do not sleep on the lock. If the trylock fails, return
++	 * 0 and the caller polls again.
++	 */
++	if (!mutex_trylock(&queue->queue_lock))
+ 		return 0;
  
--	/* release the queue lookup reference on the completed IO */
--	nvmet_fc_tgt_q_put(queue);
--
- 	spin_lock_irqsave(&queue->qlock, flags);
- 	deferfcp = list_first_entry_or_null(&queue->pending_cmd_list,
- 				struct nvmet_fc_defer_fcp_req, req_list);
- 	if (!deferfcp) {
- 		list_add_tail(&fod->fcp_list, &fod->queue->fod_list);
- 		spin_unlock_irqrestore(&queue->qlock, flags);
--		return;
-+		goto out_put_queue;
- 	}
- 
- 	/* Re-use the fod for the next pending cmd that was deferred */
-@@ -777,11 +774,14 @@ nvmet_fc_free_fcp_iod(struct nvmet_fc_tgt_queue *queue,
- 	tgtport->ops->defer_rcv(&tgtport->fc_target_port, fcpreq);
- 
- 	/*
--	 * Leave the queue lookup get reference taken when
--	 * fod was originally allocated.
-+	 * Leave the queue lookup reference taken when the deferred IO was
-+	 * received for the recycled fod.
- 	 */
--
- 	queue_work(queue->work_q, &fod->defer_work);
++	if (!test_bit(NVME_TCP_Q_LIVE, &queue->flags))
++		goto out_unlock;
 +
-+out_put_queue:
-+	/* release the queue lookup reference on the completed IO */
-+	nvmet_fc_tgt_q_put(queue);
++	sk = queue->sock->sk;
+ 	set_bit(NVME_TCP_Q_POLLING, &queue->flags);
+ 	if (sk_can_busy_loop(sk) && skb_queue_empty_lockless(&sk->sk_receive_queue))
+ 		sk_busy_loop(sk, true);
+ 	ret = nvme_tcp_try_recv(queue);
+ 	clear_bit(NVME_TCP_Q_POLLING, &queue->flags);
+-	return ret < 0 ? ret : queue->nr_cqe;
++	if (ret >= 0)
++		ret = queue->nr_cqe;
++out_unlock:
++	mutex_unlock(&queue->queue_lock);
++	return ret;
  }
  
- static struct nvmet_fc_tgt_queue *
+ static int nvme_tcp_get_address(struct nvme_ctrl *ctrl, char *buf, int size)
 -- 
 2.53.0
 
