@@ -1,52 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914742;
-	b=BCz9y55hTlWNi7juPbZtgN0CYQQ68eiTn/TCxoi76MbK8CkAvoHidqR5VP1EMpg0kNar
-	 pTidy2hP60k56WBGkat01OQCPZBuK/WoWdXad9BiD2WvB/VF91/n2Ak0G3Akoi+kMgMIH
-	 oMtgbMAN5tOxrXu52X9tDdZE4EznFhnV11vBUgMA/lHgVdPkFRdAkf+dkQgk7lOkNYuPv
-	 XHsnk6ItuaL4v3pSRRePuCr78CmYXDb3CBdY3mtyvScNX2H9M37oV2ygtsFKTKJ8k8/p9
-	 ud7bI970/64Iah5dTe1fAfxKUpHl7s7TXSCiG3LjDcZlLbfXxkoqYPhMqxEhTh0TN6Q==
+	t=1796914744;
+	b=2nkh9dmOtJYi9vaEEm8bLa+ZHpwlIvMaFE/dX5STDNXrtDFvo3x/OE6vMadHa98ycKJ5
+	 NXJBx+XtZbph6ynfpgjKVUgV9BEWBxHeScUVCBGRkBLX0zXh6GkEHfPar4ucwsU/kmZaA
+	 /vSX/+IXVFgq6eYQoEGxG4v/wFmbNqdBY7eOhML/s885jzb7HAILhHRR5SqE1TAtdPTjF
+	 SzcU2hV1/oYSebpLxAhFbA2IHa7fx6HBwmxcGO3r1/LsW9A+OP0sdrt5hGA4tq0tOT6R9
+	 DsCP2EuTh7/8GwhV1A0bsQ21+xXe9hDOAxvQQ/4brDmOyvuSS3Odg6SzuJTARiMEgKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914742;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914744;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=AvL+c/Pp/83XVsK2wEcobGAn3R6wyVHeNui2M//vZH4=;
-	b=JRBbX8ssCoTT/H+ZxO4kxZ4jEZ8o4bFUFsq5eZFWIu0t45HTGqovwk3PXUcfh8Snr86G
-	 IP7k665eSx9bwneIhOurzohS6mA9PKiFxcief9BuHKnzX7hq9RS2nfW8IyiyC4Eyl6iyL
-	 hYpZeVG2ABDa6sSZ+5bmblE+b2y312Q5fO9q+Jp0F3GkuGeGLaSInpU4DhwHRVKKFBi4t
-	 GBG3zRANzAipibBXUbK7n2WdQkHu29qXrAwS0HosZCJD74ZrypIb+UGMTxXtL9JoI1jud
-	 G3LeUS3CqaNab6QlP/gAF7vfD0hwmkCDPABtggtzdeKCvLOUmLSjzZDv6Gtaun8sS9w==
+	bh=NbOIG4gSmqMxCzcClSB5WTjtkelDxYJNO+Ah/FuNvY4=;
+	b=gXwcaMicg3M5cWIqYZKvIKQiCYUGYjJWJIWmsBB/vjd4mXUmKYg4qsnpnMKNDaZPiPvK
+	 74z4RR09OImg+XR1MS0WA/T+3oWH6RC58Y09EwBh7Ch69bfDLwgN1eKNS7Vjx9b1Gjdk9
+	 b5QycR9GwkDK1Pxnm5ZF6lQJyioCO8uOJhJLO09sBK4EU7ipwUljwxxDXSmxFR7dgNxnM
+	 015Qrl2Ds/st4pzx+Si9tvuSl+mQnwK2G31LU1p3tz+190fFrc+xOp2v6Vrt3XOYXKgpm
+	 nK9EjlU497RfY0ZOJILl+t/h+nbGzXoRGTqzYB9H69pGnqDtONXRxYvo5+jtQkZ/1cQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="EO/guJT1";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AOuGlrkz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2169E60A262E;
-	Thu, 10 Dec 2026 14:59:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83577606A6A3;
+	Thu, 10 Dec 2026 14:59:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EO/guJT1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1EE981F00A11;
-	Thu, 10 Dec 2026 14:59:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AOuGlrkz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA4E21F00A11;
+	Thu, 10 Dec 2026 14:59:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914741;
-	bh=AvL+c/Pp/83XVsK2wEcobGAn3R6wyVHeNui2M//vZH4=;
+	s=korg; t=1796914744;
+	bh=NbOIG4gSmqMxCzcClSB5WTjtkelDxYJNO+Ah/FuNvY4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EO/guJT1eUU+/9YccvvJfR/E5ZnIoWmZ3vo/XInJZidGj1csSgFhBSJ7/Aw8A+X04
-	 +8RHWwsmP5y66HzhnXVJju/Yf3VTkQHEvvnHO5Jl8CjMYg+tcE6EYOEG4ZQmTq/+Xc
-	 P8RYJ+Xz92X92AEgqvjuYzClV5rhh42Hjga7gk28=
+	b=AOuGlrkzkn8tdloKWUjyCu0dciEha4x7ZamUS6QzsLgbMZvF73nSk+ligipJqQ8hG
+	 nkUj30/EsO2DBeS/VNpkGyWbzlz/zV3qOoOpLAo0CDpS+c/tBlCe/b3ci6t4NGl+PB
+	 2CNHHSTYPSOC05RdHCIGDb9pYUMneBLD8cYDyTys=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jude Gyimah <jude.gyimah87@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
+	Chris Mason <mason@kernel.org>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Neal Cardwell <ncardwell@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 349/592] ASoC: rockchip_pdm: select REGMAP_MMIO
-Date: Thu, 10 Dec 2026 14:37:00 +0100
-Message-ID: <20261210134041.228265472@linuxfoundation.org>
+Subject: [PATCH 6.12 376/592] tcp: rate limit receive queue collapsing
+Date: Thu, 10 Dec 2026 14:37:27 +0100
+Message-ID: <20261210134041.870182461@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -68,50 +72,237 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jude Gyimah <jude.gyimah87@gmail.com>
+From: Eric Dumazet <edumazet@kernel.org>
 
-[ Upstream commit 420c7918a61b97b8cd99e402e7e5a857edb097ee ]
+[ Upstream commit c2213d9b61c1d6e99645a636630ee767c7542f78 ]
 
-rockchip_pdm calls __devm_regmap_init_mmio_clk, which
-drivers/base/regmap/regmap-mmio.c provides under REGMAP_MMIO.
+When a socket is over its receive buffer limit and its sk_rcvbuf can
+not grow, every incoming segment that needs memory goes through
+tcp_prune_queue(), which runs tcp_collapse_ofo_queue() and tcp_collapse()
+on the receive queue. Both walk their whole queue, even when there is
+nothing left to collapse.
 
-  rockchip_pdm.c:(.text+0xef4): undefined reference to
-    `__devm_regmap_init_mmio_clk'
+A peer can trigger this walk per packet, without refilling memory:
 
-The driver can be built into vmlinux while REGMAP_MMIO is a module, in
-which case the symbol is not there at link time.
+1) The segment lands last in the out-of-order queue. Since commit
+   b0e01253a764 ("tcp: refine tcp_prune_ofo_queue() logic"),
+   tcp_prune_ofo_queue() drops nothing, the segment is dropped and
+   the queues are unchanged. The peer can send it again forever.
 
-Select rather than depend on: REGMAP_MMIO has no prompt of its own and is
-only ever enabled by a select, so a depends on would leave
-SND_SOC_ROCKCHIP_PDM unselectable.
+2) The segment lands second to last: one skb is pruned, and one small
+   segment fills that space again.
 
-Reproduced on v7.3, x86_64, with CONFIG_SND_SOC_ROCKCHIP_PDM=y and
-CONFIG_REGMAP_MMIO=m.
+3) The out-of-order queue is empty and the receive queue alone is over
+   the limit (application not reading). Collapsing frees nothing,
+   the out-of-order segment is dropped, and the window is not closed.
 
-Found with kreach, a static check that compares what Kconfig allows
-against the symbols the compiled objects actually reference.
+4) Collapsing frees just one skb, enough to queue the segment. The next
+   segment is over the limit again.
 
-Fixes: fc05a5b22253 ("ASoC: rockchip: add support for pdm controller")
-Signed-off-by: Jude Gyimah <jude.gyimah87@gmail.com>
-Link: https://patch.msgid.link/20261103132537.3717496-4-jude.gyimah87@gmail.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Only allow a collapse if at least 1/8 of sk_rcvbuf of new memory was
+queued in the receive queues since the previous collapse. This restores
+the "12.5 % of the queue capacity" amortization of the 2018 SegmentSmack
+fixes (CVE-2018-5390), using the same unit as the sk_rcvbuf limit, so
+that peers sending small (bloated) segments are not penalized.
+
+The credit is the net growth of sk_rmem_alloc in tcp_queue_rcv() and
+tcp_data_queue_ofo(), so that:
+
+- Coalescing a segment into the tailroom of the previous skb charges no
+  memory, and earns no credit.
+- An out-of-order segment replacing or covering queued skbs only earns
+  the memory it adds.
+- Duplicates earn nothing.
+- Data moved from the out-of-order queue to the receive queue
+  (tcp_ofo_queue()) is not credited twice.
+
+In-order data is credited too, so that a receive queue filled by
+bloated in-order segments can still be collapsed when a hole appears.
+
+In-order segments are rate limited as well: a peer could otherwise send
+small in-order segments that each trigger a collapse freeing a single
+skb, enough to queue the segment, while the out-of-order queue holds
+many skbs that can not be collapsed.
+
+The credit is tracked in a new u32 tp->rcv_collapse_credit, placed in a
+hole of the tcp_sock_write_rx group: no other field moves, and tcp_sock
+size is unchanged. tcp_queue_rcv() now samples sk_rmem_alloc, and
+writes the credit until it saturates at sk_rcvbuf, so that the fast path
+stops writing it after a full buffer of new memory. Saturating at the
+goal would not work: sk_rcvbuf, and the goal with it, can grow later
+(for instance in tcp_clamp_window(), just before the goal is checked),
+and a socket over its limit can not earn more credit until the
+application reads.
+
+When collapsing is not allowed, tcp_prune_queue() goes directly to
+tcp_prune_ofo_queue(), which is cheap in the cases above.
+
+A regular flow can see a difference when it goes over its limit before
+1/8 of sk_rcvbuf of new memory was queued since the previous collapse:
+out-of-order skbs can be pruned (even for an in-order segment filling a
+hole), and an in-order segment that still does not fit is dropped,
+with a zero window advertised, where a collapse might have made room.
+
+Fixes: b0e01253a764 ("tcp: refine tcp_prune_ofo_queue() logic")
+Reported-by: Chris Mason <mason@kernel.org>
+Signed-off-by: Eric Dumazet <edumazet@kernel.org>
+Reviewed-by: Willem de Bruijn <willemb@google.com>
+Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
+Reviewed-by: Neal Cardwell <ncardwell@google.com>
+Link: https://patch.msgid.link/20261105124043.1543405-1-edumazet@kernel.org
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+[ sashal: Appended rcv_collapse_credit to the receive-side cacheline group because it lacked the four-byte hole used upstream. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/soc/rockchip/Kconfig | 1 +
- 1 file changed, 1 insertion(+)
+ .../networking/net_cachelines/tcp_sock.rst    |  1 +
+ include/linux/tcp.h                           |  1 +
+ net/ipv4/tcp.c                                |  4 +-
+ net/ipv4/tcp_input.c                          | 49 ++++++++++++++-----
+ 4 files changed, 42 insertions(+), 13 deletions(-)
 
-diff --git a/sound/soc/rockchip/Kconfig b/sound/soc/rockchip/Kconfig
-index 7fea1557fed54..d0f081179d5bf 100644
---- a/sound/soc/rockchip/Kconfig
-+++ b/sound/soc/rockchip/Kconfig
-@@ -25,6 +25,7 @@ config SND_SOC_ROCKCHIP_I2S_TDM
+diff --git a/Documentation/networking/net_cachelines/tcp_sock.rst b/Documentation/networking/net_cachelines/tcp_sock.rst
+index 1c154cbd18487..aff328354b059 100644
+--- a/Documentation/networking/net_cachelines/tcp_sock.rst
++++ b/Documentation/networking/net_cachelines/tcp_sock.rst
+@@ -144,6 +144,7 @@ u32                           rcv_ooopack
+ u32                           rcv_rtt_last_tsecr                                              
+ struct                        rcv_rtt_est             -                   read_write          tcp_rcv_space_adjust,tcp_rcv_established
+ struct                        rcvq_space              -                   read_write          tcp_rcv_space_adjust
++u32                           rcv_collapse_credit                         read_write          tcp_queue_rcv,tcp_data_queue_ofo,tcp_prune_queue
+ struct                        mtu_probe                                                       
+ u32                           plb_rehash                                                      
+ u32                           mtu_info                                                        
+diff --git a/include/linux/tcp.h b/include/linux/tcp.h
+index 94f2cc18886a6..89f8a73c59537 100644
+--- a/include/linux/tcp.h
++++ b/include/linux/tcp.h
+@@ -343,6 +343,7 @@ struct tcp_sock {
+ 		u32	seq;
+ 		u64	time;
+ 	} rcvq_space;
++	u32	rcv_collapse_credit; /* memory queued since last collapse */
+ 	__cacheline_group_end(tcp_sock_write_rx);
+ 	/* End of Hot Path */
  
- config SND_SOC_ROCKCHIP_PDM
- 	tristate "Rockchip PDM Controller Driver"
-+	select REGMAP_MMIO
- 	select SND_SOC_GENERIC_DMAENGINE_PCM
- 	select RATIONAL
- 	help
+diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
+index 367bca93e740e..61de22eba2a8a 100644
+--- a/net/ipv4/tcp.c
++++ b/net/ipv4/tcp.c
+@@ -3405,6 +3405,7 @@ int tcp_disconnect(struct sock *sk, int flags)
+ 	tp->rx_opt.dsack = 0;
+ 	tp->rx_opt.num_sacks = 0;
+ 	tp->rcv_ooopack = 0;
++	tp->rcv_collapse_credit = 0;
+ 
+ 
+ 	/* Clean up fastopen related fields */
+@@ -5106,7 +5107,8 @@ static void __init tcp_struct_check(void)
+ 	CACHELINE_ASSERT_GROUP_MEMBER(struct tcp_sock, tcp_sock_write_rx, bytes_acked);
+ 	CACHELINE_ASSERT_GROUP_MEMBER(struct tcp_sock, tcp_sock_write_rx, rcv_rtt_est);
+ 	CACHELINE_ASSERT_GROUP_MEMBER(struct tcp_sock, tcp_sock_write_rx, rcvq_space);
+-	CACHELINE_ASSERT_GROUP_SIZE(struct tcp_sock, tcp_sock_write_rx, 96);
++	CACHELINE_ASSERT_GROUP_MEMBER(struct tcp_sock, tcp_sock_write_rx, rcv_collapse_credit);
++	CACHELINE_ASSERT_GROUP_SIZE(struct tcp_sock, tcp_sock_write_rx, 100);
+ }
+ 
+ void __init tcp_init(void)
+diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
+index a053e24f52e92..a0e6563e82351 100644
+--- a/net/ipv4/tcp_input.c
++++ b/net/ipv4/tcp_input.c
+@@ -5068,6 +5068,7 @@ static void tcp_data_queue_ofo(struct sock *sk, struct sk_buff *skb)
+ 	struct sk_buff *skb1;
+ 	u32 seq, end_seq;
+ 	bool fragstolen;
++	int rmem, delta;
+ 
+ 	tcp_save_lrcv_flowlabel(sk, skb);
+ 	tcp_ecn_check_ce(sk, skb);
+@@ -5078,6 +5079,8 @@ static void tcp_data_queue_ofo(struct sock *sk, struct sk_buff *skb)
+ 		tcp_drop_reason(sk, skb, SKB_DROP_REASON_PROTO_MEM);
+ 		return;
+ 	}
++	/* Sampled after tcp_try_rmem_schedule(), which can prune. */
++	rmem = atomic_read(&sk->sk_rmem_alloc);
+ 
+ 	tcp_measure_rcv_mss(sk, skb);
+ 	/* Disable header prediction. */
+@@ -5207,22 +5210,34 @@ static void tcp_data_queue_ofo(struct sock *sk, struct sk_buff *skb)
+ 		skb_condense(skb);
+ 		skb_set_owner_r(skb, sk);
+ 	}
++	/* Net growth: coalescing can charge nothing, and covered skbs
++	 * were freed.
++	 */
++	delta = atomic_read(&sk->sk_rmem_alloc) - rmem;
++	if (delta > 0 && tp->rcv_collapse_credit < (u32)sk->sk_rcvbuf)
++		tp->rcv_collapse_credit += delta;
+ }
+ 
+ static int __must_check tcp_queue_rcv(struct sock *sk, struct sk_buff *skb,
+ 				      bool *fragstolen)
+ {
+-	int eaten;
++	int rmem = atomic_read(&sk->sk_rmem_alloc);
+ 	struct sk_buff *tail = skb_peek_tail(&sk->sk_receive_queue);
++	struct tcp_sock *tp = tcp_sk(sk);
++	int eaten, delta;
+ 
+ 	eaten = (tail &&
+ 		 tcp_try_coalesce(sk, tail,
+ 				  skb, fragstolen)) ? 1 : 0;
+-	tcp_rcv_nxt_update(tcp_sk(sk), TCP_SKB_CB(skb)->end_seq);
++	tcp_rcv_nxt_update(tp, TCP_SKB_CB(skb)->end_seq);
+ 	if (!eaten) {
+ 		tcp_add_receive_queue(sk, skb);
+ 		skb_set_owner_r(skb, sk);
+ 	}
++	/* Stop crediting at sk_rcvbuf because the collapse threshold can grow. */
++	delta = atomic_read(&sk->sk_rmem_alloc) - rmem;
++	if (delta > 0 && tp->rcv_collapse_credit < (u32)sk->sk_rcvbuf)
++		tp->rcv_collapse_credit += delta;
+ 	return eaten;
+ }
+ 
+@@ -5706,18 +5721,28 @@ static int tcp_prune_queue(struct sock *sk, const struct sk_buff *in_skb)
+ 	if (atomic_read(&sk->sk_rmem_alloc) <= sk->sk_rcvbuf)
+ 		return 0;
+ 
+-	tcp_collapse_ofo_queue(sk);
+-	if (!skb_queue_empty(&sk->sk_receive_queue))
+-		tcp_collapse(sk, &sk->sk_receive_queue, NULL,
+-			     skb_peek(&sk->sk_receive_queue),
+-			     NULL,
+-			     tp->copied_seq, tp->rcv_nxt);
++	/* Collapsing walks both queues and is expensive, and can free
++	 * almost nothing. Require at least 1/8 of sk_rcvbuf of new memory
++	 * in the receive queues since the previous collapse, otherwise
++	 * a stream of segments could trigger one collapse per packet.
++	 */
++	if (tp->rcv_collapse_credit >= (u32)sk->sk_rcvbuf >> 3) {
++		tp->rcv_collapse_credit = 0;
+ 
+-	if (atomic_read(&sk->sk_rmem_alloc) <= sk->sk_rcvbuf)
+-		return 0;
++		tcp_collapse_ofo_queue(sk);
++		if (!skb_queue_empty(&sk->sk_receive_queue))
++			tcp_collapse(sk, &sk->sk_receive_queue, NULL,
++				     skb_peek(&sk->sk_receive_queue),
++				     NULL,
++				     tp->copied_seq, tp->rcv_nxt);
+ 
+-	/* Collapsing did not help, destructive actions follow.
+-	 * This must not ever occur. */
++		if (atomic_read(&sk->sk_rmem_alloc) <= sk->sk_rcvbuf)
++			return 0;
++	}
++
++	/* Collapsing did not help (or was not allowed),
++	 * destructive actions follow.
++	 */
+ 
+ 	tcp_prune_ofo_queue(sk, in_skb);
+ 
 -- 
 2.53.0
 
