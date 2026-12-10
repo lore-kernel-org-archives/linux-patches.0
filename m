@@ -1,60 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.128.210.58
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916835;
-	b=cja1dPoTUqDUpBZBGZTHIQLLt0Qvg2ybv4PWcdw1FGPvvYWIR6gH0cgYQegftk/KrZ2X
-	 jSG00Llz87SsC9+UZW6GRsSl0HQYEFAlY7nynQa0Ty2Q3rxUkQpvSXPh425FAkuLLjdnC
-	 0Gk9ytAK2uX1W06IHdPpqzU/IsAbB8b7UK+BfJmqqvkGDL1CKGZw6WCdBEHCULi/kK3L4
-	 Ruc/U2UlZCqx/NIE1rXCAjKruCYP2OtwkH/QxoilWMmdO+xt3JvtgJxj6qjnzo6dXYKpq
-	 wJ+Vx7iuhchRouS9zFEYfMnSrFK4ru7iy8hS5MsLoa+ltQMODTJNEI0sxNzSToI0RYg==
+	t=1796916837;
+	b=WJfAY2fLwa60J/iMjDXNq7lXX9GERh8xw/eWtzHUe33zUsfc3l11B+ecUo2eCoIuHg8M
+	 88c/SUNViEqevQfv7MweUSFW/a4x8yKHwEPKuxoJgk2Rz2HB5CkVnNfn+ICtjG5Xzla0Y
+	 omMWhRTHtK7OXeMmRKrG9lTJ0Q/Z/72Q0O9BuPN+Iz+/pZPQUZ+iD4Cca12dxm21XBTjF
+	 C1gc4MDjxjisIkKdvAJHFc7UXMr8G/O6IoHGg4VQtcMCVZPnWN2gsaaCXGqtn30dmzxj+
+	 OCKBxX5IlhtYdeOCjswuQ0mYT3M4dBi0TwRRDaYfM2QoMjCvULC8cvv21q9j9lXQcTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916835;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=dudD48Xq5tseMEiizn3RSAsUmcZ7ClGXbAc+FwMVvUM=;
-	b=ayacRSgatKZ3t2SCQhj3cTH3UzTMkCME1UWcEIC3gILAzp1PakAIUylfvHx/htvEHS/8
-	 Nt18yhMQaw0jYidzCP1+kXeznEN7pVpx5s2iNj4YupRb4g7s+ay1/x7/9DgaNpGNYxlNN
-	 gBnu/Q6/9CJqpAke0/3r7lzwW7wNjWZK6Z6zbRyny13vIU/zmCnTdgUkzh4hzaaNxojCB
-	 ldmqrVoPGsVmywMxMMW42TaUUlmondBWhuoiOAiqkU9GNebybxX77cW6l8UotlWmtQcc0
-	 gIZZz4d/kMd2J5uuAGlVr2xA5VQ1y7IbLQ5MNxYOBHQD6ln+7UVXEi5RD6A6zfzwGzw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916837;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=CcpU91ChXGHndTfkfMOlyKtDuhOnQQFl7iIaJScRZzI=;
+	b=V8NIu0HVcxF3kINIzwf41Wv6rUD983Is75od/mSUsALaA2/yeRDqA7XOLjHjyld0hOQD
+	 M3Eih+oOqNCyXUp2tggTDWfLro4mWVhQ0ZkODvXYWubJdI1r8joeJ7KHYFBaBsGpcjgI2
+	 eP5ttWq2jiIUprmQdeIH7MOEwoc29MFFNHRueMucui/NuwoNpze5kPFRKvLMmzVnlob4c
+	 70qIXH6fTXci/v4E0wz64FWEImtZ+mtdniPtUXQXgKk6zATDZ9SFU0qFNiEje2LMRnubv
+	 EsI7xlj+lVbHCKrGJWkJOYmU0lzVpHPVEiNu+oXWy3FgXwKs/sN0vHC5lUJ6swsN8Bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=I7ppI9Cx;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=librecast.net;
+	spf=pass smtp.mailfrom=librecast.net;
+	dkim=pass header.d=librecast.net header.i=@librecast.net header.a=rsa-sha256 header.s=2026110900 header.b=dQKTkuo3;
+	arc=none smtp.remote-ip=185.128.210.58
+Received: from bregans-0.gladserv.net (bregans-0.gladserv.net [185.128.210.58])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DCA2606A31A;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE9B5606A325;
 	Thu, 10 Dec 2026 15:33:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE9B5606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=librecast.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=librecast.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=I7ppI9Cx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 91B721F00936;
-	Thu, 10 Dec 2026 15:33:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916835;
-	bh=dudD48Xq5tseMEiizn3RSAsUmcZ7ClGXbAc+FwMVvUM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=I7ppI9Cx3bX6tYoEc9rVTVqt8IQlOY6QAvfBx8OomgVht4AE9B/8zbyYCkF26aZTM
-	 TASPdPlzXplC6mv2yfTG2rHa5YSmshG5+fgQAMnc35dHFSF6PiSEWpMCzhO0+sh6H7
-	 e4FGpIiGAw7ksJcZXaA7MpeGExa4nN3lfwMwCEHE=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	dkim=pass (2048-bit key, unprotected) header.d=librecast.net header.i=@librecast.net header.a=rsa-sha256 header.s=2026110900 header.b=dQKTkuo3
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=librecast.net; s=2026110900; h=Content-Transfer-Encoding:Content-Type:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=CcpU91ChXGHndTfkfMOlyKtDuhOnQQFl7iIaJScRZzI=; t=1796916835; x=1797780835; 
+	b=dQKTkuo3svAhU8a9AN31pDmQtCITonzT9tORwot3J/gQqHsZxM7txbr6aq3URFyRLd5IPxCtbf5
+	3VaW/4+nK5cY0QeI2ph6htXJXGdq2lO9iZyWkMrc1YpbmRnuFC69z2wJKhFzelTBynsgZhogzrQVM
+	hLWKG+dg8DabBECzSXCVEx86W06GT4A51lqidqNZMegZ6vb+rs8XoQI0qDPh+1sNdS0eD3mGg+SDv
+	2b2qNHXl/r7krRvww5419WzUjT+t5hxiscGyfBqZ36sWmuPgPaPtTHN8kdbBXggUzTs+kGnEDTVTL
+	TZaRDTMMkDWwGD1WTWYCJxn/jZO7PGbJ9ndg==;
+From: Brett A C Sheffield <bacs@librecast.net>
+To: gregkh@linuxfoundation.org
+Cc: stable@vger.kernel.org,
 	patches@lists.linux.dev,
-	Ivan Lipski <ivan.lipski@amd.com>,
-	Hugo Sales <hugo@hsal.es>,
-	Wayne Lin <Wayne.Lin@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 005/443] drm/amd/display: Hold the VRR vblank reference only on active CRTCs
-Date: Thu, 10 Dec 2026 14:33:28 +0100
-Message-ID: <20261210134019.989659425@linuxfoundation.org>
+	linux-kernel@vger.kernel.org,
+	torvalds@linux-foundation.org,
+	akpm@linux-foundation.org,
+	linux@roeck-us.net,
+	shuah@kernel.org,
+	patches@kernelci.org,
+	lkft-triage@lists.linaro.org,
+	pavel@nabladev.com,
+	jonathanh@nvidia.com,
+	f.fainelli@gmail.com,
+	sudipm.mukherjee@gmail.com,
+	rwarsow@gmx.de,
+	conor@kernel.org,
+	hargar@microsoft.com,
+	broonie@kernel.org,
+	achill@achill.org,
+	sr@sladewatkins.com
+Subject: Re: [PATCH 6.6 000/502] 6.6.165-rc1 review
+Date: Thu, 10 Dec 2026 15:24:53 +0000
+Message-ID: <20261210152459.50060-1-bacs@librecast.net>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
-References: <20261210134019.829754986@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
+References: <20261210134023.102649807@linuxfoundation.org>
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -64,79 +81,39 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=8bit
 Content-Transfer-Encoding: 8bit
 
-6.1-stable review patch.  If anyone has any objections, please let me know.
+Build failure:
 
-------------------
-
-From: Hugo Sales <hugo@hsal.es>
-
-commit ad40065dc8bd5a5e16b13523d9fef6ac94cf2b66 upstream.
-
-amdgpu_dm_handle_vrr_transition() takes a vblank reference when a CRTC
-state turns VRR on and drops it when a later state turns it off. It only
-looks at freesync_config.state, and disabling a CRTC keeps that state,
-so a suspend or DPMS off with VRR active keeps the reference
-
-On resume, drm_atomic_helper_resume() first calls drm_mode_config_reset(),
-which swaps the CRTC state for a zeroed one. The restored state then goes
-from VRR_STATE_UNSUPPORTED to active and takes a second reference, and
-the first is never dropped. The vblank irq stays on for good, so the CRTC
-never idles and PSR is never entered
-
-A VRR change on a disabled CRTC can't take the reference at all, since
-vblank is off there and drm_crtc_vblank_get() fails with a WARN
-
-On a Cezanne laptop with VRR always on, each suspend added one to the
-eDP CRTC's vblank refcount, and it stayed at 1 rather than 0 after VRR
-was turned off again
-
-Treat VRR as active for the reference only while the CRTC is active too.
-Disabling the CRTC then drops it and enabling it takes it again, which
-balances suspend, resume and DPMS, and the get only happens once
-manage_dm_interrupts() has turned vblank on
-
-Fixes: 66b0c973d7f7 ("drm/amd/display: Prevent vblank irq disable while VRR is active. (v3)")
-Reviewed-by: Ivan Lipski <ivan.lipski@amd.com>
-Signed-off-by: Hugo Sales <hugo@hsal.es>
-Signed-off-by: Wayne Lin <Wayne.Lin@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 4232ec2333ab3ef16520b399b30d50f17ceb9c63)
-Cc: stable@vger.kernel.org
-[ Hugo: the function is in amdgpu_dm.c in this tree, and the KUnit tests
-  are dropped since this tree has no amdgpu_dm tests ]
-Signed-off-by: Hugo Sales <hugo@hsal.es>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-index 28c164bfb7a50..817cc28ced490 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-@@ -7831,8 +7831,16 @@ static void update_stream_irq_parameters(
- static void amdgpu_dm_handle_vrr_transition(struct dm_crtc_state *old_state,
- 					    struct dm_crtc_state *new_state)
- {
--	bool old_vrr_active = amdgpu_dm_vrr_active(old_state);
--	bool new_vrr_active = amdgpu_dm_vrr_active(new_state);
-+	/*
-+	 * A disabled CRTC keeps its freesync state, but drm_crtc_vblank_get()
-+	 * fails there because vblank is off. Hold the reference only while
-+	 * the CRTC is active as well, which also covers resume, where the
-+	 * reset state lost track of the reference taken before suspend
-+	 */
-+	bool old_vrr_active = old_state->base.active &&
-+			      amdgpu_dm_vrr_active(old_state);
-+	bool new_vrr_active = new_state->base.active &&
-+			      amdgpu_dm_vrr_active(new_state);
- 
- 	if (!old_vrr_active && new_vrr_active) {
- 		/* Transition VRR inactive -> active:
--- 
-2.53.0
-
-
+  CALL    scripts/checksyscalls.sh
+mkdir -p /usr/src/linux-stable-rc/tools/objtool && make O=/usr/src/linux-stable-rc subdir=tools/objtool --no-print-directory -C objtool 
+make[4]: 'install_headers' is up to date.
+  CC      fs/nfs/nfs4proc.o
+fs/nfs/nfs4proc.c: In function ‘nfs4_proc_unlck’:
+fs/nfs/nfs4proc.c:7110:24: error: variable ‘cbnl’ has initializer but incomplete type
+ 7110 |                 struct cb_notify_lock_args cbnl = { .cbnl_valid = false };
+      |                        ^~~~~~~~~~~~~~~~~~~
+fs/nfs/nfs4proc.c:7110:54: error: ‘struct cb_notify_lock_args’ has no member named ‘cbnl_valid’
+ 7110 |                 struct cb_notify_lock_args cbnl = { .cbnl_valid = false };
+      |                                                      ^~~~~~~~~~
+fs/nfs/nfs4proc.c:7110:67: warning: excess elements in struct initializer
+ 7110 |                 struct cb_notify_lock_args cbnl = { .cbnl_valid = false };
+      |                                                                   ^~~~~
+fs/nfs/nfs4proc.c:7110:67: note: (near initialization for ‘cbnl’)
+fs/nfs/nfs4proc.c:7110:44: error: storage size of ‘cbnl’ isn’t known
+ 7110 |                 struct cb_notify_lock_args cbnl = { .cbnl_valid = false };
+      |                                            ^~~~
+fs/nfs/nfs4proc.c:7114:33: error: ‘struct nfs_client’ has no member named ‘cl_lock_waitq’; did you mean ‘cl_rpcwaitq’?
+ 7114 |                 __wake_up(&clp->cl_lock_waitq, TASK_NORMAL, 0, &cbnl);
+      |                                 ^~~~~~~~~~~~~
+      |                                 cl_rpcwaitq
+fs/nfs/nfs4proc.c:7110:44: warning: unused variable ‘cbnl’ [-Wunused-variable]
+ 7110 |                 struct cb_notify_lock_args cbnl = { .cbnl_valid = false };
+      |                                            ^~~~
+make[4]: *** [scripts/Makefile.build:243: fs/nfs/nfs4proc.o] Error 1
+make[3]: *** [scripts/Makefile.build:480: fs/nfs] Error 2
+make[2]: *** [scripts/Makefile.build:480: fs] Error 2
+make[1]: *** [/usr/src/linux-stable-rc/Makefile:1948: .] Error 2
+make: *** [Makefile:234: __sub-make] Error 2
 
