@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914890;
-	b=FckgxGV8vXsqCXUH4tvDpeyRUEUN7t5dY0y2PC5X0HuLPvc9DkAaBUpUg3MNpRFsKd8q
-	 +GINPvmVeJGGManCnqju9uUYTb75HukmRI886G/tMOTfoAYKOe+E3GvFOjclQjM3xk1Uy
-	 aMx8EhbjqBJZTILLEgkDGQMZBV6VYAdV/Vfnd+at91e7xzcOwVTZ0h3+WaRpba2M0hH2O
-	 ftgUIFXPR5ndQJkL+hBOvwcsAQnkO9hHlW+o3EtVaVcre7orKhDjuMAPDG0NcnOLG/eAP
-	 gGrV5wlAsaY2bPkfPiAmlx0x/qaBWJH0ROxC7UgFy8ZEx9o1UqiiGfptY0/4zAaD/Cg==
+	t=1796914892;
+	b=FAcdwwaezQyLW+UVSmx0BEVjYALc0HIfFqYoQhOBcwNfIa2qOL1DCW4f0Lf/yjHGRVb5
+	 B+pdmpRd8PiDPCBSKSsb5vv0+nPf6OCedoBuFVNjSm2lUwe2CsBaCY34YSga0FcDi+KAk
+	 6hAoo92Lh6G0AjiJdUmHezLFc9sil83E193RbkVe1K1APtvqz5fqQxtUPT4yfQCKZmjiv
+	 b2aYSXtaSHymJLddtAQDvWfjbft37Zi8tQmjWXLQYdWDWrNCpW/w52lK3HTH45LwH9Ipc
+	 zrX4DYhGOVPvw/uJrgH9rAd3PV2+19SrjluH+4fqAv7pfCq5eBKiEe9pWKat1wqlzvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914890;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914892;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=PJ5GGmpCrDArnYroh3tYzhgcj+4w+o8ooG5d8c9aaAM=;
-	b=XjvPJ/IihIXWfRU8ewI2F2UBjZmBiF9XLZbAeyf/vKjrb0djlBrDbsGLYuMfMos1LpXW
-	 qBoFgGEztlCgSsaY7Fd7CHgN3iUqiLAZbuVqMsXtKAfXXKcs7jdkkxfCvlPU6Msv0DImM
-	 i0r6TjVzhUlm+yI73kLPS5CFRaPBiCaIbi0DXkN/h7pjog+YYj74Hs8ePcqP4WwLNg9Ro
-	 UXWuKvHB10eYvktyoSR1KDyxCjNjTiJR+qx/hgf/BUlYrtYkYOyPcBlQeHYYyK54wbMYK
-	 s2f9eqZlR/u6OS8kBmfj3zWPf4gWN+soloP9wm1I+pJ57HBOsdBBd6vAHt2aPxjZQUw==
+	bh=Bnk9B8ZqasM+UiSiYmhjW4qAiyUj+EwcvSRXasv4SZg=;
+	b=V6f9Wa9oRNufrm0OLYPHSg4VHWNyh+Qz55iLSvYagY5izfUH5i9FTFoH34GO2qeonwxl
+	 hSa/oDAdszwjZnR7YpEwMeABPm3WRarOut+mpM/2pqnByN+RTLzYQwU/tsaqSHD/X9Sik
+	 xrQj7y5klvzBkMmLYYWMcK9/jz+93aPSaFv8Kk4Ue+q9XhmOF0WsP6FVWOLcytXbk9vox
+	 i1XlNjQzXlQ7glFbF5mSAD5bXSkWuazTLkYC4fNCUJzMD0P97ySC7UtTKQMEGxAHcZyCt
+	 KYddZ8XiQ+6/hIJwfOrzHH51cvhD4WtWIlhE23+jVGMUcUdsNcgtQCzB2mAxnfbr9hg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TrnHTNAt;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uXY+WGfq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 351EA606A330;
-	Thu, 10 Dec 2026 15:01:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD364606A32F;
+	Thu, 10 Dec 2026 15:01:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TrnHTNAt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 177411F00A07;
-	Thu, 10 Dec 2026 15:01:28 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uXY+WGfq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E79281F0092B;
+	Thu, 10 Dec 2026 15:01:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914889;
-	bh=PJ5GGmpCrDArnYroh3tYzhgcj+4w+o8ooG5d8c9aaAM=;
+	s=korg; t=1796914892;
+	bh=Bnk9B8ZqasM+UiSiYmhjW4qAiyUj+EwcvSRXasv4SZg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TrnHTNAtqNeqIsKbiaQOjqeBZUdf7g/FmV3vepZGiCuRDAhaO/ZfSHX6cQ0FX+QGd
-	 FRiSi/oVcg6RtW6PDLzcIyRr925smON/xbNMSTx+UbczoS5zImB5wK8Atux8rBuPdx
-	 PcVbEHkpBv8tVmS3NNOMM+2t5K/NBStoxNhyoick=
+	b=uXY+WGfqs29jbbKlNrzPZ5Q53cafI5xO0QFgUw7nWflM8UA1avvI3xxgtrKpoHs3R
+	 xf/l848LhvkORhkYPkCszuBHyVcPZIPPnU/cmQR3BJPhBfoFkSk/8rjqKmmkF7Ye17
+	 SgSWPxwEdOrqU1JPJR3+/Ql2bc4NhJa8zxzYDJws=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Cosmin Ratiu <cratiu@nvidia.com>,
-	Jianbo Liu <jianbol@nvidia.com>,
-	Tariq Toukan <tariqt@nvidia.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Cen Zhang <zzzccc427@gmail.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 391/592] net/mlx5e: Fix ipsec core device access during profile changes
-Date: Thu, 10 Dec 2026 14:37:42 +0100
-Message-ID: <20261210134042.230038883@linuxfoundation.org>
+Subject: [PATCH 6.12 427/592] Bluetooth: hci_sync: Fix remaining advertising instance UAFs
+Date: Thu, 10 Dec 2026 14:38:18 +0100
+Message-ID: <20261210134043.088633523@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -70,169 +68,681 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Cosmin Ratiu <cratiu@nvidia.com>
+From: Cen Zhang <zzzccc427@gmail.com>
 
-[ Upstream commit 5b310ae1eff7531030b123bfcb192b0176d73075 ]
+[ Upstream commit d7e77168da348d8ac0fdb3b3aa7ce1ccc83208a7 ]
 
-Devlink E-Switch mode changes replace the netdev profile without
-unregistering the netdev. XFRM state and policy creation can therefore
-run while mlx5e_priv_cleanup() clears priv with memset() or
-mlx5e_priv_init() initializes it again. Accesses to priv->mdev can
-observe NULL or a torn pointer, and repeated loads may return different
-values.
+hci_enable_ext_advertising_sync() looks up the advertising instance
+without hdev->lock and then reads it, while HCI event processing can
+free the instance under the lock:
 
-Read priv->mdev once in each add callback and use the saved pointer
-throughout the callback, including error unwinding. The core device
-survives the in-place profile change, so a saved non-NULL pointer
-remains valid even if priv is cleared in the meantime.
+  Request work                    HCI event work
+  hci_enable_ext_advertising_sync()
+    adv = hci_find_adv_instance()
+                                  hci_cc_le_clear_adv_sets()
+                                    hci_dev_lock(hdev)
+                                    hci_remove_adv_instance()
+                                      kfree(adv)
+                                    hci_dev_unlock(hdev)
+    reads adv->enabled
 
-A NULL priv->mdev means a profile change is in progress, which only
-happens during an eswitch mode change. Return -EBUSY in that case, as
-mlx5_eswitch_block_mode() does for the same mode change. -EOPNOTSUPP
-would make xfrm_dev_state_add() silently fall back to software for a
-crypto offload SA for its whole lifetime.
+Since the conversion to hci_sync, the advertising request paths run
+without hdev->lock, and the periodic advertising, advertising timeout
+and mesh code added later does the same, while management commands and
+HCI event processing still add and free instances under the lock. The
+same unlocked use exists in:
 
-Use WRITE_ONCE() when initializing priv->mdev and when clearing it
-before memset(). This makes the transition to NULL atomic; the
-subsequent bulk clear only writes zero bytes over an already NULL
-pointer. Annotate the READ_ONCE() snapshots with data_race() to allow
-that harmless overlap with the unmarked memset() without suppressing
-checks for the rest of priv.
+ - hci_set_adv_data_sync(), hci_disable_ext_adv_instance_sync(),
+   the periodic advertising enable
+   and disable helpers, hci_schedule_adv_instance_sync(),
+   adv_expire_sync() and set_advertising_complete()
+ - hci_enable_advertising_sync() and hci_start_per_adv_sync(), which
+   keep the instance across HCI commands
+ - hci_remove_advertising_sync() and hci_clear_adv_instance_sync(),
+   which keep the next instance as a pointer
+ - mesh_send_sync(), which adds the mesh instance
+ - the walks of hdev->adv_instances in hci_dev_open_sync(),
+   hci_dev_close_sync(), hci_resume_advertising_sync() and
+   hci_powered_update_adv_sync()
 
-This fixes the core-device pointer accesses. Protecting the IPsec
-context itself during state and policy creation is handled separately.
+Fix them as commit cdc36db204ff ("Bluetooth: hci_sync: Fix advertising
+data UAFs") does for the extended advertising data paths: look the
+instance up under hdev->lock, copy what is needed, and release the lock
+before a command is sent, since command completion handlers take it.
+Keep the next instance as an instance number. Walks that send no command
+hold the lock, as hci_clear_adv_sync() does. The resume and power on
+walks send a command per instance and cannot hold it, so they copy the
+instance numbers under the lock into a fixed stack array first. Instance
+identifiers are nonzero u8 values, so 255 bytes cover the whole
+namespace. This preserves list order without adding an allocation
+failure after the resume path consumes its pause state.
 
-This was found by Sashiko, during review of the next patches in the
-series. No attempt was made at reproducing this race, the chances seem
-vanishingly small.
+Use a u32 for the timeout-to-milliseconds conversion before converting
+to the controller's 10 ms units, and clamp the result to U16_MAX. The
+old u16 intermediate wrapped timeouts longer than 65 seconds.
 
-Fixes: 7a9fb35e8c3a ("net/mlx5e: Do not reload ethernet ports when changing eswitch mode")
-Signed-off-by: Cosmin Ratiu <cratiu@nvidia.com>
-Reviewed-by: Jianbo Liu <jianbol@nvidia.com>
-Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
-Link: https://patch.msgid.link/20261105211637.1083978-6-tariqt@nvidia.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ sashal: Adapted the pointer substitutions in mlx5e_xfrm_add_state() to its x->xso.real_dev lookup and the absence of eswitch mode and encapsulation calls. ]
+KASAN report as below:
+
+    BUG: KASAN: slab-use-after-free in
+     hci_enable_ext_advertising_sync+0x2fd/0x330
+    Read of size 1 at addr ffff88811673b810 by task kworker/u17:0/492
+
+    Workqueue: hci0 hci_cmd_sync_work
+    Call Trace:
+     hci_enable_ext_advertising_sync+0x2fd/0x330
+     add_ext_adv_data_sync+0x1f8/0x250
+     hci_cmd_sync_work+0x1b3/0x450
+
+    Allocated by task 490:
+     hci_add_adv_instance+0x627/0x960
+     add_ext_adv_params+0x4d4/0xaf0
+     hci_sock_sendmsg+0x128b/0x22e0
+
+    Freed by task 495:
+     kfree+0x307/0x580
+     hci_remove_adv_instance+0x226/0x4f0
+     hci_cc_le_clear_adv_sets+0x2a5/0x400
+     hci_cmd_complete_evt+0x373/0xab0
+     hci_event_packet+0x4e8/0xc70
+     hci_rx_work+0x367/0xf00
+
+    The buggy address belongs to the object at ffff88811673b800
+     which belongs to the cache kmalloc-1k of size 1024
+    The buggy address is located 16 bytes inside of
+     freed 1024-byte region [ffff88811673b800, ffff88811673bc00)
+
+Fixes: cba6b758711c ("Bluetooth: hci_sync: Make use of hci_cmd_sync_queue set 2")
+Fixes: eca0ae4aea66 ("Bluetooth: Add initial implementation of BIS connections")
+Fixes: c249ea9b4309 ("Bluetooth: Move Adv Instance timer to hci_sync")
+Fixes: b338d91703fa ("Bluetooth: Implement support for Mesh")
+Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+[ sashal: Inlined the advertising instance ID copy loop in the resume and power-on functions instead of adding a helper. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- .../mellanox/mlx5/core/en_accel/ipsec.c       | 28 +++++++++++++++----
- .../net/ethernet/mellanox/mlx5/core/en_main.c |  4 ++-
- 2 files changed, 25 insertions(+), 7 deletions(-)
+ net/bluetooth/hci_sync.c | 234 ++++++++++++++++++++++++++++-----------
+ net/bluetooth/mgmt.c     |  29 +++--
+ 2 files changed, 192 insertions(+), 71 deletions(-)
 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.c b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.c
-index d389f55124be9..3de0a42ba23c5 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.c
-@@ -770,12 +770,20 @@ static int mlx5e_xfrm_add_state(struct xfrm_state *x,
+diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
+index dbb0bc8e1bb91..7e69fd930809b 100644
+--- a/net/bluetooth/hci_sync.c
++++ b/net/bluetooth/hci_sync.c
+@@ -499,7 +499,8 @@ static void cancel_adv_timeout(struct hci_dev *hdev)
+ int hci_clear_adv_instance_sync(struct hci_dev *hdev, struct sock *sk,
+ 				u8 instance, bool force)
  {
- 	struct mlx5e_ipsec_sa_entry *sa_entry = NULL;
- 	struct net_device *netdev = x->xso.real_dev;
-+	struct mlx5_core_dev *mdev;
- 	struct mlx5e_ipsec *ipsec;
- 	struct mlx5e_priv *priv;
- 	gfp_t gfp;
+-	struct adv_info *adv_instance, *n, *next_instance = NULL;
++	struct adv_info *adv_instance, *n;
++	u8 next_instance = 0;
  	int err;
+ 	u8 rem_inst;
  
- 	priv = netdev_priv(netdev);
-+	/* Profile cleanup can memset an already NULL mdev. */
-+	mdev = data_race(READ_ONCE(priv->mdev));
-+	/* NULL only during a profile change, which is an eswitch operation. */
-+	if (!mdev) {
-+		NL_SET_ERR_MSG_MOD(extack, "Eswitch busy, can't add state");
-+		return -EBUSY;
-+	}
- 	if (!priv->ipsec)
- 		return -EOPNOTSUPP;
+@@ -507,12 +508,20 @@ int hci_clear_adv_instance_sync(struct hci_dev *hdev, struct sock *sk,
+ 	if (!instance || hdev->cur_adv_instance == instance)
+ 		cancel_adv_timeout(hdev);
  
-@@ -792,11 +800,11 @@ static int mlx5e_xfrm_add_state(struct xfrm_state *x,
- 	if (x->xso.flags & XFRM_DEV_OFFLOAD_FLAG_ACQ)
- 		goto out;
- 
--	err = mlx5e_xfrm_validate_state(priv->mdev, x, extack);
-+	err = mlx5e_xfrm_validate_state(mdev, x, extack);
- 	if (err)
- 		goto err_xfrm;
- 
--	if (!mlx5_eswitch_block_ipsec(priv->mdev)) {
-+	if (!mlx5_eswitch_block_ipsec(mdev)) {
- 		err = -EBUSY;
- 		goto err_xfrm;
- 	}
-@@ -876,7 +884,7 @@ static int mlx5e_xfrm_add_state(struct xfrm_state *x,
- 		kfree(sa_entry->work->data);
- 	kfree(sa_entry->work);
- unblock_ipsec:
--	mlx5_eswitch_unblock_ipsec(priv->mdev);
-+	mlx5_eswitch_unblock_ipsec(mdev);
- err_xfrm:
- 	kfree(sa_entry);
- 	NL_SET_ERR_MSG_WEAK_MOD(extack, "Device failed to offload this state");
-@@ -1222,16 +1230,24 @@ static int mlx5e_xfrm_add_policy(struct xfrm_policy *x,
- {
- 	struct net_device *netdev = x->xdo.dev;
- 	struct mlx5e_ipsec_pol_entry *pol_entry;
-+	struct mlx5_core_dev *mdev;
- 	struct mlx5e_priv *priv;
- 	int err;
- 
- 	priv = netdev_priv(netdev);
-+	/* Profile cleanup can memset an already NULL mdev. */
-+	mdev = data_race(READ_ONCE(priv->mdev));
-+	if (!mdev) {
-+		NL_SET_ERR_MSG_MOD(extack, "Eswitch busy, can't add policy");
-+		return -EBUSY;
-+	}
++	/* This is safe as long as there is no command send while the
++	 * lock is held.
++	 */
++	hci_dev_lock(hdev);
 +
- 	if (!priv->ipsec) {
- 		NL_SET_ERR_MSG_MOD(extack, "Device doesn't support IPsec packet offload");
- 		return -EOPNOTSUPP;
+ 	/* Get the next instance to advertise BEFORE we remove
+ 	 * the current one. This can be the same instance again
+ 	 * if there is only one instance.
+ 	 */
+-	if (instance && hdev->cur_adv_instance == instance)
+-		next_instance = hci_get_next_instance(hdev, instance);
++	if (instance && hdev->cur_adv_instance == instance) {
++		adv_instance = hci_get_next_instance(hdev, instance);
++		if (adv_instance)
++			next_instance = adv_instance->instance;
++	}
+ 
+ 	if (instance == 0x00) {
+ 		list_for_each_entry_safe(adv_instance, n, &hdev->adv_instances,
+@@ -531,9 +540,8 @@ int hci_clear_adv_instance_sync(struct hci_dev *hdev, struct sock *sk,
+ 		if (force || (adv_instance && adv_instance->timeout &&
+ 			      !adv_instance->remaining_time)) {
+ 			/* Don't advertise a removed instance. */
+-			if (next_instance &&
+-			    next_instance->instance == instance)
+-				next_instance = NULL;
++			if (next_instance == instance)
++				next_instance = 0;
+ 
+ 			err = hci_remove_adv_instance(hdev, instance);
+ 			if (!err)
+@@ -541,12 +549,13 @@ int hci_clear_adv_instance_sync(struct hci_dev *hdev, struct sock *sk,
+ 		}
  	}
  
--	err = mlx5e_xfrm_validate_policy(priv->mdev, x, extack);
-+	err = mlx5e_xfrm_validate_policy(mdev, x, extack);
- 	if (err)
- 		return err;
++	hci_dev_unlock(hdev);
++
+ 	if (!hdev_is_powered(hdev) || hci_dev_test_flag(hdev, HCI_ADVERTISING))
+ 		return 0;
  
-@@ -1242,7 +1258,7 @@ static int mlx5e_xfrm_add_policy(struct xfrm_policy *x,
- 	pol_entry->x = x;
- 	pol_entry->ipsec = priv->ipsec;
+ 	if (next_instance && !ext_adv_capable(hdev))
+-		return hci_schedule_adv_instance_sync(hdev,
+-						      next_instance->instance,
++		return hci_schedule_adv_instance_sync(hdev, next_instance,
+ 						      false);
  
--	if (!mlx5_eswitch_block_ipsec(priv->mdev)) {
-+	if (!mlx5_eswitch_block_ipsec(mdev)) {
- 		err = -EBUSY;
- 		goto ipsec_busy;
+ 	return 0;
+@@ -1429,8 +1438,14 @@ static int hci_set_adv_data_sync(struct hci_dev *hdev, u8 instance)
+ 
+ 	memset(&cp, 0, sizeof(cp));
+ 
++	if (instance)
++		hci_dev_lock(hdev);
++
+ 	len = eir_create_adv_data(hdev, instance, cp.data, sizeof(cp.data));
+ 
++	if (instance)
++		hci_dev_unlock(hdev);
++
+ 	/* There's nothing to do if the data hasn't changed */
+ 	if (hdev->adv_data_len == len &&
+ 	    memcmp(cp.data, hdev->adv_data, len) == 0)
+@@ -1718,17 +1733,33 @@ int hci_enable_ext_advertising_sync(struct hci_dev *hdev, u8 instance)
+ 	struct hci_cp_le_set_ext_adv_enable *cp;
+ 	struct hci_cp_ext_adv_set *set;
+ 	u8 data[sizeof(*cp) + sizeof(*set) * 1];
+-	struct adv_info *adv;
++	u8 handle = instance;
++	u32 duration = 0;
+ 
+ 	if (instance > 0) {
++		struct adv_info *adv;
++
++		hci_dev_lock(hdev);
+ 		adv = hci_find_adv_instance(hdev, instance);
+-		if (!adv)
++		if (!adv) {
++			hci_dev_unlock(hdev);
+ 			return -EINVAL;
++		}
+ 		/* If already enabled there is nothing to do */
+-		if (adv->enabled)
++		if (adv->enabled) {
++			hci_dev_unlock(hdev);
+ 			return 0;
+-	} else {
+-		adv = NULL;
++		}
++
++		handle = adv->handle;
++
++		/* Set duration per instance since controller is
++		 * responsible for scheduling it.
++		 */
++		if (adv->timeout)
++			duration = adv->mesh ? adv->timeout :
++					       adv->timeout * MSEC_PER_SEC;
++		hci_dev_unlock(hdev);
  	}
-@@ -1256,7 +1272,7 @@ static int mlx5e_xfrm_add_policy(struct xfrm_policy *x,
+ 
+ 	cp = (void *)data;
+@@ -1741,18 +1772,10 @@ int hci_enable_ext_advertising_sync(struct hci_dev *hdev, u8 instance)
+ 
+ 	memset(set, 0, sizeof(*set));
+ 
+-	set->handle = adv ? adv->handle : instance;
+-
+-	/* Set duration per instance since controller is responsible for
+-	 * scheduling it.
+-	 */
+-	if (adv && adv->timeout) {
+-		u16 duration = adv->mesh ? adv->timeout :
+-					   adv->timeout * MSEC_PER_SEC;
++	set->handle = handle;
+ 
+-		/* Time = N * 10 ms */
+-		set->duration = cpu_to_le16(duration / 10);
+-	}
++	/* Time = N * 10 ms */
++	set->duration = cpu_to_le16(min_t(u32, duration / 10, U16_MAX));
+ 
+ 	/* Track which instance owns the advertising set since the handle
+ 	 * alone is ambiguous when instances share handle 0x00, see
+@@ -1784,11 +1807,15 @@ int hci_start_ext_adv_sync(struct hci_dev *hdev, u8 instance)
+ int hci_disable_per_advertising_sync(struct hci_dev *hdev, u8 instance)
+ {
+ 	struct hci_cp_le_set_per_adv_enable cp;
+-	struct adv_info *adv = NULL;
++	struct adv_info *adv;
++	bool enabled;
+ 
+ 	/* If periodic advertising already disabled there is nothing to do. */
++	hci_dev_lock(hdev);
+ 	adv = hci_find_adv_instance(hdev, instance);
+-	if (!adv || !adv->periodic_enabled)
++	enabled = adv && adv->periodic_enabled;
++	hci_dev_unlock(hdev);
++	if (!enabled)
+ 		return 0;
+ 
+ 	memset(&cp, 0, sizeof(cp));
+@@ -1856,11 +1883,15 @@ static int hci_set_per_adv_data_sync(struct hci_dev *hdev, u8 instance)
+ static int hci_enable_per_advertising_sync(struct hci_dev *hdev, u8 instance)
+ {
+ 	struct hci_cp_le_set_per_adv_enable cp;
+-	struct adv_info *adv = NULL;
++	struct adv_info *adv;
++	bool enabled;
+ 
+ 	/* If periodic advertising already enabled there is nothing to do. */
++	hci_dev_lock(hdev);
+ 	adv = hci_find_adv_instance(hdev, instance);
+-	if (adv && adv->periodic_enabled)
++	enabled = adv && adv->periodic_enabled;
++	hci_dev_unlock(hdev);
++	if (enabled)
+ 		return 0;
+ 
+ 	memset(&cp, 0, sizeof(cp));
+@@ -1875,25 +1906,36 @@ static int hci_enable_per_advertising_sync(struct hci_dev *hdev, u8 instance)
+ /* Checks if periodic advertising data contains a Basic Announcement and if it
+  * does generates a Broadcast ID and add Broadcast Announcement.
+  */
+-static int hci_adv_bcast_annoucement(struct hci_dev *hdev, struct adv_info *adv)
++static int hci_adv_bcast_annoucement(struct hci_dev *hdev, u8 instance)
+ {
++	struct adv_info *adv;
+ 	u8 bid[3];
+ 	u8 ad[HCI_MAX_EXT_AD_LENGTH];
+ 	u8 len;
++	int err = 0;
+ 
+-	/* Skip if NULL adv as instance 0x00 is used for general purpose
++	/* Skip if instance 0x00 as it is used for general purpose
+ 	 * advertising so it cannot used for the likes of Broadcast Announcement
+ 	 * as it can be overwritten at any point.
+ 	 */
+-	if (!adv)
++	if (!instance)
+ 		return 0;
+ 
++	hci_dev_lock(hdev);
++
++	/* The instance may have been removed while waiting for the
++	 * controller, in which case there is nothing to announce.
++	 */
++	adv = hci_find_adv_instance(hdev, instance);
++	if (!adv)
++		goto unlock;
++
+ 	/* Check if PA data doesn't contains a Basic Audio Announcement then
+ 	 * there is nothing to do.
+ 	 */
+ 	if (!eir_get_service_data(adv->per_adv_data, adv->per_adv_data_len,
+ 				  0x1851, NULL))
+-		return 0;
++		goto unlock;
+ 
+ 	/* Check if advertising data already has a Broadcast Announcement since
+ 	 * the process may want to control the Broadcast ID directly and in that
+@@ -1901,34 +1943,44 @@ static int hci_adv_bcast_annoucement(struct hci_dev *hdev, struct adv_info *adv)
+ 	 */
+ 	if (eir_get_service_data(adv->adv_data, adv->adv_data_len, 0x1852,
+ 				 NULL))
+-		return 0;
++		goto unlock;
+ 
+ 	/* Generate Broadcast ID */
+ 	get_random_bytes(bid, sizeof(bid));
+ 	len = eir_append_service_data(ad, 0, 0x1852, bid, sizeof(bid));
+ 	if (adv->adv_data_len > sizeof(ad) - len) {
+ 		bt_dev_err(hdev, "No room for Broadcast Announcement");
+-		return -EINVAL;
++		err = -EINVAL;
++		goto unlock;
+ 	}
+ 
+ 	memcpy(ad + len, adv->adv_data, adv->adv_data_len);
+-	hci_set_adv_instance_data(hdev, adv->instance, len + adv->adv_data_len,
++	hci_set_adv_instance_data(hdev, instance, len + adv->adv_data_len,
+ 				  ad, 0, NULL);
+ 
+-	return hci_update_adv_data_sync(hdev, adv->instance);
++	hci_dev_unlock(hdev);
++
++	return hci_update_adv_data_sync(hdev, instance);
++
++unlock:
++	hci_dev_unlock(hdev);
++	return err;
+ }
+ 
+ int hci_start_per_adv_sync(struct hci_dev *hdev, u8 instance, u8 sid,
+ 			   u8 data_len, u8 *data, u32 flags, u16 min_interval,
+ 			   u16 max_interval, u16 sync_interval)
+ {
+-	struct adv_info *adv = NULL;
++	struct adv_info *adv;
++	u8 bcast_instance = 0;
+ 	int err;
+ 	bool added = false;
+ 
+ 	hci_disable_per_advertising_sync(hdev, instance);
+ 
+ 	if (instance) {
++		hci_dev_lock(hdev);
++
+ 		adv = hci_find_adv_instance(hdev, instance);
+ 		if (adv) {
+ 			if (sid != HCI_SID_INVALID && adv->sid != sid) {
+@@ -1937,6 +1989,7 @@ int hci_start_per_adv_sync(struct hci_dev *hdev, u8 instance, u8 sid,
+ 				 */
+ 				adv = hci_find_adv_sid(hdev, sid);
+ 				if (!adv) {
++					hci_dev_unlock(hdev);
+ 					bt_dev_err(hdev,
+ 						   "Unable to find adv_info");
+ 					return -EINVAL;
+@@ -1955,11 +2008,17 @@ int hci_start_per_adv_sync(struct hci_dev *hdev, u8 instance, u8 sid,
+ 						   data_len, data,
+ 						   sync_interval,
+ 						   sync_interval);
+-			if (IS_ERR(adv))
++			if (IS_ERR(adv)) {
++				hci_dev_unlock(hdev);
+ 				return PTR_ERR(adv);
++			}
+ 			adv->pending = false;
+ 			added = true;
+ 		}
++
++		bcast_instance = adv->instance;
++
++		hci_dev_unlock(hdev);
+ 	}
+ 
+ 	/* Start advertising */
+@@ -1967,7 +2026,7 @@ int hci_start_per_adv_sync(struct hci_dev *hdev, u8 instance, u8 sid,
+ 	if (err < 0)
+ 		goto fail;
+ 
+-	err = hci_adv_bcast_annoucement(hdev, adv);
++	err = hci_adv_bcast_annoucement(hdev, bcast_instance);
+ 	if (err < 0)
+ 		goto fail;
+ 
+@@ -1987,8 +2046,11 @@ int hci_start_per_adv_sync(struct hci_dev *hdev, u8 instance, u8 sid,
  	return 0;
  
- err_fs:
--	mlx5_eswitch_unblock_ipsec(priv->mdev);
-+	mlx5_eswitch_unblock_ipsec(mdev);
- ipsec_busy:
- 	kfree(pol_entry);
- 	NL_SET_ERR_MSG_MOD(extack, "Device failed to offload this policy");
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-index d6152dac2432e..e420e121d34ba 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-@@ -5947,7 +5947,7 @@ int mlx5e_priv_init(struct mlx5e_priv *priv,
- 	node = dev_to_node(mlx5_core_dma_dev(mdev));
+ fail:
+-	if (added)
++	if (added) {
++		hci_dev_lock(hdev);
+ 		hci_remove_adv_instance(hdev, instance);
++		hci_dev_unlock(hdev);
++	}
  
- 	/* priv init */
--	priv->mdev        = mdev;
-+	WRITE_ONCE(priv->mdev, mdev);
- 	priv->netdev      = netdev;
- 	priv->max_nch     = nch;
- 	priv->max_opened_tc = 1;
-@@ -6032,6 +6032,8 @@ void mlx5e_priv_cleanup(struct mlx5e_priv *priv)
- 		mlx5e_mqprio_rl_free(priv->mqprio_rl);
+ 	return err;
+ }
+@@ -2018,6 +2080,7 @@ int hci_enable_advertising_sync(struct hci_dev *hdev)
+ 	u8 own_addr_type, enable = 0x01;
+ 	bool connectable;
+ 	u16 adv_min_interval, adv_max_interval;
++	bool scannable;
+ 	u32 flags;
+ 	u8 status;
+ 
+@@ -2025,8 +2088,25 @@ int hci_enable_advertising_sync(struct hci_dev *hdev)
+ 		return hci_enable_ext_advertising_sync(hdev,
+ 						       hdev->cur_adv_instance);
+ 
++	/* Snapshot the instance under hdev->lock since it may be removed
++	 * while waiting for the commands below to complete.
++	 */
++	hci_dev_lock(hdev);
++
+ 	flags = hci_adv_instance_flags(hdev, hdev->cur_adv_instance);
++	scannable = hci_adv_instance_is_scannable(hdev,
++						  hdev->cur_adv_instance);
++
+ 	adv_instance = hci_find_adv_instance(hdev, hdev->cur_adv_instance);
++	if (adv_instance) {
++		adv_min_interval = adv_instance->min_interval;
++		adv_max_interval = adv_instance->max_interval;
++	} else {
++		adv_min_interval = hdev->le_adv_min_interval;
++		adv_max_interval = hdev->le_adv_max_interval;
++	}
++
++	hci_dev_unlock(hdev);
+ 
+ 	/* If the "connectable" instance flag was not set, then choose between
+ 	 * ADV_IND and ADV_NONCONN_IND based on the global connectable setting.
+@@ -2060,18 +2140,10 @@ int hci_enable_advertising_sync(struct hci_dev *hdev)
+ 
+ 	memset(&cp, 0, sizeof(cp));
+ 
+-	if (adv_instance) {
+-		adv_min_interval = adv_instance->min_interval;
+-		adv_max_interval = adv_instance->max_interval;
+-	} else {
+-		adv_min_interval = hdev->le_adv_min_interval;
+-		adv_max_interval = hdev->le_adv_max_interval;
+-	}
+-
+ 	if (connectable) {
+ 		cp.type = LE_ADV_IND;
+ 	} else {
+-		if (hci_adv_instance_is_scannable(hdev, hdev->cur_adv_instance))
++		if (scannable)
+ 			cp.type = LE_ADV_SCAN_IND;
+ 		else
+ 			cp.type = LE_ADV_NONCONN_IND;
+@@ -2320,7 +2392,7 @@ static int hci_remove_adv_sync(struct hci_dev *hdev, u8 instance,
+ int hci_remove_advertising_sync(struct hci_dev *hdev, struct sock *sk,
+ 				u8 instance, bool force)
+ {
+-	struct adv_info *next = NULL;
++	u8 next_instance = 0;
+ 	int err;
+ 
+ 	/* Cancel any timeout concerning the removed instance(s). */
+@@ -2331,20 +2403,34 @@ int hci_remove_advertising_sync(struct hci_dev *hdev, struct sock *sk,
+ 	 * the current one. This can be the same instance again
+ 	 * if there is only one instance.
+ 	 */
+-	if (hdev->cur_adv_instance == instance)
++	if (hdev->cur_adv_instance == instance) {
++		struct adv_info *next;
++
++		hci_dev_lock(hdev);
+ 		next = hci_get_next_instance(hdev, instance);
++		if (next)
++			next_instance = next->instance;
++		hci_dev_unlock(hdev);
++	}
+ 
+ 	if (!instance) {
+ 		err = hci_clear_adv_sync(hdev, sk, force);
+ 		if (err)
+ 			return err;
+ 	} else {
+-		struct adv_info *adv = hci_find_adv_instance(hdev, instance);
++		struct adv_info *adv;
++		bool remove;
+ 
+-		if (force || (adv && adv->timeout && !adv->remaining_time)) {
++		hci_dev_lock(hdev);
++		adv = hci_find_adv_instance(hdev, instance);
++		remove = force ||
++			 (adv && adv->timeout && !adv->remaining_time);
++		hci_dev_unlock(hdev);
++
++		if (remove) {
+ 			/* Don't advertise a removed instance. */
+-			if (next && next->instance == instance)
+-				next = NULL;
++			if (next_instance == instance)
++				next_instance = 0;
+ 
+ 			err = hci_remove_adv_sync(hdev, instance, sk);
+ 			if (err)
+@@ -2355,8 +2441,8 @@ int hci_remove_advertising_sync(struct hci_dev *hdev, struct sock *sk,
+ 	if (!hdev_is_powered(hdev) || hci_dev_test_flag(hdev, HCI_ADVERTISING))
+ 		return 0;
+ 
+-	if (next && !ext_adv_capable(hdev))
+-		hci_schedule_adv_instance_sync(hdev, next->instance, false);
++	if (next_instance && !ext_adv_capable(hdev))
++		hci_schedule_adv_instance_sync(hdev, next_instance, false);
+ 
+ 	return 0;
+ }
+@@ -2819,7 +2905,6 @@ static int hci_pause_advertising_sync(struct hci_dev *hdev)
+ /* This function enables all user advertising instances */
+ static int hci_resume_advertising_sync(struct hci_dev *hdev)
+ {
+-	struct adv_info *adv, *tmp;
+ 	int err = 0;
+ 
+ 	/* If advertising has not been paused there is nothing  to do. */
+@@ -2836,15 +2921,25 @@ static int hci_resume_advertising_sync(struct hci_dev *hdev)
+ 	bt_dev_dbg(hdev, "Resuming advertising instances");
+ 
+ 	if (ext_adv_capable(hdev)) {
++		struct adv_info *adv;
++		u8 ids[U8_MAX];
++		size_t i, n = 0;
++
++		/* Copy the nonzero instance IDs in list order before sending commands. */
++		hci_dev_lock(hdev);
++		list_for_each_entry(adv, &hdev->adv_instances, list)
++			ids[n++] = adv->instance;
++		hci_dev_unlock(hdev);
++
+ 		/* Call for each tracked instance to be re-enabled */
+-		list_for_each_entry_safe(adv, tmp, &hdev->adv_instances, list) {
++		for (i = 0; i < n; i++) {
+ 			err = hci_enable_ext_advertising_sync(hdev,
+-							      adv->instance);
++							      ids[i]);
+ 			if (!err)
+ 				continue;
+ 
+ 			/* If the instance cannot be resumed remove it */
+-			hci_remove_ext_adv_instance_sync(hdev, adv->instance,
++			hci_remove_ext_adv_instance_sync(hdev, ids[i],
+ 							 NULL);
+ 		}
+ 
+@@ -3671,7 +3766,9 @@ int hci_write_le_host_supported_sync(struct hci_dev *hdev, u8 le, u8 simul)
+ 
+ static int hci_powered_update_adv_sync(struct hci_dev *hdev)
+ {
+-	struct adv_info *adv, *tmp;
++	struct adv_info *adv;
++	u8 ids[U8_MAX];
++	size_t i, n = 0;
+ 	int err;
+ 
+ 	if (!hci_dev_test_flag(hdev, HCI_LE_ENABLED))
+@@ -3707,9 +3804,14 @@ static int hci_powered_update_adv_sync(struct hci_dev *hdev)
+ 			hci_enable_advertising_sync(hdev);
  	}
  
-+	/* Clear atomically before memset() for lockless XFRM readers. */
-+	WRITE_ONCE(priv->mdev, NULL);
- 	memset(priv, 0, sizeof(*priv));
- 	if (destroying) /* restore destroying bit, to allow unload */
- 		set_bit(MLX5E_STATE_DESTROYING, &priv->state);
++	hci_dev_lock(hdev);
++	list_for_each_entry(adv, &hdev->adv_instances, list)
++		ids[n++] = adv->instance;
++	hci_dev_unlock(hdev);
++
+ 	/* Call for each tracked instance to be scheduled */
+-	list_for_each_entry_safe(adv, tmp, &hdev->adv_instances, list)
+-		hci_schedule_adv_instance_sync(hdev, adv->instance, true);
++	for (i = 0; i < n; i++)
++		hci_schedule_adv_instance_sync(hdev, ids[i], true);
+ 
+ 	return 0;
+ }
+@@ -5488,7 +5590,9 @@ int hci_dev_open_sync(struct hci_dev *hdev)
+ 	if (!ret) {
+ 		hci_dev_hold(hdev);
+ 		hci_dev_set_flag(hdev, HCI_RPA_EXPIRED);
++		hci_dev_lock(hdev);
+ 		hci_adv_instances_set_rpa_expired(hdev, true);
++		hci_dev_unlock(hdev);
+ 		set_bit(HCI_UP, &hdev->flags);
+ 		hci_sock_dev_event(hdev, HCI_DEV_UP);
+ 		hci_leds_update_powered(hdev, true);
+@@ -5647,8 +5751,10 @@ int hci_dev_close_sync(struct hci_dev *hdev)
+ 
+ 		cancel_delayed_work_sync(&hdev->rpa_expired);
+ 
++		hci_dev_lock(hdev);
+ 		list_for_each_entry(adv_instance, &hdev->adv_instances, list)
+ 			cancel_delayed_work_sync(&adv_instance->rpa_expired_cb);
++		hci_dev_unlock(hdev);
+ 	}
+ 
+ 	/* Avoid potential lockdep warnings from the *_flush() calls by
+diff --git a/net/bluetooth/mgmt.c b/net/bluetooth/mgmt.c
+index 7cb3ff9ce9906..8548b0b6a7d48 100644
+--- a/net/bluetooth/mgmt.c
++++ b/net/bluetooth/mgmt.c
+@@ -4084,22 +4084,34 @@ static int user_passkey_neg_reply(struct sock *sk, struct hci_dev *hdev,
+ static int adv_expire_sync(struct hci_dev *hdev, u32 flags)
+ {
+ 	struct adv_info *adv_instance;
++	u8 instance;
++
++	hci_dev_lock(hdev);
+ 
+ 	adv_instance = hci_find_adv_instance(hdev, hdev->cur_adv_instance);
+ 	if (!adv_instance)
+-		return 0;
++		goto unlock;
+ 
+ 	/* stop if current instance doesn't need to be changed */
+ 	if (!(adv_instance->flags & flags))
+-		return 0;
++		goto unlock;
+ 
+ 	cancel_adv_timeout(hdev);
+ 
+ 	adv_instance = hci_get_next_instance(hdev, adv_instance->instance);
+ 	if (!adv_instance)
+-		return 0;
++		goto unlock;
+ 
+-	hci_schedule_adv_instance_sync(hdev, adv_instance->instance, true);
++	instance = adv_instance->instance;
++
++	hci_dev_unlock(hdev);
++
++	hci_schedule_adv_instance_sync(hdev, instance, true);
++
++	return 0;
++
++unlock:
++	hci_dev_unlock(hdev);
+ 
+ 	return 0;
+ }
+@@ -6799,12 +6811,15 @@ static void set_advertising_complete(struct hci_dev *hdev, void *data, int err)
+ 
+ 	instance = hdev->cur_adv_instance;
+ 	if (!instance) {
++		hci_dev_lock(hdev);
+ 		adv_instance = list_first_entry_or_null(&hdev->adv_instances,
+ 							struct adv_info, list);
+-		if (!adv_instance)
+-			return;
++		if (adv_instance)
++			instance = adv_instance->instance;
++		hci_dev_unlock(hdev);
+ 
+-		instance = adv_instance->instance;
++		if (!instance)
++			return;
+ 	}
+ 
+ 	err = hci_schedule_adv_instance_sync(hdev, instance, true);
 -- 
 2.53.0
 
