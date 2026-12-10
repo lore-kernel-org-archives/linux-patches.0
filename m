@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914271;
-	b=XFQ1kLuUbJO18+koXXMzwzXe2tjNXxHqHNoFS+QPM88pJAj7+N1osOZPbHM0Pzj0FG4j
-	 FthQJ0HkLR/2AayRP0euPu0yW3fT3cwtOxKsluZ4f/Sh550es0D616d66iZY3i7esjuQU
-	 0mBls7XL1rKvuxqAfG+2qtprMH/3hBqi75RwakbreXw7I2/ec30L4DNp31r0mZ7Lqd53Y
-	 srNMBfIgQmyrVOaDsZ4UDA8ro3qvZO61voOoWy3DUomhzTs1ED10UVrF849zvZ7zDr+uc
-	 GuqooEameyuCWkwZkVuByq6CctwUG57OBAgYj7eGb9+FJZLa59Vg2eEjdVe+naFK3XA==
+	t=1796914273;
+	b=Er/LPdU+nnEehtJoVW/LLCASNwNxYObLqh7hMF+MTFO5UBs68AvUS4TSsoEe91B+ROZ3
+	 QxgSDFlT6GYuh0uPY7CwmnuJSrKuZ2JqRmIPnECDHbI+WQrIQh1rWA98kuri0KNvX8zw8
+	 hNuQjHL/7kxon+mL1+Q8JwMsmMeRcP5sMiFCmFSKg3o62Oc4GvjXmhRfekcD9QngWx5QV
+	 bX53OvaGXmLUYmQp8mwp5E7E/basMjFNAT8/N6AHZppk3L/WHtlNXksCGLugUxPczUn6z
+	 xr1ZZAb6XFIUm4PVMDzqZXEQb1ksLsJLB5X1KDBolMXt4YKUBTbK9ahNRbnnD/krr6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914271;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914273;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=wTQ6mV2Iqj98V2r1GkgjfenK2IuTWKsZQPlg+QwNbQ0=;
-	b=t+cWchd01uZ6KsX/UyZ2rrNzEnBo6kO+PP4fSV6p3z7b5lbQkn1KX6WyqLmY2abNyqHY
-	 2rXpmvQ92duHSgwfQxPEbnYhxg3wOo7cAvkN5quvvst4NPi8TvSkBxG2f8lVTqKhN5UCu
-	 wTXtnp4G/uQCoxNvf70TjEk8t7DMEGMA1Jmr+V2zqzeO7Ie1BNqrE91eMPSyrqLxunXka
-	 b1NqvvTJ3FXZKmcNra48YWejptme8SvWOY25PKF+2f9eDx++UuVy+wYf7O4ME4wKbPCG+
-	 SZi+M+whNuYBROEwGmi3IiZOx3aHgx7BoXEr27FfxMwDqcoQYFB478Mwp0oE3oH1G4Q==
+	bh=Vz8/guO6/Y2irfgRzlyMDF5som6P8ki8p4mcYsDvbL8=;
+	b=JXBZpo7INBUmlRkzXwMG/tgeXoOIlj1F60dHyaIlwXyf5lDHg2fU2vxomnqlBpsSLshP
+	 WnAaVaCPRH1zh88r6Khf4WBqA1c2YGp4VEh9UGBAhzFJuIiZqtC4E25magnxorXK7VSt7
+	 y6A/dgENP+zXJbgeANYJRqqn5VlWJE+s+pFf1lb5uCUhmvfwmWxIqqX8cQpsiyHpzOXiw
+	 w+NxQEG2iiwjZQEzwo4mWWSQB/A75F9/81xQMbh9XN5IorGyL0AfaHcuxsZGwxPtHgxc+
+	 ML0xZrliiQYJvfSbZnjoAusFt5ZpBNr15zh/JR/DR1cscz++0jwbDxvXEfgn+99I4Ew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bZagvPOc;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Fm/CLOqG";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3B3B606A32F;
-	Thu, 10 Dec 2026 14:51:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE4C5606A329;
+	Thu, 10 Dec 2026 14:51:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bZagvPOc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 423D91F0092B;
-	Thu, 10 Dec 2026 14:51:10 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Fm/CLOqG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 10B3F1F0092B;
+	Thu, 10 Dec 2026 14:51:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914270;
-	bh=wTQ6mV2Iqj98V2r1GkgjfenK2IuTWKsZQPlg+QwNbQ0=;
+	s=korg; t=1796914273;
+	bh=Vz8/guO6/Y2irfgRzlyMDF5som6P8ki8p4mcYsDvbL8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bZagvPOc9NISoTYV+DQ9MdGcV6Px2gaNtHBEJRtqkmNhRe1yapCfC/19paPgX0FbF
-	 Kg80/7wFSofH/4hcplBCEiWIOXZCBxtO/X2To//FsyQ8Aw6KYXt9T7TNbv1FfEd/Y1
-	 rapSKREfD1rMXK9nzuiTvCvQkFktQIqKKSx7j6IU=
+	b=Fm/CLOqGsiL+ayThSdTtkBLYogqA9s+NuWNwbwBPf+oBr4mcOBsKR+D/rUMJ8un9e
+	 yUWqeQm60KpieqSd1EJkwXVY+Etj/7d42RE6MfPUs89UYGdvxrC1JLVpo3xLB1b7I/
+	 YrRRF4I8X2Qa+mRgkPCOBpEFPfBiKpK59zaEdY9M=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Simon Mikuda <simon.mikuda@streamunlimited.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Kyle Zeng <kylebot@openai.com>,
+	Steffen Klassert <steffen.klassert@secunet.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 208/592] Bluetooth: hci_event: Dont keep the handle of a failed PA sync
-Date: Thu, 10 Dec 2026 14:34:39 +0100
-Message-ID: <20261210134037.760374876@linuxfoundation.org>
+Subject: [PATCH 6.12 182/592] xfrm: serialize SA activation with state deletion
+Date: Thu, 10 Dec 2026 14:34:13 +0100
+Message-ID: <20261210134037.108489391@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -68,56 +68,48 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Simon Mikuda <simon.mikuda@streamunlimited.com>
+From: Kyle Zeng <kylebot@openai.com>
 
-[ Upstream commit 3bd17f726f20fe6bbc84d60d3c8966e6605de64f ]
+[ Upstream commit d393ddcdd7e9ee247718bce0e8530759a3b89c54 ]
 
-A failed LE Periodic Advertising Sync Established still stores its invalid
-handle, and the controller gives the same value to the next sync. The
-lookup by handle finds the failed connection first, so the PA reports of
-the next broadcaster go to it and bluetoothd never lists that broadcaster
-(btmon, shortened, on a 6.18.2 based vendor kernel):
+xfrm_add_sa() publishes a newly constructed state and arms its lifetime
+timer before marking it VALID. The final VOID-to-VALID test and store
+are not serialized with state deletion. If hard expiry deletes the state
+between the test and the store, the store resurrects the unlinked state.
 
-    PA Sync Established: Connection Failed to be Established (0x3e)
-        Sync handle: 0, Advertiser address: 50:1E:2D:00:42:2D
-    PA Sync Established: Success
-        Sync handle: 0, Advertiser address: 50:1E:2D:A1:5F:1C
-    MGMT Device Connected: 50:1E:2D:00:42:2D
+An input lookup which found the state before it was removed can then add
+it to the per-CPU cache after deletion has removed the cache entries.
+Once the remaining references are dropped, the cache points to freed
+memory.
 
-Store the handle only for an established sync.
+Take x->lock around the conditional transition, with bottom halves
+disabled as in xfrm_state_delete(). This preserves DEAD if expiry won
+the race. The same protection covers UPDSA when it installs a replacement
+for an ACQ state.
 
-Fixes: d356c924e7a3 ("Bluetooth: ISO: Handle PA sync when no BIGInfo reports are generated")
-Signed-off-by: Simon Mikuda <simon.mikuda@streamunlimited.com>
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Fixes: cc01572e2fb0 ("xfrm: Add SA to hardware at the end of xfrm_state_construct()")
+Signed-off-by: Kyle Zeng <kylebot@openai.com>
+Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/bluetooth/hci_event.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ net/xfrm/xfrm_user.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/net/bluetooth/hci_event.c b/net/bluetooth/hci_event.c
-index dfe65d4320263..4e4294c4b5a55 100644
---- a/net/bluetooth/hci_event.c
-+++ b/net/bluetooth/hci_event.c
-@@ -6552,7 +6552,8 @@ static void hci_le_pa_sync_estabilished_evt(struct hci_dev *hdev, void *data,
+diff --git a/net/xfrm/xfrm_user.c b/net/xfrm/xfrm_user.c
+index c1e753d554e75..9acbb9a0b0b75 100644
+--- a/net/xfrm/xfrm_user.c
++++ b/net/xfrm/xfrm_user.c
+@@ -986,8 +986,10 @@ static int xfrm_add_sa(struct sk_buff *skb, struct nlmsghdr *nlh,
+ 		goto out;
+ 	}
  
- 	clear_bit(HCI_CONN_CREATE_PA_SYNC, &conn->flags);
++	spin_lock_bh(&x->lock);
+ 	if (x->km.state == XFRM_STATE_VOID)
+ 		x->km.state = XFRM_STATE_VALID;
++	spin_unlock_bh(&x->lock);
  
--	conn->sync_handle = le16_to_cpu(ev->handle);
-+	if (!ev->status)
-+		conn->sync_handle = le16_to_cpu(ev->handle);
- 	conn->sid = HCI_SID_INVALID;
- 
- 	mask |= hci_proto_connect_ind(hdev, &ev->bdaddr, PA_LINK,
-@@ -6572,7 +6573,8 @@ static void hci_le_pa_sync_estabilished_evt(struct hci_dev *hdev, void *data,
- 	if (IS_ERR(pa_sync))
- 		goto unlock;
- 
--	pa_sync->sync_handle = le16_to_cpu(ev->handle);
-+	if (!ev->status)
-+		pa_sync->sync_handle = le16_to_cpu(ev->handle);
- 
- 	if (ev->status) {
- 		set_bit(HCI_CONN_PA_SYNC_FAILED, &pa_sync->flags);
+ 	c.seq = nlh->nlmsg_seq;
+ 	c.portid = nlh->nlmsg_pid;
 -- 
 2.53.0
 
