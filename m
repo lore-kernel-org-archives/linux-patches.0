@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915678;
-	b=NW5nzkXe54yKcCDcude1SJwPBpKdptTO6MYUTYcHLJaSZBCYIJQm3L0CCxGNbDgGBYa1
-	 qYt3mcvLFDEqChgsoy/mcWJa1qc0F7QIGwk8GbI1Sk7WBkXp736A1ODMb1E/2JHpzQ1qG
-	 fge4bIBPK59Shm+ZgJK0NqtPRA6ugQvPHEN9BbdW4ZcEQ4ZOc/Bg41hV3oAixVT8iD4ho
-	 hzjo2JJOpGmRs+WNwfTge71v0zjGiN2Invzpt5rXs9UlE3Gf9ZzUxn+cYIGMWcSoRHvke
-	 E0RtC3FARxWN+qZLeBXeXBWjkGn2+7/fGrOLCBTRYpRB335f6dLT9WvaHQUlsIEtyKA==
+	t=1796915681;
+	b=mmKrJ55+QECsLrg1u2FVha76BYe9knE0SqpzlXHp8ZvvPXMEji8r6rzx0pNVk17CIv4Z
+	 WoLJU4bQxMuPHo99pnbzsTj3Tlm+b2O2jVGhFxrn9hmh1hLu4hzQSR8floFcpjYwUBvxq
+	 +xFgpbBJzRR6KSlSgix+6QlHF7ja2gexPVRVMoLFCn7yRx/aD8Kh5ZY82k9OdhZkrzkn4
+	 PDSKfQRbbYUDuvXjSCYwhG2wTEOfrLfzA7T8VY8+1UPH3Ii6RS/ec/7j2WLZbO78rDSdr
+	 oEsmMgW+zb72Kag7beI0+imnxDctxVoUkKQVsEXQE2xylL39lYovebtS4cW/bZZbW3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915678;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915681;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=imjE/PQBuqpwYBk39YyffRea/2VY7znhvLni/rqKSzc=;
-	b=ldd3bq1+kKCyaoAhdDYpfAFZ1uw34drQYVZxmxoMqk7EL5J5EPTNpTnx/cXNowhOjFrJ
-	 Kb+tdpPhLlfp/Kevje5KAaVYzAeBN3f51J+qjvZqe5PYhJYx7Vo8qkVqQ+5yEZlP7lF6a
-	 nNN2510JDjuOu/2u9N5nFEQz37DQH+1jCVY43oiiPjghEJjqOZ8KKn82SJI14oX98oSF3
-	 C4CuGnSX56tZ4MOTxJN9m5BDo+XAabEDpFyLzw6X6VEcFrDDpe9+DiWbpF8c9rY+0JgBT
-	 O/T/FQGIrRWw8HqI4zMl4OxhKhqAVoMINoC4AzaJg2QNdrzJQKu7FMxKiiRDs+Tjvkw==
+	bh=hN1fw1cbiOmfwaGsHk6AXTsgz1F1ZVP+qTgo48Gsy7U=;
+	b=YD7jRI5f1ydWmt6Rwj2uL4yvOuGjmcsp1pExS2zsaptYfWF60el9U8qfq4e3U/zG6ayz
+	 QayeQNsZcEvQEMUw8QPgRkgh4eIHGD9I8HmJ6oIfNr9KMzLFuykslX3jwf3qu0ZSOsZVw
+	 eHMZrscw5tKYnDWJHzOkZkVA0kxeMLSC+2jqOpAogh+4ggMf2GYKY/RjyCOnj8+Di047s
+	 aYOOhCk6o+HCDUW/WMeMCDQIG2QYv52FoSX/mANZABBf6YOTG20arB9FyeDYaZLxbSBFY
+	 pomSdb5WgDZtjblBKr7NZSBhRqXuB03zCtBquezRlyg1t3k0xTJoOCdOE7ugBZ6f23A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D9ywh7Eu;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="SgU2/UTq";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CE93606A31D;
-	Thu, 10 Dec 2026 15:14:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEDB2606A31A;
+	Thu, 10 Dec 2026 15:14:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D9ywh7Eu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C42C61F0092B;
-	Thu, 10 Dec 2026 15:14:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SgU2/UTq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E197F1F0092B;
+	Thu, 10 Dec 2026 15:14:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915678;
-	bh=imjE/PQBuqpwYBk39YyffRea/2VY7znhvLni/rqKSzc=;
+	s=korg; t=1796915681;
+	bh=hN1fw1cbiOmfwaGsHk6AXTsgz1F1ZVP+qTgo48Gsy7U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=D9ywh7Euk9pc+wk3hbqvLQwMk/mspkDXqjwKEEdgJ48/Bzvq8aR6vcilXQv0RsyXk
-	 oBo9wsRrQp0hJAoxVi5MF1D5QLfdNtGh8djdKQjwsP18dI4y7r0G5sSVzh4AKDVn/P
-	 jbJnqYtO5e4OBcfv7CVSN32KBCL1hCRwDbbYTqYU=
+	b=SgU2/UTqlzR+xLzhkyfi9oPZJiA8j62QtSYVIbbuNIEKDuwllEkcAKfwGQ3tcHV7J
+	 AaPnCHV3/yDUU3+6lIaM+KZerMKORQQBkS2PIu3Ae5CBP40uc0dVXR1DejR7T0LUhC
+	 qYDBgbdfTgV2ap9b+irsHfUWfAdQIaNnAbNJPF58=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Arun Iyengar <aiyengar1990@gmail.com>,
-	Maxime Chevallier <maxime.chevallier@bootlin.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 101/502] net: stmmac: drop the rest of the frame when napi_build_skb() fails
-Date: Thu, 10 Dec 2026 14:34:09 +0100
-Message-ID: <20261210134025.885941322@linuxfoundation.org>
+	Shao Mingyin <shao.mingyin@zte.com.cn>,
+	Christoph Hellwig <hch@lst.de>,
+	Keith Busch <kbusch@kernel.org>
+Subject: [PATCH 6.6 119/502] nvmet: validate the LBA format count of a passthrough namespace
+Date: Thu, 10 Dec 2026 14:34:27 +0100
+Message-ID: <20261210134026.362369844@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -69,64 +68,50 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Arun Iyengar <aiyengar1990@gmail.com>
+From: Shao Mingyin <shao.mingyin@zte.com.cn>
 
-[ Upstream commit ece404eac250fc4be7aa4cec82e8c248cca83c28 ]
+commit 063f5831d8c123d28967568768cf30255741e28c upstream.
 
-If napi_build_skb() fails on the first buffer of a frame that spans
-several descriptors, stmmac_rx() drops that buffer but goes on with the
-next descriptor of the same frame as if a new frame started there. The
-rest of the frame is then passed up the stack as a frame of its own. A
-frame spans several descriptors when it does not fit in the RX buffers
-of one descriptor.
+nvmet_passthru_override_id_ns() clears the metadata size of every LBA
+format reported by the backing controller:
 
-Mark the frame as errored instead, so that its remaining descriptors are
-discarded like those of a frame with a receive error. The frame is
-counted once in rx_dropped and once against the NAPI budget.
+	for (i = 0; i < (id->nlbaf + 1); i++)
+		if (id->lbaf[i].ms)
+			memset(&id->lbaf[i], 0, sizeof(id->lbaf[i]));
 
-Found while working on the sun8i EMAC jumbo frame series, where frames
-over 2032 bytes span several descriptors. Tested on an Orange Pi Zero2
-(dwmac-sun8i, MTU 4070), w/ jumbo series and error injection.
+The Identify Namespace data comes from the backing controller and nlbaf
+is a u8 in that structure, while the LBA format table has only 64
+entries.  A broken or malicious backing controller can report nlbaf =
+0xff, which makes the loop clear the vendor specific fields that follow
+the LBA format table and return an inconsistent identify structure to
+the host, e.g. a format count that does not match the table.
 
-Fixes: ec222003bd94 ("net: stmmac: Prepare to add Split Header support")
+Reject such an identify data structure and return an internal error
+instead of rewriting unrelated fields.
+
+Fixes: c1fef73f793b ("nvmet: add passthru code to process commands")
 Cc: stable@vger.kernel.org
-Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
-Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Link: https://patch.msgid.link/20261113-stmmac-rx-skb-fail-v1-1-fcaae89f2d2c@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ sashal: Context differs because this tree uses napi_alloc_skb() rather than napi_build_skb(), and with no next: label, goto next became count++; continue; in the !skb branch after drain_data. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Keith Busch <kbusch@kernel.org>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/net/ethernet/stmicro/stmmac/stmmac_main.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ drivers/nvme/target/passthru.c |    5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-index 052de50863bff..b7e1a4123d7b0 100644
---- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-@@ -5509,7 +5509,7 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
- 			skb = napi_alloc_skb(&ch->rx_napi, buf1_len);
- 			if (!skb) {
- 				rx_dropped++;
--				count++;
-+				error = 1;
- 				goto drain_data;
- 			}
+--- a/drivers/nvme/target/passthru.c
++++ b/drivers/nvme/target/passthru.c
+@@ -195,6 +195,11 @@ static u16 nvmet_passthru_override_id_ns
+ 	if (status)
+ 		goto out_free;
  
-@@ -5547,8 +5547,10 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
- drain_data:
- 		if (likely(status & rx_not_ls))
- 			goto read_again;
--		if (!skb)
-+		if (!skb) {
-+			count++;
- 			continue;
-+		}
- 
- 		/* Got entire packet into SKB. Finish it. */
- 
--- 
-2.53.0
-
++	if (id->nlbaf >= ARRAY_SIZE(id->lbaf)) {
++		status = NVME_SC_INTERNAL;
++		goto out_free;
++	}
++
+ 	for (i = 0; i < (id->nlbaf + 1); i++)
+ 		if (id->lbaf[i].ms)
+ 			memset(&id->lbaf[i], 0, sizeof(id->lbaf[i]));
 
 
