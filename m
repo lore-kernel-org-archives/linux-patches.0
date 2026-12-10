@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913081;
-	b=BcPay03h5iUZwaN6lh1GKhBVi6Am+8jVJYA9FdbCWHRzll60nhRMskhjGsNRQpGGrfRy
-	 el5gk/p+zU+x9EHbfssjlm6rdprnkUqRHDXsgWqdYOusNSpH+w2J/WyHKY3rqO2b/ggHl
-	 MvlzpzxYBKMh6RkwyDqhZfCd76v2CqbOQAhdK+DFNBRBGMCVL6yUvmQVIRptku5jDoccO
-	 VA7AcnQI5zNTnU8a0ve6NmYRzpA6E9b4RK8pG/YEa+t8Pthp4UsY5b1Wan/vkB2bldJsy
-	 1v+ubxDiSlBSCHLNt3uLRx3GUHMC5vJRtKL+PaeKWNzB2kIhwpikHZA7yPmjjw58pNA==
+	t=1796913084;
+	b=W+nm8y5KhksfC58CwJNyUbWP4b/MQr9PK0HB8iyorEZjJsDaJYyzxHnA+HXv8ZBnyZGt
+	 qJCB5TAVQYb9p5UHHm3IhoZ0vh2dkNNUUFDN5WeBgU4qaSs5YQGj8Uu0DevnSnLDj/82O
+	 r/lHzmeYxvUESGpnlbZO1HBwcpAvdC6dqwCQusvLqqBX19Q3rrkqiFujamzo9js1VCFuh
+	 3Odnacq08zwwy5XelytvDjzUrXX3GYETx3AOK3f69q99mB5usqUx9PrPv4yeic6BWTlhf
+	 MhIVyNWPGgZvQvXVhR5kq9Z2R1ZWVA6CZZ3I6R8a+Z6Ab+NlNGYebjOkRnUyAAarGNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913081;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913084;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=dNZaHsqTCzDch8y26lytW4SBU9E+PVrhb5Jc7KJyFyk=;
-	b=jiJy7R+FhW4TxxmYjO7Hj2xEHeYjd2p86c7CZZ8FRU5GEO+lvoJzLb9Ym6mD8v4LolVM
-	 sgKqG0LgieV8wA092myobwe7J557c6AYcruPPEu62noIvDwd8LMCYLyukPh1keymY+KS8
-	 xLtAVjSiI3Wj6r0fB6nc8dwzdAieYmJmG9j7PzY5IvihMiZ6DmW5I1H9+RlcAh+NQ6kgw
-	 asQF1CGX4V2nJ1jzIFsPMkI6jYfTryz/GzGuvGz9aqvyx4awKaw7GB028wAxbGg5CBaJp
-	 87JkAgrzW0+45PVlPRuXxipIbxUuh1qU4wEYIKJCDXj1UG3cNc6mvMYmi3/8ehN/ipQ==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=x8TEaBpoKZZJgL90g/tnCsSwY8D60ct4HOo96QgaKXI=;
+	b=fdcTgRyUGQKP7R1SA+pgwtN10iHZl8bydb0EeQSeEBHB758L19Mc/AMrSK2FiuiaSAv3
+	 m/NIXPqbLgXe3FFYgEWTsDye8lvDtrEQ1Y5y8MzcA6hJ1NaWKqUke0GPTNE+mS8cTZpMD
+	 c3JnJLZ5bhyMf5JW+X9RzDFtqg2uL3QfF7mAAunzmC2Jy0myFq7RBbNjyh7ycLKje3xxw
+	 H7BqngJjfRMd53PJfW3Hk6CR738chnAXYd9aRsEzGbZkL9C7Kn7T/SYhdM6fpCkKM1JWM
+	 E97A0tY+Vl/wiIr7wFHp6qohesCkixR05HDZcDj1gNPhIC9GB07x9CciLRlfwWKYBgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=e1D2noFr;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BDRgOzXF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A21A606A334;
-	Thu, 10 Dec 2026 14:31:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96FA4606A31D;
+	Thu, 10 Dec 2026 14:31:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=e1D2noFr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C673B1F00A10;
-	Thu, 10 Dec 2026 14:31:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BDRgOzXF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A56931F0092B;
+	Thu, 10 Dec 2026 14:31:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913081;
-	bh=dNZaHsqTCzDch8y26lytW4SBU9E+PVrhb5Jc7KJyFyk=;
+	s=korg; t=1796913084;
+	bh=x8TEaBpoKZZJgL90g/tnCsSwY8D60ct4HOo96QgaKXI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=e1D2noFrq9EHH/Lq6/7imnaQnnMLS4a6hh4WSS+sGdb9opGRbgWpCcHf+bAPprzGS
-	 ja49AhyVNmdN9BAnQOibkATuO7Khb3xkVMsIEOVG5p/0koRLY5ErkIlnoYhkE0AL2x
-	 yepEafJqXyuyXZu9fyziv4weMviYroJWkjhOneWE=
+	b=BDRgOzXFzchakGvL86NvOaIEUUwSKjDmLie6ZWsRNgD6V5fwxwOP+1zRMuMMOJvv+
+	 Hn1erN+KVfgbGX6SUZnJdDpIMCgpuO8aE712irMAhKcpovxEQAju4FPeWeRaV2VVdh
+	 X0JP97a1cTKEO4RlQv1AXAOf467vtAUch6rzBKMM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	=?UTF-8?q?Roger=20Alas=C3=A0?= <vonbloom@gmail.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Tito Duarte <duartito@gmail.com>,
-	Qu Wenruo <wqu@suse.com>,
-	David Sterba <dsterba@suse.com>,
+	syzbot+9dc8780713b11155dd74@syzkaller.appspotmail.com,
+	Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 386/588] btrfs: fix the fsverity callback where unexpected range is verified
-Date: Thu, 10 Dec 2026 14:37:38 +0100
-Message-ID: <20261210134041.824744374@linuxfoundation.org>
+Subject: [PATCH 6.18 387/588] Bluetooth: L2CAP: Use a reserved ident for L2CAP_LE_CREDITS
+Date: Thu, 10 Dec 2026 14:37:39 +0100
+Message-ID: <20261210134041.848015856@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -65,76 +63,119 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Qu Wenruo <wqu@suse.com>
+From: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
 
-[ Upstream commit 254e15591ee4590064e0c55285cdcb4f4519133c ]
+[ Upstream commit 06b6fbe05f5c81654815ec8d864d792a226cbdac ]
 
-[BUG]
-There is a bug report that on v7.2 kernel, compressed extents with
-fsverity enabled can lead to warnings like the following:
+L2CAP_LE_CREDITS has no response, so an ident taken from conn->tx_ida for
+it is never released by l2cap_put_ident() and l2cap_chan_le_send_credits()
+has to free it right away after sending, otherwise the range is exhausted
+after 254 packets and credits would be sent with the invalid ident 0, which
+some remote stacks ignore, stalling the channel.
 
- fs-verity (dm-3, inode 257): FILE CORRUPTED! pos=7471104, level=-1, want_hash=sha256:bedf0e7bc93b48694db719001a8d3e79229cc58ee638b41d4149193505090774, real_hash=sha256:ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7
+tx_ida only exists to track requests awaiting a response, so a command
+without one has no business in it: every credit update allocates and
+frees an ident, and the ident is visible in tx_ida while the credits are
+in flight, so an answer to them (a L2CAP_COMMAND_REJ) is processed by
+l2cap_put_ident() like the answer to a request.
 
-The read itself eventually succeeds, and no read error is returned to
-user space.
+Using a counter that doesn't consult tx_ida is not an option either, it can
+return the ident of a request still outstanding, and a reject of the
+credits would then release that request's ident and close its channel in
+l2cap_le_command_rej().
 
-[CAUSE]
-Since v7.2 btrfs has enabled large data folio support, now a folio can
-contain multiple blocks even if the page size matches the fs block size.
-And even before that, btrfs already has block size < page size support,
-thus all involved code should assume a folio can contain multiple
-blocks.
+Reserve ident 255 for L2CAP_LE_CREDITS instead: l2cap_get_ident() never
+returns it (the BR/EDR range already ends at 128), so it can't collide with
+any request, it doesn't have to be tracked in conn->tx_ida, and a reject of
+it matches no outstanding request.
 
-However the function btrfs_verify_folio() calls fsverity_verify_folio(),
-which verifies the whole folio, even if the read range only covers part
-of the folio.
-
-This forces fsverity to verify garbage data that is not yet read from
-disk, and causes verification failure.
-
-This is a long-standing bug, but previously it only affected bs < ps
-cases which is not that common.
-Now with the large folio support, it's much easier to trigger with bs ==
-ps cases.
-
-[FIX]
-Instead of calling fsverity_verify_folio(), call
-fsverity_verify_blocks() to verify only the read range.
-
-Reported-by: Roger Alasà <vonbloom@gmail.com>
-Link: https://lore.kernel.org/linux-btrfs/CAELqY9==Ter2XQPRp=gjW5T75T+7kcZCXpn5roF2L6tY6mQNxw@mail.gmail.com/
-Fixes: 146054090b08 ("btrfs: initial fsverity support")
-Tested-by: Roger Alasà <vonbloom@gmail.com>
-Reviewed-by: Eric Biggers <ebiggers@kernel.org>
-Tested-by: Tito Duarte <duartito@gmail.com>
-Signed-off-by: Qu Wenruo <wqu@suse.com>
-Signed-off-by: David Sterba <dsterba@suse.com>
-[ sashal: Replaced fsverity_verify_folio(folio) with fsverity_verify_blocks(folio, len, offset_in_folio(folio, start)), dropping the upstream vi argument because this tree's fsverity API doesn't take it. ]
+Fixes: 6e1930ece855 ("Bluetooth: L2CAP: fix tx ident leak for commands without a response")
+Reported-by: syzbot+9dc8780713b11155dd74@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=9dc8780713b11155dd74
+Signed-off-by: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
+Assisted-by: OpenCode:claude-fable-5.2
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+[ sashal: Dropped the lockdep_assert_held() and its comment in l2cap_chan_le_send_credits(), since this tree lacks them; the rest matches upstream apart from line offsets. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/btrfs/extent_io.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ include/net/bluetooth/l2cap.h |  5 +++++
+ net/bluetooth/l2cap_core.c    | 25 +++++++++++--------------
+ 2 files changed, 16 insertions(+), 14 deletions(-)
 
-diff --git a/fs/btrfs/extent_io.c b/fs/btrfs/extent_io.c
-index f808134f60f55..669b3341dcf80 100644
---- a/fs/btrfs/extent_io.c
-+++ b/fs/btrfs/extent_io.c
-@@ -485,7 +485,7 @@ static bool btrfs_verify_folio(struct folio *folio, u64 start, u32 len)
- 	    btrfs_folio_test_uptodate(fs_info, folio, start, len) ||
- 	    start >= i_size_read(folio->mapping->host))
- 		return true;
--	return fsverity_verify_folio(folio);
-+	return fsverity_verify_blocks(folio, len, offset_in_folio(folio, start));
+diff --git a/include/net/bluetooth/l2cap.h b/include/net/bluetooth/l2cap.h
+index 89b8af8d3e0a7..d21644d0f69c7 100644
+--- a/include/net/bluetooth/l2cap.h
++++ b/include/net/bluetooth/l2cap.h
+@@ -48,6 +48,11 @@
+ #define L2CAP_DEFAULT_ACC_LAT		0xFFFFFFFF
+ #define L2CAP_BREDR_MAX_PAYLOAD		1019    /* 3-DH5 packet */
+ #define L2CAP_LE_MIN_MTU		23
++
++/* Identifier used by L2CAP_LE_CREDITS, it has no response so it is not
++ * tracked in conn->tx_ida and is never allocated for any other command.
++ */
++#define L2CAP_IDENT_LE_CREDITS		255
+ #define L2CAP_ECRED_CONN_SCID_MAX	5
+ 
+ #define L2CAP_DISC_TIMEOUT		msecs_to_jiffies(100)
+diff --git a/net/bluetooth/l2cap_core.c b/net/bluetooth/l2cap_core.c
+index 687967dad5ed0..f478041321e01 100644
+--- a/net/bluetooth/l2cap_core.c
++++ b/net/bluetooth/l2cap_core.c
+@@ -982,9 +982,11 @@ static int l2cap_get_ident(struct l2cap_conn *conn)
+ 	u8 max;
+ 	int ident;
+ 
+-	/* LE link does not support tools like l2ping so use the full range */
++	/* LE link does not support tools like l2ping so use the full range,
++	 * except for L2CAP_IDENT_LE_CREDITS which is reserved.
++	 */
+ 	if (conn->hcon->type == LE_LINK)
+-		max = 255;
++		max = L2CAP_IDENT_LE_CREDITS - 1;
+ 	/* Get next available identificator.
+ 	 *    1 - 128 are used by kernel.
+ 	 *  129 - 199 are reserved.
+@@ -6897,7 +6899,6 @@ static void l2cap_chan_le_send_credits(struct l2cap_chan *chan)
+ 	struct l2cap_conn *conn = chan->conn;
+ 	struct l2cap_le_credits pkt;
+ 	u16 return_credits = l2cap_le_rx_credits(chan);
+-	int ident;
+ 
+ 	if (chan->mode != L2CAP_MODE_LE_FLOWCTL &&
+ 	    chan->mode != L2CAP_MODE_EXT_FLOWCTL)
+@@ -6915,18 +6916,14 @@ static void l2cap_chan_le_send_credits(struct l2cap_chan *chan)
+ 	pkt.cid     = cpu_to_le16(chan->scid);
+ 	pkt.credits = cpu_to_le16(return_credits);
+ 
+-	ident = l2cap_get_ident(conn);
+-
+-	l2cap_send_cmd(conn, ident, L2CAP_LE_CREDITS, sizeof(pkt), &pkt);
+-
+-	/* L2CAP_LE_CREDITS has no response so the ident is never released by
+-	 * l2cap_put_ident() - release it right away, otherwise the tx_ida
+-	 * range is exhausted after 254 packets and from then on credits are
+-	 * sent with the invalid ident 0, which some remote stacks ignore,
+-	 * stalling the channel.
++	/* L2CAP_LE_CREDITS has no response so it uses the reserved ident rather
++	 * than one from conn->tx_ida, which would have to be released right
++	 * away or would be exhausted after 254 packets, and could otherwise
++	 * collide with the ident of a request still outstanding. A reject of it
++	 * can't match any request either.
+ 	 */
+-	if (ident > 0)
+-		ida_free(&conn->tx_ida, ident);
++	l2cap_send_cmd(conn, L2CAP_IDENT_LE_CREDITS, L2CAP_LE_CREDITS,
++		       sizeof(pkt), &pkt);
  }
  
- static void end_folio_read(struct folio *folio, bool uptodate, u64 start, u32 len)
+ void l2cap_chan_rx_avail(struct l2cap_chan *chan, ssize_t rx_avail)
 -- 
 2.53.0
 
