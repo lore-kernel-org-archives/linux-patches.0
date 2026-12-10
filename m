@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915339;
-	b=JZLdenwaMzvFrzR0ytGY5frn5CqgTsqsHZ26/YZH8n9PY6nVtQwFDvuZSGRs+IucDoVS
-	 Z/510h6jNSG2ltWnF8L1wt5DojXAgVCIH7//RkQGi12rE2VEhaDg+/A/+LptwaYH85FpN
-	 T+FAVuj8bmJgwuycPeB113qjBRutEh8L43FcD44DweBml7Q+PVruIsTCnuGuqi2S2sQrI
-	 +G6D8IVYvmYup2PKPZk8IgF8vWhjx1zaShybkb98AgOGbmDzUG8TGTpejkv6sEtPEB3Po
-	 0O4TlaY5oO7VLQXYYDFb5ilNSbi6OV06pbafCXyyggccgvpzp8zMqGDHMtQ9s/6qljA==
+	t=1796915342;
+	b=2l6lDabkc1OkG13quuWKUI8fkKVcZiVthKvYhDBKvtZ7UqesQVUuzkLAP9NKESm/sI+C
+	 SMVjUot0iF8Cfb3Jo5G6RdfNKCnUORbAFAkUMoQiXX2ePIc2Np/tO5iJuPO4RpGi5aFin
+	 R3kR/CurXCotqc3CR/8g8tZJvM5z7CASnlLCm23lOs3fcQYw6G9JyAiL3bsl846bSpGjm
+	 YEeo+KCxlYRIzUXrt41SgKE0ZqTBOaJXurifaMuKhLmMQWh26d9fKSyeK5NL7WkARIOrl
+	 uqypi1YBcPhFylGvRPCACbhqaLifq9lAdj5IZPhyjza7XAvhcWikIVZQKxsfbAXrVHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915339;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915342;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=uB2urYVeABKyiSjFlTdatR3pRH59yWLZSeWbyB69fyk=;
-	b=nGWpv+g9i0DXw6GwDbLIDblvyJgWsbhyl4iDIIfd19n2I5tUWbzmeSk71KOQeUnCPV3S
-	 0GOF8aElNQA32OvSRHs5ikKzfiFkBsqv/MlDEkT8jSLby4Ss0TxENUtHOri5X3eHoIPKq
-	 ZmOAsmlvzyichV2zRTUrJ0J9G0Jpvh+EoyIsuTMZQR+SBWV6QfACMsdUVU0ktYbz9c81u
-	 nfKSEJgEkEW2hG68VjZtYAKQGl1eI/L+kVp/ZBM+kauoE7tJDztdaGyHFarEzQM+mFpZp
-	 XXvr28kBMow5mPmmt6nbwyF6H4bJ5SsoVYftoMc652Q63xXw4aXyB1RU6Q9fehEeRFw==
+	bh=/KBHPNZ1GceSSRR5qAItxwCczXixmAjxDPk3yvEIGk4=;
+	b=WMipiestO9vrpn/zgrw6WiGygRG6MHr4b0JliDBt1DDSHma9MOwiSpUywVE9Gutc9At3
+	 ALep7uxvlfeBLNkMBC9g618KLacBDUk0WNGnrzHF8UHyl+A4YxTftWvMYiFwwiXiU2oA6
+	 sJh8k6/uqHwoKFl76kBLX9NxxH5i9J+M6L8WiSC9VsvgdniEOwn2OmdEtjNHf58JBRcpA
+	 0mDDfGR3T+sson0iGxTC/cj5jeyQkA79lGVJzzyZaCXTgRHmQ5FFFcV1NofumpXQEcHKs
+	 WtG6Or8axneJ3CpOokrfoBWtVc5NvI8QlC5NLuHrCHT57USU24o3oha5pwF2Ewwdz9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Mb0+Uux1;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vT17HaGu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73EBE606A331;
-	Thu, 10 Dec 2026 15:08:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77BC2606A335;
+	Thu, 10 Dec 2026 15:09:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Mb0+Uux1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C1ED21F00A04;
-	Thu, 10 Dec 2026 15:08:58 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vT17HaGu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C6931F00A10;
+	Thu, 10 Dec 2026 15:09:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915339;
-	bh=uB2urYVeABKyiSjFlTdatR3pRH59yWLZSeWbyB69fyk=;
+	s=korg; t=1796915342;
+	bh=/KBHPNZ1GceSSRR5qAItxwCczXixmAjxDPk3yvEIGk4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Mb0+Uux1gjOJnq/LyeEg0BnXz1R8mUSDFEdThnzCYFF2x4McJUn/zpzvRkV+Ggaz4
-	 HNm2l4OzkpDVyGR16LHT7e5dmN4obYfIFo7nPeM7v9rdve1S5tnHVa0fLlR8KzacgX
-	 LDjRRKFoG4E3QgvrvfFlNdF3dd/zKO5SQhR+y0GE=
+	b=vT17HaGu1Cad3RRa9DKRxLa0nOKQqoCPihtRMsE/woi7FTkOhjGd0kYXZalX2/Aqm
+	 fgQv8luz4rhX+vmWb6092w8aRRZeC7DQMD8mTiJtowYYAkuZTRIZKyf4eS7CQ6OhN8
+	 JEheVkZHwuvHkyentoj3FVpEHu/Wb3S+dyM1uQYo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	stable <stable@kernel.org>,
-	Josef Bacik <josef@toxicpanda.com>
-Subject: [PATCH 6.12 587/592] usb: renesas_usbhs: link URBs with interrupts disabled
-Date: Thu, 10 Dec 2026 14:40:58 +0100
-Message-ID: <20261210134047.025174315@linuxfoundation.org>
+	Josef Bacik <josef@toxicpanda.com>,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Benson Leung <bleung@chromium.org>
+Subject: [PATCH 6.12 588/592] usb: typec: anx7411: zero on-stack alt mode descriptors
+Date: Thu, 10 Dec 2026 14:40:59 +0100
+Message-ID: <20261210134047.051623058@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -69,76 +71,61 @@ Content-Transfer-Encoding: 8bit
 
 From: Josef Bacik <josef@toxicpanda.com>
 
-commit 7b7f7dd39b967156dfbd49631a8ca3ff641b3653 upstream.
+commit 7907f2113796db7ef156911255e18976ec5db83e upstream.
 
-usb_hcd_link_urb_to_ep() and usb_hcd_unlink_urb_from_ep() are to be
-called under the lock of the host controller driver, with interrupts
-disabled. They take hcd_urb_list_lock with a plain spin_lock().
+typec_port_register_altmodes() and anx7411_typec_register_altmode() fill a
+struct typec_altmode_desc on the stack member by member: svid, vdo, mode.
+typec_register_altmode() reads three more members:
 
-usbhsh_urb_enqueue() calls the first one without any lock, with
-interrupts enabled if the URB was submitted from process context.
-usbhsh_queue_done() calls the second one, mostly from the interrupt
-handler of the controller.
+ - inactive: a port alternate mode is registered with active = !inactive.
+   If the byte of stack garbage is not 0, the mode starts disabled and
+   typec_altmode_enter() refuses it with -EPERM until somebody writes to
+   the "active" attribute of the port;
+ - mode_selection: the DisplayPort and Thunderbolt drivers enter the mode
+   on their own only if it is false. For the partner alternate modes of
+   anx7411, garbage there means that the mode is never entered;
+ - roles: decides what supported_roles of the port alternate mode shows.
 
-The host mode is used on a uniprocessor board, where the spinlock is
-nothing. There the interrupt for a finished URB can come in the middle of
-the list_add_tail() for the next URB of the same endpoint, and its
-list_del_init() leaves the list of the endpoint corrupted. On an SMP
-kernel the CPU would wait for itself instead.
+typec_port_register_altmodes() is what tcpm and anx7411 register the
+alternate modes of their ports with.
+CONFIG_INIT_STACK_ALL_ZERO=y hides the problem.
 
-usbhsh_queue_done() is also called from usbhsh_urb_dequeue() with
-interrupts enabled.
-
-Take the lock of the driver around both calls.
-
-Fixes: 034d7c13a79c ("usb: gadget: renesas_usbhs: add mod_host support")
+Fixes: 183b194d8fb6 ("usb: typec: Make active on port altmode writable")
+Fixes: be727d400066 ("usb: typec: Introduce mode_selection bit")
+Fixes: 7b458a4c5d73 ("usb: typec: Add typec_port_register_altmodes()")
 Cc: stable <stable@kernel.org>
 Signed-off-by: Josef Bacik <josef@toxicpanda.com>
-Link: https://patch.msgid.link/20261027-llm-usb-v1-16-b9751ddb9c7c@linuxfoundation.org
+Reviewed-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+Reviewed-by: Benson Leung <bleung@chromium.org>
+Link: https://patch.msgid.link/20261027-llm-usb-v1-13-b9751ddb9c7c@linuxfoundation.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/renesas_usbhs/mod_host.c |    7 +++++++
- 1 file changed, 7 insertions(+)
+ drivers/usb/typec/anx7411.c |    2 +-
+ drivers/usb/typec/class.c   |    2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
---- a/drivers/usb/renesas_usbhs/mod_host.c
-+++ b/drivers/usb/renesas_usbhs/mod_host.c
-@@ -633,6 +633,7 @@ static void usbhsh_queue_done(struct usb
- 	struct usb_hcd *hcd = usbhsh_hpriv_to_hcd(hpriv);
- 	struct urb *urb = ureq->urb;
- 	struct device *dev = usbhs_priv_to_dev(priv);
-+	unsigned long flags;
- 	int status = 0;
+--- a/drivers/usb/typec/anx7411.c
++++ b/drivers/usb/typec/anx7411.c
+@@ -552,7 +552,7 @@ static int anx7411_typec_register_altmod
+ 					  int svid, int vdo)
+ {
+ 	struct device *dev = &ctx->spi_client->dev;
+-	struct typec_altmode_desc desc;
++	struct typec_altmode_desc desc = {};
+ 	int err;
+ 	int i;
  
- 	dev_dbg(dev, "%s\n", __func__);
-@@ -652,7 +653,10 @@ static void usbhsh_queue_done(struct usb
- 
- 	usbhsh_pipe_detach(hpriv, usbhsh_ep_to_uep(urb->ep));
- 
-+	usbhs_lock(priv, flags);
- 	usb_hcd_unlink_urb_from_ep(hcd, urb);
-+	usbhs_unlock(priv, flags);
-+
- 	usb_hcd_giveback_urb(hcd, urb, status);
- }
- 
-@@ -955,6 +959,7 @@ static int usbhsh_urb_enqueue(struct usb
- 	struct usb_host_endpoint *ep = urb->ep;
- 	struct usbhsh_device *new_udev = NULL;
- 	int is_dir_in = usb_pipein(urb->pipe);
-+	unsigned long flags;
- 	int ret;
- 
- 	dev_dbg(dev, "%s (%s)\n", __func__, is_dir_in ? "in" : "out");
-@@ -965,7 +970,9 @@ static int usbhsh_urb_enqueue(struct usb
- 		goto usbhsh_urb_enqueue_error_not_linked;
- 	}
- 
-+	usbhs_lock(priv, flags);
- 	ret = usb_hcd_link_urb_to_ep(hcd, urb);
-+	usbhs_unlock(priv, flags);
- 	if (ret) {
- 		dev_err(dev, "urb link failed\n");
- 		goto usbhsh_urb_enqueue_error_not_linked;
+--- a/drivers/usb/typec/class.c
++++ b/drivers/usb/typec/class.c
+@@ -2311,7 +2311,7 @@ void typec_port_register_altmodes(struct
+ 	struct typec_altmode **altmodes, size_t n)
+ {
+ 	struct fwnode_handle *child;
+-	struct typec_altmode_desc desc;
++	struct typec_altmode_desc desc = {};
+ 	struct typec_altmode *alt;
+ 	size_t index = 0;
+ 	u16 svid;
 
 
