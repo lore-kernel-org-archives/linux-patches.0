@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916968;
-	b=RQkBgxxAVkLQg3I8HJr95VtxT9R/DX6PBjKaoQRlMozpa+E88ZyMnrvZG7b2OY+Qo1Uq
-	 3x30WjBoiRyL52vIoX7FdKqtaB8n8GklXJ7OpIruX5IwPdxAm5GlfPTT0uBvV/eEk0z4I
-	 5BjDoA8mUUM/eC8MGNx5aUBUSg2gc8aXjxCo2B4pD6rskuckfeaHrynB19qUmwsG1yEes
-	 Z1/La6veofuLz4kCh02kqut5Eor83GE1BwOISQCXwrdAoh0TWM89VBxjhzZ+SX8jDrYZO
-	 QXxIJRo8vUlwhyWPhWWIUJkdNeEnkp0b+TfqmmmsfW5MVJXXYTRB0J3sdsTc0eNvs3w==
+	t=1796916971;
+	b=4NJLWgwtOXx3/1DKRjwxHeLuqkm+UbeK+IRHr8sPJqXtJg1DXQrI2MWHZ4V+YzoSMA/A
+	 Vayf8gZPQjTbaJbwttw+7qaLyYj4CkjXAC+ZdZ9fVCTi9Jd5N8iPRx/AGsrDnL44DJRP0
+	 aCP0SyeeUL2mls+RtFVgLyd+7FRyHUcAVRliU32hHohZPjvmGS355JYqFHskpbaZkIO39
+	 QWyypjhUC6G4ZVnt0gMEPOOC9hE2TxCsY+b9c5xqbvFBBJN2NOr/j+UE5tH1ZE6uV0mhM
+	 S5V2vo8wsAhQ5xczchgBifuzPMETQCnYxPZHPaIkbimTeAJQNkmJQxUW9ojf3qzoj8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916968;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916971;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=p1dz4cllxUgBbcwsIjUzxassPocmybnWcNzBH0Bk+gs=;
-	b=E9oOoUwbpX5xXOeZenv8l9vMOAbaRxT9tcspWlnk+ets+Y4bBb2kq+3l5l7f+YWzrO9E
-	 meNM2PDKLCIs7ZGCOgk7WvEvpMCFzIsN2BcdcYBG4R5nVFds5+x2nXJiIEY9Xkm9k8yro
-	 XVC6MuKgb4lLeYoX5bDg8Hgl+8yXsSHVTld9olh26M8soRrbcFBV8vuuTGTSwoAxv5KKy
-	 MF4uVOcT7/7u0nZw5XUPMZu4bjRM5KjmtV9QHM0MvvrA3Jr4Y+18OQ6I7/FBHDRcyBybz
-	 91RJdrXSGd4JI7sAn7lU5MYENi8eMPLMr6gx1Qwph/DbFg2MyezAF+5hPeV+uCQgYnw==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=op0uSngxKhYCofeYsPl8CFfbWnPiog7KiN99fPqIwfk=;
+	b=GvGCyjWXtBnByARYLEQcsowcoUQOxgMcEb10OwT5kcuXDi01s02tspEGuf9gv/+yHzch
+	 4rI04JWHA3gp+H6gzDIzMTVax1Kebppe+lLFB7jUUEZ52a7piGfRptXNa1iWnXAs1Qt/Z
+	 gUv816VmSQK2ie02Wlrd/jnEuI1JEh7phYwcfNXLj241R+b45XHAxRmw9g8VwbEYIX5Di
+	 K4b3SEhgioRfDGxsOOWUx0a659VP/hTi8QyB+UA6X+pLiNkE+HjojzvAKen7rgSUXVJTA
+	 hNNlSJgLdlSLExyEuYXCyNumJXM25mwADCYuB+Rw8Y3KTIL54l53qcNrEwdYh7bw8Vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YK3zouye;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="InjL/qYF";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5D5E606A31A;
-	Thu, 10 Dec 2026 15:36:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B306B606A31A;
+	Thu, 10 Dec 2026 15:36:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YK3zouye
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E79371F0092B;
-	Thu, 10 Dec 2026 15:36:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=InjL/qYF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BEF081F00936;
+	Thu, 10 Dec 2026 15:36:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916968;
-	bh=p1dz4cllxUgBbcwsIjUzxassPocmybnWcNzBH0Bk+gs=;
+	s=korg; t=1796916971;
+	bh=op0uSngxKhYCofeYsPl8CFfbWnPiog7KiN99fPqIwfk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YK3zouyeQpnQyyLAFn49R6Xord8erc2FboS7qpBqv2SxA2aVmJiXtjWMi1fPKEFCy
-	 aisESc9aA2qLQQryfDGEpiyPccQkPN8tmSf/L7LlxXy1fGHf1x5UpjhvaoRUXsGvQu
-	 +nnAKS//jVsbIifztIEOhNCUjgDF2tSRHcd5PzZ4=
+	b=InjL/qYFVsShBn6ny1Vk7CKuaN/BKfSKNn3FVOU0UyTgNtedEEeXU1YsIBFHdLmTe
+	 7eJblWM822Q1/1w1l/akt8pDu/rCHx2MXEz52WNNn8zWnG1plDjHZZA1atOEnJKjko
+	 YAPW5ywnGhGzaELOGSg0VHA1UFJxdbWkjs5jT4hM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Iago Toral Quiroga <itoral@igalia.com>,
-	=?UTF-8?q?Ma=C3=ADra=20Canal?= <mcanal@igalia.com>,
+	Martin Krastev <krastevm@vmware.com>,
+	Zack Rusin <zackr@vmware.com>,
+	Maaz Mombasawala <mombasawalam@vmware.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 024/443] drm/vc4: Drop BO usecnt before releasing the old FB
-Date: Thu, 10 Dec 2026 14:33:47 +0100
-Message-ID: <20261210134020.469419990@linuxfoundation.org>
+Subject: [PATCH 6.1 025/443] drm/vmwgfx: Fix frame-size warning in vmw_mksstat_add_ioctl
+Date: Thu, 10 Dec 2026 14:33:48 +0100
+Message-ID: <20261210134020.494700438@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -62,122 +63,128 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.1-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Maíra Canal <mcanal@igalia.com>
+From: Martin Krastev <krastevm@vmware.com>
 
-[ Upstream commit 43b85636ea0d33152bf16816b7601e785723596d ]
+[ Upstream commit 3280706369f636cc6fc959a9842df5707c7fd85f ]
 
-The async page flip completion drops the old FB reference before
-decrementing its BO usecnt. If that was the last reference, the BO is
-already freed or recycled into the BO cache when vc4_bo_dec_usecnt()
-runs, leading to a use-after-free or a refcount underflow. For example,
-while running glmark2-es2-drm in the Raspberry Pi 3, the following
-warning appears:
+Function vmw_mksstat_add_ioctl allocates three big arrays on stack.
+That triggers frame-size [-Wframe-larger-than=] warning. Refactor
+that function to use kmalloc_array instead.
 
-[  459.078834] ------------[ cut here ]------------
-[  459.078855] refcount_t: underflow; use-after-free.
-[  459.078952] WARNING: lib/refcount.c:96 at refcount_dec_not_one+0xa0/0xa8, CPU#0: swapper/0/0
-<snip>
-[  459.079316] Call trace:
-[  459.079323]  refcount_dec_not_one+0xa0/0xa8 (P)
-[  459.079335]  vc4_bo_dec_usecnt+0x30/0x118 [vc4]
-[  459.079371]  vc4_async_page_flip_complete_with_cleanup+0xa0/0xc4 [vc4]
-[  459.079395]  dma_fence_signal_timestamp_locked+0xb0/0x12c
-[  459.079408]  dma_fence_signal+0x3c/0x6c
-[  459.079416]  vc4_irq_render_job_done+0x24/0xbc [vc4]
-[  459.079440]  vc4_irq+0x120/0x138 [vc4]
+v2: Initialize page to null to avoid possible uninitialized use of it,
+    spotted by the kernel test robot <lkp@intel.com>
 
-This could happen when userspace removes the old FB and closes its GEM
-handle while the flip is still pending.
-
-Decrement the BO usecnt before releasing the old FB reference. Do this
-by unifying the two fence callbacks and only decrementing the BO usecnt
-in VC4_GEN_4.
-
-Cc: stable@vger.kernel.org
-Fixes: 4d12c36fb73b ("drm/vc4: crtc: Move the BO handling out of common page-flip callback")
-Reviewed-by: Iago Toral Quiroga <itoral@igalia.com>
-Link: https://patch.msgid.link/20261114-vc4-async-flip-fixes-v2-1-d33cbe99ed5d@igalia.com
-Signed-off-by: Maíra Canal <mcanal@igalia.com>
-[ sashal: Reworked the cleanup to the older tree's structure: uses !vc4->is_vc5 instead of vc4->gen == VC4_GEN_4, and moves the BO usecnt drop into the existing completion helper rather than the fence callbacks. ]
+Signed-off-by: Martin Krastev <krastevm@vmware.com>
+Reviewed-by: Zack Rusin <zackr@vmware.com>
+Reviewed-by: Maaz Mombasawala <mombasawalam@vmware.com>
+Signed-off-by: Zack Rusin <zackr@vmware.com>
+Link: https://patchwork.freedesktop.org/patch/msgid/20221022040236.616490-3-zack@kde.org
+Stable-dep-of: 9725b0454e65 ("drm/vmwgfx: bound MKSSTAT lengths before rounding to pages")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/vc4/vc4_crtc.c | 39 +++++++++++++++++-----------------
- 1 file changed, 19 insertions(+), 20 deletions(-)
+ drivers/gpu/drm/vmwgfx/vmwgfx_msg.c | 43 +++++++++++++++++++----------
+ 1 file changed, 29 insertions(+), 14 deletions(-)
 
-diff --git a/drivers/gpu/drm/vc4/vc4_crtc.c b/drivers/gpu/drm/vc4/vc4_crtc.c
-index 7258975331ca7..736c0697e57c6 100644
---- a/drivers/gpu/drm/vc4/vc4_crtc.c
-+++ b/drivers/gpu/drm/vc4/vc4_crtc.c
-@@ -835,6 +835,7 @@ vc4_async_page_flip_complete(struct vc4_async_flip_state *flip_state)
- {
- 	struct drm_crtc *crtc = flip_state->crtc;
- 	struct drm_device *dev = crtc->dev;
-+	struct vc4_dev *vc4 = to_vc4_dev(dev);
- 	struct drm_plane *plane = crtc->primary;
+diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_msg.c b/drivers/gpu/drm/vmwgfx/vmwgfx_msg.c
+index 8d56ca059ff75..c3c9a36dfddd2 100644
+--- a/drivers/gpu/drm/vmwgfx/vmwgfx_msg.c
++++ b/drivers/gpu/drm/vmwgfx/vmwgfx_msg.c
+@@ -1014,8 +1014,6 @@ int vmw_mksstat_add_ioctl(struct drm_device *dev, void *data,
  
- 	vc4_plane_async_set_fb(plane, flip_state->fb);
-@@ -849,8 +850,25 @@ vc4_async_page_flip_complete(struct vc4_async_flip_state *flip_state)
- 	drm_crtc_vblank_put(crtc);
- 	drm_framebuffer_put(flip_state->fb);
+ 	struct vmw_private *const dev_priv = vmw_priv(dev);
  
--	if (flip_state->old_fb)
-+	if (flip_state->old_fb) {
-+		/*
-+		 * Decrement the BO usecnt in order to keep the inc/dec
-+		 * calls balanced when the planes are updated through
-+		 * the async update path.
-+		 *
-+		 * FIXME: we should move to generic async-page-flip when
-+		 * it's available, so that we can get rid of this
-+		 * hand-made cleanup_fb() logic.
-+		 */
-+		if (!vc4->is_vc5) {
-+			struct drm_gem_dma_object *dma_bo =
-+				drm_fb_dma_get_gem_obj(flip_state->old_fb, 0);
+-	struct page *page;
+-	MKSGuestStatInstanceDescriptor *pdesc;
+ 	const size_t num_pages_stat = PFN_UP(arg->stat_len);
+ 	const size_t num_pages_info = PFN_UP(arg->info_len);
+ 	const size_t num_pages_strs = PFN_UP(arg->strs_len);
+@@ -1023,10 +1021,13 @@ int vmw_mksstat_add_ioctl(struct drm_device *dev, void *data,
+ 	long nr_pinned_stat;
+ 	long nr_pinned_info;
+ 	long nr_pinned_strs;
+-	struct page *pages_stat[ARRAY_SIZE(pdesc->statPPNs)];
+-	struct page *pages_info[ARRAY_SIZE(pdesc->infoPPNs)];
+-	struct page *pages_strs[ARRAY_SIZE(pdesc->strsPPNs)];
++	MKSGuestStatInstanceDescriptor *pdesc;
++	struct page *page = NULL;
++	struct page **pages_stat = NULL;
++	struct page **pages_info = NULL;
++	struct page **pages_strs = NULL;
+ 	size_t i, slot;
++	int ret_err = -ENOMEM;
+ 
+ 	arg->id = -1;
+ 
+@@ -1054,13 +1055,23 @@ int vmw_mksstat_add_ioctl(struct drm_device *dev, void *data,
+ 
+ 	BUG_ON(dev_priv->mksstat_user_pages[slot]);
+ 
++	/* Allocate statically-sized temp arrays for pages -- too big to keep in frame */
++	pages_stat = (struct page **)kmalloc_array(
++		ARRAY_SIZE(pdesc->statPPNs) +
++		ARRAY_SIZE(pdesc->infoPPNs) +
++		ARRAY_SIZE(pdesc->strsPPNs), sizeof(*pages_stat), GFP_KERNEL);
 +
-+			vc4_bo_dec_usecnt(to_vc4_bo(&dma_bo->base));
-+		}
++	if (!pages_stat)
++		goto err_nomem;
 +
- 		drm_framebuffer_put(flip_state->old_fb);
-+	}
++	pages_info = pages_stat + ARRAY_SIZE(pdesc->statPPNs);
++	pages_strs = pages_info + ARRAY_SIZE(pdesc->infoPPNs);
++
+ 	/* Allocate a page for the instance descriptor */
+ 	page = alloc_page(GFP_KERNEL | __GFP_ZERO);
  
- 	kfree(flip_state);
- }
-@@ -859,27 +877,8 @@ static void vc4_async_page_flip_seqno_complete(struct vc4_seqno_cb *cb)
- {
- 	struct vc4_async_flip_state *flip_state =
- 		container_of(cb, struct vc4_async_flip_state, cb.seqno);
--	struct vc4_bo *bo = NULL;
--
--	if (flip_state->old_fb) {
--		struct drm_gem_dma_object *dma_bo =
--			drm_fb_dma_get_gem_obj(flip_state->old_fb, 0);
--		bo = to_vc4_bo(&dma_bo->base);
+-	if (!page) {
+-		atomic_set(&dev_priv->mksstat_user_pids[slot], 0);
+-		return -ENOMEM;
 -	}
++	if (!page)
++		goto err_nomem;
  
- 	vc4_async_page_flip_complete(flip_state);
--
--	/*
--	 * Decrement the BO usecnt in order to keep the inc/dec
--	 * calls balanced when the planes are updated through
--	 * the async update path.
--	 *
--	 * FIXME: we should move to generic async-page-flip when
--	 * it's available, so that we can get rid of this
--	 * hand-made cleanup_fb() logic.
--	 */
--	if (bo)
--		vc4_bo_dec_usecnt(bo);
+ 	/* Set up the instance descriptor */
+ 	pdesc = page_address(page);
+@@ -1075,9 +1086,8 @@ int vmw_mksstat_add_ioctl(struct drm_device *dev, void *data,
+ 		ARRAY_SIZE(pdesc->description) - 1);
+ 
+ 	if (desc_len < 0) {
+-		atomic_set(&dev_priv->mksstat_user_pids[slot], 0);
+-		__free_page(page);
+-		return -EFAULT;
++		ret_err = -EFAULT;
++		goto err_nomem;
+ 	}
+ 
+ 	reset_ppn_array(pdesc->statPPNs, ARRAY_SIZE(pdesc->statPPNs));
+@@ -1118,6 +1128,7 @@ int vmw_mksstat_add_ioctl(struct drm_device *dev, void *data,
+ 
+ 	DRM_DEV_INFO(dev->dev, "pid=%d arg.description='%.*s' id=%zu\n", current->pid, (int)desc_len, pdesc->description, slot);
+ 
++	kfree(pages_stat);
+ 	return 0;
+ 
+ err_pin_strs:
+@@ -1132,9 +1143,13 @@ int vmw_mksstat_add_ioctl(struct drm_device *dev, void *data,
+ 	if (nr_pinned_stat > 0)
+ 		unpin_user_pages(pages_stat, nr_pinned_stat);
+ 
++err_nomem:
+ 	atomic_set(&dev_priv->mksstat_user_pids[slot], 0);
+-	__free_page(page);
+-	return -ENOMEM;
++	if (page)
++		__free_page(page);
++	kfree(pages_stat);
++
++	return ret_err;
  }
  
- static void vc4_async_page_flip_fence_complete(struct dma_fence *fence,
+ /**
 -- 
 2.53.0
 
