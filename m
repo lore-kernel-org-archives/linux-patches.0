@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915387;
-	b=0F9+PZ4i6fUtGbiczK1+9GPvX9MFl+Pg3M8+e/yBwyA6sIQERt39n1c32AEsxky8+q4N
-	 jtryj45D3n5WMZsYss0FUvRGVPd0zNxjWfgB7NSbsUhub05ndPXCzh4SHYVrSYQkVNJdX
-	 1BZDKNh23cfMQWeiwLuNdvAvJ3CM3WkWIPC3y+qYvPZMyJzzirN04iVEEeAmrBRNE0qBx
-	 1cVSnK/wYYD/+zgTStV/y1nE+J2zkzVrBNNlBGzWMHGYsa14Hfl8TeuQMVhxS2Eui3hlo
-	 kLPUldmTR9Iq/ytihGTCvbC8cQuhA2X47K4UfWAPQnT/ffNHlQ9lWgFkvrdCyxivMzw==
+	t=1796915389;
+	b=oGt5mRiSA8jSlq42UQIETPN3JaCbEmeecoxlMKzCdo6iO/HTNWuBvM4h8wOYcvPLdwFO
+	 DfrfrZAglMd2x49iH9509HwdOczSH5Wq7+NzQFgM/+rhnrdHZOaWF0gFw87Lv8BoILrLD
+	 Z2T6Mcnk4HwBvzJne7Q8kQ4B/AoygLwWyL33FbOojWIc8cW/tVZV0pjY/6gjMJwRQ0guE
+	 deHm/byhiJPuHa6US9Zg/dL4fmMtHSV6QLkBUKm/Lp7rshU5bf5PKxVRenHm/RpqACcpd
+	 unC0X3qWGH7+VPv4QD2hfOBEM8gs1rLwwvKLgtBddO9026KfpA/chQVyWdeE+XaJozw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915387;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915389;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=/53WW/5/KuYCX/pMvf2S2M6TfhQBf3O9CjbdaQ0kz6o=;
-	b=BEPIuhlngb50VCWS4uc9Vna4laH1cYmb8kJCFdkbLkLYWwIhoyQcNXmpY544CRqptlnB
-	 9n+tO3TybSPY3O05B6MUP3ud+AOdAhFJEpcBrNwQqVdJXk8rFq2DJ1BCwVKPEUnfLbwO+
-	 ZHGFadpeBLyzRajgwB/b4JJue8AYUXRD8QsBVOSs5pZ4OU+aKUpxXYYmXglXWY4j8g1Lm
-	 nKWfAVpCDLMazHOZjIXr/zgCyJDkWIz50gH020XJorfFF/Gm+zZ62OV98lrnECWyxTti8
-	 rdZE3/qaP2lrlOJNLGbbY6VFy43kgr0QjSeHtiRvfdJtXDO58AXsWH+63uV/uBeNkeg==
+	bh=ri/w+5JwUeXFFyq75Mrtmhd2EJUmYOzuvhGrKnDx8rQ=;
+	b=G6XaDmVadgiDGgoiyOb8p1FnsB51eN9N+TTESuakrrYX7/UE6Lrnmc0LKGBmg4YQv3YZ
+	 c9GkJ8CVNCdBl+f8ySbRJHxbenWm+2V6JS3P2qUIsbda5UDOPDDALt13B58OlUWLVKnxj
+	 F+cG8rAlF7YyLPJAe7jyih90NKkZnEzQcu5xhuTaU3bVj2eehoj8w5S7WEnlrVtp5oQsf
+	 OXOWH2BIveK9fVs/dtYJo8WmVJQrBCYGYM2qnjC+cdNu06zM78JbSFX/POTZCnRPk1idn
+	 GYlAcK81EwoRPc2AUwVAZ/wEPrO5yDXKVziCS6i88tAq9C3Tp45N5q1JTU2RfI+dFCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ATlSnmkb;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="k0No7NU/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0849B606A325;
-	Thu, 10 Dec 2026 15:09:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC053606A31A;
+	Thu, 10 Dec 2026 15:09:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ATlSnmkb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CFE21F00936;
-	Thu, 10 Dec 2026 15:09:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=k0No7NU/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1ED571F0092B;
+	Thu, 10 Dec 2026 15:09:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915386;
-	bh=/53WW/5/KuYCX/pMvf2S2M6TfhQBf3O9CjbdaQ0kz6o=;
+	s=korg; t=1796915389;
+	bh=ri/w+5JwUeXFFyq75Mrtmhd2EJUmYOzuvhGrKnDx8rQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ATlSnmkb5Ij3bDXsal15EzN5jQ8E+WCa2XZQMsVsaEW1nD1oB23XTQKl+h2yc/74b
-	 NuXI7NMpGJoBg/ZbxLkQ4JX3BlK8BXutUE6L7a8CtsYkIjLum8nhBooP9mXudA0JQ2
-	 /oK4UXhQzDjRntlUvM0Ek87CktJ5PEUJ9MkA5QmU=
+	b=k0No7NU/aofd8GBG/MQoET1Ip8wSUH0/04axRN2wAjbHbiXf55DwpfMZC1TL7rbXn
+	 RZlauK8712h2+a8BQSTxOILMEIw1fsv83nQFXJxxz8rj0fAebf021BB8JNsKKpvPWM
+	 reZzOLrB9CvybIxG8p+0C+bbI7nUpA+iQaU/xW2A=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Harshitha Ramamurthy <hramamurthy@google.com>,
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
-	Amaan Cheval <amaan.cheval@gmail.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Ivan Lipski <ivan.lipski@amd.com>,
+	Hugo Sales <hugo@hsal.es>,
+	Wayne Lin <Wayne.Lin@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 005/502] gve: fix RX page refcount overflow from INT_MAX pagecnt_bias
-Date: Thu, 10 Dec 2026 14:32:33 +0100
-Message-ID: <20261210134023.251156231@linuxfoundation.org>
+Subject: [PATCH 6.6 006/502] drm/amd/display: Hold the VRR vblank reference only on active CRTCs
+Date: Thu, 10 Dec 2026 14:32:34 +0100
+Message-ID: <20261210134023.278731131@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -70,175 +70,71 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Amaan Cheval <amaan.cheval@gmail.com>
+From: Hugo Sales <hugo@hsal.es>
 
-commit 3946899dbeac2397fdd1727d74a3547d2b13caf3 upstream.
+commit ad40065dc8bd5a5e16b13523d9fef6ac94cf2b66 upstream.
 
-gve's GQI and DQO-QPL RX paths set every RX page's refcount to INT_MAX and
-hand references to the stack by decrementing page_info->pagecnt_bias, to
-avoid an atomic op per packet. This leaves no room for anyone else: while
-a fresh page's buffer sits in an skb its refcount is already INT_MAX, so a
-single get_page() from the stack overflows it to negative.
+amdgpu_dm_handle_vrr_transition() takes a vblank reference when a CRTC
+state turns VRR on and drops it when a later state turns it off. It only
+looks at freesync_config.state, and disabling a CRTC keeps that state,
+so a suspend or DPMS off with VRR active keeps the reference
 
-splice() of received TCP data into a pipe takes such a reference, and the
-onward splice into a socket then fails: skb_splice_from_iter() sees
-page_count() < 1, sendpage_ok() fails and the send returns -EIO (since
-commit 2e910b95329c ("net: Add a function to splice pages into an
-skbuff for MSG_SPLICE_PAGES")). tee() of the pipe fails with -EFAULT via
-try_get_page(). On GQI the reuse check gve_rx_can_recycle_buffer() also
-sees page_count() < pagecnt_bias, WARNs and calls gve_schedule_reset(),
-so a task that merely pins a fresh RX page (e.g. holds spliced data in
-an undrained tee() pipe) can reset the NIC.
+On resume, drm_atomic_helper_resume() first calls drm_mode_config_reset(),
+which swaps the CRTC state for a zeroed one. The restored state then goes
+from VRR_STATE_UNSUPPORTED to active and takes a second reference, and
+the first is never dropped. The vblank irq stays on for good, so the CRTC
+never idles and PSR is never entered
 
-Use USHRT_MAX in a u16, as igb, igc, ixgbe, i40e and hns3 do: the bias
-only has to make the per-packet atomic rare, so a small value keeps
-page_count() far below INT_MAX however many references the stack takes.
-Refill by adding a fixed batch and setting the bias to it, which keeps
-the rule `references = page_count() - bias` intact.
+A VRR change on a disabled CRTC can't take the reference at all, since
+vblank is off there and drm_crtc_vblank_get() fails with a WARN
 
-Refilling at 0 hands the driver's last reference to the consumer once
-every USHRT_MAX handoffs rather than once every INT_MAX, which is only
-safe because every consumer on these paths holds its reference until
-the driver has recycled the buffer. The previous patch keeps it that
-way by blocking XDP on DQO-QPL, so this one depends on it. Trees before
-6.17, without commit d8a8ca14c937 ("gve: add XDP_TX and XDP_REDIRECT
-support for DQ RDA"), still refuse XDP on every format but GQI-QPL in
-verify_xdp_configuration(), so there this patch stands alone.
+On a Cezanne laptop with VRR always on, each suspend added one to the
+eDP CRTC's vblank refcount, and it stayed at 1 rather than 0 after VRR
+was turned off again
 
-Reproduced on gVNIC in GQI-QPL mode (GCE n2-standard-8, 6.12) and in
-DQO-RDA mode (GCE c3-standard-8, 6.12, where DQO-RDA still uses the
-bias) with the help of relay.py -- a small splice(2) TCP proxy --
-relaying a download while the RX ring is refilled with fresh pages:
+Treat VRR as active for the reference only while the CRTC is active too.
+Disabling the CRTC then drops it and enabling it takes it again, which
+balances suspend, resume and DPMS, and the get only happens once
+manage_dm_interrupts() has turned vblank on
 
-  ethtool -G eth0 rx 512 && ethtool -G eth0 rx 1024   # fresh RX pages
-  ./relay.py $HOST 8080 &                             # splice()s both ways
-  for i in $(seq 200); do curl -so /dev/null \
-      --connect-to $HOST:80:127.0.0.1:8080 http://$HOST/file; done
-
-Most downloads failed with EIO before the fix (tee() with EFAULT) and
-all completed after it. relay.py is at the Link below.
-
-This bug was found and fixed with the help of an AI coding assistant
-(Claude Code) over an interactive session; it read the driver and
-splice/pipe code and ran the tests above.
-
-Link: https://github.com/amaanc/kernel-bias
-Fixes: 9b8dd5e5ea48 ("gve: DQO: Add RX path")
-Fixes: 58401b2a46e7 ("gve: Add rx buffer pagecnt bias")
-Fixes: 82fd151d38d9 ("gve: Reduce alloc and copy costs in the GQ rx path")
+Fixes: 66b0c973d7f7 ("drm/amd/display: Prevent vblank irq disable while VRR is active. (v3)")
+Reviewed-by: Ivan Lipski <ivan.lipski@amd.com>
+Signed-off-by: Hugo Sales <hugo@hsal.es>
+Signed-off-by: Wayne Lin <Wayne.Lin@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit 4232ec2333ab3ef16520b399b30d50f17ceb9c63)
 Cc: stable@vger.kernel.org
-Reviewed-by: Harshitha Ramamurthy <hramamurthy@google.com>
-Tested-by: Harshitha Ramamurthy <hramamurthy@google.com>
-Reviewed-by: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
-Signed-off-by: Amaan Cheval <amaan.cheval@gmail.com>
-Tested-by on v2:
-Link: https://patch.msgid.link/20261112091451.22969-3-amaan.cheval@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ Amaan: Backport to 6.6.y: the DQO page setup is gve_alloc_page_dqo() in
-  gve_rx_dqo.c rather than gve_buffer_mgmt_dqo.c, and there it serves
-  DQO-RDA as well as DQO-QPL. struct gve_rx_slot_page_info has no netmem
-  union or buf_size field. XDP is GQI-QPL only in this tree, so the XDP
-  prerequisite (upstream 92c569c28b63) is not needed. ]
-Signed-off-by: Amaan Cheval <amaan.cheval@gmail.com>
+[ Hugo: the function is in amdgpu_dm.c in this tree, and the KUnit tests
+  are dropped since this tree has no amdgpu_dm tests ]
+Signed-off-by: Hugo Sales <hugo@hsal.es>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/google/gve/gve.h        |  2 +-
- drivers/net/ethernet/google/gve/gve_rx.c     |  8 ++++----
- drivers/net/ethernet/google/gve/gve_rx_dqo.c |  4 ++--
- drivers/net/ethernet/google/gve/gve_utils.c  | 12 ++++--------
- drivers/net/ethernet/google/gve/gve_utils.h  |  2 +-
- 5 files changed, 12 insertions(+), 16 deletions(-)
+ drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/ethernet/google/gve/gve.h b/drivers/net/ethernet/google/gve/gve.h
-index 84fb3deca21f5..9d36e6f02e644 100644
---- a/drivers/net/ethernet/google/gve/gve.h
-+++ b/drivers/net/ethernet/google/gve/gve.h
-@@ -86,7 +86,7 @@ struct gve_rx_slot_page_info {
- 	struct page *page;
- 	void *page_address;
- 	u32 page_offset; /* offset to write to in page */
--	int pagecnt_bias; /* expected pagecnt if only the driver has a ref */
-+	u16 pagecnt_bias; /* expected pagecnt if only the driver has a ref */
- 	u16 pad; /* adjustment for rx padding */
- 	u8 can_flip; /* tracks if the networking stack is using the page */
- };
-diff --git a/drivers/net/ethernet/google/gve/gve_rx.c b/drivers/net/ethernet/google/gve/gve_rx.c
-index 93ff7c8ec9051..b750365bbe90f 100644
---- a/drivers/net/ethernet/google/gve/gve_rx.c
-+++ b/drivers/net/ethernet/google/gve/gve_rx.c
-@@ -87,8 +87,8 @@ static void gve_setup_rx_buffer(struct gve_rx_slot_page_info *page_info,
- 	page_info->page_address = page_address(page);
- 	*slot_addr = cpu_to_be64(addr);
- 	/* The page already has 1 ref */
--	page_ref_add(page, INT_MAX - 1);
--	page_info->pagecnt_bias = INT_MAX;
-+	page_ref_add(page, USHRT_MAX - 1);
-+	page_info->pagecnt_bias = USHRT_MAX;
- }
- 
- static int gve_rx_alloc_buffer(struct gve_priv *priv, struct device *dev,
-@@ -163,8 +163,8 @@ static int gve_prefill_rx_pages(struct gve_rx_ring *rx)
- 			rx->qpl_copy_pool[j].page_address = page_address(page);
- 
- 			/* The page already has 1 ref. */
--			page_ref_add(page, INT_MAX - 1);
--			rx->qpl_copy_pool[j].pagecnt_bias = INT_MAX;
-+			page_ref_add(page, USHRT_MAX - 1);
-+			rx->qpl_copy_pool[j].pagecnt_bias = USHRT_MAX;
- 		}
- 	}
- 
-diff --git a/drivers/net/ethernet/google/gve/gve_rx_dqo.c b/drivers/net/ethernet/google/gve/gve_rx_dqo.c
-index 12520c9813acc..2fe6199196a81 100644
---- a/drivers/net/ethernet/google/gve/gve_rx_dqo.c
-+++ b/drivers/net/ethernet/google/gve/gve_rx_dqo.c
-@@ -203,8 +203,8 @@ static int gve_alloc_page_dqo(struct gve_rx_ring *rx,
- 	buf_state->last_single_ref_offset = 0;
- 
- 	/* The page already has 1 ref. */
--	page_ref_add(buf_state->page_info.page, INT_MAX - 1);
--	buf_state->page_info.pagecnt_bias = INT_MAX;
-+	page_ref_add(buf_state->page_info.page, USHRT_MAX - 1);
-+	buf_state->page_info.pagecnt_bias = USHRT_MAX;
- 
- 	return 0;
- }
-diff --git a/drivers/net/ethernet/google/gve/gve_utils.c b/drivers/net/ethernet/google/gve/gve_utils.c
-index 26e08d7532702..ca68bc7efec20 100644
---- a/drivers/net/ethernet/google/gve/gve_utils.c
-+++ b/drivers/net/ethernet/google/gve/gve_utils.c
-@@ -70,14 +70,10 @@ void gve_dec_pagecnt_bias(struct gve_rx_slot_page_info *page_info)
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
+index de16398e0ca07..d24b06e8c1313 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
+@@ -8060,8 +8060,16 @@ static void update_stream_irq_parameters(
+ static void amdgpu_dm_handle_vrr_transition(struct dm_crtc_state *old_state,
+ 					    struct dm_crtc_state *new_state)
  {
- 	page_info->pagecnt_bias--;
- 	if (page_info->pagecnt_bias == 0) {
--		int pagecount = page_count(page_info->page);
--
--		/* If we have run out of bias - set it back up to INT_MAX
--		 * minus the existing refs.
-+		/* Out of bias: take another batch. USHRT_MAX keeps this rare
-+		 * while leaving page_count() far below INT_MAX.
- 		 */
--		page_info->pagecnt_bias = INT_MAX - pagecount;
--
--		/* Set pagecount back up to max. */
--		page_ref_add(page_info->page, INT_MAX - pagecount);
-+		page_info->pagecnt_bias = USHRT_MAX;
-+		page_ref_add(page_info->page, USHRT_MAX);
- 	}
- }
-diff --git a/drivers/net/ethernet/google/gve/gve_utils.h b/drivers/net/ethernet/google/gve/gve_utils.h
-index 324fd98a61124..6fb01864009f4 100644
---- a/drivers/net/ethernet/google/gve/gve_utils.h
-+++ b/drivers/net/ethernet/google/gve/gve_utils.h
-@@ -20,7 +20,7 @@ void gve_rx_add_to_block(struct gve_priv *priv, int queue_idx);
- struct sk_buff *gve_rx_copy(struct net_device *dev, struct napi_struct *napi,
- 			    struct gve_rx_slot_page_info *page_info, u16 len);
+-	bool old_vrr_active = amdgpu_dm_crtc_vrr_active(old_state);
+-	bool new_vrr_active = amdgpu_dm_crtc_vrr_active(new_state);
++	/*
++	 * A disabled CRTC keeps its freesync state, but drm_crtc_vblank_get()
++	 * fails there because vblank is off. Hold the reference only while
++	 * the CRTC is active as well, which also covers resume, where the
++	 * reset state lost track of the reference taken before suspend
++	 */
++	bool old_vrr_active = old_state->base.active &&
++			      amdgpu_dm_crtc_vrr_active(old_state);
++	bool new_vrr_active = new_state->base.active &&
++			      amdgpu_dm_crtc_vrr_active(new_state);
  
--/* Decrement pagecnt_bias. Set it back to INT_MAX if it reached zero. */
-+/* Decrement pagecnt_bias. Top it up by USHRT_MAX if it reached zero. */
- void gve_dec_pagecnt_bias(struct gve_rx_slot_page_info *page_info);
- 
- #endif /* _GVE_UTILS_H */
+ 	if (!old_vrr_active && new_vrr_active) {
+ 		/* Transition VRR inactive -> active:
 -- 
 2.53.0
 
