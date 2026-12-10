@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910508;
-	b=ovUp5EuRECJsURyKWV/fViqyiErXwxVHirxGvN3nIEwcp18AIE5RDDxsnCmE32n1b013
-	 9WvKO3pZZGNCoyACWQb1D3AbyN1JtWEA+N7nItb4X0h/MOKNO9Qr8fOKJ81JnpM4h2daY
-	 yEPyGDfgXfM1kVEjl1iiYQHGPRwichnXekDYAwBgaNelerOqn4LzNs8miYWB/dQ+EHjPJ
-	 aCAVlqdGbiUFlQixnW9gGmxJiw3WNj3eM2qcUtHdA0S2kWMkcKhWRmJVXhAZutDMGr6Xz
-	 wLWAuD7hQdHPNGJ4h1/zXYFDqKu87asJXpLJWvq8ber+xrj7Tl8b4JlkWed6kkWNhLg==
+	t=1796910511;
+	b=3u4wCCGCVbskDTyQf/L0m9W40HSxYzYmtKT1r5phm5FfQ0HzWl1lXr2UnnSzOQDWcRx6
+	 mWZOZHgvaFrGsKr8CSKnlDVpYcAfLsqxgm2uLLT67h/Foulr1EOzBbMjhDdy/je4uCMIp
+	 J45oc7lF4pt05X/Nh/sgFbVLOyPMlEWK616jIEAob8LAnEoOXa+pZfGj9N2IlwLdIzyM5
+	 jMo4hP1jImsdUZGIdHZw12/1juWJ40nFoKdOEBFDhrxopd+J6zDee9VsFX5Emw27JD+vp
+	 rM/UQ0wKH8qUwMpq9zHm16MZwTTFVScRZtWodeW8t5pdYtCKU0/DRNOua+jRMgA6GVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910508;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910511;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=3D7z5qeIv+hJM1/uZUE5Tp87uLynVNwyiFfej993h9A=;
-	b=PKqrAn8cOKbLuWCUDR+gZLXF1w6PaIa/LFUoGJwSjF2SVgEeSibq9QQEJoqPZHWOWeGG
-	 5Sbk2Or8OGaZprnEt9bDuYskiLg9PsNMMbzhH0RamixeVaDk6neatLyTvA+tvrFypI2X/
-	 1qxFYxe0g+UqEPQGQILUsOTOZZCclA84AZRJnLbvY7beP+ideNcr09HHCg73H/EVCF/8V
-	 9/PcpMdInSVk5kHOeSnPi4YvWqVLCTsxOZUlG8KUDN9cPyU0BP2W2WzBCHcz1Z9YWrtCj
-	 C6GFHbfYQHYItmjSy/KkW4gFEjPPapi1c7CPB6wOAmuLCQVVMZsdeFdznD58SqyJgMw==
+	bh=BL5D0/WZj458TeySRRvwYKCKYmYadIX33pN5AAYyjoY=;
+	b=W2oiUo0pb2eYkokXjAppoCBAi2Wumf3uH0l2c67STmsfjL3NKfAj/i/OOTd5W5VaVVHL
+	 1SzgdN/BrKUGVeQtRvYFSItUt0JM/wG55CJS1t9UMXhfAXUTKovYiBP/0X+566bBgZ/PW
+	 bC0Ag10E3+zehK72/xqS0gdj1Os9uHYHRl/t/jCJdd6ojdT+Rt5A8Klf98EXNq7TFSwKZ
+	 Xy4wo1NIk6d809mUD/SPXa4Ys1fvVHAkL8h0MJY7DfZEJZ1bCsDr4SIdjb4wAOxDXgMIp
+	 SdSEgGw7S0ZRi5sdhaHxzCfQeM0xsfIC/2sT95ws2Veb8FKS+qX5hKfQRJAv1NFYasg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HPQI3SJQ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="wcG/CnLz";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3830D606A31A;
-	Thu, 10 Dec 2026 13:48:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E38DD606A327;
+	Thu, 10 Dec 2026 13:48:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HPQI3SJQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4FE041F0092B;
-	Thu, 10 Dec 2026 13:48:27 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wcG/CnLz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 38BCF1F00A10;
+	Thu, 10 Dec 2026 13:48:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910507;
-	bh=3D7z5qeIv+hJM1/uZUE5Tp87uLynVNwyiFfej993h9A=;
+	s=korg; t=1796910510;
+	bh=BL5D0/WZj458TeySRRvwYKCKYmYadIX33pN5AAYyjoY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HPQI3SJQB9iKTsbrqbqygk6ncrZfNtaLkua/BalcrQTSZRCX4I0fZw+lOkGHNdWlc
-	 iFrJJnEjLTqcnmYXvHXe8+B3Zu9CXuwovySdQamP18ncTWUNgsQfcPIFOd7TOVQySd
-	 eRk8a/Wbs/NNRMiEgn80GopiyL7DMoY3i3urXnyM=
+	b=wcG/CnLzZbW/9ZXrxPMXvZF6/ZBO9zd9L78qIzHSZ8im5debXG4DSj13C6/klrZu0
+	 0vvhhkP+Q7abuOQElxV84SRIK9qI9agmvqYuXRXlj5DYQzm21DyGVa0Adm+jYziHwo
+	 ph4VTIJPEuQgh+cUgckeKBC90TTgMueSAh1M3SDo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Eduard Orehov <e.orehov@ideco.ru>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Paul Moore <paul@paul-moore.com>
-Subject: [PATCH 7.3 137/509] selinux: initialize sport/dport in __ad_net_init()
-Date: Thu, 10 Dec 2026 14:34:44 +0100
-Message-ID: <20261210134027.002345172@linuxfoundation.org>
+	Sergio Lopez <slp@redhat.com>,
+	Bobby Eshleman <bobbyeshleman@meta.com>,
+	Dave Miller <davem@davem-thinkpadp1gen8.ibmlond.csb>
+Subject: [PATCH 7.3 138/509] vsock/vmci: reject datagram binds in local network namespaces
+Date: Thu, 10 Dec 2026 14:34:45 +0100
+Message-ID: <20261210134027.027332278@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -68,67 +68,63 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Eduard Orehov <e.orehov@ideco.ru>
+From: Sergio Lopez <slp@redhat.com>
 
-commit 930025b8606765079d168e3b2451151f03ed8e3e upstream.
+commit 00f445721c7f0e48aaff9813cfe1c065c6eb3b71 upstream.
 
-Since commit dd51fcd42fd6 ("selinux: introduce and use lsm_ad_net_init*()
-helpers") the struct lsm_network_audit used by the SELinux network hooks
-is no longer zeroed; __ad_net_init() sets only netif, sk and family.
-The addresses are always filled in by selinux_parse_skb(), but sport
-and dport are set by selinux_parse_skb_ipv4()/selinux_parse_skb_ipv6()
-only for TCP, UDP and SCTP. For any other protocol (e.g. a raw
-socket with IPPROTO_IGMP, UDP-Lite) and for non-first fragments they
-are left uninitialized.
+VMCI already rejects datagram sends from local network namespaces, but a
+datagram bind still creates a receive handle in VMCI's global port space.
+A VMCI sender outside the namespace can therefore deliver to the local
+socket. Its handle also prevents a global-namespace socket from binding
+the same port.
 
-When such a packet hits an AVC denial (e.g. with NetLabel or secmark
-peer labeling enabled), dump_common_audit_data() passes the garbage
-ports to print_ipv4_addr()/print_ipv6_addr(), which leaks up to four
-bytes of kernel stack into the audit log as "src=" / "dest=" and is
-reported by KMSAN:
+Reject VMCI datagram binds in local namespaces. No namespace-local
+datagram transport exists, so EOPNOTSUPP reflects the available receive
+paths. The receive callback also rejects any local-mode socket as a
+defensive check.
 
-  BUG: KMSAN: uninit-value in common_lsm_audit+0x2196/0x2ff0
-   print_ipv6_addr security/lsm_audit.c:178 [inline]
-   dump_common_audit_data security/lsm_audit.c:373 [inline]
-   common_lsm_audit+0x2196/0x2ff0 security/lsm_audit.c:458
-   slow_avc_audit+0x17f/0x1d0 security/selinux/avc.c:773
-   avc_has_perm+0x2d6/0x360 security/selinux/avc.c:1191
-   selinux_inet_sys_rcv_skb+0x116/0x280 security/selinux/hooks.c:5326
-   selinux_socket_sock_rcv_skb+0xaae/0x1270 security/selinux/hooks.c:5408
-   security_sock_rcv_skb+0x79/0x120 security/security.c:4853
-   sk_filter_trim_cap+0x18b/0xa60 net/core/filter.c:151
-   sock_queue_rcv_skb_reason+0x46/0x1a0 net/core/sock.c:522
-   rawv6_rcv+0x1b17/0x1c20 net/ipv6/raw.c:371
-   ...
-  Local variable net created at:
-   selinux_socket_sock_rcv_skb+0x118/0x1270 security/selinux/hooks.c
+In a KASAN/lockdep QEMU guest, a reproducer observed cross-namespace
+delivery and the global port collision before the fix. After the fix,
+local bind returns EOPNOTSUPP, the global bind succeeds, and a global
+VMCI datagram still reaches the global socket.
 
-Initialize sport and dport in __ad_net_init(). Zeroing only these two
-fields keeps the cost low, which was the point of dd51fcd42fd6.
-
-Found by Ideco on behalf of Linux Verification Center
-(linuxtesting.org) with Syzkaller.
-
+Fixes: eafb64f40ca4 ("vsock: add netns to vsock core")
 Cc: stable@vger.kernel.org
-Fixes: dd51fcd42fd6 ("selinux: introduce and use lsm_ad_net_init*() helpers")
-Signed-off-by: Eduard Orehov <e.orehov@ideco.ru>
-Acked-by: Stephen Smalley <stephen.smalley.work@gmail.com>
-Signed-off-by: Paul Moore <paul@paul-moore.com>
+Link: https://lore.kernel.org/all/sashiko-outbox-212907@kernel.org/
+Signed-off-by: Sergio Lopez <slp@redhat.com>
+Acked-by: Bobby Eshleman <bobbyeshleman@meta.com>
+Signed-off-by: Dave Miller <davem@davem-thinkpadp1gen8.ibmlond.csb>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- security/selinux/hooks.c |    2 ++
- 1 file changed, 2 insertions(+)
+ net/vmw_vsock/vmci_transport.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
---- a/security/selinux/hooks.c
-+++ b/security/selinux/hooks.c
-@@ -242,6 +242,8 @@ static void __ad_net_init(struct common_
- 	net->netif = ifindex;
- 	net->sk = sk;
- 	net->family = family;
-+	net->sport = 0;
-+	net->dport = 0;
- }
+diff --git a/net/vmw_vsock/vmci_transport.c b/net/vmw_vsock/vmci_transport.c
+index 1f186e8f8364..282131544c42 100644
+--- a/net/vmw_vsock/vmci_transport.c
++++ b/net/vmw_vsock/vmci_transport.c
+@@ -627,6 +627,8 @@ static int vmci_transport_recv_dgram_cb(void *data, struct vmci_datagram *dg)
+ 	 * outside of the create and destruct socket functions.
+ 	 */
+ 	vsk = vsock_sk(sk);
++	if (!vsock_net_mode_global(vsk))
++		return VMCI_ERROR_NO_ACCESS;
+ 	if (!vmci_transport_allow_dgram(vsk, dg->src.context))
+ 		return VMCI_ERROR_NO_ACCESS;
  
- static void ad_net_init_from_sk(struct common_audit_data *ad,
+@@ -1697,6 +1699,10 @@ static int vmci_transport_dgram_bind(struct vsock_sock *vsk,
+ 	u32 flags;
+ 	int err;
+ 
++	/* VMCI handles are global and cannot serve local namespaces. */
++	if (!vsock_net_mode_global(vsk))
++		return -EOPNOTSUPP;
++
+ 	/* VMCI will select a resource ID for us if we provide
+ 	 * VMCI_INVALID_ID.
+ 	 */
+-- 
+2.56.1
+
 
 
