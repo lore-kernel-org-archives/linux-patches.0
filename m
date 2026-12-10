@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910538;
-	b=nCOyfPXSvkkV4mpWaES7Q849zkGPeW+9xBNZAGunPMWHc8MYfLThKoVLC0XnMV9JjtIk
-	 EojOLlkaRgEkFQokJWrpFr0sZ4w+VLopN/cg78Fw6M/h2A8cRmV1gyjAmoRlHwaFcBw0z
-	 iNxzOaw4qf0eQziEEvBX2tr8vobiBhSVBP6Hd/+XQ6f9WskuhkmXCALSKL3YlE47ztbzz
-	 dmtCg+odRpV5vHgLGj5y+qyJnDf3Qtu6IE39/uXKkhftbiz1t/Q4kRX1DE0AzFFeZY1Ge
-	 S/8CLOP/uAM8HaIs6l2GFC48LmHYi6izmCcu7ZokmSmQOoPGeYC+hJbWg0fyj+nmMRA==
+	t=1796910541;
+	b=p6aVs4r6pofII+rfizSysF5bpQLI5UJPM4SjotnFZ2rAIl4Ci6L4N+QidL0FZTkSAGnc
+	 VDf4LsbrQNWro2DYyXFejTMtnVpOU+aI1cJJgBj5NJTenFDImGjQ2tpNqYlcrDPTHHrtt
+	 blk4buNG8lA2iaZfQE5+5nTyvCmRPwjF2+sEikK7R+uWidxTlkTMI2X5GIxbQewiyBLPV
+	 WvvscUoEd5u22HFH4bbscwTHiamQ5AHtS4EcPxs+A0drEjLwXGIzJNQJuFS18PhEUPKzC
+	 FH9UizY+qXxNp0SKf4cqozcnzwlhXHx+Vb/u1HYUz+Lm/4cpCtLTd9DhZhG6BL+PiMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910538;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910541;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=1jNHqTQF8Gf7+S3WIsUwSX+VRSrOYQ4jN4bfxLUIR0I=;
-	b=oETMhb/ESwEVP6jTMWzfjHSLZPoF1G+BhwlWlgURyXjF6TX0Acds2FlvJrVjKKqjLze+
-	 elnkEZPSjxTA4whteCS4vx5dIPSfRzGXoCypkzBYORwgs9MOVCmdZPbBfRHGgbhT6ltmC
-	 Aw11hX39RFagLBeez7bYgOyd21iTfJ6jh86E2qf6zlIFyaZ7ZRevNEVLGZlKMOexD1g+j
-	 FMMou0BV9QPTOU3Nz+mv70BolsTVtel9PPybADoA9MVoBMSwLesZU5/KlSj2LO0w6j26k
-	 Y9hk1GztgdDTfqN6JWW/KJq3p6R1mP8BtooQP+R80AkgdKjsSlHI10tFfdIZfYGdysA==
+	bh=HA2CMVL3QZMs5K3U7Hy3OpuKGccK72hTPj+WrgUlNpQ=;
+	b=L8BMh4q5FbGHH5TQi56e5HVgYeI8lTU4E7QwAsd71nMSc9eECS2AdcLTqkK3kyrh4CSb
+	 1KL4C9BtiSauwe+QQfiXCZifiU/XrSZZNd9JghV9lSV1d8XgCOEtngkDHyCqZ9J7/7c9s
+	 gUHK2FmwKKZ084wFqrX/2x7htyHgZ8PA9Sk9xzIMtVZWrW+ukIoEUIq6DsczqGYryITWC
+	 rwtnJOeLi0iJSyK0xJ1qzYXqTw2yZAa4qXcjYWtLrEnuWJDcnkHniWaJ4iuYukM53Wg9Q
+	 gTzaXgWPrS1avSw/YX02e25FCA0BZMcyZwKRzxt9cVbFijfw9mYBQk1nNlBQFa6puhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KW5bZfmt;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=a2+CHTlS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CD96606A31A;
-	Thu, 10 Dec 2026 13:48:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AEA9606A325;
+	Thu, 10 Dec 2026 13:49:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KW5bZfmt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D29011F00A1B;
-	Thu, 10 Dec 2026 13:48:57 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=a2+CHTlS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9EF991F0092B;
+	Thu, 10 Dec 2026 13:49:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910538;
-	bh=1jNHqTQF8Gf7+S3WIsUwSX+VRSrOYQ4jN4bfxLUIR0I=;
+	s=korg; t=1796910541;
+	bh=HA2CMVL3QZMs5K3U7Hy3OpuKGccK72hTPj+WrgUlNpQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KW5bZfmtpSB6f+pFV/aBN3em5zg7dYymKhQIGHcKd36BkQX2bxgSQ3pzdYZ/q1KRU
-	 I3i3iENM7DSiWw9EuvMvDS7Iwo8qRCFsvdCCI6DWibXETWcyRRWLjcOlhn2KNg/7rh
-	 WfrF3Uthn7HX6Aou6vrs7G5gx2H+P1MZC0PahVZg=
+	b=a2+CHTlSDl1xT6o5dimR3JWMKgY+fGhAJoKV4qkd506yhh1NTpKT3ChUNiWYa3RsI
+	 anIHyO/BRfXMoXPoWfPkyvS/KkL6XFpvt8/qkFPYaKFpQu4MfvAKVBcUMoHXgiQcMk
+	 jej1YTt0dFKlKeV+pI997h0ULEtEACw650hEM/eQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Mason <mason@kernel.org>,
-	Amir Goldstein <amir73il@gmail.com>,
-	Paul Moore <paul@paul-moore.com>
-Subject: [PATCH 7.3 147/509] lsm: put the copy up creds when an LSM hook fails
-Date: Thu, 10 Dec 2026 14:34:54 +0100
-Message-ID: <20261210134027.266449346@linuxfoundation.org>
+	Wahid Khan <wahidzk0091@gmail.com>,
+	Baolin Liu <liubaolin@kylinos.cn>,
+	Namjae Jeon <linkinjeon@kernel.org>
+Subject: [PATCH 7.3 148/509] ntfs: convert a named $DATA stream safely when making room in a record
+Date: Thu, 10 Dec 2026 14:34:55 +0100
+Message-ID: <20261210134027.292647799@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -68,72 +68,298 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chris Mason <mason@kernel.org>
+From: Wahid Khan <wahidzk0091@gmail.com>
 
-commit 1868b4bac64325bf0059bd141d0185c0de5469c7 upstream.
+commit ea04295b4f1f4c40b955e85f432ddde72f659ee3 upstream.
 
-security_inode_copy_up() leaks a struct cred when one LSM allocates new
-creds for an overlayfs copy up and a later LSM then denies the copy up.
-One such pair is SELinux and a BPF LSM program that denies
-inode_copy_up. Enabling both LSMs and loading the program requires
-root. After that, each denied copy up leaks one struct cred, no matter
-which user triggers it.
+When an attribute has to grow and the mft record is full,
+ntfs_resident_attr_resize() walks the other resident attributes and
+converts them to non-resident ones. For $DATA it always opens the
+unnamed data inode of the base inode, even if the attribute found is a
+named stream:
 
-The hook calls each enabled LSM in turn. SELinux or Smack allocates the
-creds and returns them through a pointer argument of the hook. A later
-LSM can still return an error, and the hook then returns that error with
-the creds still allocated. Its kernel-doc does not say that the caller
-owns them on error, and the only caller, overlayfs, does not put them.
+  tvi = ntfs_iget(sb, base_ni->mft_no);
+  ntfs_attr_make_non_resident(NTFS_I(tvi), value_len);
 
-Reproduced with SELinux and such a BPF LSM program: 36000 failed opens
-and chmods by an unprivileged user on an overlayfs mount left 36000
-struct cred objects allocated, which kmemleak reported.
+value_len is the length of the stream, so it does not match the
+attribute that ntfs_attr_make_non_resident() looks up for the unnamed
+inode, and the WARN_ON() on entry fires:
 
-Fix this by putting the creds in security_inode_copy_up() when the hook
-fails, so the caller gets either creds that it owns or none.
+  WARNING: fs/ntfs/attrib.c:2115 at ntfs_attr_make_non_resident
+   ntfs_resident_attr_resize
+   ntfs_attr_expand_locked
+   ntfs_expand_for_write
+   ntfs_file_write_iter
+   vfs_write
 
-Cc: stable@vger.kernel.org
-Fixes: d8ad8b496184 ("security, overlayfs: provide copy up security hook for unioned files")
-Signed-off-by: Chris Mason <mason@kernel.org>
-[amir: put the creds in security_inode_copy_up() instead of in overlayfs]
-Signed-off-by: Amir Goldstein <amir73il@gmail.com>
-Signed-off-by: Paul Moore <paul@paul-moore.com>
+It does not need a damaged volume. A file with an alternate data stream
+whose record has no room left is enough.
+
+Open a named stream by name with ntfs_attr_iget(), as is done for the
+other attribute types in this loop, and keep ntfs_iget() for the
+unnamed one. The loop runs with the mft record lock held and takes no
+lock of the stream inode, so converting a stream from here needs more
+care than the plain lookup gives:
+
+- A reader of the stream holds the folio lock and then takes the mft
+  record lock in ntfs_read_iomap_begin_resident(), the conversion takes
+  them the other way round and waits for folio 0. Take the folio with
+  FGP_NOWAIT in this loop and skip the attribute if it is busy. The loop
+  only tries to free space. The same inversion exists for the conversion
+  of the attribute being resized, which waited for folio 0 with the lock
+  held and hangs against an mmap fault or splice reader. Use FGP_NOWAIT
+  there too. The resize then fails with -EBUSY while such a reader is
+  stuck on the lock, instead of hanging.
+  Do not look for room in other attributes either: the reader keeps the
+  folio until the lock is dropped, so the attribute can neither be
+  converted nor written without waiting for it, and the loop would only
+  convert other attributes for nothing.
+  FGP_NOWAIT also fails when the folio can not be allocated, so on
+  failure look the folio up: only one that is there means a busy folio,
+  otherwise return -ENOMEM.
+
+- A stream that is in the inode cache can be open, being written, being
+  removed or already unlinked. A write that passed its residency check
+  before the conversion carries on with a non-resident attribute, and
+  a stream in the middle of ntfs_stream_finish_remove() is converted
+  under its feet. Convert only a stream that is not cached.
+
+- An attribute inode of a file that has no links left is evicted on the
+  last iput() with its dirty folio, so what was converted is lost and
+  an open file reads its extended attributes back as missing. Convert
+  nothing, of any type, in a file that is being deleted or has no links
+  left.
+
+- The unnamed data is converted through the file's own inode, whose
+  i_rwsem only a resize of the unnamed data itself holds. When a stream
+  or an extended attribute is being resized, a writer of the file can
+  have passed its residency check and carry on with a non-resident
+  attribute (iomap_iter warnings, recursive mrec_lock). When the
+  unnamed data is the attribute being resized, its conversion was just
+  tried by the caller. Do not convert the unnamed data from this loop.
+
+- Do not convert the attribute that is being resized either. Its
+  conversion was just tried and failed, for instance on a busy folio,
+  and a second try that succeeds leaves the resize to go on with the
+  resident layout of a record that is now non-resident.
+
+- The lookup of a stream ignores case, so a stream whose name differs
+  only in case from an earlier one resolves to that one and the length
+  does not match again. Compare the names exactly.
+
+Fixes: 495e90fa3348 ("ntfs: update attrib operations")
+Cc: stable@vger.kernel.org # v7.1+
+Signed-off-by: Wahid Khan <wahidzk0091@gmail.com>
+Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
+Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- security/security.c |   14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ fs/ntfs/attrib.c |  109 ++++++++++++++++++++++++++++++++++++++++++++++++++-----
+ fs/ntfs/inode.c  |   19 +++++++++
+ fs/ntfs/inode.h  |    2 +
+ 3 files changed, 121 insertions(+), 9 deletions(-)
 
---- a/security/security.c
-+++ b/security/security.c
-@@ -2292,18 +2292,26 @@ void security_inode_getlsmprop(struct in
- /**
-  * security_inode_copy_up() - Create new creds for an overlayfs copy-up op
-  * @src: union dentry of copy-up file
-- * @new: newly created creds
-+ * @new: newly created creds, must point to NULL on entry
-  *
-  * A file is about to be copied up from lower layer to upper layer of overlay
-  * filesystem. Security module can prepare a set of new creds and modify as
-  * need be and return new creds. Caller will switch to new creds temporarily to
-  * create new file and release newly allocated creds.
-  *
-- * Return: Returns 0 on success or a negative error code on error.
-+ * Return: Returns 0 on success or a negative error code on error, in which
-+ *         case @new is left pointing to NULL.
+--- a/fs/ntfs/attrib.c
++++ b/fs/ntfs/attrib.c
+@@ -1975,8 +1975,22 @@ int ntfs_resident_attr_value_resize(stru
+  * inode i_size is that this is not necessarily uptodate.  This happens when
+  * ntfs_attr_make_non_resident() is called in the ->truncate call path(s).
   */
- int security_inode_copy_up(struct dentry *src, struct cred **new)
- {
--	return call_int_hook(inode_copy_up, src, new);
-+	int rc = call_int_hook(inode_copy_up, src, new);
++static int __ntfs_attr_make_non_resident(struct ntfs_inode *ni, const u32 data_size,
++		bool nowait);
 +
-+	/* An earlier LSM may have prepared creds before a later one failed */
-+	if (unlikely(rc < 0) && *new) {
-+		put_cred(*new);
-+		*new = NULL;
-+	}
-+	return rc;
- }
- EXPORT_SYMBOL(security_inode_copy_up);
+ int ntfs_attr_make_non_resident(struct ntfs_inode *ni, const u32 data_size)
+ {
++	return __ntfs_attr_make_non_resident(ni, data_size, false);
++}
++
++/*
++ * With @nowait the folio lock is only tried: a caller that holds mrec_lock
++ * must not wait for a folio lock, the read path takes them the other way
++ * round. Fails with -EAGAIN if the folio is locked.
++ */
++static int __ntfs_attr_make_non_resident(struct ntfs_inode *ni, const u32 data_size,
++		bool nowait)
++{
+ 	s64 new_size;
+ 	struct inode *vi = VFS_I(ni);
+ 	struct ntfs_volume *vol = ni->vol;
+@@ -2056,10 +2070,23 @@ int ntfs_attr_make_non_resident(struct n
+ 		 * outside all ntfs locks, we need to get the folio now.
+ 		 */
+ 		folio = __filemap_get_folio(vi->i_mapping, 0,
+-					    FGP_CREAT | FGP_LOCK,
++					    FGP_CREAT | FGP_LOCK |
++					    (nowait ? FGP_NOWAIT : 0),
+ 					    mapping_gfp_mask(vi->i_mapping));
+ 		if (IS_ERR(folio)) {
+ 			err = -ENOMEM;
++			if (nowait) {
++				/*
++				 * FGP_NOWAIT also fails when it can not
++				 * allocate the folio. Only a folio that is
++				 * there and locked means a busy folio.
++				 */
++				folio = filemap_get_folio(vi->i_mapping, 0);
++				if (!IS_ERR(folio)) {
++					folio_put(folio);
++					err = -EAGAIN;
++				}
++			}
+ 			goto err_out;
+ 		}
  
+@@ -4885,8 +4912,23 @@ attr_resize_again:
+ 	/* There is not enough space in the mft record to perform the resize. */
+ 
+ 	/* Make the attribute non-resident if possible. */
+-	err = ntfs_attr_make_non_resident(attr_ni,
+-			le32_to_cpu(ctx->attr->data.resident.value_length));
++	err = __ntfs_attr_make_non_resident(attr_ni,
++			le32_to_cpu(ctx->attr->data.resident.value_length), true);
++	/*
++	 * A reader holding folio 0 waits for mrec_lock, which we hold. Do not
++	 * wait for it and do not look for room elsewhere either: the reader
++	 * keeps the folio until we drop the lock, so the attribute can neither
++	 * be converted nor written without waiting for it, and the loop below
++	 * would only convert other attributes for nothing.
++	 */
++	if (err == -EAGAIN) {
++		/*
++		 * Not -EAGAIN, it would reach user space and index.c uses it
++		 * for its own retry. Not -ENOSPC, the record is not full.
++		 */
++		err = -EBUSY;
++		goto put_err_out;
++	}
+ 	if (!err) {
+ 		mark_mft_record_dirty(ctx->ntfs_ino);
+ 		ntfs_attr_put_search_ctx(ctx);
+@@ -4903,12 +4945,14 @@ attr_resize_again:
+ 	while (!(err = ntfs_attr_lookup(AT_UNUSED, NULL, 0, 0, 0, NULL, 0, ctx))) {
+ 		struct inode *tvi;
+ 		struct attr_record *a;
++		__le16 *name;
+ 		u32 value_len;
+ 
+ 		a = ctx->attr;
+ 		if (a->non_resident || a->type == AT_ATTRIBUTE_LIST)
+ 			continue;
+ 		value_len = le32_to_cpu(a->data.resident.value_length);
++		name = (__le16 *)((u8 *)a + le16_to_cpu(a->name_offset));
+ 
+ 		if (ntfs_attr_can_be_non_resident(vol, a->type))
+ 			continue;
+@@ -4923,18 +4967,65 @@ attr_resize_again:
+ 		if (a->type == AT_DATA && !value_len)
+ 			continue;
+ 
+-		if (a->type == AT_DATA)
+-			tvi = ntfs_iget(sb, base_ni->mft_no);
+-		else
+-			tvi = ntfs_attr_iget(VFS_I(base_ni), a->type,
+-				(__le16 *)((u8 *)a + le16_to_cpu(a->name_offset)),
++		/*
++		 * The attribute inode of an unlinked file is evicted on the
++		 * last iput() together with its dirty folio.
++		 */
++		if (NInoBeingDeleted(base_ni) || !VFS_I(base_ni)->i_nlink)
++			continue;
++
++		/*
++		 * Not the attribute being resized. Its conversion was tried
++		 * above and failed, for instance on a busy folio, and
++		 * converting it here would leave the resize to go on with the
++		 * resident layout of a non-resident record.
++		 */
++		if (a->type == attr_ni->type &&
++		    a->name_length == attr_ni->name_len &&
++		    (!a->name_length ||
++		     !memcmp(name, attr_ni->name,
++			     a->name_length * sizeof(__le16))))
++			continue;
++
++		/*
++		 * Not the unnamed data either. Only the resize of the unnamed
++		 * data itself holds its i_rwsem, a writer of the file can be
++		 * between its residency check and the mft record lock.
++		 */
++		if (a->type == AT_DATA && !a->name_length)
++			continue;
++
++		/*
++		 * A named $DATA stream is converted only if nobody has it open:
++		 * an open one can be unlinked, being removed or in use. A WOF
++		 * file reads its stream from the device, so the stream must
++		 * stay resident.
++		 */
++		if (a->type == AT_DATA) {
++			if (NInoWofCompressed(base_ni))
++				continue;
++			tvi = ntfs_attr_ilookup(VFS_I(base_ni), a->type,
++					name, a->name_length);
++			if (tvi) {
++				iput(tvi);
++				continue;
++			}
++		}
++		tvi = ntfs_attr_iget(VFS_I(base_ni), a->type, name,
+ 				a->name_length);
++		/* the lookup ignores case for streams, ours does not */
++		if (!IS_ERR(tvi) && a->type == AT_DATA &&
++		    memcmp(NTFS_I(tvi)->name, name,
++			   a->name_length * sizeof(__le16))) {
++			iput(tvi);
++			continue;
++		}
+ 		if (IS_ERR(tvi)) {
+ 			ntfs_error(sb, "Couldn't open attribute");
+ 			continue;
+ 		}
+ 
+-		if (ntfs_attr_make_non_resident(NTFS_I(tvi), value_len)) {
++		if (__ntfs_attr_make_non_resident(NTFS_I(tvi), value_len, true)) {
+ 			iput(tvi);
+ 			continue;
+ 		}
+--- a/fs/ntfs/inode.c
++++ b/fs/ntfs/inode.c
+@@ -251,6 +251,25 @@ struct inode *ntfs_attr_iget(struct inod
+ }
+ 
+ /*
++ * ntfs_attr_ilookup - find an attribute inode that is already in the cache
++ *
++ * Like ntfs_attr_iget() but never reads anything. Returns the inode with an
++ * increased reference count, or NULL if it is not cached.
++ */
++struct inode *ntfs_attr_ilookup(struct inode *base_vi, __le32 type,
++		__le16 *name, u32 name_len)
++{
++	struct ntfs_attr na = {
++		.mft_no = base_vi->i_ino,
++		.type = type,
++		.name = name,
++		.name_len = name_len,
++	};
++
++	return ilookup5(base_vi->i_sb, na.mft_no, ntfs_test_inode, &na);
++}
++
++/*
+  * ntfs_index_iget - obtain a struct inode corresponding to an index
+  * @base_vi:	vfs base inode containing the index related attributes
+  * @name:	Unicode name of the index
+--- a/fs/ntfs/inode.h
++++ b/fs/ntfs/inode.h
+@@ -305,6 +305,8 @@ struct ntfs_attr {
+ 
+ int ntfs_test_inode(struct inode *vi, void *data);
+ struct inode *ntfs_iget(struct super_block *sb, u64 mft_no);
++struct inode *ntfs_attr_ilookup(struct inode *base_vi, __le32 type,
++		__le16 *name, u32 name_len);
+ struct inode *ntfs_attr_iget(struct inode *base_vi, __le32 type,
+ 		__le16 *name, u32 name_len);
+ struct inode *ntfs_index_iget(struct inode *base_vi, __le16 *name,
 
 
