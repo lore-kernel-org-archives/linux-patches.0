@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911368;
-	b=cYZjaLOkxj6o/r1Te/hFcVUcozAXKc7XALdhCIJTELHZaZrrHdp0M3uLaci7jYtSwquu
-	 sSDTYq33Og4y/0k7tbkQsXNBL7OIv2+we8X/WhfbYo3Q09Dq+zSaF7awuXWsnKVRUIvVl
-	 hoYG4Q6rZdU9YZJlNEz1+QQBGbxAXWbW/KNuJMBcbeGNmDspgoRssQi475fhpLF+b/7gM
-	 Xd5W9PpheHzi3Bde2KM1cVKlSh/vER80cz7qIy9xO07zgIHB5yKNHTXmP3sB4C7DORj6E
-	 QhV5v2xlqvC92kErnRo26YqcM9z0K5scLRHOwPOt9dr3U6yg79SNiuZgug1yN5zTLpg==
+	t=1796911371;
+	b=FWjFr7ryx6SFoRKJqEcjz5gHc/wxzOZgrFf4UwAjvuFMkqj58YTm87l8vuSY5OGs7QsT
+	 hgSv2ed2t9MbAW46z1c8oAak1kdXplZyTHQgJULPI3LuQvpHA5qtFzJKQFOikT762bKH6
+	 wemiEF37HrZYDnBGUyhI36JoO3Tp0NH1LVOKNHZf6qK4g07PYBfAT/+I9aV5ajSLs1oje
+	 tbXsfBAJzoa2UCh2/JGGMgTmM5iRaJwRc7bSprRr93/xHVJwSEf9pLrcrXt9gI7trjUBS
+	 bzzKGLkiKNem1w/NAWnjpIfzGeoIkfC+HssKNvtev1dUWXNYNYvK66MqAznscu/VK0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911368;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911371;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=VSSctGYNy+OCB414DymrW2r7XGBMHgjYk731wNde4GA=;
-	b=g37Ij0UzcsnOFFHn/XBpwvHTIWQmNmqZq7Thz05dViRhAIOv9q3fMawuYEI9YiuXLw+7
-	 FPg3W9bt8c8jCg8RNwVG199vebaPFj4y4he58zNkPksbZ4WoUkcuX7RkKuKfHO/CsXAKA
-	 c01FVlFZt2V/8LZqxSLB5QaHJtV/P99U0hMacuVq/6uKZ9iHIHaCral1utnQttQolOOZi
-	 145vABac3VDZhae8r/cNghi7WuIPjAg9dql3GdzLyo3DUKrt+Q1maSyr2Q1knZz2Zk2co
-	 2y+pw13sWbU/QWVA5koIXKSj4yJ6Az8pNGl5/YFJFr4uzXiAvisMIhAyXbL8Np1+xhQ==
+	bh=kr5vLTuNKdncm/dhItw6fNSKXFVcjEXna9YRb66geUY=;
+	b=m6mEf0niLnnGUET/ZNs2sB5gcIVXFpmMgOtjkfvaGL07TDm20tlx5k1gN+27Hvn7gtDB
+	 zo07Q1jTX+o6jbYOFF2DymKeGSPSlR2jguYcldUhx5kIeVfJMo67T1cztN6YXDeTRz65T
+	 TBdPwFTmPhtiOkxXfl4ADsiXuIoXR+tHPHauDOPI3cy36W++J7TTqoYr7JFVUG1Dx/SiY
+	 E0xeJYo/Zblvg0XbKso+RY9k0u1ycaJ2mntshxLvVBHLNE73SV8pBrQhOZDQQ4AoGxfdD
+	 SXklRRG0TO4yD7aHI0tm8SUu4MnCXHj4vaSO4bvtQ0GIUgApmpP5CTCeWDPH7vwdTNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xeuYaMoO;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=d6YxHUIn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 200F0606A31A;
-	Thu, 10 Dec 2026 14:02:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2B8C606A31D;
+	Thu, 10 Dec 2026 14:02:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xeuYaMoO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E9D31F00936;
-	Thu, 10 Dec 2026 14:02:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=d6YxHUIn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 425A01F0092B;
+	Thu, 10 Dec 2026 14:02:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911368;
-	bh=VSSctGYNy+OCB414DymrW2r7XGBMHgjYk731wNde4GA=;
+	s=korg; t=1796911370;
+	bh=kr5vLTuNKdncm/dhItw6fNSKXFVcjEXna9YRb66geUY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=xeuYaMoOCm03/tApSZeOtEzxhHHf7W+BXnaoOlCT6KmHyroqL3M9vqoI57gfdjc4W
-	 O38VBWQ8pi4oMgZh1w2fxTBBbL3gyRXRDvRYNSq1OJXd9jjNKlUoWbrw5CMe4zbOcv
-	 +AQPj0FVpiCu9mW99WRKhl4pIN8VJSuOr2HxXzjk=
+	b=d6YxHUInLXWO5yxi7w+tUeCB9kFGx3f310mtD2wb/uzEEMzrIyy5I0BusVs+E43Wj
+	 WXVe23VyWPl111jqCObAgAGanqMSxgaT5oCP1j59GdastLK0qQDrzPWmdlKHyJWR0E
+	 9p/GqfQgBVElFC5N75iYD/CpEAcVyB2obIShK5yE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Andrii Tereshchenko <opensource@andrii.net>,
-	Steffen Klassert <steffen.klassert@secunet.com>
-Subject: [PATCH 7.3 440/509] xfrm/compat: pass on the translated length of a socket policy
-Date: Thu, 10 Dec 2026 14:39:47 +0100
-Message-ID: <20261210134035.010553045@linuxfoundation.org>
+	Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>,
+	Paul Moore <paul@paul-moore.com>
+Subject: [PATCH 7.3 441/509] selinux: reject a 65535-byte xfrm context that ctx_len cannot hold
+Date: Thu, 10 Dec 2026 14:39:48 +0100
+Message-ID: <20261210134035.034853331@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -67,93 +67,64 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Andrii Tereshchenko <opensource@andrii.net>
+From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
-commit 1213df0bc5993e479706c5eba5830243d778f164 upstream.
+commit ccdf17db1bca87a0a8cce47d51a3cb21290b8536 upstream.
 
-xfrm_user_policy() compiles a 32-bit task's translated socket policy
-with the untranslated length, 4 bytes short, so the policy loses its
-last template: an ESP-required socket policy then sends in clear
-text. Have the translator return the translated length.
+Commit 86c8db86af43 ("selinux: fix selinux_xfrm_alloc_user() to set
+correct ctx_len") made ctx_len count the terminating NUL. ctx_len is a
+__u16 and selinux_xfrm_alloc_user() only rejects str_len >= PAGE_SIZE.
+With 64K pages, str_len = 65535 passes, and ctx_len = str_len + 1 wraps
+to 0 (kmalloc_flex() stores the same truncated value first).
 
-Made with an AI coding assistant, reviewed by the submitter.
+ctx_str[] is __counted_by(ctx_len), so the following memcpy() of
+str_len bytes is checked against a buffer of size 0. With
+CONFIG_FORTIFY_SOURCE this ends in __fortify_panic():
 
-Fixes: 96392ee5a13b ("xfrm/compat: Translate 32-bit user_policy from sockptr")
+  memcpy: detected buffer overflow: 65535 byte write of buffer size 0
+  kernel BUG at lib/string_helpers.c:1044!
+  ...
+   selinux_xfrm_state_alloc+0x18/0x24
+   security_xfrm_state_alloc+0x3c/0x6c
+
+The memory written stays inside the allocation (65536 bytes for the
+string); without FORTIFY_SOURCE the context is stored with ctx_len 0.
+
+A user context of 65535 bytes can reach this hook through PF_KEY
+(af_key.c only limits sadb_x_ctx_len to PAGE_SIZE); the xfrm netlink
+path cannot, because there uctx->len (a __u16) includes the header.
+
+Reject a str_len that does not leave room for the NUL in ctx_len.
+
+Found while surveying callers of kmalloc_flex() whose __counted_by()
+counter is narrower than the count, with the help of an AI coding
+assistant (Claude); I reviewed the analysis and the fix. Tested on
+v7.4-rc2, arm64 with ARM64_64K_PAGES, FORTIFY_SOURCE and SELinux, under
+QEMU (GCC 15.2.0), with a KUnit case that passes a 65535-byte context to
+security_xfrm_state_alloc(): the unpatched kernel hits the BUG above,
+the patched one returns -ENOMEM. The PF_KEY path itself was not
+exercised.
+
 Cc: stable@vger.kernel.org
-Signed-off-by: Andrii Tereshchenko <opensource@andrii.net>
-Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
+Fixes: 86c8db86af43 ("selinux: fix selinux_xfrm_alloc_user() to set correct ctx_len")
+Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+Signed-off-by: Paul Moore <paul@paul-moore.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- include/net/xfrm.h     |    2 +-
- net/xfrm/xfrm_compat.c |   18 ++++++++++++++----
- net/xfrm/xfrm_state.c  |    2 +-
- 3 files changed, 16 insertions(+), 6 deletions(-)
+ security/selinux/xfrm.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
---- a/include/net/xfrm.h
-+++ b/include/net/xfrm.h
-@@ -2341,7 +2341,7 @@ struct xfrm_translator {
- 			struct netlink_ext_ack *extack);
- 
- 	/* Translate 32-bit user_policy from sockptr */
--	int (*xlate_user_policy_sockptr)(u8 **pdata32, int optlen);
-+	int (*xlate_user_policy_sockptr)(u8 **pdata32, int *optlen);
- 
- 	struct module *owner;
- };
---- a/net/xfrm/xfrm_compat.c
-+++ b/net/xfrm/xfrm_compat.c
-@@ -642,16 +642,25 @@ static struct nlmsghdr *xfrm_user_rcv_ms
- 	return h64;
- }
- 
--static int xfrm_user_policy_compat(u8 **pdata32, int optlen)
-+static int xfrm_user_policy_compat(u8 **pdata32, int *optlen)
- {
- 	struct compat_xfrm_userpolicy_info *p = (void *)*pdata32;
- 	u8 *src_templates, *dst_templates;
- 	u8 *data64;
- 
--	if (optlen < sizeof(*p))
-+	/* The 64-bit layout only adds tail padding, and the templates
-+	 * after it are the same in both layouts.
-+	 */
-+	BUILD_BUG_ON(sizeof(struct xfrm_userpolicy_info) -
-+		     sizeof(struct compat_xfrm_userpolicy_info) != 4);
-+	BUILD_BUG_ON(offsetof(struct xfrm_userpolicy_info, share) !=
-+		     offsetof(struct compat_xfrm_userpolicy_info, share));
-+	BUILD_BUG_ON(__alignof__(struct xfrm_user_tmpl) > 4);
-+
-+	if (*optlen < sizeof(*p))
+--- a/security/selinux/xfrm.c
++++ b/security/selinux/xfrm.c
+@@ -85,7 +85,8 @@ static int selinux_xfrm_alloc_user(struc
  		return -EINVAL;
  
--	data64 = kmalloc_track_caller(optlen + 4, GFP_USER | __GFP_NOWARN);
-+	data64 = kmalloc_track_caller(*optlen + 4, GFP_USER | __GFP_NOWARN);
- 	if (!data64)
+ 	str_len = uctx->ctx_len;
+-	if (str_len >= PAGE_SIZE)
++	/* ctx->ctx_len below includes the NUL and has to fit its type. */
++	if (str_len >= PAGE_SIZE || str_len >= type_max(ctx->ctx_len))
  		return -ENOMEM;
  
-@@ -660,10 +669,11 @@ static int xfrm_user_policy_compat(u8 **
- 
- 	src_templates = *pdata32 + sizeof(*p);
- 	dst_templates = data64 + sizeof(*p) + 4;
--	memcpy(dst_templates, src_templates, optlen - sizeof(*p));
-+	memcpy(dst_templates, src_templates, *optlen - sizeof(*p));
- 
- 	kfree(*pdata32);
- 	*pdata32 = data64;
-+	*optlen += 4;
- 	return 0;
- }
- 
---- a/net/xfrm/xfrm_state.c
-+++ b/net/xfrm/xfrm_state.c
-@@ -3211,7 +3211,7 @@ int xfrm_user_policy(struct sock *sk, in
- 			return -EOPNOTSUPP;
- 		}
- 
--		err = xtr->xlate_user_policy_sockptr(&data, optlen);
-+		err = xtr->xlate_user_policy_sockptr(&data, &optlen);
- 		xfrm_put_translator(xtr);
- 		if (err) {
- 			kfree(data);
+ 	ctx = kmalloc_flex(*ctx, ctx_str, str_len + 1, gfp);
 
 
