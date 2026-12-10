@@ -1,65 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912617;
-	b=d2Swh6CGMtfUI3qeSZuLvZVefSaMqlxu8+ueSkP6XdwN5LjBfyfmcNSgRQ/Hg2m3iy56
-	 B2pa47d/MSFz8oKleSi7C+NcV2tqif1qQ/mV3ieMVV32QAxzjUnhTqb0qbQGDBKaERVJb
-	 vAjARzDsBhbpDlT7zBode3ZCo+KKPT067I7rJJ1LD+twMbCQMkSb4nKnWoZdwQ03SQBHw
-	 H6L3DRSFFvbdpjCPsbM+E7QD/2UPvonxiBiJewhXl149nJgB2VrEuyZGF5eKWQxi9dLiW
-	 6mZMJ9WgmkootcJkusvmfHNvf+7fSau8rLVOQLLQOwCQfX6+XezcQXwAEa5VzNqgI5A==
+	t=1796913031;
+	b=PdrdyIA70EWc+LzrvE/M6uyo4KJY0f7V8LiScNnxrZ7QiMJ4dNkw20hSz8f/BfhZFe/V
+	 8oD06FUClLc7Ibv+DWuUY3GYKGFHeAOExmqSprN73Qvu+tOE34OJCmLEIR/7hPzrThlCR
+	 m7JlxFdGdVfRqFea7bSsIsDtSfoUSBJKb0sLO20xS6edZzosv7i4xe+LpVkmTPCIw1RyM
+	 AWZ6k+8ZqWX3XAEX0Go7w+A0klZC22PIIHLLLLkLRVHIyktS5XGnNAdz7AOcuY1p2ZN3i
+	 8897s8xVL50Skp/oMCBCb+ARZd1tExbYbn863Z2Vh+UEa5IRZCE1yJC91cUIO8Y5ePQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912617;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=G4NaDFpUY9oOTtKIjeUq2kJJFlNPRTiSsCEhMEoigdo=;
-	b=YzmkMaakIbE4bwWaZ3v9u8AVZ0ohxxL7WprOZtBbbUb5hR4WU+NduvA0pyK1z+hf2A+V
-	 nECjuSpK1/sFMDetZSctXDNK3pbmIBhCL0tFuryE2jVLVDgeX/36MOx6Cze6JMKJ3ju7K
-	 gcsWSalvcs6asvBGDrdIsMU1DXMzv8szz09LFbe3bZI2v9dbrSbw5btDxW3bTQDw92V+6
-	 b7WH0NRys6spzhb9OPYrFCLgjaeaPooYMdGs8/qufbD8z3GthPo8TpwRkUTx0gtKsCtP4
-	 VYsn7mkK+8GNXywXhxSwcgLLIU6S3HRsOK87VHjkK53MYIfURuvLL+wFwoAH9fM5mlw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913031;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=fAP5yxNsq4Lgklu+ff3RsQ1fhTjpN5P1gJVOPXGrEPQ=;
+	b=om/on0AQKes2LLiQt8auvHjDPAe9vRVApRuIVM8EmGmcKivPxxwY7eRYeeZzSi+fF0Zx
+	 vHmLedLLnJuyIzqaZeWT6JlgpAz79hDSzrFwrY4xrq0Pujrb5eH/zDU9B8JZba8hTT/Di
+	 vqhpIjXqzwypwbW1cV2P2GwzVuyBEvtBJCWl2hcmDt65ObUfwwt29Af/pH3rYrCMCZcuF
+	 JjVumnJNY26SUwPMAyhGvILK345msD6YL/FeY1wRZfgzhHWfvoGUe0+oVNYO3zBrYy6gG
+	 s374mAqurJsghEXNxf+XYB2jJFEp4eJBqRCR7IGG3zIA1++WVY3e9cJ9go5QL0IfeQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1neNQSgw;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GtiZXRUH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E86F9606A31A;
-	Thu, 10 Dec 2026 14:23:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F6B0606A33B;
+	Thu, 10 Dec 2026 14:30:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1neNQSgw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4AEB61F00A15;
-	Thu, 10 Dec 2026 14:23:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GtiZXRUH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C15D1F0092B;
+	Thu, 10 Dec 2026 14:30:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912616;
-	bh=G4NaDFpUY9oOTtKIjeUq2kJJFlNPRTiSsCEhMEoigdo=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=1neNQSgw9ovr74Eza2tqHd29m3Kymf4s6M+8CiNeVV8/4FTXw5bOmaw0XyLYnvG88
-	 jjGSmX2PIQhRElP9tkJL02MxM2EyzbVXRZm4qALOGBnnhCZcul6RS9j33V/Mh1StWR
-	 ihux6XEK8sdZOeHcTJcCshfMje50tXMuwvNxald0=
+	s=korg; t=1796913030;
+	bh=fAP5yxNsq4Lgklu+ff3RsQ1fhTjpN5P1gJVOPXGrEPQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=GtiZXRUHWwyC9ksFI0Zkqv1le/ll3T6k5Lpp6ESFusr6/9GmCh3OVxQ1XDAFNmojn
+	 /i5s4o3iMsKOJCyym2gO57S2F3rf8LhplNCHLFwqMa2kuk8vDgRfINwV5MY/z5NPqt
+	 bgLhFK0mK7UevtieBbHNVZkXMteg77xFlc8a9BJ8=
+Date: Thu, 10 Dec 2026 15:30:20 +0100
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Brendan Jackman <jackmanb@google.com>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Vishal Moola <vishal.moola@gmail.com>,
-	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
-	Anshuman Khandual <anshuman.khandual@arm.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Hocko <mhocko@suse.com>,
-	Zi Yan <ziy@nvidia.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 378/588] mm/page_alloc: cleanup flag vars in alloc_pages_bulk_noprof()
-Date: Thu, 10 Dec 2026 14:37:30 +0100
-Message-ID: <20261210134041.632516810@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
-References: <20261210134031.977578958@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+To: Brett A C Sheffield <bacs@librecast.net>
+Cc: stable@vger.kernel.org, patches@lists.linux.dev,
+	linux-kernel@vger.kernel.org, torvalds@linux-foundation.org,
+	akpm@linux-foundation.org, linux@roeck-us.net, shuah@kernel.org,
+	patches@kernelci.org, lkft-triage@lists.linaro.org,
+	pavel@nabladev.com, jonathanh@nvidia.com, f.fainelli@gmail.com,
+	sudipm.mukherjee@gmail.com, rwarsow@gmx.de, conor@kernel.org,
+	hargar@microsoft.com, broonie@kernel.org, achill@achill.org,
+	sr@sladewatkins.com
+Subject: Re: [PATCH 6.1 000/443] 6.1.195-rc1 review
+Message-ID: <2026121002-automatic-undocked-c98c@gregkh>
+References: <20261210134019.829754986@linuxfoundation.org>
+ <axqzBHb25p6Tev8v@karahi.librecast.net>
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -69,67 +61,71 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <axqzBHb25p6Tev8v@karahi.librecast.net>
 
-6.18-stable review patch.  If anyone has any objections, please let me know.
+On Thu, Dec 10, 2026 at 03:11:16PM +0100, Brett A C Sheffield wrote:
+> On 2026-12-10 14:33, Greg Kroah-Hartman wrote:
+> > This is the start of the stable review cycle for the 6.1.195 release.
+> > There are 443 patches in this series, all will be posted as a response
+> > to this one.  If anyone has any issues with these being applied, please
+> > let me know.
+> > 
+> > Responses should be made by Sat, 12 Dec 2026 13:39:30 +0000.
+> > Anything received after that time might be too late.
+> > 
+> > The whole patch series can be found in one patch at:
+> > 	https://www.kernel.org/pub/linux/kernel/v6.x/stable-review/patch-6.1.195-rc1.gz
+> > or in the git tree and branch at:
+> > 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-6.1.y
+> > and the diffstat can be found below.
+> 
+>   CALL    scripts/checksyscalls.sh
+>   DESCEND objtool
+>   CC      init/version.o
+>   CC      init/do_mounts_rd.o
+> init/do_mounts_rd.c: In function ‘rd_load_image’:
+> init/do_mounts_rd.c:277:9: error: implicit declaration of function ‘init_flush_fput’ [-Wimplicit-function-declaration]
+>   277 |         init_flush_fput();
+>       |         ^~~~~~~~~~~~~~~
+> make[2]: *** [scripts/Makefile.build:250: init/do_mounts_rd.o] Error 1
+> make[1]: *** [scripts/Makefile.build:503: init] Error 2
+> make: *** [Makefile:2040: .] Error 2
+> 
+> git bisect start
+> # status: waiting for both 'good' and 'bad' commits
+> # bad: [d4daf846945b7d1ca7ed85939d5a0ecc163723f7] Linux 6.1.195-rc1
+> git bisect bad d4daf846945b7d1ca7ed85939d5a0ecc163723f7
+> # status: waiting for 'good' commit(s), 'bad' commit known
+> # good: [4560fa720c48d7341a248bbd0d722db71ba6b421] Linux 6.1.194
+> git bisect good 4560fa720c48d7341a248bbd0d722db71ba6b421
+> # good: [c9d91c9568ba5e7ea12ef9f0cf79a9a86f74b9c9] Bluetooth: validate retained LE Create CIS command length
+> git bisect good c9d91c9568ba5e7ea12ef9f0cf79a9a86f74b9c9
+> # bad: [08fa167bb8f642524f384895c5d03add4cf677eb] Bluetooth: L2CAP: Hold incoming data until encryption key size is known
+> git bisect bad 08fa167bb8f642524f384895c5d03add4cf677eb
+> # bad: [36dd0276b06501c56a36a18cdadd62c9955ac8a3] wifi: cfg80211: preserve mesh A-MSDU lengths when adding mesh headers
+> git bisect bad 36dd0276b06501c56a36a18cdadd62c9955ac8a3
+> # bad: [50410f46dc28f298e56799824431a3e17bdde867] gpiolib: fix fast-path cancellation in gpiod_get_array()
+> git bisect bad 50410f46dc28f298e56799824431a3e17bdde867
+> # good: [cb950f67a18c7a8e59b1de0cb208bfb09aed3d5d] ASoC: rockchip_spdif: select REGMAP_MMIO
+> git bisect good cb950f67a18c7a8e59b1de0cb208bfb09aed3d5d
+> # bad: [beddc986431fec8af0e9e5f12f06e6e563c4e5a4] fs: reject negative offsets for SEEK_DATA and SEEK_HOLE in default_llseek()
+> git bisect bad beddc986431fec8af0e9e5f12f06e6e563c4e5a4
+> # good: [be88fa7e23df0f2d8f26aec9dd31a26cf3321e4d] bonding: fix missing down path on speed/duplex failure after FAIL->UP
+> git bisect good be88fa7e23df0f2d8f26aec9dd31a26cf3321e4d
+> # bad: [467159a5151455b82ad7deeb2cafdb33a405fc8f] initrd: flush deferred fput() before mounting root
+> git bisect bad 467159a5151455b82ad7deeb2cafdb33a405fc8f
+> # good: [71fbf1484bf0addc066bc58478099deeaf7628c2] tcp: initialize send sequence numbers before deferring TFO
+> git bisect good 71fbf1484bf0addc066bc58478099deeaf7628c2
+> # first 'bad' commit: [467159a5151455b82ad7deeb2cafdb33a405fc8f] initrd: flush deferred fput() before mounting root
+> 
 
-------------------
+Ugh, why doesn't that show up in my builds?
 
-From: Brendan Jackman <jackmanb@google.com>
+Anyway, now dropped.  Need me to push out a -rc2?
 
-[ Upstream commit 1d05e1f6ac26263dc27cfb2796ef4e5e24e070f4 ]
+thanks,
 
-These two variables are redundant, squash them to align
-alloc_pages_bulk_noprof() with the style used in
-alloc_frozen_pages_nolock_noprof().
-
-Link: https://lore.kernel.org/20260331-b4-prepare_alloc_pages-flags-v1-1-ea2416def698@google.com
-Signed-off-by: Brendan Jackman <jackmanb@google.com>
-Reviewed-by: Suren Baghdasaryan <surenb@google.com>
-Reviewed-by: Vishal Moola <vishal.moola@gmail.com>
-Reviewed-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
-Reviewed-by: Anshuman Khandual <anshuman.khandual@arm.com>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Michal Hocko <mhocko@suse.com>
-Cc: Zi Yan <ziy@nvidia.com>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Stable-dep-of: 1372648980b8 ("mm/page_alloc: apply per-task GFP context in bulk allocator")
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- mm/page_alloc.c | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
-
-diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index e280185877805..72d45fe02661e 100644
---- a/mm/page_alloc.c
-+++ b/mm/page_alloc.c
-@@ -5218,7 +5218,6 @@ unsigned long alloc_pages_bulk_noprof(gfp_t gfp, int preferred_nid,
- 	struct per_cpu_pages *pcp;
- 	struct list_head *pcp_list;
- 	struct alloc_context ac;
--	gfp_t alloc_gfp;
- 	unsigned int alloc_flags = ALLOC_WMARK_LOW;
- 	unsigned int zonelist_iter_cookie;
- 	int nr_populated = 0, nr_account = 0;
-@@ -5258,13 +5257,12 @@ unsigned long alloc_pages_bulk_noprof(gfp_t gfp, int preferred_nid,
- 		goto failed;
- #endif
- 
-+	zonelist_iter_cookie = zonelist_iter_sample();
-+
- 	/* May set ALLOC_NOFRAGMENT, fragmentation will return 1 page. */
- 	gfp &= gfp_allowed_mask;
--	alloc_gfp = gfp;
--	zonelist_iter_cookie = zonelist_iter_sample();
--	if (!prepare_alloc_pages(gfp, 0, preferred_nid, nodemask, &ac, &alloc_gfp, &alloc_flags))
-+	if (!prepare_alloc_pages(gfp, 0, preferred_nid, nodemask, &ac, &gfp, &alloc_flags))
- 		goto out;
--	gfp = alloc_gfp;
- 
- 	/* Read once; see get_page_from_freelist(). */
- 	preferred_zone = zonelist_zone(ac.preferred_zoneref);
--- 
-2.53.0
-
-
-
+greg k-h
