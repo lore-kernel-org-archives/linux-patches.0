@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915260;
-	b=laZWCPekv+nG+1MTCiUJWUJuILacYF1oo2lykvjgUrKEuBU7iHP9oGXBUrMqMIfMMD1K
-	 mSnS7LzJOLWkvq+kyHwKBh8v8mARsVY1hOjAGZg/JUa6RKPAaugpxufpPf23ymyW6OxAp
-	 AIG/NjUAffEXu2fbWm+ohPpKACNnO593KjV9Fk/skrb1J37wou84qGde8H5/Kgjc5ce0b
-	 /pBnUWzNEHp5xkx/q9hqGci5G0yeI1sSNc2jxUOyPdoHEWaNSE/2oiC00nQV7/tjT9s8m
-	 dgG5rRG6nCj/HHA8/hiPG94h2KNIeA3W0aYaSGOvWQ21NIARBfeYVLSS87kIgIpp+AA==
+	t=1796915263;
+	b=gnN0fHG5zo5fpzHl6rcLeFQNxDaO6+yZqMNwgSx02g3Swjk2z1NH+n4BZs9E+om8a8Ve
+	 s/TQ5g6gQFce8O33hkPpZpr6dXOdJ8j7UISjix4e59ExZZUmzidxldjG+FRkhKDnHmBlF
+	 PcaEBHWFubfAL4hZzZ3jtfxoHTVbTmsUziFedxPYu0Cp1h2QGftFw6ugHRwVL2dAXoCxN
+	 To0DGbp6m6LUJOobjIa0WtOtJOlKM0t+yo5ybmlUGA7eA4dfYtElH3hWfXHNgmWVhLeug
+	 XTqk2HuZEheDKLqZVDTeYt7T4hlRRCAzgSzAvB0mjEmGABB3RDmpUctoO1nCFgAjvug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915260;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915263;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=E4wMwaD/2VKGmm1dUmvFpCZ5YmL5MKt+mzJHP42MsbE=;
-	b=S2oOM5gd+e4X9vJX0vRah0heRIFW7ey0/oWgXCWI80YdfQtQohHG84jpaKy5PCB4nvfR
-	 eUDfJQHPLdN3JgNP5hgqwu6V1isY4oF1/Nkv73YQzcyWHXW8mXksmVuiU82OXiTsdgUvH
-	 5MN9JI0++daTYAg5//pVk3Ghfo+UNIGGXfKD08IwuIVkKwmp2Mf5QK6xJYKwe2TugNM/d
-	 u6bMwzLpbDVwhhP4iCinBf90aQKRN29faeS2/RgSRDbt+DEV+rv1UaYJEzhNnyeQobZhJ
-	 vOXvFihgzZMSPSxaCBbMNmzVwUAHMQCw149PGKcNaXdeL4vR3vhGOB5KVsSu25ytJgg==
+	bh=YgKax5oPNngorNEmNgF7Bnkc0KTaSCLnyZx61JIZWzE=;
+	b=ktjH0RlcLyhZD8IznoyxGJ0r+z5NmvF+/ReN4i0rgsXzrqZkrLC0nJHa9f82IXaqgyg3
+	 Gow8tjUYGxga3siHuxOsj1pzcH+ndlxR5Pv3ctnCKoROUhsU/i4C3XlpqOJcYSm1IXIF5
+	 OEeuxTAnLmt8MEh456mEbfN96aG6dr94djnIeLSSBNzLIRwMCzeyRS9gXM/N1bBNp884d
+	 Q9pMCN6PwYL9ECiRKTN8ajV3ArD59MMizHIX1A5Ns0BtS4rO7XucQoG9EK+EJstWXUm0/
+	 dE+r/PD6PFBRcEQQlbXf30D+bw+kAQ9Tx8S1WSdaEN4MngFnvF7O/Q+nh6qMNmZZsjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tywCZ3b+;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="gGNZb1/x";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B37B5606A31D;
-	Thu, 10 Dec 2026 15:07:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82FFD606A31D;
+	Thu, 10 Dec 2026 15:07:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tywCZ3b+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1118C1F0092B;
-	Thu, 10 Dec 2026 15:07:39 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gGNZb1/x
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D59611F00936;
+	Thu, 10 Dec 2026 15:07:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915260;
-	bh=E4wMwaD/2VKGmm1dUmvFpCZ5YmL5MKt+mzJHP42MsbE=;
+	s=korg; t=1796915263;
+	bh=YgKax5oPNngorNEmNgF7Bnkc0KTaSCLnyZx61JIZWzE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=tywCZ3b+83z+6w933V2GDJHP5C7a2OyfB85PW4jP29IdDQXWN4BetDD2Kc6rl/7PM
-	 JWL6BOxxe/35pRCc9fCJm3dmt0ZZ2FWS++G243STd3z83t9M9iqJa+owPl/1sv8ErJ
-	 SMabcbSNOVJCE8I0KTnkS6ddkuu3+2Zu2/yRiAEs=
+	b=gGNZb1/xtnN95UzC+mYo9ZB4UyBAUAfS/c11Y2kPRlhgk/zbmsFOD0ReN2NkhSyPK
+	 ClqJS7kzAtWG8J1und1A7+1IbZUfphNT2vEGoD4UFOtZfywe130JvUpBwd3csjGy2I
+	 mLq8HqdWfgJs+MzHsbZvstvaMaWUX5yC8nF3l0Lw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jeff Layton <jlayton@kernel.org>,
-	Chuck Lever <chuck.lever@oracle.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 512/592] nfsd: prepare nfsd4_cb_sequence_done() for error handling rework
-Date: Thu, 10 Dec 2026 14:39:43 +0100
-Message-ID: <20261210134045.212908307@linuxfoundation.org>
+	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>
+Subject: [PATCH 6.12 554/592] mptcp: dont send a FIN before the pending data on fallback
+Date: Thu, 10 Dec 2026 14:40:25 +0100
+Message-ID: <20261210134046.218522307@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -68,117 +67,68 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jeff Layton <jlayton@kernel.org>
+From: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 
-[ Upstream commit 1c2d0957dc66620338eba63e0267122b6e2175cc ]
+commit d0e88ecfae68043ac9ed2c6991f001830af7ebdd upstream.
 
-There is only one case where we want to proceed with processing the rest
-of the CB_COMPOUND, and that's when the cb_seq_status is 0. Make the
-default return value be false, and only set it to true in that case.
+When an MPTCP connection falls back to TCP after having been shut down,
+the data that is still in the write queue of the MPTCP socket is lost:
+a FIN is sent at fallback time, and this data cannot be sent after it.
+This can happen with TCP Fast Open (TFO), when a server writes data and
+shuts the connection down before the third ACK, and this ACK has no
+MPTCP options.
 
-Rename the "need_restart" label to "requeue", to better indicate that
-it's being requeued to the workqueue.
+When the MPTCP socket has been shut down, mptcp_try_fallback() also
+shuts the subflow down: if the DATA_FIN had already been sent, nothing
+would send a FIN on this subflow otherwise. The commit introducing this
+only considered the case where all the data had already been pushed to
+the subflow.
 
-Signed-off-by: Jeff Layton <jlayton@kernel.org>
-Signed-off-by: Chuck Lever <chuck.lever@oracle.com>
-[ sashal: Adapted the upstream logic to this tree's RCU and cb_holds_slot structure, resolving context conflicts without changing the commit's behavior. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+The fix used here is to only shut the subflow down at fallback time if
+no new data is pending, i.e. if all the data before the DATA_FIN has
+already been sent. Otherwise, mptcp_check_send_data_fin() will do it
+once this data has been pushed, e.g. by the previous commit. Pending
+data that has been reinjected, e.g. after the failure of another
+subflow, is not new: it is already in this subflow.
+
+This issue has been found by an AI code review agent, while reviewing
+the code of the previous commit, and confirmed with a new Packetdrill
+test, where the server writes data and shuts the connection down before
+the third ACK, from which the MPTCP options are removed. Without this
+patch, a FIN was sent right after this ACK, and the data was never
+sent:
+
+  inbound injected packet:  0.240127 . 501:501(0) ack 4103187975 win 450
+  outbound sniffed packet:  0.240207 F. 4103187975:4103187975(0) ack 501 win 1050
+  outbound sniffed packet:  1.347800 F. 4103187975:4103187975(0) ack 501 win 1050
+  outbound sniffed packet:  2.499829 F. 4103187975:4103187975(0) ack 501 win 1050
+  outbound sniffed packet:  4.739843 F. 4103187975:4103187975(0) ack 501 win 1050
+  server-tfo-fallback-shutdown-before-3rd-ack.pkt:27: error handling packet: Timed out waiting for packet
+
+Fixes: d51991e2e314 ("mptcp: fix shutdown vs fallback race")
+Cc: stable@vger.kernel.org
+Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+Link: https://patch.msgid.link/20261116-net-mptcp-misc-fixes-7-4-rc4-v1-6-bf7656de653e@kernel.org
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/nfsd/nfs4callback.c | 22 ++++++++++------------
- 1 file changed, 10 insertions(+), 12 deletions(-)
+ net/mptcp/protocol.h |    6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/fs/nfsd/nfs4callback.c b/fs/nfsd/nfs4callback.c
-index 47cfd4bd4ecc4..763dfe8ddc154 100644
---- a/fs/nfsd/nfs4callback.c
-+++ b/fs/nfsd/nfs4callback.c
-@@ -1261,11 +1261,12 @@ static void nfsd4_cb_prepare(struct rpc_task *task, void *calldata)
- 	rpc_call_start(task);
- }
- 
-+/* Returns true if CB_COMPOUND processing should continue */
- static bool nfsd4_cb_sequence_done(struct rpc_task *task, struct nfsd4_callback *cb)
- {
- 	struct nfs4_client *clp = cb->cb_clp;
- 	struct nfsd4_session *session;
--	bool ret = true;
-+	bool ret = false;
- 
- 	if (!clp->cl_minorversion) {
- 		/*
-@@ -1278,19 +1279,19 @@ static bool nfsd4_cb_sequence_done(struct rpc_task *task, struct nfsd4_callback
- 		 * handle that case here.
- 		 */
- 		if (RPC_SIGNALLED(task))
--			goto need_restart;
-+			goto requeue;
- 
- 		return true;
- 	}
- 
- 	if (!cb->cb_holds_slot)
--		goto need_restart;
-+		goto requeue;
- 
- 	rcu_read_lock();
- 	session = rcu_dereference(clp->cl_cb_session);
- 	if (!session) {
- 		rcu_read_unlock();
--		goto need_restart;
-+		goto requeue;
- 	}
- 
- 	/* This is the operation status code for CB_SEQUENCE */
-@@ -1305,11 +1306,11 @@ static bool nfsd4_cb_sequence_done(struct rpc_task *task, struct nfsd4_callback
- 		 * (sequence ID, cached reply) MUST NOT change.
- 		 */
- 		++session->se_cb_seq_nr;
-+		ret = true;
- 		break;
- 	case -ESERVERFAULT:
- 		++session->se_cb_seq_nr;
- 		nfsd4_mark_cb_fault(cb->cb_clp);
--		ret = false;
- 		break;
- 	case 1:
- 		/*
-@@ -1321,16 +1322,14 @@ static bool nfsd4_cb_sequence_done(struct rpc_task *task, struct nfsd4_callback
- 		fallthrough;
- 	case -NFS4ERR_BADSESSION:
- 		nfsd4_mark_cb_fault(cb->cb_clp);
--		ret = false;
- 		rcu_read_unlock();
--		goto need_restart;
-+		goto requeue;
- 	case -NFS4ERR_DELAY:
- 		cb->cb_seq_status = 1;
- 		if (!rpc_restart_call(task)) {
- 			rcu_read_unlock();
- 			goto out;
- 		}
--
- 		rpc_delay(task, 2 * HZ);
- 		rcu_read_unlock();
+--- a/net/mptcp/protocol.h
++++ b/net/mptcp/protocol.h
+@@ -1241,7 +1241,11 @@ static inline bool mptcp_try_fallback(st
+ 	msk = mptcp_sk(sk);
+ 	if (!__mptcp_try_fallback(msk, fb_mib))
  		return false;
-@@ -1353,14 +1352,13 @@ static bool nfsd4_cb_sequence_done(struct rpc_task *task, struct nfsd4_callback
- 	rcu_read_unlock();
+-	if (READ_ONCE(msk->snd_data_fin_enable) && !(ssk->sk_shutdown & SEND_SHUTDOWN)) {
++
++	/* no FIN before new data: see mptcp_check_send_data_fin() */
++	if (READ_ONCE(msk->snd_data_fin_enable) &&
++	    !before64(READ_ONCE(msk->snd_nxt) + 1, READ_ONCE(msk->write_seq)) &&
++	    !(ssk->sk_shutdown & SEND_SHUTDOWN)) {
+ 		gfp_t saved_allocation = ssk->sk_allocation;
  
- 	if (RPC_SIGNALLED(task))
--		goto need_restart;
-+		goto requeue;
- out:
- 	return ret;
- retry_nowait:
--	if (rpc_restart_call_prepare(task))
--		ret = false;
-+	rpc_restart_call_prepare(task);
- 	goto out;
--need_restart:
-+requeue:
- 	if (!test_bit(NFSD4_CLIENT_CB_KILL, &clp->cl_flags)) {
- 		trace_nfsd_cb_restart(clp, cb);
- 		task->tk_status = 0;
--- 
-2.53.0
-
+ 		/* we are in a atomic (BH) scope, override ssk default for data
 
 
