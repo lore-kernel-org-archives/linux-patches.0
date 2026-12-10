@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912542;
-	b=MeO4S432pc1YApfEVcsrk1V7awF2UH4gGEsg/cRgV2g+R79PxIAD86+KPsxrrXvcXFO7
-	 sYNRU3koS+21Buo0Kb1FKFTzbCOYLiJalNYrZGrwRr0a1cPj26qbs6ziFKm7b//VIEpJ5
-	 IsWXoln1CHOY3NhVKqmDgn1pfnO688WtTWceE8YLpDATyqfJm+8CKW6TKg6b4htxFrUEi
-	 yGzyvMDsvWKhHiDZx5O+ZzHFhZLe/W8OyposeDviaFkK8pZKu+lGrMvMTHHxjV/gkwU9s
-	 q+zJgCBnUTPFARqhGdafBikm5aok4TJzfIgqGm1Pl5006b6InAO90YLDvuPnhtP044g==
+	t=1796912544;
+	b=crITR5N93RWKnzBKgTOU3smlzzlCD/blKH1WrR4nH24EC3x7Gvrs7KSWsyNN78SZZyW9
+	 1XFxtJmoOi9mr8Yb9oRAXRYGiwtkPxjICcoI37fRKR6Ij+sPtnVm5i1xbOegW+j2FC0ap
+	 nHZf68ptn+BJLiNIKAjfklcMl4ae4To1HY20Nyw7QhDGIPsHTUZTuxWOqviNrxm32R9Gn
+	 V4dmPuKPWRVMvH49Cu4RVu59mFLLzs4Wiik+0OvJCuH4CqQWNQqoImMxI1I8zlGFbg13i
+	 4IEQiKmjKXWbHvhvBBtojobDBXH/pZdjLM8R3bqM3Nfy2ECeNEPxhYThF6185GVyhfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912542;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912544;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=he17kfn3QMuSl8bDwcxJ9hO0xj2E7i4LKmA82LgQFb8=;
-	b=fBvZcIGaZPflKgggkkhwd724zoFkC74uLDVqaqqqazjQ/YQ4aF3EtEcwTpCBcAtKpk59
-	 9yC5snM0YGZ6JMJSYEbyP+9MW8Z2Y49S3BbN+CGmUjrBpqw6hoFzht9XJL93zLFF+9ub5
-	 KNYSJekWk6AX3zvAlX3Khf0Jr3NPP2O8PKBb+x0H04vIV0mV+0HNmlQ7Sn4ljoAsHGC2g
-	 2ng0LKB8YBmNbJwSulsOyHX9V9cgWV0v2dLH1O8ikIXD71R/CfqksRCy4yYr3Yqxzw8a+
-	 zi4B9HQPLgIUnvPndvxvOZ7UeWwtQxlptKHreSSFoDKVcRpltsNPXYJXwyGKlBIEcgw==
+	bh=3qk+KIa+Tb0KB8X9QMYQEql+DO5XObdZvR0g31vJups=;
+	b=bhMgO3e2ls8LRdOP4JysZoTfKahHAv3stJWQCmyTt6eNw+Jhcm9P7uSbD4r4MPgZ3NMk
+	 T7Afeeq49CTAGJV7buImVl6ZN9amRB4SHV7AkdCFnRxNqGHOQSiFhEY6UQJZNhZoXXUA4
+	 90R/m+oHAARwmzQA/jqVvifVwGPr93SyChCERcWqiR3oFqsGCug+XQibOJ7SbztwOBXqt
+	 RIUVcWcS5/3EwH1XfVxUWWR2LSHel6+b+1rptrvzg2+SQn/UIsp4Wg4H+3BYDEQIiUP8R
+	 6KBWXvgaJ1Mg9XG4BuUio4rZZXZFA6onfhrhk8IG+AU6A6RdZ99Q4LW7ItRJbsOAEoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="S6R/rvZf";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1SWZ7ORM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13A1C606A33C;
-	Thu, 10 Dec 2026 14:22:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1991606A31A;
+	Thu, 10 Dec 2026 14:22:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=S6R/rvZf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5859E1F0092B;
-	Thu, 10 Dec 2026 14:22:21 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1SWZ7ORM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C0B31F00936;
+	Thu, 10 Dec 2026 14:22:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912541;
-	bh=he17kfn3QMuSl8bDwcxJ9hO0xj2E7i4LKmA82LgQFb8=;
+	s=korg; t=1796912544;
+	bh=3qk+KIa+Tb0KB8X9QMYQEql+DO5XObdZvR0g31vJups=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=S6R/rvZfGcowH0uoAN/+keg/1wCIgYMyEgtAZjVljipqi5aRKVJ9DYXC5ka0KY2Oo
-	 j1NerAg1ea8snmGtEi5+7MAELGT4P9qhYBjQj/K7lJLlmlFjsAxxcBgL8PHT4zdzRP
-	 Tm5IGfe2PdXcxZvMAanR66PsAOMBdPieZrC9X9hQ=
+	b=1SWZ7ORM7fPlAUZ4rxxBGS0EVXyUOikgW+YeCdyyzIgGNKpxHBJbl+PHcJHm99I5X
+	 MYwhhS0ZMMlYYO2Tdfh4CGQZifeQpN4QjLsNbgZt5nySlTRYB2cf2aMgcEBPAw254C
+	 PDcmuUWzOK0aJoDFAaqENYtgl7wz6UTYRmh3aeok=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Shivam Madlani <shivammadlani5@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>,
+	Al Viro <viro@zeniv.linux.org.uk>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 343/588] ALSA: hda/realtek: Fix mute and mic-mute LEDs for HP OmniBook 7
-Date: Thu, 10 Dec 2026 14:36:55 +0100
-Message-ID: <20261210134040.803091358@linuxfoundation.org>
+Subject: [PATCH 6.18 344/588] introduce a flag for explicitly marking persistently pinned dentries
+Date: Thu, 10 Dec 2026 14:36:56 +0100
+Message-ID: <20261210134040.826780634@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -68,44 +67,147 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Shivam Madlani <shivammadlani5@gmail.com>
+From: Al Viro <viro@zeniv.linux.org.uk>
 
-[ Upstream commit 5cdee541b37c6d29a6e05cb2a875a365cfbcf520 ]
+[ Upstream commit 8a210cacf5dc2a6210ee42aeca5cd03b2400876f ]
 
-The HP OmniBook 7 Laptop 14-fr0xxx (PCI SSID 103c:8e3b) uses an ALC245
-codec with CS35L41 amplifiers. The existing quirk
-ALC287_FIXUP_CS35L41_I2C_2 does not configure the speaker mute or
-mic-mute LEDs, leaving them non-functional.
+Some filesystems use a kinda-sorta controlled dentry refcount leak to pin
+dentries of created objects in dcache (and undo it when removing those).
+Reference is grabbed and not released, but it's not actually _stored_
+anywhere.  That works, but it's hard to follow and verify; among other
+things, we have no way to tell _which_ of the increments is intended
+to be an unpaired one.  Worse, on removal we need to decide whether
+the reference had already been dropped, which can be non-trivial if
+that removal is on umount and we need to figure out if this dentry is
+pinned due to e.g. unlink() not done.  Usually that is handled by using
+kill_litter_super() as ->kill_sb(), but there are open-coded special
+cases of the same (consider e.g. /proc/self).
 
-Switch to ALC245_FIXUP_CS35L41_I2C_2_MUTE_MICMUTE_LED, which controls
-the speaker mute LED via COEF index 0x0b, the mic-mute LED via GPIO
-0x04, and chains to the CS35L41 amplifier setup. Also update the model
-name from the internal board codename ("HP Agusta") to the retail
-product name.
+Things get simpler if we introduce a new dentry flag (DCACHE_PERSISTENT)
+marking those "leaked" dentries.  Having it set claims responsibility
+for +1 in refcount.
 
-Fixes: 7150d57c370f ("ALSA: hda/realtek: Add support for HP Agusta using CS35L41 HDA")
-Signed-off-by: Shivam Madlani <shivammadlani5@gmail.com>
-Link: https://patch.msgid.link/20261101143818.17714-1-shivammadlani5@gmail.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
-[ sashal: Changed only the 0x8e3b quirk line, with surrounding table context adjusted because neighboring HP entries (0x8e60 and others) differ in this tree. ]
+The end result this series is aiming for:
+
+* get these unbalanced dget() and dput() replaced with new primitives that
+  would, in addition to adjusting refcount, set and clear persistency flag.
+* instead of having kill_litter_super() mess with removing the remaining
+  "leaked" references (e.g. for all tmpfs files that hadn't been removed
+  prior to umount), have the regular shrink_dcache_for_umount() strip
+  DCACHE_PERSISTENT of all dentries, dropping the corresponding
+  reference if it had been set.  After that kill_litter_super() becomes
+  an equivalent of kill_anon_super().
+
+Doing that in a single step is not feasible - it would affect too many places
+in too many filesystems.  It has to be split into a series.
+
+Here we
+	* introduce the new flag
+	* teach shrink_dcache_for_umount() to handle it (i.e. remove
+and drop refcount on anything that survives to umount with that flag
+still set)
+	* teach kill_litter_super() that anything with that flag does
+*not* need to be unpinned.
+
+Next commits will add primitives for maintaing that flag and convert the
+common helpers to those.  After that - a long series of per-filesystem
+patches converting to those primitives.
+
+Signed-off-by: Al Viro <viro@zeniv.linux.org.uk>
+Stable-dep-of: 309f7a5585ae ("libfs: walk offset directories in offset order")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/hda/codecs/realtek/alc269.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ fs/dcache.c            | 27 ++++++++++++++++++++++-----
+ include/linux/dcache.h |  1 +
+ 2 files changed, 23 insertions(+), 5 deletions(-)
 
-diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
-index 6195860aab401..2c26bdcb3bb64 100644
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@ -7244,7 +7244,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x103c, 0x8e36, "HP 14 Enstrom OmniBook X", ALC287_FIXUP_CS35L41_I2C_2),
- 	SND_PCI_QUIRK(0x103c, 0x8e37, "HP 16 Piston OmniBook X", ALC287_FIXUP_CS35L41_I2C_2),
- 	SND_PCI_QUIRK(0x103c, 0x8e3a, "HP Agusta", ALC287_FIXUP_CS35L41_I2C_2),
--	SND_PCI_QUIRK(0x103c, 0x8e3b, "HP Agusta", ALC287_FIXUP_CS35L41_I2C_2),
-+	SND_PCI_QUIRK(0x103c, 0x8e3b, "HP OmniBook 7", ALC245_FIXUP_CS35L41_I2C_2_MUTE_MICMUTE_LED),
- 	SND_PCI_QUIRK(0x103c, 0x8e60, "HP Trekker ", ALC287_FIXUP_CS35L41_I2C_2),
- 	SND_PCI_QUIRK(0x103c, 0x8e61, "HP Trekker ", ALC287_FIXUP_CS35L41_I2C_2),
- 	SND_PCI_QUIRK(0x103c, 0x8e62, "HP Trekker ", ALC287_FIXUP_CS35L41_I2C_2),
+diff --git a/fs/dcache.c b/fs/dcache.c
+index c6dda6074903e..7ade91ef333c8 100644
+--- a/fs/dcache.c
++++ b/fs/dcache.c
+@@ -1530,6 +1530,15 @@ static enum d_walk_ret select_collect(void *_data, struct dentry *dentry)
+ 	return ret;
+ }
+ 
++static enum d_walk_ret select_collect_umount(void *_data, struct dentry *dentry)
++{
++	if (dentry->d_flags & DCACHE_PERSISTENT) {
++		dentry->d_flags &= ~DCACHE_PERSISTENT;
++		dentry->d_lockref.count--;
++	}
++	return select_collect(_data, dentry);
++}
++
+ static enum d_walk_ret select_collect2(void *_data, struct dentry *dentry)
+ {
+ 	struct select_data *data = _data;
+@@ -1558,18 +1567,20 @@ static enum d_walk_ret select_collect2(void *_data, struct dentry *dentry)
+ }
+ 
+ /**
+- * shrink_dcache_parent - prune dcache
++ * shrink_dcache_tree - prune dcache
+  * @parent: parent of entries to prune
++ * @for_umount: true if we want to unpin the persistent ones
+  *
+  * Prune the dcache to remove unused children of the parent dentry.
+  */
+-void shrink_dcache_parent(struct dentry *parent)
++static void shrink_dcache_tree(struct dentry *parent, bool for_umount)
+ {
+ 	for (;;) {
+ 		struct select_data data = {.start = parent};
+ 
+ 		INIT_LIST_HEAD(&data.dispose);
+-		d_walk(parent, &data, select_collect);
++		d_walk(parent, &data,
++			for_umount ? select_collect_umount : select_collect);
+ 
+ 		if (!list_empty(&data.dispose)) {
+ 			shrink_dentry_list(&data.dispose);
+@@ -1594,6 +1605,11 @@ void shrink_dcache_parent(struct dentry *parent)
+ 			shrink_dentry_list(&data.dispose);
+ 	}
+ }
++
++void shrink_dcache_parent(struct dentry *parent)
++{
++	shrink_dcache_tree(parent, false);
++}
+ EXPORT_SYMBOL(shrink_dcache_parent);
+ 
+ static enum d_walk_ret umount_check(void *_data, struct dentry *dentry)
+@@ -1620,7 +1636,7 @@ static enum d_walk_ret umount_check(void *_data, struct dentry *dentry)
+ 
+ static void do_one_tree(struct dentry *dentry)
+ {
+-	shrink_dcache_parent(dentry);
++	shrink_dcache_tree(dentry, true);
+ 	d_walk(dentry, dentry, umount_check);
+ 	d_drop(dentry);
+ 	dput(dentry);
+@@ -3140,7 +3156,8 @@ static enum d_walk_ret d_genocide_kill(void *data, struct dentry *dentry)
+ {
+ 	struct dentry *root = data;
+ 	if (dentry != root) {
+-		if (d_unhashed(dentry) || !dentry->d_inode)
++		if (d_unhashed(dentry) || !dentry->d_inode ||
++		    dentry->d_flags & DCACHE_PERSISTENT)
+ 			return D_WALK_SKIP;
+ 
+ 		if (!(dentry->d_flags & DCACHE_GENOCIDE)) {
+diff --git a/include/linux/dcache.h b/include/linux/dcache.h
+index c83e02b943894..94b58655322a0 100644
+--- a/include/linux/dcache.h
++++ b/include/linux/dcache.h
+@@ -225,6 +225,7 @@ enum dentry_flags {
+ 	DCACHE_PAR_LOOKUP		= BIT(24),	/* being looked up (with parent locked shared) */
+ 	DCACHE_DENTRY_CURSOR		= BIT(25),
+ 	DCACHE_NORCU			= BIT(26),	/* No RCU delay for freeing */
++	DCACHE_PERSISTENT		= BIT(27)
+ };
+ 
+ #define DCACHE_MANAGED_DENTRY \
 -- 
 2.53.0
 
