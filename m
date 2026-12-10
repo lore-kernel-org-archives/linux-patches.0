@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916384;
-	b=b3BCGllkt6QkyvsSkyYwgYh2Kb4ujF0zIGej7qPJ3f9z7d6ChN0+UqSCrU5ACo2lTJyL
-	 7YhV2dF64QndS3AvRH9uJUGa2Sar5y13u9ZFiW3TTMIlLzPSJo6oeY4N2lR51ZUY0jqV/
-	 KWKbCBhJku+RtIIIhcTH8hqvyqeDiUBh48AZ38dMGbgdKBNkaK8zQXEMswvaqKtCtcaVR
-	 ZciqntPDu6RQw7Ttvq9mGN4vOhGczyPUMYpGara42ZAYB+dqs+I9C3aIUEFQ9XdKWgPgN
-	 0g+l4t1qkf5viraE21pg0qHqXKujxP+cCkM3HUQfp8lNegy7Bc1JDkSyQeSfv1cONPw==
+	t=1796916387;
+	b=qJrQ5xPsmGpvZrUeP4KO6K2NV/EleT8EZAxyNhg4M94unSx0Ou8sOwzh8vOp0gwzFcMB
+	 hhbxBA87+/O0rwyoOWAa8Lno+oGFOncMQOjJBNlt8JElgHNfsL9YdrDsKCWhPDYTS1kjH
+	 Z5oEQSA0tBTrFw/EmzYBA/BXbdyP+6zFG53M0bN5IY4AS14eQujqxsF4Fnc7D5IAxtBRH
+	 DHvKH5MW6Rg8f8XiUhYept1GJj6jJwqYyLz+t8kB9EclHIi1HMBZHDGiiyLFuUvZrxb7k
+	 06SsrcmyMfIzDYODDtFpi4+5rfsm7jl1baRVAZz2BZ+dGSe1DJeVNPdBni68yfOX5Zw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916384;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916387;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=p262sJgn90y6K57qBFAsreqqlF0YZIu2weQAZ2UeNTM=;
-	b=P6JuzFiDzcEFxVCFh0sYp+jLSNBdIXz1e9FDopD+MbPJ41tPaz4KCq+CQGT9gSQ3lAWJ
-	 IsM9iP6O6a9cNRuzAwNT4CeOnCb0+Inj10s1O7AkKST7JFHppl1gCFSKoJ8waDostfUth
-	 y16E/5PNb39xFZmFJK0eq1F+cHrMuWEUAH7EAKP6cgdebxZxtyJT4ko/nX/54GpQThnYA
-	 ChH/5hYERyEmNzxL7Dvj+ODGPoWOcG5qX43yX8U2ZMVzOCCrOu8TNebwnnMAiho+T+cRi
-	 EGWqxyRBOoEtcitPAyTMltpKnvziImTxGfJLFBZeAHmyIDAkrCQ/qen1zNMUmjLgi3A==
+	bh=Q4Z5Hao7lwlGBZSskGu8wjVx7zARj2TJenn5eJrP8+0=;
+	b=Ww4s8990H2kuz2bfhnsS5/6tzM77f00GxAU32dRFAFuaOpLvmvjCu7cq1aRi3Llf50eF
+	 G6JGslI/M25SJ914/d53/iqz8ZKda/xeUJiGRWXmhCzGkPa71KK/UdqM1iulbhdu+ctiO
+	 iwkRBWugAKwa+j8zSQK9EDrLI+dgpGu4aR/MYcPEUQtCRUQwcpifu2Y5eqv/h95FhhLcJ
+	 4tg8E1NicfeCiSXZ5oc6bNm7P54JpxWK7gQ5FmCCTgtLOBalBDQHRRXEA1AporNntqyHV
+	 kesX2klTzJOA+XRm3IQGAQCS6XR1VKNGfiZUyccaG8sU4HoAGb0LQfhiQcvQqOqdKPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HkST2n5M;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HhLu6pfB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA182606A31A;
-	Thu, 10 Dec 2026 15:26:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC505606A31A;
+	Thu, 10 Dec 2026 15:26:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HkST2n5M
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 30EA41F00A04;
-	Thu, 10 Dec 2026 15:26:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HhLu6pfB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18A2F1F0092B;
+	Thu, 10 Dec 2026 15:26:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916384;
-	bh=p262sJgn90y6K57qBFAsreqqlF0YZIu2weQAZ2UeNTM=;
+	s=korg; t=1796916387;
+	bh=Q4Z5Hao7lwlGBZSskGu8wjVx7zARj2TJenn5eJrP8+0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HkST2n5MO1g/A+0tfTS4Fe1OsR8Ur+dns48h+umjLbw4F3FzIYX8iAZflC2yUWVWq
-	 2j2E1arl/vW+rs5bs+FHmkrijtU+TMYjHI6PXfBi66nRU7XBMBwU/mGPNxKZe59C3K
-	 Qez8c4fOGx/XgS7nJQa4dCVCZ/0/IU1o9+wbLH20=
+	b=HhLu6pfBiTuNpC3H5XbVpEQ7Pyor5ljqdieiQmHQuLfWWVbiyZrdZVbVZkkmqQrq/
+	 ga8HE+8bmEPWa4uZQaeqRp6tkA62PBpbo+Si9k2Ha9ib4F+LFJxsAE2EYh7Ijl7pYq
+	 KKtdmgeXoyV8t49firp2REZN5TzjIHPKjx+XjqQg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jingxuan Xie <jingxuanxie@deeproute.ai>,
-	Willem de Bruijn <willemb@google.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Qu Wenruo <wqu@suse.com>,
+	Filipe Manana <fdmanana@suse.com>,
+	David Sterba <dsterba@suse.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 350/502] af_packet: avoid waiting for TPACKET_V3 copies at retirement
-Date: Thu, 10 Dec 2026 14:38:18 +0100
-Message-ID: <20261210134032.453703359@linuxfoundation.org>
+Subject: [PATCH 6.6 359/502] btrfs: zstd: fix UAF due to race between putting workspace and reclaim
+Date: Thu, 10 Dec 2026 14:38:27 +0100
+Message-ID: <20261210134032.687264133@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -69,131 +69,76 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jingxuan Xie <jingxuanxie@deeproute.ai>
+From: Filipe Manana <fdmanana@suse.com>
 
-[ Upstream commit d7f2d9b6c7d0ff0af7d19d889810d35dfe07da90 ]
+[ Upstream commit 2d8b3d9b210a388129e41757372d70c66ae20a5b ]
 
-TPACKET_V3 retires a full or expired block while holding
-sk_receive_queue.lock. prb_retire_current_block() takes
-blk_fill_in_prog_lock for write to wait for in-flight skb_copy_bits()
-before publishing the block.
+When we put a workspace with a level matching the requested level, we add
+it back to the lru list of the workspace manager and set the timer to
+run the reclaim function (zstd_reclaim_timer_fn()). If that workspace than
+gets used by some other task, obtained with zstd_find_workspace(), for
+some compression level lower than the workspace's level, we set the
+workspace's req_level field to the requested level (done in
+zstd_find_workspace()) and leave it in the lru list without updating the
+last_used field of the workspace. Once the last_used field ages past the
+ZSTD_BTRFS_RECLAIM_JIFFIES value, when zstd_put_workspace() is called it
+skips the lru update branch because the workspace's req_level does not
+match its level, and then it sets its req_level to 0 before releasing
+the workspace manager's lock - and after that and before
+zstd_put_workspace() does:
 
-On PREEMPT_RT a read lock can be held by a task that has been
-preempted or is running on another CPU. The packet path or the
-retirement timer then blocks on the write lock while holding
-sk_receive_queue.lock, and the receive path resumes only after the
-copy completes. This was observed as a receive stall of hundreds of
-milliseconds in a PREEMPT_RT deployment; manual inspection found the
-same unconditional write_lock() in both the full-block and the timer
-retirement paths.
+  if (workspace->level == clip_level(ZSTD_BTRFS_MAX_LEVEL))
+       cond_wake_up(&zwsm->wait);
 
-Try to take the write lock without blocking on PREEMPT_RT. If a copy
-is still in progress, leave the current block and its metadata
-untouched:
+the reclaim function, zstd_reclaim_timer_fn(), can run, see the workspace
+in the lru list and see that it has a req_level of 0 and an expired
+last_used time, and therefore call zstd_free_workspace() to free the
+workspace, right before the task that is putting the workspace executes
+the code above to read its level.
 
-- the retirement timer re-arms itself and retries after the configured
-  interval;
+Fix this by reading the workspace's level before unlocking the workspace
+manager in zstd_put_workspace().
 
-- packet allocation returns NULL, so tpacket_rcv() drops this capture
-  record and accounts it in tp_drops, while the original packet remains
-  in the network stack;
-
-- a later packet can retire the block once the copier has finished.
-
-Do not dispatch the next block while the current block is still open.
-The existing lock order and completion ordering are preserved, and no
-new state or worker is introduced. The trade-off is a higher capture
-drop rate while a copy is in progress; original traffic is unaffected.
-
-Non-PREEMPT_RT kernels keep the unconditional write_lock(): there
-read_lock() disables preemption, so the writer only waits for the copy
-to finish, not for a scheduled-out task to run again.
-
-The stall was reproduced on QEMU arm64 SMP PREEMPT_RT by delaying a
-copier after frame reservation: without this change the next sender
-blocks until the copier is released, with this change only that
-capture record is dropped.
-
-Fixes: 632ca50f2cbd ("af_packet: TPACKET_V3: replace busy-wait loop")
-Signed-off-by: Jingxuan Xie <jingxuanxie@deeproute.ai>
-Reviewed-by: Willem de Bruijn <willemb@google.com>
-Link: https://patch.msgid.link/20261118135443.24767-1-jingxuanxie@deeproute.ai
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ sashal: Adapted the hrtimer changes to timer_list by reusing the existing refresh_timer label and inlining the locking logic at both lock sites. ]
+Link: https://sashiko.dev/#/bug/linux-92b08485-a86c-4bb5-9138-fa80c84389f0
+Fixes: 3f93aef535c8 ("btrfs: add zstd compression level support")
+Reviewed-by: Qu Wenruo <wqu@suse.com>
+Signed-off-by: Filipe Manana <fdmanana@suse.com>
+Reviewed-by: David Sterba <dsterba@suse.com>
+Signed-off-by: David Sterba <dsterba@suse.com>
+[ sashal: Adapted the maximum-level check to compare the one-based workspace level directly with ZSTD_BTRFS_MAX_LEVEL under the global wsm.lock. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/packet/af_packet.c | 26 ++++++++++++++++++--------
- 1 file changed, 18 insertions(+), 8 deletions(-)
+ fs/btrfs/zstd.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/net/packet/af_packet.c b/net/packet/af_packet.c
-index bd09a8c414907..7eec00f413c17 100644
---- a/net/packet/af_packet.c
-+++ b/net/packet/af_packet.c
-@@ -199,7 +199,7 @@ static void packet_increment_head(struct packet_ring_buffer *buff);
- static int prb_curr_blk_in_use(struct tpacket_block_desc *);
- static void *prb_dispatch_next_block(struct tpacket_kbdq_core *,
- 			struct packet_sock *);
--static void prb_retire_current_block(struct tpacket_kbdq_core *,
-+static bool prb_retire_current_block(struct tpacket_kbdq_core *,
- 		struct packet_sock *, unsigned int status);
- static int prb_queue_frozen(struct tpacket_kbdq_core *);
- static void prb_open_block(struct tpacket_kbdq_core *,
-@@ -746,8 +746,13 @@ static void prb_retire_rx_blk_timer_expired(struct timer_list *t)
- 	 *
- 	 */
- 	if (BLOCK_NUM_PKTS(pbd)) {
--		/* Waiting for skb_copy_bits to finish... */
--		write_lock(&pkc->blk_fill_in_prog_lock);
-+		/* On PREEMPT_RT the task copying the packet may be preempted. */
-+		if (IS_ENABLED(CONFIG_PREEMPT_RT)) {
-+			if (!write_trylock(&pkc->blk_fill_in_prog_lock))
-+				goto refresh_timer;
-+		} else {
-+			write_lock(&pkc->blk_fill_in_prog_lock);
-+		}
- 		write_unlock(&pkc->blk_fill_in_prog_lock);
- 	}
- 
-@@ -990,7 +995,7 @@ static void *prb_dispatch_next_block(struct tpacket_kbdq_core *pkc,
- 	return (void *)pkc->nxt_offset;
- }
- 
--static void prb_retire_current_block(struct tpacket_kbdq_core *pkc,
-+static bool prb_retire_current_block(struct tpacket_kbdq_core *pkc,
- 		struct packet_sock *po, unsigned int status)
+diff --git a/fs/btrfs/zstd.c b/fs/btrfs/zstd.c
+index b6de1ff96dc91..bc50da8e8a57a 100644
+--- a/fs/btrfs/zstd.c
++++ b/fs/btrfs/zstd.c
+@@ -317,6 +317,7 @@ struct list_head *zstd_get_workspace(unsigned int level)
+ void zstd_put_workspace(struct list_head *ws)
  {
- 	struct tpacket_block_desc *pbd = GET_CURR_PBLOCK_DESC_FROM_CORE(pkc);
-@@ -1007,13 +1012,17 @@ static void prb_retire_current_block(struct tpacket_kbdq_core *pkc,
- 		 * the timer-handler already handled this case.
- 		 */
- 		if (!(status & TP_STATUS_BLK_TMO)) {
--			/* Waiting for skb_copy_bits to finish... */
--			write_lock(&pkc->blk_fill_in_prog_lock);
-+			if (IS_ENABLED(CONFIG_PREEMPT_RT)) {
-+				if (!write_trylock(&pkc->blk_fill_in_prog_lock))
-+					return false;
-+			} else {
-+				write_lock(&pkc->blk_fill_in_prog_lock);
-+			}
- 			write_unlock(&pkc->blk_fill_in_prog_lock);
- 		}
- 		prb_close_block(pkc, pbd, po, status);
--		return;
- 	}
-+	return true;
+ 	struct workspace *workspace = list_to_workspace(ws);
++	bool wakeup;
+ 
+ 	spin_lock_bh(&wsm.lock);
+ 
+@@ -339,9 +340,14 @@ void zstd_put_workspace(struct list_head *ws)
+ 	list_add(&workspace->list, &wsm.idle_ws[workspace->level - 1]);
+ 	workspace->req_level = 0;
+ 
++	/*
++	 * Check if we should wakeup before releasing the lock because after
++	 * that the reclaim function can run and free the workspace.
++	 */
++	wakeup = (workspace->level == ZSTD_BTRFS_MAX_LEVEL);
+ 	spin_unlock_bh(&wsm.lock);
+ 
+-	if (workspace->level == ZSTD_BTRFS_MAX_LEVEL)
++	if (wakeup)
+ 		cond_wake_up(&wsm.wait);
  }
  
- static int prb_curr_blk_in_use(struct tpacket_block_desc *pbd)
-@@ -1141,7 +1150,8 @@ static void *__packet_lookup_frame_in_block(struct packet_sock *po,
- 	}
- 
- 	/* Ok, close the current block */
--	prb_retire_current_block(pkc, po, 0);
-+	if (!prb_retire_current_block(pkc, po, 0))
-+		return NULL;
- 
- 	/* Now, try to dispatch the next block */
- 	curr = (char *)prb_dispatch_next_block(pkc, po);
 -- 
 2.53.0
 
