@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911706;
-	b=hxFfPT1TzmawDZj5PZjPninQ2EzFgc5WBqBHlAigTVjMz+G1IJ1az/9L2olCNsmOvMXp
-	 699wihvBqhg8ZOQnSdMJiif9ziqXdhKVrd9rzHpyWU0/UDhUwLrzHtkUxBA3QY4QfjkZS
-	 DvLkB5x1Eo+S0j2n265QemdYwvsjtGPw6aBuGow4VNldS3elUewT+Rb7wjDef3Wv505iT
-	 jKsaFU55GLYeOq/hPYrtzYznnyvXb3wyoewbstXOvMFD0ADmH/7q065jG74d8gQ5z2OR/
-	 OipRQ+/nqJXHH/sapYFA88De/zGjCtmnAP6BNm7Xqso0xdL2huBIkuxxT5g2FFauLUQ==
+	t=1796911708;
+	b=QKPV1gxpDlzr7bWPvATIyO0wFheoRFD2yYDDC/yV8AHHcALaG1t05y3V2MamAGQSugco
+	 Y5PjZhFP+Xn5PgXo2XTYV5D5ebmKyiQp/blf+HJH3sQwCcbEdDOXl1ad2LlbkBCHDsS/+
+	 c+Cx2D72a3ALDoo7jB5vGOza/ByCC3ZmCsmP98aWAK5Z/e3/LP2XN8JnXCzf2RLYdQLh1
+	 Ig7LIhBqlg/hRh0OkgGbCdwz+wLkay9uBf6BttsqnJ9JYj65utl+k7gKt/lTBjNugEtqZ
+	 e8+9cELhwYODSBPGl3rmh0dP+qluc/bcDwIF6o2LGvhGncJNGmfkkWjuCXG/7OQrdgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911706;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911708;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=7NSWueZoVSOoiRSB3QfCklS0fWrMdJf4Z7fN+nOWYVk=;
-	b=0Br8G3kfFvZfFtFF1g4QIFUCKQXsfb3i6OqDPDsUN2TmSMa7v1y2aqMfzgsS8CyEHPL3
-	 kmrgjz8oSJin+gQe43AgNCjRoejr2FJ8G/4GlL5qeH0vwxCdkUgjoa+wRbp+2UJ1dBlqF
-	 bWe5XbrOz5FevNQaC9GE749sSG1p37DzYTR63XaKj9LelRt3fFzB9izefXNFbFFs3J30i
-	 lk+o/8T/Ykp8tKNsw6h0+4Oq0M4p5vDPkl4oZCgkY36LZXlS+krFz+bHHFdC54Mr15CzC
-	 1Wna/VomLZhB1SGlgT0oPULi6PwrdX2UIBMX9CljUuqFPGcqbM0tzaKHjPwmXRaPdIQ==
+	bh=jzrz8U4HUXGk2+v2WTwGPFvFvTXlu11wN27GmLMBT94=;
+	b=gebPWgN6Duy2K3fBC+tKCz3HTy1KBFb+WwQHNijVyzt+f9D4gCAtnWg3ek0t0Gdrtb/X
+	 qb01nFG5A1GbG9dPzyvMGxl695dBIQgPlbipZ9Pru2sEETML8arpnaCWYeMCDMbJUS3ua
+	 WwYlmXzNpFsht6Z4BMkK4CDy83XHLTOsJn94yMDY7KtDRGs8Q9crgqn2vmj3GAWqv6Qwu
+	 DR48U5O0E/YaIKLIlbcbQay6wnZDcM9gsIzNkrwCbfil4GCVwSv3bCoL6bSW8sfYYD1og
+	 hrRBFw9p2hJ0Cz/Eenrhpc/l02acUXeiHdwCcQnS13ukkHGQM5h+3CkzTg7O5nZUmIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jfzyPCfJ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lKyeUcEi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C1A0606A339;
-	Thu, 10 Dec 2026 14:08:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DACD8606A33F;
+	Thu, 10 Dec 2026 14:08:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jfzyPCfJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28C171F00A12;
-	Thu, 10 Dec 2026 14:08:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lKyeUcEi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBBC41F00A07;
+	Thu, 10 Dec 2026 14:08:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911705;
-	bh=7NSWueZoVSOoiRSB3QfCklS0fWrMdJf4Z7fN+nOWYVk=;
+	s=korg; t=1796911708;
+	bh=jzrz8U4HUXGk2+v2WTwGPFvFvTXlu11wN27GmLMBT94=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jfzyPCfJORNnDOraTRZ77J0MizSHedrFt91Or4qwBg/vxBEmSsD19SmSv++h+uclu
-	 05q4NdTCn9DhYvNr/wIt15cc/4JfuNXHFvaQI0KrxdqhrIzDYer2QtHLuIdZhpVG47
-	 DjMIsGdW+H2cKJTp8CMDtihmtmOH3S1sSZHjCC44=
+	b=lKyeUcEiifsw4L5SlLGCRUemtui11xRHIuvg4k74goyQcGxb3N2uKMs26UYx4KWpU
+	 r+9l3+gmb/JK2SSxs/RPrCJOZMYDSky3cPiCdXSuynDaDxaM/UNgAz9LMni7NGzo/9
+	 YoxjYxyYgkYuw5iXKqnbjNxRAnbE65FhXiXn+guk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Boris Burkov <boris@bur.io>,
-	Filipe Manana <fdmanana@suse.com>,
-	David Sterba <dsterba@suse.com>,
+	Hiroaki Yamamoto <hrak1529@gmail.com>,
+	Ping-Ke Shih <pkshih@realtek.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 053/588] btrfs: fix barrier usage in btrfs_record_root_in_trans()
-Date: Thu, 10 Dec 2026 14:32:05 +0100
-Message-ID: <20261210134033.394418382@linuxfoundation.org>
+Subject: [PATCH 6.18 054/588] wifi: rtw88: Add BUFFALO WI-U3-866DHP to the USB ID list
+Date: Thu, 10 Dec 2026 14:32:06 +0100
+Message-ID: <20261210134033.419149247@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -69,63 +68,35 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Filipe Manana <fdmanana@suse.com>
+From: Hiroaki Yamamoto <hrak1529@gmail.com>
 
-[ Upstream commit 1b934cad5c0e025e85f76aafec6edf55795b5252 ]
+[ Upstream commit 8adb609f645b42148c14989066a971bbb5f3587e ]
 
-The barrier usage in btrfs_record_root_in_trans() is wrong, as the writer
-side, in record_root_in_trans(), sets BTRFS_ROOT_IN_TRANS_SETUP, does a
-write barrier and then sets the root's last transaction. This means the
-reader side must check the root's last transaction, issue a read barrier
-and then check for BTRFS_ROOT_IN_TRANS_SETUP. However, currently we issue
-a read barrier and then check the root's last transaction and the bit
-BTRFS_ROOT_IN_TRANS_SETUP, which can be problematic because the CPU is
-free to reorder the checks and the following can happen:
+BUFFALO WI-U3-866DHP (0411:03d0) is based on rtl8812bu. I locally tested
+this patch with a retail sample and it worked fine.
 
-1) Before reading the root's last_trans, it checks that
-   BTRFS_ROOT_IN_TRANS_SETUP is not set.
-
-2) A writer sets BTRFS_ROOT_IN_TRANS_SETUP, does smp_wmb() and updates
-   the root's last_trans.
-
-3) The reader then sees the root's last_trans matches the current
-   transaction and falsely concludes the root setup is completes and
-   returns without waiting for the writer task to complete the setup
-   (calling btrfs_init_reloc_root()).
-
-So fix the reading ordered as previously described: check the root's
-last_trans, issue read barrier and then check BTRFS_ROOT_IN_TRANS_SETUP
-(the reverse of what the writer side does).
-
-Assisted-by: LLM
-Reviewed-by: Boris Burkov <boris@bur.io>
-Signed-off-by: Filipe Manana <fdmanana@suse.com>
-Signed-off-by: David Sterba <dsterba@suse.com>
+Signed-off-by: Hiroaki Yamamoto <hrak1529@gmail.com>
+Acked-by: Ping-Ke Shih <pkshih@realtek.com>
+Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
+Link: https://patch.msgid.link/20251031111641.33653-1-hrak1529@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/btrfs/transaction.c | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ drivers/net/wireless/realtek/rtw88/rtw8822bu.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/fs/btrfs/transaction.c b/fs/btrfs/transaction.c
-index 32835d0271be9..2c7ee2451f45a 100644
---- a/fs/btrfs/transaction.c
-+++ b/fs/btrfs/transaction.c
-@@ -508,10 +508,11 @@ int btrfs_record_root_in_trans(struct btrfs_trans_handle *trans,
- 	 * see record_root_in_trans for comments about IN_TRANS_SETUP usage
- 	 * and barriers
- 	 */
--	smp_rmb();
--	if (btrfs_get_root_last_trans(root) == trans->transid &&
--	    !test_bit(BTRFS_ROOT_IN_TRANS_SETUP, &root->state))
--		return 0;
-+	if (btrfs_get_root_last_trans(root) == trans->transid) {
-+		smp_rmb();
-+		if (!test_bit(BTRFS_ROOT_IN_TRANS_SETUP, &root->state))
-+			return 0;
-+	}
- 
- 	mutex_lock(&fs_info->reloc_mutex);
- 	ret = record_root_in_trans(trans, root, 0);
+diff --git a/drivers/net/wireless/realtek/rtw88/rtw8822bu.c b/drivers/net/wireless/realtek/rtw88/rtw8822bu.c
+index 44e28e583964c..2769b86ce1b2a 100644
+--- a/drivers/net/wireless/realtek/rtw88/rtw8822bu.c
++++ b/drivers/net/wireless/realtek/rtw88/rtw8822bu.c
+@@ -79,6 +79,8 @@ static const struct usb_device_id rtw_8822bu_id_table[] = {
+ 	  .driver_info = (kernel_ulong_t)&(rtw8822b_hw_spec) }, /* D-Link DWA-T185 rev. A1 */
+ 	{ USB_DEVICE_AND_INTERFACE_INFO(0x0411, 0x03d1, 0xff, 0xff, 0xff),
+ 	  .driver_info = (kernel_ulong_t)&(rtw8822b_hw_spec) }, /* BUFFALO WI-U2-866DM */
++	{ USB_DEVICE_AND_INTERFACE_INFO(0x0411, 0x03d0, 0xff, 0xff, 0xff),
++	  .driver_info = (kernel_ulong_t)&(rtw8822b_hw_spec) }, /* BUFFALO WI-U3-866DHP */
+ 	{},
+ };
+ MODULE_DEVICE_TABLE(usb, rtw_8822bu_id_table);
 -- 
 2.53.0
 
