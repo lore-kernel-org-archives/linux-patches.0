@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916499;
-	b=I0H/DvKXlzBPNPjMVXAFGd+eQRPIuH94fgp4/RZdY7KWxX3IfeVQ1zbI+fXOqT+CsRfB
-	 +clNYZS769h6iSsukXLvziobGyunO8qqDiZCrzunBc+Uh9YBaqOZbxQ0Dl4BbtyRlzh8m
-	 PjvX3Cb1k63OgAi+beabjURETf7QkidrXekb9MkWhLXoEfvWWph3daALr/igkDQhFNt6t
-	 K0Yu+kRwyZxnUk/pRBHxVMXUIXbeJgysXfcUWXR3p49+U0XiK/nuM/TGAIcj1qKTq7qWa
-	 Q9U2Cs2a3iQRZSgznfPzyO9QxJ4s8exESpMJVtLAfpO5t2ZP5+Wjp4pRM85CYfl7+Aw==
+	t=1796916502;
+	b=FUc7zx09ORKElybBEtDuzdyIs5t41mKuWYo2XrohCn5wrFO7T8skAUCh5lNUi5s0vSgI
+	 9brQp5obrLypmffCunQvT0Q5kGDDKXXMaa2Gig/+P9NWqIG1GJF/tI/myRjRYuT7K4zCC
+	 7ttx7I7fE29jOHxF7W2BGTTgCg8Yy3f8nq5+PTu3/2IVu7FDfWe3sVq8mvABRltkAf6BG
+	 J9lfv6fc9euWqKAtRmc06d5fEliUwg6JuEUqh68xGaiqW0uSOGvvuU3FLkytXHOiLSurR
+	 E4/EXTKJLLdtS1FtUOqvp68P5qGz88fMBzryxpU/LLu7hYU4sy9L4KnY4YQCuCQw5Cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916499;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916502;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=gOYyKCEE+UtXGN+naEBNQa+oTgB654nIn59qmaiaxiU=;
-	b=euSBBnxU3LV7NsZA0mfZNNd8ZsCsvE9vfn0ej/P6/xsS6+WHbQPJ9njb3X+FrdMQ1Ln3
-	 ysIvEM6Kwz/EatOT2v5b1acE+nxvXL1R6GBlYeOwEwd7K4DF4vKJX9tMO5UgVvX1VneIt
-	 y05RvgYUj9qnOwd9+J1Y2ndGPkmfTAX3kcFSNTda02ZnsT3ojZGO4mmHWxH/Vds39FcRP
-	 /J9ZuXqSWKjVrfWUP6g+2Gt1/h1hkmshlzNeZu6HibnItPorCdQGYZO715eQdU7AnpvyF
-	 mTmSu4uGO39ehMjoxD18uFW/6aIf6SqfPDJQ+6o609/d/8NW+ioBOYAxIZa6UCOaLRA==
+	bh=tkirqwMsttiYjhok1yvj6Ik5ySDQsTmnDWwPSjZftd8=;
+	b=FqFsWdjLvcQaEJTBNigpfC0w/ugpv+xn7ahNT7LYSFyZlH42PSxm5ko3gk4ORrUtKUb0
+	 eK0nSoWmceQXtIxW3ZJEE1n+RmYZDOqsjffqya+WDEmYiDumNl9ThlsL0v4Geod/k6b3E
+	 Q9/TfFl5aQ43ODbtty0F78RTUULucbXOcPd0DY1KIcT8KZg/XGSa560JfBaytCxCg2Etb
+	 buPH63FG+wfpnF6SephWO0uwQgdHsriswC/tVCEu2qps6L4tGGlMds1bfHPLF+sBsrBbA
+	 ZuPhi+ouc//eQ2vLX22/b2WjppW8AKB2PEnkIum9qRQ8L6cfcKketJCzHUlhGdp7kiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W50n9b22;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="A/6VAt1x";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14995606A329;
-	Thu, 10 Dec 2026 15:28:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFF07606A31D;
+	Thu, 10 Dec 2026 15:28:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W50n9b22
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66C521F00936;
-	Thu, 10 Dec 2026 15:28:18 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=A/6VAt1x
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 494E01F00A06;
+	Thu, 10 Dec 2026 15:28:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916498;
-	bh=gOYyKCEE+UtXGN+naEBNQa+oTgB654nIn59qmaiaxiU=;
+	s=korg; t=1796916501;
+	bh=tkirqwMsttiYjhok1yvj6Ik5ySDQsTmnDWwPSjZftd8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=W50n9b22UI9oeTSJwsYrWYffUXAaaeIUcXL7dvANo4qdMjtQHz3N3/5tKD2K1M8LI
-	 RBg5QfM2ZtvOKBNvJpCxcxZWS67+FLyN2fh2gKaKhht21o6LGdFaX5iRsX/Ed/UJ2I
-	 7mnB2xzDoLSdEIZ65AQtRGwwKbcwP065sxEJ4VU0=
+	b=A/6VAt1xQR7vLoGmU3WVCcH5xJFZKorJmgjtMUpxmR1oZkiA2PA2wGktkQzlECjgN
+	 UkAGjQdBc18+nYzqgLscONspb+YZon65jMx4go+F5iZorhqZYsfYLPlZyx7wGNoaOD
+	 TEtju/uvkrbXhLbZV6PNze374qymsvCOWiOu/XGs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Qu Wenruo <wqu@suse.com>,
-	Filipe Manana <fdmanana@suse.com>,
-	David Sterba <dsterba@suse.com>,
+	Tariq Toukan <tariqt@nvidia.com>,
+	Gal Pressman <gal@nvidia.com>,
+	Cosmin Ratiu <cratiu@nvidia.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 358/502] btrfs: fix race between concurrent sync direct IO writes
-Date: Thu, 10 Dec 2026 14:38:26 +0100
-Message-ID: <20261210134032.660052907@linuxfoundation.org>
+Subject: [PATCH 6.6 349/502] net/mlx5e: SHAMPO: Do not merge packets with different kTLS RX state
+Date: Thu, 10 Dec 2026 14:38:17 +0100
+Message-ID: <20261210134032.425285725@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -69,82 +70,61 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Filipe Manana <fdmanana@suse.com>
+From: Tariq Toukan <tariqt@nvidia.com>
 
-[ Upstream commit ad4bb983915d8588dc9dd3aeb60cf58aff574e3b ]
+[ Upstream commit e421df3c838692c0c3503768ec3c9183f6df77aa ]
 
-If we have a direct IO write within i_size, we lock the inode's VFS lock
-in shared mode, which allows for concurrent direct IO writes within
-different ranges of the file, which is an important optimization for many
-applications such as databases.
+HW-GRO (SHAMPO) sessions are not terminated by HW when the kTLS RX
+offload indication in the CQE changes. The driver applies the offload
+metadata of the first packet in the session only, so ciphertext and
+plaintext can end up in the same skb under a single skb->decrypted
+indication, and resync requests carried by non-first packets are lost.
 
-However if we have a sync direct IO write within i_size, it locks the
-inode in shared mode and then enters fsync through the call to the
-iomap_dio_complete() function from iomap using the shared lock. This
-means that if we have another concurrent direct IO write that locks the
-inode in shared mode and the fsync is in fast mode (the inode flag
-BTRFS_INODE_NEEDS_FULL_SYNC is not set), the fsync does not wait for
-the ordered extent created by the concurrent direct IO write to complete
-before logging its extent map. The fsync code relies on direct IO writes
-to create ordered extents and wait for their IO to finish while holding
-the inode's lock, while the fsync should hold the inode lock in exclusive
-mode. This means that this race can end up persisting a log tree with
-file extent items that point to extents that were not yet written when
-the log is synced.
+Do not merge a CQE whose decryption state differs from skb->decrypted,
+which the first packet of the session sets. Never merge a CQE that
+carries a resync request or a TLS error, so that each of them starts a
+session and is handled.
 
-Fix this by always taking the inode lock in exclusive mode if we have a
-sync write.
+The failure was reproduced on ConnectX-7 with HW GRO and kTLS RX offload
+on and 0.3% loss added by netem on the sender's egress: TlsDecryptError
+increased and the receiving sockets failed with EBADMSG. With this
+patch, TlsDecryptError stays 0.
 
-This issue was identified by Sashiko in the link below, which identifies
-two different races between direct IO writes and fsync. The race fixed
-here is the second case identified by Sashiko in the link below. The first
-race is already being fixed in a separate patch from Josef.
-
-Link: https://sashiko.dev/#/bug/linux-ee047626-2fa7-46d5-b543-861136993fc7
-Fixes: 939b656bc8ab ("btrfs: fix corruption after buffer fault in during direct IO append write")
-Reviewed-by: Qu Wenruo <wqu@suse.com>
-Signed-off-by: Filipe Manana <fdmanana@suse.com>
-Signed-off-by: David Sterba <dsterba@suse.com>
-[ sashal: Applied the upstream hunks unchanged to btrfs_direct_write() in its original source file. ]
+Fixes: 92552d3abd32 ("net/mlx5e: HW_GRO cqe handler implementation")
+Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
+Reviewed-by: Gal Pressman <gal@nvidia.com>
+Reviewed-by: Cosmin Ratiu <cratiu@nvidia.com>
+Link: https://patch.msgid.link/20261118144042.1916204-1-tariqt@nvidia.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+[ sashal: Moved the TLS check from the SHAMPO merge helper into the receive handler, where it uses skb->decrypted directly. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/btrfs/file.c | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
+ drivers/net/ethernet/mellanox/mlx5/core/en_rx.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/fs/btrfs/file.c b/fs/btrfs/file.c
-index 7fce2f0d04207..729df45bc5e47 100644
---- a/fs/btrfs/file.c
-+++ b/fs/btrfs/file.c
-@@ -1444,9 +1444,13 @@ static ssize_t btrfs_direct_write(struct kiocb *iocb, struct iov_iter *from)
- 	 * If the write DIO is within EOF, use a shared lock and also only if
- 	 * security bits will likely not be dropped by file_remove_privs() called
- 	 * from btrfs_write_check(). Either will need to be rechecked after the
--	 * lock was acquired.
-+	 * lock was acquired. Also if this is a sync write we will need to fsync
-+	 * and therefore we must lock in exclusive mode, otherwise we would race
-+	 * with other concurrent DIO writes and the fsync would not wait for
-+	 * their ordered extent to finish IO before logging the new extent maps.
- 	 */
--	if (iocb->ki_pos + iov_iter_count(from) <= i_size_read(inode) && IS_NOSEC(inode))
-+	if (iocb->ki_pos + iov_iter_count(from) <= i_size_read(inode) &&
-+	    IS_NOSEC(inode) && !iocb_is_dsync(iocb))
- 		ilock_flags |= BTRFS_ILOCK_SHARED;
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
+index 5df1ec397ddac..566188bf3c63a 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
+@@ -2383,6 +2383,18 @@ static void mlx5e_handle_rx_cqe_mpwrq_shampo(struct mlx5e_rq *rq, struct mlx5_cq
  
- relock:
-@@ -1461,6 +1465,13 @@ static ssize_t btrfs_direct_write(struct kiocb *iocb, struct iov_iter *from)
- 		goto relock;
- 	}
+ 	stats->gro_match_packets += match;
  
-+	/* Sync writes must use exclusive locking, see the comment above. */
-+	if ((ilock_flags & BTRFS_ILOCK_SHARED) && iocb_is_dsync(iocb)) {
-+		btrfs_inode_unlock(BTRFS_I(inode), ilock_flags);
-+		ilock_flags &= ~BTRFS_ILOCK_SHARED;
-+		goto relock;
-+	}
++#ifdef CONFIG_MLX5_EN_TLS
++	if (*skb && match) {
++		u8 tls_offload = get_cqe_tls_offload(cqe);
 +
- 	err = generic_write_checks(iocb, from);
- 	if (err <= 0) {
- 		btrfs_inode_unlock(BTRFS_I(inode), ilock_flags);
++		/* Only the first CQE sets skb->decrypted and handles TLS
++		 * resync requests and errors.
++		 */
++		if (unlikely(tls_offload > CQE_TLS_OFFLOAD_DECRYPTED) ||
++		    (tls_offload == CQE_TLS_OFFLOAD_DECRYPTED) != (*skb)->decrypted)
++			match = false;
++	}
++#endif
+ 	if (*skb && (!match || !(mlx5e_hw_gro_skb_has_enough_space(*skb, data_bcnt)))) {
+ 		match = false;
+ 		mlx5e_shampo_flush_skb(rq, cqe, match);
 -- 
 2.53.0
 
