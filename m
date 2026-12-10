@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917298;
-	b=F0ryh4AnHaRZgCAIJObaAapgOgyNqHX9BV7VdA+NVGn4lhrCy/MBL3iJzu7O7hi/2M3R
-	 EFucfE08hXdyOReDh5zCQ6ZsU3mcfKug4Jds1tjKrtV0S+ksb7QZZWaDGj5uw2qapktWh
-	 xEWGZ8sHrjQeTX+V9MIOkr4e+5lbvWgdTGpIVrQ99uMihkkTtcf63gn7atGUB8nmk6rPi
-	 cDcliqc/ImcW8S8X3lGxc23cUGizhdSknGxRMGpV4w7b95RR/16AMZZWYKwcQ8adjfLWa
-	 Zev1EY2XSaDkfB0k7AmAu6FhgDCPdwGH78SwdqULo8YThLD3K6f6KGqpdZlsi/cfhtw==
+	t=1796917301;
+	b=HyHbZt4py5nv3MagXdvfOaLCk7jCqIVFpm1ORtNIps5TkUKIBAnQ9L2hBOKSDIEf04wU
+	 uCLgMX0rau/Me2yYaiNG53PoAV0B/Kx4A1nnIXQi2vq8mlB8c2DqHtfcw5Sr16KCfaTG/
+	 HAwvBSOBjjOa6/SZGYOkQ2sKJkhq4acR/kpisv1B94UejC1ivUObB12NzZ+1A9bVTWhqe
+	 IUqnEa4fUzNIwXpy6oP7UPu3AlukEN5v3JB/M2y/XbDnWt5Z8kqbLXVqajzCMOmjEtnQu
+	 c2ee3x7utianTg3iT+lOC5qTdvGV5mfcep2WqjfbCKKYoPX6Fmv5pehmoZB07qFwCug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917298;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917301;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=j2/tq88ecU9q5NIt18UoIDhyE8WXi9+RK94DoD2BsH0=;
-	b=w5Ui0Qr4Q7qj9H3tt9TtziH9W7xeX+EJSgJeg8xzfVmvuBnyeyYAfw/sLIG99NnYhffl
-	 8dj7o4I8KXngN6Dd378zhooHMmgFjLzkxetTU0PkXvSfb+2gysQZc1IoE97nObTk8fCDj
-	 5QndQaIhhkbXb+SZeC0P2kZaM0P4FMDnGW2IErl5VIbagS3W3t9sl5xlSpFH+bJVf9mxU
-	 AOu+d5x57U5FkPBSrR5Ovl5SU6ChoiRDQhsEJXKsd18S0rdhTaR9nBJ8DOLpVE3Fd1klq
-	 J3uzhKpTY0zlgohHXLoz18490ExHW9HXlx/rftCMwW0SmFOFf5d3zJiJzLWOy4n3INw==
+	bh=gA127i/oD0oVD/pXpREaoTh3vnM9JDZyS73eBdOKAiY=;
+	b=ahl/789T8pY4csmhDTn2dG44XVpdQDSpgHoQPKNnx7WAprxcK+1Blf1njiGTxrZ5w+bR
+	 hcsb+SaE4VSgIlQXJAAeqSe0zxQ8Nsfg+zTgZhvkWjEJK2WsCmXl6BcE12/TIRd0hX78M
+	 x5PXSrNIam+C6TnNMT3U+ROjxYFtCMNfDYmZlyM1D1FRWXcu/p2jBQIntJzT+pk/3gQ1l
+	 Tg6EJ4z5wkcLQNA39B2ZP9Np0Ku4jBmSP8ViAE5QPOjJMM4shfBfeEb4XQjHIqmWGCkZE
+	 yVGwDHJ6PRW5t+/XHzUV7LtZ9JWpDvaD7SclJh1Ut+dnIF4AeOx/TUyprVRsqDnO/Fw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2RZwNqqI;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=trwUV3gT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72E40606A327;
-	Thu, 10 Dec 2026 15:41:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E594606A31D;
+	Thu, 10 Dec 2026 15:41:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2RZwNqqI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3A491F00936;
-	Thu, 10 Dec 2026 15:41:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=trwUV3gT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7564C1F0092B;
+	Thu, 10 Dec 2026 15:41:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917298;
-	bh=j2/tq88ecU9q5NIt18UoIDhyE8WXi9+RK94DoD2BsH0=;
+	s=korg; t=1796917301;
+	bh=gA127i/oD0oVD/pXpREaoTh3vnM9JDZyS73eBdOKAiY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=2RZwNqqIvRN3Belv3uifEQA5s4ZcxEkDyMzNr2/E81AOniRRG8UbgIWZljQrvB/6L
-	 zFaYuTX+EmxiXiHCpp9DSCMlUEY5GX/alUNcrhDe4KRxAhSuYiO+QPssg9QGAlrfpg
-	 5wppZMlRmfpMHLS1/kd1fv4shhGiHfv9Dx2g0irU=
+	b=trwUV3gTf2/m2IX2ES9UWABYOVBLihfEHI8ByM85eEL4w3yKYA0ov5DoZ3cn0MYcg
+	 RUnP/SplOOaqdyJcvcEXVrU4ZVEP2MOkRJnrCY3Oe6iiyOvtimZnh9Wq7BwZ+KknK2
+	 UYs+110V/PLdb3TLcAGsBrHyjVawDwKYsjLX4dwU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Amir Tzin <amirtz@nvidia.com>,
-	Shay Drori <shayd@nvidia.com>,
-	Tariq Toukan <tariqt@nvidia.com>,
-	Willem de Bruijn <willemb@google.com>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 179/443] net/mlx5: Fix left shift overflow calculating sf_bar_length
-Date: Thu, 10 Dec 2026 14:36:22 +0100
-Message-ID: <20261210134024.848691752@linuxfoundation.org>
+Subject: [PATCH 6.1 180/443] drm/bridge: lt9611uxc: read the flash back in read mode
+Date: Thu, 10 Dec 2026 14:36:23 +0100
+Message-ID: <20261210134024.876606211@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -70,63 +68,41 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Amir Tzin <amirtz@nvidia.com>
+From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-[ Upstream commit 0f8829325889c7d2a600f2fcc8b4b89085139eec ]
+[ Upstream commit 4b11f7eec892cbe1cf8cf45df3cfa6f16cd163e1 ]
 
-If the log_min_sf_size firmware capability is >= 20, the calculation of
-sf_bar_length overflows [1]. Use BIT_ULL which cast the calculation to
-unsigned long long.
+After flashing the firmware the driver reads the flash back to verify
+it, but the read-back never switches the flash controller from the
+write setup (0x5e = 0xdf) to reading (0x5e = 0x5f), so the data it
+gets does not match what is in the flash. On an SM8350-HDK the
+read-back differed from the image although the bridge came up with
+the new firmware afterwards.
 
-[1]
-[] ------------[ cut here ]------------
-[] UBSAN: shift-out-of-bounds in
-   drivers/net/ethernet/mellanox/mlx5/core/sf/dev/dev.c:346:27
-[] shift exponent 34 is too large for 32-bit type 'int'
-[] Tainted: [O]=OOT_MODULE, [E]=UNSIGNED_MODULE
-[] Hardware name: Nvidia BlueField-4/BlueField-4, BIOS 26.07.3 20260708
-[] Workqueue: events work_for_cpu_fn
-[] Call trace:
-[] show_stack+0x24/0x50 (C)
-[]  dump_stack_lvl+0x80/0x140
-[]  dump_stack+0x1c/0x38
-[]  __ubsan_handle_shift_out_of_bounds+0x154/0x260
-[]  mlx5_sf_dev_table_create+0x4e0/0x4f0 [mlx5_core]
-[]  mlx5_load+0x108/0x3e0 [mlx5_core]
-[]  mlx5_init_one_devl_locked+0x3d0/0x820 [mlx5_core]
-[]  probe_one+0x444/0x618 [mlx5_core]
-[]  local_pci_probe+0x4c/0xe0
-[]  work_for_cpu_fn+0x28/0x58
-[]  process_one_work+0x178/0x430
-[]  worker_thread+0x310/0x430
-[]  kthread+0x114/0x130
-[]  ret_from_fork+0x10/0x20
-[] ---[ end trace ]---
+Set 0x5e to 0x5f before each page read, as the vendor driver does.
 
-Fixes: 90d010b8634b ("net/mlx5: SF, Add auxiliary device support")
-Signed-off-by: Amir Tzin <amirtz@nvidia.com>
-Reviewed-by: Shay Drori <shayd@nvidia.com>
-Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
-Link: https://patch.msgid.link/20261126210849.766754-1-tariqt@nvidia.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Fixes: 0cbbd5b1a012 ("drm: bridge: add support for lontium LT9611UXC bridge")
+Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Reviewed-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
+Link: https://patch.msgid.link/20261125-b4-lt9611uxc-fw-verify-v1-1-7aed8dec8018@oss.qualcomm.com
+Signed-off-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/mellanox/mlx5/core/sf/dev/dev.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/gpu/drm/bridge/lontium-lt9611uxc.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/sf/dev/dev.c b/drivers/net/ethernet/mellanox/mlx5/core/sf/dev/dev.c
-index dfa1dbe0170df..f7e952302fa6d 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/sf/dev/dev.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/sf/dev/dev.c
-@@ -302,7 +302,7 @@ void mlx5_sf_dev_table_create(struct mlx5_core_dev *dev)
- 
- 	table->nb.notifier_call = mlx5_sf_dev_state_change_handler;
- 	table->dev = dev;
--	table->sf_bar_length = 1 << (MLX5_CAP_GEN(dev, log_min_sf_size) + 12);
-+	table->sf_bar_length = BIT_ULL(MLX5_CAP_GEN(dev, log_min_sf_size) + 12);
- 	table->base_address = pci_resource_start(dev->pdev, 2);
- 	xa_init(&table->devices);
- 	mutex_init(&table->table_lock);
+diff --git a/drivers/gpu/drm/bridge/lontium-lt9611uxc.c b/drivers/gpu/drm/bridge/lontium-lt9611uxc.c
+index e9162125382f5..784266defe51e 100644
+--- a/drivers/gpu/drm/bridge/lontium-lt9611uxc.c
++++ b/drivers/gpu/drm/bridge/lontium-lt9611uxc.c
+@@ -687,6 +687,7 @@ static void lt9611uxc_firmware_write_page(struct lt9611uxc *lt9611uxc, u16 addr,
+ static void lt9611uxc_firmware_read_page(struct lt9611uxc *lt9611uxc, u16 addr, char *buf)
+ {
+ 	struct reg_sequence seq_read_page[] = {
++		REG_SEQ0(0x805e, 0x5f),
+ 		REG_SEQ0(0x805a, 0xa0),
+ 		REG_SEQ0(0x805a, 0x80),
+ 		REG_SEQ0(0x805b, (addr >> 16) & 0xff),
 -- 
 2.53.0
 
