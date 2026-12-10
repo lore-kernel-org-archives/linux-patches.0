@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917905;
-	b=QQm458+M9VV/jEFqpOkMNWJJDC+8uf4dhPReXUQifeXqLCuKbG4jdV4ikKqeIsbjm4Ol
-	 I3kBMwlYA278c8ypTUDamMB+r/H5A3ud+Ju07Q1dNRiR3muwXoUDHKRyugMfgVYmtF8g/
-	 4S9o21mSGHQJN8p62ITryWAM+ZqEexX5BsA5615mFBittZcPRoz00krv58x8pDcndHsYi
-	 1mFr31bJGEVBqyIvvjcWrfVYpqJmAiON3vK9fffvLclvCKI+cbuHqzPnJiSjrXERFd0mp
-	 cNTceZs98j3bgMn46JJ/vzMVxOyXA8cTtyHGne9xosc4TnQDpnYTnABxlr2snbwhi7Q==
+	t=1796917908;
+	b=YpyVm/puDi7aqUBR5qGhEfjfDH3vYtCq9TJqoelvKb+KpIXE8L8x9XZYQwAW2FGYHNBl
+	 PvDTsIsaCxzUAhpmYlpapUHpycyBUM+o7NnK+0ePBO+dhPOSZYCk3yYX+dTbu9Wfxxh4Y
+	 oiTLmrHPX16xDAhzIs26fi7snykxrCcewjGQlohaIwuwSw4HYKyB1aNRxvNZWLuAGgYHl
+	 hoVP6vTyT0aVPXG1tjsnsWfQ+bpgz5uE/VyX8nlUfoLL10OH+i/7EKNp3ZOx0H6ydKV2W
+	 E5szIaiqgCpdxvmuJvgJdoIiy8wbRTz0TMow6T+PCgcLTbn9HN7joH0bqEiPqfI0qzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917905;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917908;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=T0i/Q6hWQAmqZ2+f8Yv6+9n2wxgKPQY2p7QcUwP3h08=;
-	b=up1J/AG1onEFAKDhTQqO4AkF5W0m8hzwVysaJyCMTuak+UGvQUf3Oyu0tfoJWvY7OuOS
-	 lnx4BMKRCc3FocuiQzrcQrirCBJ1x62RlTRXrLv9HmVSgNkpJw0emwWWUQALotpVFNEoC
-	 jvDxEn+HU6LpI4Sa5N80m8Talz+fk8XSbtYr3/u7RknaBxhI0zYmpPGREfirSnxCwbC2f
-	 8WYZl25icvaavS0qaehjA2b2nHZfxcz4TSj4hgWk9jHm7UL0YL4j7ENRVorm2Gqn1ejKe
-	 QXQejJDSqNa9cP2Lp3kXcphzZjKPVlgni3iyUcyW2zmowa5EySehnYIEcjaHpHs0Q4A==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=qSX83Sn8hJ/txugL8Jb9pdR67WCI+vK1aFHCoWlui+Y=;
+	b=NWya5wgXvLA2qtgk8qmKHLIeq/46wfNTYZZF06U3IylG00Zj9LUvhij4dahuiZjAo57w
+	 cOgfUaWrdeM3tdQAtOATmPV3h6gdZwpsdlwnEj/z27ZcD4fYAt1vBTQnEuSjhrXUlnpHP
+	 S/Ps8HWX1nKyicJmge3/ZFSm3aLNXrTZTwSPR9n50+GYmCXzUr9usKlb1jKeUTC7Oggfv
+	 mkH5g3nJiciPLO67FoInILA/3K+TkwkDSS7TKw+U8X12jufIWTOtWqAEcpimJoNE0j+ug
+	 /SRTjdMqYOe6bU/EV7mVsYJB33mNlAXMBottqEzE+EIdZNRmyqc8+c2DheuZyIzMjCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GmAuHFOr;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Uf9EV5/T";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C419606A31A;
-	Thu, 10 Dec 2026 15:51:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 949A3606A31D;
+	Thu, 10 Dec 2026 15:51:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GmAuHFOr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC3DB1F0092B;
-	Thu, 10 Dec 2026 15:51:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Uf9EV5/T
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92ECF1F00936;
+	Thu, 10 Dec 2026 15:51:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917905;
-	bh=T0i/Q6hWQAmqZ2+f8Yv6+9n2wxgKPQY2p7QcUwP3h08=;
+	s=korg; t=1796917908;
+	bh=qSX83Sn8hJ/txugL8Jb9pdR67WCI+vK1aFHCoWlui+Y=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GmAuHFOrm7XoQ24hDQOMrL99yRI6IgC36OqPX8N6HUodnDyGJZm2RkQ3fURdbLnVf
-	 xBeqZ5C1WT8YrAy0Lf+DMerl56o77ip2Z6qEGD3cZmvOBr4A0HbKWdPeHNPOxMj5Ka
-	 iPSpO/hrEPFVJ3t5NolsNE17qgGFAUlIB9k3T/SA=
+	b=Uf9EV5/TxAKiFs9qFIwS5l03aXg2AKmfiAL6B90Kccs2YGT4vrdeISoPDFGucsEYg
+	 2NInRAdlRDJQBNXE093zVd6kk+TTuK3iTm+FIZYb4UKb7JX1ykoVQrdqoreyMPvxme
+	 ZG3L+unlxqqZljmCwMp3MAJNxLpPzLAbQ9tCuj2E=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jeff Layton <jlayton@kernel.org>,
-	Chuck Lever <chuck.lever@oracle.com>,
+	Iago Toral Quiroga <itoral@igalia.com>,
+	=?UTF-8?q?Ma=C3=ADra=20Canal?= <mcanal@igalia.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 393/443] nfsd: only check RPC_SIGNALLED() when restarting rpc_task
-Date: Thu, 10 Dec 2026 14:39:56 +0100
-Message-ID: <20261210134030.523934525@linuxfoundation.org>
+Subject: [PATCH 6.1 357/443] drm/vc4: Look up the async page flip fence before committing the flip
+Date: Thu, 10 Dec 2026 14:39:20 +0100
+Message-ID: <20261210134029.586076913@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -62,73 +62,126 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.1-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Jeff Layton <jlayton@kernel.org>
+From: Maíra Canal <mcanal@igalia.com>
 
-[ Upstream commit f049911b5b98feceb949430f33fb5d2c9c55833c ]
+[ Upstream commit f9fc6da01a290609428d308033143f1d96ab658f ]
 
-nfsd4_cb_sequence_done() currently checks RPC_SIGNALLED() when
-processing the compound and releasing the slot. If RPC_SIGNALLED()
-returns true, then that means that the client is going to be torn down.
+vc4_async_page_flip_common() ignores dma_resv_get_singleton() failures.
+By then the plane state already points at the new framebuffer, so the
+flip is never completed. So, its state leaks, the vblank reference is
+never dropped and the event is never sent.
 
-Don't check RPC_SIGNALLED() after processing a successful reply. Check
-it only before restarting the rpc_task. If it returns true, then requeue
-the callback instead of restarting the task.
+Look up the fence before changing any state, so the error can be properly
+returned to userspace.
 
-Also, handle rpc_restart_call() and rpc_restart_call_prepare() failures
-correctly, by requeueing the callback.
-
-Signed-off-by: Jeff Layton <jlayton@kernel.org>
-Signed-off-by: Chuck Lever <chuck.lever@oracle.com>
-Stable-dep-of: 01c5d5f58a5d ("nfsd: RCU-protect cl_cb_session to fix use-after-free on session teardown")
+Cc: stable@vger.kernel.org
+Fixes: d19e00ee06a9 ("drm/vc4: crtc: Fix out of order frames during asynchronous page flips")
+Reviewed-by: Iago Toral Quiroga <itoral@igalia.com>
+Link: https://patch.msgid.link/20261114-vc4-async-flip-fixes-v2-3-d33cbe99ed5d@igalia.com
+Signed-off-by: Maíra Canal <mcanal@igalia.com>
+[ sashal: Adapted the ordered workqueue change to the existing VC4 sequence-number and VC5 DMA-fence callbacks. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/nfsd/nfs4callback.c | 18 ++++++++++--------
- 1 file changed, 10 insertions(+), 8 deletions(-)
+ drivers/gpu/drm/vc4/vc4_crtc.c | 48 ++++++++++++++++++----------------
+ 1 file changed, 25 insertions(+), 23 deletions(-)
 
-diff --git a/fs/nfsd/nfs4callback.c b/fs/nfsd/nfs4callback.c
-index c913148d07d23..c8c3a03297a98 100644
---- a/fs/nfsd/nfs4callback.c
-+++ b/fs/nfsd/nfs4callback.c
-@@ -1205,8 +1205,8 @@ static bool nfsd4_cb_sequence_done(struct rpc_task *task, struct nfsd4_callback
- 		goto requeue;
- 	case -NFS4ERR_DELAY:
- 		cb->cb_seq_status = 1;
--		if (!rpc_restart_call(task))
--			goto out;
-+		if (RPC_SIGNALLED(task) || !rpc_restart_call(task))
-+			goto requeue;
- 		rpc_delay(task, 2 * HZ);
- 		return false;
- 	case -NFS4ERR_BADSLOT:
-@@ -1226,14 +1226,16 @@ static bool nfsd4_cb_sequence_done(struct rpc_task *task, struct nfsd4_callback
- 	nfsd41_cb_release_slot(cb);
- 	dprintk("%s: freed slot, new seqid=%d\n", __func__,
- 		session->se_cb_seq_nr);
+diff --git a/drivers/gpu/drm/vc4/vc4_crtc.c b/drivers/gpu/drm/vc4/vc4_crtc.c
+index 736c0697e57c6..9b0ebe2f80afa 100644
+--- a/drivers/gpu/drm/vc4/vc4_crtc.c
++++ b/drivers/gpu/drm/vc4/vc4_crtc.c
+@@ -891,38 +891,19 @@ static void vc4_async_page_flip_fence_complete(struct dma_fence *fence,
+ 	dma_fence_put(fence);
+ }
+ 
+-static int vc4_async_set_fence_cb(struct drm_device *dev,
+-				  struct vc4_async_flip_state *flip_state)
++static void vc4_async_set_fence_cb(struct dma_fence *fence,
++				   struct vc4_async_flip_state *flip_state)
+ {
+-	struct drm_framebuffer *fb = flip_state->fb;
+-	struct drm_gem_dma_object *dma_bo = drm_fb_dma_get_gem_obj(fb, 0);
+-	struct vc4_dev *vc4 = to_vc4_dev(dev);
+-	struct dma_fence *fence;
+-	int ret;
 -
--	if (RPC_SIGNALLED(task))
--		goto requeue;
--out:
- 	return ret;
- retry_nowait:
--	rpc_restart_call_prepare(task);
--	goto out;
-+	/*
-+	 * RPC_SIGNALLED() means that the rpc_client is being torn down and
-+	 * (possibly) recreated. Requeue the call in that case.
-+	 */
-+	if (!RPC_SIGNALLED(task)) {
-+		if (rpc_restart_call_prepare(task))
-+			return false;
+-	if (!vc4->is_vc5) {
+-		struct vc4_bo *bo = to_vc4_bo(&dma_bo->base);
+-
+-		return vc4_queue_seqno_cb(dev, &flip_state->cb.seqno, bo->seqno,
+-					  vc4_async_page_flip_seqno_complete);
+-	}
+-
+-	ret = dma_resv_get_singleton(dma_bo->base.resv, DMA_RESV_USAGE_READ, &fence);
+-	if (ret)
+-		return ret;
+-
+ 	/* If there's no fence, complete the page flip immediately */
+ 	if (!fence) {
+ 		vc4_async_page_flip_fence_complete(fence, &flip_state->cb.fence);
+-		return 0;
++		return;
+ 	}
+ 
+ 	/* If the fence has already been completed, complete the page flip */
+ 	if (dma_fence_add_callback(fence, &flip_state->cb.fence,
+ 				   vc4_async_page_flip_fence_complete))
+ 		vc4_async_page_flip_fence_complete(fence, &flip_state->cb.fence);
+-
+-	return 0;
+ }
+ 
+ static int
+@@ -932,13 +913,27 @@ vc4_async_page_flip_common(struct drm_crtc *crtc,
+ 			   uint32_t flags)
+ {
+ 	struct drm_device *dev = crtc->dev;
++	struct vc4_dev *vc4 = to_vc4_dev(dev);
++	struct drm_gem_dma_object *dma_bo = drm_fb_dma_get_gem_obj(fb, 0);
+ 	struct drm_plane *plane = crtc->primary;
+ 	struct vc4_async_flip_state *flip_state;
++	struct dma_fence *fence = NULL;
+ 
+ 	flip_state = kzalloc(sizeof(*flip_state), GFP_KERNEL);
+ 	if (!flip_state)
+ 		return -ENOMEM;
+ 
++	if (vc4->is_vc5) {
++		int ret;
++
++		ret = dma_resv_get_singleton(dma_bo->base.resv, DMA_RESV_USAGE_READ,
++					     &fence);
++		if (ret) {
++			kfree(flip_state);
++			return ret;
++		}
 +	}
- requeue:
- 	nfsd4_requeue_cb(task, cb);
- 	return false;
++
+ 	drm_framebuffer_get(fb);
+ 	flip_state->fb = fb;
+ 	flip_state->crtc = crtc;
+@@ -964,7 +959,14 @@ vc4_async_page_flip_common(struct drm_crtc *crtc,
+ 	 */
+ 	drm_atomic_set_fb_for_plane(plane->state, fb);
+ 
+-	vc4_async_set_fence_cb(dev, flip_state);
++	if (vc4->is_vc5) {
++		vc4_async_set_fence_cb(fence, flip_state);
++	} else {
++		struct vc4_bo *bo = to_vc4_bo(&dma_bo->base);
++
++		vc4_queue_seqno_cb(dev, &flip_state->cb.seqno, bo->seqno,
++				   vc4_async_page_flip_seqno_complete);
++	}
+ 
+ 	/* Driver takes ownership of state on successful async commit. */
+ 	return 0;
 -- 
 2.53.0
 
