@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917411;
-	b=U6hWTrjHzE6vg8W4YUrQlJMBWeeYzwSCSsjKSki2ar5Te1TSPdwp32M7SbqEwYxg+mZX
-	 uUOizCUcr/luuso+EX0R3YyV16oJ2TrPkXiucJnndOSkXL/7W7m2OPdpBVfZH0BSuP2EL
-	 FAjJ+KM8lHW7GRgfsXFzWMNaPuj+ZdP8jLbxDX4QkqrCRHnYQPs74yPjoxhUtPbbBhp5y
-	 KOKez52PWDu2zzB2kP+oB02T1saV3STRRB0D1bh/RULTIhZ07Si/WaQ837BbUoVwYEV8M
-	 LWrtBCG+J0pXTW3AbHsRIH8IS2F6Ic22IGzaLvdBF1h1vLJL9JJsV+C5N4ZlNx8Tpdw==
+	t=1796917413;
+	b=ElRQ7C1+HQCKaMM+UTSR+lCQdYTRNv8wTYlgr9/kis4C3XtmL3d1H4L0AanPYzukLC10
+	 567hfosk2Yb7PglNHr9bJcYaw4Ypj0H1OvbhTlf0huu8nfzvqlesCBOsD2f200CeTZ1i4
+	 J1MLPY0TryNRZqzkxtRnjnSe4NtcB9JrYF+WyUiksBPSjEZRSgwAlvg7uTd2D1JZCP6aU
+	 INMu+nWm63MC4QybGgd59J9dwLzQq0SC/YDQszkrddShUb4GLcg0R/iywuPvYXqdMH6eg
+	 WC1Xkn6KThWRzWDR0sjgIsKe4VyEbTRkQacQEenUOjpgUuKogw0IyuYHOcYc8luM9lQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917411;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917413;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=1lUTlaqiRDIFeDetzlH1tBxKA97nknTwXmGsZl+qT/4=;
-	b=IEPIWnQdlpkBci9iFMCAeXri9zNjSp4XntpQdTY46Jrkbq3kPxVp/OxsqlvHwEqlqLcl
-	 YNYVR44V1t4/FbKtmaXhVh4y6zJcosxLwjdbdnE72K+nJVSHCbYrZ5kV0DfhxaTmfOmZd
-	 Nc6VKCLlphCUeg4lzVre1Nx+d38Y/RbeggP+v6alYj/u4IooREHMxVkeMNUbE75R+kV7z
-	 eRU+NdDeU4wvIjA/5rrhT7Eo8cm0cOphj6sjhMF/gpJLnfcO/CkhJ71+6yVLtYuFXgcZd
-	 t5qmDGvhf4T49QU4Nz49jOQ1CeGMnY2nbGnZcgRIAkoyLD0I2xfa0KK39LY6UvXI0Gg==
+	bh=iVXBb3oM/EBQTIWl/661sUnC5JlB4NtlbrHUx/Cgkfo=;
+	b=18GEkdTvyVnc7ztbi0i46oezbJUMIegE4GlSJCExx4qfkhfHShpxtyojTah6PInLWKiv
+	 pxvTsZw2WPsL3SCU3/qYVACkycughw/MM1UjwmE8hFhc6s6YdpU7Ep7ifMA3yG5+Pt1iK
+	 pWmy8uVV0yACdyY/uDm/9ddHZnEBrUMGn/dlgF+aBWPvSe+oRLZ6cVDjrwp4UEOUrwGc+
+	 WcfILqLL9wX/akye20mMMs6RzT82o/AfhZa4kgj/k+Z7W1LZc8f/mwuRdlpmjQ7LaJ6ZW
+	 IBgh/adlxZwoPw6nyyYZoy+NDHeEqEadMwHtENvgNFFO1BmebmFIOrC1kNTXD6fJkRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AsEnLaQT;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EipKAlrc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F12A8606A31A;
-	Thu, 10 Dec 2026 15:43:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2FF5606A31A;
+	Thu, 10 Dec 2026 15:43:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AsEnLaQT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E6A71F00A04;
-	Thu, 10 Dec 2026 15:43:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EipKAlrc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2187A1F0092B;
+	Thu, 10 Dec 2026 15:43:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917410;
-	bh=1lUTlaqiRDIFeDetzlH1tBxKA97nknTwXmGsZl+qT/4=;
+	s=korg; t=1796917413;
+	bh=iVXBb3oM/EBQTIWl/661sUnC5JlB4NtlbrHUx/Cgkfo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AsEnLaQT1sOhLVueCCHF7Ea3etLTN69gKL0LGvmoq6ZLEKnIgX7JDojnhgyMVw70q
-	 05PfhtNJTNUPR7yJUEO1xrno17pTfqThEr5uY8GV6zM/6qHp0I60MTkEDqGm1bXm8u
-	 LEUroSy0sGqAtfdIgOC6xOdSnz7VWICVs3qodS8E=
+	b=EipKAlrch/A1bBsB8vwegFvAtdZ5FC7cL0te+SXTTjJf+VuhoBSvtgaFlprm2FqAA
+	 RYuQLSLPMvwvZFufdlnuq3J5JQlxqnDdMfrgvEHH26PVFOH+whvXEAcdlljBCj4hUs
+	 1ZMeAp+TO+mKrYYIAbi9Ydb+kyt6L6s98xDvOCzM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Cen Zhang <zzzccc427@gmail.com>,
 	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 219/443] Bluetooth: hci_sync: Copy the LE accept list under hdev->lock
-Date: Thu, 10 Dec 2026 14:37:02 +0100
-Message-ID: <20261210134025.967596132@linuxfoundation.org>
+Subject: [PATCH 6.1 220/443] Bluetooth: SMP: Protect link keys during LTK derivation
+Date: Thu, 10 Dec 2026 14:37:03 +0100
+Message-ID: <20261210134025.993047020@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -70,72 +70,100 @@ Content-Transfer-Encoding: 8bit
 
 From: Cen Zhang <zzzccc427@gmail.com>
 
-[ Upstream commit 674006912777747170ad70d7727804ad4f2d047f ]
+[ Upstream commit ebc4f217c1fbe8364b5ef2ad8e3a8e9a1b2701a7 ]
 
-The LE accept-list mirror consists of bdaddr_list entries that are
-added, removed and freed under hdev->lock. The ordinary branch of
-hci_update_accept_list_sync() traverses this list without that lock.
-The request worker's req_lock does not serialize raw HCI completions,
-and the RCU sections protect connection and pending-action lookups,
-not the accept-list nodes.
+sc_generate_ltk() reads the type and value of the peer link key after
+hci_find_link_key() has returned. The finder ends its RCU read-side
+section before returning the borrowed entry, and the SMP receive path
+does not hold hdev->lock: l2cap_recv_acldata() releases it before the
+PDU is dispatched. The L2CAP connection and channel locks held by SMP
+do not serialize with management link-key removal.
 
-Changing connectability can reach this iterator through
-set_connectable_sync(), hci_update_connectable_sync(),
-hci_update_passive_scan_sync() and hci_passive_scan_sync(). With a
-populated mirror, a privileged raw HCI sender can issue
-HCI_OP_LE_CLEAR_ACCEPT_LIST while request work is reconciling it:
+When BR/EDR Secure Connections pairing derives an LTK from the stored
+link key, MGMT_OP_LOAD_LINK_KEYS can free that key mid-derivation:
 
-  Request work                    HCI event work
-  select b and successor t
-                                  hci_cc_le_clear_accept_list()
-                                    hci_dev_lock(hdev)
-                                    hci_bdaddr_list_clear()
-                                      unlink nodes and kfree(b)
-                                    hci_dev_unlock(hdev)
-  read b->bdaddr_type
+  HCI RX worker (SMP)              Management / RCU reclamation
+  sc_generate_ltk()
+    key = hci_find_link_key()
+                                   load_link_keys()
+                                     hci_dev_lock(hdev)
+                                     hci_link_keys_clear(hdev)
+                                       list_del_rcu(), kfree_rcu()
+                                     hci_dev_unlock(hdev)
+                                   grace period ends, key is freed
+    read key->type
+    smp_h6() or smp_h7() reads key->val
 
-The clear completion can therefore free the selected node before its
-field read, or the saved successor before the iterator advances.
-KASAN reported a one-byte read of bdaddr_type from the freed node.
+Hold an RCU read-side section from the lookup until the type and value
+have been consumed. smp_h6() and smp_h7() only run the synchronous
+AES-CMAC library code, which neither sleeps nor allocates. Release the
+section before sc_add_ltk(), which allocates with GFP_KERNEL.
 
-Copy each entry's address and type under hdev->lock and reconcile the
-private array instead. Release the mutex before issuing synchronous
-commands, since their completion handlers also acquire it. Free the
-copy after iteration and use the existing error path to disable
-accept-list filtering if allocation fails.
-
-This change has not been runtime-tested.
+KASAN reported this on a test kernel whose scheduling hook paused the
+receive worker after the lookup; the hook frames appear in the trace.
 
 KASAN report as below:
 
     ==================================================================
-    BUG: KASAN: slab-use-after-free in hci_passive_scan_sync+0x1cc4/0x1f80
-    Read of size 1 at addr ffff888105ee6c56 by task kworker/u17:1/499
+    BUG: KASAN: slab-use-after-free in smp_distribute_keys+0x2983/0x2b70
+    Read of size 1 at addr ffff88810618e9a6 by task kworker/u17:0/500
 
-    Workqueue: hci0 hci_cmd_sync_work
+    CPU: 0 UID: 0 PID: 500 Comm: kworker/u17:0 Not tainted 7.2.0-rc6-pmb-bt-functional-v1+ #1 PREEMPT(lazy)
+    Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+    Workqueue: hci1 hci_rx_work
     Call Trace:
      <TASK>
      dump_stack_lvl+0x93/0xd0
      print_report+0xce/0x630
-     ? hci_passive_scan_sync+0x1cc4/0x1f80
+     ? smp_distribute_keys+0x2983/0x2b70
      ? srso_alias_return_thunk+0x5/0xfbef5
      ? __virt_addr_valid+0x20d/0x410
-     ? hci_passive_scan_sync+0x1cc4/0x1f80
+     ? smp_distribute_keys+0x2983/0x2b70
      kasan_report+0xe0/0x110
-     ? hci_passive_scan_sync+0x1cc4/0x1f80
-     hci_passive_scan_sync+0x1cc4/0x1f80
-     ? pmbd_gate_site_armed+0x31/0x1c0
-     ? __pfx_hci_passive_scan_sync+0x10/0x10
+     ? smp_distribute_keys+0x2983/0x2b70
+     smp_distribute_keys+0x2983/0x2b70
+     ? __pfx_smp_distribute_keys+0x10/0x10
      ? srso_alias_return_thunk+0x5/0xfbef5
-     ? pmbd_probe_hit_cookie+0x10/0x1c0
+     ? pmbd_gate_maybe+0x47/0x60
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? pmbd_probe_hit_cookie+0xe7/0x1c0
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? pmbd_probe_hit_cookie+0xee/0x1c0
      ? __pfx_pmbd_probe_hit_cookie+0x10/0x10
-     ? hci_update_passive_scan_sync+0x43f/0x9e0
      ? srso_alias_return_thunk+0x5/0xfbef5
-     ? lock_release+0xc8/0x280
-     hci_update_passive_scan_sync+0x473/0x9e0
-     hci_update_connectable_sync+0x13c/0x250
-     set_connectable_sync+0x39/0xb0
-     hci_cmd_sync_work+0x1b3/0x450
+     ? __asan_memset+0x23/0x50
+     ? smp_recv_cb+0x12e2/0x8f30
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     smp_recv_cb+0x12e2/0x8f30
+     ? __pfx_smp_recv_cb+0x10/0x10
+     ? __pfx___might_resched+0x10/0x10
+     ? __pfx_sched_balance_find_src_group+0x10/0x10
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? __mutex_lock+0x182c/0x2590
+     ? l2cap_recv_frame+0x9ef/0x8830
+     ? __pfx___mutex_lock+0x10/0x10
+     ? __lock_acquire+0x466/0x2260
+     ? __pfx_l2cap_chan_hold_unless_zero+0x10/0x10
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? l2cap_recv_frame+0x13cc/0x8830
+     ? __pfx_smp_recv_cb+0x10/0x10
+     l2cap_recv_frame+0x13cc/0x8830
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? __mutex_lock+0x182c/0x2590
+     ? __pfx_l2cap_recv_frame+0x10/0x10
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? find_held_lock+0x2b/0x80
+     ? l2cap_recv_acldata+0x1eb/0x10e0
+     ? __pfx___mutex_lock+0x10/0x10
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? __mutex_unlock_slowpath+0x147/0x920
+     ? __pfx_l2cap_conn_hold_unless_zero+0x10/0x10
+     ? __pfx_hci_conn_enter_active_mode+0x10/0x10
+     ? l2cap_recv_acldata+0x13d/0x10e0
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     l2cap_recv_acldata+0xe9f/0x10e0
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     hci_rx_work+0x5a6/0xf00
      ? srso_alias_return_thunk+0x5/0xfbef5
      process_one_work+0x908/0x19c0
      ? __pfx_process_one_work+0x10/0x10
@@ -155,15 +183,14 @@ KASAN report as below:
      ret_from_fork_asm+0x1a/0x30
      </TASK>
 
-    Allocated by task 511:
+    Allocated by task 500:
      kasan_save_stack+0x33/0x60
      kasan_save_track+0x14/0x30
      __kasan_kmalloc+0xaa/0xb0
      __kmalloc_cache_noprof+0x251/0x610
-     hci_bdaddr_list_add+0x179/0x390
-     hci_cc_le_add_to_accept_list+0x189/0x2d0
-     hci_cmd_complete_evt+0x373/0xab0
-     hci_event_packet+0x4e8/0xc70
+     hci_add_link_key+0x474/0x840
+     hci_link_key_notify_evt+0x492/0xce0
+     hci_event_packet+0x894/0xc70
      hci_rx_work+0x367/0xf00
      process_one_work+0x908/0x19c0
      worker_thread+0x65c/0xe40
@@ -171,154 +198,94 @@ KASAN report as below:
      ret_from_fork+0x659/0x940
      ret_from_fork_asm+0x1a/0x30
 
-    Freed by task 511:
+    Freed by task 0:
      kasan_save_stack+0x33/0x60
      kasan_save_track+0x14/0x30
      kasan_save_free_info+0x3b/0x60
      __kasan_slab_free+0x5f/0x80
-     kfree+0x307/0x580
-     hci_bdaddr_list_clear+0x134/0x230
-     hci_cc_le_clear_accept_list+0x80/0x1f0
-     hci_cmd_complete_evt+0x373/0xab0
-     hci_event_packet+0x4e8/0xc70
-     hci_rx_work+0x367/0xf00
-     process_one_work+0x908/0x19c0
-     worker_thread+0x65c/0xe40
-     kthread+0x34f/0x460
-     ret_from_fork+0x659/0x940
-     ret_from_fork_asm+0x1a/0x30
+     __rcu_free_sheaf_prepare+0x65/0x2a0
+     rcu_free_sheaf+0x1f/0xe0
+     rcu_core+0x661/0x1d10
+     handle_softirqs+0x201/0x930
+     __irq_exit_rcu+0x110/0x1e0
+     irq_exit_rcu+0xe/0x20
+     sysvec_apic_timer_interrupt+0x6c/0x80
+     asm_sysvec_apic_timer_interrupt+0x1a/0x20
 
-    The buggy address belongs to the object at ffff888105ee6c40
-                                                                which
-                                belongs to the cache kmalloc-32 of size 32
-    The buggy address is located 22 bytes inside of
-                                                                freed
-                                32-byte region [ffff888105ee6c40,
-                                ffff888105ee6c60)
+    The buggy address belongs to the object at ffff88810618e980
+     which belongs to the cache kmalloc-64 of size 64
+    The buggy address is located 38 bytes inside of
+     freed 64-byte region [ffff88810618e980, ffff88810618e9c0)
 
     The buggy address belongs to the physical page:
-        page: refcount:0 mapcount:0 mapping:0000000000000000
-    index:0xffff888105ee69c0 pfn:0x105ee6
-    flags: 0x200000000000200(workingset|node=0|zone=2)
+    page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0x10618e
+    flags: 0x200000000000000(node=0|zone=2)
     page_type: f5(slab)
-        raw: 0200000000000200 ffff888100042780 ffffea0004187150
-    ffffea00042534d0
-        raw: ffff888105ee69c0 000000000040003f 00000000f5000000
-    0000000000000000
+    raw: 0200000000000000 ffff8881000428c0 dead000000000122 0000000000000000
+    raw: 0000000000000000 0000000000200020 00000000f5000000 0000000000000000
     page dumped because: kasan: bad access detected
 
     Memory state around the buggy address:
-     ffff888105ee6b00: fa fb fb fb fc fc fc fc fa fb fb fb fc fc fc fc
-     ffff888105ee6b80: fa fb fb fb fc fc fc fc fa fb fb fb fc fc fc fc
-    >ffff888105ee6c00: fa fb fb fb fc fc fc fc fa fb fb fb fc fc fc fc
-                                                     ^
-     ffff888105ee6c80: fa fb fb fb fc fc fc fc fa fb fb fb fc fc fc fc
-     ffff888105ee6d00: fa fb fb fb fc fc fc fc fa fb fb fb fc fc fc fc
+     ffff88810618e880: fa fb fb fb fb fb fb fb fc fc fc fc fc fc fc fc
+     ffff88810618e900: fa fb fb fb fb fb fb fb fc fc fc fc fc fc fc fc
+    >ffff88810618e980: fa fb fb fb fb fb fb fb fc fc fc fc fc fc fc fc
+                                   ^
+     ffff88810618ea00: fa fb fb fb fb fb fb fb fc fc fc fc fc fc fc fc
+     ffff88810618ea80: fa fb fb fb fb fb fb fb fc fc fc fc fc fc fc fc
     ==================================================================
 
-Fixes: e8907f76544f ("Bluetooth: hci_sync: Make use of hci_cmd_sync_queue set 3")
+Fixes: b5ae344d4c0f ("Bluetooth: Add full SMP BR/EDR support")
 Assisted-by: LLM
 Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
 Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
-[ sashal: Replaced kvzalloc_objs() with kvcalloc() and left out the per-iteration rcu_read_lock()/unlock() pairs, since this tree's loop lacks them and the lookups take their own RCU lock. ]
+[ sashal: Kept the smp->tfm_cmac first argument on the smp_h6()/smp_h7() calls, since this tree's helpers still take the CMAC tfm, while otherwise matching the upstream RCU locking. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/bluetooth/hci_sync.c | 53 ++++++++++++++++++++++++++++++++--------
- 1 file changed, 43 insertions(+), 10 deletions(-)
+ net/bluetooth/smp.c | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
-diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
-index 45546eff55c3a..540efee3c56b2 100644
---- a/net/bluetooth/hci_sync.c
-+++ b/net/bluetooth/hci_sync.c
-@@ -2954,6 +2954,31 @@ static struct conn_params *conn_params_copy(struct list_head *list, size_t *n)
- 	return p;
- }
+diff --git a/net/bluetooth/smp.c b/net/bluetooth/smp.c
+index adef1324a9405..c447ac9c36c0c 100644
+--- a/net/bluetooth/smp.c
++++ b/net/bluetooth/smp.c
+@@ -1200,9 +1200,13 @@ static void sc_generate_ltk(struct smp_chan *smp)
+ 	struct hci_conn *hcon = smp->conn->hcon;
+ 	struct hci_dev *hdev = hcon->hdev;
+ 	struct link_key *key;
++	int err;
++
++	rcu_read_lock();
  
-+static struct conn_params *le_accept_list_copy(struct hci_dev *hdev,
-+					       size_t *n)
-+{
-+	struct bdaddr_list *entry;
-+	struct conn_params *params;
-+	size_t i = 0;
-+
-+	hci_dev_lock(hdev);
-+
-+	*n = list_count_nodes(&hdev->le_accept_list);
-+	params = kvcalloc(*n, sizeof(struct conn_params), GFP_KERNEL);
-+	if (!params)
-+		goto unlock;
-+
-+	list_for_each_entry(entry, &hdev->le_accept_list, list) {
-+		bacpy(&params[i].addr, &entry->bdaddr);
-+		params[i].addr_type = entry->bdaddr_type;
-+		i++;
-+	}
-+
-+unlock:
-+	hci_dev_unlock(hdev);
-+	return params;
-+}
-+
- /* Device must not be scanning when updating the accept list.
-  *
-  * Update is done using the following sequence:
-@@ -2974,7 +2999,6 @@ static struct conn_params *conn_params_copy(struct list_head *list, size_t *n)
- static u8 hci_update_accept_list_sync(struct hci_dev *hdev)
- {
- 	struct conn_params *params;
--	struct bdaddr_list *b, *t;
- 	u8 num_entries = 0;
- 	bool pend_conn, pend_report;
- 	u8 filter_policy;
-@@ -3008,30 +3032,39 @@ static u8 hci_update_accept_list_sync(struct hci_dev *hdev)
- 	 * report. If not present in either list, then remove it from
- 	 * the controller.
- 	 */
--	list_for_each_entry_safe(b, t, &hdev->le_accept_list, list) {
--		if (hci_conn_hash_lookup_le(hdev, &b->bdaddr, b->bdaddr_type))
-+	params = le_accept_list_copy(hdev, &n);
-+	if (!params) {
-+		err = -ENOMEM;
-+		goto done;
-+	}
-+
-+	for (i = 0; i < n; i++) {
-+		if (hci_conn_hash_lookup_le(hdev, &params[i].addr,
-+					    params[i].addr_type))
- 			continue;
+ 	key = hci_find_link_key(hdev, &hcon->dst);
+ 	if (!key) {
++		rcu_read_unlock();
+ 		bt_dev_err(hdev, "no Link Key found to generate LTK");
+ 		return;
+ 	}
+@@ -1214,16 +1218,19 @@ static void sc_generate_ltk(struct smp_chan *smp)
+ 		/* SALT = 0x000000000000000000000000746D7032 */
+ 		const u8 salt[16] = { 0x32, 0x70, 0x6d, 0x74 };
  
- 		/* Pointers not dereferenced, no locks needed */
- 		pend_conn = hci_pend_le_action_lookup(&hdev->pend_le_conns,
--						      &b->bdaddr,
--						      b->bdaddr_type);
--		pend_report = hci_pend_le_action_lookup(&hdev->pend_le_reports,
--							&b->bdaddr,
--							b->bdaddr_type);
-+						      &params[i].addr,
-+						      params[i].addr_type);
-+		pend_report = hci_pend_le_action_lookup(
-+			&hdev->pend_le_reports, &params[i].addr,
-+			params[i].addr_type);
+-		if (smp_h7(smp->tfm_cmac, key->val, salt, smp->tk))
+-			return;
++		err = smp_h7(smp->tfm_cmac, key->val, salt, smp->tk);
+ 	} else {
+ 		/* From core spec. Spells out in ASCII as 'tmp2'. */
+ 		const u8 tmp2[4] = { 0x32, 0x70, 0x6d, 0x74 };
  
- 		/* If the device is not likely to connect or report,
- 		 * remove it from the acceptlist.
- 		 */
- 		if (!pend_conn && !pend_report) {
--			hci_le_del_accept_list_sync(hdev, &b->bdaddr,
--						    b->bdaddr_type);
-+			hci_le_del_accept_list_sync(hdev, &params[i].addr,
-+						    params[i].addr_type);
- 			continue;
- 		}
- 
- 		num_entries++;
+-		if (smp_h6(smp->tfm_cmac, key->val, tmp2, smp->tk))
+-			return;
++		err = smp_h6(smp->tfm_cmac, key->val, tmp2, smp->tk);
  	}
  
-+	kvfree(params);
++	rcu_read_unlock();
 +
- 	/* Since all no longer valid accept list entries have been
- 	 * removed, walk through the list of pending connections
- 	 * and ensure that any new device gets programmed into
++	if (err)
++		return;
++
+ 	if (smp_h6(smp->tfm_cmac, smp->tk, brle, smp->tk))
+ 		return;
+ 
 -- 
 2.53.0
 
