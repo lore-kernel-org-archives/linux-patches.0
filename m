@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913597;
-	b=L/rpwiFHtd/+Foldmjx0pUf6lx1cC5vQdcoMFb6+6ol08Kcf/GZRjwZu1HoNK2Kp8vMK
-	 Oo5ga0feGeUaBU3WodUNZqequ76zewHpq+W/9oQl1r3XbYKH9oPB9Adj436PwFMarBgzB
-	 q4JBiNQxAQtB7Y4PlQ+pBZvID+9jz3gvRQEjl8BKx5c5vFuEwDw0LC8XfO78ubvPr7+TP
-	 R+zAtIEFDawhrHw0DGwkb7DfudGVdqXSbs364pSnEY/W8StLp+YyfhmbYKhZTec3WKT5y
-	 IpnPRORgyuey7rze5OwPRRNGc28IkX4kh95yPAeP+Tm3I6Io8Zq+zu6w7uk8MB1mZqg==
+	t=1796913600;
+	b=yFhpm/F74WQeS4znxzsCICzhRp3adq3XIFUNmLSCYh+giw/RZGbhc3giw+sU8uJwgJbV
+	 JXiLJUpq1w9xnwD4gH+8ie1fy20RoRxxbvOXVQgJcdwuQKEnJm0d/d4Lv3ZJrq/4PrqvW
+	 9ef4kLG+zj2ujQzIiLytiwTVamsmGFcuhLnjYxEPMibcfr5tLSbAqPVHzJGEwZHSmOeYn
+	 oXz/UNm92pVfKuqVLTSk9BowBvX747+zlJ2dnA8kGU9NM3u059LNfiACHRnAsXzadxrrf
+	 KfjQUYgXK1JpREbXCsmbwp1+pCH/97m27WM6ZCI3TYudCyl+0lK+OsOCXdPxVNx3djA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913597;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913600;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=0EB7CIDqC0ARzROCEwPAl8x7BU62euQoh1Z7eq+7W5M=;
-	b=mDfS2oKoGI6+NeowgUWtqUXqJm/kqyPF5kCKyYbI9vzArSxOoG6gc9I/IY130sJnSx7K
-	 ZsH5WVTxSHIoB9qQNFCZ4XSU/vqPam/GzWLy0t1UEBdNou0D9Iu0NjvJpm3BxPbtOefBn
-	 DCSL+Uf8HYWuyrT/V0sbItq8LhUWEt9DjsesWRNpHkpvAt0hOdjqToj1CiX0GJiGSzjqE
-	 GZpeF51Ei8CYeudMy0fNBnC3RQrZ27f+45wqS6Qx8yr8icgKcw0B/063RNY1pknHAN6cq
-	 8JrBM8IBkOg5eLP8JBKVmL3WWzDvJGWgSAESKZneijzRir/vB8nhSzDua7kvTOjXv4w==
+	bh=zjGXlYlQ5R4NVA0BKAyOeIO30f53wFhvy06I8N9kLHs=;
+	b=4mNj8RSJR+7W+N0/QGXcy1dyE5JdEec/xn/MTX7+oNI6gLSEKkakIWr/nKtFxomMWHVR
+	 xHBg1c3egbHNtsm+yE5sz/2Q54R0tAgN03GWBlEKOxdSi88lSZhKI2tHd9JHpuuGXSsYp
+	 ngb6U3VKlPVntVkbfKPUUB82GgGHTSfRZVUOvPI2pKh1oeFsvQFE+KPMX1B4iyKkELoMY
+	 upAv5CvyKdjcT4S90dZvk6RMLuHEjv0YvjWdJzIJfXZ6VcMjMeNheXhT8/aoQ5idkV6um
+	 j5MCat2XSiRQ4Gi1fYz7bTV2AVl8eSigJ3gOytqzYbRW+ONFTNVuYmiySHNT8fI5S5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=glb6A0Wm;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QNL0ZsIS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08AF0606A33C;
-	Thu, 10 Dec 2026 14:39:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FD23606A32E;
+	Thu, 10 Dec 2026 14:39:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=glb6A0Wm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5EEFB1F00A15;
-	Thu, 10 Dec 2026 14:39:56 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QNL0ZsIS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1FB151F00A12;
+	Thu, 10 Dec 2026 14:39:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913596;
-	bh=0EB7CIDqC0ARzROCEwPAl8x7BU62euQoh1Z7eq+7W5M=;
+	s=korg; t=1796913599;
+	bh=zjGXlYlQ5R4NVA0BKAyOeIO30f53wFhvy06I8N9kLHs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=glb6A0Wm31NsCPmDtc9lzv9CAUymNdWFucfPw8jInTowu5ywd1dDcm3w+6puwifnr
-	 f2UhkIh/2YORZzQaGDZTbTvYMMOB8bHZ2uJZFh6Vjry7cDGm5fVUolfEswEaHpP/9k
-	 58fKlvBiATy/3lVsnIORyzOslAULgZv7doFPxwR8=
+	b=QNL0ZsISm/7jDpyeqHmWYQ37O7jnGOyOzoPUWKCAZFLDeShS0nRFMTChT24vgKStU
+	 1yKM8DeT1LCVxeCDH2Rs8c5RdEjsUpTryIDC57wrwNExKLULQZ3SBURQx2D28qJpSr
+	 GYYw+opw/LnmqmlQE6z53OtEMJ9BAOZxg9MunnQ0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>
-Subject: [PATCH 6.18 552/588] mptcp: push queued data on subflows falling back at the handshake
-Date: Thu, 10 Dec 2026 14:40:24 +0100
-Message-ID: <20261210134045.911331967@linuxfoundation.org>
+Subject: [PATCH 6.18 553/588] mptcp: use sk instead of casting msk in check_fully_established()
+Date: Thu, 10 Dec 2026 14:40:25 +0100
+Message-ID: <20261210134045.934947054@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -69,73 +69,51 @@ Content-Transfer-Encoding: 8bit
 
 From: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 
-commit 595b7d49d4f1295a2be554d1048d6b5cff8d81a4 upstream.
+commit bb6081907c60fd49c56715bd231ac2d92f62967d upstream.
 
-With TCP Fast Open, the data written by an MPTCP server before the 3rd
-ACK is not sent when this ACK arrives without MPTCP options, but only
-when another event triggers a push, e.g. new data from the peer.
+The MPTCP socket is cast to a struct sock in check_fully_established(),
+to take its data lock. The next commits need it more, to push the
+pending data.
 
-The previous commit pushes this data when the third ACK, with the
-MP_CAPABLE option, makes a passive TFO subflow fully established. If
-this ACK has no MPTCP options, e.g. because a middlebox removed them,
-check_fully_established() falls back to TCP, and returns before this
-push. The fallback case of mptcp_incoming_options(), which pushes the
-pending data, is only reached with the next packets.
+Add a local 'sk' variable instead of casting msk each time: no
+functional change.
 
-The fix used here is to push the pending data after this fallback too.
-Not only for the passive TFO subflows: data can also be pending on the
-client side, when the first ACK from the server has no MPTCP options,
-e.g. if the window announced by the SYN+ACK was too small for it. Same
-here, this data was then only sent when another event triggered a push.
-
-This issue has been found by an AI code review agent (Clashiko), while
-reviewing an earlier version of the previous commit. It has been
-reproduced with a new Packetdrill test, where the MPTCP options are
-removed from the third ACK. Without this patch, and before the earlier
-commit "mptcp: arm the rtx timer if a push leaves data behind", this
-data was not sent:
-
-  server-tfo-fallback-write-before-3rd-ack.pkt:26: error handling packet: Timed out waiting for packet
-
-Since this earlier commit, this data is sent, but only when the MPTCP
-retransmission timer fires, here after one second, as the test increases
-its interval:
-
-  server-tfo-fallback-write-before-3rd-ack.pkt:26: error handling packet: timing error: expected outbound packet at 0.235869 sec but happened at 1.144189 sec; tolerance 0.100000 sec
-
-The client side case has been reported by Sashiko, while reviewing an
-earlier version of this commit, and confirmed with another new
-Packetdrill test, where the client writes more data than the window of
-the SYN+ACK, before an ACK without MPTCP options. Without this patch:
-
-  v1_connect_fallback_pending_data.pkt:30: error handling packet: timing error: expected outbound packet at 0.251394 sec but happened at 1.195904 sec; tolerance 0.100000 sec
-
-Two Fixes tags: the passive TFO case comes from the first commit, and
-the client side one from the second one.
+The 'Fixes' tag here below is the same as the one from the next
+commits: this patch is needed to fix the issues introduced by this
+commit ID.
 
 Fixes: 36b122baf6a8 ("mptcp: add subflow_v(4,6)_send_synack()")
-Fixes: 6f8a612a33e4 ("mptcp: keep track of advertised windows right edge")
 Cc: stable@vger.kernel.org
 Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Link: https://patch.msgid.link/20261116-net-mptcp-misc-fixes-7-4-rc4-v1-5-bf7656de653e@kernel.org
+Link: https://patch.msgid.link/20261116-net-mptcp-misc-fixes-7-4-rc4-v1-3-bf7656de653e@kernel.org
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/mptcp/options.c |    4 ++++
- 1 file changed, 4 insertions(+)
+ net/mptcp/options.c |    6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
 --- a/net/mptcp/options.c
 +++ b/net/mptcp/options.c
-@@ -1049,6 +1049,10 @@ static bool check_fully_established(stru
- 			MPTCP_INC_STATS(sock_net(ssk), MPTCP_MIB_FALLBACKFAILED);
- 			goto reset;
- 		}
-+		/* this ACK will not reach the fallback path: push from here */
-+		mptcp_data_lock(sk);
-+		__mptcp_check_push(sk, ssk);
-+		mptcp_data_unlock(sk);
- 		return false;
- 	}
+@@ -998,6 +998,8 @@ static bool check_fully_established(stru
+ 				    struct sk_buff *skb,
+ 				    struct mptcp_options_received *mp_opt)
+ {
++	struct sock *sk = (struct sock *)msk;
++
+ 	/* here we can process OoO, in-window pkts, only in-sequence 4th ack
+ 	 * will make the subflow fully established
+ 	 */
+@@ -1063,9 +1065,9 @@ set_fully_established:
+ 	if (mp_opt->deny_join_id0)
+ 		WRITE_ONCE(msk->pm.remote_deny_join_id0, true);
  
+-	mptcp_data_lock((struct sock *)msk);
++	mptcp_data_lock(sk);
+ 	__mptcp_subflow_fully_established(msk, subflow, mp_opt);
+-	mptcp_data_unlock((struct sock *)msk);
++	mptcp_data_unlock(sk);
+ 
+ check_notify:
+ 	/* if the subflow is not already linked into the conn_list, we can't
 
 
