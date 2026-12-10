@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910720;
-	b=Wv/F0SkTXId5R5NvpmK5eJhRHV9IyoqxS2E7X/Q3hjblUeH9SG/zfCyxBZDIMrsvUhw6
-	 iwrnFZ56XDELGbRBFV3wUZSVPrrtv5YoaYXTMuaMBuCiDXbKcDJtkWNVuaw1kOapyqjI/
-	 GkB3Ra2UUY7p0KEasLbM9nZd2q5FchcZ8olNfQoh+N3oIeF9h2H2eTC1XHoucHF81lCoi
-	 R1STt3YxrkZwuJYge86Mu100VCm46llA+p4o0cYyQ349LOGb+kAMgqR6lX0qcOh37sNss
-	 2oZ8B7OM2BgunLi2gbf48lhiDcQIPnM9BHCuMlzd2l+rAsw3zissJdKJN8zQjtQvOAA==
+	t=1796910722;
+	b=d1OrDJmr+2Ql7qrJj2C/Wl1hySsfZYSNl5nGFZfOhW5lZdOlRe7mvyNn9nDSEAfNA24y
+	 1R+75W+5P6212fWU0hSG+9fBt+YAX86edh4uQPXUy8j168OXvGBbf1Z+1cwa9RUalOUIv
+	 l5al8wDJXFH81U/joJfFJBhw4cU3TpPCoqUs6FTlUakp/7Tb58Z4O+CmXaviu/zOYv4Cu
+	 21V3oZ25JrbfjiHEkisc53bSuzlUICBzVabn5Vkh7Xm+DpObmX7IZ+ccJ+4Y+i9xJ4hCK
+	 Ulf3ELH5plhfbcnRlRtqvIAreaRBsyePQ347h0xRtF66pxLqzuo1PzYZzs+h8y90UbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910720;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910722;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=nJe9Il3LJn8SV8mvdjE8Th1M9usIkOiVULuHqT/hcKw=;
-	b=plTv6suRGU1Imi1D/vuJkBavnz6sUHhjZ6cqi48fEeoPwJWd7+94WN3y/tixwynIrLyZ
-	 yvol4+RGAqvGIIwupm2YQHGS3zcfP+ixfSZ3edv5yYEOPwnGPdqsUZb+Mn1Rxty2xx5BX
-	 oc7emawAC362SuuALsoyZgrvP2en5Hh1TjLpq0aC9S38zk4ZZJIvQCUzFMikOfhENmHiO
-	 WGV0zdOwhfuMk7e3sHdpsLZpltqgJwz2HSphVUBnKrTdZiS8ouPZ2dTeoTEDvC4Zr9vrC
-	 JA/5wFXMqy2zVrQZD1dwYCMqCSVdkKqQPq0O3gxG6wzBME7gkmlln7d+qgs9Rd8coZA==
+	bh=pU9GKLg3RO9JIGtVe9B/kupXnvW7u5RAR34irMOmmnQ=;
+	b=dqMxOrtrAMbuFtRMzTZ4sZlzT/NQRjq5khjCBE0iStRCEVoiLrhN5hlsi+XBQHdXcJry
+	 FjaivvZ6rxHbrxh0IjUj5kZjs56BSBezO+s3lPCdfg5FtoAtjV3ohVKtHoyNQawj4PiW6
+	 siMo0gfHmydlqIG9eMGFUdGFUWOru7jLZ0bxV59woO10ERCpLdQS+nvxTvesci0cZUUHp
+	 XHbiwWjhYfVAn121/oIngmUHjcdxOSdtS1p51VuR5zAGM0xBMk8Fi9zPIfRA1gfERTAbC
+	 mf23s/WiANCMia5/oQ+hSYI2OPvjMVCL6aWvMZW5wWm4DXs0f3e9fUkvQ0dCMAY7ORA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bbynrKQF;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=upmZIKhA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64C2C606A31A;
-	Thu, 10 Dec 2026 13:52:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE247606A31D;
+	Thu, 10 Dec 2026 13:52:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bbynrKQF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 850F21F00936;
-	Thu, 10 Dec 2026 13:51:59 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=upmZIKhA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 58BBE1F0092B;
+	Thu, 10 Dec 2026 13:52:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910720;
-	bh=nJe9Il3LJn8SV8mvdjE8Th1M9usIkOiVULuHqT/hcKw=;
+	s=korg; t=1796910722;
+	bh=pU9GKLg3RO9JIGtVe9B/kupXnvW7u5RAR34irMOmmnQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bbynrKQFB0UwyrxkJyz//M/wPqxkfohIJEIy2ynQ2aBXQhYymS3RFsM2IEgaitSm5
-	 encToqT+N5Cwi1z/eS9/2nhK2zKXsg4qStMAM3TFEbAKHbcLQ0QwDwrxkaE9G9+/fL
-	 uWZaq7jTkwuOFNo3PfW5+//E68T8ckNejl4amdiE=
+	b=upmZIKhAflMQn44+OOMXgGNMoZZlYBgnqeQgqp6z7iqLEyhpCBbxJiFn+qQXH1hmp
+	 DGkceNWIwX802uvBZb2aXEWKd48YJdmVvnShtjx4ZOnRuHvbYbWTgzaWbK5x7kNnqj
+	 YlGyLfsY+xL+d9a4GsoHa7u3rEqRgHMdrfITOsYM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Filipe Manana <fdmanana@suse.com>,
+	Naohiro Aota <naohiro.aota@wdc.com>,
 	Johannes Thumshirn <johannes.thumshirn@wdc.com>,
 	David Sterba <dsterba@suse.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 214/509] btrfs: zoned: dont release active zone reservations for conventional zones
-Date: Thu, 10 Dec 2026 14:36:01 +0100
-Message-ID: <20261210134029.043039181@linuxfoundation.org>
+Subject: [PATCH 7.3 215/509] btrfs: zoned: dont fail start_transaction() after a forced commit
+Date: Thu, 10 Dec 2026 14:36:02 +0100
+Message-ID: <20261210134029.069107860@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -71,49 +72,44 @@ Content-Transfer-Encoding: 8bit
 
 From: Johannes Thumshirn <johannes.thumshirn@wdc.com>
 
-[ Upstream commit 2620bd97e03446f9497afc98297608242abd3e01 ]
+[ Upstream commit 86c76a3fcde51c02da8d9994a96191fc673120d8 ]
 
-On mount, btrfs_check_active_zone_reservation() releases a reserved
-active zone for each stripe of an active metadata or system block-group.
-Stripes on conventional zones usually hold no active zone on the device,
-so they use up the reservation. Once metadata moves to a sequential
-block-group, its activation fails and the transaction commit aborts
-with -EAGAIN.
+On zoned filesystems btrfs_delayed_refs_rsv_refill() returns -EAGAIN if
+the delayed refs reserve exceeds half of the usable metadata space.
+start_transaction() then commits the current transaction and refills
+again. With concurrent writers, or once most of the metadata space-info
+is zone_unusable, the second refill can still exceed the cap and the
+-EAGAIN is returned from btrfs_start_transaction(). fsync(2) passes it on
+to user space.
 
-Only release reservations for stripes holding an active zone, matching
-what finishing the zone gives back.
+The cap is only meant to trigger a commit instead of overcommitting
+metadata. After the commit has run, continue without refilling the
+delayed refs reserve instead of failing the transaction start.
 
-Fixes: a7e1ac7bdc5a ("btrfs: zoned: reserve zones for an active metadata/system block group")
+Fixes: 7bcb04de982f ("btrfs: zoned: cap delayed refs metadata reservation to avoid overcommit")
 Reviewed-by: Filipe Manana <fdmanana@suse.com>
+Reviewed-by: Naohiro Aota <naohiro.aota@wdc.com>
 Signed-off-by: Johannes Thumshirn <johannes.thumshirn@wdc.com>
+Reviewed-by: David Sterba <dsterba@suse.com>
 Signed-off-by: David Sterba <dsterba@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/btrfs/zoned.c | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ fs/btrfs/transaction.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/fs/btrfs/zoned.c b/fs/btrfs/zoned.c
-index 34d26a888b79a..de4096befe0ae 100644
---- a/fs/btrfs/zoned.c
-+++ b/fs/btrfs/zoned.c
-@@ -3160,8 +3160,15 @@ void btrfs_check_active_zone_reservation(struct btrfs_fs_info *fs_info)
- 		      (BTRFS_BLOCK_GROUP_METADATA | BTRFS_BLOCK_GROUP_SYSTEM)))
- 			continue;
+diff --git a/fs/btrfs/transaction.c b/fs/btrfs/transaction.c
+index ffbfaaf53f969..bacddea87f211 100644
+--- a/fs/btrfs/transaction.c
++++ b/fs/btrfs/transaction.c
+@@ -699,6 +699,8 @@ start_transaction(struct btrfs_root *root, unsigned int num_items,
+ 			if (ret)
+ 				goto reserve_fail;
+ 			ret = btrfs_delayed_refs_rsv_refill(fs_info, flush);
++			if (ret == -EAGAIN)
++				ret = 0;
+ 		}
  
--		for (int i = 0; i < map->num_stripes; i++)
--			map->stripes[i].dev->zone_info->reserved_active_zones--;
-+		for (int i = 0; i < map->num_stripes; i++) {
-+			struct btrfs_zoned_device_info *zinfo = map->stripes[i].dev->zone_info;
-+			u64 physical = map->stripes[i].physical;
-+
-+			if (!test_bit(physical >> zinfo->zone_size_shift, zinfo->active_zones))
-+				continue;
-+
-+			zinfo->reserved_active_zones--;
-+		}
- 	}
- 	spin_unlock(&fs_info->zone_active_bgs_lock);
- }
+ 		if (ret)
 -- 
 2.53.0
 
