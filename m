@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910814;
-	b=3HsGJ+slOp8S7eC1FBQNw5alzSC8M7q0FINK+ojDwGOLTNXIdQTeQA/mn2xyOwSzJpSh
-	 nnaqvxTZ37E1ol+iudC5C2HABH/DyDfVHDU7VuwZz4+FT4Ki5fC8zYo38fAMtS3lxn8af
-	 QPgdmNVn5C9eQOEJS7w7GBly6ZXOD1CVHOt+BL/pW9Bq9uWY5wlz97mZpecQt/0XABybh
-	 Yj8uvE2zvPkKUphorWJX12KmSuFoaDDOlltW8JbGSzCZO75Dzn+iULvthFOJDxq8MW6wP
-	 8/fTBWPjrvmOxxRhI4dUKiqBfd7DCRYi6iV80Dbv7NBchcT/3dTOqyirpwalx3w2pHQ==
+	t=1796910818;
+	b=nw01k7LrUiWSQubtFmUrhtMgmJdB8hxbHrI8ZDzPn7iCsJ5fIgDOOh3irwyHwA/YFjFc
+	 d+Xmue1mX50jcjsuw+e+yML5JOGEz7XXTe6ZFblyJBhjlZK3K0k2cOUTuV2wG1dySKcpt
+	 qgdXs2OFZQWJSGeNSlsqZFBs4Xy+ntMajPkPzSJmku45EcDW3sGQN2tdI00073KU73bnO
+	 wHAbqpdNSY7erXa7gktrEZuTn7ojR7XX0Mlr+FZP+DY4cwNxlxHlhyc1woQT+Ted7qffU
+	 7cBh4tcR+s/OIcv9vKSQ+RQ8XhJ0zoKQgiAalbfbnj7bPwVwRE7jyloB1rp99XwH7Ww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910814;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910818;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=VtTfGjS53IUwYP4ND/+BUvqq7tSMcUwvH1EURY2CeUU=;
-	b=j9qGsCqDvUk25f2nIiN7xVjo1VVs+eN6e/m6ygGx13muBAjl6cl1LrGACQK1+U50GeUn
-	 FAbS/4VSBabfuV25c9FmgLiRDSqwKAvYvaOTc7n1xdhDWd8dr3GaOqaWG2xfOUKhzdUxl
-	 P5SZYomBSQIeQN/NP3M4+c8k4hIeYxz1PjGNjvQpcaixp+1AbM5esV8bNYApKVmTIIO0X
-	 CwG9ZO2fJBNZOErn7MMDAz+TPGSWmbbEr88fpyfmqY3Z0O4X3zeb2qoJFVb33ovdavFl7
-	 vKUYxB1QRZKCvRuoWOSTeb906l06OEMGenLSlsnWZaHP0LDgs3eRgYwkuXHc0Fa4YrA==
+	bh=AK9SkZi6d/Ig/668+ZJAof0DBSefVg3JpYJbpb4wGHs=;
+	b=cl9XbNBoBayKQuXbCdRK8L/Ke1womWNJkmPmQEJYsTvk17PZ9PAQpA058F1B7bsp8Eda
+	 NC9jIaP4EGlp6K06TNnQA0PywxfgmWWEo34Xv8B7B4gs6u7cUdOSm4x1nD/xHxYHLBpyT
+	 wslU1OvJELKB54mJWK2JYvfMhGK9W7hVQR8q+of/rmEl72IQXoA4bBpLFfBWb8MPlclmX
+	 60TOG8QmNFtNILqbVdWgH51OnbiKxYCsd75y90cCgLwM1AHzQW1R6H11JLYvPdUFeUdgW
+	 dIY7+nxelPw4c5NhZArVQf3WOosJsNYwn9okB1lLDZucCeEzzpSb5tK695diP0+pENw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="sWmDY8/R";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mgLTe5FZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D00CB606A31A;
-	Thu, 10 Dec 2026 13:53:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9200606A31A;
+	Thu, 10 Dec 2026 13:53:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sWmDY8/R
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25D151F00936;
-	Thu, 10 Dec 2026 13:53:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mgLTe5FZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0448B1F0092B;
+	Thu, 10 Dec 2026 13:53:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910814;
-	bh=VtTfGjS53IUwYP4ND/+BUvqq7tSMcUwvH1EURY2CeUU=;
+	s=korg; t=1796910817;
+	bh=AK9SkZi6d/Ig/668+ZJAof0DBSefVg3JpYJbpb4wGHs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=sWmDY8/ROxAERAm2mWYn5rioFLenfuUYHm0Omu3RKnGjCCDsj6t+YVwSwbRqQzyZo
-	 00ZFISZcusBwDIFsz3GuqFwxkm4IujqvP8Ctj0ay10f2WIgxyquQIguw9WJbwTltmF
-	 izCptoOX8QiYSJwz2UTgNLWSYRiKC1dqcSmF3PkE=
+	b=mgLTe5FZZF3x2hE9/+Qdh5zOL4VQKfKUZimcU/WxuF9FPDkAxUpoB25pkAnWxbHbf
+	 t7ke3yiIkZi8IZ0OZ7gWQbNdgxlUZ2Wo7HNhijQSRnExa3/YQUGIxhyP/WcNbTNBML
+	 /nqwIwPBzVCYBN8IpFWTBrU6Z6cE9cXD9RcrCxeU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Eric Sandeen <sandeen@redhat.com>,
-	Christoph Hellwig <hch@lst.de>,
-	Carlos Maiolino <cem@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 197/509] xfs: pass proper leaf argument from xfs_rtrefcountbt_broot_realloc()
-Date: Thu, 10 Dec 2026 14:35:44 +0100
-Message-ID: <20261210134028.593262674@linuxfoundation.org>
+Subject: [PATCH 7.3 240/509] ice: dont unintentionally switch to symmetric RSS hash
+Date: Thu, 10 Dec 2026 14:36:27 +0100
+Message-ID: <20261210134029.734135136@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -69,40 +70,61 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Eric Sandeen <sandeen@redhat.com>
+From: Jakub Kicinski <kuba@kernel.org>
 
-[ Upstream commit ba7d05f4078051e9b68a08c213eefae0edbc8a0a ]
+[ Upstream commit c559bc39238aa13b0722faf22518da862918cc2d ]
 
-xfs_rtrefcountbt_maxrecs() takes a third boolean "leaf" argument, but
-the caller in xfs_rtrefcountbt_broot_realloc() passes level directly,
-rather than "level == 0" as is done correctly in
-xfs_rtrefcountbt_get_minrecs and xfs_rtrefcountbt_get_maxrecs.
+RXH_XFRM_NO_CHANGE is 0xff, ice looks at this field to check if
+RXH_XFRM_SYM_XOR bit is set, without first checking for the
+special NO_CHANGE value.
 
-Fix that.
+This causes any ethtool -X invocation without explicitly
+specifying input_xfrm to enable symmetric-hashing.
+NIPA HW tests catch this, and we have been carrying
+this fix in NIPA test branches for months.
 
-Fixes: f0415af60f48 ("xfs: wire up a new metafile type for the realtime refcount")
-Signed-off-by: Eric Sandeen <sandeen@redhat.com>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Carlos Maiolino <cem@kernel.org>
+Fixes: 0dd415d15505 ("net: ethtool: add a NO_CHANGE uAPI for new RXFH's input_xfrm")
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Acked-by: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
+Link: https://patch.msgid.link/20261123205600.1794292-2-kuba@kernel.org
+Acked-by: Tony Nguyen <anthony.l.nguyen@intel.com>
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/xfs/libxfs/xfs_rtrefcount_btree.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/net/ethernet/intel/ice/ice_ethtool.c | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/fs/xfs/libxfs/xfs_rtrefcount_btree.c b/fs/xfs/libxfs/xfs_rtrefcount_btree.c
-index dcc89b8e149b0..9f32507f727b5 100644
---- a/fs/xfs/libxfs/xfs_rtrefcount_btree.c
-+++ b/fs/xfs/libxfs/xfs_rtrefcount_btree.c
-@@ -332,7 +332,8 @@ xfs_rtrefcountbt_broot_realloc(
- 		 * realloc it and possibly move the node block pointers because
- 		 * those are not butted up against the btree block header.
- 		 */
--		old_numrecs = xfs_rtrefcountbt_maxrecs(mp, old_size, level);
-+		old_numrecs = xfs_rtrefcountbt_maxrecs(mp, old_size,
-+					level == 0);
- 		broot = xfs_broot_realloc(ifp, new_size);
- 		if (level > 0)
- 			xfs_rtrefcountbt_move_ptrs(mp, broot, old_size,
+diff --git a/drivers/net/ethernet/intel/ice/ice_ethtool.c b/drivers/net/ethernet/intel/ice/ice_ethtool.c
+index bf9a821c543b7..b74e08edbb896 100644
+--- a/drivers/net/ethernet/intel/ice/ice_ethtool.c
++++ b/drivers/net/ethernet/intel/ice/ice_ethtool.c
+@@ -3684,10 +3684,10 @@ ice_set_rxfh(struct net_device *netdev, struct ethtool_rxfh_param *rxfh,
+ 	     struct netlink_ext_ack *extack)
+ {
+ 	struct ice_netdev_priv *np = netdev_priv(netdev);
+-	u8 hfunc = ICE_AQ_VSI_Q_OPT_RSS_HASH_TPLZ;
+ 	struct ice_vsi *vsi = np->vsi;
+ 	struct ice_pf *pf = vsi->back;
+ 	struct device *dev;
++	u8 hfunc;
+ 	int err;
+ 
+ 	dev = ice_pf_to_dev(pf);
+@@ -3706,9 +3706,12 @@ ice_set_rxfh(struct net_device *netdev, struct ethtool_rxfh_param *rxfh,
+ 		return -EOPNOTSUPP;
+ 	}
+ 
+-	/* Update the VSI's hash function */
+-	if (rxfh->input_xfrm & RXH_XFRM_SYM_XOR)
++	if (rxfh->input_xfrm == RXH_XFRM_NO_CHANGE)
++		hfunc = vsi->rss_hfunc;
++	else if (rxfh->input_xfrm & RXH_XFRM_SYM_XOR)
+ 		hfunc = ICE_AQ_VSI_Q_OPT_RSS_HASH_SYM_TPLZ;
++	else /* input_xfrm == 0; core rejects any other value */
++		hfunc = ICE_AQ_VSI_Q_OPT_RSS_HASH_TPLZ;
+ 
+ 	err = ice_set_rss_hfunc(vsi, hfunc);
+ 	if (err)
 -- 
 2.53.0
 
