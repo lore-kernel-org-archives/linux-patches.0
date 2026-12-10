@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916465;
-	b=Y2pE8vVNygPG0Z11xxxww5PhvpsWcG9a+3DsNu5cWzCT9b1L+GO85/q5xJmhahdYsIxN
-	 wOhaML6cNDhhKRit7XCCDKhJb0BAg+0diMBzIlBlViJOrINHReJNSTyxu4etEa9PwdCAH
-	 NxqinyXM5KQk2McT2MGhWIlDqd31F/d9xEOrij4yvljQjPvIAUL7I2uRChJ6QpiAN0RDm
-	 R0EM4jEhLOL/MKzagrLBivjK7yQZ4WCJKb3w3dyhnCoWu8SGza/tMcbgCh4wp2M5GpHg5
-	 OCqNlYAEAVOdkEUHWb/VL+R842cNcU/aFIvhHFW7zVG0GCX9BzlOt6pgVWn/r6p7Wvw==
+	t=1796916468;
+	b=x1RZOgvoJ3JW7j72fOE7atJJHHTpOq5ebKWI3NUT2vBJcthgxF7VQBigvQy9emTujqnZ
+	 EaAR93o/YZ5vi54QnZpywIpGcAryuRimsvbYp0OdF7FXDfvffuSpNMh3iaBIb7F4ew2jt
+	 FUmynh8oxfldfnl0olENTeTqgWaz+7VQt5G/q0vE7V9uo0tief95EZ7Xhlmf/+4txIUmY
+	 RqpI7eBekz+2k/qG8dYDfO5Rx02VNwznY0VCHHE/b/tBtGUfWw5VuUVk1jg28Mc12/Qjy
+	 DlrT4VFuc+KqMacmsudmDQfT8mq0/dEHMQAQm8lXGXIW7pq9xDGhhrmsFC7nXTRDCCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916465;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916468;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ztKhgq7Yc3aLYElqKXkSw6S8f7W9AmTTK0bXLqk82LU=;
-	b=4uEEowlpSpBrD6OhU5YFrl/qGEiZGRKOtq18sZnttJRDG35gm2uyiW9kp1izBSsY7zWi
-	 0gOl94/LfT5FmDT4s3jR/RpOTsys0l8QjPJBYvJY/iI/3Ew+sVO6XUHOIFzRyi2iXWzu9
-	 79JwlC0gO6zrhjE/HWKc0BiZsanpZ+gop0oX9oz+pQXLLrINBdindni3c4NoyzQaJVFCS
-	 ioc9vGzUsX49hjRZ+1yWu3RJn6y0cQOzgF9sGuF8ktnEfQQeEIelzYQFHi0cLoZm2CoYS
-	 tcxxcjih2Y6rXD/oXwmWhzYdX70fhLBzcJZks2pNDfzTn1YXmSbAGW/5U60F7fY++mw==
+	bh=m+c/2e7EIq0Lp+mvvC44QFlH5XVOeIDBrEp6kYbCz/g=;
+	b=Ym2U4gDu/I18YUfbjWNCgvQJRm8qKUnYbmOU4P6FY2YId3V6Sgi/qS0T90knnNxIlehb
+	 ktvBXhksfYB1KYlFoDilvObA8uSve0hvL+CZQ/EYTn14MiB4ngLLbdu7dcObw6vSNSNKV
+	 Ad0Hh0WY0sRQjUDVIGDDP31kzAQGfegNX3RpzMZA36iSFeFJG3MrhwNE8IQ9f5IXTnUC7
+	 fkx0Vb364bqHRfdKOdS6pbd5lNzWo8joONVyJd7Lo43H0Jhr1s3X8Gr+EPEzavGZAokdV
+	 +BfO5qlLmaMq2yT1xLLGKAh6/x5ukxJgQNKscZq4X+lkyFZWDDrs+fycmgBqbl40DJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cty5HAFT;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GCRLJ8UJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 860D8606A327;
-	Thu, 10 Dec 2026 15:27:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54E54606A31A;
+	Thu, 10 Dec 2026 15:27:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cty5HAFT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D77DD1F00936;
-	Thu, 10 Dec 2026 15:27:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GCRLJ8UJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A44451F00A06;
+	Thu, 10 Dec 2026 15:27:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916465;
-	bh=ztKhgq7Yc3aLYElqKXkSw6S8f7W9AmTTK0bXLqk82LU=;
+	s=korg; t=1796916468;
+	bh=m+c/2e7EIq0Lp+mvvC44QFlH5XVOeIDBrEp6kYbCz/g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cty5HAFTwIBjYiw4NqMzAtWTSnQN/jp10hEwxaNDLQaHz527By31c0j/XVrhOzEhC
-	 ZLL7nK8byyx0yRCBrX/mjAJ4/JCgA/u1TV/3yhmV68qwRrkXePzrOPCgxReEaifwcy
-	 FpekiQqQbXJlZAdoBFN3fGVDi7Adu343a6qmTcrc=
+	b=GCRLJ8UJKSFDRMrCuN1jCfNuCV2UVpybuMTgVTGuSlReurcVUh/ttPOdlqn3w/5Pr
+	 295fPsXGvsEW2mFDASzLe/ya0RSPedX9QMVnVBEmQC+QzizpLmbQXVqNiBQKoq7bzR
+	 2FBS5NMTosQmQVe+9M2S+hfm7uisiQjZZR4YEBI8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alexei Starovoitov <ast@kernel.org>,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 384/502] bpf, sockmap: Keep the parser and sk_data_ready in sync
-Date: Thu, 10 Dec 2026 14:38:52 +0100
-Message-ID: <20261210134033.347102837@linuxfoundation.org>
+Subject: [PATCH 6.6 385/502] tcp: fix negative sk_forward_alloc after MSG_ZEROCOPY append
+Date: Thu, 10 Dec 2026 14:38:53 +0100
+Message-ID: <20261210134033.374711140@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -67,92 +69,88 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Alexei Starovoitov <ast@kernel.org>
+From: Jiayuan Chen <jiayuan.chen@linux.dev>
 
-[ Upstream commit b3a433f20f0a247cb2c4664b6e1400253287da63 ]
+[ Upstream commit e50436deae925d1b95b01936e2499428c4782a6a ]
 
-sk_psock_strp_data_ready() takes the psock that the socket has at the
-call. An update from a program does not wait for the owner of the
-socket, so that is not always the psock that has set the callback, and
-it may have no parser. strp_data_ready() dereferences a NULL strp->sk
-then. Look at SK_PSOCK_RX_STRP_ENABLED, it is set under
-sk_callback_lock. The event is dropped, as it is when the socket has no
-psock.
+Our local syzbot reported the following warning:
 
-A socket can be in a map with a verdict program and not have it, the
-program was attached after the update. Another map can start the parser
-then. The delete from the first map restores sk_data_ready and nobody
-stops the parser:
+  WARNING: ./include/linux/ucopysize.h:57 at tcp_sendmsg_locked+0x1e13/0x1f20
+  Modules linked in:
+  CPU: 3 UID: 0 PID: 377 Comm: syz.2.2248 Not tainted 7.4.0-rc2+ #398 PREEMPT
+  RIP: 0010:tcp_sendmsg_locked+0x1e13/0x1f20
+  Call Trace:
+   <TASK>
+   tcp_sendmsg+0x2c/0x50
+   inet_sendmsg+0x62/0xb0
+   __sys_sendto+0x2fe/0x350
+   __x64_sys_sendto+0x7f/0xb0
+   x64_sys_call+0x1375/0x27e0
+   do_syscall_64+0xe4/0x470
+   entry_SYSCALL_64_after_hwframe+0x76/0x7e
+   </TASK>
 
-  WARNING: net/strparser/strparser.c:451 at strp_done+0xef/0x130
+The problem is here:
 
-Stop the parser when its callback goes away. The psock can outlive the
-stop, and a later update must not run strp_init() on works that are
-still pending. Start the stopped parser again instead.
+  if (!skb_zcopy_pure(skb)) {
+          copy = tcp_wmem_schedule(sk, copy);
+          if (!copy)
+                  goto wait_for_space;
+  }
 
-Fixes: 0126240f448d ("bpf: sockmap: Allow update from BPF")
-Fixes: ef5659280eb1 ("bpf, sockmap: Allow skipping sk_skb parser program")
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261125032938.670542-45-alexei.starovoitov@gmail.com
-[ sashal: Adapted parser checks to the existing callback locks, preserving the separate TLS receive path and rechecking saved_data_ready under the write lock with a READ_ONCE() load of the parser pointer. ]
+When MSG_ZEROCOPY data is appended to a skb that already holds copied
+data, only the user length is scheduled, but the pinned pages are then
+charged by their truesize:
+
+ skb_zerocopy_iter_stream
+   __zerocopy_sg_from_iter
+    zerocopy_fill_skb_from_iter  //truesize += PAGE_ALIGN(copied + start)
+    sk_mem_charge(sk, truesize)  //sk_forward_alloc goes negative
+
+For example, sending 8 iovecs of 1 byte each schedules 8 bytes and
+charges 32768 with 4K pages.
+
+On a later sendmsg() without MSG_ZEROCOPY, if sk_wmem_schedule() fails
+(e.g. tcp_mem hard limit is reached), tcp_wmem_schedule() returns
+min(copy, sk->sk_forward_alloc), which is negative. The negative copy
+is passed to skb_copy_to_page_nocache() and triggers the warning, and
+sendmsg() fails with -EFAULT.
+
+A few options were considered:
+
+1) Schedule the truesize up front. It is not known before the pages
+   are pinned, it depends on the iovec layout.
+2) Do not append zerocopy data to a non pure skb. This splits a small
+   header and its zerocopy payload into two skbs.
+3) Schedule the missing part right after the pages are charged. They
+   are already in the skb at this point, so this can not fail.
+
+Go with 3).
+
+Fixes: 849b425cd091 ("tcp: fix possible freeze in tx path under memory pressure")
+Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+Reviewed-by: Eric Dumazet <edumazet@kernel.org>
+Link: https://patch.msgid.link/20261123122432.297135-1-jiayuan.chen@linux.dev
+Signed-off-by: Willem de Bruijn <willemb@google.com>
+[ sashal: Omitted the binding argument to match the five-argument skb_zerocopy_iter_stream() call. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/core/skmsg.c    | 12 +++++++++---
- net/core/sock_map.c |  4 +++-
- 2 files changed, 12 insertions(+), 4 deletions(-)
+ net/ipv4/tcp.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/net/core/skmsg.c b/net/core/skmsg.c
-index 68e6ae176174c..eb0dc9e7aa976 100644
---- a/net/core/skmsg.c
-+++ b/net/core/skmsg.c
-@@ -1178,7 +1178,9 @@ static void sk_psock_strp_data_ready(struct sock *sk)
- 			psock->saved_data_ready(sk);
- 		} else {
- 			read_lock_bh(&sk->sk_callback_lock);
--			strp_data_ready(&psock->strp);
-+			/* This psock may be not the one that has set the callback */
-+			if (likely(sk_psock_test_state(psock, SK_PSOCK_RX_STRP_ENABLED)))
-+				strp_data_ready(&psock->strp);
- 			read_unlock_bh(&sk->sk_callback_lock);
- 		}
- 	}
-@@ -1187,7 +1189,7 @@ static void sk_psock_strp_data_ready(struct sock *sk)
+diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
+index 0c64d5c8377c7..3681c57074062 100644
+--- a/net/ipv4/tcp.c
++++ b/net/ipv4/tcp.c
+@@ -1242,6 +1242,8 @@ int tcp_sendmsg_locked(struct sock *sk, struct msghdr *msg, size_t size)
+ 			}
  
- int sk_psock_init_strp(struct sock *sk, struct sk_psock *psock)
- {
--	int ret;
-+	int ret = 0;
- 
- 	static const struct strp_callbacks cb = {
- 		.rcv_msg	= sk_psock_strp_read,
-@@ -1195,7 +1197,11 @@ int sk_psock_init_strp(struct sock *sk, struct sk_psock *psock)
- 		.parse_msg	= sk_psock_strp_parse,
- 	};
- 
--	ret = strp_init(&psock->strp, sk, &cb);
-+	/* A stopped parser keeps its works and its skb until strp_done() */
-+	if (sk_psock_test_state(psock, SK_PSOCK_RX_STRP_ENABLED))
-+		psock->strp.stopped = 0;
-+	else
-+		ret = strp_init(&psock->strp, sk, &cb);
- 	if (!ret)
- 		sk_psock_set_state(psock, SK_PSOCK_RX_STRP_ENABLED);
- 
-diff --git a/net/core/sock_map.c b/net/core/sock_map.c
-index 7aaa2b8f4aff2..a2bf71df274dc 100644
---- a/net/core/sock_map.c
-+++ b/net/core/sock_map.c
-@@ -163,7 +163,9 @@ static void sock_map_del_link(struct sock *sk,
- 	spin_unlock_bh(&psock->link_lock);
- 	if (strp_stop || verdict_stop) {
- 		write_lock_bh(&sk->sk_callback_lock);
--		if (strp_stop)
-+		/* The parser can be from another map, it loses sk_data_ready too */
-+		if (strp_stop || (psock->saved_data_ready &&
-+				  READ_ONCE(psock->progs.stream_parser)))
- 			sk_psock_stop_strp(sk, psock);
- 		if (verdict_stop)
- 			sk_psock_stop_verdict(sk, psock);
+ 			err = skb_zerocopy_iter_stream(sk, skb, msg, copy, uarg);
++			if (!skb_zcopy_pure(skb))
++				sk_forced_mem_schedule(sk, 0);
+ 			if (err == -EMSGSIZE || err == -EEXIST) {
+ 				tcp_mark_push(tp, skb);
+ 				goto new_segment;
 -- 
 2.53.0
 
