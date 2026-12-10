@@ -1,52 +1,91 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915558;
-	b=jxY1n4iv4MPhOYJKTs97Qg5ssIPK75sV6/h8DBcnXS87eImpnpadHOYPysVglSBBICVZ
-	 5Kir1x0Ba+5b+rbSs1LcdTg6shfll/HVa1DZM88j2OEzxQJelOKr0s4298SEM7pWYksj/
-	 etaeqjCA/N/91vUgwk18PiSmFOu68a+EjZXlt39o1ezJWzeGz2he52LOJz2a5p3UCXOkP
-	 YNKuhOePn+hnCyAyhJDO/WFw10NsSMrF3DQaK54OCepKNIL/i2hLI+ZYEyqzOR8BY8fd0
-	 O6I493T8uynFe3X54b/kmfdJS63Y4LVVMzlTL1uDNW9DtdXxPoLdJr+FmibQKsMzGrA==
+	t=1796915561;
+	b=0Y21RyLg48MVsuPzwvpF98v/pih2t0l9l8WPIZQJlMxKapR9c8/XcyHCmIaObn9/BxoJ
+	 JtHj2lGJC/IycDHmEO5Z7G4pjPCgrMoahdQBm4Do/DmC2I8id2IINogPhZ2TTOxfPaMGr
+	 FnnnCTcZhWg2gkq2yvUrlENX0DzvsZrafFjImFJAzoC+yPZH6P55eOtn/7cJvnxxLX6VV
+	 5NTe8c7a5LzDruDXd8XMUzpr4N1pIxc5LHfT2dJANKa6BOH0JBbJYZXoF90ndUdVKRu9R
+	 5QEMPwu9YmjTza7B8H3/VsNNDbppSLgnshi7IfEpq+/WraxBFMyjQill9YlUDAFZmjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915558;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915561;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=r/YvzmJ4hI1GujrygKYLGP+PEDPKH0OV5KH2bHqJ/Ec=;
-	b=RX1Inz0hYLZtXG52sIxGS/w8RyNrAucn6e1FVfFsjyPlexrsN4H2Cys5AxI+xY7VNtBp
-	 S1tPCF9iM/zHzm+yk+Lwq91QPLKQVUVcSHJPKHPr8prgZqK199Lbuu0Cr2yq4ZlnprSmL
-	 qjfWC8OzEpnKgzleeDCSCtTcEBT1x3He5dL0Ysyn4xYnBKUA1Ox+Hkv3bxor8MRiftkUa
-	 ORnLks79MG6BnlEreMwrPhbKJEUmuC6egTpnqVmvVuYKquVlz78IuLkEMWLE9NQU+QFTB
-	 VrEW8h+vLKV2BegAi1vanFBmJ6l9t2LXxGt4WvlZQBrBe4ryhDlkkPV3uvEUBaglDOg==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=tZ9en49jt+H688dbaZdvI43BWlVImtn6vgZ2lUOT2rs=;
+	b=tJWO9qMTsjt64NwjqE4ZTExqwitz7hBPtpoB2MTfpFqXnptS6aYnQO8o6meJGxklBDeJ
+	 xgkbM3mhY60qi0X1HPK6XgQ2Lv8JfLmg5fZS3bHdchIcruU8Y8j+ET/cfq/kVOfLuKY11
+	 IHblfTVl+C4461qS34UBQq+iiYFTXUg7eq6ETL0AHeu1Ox75dH12Wzs64aFrpTmkVNFF9
+	 R6GxfyFZRmcXBPNOl8l7wPv3H/YoCpYGACneaaw8ig3YJz2NzIipSI9L7HZTFDPWZmgzX
+	 v3FIMaR7/KA52otWOFGPtJINlsLA5n4/Eue0dN4qY7dYgRzG719NuuvWbNTlQD7U+Jw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="I7eHil9/";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eXI2R4vY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C64A7606A31D;
-	Thu, 10 Dec 2026 15:12:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A60E4606A31D;
+	Thu, 10 Dec 2026 15:12:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=I7eHil9/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29B9E1F00936;
-	Thu, 10 Dec 2026 15:12:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eXI2R4vY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C673C1F00936;
+	Thu, 10 Dec 2026 15:12:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915558;
-	bh=r/YvzmJ4hI1GujrygKYLGP+PEDPKH0OV5KH2bHqJ/Ec=;
+	s=korg; t=1796915561;
+	bh=tZ9en49jt+H688dbaZdvI43BWlVImtn6vgZ2lUOT2rs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=I7eHil9/LYMuu6FiALOrV0sW+yFFrJqf4oJ6xIS0QAI2iFHxAWS/5F1Qk0f8uiOJd
-	 XwU96bEtaUocMSPWqHTzsYrQ6/YRngsr8ZEcgL3xWLrZPnQFptyz/EoXeG1uGsp271
-	 KQCLaFlhV7bIemhm1odOm+n9mtsXvneU18Z2+tJg=
+	b=eXI2R4vY9XUkATqQavK5TpxLP1xqxjqa2qRRp8eHHVSc68v8iKlXbQ+yQ6FUwoG13
+	 f5DOJVcsjwojmqe63Wrv+fqdmnbt7JoV4rTIY66nu9SMDoPXWODc+Wg91Bmgv3mJXq
+	 3ZYjOWjQbCwL/RfY7MUsGbcyWRVIqZTXTgqwVnpY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Mason <mason@kernel.org>,
-	Jens Axboe <axboe@kernel.dk>,
+	James Clark <james.clark@arm.com>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Alexandre Ghiti <alexghiti@rivosinc.com>,
+	Andrew Jones <ajones@ventanamicro.com>,
+	=?UTF-8?q?Andr=C3=A9=20Almeida?= <andrealmeid@igalia.com>,
+	Athira Jajeev <atrajeev@linux.vnet.ibm.com>,
+	Atish Patra <atishp@rivosinc.com>,
+	Changbin Du <changbin.du@huawei.com>,
+	Darren Hart <dvhart@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	John Garry <john.g.garry@oracle.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	Kajol Jain <kjain@linux.ibm.com>,
+	Kan Liang <kan.liang@linux.intel.com>,
+	Leo Yan <leo.yan@linaro.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Mike Leach <mike.leach@linaro.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Paran Lee <p4ranlee@gmail.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ravi Bangoria <ravi.bangoria@amd.com>,
+	Sandipan Das <sandipan.das@amd.com>,
+	Sean Christopherson <seanjc@google.com>,
+	"Steinar H. Gunderson" <sesse@google.com>,
+	Suzuki Poulouse <suzuki.poulose@arm.com>,
+	Thomas Gleixner <tglx@linutronix.de>,
+	Will Deacon <will@kernel.org>,
+	Yang Jihong <yangjihong1@huawei.com>,
+	Yang Li <yang.lee@linux.alibaba.com>,
+	Yanteng Si <siyanteng@loongson.cn>,
+	bpf@vger.kernel.org,
+	coresight@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org,
+	Arnaldo Carvalho de Melo <acme@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 077/502] io_uring/cancel: always walk links under timeout_lock
-Date: Thu, 10 Dec 2026 14:33:45 +0100
-Message-ID: <20261210134025.227523710@linuxfoundation.org>
+Subject: [PATCH 6.6 060/502] libperf cpumap: Add for_each_cpu() that skips the "any CPU" case
+Date: Thu, 10 Dec 2026 14:33:28 +0100
+Message-ID: <20261210134024.760173993@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -62,88 +101,101 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.6-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Chris Mason <mason@kernel.org>
+From: Ian Rogers <irogers@google.com>
 
-Commit a6b53de207d3472f209e71fd4990be3dd3133d1f upstream.
+[ Upstream commit 5805c82513c444333efb086017be8d666336858a ]
 
-The exit of a single thread that races with the close of its
-IORING_SETUP_DEFER_TASKRUN ring can cause a use-after-free of a linked
-timeout, if io-wq is the first to issue the request that the timeout is
-linked to.
+When iterating CPUs in a CPU map it is often desirable to skip the "any
+CPU" (aka dummy) case. Add a helper for this and use in builtin-record.
 
-When io-wq calls io_match_task_safe(), ->timeout_lock alone protects the
-walk of the link chain against the removal of a linked timeout. The
-function takes the lock only if the head has REQ_F_LINK_TIMEOUT. But the
-first issue sets that flag. If that happens in an io-wq worker,
-cancellation can find the request as the current work of the worker
-before the flag is set:
-
-    io_match_task_safe()          io-wq worker, timer, task_work
-    ====================          ==============================
-    REQ_F_LINK_TIMEOUT is clear
-    io_match_linked()
-      req = head->link
-                                  __io_issue_sqe()
-                                    __io_prep_linked_timeout()
-                                    io_queue_linked_timeout()
-                                  io_link_timeout_fn()
-                                  io_req_task_link_timeout()
-                                  __io_req_caches_free()
-      req = req->link
-
-The fix used here is to take ->timeout_lock for every walk, whatever the
-flags of the head say.
-
-Signed-off-by: Chris Mason <mason@kernel.org>
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
-[axboe: 6.6 has io_match_task_safe() in io_uring.c]
+Reviewed-by: James Clark <james.clark@arm.com>
+Signed-off-by: Ian Rogers <irogers@google.com>
+Cc: Adrian Hunter <adrian.hunter@intel.com>
+Cc: Alexander Shishkin <alexander.shishkin@linux.intel.com>
+Cc: Alexandre Ghiti <alexghiti@rivosinc.com>
+Cc: Andrew Jones <ajones@ventanamicro.com>
+Cc: André Almeida <andrealmeid@igalia.com>
+Cc: Athira Jajeev <atrajeev@linux.vnet.ibm.com>
+Cc: Atish Patra <atishp@rivosinc.com>
+Cc: Changbin Du <changbin.du@huawei.com>
+Cc: Darren Hart <dvhart@infradead.org>
+Cc: Davidlohr Bueso <dave@stgolabs.net>
+Cc: Huacai Chen <chenhuacai@kernel.org>
+Cc: Ingo Molnar <mingo@redhat.com>
+Cc: Jiri Olsa <jolsa@kernel.org>
+Cc: John Garry <john.g.garry@oracle.com>
+Cc: K Prateek Nayak <kprateek.nayak@amd.com>
+Cc: Kajol Jain <kjain@linux.ibm.com>
+Cc: Kan Liang <kan.liang@linux.intel.com>
+Cc: Leo Yan <leo.yan@linaro.org>
+Cc: Mark Rutland <mark.rutland@arm.com>
+Cc: Mike Leach <mike.leach@linaro.org>
+Cc: Namhyung Kim <namhyung@kernel.org>
+Cc: Nick Desaulniers <ndesaulniers@google.com>
+Cc: Paolo Bonzini <pbonzini@redhat.com>
+Cc: Paran Lee <p4ranlee@gmail.com>
+Cc: Peter Zijlstra <peterz@infradead.org>
+Cc: Ravi Bangoria <ravi.bangoria@amd.com>
+Cc: Sandipan Das <sandipan.das@amd.com>
+Cc: Sean Christopherson <seanjc@google.com>
+Cc: Steinar H. Gunderson <sesse@google.com>
+Cc: Suzuki Poulouse <suzuki.poulose@arm.com>
+Cc: Thomas Gleixner <tglx@linutronix.de>
+Cc: Will Deacon <will@kernel.org>
+Cc: Yang Jihong <yangjihong1@huawei.com>
+Cc: Yang Li <yang.lee@linux.alibaba.com>
+Cc: Yanteng Si <siyanteng@loongson.cn>
+Cc: bpf@vger.kernel.org
+Cc: coresight@lists.linaro.org
+Cc: linux-arm-kernel@lists.infradead.org
+Link: https://lore.kernel.org/r/20231129060211.1890454-6-irogers@google.com
+Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Stable-dep-of: 82b4a28e7588 ("perf record: Reject CPU indices equal to the mask size")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- io_uring/io_uring.c | 18 ++++++++----------
- 1 file changed, 8 insertions(+), 10 deletions(-)
+ tools/lib/perf/include/perf/cpumap.h | 6 ++++++
+ tools/perf/builtin-record.c          | 4 +---
+ 2 files changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/io_uring/io_uring.c b/io_uring/io_uring.c
-index 1dd7bfcfc80a8..7a05875d2b7da 100644
---- a/io_uring/io_uring.c
-+++ b/io_uring/io_uring.c
-@@ -210,6 +210,7 @@ static bool io_match_linked(struct io_kiocb *head)
- bool io_match_task_safe(struct io_kiocb *head, struct task_struct *task,
- 			bool cancel_all)
- {
-+	struct io_ring_ctx *ctx = head->ctx;
- 	bool matched;
+diff --git a/tools/lib/perf/include/perf/cpumap.h b/tools/lib/perf/include/perf/cpumap.h
+index e38d859a384d2..4e0e4c3533973 100644
+--- a/tools/lib/perf/include/perf/cpumap.h
++++ b/tools/lib/perf/include/perf/cpumap.h
+@@ -51,6 +51,12 @@ LIBPERF_API bool perf_cpu_map__has_any_cpu(const struct perf_cpu_map *map);
+ 	     (idx) < perf_cpu_map__nr(cpus);			\
+ 	     (idx)++, (cpu) = perf_cpu_map__cpu(cpus, idx))
  
- 	if (task && head->task != task)
-@@ -217,16 +218,13 @@ bool io_match_task_safe(struct io_kiocb *head, struct task_struct *task,
- 	if (cancel_all)
- 		return true;
++#define perf_cpu_map__for_each_cpu_skip_any(_cpu, idx, cpus)	\
++	for ((idx) = 0, (_cpu) = perf_cpu_map__cpu(cpus, idx);	\
++	     (idx) < perf_cpu_map__nr(cpus);			\
++	     (idx)++, (_cpu) = perf_cpu_map__cpu(cpus, idx))	\
++		if ((_cpu).cpu != -1)
++
+ #define perf_cpu_map__for_each_idx(idx, cpus)				\
+ 	for ((idx) = 0; (idx) < perf_cpu_map__nr(cpus); (idx)++)
  
--	if (head->flags & REQ_F_LINK_TIMEOUT) {
--		struct io_ring_ctx *ctx = head->ctx;
--
--		/* protect against races with linked timeouts */
--		raw_spin_lock_irq(&ctx->timeout_lock);
--		matched = io_match_linked(head);
--		raw_spin_unlock_irq(&ctx->timeout_lock);
--	} else {
--		matched = io_match_linked(head);
--	}
-+	/*
-+	 * Protect against races with linked timeouts. REQ_F_LINK_TIMEOUT can't
-+	 * tell if there is one: an io-wq worker may set it during the walk.
-+	 */
-+	raw_spin_lock_irq(&ctx->timeout_lock);
-+	matched = io_match_linked(head);
-+	raw_spin_unlock_irq(&ctx->timeout_lock);
- 	return matched;
- }
+diff --git a/tools/perf/builtin-record.c b/tools/perf/builtin-record.c
+index ddaf38f92898f..30e57aae7f252 100644
+--- a/tools/perf/builtin-record.c
++++ b/tools/perf/builtin-record.c
+@@ -3531,9 +3531,7 @@ static int record__mmap_cpu_mask_init(struct mmap_cpu_mask *mask, struct perf_cp
+ 	if (cpu_map__is_dummy(cpus))
+ 		return 0;
  
+-	perf_cpu_map__for_each_cpu(cpu, idx, cpus) {
+-		if (cpu.cpu == -1)
+-			continue;
++	perf_cpu_map__for_each_cpu_skip_any(cpu, idx, cpus) {
+ 		/* Return ENODEV is input cpu is greater than max cpu */
+ 		if ((unsigned long)cpu.cpu > mask->nbits)
+ 			return -ENODEV;
 -- 
 2.53.0
 
