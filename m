@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911515;
-	b=yEwfc+p6CKlZcm9PZkgVkTPpWMORw9hgFRSm8FfHzTMyVxJGGsNmUFaBL60dQh/UvLGO
-	 2+wL/R2Bj24d/KrkiT1S3f8M+npUhqwg3eHBEiadimGjlmeaJoCgIj6bjU5hpRqi7msRI
-	 VkEXHE5ObigZFeEQtpRRvrIqRZZH93Deb96ok463zzWgl4gvfcr928vd0q+ovq4Gvn3tk
-	 vtaYBTajJ9vmH4CmweBobGC2PhM/K1oFFYuHgLUSKGlpKqgAgd08QH9rtsURGPD4dEiUi
-	 keZqdDO1WI0oPy1ICxW8wOg7kXIfiYCWCXnqMX7rRwZeFuCOzFGrlLAMXd0etuZWEiA==
+	t=1796911518;
+	b=OCQAcVxVaLZPmG6ZyJPu4+IU6MmErB/zR3DuLUkJJqNQbeSNDZvDTReQ1NzWy0L5RLuH
+	 XtzcxBAZWKIYcjCUFkYyFpSc3pLSUf8QqqFmbZciAgzk168zcnZZ3+KQPAqTrXcQyQpqk
+	 druF7W7AnwvbRLa1/CA3/QyFD8zz3dvml8rolZMMjijjakACSSHU6qyrqFq/0LHP59F5x
+	 wMLOnJiHxWjaFWw9FdB2/Vp70Z39MCzXClSFJpt+83vcBJ3rIQfrh0Euscl+M/X9QKUEA
+	 InZo03OHbEix9K8IthaZbzW1stJH48N7aGKdYVVA+jzXhVrdUS41XNdWvT2ImzORf/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911515;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911518;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=EfuDm+qz8XwZ3ASnlX/92D6EUk93caGAz9K12DrksAQ=;
-	b=dfRDzDKHcXVwW3WrxWpUoSfpV9s5l7QcHap3CG1DYfXio3EhsAr3mhLwpYclzbqokzxe
-	 uwnY22amytOkqcH2K96RmZmHeuF3GmQqXeucIgyG7D/FXdGnyC+ITvDh4da063PIcM+C+
-	 zivzpBWueEaiOte7EyBb49tSHWIkbVGGNdK1L6p+ciFa5jyrVsAFhmB6L5WGgX5R3BFQY
-	 Exm4McG80jpTUFwdpGKnRr6r74EQNLbITWm2zTpWlBFtwEw6Z7hOzka3wy0h878XPwI4P
-	 U42GYKYn6InQt42w+tCcKWzCTk3A+5t0ekeIjDgQaFE/Q6TfU7Nl2MdJVfbvtlYnuJg==
+	bh=7YkAUGwnfySL90Lc2PU+/SZ9uDx1l13fHsIT+qjJFaw=;
+	b=aPBlTh9Sm0gvHGJLImtOvo4H7saRW6W5JCaaZV+ad3CaUH0NKoE/R2YHLj3izYsaSJ1P
+	 ei0xVDGqqfvZTOogeqij5dPtgrwLREDEA0utgU+Ba+LfHVosGlEJcHNSxlsA0F7gcR7Go
+	 AL6u1LBu+TiEDXBhxGDnVpS0qJ+ahLVFo3GbLSgMH19WV1nHNmrd5TOc9EuGayNxJU6aF
+	 IVZkGCHSax9O+arjJLjKV866Q7xVs+aExbk5tlABFBNspxfmwLfwa0GwPg4fVgFkE20j/
+	 um4z2q4DrfyKRXW4SZy/7rNrboDWYspdNmlnx5uTzHr7CKerd+dK37G8sUI9WysLAWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=r88qcgXN;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BEHIgv5V;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A57BA606A331;
-	Thu, 10 Dec 2026 14:05:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ED52606AEAA;
+	Thu, 10 Dec 2026 14:05:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=r88qcgXN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 068721F00ACB;
-	Thu, 10 Dec 2026 14:05:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BEHIgv5V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CDC691F00ACB;
+	Thu, 10 Dec 2026 14:05:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911515;
-	bh=EfuDm+qz8XwZ3ASnlX/92D6EUk93caGAz9K12DrksAQ=;
+	s=korg; t=1796911518;
+	bh=7YkAUGwnfySL90Lc2PU+/SZ9uDx1l13fHsIT+qjJFaw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=r88qcgXN0uHGd+Az5T0X/GAJRT2j3YbCEN0XI6Jkv3XDAx+Rj/zy+a0KMjNgxKTtL
-	 utIDO0TgKfaXh+F93+sEZEsk2A86LFulSbrYTZyNytHCAxWYzRTAy2wzFeF+5pzDBs
-	 F3q+oUQ+wHgZOtMvrmDn0yBI+i699KiB5LkTczWc=
+	b=BEHIgv5VIOTKXPTGv+LcC1BS0LrbSFWs0UY9xxypBVmq8+LbixADrvGR3jfe+h1Y6
+	 HWhUJ7TnqfR0rAZ0pRJSYgxA1sB67H62lqMLQRcO6V6nTZXYQAZpdJPZtpwevwG8TE
+	 4uc+U8bBDBrqtJWU9IJR0lSl9EsrxhgrM80rAmcA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alice Ryhl <aliceryhl@google.com>,
-	Tejun Heo <tj@kernel.org>
-Subject: [PATCH 7.3 454/509] workqueue: fix cancel_work_sync() on ordered workqueues
-Date: Thu, 10 Dec 2026 14:40:01 +0100
-Message-ID: <20261210134035.384323460@linuxfoundation.org>
+	sashiko-bot <sashiko-bot@kernel.org>,
+	Yige Jiang <yigejiang86@gmail.com>,
+	"Michael S. Tsirkin" <mst@redhat.com>
+Subject: [PATCH 7.3 455/509] virtio: Release the OF node when unregistering the device
+Date: Thu, 10 Dec 2026 14:40:02 +0100
+Message-ID: <20261210134035.413552299@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -67,95 +68,57 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Alice Ryhl <aliceryhl@google.com>
+From: Yige Jiang <yigejiang86@gmail.com>
 
-commit fa3089a04a4d529b61d7749bd691d99f310e87f4 upstream.
+commit b31ad78b6fc87209556621f615020fc02390f005 upstream.
 
-There is currently a scenario where cancel_work_sync() /
-disable_work_sync() does not wait for the work to finish execution on an
-ordered workqueue (__WQ_ORDERED). This is because ordered workqueues
-contain multiple workqueues internally (pwqs). Consider the following
-scenario:
+virtio_device_of_init() acquires the OF node reference once during device
+registration. virtio_dev_remove() currently puts it on each driver unbind,
+although rebinding the driver does not acquire a new reference. Repeated
+unbinds can therefore consume references not owned by the virtio device.
+Conversely, unregistering a device that never bound to a driver leaves
+the reference held.
 
-1. @work starts executing on pwq A (pool A), the oldest and only
-   unplugged pwq in wq->pwqs.
-2. Writing a new cpumask to /sys/devices/virtual/workqueue/cpumask
-   allocates a new dfl_pwq (pwq B, backed by pool B) with
-   pwq->plugged = true and appends it to wq->pwqs behind pwq A.
-3. While @work is still executing on pool A, it is re-queued to the same
-   ordered workqueue. Unlike normal workqueues, __queue_work() skips
-   last_pool redirection on ordered workqueues so re-queued items do not
-   jump ahead of work already waiting on pwq B, so @work is placed on
-   pwq B->inactive_works and work->data is overwritten to point to
-   pwq B.
-4. cancel_work_sync() or disable_work_sync() steals @work from pwq B,
-   and try_to_grab_pending() records pwq B->pool->id (pool B) in
-   work->data.
-5. start_flush_work() only inspects the single pool recorded in
-   work->data (pool B, where @work has never executed), finds no worker
-   running @work, and returns while @work is still executing on pool A.
+Move the put to unregister_virtio_device() so it is paired with device
+registration. Save the node pointer before device_unregister(), which
+can free the virtio device, and put it after unregister has completed the
+driver removal.
 
-Unfortunately, this scenario can lead to UAF if a driver uses
-cancel_work_sync() and then frees the work item (or resources used by
-the work item). And this happens on ordered workqueues in practice:
-
-- drm/sched: drm_sched_wqueue_stop() calling cancel_work_sync() on
-  work_run_job and work_free_job before scheduler teardown.
-- drm/xe: gt_worker_disable() calling disable_work_sync() on
-  gt->reset.worker and gt->wedge.worker.
-- drm/panthor: panthor_device_suspend() calling cancel_work_sync() on
-  ptdev->reset.work before suspending hardware.
-
-Thus, fix try_to_grab_pending() to record the pool of the oldest pwq in
-wq->pwqs when stealing a pending work item from an ordered workqueue, so
-start_flush_work() flushes pool A and waits for @work to finish. If
-@work is not actually executing on pool A, find_worker_executing_work()
-simply returns NULL.
-
-It is also needed for the soundness of the upcoming Rust ScopedWork
-abstraction, which binds a work item to a single workqueue and relies on
-cancel_work_sync() in Drop to guarantee that data borrowed by the work
-item is no longer accessed once drop() returns.
-
-Cc: stable@vger.kernel.org # v6.11+
-Fixes: 58629d4871e8 ("workqueue: Always queue work items to the newest PWQ for order workqueues")
-Signed-off-by: Alice Ryhl <aliceryhl@google.com>
-Signed-off-by: Tejun Heo <tj@kernel.org>
+Fixes: 694a1116b405 ("virtio: Bind virtio device to device-tree node")
+Reported-by: sashiko-bot <sashiko-bot@kernel.org>
+Link: https://lore.kernel.org/all/sashiko-outbox-203883@kernel.org/
+Cc: stable@vger.kernel.org
+Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
+Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+Message-ID: <20261119085343.virtio-of-node-a02bd3cf522b@gmail.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/workqueue.c |   14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+ drivers/virtio/virtio.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
---- a/kernel/workqueue.c
-+++ b/kernel/workqueue.c
-@@ -2179,6 +2179,7 @@ static int try_to_grab_pending(struct wo
- 	pwq = get_work_pwq(work);
- 	if (pwq && pwq->pool == pool) {
- 		unsigned long work_data = *work_data_bits(work);
-+		struct worker_pool *offq_pool = pool;
+--- a/drivers/virtio/virtio.c
++++ b/drivers/virtio/virtio.c
+@@ -381,8 +381,6 @@ static void virtio_dev_remove(struct dev
  
- 		debug_work_deactivate(work);
+ 	/* Acknowledge the device's existence again. */
+ 	virtio_add_status(dev, VIRTIO_CONFIG_S_ACKNOWLEDGE);
+-
+-	of_node_put(dev->dev.of_node);
+ }
  
-@@ -2204,9 +2205,18 @@ static int try_to_grab_pending(struct wo
- 		/*
- 		 * work->data points to pwq iff queued. Let's point to pool. As
- 		 * this destroys work->data needed by the next step, stash it.
-+		 *
-+		 * For ordered workqueues, __queue_work() skips last_pool
-+		 * redirection so @pwq may be plugged while @work is still
-+		 * executing on the oldest pwq after a cpumask update. Only the
-+		 * oldest pwq is unplugged and can be executing @work, so record
-+		 * its pool instead.
- 		 */
--		set_work_pool_and_keep_pending(work, pool->id,
--					       pool_offq_flags(pool));
-+		if (unlikely(pwq->wq->flags & __WQ_ORDERED))
-+			offq_pool = list_entry_rcu(pwq->wq->pwqs.next, struct pool_workqueue,
-+						   pwqs_node)->pool;
-+		set_work_pool_and_keep_pending(work, offq_pool->id,
-+					       pool_offq_flags(offq_pool));
+ /*
+@@ -604,10 +602,12 @@ EXPORT_SYMBOL_GPL(is_virtio_device);
  
- 		/* must be the last step, see the function comment */
- 		pwq_dec_nr_in_flight(pwq, work_data);
+ void unregister_virtio_device(struct virtio_device *dev)
+ {
++	struct device_node *np = dev->dev.of_node;
+ 	int index = dev->index; /* save for after device release */
+ 
+ 	virtio_debug_device_exit(dev);
+ 	device_unregister(&dev->dev);
++	of_node_put(np);
+ 	ida_free(&virtio_index_ida, index);
+ }
+ EXPORT_SYMBOL_GPL(unregister_virtio_device);
 
 
