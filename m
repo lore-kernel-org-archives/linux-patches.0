@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915060;
-	b=LczvZtjq+92GLtP6GAdiZYB4gfZDsneErOaPcXoXdhVhWwhCM1kmkCLj3WLr/NvI6eW3
-	 uAOielZt5/s8hdgzerLA4h0EthEvp9mcCIorwkXvhjbwiCDW+wvF2ma4w8pBMDCUy9+Lq
-	 QY0FanZSpZbwDIgGPAz8vLDds+SWbKF2ne60U+s8nbY0u0GB6QLZ/zYTX058Id/fOrVq1
-	 eTtvkRUMoQmYQXsUBqUY4vMIZi4q7DYODe0ZyvsKy7+/KDtO0z0P4eHRKDUg7khB0gwW2
-	 RoOsKP1Hb1kRS53sZNV4sUA/Eu867J0Zpi752M9H15Nh1hY2wVB8WTwZ+m1wxfwcyXQ==
+	t=1796915063;
+	b=4KkzpUuXLKKCmvC5He9ww+wEQ9FEcO1EH90YrmqYdTreWefr9tBrlaM+fARW1InnkNav
+	 CH+7TLhOPolxjb9SJRFjQqmarN0hGzBWX9X9iqllGYmHPIzWl9xstCMnskAvmq7byeFeh
+	 H31RoRtkhqTnu8aocX8iy8aPgGW2BIE5A/lfiYIxON8Pl0EM9vUttNdU22XLSCeq7vM/I
+	 W9auYa26ogbRa+xhSxEPJj5dg4AB8TOZ+4HmedBYWSy/7x9+n2qDtxhTyvyuLE0WPyDaN
+	 N7bxpjYUoJOKScV3gyvMn7H+X+vn5HRsLF/8wmYw2wplA/RHDgHzziDgSFKz0pki/0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915060;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915063;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=tTgsRFnB1QR7F/kLKVNKBVBx7Rn1ilXGz4/k/+6Hwvg=;
-	b=XwlkE4pDb96hlNdE0FfqqHwU3SFws3ao9AZYiweG2p4XAaG31221AK3LXQIZRTmJeQz4
-	 RGVwktaezUZR3dQySKcEm0nEe0OtM4b1dBy/BVa7oWPYJ0uvxBP5NJgPQs/So/um/koPV
-	 b2Gu7G1Owd00vRx7RWMnLVOVd4n6OLZju07cGOE2Ietu7i2J6X3Rqq5iBPR008GjMD00c
-	 eL1aCPcTMrQREF9Y6/RbBFWbQYbLDfCroXjODlypG49zYQor1JxsLgTzxfqoL+rZDkz8z
-	 YfE5dPuAxKVmVsawGe1RRyGAiNqPkzXCOJU+glEVaKQHQ4dl+X8nXSXV/AXUtPWRlLA==
+	bh=Z7/HxWakoL8PyhNYqgEExpuh7pih+V+oHbJbYiradZY=;
+	b=bmdVaEK1g0EIiNljLErtaBvWn+sOqufu7BC51oQDPqGuafsmx6n1qkWeWoCQGl+I3rba
+	 Zz0/W7C+0RA7cmlftUzS7BFZb46ytpvYKUuL/VUmbrQloDsFcXzwAA4qaN9m2murTQ6zu
+	 08nwmLXHDzX1VuJp0iJ4lkhL+en3JHLYGG8d7eAx8EVRHlcgRHOiZWz18gnNyDiJBbF3K
+	 FRNQAriFMVphkh9IEMpz0IBXg/Ot6+YsH7ediXeL8LuaTbr4fHYOpWV/hizQEuGhg5OI5
+	 gJum/EJ3elSZg8tFkqagMwpbtKVi2997Fr/B1n54pI24KG6pdWz2wRMlctEfEVNEmog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xuUYqZ9t;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rKiubOVw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85EE5606A31D;
-	Thu, 10 Dec 2026 15:04:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57FC4606A31D;
+	Thu, 10 Dec 2026 15:04:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xuUYqZ9t
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D55CB1F00936;
-	Thu, 10 Dec 2026 15:04:19 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rKiubOVw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC84A1F0092B;
+	Thu, 10 Dec 2026 15:04:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915060;
-	bh=tTgsRFnB1QR7F/kLKVNKBVBx7Rn1ilXGz4/k/+6Hwvg=;
+	s=korg; t=1796915063;
+	bh=Z7/HxWakoL8PyhNYqgEExpuh7pih+V+oHbJbYiradZY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=xuUYqZ9t0Moi8u4h1ReaDYDjwOhxvL8ec/5MYVTQV05NlZPPjxzENsOu9XUR1Oi42
-	 /EdS+RKU6W9YsmxmeXMlLdmltLUtdbqUs9zuBnlvdvT5WTfFFFxhm6ZPUYJdU+lbva
-	 wErpPtiHUsVkePSvtvjIep8ejXQVzbyjUXnBI5R0=
+	b=rKiubOVwPNwfwlJY23bFRC+jtIqd5QgodnCCI2D98Lc1jRm53XQnA40zizuzd5d80
+	 ck+4c5Cb2a5G75eHKlY1f1/XhUbe1/2JpeM+lgo0nK1WYMAVBwfJO1Qu3qyYkhSPLL
+	 gxcZbjeXFeWFGEi3SljouBwNWtaMbJpgxObtg5k8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Lang Yu <lang.yu@amd.com>,
-	Felix Kuehling <felix.kuehling@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
+	Beata Michalska <beata.michalska@arm.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 472/592] drm/amdkfd: Remove an unused parameter in queue creation
-Date: Thu, 10 Dec 2026 14:39:03 +0100
-Message-ID: <20261210134044.233215138@linuxfoundation.org>
+Subject: [PATCH 6.12 490/592] arm64: errata: Extend the workaround for broken AMEVCNTR01 counter
+Date: Thu, 10 Dec 2026 14:39:21 +0100
+Message-ID: <20261210134044.686058020@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -69,97 +68,115 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Lang Yu <lang.yu@amd.com>
+From: Beata Michalska <beata.michalska@arm.com>
 
-[ Upstream commit bc4688aed5c87ea1cc2263a1117431c50a5fd922 ]
+[ Upstream commit 139a9b7d5a07a570d5f636db02105025ece99e16 ]
 
-struct file *f is unused in queue creation, remove it.
+The erratum causing significant inaccuracies in the AMU CNT_CYCLES
+counter due to WFI/WFE has been identified in additional
+microarchitectures.
+Extend the existing workaround to cover these implementations,
+which are affected by the following errata:
 
-Signed-off-by: Lang Yu <lang.yu@amd.com>
-Reviewed-by: Felix Kuehling <felix.kuehling@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-Stable-dep-of: 37820a7c7166 ("drm/amdkfd: Acquire buffers in CRIU queue restore (again)")
+ - ARM Cortex-A725 erratum 3821522 (SDEN-2832921)
+ - ARM Cortex-A720 erratum 4689339 (SDEN-2439421)
+ - ARM Cortex-A720AE erratum 4689340 (SDEN-3090091)
+ - ARM Neoverse N3 erratum 4689341 (SDEN-3050973)
+ - ARM C1-Pro erratum 4689344 (SDEN-3273080)
+
+Cc: <stable@vger.kernel.org>
+Signed-off-by: Beata Michalska <beata.michalska@arm.com>
+Signed-off-by: Catalin Marinas <catalin.marinas@arm.com>
+[ sashal: Placed the C1-Pro erratum 4689344 row right after the existing C1-Pro row, since the C1-Ultra row it precedes upstream is absent. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/amd/amdkfd/kfd_chardev.c               |  2 +-
- drivers/gpu/drm/amd/amdkfd/kfd_priv.h                  |  1 -
- drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c | 10 ++++------
- 3 files changed, 5 insertions(+), 8 deletions(-)
+ Documentation/arch/arm64/silicon-errata.rst |  8 ++++++++
+ arch/arm64/Kconfig                          | 12 +++++++++---
+ arch/arm64/kernel/cpu_errata.c              |  8 ++++++++
+ 3 files changed, 25 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c b/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
-index 818b641ed0606..83099581b5f72 100644
---- a/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
-@@ -369,7 +369,7 @@ static int kfd_ioctl_create_queue(struct file *filep, struct kfd_process *p,
- 			p->pasid,
- 			dev->id);
+diff --git a/Documentation/arch/arm64/silicon-errata.rst b/Documentation/arch/arm64/silicon-errata.rst
+index b65d8aaeeba87..d0007e8b96aa2 100644
+--- a/Documentation/arch/arm64/silicon-errata.rst
++++ b/Documentation/arch/arm64/silicon-errata.rst
+@@ -168,6 +168,10 @@ stable kernels.
+ +----------------+-----------------+-----------------+-----------------------------+
+ | ARM            | Cortex-A720     | #3456091        | ARM64_ERRATUM_3194386       |
+ +----------------+-----------------+-----------------+-----------------------------+
++| ARM            | Cortex-A720     | #4689339        | ARM64_ERRATUM_3821522       |
+++----------------+-----------------+-----------------+-----------------------------+
++| ARM            | Cortex-A720AE   | #4689340        | ARM64_ERRATUM_3821522       |
+++----------------+-----------------+-----------------+-----------------------------+
+ | ARM            | Cortex-A725     | #3456106        | ARM64_ERRATUM_3194386       |
+ +----------------+-----------------+-----------------+-----------------------------+
+ | ARM            | Cortex-A725     | #3821522        | ARM64_ERRATUM_3821522       |
+@@ -226,6 +230,8 @@ stable kernels.
+ +----------------+-----------------+-----------------+-----------------------------+
+ | ARM            | Neoverse-N3     | #3456111        | ARM64_ERRATUM_3194386       |
+ +----------------+-----------------+-----------------+-----------------------------+
++| ARM            | Neoverse-N3     | #4689341        | ARM64_ERRATUM_3821522       |
+++----------------+-----------------+-----------------+-----------------------------+
+ | ARM            | Neoverse-V1     | #1619801        | N/A                         |
+ +----------------+-----------------+-----------------+-----------------------------+
+ | ARM            | Neoverse-V1     | #3324341        | ARM64_ERRATUM_3194386       |
+@@ -248,6 +254,8 @@ stable kernels.
+ +----------------+-----------------+-----------------+-----------------------------+
+ | ARM            | C1-Pro          | #4193714        | ARM64_ERRATUM_4193714       |
+ +----------------+-----------------+-----------------+-----------------------------+
++| ARM            | C1-Pro          | #4689344        | ARM64_ERRATUM_3821522       |
+++----------------+-----------------+-----------------+-----------------------------+
+ | ARM            | C1-Ultra        | #4193780        | ARM64_ERRATUM_4118414       |
+ +----------------+-----------------+-----------------+-----------------------------+
+ | ARM            | MMU-500         | #841119,826419  | N/A                         |
+diff --git a/arch/arm64/Kconfig b/arch/arm64/Kconfig
+index 6b10c493b0777..2620c07b1ac74 100644
+--- a/arch/arm64/Kconfig
++++ b/arch/arm64/Kconfig
+@@ -1097,14 +1097,20 @@ config ARM64_ERRATUM_2645198
+ 	  If unsure, say Y.
  
--	err = pqm_create_queue(&p->pqm, dev, filep, &q_properties, &queue_id,
-+	err = pqm_create_queue(&p->pqm, dev, &q_properties, &queue_id,
- 			NULL, NULL, NULL, &doorbell_offset_in_process);
- 	if (err != 0)
- 		goto err_create_queue;
-diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_priv.h b/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
-index 001685e4376a3..3a80ce550edd7 100644
---- a/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
-@@ -1378,7 +1378,6 @@ int pqm_init(struct process_queue_manager *pqm, struct kfd_process *p);
- void pqm_uninit(struct process_queue_manager *pqm);
- int pqm_create_queue(struct process_queue_manager *pqm,
- 			    struct kfd_node *dev,
--			    struct file *f,
- 			    struct queue_properties *properties,
- 			    unsigned int *qid,
- 			    const struct kfd_criu_queue_priv_data *q_data,
-diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c b/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c
-index 386e517af7dcd..997c401fe5ea9 100644
---- a/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c
-@@ -243,7 +243,7 @@ void pqm_uninit(struct process_queue_manager *pqm)
- static int init_user_queue(struct process_queue_manager *pqm,
- 				struct kfd_node *dev, struct queue **q,
- 				struct queue_properties *q_properties,
--				struct file *f, unsigned int qid)
-+				unsigned int qid)
- {
- 	int retval;
+ config ARM64_ERRATUM_3821522
+-	bool "Cortex-A725: 3821522: workaround for possible CNT_CYCLES increment error due to WFE/WFI"
++	bool "Cortex-*/Neoverse-*/C1-*: workaround for possible CNT_CYCLES increment error due to WFE/WFI"
+ 	depends on ARM64_AMU_EXTN
+ 	select ARM64_WORKAROUND_BROKEN_AMU_CONSTCNT
+ 	default y
+ 	help
+-	  This option adds the workaround for ARM Cortex-A725 erratum 3821522.
++	  This option adds the workaround for the following errata:
++
++	  * ARM Cortex-A725 erratum 3821522
++	  * ARM Cortex-A720 erratum 4689339
++	  * ARM Cortex-A720AE erratum 4689340
++	  * ARM Neoverse N3 erratum 4689341
++	  * ARM C1-Pro erratum 4689344
  
-@@ -306,7 +306,6 @@ static int init_user_queue(struct process_queue_manager *pqm,
- 
- int pqm_create_queue(struct process_queue_manager *pqm,
- 			    struct kfd_node *dev,
--			    struct file *f,
- 			    struct queue_properties *properties,
- 			    unsigned int *qid,
- 			    const struct kfd_criu_queue_priv_data *q_data,
-@@ -396,7 +395,7 @@ int pqm_create_queue(struct process_queue_manager *pqm,
- 		 * allocate_sdma_queue() in create_queue() has the
- 		 * corresponding check logic.
- 		 */
--		retval = init_user_queue(pqm, dev, &q, properties, f, *qid);
-+		retval = init_user_queue(pqm, dev, &q, properties, *qid);
- 		if (retval != 0)
- 			goto err_create_queue;
- 		pqn->q = q;
-@@ -417,7 +416,7 @@ int pqm_create_queue(struct process_queue_manager *pqm,
- 			goto err_create_queue;
- 		}
- 
--		retval = init_user_queue(pqm, dev, &q, properties, f, *qid);
-+		retval = init_user_queue(pqm, dev, &q, properties, *qid);
- 		if (retval != 0)
- 			goto err_create_queue;
- 		pqn->q = q;
-@@ -1083,8 +1082,7 @@ int kfd_criu_restore_queue(struct kfd_process *p,
- 
- 	print_queue_properties(&qp);
- 
--	ret = pqm_create_queue(&p->pqm, pdd->dev, NULL, &qp, &queue_id, q_data, mqd, ctl_stack,
--				NULL);
-+	ret = pqm_create_queue(&p->pqm, pdd->dev, &qp, &queue_id, q_data, mqd, ctl_stack, NULL);
- 	if (ret) {
- 		kfd_queue_unref_bo_vas(pdd, &qp);
- 		kfd_queue_release_buffers(pdd, &qp);
+-	  On affected A725 cores, the CNT_CYCLES event may incur a significant
++	  On affected cores, the CNT_CYCLES event may incur a significant
+ 	  increment error when entering and subsequently exiting WFx.
+ 	  As a result, the CNT_CYCLES may diverge from the system counter
+ 	  frequency at which it is expected to increment.
+diff --git a/arch/arm64/kernel/cpu_errata.c b/arch/arm64/kernel/cpu_errata.c
+index 03b8c29451af4..aec74900abda4 100644
+--- a/arch/arm64/kernel/cpu_errata.c
++++ b/arch/arm64/kernel/cpu_errata.c
+@@ -266,8 +266,16 @@ static const struct midr_range workaround_amu_constcnt_list[] = {
+ 	MIDR_RANGE(MIDR_CORTEX_A510, 0, 0, 1, 1),
+ #endif
+ #ifdef CONFIG_ARM64_ERRATUM_3821522
++	/* Cortex-A720 r0p0 - r0p2 */
++	MIDR_RANGE(MIDR_CORTEX_A720, 0, 0, 0, 2),
++	/* Cortex-A720AE r0p0 - r0p1 */
++	MIDR_RANGE(MIDR_CORTEX_A720AE, 0, 0, 0, 1),
+ 	/* Cortex-A725 r0p0 - r0p2 */
+ 	MIDR_RANGE(MIDR_CORTEX_A725, 0, 0, 0, 2),
++	/* Neoverse N3 r0p0 - r0p1 */
++	MIDR_RANGE(MIDR_NEOVERSE_N3, 0, 0, 0, 1),
++	/* C1-Pro r0p0 - r1p3 */
++	MIDR_RANGE(MIDR_C1_PRO, 0, 0, 1, 3),
+ #endif
+ 	{}
+ };
 -- 
 2.53.0
 
