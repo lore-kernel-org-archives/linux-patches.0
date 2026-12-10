@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915330;
-	b=1f6LHEhsTumWwoMhBSEfSjKRdItE3fI4jaZnRL/pCxkxB1Q0OCTfs3mwHMQfV4nVMYB+
-	 SP+tFNITOhjRRsh2GqpqJWQ82kekVNuf+A0Ja2SR/14huR5fMD2l8kBwsPd4I7oItzM73
-	 iOltIJ/iCcMi/cGTcwl85qap8xLV4sm996AJfyn12s0AatL7UycertY/Mvp0zEyXKSKJe
-	 v1oRvyeyaou6XpBNhQ8ZBIllDowpFhv/tWwqB03U4gzKsyYAQzqDpVoYXtdfZX0+5wIIT
-	 v7FMQ3ZKSyMiUMI9pdWSQNNOy/XgHIykzYr97iLB0j0oXxL8ifo0qTewrEmnKFTxMZw==
+	t=1796915333;
+	b=179dPW0jjFD2gan5n4UgZeo5tXY99hvuNVkj4jQHSMPjWel74N9EUtNyrv6wr7RR0Krn
+	 yiq+i//sM2FteeJKKj4HHzWErp335kBRyz17m9R2YcnOyJDtZKmI6QY4Fe1bK9hpu3uNb
+	 kgrlYjvtb56m4YTQjq4JIlhaxiaFJ3B/R6BX8fX/5TbRWMIbXgPuXA4Dd0iMx4jB7ijgH
+	 rZmDxIeP/NlyoIHSwXgO/J6oZl18W/GJkghtP49q/v2R2hSOEw90YPvj0Z+TYDs//OxIp
+	 3oCkGcxqIcbulj8MIwGQa0Gu/so7Ds72sIX+Ks/ECVgiWLx1TQV6k756TR1oxBlHxFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915330;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915333;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=oiybSnEfjLohoTxM9Nat4cNsvu9oCGJeGR2LRguKEv8=;
-	b=q3KKFcAglmscX+yPVtEIE1FYt5zSQyo9gkPhBfIFjM/zabc7qICP/NRO0wuhU7vq3As3
-	 +7AQLGUqSgJEK4KJImF/wMcWxKPspIGPMP9vhPdAc/qdMdtmumpcrb7qvHA3pCPxAkbFn
-	 cbm+vuvle+aJq4+qfcvdzDqrBH2hApSNwhnD81xRo6ELzAu9H+gVseitMnYxLS6BQFHt8
-	 cxos8v6BSdVI4uj9k5KWN00hOq7FGIlYADSOF82+viG45BjMymKIpf6wQZQiBL56ihXI7
-	 fIK5IGWQgT2JonmD6WH2Lwowm8Id/yletEuVziNUSFS8Hwj0qYzo/Lxv+JNqEfDLu3Q==
+	bh=WPfD0eZPUDZ3bFQrzppMMexRZIVhfZGMFoVw49R9ztM=;
+	b=O0QiLkhK7tZI+u4wrS1Z4yh0XSl4owhENv1t1rBlwzINlmbzH3Ed21IsdsUtmIR2h1Z3
+	 D3BqgVa+FZWjPlUW954fVzPQ8A5g7cCSzfOSxgtDa/uuVvifaUp8KOvDHgygxQ7d1Vl6i
+	 9MRAbddb1dBVX2IXT3mOlC4WATVuU61wD/Y4y2OCPzWzzMGXxttFGGVf+ssJn9LQB5YM+
+	 MKSH/WLdWzC1FseugZUMp0xJcFebJJ0T1dfgqTXHcXDCjC2W9d+cNnonyoXaFWDj2huCK
+	 WHzLy4FCfWejmN7A017HXtbkdHBxna5VMWYJ/c1l64t6Pa29xmoDSiAuhNqxpIGmq9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=P3y3l6V2;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PYr4Fw48;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1AAB606A325;
-	Thu, 10 Dec 2026 15:08:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A656B606A31A;
+	Thu, 10 Dec 2026 15:08:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=P3y3l6V2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C0231F0092B;
-	Thu, 10 Dec 2026 15:08:49 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PYr4Fw48
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1BD41F0092B;
+	Thu, 10 Dec 2026 15:08:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915330;
-	bh=oiybSnEfjLohoTxM9Nat4cNsvu9oCGJeGR2LRguKEv8=;
+	s=korg; t=1796915333;
+	bh=WPfD0eZPUDZ3bFQrzppMMexRZIVhfZGMFoVw49R9ztM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=P3y3l6V2zOEG34ZFwceCURd5SOC+xOrFGNBOSGHvZqAVUr/Se61M2j8Otbgealcbq
-	 qs2RpvTuGU6d1wQUkeW6xpPoFmaavSqXp1/+V3+ueSgY4VzbtrXg6ocSumIelya8k3
-	 W/ZSmfd8XFgGTGIemjq+w+BK9hxTMnJIYwxgWIUo=
+	b=PYr4Fw48JXpI6lwE0XaZuhpX++IhwAY5vdDmogZ4srtc02+CnpH/32HF5GZAI4iTH
+	 teN3EKUK3KS5H1iE+VIYdNd43HoU5tf3+CnQasGWXxDPGdLQK+ZqzV7aPtjtsUkGh3
+	 pLAdBSLFIfO3/PkkQ7ZFvVGyEkxKqkMrWa1PI7Wk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Elad Nachman <enachman@marvell.com>,
 	stable <stable@kernel.org>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Alan Stern <stern@rowland.harvard.edu>
-Subject: [PATCH 6.12 584/592] usb: host: ehci-orion: fix the probe without DT
-Date: Thu, 10 Dec 2026 14:40:55 +0100
-Message-ID: <20261210134046.942308719@linuxfoundation.org>
+	Josef Bacik <josef@toxicpanda.com>
+Subject: [PATCH 6.12 585/592] usb: host: oxu210hp-hcd: fix oxu_qh_alloc() deadlock
+Date: Thu, 10 Dec 2026 14:40:56 +0100
+Message-ID: <20261210134046.968859925@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -71,48 +69,67 @@ Content-Transfer-Encoding: 8bit
 
 From: Josef Bacik <josef@toxicpanda.com>
 
-commit 9ec58903a6edd763948653d1b04d3515804fccbe upstream.
+commit 97002d33afe7c66aea1c76c783fbb2e8712a9564 upstream.
 
-The Orion5x, MV78xx0 and Dove board files register the controllers as
-platform devices called "orion-ehci" (arch/arm/plat-orion/common.c),
-which are bound by name. of_device_get_match_data() returns NULL for
-them, and ehci_orion_drv_probe() dereferences it to get the DMA mask.
+oxu_qh_alloc() calls ehci_qtd_alloc() with mem_lock held, and that
+function takes the same spinlock.
 
-Use the 32 bit mask, as before, if there is no match data.
+Allocate the dummy qtd before taking the lock, and give it back, without
+the lock, if there is no free queue head.
 
-Fixes: c63fe1cc7093 ("usb: host: Add ac5 to EHCI Orion")
-Cc: Elad Nachman <enachman@marvell.com>
+Fixes: b92a78e582b1 ("usb host: Oxford OXU210HP HCD driver.")
 Cc: stable <stable@kernel.org>
 Signed-off-by: Josef Bacik <josef@toxicpanda.com>
-Acked-by: Alan Stern <stern@rowland.harvard.edu>
-Link: https://patch.msgid.link/20261027-llm-usb-v1-10-b9751ddb9c7c@linuxfoundation.org
+Link: https://patch.msgid.link/20261027-llm-usb-v1-4-b9751ddb9c7c@linuxfoundation.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/host/ehci-orion.c |    6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ drivers/usb/host/oxu210hp-hcd.c |   23 +++++++++++++----------
+ 1 file changed, 13 insertions(+), 10 deletions(-)
 
---- a/drivers/usb/host/ehci-orion.c
-+++ b/drivers/usb/host/ehci-orion.c
-@@ -220,7 +220,7 @@ static int ehci_orion_drv_probe(struct p
- 	int irq, err;
- 	enum orion_ehci_phy_ver phy_version;
- 	struct orion_ehci_hcd *priv;
--	u64 *dma_mask_ptr;
-+	const u64 *dma_mask_ptr;
+--- a/drivers/usb/host/oxu210hp-hcd.c
++++ b/drivers/usb/host/oxu210hp-hcd.c
+@@ -1033,6 +1033,14 @@ static struct ehci_qh *oxu_qh_alloc(stru
+ {
+ 	int i;
+ 	struct ehci_qh *qh = NULL;
++	struct ehci_qtd *dummy;
++
++	/* dummy td enables safe urb queuing; this takes mem_lock */
++	dummy = ehci_qtd_alloc(oxu);
++	if (!dummy) {
++		oxu_dbg(oxu, "no dummy td\n");
++		return NULL;
++	}
  
- 	if (usb_disabled())
- 		return -ENODEV;
-@@ -238,7 +238,9 @@ static int ehci_orion_drv_probe(struct p
- 	 * set. Since shared usb code relies on it, set it here for
- 	 * now. Once we have dma capability bindings this can go away.
- 	 */
--	dma_mask_ptr = (u64 *)of_device_get_match_data(&pdev->dev);
-+	dma_mask_ptr = of_device_get_match_data(&pdev->dev);
-+	if (!dma_mask_ptr)
-+		dma_mask_ptr = &dma_mask_orion;
- 	err = dma_coerce_mask_and_coherent(&pdev->dev, *dma_mask_ptr);
- 	if (err)
- 		goto err;
+ 	spin_lock(&oxu->mem_lock);
+ 
+@@ -1048,21 +1056,16 @@ static struct ehci_qh *oxu_qh_alloc(stru
+ 		qh->oxu = oxu;
+ 		qh->qh_dma = virt_to_phys(qh);
+ 		INIT_LIST_HEAD(&qh->qtd_list);
+-
+-		/* dummy td enables safe urb queuing */
+-		qh->dummy = ehci_qtd_alloc(oxu);
+-		if (qh->dummy == NULL) {
+-			oxu_dbg(oxu, "no dummy td\n");
+-			oxu->qh_used[i] = 0;
+-			qh = NULL;
+-			goto unlock;
+-		}
++		qh->dummy = dummy;
+ 
+ 		oxu->qh_used[i] = 1;
+ 	}
+-unlock:
++
+ 	spin_unlock(&oxu->mem_lock);
+ 
++	if (!qh)
++		oxu_qtd_free(oxu, dummy);
++
+ 	return qh;
+ }
+ 
 
 
