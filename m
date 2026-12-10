@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910158;
-	b=hhOmwP30x9HhDEkAPVr7Db52BdNrflQmQFpefgjJpAuWGg0ueC9v/gwXnlsM2snOgQgW
-	 I6SA8fKFX4hilfj0bdUQhG37X9UKV8jmmuHhoykHPb9kY9u2ybbLOX9/i+lQI99pM+ibS
-	 hersaWZsLfZjFAuLTTR/jNl6BCOigjJOE0PAm7tladaIQEgdDKsClW7KbBXJxfjRzIvsd
-	 WZZk7tuw2X8YfU5z8AZDMK80GZQZ3DsSRHk3EQ33Z3/ewNOBUOc7CU4xhDX9VMUsH9w1v
-	 SRIYQAgwQgZ2WRXwhq4R0SzauG6H5SSFEsWB4innuCce5a1jtVrV1dNKQ8l4/8t5XsA==
+	t=1796910160;
+	b=sTYvZZ5EWTYYj6nOnfPyJDR4ihFq1KvlCutkupEK9M33eLf7W+5kKe16KC1NXr8zxNCY
+	 NGmJQrRkivNRNqMK90MjIocdMI784MPpPGY18vYs5UnHa/tYil4GwuaXc/85UwpJJyXA1
+	 +zVdnr1NKd/Ays8J+76hucIyPbNy6dxPe6rqHs8UTDDOXhjpk3Rx1w7ng/FiXE307wZhG
+	 8XNJji/ms0Vh6RqdZkzDG7BAVhEcJSUURtiOXohdbgkdHKvahnobfnxDWgIt5j8218a+h
+	 BHYzSHCdExSnQ3c7WR0mo41ZYkQxggB2dc9O9dJL01bomCRChhBWQhHN8ihLxUhzP+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910158;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910160;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=FHOOJ2Os39ORyqWV7YDFapQktN4UltOYEddzmloPN6E=;
-	b=SKs3fmx+8CfZCiFos9ghdGlj1fbi6rGqJNlethaG4MbPI+UNdO1XzwQZ1KU1W+gyjhu5
-	 GVJcFjYcB47A1NNVXb/mSqmbO16oZ37EEcRXhfRAYqZVbYKGn0kKZ+unTAJYlp127DVv7
-	 8SchWR3eb/OZQcQtI3Qd8zqq++QVdU8SOnTwWhWSQvIuKoHViAfbF40hf4lPiWeoeP7Nv
-	 ZWRnSY5JLeJguBXO0BmdVWIG+yvVk/zwpPqdBM1HcIETmf3fbMEdsSl+J9To8IS32AS/x
-	 VYCe3meIPy9yDLVL3t+0X4B0b8fn0Js/CpMTI7nWPRM11gUbvehvqVcCuBuMuDb2K6A==
+	bh=4dT+VoXAA4xxfPhwCj338f3V4f6Xj7Q/VklvVJaG7ak=;
+	b=ceCkytZDtblvFyiANhUPA/mlnWBdvLizwK5yxvl4zzlMa+Pofp2XCUYZCuo3PvbQCm0/
+	 3S22a4r0mVWfgR6bMv8uZgq7CSBy0BLFwKkD7FI3/HCe0mZe8KAVjfifKUkVADWQT7CC3
+	 YFMkiAR4BBCbM0u8sX935ROI7fYfO5+M23R0L0GMVNmZT9LRgYtyD6A3cGPBEx2aWpNHJ
+	 /rDN1zgGcwUlZUeMsE1TJs8N4Qugk1V4pY+UMx7u7upFwdNlRl4ackCDqhPn8fJbO13nm
+	 t2X9YKA61FupKb/Zfzxb12SjvsFVuTigcXkZjuo+pk+wFaEt7MBraM+eI2DEpL1dd3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hf4Q2zA4;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xZmJlUCD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E40C3606A33F;
-	Thu, 10 Dec 2026 13:42:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB3FA606A325;
+	Thu, 10 Dec 2026 13:42:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hf4Q2zA4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2EAB31F00936;
-	Thu, 10 Dec 2026 13:42:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xZmJlUCD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E735E1F0092B;
+	Thu, 10 Dec 2026 13:42:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910157;
-	bh=FHOOJ2Os39ORyqWV7YDFapQktN4UltOYEddzmloPN6E=;
+	s=korg; t=1796910160;
+	bh=4dT+VoXAA4xxfPhwCj338f3V4f6Xj7Q/VklvVJaG7ak=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hf4Q2zA4UfoKZdC7VCRdLu2CkFFnnlC2dDdizOVMqStC9SiXwLOpXKrakbDyU76DU
-	 mBweZ5bCYhLlhcimOe4vEfhHBCc8KGanNI3HfFcczB8n3zA9XuJef/MH2d9yLJZRk7
-	 /hyE0VvZKwYgtJfU97vd1a6z61EOO/ui7qUvb9BY=
+	b=xZmJlUCDzSHwrjTa8yVhnwUynJ25ufZu13gdRxQ3+J0Z8p8wTBJ/2ba+w/PqcmfJs
+	 O8wAqWO9x16BAxWlz0tFEPKLlv2cycWXLRC+hA/je71u8YU/gjCFAPco4ihRZ5t0y0
+	 xpvWg9mfMGbLtPvBtO06btlEQ8I/rZjx8lGfFoFk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Sean Christopherson <seanjc@google.com>,
 	Paolo Bonzini <pbonzini@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 014/509] KVM: Fold kvm_flush_shadow_all() into kvm_mmu_notifier_release()
-Date: Thu, 10 Dec 2026 14:32:41 +0100
-Message-ID: <20261210134023.637850538@linuxfoundation.org>
+Subject: [PATCH 7.3 015/509] KVM: WARN if there are in-flight memslot updates when a VMs process exits
+Date: Thu, 10 Dec 2026 14:32:42 +0100
+Message-ID: <20261210134023.664471334@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -70,53 +70,59 @@ Content-Transfer-Encoding: 8bit
 
 From: Sean Christopherson <seanjc@google.com>
 
-[ Upstream commit c9c6a91ce0371a7f951c3d2f2bad7bcead6a4840 ]
+[ Upstream commit fd00a80aa395b803832ebaf1c494d721e9483dbb ]
 
-Fold kvm_flush_shadow_all() into kvm_mmu_notifier_release() now that all
-all architectures use the generic mmu_notifier, i.e. all flow through
-.release() when the VM and/or process is dying.  This will allow setting
-mn_active_invalidate_count and _leaving_ it set when all SPTEs are zapped,
-without having to worry about hypothetical scenarios where future KVM could
-invoke kvm_flush_shadow_all() prior to the VM/process dying.
+Move the sanity check on there being no outstanding memslot updates from VM
+destruction to kvm_mmu_notifier_release(), i.e. WARN if there are
+outstanding memslot updates when the VM is dying *or* the owning process is
+exiting.  KVM subtly already guarantees (and relies on!) memslot updates to
+be mutually exclusive with the mm dying.
 
-No functional change intended.
+If KVM unregistered its mmu_notifier between .invalidate_range_start() and
+.invalidate_range_end(), then the invalidate count would be left elevated
+until the VM is destroyed, but if there were an outstanding memslot update,
+it would be impossible for the VM to be destroyed.
+
+Opportunistically change the WARNs to WARN_ON_ONCE() so that a KVM bug
+doesn't unintentionally DoS the host due to spamming dmesg (hanging a task
+is bad enough).
 
 Cc: stable@vger.kernel.org
 Signed-off-by: Sean Christopherson <seanjc@google.com>
-Link: https://patch.msgid.link/20261120195742.55768-3-seanjc@google.com
+Link: https://patch.msgid.link/20261120195742.55768-4-seanjc@google.com
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- virt/kvm/kvm_main.c | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+ virt/kvm/kvm_main.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
 diff --git a/virt/kvm/kvm_main.c b/virt/kvm/kvm_main.c
-index 6bd1c427fc03a..d9a403d962a1c 100644
+index d9a403d962a1c..6e11fd728932d 100644
 --- a/virt/kvm/kvm_main.c
 +++ b/virt/kvm/kvm_main.c
-@@ -339,12 +339,6 @@ void kvm_flush_remote_tlbs_memslot(struct kvm *kvm,
- 	kvm_flush_remote_tlbs_range(kvm, memslot->base_gfn, memslot->npages);
- }
- 
--static void kvm_flush_shadow_all(struct kvm *kvm)
--{
--	kvm_arch_flush_shadow_all(kvm);
--	kvm_arch_guest_memory_reclaimed(kvm);
--}
--
- #ifdef KVM_ARCH_NR_OBJS_PER_MEMORY_CACHE
- static inline void *mmu_memory_cache_alloc_obj(struct kvm_mmu_memory_cache *mc,
- 					       gfp_t gfp_flags)
-@@ -882,7 +876,8 @@ static void kvm_mmu_notifier_release(struct mmu_notifier *mn,
+@@ -875,6 +875,14 @@ static void kvm_mmu_notifier_release(struct mmu_notifier *mn,
+ 	struct kvm *kvm = mmu_notifier_to_kvm(mn);
  	int idx;
  
++	/*
++	 * No threads can be waiting in kvm_swap_active_memslots() as KVM only
++	 * allows KVM_SET_USER_MEMORY_REGION{,2} in process context, and only
++	 * from the process that created the VM, i.e. to @mm.  If @mm is dying,
++	 * then there can't possibly be outstanding memslot updates.
++	 */
++	WARN_ON_ONCE(rcuwait_active(&kvm->mn_memslots_update_rcuwait));
++
  	idx = srcu_read_lock(&kvm->srcu);
--	kvm_flush_shadow_all(kvm);
-+	kvm_arch_flush_shadow_all(kvm);
-+	kvm_arch_guest_memory_reclaimed(kvm);
- 	srcu_read_unlock(&kvm->srcu, idx);
- }
- 
+ 	kvm_arch_flush_shadow_all(kvm);
+ 	kvm_arch_guest_memory_reclaimed(kvm);
+@@ -1292,7 +1300,6 @@ static void kvm_destroy_vm(struct kvm *kvm)
+ 	 * notifier between a start() and end(), then there shouldn't be any
+ 	 * in-progress invalidations.
+ 	 */
+-	WARN_ON(rcuwait_active(&kvm->mn_memslots_update_rcuwait));
+ 	if (kvm->mn_active_invalidate_count)
+ 		kvm->mn_active_invalidate_count = 0;
+ 	else
 -- 
 2.53.0
 
