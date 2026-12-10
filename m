@@ -1,57 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913346;
-	b=Cl6gRJI/yHPGM6WRBYpHdxX5jIu9edmTHrm8f3HfqI3f+Ah2vBrYvSB4tw2nHZArAmGy
-	 FpmESmBiX9zj6WfPnTsTfljr53fQeOEliJ5oIw2dObxyqmwC+VIwu5D9oU0Z45tsk6tDH
-	 DeyESOf7+bB+rSTGXsJ0jEki01Oq7oIFcjMZemUsupkSiS9Q51LsiENEc65ot8wKLOqPJ
-	 H8WCSBd7mve2lrnrWyWsuodjY1AM8XmgpCHu2xdkyYBL/EnHfoKafy6692owolzfN0poO
-	 +3FJVfOwksJ8YmdInY2jp4jIYNSrLLLu4lS7WQe52SrwrHlaHSCZ01pQuh54xO6T7Rg==
+	t=1796913349;
+	b=t0yNrZolEP4aCfKJ/gKeKQsd9JPivPN+jnAcexyTnCfP32OwxbwMlw9ZjETH3M5mc++l
+	 POBSVo/uKadlM2MyrTUlwj5c1YuqTTNbl0/e8Cr/0k21vcqeE5S1vatbXzL4G0eTdSe8U
+	 EzDT0Z0n01VBcP2MGKBMYOQcZh2I54UD/MeXFhQG4RcR7Va3K+889qCR8sik2/PsCZbKX
+	 yWjscI82u81kvzRBuifWXduIDC5m6YEmpG+R2V/SR2eOoWgexfGSnMF8GCieLHnu9QarN
+	 fs9ccUSfap0shXgzObhIiCNz1dIXeyfCrtWCLZp3Vsi3irJQkbZFQbSHr2ip8UbfIAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913346;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913349;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=SW8CSefPtGDqJ19wAOvP2X7QYmD/my8cHwYJAkhZcw0=;
-	b=WF2p7pvOU/qFSpYC5/hCSLphuoLrYOEw6F2jq4jgy1s73jzAGnEABeicUnm5krpXmzc7
-	 ZQKuPrpNiE6ilvALeIBsymz7H121h19dmzJslyNXfOEHh1xm86Ifzc/BmwnYHVKpPWCet
-	 Ncuo9Ody1xRi/jIWG9d/dMVp96x04KKGnCmEs+2EBRi5y9DZ85ECd5K7TG0SYtuHvTZCY
-	 qjXA016l+GsO5w4453lvmkSLwRwYjwv4UAV+dmA/tbjNHOxSQ64UZkVAXiEKX21fqMRTC
-	 7bMQV/Cc9lPrDKk/J5x0AuUY/EQYgFAjRcxnFZwFAk4lhVRvUi42ba5rLI4GOyP52gA==
+	bh=MQkd8nj2f/WPFi1OAf3cF2MoxiC9h+EEURyLBFsRbsk=;
+	b=vxvTbCSm5//1kVdchS/+xKwGqCk3syGIiUFEP2FP1U9ufGVdTz1o2CFazEH6J7T5NhHy
+	 fPBZwxt0Q833wdTxAdf+m6FtiQP/C6QTEyhaMkEQvjl0CmtY1aac6i/wY9V7khHhwbo0j
+	 QbgVH4pu6pLHllg0g/Jx0RAuWtHEZSdZl9i2eQG5X9/bvMKvslMPgkURQb9ktWP5jJj4k
+	 imlAaNBqINLBZLgTaQgoHbzYu9CNUy6X7yw18LsxUIzazbqtUUily6AXvDIj6KBs/sq5F
+	 cHX3w6QLhn4P84kszDplfuAMZXHDWef8xViqzTWSPDhbevPLc+3nRMTVVSwf72D9IsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=q3TAdJ9H;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="nR/3qxn1";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D944C606A31A;
-	Thu, 10 Dec 2026 14:35:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0402606A31A;
+	Thu, 10 Dec 2026 14:35:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=q3TAdJ9H
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42C5E1F0092B;
-	Thu, 10 Dec 2026 14:35:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nR/3qxn1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E0D01F0092B;
+	Thu, 10 Dec 2026 14:35:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913346;
-	bh=SW8CSefPtGDqJ19wAOvP2X7QYmD/my8cHwYJAkhZcw0=;
+	s=korg; t=1796913349;
+	bh=MQkd8nj2f/WPFi1OAf3cF2MoxiC9h+EEURyLBFsRbsk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=q3TAdJ9Hi5UwMLZilPPiNN+2Gfn2u8eMi77XG1+G55MdTRsSBIJhRCqamluiV/Lcz
-	 4Ggg2m9Kbkc4I78hylF1v7C8aBJ9QbfAJQjuq+RBMRWYKaNS/TVndMXyCf0bgo5+dQ
-	 ysTXalvTcjsvtk0UEBIM2T0BtyhQ4MdbYTOBKLJ8=
+	b=nR/3qxn1Wev923OQCXOmEUdkve81CkcRnfy3gmR5F0tjKfMN1yt3BQG/DEX6dyBjK
+	 TIDhlsa5hUtPQFUTbeameofOk1mO7cS6dW/DFRaostlnkE+CfUrGz5QkyrkxwdRQhS
+	 jjrlK8FRsl3FohWFlibeDZvdOUuG9GqihJHbg8cI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Rong Xu <xur@google.com>,
-	Snehasish Kumar <snehasishk@google.com>,
-	Douglas Anderson <dianders@chromium.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Han Wang <nesthanwang@google.com>,
-	Yabin Cui <yabinc@google.com>,
-	Nathan Chancellor <nathan@kernel.org>,
+	Pin-yen Lin <treapking@google.com>,
+	Joshua Washington <joshwash@google.com>,
+	Harshitha Ramamurthy <hramamurthy@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 463/588] kbuild: AutoFDO: Disable Profi (-fno-sample-profile-use-profi)
-Date: Thu, 10 Dec 2026 14:38:55 +0100
-Message-ID: <20261210134043.699888368@linuxfoundation.org>
+Subject: [PATCH 6.18 464/588] gve: Fix link flap after ethtool ops
+Date: Thu, 10 Dec 2026 14:38:56 +0100
+Message-ID: <20261210134043.723772611@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -73,83 +70,158 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Douglas Anderson <dianders@chromium.org>
+From: Pin-yen Lin <treapking@google.com>
 
-commit 3df238d7a9f5ac7d78115958fd7a36139f61ca34 upstream.
+[ Upstream commit b1a53c452457d003909ea5a55fb8190012dac947 ]
 
-Starting in Clang 21 (LLVM commit 2fc4a4a9d3a8 ("[Driver][SamplePGO]
-Enable -fsample-profile-use-profi (#146795)") [1]), the Clang driver
-automatically passes -mllvm -sample-profile-use-profi whenever
--fprofile-sample-use is specified, enabling LLVM's flow-based profile
-inference algorithm (Profi) by default.
+When modifying device features via ethtool, GVE causes a short link-down
+after the ethtool command completes, which can break scripts that use
+the network interface right after the ethtool command.
 
-However, as Rong Xu noted [2], the kernel's AutoFDO implementation uses
-flow-sensitive discriminators (FS-AFDO), and Profi has known issues with
-FS-AFDO that degrade runtime performance compared to LLVM's original
-profile propagation algorithm. In addition, Profi's min-cost max-flow
-solver (applyFlowInference) can hit pathological compile times (30+
-minutes or hangs) on certain kernel control-flow graphs when profiles
-drift slightly or when combined with GCOV [3].
+This issue was discovered and actually triggered by the
+drivers/net/ping.py selftest. Modifying checksum offload features via
+ethtool caused a transient carrier drop ("Lost carrier", DHCP lease lost),
+causing the immediate ping invocation to fail.
 
-Pass -fno-sample-profile-use-profi to disable Profi and restore the
-original profile propagation behavior that kernel AutoFDO was tested
-with. Guard the flag with clang-min-version 210000 since it was
-introduced in Clang 21 alongside the default change, whereas
-CONFIG_AUTOFDO_CLANG supports Clang 17+. Note that cc-option cannot be
-used to probe for the flag because cc-option invokes Clang with -Werror
-but without -fprofile-sample-use, causing Clang to fail the probe with
--Werror,-Wunused-command-line-argument.
+Fix it by calling gve_turnup_and_check_status() in gve_queues_start()
+instead of deferring the link status update to the service task, so the
+carrier status is updated synchronously before returning to userspace.
 
-Although SampleProfileUseProfi currently defaults to false in the LLVM
-backend and is only enabled by the Clang driver, explicitly pass
--Cllvm-args=-sample-profile-use-profi=false in RUSTFLAGS_AUTOFDO_CLANG
-and --mllvm=-sample-profile-use-profi=false in KBUILD_LDFLAGS as well so
-that C, Rust, and ThinLTO flags remain consistent even if rustc or LLVM
-defaults change in the future. Unlike the Clang driver flag
--fno-sample-profile-use-profi (added in Clang 21), the underlying LLVM
--sample-profile-use-profi option was introduced in LLVM 14, which
-predates the LLVM 17+ requirement of CONFIG_AUTOFDO_CLANG, so no version
-checks are needed for the Rust or linker flags.
+Take netdev_lock() around the link status update in gve_service_task(),
+so that it is serialized with the synchronous update. All other callers
+of gve_handle_link_status() already hold the instance lock.
+Still queue the service task after the synchronous update, so that a
+reset requested while the service task was disabled during gve_reset()
+or suspend is handled once the queues come back up.
+
+This change was tested using the DQO RDA queue format.
 
 Cc: stable@vger.kernel.org
-Fixes: 315ad8780a12 ("kbuild: Add AutoFDO support for Clang build")
-Suggested-by: Rong Xu <xur@google.com>
-Reviewed-by: Rong Xu <xur@google.com>
-Reviewed-by: Snehasish Kumar <snehasishk@google.com>
-Link: https://github.com/llvm/llvm-project/commit/2fc4a4a9d3a87a9e11c48ef25522aa17c2a71003 [1]
-Link: https://lore.kernel.org/r/CAF1bQ=S52KWHopqxksctbBirFEr5Mz1dKKMAoWh-dqLHii3Nig@mail.gmail.com [2]
-Link: https://github.com/ClangBuiltLinux/linux/issues/2188 [3]
-Signed-off-by: Douglas Anderson <dianders@chromium.org>
-Reviewed-by: Nick Desaulniers <ndesaulniers@google.com>
-Reported-by: Han Wang <nesthanwang@google.com>
-Reported-by: Yabin Cui <yabinc@google.com>
-Link: https://patch.msgid.link/20261106113800.v2.1.I0b27923381ef34cc99cdf8b65fea2e1bafce6370@changeid
-Signed-off-by: Nathan Chancellor <nathan@kernel.org>
-[dianders: Drop the RUSTFLAGS_AUTOFDO_CLANG change; not in 6.18]
-Signed-off-by: Douglas Anderson <dianders@chromium.org>
+Fixes: 3b7cc73628ff ("gve: Use link status register to report link status")
+Signed-off-by: Pin-yen Lin <treapking@google.com>
+Reviewed-by: Joshua Washington <joshwash@google.com>
+Signed-off-by: Harshitha Ramamurthy <hramamurthy@google.com>
+Link: https://patch.msgid.link/20261109182036.2910559-5-hramamurthy@google.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+[ Pin-yen: no ctrl_ops; read device_status directly and hold netdev_lock()
+  for the service task's link update ]
+Signed-off-by: Pin-yen Lin <treapking@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- scripts/Makefile.autofdo | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/net/ethernet/google/gve/gve_main.c | 64 +++++++++++++---------
+ 1 file changed, 37 insertions(+), 27 deletions(-)
 
-diff --git a/scripts/Makefile.autofdo b/scripts/Makefile.autofdo
-index 0b14a05726ada..19864df44443a 100644
---- a/scripts/Makefile.autofdo
-+++ b/scripts/Makefile.autofdo
-@@ -11,11 +11,13 @@ endif
- ifdef CLANG_AUTOFDO_PROFILE
-   CFLAGS_AUTOFDO_CLANG += -fprofile-sample-use=$(CLANG_AUTOFDO_PROFILE) -ffunction-sections
-   CFLAGS_AUTOFDO_CLANG += -fsplit-machine-functions
-+  CFLAGS_AUTOFDO_CLANG += $(if $(call clang-min-version,210000),-fno-sample-profile-use-profi)
- endif
+diff --git a/drivers/net/ethernet/google/gve/gve_main.c b/drivers/net/ethernet/google/gve/gve_main.c
+index 86bb3d46ffe89..e46e6590f1924 100644
+--- a/drivers/net/ethernet/google/gve/gve_main.c
++++ b/drivers/net/ethernet/google/gve/gve_main.c
+@@ -18,6 +18,7 @@
+ #include <linux/workqueue.h>
+ #include <linux/utsname.h>
+ #include <linux/version.h>
++#include <net/netdev_lock.h>
+ #include <net/netdev_queues.h>
+ #include <net/sch_generic.h>
+ #include <net/xdp_sock_drv.h>
+@@ -1407,6 +1408,34 @@ static void gve_queues_mem_remove(struct gve_priv *priv)
+ 	gve_queues_mem_free(priv, &tx_alloc_cfg, &rx_alloc_cfg);
+ }
  
- ifdef CONFIG_LTO_CLANG_THIN
-   ifdef CLANG_AUTOFDO_PROFILE
-     KBUILD_LDFLAGS += --lto-sample-profile=$(CLANG_AUTOFDO_PROFILE)
-+    KBUILD_LDFLAGS += --mllvm=-sample-profile-use-profi=false
-   endif
-   KBUILD_LDFLAGS += --mllvm=-enable-fs-discriminator=true --mllvm=-improved-fs-discriminator=true -plugin-opt=thinlto
-   KBUILD_LDFLAGS += $(call ld-option,-plugin-opt=-function-splitting=all,-plugin-opt=-split-machine-functions)
++static void gve_handle_link_status(struct gve_priv *priv, bool link_status)
++{
++	netdev_assert_locked(priv->dev);
++
++	if (!gve_get_napi_enabled(priv))
++		return;
++
++	if (link_status == netif_carrier_ok(priv->dev))
++		return;
++
++	if (link_status) {
++		netdev_info(priv->dev, "Device link is up.\n");
++		netif_carrier_on(priv->dev);
++	} else {
++		netdev_info(priv->dev, "Device link is down.\n");
++		netif_carrier_off(priv->dev);
++	}
++}
++
++static void gve_turnup_and_check_status(struct gve_priv *priv)
++{
++	u32 status;
++
++	gve_turnup(priv);
++	status = ioread32be(&priv->reg_bar0->device_status);
++	gve_handle_link_status(priv, GVE_DEVICE_STATUS_LINK_STATUS_MASK & status);
++}
++
+ /* The passed-in queue memory is stored into priv and the queues are made live.
+  * No memory is allocated. Passed-in memory is freed on errors.
+  */
+@@ -1469,7 +1498,7 @@ static int gve_queues_start(struct gve_priv *priv,
+ 			  round_jiffies(jiffies +
+ 				msecs_to_jiffies(priv->stats_report_timer_period)));
+ 
+-	gve_turnup(priv);
++	gve_turnup_and_check_status(priv);
+ 	queue_work(priv->gve_wq, &priv->service_task);
+ 	priv->interface_up_cnt++;
+ 	return 0;
+@@ -1562,23 +1591,6 @@ static int gve_close(struct net_device *dev)
+ 	return 0;
+ }
+ 
+-static void gve_handle_link_status(struct gve_priv *priv, bool link_status)
+-{
+-	if (!gve_get_napi_enabled(priv))
+-		return;
+-
+-	if (link_status == netif_carrier_ok(priv->dev))
+-		return;
+-
+-	if (link_status) {
+-		netdev_info(priv->dev, "Device link is up.\n");
+-		netif_carrier_on(priv->dev);
+-	} else {
+-		netdev_info(priv->dev, "Device link is down.\n");
+-		netif_carrier_off(priv->dev);
+-	}
+-}
+-
+ static int gve_configure_rings_xdp(struct gve_priv *priv,
+ 				   u16 num_xdp_rings)
+ {
+@@ -2059,15 +2071,6 @@ static void gve_turnup(struct gve_priv *priv)
+ 	gve_set_napi_enabled(priv);
+ }
+ 
+-static void gve_turnup_and_check_status(struct gve_priv *priv)
+-{
+-	u32 status;
+-
+-	gve_turnup(priv);
+-	status = ioread32be(&priv->reg_bar0->device_status);
+-	gve_handle_link_status(priv, GVE_DEVICE_STATUS_LINK_STATUS_MASK & status);
+-}
+-
+ static struct gve_notify_block *gve_get_tx_notify_block(struct gve_priv *priv,
+ 							unsigned int txqueue)
+ {
+@@ -2410,7 +2413,14 @@ static void gve_service_task(struct work_struct *work)
+ 	gve_handle_status(priv, status);
+ 
+ 	gve_handle_reset(priv);
++
++	/* Serialize with the synchronous link status updates, which all run
++	 * under the netdev instance lock.
++	 */
++	netdev_lock(priv->dev);
++	status = ioread32be(&priv->reg_bar0->device_status);
+ 	gve_handle_link_status(priv, GVE_DEVICE_STATUS_LINK_STATUS_MASK & status);
++	netdev_unlock(priv->dev);
+ }
+ 
+ static void gve_set_netdev_xdp_features(struct gve_priv *priv)
 -- 
 2.53.0
 
