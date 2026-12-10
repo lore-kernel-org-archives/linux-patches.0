@@ -1,51 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911886;
-	b=RTUWMfuZPojWTNKHJdVuD6h5SAryyYc68vU5cjE/oVqAm8beUOQQczqaBXy95hOBscuH
-	 LHxAb7Acpcsra/IE9HfPhS16FQHsRhmjO5xN7x4CJRY3qcgjmqjeAbjfcJltKKsvCMwCC
-	 FVgg7SkviqhuvlQY7VV0rQchXehUYMBWvzTTs0gapyPuqJQvKpvhWmwRFRxn+Jh9LFm0X
-	 UFgBbiR+yXEuuUcEvOrUThMNdTQRk5PLJUDMKE9S2EzolsL05ND9EL7jocdqKNDbe/aoK
-	 ZLG0LglQnksEtSn04QndfFzO/rF94zkBveRPpfN/g/p9xv4RjDayPkzlNQyrrkFCZRA==
+	t=1796911889;
+	b=zYqafe3PNLn/Gq5DQl3K6tsge3tosIgzk79nyfelKqo0MHM/8x2U9C0qdGrhenUwHu+m
+	 MGuAi1iX1V6xAbJkueo2CAIg2a1ml1IFBF4OPIc84/08XXSUPKDdzJL0LTCu7bN/jIcp9
+	 OxGyfxnkH8TGLchQ8OcqoEM52YcW7gHQ/ErJs249fsDoAGJ6QsUa/LN1PJaLwPe9TDddx
+	 kiI4WAudrRQVI/B/hvDvTLIijny9rxLZWosp91CDexdCiMAjSFv6D6DxSpl06srf8RNaR
+	 bsuxkxd0rvGYjHeYlOoq4QD+7WALxss8CbkH6+wu1PEk3/3CNS6mPrhN9cLhANZIOoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911886;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911889;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=M0/uaWqE7fqpWHlaaKRP3ZwUEDc9n/k1Fkn/fYO7Qmc=;
-	b=FTQ1oVfJQwh8McT2tcxSEz2Ya6dWCDjIqeaJSLYGGpMNkfm+5ibjbNwDVKeQnLGbo+P5
-	 bhFIpsxH3SrttOb7iUmqYRr8sB9IqPe9QUhSbC9CwcO/NTzq+py7PGY9lwa1R0OUbslsK
-	 U8kwXCT1sgkZoNZhLJoHswsLcxKJqZNynZMsAvMbVom8oCkxGP0QO6hgfSkxrjLDKLog2
-	 vFx+5wVgwsNhW5naZwVhaQoqkALHLY75cJW7NNK9wvrLS5pybDD0G2GrHwcYRPPqx79I4
-	 2HEGusWq66YhECMz87TeslkrM+Lt+6himixUpG/xSduRWbck0o4Nqnhrsax1cDwkhgg==
+	bh=n0dvtr0lrj9WmMFtTHr7j2XTqx4IBXdcixqMiCeBA20=;
+	b=hSt6xRnjR4y3bW4c0yLN3vo4dDQSKRY80qP9KgajcCYDgHZ1d4bEeEx7RENXzkOFdJyH
+	 6jMyQgNjXrgx39twUxJRt9t6fKatoriW4aP/VAmdGK8uzP6iiYWTXKFbM9RWxGekCLtB6
+	 NajFGSuGCnG56m90h3YKo70s1gmOuuWCVDrIVH2gcChFansHSpD5Zol8rV72nBkU2tje+
+	 2LEicQyfdU7zgip8Ksy+0ekrX6jDQyecMK0pjk2sKTVvhTam/beuoiVEMOGntjM7HXtHf
+	 psEZc11V8g0QtkfLQqF1w4WeiTFka+I8ajbT3ZIgscaQZb7sCm6fY1fEy/JuKHcLPwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YdDASq4i;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Mjg0jfuu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 676A0606A31A;
-	Thu, 10 Dec 2026 14:11:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B032606A31A;
+	Thu, 10 Dec 2026 14:11:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YdDASq4i
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B64A31F0092B;
-	Thu, 10 Dec 2026 14:11:25 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Mjg0jfuu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 824351F0092B;
+	Thu, 10 Dec 2026 14:11:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911886;
-	bh=M0/uaWqE7fqpWHlaaKRP3ZwUEDc9n/k1Fkn/fYO7Qmc=;
+	s=korg; t=1796911889;
+	bh=n0dvtr0lrj9WmMFtTHr7j2XTqx4IBXdcixqMiCeBA20=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YdDASq4irFaQyFVBneacBfcCtIVZ0O0LdZe+wulUlOaSbDI4wq7QxNRvTi3o/S31n
-	 NVnuuc7TiM8Ci5yfaB5WqPP1TQ91lgONDET2B/IVs4MQw00nXmVBbnInKtGTrjs+R1
-	 eBJMk3RyCnxNe4lBbpucILkdX7Mo95njEuE23rl4=
+	b=Mjg0jfuuqhEGgffKEcOqe0Q7ET2l8WoZGHuGkvQ26bTdzdiRrOuwaX8sFA11XkPCE
+	 A5tXz8CLS54ypc50pu4+xlYz4Tl98i4XCVwwOg4aw4S126pkIn7biac7u4cpoSU5SW
+	 fv3fXr3orPscD2dMqqQw07cWhKNwu6zcV8CSWYv4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Mario Limonciello <mario.limonciello@amd.com>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
-Subject: [PATCH 6.18 118/588] ACPI: utils: Ignore leading root scope prefix in string _UID match
-Date: Thu, 10 Dec 2026 14:33:10 +0100
-Message-ID: <20261210134035.095876892@linuxfoundation.org>
+	"Christian Brauner (Amutable)" <brauner@kernel.org>
+Subject: [PATCH 6.18 119/588] fhandle: only warn about disconnected directories
+Date: Thu, 10 Dec 2026 14:33:11 +0100
+Message-ID: <20261210134035.120152340@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -67,70 +66,82 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Mario Limonciello <mario.limonciello@amd.com>
+From: Christian Brauner <brauner@kernel.org>
 
-commit 3107a9a3241d6b585cbc08c7035b03fa44e9fb94 upstream.
+commit 7d7a30aa59b5815446466dfaa61145dfc68e12e8 upstream.
 
-Firmware may express an ACPI namespace path used as a _UID with or
-without the leading root scope character ('\'). For example, an AMD
-IVRS IVHD ACPI HID device entry may carry a character UID of
-"\_SB.MHSP" while the corresponding device's _UID evaluates to
-"_SB.MHSP" (or vice versa).  This semantic difference is due to how
-Windows PnP enumerates and uses devices.
+When I relaxed the permission checks for open_by_handle_at() in
+commit 620c266f3949 ("fhandle: relax open_by_handle_at() permission
+checks") I added a warning for when walking up from a decoded directory
+ends neither at the root of the mount fd nor at the root of the
+superblock. But a superblock can have more than one root. nfs shares a
+superblock between mounts of disjoint subtrees of the same server
+filesystem and each of them has its own root dentry. If the decoded
+directory lives below one of the other roots the walk ends there and we
+warn.
 
-acpi_str_uid_match() compared the two strings verbatim, so such
-entries failed to match on the UID even though they refer to the same
-object. In the AMD IOMMU case (get_acpihid_device_id()) this caused
-the exact HID+UID match to be missed and the code to fall through to
-the HID-only path, spuriously raising a FW_BUG.
+Mount two subdirectories of the same export with vers=3, encode a
+directory below the second mount with name_to_handle_at() and decode it
+from a new user and mount namespace with open_by_handle_at() and the
+first mount as the mount fd:
 
-Skip a single leading '\' on either string before comparing so that
-paths that differ only by the root scope prefix are treated as a
-match. The integer _UID path is unaffected.
+  WARNING: fs/fhandle.c:260 at vfs_dentry_acceptable+0x2e3/0x4b0
+  Call Trace:
+   <TASK>
+   exportfs_decode_fh_raw+0x1de/0x840
+   do_handle_open+0x46e/0xb20
+   do_syscall_64+0x110/0x600
+   entry_SYSCALL_64_after_hwframe+0x77/0x7f
+   </TASK>
 
-[ rjw: It is sad that making this change needed to be considered at all.
-  That being said, it is also rather unlikely that someone will use a
-  leading backslash as the only difference to distinguish one UID
-  string from antother, so this change is unlikely to break anything. ]
+The handle is still refused because the directory isn't reachable from
+the mount fd. But an unprivileged user can trigger the warning if the
+directories involved belong to them, e.g. if their home directory is
+one of the mounts.
 
-Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
-[ rjw: Added separator line to a kerneldoc comment ]
-[ rjw: Droppend Link: tag with a limited access target ]
-Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+nfs isn't the only filesystem with more than one root per superblock.
+Every root that d_obtain_root() creates is IS_ROOT() without
+DCACHE_DISCONNECTED. reconnect_path() stops there and so does our walk.
+nilfs2 shares one superblock between the current tree and all read-only
+snapshot mounts and the root of each snapshot comes from
+d_obtain_root(). So decoding a directory handle from a snapshot with the
+main mount as the mount fd warns the same way. ceph gives the snapdir of
+a snapshotted directory whose head directory was unlinked a root from
+d_obtain_root() too.
+
+What the warning is supposed to catch is a walk that ends at a
+disconnected dentry, i.e., exportfs_decode_fh_raw() handing us a
+directory that reconnect_path() didn't connect. The root of the
+superblock and every root from d_obtain_root() are fine. So only warn if
+the walk ends at a dentry with DCACHE_DISCONNECTED.
+
+Not warning for superblocks with SB_I_MULTIROOT would work for nfs but
+nilfs2 and ceph would have to raise it as well and then path_connected()
+would call is_subdir() for every ".." on them.
+
+Fixes: 620c266f3949 ("fhandle: relax open_by_handle_at() permission checks")
+Cc: stable@vger.kernel.org
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- include/acpi/acpi_bus.h |   14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+ fs/fhandle.c |    5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
---- a/include/acpi/acpi_bus.h
-+++ b/include/acpi/acpi_bus.h
-@@ -895,7 +895,15 @@ static inline bool acpi_str_uid_match(st
- {
- 	const char *uid1 = acpi_device_uid(adev);
- 
--	return uid1 && uid2 && !strcmp(uid1, uid2);
-+	if (!uid1 || !uid2)
-+		return false;
-+
-+	if (*uid1 == '\\' && uid1[1])
-+		uid1++;
-+	if (*uid2 == '\\' && uid2[1])
-+		uid2++;
-+
-+	return !strcmp(uid1, uid2);
+--- a/fs/fhandle.c
++++ b/fs/fhandle.c
+@@ -256,10 +256,11 @@ static int vfs_dentry_acceptable(void *c
+ 	/*
+ 	 * exportfs_decode_fh_raw() does not call acceptable() callback with
+ 	 * a disconnected directory dentry, so we should have reached either
+-	 * mount fd directory or sb root.
++	 * mount fd directory or a root that isn't disconnected. That's the sb
++	 * root or another root from d_obtain_root().
+ 	 */
+ 	if (ctx->fh_flags & EXPORT_FH_DIR_ONLY)
+-		WARN_ON_ONCE(d != root && d != root->d_sb->s_root);
++		WARN_ON_ONCE(d != root && (d->d_flags & DCACHE_DISCONNECTED));
+ 	dput(d);
+ 	return retval;
  }
- 
- static inline bool acpi_int_uid_match(struct acpi_device *adev, u64 uid2)
-@@ -922,6 +930,10 @@ static inline bool acpi_int_uid_match(st
-  *
-  * Matches UID in @adev with given @uid2.
-  *
-+ * If both the UID in @adev and @uid2 are strings, they are compared
-+ * after optionally skipping a leading backslash ('\') if the given
-+ * string contains additional characters.
-+ *
-  * Returns: %true if matches, %false otherwise.
-  */
- #define acpi_dev_uid_match(adev, uid2)					\
 
 
