@@ -1,62 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913297;
-	b=IksBvm4uybTFEw4D9k7fO4xWqJ4T9rgFxTe1gpPJ1f1QUtvyL7isNAZzraE5Xdtn4Gi3
-	 zRLMJxv0GBfvz+yntCvSHh5IBi7SgfJtQLAe7Nvp+F8cSh0E4WmwgTr3PGev+sGk8o6B3
-	 +z2cLKNL5tSOHbsvxiFDGKU//25O0HQsLym7oJ94DyFhgccYdAL/OCiD04XAEHQNSNyvD
-	 U3z4mA3CDZBjDVgK5se2zSbEQlwbaoNHzm39U295Dy65D1YEd0m+VeJ/EGAr0HbuMaYgp
-	 gLQn8qRC15jSY+SLdVPjlh32xeuf4B93m7fAbSKv3i0nwWq+DZw8DvYHLfDS3ho7F9w==
+	t=1796913300;
+	b=v6uTp+wa9lPW6zeZQUdk1lOlvm2QhWSUrGshBlHp+rU26dHpbKbYY6gfRaImKRGGeyM4
+	 8pqxJ4ATs8DM9TNX2OYRwM2e2vp3XbrPHph00hw5Ldb8HJlPT3wl6oyeuyvBc/6allsEm
+	 l7pSdbJVrRDsJNgf/kSdLmnVzraQdYtsamXafeK1/95rsEkK2kAD+uXWTWA7MZLobfRm/
+	 pfY013Dq9JI7wqHNOVspD/AsrULgt5FgnaXhW/PdWXSIqiI2HtWYxAyAd7kJ7ZLp52Qri
+	 VFz5UjgZ+wH43M8KVYisl4mxcz4jsk5ayTcC7K+Naont1jrg0k4Iyeumogi0N/FPIVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913297;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913300;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Zacj0/l8/2Y1qmpoqzN7Zti4GM1q9QnpPOSHo/9R0hw=;
-	b=HRTST4yDJyFKxk5TxOxWUxO37pH+PQMhdEETN5rfoCJbwiD9PgujPvUMqSIQtWQpFc1B
-	 y7iF93I0TynSo0CPP0FK8LDsFL8/gSrDuxsq6cLZ642i93bK033mSrD8RY4vnFWQ6mCL0
-	 I3e9F8uAWmYfK/MykMoSzCDqiq4PaiPaNoeaV6iE6ecelRaftdRFxWnqhpPK2uQJ2ZuO1
-	 d0BwOUp5wWY5sJ+DMIybSFTHQ1pH9sfMoIsWL3cmjabGcGvhGur4sRorpsy7oTe/ziYz6
-	 KTPl43mdkOPQsY0gKR+ueENQnRTbVgmTiSgdhdpjfi686RW6lV/afSzKdbGMm7vPeog==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=a+k79z4aDdO4NIKu3aJmpmsl+4ytYz35OOY3POErDT8=;
+	b=ES25oE1sdrFjqfXkv07JVhDMg12AOFH1qNq6pVp2VtZadUwFPTf+aUEoxptYpXQcUQO9
+	 rXsZkmbVFQtBYGXdyA+2ozC5wtomvw8VmE4A5mdsJO/Ei2u8AwrWVP36M719M8VV/67Ik
+	 INprktx2PvCn4zCPOXO3D3+AoOoRNk64X4wpAiHWPuIs/VUI3DTxjcLjF1pGKfovkwWWK
+	 GbKiGii+M4UIkOS0gjrVKDFWnjBKVy85xDVyi7pJAEdVV4dx5Q/sPdAsKmtOzpnkvlT0g
+	 XlDG9ZK1N0jgiBSfFc6nTUHnQpgkRvjrJSkHUriOWchfaTSGttHefErvqFzpP8nJ2mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SD1H3qod;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FDnzG9yp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07FF1606A31A;
-	Thu, 10 Dec 2026 14:34:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14B02606A31D;
+	Thu, 10 Dec 2026 14:34:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SD1H3qod
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17EAA1F00936;
-	Thu, 10 Dec 2026 14:34:56 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FDnzG9yp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAF821F00936;
+	Thu, 10 Dec 2026 14:34:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913296;
-	bh=Zacj0/l8/2Y1qmpoqzN7Zti4GM1q9QnpPOSHo/9R0hw=;
+	s=korg; t=1796913299;
+	bh=a+k79z4aDdO4NIKu3aJmpmsl+4ytYz35OOY3POErDT8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SD1H3qodPoqtBrHb/0xwL4TpiMCXanUWShxySy9H6xbabMvvGCKbWyr46tqJVtukn
-	 B0fVzzMmMkW0LnQz9YmgiJmSUqP4xPj+30BI4JOl0Z71aq6KJUMaZZ5/9O+J5XgjWf
-	 N14pz5MzajwVAi+skXfxZV0XwD8Rifyh3fhm5RwQ=
+	b=FDnzG9ypdrVN6jQrVfJpo2HYklFnjPKH7qCO/QA4jMEoXSWE5t36GaCWJ0Bo4y+Qo
+	 KyIZvB5brInTMPwRE90J6+XQ3h15cf4ZhJzPv7zJjOfkX87L0oSKOyfJwQEwQ4/ExT
+	 17gkMa8aLsyZG0yjg8GdFPpTipkFxR71p1QgwMTs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Hui Zhu <zhuhui@kylinos.cn>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Barry Song <baohua@kernel.org>,
-	"Liam R. Howlett (Google)" <liam@infradead.org>,
-	David Hildenbrand <david@kernel.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>,
-	Yu Zhao <yuzhao@google.com>,
-	Kairui Song <kasong@tencent.com>,
+	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig=20 ?= <u.kleine-koenig@baylibre.com>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Atsushi Nemoto <anemo@mba.ocn.ne.jp>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 447/588] mm/mglru: fix a no-op lru_gen_clear_refs() call in lru_lazyfree()
-Date: Thu, 10 Dec 2026 14:38:39 +0100
-Message-ID: <20261210134043.288018691@linuxfoundation.org>
+Subject: [PATCH 6.18 448/588] serial: txx9: Drop usage of uart_match_port()
+Date: Thu, 10 Dec 2026 14:38:40 +0100
+Message-ID: <20261210134043.313136412@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -72,84 +63,50 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Hui Zhu <zhuhui@kylinos.cn>
+From: Uwe Kleine-König (The Capable Hub) <u.kleine-koenig@baylibre.com>
 
-commit 448293c44d86abaff45d6f6919e6056ad97eaa31 upstream.
+[ Upstream commit 32ba8093a8fe877807e7e4cf25c7f85ce6828f6d ]
 
-lru_lazyfree() calls lru_gen_clear_refs() after lruvec_del_folio(), but
-lru_gen_del_folio() has already cleared LRU_GEN_MASK, so folio_lru_gen()
-returns -1 and lru_gen_clear_refs() exits at its "gen < 0" check without
-clearing the refs or PG_workingset.
+Where the uart_match_port() function is used it's known that .iotype is
+UPIO_PORT. So uart_match_port() is equivalent to comparing .iobase.
+Remove the call to uart_match_port() which then only has a single caller
+that is handled in the next commit.
 
-A MADV_FREE folio therefore keeps the state it had before madvise(2),
-even though madvise_free_pte_range() has already cleared the accessed and
-dirty bits of its PTEs.  lru_gen_folio_seq() places it one generation
-younger, and PG_workingset puts it in the last tier, so sort_folio()
-promotes and protects it instead of evicting it and charges it to
-lrugen->protected[], which read_ctrl_pos() uses to balance anon against
-file reclaim.  __folio_inc_gen() clears the refs but not PG_workingset,
-so this repeats every time the folio reaches the oldest generation.  If
-the folio is redirtied first, ttu_anon_lazyfree_folio() keeps it and
-lru_gen_eviction() packs the stale state into the shadow entry, so a
-later refault is promoted to the youngest generation.
-
-Call lru_gen_clear_refs() while the folio is still on the generation
-list, as deactivate_file_folio() and folio_deactivate() already do.  Its
-return value only says whether the folio is in the oldest generation,
-which lru_lazyfree() does not need because it re-adds the folio below.
-Keep folio_clear_referenced() unconditional: the classic LRU needs it,
-and it also covers the folios that lru_gen_clear_refs() skips.
-
-Link: https://patch.msgid.link/20261109021611.22247-1-hui.zhu@linux.dev
-Fixes: cc8ec7be78ff ("mm/mglru: optimize deactivation")
-Signed-off-by: Hui Zhu <zhuhui@kylinos.cn>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Suggested-by: Barry Song <baohua@kernel.org>
-Reviewed-by: Barry Song <baohua@kernel.org>
-Reviewed-by: Liam R. Howlett (Google) <liam@infradead.org>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Lorenzo Stoakes <ljs@kernel.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: Mike Rapoport <rppt@kernel.org>
-Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: Michal Hocko <mhocko@suse.com>
-Cc: Yu Zhao <yuzhao@google.com>
-Cc: Kairui Song <kasong@tencent.com>
-Cc: <stable@vger.kernel.org>
-
- mm/swap.c  |    6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
-
+Signed-off-by: Uwe Kleine-König (The Capable Hub) <u.kleine-koenig@baylibre.com>
+Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
+Reviewed-by: Atsushi Nemoto <anemo@mba.ocn.ne.jp>
+Link: https://patch.msgid.link/b9287ba4b13b32a11765c0532db5d34843227373.1786697789.git.u.kleine-koenig@baylibre.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- mm/swap.c | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ drivers/tty/serial/serial_txx9.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/mm/swap.c b/mm/swap.c
-index 20209e0efc2cd..1a4ab2f9ebf29 100644
---- a/mm/swap.c
-+++ b/mm/swap.c
-@@ -642,12 +642,10 @@ static void lru_lazyfree(struct lruvec *lruvec, struct folio *folio)
- 	    folio_test_swapcache(folio) || folio_test_unevictable(folio))
- 		return;
- 
-+	lru_gen_clear_refs(folio);
- 	lruvec_del_folio(lruvec, folio);
- 	folio_clear_active(folio);
--	if (lru_gen_enabled())
--		lru_gen_clear_refs(folio);
--	else
--		folio_clear_referenced(folio);
-+	folio_clear_referenced(folio);
- 	/*
- 	 * Lazyfree folios are clean anonymous folios.  They have
- 	 * the swapbacked flag cleared, to distinguish them from normal
+diff --git a/drivers/tty/serial/serial_txx9.c b/drivers/tty/serial/serial_txx9.c
+index ef56979321b9e..5b574ed276b26 100644
+--- a/drivers/tty/serial/serial_txx9.c
++++ b/drivers/tty/serial/serial_txx9.c
+@@ -965,7 +965,12 @@ static int serial_txx9_register_port(struct uart_port *port)
+ 	mutex_lock(&serial_txx9_mutex);
+ 	for (i = 0; i < UART_NR; i++) {
+ 		uart = &serial_txx9_ports[i];
+-		if (uart_match_port(uart, port)) {
++		/*
++		 * serial_txx9_register_port() is only called from
++		 * pciserial_txx9_init_one(). So .iotype is UPIO_PORT and
++		 * comparing .iobase serves to distinguish ports.
++		 */
++		if (uart->iobase == port->iobase) {
+ 			uart_remove_one_port(&serial_txx9_reg, uart);
+ 			break;
+ 		}
 -- 
 2.53.0
 
