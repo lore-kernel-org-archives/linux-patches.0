@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912544;
-	b=crITR5N93RWKnzBKgTOU3smlzzlCD/blKH1WrR4nH24EC3x7Gvrs7KSWsyNN78SZZyW9
-	 1XFxtJmoOi9mr8Yb9oRAXRYGiwtkPxjICcoI37fRKR6Ij+sPtnVm5i1xbOegW+j2FC0ap
-	 nHZf68ptn+BJLiNIKAjfklcMl4ae4To1HY20Nyw7QhDGIPsHTUZTuxWOqviNrxm32R9Gn
-	 V4dmPuKPWRVMvH49Cu4RVu59mFLLzs4Wiik+0OvJCuH4CqQWNQqoImMxI1I8zlGFbg13i
-	 4IEQiKmjKXWbHvhvBBtojobDBXH/pZdjLM8R3bqM3Nfy2ECeNEPxhYThF6185GVyhfA==
+	t=1796912547;
+	b=XGGbO+VmuTC/AOjd2DIHnadmB9pHv7cVNX4WDSi9JE8s4wBTPRLvDPjzTgqfMC6vVNfb
+	 2/FFnaIAXxw79To7XK6wsodq+cKdzniQXW9VVvZv0EmiMolWvGqO6H2xvJdgqb5FgDfHS
+	 IA0bIknpLVepQkNrsWfFmbbsrUuNrLNwgW26vj+rsk8zCm1tuyBVUW0U4k+m3zqtyeKUm
+	 UqINLpAbVG9kZq7XiO5Yj1pqH80PUeic8Z6tOOsVBcxyKq5fhbWtmuu24sKcYN31uRkHE
+	 rCWbSSsfE1nA/9TTEzzi/ogSoKQ9U1NMN0LgJjYnjCejW+zUmrdASMn8fH0m63vmWIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912544;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912547;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=3qk+KIa+Tb0KB8X9QMYQEql+DO5XObdZvR0g31vJups=;
-	b=bhMgO3e2ls8LRdOP4JysZoTfKahHAv3stJWQCmyTt6eNw+Jhcm9P7uSbD4r4MPgZ3NMk
-	 T7Afeeq49CTAGJV7buImVl6ZN9amRB4SHV7AkdCFnRxNqGHOQSiFhEY6UQJZNhZoXXUA4
-	 90R/m+oHAARwmzQA/jqVvifVwGPr93SyChCERcWqiR3oFqsGCug+XQibOJ7SbztwOBXqt
-	 RIUVcWcS5/3EwH1XfVxUWWR2LSHel6+b+1rptrvzg2+SQn/UIsp4Wg4H+3BYDEQIiUP8R
-	 6KBWXvgaJ1Mg9XG4BuUio4rZZXZFA6onfhrhk8IG+AU6A6RdZ99Q4LW7ItRJbsOAEoQ==
+	bh=eD4qit0hwkAcczfa1SiqLQKLQX1K2KfZkIzcX04h8Ig=;
+	b=2mXj1IBLbXNX0snz2AOGj9i2EVjviMSXGz9sFXoIvUjr8Qki39R+06+p2DwkZRHKOxcV
+	 lZotRX6wVMIYlMhUDpdwQizhUGzDQMx9tSE0OwzAlyZEc5NlZ/HHqV11lfypSmmwR1bRO
+	 sAWI0RQTfdpbI+/eMVnbRTNGTyIsr6Y3ARN0qu4PQBI/iwS6e92eBVCMXHjs6L4yhC9jA
+	 3idjcY/ci98LS0QWbIIarQ+4v6/T8Rzo0Cow9yae+Up3XsguHVbZB2NG+1sS7tCSPGNQr
+	 vQK24F9dJH2xbztMrCYhqugR70QaXD/VGJCW+7/bx9qSFNMs+4iQ2Myl2/99SCeHKUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1SWZ7ORM;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EZCdeuTG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1991606A31A;
-	Thu, 10 Dec 2026 14:22:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4CC9606A31A;
+	Thu, 10 Dec 2026 14:22:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1SWZ7ORM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C0B31F00936;
-	Thu, 10 Dec 2026 14:22:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EZCdeuTG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B3FE1F0092B;
+	Thu, 10 Dec 2026 14:22:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912544;
-	bh=3qk+KIa+Tb0KB8X9QMYQEql+DO5XObdZvR0g31vJups=;
+	s=korg; t=1796912547;
+	bh=eD4qit0hwkAcczfa1SiqLQKLQX1K2KfZkIzcX04h8Ig=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=1SWZ7ORM7fPlAUZ4rxxBGS0EVXyUOikgW+YeCdyyzIgGNKpxHBJbl+PHcJHm99I5X
-	 MYwhhS0ZMMlYYO2Tdfh4CGQZifeQpN4QjLsNbgZt5nySlTRYB2cf2aMgcEBPAw254C
-	 PDcmuUWzOK0aJoDFAaqENYtgl7wz6UTYRmh3aeok=
+	b=EZCdeuTGnwZfqZb5DUXz2VRsr6lf2DKz/kYRyhMziwbalvwX7nkGSOizM+fXmorue
+	 lWJ60cPzsp7XYr0oIqOH2qC9I9AMVvcdrrO2rYcYfp5ZoOJzlRKE0ya3ZLJpdpBo6A
+	 2GZA/zwwgWuyIc+7bfYacRrt8kFnMSpdxtuWXmeQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Al Viro <viro@zeniv.linux.org.uk>,
+	Nickolai Zeldovich <nickolai@csail.mit.edu>,
+	Chuck Lever <cel@kernel.org>,
+	"Christian Brauner (Amutable)" <brauner@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 344/588] introduce a flag for explicitly marking persistently pinned dentries
-Date: Thu, 10 Dec 2026 14:36:56 +0100
-Message-ID: <20261210134040.826780634@linuxfoundation.org>
+Subject: [PATCH 6.18 345/588] libfs: walk offset directories in offset order
+Date: Thu, 10 Dec 2026 14:36:57 +0100
+Message-ID: <20261210134040.849531557@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -67,147 +69,203 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Al Viro <viro@zeniv.linux.org.uk>
+From: Christian Brauner <brauner@kernel.org>
 
-[ Upstream commit 8a210cacf5dc2a6210ee42aeca5cd03b2400876f ]
+[ Upstream commit 309f7a5585aeaf77d3d7c27304ac97e515447dac ]
 
-Some filesystems use a kinda-sorta controlled dentry refcount leak to pin
-dentries of created objects in dcache (and undo it when removing those).
-Reference is grabbed and not released, but it's not actually _stored_
-anywhere.  That works, but it's hard to follow and verify; among other
-things, we have no way to tell _which_ of the increments is intended
-to be an unpaired one.  Worse, on removal we need to decide whether
-the reference had already been dropped, which can be non-trivial if
-that removal is on umount and we need to figure out if this dentry is
-pinned due to e.g. unlink() not done.  Usually that is handled by using
-kill_litter_super() as ->kill_sb(), but there are open-coded special
-cases of the same (consider e.g. /proc/self).
+offset_iterate_dir() walks d_children from the head and only uses the
+maple tree to map ctx->pos back to a dentry when a getdents64() call
+resumes. offset_dir_lookup() finds the entry at ctx->pos, or the one
+with the next lower offset if it is gone, and the list walk continues
+from there.
 
-Things get simpler if we introduce a new dentry flag (DCACHE_PERSISTENT)
-marking those "leaked" dentries.  Having it set claims responsibility
-for +1 in refcount.
+That only works if list order and offset order agree and quite often
+they don't. A rename over an existing name gives the moved dentry the
+offset of the name it replaced but __d_move() puts it at the head of
+d_children. RENAME_EXCHANGE does the same to both dentries. And once
+the cyclic offset allocator wraps new entries get low offsets at the
+head of the list.
 
-The end result this series is aiming for:
+So if the entry at ctx->pos is unlinked between two getdents64() calls
+we resume at the entry with the next lower offset and that one can sit
+anywhere in the list:
 
-* get these unbalanced dget() and dput() replaced with new primitives that
-  would, in addition to adjusting refcount, set and clear persistency flag.
-* instead of having kill_litter_super() mess with removing the remaining
-  "leaked" references (e.g. for all tmpfs files that hadn't been removed
-  prior to umount), have the regular shrink_dcache_for_umount() strip
-  DCACHE_PERSISTENT of all dentries, dropping the corresponding
-  reference if it had been set.  After that kill_litter_super() becomes
-  an equivalent of kill_anon_super().
+(1) If it sits further down the list everything in between is skipped.
+    Create y, t, a, b and rename b over t. The list is now t(4) a(5)
+    y(3). Stop the listing at t and unlink t. The next call resumes at
+    y and a is never returned although nobody touched it.
 
-Doing that in a single step is not feasible - it would affect too many places
-in too many filesystems.  It has to be split into a series.
+(2) If there is no lower entry we restart at the head and return the
+    whole directory again. Nickolai reported this for the simple case
+    of unlinking the oldest entry while a listing is about to reach it.
+    Ending the walk there instead turns this into (1): create a, b, c,
+    rename c over a, stop the listing at the renamed entry, unlink it,
+    and b is lost.
 
-Here we
-	* introduce the new flag
-	* teach shrink_dcache_for_umount() to handle it (i.e. remove
-and drop refcount on anything that survives to umount with that flag
-still set)
-	* teach kill_litter_super() that anything with that flag does
-*not* need to be unpinned.
+Instead of the list let's walk the maple tree itself in descending
+offset order. Then ctx->pos really means that everything above it has
+been emitted and resuming at the highest offset at or below it is right
+no matter where the dentry sits in d_children. Entries created or
+renamed to a new name after the listing started get an offset above
+ctx->pos and aren't returned, same as with the list walk which never
+went back to the head. So a readdir loop that renames or creates an
+entry for each one it reads still terminates.
 
-Next commits will add primitives for maintaing that flag and convert the
-common helpers to those.  After that - a long series of per-filesystem
-patches converting to those primitives.
+The maple tree can't change under us as all modifications happen with
+the directory's i_rwsem held exclusive and offset_readdir() holds it
+shared. That also covers the dentries in the tree. They are all
+persistent and only unlink, rmdir and rename remove or rename them. And
+since the previous patch i_rwsem is the lock of the tree. So keep a
+single ma_state across the walk and emit directly from the dentry
+without taking rcu_read_lock(), a reference or d_lock.
 
-Signed-off-by: Al Viro <viro@zeniv.linux.org.uk>
-Stable-dep-of: 309f7a5585ae ("libfs: walk offset directories in offset order")
+This also makes the walk cheaper than the list walk was. With a million
+entries on tmpfs a getdents64() listing goes from 146ms to 114ms. With
+four processes listing the directory at the same time it goes from
+470ms to 113ms per listing as they don't bounce the parent's d_lock and
+the dentries' lockrefs between them anymore.
+
+                                                base     v2       this
+      1M entries, getdents64 32k buffer (ms)    146      127      114
+      1M entries, getdents64 1k buffer (ms)     184      156      141
+      1M entries, getdents64 128b buffer (ms)   429      364      335
+      1M entries, ls -f (s)                     0.259    0.239    0.228
+      1M entries, LC_ALL=C ls (s)               0.482    0.467    0.455
+      1M entries, 4 parallel listers (ms)       470      125      113
+      18 entries, rewind and list (ns)          4107     3594     3323
+      250k of 1M left, getdents64 32k (ms)      58.8     57.8     53.8
+      250k of 1M left, getdents64 128b (ms)     128      114      108
+
+Fixes: b9b588f22a0c ("libfs: Use d_children list to iterate simple_offset directories")
+Fixes: f70681e9e606 ("libfs: Fix duplicate directory entry in offset_dir_lookup")
+Reported-by: Nickolai Zeldovich <nickolai@csail.mit.edu>
+Link: https://patch.msgid.link/20261018024549.798968-1-nickolai@csail.mit.edu
+Link: https://patch.msgid.link/20261101-work-libfs-offset_readdir-v2-2-c621125b56d1@kernel.org
+Reviewed-by: Chuck Lever <cel@kernel.org>
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/dcache.c            | 27 ++++++++++++++++++++++-----
- include/linux/dcache.h |  1 +
- 2 files changed, 23 insertions(+), 5 deletions(-)
+ fs/libfs.c | 85 ++++++++++++++----------------------------------------
+ 1 file changed, 22 insertions(+), 63 deletions(-)
 
-diff --git a/fs/dcache.c b/fs/dcache.c
-index c6dda6074903e..7ade91ef333c8 100644
---- a/fs/dcache.c
-+++ b/fs/dcache.c
-@@ -1530,6 +1530,15 @@ static enum d_walk_ret select_collect(void *_data, struct dentry *dentry)
- 	return ret;
- }
- 
-+static enum d_walk_ret select_collect_umount(void *_data, struct dentry *dentry)
-+{
-+	if (dentry->d_flags & DCACHE_PERSISTENT) {
-+		dentry->d_flags &= ~DCACHE_PERSISTENT;
-+		dentry->d_lockref.count--;
-+	}
-+	return select_collect(_data, dentry);
-+}
-+
- static enum d_walk_ret select_collect2(void *_data, struct dentry *dentry)
- {
- 	struct select_data *data = _data;
-@@ -1558,18 +1567,20 @@ static enum d_walk_ret select_collect2(void *_data, struct dentry *dentry)
- }
- 
- /**
-- * shrink_dcache_parent - prune dcache
-+ * shrink_dcache_tree - prune dcache
-  * @parent: parent of entries to prune
-+ * @for_umount: true if we want to unpin the persistent ones
+diff --git a/fs/libfs.c b/fs/libfs.c
+index 373677e2540bc..bed6a6eaf19a0 100644
+--- a/fs/libfs.c
++++ b/fs/libfs.c
+@@ -284,6 +284,12 @@ void simple_offset_init(struct offset_ctx *octx, struct inode *dir)
+  * @octx: directory offset ctx to be updated
+  * @dentry: new dentry being added
   *
-  * Prune the dcache to remove unused children of the parent dentry.
++ * The offset map holds no reference to @dentry. Once positive, @dentry
++ * must be pinned with d_make_persistent() for as long as it is in the
++ * map, and entries may only be added, removed or renamed with the
++ * directory's i_rwsem held exclusive: offset_readdir() emits straight
++ * from the map under the shared lock.
++ *
+  * Returns zero on success. @octx and the dentry's offset are updated.
+  * Otherwise, a negative errno value is returned.
   */
--void shrink_dcache_parent(struct dentry *parent)
-+static void shrink_dcache_tree(struct dentry *parent, bool for_umount)
- {
- 	for (;;) {
- 		struct select_data data = {.start = parent};
- 
- 		INIT_LIST_HEAD(&data.dispose);
--		d_walk(parent, &data, select_collect);
-+		d_walk(parent, &data,
-+			for_umount ? select_collect_umount : select_collect);
- 
- 		if (!list_empty(&data.dispose)) {
- 			shrink_dentry_list(&data.dispose);
-@@ -1594,6 +1605,11 @@ void shrink_dcache_parent(struct dentry *parent)
- 			shrink_dentry_list(&data.dispose);
- 	}
+@@ -459,51 +465,6 @@ static loff_t offset_dir_llseek(struct file *file, loff_t offset, int whence)
+ 	return vfs_setpos(file, offset, LONG_MAX);
  }
-+
-+void shrink_dcache_parent(struct dentry *parent)
-+{
-+	shrink_dcache_tree(parent, false);
-+}
- EXPORT_SYMBOL(shrink_dcache_parent);
  
- static enum d_walk_ret umount_check(void *_data, struct dentry *dentry)
-@@ -1620,7 +1636,7 @@ static enum d_walk_ret umount_check(void *_data, struct dentry *dentry)
- 
- static void do_one_tree(struct dentry *dentry)
+-static struct dentry *find_positive_dentry(struct dentry *parent,
+-					   struct dentry *dentry,
+-					   bool next)
+-{
+-	struct dentry *found = NULL;
+-
+-	spin_lock(&parent->d_lock);
+-	if (next)
+-		dentry = d_next_sibling(dentry);
+-	else if (!dentry)
+-		dentry = d_first_child(parent);
+-	hlist_for_each_entry_from(dentry, d_sib) {
+-		if (!simple_positive(dentry))
+-			continue;
+-		spin_lock_nested(&dentry->d_lock, DENTRY_D_LOCK_NESTED);
+-		if (simple_positive(dentry))
+-			found = dget_dlock(dentry);
+-		spin_unlock(&dentry->d_lock);
+-		if (likely(found))
+-			break;
+-	}
+-	spin_unlock(&parent->d_lock);
+-	return found;
+-}
+-
+-static noinline_for_stack struct dentry *
+-offset_dir_lookup(struct dentry *parent, loff_t offset)
+-{
+-	struct inode *inode = d_inode(parent);
+-	struct offset_ctx *octx = inode->i_op->get_offset_ctx(inode);
+-	struct dentry *child, *found = NULL;
+-
+-	MA_STATE(mas, &octx->mt, offset, offset);
+-
+-	if (offset == DIR_OFFSET_FIRST)
+-		found = find_positive_dentry(parent, NULL, false);
+-	else {
+-		rcu_read_lock();
+-		child = mas_find_rev(&mas, DIR_OFFSET_MIN);
+-		found = find_positive_dentry(parent, child, false);
+-		rcu_read_unlock();
+-	}
+-	return found;
+-}
+-
+ static bool offset_dir_emit(struct dir_context *ctx, struct dentry *dentry)
  {
--	shrink_dcache_parent(dentry);
-+	shrink_dcache_tree(dentry, true);
- 	d_walk(dentry, dentry, umount_check);
- 	d_drop(dentry);
- 	dput(dentry);
-@@ -3140,7 +3156,8 @@ static enum d_walk_ret d_genocide_kill(void *data, struct dentry *dentry)
+ 	struct inode *inode = d_inode(dentry);
+@@ -512,32 +473,30 @@ static bool offset_dir_emit(struct dir_context *ctx, struct dentry *dentry)
+ 			inode->i_ino, fs_umode_to_dtype(inode->i_mode));
+ }
+ 
++/*
++ * Emit entries in descending offset order. The directory's i_rwsem is the
++ * lock of the offset tree and the persistent dentries in it only change
++ * with it held exclusive. We hold it shared, so @mas stays valid across
++ * dir_emit() and the dentries need no references.
++ */
+ static void offset_iterate_dir(struct file *file, struct dir_context *ctx)
  {
- 	struct dentry *root = data;
- 	if (dentry != root) {
--		if (d_unhashed(dentry) || !dentry->d_inode)
-+		if (d_unhashed(dentry) || !dentry->d_inode ||
-+		    dentry->d_flags & DCACHE_PERSISTENT)
- 			return D_WALK_SKIP;
+-	struct dentry *dir = file->f_path.dentry;
++	struct inode *inode = file_inode(file);
++	struct offset_ctx *octx = inode->i_op->get_offset_ctx(inode);
++	loff_t start = ctx->pos == DIR_OFFSET_FIRST ? DIR_OFFSET_MAX : ctx->pos;
+ 	struct dentry *dentry;
  
- 		if (!(dentry->d_flags & DCACHE_GENOCIDE)) {
-diff --git a/include/linux/dcache.h b/include/linux/dcache.h
-index c83e02b943894..94b58655322a0 100644
---- a/include/linux/dcache.h
-+++ b/include/linux/dcache.h
-@@ -225,6 +225,7 @@ enum dentry_flags {
- 	DCACHE_PAR_LOOKUP		= BIT(24),	/* being looked up (with parent locked shared) */
- 	DCACHE_DENTRY_CURSOR		= BIT(25),
- 	DCACHE_NORCU			= BIT(26),	/* No RCU delay for freeing */
-+	DCACHE_PERSISTENT		= BIT(27)
- };
+-	dentry = offset_dir_lookup(dir, ctx->pos);
+-	if (!dentry)
+-		goto out_eod;
+-	while (true) {
+-		struct dentry *next;
++	MA_STATE(mas, &octx->mt, start, start);
  
- #define DCACHE_MANAGED_DENTRY \
++	for (;;) {
++		dentry = mas_find_rev(&mas, DIR_OFFSET_MIN);
++		if (!dentry)
++			break;
++		VFS_WARN_ON_ONCE(!(dentry->d_flags & DCACHE_PERSISTENT));
+ 		ctx->pos = dentry2offset(dentry);
+ 		if (!offset_dir_emit(ctx, dentry))
+-			break;
+-
+-		next = find_positive_dentry(dir, dentry, true);
+-		dput(dentry);
+-
+-		if (!next)
+-			goto out_eod;
+-		dentry = next;
++			return;
+ 	}
+-	dput(dentry);
+-	return;
+-
+-out_eod:
+ 	ctx->pos = DIR_OFFSET_EOD;
+ }
+ 
 -- 
 2.53.0
 
