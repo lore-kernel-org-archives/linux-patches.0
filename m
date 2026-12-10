@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916951;
-	b=g39N9jBN5T6WiN3eEvC+zMpRjR1p0aaT9wqEKdwNHFtdLs9ZTe1T/Z6hT4OhajQFAoUK
-	 cscVlhClAfiYhPUT1RkcACZPTLTQY84G2DMuw9HOSWOsPRC1sesY9ftKZ74IRH3poTBOE
-	 K7lLwp4ZCNUviqpM5K14R71OuxyLHaQyEWqSTSnhLjVl5yoo0IitG8NZ2R6Xau/UlFttX
-	 sRbkcsFmlK/RjxQqmq14/Ofi/oKEvgkVCCjDWQUZF6bVNA9wlz30DBNmslwS7OTNP/WPV
-	 IeqQISZNL5BuuJsSqJLioUrFS8tcr/PAoss7YpYTEYkbQjoqT6RxM+HHzSdWxpI7eDw==
+	t=1796916954;
+	b=Kdd+PWfQJSgeoF22A1GZ9H6CUc4EgwdWlWNVqT7pu7ammdUznQC2nkY+7A6HRVzPhmk8
+	 IuqmkZy9/jLx9zSXlLLqz8EXtAuI7YG8z9l4EC0izIMNHA8PAYwm5RZ3ekUyCVoxasSps
+	 k2WVfl1c41NnV7NNoTywuR3Eaxxu5LSLPWUCFWKqXUdgd1xiqLh+EAocSBBEyw/fbe59C
+	 PlBl9kDaN74d3tsXKRoR39jvsJy6rDLlogwWCJ+0WtOrtyLQnpatEbIdEI6HiUeZNNF4w
+	 D0f9K8Vm6nWWZq2nNgC1eKrC3WvygoZWFHBh/LC9Fjchyb74bkTqcrXa6q8vX3CDd/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916951;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916954;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=9Va+1NIa+9jim3mg3KIT7VMRymJGi8KwojqsUXHM7q8=;
-	b=kROODjnNgpDkg4aaBj/aktpJHgkQqwqt1O/lEiY3FcBsKw0BbeUqks2RngTZTMK7ZJNW
-	 ADhioB092iUPuXVvBNgeLvMkIWCeke8Q7UVAQF7xcy+mV3xAhUoYGkWdXRcQx8fFNUmO7
-	 iMfNBZc6qJHRRJCVFRpZNkBAVDpD9G1qZWvUsQNArTdEqsZcd/FXeV5Dtcl7Mcn2Axu9x
-	 kTdC61fGimcsv43Rj1cCfI90RuVY1veUqUTPiAnnbtw9pFO69cpoDyiRRMgkLSjACpOUC
-	 YirwDuL/+IiAtGndrN+4gpJlAtQY/1MN6GTWKmHXrYkZB5X4HuzQoPfcvQFhV5YtZEA==
+	bh=aYH2cPtQoMKV0G6MHIaiQzhZgcl+GNPbjXyAkC/s760=;
+	b=PLJJntq5OTq8ZTuuCN+f5ALCObQVfOwhSBfx4sVOsn9g/ciKVKdYnq4OjQi1UUr+dgLu
+	 abJzAZxfyG42tsnCCHeXUtRduZUaP8HQ9fQkvIMmdf4sbR1mKwJpUxq047ypm8+8ipdLi
+	 ZYS8+Tq5SIqxlsPUdFsuNk8hLp0FZcFCxgL9L0mQmJbZ1igUwJZ0emQk/vK/9wIdtNVDS
+	 x9qqVB7r+VEjsAZslGyiw5B4dQQ/pBGqMzFWD6JB+ExEo7cLU+tKqfXbRD5JvBEudpy8s
+	 lZHSQmlm2mQu4uSJpID0Quv+f/MvudmN2wAT1rFKUvJjDfCRybCz1TbBSQbfKcsaDgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=y4RIvppt;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IxZYmDMF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE3DB606A32D;
-	Thu, 10 Dec 2026 15:35:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4145606A31A;
+	Thu, 10 Dec 2026 15:35:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=y4RIvppt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 204DF1F00A04;
-	Thu, 10 Dec 2026 15:35:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IxZYmDMF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ECB521F00A11;
+	Thu, 10 Dec 2026 15:35:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916951;
-	bh=9Va+1NIa+9jim3mg3KIT7VMRymJGi8KwojqsUXHM7q8=;
+	s=korg; t=1796916954;
+	bh=aYH2cPtQoMKV0G6MHIaiQzhZgcl+GNPbjXyAkC/s760=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=y4RIvppt9z6bPa4sA8wUr1Y01D11OW4VZqZYvO6WmmiQznfLCqgg1OTA+FxT6xTtc
-	 bsF6BDUHc9rvRGjHhAYXnQIsAPRiuKnEzSSRI64BbWf7r2xgFTEZ+NwJjGKxxPBj5a
-	 YhQEnh09O05bIkB0nHkVvBnBl4ZhaqCkw6GpuuS0=
+	b=IxZYmDMFwjtB7GfeCfbZwlQjahVh/Rj5fdyWNQhOisRHreclJQnXyL6VNopV86vvY
+	 QXHT7sif9a1CLKZ5gXUbnH1eF+YnqBpG+KTlB2T4dWT4u/qanxCZAKea+eqOvY7T0v
+	 i3fRJGfHHcnJgI2GmjwMPXuDb+XYuvewWEmJ/ad4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Mason <mason@kernel.org>,
-	Jens Axboe <axboe@kernel.dk>,
+	David Thompson <davthompson@nvidia.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 056/443] io_uring: free the task context after a grace period
-Date: Thu, 10 Dec 2026 14:34:19 +0100
-Message-ID: <20261210134021.384602820@linuxfoundation.org>
+Subject: [PATCH 6.1 021/443] gpio: mlxbf2: Disable interrupts around the chip lock in direction ops
+Date: Thu, 10 Dec 2026 14:33:44 +0100
+Message-ID: <20261210134020.392843335@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -68,86 +68,151 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chris Mason <mason@kernel.org>
+From: David Thompson <davthompson@nvidia.com>
 
-Commit 9f5315d3f4368590c9fe06d4313b7247470bcf15 upstream.
+[ Upstream commit f95bdff1d53471159e3c7112c5de4f6240772521 ]
 
-A task other than the owner can free a request, io_ring_exit_work()
-running the local task_work of a DEFER_TASKRUN ring for example, or
-io_do_iopoll() reaping completions. io_put_task() then takes the else
-branch:
+mlxbf2_gpio_lock_acquire() takes the generic GPIO chip lock with
+gpio_generic_chip_lock(), a plain raw_spin_lock() that leaves
+interrupts enabled. The same lock is also taken with the irqsave
+variant by the IRQ callbacks (irq_set_type, irq_enable, irq_disable),
+which run with the IRQ descriptor lock held.
 
-    percpu_counter_sub(&tctx->inflight, 1);
-    if (unlikely(atomic_read(&tctx->in_cancel)))
-            wake_up(&tctx->wait);
-    put_task_struct(tctx->task);
+This creates a possible deadlock that lockdep reports as an IRQ lock
+inversion:
 
-The first line is what lets the owner leave io_uring_cancel_generic(),
-and on exec it frees the tctx right after. Nothing holds that off for
-the remaining three lines, the task reference only covers a tctx freed
-along with the task_struct. It used to work out because
-io_uring_del_tctx_node() took the uring_lock that the freeing side holds
-across io_put_task(), until that moved to tctx_lock.
+  CPU0                              CPU1
+  ----                              ----
+  lock(&chip->lock)                 lock(irq_desc->lock)
+  <GPIO interrupt>                  lock(&chip->lock)
+    lock(irq_desc->lock)
 
-Free the tctx with kfree_rcu(), and enter an RCU read section in
-io_put_task() before the count is dropped.
+If a GPIO interrupt arrives on CPU0 while it holds the chip lock during
+a direction change, the interrupt handler spins on the descriptor lock
+that CPU1 holds, while CPU1 spins on the chip lock held by CPU0.
 
-Fixes: 5623eb1ed035 ("io_uring/tctx: add separate lock for list of tctx's in ctx")
-Signed-off-by: Chris Mason <mason@kernel.org>
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
-[axboe: 6.1 drops the count in __io_put_task() and has no guard(), use
-rcu_read_lock() and rcu_read_unlock() there]
+This was seen during probe of pwr-mlxbf. acpi_dev_gpio_irq_get() sets
+the pin to input through mlxbf2_gpio_direction_input(), and then
+irq_set_irq_type() runs with the descriptor lock held.
+
+Use the irqsave variant for the chip lock in mlxbf2_gpio_lock_acquire()
+and its release counterpart, and pass the saved flags from
+mlxbf2_gpio_direction_input() and mlxbf2_gpio_direction_output(). This
+matches the IRQ callbacks, so interrupts stay disabled for the whole
+ModeX update.
+
+Fixes: 2b725265cb08 ("gpio: mlxbf2: Introduce IRQ support")
+Cc: stable@vger.kernel.org
+Signed-off-by: David Thompson <davthompson@nvidia.com>
+Link: https://patch.msgid.link/20261113184444.3431-1-davthompson@nvidia.com
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+[ sashal: Backport uses the older raw_spin_lock_irqsave()/raw_spin_unlock_irqrestore() calls on gs->gc.bgpio_lock instead of the generic chip lock helpers on gs->chip. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/linux/io_uring_types.h | 3 +++
- io_uring/io_uring.c            | 2 ++
- io_uring/tctx.c                | 2 +-
- 3 files changed, 6 insertions(+), 1 deletion(-)
+ drivers/gpio/gpio-mlxbf2.c | 29 ++++++++++++++++++++---------
+ 1 file changed, 20 insertions(+), 9 deletions(-)
 
-diff --git a/include/linux/io_uring_types.h b/include/linux/io_uring_types.h
-index 13def71c956fe..93d9e8130b5aa 100644
---- a/include/linux/io_uring_types.h
-+++ b/include/linux/io_uring_types.h
-@@ -62,6 +62,9 @@ struct io_uring_task {
- 	atomic_t			inflight_tracked;
- 	struct percpu_counter		inflight;
- 
-+	/* the tctx is freed after a grace period, see io_put_task() */
-+	struct rcu_head			rcu;
-+
- 	struct { /* task_work */
- 		struct llist_head	task_list;
- 		struct callback_head	task_work;
-diff --git a/io_uring/io_uring.c b/io_uring/io_uring.c
-index 1434e3a3d658e..75e92f581f61c 100644
---- a/io_uring/io_uring.c
-+++ b/io_uring/io_uring.c
-@@ -692,10 +692,12 @@ void __io_put_task(struct task_struct *task, int nr)
+diff --git a/drivers/gpio/gpio-mlxbf2.c b/drivers/gpio/gpio-mlxbf2.c
+index b306722ee8b28..5d3a912bbde67 100644
+--- a/drivers/gpio/gpio-mlxbf2.c
++++ b/drivers/gpio/gpio-mlxbf2.c
+@@ -126,12 +126,20 @@ static int mlxbf2_gpio_get_lock_res(struct platform_device *pdev)
+  * Acquire the YU arm_gpio_lock to be able to change the direction
+  * mode. If the lock_active bit is already set, return an error.
+  */
+-static int mlxbf2_gpio_lock_acquire(struct mlxbf2_gpio_context *gs)
++static int mlxbf2_gpio_lock_acquire(struct mlxbf2_gpio_context *gs,
++				    unsigned long *flags)
  {
- 	struct io_uring_task *tctx = task->io_uring;
+ 	u32 arm_gpio_lock_val;
  
-+	rcu_read_lock();
- 	percpu_counter_sub(&tctx->inflight, nr);
- 	if (unlikely(atomic_read(&tctx->in_idle)))
- 		wake_up(&tctx->wait);
- 	put_task_struct_many(task, nr);
-+	rcu_read_unlock();
+ 	mutex_lock(yu_arm_gpio_lock_param.lock);
+-	raw_spin_lock(&gs->gc.bgpio_lock);
++	/*
++	 * Disable interrupts before taking the chip lock. The GPIO irq
++	 * callbacks take this lock while holding the irq descriptor lock,
++	 * and the irq handler takes the descriptor lock in hardirq context.
++	 * A plain spin_lock() here lets lockdep report an inversion, and
++	 * can deadlock if a GPIO interrupt arrives on this CPU.
++	 */
++	raw_spin_lock_irqsave(&gs->gc.bgpio_lock, *flags);
+ 
+ 	arm_gpio_lock_val = readl(yu_arm_gpio_lock_param.io);
+ 
+@@ -139,7 +147,7 @@ static int mlxbf2_gpio_lock_acquire(struct mlxbf2_gpio_context *gs)
+ 	 * When lock active bit[31] is set, ModeX is write enabled
+ 	 */
+ 	if (YU_LOCK_ACTIVE_BIT(arm_gpio_lock_val)) {
+-		raw_spin_unlock(&gs->gc.bgpio_lock);
++		raw_spin_unlock_irqrestore(&gs->gc.bgpio_lock, *flags);
+ 		mutex_unlock(yu_arm_gpio_lock_param.lock);
+ 		return -EINVAL;
+ 	}
+@@ -152,12 +160,13 @@ static int mlxbf2_gpio_lock_acquire(struct mlxbf2_gpio_context *gs)
+ /*
+  * Release the YU arm_gpio_lock after changing the direction mode.
+  */
+-static void mlxbf2_gpio_lock_release(struct mlxbf2_gpio_context *gs)
++static void mlxbf2_gpio_lock_release(struct mlxbf2_gpio_context *gs,
++				     unsigned long flags)
+ 	__releases(&gs->gc.bgpio_lock)
+ 	__releases(yu_arm_gpio_lock_param.lock)
+ {
+ 	writel(YU_ARM_GPIO_LOCK_RELEASE, yu_arm_gpio_lock_param.io);
+-	raw_spin_unlock(&gs->gc.bgpio_lock);
++	raw_spin_unlock_irqrestore(&gs->gc.bgpio_lock, flags);
+ 	mutex_unlock(yu_arm_gpio_lock_param.lock);
  }
  
- void io_task_refs_refill(struct io_uring_task *tctx)
-diff --git a/io_uring/tctx.c b/io_uring/tctx.c
-index eb4f4ec2f7a34..daba0a2c4ec25 100644
---- a/io_uring/tctx.c
-+++ b/io_uring/tctx.c
-@@ -65,7 +65,7 @@ void __io_uring_free(struct task_struct *tsk)
- 	WARN_ON_ONCE(tctx->cached_refs);
+@@ -183,20 +192,21 @@ static int mlxbf2_gpio_direction_input(struct gpio_chip *chip,
+ 				       unsigned int offset)
+ {
+ 	struct mlxbf2_gpio_context *gs = gpiochip_get_data(chip);
++	unsigned long flags;
+ 	int ret;
  
- 	percpu_counter_destroy(&tctx->inflight);
--	kfree(tctx);
-+	kfree_rcu(tctx, rcu);
- 	tsk->io_uring = NULL;
+ 	/*
+ 	 * Although the arm_gpio_lock was set in the probe function, check again
+ 	 * if it is still enabled to be able to write to the ModeX registers.
+ 	 */
+-	ret = mlxbf2_gpio_lock_acquire(gs);
++	ret = mlxbf2_gpio_lock_acquire(gs, &flags);
+ 	if (ret < 0)
+ 		return ret;
+ 
+ 	writel(BIT(offset), gs->gpio_io + YU_GPIO_MODE0_CLEAR);
+ 	writel(BIT(offset), gs->gpio_io + YU_GPIO_MODE1_CLEAR);
+ 
+-	mlxbf2_gpio_lock_release(gs);
++	mlxbf2_gpio_lock_release(gs, flags);
+ 
+ 	return ret;
  }
+@@ -210,6 +220,7 @@ static int mlxbf2_gpio_direction_output(struct gpio_chip *chip,
+ 					int value)
+ {
+ 	struct mlxbf2_gpio_context *gs = gpiochip_get_data(chip);
++	unsigned long flags;
+ 	int ret = 0;
  
+ 	/*
+@@ -217,14 +228,14 @@ static int mlxbf2_gpio_direction_output(struct gpio_chip *chip,
+ 	 * check again it is still enabled to be able to write to the
+ 	 * ModeX registers.
+ 	 */
+-	ret = mlxbf2_gpio_lock_acquire(gs);
++	ret = mlxbf2_gpio_lock_acquire(gs, &flags);
+ 	if (ret < 0)
+ 		return ret;
+ 
+ 	writel(BIT(offset), gs->gpio_io + YU_GPIO_MODE1_CLEAR);
+ 	writel(BIT(offset), gs->gpio_io + YU_GPIO_MODE0_SET);
+ 
+-	mlxbf2_gpio_lock_release(gs);
++	mlxbf2_gpio_lock_release(gs, flags);
+ 
+ 	return ret;
+ }
 -- 
 2.53.0
 
