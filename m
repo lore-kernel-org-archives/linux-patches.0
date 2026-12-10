@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913155;
-	b=1Grkjo1tnF8GAenfxfeG+CaSWtgmTjkyAuHWzornmhHhyXP3f+sMosEdu00cSoDsdioY
-	 4Czw7ezvY/IHfZIShfGD8nkjqZKKczLDbRQK1UIj3TYwK2N7B5BOAnq4jCtQhF9ngPoGi
-	 66JcNFLh59KPqqqTheIhb4c6JbX77PXGBykRMRSdeGdSfIARCVpVqz82q9qnHsredjlnz
-	 cPZTo9TDO9/sJQHrvtPHb1y67ckFAceDEgqKQ/F9q15MBCi30KYyIrDTLIdP7xUBhg2FF
-	 ThjN25Nh05zhZudMd8thvjD5xGsfEZOQd4ezDa9ecXNVL72vUXJi8YPzaqpursEzVkw==
+	t=1796913158;
+	b=Y8TGV5ADFNSsr6RMkbfznPTtQveIlTWtfiV1WSFAVfFD3pKZFsNEKBC+MUw1hcFV7994
+	 qBW7pB00HwUQ4JjSRn6NxduO5vJN1bJuKO+xr7qwGFwPgGhCoM8Udl9gxCXwxbNKGXpfs
+	 LX1M5RoDmY6tKsi4TIdkO5SJwNijGJxifuHJT9ak0j/Yzx7C0hgMi2K4myWNrXsFiGbGu
+	 HgiBe9Yg1MGWpTJBgwcHbwqid7shtYEtaydpz3wPo/3DiRCnACwYtrtcXM4u81FEQB0dH
+	 7M9KxUp5Lz0VfLCuy//pYEIt7hwYrFT4UsyFippdB8kGlkVgAg7+aUX5fZ2usQxF1WA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913155;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913158;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ctxVPAWbvSGQAEhOdXeXJhUUHabjWAFibx4NWp2lSHA=;
-	b=uAdOd6ZcYr6Ky1C6PWvEF5KH4iI9H3rrkKA0fC9rpQtzcgIefRpd45Ou461GRkkVcrOx
-	 VBr1Dx8K1xQSN7GVIUlvEGJDyG6SOrcHKWZ8pSq5J4reKIqu6rI9XkdC339qVok9K+AuE
-	 CSxw4UzzEJ7b8eXIczErUjy4nZxuyIN240mG9xl5+hY5bWHjD0QuutZgSyEBC/WnvIyBS
-	 TOoc+UhVQsxAUIrKn5qbXs8cRJ+rY9iLlVnNTDkX542vwoTgHOMwPoF1esRm15w386+6e
-	 UZkeUkcGL3u/kuKuHyHZOC8rl6VdZuYGAzi+G6hehBK6/p7ko0WSmLZGSBo72DAAMiw==
+	bh=nnaUCW7R2tevNjDfpr30x9bAz3BIeswP0F133yYaxEs=;
+	b=sWRI58RQ4ACqS1Iw4p9Bf82mrrLbrA43yM/uSX0vMrPJnXtN75i8ToCM9Lvx2+4iFgDc
+	 yZF2dYZCqlWuUx/jundyHE/7mREQNUl5+mhMcoerpdPgxvmEI2EexmmA3nOi49frUuHCQ
+	 oXvG5nqCAKnHYqvOr9NihOuac5SsrOdIl975RkxGENUFj3RdDRrENmDiqrzZcou2CpXhN
+	 q90Du3uH0RqDNHPbDKY8wxB3ccq2G70cJ7BuFPGnmhZMXAyiGrC6T/Eyyd0LrMyIx+b/U
+	 1DvFQRpYgU55v3aSXiTjQPXlGdn/nTbK3hcXXdHElPQ6dy566F+FEOis6cif0QOscow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hjyRToPp;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1xWNGoGi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99388606A331;
-	Thu, 10 Dec 2026 14:32:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87DAF606A31D;
+	Thu, 10 Dec 2026 14:32:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hjyRToPp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBDDF1F00A04;
-	Thu, 10 Dec 2026 14:32:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1xWNGoGi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D31371F0092B;
+	Thu, 10 Dec 2026 14:32:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913155;
-	bh=ctxVPAWbvSGQAEhOdXeXJhUUHabjWAFibx4NWp2lSHA=;
+	s=korg; t=1796913158;
+	bh=nnaUCW7R2tevNjDfpr30x9bAz3BIeswP0F133yYaxEs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hjyRToPpIn4IFmPpPtOtPnGyBcJ7a8Q8amg05qY38WKWFkBbGK77OGOLDGBp5RtYl
-	 z53jo28JmyP0rHSXfq/pV8eOAJLiqK2D6LeFmMntQ9WTi7hc8IM+fhZ4lyHEvCyrgq
-	 3eEgbRzg3y8awslWN3Sam6nplrF5SpV44+Dvfm4A=
+	b=1xWNGoGihTCHtwn0TpKunfv3dTtxayaULN44I6eF/IDR705/FNcuMv9P58L7UO42e
+	 RuLUmm+OTHzE0azLIsL2e7JOY4ItNwOBMqVtLEsGoO6EKRwjnZrkPUeeiaQuAvly3E
+	 iPJ0NxENrDzqJhXy7DngTeIa+T26zCqPJmAMf//s=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 413/588] bpf: Fix slices behind the end of an XDP packet
-Date: Thu, 10 Dec 2026 14:38:05 +0100
-Message-ID: <20261210134042.469125274@linuxfoundation.org>
+Subject: [PATCH 6.18 414/588] bpf, sockmap: Keep the parser and sk_data_ready in sync
+Date: Thu, 10 Dec 2026 14:38:06 +0100
+Message-ID: <20261210134042.496624121@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -69,61 +69,89 @@ Content-Transfer-Encoding: 8bit
 
 From: Alexei Starovoitov <ast@kernel.org>
 
-[ Upstream commit 2fc7a1733992e28d4c89f57e2c237b85b236d83c ]
+[ Upstream commit b3a433f20f0a247cb2c4664b6e1400253287da63 ]
 
-A dynptr keeps the size that the packet had at bpf_dynptr_from_xdp().
-When the packet has shrunk since, bpf_dynptr_slice() takes the error of
-bpf_xdp_pointer() for "not linear" and copies from the frags. A linear
-packet has none, its skb_shared_info is what the buffer held before.
+sk_psock_strp_data_ready() takes the psock that the socket has at the
+call. An update from a program does not wait for the owner of the
+socket, so that is not always the psock that has set the callback, and
+it may have no parser. strp_data_ready() dereferences a NULL strp->sk
+then. Look at SK_PSOCK_RX_STRP_ENABLED, it is set under
+sk_callback_lock. The event is dropped, as it is when the socket has no
+psock.
 
-Return NULL. Don't look at the frags of a linear packet for a length of
-0 at its end either.
+A socket can be in a map with a verdict program and not have it, the
+program was attached after the update. Another map can start the parser
+then. The delete from the first map restores sk_data_ready and nobody
+stops the parser:
 
-Fixes: 66e3a13e7c2c ("bpf: Add bpf_dynptr_slice and bpf_dynptr_slice_rdwr")
+  WARNING: net/strparser/strparser.c:451 at strp_done+0xef/0x130
+
+Stop the parser when its callback goes away. The psock can outlive the
+stop, and a later update must not run strp_init() on works that are
+still pending. Start the stopped parser again instead.
+
+Fixes: 0126240f448d ("bpf: sockmap: Allow update from BPF")
+Fixes: ef5659280eb1 ("bpf, sockmap: Allow skipping sk_skb parser program")
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261125032938.670542-41-alexei.starovoitov@gmail.com
-[ sashal: Replaced buffer__nullable with buffer__opt in the bpf_dynptr_slice() hunk, since this tree already renamed that parameter; offset stays u32 where upstream uses u64. ]
+Link: https://patch.msgid.link/20261125032938.670542-45-alexei.starovoitov@gmail.com
+[ sashal: Adapted the sock_map_del_link() change to the existing strp_stop/verdict_stop structure, and put the sk_psock_strp_data_ready() guard in the non-TLS else branch. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/bpf/helpers.c | 4 +++-
- net/core/filter.c    | 2 +-
- 2 files changed, 4 insertions(+), 2 deletions(-)
+ net/core/skmsg.c    | 12 +++++++++---
+ net/core/sock_map.c |  3 ++-
+ 2 files changed, 11 insertions(+), 4 deletions(-)
 
-diff --git a/kernel/bpf/helpers.c b/kernel/bpf/helpers.c
-index 1fc94928ca2a6..3af043f2d8d9b 100644
---- a/kernel/bpf/helpers.c
-+++ b/kernel/bpf/helpers.c
-@@ -13,6 +13,7 @@
- #include <linux/sched.h>
- #include <linux/uidgid.h>
- #include <linux/filter.h>
-+#include <net/xdp.h>
- #include <linux/ctype.h>
- #include <linux/jiffies.h>
- #include <linux/pid_namespace.h>
-@@ -2760,7 +2761,8 @@ __bpf_kfunc void *bpf_dynptr_slice(const struct bpf_dynptr *p, u32 offset,
- 		if (!IS_ERR_OR_NULL(xdp_ptr))
- 			return xdp_ptr;
+diff --git a/net/core/skmsg.c b/net/core/skmsg.c
+index 04cd168f919bb..5a978dd68520d 100644
+--- a/net/core/skmsg.c
++++ b/net/core/skmsg.c
+@@ -1179,7 +1179,9 @@ static void sk_psock_strp_data_ready(struct sock *sk)
+ 			psock->saved_data_ready(sk);
+ 		} else {
+ 			read_lock_bh(&sk->sk_callback_lock);
+-			strp_data_ready(&psock->strp);
++			/* This psock may be not the one that has set the callback */
++			if (likely(sk_psock_test_state(psock, SK_PSOCK_RX_STRP_ENABLED)))
++				strp_data_ready(&psock->strp);
+ 			read_unlock_bh(&sk->sk_callback_lock);
+ 		}
+ 	}
+@@ -1188,7 +1190,7 @@ static void sk_psock_strp_data_ready(struct sock *sk)
  
--		if (!buffer__opt)
-+		/* the packet may be shorter than it was for bpf_dynptr_from_xdp() */
-+		if (!buffer__opt || ptr->offset + offset + len > xdp_get_buff_len(ptr->data))
- 			return NULL;
- 		bpf_xdp_copy_buf(ptr->data, ptr->offset + offset, buffer__opt, len, false);
- 		return buffer__opt;
-diff --git a/net/core/filter.c b/net/core/filter.c
-index 5e535bfb8dc07..97c190ee0f83c 100644
---- a/net/core/filter.c
-+++ b/net/core/filter.c
-@@ -4182,7 +4182,7 @@ void *bpf_xdp_pointer(struct xdp_buff *xdp, u32 offset, u32 len)
- 	if (unlikely(offset + len > xdp_get_buff_len(xdp)))
- 		return ERR_PTR(-EINVAL);
+ int sk_psock_init_strp(struct sock *sk, struct sk_psock *psock)
+ {
+-	int ret;
++	int ret = 0;
  
--	if (likely(offset < size)) /* linear area */
-+	if (likely(offset < size || !xdp_buff_has_frags(xdp))) /* linear area */
- 		goto out;
+ 	static const struct strp_callbacks cb = {
+ 		.rcv_msg	= sk_psock_strp_read,
+@@ -1196,7 +1198,11 @@ int sk_psock_init_strp(struct sock *sk, struct sk_psock *psock)
+ 		.parse_msg	= sk_psock_strp_parse,
+ 	};
  
- 	sinfo = xdp_get_shared_info_from_buff(xdp);
+-	ret = strp_init(&psock->strp, sk, &cb);
++	/* A stopped parser keeps its works and its skb until strp_done() */
++	if (sk_psock_test_state(psock, SK_PSOCK_RX_STRP_ENABLED))
++		psock->strp.stopped = 0;
++	else
++		ret = strp_init(&psock->strp, sk, &cb);
+ 	if (!ret)
+ 		sk_psock_set_state(psock, SK_PSOCK_RX_STRP_ENABLED);
+ 
+diff --git a/net/core/sock_map.c b/net/core/sock_map.c
+index ebe8e166b6a73..bee9caf41508b 100644
+--- a/net/core/sock_map.c
++++ b/net/core/sock_map.c
+@@ -166,7 +166,8 @@ static void sock_map_del_link(struct sock *sk,
+ 	spin_unlock_bh(&psock->link_lock);
+ 	if (strp_stop || verdict_stop) {
+ 		write_lock_bh(&sk->sk_callback_lock);
+-		if (strp_stop)
++		/* The parser can be from another map, it loses sk_data_ready too */
++		if (strp_stop || psock->progs.stream_parser)
+ 			sk_psock_stop_strp(sk, psock);
+ 		if (verdict_stop)
+ 			sk_psock_stop_verdict(sk, psock);
 -- 
 2.53.0
 
