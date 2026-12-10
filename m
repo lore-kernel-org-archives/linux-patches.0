@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915570;
-	b=m/1tUdfmGtUKd8ITCWJhKU0hFeBVJxBV5veKSMVdgZsdluvKsl5nQS8FLZYM/Se4zmT8
-	 XBGDkZHoVaY8f1fzROC16/kZ/dIeVPzsUnOGFLqTAZmcnUJFY6xZYLgpEGN7WLenEQFO1
-	 y7Ym2cupu0COgqJ6CJ9BeQv/4Rxt0Ir2p8jubQDjE5wmTNDLYKdn47/hR+74XZEu9Xh7/
-	 FAMGDNGeIqDEbaNcu0rb/k9EkT3hHK1um6TqvTQNGBZQO+hHcy9mcZ8/fUEUkkVNnewEP
-	 zm4aho349sncZ45Wipd8duEdyXWLkHhLxX4jm6Of/JjbeSxb+VdRFsHMEabuNsPJebA==
+	t=1796915575;
+	b=ooQwWlitxKeT7Vew+RAbxEEjwaEzr6JJ853RpKIcnJoQYD3HddXKod9OGNDbpWEtIZU7
+	 btQRqwPVWXshi1vELCKhbcjJ45/Dhw1PDK2wBv35k9XuklhiqHY2X1nP/SezZdUEZfh2o
+	 GcVRIny4fL3PflK7BknSoSN9JPWndfIgDDvrgotjBXQeR9of+AEZscNN3bYHr8sdc1TCg
+	 i986K8PL609O0yBXTjfjrCBa/7ZIeWAbyKt9wLghR065jW50sqd65qkJijeONT5PQ4k8z
+	 3+wvx/axBMp6kfhQne4MFt8Ja1nvJ9/EBIFf3bkQezr242NdmFIVctG41NN5Oiy0HaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915570;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915575;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=1DFTVy3Mceq1ufFiKcz9YZoH31KMyTwQ8u9NEPHsQY4=;
-	b=EY+TXcCGSeMPuiiu+B/OxlC2kkpAHMUuNfCSfAlgG2oIw1Cact8xDxweNT9yh1jeigDB
-	 63vdx6XS50oc0QAcXy0j+Jv6cN0x0sFN1i4KTM/wQjjjLWWoHBWf+xsdRo5tYh7FCoq3f
-	 EQK7RSeI8JpGdQii3kSjBe3Eib+TqiYPKuFJf8Xd7BLYxi4F4SJmqfJzRLhM7+ljJ+eV/
-	 A7PvEws5rRoYHeDm4CCOjs2PTaSezouThs9mMf9B/nYZBIN7zNG1+SdOwBBR0P3R7Z23c
-	 jciZ8Fj/VMXjyj4YjnHP5+iPHsNnzGUPq7JkqISM+y6UBL1aw4NZxbP3cYtv8qTgDOw==
+	bh=dAmU58mPgLpQRR6s8iDFWJVNTCpchFQVndauozBM/gY=;
+	b=Mq4QgTbUTGbgCH+Fv68Q45zAaC7BvYWuROB2GaQPTP+iGYQ+xwGXk6nABMiIumrZ6Ui5
+	 jZt+0GUQrY76TnPVCwBi0CrkZu0k3f1wgbXK2edWXZswbNaqVy9VTpkKAuUFDxDt5uquG
+	 kWa2ZyrA8GGGpeCOiq89h9HKOIEjBB3tLjYAinoCWlYMTm007jC9+B83ZoBG3DKk7efgA
+	 iIyF6ccuIPW31ZmgHxwukiUaS1+tnAHxAfkWvDTjbZ6dIBpfsPI6azYEMtAjzlIeFhuVx
+	 mAH4NdgqEkw8InWYyBQ6r6eRRR0VhcMEH4BYdtyzOL0VoAmz8vgI4D9G92rh4SSfA0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WjkTTPsM;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mHGjCIxg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3329606A31D;
-	Thu, 10 Dec 2026 15:12:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BADC606A327;
+	Thu, 10 Dec 2026 15:12:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WjkTTPsM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 555031F00936;
-	Thu, 10 Dec 2026 15:12:49 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mHGjCIxg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EEF831F0092B;
+	Thu, 10 Dec 2026 15:12:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915569;
-	bh=1DFTVy3Mceq1ufFiKcz9YZoH31KMyTwQ8u9NEPHsQY4=;
+	s=korg; t=1796915575;
+	bh=dAmU58mPgLpQRR6s8iDFWJVNTCpchFQVndauozBM/gY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WjkTTPsMgD8qoM3Tw1WJVK+vF7Q/ylFLuKqCzOjdm5XJNITGlWoQED2ssuHqfZ+di
-	 Lck8TA/l/HGaQsY1ZkSDgmKwUDvYy/0UDj9Jfv+xI/ruq5sQgj89cUMhvXGe9ghQP+
-	 +OL9tG/8cLk2b/XKJJ1yjJkCurZLVnC42HJ4VeNc=
+	b=mHGjCIxgDaBkvPGwWoxWRvqFQht08jm6i27218FMt8vu9iYNz/0Jb5nMiixDKcB3Q
+	 I8AyJ+JV2CMpQAQe033yGd98LSngQSK3kLMJui7qsjvACDOaJICZx7uR4AHg5k8LYf
+	 cIvGfeu7MRGII6Ox0mgMSCL3+XsOMsUNkPz4V56U=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Andrea Parri <parri.andrea@gmail.com>,
-	Jens Axboe <axboe@kernel.dk>,
+	0xkato <0xkkato@gmail.com>,
+	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 080/502] io_uring: close poll activation race when enabling rings
-Date: Thu, 10 Dec 2026 14:33:48 +0100
-Message-ID: <20261210134025.306987943@linuxfoundation.org>
+Subject: [PATCH 6.6 082/502] ntfs3: fix OOB write in attr_wof_frame_info()
+Date: Thu, 10 Dec 2026 14:33:50 +0100
+Message-ID: <20261210134025.359877194@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -68,72 +68,54 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Andrea Parri <parri.andrea@gmail.com>
+From: 0xkato <0xkkato@gmail.com>
 
-Commit e20a070b2a2ba35411251850c8969c1ac1838433 upstream.
+[ Upstream commit 859d777646b56dd878b136392f3d03fb8153b559 ]
 
-An epoll waiter can hang with completions pending when polling a
-disabled SINGLE_ISSUER ring races with IORING_REGISTER_ENABLE_RINGS:
+In attr_wof_frame_info(), the offset-table read range for a nonresident
+WofCompressedData stream is:
 
-        CPU0                            CPU1
-        ----                            ----
-        io_activate_pollwq()
-          submitter_task == NULL
-                                        submitter_task = current
-                                        wq_has_sleeper() == false
-        poll_wait()
+    u64 from = vbo[i] & ~(u64)(PAGE_SIZE - 1);
+    u64 to   = min(from + PAGE_SIZE, wof_size);
+    ...
+    ntfs_read_run(sbi, run, addr, from, to - from);
 
-Neither side retries the activation.  The activation flag remains
-clear, so completion and deferred task work paths skip poll_wq wakeups.
+A crafted image sets WofCompressedData.nres.data_size to 0xfff while the
+file is large enough to request frame 1024 (offset 0x400000). This gives
+from=0x1000, to=0xfff. The unsigned (to - from) wraps to 0xffffffffffffffff
+and ntfs_read_write_run() overflows the single-page offs_folio via memcpy.
 
-Cure this by registering the poll waiter before trying to activate
-poll_wq.  The full barrier in poll_wait() pairs with the barrier in
-wq_has_sleeper(), which ensures that either the poller observes
-submitter_task or the ring enable path observes the waiter.
+Triggered by pread() on a mounted NTFS image. Depending on adjacent
+memory layout at the time of the overflow, KASAN reports this as
+slab-out-of-bounds, use-after-free, or slab-use-after-free all at
+ntfs_read_write_run(). Secondary corruption/panic paths were also observed.
 
-Tested in a 2-vCPU x86-64 KVM guest with a reproducer that races
-EPOLL_CTL_ADD on a disabled ring against IORING_REGISTER_ENABLE_RINGS.
-v7.4-rc5 missed the wakeup in each of three runs, at iterations 177,
-505 and 26826.  With this patch, three runs of 100000 iterations passed.
+Reject the read when the offset-table page is outside the stream.
 
-The bug was found with the help of an LLM, which was also used to write
-the fix, the changelog and the tests.
-
-Fixes: bca39f390585 ("io_uring: add lazy poll_wq activation")
-Cc: stable@vger.kernel.org
-Signed-off-by: Andrea Parri <parri.andrea@gmail.com>
-Link: https://patch.msgid.link/20261204174710.131485-1-parri.andrea@gmail.com
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
-[axboe: 6.6 has ctx->poll_activated rather than IO_RING_F_POLL_ACTIVATED
-in ctx->int_flags]
+Signed-off-by: 0xkato <0xkkato@gmail.com>
+Signed-off-by: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- io_uring/io_uring.c | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ fs/ntfs3/attrib.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/io_uring/io_uring.c b/io_uring/io_uring.c
-index 11f7679eba601..0f5b7ce5f6183 100644
---- a/io_uring/io_uring.c
-+++ b/io_uring/io_uring.c
-@@ -3200,13 +3200,14 @@ static __poll_t io_uring_poll(struct file *file, poll_table *wait)
- 	struct io_ring_ctx *ctx = file->private_data;
- 	__poll_t mask = 0;
+diff --git a/fs/ntfs3/attrib.c b/fs/ntfs3/attrib.c
+index 104a1fb2327de..1c089631fc8e5 100644
+--- a/fs/ntfs3/attrib.c
++++ b/fs/ntfs3/attrib.c
+@@ -1500,6 +1500,12 @@ int attr_wof_frame_info(struct ntfs_inode *ni, struct ATTRIB *attr,
+ 			u64 from = vbo[i] & ~(u64)(PAGE_SIZE - 1);
+ 			u64 to = min(from + PAGE_SIZE, wof_size);
  
--	if (unlikely(!ctx->poll_activated))
--		io_activate_pollwq(ctx);
- 	/*
--	 * provides mb() which pairs with barrier from wq_has_sleeper
--	 * call in io_commit_cqring
-+	 * The poll_wait() barrier pairs with wq_has_sleeper() on the CQ
-+	 * wakeup and ring enable paths.
- 	 */
- 	poll_wait(file, &ctx->poll_wq, wait);
-+	/* A stale flag only causes a redundant activation attempt. */
-+	if (unlikely(!ctx->poll_activated))
-+		io_activate_pollwq(ctx);
- 
- 	if (!io_sqring_full(ctx))
- 		mask |= EPOLLOUT | EPOLLWRNORM;
++			if (from >= wof_size) {
++				_ntfs_bad_inode(&ni->vfs_inode);
++				err = -EINVAL;
++				goto out1;
++			}
++
+ 			err = attr_load_runs_range(ni, ATTR_DATA, WOF_NAME,
+ 						   ARRAY_SIZE(WOF_NAME), run,
+ 						   from, to);
 -- 
 2.53.0
 
