@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911675;
-	b=49CDZcJndNQA3urxQgH0ACceVsn9H8Ja7dc0pDKS209Hg6264C+Y5vRLfpiU1TsmP9Ig
-	 mHxhqc93hcK+b/u+1tKF5Vz7BTWFgh7rp/pRoS8g+eoCI871qUEMONrBIPmm/0x6uSMo+
-	 3XyuyL/NiXENFahEeZ4DrjRbgHPdWpZC9Cv1+JtlnurmaGvTiNX48oERuX0lq0E1/26iM
-	 l1jtCBVANZUQIEhdumOIff9wVl/pZoB/CoKxyfi1owwHRIG9bjapw8NrEgeWDz8zXL7cD
-	 iWN2tTkn+NQN3Z7hyBe11FY+WZOkLWNH75uSttuNsLnvJukmjImOyWcspM6Vlv97fSw==
+	t=1796911677;
+	b=YoOe1GyUXCcQDRF4o/xMoCN5XB1+2RkcrMYdmjJNc3w0jGM06854HXGW4tl2O/dsqUPg
+	 ahy6EZg8rae6M4A374Jv7f/LKAt7BvdOIM2Cx9pvjMGTVdvBVMinG1p/PHd39kXV6YjXN
+	 ZH07LCOHMXpKkDth4eHQwkrfRXFjFVpsQa2aLJANLJSH1w1bFay77LX3FInVNs4L2KFVY
+	 Rm03yoGZlE0ITdIHHD1vo69HtSFHTsgZ2Ju0O10nA4Urjwbnfkyf1LcgD2iaLbEu7n7nR
+	 14/R9o8GGThU1OjIYBAanrKdy/EF70UVzDRayzqtTOBBT5C+krnK6AaDZM0liqCuX7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911675;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911677;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=R2MmeGBi+rsP6cUPlPY81ED6kFKbBuz1nvFWJfX4Ivg=;
-	b=Acxu6eoxvpRgSEiWppp9ownFPyoruJVOM9XHrwQTFlTyRX33YUv4APDG4GESwiO4w6tM
-	 biFT0cRJbU33m5vgc5jhEWOFwj5BaDO+/VTxG4CbFcHWRYR+/gwHTSBJsDvbLV5Vj0N9N
-	 nirb61ca1fJj2LVrqo9hgN5TcigAEF4bLaLkeAnRPPhMSYSetyE/mQOm5YymiGINKaq1G
-	 7kNlAXU9qt6yNNut7rI3XIu7ICvBneSYiGzZx6oJwFu8c7h0FdFmO3asffLY6n6/l5Zpe
-	 ptnoXSZK1sSwGE1AeODE3HQffm4dRcFNOtL6C5AAi6RIpDw2SA3KmQ9WDPmNKpdOdiw==
+	bh=6fiOXcJbhXG+JWnhBSi00ArnC+rG+X2p5k8UxBlKU7w=;
+	b=sZoCuFd4sjislNmjsqk1j2WisTSW9EIndiuH1CfWpD1GaIIfPwP/4Qqv3fVxOcZ+TY12
+	 Dd2CPzrRDP8aCpuZcl/232OrndiYX0UrptVefPVJFeZyJCse1CppvR2xZiIY3g50BCyMF
+	 ICjttJqxuNFaDvFmPU24NgcSCkDWyfRe/j28+AGIQHkO9FLwXGlsg+vFDJSazg37nAbMI
+	 H4HpEuc4O4tNvLuDsILG+k4+JV7B9gWdkQqYkXrArnNG2QQ86j7HlWGesO+xrJ7dxLd4x
+	 MdZbaqxKRwJDnFRn5CQFV6wQVezpAnsxT7YkzpiLKv6O6wyeyppDVlrOn2LE0XgAYpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2SvswlPF;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2SIZDMaL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5A6E606A31A;
-	Thu, 10 Dec 2026 14:07:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEA2E606A327;
+	Thu, 10 Dec 2026 14:07:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2SvswlPF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42BCB1F00A04;
-	Thu, 10 Dec 2026 14:07:54 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2SIZDMaL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FF491F00936;
+	Thu, 10 Dec 2026 14:07:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911674;
-	bh=R2MmeGBi+rsP6cUPlPY81ED6kFKbBuz1nvFWJfX4Ivg=;
+	s=korg; t=1796911677;
+	bh=6fiOXcJbhXG+JWnhBSi00ArnC+rG+X2p5k8UxBlKU7w=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=2SvswlPFy9WM98mGhwCB+lvdiW9785DLmNK3Hde4H0J1OFRAETwi5bWLzjONZZ4SL
-	 eAeFz3AsiCG7DQwEm95PA+IMC4LebMcvi3kh01vm95o+f9uzDTvEJRvWU7BflOZ4n/
-	 fsFz9obEN6gsFfF958nQwh/XkQRB3fWrpCGPXTJM=
+	b=2SIZDMaLMQlCRDYiXCg6lWT3ddq0RkKS0WKN0T5H+PxfSsLKOC+HpKdSP9rjC341X
+	 5ZFyzqVIuhx/T7egPhYWWIDgGgBJpp6lOmzpxroyIbhYwf3/t9Yqvnv9bhRaZ//xgL
+	 FEfcqm0vY+GrbNFDjUsgFeq+ciLJuEkuxNll+wT8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Chris Mason <mason@kernel.org>,
 	Jens Axboe <axboe@kernel.dk>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 043/588] io_uring/net: dont count the buffers of a send bundle
-Date: Thu, 10 Dec 2026 14:31:55 +0100
-Message-ID: <20261210134033.135097939@linuxfoundation.org>
+Subject: [PATCH 6.18 044/588] io_uring/net: restore the cmsg buffer on recvmsg retry
+Date: Thu, 10 Dec 2026 14:31:56 +0100
+Message-ID: <20261210134033.161063695@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -70,62 +70,88 @@ Content-Transfer-Encoding: 8bit
 
 From: Chris Mason <mason@kernel.org>
 
-Commit 449c7dc8502404b3a95ffa75cf5b54be5350fc49 upstream.
+Commit 437e79d6a2a7aba81d56c11198576a72574e6d52 upstream.
 
-A bundle send on a packet socket with a TX ring can cause a
-slab-out-of-bounds read, if the frames in the ring hold more bytes than
-the iovecs of the send.
+A single-shot IORING_OP_RECVMSG that is retried after -EAGAIN can report
+the control messages of the failed attempt, and hide those that came
+with the data. On an AF_UNIX stream socket with SO_PASSCRED, the caller
+gets SCM_CREDENTIALS with pid, uid and gid 0, and never sees the
+descriptors that an SCM_RIGHTS message installed.
 
-io_send_finish() hands the result of the send to io_bundle_nbufs(),
-which walks the iovec array and subtracts each iov_len from the result.
-The walk only stops at zero, so the iovecs have to cover the result. But
-io_send() only tests if the result is below the count of the iter, and
-tpacket_snd() ignores msg_iter and returns the length of the frames that
-it took from the TX ring:
+io_recvmsg() passes the msghdr that was set up at prep to each attempt,
+so a failed ->recvmsg() has to leave msg_control and msg_controllen as
+they were. recvmsg(2) doesn't depend on that, since it copies the user's
+msghdr for each call. unix_stream_read_generic() calls scm_recv_unix()
+whatever its result is, with a zeroed scm_cookie if the queue was empty,
+and put_cmsg() advances the control buffer. ____sys_recvmsg() then
+counts the reported length from where its call started, but the caller
+reads from the head of its buffer:
 
-    iovecs                 = 2, of 1 byte each
-    frames in the TX ring  = 1, of 64 bytes
-    sock_sendmsg()         = 64
-    64 - iov[0].iov_len    = 63
-    63 - iov[1].iov_len    = 62
-    62 - iov[2].iov_len      is out of bounds
+    msg_control = C, msg_controllen = 64
 
-The send side doesn't use the number of buffers: io_buffers_select()
-commits them at selection, so at completion io_kbuf_commit() returns
-before it reads the number.
+    first attempt, the queue is empty
+      put_cmsg(SCM_CREDENTIALS {0, 0, 0}) at C
+      msg_control = C + 32, msg_controllen = 32
+      return -EAGAIN
 
-The fix used here is to put the buffers of a send bundle without
-counting them, so that nothing walks the iovecs with the result of the
-send.
+    second attempt
+      cmsg_ptr = C + 32
+      put_cmsg(SCM_CREDENTIALS of the sender) at C + 32
+      msg_control = C + 64, msg_controllen = 0
+      put_user(msg_control - cmsg_ptr = 32, &umsg->msg_controllen)
 
-Fixes: a05d1f625c7a ("io_uring/net: support bundles for send")
+The fix used here is to save the control buffer before each attempt, and
+to restore it if the attempt fails with -EAGAIN and will be retried.
+
+The tradeoff: with MSG_WAITALL, a retry whose control buffer the failed
+attempts had used up went on after a short receive until the data buffer
+was full. It now completes short, as every recvmsg with a control buffer
+does since commit 78d0d2063bab ("io_uring/net: disable partial retries
+for recvmsg with cmsg").
+
+Fixes: e54937963fa2 ("net: remove cmsg restriction from io_uring based send/recvmsg calls")
 Signed-off-by: Chris Mason <mason@kernel.org>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- io_uring/net.c | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+ io_uring/net.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
 diff --git a/io_uring/net.c b/io_uring/net.c
-index fa70b07b73f8d..09ef15e0700ed 100644
+index 09ef15e0700ed..476ae9b38b63d 100644
 --- a/io_uring/net.c
 +++ b/io_uring/net.c
-@@ -533,12 +533,10 @@ static inline bool io_send_finish(struct io_kiocb *req,
- 	bool bundle_finished = sel->val <= 0;
- 	unsigned int cflags;
+@@ -1045,6 +1045,8 @@ int io_recvmsg(struct io_kiocb *req, unsigned int issue_flags)
+ 	int ret, min_ret = 0;
+ 	bool force_nonblock = issue_flags & IO_URING_F_NONBLOCK;
+ 	bool mshot_finished = true;
++	void __user *control;
++	size_t controllen;
+ 	int consumed = 0;
+ 	size_t len;
  
--	if (!(sr->flags & IORING_RECVSEND_BUNDLE)) {
--		cflags = io_put_kbuf(req, sel->val, sel->buf_list);
-+	/* Committed at selection time, so a bundle needs no buffer count */
-+	cflags = io_put_kbuf(req, sel->val, sel->buf_list);
-+	if (!(sr->flags & IORING_RECVSEND_BUNDLE))
- 		goto finish;
--	}
--
--	cflags = io_put_kbufs(req, sel->val, sel->buf_list, io_bundle_nbufs(kmsg, sel->val));
+@@ -1082,6 +1084,8 @@ int io_recvmsg(struct io_kiocb *req, unsigned int issue_flags)
  
- 	/*
- 	 * Don't start new bundles if the buffer list is empty, or if the
+ 	kmsg->msg.msg_get_inq = 1;
+ 	kmsg->msg.msg_inq = -1;
++	control = kmsg->msg.msg_control_user;
++	controllen = kmsg->msg.msg_controllen;
+ 	if (req->flags & REQ_F_APOLL_MULTISHOT) {
+ 		ret = io_recvmsg_multishot(sock, sr, kmsg, flags,
+ 					   &mshot_finished);
+@@ -1106,6 +1110,12 @@ int io_recvmsg(struct io_kiocb *req, unsigned int issue_flags)
+ 
+ 	if (ret < min_ret) {
+ 		if (ret == -EAGAIN && force_nonblock) {
++			/*
++			 * Don't depend on the control buffer being untouched, a
++			 * protocol may post a cmsg before it finds no data.
++			 */
++			kmsg->msg.msg_control_user = control;
++			kmsg->msg.msg_controllen = controllen;
+ 			io_kbuf_recycle(req, sel.buf_list, issue_flags);
+ 			return IOU_RETRY;
+ 		}
 -- 
 2.53.0
 
