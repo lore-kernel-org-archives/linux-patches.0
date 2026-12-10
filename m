@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915892;
-	b=TGHo2vsoJXAiRN26boEgcgbyldi1qrHowGTtSDOfqc4prFj44pAJdMh/03IO8IFwI1t3
-	 ht7/7YJNhvEbbRk7Atkkv+Ih/pqmKxt9Wh7UXfz7KD35Nx+f/gz+7KrjizOZrXuEIjRAX
-	 vphdlvwGT7ypdmE9XQ+pidEH+PT3dn54mX5Hi/92tS4qp0IoZwxHUWFCy4BmmXFSmmXrC
-	 ecggTgbk2zsf/vDvGKKmCR+JGDUez4k3/vcplGvBA9/A1RNmO5WtTRqs6F1/H4QDqw5Js
-	 +xlDsqveEdL2gJccRPQbjCGtuAWDm2B6+yT6sqUyWgPOF++X29a/neYHjA5vABIMZcA==
+	t=1796915894;
+	b=Y8qsEukX/1iRO/xaNUXFgfDsYsI9C2yv/3SP4MHi08w3/PIZp1ql/HXGDNcLUKYtLXKX
+	 7wR86ifX2kIumCPOWToc6IZMBxQ8rhfpVu3Wwi74l/K3p4D1GsmjzQkPr7Zd6rgs42fnm
+	 dRTGfX8Fmnngh/vn9tE0nqmmmFuHmQNtY+DBmhXe7OhqypeLoX53mOJTVo2EA6iATcV1N
+	 jCUKmVsHGR0EV8V6ULCiwUsxRiHZjY1jQUfYCp3/7/NWP8QI0zPKWTM4NMQi6J0o7c65l
+	 7XB9LLHHVzrJ1Y6+HkYgbf1qAy6w4ETJhz+QCidZawtZ/9eD0qX89wUlU349PQuMl8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915892;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915894;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ikaxo4a1lWXJcmQ2Ritl5UorzAcmqamhITqL+lrhQ4U=;
-	b=DGnYvnja2/XbpwsWum9DrO8gkIwPoUi8TOTCGmNJmaWaGQf8ijm7HfU5/X86bapyRcb2
-	 hI9LcEawT84ywgovRX8yJyNqVUA6fDyyKS6/ATGNRq9oIeLh2zgdR02vbWuUGuGJ9NxfR
-	 Ye+8y9s8nHhRZF+izsRsbQ4higR9B5WuaBtNf1+2JgJ+u9QamUHZQj4SD2WK8TM29tQNy
-	 pz7WDuNr71a8tHltqneLr9kB9wNfQCayH9rZJAuu3a+4NGca7nxDb1LGuQ2a/+ZJtTs0c
-	 gHhPCnCZwLefTc6miDQToGm2Vo+dnJe3dy1XC3RqpZftBkAE/dW3eeleLvqoz6YqENQ==
+	bh=CNzwJcexS458CZtPgMovGj7QG8ESMz6cevoO3iE1iUc=;
+	b=VDXs/M9WA4z+W6XJnlMy2lIGQuAhodz7MMOvnHA1I4KQNRO0bjci1sO3R9P9ltUDGZ6t
+	 CwpscQf6cJdf/eLZR0dqQacgT7upepDOVjAaPNUB5zB3CkT+v7oEcivtpZv/QzjnXx67H
+	 m4cYpq4pGmpIHG4rpBCTRuHLzPKWsMeIduZJ+hfHpJylPZAPKlx7stTBAdAFnMdH4K0R+
+	 qshBn8/3DWuyL13Mpf7Yd/aSli/ssbDLutM50AFM1YGvfWGNZiNpJGhihSc/3t+9C17Xr
+	 0+yJ5hLq0FGABsMaj4P9QF4eIx9tgCMC1vQoZsvncWJYpPwjqPc606BcCz8jsE+9noQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jARMwR6r;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rhvTFHDn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 092B6606A31D;
-	Thu, 10 Dec 2026 15:18:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC103606A31A;
+	Thu, 10 Dec 2026 15:18:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jARMwR6r
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AD821F0092B;
-	Thu, 10 Dec 2026 15:18:10 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rhvTFHDn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F272E1F00936;
+	Thu, 10 Dec 2026 15:18:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915891;
-	bh=ikaxo4a1lWXJcmQ2Ritl5UorzAcmqamhITqL+lrhQ4U=;
+	s=korg; t=1796915894;
+	bh=CNzwJcexS458CZtPgMovGj7QG8ESMz6cevoO3iE1iUc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jARMwR6r2Gn5ZfJ0p8KvbvEzp36FRLYHlzMBpy5dEixP5FUhf7y4RObkljYpxXyA9
-	 zdIrXMrmBGxwnvYyYtTwzxAN9Dmr9pTFAdRpwhLKbz9j+u95hVnqhCCG8Svd3xfvFN
-	 xGnEUsucAqLEzcQkFJ3oi3E2M9Bc3FYh8x9wpfMw=
+	b=rhvTFHDn23BLQFi+G9WoAsVi2ZeTS98TxNMiH4odaoE13Z2/bKcsNZ0WAALPWa+5F
+	 0BF4TzaIrWgH8cmC5a4fSw1xXM2/tfQmWlpLJN4igv/btVyjD7FfdXy0aOEsLg72ri
+	 8q3IaOEUsCSOIkK9n47bzdAe1cFVJqgMnKyFq2VQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable <stable@kernel.org>,
-	Valentina Manea <valentina.manea.m@gmail.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Hongren Zheng <i@zenithal.me>,
-	Josef Bacik <josef@toxicpanda.com>
-Subject: [PATCH 6.6 141/502] usbip: vudc: free the unlink item if the send fails
-Date: Thu, 10 Dec 2026 14:34:49 +0100
-Message-ID: <20261210134026.946532666@linuxfoundation.org>
+	Kyuwon Cho <kyuwoncho18@gmail.com>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.6 184/502] ipv6: fix MSG_SPLICE_PAGES with a dst trailer in __ip6_append_data()
+Date: Thu, 10 Dec 2026 14:35:32 +0100
+Message-ID: <20261210134028.080279353@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -70,49 +69,71 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Josef Bacik <josef@toxicpanda.com>
+From: Kyuwon Cho <kyuwoncho18@gmail.com>
 
-commit 12b2057f6e6f5d7887cb9c3b3d2466514fee0f61 upstream.
+[ Upstream commit fad0d57b12f6979bc0127f0a4f704c6d7177ca78 ]
 
-v_send_ret() takes an item off udc->tx_queue, hands what it carries to
-v_send_ret_submit() or v_send_ret_unlink(), and frees only the item
-itself. v_send_ret_submit() releases its urbp on all paths behind the
-first check; v_send_ret_unlink() frees the struct v_unlink only after a
-complete send. When the connection breaks while a RET_UNLINK is being
-sent, the v_unlink is leaked.
+When __ip6_append_data() starts a new skb for a fragment that is not
+the last one, it adds the dst's trailer_len to datalen. On the paged
+path pagedlen was computed before that, so with an xfrm dst
 
-The reply has been built from it before the send: free it right after
-kernel_sendmsg().
+	copy = datalen - transhdrlen - fraggap - pagedlen;
 
-Fixes: d62ba981a9de ("usbip: vudc: Add vudc_tx")
-Cc: stable <stable@kernel.org>
-Cc: Valentina Manea <valentina.manea.m@gmail.com>
-Cc: Shuah Khan <shuah@kernel.org>
-Cc: Hongren Zheng <i@zenithal.me>
-Signed-off-by: Josef Bacik <josef@toxicpanda.com>
-Link: https://patch.msgid.link/20261027-llm-usb-v1-3-b9751ddb9c7c@linuxfoundation.org
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+is trailer_len instead of 0. getfrag() copies those bytes from the
+message iterator, but the MSG_SPLICE_PAGES branch right after it also
+runs when getfrag() succeeds and resets copy to 0, so length is not
+reduced by the bytes just copied. On the next pass the splice branch
+finds copy larger than what is left in the iterator, warns and returns
+-EIO, so sendfile() of a UDPv6 datagram that needs fragmentation over
+an xfrm tunnel fails:
+
+  WARNING: net/ipv6/ip6_output.c:1796 at __ip6_append_data+0x17ed/0x4b70
+  RIP: 0010:__ip6_append_data (net/ipv6/ip6_output.c:1796)
+  Call Trace:
+   <TASK>
+   ip6_make_skb (net/ipv6/ip6_output.c:2097)
+   udpv6_sendmsg (net/ipv6/udp.c:1717)
+   sock_sendmsg (net/socket.c:841)
+   splice_to_socket (fs/splice.c:811)
+   direct_splice_actor (fs/splice.c:863 fs/splice.c:1114)
+   splice_direct_to_actor (fs/splice.c:1023)
+   do_splice_direct (fs/splice.c:1157 fs/splice.c:1183)
+   do_sendfile (fs/read_write.c:1351)
+
+IPv4 is not affected: __ip_append_data() does not add trailer_len to
+datalen.
+
+The branch was added by commit ce650a166335 ("udp6: Fix
+__ip6_append_data()'s handling of MSG_SPLICE_PAGES"), when copy could
+be negative on this path. Since commit 736b380e28d0 ("ipv6: account for
+fraggap on the paged allocation path") a negative copy returns -EINVAL
+before this point, so remove the branch.
+
+Fixes: ce650a166335 ("udp6: Fix __ip6_append_data()'s handling of MSG_SPLICE_PAGES")
+Signed-off-by: Kyuwon Cho <kyuwoncho18@gmail.com>
+Reviewed-by: Ido Schimmel <idosch@nvidia.com>
+Link: https://patch.msgid.link/179534083350.2499182.16621119046570934510@gmail.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/usb/usbip/vudc_tx.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ net/ipv6/ip6_output.c | 2 --
+ 1 file changed, 2 deletions(-)
 
---- a/drivers/usb/usbip/vudc_tx.c
-+++ b/drivers/usb/usbip/vudc_tx.c
-@@ -59,13 +59,13 @@ static int v_send_ret_unlink(struct vudc
+diff --git a/net/ipv6/ip6_output.c b/net/ipv6/ip6_output.c
+index f00a40580309c..4b05b714bd84f 100644
+--- a/net/ipv6/ip6_output.c
++++ b/net/ipv6/ip6_output.c
+@@ -1713,8 +1713,6 @@ static int __ip6_append_data(struct sock *sk,
+ 				err = -EFAULT;
+ 				kfree_skb(skb);
+ 				goto error;
+-			} else if (flags & MSG_SPLICE_PAGES) {
+-				copy = 0;
+ 			}
  
- 	ret = kernel_sendmsg(udc->ud.tcp_socket, &msg, iov,
- 			     1, txsize);
-+	kfree(unlink);
- 	if (ret != txsize) {
- 		usbip_event_add(&udc->ud, VUDC_EVENT_ERROR_TCP);
- 		if (ret >= 0)
- 			return -EPIPE;
- 		return ret;
- 	}
--	kfree(unlink);
- 
- 	return txsize;
- }
+ 			offset += copy;
+-- 
+2.53.0
+
 
 
