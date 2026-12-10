@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916759;
-	b=yC1a7XpWJI3MByXqzhP59lk8Mjk/BMuXAZnpKHyjjGlLfqy+ozJODbDuaFr8l628cosR
-	 1nWeGhty9eZMxpRTi1My9ATNBjcj5d9Z9t86yiFvmLlKS07af7kGWYom5IvLgoBJl6glF
-	 ORRtYmwyANwoBEP9nH9P1yn0erclT7hTGFPmh6lZecnH5MQ534HnUT+rFmwyXqG9ZqReG
-	 86Q83fiznxwnIId5K75OJoUPYzpoCUWxDGuJcRmlM7or2XOZ7imPwxRv9w8zdEpdMGB04
-	 CPennoIy1PdaObw8HVsfyslI17Ulg+797KoWG0Zcvx+22r0Jw928ckfV2m2Adt/Rz8g==
+	t=1796916762;
+	b=N3T09/mqIsL3r6miWzbce54ipTVwwn+dTYel31V3ZUG2Yi9FCPTytsEuutxBvVPUDirW
+	 5gA/3PExi7OdkY3O7OxAz7U3HjLC1cnUGS+lCwEtAx5FX7d743LdZNeaef5Aw2jNyKpBi
+	 WPlAh97OE7Eu6iyNvSQMQuDbGHOEvaHcpm1HPtPGlmC5K2lDm2brdwBvEDswol1cmf4Rh
+	 Jj/lSWAyUyAyvnouCx5o06VwKd+xfpu4Qktt2xk4Y7ePwVjAGuBopfq5wstC1r2tjzN+K
+	 DsDbLUr/+10/Z9n/A7yOrhE7fn5jZ+tYhshSbeWA+98/m4STiMba4o0GHMOWWBxugxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916759;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916762;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=RghjUjBhoSwlomBWtgtt82ug6fTI8OW83/rhGrPCBXQ=;
-	b=ENT4PShtYFh95LROfK+u1tzYS40+mKzr0mfzFeYkat3xzGKCAuo83sPRJXge9zhmhkSB
-	 w9ZVsvVDihbDoxP5e6nwzm8RQfgOMYSt4rjfEBteryM7uepHURPkUjbfGdPJfTu4+KKlZ
-	 uxXWHJ7lSL20GHGLZuE2xNsqD6l+rbbkmwjPQvSvyp4rEDGwSR3TDCAP+wBkzraT+5Rp6
-	 1caXcASOf4SbbW4alFYII7hj+dvxCHi8aOvmj6q80iDWbVJxY4osHlPz81fKpW3JthjR+
-	 tZPffxzORp69rgkPS21B8MrZorjKoqQVSTtFyf1N8AFyxglT5GvyyWQTTM+7Qt8xfuw==
+	bh=o8wfUi9CZgq7K5ujjvziQW6NsP86gbGKYhcsVWh12js=;
+	b=MjTSOopNQdkMn5BNAfGvBoWWhKuqdIcNRK6DmqONdGVUK+EkNM/GPS2SFAR7lMSr2qPH
+	 gTZNqMd5bDZDBoO4DKalSYi/BtKcY/WizEjNNr3okauXxo86mDnNVeoBQZglRXY9PbmE0
+	 7oe6swUqFGuoNigzDm3LesBywmTgfu4TpQD+s4njm7pCQC4Tl9ut9BNi0jvSk5R4todPd
+	 plfnUDaeQ2+0+0hbT6gD0vLFsY3CgU22riMv4E7pEbItun0n7TBmjq2HJOJIxGxRUhwb9
+	 2TGVA5niKNC4ikxXklGqpYqyxkSfpEfGbWuKnBih0yW7NgHDzbLmMZlBwG3pqmOBfrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LYgHYJzN;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QxwwfAbO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 619C3606A31A;
-	Thu, 10 Dec 2026 15:32:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FB36606A31D;
+	Thu, 10 Dec 2026 15:32:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LYgHYJzN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2B111F0092B;
-	Thu, 10 Dec 2026 15:32:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QxwwfAbO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99D8E1F0092B;
+	Thu, 10 Dec 2026 15:32:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916759;
-	bh=RghjUjBhoSwlomBWtgtt82ug6fTI8OW83/rhGrPCBXQ=;
+	s=korg; t=1796916762;
+	bh=o8wfUi9CZgq7K5ujjvziQW6NsP86gbGKYhcsVWh12js=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LYgHYJzNrv1/uDOypexEUA90F/uYiW38SxpcoagK+Rg5cp9II9ns989dOogQJiAv4
-	 kby+Xpa7BmtStI5pm/Ue184obAFz1bW0mRLoIoUFasJmkQ68/9uA0Z40KSXfl7QqHU
-	 cRrUpgV7g/1fB0OnevrNoD4BI+ajx1JRmIfZtgB8=
+	b=QxwwfAbOuhGJoOmZpsF93Uh8QIVJ8ZH/CuzCxPPDVSNS0581JpE4p0EOCEwLnlD7N
+	 0NZ3Uugw8gOEWNL5SC6ny/3waSvTfC/jqiKeJGCOTXY311vcf9JV4/WxneBuyOApT5
+	 7wmyeIuazU+B8DlDkk39NReszsGdYGxTbgJWRSLA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	syzbot+30552b4cbe99d6d91306@syzkaller.appspotmail.com,
+	Liu Qi <liuqi@longcheer.com>,
+	stable@kernel.org,
 	Hongyu Xie <xiehongyu1@kylinos.cn>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	stable <stable@kernel.org>
-Subject: [PATCH 6.6 490/502] usb-storage: add usb_stor_bulk_transfer_buf_timeout()
-Date: Thu, 10 Dec 2026 14:40:38 +0100
-Message-ID: <20261210134036.111075786@linuxfoundation.org>
+	Alan Stern <stern@rowland.harvard.edu>
+Subject: [PATCH 6.6 491/502] usb-storage: ene_ub6250: dont let the card-type probe hang forever
+Date: Thu, 10 Dec 2026 14:40:39 +0100
+Message-ID: <20261210134036.135743341@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -70,95 +72,298 @@ Content-Transfer-Encoding: 8bit
 
 From: Hongyu Xie <xiehongyu1@kylinos.cn>
 
-commit 5d6194c28dcdb736b64061c3ede5fe594bdd71db upstream.
+commit 0b2b2a995660491223fb117067278cb9f3de8d35 upstream.
 
-usb_stor_bulk_transfer_buf() waits for URB completion without a timeout.
-That is correct for transfers belonging to a SCSI command, whose timeout
-and abort handling terminate the wait, but not for transfers issued
-outside a SCSI command.
+ene_ub6250_probe() reads the card type with ene_get_card_type() right
+after usb_stor_probe2() has added the SCSI host.  The query is a
+bulk-only transaction (CBW, one-byte data-in, CSW) sent through
+ene_send_scsi_cmd(), which uses usb_stor_bulk_transfer_buf() and
+therefore waits for URB completion without any timeout.  That is safe
+only for transfers belonging to a SCSI command, where the command's
+timeout and abort handling terminate the wait.  A card-type query has
+no SCSI command behind it, so a device which enumerates but never
+services bulk transfers blocks the probe forever.
 
-Add a variant which takes a timeout, in jiffies; zero means no limit.
-usb_stor_bulk_transfer_buf() becomes a wrapper with a zero timeout, so
-existing callers are unchanged.
+commit 445fc368c6bc ("usb-storage: ene_ub6250: fix race between scan
+work and probe") added us->dev_mutex around the query to keep it from
+racing with the scan work for us->current_urb.  usb_stor_probe2()
+queues that work with a one-second delay, so it now waits for a
+transfer which may never finish.  The query itself has been unbounded
+since commit 41e568d14ec0 ("Staging: Merge ENE UB6250 SD card codes
+from keucr to drivers/usb/storage"), but only the latter turns the
+hang into the lockup reported here, hence the Fixes tag.
+syzbot reports:
 
+ INFO: task kworker/0:2:53 blocked for more than 143 seconds.
+ Workqueue: events_freezable usb_stor_scan_dwork
+ Call Trace:
+  __mutex_lock+0x7c4/0x15a0
+  usb_stor_scan_dwork+0xec/0x2c0
+ ...
+ INFO: task syz-executor339:5675 blocked for more than 143 seconds.
+ Call Trace:
+  __mutex_lock+0x7c4/0x15a0
+  device_lock
+  usbdev_open+0x151/0x760
+
+with the hub worker holding both locks stalled in
+ene_ub6250_probe() -> ene_get_card_type() -> usb_stor_msg_common().
+
+Run the query from ->initFunction instead.  usb_stor_acquire_resources()
+calls it before the control thread is started and before the scan work
+is queued, so nothing else can be using us->current_urb and the
+dev_mutex from that commit can go away.  A failed query now unwinds
+through usb_stor_probe2() before the SCSI host is registered, instead
+of going through usb_stor_disconnect() and cancel_delayed_work_sync()
+on a scan work which is itself stuck on the dead device.
+
+Also give each transfer of the query a 10-second timeout.  A timeout
+at any stage fails the query immediately, so the probe cannot block
+forever.  The retry chain can run five transfers at most (CBW, data,
+CSW and the two CSW retries), which bounds the query to about 50
+seconds without keeping a shared budget.
+
+Reported-by: syzbot+30552b4cbe99d6d91306@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=30552b4cbe99d6d91306
+Fixes: 445fc368c6bc ("usb-storage: ene_ub6250: fix race between scan work and probe")
+Cc: Liu Qi <liuqi@longcheer.com>
+Cc: stable@kernel.org
 Signed-off-by: Hongyu Xie <xiehongyu1@kylinos.cn>
 Reviewed-by: Alan Stern <stern@rowland.harvard.edu>
-Cc: stable <stable@kernel.org>
-Link: https://patch.msgid.link/20261113073638.1225998-2-xiehongyu1@kylinos.cn
+Link: https://patch.msgid.link/20261113073638.1225998-3-xiehongyu1@kylinos.cn
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/storage/transport.c |   31 ++++++++++++++++++++++++-------
- drivers/usb/storage/transport.h |    5 +++++
- 2 files changed, 29 insertions(+), 7 deletions(-)
+ drivers/usb/storage/ene_ub6250.c         |  110 ++++++++++++++++++++-----------
+ drivers/usb/storage/unusual_ene_ub6250.h |    2 
+ 2 files changed, 73 insertions(+), 39 deletions(-)
 
---- a/drivers/usb/storage/transport.c
-+++ b/drivers/usb/storage/transport.c
-@@ -378,12 +378,17 @@ static int usb_stor_intr_transfer(struct
- }
+--- a/drivers/usb/storage/ene_ub6250.c
++++ b/drivers/usb/storage/ene_ub6250.c
+@@ -24,6 +24,9 @@
  
- /*
-- * Transfer one buffer via bulk pipe, without timeouts, but allowing early
-- * termination.  Return codes are USB_STOR_XFER_xxx.  If the bulk pipe
-- * stalls during the transfer, the halt is automatically cleared.
-+ * Transfer one buffer via bulk pipe, allowing early termination.  Return
-+ * codes are USB_STOR_XFER_xxx.  If the bulk pipe stalls during the
-+ * transfer, the halt is automatically cleared.
-+ *
-+ * A nonzero @timeout bounds the wait for URB completion, in jiffies.  It
-+ * must only be used for transfers which are not part of a SCSI command:
-+ * those rely on the command's timeout and abort handling.
-  */
--int usb_stor_bulk_transfer_buf(struct us_data *us, unsigned int pipe,
--	void *buf, unsigned int length, unsigned int *act_len)
-+int usb_stor_bulk_transfer_buf_timeout(struct us_data *us, unsigned int pipe,
-+				       void *buf, unsigned int length,
-+				       unsigned int *act_len, int timeout)
- {
- 	int result;
+ #define DRV_NAME "ums_eneub6250"
  
-@@ -392,14 +397,26 @@ int usb_stor_bulk_transfer_buf(struct us
- 	/* fill and submit the URB */
- 	usb_fill_bulk_urb(us->current_urb, us->pusb_dev, pipe, buf, length,
- 		      usb_stor_blocking_completion, NULL);
--	result = usb_stor_msg_common(us, 0);
-+	result = usb_stor_msg_common(us, timeout);
- 
- 	/* store the actual length of the data transferred */
- 	if (act_len)
- 		*act_len = us->current_urb->actual_length;
--	return interpret_urb_result(us, pipe, length, result, 
-+	return interpret_urb_result(us, pipe, length, result,
- 			us->current_urb->actual_length);
- }
-+EXPORT_SYMBOL_GPL(usb_stor_bulk_transfer_buf_timeout);
++/* Timeout for each transfer of the probe-time card-type query, in jiffies. */
++#define ENE_PROBE_TIMEOUT (10 * HZ)
 +
-+/*
-+ * Same as usb_stor_bulk_transfer_buf_timeout() with an unbounded wait.
-+ */
-+int usb_stor_bulk_transfer_buf(struct us_data *us, unsigned int pipe,
-+			       void *buf, unsigned int length,
-+			       unsigned int *act_len)
-+{
-+	return usb_stor_bulk_transfer_buf_timeout(us, pipe, buf, length,
-+			act_len, 0);
-+}
- EXPORT_SYMBOL_GPL(usb_stor_bulk_transfer_buf);
+ MODULE_DESCRIPTION("Driver for ENE UB6250 reader");
+ MODULE_LICENSE("GPL");
+ MODULE_IMPORT_NS(USB_STORAGE);
+@@ -34,6 +37,8 @@ MODULE_FIRMWARE(MS_INIT_FIRMWARE);
+ MODULE_FIRMWARE(MSP_RW_FIRMWARE);
+ MODULE_FIRMWARE(MS_RW_FIRMWARE);
  
++static int ene_ub6250_init(struct us_data *us);
++
  /*
---- a/drivers/usb/storage/transport.h
-+++ b/drivers/usb/storage/transport.h
-@@ -77,6 +77,11 @@ extern int usb_stor_clear_halt(struct us
- extern int usb_stor_ctrl_transfer(struct us_data *us, unsigned int pipe,
- 		u8 request, u8 requesttype, u16 value, u16 index,
- 		void *data, u16 size);
-+extern int usb_stor_bulk_transfer_buf_timeout(struct us_data *us,
-+					      unsigned int pipe, void *buf,
-+					      unsigned int length,
-+					      unsigned int *act_len,
-+					      int timeout);
- extern int usb_stor_bulk_transfer_buf(struct us_data *us, unsigned int pipe,
- 		void *buf, unsigned int length, unsigned int *act_len);
- extern int usb_stor_bulk_transfer_sg(struct us_data *us, unsigned int pipe,
+  * The table of devices
+  */
+@@ -487,7 +492,12 @@ static void ene_ub6250_info_destructor(v
+ 	kfree(info->bbuf);
+ }
+ 
+-static int ene_send_scsi_cmd(struct us_data *us, u8 fDir, void *buf, int use_sg)
++/*
++ * Send an ENE SCSI command.  @timeout bounds the wait for each transfer of
++ * the transaction, in jiffies; zero means no limit.
++ */
++static int ene_send_scsi_cmd_timeout(struct us_data *us, u8 fdir, void *buf,
++				     int use_sg, unsigned int timeout)
+ {
+ 	struct bulk_cb_wrap *bcb = (struct bulk_cb_wrap *) us->iobuf;
+ 	struct bulk_cs_wrap *bcs = (struct bulk_cs_wrap *) us->iobuf;
+@@ -499,27 +509,33 @@ static int ene_send_scsi_cmd(struct us_d
+ 
+ 	/* usb_stor_dbg(us, "transport --- ene_send_scsi_cmd\n"); */
+ 	/* send cmd to out endpoint */
+-	result = usb_stor_bulk_transfer_buf(us, us->send_bulk_pipe,
+-					    bcb, US_BULK_CB_WRAP_LEN, NULL);
++	result = usb_stor_bulk_transfer_buf_timeout(us, us->send_bulk_pipe,
++						    bcb, US_BULK_CB_WRAP_LEN,
++						    NULL, timeout);
+ 	if (result != USB_STOR_XFER_GOOD) {
+ 		usb_stor_dbg(us, "send cmd to out endpoint fail ---\n");
+ 		return USB_STOR_TRANSPORT_ERROR;
+ 	}
+ 
+ 	if (buf) {
+-		unsigned int pipe = fDir;
++		unsigned int pipe;
+ 
+-		if (fDir  == FDIR_READ)
++		if (fdir == FDIR_READ)
+ 			pipe = us->recv_bulk_pipe;
+ 		else
+ 			pipe = us->send_bulk_pipe;
+ 
+ 		/* Bulk */
+ 		if (use_sg) {
++			/*
++			 * Scatter-gather transfers belong to SCSI commands,
++			 * whose timeout and abort machinery bound the wait.
++			 */
+ 			result = usb_stor_bulk_srb(us, pipe, us->srb);
+ 		} else {
+-			result = usb_stor_bulk_transfer_sg(us, pipe, buf,
+-						transfer_length, 0, &partial);
++			result = usb_stor_bulk_transfer_buf_timeout(us, pipe,
++								    buf, transfer_length,
++								    &partial, timeout);
+ 		}
+ 		if (result != USB_STOR_XFER_GOOD) {
+ 			usb_stor_dbg(us, "data transfer fail ---\n");
+@@ -528,20 +544,25 @@ static int ene_send_scsi_cmd(struct us_d
+ 	}
+ 
+ 	/* Get CSW for device status */
+-	result = usb_stor_bulk_transfer_buf(us, us->recv_bulk_pipe, bcs,
+-					    US_BULK_CS_WRAP_LEN, &cswlen);
++	result = usb_stor_bulk_transfer_buf_timeout(us, us->recv_bulk_pipe,
++						    bcs, US_BULK_CS_WRAP_LEN,
++						    &cswlen, timeout);
+ 
+ 	if (result == USB_STOR_XFER_SHORT && cswlen == 0) {
+ 		usb_stor_dbg(us, "Received 0-length CSW; retrying...\n");
+-		result = usb_stor_bulk_transfer_buf(us, us->recv_bulk_pipe,
+-					    bcs, US_BULK_CS_WRAP_LEN, &cswlen);
++		result = usb_stor_bulk_transfer_buf_timeout(us,
++							    us->recv_bulk_pipe, bcs,
++							    US_BULK_CS_WRAP_LEN,
++							    &cswlen, timeout);
+ 	}
+ 
+ 	if (result == USB_STOR_XFER_STALLED) {
+ 		/* get the status again */
+ 		usb_stor_dbg(us, "Attempting to get CSW (2nd try)...\n");
+-		result = usb_stor_bulk_transfer_buf(us, us->recv_bulk_pipe,
+-						bcs, US_BULK_CS_WRAP_LEN, NULL);
++		result = usb_stor_bulk_transfer_buf_timeout(us,
++							    us->recv_bulk_pipe, bcs,
++							    US_BULK_CS_WRAP_LEN, NULL,
++							    timeout);
+ 	}
+ 
+ 	if (result != USB_STOR_XFER_GOOD)
+@@ -567,6 +588,15 @@ static int ene_send_scsi_cmd(struct us_d
+ 	return USB_STOR_TRANSPORT_GOOD;
+ }
+ 
++/*
++ * Unbounded variant for the command path: a SCSI command's timeout and
++ * abort machinery terminate the transfer if the device stops responding.
++ */
++static int ene_send_scsi_cmd(struct us_data *us, u8 fdir, void *buf, int use_sg)
++{
++	return ene_send_scsi_cmd_timeout(us, fdir, buf, use_sg, 0);
++}
++
+ static int do_scsi_request_sense(struct us_data *us, struct scsi_cmnd *srb)
+ {
+ 	struct ene_ub6250_info *info = (struct ene_ub6250_info *) us->extra;
+@@ -1827,7 +1857,8 @@ exit:
+  * ENE MS Card
+  */
+ 
+-static int ene_get_card_type(struct us_data *us, u16 index, void *buf)
++static int ene_get_card_type(struct us_data *us, u16 index, void *buf,
++			     unsigned int timeout)
+ {
+ 	struct bulk_cb_wrap *bcb = (struct bulk_cb_wrap *) us->iobuf;
+ 	int result;
+@@ -1840,7 +1871,7 @@ static int ene_get_card_type(struct us_d
+ 	bcb->CDB[2]			= (unsigned char)(index>>8);
+ 	bcb->CDB[3]			= (unsigned char)index;
+ 
+-	result = ene_send_scsi_cmd(us, FDIR_READ, buf, 0);
++	result = ene_send_scsi_cmd_timeout(us, FDIR_READ, buf, 0, timeout);
+ 	return result;
+ }
+ 
+@@ -2194,7 +2225,7 @@ static int ene_init(struct us_data *us)
+ 	struct ene_ub6250_info *info = (struct ene_ub6250_info *)(us->extra);
+ 	u8 *bbuf = info->bbuf;
+ 
+-	result = ene_get_card_type(us, REG_CARD_STATUS, bbuf);
++	result = ene_get_card_type(us, REG_CARD_STATUS, bbuf, 0);
+ 	if (result != USB_STOR_XFER_GOOD)
+ 		return USB_STOR_TRANSPORT_ERROR;
+ 
+@@ -2322,13 +2353,35 @@ static int ene_transport(struct scsi_cmn
+ 
+ static struct scsi_host_template ene_ub6250_host_template;
+ 
++/*
++ * Probe-time card-type query.  It runs from usb_stor_acquire_resources(),
++ * before the usb-storage control thread and the SCSI scan work exist, so
++ * nothing else can be using us->current_urb.  Give every transfer a
++ * timeout: there is no SCSI command whose timeout or abort handling could
++ * end the wait, and a timeout at any stage fails the whole query.
++ */
++static int ene_ub6250_init(struct us_data *us)
++{
++	struct ene_ub6250_info *info = (struct ene_ub6250_info *)us->extra;
++	int result;
++
++	result = ene_get_card_type(us, REG_CARD_STATUS, info->bbuf,
++				   ENE_PROBE_TIMEOUT);
++	if (result != USB_STOR_XFER_GOOD)
++		return -EIO;
++
++	if (!(info->bbuf[0] & 0x01))
++		pr_info("ums_eneub6250: SM cards are not supported\n");
++
++	return 0;
++}
++
+ static int ene_ub6250_probe(struct usb_interface *intf,
+ 			 const struct usb_device_id *id)
+ {
+-	int result;
+-	u8  misc_reg03;
+ 	struct us_data *us;
+ 	struct ene_ub6250_info *info;
++	int result;
+ 
+ 	result = usb_stor_probe1(&us, intf, id,
+ 		   (id - ene_ub6250_usb_ids) + ene_ub6250_unusual_dev_list,
+@@ -2353,26 +2406,7 @@ static int ene_ub6250_probe(struct usb_i
+ 	us->transport = ene_transport;
+ 	us->max_lun = 0;
+ 
+-	result = usb_stor_probe2(us);
+-	if (result)
+-		return result;
+-
+-	/* probe card type */
+-	mutex_lock(&us->dev_mutex);
+-	result = ene_get_card_type(us, REG_CARD_STATUS, info->bbuf);
+-	mutex_unlock(&us->dev_mutex);
+-	if (result != USB_STOR_XFER_GOOD) {
+-		usb_stor_disconnect(intf);
+-		return USB_STOR_TRANSPORT_ERROR;
+-	}
+-
+-	misc_reg03 = info->bbuf[0];
+-	if (!(misc_reg03 & 0x01)) {
+-		pr_info("ums_eneub6250: This driver only supports SD/MS cards. "
+-			"It does not support SM cards.\n");
+-	}
+-
+-	return result;
++	return usb_stor_probe2(us);
+ }
+ 
+ 
+--- a/drivers/usb/storage/unusual_ene_ub6250.h
++++ b/drivers/usb/storage/unusual_ene_ub6250.h
+@@ -5,6 +5,6 @@
+ UNUSUAL_DEV(0x0cf2, 0x6250, 0x0000, 0x9999,
+ 		"ENE",
+ 		"ENE UB6250 reader",
+-		USB_SC_DEVICE, USB_PR_DEVICE, NULL, 0),
++		USB_SC_DEVICE, USB_PR_DEVICE, ene_ub6250_init, 0),
+ 
+ #endif /* defined(CONFIG_USB_STORAGE_ENE_UB6250) || ... */
 
 
