@@ -1,63 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796933499;
-	b=2cRMXtUE0FYYnq8tZ6lteN/Ruykkal7UZFk/kpfNY3n2Sfq0Qy8nZCvSxuvbZ/bIt3JL
-	 MuN4qs2nOXOoXoRFD3bkzJ45oI1HFl92XZt/WH0J4Iz0EhC5H6Vs/Hc31UNHN0eET1hhg
-	 NKLOllAzfF48W3MaimveR1kPGOQ2+BjUCv7zTEj5CIOudOwLJr9h5jxCYrkVg7GzEZokp
-	 IAk6RMWCXVxSENHDhfW1240e5ZdjPrx+3ReM0MwXI9gPcZFswjNGEFGNtcS9x5uG9bLU2
-	 vXeO0xt5tbErpvWYzbbP7/E2E0rds2Z7pqyQVa9wzwG+2HFPoZ7mYD4EDxY+5SHnVZg==
+	b=HLc/ga2lpbW4CxNPUEUA+92xZB4zL8+FrPUgNAMZxdODITf+pK+fN6/le/pAhDNI6CFg
+	 c6kRHNFJSKAeOppwZi89Ped+4E9ttasQzehK8mk7kSNO7v6nH+uCFbQCLlCgmsYq/3brb
+	 Unh6gC3QZibz8qY1GkMexL4CeiO7Rs+3UbRU24C1gvRb1wVSCoJr7xBVvhHNKfqYZFdhV
+	 CcZipaS5wd6hD1lE25xbI9ztGXd6/2U9iGVjWjMuOpnV1GPwUMocOR6tbj22Fi4zT1rLl
+	 nfguK0rj5YabYkiBXNicUIFZ8uEgbaXjZXLvxYsb6hG7oUHucSQpKTxFYfjzin8euuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796933499;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=BVfD52+nqmJj+IR3Zt59oCIpjZB+a9LzucYjGhOMTMw=;
-	b=ql7iMZMe6WubY2uDryd+4ON0ZfU0WfLWyyFmE/MQ8gQU3wOxEGQ3uD9QHxuxo1VyVOQv
-	 +J5ruon+PjSmGhZDdvGPd3ov0GMkPYLFaOfIS4f+ato61hgJewtaDS5q3JItlFCD1q4ug
-	 dc0kXdTyO8xCYZYgASU9N2IgM+zq9UVmQmj87CGl8N18uNBdgj3YM0uqb2t9rz6ctPqvW
-	 sTbRuW/fwOyZfWk/VSwthXsupVkYu6dJWukOOvtgjypf/Oe895hGpRjfssPXauiXyxi2h
-	 DvcOJJcQvoHd3c6sFuTvoO5cjVEu6iKzYwDa1Yf5J9GJp3zQVqnzy1cn/jkrhlpSrjw==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=1VwQrS0IY0mAVck6HxVruRhEZY030O7Wci1zcAEAWgo=;
+	b=EFE1It/zGKER+1S1VnVzm3E1iRhYuMglfGCkDVNPWnxn9jNfeEJiWxH6mZgI0fScU/Ef
+	 lwHf9OSmN6u5clTg+ZBNDcVMTrl9EmUzCIAbEpEG2KzbaOi/kiLO2Q38K7ViXoSpHXf4J
+	 l163Uvcf73tMtx6opcuv3NyNyaREv7cM9aUEa2PJM8WRcCpLujOsu+b1BWhiU08JBtTen
+	 rm0rNk0CvFpE8oAMAF0HUl4oDhT9R3dse8ZWLeCGTjD7u9/OEVHYthu6VpFRuwK6ReOv0
+	 XM/ItcSZ7hWLmWSGhKtoGVPcBVBG+J/A9W+omNPrX+PNgoejBBDg7PQ9Sa/ItOu75Dw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jZEceXoY;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=P5HcUVWT;
 	arc=none smtp.remote-ip=192.198.163.13
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83556606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3E5A606A32D
 	for <patches@lists.linux.dev>; Thu, 10 Dec 2026 20:11:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83556606A330
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3E5A606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jZEceXoY
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=P5HcUVWT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796933497; x=1828469497;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=BVfD52+nqmJj+IR3Zt59oCIpjZB+a9LzucYjGhOMTMw=;
-  b=jZEceXoYiV61ifBrRWPXKcYJThMFF+cGHh+RHe+G/Mo1FimA+vvv5pCi
-   XaMAt0+6zb9nag/NvDfmxLGNkRMgLzUhMQaJTdUIQs1/4wsOKvT9M/oH6
-   4EAcAv5LU38bwaiTDSVLsaiHQ0Tsao3pLg0OJjzsKk+yAzXtWKrq3g7mr
-   cq+I7+oWA2AIzSJDzkTfT7AFcyZKZTuoTLPAA1TcuAis+iUyfx3LZHL5G
-   Ryp94KOCS+0n+GIurZMEOTb0UiEjO0MMeq/bZyAv8fKMACodH5TNYBg5s
-   +RfX+2pks/+rw283mjfZJ9I7oNSOKeYizI7/1qLWwsVuY6xLIi8yraL3N
-   w==;
-X-CSE-ConnectionGUID: BUJqTTidQgKjkupx5yUQ1g==
-X-CSE-MsgGUID: hWiSbbh0TXmdBSjFEsUc+A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5929093"
+  t=1796933498; x=1828469498;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=1VwQrS0IY0mAVck6HxVruRhEZY030O7Wci1zcAEAWgo=;
+  b=P5HcUVWTwry6tP8nfBT15y06B8fGZ8p2Zp0OedbmAWrS59PE4SvQxnkZ
+   bA2DFbXl3f1Y/EkJk71526JML0W4HWSkilpxYtELMG4H+1SF+kJU1ZMGY
+   AmaoWX/ebn/5c8KncxzQNihr/wTua3kJDqFnDUmDa5xT9ded6cSypJMoS
+   2givGPab8Xxx/VAgGFFpg0rdRCDwVVHG/PUWvIqVakpaRS8pm2m8qje7g
+   hHWXa5lkdUObp7z5QknSL8YtJqHqwS+mbewp7ajGA8gVoklwj9PUtNoZv
+   /zxd8YJ8rZDV5J43wfkieygAGs3Q10HaS8EWJRccOwvJ2nGbsLZbCPZV6
+   g==;
+X-CSE-ConnectionGUID: kE2KBllfSBWdLNVm0W+HTg==
+X-CSE-MsgGUID: bIuAxRQmReKMJwFSHrysNg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5929103"
 X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="5929093"
+   d="scan'208";a="5929103"
 Received: from fmviesa013.fm.intel.com ([10.60.135.153])
   by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 12:11:36 -0800
-X-CSE-ConnectionGUID: Z+R3/1zzTbWDg8Nyy55Exg==
-X-CSE-MsgGUID: 8Dt0PghCQ4+AbuDOxgYfkQ==
+X-CSE-ConnectionGUID: L+qxIx7iQKCfRprwY/gy2w==
+X-CSE-MsgGUID: hhBNeli9QqaeT9uBKMX1fA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="17638074"
+   d="scan'208";a="17638077"
 Received: from rchatre-desk1.jf.intel.com ([10.165.154.99])
   by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 12:11:36 -0800
 From: Reinette Chatre <reinette.chatre@intel.com>
@@ -75,10 +76,12 @@ Cc: ruanjinjie@huawei.com,
 	linux-kernel@vger.kernel.org,
 	patches@lists.linux.dev,
 	reinette.chatre@intel.com
-Subject: [PATCH v4 0/8] arm_mpam: resctrl: Separate MPAM domains
-Date: Thu, 10 Dec 2026 12:11:23 -0800
-Message-ID: <cover.1796932700.git.reinette.chatre@intel.com>
+Subject: [PATCH v4 1/8] arm_mpam: resctrl: Add a helper to find the component counting an event
+Date: Thu, 10 Dec 2026 12:11:24 -0800
+Message-ID: <434ef098b8127c21fe0efebca0bf1821a7a75b06.1796932700.git.reinette.chatre@intel.com>
 X-Mailer: git-send-email 2.56.0
+In-Reply-To: <cover.1796932700.git.reinette.chatre@intel.com>
+References: <cover.1796932700.git.reinette.chatre@intel.com>
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -90,87 +93,112 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Thank you very much to Ben, Jinjie, and Shaopeng for reviewing and testing v3.
+resctrl_arch_rmid_read(), resctrl_arch_cntr_read() and
+resctrl_arch_reset_cntr() each find the component counting an event by
+converting the resctrl monitoring domain, or its header, to the MPAM
+domain that contains it and indexing that domain's per-event components.
 
+Each copy depends on how the MPAM domain embeds the resctrl monitoring
+domain, so all three have to be kept in sync by hand when that structure
+changes.
+
+Add find_mon_comp() to do this lookup in one place and use it in all
+three. Leave the checks of which events each function accepts in the
+callers since they differ: resctrl_arch_rmid_read() only reads cache
+occupancy, while resctrl_arch_cntr_read() and resctrl_arch_reset_cntr()
+only handle bandwidth.
+
+No functional change intended.
+
+Suggested-by: Jinjie Ruan <ruanjinjie@huawei.com>
+Suggested-by: Ben Horgan <ben.horgan@arm.com>
+Signed-off-by: Reinette Chatre <reinette.chatre@intel.com>
+---
 Changes since v3:
-  - v3: https://lore.kernel.org/lkml/cover.1794283825.git.reinette.chatre@intel.com/
-  - Rebase on top of v7.4-rc6 since arm64's for-next/mpam does not have
-    anything queued at this time.
-  - Replace find_mbwu_mon_comp() with find_mon_comp(), which only does
-    the lookup and so can also be used by resctrl_arch_rmid_read(). (Ben)
-  - Add tags from Ben and Shaopeng.
-  - Please see the individual patches for their detailed changelogs.
+- Add Ben's Suggested-by tag.
+- Replace find_mbwu_mon_comp() with find_mon_comp(), which only does the
+  lookup and so can also be used by resctrl_arch_rmid_read(). (Ben)
+- Rework changelog.
 
 Changes since RFC v2:
-  - RFC v2: https://lore.kernel.org/lkml/cover.1792443633.git.reinette.chatre@intel.com/
-  - Patch 1 is new. It adds find_mbwu_mon_comp() to replace the duplicate
-    code found in resctrl_arch_cntr_read() and resctrl_arch_reset_cntr(),
-    as suggested by Jinjie.
-  - WARN when domain allocation fails. (Ben)
-  - Squash three patches into the patches they build on. (Ben)
-  - Move "Require a component for each monitoring event" ahead of the
-    structure split so the check it adds precedes its first user.
-  - Fix the mpam_resctrl_get_mon_domain_from_cpu() function comment that
-    still referred to the control component.
-  - Add tags from Jinjie and Ben.
+- New patch.
+---
+ drivers/resctrl/mpam_resctrl.c | 22 +++++++++++++---------
+ 1 file changed, 13 insertions(+), 9 deletions(-)
 
-Changes since RFC v1:
-  - RFC v1: https://lore.kernel.org/lkml/85ca29e89eacf12cfa7071249419e7cadb8f0691.1788220029.git.reinette.chatre@intel.com/
-  - Give each type of domain its own structure instead of duplicating the
-    shared one, set up each domain independently instead of undoing one
-    domain when setting up the other fails, add additional verification
-    checks.
-
-The MPAM driver represents a resctrl domain with a single structure,
-struct mpam_resctrl_dom, that holds both a control domain and a
-monitoring domain. On a system that supports both allocation and
-monitoring, one instance is created for each domain and its two
-domains are added to the resource's control and monitoring domain
-lists.
-
-Holding both domains in one structure requires control and monitoring
-to be done at the same scope, and ties each control domain to a
-monitoring domain. This does not fit the proposed support for multiple
-controls per resource [1]. There, each control of a resource, for
-example a "min" and a "max" memory bandwidth control, has its own list
-of control domains while the resource keeps a single list of
-monitoring domains. With one structure for both, every control domain
-would come with a monitoring domain of its own, which does not reflect
-the resource.
-
-This series gives control and monitoring domains their own structures,
-set up and torn down independently as CPUs come online and go offline,
-in preparation for supporting multiple controls per resource. Along
-the way it stops failing CPU online when a domain cannot be set up,
-and adds checks when setting up a monitoring domain.
-
-  1     Share the lookup of the component counting an event
-  2-3   Preparatory cleanups of domain allocation
-  4     Do not fail CPU online when domain setup fails
-  5-6   Preparation for separate domain structures
-  7-8   Separate the control and monitoring domain structures
-
-[1] https://lore.kernel.org/lkml/d258a32f-12d5-464d-abe9-4720fb3e44b3@intel.com/
-
-Reinette Chatre (8):
-  arm_mpam: resctrl: Add a helper to find the component counting an
-    event
-  arm_mpam: resctrl: Use find_component() when allocating a domain
-  arm_mpam: resctrl: Rename ctrl_comp in mpam_resctrl_alloc_domain()
-  arm_mpam: resctrl: Do not fail CPU online when domain setup fails
-  arm_mpam: resctrl: Split control and monitoring domain setup into
-    helpers
-  arm_mpam: resctrl: Require a component for each monitoring event
-  arm_mpam: resctrl: Give the monitoring domain its own structure
-  arm_mpam: resctrl: Rename struct mpam_resctrl_dom to
-    mpam_resctrl_ctrl_dom
-
- drivers/resctrl/mpam_devices.c  |   2 +-
- drivers/resctrl/mpam_internal.h |  11 +-
- drivers/resctrl/mpam_resctrl.c  | 338 +++++++++++++++++---------------
- 3 files changed, 189 insertions(+), 162 deletions(-)
-
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+diff --git a/drivers/resctrl/mpam_resctrl.c b/drivers/resctrl/mpam_resctrl.c
+index 5468367776e2..242dc1552b89 100644
+--- a/drivers/resctrl/mpam_resctrl.c
++++ b/drivers/resctrl/mpam_resctrl.c
+@@ -510,12 +510,21 @@ static int read_mon_cdp_safe(struct mpam_resctrl_mon *mon, struct mpam_component
+ 			  CDP_NONE, closid, rmid, val);
+ }
+ 
++static struct mpam_component *find_mon_comp(struct rdt_domain_hdr *hdr,
++					    enum resctrl_event_id eventid)
++{
++	struct mpam_resctrl_dom *l3_dom;
++
++	l3_dom = container_of(hdr, struct mpam_resctrl_dom, resctrl_mon_dom.hdr);
++
++	return l3_dom->mon_comp[eventid];
++}
++
+ /* MBWU when not in ABMC mode (not supported), and CSU counters. */
+ int resctrl_arch_rmid_read(struct rdt_resource *r, struct rdt_domain_hdr *hdr,
+ 			   u32 closid, u32 rmid, enum resctrl_event_id eventid,
+ 			   void *arch_priv, u64 *val, void *arch_mon_ctx)
+ {
+-	struct mpam_resctrl_dom *l3_dom;
+ 	struct mpam_component *mon_comp;
+ 	u32 mon_idx = *(u32 *)arch_mon_ctx;
+ 	enum mpam_device_features mon_type;
+@@ -529,8 +538,7 @@ int resctrl_arch_rmid_read(struct rdt_resource *r, struct rdt_domain_hdr *hdr,
+ 	if (eventid >= QOS_NUM_EVENTS || !mon->class)
+ 		return -EINVAL;
+ 
+-	l3_dom = container_of(hdr, struct mpam_resctrl_dom, resctrl_mon_dom.hdr);
+-	mon_comp = l3_dom->mon_comp[eventid];
++	mon_comp = find_mon_comp(hdr, eventid);
+ 
+ 	if (eventid != QOS_L3_OCCUP_EVENT_ID)
+ 		return -EINVAL;
+@@ -547,7 +555,6 @@ int resctrl_arch_cntr_read(struct rdt_resource *r, struct rdt_l3_mon_domain *d,
+ 			   enum resctrl_event_id eventid, u64 *val)
+ {
+ 	struct mpam_resctrl_mon *mon = &mpam_resctrl_counters[eventid];
+-	struct mpam_resctrl_dom *l3_dom;
+ 	struct mpam_component *mon_comp;
+ 
+ 	if (!mpam_is_enabled())
+@@ -556,8 +563,7 @@ int resctrl_arch_cntr_read(struct rdt_resource *r, struct rdt_l3_mon_domain *d,
+ 	if (eventid == QOS_L3_OCCUP_EVENT_ID || !mon->class)
+ 		return -EINVAL;
+ 
+-	l3_dom = container_of(d, struct mpam_resctrl_dom, resctrl_mon_dom);
+-	mon_comp = l3_dom->mon_comp[eventid];
++	mon_comp = find_mon_comp(&d->hdr, eventid);
+ 
+ 	return read_mon_cdp_safe(mon, mon_comp, mpam_feat_msmon_mbwu,
+ 				 USE_PRE_ALLOCATED, closid, rmid, val);
+@@ -604,7 +610,6 @@ void resctrl_arch_reset_cntr(struct rdt_resource *r, struct rdt_l3_mon_domain *d
+ 			     enum resctrl_event_id eventid)
+ {
+ 	struct mpam_resctrl_mon *mon = &mpam_resctrl_counters[eventid];
+-	struct mpam_resctrl_dom *l3_dom;
+ 	struct mpam_component *mon_comp;
+ 
+ 	if (!mpam_is_enabled())
+@@ -613,8 +618,7 @@ void resctrl_arch_reset_cntr(struct rdt_resource *r, struct rdt_l3_mon_domain *d
+ 	if (eventid == QOS_L3_OCCUP_EVENT_ID || !mon->class)
+ 		return;
+ 
+-	l3_dom = container_of(d, struct mpam_resctrl_dom, resctrl_mon_dom);
+-	mon_comp = l3_dom->mon_comp[eventid];
++	mon_comp = find_mon_comp(&d->hdr, eventid);
+ 
+ 	reset_mon_cdp_safe(mon, mon_comp, USE_PRE_ALLOCATED, closid, rmid);
+ }
 -- 
 2.56.0
 
