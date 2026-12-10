@@ -1,51 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914956;
-	b=bovkI1OQlJvkn5FCBkEliHXwiLL724xYcm/9Jzg+Im0NkTXBiCou6+Wp7a9u5lQsOgva
-	 F3j8PVXKbGbjHgbhoTcmQA8WArzaOtlsNcuiXUiIyHO2b/kYBtznl+OKG1gL9j6D4qFG/
-	 ppelzIBnmPxrwWeLinu4cmO/q8Z4rvpskJdMF5Cs4erq5w2P/OfqTxbXodJ1fS4kgJG2Y
-	 wfsWnNkE4RD4urQ24Mlah7PPjjWY21dAkwsS6kTdf1HZ33t5OQYGLAPlt5YgehyLH71Jf
-	 SCyOXTCra5D+Ce6032eX/CU/+el95zpGU/brersBXaJxRerr9jgEJWnDjFZBMmpM0mQ==
+	t=1796914959;
+	b=LkUQiuhpeUW2ZIhflLB/VgkiyyyVwP35GNhRuL1gpFYNMpKg4c09A2IA58M44AK8LD/2
+	 y/g1iR6duqUBmL10O3JnWqL1fOcKgVbkypmiQI0xqE25CUnEQdshvX8rZUMAaIwa6k/M6
+	 2WZMm0Kmk0cqF9EhtDElVAPDrwnGnrTP/x6PSkU3t8llEry7OJeAOKWIOS0JBSTXW+k6D
+	 9ARTSpuPdfPmc6s1BNYy2E3T5tY09imyDgOSyIj/aLAlFIFoSKenxMmg1I6JvA2nmriwI
+	 ZS6IhO8X+qCkgcLN+KV4WRAsTO9t4qIaYcVSG8yuR4I9Bx+NsdfdWi37MkVXQkLfZKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914956;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914959;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Fw7L3MW+NvSqFSu8ZEqzdhKTDRgSmPoXQjhCTEWVj+k=;
-	b=NuLA9MXLSANOGDXhfkRorduufVVPEyqrzEZS3bv7qN0BX++PqHCcxFAGPCYxCNKBY767
-	 pQ9l04evn7JEs992THSOHFEJ2pkTvPvPZUMTpm5kKtkhnAVUCdFUYv4sJVqGZVmlXg6iv
-	 yGsFaG2dg8b0QEZJYsTya6b7p1Dr27qawFOy8BFs/ZUzxfp42uF0/NtMKujf4XbZipwQt
-	 Q6tXjIMxjm5vmEJxhw5BwGULRNHBN21GNtpI4TDKpcP0L5aM7f7ZKWHyrukwLFaPNmk0X
-	 Miyl+pmj4XSZT4YWJg71dA4LD7uQ/z2YXf+JFp502P+x19Gzm9kifp8QVgAhWUGXNhw==
+	bh=+HOVuosHxrHD5MIle54Aw/t+evA7tliBIahhTptQONQ=;
+	b=gx3zpYD0cZpuqq0PWUbWfeB4g4N8QTQ/SDd4rHOidUg3frPhdBjgKWVu39xO54XomHGh
+	 Cp417Z6Zw0kJZs2TjDa3uSDwluo7+IIV6xctr43ZydO+BkN3VpJHtF6Gx7fcLuLsk0L/a
+	 b4qLk5rKnpnY5DsVsy96iX1lMsXE5lA7V1ewuyXovy32hHdgVG2oTHkqvNNZ9yGsKrg+J
+	 GLN+6VsZ40vHbsXdoFfCaIl5lhvk8of22Df5G8MLP/h7V2S0JtfLyhB1z8QV7KXr8s7/Q
+	 LzeN7f2bJB1X/yc3mfihiM/egIUd5odZmstLMkERDHFzjmxJwLguskVDUXgeBZl5CEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lv343NNI;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VoENEVvz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABE49606A327;
-	Thu, 10 Dec 2026 15:02:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 788F8606A327;
+	Thu, 10 Dec 2026 15:02:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lv343NNI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CA881F00A12;
-	Thu, 10 Dec 2026 15:02:35 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VoENEVvz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD0C31F00936;
+	Thu, 10 Dec 2026 15:02:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914956;
-	bh=Fw7L3MW+NvSqFSu8ZEqzdhKTDRgSmPoXQjhCTEWVj+k=;
+	s=korg; t=1796914959;
+	bh=+HOVuosHxrHD5MIle54Aw/t+evA7tliBIahhTptQONQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lv343NNIjCFwjJuvtfetHsc7mL2AiumdRdZMByrcxBJUgme7T5TLl5DMRaj+9v7di
-	 Eoi6NGezOF8c/xZ0z7Xvm+W+Wd3bbrM3vDFIoDOmzzsYXS+JooWGDgoWALQzbB0eQo
-	 qfA0o9LodvagMjAOB8piv3cNgG3kI0PQ5rqrJJHY=
+	b=VoENEVvzWgNqbnye1j6/SuMiyFGlvJcxAG1kXRcirV83n6CWiKkGX7A5ZumB/CS+S
+	 j8nfV8I1bkW6qAhWcs8FkOXA84l/9fy+1Mou8ZJ0vnEr0sZHC0lKe4xKM9gF0sH1sf
+	 BnLmPoeJb/2LhGf/UUbxc1JjSw8/N0768wFTjVT0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Marco Elver <elver@google.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
 	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 452/592] bpf: Check the attach type when a cgroup link gets another program
-Date: Thu, 10 Dec 2026 14:38:43 +0100
-Message-ID: <20261210134043.723119834@linuxfoundation.org>
+Subject: [PATCH 6.12 453/592] bpf: Remove bpf_probe_write_user() warning message
+Date: Thu, 10 Dec 2026 14:38:44 +0100
+Message-ID: <20261210134043.746103715@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -67,53 +70,60 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Alexei Starovoitov <ast@kernel.org>
+From: Marco Elver <elver@google.com>
 
-[ Upstream commit a5e757f6cb34e1be0700359a02567722bcbbf6e3 ]
+[ Upstream commit b28573ebfabeca24757e121566bd143a68097030 ]
 
-BPF_LINK_UPDATE compares only the type of the program. A program that is
-verified for one hook runs in another one. In setsockopt the result of
-bpf_get_retval() is an errno, in getsockopt it is any int.
+The warning message for bpf_probe_write_user() was introduced in
+96ae52279594 ("bpf: Add bpf_probe_write_user BPF helper to be called in
+tracers"), with the following in the commit message:
 
-Check expected_attach_type, as the attach does.
+    Given this feature is meant for experiments, and it has a risk of
+    crashing the system, and running programs, we print a warning on
+    when a proglet that attempts to use this helper is installed,
+    along with the pid and process name.
 
-Fixes: 0c991ebc8c69 ("bpf: Implement bpf_prog replacement for an active bpf_cgroup_link")
+After 8 years since 96ae52279594, bpf_probe_write_user() has found
+successful applications beyond experiments [1, 2], with no other good
+alternatives. Despite its intended purpose for "experiments", that
+doesn't stop Hyrum's law, and there are likely many more users depending
+on this helper: "[..] it does not matter what you promise [..] all
+observable behaviors of your system will be depended on by somebody."
+
+The ominous "helper that may corrupt user memory!" has offered no real
+benefit, and has been found to lead to confusion where the system
+administrator is loading programs with valid use cases.
+
+As such, remove the warning message.
+
+Link: https://lore.kernel.org/lkml/20240404190146.1898103-1-elver@google.com/ [1]
+Link: https://lore.kernel.org/r/lkml/CAAn3qOUMD81-vxLLfep0H6rRd74ho2VaekdL4HjKq+Y1t9KdXQ@mail.gmail.com/ [2]
+Link: https://lore.kernel.org/all/CAEf4Bzb4D_=zuJrg3PawMOW3KqF8JvJm9SwF81_XHR2+u5hkUg@mail.gmail.com/
+Signed-off-by: Marco Elver <elver@google.com>
+Acked-by: Jiri Olsa <jolsa@kernel.org>
+Acked-by: Daniel Borkmann <daniel@iogearbox.net>
+Link: https://lore.kernel.org/r/20241129090040.2690691-1-elver@google.com
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261125032938.670542-18-alexei.starovoitov@gmail.com
-[ sashal: Used link->type for the comparison because link->link.attach_type is unavailable. ]
+Stable-dep-of: 419c69483a62 ("bpf: Limit reads of variables of the kernel")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/bpf/cgroup.c | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ kernel/trace/bpf_trace.c | 3 ---
+ 1 file changed, 3 deletions(-)
 
-diff --git a/kernel/bpf/cgroup.c b/kernel/bpf/cgroup.c
-index 4439957fe8827..d445507f6682f 100644
---- a/kernel/bpf/cgroup.c
-+++ b/kernel/bpf/cgroup.c
-@@ -1015,6 +1015,23 @@ static int __cgroup_bpf_replace(struct cgroup *cgrp,
- 	if (link->link.prog->type != new_prog->type)
- 		return -EINVAL;
+diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
+index cc6a8862adc75..c2796419086d2 100644
+--- a/kernel/trace/bpf_trace.c
++++ b/kernel/trace/bpf_trace.c
+@@ -364,9 +364,6 @@ static const struct bpf_func_proto *bpf_get_probe_write_proto(void)
+ 	if (!capable(CAP_SYS_ADMIN))
+ 		return NULL;
  
-+	/* See bpf_prog_attach_check_attach_type() */
-+	switch (new_prog->type) {
-+	case BPF_PROG_TYPE_CGROUP_SKB:
-+		if (!new_prog->enforce_expected_attach_type)
-+			break;
-+		fallthrough;
-+	case BPF_PROG_TYPE_CGROUP_SOCK:
-+	case BPF_PROG_TYPE_CGROUP_SOCK_ADDR:
-+	case BPF_PROG_TYPE_CGROUP_SOCKOPT:
-+	case BPF_PROG_TYPE_LSM:
-+		if (new_prog->expected_attach_type != link->type)
-+			return -EINVAL;
-+		break;
-+	default:
-+		break;
-+	}
-+
- 	hlist_for_each_entry(pl, progs, node) {
- 		if (pl->link == link) {
- 			found = true;
+-	pr_warn_ratelimited("%s[%d] is installing a program with bpf_probe_write_user helper that may corrupt user memory!",
+-			    current->comm, task_pid_nr(current));
+-
+ 	return &bpf_probe_write_user_proto;
+ }
+ 
 -- 
 2.53.0
 
