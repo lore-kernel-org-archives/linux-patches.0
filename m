@@ -1,52 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914329;
-	b=r3AeXFxT2UX/guDB51LsXvu2O4KPO94g/KHf2Pdjhih7wl72VGX1D0WaE8/mcmLA6nB+
-	 WIrVMG54WPOhFwmYxtAf7uj3D+Yk1tdglvF4Q3tjSEnNFbGrZWj8wFe2mSSTEFCAgn6iM
-	 bgu9JGa/BByR78hYiG0vLpCC7Zl1P4oaLZfPb4HGxHcDhGjPFfqT7Sfppy9hxPFS0+BEK
-	 22Yxlofhx6vqmPqetT6mwqAU76SOTuQxluwvOYfTfAV3qfdjHzgsuf83Bjda+y3GGcmD+
-	 QT4FI/c/saXxONIVm6Pk0qgvbYZtNfZnTjMzTjbuZVOhWDvYiL3fpZTNZ5GofT3Rksg==
+	t=1796914331;
+	b=wVqQuYsPE36c+UR963MYWcK3syS+znZmzJCBGldSGAbHbTX2Cg5FChIhfWI+LxjJ+WtC
+	 8wqHYYAtU1qe3nBa3VJSY/peTsu0OuqEcZjT8PVfORmnkfP3AUtT6qS9uJAT0351SwwVJ
+	 /uSpUxm0KROErVIjq16AUVVwMa0jcXmFV8j33YezL0WRwsp3kn76pJ+bV85K4Tt/Punji
+	 3Vt21kpfb2/hoEOqsFGOYOrVXf42zoJtWp377Nvdae4dh9AvE7vBIL0u3xpIctw5VQEik
+	 HfL+/Qbke7FTaTrli/WkkGwKdbgLsrweFFNLzAsBfXMS/SZK9ndVLPmTQfJ+ujapWKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914329;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914331;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=uzQYLpity3JcJ0Tx0L0GH6gNOXpo25iuMLn9WJch2Ko=;
-	b=GdrtciuJPLV7CeowHSQk8/AGJJpg5iyVda3eem7rJ2RLeAWJCpLWfmpwBVgoSAzSBPM5
-	 aI9BhQse3EUWzOY8K1CYBMq92yjzxY4BgGX68fvpSwCYwVJ9TltCoCXnAqRqD2gRDzRgI
-	 mydAf9aP44U55DdGG5tmfe2VuD+KQ2iQIqJoFQa/1cyMsapW8YyCmqlVyTsvmbCc0AbrF
-	 NUuTbedFr6oglGZmXrzBeLRmKy3ZJYAPfdsAkUwqUrYT4QvpfDOCDCctLNLP02zErbcpn
-	 6Fm1dpe2A6lv8BPmGAdAMDF1wfp40rWHahRxtEApKLLwMIHq1703HV8qvvo+CcgOLHQ==
+	bh=KzHPbJwlyAHmGC2mj449bedsRs514LTwBUBY+aMSca4=;
+	b=LEksPWBVrVsnSrQY8DKQlAdAEZ3Su07aq+jkAJYbMTpXYMo7O/XwP6QFpzoCZg5tPWVL
+	 cjpumkfzJun90OA172qTPGeWwAvzW/1+a7JgqluKs68RuuCmlkSNhDwo/58yFrbg6ISHu
+	 I0fV3wATqSdHA3iwf7wgie+IDnqsMJqbi9gb2nogNcEuJibK0H3Pgn+NiLT7qMMUQT70s
+	 /UcTIb0gcOCEgXDcTBsE0q50BWuTu5LIpk7h90sun+T4/S9obbGHFDOCQVVpWpa/0B+PV
+	 ru6GFhbeLF1s8U95of2hT1cHVuO0TIgktOg//jpZPGTJIidUuwtU1i3iwFU+pIdypZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="wttjJ/qK";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wRtCPt2V;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A04A606A325;
-	Thu, 10 Dec 2026 14:52:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C239D606A32F;
+	Thu, 10 Dec 2026 14:52:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wttjJ/qK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F3E81F00A10;
-	Thu, 10 Dec 2026 14:52:08 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wRtCPt2V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C2CC1F0092B;
+	Thu, 10 Dec 2026 14:52:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914329;
-	bh=uzQYLpity3JcJ0Tx0L0GH6gNOXpo25iuMLn9WJch2Ko=;
+	s=korg; t=1796914331;
+	bh=KzHPbJwlyAHmGC2mj449bedsRs514LTwBUBY+aMSca4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=wttjJ/qK39bLyYt8iBJOR5M7j6uWMn/qyIlW7w4lF5e7GEWP7ftkQ4eNCTpZt7hJ2
-	 gEzxHLXCYJAVFCs4wKg1zQco8L3sNp/L3hDqQCTPRFZBF0mk3Ne5jq/x18R5C+0X7Y
-	 OZ/7fdeTHiBcGGwjRar3CQt96nYi6Db/1Yacgprw=
+	b=wRtCPt2VciQGva95HSWHYMQClR7eyCYlYRKr6kyaOchgTpoNa48nBcjVVRDuGMQ7s
+	 kW6CtsBcEqFdq2b8u4BAcn6LMx9sctfeUwn+2A077uacybtKjs8GIRwJELfeChuQbM
+	 +vmjjaqHey/u/KSDI8tT9rEveKOBpmqmcbf/yj3w=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jan Kara <jack@suse.cz>,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>,
+	Muhammad Zuhayr al-Tayyar <mzuhayr@earthlink.iq>,
+	Tariq Toukan <tariqt@nvidia.com>,
+	Cosmin Ratiu <cratiu@nvidia.com>,
+	Daniel Machon <daniel.machon@microchip.com>,
+	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 222/592] ext4: dont use the kiocb after a direct read was queued
-Date: Thu, 10 Dec 2026 14:34:53 +0100
-Message-ID: <20261210134038.101962720@linuxfoundation.org>
+Subject: [PATCH 6.12 231/592] net/mlx5: E-Switch, Fix offloaded nf flowtable rules never being hit
+Date: Thu, 10 Dec 2026 14:35:02 +0100
+Message-ID: <20261210134038.334863725@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -68,94 +71,75 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Christian Brauner <brauner@kernel.org>
+From: Tariq Toukan <tariqt@nvidia.com>
 
-[ Upstream commit a63f17c4cacafcc9ff8c88651b42cd62b936d729 ]
+[ Upstream commit a00e4afd118e30ecc1bae127e1eadafd8391c427 ]
 
-ext4_dio_read_iter() calls file_accessed(iocb->ki_filp) after it
-submitted the direct read. But once the read was queued the kiocb
-belongs to the completion handler. If the read completes before
-ext4_dio_read_iter() gets to file_accessed() and the completion handler
-frees the kiocb it reads freed memory.
+In switchdev mode, nf flowtable entries offloaded to the FDB are
+installed but never hit, and the traffic keeps going through the slow
+path.
 
-aio and io_uring hold a reference to the kiocb until the submission
-returned so they don't have that problem. The fileio backend of the
-scsi target with fd_async_io=1 frees the kiocb in the completion
-handler:
+esw_chains_create() opens the nf flowtable chain, then the root table
+(chain 0, prio 1), and only then sets the nf flowtable table as the end
+table of the chains. mlx5_chains_create_prio() takes the miss
+destination of a new prio from the end table when the prio is created,
+which for the root is still the default table, i.e. the slow path. So
+the root misses to the slow path, and the nf flowtable chain is never
+reached.
 
-  BUG: KASAN: slab-use-after-free in ext4_dio_read_iter+0x5e1/0x690
-  Workqueue: target_submission target_queued_submit_work
-  Call Trace:
-   <TASK>
-   dump_stack_lvl+0x5d/0x80
-   print_report+0x14b/0x4b0
-   kasan_report+0x108/0x130
-   ext4_dio_read_iter+0x5e1/0x690
-   fd_execute_rw+0xd30/0x1700
-   __target_execute_cmd+0x53/0x190
-   transport_generic_new_cmd+0x65a/0xdb0
-   __target_submit+0x12c/0x380
-   target_queued_submit_work+0x73/0x270
-   process_one_work+0x946/0x1820
-   worker_thread+0x4f1/0xd60
-   kthread+0x364/0x460
-   ret_from_fork+0x525/0x770
-   ret_from_fork_asm+0x1a/0x30
-   </TASK>
+Another chain 0 prio, e.g. of a tc rule, hides the issue: the root's
+miss is rewired to it, and its own miss goes to the nf flowtable chain.
+This stays so after that prio is destroyed, until the eswitch is set up
+again. Setups that always have such a prio, like OVS, don't hit it.
 
-  Allocated by task 59:
-   __kmalloc_noprof+0x223/0x830
-   fd_execute_rw+0x766/0x1700
-   __target_execute_cmd+0x53/0x190
-   transport_generic_new_cmd+0x65a/0xdb0
-   __target_submit+0x12c/0x380
-   target_queued_submit_work+0x73/0x270
+Set the end table before opening the root, as it was before the
+offending commit.
 
-  Freed by task 14:
-   kfree+0x267/0x6a0
-   blk_update_request+0x3f5/0x1260
-   blk_mq_end_request+0x59/0x450
-   blk_complete_reqs+0xb0/0x130
-   handle_softirqs+0x20c/0x860
-   run_ksoftirqd+0x31/0x60
+Tested on ConnectX-6 Dx in switchdev mode, with two VFs routed through
+their representors and an nftables flowtable with offload on them.
+Without this patch, the connections are HW_OFFLOAD but 99% of their
+packets go through the representors until a chain 0 prio 2 tc rule is
+added; with it, they are forwarded by the eswitch from the start, in
+both SMFS and DMFS.
 
-Remember the file before the read is submitted. xfs avoids the same
-problem by calling file_accessed() before it submits the read.
-
-Fixes: b1b4705d54ab ("ext4: introduce direct I/O read using iomap infrastructure")
-Link: https://patch.msgid.link/20261113-work-ext4-dio_read_kiocb-v1-1-172a88be803c@kernel.org
-Reviewed-by: Jan Kara <jack@suse.cz>
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Fixes: ae430332557a ("net/mlx5: Refactor multi chains and prios support")
+Reported-by: Muhammad Zuhayr al-Tayyar <mzuhayr@earthlink.iq>
+Closes: https://lore.kernel.org/netdev/AM0PR02MB4307F6D53A2B0AD628D91C81C6682@AM0PR02MB4307.eurprd02.prod.outlook.com/
+Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
+Reviewed-by: Cosmin Ratiu <cratiu@nvidia.com>
+Reviewed-by: Daniel Machon <daniel.machon@microchip.com>
+Link: https://patch.msgid.link/20261125115815.87909-1-tariqt@nvidia.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/ext4/file.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ drivers/net/ethernet/mellanox/mlx5/core/eswitch_offloads.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/fs/ext4/file.c b/fs/ext4/file.c
-index fe990ce16ddb5..7fc44d1b0d448 100644
---- a/fs/ext4/file.c
-+++ b/fs/ext4/file.c
-@@ -68,8 +68,9 @@ static bool ext4_should_use_dio(struct kiocb *iocb, struct iov_iter *iter)
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/eswitch_offloads.c b/drivers/net/ethernet/mellanox/mlx5/core/eswitch_offloads.c
+index 39b8b272f4b1c..c50573f5cd233 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/eswitch_offloads.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/eswitch_offloads.c
+@@ -1591,6 +1591,11 @@ esw_chains_create(struct mlx5_eswitch *esw, struct mlx5_flow_table *miss_fdb)
+ 		goto nf_ft_err;
+ 	}
  
- static ssize_t ext4_dio_read_iter(struct kiocb *iocb, struct iov_iter *to)
- {
-+	struct file *file = iocb->ki_filp;
-+	struct inode *inode = file_inode(file);
- 	ssize_t ret;
--	struct inode *inode = file_inode(iocb->ki_filp);
++	/* Set the end table before opening the root, so that the root's
++	 * miss rule goes to the nf flowtable chain, not to the slow path.
++	 */
++	mlx5_chains_set_end_ft(chains, nf_ft);
++
+ 	/* Always open the root for fast path */
+ 	ft = mlx5_chains_get_table(chains, 0, 1, 0);
+ 	if (IS_ERR(ft)) {
+@@ -1605,8 +1610,6 @@ esw_chains_create(struct mlx5_eswitch *esw, struct mlx5_flow_table *miss_fdb)
+ 			goto level_1_err;
+ 	}
  
- 	if (iocb->ki_flags & IOCB_NOWAIT) {
- 		if (!inode_trylock_shared(inode))
-@@ -94,7 +95,8 @@ static ssize_t ext4_dio_read_iter(struct kiocb *iocb, struct iov_iter *to)
- 	ret = iomap_dio_rw(iocb, to, &ext4_iomap_ops, NULL, 0, NULL, 0);
- 	inode_unlock_shared(inode);
+-	mlx5_chains_set_end_ft(chains, nf_ft);
+-
+ 	return 0;
  
--	file_accessed(iocb->ki_filp);
-+	/* The kiocb may be gone once the read was queued. */
-+	file_accessed(file);
- 	return ret;
- }
- 
+ level_1_err:
 -- 
 2.53.0
 
