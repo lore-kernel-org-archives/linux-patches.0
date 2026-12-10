@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910111;
-	b=16dVj3Fggb5u8gLEt+7V8Lz8M6R5pKjuOLA32fMk3g3MZdz+D5NEFOb+eO5/gKmOqR/l
-	 2xVvPztLpQZrEUdXLvgHhCNRnsNOKNlOCzt/XafvMxPj5Yg/AV14V21RDpOwigd5uc77/
-	 JEtMM9Q/pS3JFxFSDiSg1r5OMDiOBJWysLpJzWLra9MZ3BON5iK2UinumwIEsYUM6KRmp
-	 IMGoaUSBayECD5RqZT8L4XAKUWtxMfX1eFNP3V6YLrysQxDsSmc2L9jnova36XuU/Avne
-	 i6erf7vQGl/baxbiUHad+hPHrI5XII+A1Gg8fklzgQaTCAps8a3jzkroSYwD0apcBKw==
+	t=1796910114;
+	b=dX5663F4nhQhJM+xL7mAPCF3NaBjlA1tbeFkCOPhPu3gm6A66t7aHiroER0ohN7OOClM
+	 7R9Z7x/aAE+1fwS3LUJAdFyw6mcvT2nzxWgN7qL80OoErMgWNb/rKWaqkF1FegfUsPUnz
+	 XzjgGDFZnPm6rnVCjCTdatBAaSnBewGIaySsljChzqhrAQMRWZPeq64TgV+Cl0rgiJ8JO
+	 9Z4FBIFUyvYEGbP36YX9wle9JwrJKpP3+Z+aV+/oK3dy31EhFvohQza2F7Tav4MnzGLaO
+	 XPfBPUBxMcVxRJgl9IDuSJm18f/E8hEbA3Iubi/b8k9ZlLzkjmyzFYoF81WyV5T5WLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910111;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910114;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=usmrqjPS2TEclCXMP1WjYRiRJMgaLM+NHHG/UL1QNVc=;
-	b=YzyKozTlAfxvu+st87X6oBcPYfhFwSpuRhe6cSX80YM8XPtf67w9qFI5TiCwZYMwAc57
-	 nvDmscMxUg84CNHEjT0EcAIgRWzfR8VMjonuUDjdbBXNnipNGI4GWB2vLOpuXkp+6VQyi
-	 xJ7NlVcQZrp9e3UYK2Ig7jmKIrIvneiIOjYa/xITzW+6HlrAZgAPJcgmimVb7GUbAYAyN
-	 rl0mjKZHc6SOc/te3BvLOO+vfwsFAsIMqPJKdrjOjoq8n1eGnrOS8jR/lcvaJb/07FrMU
-	 ZkVbUVGd88jr4F1uaSYdCoWquXz9uOchXxlamcaVPtkFwQlb/kGyd3tihMPob3Eno6w==
+	bh=6Pwb5tmuyJzQ1acA9JwlGv0qspRk+pdXBPbFyXShsCU=;
+	b=luyz4mBT77siaAgvoJzHB1BBjXa/9SqRRfv/MR5qUrlpOFRQLnGzQ7MlpVh9sINzLyR7
+	 jDF//p4fz9xuz2uA3pFebnRiDrxZgeE6X4nSATXwQS3KGAis1XZz8loh0r52q70BmIMmg
+	 ketBFuBugIy0jIwn8WnOJx2tWELItXlqQP/bEyXpo6nbZWtJsXqXXF7YqCe23dgjhRfrv
+	 JwtlFz0BCld6Ki0WFgSmRTVLyJ/tuv/F27emhA+Mcrq9ssw7YHOpbeCyUxrvn3TAXOAxz
+	 UVNCyM7n4gqD6nAW2G3jfdrFQ0v90nZx/FlsQ8//P1UTTYILHfxAt19Y5smQt1Vq5gg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QZMoy+a+;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CAxslbIc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EDFB606A339;
-	Thu, 10 Dec 2026 13:41:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 653DE606A696;
+	Thu, 10 Dec 2026 13:41:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QZMoy+a+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABD821F00A12;
-	Thu, 10 Dec 2026 13:41:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CAxslbIc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 794391F00A25;
+	Thu, 10 Dec 2026 13:41:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910111;
-	bh=usmrqjPS2TEclCXMP1WjYRiRJMgaLM+NHHG/UL1QNVc=;
+	s=korg; t=1796910114;
+	bh=6Pwb5tmuyJzQ1acA9JwlGv0qspRk+pdXBPbFyXShsCU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QZMoy+a+iszIDjPxC6nq77hRisGmGG5Uv4TvNY+Klo4z/mVTQLBcOeP9EPd3injRT
-	 Mj6Hrk7lyZjCLeeU+9VcRqHrlpjPGQs9vHV693Ukv+vKl2lKvp5/XeRoCDlzpYMa6F
-	 /JaIaT9NJQi3vC4Nh3tNO42bjZAgMQkFdYHdcHpQ=
+	b=CAxslbIcuHrvVCwqCIO1SEVh8oJJngI41BCVvzr/UX7L2waogDfQBJ3jWOn+GlyKE
+	 b19w7MTG23cbF/3SRwX6nUbTljFsyp73YiVRxIsg0kJeWdLDdvi/j/qVuo+DtKdTrV
+	 EBFrobK/YLpRLM6v3buGh7DcOnTcwt0C8JZQeIPU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Bernard Pidoux <bernard.f6bvp@gmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 001/592] rose: answer a packet on a logical channel we do not know
-Date: Thu, 10 Dec 2026 14:31:12 +0100
-Message-ID: <20261210134032.310842035@linuxfoundation.org>
+Subject: [PATCH 6.18 001/588] rose: answer a packet on a logical channel we do not know
+Date: Thu, 10 Dec 2026 14:31:13 +0100
+Message-ID: <20261210134032.018211351@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
-References: <20261210134032.263532301@linuxfoundation.org>
+In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
+References: <20261210134031.977578958@linuxfoundation.org>
 User-Agent: quilt/0.69
 X-stable: review
 X-Patchwork-Hint: ignore
@@ -63,7 +63,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-6.12-stable review patch.  If anyone has any objections, please let me know.
+6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
@@ -142,7 +142,7 @@ index b60d2dd5d2995..996732bf613d8 100644
  void rose_link_bring_up(struct rose_neigh *neigh);
  void rose_transmit_link(struct sk_buff *, struct rose_neigh *);
 diff --git a/net/rose/rose_link.c b/net/rose/rose_link.c
-index c544157944f57..08a0ebfd141f4 100644
+index 7fbdf9c97cc68..52bd2a8ef61f8 100644
 --- a/net/rose/rose_link.c
 +++ b/net/rose/rose_link.c
 @@ -339,6 +339,38 @@ void rose_link_bring_up(struct rose_neigh *neigh)
