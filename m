@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914959;
-	b=LkUQiuhpeUW2ZIhflLB/VgkiyyyVwP35GNhRuL1gpFYNMpKg4c09A2IA58M44AK8LD/2
-	 y/g1iR6duqUBmL10O3JnWqL1fOcKgVbkypmiQI0xqE25CUnEQdshvX8rZUMAaIwa6k/M6
-	 2WZMm0Kmk0cqF9EhtDElVAPDrwnGnrTP/x6PSkU3t8llEry7OJeAOKWIOS0JBSTXW+k6D
-	 9ARTSpuPdfPmc6s1BNYy2E3T5tY09imyDgOSyIj/aLAlFIFoSKenxMmg1I6JvA2nmriwI
-	 ZS6IhO8X+qCkgcLN+KV4WRAsTO9t4qIaYcVSG8yuR4I9Bx+NsdfdWi37MkVXQkLfZKQ==
+	t=1796914962;
+	b=zxTqurkKaQ+8wJTqI2MmVOF9h0XXpzT+uHiwWzTh4iFS9hzzvDJWbMrgwshOLATa/HmH
+	 skRLfcVWka9oDo1L17qa0bnv28/7LdtDDJb5aDRrGGKmKM9gP/D5dXIDGiBBTTCmzy1Nc
+	 6+IxeqOTsDQZvttLNOykhfVmZaHNNDsZfkDUt2dg5W8yNJ6qIO58TOdte0qbH0TYJ9aKr
+	 yHPpemEdpVKQqOvlBk8UbekTmj7tN978xA22D9RqWiWSW4ay7BJtmaTZ49/nkj30YZJGY
+	 DrOxFu77zPBW8A38nPH8qM2crnGze2mYqjOFVFOF00093g4qH24ehAvuObb41c7rHbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914959;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914962;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=+HOVuosHxrHD5MIle54Aw/t+evA7tliBIahhTptQONQ=;
-	b=gx3zpYD0cZpuqq0PWUbWfeB4g4N8QTQ/SDd4rHOidUg3frPhdBjgKWVu39xO54XomHGh
-	 Cp417Z6Zw0kJZs2TjDa3uSDwluo7+IIV6xctr43ZydO+BkN3VpJHtF6Gx7fcLuLsk0L/a
-	 b4qLk5rKnpnY5DsVsy96iX1lMsXE5lA7V1ewuyXovy32hHdgVG2oTHkqvNNZ9yGsKrg+J
-	 GLN+6VsZ40vHbsXdoFfCaIl5lhvk8of22Df5G8MLP/h7V2S0JtfLyhB1z8QV7KXr8s7/Q
-	 LzeN7f2bJB1X/yc3mfihiM/egIUd5odZmstLMkERDHFzjmxJwLguskVDUXgeBZl5CEQ==
+	bh=g1/WNRl+gTFviXL9MiUOT51G8Za/0ytm1HVI5QxWyzQ=;
+	b=TpDrvUBcq7JW5LaZdNQgeZVMT0o4PAFBH30W8+EXyKB2cGwf1DH+rc5NfImxPHEGuBiy
+	 15hqNNTloV7mPYtwBYwSJUHSmsm9aSQqHKzTvXlXPM4v3dVxYOzImaXs4IK1yjXpAI61g
+	 aagC2wh/OUEhtMMnC0SxSqcaSv6UpZjkcPi+b4xU8NCAPZagI1X1N1HOCACr4pr2mz46x
+	 MwbVq4uV/a9v47tOWSaxZbCltJGC8EED+X6AzP42KPUP6aRFyStuMQP2qT7L8PDzAmMMg
+	 Xwxje5S/Ca0LSRlNmErWij9lNpjl6aGGUANSbUfEcWzvRnp8S99ZyL8m9l86BJ7EHww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VoENEVvz;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VVYupS6s;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 788F8606A327;
-	Thu, 10 Dec 2026 15:02:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51223606A31A;
+	Thu, 10 Dec 2026 15:02:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VoENEVvz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD0C31F00936;
-	Thu, 10 Dec 2026 15:02:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VVYupS6s
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5ADA1F0092B;
+	Thu, 10 Dec 2026 15:02:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914959;
-	bh=+HOVuosHxrHD5MIle54Aw/t+evA7tliBIahhTptQONQ=;
+	s=korg; t=1796914962;
+	bh=g1/WNRl+gTFviXL9MiUOT51G8Za/0ytm1HVI5QxWyzQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VoENEVvzWgNqbnye1j6/SuMiyFGlvJcxAG1kXRcirV83n6CWiKkGX7A5ZumB/CS+S
-	 j8nfV8I1bkW6qAhWcs8FkOXA84l/9fy+1Mou8ZJ0vnEr0sZHC0lKe4xKM9gF0sH1sf
-	 BnLmPoeJb/2LhGf/UUbxc1JjSw8/N0768wFTjVT0=
+	b=VVYupS6shBel1G7SazQ4cTZ4Bryji8EB0oGDj0+n3Qt+x/jXnkXXgykGRlotF9Vm1
+	 WmbaC5P8qGzWEDa1ijf/cC8uIi/F2pZ5gBtDhWm3tPSGTsKobhyBLcgLUaOOjAXN17
+	 1ZrAxoh6qlzBipUVy3yD19vKP+cLr3V1Oqx5N0lk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Andrii Nakryiko <andrii@kernel.org>,
 	Marco Elver <elver@google.com>,
 	Jiri Olsa <jolsa@kernel.org>,
 	Daniel Borkmann <daniel@iogearbox.net>,
 	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 453/592] bpf: Remove bpf_probe_write_user() warning message
-Date: Thu, 10 Dec 2026 14:38:44 +0100
-Message-ID: <20261210134043.746103715@linuxfoundation.org>
+Subject: [PATCH 6.12 454/592] bpf: Refactor bpf_tracing_func_proto() and remove bpf_get_probe_write_proto()
+Date: Thu, 10 Dec 2026 14:38:45 +0100
+Message-ID: <20261210134043.770789625@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -72,56 +73,91 @@ Content-Transfer-Encoding: 8bit
 
 From: Marco Elver <elver@google.com>
 
-[ Upstream commit b28573ebfabeca24757e121566bd143a68097030 ]
+[ Upstream commit 3bfb49d73fc281f06c0d976db898debebc8223e3 ]
 
-The warning message for bpf_probe_write_user() was introduced in
-96ae52279594 ("bpf: Add bpf_probe_write_user BPF helper to be called in
-tracers"), with the following in the commit message:
+With bpf_get_probe_write_proto() no longer printing a message, we can
+avoid it being a special case with its own permission check.
 
-    Given this feature is meant for experiments, and it has a risk of
-    crashing the system, and running programs, we print a warning on
-    when a proglet that attempts to use this helper is installed,
-    along with the pid and process name.
+Refactor bpf_tracing_func_proto() similar to bpf_base_func_proto() to
+have a section conditional on bpf_token_capable(CAP_SYS_ADMIN), where
+the proto for bpf_probe_write_user() is returned. Finally, remove the
+unnecessary bpf_get_probe_write_proto().
 
-After 8 years since 96ae52279594, bpf_probe_write_user() has found
-successful applications beyond experiments [1, 2], with no other good
-alternatives. Despite its intended purpose for "experiments", that
-doesn't stop Hyrum's law, and there are likely many more users depending
-on this helper: "[..] it does not matter what you promise [..] all
-observable behaviors of your system will be depended on by somebody."
+This simplifies the code, and adding additional CAP_SYS_ADMIN-only
+helpers in future avoids duplicating the same CAP_SYS_ADMIN check.
 
-The ominous "helper that may corrupt user memory!" has offered no real
-benefit, and has been found to lead to confusion where the system
-administrator is loading programs with valid use cases.
-
-As such, remove the warning message.
-
-Link: https://lore.kernel.org/lkml/20240404190146.1898103-1-elver@google.com/ [1]
-Link: https://lore.kernel.org/r/lkml/CAAn3qOUMD81-vxLLfep0H6rRd74ho2VaekdL4HjKq+Y1t9KdXQ@mail.gmail.com/ [2]
-Link: https://lore.kernel.org/all/CAEf4Bzb4D_=zuJrg3PawMOW3KqF8JvJm9SwF81_XHR2+u5hkUg@mail.gmail.com/
+Suggested-by: Andrii Nakryiko <andrii@kernel.org>
 Signed-off-by: Marco Elver <elver@google.com>
 Acked-by: Jiri Olsa <jolsa@kernel.org>
 Acked-by: Daniel Borkmann <daniel@iogearbox.net>
-Link: https://lore.kernel.org/r/20241129090040.2690691-1-elver@google.com
+Link: https://lore.kernel.org/r/20241129090040.2690691-2-elver@google.com
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
 Stable-dep-of: 419c69483a62 ("bpf: Limit reads of variables of the kernel")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/trace/bpf_trace.c | 3 ---
- 1 file changed, 3 deletions(-)
+ kernel/trace/bpf_trace.c | 30 ++++++++++++++++++------------
+ 1 file changed, 18 insertions(+), 12 deletions(-)
 
 diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
-index cc6a8862adc75..c2796419086d2 100644
+index c2796419086d2..779e8a622de15 100644
 --- a/kernel/trace/bpf_trace.c
 +++ b/kernel/trace/bpf_trace.c
-@@ -364,9 +364,6 @@ static const struct bpf_func_proto *bpf_get_probe_write_proto(void)
- 	if (!capable(CAP_SYS_ADMIN))
- 		return NULL;
+@@ -359,14 +359,6 @@ static const struct bpf_func_proto bpf_probe_write_user_proto = {
+ 	.arg3_type	= ARG_CONST_SIZE,
+ };
  
--	pr_warn_ratelimited("%s[%d] is installing a program with bpf_probe_write_user helper that may corrupt user memory!",
--			    current->comm, task_pid_nr(current));
+-static const struct bpf_func_proto *bpf_get_probe_write_proto(void)
+-{
+-	if (!capable(CAP_SYS_ADMIN))
+-		return NULL;
 -
- 	return &bpf_probe_write_user_proto;
+-	return &bpf_probe_write_user_proto;
+-}
+-
+ #define MAX_TRACE_PRINTK_VARARGS	3
+ #define BPF_TRACE_PRINTK_SIZE		1024
+ 
+@@ -1454,6 +1446,8 @@ late_initcall(bpf_key_sig_kfuncs_init);
+ static const struct bpf_func_proto *
+ bpf_tracing_func_proto(enum bpf_func_id func_id, const struct bpf_prog *prog)
+ {
++	const struct bpf_func_proto *func_proto;
++
+ 	switch (func_id) {
+ 	case BPF_FUNC_map_lookup_elem:
+ 		return &bpf_map_lookup_elem_proto;
+@@ -1495,9 +1489,6 @@ bpf_tracing_func_proto(enum bpf_func_id func_id, const struct bpf_prog *prog)
+ 		return &bpf_perf_event_read_proto;
+ 	case BPF_FUNC_get_prandom_u32:
+ 		return &bpf_get_prandom_u32_proto;
+-	case BPF_FUNC_probe_write_user:
+-		return security_locked_down(LOCKDOWN_BPF_WRITE_USER) < 0 ?
+-		       NULL : bpf_get_probe_write_proto();
+ 	case BPF_FUNC_probe_read_user:
+ 		return &bpf_probe_read_user_proto;
+ 	case BPF_FUNC_probe_read_kernel:
+@@ -1576,7 +1567,22 @@ bpf_tracing_func_proto(enum bpf_func_id func_id, const struct bpf_prog *prog)
+ 	case BPF_FUNC_trace_vprintk:
+ 		return bpf_get_trace_vprintk_proto();
+ 	default:
+-		return bpf_base_func_proto(func_id, prog);
++		break;
++	}
++
++	func_proto = bpf_base_func_proto(func_id, prog);
++	if (func_proto)
++		return func_proto;
++
++	if (!bpf_token_capable(prog->aux->token, CAP_SYS_ADMIN))
++		return NULL;
++
++	switch (func_id) {
++	case BPF_FUNC_probe_write_user:
++		return security_locked_down(LOCKDOWN_BPF_WRITE_USER) < 0 ?
++		       NULL : &bpf_probe_write_user_proto;
++	default:
++		return NULL;
+ 	}
  }
  
 -- 
