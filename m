@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915871;
-	b=BH7x7tc+Fkm1W6g1wlV5Wnfl5R3yKBFGoy5xK8/zGXXDuMgdhzfex2PfNectegQJRjFM
-	 /6nMmp/uvtSACdB7U3oQonDbl78MTWxRGRFCliZH0LZy8Ts61WohSmKkfS+e2TsDoz90F
-	 /ekoOTXVtU9sNS3k8D93+mnUuTLRvY/osF1ngPrWgf9EMQ6opu8uzCOumnHv+ItiRG1zA
-	 RQB1y2gXlUadtLUUK/brlwIb2skJ8jI8b+sI5X2O2nSrbRI5vVcI2U9tPbckLwLhc0rPd
-	 qnzZ2o39RTSiqHUBTN75f2c3pEuvuNLMcqvx4yCPXfPDC3dNHuUoOXWDWxdlL2x2GNg==
+	t=1796915874;
+	b=lzlGhzIElPLlKvdfUevONsDRJ9ZLWFGIRRg/z+C3FEpL0ioyyJWJOqLmf/KdeQOlL2rR
+	 O+K9ImfSzbs/d+8y3IVCbKwDDkUCSPbh/cC7I7MlXUFevfZs0SA3adOBpASPXJKsUwW8H
+	 gIszFFXix1dw9dmTsi5/NZ+W/xRj+Skl1l/KmF/1MfQTc267Z7vSu3x5mDKfOZT7lf79W
+	 8S66Zvm56NjCAFVTHROEVryaYKLOF/4w4kCFtolbQc0y+kUakBUYbmDRqNiKn59EtzY2V
+	 qKhDpRU7hCbG/HiDRDFJW1Qzb2bYD7C02DA4xCC6L471kqqoWJp3KAG/nfV1X7WpKfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915871;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915874;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=56RbQ0OtRzStgBZPJBBLD0C7huKhCpvlHm8aSsxy7Xo=;
-	b=g5hFueBR78/ImwlPLWXH/SytQ57CHeYtQxDjhGF5w9Jg7G1QQg/6I9eyGzzrFP4wJrUa
-	 z+3+QN79Dug6lm+dpw303iPQBS1oDxuY55i1vp+6CiLvJRUiWDqxTbtURG6cMWQ/cD9IP
-	 FhFmQDBu/bppszRx05ih7uOORNYIkSlcQTgvt9VTX8HCMrRqcpBW0L9Nx1W+5vxZuR/WR
-	 d8To/q5DeZ1Rg83Y5NLk6U44yae3Wa9HC7zqZ72dKUmkk5oqV5btX7HE9+SW8mYZtGfqU
-	 d7l3lJ4Gqf4l7PMJzYDKE35+uCmMjj82+TTnlv7dTCTDDOJExj8hPd7UdufJp6MzMFA==
+	bh=UvBSpZTaL2J3wMBf+DFgUIif1gXTXAnawvw8qGFqgaA=;
+	b=he8OVpcl5YWBtzpRLAmtLGfuXC3+j3517vUO8V48q9UDw96A/YT8R1RNWU4LC+r8P9w+
+	 /XDuW9FGnDrzQvGTapqFl+fHim5PwYFsxfnSpQCcqZxIgMmx2POru80MHUrehG6XzZuEt
+	 C/Q+X0mUBvgUMb0Lp+anrrZA2PSV5mMJgEUadn988emT7KzBhGeYletKmmcg0PXdRWobK
+	 Yh1GihkC3AK+iwzMULZB6YlXElxxu0g1zOYX/RZskAK1pFQzkkhr38fhiXZGS+ZSQo8ev
+	 vc5Ahxr9fYuZdCdVaHXqCbDx90O3RcDhFQWBrs4Xmcmdbn9BMimmSMp9ad0OheEY67w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=czHCRS7Y;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=k0bK0Jzm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88242606A32E;
-	Thu, 10 Dec 2026 15:17:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F9EE606A31D;
+	Thu, 10 Dec 2026 15:17:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=czHCRS7Y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 976E71F0092B;
-	Thu, 10 Dec 2026 15:17:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=k0bK0Jzm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 928A91F0092B;
+	Thu, 10 Dec 2026 15:17:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915871;
-	bh=56RbQ0OtRzStgBZPJBBLD0C7huKhCpvlHm8aSsxy7Xo=;
+	s=korg; t=1796915874;
+	bh=UvBSpZTaL2J3wMBf+DFgUIif1gXTXAnawvw8qGFqgaA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=czHCRS7Y5mp8Jd0T0hjnUAgGW9MJg0R5mqOYZ2s1qhU9Dy1n8r7QDMZfT4rbXOCm6
-	 HPZIs9eJ49OPOUKLln3VWA2OTpV0/Qgo93ZBXtm3Ur8wCGCYiCZNsMyEhZmU2VPFo6
-	 OJq7mcY9ZEMq90Erwzx+xzIZOaYc8MsmmyQ2IYOc=
+	b=k0bK0JzmcI2QfhBhEsmuZWs2kqihjKFiwiz0HXy2bYJbscd3bbWjPE+5N5lXo1a6O
+	 ewv/R9kdy5GVK9ufrviw/FcrKClI1ly+un4lm4exLno5bSqkmam8tfE0b/mL8uhdWz
+	 Um77hP189EscrixY7YVGBAW8yzz/oIxPNn68w+RA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Filipe Manana <fdmanana@suse.com>,
-	Johannes Thumshirn <johannes.thumshirn@wdc.com>,
-	David Sterba <dsterba@suse.com>,
+	Jan Kara <jack@suse.cz>,
+	"Christian Brauner (Amutable)" <brauner@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 181/502] btrfs: zoned: dont release active zone reservations for conventional zones
-Date: Thu, 10 Dec 2026 14:35:29 +0100
-Message-ID: <20261210134027.998211146@linuxfoundation.org>
+Subject: [PATCH 6.6 182/502] ext4: dont use the kiocb after a direct read was queued
+Date: Thu, 10 Dec 2026 14:35:30 +0100
+Message-ID: <20261210134028.024267152@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -69,51 +68,94 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Johannes Thumshirn <johannes.thumshirn@wdc.com>
+From: Christian Brauner <brauner@kernel.org>
 
-[ Upstream commit 2620bd97e03446f9497afc98297608242abd3e01 ]
+[ Upstream commit a63f17c4cacafcc9ff8c88651b42cd62b936d729 ]
 
-On mount, btrfs_check_active_zone_reservation() releases a reserved
-active zone for each stripe of an active metadata or system block-group.
-Stripes on conventional zones usually hold no active zone on the device,
-so they use up the reservation. Once metadata moves to a sequential
-block-group, its activation fails and the transaction commit aborts
-with -EAGAIN.
+ext4_dio_read_iter() calls file_accessed(iocb->ki_filp) after it
+submitted the direct read. But once the read was queued the kiocb
+belongs to the completion handler. If the read completes before
+ext4_dio_read_iter() gets to file_accessed() and the completion handler
+frees the kiocb it reads freed memory.
 
-Only release reservations for stripes holding an active zone, matching
-what finishing the zone gives back.
+aio and io_uring hold a reference to the kiocb until the submission
+returned so they don't have that problem. The fileio backend of the
+scsi target with fd_async_io=1 frees the kiocb in the completion
+handler:
 
-Fixes: a7e1ac7bdc5a ("btrfs: zoned: reserve zones for an active metadata/system block group")
-Reviewed-by: Filipe Manana <fdmanana@suse.com>
-Signed-off-by: Johannes Thumshirn <johannes.thumshirn@wdc.com>
-Signed-off-by: David Sterba <dsterba@suse.com>
+  BUG: KASAN: slab-use-after-free in ext4_dio_read_iter+0x5e1/0x690
+  Workqueue: target_submission target_queued_submit_work
+  Call Trace:
+   <TASK>
+   dump_stack_lvl+0x5d/0x80
+   print_report+0x14b/0x4b0
+   kasan_report+0x108/0x130
+   ext4_dio_read_iter+0x5e1/0x690
+   fd_execute_rw+0xd30/0x1700
+   __target_execute_cmd+0x53/0x190
+   transport_generic_new_cmd+0x65a/0xdb0
+   __target_submit+0x12c/0x380
+   target_queued_submit_work+0x73/0x270
+   process_one_work+0x946/0x1820
+   worker_thread+0x4f1/0xd60
+   kthread+0x364/0x460
+   ret_from_fork+0x525/0x770
+   ret_from_fork_asm+0x1a/0x30
+   </TASK>
+
+  Allocated by task 59:
+   __kmalloc_noprof+0x223/0x830
+   fd_execute_rw+0x766/0x1700
+   __target_execute_cmd+0x53/0x190
+   transport_generic_new_cmd+0x65a/0xdb0
+   __target_submit+0x12c/0x380
+   target_queued_submit_work+0x73/0x270
+
+  Freed by task 14:
+   kfree+0x267/0x6a0
+   blk_update_request+0x3f5/0x1260
+   blk_mq_end_request+0x59/0x450
+   blk_complete_reqs+0xb0/0x130
+   handle_softirqs+0x20c/0x860
+   run_ksoftirqd+0x31/0x60
+
+Remember the file before the read is submitted. xfs avoids the same
+problem by calling file_accessed() before it submits the read.
+
+Fixes: b1b4705d54ab ("ext4: introduce direct I/O read using iomap infrastructure")
+Link: https://patch.msgid.link/20261113-work-ext4-dio_read_kiocb-v1-1-172a88be803c@kernel.org
+Reviewed-by: Jan Kara <jack@suse.cz>
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/btrfs/zoned.c | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ fs/ext4/file.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/fs/btrfs/zoned.c b/fs/btrfs/zoned.c
-index 0a59ee945a482..a8eab4a60027b 100644
---- a/fs/btrfs/zoned.c
-+++ b/fs/btrfs/zoned.c
-@@ -2569,8 +2569,15 @@ void btrfs_check_active_zone_reservation(struct btrfs_fs_info *fs_info)
- 		      (BTRFS_BLOCK_GROUP_METADATA | BTRFS_BLOCK_GROUP_SYSTEM)))
- 			continue;
+diff --git a/fs/ext4/file.c b/fs/ext4/file.c
+index 35670976250c9..8b0c7dca791bc 100644
+--- a/fs/ext4/file.c
++++ b/fs/ext4/file.c
+@@ -68,8 +68,9 @@ static bool ext4_should_use_dio(struct kiocb *iocb, struct iov_iter *iter)
  
--		for (int i = 0; i < map->num_stripes; i++)
--			map->stripes[i].dev->zone_info->reserved_active_zones--;
-+		for (int i = 0; i < map->num_stripes; i++) {
-+			struct btrfs_zoned_device_info *zinfo = map->stripes[i].dev->zone_info;
-+			u64 physical = map->stripes[i].physical;
-+
-+			if (!test_bit(physical >> zinfo->zone_size_shift, zinfo->active_zones))
-+				continue;
-+
-+			zinfo->reserved_active_zones--;
-+		}
- 	}
- 	spin_unlock(&fs_info->zone_active_bgs_lock);
+ static ssize_t ext4_dio_read_iter(struct kiocb *iocb, struct iov_iter *to)
+ {
++	struct file *file = iocb->ki_filp;
++	struct inode *inode = file_inode(file);
+ 	ssize_t ret;
+-	struct inode *inode = file_inode(iocb->ki_filp);
+ 
+ 	if (iocb->ki_flags & IOCB_NOWAIT) {
+ 		if (!inode_trylock_shared(inode))
+@@ -94,7 +95,8 @@ static ssize_t ext4_dio_read_iter(struct kiocb *iocb, struct iov_iter *to)
+ 	ret = iomap_dio_rw(iocb, to, &ext4_iomap_ops, NULL, 0, NULL, 0);
+ 	inode_unlock_shared(inode);
+ 
+-	file_accessed(iocb->ki_filp);
++	/* The kiocb may be gone once the read was queued. */
++	file_accessed(file);
+ 	return ret;
  }
+ 
 -- 
 2.53.0
 
