@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910901;
-	b=z8IMBIVm0CkXf58UVoWNgeoFB0X94JhQ+6W8ffzrxGqkJPC3GQS3H/wQa77hGZN3Heuj
-	 SROR41ogPRXDFIDmZYyBxAGuVnd8J94TKsBClsYn53gM2sPARmZbMAy9k+sTpd42V6nOx
-	 ONnNqKDJB/jV7HzkR7q3Dy0hfNj1jLYxDGYzB2SzqHZC6eYjYtG4STnyEwzxCW0t2eCey
-	 cBJChTl9kTJksvDc98tvcDpXxzuZoML78WyP3ex+h0t3hQtSN0BHdFP9nQp03jsUPy6cH
-	 QuF7KVhTlao8Nf8SN9dZF2lJ/xKtDblZ6OrzuSogwi3Hy9Qe3pd1CVhrUsyyLvRh3EA==
+	t=1796910904;
+	b=uuYE0WFNL6Om9tzuLHUE0b6sbcmIx1g1MjA3ZryzRx7ZN+hBWPvYvU8l/M+CtYEa8uKx
+	 YybRULfrIJ2BS7rh/qvBZkG1D6AUmSJqfun1jNUYeUNO4/ymd/luAioQ7hoCQ479V53YP
+	 a0q3X5pFmP3MH4TBqTjlRY+JBCNT9nIsffWsJfKBHaertC4w1Yzb+gESolp80g3N54laG
+	 IP+6PV05AQJ9JAnXUO+hYRflonCODup86rRMdpE5R93in8fbmxlV+rWrDu9RjjhUXmcy0
+	 UnWfqHwc4MzY/P7QDMkjA0W7wEZkeX7iQbAJudqAQueIncF8fKe4HY9tITG/dOYpLbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910901;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910904;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=YqaI/Og7TMcrkWjgG6GvdVpsOY2MpRSFAf3LHWdv6XI=;
-	b=o43m34Fyck0hpSkzyms0GcIumnU4ym0B80+Li27i97Uz4WiL3CBqK6LYEe9jnVgnDn5S
-	 5/COfbNQLJQg3ydytp/vuSk7u4OYb98RPOJQGmGw8FaPbAv6hWFwch3tnfwmUe+Hus5gX
-	 ooEsj+xxWKCVQW+R/IjcoSr9nOaqxO4czL38ARZNG0G/TR8T+nQFF7DN+QnLgbELqKz+b
-	 IpQ2C9Yc1PiUHZSczccv/C04pkGwjTIOUZ6V7Fd4Z0+oN7CWECjX08Xga0kiMexovVYxr
-	 OzCjubbt2EnxuO2p5R6rjQoUuWKmHJbD1+0eWuJISVhJPd6WlTtLC1KSXiR4l9GfLIA==
+	bh=qSKpTO5OFyTXHTftPsW8GGyzYNb3N60IvDLOw6z6wRA=;
+	b=RQDXAKxkGORTGjr4k1VCzr5MmY43On2cb+YEHr6adXmVpMqpFEYi/zYol6Zr0u6LE95e
+	 yBt08/pnbRyJF231LSPWWRGtMxkaa6jlUr2zjq/OlVU0T9gGLbQ+DQj4aCryJTbxrTzE8
+	 0IhswPJMm1Wq8lR/lVUaiBoB9HtOose4XabXOfdoL0eQdxLva8840q8H5mh+LetqMarhR
+	 XzwDoUPcxdsi3gROY8QmsjwZ9bwKjNZpbywA800GrhD7wI4+YFOXGfGaVRVvYC63A96r7
+	 ZI04cr7b3MMMchkBfQDsLP9bO4yguNlR/V7kLwwzectqMjmt2xKGlH9CQ4lqB/D+pTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MPauCgoK;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BGIX4hLJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F008606A327;
-	Thu, 10 Dec 2026 13:55:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89E0B606A327;
+	Thu, 10 Dec 2026 13:55:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MPauCgoK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1EF21F00A04;
-	Thu, 10 Dec 2026 13:55:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BGIX4hLJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C417F1F00936;
+	Thu, 10 Dec 2026 13:55:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910901;
-	bh=YqaI/Og7TMcrkWjgG6GvdVpsOY2MpRSFAf3LHWdv6XI=;
+	s=korg; t=1796910904;
+	bh=qSKpTO5OFyTXHTftPsW8GGyzYNb3N60IvDLOw6z6wRA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MPauCgoKSOYgbSH4+t0agEtMBDTFiPwOsxCK9/1FiXhxy1BkWVZijYoXzNdCuJYjW
-	 qKjkSo3Hy0Ervs4m+ZZf1qJFgs1WXBnvuKP1gfFfEoGb4A6D6fIWyWRopHit4pqBCs
-	 OgUdObBSukGdp92+xqkItDSFjxdKhTMyhdGg5vVM=
+	b=BGIX4hLJiBQbRwIL0NnrxqO2wZl/BtEhj11QhOqDhUEQ+6B4bKTeM39ODeTfqZ2Sv
+	 NEkuK6GqHf+ra6GZsDGzIBiqqDN9ABCo2Glxb5U6L1xo1IdSVIRC8uxLq4ZPYAHVHf
+	 okX6989TTuQ/L8d0OO1bnabB1jaZ+woxZpsmN0/s=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ian Rogers <irogers@google.com>,
-	Guenter Roeck <linux@roeck-us.net>,
+	Artemii Mashanov <ralerrdirsardx@gmail.com>,
+	Tariq Toukan <tariqt@nvidia.com>,
+	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 276/509] watchdog: arm_smc_wdt: Set .owner = THIS_MODULE in watchdog_ops
-Date: Thu, 10 Dec 2026 14:37:03 +0100
-Message-ID: <20261210134030.665415645@linuxfoundation.org>
+Subject: [PATCH 7.3 277/509] net: mlx4_en: report the actual RX classification rule count
+Date: Thu, 10 Dec 2026 14:37:04 +0100
+Message-ID: <20261210134030.690927297@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -68,49 +69,72 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ian Rogers <irogers@google.com>
+From: Artemii Mashanov <ralerrdirsardx@gmail.com>
 
-[ Upstream commit 8cc8b1b3b062ad9031f1cb444763666f349c9eaf ]
+[ Upstream commit fcf40733391f2c27a55c6d6357af43dec509f8f5 ]
 
-watchdog_open() calls try_module_get(wdd->ops->owner) to prevent the
-watchdog driver module from being unloaded while /dev/watchdog is open,
-and watchdog_release() calls module_put(wdd->ops->owner). Because
-try_module_get(NULL) succeeds without incrementing any module reference
-count, omitting .owner = THIS_MODULE allows the module to be unloaded
-while the watchdog character device is open.
+mlx4_en_get_rxnfc() treats the input rule_cnt as the number of
+rules it needs to find for ETHTOOL_GRXCLSRLALL.
 
-Set .owner = THIS_MODULE in smcwd_ops and smcwd_timeleft_ops, found with
-Clang's require_explicit_initialization attribute.
+With room for four locations and only one rule installed, the
+ioctl succeeds with rule_cnt still set to four and three extra
+zero entries. When the buffer has too few slots, the ioctl
+succeeds with an incomplete list.
 
-Fixes: 72a9e7fea586 ("watchdog: Add new arm_smc_wdt watchdog driver")
-Signed-off-by: Ian Rogers <irogers@google.com>
-Link: https://patch.msgid.link/20261130225410.98349-2-irogers@google.com
-Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+Bound the scan by the rule table size, skip empty slots and
+propagate unexpected lookup errors. Return -EMSGSIZE when the next
+rule cannot fit and set rule_cnt to the number of copied locations
+on success.
+
+The source-extracted ASan/UBSan regression tests passed.
+
+Fixes: 820672812f82 ("net/mlx4_en: Manage flow steering rules with ethtool")
+Signed-off-by: Artemii Mashanov <ralerrdirsardx@gmail.com>
+Reviewed-by: Tariq Toukan <tariqt@nvidia.com>
+Link: https://patch.msgid.link/20261121001414.724236-1-ralerrdirsardx@gmail.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/watchdog/arm_smc_wdt.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/net/ethernet/mellanox/mlx4/en_ethtool.c | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/watchdog/arm_smc_wdt.c b/drivers/watchdog/arm_smc_wdt.c
-index bbba23ace7b85..77036c4ad772e 100644
---- a/drivers/watchdog/arm_smc_wdt.c
-+++ b/drivers/watchdog/arm_smc_wdt.c
-@@ -96,6 +96,7 @@ static const struct watchdog_info smcwd_info = {
- };
+diff --git a/drivers/net/ethernet/mellanox/mlx4/en_ethtool.c b/drivers/net/ethernet/mellanox/mlx4/en_ethtool.c
+index 4ba19470df1e2..463c1a4693ea0 100644
+--- a/drivers/net/ethernet/mellanox/mlx4/en_ethtool.c
++++ b/drivers/net/ethernet/mellanox/mlx4/en_ethtool.c
+@@ -1739,8 +1739,9 @@ static int mlx4_en_get_rxnfc(struct net_device *dev, struct ethtool_rxnfc *cmd,
+ {
+ 	struct mlx4_en_priv *priv = netdev_priv(dev);
+ 	struct mlx4_en_dev *mdev = priv->mdev;
++	u32 count = 0;
+ 	int err = 0;
+-	int i = 0, priority = 0;
++	int i;
  
- static const struct watchdog_ops smcwd_ops = {
-+	.owner		= THIS_MODULE,
- 	.start		= smcwd_start,
- 	.stop		= smcwd_stop,
- 	.ping		= smcwd_ping,
-@@ -103,6 +104,7 @@ static const struct watchdog_ops smcwd_ops = {
- };
- 
- static const struct watchdog_ops smcwd_timeleft_ops = {
-+	.owner		= THIS_MODULE,
- 	.start		= smcwd_start,
- 	.stop		= smcwd_stop,
- 	.ping		= smcwd_ping,
+ 	if ((cmd->cmd == ETHTOOL_GRXCLSRLCNT ||
+ 	     cmd->cmd == ETHTOOL_GRXCLSRULE ||
+@@ -1758,12 +1759,17 @@ static int mlx4_en_get_rxnfc(struct net_device *dev, struct ethtool_rxnfc *cmd,
+ 		break;
+ 	case ETHTOOL_GRXCLSRLALL:
+ 		cmd->data = MAX_NUM_OF_FS_RULES;
+-		while ((!err || err == -ENOENT) && priority < cmd->rule_cnt) {
++		for (i = 0; i < MAX_NUM_OF_FS_RULES; i++) {
+ 			err = mlx4_en_get_flow(dev, cmd, i);
+-			if (!err)
+-				rule_locs[priority++] = i;
+-			i++;
++			if (err == -ENOENT)
++				continue;
++			if (err)
++				return err;
++			if (count == cmd->rule_cnt)
++				return -EMSGSIZE;
++			rule_locs[count++] = i;
+ 		}
++		cmd->rule_cnt = count;
+ 		err = 0;
+ 		break;
+ 	default:
 -- 
 2.53.0
 
