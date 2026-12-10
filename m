@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910338;
-	b=NlXmaAczV58K0puzjVq9gie3Wcq1B3LLidMVAc+l1WwpT+2BYCdEWp4tSYhenY40p8UN
-	 2EWjV2oVPPTH9Lh/LCJyvYS5dx3SteK6Re3y1jp7t6Xju9QpWNARlR+gXdi9RQ4WOPmiT
-	 DUJhfNGjm5+uRmqsBXdK/tmfairJuUT/p0wyfNxiZkIQ7vafL2ek4C7HKNxPn7BKibpag
-	 lAgg+S7GrrLKsrXuEy05ARPFDXrcmmEJi6rEKfkjnIQoHoBpKC1rBYVxafrhKSMdjR14I
-	 pRl2fJGocj54bXT7gWbhoCaaB3cuWQyXcQAWMObAfkN4vZynrH1sYpUjwc2TFrNcf1Q==
+	t=1796910341;
+	b=eRowYkcSktrqCFYbvdlQgAinrJRGKlrPF2bqmf+7gNKujRee4d2s+7OIcxXM7xll1cnH
+	 2Lr7+vZ8i0xPU9B+YJ23nyHbDLY8ct2csGJOY8b/DE+x8imk1ZCMxb8qsfQ7cZNWDw4pg
+	 BICtDN5t3ABkzpcpiyYT/rsBPPCK+fPvk/ZEnbKBoWihmmUdEb2vUwFV1S7dTyfNLY4n+
+	 vrZe1MlRkESr3B7/GTUkCHgW5hPHAErZig/+BEdq97Eot2rHyWRrCMopjkLgMAHKAFCWR
+	 uVxMj2xMDnTrBTvInuec2/CvggddbU5mGmzCfyTXzAxXTUjHDYHm+AHrhixFca3QDrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910338;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910341;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Vy6Pktm4jGGdR2vNCRGw8KofPp1WwTM01c+GgaG7oek=;
-	b=k6t/IoEBfCysZ+di0PlzVw7KWHkt7sxjBtvR1fRu/c4sYJHrtKhUVLD9C5XtdemUOQ4a
-	 JsjFwUA0kLp9ULGAUnrYphcbgBY7zof8qNfNZjmj6yQGjdXLz3Qeea7KXGfM4almnKyC7
-	 PXecOwaaaLL3FNSSfIWNfIBl5cYiXp+Q+0ppivmKu9HrjggzWQ9DW7TwDsrXY419vWWX6
-	 tm6rmxI7DhLmiPruaTJQj+t41LpsAkkQ2AWuZ2FKZjbxczb9j/9+OXzGdTpE4VL4PyE43
-	 86DPE2pQ3Xtg7b3/x63ip60BbEWC+bskl0axfRhdJl5YaH+TSpf6uDrzvMwlgRjjCSw==
+	bh=e4OKTJJPECAlr6vqgOHGuiEL6aSreLKc6k9BgeinYLw=;
+	b=hIb/NShbcMRXRkxvgzTvJsGjFwzQL68l215RfdmlxOeAHyxeMLI3XIOqNxGPoBAM2JN0
+	 6S7KW560a8ho3yMvV2hkhbsJ+25ZyeSx7SY8t3h5Awf2+QApA1tPvUuE/LaRpZmLT1r7D
+	 E35O9FA3SqeIn0vDXeD+l3e4W4Ws3d7L9F2jDPnDVRpKDWCzG9fpljOdSrW4yr6aNrjBM
+	 gJB3g1ftaX/KYw2Cz+4ng84hg7ngoCdWkw1PFBO4jT9I2Ydzuh+HCJSzXS+pfZZCDozbH
+	 7w59C6rhiSd+f5YN/zBNywiWoDcSOG7Be05EMN2G0ojdzFT5b7+JUQZ2UxzrM8S2T4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zPckNKlg;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="w3k/jGIP";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3F3B606A325;
-	Thu, 10 Dec 2026 13:45:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 723F4606A327;
+	Thu, 10 Dec 2026 13:45:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zPckNKlg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01D001F0092B;
-	Thu, 10 Dec 2026 13:45:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=w3k/jGIP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C500C1F0092B;
+	Thu, 10 Dec 2026 13:45:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910338;
-	bh=Vy6Pktm4jGGdR2vNCRGw8KofPp1WwTM01c+GgaG7oek=;
+	s=korg; t=1796910341;
+	bh=e4OKTJJPECAlr6vqgOHGuiEL6aSreLKc6k9BgeinYLw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=zPckNKlgYunIwYC1iiMROd01BAqdqrhgeC1dSsUG2Tl1xHpYroRwyJeLnV/bXItYz
-	 vEwj9+cbEfsNMsSOEK5xb/L9nax4itviFWOekDs1WBwrs34KWpkV0a2GlD8q11obIY
-	 zNpU3luqUVL0N/aeutkHuw6jCHLEvFP+oDYuHgUk=
+	b=w3k/jGIPVYuUibL/p2NFEpqSusy/cETgrJGrvgxRG6tnVnDZGYpuKJOWce7+MJuxu
+	 O40vtUpa3wCgdByQXiQDXGDhSyYgy/n6htD6/BaIVBX1IVNqM1aKy+NrcWY0pS5NtP
+	 /Da9TdJoDCGmNdpsbqlTsLJdVTEkHlvGbxtFFS4Y=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Shawn Shao <shawnq1@163.com>,
-	Jens Axboe <axboe@kernel.dk>
-Subject: [PATCH 7.3 038/509] io_uring: enforce task restrictions on blind MSG_RING
-Date: Thu, 10 Dec 2026 14:33:05 +0100
-Message-ID: <20261210134024.285357591@linuxfoundation.org>
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Marc Zyngier <maz@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 7.3 039/509] KVM: arm64: vgic-its: Stop the VM when handling MOVALL
+Date: Thu, 10 Dec 2026 14:33:06 +0100
+Message-ID: <20261210134024.313913876@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -67,139 +68,61 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Shawn Shao <shawnq1@163.com>
+From: Marc Zyngier <maz@kernel.org>
 
-Commit fc66b07da5f49aed1740b2007bf69e8774e17a1b upstream.
+commit b31bce255a009b17c26bcada1f23c15ebc3fbff1 upstream.
 
-IORING_REGISTER_SEND_MSG_RING executes an embedded MSG_RING SQE
-without going through normal submission. This bypasses per-task SQE
-opcode restrictions and BPF filters.
+MOVALL is a royal pain, as it requires us to iterate over all the LPIs
+and move them around if they are on the correct source vcpu, and
+requiring locking for each of them.
 
-Apply the same checks to the embedded request before sending the message.
+This locking can result in contention for vcpus that enter and exit
+the guest, and hinders forward progress. In order to make sure such
+process is not contended, just stop the VM altogether.
 
-Fixes: ed82f35b926b ("io_uring: allow registration of per-task restrictions")
-Link: https://gist.github.com/shaos26/5175f691637a55377f1ce5c1e4b57dba
-Signed-off-by: Shawn Shao <shawnq1@163.com>
-Link: https://patch.msgid.link/20261205040843.2911303-1-shawnq1@163.com
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Nobody in their right mind uses MOVALL anyway, as this is a rather
+braindead aspect of the GICv3 architecture.
+
+Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
+Tested-by: Fuad Tabba <fuad.tabba@linux.dev>
+Link: https://patch.msgid.link/20261015100539.1011760-8-maz@kernel.org
+Signed-off-by: Marc Zyngier <maz@kernel.org>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- io_uring/io_uring.c |   28 ++--------------------------
- io_uring/io_uring.h |   21 +++++++++++++++++++++
- io_uring/register.c |   21 +++++++++++++++++++++
- 3 files changed, 44 insertions(+), 26 deletions(-)
+ arch/arm64/kvm/vgic/vgic-its.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
---- a/io_uring/io_uring.c
-+++ b/io_uring/io_uring.c
-@@ -1777,31 +1777,6 @@ static void io_queue_sqe_fallback(struct
- 	}
+diff --git a/arch/arm64/kvm/vgic/vgic-its.c b/arch/arm64/kvm/vgic/vgic-its.c
+index 642dd6d0eb333..73d7aa700687d 100644
+--- a/arch/arm64/kvm/vgic/vgic-its.c
++++ b/arch/arm64/kvm/vgic/vgic-its.c
+@@ -1401,6 +1401,15 @@ static int vgic_its_cmd_handle_movall(struct kvm *kvm, struct vgic_its *its,
+ 	if (vcpu1 == vcpu2)
+ 		return 0;
+ 
++	/*
++	 * Bulk operations such as MOVALL are a pain, as they can clash
++	 * badly locking-wise with other vcpus entering and exiting the
++	 * guest, should they be affected by it. Stopping the guest is a
++	 * safer bet to ensure uncontended access and ultimately forward
++	 * progress. Yeah...
++	 */
++	kvm_arm_halt_guest(kvm);
++
+ 	xa_for_each(&dist->lpi_xa, intid, irq) {
+ 		irq = vgic_get_irq(kvm, intid);
+ 		if (!irq)
+@@ -1413,6 +1422,8 @@ static int vgic_its_cmd_handle_movall(struct kvm *kvm, struct vgic_its *its,
+ 
+ 	vgic_its_invalidate_cache(its);
+ 
++	kvm_arm_resume_guest(kvm);
++
+ 	return 0;
  }
  
--/*
-- * Check SQE restrictions (opcode and flags).
-- *
-- * Returns 'true' if SQE is allowed, 'false' otherwise.
-- */
--static inline bool io_check_restriction(struct io_ring_ctx *ctx,
--					struct io_kiocb *req,
--					unsigned int sqe_flags)
--{
--	if (!(ctx->int_flags & IO_RING_F_OP_RESTRICTED))
--		return true;
--	if (!test_bit(req->opcode, ctx->restrictions.sqe_op))
--		return false;
--
--	if ((sqe_flags & ctx->restrictions.sqe_flags_required) !=
--	    ctx->restrictions.sqe_flags_required)
--		return false;
--
--	if (sqe_flags & ~(ctx->restrictions.sqe_flags_allowed |
--			  ctx->restrictions.sqe_flags_required))
--		return false;
--
--	return true;
--}
--
- static void io_init_drain(struct io_ring_ctx *ctx)
- {
- 	struct io_kiocb *head = ctx->submit_state.link.head;
-@@ -1899,7 +1874,8 @@ static int io_init_req(struct io_ring_ct
- 		}
- 	}
- 	if (unlikely(ctx->int_flags & (IO_RING_F_OP_RESTRICTED | IO_RING_F_DRAIN_ACTIVE | IO_RING_F_DRAIN_NEXT))) {
--		if (!io_check_restriction(ctx, req, sqe_flags))
-+		if (!io_check_restriction(&ctx->restrictions, req->opcode,
-+					  sqe_flags))
- 			return io_init_fail_req(req, -EACCES);
- 		/* knock it to the slow queue path, will be drained there */
- 		if (ctx->int_flags & IO_RING_F_DRAIN_ACTIVE)
---- a/io_uring/io_uring.h
-+++ b/io_uring/io_uring.h
-@@ -216,6 +216,27 @@ bool __io_alloc_req_refill(struct io_rin
- 
- void io_activate_pollwq(struct io_ring_ctx *ctx);
- void io_restriction_clone(struct io_restriction *dst, struct io_restriction *src);
-+
-+/* Check SQE restrictions (opcode and flags). */
-+static inline bool io_check_restriction(const struct io_restriction *restrictions,
-+					u8 opcode, unsigned int sqe_flags)
-+{
-+	if (!restrictions->op_registered)
-+		return true;
-+	if (!test_bit(opcode, restrictions->sqe_op))
-+		return false;
-+
-+	if ((sqe_flags & restrictions->sqe_flags_required) !=
-+	    restrictions->sqe_flags_required)
-+		return false;
-+
-+	if (sqe_flags & ~(restrictions->sqe_flags_allowed |
-+			  restrictions->sqe_flags_required))
-+		return false;
-+
-+	return true;
-+}
-+
- void io_poison_req(struct io_kiocb *req);
- 
- static inline void io_lockdep_assert_cq_locked(struct io_ring_ctx *ctx)
---- a/io_uring/register.c
-+++ b/io_uring/register.c
-@@ -1036,7 +1036,10 @@ static int __io_uring_register(struct io
- 
- static int io_uring_register_send_msg_ring(void __user *arg, unsigned int nr_args)
- {
-+	struct io_restriction *restrictions = current->io_uring_restrict;
- 	struct io_uring_sqe sqe;
-+	struct io_kiocb req = {};
-+	int ret;
- 
- 	if (!arg || nr_args != 1)
- 		return -EINVAL;
-@@ -1048,6 +1051,24 @@ static int io_uring_register_send_msg_ri
- 	if (sqe.opcode != IORING_OP_MSG_RING)
- 		return -EINVAL;
- 
-+	if (restrictions) {
-+		/* Apply per-task SQE policy to the embedded operation. */
-+		if (!io_check_restriction(restrictions, sqe.opcode, sqe.flags))
-+			return -EACCES;
-+
-+		req.opcode = sqe.opcode;
-+		req.flags = (__force io_req_flags_t)sqe.flags;
-+		req.cqe.user_data = sqe.user_data;
-+		if (restrictions->bpf_filters) {
-+			struct io_bpf_filter __rcu **filters =
-+				restrictions->bpf_filters->filters;
-+
-+			ret = io_uring_run_bpf_filters(filters, &req);
-+			if (ret)
-+				return ret;
-+		}
-+	}
-+
- 	return io_uring_sync_msg_ring(&sqe);
- }
- 
+-- 
+2.53.0
+
 
 
