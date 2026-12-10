@@ -1,59 +1,92 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910383;
-	b=O84VNymGdjuINrFnhlUNfwFbfkI2oLI+alzsUysrSR4i1WdhI+lx1atp9yVYATVRe9Je
-	 bUvjdIIDXlhDsm6qnowrt9cLIaDW23qRMzE4/Fi2XotlLhWspdXjOpqwvnKGCC2jYgzyh
-	 DRE3kuHsUY++NMYi1gAyAFcSQYsoGPSRpzw46aKgw7i3Qbdbo8bZUWf0gdT7AZydGZUyu
-	 cLhZL5+g7+Ica2oPmKkX1zJTxu416ceOvnzVk6DwkvCm6vfwfPoHFe7DY/ha979rK6iQ6
-	 xF1+jp9YP/DfvBFaDV+C5lklJPPdOeWPGm73bbpP0VoZ2u/iIMefkMIJC/hkUJrrLeg==
+	t=1796910386;
+	b=F202Xy/15WswSJYB4/ldsJGgsD5hZeKujnwX2ihT9YAIFIU9SD1F5fnx5ovfr2TfFYLb
+	 /zQr9hudrQn8IqI06fJY79SZuqioxsMDyEF4PiLXWPn+nz5ILxkczpUkwQVitSI9oKoAM
+	 etVICQrZLOYCvFnPbPTRErVkKOfPNERASCzZMZVl8sBJvb4WB1+GhjMe79I/CZSJF7S9F
+	 NzKKkG9cpR8+TK5HYyWG2SPXK8MQTAaO7MvKpRzykomGlIzDT7yC+zSWLcP2xgGHfaKWg
+	 96EC0hZFfd5zc0CyZZfJCij60/oWAEnXUroEM5+7AJHolrAHqfFFPEknGOhxPbR/FAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910383;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910386;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=AwR38Rkd2un7NMTtx+GCSFKzUUv847ET8FowGciDzSs=;
-	b=dMsi9WXlxYj0TQ1bLqakv1+c9Vaud6muR4J0vv7noaq8r3s3g3GG9MqhDUQUxigiJNWX
-	 Bdnf6mWGtxyNDL23yKQGlDyMb2m2EC4rxWhzb3foT5xXP4H7Y/aTFPBqCW99DAzcdE48F
-	 lbaVRfgQeVu8IpFIOZzoxiBln1hsEbujcEUZB2Y0EImMSyIgKXTo1ih5IhWq/3+ZXzOa6
-	 f0U+Me7JlzuaxDIang5t+adJU3gelyliPr1n2iDgL0jn3XdR+FHe+vihGVozyBiCBc25r
-	 eFziDq8DRDnQAoXT8HZQG2DB+qexMnkNH3ay9JSQExrmv9fYNhuO2m5/3le0ymJ3psQ==
+	bh=eCU2mLAoidtJEtRFDK9+PgMw05LsUZ46lvP5tYPV1Rk=;
+	b=DwAvVI1mLProOn9Kcl642p+VK+X4HbTPKcK0SAPQ5NaCbaVyVxhg6nGFUBXZMVqKytI2
+	 1CHR0r24Bni1x2lz24myGsJl0/LniRzYZbEMXLuj32OlhH+OVOcutEsBCoNhFAFautD08
+	 LJ9bnEetUreW/Yeus+2pXvrAthtQWzLcCGqZhnIVwN9WRvXvnLlOfd0mNezznuajty0YT
+	 K6ueoMYgK3AQY1lvBMT4cz9iUSSDFARmk18BaSo7gIAGkOhy1EVe5u7gZ0LveGPtXTyGt
+	 hniFS7e24yZ57MiQF5rcxweVktFSZlDonnBIrg7irkoZURhpN1FnVfdLInijaMndcHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c9Lg8NRw;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cXAsF1wu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AAE9606A327;
-	Thu, 10 Dec 2026 13:46:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2287606A31A;
+	Thu, 10 Dec 2026 13:46:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c9Lg8NRw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7374F1F0092B;
-	Thu, 10 Dec 2026 13:46:22 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cXAsF1wu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 210521F0092B;
+	Thu, 10 Dec 2026 13:46:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910382;
-	bh=AwR38Rkd2un7NMTtx+GCSFKzUUv847ET8FowGciDzSs=;
+	s=korg; t=1796910385;
+	bh=eCU2mLAoidtJEtRFDK9+PgMw05LsUZ46lvP5tYPV1Rk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=c9Lg8NRwn4IbmFQI0ItMSIAIPA4rw7clhiNQqoUgl7nGcJ3AG5S8AKogJojve6K06
-	 mFwiFYwiClA4mGuUA9RlpfEGHZdbyb+c+J9FULyTcs4pN6uMWXArE1+J2skAcEIu82
-	 JGEHig5gnEG3UnJTwhYyDPsWZt0CqEH86cFeGO/s=
+	b=cXAsF1wuAIrr0XjxV56DP5gFxuBHI7zRIjrxr1m5Zy8YA+CjAlxrr4zXjLZ2zSThD
+	 W2SSkBzsfJpGgpF2aECClFp/uF4XXBFP11hMyLU8aOURI5mvRuHdFjrfVwrCG/YIDe
+	 tv84dxnui7MteEODeUsOztnBHPigSZtYk+UEXgCE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Shakeel Butt <shakeel.butt@linux.dev>,
+	"David Hildenbrand (Arm)" <david@kernel.org>,
 	Andrew Morton <akpm@linux-foundation.org>,
 	Chris Mason <mason@kernel.org>,
-	"Muchun Song (ByteDance)" <muchun.song@linux.dev>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	"Harry Yoo (Meta)" <harry@kernel.org>,
-	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
-	David Hildenbrand <david@kernel.org>,
-	Michal Hocko <mhocko@kernel.org>,
-	Roman Gushchin <roman.gushchin@linux.dev>
-Subject: [PATCH 7.3 093/509] memcg: flush nr_charged_bytes when the obj stock trylock fails
-Date: Thu, 10 Dec 2026 14:34:00 +0100
-Message-ID: <20261210134025.835003488@linuxfoundation.org>
+	Muchun Song <muchun.song@linux.dev>,
+	"Gregory Price (Meta)" <gourry@gourry.net>,
+	"Oscar Salvador (SUSE)" <osalvador@kernel.org>,
+	Oscar Salvador <osalvador@suse.de>,
+	Naoya Horiguchi <nao.horiguchi@gmail.com>,
+	Mel Gorman <mgorman@suse.de>,
+	Andy Whitcroft <apw@canonical.com>,
+	Miaohe Lin <linmiaohe@huawei.com>,
+	Michal Hocko <mhocko@suse.com>,
+	Rik van Riel <riel@surriel.com>,
+	Hugh Dickins <hughd@google.com>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Vivek Kasireddy <vivek.kasireddy@intel.com>,
+	Dave Airlie <airlied@redhat.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Peter Xu <peterx@redhat.com>,
+	Breno Leitao <leitao@debian.org>,
+	Will Deacon <will@kernel.org>,
+	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Gerd Hoffmann <kraxel@redhat.com>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Daehyeon Ko <4ncienth@gmail.com>,
+	luojiajun <luojiajun3@huawei.com>,
+	Ackerley Tng <ackerleytng@google.com>
+Subject: [PATCH 7.3 094/509] mm/hugetlb: fix mremap() racing with page migration
+Date: Thu, 10 Dec 2026 14:34:01 +0100
+Message-ID: <20261210134025.861269148@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -75,56 +108,148 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Shakeel Butt <shakeel.butt@linux.dev>
+From: David Hildenbrand (Arm) <david@kernel.org>
 
-commit 391f7207cb876b1f68368f2f7aed5abfb242a5ea upstream.
+commit 39e0ae8bf7291d0ab46b2323acb927dd132ce6ca upstream.
 
-When interrupt code, such as an RCU callback in softirq, runs on top of a
-task that holds the obj stock lock, its trylock fails and the bytes go to
-objcg->nr_charged_bytes.  Nothing empties that counter while every CPU
-using the objcg keeps it in its stock, so it can grow without limit.
+Migration of anon hugetlb folios walks the anon_vma, so the file's
+i_mmap_rwsem does not serialize it against move_hugetlb_page_tables().
 
-Users see memory.current and the "kernel" field of memory.stat keep
-growing while the cgroup's real usage does not.  With memory.high or
-memory.max set, the cgroup is reclaimed, throttled or even OOM-killed for
-memory it does not use.  The counter is 32-bit, so after 4 GiB it wraps,
-and those 4 GiB stay charged to the cgroup and its ancestors until reboot,
-even after the cgroup is removed.
+There are various issues with that. Most importantly, move_huge_pte()
+releases both page table locks before the TLB is flushed. Migration can
+then find the destination entry and finish migration, reusing the old
+folio while the TLB still has entries cached.
 
-Fix it by uncharging the whole pages in nr_charged_bytes whenever the
-trylock fails.
+Hold the anon_vma write lock across the move and the final TLB flush.
+This also prevents concurrent rmap walks from missing entries moved
+during rollback.
 
-Link: https://patch.msgid.link/20261112013220.4064478-1-shakeel.butt@linux.dev
-Fixes: 200577f69f29 ("memcg: objcg stock trylock without irq disabling")
-Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
+When we must allocate a destination page table, flush the TLB before
+dropping the anon_vma lock, then reacquire it after allocation.
+
+Dropping the lock only works around lockdep: hugetlb folios are not
+reclaimed or migrated by allocation compaction, but their anon_vmas
+share the lock class used by ordinary anonymous memory. Having a
+separate lock class for hugetlb's anon_vma (like already done for
+i_mmap_rwsem via hugetlbfs_i_mmap_rwsem_key) requires more thought.
+
+There is a concern that this can block page migration of anonymous
+folios quite a while ... which is not really different to what happens
+to page-cache folios today. If ever a problem, we can temporarily
+release the lock.
+
+So let's keep it simple for now.
+
+It is a shame that hugetlb has to implement everything core-mm implements
+in a different way that just screams for problems.
+
+Link: https://patch.msgid.link/20261116-fixes_hugetlb-v2-6-4dd9e94ea9ac@kernel.org
+Fixes: 550a7d60bd5e ("mm, hugepages: add mremap() support for hugepage backed vma")
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Reported-by: Chris Mason <mason@kernel.org>
-Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
-Reviewed-by: Johannes Weiner <hannes@cmpxchg.org>
-Reviewed-by: Harry Yoo (Meta) <harry@kernel.org>
-Acked-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Michal Hocko <mhocko@kernel.org>
-Cc: Roman Gushchin <roman.gushchin@linux.dev>
+Acked-by: Muchun Song <muchun.song@linux.dev>
+Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+  Link: https://lore.kernel.org/179490494079.482102.4618915344813254218.b4-reply@b4
+Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
+Acked-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
+Cc: Oscar Salvador <osalvador@suse.de>
+Cc: Naoya Horiguchi <nao.horiguchi@gmail.com>
+Cc: Mel Gorman <mgorman@suse.de>
+Cc: Andy Whitcroft <apw@canonical.com>
+Cc: Miaohe Lin <linmiaohe@huawei.com>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: Rik van Riel <riel@surriel.com>
+Cc: Hugh Dickins <hughd@google.com>
+Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
+Cc: Vivek Kasireddy <vivek.kasireddy@intel.com>
+Cc: Dave Airlie <airlied@redhat.com>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Suren Baghdasaryan <surenb@google.com>
+Cc: Jonathan Corbet <corbet@lwn.net>
+Cc: Shuah Khan <skhan@linuxfoundation.org>
+Cc: Randy Dunlap <rdunlap@infradead.org>
+Cc: Peter Xu <peterx@redhat.com>
+Cc: Breno Leitao <leitao@debian.org>
+Cc: Will Deacon <will@kernel.org>
+Cc: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+Cc: Nicholas Piggin <npiggin@gmail.com>
+Cc: Peter Zijlstra <peterz@infradead.org>
+Cc: Heiko Carstens <hca@linux.ibm.com>
+Cc: Vasily Gorbik <gor@linux.ibm.com>
+Cc: Alexander Gordeev <agordeev@linux.ibm.com>
+Cc: Christian Borntraeger <borntraeger@linux.ibm.com>
+Cc: Sven Schnelle <svens@linux.ibm.com>
+Cc: Arnd Bergmann <arnd@arndb.de>
+Cc: Gerd Hoffmann <kraxel@redhat.com>
+Cc: Josef Bacik <josef@toxicpanda.com>
+Cc: Daehyeon Ko <4ncienth@gmail.com>
+Cc: luojiajun <luojiajun3@huawei.com>
+Cc: Ackerley Tng <ackerleytng@google.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 
- mm/memcontrol.c |    2 ++
- 1 file changed, 2 insertions(+)
+ mm/hugetlb.c |   21 ++++++++++++++++++++-
+ 1 file changed, 20 insertions(+), 1 deletion(-)
 ---
- mm/memcontrol.c |    2 ++
- 1 file changed, 2 insertions(+)
+ mm/hugetlb.c |   21 ++++++++++++++++++++-
+ 1 file changed, 20 insertions(+), 1 deletion(-)
 
---- a/mm/memcontrol.c
-+++ b/mm/memcontrol.c
-@@ -3481,6 +3481,8 @@ static void __refill_obj_stock(struct ob
- 	int i, slot = -1, empty_slot = -1;
+--- a/mm/hugetlb.c
++++ b/mm/hugetlb.c
+@@ -5166,6 +5166,7 @@ unsigned long move_hugetlb_page_tables(s
+ {
+ 	struct hstate *h = hstate_vma(vma);
+ 	struct address_space *mapping = vma->vm_file->f_mapping;
++	struct anon_vma *anon_vma = vma->anon_vma;
+ 	unsigned long sz = huge_page_size(h);
+ 	struct mm_struct *mm = vma->vm_mm;
+ 	unsigned long old_end = old_addr + len;
+@@ -5189,6 +5190,8 @@ unsigned long move_hugetlb_page_tables(s
+ 	/* Prevent race with file truncation */
+ 	hugetlb_vma_lock_write(vma);
+ 	i_mmap_lock_write(mapping);
++	if (anon_vma)
++		anon_vma_lock_write(anon_vma);
+ 	for (; old_addr < old_end; old_addr += sz, new_addr += sz) {
+ 		const unsigned long offset_to_last_entry =
+ 			(old_addr | last_addr_mask) - old_addr;
+@@ -5228,7 +5231,20 @@ unsigned long move_hugetlb_page_tables(s
+ 			continue;
+ 		}
  
- 	if (!stock) {
-+		nr_bytes += atomic_read(&objcg->nr_charged_bytes)
-+			? atomic_xchg(&objcg->nr_charged_bytes, 0) : 0;
- 		nr_pages = nr_bytes >> PAGE_SHIFT;
- 		nr_bytes = nr_bytes & (PAGE_SIZE - 1);
- 		atomic_add(nr_bytes, &objcg->nr_charged_bytes);
+-		dst_pte = huge_pte_alloc(mm, new_vma, new_addr, sz);
++		dst_pte = hugetlb_walk(new_vma, new_addr, sz);
++		if (!dst_pte) {
++			/*
++			 * We can allocate memory under anon_vma lock with hugetlb,
++			 * but lockdep does not know about that. So for now we simply
++			 * flush the TLB and temporarily drop the lock.
++			 */
++			tlb_flush_mmu_tlbonly(&tlb);
++			if (anon_vma)
++				anon_vma_unlock_write(anon_vma);
++			dst_pte = huge_pte_alloc(mm, new_vma, new_addr, sz);
++			if (anon_vma)
++				anon_vma_lock_write(anon_vma);
++		}
+ 		if (!dst_pte)
+ 			break;
+ 
+@@ -5236,7 +5252,10 @@ unsigned long move_hugetlb_page_tables(s
+ 		tlb_remove_huge_tlb_entry(h, &tlb, src_pte, old_addr);
+ 	}
+ 
++	/* Flush pending moves before allowing migration to walk the entries. */
+ 	tlb_flush_mmu_tlbonly(&tlb);
++	if (anon_vma)
++		anon_vma_unlock_write(anon_vma);
+ 	huge_pmd_unshare_flush(&tlb, vma);
+ 
+ 	mmu_notifier_invalidate_range_end(&range);
 
 
