@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916678;
-	b=wi8RG8cBCCjpuRQf1hEcqX/kDoH5q/daqCsGVqXZpElgQZlIYLbfhYnttvZJURhT8j8A
-	 SrbArHSfYNlKxJsaWenmUmScgRA1X3FQyHyt1BTbgVMPv+TgF3zNp8A86V3C95Udt24Gd
-	 hghWg7E/XeQgeY+1lZLY+vfQj08aNMRwpE/+emOPDMjf/3UC9TnSLe9wUTQm7we/bHt8H
-	 WVgRr33rZ/3ISXMO9XBgg7Fqc8cYmmdQuOsr08jyyslYUZWx9695Uiw891/viaX6VV4Nt
-	 ZQl7pwCMtYWLwW2FuqAL8ZKAdStoXjI9Nt3gGGxyy2k7hdcahVSwFqlDa4nUIb1i/BA==
+	t=1796916681;
+	b=b+/bPDa3ugWpUDDQPY1fSfCjYSqEgy+2BY0G6R4efIcA5Z8C08Fs5exLuxxwdA0cNHH0
+	 hyvII2vkddiXKqpKrAyX9vhwJzVb4HRASfuVCJH6n13fw0jPgzE/HG0o4+im15roLNVt9
+	 bdyZog/dpyXHTM/ur/AmfuszOAFx00Nu6MxJxwb3suRnool1Vr/lY4HMtjmXInsNDXkp7
+	 YcrZiApTO8yxAyuPfCDHJepqkACL7bM7/88+MpML2hFmA5BJQpr9nxa1X5USQvNY0Wg/O
+	 Rw3EZ8jsXrlV8UftOlbCf4LMpEWB3CCyr4BcfA9Mh22HjzuiqlXLg9ujFy+f3b92YcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916678;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916681;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Ot2IPi9uzVA6OqxvFB+3oT2pJMGhkrAzYi4WVxzrahE=;
-	b=KZIED8falW++Z9oEMdo8Acwci/gY/4pMuiIBILNxJvMQnGSUq3E4medPoyrpM4mXZkwU
-	 0+ySBHBV96La6T45pfABrZeMw73kCPbi+7gxubF5j3C/cqCOFrUE7zljo0WatYDSnG39E
-	 +SSZVAM9PTfLvLt7KLf/VtZXRvktRNMsZC46kmSVkYIaihsPAD4FnJpVk1YeFLZXKT5EY
-	 ZHm828OrraGF3Dd5KB4LxWR85XyosyIJfAj9GmeXWnrI9Nmbmvyx83RqrlPdwZUTF+JWp
-	 UPnzTYn4t+ZCWYROIT8luCbTy6igDYON1xcQIXxHRNAlGvnqE20UVn2CW9zvHzGBtVw==
+	bh=9y+1Nw+oJ4SatwnbBlq2lVUaZhJ3eBHW+Z+FU+AGUqk=;
+	b=zWocRHRCmZ+koK54c4sW0inoPFLH3rSxfiCSgtPxebv8txeaQkJmyzfvXGAmTSX7a5Be
+	 Owe553hlIf4vHccIM3kpIPZV2zDfO0w1wqflBzxwECVWrWIP+4znJ7zBcdXcbB8oyjJS9
+	 dLLnlqyssl04ywhUBGpIMAmuMzdZlxJ6r/JBs62WAjoLsIY67KQOkYTKX2UAo/dtlW/mu
+	 GiWmXLDAHLvAbf8I/NCBXFh71goWOEG1Djz8Gq8yCsk4AUniLKlJ6GFvXC+b7qu+Gz6W3
+	 PUcBaeZTCI2ClXW9wNI8fHV2pjG2e9gllo7d8bPZd2UbE1gmjqp5Q+6FXF0LLKDl11w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="oJib/q/q";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qWApCn7a;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C785606A331;
-	Thu, 10 Dec 2026 15:31:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 561FE606A325;
+	Thu, 10 Dec 2026 15:31:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oJib/q/q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7842C1F00936;
-	Thu, 10 Dec 2026 15:31:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qWApCn7a
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5FF4B1F00A04;
+	Thu, 10 Dec 2026 15:31:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916678;
-	bh=Ot2IPi9uzVA6OqxvFB+3oT2pJMGhkrAzYi4WVxzrahE=;
+	s=korg; t=1796916680;
+	bh=9y+1Nw+oJ4SatwnbBlq2lVUaZhJ3eBHW+Z+FU+AGUqk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oJib/q/qsugxWAcfDX0RqBHwO4LLunRqFOkz53GYc4a19sDuLDLXb/LiJG+a0igix
-	 HG0SHs33MuQwqdZjqUgUkdUCRjxw2AEhnK3Tj7xwnbNMBwWrHaehzH33xwPklXRPym
-	 9jWHxCW3fuwNwk23v+JAejaUlXBVOnVtUDyhpjYY=
+	b=qWApCn7aiJqqPIo5mWpv5pVmsO4fOym/7+sNSY4OCJBltstfQzDOhsSF1RYjEbJUD
+	 r8rkFYVgZwWBoc29XkKIb1+37aSi7x3A/SlI2nHWhs0NJ8CnJUgWSHybEriwRJcYl/
+	 PN9SYqp/IgxayW7eflaIopB0Uono7LECzwqAi42s=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chengfeng Ye <nicoyip.dev@gmail.com>,
+	Yiran Qiu <eritque-arcus@ikuyo.dev>,
 	Pablo Neira Ayuso <pablo@netfilter.org>
-Subject: [PATCH 6.6 460/502] netfilter: conntrack: wait for RCU readers before freeing the hash
-Date: Thu, 10 Dec 2026 14:40:08 +0100
-Message-ID: <20261210134035.305008929@linuxfoundation.org>
+Subject: [PATCH 6.6 461/502] netfilter: conntrack: skip unconfirmed entries in /proc/net/nf_conntrack
+Date: Thu, 10 Dec 2026 14:40:09 +0100
+Message-ID: <20261210134035.330914121@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -67,65 +67,62 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chengfeng Ye <nicoyip.dev@gmail.com>
+From: Yiran Qiu <eritque-arcus@ikuyo.dev>
 
-commit 46a9489976c3f23338e140608c0eb2db877d7df7 upstream.
+commit 09ef4f3696ff1ef50ff5fcf521ac33a7d4317246 upstream.
 
-nf_ct_get_tuple_skb() calls into conntrack under rcu_read_lock() without
-holding a module reference. CAKE can use this hook to look up a packet
-without an attached conntrack, even during nf_conntrack module teardown.
+ct_seq_show() takes a reference on a conntrack it found by a lockless
+walk of the hash table, but never checks that the conntrack is
+confirmed.  nf_conntrack is SLAB_TYPESAFE_BY_RCU, so between
+ct_get_next() and refcount_inc_not_zero() the entry can be freed and
+its slot reused by init_conntrack() for a new, unconfirmed conntrack.
+The increment then succeeds and the dump prints a conntrack that is not
+in any table.  nf_ct_key_equal(), gc_worker_skip_ct() and early_drop()
+reject unconfirmed entries for this reason.
 
-nf_conntrack_cleanup_end() clears nf_ct_hook but frees nf_conntrack_hash
-without waiting for existing readers. The grace period in per-net cleanup
-runs while the hook is still published, so a later reader can race as
-follows:
+Since commit 2ad9d7747c10 ("netfilter: conntrack: free extension area
+immediately") this is also a use-after-free.  An unconfirmed conntrack
+can still grow its extension area, for example when an nft ct helper
+object attaches a helper, and nf_ct_ext_add() then frees the old
+ct->ext through krealloc().  seq_print_acct() and ct_show_delta_time()
+read ct->ext without a lock, so the dump can read the freed buffer and
+print what it finds there as counters or a time delta.
 
-  CPU 0 (packet path)                 CPU 1 (module teardown)
-  rcu_read_lock()
-  ct_hook = rcu_dereference(nf_ct_hook)
-                                     RCU_INIT_POINTER(nf_ct_hook, NULL)
-                                     kvfree(nf_conntrack_hash)
-  ct_hook->get_tuple_skb()
-    nf_conntrack_find_get()
-      access freed hash bucket
-  rcu_read_unlock()
+Skip entries that are not confirmed.
 
-The same missing grace period affects initialization failure after
-nf_conntrack_init_end() publishes the hook. During module teardown,
-KASAN reported:
+Found with afb-afl, an LLM-driven kernel audit/repro pipeline; the fix
+and this changelog were also drafted with LLM assistance.  Reproduced
+on a KASAN build of mainline (v7.4-rc3+) that carried timing counters
+in ct_seq_show() (two ktime_get() per entry) but no added delay: an
+unprivileged user in its own user and network namespace churns UDP
+flows through an nft ct helper object while reading
+/proc/net/nf_conntrack, and KASAN reported a slab-use-after-free in
+ct_seq_show() after 9 and 41 minutes in two runs.  The same build with
+this patch ran the reproducer for 60 minutes with no report.  With only
+this patch applied to a KASAN build, the conntrack_resize.sh selftest,
+which compares /proc/net/nf_conntrack with ctnetlink dumps, passed in
+three runs.
 
-  BUG: KASAN: vmalloc-out-of-bounds in __nf_conntrack_find_get.isra.0
-  Read of size 8 at addr ffffc900012e2ae0 by task poc/90
-  Call Trace:
-   __nf_conntrack_find_get.isra.0+0xf87/0x10c0 [nf_conntrack]
-   nf_conntrack_get_tuple_skb+0x255/0x400 [nf_conntrack]
-   nf_ct_get_tuple_skb+0x75/0xb0
-   cake_hash+0xfdb/0x1e10
-   cake_enqueue+0x5cd/0x36e0
-   dev_qdisc_enqueue+0x40/0x170
-   __dev_queue_xmit+0x1e90/0x3110
-
-Wait for an RCU grace period after clearing nf_ct_hook, before releasing
-the hash table and the remaining conntrack resources.
-
-Fixes: b60a60405fb9 ("netfilter: Add nf_ct_get_tuple_skb global lookup function")
+Fixes: ea781f197d6a ("netfilter: nf_conntrack: use SLAB_DESTROY_BY_RCU and get rid of call_rcu()")
 Cc: stable@vger.kernel.org
-Signed-off-by: Chengfeng Ye <nicoyip.dev@gmail.com>
+Signed-off-by: Yiran Qiu <eritque-arcus@ikuyo.dev>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/netfilter/nf_conntrack_core.c |    1 +
- 1 file changed, 1 insertion(+)
+ net/netfilter/nf_conntrack_standalone.c |    3 +++
+ 1 file changed, 3 insertions(+)
 
---- a/net/netfilter/nf_conntrack_core.c
-+++ b/net/netfilter/nf_conntrack_core.c
-@@ -2505,6 +2505,7 @@ void nf_conntrack_cleanup_start(void)
- void nf_conntrack_cleanup_end(void)
- {
- 	RCU_INIT_POINTER(nf_ct_hook, NULL);
-+	synchronize_rcu();
- 	cancel_delayed_work_sync(&conntrack_gc_work.dwork);
- 	kvfree(nf_conntrack_hash);
+--- a/net/netfilter/nf_conntrack_standalone.c
++++ b/net/netfilter/nf_conntrack_standalone.c
+@@ -304,6 +304,9 @@ static int ct_seq_show(struct seq_file *
+ 	/* load ->status after refcount increase */
+ 	smp_acquire__after_ctrl_dep();
  
++	if (!nf_ct_is_confirmed(ct))
++		goto release;
++
+ 	if (nf_ct_should_gc(ct)) {
+ 		nf_ct_kill(ct);
+ 		goto release;
 
 
