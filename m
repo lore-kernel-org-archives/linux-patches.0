@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917969;
-	b=PzwvIWsdqLWMAsrK4ZGLXX17/zkHFqa7Ta2l/vi/hRdupuLuCKd6f+qu3cDZNgS0h4+V
-	 z/xl4wrn0S4lFV61Ik8jaO+wZhR3JlcHBo4oS0ls+aqoPktcfgLlvsVx53VQnuPUeMuOA
-	 6GRy5vhZvPtqxc9mxFYqh1AXhElePjtNRQyG2MaqiuRZlSja0l1TzX/3fqsFj0LHzYSBo
-	 VKON6gpUr/MkCBuLW9C7XnuX/nGpa/NSns9qABwEugtwepqLx162IJRWKavo3L9KlBEyF
-	 Zoe58akWA/liGOoU+o++hPA7Ofj1apBdzrLzytvJwvzdDRpRfXCBFR1DJilZ/lH+AhQ==
+	t=1796917972;
+	b=qIOv5JsjDfr7EHEU1jiD8HRRse52iwUKjZUzG5x/xIuCvAH4xUfXXS2cEYI1z9VijRmU
+	 DYHJ5yCMP/Gd06CHMW8DWWERL1iviAJrZw3BA4XU1OE57DekGSCUQu1Za7f+DkJSUUBv7
+	 WqYbcPIDDueTzMU4IakYSKGL7UFDsMAXY3twbLbeN+9X3zH3amal7k46EmUNPA20fbC0W
+	 Ox3g2KR0Eh1ZoWElGC3iNy1FaTNwsqytvp2zrZ0nF8GGDdk0Tlnl7+RFJH79hs8BcZfSf
+	 bejAMds1/nPFrL0PHgeCXnkdqum35VwimjNj5FNk4zbzf9TBskpgsouCLVQ7/gxCF0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917969;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917972;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=/e2Nm8w7t9hOsYAmcuevuKEBHOapU85u7dDNwx0pcIg=;
-	b=rnyvXlttva1LpaFUh7KUHj0h/qUzifohjmEnezp4H1lLyCG7wtD36j7y83DJrldCJEWi
-	 FUNSN0C1sTCDJ3txrW7hidMUFucdl2jrnWjuh1ADNRgaHyYDIFvaMMOUPwWJGtqlPLJcl
-	 pIm3d8AZ/KNHcJQ048oyhqU/3QtD8SlffdZTAXDe5107nxyE+nNNol0In7T7wJOuMwjtZ
-	 y4ViESAH3NJbk4MHR3OR/Of2kru8HRpdReis26d68GiD4VP6m113bt+R5ChTa2HtXTvIi
-	 NqU5Z28+RAOQq3KDa/7NGZ2V1L90hIXYvjpNRbirDLNz7TI5gvQIxTm33NOrggPAmpQ==
+	bh=hoim/59b05fgxSIow283jTRkYU1/8rogC1mCfTAX/hE=;
+	b=UlB7E0mgzmrVI5ZM4VPNv4q71NHr44re0t+0G05Fns8vIB8hx27h6TTiHpARw9yKDGJa
+	 4O83TpNJdJ0Vxe9gxvHX6sSicAqxquRHdpgdXBNoaw450mDvwavLEndPed0kIgctSTnIn
+	 Pv1s1wJ8GVRmgqzTO7YcQQWeN6w9Qm0o6XM+3zNpM/YADqnDLxeOpIWhS8ej/JVrPr8Ei
+	 B+gTibzyZnHPjGh5o+obPWDDhjS2QcmVA3WQt1CGSJoHzr3ach1ThU27RQrmmfHngcJf7
+	 yzmKewEoWXm7vpEMpF+zvnP1FZvPJkkd2ITr3NQ5XdlO+q8wIsNHC8bDGll6hj88hYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dmHX8Jhy;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=G5IuT+sw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBF0B606A325;
-	Thu, 10 Dec 2026 15:52:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41A0E606A31A;
+	Thu, 10 Dec 2026 15:52:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dmHX8Jhy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C332C1F0092B;
-	Thu, 10 Dec 2026 15:52:48 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=G5IuT+sw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 911A21F0092B;
+	Thu, 10 Dec 2026 15:52:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917969;
-	bh=/e2Nm8w7t9hOsYAmcuevuKEBHOapU85u7dDNwx0pcIg=;
+	s=korg; t=1796917972;
+	bh=hoim/59b05fgxSIow283jTRkYU1/8rogC1mCfTAX/hE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dmHX8Jhy/tOwxVN5/YJDzdREAMc/Tpi5CtWCmne/JF29c8SOgcfcJuCbPHoA9Qh16
-	 uyYCU0+EQMaLZ+O5IQ9fPsjxYlEnM9LYYSGC3QFVhm12lKwfpnpRzl4Crr5B9ePqp4
-	 JBuITdALuMy3/2c7e+iK/5BnwboU20Z0REmh8wgA=
+	b=G5IuT+swBR55f7ytOX3AFFXb5ZOuEe++3Kk5z9/hdWAAMMHEg+pAXTC22rCUGZ78H
+	 hloCo4U89kcN3OghlLpbMIeAjb+mybiup1tpYLtnNCsBzy8NsDpg6eIxSjkz4lzN29
+	 zau9IUFgv6rcNgP69P8Jd5Y+TaFEoqI7oFKD78jI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>
-Subject: [PATCH 6.1 418/443] mptcp: do not use a raised snd_wnd for the send window
-Date: Thu, 10 Dec 2026 14:40:21 +0100
-Message-ID: <20261210134031.185351214@linuxfoundation.org>
+Subject: [PATCH 6.1 419/443] mptcp: dont send a FIN before the pending data on fallback
+Date: Thu, 10 Dec 2026 14:40:22 +0100
+Message-ID: <20261210134031.214089291@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -69,92 +69,66 @@ Content-Transfer-Encoding: 8bit
 
 From: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 
-commit ec7cb74c1a7e6c81d8647f73be2b711b5fc1a7a4 upstream.
+commit d0e88ecfae68043ac9ed2c6991f001830af7ebdd upstream.
 
-ack_update_msk() sets the right edge of the MPTCP send window from the
-DATA_ACK and tcp_sk(ssk)->snd_wnd, but this is not always what the peer
-announced: mptcp_check_allowed_size() raises it to
-window_end - data_seq, so that TCP lets through what the MPTCP-level
-window allows.
+When an MPTCP connection falls back to TCP after having been shut down,
+the data that is still in the write queue of the MPTCP socket is lost:
+a FIN is sent at fallback time, and this data cannot be sent after it.
+This can happen with TCP Fast Open (TFO), when a server writes data and
+shuts the connection down before the third ACK, and this ACK has no
+MPTCP options.
 
-That is fine for new data. For data sent again, data_seq can be below
-snd_una, and snd_wnd ends up too large by the difference. TCP only
-overwrites it when an ACK moves things forward on this subflow, see
-tcp_may_update_window(). If a DATA_ACK moved by another subflow comes in
-on this subflow before that, wnd_end goes past what the peer offered. It
-only moves forward, so it stays there.
+When the MPTCP socket has been shut down, mptcp_try_fallback() also
+shuts the subflow down: if the DATA_FIN had already been sent, nothing
+would send a FIN on this subflow otherwise. The commit introducing this
+only considered the case where all the data had already been pushed to
+the subflow.
 
-The sender then transmits data beyond the peer's window: the peer drops
-it (MPTCP_MIB_NODSSWINDOW) after TCP acked it, and only an MPTCP-level
-retransmission can recover it, which raises snd_wnd again. The
-connection can then stay stuck at a low rate for several seconds, with
-nothing in flight on any subflow.
+The fix used here is to only shut the subflow down at fallback time if
+no new data is pending, i.e. if all the data before the DATA_FIN has
+already been sent. Otherwise, mptcp_check_send_data_fin() will do it
+once this data has been pushed, e.g. by the previous commit. Pending
+data that has been reinjected, e.g. after the failure of another
+subflow, is not new: it is already in this subflow.
 
-This raise has been added by commit b713d0067574 ("mptcp: really share
-subflow snd_wnd"), but snd_wnd could already be too large before: when
-nothing moves at the TCP level, tcp_may_update_window() ignores a lower
-non-zero window, while the peer can announce one with a DATA_ACK that
-moved, keeping the same right edge.
+This issue has been found by an AI code review agent, while reviewing
+the code of the previous commit, and confirmed with a new Packetdrill
+test, where the server writes data and shuts the connection down before
+the third ACK, from which the MPTCP options are removed. Without this
+patch, a FIN was sent right after this ACK, and the data was never
+sent:
 
-Use the window announced in the packet carrying the DATA_ACK instead.
+  inbound injected packet:  0.240127 . 501:501(0) ack 4103187975 win 450
+  outbound sniffed packet:  0.240207 F. 4103187975:4103187975(0) ack 501 win 1050
+  outbound sniffed packet:  1.347800 F. 4103187975:4103187975(0) ack 501 win 1050
+  outbound sniffed packet:  2.499829 F. 4103187975:4103187975(0) ack 501 win 1050
+  outbound sniffed packet:  4.739843 F. 4103187975:4103187975(0) ack 501 win 1050
+  server-tfo-fallback-shutdown-before-3rd-ack.pkt:27: error handling packet: Timed out waiting for packet
 
-In my case with BBR, a small TCP rmem, and a second path with a much
-higher latency, a lower throughput and some losses, this small change
-can double the throughput in the worst cases.
-
-The issue has been reproduced with a new Packetdrill test, on a single
-subflow: the data is acked by TCP, then by MPTCP with a lower window,
-keeping the same right edge. Without this patch, the 2000 bytes written
-next were sent, instead of the 1280 bytes up to this right edge:
-
-  dss_dack_window_server.pkt:23: error handling packet: live packet payload: expected 1280 bytes vs actual 2000 bytes
-
-Fixes: 6f8a612a33e4 ("mptcp: keep track of advertised windows right edge")
+Fixes: d51991e2e314 ("mptcp: fix shutdown vs fallback race")
 Cc: stable@vger.kernel.org
 Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Link: https://patch.msgid.link/20261116-net-mptcp-misc-fixes-7-4-rc4-v1-1-bf7656de653e@kernel.org
+Link: https://patch.msgid.link/20261116-net-mptcp-misc-fixes-7-4-rc4-v1-6-bf7656de653e@kernel.org
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/mptcp/options.c |   11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ net/mptcp/protocol.h |    6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
---- a/net/mptcp/options.c
-+++ b/net/mptcp/options.c
-@@ -1140,9 +1140,11 @@ static void rwin_update(struct mptcp_soc
+--- a/net/mptcp/protocol.h
++++ b/net/mptcp/protocol.h
+@@ -1038,7 +1038,11 @@ static inline bool mptcp_try_fallback(st
+ 	msk = mptcp_sk(sk);
+ 	if (!__mptcp_try_fallback(msk))
+ 		return false;
+-	if (READ_ONCE(msk->snd_data_fin_enable) && !(ssk->sk_shutdown & SEND_SHUTDOWN)) {
++
++	/* no FIN before new data: see mptcp_check_send_data_fin() */
++	if (READ_ONCE(msk->snd_data_fin_enable) &&
++	    !before64(READ_ONCE(msk->snd_nxt) + 1, READ_ONCE(msk->write_seq)) &&
++	    !(ssk->sk_shutdown & SEND_SHUTDOWN)) {
+ 		gfp_t saved_allocation = ssk->sk_allocation;
  
- static void ack_update_msk(struct mptcp_sock *msk,
- 			   struct sock *ssk,
-+			   const struct sk_buff *skb,
- 			   struct mptcp_options_received *mp_opt)
- {
- 	u64 new_wnd_end, new_snd_una, old_snd_una;
-+	u32 win = ntohs(tcp_hdr(skb)->window);
- 	struct sock *sk = (struct sock *)msk;
- 	u64 snd_nxt;
- 
-@@ -1163,7 +1165,12 @@ static void ack_update_msk(struct mptcp_
- 		     after64(new_snd_una, snd_nxt)))
- 		new_snd_una = old_snd_una;
- 
--	new_wnd_end = new_snd_una + tcp_sk(ssk)->snd_wnd;
-+	/* What the peer announced: tcp_sk(ssk)->snd_wnd can be larger, see
-+	 * mptcp_check_allowed_size(), and is not always updated.
-+	 */
-+	if (likely(!tcp_hdr(skb)->syn))
-+		win <<= tcp_sk(ssk)->rx_opt.snd_wscale;
-+	new_wnd_end = new_snd_una + win;
- 
- 	if (after64(new_wnd_end, msk->wnd_end))
- 		msk->wnd_end = new_wnd_end;
-@@ -1301,7 +1308,7 @@ bool mptcp_incoming_options(struct sock
- 	 * monodirectional flows will stuck
- 	 */
- 	if (mp_opt.use_ack)
--		ack_update_msk(msk, sk, &mp_opt);
-+		ack_update_msk(msk, sk, skb, &mp_opt);
- 	rwin_update(msk, sk, skb);
- 
- 	/* Zero-data-length packets are dropped by the caller and not
+ 		/* we are in a atomic (BH) scope, override ssk default for data
 
 
