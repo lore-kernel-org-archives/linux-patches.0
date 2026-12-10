@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912559;
-	b=3s+lUWpeyKpTUsDkR09O9TW4N5FBMn6iamwpw5JxoUZXm23VZuv55KDIE3UETQOft81s
-	 UEd5wWlQjxI2fP0D81pK0X/m+T7/eNAw6K1jMFNn0TUbh4bc3H4YfGkvlQPClZ1dAiH54
-	 APpQafZ7rtrXQot3SbD1LbFLRaeP9+C8FFYQWwTtvRNmRnSKhPMDqo7xYFRXGe9SSzZY0
-	 oJ5CYvUq9xDaSUwtT4htmLvXM+OowgY+IlFU5gkMnaGFvQgz+GZ1jOhf8yJvxkC2k1Awf
-	 4AoWJCZjiLxC7Mt72CRZqQ2eJZ8I0M6z0xiZZgEFJqd8WoO0NQYbm+u1WM/gvXhC5Uw==
+	t=1796912561;
+	b=Xlw6HONYLTia8ojYi186/rwup2LePxKDvnXD4oGupUo+FejQ7XNaonYzEYKBq3CkfRze
+	 1ndoLTF4WajT3VdXvWSNefKGunFFpRRsncxxGXEouX5698fdZwCihwwPKHe+SfeLY5L9r
+	 0Ad55QYEWKzGPCA17mIDYT9JXiRvYSsHdYs9GIh1nJhI6jeNubquQsOBigJ9fVGmx2xx9
+	 f8+Z5DP9crg9evBZGUaSOXb+FNso80NAjyG8Lv7t3P+O3zjqpeDcr0fAovAxSQum2ooyi
+	 Wne1Zc4pGImp2xB3sUCWp7uFSlxY1xiFhY7QaU/wsswDUOUfcN0UWw6+CztegcfQLGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912559;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912561;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=j2NmoSV6ANbCHRJnE62X/GP0lJ/x6IpPLx1ypVFmUcE=;
-	b=uKykecGY0Mi0bFyJ0JUJoyu9T7/Cs/mUexv0Gu1hRqYjm6BdzBYiJ7j4d3SikbYshVh8
-	 gFJsurGwV7tjTx4bUacO1R27nk47kdnMTvFvu/vJ79seEjC2DCQZZQkpiksMXElJnkX8A
-	 npRh0bJoKkyP4N4SkHY5ZUNSxUIi8akmDcxHCN8cl9Gs8/1xTCzrb0gKt02DTk3xa8qwN
-	 TfTsugUJ555Snd75LSUxrBru9zd2EstyJPRsa3E9LZ3AouJaFqjD6o/0248aaEE2kNEdI
-	 TGfJPfkE2WCUDKwDDTlpevNtsAyf5SQbYLUZUNHM9V7OOg9GvHEfWai6+P2Zhf1uSJw==
+	bh=ta1e9ZIl5rAq6lilbbo/BhMsCBr+5Imvzbw+1c3NlzY=;
+	b=dfgUQfDbltfbA7xhWJjneRdgiaQ4df6r2uFiEP05OTA8kE14fjhMwI3GH0gHb9OHoRaU
+	 IcQesSk6x9EBy+YFk9zR09/S+/MIVpz5/UGv5rcwNX9De3zqWJS2MlMPqEyhoLLLyEHsY
+	 ajuDtCyxYAMrdMLWPeJCgAZr0Ped5DXbIzPkveX7ChGYLj1cRzI/t8UOuB0DI0k1sVuH7
+	 pcX2KSpgeEy9+ds2cERprNlb/IXmbCKGFpQXD7uD0fIz7inWK+0BTS+CQfEpp91e3ChKn
+	 9oPYI1ETsP1EIggAWMdO6KDMpXPMLSQ+9ERv1OSWc8XAZGCD76S0RkwGABmnu1lmC6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=irTIpXzO;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="LAaLCxd/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3414606A327;
-	Thu, 10 Dec 2026 14:22:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D361A606A325;
+	Thu, 10 Dec 2026 14:22:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=irTIpXzO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4415C1F0092B;
-	Thu, 10 Dec 2026 14:22:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LAaLCxd/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 135E91F00A06;
+	Thu, 10 Dec 2026 14:22:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912558;
-	bh=j2NmoSV6ANbCHRJnE62X/GP0lJ/x6IpPLx1ypVFmUcE=;
+	s=korg; t=1796912561;
+	bh=ta1e9ZIl5rAq6lilbbo/BhMsCBr+5Imvzbw+1c3NlzY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=irTIpXzOrkFpiKMgJCChXhWOEKXq/jARHgDV4Z2tX1ZgqgKibEonFqOO3AJooOruP
-	 FzwfRvFr9Ib3sNPgUsZigzNUK1zbs0WNir/dkuJiN1AxR79KNOryBftjzZdyvb23Xv
-	 jD1KjS5NhsIFXcPAbXVliFhph1kWy70DUK91bqhM=
+	b=LAaLCxd/xRZMNS3PeAxmiCwqoRB87G5Rbp0ma1EemchM8DbXhSVQuUm1L/w0iejRf
+	 BthaVTQ74KLNPEE5gIwm/p8wzQv3QyiyB/Tw01tBx6TyuH0QLp7mBxCf7lv88mQSlD
+	 hX1q/GR1YAfFMQdFKbrfKof61s1VVLGCfX8ACZrE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Karthik Poosa <karthik.poosa@intel.com>,
-	Rodrigo Vivi <rodrigo.vivi@intel.com>,
-	Matthew Brost <matthew.brost@intel.com>,
-	Dave Airlie <airlied@redhat.com>,
+	Olga Kornievskaia <okorniev@redhat.com>,
+	Anna Schumaker <anna.schumaker@hammerspace.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 350/588] drm/xe/hwmon: Fix pcode power limit handling
-Date: Thu, 10 Dec 2026 14:37:02 +0100
-Message-ID: <20261210134040.970355129@linuxfoundation.org>
+Subject: [PATCH 6.18 359/588] NFSv4: remember that the server may send CB_NOTIFY_LOCK
+Date: Thu, 10 Dec 2026 14:37:11 +0100
+Message-ID: <20261210134041.181829851@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -70,196 +68,76 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Karthik Poosa <karthik.poosa@intel.com>
+From: Olga Kornievskaia <okorniev@redhat.com>
 
-[ Upstream commit 94099304b80e8c6e842c2626f603930577938f3a ]
+[ Upstream commit 4fdc29eb6730207b4a6f63f81575c7aa5c2a4ff1 ]
 
-Return early on pcode read failure in xe_hwmon_pcode_rmw_power_limit()
-and propagate errors to callers.
+Two processes contending for a POSIX lock on one file see occasional
+acquisitions of almost exactly 1, 3 or 7 seconds when the client holds a
+delegation, although the holder releases within microseconds.
 
-Replace boot_power_limit_read with per-channel
-read_power_limit_from_pcode[], set on the first successful pcode write,
-so reads and writes stay consistent even if the default limit write at
-boot fails.
+nfs4_retry_setlk() only parks a waiter on clp->cl_lock_waitq when
+NFS_STATE_MAY_NOTIFY_LOCK is set. Otherwise it uses
+nfs4_retry_setlk_simple(), which has no waitqueue at all and sleeps on a
+bare timeout starting at NFS4_LOCK_MINTIMEOUT and doubling, so a waiter
+that loses one poll waits a second, then two, then four.
 
-Also return PWR_LIM_EN for power label so card label visibility works.
+NFS_STATE_MAY_NOTIFY_LOCK is set in _nfs4_open_and_get_state() from the
+OPEN reply rflags. It describes the server, but is recorded per
+nfs4_state and can only be learned from a reply. Once a delegation is
+held, further opens are satisfied from it with no OPEN on the wire, so
+o_res.rflags is zero and the new state starts out believing no callback
+can arrive, even though the open that obtained the delegation was told
+otherwise.
 
-v2: Move default power limit writes to helper
-    xe_hwmon_pcode_set_default_power_limits().
+Record the capability on the nfs_client the first time an OPEN reply
+carries it, and apply it to every state built for that client.
+nfs_client is the right scope: the flag describes one server,
+CB_NOTIFY_LOCK arrives on that client's backchannel, and cl_lock_waitq
+is per nfs_client.
 
-Fixes: 8aa7306631f0 ("drm/xe/hwmon: Fix xe_hwmon_power_max_write")
-Signed-off-by: Karthik Poosa <karthik.poosa@intel.com>
-Reviewed-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
-Link: https://patch.msgid.link/20261015071434.1063785-2-karthik.poosa@intel.com
-Signed-off-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
-(cherry picked from commit c5b502e43f7cd6456663d5bae495551646a5e125)
-Signed-off-by: Matthew Brost <matthew.brost@intel.com>
-Signed-off-by: Dave Airlie <airlied@redhat.com>
+This also covers a case the per-state flag misses. After the delegation
+is recalled the state has neither NFS_DELEGATED_STATE nor
+NFS_STATE_MAY_NOTIFY_LOCK, so locks go to the server and the server does
+send CB_NOTIFY_LOCK, but the client is in the backoff loop and ignores
+it.
+
+Fixes: a8ce377a5db8 ("nfs: track whether server sets MAY_NOTIFY_LOCK flag")
+Assisted-by: Claude Opus 5
+Signed-off-by: Olga Kornievskaia <okorniev@redhat.com>
+Signed-off-by: Anna Schumaker <anna.schumaker@hammerspace.com>
+[ sashal: Placed the new cl_may_notify_lock field after the #endif closing the CONFIG_NFS_V4_1 guard in nfs_fs_sb.h, since cl_lock_waitq is wrapped in that guard here. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/xe/xe_hwmon.c | 78 +++++++++++++++++++++++------------
- 1 file changed, 51 insertions(+), 27 deletions(-)
+ fs/nfs/nfs4proc.c         | 2 ++
+ include/linux/nfs_fs_sb.h | 1 +
+ 2 files changed, 3 insertions(+)
 
-diff --git a/drivers/gpu/drm/xe/xe_hwmon.c b/drivers/gpu/drm/xe/xe_hwmon.c
-index a1a78ecd2f554..6e7501e5198bd 100644
---- a/drivers/gpu/drm/xe/xe_hwmon.c
-+++ b/drivers/gpu/drm/xe/xe_hwmon.c
-@@ -131,8 +131,8 @@ struct xe_hwmon {
- 	struct xe_hwmon_energy_info ei[CHANNEL_MAX];
- 	/** @fi: Fan info for fanN_input */
- 	struct xe_hwmon_fan_info fi[FAN_MAX];
--	/** @boot_power_limit_read: is boot power limits read */
--	bool boot_power_limit_read;
-+	/** @read_power_limit_from_pcode: pcode accepted power limits write for the channel */
-+	bool read_power_limit_from_pcode[CHANNEL_MAX];
- 	/** @pl1_on_boot: power limit PL1 on boot */
- 	u32 pl1_on_boot[CHANNEL_MAX];
- 	/** @pl2_on_boot: power limit PL2 on boot */
-@@ -151,7 +151,7 @@ static int xe_hwmon_pcode_read_power_limit(const struct xe_hwmon *hwmon, u32 att
- 						  (channel == CHANNEL_CARD) ?
- 						  READ_PSYSGPU_POWER_LIMIT :
- 						  READ_PACKAGE_POWER_LIMIT,
--						  hwmon->boot_power_limit_read ?
-+						  hwmon->read_power_limit_from_pcode[channel] ?
- 						  READ_PL_FROM_PCODE : READ_PL_FROM_FW),
- 						  &val0, &val1);
+diff --git a/fs/nfs/nfs4proc.c b/fs/nfs/nfs4proc.c
+index 4b689334705ff..322dd70dfbb33 100644
+--- a/fs/nfs/nfs4proc.c
++++ b/fs/nfs/nfs4proc.c
+@@ -3182,6 +3182,8 @@ static int _nfs4_open_and_get_state(struct nfs4_opendata *opendata,
+ 	if (server->caps & NFS_CAP_POSIX_LOCK)
+ 		set_bit(NFS_STATE_POSIX_LOCKS, &state->flags);
+ 	if (opendata->o_res.rflags & NFS4_OPEN_RESULT_MAY_NOTIFY_LOCK)
++		server->nfs_client->cl_may_notify_lock = true;
++	if (server->nfs_client->cl_may_notify_lock)
+ 		set_bit(NFS_STATE_MAY_NOTIFY_LOCK, &state->flags);
+ 	if (opendata->o_res.rflags & NFS4_OPEN_RESULT_PRESERVE_UNLINKED)
+ 		set_bit(NFS_INO_PRESERVE_UNLINKED, &NFS_I(state->inode)->flags);
+diff --git a/include/linux/nfs_fs_sb.h b/include/linux/nfs_fs_sb.h
+index 30ac384e011a4..4265dca7dc1f7 100644
+--- a/include/linux/nfs_fs_sb.h
++++ b/include/linux/nfs_fs_sb.h
+@@ -118,6 +118,7 @@ struct nfs_client {
+ #if IS_ENABLED(CONFIG_NFS_V4_1)
+ 	wait_queue_head_t	cl_lock_waitq;
+ #endif /* CONFIG_NFS_V4_1 */
++	bool			cl_may_notify_lock;
+ #endif /* CONFIG_NFS_V4 */
  
-@@ -168,14 +168,14 @@ static int xe_hwmon_pcode_read_power_limit(const struct xe_hwmon *hwmon, u32 att
- 	else if (attr == PL2_HWMON_ATTR)
- 		*uval = (val1 & PWR_LIM_EN) ? val1 : 0;
- 	else if (attr == hwmon_power_label)
--		*uval = (val0 & PWR_LIM_EN) ? 1 : (val1 & PWR_LIM_EN) ? 1 : 0;
-+		*uval = (val0 | val1) & PWR_LIM_EN;
- 	else
- 		*uval = 0;
- 
- 	return ret;
- }
- 
--static int xe_hwmon_pcode_rmw_power_limit(const struct xe_hwmon *hwmon, u32 attr, u8 channel,
-+static int xe_hwmon_pcode_rmw_power_limit(struct xe_hwmon *hwmon, u32 attr, u8 channel,
- 					  u32 clr, u32 set)
- {
- 	struct xe_tile *root_tile = xe_device_get_root_tile(hwmon->xe);
-@@ -186,13 +186,15 @@ static int xe_hwmon_pcode_rmw_power_limit(const struct xe_hwmon *hwmon, u32 attr
- 						  (channel == CHANNEL_CARD) ?
- 						  READ_PSYSGPU_POWER_LIMIT :
- 						  READ_PACKAGE_POWER_LIMIT,
--						  hwmon->boot_power_limit_read ?
-+						  hwmon->read_power_limit_from_pcode[channel] ?
- 						  READ_PL_FROM_PCODE : READ_PL_FROM_FW),
- 						  &val0, &val1);
- 
--	if (ret)
--		drm_dbg(&hwmon->xe->drm, "read failed ch %d val0 0x%08x, val1 0x%08x, ret %d\n",
-+	if (ret) {
-+		drm_err(&hwmon->xe->drm, "read failed ch %d val0 0x%08x, val1 0x%08x, ret %d\n",
- 			channel, val0, val1, ret);
-+		return ret;
-+	}
- 
- 	if (attr == PL1_HWMON_ATTR)
- 		val0 = (val0 & ~clr) | set;
-@@ -206,9 +208,36 @@ static int xe_hwmon_pcode_rmw_power_limit(const struct xe_hwmon *hwmon, u32 attr
- 							     WRITE_PSYSGPU_POWER_LIMIT :
- 							     WRITE_PACKAGE_POWER_LIMIT, 0),
- 							     val0, val1, PL_WRITE_MBX_TIMEOUT_MS);
--	if (ret)
-+	if (ret) {
- 		drm_dbg(&hwmon->xe->drm, "write failed ch %d val0 0x%08x, val1 0x%08x, ret %d\n",
- 			channel, val0, val1, ret);
-+		return ret;
-+	}
-+
-+	/* Read from pcode once it holds a driver-written limit */
-+	if (!hwmon->read_power_limit_from_pcode[channel])
-+		hwmon->read_power_limit_from_pcode[channel] = true;
-+
-+	return 0;
-+}
-+
-+static int xe_hwmon_pcode_set_default_power_limits(struct xe_hwmon *hwmon)
-+{
-+	int ret = 0;
-+
-+	ret |= xe_hwmon_pcode_rmw_power_limit(hwmon, PL1_HWMON_ATTR, CHANNEL_CARD,
-+						       PWR_LIM | PWR_LIM_TIME,
-+						       hwmon->pl1_on_boot[CHANNEL_CARD]);
-+	ret |= xe_hwmon_pcode_rmw_power_limit(hwmon, PL1_HWMON_ATTR, CHANNEL_PKG,
-+						       PWR_LIM | PWR_LIM_TIME,
-+						       hwmon->pl1_on_boot[CHANNEL_PKG]);
-+	ret |= xe_hwmon_pcode_rmw_power_limit(hwmon, PL2_HWMON_ATTR, CHANNEL_CARD,
-+						       PWR_LIM | PWR_LIM_TIME,
-+						       hwmon->pl2_on_boot[CHANNEL_CARD]);
-+	ret |= xe_hwmon_pcode_rmw_power_limit(hwmon, PL2_HWMON_ATTR, CHANNEL_PKG,
-+						       PWR_LIM | PWR_LIM_TIME,
-+						       hwmon->pl2_on_boot[CHANNEL_PKG]);
-+
- 	return ret;
- }
- 
-@@ -345,7 +374,9 @@ static int xe_hwmon_power_max_write(struct xe_hwmon *hwmon, u32 attr, int channe
- 		if (hwmon->xe->info.has_mbx_power_limits) {
- 			drm_dbg(&hwmon->xe->drm, "disabling %s on channel %d\n",
- 				PWR_ATTR_TO_STR(attr), channel);
--			xe_hwmon_pcode_rmw_power_limit(hwmon, attr, channel, PWR_LIM_EN, 0);
-+			ret = xe_hwmon_pcode_rmw_power_limit(hwmon, attr, channel, PWR_LIM_EN, 0);
-+			if (ret)
-+				goto unlock;
- 			xe_hwmon_pcode_read_power_limit(hwmon, attr, channel, &reg_val);
- 		} else {
- 			reg_val = xe_mmio_rmw32(mmio, rapl_limit, PWR_LIM_EN, 0);
-@@ -608,17 +639,21 @@ xe_hwmon_power_max_interval_store(struct device *dev, struct device_attribute *a
- 
- 	mutex_lock(&hwmon->hwmon_lock);
- 
--	if (hwmon->xe->info.has_mbx_power_limits)
--		xe_hwmon_pcode_rmw_power_limit(hwmon, power_attr, channel, PWR_LIM_TIME, rxy);
--	else
-+	ret = count;
-+	if (hwmon->xe->info.has_mbx_power_limits) {
-+		ret = xe_hwmon_pcode_rmw_power_limit(hwmon, power_attr, channel, PWR_LIM_TIME, rxy);
-+		if (!ret)
-+			ret = count;
-+	} else {
- 		r = xe_mmio_rmw32(mmio, xe_hwmon_get_reg(hwmon, REG_PKG_RAPL_LIMIT, channel),
- 				  PWR_LIM_TIME, rxy);
-+	}
- 
- 	mutex_unlock(&hwmon->hwmon_lock);
- 
- 	xe_pm_runtime_put(hwmon->xe);
- 
--	return count;
-+	return ret;
- }
- 
- /* PSYS PL1 */
-@@ -1252,22 +1287,11 @@ xe_hwmon_get_preregistration_info(struct xe_hwmon *hwmon)
- 		} else {
- 			drm_info(&hwmon->xe->drm, "Using mailbox commands for power limits\n");
- 			/* Write default limits to read from pcode from now on. */
--			xe_hwmon_pcode_rmw_power_limit(hwmon, PL1_HWMON_ATTR,
--						       CHANNEL_CARD, PWR_LIM | PWR_LIM_TIME,
--						       hwmon->pl1_on_boot[CHANNEL_CARD]);
--			xe_hwmon_pcode_rmw_power_limit(hwmon, PL1_HWMON_ATTR,
--						       CHANNEL_PKG, PWR_LIM | PWR_LIM_TIME,
--						       hwmon->pl1_on_boot[CHANNEL_PKG]);
--			xe_hwmon_pcode_rmw_power_limit(hwmon, PL2_HWMON_ATTR,
--						       CHANNEL_CARD, PWR_LIM | PWR_LIM_TIME,
--						       hwmon->pl2_on_boot[CHANNEL_CARD]);
--			xe_hwmon_pcode_rmw_power_limit(hwmon, PL2_HWMON_ATTR,
--						       CHANNEL_PKG, PWR_LIM | PWR_LIM_TIME,
--						       hwmon->pl2_on_boot[CHANNEL_PKG]);
-+			if (xe_hwmon_pcode_set_default_power_limits(hwmon))
-+				drm_warn(&hwmon->xe->drm, "Failed to set default power limits\n");
- 			hwmon->scl_shift_power = PWR_UNIT;
- 			hwmon->scl_shift_energy = ENERGY_UNIT;
- 			hwmon->scl_shift_time = TIME_UNIT;
--			hwmon->boot_power_limit_read = true;
- 		}
- 	} else {
- 		drm_info(&hwmon->xe->drm, "Using register for power limits\n");
+ 	/* Our own IP address, as a null-terminated string.
 -- 
 2.53.0
 
