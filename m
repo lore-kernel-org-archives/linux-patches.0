@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914521;
-	b=kmQ2MedQdD0P6RQoVgfFUHIR9FFUQrkpW5h3KGddpXKYSJ+fPEt6SQvn/6OOZBng9x72
-	 Y/IWzrV+aQqZ7L2S9CN4znm76FI+w9aK/kXmDY37fW+uIlaNArNi804k0XSphc1UAaKm+
-	 wATpC3zrUrCTCbTL0U4SEwgMWGxicCFYfgjIYjM0Z7N0/BbiZkmUW9/02dYEcIjyoX2Pk
-	 29Z4gQXteNZ3MeuXz2tH109BRXAEAy4jEKPyUPhYCp9iDpFyrl6LfbznqNi9mcHMzFfpg
-	 ASR5zIIQYm/E2hT4y/pfGeV303Xsear4rJ98nta3IrgvNQnSe3B57Hn0sUEeo0HKsuw==
+	t=1796914524;
+	b=p1NLEP66y4DEeizLYSS2WzLK3Dkp5ehBicb7R4g4TAvp640V86fgK0H3l1UoBzRpPLoy
+	 3dR3Z+J0UFlNZ9m2XbfCmF/qEkXMaaiY5kHffwtdSAd+WoTLS/MkEhFXvR/A/h5I+XahC
+	 BIjJS/xeNNjUvkaHySqgABDoxcvhLMhxxObnQ99jwYbf+Jt3zPxmmN4fDNfd3BqKCqgzu
+	 Re1uSrDGDCahrLmO4R3fTkHFaQPQ5kc1T0fAgW/BsLWb2YZq4c2U2Y8GUnTMaVaPSBbCe
+	 YcdQv98IP0kPKyoEqknAtqKRQwAaR21zV7n4oAf0fRJrRWE1224rYyxrUrwUTOYAvzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914521;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914524;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=rvh+GeDCflfE5bA3fDjUfEysSjOgY+IEkceNBLqeFZk=;
-	b=UfXBR4QfA/yiSqUxR0L2g5C+pXji+qivU22jkyPKqIh+5Kpdcq+oQGPaOpH65ra0HD2x
-	 yb1TFXFpZ1LBL+xKmTlHp2xfYxwUjc09+5SfVNBlIXbwW0ta2CoQqzEfcqdGI1BOodRS+
-	 d27G/nEqrpb72srZ/6AW4q4NXmKqEg+JOTSR8SDr3+vymd7UiGhD+lKpOrM4p8aGlckk8
-	 yvCxb1APTYbjaw2GvN/UG27Se6eet8N24YSD4yy/1BVfqIskwfpocoXSQVNpE7CO5P5Kz
-	 kv8eS2BrXkPNXgXz1+CPagoZUJU9AS4uUhG2TKSss0XRFn57dxNuS8rNtyAWk8S8V2Q==
+	bh=y+hj06EriJcqrURc/UY+fy2sDeZJXhK2iGQcRM7xVl0=;
+	b=VYSvAjPiCWeAs7VXIVOBdPYRANYpQoNzrJkcYHFSsC8v5yVGSPh9/rKvqQEEMdMqmzt3
+	 I2m2H+542rQQ+sY42gapdUAQmtE/Se1zPgNbwwA7P1BDLS0HblFZYAuwZ59bGAa1M/k8y
+	 hrs4BJqwHOgvcOTCscSQ2Io3BI9HglGTb6MHdvafQ72aXQNNDUXjwmJ6mbPAqfRP9zkrd
+	 X4SQlqWhFNU9jcTw5fJqVUPQwF7clP2ux5hHWaOf4bZS1XSP5vH+0D03JCQfhowRrhiub
+	 IUcxd1JfCkAZ/pUlXgOBCh83wBikssVqo3LGgGarTXWZX6eV2Kt88Wx1lUKvFWxaDCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ECORdNov;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CMZL4hBR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7386606A32D;
-	Thu, 10 Dec 2026 14:55:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CAEB606A334;
+	Thu, 10 Dec 2026 14:55:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ECORdNov
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E6B71F00936;
-	Thu, 10 Dec 2026 14:55:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CMZL4hBR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C07A11F0092B;
+	Thu, 10 Dec 2026 14:55:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914521;
-	bh=rvh+GeDCflfE5bA3fDjUfEysSjOgY+IEkceNBLqeFZk=;
+	s=korg; t=1796914524;
+	bh=y+hj06EriJcqrURc/UY+fy2sDeZJXhK2iGQcRM7xVl0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ECORdNov8ZXTxupuFp3MwncL+ra982QWF/cAbvrxXUg1bHElRQc/8RjhMTK/zxZj1
-	 ANd0LBs1SPQQU+0Bg7JG8mxEhKzdXEqbquA1TlpIs1ssNd+nbfhMPZAdQb0Wyidrbo
-	 eJcYp7c70qxQvNOhToK8GHwCkk13m0C3pvba/Zj0=
+	b=CMZL4hBRFilDKUCcQXtA4boZ8Ln0zGWSOp6BmNXBn79E3qh2pyEDb8zXNs3yF1or3
+	 dZlHU/NIaCIkp72zHbOGVgeJBR+/y4m785uhC81wXAzjV/AFXqR43+gnYVbbC2SRgE
+	 ELQTphZdHrbmZajQT+KC1vxaEkSNMmBs880vykq8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ralf Lici <ralf@mandelbit.com>,
-	Xia Yan <yanxia@cmss.chinamobile.com>,
-	David Ahern <dsahern@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Willem de Bruijn <willemb@google.com>,
+	Geliang Tang <tanggeliang@kylinos.cn>,
+	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 296/592] ipv6: advance the serial after rebalancing in fib6_ifup and fib6_ifdown
-Date: Thu, 10 Dec 2026 14:36:07 +0100
-Message-ID: <20261210134039.945367355@linuxfoundation.org>
+Subject: [PATCH 6.12 297/592] tcp: add tcp_sock_set_maxseg
+Date: Thu, 10 Dec 2026 14:36:08 +0100
+Message-ID: <20261210134039.970285291@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -71,76 +69,80 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ralf Lici <ralf@mandelbit.com>
+From: Geliang Tang <tanggeliang@kylinos.cn>
 
-[ Upstream commit 2ff07dc136d6c9aed4fa63d7eeea9f51e187b623 ]
+[ Upstream commit 51a62199a8aaac0d1645b1dd8e670a6f35aead81 ]
 
-fib6_ifup and fib6_ifdown update the node serial before calling
-rt6_multipath_rebalance. A lookup that runs between the two can select a
-nexthop using the old ECMP upper bounds and read the new serial as its
-cookie. The cached dst then passes dst_check although it was selected
-from the old state, until the next relevant change.
+Add a helper tcp_sock_set_maxseg() to directly set the TCP_MAXSEG
+sockopt from kernel space.
 
-Update the serial after rt6_multipath_rebalance, so that it is published
-only after the routing state it describes. fib6_new_sernum allocates the
-serial with a fully ordered atomic_try_cmpxchg, which orders the
-rebalance before the serial update. The invalidation scope is unchanged:
-fib6_ifup still updates the node and its ancestors, fib6_ifdown only the
-node.
+This new helper will be used in the following patch from MPTCP.
 
-Validating dsts against the generation sampled before the lookup, as
-proposed in "ipv6: validate cached dsts against the netns route
-generation", relies on this order as well: a lookup that reads the new
-generation must also observe the routing change it describes.
-
-Reported by Sashiko while reviewing an earlier version of this change.
-
-Fixes: d7dedee184e7 ("ipv6: Calculate hash thresholds for IPv6 nexthops")
-Fixes: 4bc852006b62 ("ipv6: update route serial number on NETDEV_CHANGE")
-Link: https://lore.kernel.org/netdev/cover.1795642432.git.dahern@nvidia.com/
-Signed-off-by: Ralf Lici <ralf@mandelbit.com>
-Reviewed-by: Xia Yan <yanxia@cmss.chinamobile.com>
-Reviewed-by: David Ahern <dsahern@kernel.org>
-Reviewed-by: Ido Schimmel <idosch@nvidia.com>
-Link: https://patch.msgid.link/20261126081353.55240-1-ralf@mandelbit.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Signed-off-by: Geliang Tang <tanggeliang@kylinos.cn>
+Acked-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+Link: https://patch.msgid.link/20250719-net-next-mptcp-tcp_maxseg-v2-2-8c910fbc5307@kernel.org
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Stable-dep-of: a4a304f126da ("bpf: Use the checked TCP header length in the syncookie helpers")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv6/route.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ include/linux/tcp.h |  1 +
+ net/ipv4/tcp.c      | 23 ++++++++++++++---------
+ 2 files changed, 15 insertions(+), 9 deletions(-)
 
-diff --git a/net/ipv6/route.c b/net/ipv6/route.c
-index 4f5693ccff9b5..619dd2576dbdc 100644
---- a/net/ipv6/route.c
-+++ b/net/ipv6/route.c
-@@ -4814,8 +4814,8 @@ static int fib6_ifup(struct fib6_info *rt, void *p_arg)
- 	if (rt != net->ipv6.fib6_null_entry && !rt->nh &&
- 	    rt->fib6_nh->fib_nh_dev == arg->dev) {
- 		rt->fib6_nh->fib_nh_flags &= ~arg->nh_flags;
--		fib6_update_sernum_upto_root(net, rt);
- 		rt6_multipath_rebalance(rt);
-+		fib6_update_sernum_upto_root(net, rt);
- 	}
+diff --git a/include/linux/tcp.h b/include/linux/tcp.h
+index 8f5780d9f53ba..94f2cc18886a6 100644
+--- a/include/linux/tcp.h
++++ b/include/linux/tcp.h
+@@ -626,6 +626,7 @@ void tcp_sock_set_nodelay(struct sock *sk);
+ void tcp_sock_set_quickack(struct sock *sk, int val);
+ int tcp_sock_set_syncnt(struct sock *sk, int val);
+ int tcp_sock_set_user_timeout(struct sock *sk, int val);
++int tcp_sock_set_maxseg(struct sock *sk, int val);
  
+ static inline bool dst_tcp_usec_ts(const struct dst_entry *dst)
+ {
+diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
+index af3cd3a0d97e0..c9738fb991eb9 100644
+--- a/net/ipv4/tcp.c
++++ b/net/ipv4/tcp.c
+@@ -3721,6 +3721,19 @@ int tcp_set_window_clamp(struct sock *sk, int val)
  	return 0;
-@@ -4918,8 +4918,8 @@ static int fib6_ifdown(struct fib6_info *rt, void *p_arg)
- 			}
- 			rt6_multipath_nh_flags_set(rt, dev, RTNH_F_DEAD |
- 						   RTNH_F_LINKDOWN);
--			fib6_update_sernum(net, rt);
- 			rt6_multipath_rebalance(rt);
-+			fib6_update_sernum(net, rt);
- 		}
- 		return -2;
- 	case NETDEV_CHANGE:
-@@ -4928,6 +4928,7 @@ static int fib6_ifdown(struct fib6_info *rt, void *p_arg)
- 			break;
- 		rt->fib6_nh->fib_nh_flags |= RTNH_F_LINKDOWN;
- 		rt6_multipath_rebalance(rt);
-+		fib6_update_sernum(net, rt);
- 		break;
- 	}
+ }
  
++int tcp_sock_set_maxseg(struct sock *sk, int val)
++{
++	/* Values greater than interface MTU won't take effect. However
++	 * at the point when this call is done we typically don't yet
++	 * know which interface is going to be used
++	 */
++	if (val && (val < TCP_MIN_MSS || val > MAX_TCP_WINDOW))
++		return -EINVAL;
++
++	tcp_sk(sk)->rx_opt.user_mss = val;
++	return 0;
++}
++
+ /*
+  *	Socket option code for TCP.
+  */
+@@ -3832,15 +3845,7 @@ int do_tcp_setsockopt(struct sock *sk, int level, int optname,
+ 
+ 	switch (optname) {
+ 	case TCP_MAXSEG:
+-		/* Values greater than interface MTU won't take effect. However
+-		 * at the point when this call is done we typically don't yet
+-		 * know which interface is going to be used
+-		 */
+-		if (val && (val < TCP_MIN_MSS || val > MAX_TCP_WINDOW)) {
+-			err = -EINVAL;
+-			break;
+-		}
+-		tp->rx_opt.user_mss = val;
++		err = tcp_sock_set_maxseg(sk, val);
+ 		break;
+ 
+ 	case TCP_NODELAY:
 -- 
 2.53.0
 
