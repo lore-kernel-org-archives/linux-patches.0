@@ -1,55 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916516;
-	b=Vrg7zJSk3Z5wZ65qeHLGbIZTOm6q+f7NTPROgFps4uGLfPLT4U1NWMlwLzp56Kghc8VR
-	 Wc4swOXGmUInP96TEtbhK481pQXfY2+PaYuVI9qeOT6PH5UIpNyOQJDBTH+nrWbn48R64
-	 e6eGtkE8Oy3OU1LJRuPng8F0c7gInEqy9Pi2Z6Ab7F4ZfzvtmvcMZP5oBEFcOBkDDanzp
-	 FPBs1NSyfYCXJJ7YZVSMVjGJczCAvUXyOhtmLnYpl5HBCdjLOg/u8VDQ9JVnLeRaLf9l3
-	 cdYAwYmU3RJFkXmSaKJFFmYO+MnMIEw5bgr/y5Op71cpvT66R9S7+n5ghvbbFL4a5ag==
+	t=1796916518;
+	b=cFJUdv6NOwktV1/aLuX5KqXeTh7bV6Sa5qBTvhBOE1AxTzMzBKH15kp2AARFgqZUNwfj
+	 IFEvCOoM67GDxPcutmMeTqtdLsmunBgqzmVBaB1Yj667DzEcPiCKZ9nJ+MsqFTVgWbbTS
+	 x48WDS/D3FORuO9Vlh8vf1rtaoEY2/hFRUEY8U6YwLIoFe4MXhfb66wlGE1py4LHBGDkF
+	 rovPzcxyEd3flXcXXMvp3rnUB0K8LrDsp87i0JOe9OjBVChoXjnITaNcy2g3wuaTQUPch
+	 qoP4piTxyb6lx43+ScHQ5L8gQbxC69J25DB0VJcek36onIcNg0p+BIOEWj/SjM6dNhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916516;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916518;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=K6/WaihiVH2u616T0volgxg5590JkxvyaKEzEh1HDjo=;
-	b=TE485CGboYGJr31ouJkJyIpDN81UW6c+CrjoLOWDc+lpdfYTQ+joEfBR46/G1DGM7avC
-	 HeTVa/Y0xg23aUxYG6ZYcvNdYFaB4KYZqn5WWHBlNebOQ7O7ThCPHuORQ4zoVImyRuACK
-	 gSJR5QxXyrS7LSegGBASnj7Gh7fqkFj6MQiFSDlUNINTum/aqHuGyO1c0e31Leat9zu4A
-	 SZ93hBg47Kt7fDdl/MOb+nTK2MxqRBLUTlLFiyHHKdVqCoqkTbXwmk2ACAgA/AkSAIAYY
-	 +z0FAdFyczLuQDp8Pzg/2FcXfYhHXWQEUeq27WDYA1/QYlzFdFz/ZTkwGepm4EtWqYA==
+	bh=1Vxzqu1ZyU+Lu1xOOxgvCQzuqQDy+GwUT2lpz7gCYWE=;
+	b=Z/n/0EuFFIrHcOmgGY/uIxnnWjlN0k6b3+2Ic7PF0e/i4X5Aqv09eKlV9KsDhJYZHsNk
+	 Lw/nf8eGldABRm3PuDZiuyL23sbDrxojPBY5YqGjs8oVMpMTwzP1n/QJPQKoKOowZm4pR
+	 oWy3nHnn8sY+HWbPS4hqbxxBsOqPM/WY5ilLzWGo24Fu/qLPHMFI3W0nBBL7tRcH9kywv
+	 MBIw92KC1mxviUAMc63mFw7pVnvo+xmoy6bonBpOz4s2k0b8AYO91i5hgP1EUmoCAxv9F
+	 qsNam2TkPvehQFcZUtMVcPpJY2t9Fn1HoUw8td55GXeFSW71jVUt7W1kHXFEv3gVgQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pLZ9gISa;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BDe18s7l;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2ABC606A31A;
-	Thu, 10 Dec 2026 15:28:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A57FD606A31A;
+	Thu, 10 Dec 2026 15:28:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pLZ9gISa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 410F41F00A04;
-	Thu, 10 Dec 2026 15:28:35 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BDe18s7l
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0DE371F00A04;
+	Thu, 10 Dec 2026 15:28:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916515;
-	bh=K6/WaihiVH2u616T0volgxg5590JkxvyaKEzEh1HDjo=;
+	s=korg; t=1796916518;
+	bh=1Vxzqu1ZyU+Lu1xOOxgvCQzuqQDy+GwUT2lpz7gCYWE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=pLZ9gISaaWuNhZrA68KfqRxOXS9vCPCCaG9sRZ7JdX4IHFXHHz/LFteud3VqIyWM+
-	 g6wS3FyybFvyEAvRmmQ91RDyAqIajTmV4lPbTdSnuHfpauK82r9ro/hdEWA8/KId6J
-	 yLWh0tHp7XT2OpJ/QRbHUjOJEiPE1M4awR6kTC74=
+	b=BDe18s7lHABtD3HHVHb/yS5QgwwMmCooCeo1kA9E1/ec4P8NZJTqRVxlNLL4LanAN
+	 bX3y6BBixz2uNQKV6cFiMoSAhHLpWw/cA1givuDGgSf9NhNXLf4D1XbLRg8gkbn2jV
+	 pND3KcHUEc352tSogJBo9jfuHfwTsnsXeinozLdY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Mason <mason@kernel.org>,
-	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>,
-	Lance Yang <lance.yang@linux.dev>,
-	Pedro Falcato <pfalcato@suse.de>,
-	"David Hildenbrand (Arm)" <david@kernel.org>,
+	Zhiyuan Zhang <zhiyuanzhang912@gmail.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	syzbot+42984127d45ad96219de@syzkaller.appspotmail.com,
+	Joseph Qi <joseph.qi@linux.alibaba.com>,
+	Heming Zhao <heming.zhao@suse.com>,
+	Mark Fasheh <mark@fasheh.com>,
+	Joel Becker <jlbec@evilplan.org>,
+	yangwenfang <vicky.yangwenfang@huawei.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 404/502] mm/mmu_gather: flush pending references early before the folio limit
-Date: Thu, 10 Dec 2026 14:39:12 +0100
-Message-ID: <20261210134033.861369461@linuxfoundation.org>
+Subject: [PATCH 6.6 405/502] ocfs2: fix kernel BUG in ocfs2_page_mkwrite() when write_end fails
+Date: Thu, 10 Dec 2026 14:39:13 +0100
+Message-ID: <20261210134033.888596507@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -71,112 +74,93 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: David Hildenbrand (Arm) <david@kernel.org>
+From: Zhiyuan Zhang <zhiyuanzhang912@gmail.com>
 
-[ Upstream commit 317bd7d28b248fd4d4e14614d7c30b17a36ef4d7 ]
+[ Upstream commit 5158f371faceb185235ba42882e67a840cfd7f48 ]
 
-When a task zaps mappings (e.g., MADV_DONTNEED), it can drop the PT lock
-and defer dropping the folio references. In the meantime, page faults
-can refault pagecache folios, creating more references for the same
-folios. These deferred references can build up over multiple VMAs.
+syzbot reported a kernel BUG in the ocfs2 write fault path:
 
-Let's just request a flush after enqueueing folios whose refcount reached
-a certain threshold. Start flushing well before new references are refused,
-regardless of the caller's privileges.
+  (syz.0.17,5578,0):ocfs2_write_end_nolock:1945 ERROR: status = -30
+  kernel BUG at fs/ocfs2/mmap.c:106!
+  Call Trace:
+   do_page_mkwrite+0x147/0x310 mm/memory.c:3879
+   do_shared_fault mm/memory.c:6145 [inline]
+   handle_mm_fault+0x1a53/0x3750 mm/memory.c:6943
 
-When returning "true" from __tlb_remove_folio_pages_size(), PTE zapping
-will flush the TLB before dropping the PT lock, but drop the references
-afterwards. Refaults can still race with that, but flushing early reduces
-the risk of letting others hit the limit.
+__ocfs2_page_mkwrite() calls ocfs2_write_begin_nolock() and then
+ocfs2_write_end_nolock(), and uses BUG_ON() to assert that the latter
+returns the full length.  But ocfs2_write_end_nolock() can fail: since
+commit 7f27ec978b0e ("ocfs2: call ocfs2_journal_access_di() before
+ocfs2_journal_dirty() in ocfs2_write_end_nolock()") it gets journal
+access to the inode buffer again, because the handle may have been
+restarted since ocfs2_write_begin_nolock().  That fails with -EROFS or
+-EIO once the journal has been aborted or jbd2 has seen write errors
+on the device.  The syzbot reproducer gets there by shrinking the
+backing loop device to zero with LOOP_SET_STATUS while writing to a
+shared file mapping.
 
-This is a temporary measure until we have something better.
+Handle the failure instead of crashing.  ocfs2_write_end_nolock()
+leaves the mmap folio locked, because ocfs2_unlock_folios() skips it
+when w_target_locked is set so that it can be returned with
+VM_FAULT_LOCKED, and do_page_mkwrite() does not unlock it either when
+->page_mkwrite() returns an error.  So unlock it and fail the fault;
+the faulting task gets SIGBUS, like for the other errors in this
+function.
 
-Reported-by: Chris Mason <mason@kernel.org>
-Fixes: 800d8c63b2e9 ("shmem: add huge pages support")
-Fixes: 99cb0dbd47a1 ("mm,thp: add read-only THP support for (non-shmem) FS")
-Fixes: 793917d997df ("mm/readahead: Add large folio readahead")
-Cc: stable@vger.kernel.org
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-Reviewed-by: Lance Yang <lance.yang@linux.dev>
-Reviewed-by: Pedro Falcato <pfalcato@suse.de>
-Link: https://patch.msgid.link/20261112-refcount_overflow_stable-v4-3-ad3deef0bd23@kernel.org
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-[ sashal: Moved the refcount check from the multi-page folio path to just after each single-page enqueue in __tlb_remove_page_size(). ]
+For an mmap write ocfs2_write_end_nolock() returns either len or a
+negative errno: inline data has already been converted to extents by
+ocfs2_write_begin_nolock(), and copied is equal to len.
+
+The BUG matters for local mounts, where the filesystem is expected to
+go read-only and keep running after a journal abort.  On clustered
+mounts ocfs2_abort() panics the node anyway as soon as it notices the
+aborted journal.
+
+Link: https://lore.kernel.org/20261111023444.22688-1-zhiyuanzhang912@gmail.com
+Fixes: 7f27ec978b0e ("ocfs2: call ocfs2_journal_access_di() before ocfs2_journal_dirty() in ocfs2_write_end_nolock()")
+Signed-off-by: Zhiyuan Zhang <zhiyuanzhang912@gmail.com>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reported-by: <syzbot+42984127d45ad96219de@syzkaller.appspotmail.com>
+Closes: https://syzkaller.appspot.com/bug?extid=42984127d45ad96219de
+Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
+Reviewed-by: Heming Zhao <heming.zhao@suse.com>
+Cc: Mark Fasheh <mark@fasheh.com>
+Cc: Joel Becker <jlbec@evilplan.org>
+Cc: yangwenfang <vicky.yangwenfang@huawei.com>
+Cc: <stable@vger.kernel.org>
+
+ fs/ocfs2/mmap.c |   12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+[ sashal: Replaced folio_unlock(locked_folio) with unlock_page(locked_page), using matching page terminology in the adjacent comment. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/asm-generic/tlb.h |  6 +++---
- include/linux/mm.h        |  2 ++
- mm/memory.c               |  4 ++--
- mm/mmu_gather.c           | 10 ++++++----
- 4 files changed, 13 insertions(+), 9 deletions(-)
+ fs/ocfs2/mmap.c | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/include/asm-generic/tlb.h b/include/asm-generic/tlb.h
-index 4a8a0e363af50..9cbcf89840ab9 100644
---- a/include/asm-generic/tlb.h
-+++ b/include/asm-generic/tlb.h
-@@ -72,9 +72,9 @@
-  *  - tlb_remove_page_size() / __tlb_remove_page_size()
-  *
-  *    __tlb_remove_page_size() is the basic primitive that queues a page for
-- *    freeing. __tlb_remove_page() assumes PAGE_SIZE. Both will return a
-- *    boolean indicating if the queue is (now) full and a call to
-- *    tlb_flush_mmu() is required.
-+ *    freeing. __tlb_remove_page() assumes PAGE_SIZE. Both return true when
-+ *    a call to tlb_flush_mmu() is required, either because the queue is
-+ *    full or a folio is near its refcount limit.
-  *
-  *    tlb_remove_page() and tlb_remove_page_size() imply the call to
-  *    tlb_flush_mmu() when required and has no return value.
-diff --git a/include/linux/mm.h b/include/linux/mm.h
-index 8bce7f49b6e99..edd6e52e85ee2 100644
---- a/include/linux/mm.h
-+++ b/include/linux/mm.h
-@@ -1444,6 +1444,8 @@ static inline bool put_devmap_managed_page(struct page *page)
- #define folio_ref_zero_or_close_to_overflow(folio) \
- 	((unsigned int) folio_ref_count(folio) + 127u <= 127u)
- 
-+#define FOLIO_REF_COUNT_FLUSH_LIMIT	(INT_MAX - (1U << 27))
-+
- /**
-  * folio_get - Increment the reference count on a folio.
-  * @folio: The folio.
-diff --git a/mm/memory.c b/mm/memory.c
-index a3f48457a2446..35a9457042bad 100644
---- a/mm/memory.c
-+++ b/mm/memory.c
-@@ -1523,8 +1523,8 @@ static unsigned long zap_pte_range(struct mmu_gather *tlb,
- 	pte_unmap_unlock(start_pte, ptl);
- 
- 	/*
--	 * If we forced a TLB flush (either due to running out of
--	 * batch buffers or because we needed to flush dirty TLB
-+	 * If we forced a TLB flush (either to release batched
-+	 * references or because we needed to flush dirty TLB
- 	 * entries before releasing the ptl), free the batched
- 	 * memory too. Come back again if we didn't do everything.
- 	 */
-diff --git a/mm/mmu_gather.c b/mm/mmu_gather.c
-index f1989cdadca4a..985be8c34f903 100644
---- a/mm/mmu_gather.c
-+++ b/mm/mmu_gather.c
-@@ -126,11 +126,13 @@ bool __tlb_remove_page_size(struct mmu_gather *tlb, struct encoded_page *page, i
- #endif
- 
- 	batch = tlb->active;
--	/*
--	 * Add the page and check if we are full. If so
--	 * force a flush.
--	 */
-+	/* Add the page before deciding whether we need to flush. */
- 	batch->encoded_pages[batch->nr++] = page;
-+	/* Flush pending references well before the refcount can overflow. */
-+	if (unlikely((unsigned int)page_count(encoded_page_ptr(page)) >=
-+		     FOLIO_REF_COUNT_FLUSH_LIMIT))
-+		return true;
-+
- 	if (batch->nr == batch->max) {
- 		if (!tlb_next_batch(tlb))
- 			return true;
+diff --git a/fs/ocfs2/mmap.c b/fs/ocfs2/mmap.c
+index b9c4d38135633..5978c34ea43cb 100644
+--- a/fs/ocfs2/mmap.c
++++ b/fs/ocfs2/mmap.c
+@@ -103,7 +103,17 @@ static vm_fault_t __ocfs2_page_mkwrite(struct file *file,
+ 		goto out;
+ 	}
+ 	err = ocfs2_write_end_nolock(mapping, pos, len, len, fsdata);
+-	BUG_ON(err != len);
++	if (err != len) {
++		/*
++		 * ocfs2_write_end_nolock() keeps the mmap page locked so
++		 * that it can be returned to the VM with VM_FAULT_LOCKED.
++		 * On failure nobody else will unlock it, so do it here.
++		 */
++		unlock_page(locked_page);
++		mlog_errno(err);
++		ret = vmf_error(err);
++		goto out;
++	}
+ 	ret = VM_FAULT_LOCKED;
+ out:
+ 	return ret;
 -- 
 2.53.0
 
