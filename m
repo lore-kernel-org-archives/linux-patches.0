@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914421;
-	b=QRZKhe63JlKq4mW8Mu6LS4vqhoG3USizng1iTQCJ9ElROx5Wdv+6uJ0fTvjJN39z0BDG
-	 vCZQRgHaA43E90KbsOW5U1uAPubxxXQSpFH9f+sD2inQjxH5zZ/dr0YJFLWQraVD02EO8
-	 GyPSX7WEmZ+rjWelMe3GBWLbX1YPm5Vjm++WGv7erY4eFMVOERLXWMrptZpYeMkHgY08J
-	 11f6GwoE22rCnnKOWLaTK4m+2z16i3TOpk1xLB1JkCvqlOx9jfYWsw+gqOHFvT78TGpF0
-	 qR52/ujKScmScrZIWXRKINiu+bKm+gk1VlW0fjM8+2ipnHdpvD5U98Syu/OWjnTiQ0g==
+	t=1796914424;
+	b=Q7vYvfuuV9SOpwjSJKnjJzNkZPRUDbdBK57+vorf0uXjUFb6cVW9F3zrUkvsImOwGWFn
+	 I0XX5tQRCm1gXDRNBZsoJ2uGO0HG3lbxLYO+r02GNTb6CIKtBOvBEi1lz6+iwPzBjmrpz
+	 f9CHs9qKK6Sci6hTTOrxvpckbNbfwgpuOnQr3knUzrSUE+NdkIY+GXzAql2Vn+Z5IhCY3
+	 zaTPC4TXBmkfBbXID4AaVbJeX3Bq4neWU6JRH7dINJUKg/L2rgMTtYWEvmleqUT0xCYxO
+	 vw+uoReT9H+cnACqvoSU8InNUfksEQFtKY8UeCcTd/3b6ELf8gHPDiNW4v9zhJGFy4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914421;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914424;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=g7JtfXd+0Ine0ntzFLx2Ygax3R7jHUmgQOKELGlU44I=;
-	b=u8BGUppyWkt0rTDaxuRV7FKvpA0OboWdrMFS5ubcbseW1HSqpI4B/ov158Db1uFuclfH
-	 MI/AbnSv4pghj1Sa2IbqGDDXu9uXzthUcXI2Suooy4Ju4tb38vHTf/S9wYNFIxWeBylgv
-	 506H3/u8vR5VL1x++rxeJ0wrYHotzo9BC9xLpg+4fJs5P55t1JWeEj7liETGWJJPgg57Z
-	 hlSgP6alEMEY6tDuQ+9oO7pljzb+44i0oL1GalGXsbmQZJXwkPlL31K3luvqmE/HFFX6X
-	 +qy+xfInLHcVw3W3bktyw0rQS13rnJGvhvH77z8BhiKj/uD0hJ8f10uvtMObVNInyCQ==
+	bh=tTwl8TZV8LarRXwlnLiuCYzgE1tBYV0bYonbRpUT6HM=;
+	b=ZgDHWn7UkkAUhePwoMqzpMy1uTY75McyRLOPAJUnIBhdmz0J3hyALNWFzzEr7IQmQ6Vc
+	 wRu0owjUrqlVdStJOMJFfps0Za6z7jPMXzurJxDxBHJQn76ouoQNbrl54TZvRNUv+OIiW
+	 0jFzNXXeoK6VIBytXjXW8rqdZjfr5zJY59rmv2EmCIqgK5xmel/Udx+RcPfRNe0yY2JDy
+	 WrukcEaZbYSNnRzgjwJQgTGITUkrXWyK/RVEtXP0FB88nLOt1fz7WBF1eM7iW5XV6mOpQ
+	 rNlWgftzlHmAh1zOA4YMPxbosb9kBLBbF/EIuWYdd7zP94JCoxQKMQzbuehKhXoaaIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RmU2jNtq;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ftHndaax;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE1E4606A31D;
-	Thu, 10 Dec 2026 14:53:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A117606A330;
+	Thu, 10 Dec 2026 14:53:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RmU2jNtq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C80F1F00936;
-	Thu, 10 Dec 2026 14:53:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ftHndaax
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA6681F00936;
+	Thu, 10 Dec 2026 14:53:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914421;
-	bh=g7JtfXd+0Ine0ntzFLx2Ygax3R7jHUmgQOKELGlU44I=;
+	s=korg; t=1796914424;
+	bh=tTwl8TZV8LarRXwlnLiuCYzgE1tBYV0bYonbRpUT6HM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RmU2jNtqh4QJww+7DN2wuZYI1bfM1GQQdN6T0/LxCp4ex5hKN+8hDhqZP/9AlaEHl
-	 X3tgTd9C7EdSMeQL0r20KxG/y28U1X5013bdeXYbnSO878ShzBQiWd6lBdOZcJDdG+
-	 dRaiyCJbH1l3z/LtvPaQG6+yi8KAWyVFM1HAdgns=
+	b=ftHndaaxpIXdfSFrvAkAhYC8RPJf1ttbTGhsp4+BG8YOWalD0OQcKd1sSisAtOYHi
+	 xxZ5kW1+rCWxbRi0+pbbRlq3rLYzwG/P4r58osQ6qbVfa8BX2zZE2Q3oQ3sksxv/jZ
+	 +VYEaOzx7SGtEVdDzHLY7jFYuxFDrKbvjR3SmmDk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Fernando Fernandez Mancera <fmancera@suse.de>,
-	Pablo Neira Ayuso <pablo@netfilter.org>,
+	Nguyen Thanh Nhat <nguyenthanhnhat397@gmail.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 225/592] netfilter: synproxy: prevent unbounded recursion in transmit path
-Date: Thu, 10 Dec 2026 14:34:56 +0100
-Message-ID: <20261210134038.176698274@linuxfoundation.org>
+Subject: [PATCH 6.12 261/592] ALSA: hda/realtek: Restore headset mic COEF and restart HP JD on init
+Date: Thu, 10 Dec 2026 14:35:32 +0100
+Message-ID: <20261210134039.116804724@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -68,86 +68,69 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Fernando Fernandez Mancera <fmancera@suse.de>
+From: Nguyen Thanh Nhat <nguyenthanhnhat397@gmail.com>
 
-[ Upstream commit 62d0ccd038ec03544d10da71ce8115a252ca9d88 ]
+[ Upstream commit 097bfe6923615945822c00eb7a1f6a2e00f63d98 ]
 
-Packets generated at synproxy_send_tcp() and synproxy_send_tcp_ipv6()
-are handled by ip_local_out() and ip6_local_out) which traverse
-LOCAL_OUT and POST_ROUTING. As SYNPROXY hooks are registered on
-POST_ROUTING, a payload mangling rule at OUTPUT with priority raw can
-rewrite the generated ACK to SYN|ACK before conntrack sees it.
+alc2xx_fixup_headset_mic() configures vendor COEF 0x45 for CTIA
+combo-jack headset mic routing only during HDA_FIXUP_ACT_PRE_PROBE.
+Because COEF 0x45 is not preserved across S3 suspend/resume, the
+headset microphone stops working after waking from sleep.
 
-This leaves the conntrack state in SYN_RECV state and synproxy sends two
-more ACKs repeating the cycle until the IRQ stack guard page is hit:
+Commit 655a830a248d ("ALSA: hda/realtek: Fix distorted headphone audio
+on Acer Predator PHN16-71") pulses Reset HP JD (COEF 0x4a BIT(15)) on
+HDA_FIXUP_ACT_INIT for Acer Predator PHN16-71 (Realtek ALC245,
+1025:170f). However, restoring COEF 0x45 alone (0xc689 -> 0x5289) or
+pulsing COEF 0x4a BIT(15) before restoring COEF 0x45 still leaves
+headphone audio distorted and the headset mic non-working until the
+headset is unplugged and replugged. Restoring COEF 0x45 first and then
+pulsing COEF 0x4a BIT(15) restores both cleanly.
 
-  BUG: IRQ stack guard page was hit
-  Oops: stack guard page: 0000 [#1] SMP NOPTI
-   synproxy_send_tcp
-   ipv4_synproxy_hook
-   nf_hook_slow
-   ip_output
-   ipv4_synproxy_hook
-   ...
+Add 0x10ec0245 to alc_combo_jack_hp_jd_restart() and invoke both the
+COEF 0x45 update and alc_combo_jack_hp_jd_restart() during
+HDA_FIXUP_ACT_INIT in alc2xx_fixup_headset_mic(). This makes the
+PHN16-71-specific ALC245_FIXUP_ACER_HP_JD_RESET wrapper redundant, so
+remove it and point 1025:170f back to ALC245_FIXUP_ACER_MICMUTE_LED
+(which chains to ALC2XX_FIXUP_HEADSET_MIC).
 
-Fix this by applying the per-CPU xmit recursion limit. Note that this
-cannot be triggered with iptables as it is not possible to modify the
-TCP flags from raw priority.
+Verified on Acer Predator PHN16-71 with a custom build of this tree
+across cold boot, S3 suspend/resume, and unplug/replug.
 
-Fixes: ad49d86e07a4 ("netfilter: nf_tables: Add synproxy support")
-Signed-off-by: Fernando Fernandez Mancera <fmancera@suse.de>
-Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+An AI coding assistant was used to analyze the codec driver behavior
+and interpret COEF register values.
+
+Fixes: c8c0a03ec1be ("ALSA: hda/realtek - Fixed ASUS platform headset Mic issue")
+Signed-off-by: Nguyen Thanh Nhat <nguyenthanhnhat397@gmail.com>
+Link: https://patch.msgid.link/20261129162120.38166-1-nguyenthanhnhat397@gmail.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/netfilter/nf_synproxy_core.c | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+ sound/pci/hda/patch_realtek.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/net/netfilter/nf_synproxy_core.c b/net/netfilter/nf_synproxy_core.c
-index 309bee4e1ed65..3da11279cd100 100644
---- a/net/netfilter/nf_synproxy_core.c
-+++ b/net/netfilter/nf_synproxy_core.c
-@@ -20,6 +20,7 @@
- #include <net/netfilter/nf_conntrack_synproxy.h>
- #include <net/netfilter/nf_conntrack_zones.h>
- #include <net/netfilter/nf_synproxy.h>
-+#include <net/netfilter/nf_recursion.h>
- 
- static DEFINE_MUTEX(synproxy_mutex);
- 
-@@ -438,7 +439,16 @@ synproxy_send_tcp(struct net *net,
- 		nf_conntrack_get(nfct);
+diff --git a/sound/pci/hda/patch_realtek.c b/sound/pci/hda/patch_realtek.c
+index 2e5e7e647133f..506c591a3757b 100644
+--- a/sound/pci/hda/patch_realtek.c
++++ b/sound/pci/hda/patch_realtek.c
+@@ -7018,6 +7018,7 @@ static void alc285_fixup_invalidate_dacs(struct hda_codec *codec,
+ static void alc_combo_jack_hp_jd_restart(struct hda_codec *codec)
+ {
+ 	switch (codec->core.vendor_id) {
++	case 0x10ec0245:
+ 	case 0x10ec0274:
+ 	case 0x10ec0294:
+ 	case 0x10ec0225:
+@@ -7813,6 +7814,10 @@ static void alc_fixup_headset_mic(struct hda_codec *codec,
+ 		alc_update_coef_idx(codec, 0x45, 0xf<<12 | 1<<10, 5<<12);
+ 		spec->parse_flags |= HDA_PINCFG_HEADSET_MIC;
+ 		break;
++	case HDA_FIXUP_ACT_INIT:
++		alc_update_coef_idx(codec, 0x45, 0xf<<12 | 1<<10, 5<<12);
++		alc_combo_jack_hp_jd_restart(codec);
++		break;
  	}
+ }
  
-+	local_bh_disable();
-+	if (nf_dev_xmit_recursion()) {
-+		local_bh_enable();
-+		goto free_nskb;
-+	}
-+
-+	nf_dev_xmit_recursion_inc();
- 	ip_local_out(net, nskb->sk, nskb);
-+	nf_dev_xmit_recursion_dec();
-+	local_bh_enable();
- 	return;
- 
- free_nskb:
-@@ -857,7 +867,16 @@ synproxy_send_tcp_ipv6(struct net *net,
- 		nf_conntrack_get(nfct);
- 	}
- 
-+	local_bh_disable();
-+	if (nf_dev_xmit_recursion()) {
-+		local_bh_enable();
-+		goto free_nskb;
-+	}
-+
-+	nf_dev_xmit_recursion_inc();
- 	ip6_local_out(net, nskb->sk, nskb);
-+	nf_dev_xmit_recursion_dec();
-+	local_bh_enable();
- 	return;
- 
- free_nskb:
 -- 
 2.53.0
 
