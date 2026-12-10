@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917888;
-	b=N3D2V6ahHSMjO7tODTCMANjYd6QhfvSZpIMZCtDpKz+f9mtaYrBI8S8e8UYeQCUPBOU6
-	 cT2OFjpZHRBL5/bprtDwIM+cbsqm98i83Cbth+OZvC2nfGoJad4VI3Dde31vOmpw4399A
-	 +lnUR72I7G+tn3BJbC0RHDzNTUYYmCgV10qTOF9oQ4Nfo03fE1ucIUVVkPaKxFHcQfcMU
-	 ohN02q/C6X0rrzeZwA8gjYT61uJmKRsSr/2jPUMfHqCuSy7I69jn+raSLOYtibBxN/lSz
-	 RF24d2/UrWnJPsyBuVXyiE3H+iTDatSB3HtmazUIRPFqdYDxAkBDKvO/Vy1kAKbG3UA==
+	t=1796917891;
+	b=PLXvfvQjRbNugZIwBiYsUQ1hiRbYDa4Rm4sZk+jH/rnXo4wnWhiAEZd2rjKYAaYRUO//
+	 00VOsWgiIjZyZeIzFqjeJUtqBngidagLQlrCtYqN3+oIK9VGltMorrRTSbleoaPOdqjfq
+	 Po2bUX40C2yoST4ADIJQN3gpJViboz1FYT/0J+wo5chP1N32koxAWW/Je3QVTe400Jdbc
+	 YKo1u4BaYFOTVNwSDcNDVchiyvhj0z2syTZ08oVH6v0MwsNPLSoz6tkAkyiNGlA9WXH9C
+	 pY0IJIZVF/8xOrQChY2xKWPKGQVTZUzK1XKEWv0KKlk0Z+aQqAoFoZzf43ZO2fM63hg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917888;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917891;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ubxEVd0sGxFWVpaiV8rG90mYUmiCG2uLHsFEjleP9OE=;
-	b=VnsRQsu/GwgtpvqaeHy7rVNXpp63OaIT8PvhBEuDkscQkucmqI3m4pxBRO+rIl/yMuYR
-	 BGeYzNlknu42yn8mvrtCRyJiLlPaJeDoOWB6IxAXBcC9HZCcIp940DtyJtEvJQgYnMIXX
-	 pBD/QTlzaaaL1ganPGuIr+0+rgILCPnc/aBafIv6ZNeylJP5b4n7lCK7Djy3um6YYOman
-	 d6sFFAcxKm8r9wHBOLD5DePxhIZqXznfaLg+deNFH8W5VE/Xb98k9bX8FtgFL93QpMBxQ
-	 /Iyw734bMp4DYt6aEsiQ2ZlVqGakeDRQFp39Uqd75+/sijVFGJUFHAhcazqMvCOkYTg==
+	bh=N3H2Thl48fAe8Zt1QVHzCCfR/3nqtm0akT9N4sU2jT8=;
+	b=YKIhs6UWTZNYSh0xS4BkWjcxjwVkyF39PmaZjdONyWvyGyKeJGy4fa2WagRSsBHNGSMb
+	 ncEDHyQWbomjzhU0+Ppbl+zuOIt0AIY4gcKmCKJy8zJq/fxfpth4IGriTsDZCitr6XMmG
+	 AIDxQysOAf586LFl3y1LxlpxyCsjO3lvxcysZlDImiLCNqaSdtLUygrc+tM6RJVsHxvBC
+	 rhQyRhQumQpp2aXh56/uwJDVQUa0i5f+JuQ3bYVqDOUtfpNWUn9nP9pgD03mDstF6mvdL
+	 HhMQC80jfXNm9YAvPE7e9iCedVroXZqzEzT+l33WDg5SVW32O75Q1Fg+iCsEjV2URag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=w0LZmPml;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dAQQSQWM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BAC0606A31A;
-	Thu, 10 Dec 2026 15:51:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E08E606A325;
+	Thu, 10 Dec 2026 15:51:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=w0LZmPml
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE2081F00936;
-	Thu, 10 Dec 2026 15:51:27 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dAQQSQWM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2F801F0092B;
+	Thu, 10 Dec 2026 15:51:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917888;
-	bh=ubxEVd0sGxFWVpaiV8rG90mYUmiCG2uLHsFEjleP9OE=;
+	s=korg; t=1796917891;
+	bh=N3H2Thl48fAe8Zt1QVHzCCfR/3nqtm0akT9N4sU2jT8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=w0LZmPmlQ4RHMOEyXp2RMtwkKREcRT7KJ5SqouGFB1SIFM9hicx5qx1LJ6WHA/9mG
-	 zTTXklyHKsvbnQ7Ps6rz/p9/4fxXzYwGI3sOVmkEPeMddxDOi+aqaQzdrI/Wf1zsE/
-	 f0OJ8XKewq1T3dzS3ODvQ0ln/KDZqam/yyzotTRc=
+	b=dAQQSQWM2ws/AP3kc0OWEsEEAoNu1l+ohKIBLAq/Lk9lVQcPd3BVQWiRJM0JkUrQ1
+	 zjfr2DPoZ6sVAGyYTqCMlqdOgW+Bv2ADMSg4xvHpz6U+lF6VoXn8wmL+layjZfayud
+	 3suUUJnmVtwFWnSscRFvX2+XBTON3GEaYasK2HPM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Pin-yen Lin <treapking@google.com>,
-	Joshua Washington <joshwash@google.com>,
-	Harshitha Ramamurthy <hramamurthy@google.com>,
+	Ivy Lopez <skunkolee@gmail.com>,
+	Simon Horman <horms@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 388/443] gve: Fix link flap after ethtool ops
-Date: Thu, 10 Dec 2026 14:39:51 +0100
-Message-ID: <20261210134030.395323937@linuxfoundation.org>
+Subject: [PATCH 6.1 389/443] net: starfire: fix ioaddr sign-extension causing ioremap() failure
+Date: Thu, 10 Dec 2026 14:39:52 +0100
+Message-ID: <20261210134030.421347932@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -70,134 +69,59 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Pin-yen Lin <treapking@google.com>
+From: Ivy Lopez <skunkolee@gmail.com>
 
-[ Upstream commit b1a53c452457d003909ea5a55fb8190012dac947 ]
+[ Upstream commit f5f0fcfcb30c677c1069c131f8e00e728e0a4fc5 ]
 
-When modifying device features via ethtool, GVE causes a short link-down
-after the ethtool command completes, which can break scripts that use
-the network interface right after the ethtool command.
+ioaddr is declared as a signed long, but is assigned the result of
+pci_resource_start(), which returns an unsigned resource_size_t.
+On configurations where the BAR address has its high bit set, the
+value sign-extends when passed to ioremap(), producing a bogus
+64-bit address and causing device probe to fail:
 
-This issue was discovered and actually triggered by the
-drivers/net/ping.py selftest. Modifying checksum offload features via
-ethtool caused a transient carrier drop ("Lost carrier", DHCP lease lost),
-causing the immediate ping invocation to fail.
+  ioremap: invalid physical address fffffffffe480000
+  starfire 0000:08:04.0: cannot Remap 0x80000 @ 0xfe480000, aborting
 
-Fix it by calling gve_turnup_and_check_status() in gve_queues_start()
-instead of deferring the link status update to the service task, so the
-carrier status is updated synchronously before returning to userspace.
+Change ioaddr to resource_size_t, matching both the return type of
+pci_resource_start() and the type ioremap() expects for its physical
+address argument, rather than unsigned long, which is not guaranteed
+to be wide enough on all configurations. Switch the associated error
+print to %pa accordingly.
 
-Take netdev_lock() around the link status update in gve_service_task(),
-so that it is serialized with the synchronous update. All other callers
-of gve_handle_link_status() already hold the instance lock.
-Still queue the service task after the synchronous update, so that a
-reset requested while the service task was disabled during gve_reset()
-or suspend is handled once the queues come back up.
-
-This change was tested using the DQO RDA queue format.
-
-Cc: stable@vger.kernel.org
-Fixes: 3b7cc73628ff ("gve: Use link status register to report link status")
-Signed-off-by: Pin-yen Lin <treapking@google.com>
-Reviewed-by: Joshua Washington <joshwash@google.com>
-Signed-off-by: Harshitha Ramamurthy <hramamurthy@google.com>
-Link: https://patch.msgid.link/20261109182036.2910559-5-hramamurthy@google.com
+Link: https://bugzilla.kernel.org/show_bug.cgi?id=198035
+Signed-off-by: Ivy Lopez <skunkolee@gmail.com>
+Reviewed-by: Simon Horman <horms@kernel.org>
+Link: https://patch.msgid.link/20260909002829.224639-1-skunkolee@gmail.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ Pin-yen: no ctrl_ops or gve_queues_start(); check link status in
-  gve_open() and hold rtnl_lock() for the service task's link update ]
-Signed-off-by: Pin-yen Lin <treapking@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/google/gve/gve_main.c | 54 ++++++++++++++--------
- 1 file changed, 36 insertions(+), 18 deletions(-)
+ drivers/net/ethernet/adaptec/starfire.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/net/ethernet/google/gve/gve_main.c b/drivers/net/ethernet/google/gve/gve_main.c
-index f5df568eae0a5..8ac72912b50e3 100644
---- a/drivers/net/ethernet/google/gve/gve_main.c
-+++ b/drivers/net/ethernet/google/gve/gve_main.c
-@@ -987,6 +987,34 @@ static int gve_reset_recovery(struct gve_priv *priv, bool was_up);
- static void gve_turndown(struct gve_priv *priv);
- static void gve_turnup(struct gve_priv *priv);
+diff --git a/drivers/net/ethernet/adaptec/starfire.c b/drivers/net/ethernet/adaptec/starfire.c
+index 857361c74f5dd..623ec802c17c5 100644
+--- a/drivers/net/ethernet/adaptec/starfire.c
++++ b/drivers/net/ethernet/adaptec/starfire.c
+@@ -642,7 +642,7 @@ static int starfire_init_one(struct pci_dev *pdev,
+ 	int i, irq, chip_idx = ent->driver_data;
+ 	struct net_device *dev;
+ 	u8 addr[ETH_ALEN];
+-	long ioaddr;
++	resource_size_t ioaddr;
+ 	void __iomem *base;
+ 	int drv_flags, io_size;
+ 	int boguscnt;
+@@ -672,8 +672,8 @@ static int starfire_init_one(struct pci_dev *pdev,
  
-+static void gve_handle_link_status(struct gve_priv *priv, bool link_status)
-+{
-+	ASSERT_RTNL();
-+
-+	if (!gve_get_napi_enabled(priv))
-+		return;
-+
-+	if (link_status == netif_carrier_ok(priv->dev))
-+		return;
-+
-+	if (link_status) {
-+		netdev_info(priv->dev, "Device link is up.\n");
-+		netif_carrier_on(priv->dev);
-+	} else {
-+		netdev_info(priv->dev, "Device link is down.\n");
-+		netif_carrier_off(priv->dev);
-+	}
-+}
-+
-+static void gve_turnup_and_check_status(struct gve_priv *priv)
-+{
-+	u32 status;
-+
-+	gve_turnup(priv);
-+	status = ioread32be(&priv->reg_bar0->device_status);
-+	gve_handle_link_status(priv, GVE_DEVICE_STATUS_LINK_STATUS_MASK & status);
-+}
-+
- static int gve_open(struct net_device *dev)
- {
- 	struct gve_priv *priv = netdev_priv(dev);
-@@ -1028,7 +1056,7 @@ static int gve_open(struct net_device *dev)
- 			  round_jiffies(jiffies +
- 				msecs_to_jiffies(priv->stats_report_timer_period)));
+ 	base = ioremap(ioaddr, io_size);
+ 	if (!base) {
+-		dev_err(d, "cannot remap %#x @ %#lx, aborting\n",
+-			io_size, ioaddr);
++		dev_err(d, "cannot remap %#x @ %pa, aborting\n",
++			io_size, &ioaddr);
+ 		goto err_out_free_res;
+ 	}
  
--	gve_turnup(priv);
-+	gve_turnup_and_check_status(priv);
- 	queue_work(priv->gve_wq, &priv->service_task);
- 	priv->interface_up_cnt++;
- 	return 0;
-@@ -1396,23 +1424,6 @@ void gve_handle_report_stats(struct gve_priv *priv)
- 	spin_unlock_bh(&priv->stats_lock);
- }
- 
--static void gve_handle_link_status(struct gve_priv *priv, bool link_status)
--{
--	if (!gve_get_napi_enabled(priv))
--		return;
--
--	if (link_status == netif_carrier_ok(priv->dev))
--		return;
--
--	if (link_status) {
--		netdev_info(priv->dev, "Device link is up.\n");
--		netif_carrier_on(priv->dev);
--	} else {
--		netdev_info(priv->dev, "Device link is down.\n");
--		netif_carrier_off(priv->dev);
--	}
--}
--
- /* Handle NIC status register changes, reset requests and report stats */
- static void gve_service_task(struct work_struct *work)
- {
-@@ -1423,7 +1434,14 @@ static void gve_service_task(struct work_struct *work)
- 	gve_handle_status(priv, status);
- 
- 	gve_handle_reset(priv);
-+
-+	/* Serialize with the synchronous link status updates, which all run
-+	 * under rtnl_lock.
-+	 */
-+	rtnl_lock();
-+	status = ioread32be(&priv->reg_bar0->device_status);
- 	gve_handle_link_status(priv, GVE_DEVICE_STATUS_LINK_STATUS_MASK & status);
-+	rtnl_unlock();
- }
- 
- static int gve_init_priv(struct gve_priv *priv, bool skip_describe_device)
 -- 
 2.53.0
 
