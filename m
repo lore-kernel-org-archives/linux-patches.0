@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910820;
-	b=oJINlpd6ofsJSCRQ2g5mSCgLLC3LxK3OpKnzowKvVqPurkvRVIC4ZkW0dMD6J3EEZctB
-	 I2cqh3XGAxKAztvyHC7GflZ2JJ3gHEMTu5hbegkC505FIb0RPKQnWUw28Fi+cXP+ScqPX
-	 dCYMYTdtzFOD91xdoJSD8T4s5NC4x777ri1JI+cP5VndqmwkiXX6WsvD7F0FWdx744hW3
-	 5BESe3In91EYMU4xHdyinjJhwS6Wmk3AeY64Lg2k/NDrivYzTuzw+tgaMucHAXvw3kfP2
-	 Lp2ZMNByh5WPZSA6SJlB53APDvXkNq/UoPPaG9V2+xwwwVAYZuDqqV6ILrSS7InOKBw==
+	t=1796910823;
+	b=Gel517LUr0LpaJvmh7dg+S3F3qEQ8p4QV6XHlq/1SR3LBxcdXOHr9DbTr3Uc/P/iqr3v
+	 z7jzZqqSOdAP8mk7V/ccoOYhmdy2EXxBNzRQBLbT/tvqK+jk4CXxboNEWS/14XtWaahBR
+	 QzqLM7GQwZFp98yFvIjCOydrEq715cL+0VGH3LHxhCWimT9IFaz44yx2KUgQBMoKXAFOC
+	 sjuToL3DyKnLkn2rPJgptcBM7Ov4hHp50WISpyBKjahDQCSYnaT8Nh+bPOD+4/OneKQZd
+	 /XpsbbEEWahhuJ7ax8sQBrvotEERfUniogJKl5a5ARffg3DIuWeFw8iNLhobtfqgv5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910820;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910823;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=G9ggoeHsTqrZb6OdCU+jyQeqQmOZZnrAG0SkHj7jEcs=;
-	b=0tk5iLpeoU4X8RqxgJmPIdKDXVLu44ZyRL3hoFb+ZRl3itj3u7gxghEF3jJDcu0d0Hp3
-	 4BGELuevGIP0+ppbqpY53wgdXCJql9sgergxI8/WFQ2ITxv5lumGTIpNOE6KeMmB1YkNP
-	 vpJIzvgn+7geyWt0B4jsFiTvxR3kNRnckYC5iaQ4xrRJlB0jRS901/9DCvMUwE6+Denom
-	 HPuZVcFTReypSqag3OA2BbYfSfCzUO9yAUkgD4jdDGnEPVBOskem9J+jSTCjpul93Z0r8
-	 GT5GdTU4eq6m4O+BAcoRvXYR3pB6+CbuvTRIJBiPyqpoAyGM0TfhweMp1xeNZ0D1hEg==
+	bh=fm+4+gaxygL9/Ao22kOwcCF6qFmiAgOSuOJLdzYJ9Pw=;
+	b=ZFYmDkfLAh6JH9LEXDn5rjmfBueK2d1x16p8yQ0mRxnvZuLH6YK5RdDhkzoqd1ITggfg
+	 GRvRhVQxW9e1KQzgwDwGFF0gpTTBJlBmudWPKqFD0499kAx2CbJwoG2ewyA81nlUFQuX7
+	 1I3TinNJ7xV4nmELmoqzLlp3qeXJepr2arbwzLcxo+ctXXG9GtuJU82CmdC4TWGq8uKj6
+	 fqgD58trPQtaPZPqVUGijB4zF/JPdyx9300TsLo3z3UrRGEiVSS05Ye8DCr58RYvYvEhl
+	 qpcqggBhxDiPrFZ2VQv32Mzf45LwPTDtTLhmb6RQT7F6TN43CIxSNVqqHKfco7TdkFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xh7F3cy5;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Pt2nFUUD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D08A606A329;
-	Thu, 10 Dec 2026 13:53:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 546CA606A335;
+	Thu, 10 Dec 2026 13:53:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xh7F3cy5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D06551F0092B;
-	Thu, 10 Dec 2026 13:53:39 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Pt2nFUUD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9CB311F00A06;
+	Thu, 10 Dec 2026 13:53:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910820;
-	bh=G9ggoeHsTqrZb6OdCU+jyQeqQmOZZnrAG0SkHj7jEcs=;
+	s=korg; t=1796910823;
+	bh=fm+4+gaxygL9/Ao22kOwcCF6qFmiAgOSuOJLdzYJ9Pw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=xh7F3cy54fZdbWdJ6rgo3Fpip2KiVWWdpXSNTT7CgUa3CVye66QHAkXMSZ+6FG6xu
-	 LrOZop7hpcz6R/9T8z3up4qYEtZodfdtVebQBZUxPwXfCVkNoc2wsyVAE3tlGhDS0s
-	 8rmV9K9tXKvE234L+ae9Hagy0rJhEa6iOTDwwUdg=
+	b=Pt2nFUUDOJn5OUr+vBbMT7W/RI9nnISAumPjuNgwVcowNbqLxS4yGPgRaGHgrijbr
+	 OouxYtXGF7jIBEumvf9Hc3IW6/zFXLPRrsMTNwcySS4WC+afX2MmeXrJ8lYiI9c6fF
+	 Vbr8wLVMC1+J2zVv13JzGToDB99br0KtnBeMbW0w=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kyuwon Cho <kyuwoncho18@gmail.com>,
-	Tung Nguyen <tung.quang.nguyen@est.tech>,
-	Willem de Bruijn <willemb@google.com>,
+	Tian Xuechen <202300460064@mail.sdu.edu.cn>,
+	Peng Fan <peng.fan@nxp.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 249/509] tipc: compute the rekeying delay without wrapping
-Date: Thu, 10 Dec 2026 14:36:36 +0100
-Message-ID: <20261210134029.970873182@linuxfoundation.org>
+Subject: [PATCH 7.3 250/509] gpio: mxc: Register syscore callbacks after the platform driver
+Date: Thu, 10 Dec 2026 14:36:37 +0100
+Message-ID: <20261210134029.997838076@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -69,50 +69,46 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kyuwon Cho <kyuwoncho18@gmail.com>
+From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
 
-[ Upstream commit e2fb9368a41662bc54624f9be87ea8989b109306 ]
+[ Upstream commit 409a09dd6990f2b97871045a86b2f0cf2ea29b7b ]
 
-tipc_crypto_rekeying_sched() converts the rekeying interval, given in
-minutes, to milliseconds in 32 bits:
+If platform driver registration fails, module initialization returns an
+error with the syscore callbacks still registered. Register the
+callbacks only after the driver has been registered successfully.
 
-	delay = (now) ? 0 : tx->rekeying_intv * 60 * 1000;
+This issue was found by our static analysis tool under development.
 
-TIPC_NLA_NODE_REKEYING accepts any u32, so intervals of 71583 minutes
-and more wrap. An interval of 134217728 minutes gives a delay of 0. The
-TX rekeying work then requeues itself without delay, and while its new
-key waits for a peer to take it, each run goes straight back to the
-requeue: a kworker spins until the key is flushed or the interval is
-changed.
-
-Compute the delay in jiffies in 64 bits and cap it at MAX_JIFFY_OFFSET,
-the largest delay msecs_to_jiffies() returns.
-
-Fixes: 23700da29b83 ("tipc: add automatic rekeying for encryption key")
-Signed-off-by: Kyuwon Cho <kyuwoncho18@gmail.com>
-Reviewed-by: Tung Nguyen <tung.quang.nguyen@est.tech>
-Link: https://patch.msgid.link/179552107131.1345245.11261172891282782083@gmail.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Fixes: 1a5287a3dbc3 ("gpio: mxc: move gpio noirq suspend/resume to syscore phase")
+Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+Reviewed-by: Peng Fan <peng.fan@nxp.com>
+Link: https://patch.msgid.link/20261127113331.390479-1-202300460064@mail.sdu.edu.cn
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/tipc/crypto.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ drivers/gpio/gpio-mxc.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/net/tipc/crypto.c b/net/tipc/crypto.c
-index 4409bdb70fe98..ef08524ce2ca4 100644
---- a/net/tipc/crypto.c
-+++ b/net/tipc/crypto.c
-@@ -2417,8 +2417,9 @@ void tipc_crypto_rekeying_sched(struct tipc_crypto *tx, bool changed,
- 	}
+diff --git a/drivers/gpio/gpio-mxc.c b/drivers/gpio/gpio-mxc.c
+index 32ded7b548fb7..3ca07b981329c 100644
+--- a/drivers/gpio/gpio-mxc.c
++++ b/drivers/gpio/gpio-mxc.c
+@@ -738,9 +738,14 @@ static struct platform_driver mxc_gpio_driver = {
  
- 	if (tx->rekeying_intv || now) {
--		delay = (now) ? 0 : tx->rekeying_intv * 60 * 1000;
--		queue_delayed_work(tx->wq, &tx->work, msecs_to_jiffies(delay));
-+		delay = now ? 0 : min_t(u64, (u64)tx->rekeying_intv * 60 * HZ,
-+					MAX_JIFFY_OFFSET);
-+		queue_delayed_work(tx->wq, &tx->work, delay);
- 	}
+ static int __init gpio_mxc_init(void)
+ {
+-	register_syscore(&mxc_gpio_syscore);
++	int ret;
+ 
+-	return platform_driver_register(&mxc_gpio_driver);
++	ret = platform_driver_register(&mxc_gpio_driver);
++	if (ret)
++		return ret;
++
++	register_syscore(&mxc_gpio_syscore);
++	return 0;
  }
+ subsys_initcall(gpio_mxc_init);
  
 -- 
 2.53.0
