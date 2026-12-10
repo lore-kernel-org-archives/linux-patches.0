@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911925;
-	b=2aUPiuPJ8GdE9JD8Q0ZHfqgFWCz2Gsh2l4DcCrvwxXIf17bf7T8FNyvFcEqW1TJxn+AY
-	 2XDi150pfUGvjPu3sFPCirJ2S6hy3GnMOMW9b/3FHgE8X2u0gs/6Q8nBzkfoksFKgn9OI
-	 clkR1wnH03HaWJq8TeOS0swKvZQJ6E8CyXbEK8F5UA+stkVoFQ2MtJ47P5Q1cX20pf22K
-	 VCIPQx5sq2xfiwQkUxqmyyP00aEr9Ewss0hIpwOIT4cThfajLV+FLjIjfttDVk9S5mqqw
-	 msIWi9aEnBbAEmge2BLGGKbD36pfUWlTX6IVVl5r+s4GotLfNHzcfwYVGB+v1yuJI0Q==
+	t=1796911928;
+	b=Dzk1KeuHM31ZPvfAR0rjMGIrBpboVjptuNhIEPkjKQS7q08BMD8jufbfhZMt55Z23TPc
+	 SzB9MeKe/sgjPknIKmMk5KPVu3rkf5Wm3IDU4bV07W4SmKwuG3/LHQKSWSkUCYWa5jT6z
+	 R+6EHNREzcdeJRGib739Qwmdft2VWXP33bUEF5PWn0UZ+ZjrztwQep+OQ3TfpJOi4N8WK
+	 Q/5wd+S5zSKmIN9gJ1CoG2Q1bHzA5sxHo5oRj548PlCHlUYHhcwOln1tUfodO5VHNLPVz
+	 ICn4Ys1iGmasMpdQgpNsW89X3QkW955Xd5kZnRPX3bugzcAdO9ALVF9qeVVACX8KgSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911925;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911928;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZaoyRB43ZvDAXh7qm2oSznzvqvIja95y/QPqioluiGk=;
-	b=Ro49+WPBQd2pNGIaYex3ONL2VbEXI5R7MnRqHfBk1TT00BfQ/KPrg0aplvsBvdi3xMF1
-	 thw348we0VYBmuY+m2deXJifVBJvs867Wb9579btXz4ZPtbyFGAR8p7FworKknIv1Cmpg
-	 qxA8pTfrsFYmgjgnZn6cb/I+P7o+VAUQrLkmfjeBCjAh1tCXNtnZOmgGLvIvJdUl9Dv+y
-	 jBo+KMgUJjxPdtH+ZF1StRjBvZ+Vf018cQZFwiWpsHBLYWGsNuLOLqFl7Q89wnYhkpP6j
-	 bizrYRuQYQfYWjdCEHOKSO+y8/MpA0NLaqvwy1yvjhTVialC/8zKZvHRjj9Hbn1JUKQ==
+	bh=x5DskyKZiFrOMCr80NfiDHvb1kUozjh71Sk0VdPJUt4=;
+	b=gwTPp9nhYFXvfH6fcjHXn4yks81OTi9Y/iuDcRtwukCl6x8Log+alrQbRdaVJf4wfyeg
+	 xVTRx+5wWxy3GrURP/t/a6nRyM9xJc3MM6x4umBFCW49BGbEVb3qPGZq6dueJQAsul3T2
+	 vYPS3mp7eC3FGEtG7hj0bvv2R8bhadLMh0Ec9ojyOWiPSMRN+pQOvk/iw8QrCYNngAc60
+	 pJUxZbe49DXuvFV3bhHSm5IGYeuqTkX0R/n6ccyoP1qEwuhraaSXgK0WBSV88UFs7Rm1j
+	 rFXQDZupTmy0/YfbhgAgP3zOwVRsred+aJGeF2zZ8e7hn6PGKnj8cuOaR9ZNiyOEkrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Koy6oaYF;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="T7wq/H7C";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 788FF606A329;
-	Thu, 10 Dec 2026 14:12:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B158606A327;
+	Thu, 10 Dec 2026 14:12:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Koy6oaYF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C89D81F0092B;
-	Thu, 10 Dec 2026 14:12:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=T7wq/H7C
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D7831F00936;
+	Thu, 10 Dec 2026 14:12:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911925;
-	bh=ZaoyRB43ZvDAXh7qm2oSznzvqvIja95y/QPqioluiGk=;
+	s=korg; t=1796911928;
+	bh=x5DskyKZiFrOMCr80NfiDHvb1kUozjh71Sk0VdPJUt4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Koy6oaYFk3tlpfnTWovrOWm5mYlHpoQLsvrlxE11pLm1N9jyYnPAr1a1oQqtX+7z8
-	 qDBK3RqdXzYPL6wGq05wZjsX8k1gG/Uase76zHQPTj7QvLWCJBe01AP/+ecSyBCWNW
-	 VDgjh5lxURjTXDmxRwejLvF1yk+lr2bPzV9rjdVI=
+	b=T7wq/H7CxWOFoakQ6MT56nr7hpUKI46joO/RU4/SH5xQfzEaZVWXlhDIT1GLzAs38
+	 yYq8EV9w+L1KiR7WPTR2MKW+lRYJwN/9zV0wb9MtWoO6oHceDs+WtvhAcbgHKB57Uf
+	 aLwulEBrP4oqApLALf1f0eTctfBUOM62cSa73m4I=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Juan Raul Rodriguez Gil <jrodriiguezgmaker@gmail.com>,
+	Matheus Barbosa <matheus.barbosa@toradex.com>,
 	Mark Brown <broonie@kernel.org>
-Subject: [PATCH 6.18 131/588] ASoC: amd: yc: Add DMI quirk for MSI Crosshair A16 HX D8WGKG
-Date: Thu, 10 Dec 2026 14:33:23 +0100
-Message-ID: <20261210134035.445131486@linuxfoundation.org>
+Subject: [PATCH 6.18 132/588] ASoC: nau8822: reprogram PLL after it has been disabled
+Date: Thu, 10 Dec 2026 14:33:24 +0100
+Message-ID: <20261210134035.469345680@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -67,37 +67,47 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Juan Raul Rodriguez Gil <jrodriiguezgmaker@gmail.com>
+From: Matheus Barbosa <matheus.barbosa@toradex.com>
 
-commit 6112677a4669683646ec0a73d8e4919573490e86 upstream.
+commit 390cdd61a94732e60f69b435306898baa17f156e upstream.
 
-Add DMI quirk entry for MSI Crosshair A16 HX D8WGKG (MS-15PL) to enable
-the internal digital microphone (DMIC) on the AMD Audio Coprocessor.
+A playback started within the DAPM power-down delay fails with
+"aplay: pcm_write:2191: write error: Input/output error" when the codec
+is clock provider and its clock comes from the PLL.
 
+Setting the sysclk to 0 on stream shutdown disables the PLL but keeps
+the cached PLL frequencies, so on the next stream nau8822_set_pll()
+returns early and never enables the PLL again. Within the delay, DAPM
+still considers the "PLL" supply widget powered and does not set PLL_EN
+either.
+
+A playback started after the delay (5 seconds by default) works because
+DAPM has powered down the "PLL" supply widget, and powering it up again
+for the next stream sets PLL_EN. The PLL registers still hold valid
+values, so the early return is harmless in that case.
+
+Clear the cached frequencies when disabling the PLL.
+
+Fixes: 3ae190edc5f6 ("ASoC: nau8822: Don't reconfigure PLL to the same values")
 Cc: stable@vger.kernel.org
-Signed-off-by: Juan Raul Rodriguez Gil <jrodriiguezgmaker@gmail.com>
-Link: https://patch.msgid.link/20261128205832.18165-1-jrodriiguezgmaker@gmail.com
+Signed-off-by: Matheus Barbosa <matheus.barbosa@toradex.com>
+Link: https://patch.msgid.link/20261201-nau8822-sequential-play-v1-1-7d79b093f0ac@toradex.com
 Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- sound/soc/amd/yc/acp6x-mach.c |    7 +++++++
- 1 file changed, 7 insertions(+)
+ sound/soc/codecs/nau8822.c |    2 ++
+ 1 file changed, 2 insertions(+)
 
---- a/sound/soc/amd/yc/acp6x-mach.c
-+++ b/sound/soc/amd/yc/acp6x-mach.c
-@@ -587,6 +587,13 @@ static const struct dmi_system_id yc_acp
- 	{
- 		.driver_data = &acp6x_card,
- 		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "Micro-Star International Co., Ltd."),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "Crosshair A16 HX D8WGKG"),
-+		}
-+	},
-+	{
-+		.driver_data = &acp6x_card,
-+		.matches = {
- 			DMI_MATCH(DMI_BOARD_VENDOR, "ASUSTeK COMPUTER INC."),
- 			DMI_MATCH(DMI_PRODUCT_NAME, "ASUS EXPERTBOOK PM1503CDA"),
- 		}
+--- a/sound/soc/codecs/nau8822.c
++++ b/sound/soc/codecs/nau8822.c
+@@ -729,6 +729,8 @@ static int nau8822_set_pll(struct snd_so
+ 		dev_dbg(component->dev, "PLL disabled\n");
+ 		snd_soc_component_update_bits(component,
+ 			NAU8822_REG_POWER_MANAGEMENT_1, NAU8822_PLL_EN_MASK, NAU8822_PLL_OFF);
++		pll_param->freq_in = 0;
++		pll_param->freq_out = 0;
+ 		return 0;
+ 	}
+ 
 
 
