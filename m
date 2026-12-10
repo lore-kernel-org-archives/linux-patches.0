@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917684;
-	b=rYPtbiQTD2nfPox1YTqzkAW7VRHslIUAQ0m2DuzXi/4X9szEEb1ij5Crr5n/dWLcCULj
-	 rFQREjZMw3xTS5Wf9b5KIfu93ArGneXD1uPAiC/AWB/L0b86b097yd3qsWaeMDkVm4vX8
-	 PvrVQb7B/7dSn97BYLVGpBLzL5hN51qiTEs48wYh53x3BroGiy0p8rWQGHZ4SjgyvYP9d
-	 PBa7jZsVXKv4ZvwUS8HBiM4B+0h41FA2IKorPvXOPad75+Fe3UBy5hIhHilbkLWazxIFx
-	 lURdfRmy88E2xpjclWDZQJ8j/2batKYm2ZfR/El8JrdOm594MMOCs9lWKvTIKrEPH8A==
+	t=1796917688;
+	b=abvCsw4kOapkZWNyJMdR5jv53QMg2Yn9YrkxznluBQh2GwsUZPvoGtg1PfD5kswyPWDV
+	 Q4oo3WohPCTjbFEKnWXf8deig+TzN2XxBMNoc22Dx3MWP5jEoWxlHIRvIVsSmLLX0fUkn
+	 QMcNNufy0232/p55Z0062pgisp1fUkemuaI082g7Wz6AEmi9zeGOwkeu6dyUgh08cUVUc
+	 8wKvlPnND13cJ2WCz3zZypz1zHBN8qBBmySNZ7xVPNLilNClOvzZ6lyfedLPb9+TwdlL2
+	 +LlPtcEjQIyshgw87SKKmkDuWSybpE613qWmSjUbv3h/FYa7KcwN9b20Vmyb9+MMuIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917684;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917688;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=fkjPRSJhCfoie+62NgZqL8VFmFBcNQ2m8vps5docOn0=;
-	b=DJr7UU2Q9BbH7RygSFbCgBceldmxilP+QKLM2AppnkJjL1X94PCHuQ2nKbSaixfnPX5W
-	 Qs9T0H+6rNB8wRwGOoiAORh7ITotaP02HJhg2m0TYkQu54G/zUCAxXJcaNuxWXeDLcsTO
-	 3LA8SS5u6pXpxloCSSDFFTnwtU4jEpwvYHBIgDoYN4TkHoMKdCN/Y9x6eN/6bUK5FtgAa
-	 MVU8rWqCqx2Zq6+0twVrhLqoLNOacAQQ9aqmOihmjGo/uFFZFio6ucXsk/xsGeEPS3bzG
-	 mY1v/sfmjxjVz/EWqGIT8T/5MPa+CKo/j9UcivNGpebU29wZVaoahDQQTNrLM6lhvjg==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=VeDVxGIQCc7jYeQnDXKYjapM6LzUPSsayeJxDL/6Vao=;
+	b=4sr5waLKWz3TqXLrjWlxt9+VHbXhoNuxLOukWrQcIHfi13JJevMIQKG48Lb3RTgfKYai
+	 f3n+qA4Akhlig/ivwwsILb+RGidcLze5/O/s8zVcipiu23+zJl8Tg2WP7CsATEifGgX3z
+	 DHWKoWRqRd4t9kGz77/5Dg3iiRkW2gQnHRL7NtvKBXvlDgu1bNjf9lZyZIAa7xMykksHv
+	 FrJZ1M5nHc0L9peQD+NWqWdUEUi8mR0g2u4ymhgdHMgoJVwfwv8iaZhNdOuuyR/oMETgN
+	 Tyrx0Oe20/jC4Zfmom3AB06gxRYn2sM2mM7hOKWOkMEaEHW8FAbGTE+ZYyMcqePfqhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SxBxz0tZ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=y6MYIeaI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5C74606A31D;
-	Thu, 10 Dec 2026 15:48:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBAAC606A329;
+	Thu, 10 Dec 2026 15:48:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SxBxz0tZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E9141F00936;
-	Thu, 10 Dec 2026 15:48:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=y6MYIeaI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F88F1F0092B;
+	Thu, 10 Dec 2026 15:48:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917684;
-	bh=fkjPRSJhCfoie+62NgZqL8VFmFBcNQ2m8vps5docOn0=;
+	s=korg; t=1796917687;
+	bh=VeDVxGIQCc7jYeQnDXKYjapM6LzUPSsayeJxDL/6Vao=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SxBxz0tZVUILzh+fXD/L4oYlQajRTr8A2WV9l2wznNFwuuyBHIC+16ZRBzvkeXJRE
-	 p+cZe90SR0mFqOxeJx1bbuB1D9VNRokxeMGZGtgqHBBbkOmC/b028fBn9Uycotrzgx
-	 Y8Ka/oSb9P98ZnmK7KuQWiBtW+K9M2ZCiZ0wieqo=
+	b=y6MYIeaI37JjTxKpT3h+LGp6AG9YRdXJiRWfQj4N3T0Ay7VYFN1NADe5vVVBbvXZA
+	 1f/3zI1IYilDNxBvYam9xIDrT9FTTNGPHKg2gxjrMa2HaKcFch2ZVbDc1wt7dLt5UJ
+	 QWbNO0hxRpApZogq9knMLrGfo/udc2I4ls9ZsiLM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	David Howells <dhowells@redhat.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Jarkko Sakkinen <jarkko@kernel.org>,
+	Ard Biesheuvel <ardb@kernel.org>,
+	Demi Marie Obenour <demi@invisiblethingslab.com>,
+	=?UTF-8?q?Marek=20Marczykowski-G=C3=B3recki?= <marmarek@invisiblethingslab.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 268/443] KEYS: Expand key->{datalen,quotalen} to unsigned int
-Date: Thu, 10 Dec 2026 14:37:51 +0100
-Message-ID: <20261210134027.238991876@linuxfoundation.org>
+Subject: [PATCH 6.1 311/443] efi: xen: Implement memory descriptor lookup based on hypercall
+Date: Thu, 10 Dec 2026 14:38:34 +0100
+Message-ID: <20261210134028.376594652@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -63,100 +63,129 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.1-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Jarkko Sakkinen <jarkko@kernel.org>
+From: Demi Marie Obenour <demi@invisiblethingslab.com>
 
-[ Upstream commit 4a65eaf146f0d10ebaa88cfaef9c3b24f93766d9 ]
+[ Upstream commit aca1d27ac38a61d7db4b56418386992cb96b63f0 ]
 
-In key_alloc() and key_payload_reserve(), key->quotalen and key->datalen
-can receive values larger than USHRT_MAX.
+Xen on x86 boots dom0 in EFI mode but without providing a memory map.
+This means that some consistency checks we would like to perform on
+configuration tables or other data structures in memory are not
+currently possible.  Xen does, however, expose EFI memory descriptor
+info via a Xen hypercall, so let's wire that up instead.  It turns out
+that the returned information is not identical to what Linux's
+efi_mem_desc_lookup would return: the address returned is the address
+passed to the hypercall, and the size returned is the number of bytes
+remaining in the configuration table.  However, none of the callers of
+efi_mem_desc_lookup() currently care about this.  In the future, Xen may
+gain a hypercall that returns the actual start address, which can be
+used instead.
 
-Example:
-
-  keyctl new_session >/dev/null
-  owner=$(keyctl newring owner @s)
-  keeper=$(keyctl newring keeper @s)
-
-  for ((i=0; i<16384; i++)); do
-      key=$(keyctl add user "k$i" x "$keeper")
-      keyctl link "$key" "$owner"
-  done
-
-  awk -v uid="$(id -u):" '$1 == uid {print $NF}' /proc/key-users
-  keyctl clear "$owner"
-  awk -v uid="$(id -u):" '$1 == uid {print $NF}' /proc/key-users
-
-Because key->datalen wraps around 65535, the quota refunded upon clearing
-is truncated, causing quota bytes to leak in /proc/key-users.
-
-Change the types of key->datalen and key->quotalen from unsigned short to
-unsigned int so that they can carry the full payload length without
-truncation.
-
-Cc: stable@vger.kernel.org
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Reviewed-by: David Howells <dhowells@redhat.com>
-Reviewed-by: Eric Biggers <ebiggers@kernel.org>
-Link: https://lore.kernel.org/r/20261020174325.2229448-2-jarkko@kernel.org
-Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
-[ sashal: Context lines differ because this tree lacks the smb_EIO1/2 helpers, so the two cifs_dbg() hunks keep rc = -EIO; and only change %hu to %u. ]
+Co-developed-by: Ard Biesheuvel <ardb@kernel.org>
+Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
+Signed-off-by: Demi Marie Obenour <demi@invisiblethingslab.com>
+Tested-by: Marek Marczykowski-Górecki <marmarek@invisiblethingslab.com>
+Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
+Stable-dep-of: 6863183e8b65 ("x86/efi: Disregard the INITRD and MEMATTR config tables after kexec")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/smb/client/cifsacl.c | 6 +++---
- include/linux/key.h     | 4 ++--
- 2 files changed, 5 insertions(+), 5 deletions(-)
+ drivers/firmware/efi/efi.c |  5 ++++-
+ drivers/xen/efi.c          | 36 ++++++++++++++++++++++++++++++++++++
+ include/linux/efi.h        |  1 +
+ 3 files changed, 41 insertions(+), 1 deletion(-)
 
-diff --git a/fs/smb/client/cifsacl.c b/fs/smb/client/cifsacl.c
-index 4d9481235b0ca..48823a1dc8df6 100644
---- a/fs/smb/client/cifsacl.c
-+++ b/fs/smb/client/cifsacl.c
-@@ -314,7 +314,7 @@ id_to_sid(unsigned int cid, uint sidtype, struct cifs_sid *ssid)
- 		goto out_revert_creds;
- 	} else if (sidkey->datalen < CIFS_SID_BASE_SIZE) {
- 		rc = -EIO;
--		cifs_dbg(FYI, "%s: Downcall contained malformed key (datalen=%hu)\n",
-+		cifs_dbg(FYI, "%s: Downcall contained malformed key (datalen=%u)\n",
- 			 __func__, sidkey->datalen);
- 		goto invalidate_key;
- 	}
-@@ -331,7 +331,7 @@ id_to_sid(unsigned int cid, uint sidtype, struct cifs_sid *ssid)
- 	ksid_size = CIFS_SID_BASE_SIZE + (ksid->num_subauth * sizeof(__le32));
- 	if (ksid_size > sidkey->datalen) {
- 		rc = -EIO;
--		cifs_dbg(FYI, "%s: Downcall contained malformed key (datalen=%hu, ksid_size=%u)\n",
-+		cifs_dbg(FYI, "%s: Downcall contained malformed key (datalen=%u, ksid_size=%u)\n",
- 			 __func__, sidkey->datalen, ksid_size);
- 		goto invalidate_key;
- 	}
-@@ -426,7 +426,7 @@ sid_to_id(struct cifs_sb_info *cifs_sb, struct cifs_sid *psid,
- 	 */
- 	BUILD_BUG_ON(sizeof(uid_t) != sizeof(gid_t));
- 	if (sidkey->datalen != sizeof(uid_t)) {
--		cifs_dbg(FYI, "%s: Downcall contained malformed key (datalen=%hu)\n",
-+		cifs_dbg(FYI, "%s: Downcall contained malformed key (datalen=%u)\n",
- 			 __func__, sidkey->datalen);
- 		key_invalidate(sidkey);
- 		goto out_key_put;
-diff --git a/include/linux/key.h b/include/linux/key.h
-index 2f17e7dea1743..a2dc4e2737b9c 100644
---- a/include/linux/key.h
-+++ b/include/linux/key.h
-@@ -219,8 +219,8 @@ struct key {
- 	kuid_t			uid;
- 	kgid_t			gid;
- 	key_perm_t		perm;		/* access permissions */
--	unsigned short		quotalen;	/* length added to quota */
--	unsigned short		datalen;	/* payload data length
-+	unsigned int		quotalen;	/* length added to quota */
-+	unsigned int		datalen;	/* payload data length
- 						 * - may not match RCU dereferenced payload
- 						 * - payload should contain own length
- 						 */
+diff --git a/drivers/firmware/efi/efi.c b/drivers/firmware/efi/efi.c
+index 83b63dd2de9be..45a5d4fbd16b4 100644
+--- a/drivers/firmware/efi/efi.c
++++ b/drivers/firmware/efi/efi.c
+@@ -490,7 +490,7 @@ void __init efi_find_mirror(void)
+  * and if so, populate the supplied memory descriptor with the appropriate
+  * data.
+  */
+-int efi_mem_desc_lookup(u64 phys_addr, efi_memory_desc_t *out_md)
++int __efi_mem_desc_lookup(u64 phys_addr, efi_memory_desc_t *out_md)
+ {
+ 	efi_memory_desc_t *md;
+ 
+@@ -518,6 +518,9 @@ int efi_mem_desc_lookup(u64 phys_addr, efi_memory_desc_t *out_md)
+ 	return -ENOENT;
+ }
+ 
++extern int efi_mem_desc_lookup(u64 phys_addr, efi_memory_desc_t *out_md)
++	__weak __alias(__efi_mem_desc_lookup);
++
+ /*
+  * Calculate the highest address of an efi memory descriptor.
+  */
+diff --git a/drivers/xen/efi.c b/drivers/xen/efi.c
+index d1ff2186ebb48..3c792353b7308 100644
+--- a/drivers/xen/efi.c
++++ b/drivers/xen/efi.c
+@@ -26,6 +26,7 @@
+ 
+ #include <xen/interface/xen.h>
+ #include <xen/interface/platform.h>
++#include <xen/page.h>
+ #include <xen/xen.h>
+ #include <xen/xen-ops.h>
+ 
+@@ -292,3 +293,38 @@ void __init xen_efi_runtime_setup(void)
+ 	efi.get_next_high_mono_count	= xen_efi_get_next_high_mono_count;
+ 	efi.reset_system		= xen_efi_reset_system;
+ }
++
++int efi_mem_desc_lookup(u64 phys_addr, efi_memory_desc_t *out_md)
++{
++	static_assert(XEN_PAGE_SHIFT == EFI_PAGE_SHIFT,
++	              "Mismatch between EFI_PAGE_SHIFT and XEN_PAGE_SHIFT");
++	struct xen_platform_op op;
++	union xenpf_efi_info *info = &op.u.firmware_info.u.efi_info;
++	int rc;
++
++	if (!efi_enabled(EFI_PARAVIRT) || efi_enabled(EFI_MEMMAP))
++		return __efi_mem_desc_lookup(phys_addr, out_md);
++	phys_addr &= ~(u64)(EFI_PAGE_SIZE - 1);
++	op = (struct xen_platform_op) {
++		.cmd = XENPF_firmware_info,
++		.u.firmware_info = {
++			.type = XEN_FW_EFI_INFO,
++			.index = XEN_FW_EFI_MEM_INFO,
++			.u.efi_info.mem.addr = phys_addr,
++			.u.efi_info.mem.size = U64_MAX - phys_addr,
++		},
++	};
++
++	rc = HYPERVISOR_platform_op(&op);
++	if (rc) {
++		pr_warn("Failed to lookup header 0x%llx in Xen memory map: error %d\n",
++		        phys_addr, rc);
++	}
++
++	out_md->phys_addr	= info->mem.addr;
++	out_md->num_pages	= info->mem.size >> EFI_PAGE_SHIFT;
++	out_md->type    	= info->mem.type;
++	out_md->attribute	= info->mem.attr;
++
++	return 0;
++}
+diff --git a/include/linux/efi.h b/include/linux/efi.h
+index 68b2c82df2b62..effbf903ed882 100644
+--- a/include/linux/efi.h
++++ b/include/linux/efi.h
+@@ -734,6 +734,7 @@ extern u64 efi_mem_attribute (unsigned long phys_addr, unsigned long size);
+ extern int __init efi_uart_console_only (void);
+ extern u64 efi_mem_desc_end(efi_memory_desc_t *md);
+ extern int efi_mem_desc_lookup(u64 phys_addr, efi_memory_desc_t *out_md);
++extern int __efi_mem_desc_lookup(u64 phys_addr, efi_memory_desc_t *out_md);
+ extern void efi_mem_reserve(phys_addr_t addr, u64 size);
+ extern int efi_mem_reserve_persistent(phys_addr_t addr, u64 size);
+ extern void efi_initialize_iomem_resources(struct resource *code_resource,
 -- 
 2.53.0
 
