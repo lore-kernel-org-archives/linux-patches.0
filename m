@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913553;
-	b=JrVKmwcnN27nZYb6PSlpyLWtTfehtypDwM4GR1oNuk7aOg3faTiXUqLfhqL7o/jweT+h
-	 75EEDXHHLtu3LWLxV8mzXngs+zIJFeUOLAgbKdBWMzAIu1oCDQBTl41QLCbZkBFlHXc+0
-	 cKCBzYS9n8v9IiS26T7PGu+PgNpukxbnVdLZ7ZWJiU5CWO/Ozq0raqh1rsSGGLtMRndak
-	 5tIKrYgTJVhOS1QMtC8oa3U8Pe9JiqrAdZHyResrXlbywaofN++jVcrzyzOQye30hVYR6
-	 nnFo+siql4vkBQPJsbUHPs8Tlu1RnmYkawcz6tlV4+oaKSIiocGNPCKMFg+sxpBQZVA==
+	t=1796913555;
+	b=GtU46Ooqfmr8AkRbuB8q00phwswfBaQvrAKvB0UgeHlx70MDoBpzJoMUlyK1sKVjX/RG
+	 uHwzHllX+4832kep2zfL3YUe6Hb4WuMl81kthqrK4vRxsbgld3/BsBXRC6mDTWhd/L3CI
+	 HWvzYTdy5A256DQwUpq18QAR3Fqbm1cPjjbM780+ZokaYplbJa2VH0Ft19Nj1EtP+cVFc
+	 YJuFCmrt19GsM+JAjgqxdOH4q9aBd0bHTsp9+3S4GoiB/eFRJnujLqq4h3BmhnLO3GiWB
+	 dG2rUyosO2WXlQmPU3aAWzX59YkbhWXor1sl7l0pFYS72qWmRzcBcCnwjzqX64O2vCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913553;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913555;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=t9d6/zsbGOb7B2kijOtsZUZoPhuz0pnqnSXpUCG2jKE=;
-	b=WrAjXmUX+nJF7/GNOm1RcYJLkFKTz6EbIRNd5vCkp/NGQqbal3PYUQGxU6RA+DcmmKah
-	 a4FZcroItjKt2zJ4Y+ecvwieX8zz83kRla398ei8vvh6IHP76kSPt+kA1vAOc2CBVCc1H
-	 95oFkoUusw26IveB1BtX6XLD9MIdHRTBEfGYF1+kQSw8NkXupGwvYNqj8/ku1oAnb81n3
-	 FcMGRSuuQ75ow0Ud8xvBjFDIy5zRHBiU0IpsS7RX+p13g1TMyDepd6mcHIzQWN6raDq1E
-	 LpZ6PqSx/7LfvGGnweCP5ndypLzvY9KB7Yt2saK2RsNGdxI05Lri7Dxszn6uHC5bV4Q==
+	bh=DN5O/NgED6/EUQC3GnIURMEo60nmxlsUVGhVjlVB4q8=;
+	b=3J7C4X2/BmZJx+NYco3vadA71a1+ShXt6hIohhFPLo6P326Gw+xYsUlyO/b6J+CxTrN4
+	 cFZ5nOte4I6Ej4ZFsiNnb9V3bGI5JDGlaDWBfqvAsaQiWUtPrJJQ2dZoKP+KB999OmUiV
+	 SrsVbSQnj13kfrOKNT2aoZ8pT99Ap93fdUnCFX0DbYl1dq6QNxmvhQQU2YZ4rRkxvHRso
+	 mO5j4mPvQ4WUOt1Sxw6uVJ9EevNdic++JSYJ87fV5IDOXakoUytcqFCNVG9RbsEirri8W
+	 W6hEkRS08R9Do4g0PSFu0k37QON33otXKIq1zbrdyM47fnP2PdLpruPxQKIJ5garREQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rOGNJ7Ir;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NsPfbAaW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09C9B606A32E;
-	Thu, 10 Dec 2026 14:39:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84970606A325;
+	Thu, 10 Dec 2026 14:39:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rOGNJ7Ir
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0EFBF1F0092B;
-	Thu, 10 Dec 2026 14:39:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NsPfbAaW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D75F61F00936;
+	Thu, 10 Dec 2026 14:39:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913552;
-	bh=t9d6/zsbGOb7B2kijOtsZUZoPhuz0pnqnSXpUCG2jKE=;
+	s=korg; t=1796913555;
+	bh=DN5O/NgED6/EUQC3GnIURMEo60nmxlsUVGhVjlVB4q8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=rOGNJ7IrJf7MI0CvZW7cOrIbZPX7cfMus339iEZwkDmkr+bzn5G4KSxwOfFhve6QU
-	 bZuMdmbeHPbVOsqtxOKhJrS6IN9rEsMz5JbfuzMt9byC014N5VJ3pLxCoG99IajloF
-	 rNzatWhz1xWtqjvRVu0og75dP8U/M8/Ov0Enn+PE=
+	b=NsPfbAaWkjjHUUKSFR/hQ775uZpCZgiRiMjtInBRjSBHWku2+IROGVnnRXVop3fDl
+	 AQOWOqgzVjCq7zd0H+Jbxqe7erAO5I0Myu9XPFZNRvW0mNtp3Q/xLM5DegJpCBBLqP
+	 uBijc9mTa5+kgB2TnNVOwvvlgyqUD5F+L0LyNEfs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Shance Luo <luoshance@hygon.cn>,
+	Atish Patra <atishp@meta.com>,
+	Thomas Gleixner <tglx@kernel.org>,
 	"Borislav Petkov (AMD)" <bp@alien8.de>,
 	stable@kernel.org
-Subject: [PATCH 6.18 538/588] x86/CPU: Fix FPDSS on Hygon
-Date: Thu, 10 Dec 2026 14:40:10 +0100
-Message-ID: <20261210134045.574202552@linuxfoundation.org>
+Subject: [PATCH 6.18 539/588] x86/entry: Make SafeRET robust also against NMIs
+Date: Thu, 10 Dec 2026 14:40:11 +0100
+Message-ID: <20261210134045.597890506@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -68,36 +69,275 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Shance Luo <luoshance@hygon.cn>
+From: Atish Patra <atishp@meta.com>
 
-commit 4c2abd86d10720ce4a2330c2ca01cca39bd727ab upstream.
+commit 86d477c009ed7f3a24b420b7f4aa314fabe36be3 upstream.
 
-Hygon family 0x18 CPUs are affected by the same floating-point divider issue
-as AMD Zen1: the divider can leave partial results of previous operations
-behind, which another attacker thread can sample.
+On NMI entry, the kernel copies three exception frames which are used in
+crazy ways in order to be able to handle nested NMIs.
 
-Enable the mitigation.
+However, when that handler interrupts a SafeRET sequence of a #VC
+exception, it would copy the SafeRET-unfixed rSP and rIP into those
+frames.
 
-Signed-off-by: Shance Luo <luoshance@hygon.cn>
+paranoid_entry() later will fix up the original frame but the IRET frame
+which is the one actually used to return from the NMI handler remains
+unfixed, leaving the two frames inconsistent.
+
+And because this is a #VC exception which gets to use
+__sev_es_ist_enter() to handle NMIs raised in the #VC exception entry
+code, that function will use the fixed up stack pointer from pt_regs.
+
+However, in doing so, it will overwrite the return address which the
+stale IRET frame still needs, leading up to the NMI returning to the
+old, now stale VC stack slot.
+
+Convert the SafeRET frame fixup code to asm and change it so that it
+can get a frame passed in and it can correct it before it gets worked on
+later.
+
+And because it is an asm macro, it doesn't need the LFENCE speculation
+stopper anymore.
+
+Fixes: 7e7f81cf6f5c ("x86/bugs: Make Safe-RET robust against interrupt injection")
+Signed-off-by: Atish Patra <atishp@meta.com>
+Co-developed-by: Thomas Gleixner <tglx@kernel.org>
+Signed-off-by: Thomas Gleixner <tglx@kernel.org>
 Signed-off-by: Borislav Petkov (AMD) <bp@alien8.de>
 Cc: <stable@kernel.org>
-Link: https://patch.msgid.link/20261119075330.961-1-luoshance@hygon.cn
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/x86/kernel/cpu/hygon.c |    3 +++
- 1 file changed, 3 insertions(+)
+ arch/x86/entry/entry_64.S            |    7 +-
+ arch/x86/include/asm/nospec-branch.h |   91 +++++++++++++++++++----------------
+ arch/x86/kernel/cpu/bugs.c           |   39 ---------------
+ arch/x86/lib/retpoline.S             |    6 +-
+ 4 files changed, 58 insertions(+), 85 deletions(-)
 
---- a/arch/x86/kernel/cpu/hygon.c
-+++ b/arch/x86/kernel/cpu/hygon.c
-@@ -232,6 +232,9 @@ static void init_hygon(struct cpuinfo_x8
+--- a/arch/x86/entry/entry_64.S
++++ b/arch/x86/entry/entry_64.S
+@@ -937,7 +937,7 @@ SYM_CODE_START(paranoid_entry)
+ 	IBRS_ENTER save_reg=%r15
+ 	UNTRAIN_RET_FROM_CALL
  
- 	/* Hygon CPUs don't need fencing after x2APIC/TSC_DEADLINE MSR writes. */
- 	clear_cpu_cap(c, X86_FEATURE_APIC_MSRS_FENCE);
+-	HANDLE_INTR_SAFERET 8(%rsp)
++	FIXUP_INTR_SAFERET %rsp
+ 
+ 	RET
+ SYM_CODE_END(paranoid_entry)
+@@ -1044,7 +1044,7 @@ SYM_CODE_START(error_entry)
+ 
+ 	VALIDATE_UNRET_END
+ 
+-	HANDLE_INTR_SAFERET 8(%rsp)
++	FIXUP_INTR_SAFERET %rsp
+ 
+ 	cmpq	$.Lgs_change, RIP+8(%rsp)
+ 	jne	.Lerror_entry_done_lfence
+@@ -1205,6 +1205,9 @@ SYM_CODE_START(asm_exc_nmi)
+ 	jmp	swapgs_restore_regs_and_return_to_usermode
+ 
+ .Lnmi_from_kernel:
++	/* Repair the source frame before inspecting or copying it. */
++	FIXUP_NMI_INTR_SAFERET %rsp
 +
-+	pr_notice_once("Hygon FPDSS bug detected, enabling mitigation.\n");
-+	msr_set_bit(MSR_AMD64_FP_CFG, MSR_AMD64_FP_CFG_ZEN1_DENORM_FIX_BIT);
- }
+ 	/*
+ 	 * Here's what our stack frame will look like:
+ 	 * +---------------------------------------------------------+
+--- a/arch/x86/include/asm/nospec-branch.h
++++ b/arch/x86/include/asm/nospec-branch.h
+@@ -184,42 +184,39 @@
+  *
+  * The Safe-RET sequence is:
+  *
+- * CALL
+- * LEA 8(%RSP), %RSP
+- * RET
+- *
+- * The two CMPs below check whether RIP points to after the CALL or after the
+- * LEA.
+- *
+- * The LFENCE below is to address this particular speculation case:
+- *
+- * 1. Userspace runs and poisons the BTB around the safe-RET routine
+- *
+- * 2. Userspace triggers some kind of exception
+- *
+- * 3. Kernel executes error_entry() and mis-speculates the branch into thinking
+- *    it actually came from kernel space
+- *
+- * 4. The kernel then further mis-speculates that the exception occurred due
+- *    to an interrupted safe-RET
+- *
+- * 5. The handle_interrupted_saferet() routine speculatively executes and
+- *    speculatively does a safe-RET. But this is unsafe since it was never
+- *    untrained.
+- *
+- * The LFENCE fixes this by ensuring step 5 is never reached speculatively.
+- * Note that this LFENCE only occurs if safe-RET was actually interrupted (so
+- * it's outside of the normal path).
+- */
+-#define __HANDLE_INTR_SAFERET(name, pt_regs)		\
+-	cmpq	$(name), RIP+pt_regs;			\
+-	jb	1f;					\
+-	cmpq	$(name)+5, RIP+pt_regs;			\
+-	ja	1f;					\
+-	lfence;						\
+-	leaq	pt_regs, %rdi;				\
+-	call	handle_interrupted_saferet;		\
+-	1:
++ *	CALL	L1
++ * L1:	LEA	8(%RSP), %RSP
++ * L2:	RET
++ *
++ * The C equivalent of the ASM sequence below is:
++ *
++ *	if (ptr->RIP > L2)	// After RET?
++ *		goto done;
++ *	if (ptr->RIP < L1)	// Before LEA ?
++ *		goto done;
++ *	if (ptr->RIP == L1)	// At LEA ?
++ *		ptr->RSP += 8;	// Emulate LEA
++ *	tmp = *ptr->RSP;	// Read original return IP
++ *	ptr->RIP = tmp;		// Overwrite interrupt return IP
++ *	ptr->RSP += 8;		// Emulate RET
++ *
++ * This ensures that this interrupt returns to the original return IP without
++ * resuming the interrupted safe-RET sequence.
++ */
++#define __FIXUP_INTR_SAFERET(name, ptr, rip_offs, rsp_offs)	\
++	cmpq	$(name)+5, rip_offs(ptr);			\
++	ja	2f;						\
++	cmpq	$(name), rip_offs(ptr);				\
++	jb	2f;						\
++	jne	1f;						\
++	addq	$8, rsp_offs(ptr);				\
++	1:;							\
++	movq	rsp_offs(ptr), %rdx;				\
++	movq	(%rdx), %rdx;					\
++	movq	%rdx, rip_offs(ptr);				\
++	addq	$8, rsp_offs(ptr);				\
++	2:
++
  
- static void cpu_detect_tlb_hygon(struct cpuinfo_x86 *c)
+ #ifdef __ASSEMBLER__
+ 
+@@ -304,7 +301,7 @@
+ .macro CALL_UNTRAIN_RET
+ #if defined(CONFIG_MITIGATION_UNRET_ENTRY) || defined(CONFIG_MITIGATION_SRSO)
+ 	ALTERNATIVE_2 "", "call entry_untrain_ret", X86_FEATURE_UNRET, \
+-		          "call srso_alias_untrain_ret", X86_FEATURE_SRSO_ALIAS
++			  "call srso_alias_untrain_ret", X86_FEATURE_SRSO_ALIAS
+ #endif
+ .endm
+ 
+@@ -338,12 +335,25 @@
+ #define UNTRAIN_RET_FROM_CALL \
+ 	__UNTRAIN_RET X86_FEATURE_ENTRY_IBPB, __stringify(RESET_CALL_DEPTH_FROM_CALL)
+ 
+-.macro HANDLE_INTR_SAFERET pt_regs
++.macro FIXUP_INTR_SAFERET pt_regs
+ #ifdef CONFIG_MITIGATION_SRSO
+ 	ALTERNATIVE_2 "", \
+-	__stringify(__HANDLE_INTR_SAFERET(srso_safe_ret, \pt_regs)), X86_FEATURE_SRSO, \
+-	__stringify(__HANDLE_INTR_SAFERET(srso_alias_safe_ret, \pt_regs)), X86_FEATURE_SRSO_ALIAS
++	__stringify(__FIXUP_INTR_SAFERET(srso_safe_ret, \pt_regs, RIP+8, RSP+8)), X86_FEATURE_SRSO, \
++	__stringify(__FIXUP_INTR_SAFERET(srso_alias_safe_ret, \pt_regs, RIP+8, RSP+8)), X86_FEATURE_SRSO_ALIAS
++#endif
++.endm
+ 
++/*
++ * Note the offsets encoding below:
++ *
++ * The IRET frame at call site in asm_exc_nmi() starts at 8(%rsp) (NMI handler
++ * users %rdx as a temp var so it pushes it on the stack on entry).
++ */
++.macro FIXUP_NMI_INTR_SAFERET fptr
++#ifdef CONFIG_MITIGATION_SRSO
++	ALTERNATIVE_2 "", \
++	__stringify(__FIXUP_INTR_SAFERET(srso_safe_ret, \fptr, RIP-RIP+8, RSP-RIP+8)), X86_FEATURE_SRSO, \
++	__stringify(__FIXUP_INTR_SAFERET(srso_alias_safe_ret, \fptr, RIP-RIP+8, RSP-RIP+8)), X86_FEATURE_SRSO_ALIAS
+ #endif
+ .endm
+ 
+@@ -680,7 +690,6 @@ static __always_inline void x86_idle_cle
+ 
+ void srso_safe_ret(void);
+ void srso_alias_safe_ret(void);
+-void handle_interrupted_saferet(struct pt_regs *regs);
+ 
+ #endif /* __ASSEMBLER__ */
+ 
+--- a/arch/x86/kernel/cpu/bugs.c
++++ b/arch/x86/kernel/cpu/bugs.c
+@@ -3841,42 +3841,3 @@ void __warn_thunk(void)
+ {
+ 	WARN_ONCE(1, "Unpatched return thunk in use. This should not happen!\n");
+ }
+-
+-#ifdef CONFIG_MITIGATION_SRSO
+-/*
+- * Called during exception/interrupt entry if interrupted during the
+- * safe-RET sequence.  The safe-RET sequence consists of 3 instructions:
+- *
+- *	CALL
+- *	LEA 8(%RSP), %RSP
+- *	RET
+- *
+- * An interrupt after the CALL or after the LEA could potentially lead
+- * to branch predictor poisoning and results in the sequence not being
+- * able to be safely resumed.
+- *
+- * Therefore, modify the regs state as if the remaining part of the
+- * safe-RET sequence executed so the interrupt returns back to the
+- * desired return target, instead of the to the safe-RET sequence.
+- */
+-void noinstr handle_interrupted_saferet(struct pt_regs *regs)
+-{
+-	unsigned long rip = regs->ip;
+-
+-	if (rip == (unsigned long) srso_safe_ret ||
+-	    rip == (unsigned long) srso_alias_safe_ret) {
+-	    /* Modify stack pointer as if LEA executed: */
+-	    regs->sp += 8;
+-	}
+-
+-	/*
+-	 * Adjust registers as if RET executed:
+-	 *
+-	 * 1. Read the return address off the stack and into rIP:
+-	 */
+-	regs->ip = *(unsigned long *)(regs->sp);
+-
+-	/* 2. Pop rIP off the stack: */
+-	regs->sp += 8;
+-}
+-#endif /* CONFIG_MITIGATION_SRSO */
+--- a/arch/x86/lib/retpoline.S
++++ b/arch/x86/lib/retpoline.S
+@@ -210,13 +210,13 @@ SYM_CODE_START_NOALIGN(srso_alias_safe_r
+ 
+ 	/*
+ 	 * Tell objtool that those are not function pointers referenced by
+-	 * __HANDLE_INTR_SAFERET(). Below too.
++	 * FIXUP_[NMI_]INTR_SAFERET(). Below too.
+ 	 */
+ 	ANNOTATE_NOENDBR
+ 
+ 	/*
+ 	 * Safe-RET sequence. If you need to change it, adjust
+-	 * handle_interrupted_saferet() too.
++	 * FIXUP_[NMI_]INTR_SAFERET() too.
+ 	 */
+ 	lea 8(%_ASM_SP), %_ASM_SP
+ 	UNWIND_HINT_FUNC
+@@ -261,7 +261,7 @@ SYM_CODE_START_LOCAL_NOALIGN(srso_untrai
+ SYM_INNER_LABEL(srso_safe_ret, SYM_L_GLOBAL)
+ 	/*
+ 	 * Safe-RET sequence. If you need to change it, adjust
+-	 * handle_interrupted_saferet() too.
++	 * FIXUP_[NMI_]INTR_SAFERET() too.
+ 	 */
+ 	lea 8(%_ASM_SP), %_ASM_SP
+ 	ret
 
 
