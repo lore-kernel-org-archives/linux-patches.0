@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913766;
-	b=AuZ3YO3fbD0AxO/tbmx4sPvaPoPaOMuolNwPJ/o5n4GQTgD4AmCRY2HghspBWJ2QsK2A
-	 SAXyXBlk5CG3C/1lpYgwZc60Q0AQtVxyI3tWbDpkCCfaBhieJZs/lSdC9pWOWEpTBzPKE
-	 pUQwi9rF+lLVWOmEIGcm3hpwDSmeyPGRqv0NV/SqTws9u8/O5jv69Rmq8htLKovQTMk5l
-	 KVc3sg09TMUl8TExPjlvA98Kta/lWmzUBu4DWPp7NVcMWD1pXr9CLGlM2wyVZDzovsOth
-	 khzvoxi8iFYlo0elOZyuTouvny/ftmQWn+pkxc+r9DwiDEGBNqYSnyQ+9tYUnitR25g==
+	t=1796913769;
+	b=OOun02dVZgxr0qxo7HE/+nhQfL+V/1m4Y8weKfAf4cDcYeGr4S7qv/eS6Xm4UFJCWTSk
+	 kj8AYm0K3pNwJXv+zeM3ImOh4H7CImQEM3Mir8p41+H93ZXgWBZivOL4N6zwHdYkugyhI
+	 uXjd19ai5tokgnGr42R42ATbKNtUgkriKEiDgnwVOtp5BtdUPEGXh8ehAoclqkrcjBo6e
+	 9nnEec6eyGSABZeoyYDJxL3ISAZPYZ4BBmTo9+tv0ALwLgLI99aRq5jas/PlWIla2OM2V
+	 sBUWQnI15FT7pj3YAf5oUzSPDedF0kr5ti6WGkD66nXX+pUo2H+nt8UNsizOovqZ7Hg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913766;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913769;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=luYzZQnmC2SyTcrw0GN7vYrDJKyZDWM+RbSzuYAC5Yk=;
-	b=wPPYXmFYKYKCG7CoXRqOedOneGkJPtauyd1Wn8P4zQGE0y6l2LIpyAcpcS3hrnyujYBZ
-	 ww/F7vCd6Aom4nMNtzC/DQjhhMkY9Gsg++GCMScF2Q6FH+9LknhzZ0/qrTNIm7l2eKGXZ
-	 cXxY67UYws0lbgkh/SapClwjJ4RmUU7/BqYYUq75Qg0dplwfGW9yiGCu45dr/k/FWfoZ0
-	 tckSJhQW0nNqNVYICY3e27FEHkD7duVkMgPfIfXcWTipLl7OtsgtkrQbKJ9WGGdMsvgcH
-	 Ss/6UqsFIWst9POdnbiS75j/cgtbMdlH4fPfaSfUKiBZdpB7G3pAjTe7s6r+9Qxut4g==
+	bh=REjAphqs6ERzPdOeVQr2rplor36TBmp8ASdr98rYtHc=;
+	b=KE4jVAqn+Bp6qUP0Y5ZI30kfnCmWMjl1HK1E9ud5k0h/G24dBQGkcbYwshZ4MVS0g7X/
+	 dJ1y8/j4+fye0uOAzaY+Yr9kY3m60j+vujaWbEC6w8IDkHdXXP+MtIPRdNEfHjqtUrftp
+	 SdX2OsLIqWHd48a4xaI1W6fDsvMJZU3HlxT+Krs1Tk/LI9B/KbaXpWuHlbpojHfTvXRQ+
+	 O7od5oqIIDSZbGkxLqHKy3yz307j2vr977UvCBjrmZURsYedRvmsq39iEL6xKniFdzTqT
+	 3ZsnfceAw4h48HpstVwu9C4zqBcv1QsW0pkBMOt5Uz9uVD3TUc4XoRJ8Cy/S9PuvbpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IvsHyFtA;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2a3Ja2I6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C3A0606A327;
-	Thu, 10 Dec 2026 14:42:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DBB1606A32F;
+	Thu, 10 Dec 2026 14:42:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IvsHyFtA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E060A1F00A04;
-	Thu, 10 Dec 2026 14:42:45 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2a3Ja2I6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE26C1F0092B;
+	Thu, 10 Dec 2026 14:42:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913766;
-	bh=luYzZQnmC2SyTcrw0GN7vYrDJKyZDWM+RbSzuYAC5Yk=;
+	s=korg; t=1796913769;
+	bh=REjAphqs6ERzPdOeVQr2rplor36TBmp8ASdr98rYtHc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IvsHyFtAUK1oa+1RkVvoFsknQn/OBKh1txNrl8ZKSmFzq6Xt8/5/SnXEtl3FehVWq
-	 2qxETawD3lGnkqxbgcM4Bhek/qNaVbDM0RbSNebLluTE4TiFfl8Ybs8TVchKdGsEbN
-	 0fTfRwPsNBbHqcUDNRs9erzLgpOu2M80XLs5VNfQ=
+	b=2a3Ja2I6a2DzLtK8o9hbV/tA0Rpa6is5OdoMOCLJhjYON6CPXcR3/KRTJ+Unx4aO2
+	 IL8Slnapa3MtzoQlyQTyfXKx3/xIHZij78FZDY0U6x8LeVE2a+ihp7G8JHI4gHr1O8
+	 axTb60XOlkj6QnROTFkRjihOTiDx4QG+rabADWcA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>,
+	Chris Mason <mason@kernel.org>,
 	Sean Christopherson <seanjc@google.com>,
 	Paolo Bonzini <pbonzini@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 029/592] KVM: Set mn_active_invalidate_count when the VMs mm is released
-Date: Thu, 10 Dec 2026 14:31:40 +0100
-Message-ID: <20261210134033.050514816@linuxfoundation.org>
+Subject: [PATCH 6.12 030/592] KVM: Invalidate all GFN=>PFN caches when VM and/or its process is dying
+Date: Thu, 10 Dec 2026 14:31:41 +0100
+Message-ID: <20261210134033.077729408@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -70,111 +72,128 @@ Content-Transfer-Encoding: 8bit
 
 From: Sean Christopherson <seanjc@google.com>
 
-[ Upstream commit fca5e4804655f39e40cf302ca37f6bd35445881b ]
+[ Upstream commit c4424cbaaf04f3d3113d838ef836529a533b390a ]
 
-Set mn_active_invalidate_count permanently (until the VM is destroyed) when
-the VM's mmu_notifier release() hook is called, i.e. when the VM and/or its
-process is dying.  This will allow using gfn_to_pfn_cache_invalidate_start()
-more or less verbatim to invalidate all GPCs on .release(), without having
-to play games with the sequence count.  As pointed out by Sashiko, a racing
-hva_to_pfn_retry() could set its GPC valid after re-acquiring gpc->lock if
-it's not forced to retry.
+Invalidate all GPCs in kvm_flush_shadow_all(), i.e. when a VM or its owning
+process is dying, to ensure a GPC can't be used after the associated mm has
+exited, e.g. via a timer callback.  Take care to invalidate the caches
+before notifying arch code that memory has been reclaimed, as all in-flight
+accesses must complete before KVM SEV performs cache maintenance on the
+affected memory.
 
-Isolate the mn_active_invalidate_count change on the off chance it causes
-problems.  Elevating mn_active_invalidate_count should be a-ok because it's
-already possible for kvm_mmu_notifier_release() to run while the count is
-elevated *and* cause it to remain elevated, as .release() can be called
-between .invalidate_range_start() and .invalidate_range_end().  If that
-happens, the matching end() will never occur, but kvm_destroy_vm() will
-squash the count before freeing memslots.  Note, there can't be any
-in-flight memslot updates when .release() runs, as KVM only does memslot
-updates from process context (except for the kvm_destroy_vm() case).
+  BUG: KASAN: use-after-free in kvm_xen_set_evtchn_fast+0x3fe/0xfd0 [kvm]
+  Write of size 8 at addr ffff88852702c800 by task swapper/4/0
+  CPU: 4 UID: 0 PID: 0 Comm: swapper/4 Not tainted 7.3.0-rc3-master-g587858367581-dirty-kasan #1 PREEMPT(lazy)
+  Hardware name: LENOVO 21HMCTO1WW/21HMCTO1WW, BIOS N3XET48W (1.23 ) 11/01/2023
+  Call Trace:
+   <IRQ>
+   dump_stack_lvl+0x91/0xf0
+   print_report+0xd1/0x630
+   kasan_report+0xf3/0x130
+   kasan_check_range+0x11c/0x200
+   __kasan_check_write+0x14/0x30
+   kvm_xen_set_evtchn_fast+0x3fe/0xfd0 [kvm]
+   xen_timer_callback+0x1eb/0x2b0 [kvm]
+   __hrtimer_run_queues+0x43e/0x8b0
+   hrtimer_interrupt+0x3aa/0xa00
+   __sysvec_apic_timer_interrupt+0xc1/0x3a0
+   sysvec_apic_timer_interrupt+0x8d/0xd0
+   </IRQ>
+   <TASK>
+   asm_sysvec_apic_timer_interrupt+0x1b/0x20
+  The buggy address belongs to the physical page:
+  page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x7965608db pfn:0x52702c
+  flags: 0x17ffffc0000000(node=0|zone=2|lastcpupid=0x1fffff)
+  raw: 0017ffffc0000000 ffffea0014864108 ffffea001c118e48 0000000000000000
+  raw: 00000007965608db 0000000000000000 00000000ffffffff 0000000000000000
+  page dumped because: kasan: bad access detected
 
-Adjust the sanity check on in-progress invalidations to account for an
-invalidate count of '1' now being the effective baseline when the VM is
-being destroyed.
+Alternatively, invalidate_all() could reuse invalidate_start(), but that'd
+require tweaking invalidate_start() to special case "all", as simply
+in 0=>ULONG_MAX is subtly misleading/wrong.  Because invalidate_start()
+takes an exclusive @end, using ULONG_MAX wouldn't strictly guarantee that
+all GPCs are invalidated.  That's somewhat of a moot point since GPCs only
+ever deal with user addresses and CONFIG_HAVE_KVM_PFNCACHE is only selected
+by x86, which guarantees ULONG_MAX is a kernel address.  But getting the
+logic "right" the first time is easy enough.
 
-Opportunistically tweak the comment to call out that unregistering the MMU
-notifier between start() and end() doesn't *guarantee* KVM should observe
-an in-progress invalidation, because KVM tracks those invalidations if and
-only if there is a relevant memslot.
+Reusing invalidate_start() would also be suboptimal, as it requires taking
+the per-GPC lock twice.  That's extremely unlikely to matter in practice,
+but again, open coding invalidate_all() isn't complex, and avoids making
+invalidate_start() itself (slightly) more complex.
 
-Opportunistically add a TODO to call out that KVM can stop squashing the
-invalidate count once x86 stops abusing internal memslot updates to unmap
-VMAs for KVM-internal memslots[*].
-
-Link: https://lore.kernel.org/all/20261030212112.2598640-7-seanjc@google.com [*]
+Fixes: 982ed0de4753 ("KVM: Reinstate gfn_to_pfn_cache with invalidation support")
 Cc: stable@vger.kernel.org
+Reported-by: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
+Closes: https://lore.kernel.org/all/20261017193911.40182-1-amirmohammad.eftekhar@cispa.de
+Suggested-by: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
+Reported-by: Chris Mason <mason@kernel.org>
+Suggested-by: Chris Mason <mason@kernel.org>
 Signed-off-by: Sean Christopherson <seanjc@google.com>
-Link: https://patch.msgid.link/20261120195742.55768-5-seanjc@google.com
+Link: https://patch.msgid.link/20261120195742.55768-6-seanjc@google.com
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- virt/kvm/kvm_main.c | 40 +++++++++++++++++++++++++++-------------
- 1 file changed, 27 insertions(+), 13 deletions(-)
+ virt/kvm/kvm_main.c |  1 +
+ virt/kvm/kvm_mm.h   |  2 ++
+ virt/kvm/pfncache.c | 12 ++++++++++++
+ 3 files changed, 15 insertions(+)
 
 diff --git a/virt/kvm/kvm_main.c b/virt/kvm/kvm_main.c
-index 02290261e64bf..29c723a06f68a 100644
+index 29c723a06f68a..e0d82b339006d 100644
 --- a/virt/kvm/kvm_main.c
 +++ b/virt/kvm/kvm_main.c
-@@ -919,6 +919,16 @@ static void kvm_mmu_notifier_release(struct mmu_notifier *mn,
- 	 */
- 	WARN_ON_ONCE(rcuwait_active(&kvm->mn_memslots_update_rcuwait));
+@@ -931,6 +931,7 @@ static void kvm_mmu_notifier_release(struct mmu_notifier *mn,
  
-+	/*
-+	 * Elevate the invalidate count to prevent concurrent walks of the user
-+	 * page tables from fully succeeding if they race with teardown of the
-+	 * page tables.  The elevated count will force lookups to always retry,
-+	 * until eventually the lookup fails outright after teardown completes.
-+	 */
-+	spin_lock(&kvm->mn_invalidate_lock);
-+	kvm->mn_active_invalidate_count++;
-+	spin_unlock(&kvm->mn_invalidate_lock);
-+
  	idx = srcu_read_lock(&kvm->srcu);
  	kvm_arch_flush_shadow_all(kvm);
++	gfn_to_pfn_cache_invalidate_all(kvm);
  	kvm_arch_guest_memory_reclaimed(kvm);
-@@ -1341,22 +1351,26 @@ static void kvm_destroy_vm(struct kvm *kvm)
- 	kvm_coalesced_mmio_free(kvm);
- #ifdef CONFIG_KVM_GENERIC_MMU_NOTIFIER
- 	mmu_notifier_unregister(&kvm->mmu_notifier, kvm->mm);
-+
- 	/*
--	 * At this point, pending calls to invalidate_range_start()
--	 * have completed but no more MMU notifiers will run, so
--	 * mn_active_invalidate_count may remain unbalanced.
--	 * No threads can be waiting in kvm_swap_active_memslots() as the
--	 * last reference on KVM has been dropped, but freeing
--	 * memslots would deadlock without this manual intervention.
-+	 * Sanity check KVM's tracking and internal use of start()+end(), e.g.
-+	 * to detect a unpaired start() or end().  KVM increments the count in
-+	 * kvm_mmu_notifier_release(), so the count must be at least 1; and
-+	 * if kvm->mmu_invalidate_in_progress is set, then KVM unregistered
-+	 * its MMU notifier between kvm_mmu_invalidate_range_start() and
-+	 * kvm_mmu_invalidate_range_end(), so kvm->mn_active_invalidate_count must
-+	 * have been elevated further by kvm_mmu_notifier_invalidate_range_start().
-+	 */
-+	WARN_ON_ONCE(kvm->mn_active_invalidate_count < 1 + !!kvm->mmu_invalidate_in_progress);
-+
-+	/*
-+	 * Squash the invalidate count so that arch code can update memslots
-+	 * as part of VM destruction.
- 	 *
--	 * If the count isn't unbalanced, i.e. KVM did NOT unregister its MMU
--	 * notifier between a start() and end(), then there shouldn't be any
--	 * in-progress invalidations.
-+	 * TODO: Drop this once KVM x86 no longer relies on setting internal
-+	 *       memslots to munmap() the corresponding VMAs.
- 	 */
--	if (kvm->mn_active_invalidate_count)
--		kvm->mn_active_invalidate_count = 0;
--	else
--		WARN_ON(kvm->mmu_invalidate_in_progress);
-+	kvm->mn_active_invalidate_count = 0;
+ 	srcu_read_unlock(&kvm->srcu, idx);
+ }
+diff --git a/virt/kvm/kvm_mm.h b/virt/kvm/kvm_mm.h
+index 92ec2bde65324..b21af4254e96c 100644
+--- a/virt/kvm/kvm_mm.h
++++ b/virt/kvm/kvm_mm.h
+@@ -30,12 +30,14 @@ kvm_pfn_t hva_to_pfn(unsigned long addr, bool atomic, bool interruptible,
+ void gfn_to_pfn_cache_invalidate_start(struct kvm *kvm,
+ 				       unsigned long start,
+ 				       unsigned long end);
++void gfn_to_pfn_cache_invalidate_all(struct kvm *kvm);
  #else
- 	kvm_flush_shadow_all(kvm);
- #endif
+ static inline void gfn_to_pfn_cache_invalidate_start(struct kvm *kvm,
+ 						     unsigned long start,
+ 						     unsigned long end)
+ {
+ }
++static inline void gfn_to_pfn_cache_invalidate_all(struct kvm *kvm) { }
+ #endif /* HAVE_KVM_PFNCACHE */
+ 
+ #ifdef CONFIG_KVM_PRIVATE_MEM
+diff --git a/virt/kvm/pfncache.c b/virt/kvm/pfncache.c
+index f0039efb9e1e3..cc3f6edf5c8a3 100644
+--- a/virt/kvm/pfncache.c
++++ b/virt/kvm/pfncache.c
+@@ -19,6 +19,18 @@
+ 
+ #include "kvm_mm.h"
+ 
++void gfn_to_pfn_cache_invalidate_all(struct kvm *kvm)
++{
++	struct gfn_to_pfn_cache *gpc;
++
++	guard(spinlock)(&kvm->gpc_lock);
++
++	list_for_each_entry(gpc, &kvm->gpc_list, list) {
++		guard(write_lock_irq)(&gpc->lock);
++		gpc->valid = false;
++	}
++}
++
+ /*
+  * MMU notifier 'invalidate_range_start' hook.
+  */
 -- 
 2.53.0
 
