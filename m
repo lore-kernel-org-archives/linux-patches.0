@@ -1,52 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914007;
-	b=2Pt+x2GSKIJGh84Bxq6hIKaCd6eOyC+oOOl6weuNPirsyTuzzawuF9QEMv3/xxpiQVra
-	 82O10c5D62BV6Y8T8100ejLBRVNhh+GuoUbO63BDBNdCEU5t5s6KXxlTj1cwBActUetFs
-	 I3ejB0EoQJwojmQn+R0SjeX9t+Nz+6r3qVZinXOxTEV71PWi540vPNmqRhxmTA7W3t+FV
-	 XkG+KUD8RUUXD+dtPfLVAOuba70LpWF5z8/Q73Xww0hr2NjnOdBWIkGYXctXe5KicvdZf
-	 Z00IrtU94HGpOK/14AvxhX59mUMokSCgW51ptHzB8POufvAsyCWDjUzyIjV5Cwj2MZg==
+	t=1796914010;
+	b=TbKcSBxHP7VXDFuGU0sSrfWYKu61na5dQRlFsSB306D/7t5vnmO7THKiI0h6G31AdXdn
+	 2V6xpCNrCSsYu3DJt2VXLusKrSVwihi1rZP7S8HoQXKcS1f4TNHn3bGqB+yXKCay/9PdN
+	 UjtQGuAg2+X0Bosq2mNLlnSE6m6f0+WSdJmvRez7aHM2pmblHwS5VIzxSLw72AH5zt5KU
+	 qdteYP0F0xuhpr+EIZ480lO4SRUPSsoQ4N0de08Kb4BVz6V5pVPlpaIEurh7HlW5NpoBa
+	 Q31c9qJuHIHNfd4LWnOpcB3y83OQGDCVGwDU0YDidPqBcZ7hI+ZALNXkOmIdNgvJXBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914007;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914010;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=FkPjPieAuXtAHG1xFtE8eixQhIZNJ/ukKGwSPvFCfMs=;
-	b=1fho4ln/haRp0lFcisFRl2NAaJlCE/nNOm41GwJm+FlFArN68h5/eqkG7/W3rjuaFDGE
-	 iqCYuwprWrpA0YGCYB/bedGDUUnMBmIQcLYeRt+KShN0+/Us455wsztwEuBEtGqD+z5lN
-	 ta2Uqp2D1iBdAgMBiiFvedNifOUH5Bn9MFJZ6sdGBkP/HNtRopvs/Uz3hz1ZdPdNqmQ+h
-	 wSok657P0ICQM7WMyth5OUhx/DQ7k5SsSOh+x6F2Oi1ykIcZr7+hInN65+7usQjRTRgLo
-	 9rR/ajiLQjR84rCAeXQgZQ1fHnRQo+n9EkyNJFytt216iXqC5Gs18omgWqSEAMXyHjw==
+	bh=CQG2t/83jZNGu1M/bRUabqgFebpIjYnqE27wTUp6Itc=;
+	b=2pihbTOqQASLDB3gBzxpSh9I8uo39cDOKi+oar2Ypma/NhfPZxXrMSjj2vPsjNdiwPcR
+	 x+6YwkwXH1HRysknwsVOmr3duuTTyjNwiADI7nBau58jnkCGqEhxfHYbQvO2bOOYbZrYq
+	 6bNJmZAubsd0jJlxDO5bjKer3mRWJTRnNbFibSthAbcttGL3H1YXmPjnCmRo0fckUePlc
+	 T25p53brYin3Cg/D03omhzD8hypAOV6XVZRPDYoKkif1biu1AFp9cAeD5rc2BCY5HLs5i
+	 TzfCYtMC8r73ksZWLjB9ZmxXmqluaobq6NlMg3x2FHyXtaLwbtoFGMREAONHjENNd+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ue7Qt1rR;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0qloP5O3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BDF6606A31A;
-	Thu, 10 Dec 2026 14:46:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B85C606A31A;
+	Thu, 10 Dec 2026 14:46:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ue7Qt1rR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A02D31F00A10;
-	Thu, 10 Dec 2026 14:46:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0qloP5O3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 639D81F0092B;
+	Thu, 10 Dec 2026 14:46:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914007;
-	bh=FkPjPieAuXtAHG1xFtE8eixQhIZNJ/ukKGwSPvFCfMs=;
+	s=korg; t=1796914009;
+	bh=CQG2t/83jZNGu1M/bRUabqgFebpIjYnqE27wTUp6Itc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Ue7Qt1rRBxQ0RcxPNd4/tqFLFGdFeh3zEC57kj2PEjXC7YRQfb6batfTaCjQ58yCN
-	 kUYC6TdvTyJJThxZWvNQ95U3ge+MZnmQ7J5NYNovgA4njJQPiUPgM+kFDbBCFRG50v
-	 mNaq2m/0PtR5REVbHgf422FW3hZMX60HYjEm+E54=
+	b=0qloP5O3kk64Z0807w/y9agUXclew/1cBzOmkAjAPTCv+i32MFrAA2zat3IRFZtp0
+	 C7FYRSMeQN9b6L6CrLdzxUHSj9rIfIkmvfzPuB3bBF97LQgypQoEYqozdVy1pJUmM3
+	 3YwRcXNv8t/m0OS6AEa9mHaFN28KPagWdZ/s1q2c=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Paulo Alcantara (Red Hat)" <pc@manguebit.com>,
-	Steve French <stfrench@microsoft.com>,
+	"Liam R. Howlett (Google)" <liam@infradead.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Chris Mason <mason@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Andrew Ballance <andrewjballance@gmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 115/592] smb: client: dont trust DFSREF_STORAGE_SERVER bit
-Date: Thu, 10 Dec 2026 14:33:06 +0100
-Message-ID: <20261210134035.340798710@linuxfoundation.org>
+Subject: [PATCH 6.12 098/592] maple_tree: update internal warning and bug_on code
+Date: Thu, 10 Dec 2026 14:32:49 +0100
+Message-ID: <20261210134034.881387163@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -68,68 +72,240 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Paulo Alcantara <pc@manguebit.com>
+From: Liam R. Howlett (Google) <liam@infradead.org>
 
-[ Upstream commit 77c2e45dbf9d2ced21d2cf6cc3b2a048d57ab7ad ]
+[ Upstream commit f51d35b81fb572c551e82ff72575d6dbb8e35ba9 ]
 
-Some servers don't respect the DFSREF_STORAGE_SERVER bit, so
-unconditionally tree connect to DFS link target and then decide
-whether or not continue chasing DFS referrals for DFS interlinks.
-Otherwise the client would fail to mount such shares.
+When CONFIG_DEBUG_MAPLE_TREE is set, call WARN_ON() once per site after
+the custom information is dumped about the tree.  Without using the
+kernel's WARN_ON calls, syzbot will not catch issues detected by this
+code.  The BUG_ON variants now stop instead of dumping and continuing.
 
-Signed-off-by: Paulo Alcantara (Red Hat) <pc@manguebit.com>
-Signed-off-by: Steve French <stfrench@microsoft.com>
+Update the non-debug code to call WARN_ON_ONCE() as well.
+
+The userspace tests asserted on dump_stack() but only print on
+WARN_ON(), so make WARN() fatal in maple-shared.h and have the maple
+test exit with the result of maple_tree_seed().
+
+Link: https://lore.kernel.org/20261103020724.2614498-4-liam@infradead.org
+Fixes: f0a1f866aba1 ("maple_tree: add debug BUG_ON and WARN_ON variants")
+Signed-off-by: Liam R. Howlett (Google) <liam@infradead.org>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reported-by: Lorenzo Stoakes <ljs@kernel.org>
+Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Cc: Chris Mason <mason@kernel.org>
+Cc: Alice Ryhl <aliceryhl@google.com>
+Cc: Andrew Ballance <andrewjballance@gmail.com>
+Cc: <stable@vger.kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/smb/client/dfs.c | 30 ++++++++++++++++--------------
- 1 file changed, 16 insertions(+), 14 deletions(-)
+ include/linux/maple_tree.h          | 48 ++++++++++++++---------------
+ tools/testing/radix-tree/maple.c    | 13 +++++---
+ tools/testing/shared/maple-shared.h | 33 ++++++++++++++++++++
+ 3 files changed, 66 insertions(+), 28 deletions(-)
 
-diff --git a/fs/smb/client/dfs.c b/fs/smb/client/dfs.c
-index 06d9cac3c686e..c191a20f5f21e 100644
---- a/fs/smb/client/dfs.c
-+++ b/fs/smb/client/dfs.c
-@@ -147,25 +147,27 @@ static int __dfs_referral_walk(struct dfs_ref_walk *rw)
- 			if (rc)
- 				continue;
+diff --git a/include/linux/maple_tree.h b/include/linux/maple_tree.h
+index 4300f7746f2dc..8647f2980c999 100644
+--- a/include/linux/maple_tree.h
++++ b/include/linux/maple_tree.h
+@@ -619,7 +619,7 @@ void mt_cache_shrink(void);
+ 		pr_info("Pass: %u Run:%u\n",				\
+ 			atomic_read(&maple_tree_tests_passed),		\
+ 			atomic_read(&maple_tree_tests_run));		\
+-		dump_stack();						\
++		BUG_ON(1);						\
+ 	} else {							\
+ 		atomic_inc(&maple_tree_tests_passed);			\
+ 	}								\
+@@ -635,7 +635,7 @@ void mt_cache_shrink(void);
+ 		pr_info("Pass: %u Run:%u\n",				\
+ 			atomic_read(&maple_tree_tests_passed),		\
+ 			atomic_read(&maple_tree_tests_run));		\
+-		dump_stack();						\
++		BUG_ON(1);						\
+ 	} else {							\
+ 		atomic_inc(&maple_tree_tests_passed);			\
+ 	}								\
+@@ -652,7 +652,7 @@ void mt_cache_shrink(void);
+ 		pr_info("Pass: %u Run:%u\n",				\
+ 			atomic_read(&maple_tree_tests_passed),		\
+ 			atomic_read(&maple_tree_tests_run));		\
+-		dump_stack();						\
++		BUG_ON(1);						\
+ 	} else {							\
+ 		atomic_inc(&maple_tree_tests_passed);			\
+ 	}								\
+@@ -661,16 +661,16 @@ void mt_cache_shrink(void);
+ #define MT_WARN_ON(__tree, __x)  ({					\
+ 	int ret = !!(__x);						\
+ 	atomic_inc(&maple_tree_tests_run);				\
+-	if (ret) {							\
+-		pr_info("WARN at %s:%d (%u)\n",				\
+-		__func__, __LINE__, __x);				\
++	if (!ret) {							\
++		atomic_inc(&maple_tree_tests_passed);			\
++	} else if (__ONCE_LITE_IF(ret)) {				\
++		pr_info("WARN at %s:%d\n",				\
++		__func__, __LINE__);					\
+ 		mt_dump(__tree, mt_dump_hex);				\
+ 		pr_info("Pass: %u Run:%u\n",				\
+ 			atomic_read(&maple_tree_tests_passed),		\
+ 			atomic_read(&maple_tree_tests_run));		\
+-		dump_stack();						\
+-	} else {							\
+-		atomic_inc(&maple_tree_tests_passed);			\
++		WARN_ON(1);						\
+ 	}								\
+ 	unlikely(ret);							\
+ })
+@@ -678,17 +678,17 @@ void mt_cache_shrink(void);
+ #define MAS_WARN_ON(__mas, __x) ({					\
+ 	int ret = !!(__x);						\
+ 	atomic_inc(&maple_tree_tests_run);				\
+-	if (ret) {							\
+-		pr_info("WARN at %s:%d (%u)\n",				\
+-		__func__, __LINE__, __x);				\
++	if (!ret) {							\
++		atomic_inc(&maple_tree_tests_passed);			\
++	} else if (__ONCE_LITE_IF(ret)) {				\
++		pr_info("WARN at %s:%d\n",				\
++		__func__, __LINE__);					\
+ 		mas_dump(__mas);					\
+ 		mt_dump((__mas)->tree, mt_dump_hex);			\
+ 		pr_info("Pass: %u Run:%u\n",				\
+ 			atomic_read(&maple_tree_tests_passed),		\
+ 			atomic_read(&maple_tree_tests_run));		\
+-		dump_stack();						\
+-	} else {							\
+-		atomic_inc(&maple_tree_tests_passed);			\
++		WARN_ON(1);						\
+ 	}								\
+ 	unlikely(ret);							\
+ })
+@@ -696,18 +696,18 @@ void mt_cache_shrink(void);
+ #define MAS_WR_WARN_ON(__wrmas, __x) ({					\
+ 	int ret = !!(__x);						\
+ 	atomic_inc(&maple_tree_tests_run);				\
+-	if (ret) {							\
+-		pr_info("WARN at %s:%d (%u)\n",				\
+-		__func__, __LINE__, __x);				\
++	if (!ret) {							\
++		atomic_inc(&maple_tree_tests_passed);			\
++	} else if (__ONCE_LITE_IF(ret)) {				\
++		pr_info("WARN at %s:%d\n",				\
++		__func__, __LINE__);					\
+ 		mas_wr_dump(__wrmas);					\
+ 		mas_dump((__wrmas)->mas);				\
+ 		mt_dump((__wrmas)->mas->tree, mt_dump_hex);		\
+ 		pr_info("Pass: %u Run:%u\n",				\
+ 			atomic_read(&maple_tree_tests_passed),		\
+ 			atomic_read(&maple_tree_tests_run));		\
+-		dump_stack();						\
+-	} else {							\
+-		atomic_inc(&maple_tree_tests_passed);			\
++		WARN_ON(1);						\
+ 	}								\
+ 	unlikely(ret);							\
+ })
+@@ -715,9 +715,9 @@ void mt_cache_shrink(void);
+ #define MT_BUG_ON(__tree, __x)		BUG_ON(__x)
+ #define MAS_BUG_ON(__mas, __x)		BUG_ON(__x)
+ #define MAS_WR_BUG_ON(__mas, __x)	BUG_ON(__x)
+-#define MT_WARN_ON(__tree, __x)		WARN_ON(__x)
+-#define MAS_WARN_ON(__mas, __x)		WARN_ON(__x)
+-#define MAS_WR_WARN_ON(__mas, __x)	WARN_ON(__x)
++#define MT_WARN_ON(__tree, __x)		WARN_ON_ONCE(__x)
++#define MAS_WARN_ON(__mas, __x)		WARN_ON_ONCE(__x)
++#define MAS_WR_WARN_ON(__mas, __x)	WARN_ON_ONCE(__x)
+ #endif /* CONFIG_DEBUG_MAPLE_TREE */
  
--			if (tgt.flags & DFSREF_STORAGE_SERVER) {
--				rc = cifs_mount_get_tcon(mnt_ctx);
--				if (!rc)
--					rc = cifs_is_path_remote(mnt_ctx);
-+			rc = cifs_mount_get_tcon(mnt_ctx);
-+			if (rc) {
-+				if (tgt.server_type == DFS_TYPE_LINK &&
-+				    DFS_INTERLINK(tgt.flags))
-+					rc = -EREMOTE;
-+			} else {
-+				rc = cifs_is_path_remote(mnt_ctx);
- 				if (!rc) {
- 					ref_walk_set_tgt_hint(rw);
- 					break;
- 				}
--				if (rc != -EREMOTE)
--					continue;
- 			}
--
--			rc = ref_walk_advance(rw);
--			if (!rc) {
--				rc = setup_dfs_ref(&tgt, rw);
--				if (rc)
--					break;
--				ref_walk_mark_end(rw);
--				goto again;
-+			if (rc == -EREMOTE) {
-+				rc = ref_walk_advance(rw);
-+				if (!rc) {
-+					rc = setup_dfs_ref(&tgt, rw);
-+					if (rc)
-+						break;
-+					ref_walk_mark_end(rw);
-+					goto again;
-+				}
- 			}
- 		}
- 	} while (rc && ref_walk_descend(rw));
+ /**
+diff --git a/tools/testing/radix-tree/maple.c b/tools/testing/radix-tree/maple.c
+index ce843995f4ec4..be722ae661aec 100644
+--- a/tools/testing/radix-tree/maple.c
++++ b/tools/testing/radix-tree/maple.c
+@@ -36509,22 +36509,27 @@ static void regression_tests(void)
+ 	test_spanning_store_regression();
+ }
+ 
+-void maple_tree_tests(void)
++int maple_tree_tests(void)
+ {
++	int ret;
++
+ #if !defined(BENCH)
+ 	regression_tests();
+ 	farmer_tests();
+ #endif
+-	maple_tree_seed();
++	ret = maple_tree_seed();
+ 	maple_tree_harvest();
++	return ret;
+ }
+ 
+ int __weak main(void)
+ {
++	int ret;
++
+ 	maple_tree_init();
+-	maple_tree_tests();
++	ret = maple_tree_tests();
+ 	rcu_barrier();
+ 	if (nr_allocated)
+ 		printf("nr_allocated = %d\n", nr_allocated);
+-	return 0;
++	return ret ? EXIT_FAILURE : EXIT_SUCCESS;
+ }
+diff --git a/tools/testing/shared/maple-shared.h b/tools/testing/shared/maple-shared.h
+index 2a1e9a8594a28..5f827709773a0 100644
+--- a/tools/testing/shared/maple-shared.h
++++ b/tools/testing/shared/maple-shared.h
+@@ -8,6 +8,7 @@
+ #include "shared.h"
+ #include <stdlib.h>
+ #include <time.h>
++#include <assert.h>
+ #include "linux/init.h"
+ 
+ void maple_rcu_cb(struct rcu_head *head);
+@@ -20,5 +21,37 @@ do {                                            \
+     call_rcu(&((_p_struct)->_memb), rcu_cb);    \
+ } while(0);
+ 
++/* Make WARN() fatal */
++#undef WARN
++#undef WARN_ON
++#undef WARN_ONCE
++#undef WARN_ON_ONCE
++#define WARN(condition, format...) ({				\
++	int __ret_warn_on = !!(condition);			\
++	if (unlikely(__ret_warn_on)) {				\
++		__WARN_printf(format);				\
++		assert(0);					\
++	}							\
++	unlikely(__ret_warn_on);				\
++})
++#define WARN_ON(condition)					\
++	WARN(condition, "assertion failed at %s:%d\n", __FILE__, __LINE__)
++#define WARN_ONCE(condition, format...)	WARN(condition, format)
++#define WARN_ON_ONCE(condition)		WARN_ON(condition)
++
++/* Once state for the debug macros */
++#ifndef __ONCE_LITE_IF
++#define __ONCE_LITE_IF(condition)				\
++	({							\
++		static bool __already_done;			\
++		bool __ret_once = false;			\
++								\
++		if ((condition) && !__already_done) {		\
++			__already_done = true;			\
++			__ret_once = true;			\
++		}						\
++		__ret_once;					\
++	})
++#endif
+ 
+ #endif /* __MAPLE_SHARED_H__ */
 -- 
 2.53.0
 
