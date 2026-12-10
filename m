@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917320;
-	b=G9F2w7Gn8WcWKkJT4FEc3aGm9Xgu2PqBAgsc3TmEQqGIxWZsl8oiFRPS85P+q4Rk2nET
-	 kMAvZktUKmvqOgWGipgieAY2aZJu1959DnZLMjRiHlihkL6Wao3rZpGjrlv64K9PUlm3A
-	 jdmBkh314OduA7k0Y2vxpvpOaq7ijGPHsffqyrBwJP1HNYweGFgiZR3hZiPWUt9RqbaA+
-	 +xZ1vbzM7oaljTewPAJXAiZrz85/RSogabt7O9khvFWy/35YeDj18iDEeaQb5zImTJvGT
-	 PVUM0Z/uC/VquUc95SC+rDqlLG30488rhNq9YNPKGfyNTD0ALl3cvuRcgnLmuOR4w4A==
+	t=1796917323;
+	b=fOVWR/Q9Cys9A4Nmjhwamy/QjwUNdbKgwJWvyBbtQNVp0apFPZTfYRc6S58MafvN8qZ/
+	 deN/tO5J3+yasiB639mTmmDIy7e7m1C0g+6vPkvWFp6BiJCLGO7Or6ISLG0Yt9DZKJlzF
+	 iRncrO4dxgOXy37DCnuBIrAE527XDPd6HhEEz2okJnvzfqlk0VT2dPOeLS37ni4Csbqi8
+	 CwZt7DD6v01Zizsjk4NvAPtXVdnaoWBexSl5qrNXcc9RScICbbYDb1yIU1oN6i8AsA3nn
+	 DSUHmlOaerjVKSC9m0yRiFbyWPi685k2tIt0DEt+7GgU2HM0hDINGoc6iLk08mo6qaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917320;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917323;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Rg9qCGN2tB6sA5W6kvYFKtTZgP1gMmVcG+1aVyih1YU=;
-	b=ZhYGiyr+7h86YJqOlFfbR5gqlufs1TtO6u2hvWvlLf8dPoNfbfHtGCCgG1vaVM4h/Nh/
-	 cN3tC9puOeA6a2+YfYT3VZhs/QPWoud8LUl7IJRdbRhTezD8ea9eazFG0gbvN6gICwXo8
-	 IpnW8U9cbONCfaFbldgXn7gfo1K+vzQ6aObIiC/jj+9Q16uUAr1j916aeKDy032v/Ciyg
-	 /g5EIPpPAEMDG9LszUq3Tl8U1e8PQ9dMmdLhl15D1+nrqeLCKT9AjiUsAGuNnZKVYu9dD
-	 KL+wd+X66a2wMBXsuNgGiLr4L8X2nz15rAsMVHIe9ajjz2vtC64SVZp/btGNGTecxKg==
+	bh=hy1/0bVNO1zg0enGRECZVZjc3iAKYhs2H/ghGE3roIQ=;
+	b=o8UVs8sAkrZSxBN1dDNsMpv/3AXHVirayF04vMIFUzJY/rIOCF2E7gwZevhY+FOETUEM
+	 0VZuI3+BT829Y3wuB8C2AkfW/gJZYxPeN+S9od2h7hoU0GSzW6DsnZi4M/dyLBVXwabQ0
+	 2ignM8oOzwS0T0NAJo0TqTEiwb6O7af9tSlogE/oazNkPvWWhWw+FR8sPnW15LqUTU2KI
+	 t+zfuF+luIFPTcXi/CRNa3a61XpLfep/DZH7FzHdGXPNlWJmX1sCatlRKHV3ldxeLfmFz
+	 wbP5M/AoR9NACmGS5cDTP5dYx2aWw0bzy9zAEit0DDYj3tkQGyiMK+K2poadnsl4Fig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sPYdebQQ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WhDRk743;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE071606A31A;
-	Thu, 10 Dec 2026 15:42:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9256D606A31A;
+	Thu, 10 Dec 2026 15:42:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sPYdebQQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19C6C1F00936;
-	Thu, 10 Dec 2026 15:41:59 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WhDRk743
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5B2B1F0092B;
+	Thu, 10 Dec 2026 15:42:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917320;
-	bh=Rg9qCGN2tB6sA5W6kvYFKtTZgP1gMmVcG+1aVyih1YU=;
+	s=korg; t=1796917323;
+	bh=hy1/0bVNO1zg0enGRECZVZjc3iAKYhs2H/ghGE3roIQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=sPYdebQQJ2+sIOqumI0D91gPzaLejcJK6w/d87hvCwDhCzAB8BAVMIiLZld4oAGcn
-	 88eTYBZB2NRnpeZxRJbmXfL/xwsKjcbtfrrqsiaaw5Mslr+YVDjvyfPr7kr4zJ+3B4
-	 wonfurfgNMhHutB8uWVn/nhwipZ+2UZViQMtpQ3s=
+	b=WhDRk743OsbLqKkQY1/9O4aIGiixFvqvehXMTO4+QkZHmSjFYcHdZsFNlUu0Q0BEP
+	 H8HKYt/XFiXuIDD72Smkqxny2MR2VGqtElcKOpFuw7apwJj+JNTfElolJe6rMQ05ub
+	 XvqfbbfTM5+U7jcOVxEX/8xbei++MkzvKVoOyoZQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Aibing Chen <chenaibing@cmss.chinamobile.com>,
-	Moshe Shemesh <moshe@nvidia.com>,
-	Mark Bloch <mbloch@nvidia.com>,
-	Willem de Bruijn <willemb@google.com>,
+	Pengcheng Yang <yangpc@wangsu.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 149/443] net/mlx5: fix a stack over-read in the QP debugfs
-Date: Thu, 10 Dec 2026 14:35:52 +0100
-Message-ID: <20261210134024.015536070@linuxfoundation.org>
+Subject: [PATCH 6.1 150/443] tcp: only release congestion control if it has been initialized
+Date: Thu, 10 Dec 2026 14:35:53 +0100
+Message-ID: <20261210134024.043666355@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -70,62 +68,58 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Aibing Chen <chenaibing@cmss.chinamobile.com>
+From: Pengcheng Yang <yangpc@wangsu.com>
 
-[ Upstream commit 622f31147e578d19a509fd55fbbc68119c0f0c77 ]
+[ Upstream commit cf44bd08cdeeeceb61a439f9dc437ded23adb75d ]
 
-dbg_read() formats the field into char tbuf[18] and passes the return
-value of snprintf() to simple_read_from_buffer() as the number of
-available bytes.  snprintf() returns the length the output would have
-had, not the number of bytes written, so when the string does not fit
-that value is larger than the buffer: the longest QP transport string is
-"Invalid transport type" (22 characters), so with the trailing newline
-the function returns 23 while only 18 bytes were written.
+Currently, when cleaning up congestion control, we always call the
+release regardless of whether it has been initialized. There is no
+need to release when closing TCP_LISTEN and TCP_CLOSE (close
+immediately after socket()).
 
-simple_read_from_buffer() uses that length to bound the copy to
-userspace, so reading .../qp/<qpn>/transport copies up to 23 bytes out of
-the 18 byte stack array, leaking 5 bytes of stack.
+In this case, tcp_cdg calls kfree(NULL) in release without causing
+an exception, but for some customized ca, this could lead to
+unexpected exceptions. We need to ensure that init and release are
+called in pairs.
 
-Enlarge the buffer so the longest string fits and use scnprintf(), which
-returns the number of bytes actually written.
-
-Fixes: db81a5c374b5 ("mlx5_core: Improve debugfs readability")
-Signed-off-by: Aibing Chen <chenaibing@cmss.chinamobile.com>
-Reviewed-by: Moshe Shemesh <moshe@nvidia.com>
-Acked-by: Mark Bloch <mbloch@nvidia.com>
-Link: https://patch.msgid.link/20261122145152.1473-1-chenaibing@cmss.chinamobile.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Signed-off-by: Pengcheng Yang <yangpc@wangsu.com>
+Link: https://patch.msgid.link/1729845944-6003-1-git-send-email-yangpc@wangsu.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Stable-dep-of: 431f957cb67c ("tcp: fix CA module refcount underflow in tcp_v4_syn_recv_sock()")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/mellanox/mlx5/core/debugfs.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ net/ipv4/tcp.c      | 2 +-
+ net/ipv4/tcp_cong.c | 3 ++-
+ 2 files changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/debugfs.c b/drivers/net/ethernet/mellanox/mlx5/core/debugfs.c
-index e0b0729e238c1..c7c2b9ccb9dc7 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/debugfs.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/debugfs.c
-@@ -421,7 +421,7 @@ static ssize_t dbg_read(struct file *filp, char __user *buf, size_t count,
+diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
+index 19359e35bb8d2..0a63700e98909 100644
+--- a/net/ipv4/tcp.c
++++ b/net/ipv4/tcp.c
+@@ -3194,7 +3194,7 @@ int tcp_disconnect(struct sock *sk, int flags)
+ 	tp->window_clamp = 0;
+ 	tp->delivered = 0;
+ 	tp->delivered_ce = 0;
+-	if (icsk->icsk_ca_ops->release)
++	if (icsk->icsk_ca_initialized && icsk->icsk_ca_ops->release)
+ 		icsk->icsk_ca_ops->release(sk);
+ 	memset(icsk->icsk_ca_priv, 0, sizeof(icsk->icsk_ca_priv));
+ 	icsk->icsk_ca_initialized = 0;
+diff --git a/net/ipv4/tcp_cong.c b/net/ipv4/tcp_cong.c
+index b12dd42980824..5ca2be0ef147b 100644
+--- a/net/ipv4/tcp_cong.c
++++ b/net/ipv4/tcp_cong.c
+@@ -222,8 +222,9 @@ void tcp_cleanup_congestion_control(struct sock *sk)
  {
- 	struct mlx5_field_desc *desc;
- 	struct mlx5_rsc_debug *d;
--	char tbuf[18];
-+	char tbuf[24];
- 	int is_str = 0;
- 	u64 field;
- 	int ret;
-@@ -447,9 +447,10 @@ static ssize_t dbg_read(struct file *filp, char __user *buf, size_t count,
- 	}
+ 	struct inet_connection_sock *icsk = inet_csk(sk);
  
- 	if (is_str)
--		ret = snprintf(tbuf, sizeof(tbuf), "%s\n", (const char *)(unsigned long)field);
-+		ret = scnprintf(tbuf, sizeof(tbuf), "%s\n",
-+				(const char *)(unsigned long)field);
- 	else
--		ret = snprintf(tbuf, sizeof(tbuf), "0x%llx\n", field);
-+		ret = scnprintf(tbuf, sizeof(tbuf), "0x%llx\n", field);
- 
- 	return simple_read_from_buffer(buf, count, pos, tbuf, ret);
+-	if (icsk->icsk_ca_ops->release)
++	if (icsk->icsk_ca_initialized && icsk->icsk_ca_ops->release)
+ 		icsk->icsk_ca_ops->release(sk);
++	icsk->icsk_ca_initialized = 0;
+ 	bpf_module_put(icsk->icsk_ca_ops, icsk->icsk_ca_ops->owner);
  }
+ 
 -- 
 2.53.0
 
