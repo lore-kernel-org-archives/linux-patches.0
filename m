@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917408;
-	b=AczTGZUScAKpDEBeW0Jm0JxAsvg2SjyPr2N2pp9xY/2nAUuLME1c8wXdXVgfbiUgI854
-	 Zb9ZP4pDx4teRtEd2Bq7QeCJPEvQOprZOiQ7cjK9OcUj/qXnJ77E0f43VNXObfgKQTrn+
-	 SeC8oVG2qtSek09HuRkqm/CZxqFe9mq72qxdXZ4kTRRkII/2D68s1sk/YIGfOukX8/udw
-	 JKgoD3CIXSg6NH5hKE40lbr9m4hh2SPcom+B13L4kGBAAGi2WFiOZ42nT2fcRhoLbTNjJ
-	 1EoAQmtA/5TtAPs7LuN/6Njk6FRsT9yKdEZ/Uva6anU4GTAzmg5KeJWgRFwdtzATk+g==
+	t=1796917411;
+	b=U6hWTrjHzE6vg8W4YUrQlJMBWeeYzwSCSsjKSki2ar5Te1TSPdwp32M7SbqEwYxg+mZX
+	 uUOizCUcr/luuso+EX0R3YyV16oJ2TrPkXiucJnndOSkXL/7W7m2OPdpBVfZH0BSuP2EL
+	 FAjJ+KM8lHW7GRgfsXFzWMNaPuj+ZdP8jLbxDX4QkqrCRHnYQPs74yPjoxhUtPbbBhp5y
+	 KOKez52PWDu2zzB2kP+oB02T1saV3STRRB0D1bh/RULTIhZ07Si/WaQ837BbUoVwYEV8M
+	 LWrtBCG+J0pXTW3AbHsRIH8IS2F6Ic22IGzaLvdBF1h1vLJL9JJsV+C5N4ZlNx8Tpdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917408;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917411;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=gzQQ2F1LtCvLC75TvovgwFNZcndiibWzGq9LoFqhF58=;
-	b=RrnApBmwOtPhr9PjCGDHMqLmH+is9ijFpWHOyHepJuCSNhAgy4u23F4GMJHnHnxKYnpG
-	 zMkwARmV4ZryxqmVhEa2873lGEuirkNc3yc6sij8wLtcGathatwaEylu18JDYFmkEhLYn
-	 FWA9nhkA8PzVtbTHJeBKAAJkM2RtUOhRQeqBEbQ9mm2PFqPyBQQmaN9prPid2gWImzJj3
-	 Jtv5kzIbpPe7ABEDkM70NKXK3pBSYZAp4GdOxjLer3zw9e7Uxr80t08AwNQcb0POwmLHm
-	 g7L2TUjojBeg3EvuQ4I5d5d0LAAEYrBKZuI1mmTFX8VJKr2Za8ZLIXRivjO2ztcW9JQ==
+	bh=1lUTlaqiRDIFeDetzlH1tBxKA97nknTwXmGsZl+qT/4=;
+	b=IEPIWnQdlpkBci9iFMCAeXri9zNjSp4XntpQdTY46Jrkbq3kPxVp/OxsqlvHwEqlqLcl
+	 YNYVR44V1t4/FbKtmaXhVh4y6zJcosxLwjdbdnE72K+nJVSHCbYrZ5kV0DfhxaTmfOmZd
+	 Nc6VKCLlphCUeg4lzVre1Nx+d38Y/RbeggP+v6alYj/u4IooREHMxVkeMNUbE75R+kV7z
+	 eRU+NdDeU4wvIjA/5rrhT7Eo8cm0cOphj6sjhMF/gpJLnfcO/CkhJ71+6yVLtYuFXgcZd
+	 t5qmDGvhf4T49QU4Nz49jOQ1CeGMnY2nbGnZcgRIAkoyLD0I2xfa0KK39LY6UvXI0Gg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=i0GBqTe6;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AsEnLaQT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6725A606A31A;
-	Thu, 10 Dec 2026 15:43:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F12A8606A31A;
+	Thu, 10 Dec 2026 15:43:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=i0GBqTe6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6EBDE1F00936;
-	Thu, 10 Dec 2026 15:43:27 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AsEnLaQT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E6A71F00A04;
+	Thu, 10 Dec 2026 15:43:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917408;
-	bh=gzQQ2F1LtCvLC75TvovgwFNZcndiibWzGq9LoFqhF58=;
+	s=korg; t=1796917410;
+	bh=1lUTlaqiRDIFeDetzlH1tBxKA97nknTwXmGsZl+qT/4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=i0GBqTe6Y6+VG0Y09RMwiHkNYIsnvbrvXzE44f3kLKyUy9ytKZ58W7bh3nqPXJN6W
-	 wmWFpYzphlpPKMBjiQ48impFIH9imWqI6N3IDLc//8/bNLdYCghvcKOiiKFPpQPmHq
-	 dsQCbU/DaRcsRFxvgMhGgMPq22ObXoqcA7sCYHUg=
+	b=AsEnLaQT1sOhLVueCCHF7Ea3etLTN69gKL0LGvmoq6ZLEKnIgX7JDojnhgyMVw70q
+	 05PfhtNJTNUPR7yJUEO1xrno17pTfqThEr5uY8GV6zM/6qHp0I60MTkEDqGm1bXm8u
+	 LEUroSy0sGqAtfdIgOC6xOdSnz7VWICVs3qodS8E=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	syzbot+2344fb8002f3ef5b1712@syzkaller.appspotmail.com,
-	Akhil Arul <akhilarul324@gmail.com>,
+	Cen Zhang <zzzccc427@gmail.com>,
 	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 218/443] Bluetooth: hci_core: Fix queuing rx_work while workqueue is drained
-Date: Thu, 10 Dec 2026 14:37:01 +0100
-Message-ID: <20261210134025.940524127@linuxfoundation.org>
+Subject: [PATCH 6.1 219/443] Bluetooth: hci_sync: Copy the LE accept list under hdev->lock
+Date: Thu, 10 Dec 2026 14:37:02 +0100
+Message-ID: <20261210134025.967596132@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -69,112 +68,257 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Akhil Arul <akhilarul324@gmail.com>
+From: Cen Zhang <zzzccc427@gmail.com>
 
-[ Upstream commit 19b4e5701712f74d005cc66a36374559e8dfd281 ]
+[ Upstream commit 674006912777747170ad70d7727804ad4f2d047f ]
 
-hci_recv_frame() drops a frame unless HCI_UP or HCI_INIT is set, but the
-check is not synchronized with hci_dev_close_sync().  A driver can pass
-the check, then close clears HCI_UP, flushes rx_work and starts
-drain_workqueue(), and the late queue_work() of rx_work hits the
-draining workqueue:
+The LE accept-list mirror consists of bdaddr_list entries that are
+added, removed and freed under hdev->lock. The ordinary branch of
+hci_update_accept_list_sync() traverses this list without that lock.
+The request worker's req_lock does not serialize raw HCI completions,
+and the RCU sections protect connection and pending-action lookups,
+not the accept-list nodes.
 
-  workqueue: cannot queue hci_rx_work on wq hci0
-  WARNING: kernel/workqueue.c:2352 at __queue_work+0x2c0/0x780
-  Call Trace:
-   queue_work_on+0xb2/0xc0
-   hci_recv_frame+0x18f/0x330
-   vhci_write+0x174/0x240
-   vfs_write+0x271/0x680
-   ksys_write+0x7c/0x110
+Changing connectability can reach this iterator through
+set_connectable_sync(), hci_update_connectable_sync(),
+hci_update_passive_scan_sync() and hci_passive_scan_sync(). With a
+populated mirror, a privileged raw HCI sender can issue
+HCI_OP_LE_CLEAR_ACCEPT_LIST while request work is reconciling it:
 
-Skipping the queue_work() while HCI_CMD_DRAIN_WORKQUEUE is set, as done
-for tx_work, does not work for rx_work: the flag covers the whole close,
-and events still have to be received in that window, for the commands
-sent by hdev->shutdown() and for the reset done with
-HCI_QUIRK_RESET_ON_CLOSE.
+  Request work                    HCI event work
+  select b and successor t
+                                  hci_cc_le_clear_accept_list()
+                                    hci_dev_lock(hdev)
+                                    hci_bdaddr_list_clear()
+                                      unlink nodes and kfree(b)
+                                    hci_dev_unlock(hdev)
+  read b->bdaddr_type
 
-Run hci_recv_frame() under rcu_read_lock() and wait with
-synchronize_rcu() once HCI_UP has been cleared, so that every caller
-which still saw HCI_UP has queued its work before the workqueue is
-drained, and later callers drop the frame.
+The clear completion can therefore free the selected node before its
+field read, or the saved successor before the iterator advances.
+KASAN reported a one-byte read of bdaddr_type from the freed node.
 
-HCI_INIT does not reopen that window.  Apart from the
-HCI_QUIRK_RESET_ON_CLOSE reset, which runs after drain_workqueue() has
-returned, it is only set by hci_dev_init_sync() during open, and open
-and close are serialized by hci_req_sync_lock.  So once the grace period
-has ended, nothing can pass the check and queue rx_work until the drain
-is over.
+Copy each entry's address and type under hdev->lock and reconcile the
+private array instead. Release the mutex before issuing synchronous
+commands, since their completion handlers also acquire it. Free the
+copy after iteration and use the existing error path to disable
+accept-list filtering if allocation fails.
 
-Tested in qemu with the syzbot C reproducer, one run per boot: the
-warning showed up on 12 of 30 boots before and on none of 42 boots after.
-Bringing a vhci controller up and down 50 times behaves the same with
-and without this change.
+This change has not been runtime-tested.
 
-Fixes: 76727c02c1e1 ("Bluetooth: Call drain_workqueue() before resetting state")
-Reported-by: syzbot+2344fb8002f3ef5b1712@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=2344fb8002f3ef5b1712
-Signed-off-by: Akhil Arul <akhilarul324@gmail.com>
+KASAN report as below:
+
+    ==================================================================
+    BUG: KASAN: slab-use-after-free in hci_passive_scan_sync+0x1cc4/0x1f80
+    Read of size 1 at addr ffff888105ee6c56 by task kworker/u17:1/499
+
+    Workqueue: hci0 hci_cmd_sync_work
+    Call Trace:
+     <TASK>
+     dump_stack_lvl+0x93/0xd0
+     print_report+0xce/0x630
+     ? hci_passive_scan_sync+0x1cc4/0x1f80
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? __virt_addr_valid+0x20d/0x410
+     ? hci_passive_scan_sync+0x1cc4/0x1f80
+     kasan_report+0xe0/0x110
+     ? hci_passive_scan_sync+0x1cc4/0x1f80
+     hci_passive_scan_sync+0x1cc4/0x1f80
+     ? pmbd_gate_site_armed+0x31/0x1c0
+     ? __pfx_hci_passive_scan_sync+0x10/0x10
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? pmbd_probe_hit_cookie+0x10/0x1c0
+     ? __pfx_pmbd_probe_hit_cookie+0x10/0x10
+     ? hci_update_passive_scan_sync+0x43f/0x9e0
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? lock_release+0xc8/0x280
+     hci_update_passive_scan_sync+0x473/0x9e0
+     hci_update_connectable_sync+0x13c/0x250
+     set_connectable_sync+0x39/0xb0
+     hci_cmd_sync_work+0x1b3/0x450
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     process_one_work+0x908/0x19c0
+     ? __pfx_process_one_work+0x10/0x10
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? lock_is_held_type+0x8f/0x100
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     worker_thread+0x65c/0xe40
+     ? __pfx_worker_thread+0x10/0x10
+     kthread+0x34f/0x460
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? __pfx_kthread+0x10/0x10
+     ret_from_fork+0x659/0x940
+     ? __pfx_ret_from_fork+0x10/0x10
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? __switch_to+0x74f/0xf80
+     ? __pfx_kthread+0x10/0x10
+     ret_from_fork_asm+0x1a/0x30
+     </TASK>
+
+    Allocated by task 511:
+     kasan_save_stack+0x33/0x60
+     kasan_save_track+0x14/0x30
+     __kasan_kmalloc+0xaa/0xb0
+     __kmalloc_cache_noprof+0x251/0x610
+     hci_bdaddr_list_add+0x179/0x390
+     hci_cc_le_add_to_accept_list+0x189/0x2d0
+     hci_cmd_complete_evt+0x373/0xab0
+     hci_event_packet+0x4e8/0xc70
+     hci_rx_work+0x367/0xf00
+     process_one_work+0x908/0x19c0
+     worker_thread+0x65c/0xe40
+     kthread+0x34f/0x460
+     ret_from_fork+0x659/0x940
+     ret_from_fork_asm+0x1a/0x30
+
+    Freed by task 511:
+     kasan_save_stack+0x33/0x60
+     kasan_save_track+0x14/0x30
+     kasan_save_free_info+0x3b/0x60
+     __kasan_slab_free+0x5f/0x80
+     kfree+0x307/0x580
+     hci_bdaddr_list_clear+0x134/0x230
+     hci_cc_le_clear_accept_list+0x80/0x1f0
+     hci_cmd_complete_evt+0x373/0xab0
+     hci_event_packet+0x4e8/0xc70
+     hci_rx_work+0x367/0xf00
+     process_one_work+0x908/0x19c0
+     worker_thread+0x65c/0xe40
+     kthread+0x34f/0x460
+     ret_from_fork+0x659/0x940
+     ret_from_fork_asm+0x1a/0x30
+
+    The buggy address belongs to the object at ffff888105ee6c40
+                                                                which
+                                belongs to the cache kmalloc-32 of size 32
+    The buggy address is located 22 bytes inside of
+                                                                freed
+                                32-byte region [ffff888105ee6c40,
+                                ffff888105ee6c60)
+
+    The buggy address belongs to the physical page:
+        page: refcount:0 mapcount:0 mapping:0000000000000000
+    index:0xffff888105ee69c0 pfn:0x105ee6
+    flags: 0x200000000000200(workingset|node=0|zone=2)
+    page_type: f5(slab)
+        raw: 0200000000000200 ffff888100042780 ffffea0004187150
+    ffffea00042534d0
+        raw: ffff888105ee69c0 000000000040003f 00000000f5000000
+    0000000000000000
+    page dumped because: kasan: bad access detected
+
+    Memory state around the buggy address:
+     ffff888105ee6b00: fa fb fb fb fc fc fc fc fa fb fb fb fc fc fc fc
+     ffff888105ee6b80: fa fb fb fb fc fc fc fc fa fb fb fb fc fc fc fc
+    >ffff888105ee6c00: fa fb fb fb fc fc fc fc fa fb fb fb fc fc fc fc
+                                                     ^
+     ffff888105ee6c80: fa fb fb fb fc fc fc fc fa fb fb fb fc fc fc fc
+     ffff888105ee6d00: fa fb fb fb fc fc fc fc fa fb fb fb fc fc fc fc
+    ==================================================================
+
+Fixes: e8907f76544f ("Bluetooth: hci_sync: Make use of hci_cmd_sync_queue set 3")
+Assisted-by: LLM
+Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
 Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
-[ sashal: Dropped the u8 dev_pkt_type; context line and the missing HCI_VENDOR_PKT/HCI_DRV_PKT cases, so the hunks were re-anchored while the rcu_read_lock/unlock and synchronize_rcu additions stay identical. ]
+[ sashal: Replaced kvzalloc_objs() with kvcalloc() and left out the per-iteration rcu_read_lock()/unlock() pairs, since this tree's loop lacks them and the lookups take their own RCU lock. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/bluetooth/hci_core.c | 9 +++++++++
- net/bluetooth/hci_sync.c | 5 +++++
- 2 files changed, 14 insertions(+)
+ net/bluetooth/hci_sync.c | 53 ++++++++++++++++++++++++++++++++--------
+ 1 file changed, 43 insertions(+), 10 deletions(-)
 
-diff --git a/net/bluetooth/hci_core.c b/net/bluetooth/hci_core.c
-index 0e7b06c9045fa..7fd5e63cfb60e 100644
---- a/net/bluetooth/hci_core.c
-+++ b/net/bluetooth/hci_core.c
-@@ -2940,8 +2940,14 @@ EXPORT_SYMBOL(hci_reset_dev);
- /* Receive frame from HCI drivers */
- int hci_recv_frame(struct hci_dev *hdev, struct sk_buff *skb)
- {
-+	/* Pairs with synchronize_rcu() in hci_dev_close_sync(), so rx_work is
-+	 * not queued once the workqueue is being drained.
-+	 */
-+	rcu_read_lock();
-+
- 	if (!hdev || (!test_bit(HCI_UP, &hdev->flags)
- 		      && !test_bit(HCI_INIT, &hdev->flags))) {
-+		rcu_read_unlock();
- 		kfree_skb(skb);
- 		return -ENXIO;
- 	}
-@@ -2965,6 +2971,7 @@ int hci_recv_frame(struct hci_dev *hdev, struct sk_buff *skb)
- 	case HCI_ISODATA_PKT:
- 		break;
- 	default:
-+		rcu_read_unlock();
- 		kfree_skb(skb);
- 		return -EINVAL;
- 	}
-@@ -2978,6 +2985,8 @@ int hci_recv_frame(struct hci_dev *hdev, struct sk_buff *skb)
- 	skb_queue_tail(&hdev->rx_q, skb);
- 	queue_work(hdev->workqueue, &hdev->rx_work);
- 
-+	rcu_read_unlock();
-+
- 	return 0;
- }
- EXPORT_SYMBOL(hci_recv_frame);
 diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
-index 2bfd74204d777..45546eff55c3a 100644
+index 45546eff55c3a..540efee3c56b2 100644
 --- a/net/bluetooth/hci_sync.c
 +++ b/net/bluetooth/hci_sync.c
-@@ -5413,6 +5413,11 @@ int hci_dev_close_sync(struct hci_dev *hdev)
- 		return err;
+@@ -2954,6 +2954,31 @@ static struct conn_params *conn_params_copy(struct list_head *list, size_t *n)
+ 	return p;
+ }
+ 
++static struct conn_params *le_accept_list_copy(struct hci_dev *hdev,
++					       size_t *n)
++{
++	struct bdaddr_list *entry;
++	struct conn_params *params;
++	size_t i = 0;
++
++	hci_dev_lock(hdev);
++
++	*n = list_count_nodes(&hdev->le_accept_list);
++	params = kvcalloc(*n, sizeof(struct conn_params), GFP_KERNEL);
++	if (!params)
++		goto unlock;
++
++	list_for_each_entry(entry, &hdev->le_accept_list, list) {
++		bacpy(&params[i].addr, &entry->bdaddr);
++		params[i].addr_type = entry->bdaddr_type;
++		i++;
++	}
++
++unlock:
++	hci_dev_unlock(hdev);
++	return params;
++}
++
+ /* Device must not be scanning when updating the accept list.
+  *
+  * Update is done using the following sequence:
+@@ -2974,7 +2999,6 @@ static struct conn_params *conn_params_copy(struct list_head *list, size_t *n)
+ static u8 hci_update_accept_list_sync(struct hci_dev *hdev)
+ {
+ 	struct conn_params *params;
+-	struct bdaddr_list *b, *t;
+ 	u8 num_entries = 0;
+ 	bool pend_conn, pend_report;
+ 	u8 filter_policy;
+@@ -3008,30 +3032,39 @@ static u8 hci_update_accept_list_sync(struct hci_dev *hdev)
+ 	 * report. If not present in either list, then remove it from
+ 	 * the controller.
+ 	 */
+-	list_for_each_entry_safe(b, t, &hdev->le_accept_list, list) {
+-		if (hci_conn_hash_lookup_le(hdev, &b->bdaddr, b->bdaddr_type))
++	params = le_accept_list_copy(hdev, &n);
++	if (!params) {
++		err = -ENOMEM;
++		goto done;
++	}
++
++	for (i = 0; i < n; i++) {
++		if (hci_conn_hash_lookup_le(hdev, &params[i].addr,
++					    params[i].addr_type))
+ 			continue;
+ 
+ 		/* Pointers not dereferenced, no locks needed */
+ 		pend_conn = hci_pend_le_action_lookup(&hdev->pend_le_conns,
+-						      &b->bdaddr,
+-						      b->bdaddr_type);
+-		pend_report = hci_pend_le_action_lookup(&hdev->pend_le_reports,
+-							&b->bdaddr,
+-							b->bdaddr_type);
++						      &params[i].addr,
++						      params[i].addr_type);
++		pend_report = hci_pend_le_action_lookup(
++			&hdev->pend_le_reports, &params[i].addr,
++			params[i].addr_type);
+ 
+ 		/* If the device is not likely to connect or report,
+ 		 * remove it from the acceptlist.
+ 		 */
+ 		if (!pend_conn && !pend_report) {
+-			hci_le_del_accept_list_sync(hdev, &b->bdaddr,
+-						    b->bdaddr_type);
++			hci_le_del_accept_list_sync(hdev, &params[i].addr,
++						    params[i].addr_type);
+ 			continue;
+ 		}
+ 
+ 		num_entries++;
  	}
  
-+	/* Wait for hci_recv_frame() callers that still saw HCI_UP, so that
-+	 * none of them queues rx_work while the workqueue is drained below.
-+	 */
-+	synchronize_rcu();
++	kvfree(params);
 +
- 	hci_leds_update_powered(hdev, false);
- 
- 	/* Flush RX and TX works */
+ 	/* Since all no longer valid accept list entries have been
+ 	 * removed, walk through the list of pending connections
+ 	 * and ensure that any new device gets programmed into
 -- 
 2.53.0
 
