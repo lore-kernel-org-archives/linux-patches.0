@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914524;
-	b=p1NLEP66y4DEeizLYSS2WzLK3Dkp5ehBicb7R4g4TAvp640V86fgK0H3l1UoBzRpPLoy
-	 3dR3Z+J0UFlNZ9m2XbfCmF/qEkXMaaiY5kHffwtdSAd+WoTLS/MkEhFXvR/A/h5I+XahC
-	 BIjJS/xeNNjUvkaHySqgABDoxcvhLMhxxObnQ99jwYbf+Jt3zPxmmN4fDNfd3BqKCqgzu
-	 Re1uSrDGDCahrLmO4R3fTkHFaQPQ5kc1T0fAgW/BsLWb2YZq4c2U2Y8GUnTMaVaPSBbCe
-	 YcdQv98IP0kPKyoEqknAtqKRQwAaR21zV7n4oAf0fRJrRWE1224rYyxrUrwUTOYAvzg==
+	t=1796914527;
+	b=h4RAogRgkyTshx+2qHlD9ZU2XTwWDbEXL8/D5jWFFugBygBRothHKib5+hcEDNBRog0g
+	 3WVGH4KqTbdOuIYzaaMpTuSfFKqxkpB1XePMRqsBunVb6DMqrcgQldbVoaOzWMU8CF5XJ
+	 Y/faMAi8CRBTY6t7Pz00qWDD30owFTDgP5CrsMxBoPBy8C/MuTJOYmTXQoqi1DBSp9mCV
+	 1QoOlnIckukxO53n/G0VClxcdqw0IVRPoJZ+iQ+5fWBlaylyVmH3x8mvNAg0uMcXMxeuj
+	 HNpxeFySv+t67JmA8nLHX6mLFjnL+H84k5mRQXZXiCAdxVgN/E2JBmOltJd13edVJPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914524;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914527;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=y+hj06EriJcqrURc/UY+fy2sDeZJXhK2iGQcRM7xVl0=;
-	b=VYSvAjPiCWeAs7VXIVOBdPYRANYpQoNzrJkcYHFSsC8v5yVGSPh9/rKvqQEEMdMqmzt3
-	 I2m2H+542rQQ+sY42gapdUAQmtE/Se1zPgNbwwA7P1BDLS0HblFZYAuwZ59bGAa1M/k8y
-	 hrs4BJqwHOgvcOTCscSQ2Io3BI9HglGTb6MHdvafQ72aXQNNDUXjwmJ6mbPAqfRP9zkrd
-	 X4SQlqWhFNU9jcTw5fJqVUPQwF7clP2ux5hHWaOf4bZS1XSP5vH+0D03JCQfhowRrhiub
-	 IUcxd1JfCkAZ/pUlXgOBCh83wBikssVqo3LGgGarTXWZX6eV2Kt88Wx1lUKvFWxaDCg==
+	bh=ncr9ooduttmIHtQZf7xrQtQU+p1s/oPSw2kv6/yr5ok=;
+	b=syCq3U0tFHHdhrXvQBUxTFQmqxd0cEH5IajzF7U049wfF2w3U/fzPap6KgGeop6xpBDx
+	 cX7vyDnQlf6HRajZMN5//sHiQ8nx8pDndGrbs+fEaZE5+v3ap73FELyap2+nk3ExVMgrf
+	 1mFvhHhx21IuDzC6KDtP/qRqP2XLGtSwuVr77UgYltGuxZFaDJEYbQKjtVbUEzwUC5bsv
+	 Ui1ZsGQC1NTHhYV+xs61uk1p5mzqM4VNVmPiSuNmu2s0Ltim1i1nc0zFcUJ8pBqHKIbEx
+	 MgW1sD1U9IwNEAtEAUdfIJtyd2XmzS0nZpNmToI9sH0PIex6GngxZ3m6qug3pcyDnrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CMZL4hBR;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="I/+/zqt5";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CAEB606A334;
-	Thu, 10 Dec 2026 14:55:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28931606A31A;
+	Thu, 10 Dec 2026 14:55:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CMZL4hBR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C07A11F0092B;
-	Thu, 10 Dec 2026 14:55:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=I/+/zqt5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D8D71F00A04;
+	Thu, 10 Dec 2026 14:55:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914524;
-	bh=y+hj06EriJcqrURc/UY+fy2sDeZJXhK2iGQcRM7xVl0=;
+	s=korg; t=1796914527;
+	bh=ncr9ooduttmIHtQZf7xrQtQU+p1s/oPSw2kv6/yr5ok=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CMZL4hBRFilDKUCcQXtA4boZ8Ln0zGWSOp6BmNXBn79E3qh2pyEDb8zXNs3yF1or3
-	 dZlHU/NIaCIkp72zHbOGVgeJBR+/y4m785uhC81wXAzjV/AFXqR43+gnYVbbC2SRgE
-	 ELQTphZdHrbmZajQT+KC1vxaEkSNMmBs880vykq8=
+	b=I/+/zqt5aRFLQiWPUxbzamG0KuNyErj3OcjZsmPrp0m4wlQ6Pnvu5qR69yxXdBjJA
+	 o/pTSZcg/cBaOYejVydqASahdGnZ46F2kczodetvh+X3OFnsrVvY/GMdVWK1ydfTRq
+	 iNl+7Xu0vTEuAeuIbWHqS3UbzFYpXfEUbFPNjwmM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Geliang Tang <tanggeliang@kylinos.cn>,
-	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
+	Eric Dumazet <edumazet@google.com>,
+	Neal Cardwell <ncardwell@google.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 297/592] tcp: add tcp_sock_set_maxseg
-Date: Thu, 10 Dec 2026 14:36:08 +0100
-Message-ID: <20261210134039.970285291@linuxfoundation.org>
+Subject: [PATCH 6.12 298/592] tcp: annotate data-races around tp->rx_opt.user_mss
+Date: Thu, 10 Dec 2026 14:36:09 +0100
+Message-ID: <20261210134039.994169534@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -69,80 +69,162 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Geliang Tang <tanggeliang@kylinos.cn>
+From: Eric Dumazet <edumazet@google.com>
 
-[ Upstream commit 51a62199a8aaac0d1645b1dd8e670a6f35aead81 ]
+[ Upstream commit d5ffba0f254d29a13908d4510762b31d4247a94c ]
 
-Add a helper tcp_sock_set_maxseg() to directly set the TCP_MAXSEG
-sockopt from kernel space.
+This field is already read locklessly for listeners,
+next patch will make setsockopt(TCP_MAXSEG) lockless.
 
-This new helper will be used in the following patch from MPTCP.
-
-Signed-off-by: Geliang Tang <tanggeliang@kylinos.cn>
-Acked-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Link: https://patch.msgid.link/20250719-net-next-mptcp-tcp_maxseg-v2-2-8c910fbc5307@kernel.org
+Signed-off-by: Eric Dumazet <edumazet@google.com>
+Reviewed-by: Neal Cardwell <ncardwell@google.com>
+Link: https://patch.msgid.link/20250821141901.18839-2-edumazet@google.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Stable-dep-of: a4a304f126da ("bpf: Use the checked TCP header length in the syncookie helpers")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/linux/tcp.h |  1 +
- net/ipv4/tcp.c      | 23 ++++++++++++++---------
- 2 files changed, 15 insertions(+), 9 deletions(-)
+ .../net/ethernet/chelsio/inline_crypto/chtls/chtls_cm.c   | 6 ++++--
+ .../net/ethernet/chelsio/inline_crypto/chtls/chtls_cm.h   | 2 +-
+ net/ipv4/tcp.c                                            | 8 +++++---
+ net/ipv4/tcp_input.c                                      | 8 ++++----
+ net/ipv4/tcp_output.c                                     | 6 ++++--
+ 5 files changed, 18 insertions(+), 12 deletions(-)
 
-diff --git a/include/linux/tcp.h b/include/linux/tcp.h
-index 8f5780d9f53ba..94f2cc18886a6 100644
---- a/include/linux/tcp.h
-+++ b/include/linux/tcp.h
-@@ -626,6 +626,7 @@ void tcp_sock_set_nodelay(struct sock *sk);
- void tcp_sock_set_quickack(struct sock *sk, int val);
- int tcp_sock_set_syncnt(struct sock *sk, int val);
- int tcp_sock_set_user_timeout(struct sock *sk, int val);
-+int tcp_sock_set_maxseg(struct sock *sk, int val);
+diff --git a/drivers/net/ethernet/chelsio/inline_crypto/chtls/chtls_cm.c b/drivers/net/ethernet/chelsio/inline_crypto/chtls/chtls_cm.c
+index 5f9eb030aec9a..28fe7c243fb14 100644
+--- a/drivers/net/ethernet/chelsio/inline_crypto/chtls/chtls_cm.c
++++ b/drivers/net/ethernet/chelsio/inline_crypto/chtls/chtls_cm.c
+@@ -951,6 +951,7 @@ static unsigned int chtls_select_mss(const struct chtls_sock *csk,
+ 	struct tcp_sock *tp;
+ 	unsigned int mss;
+ 	struct sock *sk;
++	u16 user_mss;
  
- static inline bool dst_tcp_usec_ts(const struct dst_entry *dst)
- {
+ 	mss = ntohs(req->tcpopt.mss);
+ 	sk = csk->sk;
+@@ -969,8 +970,9 @@ static unsigned int chtls_select_mss(const struct chtls_sock *csk,
+ 		tcpoptsz += round_up(TCPOLEN_TIMESTAMP, 4);
+ 
+ 	tp->advmss = dst_metric_advmss(dst);
+-	if (USER_MSS(tp) && tp->advmss > USER_MSS(tp))
+-		tp->advmss = USER_MSS(tp);
++	user_mss = USER_MSS(tp);
++	if (user_mss && tp->advmss > user_mss)
++		tp->advmss = user_mss;
+ 	if (tp->advmss > pmtu - iphdrsz)
+ 		tp->advmss = pmtu - iphdrsz;
+ 	if (mss && tp->advmss > mss)
+diff --git a/drivers/net/ethernet/chelsio/inline_crypto/chtls/chtls_cm.h b/drivers/net/ethernet/chelsio/inline_crypto/chtls/chtls_cm.h
+index e949e4e580661..22aabbdeb9087 100644
+--- a/drivers/net/ethernet/chelsio/inline_crypto/chtls/chtls_cm.h
++++ b/drivers/net/ethernet/chelsio/inline_crypto/chtls/chtls_cm.h
+@@ -90,7 +90,7 @@ struct deferred_skb_cb {
+ 
+ #define SND_WSCALE(tp) ((tp)->rx_opt.snd_wscale)
+ #define RCV_WSCALE(tp) ((tp)->rx_opt.rcv_wscale)
+-#define USER_MSS(tp) ((tp)->rx_opt.user_mss)
++#define USER_MSS(tp) (READ_ONCE((tp)->rx_opt.user_mss))
+ #define TS_RECENT_STAMP(tp) ((tp)->rx_opt.ts_recent_stamp)
+ #define WSCALE_OK(tp) ((tp)->rx_opt.wscale_ok)
+ #define TSTAMP_OK(tp) ((tp)->rx_opt.tstamp_ok)
 diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
-index af3cd3a0d97e0..c9738fb991eb9 100644
+index c9738fb991eb9..367bca93e740e 100644
 --- a/net/ipv4/tcp.c
 +++ b/net/ipv4/tcp.c
-@@ -3721,6 +3721,19 @@ int tcp_set_window_clamp(struct sock *sk, int val)
+@@ -3730,7 +3730,7 @@ int tcp_sock_set_maxseg(struct sock *sk, int val)
+ 	if (val && (val < TCP_MIN_MSS || val > MAX_TCP_WINDOW))
+ 		return -EINVAL;
+ 
+-	tcp_sk(sk)->rx_opt.user_mss = val;
++	WRITE_ONCE(tcp_sk(sk)->rx_opt.user_mss, val);
  	return 0;
  }
  
-+int tcp_sock_set_maxseg(struct sock *sk, int val)
-+{
-+	/* Values greater than interface MTU won't take effect. However
-+	 * at the point when this call is done we typically don't yet
-+	 * know which interface is going to be used
-+	 */
-+	if (val && (val < TCP_MIN_MSS || val > MAX_TCP_WINDOW))
-+		return -EINVAL;
-+
-+	tcp_sk(sk)->rx_opt.user_mss = val;
-+	return 0;
-+}
-+
- /*
-  *	Socket option code for TCP.
-  */
-@@ -3832,15 +3845,7 @@ int do_tcp_setsockopt(struct sock *sk, int level, int optname,
+@@ -4334,6 +4334,7 @@ int do_tcp_getsockopt(struct sock *sk, int level,
+ 	struct inet_connection_sock *icsk = inet_csk(sk);
+ 	struct tcp_sock *tp = tcp_sk(sk);
+ 	struct net *net = sock_net(sk);
++	int user_mss;
+ 	int val, len;
  
+ 	if (copy_from_sockptr(&len, optlen, sizeof(int)))
+@@ -4347,9 +4348,10 @@ int do_tcp_getsockopt(struct sock *sk, int level,
  	switch (optname) {
  	case TCP_MAXSEG:
--		/* Values greater than interface MTU won't take effect. However
--		 * at the point when this call is done we typically don't yet
--		 * know which interface is going to be used
--		 */
--		if (val && (val < TCP_MIN_MSS || val > MAX_TCP_WINDOW)) {
--			err = -EINVAL;
--			break;
--		}
--		tp->rx_opt.user_mss = val;
-+		err = tcp_sock_set_maxseg(sk, val);
+ 		val = tp->mss_cache;
+-		if (tp->rx_opt.user_mss &&
++		user_mss = READ_ONCE(tp->rx_opt.user_mss);
++		if (user_mss &&
+ 		    ((1 << sk->sk_state) & (TCPF_CLOSE | TCPF_LISTEN)))
+-			val = tp->rx_opt.user_mss;
++			val = user_mss;
+ 		if (tp->repair)
+ 			val = tp->rx_opt.mss_clamp;
  		break;
+diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
+index 1674d10a0c6a7..2d8d4070d4668 100644
+--- a/net/ipv4/tcp_input.c
++++ b/net/ipv4/tcp_input.c
+@@ -6416,7 +6416,7 @@ static bool tcp_rcv_fastopen_synack(struct sock *sk, struct sk_buff *synack,
+ 	u16 mss = tp->rx_opt.mss_clamp, try_exp = 0;
+ 	bool syn_drop = false;
  
- 	case TCP_NODELAY:
+-	if (mss == tp->rx_opt.user_mss) {
++	if (mss == READ_ONCE(tp->rx_opt.user_mss)) {
+ 		struct tcp_options_received opt;
+ 
+ 		/* Get original SYNACK MSS value if user MSS sets mss_clamp */
+@@ -7246,7 +7246,7 @@ u16 tcp_get_syncookie_mss(struct request_sock_ops *rsk_ops,
+ 		return 0;
+ 	}
+ 
+-	mss = tcp_parse_mss_option(th, tp->rx_opt.user_mss);
++	mss = tcp_parse_mss_option(th, READ_ONCE(tp->rx_opt.user_mss));
+ 	if (!mss)
+ 		mss = af_ops->mss_clamp;
+ 
+@@ -7261,7 +7261,7 @@ int tcp_conn_request(struct request_sock_ops *rsk_ops,
+ 	struct tcp_fastopen_cookie foc = { .len = -1 };
+ 	u32 isn = TCP_SKB_CB(skb)->tcp_tw_isn;
+ 	struct tcp_options_received tmp_opt;
+-	struct tcp_sock *tp = tcp_sk(sk);
++	const struct tcp_sock *tp = tcp_sk(sk);
+ 	struct net *net = sock_net(sk);
+ 	struct sock *fastopen_sk = NULL;
+ 	union tcp_seq_and_ts_off st;
+@@ -7309,7 +7309,7 @@ int tcp_conn_request(struct request_sock_ops *rsk_ops,
+ 
+ 	tcp_clear_options(&tmp_opt);
+ 	tmp_opt.mss_clamp = af_ops->mss_clamp;
+-	tmp_opt.user_mss  = tp->rx_opt.user_mss;
++	tmp_opt.user_mss  = READ_ONCE(tp->rx_opt.user_mss);
+ 	tcp_parse_options(sock_net(sk), skb, &tmp_opt, 0,
+ 			  want_cookie ? NULL : &foc);
+ 
+diff --git a/net/ipv4/tcp_output.c b/net/ipv4/tcp_output.c
+index eadf5956a79df..600b1c6551740 100644
+--- a/net/ipv4/tcp_output.c
++++ b/net/ipv4/tcp_output.c
+@@ -3899,6 +3899,7 @@ static void tcp_connect_init(struct sock *sk)
+ 	const struct dst_entry *dst = __sk_dst_get(sk);
+ 	struct tcp_sock *tp = tcp_sk(sk);
+ 	__u8 rcv_wscale;
++	u16 user_mss;
+ 	u32 rcv_wnd;
+ 
+ 	/* We'll fix this up when we get a response from the other end.
+@@ -3911,8 +3912,9 @@ static void tcp_connect_init(struct sock *sk)
+ 	tcp_ao_connect_init(sk);
+ 
+ 	/* If user gave his TCP_MAXSEG, record it to clamp */
+-	if (tp->rx_opt.user_mss)
+-		tp->rx_opt.mss_clamp = tp->rx_opt.user_mss;
++	user_mss = READ_ONCE(tp->rx_opt.user_mss);
++	if (user_mss)
++		tp->rx_opt.mss_clamp = user_mss;
+ 	tp->max_window = 0;
+ 	tcp_mtup_init(sk);
+ 	tcp_sync_mss(sk, dst_mtu(dst));
 -- 
 2.53.0
 
