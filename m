@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913104;
-	b=0/LbcKm2fPih7YArRx3xuPLz6ZZFmz4w+jKAgAPudsW9M89KJMhX8ZnDKOiL10D8YMRz
-	 9LZNnZ/mobEIt9S9FOK7XwMT5UP3Wa5DzkXnIWcVMrsRacVZnMSUrmp0k9/wCKmrSKjN1
-	 4zTzZzq5ZzXRPg/HPNUVP36k4UUIzSel+9gnH4NtsyDAffrUDqBUXeW0tVDUv4fA5+peB
-	 UHgPcJR1AuHrVcKtsTE5DwEdUqZYb9VDHSWuNIjuk7BWqzlGP7HxbPA2yfjypuimLK3zk
-	 hcO5nS6ZjlMaYv1yj1m4uWEsweIaJrCo/o/Q/PqtWV6AbRu2X5Iq+5veSxFsUvlyT7g==
+	t=1796913107;
+	b=jWkcjkOSVUhpXq2S1Bi9b3/nrry9fE2PyMJBbwPT1Z+QHaVp7aTyoKBaYXbw/u0bwgd/
+	 SZW2czMMMba50Ntu8h1UQjZ3qFTEB66t/TjdWLP6yTC9jOfruCDNAd/Tvsr2NlBDsPV6L
+	 ogz2/TpXnwY1Ui18RSV7osOWBjR0RfdoSRPeFwc9C2ILilsKQlIRMES7TU7Eb2PQO4kb7
+	 xa+3o8DvVKchS7jCvwwa7F/anlAFtxFzn1B2z7eo+aesQjtB4UmZgPmfXiCFHEnJKP9iT
+	 7kY+lfr3lq70DlYTEAsHQ1kWkNOzUZDxdfhf8BoC7UhQumqH/xrySrzH+w9EvSsb7+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913104;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913107;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=0iTeLe6HEwJNRcNuhRBCBRT5DRvklXeVUm1LieOXdXE=;
-	b=LeP0/jJRKaWidD8LEPNSQ/E0U3ueI8kGrHbjv06hmWBV99QTkalLN8bDLYLUT/WHRrv0
-	 XMh0RWUvywYWILMNR9+6y1kgX+79DuAC9raNG0WWRxbMFncZUC8H3aaKrirZQXofHi4wk
-	 IRj343RCx5I+5pFvtIjwNtsdcd76Wdc9+80UzHj6zkT7vEdC1KJviA60Uo82o3ZJRiblI
-	 WUTAkOA22fRgnfNAmE38Amipwu++Kror9fvoW4TH2+RsESYnvJ05o4GitlKo+KpkkApaK
-	 CA4jwzRbi22SbCUwTL3N9lbQrC3pnaSEP4stEdDs5m04Liro8/6Oozn6ZXgnXS6oTMA==
+	bh=HOLhCCTyQmS22OAOcopBMVs7s+Qat2mlKIuDozhZ+Qw=;
+	b=JNlAKBo6IOeJOmjziPMt80SO6MckulTnPD70RNuoSkIjwpeiA5S/yoU2lSulwm8rsUCw
+	 0jK3IOKhG2UuAsgF3D79wZ+Y0zdW82wm51zHMg1Fy+LLQHlbQndrzjXDdDjQYxJkVp+NN
+	 1fIbmp6o5tKnc09duKJPS5m23de4kwu8gRWWwZXB47mVvbjBnt8bMbkhpBWyRsmd26YE0
+	 wJ69P4dG2TMyIDp0NNVvw4ezhXdh2u8zDTLNlDWdLAvbm63IWnpjjmMgN7UpRgTNOvdpw
+	 o/W5StldEsLpGpLLGhR4ItKufDElmWqXy+OT73hjWPE/fAEjuZEHUTVAX2ELljuBK9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="OyyFLmE/";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=e8zr9mT0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD210606A31A;
-	Thu, 10 Dec 2026 14:31:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC4A3606A31A;
+	Thu, 10 Dec 2026 14:31:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OyyFLmE/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 20C9B1F00936;
-	Thu, 10 Dec 2026 14:31:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=e8zr9mT0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D81711F00A11;
+	Thu, 10 Dec 2026 14:31:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913104;
-	bh=0iTeLe6HEwJNRcNuhRBCBRT5DRvklXeVUm1LieOXdXE=;
+	s=korg; t=1796913107;
+	bh=HOLhCCTyQmS22OAOcopBMVs7s+Qat2mlKIuDozhZ+Qw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OyyFLmE//xBmqo0h1WCARqbO+e6Mf2tLnOLG1Mnn8wd9jebEps5un5dpQV6T6zS7I
-	 q8bayMpxcScRpyWNWZ9ryiz9Ph39LZHkIkENYiBU65hTGWEZ5wRXkgcfx5HS6Y7jvP
-	 xcWjeqveCkXJNudV9mcWHgz/T/IYcMph4BL3sfMU=
+	b=e8zr9mT0RPILhg97uqegAFHWQAPR62T7IiMvv48gn9vBhbmXGohLO0+Dnd9J9DQQZ
+	 Vb0CyZTtA83FCkrgaHB+xQ8RECCbrc352S6kiaBPVzauS0wNBwGSV++NulafN3tllp
+	 FzGozZp+/fU/LmakUya+v4byUcUJCduOH5jvKhhw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Jeff Layton <jlayton@kernel.org>,
 	Anna Schumaker <anna.schumaker@hammerspace.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 357/588] NFS: dont let delegated c/mtime stamps go backward
-Date: Thu, 10 Dec 2026 14:37:09 +0100
-Message-ID: <20261210134041.133887588@linuxfoundation.org>
+Subject: [PATCH 6.18 358/588] NFS: stamp after the servers ctime when truncating under delegated times
+Date: Thu, 10 Dec 2026 14:37:10 +0100
+Message-ID: <20261210134041.157233399@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -70,107 +70,82 @@ Content-Transfer-Encoding: 8bit
 
 From: Jeff Layton <jlayton@kernel.org>
 
-[ Upstream commit 427d4cd8048c8e18e7d0c7d0637e7fbec9fba078 ]
+[ Upstream commit f13110f9cfb95a09d286eee561adc96c6a02664f ]
 
-With a timestamp delegation the client stamps c/mtime from its own
-coarse clock. That can land before the server's fine-grained ctime the
-client cached from the OPEN or SETATTR reply, e.g. on a WRITE right
-after an exclusive create. The server then either rejects the times
-(they don't pass dl_ctime) or can't apply the ctime, since
-inode_set_ctime_deleg() never moves ctime backward. Either way the
-c/mtime the client reported while holding the delegation changes
-after DELEGRETURN; git t1092 over NFSv4.2 sees a stat-dirty file.
+A size-changing SETATTR always has the server stamp c/mtime
+(__nfsd_setattr(), per RFC 5661 section 18.30.4). With delegated
+timestamps the client discards the reply's ctime and stamps its own in
+nfs_vmtruncate(), clamped only against its cached ctime. A coarse client
+stamp can still land before the server's, which then won't move ctime
+back when the holder returns its times, so ctime changes after
+DELEGRETURN.
 
-When a delegated stamp isn't after the cached ctime, use the cached
-ctime + 1ns instead. Compute the stamp before storing it, so lockless
-readers (getattr, CB_GETATTR) never see the trailing coarse time.
+- Raise the cached ctime to the reply's before nfs_vmtruncate() stamps,
+  so the delegated stamp lands after the server's.
+- Stamp before nfs_vmtruncate() drops i_lock for truncate_pagecache(),
+  not after. A delegation return starting in that window made the stamp
+  a no-op, and DELEGRETURN sent the pre-truncate mtime, which the server
+  could apply over its own truncate stamp.
 
 Fixes: e12912d94137 ("NFSv4: Add support for delegated atime and mtime attributes")
 Signed-off-by: Jeff Layton <jlayton@kernel.org>
 Signed-off-by: Anna Schumaker <anna.schumaker@hammerspace.com>
-[ sashal: Computes the delegated stamp once in the combined nfs_update_timestamps() instead of upstream's separate atime/mtime helpers, sharing it with atime when ATTR_MTIME is also set. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/nfs/inode.c | 45 ++++++++++++++++++++++++++++-----------------
- 1 file changed, 28 insertions(+), 17 deletions(-)
+ fs/nfs/inode.c | 23 ++++++++++++++++++++++-
+ 1 file changed, 22 insertions(+), 1 deletion(-)
 
 diff --git a/fs/nfs/inode.c b/fs/nfs/inode.c
-index f985bf55a4d51..542ae1b70a533 100644
+index 542ae1b70a533..a34e6d869f2a5 100644
 --- a/fs/nfs/inode.c
 +++ b/fs/nfs/inode.c
-@@ -641,25 +641,33 @@ nfs_fattr_fixup_delegated(struct inode *inode, struct nfs_fattr *fattr)
- 	}
+@@ -659,6 +659,21 @@ static struct timespec64 nfs_delegated_stamp(struct inode *inode)
+ 	return now;
  }
  
 +/*
-+ * With delegated timestamps, the client's coarse clock can trail the
-+ * server's fine-grained ctime cached from an OPEN or SETATTR reply. The
-+ * server won't move ctime backward when the times are returned, so a
-+ * new stamp must land after the cached ctime.
++ * The server stamped c/mtime itself (e.g. for a size change). Raise the
++ * cached ctime to the server's so that the next delegated stamp lands
++ * after it.
 + */
-+static struct timespec64 nfs_delegated_stamp(struct inode *inode)
++static void nfs_delegated_ctime_raise(struct inode *inode,
++				      const struct nfs_fattr *fattr)
 +{
 +	struct timespec64 ctime = inode_get_ctime(inode);
-+	struct timespec64 now = current_time(inode);
 +
-+	if (timespec64_compare(&now, &ctime) <= 0) {
-+		now = ctime;
-+		timespec64_add_ns(&now, 1);
-+	}
-+	return now;
++	if ((fattr->valid & NFS_ATTR_FATTR_CTIME) &&
++	    timespec64_compare(&fattr->ctime, &ctime) > 0)
++		inode_set_ctime_to_ts(inode, fattr->ctime);
 +}
 +
  static void nfs_set_timestamps_to_ts(struct inode *inode, struct iattr *attr)
  {
  	unsigned int cache_flags = 0;
- 
- 	if (attr->ia_valid & ATTR_MTIME_SET) {
--		struct timespec64 ctime = inode_get_ctime(inode);
--		struct timespec64 mtime = inode_get_mtime(inode);
--		struct timespec64 now;
--		int updated = 0;
--
--		now = inode_set_ctime_current(inode);
--		if (!timespec64_equal(&now, &ctime))
--			updated |= S_CTIME;
--
-+		/* The stamp is always after the old ctime */
-+		inode_set_ctime_to_ts(inode, nfs_delegated_stamp(inode));
- 		inode_set_mtime_to_ts(inode, attr->ia_mtime);
--		if (!timespec64_equal(&now, &mtime))
--			updated |= S_MTIME;
--
--		inode_maybe_inc_iversion(inode, updated);
-+		inode_maybe_inc_iversion(inode, true);
- 		cache_flags |= NFS_INO_INVALID_CTIME | NFS_INO_INVALID_MTIME;
+@@ -831,10 +846,14 @@ static int nfs_vmtruncate(struct inode * inode, loff_t offset)
+ 		nfs_ooo_clear(NFS_I(inode));
  	}
- 	if (attr->ia_valid & ATTR_ATIME) {
-@@ -671,18 +679,21 @@ static void nfs_set_timestamps_to_ts(struct inode *inode, struct iattr *attr)
+ 	NFS_I(inode)->cache_validity &= ~NFS_INO_INVALID_SIZE;
++	/*
++	 * Stamp in the same i_lock section that checked the delegation and
++	 * raised ctime, before a delegation return can start.
++	 */
++	nfs_update_delegated_mtime_locked(inode);
  
- static void nfs_update_timestamps(struct inode *inode, unsigned int ia_valid)
- {
--	enum file_time_flags time_flags = 0;
-+	struct timespec64 now = nfs_delegated_stamp(inode);
- 	unsigned int cache_flags = 0;
- 
- 	if (ia_valid & ATTR_MTIME) {
--		time_flags |= S_MTIME | S_CTIME;
-+		/* Not inode_update_timestamps(): lockless readers would see its stamp */
-+		inode_set_ctime_to_ts(inode, now);
-+		inode_set_mtime_to_ts(inode, now);
- 		cache_flags |= NFS_INO_INVALID_CTIME | NFS_INO_INVALID_MTIME;
- 	}
- 	if (ia_valid & ATTR_ATIME) {
--		time_flags |= S_ATIME;
-+		if (!(ia_valid & ATTR_MTIME))
-+			now = current_time(inode);
-+		inode_set_atime_to_ts(inode, now);
- 		cache_flags |= NFS_INO_INVALID_ATIME;
- 	}
--	inode_update_timestamps(inode, time_flags);
- 	NFS_I(inode)->cache_validity &= ~cache_flags;
- }
- 
+ 	spin_unlock(&inode->i_lock);
+ 	truncate_pagecache(inode, offset);
+-	nfs_update_delegated_mtime_locked(inode);
+ 	spin_lock(&inode->i_lock);
+ out:
+ 	return err;
+@@ -860,6 +879,8 @@ void nfs_setattr_update_inode(struct inode *inode, struct iattr *attr,
+ 	if ((attr->ia_valid & ATTR_SIZE) != 0) {
+ 		if (!nfs_have_delegated_mtime(inode))
+ 			nfs_set_cache_invalid(inode, NFS_INO_INVALID_MTIME);
++		else
++			nfs_delegated_ctime_raise(inode, fattr);
+ 		nfs_set_cache_invalid(inode, NFS_INO_INVALID_BLOCKS);
+ 		nfs_inc_stats(inode, NFSIOS_SETATTRTRUNC);
+ 		nfs_vmtruncate(inode, attr->ia_size);
 -- 
 2.53.0
 
