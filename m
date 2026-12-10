@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910561;
-	b=0j1z0Q8R4neCUM+O1DMjrEPFsZpIa62/epcwMXIA+MxuFmXDm5fIWoBdl3VcpkexXiCI
-	 D5gEDUlRYvkGiUcksQtgrUZ+k3Ytc7FTDn6E2o/8J/szj8+2oyVC+YfGnmdBffpcIlx7K
-	 6gsv1+JlXEIAOPoItrGhnC9YdbYt3O0szDRJUZ4IojNLAGSjkQIy+A8HIDV8YIMfwnfNG
-	 ZQTcNUe2jvZkCESUqr1JQhT7u+aim059iHZhgNKW1iJUJv3FPrqpvzDfri9t3Q5C/2yHx
-	 333XbvwvY12qLuQ+r0UFxpo9rtv3kIpbgE4Tj7RGMo380kIMrRm0tBN87ucFcy6GEbA==
+	t=1796910564;
+	b=jdc+qtbWTR+vMZWN1jj9QaSZP+Wd2eoxMkjfyGMJbwjpvlFUIMPcKqDkhv4UtzLXmdkc
+	 w6aQeLsrsHs0N03/LXKU0L/qAF7b0zACbSm9D9aBsk290g6Nb/mzliOJeScNGAVCHtDkm
+	 eBQWdpXPyEF3voA8syz8DqStaUwyqq56U2R9yBWF9aLesCOJ/7iJ9JJVo2gLKZmSenab8
+	 yKxgbMR5jvdLVrjf0yUNs405AyKHc+lNAHIiGokVuAnpzydZiRVaIo8dC/S6jc9TBO9f4
+	 6vA7gXg5CeG902PeUlHf9K0fyUYcTIXIfKERwjkWdYkhZOcT/FfuBZyPCh746rY9wzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910561;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910564;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=zBEzz8Fo4jTrDQ1C1y/spXMfethq4ZQ0tvrbgSEoeRI=;
-	b=u5yv+IqMaX2qWApbYeYm4mJcAEhWrAaf9aT9/59+LNbtsAzITLLEq2KoAJOdFUo98dl+
-	 ElRDS4cJ9zxZtx31TmHdLWbYOhu6hSZhJJThmMTOqYHeAF5R6eoXJkJtyh1tHXmUsU1N5
-	 nuRHjcDHiJV6y0D/yCg31RhIRNck1QPBE174Ttxw6yZSv6WQ0aQmbz6FliJSD9Ms/wT9F
-	 G8r0P5VaGuX1LkgIPYfaSS+/+sAkAuxiN6SbHUpJKo+P+iX5SIH4uKLTVD6jWjME3umjN
-	 KkgSfaV+g0aYwWx7qxN11t35kS63LavoCd30yZJsXUTIovqwNBdRWvSgig6dXbiXIEA==
+	bh=sHCvZ+XxNavvlcc1hAbYpHvxbLtsmJRNoUEFGHQGuBk=;
+	b=jLcZkm4cxTz1VX888aDivi0cBm6eiCh40OtnTfPSTz1hMjZ8ks1Ah2PQrV0OtaqPOGdL
+	 NFRfa33hRRC0PQFJZfsVY8Y7U/3gFswkGvJHq6sXiAGQebL/adK6bbRh+nWwNqxLITGf7
+	 FE0sHZd67cFZjKwTATsB0lncZ/1T1GcuXsK0Zg8n4OGm1dPN7aDvOb1N11KaAWGzu97l6
+	 OydayOSgyIs8a+tAs0FZKxpgN22zdzxFoq4z1NmhWte8O27VuKwWg91AfPCsfrDDklbRF
+	 M6CuPU5RlBk2VHIA1RgDP8xPu6jE5y2FwhlQeBr6I/HI1YRKhhJvsYsaqp3X0kXXudw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wR22ew9e;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NWvnvf0A;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DAA7606A31D;
-	Thu, 10 Dec 2026 13:49:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E289D606A31D;
+	Thu, 10 Dec 2026 13:49:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wR22ew9e
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 718D61F0092B;
-	Thu, 10 Dec 2026 13:49:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NWvnvf0A
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 382251F00936;
+	Thu, 10 Dec 2026 13:49:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910561;
-	bh=zBEzz8Fo4jTrDQ1C1y/spXMfethq4ZQ0tvrbgSEoeRI=;
+	s=korg; t=1796910563;
+	bh=sHCvZ+XxNavvlcc1hAbYpHvxbLtsmJRNoUEFGHQGuBk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=wR22ew9eFaPL6WrwC9H+Uj3cbXWfo3Iu026okfItth1dR6/TdIXAC/2R+NHFMSSh2
-	 RdEDAh3sX+DqoK/lV01QbhCtYaa0azDBDLYvPtDb1LmqGqOU9NGg9MkKOsI9tgtMqI
-	 doz38k7ltRb/HUTLc4nqWBvw73W0MgyO5DiV63Uo=
+	b=NWvnvf0AI7ZdMkUik0A6GY5BaXJPYhbMOQnpYaaU5bg12erKa9SohEKwhnhCBqLrp
+	 hdzEY7ce8QllF5BbKjhQQWhmjBxJwHR95I6w5xi4mi97bWZNs+YzKMS8f7C4Hhtfm9
+	 axzBJFA8fGqrD/vMRxXgMAw7b6WFZ0xgvKN0BftQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Cen Zhang <zzzccc427@gmail.com>,
-	Steffen Klassert <steffen.klassert@secunet.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 154/509] xfrm: keep old state references until migration deletion completes
-Date: Thu, 10 Dec 2026 14:35:01 +0100
-Message-ID: <20261210134027.448558190@linuxfoundation.org>
+	stable <stable@kernel.org>,
+	Valentina Manea <valentina.manea.m@gmail.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Hongren Zheng <i@zenithal.me>,
+	Josef Bacik <josef@toxicpanda.com>
+Subject: [PATCH 7.3 119/509] usbip: vudc: free the unlink item if the send fails
+Date: Thu, 10 Dec 2026 14:34:26 +0100
+Message-ID: <20261210134026.525635180@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -68,137 +70,49 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Cen Zhang <zzzccc427@gmail.com>
+From: Josef Bacik <josef@toxicpanda.com>
 
-[ Upstream commit 8c031a30a93c09e5f7db9499de7622d3b8b34d57 ]
+commit 12b2057f6e6f5d7887cb9c3b3d2466514fee0f61 upstream.
 
-xfrm_migrate() must retain the references returned by
-xfrm_migrate_state_find() until it finishes using the old states. The
-successful migration path instead calls xfrm_states_put() before
-xfrm_states_delete(), leaving the latter to use unreferenced pointers
-from x_cur[].
+v_send_ret() takes an item off udc->tx_queue, hands what it carries to
+v_send_ret_submit() or v_send_ret_unlink(), and frees only the item
+itself. v_send_ret_submit() releases its urbp on all paths behind the
+first check; v_send_ret_unlink() frees the struct v_unlink only after a
+complete send. When the connection breaks while a RET_UNLINK is being
+sent, the v_unlink is leaked.
 
-With CONFIG_XFRM_MIGRATE enabled, a privileged XFRM_MSG_MIGRATE or
-SADB_X_MIGRATE request can reach this path for an SA with a finite hard
-lifetime and no other users. If migration is preempted after the put,
-the old SA can expire and be reclaimed before deletion resumes:
+The reply has been built from it before the send: free it right after
+kernel_sendmsg().
 
-  Migration task                 Hard-expiry timer / GC worker
-  --------------                 -----------------------------
-  xfrm_migrate_state_find()
-    hold old SA in x_cur[]
-  migrate state and policy
-  xfrm_states_put(x_cur, ...)
-    drop lookup reference
-                                 xfrm_timer_handler()
-                                   __xfrm_state_delete(old SA)
-                                     drop SAD reference
-                                 xfrm_state_gc_task()
-                                   synchronize_rcu()
-                                   free old SA
-  xfrm_states_delete(x_cur, ...)
-    xfrm_state_delete(old SA)
-      spin_lock_bh(&x->lock) /* use after free */
-
-The configuration mutex does not serialize migration with the timer or
-GC worker, and migration holds no RCU read lock across this interval.
-xfrm_state_delete() accesses the freed lock before it can check whether
-the state is already dead. Expiry before the migration put can open the
-same window, with that put dropping the last reference.
-
-Delete the old states before putting their lookup references. Each state
-then remains allocated through the lock access and the dead-state check,
-including when expiry has already removed it from the SAD.
-
-KASAN report as below:
-
-    ==================================================================
-    BUG: KASAN: slab-use-after-free in _raw_spin_lock_bh+0x38/0x50
-    Read of size 1 at addr ffff88810967af48 by task python3/443
-
-    Call Trace:
-     <TASK>
-     dump_stack_lvl+0x93/0xd0
-     print_report+0xce/0x630
-     kasan_report+0xe0/0x110
-     __kasan_check_byte+0x36/0x50
-     lock_acquire+0x113/0x2f0
-     _raw_spin_lock_bh+0x38/0x50
-     xfrm_state_delete+0x26/0x60
-     xfrm_migrate+0xd26/0x1950
-     xfrm_do_migrate+0x797/0xad0
-     xfrm_user_rcv_msg+0x3b3/0xc20
-     netlink_rcv_skb+0x133/0x390
-     xfrm_netlink_rcv+0x76/0x90
-     netlink_unicast+0x504/0x840
-     netlink_sendmsg+0x7f7/0xcf0
-     __sys_sendto+0x425/0x470
-     __x64_sys_sendto+0xe5/0x1c0
-     do_syscall_64+0x115/0x6a0
-     entry_SYSCALL_64_after_hwframe+0x77/0x7f
-     </TASK>
-
-    Allocated by task 424:
-     kasan_save_stack+0x33/0x60
-     kasan_save_track+0x14/0x30
-     __kasan_slab_alloc+0x89/0x90
-     kmem_cache_alloc_noprof+0x20b/0x5f0
-     xfrm_state_alloc+0x28/0x5d0
-     xfrm_add_sa+0xb81/0x5660
-     xfrm_user_rcv_msg+0x3b3/0xc20
-     netlink_rcv_skb+0x133/0x390
-     xfrm_netlink_rcv+0x76/0x90
-     netlink_unicast+0x504/0x840
-     netlink_sendmsg+0x7f7/0xcf0
-     ____sys_sendmsg+0x88b/0x9d0
-     ___sys_sendmsg+0x125/0x1d0
-     __sys_sendmsg+0x13e/0x1e0
-     do_syscall_64+0x115/0x6a0
-     entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-    Freed by task 66:
-     kasan_save_stack+0x33/0x60
-     kasan_save_track+0x14/0x30
-     kasan_save_free_info+0x3b/0x60
-     __kasan_slab_free+0x5f/0x80
-     kmem_cache_free+0x242/0x580
-     xfrm_state_gc_task+0x534/0x780
-     process_one_work+0x908/0x19c0
-     worker_thread+0x65c/0xe40
-     kthread+0x34f/0x460
-     ret_from_fork+0x659/0x940
-     ret_from_fork_asm+0x1a/0x30
-
-    The buggy address belongs to the object at ffff88810967aec0
-     which belongs to the cache xfrm_state of size 936
-    The buggy address is located 136 bytes inside of
-     freed 936-byte region [ffff88810967aec0, ffff88810967b268)
-    ==================================================================
-
-Fixes: 80c9abaabf42 ("[XFRM]: Extension for dynamic update of endpoint address(es)")
-Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
-Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: d62ba981a9de ("usbip: vudc: Add vudc_tx")
+Cc: stable <stable@kernel.org>
+Cc: Valentina Manea <valentina.manea.m@gmail.com>
+Cc: Shuah Khan <shuah@kernel.org>
+Cc: Hongren Zheng <i@zenithal.me>
+Signed-off-by: Josef Bacik <josef@toxicpanda.com>
+Link: https://patch.msgid.link/20261027-llm-usb-v1-3-b9751ddb9c7c@linuxfoundation.org
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/xfrm/xfrm_policy.c | 2 +-
+ drivers/usb/usbip/vudc_tx.c |    2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/net/xfrm/xfrm_policy.c b/net/xfrm/xfrm_policy.c
-index f6f40ba713d5a..510dcfd3ee992 100644
---- a/net/xfrm/xfrm_policy.c
-+++ b/net/xfrm/xfrm_policy.c
-@@ -4729,8 +4729,8 @@ int xfrm_migrate(const struct xfrm_selector *sel, u8 dir, u8 type,
+--- a/drivers/usb/usbip/vudc_tx.c
++++ b/drivers/usb/usbip/vudc_tx.c
+@@ -59,13 +59,13 @@ static int v_send_ret_unlink(struct vudc
  
- 	/* Stage 4 - delete old state(s) */
- 	if (nx_cur) {
--		xfrm_states_put(x_cur, nx_cur);
- 		xfrm_states_delete(x_cur, nx_cur);
-+		xfrm_states_put(x_cur, nx_cur);
+ 	ret = kernel_sendmsg(udc->ud.tcp_socket, &msg, iov,
+ 			     1, txsize);
++	kfree(unlink);
+ 	if (ret != txsize) {
+ 		usbip_event_add(&udc->ud, VUDC_EVENT_ERROR_TCP);
+ 		if (ret >= 0)
+ 			return -EPIPE;
+ 		return ret;
  	}
+-	kfree(unlink);
  
- 	/* Stage 5 - announce */
--- 
-2.53.0
-
+ 	return txsize;
+ }
 
 
