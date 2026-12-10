@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917972;
-	b=qIOv5JsjDfr7EHEU1jiD8HRRse52iwUKjZUzG5x/xIuCvAH4xUfXXS2cEYI1z9VijRmU
-	 DYHJ5yCMP/Gd06CHMW8DWWERL1iviAJrZw3BA4XU1OE57DekGSCUQu1Za7f+DkJSUUBv7
-	 WqYbcPIDDueTzMU4IakYSKGL7UFDsMAXY3twbLbeN+9X3zH3amal7k46EmUNPA20fbC0W
-	 Ox3g2KR0Eh1ZoWElGC3iNy1FaTNwsqytvp2zrZ0nF8GGDdk0Tlnl7+RFJH79hs8BcZfSf
-	 bejAMds1/nPFrL0PHgeCXnkdqum35VwimjNj5FNk4zbzf9TBskpgsouCLVQ7/gxCF0A==
+	t=1796917975;
+	b=GZ1WTHZn3HBi6dzxjzTUKQcwOLC9MoqxsSTiH5mo3DkgJXw+wrD06P9aoF56YO+Mu1TF
+	 5HMyqIhlru1UImTPP3x2hlVPbBYt32IUFrQ+FA08icnz+PYqbIUNPzLecrLuRvx+xAIO5
+	 IS9d0zH5V/FD4J/UJrK2Ni6+Bmgo0nzbB+k+49RMO6KcfmoJ7MZ/5wySrmTeuyHVKC6Pc
+	 hrGLXOt45jXfbJVMhv46Fg9NipcbzNh+8l/1R3I+5YhFFurV0j9VsKsirW6habC9R+2G8
+	 EYswdmLkPplJQJqPc15Nt+UV0BxXhLEhQYWomj38BqIKwqfFq1vmaA7DtQDb01ksEoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917972;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917975;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=hoim/59b05fgxSIow283jTRkYU1/8rogC1mCfTAX/hE=;
-	b=UlB7E0mgzmrVI5ZM4VPNv4q71NHr44re0t+0G05Fns8vIB8hx27h6TTiHpARw9yKDGJa
-	 4O83TpNJdJ0Vxe9gxvHX6sSicAqxquRHdpgdXBNoaw450mDvwavLEndPed0kIgctSTnIn
-	 Pv1s1wJ8GVRmgqzTO7YcQQWeN6w9Qm0o6XM+3zNpM/YADqnDLxeOpIWhS8ej/JVrPr8Ei
-	 B+gTibzyZnHPjGh5o+obPWDDhjS2QcmVA3WQt1CGSJoHzr3ach1ThU27RQrmmfHngcJf7
-	 yzmKewEoWXm7vpEMpF+zvnP1FZvPJkkd2ITr3NQ5XdlO+q8wIsNHC8bDGll6hj88hYQ==
+	bh=ByT7JamiviIbLjJV6x3fRXB2XpyCr73/gfDGXaQ6A04=;
+	b=1ZWZljEjTMjHoY0vwC/c1ko7MS+7mXh42Za5zlYz5gDYa0lSS6tMNnlnx1cibIIwDCax
+	 JObjjWnLptqM3LBnq5c/PiuEAmlsxbo4zls2yfSm2ZBVDaJLbZO5VVNqL5KLAEuz2fZne
+	 Rvjhfm55gHSyb+voP+vCk8V2k926y2xC2yia0zIRZ7k3h/9UlgNv4jddH2bLKMtEz5Tou
+	 OtfrmGJ+sFg0L+14xDoe3PQUfJH3vK3CYmyctRsg/+J5BymWMOtWYMMo2nfUjBIc5cOQn
+	 DuAE9YMK/PV35XrvpvXVEPDxTgXsgMyE6CsPqz+LHeua1ateOh+5mPeQWEvF/fLFzmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=G5IuT+sw;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=t7BgnvnU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41A0E606A31A;
-	Thu, 10 Dec 2026 15:52:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04FAF606A31A;
+	Thu, 10 Dec 2026 15:52:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=G5IuT+sw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 911A21F0092B;
-	Thu, 10 Dec 2026 15:52:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=t7BgnvnU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 590F21F0092B;
+	Thu, 10 Dec 2026 15:52:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917972;
-	bh=hoim/59b05fgxSIow283jTRkYU1/8rogC1mCfTAX/hE=;
+	s=korg; t=1796917974;
+	bh=ByT7JamiviIbLjJV6x3fRXB2XpyCr73/gfDGXaQ6A04=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=G5IuT+swBR55f7ytOX3AFFXb5ZOuEe++3Kk5z9/hdWAAMMHEg+pAXTC22rCUGZ78H
-	 hloCo4U89kcN3OghlLpbMIeAjb+mybiup1tpYLtnNCsBzy8NsDpg6eIxSjkz4lzN29
-	 zau9IUFgv6rcNgP69P8Jd5Y+TaFEoqI7oFKD78jI=
+	b=t7BgnvnU3Hsuw80NHA6/ftPK2cswkxKjg02qD6ITeLR+/b5Eu5TwTNjGe1RHOmcAk
+	 JCXmbpg3BNFFSZKiwb1C8wQBVwHpcvVuwJvrZSu+yjGIKlnWr0uqr+/W2XNDYTtDdw
+	 Db5u25cY1PgdGyffc1QPRsFXzv8+6wOmLdo+VuaE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Chris Mason <mason@kernel.org>,
 	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>
-Subject: [PATCH 6.1 419/443] mptcp: dont send a FIN before the pending data on fallback
-Date: Thu, 10 Dec 2026 14:40:22 +0100
-Message-ID: <20261210134031.214089291@linuxfoundation.org>
+	Paolo Abeni <pabeni@redhat.com>
+Subject: [PATCH 6.1 420/443] mptcp: initialize drop_req in subflow_init_req()
+Date: Thu, 10 Dec 2026 14:40:23 +0100
+Message-ID: <20261210134031.240803323@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -67,68 +68,71 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+From: Chris Mason <mason@kernel.org>
 
-commit d0e88ecfae68043ac9ed2c6991f001830af7ebdd upstream.
+commit ff3a60db8ee81cae9e4282b54c0ab979f5624153 upstream.
 
-When an MPTCP connection falls back to TCP after having been shut down,
-the data that is still in the write queue of the MPTCP socket is lost:
-a FIN is sent at fallback time, and this data cannot be sent after it.
-This can happen with TCP Fast Open (TFO), when a server writes data and
-shuts the connection down before the third ACK, and this ACK has no
-MPTCP options.
+With CONFIG_MPTCP and SO_REUSEPORT migration, which
+net.ipv4.tcp_migrate_req=1 or a BPF program enables, TCP sockets can
+leak until reboot, and each keeps its network namespace alive.
 
-When the MPTCP socket has been shut down, mptcp_try_fallback() also
-shuts the subflow down: if the DATA_FIN had already been sent, nothing
-would send a FIN on this subflow otherwise. The commit introducing this
-only considered the case where all the data had already been pushed to
-the subflow.
+tcp_check_req() keeps a child off the accept queue if drop_req is true
+in a request socket that an MPTCP listener created. drop_req has one
+writer, subflow_syn_recv_sock(), which tcp_check_req() calls before that
+test only for an MPTCP listener. But if SO_REUSEPORT migration moves the
+request socket to a plain TCP listener, the test reads what the
+allocation left in drop_req, and nothing drops the last reference of a
+child that stays off the accept queue.
 
-The fix used here is to only shut the subflow down at fallback time if
-no new data is pending, i.e. if all the data before the DATA_FIN has
-already been sent. Otherwise, mptcp_check_send_data_fin() will do it
-once this data has been pushed, e.g. by the previous commit. Pending
-data that has been reinjected, e.g. after the failure of another
-subflow, is not new: it is already in this subflow.
+The fix used here is to set drop_req to false in subflow_init_req(),
+which runs when the request socket of an MPTCP listener is set up.
 
-This issue has been found by an AI code review agent, while reviewing
-the code of the previous commit, and confirmed with a new Packetdrill
-test, where the server writes data and shuts the connection down before
-the third ACK, from which the MPTCP options are removed. Without this
-patch, a FIN was sent right after this ACK, and the data was never
-sent:
+This issue has been found with the help of an LLM, and reproduced in a
+VM, with the reproducer shared with the original version of this patch,
+run as an unprivileged user in a user namespace, with
+net.ipv4.tcp_migrate_req=1: an MPTCP listener and a TCP one sharing a
+port with SO_REUSEPORT, the MPTCP one being closed while handshakes
+complete. Without this patch, the children were leaked, with their
+network namespace, without any message from the kernel:
 
-  inbound injected packet:  0.240127 . 501:501(0) ack 4103187975 win 450
-  outbound sniffed packet:  0.240207 F. 4103187975:4103187975(0) ack 501 win 1050
-  outbound sniffed packet:  1.347800 F. 4103187975:4103187975(0) ack 501 win 1050
-  outbound sniffed packet:  2.499829 F. 4103187975:4103187975(0) ack 501 win 1050
-  outbound sniffed packet:  4.739843 F. 4103187975:4103187975(0) ack 501 win 1050
-  server-tfo-fallback-shutdown-before-3rd-ack.pkt:27: error handling packet: Timed out waiting for packet
+  repro: step 3 to 6: 32 SYNs, 16 went to A. A closed, 16 third ACKs. accept() on B returned 0
+  [...]
+  repro: RESULT: 16 children never reached an accept queue
+  repro: one RST for each connection. TCP: inuse 0 orphan 0 tw 0 alloc 16 mem 0
+  === exit code 0. The process and its namespaces are gone
+  === after:  TCP sockets allocated, all namespaces: 16 [...]
 
-Fixes: d51991e2e314 ("mptcp: fix shutdown vs fallback race")
+With UBSAN, the original version of this patch also reported:
+
+  UBSAN: invalid-load in [...]/include/net/mptcp.h:144:47
+  load of value 14 is not a valid value for type '_Bool'
+   tcp_check_req.cold+0xb6/0x189
+   tcp_v4_rcv+0x11f4/0x4230
+
+Fixes: c905dee62232 ("tcp: Migrate TCP_NEW_SYN_RECV requests at retransmitting SYN+ACKs.")
 Cc: stable@vger.kernel.org
+Signed-off-by: Chris Mason <mason@kernel.org>
+[ Shorter comment. Commit message: how the issue was found, and its
+  symptoms. ]
 Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Link: https://patch.msgid.link/20261116-net-mptcp-misc-fixes-7-4-rc4-v1-6-bf7656de653e@kernel.org
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Link: https://patch.msgid.link/20261123-net-mptcp-misc-fixes-7-4-rc5-v1-9-278042217e8d@kernel.org
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/mptcp/protocol.h |    6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ net/mptcp/subflow.c |    3 +++
+ 1 file changed, 3 insertions(+)
 
---- a/net/mptcp/protocol.h
-+++ b/net/mptcp/protocol.h
-@@ -1038,7 +1038,11 @@ static inline bool mptcp_try_fallback(st
- 	msk = mptcp_sk(sk);
- 	if (!__mptcp_try_fallback(msk))
- 		return false;
--	if (READ_ONCE(msk->snd_data_fin_enable) && !(ssk->sk_shutdown & SEND_SHUTDOWN)) {
+--- a/net/mptcp/subflow.c
++++ b/net/mptcp/subflow.c
+@@ -152,6 +152,9 @@ static void subflow_init_req(struct requ
+ 	subflow_req->allow_join_id0 = mptcp_allow_join_id0(sock_net(sk_listener));
+ 	subflow_req->msk = NULL;
+ 	mptcp_token_init_request(req);
 +
-+	/* no FIN before new data: see mptcp_check_send_data_fin() */
-+	if (READ_ONCE(msk->snd_data_fin_enable) &&
-+	    !before64(READ_ONCE(msk->snd_nxt) + 1, READ_ONCE(msk->write_seq)) &&
-+	    !(ssk->sk_shutdown & SEND_SHUTDOWN)) {
- 		gfp_t saved_allocation = ssk->sk_allocation;
++	/* read by tcp_check_req() even after migration to a TCP listener */
++	tcp_rsk(req)->drop_req = false;
+ }
  
- 		/* we are in a atomic (BH) scope, override ssk default for data
+ static bool subflow_use_different_sport(struct mptcp_sock *msk, const struct sock *sk)
 
 
