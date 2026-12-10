@@ -1,52 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913209;
-	b=xYouPVs1BOgzK/VvU9v0J5FU2HUVV/qIyWQ0uBWEO99gpLzjE9crXvL4J+7sbrVbFEYG
-	 y1xCdFAJhuP5TANgEdxEuucKU/7JUzq/VdKeEChw93L33tl11Fr+TuJQPNmoutzpRusIm
-	 1/V9NUM9m7lVSF9CntC4r+0fQuxSslLPET0HhScSlYsLjTfPkherX8Oedr/2SqrgN0B5q
-	 GYWwXkp62gGi32moAu3JU+OO2bYtCphlBmkjvgU8LpjwNOcRtlCNsJvSiJZRvu+LMLXH2
-	 6ExDDJ7RYkm0URuMSMNgpNzpO36ybTfwNsAyXPud25mb0T94uhvxHsey/bHteL9Ml/A==
+	t=1796913212;
+	b=IUBKQIOm1DjJboT44t3vitIV9Xfa4Jsh9NOh28ZWuXGZChnuAK93wmzH2U5sWKXFfJ6H
+	 azbYTaJQ90X3gr34QK4ICQ7iMX3HuDyxo0TyOd+gbp2taR53ctOIpSoZLiDHNdz/C3bnS
+	 wUscysf0Kjhl6NULdUtquZYDhy6+YBsByXaTPUvcbI+JnUtr0kbmuauTY/tply+8uvkwZ
+	 qdnv36jop1VS7SfFn1RZ7mVESUQRGVCRjULng813YLpKALL/NDPnOtQIZzBrfcRHaP9jJ
+	 AMz9QOh79K2SVX+pkDr0h/A7Sh7OLBIFMGoMc9jPZQ/UG5cHJhz+1RHWKHJnQgaIa2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913209;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913212;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Mlis6rr9J2xzLRGwR+7KJS5MBSqftqL8t6aaw5d4pW8=;
-	b=Bvq8vVJghvZ5o2L7PBhX5dGQWhmTPwgKbfgQw4FZIoh3rOs9MfkQOmVcKmfHd0G8or+9
-	 YPe80MG9vpM0i6MbdrrXGqn8+AQjgNxoRyfs/MJikn3M8iFjOkvGTsjCT3wq2f87dHGn4
-	 7D/n9PrUCG1oAsfJXnkwOKoVzr2NQyAiFhLZtFV1Y8rwCjgQqYhcHYY1Cgy0A6xptYICK
-	 1VJfr8/OUh/CXIDoavz1d/leUYoPpmb1Zsr3dhxCJonisobR2e1X2i77i4ZVN0s0NSEdx
-	 kICWWhprc6gpvmFPZ2bt2lUOUMB0pH1LjdknLNuLZ+yDPAYBqgPVln0y5wdHj3tQcqA==
+	bh=I0mInW++WFyg1ZAKn1HHb4UtKQhJG63FXj8P8ENgUDM=;
+	b=X1TaG+8sS7kK3tzLA3scDRE2oEPh0ir2dQb3fRB69dNNv9TtKavpK2HMG02mfT9H1q6q
+	 Aybl+5Sj16Zvq80alm24b3PXs9kxPJtabPB3djiEts/m5iUyWOKlYb3uBSLRn9W6pNBdE
+	 E/qGRiyuhyiOwWJJFi8vDMf5BWw6NWDC/LFsXMDYvTAiQXLuNmLNv9rOEXbt/IwqlxKmi
+	 CZzbIw6PDhOgoApOwYBH9rtmQRVZzfmSd6OL3kOfkCGkXTurq+EjiavN0Vm2CQNpqXtG+
+	 P1TQQCMt+QSMax3+KUyjYOqJlw++K9SyVlCb2kIRq377RrUrgbCDluabiu4Fv9i2ZSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Em8I51vI;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NutlPFYi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FA3E606A31A;
-	Thu, 10 Dec 2026 14:33:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7E68606A31A;
+	Thu, 10 Dec 2026 14:33:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Em8I51vI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 77CD91F00936;
-	Thu, 10 Dec 2026 14:33:28 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NutlPFYi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4FED31F0092B;
+	Thu, 10 Dec 2026 14:33:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913209;
-	bh=Mlis6rr9J2xzLRGwR+7KJS5MBSqftqL8t6aaw5d4pW8=;
+	s=korg; t=1796913211;
+	bh=I0mInW++WFyg1ZAKn1HHb4UtKQhJG63FXj8P8ENgUDM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Em8I51vIZHRaN/Gl1P2FEYerQ7AjbtYSOrv6GT73x2rm7+ptO6tUYLKCGV1Hxt8Sk
-	 dqNhtORu7G734kW3wFuFf7k5JAtSBgCcagOUr7Gqdlb04Vht1L54zhH5e5ohmRiWcH
-	 G1QXTelSIRvOzdSXjJyV4rxwv9x1fYqQbdavOb4s=
+	b=NutlPFYi/1LAwxvPr69ta7Eesyd9rPhNY4sbTUaAgkOjnL2mrXIjjuhbFF4URO2lG
+	 bhlNux/wUpd7R8Ljv0aYOqscAPzeeupclP3rr/VOI0lOib6+ey3LQsKTtYuCpoTs9I
+	 KCeTKsRNCtRWZCE2uMzDF21fal53oPL/lAekFGcg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ryan Roberts <ryan.roberts@arm.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
+	Vega <vega@nebusec.ai>,
+	Darong Lu <zzyy19904204639@163.com>,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Ren Wei <weir@nebusec.ai>,
+	Julian Anastasov <ja@ssi.bg>,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 430/588] arm64: cpufeature: Remove Cortex-X4 from the BBML3 allow list
-Date: Thu, 10 Dec 2026 14:38:22 +0100
-Message-ID: <20261210134042.879494431@linuxfoundation.org>
+Subject: [PATCH 6.18 431/588] ipvs: wait grace period before reusing destinations
+Date: Thu, 10 Dec 2026 14:38:23 +0100
+Message-ID: <20261210134042.901120640@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -68,60 +72,312 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ryan Roberts <ryan.roberts@arm.com>
+From: Darong Lu <zzyy19904204639@163.com>
 
-[ Upstream commit c6ba16d8157b05e0a05b773422f5d3c5941e22de ]
+[ Upstream commit 5367e14e92bbb0779612d36cce7c6e95d3bc5e68 ]
 
-Cortex-X4 erratum 3043263 can cause a load or store to livelock when
-mapping size changes without break-before-make or when contiguous hints
-are programmed inconsistently.
+An IPVS destination can be removed from a service and immediately reused
+from dest_trash before an RCU grace period has elapsed. Reusing its n_list
+or d_list can make existing readers follow links into another service or
+real-server hash chain.
 
-The erratum was previously reported as fixed in r0p3. On that basis,
-commit 5aa4b625762e ("arm64: Add BBM Level 2 cpu feature") added
-Cortex-X4 from r0p3.
+The grace-period cookie is also saved when a live destination is unhashed
+for an edit and consumed when it is rehashed. Describe rcu_state as the
+cookie for an unlink, covering both trash and rehash cases.
 
-The updated Cortex-X4 SDEN v13, dated 18 June 2026, lists r0p0, r0p1,
-r0p2 and r0p3 as affected and the erratum as open.
+When a destination is retrieved from dest_trash, ip_vs_add_dest() currently
+restarts its estimator before waiting for the grace period.
+If the estimator was on a tick chain, ip_vs_stop_estimator() removed
+est->list with hlist_del_rcu(), so an estimator kthread can still be
+traversing that node.
+ip_vs_start_estimator() rewrites the node on its temporary list on success,
+or initializes it on failure, before the current wait. A reader can then
+follow the changed link or stop traversing the chain early.
 
-Remove the entry so Cortex-X4 observes break-before-make, and record the
-workaround in the silicon errata registry.
+Wait immediately after retrieving the destination, before starting its
+estimator. The conditional grace-period wait then covers the destination
+list, real-server hash and estimator list on both estimator success and
+failure paths.
 
-Fixes: 5aa4b625762e ("arm64: Add BBM Level 2 cpu feature")
+Fixes: bcbde4c0a755 ("ipvs: make the service replacement more robust")
 Cc: stable@vger.kernel.org
-Link: https://support.arm.com/documentation/109148/13-0/?lang=en
-Signed-off-by: Ryan Roberts <ryan.roberts@arm.com>
-Signed-off-by: Catalin Marinas <catalin.marinas@arm.com>
+Reported-by: Vega <vega@nebusec.ai>
+Reported-by: Darong Lu <zzyy19904204639@163.com>
+Co-developed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+Signed-off-by: Darong Lu <zzyy19904204639@163.com>
+Signed-off-by: Ren Wei <weir@nebusec.ai>
+Signed-off-by: Julian Anastasov <ja@ssi.bg>
+Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+[ sashal: Added a dest_trash list parameter through the delete helpers and read ipvs into a local before unlinking, because this tree's older dual-hash-table layout and missing helpers differ from upstream. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- Documentation/arch/arm64/silicon-errata.rst | 2 ++
- arch/arm64/kernel/cpufeature.c              | 1 -
- 2 files changed, 2 insertions(+), 1 deletion(-)
+ include/net/ip_vs.h            |   4 +-
+ net/netfilter/ipvs/ip_vs_ctl.c | 111 ++++++++++++++++++++++++++-------
+ 2 files changed, 92 insertions(+), 23 deletions(-)
 
-diff --git a/Documentation/arch/arm64/silicon-errata.rst b/Documentation/arch/arm64/silicon-errata.rst
-index 8bcfbe3b15f79..fb9bc2a710a67 100644
---- a/Documentation/arch/arm64/silicon-errata.rst
-+++ b/Documentation/arch/arm64/silicon-errata.rst
-@@ -200,6 +200,8 @@ stable kernels.
- +----------------+-----------------+-----------------+-----------------------------+
- | ARM            | Cortex-X3       | #4193786        | ARM64_ERRATUM_4118414       |
- +----------------+-----------------+-----------------+-----------------------------+
-+| ARM            | Cortex-X4       | #3043263        | N/A                         |
-++----------------+-----------------+-----------------+-----------------------------+
- | ARM            | Cortex-X4       | #3194386        | ARM64_ERRATUM_3194386       |
- +----------------+-----------------+-----------------+-----------------------------+
- | ARM            | Cortex-X4       | #4118414        | ARM64_ERRATUM_4118414       |
-diff --git a/arch/arm64/kernel/cpufeature.c b/arch/arm64/kernel/cpufeature.c
-index a2e8647a29816..563194c61adc7 100644
---- a/arch/arm64/kernel/cpufeature.c
-+++ b/arch/arm64/kernel/cpufeature.c
-@@ -2139,7 +2139,6 @@ bool cpu_supports_bbml2_noabort(void)
- 	 * TLB conflict aborts for BBML2 mapping granularity changes.
+diff --git a/include/net/ip_vs.h b/include/net/ip_vs.h
+index 03279a0b1c1a8..1c389aec14566 100644
+--- a/include/net/ip_vs.h
++++ b/include/net/ip_vs.h
+@@ -770,7 +770,9 @@ struct ip_vs_dest {
+ 
+ 	struct rcu_head		rcu_head;
+ 	struct list_head	t_list;		/* in dest_trash */
+-	unsigned int		in_rs_table:1;	/* we are in rs_table */
++	unsigned long		rcu_state;	/* GP cookie on unlink (trash or rehash) */
++	unsigned int		in_rs_table:1,	/* we are in rs_table */
++				need_gp:1;	/* Need GP on rehash */
+ };
+ 
+ /* The scheduler object */
+diff --git a/net/netfilter/ipvs/ip_vs_ctl.c b/net/netfilter/ipvs/ip_vs_ctl.c
+index 5bf70b991cbae..0c2625e055610 100644
+--- a/net/netfilter/ipvs/ip_vs_ctl.c
++++ b/net/netfilter/ipvs/ip_vs_ctl.c
+@@ -64,7 +64,8 @@ int ip_vs_get_debug_level(void)
+ 
+ 
+ /*  Protos */
+-static void __ip_vs_del_service(struct ip_vs_service *svc, bool cleanup);
++static void __ip_vs_del_service(struct ip_vs_service *svc,
++				struct list_head *dest_trash, bool cleanup);
+ 
+ 
+ #ifdef CONFIG_IP_VS_IPV6
+@@ -591,6 +592,11 @@ static void ip_vs_rs_hash(struct netns_ipvs *ipvs, struct ip_vs_dest *dest)
  	 */
- 	static const struct midr_range supports_bbml2_noabort_list[] = {
--		MIDR_REV_RANGE(MIDR_CORTEX_X4, 0, 3, 0xf),
- 		MIDR_ALL_VERSIONS(MIDR_NVIDIA_OLYMPUS),
- 		MIDR_ALL_VERSIONS(MIDR_AMPERE1),
- 		MIDR_ALL_VERSIONS(MIDR_AMPERE1A),
+ 	hash = ip_vs_rs_hashkey(dest->af, &dest->addr, port);
+ 
++	/* Need RCU grace period when rehashing */
++	if (dest->need_gp) {
++		cond_synchronize_rcu(dest->rcu_state);
++		dest->need_gp = 0;
++	}
+ 	hlist_add_head_rcu(&dest->d_list, &ipvs->rs_table[hash]);
+ 	dest->in_rs_table = 1;
+ }
+@@ -817,6 +823,47 @@ ip_vs_trash_get_dest(struct ip_vs_service *svc, int dest_af,
+ 	return dest;
+ }
+ 
++/* Add destination in temp list for trash */
++static void ip_vs_trash_add_dest(struct netns_ipvs *ipvs,
++				 struct ip_vs_dest *dest, unsigned long istart,
++				 struct list_head *dest_trash)
++{
++	IP_VS_DBG_BUF(3, "Moving dest %s:%u into trash, dest->refcnt=%d\n",
++		      IP_VS_DBG_ADDR(dest->af, &dest->addr), ntohs(dest->port),
++		      refcount_read(&dest->refcnt));
++	/* dest lives in trash with reference */
++	list_add(&dest->t_list, dest_trash);
++	dest->idle_start = istart;
++}
++
++/* Put destinations in trash */
++static void ip_vs_trash_put_dests(struct netns_ipvs *ipvs,
++				  struct list_head *dest_trash, bool cleanup)
++{
++	spin_lock_bh(&ipvs->dest_trash_lock);
++	if (list_empty(&ipvs->dest_trash) && !cleanup)
++		mod_timer(&ipvs->dest_trash_timer,
++			  jiffies + (IP_VS_DEST_TRASH_PERIOD >> 1));
++	list_splice(dest_trash, &ipvs->dest_trash);
++	spin_unlock_bh(&ipvs->dest_trash_lock);
++}
++
++/* Put destinations in trash and save the RCU state */
++static void ip_vs_trash_save_dests(struct netns_ipvs *ipvs,
++				   struct list_head *dest_trash, bool cleanup)
++{
++	struct ip_vs_dest *dest;
++	unsigned long rcu_state;
++
++	if (!list_empty(dest_trash)) {
++		/* Remember when dests were removed and added to dest_trash */
++		rcu_state = get_state_synchronize_rcu();
++		list_for_each_entry(dest, dest_trash, t_list)
++			dest->rcu_state = rcu_state;
++		ip_vs_trash_put_dests(ipvs, dest_trash, cleanup);
++	}
++}
++
+ static void ip_vs_dest_rcu_free(struct rcu_head *head)
+ {
+ 	struct ip_vs_dest *dest;
+@@ -1033,8 +1080,16 @@ __ip_vs_update_dest(struct ip_vs_service *svc, struct ip_vs_dest *dest,
+ 	if ((udest->conn_flags & IP_VS_CONN_F_FWD_MASK) !=
+ 	    IP_VS_DFWD_METHOD(dest) ||
+ 	    udest->tun_type != dest->tun_type ||
+-	    udest->tun_port != dest->tun_port)
++	    udest->tun_port != dest->tun_port) {
++		bool unlinked = dest->in_rs_table;
++
+ 		ip_vs_rs_unhash(dest);
++		if (unlinked) {
++			dest->rcu_state = get_state_synchronize_rcu();
++			/* Need grace period in this or next dest update */
++			dest->need_gp = 1;
++		}
++	}
+ 
+ 	/* set the tunnel info */
+ 	dest->tun_type = udest->tun_type;
+@@ -1218,6 +1273,11 @@ ip_vs_add_dest(struct ip_vs_service *svc, struct ip_vs_dest_user_kern *udest)
+ 	dest = ip_vs_trash_get_dest(svc, udest->af, &daddr, dport);
+ 
+ 	if (dest != NULL) {
++		/* Readers may still follow the n_list, d_list or estimator list
++		 * links. Wait before reusing any of them.
++		 */
++		cond_synchronize_rcu(dest->rcu_state);
++
+ 		IP_VS_DBG_BUF(3, "Get destination %s:%u from trash, "
+ 			      "dest->refcnt=%d, service %u/%s:%u\n",
+ 			      IP_VS_DBG_ADDR(udest->af, &daddr), ntohs(dport),
+@@ -1229,6 +1289,10 @@ ip_vs_add_dest(struct ip_vs_service *svc, struct ip_vs_dest_user_kern *udest)
+ 		ret = ip_vs_start_estimator(svc->ipvs, &dest->stats);
+ 		if (ret < 0)
+ 			return ret;
++
++		/* need_gp matters only on dest edit, reinit it */
++		dest->need_gp = 0;
++
+ 		__ip_vs_update_dest(svc, dest, udest, 1);
+ 	} else {
+ 		/*
+@@ -1293,7 +1357,7 @@ ip_vs_edit_dest(struct ip_vs_service *svc, struct ip_vs_dest_user_kern *udest)
+  *	Delete a destination (must be already unlinked from the service)
+  */
+ static void __ip_vs_del_dest(struct netns_ipvs *ipvs, struct ip_vs_dest *dest,
+-			     bool cleanup)
++			     struct list_head *dest_trash, bool cleanup)
+ {
+ 	ip_vs_stop_estimator(ipvs, &dest->stats);
+ 
+@@ -1302,17 +1366,7 @@ static void __ip_vs_del_dest(struct netns_ipvs *ipvs, struct ip_vs_dest *dest,
+ 	 */
+ 	ip_vs_rs_unhash(dest);
+ 
+-	spin_lock_bh(&ipvs->dest_trash_lock);
+-	IP_VS_DBG_BUF(3, "Moving dest %s:%u into trash, dest->refcnt=%d\n",
+-		      IP_VS_DBG_ADDR(dest->af, &dest->addr), ntohs(dest->port),
+-		      refcount_read(&dest->refcnt));
+-	if (list_empty(&ipvs->dest_trash) && !cleanup)
+-		mod_timer(&ipvs->dest_trash_timer,
+-			  jiffies + (IP_VS_DEST_TRASH_PERIOD >> 1));
+-	/* dest lives in trash with reference */
+-	list_add(&dest->t_list, &ipvs->dest_trash);
+-	dest->idle_start = 0;
+-	spin_unlock_bh(&ipvs->dest_trash_lock);
++	ip_vs_trash_add_dest(ipvs, dest, 0, dest_trash);
+ 
+ 	/* Queue up delayed work to expire all no destination connections.
+ 	 * No-op when CONFIG_SYSCTL is disabled.
+@@ -1358,6 +1412,7 @@ ip_vs_del_dest(struct ip_vs_service *svc, struct ip_vs_dest_user_kern *udest)
+ {
+ 	struct ip_vs_dest *dest;
+ 	__be16 dport = udest->port;
++	LIST_HEAD(dest_trash);
+ 
+ 	/* We use function that requires RCU lock */
+ 	rcu_read_lock();
+@@ -1377,7 +1432,9 @@ ip_vs_del_dest(struct ip_vs_service *svc, struct ip_vs_dest_user_kern *udest)
+ 	/*
+ 	 *	Delete the destination
+ 	 */
+-	__ip_vs_del_dest(svc->ipvs, dest, false);
++	__ip_vs_del_dest(svc->ipvs, dest, &dest_trash, false);
++
++	ip_vs_trash_save_dests(svc->ipvs, &dest_trash, false);
+ 
+ 	return 0;
+ }
+@@ -1660,7 +1717,8 @@ ip_vs_edit_service(struct ip_vs_service *svc, struct ip_vs_service_user_kern *u)
+  *	- The service must be unlinked, unlocked and not referenced!
+  *	- We are called under _bh lock
+  */
+-static void __ip_vs_del_service(struct ip_vs_service *svc, bool cleanup)
++static void __ip_vs_del_service(struct ip_vs_service *svc,
++				struct list_head *dest_trash, bool cleanup)
+ {
+ 	struct ip_vs_dest *dest, *nxt;
+ 	struct ip_vs_scheduler *old_sched;
+@@ -1695,7 +1753,7 @@ static void __ip_vs_del_service(struct ip_vs_service *svc, bool cleanup)
+ 	 */
+ 	list_for_each_entry_safe(dest, nxt, &svc->destinations, n_list) {
+ 		__ip_vs_unlink_dest(svc, dest, 0);
+-		__ip_vs_del_dest(svc->ipvs, dest, cleanup);
++		__ip_vs_del_dest(svc->ipvs, dest, dest_trash, cleanup);
+ 	}
+ 
+ 	/*
+@@ -1718,7 +1776,8 @@ static void __ip_vs_del_service(struct ip_vs_service *svc, bool cleanup)
+ /*
+  * Unlink a service from list and try to delete it if its refcnt reached 0
+  */
+-static void ip_vs_unlink_service(struct ip_vs_service *svc, bool cleanup)
++static void ip_vs_unlink_service(struct ip_vs_service *svc,
++				 struct list_head *dest_trash, bool cleanup)
+ {
+ 	ip_vs_unregister_conntrack(svc);
+ 	/* Hold svc to avoid double release from dest_trash */
+@@ -1728,7 +1787,7 @@ static void ip_vs_unlink_service(struct ip_vs_service *svc, bool cleanup)
+ 	 */
+ 	ip_vs_svc_unhash(svc);
+ 
+-	__ip_vs_del_service(svc, cleanup);
++	__ip_vs_del_service(svc, dest_trash, cleanup);
+ }
+ 
+ /*
+@@ -1736,9 +1795,14 @@ static void ip_vs_unlink_service(struct ip_vs_service *svc, bool cleanup)
+  */
+ static int ip_vs_del_service(struct ip_vs_service *svc)
+ {
++	struct netns_ipvs *ipvs;
++	LIST_HEAD(dest_trash);
++
+ 	if (svc == NULL)
+ 		return -EEXIST;
+-	ip_vs_unlink_service(svc, false);
++	ipvs = svc->ipvs;
++	ip_vs_unlink_service(svc, &dest_trash, false);
++	ip_vs_trash_save_dests(ipvs, &dest_trash, false);
+ 
+ 	return 0;
+ }
+@@ -1752,6 +1816,7 @@ static int ip_vs_flush(struct netns_ipvs *ipvs, bool cleanup)
+ 	int idx;
+ 	struct ip_vs_service *svc;
+ 	struct hlist_node *n;
++	LIST_HEAD(dest_trash);
+ 
+ 	/*
+ 	 * Flush the service table hashed by <netns,protocol,addr,port>
+@@ -1760,7 +1825,7 @@ static int ip_vs_flush(struct netns_ipvs *ipvs, bool cleanup)
+ 		hlist_for_each_entry_safe(svc, n, &ip_vs_svc_table[idx],
+ 					  s_list) {
+ 			if (svc->ipvs == ipvs)
+-				ip_vs_unlink_service(svc, cleanup);
++				ip_vs_unlink_service(svc, &dest_trash, cleanup);
+ 		}
+ 	}
+ 
+@@ -1771,10 +1836,12 @@ static int ip_vs_flush(struct netns_ipvs *ipvs, bool cleanup)
+ 		hlist_for_each_entry_safe(svc, n, &ip_vs_svc_fwm_table[idx],
+ 					  f_list) {
+ 			if (svc->ipvs == ipvs)
+-				ip_vs_unlink_service(svc, cleanup);
++				ip_vs_unlink_service(svc, &dest_trash, cleanup);
+ 		}
+ 	}
+ 
++	ip_vs_trash_save_dests(ipvs, &dest_trash, cleanup);
++
+ 	return 0;
+ }
+ 
 -- 
 2.53.0
 
