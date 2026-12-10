@@ -1,53 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912614;
-	b=zw6EcMNVdS/u3tPWTpBYdjIXlNlwWo3ZyOWWuodZb2dVg9X6oRROCePUvfT3bWQiCIQ1
-	 pBEZQljlQ/YZNdzkUQYpQ49fyiRHHWJnwM7bPBLJsMJvsig/noTG/s66sgvcBqsdRTGhI
-	 XJRNPCuHZQx1fdbXsFF+2yWnPd9B6+qojhZG2LvUO8GDwKg0gIHXpHLTnOqOSkky66JiQ
-	 uEc3un3eUCH5u48eM3KWGHWFAGCpxMn7+vP2FU1TmuLPICzaSlwkI8iX/5llq2hKnsuUA
-	 OkhFUO3muFHBGQgZfwpqWRgXu859/NbE+6kD2rBLeRBV1DEkxY5hX2cw3ptO7yxiMtA==
+	t=1796912617;
+	b=d2Swh6CGMtfUI3qeSZuLvZVefSaMqlxu8+ueSkP6XdwN5LjBfyfmcNSgRQ/Hg2m3iy56
+	 B2pa47d/MSFz8oKleSi7C+NcV2tqif1qQ/mV3ieMVV32QAxzjUnhTqb0qbQGDBKaERVJb
+	 vAjARzDsBhbpDlT7zBode3ZCo+KKPT067I7rJJ1LD+twMbCQMkSb4nKnWoZdwQ03SQBHw
+	 H6L3DRSFFvbdpjCPsbM+E7QD/2UPvonxiBiJewhXl149nJgB2VrEuyZGF5eKWQxi9dLiW
+	 6mZMJ9WgmkootcJkusvmfHNvf+7fSau8rLVOQLLQOwCQfX6+XezcQXwAEa5VzNqgI5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912614;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912617;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=2GBzyTUBfG9OACsWre8qIoPt6Qtvdx/SVDKdnPmAaCc=;
-	b=QpIBEJ4GI3CkqaWixq7WX6CIi8FjNq6Dwr0EQ+QyhNG2r8mQB/R/RN1UFiuEWfOSbrN6
-	 1JavY0J5abqlhMEke2nNwDHar9I28kS6uPjx4d2T9zWCYukCjhQLk5Y1oZK40cyr0UEQp
-	 qNBpvqdKDiwUOK7NgNstDbUhqRG2qlpgM4LsTT7n9WtQM1K3upzKFhWSdNIYvlogPkO25
-	 vYyIRba/dxPUkQ7y0Oxxi9hHH0dA6rVK2YHPkc370eLJ1OW92NQhovhJEIrsNH0JqaG1Q
-	 o6urF/YbPE2XBLXsm4K4v5CXqWCNzecpGeTiOXQmFt5KzyFJsLX7rg7FF5WkJjXprQQ==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=G4NaDFpUY9oOTtKIjeUq2kJJFlNPRTiSsCEhMEoigdo=;
+	b=YzmkMaakIbE4bwWaZ3v9u8AVZ0ohxxL7WprOZtBbbUb5hR4WU+NduvA0pyK1z+hf2A+V
+	 nECjuSpK1/sFMDetZSctXDNK3pbmIBhCL0tFuryE2jVLVDgeX/36MOx6Cze6JMKJ3ju7K
+	 gcsWSalvcs6asvBGDrdIsMU1DXMzv8szz09LFbe3bZI2v9dbrSbw5btDxW3bTQDw92V+6
+	 b7WH0NRys6spzhb9OPYrFCLgjaeaPooYMdGs8/qufbD8z3GthPo8TpwRkUTx0gtKsCtP4
+	 VYsn7mkK+8GNXywXhxSwcgLLIU6S3HRsOK87VHjkK53MYIfURuvLL+wFwoAH9fM5mlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=G3QF2Yka;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1neNQSgw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23EAC606A339;
-	Thu, 10 Dec 2026 14:23:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E86F9606A31A;
+	Thu, 10 Dec 2026 14:23:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=G3QF2Yka
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 771A21F00A12;
-	Thu, 10 Dec 2026 14:23:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1neNQSgw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4AEB61F00A15;
+	Thu, 10 Dec 2026 14:23:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912614;
-	bh=2GBzyTUBfG9OACsWre8qIoPt6Qtvdx/SVDKdnPmAaCc=;
+	s=korg; t=1796912616;
+	bh=G4NaDFpUY9oOTtKIjeUq2kJJFlNPRTiSsCEhMEoigdo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=G3QF2YkaC03jb9FA84WLT72ukfFqjPboyqzZU9nFLtMyHYlL+o07sWlshMdJFcdVX
-	 1PFI0EhCFpA03RTOaLsZD7H3NfAxrEblkz9QZObXuOIDy0yhn9pK/YSjiiTpydo9bX
-	 3HRBcIDPIwj/XSyd6GbZ/zZLOIu8s/i3cEF+a2DE=
+	b=1neNQSgw9ovr74Eza2tqHd29m3Kymf4s6M+8CiNeVV8/4FTXw5bOmaw0XyLYnvG88
+	 jjGSmX2PIQhRElP9tkJL02MxM2EyzbVXRZm4qALOGBnnhCZcul6RS9j33V/Mh1StWR
+	 ihux6XEK8sdZOeHcTJcCshfMje50tXMuwvNxald0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable <stable@kernel.org>,
-	=?UTF-8?q?Antonio=20V=C3=A1zquez=20Blanco?= <antoniovazquezblanco@gmail.com>,
-	Alexander Usyskin <alexander.usyskin@intel.com>,
+	Brendan Jackman <jackmanb@google.com>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Vishal Moola <vishal.moola@gmail.com>,
+	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
+	Anshuman Khandual <anshuman.khandual@arm.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Michal Hocko <mhocko@suse.com>,
+	Zi Yan <ziy@nvidia.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 377/588] mei: me: add ice lake point LP iTouch DID
-Date: Thu, 10 Dec 2026 14:37:29 +0100
-Message-ID: <20261210134041.609345898@linuxfoundation.org>
+Subject: [PATCH 6.18 378/588] mm/page_alloc: cleanup flag vars in alloc_pages_bulk_noprof()
+Date: Thu, 10 Dec 2026 14:37:30 +0100
+Message-ID: <20261210134041.632516810@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -63,83 +69,65 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Antonio Vázquez Blanco <antoniovazquezblanco@gmail.com>
+From: Brendan Jackman <jackmanb@google.com>
 
-[ Upstream commit 73383d06da9a1ded4c85845407cb4029aeecca39 ]
+[ Upstream commit 1d05e1f6ac26263dc27cfb2796ef4e5e24e070f4 ]
 
-Add the device ID for the Intel Precise Touch & Stylus (iTouch) function
-on Ice Lake Point LP. It appears as PCI device 8086:34e4, next to the
-regular MEI function at 8086:34e0, on Microsoft Surface Pro 7 and
-Surface Laptop 3.
+These two variables are redundant, squash them to align
+alloc_pages_bulk_noprof() with the style used in
+alloc_frozen_pages_nolock_noprof().
 
-Without this entry mei_me does not bind, the touch controller is
-unreachable, and neither the touchscreen nor the pen work. Users
-currently work around this by binding the device by hand at boot:
-
-  echo "8086 34e4 ffffffff ffffffff 0 0 9" > \
-          /sys/bus/pci/drivers/mei_me/new_id
-
-where the trailing 9 is the mei_me_cfgs[] index of MEI_ME_PCH12_CFG.
-That is fragile by construction, since the index is positional and any
-reordering of the config array silently changes which config the device
-gets.
-
-This ID was first reported in June 2020, together with Sunrise Point's
-0x9d3e, in "mei: me: Add itouch device IDs for SPT / ICP" [1]. That
-submission was declined over the server platform ID conflict, and the
-Sunrise Point half was subsequently added in commit 372a829862e5 ("mei:
-me: add MEI device for SPT with ITPS capability"). Ice Lake Point was
-never added.
-
-Use MEI_ME_PCH12_SPS_ITOUCH_CFG, so that the device is reported with the
-correct kind and the SPS firmware exclusion applies. Note this is not the
-config the manual new_id workaround above selects: it reports kind
-"itouch" rather than "mei", and it does not set up a DMA ring.
-
-Link: https://lore.kernel.org/all/20200601155954.764558-1-dorian.stoll@tmsp.io/ [1]
-Cc: stable <stable@kernel.org>
-Signed-off-by: Antonio Vázquez Blanco <antoniovazquezblanco@gmail.com>
-Acked-by: Alexander Usyskin <alexander.usyskin@intel.com>
-Link: https://patch.msgid.link/20261029084859.4537-1-antoniovazquezblanco@gmail.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-[ sashal: Added the new PCI ID table entry using this tree's no-space brace style ({PCI_DEVICE_DATA(...)},) instead of upstream's spaced style to resolve the context conflict. ]
+Link: https://lore.kernel.org/20260331-b4-prepare_alloc_pages-flags-v1-1-ea2416def698@google.com
+Signed-off-by: Brendan Jackman <jackmanb@google.com>
+Reviewed-by: Suren Baghdasaryan <surenb@google.com>
+Reviewed-by: Vishal Moola <vishal.moola@gmail.com>
+Reviewed-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
+Reviewed-by: Anshuman Khandual <anshuman.khandual@arm.com>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: Zi Yan <ziy@nvidia.com>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Stable-dep-of: 1372648980b8 ("mm/page_alloc: apply per-task GFP context in bulk allocator")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/misc/mei/hw-me-regs.h | 1 +
- drivers/misc/mei/pci-me.c     | 1 +
- 2 files changed, 2 insertions(+)
+ mm/page_alloc.c | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/misc/mei/hw-me-regs.h b/drivers/misc/mei/hw-me-regs.h
-index 5967f95891a1f..dd44cadf6c346 100644
---- a/drivers/misc/mei/hw-me-regs.h
-+++ b/drivers/misc/mei/hw-me-regs.h
-@@ -92,6 +92,7 @@
- #define PCI_DEVICE_ID_INTEL_MEI_CDF        0x18D3  /* Cedar Fork */
+diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+index e280185877805..72d45fe02661e 100644
+--- a/mm/page_alloc.c
++++ b/mm/page_alloc.c
+@@ -5218,7 +5218,6 @@ unsigned long alloc_pages_bulk_noprof(gfp_t gfp, int preferred_nid,
+ 	struct per_cpu_pages *pcp;
+ 	struct list_head *pcp_list;
+ 	struct alloc_context ac;
+-	gfp_t alloc_gfp;
+ 	unsigned int alloc_flags = ALLOC_WMARK_LOW;
+ 	unsigned int zonelist_iter_cookie;
+ 	int nr_populated = 0, nr_account = 0;
+@@ -5258,13 +5257,12 @@ unsigned long alloc_pages_bulk_noprof(gfp_t gfp, int preferred_nid,
+ 		goto failed;
+ #endif
  
- #define PCI_DEVICE_ID_INTEL_MEI_ICP_LP     0x34E0  /* Ice Lake Point LP */
-+#define PCI_DEVICE_ID_INTEL_MEI_ICP_LP_3   0x34E4  /* Ice Lake Point LP 3 (iTouch) */
- #define PCI_DEVICE_ID_INTEL_MEI_ICP_N      0x38E0  /* Ice Lake Point N */
++	zonelist_iter_cookie = zonelist_iter_sample();
++
+ 	/* May set ALLOC_NOFRAGMENT, fragmentation will return 1 page. */
+ 	gfp &= gfp_allowed_mask;
+-	alloc_gfp = gfp;
+-	zonelist_iter_cookie = zonelist_iter_sample();
+-	if (!prepare_alloc_pages(gfp, 0, preferred_nid, nodemask, &ac, &alloc_gfp, &alloc_flags))
++	if (!prepare_alloc_pages(gfp, 0, preferred_nid, nodemask, &ac, &gfp, &alloc_flags))
+ 		goto out;
+-	gfp = alloc_gfp;
  
- #define PCI_DEVICE_ID_INTEL_MEI_JSP_N      0x4DE0  /* Jasper Lake Point N */
-diff --git a/drivers/misc/mei/pci-me.c b/drivers/misc/mei/pci-me.c
-index 5b6aaa4d3a1cb..2ec8f9fe88919 100644
---- a/drivers/misc/mei/pci-me.c
-+++ b/drivers/misc/mei/pci-me.c
-@@ -97,6 +97,7 @@ static const struct pci_device_id mei_me_pci_tbl[] = {
- 	{PCI_DEVICE_DATA(INTEL, MEI_CMP_H_3, MEI_ME_PCH8_ITOUCH_CFG)},
- 
- 	{PCI_DEVICE_DATA(INTEL, MEI_ICP_LP, MEI_ME_PCH12_CFG)},
-+	{PCI_DEVICE_DATA(INTEL, MEI_ICP_LP_3, MEI_ME_PCH12_SPS_ITOUCH_CFG)},
- 	{PCI_DEVICE_DATA(INTEL, MEI_ICP_N, MEI_ME_PCH12_CFG)},
- 
- 	{PCI_DEVICE_DATA(INTEL, MEI_TGP_LP, MEI_ME_PCH15_CFG)},
+ 	/* Read once; see get_page_from_freelist(). */
+ 	preferred_zone = zonelist_zone(ac.preferred_zoneref);
 -- 
 2.53.0
 
