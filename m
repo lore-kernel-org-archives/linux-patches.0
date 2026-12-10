@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911213;
-	b=PghP36pQej/CPOFOoMWhyeCMQdTLOPZlzkNNDoi/prKToJWt4fG0UyZDsppC24ySU0KP
-	 geX9lJ74KudZ9rHc/0Z5qbO8PzFT/4/1EcP38y2/KR1jAU97n5BtQhJjt++3IDJkUI6A9
-	 s7ZmbxNx7g65t2w9B8CZiPGnpGdDgAg4Czv+DtQtwsZnXd89pSh26R/CeTUwRBdowUB3H
-	 qzIzyceN+JheTbqWOq9EGuueNnRvEpIhKqUI56ifLr6htlj6ao/fgi13Z8bC0E2A4KvJ6
-	 8fRIhC045S5H6I6P6I1DhvyDYebJoHFSDk0z3RsI4o1+8mBWcaQuYM/l4yOQnChFuJw==
+	t=1796911216;
+	b=yp9F/Bo2yoRdWkZzKYAdvPoRJYfpE/vlh74yPw5v5NtIBrXYW9vOhkaO5EkI9KBeUaAp
+	 uywhXH6ojWP95s3Q9aFJfvuirPP6g6ljWQaIKvGYUoYrOcKXzaTlM7Ga/LXWTBvqZPROm
+	 d8sATYyY6WCARQmx4FT9/Yb27zWQYYgHoNQ7iBI9XKgHXczpU7c9GjIui04rh5loG4i1F
+	 O4JYdtFWKRkw0Zq4zg/wsUwwKfU7TxKon9gH3vsZRdBVoLfUaQc6bR29XuC4ewRPhuYj4
+	 DJ1VnBZ9mPnfijfz4nWp/HvvZHTb0wg0NFRQGfZadSusv8JL2Ezx5cp6wku5r0YpuEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911213;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911216;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=851vwZyQLpGEuMhNyJe6f/aS2P6L7/XDTi0htv/T9d8=;
-	b=pMAb4ULazq+iotnAV8ooG8hVs7KoFrGkmmcj2fiLHwb2IOKbO7aFFx1NWT2f0FWH35is
-	 eudEpXUv+X3WiC+bRHLTfUG9hJImLLyRMQpnKRe9KlWawI7RAz9UNS3M5D4qpTx2c3Pss
-	 YuOlDs4N/Q1QXw/UXUZ6kDUadn1e7NtXrqUGf7CjjlshTrJy4pe8Aib+XFusdNoe6e5I2
-	 0vB/ubt8iv/TzzZLEE/btB8beEFt9K3gvIgaOD/fj89J6WFq8xuxZPoloNvd+3qAi32OJ
-	 fxllY8/SrwDhTwDt2kzPFh8PuUEJpnTGN/l9w2yO8P4S5mfCa2ZEVdXTJAwAl4hnjeQ==
+	bh=Gt0nkBc7bnTIVi5RufabXQOLhWztIIn8A4OzOZLj98k=;
+	b=C4VYlExypQTvfpifp9XZ6v7k0bGFQMKwkzanBFVWFmf66QA3UWnxaQjS59zZVTVkufU3
+	 3DNcoqwLMYol7O+BGhfcbz/S/DDtcaS5qp7CGeLU+GV0wveaOw/6h4Ejxayb8HrjRmz0d
+	 jbBjXt+punVWXfHJ0jkj3iQX1lf+bDXc4BP6LdvnpQVPsfAW+dveyl7+0Si1keJ5GrJBt
+	 7tU5ii6LiIcOutmpuhgZl804xAK8JH9shWk9lVd5QZPz3rYP0o3GzpPZIerXjehSCX14r
+	 jvTHhKiaFe95ueuuJK7bdYvCkaqpljhy00zqpHRWixnjdrVjsaV9tu/bvrtAKv7zYxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xVTZkBu2;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ui58A38+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCA4F606A68D;
-	Thu, 10 Dec 2026 14:00:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9A1F60A2617;
+	Thu, 10 Dec 2026 14:00:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xVTZkBu2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39C511F0092B;
-	Thu, 10 Dec 2026 14:00:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ui58A38+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1D631F00A04;
+	Thu, 10 Dec 2026 14:00:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911213;
-	bh=851vwZyQLpGEuMhNyJe6f/aS2P6L7/XDTi0htv/T9d8=;
+	s=korg; t=1796911216;
+	bh=Gt0nkBc7bnTIVi5RufabXQOLhWztIIn8A4OzOZLj98k=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=xVTZkBu2RBTi6pNKzOt6MU8ALPAMlqWB2Hz0NcdyhW5eA38uZIW7AH2Zl0EUKrlY2
-	 efoxJ0rCkHwWXzDiQMvZ2RsRwg/rrWJqZ+yCThUOC3uTkT8sCue3MIiVvfdL9MM7XC
-	 x3m25seAnCDaWawUVBS1c99v5UM3t4wda5fpRY4M=
+	b=Ui58A38+adPoA/MIbr4fWkE1rS7Vs0PjEarqoe0kKJxEPmtIkBZKtQ16ZWQ1WDE3F
+	 vZMPgnPVgxs9i8a7pjMbsWXSxDZQqV1t3/h2tK2eDjyYRDSB3h8MIdni5ei/lxvY0G
+	 v1yxNqq/FYMBbksXYg6rd1X2eeXizApP52sD+QJ0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Steven Rostedt <rostedt@goodmis.org>,
-	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-Subject: [PATCH 7.3 386/509] tracing/probes: Zero out faulted dereferenced fields
-Date: Thu, 10 Dec 2026 14:38:53 +0100
-Message-ID: <20261210134033.589705707@linuxfoundation.org>
+	syzbot+1faa12be48036b80e416@syzkaller.appspotmail.com,
+	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>
+Subject: [PATCH 7.3 387/509] tracing/filters: Use atomic bitops and READ_ONCE() for trace_event_file::flags
+Date: Thu, 10 Dec 2026 14:38:54 +0100
+Message-ID: <20261210134033.618276710@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -67,251 +68,197 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Steven Rostedt <rostedt@goodmis.org>
+From: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
-commit 23c8af89aac3feb3867c5eb47aca5b3a2dccb70e upstream.
+commit 86020484c0cf36a72ab998274d051f9a14ff4f40 upstream.
 
-While looking at tasks global descriptor tables, I discovered the
-following anomaly:
+syzbot reported a KCSAN data race on struct trace_event_file::flags
+between filter_disable() and __trace_trigger_soft_disabled():
 
-~# echo 't:sched sched_switch prev=prev mm=(task_struct)prev->mm ppgd=(task_struct)prev->mm->pgd' > /sys/kernel/tracing/dynamic_events
+  BUG: KCSAN: data-race in __trace_trigger_soft_disabled /
+  apply_subsystem_event_filter
 
-The above creates a tprobe on the sched_switch tracepoint and records the
-previous task_struct pointer, it's mm_struct and the pgd the mm_struct
-points to.
+  write to 0xffff888100172888 of 8 bytes by task 5433 on cpu 0:
+   filter_disable [inline]
+   process_system_preds [inline]
+   create_system_filter [inline]
+   apply_subsystem_event_filter+0x28f/0xcd0
+   subsystem_filter_write+0x79/0xd0
 
-~# trace-cmd start -e tracepoints:sched
+  read to 0xffff888100172888 of 8 bytes by task 5440 on cpu 1:
+   __trace_trigger_soft_disabled+0x20/0x1a0
+   trace_trigger_soft_disabled [inline]
 
-            bash-1050    [000] d..3.    90.829478: sched: (__probestub_sched_switch+0x0/0x10) prev=0xffff88d30b623600 mm=0xffff88d30108c600 ppgd=0xffff88d33352b000
-          <idle>-0       [002] d..3.    90.836024: sched: (__probestub_sched_switch+0x0/0x10) prev=0xffff88d301870000 mm=0x0 ppgd=0x0
-     rcu_preempt-15      [002] d..3.    90.836031: sched: (__probestub_sched_switch+0x0/0x10) prev=0xffff88d3013ad100 mm=0x0 ppgd=0xffff88d33352b000
+filter_disable() and event_set_filtered_flag() update
+EVENT_FILE_FL_FILTERED using non-atomic read-modify-write operations on
+file->flags and compare old_flags != file->flags to decide whether to
+call trace_buffered_event_disable() / trace_buffered_event_enable().
 
-The first event has is a user task that has both a valid mm_struct and a pgd.
-The second event is a kernel task where the mm_struct is NULL and so is the
-dereferenced pgd pointer.
+Because other bits in file->flags (such as
+EVENT_FILE_FL_SOFT_DISABLED_BIT from event enable/disable triggers) can
+be modified concurrently without event_mutex using atomic bitops, the
+non-atomic RMW can lose concurrent bit updates or misdetect a flag
+transition and unbalance the buffered event refcount.
 
-The third event is where things looked strange. The mm_struct is NULL but
-the dereferenced pgd has a value! That is: NULL->pgd produced something
-other than zero.
+Use test_and_clear_bit() / test_and_set_bit() on
+EVENT_FILE_FL_FILTERED_BIT in filter_disable() and
+event_set_filtered_flag(), and use READ_ONCE() / test_bit() for lockless
+readers of file->flags in the trace event fast paths.
 
-The reason for this is that the probe_mem_read() and probe_mem_read_user()
-do not write to the destination on failure. The process_fetch_insn_bottom()
-loop does not check the return value of the dereference (as it is the last
-one), and does not update the event. That leaves the value for that failed
-field to be whatever was in the ring buffer at that time.
-
-Have both probe_mem_read() and probe_mem_read_user() set the destination to
-zero on failure to read the address.
-
-Now all pgd are zero when mm is zero.
-
-Also update the stage 2 of process_fetch_insn_bottom() to not return on
-fault but to just set the value to zero and also do not even bother
-dereferencing the address if the value is already zero. This allows the
-code to continue and fill in the zero into the memory location on the
-ring buffer.
-
-Link: https://lore.kernel.org/all/20261124092447.4dbf5233@gandalf.local.home/
-
-Cc: stable@vger.kernel.org
-Fixes: 533059281ee59 ("tracing: probeevent: Introduce new argument fetching code")
-Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
+CC: stable@vger.kernel.org
+Link: https://patch.msgid.link/179533184612.139632.4029978219979965754.stgit@devnote2
+Reported-by: syzbot+1faa12be48036b80e416@syzkaller.appspotmail.com
+Closes: https://lore.kernel.org/all/6b0234dc.44b41460.34b83f.0019.GAE@google.com
+Fixes: 0fc1b09ff1ff ("tracing: Use temp buffer when filtering events")
 Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/trace/trace_probe_tmpl.h |  103 ++++++++++++++++++++++++++++++++--------
- 1 file changed, 83 insertions(+), 20 deletions(-)
+ include/linux/trace_events.h        |    2 +-
+ kernel/trace/trace.c                |    7 ++++---
+ kernel/trace/trace.h                |   18 ++++++++++--------
+ kernel/trace/trace_events.c         |    2 +-
+ kernel/trace/trace_events_filter.c  |   12 ++----------
+ kernel/trace/trace_events_trigger.c |    5 +++--
+ 6 files changed, 21 insertions(+), 25 deletions(-)
 
---- a/kernel/trace/trace_probe_tmpl.h
-+++ b/kernel/trace/trace_probe_tmpl.h
-@@ -96,7 +96,8 @@ fetch_store_symstring(unsigned long addr
- 		return -ENOMEM;
+--- a/include/linux/trace_events.h
++++ b/include/linux/trace_events.h
+@@ -764,7 +764,7 @@ bool __trace_trigger_soft_disabled(struc
+ static __always_inline bool
+ trace_trigger_soft_disabled(struct trace_event_file *file)
+ {
+-	unsigned long eflags = file->flags;
++	unsigned long eflags = READ_ONCE(file->flags);
  
- 	__dest = get_loc_data(dest, base);
--	len = sprint_symbol(namebuf, addr);
-+	/* Do not dereference NULL pointers */
-+	len = addr ? sprint_symbol(namebuf, addr) : -1;
- 	if (len < 0) {
- 		*(u32 *)dest = make_data_loc(0, __dest - base);
- 		return 0;
-@@ -133,13 +134,65 @@ process_common_fetch_insn(struct fetch_i
- 	return 0;
+ 	if (likely(!(eflags & (EVENT_FILE_FL_TRIGGER_MODE |
+ 			       EVENT_FILE_FL_SOFT_DISABLED |
+--- a/kernel/trace/trace.c
++++ b/kernel/trace/trace.c
+@@ -1886,7 +1886,8 @@ trace_event_buffer_lock_reserve(struct t
+ 	*current_rb = tr->array_buffer.buffer;
+ 
+ 	if (!tr->no_filter_buffering_ref &&
+-	    (trace_file->flags & (EVENT_FILE_FL_SOFT_DISABLED | EVENT_FILE_FL_FILTERED))) {
++	    (READ_ONCE(trace_file->flags) &
++	     (EVENT_FILE_FL_SOFT_DISABLED | EVENT_FILE_FL_FILTERED))) {
+ 		preempt_disable_notrace();
+ 		/*
+ 		 * Filtering is on, so try to use the per cpu buffer first.
+@@ -1947,7 +1948,7 @@ trace_event_buffer_lock_reserve(struct t
+ 	 * to store the trace event for the trigger to use. It's recursive
+ 	 * safe and will not be recorded anywhere.
+ 	 */
+-	if (!entry && trace_file->flags & EVENT_FILE_FL_TRIGGER_COND) {
++	if (!entry && (READ_ONCE(trace_file->flags) & EVENT_FILE_FL_TRIGGER_COND)) {
+ 		*current_rb = temp_buffer;
+ 		entry = __trace_buffer_lock_reserve(*current_rb, type, len,
+ 						    trace_ctx);
+@@ -1978,7 +1979,7 @@ static void output_printk(struct trace_e
+ 
+ 	file = fbuffer->trace_file;
+ 	if (test_bit(EVENT_FILE_FL_SOFT_DISABLED_BIT, &file->flags) ||
+-	    (unlikely(file->flags & EVENT_FILE_FL_FILTERED) &&
++	    (unlikely(test_bit(EVENT_FILE_FL_FILTERED_BIT, &file->flags)) &&
+ 	     !filter_match_preds(file->filter, fbuffer->entry)))
+ 		return;
+ 
+--- a/kernel/trace/trace.h
++++ b/kernel/trace/trace.h
+@@ -1729,24 +1729,26 @@ __event_trigger_test_discard(struct trac
+ 			     void *entry,
+ 			     enum event_trigger_type *tt)
+ {
+-	unsigned long eflags = file->flags;
++	unsigned long eflags = READ_ONCE(file->flags);
+ 
+-	if (eflags & EVENT_FILE_FL_TRIGGER_COND)
++	if (eflags & EVENT_FILE_FL_TRIGGER_COND) {
+ 		*tt = event_triggers_call(file, buffer, entry, event);
++		eflags = READ_ONCE(file->flags);
++	}
+ 
+-	if (likely(!(file->flags & (EVENT_FILE_FL_SOFT_DISABLED |
+-				    EVENT_FILE_FL_FILTERED |
+-				    EVENT_FILE_FL_PID_FILTER))))
++	if (likely(!(eflags & (EVENT_FILE_FL_SOFT_DISABLED |
++			       EVENT_FILE_FL_FILTERED |
++			       EVENT_FILE_FL_PID_FILTER))))
+ 		return false;
+ 
+-	if (file->flags & EVENT_FILE_FL_SOFT_DISABLED)
++	if (eflags & EVENT_FILE_FL_SOFT_DISABLED)
+ 		goto discard;
+ 
+-	if (file->flags & EVENT_FILE_FL_FILTERED &&
++	if (eflags & EVENT_FILE_FL_FILTERED &&
+ 	    !filter_match_preds(file->filter, entry))
+ 		goto discard;
+ 
+-	if ((file->flags & EVENT_FILE_FL_PID_FILTER) &&
++	if ((eflags & EVENT_FILE_FL_PID_FILTER) &&
+ 	    trace_event_ignore_this_pid(file))
+ 		goto discard;
+ 
+--- a/kernel/trace/trace_events.c
++++ b/kernel/trace/trace_events.c
+@@ -698,7 +698,7 @@ void *trace_event_buffer_reserve(struct
+ {
+ 	struct trace_event_call *event_call = trace_file->event_call;
+ 
+-	if ((trace_file->flags & EVENT_FILE_FL_PID_FILTER) &&
++	if (test_bit(EVENT_FILE_FL_PID_FILTER_BIT, &trace_file->flags) &&
+ 	    trace_event_ignore_this_pid(trace_file))
+ 		return NULL;
+ 
+--- a/kernel/trace/trace_events_filter.c
++++ b/kernel/trace/trace_events_filter.c
+@@ -1336,11 +1336,7 @@ static void free_prog(struct event_filte
+ 
+ static void filter_disable(struct trace_event_file *file)
+ {
+-	unsigned long old_flags = file->flags;
+-
+-	file->flags &= ~EVENT_FILE_FL_FILTERED;
+-
+-	if (old_flags != file->flags)
++	if (test_and_clear_bit(EVENT_FILE_FL_FILTERED_BIT, &file->flags))
+ 		trace_buffered_event_disable();
  }
  
-+/* On failure, zero out the destination */
-+static nokprobe_inline int
-+do_probe_mem_read_user(void *dest, void *src, size_t size)
-+{
-+	int ret;
-+
-+	/* Do not dereference NULL pointers */
-+	ret = src ? probe_mem_read_user(dest, src, size) : -1;
-+	if (ret < 0)
-+		memset(dest, 0, size);
-+	return ret;
-+}
-+
-+/* On failure, zero out the destination */
-+static nokprobe_inline int
-+do_probe_mem_read(void *dest, void *src, size_t size)
-+{
-+	int ret;
-+
-+	/* Do not dereference NULL pointers */
-+	ret = src ? probe_mem_read(dest, src, size) : -1;
-+	if (ret < 0)
-+		memset(dest, 0, size);
-+	return ret;
-+}
-+
-+static nokprobe_inline int
-+do_fetch_store_string(unsigned long addr, void *dest, void *base)
-+{
-+	/* NULL addr gets zero size string */
-+	if (!addr) {
-+		void *__dest = get_loc_data(dest, base);
-+
-+		*(u32 *)dest = make_data_loc(0, __dest - base);
-+		return 0;
-+	}
-+	return fetch_store_string(addr, dest, base);
-+}
-+
-+static nokprobe_inline int
-+do_fetch_store_string_user(unsigned long addr, void *dest, void *base)
-+{
-+	/* NULL addr gets zero size string */
-+	if (!addr) {
-+		void *__dest = get_loc_data(dest, base);
-+
-+		*(u32 *)dest = make_data_loc(0, __dest - base);
-+		return 0;
-+	}
-+	return fetch_store_string_user(addr, dest, base);
-+}
-+
- /* From the 2nd stage, routine is same */
- static nokprobe_inline int
- process_fetch_insn_bottom(struct fetch_insn *code, unsigned long val,
- 			   void *dest, void *base)
+@@ -2296,11 +2292,7 @@ static int process_preds(struct trace_ev
+ 
+ static inline void event_set_filtered_flag(struct trace_event_file *file)
  {
- 	struct fetch_insn *s3 = NULL;
--	int total = 0, ret = 0, i = 0;
-+	int total = 0, ret = 0, i = 0, offset;
- 	u32 loc = 0;
- 	unsigned long lval, llval = val;
+-	unsigned long old_flags = file->flags;
+-
+-	file->flags |= EVENT_FILE_FL_FILTERED;
+-
+-	if (old_flags != file->flags)
++	if (!test_and_set_bit(EVENT_FILE_FL_FILTERED_BIT, &file->flags))
+ 		trace_buffered_event_enable();
+ }
  
-@@ -147,25 +200,26 @@ stage2:
- 	/* 2nd stage: dereference memory if needed */
- 	do {
- 		lval = val;
-+		/* Prevent dereferencing NULL val pointer */
-+		offset = val ? code->offset : 0;
- 		switch (code->op) {
- 		case FETCH_OP_DEREF:
--			ret = probe_mem_read(&val, (void *)val + code->offset,
--					     sizeof(val));
-+			do_probe_mem_read(&val, (void *)val + offset,
-+					  sizeof(val));
- 			break;
- 		case FETCH_OP_UDEREF:
--			ret = probe_mem_read_user(&val,
--				 (void *)val + code->offset, sizeof(val));
-+			do_probe_mem_read_user(&val, (void *)val + offset,
-+					       sizeof(val));
- 			break;
- 		case FETCH_OP_CPU_PTR:
--			val = (unsigned long)this_cpu_ptr((void __percpu *)val);
--			ret = 0;
-+			/* Do not dereference NULL pointers */
-+			if (val)
-+				val = (unsigned long)this_cpu_ptr((void __percpu *)val);
- 			break;
- 		default:
- 			lval = llval;
- 			goto out;
- 		}
--		if (ret)
--			return ret;
- 		llval = lval;
- 		code++;
- 	} while (1);
-@@ -175,17 +229,18 @@ out:
- stage3:
- 	/* 3rd stage: store value to buffer */
- 	if (unlikely(!dest)) {
-+		offset = code->offset;
- 		switch (code->op) {
- 		case FETCH_OP_ST_STRING:
--			ret = fetch_store_strlen(val + code->offset);
-+			ret = val ? fetch_store_strlen(val + offset) : 0;
- 			code++;
- 			goto array;
- 		case FETCH_OP_ST_USTRING:
--			ret = fetch_store_strlen_user(val + code->offset);
-+			ret = val ? fetch_store_strlen_user(val + offset) : 0;
- 			code++;
- 			goto array;
- 		case FETCH_OP_ST_SYMSTR:
--			ret = fetch_store_symstrlen(val + code->offset);
-+			ret = val ? fetch_store_symstrlen(val + offset) : 0;
- 			code++;
- 			goto array;
- 		default:
-@@ -193,27 +248,33 @@ stage3:
- 		}
- 	}
+--- a/kernel/trace/trace_events_trigger.c
++++ b/kernel/trace/trace_events_trigger.c
+@@ -214,7 +214,7 @@ EXPORT_SYMBOL_GPL(event_triggers_call);
  
-+	/*
-+	 * Once val is zero, it is pointing to NULL. Any new dereference is
-+	 * also treated as a NULL pointer.
-+	 */
-+	offset = val ? code->offset : 0;
-+
- 	switch (code->op) {
- 	case FETCH_OP_ST_RAW:
- 		fetch_store_raw(val, code, dest);
- 		break;
- 	case FETCH_OP_ST_MEM:
--		probe_mem_read(dest, (void *)val + code->offset, code->size);
-+		do_probe_mem_read(dest, (void *)val + offset, code->size);
- 		break;
- 	case FETCH_OP_ST_UMEM:
--		probe_mem_read_user(dest, (void *)val + code->offset, code->size);
-+		do_probe_mem_read_user(dest, (void *)val + offset, code->size);
- 		break;
- 	case FETCH_OP_ST_STRING:
- 		loc = *(u32 *)dest;
--		ret = fetch_store_string(val + code->offset, dest, base);
-+		ret = do_fetch_store_string(val + offset, dest, base);
- 		break;
- 	case FETCH_OP_ST_USTRING:
- 		loc = *(u32 *)dest;
--		ret = fetch_store_string_user(val + code->offset, dest, base);
-+		ret = do_fetch_store_string_user(val + offset, dest, base);
- 		break;
- 	case FETCH_OP_ST_SYMSTR:
- 		loc = *(u32 *)dest;
--		ret = fetch_store_symstring(val + code->offset, dest, base);
-+		ret = fetch_store_symstring(val + offset, dest, base);
- 		break;
- 	default:
- 		return -EILSEQ;
-@@ -237,11 +298,13 @@ array:
- 			if (s3->op != FETCH_OP_ST_STRING &&
- 			    s3->op != FETCH_OP_ST_USTRING) {
- 				dest += s3->size;
--				val += s3->size;
-+				/* Only update a non NULL val */
-+				if (val)
-+					val += s3->size;
- 				goto stage3;
- 			}
- 			code--;
--			val = lval + sizeof(char *);
-+			val = lval ? lval + sizeof(char *) : 0;
- 			if (dest) {
- 				dest += sizeof(u32);
- 				*(u32 *)dest = update_data_loc(loc, ret);
+ bool __trace_trigger_soft_disabled(struct trace_event_file *file)
+ {
+-	unsigned long eflags = file->flags;
++	unsigned long eflags = READ_ONCE(file->flags);
+ 
+ 	if (eflags & EVENT_FILE_FL_TRIGGER_MODE)
+ 		event_triggers_call(file, NULL, NULL, NULL);
+@@ -1692,7 +1692,8 @@ event_enable_count_func(struct event_tri
+ 		return false;
+ 
+ 	/* Skip if the event is in a state we want to switch to */
+-	if (enable_data->enable == !(enable_data->file->flags & EVENT_FILE_FL_SOFT_DISABLED))
++	if (enable_data->enable == !test_bit(EVENT_FILE_FL_SOFT_DISABLED_BIT,
++					     &enable_data->file->flags))
+ 		return false;
+ 
+ 	if (data->count != -1)
 
 
