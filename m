@@ -1,52 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915463;
-	b=YK9VMgwtixjnvlGOXHS5f7vgMS3W1TLnCv2jMqZ7hfwbslVZWqXAMGoylzDLIjgBM6JG
-	 gDBDul3FcVGANrObO7O8JhLT9Y9MXa2H5D4OZXHJr0RIi+8YIEm2HTfcd6LQ1k9QX1Upb
-	 4S3LFIlY93nu4baJcHgbinOG7N5gg9VLCULcA0sX01nqn20YiDk7pRwIqMoq5/A44HcKD
-	 Pm2mCWY9uhYLkSkv1+A0Ioqge1Ix+zteodlbHZWFznAfFK38090K7HWrhuFKIXFebvvCX
-	 SznGZu41m5xRWulHmCCKqrd1HAmzbqpMP/VZiRyvylXundh+gGksPROHe5IFHsl7X+Q==
+	t=1796915466;
+	b=Kp01tQqR6Y02z8x/aBH0BqV0EGAmsUu9sEvBW2c1Zxn/Gp5MNNgcvfM+AjRirRIFIAEo
+	 CV8rAlehPEsyG0vkLM/IUnfHF6nxNwGHHYCI8MsN98zcmDQVyKfzD/reBGhiJaUfVc5ot
+	 MU7p2dyfdIrqRvXgjujXqcyPESGIpJNo5rETFJ7HSxKlgIRyN2EZhX4KnqDLvYWC9gQXd
+	 OUd17N44eifiGI0bfo6WfzUqWzguJAp63aB61stTkl49mbg+PZdjRzh5zKPbNpE//ojOg
+	 QFr6dDXCgYS48R3tlImWgMcRCk0+QyEI+hGLPVpdK8543FiEYJpyY1xIsb1GtXzU1ug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915463;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915466;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=xlT0nceZO5BXxvRWo/V6D209Qj3WUZcF3nn64WXtuAg=;
-	b=wnmlJrRFTz0iYl4nYIpVg+0HyofAwa3JiyqoLpokLS/uAeog0Nli3Jnx0Zi1uJ1fkCCs
-	 1fm7/N+/DkLpBaDPY3NfUGHQo+t1sz3SkUt4DJIW2iiad0U7LhJZ1fuFnl728eS9YnrwL
-	 KgwkAEGbpm9rdcJYOkpfPS6zbN2ZNouW686qUEh9Lm7km8PKWjpob35JRPdbZCaKFNvN/
-	 NnTG/jV0ftqwNZiGMf+6cbsDd9M0BL/cPXbS2OvELtVexWE+mhZ003R2kOesmVeQhzGqu
-	 V0Ye8aGcp1me1QnCZ4GkGpisNLMmgUICwuBQD1LysFVeKWtirxZLv+w4MJoZVN7j9tw==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=w2vjQaBHPmpbx+IBPddp/TLL47VSncV1mnMdKokm8II=;
+	b=4jeig/98E8AtxnkMzKXO58dNAU+Y3hQIr3sgYZkkVSvo61FOgoELGHX0QlwxKz2t5qxv
+	 7JK3AFonzZC9zFdmVhcEmnNUWoCAy22wcjHeZmfe65MBVtvRSclpBmFsaSa7Q/31MUrzc
+	 F3/Ga8tU3qmQUoPICVWXSW2s3iu3LzcvwKfIN5Bcja83pqxbv0HU7fQSvDClihPMKnDOo
+	 z+X+T1KCBZJ0siU75Tkn/956sfyahRGHNXNcNB/l+smhDzy3kY2bAzad0VcAymq+IFO4o
+	 199Uf3r2k9JsOYT5ZFSlbLsxYxvetxkjNkTbfPHQPubLo9Atz9HIf0i5nMBixHEQ6cw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=w++0SyC2;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=m0Mls2DO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B39FE606A31A;
-	Thu, 10 Dec 2026 15:11:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91D19606A31D;
+	Thu, 10 Dec 2026 15:11:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=w++0SyC2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12B7F1F0092B;
-	Thu, 10 Dec 2026 15:11:02 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=m0Mls2DO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E57571F0092B;
+	Thu, 10 Dec 2026 15:11:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915463;
-	bh=xlT0nceZO5BXxvRWo/V6D209Qj3WUZcF3nn64WXtuAg=;
+	s=korg; t=1796915466;
+	bh=w2vjQaBHPmpbx+IBPddp/TLL47VSncV1mnMdKokm8II=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=w++0SyC2LkhLTLXprVIf1P69I1gdudXoXfCNORJSVxIA7Y2Hu40XHGFnwEe94btxa
-	 ExZgXsAyrBj3icAlQk92HI57DbELBiBNsYtjNusjEerKHOTCyc6SamJVYpwjp3Mryt
-	 GixGSuVY/vNC7hXaOEXKYdbYaBe+Q0DX7Lhqzgo8=
+	b=m0Mls2DObq2+oomUjEoKYNTt9lUSMgyduiddSCAx2fGcedDlXyPR8gLDxYGK7YDkZ
+	 AYHYn8r7JonzHfdTxNwNqDHtbtTxOczWkts1sRxRcBO9VMUOwiyf5XtMtTVrPJ5C6W
+	 7EIGnBqcr39sR18BRYQzgB65R+xbT/i67ocuZVfA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Iago Toral Quiroga <itoral@igalia.com>,
-	=?UTF-8?q?Ma=C3=ADra=20Canal?= <mcanal@igalia.com>,
+	Yunhui Cui <cuiyunhui@bytedance.com>,
+	Jisheng Zhang <jszhang@kernel.org>,
+	Andy Chiu <tchiu@tenstorrent.com>,
+	Yicong Yang <yang.yicong@picoheart.com>,
+	Paul Walmsley <pjw@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 042/502] drm/vc4: Drop BO usecnt before releasing the old FB
-Date: Thu, 10 Dec 2026 14:33:10 +0100
-Message-ID: <20261210134024.264787818@linuxfoundation.org>
+Subject: [PATCH 6.6 043/502] riscv: Fix SR_SUM leakage across context switches
+Date: Thu, 10 Dec 2026 14:33:11 +0100
+Message-ID: <20261210134024.292092039@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -62,122 +65,58 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.6-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Maíra Canal <mcanal@igalia.com>
+From: Yunhui Cui <cuiyunhui@bytedance.com>
 
-[ Upstream commit 43b85636ea0d33152bf16816b7601e785723596d ]
+[ Upstream commit 807b09be9c8f234ce758bcf43101f34e0a036b83 ]
 
-The async page flip completion drops the old FB reference before
-decrementing its BO usecnt. If that was the last reference, the BO is
-already freed or recycled into the BO cache when vc4_bo_dec_usecnt()
-runs, leading to a use-after-free or a refcount underflow. For example,
-while running glmark2-es2-drm in the Raspberry Pi 3, the following
-warning appears:
+__switch_to() saves the sstatus value of prev and restores the SR_SUM bit
+of next with csrs. However, csrs only sets bits. If prev has SR_SUM set
+and next has SR_SUM clear in its saved state, the old SR_SUM bit remains
+set in sstatus.
 
-[  459.078834] ------------[ cut here ]------------
-[  459.078855] refcount_t: underflow; use-after-free.
-[  459.078952] WARNING: lib/refcount.c:96 at refcount_dec_not_one+0xa0/0xa8, CPU#0: swapper/0/0
-<snip>
-[  459.079316] Call trace:
-[  459.079323]  refcount_dec_not_one+0xa0/0xa8 (P)
-[  459.079335]  vc4_bo_dec_usecnt+0x30/0x118 [vc4]
-[  459.079371]  vc4_async_page_flip_complete_with_cleanup+0xa0/0xc4 [vc4]
-[  459.079395]  dma_fence_signal_timestamp_locked+0xb0/0x12c
-[  459.079408]  dma_fence_signal+0x3c/0x6c
-[  459.079416]  vc4_irq_render_job_done+0x24/0xbc [vc4]
-[  459.079440]  vc4_irq+0x120/0x138 [vc4]
+This lets next run with user memory access enabled even though its saved
+SR_SUM state is clear.
 
-This could happen when userspace removes the old FB and closes its GEM
-handle while the flip is still pending.
+Use csrrc to save the sstatus value of prev and clear SR_SUM from the
+live CSR before restoring the saved SR_SUM state of next. This keeps
+prev's SR_SUM state intact, while preventing it from leaking to next.
 
-Decrement the BO usecnt before releasing the old FB reference. Do this
-by unifying the two fence callbacks and only decrementing the BO usecnt
-in VC4_GEN_4.
-
+Fixes: 788aa64c01f1 ("riscv: save the SR_SUM status over switches")
 Cc: stable@vger.kernel.org
-Fixes: 4d12c36fb73b ("drm/vc4: crtc: Move the BO handling out of common page-flip callback")
-Reviewed-by: Iago Toral Quiroga <itoral@igalia.com>
-Link: https://patch.msgid.link/20261114-vc4-async-flip-fixes-v2-1-d33cbe99ed5d@igalia.com
-Signed-off-by: Maíra Canal <mcanal@igalia.com>
-[ sashal: Moved the BO usecnt decrement into the async flip completion before the old FB put, using !vc4->is_vc5 instead of the gen check and skipping the upstream callback unification that depends on missing seqno-removal changes. ]
+Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>
+Reviewed-by: Jisheng Zhang <jszhang@kernel.org>
+Reviewed-by: Andy Chiu <tchiu@tenstorrent.com>
+Reviewed-by: Yicong Yang <yang.yicong@picoheart.com>
+Link: https://patch.msgid.link/20261022083212.84721-1-cuiyunhui@bytedance.com
+Signed-off-by: Paul Walmsley <pjw@kernel.org>
+[ sashal: Adapted to the older layout by keeping the existing SR_SUM mask and swapping the save-side csrr for csrrc, leaving the restore side unchanged and using the older TASK_THREAD_STATUS_RA name. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/vc4/vc4_crtc.c | 39 +++++++++++++++++-----------------
- 1 file changed, 19 insertions(+), 20 deletions(-)
+ arch/riscv/kernel/entry.S | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/vc4/vc4_crtc.c b/drivers/gpu/drm/vc4/vc4_crtc.c
-index 8b5a7e5eb1466..f6e0f16c2ab5b 100644
---- a/drivers/gpu/drm/vc4/vc4_crtc.c
-+++ b/drivers/gpu/drm/vc4/vc4_crtc.c
-@@ -847,6 +847,7 @@ vc4_async_page_flip_complete(struct vc4_async_flip_state *flip_state)
- {
- 	struct drm_crtc *crtc = flip_state->crtc;
- 	struct drm_device *dev = crtc->dev;
-+	struct vc4_dev *vc4 = to_vc4_dev(dev);
- 	struct drm_plane *plane = crtc->primary;
+diff --git a/arch/riscv/kernel/entry.S b/arch/riscv/kernel/entry.S
+index b9d321fb1f754..f25ab9aed2209 100644
+--- a/arch/riscv/kernel/entry.S
++++ b/arch/riscv/kernel/entry.S
+@@ -257,9 +257,9 @@ SYM_FUNC_START(__switch_to)
+ 	REG_S s10, TASK_THREAD_S10_RA(a3)
+ 	REG_S s11, TASK_THREAD_S11_RA(a3)
  
- 	vc4_plane_async_set_fb(plane, flip_state->fb);
-@@ -861,8 +862,25 @@ vc4_async_page_flip_complete(struct vc4_async_flip_state *flip_state)
- 	drm_crtc_vblank_put(crtc);
- 	drm_framebuffer_put(flip_state->fb);
+-	/* save the user space access flag */
++	/* Save and clear the user space access flag. */
+ 	li    s0, SR_SUM
+-	csrr  s1, CSR_STATUS
++	csrrc s1, CSR_STATUS, s0
+ 	and   s1, s1, s0
+ 	REG_S s1, TASK_THREAD_STATUS_RA(a3)
  
--	if (flip_state->old_fb)
-+	if (flip_state->old_fb) {
-+		/*
-+		 * Decrement the BO usecnt in order to keep the inc/dec
-+		 * calls balanced when the planes are updated through
-+		 * the async update path.
-+		 *
-+		 * FIXME: we should move to generic async-page-flip when
-+		 * it's available, so that we can get rid of this
-+		 * hand-made cleanup_fb() logic.
-+		 */
-+		if (!vc4->is_vc5) {
-+			struct drm_gem_dma_object *dma_bo =
-+				drm_fb_dma_get_gem_obj(flip_state->old_fb, 0);
-+
-+			vc4_bo_dec_usecnt(to_vc4_bo(&dma_bo->base));
-+		}
-+
- 		drm_framebuffer_put(flip_state->old_fb);
-+	}
- 
- 	kfree(flip_state);
- }
-@@ -871,27 +889,8 @@ static void vc4_async_page_flip_seqno_complete(struct vc4_seqno_cb *cb)
- {
- 	struct vc4_async_flip_state *flip_state =
- 		container_of(cb, struct vc4_async_flip_state, cb.seqno);
--	struct vc4_bo *bo = NULL;
--
--	if (flip_state->old_fb) {
--		struct drm_gem_dma_object *dma_bo =
--			drm_fb_dma_get_gem_obj(flip_state->old_fb, 0);
--		bo = to_vc4_bo(&dma_bo->base);
--	}
- 
- 	vc4_async_page_flip_complete(flip_state);
--
--	/*
--	 * Decrement the BO usecnt in order to keep the inc/dec
--	 * calls balanced when the planes are updated through
--	 * the async update path.
--	 *
--	 * FIXME: we should move to generic async-page-flip when
--	 * it's available, so that we can get rid of this
--	 * hand-made cleanup_fb() logic.
--	 */
--	if (bo)
--		vc4_bo_dec_usecnt(bo);
- }
- 
- static void vc4_async_page_flip_fence_complete(struct dma_fence *fence,
 -- 
 2.53.0
 
