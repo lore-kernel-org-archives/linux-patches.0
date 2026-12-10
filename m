@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913644;
-	b=2nQ2TTw2PTVxaOH8FL6CxN/pl1pSLlpMqOA8PCtPD8knv1BilZ53wXTYlcn6V4aMQmlA
-	 mKmD+yIVkWKn89jxZdDIGmpZLTnehlaGoxHooPfKmsZpCLZSamPmPOL7ELU1UH0kCgU1T
-	 oTMCV0KiN5jwS2QC8/DHEChV45kcqWAG4lVgcicPOqbYJHXOj3Tz3oj91/yp4MpQr4iX3
-	 V6D91RgfuPcjAnjkIKbbOtB/LD84ffObkeUi7BtoiWaG9zOHZgBQs563rgTeQo4U+tigS
-	 J1yk1bqvLJ/g5soowRRXNfH3fHTTL2+6vBu6QLRwcalx9gyqFQAtfNvpRXGgQIX4gKw==
+	t=1796913646;
+	b=nYk8A9wJjM5XV4JioACN0/g6WyNj7PMbXH7T4KjsO5eJLtvxmDfUI/Dis4RovsP971Az
+	 Y6w6+QgCt5vurwOf6oHMh+6GDs0mwox+cNOKSDA3Pmbj6dSvHy/Fudg5Xu4vtWrrK1fkt
+	 SjQMyMfolKNKJ0IDqt4tfqBT3+InRaShIsbL04GHKmd6iWIxP/vFnviV9dlFALBOHexxW
+	 LOpqdyQSQ5huCpcriEbqRHtsM7eyzU0z58ZbIHBK6AN/wUANJCYErX0Yg7d8fxXjYzHpZ
+	 X+/rZAE1g/dfRzh3so5zzFwsdiVj9WBaz8kDSj+M5cjPZWLN/ytsBQfBNBQrcSOZ+bQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913644;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913646;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=wz2XOT96LevdHyYhj5olKB9nll9z/8tnC6HbhfP+bFc=;
-	b=b8niLhfdyNCWXTW/0LsfKJAfDylCbvMDEQJK+kIqncutiTj6qgbWyjJCCgCWessLrA49
-	 3t5Vh13kKDOyBp56U9Q8Q5mvKltXUKG/jaRGCg6lrzMefJPXrIwTrlJLIEU4y8gSypYV7
-	 v3A10CJ9MR93b3P5HwDnNdTOTDaUyE/9LMYpgmjtlgQBqIRN3ylm4Y5RgTVMSOX7o2v9F
-	 3vcYJTDbTpkryxe/vt3O6qNgnGKHpzt1Hn0Q0LVDnma09Eu1y8U2lZgkBREs1Pe9NU4jW
-	 nTKzq4rWhnQpIcm4a8k8E2DnGHnef+6lhjAXUTqHKQTPq67x6gfDWHvyG4HUi5un/Vg==
+	bh=T7dakuVhAINu01SHKIcOayf3aOMlTt5xT+izWbVBawU=;
+	b=GXT3R321utlNrptwlWrT69YSiGIg799lTq62SITX5G/qUVFkBCcKm2XCs3doL7b13rhP
+	 7NcVVQT/Mg09N9p5xbp1HnPvYvYfJVrS2HWB9BZH7dY2sLPTbx3MNR2q0oXRDdaYMkvXx
+	 c47KKVMlPaU+wNzGn1v6XUhRoLcphUTAYjSeyxMjvuH+CqhpINC7vgut47GEW9Ib0HjwJ
+	 Zp5PgDuORc8KXM4k9IgxxUREf+THX5O9iknOUUorLFijeSnN8f32jDeTqFB5mwaxr3ice
+	 +rA+nPMyOiMjegxts2Bi8VMRlnFASdBd/XpU3kCzToM5tlPnWYwkDrD1IHAPQLbIlnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JuONsIBb;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BQbzqG57;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B816606A31A;
-	Thu, 10 Dec 2026 14:40:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C018C606A31A;
+	Thu, 10 Dec 2026 14:40:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JuONsIBb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C47F1F0092B;
-	Thu, 10 Dec 2026 14:40:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BQbzqG57
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2326D1F00936;
+	Thu, 10 Dec 2026 14:40:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913643;
-	bh=wz2XOT96LevdHyYhj5olKB9nll9z/8tnC6HbhfP+bFc=;
+	s=korg; t=1796913646;
+	bh=T7dakuVhAINu01SHKIcOayf3aOMlTt5xT+izWbVBawU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JuONsIBb429sdA2XNmfgx+3xp6syUi/wacGfyqhZleMVKzDokqTqXSgzIfcPxoAiE
-	 NfyKc+l0XkjlQFhE7/Iq3doDwpKjCL6e68lH3y1iwrX/lPwVluX4/K2AYWzs5c5yf9
-	 1Al7g/P6dRfUu+4NGvytXUyQOoDmxV1lwpcwXIoU=
+	b=BQbzqG579fw8RQEaBsB0XXn0LUt9Os8UfX1MjOQZjyapB1Nv3npSqoigcIA8Y+Ouf
+	 srjYmXqP/hgx+AwcbvAm04ekGVGxu+XE+wVlnhtr2Kjy3qE2prqgajUNIkW4Y+zRNi
+	 Uh9+PgVsZ6+PZSVt/YBqJEvTd3oZ533JV5uEcUGU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	stable <stable@kernel.org>,
-	Guangshuo Li <liguangshuo@mail.sdu.edu.cn>,
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>,
+	YuanZhe Liu <25031212351@stu.xidian.edu.cn>,
 	Alan Stern <stern@rowland.harvard.edu>
-Subject: [PATCH 6.18 571/588] usb-storage: onetouch: Fix potential use-after-free on input failure
-Date: Thu, 10 Dec 2026 14:40:43 +0100
-Message-ID: <20261210134046.353389195@linuxfoundation.org>
+Subject: [PATCH 6.18 572/588] usb-storage: reject too small values in max_sectors_store()
+Date: Thu, 10 Dec 2026 14:40:44 +0100
+Message-ID: <20261210134046.377285832@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -68,52 +70,67 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
 
-commit d3edf3c408198df8c8acd8dd3fe6a7a85881ec4e upstream.
+commit e0d798033b357be40bb9dd20d3e9548751b86826 upstream.
 
-If input_register_device() fails, onetouch_connect_input() frees the
-onetouch state but leaves it installed in ss->extra. USB-storage cleanup
-then calls onetouch_release_input() on the freed state.
+Writing a value that is smaller than a page worth of sectors, or
+smaller than one logical block, to
+/sys/class/scsi_device/.../device/max_sectors passes an invalid
+max_hw_sectors to queue_limits_commit_update_frozen().  The block layer
+requires max_hw_sectors to cover at least one page and at least one
+logical block, and treats a smaller value as a driver bug:
 
-Install the extra state and callbacks only after input registration
-succeeds.
+ WARNING: block/blk-settings.c:389 at blk_validate_limits+0xeb9/0x14b0
+ Call Trace:
+  queue_limits_commit_update
+  queue_limits_commit_update_frozen
+  max_sectors_store
+  dev_attr_store
+  sysfs_kf_write
 
-This issue was found by our static analysis tool under development.
+Before commit 70a7949335e5 ("scsi: usb-storage: Switch to using
+->device_configure") the store called blk_queue_max_hw_sectors(), which
+silently raised values below PAGE_SECTORS to that minimum.  The
+conversion to the queue_limits API lost the clamping, so a single sysfs
+write from user space can now trigger the warning.
 
-Fixes: 17efe155253e ("USB: onetouch - handle errors from input_register_device()")
+Reject such values with -EINVAL on the limits snapshot returned by
+queue_limits_start_update(), cancelling the update.  This keeps the
+return value for values below a page unchanged, as the block layer
+already returned -EINVAL for them, and also rejects zero, which
+blk_validate_limits() would otherwise replace with BLK_SAFE_MAX_SECTORS
+without the user asking for it.  Checking the logical block size as
+well covers devices that report a block size larger than a page, where
+a value above PAGE_SECTORS can still be smaller than one logical block.
+
+Fixes: 70a7949335e5 ("scsi: usb-storage: Switch to using ->device_configure")
 Cc: stable <stable@kernel.org>
-Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
 Acked-by: Alan Stern <stern@rowland.harvard.edu>
-Link: https://patch.msgid.link/20261111-e5624093d6-usb-storage@mail.sdu.edu.cn
+Link: https://patch.msgid.link/20261116163946.2502-1-25031212351@stu.xidian.edu.cn
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/storage/onetouch.c |    8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ drivers/usb/storage/scsiglue.c |    4 ++++
+ 1 file changed, 4 insertions(+)
 
---- a/drivers/usb/storage/onetouch.c
-+++ b/drivers/usb/storage/onetouch.c
-@@ -237,16 +237,16 @@ static int onetouch_connect_input(struct
- 	onetouch->irq->transfer_dma = onetouch->data_dma;
- 	onetouch->irq->transfer_flags |= URB_NO_TRANSFER_DMA_MAP;
+--- a/drivers/usb/storage/scsiglue.c
++++ b/drivers/usb/storage/scsiglue.c
+@@ -593,6 +593,10 @@ static ssize_t max_sectors_store(struct
+ 		return -EINVAL;
  
-+	error = input_register_device(onetouch->dev);
-+	if (error)
-+		goto fail3;
-+
- 	ss->extra_destructor = onetouch_release_input;
- 	ss->extra = onetouch;
- #ifdef CONFIG_PM
- 	ss->suspend_resume_hook = usb_onetouch_pm_hook;
- #endif
- 
--	error = input_register_device(onetouch->dev);
--	if (error)
--		goto fail3;
--
- 	return 0;
- 
-  fail3:	usb_free_urb(onetouch->irq);
+ 	lim = queue_limits_start_update(sdev->request_queue);
++	if (ms < PAGE_SECTORS || ms < lim.logical_block_size >> SECTOR_SHIFT) {
++		queue_limits_cancel_update(sdev->request_queue);
++		return -EINVAL;
++	}
+ 	lim.max_hw_sectors = ms;
+ 	ret = queue_limits_commit_update_frozen(sdev->request_queue, &lim);
+ 	if (ret)
 
 
