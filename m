@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915010;
-	b=2B/mULetUOF0dE73rGlUj0tdzCkLS1hBlosYaUXn+x+5QSAuIsGgrgDGsCdLUx6WJGVw
-	 84YqRVuyOR3gf/gFbvaEuA6Nrue/0I0wuJT/xq7c3/2Y/gNVqweatWn6MDB6ukFRCYm4o
-	 Aj4GZJGxaT1zrkKhHwH6REYghz7TlnGuKK3q0UXuxGEH2re7wodbcvgMucw3WUCdx40Qz
-	 R01vDoY11uUDDHGW51bG2Od+gRtT3ZYky5ZgGhuukCGfEAcKtbRZZBKxgkItzvA7UOteg
-	 2Tm23sWinfjXPfzDwFc+rXAB2pi06PIljLovnFqXgljiP3yoOuUXIIBCvUoHlvdrAPg==
+	t=1796915012;
+	b=R7vME7DG0wJzzRaRaM1CC7T0SGjxCoGNSBJOlrVlkbAOwf5sJHohrpLHGpb3IP/V19Fq
+	 FTiYdC2z7HrqJdLHtetZjSv31l1GkcGnn31vPuHe0w1y2RN30bcM5su0rdt35oTJb0agg
+	 XppALJmPUvohhEJEswErl8iI8ivgvFFnnkMZcRdlJJ3pYGfiVMl2k7eA63MHhlPXv7VZ5
+	 mL8aOYJRfCo4tkZ5jKc+C0cFbtOj5A+ttlIM/hbBrbW9S9Vf/oNuwYG62a/q+xv7VWKzB
+	 YJ+favS3q29ycCeXXzdcj0U220m8rY6L8htOkSiuJwnALRVoYO86zOUMcasL6+Vu7dw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915010;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915012;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=qulbCuBNZrBAhRoB7Wa3i6FH5/VZnhK9hcPGgoi3uDs=;
-	b=ZkslvAoHo7QIsgSL3j6fi2FtxRlpY+bnps4F+k2A4kI5upFaJza7GSJhs9ADUcEGn73m
-	 2ZGU3kMl40MMmes2T/tuHnCo/WZFlc3/89V6OwUrHP2AEX9uBQlGANdpXT8emQ1zsRWkz
-	 8LJdhklK52cjsCWca5sxdhyvDBLOG3LIqJ4tpRbj3Q+XOKCSK/xk36sfNbRHdtb7p4fOc
-	 5vXv9DDvzM9umr/326z9VVknsw14Y5g1jd7pT/TDwd83uIOaoCSHoULKLyDDxKDsIRdl3
-	 FYMYpKvToaVbpR7OAuATsHsTk5ol6GunO5KNtmNn2VfBRP1rGxv0ZFVhA3kXs6AX5vg==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=GxT4aFYxBOmxXeI8kFSkX9B6v5xLS8v+8I3HzyFiVUI=;
+	b=Gv/YGtgQMSbF1sruieT9FUeIAK5X8T3R7M2zooAoExsVLb57OEAI4HymKLI5dH+g4gX6
+	 b93ztH/UmLR36rkGUdcwC7FZsJ8B5sp8drvqGhKWC8q9ZcWoAj9sUjf3hUyGSwJkMF5fz
+	 HuBhuTSboadiq6+Qu5yrzBAFvAFrdCjMty52cVpV7fRKHiJcBEb+pg5BR6sI8OV8Ev4du
+	 fM3U358MjIS2AcCYh12Tsc6tBOLv/ShZRp9tALK9o3Z0BSpXutatc9Cut3X9hVwE2yDEY
+	 zN1kBsv5oFNMqUvIjmis/+bJ0AkfmC2u0m1KpiTmuqh+5vRRzgjdX1V1dKNtDSH/GuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lQkMS1PL;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=U5DKmDdZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E13F8606A31A;
-	Thu, 10 Dec 2026 15:03:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABADE606A31A;
+	Thu, 10 Dec 2026 15:03:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lQkMS1PL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CD741F0092B;
-	Thu, 10 Dec 2026 15:03:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=U5DKmDdZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C7911F0092B;
+	Thu, 10 Dec 2026 15:03:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915009;
-	bh=qulbCuBNZrBAhRoB7Wa3i6FH5/VZnhK9hcPGgoi3uDs=;
+	s=korg; t=1796915012;
+	bh=GxT4aFYxBOmxXeI8kFSkX9B6v5xLS8v+8I3HzyFiVUI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lQkMS1PLxj740EIcvFis2AvD+29y9A32eMAKRQySkIhzNqM6aNedmAp+79Robi9ad
-	 aSGntLkMPCjSHLmoGu0eCA4TZcn6IQluj0HLa7LoBil+ftkHGNXbCTkW4Yd1EVrHcP
-	 Ul7aVWtAjZl50S3FyV5++z9OGaE8/f39Qy6XAJnI=
+	b=U5DKmDdZuD1N/AE6AB8FLQYiFZYsFWKeRr3aUBLBGrLJ84YcVmvIFsKkhSbgPrBG3
+	 E7fSgnuKJ0gtFAArBlkLkwj15bUsZHfgF4DGMjzuEngR9/zlAfTOM3tRWFk1ol70go
+	 NaIt4tmYobdsF3dgzQ7xoiikMTQKl55qlHJe67mY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	=?UTF-8?q?Jouni=20H=C3=B6gander?= <jouni.hogander@intel.com>,
-	Mika Kahola <mika.kahola@intel.com>,
-	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+	Stefan Ghetu <stefan.ghetu@nxp.com>,
+	Shengjiu Wang <shengjiu.wang@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 469/592] drm/i915/psr: Clear CFF state on flip flush
-Date: Thu, 10 Dec 2026 14:39:00 +0100
-Message-ID: <20261210134044.156153271@linuxfoundation.org>
+Subject: [PATCH 6.12 434/592] ASoC: fsl_asrc_dma: release DMA channels on repeated hw_params
+Date: Thu, 10 Dec 2026 14:38:25 +0100
+Message-ID: <20261210134043.262008621@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -63,98 +63,69 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.12-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Jouni Högander <jouni.hogander@intel.com>
+From: Stefan Ghetu <stefan.ghetu@nxp.com>
 
-[ Upstream commit 9bf9ced37e60a6c947a481385cd9ed919f14cf36 ]
+[ Upstream commit 0d02516a94b47637acaad8e7a83c3a810402e70a ]
 
-An ORIGIN_FLIP flush can clear the last busy frontbuffer bits without
-running _psr_flush_handle(), leaving the CFF state flag set.
+fsl_asrc_dma_hw_params() requests new DMA channels on every call and
+overwrites the previous ones, which are leaked when hw_params() is
+called again without hw_free(). Its Back-End error path also releases a
+channel without clearing the pointer, so the following hw_free()
+releases it a second time.
 
-Clear CFF state when no frontbuffer bits remain busy, and queue PSR
-work only when inactive and not paused.
+Release the channels of a previous call first, and clear the pointer in
+the error path.
 
-Fixes: 805f04d42a6b ("drm/i915/display/psr: Use continuos full frame to handle frontbuffer invalidations")
-Cc: <stable@vger.kernel.org> # v5.19+
-Signed-off-by: Jouni Högander <jouni.hogander@intel.com>
-Reviewed-by: Mika Kahola <mika.kahola@intel.com>
-Link: https://patch.msgid.link/20261102100051.272137-4-jouni.hogander@intel.com
-(cherry picked from commit 233e3453eb705c0434f6f8467f211f0250c5832b)
-Signed-off-by: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
-[ sashal: Kept both register writes under their original conditions in _psr_flush_handle() while moving only the CFF flag reset to the shared rearm path. ]
+Fixes: 3117bb3109dc ("ASoC: fsl_asrc: Add ASRC ASoC CPU DAI and platform drivers")
+Fixes: 36124fb19f1a ("ASoC: fsl_asrc_dma: Fix dma_chan leak when config DMA channel failed")
+Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
+Reviewed-by: Shengjiu Wang <shengjiu.wang@gmail.com>
+Link: https://patch.msgid.link/20261116093751.138455-4-stefan.ghetu@nxp.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
+[ sashal: Kept the existing NULL check for the front-end DMA channel request instead of the upstream error-pointer check. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/i915/display/intel_psr.c | 29 ++++++++++++++----------
- 1 file changed, 17 insertions(+), 12 deletions(-)
+ sound/soc/fsl/fsl_asrc_dma.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/drivers/gpu/drm/i915/display/intel_psr.c b/drivers/gpu/drm/i915/display/intel_psr.c
-index 03bd79f56a943..67b129c52f042 100644
---- a/drivers/gpu/drm/i915/display/intel_psr.c
-+++ b/drivers/gpu/drm/i915/display/intel_psr.c
-@@ -3228,9 +3228,8 @@ static void _psr_flush_handle(struct intel_dp *intel_dp)
- 					man_trk_ctl_continuos_full_frame(display);
+diff --git a/sound/soc/fsl/fsl_asrc_dma.c b/sound/soc/fsl/fsl_asrc_dma.c
+index aba20404c7d71..32f503b5598c7 100644
+--- a/sound/soc/fsl/fsl_asrc_dma.c
++++ b/sound/soc/fsl/fsl_asrc_dma.c
+@@ -124,6 +124,9 @@ static int fsl_asrc_dma_trigger(struct snd_soc_component *component,
+ 	return 0;
+ }
  
- 				/*
--				 * Set psr2_sel_fetch_cff_enabled as false to allow selective
--				 * updates. Still keep cff bit enabled as we don't have proper
--				 * SU configuration in case update is sent for any reason after
-+				 * Still keep cff bit enabled as we don't have proper SU
-+				 * configuration in case update is sent for any reason after
- 				 * sff bit gets cleared by the HW on next vblank.
- 				 */
- 				intel_de_write(display,
-@@ -3239,7 +3238,6 @@ static void _psr_flush_handle(struct intel_dp *intel_dp)
- 				intel_de_write(display,
- 					       CURSURFLIVE(display, intel_dp->psr.pipe),
- 					       0);
--				intel_dp->psr.psr2_sel_fetch_cff_enabled = false;
- 			}
- 		} else {
- 			/*
-@@ -3290,13 +3288,8 @@ void intel_psr_flush(struct intel_display *display,
- 
- 		intel_dp->psr.busy_frontbuffer_bits &= ~pipe_frontbuffer_bits;
- 
--		/*
--		 * If the PSR is paused by an explicit intel_psr_paused() call,
--		 * we have to ensure that the PSR is not activated until
--		 * intel_psr_resume() is called.
--		 */
- 		if (intel_dp->psr.paused)
--			goto unlock;
-+			goto rearm;
- 
- 		if (origin == ORIGIN_FLIP ||
- 		    (origin == ORIGIN_CURSOR_UPDATE &&
-@@ -3309,8 +3302,20 @@ void intel_psr_flush(struct intel_display *display,
- 		_psr_flush_handle(intel_dp);
- 
- rearm:
--		if (!intel_dp->psr.active && !intel_dp->psr.busy_frontbuffer_bits)
--			queue_work(dev_priv->unordered_wq, &intel_dp->psr.work);
-+		if (!intel_dp->psr.busy_frontbuffer_bits) {
-+			if (intel_dp->psr.psr2_sel_fetch_cff_enabled)
-+				intel_dp->psr.psr2_sel_fetch_cff_enabled = false;
++static int fsl_asrc_dma_hw_free(struct snd_soc_component *component,
++				struct snd_pcm_substream *substream);
 +
-+			/*
-+			 * If the PSR is paused by an explicit
-+			 * intel_psr_pause() call, we have to ensure that the
-+			 * PSR is not activated until intel_psr_resume() is
-+			 * called.
-+			 */
-+			if (!intel_dp->psr.active && !intel_dp->psr.paused)
-+				queue_work(dev_priv->unordered_wq, &intel_dp->psr.work);
-+		}
+ static int fsl_asrc_dma_hw_params(struct snd_soc_component *component,
+ 				  struct snd_pcm_substream *substream,
+ 				  struct snd_pcm_hw_params *params)
+@@ -190,6 +193,9 @@ static int fsl_asrc_dma_hw_params(struct snd_soc_component *component,
+ 	dma_params_fe->addr = asrc->paddr + asrc->get_fifo_addr(!dir, index);
+ 	dma_params_fe->maxburst = dma_params_be->maxburst;
+ 
++	/* hw_params() may be called again without hw_free() in between */
++	fsl_asrc_dma_hw_free(component, substream);
 +
- unlock:
- 		mutex_unlock(&intel_dp->psr.lock);
+ 	pair->dma_chan[!dir] = asrc->get_dma_channel(pair, !dir);
+ 	if (!pair->dma_chan[!dir]) {
+ 		dev_err(dev, "failed to request DMA channel\n");
+@@ -337,6 +343,7 @@ static int fsl_asrc_dma_hw_params(struct snd_soc_component *component,
+ 		dev_err(dev, "failed to config DMA channel for Back-End\n");
+ 		if (pair->req_dma_chan)
+ 			dma_release_channel(pair->dma_chan[dir]);
++		pair->dma_chan[dir] = NULL;
+ 		return ret;
  	}
+ 
 -- 
 2.53.0
 
