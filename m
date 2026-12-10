@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914809;
-	b=4a/JgHPICQBGqeJ9o9BFCgKgp/yuQXth/SZr1l2fRXCzaxmnfZkhQCuD0BqDvz005BW6
-	 LOpETbXCcTumMBTcV7LfdEfbhqS6hDB2YiwCAOv/Yg7prdCzxEDKfX1NZ/9+1Idob8XiM
-	 XmvECOKHad4rWVSlJqXjKKGS9PvY3haRmUqH93q7ZggYaZCYRn1AgLNgzEy8BzqR/Dfpb
-	 7DKB0PcsDosnBBbGVsiu2/obKYKQye8hZa7mF+WfjW6HVzyS3M3sZmsb2nW3aJ8h7fbG5
-	 zHLyCD3INTtCycwZ9p/6NkIt9GhACvLoI0cc6JSz4WD80FeDZ/lG9uy8+9Q76hLRWVA==
+	t=1796914811;
+	b=uZ0vIpW43vgYSEdwqEnEhk8IQDaxqsAlGq4EqzOfSkstBIBWrl+waYYNU0SPFKZqbXwm
+	 Fi1Iuo2+czV1OCmMGM+6AWbfeFliJ3zOGISNCXZ4jt+xODXRXxnGz1yTNJtCm9dZePhpN
+	 BEtfgCuLN9v8QqFZpSTjlVVsMnvbxPmy1c65xlpRw91RPUciOc/Pn6dWlF8wX7fJpO2dH
+	 oDKuylJpH0w/H4Q77XzdZdzCeQWqaS8VHfq6PCUr9YF3Yyl+t64nF+DuHPmh8qcsDhwYb
+	 j6NjJ30TPfV5X8bSzIbBgJBnNJviwQXMYtRqS+ePFPNHBAzZI6IdlAld18p9k8vwFeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914809;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914811;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=LtgBeQqs3v5II+l5+btN16paN2bwg3r96EyrJ47V1Kk=;
-	b=u4Yr2/3B0hNndVssmAlTIMwY1tKSZZY64z+wt4dg8cDluC+NAYd+j4PmZAathsL3J7PE
-	 ogKKeJSM9famf2RKnvWWMIJ3pE4zzWBCJgzJmMXxqYF20ta/cphRyFq6t9nMWH2r0hd/2
-	 sCbHr+oB1Z5poDCjgbWVWLIylWtomfS+Y5mOkxw62ijsvPd8JvyL4oDLCfc8WIWAAANeH
-	 lfSUOe1sPGOsZIBBS5jbalZG5UaYjIjjXHQDUIc17BBUgxaGLF1zsgRctgot1dBPIcCrY
-	 WYUBpQt1rnMSyyHgQ4mugogNTLVrMVbkz8r3aJGEtXBVRy6R+X/gnGOslyw9Xotgf/w==
+	bh=Z4qd5SE88MAXckRxiN391cn4hXj8XJm5+UKMStpldRo=;
+	b=KyeVm8z1Ay9qwFoZvbXO/Gq5YSkwQNigoilzya428zaUvXlejeSF5xDAC04SlGx4JGNj
+	 gTNxgw/TcOW8k1s/2uFm7HP41AxpLJCBBQWf0Rwz4I3fnK3mumo7CsXLOhdsYjW9p4Xc7
+	 qbwbjPdCU+E4SrEmvyHEOmvFIyLgNKAGZiwQYbOYoLh8nCLKOvzJTRNWEuDNQ9JXVFkJ1
+	 XvEZruBlxZ+tMLM8r+wJnr5+dpKlaZ3XiEJuUm7XkEfMyCYpbW4eq1j3qEwX1iMol6OQq
+	 w3aFEkSnkvo6Q94N+2nTHL8CJD5zRGHUj3HfqR9jaiorsoz3XdsyXdk/LvZ/+uGf9QQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IS8vRcvW;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=P0Udzhax;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 480FF606A338;
-	Thu, 10 Dec 2026 15:00:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF43D60A2600;
+	Thu, 10 Dec 2026 15:00:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IS8vRcvW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 424E11F00A10;
-	Thu, 10 Dec 2026 15:00:08 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=P0Udzhax
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0DC1E1F00A13;
+	Thu, 10 Dec 2026 15:00:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914808;
-	bh=LtgBeQqs3v5II+l5+btN16paN2bwg3r96EyrJ47V1Kk=;
+	s=korg; t=1796914811;
+	bh=Z4qd5SE88MAXckRxiN391cn4hXj8XJm5+UKMStpldRo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IS8vRcvWOLY82NzS/Rhy84cpvcNdfCiE8bcWGyjBXrprcTMkK0uDY1I96MbiRR+XD
-	 sfEOB2lVzYnh+PuS1AVmGAx/zNpg+WgRapGWzVFnqd1PkgYaHkvi3OoenqQ+W8Ufzz
-	 qGntqvsxUhRcRFjsv//6+yu0b2CAkLhvDojOJyUc=
+	b=P0Udzhaxup34UHnt49884MDtbs8Zsvjmsra/Hog/rQkdiPkj5btPZ68QyjvUhz3rz
+	 AWhomN7thu5pD71c8Z9Jx3gf9mHnpfBBFD4fBmRCZdU92ajRkWhrel22LWONI4YDYT
+	 jtw8n2NHH6yQt4l5WIF9Swa97xhD05EaGmPsvMeo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Angel J <iamanaws@httpd.dev>,
-	Takashi Iwai <tiwai@suse.de>,
+	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 400/592] ALSA: hda/realtek: Fix the Dell XPS 8940 headset microphone
-Date: Thu, 10 Dec 2026 14:37:51 +0100
-Message-ID: <20261210134042.446691187@linuxfoundation.org>
+Subject: [PATCH 6.12 401/592] kprobes: Fix double free and NULL deref in unregister_kretprobes()
+Date: Thu, 10 Dec 2026 14:37:52 +0100
+Message-ID: <20261210134042.469243306@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -68,70 +67,59 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Angel J <iamanaws@httpd.dev>
+From: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
-[ Upstream commit ae28ba98f55a2f30fed57371899b8cecd7cbde64 ]
+[ Upstream commit 2053bac1d6e47b33fa2e570c87518395e64f7da0 ]
 
-The Dell XPS 8940 (1028:09c5) has an ALC3861 codec (0x10ec0899).
-Its BIOS marks the headset microphone pin at NID 0x19 as disconnected
-(0x411111f0). With no external microphone input in the pin configuration,
-the generic parser creates a shared headphone/mic input on NID 0x1b
-instead. Headphone playback works, but the headset microphone is silent.
+In unregister_kretprobes(), if __unregister_kprobe_top() returns an error
+(e.g., if the kretprobe was not registered or was already unregistered),
+rethook_free(rps[i]->rh) or rcu_assign_pointer(rps[i]->rph->rp, NULL) is
+still executed. For rethook-based kretprobes, calling rethook_free() on an
+already-freed rethook causes a double-free / list corruption in RCU. For
+legacy kretprobes, rps[i]->rph is NULL after previous cleanup, resulting
+in a NULL pointer dereference.
 
-Override NID 0x19 as a front microphone without independent presence
-detection. This gives the generic parser the dedicated microphone
-input and preserves NID 0x1b for simultaneous headphone playback.
+Skip rethook_free() and rph cleanup if __unregister_kprobe_top() fails,
+and clear rps[i]->rh after synchronize_rcu() has waited for in-flight
+pre_handler_kretprobe() invocations to complete.
 
-I encountered this issue on my XPS 8940. Similar symptoms were also
-reported by a user on Ubuntu:
-https://bugs.launchpad.net/bugs/1971232
+Link: https://lore.kernel.org/all/179375031660.247640.6349602689169856649.stgit@devnote2/
 
+Fixes: 73f9b911faa7 ("kprobes: Use rethook for kretprobe if possible")
 Cc: stable@vger.kernel.org
-Assisted-by: Codex (GPT-6.1 Sol)
-Signed-off-by: Angel J <iamanaws@httpd.dev>
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
-Link: https://patch.msgid.link/20261103150336.507675-1-iamanaws@httpd.dev
-[ sashal: Retargeted the unchanged ALC882 table changes to the unsplit Realtek driver. ]
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/pci/hda/patch_realtek.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ kernel/kprobes.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/sound/pci/hda/patch_realtek.c b/sound/pci/hda/patch_realtek.c
-index 0eda3b7921d94..4cdd877347b5c 100644
---- a/sound/pci/hda/patch_realtek.c
-+++ b/sound/pci/hda/patch_realtek.c
-@@ -1998,6 +1998,7 @@ enum {
- 	ALC889_FIXUP_MP41_VREF,
- 	ALC882_FIXUP_INV_DMIC,
- 	ALC882_FIXUP_NO_PRIMARY_HP,
-+	ALC898_FIXUP_DELL_XPS8940_MIC,
- 	ALC887_FIXUP_ASUS_BASS,
- 	ALC887_FIXUP_BASS_CHMAP,
- 	ALC1220_FIXUP_GB_DUAL_CODECS,
-@@ -2502,6 +2503,13 @@ static const struct hda_fixup alc882_fixups[] = {
- 		.type = HDA_FIXUP_FUNC,
- 		.v.func = alc882_fixup_no_primary_hp,
- 	},
-+	[ALC898_FIXUP_DELL_XPS8940_MIC] = {
-+		.type = HDA_FIXUP_PINS,
-+		.v.pins = (const struct hda_pintbl[]) {
-+			{ 0x19, 0x02a19130 }, /* headset mic, no separate jack detect */
-+			{}
-+		},
-+	},
- 	[ALC887_FIXUP_ASUS_BASS] = {
- 		.type = HDA_FIXUP_PINS,
- 		.v.pins = (const struct hda_pintbl[]) {
-@@ -2599,6 +2607,8 @@ static const struct hda_quirk alc882_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x1025, 0x0259, "Acer Aspire 5935", ALC889_FIXUP_DAC_ROUTE),
- 	SND_PCI_QUIRK(0x1025, 0x026b, "Acer Aspire 8940G", ALC882_FIXUP_ACER_ASPIRE_8930G),
- 	SND_PCI_QUIRK(0x1025, 0x0296, "Acer Aspire 7736z", ALC882_FIXUP_ACER_ASPIRE_7736),
-+	SND_PCI_QUIRK(0x1028, 0x09c5, "Dell XPS 8940",
-+		      ALC898_FIXUP_DELL_XPS8940_MIC),
- 	SND_PCI_QUIRK(0x1043, 0x13c2, "Asus A7M", ALC882_FIXUP_EAPD),
- 	SND_PCI_QUIRK(0x1043, 0x1873, "ASUS W90V", ALC882_FIXUP_ASUS_W90V),
- 	SND_PCI_QUIRK(0x1043, 0x1971, "Asus W2JC", ALC882_FIXUP_ASUS_W2JC),
+diff --git a/kernel/kprobes.c b/kernel/kprobes.c
+index e946036a84b54..b1b007d2c5ca4 100644
+--- a/kernel/kprobes.c
++++ b/kernel/kprobes.c
+@@ -2327,8 +2327,10 @@ void unregister_kretprobes(struct kretprobe **rps, int num)
+ 	for (i = 0; i < num; i++) {
+ 		guard(mutex)(&kprobe_mutex);
+ 
+-		if (__unregister_kprobe_top(&rps[i]->kp) < 0)
++		if (__unregister_kprobe_top(&rps[i]->kp) < 0) {
+ 			rps[i]->kp.addr = NULL;
++			continue;
++		}
+ #ifdef CONFIG_KRETPROBE_ON_RETHOOK
+ 		rethook_free(rps[i]->rh);
+ #else
+@@ -2340,7 +2342,9 @@ void unregister_kretprobes(struct kretprobe **rps, int num)
+ 	for (i = 0; i < num; i++) {
+ 		if (rps[i]->kp.addr) {
+ 			__unregister_kprobe_bottom(&rps[i]->kp);
+-#ifndef CONFIG_KRETPROBE_ON_RETHOOK
++#ifdef CONFIG_KRETPROBE_ON_RETHOOK
++			rps[i]->rh = NULL;
++#else
+ 			free_rp_inst(rps[i]);
+ #endif
+ 		}
 -- 
 2.53.0
 
