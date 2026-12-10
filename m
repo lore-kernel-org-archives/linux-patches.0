@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915342;
-	b=2l6lDabkc1OkG13quuWKUI8fkKVcZiVthKvYhDBKvtZ7UqesQVUuzkLAP9NKESm/sI+C
-	 SMVjUot0iF8Cfb3Jo5G6RdfNKCnUORbAFAkUMoQiXX2ePIc2Np/tO5iJuPO4RpGi5aFin
-	 R3kR/CurXCotqc3CR/8g8tZJvM5z7CASnlLCm23lOs3fcQYw6G9JyAiL3bsl846bSpGjm
-	 YEeo+KCxlYRIzUXrt41SgKE0ZqTBOaJXurifaMuKhLmMQWh26d9fKSyeK5NL7WkARIOrl
-	 uqypi1YBcPhFylGvRPCACbhqaLifq9lAdj5IZPhyjza7XAvhcWikIVZQKxsfbAXrVHg==
+	t=1796915345;
+	b=iXK7gYDY1uZX9gE/2jCwReNypH7Zldi/vM7krQ/MPza/7BNKJLg2rfxMDJmeW0f7PrKB
+	 /vDxpZ2XiB0nz2d0xNIBe5phscmpehCz2806/TgBsbrVFj5I38kBUV61qzrXbvt6Oomfu
+	 tErOM2BMvHNr7AMUKR2UoLT9ikLgGizXb9gxcI1Tv+sG6QpX//Sv/ZkUrNC8S+pPLhmmf
+	 rZw+9T7r6IlrXVQ4BKb/GSoG+9apC9vjZ7P8PTyrtq7qqubt/ujhHjSnzVXGc1i360/tT
+	 zxNB04rTEbKN1luQlSjfU9anJ8vgik3F36EWJ3ui+GNp0Y+EYBOrL3vcA649lfWNWOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915342;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915345;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=/KBHPNZ1GceSSRR5qAItxwCczXixmAjxDPk3yvEIGk4=;
-	b=WMipiestO9vrpn/zgrw6WiGygRG6MHr4b0JliDBt1DDSHma9MOwiSpUywVE9Gutc9At3
-	 ALep7uxvlfeBLNkMBC9g618KLacBDUk0WNGnrzHF8UHyl+A4YxTftWvMYiFwwiXiU2oA6
-	 sJh8k6/uqHwoKFl76kBLX9NxxH5i9J+M6L8WiSC9VsvgdniEOwn2OmdEtjNHf58JBRcpA
-	 0mDDfGR3T+sson0iGxTC/cj5jeyQkA79lGVJzzyZaCXTgRHmQ5FFFcV1NofumpXQEcHKs
-	 WtG6Or8axneJ3CpOokrfoBWtVc5NvI8QlC5NLuHrCHT57USU24o3oha5pwF2Ewwdz9A==
+	bh=uYGePp7+2d7zr04OO4aGAqAtx7lrhBmmFi2XZhTI9mA=;
+	b=CVT5rZL3S7gIM2080FupoPTrAAOg6kDa3fCl3lR7EXzGc5wWL5qOzKb0uwjE7mc3h+nz
+	 sTrOCoMZhyWv2XNdQcQXKIFZdNgf+52+9ULIFdoo3SY3+03Np4SjuvPNiWeW9BQCdTOIP
+	 ii82QPWGzPX3FwYrwKRoTb68mHJIy1M21tn8p6E/maPPayQqprYGpaec6ibGD+ND2JS2H
+	 sKzP2ez77IqJN/0vBanJ6dnydEgHQGMxvgR/pT3N7ZQFgdJ5dmrMyxexUy+qA/1rMxIT/
+	 j0jnLgvNujIKpq77Ch00uwXuxFzJBSzAOUyu7SOCbVTvbnVmFKLUf7kTsso4LbCUj+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vT17HaGu;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AXJlgLib;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77BC2606A335;
-	Thu, 10 Dec 2026 15:09:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CBA3606A31A;
+	Thu, 10 Dec 2026 15:09:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vT17HaGu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C6931F00A10;
-	Thu, 10 Dec 2026 15:09:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AXJlgLib
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 686131F00A17;
+	Thu, 10 Dec 2026 15:09:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915342;
-	bh=/KBHPNZ1GceSSRR5qAItxwCczXixmAjxDPk3yvEIGk4=;
+	s=korg; t=1796915345;
+	bh=uYGePp7+2d7zr04OO4aGAqAtx7lrhBmmFi2XZhTI9mA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=vT17HaGu1Cad3RRa9DKRxLa0nOKQqoCPihtRMsE/woi7FTkOhjGd0kYXZalX2/Aqm
-	 fgQv8luz4rhX+vmWb6092w8aRRZeC7DQMD8mTiJtowYYAkuZTRIZKyf4eS7CQ6OhN8
-	 JEheVkZHwuvHkyentoj3FVpEHu/Wb3S+dyM1uQYo=
+	b=AXJlgLibcGGHNe/PYzq9AU/Gewbkt/QY+u8mNJwo/2dGixaRFN8IUA+eMO9SZNTLw
+	 I7fAdpMbxruozr7+ekAroYc/drr+IHgFYDRVusW3ZgM/EYbV0C0KWz9O6QgJL5KXGg
+	 f/P0BRzRqGDcvs2qv5cZa3RHEM2anaS8Vt3UQrQM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable <stable@kernel.org>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Benson Leung <bleung@chromium.org>
-Subject: [PATCH 6.12 588/592] usb: typec: anx7411: zero on-stack alt mode descriptors
-Date: Thu, 10 Dec 2026 14:40:59 +0100
-Message-ID: <20261210134047.051623058@linuxfoundation.org>
+	Johan Hovold <johan@kernel.org>,
+	"William A. Kennington III" <william@wkennington.com>,
+	Oliver Neukum <oneukum@suse.com>
+Subject: [PATCH 6.12 589/592] Revert "USB: cdc-acm: refuse writes after disconnect"
+Date: Thu, 10 Dec 2026 14:41:00 +0100
+Message-ID: <20261210134047.076780665@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -69,63 +68,86 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Josef Bacik <josef@toxicpanda.com>
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 
-commit 7907f2113796db7ef156911255e18976ec5db83e upstream.
+commit 35b44c7f0c7ac06c53c8e7a70cb57a7ca000b88c upstream.
 
-typec_port_register_altmodes() and anx7411_typec_register_altmode() fill a
-struct typec_altmode_desc on the stack member by member: svid, vdo, mode.
-typec_register_altmode() reads three more members:
+This reverts commit b92566b2648c5661a571f693336dba7a32d5dc3b.
 
- - inactive: a port alternate mode is registered with active = !inactive.
-   If the byte of stack garbage is not 0, the mode starts disabled and
-   typec_altmode_enter() refuses it with -EPERM until somebody writes to
-   the "active" attribute of the port;
- - mode_selection: the DisplayPort and Thunderbolt drivers enter the mode
-   on their own only if it is false. For the partner alternate modes of
-   anx7411, garbage there means that the mode is never entered;
- - roles: decides what supported_roles of the port alternate mode shows.
+It's not the correct fix.
 
-typec_port_register_altmodes() is what tcpm and anx7411 register the
-alternate modes of their ports with.
-CONFIG_INIT_STACK_ALL_ZERO=y hides the problem.
-
-Fixes: 183b194d8fb6 ("usb: typec: Make active on port altmode writable")
-Fixes: be727d400066 ("usb: typec: Introduce mode_selection bit")
-Fixes: 7b458a4c5d73 ("usb: typec: Add typec_port_register_altmodes()")
-Cc: stable <stable@kernel.org>
-Signed-off-by: Josef Bacik <josef@toxicpanda.com>
-Reviewed-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-Reviewed-by: Benson Leung <bleung@chromium.org>
-Link: https://patch.msgid.link/20261027-llm-usb-v1-13-b9751ddb9c7c@linuxfoundation.org
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Reported-by: Johan Hovold <johan@kernel.org>
+Link: https://lore.kernel.org/r/awAtdlEpSLc1ges1@hovoldconsulting.com
+Fixes: b92566b2648c ("USB: cdc-acm: refuse writes after disconnect")
+Cc: William A. Kennington III <william@wkennington.com>
+Cc: Oliver Neukum <oneukum@suse.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/typec/anx7411.c |    2 +-
- drivers/usb/typec/class.c   |    2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ drivers/usb/class/cdc-acm.c |   18 ++++++------------
+ 1 file changed, 6 insertions(+), 12 deletions(-)
 
---- a/drivers/usb/typec/anx7411.c
-+++ b/drivers/usb/typec/anx7411.c
-@@ -552,7 +552,7 @@ static int anx7411_typec_register_altmod
- 					  int svid, int vdo)
- {
- 	struct device *dev = &ctx->spi_client->dev;
--	struct typec_altmode_desc desc;
-+	struct typec_altmode_desc desc = {};
- 	int err;
- 	int i;
+--- a/drivers/usb/class/cdc-acm.c
++++ b/drivers/usb/class/cdc-acm.c
+@@ -762,7 +762,6 @@ static void acm_port_destruct(struct tty
+ 	if (acm->minor != ACM_MINOR_INVALID)
+ 		acm_release_minor(acm);
+ 	usb_put_intf(acm->control);
+-	usb_put_intf(acm->data);
+ 	kfree(acm->country_codes);
+ 	kfree(acm);
+ }
+@@ -849,11 +848,6 @@ static ssize_t acm_tty_write(struct tty_
+ 	dev_vdbg(&acm->data->dev, "%zu bytes from tty layer\n", count);
  
---- a/drivers/usb/typec/class.c
-+++ b/drivers/usb/typec/class.c
-@@ -2311,7 +2311,7 @@ void typec_port_register_altmodes(struct
- 	struct typec_altmode **altmodes, size_t n)
+ 	spin_lock_irqsave(&acm->write_lock, flags);
+-	if (acm->disconnected) {
+-		spin_unlock_irqrestore(&acm->write_lock, flags);
+-		return -ENODEV;
+-	}
+-
+ 	wbn = acm_wb_alloc(acm);
+ 	if (wbn < 0) {
+ 		spin_unlock_irqrestore(&acm->write_lock, flags);
+@@ -861,6 +855,12 @@ static ssize_t acm_tty_write(struct tty_
+ 	}
+ 	wb = &acm->wb[wbn];
+ 
++	if (!acm->dev) {
++		wb->use = false;
++		spin_unlock_irqrestore(&acm->write_lock, flags);
++		return -ENODEV;
++	}
++
+ 	count = (count > acm->writesize) ? acm->writesize : count;
+ 	dev_vdbg(&acm->data->dev, "writing %zu bytes\n", count);
+ 	memcpy(wb->buf, buf, count);
+@@ -890,9 +890,6 @@ static ssize_t acm_tty_write(struct tty_
+ static unsigned int acm_tty_write_room(struct tty_struct *tty)
  {
- 	struct fwnode_handle *child;
--	struct typec_altmode_desc desc;
-+	struct typec_altmode_desc desc = {};
- 	struct typec_altmode *alt;
- 	size_t index = 0;
- 	u16 svid;
+ 	struct acm *acm = tty->driver_data;
+-
+-	if (acm->disconnected)
+-		return 0;
+ 	/*
+ 	 * Do not let the line discipline to know that we have a reserve,
+ 	 * or it might get too enthusiastic.
+@@ -1403,7 +1400,6 @@ made_compressed_probe:
+ 	acm->data = data_interface;
+ 
+ 	usb_get_intf(acm->control); /* undone in destruct() */
+-	usb_get_intf(acm->data);
+ 
+ 	minor = acm_alloc_minor(acm);
+ 	if (minor < 0) {
+@@ -1631,9 +1627,7 @@ static void acm_disconnect(struct usb_in
+ 	if (!acm)
+ 		return;
+ 
+-	spin_lock_irq(&acm->write_lock);
+ 	acm->disconnected = true;
+-	spin_unlock_irq(&acm->write_lock);
+ 	/*
+ 	 * there is a circular dependency. acm_softint() can resubmit
+ 	 * the URBs in error handling so we need to block any
 
 
