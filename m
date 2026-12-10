@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913769;
-	b=OOun02dVZgxr0qxo7HE/+nhQfL+V/1m4Y8weKfAf4cDcYeGr4S7qv/eS6Xm4UFJCWTSk
-	 kj8AYm0K3pNwJXv+zeM3ImOh4H7CImQEM3Mir8p41+H93ZXgWBZivOL4N6zwHdYkugyhI
-	 uXjd19ai5tokgnGr42R42ATbKNtUgkriKEiDgnwVOtp5BtdUPEGXh8ehAoclqkrcjBo6e
-	 9nnEec6eyGSABZeoyYDJxL3ISAZPYZ4BBmTo9+tv0ALwLgLI99aRq5jas/PlWIla2OM2V
-	 sBUWQnI15FT7pj3YAf5oUzSPDedF0kr5ti6WGkD66nXX+pUo2H+nt8UNsizOovqZ7Hg==
+	t=1796913772;
+	b=RRF2jptt9c58078QFUNdBLv62nVpmSfnoL7JE9XkqxHcKzgnEpdPIXBOwwqUcp1Jl4LM
+	 g3znAJfOddejJwv3CIMZn+cwk186JNjGZCtQHqAwm4Jb4uCH/y5VyUExrtk31NpSkkZND
+	 UPK4Y6j7wE72ZK60rn4qKpRhGnEez5ZsGXxpwbqLuCFIVI2RJ9QPMPnCrjFSJq/w2OlXP
+	 QcBaXJCwqayEekhK2vsgPXZT8Z4Fe6fPUdqFZIklW0U847exPuPs61cn/ehp2aElfyrJs
+	 nGBrbRlIsdlDU2FQe1qoLL6KNk4x07oICq+W0uzganYxp593wciaWANX/gMj4y7xBZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913769;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913772;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=REjAphqs6ERzPdOeVQr2rplor36TBmp8ASdr98rYtHc=;
-	b=KE4jVAqn+Bp6qUP0Y5ZI30kfnCmWMjl1HK1E9ud5k0h/G24dBQGkcbYwshZ4MVS0g7X/
-	 dJ1y8/j4+fye0uOAzaY+Yr9kY3m60j+vujaWbEC6w8IDkHdXXP+MtIPRdNEfHjqtUrftp
-	 SdX2OsLIqWHd48a4xaI1W6fDsvMJZU3HlxT+Krs1Tk/LI9B/KbaXpWuHlbpojHfTvXRQ+
-	 O7od5oqIIDSZbGkxLqHKy3yz307j2vr977UvCBjrmZURsYedRvmsq39iEL6xKniFdzTqT
-	 3ZsnfceAw4h48HpstVwu9C4zqBcv1QsW0pkBMOt5Uz9uVD3TUc4XoRJ8Cy/S9PuvbpQ==
+	bh=jh6/MjLZmqsFVu9f9Hl89IPkHIcE+XbDjc5myxFiIZ4=;
+	b=nWZMxoZ0cM24HKfd3BZ8VL9d1ywK4rDj+UOwmFsXaTiO75556Dp/uz+q9U3Lzx2mUdgs
+	 g++QtmA3hcAPcf9Dw4BSUYV1fYS8u7kwqkgW5TWC1hOdoE181g4RKtRg6KTqFqRGOSCj5
+	 BYUTQSeGCOZbzqPTsMGeHS18IiCDcc0ZAdOKakA/CbI1XqPhIRrKpcFzGjgCdGbHjQE64
+	 H2pFsnj1cPBqxrt8AYysU+JHYc3VMJoDk/YlzxwhnZ/m9dS/vz85qDTuEU8zklFX3LHnx
+	 T4lrC3ja9ZE9UswCIgPDL44/nAmp/LSmu6DVaq05mXfDZKG8X5/VW7LtBuUH3W+Aw2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2a3Ja2I6;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZaCGJ9+K;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DBB1606A32F;
-	Thu, 10 Dec 2026 14:42:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C471606A31A;
+	Thu, 10 Dec 2026 14:42:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2a3Ja2I6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE26C1F0092B;
-	Thu, 10 Dec 2026 14:42:48 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZaCGJ9+K
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F37D1F0092B;
+	Thu, 10 Dec 2026 14:42:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913769;
-	bh=REjAphqs6ERzPdOeVQr2rplor36TBmp8ASdr98rYtHc=;
+	s=korg; t=1796913772;
+	bh=jh6/MjLZmqsFVu9f9Hl89IPkHIcE+XbDjc5myxFiIZ4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=2a3Ja2I6a2DzLtK8o9hbV/tA0Rpa6is5OdoMOCLJhjYON6CPXcR3/KRTJ+Unx4aO2
-	 IL8Slnapa3MtzoQlyQTyfXKx3/xIHZij78FZDY0U6x8LeVE2a+ihp7G8JHI4gHr1O8
-	 axTb60XOlkj6QnROTFkRjihOTiDx4QG+rabADWcA=
+	b=ZaCGJ9+K+YqcYiCiX06bJ4uq5vf1Rx8j0qVQwuJiFR2bjR47EalUOd3cuPvCYRTuw
+	 knM2VYGE0ms/H8CwR91FjNQJw/mq0IR7UPREXRB/ewNeAa/VNk7BdDpJwfpg7NbE4r
+	 5m+rZB63+u3Re9NiI3UqLggPC8QXFaZmDi/n7aR0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>,
-	Chris Mason <mason@kernel.org>,
+	Jim Mattson <jmattson@google.com>,
 	Sean Christopherson <seanjc@google.com>,
 	Paolo Bonzini <pbonzini@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 030/592] KVM: Invalidate all GFN=>PFN caches when VM and/or its process is dying
-Date: Thu, 10 Dec 2026 14:31:41 +0100
-Message-ID: <20261210134033.077729408@linuxfoundation.org>
+Subject: [PATCH 6.12 031/592] x86/fpu: Bail early from guest XFD update if XFD isnt supported
+Date: Thu, 10 Dec 2026 14:31:42 +0100
+Message-ID: <20261210134033.106737342@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -72,128 +71,46 @@ Content-Transfer-Encoding: 8bit
 
 From: Sean Christopherson <seanjc@google.com>
 
-[ Upstream commit c4424cbaaf04f3d3113d838ef836529a533b390a ]
+[ Upstream commit 389bafa29e91827ee95127c40893e64295e4499f ]
 
-Invalidate all GPCs in kvm_flush_shadow_all(), i.e. when a VM or its owning
-process is dying, to ensure a GPC can't be used after the associated mm has
-exited, e.g. via a timer callback.  Take care to invalidate the caches
-before notifying arch code that memory has been reclaimed, as all in-flight
-accesses must complete before KVM SEV performs cache maintenance on the
-affected memory.
+As is, KVM allows userspace to set guest XFD to 0 even if XFD isn't
+supported; KVM unarguably shouldn't try to update guest XFD when the
+kernel doesn't support XFD/XSAVE, but fixing that flaw could potentially
+impact KVM's uABI.  Thus, ignore KVM-requested guest XFD updates if the
+kernel doesn't support XFD.
 
-  BUG: KASAN: use-after-free in kvm_xen_set_evtchn_fast+0x3fe/0xfd0 [kvm]
-  Write of size 8 at addr ffff88852702c800 by task swapper/4/0
-  CPU: 4 UID: 0 PID: 0 Comm: swapper/4 Not tainted 7.3.0-rc3-master-g587858367581-dirty-kasan #1 PREEMPT(lazy)
-  Hardware name: LENOVO 21HMCTO1WW/21HMCTO1WW, BIOS N3XET48W (1.23 ) 11/01/2023
-  Call Trace:
-   <IRQ>
-   dump_stack_lvl+0x91/0xf0
-   print_report+0xd1/0x630
-   kasan_report+0xf3/0x130
-   kasan_check_range+0x11c/0x200
-   __kasan_check_write+0x14/0x30
-   kvm_xen_set_evtchn_fast+0x3fe/0xfd0 [kvm]
-   xen_timer_callback+0x1eb/0x2b0 [kvm]
-   __hrtimer_run_queues+0x43e/0x8b0
-   hrtimer_interrupt+0x3aa/0xa00
-   __sysvec_apic_timer_interrupt+0xc1/0x3a0
-   sysvec_apic_timer_interrupt+0x8d/0xd0
-   </IRQ>
-   <TASK>
-   asm_sysvec_apic_timer_interrupt+0x1b/0x20
-  The buggy address belongs to the physical page:
-  page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x7965608db pfn:0x52702c
-  flags: 0x17ffffc0000000(node=0|zone=2|lastcpupid=0x1fffff)
-  raw: 0017ffffc0000000 ffffea0014864108 ffffea001c118e48 0000000000000000
-  raw: 00000007965608db 0000000000000000 00000000ffffffff 0000000000000000
-  page dumped because: kasan: bad access detected
+The current code is subtly fine and does not corrupt guest_fpu->fpstate
+by interpreting it as an xstate structure; xsave.header.xfeatures is
+modified if and only if xfd != 0, which KVM does reject.  Still, it's
+more defensive to return early and WARN if XFD is not set to 0.
 
-Alternatively, invalidate_all() could reuse invalidate_start(), but that'd
-require tweaking invalidate_start() to special case "all", as simply
-in 0=>ULONG_MAX is subtly misleading/wrong.  Because invalidate_start()
-takes an exclusive @end, using ULONG_MAX wouldn't strictly guarantee that
-all GPCs are invalidated.  That's somewhat of a moot point since GPCs only
-ever deal with user addresses and CONFIG_HAVE_KVM_PFNCACHE is only selected
-by x86, which guarantees ULONG_MAX is a kernel address.  But getting the
-logic "right" the first time is easy enough.
-
-Reusing invalidate_start() would also be suboptimal, as it requires taking
-the per-GPC lock twice.  That's extremely unlikely to matter in practice,
-but again, open coding invalidate_all() isn't complex, and avoids making
-invalidate_start() itself (slightly) more complex.
-
-Fixes: 982ed0de4753 ("KVM: Reinstate gfn_to_pfn_cache with invalidation support")
 Cc: stable@vger.kernel.org
-Reported-by: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
-Closes: https://lore.kernel.org/all/20261017193911.40182-1-amirmohammad.eftekhar@cispa.de
-Suggested-by: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
-Reported-by: Chris Mason <mason@kernel.org>
-Suggested-by: Chris Mason <mason@kernel.org>
+Reported-by: Jim Mattson <jmattson@google.com>
 Signed-off-by: Sean Christopherson <seanjc@google.com>
-Link: https://patch.msgid.link/20261120195742.55768-6-seanjc@google.com
+Link: https://patch.msgid.link/20261119001506.64568-2-seanjc@google.com
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- virt/kvm/kvm_main.c |  1 +
- virt/kvm/kvm_mm.h   |  2 ++
- virt/kvm/pfncache.c | 12 ++++++++++++
- 3 files changed, 15 insertions(+)
+ arch/x86/kernel/fpu/core.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/virt/kvm/kvm_main.c b/virt/kvm/kvm_main.c
-index 29c723a06f68a..e0d82b339006d 100644
---- a/virt/kvm/kvm_main.c
-+++ b/virt/kvm/kvm_main.c
-@@ -931,6 +931,7 @@ static void kvm_mmu_notifier_release(struct mmu_notifier *mn,
- 
- 	idx = srcu_read_lock(&kvm->srcu);
- 	kvm_arch_flush_shadow_all(kvm);
-+	gfn_to_pfn_cache_invalidate_all(kvm);
- 	kvm_arch_guest_memory_reclaimed(kvm);
- 	srcu_read_unlock(&kvm->srcu, idx);
- }
-diff --git a/virt/kvm/kvm_mm.h b/virt/kvm/kvm_mm.h
-index 92ec2bde65324..b21af4254e96c 100644
---- a/virt/kvm/kvm_mm.h
-+++ b/virt/kvm/kvm_mm.h
-@@ -30,12 +30,14 @@ kvm_pfn_t hva_to_pfn(unsigned long addr, bool atomic, bool interruptible,
- void gfn_to_pfn_cache_invalidate_start(struct kvm *kvm,
- 				       unsigned long start,
- 				       unsigned long end);
-+void gfn_to_pfn_cache_invalidate_all(struct kvm *kvm);
- #else
- static inline void gfn_to_pfn_cache_invalidate_start(struct kvm *kvm,
- 						     unsigned long start,
- 						     unsigned long end)
+diff --git a/arch/x86/kernel/fpu/core.c b/arch/x86/kernel/fpu/core.c
+index 7526b16887dcf..b8828bde39e93 100644
+--- a/arch/x86/kernel/fpu/core.c
++++ b/arch/x86/kernel/fpu/core.c
+@@ -296,6 +296,11 @@ void fpu_update_guest_xfd(struct fpu_guest *guest_fpu, u64 xfd)
  {
- }
-+static inline void gfn_to_pfn_cache_invalidate_all(struct kvm *kvm) { }
- #endif /* HAVE_KVM_PFNCACHE */
+ 	struct fpstate *fpstate = guest_fpu->fpstate;
  
- #ifdef CONFIG_KVM_PRIVATE_MEM
-diff --git a/virt/kvm/pfncache.c b/virt/kvm/pfncache.c
-index f0039efb9e1e3..cc3f6edf5c8a3 100644
---- a/virt/kvm/pfncache.c
-+++ b/virt/kvm/pfncache.c
-@@ -19,6 +19,18 @@
- 
- #include "kvm_mm.h"
- 
-+void gfn_to_pfn_cache_invalidate_all(struct kvm *kvm)
-+{
-+	struct gfn_to_pfn_cache *gpc;
-+
-+	guard(spinlock)(&kvm->gpc_lock);
-+
-+	list_for_each_entry(gpc, &kvm->gpc_list, list) {
-+		guard(write_lock_irq)(&gpc->lock);
-+		gpc->valid = false;
++	if (!cpu_feature_enabled(X86_FEATURE_XFD)) {
++		WARN_ON_ONCE(xfd);
++		return;
 +	}
-+}
 +
- /*
-  * MMU notifier 'invalidate_range_start' hook.
-  */
+ 	fpregs_lock();
+ 
+ 	/*
 -- 
 2.53.0
 
