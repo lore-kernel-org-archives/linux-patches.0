@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915645;
-	b=ST41u4YnBOYbbc5LFoIUETmNA+ULrZLIoZzZ3Irq7nfG4uu7bMxmyDSV5XXfdQuzC/gX
-	 pHabwUxfuiwbN4KCrzeY/FHGEfvGbxpP9dKxWmFzUYBps3xSt4LBFoo07XOBx8xIGYe72
-	 abWsafrZYeHwfzZGrLm6zkeip441D2RaFu/u1BCkoP+O6JHWngRB8JGYP8GbKQHTBgyZ3
-	 utl990cGGSY8pvpJLfRLAnEv7crsqZb7vHAi6J4VTVLUcdf8SpfdzhMOz2bAN/oqGGHky
-	 l9JdLC8C4a8qXBMVfp4pLNRCrBnDfhY/NShER0TSoUrvPsfTqDkgGjhKUYzceIoF2ow==
+	t=1796915648;
+	b=fsGvHbQVok53F6hbcM+U6uPdzh3XG7aVAUfyurM2upLfAqdvi+b1ogBP8KhY9Dur0Vx5
+	 7wsC8jlBulN8eDUqczMZ4yt8zM4TvjFg24q77IUz4xsWqHx3gCyalast1kwc5USCRNIuy
+	 JQjoXiBd7tg5M4Q5oxBz4mubBhqpZ6OfHIsnEKdSF4f6G0WweMmm7ateACTemcwO1BBnl
+	 ESoQtDsZwt6452OI7XJS8MwqJ5tRKTca8Un32LH7gXrA5j3493HYBxArkPTiGZ/sKVhJw
+	 GTUu4YPtudxmsnRREA010TpSWMrB42WVAipIHYH+Ve0Tm0VtUx5kyecOqRhMr5MiKOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915645;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915648;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=qu8V6G++tbcfESjORW0O53cMRg0aaNlr2ZzRMYu6rCU=;
-	b=zbE8TBcLNp2Ha5de2AsWczxMQgs9GMQ4P/j39yYNzCF8FPQgX0gDfcHSaHUuoiC5Rnwk
-	 rVxwOxbMvI7dyYSrfD5VtfFhc90Y5T9DaeBK2yHD4pxHCByKidzouo0+rKF4DMFH/V5s9
-	 j92E505660pcFPrVNyx6X6In30/Mwrdv4DDxKCRBlWaevD3Y3/IaIeSBZdLsggLm8zyQL
-	 gTvE3W+cZN6APCZ/Py/df8n4WA5bArc153+3yG0qHUufy9pSO4zC6+wk6/6P5rn/q9giL
-	 d4UyRsPc31hlp+yiVvR0nJuDcrPvk7yAVXToChT0GoCXO+E4nkEOerpFuyXsSLJPzzg==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=joY3mQntzZ8E6UCR6xkDZaOjuw/z63O4F/U3e0TzwXA=;
+	b=e+f2ZLO4kR7TGEtJWepv5U5PnIqazDuke+VEVKiHD+k9bfKzOBH6gemU5wKdYmWNsFmU
+	 QKKOmWjgZN0LNPlVLn4Uadhb4D0M96+se/4hxNkU0pnghJZrY5tuzw++2emevpQBm452f
+	 GIFPMcBQLJLHiHeVolag558TJsDBApkVdk2vnvwxHc7/eG5nXUDo7m7lcD0tXIx+kpmG+
+	 6AcQ4Et6naLYERbWcJzbxXaf4jGcRQFF/gpENh9oGyP+tgxuw4U0PYl2dMt2i1c52HKhg
+	 Tz23KoWF+NV03GSGNslGR5p8d9CHTxdHvfhUiypgWa72slGDZBDyS4O8/2cb2hL9wWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W7nq0k5t;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IaSc2z5O;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58C36606A31A;
-	Thu, 10 Dec 2026 15:14:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63C91606A31D;
+	Thu, 10 Dec 2026 15:14:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W7nq0k5t
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8FB11F0092B;
-	Thu, 10 Dec 2026 15:14:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IaSc2z5O
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 736C51F00936;
+	Thu, 10 Dec 2026 15:14:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915645;
-	bh=qu8V6G++tbcfESjORW0O53cMRg0aaNlr2ZzRMYu6rCU=;
+	s=korg; t=1796915648;
+	bh=joY3mQntzZ8E6UCR6xkDZaOjuw/z63O4F/U3e0TzwXA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=W7nq0k5tWOFoteMArHb+hw13qhs15+0gE1/lK2bgehz0TXJuz5x7H72vmqIWp4e+h
-	 j09hpA5xwrGoV2H0mg+hS1Wi50GduIoCtkWvUH91J1B0upbGpvFLH+T/DPgSPvqCWy
-	 mq1WH5G68A1gT/Rd4WZHZ8Ldulx961hTtBzkOrAM=
+	b=IaSc2z5O+mWDJ+rlT6lDZeGz/v49lUKdPs8hFQ56WavfYzb+uU/K5usWKki74CxsU
+	 pHnX+H3SzFappUYWLjIW4CnM2CWYzlJf/IOQPsil5TaGPtNY6uRlw2miSAc4sFUOi8
+	 DwdR6mps9I6mgrHJduVoigRG3VL/K8igHVc7xDgA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Fredric Cover <fredric.cover.lkernel@gmail.com>,
-	Paulo Alcantara <pc@manguebit.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 100/502] smb: client: convert path_consumed to mount charset units
-Date: Thu, 10 Dec 2026 14:34:08 +0100
-Message-ID: <20261210134025.857457253@linuxfoundation.org>
+	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
+	Breno Leitao <leitao@debian.org>
+Subject: [PATCH 6.6 109/502] bootconfig: Free the initrd memory used by bootconfig
+Date: Thu, 10 Dec 2026 14:34:17 +0100
+Message-ID: <20261210134026.101319430@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -62,152 +61,96 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.6-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Fredric Cover <fredric.cover.lkernel@gmail.com>
+From: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
-[ Upstream commit 3a191eec3627acd558640cf4092e9e337aa15291 ]
+commit 9ae84f30d74763bcee0dd8c2155c7dfeb135f5fa upstream.
 
-path_consumed in a DFS referral counts bytes of the canonical path,
-which is in the DFS cache charset (utf8). dfs_parse_target_referral()
-applies it as an offset into full_path, which is in the mount charset.
-When the mount charset is not utf8, each non-ASCII character in the
-consumed part that encodes longer in utf8 than in the mount charset
-makes the offset too large, so leading characters of the prefix path
-are dropped. For example, with iocharset=iso8859-1, mounting
-//srv/dfs/café é/sub yields the prefix "ub" instead of "sub" and the
-mount fails with -ENOENT. (A single accented character only worked
-because the offset happened to land after the delimiter.)
+get_boot_config_from_initrd() removes the bootconfig from the initrd by
+decrementing initrd_end in place. However, the whole initrd including
+the bootconfig is reserved, e.g. reserve_initrd_mem() reserves
+[initrd_start, PAGE_ALIGN(original initrd_end)), and do_populate_rootfs()
+frees it with free_initrd_mem(initrd_start, initrd_end). Thus the full
+pages in [PAGE_ALIGN(new initrd_end), PAGE_ALIGN(original initrd_end))
+are never freed. This leaks up to 8 pages for a 32KB bootconfig.
 
-Translate the count in parse_dfs_target(), where both strings are
-available, by matching path components: count the delimiters in the
-consumed part of the canonical path and find the same position in the
-mount charset path. Delimiters are ASCII in both and are not affected
-by remapping. If the consumed bytes are identical in both strings,
-which is the case for utf8 mounts and ASCII-only prefixes using the
-default backslash delimiter, the value is used unchanged.
+Save the original initrd_end in initrd_mem_end when trimming the
+bootconfig, and restore initrd_end before freeing the initrd memory.
+The bootconfig data has already been copied by xbc_init() at that point.
+The trimmed initrd_end is kept when the initrd is retained, so that
+/sys/firmware/initrd does not expose the bootconfig.
 
-This assumes the server reports PathConsumed on a component boundary;
-a translated value that ends mid-component is rounded up to the next
-boundary.
+Link: https://lore.kernel.org/all/179495926058.237695.12800083196053168375.stgit@devnote2/
 
-Tested against Samba on a KASAN kernel: with iocharset=iso8859-1, links
-with 0 to 3 accented characters followed by a tail, a two-level tail,
-an accented tail, a link in a subdirectory, and mapposix with an
-accented name; iso8859-15 and cp932 mounts; and iocharset=utf8
-controls. Not tested against Windows servers, with posixpaths, or with
-reserved characters under mapchars/mapposix.
-
-Signed-off-by: Fredric Cover <fredric.cover.lkernel@gmail.com>
+Fixes: de462e5f1071 ("bootconfig: Fix to remove bootconfig data from initrd while boot")
 Cc: stable@vger.kernel.org
-Signed-off-by: Paulo Alcantara <pc@manguebit.org>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Reviewed-by: Breno Leitao <leitao@debian.org>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/smb/client/dfs.c | 77 +++++++++++++++++++++++++++++++++++++++++++--
- 1 file changed, 74 insertions(+), 3 deletions(-)
+ include/linux/initrd.h |    2 ++
+ init/initramfs.c       |   10 ++++++++++
+ init/main.c            |    8 +++++++-
+ 3 files changed, 19 insertions(+), 1 deletion(-)
 
-diff --git a/fs/smb/client/dfs.c b/fs/smb/client/dfs.c
-index 47393988ddba6..7b14876b0c195 100644
---- a/fs/smb/client/dfs.c
-+++ b/fs/smb/client/dfs.c
-@@ -82,16 +82,87 @@ static void set_root_smb_session(struct cifs_mount_ctx *mnt_ctx)
- 	ctx->dfs_root_ses = ses;
+--- a/include/linux/initrd.h
++++ b/include/linux/initrd.h
+@@ -19,6 +19,8 @@ extern unsigned long initrd_start, initr
+ extern void free_initrd_mem(unsigned long, unsigned long);
+ 
+ #ifdef CONFIG_BLK_DEV_INITRD
++/* initrd_end before trailing data (e.g. bootconfig) was trimmed off */
++extern unsigned long initrd_mem_end;
+ extern void __init reserve_initrd_mem(void);
+ extern void wait_for_initramfs(void);
+ #else
+--- a/init/initramfs.c
++++ b/init/initramfs.c
+@@ -559,6 +559,7 @@ static char * __init unpack_to_rootfs(ch
  }
  
-+static bool dfs_is_delim(wchar_t c)
-+{
-+	return c == '/' || c == '\\';
-+}
-+
-+/*
-+ * @consumed counts bytes of the canonical (cache charset) path @cpath.
-+ * Return the matching byte offset in @fpath, which holds the same path in
-+ * the mount charset.  Offsets are matched by path component, since the
-+ * delimiters are ASCII in every charset and survive remapping.
-+ */
-+static int dfs_consumed_to_local(const struct nls_table *nls,
-+				 const char *cpath, const char *fpath,
-+				 int consumed)
-+{
-+	size_t clen = strlen(cpath), flen = strlen(fpath), off = 0;
-+	int ndelims = 0, seen = 0, i;
-+	bool ends_on_delim;
-+
-+	if (consumed < 0)
-+		return -EINVAL;
-+
-+	/* Identical bytes in both strings: units already agree */
-+	if ((size_t)consumed <= min(clen, flen) &&
-+	    !memcmp(cpath, fpath, consumed))
-+		return consumed;
-+
-+	if ((size_t)consumed > clen)
-+		consumed = clen;
-+
-+	for (i = 0; i < consumed; i++)
-+		if (dfs_is_delim(cpath[i]))
-+			ndelims++;
-+	ends_on_delim = consumed && dfs_is_delim(cpath[consumed - 1]);
-+
-+	while (off < flen) {
-+		wchar_t uni;
-+		int len;
-+
-+		len = nls->char2uni((const unsigned char *)fpath + off,
-+				    flen - off, &uni);
-+		if (len <= 0) {
-+			uni = (unsigned char)fpath[off];
-+			len = 1;
-+		}
-+		if (dfs_is_delim(uni)) {
-+			/* check if start of next component */
-+			if (!ends_on_delim && seen == ndelims)
-+				break;
-+			seen++;
-+			if (ends_on_delim && seen == ndelims) {
-+				/* just past the last consumed delimiter */
-+				off += len;
-+				break;
-+			}
-+		}
-+		off += len;
-+	}
-+	return off;
-+}
-+
- static inline int parse_dfs_target(struct smb3_fs_context *ctx,
- 				   struct dfs_ref_walk *rw,
- 				   struct dfs_info3_param *tgt)
+ static int __initdata do_retain_initrd;
++unsigned long initrd_mem_end __initdata;
+ 
+ static int __init retain_initrd_param(char *str)
  {
--	int rc;
- 	const char *fpath = ref_walk_fpath(rw) + 1;
-+	const char *cpath = ref_walk_path(rw) + 1;
-+	int rc;
+@@ -662,6 +663,15 @@ static bool __init kexec_free_initrd(voi
+ 		return false;
  
- 	rc = ref_walk_get_tgt(rw, tgt);
--	if (!rc)
--		rc = dfs_parse_target_referral(fpath, tgt, ctx);
-+	if (!rc) {
-+		struct dfs_info3_param local = *tgt;
-+		int off;
+ 	/*
++	 * The bootconfig loader trims the bootconfig off initrd_end. Restore
++	 * it to free the memory used by the bootconfig too, unless the initrd
++	 * is retained (which must not expose the bootconfig).
++	 */
++	if (!do_retain_initrd && initrd_start && initrd_end < initrd_mem_end)
++		initrd_end = initrd_mem_end;
++	initrd_mem_end = 0;
 +
-+		off = dfs_consumed_to_local(rw->mnt_ctx->cifs_sb->local_nls,
-+					    cpath, fpath, tgt->path_consumed);
-+		if (off < 0)
-+			return off;
-+		local.path_consumed = off;
-+		rc = dfs_parse_target_referral(fpath, &local, ctx);
-+	}
- 	return rc;
- }
++	/*
+ 	 * Initialize initrd memory region since the kexec boot does not do.
+ 	 */
+ 	memset((void *)initrd_start, 0, initrd_end - initrd_start);
+--- a/init/main.c
++++ b/init/main.c
+@@ -311,7 +311,13 @@ found:
+ 		return NULL;
+ 	}
  
--- 
-2.53.0
-
+-	/* Remove bootconfig from initramfs/initrd */
++	/*
++	 * Remove bootconfig from initramfs/initrd. Since the initrd memory
++	 * (including the bootconfig) is freed with initrd_end, save the
++	 * original end to free the whole region later.
++	 */
++	if (!initrd_mem_end)
++		initrd_mem_end = initrd_end;
+ 	initrd_end = (unsigned long)data;
+ 	if (_size)
+ 		*_size = size;
 
 
