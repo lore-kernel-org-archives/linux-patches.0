@@ -1,51 +1,71 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913458;
-	b=VZGvCFhk33Id6aXIwm+OmyAJDDee6a6GSas6pt97gh3jcF1VOuFi2kMBaB3CbDUV8lck
-	 NZhLhSRwX8CPEExONJFBIrmE3o86WXh849TkvIbQXq/bKQKgc8y6wC/eSUuulYYK0f7vl
-	 eF3UR4SRfytZ+0IFZaTo8mbCLFT+N2Hw2HJ5Sy9YZyPF7fqEFiTYZsmONhtH5pRUe/J+G
-	 kly6/xqKnho6SBpV8bNNCm4KIxoHGhJWyQPtO5CSD1DJVEKwk4WcM3d9li4/enWzQ0eYr
-	 GiOGXVAgeEO78plBBKtGM+yYtv3kLgOtEwRRjcqi+oV3F+/Y1eYH2ysBZI1JqkHGL1Q==
+	t=1796913461;
+	b=JKyCDqdo4nh0lZJJo1z9oIgWdAytxuikBhET1ctsVyQadv4l6nXFDWjGdMl3Q4oah6lM
+	 N7lcfjRWA1QDVRwTsfCDQW15EfyvNNrTvU9JJTrua7wwmOKPZel5vIlqthqyICRRw7XmT
+	 W677H+g1wBCFq0SSpyeHkc4GMO/QzLKp6idiYoHvmRuXxRBDAer5dx3KzECazLTLeO3fb
+	 BrjisV6gMzffHlxc52W7Wh3jrB1ENLWCTceNvYdTW0bnTlEoMxOPKffMnYVufhr4ArmGf
+	 dkDzSyWK6IoeHoVI/oX8ubkYT7g687lY3AUF/uP4I5nrg38d/0Ptwpq7lCjocT37diw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913458;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913461;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Ajo2uz7NU0kMZtiCgXBIm15pczxRTJMI5mFCb/1hox0=;
-	b=rzA90g6Zgh6QzYV2NhpZZ46thVTGZRQ3ahgcqyZLTVuZXXQvv5kVygcnexOPlah5/bpu
-	 hNLQZeU4dVEw9IV83R4zC0I8RJtQy8YYaITv/SdoQQ67Vdb2n/JNU8btI5GV4RLzLvhCn
-	 VhhzZW3TKFUpaTsU8lasR0xovyywtVLaso+hjddmESy6bg4xLNiL9+w06yEavKHUOqpRg
-	 3hWtYbz48/RpF2ByK89koFjaiIiHI38I4xAuPFN/+A5s547vIn04X9HyQO7HhDwqHImzL
-	 B1kTHkP39nm4FccDm1LjZBEbFaiLdpp/8M0+npqdfIKrcEuRGmMIFQ8KowMGHdbuRiQ==
+	bh=v1pYQ457bW8WQODJm7vXTxHPQJTTdYqJZF9rZHsEhAk=;
+	b=1yklmNqpoVeiEOSAmyTXkPrbiu/xfobZZKz/QzAm6Uxk4lA8tteGSWdL5gO/PhDAtjxn
+	 smZ9zMvdu/2oXPw8e1XVKFbtnlBRBRzSMOgj8ijUZXbQ66OT8y7SLl6QhArDxqqHnrBfJ
+	 2P5ONFETZnf4f5+N/U71Yjk31Y72+Fm6MDdXrFRQXObEd7WK3ZoBrSWuQepV137mpNtk2
+	 j+mMq2fMaRV86FMLydJuBoxMlkhJE2e66+xWR8WlbRVGjJNi4TqnahKWTVA1CDBtJrXSO
+	 Ntkn9wWgRbekWvvIo9bnR5FvpFGL+zDtDxEib64bwlBts7GdNu9jHxFxN51nYLIN7nA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EOGwvDBT;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ol3vTRts;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69A8D606A325;
-	Thu, 10 Dec 2026 14:37:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 559B1606A329;
+	Thu, 10 Dec 2026 14:37:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EOGwvDBT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C08731F00936;
-	Thu, 10 Dec 2026 14:37:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ol3vTRts
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 737111F00936;
+	Thu, 10 Dec 2026 14:37:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913458;
-	bh=Ajo2uz7NU0kMZtiCgXBIm15pczxRTJMI5mFCb/1hox0=;
+	s=korg; t=1796913461;
+	bh=v1pYQ457bW8WQODJm7vXTxHPQJTTdYqJZF9rZHsEhAk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EOGwvDBTREKu8it0KHiJ8wTq9nx5l3jVzmgpW4xySyotyW3TE8NzCdVnV+9/Vcho4
-	 tXpMU3Tt2m+odyADEwTBK49p9ti1JkJk/scHlTLXP4ZKQXij5JTuLqfmIatzIZrgJZ
-	 Wy3PNd5QDg4yoFQukuipyNGOCtZwDx8zSy6sopPA=
+	b=ol3vTRtsqd/PkQSJXCN58LKxpTc8VoZbKdcrwLsOAFMcud4u6xJE7ZZfsnSTgawV1
+	 nO2PV0hqHjm/udMtIS0kDoUTx2b/zMf+UPjR9e8HT5lrYAUU7zEb+p7TbxOcKr6uq4
+	 iuzX3wtBrsacUE31thhlzlsIVu3eerpMpE2geHg8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	David Carlier <devnexen@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>
-Subject: [PATCH 6.18 477/588] tracing/filters: Fix glob matching on zero size string fields
-Date: Thu, 10 Dec 2026 14:39:09 +0100
-Message-ID: <20261210134044.054404212@linuxfoundation.org>
+	Shivank Garg <shivankg@amd.com>,
+	"David Hildenbrand (Arm)" <david@kernel.org>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Huang Ying <ying.huang@linux.alibaba.com>,
+	Zi Yan <ziy@nvidia.com>,
+	SJ Park <sj@kernel.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Alistair Popple <apopple@nvidia.com>,
+	Byungchul Park <byungchul@sk.com>,
+	Dev Jain <dev.jain@arm.com>,
+	Gregory Price <gourry@gourry.net>,
+	Joshua Hahn <joshua.hahnjy@gmail.com>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Matthew Brost <matthew.brost@intel.com>,
+	Michal Hocko <mhocko@suse.com>,
+	Mike Rapoport <rppt@kernel.org>,
+	Rakie Kim <rakie.kim@sk.com>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18 504/588] mm/migrate: use migrate_info field instead of private
+Date: Thu, 10 Dec 2026 14:39:36 +0100
+Message-ID: <20261210134044.759427716@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -67,43 +87,110 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: David Carlier <devnexen@gmail.com>
+From: Shivank Garg <shivankg@amd.com>
 
-commit 83d6d1287410333dccad24573cbfb1c99b260e44 upstream.
+[ Upstream commit 3dd5a633a0941eb818d4647e1f904252ca028dc6 ]
 
-The "buf" field of the ftrace print event is a char[] of size zero,
-and filter_pred_string() passes that size as the length. The regex
-callbacks take a zero length as a NUL-terminated string of unknown
-length, but since regex_match_glob() was switched to glob_match_len()
-it treats it as an empty string, so a glob never matches:
+Add an unsigned long migrate_info member to the struct folio union and use
+it to store migration state (anon_vma pointer and FOLIO_WAS_* markers)
+instead of using folio->private.  While at it, switch to bitwise OR.
 
-  # echo 'snapshot if buf ~ "st*r*"' > events/ftrace/print/trigger
-  # echo start > trace_marker
+No functional change.
 
-Use glob_match() when the length is zero.
-
-Cc: stable@vger.kernel.org
-Fixes: 0a6070839b1e ("tracing: Prevent out-of-bounds read in glob matching")
-Link: https://patch.msgid.link/20261126215220.1205315-1-devnexen@gmail.com
-Signed-off-by: David Carlier <devnexen@gmail.com>
-Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
+[rdunlap@infradead.org: add missing kernel-doc for @migrate_info]
+  Link: https://lore.kernel.org/20260717022146.1290242-1-rdunlap@infradead.org
+Link: https://lore.kernel.org/20260701-migrate-cleanups-prep-v2-3-d9e8f17130b1@amd.com
+Signed-off-by: Shivank Garg <shivankg@amd.com>
+Suggested-by: David Hildenbrand (Arm) <david@kernel.org>
+Reviewed-by: Jonathan Cameron <jic23@kernel.org>
+Acked-by: David Hildenbrand (Arm) <david@kernel.org>
+Reviewed-by: Huang Ying <ying.huang@linux.alibaba.com>
+Acked-by: Zi Yan <ziy@nvidia.com>
+Reviewed-by: SJ Park <sj@kernel.org>
+Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
+Cc: Alistair Popple <apopple@nvidia.com>
+Cc: Byungchul Park <byungchul@sk.com>
+Cc: Dev Jain <dev.jain@arm.com>
+Cc: Gregory Price <gourry@gourry.net>
+Cc: Joshua Hahn <joshua.hahnjy@gmail.com>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: Matthew Brost <matthew.brost@intel.com>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Rakie Kim <rakie.kim@sk.com>
+Cc: Suren Baghdasaryan <surenb@google.com>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Stable-dep-of: 51fdc28d3465 ("mm/migrate: allocate destination folios before locking a batch")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/trace/trace_events_filter.c |    4 ++++
- 1 file changed, 4 insertions(+)
+ include/linux/mm_types.h |    3 +++
+ mm/migrate.c             |   14 +++++++-------
+ 2 files changed, 10 insertions(+), 7 deletions(-)
 
---- a/kernel/trace/trace_events_filter.c
-+++ b/kernel/trace/trace_events_filter.c
-@@ -1100,6 +1100,10 @@ static int regex_match_end_dynstr(char *
- 
- static int regex_match_glob(char *str, struct regex *r, int len)
- {
-+	/* Zero is reserved for a NUL-terminated string of unknown length. */
-+	if (!len)
-+		return glob_match(r->pattern, str);
-+
- 	return glob_match_len(r->pattern, str, len) ? 1 : 0;
+--- a/include/linux/mm_types.h
++++ b/include/linux/mm_types.h
+@@ -343,6 +343,8 @@ typedef unsigned short mm_id_t;
+  *    dax_associate_entry.
+  * @private: Filesystem per-folio data (see folio_attach_private()).
+  * @swap: Used for swp_entry_t if folio_test_swapcache().
++ * @migrate_info: Stores migration state (anon_vma pointer and
++ *    FOLIO_WAS_* markers).
+  * @_mapcount: Do not access this member directly.  Use folio_mapcount() to
+  *    find out how many times this folio is mapped by userspace.
+  * @_refcount: Do not access this member directly.  Use folio_ref_count()
+@@ -402,6 +404,7 @@ struct folio {
+ 			union {
+ 				void *private;
+ 				swp_entry_t swap;
++				unsigned long migrate_info;
+ 			};
+ 			atomic_t _mapcount;
+ 			atomic_t _refcount;
+--- a/mm/migrate.c
++++ b/mm/migrate.c
+@@ -1145,7 +1145,7 @@ static int move_to_new_folio(struct foli
  }
  
+ /*
+- * To record some information during migration, we use unused private
++ * To record some information during migration, we use the migrate_info
+  * field of struct folio of the newly allocated destination folio.
+  * This is safe because nobody is using it except us.
+  */
+@@ -1158,17 +1158,17 @@ enum {
+ static void __migrate_folio_record(struct folio *dst,
+ 		int old_folio_state, struct anon_vma *anon_vma)
+ {
+-	dst->private = (void *)anon_vma + old_folio_state;
++	dst->migrate_info = (unsigned long)anon_vma | old_folio_state;
+ }
+ 
+ static void __migrate_folio_extract(struct folio *dst,
+ 		int *old_folio_state, struct anon_vma **anon_vmap)
+ {
+-	unsigned long private = (unsigned long)dst->private;
++	unsigned long info = dst->migrate_info;
+ 
+-	*anon_vmap = (struct anon_vma *)(private & ~FOLIO_OLD_STATES);
+-	*old_folio_state = private & FOLIO_OLD_STATES;
+-	dst->private = NULL;
++	*anon_vmap = (struct anon_vma *)(info & ~FOLIO_OLD_STATES);
++	*old_folio_state = info & FOLIO_OLD_STATES;
++	dst->migrate_info = 0;
+ }
+ 
+ /* Restore the source folio to the original state upon failure */
+@@ -1232,7 +1232,7 @@ static int migrate_folio_unmap(new_folio
+ 		return -ENOMEM;
+ 	*dstp = dst;
+ 
+-	dst->private = NULL;
++	dst->migrate_info = 0;
+ 
+ 	if (!folio_trylock(src)) {
+ 		if (mode == MIGRATE_ASYNC)
 
 
