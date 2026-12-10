@@ -1,52 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913869;
-	b=UfkR9VwyS97G0CL/HRFdSEImNdfhItR//8M3ETivRd995VamjvLv9ahiTThiiC93LPuY
-	 9XMHmYHc24XyARm3+CvnO6OXmHR1qHsb5iBWZpldbnjLjyOgg7VoSsSGO6oaNJCWylAvz
-	 gRaGPr3hgcStRZLQJJOLaL/FA/MK+Hh8jEp/9kx0dezNioQlPpJLtrRp4sZH+nlik33uW
-	 Dm/bJ89P8k3Qw6rRMyyl48xlf6aIWoqeD8lqN5fmT9RVp3AN1eYYEE+0BMBslxcKM+GMe
-	 SDmJQcbqROvTqwGznF6p9PY6UaBAw3AtspxMTYqrrFDQfRpZ+qs0yqcJpjMqmZx7L3A==
+	t=1796913872;
+	b=2AYGWUwh+MjFpF40xXoo1r/mzDwifMvTQ4eNHk/7DNPMsDNdJvr17XUoa66Us6eJRJcR
+	 mpvkFyQtAsuXdA0ATe7AvUKvGJaK4C1VMQ1HtQZRE1r1nhVquAPscRrcgEpyWp+1BPAQJ
+	 XIT9OH93aU5qNEs2+amzkNMrx5OBvNX2KTqo+cckIxRmQ5Yb+NG6fRa4rkvu4cAKQ2XyQ
+	 IlHulsDBRhDcgWLtYQdZVc+aOd6dGpom2m0iBQHespHrpBkhtjVW/7uzcOvU1zdkEZdXC
+	 qkYEUwSLUoIErzSjnK6cOGd4tGI7okx8kA376GBbEAXuiCQu4n7Je5uhB1zJE0PuAXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913869;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913872;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=qlBahg4ylTyoksxUH0Uc48nhUMBI2aE4YNjm459omU4=;
-	b=zwxi0aHXtpoBR5s4VY5fl4oUX54EUM4ZaVPX2pVrz4bngEjaCbD52yJ3cf+LDYMNnWiH
-	 98cgKZH+oFbobyRCbYW/puUyw/uSmhBol4XVusYUIFeobUqAfUfQixiyyZmaKqYaloJWs
-	 sU1M+bAHmHT/VHWotMzp6MT4ceoz/4qeyViylnf0Hba+QOJg3VmUnFBAqsfaz6U5SpoQq
-	 /cQFuuksdoXIqhiynyqxkbx1NPv5bwiDriKCP10V/95/o/qwQhihAIpidtAwulm0vRWQQ
-	 d3SXp7/WABiL3RDnxH/inhfLXle0CygtMadKejWAs46OasXWO4Dfx91/tgkrhl0Msbw==
+	bh=kJXklNLQ9MEj3gn/SMlSLRhbkNu/k+YZyRAZLzTq6wE=;
+	b=i13czc89n7S8/oLgNDW+2hhnIWR8uRrt76TrzXQn6oGPnYs1XWC33hz/Gie5CwjXp3N4
+	 zbqTzlNzUmCwgzjOt3kB3TFIIxh1isaV0m9MGFPK6ujXj2BWR3i5Voq2ojc21XEPOl/Et
+	 cE9+Qr8ckAaWGaMF0S6L0rOubevLQcUBRWqNqPh7ePLC117B0kyEk7xxZAIMZ2OzWEVuD
+	 /L6w4MchrlGdF8UUp99i7TJm1uorN0dqcorjUWH1zIisBEmZmro3aGyEItu/roZYLiA/K
+	 UJ2hoBWoN6xZrkv8OFqFI+0DLuiT2z+l7e6ckr/uRhdiW/Uv/8pJZx7SbE+feFoUzuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YZm53TMT;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tSQByBwX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57DD5606A32F;
-	Thu, 10 Dec 2026 14:44:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A095606A31D;
+	Thu, 10 Dec 2026 14:44:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YZm53TMT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE4DB1F00936;
-	Thu, 10 Dec 2026 14:44:28 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tSQByBwX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 794321F00A04;
+	Thu, 10 Dec 2026 14:44:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913869;
-	bh=qlBahg4ylTyoksxUH0Uc48nhUMBI2aE4YNjm459omU4=;
+	s=korg; t=1796913872;
+	bh=kJXklNLQ9MEj3gn/SMlSLRhbkNu/k+YZyRAZLzTq6wE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YZm53TMTPFsYn2qt/Cn34uNcC/9nenWJ8CGo5bWbGs1p2qSvdIk+L5b6VC7N2LTDB
-	 Tm6bEQxe0lu3TtIP/TsfWR3lWB6YJEveaOkhmcBpTtl+Rj6NXKbaDJAZnw2BpDPoZ8
-	 3HCC1Sg7382yZHlCBVeLkUJ/DbzD+a2uYkys0/hc=
+	b=tSQByBwXILPeXpyPm94GfZvnE0H+f5ZYPynI62Brjf5qdD9VcHceWK+hraPBvSnhe
+	 D2lKcs8se5H6dIk7khTab+tRSrbOWCWSjYZJKB54lLNN7UK0UiWOFcv/dAqKEuV0lm
+	 lgV5n28VSsOFxxQiDEJ+z9OtscUqkS/WVMDbxtug=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	David Hildenbrand <david@kernel.org>,
+	Ye Liu <ye.liu@linux.dev>,
+	Zi Yan <ziy@nvidia.com>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ye Liu <liuye@kylinos.cn>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 066/592] KVM: arm64: vgic: Linearise AP list pruning process
-Date: Thu, 10 Dec 2026 14:32:17 +0100
-Message-ID: <20261210134034.065570450@linuxfoundation.org>
+Subject: [PATCH 6.12 067/592] mm/huge_memory: prevent losing PG_waiters in __split_folio_to_order()
+Date: Thu, 10 Dec 2026 14:32:18 +0100
+Message-ID: <20261210134034.094881654@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -68,234 +72,197 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Marc Zyngier <maz@kernel.org>
+From: Zi Yan <ziy@nvidia.com>
 
-commit 504fa43c028d491fd772eb9c264d56bd68a75460 upstream.
+[ Upstream commit 7183af7f01c839ecef87840a90c0d8c5843f37d7 ]
 
-The algorithm used to prune IRQs sitting in the AP list has a quadratic
-complexity, as any concurrent change in the list results in a restart of
-the processing. The locking is also rather complicated, as we have to
-take the locks for both source and target vcpus, plus the per-irq lock.
+__split_folio_to_order() calls prep_compound_page() on each new head page
+to create a compound page after clear_compound_head(). prep_compound_page()
+uses non atomic __SetPageHead(). It is mostly OK, since the folio is locked
+and frozen and no one else is supposed to modify the folio's flags.
 
-While this has served us well so far, people are finding new and amusing
-ways to abuse the locking and perform a DoS on the host. Not fun.
+However, code calling migration_entry_wait() can reach the folio by PFN,
+then access its flags. It is because softleaf_entry_wait_on_locked() used
+by migration_entry_wait() sets PG_waiters concurrently without taking a
+reference and the frozen refcount during split cannot block it. Meanwhile,
+__SetPageHead() does a plain read and write, so PG_waiters atomically set
+by softleaf_entry_wait_on_locked() will be lost if the set happens after
+__SetPageHead()'s read and before its write.
 
-Instead, switch to a linear approach where potentially moved IRQs are
-taken off the AP list and then dispatched onto their new targets. This
-simplifies the locking (only one vcpu lock at any given time), and only
-the interrupts that have been changed during that process are evaluated
-again. This allows the pruning process to converge much quicker.
+One example code interleaving:
 
-[maz: locking/freeing adapted to the older code base]
-Signed-off-by: Marc Zyngier <maz@kernel.org>
-Reviewed-by: Oliver Upton <oupton@kernel.org>
+CPU0: __split_folio_to_order(new_order>0)  CPU1: do_swap_page()
+
+1. clear_compound_head(new_head)
+   new_head->compound_info = 0
+   (page_folio(new_head) == new_head now)
+
+                                           2. migration_entry_wait()
+                                             softleaf_to_folio(entry)
+                                             page_folio() -> new_head
+                                             (not the old head any more)
+
+3. prep_compound_page(new_head, new_order)
+     __SetPageHead(new_head)
+       tmp = new_head->flags.f  <-- load; PG_waiters == 0 in tmp
+
+                                           4. folio_set_waiters(new_head)
+                                             set_bit(PG_waiters, &flags.f)
+                                             enqueue on waitqueue, sleep
+
+5.     new_head->flags.f = tmp | (1UL << PG_head)
+       <-- store; overwrites step 4, PG_waiters == 0 again
+
+Later, folio_unlock(new_folio) sees no PG_waiters, skips folio_wake_bit(),
+and CPU1 can remain blocked indefinitely.
+
+Fix it by setting PG_head along with other flags in new_folio->flags before
+smp_wmb() and clear_compound_head(). The remaining compound page metadata
+is set after clear_compound_head(). In that way, after
+clear_compound_head() makes new_folio visible, nothing overwrites the
+PG_waiters from softleaf_entry_wait_on_locked() by modifying
+new_folio->flags non-atomically.
+
+While at it, use data_race() to suppress the KCSAN issue reported by Ye
+Liu's patch (the second Closes) on reading folio->flags in
+__split_folio_to_order().
+
+Suggested-by: Kiryl Shutsemau <kas@kernel.org>
+Reported-by: David Hildenbrand <david@kernel.org>
+Closes: https://lore.kernel.org/all/DMHE8BEEER1H.2BIY52NXATPIA@nvidia.com/
+Reported-by: Ye Liu <ye.liu@linux.dev>
+Closes: https://lore.kernel.org/all/20261029-data_race_huge_mem-v1-1-112e331291c1@linux.dev/
+Fixes: c010d47f107f6 ("mm: thp: split huge page to any lower order pages")
 Cc: stable@vger.kernel.org
+Signed-off-by: Zi Yan <ziy@nvidia.com>
+Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
+Reviewed-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
+Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+Reviewed-by: Ye Liu <liuye@kylinos.cn>
+Link: https://patch.msgid.link/20261110-fix-split_folio_to_order-race-v4-1-cc5042f33408@nvidia.com
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+[ sashal: Replaced prep_compound_page() with __prep_compound_page() in __split_huge_page_tail() (no __split_folio_to_order() here), using plain unsigned long flags and migration_entry_wait() in comments. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/arm64/kvm/vgic/vgic.c | 156 +++++++++++++++++++------------------
- 1 file changed, 80 insertions(+), 76 deletions(-)
+ mm/huge_memory.c | 32 ++++++++++++++++++++++++++++----
+ mm/internal.h    |  1 +
+ mm/page_alloc.c  | 17 +++++++++++++++--
+ 3 files changed, 44 insertions(+), 6 deletions(-)
 
-diff --git a/arch/arm64/kvm/vgic/vgic.c b/arch/arm64/kvm/vgic/vgic.c
-index 967d8111642cf..16818433dc112 100644
---- a/arch/arm64/kvm/vgic/vgic.c
-+++ b/arch/arm64/kvm/vgic/vgic.c
-@@ -608,6 +608,26 @@ int kvm_vgic_set_owner(struct kvm_vcpu *vcpu, unsigned int intid, void *owner)
- 	return ret;
+diff --git a/mm/huge_memory.c b/mm/huge_memory.c
+index 6d5a615107a80..5648ea00d94fa 100644
+--- a/mm/huge_memory.c
++++ b/mm/huge_memory.c
+@@ -3226,6 +3226,7 @@ static void __split_huge_page_tail(struct folio *folio, int tail,
+ 	 * Don't pass it around before clear_compound_head().
+ 	 */
+ 	struct folio *new_folio = (struct folio *)page_tail;
++	unsigned long new_flags;
+ 
+ 	VM_BUG_ON_PAGE(atomic_read(&page_tail->_mapcount) != -1, page_tail);
+ 
+@@ -3242,8 +3243,15 @@ static void __split_huge_page_tail(struct folio *folio, int tail,
+ 	 * unreferenced sub-pages of an anonymous THP: we can simply drop
+ 	 * PG_anon_exclusive (-> PG_mappedtodisk) for these here.
+ 	 */
+-	page_tail->flags &= ~PAGE_FLAGS_CHECK_AT_PREP;
+-	page_tail->flags |= (head->flags &
++	new_flags = page_tail->flags & ~PAGE_FLAGS_CHECK_AT_PREP;
++	/*
++	 * data_race() is used because folio->flags is only read here,
++	 * but a reference-less writer can still write to it, e.g.,
++	 * PG_waiters update from migration_entry_wait().
++	 * The flag is not transferred to new_flags as it is
++	 * folio specific, so it is not lost.
++	 */
++	new_flags |= data_race(head->flags) &
+ 			((1L << PG_referenced) |
+ 			 (1L << PG_swapbacked) |
+ 			 (1L << PG_swapcache) |
+@@ -3260,7 +3268,19 @@ static void __split_huge_page_tail(struct folio *folio, int tail,
+ 			 (1L << PG_arch_3) |
+ #endif
+ 			 (1L << PG_dirty) |
+-			 LRU_GEN_MASK | LRU_REFS_MASK));
++			 LRU_GEN_MASK | LRU_REFS_MASK);
++
++	/*
++	 * Set PG_head before smp_wmb() and clear_compound_head().
++	 * After clear_compound_head() marks page_tail as a folio of its
++	 * own, page_tail->flags must not be modified by plain RMWs.
++	 * A plain RMW can cause a loss of atomic PG_* updates from
++	 * a reference-less writer, e.g., setting PG_waiters via
++	 * migration_entry_wait().
++	 */
++	if (new_order)
++		new_flags |= 1L << PG_head;
++	WRITE_ONCE(page_tail->flags, new_flags);
+ 
+ 	/* ->mapping in first and second tail page is replaced by other uses */
+ 	VM_BUG_ON_PAGE(tail > 2 && page_tail->mapping != TAIL_MAPPING,
+@@ -3290,7 +3310,11 @@ static void __split_huge_page_tail(struct folio *folio, int tail,
+ 	 */
+ 	clear_compound_head(page_tail);
+ 	if (new_order) {
+-		prep_compound_page(page_tail, new_order);
++		/*
++		 * PG_head is set above, so only set up the remaining
++		 * metadata on head page and tail pages.
++		 */
++		__prep_compound_page(page_tail, new_order);
+ 		folio_set_large_rmappable(new_folio);
+ 	}
+ 
+diff --git a/mm/internal.h b/mm/internal.h
+index 0cb49d2a51025..11f108f6d024e 100644
+--- a/mm/internal.h
++++ b/mm/internal.h
+@@ -729,6 +729,7 @@ static inline void prep_compound_tail(struct page *head, int tail_idx)
+ }
+ 
+ extern void prep_compound_page(struct page *page, unsigned int order);
++void __prep_compound_page(struct page *page, unsigned int order);
+ 
+ void post_alloc_hook(struct page *page, unsigned int order, gfp_t gfp_flags);
+ extern bool free_pages_prepare(struct page *page, unsigned int order);
+diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+index f3383313d6d80..4cc138ca61dd8 100644
+--- a/mm/page_alloc.c
++++ b/mm/page_alloc.c
+@@ -590,18 +590,31 @@ static inline bool pcp_allowed_order(unsigned int order)
+  * This usage means that zero-order pages may not be compound.
+  */
+ 
+-void prep_compound_page(struct page *page, unsigned int order)
++/*
++ * Set up the metadata on head page and tail pages.
++ * Caller must set PG_head before this.
++ */
++void __prep_compound_page(struct page *page, unsigned int order)
+ {
+ 	int i;
+ 	int nr_pages = 1 << order;
+ 
+-	__SetPageHead(page);
+ 	for (i = 1; i < nr_pages; i++)
+ 		prep_compound_tail(page, i);
+ 
+ 	prep_compound_head(page, order);
  }
  
 +/*
-+ * This helper checks the target *and* does the laundry, nuking the irq off
-+ * the ap_list when necessary, and doing the refcount drop on LPIs. -ENOENT
-+ * is returned when LPI release is warranted.
++ * PG_head is set non-atomically. It should be used when no one else can modify
++ * @page's flags.
 + */
-+static struct kvm_vcpu *vgic_predict_target(struct kvm *kvm, struct vgic_irq *irq)
++void prep_compound_page(struct page *page, unsigned int order)
 +{
-+	struct kvm_vcpu *target;
-+
-+	lockdep_assert_held(&irq->irq_lock);
-+
-+	target = vgic_target_oracle(irq);
-+	if (!target) {
-+		list_del(&irq->ap_list);
-+		irq->vcpu = NULL;
-+	}
-+
-+	return target;
++	__SetPageHead(page);
++	__prep_compound_page(page, order);
 +}
 +
- /**
-  * vgic_prune_ap_list - Remove non-relevant interrupts from the list
-  *
-@@ -619,109 +639,93 @@ int kvm_vgic_set_owner(struct kvm_vcpu *vcpu, unsigned int intid, void *owner)
- static void vgic_prune_ap_list(struct kvm_vcpu *vcpu)
+ static inline void set_buddy_order(struct page *page, unsigned int order)
  {
- 	struct vgic_cpu *vgic_cpu = &vcpu->arch.vgic_cpu;
-+	DECLARE_BITMAP(pend_map, VGIC_V3_MAX_CPUS) = {};
-+	DECLARE_BITMAP(kick_map, VGIC_V3_MAX_CPUS) = {};
-+	struct kvm_vcpu *irq_target;
- 	struct vgic_irq *irq, *tmp;
-+	LIST_HEAD(culling_list);
-+	int i;
- 
- 	DEBUG_SPINLOCK_BUG_ON(!irqs_disabled());
- 
--retry:
- 	raw_spin_lock(&vgic_cpu->ap_list_lock);
- 
- 	list_for_each_entry_safe(irq, tmp, &vgic_cpu->ap_list_head, ap_list) {
--		struct kvm_vcpu *target_vcpu, *vcpuA, *vcpuB;
--		bool target_vcpu_needs_kick = false;
--
- 		raw_spin_lock(&irq->irq_lock);
--
- 		BUG_ON(vcpu != irq->vcpu);
- 
--		target_vcpu = vgic_target_oracle(irq);
--
--		if (!target_vcpu) {
--			/*
--			 * We don't need to process this interrupt any
--			 * further, move it off the list.
--			 */
--			list_del(&irq->ap_list);
--			irq->vcpu = NULL;
--			raw_spin_unlock(&irq->irq_lock);
--
--			/*
--			 * This vgic_put_irq call matches the
--			 * vgic_get_irq_kref in vgic_queue_irq_unlock,
--			 * where we added the LPI to the ap_list. As
--			 * we remove the irq from the list, we drop
--			 * also drop the refcount.
--			 */
--			vgic_put_irq(vcpu->kvm, irq);
--			continue;
--		}
--
--		if (target_vcpu == vcpu) {
--			/* We're on the right CPU */
-+		/*
-+		 * We skip the processing of an irq in a few cases:
-+		 * - the irq is on the correct target: nothing to do.
-+		 * - the target is NULL: vgic_predict_target() will have
-+		 *   culled the irq from the ap_list.
-+		 * - we get an error back: the LPI has been deleted.
-+		 */
-+		irq_target = vgic_predict_target(vcpu->kvm, irq);
-+		if (irq_target == vcpu || IS_ERR_OR_NULL(irq_target)) {
- 			raw_spin_unlock(&irq->irq_lock);
-+			if (!irq_target)
-+				vgic_put_irq(vcpu->kvm, irq);
- 			continue;
- 		}
- 
- 		/*
--		 * This interrupt looks like it has to be migrated,
--		 * make sure it is kept alive while locks are dropped.
-+		 * Snapshot the vcpus to visit (more may be added later),
-+		 * and move the IRQ onto the culling list.
- 		 */
--		vgic_get_irq_kref(irq);
--
-+		__set_bit(irq_target->vcpu_id, pend_map);
-+		list_move_tail(&irq->ap_list, &culling_list);
- 		raw_spin_unlock(&irq->irq_lock);
--		raw_spin_unlock(&vgic_cpu->ap_list_lock);
--
--		/*
--		 * Ensure locking order by always locking the smallest
--		 * ID first.
--		 */
--		if (vcpu->vcpu_id < target_vcpu->vcpu_id) {
--			vcpuA = vcpu;
--			vcpuB = target_vcpu;
--		} else {
--			vcpuA = target_vcpu;
--			vcpuB = vcpu;
--		}
-+	}
- 
--		raw_spin_lock(&vcpuA->arch.vgic_cpu.ap_list_lock);
--		raw_spin_lock_nested(&vcpuB->arch.vgic_cpu.ap_list_lock,
--				      SINGLE_DEPTH_NESTING);
--		raw_spin_lock(&irq->irq_lock);
-+	raw_spin_unlock(&vgic_cpu->ap_list_lock);
- 
--		/*
--		 * If the interrupt is still ours and its affinity has
--		 * been preserved, move it around. Otherwise, it means
--		 * things have changed while the interrupt was unlocked
--		 * (it may even have been taken off the list with its
--		 * affinity left untouched), and we need to replay this.
--		 *
--		 * In all cases, we cannot trust the list not to have
--		 * changed, so we restart from the beginning.
--		 */
--		if (irq->vcpu == vcpu && target_vcpu == vgic_target_oracle(irq)) {
--			struct vgic_cpu *new_cpu = &target_vcpu->arch.vgic_cpu;
-+retry:
-+	BUG_ON(bitmap_empty(pend_map, VGIC_V3_MAX_CPUS) != list_empty(&culling_list));
- 
--			list_del(&irq->ap_list);
--			irq->vcpu = target_vcpu;
--			list_add_tail(&irq->ap_list, &new_cpu->ap_list_head);
--			target_vcpu_needs_kick = true;
--		}
-+	for_each_set_bit(i, pend_map, VGIC_V3_MAX_CPUS) {
-+		struct kvm_vcpu *target = kvm_get_vcpu_by_id(vcpu->kvm, i);
- 
--		raw_spin_unlock(&irq->irq_lock);
--		raw_spin_unlock(&vcpuB->arch.vgic_cpu.ap_list_lock);
--		raw_spin_unlock(&vcpuA->arch.vgic_cpu.ap_list_lock);
-+		guard(raw_spinlock)(&target->arch.vgic_cpu.ap_list_lock);
- 
--		vgic_put_irq(vcpu->kvm, irq);
-+		list_for_each_entry_safe(irq, tmp, &culling_list, ap_list) {
-+			raw_spin_lock(&irq->irq_lock);
- 
--		if (target_vcpu_needs_kick) {
--			kvm_make_request(KVM_REQ_IRQ_PENDING, target_vcpu);
--			kvm_vcpu_kick(target_vcpu);
-+			/*
-+			 * Check again, now that we hold all the locks.  If
-+			 * the irq has been moved again, leave it for later.
-+			 */
-+			irq_target = vgic_predict_target(vcpu->kvm, irq);
-+			if (IS_ERR_OR_NULL(irq_target)) {
-+				raw_spin_unlock(&irq->irq_lock);
-+				vgic_put_irq(vcpu->kvm, irq);
-+				continue;
-+			}
-+			/* Catch a potential affinity change */
-+			if (irq_target != target) {
-+				raw_spin_unlock(&irq->irq_lock);
-+				__set_bit(irq_target->vcpu_id, pend_map);
-+				continue;
-+			}
-+
-+			irq->vcpu = target;
-+			list_move_tail(&irq->ap_list, &target->arch.vgic_cpu.ap_list_head);
-+			__set_bit(target->vcpu_id, kick_map);
-+			raw_spin_unlock(&irq->irq_lock);
- 		}
- 
--		goto retry;
-+		__clear_bit(i, pend_map);
- 	}
- 
--	raw_spin_unlock(&vgic_cpu->ap_list_lock);
-+	/* Leftovers? Same player shoot again! */
-+	if (unlikely(!list_empty(&culling_list)))
-+		goto retry;
-+
-+	for_each_set_bit(i, kick_map, VGIC_V3_MAX_CPUS) {
-+		irq_target = kvm_get_vcpu_by_id(vcpu->kvm, i);
-+		kvm_make_request(KVM_REQ_IRQ_PENDING, irq_target);
-+		kvm_vcpu_kick(irq_target);
-+	}
- }
- 
- static inline void vgic_fold_lr_state(struct kvm_vcpu *vcpu)
+ 	set_page_private(page, order);
 -- 
 2.53.0
 
