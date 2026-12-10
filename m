@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911462;
-	b=3QLCZ4dewW6+ttJ7OmV1jj8Xh5B1pKqnXmIUCTB2YIdODxQ7NJnUvQnNdwVuT6VYQtK2
-	 sCR62usdlQ02h5u4WJFkvQEDulkFDQJ7UqanmHF1BLdE/ZtsEzuJ//1HLZT0GCUkLuhvn
-	 hBlgYGtO9cNKdqm3TyIvzEbyh0hsqOOCYxDgT2BzgVpXNcVLJcza2ZxjmARonb8rGN2Tm
-	 3ENFrDK6NOM5w+EZYnMjsG5x0Wm/+ZGIRwszP8bo6zVVjoCBASmPAe4GHUD6kC1R5AL1l
-	 DCVhQ4jImktIfu19O2ZFcTJ+DxPBLpLXFaRVa1G9ik7x6OvnEIxNiIeSOvS14uk7rmg==
+	t=1796911465;
+	b=VQh4l2xLGXjNPiSU+AUrIG+jm1rzkRtZlD21q0UQla188FgNabpQPCu6wv+EqnTjyw8l
+	 chbk9sQxfKL6ZNBz5ZXGLGqE0mWSF0yFmX2aQMoF7ZVqYoXSEoF4gVjZQwuI92kCkD7Z3
+	 jgUwFPnvvSwhJ5p+gszRKcQG4hhzNhZLOEZWCFg9xIzOUJz4RV4PNa0xgqx8JZlVDlvSa
+	 4hfYLi+U3Of3Ayr+3qqqGGgnENHA3XFGCX41EvYAoFnrZzIlpj0mcTrPs/s5GaCMYZYV6
+	 b51rPerPPyYmEr/OUnB6pm4/2nhVkDmnTMUHwA+68R9d9+WrmxGxu5IqVK9AGoYRJyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911462;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911465;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=6qoLv37pGt1G4fsg4t5D3/f6lMhfp4leykdTaSWhEaE=;
-	b=JFVqTjNbq7LzsiBAeQI8Wk6tDNwutjOZFGj4DH6TD2s+9NDyeOfTInu3wMtqM8W537Ux
-	 7c40A+SHwOVi1iYziSYcp/UBCpVccNWnSAlRyOHuGUBrIMWUmHGzlWUiHp+NNQHdgc1Gf
-	 5Rzp330wL06A/sVOibgToONCnCDpV/VqD8+cqN9acsmn6jLCfpLdJfNQrMlLwFJxrqAfZ
-	 ESV8aPN0o9AvwMgQe/nv7q3627uY4MJxZGw7ZHuzpUEUwYlU2Y8VCYEfhTpEsQNYJdn9t
-	 NuMQwO2jIprTORuGTbohRo6c9HcvVH4km4mTUAbk9vW2LSSYmFlYsDxc6SV/T1V8CPg==
+	bh=y5QNPZwDnqQoFYIOyC6cNydjdxrwRB6ybkkuFT3HyP0=;
+	b=Sy9EUFctMsZNaTNA9j5QwxT1ykN3an1vMlL/ITfqlx1v4gpF3WYgKLfs9iLttXIROdNM
+	 9Ub+4tOjNVaAQEzEFjpi7fBRcxSiS95ns+R8m2Ys+DJ2ME74s+FQJGSIENDpDxUd6AYry
+	 mK0Vdl2qXnPx7uho8O/WZRYHWRkdcFSdiY4/L9RNHNZSpUHRh3YAKjFoMpSO4Zowdfbrd
+	 NJ4DpVruXMg6v05kpAqDevUb3dsDZ2w03z0hvVZpYEfibvyx2qfm/dpkCnvDKK3CBhlQ0
+	 Sb+6LGp3BK2yhk6N0eIFlFj3rnVNF7BwnRNHLcrqVkEV0hwcADj1S/EeunLcbcT7i0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ub8tg0lu;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Mn02nVMg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83CC8606A31A;
-	Thu, 10 Dec 2026 14:04:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63BED606A31D;
+	Thu, 10 Dec 2026 14:04:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ub8tg0lu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B41A1F00936;
-	Thu, 10 Dec 2026 14:04:21 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Mn02nVMg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75D681F00936;
+	Thu, 10 Dec 2026 14:04:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911462;
-	bh=6qoLv37pGt1G4fsg4t5D3/f6lMhfp4leykdTaSWhEaE=;
+	s=korg; t=1796911465;
+	bh=y5QNPZwDnqQoFYIOyC6cNydjdxrwRB6ybkkuFT3HyP0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ub8tg0lubIqwkVGOiZxmsdZJJ6OU70WlVEEcAvhgXXXXwgQNTCCLUjwZNYCZMV79f
-	 41F76s2Bdoi19f9dKfFqqbxRaEivlwcConTbP63TGlnBiNPMyZQwO5QMGCxd6Ykq1c
-	 MID09WV2CeyBmkQIK+g43VSmZK+R0xAB5CCYs224=
+	b=Mn02nVMgrp5tHIuFZM/tvxnmBNIshl+K5FKR7p+kTUiWfe7hqgmYeXK48oyQa+IpI
+	 KEwT/3XgodIpikv16nKslEt4wkLSlj+kfoneFZo4WY4BonEacZCLlXsRFGrMdYsDdI
+	 +iUfEjUe3IdzuDi+W+W0kRZ4VRBAcql45WvNK0k8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	David Yang <mmyangfl@gmail.com>,
-	Guenter Roeck <linux@roeck-us.net>
-Subject: [PATCH 7.3 474/509] watchdog: sp805: re-enable the clock in the restart handler
-Date: Thu, 10 Dec 2026 14:40:21 +0100
-Message-ID: <20261210134035.925012388@linuxfoundation.org>
+	Matt Turner <mattst88@gmail.com>,
+	Helge Deller <deller@gmx.de>
+Subject: [PATCH 7.3 475/509] parisc: Let RCU watch interrupts taken from idle
+Date: Thu, 10 Dec 2026 14:40:22 +0100
+Message-ID: <20261210134035.952211742@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -67,77 +67,72 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: David Yang <mmyangfl@gmail.com>
+From: Matt Turner <mattst88@gmail.com>
 
-commit 53047bfedfb81a190c90c9b6b1713e770adc03cf upstream.
+commit 3bcf3b48cf5642d018e06f50debbc6625f81d7ac upstream.
 
-wdt_restart() fail to reboot the system if the watchdog counter clock
-was previously disabled: If userspace cleanly stops the watchdog, the
-core calls wdt_disable() which disables wdt->clk. No reset comes.
+Commit 73cb4a2d8d7e ("parisc: Use irq_enter_rcu() to fix warning at
+kernel/context_tracking.c:367") switched do_cpu_irq_mask() from
+irq_enter() to irq_enter_rcu() to silence a lockdep_assert_irqs_disabled()
+in ct_irq_enter(). The irq_*_rcu() variants assume that the caller has
+already told RCU about the interrupt, which nothing on parisc does. An
+interrupt taken from the idle loop, where RCU is not watching, then runs
+its handlers with RCU still not watching:
 
-Re-enable the clock in it as in npcm_wdt. The watchdog .restart()
-callback runs in atomic context: get the clock with
-devm_clk_get_optional_prepared() at probe time and keep it prepared for
-the lifetime of the driver, so the restart handler only needs
-clk_enable(), which is safe in atomic context.
+  RCU not watching for tracepoint
+  WARNING: include/trace/events/lock.h:68 at lock_release+0x428/0x708, CPU#3: swapper/3/0
+  ...
+  Backtrace:
+   ktime_get_update_offsets_now+0xf4/0x408
+   hrtimer_run_queues+0xd0/0x2e4
+   update_process_times+0xb0/0x2ac
+   tick_periodic+0xac/0x284
+   tick_handle_periodic+0x80/0x150
+   timer_interrupt+0xc0/0xd8
+   __handle_irq_event_percpu+0x10c/0x95c
+   handle_irq_event_percpu+0x34/0xc8
+   handle_percpu_irq+0x10c/0x154
+   generic_handle_irq+0x64/0xb0
+   call_on_stack+0x18/0x24
+   execute_on_irq_stack+0xd4/0x100
+   do_cpu_irq_mask+0x408/0x5c8
+   intr_return+0x0/0xc
+  hardirqs last  enabled at (112229): do_idle+0x158/0x584
 
-Link: https://lore.kernel.org/r/20260911031916.A8E051F000FF@smtp.kernel.org
-Fixes: 6c5c0d48b686 ("watchdog: sp805: add restart handler")
-Cc: stable@vger.kernel.org
-Signed-off-by: David Yang <mmyangfl@gmail.com>
-Link: https://patch.msgid.link/20261121204528.2435533-1-mmyangfl@gmail.com
-Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+That assertion fired only because lockdep did not know that interrupts
+are disabled on entry to do_cpu_irq_mask(). Commit a739c9192173
+("parisc: irq: Trace hardirq state in do_cpu_irq_mask()") fixed that by
+calling trace_hardirqs_off() first, so go back to irq_enter() and
+irq_exit().
+
+Fixes: 73cb4a2d8d7e ("parisc: Use irq_enter_rcu() to fix warning at kernel/context_tracking.c:367")
+Cc: stable@vger.kernel.org # v6.9+
+Signed-off-by: Matt Turner <mattst88@gmail.com>
+Signed-off-by: Helge Deller <deller@gmx.de>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/watchdog/sp805_wdt.c |   17 ++++++++++++++---
- 1 file changed, 14 insertions(+), 3 deletions(-)
+ arch/parisc/kernel/irq.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
---- a/drivers/watchdog/sp805_wdt.c
-+++ b/drivers/watchdog/sp805_wdt.c
-@@ -138,6 +138,13 @@ wdt_restart(struct watchdog_device *wdd,
- {
- 	struct sp805_wdt *wdt = watchdog_get_drvdata(wdd);
+--- a/arch/parisc/kernel/irq.c
++++ b/arch/parisc/kernel/irq.c
+@@ -498,7 +498,7 @@ asmlinkage void do_cpu_irq_mask(struct p
  
-+	/*
-+	 * For reset, we start the WDT clock and leave it running.
-+	 * The clock was prepared at probe time; only clk_enable() is
-+	 * safe in this atomic (restart notifier) context.
-+	 */
-+	clk_enable(wdt->clk);
-+
- 	writel_relaxed(UNLOCK, wdt->base + WDTLOCK);
- 	writel_relaxed(0, wdt->base + WDTCONTROL);
- 	writel_relaxed(0, wdt->base + WDTLOAD);
-@@ -156,7 +163,7 @@ static int wdt_config(struct watchdog_de
+ 	old_regs = set_irq_regs(regs);
+ 	trace_hardirqs_off();
+-	irq_enter_rcu();
++	irq_enter();
  
- 	if (!ping) {
+ 	eirr_val = mfctl(23) & cpu_eiem & per_cpu(local_ack_eiem, cpu);
+ 	if (!eirr_val)
+@@ -533,7 +533,7 @@ asmlinkage void do_cpu_irq_mask(struct p
+ #endif /* CONFIG_IRQSTACKS */
  
--		ret = clk_prepare_enable(wdt->clk);
-+		ret = clk_enable(wdt->clk);
- 		if (ret) {
- 			dev_err(&wdt->adev->dev, "clock enable fail");
- 			return ret;
-@@ -208,7 +215,7 @@ static int wdt_disable(struct watchdog_d
- 	readl_relaxed(wdt->base + WDTLOCK);
- 	spin_unlock(&wdt->lock);
- 
--	clk_disable_unprepare(wdt->clk);
-+	clk_disable(wdt->clk);
- 
- 	return 0;
- }
-@@ -253,7 +260,11 @@ sp805_wdt_probe(struct amba_device *adev
- 	 */
- 	device_property_read_u64(&adev->dev, "clock-frequency", &rate);
- 
--	wdt->clk = devm_clk_get_optional(&adev->dev, NULL);
-+	/*
-+	 * Keep the clock prepared for the lifetime of the driver:
-+	 * wdt_restart() runs in atomic context and may only call clk_enable().
-+	 */
-+	wdt->clk = devm_clk_get_optional_prepared(&adev->dev, NULL);
- 	if (IS_ERR(wdt->clk))
- 		return dev_err_probe(&adev->dev, PTR_ERR(wdt->clk), "Clock not found\n");
- 
+  out:
+-	irq_exit_rcu();
++	irq_exit();
+ 	set_irq_regs(old_regs);
+ 	if (!irqs_disabled_flags(regs->gr[0]))
+ 		trace_hardirqs_on();
 
 
