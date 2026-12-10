@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915945;
-	b=gxJbXwZj07Q2xEJWSAyFlmK1LL2V0W70vrhQPoGv+gkA84jg1rUDT1SUsmIIfUC5hQdG
-	 ui83rXbVZ77Hr8v9Hk2SEmC0HFffpdWniGgVNBoDxY4K8HkN22wuw7OcNv/OtimRVuzFs
-	 BwewS+OV8aGzsRTlQ+4acxWW1VLSyD4JecsIm2xMRIf5odKAy2SiJwfjl/56voTeb72du
-	 C+AWVxffFUliXqloMEtDixXsMWzuM0mMK62BTPb0dmN9q/DUMENrdsXx3MJqWSmi9xB7e
-	 iw2Xks1kEitOH0g5h6oEz/hJtOEbqRZnp8dmQRKRpQ446xknz0GkqNPxdd1Xz6lw5Hw==
+	t=1796915948;
+	b=dzALkKqYlNfDdEbN2/xsUR1mbpQYk7rZNNAZvAPhtIb6ikOOmcZq8nsPWqG8uM4q2vHn
+	 aLYPS8E05WJaFUX22uPWo+4pqxh7X4OkGqLx2nOGYMe3zcFKBAvnpNRDPyX502RLsly6a
+	 wEJ8z33RoDYkT9tyO4tNq5t75Ieudvx04VesYIc3Rj62ba9la7LWOfDonWokoANdyvh1Y
+	 a6GCjZheWWqZOdvH+x+rY7c+wtFOjModNxFgyjs+m3Bt8+r0iEBqlEWpsNqDRtn9KM+rt
+	 ov5HQFmEmGyPxRbXPu1ewDpabbkbrAuetRkhAE9lj8WAzGPdH4YZE4wK81QBahTO5Tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915945;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915948;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=RWs/1QRb8U/8tZNpIxU3q0ebQAlZ/L1rIQcoC+R3aTs=;
-	b=5dlSaxV/45K2JMyTk+G+5ShjVmThkJBuPwGj8HD8IRG+A+iy6dhpxQ+oMdjZmWBpJUlk
-	 bLeNtD5WPbjOMoDgoLe0MDfPF87hdd4dp1ziAZfCYp+ctFt+YzhaoSmm9o8lcKlQ0Pf2a
-	 bY6w+UT+V3eJiCMwP0Mpg1w2MZ/jM3nfbyZrnKtdZ+X45raeig9JrBZjxFU2MQCQkqaeL
-	 Jc1fg+fmYSP3jtJUzSRdcWVWrRjO19ZhNT8VqFNudpEr1AaTn4bJ24zR+i8Ktavt2H9oa
-	 7q+yF14iOpRdaVuZTmKRI5sJv+DZfZvMEchtxTknloQmS/ntWfBv1ct+RBu1xgbszWg==
+	bh=E1vkrCC1A2gbOcU7SFU+bHC3chJkgajRt+ZHx3w+nio=;
+	b=sPHE/UArIMJ2lCI5hkISdgzKpC7ub81m56Atp2qgybmTwaP8vGryQN3YPcRdwqAE1Sg2
+	 G8Z42wCXs3eC8j28WLvmrfUQINki9YNoPx4qKHovwfUk0XVbJPs5TrTB+oQucUvnE2QYm
+	 JZ2u85G8sKHPv6wGhYUClXulGHRPNcve+nWcBdRdzuOQRG4x0d6qYopmZsCxidpfyWePX
+	 mRbKPZrQ4EwcpO1tHqWw2XeFAoCetgF5D47NLCpzR4UA19JvBRY8ibDnnyfdZAjXy33Za
+	 DY80mmh7GlR+kvGKPTxjfaAtw1dVZE6OGux40909Rgib2lndGWKXn/tigoAZfnQGsDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lYQ5xaNl;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="cO/etFqr";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A60EA606A325;
-	Thu, 10 Dec 2026 15:19:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D207606A31A;
+	Thu, 10 Dec 2026 15:19:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lYQ5xaNl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5CE91F00936;
-	Thu, 10 Dec 2026 15:19:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cO/etFqr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A03481F00936;
+	Thu, 10 Dec 2026 15:19:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915945;
-	bh=RWs/1QRb8U/8tZNpIxU3q0ebQAlZ/L1rIQcoC+R3aTs=;
+	s=korg; t=1796915948;
+	bh=E1vkrCC1A2gbOcU7SFU+bHC3chJkgajRt+ZHx3w+nio=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lYQ5xaNl6SoywWvUHrk5RspA2qTivlrxTXYVP93296aaA8C+x5l6H+A90aaxmqQhl
-	 ng2RjU9WPEjs/auIaMOa598YsJW7xgfoi3BPmC10EARGOgobNlNyZx3mYZoRHc3sSn
-	 QTKOXF9xrs87XIYmEXOka2JsYVls0eN54jHDV9IQ=
+	b=cO/etFqrqVSbGDQM2/HoXg85qHSM/WEiu4+TpddrwNjLk9ONiOotA/7KGfckZBLcm
+	 qHr/HVI/kCZ5W9oghBjcovGMniTkkeMTXY8fURrlzo7sEx/eZNqQbx0dO3pFfT6k1d
+	 TcBGjt1PRqJWOipN1lEa+F1iRJ0z2OpPiiLh3dAc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Fengnan Chang <changfengnan@bytedance.com>,
-	Christoph Hellwig <hch@lst.de>,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Guenter Roeck <linux@roeck-us.net>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 208/502] iomap: disable I/O polling when direct I/O must wait
-Date: Thu, 10 Dec 2026 14:35:56 +0100
-Message-ID: <20261210134028.729861377@linuxfoundation.org>
+Subject: [PATCH 6.6 209/502] watchdog: ebc-c384_wdt: Set .owner = THIS_MODULE in watchdog_ops
+Date: Thu, 10 Dec 2026 14:35:57 +0100
+Message-ID: <20261210134028.757750789@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -69,59 +68,41 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Fengnan Chang <changfengnan@bytedance.com>
+From: Ian Rogers <irogers@google.com>
 
-[ Upstream commit a302736c8c0a9311280ee6b354eb10776bf68f2d ]
+[ Upstream commit b00c038c67ae4b3ca4446f64fba32f9342748157 ]
 
-With IOMAP_DIO_FORCE_WAIT, __iomap_dio_rw() waits for the bios of an
-asynchronous kiocb in the submission path. That wait does not poll, and
-the caller, such as io_uring, cannot poll before __iomap_dio_rw()
-returns.
+watchdog_open() calls try_module_get(wdd->ops->owner) to prevent the
+watchdog driver module from being unloaded while /dev/watchdog is open,
+and watchdog_release() calls module_put(wdd->ops->owner). Because
+try_module_get(NULL) succeeds without incrementing any module reference
+count, omitting .owner = THIS_MODULE allows the module to be unloaded
+while the watchdog character device is open.
 
-Such writes usually do not poll, because a mapping that needs
-completion work clears IOCB_HIPRI. But IOCB_HIPRI is only cleared once
-that mapping is reached, and a bio for an earlier mapping may already
-have been submitted as polled.
+Set .owner = THIS_MODULE in ebc_c384_wdt_ops, found with Clang's
+require_explicit_initialization attribute.
 
-For example, an ext4 unaligned write that covers a written block
-followed by an unwritten block needs sub-block zeroing, so ext4 passes
-IOMAP_DIO_FORCE_WAIT. The bio for the written block is submitted as
-polled, and the task then waits for it without polling. On a poll
-queue the write stalls until the request times out; NVMe then reaps
-the completion from its timeout handler, after 30 seconds by default.
-
-Like synchronous kiocbs, do not poll the bios if the caller will wait
-for them: clear IOCB_HIPRI before submitting any bio.
-
-Reproduced with an io_uring IOPOLL write of 4 KiB at offset 2 KiB to
-such an ext4 file on a null_blk device with poll queues: the write
-failed with -ETIMEDOUT after the request timeout. With this change it
-completes and reads back correctly.
-
-Fixes: 9650b453a3d4 ("block: ignore RWF_HIPRI hint for sync dio")
-Signed-off-by: Fengnan Chang <changfengnan@bytedance.com>
-Link: https://patch.msgid.link/20261201034922.203226-1-changfengnan@bytedance.com
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Fixes: c36a483d8007 ("watchdog: Add watchdog timer support for the WinSystems EBC-C384")
+Signed-off-by: Ian Rogers <irogers@google.com>
+Link: https://patch.msgid.link/20261130225410.98349-4-irogers@google.com
+Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/iomap/direct-io.c | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/watchdog/ebc-c384_wdt.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/fs/iomap/direct-io.c b/fs/iomap/direct-io.c
-index 0a82c69e360fe..363fe33de97ba 100644
---- a/fs/iomap/direct-io.c
-+++ b/fs/iomap/direct-io.c
-@@ -591,6 +591,9 @@ __iomap_dio_rw(struct kiocb *iocb, struct iov_iter *iter,
- 	dio->submit.iter = iter;
- 	dio->submit.waiter = current;
+diff --git a/drivers/watchdog/ebc-c384_wdt.c b/drivers/watchdog/ebc-c384_wdt.c
+index 8ef4b0df3855f..94826112b8c5c 100644
+--- a/drivers/watchdog/ebc-c384_wdt.c
++++ b/drivers/watchdog/ebc-c384_wdt.c
+@@ -77,6 +77,7 @@ static int ebc_c384_wdt_set_timeout(struct watchdog_device *wdev, unsigned t)
+ }
  
-+	if (wait_for_completion)
-+		iocb->ki_flags &= ~IOCB_HIPRI;
-+
- 	if (iocb->ki_flags & IOCB_NOWAIT)
- 		iomi.flags |= IOMAP_NOWAIT;
- 
+ static const struct watchdog_ops ebc_c384_wdt_ops = {
++	.owner = THIS_MODULE,
+ 	.start = ebc_c384_wdt_start,
+ 	.stop = ebc_c384_wdt_stop,
+ 	.set_timeout = ebc_c384_wdt_set_timeout
 -- 
 2.53.0
 
