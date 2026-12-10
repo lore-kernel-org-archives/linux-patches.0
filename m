@@ -1,52 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911953;
-	b=OzAwj2teNcYQjyezUDJrL/bd4kXZ+QjrQPDdBNN8NowENY8u6NQl0LqVYvcyTzmqTFqv
-	 d1TwYudqFdWqmfFVjCygdWd/GispaIOCtaJY/90MnB/scTMXFC/iKY9qrLhnbK7XGGbId
-	 GpPDzRtjh0+4e3aJmn/HTyYDBWGPC/3Za8D5xIZTdXmjojM/HOExzMp41fZlApm4SNgF2
-	 ygNEys1q5UcBJEmAOJqqtjdVCFGnzdM/XF0wnx+No3491Q+dkjnb75tiAlYasJ8AFGEwG
-	 wx0N5PWRMe9kJJnV+1AA0SY+Jo7aMrxBzqVtUxp8G2IkEPIfjhBtJQPl15FMsPDYRAg==
+	t=1796911956;
+	b=ItxP+0u4Yp+QvB5VCwi8k4mckF/Sky+3hgMlX/16Wv71rWrJDAgMj6sWId3UFxQitMFc
+	 wsNAnhsPODHak0pBZYoYUDHAfbt54cBxzRd3eiumjk9SDDgPgBC+TNvvSyaz0hMtAVUyy
+	 3tKJGFYSXVDXUhgI64E+jfMCOHFNWryVS14lpxNmIN/8j8YIqXKJ8PSjf4zrsSOV4Z5uw
+	 l1pTrmFPR2bNnjB/6JY7JZmVucZWd7R89HfkcABERllUQnSZutq/RuGMbiAZ9TNRSudRe
+	 z2tPN/xh4faia3fn3DpY1wA9o5Gmg3ry57v3LxddzmndaFBZ6lrV6FEozU9UPKb2O+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911953;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911956;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=YndinqGqJCo8/Rx2nbsSVZu8/LoDjmnwuSfMOJ2nd80=;
-	b=QGgSXQ4Wz4RezE0j9duZqMZmjqngPht9bqA/rj0iSRqnsLN44TTneyH4SdGpML3xRYIS
-	 aZ1jWB3GdqpGmKn88TctSTrwoQwOEaYNMr1zWacOQk1gMG6KSOf0e3Zt+18pxTMZA3zuO
-	 CcPbWZ79ChXVS8GWQe7mvVnLKZGgUigFOj9DoR1N243OB1uKJnQYrKYCkd/VqRJwq+KUO
-	 4MFx+KAbhvjsdwaurak3Clyx3ObAdmW2QzPy/atWjyiZls9xPoGG2bb8fXaZUDIJBpCKY
-	 AHusUARxVi0qD5BPWg8eOoXwEJPYb1YpFZdpqWmewGn2amu0tUAmEMX359jBQAIidoA==
+	bh=j5FiD0F4CyxKz/e530ixQygoSrTarmOHUYPVnt8mW6Y=;
+	b=PIW+KAoay27RB+SZOT6r++HTTVCNzmS8Cp0McDyju0FFXHncZs15NaNPVpWvzchngHCC
+	 nzQwo7LbvK/jCDNLDbBf4Nc0Jgvlfnxq7DgMi+cwSMHEkgNR8wSFUXV16J4WIO2rVm+30
+	 yCaefaqnO9x5qPF0TBdfrtC2ZwEsTASBK52VP3La5C2ghoFzkzlg5ohMetq+4MUCV+Wgw
+	 JQxRZ13dgpNQmBZrz/2qIUXt+8HkdzymYNyoBWg9Wpqnn0GXWFLrSXsFAWRO/p2H9/Em1
+	 ZXfdooypYrDBNGW+v6K6hOvg3rBMQOVTdZ+IdhMxWNjZQm1tBf6mnzjFHJN19XYWaIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wRbAgfec;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Z6aqC0bb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A020606A330;
-	Thu, 10 Dec 2026 14:12:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6124B606A682;
+	Thu, 10 Dec 2026 14:12:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wRbAgfec
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A502B1F0092B;
-	Thu, 10 Dec 2026 14:12:32 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Z6aqC0bb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 745C51F00936;
+	Thu, 10 Dec 2026 14:12:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911953;
-	bh=YndinqGqJCo8/Rx2nbsSVZu8/LoDjmnwuSfMOJ2nd80=;
+	s=korg; t=1796911956;
+	bh=j5FiD0F4CyxKz/e530ixQygoSrTarmOHUYPVnt8mW6Y=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=wRbAgfecIhu6ozt+bESF3y6PqJwXQOLrVcA8DlQKG4snbAoNyXSd8N7pa/0DZMAB0
-	 h8/GKYEgvXjzgORaGwtK3ONncGUvo9yuTVQDS3kdiSssZoytsropzYk5/f4EDLAe+b
-	 n5701NrivxD8jY3U/DifWF3Jt5YA+vH6KxuCUJao=
+	b=Z6aqC0bbz6qIcRfKqWfAlxiEyORkjs5jb5au120IRMM6f4eIjIugPQrcWIbtJYmCd
+	 ZcdVGCtV5kKxgKP75Pr/LzpdVgAhYotP8ytUHKUpBa+f323vN8hAW2BnYHj6ad2MBJ
+	 5LHgW6rEPiFVaJqCFvZZ1dUAy4DxUOILjKq8Jo1U=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Aleksa Sarai <cyphar@cyphar.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>
-Subject: [PATCH 6.18 103/588] namespace: allow bind mounts of ephemeral procfs files again
-Date: Thu, 10 Dec 2026 14:32:55 +0100
-Message-ID: <20261210134034.721080167@linuxfoundation.org>
+	Sashiko <sashiko-bot@kernel.org>,
+	Chris Mason <mason@kernel.org>,
+	Michal Hocko <mhocko@suse.com>,
+	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+	Bradley Morgan <bradley.morgan@linux.dev>,
+	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
+	"David Hildenbrand (Arm)" <david@kernel.org>
+Subject: [PATCH 6.18 104/588] fork: clear p->mm when copy_process() fails
+Date: Thu, 10 Dec 2026 14:32:56 +0100
+Message-ID: <20261210134034.745682520@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -68,129 +72,94 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Christian Brauner <brauner@kernel.org>
+From: Chris Mason <mason@kernel.org>
 
-commit aad0a8ec0312234fb5d52598399c5cb7a2ad1a3b upstream.
+commit dab101c9414da2c0efed8b8db07ba79d88fe2fbe upstream.
 
-Commit 75f4197f1e11 ("dcache: don't put a mountpoint on a dentry that's
-being removed") made d_set_mounted() refuse dentries that dont_mount()
-was called on. I overlooked that procfs calls dont_mount() on the files
-in /proc/<pid>/{fd,fdinfo,map_files} and below /proc/<pid>/net when it
-creates them and that attach_recursive_mnt() makes a mountpoint out of
-the root of every source in case it goes beneath a mount. So
-bind-mounting one of these files fails with ENOENT now. libpathrs does
-that in its tests, e.g., by bind-mounting /proc/1/fd/0 over
-/proc/self/exe.
+When copy_process() fails after copy_mm(), the error path drops the mm
+reference but leaves p->mm set. Perf and BPF can still reach the
+task, and take a reference on the already freed mm through get_task_mm()
+or bpf_find_vma(), resulting in a use-after-free:
 
-Nothing may be mounted on top of these files but they can be the source
-of a mount. So drop the check from d_set_mounted() again and refuse such
-a root only if the source or one of its copies would go beneath a mount
-that is already there. attach_recursive_mnt() checks the source and
-propagate_mnt() checks each copy right after making it. The root is a
-mountpoint by then so either we see the flag or detach_mounts() finds
-the mount, same as before.
+    copy_process()               PERF_EVENT_IOC_SET_FILTER
+    ==============               =========================
+    perf_event_init_task(p)
+    copy_mm(p)
+    a later step fails
+    mmput(p->mm)
+      /* frees the mm */
+                                 perf_event_addr_filters_apply()
+                                   get_task_mm(p)
+                                     /* use-after-free */
 
-Fixes: 75f4197f1e11 ("dcache: don't put a mountpoint on a dentry that's being removed")
+Similarly, a BPF program on the task_free LSM hook can call bpf_find_vma(p)
+before the task is freed.
+
+Fix it by clearing p->mm under task_lock() before dropping the reference,
+just like exit_mm() does.
+
+Further, if copy_process() fails before copy_mm(), p->mm is still the
+parent's mm pointer copied by dup_task_struct(), without having taken a
+reference. While nobody can access it concurrently, there is the
+chance that it might get accessed later when a BPF program is attached
+to free_task().
+
+With CONFIG_MEMCG the task is freed after an RCU grace period, so the
+parent might already be gone and p->mm in the child points at something
+that was already freed. So let's just clear p->mm before freeing the
+task. No lock is required as there cannot be concurrent access (and we
+might not even have the lock initialized yet).
+
+This has medium urgency.
+
+Fixes: 375637bc5249 ("perf/core: Introduce address range filtering")
+Fixes: 7c7e3d31e785 ("bpf: Introduce helper bpf_find_vma")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/sashiko-outbox-180866@kernel.org/
 Cc: stable@vger.kernel.org
-Reported-by: Aleksa Sarai <cyphar@cyphar.com>
-Link: https://patch.msgid.link/20261126-work-mount-cant_mount-v1-1-781d911a32e1@kernel.org
-Reviewed-by: Alexander Mikhalitsyn <alex@amutable.com>
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Signed-off-by: Chris Mason <mason@kernel.org>
+[ david: simplify description and comments ]
+Acked-by: Michal Hocko <mhocko@suse.com>
+Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Reviewed-by: Bradley Morgan <bradley.morgan@linux.dev>
+Link: https://patch.msgid.link/20261119-mm_failed_fork-v1-1-b3019f43d197@kernel.org
+Acked-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/dcache.c    |    5 ++---
- fs/namespace.c |   25 +++++++++++++++++++++++++
- fs/pnode.c     |    6 ++++++
- fs/pnode.h     |    2 ++
- 4 files changed, 35 insertions(+), 3 deletions(-)
+ kernel/fork.c |   15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
 
---- a/fs/dcache.c
-+++ b/fs/dcache.c
-@@ -1447,8 +1447,7 @@ static __cacheline_aligned_in_smp DEFINE
-  *
-  * Only one of d_invalidate() and d_set_mounted() must succeed.  For
-  * this reason take rename_lock, d_set_mounted_lock and d_lock on dentry
-- * and ancestors.  Likewise for dont_mount() which marks a dentry that
-- * is being removed under d_lock.
-+ * and ancestors.
-  */
- int d_set_mounted(struct dentry *dentry)
- {
-@@ -1466,7 +1465,7 @@ int d_set_mounted(struct dentry *dentry)
- 		spin_unlock(&p->d_lock);
+--- a/kernel/fork.c
++++ b/kernel/fork.c
+@@ -2476,8 +2476,14 @@ bad_fork_cleanup_namespaces:
+ 	exit_nsproxy_namespaces(p);
+ bad_fork_cleanup_mm:
+ 	if (p->mm) {
+-		mm_clear_owner(p->mm, p);
+-		mmput(p->mm);
++		struct mm_struct *mm = p->mm;
++
++		/* Perf events and BPF programs can still reach p. */
++		task_lock(p);
++		p->mm = NULL;
++		task_unlock(p);
++		mm_clear_owner(mm, p);
++		mmput(mm);
  	}
- 	spin_lock(&dentry->d_lock);
--	if (!d_unlinked(dentry) && !cant_mount(dentry)) {
-+	if (!d_unlinked(dentry)) {
- 		ret = -EBUSY;
- 		if (!d_mountpoint(dentry)) {
- 			dentry->d_flags |= DCACHE_MOUNTED;
---- a/fs/namespace.c
-+++ b/fs/namespace.c
-@@ -2517,6 +2517,21 @@ int count_mounts(struct mnt_namespace *n
- 	return 0;
- }
- 
-+/*
-+ * Would @source_mnt or a copy of it go beneath a mount that is already at
-+ * @mp on @parent? Call under namespace_sem, without mount_lock.
-+ */
-+bool mount_goes_beneath(struct mount *parent, struct mountpoint *mp,
-+			struct mount *source_mnt)
-+{
-+	struct mount *q;
-+
-+	guard(mount_locked_reader)();
-+	q = __lookup_mnt(&parent->mnt, mp->m_dentry);
-+	/* a moved @source_mnt is gone from there by then */
-+	return q && q != source_mnt;
-+}
-+
- enum mnt_tree_flags_t {
- 	MNT_TREE_BENEATH = BIT(0),
- 	MNT_TREE_PROPAGATION = BIT(1),
-@@ -2633,6 +2648,16 @@ static int attach_recursive_mnt(struct m
- 	if (err)
- 		return err;
- 
+ bad_fork_cleanup_signal:
+ 	if (!(clone_flags & CLONE_THREAD))
+@@ -2509,6 +2515,11 @@ bad_fork_cleanup_count:
+ 	dec_rlimit_ucounts(task_ucounts(p), UCOUNT_RLIMIT_NPROC, 1);
+ 	exit_creds(p);
+ bad_fork_free:
 +	/*
-+	 * Don't mount on top of a root that dont_mount() was called on. It's
-+	 * a mountpoint now so a later detach_mounts() will find it.
++	 * If set, p->mm points at the parent's mm without a reference. Nobody
++	 * can access it concurrently anymore, but prevent later access.
 +	 */
-+	if (cant_mount(root.mp->m_dentry) &&
-+	    mount_goes_beneath(dest_mnt, dest_mp, source_mnt)) {
-+		err = -ENOENT;
-+		goto out;
-+	}
-+
- 	/* Is there space to add these mounts to the mount namespace? */
- 	if (!moving) {
- 		err = count_mounts(ns, source_mnt);
---- a/fs/pnode.c
-+++ b/fs/pnode.c
-@@ -351,6 +351,12 @@ int propagate_mnt(struct mount *dest_mnt
- 			err = count_mounts(n->mnt_ns, this);
- 			if (err)
- 				break;
-+			/* what is already there would end up on this root */
-+			if (cant_mount(topmost_overmount(this)->mnt.mnt_root) &&
-+			    mount_goes_beneath(n, dest_mp, source_mnt)) {
-+				err = -ENOENT;
-+				break;
-+			}
- 			type = CL_MAKE_SHARED;
- 		} while ((n = next_peer(n)) != m);
- 	}
---- a/fs/pnode.h
-+++ b/fs/pnode.h
-@@ -59,6 +59,8 @@ struct mount *copy_tree(struct mount *,
- bool is_path_reachable(struct mount *, struct dentry *,
- 			 const struct path *root);
- int count_mounts(struct mnt_namespace *ns, struct mount *mnt);
-+bool mount_goes_beneath(struct mount *parent, struct mountpoint *mp,
-+			struct mount *source_mnt);
- bool propagation_would_overmount(const struct mount *from,
- 				 const struct mount *to,
- 				 const struct mountpoint *mp);
++	p->mm = NULL;
+ 	WRITE_ONCE(p->__state, TASK_DEAD);
+ 	exit_task_stack_account(p);
+ 	put_task_stack(p);
 
 
