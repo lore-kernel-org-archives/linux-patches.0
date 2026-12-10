@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915660;
-	b=jydWYF/1xwFAcIn/wLanCRjo6F/MWGHAwA9SCfIKo66XndHJprXQJ3OGsTccDSkLW1Gy
-	 GCmw7IZEry7Gt8/ZK5oCTHLXcAcY4PCpYLxysmPryM247N6qllsGUfAtrVwZZmoE5pn5P
-	 wLhFByMc2aDGkE2exke0iRoz0enXZILEH1VLX5m0E+4DxCpBBS0U0LKPF52fQI1P+DSy+
-	 lxAu/1IiWRljrfTwgo3B2ARTNqzcwAh0CZ5tnXS1/6W/fMxh4y8JHyGfdmeOVccywfenZ
-	 5cNUf8YFARxidhOG8v5sHpeWhIHoFJaZzNnzJj2W6Qjzuo80HpsQhDNS/NjaWazfN4Q==
+	t=1796915663;
+	b=rPQavChwcNcNWiI/lo0LWxvEVjlmYhpAbp90EoQnjSmAZ7OdTdHLgiJpR7AZ+6okPjx9
+	 Ch6FCLJnvi1KmQYs2JN8sZkP/jvaNjZ5a8zi0HSxeF7cccEDY4J2CilTDu2M2op76gYB7
+	 EtdTb0WGp6J51R1vIaFvn4XH0aOKtmAZzzFA0jpiHS3qn4GvZL9r2sxMpueVOMnEXtwdW
+	 xJyz4807CUYTgErHbVkIqVMQ4uvwPIbPOqHul4D5NLIUAs8VxAFrrX6G50FNyna4JURTD
+	 W6KqoJYP93cg+PrAN8hs72dyIqVyo8jtk5VSjJ/1s4+UUROuk2wElSfIycqXczx6fNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915660;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915663;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=mxP2GG6hkBQDMITSdxNrKMSEP8PjONjOz1PkSwxV9Mk=;
-	b=jopsuwx/MaOtVd4fRcQFjZC5iIw6cHPSkIZ7thIIAVc+jLI2EvnGWUBzFUwAFDFvLPFh
-	 /3veG/76frdzFug9BZTylygqOBJNIMAIPq7SspePKvDUpgLpKhKIFSAmU/9WXbQEi8Apb
-	 NwTwdFS7MPN+Iel38EHoA41R0zlgikdQHvJwCrPaJmORTt4sTvwxUI/0ZqWZiaSIkYN1A
-	 2qZgFof9ufvti8KhqvXZg+qrUgNC5sQoEyrTx2gCREDBHF+/41j28XEIxUG/YOR1A/I2Q
-	 up/oXW04pQhcI7NLuSe19gIDX3R+o2BIZCmJsEpMtgzh04HsChP5tQaiPwGcWXBjQGw==
+	bh=AwNNLE/oc/ZNjGNmW11LAIDcaK8NxvAgRSkBT4lAaQY=;
+	b=dgKM7W+acNGWCkSM3poYo6BaQGNhtpbLjVn8lsPQthXr2NuLq3EX0Yig9moDM4vNuL8K
+	 v6C7mWjd4X3If0CSayxxhq6Uy7tYqTdg2sqR97MQNTQVliOEk4MmWPYfad7osE/0vkqWU
+	 SE6hi0JNtEri2yITVQFAcHi7V0lo3ZEP9iUyBj8Q7CQeQUSzOANgFYMpVWBw9tvp0YjMg
+	 GuqwZCp8dNPm4kerY5LlPiD8e46NN96a0ZqRyCft7kizlgjVYcVRdisMbimsDzqVbeZES
+	 vURODM7bK41ffNMyhG1odMvZckcZZ9VAdr1Z+ngyLSYrJMAthS4XtgIZyZs0s9JLu5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1fUt9snr;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xNSNlU04;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61A8D606A31A;
-	Thu, 10 Dec 2026 15:14:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 718D2606A325;
+	Thu, 10 Dec 2026 15:14:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1fUt9snr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 84D1F1F00936;
-	Thu, 10 Dec 2026 15:14:19 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xNSNlU04
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2C711F0092B;
+	Thu, 10 Dec 2026 15:14:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915660;
-	bh=mxP2GG6hkBQDMITSdxNrKMSEP8PjONjOz1PkSwxV9Mk=;
+	s=korg; t=1796915663;
+	bh=AwNNLE/oc/ZNjGNmW11LAIDcaK8NxvAgRSkBT4lAaQY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=1fUt9snrpY+j6OrMwxaY/+conJ8juEz35ul+KkbOA98z7EAV2boyAezgQuOVLoLoF
-	 bNK08daWib36NFM+eWA5t+agHGATfDqsW0lobbERw0aAQwlKYu2fP8u35HITf0WfmO
-	 QMiR8uA/RrERHM6lNlgm2g+amlgNgZHmAXFVku1M=
+	b=xNSNlU04+qe1GaESdp4HO0/ikrJdm/527rJudt9t+TkKEEAwEzITReSYQZ43c2uiL
+	 gx35SVeujB/qPK0f7UDxDbizrr20bI9IqEtfmMgMOra+Rb4nX4105/x9kWhYv1nhrs
+	 VaOjyNZ94idzcMhJqVWNWdU473zN14yiRpgS9UJo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kaixuan Li <kaixuan.li@ntu.edu.sg>,
-	Suyuan Wang <stevewong@hust.edu.cn>,
-	Tung Nguyen <tung.quang.nguyen@est.tech>,
-	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH 6.6 113/502] tipc: restore write readiness when a sockets group goes away
-Date: Thu, 10 Dec 2026 14:34:21 +0100
-Message-ID: <20261210134026.205479050@linuxfoundation.org>
+	Kyuwon Cho <kyuwoncho18@gmail.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Paolo Abeni <pabeni@redhat.com>
+Subject: [PATCH 6.6 114/502] tcp: fix shift-out-of-bounds in inet_csk_rto_backoff()
+Date: Thu, 10 Dec 2026 14:34:22 +0100
+Message-ID: <20261210134026.230373282@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -69,88 +69,105 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Suyuan Wang <stevewong@hust.edu.cn>
+From: Jiayuan Chen <jiayuan.chen@linux.dev>
 
-commit 39738c813c716c64a55767bfbe30da13f17e6dc3 upstream.
+commit c5de2ce2fccdb7d3b48946179634eaa3d7ce2e7e upstream.
 
-tipc_group_create() sets tsk->group_is_open to false, and tipc_poll()
-only reports EPOLLOUT for a socket in TIPC_OPEN state when that flag is
-true. Commit 1b22bcad7e39 ("tipc: correct initial value for group
-congestion flag") made sure the flag is true for sockets that never
-join a group, since otherwise "SOCK_RDM/DGRAM sockets sending datagrams
-never receive POLLOUT".
+icsk_backoff is used as a shift amount in inet_csk_rto_backoff():
 
-The flag is not set back when the group goes away again, though:
+	u64 when = (u64)icsk->icsk_rto << icsk->icsk_backoff;
 
-- tipc_group_create() clears the flag and then fails when the topology
-  subscription cannot be created, for example when TIPC_MAX_SUBSCR
-  subscriptions exist already;
-- tipc_sk_join() deletes the new group when tipc_sk_publish() fails,
-  for example when the node's publication limit is reached;
-- tipc_sk_leave() deletes the group while the flag may still be false,
-  e.g. because of group congestion, or because the group has no other
-  members yet.
+It can go past 63 on the paths of both callers:
 
-In all three cases the socket is back to an ordinary RDM/DGRAM socket,
-but poll() never reports EPOLLOUT for it again. Before commit
-60c253069632 ("tipc: fix race between poll() and setsockopt()"),
-tipc_poll() also reported EPOLLOUT when tsk->group was NULL, so
-deleting the group was enough; since then the flag has to be reset.
+ - RTO: tcp_retransmit_timer() increments it on every backed-off RTO
+   with no cap of its own, then an ICMP unreachable goes through
+   tcp_ld_RTO_revert().
+ - zero window probe: tcp_send_probe0() increments it up to
+   tcp_retries2, and tcp_probe_timer() calls the helper in its orphan
+   check. commit 6d4634d1b091 ("net: Limit logical shift left of TCP
+   probe0 timeout") clamped tcp_probe0_when() but not this one.
 
-Set tsk->group_is_open to true in these three places, as it is for a
-socket that never had a group, and call sk_write_space() so that a
-task already waiting for EPOLLOUT is woken up, as tipc_sk_filter_rcv()
-does when a group becomes open again.
+Seen on the RTO path with tcp_retries2=255 and a silent peer:
 
-Found with a static analysis tool and checked by hand.
+  UBSAN: shift-out-of-bounds in ./include/net/inet_connection_sock.h:258:40
+  shift exponent 73 is too large for 64-bit type 'long long unsigned int'
+  Call Trace:
+   <IRQ>
+   dump_stack_lvl+0xc1/0xf0
+   dump_stack+0x10/0x20
+   __ubsan_handle_shift_out_of_bounds+0x1d1/0x390
+   tcp_ld_RTO_revert.cold+0x16/0x92
+   tcp_v4_err+0xdb3/0x13e0
+   icmp_socket_deliver+0x1a7/0x390
+   icmp_unreach+0x2dd/0xe50
+   icmp_rcv+0x93e/0xe30
+   ip_protocol_deliver_rcu+0x36b/0x3e0
+   ip_local_deliver_finish+0x37d/0x620
+   ip_local_deliver+0x165/0x1d0
+   ip_rcv+0x284/0x320
+   __netif_receive_skb_one_core+0x16b/0x1c0
+   __netif_receive_skb+0x21/0x150
+   process_backlog+0x37e/0x1200
+   __napi_poll.constprop.0+0xa5/0x5e0
+   net_rx_action+0x4c0/0xf70
+   handle_softirqs+0x204/0x9b0
+   __irq_exit_rcu+0x13c/0x220
+   irq_exit_rcu+0xe/0x20
+   sysvec_apic_timer_interrupt+0x92/0xd0
+   </IRQ>
 
-Fixes: 60c253069632 ("tipc: fix race between poll() and setsockopt()")
+tcp_retries2 does not need to be changed for the RTO path: with
+TCP_USER_TIMEOUT and TCP_RTO_MAX_MS set on the socket,
+retransmits_timed_out() only looks at the elapsed time.
+
+The zero window probe path gives the same splat from tcp_probe_timer().
+
+On x86-64 the shift count is masked, and the u64 can already be 0
+before that (e.g. icsk_rto == 200 and icsk_backoff == 61). An orphan
+that should be dead can then be seen as alive in tcp_probe_timer(), and
+tcp_ld_RTO_revert() can end up with a smaller RTO than intended.
+
+Cap the shift at 32: any non-zero icsk_rto << 32 exceeds TCP_RTO_MAX, so
+the min_t() result is what the unbounded math would give. The
+ilog2(TCP_RTO_MAX / TCP_RTO_MIN) + 1 bound of tcp_probe0_when() does not
+fit here, as icsk_rto has no TCP_RTO_MIN floor the way tcp_probe0_base()
+has.
+
+Found by checking sysctl ranges against their users. Reproduced the RTO
+path in a VM with UBSAN: a - r - b netns, tcp_retries2=255 and
+tcp_rto_max_ms=1000 on a, blackhole route on r for 75s, then switch it
+to unreachable. With this patch the splat is gone on both paths.
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Reported-by: Kyuwon Cho <kyuwoncho18@gmail.com>
+Closes: https://lore.kernel.org/netdev/179499954853.1440581.6627074959099619480@gmail.com/
+Suggested-by: Eric Dumazet <edumazet@kernel.org>
+Link: https://lore.kernel.org/netdev/CANn89i+=QRibXsm6tw-eVwhB3wjOtgF-MtVu0G--K5=oWP97+A@mail.gmail.com/
 Cc: stable@vger.kernel.org
-Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
-Reviewed-by: Tung Nguyen <tung.quang.nguyen@est.tech>
-Link: https://patch.msgid.link/20261119-tipc-group-open-v1-1-cb725145da51@gmail.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+Tested-by: Kyuwon Cho <kyuwoncho18@gmail.com>
+Reviewed-by: Eric Dumazet <edumazet@kernel.org>
+Link: https://patch.msgid.link/20261120040447.195446-2-jiayuan.chen@linux.dev
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/tipc/socket.c |   10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ include/net/inet_connection_sock.h |    5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
---- a/net/tipc/socket.c
-+++ b/net/tipc/socket.c
-@@ -3103,8 +3103,12 @@ static int tipc_sk_join(struct tipc_sock
- 	if (grp)
- 		return -EACCES;
- 	grp = tipc_group_create(net, tsk->portid, mreq, &tsk->group_is_open);
--	if (!grp)
-+	if (!grp) {
-+		/* tipc_group_create() may have cleared it before failing */
-+		tsk->group_is_open = true;
-+		tsk->sk.sk_write_space(&tsk->sk);
- 		return -ENOMEM;
-+	}
- 	tsk->group = grp;
- 	msg_set_lookup_scope(hdr, mreq->scope);
- 	msg_set_nametype(hdr, mreq->type);
-@@ -3116,6 +3120,8 @@ static int tipc_sk_join(struct tipc_sock
- 	if (rc) {
- 		tipc_group_delete(net, grp);
- 		tsk->group = NULL;
-+		tsk->group_is_open = true;
-+		tsk->sk.sk_write_space(&tsk->sk);
- 		return rc;
- 	}
- 	/* Eliminate any risk that a broadcast overtakes sent JOINs */
-@@ -3139,7 +3145,9 @@ static int tipc_sk_leave(struct tipc_soc
- 	ua.scope = scope;
- 	tipc_group_delete(net, grp);
- 	tsk->group = NULL;
-+	tsk->group_is_open = true;
- 	tipc_sk_withdraw(tsk, &ua);
-+	tsk->sk.sk_write_space(&tsk->sk);
- 	return 0;
+--- a/include/net/inet_connection_sock.h
++++ b/include/net/inet_connection_sock.h
+@@ -256,9 +256,10 @@ static inline unsigned long
+ inet_csk_rto_backoff(const struct inet_connection_sock *icsk,
+ 		     unsigned long max_when)
+ {
+-        u64 when = (u64)icsk->icsk_rto << icsk->icsk_backoff;
++	u8 backoff = min_t(u8, 32U, icsk->icsk_backoff);
++	u64 when = (u64)icsk->icsk_rto << backoff;
+ 
+-        return (unsigned long)min_t(u64, when, max_when);
++	return (unsigned long)min_t(u64, when, max_when);
  }
  
+ struct sock *inet_csk_accept(struct sock *sk, int flags, int *err, bool kern);
 
 
