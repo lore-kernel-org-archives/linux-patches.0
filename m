@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911493;
-	b=wsKIP7RWOJ2nVdIpuVSQr/T6Hf5Wfbi2SfoIs70YndaGyUGEa/icO5zvfpzKNgv1CADA
-	 wdhaqQB6BrkRybsVMav0IemHTOF2fH8r0UTi4qikXIzFZILGWUEJHs33bXST/x36T6nfE
-	 0zvRaBdjFRi7q+asPJ4xUoHM/4XBzol+xgoVFpO3A4ABWLZXHHjN3qmXD3Rhxnh6hQqX1
-	 cHFSr3DoZPW8qks92JlyAvNGP0hM8wZ5Axbo7NZ8jPCIxKXqcmC9+EVxr6RXdMJmLxaO6
-	 UqLMV7OeLQAwsUpiIiDQuj7E+i5uQ2BjyCxt1VWlPOl8da4vyy9bxHdM6YQsxcMb2xQ==
+	t=1796911496;
+	b=XYuz81OLx7VMUSegHlhrCGIai/6k3HwVkpPtVAPKBA9TCwPB2pA8RPsZ5zFp4ZNphj5a
+	 es2dWqIKrk0/EmkJZ/ZsEHmi2kcELeLOpaOh+v72fTVJCESNOKycdPF03g7xvDj7izODQ
+	 Zm9Cqox1ZeTSxA1tvnhJsCZwef2e9HTN15bC5SR1t/mo2gud7w2Geam58s5qxLtYoHjyS
+	 l8fsg9WMnM82Yjnin+CF/AwOZmFcERuv5P8PFT8ge53DanUmAcaggb8sMyCf8q47Hrth4
+	 I2RPYL71cRSsdy53dRO0qCn6AQPN8vqJJvUxFzrAEgl5qBQeMsPrC8K+e16Mhnba3HA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911493;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911496;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=CEuUMYDrSL3hQBViQT/wXq5APkBj1Sqgbi9UZiyq8d0=;
-	b=Qp/ZOmVC7pKTJZWyrXrkFcF7FqzfoFIMsYyDEO67A7EUkhYxUvAzOisxnFdDXPqGoMio
-	 cU44SiAcmj3Dj7116W6F/Y54jXxP4HGNg0dIOSuxjyX9CCUwzjOsTgRYkutHfmoRA9XCM
-	 ADsCGIYBVy9dDJqQVJQWfrWaG/sHl/X/mkK7qh4EiHDgHlabWF0PEa8Tr0qmxhVHtI9pn
-	 XUOI3ue9PHY/vNj6FpVgxsktKivE2ZNslf0JuE7tR07EwVuJYxq6PHoUf4f7u+17xvY1/
-	 VCRtDc0grVmjtx0n0mkmg6vZJorlIoZhZclroQIb3ag63GFktl+VJT/6NgFNwvlBGRA==
+	bh=NUYW4pHpRSEhW6MTKyKXc+bvnLMi9a1Avy3UNnjNxuI=;
+	b=YAkK61Awfa+DIuaz3mMSHNbqdEOInawKvuCABluBqPQhRfzbcNcV/ijErI56p0TVs34I
+	 D4KevrrwqW7SpdGlIXaEaWzhETPlSo6uRUIQyDcmWoTt+waSZWHuYXm+KWPeRnuPmrnDd
+	 /r/raBInUSHtUCd9/f3o70WcJGcqHxJhXMAG+MuFH/yGoGjwV8m32g84FifxKqi7Cx904
+	 7zuWxnl+lfsFyK3+TGR33qpXEd0XgcESLfjG9vZGWSKZ4p/oJz3XIvoHnK1jSUnfglBro
+	 DMPvhd+Wpm8gWBmMt33Nx9uCD3Z3Ie/gWhpwy8jykrMzD3pFQRf956T59ZTCH9Bwulw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="X8tm8s/W";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jmZyp3wl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A5F160A3815;
-	Thu, 10 Dec 2026 14:04:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CE48606A32F;
+	Thu, 10 Dec 2026 14:04:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=X8tm8s/W
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 991021F01578;
-	Thu, 10 Dec 2026 14:04:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jmZyp3wl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 870CD1F00A11;
+	Thu, 10 Dec 2026 14:04:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911493;
-	bh=CEuUMYDrSL3hQBViQT/wXq5APkBj1Sqgbi9UZiyq8d0=;
+	s=korg; t=1796911496;
+	bh=NUYW4pHpRSEhW6MTKyKXc+bvnLMi9a1Avy3UNnjNxuI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=X8tm8s/WlE/GB78rm7RuebJzJ0cF+mECiUJyXDviHLIJx3LYgykqrrt9bE4rVLgmA
-	 oOLA5NwseiI3NDx3RMBN3JLsw1ULJPdE/zod4riKUCbz0eOiuecwmrRn9sbsZ9a0UN
-	 OxikqMZOsWam8fhbSpruohcxUPx1/1nZkxZIBRMw=
+	b=jmZyp3wlSySmRbN+cVeDvpwAmzMvwFAfWMnIVKpJupq4HUaYYDKpma3Jz0yYghVql
+	 ORc/kKFuyamz/84VJFXvSxlCX/uG0GvY720zw9lwUr8XtTScGaSVLCxn50ptDubni4
+	 fiIGgPfR7Lo5tFJ+LIg8dkVVS8UgiTDv/jZ3K6P8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	stable <stable@kernel.org>,
-	Yehyeong Lee <yhlee@isslab.korea.ac.kr>
-Subject: [PATCH 7.3 484/509] usb: gadget: f_tcm: queue the BOT status requests with GFP_ATOMIC
-Date: Thu, 10 Dec 2026 14:40:31 +0100
-Message-ID: <20261210134036.195724763@linuxfoundation.org>
+	syzbot+4a5c87a01894ca37f25c@syzkaller.appspotmail.com,
+	Rafael Alejandro Diaz Cruz <rafad900@gmail.com>,
+	Alan Stern <stern@rowland.harvard.edu>
+Subject: [PATCH 7.3 485/509] USB: gadget: Fix UAF in gadgetfs_fill_super()
+Date: Thu, 10 Dec 2026 14:40:32 +0100
+Message-ID: <20261210134036.219995403@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -67,48 +69,45 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
+From: Rafael Alejandro Diaz Cruz <rafad900@gmail.com>
 
-commit 69b3b657087f9e85ac6c50c36561bf6165f15f1c upstream.
+commit a784e99201af43d07fcd5cebd4ac00c1c7865443 upstream.
 
-bot_send_bad_status() and bot_send_status() run from endpoint completion
-callbacks - bot_send_bad_status() via usbg_data_write_cmpl()'s cleanup
-path, and both of them via bot_read_compl() after a BOT read.  Those
-callbacks are called with interrupts disabled and must not sleep, but both
-functions queue the status or drain request with GFP_KERNEL, which can.
+When gadgetfs_fill_super() fails, it's error path calls
+put_dev() which drops refcount inside the_device to 0
+and frees the objet. But the_device pointer is not
+cleared, leading to point at freed memory.
 
-Queue with GFP_ATOMIC, like the other usb_ep_queue() calls reached from the
-same callbacks (bot_enqueue_sense_code() and bot_err_compl()).
+VFS will then call gadgetfs_kill_sb() after mount
+failure leading to put_dev() to be called on the
+already freed pointer.
 
-Fixes: c52661d60f63 ("usb-gadget: Initial merge of target module for UASP + BOT")
+Fix by setting the_device = NULL during error path
+before calling put_dev() inside gadgetfs_fill_super()
+so that gadgetfs_kill_sb() skips put_dev().
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Cc: stable <stable@kernel.org>
-Signed-off-by: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
-Link: https://patch.msgid.link/20261118124005.2428068-2-yhlee@isslab.korea.ac.kr
+Reported-by: syzbot+4a5c87a01894ca37f25c@syzkaller.appspotmail.com
+Link: https://syzkaller.appspot.com/bug?extid=4a5c87a01894ca37f25c
+Signed-off-by: Rafael Alejandro Diaz Cruz <rafad900@gmail.com>
+Reviewed-by: Alan Stern <stern@rowland.harvard.edu>
+Link: https://patch.msgid.link/20260905003558.1686039-1-rafad900@gmail.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/gadget/function/f_tcm.c |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/usb/gadget/legacy/inode.c |    1 +
+ 1 file changed, 1 insertion(+)
 
---- a/drivers/usb/gadget/function/f_tcm.c
-+++ b/drivers/usb/gadget/function/f_tcm.c
-@@ -139,7 +139,7 @@ static void bot_send_bad_status(struct u
- 		req->complete = bot_err_compl;
- 		req->context = cmd;
- 		req->buf = fu->cmd[0].buf;
--		usb_ep_queue(ep, req, GFP_KERNEL);
-+		usb_ep_queue(ep, req, GFP_ATOMIC);
- 	} else {
- 		bot_enqueue_sense_code(fu, cmd);
+--- a/drivers/usb/gadget/legacy/inode.c
++++ b/drivers/usb/gadget/legacy/inode.c
+@@ -2070,6 +2070,7 @@ gadgetfs_fill_super (struct super_block
+ 	rc = gadgetfs_create_file(sb, CHIP, dev, &ep0_operations);
+ 	if (rc) {
+ 		put_dev(dev);
++		the_device = NULL;
+ 		goto Enomem;
  	}
-@@ -167,7 +167,7 @@ static int bot_send_status(struct usbg_c
- 		csw->Status = US_BULK_STAT_OK;
- 		fu->bot_status.req->context = cmd;
  
--		ret = usb_ep_queue(fu->ep_in, fu->bot_status.req, GFP_KERNEL);
-+		ret = usb_ep_queue(fu->ep_in, fu->bot_status.req, GFP_ATOMIC);
- 		if (ret)
- 			pr_err("%s(%d) ERR: %d\n", __func__, __LINE__, ret);
- 	} else {
 
 
