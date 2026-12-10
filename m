@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910564;
-	b=jdc+qtbWTR+vMZWN1jj9QaSZP+Wd2eoxMkjfyGMJbwjpvlFUIMPcKqDkhv4UtzLXmdkc
-	 w6aQeLsrsHs0N03/LXKU0L/qAF7b0zACbSm9D9aBsk290g6Nb/mzliOJeScNGAVCHtDkm
-	 eBQWdpXPyEF3voA8syz8DqStaUwyqq56U2R9yBWF9aLesCOJ/7iJ9JJVo2gLKZmSenab8
-	 yKxgbMR5jvdLVrjf0yUNs405AyKHc+lNAHIiGokVuAnpzydZiRVaIo8dC/S6jc9TBO9f4
-	 6vA7gXg5CeG902PeUlHf9K0fyUYcTIXIfKERwjkWdYkhZOcT/FfuBZyPCh746rY9wzQ==
+	t=1796910566;
+	b=qtXdkwfH/KWHJOp52fvNlVVS2wPuvhuo/XD5eQmYY7BdFIsPl1l0TrDlrKgYsv6f+kp7
+	 PAEXbIg4sjK1jVbE7IT6xoWGiFWrcxfSp9DwYfRe/+MWTh72yIOjLOb5E2USe9beJtweE
+	 Ff6JgLudk0sMjQSEOSkE7lotPCT2a35af0+ugaUeGkDNrPh1a1qVj/lIDnZUbtTyyrIDG
+	 ytvpjQMTWcA3Wb9810zqEXqaZPPGeuKXWYIpNERoM6EvDL7MXuR80GlFcdPJ7IRyMfzwL
+	 xUbo+6i7M98EcQHc9PLU43e82k/jrlJJudwTD73THE+jV2G2UfHd7iacsJXCp14HOQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910564;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910566;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=sHCvZ+XxNavvlcc1hAbYpHvxbLtsmJRNoUEFGHQGuBk=;
-	b=jLcZkm4cxTz1VX888aDivi0cBm6eiCh40OtnTfPSTz1hMjZ8ks1Ah2PQrV0OtaqPOGdL
-	 NFRfa33hRRC0PQFJZfsVY8Y7U/3gFswkGvJHq6sXiAGQebL/adK6bbRh+nWwNqxLITGf7
-	 FE0sHZd67cFZjKwTATsB0lncZ/1T1GcuXsK0Zg8n4OGm1dPN7aDvOb1N11KaAWGzu97l6
-	 OydayOSgyIs8a+tAs0FZKxpgN22zdzxFoq4z1NmhWte8O27VuKwWg91AfPCsfrDDklbRF
-	 M6CuPU5RlBk2VHIA1RgDP8xPu6jE5y2FwhlQeBr6I/HI1YRKhhJvsYsaqp3X0kXXudw==
+	bh=GJZoVrpJ0rznQoYYcvN0lwx6cugSoAyc4PucFdFA2kQ=;
+	b=WKwSnCRwIZrG9lPTHNeasCEgylq8qcD3TGLOYbduiluVAyI1F4nbDDdZuE29E1zPkazt
+	 0jc6mqLvdvFPNiHVnSckp8PuXToFah2TfVcrotqmEX0FpxN9jIEYN9sNjq3YFgJtNZvus
+	 El2nr4RTAk1mz3II09p25GUistqcGGRwlcSq23NPUuo84FWhEGH+X4X69xRUnHcthfLWt
+	 9OluO6loeDDuorRLjEHqqH0iVabBFkOTPBrPaZD1wcqyIjRLm0NOviSWsKj+EA/rM/3dv
+	 kuaBxm+4VaqN0tZyOKsGGgS8FlWRPhbq8aKUgHuQSvhHACeJaGcI8VqNOmzWl6DpiXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NWvnvf0A;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=egz2Mtzt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E289D606A31D;
-	Thu, 10 Dec 2026 13:49:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A553B606A31D;
+	Thu, 10 Dec 2026 13:49:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NWvnvf0A
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 382251F00936;
-	Thu, 10 Dec 2026 13:49:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=egz2Mtzt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 04FA51F0092B;
+	Thu, 10 Dec 2026 13:49:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910563;
-	bh=sHCvZ+XxNavvlcc1hAbYpHvxbLtsmJRNoUEFGHQGuBk=;
+	s=korg; t=1796910566;
+	bh=GJZoVrpJ0rznQoYYcvN0lwx6cugSoAyc4PucFdFA2kQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NWvnvf0AI7ZdMkUik0A6GY5BaXJPYhbMOQnpYaaU5bg12erKa9SohEKwhnhCBqLrp
-	 hdzEY7ce8QllF5BbKjhQQWhmjBxJwHR95I6w5xi4mi97bWZNs+YzKMS8f7C4Hhtfm9
-	 axzBJFA8fGqrD/vMRxXgMAw7b6WFZ0xgvKN0BftQ=
+	b=egz2MtztLjsIzsJ+omVz5WM9zNReSaaZSN4rfWjpVX2MZ0g4r6qDDwZxsKhkcmCUZ
+	 fd34QYYr04hjH1dLSEAR4gv8zb8QNhwjeyJknLR5tTLWNI5gTM3XYifdddjKO+keCI
+	 QfkhZY/BSBH35/YCuB4WLiu/C4pLIugWGwtckGO4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	stable <stable@kernel.org>,
-	Valentina Manea <valentina.manea.m@gmail.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Hongren Zheng <i@zenithal.me>,
-	Josef Bacik <josef@toxicpanda.com>
-Subject: [PATCH 7.3 119/509] usbip: vudc: free the unlink item if the send fails
-Date: Thu, 10 Dec 2026 14:34:26 +0100
-Message-ID: <20261210134026.525635180@linuxfoundation.org>
+	Cheng Yongkang <teel4res@gmail.com>,
+	Shuah Khan <skhan@linuxfoundation.org>
+Subject: [PATCH 7.3 120/509] usbip: clear actual_length after a failed receive
+Date: Thu, 10 Dec 2026 14:34:27 +0100
+Message-ID: <20261210134026.551492683@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -70,49 +68,45 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Josef Bacik <josef@toxicpanda.com>
+From: Cheng Yongkang <teel4res@gmail.com>
 
-commit 12b2057f6e6f5d7887cb9c3b3d2466514fee0f61 upstream.
+commit f55a3f02ab4162121d275125a96d74e6e96d721c upstream.
 
-v_send_ret() takes an item off udc->tx_queue, hands what it carries to
-v_send_ret_submit() or v_send_ret_unlink(), and frees only the item
-itself. v_send_ret_submit() releases its urbp on all paths behind the
-first check; v_send_ret_unlink() frees the struct v_unlink only after a
-complete send. When the connection breaks while a RET_UNLINK is being
-sent, the v_unlink is leaked.
+vhci_recv_ret_submit() receives the transfer buffer for an IN URB.  When
+usbip_recv_xbuff() fails, it sets urb->status to -EPROTO and gives the URB
+back, but leaves urb->actual_length at the value supplied by the usbip
+peer.  A malicious peer can set actual_length larger than
+transfer_buffer_length; usbfs then copies that many bytes from the
+kmalloc(transfer_buffer_length) buffer to userspace:
 
-The reply has been built from it before the send: free it right after
-kernel_sendmsg().
+  BUG: KASAN: slab-out-of-bounds in _copy_to_user+0x79/0xb0
+  Read of size 88 at addr ...
+  copy_urb_data_to_user+0x36f/0x480
 
-Fixes: d62ba981a9de ("usbip: vudc: Add vudc_tx")
+Clear actual_length on the failure path so the failed URB never carries a
+peer-controlled length.  The URB is completed with -EPROTO and userspace
+observes a zero-length, failed transfer.
+
+Fixes: aabb5b833872 ("usbip: Fix error path of vhci_recv_ret_submit()")
 Cc: stable <stable@kernel.org>
-Cc: Valentina Manea <valentina.manea.m@gmail.com>
-Cc: Shuah Khan <shuah@kernel.org>
-Cc: Hongren Zheng <i@zenithal.me>
-Signed-off-by: Josef Bacik <josef@toxicpanda.com>
-Link: https://patch.msgid.link/20261027-llm-usb-v1-3-b9751ddb9c7c@linuxfoundation.org
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Assisted-by: LLM
+Signed-off-by: Cheng Yongkang <teel4res@gmail.com>
+Reviewed-by: Shuah Khan <skhan@linuxfoundation.org>
+Link: https://patch.msgid.link/179328314074.648427.388274461758949120@gmail.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/usbip/vudc_tx.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/usb/usbip/vhci_rx.c |    1 +
+ 1 file changed, 1 insertion(+)
 
---- a/drivers/usb/usbip/vudc_tx.c
-+++ b/drivers/usb/usbip/vudc_tx.c
-@@ -59,13 +59,13 @@ static int v_send_ret_unlink(struct vudc
- 
- 	ret = kernel_sendmsg(udc->ud.tcp_socket, &msg, iov,
- 			     1, txsize);
-+	kfree(unlink);
- 	if (ret != txsize) {
- 		usbip_event_add(&udc->ud, VUDC_EVENT_ERROR_TCP);
- 		if (ret >= 0)
- 			return -EPIPE;
- 		return ret;
+--- a/drivers/usb/usbip/vhci_rx.c
++++ b/drivers/usb/usbip/vhci_rx.c
+@@ -79,6 +79,7 @@ static void vhci_recv_ret_submit(struct
+ 	/* recv transfer buffer */
+ 	if (usbip_recv_xbuff(ud, urb) < 0) {
+ 		urb->status = -EPROTO;
++		urb->actual_length = 0;
+ 		goto error;
  	}
--	kfree(unlink);
  
- 	return txsize;
- }
 
 
