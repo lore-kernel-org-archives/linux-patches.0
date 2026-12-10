@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913516;
-	b=PkJ0sFnmIoVmrIo4xnXphcfd9Woax2Dn4a5CTMQ6/V3X6vHCEnvisQOao9OFQiJ/HxFi
-	 zwbSgaKVQ42PpSMHFKj82Rm9iEwOoWfTeiDX9oGRwb40eKxJiXm5WL1NH9PhzJEjAkgRC
-	 S4eksNTqWE55NdwadpBQOX1dJW4n+WbBcBtE3WpD0MDRCrXnVTUmKVy5OnSaU24dNVZRy
-	 al7XDUurrTRSkVyIrmLc+2sCzI9/c6XROi4ViE5FEWHD2iVqX7Xin18aaRBm4Fxvn0ti3
-	 e/pSwgRvnp/fcdXuUoap26+TpAAKGibHj3o1uMy7sgkRwxxvXi7NzKRSecPEeol12wg==
+	t=1796913519;
+	b=qkot9nf/Xi15vn3uh7EDLCOZEP7R7O7vam2R9bWoR1h0Ji0J7+OLFtPKhpqwYaJh/x9M
+	 /NivQ5ncTn3bwBc9QSF716vhMtUvHxT1Mzd7ktwuTajLE9WAJqnXcy90HkVfqH6Ja4KQN
+	 +HKDprCD9WlYtXuCsg2MIePElBnDXHnmZNBx8eNFTuWCQRKb3SbAvX0pBAnQwIRVCwHDT
+	 Z8B++lystAFMu5S8q0IxDR9Sdla/A8JbbSqDy0h9FIkhys6oHPdCNadIDJPKkU2EX1ygm
+	 8NhoppeeVXZACLnD9ECXryyVlqzJNtpW8EHEL+G3bt7QGWz24PFcz0covovcGjXPyfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913516;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913519;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=tnv5kJZ3B+Pg6TOd4xc43d2AxZBp3kROir4RJ5EwuBw=;
-	b=FEVYgdgpVhvOILy4wD+YtDWytgjNe9nAVOi2VlwhoSnkl9Vw0CeVDXNQEMz4BhDPH4Iq
-	 SH+EmyVeTPUnIxuKL1I7odyS9VHJwPeEYW1nJRwVxxdTc+kRByYObQ3Lf4coT7Z93HF2x
-	 nEEQJkTUfZssgBS6aaUNCDo4XeamsTqWpWAl/YKp0Q2/Hb5OJhr55e4LLc4bVqv471CiM
-	 Zkcexe3V/ANQ0uPArqU3qrBSBKE2lrrScu/5dtjZZlm8YAXX1zyiFMEp8q5yQWn4EqFRY
-	 DumYDLNzdFoksFmAzloxG0+NuAo6ukqoOa305ApFN+PC3s/6t8JvMmz0E23Lw0SdUhQ==
+	bh=AabDRp9FUlpYC4ZzrvedkfEApYyxEnnbrh3FDsKnrXY=;
+	b=TFhQzWCalK4ViMu96nQFTZRiofGOF6H1cIIpfDUJfxkwWXPFYXhm5jGHFl+5KaH/KMWZ
+	 1pR4zsOTHnp3My4Qy7xMClv5PIqu9IBXimuF5Xz7pjyT/QUzy9Z1LWYZfWbylGGMg6r84
+	 Wa6lkx2dIx+Gso3/66Eu20bAwjghPthkorcAOEEW1nnsyCdRf190rsd/FqY7oo1gxxKll
+	 Y+C3bEfZl9gsKri7TXYeRRVksOTAx9eI5ab8kMiFbR+M3ettMan1z8eFe4eGnxfSwusoD
+	 xh8LtNT8JkS/rvSKtxoTrD2MUke3+aXRbYaQ2c1VnaArwVtLUP/UMcuRAztYV924gVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sdQUhZ+Z;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="c5/Q5eJO";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50299606A329;
-	Thu, 10 Dec 2026 14:38:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37263606A31D;
+	Thu, 10 Dec 2026 14:38:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sdQUhZ+Z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE0061F00936;
-	Thu, 10 Dec 2026 14:38:35 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c5/Q5eJO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 848AA1F0092B;
+	Thu, 10 Dec 2026 14:38:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913516;
-	bh=tnv5kJZ3B+Pg6TOd4xc43d2AxZBp3kROir4RJ5EwuBw=;
+	s=korg; t=1796913519;
+	bh=AabDRp9FUlpYC4ZzrvedkfEApYyxEnnbrh3FDsKnrXY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=sdQUhZ+ZVb2Z8NhIC9hGPDwJ/EDx+Pc8at8/ej08Qt7jSRH8ebMogcjYR7cuaCOdL
-	 QiriItt21ugxYb7H4dK7bC++VtZuCAH/bQ26neZRwgpv3mgoJCBR2/5UZM/ptBSRTy
-	 49VTfz4ArVNnxDiy/QLlUbM060Hi+QMStuF0bz2U=
+	b=c5/Q5eJOCK4iJJ/zKHCKPOfp6h5joAIcU2tua0FAjSHiWFE2TxdNaw5X+RN4Y6EuT
+	 NCzm8ZwOKDcrbUqoLvURmPqqLp6iWN3f6vbbuP1EOV703QAKmmdUPSgdi0fKJ0UpyM
+	 KMiEsHRZNeiKCDllJxNS4cke+UBuu3nFQG1bJ6Vk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	VEGA <vega@nebusec.ai>,
-	Sashiko <sashiko-bot@kernel.org>,
-	Luxiao Xu <rakukuip@gmail.com>,
-	Ren Wei <weir@nebusec.ai>,
-	Florian Westphal <fw@strlen.de>,
-	Pablo Neira Ayuso <pablo@netfilter.org>
-Subject: [PATCH 6.18 526/588] netfilter: bridge: detach conntrack template on invalid IP frames
-Date: Thu, 10 Dec 2026 14:39:58 +0100
-Message-ID: <20261210134045.284237278@linuxfoundation.org>
+	Piyus Kedia <piyus@iiitd.ac.in>,
+	Andrii Tereshchenko <opensource@andrii.net>,
+	Fernando Fernandez Mancera <fmancera@suse.de>,
+	Steffen Klassert <steffen.klassert@secunet.com>
+Subject: [PATCH 6.18 527/588] xfrm: iptfs: make room before copying a continuation in reassembly
+Date: Thu, 10 Dec 2026 14:39:59 +0100
+Message-ID: <20261210134045.307714646@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -71,94 +69,63 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Luxiao Xu <rakukuip@gmail.com>
+From: Andrii Tereshchenko <opensource@andrii.net>
 
-commit 75dc1bad7897766e722e1552e5408e2497d6be36 upstream.
+commit a914eda8aad70a9994a2ed326db4c09bc24dc101 upstream.
 
-A bridge rule such as nftables `ct zone set` can attach a conntrack
-template with IP_CT_NEW to an skb before nf_ct_bridge_pre() runs. When
-a frame has an ETH_P_IP or ETH_P_IPV6 protocol, nf_ct_bridge_pre()
-performs header pull, length trimming, and nf_ct_br_ip_check() /
-nf_ct_br_ipv6_check() validation before invoking defragmentation and
-nf_conntrack_in().
+When iptfs_reassem_cont() cannot share a continuation as page frags, it
+linearizes the in-progress skb and copies the data in with skb_put(),
+without checking the tailroom. An skb started by iptfs_pskb_add_frags()
+has little room after linearizing, so a larger continuation panics the
+kernel in softirq:
 
-If any of those six checks fails, nf_ct_bridge_pre() returns NF_ACCEPT
-immediately without passing the skb to nf_conntrack_in(), which would
-normally clear skb->_nfct and drop the template reference on parse
-failure. Because nft_ct_get_eval() evaluates NFT_CT_STATE from ct and
-ctinfo before rejecting template objects, the retained template causes
-malformed, truncated, or wrong-version IP frames to match `ct state new`
-instead of `ct state invalid`.
+  skbuff: skb_over_panic: ... len:2884 put:1442 ... end:0x6c0 dev:eth1
+  kernel BUG at net/core/skbuff.c:215!
+  Call Trace:
+   <IRQ>
+   skb_put.cold+0x1f/0x1f
+   iptfs_reassem_cont+0x242/0x760
+   iptfs_input_ordered+0x382/0x3e0
+   iptfs_input+0x24d/0x630
+   xfrm_input+0x12a5/0x29f0
 
-Jump to a shared error path that calls nf_reset_ct(skb) before returning
-NF_ACCEPT on all IPv4 and IPv6 header/length rejection paths so the
-template reference is released and the frame is treated as invalid,
-even on kernels without downstream template filtering in ct readers.
+After linearizing, grow the head if the rest of the inner packet does
+not fit, and abandon the reassembly if that fails.
 
-[ While at it, drop packet if pskb_trim_rcsum() fails, when memory is
-  exhausted. --pablo ]
+Made with an AI coding assistant, reviewed by the submitter.
 
-Fixes: 3c171f496ef5 ("netfilter: bridge: add connection tracking system")
+Fixes: 5f2b6a909574 ("xfrm: iptfs: add skb-fragment sharing code")
+Fixes: 0b352f83cabf ("xfrm: iptfs: fix skb_put() panic on non-linear skb during reassembly")
+Reported-by: Piyus Kedia <piyus@iiitd.ac.in>
+Closes: https://lore.kernel.org/all/20261119142308.3272570-1-piyus@iiitd.ac.in/
+Link: https://lore.kernel.org/all/20260908224855.1591147-1-kuba@kernel.org/
 Cc: stable@vger.kernel.org
-Reported-by: VEGA <vega@nebusec.ai>
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/patchset/3cf187b612fd78f8835fa9dad870326ce380f82f.1785479514.git.zhilinz@nebusec.ai
-Signed-off-by: Luxiao Xu <rakukuip@gmail.com>
-Signed-off-by: Ren Wei <weir@nebusec.ai>
-Acked-by: Florian Westphal <fw@strlen.de>
-Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Signed-off-by: Andrii Tereshchenko <opensource@andrii.net>
+Reviewed-by: Fernando Fernandez Mancera <fmancera@suse.de>
+Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/bridge/netfilter/nf_conntrack_bridge.c |   16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+ net/xfrm/xfrm_iptfs.c |   10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
---- a/net/bridge/netfilter/nf_conntrack_bridge.c
-+++ b/net/bridge/netfilter/nf_conntrack_bridge.c
-@@ -258,28 +258,28 @@ static unsigned int nf_ct_bridge_pre(voi
- 	switch (skb->protocol) {
- 	case htons(ETH_P_IP):
- 		if (!pskb_may_pull(skb, sizeof(struct iphdr)))
--			return NF_ACCEPT;
-+			goto invalid;
- 
- 		len = skb_ip_totlen(skb);
- 		if (pskb_trim_rcsum(skb, len))
--			return NF_ACCEPT;
-+			return NF_DROP;
- 
- 		if (nf_ct_br_ip_check(skb))
--			return NF_ACCEPT;
-+			goto invalid;
- 
- 		bridge_state.pf = NFPROTO_IPV4;
- 		ret = nf_ct_br_defrag4(skb, &bridge_state);
- 		break;
- 	case htons(ETH_P_IPV6):
- 		if (!pskb_may_pull(skb, sizeof(struct ipv6hdr)))
--			return NF_ACCEPT;
-+			goto invalid;
- 
- 		len = sizeof(struct ipv6hdr) + skb_ipv6_payload_len(skb);
- 		if (pskb_trim_rcsum(skb, len))
--			return NF_ACCEPT;
-+			return NF_DROP;
- 
- 		if (nf_ct_br_ipv6_check(skb))
--			return NF_ACCEPT;
-+			goto invalid;
- 
- 		bridge_state.pf = NFPROTO_IPV6;
- 		ret = nf_ct_br_defrag6(skb, &bridge_state);
-@@ -294,6 +294,10 @@ static unsigned int nf_ct_bridge_pre(voi
- 		return ret;
- 
- 	return nf_conntrack_in(skb, &bridge_state);
-+
-+invalid:
-+	nf_reset_ct(skb);
-+	return NF_ACCEPT;
- }
- 
- static unsigned int nf_ct_bridge_in(void *priv, struct sk_buff *skb,
+--- a/net/xfrm/xfrm_iptfs.c
++++ b/net/xfrm/xfrm_iptfs.c
+@@ -910,7 +910,15 @@ static u32 iptfs_reassem_cont(struct xfr
+ 	    iptfs_skb_can_add_frags(newskb, fragwalk, data, copylen)) {
+ 		iptfs_skb_add_frags(newskb, fragwalk, data, copylen);
+ 	} else {
+-		if (skb_linearize(newskb)) {
++		/* A newskb started by iptfs_pskb_add_frags() has little
++		 * tailroom after linearizing. Make room for the rest of
++		 * the inner packet before copying.
++		 */
++		if (skb_linearize(newskb) ||
++		    (skb_tailroom(newskb) < ipremain &&
++		     pskb_expand_head(newskb, 0,
++				      ipremain - skb_tailroom(newskb),
++				      GFP_ATOMIC | __GFP_NOWARN))) {
+ 			XFRM_INC_STATS(xs_net(xtfs->x),
+ 				       LINUX_MIB_XFRMINBUFFERERROR);
+ 			goto abandon;
 
 
