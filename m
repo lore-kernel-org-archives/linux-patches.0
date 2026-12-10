@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917862;
-	b=RfVneIJvccWj7ZaWO3dxqdi3FEUyxeFY/fuBw+O/mXuCqMIUEbAW3We2bpsKrhe+X1/R
-	 z/98ZlVvdT+iRlH91q8kzz3Id5NlYHhOplsD0FhYc/6a2MM7NTgl49IRT7QTgO22wleu/
-	 AJUQ5WRt5uIwuSwREJ1akj+usdfDwc2ZTp3BpL7D5Jx2pPJdi/KUyidonL1YinAl3ZqqO
-	 5PpTwYRDVrBlyO6u/vBeUSb3TFgWFR/xdyrOAfPCtLPch/HLbX3UJliJSMRHw/9H2abbH
-	 Yv5ZNCQx+rbNUfYqDLs9E9slXxQZ22IDeD9EH3QN8rRfqdTn1yc/6wUeRmETfY4A6bA==
+	t=1796917866;
+	b=yCbd3QSDmv/6UQ+MB0HfH72QoItPi42cSpRy5KX7pMkQLKiI1iG5PJmTMTdf41Mkk/Ba
+	 48DsCHvledCef5euHphddevW+/UM2Iy5xcAO8aso9cVQePoVGh3QfEuZ437Ol5J0dpPQz
+	 USMHVkayjyigefyXzL65c33SwvoHQm7OvBzn7CqmoVoZRGujWtaRxtJYIwVQeCdf6H6qE
+	 GG7brZ+hI/NW0qTLVTvt4ujLHwOxifigjCXnO7mq/fK9wn/2s4ZNvTDKmMbzZZ1WViTsX
+	 h1v83sEqnbUpzC5V+JtBDlU4ZKIPD0JoYqJQVdy+N1O3CnxLEMBid/f5ytMwBgI9/sw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917862;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917866;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=1w3/nTEIwP77nujevLbbZ+iXtv8lU6QvmvaNm2T8GKs=;
-	b=UhKQHDuwQF0tdLgz0puKHHhcAvjnzdiimyMoZHk3aXxncbso9+fl0xhNeblByfyknxHn
-	 RlVYnbGzEEXNGCKPL6sG3njI7oRBW7jnWojVCvKvRvCDrErAW0Zbi4zZTS1NJNzTMyTBa
-	 VGNJ/WNZcxr7azjTaKV0q30RYe6M4Icoz3c819vZYIJbWmvOb1SjJrE7Q2sjxucZ5qCWu
-	 4G6r5AO/dd38A2XXsizNO8uhB7kNg3O1QOz0cmKBNHBVUPEkGUBdirHl5W1ZvCGnLxC34
-	 49RkYNxyP/8cfIYAZK/xQuk71BK6xJmx3JohDwlT1Prb0qy6nQjipksd+vrGR3cy9/A==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=AHSOmxlg/ar8flDBpA0X6k/FzbuLZSXF6E8ZEfWn1Zg=;
+	b=dCAgRxipxDvoiG9qboT1GgN42jOccUdkRJKnpICvWFm+NV2rzb1lINH7XxsMGL98cZNz
+	 5kaEDueQUjgI0HYcpqmJpmPMYcANsoyTBGJhgM9aooi7rvPScO6WBHkB4StSDnvX+CEPJ
+	 mB18VhMxadzPo1fHQUDAfZIlK4URf+yqN++U9FsWN9wsKjPZUzaP+fea7/egsYG2G74Gp
+	 ShnxnNrms65jxrBGd/jludMYVeHjjL8oExKnIuT00CNkbcJ9w2bXKEbbvKcX831afheso
+	 41i4wTPmCLVT32Bo8Cxril+xX7FePchpa5oqWvMfEFHLGE8bMEWY9p5nWKjYGw+4VXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NtXtxgm7;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cRCt0+Fj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7B0C606A31A;
-	Thu, 10 Dec 2026 15:51:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CA23606A31A;
+	Thu, 10 Dec 2026 15:51:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NtXtxgm7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD60E1F0092B;
-	Thu, 10 Dec 2026 15:51:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cRCt0+Fj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F2081F0092B;
+	Thu, 10 Dec 2026 15:51:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917862;
-	bh=1w3/nTEIwP77nujevLbbZ+iXtv8lU6QvmvaNm2T8GKs=;
+	s=korg; t=1796917866;
+	bh=AHSOmxlg/ar8flDBpA0X6k/FzbuLZSXF6E8ZEfWn1Zg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NtXtxgm7ZQ9YNbi9FFCK/6PEOUyT5OfF3bv7kAflFlm5cZxX3clgJfluJNJVC8N9D
-	 o+apl+Cr2VBUj9wqvmfJclgpUXXnzkHrzz5hP8Un4K2XITqGg/JTHVhi3fK8mGdbOe
-	 MUZV8xIkQanVHp4m7eiuplA0fNosqjEuIABWHC14=
+	b=cRCt0+FjTS4GFl+LgcI+X5WiAAUWbb3hq4CB7Yh9phd30qqXvAIXrqZItKHUun0Bz
+	 VEOTcDWS6LqR1Ms9UmBE4V6M76539LC+zdW2UIPqF8vEJd4lpeSFxzgmlZtjbxPqUx
+	 UoEjJZwjsMYDLlgtxM678Tyobs5a0go0NnIfIkOc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Steffen Klassert <steffen.klassert@secunet.com>,
-	"Xiang Mei (Microsoft)" <xmei5@asu.edu>,
-	AutonomousCodeSecurity@microsoft.com,
-	"Cen Zhang (Microsoft Security FORGE Labs)" <blbllhy@gmail.com>,
+	Lee Jones <lee@kernel.org>,
+	=?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack@google.com>,
+	Jiri Kosina <jkosina@suse.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 380/443] xfrm: hold net_device reference under RCU in bundle creation
-Date: Thu, 10 Dec 2026 14:39:43 +0100
-Message-ID: <20261210134030.190787456@linuxfoundation.org>
+Subject: [PATCH 6.1 381/443] HID: logitech-hidpp: Check bounds when deleting force-feedback effects
+Date: Thu, 10 Dec 2026 14:39:44 +0100
+Message-ID: <20261210134030.216904276@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -64,107 +63,58 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.1-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Cen Zhang (Microsoft Security FORGE Labs) <blbllhy@gmail.com>
+From: Günther Noack <gnoack@google.com>
 
-[ Upstream commit 9fa903b24b1f46b4ff5443bcd4aca23e5c57f9c1 ]
+[ Upstream commit e606d8329be1e19b7eb3e0c6c72a73cbbb25ae3d ]
 
-xfrm_bundle_create() and xfrm_create_dummy_bundle() read dst->dev into
-a local pointer without taking a device reference, then pass it to
-xfrm_fill_dst(). A concurrent RTM_DELLINK replaces dst->dev via
-dst_dev_put() and frees the old net_device, causing a use-after-free
-when xfrm6_fill_dst() later dereferences the stale dev pointer.
+Without this bounds check, this might otherwise overwrite index -1.
 
-  BUG: KASAN: slab-use-after-free in xfrm6_fill_dst+0x82c/0x860
-  (net/ipv6/xfrm6_policy.c:86 netdev_hold())
-  Read of size 8 at addr ffff8880142fe588 by task exploit/153
-  Call Trace:
-   xfrm6_fill_dst+0x82c/0x860
-   xfrm_resolve_and_create_bundle+0x21d4/0x2bd0
-   xfrm_lookup_with_ifid+0x485/0x1640
-   ip6_dst_lookup_flow+0x19b/0x1e0
-   udpv6_sendmsg+0x1443/0x2dd0
+Triggering this condition requires action both from the USB device and from
+userspace, which reduces the scenarios in which it can be exploited.
 
-Fix this by reading dst->dev via dst_dev_rcu() and keeping the RCU
-read-side critical section active until xfrm_fill_dst() has taken the
-required device references.
-
-Fixes: 25ee3286dcbc ("[IPSEC]: Merge common code into xfrm_bundle_create")
-Fixes: a0073fe18e71 ("xfrm: Add a state resolution packet queue")
-Suggested-by: Steffen Klassert <steffen.klassert@secunet.com>
-Reported-by: Xiang Mei (Microsoft) <xmei5@asu.edu>
-Link: https://lore.kernel.org/all/20260820200245.44312-1-blbllhy@gmail.com/
-Cc: AutonomousCodeSecurity@microsoft.com
-Assisted-by: GitHub-Copilot:claude-opus-4.6
-Signed-off-by: Cen Zhang (Microsoft Security FORGE Labs) <blbllhy@gmail.com>
-Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
+Cc: Lee Jones <lee@kernel.org>
+Signed-off-by: Günther Noack <gnoack@google.com>
+Reviewed-by: Lee Jones <lee@kernel.org>
+Signed-off-by: Jiri Kosina <jkosina@suse.com>
+[ sashal: Adjusted the hunk to match a comment spelled "destoyed" in this tree, since the upstream diff expects "destroyed"; the new bounds check on slot is identical. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/xfrm/xfrm_policy.c | 20 +++++++++++++++-----
- 1 file changed, 15 insertions(+), 5 deletions(-)
+ drivers/hid/hid-logitech-hidpp.c | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
-diff --git a/net/xfrm/xfrm_policy.c b/net/xfrm/xfrm_policy.c
-index fbb1a9d67f459..714a702e1284f 100644
---- a/net/xfrm/xfrm_policy.c
-+++ b/net/xfrm/xfrm_policy.c
-@@ -2670,9 +2670,12 @@ static struct dst_entry *xfrm_bundle_create(struct xfrm_policy *policy,
- 	xdst0->path = dst;
- 
- 	err = -ENODEV;
--	dev = dst->dev;
--	if (!dev)
-+	rcu_read_lock();
-+	dev = dst_dev_rcu(dst);
-+	if (!dev) {
-+		rcu_read_unlock();
- 		goto free_dst;
-+	}
- 
- 	xfrm_init_path(xdst0, dst, nfheader_len);
- 	xfrm_init_pmtu(bundle, nx);
-@@ -2680,8 +2683,10 @@ static struct dst_entry *xfrm_bundle_create(struct xfrm_policy *policy,
- 	for (xdst_prev = xdst0; xdst_prev != (struct xfrm_dst *)dst;
- 	     xdst_prev = (struct xfrm_dst *) xfrm_dst_child(&xdst_prev->u.dst)) {
- 		err = xfrm_fill_dst(xdst_prev, dev, fl);
--		if (err)
-+		if (err) {
-+			rcu_read_unlock();
- 			goto free_dst;
+diff --git a/drivers/hid/hid-logitech-hidpp.c b/drivers/hid/hid-logitech-hidpp.c
+index 741be3c1fe5b4..90d172bee089f 100644
+--- a/drivers/hid/hid-logitech-hidpp.c
++++ b/drivers/hid/hid-logitech-hidpp.c
+@@ -2285,12 +2285,15 @@ static void hidpp_ff_work_handler(struct work_struct *w)
+ 		}
+ 		break;
+ 	case HIDPP_FF_DESTROY_EFFECT:
+-		if (wd->effect_id >= 0)
+-			/* regular effect destroyed */
+-			data->effect_ids[wd->params[0]-1] = -1;
+-		else if (wd->effect_id >= HIDPP_FF_EFFECTID_AUTOCENTER)
+-			/* autocenter spring destoyed */
+-			data->slot_autocenter = 0;
++		slot = wd->params[0];
++		if (slot > 0 && slot <= data->num_effects) {
++			if (wd->effect_id >= 0)
++				/* regular effect destroyed */
++				data->effect_ids[slot-1] = -1;
++			else if (wd->effect_id >= HIDPP_FF_EFFECTID_AUTOCENTER)
++				/* autocenter spring destroyed */
++				data->slot_autocenter = 0;
 +		}
- 
- 		xdst_prev->u.dst.header_len = header_len;
- 		xdst_prev->u.dst.trailer_len = trailer_len;
-@@ -2689,6 +2694,7 @@ static struct dst_entry *xfrm_bundle_create(struct xfrm_policy *policy,
- 		trailer_len -= xdst_prev->u.dst.xfrm->props.trailer_len;
- 	}
- 
-+	rcu_read_unlock();
- 	return &xdst0->u.dst;
- 
- put_states:
-@@ -2958,11 +2964,15 @@ static struct xfrm_dst *xfrm_create_dummy_bundle(struct net *net,
- 	xfrm_init_path((struct xfrm_dst *)dst1, dst, 0);
- 
- 	err = -ENODEV;
--	dev = dst->dev;
--	if (!dev)
-+	rcu_read_lock();
-+	dev = dst_dev_rcu(dst);
-+	if (!dev) {
-+		rcu_read_unlock();
- 		goto free_dst;
-+	}
- 
- 	err = xfrm_fill_dst(xdst, dev, fl);
-+	rcu_read_unlock();
- 	if (err)
- 		goto free_dst;
- 
+ 		break;
+ 	case HIDPP_FF_SET_GLOBAL_GAINS:
+ 		data->gain = (wd->params[0] << 8) + wd->params[1];
 -- 
 2.53.0
 
