@@ -1,58 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916518;
-	b=cFJUdv6NOwktV1/aLuX5KqXeTh7bV6Sa5qBTvhBOE1AxTzMzBKH15kp2AARFgqZUNwfj
-	 IFEvCOoM67GDxPcutmMeTqtdLsmunBgqzmVBaB1Yj667DzEcPiCKZ9nJ+MsqFTVgWbbTS
-	 x48WDS/D3FORuO9Vlh8vf1rtaoEY2/hFRUEY8U6YwLIoFe4MXhfb66wlGE1py4LHBGDkF
-	 rovPzcxyEd3flXcXXMvp3rnUB0K8LrDsp87i0JOe9OjBVChoXjnITaNcy2g3wuaTQUPch
-	 qoP4piTxyb6lx43+ScHQ5L8gQbxC69J25DB0VJcek36onIcNg0p+BIOEWj/SjM6dNhg==
+	t=1796916521;
+	b=qGBFVwHYy30qU7l+0tQajjo+RJKhXzH1B2jSwmWD7xHl5gtejS/0l2werl1VG/sjSfjJ
+	 pOKu1r8/B6EiKLCWrFXmBSW7//bVxArZ3mRaXikBpBJ2q9qFtzMOXppZM3kP1f8ZZLcyS
+	 cw4hEXN0TJcF8cTcsfpO/CPrksnUUk1YZyVNfB7NT0MmhMU8vRZZIU3lJH5y9jjbBZam4
+	 rP59TlE2UCGJDr/GSMV19nj6uv1z3apqbN0RjVfSWmfGippfOrois0CCsTfFMn5LAQloT
+	 1JSEZ1mIQKqvFilY+nDxMhK9lhI1UnCrlPnIxIAV27aBMvf8Vd76r2MFV5qnDDCUqag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916518;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916521;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=1Vxzqu1ZyU+Lu1xOOxgvCQzuqQDy+GwUT2lpz7gCYWE=;
-	b=Z/n/0EuFFIrHcOmgGY/uIxnnWjlN0k6b3+2Ic7PF0e/i4X5Aqv09eKlV9KsDhJYZHsNk
-	 Lw/nf8eGldABRm3PuDZiuyL23sbDrxojPBY5YqGjs8oVMpMTwzP1n/QJPQKoKOowZm4pR
-	 oWy3nHnn8sY+HWbPS4hqbxxBsOqPM/WY5ilLzWGo24Fu/qLPHMFI3W0nBBL7tRcH9kywv
-	 MBIw92KC1mxviUAMc63mFw7pVnvo+xmoy6bonBpOz4s2k0b8AYO91i5hgP1EUmoCAxv9F
-	 qsNam2TkPvehQFcZUtMVcPpJY2t9Fn1HoUw8td55GXeFSW71jVUt7W1kHXFEv3gVgQg==
+	bh=uge7Qlnx7n3L+f614aMGvR/A76BFUpxN0oXzCa205bw=;
+	b=WMW7Ri7Txj19Ow0twr9m1Zh35v3Lq/pONAHklrEcPmdhkhUXesSRTndwb0fEVzGeDb+B
+	 tPaVm2ty7k3N1gB8mKlvcUq2dvoYDKd2xWiCvhngJurVqFuwbs7cs4EanU8nPifZnYu46
+	 sSJwgfCo7fvjToIoaTfgVRSOZ2R5Yq00eu9UyqxP/qNzYFvBjJcdZYK4gWKp9Zd0BMw53
+	 ZbNm2shAFhzuTtjxJRv43mPVm0maYvb3o/Z0TLJbomyLnxFvxNe+rQZ8+OBROX5eheGmE
+	 D5o1bHyp4ofeZFDVZSnEOv3hNs9woEn/VHNaDYnMV5HxDTrKiAZYSIeJbTyY28lo3Sg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BDe18s7l;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=b4AoJlY7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A57FD606A31A;
-	Thu, 10 Dec 2026 15:28:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71699606A31A;
+	Thu, 10 Dec 2026 15:28:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BDe18s7l
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0DE371F00A04;
-	Thu, 10 Dec 2026 15:28:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=b4AoJlY7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB9041F00A11;
+	Thu, 10 Dec 2026 15:28:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916518;
-	bh=1Vxzqu1ZyU+Lu1xOOxgvCQzuqQDy+GwUT2lpz7gCYWE=;
+	s=korg; t=1796916521;
+	bh=uge7Qlnx7n3L+f614aMGvR/A76BFUpxN0oXzCa205bw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BDe18s7lHABtD3HHVHb/yS5QgwwMmCooCeo1kA9E1/ec4P8NZJTqRVxlNLL4LanAN
-	 bX3y6BBixz2uNQKV6cFiMoSAhHLpWw/cA1givuDGgSf9NhNXLf4D1XbLRg8gkbn2jV
-	 pND3KcHUEc352tSogJBo9jfuHfwTsnsXeinozLdY=
+	b=b4AoJlY7uXr0ByTAsMpCgkCc6gCJ2jjlUzfdo0geAItkxtG40P0Vm5Umzf5e5UE8b
+	 CYbJ5xr1jDtetr6vHl93NsIzjV1+PxEOurUUlqw76lUvOTnH3P4pCqtg4QRVxS8uCL
+	 /u0lQLMR8gaCaT9+Pp/GKAB9QeONuRGDk8HuwpG4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Zhiyuan Zhang <zhiyuanzhang912@gmail.com>,
+	"Mike Rapoport (Microsoft)" <rppt@kernel.org>,
 	Andrew Morton <akpm@linux-foundation.org>,
-	syzbot+42984127d45ad96219de@syzkaller.appspotmail.com,
-	Joseph Qi <joseph.qi@linux.alibaba.com>,
-	Heming Zhao <heming.zhao@suse.com>,
-	Mark Fasheh <mark@fasheh.com>,
-	Joel Becker <jlbec@evilplan.org>,
-	yangwenfang <vicky.yangwenfang@huawei.com>,
+	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>,
+	Tal Zussman <tz2294@columbia.edu>,
+	Peter Xu <peterx@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 405/502] ocfs2: fix kernel BUG in ocfs2_page_mkwrite() when write_end fails
-Date: Thu, 10 Dec 2026 14:39:13 +0100
-Message-ID: <20261210134033.888596507@linuxfoundation.org>
+Subject: [PATCH 6.6 406/502] userfaultfd: clear uffd state in child PTEs if uffd is released during fork
+Date: Thu, 10 Dec 2026 14:39:14 +0100
+Message-ID: <20261210134033.918315708@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -74,93 +71,62 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Zhiyuan Zhang <zhiyuanzhang912@gmail.com>
+From: Mike Rapoport (Microsoft) <rppt@kernel.org>
 
-[ Upstream commit 5158f371faceb185235ba42882e67a840cfd7f48 ]
+[ Upstream commit 111894c595a078d8481db34f3355e8531990668e ]
 
-syzbot reported a kernel BUG in the ocfs2 write fault path:
+With UFFD_FEATURE_EVENT_FORK the userfaultfd context is duplicated for the
+child process, the child VMAs are registered with the new context, and
+uffd protection state from the parent PTEs is copied into the child.
 
-  (syz.0.17,5578,0):ocfs2_write_end_nolock:1945 ERROR: status = -30
-  kernel BUG at fs/ocfs2/mmap.c:106!
-  Call Trace:
-   do_page_mkwrite+0x147/0x310 mm/memory.c:3879
-   do_shared_fault mm/memory.c:6145 [inline]
-   handle_mm_fault+0x1a53/0x3750 mm/memory.c:6943
+If the parent's userfaultfd is released before the fork event is read,
+userfaultfd_release_new() resets the VMA flags but keeps uffd state in the
+child PTEs.
 
-__ocfs2_page_mkwrite() calls ocfs2_write_begin_nolock() and then
-ocfs2_write_end_nolock(), and uses BUG_ON() to assert that the latter
-returns the full length.  But ocfs2_write_end_nolock() can fail: since
-commit 7f27ec978b0e ("ocfs2: call ocfs2_journal_access_di() before
-ocfs2_journal_dirty() in ocfs2_write_end_nolock()") it gets journal
-access to the inode buffer again, because the handle may have been
-restarted since ocfs2_write_begin_nolock().  That fails with -EROFS or
--EIO once the journal has been aborted or jbd2 has seen write errors
-on the device.  The syzbot reproducer gets there by shrinking the
-backing loop device to zero with LOOP_SET_STATUS while writing to a
-shared file mapping.
+This leaves the child's VMAs in an inconsistent state: they are not
+registered with userfaultfd but their mappings carry uffd protection
+state.
 
-Handle the failure instead of crashing.  ocfs2_write_end_nolock()
-leaves the mmap folio locked, because ocfs2_unlock_folios() skips it
-when w_target_locked is set so that it can be returned with
-VM_FAULT_LOCKED, and do_page_mkwrite() does not unlock it either when
-->page_mkwrite() returns an error.  So unlock it and fail the fault;
-the faulting task gets SIGBUS, like for the other errors in this
-function.
+If the child registers the range with userfaultfd again, the stale state
+turns into protection the child never asked for.
 
-For an mmap write ocfs2_write_end_nolock() returns either len or a
-negative errno: inline data has already been converted to extents by
-ocfs2_write_begin_nolock(), and copied is equal to len.
+When a write fault makes such a PTE writable without copying the page, the
+uffd bit remains set and page_table_check_pte_flags() warns about it.
 
-The BUG matters for local mounts, where the filesystem is expected to
-go read-only and keep running after a journal abort.  On clustered
-mounts ocfs2_abort() panics the node anyway as soon as it notices the
-aborted journal.
+Split resolving of the uffd PTE state out of userfaultfd_clear_vma() and
+call it from userfaultfd_release_new() before resetting the VMA.
 
-Link: https://lore.kernel.org/20261111023444.22688-1-zhiyuanzhang912@gmail.com
-Fixes: 7f27ec978b0e ("ocfs2: call ocfs2_journal_access_di() before ocfs2_journal_dirty() in ocfs2_write_end_nolock()")
-Signed-off-by: Zhiyuan Zhang <zhiyuanzhang912@gmail.com>
+Link: https://lore.kernel.org/20261031-uffd-prot-bits-fork-event-v2-1-c448e57df417@kernel.org
+Fixes: f369b07c8614 ("mm/uffd: reset write protection when unregister with wp-mode")
+Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: <syzbot+42984127d45ad96219de@syzkaller.appspotmail.com>
-Closes: https://syzkaller.appspot.com/bug?extid=42984127d45ad96219de
-Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
-Reviewed-by: Heming Zhao <heming.zhao@suse.com>
-Cc: Mark Fasheh <mark@fasheh.com>
-Cc: Joel Becker <jlbec@evilplan.org>
-Cc: yangwenfang <vicky.yangwenfang@huawei.com>
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Tested-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Reviewed-by: Tal Zussman <tz2294@columbia.edu>
+Tested-by: Tal Zussman <tz2294@columbia.edu>
+Cc: Peter Xu <peterx@redhat.com>
 Cc: <stable@vger.kernel.org>
-
- fs/ocfs2/mmap.c |   12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
-
-[ sashal: Replaced folio_unlock(locked_folio) with unlock_page(locked_page), using matching page terminology in the adjacent comment. ]
+[ sashal: Adapted the userfaultfd_release_new() cleanup to use uffd_wp_range() in userfaultfd_event_wait_completion(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/ocfs2/mmap.c | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ fs/userfaultfd.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/fs/ocfs2/mmap.c b/fs/ocfs2/mmap.c
-index b9c4d38135633..5978c34ea43cb 100644
---- a/fs/ocfs2/mmap.c
-+++ b/fs/ocfs2/mmap.c
-@@ -103,7 +103,17 @@ static vm_fault_t __ocfs2_page_mkwrite(struct file *file,
- 		goto out;
- 	}
- 	err = ocfs2_write_end_nolock(mapping, pos, len, len, fsdata);
--	BUG_ON(err != len);
-+	if (err != len) {
-+		/*
-+		 * ocfs2_write_end_nolock() keeps the mmap page locked so
-+		 * that it can be returned to the VM with VM_FAULT_LOCKED.
-+		 * On failure nobody else will unlock it, so do it here.
-+		 */
-+		unlock_page(locked_page);
-+		mlog_errno(err);
-+		ret = vmf_error(err);
-+		goto out;
-+	}
- 	ret = VM_FAULT_LOCKED;
- out:
- 	return ret;
+diff --git a/fs/userfaultfd.c b/fs/userfaultfd.c
+index 9a6ffd6df7a21..85b102a706bf3 100644
+--- a/fs/userfaultfd.c
++++ b/fs/userfaultfd.c
+@@ -674,6 +674,10 @@ static void userfaultfd_event_wait_completion(struct userfaultfd_ctx *ctx,
+ 		for_each_vma(vmi, vma) {
+ 			if (vma->vm_userfaultfd_ctx.ctx == release_new_ctx) {
+ 				vma_start_write(vma);
++				if (userfaultfd_wp(vma))
++					uffd_wp_range(vma, vma->vm_start,
++						      vma->vm_end - vma->vm_start,
++						      false);
+ 				vma->vm_userfaultfd_ctx = NULL_VM_UFFD_CTX;
+ 				userfaultfd_set_vm_flags(vma,
+ 							 vma->vm_flags & ~__VM_UFFD_FLAGS);
 -- 
 2.53.0
 
