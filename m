@@ -1,54 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911725;
-	b=yRA1YZQkiyZzlB2U2y8l4qjNSQcMOQGq3ZZbNDcemME5xpQIpNHGKoyrsaRQLh+n7xN9
-	 IORHV8fbQPxJGXlFGEj0/k2vjaKS5w4oHxlT7LfckfUFmKi6HhXaPbnnzMpR+2J+hMnaP
-	 wSiDbmQ7GoOQ38QzK0E0YvR0hN/JFUfWoqF0CoknnbB9aNurlpenOEHsSR9xyT5lB6Re/
-	 yXbQzswYuF+HCu3dwF1o/AUIeTKMsbpm3jW/hQPZ/4oTYNb6W8TTIgR7mnQPHkM6WB2Oz
-	 PosRxtC2Kbzj12XbKjimJz1YvqJvmDif93KV9vGdrjMXAVthOT9z9sM2j8rVxuN0r8Q==
+	t=1796911729;
+	b=RUeb5g2EFlmxh2SYs/yJ7NO1ZLU1rLWS9tcjevMdmdj9WAIOJKzxoidDYdoMuCFv0HiH
+	 lDgXXH3P7QdTDJKnvSSz6p6zkZzLlqExHX1XCXtdqsI3UyjDNkYmoN3i1m6L3aQXk5cdW
+	 OprGYL4h8UFk3FSIjXXUY+hIKyu2/vY3yL6rh2FKefNcwZepmjT3mpGGIKAWIRTrJigSv
+	 HGG97/NZzNQ4aiW6IgX0DFLtJlg7zbioGx/oWhr94LNbZXrWvEvsN2jXHcj4oNqcPVkBg
+	 Qrh5URUnq6hJPoE1cwmC7WTblKElBgYeqT8zs5f0MmbBXdOM1Xe5DCtbTMyatbahiTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911725;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911729;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=sw6ankdi0yWTikh9g9QrJ3z5NNVFGYq/2gJasA+og4s=;
-	b=IYYpOcqtRnudXjabRHSDfxAdommeFmLXOG6X8ftalS21gQryf69yQ9DocUBla2WsMUpS
-	 J9It4vhv0hD4WEP3d6J1YV/E9KjC+bwlIIwLwlxw/GOMgax00A9Ch+1s7g9LoHvVAfFtR
-	 Ptj3w7M4EWVyXo0VZH01ivL9c0KEYu+AY85UXXs9sZhP3R6wSgmMlGyzUbj30rwr/6t0n
-	 vmK3+qyCjtGW7OBynuEfmVpmwCM7qN7Z2i6gj3cwCZPv0Snc4pDRSXmyVmy2qV7Ft2Wr3
-	 CioL3l8P/wGQuSbBo+lT6Disk7MlonEOfBspjKAURTB7msHqI86mij3X+67E3nSy62g==
+	bh=fpRnOVM14PcxLxb5n9uzKmmc56xxSV3CwfNrP4t6jn0=;
+	b=WhVdUQvcPPm8ix+jqcz37H8PO86ywc1na3IlMBX36poLJaBSoeQ8Pd+7mzbuORf7sx4J
+	 4OQ1Eh8EkWYAZ6y83UfGgTfKKALfDKcT9rQ9eKZpgMA0rrQ1r0+O+C7ig22S3hQsOZeu/
+	 xb2qBnqQQAxTCjZvslwR6wkU4OR66sEj2hNdF4YQVhVS3ML+hl1VdRUDlTm3Yo8ykOBup
+	 iX5lJh9o867G2ST4ViXxcss9j4eRTSWoBNsmKGRp6Jsv77v/gKAH5pLnNqvbEjwG8gX9p
+	 n87+zb0Eqd3j+JoAMymD81ziRgmmnysH0gdkmKME0mX+1ndvgEd9LZQwOEU6lL2zkDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gvuaC01O;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lCMy5A8K;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B63BD606A31A;
-	Thu, 10 Dec 2026 14:08:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 670A2606A325;
+	Thu, 10 Dec 2026 14:08:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gvuaC01O
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97CEB1F0092B;
-	Thu, 10 Dec 2026 14:08:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lCMy5A8K
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46A491F0092B;
+	Thu, 10 Dec 2026 14:08:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911725;
-	bh=sw6ankdi0yWTikh9g9QrJ3z5NNVFGYq/2gJasA+og4s=;
+	s=korg; t=1796911729;
+	bh=fpRnOVM14PcxLxb5n9uzKmmc56xxSV3CwfNrP4t6jn0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gvuaC01OAM3CZ/EDWCM9obMjvfegyAHF23i1yDKR472oW1oQQlAiHm9OyIQR70jpg
-	 zA30nwHR3mXOF4tNoDxFW1rxTSLg07vRg2pOT5kcQrYC7CgHp+D8u7yADnlHjoqeUC
-	 4tXAYvbairLMUEkc/K8pD2a3nUML4s3Am9dCaAM4=
+	b=lCMy5A8Kb3lhi6jWzrY4nUil+Lr7ns16J5vMJ/O7r5Up/50US1DcN6xzKujTAyUnL
+	 hQ408vRalQSeo6vxEvRPRZRkdpdPZctudXgHaAkqC76nCt1FtxBXYZXOgYO6nWOgYW
+	 vQKBFaJRSOiWpgsZwH9eb1/kddSswkJ+TtgmKRDY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Stefan Teodorescu <fane@google.com>,
-	Sagi Shahar <sagis@google.com>,
-	Sean Christopherson <seanjc@google.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
+	Lance Yang <lance.yang@linux.dev>,
+	Zi Yan <ziy@nvidia.com>,
+	syzbot+a7067a757858ac8eb085@syzkaller.appspotmail.com,
+	"David Hildenbrand (Arm)" <david@kernel.org>,
+	Alistair Popple <apopple@nvidia.com>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Barry Song <baohua@kernel.org>,
+	Byungchul Park <byungchul@sk.com>,
+	Deepanshu Kartikey <kartikey406@gmail.com>,
+	Dev Jain <dev.jain@arm.com>,
+	Gregory Price <gourry@gourry.net>,
+	"Huang, Ying" <ying.huang@linux.alibaba.com>,
+	Joshua Hahn <joshua.hahnjy@gmail.com>,
+	Liam Howlett <liam.howlett@oracle.com>,
+	"Lorenzo Stoakes (Oracle)" <ljs@kernel.org>,
+	Matthew Brost <matthew.brost@intel.com>,
+	Nico Pache <npache@redhat.com>,
+	Rakie Kim <rakie.kim@sk.com>,
+	Ryan Roberts <ryan.roberts@arm.com>,
+	Wei Yang <richard.weiyang@gmail.com>,
+	Usama Arif <usama.arif@linux.dev>,
+	Andrew Morton <akpm@linux-foundation.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 022/588] KVM: VMX: Ensure pCPU is valid before sending IPI to deliver posted IRQ
-Date: Thu, 10 Dec 2026 14:31:34 +0100
-Message-ID: <20261210134032.575322627@linuxfoundation.org>
+Subject: [PATCH 6.18 023/588] mm: fix deferred split queue races during migration
+Date: Thu, 10 Dec 2026 14:31:35 +0100
+Message-ID: <20261210134032.601581844@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -70,139 +88,135 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Sean Christopherson <seanjc@google.com>
+From: Lance Yang <lance.yang@linux.dev>
 
-[ Upstream commit 55abfb5917d39e9511ca89d37f86cdc3a1d1797b ]
+[ Upstream commit 3bac01168982ec3e3bf87efdc1807c7933590a85 ]
 
-Verify the target pCPU is valid before sending an IPI to trigger CPU=>CPU
-posted IRQ processing, as TDX invalidates vcpu->cpu when disassociating a
-pCPU from a vCPU.  Ensure the relevant reads and writes are performed once,
-to prevent vcpu->cpu from being re-read after it's been validated.
+migrate_folio_move() records the deferred split queue state from src and
+replays it on dst.  Replaying it after remove_migration_ptes(src, dst, 0)
+makes dst visible before it is requeued, so a concurrent rmap-removal path
+can mark dst partially mapped and trip the WARN in deferred_split_folio().
 
-If a TDX vCPU's task is migrated immediately after a VM-Exit, and the CPU
-sending the IPI is sufficiently delayed, KVM will attempt to send an IPI to
-pCPU '-1', generate an out-of-bounds read, and ultimately crash.
+Move the requeue before remove_migration_ptes() so dst is back on the
+deferred split queue before it becomes visible again.
 
-  BUG: unable to handle page fault for address: ffffffff88021be8
-  #PF: supervisor read access in kernel mode
-  #PF: error_code(0x0000) - not-present page
-  PGD 10a0815067 P4D 10a0815067 PUD 0
-  Oops: 0000 [#1] SMP NOPTI
-  CPU: 0 PID: 173535 Comm: repro Tainted: G           O       6.6.103-smp-1301.106.448.13 #1
-  Hardware name: Google Izumi/Izumi, BIOS 0.20260728.0-16 07/28/2026
-  RIP: 0010:memcpy+0xc/0x20
-  Call Trace:
-   <TASK>
-   ? __x2apic_send_IPI_mask+0x71/0x160
-   tdx_deliver_interrupt+0x75/0xe0 [kvm_intel]
-   __apic_accept_irq+0xdf/0x240 [kvm]
-   kvm_irq_delivery_to_apic+0x1df/0x2e0 [kvm]
-   kvm_apic_send_ipi+0xa3/0x100 [kvm]
-   kvm_x2apic_icr_write+0x47/0xc0 [kvm]
-   __kvm_set_msr+0xa0/0x1c0 [kvm]
-   kvm_set_msr_ignored_check+0x18/0xf0 [kvm]
-   kvm_emulate_wrmsr+0x74/0x180 [kvm]
-   tdx_handle_exit+0x238/0x13a0 [kvm_intel]
+Because migration still holds dst locked at that point, teach
+deferred_split_scan() to requeue a folio when folio_trylock() fails.
+Otherwise a fully mapped underused folio can be dequeued by the shrinker
+and silently lost from split_queue.
 
-Note, using the "mask" variant to send the IPI is stupid and inefficient,
-and actively contributed to making the bug worse.  Because TDX requires
-x2APIC, if KVM had used the more obvious send_IPI(), then attempting to
-send an IPI to '-1' would have morphed into a broadcast the IRQ to all CPUs
-instead of an out-of-bounds read.  That wart will be fixed shortly.
-
-Note #2, the flaw has existed since commit 705699a13994 ("KVM: nVMX: Enable
-nested posted interrupt processing"), but was unreachable until TDX came
-along and invalidated the CPU of a live vCPU.
-
-Note #3, __kvm_vcpu_kick() and kvm_make_vcpu_request() already guard
-against an invalid pCPU.
-
-Note #4, tdx_vcpu_free() checks vcpu->cpu without using READ_ONCE(), but
-that's a-ok since the vCPU is unreachable, i.e. vcpu->cpu can't change.
-
-Note #5, invalidating vcpu->cpu probably means TDX is triggering a VM-wide
-blast of IPIs to do KVM_REQ_GLOBAL_CLOCK_UPDATE => KVM_REQ_CLOCK_UPDATE,
-because kvm_arch_vcpu_load() thinks the vCPU has never been loaded on any
-CPU.  That too will be fixed in the near future.
-
-Note #6, related to note #5, invoking kvm_x86_call(vcpu_load)(vcpu, cpu) in
-the middle of kvm_arch_vcpu_load() changes vcpu->cpu to -1 for TDX vCPUs,
-i.e. fixing that would fix #5 as well (although it's simpler to just make
-the request during vCPU creation).
-
-Note #7, the only reason reading vcpu->cpu multiple times when loading a
-vCPU isn't completely broken is because loading a vCPU is mutually
-exclusive with disassociating a vCPU from a pCPU, outside of the
-aforementioned self-induced pain with .vcpu_load(), thanks to commit
-15945e9ec195 ("KVM: TDX: Guard VM state transitions with "all" the locks").
-
-Fixes: d789fa6efac9 ("KVM: TDX: Handle vCPU dissociation")
-Cc: stable@vger.kernel.org
-Reported-by: Stefan Teodorescu <fane@google.com>
-Cc: Sagi Shahar <sagis@google.com>
-Signed-off-by: Sean Christopherson <seanjc@google.com>
-Link: https://patch.msgid.link/20261119173451.67434-1-seanjc@google.com
-Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
-Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+[ziy@nvidia.com: move the comment]
+  Link: https://lkml.kernel.org/r/FB71A764-0F10-4E5A-B4A0-BA4C7F138408@nvidia.com
+Link: https://syzkaller.appspot.com/bug?extid=a7067a757858ac8eb085
+Link: https://lkml.kernel.org/r/20260401131032.13011-1-lance.yang@linux.dev
+Fixes: 8a8ca142a488 ("mm: migrate: requeue destination folio on deferred split queue")
+Signed-off-by: Lance Yang <lance.yang@linux.dev>
+Signed-off-by: Zi Yan <ziy@nvidia.com>
+Reported-by: syzbot+a7067a757858ac8eb085@syzkaller.appspotmail.com
+Closes: https://lore.kernel.org/linux-mm/69ccb65b.050a0220.183828.003a.GAE@google.com/
+Suggested-by: David Hildenbrand (Arm) <david@kernel.org>
+Acked-by: David Hildenbrand (Arm) <david@kernel.org>
+Acked-by: Zi Yan <ziy@nvidia.com>
+Cc: Alistair Popple <apopple@nvidia.com>
+Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
+Cc: Barry Song <baohua@kernel.org>
+Cc: Byungchul Park <byungchul@sk.com>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Deepanshu Kartikey <kartikey406@gmail.com>
+Cc: Dev Jain <dev.jain@arm.com>
+Cc: Gregory Price <gourry@gourry.net>
+Cc: "Huang, Ying" <ying.huang@linux.alibaba.com>
+Cc: Joshua Hahn <joshua.hahnjy@gmail.com>
+Cc: Lance Yang <lance.yang@linux.dev>
+Cc: Liam Howlett <liam.howlett@oracle.com>
+Cc: Lorenzo Stoakes (Oracle) <ljs@kernel.org>
+Cc: Matthew Brost <matthew.brost@intel.com>
+Cc: Nico Pache <npache@redhat.com>
+Cc: Rakie Kim <rakie.kim@sk.com>
+Cc: Ryan Roberts <ryan.roberts@arm.com>
+Cc: Wei Yang <richard.weiyang@gmail.com>
+Cc: Ying Huang <ying.huang@linux.alibaba.com>
+Cc: Usama Arif <usama.arif@linux.dev>
+Cc: <stable@vger.kernel.org>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/x86/kvm/vmx/common.h | 5 +++--
- arch/x86/kvm/vmx/tdx.c    | 4 ++--
- arch/x86/kvm/x86.c        | 2 +-
- 3 files changed, 6 insertions(+), 5 deletions(-)
+ mm/huge_memory.c | 15 ++++++++++-----
+ mm/migrate.c     | 18 +++++++++---------
+ 2 files changed, 19 insertions(+), 14 deletions(-)
 
-diff --git a/arch/x86/kvm/vmx/common.h b/arch/x86/kvm/vmx/common.h
-index 80c78b35d168c..b1bedb2c13274 100644
---- a/arch/x86/kvm/vmx/common.h
-+++ b/arch/x86/kvm/vmx/common.h
-@@ -139,9 +139,10 @@ static inline void kvm_vcpu_trigger_posted_interrupt(struct kvm_vcpu *vcpu,
- 		 * not wait for any requested interrupts in PIR, and sending a
- 		 * notification event also results in a benign, spurious event.
+diff --git a/mm/huge_memory.c b/mm/huge_memory.c
+index 371816a68a28a..28c65d5309f35 100644
+--- a/mm/huge_memory.c
++++ b/mm/huge_memory.c
+@@ -4449,7 +4449,7 @@ static unsigned long deferred_split_scan(struct shrinker *shrink,
+ 				goto next;
+ 		}
+ 		if (!folio_trylock(folio))
+-			goto next;
++			goto requeue;
+ 		if (!split_folio(folio)) {
+ 			did_split = true;
+ 			if (underused)
+@@ -4458,13 +4458,18 @@ static unsigned long deferred_split_scan(struct shrinker *shrink,
+ 		}
+ 		folio_unlock(folio);
+ next:
++		/*
++		 * If thp_underused() returns false, or if split_folio()
++		 * succeeds, or if split_folio() fails in the case it was
++		 * underused, then consider it used and don't add it back to
++		 * split_queue.
++		 */
+ 		if (did_split || !folio_test_partially_mapped(folio))
+ 			continue;
++requeue:
+ 		/*
+-		 * Only add back to the queue if folio is partially mapped.
+-		 * If thp_underused returns false, or if split_folio fails
+-		 * in the case it was underused, then consider it used and
+-		 * don't add it back to split_queue.
++		 * Add back partially mapped folios, or underused folios that
++		 * we could not lock this round.
  		 */
-+		int cpu = READ_ONCE(vcpu->cpu);
+ 		fqueue = folio_split_queue_lock_irqsave(folio, &flags);
+ 		if (list_empty(&folio->_deferred_list)) {
+diff --git a/mm/migrate.c b/mm/migrate.c
+index 1c9cb4366c0d9..96c19df77dd84 100644
+--- a/mm/migrate.c
++++ b/mm/migrate.c
+@@ -1400,6 +1400,15 @@ static int migrate_folio_move(free_folio_t put_new_folio, unsigned long private,
+ 	if (rc)
+ 		goto out;
  
--		if (vcpu != kvm_get_running_vcpu())
--			__apic_send_IPI_mask(get_cpu_mask(vcpu->cpu), pi_vec);
-+		if (cpu >= 0 && vcpu != kvm_get_running_vcpu())
-+			__apic_send_IPI_mask(get_cpu_mask(cpu), pi_vec);
- 		return;
- 	}
- #endif
-diff --git a/arch/x86/kvm/vmx/tdx.c b/arch/x86/kvm/vmx/tdx.c
-index 0a0fd87fd53e9..e5182b25a856d 100644
---- a/arch/x86/kvm/vmx/tdx.c
-+++ b/arch/x86/kvm/vmx/tdx.c
-@@ -278,7 +278,7 @@ static inline void tdx_disassociate_vp(struct kvm_vcpu *vcpu)
- 	 */
- 	smp_wmb();
++	/*
++	 * Requeue the destination folio on the deferred split queue if
++	 * the source was on the queue.  The source is unqueued in
++	 * __folio_migrate_mapping(), so we recorded the state from
++	 * before move_to_new_folio().
++	 */
++	if (src_deferred_split)
++		deferred_split_folio(dst, src_partially_mapped);
++
+ 	/*
+ 	 * When successful, push dst to LRU immediately: so that if it
+ 	 * turns out to be an mlocked page, remove_migration_ptes() will
+@@ -1416,15 +1425,6 @@ static int migrate_folio_move(free_folio_t put_new_folio, unsigned long private,
+ 	if (old_page_state & PAGE_WAS_MAPPED)
+ 		remove_migration_ptes(src, dst, 0);
  
--	vcpu->cpu = -1;
-+	WRITE_ONCE(vcpu->cpu, -1);
- }
- 
- static void tdx_no_vcpus_enter_start(struct kvm *kvm)
-@@ -398,7 +398,7 @@ static void tdx_flush_vp_on_cpu(struct kvm_vcpu *vcpu)
- 	struct tdx_flush_vp_arg arg = {
- 		.vcpu = vcpu,
- 	};
--	int cpu = vcpu->cpu;
-+	int cpu = READ_ONCE(vcpu->cpu);
- 
- 	if (unlikely(cpu == -1))
- 		return;
-diff --git a/arch/x86/kvm/x86.c b/arch/x86/kvm/x86.c
-index 3ca396316d3cf..0e4f636acb2f6 100644
---- a/arch/x86/kvm/x86.c
-+++ b/arch/x86/kvm/x86.c
-@@ -4910,7 +4910,7 @@ void kvm_arch_vcpu_load(struct kvm_vcpu *vcpu, int cpu)
- 			kvm_make_request(KVM_REQ_GLOBAL_CLOCK_UPDATE, vcpu);
- 		if (vcpu->cpu != cpu)
- 			kvm_make_request(KVM_REQ_MIGRATE_TIMER, vcpu);
--		vcpu->cpu = cpu;
-+		WRITE_ONCE(vcpu->cpu, cpu);
- 	}
- 
- 	kvm_make_request(KVM_REQ_STEAL_UPDATE, vcpu);
+-	/*
+-	 * Requeue the destination folio on the deferred split queue if
+-	 * the source was on the queue.  The source is unqueued in
+-	 * __folio_migrate_mapping(), so we recorded the state from
+-	 * before move_to_new_folio().
+-	 */
+-	if (src_deferred_split)
+-		deferred_split_folio(dst, src_partially_mapped);
+-
+ out_unlock_both:
+ 	folio_unlock(dst);
+ 	folio_set_owner_migrate_reason(dst, reason);
 -- 
 2.53.0
 
