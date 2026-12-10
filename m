@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911755;
-	b=dWGOOe2Iicu9s+qcuCTWxkhZj6Rxzs+z8qp6XTm9CmznqAvyJJ42sj0Qv0P4WrOW5cXo
-	 igtrAw0NCQzFCaoTQFihF3/cdiYOvOL2VjiJfmfgqj0FH8QgdGjzTSECdLO+Qn+u/oRho
-	 o/DaaGa2izhqzsiOjV4nyfV2hAY7rjt432WKvoYmtfByBFdrHZXQRrtvu9OwKXrlANWM3
-	 yrYS/0otNbL7Cs8KDTXxd/587iT1DtC/gv6XVolUFbBnJA7jn4jR1Oa1CQYFcFvhguoIA
-	 CuEvh/pAaq+FEKbMss1aR5Tpq8gPfpapKFYWivsMgkw/cFiW8hif+I7WGHP83Ly46Yw==
+	t=1796911758;
+	b=XmjD8huMnV29Ztfs+vsZ4cMoRO+IE10FSXtBfbPUWMOcYSpMywoq4cf0vGg10f8nni4L
+	 xNuRXkejxQKah/1px9fOUc6aQGv5R0vTkSlnwtOOTqcnbdYy8SsTNqyt73Lo4BBULSwBA
+	 HMew9IvLeB6QmM66h56W2I8KfiZFpFbTgkx2oqwiDLJsiUm2Qs8wr1LH5rUxGS6JJtt92
+	 L2S0Xf/RcQQZv4DZETTph3QtW07kdhoppR3MyaXJKNmyvb/+2weYS0hdldkfdhouBI5d4
+	 kTSGGrloCJN++m2UZkYbJUjYPqYeNCx3+6JhM0Vx2DiYtrqHrhY063WVcQuepFLMhmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911755;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911758;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=noVhppeGKvvhYu49Y63b95/kNo5koEonU+DDjLibI1w=;
-	b=ejUnrSTFyJ10ugNCailtVUSYIve/8nMFrORpreKaIzxsfAGcNKKcClRShDoZ5J/qf7gu
-	 tVRoI2+LEUjZs8KJp3NTUbnyURSYguUcl1OGiHPjN3hMVtAOFuAczsocAz44ERyBjScEf
-	 ygk+yY1gaCq7dnyUC0H+Or8Cjri8FJBG/9YKNgn53l9nZVvVD1j8rvHObhJmQ5wkg2nJ4
-	 28TwV2jJFYfUS0VMDJbQ3NINtM6GcT+cgEVOAnU0l01tO+Bh2JWVzOWg0mFLirZlSq+c4
-	 7Xmzbqg8ClqzyYojX83+6v35mGX3uo8SKbSJwMpNtNg7bK5ckQoO7+LLHSKyRGRojDA==
+	bh=vYblR2UT6601kW3r2LGl6LYGo1yqEzS0UXaohkfLEDY=;
+	b=Wd/DEsyS13gbIA1ClxoQ0bxywJUmlm5ThvQ61xAfuGtq+f1yxgQFLXot0Ajkz1zB/QAN
+	 Vqon9CRyapW1kilibN9l3HIKowCPJ7ZXQHGimXE6cpNdDLsBubqAEmEzSVwHpLf0YEEVS
+	 ZJqI9pmK6Lec2srAfLb44EhtbQGkzF0r/gv7e1A/ik38qGFmFPyS1zIxVh2Zy08fajLiq
+	 9Ru8RS4f5G9dwgIyWTOXlN9vKgYe2c7uLHuHGYJzFlcb6hmzNIm0sQSZ/sBr8VFvMKm/0
+	 sJ0cOEQ3Gy7eX7rVZX1eywCbitxFNJ1cAnVYqT0wWRhU6JdIOQHRke8k577B5h+xE3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MkV2Y95V;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gIk8MCmH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 489E8606A31A;
-	Thu, 10 Dec 2026 14:09:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5143606A31D;
+	Thu, 10 Dec 2026 14:09:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MkV2Y95V
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5997A1F00A11;
-	Thu, 10 Dec 2026 14:09:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gIk8MCmH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C73C1F0092B;
+	Thu, 10 Dec 2026 14:09:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911754;
-	bh=noVhppeGKvvhYu49Y63b95/kNo5koEonU+DDjLibI1w=;
+	s=korg; t=1796911757;
+	bh=vYblR2UT6601kW3r2LGl6LYGo1yqEzS0UXaohkfLEDY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MkV2Y95V9garM46Y5BzuFyfKU2FiRVDouxFue3sgQwel/8ubU/RmaBsQKXY+ZsK15
-	 ajfeYG56txR4Bvp+ZKHu2L7oOSaCoILNacdRfiO/mp5IGkj13HIOffTIbnqmqVxPla
-	 GFFR5gWmOBNDQhHiE3DluIjsuGewdejclhZc2FaE=
+	b=gIk8MCmHv9N0iuqJcGvj0ho4qGoQeCdHP3Ina/xmcfSaSyj3lSoS5RW7J4SZnkGgv
+	 th5v+45eIP16EbCXWbxYZYCBz9HP6ve8Rb6eS0ddCKPP4VexMukz8bX99bmMEPBpe0
+	 h/chgEQVfXvJSXDYa6LLGAIykCW8bLJbSdlmyKso=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kyuwon Cho <kyuwoncho18@gmail.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Jure Rebernik <jure.rebernik@luxonis.com>,
 	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH 6.18 072/588] tcp: fix shift-out-of-bounds in inet_csk_rto_backoff()
-Date: Thu, 10 Dec 2026 14:32:24 +0100
-Message-ID: <20261210134033.893791903@linuxfoundation.org>
+Subject: [PATCH 6.18 073/588] r8169: clear RxOverflow before unmasking interrupts
+Date: Thu, 10 Dec 2026 14:32:25 +0100
+Message-ID: <20261210134033.923102646@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -69,105 +67,97 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
+From: Jure Rebernik <jure.rebernik@luxonis.com>
 
-commit c5de2ce2fccdb7d3b48946179634eaa3d7ce2e7e upstream.
+commit 9d71a9bfd9cb92614d171af1b95b83db6a5d1d25 upstream.
 
-icsk_backoff is used as a shift amount in inet_csk_rto_backoff():
+When the RTL8125B runs out of RX descriptors it sets RxOverflow
+(RxDescUnavail in the vendor driver) and stops receiving until
+RxOverflow is cleared in IntrStatus, even after the driver has returned
+the descriptors. Since commit 6994520a3328 ("r8169: disable interrupt
+source RxOverflow") nothing may clear it:
 
-	u64 when = (u64)icsk->icsk_rto << icsk->icsk_backoff;
+ 1. The ring fills. The chip completes the last frames (RxOK), then
+    sets RxOverflow and stops receiving.
+ 2. rtl8169_interrupt() read IntrStatus before RxOverflow was set, so it
+    clears only RxOK.
+ 3. NAPI empties the ring and unmasks the interrupts.
+ 4. The stopped receiver raises no new RxOK, and RxOverflow is not an
+    interrupt source, so reception stays stopped until another event,
+    such as TxOK, makes the handler clear all status bits.
 
-It can go past 63 on the paths of both callers:
+This was observed on an RTL8125B (XID 641) on an arm64 Qualcomm QCS8550
+with a 2.5 Gbit/s link, running v7.2.6 and receiving UDP at
+1500 Mbit/s: reception stopped for seconds in most 30 s runs. During
+stops in earlier runs, RxOverflow was set with all RX descriptors owned
+by the NIC, and clearing only RxOverflow from user space restarted
+reception. The order of steps 1 and 2 is inferred from that state.
+Reproducing the stall needs no kernel change.
 
- - RTO: tcp_retransmit_timer() increments it on every backed-off RTO
-   with no cap of its own, then an ICMP unreachable goes through
-   tcp_ld_RTO_revert().
- - zero window probe: tcp_send_probe0() increments it up to
-   tcp_retries2, and tcp_probe_timer() calls the helper in its orphan
-   check. commit 6d4634d1b091 ("net: Limit logical shift left of TCP
-   probe0 timeout") clamped tcp_probe0_when() but not this one.
+Clear RxOverflow in rtl8169_poll() whenever rtl_rx() stops at a
+descriptor owned by the NIC, before napi_complete_done(). Clearing it
+only when NAPI completes is not enough: with threaded busy polling NAPI
+never completes and reception would stay stopped.
 
-Seen on the RTO path with tcp_retries2=255 and a silent peer:
+The clear runs on all chips that use rtl8169_poll(), that is all except
+RTL8127 with more than one interrupt vector, but was tested only on
+RTL8125B. Where RxOverflow is not set, the write has no effect.
 
-  UBSAN: shift-out-of-bounds in ./include/net/inet_connection_sock.h:258:40
-  shift exponent 73 is too large for 64-bit type 'long long unsigned int'
-  Call Trace:
-   <IRQ>
-   dump_stack_lvl+0xc1/0xf0
-   dump_stack+0x10/0x20
-   __ubsan_handle_shift_out_of_bounds+0x1d1/0x390
-   tcp_ld_RTO_revert.cold+0x16/0x92
-   tcp_v4_err+0xdb3/0x13e0
-   icmp_socket_deliver+0x1a7/0x390
-   icmp_unreach+0x2dd/0xe50
-   icmp_rcv+0x93e/0xe30
-   ip_protocol_deliver_rcu+0x36b/0x3e0
-   ip_local_deliver_finish+0x37d/0x620
-   ip_local_deliver+0x165/0x1d0
-   ip_rcv+0x284/0x320
-   __netif_receive_skb_one_core+0x16b/0x1c0
-   __netif_receive_skb+0x21/0x150
-   process_backlog+0x37e/0x1200
-   __napi_poll.constprop.0+0xa5/0x5e0
-   net_rx_action+0x4c0/0xf70
-   handle_softirqs+0x204/0x9b0
-   __irq_exit_rcu+0x13c/0x220
-   irq_exit_rcu+0xe/0x20
-   sysvec_apic_timer_interrupt+0x92/0xd0
-   </IRQ>
+Testing on v7.2.6 with two RTL8125B boards; a stall means reception
+stopped for at least 1 s:
 
-tcp_retries2 does not need to be changed for the RTO path: with
-TCP_USER_TIMEOUT and TCP_RTO_MAX_MS set on the socket,
-retransmits_timed_out() only looks at the elapsed time.
+ - Inbound UDP at 1500 Mbit/s, switching between the old and the new
+   behaviour on the same boot, 40 runs of 30 s each: old, 30 runs
+   stalled and 11% of the datagrams were lost; new, no run stalled and
+   0.012% were lost, almost all counted in rx_missed while the default
+   256-entry ring was briefly full.
+ - Threaded busy polling with the NAPI thread starved for 20 ms of every
+   200 ms, inbound UDP at 800 and 1500 Mbit/s, 12 runs of 40 s each:
+   old, no frame was received in any run; new, frames were received
+   throughout.
 
-The zero window probe path gives the same splat from tcp_probe_timer().
+On this tree the patch was only built. rtl8169_poll() and
+rtl_ack_events() changed since v7.2 for multiple RX queues
+(36af5aac9545, 5df447aee076), but the changed lines behave the same on
+single-vector chips.
 
-On x86-64 the shift count is masked, and the u64 can already be 0
-before that (e.g. icsk_rto == 200 and icsk_backoff == 61). An orphan
-that should be dead can then be seen as alive in tcp_probe_timer(), and
-tcp_ld_RTO_revert() can end up with a smaller RTO than intended.
+The investigation was done with an AI coding assistant (Claude Code):
+it wrote the HIL test scripts, the debugfs instrumentation and the
+register tools used above, proposed this change and drafted this
+changelog. I reviewed the change and the evidence, and the test
+results above come from runs on our hardware.
 
-Cap the shift at 32: any non-zero icsk_rto << 32 exceeds TCP_RTO_MAX, so
-the min_t() result is what the unbounded math would give. The
-ilog2(TCP_RTO_MAX / TCP_RTO_MIN) + 1 bound of tcp_probe0_when() does not
-fit here, as icsk_rto has no TCP_RTO_MIN floor the way tcp_probe0_base()
-has.
-
-Found by checking sysctl ranges against their users. Reproduced the RTO
-path in a VM with UBSAN: a - r - b netns, tcp_retries2=255 and
-tcp_rto_max_ms=1000 on a, blackhole route on r for 75s, then switch it
-to unreachable. With this patch the splat is gone on both paths.
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Reported-by: Kyuwon Cho <kyuwoncho18@gmail.com>
-Closes: https://lore.kernel.org/netdev/179499954853.1440581.6627074959099619480@gmail.com/
-Suggested-by: Eric Dumazet <edumazet@kernel.org>
-Link: https://lore.kernel.org/netdev/CANn89i+=QRibXsm6tw-eVwhB3wjOtgF-MtVu0G--K5=oWP97+A@mail.gmail.com/
+Fixes: 6994520a3328 ("r8169: disable interrupt source RxOverflow")
 Cc: stable@vger.kernel.org
-Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-Tested-by: Kyuwon Cho <kyuwoncho18@gmail.com>
-Reviewed-by: Eric Dumazet <edumazet@kernel.org>
-Link: https://patch.msgid.link/20261120040447.195446-2-jiayuan.chen@linux.dev
+Signed-off-by: Jure Rebernik <jure.rebernik@luxonis.com>
+Link: https://patch.msgid.link/20261126083755.1530514-1-jure.rebernik@luxonis.com
 Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- include/net/inet_connection_sock.h |    5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ drivers/net/ethernet/realtek/r8169_main.c |   13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
---- a/include/net/inet_connection_sock.h
-+++ b/include/net/inet_connection_sock.h
-@@ -256,9 +256,10 @@ static inline unsigned long
- inet_csk_rto_backoff(const struct inet_connection_sock *icsk,
- 		     unsigned long max_when)
- {
--        u64 when = (u64)icsk->icsk_rto << icsk->icsk_backoff;
-+	u8 backoff = min_t(u8, 32U, icsk->icsk_backoff);
-+	u64 when = (u64)icsk->icsk_rto << backoff;
+--- a/drivers/net/ethernet/realtek/r8169_main.c
++++ b/drivers/net/ethernet/realtek/r8169_main.c
+@@ -4744,8 +4744,17 @@ static int rtl8169_poll(struct napi_stru
  
--        return (unsigned long)min_t(u64, when, max_when);
-+	return (unsigned long)min_t(u64, when, max_when);
+ 	work_done = rtl_rx(dev, tp, budget);
+ 
+-	if (work_done < budget && napi_complete_done(napi, work_done))
+-		rtl_irq_enable(tp);
++	if (work_done < budget) {
++		/* At least the RTL8125B stops receiving after running out of
++		 * RX descriptors until RxOverflow is cleared. All descriptors
++		 * are back with the chip now, so clear it, also when busy
++		 * polling keeps NAPI from completing.
++		 */
++		rtl_ack_events(tp, RxOverflow);
++
++		if (napi_complete_done(napi, work_done))
++			rtl_irq_enable(tp);
++	}
+ 
+ 	return work_done;
  }
- 
- struct sock *inet_csk_accept(struct sock *sk, struct proto_accept_arg *arg);
 
 
