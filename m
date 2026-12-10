@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917354;
-	b=gjcPI/900IdAl+tfGGmE+dhXNBgmHkqmLBMJ0zkZe9mw5nYj85cHDJGCrFxKIXFB7Eyp
-	 ztviWMNQWU30MsShPsjwfhzltKTo30nF7hDIAngjvjSA34KBdt12+dfDlmw53CCnzNVPY
-	 RA5jYoOwlyLXuoF3G72O19c253eraR3GZ5Wo+PN5Re/FW1vIWKGgdbuMKotKJbifGRkql
-	 qvryNihoUgp5KFyJ9jI5bKZymtbv2KpAz3cYWATuyw+goNGe7JwwOYdBmQTN1zFyZqo3e
-	 39B85gXQH0oBkSBu3QXoW5l3VC/Ik4VcrX76N8FHzwER2N1jDSJ0vtPFb3F9aqd5fOQ==
+	t=1796917357;
+	b=vKmQby3XV9n2nReX2LCvPQaIOzbaURUPUDfVb1lV4iFBP2LARFN+ZCWrYAQomUhYTnYf
+	 DjEsmTsllPeOuGQv0zvKjt/nq/Ju5u3RDl2VxBRAHDpT/lJQmky17p+4NK/2pNB3B8INE
+	 y7bOOUgih4CKeIsuK+Ucbq0AZZwLaa82pBB/WEIUUkEvtb+NryKEDynnXx0sbp/hwkADY
+	 qIQuzevRCSrX0XwQDdx1TkrsDgYnHluYCrjzlB5avwMugNCfwpXfBkEctGLYf5PTuC6tY
+	 bdT56B3BGb9IqGFIq04PccckI7ZkpDC9ypBU3+n2IDR5LvUQWdONuOtHRcpUtfFcBsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917354;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917357;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=GUSmUs9OaPWCsqN2XRBwRjGc7NES2rwL/qBAnPvJX3w=;
-	b=srg02bmtwI5tGunk1iZzGxYO3MVeoJqbvXwDd+uJf5mf3ygnz3/iCLCdr0onP67RMNTj
-	 kPwRNclaM1yPuvlQTu1aszsmHNyD4Bg3/QRUR92aaebYy/KiFYzyFzmE0HwfGHphSBo9C
-	 90hKtINP0NmINDpP3Aow+Hbmz3lKpo4i+MPK56SBF+gsmqwJ3Yj3t2aAJ5seySsMOULuz
-	 zIzeCyRGE4KF8+xnoJgRDZP4uCziXD99p5uBt1ZVyRLgzEsyF/ZfAtFZWMbFkfQdGiZF5
-	 yQY49XylEPG7Z3tfpLIS2l0A3mwM95MrW5e9Urxw4yjxjxkXZvjtCafGe3UciQAb3dQ==
+	bh=umhnJuKOhhDeJF0dDKJa7TJaJmau7aMgzBm9Rq3XvcQ=;
+	b=wRviC94puH0thJQnyktJldFkzfj8fiN81Vg/wJnVG1oh3cJnDaxwzfN7Txl6+wnyDu25
+	 zXHjaYzQVVVx+2f8QEJ2h2Q0mf8iEoDkVknR7gBgOzLYM75xRJck+HSo2Atay1eRdRSbO
+	 +iKy95J/v3ltxr4YxmKDchxMBmlfpmdef8FsG+zu6lrdetSY7DGkLaBBFjG+h3dr4FB5V
+	 VPT4nNr2YC2u22Ask5ZTr+988+3JmcWglw8DGO/woSg/HEkmVideBDuE6QEZfVEELsEEj
+	 d137+/Jh/hvRe3ckJwt6IX2hR5XuwaBtr2eb34PnrkKBTKklHT91/afR4KN3nbYbxdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RXBsFMFr;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NfKY9zww;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 810D0606A31A;
-	Thu, 10 Dec 2026 15:42:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4763D606A31A;
+	Thu, 10 Dec 2026 15:42:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RXBsFMFr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D26E11F0092B;
-	Thu, 10 Dec 2026 15:42:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NfKY9zww
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9AFF81F0092B;
+	Thu, 10 Dec 2026 15:42:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917354;
-	bh=GUSmUs9OaPWCsqN2XRBwRjGc7NES2rwL/qBAnPvJX3w=;
+	s=korg; t=1796917357;
+	bh=umhnJuKOhhDeJF0dDKJa7TJaJmau7aMgzBm9Rq3XvcQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RXBsFMFrEA6pYM2+6LcwCIXDo8ITi0Kpk9fhyuesnfD4sf3OTPWVAo1tV96e3dmfU
-	 QqB/loXNXGvcVU6wRdgdViRLckflO4Sjr7XJG+08WV+nWzRQK0XJHxsavhtXD3J75I
-	 k6y3BzMGWD2FYExGPlL7lg9OnmKBfH0Ub2zb206E=
+	b=NfKY9zwwYnRzBnhzfvmMiPc93NScwZU5Xc75qIL1D0QcLCOZdaT3iDeCHaZIYTStF
+	 HIGl91N1cazXz45IoJSszXx3Bi7Q6WCq5uYtuqZGlt1HLyOHOXRckCnLy6oijJrUwh
+	 AvBT4MLpp2i36nwQP4bRYyhwDIsUcyqJUTcw0KA0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Qu Wenruo <wqu@suse.com>,
-	Filipe Manana <fdmanana@suse.com>,
-	David Sterba <dsterba@suse.com>,
+	Vadim Fedorenko <vadim.fedorenko@linux.dev>,
+	James Hilliard <james.hilliard1@gmail.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 201/443] btrfs: fix fiemap merging compressed extents
-Date: Thu, 10 Dec 2026 14:36:44 +0100
-Message-ID: <20261210134025.475256833@linuxfoundation.org>
+Subject: [PATCH 6.1 202/443] ptp: vclock: preserve missing hardware timestamps
+Date: Thu, 10 Dec 2026 14:36:45 +0100
+Message-ID: <20261210134025.501351231@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -69,85 +69,60 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Filipe Manana <fdmanana@suse.com>
+From: James Hilliard <james.hilliard1@gmail.com>
 
-[ Upstream commit 980fbbd041ac2538fdbe7cfda4253dfc28fdcad1 ]
+[ Upstream commit 63787dfd1b5ae720cc30dab5e66c8e4d81ff7391 ]
 
-Compressed extents are never supposed to be merged by the fiemap code and
-reported as a single extent, as each extent's content comes from a
-different compression stream and has its own header and context.
+Socket timestamp delivery converts hardware timestamps to a bound
+virtual clock before checking whether a hardware timestamp is present.
+A zero timestamp means that the packet has no hardware timestamp, but
+timecounter_cyc2time() can turn that zero into a nonzero virtual time.
+The socket then reports a hardware timestamp which was never supplied.
 
-We currently rely on checking the logical and physical address adjacency
-to prevent merging compressed extents but that is broken. Consider the
-following reproducer which explains why the merging happens:
+Return zero without conversion when the input timestamp is absent.
+This also covers skb_get_tx_timestamp(), which checks for an absent
+timestamp after the same conversion.
 
-  $ cat test.sh
-  #!/bin/bash
+This was identified during review of virtual clock sampling changes.
 
-  DEV=/dev/sdi
-  MNT=/mnt/sdi
-
-  mkfs.btrfs -s 4K -f $DEV
-  mount -o compress $DEV $MNT
-
-  # Do a write that compresses to a single 4K extent and represents the
-  # maximum compressed chunk size (128K).
-  xfs_io -f -c "pwrite 0 128K" $MNT/foo
-
-  # Sync to flush delalloc and allocate the 4K extent.
-  sync -f $MNT
-
-  # Now allocate a 124K extent in some other file, which will be adjacent
-  # (to the right) of the 4K extent previously allocated.
-  xfs_io -f -c "falloc 0 124K" $MNT/filler
-
-  # Do another write to the main file at its current EOF that is
-  # compressible and fits in a 4K extent.
-  xfs_io -c "pwrite 128K 128K" $MNT/foo
-  # Sync to flush delalloc and allocate the 4K extent.
-  sync -f $MNT
-
-  # Run fiemap which should report 2 encoded extents, each with a
-  # logical size of 128K.
-  xfs_io -c "fiemap -v" $MNT/foo
-
-  umount $MNT
-
-Running this, fiemap will report a single extent:
-
-  $ ./test.sh
-  (...)
-  /mnt/sdi/foo:
-   EXT: FILE-OFFSET      BLOCK-RANGE      TOTAL FLAGS
-     0: [0..511]:        26624..27135       512   0x9
-
-Fix this by never attempting to merge extents if the flags contain
-FIEMAP_EXTENT_ENCODED.
-
-Fixes: 4751832da990 ("btrfs: fiemap: Cache and merge fiemap extent before submit it to user")
-Reviewed-by: Qu Wenruo <wqu@suse.com>
-Signed-off-by: Filipe Manana <fdmanana@suse.com>
-Signed-off-by: David Sterba <dsterba@suse.com>
-[ sashal: Applied the one-condition change to emit_fiemap_extent() in fs/btrfs/extent_io.c, because the fiemap code has not yet been split out into its own file in this tree. ]
+Fixes: d7c088265588 ("net: socket: support hardware timestamp conversion to PHC bound")
+Reviewed-by: Vadim Fedorenko <vadim.fedorenko@linux.dev>
+Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+Link: https://patch.msgid.link/20261026-ptp-vclock-sampling-v6-5-e705612541f1@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+[ sashal: Adjusted the kerneldoc comment hunk in ptp_clock_kernel.h for a context mismatch (missing colon after "Returns"); the code hunk is unchanged. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/btrfs/extent_io.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/ptp/ptp_vclock.c         | 2 ++
+ include/linux/ptp_clock_kernel.h | 2 +-
+ 2 files changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/fs/btrfs/extent_io.c b/fs/btrfs/extent_io.c
-index c2ad6cafb33ad..fb649eef94a3d 100644
---- a/fs/btrfs/extent_io.c
-+++ b/fs/btrfs/extent_io.c
-@@ -3620,7 +3620,8 @@ static int emit_fiemap_extent(struct fiemap_extent_info *fieinfo,
- 	 *
- 	 * 3) Share same flags
- 	 */
--	if (cache->offset + cache->len  == offset &&
-+	if (!(flags & FIEMAP_EXTENT_ENCODED) &&
-+	    cache->offset + cache->len == offset &&
- 	    cache->phys + cache->len == phys  &&
- 	    cache->flags == flags) {
- 		cache->len += len;
+diff --git a/drivers/ptp/ptp_vclock.c b/drivers/ptp/ptp_vclock.c
+index 16c6eca5d2c16..84e103a951002 100644
+--- a/drivers/ptp/ptp_vclock.c
++++ b/drivers/ptp/ptp_vclock.c
+@@ -326,6 +326,8 @@ ktime_t ptp_convert_timestamp(const ktime_t *hwtstamp, int vclock_index)
+ 	u64 ns;
+ 
+ 	ns = ktime_to_ns(*hwtstamp);
++	if (!ns)
++		return 0;
+ 
+ 	srcu_idx = srcu_read_lock(&vclock_srcu);
+ 
+diff --git a/include/linux/ptp_clock_kernel.h b/include/linux/ptp_clock_kernel.h
+index 92b44161408ef..d0bce2fa92cd8 100644
+--- a/include/linux/ptp_clock_kernel.h
++++ b/include/linux/ptp_clock_kernel.h
+@@ -387,7 +387,7 @@ int ptp_get_vclocks_index(int pclock_index, int **vclock_index);
+  * @hwtstamp:     timestamp
+  * @vclock_index: phc index of ptp vclock.
+  *
+- * Returns converted timestamp, or 0 on error.
++ * Returns: converted timestamp, or 0 if @hwtstamp is zero or on error.
+  */
+ ktime_t ptp_convert_timestamp(const ktime_t *hwtstamp, int vclock_index);
+ #else
 -- 
 2.53.0
 
