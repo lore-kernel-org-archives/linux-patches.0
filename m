@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915486;
-	b=PqSB/4LcgO7Fb1JA9rq4iBIubUOnYczLIW85eKKQRiJNKrncVEovkU63Nh9on4w4j9O/
-	 GyFTGwWp9xg2FdmSfheI3re/N4rGjlONKuzNziy8I7JP64O12xtrHc6U8hF1S8DhsYQtd
-	 EhKthy3YoYHl4V+m8yqSla3Mgfsm4h7EFZNJduOYo3KA0mEPfxp3D0cx0t6yG/2Ec/V+U
-	 r0ihVRsICwohhHyokj13OmFgLWqZmEwQIX7Jhqec/04ADnjOzOXapZcN0Kcn4pX0Td2Wg
-	 A0i6EnTiWw6CLl7qEXReXBHWJu05PJA42lg7ntPfipK5mIpIiEN+6VlnNlr9TbW5suA==
+	t=1796915489;
+	b=V7IkzuJAT1yyzSL+TTqgLZb+IqGSmfus6xKu5Ywhi5aEsl6bZfOrTtgG9owbq0vhQQoR
+	 oUavku58IcuhOCFyu4NwJKXd35Q0cy40FgSfHRPDguSdlBVmRsev4vLB690WiqjogAq0P
+	 rxcPZ8JkNgOJ4yukDjlOIRy15ifewHULt1UXV3aG8nPe/RiqzYe01bLUS/x/xENVou/D4
+	 UnTeA/rSlVRw7IYRKfSKBCpg9nkiGSdwnlaffTd0bZMGFFFwrPQB1MuTqsZBkXK9SRP/u
+	 1+KjNe4LziZhmhGf5tz8CLuC5S9+EC3FChIVSOBUahPC30uqOCUsT8R6OROhOXyPRjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915486;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915489;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=bcmnDyV5hvCFL6j7zicZvvdEeA9A7u7WNco43xpUa9I=;
-	b=evY3PbChfeV+vBudcy9cx4rGrtsh9Fl3rhkszSJFtmpLT1MQURFHUQMZP4EQllrBJLnp
-	 jrirTB78H+EF3Hm0zqpFAal+BLqcIe0Z4pzD1hNkQfOvcBbeiqGP7+peadbDrRrKeExi0
-	 ChYDV45CTiBwqoDJHKxYU5znJpsas1WTe4Aew4RnLCxLNMMsaWnVTn4OobT/ezZmA0sg9
-	 OE02iBtn8TmtwnWCHkSVMTwGqUIflZIoHabiR6lT0bnsIzraB9X8FKX6NUE1wUSptbuqt
-	 /3xYc934/r+jwp8JQ4J5j2AXxIBUG4KuC77hE79/JBVCvTnvgbeUO4Yx87AQXqYnMrg==
+	bh=SmmQ+bpIaqlCUneHb3U58WNrz+GWPXJZj5P392DXX5s=;
+	b=Q+/V55yXmc4oCecwE7+Hxq6SHmgqo4N7iZaSzVth6CK3Nb08pY94LvWUw0ozpfcFvJgR
+	 +cE9imB9U4S6gKRlAF9DWDPVdyZQ67z4lMNa/z2FAvZ5ZU7PU2Lhi8jvOfIBRaWby698g
+	 Kgv2Gi95ylMpN9j//jNuOaQgMQIkYDJu499AOIkN+EWti6f/mKjc3usKZOw4qyqY4X0xw
+	 R8y4aCuZL7A1KxjQs3PmWgDdFP3/YNbll6iV+cP6/MTlvpyp+om4uwWPL8CYSHnNg9p2t
+	 8SlC3HT7VEZFkBJlm35U2uluQkQQlatbIzadOhe7X/Um+JWAAMfNmiKMGd+WIASB/9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="L9/7x+lR";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QCRoahuS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 342C9606A31D;
-	Thu, 10 Dec 2026 15:11:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9001606A31D;
+	Thu, 10 Dec 2026 15:11:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=L9/7x+lR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83F101F00A04;
-	Thu, 10 Dec 2026 15:11:25 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QCRoahuS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 491841F00936;
+	Thu, 10 Dec 2026 15:11:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915486;
-	bh=bcmnDyV5hvCFL6j7zicZvvdEeA9A7u7WNco43xpUa9I=;
+	s=korg; t=1796915488;
+	bh=SmmQ+bpIaqlCUneHb3U58WNrz+GWPXJZj5P392DXX5s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=L9/7x+lRNTsmAlQcC4HC7CQYRce4PWBNFcEoW0C5kov1j+APw+Muhzyoslyrs6HV1
-	 zdIyLTJVIdVnVOIyHGJeSHvXKAzE7WUIBGJqiFhFkDc2kUh6k/Ae9VkLL3XVeh0RCe
-	 kRMCkRfS/2voXRjT1QHHu7l0dw831AsPdp3WkViA=
+	b=QCRoahuStbaFp3H4t+jvkQg+2eipgai8/mPep3WW+cklaa7Za21rDg8+aVqffk+oP
+	 pHU0ua03N5IL6VRfEMMNdiUfDMOUruToTunvX0WSJOZlmDnbMXL1tVm587m8C2SQ4g
+	 7B6P5rUaJTMZyQHBpTLVBJ7vk5x1H/SPSQLrYO84=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Zack Rusin <zack.rusin@broadcom.com>,
-	Maaz Mombasawala <maaz.mombasawala@broadcom.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Marc Zyngier <maz@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 049/502] drm/vmwgfx: log MOB limits outside the manager spinlock
-Date: Thu, 10 Dec 2026 14:33:17 +0100
-Message-ID: <20261210134024.452880019@linuxfoundation.org>
+Subject: [PATCH 6.6 050/502] KVM: arm64: vgic-its: Stop the VM when handling MOVALL
+Date: Thu, 10 Dec 2026 14:33:18 +0100
+Message-ID: <20261210134024.482171235@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -68,127 +69,62 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Zack Rusin <zack.rusin@broadcom.com>
+From: Marc Zyngier <maz@kernel.org>
 
-[ Upstream commit eee4285a8c3c918bbd21791e17f2bb261a709792 ]
+commit b31bce255a009b17c26bcada1f23c15ebc3fbff1 upstream.
 
-vmw_gmrid_man_get_node reports MOB limit expansion and allocation
-failures through vmw_host_printf while holding gman->lock. The helper
-formats its messages with GFP_KERNEL allocations, which may sleep.
+MOVALL is a royal pain, as it requires us to iterate over all the LPIs
+and move them around if they are on the correct source vcpu, and
+requiring locking for each of them.
 
-KDE startup and desktop mode changes can reach this path, producing
-"BUG: sleeping function called from invalid context" from kvasprintf()
-while the manager spinlock is held. That's likely a separate bug
-because KDE shouldn't be using that much memory but to debug
-that properly stop filling kernel logs with warnings.
+This locking can result in contention for vcpus that enter and exit
+the guest, and hinders forward progress. In order to make sure such
+process is not contended, just stop the VM altogether.
 
-Defer both host messages until after dropping the spinlock. Capture the
-failed allocation's page limit and roll back its accounting while locked,
-then report the error and free the resource after unlocking. Use
-drm_warn for the guest messages so they identify the device.
+Nobody in their right mind uses MOVALL anyway, as this is a rather
+braindead aspect of the GICv3 architecture.
 
-Fixes: cfdc3458db8a ("drm/vmwgfx: Be a lot more flexible with MOB limits")
-Cc: stable@vger.kernel.org
-Assisted-by: LLM
-Signed-off-by: Zack Rusin <zack.rusin@broadcom.com>
-Reviewed-by: Maaz Mombasawala <maaz.mombasawala@broadcom.com>
-Link: https://patch.msgid.link/20261029215700.3009996-1-zack.rusin@broadcom.com
+Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
+Tested-by: Fuad Tabba <fuad.tabba@linux.dev>
+Link: https://patch.msgid.link/20261015100539.1011760-8-maz@kernel.org
+Signed-off-by: Marc Zyngier <maz@kernel.org>
+[catalin.marinas@arm.com: adjust to the vgic_copy_lpi_list() based loop]
+Signed-off-by: Catalin Marinas <catalin.marinas@arm.com>
+Signed-off-by: Marc Zyngier <maz@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/vmwgfx/vmwgfx_gmrid_manager.c | 55 ++++++++++++-------
- 1 file changed, 34 insertions(+), 21 deletions(-)
+ arch/arm64/kvm/vgic/vgic-its.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_gmrid_manager.c b/drivers/gpu/drm/vmwgfx/vmwgfx_gmrid_manager.c
-index 5bd967fbcf554..04eddb19e6d9d 100644
---- a/drivers/gpu/drm/vmwgfx/vmwgfx_gmrid_manager.c
-+++ b/drivers/gpu/drm/vmwgfx/vmwgfx_gmrid_manager.c
-@@ -54,8 +54,11 @@ static int vmw_gmrid_man_get_node(struct ttm_resource_manager *man,
- 				  const struct ttm_place *place,
- 				  struct ttm_resource **res)
- {
-+	struct vmw_private *vmw = vmw_priv_from_ttm(bo->bdev);
- 	struct vmwgfx_gmrid_man *gman = to_gmrid_manager(man);
--	int id;
-+	u32 max_gmr_pages = 0;
-+	bool mob_overflow = false;
-+	int id, ret = 0;
+diff --git a/arch/arm64/kvm/vgic/vgic-its.c b/arch/arm64/kvm/vgic/vgic-its.c
+index 2b393e2082c84..6334c41dbadaa 100644
+--- a/arch/arm64/kvm/vgic/vgic-its.c
++++ b/arch/arm64/kvm/vgic/vgic-its.c
+@@ -1494,6 +1494,15 @@ static int vgic_its_cmd_handle_movall(struct kvm *kvm, struct vgic_its *its,
+ 	if (irq_count < 0)
+ 		return irq_count;
  
- 	*res = kmalloc(sizeof(**res), GFP_KERNEL);
- 	if (!*res)
-@@ -85,43 +88,53 @@ static int vmw_gmrid_man_get_node(struct ttm_resource_manager *man,
- 			const unsigned long max_graphics_pages = totalram_pages() / 2;
- 			uint32_t new_max_pages = 0;
- 
--			DRM_WARN("vmwgfx: mob memory overflow. Consider increasing guest RAM and graphicsMemory.\n");
--			vmw_host_printf("vmwgfx, warning: mob memory overflow. Consider increasing guest RAM and graphicsMemory.\n");
-+			mob_overflow = true;
-+			drm_warn(&vmw->drm,
-+				 "vmwgfx: mob memory overflow. Consider increasing guest RAM and graphicsMemory.\n");
- 
- 			if (gman->max_gmr_pages > (max_graphics_pages / 2)) {
--				DRM_WARN("vmwgfx: guest requires more than half of RAM for graphics.\n");
-+				drm_warn(&vmw->drm,
-+					 "vmwgfx: guest requires more than half of RAM for graphics.\n");
- 				new_max_pages = max_graphics_pages;
- 			} else
- 				new_max_pages = gman->max_gmr_pages * 2;
- 			if (new_max_pages > gman->max_gmr_pages && new_max_pages >= gman->used_gmr_pages) {
--				DRM_WARN("vmwgfx: increasing guest mob limits to %u KiB.\n",
--					 ((new_max_pages) << (PAGE_SHIFT - 10)));
-+				drm_warn(&vmw->drm,
-+					 "vmwgfx: increasing guest mob limits to %u KiB.\n",
-+					 new_max_pages << (PAGE_SHIFT - 10));
- 
- 				gman->max_gmr_pages = new_max_pages;
- 			} else {
--				char buf[256];
--				snprintf(buf, sizeof(buf),
--					 "vmwgfx, error: guest graphics is out of memory (mob limit at: %u KiB).\n",
--					 ((gman->max_gmr_pages) << (PAGE_SHIFT - 10)));
--				vmw_host_printf(buf);
--				DRM_WARN("%s", buf);
--				goto nospace;
-+				max_gmr_pages = gman->max_gmr_pages;
-+				gman->used_gmr_pages -= PFN_UP((*res)->size);
-+				ret = -ENOSPC;
-+				goto out_unlock;
- 			}
- 		}
- 	}
- 
- 	(*res)->start = id;
- 
-+out_unlock:
- 	spin_unlock(&gman->lock);
--	return 0;
- 
--nospace:
--	gman->used_gmr_pages -= PFN_UP((*res)->size);
--	spin_unlock(&gman->lock);
--	ida_free(&gman->gmr_ida, id);
--	ttm_resource_fini(man, *res);
--	kfree(*res);
--	return -ENOSPC;
-+	/* Host logging allocates with GFP_KERNEL and must run unlocked. */
-+	if (mob_overflow)
-+		vmw_host_printf("%s",
-+				"vmwgfx, warning: mob memory overflow. Consider increasing guest RAM and graphicsMemory.\n");
-+	if (ret) {
-+		char buf[256];
++	/*
++	 * Bulk operations such as MOVALL are a pain, as they can clash
++	 * badly locking-wise with other vcpus entering and exiting the
++	 * guest, should they be affected by it. Stopping the guest is a
++	 * safer bet to ensure uncontended access and ultimately forward
++	 * progress. Yeah...
++	 */
++	kvm_arm_halt_guest(kvm);
 +
-+		snprintf(buf, sizeof(buf),
-+			 "vmwgfx, error: guest graphics is out of memory (mob limit at: %u KiB).\n",
-+			 max_gmr_pages << (PAGE_SHIFT - 10));
-+		vmw_host_printf("%s", buf);
-+		drm_warn(&vmw->drm, "%s", buf);
-+		ida_free(&gman->gmr_ida, id);
-+		ttm_resource_fini(man, *res);
-+		kfree(*res);
-+	}
-+	return ret;
- }
+ 	for (i = 0; i < irq_count; i++) {
+ 		irq = vgic_get_irq(kvm, NULL, intids[i]);
+ 		if (!irq)
+@@ -1506,6 +1515,8 @@ static int vgic_its_cmd_handle_movall(struct kvm *kvm, struct vgic_its *its,
  
- static void vmw_gmrid_man_put_node(struct ttm_resource_manager *man,
+ 	vgic_its_invalidate_cache(kvm);
+ 
++	kvm_arm_resume_guest(kvm);
++
+ 	kfree(intids);
+ 	return 0;
+ }
 -- 
 2.53.0
 
