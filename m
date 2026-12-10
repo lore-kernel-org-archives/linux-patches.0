@@ -1,54 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910344;
-	b=TT4u3zxis6ESFpN9Sifyw94YquYUiFlWFfzLYWCdF9+hrxTP2JdMfJeeSwnN8JFISzeZ
-	 qyaoMhPvfOGRbBMlar8TFcblv1mrUMXa50rVJplQFF/hh6D0KQh5YHmYhl6+Np+qoCGgd
-	 7Isd9iujH0A9fR7dlaBvSpCRb/WPqpCRqq7+LHGhx1yLnbbQUs/3A7oxR6BVZ8UeDT6Qx
-	 /UYFqpyny2q9VQ1YcvqOtj9dLPFCNJ7u0AUd4A+WYTjVv4AFqhkqjuXXFMT7UEPcAWY7j
-	 qHdMc6dsO9acCg+UnNx1buxq15rKGtxUXzA1QJb9d3H0jFpvBO6y/G59BigfMnxuU3A==
+	t=1796910347;
+	b=ZNtd4vu9OhGP0OouQxOthPi6B2GeuDuyZuCicUVsYjg9oKPvbbVpweppP78YbmGt21Ts
+	 GbRyKdwQVnxJeyazbOzJND6l/jAsBWfo1UeRiCFBbfkmsKvtBDqyAjrE8uvXerWhn8ZzS
+	 CmCij+e5/TxDMZLlfEdpZ1pzI+3dr4UojWZXhWCm2ZRZdNrYLZPntLmSfAWpBNfHXM4uA
+	 Kg2l8cvxqOhN7jNrmQIVZ21Z+/rekQgWQwBPL3i9lpgKM30B4qB8IkxM6jkG3gX2R629+
+	 2iNDIF2cJqFLgbmILA9/1OGL92euJEA/4DI8g84XNyemteMERLgazo8WioIlzIQsBNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910344;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910347;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=jSnENBVSlH4fqVTYNvrtAFQEYDvTbffXl+gEjlD77So=;
-	b=VjGoleFwwzRS1CrfJCbjp/2t6WPoNRfpXuIqybUsirawVYePrXKdg473kQhoC/3hIElo
-	 pQIXnBkFGLjegxdWIbJl0fPEe+SRgo4BKgJiR3yLDF0MK75h1x8OqiyngQ1Ul05AKDrjX
-	 DatCSX/4Jjznh+NrOGBMW1aaJMa5RhOYJaRjegm12028d6eru+w2uLLLIFQ6lQK+FzCRn
-	 ail9Pk5ehWeB7ZHcwX/bhXpOGALY3zNAUBNl5HEJiqe0qEZVqRXHUoHiAS3yhY/xl1x6v
-	 Tb8DEjAPP9L/4EYKay1KgdERu8Vg+UXjpV5G3ngjVHGOsBBEOljXV/xkWkioR+T+vVg==
+	bh=dq05AoW25efVOD9UbAg9jBcj0eehMPsrSlGQ7qKBIMc=;
+	b=mF2Ctc3+waW7uW/0vxnPzuHQGFkF9L2mkbtjDPoa6xpyW29G1Km+TXNjt7ZtXd7U3ZtL
+	 jKoiYaNPPtP5K9dYCOmSfz6CD6xAWgRxOXbP8w1E5XXC6yQr3kw6A7OKI608EX3jsfBM6
+	 3rzftPSLhSMkcvev+SLQjb101ZXm0k2VMfqy3Fmw32DRy76vFpfrk2HfWfp4pZG+I8T4P
+	 5lDZd5bo0/+Q9g1LJQpeXWsE2W8llrYsbeApXiv4WSPccpMWbHzkZMmjXgdAY9NZUl6VM
+	 iLejiK6p+MSrogUb6iD/CIAiPpfUVchtr1fpvxfcafpKEFuI8dtUPzQljkoAl9R5iZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cPNuUelm;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AMie4pd3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C322606A327;
-	Thu, 10 Dec 2026 13:45:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3039606A327;
+	Thu, 10 Dec 2026 13:45:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cPNuUelm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9046C1F0092B;
-	Thu, 10 Dec 2026 13:45:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AMie4pd3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55FAD1F00936;
+	Thu, 10 Dec 2026 13:45:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910344;
-	bh=jSnENBVSlH4fqVTYNvrtAFQEYDvTbffXl+gEjlD77So=;
+	s=korg; t=1796910346;
+	bh=dq05AoW25efVOD9UbAg9jBcj0eehMPsrSlGQ7qKBIMc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cPNuUelmNOuoqQbwtWVOZSUkVMx9i6q+Vc8qFotv8fP0raiKeaNbbdaAhDxICXbQS
-	 NVt2A38PXJMbwsaMD8fycY5/Cdqj3G3LxhOM6sijCuo411NqWhg4L3rLbptNJDmbsJ
-	 QemvGvtcoS2UqT/Hxpbh6z4ds8/NrlcqHl+kGn/0=
+	b=AMie4pd31i2NjtGjCKjo2/X2KY6NzFQJCzBaojJaKISmvEiw7GsoHxEizxtv7U3D5
+	 p/CP/ZpZRews7ShPDfwkjN0wvkFs76gF7ehq1fGZlXohVS+l+J8bw4O82UCwak0yJs
+	 HhH7TK0lrhLsXDMk4+r3WN+TbqAnNcfP1Q+pxGNs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Stefan Teodorescu <fane@google.com>,
-	Raghavendra Rao Ananta <rananta@google.com>,
-	Damiano Melotti <melotti@google.com>,
-	Marc Zyngier <maz@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 040/509] KVM: arm64: vgic-its: Bound PINTID during ITE table restore
-Date: Thu, 10 Dec 2026 14:33:07 +0100
-Message-ID: <20261210134024.344057083@linuxfoundation.org>
+	Chris Mason <mason@kernel.org>,
+	Jens Axboe <axboe@kernel.dk>
+Subject: [PATCH 7.3 031/509] io_uring/net: dont count the buffers of a send bundle
+Date: Thu, 10 Dec 2026 14:32:58 +0100
+Message-ID: <20261210134024.097329551@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -70,71 +67,61 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Raghavendra Rao Ananta <rananta@google.com>
+From: Chris Mason <mason@kernel.org>
 
-commit 1e9b13ae786d3846a3722e88907e4f3b371c343f upstream.
+Commit 449c7dc8502404b3a95ffa75cf5b54be5350fc49 upstream.
 
-During ITS table restore (KVM_DEV_ARM_ITS_RESTORE_TABLES), vgic_its_restore_ite()
-validates only that the restored interrupt ID satisfies `lpi_id >= VGIC_MIN_LPI`
-(8192) and fails to validate the upper bound against max_lpis_propbaser(propbaser).
+A bundle send on a packet socket with a TX ring can cause a
+slab-out-of-bounds read, if the frames in the ring hold more bytes than
+the iovecs of the send.
 
-Since the ITE PINTID field is 32-bit (bits 47:16), a guest can plant an
-out-of-range LPI INTID in its own in-memory ITS tables prior to restore.
-When direct MSI forwarding attaches (via kvm_vgic_v4_set_forwarding()), this
-unchecked intid causes two severe consequences:
+io_send_finish() hands the result of the send to io_bundle_nbufs(),
+which walks the iovec array and subtracts each iov_len from the result.
+The walk only stops at zero, so the iovecs have to cover the result. But
+io_send() only tests if the result is below the count of the iter, and
+tpacket_snd() ignores msg_iter and returns the length of the frames that
+it took from the TX ring:
 
-1. Out-of-Bounds Memory Write:
-   In its_vlpi_map(), lpi_write_config() calculates the configuration byte
-   target address as `page_address(map->vm->vprop_page) + hwirq - 8192`.
-   Since vprop_page is a 64KB page-granular host allocation and hwirq is
-   unbounded, this causes a 1-byte read-modify-write up to 4GB past the
-   allocation into neighboring memory, with both the offset and written value
-   controlled by the guest.
+    iovecs                 = 2, of 1 byte each
+    frames in the TX ring  = 1, of 64 bytes
+    sock_sendmsg()         = 64
+    64 - iov[0].iov_len    = 63
+    63 - iov[1].iov_len    = 62
+    62 - iov[2].iov_len      is out of bounds
 
-2. Hardware Command Queue Wedge (Host MSI/IRQ DoS):
-   Immediately following the write, its_vlpi_map() issues a physical VMAPTI
-   command with `virt_id = map->vintid`. Because virt_id exceeds the hardware's
-   architected ID limits, the physical GICv4.1 ITS command queue halts on the
-   malformed descriptor. The hardware read pointer becomes stuck, causing all
-   subsequent ITS commands to time out and permanently breaking host-wide MSI
-   handling until reboot:
+The send side doesn't use the number of buffers: io_buffers_select()
+commits them at selection, so at completion io_kbuf_commit() returns
+before it reads the number.
 
-     ITS cmd its_build_discard_cmd failed
-     ITS queue timeout (24768 24481)
-     ITS cmd its_build_mapd_cmd failed
-     ITS queue timeout (24800 24481)
-     ITS cmd its_build_vmapp_cmd failed
+The fix used here is to put the buffers of a send bundle without
+counting them, so that nothing walks the iovecs with the result of the
+send.
 
-Fix this by validating the upper bound of lpi_id against max_lpis_propbaser()
-in vgic_its_restore_ite(), mirroring the check in vgic_its_cmd_handle_mapi().
-
-Fixes: eff484e0298d ("KVM: arm64: vgic-its: ITT save and restore")
-Reported-by: Stefan Teodorescu <fane@google.com>
-Cc: stable@vger.kernel.org
-Signed-off-by: Raghavendra Rao Ananta <rananta@google.com>
-Signed-off-by: Damiano Melotti <melotti@google.com>
-Signed-off-by: Marc Zyngier <maz@kernel.org>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: a05d1f625c7a ("io_uring/net: support bundles for send")
+Signed-off-by: Chris Mason <mason@kernel.org>
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/arm64/kvm/vgic/vgic-its.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ io_uring/net.c |    8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/arch/arm64/kvm/vgic/vgic-its.c b/arch/arm64/kvm/vgic/vgic-its.c
-index 73d7aa700687d..a88b924a8541a 100644
---- a/arch/arm64/kvm/vgic/vgic-its.c
-+++ b/arch/arm64/kvm/vgic/vgic-its.c
-@@ -2212,7 +2212,8 @@ static int vgic_its_restore_ite(struct vgic_its *its, u32 event_id,
- 	if (!lpi_id)
- 		return 1; /* invalid entry, no choice but to scan next entry */
+--- a/io_uring/net.c
++++ b/io_uring/net.c
+@@ -515,12 +515,10 @@ static inline bool io_send_finish(struct
+ 	bool bundle_finished = sel->val <= 0;
+ 	unsigned int cflags;
  
--	if (lpi_id < VGIC_MIN_LPI)
-+	if (lpi_id < VGIC_MIN_LPI ||
-+	    lpi_id >= max_lpis_propbaser(kvm->arch.vgic.propbaser))
- 		return -EINVAL;
+-	if (!(sr->flags & IORING_RECVSEND_BUNDLE)) {
+-		cflags = io_put_kbuf(req, sel->val, sel->buf_list);
++	/* Committed at selection time, so a bundle needs no buffer count */
++	cflags = io_put_kbuf(req, sel->val, sel->buf_list);
++	if (!(sr->flags & IORING_RECVSEND_BUNDLE))
+ 		goto finish;
+-	}
+-
+-	cflags = io_put_kbufs(req, sel->val, sel->buf_list, io_bundle_nbufs(kmsg, sel->val));
  
- 	offset = val >> KVM_ITS_ITE_NEXT_SHIFT;
--- 
-2.53.0
-
+ 	/*
+ 	 * Don't start new bundles if the buffer list is empty, or if the
 
 
