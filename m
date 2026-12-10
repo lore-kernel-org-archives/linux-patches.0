@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914130;
-	b=rd6EVc2p2loTvSrdRk9cikhtm4zAjS13ZMx7oaTEslSug0YBUCo6E+vtmvp0mSPyEMjI
-	 IDagCSUCUMi1u9rQuSxSUp8PGxJCNt1JaDkcw8J8YpRp0oYyRoNl25oJ4gav9giZSukN3
-	 bPA5X5rVmsj03aHKco0cJkQt+zqPJG/x3c0dnpxpL5nfXmBP7eYGl22W0mhJvb9VG9pjs
-	 11kioL/km51zHmJ5pA899YphKgbMqDD38sIUK+FblKA2Fu5v3qSkh4hqyH7xxMjx33XlK
-	 EtHir5e/56ZHOf/K81cC4xfz88zzcpJ6MoozIt3bt8ss9USZIdl6vSCz43LrGnL5/5w==
+	t=1796914133;
+	b=JPSa9EQ7NAdQGf8zY+rgQglDILl5K37/yF6tnhzGdMXb6xd23ikUR69GicVzgjY9b9wl
+	 L7ypLtSy4YXX4O11G8zdU2MHxPS/OkyJbLO+BLzkBQlmvUAAyqfImKAUB0QDfMi4U1ro4
+	 TQ9m9leiSgv3A6XuXfJNlnwrlqlema5eBzbKJunLDHN1d91dUHnq2SnpuIZQegubFNDbX
+	 WTCwRXVijWNR3LXwUc4OVZlGbQVTY8YNrunTXckhsnZngSaW0kfzZ2OKr8EvzUCAaxm7X
+	 2bWoYn/N/GptN979ayD8RLdfNpFmjtxvGU6s6k0jGimJ3iVu/ePvpElu51rwgjuk41g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914130;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914133;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=uQ8KcQxtqtU/y0Qyt/ygpUt45pafJtgEF4c2RQCSe2w=;
-	b=HpNUuZv8KoK4QuUcnftTRSwWODARJ6RcWHc0rGFe5WIyKu34RxC2HExGuQNhAW/KHLWn
-	 0N24ygA8vBjkUhLbIGABk59SY8/D2ATsSIJ7q/ohQjbjZdqibmS8w899778pmbtc7JjdE
-	 XgpECQIlJCoY560vNX3voPNNJ51exezoqisjzcoLDKeAN8WUMRAj/YrVZyHPTsJAgNEQX
-	 8Y6xf4uxT10Vs7EdSOCstFZ36TYvBGzsiA1SeQRlL4Nn0RhtLnan986bAkFwecIEeToJU
-	 eC107045tN20jqiL3BWI9ZjViE16Ye4EyfmzZzEffaidKpBOuRZa4aB0Maz7i8xbltg==
+	bh=AT941Pi6eMmgtl3oUmLYaV5jVyP/xzyBDRE0BGwWebo=;
+	b=N+8CXavySdNckiy2Uj5FwXlBQPaI4BVYFwd+LECP6E8180QNhlDQGds06Hgm558iZ2MV
+	 g594D04q2NvqQVk4rvozDvsWkpIasc7GaeKl9G76ucqlP0FkQlJrPmGbc2YPDVjF2r9OC
+	 nDAxUGolBper0GFePqtawwG5+gBtx3Oi6ULbIdHkkWAPZ+1L0oD0DioNbzQ408q6/zvek
+	 O3VPFMERvgMG+wGrb4fB+6mOih2/Q5c9etUi3lm7s/KMcm2YWtdubenBOvSxJrUwjH1Uv
+	 vEjmNGs+DaU+nVqsfI0qioLL8HZFdNKqknlfFe7raJvt9L71n8rtaMqhgmmVVKGAJWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="f/womFBP";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IUSWSXbC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A01AE606A31D;
-	Thu, 10 Dec 2026 14:48:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E2FD606A32E;
+	Thu, 10 Dec 2026 14:48:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=f/womFBP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4385C1F0092B;
-	Thu, 10 Dec 2026 14:48:49 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IUSWSXbC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F3B31F0092B;
+	Thu, 10 Dec 2026 14:48:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914130;
-	bh=uQ8KcQxtqtU/y0Qyt/ygpUt45pafJtgEF4c2RQCSe2w=;
+	s=korg; t=1796914132;
+	bh=AT941Pi6eMmgtl3oUmLYaV5jVyP/xzyBDRE0BGwWebo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=f/womFBPYph8RFe/yCbCjrClLUyw8Duz66bNEDIl9Uz/EQNI45JXJc8/E8rvahND2
-	 SPQbdycBFrtHAglmpgZ6TEFj4BvkyQYD+WUfP6lDc42J/ZPbZa4iHWQLYu6dP58x9g
-	 /4OBPVWyTcLhnOk6RLnUaVhNWx1E5junEi21cfJU=
+	b=IUSWSXbCTw2dAFLEhQkRkRBF0xWcidDbbtDIaSKGl6MTkGtaI6fM9gF7HNnfbjEjt
+	 5uCz+DPWsUZewQ/hTJptvz8PpsBh7LbKZ5wnOq1M3ecR2TORQvnE7pKdnreTb+51qP
+	 d/sziDV9tyrApB79Oi+24Wm2aRmSbxg2QHW+tbnA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Josef Bacik <josef@toxicpanda.com>,
 	"David Hildenbrand (Arm)" <david@kernel.org>,
 	Andrew Morton <akpm@linux-foundation.org>,
-	luojiajun <luojiajun3@huawei.com>,
-	Josef Bacik <josef@toxicpanda.com>,
+	Daehyeon Ko <4ncienth@gmail.com>,
 	Muchun Song <muchun.song@linux.dev>,
-	Ackerley Tng <ackerleytng@google.com>,
 	"Gregory Price (Meta)" <gourry@gourry.net>,
+	"Oscar Salvador (SUSE)" <osalvador@kernel.org>,
 	Oscar Salvador <osalvador@suse.de>,
 	Naoya Horiguchi <nao.horiguchi@gmail.com>,
 	Mel Gorman <mgorman@suse.de>,
@@ -82,11 +82,11 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Arnd Bergmann <arnd@arndb.de>,
 	Gerd Hoffmann <kraxel@redhat.com>,
 	Chris Mason <mason@kernel.org>,
-	Daehyeon Ko <4ncienth@gmail.com>,
-	Oscar Salvador <osalavador@suse.de>
-Subject: [PATCH 6.12 158/592] hugetlbfs: fix integer overflow in fallocate()
-Date: Thu, 10 Dec 2026 14:33:49 +0100
-Message-ID: <20261210134036.477746115@linuxfoundation.org>
+	luojiajun <luojiajun3@huawei.com>,
+	Ackerley Tng <ackerleytng@google.com>
+Subject: [PATCH 6.12 159/592] hugetlbfs: fix unmapping folios from private VMAs
+Date: Thu, 10 Dec 2026 14:33:50 +0100
+Message-ID: <20261210134036.503266584@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -108,44 +108,35 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: David Hildenbrand (Arm) <david@kernel.org>
+From: Josef Bacik <josef@toxicpanda.com>
 
-commit 49b51228a108b243dbe2ac41ae583ad3c7c5b848 upstream.
+commit da48afefa78d358da74e7cef435e18c28451277a upstream.
 
-hugetlbfs_fallocate() rounds the range end up by adding hpage_size - 1
-to offset + len. vfs_fallocate()'s existing overflow check only makes
-sure that offset + len does not overflow.
+hugetlb_unmap_file_folio() assumes vm_private_data points to a struct
+hugetlb_vma_lock when hugetlb_vma_trylock_write() fails. Since hugetlb VMA
+locking was extended to private VMAs, this can also happen when
+vm_private_data contains a resv_map pointer; treating it as a
+hugetlb_vma_lock corrupts memory and can cause crashes or hangs.
 
-Once we overflow for valid endpoints near LLONG_MAX, we can get a
-negative temporary result that is then converted to a very large
-huge page index.
+Only take the VMA lock when a shareable lock exists, as additional locking
+is only needed for PMD table sharing. The fault mutex and i_mmap_rwsem
+already provide the required protection for private VMAs.
 
-A one-byte allocation ending at LLONG_MAX can therefore consume all
-available huge pages. Pages added beyond LLONG_MAX are skipped during
-inode eviction, leaking them and triggering the BUG_ON() in clear_inode().
+Fix generated by an LLM and sent by Josef Bacik in private.
 
-To fix it, calculate the end index in a simpler way that cannot
-overflow. This also fixes the signed overflow reported by luojiajun in
-2019.
-
-Backporting notes: without commit a08c7193e4f18 ("mm/filemap: remove
-hugetlb special casing in filemap.c"), remove_inode_hugepages() must
-include the final huge page during truncate and eviction.
-
-Link: https://lore.kernel.org/20261116-fixes_hugetlb-v2-0-4dd9e94ea9ac@kernel.org
-Link: https://patch.msgid.link/20261116-fixes_hugetlb-v2-1-4dd9e94ea9ac@kernel.org
-Fixes: 70c3547e36f5 ("hugetlbfs: add hugetlbfs_fallocate()")
+[david@kernel.org: simplify description and comment]
+Link: https://patch.msgid.link/20261116-fixes_hugetlb-v2-7-4dd9e94ea9ac@kernel.org
+Fixes: bf4916922c60 ("hugetlbfs: extend hugetlb_vma_lock to private VMAs")
+Signed-off-by: Josef Bacik <josef@toxicpanda.com>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: luojiajun <luojiajun3@huawei.com>
-Closes: https://lore.kernel.org/all/1554775226-67213-1-git-send-email-luojiajun3@huawei.com/
-Reported-by: Josef Bacik <josef@toxicpanda.com>
+Tested-by: Daehyeon Ko <4ncienth@gmail.com>
+  Link: https://lore.kernel.org/20261116-fixes_hugetlb-v2-7-4dd9e94ea9ac@kernel.org
 Acked-by: Muchun Song <muchun.song@linux.dev>
-Reviewed-by: Ackerley Tng <ackerleytng@google.com>
 Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-  Link: https://lore.kernel.org/20261116-fixes_hugetlb-v2-1-4dd9e94ea9ac@kernel.org
-Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
-Acked-by: Oscar Salvador <osalvador@suse.de>
+  Link: https://lore.kernel.org/179490430300.482102.17633361840450824485.b4-reply@b4
+Acked-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
+Cc: Oscar Salvador <osalvador@suse.de>
 Cc: Naoya Horiguchi <nao.horiguchi@gmail.com>
 Cc: Mel Gorman <mgorman@suse.de>
 Cc: Andy Whitcroft <apw@canonical.com>
@@ -179,35 +170,35 @@ Cc: Sven Schnelle <svens@linux.ibm.com>
 Cc: Arnd Bergmann <arnd@arndb.de>
 Cc: Gerd Hoffmann <kraxel@redhat.com>
 Cc: Chris Mason <mason@kernel.org>
-Cc: Daehyeon Ko <4ncienth@gmail.com>
-Cc: Oscar Salvador <osalavador@suse.de>
+Cc: luojiajun <luojiajun3@huawei.com>
+Cc: Ackerley Tng <ackerleytng@google.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 
- fs/hugetlbfs/inode.c |    8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ fs/hugetlbfs/inode.c |   10 ++++++++++
+ 1 file changed, 10 insertions(+)
 ---
- fs/hugetlbfs/inode.c |    8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ fs/hugetlbfs/inode.c |   10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
 --- a/fs/hugetlbfs/inode.c
 +++ b/fs/hugetlbfs/inode.c
-@@ -816,11 +816,13 @@ static long hugetlbfs_fallocate(struct f
+@@ -486,6 +486,16 @@ retry:
+ 		if (!hugetlb_vma_maps_page(vma, v_start, page))
+ 			continue;
  
- 	/*
- 	 * Default preallocate case.
--	 * For this range, start is rounded down and end is rounded up
--	 * as well as being converted to page offsets.
-+	 * vfs_fallocate() guarantees that offset + len is positive and does
-+	 * not overflow. Avoid overflows when calculating the end huge page
-+	 * index: set it to one past the index of the huge page containing the
-+	 * last byte.
- 	 */
- 	start = offset >> hpage_shift;
--	end = (offset + len + hpage_size - 1) >> hpage_shift;
-+	end = ((offset + len - 1) >> hpage_shift) + 1;
- 
- 	inode_lock(inode);
- 
++		/*
++		 * We only need additional VMA locking here for PMD table
++		 * sharing, which synchronizes on the shareable lock.
++		 */
++		if (!__vma_shareable_lock(vma)) {
++			unmap_hugepage_range(vma, v_start, v_end, NULL,
++					     ZAP_FLAG_DROP_MARKER);
++			continue;
++		}
++
+ 		if (!hugetlb_vma_trylock_write(vma)) {
+ 			vma_lock = vma->vm_private_data;
+ 			/*
 
 
