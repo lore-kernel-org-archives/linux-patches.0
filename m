@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911911;
-	b=0S8hd3qj3dv6hcrtZaBAQJbKCxJ6EvnasfyeRZnbZmyK9NGM6mh6voXHI88y2IlJl7DZ
-	 68ycQfB77B+PYVwSfrGnH4I1QpQ0ej1uPw40nMxpwJPxgj5I7ocSdB990qskhylYA0Ebo
-	 6vkkuf4MPwu+weZS23NQ8Zh20KjRmc8RKQ6eKJQoSqGTMLINoUbZqmRSgazydnPhxIFZa
-	 8r2GA6NMjxuqozOmk/gfIZbyIJaAFXVkou4VyDTVbS9Bn6vOoOkuph4FRmpeaYGYkhMJw
-	 Wt0nNZGweAO+MfHlwlhzFFFYpA6aiwLKcDL5FIaJcabKxK3beuZqfQMuOdqkVv/VLCA==
+	t=1796911914;
+	b=oebmncopzgmxMq9kSP9UY4pc/KW8Sr57GWf2BDpnvOF97eaa7DXpyYzbauWhCw0B3fxC
+	 zS5gOYU/ZMm0FlSacleqP2zw+faeny1iVNKsZT1qgsKhXbNhevKu6pqfydyZF37GfwBUP
+	 JwOuCSB/KQLVX5lyF3zbCKeVlQEY5MT7vELoX8wqDYBigST0Jm1EXKJRg6j8jxOJlu2MD
+	 EAnRi0CulhhStHHx+ajqb4Hn5vyw5+6GgkYN27rcc5sAa+hL0UYaS2x/UF0PtJ0x6127x
+	 MHiHSXVZJzN13HImdVvIQI5bjPmmppyyNXoy7LPe3RbmAZw8U+uMaFgMhYHJ8W4sYPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911911;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911914;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=9AtjP32w/avS+49i4b2znl8ycLlBT3yH63v/lLThXyc=;
-	b=wFuO/1bE+yzGtC77Ab0lrPGeEMUDS+Z8aybpKJo14vqpVbatITFiyxSh3Nrbzy0lpZDk
-	 48nVOqU06uFLiIMa5k/3C0JRk29KnHpIjwJXsclh/Z0UbutouzlHo1qOXWVW7YQ0JK3Le
-	 bnbdjNiOfsnwe0f/YJHAp1GNayVqxQxvhjVn1zKGu/oh0OX4LQllVzF0Qr455Z2IrRZm0
-	 VNlGYvuNZZonWEL7Yydrfcc2m/J+GJ6XxHKioKbWQScco3LacO8hHe8KPeF9cqzLxRIpX
-	 8HNbkeUpX6UIMUo+iAz5xyKXjdxOCAh/RQuMtcadz8dg+ETl8IHeNwex1Oz2dkIKgvg==
+	bh=19GxYT2hdi2wrrp00HGQurAf/I2PPKHkPwu8PPTM6CU=;
+	b=0de/uqCQm64XRikw/VygU3G2U2bZW/9nR11LibiccOHj8SiZ6ZvBQ9eiEvUi5QlClMCq
+	 JHBp7LahTyTDCcHsihngwNKjPcXUQk7hYcs7kLEdDy9578WRsayi/OJ4PluQFLy20MEjs
+	 oWbBMy/kjqQWSpNYNZ5Zai+w0gNYGnQdYg3tltxjUHByvxZUs9iyvqxgUSBcogi9TWjks
+	 +q1OL3CZu5PVG5gIt/mtKFdLA6OyvT0G3HN26/UZsVyJNCBJiPv5dgeuRHcFEhICf+PeD
+	 Ca/yqoUglRuMYFkrFQbbk4thKdcVsupi+8++tSpOdj9CIj7qR6Vgn57JLWyDQib0q1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XQhnzI5T;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hRkvdmEN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9576F606A327;
-	Thu, 10 Dec 2026 14:11:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60887606A32D;
+	Thu, 10 Dec 2026 14:11:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XQhnzI5T
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5C6D1F0092B;
-	Thu, 10 Dec 2026 14:11:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hRkvdmEN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B446A1F0092B;
+	Thu, 10 Dec 2026 14:11:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911911;
-	bh=9AtjP32w/avS+49i4b2znl8ycLlBT3yH63v/lLThXyc=;
+	s=korg; t=1796911914;
+	bh=19GxYT2hdi2wrrp00HGQurAf/I2PPKHkPwu8PPTM6CU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XQhnzI5TDqXSmO7bnQQBPk3twwLmQ+W4qvJsjL996Y+9usE2ukHVUgvnCAcD/MKYu
-	 4Wm2bLwY9AOTvcqM4J90les5foV7pqK0OXsqfF8Qa1Ayw5BVkL/rCd0LnfTTatkzUm
-	 dG66eCFR/nrv3cm/Sh3ghd8dTRFTWM9YdMXPHOqI=
+	b=hRkvdmENo6SZEQddJfTbxqwmcKEl2yuVFVjiyLWDnVkP6Bk2yD7Qwlv9mVzIQL5O7
+	 ZZjero5KcYDiFLkJHR+m4MRMEwuwxye+hqgNrKCg8A2f2lOR9041xwF+4tMgB156rc
+	 8LI87Bd6qAORkcbYq+Tm6knMTH3xUJohC8k8O1Vs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Eduard Orehov <e.orehov@ideco.ru>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Paul Moore <paul@paul-moore.com>
-Subject: [PATCH 6.18 127/588] selinux: initialize sport/dport in __ad_net_init()
-Date: Thu, 10 Dec 2026 14:33:19 +0100
-Message-ID: <20261210134035.332581325@linuxfoundation.org>
+	Zhiqi Zhang <zhiqizhangg@gmail.com>,
+	Willem de Bruijn <willemb@google.com>
+Subject: [PATCH 6.18 101/588] net/sched: dualpi2: refresh head timestamps after trimming
+Date: Thu, 10 Dec 2026 14:32:53 +0100
+Message-ID: <20261210134034.673930764@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -68,67 +67,49 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Eduard Orehov <e.orehov@ideco.ru>
+From: Zhiqi Zhang <zhiqizhangg@gmail.com>
 
-commit 930025b8606765079d168e3b2451151f03ed8e3e upstream.
+commit ba7511b9196fc722204d174743ba71c6b70cca36 upstream.
 
-Since commit dd51fcd42fd6 ("selinux: introduce and use lsm_ad_net_init*()
-helpers") the struct lsm_network_audit used by the SELinux network hooks
-is no longer zeroed; __ad_net_init() sets only netif, sk and family.
-The addresses are always filled in by selinux_parse_skb(), but sport
-and dport are set by selinux_parse_skb_ipv4()/selinux_parse_skb_ipv6()
-only for TCP, UDP and SCTP. For any other protocol (e.g. a raw
-socket with IPPROTO_IGMP, UDP-Lite) and for non-first fragments they
-are left uninitialized.
+Reducing limit or memory_limit in dualpi2_change() removes packets with
+qdisc_dequeue_internal(), bypassing the timestamp refresh performed by
+dequeue_packet(). The cached c_head_ts and l_head_ts can therefore refer
+to a packet that has already been removed. A drained queue keeps a
+nonzero timestamp and reports an increasing delay; a partially trimmed
+queue reports the delay of its old head. These stale delays are also
+used by the PI2 controller.
 
-When such a packet hits an AVC denial (e.g. with NetLabel or secmark
-peer labeling enabled), dump_common_audit_data() passes the garbage
-ports to print_ipv4_addr()/print_ipv6_addr(), which leaks up to four
-bytes of kernel stack into the audit log as "src=" / "dest=" and is
-reported by KMSAN:
+Refresh both cached timestamps from the internal queue heads after the
+trim loop, while still holding the qdisc tree lock. head_enqueue_time()
+returns zero when the corresponding queue is empty.
 
-  BUG: KMSAN: uninit-value in common_lsm_audit+0x2196/0x2ff0
-   print_ipv6_addr security/lsm_audit.c:178 [inline]
-   dump_common_audit_data security/lsm_audit.c:373 [inline]
-   common_lsm_audit+0x2196/0x2ff0 security/lsm_audit.c:458
-   slow_avc_audit+0x17f/0x1d0 security/selinux/avc.c:773
-   avc_has_perm+0x2d6/0x360 security/selinux/avc.c:1191
-   selinux_inet_sys_rcv_skb+0x116/0x280 security/selinux/hooks.c:5326
-   selinux_socket_sock_rcv_skb+0xaae/0x1270 security/selinux/hooks.c:5408
-   security_sock_rcv_skb+0x79/0x120 security/security.c:4853
-   sk_filter_trim_cap+0x18b/0xa60 net/core/filter.c:151
-   sock_queue_rcv_skb_reason+0x46/0x1a0 net/core/sock.c:522
-   rawv6_rcv+0x1b17/0x1c20 net/ipv6/raw.c:371
-   ...
-  Local variable net created at:
-   selinux_socket_sock_rcv_skb+0x118/0x1270 security/selinux/hooks.c
+I identified the issue and reviewed the fix. OpenAI Codex assisted with
+root-cause analysis, the fix and changelog, and automated validation.
+Local regression checks on arm64 net-tree kernels in QEMU pass three
+controls and fail eight trimming checks before the fix; all 11 pass
+with the fix. The tests use real AF_PACKET traffic in an isolated
+network namespace with HFSC shaping, without fault injection.
 
-Initialize sport and dport in __ad_net_init(). Zeroing only these two
-fields keeps the cost low, which was the point of dd51fcd42fd6.
-
-Found by Ideco on behalf of Linux Verification Center
-(linuxtesting.org) with Syzkaller.
-
+Fixes: 8f9516daedd6 ("sched: Add enqueue/dequeue of dualpi2 qdisc")
 Cc: stable@vger.kernel.org
-Fixes: dd51fcd42fd6 ("selinux: introduce and use lsm_ad_net_init*() helpers")
-Signed-off-by: Eduard Orehov <e.orehov@ideco.ru>
-Acked-by: Stephen Smalley <stephen.smalley.work@gmail.com>
-Signed-off-by: Paul Moore <paul@paul-moore.com>
+Signed-off-by: Zhiqi Zhang <zhiqizhangg@gmail.com>
+Link: https://patch.msgid.link/d6273ba14831fb2e63413a0c532ccc716512de78.1795573222.git.zhiqizhangg@gmail.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- security/selinux/hooks.c |    2 ++
+ net/sched/sch_dualpi2.c |    2 ++
  1 file changed, 2 insertions(+)
 
---- a/security/selinux/hooks.c
-+++ b/security/selinux/hooks.c
-@@ -238,6 +238,8 @@ static void __ad_net_init(struct common_
- 	net->netif = ifindex;
- 	net->sk = sk;
- 	net->family = family;
-+	net->sport = 0;
-+	net->dport = 0;
- }
+--- a/net/sched/sch_dualpi2.c
++++ b/net/sched/sch_dualpi2.c
+@@ -941,6 +941,8 @@ static int dualpi2_change(struct Qdisc *
+ 			break;
+ 		}
+ 	}
++	WRITE_ONCE(q->c_head_ts, head_enqueue_time(sch));
++	WRITE_ONCE(q->l_head_ts, head_enqueue_time(q->l_queue));
+ 	qdisc_tree_reduce_backlog(sch, old_qlen - qdisc_qlen(sch),
+ 				  old_backlog - sch->qstats.backlog);
  
- static void ad_net_init_from_sk(struct common_audit_data *ad,
 
 
