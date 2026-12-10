@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912215;
-	b=nnOumF8teZP+bVl+m+YKs4ern82djIDkkIIFbM0ACa9rGweV4ayLt9K0/F28kzK8StOY
-	 rkPIbRCoBKznyZV83GDmuMs7rWW9TwMnIcvt+RnKwydvDwJIzbs8Tx82ANtnli/dKNp14
-	 FVTTkauG1GrOwYB2GDMeZiImkBb1bUlF5pDsnnJavAxX/fC3lfY7r8AVdvE0PEvMQGTiM
-	 LdtbLLarL83lWlrmmbqQP6vbRxjp1iNhDHOnxbq72ZqJ8dwY4UkDInRmhRXTSP6yiVtxt
-	 hbevvNoO3Q+qQKGfjUxUCyCiYDwgefWkK7pb7I5UMwbIDKfrWxq+KOVgyRST0HlstvQ==
+	t=1796912217;
+	b=I0on9dd8WRdUZNTLAFk+fQgpiys7uSwEopu+gprNNilz9rg5z2r8BNBTvF+3VxvKmvaU
+	 1cfnJKL5NBRiNQdNAsvoTygNNHrutG9Rfz8uyq1LrVpXcuvhsNDVkNuMErxGxTQY++3Op
+	 EvqQfgWi+OZEcSfszVbO+rVRrLJcBWQVe+J6a6qcy2XyZ0gB34zYIWi+gDUU+ENWQ0AzD
+	 2ovGa3qVwn5rzBdL15z/glzGmpBVAEPh3emHj4s2EugfH1r9Zl0SZtWddhVDCpcjuy9S8
+	 yycCKniqvDA0ptMfCnDbovgEDCOAp7dyz9YYkcBk8Heo9DsVC5wW0nlNzQY6Wnv4R2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912215;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912217;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=3gwJeItd9JxW9o+WysGz6Ie0wtjbYGEiZsYYmb+oVsI=;
-	b=qY6n/kOp+A9lpXP4JRtClB18dpPYNvDSzFsXwm826Ju8U0RYLiSrAnTwThGDlHXefPKb
-	 zH35fWi8P4efL/qpwQInmicKdPQSbewREkVNF4b/shwRuxJJb+wgKYmS8tQs9AebkkHkm
-	 0akrikxd4fgB9iBSzKIxQnewUX/37qam0aLZDpkcjZQ5L70EUnS5znD5KaMj1sdgJUyD1
-	 GO4oMbZ1uilq1gOjtrvTXVWfw+d+7wDFtPVNo7Tywv+v88gNfeecpIiS7qwQFy5xf94+S
-	 Q6p4g3ePX4jSPN/+YzgS6ZT3wl2U4bK4mQv2PA/Btr4KqHGFqC1o8d90sCaOfHTOBPw==
+	bh=hmkuS7rBXWtSaMp8rTYXtDG29Tpd0jSwmtIGy5O7MzI=;
+	b=w4HjEwdkXEpdu5FGoKVrYYzzc0Cnr9q0mwpCk4hmJM6PaPONvMWl3ge98NaK+Rt70pO8
+	 iWECyVaFs5U85pB3ERg7UsG0YPfKJkdraaobMMHlEgmjhMP5aDqXpaBD0Fyyf+6Imr3fw
+	 kPPqTsaGCKhoiZXT9RkI96xbWLZ53gxo2ITl8mTAZ2obhXXQOs72hDrwl/aoPUG82amQD
+	 SvzCOzdY4jX/Jbw/xnB9ahaTe9S8yJmxjVZJZzHLDXIkea+peYNUH4AQzRgC4+BT+a1OW
+	 bQxt01nGoGn6vnuMm30tSvfXhBvXZVmOthrWoUP3e/rNKMvsOEBKUtOAobYRsNmE93w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MxZnfmXY;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xzk11yOP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14376606A31D;
-	Thu, 10 Dec 2026 14:16:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98DA8606A31A;
+	Thu, 10 Dec 2026 14:16:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MxZnfmXY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C10D1F0092B;
-	Thu, 10 Dec 2026 14:16:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xzk11yOP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E93711F0092B;
+	Thu, 10 Dec 2026 14:16:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912214;
-	bh=3gwJeItd9JxW9o+WysGz6Ie0wtjbYGEiZsYYmb+oVsI=;
+	s=korg; t=1796912217;
+	bh=hmkuS7rBXWtSaMp8rTYXtDG29Tpd0jSwmtIGy5O7MzI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MxZnfmXYSARzDf+OBWKei6QOkC/r52Wzex51Nbir/LThrGvE5oMHk2IYPYzV/eM27
-	 jBNV1W7pXEr594ryqcqNuCQY8gV/bJhgwWlD7l3+nib1TtivZUPK93fhgGtDP1j3P6
-	 HE2QDISYMsSfUOeboj01OtkmKalEaDRwFbqgqSAA=
+	b=xzk11yOPXL2bnrGPUtzdbK9ZKDAxWIfJesEGwbVLQlYIaRb/LccYbH1+xTZrOiZte
+	 EwSV5vISt/P6TVP7LWC1Va5syH+fTyxCh3Wx5kny9nUtrpTQ6auLzDE0hsifIE2TDT
+	 QmzSl1PcoNSGhddahBeduUHYJwdIao5WCmq2uT2k=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Tian Xuechen <202300460064@mail.sdu.edu.cn>,
 	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 236/588] gpio: sifive: Unregister the GPIO chip on unbind
-Date: Thu, 10 Dec 2026 14:35:08 +0100
-Message-ID: <20261210134038.152450858@linuxfoundation.org>
+Subject: [PATCH 6.18 237/588] gpio: xlp: Unregister the GPIO chip on unbind
+Date: Thu, 10 Dec 2026 14:35:09 +0100
+Message-ID: <20261210134038.176041550@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -70,36 +70,36 @@ Content-Transfer-Encoding: 8bit
 
 From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
 
-[ Upstream commit 842e752b40bfd8c5becab4edef14e87194abc88b ]
+[ Upstream commit 00d1323b10c6d34d7b47fd9a9da8026c6f43214c ]
 
-The SiFive driver registers a GPIO chip embedded in managed storage.
-The chip remains registered when the driver unbinds and that storage
-is released.
+The XLP driver registers its GPIO chip without removing it on unbind.
+The GPIO chip and its IRQ parent array are both managed allocations.
 
-Use devm_gpiochip_add_data() to unregister the chip on unbind.
+Use managed GPIO registration so the chip is removed before its
+backing storage is freed.
 
-Fixes: 96868dce644d ("gpio/sifive: Add GPIO driver for SiFive SoCs")
+Fixes: ff7188000679 ("gpio: xlp: GPIO controller for Netlogic XLP SoCs")
 Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
-Link: https://patch.msgid.link/20261128110229.875394-2-202300460064@mail.sdu.edu.cn
+Link: https://patch.msgid.link/20261128110229.875394-3-202300460064@mail.sdu.edu.cn
 Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpio/gpio-sifive.c | 2 +-
+ drivers/gpio/gpio-xlp.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/gpio/gpio-sifive.c b/drivers/gpio/gpio-sifive.c
-index e9a992cd4b9cd..731930abb4d6c 100644
---- a/drivers/gpio/gpio-sifive.c
-+++ b/drivers/gpio/gpio-sifive.c
-@@ -252,7 +252,7 @@ static int sifive_gpio_probe(struct platform_device *pdev)
- 	girq->handler = handle_bad_irq;
+diff --git a/drivers/gpio/gpio-xlp.c b/drivers/gpio/gpio-xlp.c
+index aede6324387f4..9921869ef015a 100644
+--- a/drivers/gpio/gpio-xlp.c
++++ b/drivers/gpio/gpio-xlp.c
+@@ -293,7 +293,7 @@ static int xlp_gpio_probe(struct platform_device *pdev)
  	girq->default_type = IRQ_TYPE_NONE;
+ 	girq->handler = handle_level_irq;
  
--	return gpiochip_add_data(&chip->gen_gc.gc, chip);
-+	return devm_gpiochip_add_data(dev, &chip->gen_gc.gc, chip);
- }
+-	err = gpiochip_add_data(gc, priv);
++	err = devm_gpiochip_add_data(&pdev->dev, gc, priv);
+ 	if (err < 0)
+ 		return err;
  
- static const struct of_device_id sifive_gpio_match[] = {
 -- 
 2.53.0
 
