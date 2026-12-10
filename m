@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917526;
-	b=uHxbA1hMsa246m+mrAKIh0sDDhq9R2BcR9MAJK5gXfRxY8xM2VdP0qG42OSf4b3nbOqx
-	 wDlZHoFaY3S9k/lEfCaql+pTWXhhs2beEaGe24tyDd0UE5kwJAlNl7zN3OVzs8DSkJIqk
-	 gSfvNdioNMC2Abc+lpWAiPPZN4qKA5At/jaJ+LFo0vBOc3UhggdUH7cKTwBslKxzImP+9
-	 TKd3Uevy3qxdQdFsNF8pw1BNVfC/HWn0ma72qPIJpoJdnu9hpaF/fyiimqnUAhIiRHkCE
-	 a35Ia1q6a30ZD8sli60YWvbByi8uO3dGdXW54qrvCe4EwPCi2gNWWiIP7TI6BpDdGsg==
+	t=1796917529;
+	b=5gqbx2I/LzTgvXBpmGf7w/UQnRQvYAUMFq6KYwucedo9ZNNibPOXRdv0JnxeT4hLySCa
+	 +sitWTVp0isaqQTWT/K3jItklD4OEAk3E+mAXEfFop4BnqJBUlYry0R5F/ZYOFJq/EueN
+	 KJft6JxOWS83ff6rEJLcF+9K6/YzUK/cQYg/X/nCh4wZKPnvkuzITsbSZb/OQFmvepdN+
+	 rMSpMzSYix3Riro/ZywBqRNh5ZA4GYV24Xzb8jN0ZpxEwkNz8DDkV1CJ3lfcTpdL+rQgI
+	 sp7ej+1oGy8xkwHBL/tqrrsp9lw7YOdSyH4Z/YRIenvJ+0icizsm/wsKgaLRlmt5a0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917526;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917529;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=8g0lENQPrXazhRL3cV/9evA0i0b37kqBj428RqSrHDE=;
-	b=Mii/M7fjix28vdGIc+BoBzaUW+GLNsnc4IaCuxoA3Z17hUuYoxvq051fidog32UrRz6W
-	 XqyqzMaAyFSHNFt9uF1U9AboL8dPRDR7m4fX0WpKn3QYrVyQ8+E1U2rsaIc2mLwk+k2wR
-	 M5sVEEvb2R5G8mkbK2m940prKWYpcXU2gv/+dA+3N/huKwMg8BPQ3wcrsn5tBfLBL/wqS
-	 nng/mYd5ZbsnTJfMTXKx7wdo+D88oxcxGccxEVUE5lSCZSvbnMO2/vEeCWhz8n3KRkNPK
-	 J3HyVV/0EZVGFKn+45xok9vRqzCqsuv0JOVmHZVPu8o6yEByXBlF/Ubcz6y8w7irD8w==
+	bh=v/gmz5vdxPxJbkn06LuOUMeladGAxJSKH9MifCbPa8c=;
+	b=KMol9g+q0V+zmZXlP7wQghzrQHRrAfINm47RO+5aTuHl2u5iOpUTx+RLtUVpGhO5LxKX
+	 UuSFnRRVChxNfcEWcIp+ArCdztoHOQmIztPrZx/BEq/aPltxarfYdsLwBo8QYYvH8THgk
+	 iUNV5dW9Gm8aPdINkYq/6GlbVNI8egzFCMbCNFUdA2IXnZN9DinNNloLUZ32I5alqFfsx
+	 /zGSVt3s679uHMW/iGMDi3PpcMM52CzpZpP6rsotiU7DvRHGA2tncuRoKh+Cx6hN3VWSS
+	 9AwqPNFm0Hm5Z5jEBYJS46fAKPYRsqYGWlAMbqJ8oyjOwEDNgM6mYhL2dSDocm4sv3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Vx7Ddqmf;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UObj7KRy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BFA5606A31A;
-	Thu, 10 Dec 2026 15:45:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BEE0606A31D;
+	Thu, 10 Dec 2026 15:45:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Vx7Ddqmf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B19AB1F0092B;
-	Thu, 10 Dec 2026 15:45:25 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UObj7KRy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 739A11F0092B;
+	Thu, 10 Dec 2026 15:45:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917526;
-	bh=8g0lENQPrXazhRL3cV/9evA0i0b37kqBj428RqSrHDE=;
+	s=korg; t=1796917529;
+	bh=v/gmz5vdxPxJbkn06LuOUMeladGAxJSKH9MifCbPa8c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Vx7DdqmfAh/zTc9DeuReAfEq32lg0El2k/W1OOvDotyXir+xUzMUobodWQ9Js0vfo
-	 N+yJgFJ+/P7WNhP4i4IyE4ihG5H5Ca4BPew5t5NH7RY4EyLcDJPFxYdtvmqW9EQ3zD
-	 Td2SeLL5UeG0IP5lCyIVrNfXLqDgQawTkuE5RoLI=
+	b=UObj7KRyXSJhGEEiZMFD+qGR0JfBjbeVpdSslPwwjh59Qi8x1Cf3A4OXS9x1Gbinr
+	 L8T44cj7OpnkVd3LffE/Afp9iQnLrodrMRWYwMVGMQbjPGvAOZbnxqXK7OV1Nu4c33
+	 yus8jNhd6171Q+6YwYL3TnZNL3OsXvqkhjyV5a70=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alexander Duyck <alexanderduyck@fb.com>,
+	Kyle Zeng <kylebot@openai.com>,
+	Chris Mason <mason@kernel.org>,
 	Willem de Bruijn <willemb@google.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 260/443] net: Segment CHECKSUM_UNNECESSARY GSO skbs other than fraglist
-Date: Thu, 10 Dec 2026 14:37:43 +0100
-Message-ID: <20261210134027.027161497@linuxfoundation.org>
+Subject: [PATCH 6.1 261/443] net: skbuff: uncharge trimmed zerocopy frags on error
+Date: Thu, 10 Dec 2026 14:37:44 +0100
+Message-ID: <20261210134027.055585473@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -69,76 +70,74 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Alexander Duyck <alexanderduyck@fb.com>
+From: Chris Mason <mason@kernel.org>
 
-[ Upstream commit fdca4b030c78fa2773a94fda3a6dc3ce5558a727 ]
+[ Upstream commit 8b67debdfbf6b370312ebec5c9e0a1c39b5c7733 ]
 
-The netif_needs_gso function lets a GSO skb reach the device unsegmented
-when it is CHECKSUM_PARTIAL or CHECKSUM_UNNECESSARY. The second case was
-added for FCoE, whose transmit path marked CRC offload that way at the
-time. Commit 253aab0597d9 ("fcoe: Use CHECKSUM_PARTIAL to indicate CRC
-offload") moved FCoE back to CHECKSUM_PARTIAL but left the exemption in
-place, with nothing left that needed it. Fraglist GSO, added later, is
-its only user today, as its segments already carry valid checksums.
+__zerocopy_sg_from_iter() accounts for the frags that it adds even when
+it returns an error: it adds the growth of skb->truesize to
+sk_wmem_queued and, unless the skb is pure zerocopy, charges it to the
+socket.
 
-A TCP GSO skb can still arrive as CHECKSUM_UNNECESSARY without being
-fraglist. Hardware LRO builds its aggregates that way, for example mlx5
-sets SKB_GSO_TCPV4 or SKB_GSO_TCPV6 and CHECKSUM_UNNECESSARY, without
-SKB_GSO_DODGY. IP forwarding and bridging turn LRO off, but a tc mirred
-redirect does not, so such an skb can be sent out another device. It
-has no csum_start and its TCP checksum field is whatever the aggregate
-left there. Drivers that only set up TSO for CHECKSUM_PARTIAL, such as
-fbnic, i40e and ice, then send the whole skb as one oversized frame
-with a bad checksum.
+On error, skb_zerocopy_iter_stream() cannot free the skb, as it may hold
+data from an earlier send. It trims the new frags, but leaves
+skb->truesize and their accounting in place.
 
-Have the validate_xmit_skb function mark any CHECKSUM_UNNECESSARY GSO
-skb other than fraglist as CHECKSUM_NONE, which means the same on
-transmit but is not exempt in the netif_needs_gso function. The
-__skb_gso_segment function then unshares the header and the TCP GSO
-code sets the skb up as CHECKSUM_PARTIAL, so a device with TSO segments
-it in hardware. Without TSO, and for UDP, it is segmented in software.
-The callers of the netif_needs_gso function that decide on segmentation
-for themselves, such as tap, are left as they are.
+Repeated failed sends to the same skb accumulate this stale accounting.
+This can inflate TCP memory accounting past tcp_mem, and can wrap
+skb->truesize, leading to a use-after-free of the socket.
 
-Found by code inspection. In QEMU with an emulated fbnic, TCPv4 and
-TCPv6 GSO skbs built this way each went out as a single 11 KB frame
-with a bad TCP checksum. With this change they are segmented into
-MSS-sized frames with valid checksums.
+Undo the accounting after the trim. If the trim fails, the frags and
+their accounting remain. The trim only fails if the skb is cloned,
+which is not expected for the unsent skb at the TCP write queue tail.
 
-Fixes: 253aab0597d9 ("fcoe: Use CHECKSUM_PARTIAL to indicate CRC offload")
-Signed-off-by: Alexander Duyck <alexanderduyck@fb.com>
-Reviewed-by: Willem de Bruijn <willemb@google.com>
-Link: https://patch.msgid.link/179372577673.49909.11253315483074546903.stgit@ahduyck-xeon-server.home.arpa
+The issue was found by an LLM.
+
+Fixes: 52267790ef52 ("sock: add MSG_ZEROCOPY")
+Reported-by: Kyle Zeng <kylebot@openai.com>
+Signed-off-by: Chris Mason <mason@kernel.org>
+[willemb: revised commit message]
+Signed-off-by: Willem de Bruijn <willemb@google.com>
+Link: https://patch.msgid.link/20261105223512.3647504-1-willemdebruijn.kernel@gmail.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ sashal: Dropped the validate_xmit_unreadable_skb() context lines that this tree lacks and inserted the same 12-line check at the top of validate_xmit_skb(). ]
+[ sashal: Context adapted for the older skb_zerocopy_iter_stream(), which has no link_skb branch or binding argument; the new orig_truesize is added next to orig_uarg. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/core/dev.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ net/core/skbuff.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/net/core/dev.c b/net/core/dev.c
-index 5210ea9676050..dc0d2bf3c3a76 100644
---- a/net/core/dev.c
-+++ b/net/core/dev.c
-@@ -3803,6 +3803,18 @@ static struct sk_buff *validate_xmit_skb(struct sk_buff *skb, struct net_device
+diff --git a/net/core/skbuff.c b/net/core/skbuff.c
+index f082a390e7320..423b329161df2 100644
+--- a/net/core/skbuff.c
++++ b/net/core/skbuff.c
+@@ -1479,6 +1479,7 @@ int skb_zerocopy_iter_stream(struct sock *sk, struct sk_buff *skb,
+ 			     struct ubuf_info *uarg)
  {
- 	netdev_features_t features;
+ 	struct ubuf_info *orig_uarg = skb_zcopy(skb);
++	unsigned int orig_truesize = skb->truesize;
+ 	int err, orig_len = skb->len;
  
-+	/* Only fraglist GSO, whose segments already carry valid checksums,
-+	 * can be handed to a device as CHECKSUM_UNNECESSARY. Any other GSO
-+	 * skb has no csum_start for the device to segment from. NONE means
-+	 * the same on transmit, but makes netif_needs_gso() send it to the
-+	 * GSO code, which turns TCP into CHECKSUM_PARTIAL for TSO and
-+	 * segments anything the device cannot offload in software.
-+	 */
-+	if (unlikely(skb->ip_summed == CHECKSUM_UNNECESSARY &&
-+		     skb_is_gso(skb) &&
-+		     !(skb_shinfo(skb)->gso_type & SKB_GSO_FRAGLIST)))
-+		skb->ip_summed = CHECKSUM_NONE;
-+
- 	features = netif_skb_features(skb);
- 	skb = validate_xmit_vlan(skb, features);
- 	if (unlikely(!skb))
+ 	/* An skb can only point to one uarg. This edge case happens when
+@@ -1489,12 +1490,18 @@ int skb_zerocopy_iter_stream(struct sock *sk, struct sk_buff *skb,
+ 
+ 	err = __zerocopy_sg_from_iter(msg, sk, skb, &msg->msg_iter, len);
+ 	if (err == -EFAULT || (err == -EMSGSIZE && skb->len == orig_len)) {
++		u32 delta_truesize = skb->truesize - orig_truesize;
+ 		struct sock *save_sk = skb->sk;
+ 
+ 		/* Streams do not free skb on error. Reset to prev state. */
+ 		iov_iter_revert(&msg->msg_iter, skb->len - orig_len);
+ 		skb->sk = sk;
+-		___pskb_trim(skb, orig_len);
++		if (!___pskb_trim(skb, orig_len)) {
++			skb->truesize -= delta_truesize;
++			sk_wmem_queued_add(sk, -delta_truesize);
++			if (!skb_zcopy_pure(skb))
++				sk_mem_uncharge(sk, delta_truesize);
++		}
+ 		skb->sk = save_sk;
+ 		return err;
+ 	}
 -- 
 2.53.0
 
