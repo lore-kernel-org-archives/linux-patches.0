@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913380;
-	b=D7g5FQcHmP9ggB8Ig0LqdkFBuvtQXPuKtQSlrTMLVKUazPFf95In4v3KdUjkqofVoPRE
-	 P6/jRR8WvTOObMpTLLHbN+NjqZy+Wq3k5KiXJS1P8IlMde2rorGUAo4x+MZlDxk+Kexny
-	 jxPd8Idc16VL9kZLrAgQ51dPCYa680qiCG0R4rc+y+lKm1AL6iqnAbwTuGLpSbqka1gNn
-	 dge0nzM09Vs302BCeAXEenXOi173YYbwypLnK8V5ZgvnxIp9/9zLvltTiGBqICjRH7YVE
-	 uObcky4tOy7VUIgBMTG9WfTVUWrOAUnoTqiwKBs9GK9RdzCaN4IKFxS6vFLD24Hk/vQ==
+	t=1796913383;
+	b=PFs/42pv8cNSqnlvFxHdguWeogK0mQz+U5zaF1fUR5MPhzUC904PWJWi2zzq2khwmdza
+	 Cy6FJpUHPJLulAWthBJiB6FvlmrPMT/wPavBO5QwMuCNIZMAa7/9afQX1pleJt0TpN6TU
+	 MBp5s9lPcPpNKPMxGbNtxLpLnaxixi18kTOIfRfCBf1r9wpFl2QfyADeOKr5TdJHVDDmz
+	 bEbyNtCHAqi2u/6QVcvHbbjKz3XI/J5hLT4sBtAWfF8dS5WNPJxYI0WWYZG0LrK/hDtAR
+	 QePBazao8viGuYRxDZuAMaC/Zd22i2CMuYfjxm4sb+r1lfQE9JQu0S/wU2A6Hg5iWIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913380;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913383;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=pPpd5ZTs+YRnGcSTmHc9SF6NrGCilBVn0WSkM35EkBQ=;
-	b=afdoDAROYPJlIgK0EBjFnVa1Pp+nqskiukYYV8uIoOw2vcFXqstW1uJNLSfy/uiDW2vm
-	 ZcyFG+Y2eAPDP61v00eNjmcD5xCrJ8iaACe+OwicM9Z696Sm5HY/CsR2xDVrJfbCRRFVF
-	 GAHoYdhEYvdk1MbPnf9VbWNtoCkVJdwmSKk8ZvWFu5/u1fPzqRy9qQPNGG/OJdOhACwar
-	 td3fEcicZowhgBn6KMS/xndma30LChqPmC7jBkfuNMA2YWJlnjttYfvhgOJSITc0ikNK/
-	 3N2B+IQOKDQ+O+Z5WauzSkK0XdBTMq/2nNmr75Np/fIR8ylcWLNuMX8nCkJdFhH4w8w==
+	bh=5vcvrq70sAt4DFPRrydzaEL8Xfmt1P9IiWqhFHEWdoM=;
+	b=fexQ+ipPyQl0baWZji8iAD+r7WNTRIuVZLI1QQIT78F6+VzYZIZEZQEqqErvtfFGG+VG
+	 kFfqjcmCk+4KbrVk9iiTtMkPz0521hrWvI8rWE/M1AGz/UNDqPL2J2Oyr3A0Ey5FxJGCH
+	 +/E9jhkcAquwtWZX/SDtLXLO4skyawv2USFBpz5qV0rG6Yg/wu9gh6kTya/tcedci2as+
+	 PHbX0BU2LAAEHZ4fMKtBYSITXYHkGv6wS9loO+sHt3t3Nc2ZSbvDUDg3m1j21Qc1JOda4
+	 9aysDM3DIyIlvrvGceM3twYyAbZoG2Kgr4zii/1QI2pu5l5sVAbFJIXcz06ImaoDWdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2FUYjTsU;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GjqzGMsF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82C54606A31A;
-	Thu, 10 Dec 2026 14:36:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59B14606A31A;
+	Thu, 10 Dec 2026 14:36:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2FUYjTsU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D75651F0092B;
-	Thu, 10 Dec 2026 14:36:19 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GjqzGMsF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB9441F00936;
+	Thu, 10 Dec 2026 14:36:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913380;
-	bh=pPpd5ZTs+YRnGcSTmHc9SF6NrGCilBVn0WSkM35EkBQ=;
+	s=korg; t=1796913383;
+	bh=5vcvrq70sAt4DFPRrydzaEL8Xfmt1P9IiWqhFHEWdoM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=2FUYjTsUZUMXafIEyMmZCC6Y3J3W543Pq+eDVFKs3U/pBY7KekBqai7Pzgd80DdP7
-	 +g1qm313K/tOh0HJ7aiw+T9TgZ2vaYoFcjDZIkxf9VSjc3EfhgIRxJlXKN2LKDdFTH
-	 hf7hppBozDoMt32DAnfxRoeltgFeM/xbvcD0mP0w=
+	b=GjqzGMsF8yeNiG0Rx+SPcFcUPbLFQk33dNf0110YHWEdT/aEUGb28gNPifNpVDJAQ
+	 ERaW97CmUloDp1XmL0erJ1ZV+HJKQvSoYXfe4wXKeroyZdEPRiCIm5xMr2g5lcqMMQ
+	 pjUyHqA9RgMCFqgHyKyXkmjej18KUU590UsnLCLM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Miloslav Brada <email@miloslavbrada.cz>,
+	Rongen Wang <security@nitrohex.com>,
 	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 437/588] ALSA: usb-audio: Dont queue playback URBs after stop
-Date: Thu, 10 Dec 2026 14:38:29 +0100
-Message-ID: <20261210134043.043787569@linuxfoundation.org>
+Subject: [PATCH 6.18 438/588] ALSA: timer: Protect the slave instance flags with the timer lock
+Date: Thu, 10 Dec 2026 14:38:30 +0100
+Message-ID: <20261210134043.067376227@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -68,52 +68,151 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Takashi Iwai <tiwai@suse.de>
+From: Rongen Wang <security@nitrohex.com>
 
-[ Upstream commit 5a6fcabe156e91c6ef2435a74f2d16e6dd39f7c7 ]
+[ Upstream commit 8e324d767bdc5ab38b0e1e921e786ff9ea514188 ]
 
-Although we've tried to address the corrupted ready_list for the
-playback URBs due to the concurrent start/stop of streams, there seems
-still a slight race: namely, in snd_complete_urb(), the driver checks
-the EP check via ep_state_running() and process
-push_back_to_ready_list() only when the EP isn't stopped.  But since
-the EP state change can still happen between the EP state check and
-push_back_to_ready_list(), push_back_to_ready_list() may queue the
-URBs unexpectedly even after the EP gets stopped.  This may result in
-a list corruption when the stream is restarted.
+snd_timer_start_slave() and snd_timer_stop_slave() set and clear
+SNDRV_TIMER_IFLG_RUNNING in timeri->flags while holding only
+timeri_lock.  For a slave that is linked to a master, the interrupt
+path updates the same word under timer->lock:
+snd_timer_process_callbacks() sets SNDRV_TIMER_IFLG_CALLBACK before it
+calls the instance callback and clears it afterwards.  Both sides do a
+plain read-modify-write, so when they overlap one of the two updates is
+lost.
 
-The addition to the list itself is properly protected by a lock, so as
-a stop-gap, just add the EP state check again before actually adding
-to the list.
+If the set of SNDRV_TIMER_IFLG_CALLBACK is lost,
+snd_timer_close_locked() does not wait for the callback that is still
+running, the owner frees the instance, and the interrupt path clears
+the flag in the freed object:
 
-In a long-term, we should reorganize the code to cover the EP state
-changes more consistently, but this should suffice for the particular
-race, at least.
+  BUG: KASAN: slab-use-after-free in snd_timer_process_callbacks+0x269/0x2b0
+  Read of size 4 at addr ffff888007e5cc10 by task poc/90
+   snd_timer_process_callbacks+0x269/0x2b0
+   snd_timer_interrupt+0x7b8/0x1100
+   snd_utimer_ioctl+0x7c/0xb0
+  Freed by task 91:
+   kfree+0x127/0x3b0
+   __snd_timer_user_ioctl.isra.0+0xe93/0x28f0
 
-Reported-by: Miloslav Brada <email@miloslavbrada.cz>
-Closes: https://lore.kernel.org/awZs88beIhMcOchv@genesis.transkript.cz
-Cc: <stable@vger.kernel.org>
-Link: https://patch.msgid.link/20261125141057.2094719-1-tiwai@suse.de
+If the clear is lost instead, the flag stays set: the instance gets no
+further callbacks, and closing it spins in the drain loop of
+snd_timer_close_locked() with register_mutex held, which blocks every
+other open and close of an ALSA timer.
+
+Take timer->lock around the whole flag update of a linked slave, as
+snd_timer_start1() and snd_timer_stop1() do for master instances.  The
+callers hold timeri_lock, so timeri->timer is stable, and the lock
+order is the one these functions already use.  A slave that is not
+linked to a master cannot be reached from any timer and needs no
+additional protection.
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Cc: stable@vger.kernel.org
+Signed-off-by: Rongen Wang <security@nitrohex.com>
+Link: https://patch.msgid.link/20261126-alsa-timer-slave-flags-v2-1-8e07a536fea3@nitrohex.com
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/usb/endpoint.c | 3 +++
- 1 file changed, 3 insertions(+)
+ sound/core/timer.c | 50 +++++++++++++++++++++++++++++++++++++++-------
+ 1 file changed, 43 insertions(+), 7 deletions(-)
 
-diff --git a/sound/usb/endpoint.c b/sound/usb/endpoint.c
-index 642463669a27d..65832d74a6258 100644
---- a/sound/usb/endpoint.c
-+++ b/sound/usb/endpoint.c
-@@ -446,6 +446,9 @@ static void push_back_to_ready_list(struct snd_usb_endpoint *ep,
- 				    struct snd_urb_ctx *ctx)
+diff --git a/sound/core/timer.c b/sound/core/timer.c
+index 37c298aa287c0..bdeb7b342d0fa 100644
+--- a/sound/core/timer.c
++++ b/sound/core/timer.c
+@@ -605,9 +605,12 @@ static int snd_timer_start1(struct snd_timer_instance *timeri,
+ 	return result;
+ }
+ 
+-/* start/continue a slave timer */
+-static int snd_timer_start_slave(struct snd_timer_instance *timeri,
+-				 bool start)
++/*
++ * start/continue a slave timer;
++ * called with timer->lock held when the slave is linked to a master
++ */
++static int __snd_timer_start_slave(struct snd_timer_instance *timeri,
++				   bool start)
  {
- 	guard(spinlock_irqsave)(&ep->lock);
-+	/* don't re-queue after stop_urbs() flushed the list */
-+	if (!ep_state_running(ep))
-+		return;
- 	/* ctx may still be linked: a stale completion racing a stop/restart. */
- 	if (list_empty(&ctx->ready_list))
- 		list_add_tail(&ctx->ready_list, &ep->ready_playback_urbs);
+ 	guard(spinlock_irqsave)(&slave_active_lock);
+ 	if (timeri->flags & SNDRV_TIMER_IFLG_DEAD)
+@@ -616,7 +619,6 @@ static int snd_timer_start_slave(struct snd_timer_instance *timeri,
+ 		return -EBUSY;
+ 	timeri->flags |= SNDRV_TIMER_IFLG_RUNNING;
+ 	if (timeri->master && timeri->timer) {
+-		guard(spinlock)(&timeri->timer->lock);
+ 		list_add_tail(&timeri->active_list,
+ 			      &timeri->master->slave_active_head);
+ 		snd_timer_notify1(timeri, start ? SNDRV_TIMER_EVENT_START :
+@@ -625,6 +627,27 @@ static int snd_timer_start_slave(struct snd_timer_instance *timeri,
+ 	return 1; /* delayed start */
+ }
+ 
++/*
++ * start/continue a slave timer
++ *
++ * The flags of a slave linked to a master are updated also from the timer
++ * interrupt (SNDRV_TIMER_IFLG_CALLBACK in snd_timer_process_callbacks())
++ * under timer->lock.  Change them only under the same lock, otherwise one
++ * of the two read-modify-write updates may get lost.  The caller holds
++ * timeri_lock, hence timeri->timer can't change here; an unlinked slave is
++ * not reachable from any timer and needs no further protection.
++ */
++static int snd_timer_start_slave(struct snd_timer_instance *timeri,
++				 bool start)
++{
++	struct snd_timer *timer = timeri->timer;
++
++	if (!timer)
++		return __snd_timer_start_slave(timeri, start);
++	guard(spinlock)(&timer->lock);
++	return __snd_timer_start_slave(timeri, start);
++}
++
+ /* stop/pause a master timer */
+ static int snd_timer_stop1(struct snd_timer_instance *timeri, bool stop)
+ {
+@@ -667,8 +690,11 @@ static int snd_timer_stop1(struct snd_timer_instance *timeri, bool stop)
+ 	return 0;
+ }
+ 
+-/* stop/pause a slave timer */
+-static int snd_timer_stop_slave(struct snd_timer_instance *timeri, bool stop)
++/*
++ * stop/pause a slave timer;
++ * called with timer->lock held when the slave is linked to a master
++ */
++static int __snd_timer_stop_slave(struct snd_timer_instance *timeri, bool stop)
+ {
+ 	bool running;
+ 
+@@ -676,7 +702,6 @@ static int snd_timer_stop_slave(struct snd_timer_instance *timeri, bool stop)
+ 	running = timeri->flags & SNDRV_TIMER_IFLG_RUNNING;
+ 	timeri->flags &= ~SNDRV_TIMER_IFLG_RUNNING;
+ 	if (timeri->timer) {
+-		guard(spinlock)(&timeri->timer->lock);
+ 		list_del_init(&timeri->ack_list);
+ 		list_del_init(&timeri->active_list);
+ 		if (running)
+@@ -686,6 +711,17 @@ static int snd_timer_stop_slave(struct snd_timer_instance *timeri, bool stop)
+ 	return running ? 0 : -EBUSY;
+ }
+ 
++/* stop/pause a slave timer; see snd_timer_start_slave() for the locking */
++static int snd_timer_stop_slave(struct snd_timer_instance *timeri, bool stop)
++{
++	struct snd_timer *timer = timeri->timer;
++
++	if (!timer)
++		return __snd_timer_stop_slave(timeri, stop);
++	guard(spinlock)(&timer->lock);
++	return __snd_timer_stop_slave(timeri, stop);
++}
++
+ /*
+  *  start the timer instance
+  */
 -- 
 2.53.0
 
