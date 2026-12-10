@@ -1,53 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917453;
-	b=flwI/W/U0bUe684AjHKJ5EdqCpsswi82Sr+236ib02hFKDghunCZerzXW+QDy534v9lM
-	 aM7sOGbgItS1lEyg5YHlp2f3mknrVekM8oPUkzjTHvMo5N3RnmjxaJWgW5GPY1PL/SNrU
-	 yyvHvCEejYwY4LeKeKpnvUaR394TXN3aBx89wrR9H4BADvfqaoM+XkeMH0vpPWT6olC6W
-	 ND3+ggrxYvyrFndp2K7GTgVQTuN0WU56Qnz37F/XATFMTW93sS1H47AUDovZ1FLZpaPmI
-	 CU8Q0178wwbY1gQhVsEKd1nuVnX9fIJWk31kgybDhywVImw8++j3ODbQfgjo0Pgg0Bw==
+	t=1796917456;
+	b=1iAINFeGAYKIKQb0x8FgNpiJrodSKxCnv0YZwQeAuX43sLM819/43hSxXKIc56HhYYm/
+	 ER2HAlVnZusO84ZBupZcCBpKat184zMDpkCrf10Q2cNCr0JyxQ+g8lwHRYA9SQpfonyLX
+	 g9j48w05i51JIE+Hl4LG2q+bhJ9lVWcOiJCSXXmTD1cuX/iAWyr7X+GA1lSjZO1T7Kgo0
+	 zdqMnH8Rt7cBGJOy6qMfhiWcksTG/0riSdSgeZiqnD5u/OzCmr620ZdMsQnisLa3epkwA
+	 /GWjcTvmWveog4MxYdMFmA85v5hqBTp/OHjKjAU7zBW8vcBUZGeuK04vS9uZwgd+lYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917453;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917456;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=tyJSx4stgB2XFAXSKlL/nKyRy7CHL79TmHFdAAZ4C6U=;
-	b=yyoiuTfej8gRXVRsvxFflOZrXH+vxYZGO8pRzwetc/olFDSemIDnLWZG71DICpgko64n
-	 Jdw02+MKAp640tvYZ+PlKhgaQr30MCzTGRODSG7InNQpA2CmJjuMGeTKEj0LDMon1x1jC
-	 oTC0Oc+KAza3T7k+bPO7JtC2Xd+gWumz/+Ppgsx/odiiBG5rlSKt7hKHhYN8ywcF7P/qg
-	 5wPfgAdnq1+exhzmETDqf80B+hHBYOC4/i7Z6b+jGl0aeb2Tyw8fIcWC49Mrj6uV7ie02
-	 5seIPP5TvxB+js5pnza5xOhdN9sy5KLEB0F05nVETLAix8RJi1iN2JH5JddgEAnjrEg==
+	bh=jLHRE9DjkfqdoDdvBYCBu7nW1i8yQ5N/ybhpVHassTI=;
+	b=r3ot3UNUgaIz2fElmtJj9PHCbqvp7getGoLShpSLU3dVV0KBI9AltfvEpk+qm0GMDS5R
+	 Eszm/7f90OpSYyv9N2x/SNDK1+jrHiYp1WqgZROB0VaPbPU2/Ib1cA8ErCfTZN5Oda94z
+	 pMJHIuz9p6fM4Xn1+i/UV8lSXfHEBUePbTY+LhYBnSkGuEzeCkAVi5Ga8TVA8Gl2Ea/Ue
+	 8IU3FFrSTsgMZe+Vbeq+D1kwu5bQJmU5PV7e4uxpYPyqWuyeXz7FmrXGElq/68my4y2zH
+	 qwkfTuD5jUCvCpxnWRD+eFNcE97okQZHw1HriSP6KLSiiGQIvYS4yiVKMjW73yHALZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GYNzmpYW;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KeEwiob0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36AA6606A31A;
-	Thu, 10 Dec 2026 15:44:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8722606A31A;
+	Thu, 10 Dec 2026 15:44:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GYNzmpYW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8536D1F0092B;
-	Thu, 10 Dec 2026 15:44:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KeEwiob0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4EEE11F00936;
+	Thu, 10 Dec 2026 15:44:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917453;
-	bh=tyJSx4stgB2XFAXSKlL/nKyRy7CHL79TmHFdAAZ4C6U=;
+	s=korg; t=1796917455;
+	bh=jLHRE9DjkfqdoDdvBYCBu7nW1i8yQ5N/ybhpVHassTI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GYNzmpYW90CIFAb6QN+sEMGFM7ZBexp79T+agCcckNRUY+Stb2BdBrVJRPOyDnMha
-	 ZAzZee7MXWXhw9uxmODpo3rgiAWGGYerwAnLNco22IdJvK5NtrOpW7CKxYys2lv0/J
-	 9UyRZEKGP86ICW2Lh4Nlh/eMlD9oz/c+ruDpLwWM=
+	b=KeEwiob0gmfnf9DOmiCX6jLZjy3cEct68twRGctd0MT4TyYShVCwhy4+hHYbH+1ML
+	 5CBfrAZE4H0ETtKHI6Mac+4MEd4XNkSyQovp8HMbqYF62Gk6AXDxsqnxkEyb53kEpO
+	 YpIZEWMaKYFAisUuRKEmv+/8glopqMNzpuzyx71Y=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Yunye Zhao <yunye.zhao@linux.alibaba.com>,
-	Stefan Hajnoczi <stefanha@redhat.com>,
-	Jens Axboe <axboe@kernel.dk>,
+	Anvik Loitongbam <permissiontogallop@gmail.com>,
+	Yingjie Wang <x-professor@outlook.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Neal Cardwell <ncardwell@google.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 228/443] virtio_blk: freeze the virtqueue layout at probe time
-Date: Thu, 10 Dec 2026 14:37:11 +0100
-Message-ID: <20261210134026.201174178@linuxfoundation.org>
+Subject: [PATCH 6.1 237/443] tcp: ipv6: do not read ireq->pktopts from tcp_v6_send_synack()
+Date: Thu, 10 Dec 2026 14:37:20 +0100
+Message-ID: <20261210134026.433339981@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -69,112 +73,115 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yunye Zhao <yunye.zhao@linux.alibaba.com>
+From: Eric Dumazet <edumazet@kernel.org>
 
-[ Upstream commit d53c1a12ff1cfdb12770ddcfdf5603915d0ba0d8 ]
+[ Upstream commit 8e069fd3fd396b89af417e50b359bc9892dd41cd ]
 
-init_vq() reads the writable num_request_queues and poll_queues module
-parameters both at probe and when recreating virtqueues after suspend
-or reset. However, virtio-blk does not update the blk-mq hardware queue
-count or queue maps on restore.
+When IPV6_FL_F_REFLECT is set on a listener, or the
+net.ipv6.flowlabel_reflect sysctl has FLOWLABEL_REFLECT_ESTABLISHED,
+tcp_v6_send_synack() reflects the flowlabel of the SYN packet,
+reading it from the skb stored in ireq->pktopts.
 
-Increasing poll_queues can therefore remove the completion callback
-from a virtqueue still used for interrupt-driven I/O, leaving requests
-uncompleted. Reducing the effective request queue count through
-num_request_queues can instead leave existing hardware contexts
-indexing beyond the reallocated vblk->vqs array.
+Since commit 079096f103fa ("tcp/dccp: install syn_recv requests
+into ehash table"), request sockets are processed without holding
+the listener lock. A cpu can then process a retransmitted SYN for a
+request socket, and send a SYNACK from tcp_check_req(), while another
+cpu receives the ACK completing the 3WHS. tcp_v6_syn_recv_sock()
+consumes ireq->pktopts when it wins the hashdance, and the first cpu
+reads a freed skb:
 
-Determine the virtqueue count and the split between interrupt-driven
-and polling queues once at probe, and reuse this layout when
-recreating the virtqueues. Changes to these module parameters then
-affect only subsequently probed devices.
+  BUG: KASAN: slab-use-after-free in tcp_v6_send_synack (include/linux/skbuff.h:3152 include/linux/ipv6.h:110 net/ipv6/tcp_ipv6.c:582)
+  Read of size 8 at addr ffff88802b08b608 by task poc-ipv6-pktopt/5076
 
-Fixes: 0989c41bed96 ("virtio-blk: add num_request_queues module parameter")
-Signed-off-by: Yunye Zhao <yunye.zhao@linux.alibaba.com>
-Reviewed-by: Stefan Hajnoczi <stefanha@redhat.com>
-Link: https://patch.msgid.link/20261102133740.88919-1-yunye.zhao@linux.alibaba.com
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
-[ sashal: Split the layout code out of init_vq() into a new virtblk_init_queue_layout() called from probe; the older callbacks/names and kmalloc_array() code in init_vq() stays as is. ]
+  Call Trace:
+   <IRQ>
+   tcp_v6_send_synack (include/linux/skbuff.h:3152 include/linux/ipv6.h:110 net/ipv6/tcp_ipv6.c:582)
+   tcp_rtx_synack (net/ipv4/tcp_output.c:4719)
+   tcp_check_req (net/ipv4/tcp_minisocks.c:762)
+   tcp_v6_rcv (net/ipv6/tcp_ipv6.c:1826)
+   ip6_protocol_deliver_rcu (net/ipv6/ip6_input.c:479)
+   ip6_input_finish (net/ipv6/ip6_input.c:534)
+   ip6_input (include/linux/netfilter.h:325 include/linux/netfilter.h:319 net/ipv6/ip6_input.c:545)
+   ipv6_rcv (include/net/dst.h:481 net/ipv6/ip6_input.c:119 include/linux/netfilter.h:325 include/linux/netfilter.h:319 net/ipv6/ip6_input.c:351)
+
+  Freed by task 5074 on cpu 0 at 15.412249s:
+   kmem_cache_free (include/linux/kasan.h:235 mm/slub.c:2780 mm/slub.c:6630 mm/slub.c:6757)
+   tcp_v6_syn_recv_sock (net/ipv6/tcp_ipv6.c:1528)
+   tcp_check_req (net/ipv4/tcp_minisocks.c:934)
+   tcp_v6_rcv (net/ipv6/tcp_ipv6.c:1826)
+   ip6_protocol_deliver_rcu (net/ipv6/ip6_input.c:479)
+   ip6_input_finish (net/ipv6/ip6_input.c:534)
+
+Request socket migration has the same issue: reqsk_migrate_reset()
+transfers ireq->pktopts to the clone, which can be freed while
+another cpu holding a reference on the old request socket is still
+sending a SYNACK.
+
+The SYNACK timer itself is not an issue, because
+inet_csk_reqsk_queue_drop() calls timer_delete_sync().
+
+Save the flowlabel of the SYN in the request socket instead, so that
+tcp_v6_send_synack() no longer needs ireq->pktopts.
+
+As a side effect, the flowlabel is also reflected for SYN packets
+reusing a TIME_WAIT socket, as ireq->pktopts is not set in this case.
+
+Fixes: e994b2f0fb92 ("tcp: do not lock listener to process SYN packets")
+Fixes: 079096f103fa ("tcp/dccp: install syn_recv requests into ehash table")
+Fixes: c905dee62232 ("tcp: Migrate TCP_NEW_SYN_RECV requests at retransmitting SYN+ACKs.")
+Reported-by: Anvik Loitongbam <permissiontogallop@gmail.com>
+Reported-by: Yingjie Wang <x-professor@outlook.com>
+Closes: https://lore.kernel.org/netdev/82c31e4d5043f3dbd11b44177cfba779d335aae3.1793599929.git.x-professor@outlook.com/
+Signed-off-by: Eric Dumazet <edumazet@kernel.org>
+Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+Reviewed-by: Neal Cardwell <ncardwell@google.com>
+Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
+Link: https://patch.msgid.link/20261102075441.3771550-1-edumazet@kernel.org
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+[ sashal: Replaced inet6_test_bit(REPFLOW, sk) with np->repflow in tcp_v6_send_synack(), and adjusted tcp_v6_init_req() and tcp.h context lines for missing LOOPBACK4_IPV6 and TCP-AO lines. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/block/virtio_blk.c | 33 ++++++++++++++++++++++++---------
- 1 file changed, 24 insertions(+), 9 deletions(-)
+ include/linux/tcp.h | 3 +++
+ net/ipv6/tcp_ipv6.c | 5 +++--
+ 2 files changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/block/virtio_blk.c b/drivers/block/virtio_blk.c
-index 7a543b675936f..f7dc70bba4d70 100644
---- a/drivers/block/virtio_blk.c
-+++ b/drivers/block/virtio_blk.c
-@@ -602,17 +602,13 @@ static void virtblk_config_changed(struct virtio_device *vdev)
- 	queue_work(virtblk_wq, &vblk->config_work);
- }
+diff --git a/include/linux/tcp.h b/include/linux/tcp.h
+index 6137f0455e3fc..0b38bd8cc4004 100644
+--- a/include/linux/tcp.h
++++ b/include/linux/tcp.h
+@@ -165,6 +165,9 @@ struct tcp_request_sock {
+ 						  * after data-in-SYN.
+ 						  */
+ 	u8				syn_tos;
++#if IS_ENABLED(CONFIG_IPV6)
++	__be32				syn_flowlabel;
++#endif
+ };
  
--static int init_vq(struct virtio_blk *vblk)
-+/* Keep the queue layout unchanged for the lifetime of the tag set. */
-+static int virtblk_init_queue_layout(struct virtio_blk *vblk)
- {
--	int err;
--	unsigned short i;
--	vq_callback_t **callbacks;
--	const char **names;
--	struct virtqueue **vqs;
-+	struct virtio_device *vdev = vblk->vdev;
- 	unsigned short num_vqs;
- 	unsigned short num_poll_vqs;
--	struct virtio_device *vdev = vblk->vdev;
--	struct irq_affinity desc = { 0, };
-+	int err;
+ static inline struct tcp_request_sock *tcp_rsk(const struct request_sock *req)
+diff --git a/net/ipv6/tcp_ipv6.c b/net/ipv6/tcp_ipv6.c
+index 44f2a32e23a18..9125f082bbe77 100644
+--- a/net/ipv6/tcp_ipv6.c
++++ b/net/ipv6/tcp_ipv6.c
+@@ -545,8 +545,8 @@ static int tcp_v6_send_synack(const struct sock *sk, struct dst_entry *dst,
+ 				    &ireq->ir_v6_rmt_addr);
  
- 	err = virtio_cread_feature(vdev, VIRTIO_BLK_F_MQ,
- 				   struct virtio_blk_config, num_queues,
-@@ -631,6 +627,7 @@ static int init_vq(struct virtio_blk *vblk)
+ 		fl6->daddr = ireq->ir_v6_rmt_addr;
+-		if (np->repflow && ireq->pktopts)
+-			fl6->flowlabel = ip6_flowlabel(ipv6_hdr(ireq->pktopts));
++		if (np->repflow)
++			fl6->flowlabel = tcp_rsk(req)->syn_flowlabel;
  
- 	num_poll_vqs = min_t(unsigned int, poll_queues, num_vqs - 1);
+ 		tclass = READ_ONCE(sock_net(sk)->ipv4.sysctl_tcp_reflect_tos) ?
+ 				(tcp_rsk(req)->syn_tos & ~INET_ECN_MASK) |
+@@ -785,6 +785,7 @@ static void tcp_v6_init_req(struct request_sock *req,
  
-+	vblk->num_vqs = num_vqs;
- 	vblk->io_queues[HCTX_TYPE_DEFAULT] = num_vqs - num_poll_vqs;
- 	vblk->io_queues[HCTX_TYPE_READ] = 0;
- 	vblk->io_queues[HCTX_TYPE_POLL] = num_poll_vqs;
-@@ -640,6 +637,21 @@ static int init_vq(struct virtio_blk *vblk)
- 				vblk->io_queues[HCTX_TYPE_READ],
- 				vblk->io_queues[HCTX_TYPE_POLL]);
+ 	ireq->ir_v6_rmt_addr = ipv6_hdr(skb)->saddr;
+ 	ireq->ir_v6_loc_addr = ipv6_hdr(skb)->daddr;
++	tcp_rsk(req)->syn_flowlabel = ip6_flowlabel(ipv6_hdr(skb));
  
-+	return 0;
-+}
-+
-+static int init_vq(struct virtio_blk *vblk)
-+{
-+	int err;
-+	unsigned short i;
-+	vq_callback_t **callbacks;
-+	const char **names;
-+	struct virtqueue **vqs;
-+	unsigned short num_vqs = vblk->num_vqs;
-+	unsigned short num_poll_vqs = vblk->io_queues[HCTX_TYPE_POLL];
-+	struct virtio_device *vdev = vblk->vdev;
-+	struct irq_affinity desc = { 0, };
-+
- 	vblk->vqs = kmalloc_array(num_vqs, sizeof(*vblk->vqs), GFP_KERNEL);
- 	if (!vblk->vqs)
- 		return -ENOMEM;
-@@ -697,7 +709,6 @@ static int init_vq(struct virtio_blk *vblk)
- 		spin_lock_init(&vblk->vqs[i].lock);
- 		vblk->vqs[i].vq = vqs[i];
- 	}
--	vblk->num_vqs = num_vqs;
- 
- out:
- 	kfree(vqs);
-@@ -961,6 +972,10 @@ static int virtblk_probe(struct virtio_device *vdev)
- 
- 	INIT_WORK(&vblk->config_work, virtblk_config_changed_work);
- 
-+	err = virtblk_init_queue_layout(vblk);
-+	if (err)
-+		goto out_free_vblk;
-+
- 	err = init_vq(vblk);
- 	if (err)
- 		goto out_free_vblk;
+ 	/* So that link locals have meaning */
+ 	if ((!sk_listener->sk_bound_dev_if || l3_slave) &&
 -- 
 2.53.0
 
