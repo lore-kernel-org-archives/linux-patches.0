@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917763;
-	b=ldR2/xv40Rd76lJC/dC9DxDqRaK+oAwQUtSeogtUQUCXw3dkVhlUAJdiVLtrahcEkm38
-	 acPBm7vksBds1eXep5g00sLo/3/raRoYCP9oWZbUKjULuWDAPpssG5RYCrZIVny/vqGSl
-	 Nkc5/1lCIrnbJ9AYiknUgmjQfixFgNognS3odscEB3bZmweiswpaCBv8mhI59rnE4e6r0
-	 +mcKF+hvhCOC/27k4YzHDRBUGTLjygj17nvY+MjKWf9ow0XJnjkfczN/+Hwp4grqnUp8Y
-	 QbM/VviWCWMbKIo7sqtwJwbnUbDZRX51IbyaDrHm5gKc4crcZ3qBtliO5FjFxRWWd0A==
+	t=1796917766;
+	b=tIepG8A4nF2ZcpkG1FDYSzpK1HjMNVUphK+pLIIpYSHoNg1WcAHyLYlHXlPWm6slpOZu
+	 HGrVRGYVQdNOa0Ozi8DWsQyt83GXTnQpqxkyyJM1t718s0sSo/DLkZOmWMrImXAVjPX/O
+	 YHspyKM1R2pkDq0Or6MUGSLMzFIZsXGMh1/rm4Ir4wz7TU5ncxUSt+kViuiNE7XJXqlUI
+	 FuGa6aSaaa9OnGRt/328DuSQ99827kECD5R7vLEwJizh3oAuF5urROFDMhJkJ2rUGXthz
+	 cahHmSTCqbaiepYYxZmm3mPHGhml3FFHzy8uvf/bgYFhSFAkuoEPbSUHbeu4LP/9mjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917763;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917766;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=8Rypdh826Rj/enArWtTdjrKEMAmztgdPj1qZJ5ToVdU=;
-	b=OLx7Q9qHLYg8qRxVKk/vDyE5EgdGpDbEMEt/Imxs7s2DPippDlIxkL7YlTNkiaePq68e
-	 62e9/efRgulAYG1sFrC7toOP/d3pFyP4Gjb/wujIWxcM7+1K7gMkiebdlXMw/+GiN9wEF
-	 Bxq8UMl20x1dVOwKXjgalDDVOqullwoUF88WNUKfRJAPQwd+BIfUP0MoETlep1H4MZ4s5
-	 Nh+D9IlnwxJGV0elNcvAeQ55qYjiCahW1GtGyI2+Tj9QAraqYMcrC/DZsoGXrKKcaxH11
-	 5U2UvN55kbLOcasV0CJkmgEvivyUUEe/FB4NAodhT6UQSLlGGP0sORhAGCR8LzjrDow==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=uN8CAoVwykekJUmF30JzbFRPiokAgwZFa7+hfi1gmAA=;
+	b=JjlZvZ5UbkpnMrREysiw0c8AyMplvjKYkip3Fb8ACPzu5R4LpgDXzrbmlyczxpo8S9yW
+	 cwoY7Ulq5WJzxRZh6Yb6LSXor6GxKxpo7EnEEql4DsAmwF/M8LLD36wD+4e91tg7GOlRS
+	 0/INI6LBQK42X04SFAPYxi7x3OzXM5zHBlVzqkGi75b2D8KC9e+ycPvO77m7F3j7HWGbZ
+	 fVkdf+2SDmMx1YhxpVm1mOwmoMxjl4m+pQ84saDvt/vFIqF4SUT/Y14jB23rsIz+eXrZV
+	 no/Vo8kJko53tg4SocuvRynd0lZhBkNBVVjmoUs91aYn4oZvg6k3jYIcKZg/dJsnH5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Qpecr59P;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UD6nU4im;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0677606A31A;
-	Thu, 10 Dec 2026 15:49:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7FCD606A31A;
+	Thu, 10 Dec 2026 15:49:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Qpecr59P
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 184DB1F0092B;
-	Thu, 10 Dec 2026 15:49:22 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UD6nU4im
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 006971F0092B;
+	Thu, 10 Dec 2026 15:49:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917763;
-	bh=8Rypdh826Rj/enArWtTdjrKEMAmztgdPj1qZJ5ToVdU=;
+	s=korg; t=1796917766;
+	bh=uN8CAoVwykekJUmF30JzbFRPiokAgwZFa7+hfi1gmAA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Qpecr59PdrZ5mRP7sg7jfhZGh7IeESyDh9txBtj6OHf3le6j4+kHBublpf6EGmTwX
-	 CX5dG4L8jm+iNvLUtM5Ajf6LxVYh68bTKZ2erhXvJU0otwQI6raVA5SuA8OpbAeMy2
-	 GtfiqXX8NsoN9Ka5baI0SVTNkv7pWBvORihzLGtM=
+	b=UD6nU4imzrMhOPhEcBLnDEV5zyOJZ0WIV3rT/fOYFwNKKs2pY1qxMlF14u+wiEYck
+	 YPHCZdIXH9Esxx6dvvxNARFbGPoRLzMMRdJyJJcRFN9uou02bzJIrrzk615NL3Drkz
+	 OLNWEXkDcgFj+dkOBgh1g9Kr0v3pP+3Dlk7jTpeU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 344/443] bpf: Require CAP_PERFMON for the dump of all storages of sockets
-Date: Thu, 10 Dec 2026 14:39:07 +0100
-Message-ID: <20261210134029.244215045@linuxfoundation.org>
+Subject: [PATCH 6.1 345/443] bpf: Take a neighbour of the L3 master in bpf_redirect_neigh()
+Date: Thu, 10 Dec 2026 14:39:08 +0100
+Message-ID: <20261210134029.269090330@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -61,7 +61,6 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.1-stable review patch.  If anyone has any objections, please let me know.
@@ -70,39 +69,42 @@ Content-Transfer-Encoding: 8bit
 
 From: Alexei Starovoitov <ast@kernel.org>
 
-[ Upstream commit f9e4fda5eb350f4a310eb266cad83d55c14b3e1c ]
+[ Upstream commit c1b5decc73149f69db0b8d28ebcea204249e3b0b ]
 
-inet_diag dumps values of all sk_storage maps when the request names no
-map. It takes CAP_BPF and no fd. These are data of other programs, and
-tracing programs keep addresses and memory of the kernel there.
+bpf_redirect_neigh() takes the neighbour from the route, the skb gets
+the device that the program has named. They are not always the same for
+IPv4, and the queue of a neighbour is purged with its own device only.
 
-Ask for CAP_PERFMON. "ss --bpf-maps" needs it then. A request with fds of
-maps works as before.
+When a L3 master was named take a neighbour of that device, as IPv6
+does. Its driver drops the header and routes the packet, one entry does
+for all.
 
-Fixes: 2c78ee898d8f ("bpf: Implement CAP_BPF")
+Fixes: ba452c9e996d ("bpf: Fix bpf_redirect_neigh helper api to support supplying nexthop")
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261125032938.670542-34-alexei.starovoitov@gmail.com
-[ sashal: Adjusted the patch context to preserve the existing kzalloc(struct_size(...), GFP_KERNEL) call in place of upstream’s kzalloc_flex(). ]
+Link: https://patch.msgid.link/20261125032938.670542-43-alexei.starovoitov@gmail.com
+[ sashal: Retained the existing skb_dst(skb) and container_of() route lookup in place of skb_rtable(skb). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/core/bpf_sk_storage.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ net/core/filter.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/net/core/bpf_sk_storage.c b/net/core/bpf_sk_storage.c
-index a1215f5cc2798..0858069a3f3aa 100644
---- a/net/core/bpf_sk_storage.c
-+++ b/net/core/bpf_sk_storage.c
-@@ -514,6 +514,10 @@ bpf_sk_storage_diag_alloc(const struct nlattr *nla_stgs)
- 		}
+diff --git a/net/core/filter.c b/net/core/filter.c
+index 08bea559f0136..8b8da8eefaa45 100644
+--- a/net/core/filter.c
++++ b/net/core/filter.c
+@@ -2332,7 +2332,11 @@ static int bpf_out_neigh_v4(struct net *net, struct sk_buff *skb,
  	}
  
-+	/* It's a dump of all maps, see bpf_sk_storage_diag_put() */
-+	if (!nr_maps && !perfmon_capable())
-+		return ERR_PTR(-EPERM);
-+
- 	diag = kzalloc(struct_size(diag, maps, nr_maps), GFP_KERNEL);
- 	if (!diag)
- 		return ERR_PTR(-ENOMEM);
+ 	rcu_read_lock();
+-	if (!nh) {
++	if (!nh && netif_is_l3_master(dev)) {
++		/* The route leads to another device, this one looks it up again */
++		skb_dst_drop(skb);
++		neigh = ip_neigh_gw4(dev, htonl(INADDR_ANY));
++	} else if (!nh) {
+ 		struct dst_entry *dst = skb_dst(skb);
+ 		struct rtable *rt = container_of(dst, struct rtable, dst);
+ 
 -- 
 2.53.0
 
