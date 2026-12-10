@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917030;
-	b=F5vhRdlgXfSYyMgJf67W6TyxqBo9xIbQboyeQ7mFzHpPMRds4cC/1YP/guCPhFryr+dT
-	 gYq0jpCPOtUjjCN2CCeXP6FBMrzsY058zG0CZY9fGNLYVP7DlS5oiJmMq/Mgigm02HWW+
-	 ofIMqK8HD3kW6nghCAjGYP60MEqFxuUuyWWRUbpAtrM4ysX9BTjOERRmAUVE21WPZo24d
-	 gPG3X7XiAcCe20X+njzk7Q4fhXwuI0p5SLEVYVTYgO3H4cgpaiUnmeXbGjkj6rZZtWgJS
-	 Yps6xB8fN6b+KL1uRVTW8KGz9j10pdfQZD4FnBlY0jEkC4EWFXjGyrAcNWc5UvQA4sA==
+	t=1796917033;
+	b=W32Ecif4hJVo0az+0piomF1lCvfiagDD1my2ArrQrT1TSCjZD2kAxYhOmSCIxBSU3sct
+	 5d9pI9AquEme14DXFMU64hhq3skGV1cFvZY9M5V6VrMLKZwaxI6+aCaR59GISCtdmY9YW
+	 okI31tJMHTNfimtAYBTTkja/XcAPIj2KrPbh9d0Xn0BpZnSAtjnowKV2nqwQYb7ioo0H4
+	 9qmdoJJAfHu38/I8krc13F6J/CXleVy7nFUvYx61eLV/aNwpvDhgbAbm2Nv4GF8Yxg7Lp
+	 Q/+QlsS1nCuZXT5anZQiXv0+ozT+yzqddirqrZeAgmeOJmO40ishIVjBUHNmJt4YHRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917030;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917033;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=bLVm2wjh7RzdrwAuPk1b9fajqBhBHMXOKb8/7+Hhbi8=;
-	b=vBfvYEE+tzs7bZAkZwdxtNLzrc1492zCcaYTrJE6zygXWI0lsT1pWM74HIraF/UcCr8E
-	 rBfGlz9uQBzxw9J708nV/bAkqdNGbcGcY2on5/qdPaVwA0Mfi7DscxrescoFYCygUYmPy
-	 3UJFMzcRqu/KWY9aGpAWbxOyVffsiKGlhC7lrPb805J0YLZvOHgLXBjXPoNe8GKbkeLuN
-	 CHLQSleLMpN3wLD5ZbDtT4GgB4X3x37ov65Gr5As9sY6OkCvSPtyKcu8lJUl0pScU8myS
-	 mtX7idRdmMXt940Kf+eCN14Se6kAyvblx8b5M+3OzCMdg+kvyGCi6nRYatxJezEKj7g==
+	bh=lKgkjadZ/Mv+QYv8qi/eDiDdeGAyi36Z+W+AV45O11M=;
+	b=Eq7UC8vbsnKfOf9PC5yzQaCo82fEQZXUAGtoEQcxxb6YPWxnmykaayaqpYxjkuSTuGj5
+	 TOsghH0+qYHz+k1LDarfi9a2SqPkpCF42kvzls5jFWS7uUUZUohOr1JlJT4BWV+69+6N0
+	 Wp6fkxlTzHJPhX3DhWjS3MxApWEe25BB6ES8dejdrm6hvVortif49M4n1R0UN19RzZKv7
+	 bzunw/udX3JyuSX3FX13Yc8FsaXLZ22TgmzJXakN5JENUdUJxGUi7l2yK9tAoAbRGdLY5
+	 +A1pASwfIvbXiFqOYW1P18hfF8kSjjtnGvuGaVSmEP4H97qnyAZkDIF2PDrV5HAJH5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RHJN5yyT;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=REtHFksD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31594606A329;
-	Thu, 10 Dec 2026 15:37:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E10D0606A335;
+	Thu, 10 Dec 2026 15:37:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RHJN5yyT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7161C1F00A11;
-	Thu, 10 Dec 2026 15:37:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=REtHFksD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40E891F0092B;
+	Thu, 10 Dec 2026 15:37:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917030;
-	bh=bLVm2wjh7RzdrwAuPk1b9fajqBhBHMXOKb8/7+Hhbi8=;
+	s=korg; t=1796917032;
+	bh=lKgkjadZ/Mv+QYv8qi/eDiDdeGAyi36Z+W+AV45O11M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RHJN5yyTR1SyUFBuDrTxNaEsbP19qqcU7sHQ8g40p2hSZhrwlWedXHzAFlNWTVbLd
-	 G4ZTQSAqgmc5NbPS6YMIMt2SygtBWYAKl6n5TESydQLbwFNhM7LszXBy/7wV+Ly2bF
-	 Kqf+27cvHe3bUCyCoK4N5JQrM/QFjtzSYX8qRWCA=
+	b=REtHFksD23imnjrwGAN8SXULtKOTxFLwC74u1WOtv/OAKmMLFxdqWdjN78zEkbDXA
+	 x/YSlF15hdhCA+j78FaN28xqMoGwQ+L9MCp3RSLSjxvROxFJNHnAxTx4YhMmChnYpv
+	 Q0twKhc69qEq0niH0x6WEbpd/lbF3cBNUs6zhHm0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Zhu Jun <zhujun2@cmss.chinamobile.com>,
-	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-Subject: [PATCH 6.1 085/443] tools/bootconfig: Report initrd append failures
-Date: Thu, 10 Dec 2026 14:34:48 +0100
-Message-ID: <20261210134022.236332474@linuxfoundation.org>
+	Eddy Tsalolikhin <eddsterxyz@gmail.com>,
+	Kyle Zeng <kylebot@openai.com>,
+	Juan Agustin Niccolini <juanagusnicco@gmail.com>,
+	Willem de Bruijn <willemb@google.com>
+Subject: [PATCH 6.1 086/443] tls: set the copy cursor before cloning plaintext
+Date: Thu, 10 Dec 2026 14:34:49 +0100
+Message-ID: <20261210134022.261150783@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -67,51 +69,78 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Zhu Jun <zhujun2@cmss.chinamobile.com>
+From: Juan Agustin Niccolini <juanagusnicco@gmail.com>
 
-commit 56bb11fe6aacc7666938e8e6765b44aa0cf1fcdd upstream.
+commit 80a141905909ae1f46938180e7fb8c7291363c9a upstream.
 
-The signed return value of write() is compared against a size_t.
-A negative return becomes an unsigned value and bypasses the error
-path, so applying a bootconfig can claim success without appending
-it. Check for a negative return before comparing the byte count.
+tls_sw_sendmsg_locked() copies into the open record by cloning space
+with tls_clone_plaintext_msg() and filling it with
+sk_msg_memcopy_from_iter(), which starts at sg.curr and sg.copybreak
+as left by whatever last added to the record. The copy trusts other
+paths to leave that cursor in the right state, and they have not.
 
-Link: https://lore.kernel.org/all/20261120061917.98169-1-zhujun2@cmss.chinamobile.com/
+Since commit d829e9c4112b ("tls: convert to generic sk_msg interface"),
+the path that adds the caller's own pages (sendpage, later splice) did
+not move sg.curr, so the next copy wrote into those pages. Commit
+c5a595000e26 ("net: tls, update curr on splice as well") fixed that by
+making the splice path leave sg.curr at sg.end with copybreak 0. That
+is only correct if the clone adds a new element. sk_msg_clone() instead
+grows the last element when the cloned range is contiguous with it, so
+sg.end does not move, and the copy starts at an unused slot, wraps
+around the ring and writes from sg.start, into the spliced pages again.
 
-Fixes: a995e6bc0524 ("tools/bootconfig: Fix to check the write failure correctly")
+The spliced pages can be page cache pages of a file the caller opened
+read-only, so an unprivileged user can change the cached contents of a
+file it cannot write.
+
+The copy path always appends after the data already in the record, so
+set the cursor there before cloning: on the last element with copybreak
+at its length, or at sg.start when the record is empty, as
+sk_msg_reset_curr() does. That holds whether the clone grows the last
+element or adds a new one, and it covers every path that adds to the
+record, whatever state it left the cursor in.
+
+This is where the cursor should have been set all along. With it set
+here, the copy never depended on the splice path moving sg.curr, so
+neither the original bug nor the one introduced by its fix would
+have existed.
+
+I found this bug during an LLM-based audit. Kyle Zeng and Eddy
+Tsalolikhin independently reported it before and are credited below.
+
+Fixes: d829e9c4112b ("tls: convert to generic sk_msg interface")
+Fixes: c5a595000e26 ("net: tls, update curr on splice as well")
+Reported-by: Eddy Tsalolikhin <eddsterxyz@gmail.com>
+Reported-by: Kyle Zeng <kylebot@openai.com>
+Closes: https://lore.kernel.org/all/20261030042138.73739-1-kylebot@openai.com/
 Cc: stable@vger.kernel.org
-Signed-off-by: Zhu Jun <zhujun2@cmss.chinamobile.com>
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Signed-off-by: Juan Agustin Niccolini <juanagusnicco@gmail.com>
+Link: https://patch.msgid.link/20261123063842.64536-1-juanagusnicco@gmail.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- tools/bootconfig/main.c |   16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+ net/tls/tls_sw.c |   11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
---- a/tools/bootconfig/main.c
-+++ b/tools/bootconfig/main.c
-@@ -481,14 +481,16 @@ static int apply_xbc(const char *path, c
- 	total_size = p - data;
+--- a/net/tls/tls_sw.c
++++ b/net/tls/tls_sw.c
+@@ -348,6 +348,17 @@ static int tls_clone_plaintext_msg(struc
+ 	 */
+ 	skip = prot->prepend_size + msg_pl->sg.size;
  
- 	ret = write(fd, data, total_size);
--	if (ret < total_size) {
--		if (ret < 0)
--			ret = -errno;
-+	if (ret < 0) {
-+		ret = -errno;
- 		pr_err("Failed to apply a boot config: %d\n", ret);
--		if (ret >= 0)
--			goto out_rollback;
--	} else
--		ret = 0;
-+		goto out;
++	if (msg_pl->sg.size) {
++		u32 i = msg_pl->sg.end;
++
++		sk_msg_iter_var_prev(i);
++		msg_pl->sg.curr = i;
++		msg_pl->sg.copybreak = msg_pl->sg.data[i].length;
++	} else {
++		msg_pl->sg.curr = msg_pl->sg.start;
++		msg_pl->sg.copybreak = 0;
 +	}
-+	if ((size_t)ret != total_size) {
-+		pr_err("Failed to apply a boot config: %d\n", ret);
-+		goto out_rollback;
-+	}
-+	ret = 0;
++
+ 	return sk_msg_clone(sk, msg_pl, msg_en, skip, len);
+ }
  
- out:
- 	close(fd);
 
 
