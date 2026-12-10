@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917385;
-	b=Cr0sQKIqDS6abdg9FnktNerzN2XOtECgGxiNMjJ0Ndvlw6ur6F1gPDBdwzTkFfAEGhkj
-	 YX7aas1BTStXyaT6A3dPnhjxh8q1C6/aBGTYXNU4u8+1kep6aD87M/61U6bwrsFCRXBWG
-	 FGhfQS4JiRB5+TRiIud/y4NbqbbADznvjZHqNjhh6/17hZjAn+VCyt6Y6NlpXSqjd1d6i
-	 42iu9aTX7aZNdna9nZ1EZlaS65KI3tgf/ZTFDje2o+pp+2zcrcdODBigVBMxwewEEHw5H
-	 uAJkY7tv/cvIJoMl5JFw9L3zkVs3n52SqZFxrtnb7tjwxscakxXj0hAlZeXlxE82gZw==
+	t=1796917388;
+	b=CKJjymHI5sxtbFXqibQwFEpNjzS9ZXpTdp0sJ2M9Vh3PAsOdfvglPivX1+uSLRNLmaJl
+	 tonI+LojZUCsOp9thgddLJLvDSAZQaXoehiRjhfOMQcQie/cbYZiDAR8YXZe80VddlvxO
+	 XSkRR/hRKnJMCMnQ+2pIMpwy54W2DStsjZoGgs4fYvfmVEk4UpQ03mMSk1bdrvz0WyAtS
+	 ppcg7GUF7yFqwwx7RgHg2OuoAJoV1103e0zlFJnitD6sX0JJAzd++TCvGt8FUmUqjmYvc
+	 PrsEfgCHMzDTGS5GDhxWo2so7FrxgUXkVuin2+FO/UJUowrg7U8064bFkcVDiilHxQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917385;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917388;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=CMXJn4i8S6z9o3xhqMWQFWDjuKfXoQrNsnu+Sj+F15A=;
-	b=ZJtV07ateds5KBTxcwgjRE5hkCYwAHhCNXhCc3xaRsXJDqdfn6geRf3deW7ltyCIWcbs
-	 PPBJw4yBwaPxBHu/2/s3IaszirH6se8YzAc3MFUwtyi5Z/eVBQmDLyf2ysVlC/4a3tTz5
-	 mFjY6sJoL8YVA/WTjcO4DagiuBXQh85sVGGE3DeZHU7XzZG9IKNd/WmJKWWbU8lse6+u7
-	 +I8qWEU1o5GVy+t7SbUu9Bwq2JAC9EtEtSl5S7qPfmVhaT0Ny/G22rQqJuzhN1O4v6kKh
-	 da2n/VyvrfH4vdfTY5/AG2ZMIukZxWMucyHgfaAW88IMJwniJeyMX+ilHEX6k0haZPA==
+	bh=nj3YMbMrVxQl/jMQRJnvk6tCCZE0gbs6+Y0XavCVhqU=;
+	b=mZo9e9rFXXK9L+UhnDp0+ZEdiCN8pKQc0TTgJIB8qE1ZHltGgSJfOops48Cn1K4mEzIJ
+	 QmeOdd0363u0TT6G6wlzVXznr3fs7KXCBzVsiwRKmrXEaU+OCSWxJZ2vBQWQAMrgkWq91
+	 bSHLB2K89VVVoUale8v2n8CpclLQDlJcbqTpkhS+UBY7jN4RhtsxcK2wEaSZvrC7HfMzq
+	 HTAQND3r9QiVNttv32i5qI8hviNqhqr4ytW7zYs1x/nRA+IA7CkvgTQxk0TRtB27x32qr
+	 SxJPB0CBYEtvYT1/FG2puCY7TcAQOJmxDZo7ZvuLcbnYs1SxGzkCz8nUO3MgMz1wwlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mwtrfC1J;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="nyzAV/tz";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C57D606A31D;
-	Thu, 10 Dec 2026 15:43:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D14A606A325;
+	Thu, 10 Dec 2026 15:43:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mwtrfC1J
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFC9D1F0092B;
-	Thu, 10 Dec 2026 15:43:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nyzAV/tz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AFEFF1F0092B;
+	Thu, 10 Dec 2026 15:43:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917385;
-	bh=CMXJn4i8S6z9o3xhqMWQFWDjuKfXoQrNsnu+Sj+F15A=;
+	s=korg; t=1796917388;
+	bh=nj3YMbMrVxQl/jMQRJnvk6tCCZE0gbs6+Y0XavCVhqU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mwtrfC1JEl/HhMNK1iHmzcnOx5vBfl6Z6RZ/QPACKuVyicvCPNRVL4dc2hM4HaKzF
-	 qrtY5PxmRVhre9wFAU2hKhaYEYJomCYpBnUL5/yf1daA/gQ2wV+7GVXmEFkgFHujLj
-	 Vs6ozf8H+Ec89gQgBowq61dRL8CER+t1Y1pi4Gcg=
+	b=nyzAV/tzYCcj+LZZPKLEan9m4iMMAUZmTWL4YqN5T8eXEyhVWnJxuLW/WTjubXgu0
+	 aZyINkQbQ4jt4rBjlBMQ122jX/OKVjfnThGsj4OHD/qdWJDC3n/6SwCTL6J0buLBuK
+	 cD5VobQnqsNFpzHhZxMpa/YryBbaAMEpJu7Wnjio=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	James Hilliard <james.hilliard1@gmail.com>,
 	Nicolai Buchwitz <nb@tipi-net.de>,
 	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 211/443] net: stmmac: take ownership of saved RX state at poll entry
-Date: Thu, 10 Dec 2026 14:36:54 +0100
-Message-ID: <20261210134025.748619660@linuxfoundation.org>
+Subject: [PATCH 6.1 212/443] net: stmmac: drop multi-buffer frames in XDP mode
+Date: Thu, 10 Dec 2026 14:36:55 +0100
+Message-ID: <20261210134025.777610672@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -70,246 +69,143 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: James Hilliard <james.hilliard1@gmail.com>
+From: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
 
-[ Upstream commit 26219e9402c22181f021034f127a8e278d40545f ]
+[ Upstream commit 52ffd771e0029c5ad0504b1b4a8b7f932b65eea3 ]
 
-When a saved partial packet completes with a poll budget of one, the
-old loop can leave state_saved and state.skb pointing at an skb that
-has already been delivered or freed. The next poll then reuses that
-pointer, causing a use-after-free or double free.
+stmmac_rx() runs the XDP program once per descriptor buffer and uses
+skb == NULL as the only marker for the start of a frame. A frame larger
+than one buffer is split by the hardware across several descriptors;
+GMAC4 enables jumbo frames unconditionally (GMAC_CONFIG_JE in
+GMAC_CORE_INIT), so an on-link peer can deliver such a frame even when
+the interface MTU is left at 1500.
 
-Take the saved state at poll entry and clear the stored ownership
-immediately. Save it again only if the packet remains incomplete,
-including when the next descriptor is still DMA-owned.
+When an XDP verdict ends a non-last descriptor, skb is cleared and the
+next descriptor of the same hardware frame is parsed as a new frame.
+For XDP_CONSUMED this happens via read_again with len preserved, so
+stmmac_rx_buf1_len() then returns min(dma_buf_sz, plen - len) for the
+last descriptor, which can be as small as 0-3 bytes. buf1_len -=
+ETH_FCS_LEN underflows and xdp_prepare_buff() puts data_end far past
+data; on XDP_PASS this produces an skb whose length is close to 4G that
+reaches the network stack (skb->tail and skb->len are 32-bit and wrap
+below skb->end, so skb_over_panic() does not fire). A 4+ byte tail is
+instead offered to the XDP program and delivered as a standalone
+mid-payload Ethernet frame on XDP_PASS. XDP_TX/XDP_REDIRECT instead
+falls through to the next iteration, resetting the running length, so
+the tail is re-parsed as a full-size new frame.
 
-Track the frame-in-progress flag independently of the status read from
-the next descriptor. The old code keyed the save on the status of the
-last descriptor looked at, so a loop stopped at a DMA-owned descriptor
-(rx status not yet valid) could drop the saved error/length bookkeeping
-in stmmac_rx_zc().
+The same fault exists when a single descriptor uses its second buffer:
+buffer2 is now handed to the hardware for non-SPH frames on GMAC4/XGMAC,
+so a frame up to 2 * dma_buf_sz can land on a single descriptor while the
+XDP program still only sees the first buffer. XDP_TX then transmits a
+truncated frame, and XDP_PASS appends the second buffer only after the
+program has already run over the first one.
 
-Drop the saved state both when the queue parameters are reset and when
-the ring is destroyed. stmmac_reset_rx_queue() is reached from
-__stmmac_open(), stmmac_xdp_open(), stmmac_resume() and
-stmmac_enable_rx_queue(); without draining it there, a partial frame
-saved before suspend (or before a queue is disabled and re-enabled)
-survives while cur_rx and dirty_rx are rewound to zero. On the resume
-path the ring is only re-armed in place: stmmac_clear_descriptors()
-sets the ownership bits and stmmac_init_dma_engine() restores the tail
-pointer, but the RX buffer addresses are not reprogrammed. The first
-poll would then resume the stale skb against a ring position that no
-longer matches the descriptors it was built from.
-__free_dma_rx_desc_resources() releases it on teardown.
+XDP does not support scatter-gather frames until the multi-buffer
+rework, so drop the whole frame instead. When a non-last descriptor is
+seen while an XDP program is attached, mark the frame as errored and
+drain the remaining descriptors, including the last. A descriptor that
+uses its second buffer is dropped directly before the program runs as
+well; in XDP mode it is necessarily the last descriptor of the frame,
+so it does not need the error marker. Removing the re-parse lets both
+XDP verdict branches simply complete the packet via next.
 
-Apply the same state handling to stmmac_rx_zc(), which also leaves
-state_saved set when a saved frame finishes at the budget boundary.
-That path saves only error and length bookkeeping, not an skb pointer.
+The buffers consumed by the discard path are no longer returned to the
+page pool, and the new SG and second-buffer drops do not return them
+either. They stay in rx_q->buf_pool[] and stmmac_rx_refill() reuses them
+in place, allocating only when a slot is empty. This is safe because the
+drop checks run before the buffer is synced for CPU access or
+prefetched. The discard-path change and the in-place reuse apply with or
+without an XDP program attached.
 
-Fixes: ec222003bd94 ("net: stmmac: Prepare to add Split Header support")
-Fixes: bba2556efad6 ("net: stmmac: Enable RX via AF_XDP zero-copy")
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+The !error guard on the discard check also changes the accounting for
+errored multi-descriptor frames on dwmac100/dwmac1000: rx_errors is
+incremented once per frame instead of once per descriptor. This too is
+independent of XDP mode.
+
+Note: the subsequent "net: stmmac: rework stmmac_rx to support XDP rx
+multi-buff" accumulates the whole frame into a single xdp_buff and
+supersedes this patch; the fix is kept so the net portion of the series
+stands on its own.
+
+Fixes: 5fabb01207a2 ("net: stmmac: Add initial XDP support")
+Fixes: 88095728511e ("net: stmmac: fix rx Scatter-Gather support")
 Reviewed-by: Nicolai Buchwitz <nb@tipi-net.de>
-Co-developed-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
 Signed-off-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-Link: https://patch.msgid.link/20261027-stmmac-xdp-fixes-v2-1-10eae8a093a8@oss.qualcomm.com
+Link: https://patch.msgid.link/20261027-stmmac-xdp-fixes-v2-3-10eae8a093a8@oss.qualcomm.com
 Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-[ sashal: Dropped the upstream FCS-trim hunk, since this tree has no such block and its existing if (!skb) { count++; continue; } is already equivalent to the new goto next. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- .../net/ethernet/stmicro/stmmac/stmmac_main.c | 68 +++++++++++--------
- 1 file changed, 41 insertions(+), 27 deletions(-)
+ .../net/ethernet/stmicro/stmmac/stmmac_main.c | 35 ++++++++++---------
+ 1 file changed, 19 insertions(+), 16 deletions(-)
 
 diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-index 48fb226aee3ab..3287a288c4929 100644
+index 3287a288c4929..318fe1b5447ae 100644
 --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
 +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-@@ -1922,6 +1922,9 @@ static void __free_dma_rx_desc_resources(struct stmmac_priv *priv,
- 	else
- 		dma_free_rx_skbufs(priv, dma_conf, queue);
- 
-+	dev_kfree_skb_any(rx_q->state.skb);
-+	rx_q->state.skb = NULL;
-+	rx_q->state_saved = false;
- 	rx_q->buf_alloc_num = 0;
- 	rx_q->xsk_pool = NULL;
- 
-@@ -5093,12 +5096,12 @@ static int stmmac_rx_zc(struct stmmac_priv *priv, int limit, u32 queue)
- 	unsigned int count = 0, error = 0, len = 0;
- 	int dirty = stmmac_rx_dirty(priv, queue);
- 	unsigned int next_entry = rx_q->cur_rx;
-+	bool in_progress = rx_q->state_saved;
- 	u32 rx_errors = 0, rx_dropped = 0;
- 	unsigned int desc_size;
- 	struct bpf_prog *prog;
- 	bool failure = false;
- 	int xdp_status = 0;
--	int status = 0;
- 
- 	if (netif_msg_rx_status(priv)) {
- 		void *rx_head;
-@@ -5115,22 +5118,24 @@ static int stmmac_rx_zc(struct stmmac_priv *priv, int limit, u32 queue)
- 		stmmac_display_ring(priv, rx_head, priv->dma_conf.dma_rx_size, true,
- 				    rx_q->dma_rx_phy, desc_size);
- 	}
-+
-+	if (rx_q->state_saved) {
-+		error = rx_q->state.error;
-+		len = rx_q->state.len;
-+		rx_q->state_saved = false;
-+	}
-+
- 	while (count < limit) {
- 		struct stmmac_rx_buffer *buf;
- 		unsigned int buf1_len = 0;
- 		struct dma_desc *np, *p;
--		int entry;
-+		int entry, status;
- 		int res;
- 
--		if (!count && rx_q->state_saved) {
--			error = rx_q->state.error;
--			len = rx_q->state.len;
--		} else {
--			rx_q->state_saved = false;
-+		if (!in_progress) {
- 			error = 0;
- 			len = 0;
+@@ -5394,18 +5394,23 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
+ 							   status);
  		}
--
- read_again:
- 		if (count >= limit)
- 			break;
-@@ -5175,6 +5180,8 @@ static int stmmac_rx_zc(struct stmmac_priv *priv, int limit, u32 queue)
- 		if (!buf->xdp)
- 			break;
  
-+		in_progress = status & rx_not_ls;
-+
- 		if (priv->extend_desc) {
- 			/* Read the extended status after the own bit */
- 			dma_rmb();
-@@ -5251,7 +5258,7 @@ static int stmmac_rx_zc(struct stmmac_priv *priv, int limit, u32 queue)
- 		count++;
- 	}
- 
--	if (status & rx_not_ls) {
-+	if (in_progress) {
- 		rx_q->state_saved = true;
- 		rx_q->state.error = error;
- 		rx_q->state.len = len;
-@@ -5293,9 +5300,10 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
- 	struct stmmac_rx_queue *rx_q = &priv->dma_conf.rx_queue[queue];
- 	struct stmmac_channel *ch = &priv->channel[queue];
- 	unsigned int count = 0, error = 0, len = 0;
--	int status = 0, coe = priv->hw->rx_csum;
- 	unsigned int next_entry = rx_q->cur_rx;
-+	bool in_progress = rx_q->state_saved;
- 	enum dma_data_direction dma_dir;
-+	int coe = priv->hw->rx_csum;
- 	unsigned int desc_size;
- 	struct sk_buff *skb = NULL;
- 	struct stmmac_xdp_buff ctx;
-@@ -5320,25 +5328,28 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
- 		stmmac_display_ring(priv, rx_head, priv->dma_conf.dma_rx_size, true,
- 				    rx_q->dma_rx_phy, desc_size);
- 	}
-+
-+	if (rx_q->state_saved) {
-+		skb = rx_q->state.skb;
-+		error = rx_q->state.error;
-+		len = rx_q->state.len;
-+		rx_q->state.skb = NULL;
-+		rx_q->state_saved = false;
-+	}
-+
- 	while (count < limit) {
- 		unsigned int buf1_len = 0, buf2_len = 0;
- 		enum pkt_hash_types hash_type;
- 		struct stmmac_rx_buffer *buf;
- 		struct dma_desc *np, *p;
--		int entry;
-+		int entry, status;
- 		u32 hash;
- 
--		if (!count && rx_q->state_saved) {
--			skb = rx_q->state.skb;
--			error = rx_q->state.error;
--			len = rx_q->state.len;
--		} else {
--			rx_q->state_saved = false;
-+		if (!in_progress) {
- 			skb = NULL;
- 			error = 0;
- 			len = 0;
+-		if (unlikely(status & discard_frame)) {
+-			page_pool_put_page(rx_q->page_pool, buf->page, 0, true);
+-			buf->page = NULL;
++		if (unlikely(!error && (status & discard_frame))) {
+ 			error = 1;
+ 			if (!priv->hwts_rx_en)
+ 				rx_errors++;
  		}
--
- read_again:
- 		if (count >= limit)
- 			break;
-@@ -5373,6 +5384,8 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
  
- 		prefetch(np);
+-		if (unlikely(error && (status & rx_not_ls)))
+-			goto read_again;
++		/* We do not support SG in XDP mode */
++		if (unlikely(!error && (status & rx_not_ls) &&
++			     stmmac_xdp_is_enabled(priv))) {
++			rx_dropped++;
++			error = 1;
++		}
  
-+		in_progress = status & rx_not_ls;
-+
- 		if (priv->extend_desc) {
- 			/* Read the extended status after the own bit */
- 			dma_rmb();
-@@ -5391,11 +5404,10 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
- 
- 		if (unlikely(error && (status & rx_not_ls)))
- 			goto read_again;
-+
  		if (unlikely(error)) {
++			if (status & rx_not_ls)
++				goto read_again;
++
  			dev_kfree_skb(skb);
--			skb = NULL;
--			count++;
--			continue;
-+			goto next;
+ 			goto next;
  		}
+@@ -5421,6 +5426,14 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
+ 		buf2_len = stmmac_rx_buf2_len(priv, p, status, len);
+ 		len += buf2_len;
  
- 		/* Buffer is good. Go on. */
-@@ -5465,9 +5477,7 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
- 						      STMMAC_XDP_REDIRECT)) {
- 					xdp_status |= xdp_res;
++		/* Drop the packet if it is split over buf1 and buf2 on a
++		 * single descriptor if the interface is running in XDP mode.
++		 */
++		if (unlikely(stmmac_xdp_is_enabled(priv) && buf2_len)) {
++			rx_dropped++;
++			goto next;
++		}
++
+ 		/* ACS is disabled; strip manually. */
+ 		if (likely(!(status & rx_not_ls))) {
+ 			if (buf2_len) {
+@@ -5462,17 +5475,7 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
+ 							   sync_len, true);
  					buf->page = NULL;
+ 					rx_dropped++;
+-
+-					/* Clear skb as it was set as
+-					 * status by XDP program.
+-					 */
 -					skb = NULL;
+-
+-					if (unlikely((status & rx_not_ls)))
+-						goto read_again;
+-
 -					count++;
 -					continue;
 +					goto next;
- 				}
- 			}
- 		}
-@@ -5539,14 +5549,15 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
- 
- 		skb_record_rx_queue(skb, queue);
- 		napi_gro_receive(&ch->rx_napi, skb);
--		skb = NULL;
--
- 		rx_packets++;
- 		rx_bytes += len;
-+next:
-+		in_progress = false;
-+		skb = NULL;
- 		count++;
- 	}
- 
--	if (status & rx_not_ls || skb) {
-+	if (in_progress || skb) {
- 		rx_q->state_saved = true;
- 		rx_q->state.skb = skb;
- 		rx_q->state.error = error;
-@@ -7696,6 +7707,9 @@ static void stmmac_reset_rx_queue(struct stmmac_priv *priv, u32 queue)
- {
- 	struct stmmac_rx_queue *rx_q = &priv->dma_conf.rx_queue[queue];
- 
-+	dev_kfree_skb_any(rx_q->state.skb);
-+	rx_q->state.skb = NULL;
-+	rx_q->state_saved = false;
- 	rx_q->cur_rx = 0;
- 	rx_q->dirty_rx = 0;
- }
+ 				} else if (xdp_res & (STMMAC_XDP_TX |
+ 						      STMMAC_XDP_REDIRECT)) {
+ 					xdp_status |= xdp_res;
 -- 
 2.53.0
 
