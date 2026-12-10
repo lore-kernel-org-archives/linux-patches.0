@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911490;
-	b=bd2Ed3ZOKshBxE8fpwqS6pPDC+F82k/ztUmYv02CKjB63tCI4jiamSbPvF+SuPYT3v59
-	 Rq2h4tJkxhJ/XCutloc5kRMgugFMSdpORrHCoRcyAQ+aTtXhNRHct/FtElnupzEutXB9Z
-	 5E+RvmnvVFvMFuEehFibmbYJHrmaweq1t4voO8vo9jKLuFL0cerC1+pZ6/40Uf99TpcAS
-	 Bvp/qp3TlhYf38AAzlmmOORmOxf76UmvQokHX2cNInkElJaRklT8rdGsia1/EFepMkwAx
-	 bs3Con2d5lGRUlfhe+XKsPWmYnfTQhvhctIXeUaMoADxoXRQNvReFrtNOG8AwVyA4hQ==
+	t=1796911493;
+	b=wsKIP7RWOJ2nVdIpuVSQr/T6Hf5Wfbi2SfoIs70YndaGyUGEa/icO5zvfpzKNgv1CADA
+	 wdhaqQB6BrkRybsVMav0IemHTOF2fH8r0UTi4qikXIzFZILGWUEJHs33bXST/x36T6nfE
+	 0zvRaBdjFRi7q+asPJ4xUoHM/4XBzol+xgoVFpO3A4ABWLZXHHjN3qmXD3Rhxnh6hQqX1
+	 cHFSr3DoZPW8qks92JlyAvNGP0hM8wZ5Axbo7NZ8jPCIxKXqcmC9+EVxr6RXdMJmLxaO6
+	 UqLMV7OeLQAwsUpiIiDQuj7E+i5uQ2BjyCxt1VWlPOl8da4vyy9bxHdM6YQsxcMb2xQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911490;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911493;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=yT+US5ueIylPlNnKplkYZpta6kZsK15K5brISkox+rs=;
-	b=qgnC2a/un+DTElFnhoryOfvSJ1nK9bcCOPRwq7WO62m/UULuDgKZ43wAZS1qLVLuOiVp
-	 ftaTKpNLOtpWHTpnVQDHfqCnjJde1oEMJedAbipfunLlaJqjW2uDDLGWe9d6jV8E4d7+e
-	 OCTQS4VXSmKs1i2bC4UsYO0vpjFpyv9NUAfyfLhhQv2QqKFxeUto+eyLOKbxbloP6vtoF
-	 8zxBfDQG8OiKiQ62Njcxr9unAU5pttotill8QVJbiTo6/XfZjUQwK0nm7KwYG4M9+f0D8
-	 8qI0gKFSczGFl3Oxolr/8LR3YTfgVi3uu1TJkfZabbWbkSYMye2dotrPz9KiOV86iVQ==
+	bh=CEuUMYDrSL3hQBViQT/wXq5APkBj1Sqgbi9UZiyq8d0=;
+	b=Qp/ZOmVC7pKTJZWyrXrkFcF7FqzfoFIMsYyDEO67A7EUkhYxUvAzOisxnFdDXPqGoMio
+	 cU44SiAcmj3Dj7116W6F/Y54jXxP4HGNg0dIOSuxjyX9CCUwzjOsTgRYkutHfmoRA9XCM
+	 ADsCGIYBVy9dDJqQVJQWfrWaG/sHl/X/mkK7qh4EiHDgHlabWF0PEa8Tr0qmxhVHtI9pn
+	 XUOI3ue9PHY/vNj6FpVgxsktKivE2ZNslf0JuE7tR07EwVuJYxq6PHoUf4f7u+17xvY1/
+	 VCRtDc0grVmjtx0n0mkmg6vZJorlIoZhZclroQIb3ag63GFktl+VJT/6NgFNwvlBGRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="bZ2l/UH6";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="X8tm8s/W";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 687CD60A262F;
-	Thu, 10 Dec 2026 14:04:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A5F160A3815;
+	Thu, 10 Dec 2026 14:04:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bZ2l/UH6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BCB0E1F00A10;
-	Thu, 10 Dec 2026 14:04:49 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=X8tm8s/W
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 991021F01578;
+	Thu, 10 Dec 2026 14:04:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911490;
-	bh=yT+US5ueIylPlNnKplkYZpta6kZsK15K5brISkox+rs=;
+	s=korg; t=1796911493;
+	bh=CEuUMYDrSL3hQBViQT/wXq5APkBj1Sqgbi9UZiyq8d0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bZ2l/UH6esw/NiZkUx+MxS38zprGawJV50KuLDTYBf+3lCZwL2nY9BfVPzfXMmfRV
-	 kjBLpdV527fe3u4+thFw31kTXvPo7YzpaokBUUuenpDQjsK5JxuzjNjOf7Q/KGSNO6
-	 yI7asIFzaiyCZuTMcI2aJLGacYk2VOtCfeBJaQiY=
+	b=X8tm8s/WlE/GB78rm7RuebJzJ0cF+mECiUJyXDviHLIJx3LYgykqrrt9bE4rVLgmA
+	 oOLA5NwseiI3NDx3RMBN3JLsw1ULJPdE/zod4riKUCbz0eOiuecwmrRn9sbsZ9a0UN
+	 OxikqMZOsWam8fhbSpruohcxUPx1/1nZkxZIBRMw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	stable <stable@kernel.org>,
-	Neill Kapron <nkapron@google.com>,
-	Josef Bacik <josef@toxicpanda.com>
-Subject: [PATCH 7.3 483/509] usb: gadget: f_fs: let the request keep its fence
-Date: Thu, 10 Dec 2026 14:40:30 +0100
-Message-ID: <20261210134036.170470836@linuxfoundation.org>
+	Yehyeong Lee <yhlee@isslab.korea.ac.kr>
+Subject: [PATCH 7.3 484/509] usb: gadget: f_tcm: queue the BOT status requests with GFP_ATOMIC
+Date: Thu, 10 Dec 2026 14:40:31 +0100
+Message-ID: <20261210134036.195724763@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -68,72 +67,48 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Josef Bacik <josef@toxicpanda.com>
+From: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
 
-commit ac78c8297a09ad31fae8020fbe8b51c0416c5a52 upstream.
+commit 69b3b657087f9e85ac6c50c36561bf6165f15f1c upstream.
 
-ffs_dmabuf_transfer() stores a plain pointer to the fence in the context
-of the USB request, and since the fix for the fence leak it drops the
-initial reference right after dma_resv_add_fence(). The only reference
-left is the one of the reservation object.
+bot_send_bad_status() and bot_send_status() run from endpoint completion
+callbacks - bot_send_bad_status() via usbg_data_write_cmpl()'s cleanup
+path, and both of them via bot_read_compl() after a BOT read.  Those
+callbacks are called with interrupts disabled and must not sleep, but both
+functions queue the status or drain request with GFP_KERNEL, which can.
 
-That one does not last until the fence is signalled. dma_resv_add_fence()
-replaces and puts a fence as soon as a later fence of the same context
-and the same usage is added. All the fences of an attachment share a
-context, and a transfer on an IN endpoint only waits for the writers,
-not for the read fence of the transfer before it. So the second
-FUNCTIONFS_DMABUF_TRANSFER of a buffer which is still queued frees the
-fence of the first. When the first request completes,
-ffs_dmabuf_signal_done() signals a fence in freed memory and queues the
-work item in it.
+Queue with GFP_ATOMIC, like the other usb_ep_queue() calls reached from the
+same callbacks (bot_enqueue_sense_code() and bot_err_compl()).
 
-The leak came from the reference which ffs_dmabuf_signal_done() takes
-and ffs_dmabuf_cleanup() drops: with it nobody dropped the initial one.
-Do not take it, and leave the initial reference to the request until the
-cleanup.
-
-Fixes: baa6b6068a3f ("usb: gadget: f_fs: Fix DMA fence leak")
+Fixes: c52661d60f63 ("usb-gadget: Initial merge of target module for UASP + BOT")
 Cc: stable <stable@kernel.org>
-Cc: Neill Kapron <nkapron@google.com>
-Signed-off-by: Josef Bacik <josef@toxicpanda.com>
-Link: https://patch.msgid.link/20261027-llm-usb-v1-9-b9751ddb9c7c@linuxfoundation.org
+Signed-off-by: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
+Link: https://patch.msgid.link/20261118124005.2428068-2-yhlee@isslab.korea.ac.kr
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/gadget/function/f_fs.c |   10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ drivers/usb/gadget/function/f_tcm.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
---- a/drivers/usb/gadget/function/f_fs.c
-+++ b/drivers/usb/gadget/function/f_fs.c
-@@ -1447,13 +1447,12 @@ static void ffs_dmabuf_signal_done(struc
- 	struct dma_fence *fence = &dma_fence->base;
- 	bool cookie = dma_fence_begin_signalling();
+--- a/drivers/usb/gadget/function/f_tcm.c
++++ b/drivers/usb/gadget/function/f_tcm.c
+@@ -139,7 +139,7 @@ static void bot_send_bad_status(struct u
+ 		req->complete = bot_err_compl;
+ 		req->context = cmd;
+ 		req->buf = fu->cmd[0].buf;
+-		usb_ep_queue(ep, req, GFP_KERNEL);
++		usb_ep_queue(ep, req, GFP_ATOMIC);
+ 	} else {
+ 		bot_enqueue_sense_code(fu, cmd);
+ 	}
+@@ -167,7 +167,7 @@ static int bot_send_status(struct usbg_c
+ 		csw->Status = US_BULK_STAT_OK;
+ 		fu->bot_status.req->context = cmd;
  
--	dma_fence_get(fence);
- 	fence->error = ret;
- 	dma_fence_signal(fence);
- 	dma_fence_end_signalling(cookie);
- 
- 	/*
--	 * The fence will be unref'd in ffs_dmabuf_cleanup.
-+	 * The reference of the request will be dropped in ffs_dmabuf_cleanup.
- 	 * It can't be done here, as the unref functions might try to lock
- 	 * the resv object, which would deadlock.
- 	 */
-@@ -1737,8 +1736,13 @@ static int ffs_dmabuf_transfer(struct fi
- 
- 	resv_dir = epfile->in ? DMA_RESV_USAGE_READ : DMA_RESV_USAGE_WRITE;
- 
-+	/*
-+	 * The reservation object takes a reference of its own, and drops it as
-+	 * soon as a later fence of this attachment takes the place of this
-+	 * one. The initial reference stays with the request, which points to
-+	 * the fence until ffs_dmabuf_cleanup() has run.
-+	 */
- 	dma_resv_add_fence(dmabuf->resv, &fence->base, resv_dir);
--	dma_fence_put(&fence->base);
- 	dma_resv_unlock(dmabuf->resv);
- 
- 	/* Now that the dma_fence is in place, queue the transfer. */
+-		ret = usb_ep_queue(fu->ep_in, fu->bot_status.req, GFP_KERNEL);
++		ret = usb_ep_queue(fu->ep_in, fu->bot_status.req, GFP_ATOMIC);
+ 		if (ret)
+ 			pr_err("%s(%d) ERR: %d\n", __func__, __LINE__, ret);
+ 	} else {
 
 
