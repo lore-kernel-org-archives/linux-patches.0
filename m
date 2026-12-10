@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913178;
-	b=HtJZWKH20OMAiw7/TtmtBAgGXNAxpy2bBFLt1aMRRkMQD59IpaN9xR+2EuYqhcEsmkxZ
-	 VuhwII3J8EcNDEGLD0UBByZSZ6vaAE8ZumM+DVbOVnufBq3+8Ak+hns7erL0rW91zGUi4
-	 gXdy32nlRmJw8D22huJcKn1Hnud5E7B4jZbYNCrJPkdKYO+Vr/R2TI1oKGvHQy2phaDkJ
-	 ViuZ63PM/3Uiv9eqMolD0SqVDCpOfQYGq7AwszVnrzGnUxgmeF2Tq/2EWpd169UrWF5yk
-	 EvUBUzJmPylHIPYFwUgnvSlAj9kdYEJq5BbwtXTLbWGG0X3tBywrEodej/K0b2e0r1Q==
+	t=1796913180;
+	b=5I1jGfhHWu3UXkwXi92blQjkGNciYgft9CXGbwjcrHsfV5Bt6SZI9VkDRr+kFdQiWhbe
+	 MWGIXVxr/8uTww2hlSxeroIwwb9wp709LQDx6fhsJpCEzeeVfPOj6oSIo9WUfA4fyi6+y
+	 Y2/LUDg5KRfZ2I1I73icCtnxUkXBoWY9gf/lzU1ZKcJFPELabKUJiLcXM1TCFmM1WLWpo
+	 q2eIGkYAWc6Bovf6zQNBLVwqISQI3iJGj+zxMIoeco4V4DSBg8BFuqxq0yMurMyGWzZG1
+	 llC7dd+hkqt0vJUXtqDjTYrMhOygvtwKNMWcRYpdkgHPK1N7RwXbPNGEbPytAfzm5YQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913178;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913180;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=sBPR5E/UvsAfUWzAl8ALl/iKEQD9rPNhIgnJaCT2/bg=;
-	b=E2sRuO+xk6etsOPW04JxdLteedbzHvdnyS3fs13mlDshIDML9IVoV4tSOyLlACMq5aCs
-	 9vp3hrqyURNZtCJL9YZahzCZoblITkez75yqoPy4gUaPOHkawaaThpQMITrChgXQ9RFuJ
-	 YNw8d/hvRBdXws0IMbsENekechLUnx6nLQJHkWFL/3UKKHCwd9RQlk/QWQlFqnVC5lYmD
-	 qRtcddtt0rUgWpfNTCvQzx5Ui8uGMh8UYo6Mu4ckVBSxgxFryw3hadFTgq3zrwN+8bi5P
-	 JBoqO+9GIH0qf3DalALSWL/Z0rGGahTalLHXaHckkDQf0qAi1E0l9oHHgfyaroY3SoA==
+	bh=hXpldh+XmOEm84gAN4dz0Y/XEeGsXvsU2obGJ5ukCgM=;
+	b=qU01+t0Dh7lpj/VA6B4DjsIVS7phpLogPwL/ko0GwDEtU7dO2t32czKvjB1GNy0E32XK
+	 l/5mXSTKHdPehQZYZ6JPQFZEIdcBXziEbQkDrOxZGaytN/f1rvplZTMgXiBWboMEGB6ZS
+	 2ofvfjQKog3wmgS7K69jAiBixpGkVatUVIzWZcpVzbFid9dswbKu/PHFIhfNXZ9BO0kCI
+	 xi09tsFWRDP3W1fGgWVsjAz0wHass7Oq0jgX/o9ESz4GQil4hXPsel9wD25Wyo/4YjYwI
+	 cjH1U/gyHuyQUDs8KBE65NJj5y6LVogClEACjk0ckPs5+2xCJAgGvAfg8bFOSnKC3Eg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Jj7T/PN3";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BPkb1GeD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08BCD606A32E;
-	Thu, 10 Dec 2026 14:32:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD382606A31A;
+	Thu, 10 Dec 2026 14:33:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Jj7T/PN3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D25D1F00A06;
-	Thu, 10 Dec 2026 14:32:57 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BPkb1GeD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3714D1F00A06;
+	Thu, 10 Dec 2026 14:33:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913177;
-	bh=sBPR5E/UvsAfUWzAl8ALl/iKEQD9rPNhIgnJaCT2/bg=;
+	s=korg; t=1796913180;
+	bh=hXpldh+XmOEm84gAN4dz0Y/XEeGsXvsU2obGJ5ukCgM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Jj7T/PN3Le5/XuxWosN1W20QMmYpbmbtX9KyGBUWqE4RN4ftDXZB4rXqwYFVNhggm
-	 32yJ7ppoo+BJ5RxCzt/JncEK4nDlu4gmyCm0HRjq9MgHaqlEzT/4X3C3pgE7Ao4z0u
-	 WyTV4SAauAX8KX9dPP74OE7UTlqgJOQzvuKwa/+4=
+	b=BPkb1GeD80x+G5EXnotBIyvClaB6Vc2lvBtjftj544ovDiFi8kNQAhSbbTiOGeC0i
+	 E19NTk7K9M1MVtuoyanlzWmWES3VvV0NKa42Cij0wJ+3qQ14fTuwPhoqbW9JaFBFGO
+	 3cmVbomUhgimN4vBr24FIfweRx9Fx/YrLgzD1qOs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Luis Gerhorst <luis.gerhorst@fau.de>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 420/588] bpf: Emit nospec after calls and atomics that write to the stack
-Date: Thu, 10 Dec 2026 14:38:12 +0100
-Message-ID: <20261210134042.635108118@linuxfoundation.org>
+	Sasha Levin <sashal@kernel.org>,
+	Ming Lei <tom.leiming@gmail.com>,
+	Jens Axboe <axboe@kernel.dk>
+Subject: [PATCH 6.18 421/588] selftests/ublk: use the configured kernel UAPI headers
+Date: Thu, 10 Dec 2026 14:38:13 +0100
+Message-ID: <20261210134042.657950533@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -68,66 +68,50 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Alexei Starovoitov <ast@kernel.org>
+[ Upstream commit d9667b1a6a3387ef934667b9a2e6c099eee0e4f1 ]
 
-[ Upstream commit 1879b5e505de97e250bb2d7e6914fbdf4032e15b ]
+With generated headers in an output directory, the hardcoded source-tree
+include path falls through to distribution headers. New ublk flags and
+structure members, including UBLK_F_IO_DESC_SIZE, are then missing.
 
-check_stack_write_fixed_off() sets nospec_result for BPF_ATOMIC insns
-and for calls of helpers and kfuncs too. do_check() ends a speculative
-path there, but bpf_convert_ctx_accesses() emits the nospec only after
-BPF_MEM stores.
+Use KHDR_INCLUDES to consume the headers from the kernel under test, and
+add the headers target as an order-only prerequisite of the ublk
+programs, as nolibc-test does, so that a standalone build installs them
+first. Baseline builds fail on the missing definitions; GCC 14 and Clang
+21 builds succeed with the output-directory headers and target liburing
+development files available.
 
-Later passes rewrite a call and need its aux data. Put the nospec in
-front of the next insn.
-
-Fixes: d6f1c85f2253 ("bpf: Fall back to nospec for Spectre v1")
-Fixes: 880442305a39 ("bpf: Introduce load-acquire and store-release instructions")
-Suggested-by: Luis Gerhorst <luis.gerhorst@fau.de>
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Acked-by: Luis Gerhorst <luis.gerhorst@fau.de>
-Link: https://patch.msgid.link/20261126033816.4124847-5-alexei.starovoitov@gmail.com
-[ sashal: Ported the three hunks from bpf_convert_ctx_accesses() in fixups.c to convert_ctx_accesses() in verifier.c, and dropped the ptr_type context line that this tree's loop doesn't have. ]
+Fixes: e371b9d3368c ("selftests: ublk: kublk: fix include path")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+Reviewed-by: Ming Lei <tom.leiming@gmail.com>
+Link: https://patch.msgid.link/20261126231706.1303486-1-sashal@kernel.org
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
+[ sashal: Replaced -I $(top_srcdir)/usr/include with $(KHDR_INCLUDES) and added the headers order-only rule after the kublk rule, since the surrounding context lines were missing. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/bpf/verifier.c | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ tools/testing/selftests/ublk/Makefile | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-index fb24eb21526bd..77ea753482b36 100644
---- a/kernel/bpf/verifier.c
-+++ b/kernel/bpf/verifier.c
-@@ -22010,6 +22010,7 @@ static int convert_ctx_accesses(struct bpf_verifier_env *env)
- 	const int insn_cnt = env->prog->len;
- 	struct bpf_insn *epilogue_buf = env->epilogue_buf;
- 	struct bpf_insn *insn_buf = env->insn_buf;
-+	bool nospec, nospec_next = false;
- 	struct bpf_insn *insn;
- 	u32 target_size, size_default, off;
- 	struct bpf_prog *new_prog;
-@@ -22078,8 +22079,13 @@ static int convert_ctx_accesses(struct bpf_verifier_env *env)
- 		bpf_convert_ctx_access_t convert_ctx_access;
- 		u8 mode;
+diff --git a/tools/testing/selftests/ublk/Makefile b/tools/testing/selftests/ublk/Makefile
+index d441483eb1e78..0e172c19a0d84 100644
+--- a/tools/testing/selftests/ublk/Makefile
++++ b/tools/testing/selftests/ublk/Makefile
+@@ -1,6 +1,6 @@
+ # SPDX-License-Identifier: GPL-2.0
  
--		if (env->insn_aux_data[i + delta].nospec) {
--			WARN_ON_ONCE(env->insn_aux_data[i + delta].alu_state);
-+		/* A call or an atomic gets its nospec in front of the next insn */
-+		nospec = env->insn_aux_data[i + delta].nospec;
-+		WARN_ON_ONCE(nospec && env->insn_aux_data[i + delta].alu_state);
-+		nospec |= nospec_next;
-+		nospec_next = env->insn_aux_data[i + delta].nospec_result;
-+
-+		if (nospec) {
- 			struct bpf_insn *patch = insn_buf;
+-CFLAGS += -O3 -Wl,-no-as-needed -Wall -I $(top_srcdir)/usr/include
++CFLAGS += -O3 -Wl,-no-as-needed -Wall $(KHDR_INCLUDES)
+ ifneq ($(WERROR),0)
+ 	CFLAGS += -Werror
+ endif
+@@ -51,6 +51,7 @@ LOCAL_HDRS += $(wildcard *.h)
+ include ../lib.mk
  
- 			*patch++ = BPF_ST_NOSPEC();
-@@ -22171,6 +22177,7 @@ static int convert_ctx_accesses(struct bpf_verifier_env *env)
- 			delta    += cnt - 1;
- 			env->prog = new_prog;
- 			insn      = new_prog->insnsi + i + delta;
-+			nospec_next = false;
- 			continue;
- 		}
+ $(OUTPUT)/kublk: $(filter-out $(STANDALONE_UTILS),$(wildcard *.c))
++$(TEST_GEN_PROGS_EXTENDED): | headers
  
+ check:
+ 	shellcheck -x -f gcc *.sh
 -- 
 2.53.0
 
