@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914435;
-	b=JLwuFP58ZYk1H7HFWsVCC+UE4Ny+kw0N6h8eiCaNflGg1Vge+o0gGAG2hL3yxmnOwrva
-	 RWK1PSGeEyN7aflAfRWbVfGqNldnYT7q5MxNd1QMvZRQ23EYCP6AV4/c5PXkdAlIHORMO
-	 n64HrLROi0Ck0Jn18eTYb+sKNXAUQKTU19qcCUtcTBCFaUTQaXuufX7pYKW1YU4Pezqvq
-	 puR3CPjFIt0Fzsy0+IRZnW4tQcka+deuknaC0dBK36woTZIG1qur0x/V+Bn9kIaMcbg+s
-	 N+VDhdqALmIwGi6cxlEyIF73oqpxDItoRFwLevsO9wwL05zWv3sBHDmgdyA6lrdJ70A==
+	t=1796914438;
+	b=3Xl4dg5JeEnlPvS0d/kiQi0l8CWW91c5K/kNZPoGEABlN+vFVKhFZHiTSWDcpAFKmnLo
+	 e8WySDUOlyAGpqVdGZ0vriamMFJe3fUTBVZBlaypQxfhV8d/5+35Okmnb8NXNhymbFiCq
+	 HdtQrglQwj+xLjRdQiwkJg9jFF12ClzNMaMOHPG1i3Vzm5jBd05F+khNNJbpoNfRQ3R+G
+	 L+9PnvsgkwOb5dY1bH5S+lYs0cxdQv+FWe+v0FCMJIvjqE0lIH3dg8o3S8rYVtr03TtEE
+	 JdN+O4apSORFY8zn7Nhm//2f9nt5B1+yeeXXEQ4pvIRWyJds2jUOhRHt0IrjE/aYUVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914435;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914438;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=duDLNUP9u7CxLBgUxfmnuJco6y6lafV1X5NO5uWpsm4=;
-	b=W8arN6UxJFd9lNU7TNEj2QAwoJCGMJIfH/DzoD4Tvwb6VjsXiau/O0+A0FbJSm7CSanO
-	 07/nyZIip0yOd9mtSZMgUfEXMWIVK1wSS6M7CB9ej64Yknf5qEQZTmwttxz5qWTlHA0Pc
-	 Lz8spJ+qWRfWcBJ4UReD5C7PBf7ifRPLht44JBeAVWtyyTQHiO3ukjh6HDDJq7s0mnnVp
-	 AvHh1TolNQmosBh6LkH6cdyaxIK8aEUZk3awfIKNZJB+67eFoqi0qJBptrJnjrw5r3luw
-	 k6aD/d8msFApjqjI4A8yHoZ16ZLu0j5u+YiEiKJpS5Bx8q7QAiyizi9KuM3H0ll7bag==
+	bh=ApRXbinktIgzMK46A9JOwtK1yYeTvCWZC1TBphxqYe4=;
+	b=t4NraFaKg4eq8+gNVdu66TW6S+QR6ecYi0KIcG9YeEwrOU2jjNtIibGNB6fKetGGR6ib
+	 OMhwZWLOeUTrwGpxjhaAO1VaLKaciVGYk/9sLJ/znTqc2xaJfxZLQMZSyyugwdTlh/2Gm
+	 7ZDylECM6q8jTBJsOsr/Sgo46MIvoR6CIWCmUDOGs2y+jzcNLhdevA6TLKsLKzIIUqan1
+	 wQxYnpHr6Rjaq5PuH8kL0DaMfw05Oe075dHM3vBygzAvkaZbEXyXPPXEekpeM2uNlCyoo
+	 i5dVBRUixIJaTFFcBaY45+PrqrioY5wmes/RyrEmKhcfXjXUUSMYx30wvISx/hteYGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="R/wRrcZU";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MXesTaq6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1C22606A31D;
-	Thu, 10 Dec 2026 14:53:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B8CA606A31D;
+	Thu, 10 Dec 2026 14:53:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=R/wRrcZU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 08E3A1F00936;
-	Thu, 10 Dec 2026 14:53:54 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MXesTaq6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF51E1F00936;
+	Thu, 10 Dec 2026 14:53:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914435;
-	bh=duDLNUP9u7CxLBgUxfmnuJco6y6lafV1X5NO5uWpsm4=;
+	s=korg; t=1796914438;
+	bh=ApRXbinktIgzMK46A9JOwtK1yYeTvCWZC1TBphxqYe4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=R/wRrcZUj0a/o5THjp+FGUZH9quYKkMNFG8fuNoOrrctFwzBMYn+Kk0eBTzIRNZX3
-	 1Ls57RLSrnvCVyvGV8XlurnOdBRJvyVGfbrCtD8teGFQtLs1rq43BWgigVvW8s039x
-	 0GsdhsznU8wDje9XogkSpaRwZ3GPTwezN51weAh8=
+	b=MXesTaq67HaweeCFR8RXKdJCcgtw00kFJhs4htkHX9wjlQ5YO/+Rk1aVkZKKV5joA
+	 nL3vz6e4JLV849UOFwagnzsSEJTO9/27EOyoYd/8hOKL1lnm3h6mk9qoSEZz1iJRPo
+	 eVv/9fJH/Fn9DxuCQ99fXCTmz0EOUB+AG6JgXn3Y=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kyuwon Cho <kyuwoncho18@gmail.com>,
-	Ido Schimmel <idosch@nvidia.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	Tony Nguyen <anthony.l.nguyen@intel.com>,
 	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 228/592] ipv6: fix MSG_SPLICE_PAGES with a dst trailer in __ip6_append_data()
-Date: Thu, 10 Dec 2026 14:34:59 +0100
-Message-ID: <20261210134038.253822058@linuxfoundation.org>
+Subject: [PATCH 6.12 229/592] ice: dont unintentionally switch to symmetric RSS hash
+Date: Thu, 10 Dec 2026 14:35:00 +0100
+Message-ID: <20261210134038.279433828@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -69,69 +70,61 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kyuwon Cho <kyuwoncho18@gmail.com>
+From: Jakub Kicinski <kuba@kernel.org>
 
-[ Upstream commit fad0d57b12f6979bc0127f0a4f704c6d7177ca78 ]
+[ Upstream commit c559bc39238aa13b0722faf22518da862918cc2d ]
 
-When __ip6_append_data() starts a new skb for a fragment that is not
-the last one, it adds the dst's trailer_len to datalen. On the paged
-path pagedlen was computed before that, so with an xfrm dst
+RXH_XFRM_NO_CHANGE is 0xff, ice looks at this field to check if
+RXH_XFRM_SYM_XOR bit is set, without first checking for the
+special NO_CHANGE value.
 
-	copy = datalen - transhdrlen - fraggap - pagedlen;
+This causes any ethtool -X invocation without explicitly
+specifying input_xfrm to enable symmetric-hashing.
+NIPA HW tests catch this, and we have been carrying
+this fix in NIPA test branches for months.
 
-is trailer_len instead of 0. getfrag() copies those bytes from the
-message iterator, but the MSG_SPLICE_PAGES branch right after it also
-runs when getfrag() succeeds and resets copy to 0, so length is not
-reduced by the bytes just copied. On the next pass the splice branch
-finds copy larger than what is left in the iterator, warns and returns
--EIO, so sendfile() of a UDPv6 datagram that needs fragmentation over
-an xfrm tunnel fails:
-
-  WARNING: net/ipv6/ip6_output.c:1796 at __ip6_append_data+0x17ed/0x4b70
-  RIP: 0010:__ip6_append_data (net/ipv6/ip6_output.c:1796)
-  Call Trace:
-   <TASK>
-   ip6_make_skb (net/ipv6/ip6_output.c:2097)
-   udpv6_sendmsg (net/ipv6/udp.c:1717)
-   sock_sendmsg (net/socket.c:841)
-   splice_to_socket (fs/splice.c:811)
-   direct_splice_actor (fs/splice.c:863 fs/splice.c:1114)
-   splice_direct_to_actor (fs/splice.c:1023)
-   do_splice_direct (fs/splice.c:1157 fs/splice.c:1183)
-   do_sendfile (fs/read_write.c:1351)
-
-IPv4 is not affected: __ip_append_data() does not add trailer_len to
-datalen.
-
-The branch was added by commit ce650a166335 ("udp6: Fix
-__ip6_append_data()'s handling of MSG_SPLICE_PAGES"), when copy could
-be negative on this path. Since commit 736b380e28d0 ("ipv6: account for
-fraggap on the paged allocation path") a negative copy returns -EINVAL
-before this point, so remove the branch.
-
-Fixes: ce650a166335 ("udp6: Fix __ip6_append_data()'s handling of MSG_SPLICE_PAGES")
-Signed-off-by: Kyuwon Cho <kyuwoncho18@gmail.com>
-Reviewed-by: Ido Schimmel <idosch@nvidia.com>
-Link: https://patch.msgid.link/179534083350.2499182.16621119046570934510@gmail.com
+Fixes: 0dd415d15505 ("net: ethtool: add a NO_CHANGE uAPI for new RXFH's input_xfrm")
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Acked-by: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
+Link: https://patch.msgid.link/20261123205600.1794292-2-kuba@kernel.org
+Acked-by: Tony Nguyen <anthony.l.nguyen@intel.com>
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv6/ip6_output.c | 2 --
- 1 file changed, 2 deletions(-)
+ drivers/net/ethernet/intel/ice/ice_ethtool.c | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/net/ipv6/ip6_output.c b/net/ipv6/ip6_output.c
-index 65a5f7c295298..855696ba0caa5 100644
---- a/net/ipv6/ip6_output.c
-+++ b/net/ipv6/ip6_output.c
-@@ -1712,8 +1712,6 @@ static int __ip6_append_data(struct sock *sk,
- 				err = -EFAULT;
- 				kfree_skb(skb);
- 				goto error;
--			} else if (flags & MSG_SPLICE_PAGES) {
--				copy = 0;
- 			}
+diff --git a/drivers/net/ethernet/intel/ice/ice_ethtool.c b/drivers/net/ethernet/intel/ice/ice_ethtool.c
+index 1c53b1db4a8e0..081d7d1de47df 100644
+--- a/drivers/net/ethernet/intel/ice/ice_ethtool.c
++++ b/drivers/net/ethernet/intel/ice/ice_ethtool.c
+@@ -3700,10 +3700,10 @@ ice_set_rxfh(struct net_device *netdev, struct ethtool_rxfh_param *rxfh,
+ 	     struct netlink_ext_ack *extack)
+ {
+ 	struct ice_netdev_priv *np = netdev_priv(netdev);
+-	u8 hfunc = ICE_AQ_VSI_Q_OPT_RSS_HASH_TPLZ;
+ 	struct ice_vsi *vsi = np->vsi;
+ 	struct ice_pf *pf = vsi->back;
+ 	struct device *dev;
++	u8 hfunc;
+ 	int err;
  
- 			offset += copy;
+ 	dev = ice_pf_to_dev(pf);
+@@ -3725,9 +3725,12 @@ ice_set_rxfh(struct net_device *netdev, struct ethtool_rxfh_param *rxfh,
+ 		return -EOPNOTSUPP;
+ 	}
+ 
+-	/* Update the VSI's hash function */
+-	if (rxfh->input_xfrm & RXH_XFRM_SYM_XOR)
++	if (rxfh->input_xfrm == RXH_XFRM_NO_CHANGE)
++		hfunc = vsi->rss_hfunc;
++	else if (rxfh->input_xfrm & RXH_XFRM_SYM_XOR)
+ 		hfunc = ICE_AQ_VSI_Q_OPT_RSS_HASH_SYM_TPLZ;
++	else /* input_xfrm == 0; core rejects any other value */
++		hfunc = ICE_AQ_VSI_Q_OPT_RSS_HASH_TPLZ;
+ 
+ 	err = ice_set_rss_hfunc(vsi, hfunc);
+ 	if (err)
 -- 
 2.53.0
 
