@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914166;
-	b=Ewl4flEOFa8xDTjfb3+66AmkJrwRQNqSw6NK0gDztbs9W7zVLO1BXIM9E8Ogx1/KtJTl
-	 2ptGYGTe9iQWe8rP3qIGV6aJ66imMxT4e5ckF9rTmnyQCVOY/Fye78Ct+53r4+Pwzir6X
-	 1sndLAhdMFihC1SE4iZgVDbhV1Gg43+MiCHoQhWJe+P+iaVFdiTYAWfg+gK4NnOBvIzNw
-	 NdoBATY06zgVd1A8ekjcEFrX5Y0xmXFJthyzFYFusKcd5dFtyhpeka+RXIht3CzWnU8aY
-	 ki6v9XFzhTPg8A7tXLl2saUo60yc6dHpDYOYmboy40PMf5gS1LqPrE47HoC8r+cvqlA==
+	t=1796914169;
+	b=R8S1linXMSqg4Hws9b0sSsvMMV38BsgBQorCtLmWUYQcU2avspYNN7XTuDXzZKxVENAB
+	 WmSp2wNS0o0DvTFyEsRPE19C1AmE4Qgvu0Gz3f1DpiZqgXy72QQPMeezFtCBPhsUopJk/
+	 RaomjOyDVpzZ0+ETxwwTJb6MT8YK1I4dO2kq66GIP5I7rGd5udYjMhFJH3dQHNDmzLtRT
+	 wyhnw1YzY7DuUZEzFxg2tiHWegpOhp7/Z8c6XjYFb+XWQki1xksMrC+Tdg+DvKN4iA5QY
+	 kGMy/eUm/SJdIrBiBkwUG4MeRPn0diSSD/5fyu+QLwKfLIieCuVc0QgI1rSAYVRmwKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914166;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914169;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=woI/0ZsKm2gXoTXxvz0bBhsgCltfjFLx2HiQXGFLKW0=;
-	b=BOEQpUGAjpjkqsDQxef/sSnlzsoYN7sybqI7j9ZARZS9e90SNmSBIXXet/fzFZBSa0aw
-	 +7IdfjxLLL4nuoBuj4r5osGDZsihDAOWuqOws8kiAypFUxZf03EZdI/c848r2gDKeuZUs
-	 /VSVviOl85DsO79tHNZJSvyTWyUV+g1WXqaylg3wyNhEGDxMDEGRafKt4AZdXmq54idNW
-	 AD+PycWx07CrsHX9EDJ+W+J1OSgC+l5te/T/ge2HVlOgirLSQwzL+6Su2FfctPL6yHlqb
-	 tvXl+2myV5DPgy7DdnGly7/fuMMP9iw1rjhjp1npUGPM1g5QuJ1LgSIBIYVvO+SqroA==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=m6pt0196lFY5tT+MV+5nIkDP+MKJhBIF1/1Mv5FC95w=;
+	b=TyQqEUq2zdqxuNre4ZJC2zE8qa26JGr1nOuuKyDfpya4dYuvpcchocY+vA7Ev5bRFNIX
+	 BBO2VI4VzBykjNb8F5zOm8BiAExdO90AF1XGmdCQHF+5GIlPT1bfbdplCjjec4Wa0KUS1
+	 16sMCchWYR+t+Wcg9j040k9EDjr0EH8X55uYKvPLcPCQs7xkF3+1MWUwBVCsMdi78Ns2M
+	 a9NAYee3EApfTv5d68NHEcKzpwETn1p2f93q3u6kYnIMUj4zFqChGhIxftPCtoUX0lum+
+	 B/5l2HA0E09Bt+VU9Zh3cs3SugmBMd38GBJ6Y+ObNtN0Rf4aF09sc6YDj5svNvbWnpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lMGHkNt3;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=thk07Avc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53F0A606A31A;
-	Thu, 10 Dec 2026 14:49:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E3C3606A329;
+	Thu, 10 Dec 2026 14:49:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lMGHkNt3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A79AF1F00936;
-	Thu, 10 Dec 2026 14:49:25 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=thk07Avc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 734911F00A04;
+	Thu, 10 Dec 2026 14:49:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914166;
-	bh=woI/0ZsKm2gXoTXxvz0bBhsgCltfjFLx2HiQXGFLKW0=;
+	s=korg; t=1796914169;
+	bh=m6pt0196lFY5tT+MV+5nIkDP+MKJhBIF1/1Mv5FC95w=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lMGHkNt3CBbZkBj/BewlzcY1aCFn9+kYQA9wxK29oy8fbEmLxn7m85wt/9GOWk3CO
-	 UUHLnZnF5oIXDBr2m6KGRDRwML9KiIxkYa1I5IIVvbKxXgnAVRHl8DeQmskdMElsXm
-	 uScYKQg1+is2ksY/rNixjcR5FMhNqDpAGT1FJhtQ=
+	b=thk07Avc0J5IKG6Lze++KKGYVaMOlSfC4/Mio/7bMvZKT2UM2UuAfY8a3juswFWVR
+	 p/QoAK807Fk1zKbAdhUslj0wsF6eLrB3CBFXCANgdj6CjvvM7SIeC2x2OyNwq80kzg
+	 jPY81wYgxwh6rBtS1IAKII+/fdCWk3yYlNx4C04A=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	=?UTF-8?q?Ozan=20A=C4=9Fdepe=20 ?= <agdepeozan@gmail.com>,
-	Serge Hallyn <serge@hallyn.com>,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>
-Subject: [PATCH 6.12 170/592] user: dont let a chrooted task join a user namespace
-Date: Thu, 10 Dec 2026 14:34:01 +0100
-Message-ID: <20261210134036.799153778@linuxfoundation.org>
+	Dominik Maier <dmnk@google.com>,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Paolo Abeni <pabeni@redhat.com>
+Subject: [PATCH 6.12 171/592] inet: release newly acquired port on inet_csk_listen_start() hash error
+Date: Thu, 10 Dec 2026 14:34:02 +0100
+Message-ID: <20261210134036.822748037@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -62,58 +63,79 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.12-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Christian Brauner <brauner@kernel.org>
+From: Dominik Maier <dmnk@google.com>
 
-commit 2f5b01184af4dc16db2beb0baef57daaba74ec19 upstream.
+commit 7c13d5d5afb4ba2e8634fe5aa0a9f2bca235cb4b upstream.
 
-create_user_ns() refuses chrooted callers because CAP_SYS_CHROOT in the
-new user namespace would let them chroot() their way out. Joining a user
-namespace hands out the same capabilities but userns_install() never
-checks. So a chrooted task can setns() into any user namespace owned by
-its uid, e.g., one an unchrooted process of the same user created, and
-escape. It doesn't need any capabilities for that and with pidfds it
-doesn't need access to /proc either.
+When inet_csk_listen_start() is called on a socket that has not been
+explicitly bound, sk->sk_prot->get_port() allocates an ephemeral port
+and links the socket into bhash and bhash2 without setting
+SOCK_BINDPORT_LOCK. If sk->sk_prot->hash() then fails (for example, when
+a prior failed connect() left icsk->unhashed_state set to TCP_SYN_SENT
+so inet_hash() returns -EINVAL), inet_csk_listen_start() resets sk_state
+to TCP_CLOSE and returns the error without releasing the newly acquired
+port.
 
-Refuse it unless the caller has CAP_SYS_CHROOT in its current user
-namespace. Such a caller can chroot() its way out anyway and this way we
-don't break root in a chroot that uses nsenter to join a user namespace.
+Because inet->inet_num remains non-zero while SOCK_BINDPORT_LOCK is
+unset, a subsequent Fast Open connect on a dual-stack AF_INET6 socket
+can update sk_v6_rcv_saddr via tcp_v4_connect() without rehashing the
+bhash2 entry. Disconnecting with AF_UNSPEC then invokes
+__inet_put_port(), which locks the new address's bhash2 bucket while
+unlinking and freeing tb2 from the original bhash2 bucket without
+holding its spinlock.
 
-Fixes: 3151527ee007 ("userns:  Don't allow creation if the user is chrooted")
+Record whether icsk->icsk_bind_hash was already populated before
+get_port(). If sk->sk_prot->hash() fails on a newly bound socket, call
+inet_put_port(sk) and clear inet->inet_sport before transitioning back
+to TCP_CLOSE. Explicitly bound sockets retain their port.
+
+Fixes: 28044fc1d495 ("net: Add a bhash2 table hashed by port and address")
 Cc: stable@vger.kernel.org
-Reported-by: Ozan Ağdepe (NullSecurityX) <agdepeozan@gmail.com>
-Closes: https://lore.kernel.org/20261121193446.105396-1-agdepeozan@gmail.com
-Link: https://patch.msgid.link/20261201-work-mount-empty_mntns_chroot-v1-1-070c96c234bc@kernel.org
-Reviewed-by: Serge Hallyn <serge@hallyn.com>
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Signed-off-by: Dominik Maier <dmnk@google.com>
+Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
+Link: https://patch.msgid.link/20261124180600.71138-1-dmnk@google.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/user_namespace.c |    9 +++++++++
- 1 file changed, 9 insertions(+)
+ net/ipv4/inet_connection_sock.c |    7 +++++++
+ 1 file changed, 7 insertions(+)
 
---- a/kernel/user_namespace.c
-+++ b/kernel/user_namespace.c
-@@ -1353,6 +1353,15 @@ static int userns_install(struct nsset *
- 	if (current->fs->users != 1)
- 		return -EINVAL;
+--- a/net/ipv4/inet_connection_sock.c
++++ b/net/ipv4/inet_connection_sock.c
+@@ -1402,6 +1402,7 @@ int inet_csk_listen_start(struct sock *s
+ {
+ 	struct inet_connection_sock *icsk = inet_csk(sk);
+ 	struct inet_sock *inet = inet_sk(sk);
++	bool bound;
+ 	int err;
  
-+	/*
-+	 * Joining grants CAP_SYS_CHROOT in @user_ns, which lets a chrooted
-+	 * caller leave its chroot. Ask for CAP_SYS_CHROOT in the caller's
-+	 * user namespace then, like chroot() does.
-+	 */
-+	if (current_chrooted() &&
-+	    !ns_capable(current_user_ns(), CAP_SYS_CHROOT))
-+		return -EPERM;
+ 	err = inet_ulp_can_listen(sk);
+@@ -1418,6 +1419,7 @@ int inet_csk_listen_start(struct sock *s
+ 	 * It is OK, because this socket enters to hash table only
+ 	 * after validation is complete.
+ 	 */
++	bound = !!icsk->icsk_bind_hash;
+ 	inet_sk_state_store(sk, TCP_LISTEN);
+ 	err = sk->sk_prot->get_port(sk, inet->inet_num);
+ 	if (!err) {
+@@ -1428,6 +1430,11 @@ int inet_csk_listen_start(struct sock *s
+ 
+ 		if (likely(!err))
+ 			return 0;
 +
- 	if (!ns_capable(user_ns, CAP_SYS_ADMIN))
- 		return -EPERM;
++		if (!bound) {
++			inet_put_port(sk);
++			inet->inet_sport = 0;
++		}
+ 	}
  
+ 	inet_sk_set_state(sk, TCP_CLOSE);
 
 
