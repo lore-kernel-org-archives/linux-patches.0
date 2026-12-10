@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911997;
-	b=uPHFM2nOt8KN3t+fFBffxwIR3GLTrN7vieNDNGUvjjJVVR1X1AKS2JUsqBhmJ7BkIBOH
-	 PONhGdrc7GnvEKAaqYVXr5sb2t1iDse2VbtxOrhqje2CZsDlxKH6RYNzXHj69MReywrFE
-	 26HQbcHQ8ABn7NrUcGAv7GR1emO4ymm5pAcJzRqxZD9Qu0XSeGkch/bmgj2K4HLz5qDV5
-	 lQ/Xk7Lzn4n466mc/mbE5QFAXOFHnTTU8yQw9A8Dp1HrhHMCarK/nYP1j7XR82SCcrnjd
-	 LQO5ZRVy1Eo0gzTt8HvYtg+8/q1wJ5PpncqGaJYrwHhWf6ocdNu+eTR3Y5PXj/Hu43g==
+	t=1796912000;
+	b=mWrxxNnO//2TOF1JzNv2dxCixYjejLGpJFf/FogLrZzHKiglKTJ4OTZ4sMYshIj4KEoT
+	 3FSTZWmMDotAGypeKoqY8gMR9wXu28r6hEJbaec6zvGzHq23fr6ox03kZzmdkrjunP6in
+	 7D5tu4rvraN/kt5Z2QbDiUP86VtppgL6VLrGIqMYt/EcD+auuzzkvDjCcTVMA8zW8ER5K
+	 QOnmMOSxyEUbbT1xZgaqG0nqQ7hCVvFE42FknuAe8Qx+K7tw49dLgYeUGQAd7G8i6GvW/
+	 PjN3nzaXIyif1Ll75wIzIQIw8/xexw5zjkjy2D0HchIXeTIiLQb4ceWgAR0tDv6rexA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911997;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912000;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Z3lqJUw3ybHgNTjCVYquNDS8fjbhtediKDp/X3YKMbo=;
-	b=ukUU6L7a/eAO7lOLO/upN3pESiXmPo9QuQ3J7pFbHFZBz95lXvvw4z+DoJcG9lQFFKCa
-	 aYacYImZ4J0VZUYbXhndocsvoAND6bfC5NwONCl93LFMJV/PVEBIEqnDZM/XlV+B1Cdup
-	 FSYDXdpczO7ZQAvEiIt4sYHlIMNP4TBIJKJ2zfFVEQiHEpPebLzYBzBSzf5j3o26q+BU9
-	 rYSuzwSLRMR+fpiaZh9r3+wUdIG3vKqX+hNHi2dDTGFTCQLo3zyN3fIbiYydoxmgK2KKu
-	 SqEM7oXMaIHG2UR6UTtxEthUe2aZVjpVtmdPOtPp8wFo07qoGIHN7LciXOiAxFivc9A==
+	bh=ZKeaO1C/YFD9fWl+/zIIdKIIJutTxu+Rvy6V6Z6Opnk=;
+	b=EAHb5IzOazX+fdjpbM1mzP1chTvsc7YiMDfXh63LwBkoB3CChMgyMiJqVH4PizvTI+MM
+	 X0DV6qcBQyfoxho78YV5q31U3hVavbhcgOYpl8eAYsw1PvJG0tjPuZqJ3OYUTZf9LbDCZ
+	 R6V5tcEFkTL4r26+un0dznvM92PVOwzxgZJ5u36AyL1h4nDnZkINjAGCOQKT6XMTO8eQi
+	 nmjOwBKW+3fov1bs2SE4iccXPORpw11TLLcZq7n/XtL45VY6+D9OfYQKh54K+xrAbOUo9
+	 ABWJig/on026GbCobHSxfMUUwwjxJdganoYFJghagHZuxg2aFAQjW3umdotYVnHKmIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sx1QyszS;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XpkFIa4m;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3D2C606A31A;
-	Thu, 10 Dec 2026 14:13:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E151606A31A;
+	Thu, 10 Dec 2026 14:13:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sx1QyszS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 22F3F1F00936;
-	Thu, 10 Dec 2026 14:13:16 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XpkFIa4m
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E11DE1F0092B;
+	Thu, 10 Dec 2026 14:13:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911997;
-	bh=Z3lqJUw3ybHgNTjCVYquNDS8fjbhtediKDp/X3YKMbo=;
+	s=korg; t=1796912000;
+	bh=ZKeaO1C/YFD9fWl+/zIIdKIIJutTxu+Rvy6V6Z6Opnk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=sx1QyszSVKx+FFWpKAtd1uljwM0b9pPdHgXJ28YP+e9uTZanYSD3WisGrDJritVdQ
-	 3qV14mboMeBlhLlqUsGan4WOnIfqnkpl8V4tWwWLVMsPb9OfgEbqJAP4bpAPpjVYOM
-	 892geDkHGUQ2DqfDtuAYTLtO1GuvmXvAMDoS/d64=
+	b=XpkFIa4mZQ0zgDawKrpU/l2fLTq8ZEY8oFZ6esPkI/qK64Ykc/+yzRtX/C9+h867G
+	 d+auxWDJgrl86hcjwKrHzBKiN5fLMTReETzSTXjwbCizEWtMPWoPR9DAT0BrCybgtA
+	 J7XvMuj+fNkfiX140Yi9RjVptvZ3pXSfVfRQZbnU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	zoan37 <agentzoan@gmail.com>,
-	CK Hu <ck.hu@mediatek.com>,
-	Chun-Kuang Hu <chunkuang.hu@kernel.org>,
+	Cosmin Ratiu <cratiu@nvidia.com>,
+	Steffen Klassert <steffen.klassert@secunet.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 159/588] drm/mediatek: mtk_crtc: Skip the empty connector route slot in destroy
-Date: Thu, 10 Dec 2026 14:33:51 +0100
-Message-ID: <20261210134036.184911559@linuxfoundation.org>
+Subject: [PATCH 6.18 142/588] xfrm: replay: Fix late packet handling with ESN crypto offload
+Date: Thu, 10 Dec 2026 14:33:34 +0100
+Message-ID: <20261210134035.739306592@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -69,49 +68,79 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: zoan37 <agentzoan@gmail.com>
+From: Cosmin Ratiu <cratiu@nvidia.com>
 
-[ Upstream commit 14356cb3829523f317c05c3929c562b31a4c6cc6 ]
+[ Upstream commit 923cfbb140b613ce102b1a62c63a42403a749c35 ]
 
-A CRTC created with connector routes gets one extra ddp_comp[] slot for
-its output component, and ddp_comp_nr counts it, but the slot stays
-NULL until mtk_crtc_update_output() fills it in the first atomic
-enable.
+xfrm_replay_seqhi() guesses seq_hi for a given ingress seq per RFC 4303
+section A2.2. Packets with seq < bottom are interpreted as being ahead
+and the function returns the next seq_hi. xfrm_replay_check_esn() redoes
+the same computation and defers to the ICV check.
 
-mtk_crtc_destroy() walks all ddp_comp_nr slots and passes each one to
-mtk_ddp_comp_unregister_vblank_cb(), which dereferences it. Tearing
-down a CRTC that was never enabled therefore dereferences NULL: unbinding
-or removing mediatek-drm while that display path was never used, or
-an error in mtk_drm_kms_init() after the CRTC was created.
+On SW crypto, such packets then fail the ICV check and are dropped,
+unless they're actual packets ~2^32 in the future (very unlikely).
 
-Skip the empty slot. Nothing was registered for it anyway: the routed
-components (DSI, DPI, DP_INTF, ...) have no vblank callback.
+But on crypto offload, the ICV check already happened in HW and isn't
+repeated. xfrm_replay_advance_esn() then increments replay_esn->seq_hi.
 
-Fixes: 01389b324c97 ("drm/mediatek: Add connector dynamic selection capability")
-Signed-off-by: zoan37 <agentzoan@gmail.com>
-Reviewed-by: CK Hu <ck.hu@mediatek.com>
-Link: https://patchwork.kernel.org/project/linux-mediatek/patch/20261011004248.1117649-3-agentzoan@gmail.com/
-Signed-off-by: Chun-Kuang Hu <chunkuang.hu@kernel.org>
+The problem becomes visible when the HW state is renewed (e.g. bond
+failover or mlx5 mid-sequence ESN state update). The newly offloaded SA
+carries the wrong seq_hi and completely breaks ingress since all future
+packets fail ICV.
+
+This was verified on b2b ConnectX NICs, with an 'iperf3 -P 2' test over
+a pair of SAs over a bond device in active-backup mode.
+After ~10s of traffic at ~10 Gbps, replay_esn->seq_hi was ~2.5M due to
+the two streams sharing the ESN state.
+Forcing a bond failover on both sides breaks traffic permanently.
+
+Fix this by dropping packets up to 2^31 before the replay window for
+crypto offload, since the SW seq_hi guess cannot be validated. Packets
+up to 2^31 ahead are accepted as new, same as old code. A burst loss of
+more than 2^31 packets now stalls the SA (previously up to 2^32-wsize).
+
+SW crypto is unaffected.
+
+Fixes: 50bd870a9e5c ("xfrm: Add ESN support for IPSec HW offload")
+Signed-off-by: Cosmin Ratiu <cratiu@nvidia.com>
+Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/mediatek/mtk_crtc.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ net/xfrm/xfrm_replay.c | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/mediatek/mtk_crtc.c b/drivers/gpu/drm/mediatek/mtk_crtc.c
-index e55954914c701..0b0dedb97e332 100644
---- a/drivers/gpu/drm/mediatek/mtk_crtc.c
-+++ b/drivers/gpu/drm/mediatek/mtk_crtc.c
-@@ -145,6 +145,10 @@ static void mtk_crtc_destroy(struct drm_crtc *crtc)
- 		struct mtk_ddp_comp *comp;
+diff --git a/net/xfrm/xfrm_replay.c b/net/xfrm/xfrm_replay.c
+index 9394953247ab9..37c0c299cb106 100644
+--- a/net/xfrm/xfrm_replay.c
++++ b/net/xfrm/xfrm_replay.c
+@@ -451,6 +451,7 @@ static int xfrm_replay_overflow_esn(struct xfrm_state *x, struct sk_buff *skb)
+ static int xfrm_replay_check_esn(struct xfrm_state *x,
+ 				 struct sk_buff *skb, __be32 net_seq)
+ {
++	struct xfrm_offload *xo = xfrm_offload(skb);
+ 	unsigned int bitnr, nr;
+ 	u32 diff;
+ 	struct xfrm_replay_state_esn *replay_esn = x->replay_esn;
+@@ -469,7 +470,18 @@ static int xfrm_replay_check_esn(struct xfrm_state *x,
  
- 		comp = mtk_crtc->ddp_comp[i];
-+		/* The connector route slot is empty until the first enable */
-+		if (!comp)
-+			continue;
-+
- 		mtk_ddp_comp_unregister_vblank_cb(comp);
- 	}
+ 	diff = top - seq;
  
+-	if (likely(top >= wsize - 1)) {
++	if (xo && (xo->flags & CRYPTO_DONE)) {
++		/* The ICV was already verified by HW with its own seq_hi,
++		 * so the seq_hi guessed by xfrm_replay_seqhi() can't
++		 * be validated in SW.
++		 *
++		 * Treat seq up to 2^31 ahead of top as new, everything else as
++		 * behind: in-window ones go through the bitmap, the rest get
++		 * dropped.
++		 */
++		if (likely(diff >= BIT(31)))
++			return 0;
++	} else if (likely(top >= wsize - 1)) {
+ 		/* A. same subspace */
+ 		if (likely(seq > top) || seq < bottom)
+ 			return 0;
 -- 
 2.53.0
 
