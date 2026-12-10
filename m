@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917240;
-	b=vRgQoIXxYjItxNThwiLG/8IfUYF2w5m46OqnDpgjYkiBQv6m1Ec/Q0t61cc/O4k+RTzK
-	 IQFOLzB5PW1XdA3vLlpTqrvY29TdjhQ+rtXsOu/aHLthpH31l3bIF5xG2LvA8WhAS2P5L
-	 BTQTINfCvuaEIP4DXtIunlHm8fN5kkmE9P+e2vc4YkdlQBuJHjJeeQ2RfnHr4Lf2ZLtEI
-	 X/mUTYXaogLIsED1ABtWI8/ftHuguKixJ6XToYuBtCefdwnSOInKD/nOkrSQyPB/i/Uc8
-	 vWae0hw/wxbPNZ2TAj7d+uznpwhJVIY6wFUXpD3KBxFVsRALFJD2lyp5GCi46b4UFTA==
+	t=1796917243;
+	b=CxlVsTbLwPWjdmw7zFzHki7gYigNNE97w/f1c519Wd+FUAkN7qltI61StZVBmTAtIyqP
+	 WWUmPDSGyO7MKcgcaS4BbLDc8NjlL72mc/69qGDqVINEFvAIkxayT+pzB7zra/3JkbPVi
+	 l/wHnL/v+KaXS6nE8KOtUN5wF4WIktJKzsuWORBt0YgZzQo7Ba/XsNAdRNsIDiNF8c11V
+	 qEgexGMJl7rzjWzd45UlmB/4SvxgKaJbRygKKmIrMkb6mBkhau73jF7rrTPS9IogvfP8H
+	 pAsFyhOc6Whp2lE6+g5ryb7pYj4c/7Pg5+V3tDfh3T2THu4Q//yhOTFpjZO4DFjfD7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917240;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917243;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=QRdIFcdlc75D0hxA0CNCyR8o/7C9oowCNjvLYaA3StE=;
-	b=g9EQWTkv4a0s+kb/3z9hKrhnlpiIltFUODpbzxCHE7vtLBTTz/UCEhFaydzl4MMCvKCb
-	 +ydxU7ve/2rVQE40WxBdWqeU+J43+LgzPryOYQ5kbY9i/zOW85JQZcALXNTrcclgeTuf8
-	 ahuPFcWCSfG7UKLcw9ELV5zDv1+XCWP/SG+X0EzOykhUAi9Q6/zMPrQw8laUBb2gWiuLI
-	 LYg+72v97kCa0fGUJmTGlnubZc3YYb7inqfxvwNGE34+Z+BHND/xHJZwGJ/XSKQFHr+KZ
-	 1AEVnL+qVvtJbcF4yhsIdSc+mdGOcORcygMR0bMLq58deWv6p3rVtL5WMBwcnRfZ4zw==
+	bh=YMNbOpgIypF3sUFzUhUtHaXlgWNm5JJ609nPSxD8dkg=;
+	b=f3JF/etmS/FechVpc4Y7Q27DbgaLTzZFI/Fvjhyj/q5fA/N0K88YuylUw8sRqv6geOcf
+	 Kmed7sGZJ5kw7KP1AlQdXHzmjEznWbVUbEVvkgjye9rCGUYsZH8hR9vUBLtrv5zXmYaYA
+	 K+L+MokaUD0l88ktk1VMG58SqYeSre5e7SE+IfW6qm/mKicSf1Dzvu+hcBw4S1hnDR5zS
+	 eQZqSqniEn0ic9QdaWxcxdUtfQ6EjMfxm/PWs4yCdTJBFcPT9Fd530blIYKdQvhsQqa9G
+	 5W6WTKiJDFvn6CPhN32FiCBL60LCpRbHt7IwwG8GRa0LslO4OKR/C3zPbob77ZffEPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fKXEM2u0;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pl3J5sCw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D4B1606A31A;
-	Thu, 10 Dec 2026 15:40:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BC41606A33B;
+	Thu, 10 Dec 2026 15:40:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fKXEM2u0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C162B1F00936;
-	Thu, 10 Dec 2026 15:40:39 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pl3J5sCw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F69C1F0092B;
+	Thu, 10 Dec 2026 15:40:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917240;
-	bh=QRdIFcdlc75D0hxA0CNCyR8o/7C9oowCNjvLYaA3StE=;
+	s=korg; t=1796917243;
+	bh=YMNbOpgIypF3sUFzUhUtHaXlgWNm5JJ609nPSxD8dkg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fKXEM2u0Mb37XV1rsEcmrjuvq8fuoHjMUR1nbcZx0J/6irUiIQedIDjSdAfGeV+Tx
-	 jLDObnkB5oXCmt82wypddKVpeqCbFoABRpayYpZGKaDSo+kuPs3zpFzM7PFqqGDo1Y
-	 dq17MZxoI0dzuM+dEgHnUSlNCBvgImr+AktmFiCc=
+	b=pl3J5sCwIud/cb37l3iDSXOFCWWYWYr/FoGk41eL1YzUGD2jjshF7CWfAINRZpa6/
+	 jxNrBhvzR69JC1GRESSytu0DafGVLz9Nc0TjjU3c5Q4x/1bG85OJ3nsE59BEvgHr+n
+	 D9fJnf9n4EnRKvGTmgJqul6c/C2QG/IyYe/rIAMo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Andrew Stellman <astellman@stellman-greene.com>,
-	Keith Busch <kbusch@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Elad Nachman <enachman@marvell.com>,
+	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 161/443] nvme-fc: initialize result on transport failure
-Date: Thu, 10 Dec 2026 14:36:04 +0100
-Message-ID: <20261210134024.347407581@linuxfoundation.org>
+Subject: [PATCH 6.1 144/443] net: marvell: prestera: Fix skb leak on error in prestera_rxtx_xmit()
+Date: Thu, 10 Dec 2026 14:35:47 +0100
+Message-ID: <20261210134023.881428480@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -68,42 +69,63 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Andrew Stellman <astellman@stellman-greene.com>
+From: Ian Rogers <irogers@google.com>
 
-[ Upstream commit d6beb0073327394bce5777bcb6c7583f9e91714c ]
+[ Upstream commit ab65bae7b4d788b83dbe349ecc0b5dd7aa902b6f ]
 
-nvme_fc_fcpio_done() declares result without an initializer. When a
-command is aborted, it jumps to done without setting result and passes
-it to nvme_try_complete_req(). For a passthrough command, the ioctl
-then copies that uninitialized value to user space along with the host
-aborted status.
+prestera_rxtx_xmit() is invoked directly from prestera_port_xmit(), the
+driver's .ndo_start_xmit() callback, whose return type is netdev_tx_t.
+When skb_cow_head() or prestera_dsa_build() fails, prestera_rxtx_xmit()
+returns NET_XMIT_DROP (0x01) without freeing skb.
 
-Initialize result to zero.
+Because NET_XMIT_DROP (0x01) is less than NET_XMIT_MASK (0x0f),
+dev_xmit_complete() returns true and dev_hard_start_xmit() assumes the
+driver has already consumed or freed the skb, leaking the packet buffer.
 
-Found with Quality Playbook
-(https://github.com/andrewstellman/quality-playbook).
+Free the skb with dev_kfree_skb_any(), increment the core tx_dropped
+counter via dev_core_stats_tx_dropped_inc() (so .ndo_get_stats64 reports
+the software drop), and return NET_XMIT_DROP.
 
-Fixes: 27fa9bc54541 ("nvme: split nvme status from block req->errors")
-Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
-Signed-off-by: Keith Busch <kbusch@kernel.org>
+Found by enabling Clang's -Wassign-enum on an x86_64 allyesconfig build,
+with AI coding assistant help to audit the warning and prepare the fix.
+Build-tested with LLVM=1 W=1 (-Werror); not runtime-tested on Prestera
+switch hardware.
+
+Fixes: 501ef3066c89 ("net: marvell: prestera: Add driver for Prestera family ASIC devices")
+Signed-off-by: Ian Rogers <irogers@google.com>
+Reviewed-by: Elad Nachman <enachman@marvell.com>
+Link: https://patch.msgid.link/20261122045305.17511-1-irogers@google.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/nvme/host/fc.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/net/ethernet/marvell/prestera/prestera_rxtx.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/nvme/host/fc.c b/drivers/nvme/host/fc.c
-index c57b209744f61..3e4f97786aca9 100644
---- a/drivers/nvme/host/fc.c
-+++ b/drivers/nvme/host/fc.c
-@@ -1923,7 +1923,7 @@ nvme_fc_fcpio_done(struct nvmefc_fcp_req *req)
- 	struct nvme_completion *cqe = &op->rsp_iu.cqe;
- 	struct nvme_command *sqe = &op->cmd_iu.sqe;
- 	__le16 status = cpu_to_le16(NVME_SC_SUCCESS << 1);
--	union nvme_result result;
-+	union nvme_result result = {};
- 	bool terminate_assoc = true;
- 	int opstate;
+diff --git a/drivers/net/ethernet/marvell/prestera/prestera_rxtx.c b/drivers/net/ethernet/marvell/prestera/prestera_rxtx.c
+index 9277a8fd1339d..a5b67f47064a8 100644
+--- a/drivers/net/ethernet/marvell/prestera/prestera_rxtx.c
++++ b/drivers/net/ethernet/marvell/prestera/prestera_rxtx.c
+@@ -811,13 +811,18 @@ netdev_tx_t prestera_rxtx_xmit(struct prestera_port *port, struct sk_buff *skb)
+ 	dsa.port_num = port->hw_id;
  
+ 	if (skb_cow_head(skb, PRESTERA_DSA_HLEN) < 0)
+-		return NET_XMIT_DROP;
++		goto drop_skb;
+ 
+ 	skb_push(skb, PRESTERA_DSA_HLEN);
+ 	memmove(skb->data, skb->data + PRESTERA_DSA_HLEN, 2 * ETH_ALEN);
+ 
+ 	if (prestera_dsa_build(&dsa, skb->data + 2 * ETH_ALEN) != 0)
+-		return NET_XMIT_DROP;
++		goto drop_skb;
+ 
+ 	return prestera_sdma_xmit(&port->sw->rxtx->sdma, skb);
++
++drop_skb:
++	dev_kfree_skb_any(skb);
++	dev_core_stats_tx_dropped_inc(port->dev);
++	return NET_XMIT_DROP;
+ }
 -- 
 2.53.0
 
