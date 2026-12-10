@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911166;
-	b=meKSsH6KPHqSqnHOonscb1SmynCw2eIX5aO7U7obOOUQoQnjJO6RW8A2EVbpcrH8jYyu
-	 4G/erZJVrlclCK0fIsSM1Oh5PKvgcK7qjJ/Foq3SqzbP3g2gubKDFYqM2+g4eitKbKskS
-	 GrUGUmUT+5myYCrrZpkyQf46CLgsFFySynXetAfg/2bsKSImHA3Wvm5X3n31eOH5ip0/z
-	 FIHIGZd2HSuXyF0cNypQ1krdCF5quWKbMJ+pONDWvqoADMbTxHWjZM13d4Q1p3Q9YlH0A
-	 f3y+bha4kDH5CUTxSV/Hkb1QBUtdMQjAAM3CT2zTmlsLWBmm0kLWs8mmh0XGFJIlEiA==
+	t=1796911168;
+	b=M3jsijzTm6lsVLwnEdj2I6P2IlNEX2v7rbeLkZfoj4ef46hqOGe5nkb4ra1ApSOibZlr
+	 7ZexWXpBNpUXO4BV/+BWp0AanDU2fmh+74OMv/oXKw66rIJaXs4Whn0l6e2anpCWO3FM3
+	 /rrim1SJIGqynuJmK7ZWCvwvvz2vlu3SvE/MYmoc+lrnO99tlvBAedAxmPlLn1VJ39eq8
+	 EqenPQfbtCHSx1wsvXWuXZrpq0K7sqIt8pGE8/3E/fAOxc+jIVhnDCW84JWNsr5Jf9IDr
+	 bQpZroBqqklXhYtQc6X9PfpXOXP+j037ghKwvKi69uoI3aGz0G6nrnFXz2Mn4/toX+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911166;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911168;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=gPGkHuDGRppFsIRB48Hilh2s1mwMvadTDqRVvcyu8x4=;
-	b=KBTRlctZp1/YMzYB36ktUQBtOOyypUXSwiU3IZTZTHfGLOFs+ecy4bO0CEDRGwJU+Six
-	 EuEJ269mLjf3lwHF3/oeyab5OZ6Ih6XvjLicNkQuG2XBTYR/0ZbhbaFq6OJHfJTDqyH5c
-	 O0vqQdfTMP/rYSQ07I0zHQe/23kzAUzBTas5b+/Bw+U8/9m3sfYdm18OMwZc85RGCMupc
-	 PCD5M6bcGHL9GRvEN8Rv0Z8VoyPLV2bx/BEP7gdebabD1b5iT/jhYIYEjjfWeZ3N0BY2K
-	 cqOFoIuLwnjPmraeImqzJcTvrEsgvNZlTL9zdNIPnful9vB9knybcWFWjXWxJrZVooQ==
+	bh=5QSzSNnEaShU+nCTBvX8SX3FgObWp73kKPkN9svMnlQ=;
+	b=Cohv/WX6Xu9oBOqq3/lk+danqLHJO3txQhpUQGBRvszjH+lljMmT4Iub2cLcaQpw9i8T
+	 HSmpfrcJWYuJCyujE+SoY7Au7DOqzstTCmghCtmcNYSUqef6mHCwdHNc8OaR9a32xqMpY
+	 9/VCAC5d1r8tm23M33/lrFEQsjWZDyhPdqZT4aXWRatkWLcplFvD/72tLoZNP5sTBSYuW
+	 8OLjJseLgiICdi2kzrgXU+o3javUP4lDEm+Qg/w08axRhrKzoc1+2mXCTD9GYWBZ1XOWd
+	 Qi0Y2gltbIXh9MyVtINRJCn0zoG7yXKS9rGMWnVLyZzgjpVnvwZP3i38ghD/dW+R4LQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dO3aZRy3;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=i3P1i7Qf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0884606A31D;
-	Thu, 10 Dec 2026 13:59:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C24F2606A31A;
+	Thu, 10 Dec 2026 13:59:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dO3aZRy3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F6E81F00936;
-	Thu, 10 Dec 2026 13:59:25 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=i3P1i7Qf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 213911F0092B;
+	Thu, 10 Dec 2026 13:59:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911165;
-	bh=gPGkHuDGRppFsIRB48Hilh2s1mwMvadTDqRVvcyu8x4=;
+	s=korg; t=1796911168;
+	bh=5QSzSNnEaShU+nCTBvX8SX3FgObWp73kKPkN9svMnlQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dO3aZRy3XXqXZxPOiafntI848i89S6kQ29W7ngjHxahHwRKcYZncG6/5eEqMsZajX
-	 5obLfDDm+btOMXLaSVO07+qyCwFHyR+L7Hx8FSIq4aF0g8HIjDtSqjCC1ZrDg50hg/
-	 XpydBYwgD07z2xvWzuNNsNPGNoa3ca1Nqi+m7wHc=
+	b=i3P1i7QfXCHIS+5NntKbnj21EENY4wSjpzu0bdeyPz59qUAeGDaYqbaOKbhSoaYfi
+	 k9nO6n9y8zgeMY9HClvcnRpgnPDX6SZk1nP+huMvx/h8We9CynL42kZN8lc0/+Ftmf
+	 /TjrQi+7Wu6rQDt1ZX9TOTMm+WcubNHfqKra+TYQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Raag Jadav <raag.jadav@intel.com>,
-	Mallesh Koujalagi <mallesh.koujalagi@intel.com>,
-	Matt Roper <matthew.d.roper@intel.com>,
-	Matthew Brost <matthew.brost@intel.com>,
+	Lin Tzu Yang <rongh7426@gmail.com>,
+	Christoph Hellwig <hch@lst.de>,
+	Keith Busch <kbusch@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 332/509] drm/xe: Unplug the drm device on probe failure
-Date: Thu, 10 Dec 2026 14:37:59 +0100
-Message-ID: <20261210134032.151116632@linuxfoundation.org>
+Subject: [PATCH 7.3 323/509] nvmet: use scnprintf() in the passthru device_path show
+Date: Thu, 10 Dec 2026 14:37:50 +0100
+Message-ID: <20261210134031.910351576@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -70,41 +69,45 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Raag Jadav <raag.jadav@intel.com>
+From: Lin Tzu Yang <rongh7426@gmail.com>
 
-[ Upstream commit 4051da01a53317543a43efd3721349ac52644353 ]
+[ Upstream commit 24ceb59772a29ae70b5f0f23c4835f00310d1b41 ]
 
-Currently, xe_device_probe() failure unregisters the drm device
-but doesn't unplug it. This is problematic for code paths that rely
-on drm_dev_enter/exit() until the respective cleanup actions are
-triggered on probe failure.
+nvmet_passthru_device_path_show() returns the value of snprintf(),
+which is the length the output would have had. device_path keeps up
+to 4095 bytes, and for such a path the string plus newline does not
+fit: snprintf() stores 4095 characters and the NUL, and returns 4096.
+configfs then hands all 4096 bytes to userspace, so the read ends
+with a NUL byte instead of the last character of the path.
 
-Explicitly unplug the drm device on probe failure and fix this.
+Use scnprintf(), which returns the number of characters actually
+stored. A path that does not fit now loses only its trailing newline.
 
-Fixes: 60bfb8baf8f0 ("drm/xe: Unregister drm device on probe error")
-Signed-off-by: Raag Jadav <raag.jadav@intel.com>
-Reviewed-by: Mallesh Koujalagi <mallesh.koujalagi@intel.com>
-Link: https://patch.msgid.link/20261126100446.2167521-1-raag.jadav@intel.com
-Signed-off-by: Matt Roper <matthew.d.roper@intel.com>
-(cherry picked from commit 6bb1ece53033f46dcdc83c83e1bd405b3572168f)
-Signed-off-by: Matthew Brost <matthew.brost@intel.com>
+Fixes: cae5b01a2afc ("nvmet: introduce the passthru configfs interface")
+Signed-off-by: Lin Tzu Yang <rongh7426@gmail.com>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Keith Busch <kbusch@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/xe/xe_device.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/nvme/target/configfs.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/gpu/drm/xe/xe_device.c b/drivers/gpu/drm/xe/xe_device.c
-index 1a10656355419..1bcf6ae5e70c5 100644
---- a/drivers/gpu/drm/xe/xe_device.c
-+++ b/drivers/gpu/drm/xe/xe_device.c
-@@ -1171,7 +1171,7 @@ int xe_device_probe(struct xe_device *xe)
- 	xe_hwmon_unregister(xe);
- err_unregister_display:
- 	xe_display_unregister(xe);
--	drm_dev_unregister(&xe->drm);
-+	drm_dev_unplug(&xe->drm);
+diff --git a/drivers/nvme/target/configfs.c b/drivers/nvme/target/configfs.c
+index de36d72cfb98c..077055558ffda 100644
+--- a/drivers/nvme/target/configfs.c
++++ b/drivers/nvme/target/configfs.c
+@@ -916,9 +916,9 @@ static ssize_t nvmet_passthru_device_path_show(struct config_item *item,
+ 	ssize_t ret;
  
- 	return err;
+ 	mutex_lock(&subsys->lock);
+-	ret = snprintf(page, PAGE_SIZE, "%s\n",
+-		       subsys->passthru && subsys->passthru->ctrl_path ?
+-		       subsys->passthru->ctrl_path : "");
++	ret = scnprintf(page, PAGE_SIZE, "%s\n",
++			subsys->passthru && subsys->passthru->ctrl_path ?
++			subsys->passthru->ctrl_path : "");
+ 	mutex_unlock(&subsys->lock);
+ 	return ret;
  }
 -- 
 2.53.0
