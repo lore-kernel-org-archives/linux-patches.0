@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910483;
-	b=kGp4A6S24vd8DyS1u2j8zv/VYPnLSDv3NZmTz/XHZcOqoj+89tdk/kuSmg2meuCjm0oC
-	 8XAqLAnK69yK1y5rDIdGGXQ4z2+7W3MPCMVuDVGeNdMEFxeg7/P2kHqar30gLX/ReDMZx
-	 cgdIQ2lgFjb4qYyK61qAa+Ra8lsDRbU7wDJGeAgpWe0Ark257v2qRriS7dn7gm94OEN1E
-	 X+r5NUGavut4bAkygmhO9U2qrp66iR0VvYI3TrngGogVZqIKbmcuoN6Dwz0N5xkXm9GhW
-	 gVmcCnLTF8x/e5642qQ6+vtPMRYQ55Ahsqff2opjzrWnfU3hLyhVVB70sYfAdRHD1Lg==
+	t=1796910486;
+	b=2g9vrpRJEkIhCBppHzbHnEPYGvVRvfM12qUrj0oBdCWCaa54r3wOuSE/ZqPdFW/CkVZ9
+	 niwYlaAEIu1ncsOmw9QApdCHirB6siVRlDVLIR8Cy8kWRas16p5cz0pZaxrHjd1NvKZyq
+	 lMro7avM6UHg33iEdVgI2FUe18Q/Y35RdLBOazEpZ766oKpac25S8r7FbcJ9Yg6QXLpL9
+	 VuSVwpQDH4VGAE2ABfJuWcN2ChvP+VOoJeLQ2BKxNM3VWpXhsbxChK/UZJ2OmzTk84gcq
+	 0b0UGFRg21HSb7w2XagJLCQflhWrD4tHiRlIXxgsqIMHvs5xtMuDm5Ej+dZN/Bfwelw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910483;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910486;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=D6pP9HBRnlco74BKmS4ATvGy+sUQpl8axeBeiNV3I1s=;
-	b=pHwIP0BaFgqupRJnLPzsuBbeEx2jvIuzQrJQLKm6GjCL8PpRELRmlTutBp+42pw8CwA8
-	 LijilWx/dN5eDIjzAgE05LP/A6vZ12OKrX3W2vXMyW7Kx9uhsTJJDIqlWSPw/mu3J9+o+
-	 fIJoiNtUqiP0i78gmS1Vn41vtEh6gA3kGmTgBIxMy1ekLmN5uy6Hu2jURCMQiw4d5tVAJ
-	 U/rDqWUaHC3zZTNynD54Rk+KhUYO6OZpGix24q5Q+lQQm82X+RZk6P7gCDkZaew9FTi4p
-	 iMupdN7/gt1YZbq4xBVlW8XYXj968fsiQV3y+kHbImUyov8nO2uarrN9nFCBFEUbltg==
+	bh=pmCXhHbu5pJwyAA8p5B23Zk0bZKbcOum/lgzNv/jadU=;
+	b=XuBHIHcmi9V7LNA85yrTVnAiQQlCnUIlX4Bp9p8y6YbzTzAgEth7VI9qK/7/A+4P1iqB
+	 dxC0JY6hMD4k70fElafd0miNDUB8eN75JvY9aQcdYwaILGLKnoHK9H5i/5Fs5DUPCuqV0
+	 Q6ur10aCeYgPuQSOb0lXk2icWOj1wBk6txukgwGFGWEy0yXT3cippAi3bTHycA1a+uPk+
+	 MZGWTj7fyIlqxO3SLz4T/wWZHAFci9CH910iguMdCBFtwseO3GHJ1xJ3Hge/wwQTc/CIj
+	 4UiaDlQdfg98RiDdoB1cOtwcNG5VYfp4y0kgl5jNxN8c5oF4TJsQaap9E6eBNjpKEkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xWDzYRNe;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RBBseBwN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 794F4606A31A;
-	Thu, 10 Dec 2026 13:48:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67F18606A31D;
+	Thu, 10 Dec 2026 13:48:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xWDzYRNe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0590B1F00936;
-	Thu, 10 Dec 2026 13:48:02 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RBBseBwN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B53391F00A04;
+	Thu, 10 Dec 2026 13:48:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910483;
-	bh=D6pP9HBRnlco74BKmS4ATvGy+sUQpl8axeBeiNV3I1s=;
+	s=korg; t=1796910486;
+	bh=pmCXhHbu5pJwyAA8p5B23Zk0bZKbcOum/lgzNv/jadU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=xWDzYRNeuLRfNTaeLyzkOuZFmaeUgLit/cXQK8EdT4y7/eyPwzTSMwIePPvZbqDcg
-	 zeLkdqtx/gKD4GPYWmxq0lK8xtZinFFjllCM7dKwIWoWpzBxYd5/2YnHM3uqjj086I
-	 Hr4yNcGY6KKLqV52l8vf2gO+/VONsUJKkIBEfIXI=
+	b=RBBseBwNuDkWNnfM+Z3bfhmotugG1ZVoKMB4igYGh60mMl7SpgcCWya2QLSp44S6T
+	 pMMJtcGMTVl+th22lKfWX39WfEoKNw2kcwjHbN8TVcPLExZzmjjxntiwDiWox333N8
+	 24dZdykdg4S46VHQxkivt1kNyN0yb0ujFCxXTE/o=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Akisaira <akisaira@outlook.com>,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>
-Subject: [PATCH 7.3 130/509] fs: dont reset userspace_init_fs when PID 1 stops sharing it
-Date: Thu, 10 Dec 2026 14:34:37 +0100
-Message-ID: <20261210134026.810303407@linuxfoundation.org>
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Wentao Guan <guanwentao@uniontech.com>,
+	Willem de Bruijn <willemb@google.com>
+Subject: [PATCH 7.3 131/509] inet: reject unhashed sockets during timewait purge
+Date: Thu, 10 Dec 2026 14:34:38 +0100
+Message-ID: <20261210134026.837861355@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -67,113 +68,46 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Christian Brauner <brauner@kernel.org>
+From: Wentao Guan <guanwentao@uniontech.com>
 
-commit 9fb0037607f869683d79501b2ed3832b676cf02e upstream.
+commit 780a1d2de86a923b0dd6fb8e1fdf4ab3fcf7b0ea upstream.
 
-In Android's second stage init StartPropertyService() spawns two
-threads. They share PID 1's fs_struct via CLONE_FS. So they share
-userspace_init_fs. Afterwards SetupMountNamespaces() calls
-unshare(CLONE_NEWNS) on the main thread to create a second mount
-namespace and setns()s right back into the initial mount namespace.
-unshare(CLONE_NEWNS) implies CLONE_FS so PID 1 switches to a private
-copy of its fs_struct.
+A shared ehash can retain a stale pointer that is recycled as an
+unhashed SYN-cookie request from another dead namespace. The namespace
+recheck alone accepts that request, and
+inet_csk_reqsk_queue_drop_and_put() can then operate on an uninitialized
+timer.
 
-Ever since v7.3 validate_fs_switch() notices that PID 1 stopped sharing
-userspace_init_fs and resets root and pwd of userspace_init_fs to
-nullfs. But it does that in place and the two property service threads
-still use userspace_init_fs. So they suddenly find themselves in nullfs,
-libselinux can't open /sys/fs/selinux/access anymore, every property
-write is denied and init stalls.
+This is the inet_twsk_purge() counterpart of the validation added for
+established lookups. Recheck the nulls node after taking the reference.
+If it is unhashed, drop the reference and restart the purge instead of
+operating on the recycled request.
 
-Before commit 14adbd5341aa ("fs: stop sharing fs_struct between
-init_task and pid 1") PID 1 shared init_fs with init_task. So
-userspace_init_fs was init_fs and the reset was a no-op as the first
-stage chroot had already updated init_fs.root.
+This was found by review
+commit 4e2b3ef19e0e ("inet: reject unhashed sockets during established lookups")
 
-There are a couple of fixes to not leave stale state behind but it seems
-that there is legitimate userspace out there that does need this. So
-stop resetting userspace_init_fs for now. I can probably rework this to
-something sane but I'm not sure it's worth it. Kthreads and
-usermodehelpers keep using what PID 1 left behind, just like they kept
-using init_fs before PID 1 got its own fs_struct. Keep the notice
-though but downgrade it to pr_info().
-
-Fixes: 9a8e29695888 ("fs: make userspace_init_fs a dynamically-initialized pointer")
-Fixes: 14adbd5341aa ("fs: stop sharing fs_struct between init_task and pid 1")
-Reported-by: Akisaira <akisaira@outlook.com>
-Closes: https://lore.kernel.org/TY4PR01MB14006C85EBAAA186836A6E05CA67A2@TY4PR01MB14006.jpnprd01.prod.outlook.com
-Cc: stable@vger.kernel.org # v7.3+
-Link: https://patch.msgid.link/20261119-work-fs-pid1_unshare-v1-2-b6a7e468bd68@kernel.org
-Tested-by: Akisaira <akisaira@outlook.com>
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Fixes: 740ea3c4a0b2 ("tcp: Clean up kernel listener's reqsk in inet_twsk_purge()")
+Cc: stable@vger.kernel.org
+Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
+Signed-off-by: Wentao Guan <guanwentao@uniontech.com>
+Link: https://patch.msgid.link/F92442AF3AAD7C83+20261125023123.4185642-2-guanwentao@uniontech.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/fs_struct.c | 40 +++++++++-------------------------------
- 1 file changed, 9 insertions(+), 31 deletions(-)
+ net/ipv4/inet_timewait_sock.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/fs/fs_struct.c b/fs/fs_struct.c
-index 538eaaecbadf..56dc79b065bd 100644
---- a/fs/fs_struct.c
-+++ b/fs/fs_struct.c
-@@ -165,46 +165,24 @@ int unshare_fs_struct(void)
- EXPORT_SYMBOL_GPL(unshare_fs_struct);
+--- a/net/ipv4/inet_timewait_sock.c
++++ b/net/ipv4/inet_timewait_sock.c
+@@ -333,7 +333,8 @@ restart:
+ 			if (unlikely(!refcount_inc_not_zero_acquire(&sk->sk_refcnt)))
+ 				continue;
  
- /*
-- * PID 1 may choose to stop sharing fs_struct state with us.
-- * Either via unshare(CLONE_FS) or unshare(CLONE_NEWNS). Of
-- * course, PID 1 could have chosen to create arbitrary process
-- * trees that all share fs_struct state via CLONE_FS. This is a
-- * strong statement: We only care about PID 1 aka the thread-group
-- * leader so subthread's fs_struct state doesn't matter.
-+ * PID 1 may stop sharing userspace_init_fs via unshare(CLONE_FS) or
-+ * unshare(CLONE_NEWNS) which implies CLONE_FS. That doesn't mean it's
-+ * done with it. Android's init unshares to create a second mount
-+ * namespace and setns()s right back while its threads keep sharing
-+ * userspace_init_fs.
-  *
-- * PID 1 unsharing fs_struct state is a bug. PID 1 relies on
-- * various kthreads to be able to perform work based on its
-- * fs_struct state. Breaking that contract sucks for both sides.
-- * So just don't bother with extra work for this. No sane init
-- * system should ever do this.
-- *
-- * On older kernels if PID 1 unshared its filesystem state with us the
-- * kernel simply used the stale fs_struct state implicitly pinning
-- * anything that PID 1 had last used. Even if PID 1 might've moved on to
-- * some completely different fs_struct state and might've even unmounted
-- * the old root.
-- *
-- * This has hilarious consequences: Think continuing to dump coredump
-- * state into an implicitly pinned directory somewhere. Calling random
-- * binaries in the old rootfs via usermodehelpers.
-- *
-- * Be aggressive about this: We simply reject operating on stale
-- * fs_struct state by reverting to nullfs. Every kworker that does
-- * lookups after this point will fail. Every usermodehelper call will
-- * fail. Tough luck but let's be kind and emit a warning to userspace.
-+ * So never change userspace_init_fs behind userspace's back. Kthreads
-+ * and usermodehelpers keep using what PID 1 left behind, just like
-+ * they kept using init_fs before PID 1 got its own fs_struct.
-  */
- static inline void validate_fs_switch(struct fs_struct *old_fs)
- {
--	might_sleep();
--
- 	if (likely(current->pid != 1))
- 		return;
- 	/* @old_fs may be dangling but for comparison it's fine */
- 	if (old_fs != userspace_init_fs)
- 		return;
--	pr_warn("VFS: Pid 1 stopped sharing filesystem state\n");
--	set_fs_root(userspace_init_fs, &init_fs.root);
--	set_fs_pwd(userspace_init_fs, &init_fs.root);
-+	pr_info("VFS: Pid 1 stopped sharing filesystem state\n");
- }
- 
- struct fs_struct *switch_fs_struct(struct fs_struct *new_fs)
--- 
-2.56.1
-
+-			if (check_net(sock_net(sk))) {
++			if (unlikely(hlist_nulls_unhashed_lockless(&sk->sk_nulls_node) ||
++				     check_net(sock_net(sk)))) {
+ 				sock_gen_put(sk);
+ 				goto restart;
+ 			}
 
 
