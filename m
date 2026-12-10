@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916863;
-	b=JPnQvQtLNf4bcDO6NxUBJVLYE2pGik9y9kElZ7ZlaXyXnj9Rw5t3EitRLyVNVV0Zw4Za
-	 JWaSxqV8URqXXbNJnwmLg45l+0Ebjf6ea2+NcqHZAhOZc00IDF4pn4pVQTIJDMMLcvblS
-	 v1Fm2zPfKwbh+r/7ANVveN98vr2a6vRLkxJrtIqDeTRdYrxShoZr4jt6OAESEnV4H/IUv
-	 bNYGzx7t+72A4CepgRFEBd+ql6Cs3wHwaPHxgC8ALzpYIhhSqzvs9S4OtfYYlSPKvIVzO
-	 vzoXc1hb/YWY35JTfjqqUfcBHEEfR35Wj+ysf5vtH5OFh5zKM7V6rLB98QSbUOgzOpA==
+	t=1796916866;
+	b=y9HfzAar+qZv/OJY3pGab/qMMvGl6SWuHQ+NiSk8kE0c6D5wt5HugygVUfrQO/WWjkw8
+	 F4+ylNy4oNcKB+DccFw1/JCjn5T8Kja+H4GspnporcqjeWWNRgWGNJi63oD8C0Yz3RIMr
+	 N62O9KNiI+qD3t/B0S7M0FmsqtYcvPBs5xWQyTFAbotUJNJWiIflVrMwce9zOKgWJN5ec
+	 Ty4IcOEN/fLTt8S0E/NYtKnpznh0UZKHM8N7FCL9k/RVGqsVp8n8MWkwAE1QmJHbcexkl
+	 Xs7NoFw6S2AzwZRRvAViQA8UgpJ0dQtRR6EVttkoSvHhAIfk2X4oxwNMBR/IvDFW/8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916863;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916866;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=+fSHwUtfDr9NlMukgz2Hya3i00GMwn2JYmsD6is0oaY=;
-	b=2ZOIx9BYLv5/Cw9KCAOwn4P4izxKiTDy3u9ujHKKMJbmjTAAoYTZcOggQDgEif5qn7IA
-	 AQllhsQ/uKMarNdbj1D4miqylohvsXTQYyxozmqC+1sXn+StkQaGbCm1sFc2oaFnZG8OA
-	 6LVTpDOhj+UgHCxZf68ayXblRW+jrGOXRtNx9UxuaayGZCWlH3Bgx9hIV0YZz/lKYeWcf
-	 Mkjsr1WKFogMaJ04otr3sw57Dhx12ODyDwpSLN9N3H46P+lrMroL+WuP7m/NkXPFK1rjb
-	 xnDRYmPts9YaRtAw3MZTJOWQGaGYNMb0wtBmhoT8759FyF3+vSVFD6AYEKT2HtFrjjQ==
+	bh=OQBHO6iwwHlF4zRlozoYK2qyNQV+eWrm1GND4FpqREE=;
+	b=wL28dLi495UN1/25eDWtlWpLhLrU1EeHntyHZPwUDTergACmkFUioHXOFWeQPLaPdZvV
+	 AQqSqgfSTTRblGwMrVffYV6ML5VXBBGNUPQUimqDccUpun3wbxmuny3QgCOsCga6zoZtf
+	 uL4t29drY9aakTWOl66cOujXgc5M0fRqwDwonNgHNQEDZSvqTDRz+uaYNqGcNQqTX9asz
+	 VjjdkXbjPZgBu2NgiscGlZHvfgZa7cSNI07d6C+LGAMLX2HHRPiZA69eyiut2SXsB6Z0B
+	 QSnKuuW8wSNxaB6oo7AXPiHYjWg/lsaiIiSY39DPXq8SPzFZse3Ek2fTunF6jiPyjrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=10phELcx;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aoLJh0rE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A50A9606A6AD;
-	Thu, 10 Dec 2026 15:34:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FB39606A6B6;
+	Thu, 10 Dec 2026 15:34:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=10phELcx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B12071F00936;
-	Thu, 10 Dec 2026 15:34:22 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aoLJh0rE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96CE71F00936;
+	Thu, 10 Dec 2026 15:34:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916863;
-	bh=+fSHwUtfDr9NlMukgz2Hya3i00GMwn2JYmsD6is0oaY=;
+	s=korg; t=1796916866;
+	bh=OQBHO6iwwHlF4zRlozoYK2qyNQV+eWrm1GND4FpqREE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=10phELcx/ba0G0rGDg8AJw1V5CIdYI2vfVUkdJcdNjGfXfPZufEA3HB6rVSgL8K8H
-	 sADn0vYPaRc5Glp1826vSAfNaPcVKG+93Ir2LMRIrNrTkqCbJeDJZNmo5pHPYf5ljR
-	 AfzTgSv3duKwJfxc2gX7oEpi+K6MRv4jw62nEgPw=
+	b=aoLJh0rEBS3oDEhNXEnZOaFFTpNwwo7MhCAvdatcTIFvC/8CWkm/A7L71VqELR5nq
+	 yF67dyp9JgxRaP13c6RgiKNn+oHTptG0ubJiqWV5IFDz0OsJDTlnlVUKIFikJrptSV
+	 BoJ7GyeJM1Jh2awMZQ2EIVJap+KnrcY0bTebTMZg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Sashiko <sashiko-bot@kernel.org>,
+	Aldo Ariel Panzardo <qwe.aldo@gmail.com>,
 	Zack Rusin <zack.rusin@broadcom.com>,
-	Ian Forbes <ian.forbes@broadcom.com>,
-	Sasha Levin <sashal@kernel.org>,
-	Zero Day Initiative <zdi-disclosures@trendmicro.com>
-Subject: [PATCH 6.1 027/443] drm/vmwgfx: validate backup buffer size in command buffer processing
-Date: Thu, 10 Dec 2026 14:33:50 +0100
-Message-ID: <20261210134020.547689156@linuxfoundation.org>
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1 028/443] drm/vmwgfx: close TOCTOU on guest_memory_bo in surface reference ioctl
+Date: Thu, 10 Dec 2026 14:33:51 +0100
+Message-ID: <20261210134020.572377109@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -69,92 +69,89 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Zack Rusin <zack.rusin@broadcom.com>
+From: Aldo Ariel Panzardo <qwe.aldo@gmail.com>
 
-[ Upstream commit c1e6267b9dd3e04f9dc29e500414cc4fc237dec1 ]
+[ Upstream commit 30131b82b062180183a09a97183a944fadab72ee ]
 
-vmw_cmd_res_switch_backup lets userspace bind an arbitrary MOB to a
-resource without checking that the MOB is large enough for the resource's
-guest_memory_size. The dirty-tracking bitmap is allocated based on the
-MOB size, but later accessed using the (larger) surface size, causing an
-out-of-bounds write in the bitmap that corrupts adjacent slab memory.
+vmw_gb_surface_reference_internal() checks srf->res.guest_memory_bo
+for NULL and reads its vma_node offset and base.size outside the
+cmdbuf_mutex scope that protects the backup pointer.
 
-Add a check that backup_offset + res->guest_memory_size does not exceed
-the buffer size before allowing the backup switch.
+A concurrent backup switch, e.g. from SVGA_3D_CMD_BIND_GB_SURFACE
+via vmw_resource_unreserve(), drops its reference to the old buffer
+and installs a new one under cmdbuf_mutex. The unlocked check in
+the surface reference ioctl can see a transient NULL. The reads
+after the unlock can return another buffer's offset and size; a
+further switch can drop that buffer's last reference and free it
+while the ioctl reads from it.
 
-DX shaders and stream outputs never set guest_memory_size, and both were
-allocated with kmalloc(), so the check would read uninitialized memory for
-SVGA_3D_CMD_DX_BIND_SHADER and SVGA_3D_CMD_DX_BIND_STREAMOUTPUT and could
-reject valid binds. Allocate both with kzalloc() so their
-guest_memory_size is 0 and the check only bounds the offset.
+Move the NULL check inside the mutex, and read buffer_map_handle
+and buffer_size while still holding it.
 
 Fixes: a97e21923b42 ("drm/vmwgfx: Hook up guest-backed surfaces")
 Cc: stable@vger.kernel.org
-Reported-by: Zero Day Initiative <zdi-disclosures@trendmicro.com> # ZDI-CAN-34068
-Closes: https://lore.kernel.org/all/BYAPR01MB38301CFC012E873340F77E3D80662@BYAPR01MB3830.prod.exchangelabs.com/
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/r/20260808233347.209DD1F000E9@smtp.kernel.org
+Signed-off-by: Aldo Ariel Panzardo <qwe.aldo@gmail.com>
+Reviewed-by: Zack Rusin <zack.rusin@broadcom.com>
 Signed-off-by: Zack Rusin <zack.rusin@broadcom.com>
-Reviewed-by: Ian Forbes <ian.forbes@broadcom.com>
-Link: https://patch.msgid.link/20261027031533.2241918-1-zack.rusin@broadcom.com
-[ sashal: Adapted the bounds check to older names (vmw_buffer_object, backup_size, base.base.size) and used kzalloc in place of the missing kmalloc_obj/kzalloc_obj helpers. ]
+Link: https://patch.msgid.link/20261007212051.2574235-3-qwe.aldo@gmail.com
+[ sashal: Moved the unlocked NULL check, handle creation and buffer reads under cmdbuf_mutex, using this tree's res.backup and ->base.base field names instead of upstream's guest_memory_bo and ->tbo.base. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c      | 8 ++++++++
- drivers/gpu/drm/vmwgfx/vmwgfx_shader.c       | 2 +-
- drivers/gpu/drm/vmwgfx/vmwgfx_streamoutput.c | 2 +-
- 3 files changed, 10 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/vmwgfx/vmwgfx_surface.c | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c b/drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c
-index e0d162d95ea44..bcd3603cbef52 100644
---- a/drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c
-+++ b/drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c
-@@ -1804,6 +1804,7 @@ static int vmw_cmd_res_switch_backup(struct vmw_private *dev_priv,
- {
- 	struct vmw_buffer_object *vbo;
- 	void *info;
-+	u64 end;
- 	int ret;
+diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_surface.c b/drivers/gpu/drm/vmwgfx/vmwgfx_surface.c
+index 20ab34d5ac766..0ef6121c3ac8f 100644
+--- a/drivers/gpu/drm/vmwgfx/vmwgfx_surface.c
++++ b/drivers/gpu/drm/vmwgfx/vmwgfx_surface.c
+@@ -1610,23 +1610,32 @@ vmw_gb_surface_reference_internal(struct drm_device *dev,
  
- 	info = vmw_execbuf_info_from_res(sw_context, res);
-@@ -1814,6 +1815,13 @@ static int vmw_cmd_res_switch_backup(struct vmw_private *dev_priv,
- 	if (ret)
- 		return ret;
- 
-+	if (check_add_overflow((u64)backup_offset,
-+			       (u64)res->backup_size, &end) ||
-+	    end > vbo->base.base.size) {
-+		VMW_DEBUG_USER("Backup buffer too small for resource.\n");
-+		return -EINVAL;
-+	}
+ 	user_srf = container_of(base, struct vmw_user_surface, prime.base);
+ 	srf = &user_srf->srf;
++	metadata = &srf->metadata;
 +
- 	vmw_validation_res_switch_backup(sw_context->ctx, info, vbo,
- 					 backup_offset);
- 	return 0;
-diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_shader.c b/drivers/gpu/drm/vmwgfx/vmwgfx_shader.c
-index 8325feda175d3..901eb431baf68 100644
---- a/drivers/gpu/drm/vmwgfx/vmwgfx_shader.c
-+++ b/drivers/gpu/drm/vmwgfx/vmwgfx_shader.c
-@@ -592,7 +592,7 @@ int vmw_dx_shader_add(struct vmw_cmdbuf_res_manager *man,
- 	if (!vmw_shader_id_ok(user_key, shader_type))
- 		return -EINVAL;
- 
--	shader = kmalloc(sizeof(*shader), GFP_KERNEL);
-+	shader = kzalloc(sizeof(*shader), GFP_KERNEL);
- 	if (!shader) {
- 		return -ENOMEM;
++	mutex_lock(&dev_priv->cmdbuf_mutex);
++
+ 	if (!srf->res.backup) {
++		mutex_unlock(&dev_priv->cmdbuf_mutex);
+ 		DRM_ERROR("Shared GB surface is missing a backup buffer.\n");
+ 		ret = -EINVAL;
+ 		goto out_bad_resource;
  	}
-diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_streamoutput.c b/drivers/gpu/drm/vmwgfx/vmwgfx_streamoutput.c
-index 2de97419d5c9a..6ce5c4e66e23a 100644
---- a/drivers/gpu/drm/vmwgfx/vmwgfx_streamoutput.c
-+++ b/drivers/gpu/drm/vmwgfx/vmwgfx_streamoutput.c
-@@ -282,7 +282,7 @@ int vmw_dx_streamoutput_add(struct vmw_cmdbuf_res_manager *man,
- 	struct vmw_private *dev_priv = ctx->dev_priv;
- 	int ret;
+-	metadata = &srf->metadata;
  
--	so = kmalloc(sizeof(*so), GFP_KERNEL);
-+	so = kzalloc(sizeof(*so), GFP_KERNEL);
- 	if (!so) {
- 		return -ENOMEM;
+-	mutex_lock(&dev_priv->cmdbuf_mutex); /* Protect res->backup */
+ 	ret = drm_gem_handle_create(file_priv, &srf->res.backup->base.base,
+ 				    &backup_handle);
+-	mutex_unlock(&dev_priv->cmdbuf_mutex);
+ 	if (ret != 0) {
++		mutex_unlock(&dev_priv->cmdbuf_mutex);
+ 		drm_err(dev, "Wasn't able to create a backing handle for surface sid = %u.\n",
+ 			req->sid);
+ 		goto out_bad_resource;
  	}
+ 
++	rep->crep.buffer_map_handle =
++		drm_vma_node_offset_addr(&srf->res.backup->base.base.vma_node);
++	rep->crep.buffer_size = srf->res.backup->base.base.size;
++
++	mutex_unlock(&dev_priv->cmdbuf_mutex);
++
+ 	rep->creq.base.svga3d_flags = SVGA3D_FLAGS_LOWER_32(metadata->flags);
+ 	rep->creq.base.format = metadata->format;
+ 	rep->creq.base.mip_levels = metadata->mip_levels[0];
+@@ -1639,9 +1648,6 @@ vmw_gb_surface_reference_internal(struct drm_device *dev,
+ 	rep->crep.handle = user_srf->prime.base.handle;
+ 	rep->crep.backup_size = srf->res.backup_size;
+ 	rep->crep.buffer_handle = backup_handle;
+-	rep->crep.buffer_map_handle =
+-		drm_vma_node_offset_addr(&srf->res.backup->base.base.vma_node);
+-	rep->crep.buffer_size = srf->res.backup->base.base.size;
+ 
+ 	rep->creq.version = drm_vmw_gb_surface_v1;
+ 	rep->creq.svga3d_flags_upper_32_bits =
 -- 
 2.53.0
 
