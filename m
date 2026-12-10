@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913497;
-	b=gahgrhJiPAo8v7QYEPJeBI8rBOjz6cPzFsx5ygC6ZnTuuvXSdYZnksgaHrwJa64HRoSu
-	 Vtv0kQpsAn5lQq9cTdVsVNXDEXDeQhm34BNH6iOxPIv6xiLwU6MFhvVtyrwlpPld3qMP1
-	 N/s7sLr8v8InYK1ZI1vqFV3VA412vvaFIcHdEseg5vwX2o18popAhpbS68HzNeR+dTToe
-	 SYhdOEz2VkMnTfWPXV+YBkdJ92HTQyINkKJkBI0q/0fQjhbKuttLC1OTqvCzAKzeyf7Sn
-	 YQJNHVSoMVw/3ycue5qmZkGT5YcELmyEPn6Orxvoj73S6J2V8oA0tl9+R1q84axlmqQ==
+	t=1796913499;
+	b=Vl0Dn2LbLDGKzNnrziM3ffLKsEp5X3lDah265IwFG3k5KFzckk3S3n4Tz6AYJCX5GzUT
+	 LboiAwuNnBx8RBo8apQnPPmXSyaDlG8CElYGSoaTcSI5q/lDzmBnGCWHyn/V8dckH2lHk
+	 +ZgWyo71R0xSHA/YuJbHDXPQiCGfWClpt05kQjXI5n6Vh9T6H+2AxpMZDHONvFZF6yJaG
+	 0AwkifjhHb5q89thJsPmB74pTPrWA9tdM/e+b9FwFwNM0G23Nz6aiBJpjRkSevDQD9Vgy
+	 U6TxGPc0PTB6LlV4VEC13zhDgpo4rRRTX5r0rzxnQ7drU12FCF4gS+otAtbUmb9awEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913497;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913499;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=USM6SKnxEWi4z9IVZgQPcamnHw7xlNOvcHC3WDWj/V8=;
-	b=UWKy0Ct3Do6hjY3Gbz6rg4rRysZDA2oIBm0ruJhn0AtpNE75DE7qJfaQX7xhESgWJ6Dy
-	 d84YthMogPayvjuGct4ojsixroRZ19DQHVG2DqSMrk9SkMbXPuSUkQmxcGd6Jc4vu6wW8
-	 urlGop8DDjX8igfTiPn4ubFb1PfZzjgScfHwmIX3XbN7pJi/+xlybL1iVzOuLkMZLvoZo
-	 6gUObiqNcTSp3FKKkt1X1b0WjNUStZ0OXlZOKNoLpHlIplVBNSSuxmWu+jedjoFSjhDtj
-	 n+9VYW1bLggOAlLPrQ/wnB8vjUZpxopmQSkd8Kj8i8JiJvq5WGgbywQBv1z+ExQklPA==
+	bh=0uYyI+Ck02zTWusEF+qaZfRSxfAsmdThMQqafeGW4ik=;
+	b=Rnp8ep+5cfoOLwvT4uJlSeSU173RCV1itpI98tSbfaovuCCdd/QMXLGINAt1DtVGwiTi
+	 Dh/qKg6klUxMc9k2CqYW/dDB8ecdG68dLl8GrpkYsuMyM8KH34aKpTkGMcsqbt31l64Q4
+	 P9p76YutNI41PLAchtGTG9WYQ8MEwbyjilXCEVaHGI/55cxHj6hFMUd+kpBp8PR05Xtp5
+	 Lsj31zSArELA6RjBtLmXM2jBc8h9I+H4E0eVpiJ6H4GCjS2N/mMUmFV191z+HQMcLJVGM
+	 vONZ8Hl85yPEnDX3X6ZamvteW+VInodSJYK+XYVHnigyHFQ7g7Q91fvijMz9eeTK8/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zzeiAcRe;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vspMCRBd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D74B606A331;
-	Thu, 10 Dec 2026 14:38:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA007606A31A;
+	Thu, 10 Dec 2026 14:38:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zzeiAcRe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 548D01F00A06;
-	Thu, 10 Dec 2026 14:38:16 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vspMCRBd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 274111F00A06;
+	Thu, 10 Dec 2026 14:38:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913496;
-	bh=USM6SKnxEWi4z9IVZgQPcamnHw7xlNOvcHC3WDWj/V8=;
+	s=korg; t=1796913499;
+	bh=0uYyI+Ck02zTWusEF+qaZfRSxfAsmdThMQqafeGW4ik=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=zzeiAcRe5vOoLSwNwCjWCa2CwVANhRAcdzFOpypeMk1bB68RQNQHIHToM7J+pIl39
-	 tWP+F3Wg82Pyi5x+h0WWEH17ZJv0I3xCVvxHVCJVlIVIdGQiZTB0f1S/uTeATmBnyJ
-	 yru6Y3ThVCpJGlJ2Ket7ysAm/st+cwDF2X/nay2s=
+	b=vspMCRBdgKbLQ8qGx7yoB03vGB2QPacEcvC5pM14792P9v3b3nAcVer3s9SIaou5f
+	 uzgBaqn5q4z6GRy9vhziCs1HJMOQPQD73zn3aKS0xrqFBAB+Tvw02dYLCm0e6BK++U
+	 +a/2Fc5r6Hb9W/5dWDG3Z2HVUqSE8d/qeF42ZwCE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
-	Jakub Kicinski <kuba@kernel.org>
-Subject: [PATCH 6.18 479/588] bonding: fix the program leak when XDP is replaced
-Date: Thu, 10 Dec 2026 14:39:11 +0100
-Message-ID: <20261210134044.105315716@linuxfoundation.org>
+	Luke Wang <ziniu.wang_1@nxp.com>,
+	Bough Chen <haibo.chen@nxp.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	Ulf Hansson <ulf.hansson@linaro.org>
+Subject: [PATCH 6.18 480/588] mmc: sdhci-esdhc-imx: wait for data transfer completion before reset
+Date: Thu, 10 Dec 2026 14:39:12 +0100
+Message-ID: <20261210134044.129933628@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -68,46 +69,64 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jakub Kicinski <kuba@kernel.org>
+From: Luke Wang <ziniu.wang_1@nxp.com>
 
-commit 184b5ddf82d45d6f75cc83719a2e453392512bd2 upstream.
+commit 8ceb70c9f970bfbdceb1e51578850a60b9de2236 upstream.
 
-We need to release the reference on the old BPF prog, whether
-we are going to no-prog, or replacing the prog with another.
+On IMX7ULP platforms, certain SD cards (e.g. Kingston Canvas Go! Plus)
+cause system hangs and reboots during manual tuning. These cards exhibit
+large gaps (~16us) between tuning command response and data transmission.
+When cmd CRC errors occur during tuning, the code assumes data errors even
+tuning data hasn't been fully received and then reset host data circuit.
 
-Spotted by AI while running tests for the propagation series
-(leaked programs were accumulating). Selftest will come in
-the net-next series to avoid conflicts.
+Per IMX7ULP reference manual, reset operations (RESET_DATA/ALL) need to
+make sure no active data transfers. Previously, resetting while data was
+in-flight would clear data circuit, including ADMA/SDMA address, causing
+data to be transmitted to incorrect memory address. This patch adds
+polling for data transfer completion before executing resets.
 
-Fixes: 9e2ee5c7e7c3 ("net, bonding: Add XDP support to the bonding driver")
-Fixes: 6d5f1ef83868 ("bonding: Fix negative jump label count on nested bonding")
-Acked-by: Daniel Borkmann <daniel@iogearbox.net>
-Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-Link: https://patch.msgid.link/20261001012639.298690-1-kuba@kernel.org
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Luke Wang <ziniu.wang_1@nxp.com>
+Reviewed-by: Bough Chen <haibo.chen@nxp.com>
+Acked-by: Adrian Hunter <adrian.hunter@intel.com>
+Signed-off-by: Ulf Hansson <ulf.hansson@linaro.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/net/bonding/bond_main.c |    8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ drivers/mmc/host/sdhci-esdhc-imx.c |   18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
---- a/drivers/net/bonding/bond_main.c
-+++ b/drivers/net/bonding/bond_main.c
-@@ -5749,12 +5749,12 @@ static int bond_xdp_set(struct net_devic
- 			bpf_prog_inc(prog);
- 	}
+--- a/drivers/mmc/host/sdhci-esdhc-imx.c
++++ b/drivers/mmc/host/sdhci-esdhc-imx.c
+@@ -216,6 +216,8 @@
+ #define ESDHC_FLAG_DUMMY_PAD		BIT(19)
  
--	if (prog) {
-+	if (prog && !old_prog)
- 		static_branch_inc(&bpf_master_redirect_enabled_key);
--	} else if (old_prog) {
--		bpf_prog_put(old_prog);
-+	else if (!prog && old_prog)
- 		static_branch_dec(&bpf_master_redirect_enabled_key);
--	}
-+	if (old_prog)
-+		bpf_prog_put(old_prog);
+ #define ESDHC_AUTO_TUNING_WINDOW	3
++/* 100ms timeout for data inhibit */
++#define ESDHC_DATA_INHIBIT_WAIT_US	100000
  
- 	return 0;
+ enum wp_types {
+ 	ESDHC_WP_NONE,		/* no WP, neither controller nor gpio */
+@@ -1477,6 +1479,22 @@ static void esdhc_set_uhs_signaling(stru
  
+ static void esdhc_reset(struct sdhci_host *host, u8 mask)
+ {
++	u32 present_state;
++	int ret;
++
++	/*
++	 * For data or full reset, ensure any active data transfer completes
++	 * before resetting to avoid system hang.
++	 */
++	if (mask & (SDHCI_RESET_DATA | SDHCI_RESET_ALL)) {
++		ret = readl_poll_timeout_atomic(host->ioaddr + ESDHC_PRSSTAT, present_state,
++						!(present_state & SDHCI_DATA_INHIBIT), 2,
++						ESDHC_DATA_INHIBIT_WAIT_US);
++		if (ret == -ETIMEDOUT)
++			dev_warn(mmc_dev(host->mmc),
++				 "timeout waiting for data transfer completion\n");
++	}
++
+ 	sdhci_and_cqhci_reset(host, mask);
+ 
+ 	sdhci_writel(host, host->ier, SDHCI_INT_ENABLE);
 
 
