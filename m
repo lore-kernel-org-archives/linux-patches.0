@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910981;
-	b=cTp8uv436/DmI9WZ5Stww8E/ROqOMQcQ9f5r/ZcS3zQrZJbB672OSI+ohp9s6j+0qA1T
-	 unBRHP+G7AaAQCxOXWR0MGLiueBB+TkrrBk2o5FxcYn11yODkoAPtCSL0cME9/FwHzfYL
-	 3KWHNY5/FRmcNlbc6foqUOd5pR3BPDH5uePw+dZhdV0Aza+R1jX2esWbkCm9VZWBqlwYU
-	 rgSElQNbmCSZsplJnfIq2QCq+SsF5tghJRcsKfAQiHTCxUNvYpYmfdZLGf4oXl7VyzB9d
-	 POLGl2lJa+/atUc+8YAzbK0ig9SFlsW9IDk3a65p1i+fwDIr5DVvjVa45BpP7+ZWZAw==
+	t=1796910983;
+	b=JEyS+Oidh+VNtQHpAA6LcS2MVQCRkUA8vkxXpc94bR1ntNJCkcaW3j5z8hBeZaYTPTFg
+	 hkWxv9Z9kZhq/SV0oAEzs5Q32Lg7xUU54a7CdWt+GV8DaFqj2N1XK2fhEnFKLCgd6PoIf
+	 MPDFcuVVRSYHbSvJ5Lu8k90LBMp5IHLGs3mNPxDEareqEic1Us2OJmAhNEKai/VSi9SNG
+	 RjZPXzJwow7UQcqGWFnUD6SnwUCYF+TR5E2iqaInOu+53sW1H43wXDdKi/LdPSA8x1CPC
+	 vS0Mkh6R+IXlEklAFIUH361iZZT3rBoqGIQJ82x5a6pUvqfGlgl8MMkbtKXDghDX3rg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910981;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910983;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=tkA8rnwteB+P2Y25dST5/0eJ/x5zLBl6jsNlDrSdJMs=;
-	b=QksgUOjxRMx9zCYwVzrwP2IVHqK2oTfXxkRBPWFkb68ecyAl0tT6DUhTDH34lZw5/XJX
-	 oiDj/Jivi0tu5hYcnb4EGKGAtl7hqUswdMnEh9enRn3DKgiZP8H6qTpX7kVIvEn215W0L
-	 iSaOmYSxUnlMSHBNTJni0ts0ojbdU04w3bTGBAQeBbyy49uaOiBSv+1xGlJ42WKnWQSE1
-	 DQspxojbSBCfG0v8VzofyeVrqvQQudQIRHKkotYDR2VTjXxcDJrvSjZixkC2d2+2wCJTv
-	 aGYck0DEvaNqPeu7Yt3BKT6Uc54i6h941AyB+8wYxNcpuqsk68lU9W87Z3nvCBDbxtg==
+	bh=Dkl99M7oZLAdUWhah2vx2LG1Ia/2geuvvKd6sVlrBEY=;
+	b=c9UNtnSkVuwXtbEXSKSNqqvSy5d1WoO7XIwxtS/KebUljcpsswWagHL4PonBbzRkMBMS
+	 hUE/LrA/gJcKiCGBuA+j6QP4p+9qelQcLbZtviAatdrhDkSzbNGxLnjqwEG5b910VHrxL
+	 sK+L1j1biRDA5/2qwPWaQMUd0mYEYzyDdiDn2q/RGc6uWra9CCzzciQe/VxiTq8sxVFhQ
+	 dtDSTSYkYIE+Wv5E5EUxec6HKi7mc7+vWBtdOummRmLt9OSvJT+ZGQCX1ntmgjQsI50eu
+	 9dpZkGlv6xpKd9+dbQlOubbPAVMeEWO8guX9CFm/8Af3jLdRry1ihNPfyTGoIMShjmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VUBMso1s;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="QyNL38/Q";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E707C606A31D;
-	Thu, 10 Dec 2026 13:56:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 847C9606A31A;
+	Thu, 10 Dec 2026 13:56:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VUBMso1s
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1745E1F0092B;
-	Thu, 10 Dec 2026 13:56:19 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QyNL38/Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D80C61F00A04;
+	Thu, 10 Dec 2026 13:56:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910980;
-	bh=tkA8rnwteB+P2Y25dST5/0eJ/x5zLBl6jsNlDrSdJMs=;
+	s=korg; t=1796910983;
+	bh=Dkl99M7oZLAdUWhah2vx2LG1Ia/2geuvvKd6sVlrBEY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VUBMso1sI0S3OnXkQmepRgZZWc2vLlWPEA0RIVzmo6DsdypEFjZUYcBoiO14CTFrM
-	 YswiQMMc0Z4ucZ81CeTdmbURi3PEtqp3QQnX+2swMwURqeyPtyauksue0i8CW2ZFJK
-	 EXouMUXtN2b9lGiv12uRYzrRSwcZOEg2XDC/KOaM=
+	b=QyNL38/Qf6BQhhACTM8C00M8aEL6cP6jJwO7Mk39GEztrWhPxN14AKVJyD0659WDs
+	 NReN0/+Pg8RYl8C/2+aKIk9uckboT5kLHNl37EiqH0UqSFm/thtA40WPQ2w4oRzaja
+	 Vb+UA6vE6j7062XPOx2j+pkklywUBwe3U90NBJQI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ivan Vecera <ivecera@redhat.com>,
-	Petr Oros <poros@redhat.com>,
+	Kyuwon Cho <kyuwoncho18@gmail.com>,
+	Ido Schimmel <idosch@nvidia.com>,
 	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 305/509] dpll: zl3073x: do not block DPLL callbacks while PTP ops wait
-Date: Thu, 10 Dec 2026 14:37:32 +0100
-Message-ID: <20261210134031.436378980@linuxfoundation.org>
+Subject: [PATCH 7.3 306/509] ipv6: skip walkers of other tables when a route leaves the tree
+Date: Thu, 10 Dec 2026 14:37:33 +0100
+Message-ID: <20261210134031.463015005@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -69,501 +69,55 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ivan Vecera <ivecera@redhat.com>
+From: Kyuwon Cho <kyuwoncho18@gmail.com>
 
-[ Upstream commit 096aa013a2755741b9d888bb15a2c393d5010096 ]
+[ Upstream commit 5e16fbd6c96b58d0684cf4f08c309cd114b66283 ]
 
-The PTP clock operations hold the channel lock while they wait for the
-device: up to 1 s for a pending ToD write to be applied on the next
-1 Hz edge, up to 1 s for a previous TIE write and up to 3 s for a
-previous output phase step. The DPLL callbacks and the periodic state
-check of the channel take the same lock, so they wait as well. The DPLL
-callbacks wait under the global dpll_lock, which stalls the requests
-for all DPLL devices in the system.
+fib6_walkers_replace_leaf() runs under the tb6_lock of the route's
+table but checks every walker of the netns, including walkers of other
+tables, which run under their own table's lock. Such a walker can be
+anywhere in its walk: fib6_walk_continue() sets w->state to FWS_C
+before it sets w->leaf, and the walker of fib6_clean_tree() starts with
+an uninitialized w->leaf on the stack. A route delete in one table
+while a link change cleans another one compares that value:
 
-On a GNR-D system with a ZL30732, device-get requests for both DPLL
-channels and for a DPLL device of ice took 950 ms in median while
-settime() ran in a loop on the PTP clock of channel 0, and 2955 ms
-while adjtime() did output phase steps in NCO mode. With this change
-they take 2 ms in both cases.
+  BUG: KMSAN: uninit-value in fib6_del (net/ipv6/ip6_fib.c:103)
+   fib6_del (net/ipv6/ip6_fib.c:103 ip6_fib.c:123 ip6_fib.c:2056)
+   __ip6_del_rt_siblings (net/ipv6/route.c:4086)
+   ip6_route_del (net/ipv6/route.c:4235)
+   inet6_rtm_delroute (net/ipv6/route.c:5686)
+   rtnetlink_rcv_msg (net/core/rtnetlink.c:7169)
+  Local variable c.i created at:
+   __fib6_clean_all (net/ipv6/ip6_fib.c:2315 net/ipv6/ip6_fib.c:2344)
+   fib6_clean_all (net/ipv6/ip6_fib.c:2355)
 
-Only the PTP clock operations use the ToD, TIE and phase step
-registers. They need the channel lock only for the channel mode and
-the list of output pins.
+A walker of another table never rests on a route of this table, so
+skip it.
 
-Serialize the PTP clock operations with a new per-channel ptp_lock and
-take the channel lock only to read the mode and the output pins and to
-issue a TIE write or the first phase step of an adjustment, which also
-steps the ToD. Wait for the previous TIE write or phase step before
-taking the channel lock, with tie_lock or phase_step_lock held, and
-check the mode again under it, so they are issued only in a mode that
-supports them. The phase steps for the other synthesizers move only
-the outputs and are issued in any mode, so all outputs get the same
-step even if the channel leaves NCO mode meanwhile. The lock order is
-ptp_lock, then tie_lock or phase_step_lock, then the channel lock.
-
-Fixes: 1db73ce01856 ("dpll: zl3073x: add PTP clock support")
-Signed-off-by: Ivan Vecera <ivecera@redhat.com>
-Reviewed-by: Petr Oros <poros@redhat.com>
-Link: https://patch.msgid.link/20261125154245.205758-1-ivecera@redhat.com
+Fixes: c71099acce93 ("[IPV6]: Multiple Routing Tables")
+Signed-off-by: Kyuwon Cho <kyuwoncho18@gmail.com>
+Reviewed-by: Ido Schimmel <idosch@nvidia.com>
+Link: https://patch.msgid.link/179561512100.3216623.16734853197511150282@gmail.com
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/dpll/zl3073x/chan.c |  60 +++++++++----
- drivers/dpll/zl3073x/chan.h |   2 +
- drivers/dpll/zl3073x/dpll.c | 165 ++++++++++++++++++++++++++++++------
- drivers/dpll/zl3073x/dpll.h |   6 +-
- 4 files changed, 190 insertions(+), 43 deletions(-)
+ net/ipv6/ip6_fib.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/dpll/zl3073x/chan.c b/drivers/dpll/zl3073x/chan.c
-index ba4d303d41b47..3d0388f28e7bc 100644
---- a/drivers/dpll/zl3073x/chan.c
-+++ b/drivers/dpll/zl3073x/chan.c
-@@ -460,6 +460,25 @@ int zl3073x_chan_df_offset_set(struct zl3073x_dev *zldev, u8 ch, s64 offset)
- 	return rc;
- }
+diff --git a/net/ipv6/ip6_fib.c b/net/ipv6/ip6_fib.c
+index e1d49897d6ab0..0d0748e31f571 100644
+--- a/net/ipv6/ip6_fib.c
++++ b/net/ipv6/ip6_fib.c
+@@ -100,6 +100,9 @@ static void fib6_walkers_replace_leaf(struct net *net, struct fib6_info *old,
  
-+/**
-+ * zl3073x_chan_tie_ready_wait - wait for the previous TIE write to complete
-+ * @zldev: pointer to zl3073x device
-+ *
-+ * The TIE write operation is shared by all channels, and the device can take
-+ * up to one second to complete it.
-+ *
-+ * Context: Caller must hold zldev->tie_lock.
-+ * Return: 0 on success, <0 on error
-+ */
-+int zl3073x_chan_tie_ready_wait(struct zl3073x_dev *zldev)
-+{
-+	lockdep_assert_held(&zldev->tie_lock);
-+
-+	return zl3073x_poll_zero_u8(zldev, ZL_REG_DPLL_TIE_CTRL,
-+				    ZL_DPLL_TIE_CTRL_OP,
-+				    ZL_POLL_TIE_WR_TIMEOUT_US);
-+}
-+
- /**
-  * zl3073x_chan_tie_write - adjust DPLL phase using TIE write
-  * @zldev: pointer to zl3073x device
-@@ -469,6 +488,8 @@ int zl3073x_chan_df_offset_set(struct zl3073x_dev *zldev, u8 ch, s64 offset)
-  * Converts nanoseconds to TIE units (0.01 ps) and writes TIE data
-  * to the specified channel.
-  *
-+ * Context: Caller must hold zldev->tie_lock and must have waited for the
-+ * previous TIE write with zl3073x_chan_tie_ready_wait().
-  * Return: 0 on success, <0 on error
-  */
- int zl3073x_chan_tie_write(struct zl3073x_dev *zldev, u8 ch, s64 delta_ns)
-@@ -476,14 +497,7 @@ int zl3073x_chan_tie_write(struct zl3073x_dev *zldev, u8 ch, s64 delta_ns)
- 	s64 tie_data;
- 	int rc;
- 
--	guard(mutex)(&zldev->tie_lock);
--
--	/* Wait for any previous TIE operation to complete */
--	rc = zl3073x_poll_zero_u8(zldev, ZL_REG_DPLL_TIE_CTRL,
--				  ZL_DPLL_TIE_CTRL_OP,
--				  ZL_POLL_TIE_WR_TIMEOUT_US);
--	if (rc)
--		return rc;
-+	lockdep_assert_held(&zldev->tie_lock);
- 
- 	/* Convert ns to TIE units (0.01 ps = 10^-14 s) */
- 	tie_data = delta_ns * 100000LL;
-@@ -500,6 +514,25 @@ int zl3073x_chan_tie_write(struct zl3073x_dev *zldev, u8 ch, s64 delta_ns)
- 				ZL_DPLL_TIE_CTRL_OP_WR);
- }
- 
-+/**
-+ * zl3073x_chan_phase_step_ready_wait - wait for the previous phase step
-+ * @zldev: pointer to zl3073x device
-+ *
-+ * The output phase step operation is shared by all channels, and the device
-+ * can take seconds to complete it.
-+ *
-+ * Context: Caller must hold zldev->phase_step_lock.
-+ * Return: 0 on success, <0 on error
-+ */
-+int zl3073x_chan_phase_step_ready_wait(struct zl3073x_dev *zldev)
-+{
-+	lockdep_assert_held(&zldev->phase_step_lock);
-+
-+	return zl3073x_poll_zero_u8(zldev, ZL_REG_OUTPUT_PHASE_STEP_CTRL,
-+				    ZL_OUTPUT_PHASE_STEP_CTRL_OP,
-+				    ZL_POLL_PHASE_STEP_TIMEOUT_US);
-+}
-+
- /**
-  * zl3073x_chan_phase_step - execute one output phase step operation
-  * @zldev: pointer to zl3073x device
-@@ -511,6 +544,8 @@ int zl3073x_chan_tie_write(struct zl3073x_dev *zldev, u8 ch, s64 delta_ns)
-  * All masked outputs must use synthesizers of the same frequency since
-  * the step value is in synthesizer clock cycles.
-  *
-+ * Context: Caller must hold zldev->phase_step_lock and must have waited for
-+ * the previous phase step with zl3073x_chan_phase_step_ready_wait().
-  * Return: 0 on success, <0 on error
-  */
- int zl3073x_chan_phase_step(struct zl3073x_dev *zldev, u8 ch,
-@@ -520,14 +555,7 @@ int zl3073x_chan_phase_step(struct zl3073x_dev *zldev, u8 ch,
- 	u8 ctrl;
- 	int rc;
- 
--	guard(mutex)(&zldev->phase_step_lock);
--
--	/* Wait for any previous phase step operation to complete */
--	rc = zl3073x_poll_zero_u8(zldev, ZL_REG_OUTPUT_PHASE_STEP_CTRL,
--				  ZL_OUTPUT_PHASE_STEP_CTRL_OP,
--				  ZL_POLL_PHASE_STEP_TIMEOUT_US);
--	if (rc)
--		return rc;
-+	lockdep_assert_held(&zldev->phase_step_lock);
- 
- 	rc = zl3073x_write_u32(zldev, ZL_REG_OUTPUT_PHASE_STEP_DATA,
- 			       step_cycles);
-diff --git a/drivers/dpll/zl3073x/chan.h b/drivers/dpll/zl3073x/chan.h
-index 99c3b7088f678..55932e950e7e6 100644
---- a/drivers/dpll/zl3073x/chan.h
-+++ b/drivers/dpll/zl3073x/chan.h
-@@ -52,11 +52,13 @@ int zl3073x_chan_tod_write(struct zl3073x_dev *zldev, u8 ch,
- 			   struct timespec64 ts);
- int zl3073x_chan_tod_adjust(struct zl3073x_dev *zldev, u8 ch,
- 			    struct timespec64 delta);
-+int zl3073x_chan_phase_step_ready_wait(struct zl3073x_dev *zldev);
- int zl3073x_chan_phase_step(struct zl3073x_dev *zldev, u8 ch,
- 			    u16 out_mask, s32 step_cycles, bool tod_step);
- 
- int zl3073x_chan_df_offset_set(struct zl3073x_dev *zldev, u8 ch, s64 offset);
- 
-+int zl3073x_chan_tie_ready_wait(struct zl3073x_dev *zldev);
- int zl3073x_chan_tie_write(struct zl3073x_dev *zldev, u8 ch, s64 delta_ns);
- 
- /**
-diff --git a/drivers/dpll/zl3073x/dpll.c b/drivers/dpll/zl3073x/dpll.c
-index 1cdadb8e46fb2..e8bdba4b44d82 100644
---- a/drivers/dpll/zl3073x/dpll.c
-+++ b/drivers/dpll/zl3073x/dpll.c
-@@ -2460,7 +2460,7 @@ static int zl3073x_dpll_ptp_gettimex64(struct ptp_clock_info *info,
- 	struct zl3073x_dpll *zldpll = container_of(info, struct zl3073x_dpll,
- 						   ptp_info);
- 
--	guard(mutex)(&zldpll->lock);
-+	guard(mutex)(&zldpll->ptp_lock);
- 
- 	return zl3073x_chan_tod_read(zldpll->dev, zldpll->id, false, ts, sts);
- }
-@@ -2478,11 +2478,59 @@ static int zl3073x_dpll_ptp_settime64(struct ptp_clock_info *info,
- 	struct zl3073x_dpll *zldpll = container_of(info, struct zl3073x_dpll,
- 						   ptp_info);
- 
--	guard(mutex)(&zldpll->lock);
-+	guard(mutex)(&zldpll->ptp_lock);
- 
- 	return zl3073x_chan_tod_write(zldpll->dev, zldpll->id, *ts);
- }
- 
-+/**
-+ * zl3073x_dpll_ptp_phase_step - execute one output phase step
-+ * @zldpll: DPLL channel
-+ * @out_mask: bitmask of outputs to step
-+ * @step_cycles: phase step in synthesizer clock cycles
-+ * @tod_step: also step the ToD counter
-+ *
-+ * Waits for the previous phase step without the channel lock, as the device
-+ * can take up to three seconds to complete it. A step with @tod_step is then
-+ * issued under the channel lock and only in NCO mode, the only mode where the
-+ * device expects a ToD step. A step of outputs only follows a ToD step of the
-+ * same adjustment and is issued in any mode, so all outputs get the same step
-+ * even if the channel has left NCO mode in the meantime.
-+ *
-+ * Context: Caller must hold zldev->phase_step_lock.
-+ * Return:
-+ * * %0			- success
-+ * * %-EOPNOTSUPP	- @tod_step is set and channel is not in NCO mode
-+ * * negative		- other error
-+ */
-+static int zl3073x_dpll_ptp_phase_step(struct zl3073x_dpll *zldpll,
-+				       u16 out_mask, s32 step_cycles,
-+				       bool tod_step)
-+{
-+	struct zl3073x_dev *zldev = zldpll->dev;
-+	const struct zl3073x_chan *chan;
-+	int rc;
-+
-+	rc = zl3073x_chan_phase_step_ready_wait(zldev);
-+	if (rc)
-+		return rc;
-+
-+	if (!tod_step)
-+		return zl3073x_chan_phase_step(zldev, zldpll->id, out_mask,
-+					       step_cycles, false);
-+
-+	mutex_lock(&zldpll->lock);
-+	chan = zl3073x_chan_state_get(zldev, zldpll->id);
-+	if (zl3073x_chan_mode_is_nco(chan))
-+		rc = zl3073x_chan_phase_step(zldev, zldpll->id, out_mask,
-+					     step_cycles, true);
-+	else
-+		rc = -EOPNOTSUPP;
-+	mutex_unlock(&zldpll->lock);
-+
-+	return rc;
-+}
-+
- /**
-  * zl3073x_dpll_ptp_adjtime_phase_step - adjust sub-second time via phase step
-  * @zldpll: DPLL channel
-@@ -2503,7 +2551,7 @@ static int zl3073x_dpll_ptp_settime64(struct ptp_clock_info *info,
-  * Return:
-  * * %0			- success (or partial success if a later synth group
-  *			  failed after the first was already stepped)
-- * * %-EOPNOTSUPP	- no synths available
-+ * * %-EOPNOTSUPP	- no synths available or channel is not in NCO mode
-  * * negative		- error
-  */
- static int zl3073x_dpll_ptp_adjtime_phase_step(struct zl3073x_dpll *zldpll,
-@@ -2517,10 +2565,13 @@ static int zl3073x_dpll_ptp_adjtime_phase_step(struct zl3073x_dpll *zldpll,
- 	bool tod_stepped = false;
- 	s32 step_cycles;
- 	u32 synth_freq;
--	int rc;
-+	int rc = 0;
- 	u8 i;
- 
-+	mutex_lock(&zldev->phase_step_lock);
-+
- 	/* Build per-synth output masks from registered output pins */
-+	mutex_lock(&zldpll->lock);
- 	list_for_each_entry(pin, &zldpll->pins, list) {
- 		u8 out_id, synth_id;
- 
-@@ -2540,8 +2591,11 @@ static int zl3073x_dpll_ptp_adjtime_phase_step(struct zl3073x_dpll *zldpll,
- 		}
- 		synth_mask[synth_id] |= BIT(out_id);
- 	}
-+	mutex_unlock(&zldpll->lock);
- 
--	/* Process each synth group */
-+	/* Process each synth group. The synth state is read before the PTP
-+	 * clock is registered and does not change while it is.
-+	 */
- 	for (i = 0; i < ZL3073X_NUM_SYNTHS; i++) {
- 		synth = zl3073x_synth_state_get(zldev, i);
- 		if (!zl3073x_synth_is_enabled(synth) ||
-@@ -2560,33 +2614,74 @@ static int zl3073x_dpll_ptp_adjtime_phase_step(struct zl3073x_dpll *zldpll,
- 		/* Safe for s32: max synth freq is 750 MHz */
- 		step_cycles = div_s64(delta * synth_freq, NSEC_PER_SEC);
- 
--		rc = zl3073x_chan_phase_step(zldev, zldpll->id,
--					     synth_mask[i], step_cycles,
--					     !tod_stepped);
-+		rc = zl3073x_dpll_ptp_phase_step(zldpll, synth_mask[i],
-+						 step_cycles, !tod_stepped);
- 		if (rc) {
- 			if (tod_stepped) {
- 				dev_warn(zldev->dev,
- 					 "Partial phase step failure\n");
--				return 0;
-+				rc = 0;
- 			}
--			return rc;
-+			goto unlock;
- 		}
- 		tod_stepped = true;
- 	}
- 
--	if (!first_synth_freq)
--		return -EOPNOTSUPP;
-+	if (!first_synth_freq) {
-+		rc = -EOPNOTSUPP;
-+		goto unlock;
-+	}
- 
- 	/* No enabled outputs found; step ToD counter only using the
- 	 * first enabled synth's period (empty output mask).
- 	 */
- 	if (!tod_stepped) {
- 		step_cycles = div_s64(delta * first_synth_freq, NSEC_PER_SEC);
--		return zl3073x_chan_phase_step(zldev, zldpll->id, 0,
--					       step_cycles, true);
-+		rc = zl3073x_dpll_ptp_phase_step(zldpll, 0, step_cycles, true);
- 	}
- 
--	return 0;
-+unlock:
-+	mutex_unlock(&zldev->phase_step_lock);
-+
-+	return rc;
-+}
-+
-+/**
-+ * zl3073x_dpll_ptp_tie_write - adjust DPLL phase using TIE write
-+ * @zldpll: DPLL channel
-+ * @delta: phase adjustment in nanoseconds (must be in (-1s, 1s))
-+ *
-+ * Waits for the previous TIE write without the channel lock, as the device
-+ * can take up to one second to complete it. The write is then issued under
-+ * the channel lock, so it is issued only in a mode that supports TIE.
-+ *
-+ * Return:
-+ * * %0			- success
-+ * * %-EOPNOTSUPP	- channel mode does not support TIE
-+ * * negative		- other error
-+ */
-+static int zl3073x_dpll_ptp_tie_write(struct zl3073x_dpll *zldpll, s64 delta)
-+{
-+	struct zl3073x_dev *zldev = zldpll->dev;
-+	const struct zl3073x_chan *chan;
-+	int rc;
-+
-+	mutex_lock(&zldev->tie_lock);
-+	rc = zl3073x_chan_tie_ready_wait(zldev);
-+	if (rc)
-+		goto unlock_tie;
-+
-+	mutex_lock(&zldpll->lock);
-+	chan = zl3073x_chan_state_get(zldev, zldpll->id);
-+	if (zl3073x_chan_mode_supports_tie(chan))
-+		rc = zl3073x_chan_tie_write(zldev, zldpll->id, delta);
-+	else
-+		rc = -EOPNOTSUPP;
-+	mutex_unlock(&zldpll->lock);
-+unlock_tie:
-+	mutex_unlock(&zldev->tie_lock);
-+
-+	return rc;
- }
- 
- /**
-@@ -2616,17 +2711,26 @@ static int zl3073x_dpll_ptp_adjtime(struct ptp_clock_info *info, s64 delta)
- 	const struct zl3073x_chan *chan;
- 	bool sec_adjusted = false;
- 	struct timespec64 ts;
-+	bool is_nco, is_tie;
- 	int rc;
- 
- 	if (!delta)
- 		return 0;
- 
--	guard(mutex)(&zldpll->lock);
-+	guard(mutex)(&zldpll->ptp_lock);
- 
--	/* Modes without phase step or TIE use plain ToD adjust */
-+	/* Hold the channel lock only to read the mode. The ToD, TIE and phase
-+	 * step operations below can wait for up to seconds and they do not
-+	 * have to block the DPLL callbacks for that long.
-+	 */
-+	mutex_lock(&zldpll->lock);
- 	chan = zl3073x_chan_state_get(zldev, zldpll->id);
--	if (!zl3073x_chan_mode_is_nco(chan) &&
--	    !zl3073x_chan_mode_supports_tie(chan))
-+	is_nco = zl3073x_chan_mode_is_nco(chan);
-+	is_tie = zl3073x_chan_mode_supports_tie(chan);
-+	mutex_unlock(&zldpll->lock);
-+
-+	/* Modes without phase step or TIE use plain ToD adjust */
-+	if (!is_nco && !is_tie)
- 		return zl3073x_chan_tod_adjust(zldev, zldpll->id,
- 					       ns_to_timespec64(delta));
- 
-@@ -2661,12 +2765,12 @@ static int zl3073x_dpll_ptp_adjtime(struct ptp_clock_info *info, s64 delta)
- 	}
- 
- 	/* Apply sub-second delta via phase step (NCO) or TIE write */
--	if (zl3073x_chan_mode_is_nco(chan)) {
-+	if (is_nco) {
- 		rc = zl3073x_dpll_ptp_adjtime_phase_step(zldpll, delta);
- 		if (!rc)
- 			return 0;
- 	} else {
--		rc = zl3073x_chan_tie_write(zldev, zldpll->id, delta);
-+		rc = zl3073x_dpll_ptp_tie_write(zldpll, delta);
- 		if (!rc)
- 			return 0;
- 	}
-@@ -2719,6 +2823,7 @@ zl3073x_dpll_ptp_adjfine(struct ptp_clock_info *info, long scaled_ppm)
- 	 */
- 	offset = -div_s64((s64)scaled_ppm * 67108864LL, 15625);
- 
-+	guard(mutex)(&zldpll->ptp_lock);
- 	guard(mutex)(&zldpll->lock);
- 
- 	chan = zl3073x_chan_state_get(zldpll->dev, zldpll->id);
-@@ -2747,20 +2852,26 @@ static int zl3073x_dpll_ptp_adjphase(struct ptp_clock_info *info, s32 delta)
- {
- 	struct zl3073x_dpll *zldpll = container_of(info, struct zl3073x_dpll,
- 						   ptp_info);
--	struct zl3073x_dev *zldev = zldpll->dev;
- 	const struct zl3073x_chan *chan;
-+	bool is_tie;
- 
- 	if (!delta)
- 		return 0;
- 
--	guard(mutex)(&zldpll->lock);
-+	guard(mutex)(&zldpll->ptp_lock);
- 
--	chan = zl3073x_chan_state_get(zldev, zldpll->id);
-+	/* Check the mode first, so a mode without TIE does not wait for
-+	 * the TIE write of another channel.
-+	 */
-+	mutex_lock(&zldpll->lock);
-+	chan = zl3073x_chan_state_get(zldpll->dev, zldpll->id);
-+	is_tie = zl3073x_chan_mode_supports_tie(chan);
-+	mutex_unlock(&zldpll->lock);
- 
--	if (!zl3073x_chan_mode_supports_tie(chan))
-+	if (!is_tie)
- 		return -EOPNOTSUPP;
- 
--	return zl3073x_chan_tie_write(zldev, zldpll->id, delta);
-+	return zl3073x_dpll_ptp_tie_write(zldpll, delta);
- }
- 
- static s32
-@@ -2926,6 +3037,7 @@ zl3073x_dpll_alloc(struct zl3073x_dev *zldev, u8 ch)
- 	zldpll->id = ch;
- 	mutex_init(&zldpll->lock);
- 	INIT_LIST_HEAD(&zldpll->pins);
-+	mutex_init(&zldpll->ptp_lock);
- 
- 	return zldpll;
- }
-@@ -2941,6 +3053,7 @@ zl3073x_dpll_free(struct zl3073x_dpll *zldpll)
- {
- 	WARN(zldpll->dpll_dev, "DPLL device is still registered\n");
- 
-+	mutex_destroy(&zldpll->ptp_lock);
- 	mutex_destroy(&zldpll->lock);
- 	kfree(zldpll);
- }
-diff --git a/drivers/dpll/zl3073x/dpll.h b/drivers/dpll/zl3073x/dpll.h
-index 993221dc63249..1f51875007e25 100644
---- a/drivers/dpll/zl3073x/dpll.h
-+++ b/drivers/dpll/zl3073x/dpll.h
-@@ -19,10 +19,12 @@
-  * @ops: DPLL device operations for this instance
-  * @dpll_dev: pointer to registered DPLL device
-  * @tracker: tracking object for the acquired reference
-- * @lock: per-DPLL mutex serializing all operations
-+ * @lock: per-DPLL mutex serializing DPLL operations and channel state access
-  * @type: DPLL type (PPS or EEC)
-  * @lock_status: last saved DPLL lock status
-  * @pins: list of pins
-+ * @ptp_lock: serializes PTP clock operations, taken before @lock, which they
-+ *	      hold only while they use the channel state or the pins list
-  * @ptp_info: PTP clock info
-  * @ptp_clock: registered PTP clock (or NULL)
-  */
-@@ -39,6 +41,8 @@ struct zl3073x_dpll {
- 	enum dpll_type			type;
- 	enum dpll_lock_status		lock_status;
- 	struct list_head		pins;
-+	/* Serializes PTP clock operations */
-+	struct mutex			ptp_lock;
- 	struct ptp_clock_info		ptp_info;
- 	struct ptp_clock		*ptp_clock;
- };
+ 	read_lock(&net->ipv6.fib6_walker_lock);
+ 	FOR_WALKERS(net, w) {
++		/* Only walkers of this table are serialized by its tb6_lock */
++		if (w->root != &old->fib6_table->tb6_root)
++			continue;
+ 		if (w->state == FWS_C && w->leaf == old) {
+ 			pr_debug("walker %p adjusted by unlink of %p\n", w, old);
+ 			w->leaf = new;
 -- 
 2.53.0
 
