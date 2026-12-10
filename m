@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917741;
-	b=TIuMYx3PGckevh29P4biTfzjv2b+/mw9WfvJ/XmymGPcNNed/f/ijHGSUCKnWjDvXyVQ
-	 ZZJIpy3sCk2BRvPFx7uzlr2B/kJFIEHN93ZnHHc0Q/362kAnTt8ZZ7/iQvnjwnVnVt34d
-	 keDfYYZXeBIuh8p8icoYtA9AVTjRAtNWjrp2/BG04PbawYdhx3pTptZYUnLv74jlwzwQd
-	 VEpKXGnyvTIIrNEVV8qHMSojJJVes3pWA/fBawzzl3EjC2UFjCFIXqmWpFOzdGxfyUYFh
-	 vGKk+Cx7TKSP6k1XYszCN1dlfUIX34JzsLzeqsNqX7efJhqHgfr+Nu6ryxs1Ctfkdxg==
+	t=1796917744;
+	b=NBYtBk2xqgwLaEz6ZaifNoxy/4AbnYlFGHlAWLLhVozSID7TgqVSqkmZx9/i1xHKup+R
+	 2L77BQu3PKTQhn9v+OSrPgDWNIFgc/0PS/eKdjsj+D31l29eoPULOpaptiMa1VdtM9ir7
+	 rRjmp9JtC9JO5gFZi5LwuLLhWsv7do8TC5D2OOaophQ1FIw6EvCDi+QBtvCnh6wIo4NXl
+	 M9wMizRtMGY+/Z0NfzB99KsBgzUaDmgxXJyqhjFBpUFJ3aE8pNLsxnfmMG6XkJBHoDqGm
+	 XsCiERMYkj5ED72qc/Yp7qv73wT+5f7n8OUdZ/UN09aPospQaJ8kKNmpw+w0IUy6+CQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917741;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917744;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=NLdNdjEkYqsanPp7uw4051QyDMdtbfxwmtw+z1nputQ=;
-	b=P2JDavlw1j6YEK/ndhAHtqAAFOU6kJYgE4QvDl0P4D5IJr4cnwxrMSZUkYN6U0fsbg8T
-	 AttE73xWjw/Z0FIXpxhXDM2wlgdFmaMa8A+m/g3EafnjTKdDB4i/w/hQ7VI2AHfDGqqoZ
-	 rOcyvEU7H0BZy0AdQnvgvD1LdgDYZDNSfbP2zt/nQ9eJI1YqNEpjkFAvrNoT4DsLMX3xS
-	 u8So23rRzeGbkUjcGi15S01ldZYdVw/QtJLIgBZG46vZbNfggac7gGYH453lP4RPwdDW5
-	 3LR6o34rZL44mwj5xwrmoHcW0B2vTFbvMAutf67rDNevaYooRIBxj/pgDnm2h+ddFfg==
+	bh=DfGtfsNG9bC7GA2bvXxta2k/UyZG0nzcuPkrUqzQ0Cc=;
+	b=c9i50XcNDKmfXWrJ/r3GAv5pZyuvUl0jErGKdJP/+BsvmPISCYV9DAs5sX6C1ryitHmG
+	 RGofKZk6TuuzrYD+JldUNzVApt6JC+dGRV6n0OtMlxNPQKAgV41fLLQcnOljllJTF6ohD
+	 gKQtUhV8m44YsCHItrKiS8reOVybxJjltKaaItLt1lwZ4QRAVHHVUdwcASab/TIVlWMJ3
+	 iJZmbMBf2FFJsuATWUac3/8RdPnREcJAlKLPfv7+XQ1cwPkjRByU26gGR1NQPbcNheD+S
+	 41mNugE4Ej5XoUzBNBC/WwXSesBSthDGWtaaigwFLeZpXD76QH9I8DW/gCftXkDT8kw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VRW+ZNBZ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="VXvOEW/U";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC352606A325;
-	Thu, 10 Dec 2026 15:49:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1B8A606A31A;
+	Thu, 10 Dec 2026 15:49:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VRW+ZNBZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47FDE1F00A04;
-	Thu, 10 Dec 2026 15:49:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VXvOEW/U
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 180791F00936;
+	Thu, 10 Dec 2026 15:49:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917740;
-	bh=NLdNdjEkYqsanPp7uw4051QyDMdtbfxwmtw+z1nputQ=;
+	s=korg; t=1796917743;
+	bh=DfGtfsNG9bC7GA2bvXxta2k/UyZG0nzcuPkrUqzQ0Cc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VRW+ZNBZhNyt5BAf9CqIUo7qo5xAHlSUWD5bN/QVThbXHgeho4Lb3Ks0LnQqoZxlc
-	 UlZyfkQjW8DrnkYMuyvlK4J2JpjIO+MYXNhnLVDErgNRW5F9CDF6guOvwb7Y0JdMuG
-	 0ZL/pgs4dzBgYkDqhiMUa5Z4FDWYb5sZIMQ8dQgs=
+	b=VXvOEW/UOtpalrV+NJmHONu+83hdUxcbbY3uhTQX4wlw/YA52lFyupu8E1noH1Img
+	 69mmFEIXep1TsdnvGuU+BgOK7qYx6Yhn/ExGf6Opt70e89i4CSQTfpY7tbhSOFEmk2
+	 U7zomrxf3oQEZLB4YqKFkGOhbfn8B34f/IPu2BsA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Shivam Madlani <shivammadlani5@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>,
+	Luka Gejak <luka.gejak@linux.dev>,
+	Mehmet Fide <mehmet.fide@screeningeagle.com>,
+	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 337/443] ALSA: hda/realtek: Fix mute and mic-mute LEDs for HP OmniBook 7
-Date: Thu, 10 Dec 2026 14:39:00 +0100
-Message-ID: <20261210134029.064932653@linuxfoundation.org>
+Subject: [PATCH 6.1 338/443] wifi: mac80211: abort chanswitch when leaving an IBSS
+Date: Thu, 10 Dec 2026 14:39:01 +0100
+Message-ID: <20261210134029.090457780@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -68,65 +69,51 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Shivam Madlani <shivammadlani5@gmail.com>
+From: Mehmet Fide <mehmet.fide@screeningeagle.com>
 
-[ Upstream commit 5cdee541b37c6d29a6e05cb2a875a365cfbcf520 ]
+[ Upstream commit 12f97c692dcbce088554a5530c79c55174ccee1a ]
 
-The HP OmniBook 7 Laptop 14-fr0xxx (PCI SSID 103c:8e3b) uses an ALC245
-codec with CS35L41 amplifiers. The existing quirk
-ALC287_FIXUP_CS35L41_I2C_2 does not configure the speaker mute or
-mic-mute LEDs, leaving them non-functional.
+ieee80211_ibss_disconnect() leaves CSA active, as ieee80211_stop_mesh()
+did until commit ac7472a24bd4 ("wifi: mac80211: abort chanswitch when
+leaving a mesh"). An IBSS left during its countdown and joined again
+refuses every new channel switch with -EBUSY.
 
-Switch to ALC245_FIXUP_CS35L41_I2C_2_MUTE_MICMUTE_LED, which controls
-the speaker mute LED via COEF index 0x0b, the mic-mute LED via GPIO
-0x04, and chains to the CS35L41 amplifier setup. Also update the model
-name from the internal board codename ("HP Agusta") to the retail
-product name.
+Abort the channel switch the same way.
 
-Fixes: 7150d57c370f ("ALSA: hda/realtek: Add support for HP Agusta using CS35L41 HDA")
-Signed-off-by: Shivam Madlani <shivammadlani5@gmail.com>
-Link: https://patch.msgid.link/20261101143818.17714-1-shivammadlani5@gmail.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
-[ sashal: Recreated the missing combined fixup by chaining the existing mute LED fixups before cs35l41_fixup_i2c_two(). ]
+Fixes: cd7760e62c2a ("mac80211: add support for CSA in IBSS mode")
+Reported-by: Luka Gejak <luka.gejak@linux.dev>
+Closes: https://lore.kernel.org/linux-wireless/796598480d47c5bf474d11828769e864b8209558@linux.dev/
+Signed-off-by: Mehmet Fide <mehmet.fide@screeningeagle.com>
+Reviewed-by: Luka Gejak <luka.gejak@linux.dev>
+Link: https://patch.msgid.link/20261025193615.1123718-1-mehmet.fide@gmail.com
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+[ sashal: Replaced ieee80211_vif_unblock_queues_csa() with a reference-counted queue wake guarded by csa_block_tx under local->mtx. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/pci/hda/patch_realtek.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ net/mac80211/ibss.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/sound/pci/hda/patch_realtek.c b/sound/pci/hda/patch_realtek.c
-index 592b0d1952ace..f36c84105ed92 100644
---- a/sound/pci/hda/patch_realtek.c
-+++ b/sound/pci/hda/patch_realtek.c
-@@ -7575,6 +7575,7 @@ enum {
- 	ALC287_FIXUP_LEGION_16ACHG6,
- 	ALC287_FIXUP_CS35L41_I2C_2,
- 	ALC287_FIXUP_CS35L41_I2C_2_HP_GPIO_LED,
-+	ALC245_FIXUP_CS35L41_I2C_2_MUTE_MICMUTE_LED,
- 	ALC245_FIXUP_CS35L41_SPI_2,
- 	ALC245_FIXUP_CS35L41_SPI_2_HP_GPIO_LED,
- 	ALC245_FIXUP_CS35L41_SPI_4,
-@@ -9639,6 +9640,12 @@ static const struct hda_fixup alc269_fixups[] = {
- 		.chained = true,
- 		.chain_id = ALC285_FIXUP_HP_MUTE_LED,
- 	},
-+	[ALC245_FIXUP_CS35L41_I2C_2_MUTE_MICMUTE_LED] = {
-+		.type = HDA_FIXUP_FUNC,
-+		.v.func = cs35l41_fixup_i2c_two,
-+		.chained_before = true,
-+		.chain_id = ALC245_FIXUP_HP_X360_MUTE_LEDS,
-+	},
- 	[ALC245_FIXUP_CS35L41_SPI_2] = {
- 		.type = HDA_FIXUP_FUNC,
- 		.v.func = cs35l41_fixup_spi_two,
-@@ -10197,7 +10204,7 @@ static const struct snd_pci_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x103c, 0x8e1a, "HP ZBook Firefly 14 G12A", ALC285_FIXUP_HP_GPIO_LED),
- 	SND_PCI_QUIRK(0x103c, 0x8e1d, "HP ZBook X Gli 16 G12", ALC236_FIXUP_HP_GPIO_LED),
- 	SND_PCI_QUIRK(0x103c, 0x8e3a, "HP Agusta", ALC287_FIXUP_CS35L41_I2C_2),
--	SND_PCI_QUIRK(0x103c, 0x8e3b, "HP Agusta", ALC287_FIXUP_CS35L41_I2C_2),
-+	SND_PCI_QUIRK(0x103c, 0x8e3b, "HP OmniBook 7", ALC245_FIXUP_CS35L41_I2C_2_MUTE_MICMUTE_LED),
- 	SND_PCI_QUIRK(0x1043, 0x103e, "ASUS X540SA", ALC256_FIXUP_ASUS_MIC),
- 	SND_PCI_QUIRK(0x1043, 0x103f, "ASUS TX300", ALC282_FIXUP_ASUS_TX300),
- 	SND_PCI_QUIRK(0x1043, 0x1054, "ASUS G614FH/FM/FP", ALC287_FIXUP_CS35L41_I2C_2),
+diff --git a/net/mac80211/ibss.c b/net/mac80211/ibss.c
+index 8dee2696854a8..33b29dd416f50 100644
+--- a/net/mac80211/ibss.c
++++ b/net/mac80211/ibss.c
+@@ -693,6 +693,16 @@ static void ieee80211_ibss_disconnect(struct ieee80211_sub_if_data *sdata)
+ 	ifibss->state = IEEE80211_IBSS_MLME_SEARCH;
+ 
+ 	netif_carrier_off(sdata->dev);
++
++	mutex_lock(&local->mtx);
++	sdata->vif.bss_conf.csa_active = false;
++	if (sdata->deflink.csa_block_tx) {
++		ieee80211_wake_vif_queues(local, sdata,
++					  IEEE80211_QUEUE_STOP_REASON_CSA);
++		sdata->deflink.csa_block_tx = false;
++	}
++	mutex_unlock(&local->mtx);
++
+ 	if (!sta_info_flush(sdata))
+ 		synchronize_net();
+ 
 -- 
 2.53.0
 
