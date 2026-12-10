@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913591;
-	b=NbdBBp6bSDSY5oTzxl3dXTeVUo2kn/QSfbJREvAvbydwL/YIBtumAKDPIpd8gENzdqlP
-	 cQyMa1EG+LdizM2TcIR4g4k5EAAiFOibzJ7I5coPTxZSJgkQULu8gbe9IdfQqJ5+hK34p
-	 9WeH2NJFM6SrJ+6sNCBL9tlNRvCaGO3w7E/RsSFv56fsTO1UrTjHfGU47ZFy7HNwA7pIZ
-	 007aqE0NdV42XhH+rr/vzjzRfArpj4mrudgKfJKz7q2Raq2Ml9XnYVl2jCozTWMq68gOU
-	 p0WGq7kBEaSJSl8wwjz4RBnXFak/bRMytZY3hFS2h8fRI/v//GxjChX0fRdFkU10sQg==
+	t=1796913594;
+	b=2h4WTnPVZq3bxIRl90wgCBO7gdVjMb43jJ6Yg0sAUjy7Q7Yy4pYKmGn2wtQhxKxcaWxC
+	 LYZdmtD/v70vvmWxL/6aVzHqeRmkM1u4DWiWOAJ5Ku8wdD4RShI3kvXMv3JZ/f3PTrabz
+	 r7xLGE8pzN79Vcj7GaW2vzGZ9H6EhzfIHDRMqJ3/iK+g4hdoRiXg5O7kCcyLcPLlyLQfg
+	 2TW05Se/iQOOhnsFqn966RPj047/c8A8UHt2Bm+DfsLMC7QSHItpnQ5LQLTAPisFId4rO
+	 +r4cSXxVzoL4Ac5BQ6x/taBQ1lm9WE4Vj+ofqJzBqX8VNGFZERjgDq76URbjPl64VWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913591;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913594;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=scd6vbbXVQOBv90BBHZ7EDoW7N/czCaRUyr3AkYWTtM=;
-	b=LyzbVd1yKwPbIMa4ydFTNiTFtDsnPNZKDXWpgOX0NdyaTiJf+jZ+XR/PL9mq+91aBlZF
-	 4ssZ09L0wPrLYOgj07XjY7gjOxxkm5vDcEciPT78WuJJ1AB8UuiD0cwR8baOOA4qn6ITx
-	 gWXvgl1g5DCpVYzzgbcohM8F3B++LY2xLU3wcoLx1Vj2N6l7BzGAHWmDtbHrpIM3pcV9a
-	 Ds0ImCEC34nc1767frsnHwfFbVy8R9yvHA/W8RgiEXjcQnZS0nyFAmLTsMLod/SZ565bT
-	 EFaEUrVrPyyLpdunTmmJsp0U+Qzp1FmylixLnrzFY42V0thTcrEPGKSO2rZPJc4Mggg==
+	bh=wsefwQHJScpPcMSu0LYNfXUG7H0MoYltjUf2EjdDgtU=;
+	b=eY6lebwxRM5Ydp9v8z7XfeSLpgCj3g5YOxBucOQeSkyLy+tT5LMecrwX4gplzRKWF1DZ
+	 W1uua8VNrcPYDUwjiMXwuPDm5Tu34kv5hQa9oDJuFfozXvrI539tNCntgSXZcu7L8H5BT
+	 T9RVOQhLEcQgW9G5mjFytwh6UFdi7ujTek4UxdU8eP/Dcx+kC/glt2dSmiOnWDrqy3qAY
+	 oOqWTi6br6+JFaAprQlwpvyvljUOJR0nXnyyi15DqC9bnE7R9HtSykAcFiWlZalYocRcx
+	 j0QFddYIfdE9AfSjpA11o2acwdRAuV0R+v4EU8tUZKHVLvjQrH4N4CZOe24BA8Bxm5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nnVXErCQ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Eyad4OxZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 972FC606A33C;
-	Thu, 10 Dec 2026 14:39:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85D1A606A32D;
+	Thu, 10 Dec 2026 14:39:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nnVXErCQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 941751F00A1C;
-	Thu, 10 Dec 2026 14:39:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Eyad4OxZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E0591F00A06;
+	Thu, 10 Dec 2026 14:39:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913591;
-	bh=scd6vbbXVQOBv90BBHZ7EDoW7N/czCaRUyr3AkYWTtM=;
+	s=korg; t=1796913594;
+	bh=wsefwQHJScpPcMSu0LYNfXUG7H0MoYltjUf2EjdDgtU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nnVXErCQka/VK73U+Ya5gh86QDpOpOmKS4lHM0k/mkOdSdiFCIVHp3eCKUeW9mCFQ
-	 cqjEQdJv7B/zOnghigX2SQqr0360MRvWVaW3LL1D+VjXUT59L2ZmByX6GMU0acnKN8
-	 joE2fDjR6ycdP6x3Qg+7ZdQ/DvH+a5Cn2eD42kP8=
+	b=Eyad4OxZCZKAWylryQf1IHU7/ccyguFdWWOR+M6qJzw6wC3nfdFldj9DZn3lWYK8k
+	 7seT2dLVQe0C5M8b8F1LmB678/GrA6gg1JZFUIHLcnl3EuY7PFqPxvBxBGgBB3uvej
+	 puij87dCJRBmOZsN1kk/pTQl0K/AWblkRMog9q4g=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Mason <mason@kernel.org>,
+	Quanye Yang <quanyeyang@proton.me>,
 	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH 6.18 550/588] mptcp: initialize drop_req in subflow_init_req()
-Date: Thu, 10 Dec 2026 14:40:22 +0100
-Message-ID: <20261210134045.863616209@linuxfoundation.org>
+	Jakub Kicinski <kuba@kernel.org>
+Subject: [PATCH 6.18 551/588] mptcp: push pending data after a sendmsg copy fault
+Date: Thu, 10 Dec 2026 14:40:23 +0100
+Message-ID: <20261210134045.888650063@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -68,71 +68,56 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chris Mason <mason@kernel.org>
+From: Quanye Yang <quanyeyang@proton.me>
 
-commit ff3a60db8ee81cae9e4282b54c0ab979f5624153 upstream.
+commit 68f465e3d9ce46bf78c8543aadf147eefa9f9cf4 upstream.
 
-With CONFIG_MPTCP and SO_REUSEPORT migration, which
-net.ipv4.tcp_migrate_req=1 or a BPF program enables, TCP sockets can
-leak until reboot, and each keeps its network namespace alive.
+mptcp_sendmsg() copies into the msk write queue first, then
+__mptcp_push_pending() on the success path. tcp_sendmsg_locked()
+does the opposite: its do_error path jumps to out, and out
+calls tcp_push() when copied > 0.
 
-tcp_check_req() keeps a child off the accept queue if drop_req is true
-in a request socket that an MPTCP listener created. drop_req has one
-writer, subflow_syn_recv_sock(), which tcp_check_req() calls before that
-test only for an MPTCP listener. But if SO_REUSEPORT migration moves the
-request socket to a plain TCP listener, the test reads what the
-allocation left in drop_req, and nothing drops the last reference of a
-child that stays off the accept queue.
+A later iovec fault (copy_from_iter / -EFAULT) after a successful
+iteration therefore returns the partial byte count but leaves the
+already-queued dfrag on rtx_queue. No subflow packet is sent, no
+retransmission timer is armed, and DATA_FIN stays blocked on
+first_pending.
 
-The fix used here is to set drop_req to false in subflow_init_req(),
-which runs when the request socket of an MPTCP listener is set up.
+Push in do_error when copied is already non-zero. Do not move
+the push to out: copied is a size_t, and sk_stream_error()
+stores a negative errno there.
 
-This issue has been found with the help of an LLM, and reproduced in a
-VM, with the reproducer shared with the original version of this patch,
-run as an unprivileged user in a user namespace, with
-net.ipv4.tcp_migrate_req=1: an MPTCP listener and a TCP one sharing a
-port with SO_REUSEPORT, the MPTCP one being closed while handshakes
-complete. Without this patch, the children were leaked, with their
-network namespace, without any message from the kernel:
+The issue was spot by Sashiko, but easy to reproduce with Packetdrill:
 
-  repro: step 3 to 6: 32 SYNs, 16 went to A. A closed, 16 third ACKs. accept() on B returned 0
-  [...]
-  repro: RESULT: 16 children never reached an accept queue
-  repro: one RST for each connection. TCP: inuse 0 orphan 0 tw 0 alloc 16 mem 0
-  === exit code 0. The process and its namespaces are gone
-  === after:  TCP sockets allocated, all namespaces: 16 [...]
+  writev(4, [{..., 32728}, {NULL, 4096}], 2) = 32728
 
-With UBSAN, the original version of this patch also reported:
-
-  UBSAN: invalid-load in [...]/include/net/mptcp.h:144:47
-  load of value 14 is not a valid value for type '_Bool'
-   tcp_check_req.cold+0xb6/0x189
-   tcp_v4_rcv+0x11f4/0x4230
-
-Fixes: c905dee62232 ("tcp: Migrate TCP_NEW_SYN_RECV requests at retransmitting SYN+ACKs.")
+Fixes: d9ca1de8c0cd ("mptcp: move page frag allocation in mptcp_sendmsg()")
 Cc: stable@vger.kernel.org
-Signed-off-by: Chris Mason <mason@kernel.org>
-[ Shorter comment. Commit message: how the issue was found, and its
-  symptoms. ]
+Closes: https://github.com/multipath-tcp/mptcp_net-next/issues/640
+Signed-off-by: Quanye Yang <quanyeyang@proton.me>
+Reviewed-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Link: https://patch.msgid.link/20261123-net-mptcp-misc-fixes-7-4-rc5-v1-9-278042217e8d@kernel.org
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Fixes: d9ca1de8c0cd ("mptcp: move page frag allocation in mptcp_sendmsg()")
+Link: https://patch.msgid.link/20261116-net-mptcp-misc-fixes-7-4-rc4-v1-2-bf7656de653e@kernel.org
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/mptcp/subflow.c |    3 +++
- 1 file changed, 3 insertions(+)
+ net/mptcp/protocol.c |    4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
---- a/net/mptcp/subflow.c
-+++ b/net/mptcp/subflow.c
-@@ -150,6 +150,9 @@ static void subflow_init_req(struct requ
- 	subflow_req->allow_join_id0 = mptcp_allow_join_id0(sock_net(sk_listener));
- 	subflow_req->msk = NULL;
- 	mptcp_token_init_request(req);
-+
-+	/* read by tcp_check_req() even after migration to a TCP listener */
-+	tcp_rsk(req)->drop_req = false;
- }
+--- a/net/mptcp/protocol.c
++++ b/net/mptcp/protocol.c
+@@ -1972,8 +1972,10 @@ out:
+ 	return copied;
  
- static bool subflow_use_different_sport(struct mptcp_sock *msk, const struct sock *sk)
+ do_error:
+-	if (copied)
++	if (copied) {
++		__mptcp_push_pending(sk, msg->msg_flags);
+ 		goto out;
++	}
+ 
+ 	copied = sk_stream_error(sk, msg->msg_flags, ret);
+ 	goto out;
 
 
