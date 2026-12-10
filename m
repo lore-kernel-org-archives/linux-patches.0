@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912553;
-	b=lDauo740qu8/qLRy+SlPnrKLM3Dg6miEFJMtqpe/c0EvdcZDSxVf1K8+6BOTIHPI6Z8j
-	 Ti+0b/ZEwEnUijZGDr2IMCE41NFEmm0caaGeP+tsaESM8MTjJvEOLWMVM7m0WX0iip3DI
-	 U1V5IU+ZyyXTNIP80OyIxYTAb9EpvZpcuAxfW2pE+jU3yLcNfJuOrEmflJEZOKJEVCnSI
-	 DgbDxOZdc3PGhQN0Yr4vq+8gT4vtLLAX1NqN1LxLytzFWTf/TIpMaN8TfC8oQXtI8aitC
-	 FfbI21IsCCG4+ZbmdYFxtuRaECjpj+U92/CAHSIj+ytw/+EaJ4xcV98iuoIhZkqF1JA==
+	t=1796912556;
+	b=IoPkMAFbnc76HMxeXRFPf7QNK3CEFol36TSv0SDfGOYz9G67g/ApdrDDlixcQx7f646R
+	 VqCmSjGZXFhzJHwweTt0r5Rnrh1xZX9p67zFQEXy3+SK1FMFLMLASY9YpgvMP7WS/0smq
+	 nlsZWHeG4pu40gqOdtmALzvFn1aKiplo/W+mYUyyjG4oYwqGBsCOMFeqLwtjCQ7IbEsO3
+	 hegd/PVWL3M0MPsA2trw6Z1yaU+dLj1uPp1fB3jdnP9QswLsXKaOEls1oLQOJwyiYMfjA
+	 bM0Jq1yR0N0vW4neZsretnkqvDqFcepV4jm1KgDliL+EqSnBQno1AS0Wf7Q9Z9VOvgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912553;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912556;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=5q3Aqtl7kuUBddyNOLEhGLV43LVZKG1tma1juVrYLT8=;
-	b=YZ/j+GHGqhkX3cqqDJ9+VVHeX0XaEbUnzHNROzdRltUEKuwkZOpqjkA3zN2sYfob2V2b
-	 HU1jlJxoCpKNqTpGhwJtvVhkwTxj1gvbaid9SQYP0XfF1THde6LS8yTZ1Sb4n934A39jg
-	 qhfFj5YKU3EZ7ET/DZhm4twBLeTwYbAYvMjANL0YNR7zzGD9SqZwhrHnvwAkuqgpZ+4mb
-	 M842Q8VDN8fVm8ub56L3DveQs24WkpWl/eAlFXdwfmdaM6BDuH8L41HYXFOiCaHvp1Muw
-	 VuZe3wJLrMsxyc3qAT33B3u0iAPdwtqxslJDtwSXbw5iaxI6vrIQIUAi2O9UKtlUq2w==
+	bh=LwfFU42hRWlSkXVuo0EMndOkHDhimRivKrLJEssSFUk=;
+	b=hEuuTMMObWL4cbWAI+gbdwoWt51mpgZIvpwXCzPoBGkF/CB0T1cnciXIStSpYqpJax+o
+	 xoczl2ySx0THihvcgexOwOnC/4BKcOIACX4KsTEwMhpycCz6HklbCL60O+TLAXVEjQ+G0
+	 HJk8/WIT9SbP1X9UiWlK5V11MNvlkoeGZNG6d6Fy4vvSurbLWU4T6Bg6BfnFZywWrNb0H
+	 F5KDKpaMK2twTx64qNtefKXwNZVUZ/keriMIYA+QAwyOrZULfQ3DoZUBsFm+APpa2OWQk
+	 ux5ObqIdJyACRB1MzV1belAbx5RIGuA5bylOHEaz05x4YJQTY21fujmFMc8/VJ1QsZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vbU3oY1A;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZvcbNw2m;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1A5F606A31A;
-	Thu, 10 Dec 2026 14:22:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28A88606A31A;
+	Thu, 10 Dec 2026 14:22:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vbU3oY1A
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE9E21F0092B;
-	Thu, 10 Dec 2026 14:22:32 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZvcbNw2m
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8327D1F0092B;
+	Thu, 10 Dec 2026 14:22:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912553;
-	bh=5q3Aqtl7kuUBddyNOLEhGLV43LVZKG1tma1juVrYLT8=;
+	s=korg; t=1796912556;
+	bh=LwfFU42hRWlSkXVuo0EMndOkHDhimRivKrLJEssSFUk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=vbU3oY1ACueKsfT2HFtn9b4HMsOx1FF++4DBuf/ErC7HWDSiANlggnf8HTby+WHmo
-	 ipeH505A4KD/JpASeSSOu0eDQGhUQ38kBjOjO21gTgnxZ/fwuh1KlyY8FmB/RRD6xc
-	 rPn1qgPmTQTdkgGDqahAF5T7MtS6qGKoqVSJeMcc=
+	b=ZvcbNw2mExEpJ2bWM+PtndGDE4cubmtEz4/dydesz0FcxJ/SF2W5ZNuq8yhtp/h+s
+	 ogfDuRyyrqjAlHb/41EMFmIqV8gJORRIhfBypchFXcyVFRCSFARN/NW663Dt1To/pB
+	 jWKqSOcHsrRJ4cZWaKEg+2AGO2q5Sd3gGAi5d0K4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Nickolai Zeldovich <nickolai@csail.mit.edu>,
-	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
-	Ingo Molnar <mingo@kernel.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
+	Dnyaneshwar Bhadane <dnyaneshwar.bhadane@intel.com>,
+	Mallesh Koujalagi <mallesh.koujalagi@intel.com>,
+	Matt Roper <matthew.d.roper@intel.com>,
+	Matthew Brost <matthew.brost@intel.com>,
+	Dave Airlie <airlied@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 347/588] sched/deadline: Fix this_bw on class change of a dying task
-Date: Thu, 10 Dec 2026 14:36:59 +0100
-Message-ID: <20261210134040.899736233@linuxfoundation.org>
+Subject: [PATCH 6.18 348/588] drm/xe/pat: Return error from xe_pat_init_early() on unknown platform
+Date: Thu, 10 Dec 2026 14:37:00 +0100
+Message-ID: <20261210134040.922759618@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -70,55 +71,102 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Nickolai Zeldovich <nickolai@csail.mit.edu>
+From: Dnyaneshwar Bhadane <dnyaneshwar.bhadane@intel.com>
 
-[ Upstream commit 0c93e25ef11a9dee43f6076bd1f09771dc2b167e ]
+[ Upstream commit 7539edbca32d63ce309f5e29cb9d595b0959466a ]
 
-Moving a SCHED_DEADLINE task out of the class with sched_setscheduler(2)
-after it stored TASK_DEAD in do_task_dead(), but before __schedule()
-dequeued it, subtracts its bandwidth from the runqueue's this_bw twice.
-this_bw then stays short until reboot: __sub_rq_bw() warns about the
-underflow or about running_bw > this_bw, and GRUB reclaim for
-SCHED_FLAG_RECLAIM tasks on that CPU is miscomputed.
+xe_pat_init_early() currently only logs an error when the platform's
+graphics version doesn't match any known PAT table, but continues
+probing with an uninitialized pat.ops. This can lead to a NULL
+pointer dereference later when pat.ops is used.
 
-The class change dequeues the still queued task with DEQUEUE_SAVE, which
-removes its bandwidth from running_bw and this_bw. switched_from_dl()
-then calls task_non_contending(), which, if the 0-lag time has passed,
-removes it from this_bw again because the task is TASK_DEAD. That
-removal is meant for the dying task's own DEQUEUE_SLEEP dequeue, which
-has removed nothing before it.
+Change xe_pat_init_early() to return an int and propagate -ENODATA
+to xe_device_probe() so the driver fails to load cleanly instead of
+continuing in a broken state.
 
-Do the TASK_DEAD removal only on that dequeue path.
-
-Reproduced under QEMU on x86_64 and riscv64 by moving exiting deadline
-tasks to SCHED_OTHER in a loop; with this patch there is no warning.
-
-Fixes: 8fd27231c330 ("sched/deadline: Track the "total rq utilization" too")
-Signed-off-by: Nickolai Zeldovich <nickolai@csail.mit.edu>
-Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-Signed-off-by: Ingo Molnar <mingo@kernel.org>
-Acked-by: Juri Lelli <juri.lelli@redhat.com>
-Tested-by: Juri Lelli <juri.lelli@redhat.com>
-Link: https://patch.msgid.link/20261025124657.836229-1-nickolai@csail.mit.edu
-[ sashal: replaced the dl_task parameter in task_non_contending() with the dl_task(p) predicate, since the prerequisite parameter change is missing in this tree. ]
+Fixes: 152d7f2db978 ("drm/xe/pat: Handle unicast vs MCR PAT registers")
+Signed-off-by: Dnyaneshwar Bhadane <dnyaneshwar.bhadane@intel.com>
+Reviewed-by: Mallesh Koujalagi <mallesh.koujalagi@intel.com>
+Link: https://patch.msgid.link/20261012122522.2307625-8-dnyaneshwar.bhadane@intel.com
+Signed-off-by: Matt Roper <matthew.d.roper@intel.com>
+(cherry picked from commit e952337c3dbccf600ddae3bb1d38e996172ac8f8)
+Signed-off-by: Matthew Brost <matthew.brost@intel.com>
+Signed-off-by: Dave Airlie <airlied@redhat.com>
+[ sashal: Dropped the new unconditional pat.ops assert and the entry_dump assert, and re-anchored the xe_device.c hunk because this tree lacks xe_uid_probe(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/sched/deadline.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/gpu/drm/xe/xe_device.c |  4 +++-
+ drivers/gpu/drm/xe/xe_pat.c    | 11 ++++++++++-
+ drivers/gpu/drm/xe/xe_pat.h    |  4 +++-
+ 3 files changed, 16 insertions(+), 3 deletions(-)
 
-diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index 1c677016115a9..ec6d3a66819fb 100644
---- a/kernel/sched/deadline.c
-+++ b/kernel/sched/deadline.c
-@@ -450,7 +450,7 @@ static void task_non_contending(struct sched_dl_entity *dl_se)
- 			if (!dl_task(p) || READ_ONCE(p->__state) == TASK_DEAD) {
- 				struct dl_bw *dl_b = dl_bw_of(task_cpu(p));
+diff --git a/drivers/gpu/drm/xe/xe_device.c b/drivers/gpu/drm/xe/xe_device.c
+index 21f7887bc1b2e..c88217bb003bc 100644
+--- a/drivers/gpu/drm/xe/xe_device.c
++++ b/drivers/gpu/drm/xe/xe_device.c
+@@ -803,7 +803,9 @@ int xe_device_probe(struct xe_device *xe)
+ 	int err;
+ 	u8 id;
  
--				if (READ_ONCE(p->__state) == TASK_DEAD)
-+				if (dl_task(p) && READ_ONCE(p->__state) == TASK_DEAD)
- 					sub_rq_bw(dl_se, &rq->dl);
- 				raw_spin_lock(&dl_b->lock);
- 				__dl_sub(dl_b, dl_se->dl_bw, dl_bw_cpus(task_cpu(p)));
+-	xe_pat_init_early(xe);
++	err = xe_pat_init_early(xe);
++	if (err)
++		return err;
+ 
+ 	err = xe_sriov_init(xe);
+ 	if (err)
+diff --git a/drivers/gpu/drm/xe/xe_pat.c b/drivers/gpu/drm/xe/xe_pat.c
+index 9a321384b73da..7af3e4f62179a 100644
+--- a/drivers/gpu/drm/xe/xe_pat.c
++++ b/drivers/gpu/drm/xe/xe_pat.c
+@@ -381,7 +381,13 @@ static const struct xe_pat_ops xe2_pat_ops = {
+ 	.dump = xe2_dump,
+ };
+ 
+-void xe_pat_init_early(struct xe_device *xe)
++/**
++ * xe_pat_init_early() - Init early pat table operation.
++ * @xe: the &xe_device
++ *
++ * Return: 0 on success or a negative error code on failure.
++ */
++int xe_pat_init_early(struct xe_device *xe)
+ {
+ 	if (GRAPHICS_VER(xe) == 30 || GRAPHICS_VER(xe) == 20) {
+ 		xe->pat.ops = &xe2_pat_ops;
+@@ -444,6 +450,7 @@ void xe_pat_init_early(struct xe_device *xe)
+ 		 */
+ 		drm_err(&xe->drm, "Missing PAT table for platform with graphics version %d.%02d!\n",
+ 			GRAPHICS_VER(xe), GRAPHICS_VERx100(xe) % 100);
++		return -ENODATA;
+ 	}
+ 
+ 	/* VFs can't program nor dump PAT settings */
+@@ -453,6 +460,8 @@ void xe_pat_init_early(struct xe_device *xe)
+ 	xe_assert(xe, !xe->pat.ops || xe->pat.ops->dump);
+ 	xe_assert(xe, !xe->pat.ops || xe->pat.ops->program_graphics);
+ 	xe_assert(xe, !xe->pat.ops || MEDIA_VER(xe) < 13 || xe->pat.ops->program_media);
++
++	return 0;
+ }
+ 
+ void xe_pat_init(struct xe_gt *gt)
+diff --git a/drivers/gpu/drm/xe/xe_pat.h b/drivers/gpu/drm/xe/xe_pat.h
+index 12cb6ec39d34c..7344b8d7c4803 100644
+--- a/drivers/gpu/drm/xe/xe_pat.h
++++ b/drivers/gpu/drm/xe/xe_pat.h
+@@ -34,8 +34,10 @@ struct xe_pat_table_entry {
+ /**
+  * xe_pat_init_early - SW initialization, setting up data based on device
+  * @xe: xe device
++ *
++ * Return: 0 on success or a negative error code on failure.
+  */
+-void xe_pat_init_early(struct xe_device *xe);
++int xe_pat_init_early(struct xe_device *xe);
+ 
+ /**
+  * xe_pat_init - Program HW PAT table
 -- 
 2.53.0
 
