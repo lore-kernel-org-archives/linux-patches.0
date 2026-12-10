@@ -1,54 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915639;
-	b=2mmakLeWaN+PFxWo5k/Tayp6RkBvBQBnKdpof/LIQS4jkGrcogEvdyjSuzUaP05RZ6bn
-	 qR9dJSgl6eCcNTLcnlkoXdLCOPnQN2RR12mJEwlyxiCcfqknrLJJYgfq/ZwK3Q9Efrjrp
-	 bouGaYl1ecjpbG3G4KWDH/s9mq+CKpjELrzqS2g8WXIJtcuyW1pOC5hty1fMEr4LpztnL
-	 DshDJDI5BqIFmOl3XbM9ZQtgncp7wxiEAT0fQ1S+vrV8rrw1pm9NXaIyCMqgJZXmYPXdm
-	 biCDRaLhs9wUoJ/J/91fv1ISht35Fgm0IBv7YPYUD0N0kFauy5hLM1Oe29TmQcOwjFA==
+	t=1796915642;
+	b=JbXqptKAmW/KSves+bDQH4qTJ/94SewlB5z31dGmxvObc76S73h/l070BLHbFrYHYsnF
+	 sqfP4+u9aT5sGCtPQZSi4QrB66Ujtd51k9sLnE2yR0Vbtkbmq0MvWty9twz4eL8May+5b
+	 QM2lq+1ppEmxHQZDGO1F68V+nxxH08ZoUjSbYDV++yUzyOTRt4GT8OVlWqkQsx73newvS
+	 4x8i8gIRrp9dgPiIMeZb4FmeqKYDdO09bcJ9EzSYUZoXZ25D9DprIqlqn/j3n0bg2PFq+
+	 Gqm/Th8Szqsf6Z4NwFsPUbOZlXqfRu1XJKQpXwx83I1kbPxO0BueSU7BKjHKLtxn0Rg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915639;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915642;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=i931bMKqzRdEP/LaTbnMbPvTXmouvAlfPfBh+gjJqo8=;
-	b=vrLG/F2S7XiVnVuqm8VXFpRofblWU0cPE+7Cg8hxC/R0GccMvOLsC5LeThEEbVeeidJC
-	 ZNQ639vPY8/09tL6iePK4exDowMiX3I5a/lszWIxShsGhuol21MV1NpiS6FnrpwFt+GM1
-	 5MeqNeayUlRNL9ErevGxObuchsaRgrNcUC+TeP1C55KlRL13muQzM5U6K+oowJ3mihPO1
-	 A7xcYyVjsqktY4jwCJxJFIBG3jbBJSHB8zj97TZhOFcrY7qxOrwSMW9iBeHdP9CZIqMCk
-	 /gQh7OLw/ZF9TpuctEA4HkJPrlQwvChlpBDOmwPqsFeqQ5zDdy29PBW4NUZCfRyuo+Q==
+	bh=bRJ7JqKmROWcvyxDGbj1IZZQBTI2kPcEepw45IO4li4=;
+	b=AvaHSpmEmnyhl7cEsiySdPqBKeMs2+AXO1Ws3d1ma23g7DAt+LYZkSH4SZHs+NZFU3O1
+	 w4WbMVtAGQ19AO7/1rTmuEipP+kyFZRCyPKhejLPYbxaCwjq4aNmN7hwZSvt+2wmYzrIU
+	 dp5P+BZXyC41tOBTVFleuRNOF5Ck9mauBv3740hF8ItnynOIjxygh5xwr5Jllil02Vm87
+	 6Xh07HQeM6CXr69/F1W28/fUlOCwdns4q23o3ZQxxbjXuts4wMw7XAgA0N6Xrpual2VUU
+	 +3Ud8oydpUsWMFFSHg1/3AjTEB80Yt/tANhy1ACwA47KxKmDwVz0qQIPjkIO7cKph2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oxBXeNNQ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QFlCpNvK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3B60606A31A;
-	Thu, 10 Dec 2026 15:13:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86FDA606A31A;
+	Thu, 10 Dec 2026 15:14:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oxBXeNNQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 217AB1F0092B;
-	Thu, 10 Dec 2026 15:13:58 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QFlCpNvK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E455F1F00936;
+	Thu, 10 Dec 2026 15:14:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915639;
-	bh=i931bMKqzRdEP/LaTbnMbPvTXmouvAlfPfBh+gjJqo8=;
+	s=korg; t=1796915642;
+	bh=bRJ7JqKmROWcvyxDGbj1IZZQBTI2kPcEepw45IO4li4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oxBXeNNQEeNFFsAycQQneEhPETH044RNVsQvO5RrZFdZ1mU2Yf80Cj1lNdGOejaGI
-	 d4fsKPPzRgP8IPuXbqHtc8eW3rz1nhAlAEs+ga/JAx7NW9144wMsTuTP+mHaYtt5u3
-	 HyMPJpNBprXwWjTiog7zAEmy2Phi2gh/40HHRjnY=
+	b=QFlCpNvK2YSkPRym/lK3kTOyuT9KMbJiTKdVsZZs8X6mNzj4jveT+PySlwKw4LSTU
+	 eM1sz8moxiw3uBbfm178BJmu2fTEzQiBO7vn3W/p+9Hymf+mrQTrc95mbDyD+UWvJF
+	 LkOARcFWivp2PlYKO1yjCEuIq6piAcixsuwinM2I=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Eric Dumazet <edumazet@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Justin Iurman <justin.iurman@gmail.com>,
-	Paolo Abeni <pabeni@redhat.com>,
+	"Vishal Moola (Oracle)" <vishal.moola@gmail.com>,
+	Rik van Riel <riel@surriel.com>,
+	Yang Shi <shy828301@gmail.com>,
+	Kefeng Wang <wangkefeng.wang@huawei.com>,
+	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 067/502] ipv6: mcast: use skb_set_transport_header_careful() in ipv6_mc_check_exthdrs()
-Date: Thu, 10 Dec 2026 14:33:35 +0100
-Message-ID: <20261210134024.951830353@linuxfoundation.org>
+Subject: [PATCH 6.6 058/502] mm/khugepaged: convert collapse_pte_mapped_thp() to use folios
+Date: Thu, 10 Dec 2026 14:33:26 +0100
+Message-ID: <20261210134024.706218317@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -70,55 +72,163 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Eric Dumazet <edumazet@kernel.org>
+From: Vishal Moola (Oracle) <vishal.moola@gmail.com>
 
-[ Upstream commit 425b1fe50b71628299d33faff28057e7fa4c60c7 ]
+[ Upstream commit 98b32d296d95d7aa0516c36b72406277412268cd ]
 
-skb->transport_header is a 16-bit offset from skb->head, and U16_MAX is
-reserved as the "not set" value. skb_set_transport_header() silently
-truncates an offset that does not fit.
+This removes 2 calls to compound_head() and helps convert khugepaged to
+use folios throughout.
 
-ipv6_mc_check_exthdrs() stores the offset returned by ipv6_skip_exthdr(),
-which depends on the extension headers found in the packet. Should the
-value be truncated, ipv6_mc_check_icmpv6() and ipv6_mc_check_mld_msg()
-would then validate and parse the MLD message at the wrong place.
+Previously, if the address passed to collapse_pte_mapped_thp()
+corresponded to a tail page, the scan would fail immediately. Using
+filemap_lock_folio() we get the corresponding folio back and try to
+operate on the folio instead.
 
-Since commit 3744b0964d52 ("ipv6: Implement limits on extension header
-parsing") a single chain is bounded to IP6_MAX_EXT_HDRS_CNT headers
-(24576 bytes), so this needs a large skb->data - skb->head on top of it,
-for instance after several nested decapsulations, each of them possibly
-pulling its own extension header chain. No reproducer was written,
-this is hardening.
-
-Use skb_set_transport_header_careful() and treat such a packet as
-broken (-EINVAL).
-
-Fixes: 9afd85c9e455 ("net: Export IGMP/MLD message validation code")
-Cc: stable@vger.kernel.org
-Signed-off-by: Eric Dumazet <edumazet@kernel.org>
-Reviewed-by: Ido Schimmel <idosch@nvidia.com>
-Link: https://patch.msgid.link/20261113124625.4010206-3-edumazet@kernel.org
-Reviewed-by: Justin Iurman <justin.iurman@gmail.com>
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Link: https://lkml.kernel.org/r/20231020183331.10770-6-vishal.moola@gmail.com
+Signed-off-by: Vishal Moola (Oracle) <vishal.moola@gmail.com>
+Reviewed-by: Rik van Riel <riel@surriel.com>
+Reviewed-by: Yang Shi <shy828301@gmail.com>
+Cc: Kefeng Wang <wangkefeng.wang@huawei.com>
+Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Stable-dep-of: 043a2260b96f ("mm/khugepaged: don't map folios that are not uptodate in MADV_COLLAPSE")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv6/mcast_snoop.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ mm/khugepaged.c | 45 ++++++++++++++++++++-------------------------
+ 1 file changed, 20 insertions(+), 25 deletions(-)
 
-diff --git a/net/ipv6/mcast_snoop.c b/net/ipv6/mcast_snoop.c
-index 04d5fcdfa6e00..7abf79815aa23 100644
---- a/net/ipv6/mcast_snoop.c
-+++ b/net/ipv6/mcast_snoop.c
-@@ -56,7 +56,8 @@ static int ipv6_mc_check_exthdrs(struct sk_buff *skb)
- 	if (nexthdr != IPPROTO_ICMPV6)
- 		return -ENOMSG;
+diff --git a/mm/khugepaged.c b/mm/khugepaged.c
+index 2eae83f34c76c..a870ed3d6b98d 100644
+--- a/mm/khugepaged.c
++++ b/mm/khugepaged.c
+@@ -1475,7 +1475,7 @@ int collapse_pte_mapped_thp(struct mm_struct *mm, unsigned long addr,
+ 	bool notified = false;
+ 	unsigned long haddr = addr & HPAGE_PMD_MASK;
+ 	struct vm_area_struct *vma = vma_lookup(mm, haddr);
+-	struct page *hpage;
++	struct folio *folio;
+ 	pte_t *start_pte, *pte;
+ 	pmd_t *pmd, pgt_pmd;
+ 	spinlock_t *pml = NULL, *ptl;
+@@ -1508,19 +1508,14 @@ int collapse_pte_mapped_thp(struct mm_struct *mm, unsigned long addr,
+ 	if (userfaultfd_wp(vma))
+ 		return SCAN_PTE_UFFD_WP;
  
--	skb_set_transport_header(skb, offset);
-+	if (!skb_set_transport_header_careful(skb, offset))
-+		return -EINVAL;
+-	hpage = find_lock_page(vma->vm_file->f_mapping,
++	folio = filemap_lock_folio(vma->vm_file->f_mapping,
+ 			       linear_page_index(vma, haddr));
+-	if (!hpage)
++	if (IS_ERR(folio))
+ 		return SCAN_PAGE_NULL;
  
- 	return 0;
+-	if (!PageHead(hpage)) {
+-		result = SCAN_FAIL;
+-		goto drop_hpage;
+-	}
+-
+-	if (compound_order(hpage) != HPAGE_PMD_ORDER) {
++	if (folio_order(folio) != HPAGE_PMD_ORDER) {
+ 		result = SCAN_PAGE_COMPOUND;
+-		goto drop_hpage;
++		goto drop_folio;
+ 	}
+ 
+ 	result = find_pmd_or_thp_or_none(mm, haddr, &pmd);
+@@ -1534,13 +1529,13 @@ int collapse_pte_mapped_thp(struct mm_struct *mm, unsigned long addr,
+ 		 */
+ 		goto maybe_install_pmd;
+ 	default:
+-		goto drop_hpage;
++		goto drop_folio;
+ 	}
+ 
+ 	result = SCAN_FAIL;
+ 	start_pte = pte_offset_map_lock(mm, pmd, haddr, &ptl);
+ 	if (!start_pte)		/* mmap_lock + page lock should prevent this */
+-		goto drop_hpage;
++		goto drop_folio;
+ 
+ 	/* step 1: check all mapped PTEs are to the right huge page */
+ 	for (i = 0, addr = haddr, pte = start_pte;
+@@ -1565,7 +1560,7 @@ int collapse_pte_mapped_thp(struct mm_struct *mm, unsigned long addr,
+ 		 * Note that uprobe, debugger, or MAP_PRIVATE may change the
+ 		 * page table, but the new page will not be a subpage of hpage.
+ 		 */
+-		if (hpage + i != page)
++		if (folio_page(folio, i) != page)
+ 			goto abort;
+ 	}
+ 
+@@ -1580,7 +1575,7 @@ int collapse_pte_mapped_thp(struct mm_struct *mm, unsigned long addr,
+ 	 * page_table_lock) ptl nests inside pml. The less time we hold pml,
+ 	 * the better; but userfaultfd's mfill_atomic_pte() on a private VMA
+ 	 * inserts a valid as-if-COWed PTE without even looking up page cache.
+-	 * So page lock of hpage does not protect from it, so we must not drop
++	 * So page lock of folio does not protect from it, so we must not drop
+ 	 * ptl before pgt_pmd is removed, so uffd private needs pml taken now.
+ 	 */
+ 	if (userfaultfd_armed(vma) && !(vma->vm_flags & VM_SHARED))
+@@ -1604,7 +1599,7 @@ int collapse_pte_mapped_thp(struct mm_struct *mm, unsigned long addr,
+ 			continue;
+ 		/*
+ 		 * We dropped ptl after the first scan, to do the mmu_notifier:
+-		 * page lock stops more PTEs of the hpage being faulted in, but
++		 * page lock stops more PTEs of the folio being faulted in, but
+ 		 * does not stop write faults COWing anon copies from existing
+ 		 * PTEs; and does not stop those being swapped out or migrated.
+ 		 */
+@@ -1613,7 +1608,7 @@ int collapse_pte_mapped_thp(struct mm_struct *mm, unsigned long addr,
+ 			goto abort;
+ 		}
+ 		page = vm_normal_page(vma, addr, ptent);
+-		if (hpage + i != page)
++		if (folio_page(folio, i) != page)
+ 			goto abort;
+ 
+ 		/*
+@@ -1633,8 +1628,8 @@ int collapse_pte_mapped_thp(struct mm_struct *mm, unsigned long addr,
+ 
+ 	/* step 3: set proper refcount and mm_counters. */
+ 	if (nr_ptes) {
+-		page_ref_sub(hpage, nr_ptes);
+-		add_mm_counter(mm, mm_counter_file(hpage), -nr_ptes);
++		folio_ref_sub(folio, nr_ptes);
++		add_mm_counter(mm, mm_counter_file(&folio->page), -nr_ptes);
+ 	}
+ 
+ 	/* step 4: remove empty page table */
+@@ -1658,14 +1653,14 @@ int collapse_pte_mapped_thp(struct mm_struct *mm, unsigned long addr,
+ maybe_install_pmd:
+ 	/* step 5: install pmd entry */
+ 	result = install_pmd
+-			? set_huge_pmd(vma, haddr, pmd, hpage)
++			? set_huge_pmd(vma, haddr, pmd, &folio->page)
+ 			: SCAN_SUCCEED;
+-	goto drop_hpage;
++	goto drop_folio;
+ abort:
+ 	if (nr_ptes) {
+ 		flush_tlb_mm(mm);
+-		page_ref_sub(hpage, nr_ptes);
+-		add_mm_counter(mm, mm_counter_file(hpage), -nr_ptes);
++		folio_ref_sub(folio, nr_ptes);
++		add_mm_counter(mm, mm_counter_file(&folio->page), -nr_ptes);
+ 	}
+ 	if (start_pte)
+ 		pte_unmap_unlock(start_pte, ptl);
+@@ -1673,9 +1668,9 @@ int collapse_pte_mapped_thp(struct mm_struct *mm, unsigned long addr,
+ 		spin_unlock(pml);
+ 	if (notified)
+ 		mmu_notifier_invalidate_range_end(&range);
+-drop_hpage:
+-	unlock_page(hpage);
+-	put_page(hpage);
++drop_folio:
++	folio_unlock(folio);
++	folio_put(folio);
+ 	return result;
  }
+ 
 -- 
 2.53.0
 
