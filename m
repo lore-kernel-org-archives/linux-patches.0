@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917055;
-	b=WrHdEsDxaPAREbINx1z6xUcON1Dw3qVL2mfI4SvPJwz03klFKleWOGw94TJJmesndh89
-	 RX3n5K3cqAPYyVcq2LwK4IOcNvemkkYIdHPVc3yH5PkAIqBSYk3Qyr3yNZCUz7BZwvt6Z
-	 rR3HghUmtMbOzLGEBVLpJPQGOw93OYgkkpO4xSPwWvjwAORF3YS63lzleD1q1wwGWPgEs
-	 N1RB0Th3HqtIQHW6IHck00LX7YCQEVC1ai8ppn1yhRI3QFQnGFJMUwWIUHoXsi4nt57UJ
-	 m9dgaeGeD+F8SWsIcUnbu7eAzF23N9ehtfU9B+3kCfzhD5UbO3aSHAYDBv3rc0J3gAQ==
+	t=1796917058;
+	b=MYFcTMY3YYOHyf0Ab+/dpIxIHu2K5xbLiPGQDx6PKMUFBsosth0Ziv9dMzB+07uxE/Xu
+	 rotiXJs/VvWGkTVYgqXF6PeFrMGGLtnaN9HpJzHhGyylbBD++HoSljsvUwAo9ql1702yN
+	 Zm9jUlfI1Il4uQb5GXkCbn1E45qeY2rLTT2fl+boGmvFxzuqS51vVqSsOdTLj/MFXGDl2
+	 tLV4CxjGQTk2SILY8/663ZJ1OzPRwGTpLl7ab5LZBwTHyHsgCnf0pdb7sQckV53Zb3Co6
+	 OIy/FdXcdby+MnefYFD1f3AnKR2TdLyFiXmw+XA/H24jifpA5KDVJUd/xS7xGghD2Sw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917055;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917058;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=XYR5sUsXy2rqf8l9wBySStdAzobDwhMVakMn9zvbLbU=;
-	b=aTgzlyv9u92/YGMoUJKiSFBzhOL3JopNXnQXqE4r1sS9/T//yFJnqvGert6DzlFU/laq
-	 R8+mC73RN+LcbXiGvfTKqRVkMcFPerSBetsRxB0DDb6XepniTt2e5W36s1QBXju7yHfsk
-	 CMyOK5lIOfZuXYGgZn9O+2B2/SU5ZF9B/3fBE5Mn0d2yd1+AvYGcwBlGpnpa2piAy+EH3
-	 yoYugZSH5432Ox71EkP6ScvGMHvSQYzVy4U9DE2ykwRlBe7YgpeRE+I+TJw6OFpE5jLdR
-	 gDqg4/lwdIu7ySW5ipSiyJV96tJ1qI6DJItJUMvMy/vC5KCMtPXLaKcLe3W6xQnPv1Q==
+	bh=hBGbsKXX8UgciRLQb6m3GlpLTFNnARbbpWDokTciZJY=;
+	b=D8CBebeyPuJK6k/cY7KchXyfgc6l3iD4L+Uls3YdjHeREna+hELgZWZQhq6eZwJ7A/Bm
+	 DzzMzr1+uUH+o3mOTT/eM4LZresGMiBezs4d+IntjtKilYVwD4C9bZ+3VRuQinS1YvQo4
+	 rRvFoZ3DqK20f6BEtyfBI4hQDd6Si47CcrkqUYpnBlGBrI3HG6pEDN/nQe+7wn7OmHans
+	 zVpWeCxaFzBhxKyDzZ6NghmFq+Z3Pc5SdrbgU95WaVq7TU/8GNlfStOnjgjDE+48hpbXc
+	 paWCcLxZHiy2jtjC08X5oxFhqD8PtYkXnh58CxhfMfp42l3030mZO1varWrRl1n3mbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cQJ0qbJb;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ono2HnQB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9153606A327;
-	Thu, 10 Dec 2026 15:37:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28642606A32E;
+	Thu, 10 Dec 2026 15:37:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cQJ0qbJb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC3381F00936;
-	Thu, 10 Dec 2026 15:37:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ono2HnQB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C1E31F0092B;
+	Thu, 10 Dec 2026 15:37:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917055;
-	bh=XYR5sUsXy2rqf8l9wBySStdAzobDwhMVakMn9zvbLbU=;
+	s=korg; t=1796917058;
+	bh=hBGbsKXX8UgciRLQb6m3GlpLTFNnARbbpWDokTciZJY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cQJ0qbJbkYaPAQ6wiT60pAm3/TjGUOvnysZdO459xMfsBXJ7J78btVM4KvIEjqLgR
-	 tQsMLX0vbA+8x2hVcB9ZAEY3R7bDNHyvBWMi36K9ZVJkJsx9HCekvA4igXCnINJPN/
-	 zR60unfgrr3an8EHXyN3to9YXUSJCZyNE/TLJtjY=
+	b=ono2HnQBBqqe4mFfKs5UfZ/LGATC+NILWQg7Fi3YnVt17lZWPElAxQNxV6UhhEpvS
+	 QMpm0CTEErAse4NVnkpAVsph4u+QMGSr40yiHCcffwDzETG9RqRFbaa8wxuDqqk7Vd
+	 GIvqkvuqTbgniqrP0dDsP8IWLHdqF+bbtX3E65kc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Shao Mingyin <shao.mingyin@zte.com.cn>,
-	Christoph Hellwig <hch@lst.de>,
-	Keith Busch <kbusch@kernel.org>
-Subject: [PATCH 6.1 093/443] nvmet: validate the LBA format count of a passthrough namespace
-Date: Thu, 10 Dec 2026 14:34:56 +0100
-Message-ID: <20261210134022.447632576@linuxfoundation.org>
+	Kaixuan Li <kaixuan.li@ntu.edu.sg>,
+	Suyuan Wang <stevewong@hust.edu.cn>,
+	Martin Schiller <ms@dev.tdt.de>,
+	Paul Moore <paul@paul-moore.com>,
+	Willem de Bruijn <willemb@google.com>
+Subject: [PATCH 6.1 094/443] net/x25: inherit the listening sockets security label on accept
+Date: Thu, 10 Dec 2026 14:34:57 +0100
+Message-ID: <20261210134022.473115725@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -68,50 +70,45 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Shao Mingyin <shao.mingyin@zte.com.cn>
+From: Suyuan Wang <stevewong@hust.edu.cn>
 
-commit 063f5831d8c123d28967568768cf30255741e28c upstream.
+commit c972b41fe1a548842a262f6ea2bc5efcf413c0a3 upstream.
 
-nvmet_passthru_override_id_ns() clears the metadata size of every LBA
-format reported by the backing controller:
+x25_make_new() creates the socket that accept() returns by copying
+fields from the listening socket, but it never clones the listening
+socket's LSM security state -- there is no security_sk_clone(osk, sk).
+The accepted socket therefore keeps the security state that was newly
+allocated for it in x25_alloc_socket(), instead of inheriting the
+listening socket's security state.
 
-	for (i = 0; i < (id->nlbaf + 1); i++)
-		if (id->lbaf[i].ms)
-			memset(&id->lbaf[i], 0, sizeof(id->lbaf[i]));
+Other accept paths (bluetooth, tipc, vsock, iucv) call
+security_sk_clone() for this. Do the same for X.25.
 
-The Identify Namespace data comes from the backing controller and nlbaf
-is a u8 in that structure, while the LBA format table has only 64
-entries.  A broken or malicious backing controller can report nlbaf =
-0xff, which makes the loop clear the vendor specific fields that follow
-the LBA format table and return an inconsistent identify structure to
-the host, e.g. a format count that does not match the table.
+Found with a static analysis tool and checked by hand.
 
-Reject such an identify data structure and return an internal error
-instead of rewriting unrelated fields.
-
-Fixes: c1fef73f793b ("nvmet: add passthru code to process commands")
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Cc: stable@vger.kernel.org
-Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Keith Busch <kbusch@kernel.org>
+Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+Acked-by: Martin Schiller <ms@dev.tdt.de>
+Reviewed-by: Paul Moore <paul@paul-moore.com>
+Link: https://patch.msgid.link/20261123-x25-v1-1-4432d3892f8b@gmail.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/nvme/target/passthru.c |    5 +++++
- 1 file changed, 5 insertions(+)
+ net/x25/af_x25.c |    1 +
+ 1 file changed, 1 insertion(+)
 
---- a/drivers/nvme/target/passthru.c
-+++ b/drivers/nvme/target/passthru.c
-@@ -195,6 +195,11 @@ static u16 nvmet_passthru_override_id_ns
- 	if (status)
- 		goto out_free;
+--- a/net/x25/af_x25.c
++++ b/net/x25/af_x25.c
+@@ -605,6 +605,7 @@ static struct sock *x25_make_new(struct
+ 	sk->sk_state       = TCP_ESTABLISHED;
+ 	sk->sk_backlog_rcv = osk->sk_backlog_rcv;
+ 	sock_copy_flags(sk, osk);
++	security_sk_clone(osk, sk);
  
-+	if (id->nlbaf >= ARRAY_SIZE(id->lbaf)) {
-+		status = NVME_SC_INTERNAL;
-+		goto out_free;
-+	}
-+
- 	for (i = 0; i < (id->nlbaf + 1); i++)
- 		if (id->lbaf[i].ms)
- 			memset(&id->lbaf[i], 0, sizeof(id->lbaf[i]));
+ 	ox25 = x25_sk(osk);
+ 	x25->t21        = ox25->t21;
 
 
