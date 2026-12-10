@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915185;
-	b=B0dnXSmqH24OMhOK6vUpw3Wc4vqCxWl9B8oioV5RP/6HX7F7FaurBLtzEHqVPMR3SXHy
-	 0LWv0g2kD8e0Fe7b7+cDaO6mGnilNPwTmbbNgnrzyF/zbBAMDh0fD5qmzVBOGP7Xy6dsK
-	 Ay+FAo4xWhbabqATh1KwcvSeyl5YbNzYBERWnseZESjSyDlDKzNahmCHYmUoKBT4ceJSo
-	 Ggm5Jj+tMKaWbse1Zz+wxrGS+/TdqG5mWmIiVmNBBhQMwm1lC3q0NohQPQ10RWV5OZBXV
-	 p5eX5VTUFBaKuMDO3MSaVpNGmEDiiZal3x9QICrtz6mnSCzCUn7Dtnxwn/Zuk7TT/4g==
+	t=1796915188;
+	b=pq4Pi9+o1KnY+8FuzsF37aV6s/AmqdIjxEX9rW5nTF5M7WPXLCzeRsSnZ2wk8TUTOXp2
+	 gNyinQ77s9IoeBlPih4VjGwnnvU4/Ak/NdyJUB6og3el1FErcmu0S6MT7sTWuHYc1GI0G
+	 /7EY5cAJGsXvzO9T2dlvEAcKtQNgI/SuC9t6xGd9lYX+5cklOL+mQKbFVxmjNVC5LbtGL
+	 8cCJjHjKiBISXKgvJMV4i/jSEHjb/hoRVBMpk9AB8YKWtlBBhjt+VaMfisRyBJfCePaGH
+	 XvloM3inqbNkHyhl0MlOuylbtK1o0Z7hdQWqjSAC41UuMY6qPLmXYoADwqVrqJ588Gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915185;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915188;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=CNEGTDfuopvwYel1GB/VRtVSHYS1VAGJIv2XIGSakWE=;
-	b=gRwN9Zs8DBM51BPUXKgNBoOxL2fEckLKBg5YnzuIv6cwIiNe78guPlGwE2lZ/0VoliWL
-	 qkKEkNXNgDi1RUXB0kv2zIuA+uufBdS26jAo4LO9Hm+JYBDPK2ZtQW53lVMMxiqy10IJ+
-	 joa2yOG2oKUmU7LnOM8eFiu+8TMhYdQPlA7MVnt1akKPIcDinm5jMl6Bc3vMRHzPfpOdU
-	 jGP94fRbOcOOS+MHazmAwxJDJ295eio1F6uydBYXV3i+6VLlA/mfS+luWqG3OtRVDJUAo
-	 nW3c6Hbgz1a67yDNM5hSPSnT+llHnsAw46nEoA10ws+XUygMUJsjdS4Kr7VUbPVxWdw==
+	bh=uDWUnEtNc63F0dZWhVixMU/dSbvS8lOih7Wlnt0kmvo=;
+	b=VckZGPNv38xDJy+MEw0czfmAJSCN81ppcdiM/VdqqJM9ZUuRNUkyBDP2yxIRACZuy8eP
+	 bTzF1MjxtsvtqhbqVrkJhqWR9exNhCUZi+xE2lPmom1/h0j2ViWLorW++x5Y5ELrJIfNo
+	 2F/Krx0zRG4JOZ1Mk9scjYGy+aLihUxrQwPyBszW//G800tyoCV7/QAGTr8q/B6w2ZXEA
+	 io2goBHA+E7xphIKbqMizPOcUIdu9bWcZxUKSJvx3HvCTCAvDEudj8iUlpWgRrMk1QGH8
+	 QRD4V0wbvFxXR8Wsl40tB7HlnM26D+ZYIbqZtf2WSfMit86ZmjnzXAb0tW/lm89EnCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ifQ2lXrn;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=adBMfhWB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F46C606A31A;
-	Thu, 10 Dec 2026 15:06:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53EB0606A31A;
+	Thu, 10 Dec 2026 15:06:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ifQ2lXrn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C01751F00A07;
-	Thu, 10 Dec 2026 15:06:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=adBMfhWB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A090E1F00A04;
+	Thu, 10 Dec 2026 15:06:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915185;
-	bh=CNEGTDfuopvwYel1GB/VRtVSHYS1VAGJIv2XIGSakWE=;
+	s=korg; t=1796915188;
+	bh=uDWUnEtNc63F0dZWhVixMU/dSbvS8lOih7Wlnt0kmvo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ifQ2lXrnh6wXycAxKFB/bHLiSN5aBfaLl70uDi9R17rjR20FCZ3Fa7hN5plpbP5Pb
-	 dKZq5gIPK6xAXt/6qUU1/4gz78AKUbCELsmuItGm7wGhdm31NdKYh6YaOyEZv4LcRy
-	 c2eRsLqwg0rfX7TjQ0w71egQVLpfTHUTDbqWowik=
+	b=adBMfhWBE678qMQ728i+5bJxDC+NB3T9qsuXPioNYw6jvXg8mnKv7c0Ur1XNnvFd+
+	 2c4TsES/MDQO0Myk4Q3nLeEtEA3ozBbW1KQwVpbEhKrJbned9jnhfKPKVbon4Hwd9J
+	 5dbyN2j3wRvuFqqCNza2Hh3YkuK014nPfaZHWlF0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Guoshuai Yang <yangguoshuai@gmail.com>,
-	Steffen Klassert <steffen.klassert@secunet.com>
-Subject: [PATCH 6.12 533/592] xfrm: esp: reset outer TCP GSO metadata on espintcp input
-Date: Thu, 10 Dec 2026 14:40:04 +0100
-Message-ID: <20261210134045.720251829@linuxfoundation.org>
+	Lauri Gates <lauri.gates@gmail.com>,
+	Carlos Maiolino <cmaiolino@redhat.com>,
+	Christoph Hellwig <hch@lst.de>,
+	Carlos Maiolino <cem@kernel.org>
+Subject: [PATCH 6.12 534/592] xfs: force all shared extent swap to use rmap shared path
+Date: Thu, 10 Dec 2026 14:40:05 +0100
+Message-ID: <20261210134045.742676979@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -67,213 +69,127 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Guoshuai Yang <yangguoshuai@gmail.com>
+From: Carlos Maiolino <cem@kernel.org>
 
-commit 49d6c6c88b9d6f495f45dcf622f86de65ade5eaa upstream.
+commit c4f79502c168f1694109ab91afa5e57a678787e1 upstream.
 
-When ESP packets are received over TCP (RFC 8229 espintcp), strparser
-slices individual length-prefixed ESP records from the outer TCP stream by
-cloning the incoming TCP skb(s) in __strp_recv().
+Currently when swapping inodes with shared extents in a rmap enabled FS,
+we enforce the rmap updates to use the rmap_shared path only when the
+target inode has shared extents, but we should also be using the
+rmap_shared path for the case when only the source inode's extent is
+shared.
 
-If the outer TCP skb was GRO-coalesced before reaching strparser, its
-skb_shinfo carries the outer TCP stream's GSO metadata (gso_size, gso_segs,
-and gso_type). When an ESP record spans two outer TCP segments, strparser
-chains the spillover clone onto skb_shinfo(head)->frag_list.
-
-Subsequently in esp_input() and esp6_input(), skb_cow_data() unshares the
-head skb via pskb_expand_head() (preserving the outer TCP gso_size and
-gso_type in the new private skb_shinfo) and calls skb_copy() on each cloned
-frag_list member, which copies the outer TCP GSO fields via
-skb_copy_header() onto a linear frag_list child skb allocated from slab
-with head_frag == 0.
-
-Furthermore, on kernels with TCP fraglist GRO support, if an outer TCP GRO
-aggregate carrying SKB_GSO_FRAGLIST reaches the espintcp socket unsegmented
-(for example, when rx-gro-list is enabled on a device in an outer netns
-where tcp4/6_check_fraglist_gro() finds no local socket and the aggregate
-is forwarded across a NETIF_F_GSO_FRAGLIST-capable veth device into the
-netns hosting the espintcp socket) and is chained onto
-skb_shinfo(head)->frag_list by __strp_recv(), skb_cow_data() invokes
-skb_copy() / skb_copy_expand() on that frag_list member and hits
-WARN_ON_ONCE(skb_shinfo(skb)->gso_type & SKB_GSO_FRAGLIST), failing with
--ENOMEM before decryption even begins. (On older stable trees without TCP
-fraglist GRO, the pre-pass is a no-op.)
-
-After ESP decryption and header removal, the resulting single inner packet
-still has skb_is_gso(skb) == true with the stale outer TCP gso_size, while
-skb_headlen(head_skb) is now smaller than that gso_size due to stripping
-the outer framing and ESP header. When this packet passes through
-gro_cells_receive() (which flushes frag_list packets via GRO_NORMAL
-without resetting gso_size) and is forwarded, validate_xmit_skb() invokes
-tcp_gso_segment() -> skb_segment(). Because head_skb is shorter than the
-stale gso_size and SKB_GSO_DODGY is not set, skb_segment() attempts to map
-the slab-backed frag_list member as a scatter-gather page fragment where
-list_skb->head_frag == 0. On current mainline kernels, skb_segment()
-triggers DEBUG_NET_WARN_ON_ONCE(1) and fails with -EINVAL, causing
-validate_xmit_skb() to drop all multi-segment espintcp packets. On stable
-kernels prior to the removal of BUG_ON(!list_skb->head_frag) in
-skb_segment() (such as 6.12.94 where this trace was captured), it crashes
-the kernel:
-
-  Internal error: Oops - undefined instruction: 0 [#1] SMP ARM
-  PC is at skb_segment+0x574/0xd20
-  LR is at skb_segment+0x884/0xd20
-  Call trace:
-   skb_segment from tcp_gso_segment
-   tcp_gso_segment from inet_gso_segment
-   inet_gso_segment from skb_mac_gso_segment
-   skb_mac_gso_segment from __skb_gso_segment
-   __skb_gso_segment from validate_xmit_skb
-   validate_xmit_skb from __dev_queue_xmit
-   __dev_queue_xmit from ip_finish_output2
-   ip_finish_output2 from ip_output
-   ip_output from ip_sublist_rcv_finish
-   ip_sublist_rcv_finish from ip_sublist_rcv
-   ip_list_rcv from __netif_receive_skb_list_core
-   __netif_receive_skb_list_core from __netif_receive_skb_list
-   __netif_receive_skb_list from gro_normal_list
-   gro_normal_list from gro_cell_poll
-
-Similarly, if a decrypted inner packet with a frag_list later takes the
-ip_do_fragment() frag_list fast path, each detached frag_list member is
-transmitted as a standalone IP fragment and would still carry the stale
-outer TCP GSO state when reaching validate_xmit_skb(). And even when an
-ESP record does not have a frag_list, leaving the stale outer TCP gso_size
-on the decrypted inner skb prevents dev_gro_receive() from initializing
-gso_size to the inner packet's skb_gro_len().
-
-We cannot reset GSO state earlier in espintcp_rcv() / handle_esp() because
-the skb may still be a clone sharing skb_shinfo with the outer TCP skb held
-by strparser. Instead, in esp_input() and esp6_input():
-1. Prior to skb_cow_data(), unshare/unclone and reset GSO metadata on any
-   frag_list member carrying SKB_GSO_FRAGLIST (unsharing any shared
-   predecessor frag_list members along the walk) so skb_copy() /
-   skb_copy_expand() inside skb_cow_data() does not hit WARN_ON_ONCE() and
-   drop the packet.
-2. At skip_cow, where the head skb and all frag_list members are guaranteed
-   to be uncloned with private skb_shinfo, call skb_gso_reset() on both the
-   head skb and each skb_walk_frags() member.
-
-Fixes: e27cca96cd68 ("xfrm: add espintcp (RFC 8229)")
+Reported-by: Lauri Gates <lauri.gates@gmail.com>
+Fixes: 1f08af52e7c9 ("xfs: implement swapext for rmap filesystems")
 Cc: stable@vger.kernel.org
-Signed-off-by: Guoshuai Yang <yangguoshuai@gmail.com>
-Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
+Signed-off-by: Carlos Maiolino <cmaiolino@redhat.com>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Carlos Maiolino <cem@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- include/net/esp.h |   51 +++++++++++++++++++++++++++++++++++++++++++++++++++
- net/ipv4/esp4.c   |    9 +++++++++
- net/ipv6/esp6.c   |    9 +++++++++
- 3 files changed, 69 insertions(+)
+ fs/xfs/xfs_bmap_util.c |   60 +++++++++++++++++++++++++++++++------------------
+ 1 file changed, 39 insertions(+), 21 deletions(-)
 
---- a/include/net/esp.h
-+++ b/include/net/esp.h
-@@ -28,6 +28,57 @@ static inline void esp_output_fill_trail
- 	tail[plen - 1] = proto;
+--- a/fs/xfs/xfs_bmap_util.c
++++ b/fs/xfs/xfs_bmap_util.c
+@@ -1249,17 +1249,6 @@ xfs_swap_extent_rmap(
+ 	xfs_filblks_t			ilen;
+ 	xfs_filblks_t			rlen;
+ 	int				nimaps;
+-	uint64_t			tip_flags2;
+-
+-	/*
+-	 * If the source file has shared blocks, we must flag the donor
+-	 * file as having shared blocks so that we get the shared-block
+-	 * rmap functions when we go to fix up the rmaps.  The flags
+-	 * will be switch for reals later.
+-	 */
+-	tip_flags2 = tip->i_diflags2;
+-	if (ip->i_diflags2 & XFS_DIFLAG2_REFLINK)
+-		tip->i_diflags2 |= XFS_DIFLAG2_REFLINK;
+ 
+ 	offset_fsb = 0;
+ 	end_fsb = XFS_B_TO_FSB(ip->i_mount, i_size_read(VFS_I(ip)));
+@@ -1346,12 +1335,10 @@ xfs_swap_extent_rmap(
+ 		offset_fsb += ilen;
+ 	}
+ 
+-	tip->i_diflags2 = tip_flags2;
+ 	return 0;
+ 
+ out:
+ 	trace_xfs_swap_extent_rmap_error(ip, error, _RET_IP_);
+-	tip->i_diflags2 = tip_flags2;
+ 	return error;
  }
  
-+static inline int esp_reset_espintcp_fraglist_gso(struct sk_buff *skb)
+@@ -1494,6 +1481,41 @@ xfs_swap_change_owner(
+ 	return error;
+ }
+ 
++/*
++ * If either file has shared blocks, both may own shared blocks once the extents
++ * are exchanged, so set reflink flag on both and init the CoW fork.
++ *
++ * rmap code chooses how to process each extent based on the reflink flag on the
++ * inode being remapped.  Both at runtime and when log recovery attempts to
++ * replay deferred bmap intents.
++ */
++static int
++xfs_extents_set_reflink(
++	struct xfs_trans	**tpp,
++	struct xfs_inode	*ip,
++	struct xfs_inode	*tip)
 +{
-+	struct sk_buff **fragp;
-+	struct sk_buff *frag;
++	int			error;
 +
-+	skb_walk_frags(skb, frag) {
-+		if (skb_shinfo(frag)->gso_type & SKB_GSO_FRAGLIST)
-+			break;
-+	}
-+	if (!frag)
++	if (xfs_is_reflink_inode(ip) == xfs_is_reflink_inode(tip))
 +		return 0;
 +
-+	if (skb_unclone(skb, GFP_ATOMIC))
-+		return -ENOMEM;
++	ip->i_diflags2 |= XFS_DIFLAG2_REFLINK;
++	tip->i_diflags2 |= XFS_DIFLAG2_REFLINK;
++	xfs_ifork_init_cow(ip);
++	xfs_ifork_init_cow(tip);
++	xfs_trans_log_inode(*tpp, ip, XFS_ILOG_CORE);
++	xfs_trans_log_inode(*tpp, tip, XFS_ILOG_CORE);
 +
-+	for (fragp = &skb_shinfo(skb)->frag_list; (frag = *fragp);
-+	     fragp = &frag->next) {
-+		if (skb_shared(frag)) {
-+			struct sk_buff *nfrag;
++	error = xfs_trans_roll(tpp);
++	if (error)
++		return error;
 +
-+			nfrag = skb_clone(frag, GFP_ATOMIC);
-+			if (!nfrag)
-+				return -ENOMEM;
-+
-+			nfrag->next = frag->next;
-+			consume_skb(frag);
-+			frag = nfrag;
-+			*fragp = frag;
-+		}
-+
-+		if (!(skb_shinfo(frag)->gso_type & SKB_GSO_FRAGLIST))
-+			continue;
-+
-+		if (skb_unclone(frag, GFP_ATOMIC))
-+			return -ENOMEM;
-+
-+		skb_gso_reset(frag);
-+	}
-+
++	xfs_trans_ijoin(*tpp, ip, 0);
++	xfs_trans_ijoin(*tpp, tip, 0);
 +	return 0;
 +}
 +
-+static inline void esp_reset_espintcp_gso(struct sk_buff *skb)
-+{
-+	struct sk_buff *iter;
-+
-+	skb_gso_reset(skb);
-+	skb_walk_frags(skb, iter)
-+		skb_gso_reset(iter);
-+}
-+
- struct esp_info {
- 	struct	ip_esp_hdr *esph;
- 	__be64	seqno;
---- a/net/ipv4/esp4.c
-+++ b/net/ipv4/esp4.c
-@@ -887,6 +887,12 @@ static int esp_input(struct xfrm_state *
- 		}
- 	}
+ int
+ xfs_swap_extents(
+ 	struct xfs_inode	*ip,	/* target inode */
+@@ -1640,6 +1662,10 @@ xfs_swap_extents(
+ 	src_log_flags = XFS_ILOG_CORE;
+ 	target_log_flags = XFS_ILOG_CORE;
  
-+	if (x->encap && x->encap->encap_type == TCP_ENCAP_ESPINTCP) {
-+		err = esp_reset_espintcp_fraglist_gso(skb);
-+		if (err)
-+			goto out;
-+	}
++	error = xfs_extents_set_reflink(&tp, ip, tip);
++	if (error)
++		goto out_trans_cancel;
 +
- 	err = skb_cow_data(skb, 0, &trailer);
- 	if (err < 0)
- 		goto out;
-@@ -894,6 +900,9 @@ static int esp_input(struct xfrm_state *
- 	nfrags = err;
+ 	if (xfs_has_rmapbt(mp))
+ 		error = xfs_swap_extent_rmap(&tp, ip, tip);
+ 	else
+@@ -1648,14 +1674,6 @@ xfs_swap_extents(
+ 	if (error)
+ 		goto out_trans_cancel;
  
- skip_cow:
-+	if (x->encap && x->encap->encap_type == TCP_ENCAP_ESPINTCP)
-+		esp_reset_espintcp_gso(skb);
-+
- 	err = -ENOMEM;
- 	tmp = esp_alloc_tmp(aead, nfrags, seqhilen);
- 	if (!tmp)
---- a/net/ipv6/esp6.c
-+++ b/net/ipv6/esp6.c
-@@ -929,6 +929,12 @@ static int esp6_input(struct xfrm_state
- 		}
- 	}
- 
-+	if (x->encap && x->encap->encap_type == TCP_ENCAP_ESPINTCP) {
-+		ret = esp_reset_espintcp_fraglist_gso(skb);
-+		if (ret)
-+			goto out;
-+	}
-+
- 	nfrags = skb_cow_data(skb, 0, &trailer);
- 	if (nfrags < 0) {
- 		ret = -EINVAL;
-@@ -936,6 +942,9 @@ static int esp6_input(struct xfrm_state
- 	}
- 
- skip_cow:
-+	if (x->encap && x->encap->encap_type == TCP_ENCAP_ESPINTCP)
-+		esp_reset_espintcp_gso(skb);
-+
- 	ret = -ENOMEM;
- 	tmp = esp_alloc_tmp(aead, nfrags, seqhilen);
- 	if (!tmp)
+-	/* Either inode may now own shared blocks; flag both, with CoW forks. */
+-	if ((ip->i_diflags2 | tip->i_diflags2) & XFS_DIFLAG2_REFLINK) {
+-		ip->i_diflags2 |= XFS_DIFLAG2_REFLINK;
+-		tip->i_diflags2 |= XFS_DIFLAG2_REFLINK;
+-		xfs_ifork_init_cow(ip);
+-		xfs_ifork_init_cow(tip);
+-	}
+-
+ 	/* Swap the cow forks. */
+ 	if (xfs_has_reflink(mp)) {
+ 		ASSERT(!ip->i_cowfp ||
 
 
