@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916347;
-	b=cvuK4PG++f2/mF5zihfB3sv8WA5PxOPSZZps+tyDaYCF3G6H28vLUoKqeMyiyD+16r4N
-	 uK1fMr2g/+EyMKFzcgVtx99Icq38adJAka3WDDYXFxwgnwzZO0Fs3l8RbVj8DoigGRfOR
-	 ttb6YZ4AF4gPbSmP3HrxZlqBfjog87ztxAT2QzYli0GMDdRGIK6+l1QBGx8yYaKdLqNVE
-	 Fj+qsc0wvu/YrqWdta41JSjyOSjr5SIVnwy7ZTTjYWNJKAxL4JhwvOQfQ7aloNT5Ov6tJ
-	 t0YO90FfxQNH/0S2Z42iUagbwrkN2nBYe8PsSMSkTAcBu2KSxzpWVtMV3hTjKcNlrUw==
+	t=1796916350;
+	b=1LmQOs+cQ51pq1th1UGps6f+W8t2d89er9Ny/bs7BOvjqnmXOTNZOs4tqtb+2NCXRxsO
+	 tJfNxfpuQY3MDUckVGAEAtpDK+I6YUR4HFWWXSbgykT593vq++JtbHzlkMPJdupIs3nfv
+	 RfU/JlSGVIdmiNFwv2dDkD2Qgv7ZxOwNagQoZe+n4wA1bjqQnOczuvIeoaYruqk1V/PXj
+	 S5Vb5VQTHlt7GoJL9X9bNCP9d6dcytUeKpKRNkxB5X+o5RgrW95FLHBECh3v2+HaOtwwp
+	 mNPqLWGQ+ZIFsAY8rymwZLfdxyP8UQdB7fccYhUbKSOwP/sHFV1xpzjQHGTqWNfmiQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916347;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916350;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=HAdckPIj/No6bxy8ZGUv9dVQH9rfcF/YPNDZbSgO8ZY=;
-	b=DY4dzQazLm+BB6Ewrs/s/DWbcCYsVvabhuVbPJWYxJV9n92bGHxkykaBIdw0C/pF698s
-	 La8Nck3XIk6AXdsMdcs5269gGx3IZLSCXD/j6PfuWiLgJ9NZFvUeTTG2d35gnpSH8XmmY
-	 iGZqckMs9DA2rXM7MArX01mxZhxSF4a6pWluSoMhwx/GOrG+0tLOW0o+bqXC0mu2G+vwR
-	 fzaOvlHVD9D9GY6y9Q3FxzMhPtzfGgwKXiKQ9POAnLWBMOVITrOHcgrhbHHJuCKC7KKnS
-	 PN2UF793fDkX18F9BTa6FAHK6H91N3qYzkincVJhI/XABigqaGFA8KQRWCU4arqi3XA==
+	bh=U3GzRHYJb072dxm+ZQbG8KxmPqrP33F5rvS5j5DiFyU=;
+	b=j3qxh5iKkgI78El58CbL9OOUafyMu2EG2BGqh45SBFx5rpQIsKmZUgDw8mPbc6Z0n9JK
+	 tHVxNic+Q9Py8TC+eBbBZr1+VKtARWguWr+UisjWOAQzRfaxiWCEX5kGAuXinUa0I9Ofs
+	 hP4NWfq98qR5qWOoDZ8bgx0wfIy7JALe40MTa6o4b88dKjeASUFFQGXJHOQE4gg+39377
+	 BH5KJplJPUisxzFLEiwsZqzrn/Xa/OLNdDLjsRxLr/bwr28Xo4WLkMhNA+LFZHJvtFwhD
+	 jtKa9U8zllpoafPx8IJmZrnEoYq07P4VJYByA+futPkjLJrHXs43WxcEeE08xi+Nlxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kT4uZFjG;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hickFYUV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D57C606A31D;
-	Thu, 10 Dec 2026 15:25:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21058606A31A;
+	Thu, 10 Dec 2026 15:25:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kT4uZFjG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B6431F0092B;
-	Thu, 10 Dec 2026 15:25:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hickFYUV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBDC61F0092B;
+	Thu, 10 Dec 2026 15:25:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916346;
-	bh=HAdckPIj/No6bxy8ZGUv9dVQH9rfcF/YPNDZbSgO8ZY=;
+	s=korg; t=1796916349;
+	bh=U3GzRHYJb072dxm+ZQbG8KxmPqrP33F5rvS5j5DiFyU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kT4uZFjGL6CeUbIgb9OK8LqL4ULZHfih1qFFna6jjQSv6Z7k71tJ/KF/oV4DCnp8I
-	 yvdR+b0QxNCU3mlTJh3xKiRQ4h/0Ljh0GCnfGDeRNTn7KJuIDNb+SsrHf/F/wYSIdh
-	 z6aZNySJZHTIZyeAXr98M6oW7Xh0LLhWqv9ApqOo=
+	b=hickFYUVEEzc4t9q239+GIPRIadubvwmnmRWixs1Mp/7U6GCUhoNAhhft4Ci9Ba/s
+	 bdThyKw9mIlX23X7b677WLrkiRrHb5aPm12zaLH9jwJiq5ClWKhglWHI9/t9xoY1DS
+	 dcj/YNUdI3VB/QD7MU5URun+iLpIlJMRAaieFJZc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -45,9 +45,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Jarkko Sakkinen <jarkko@kernel.org>,
 	Alexander Gordeev <agordeev@linux.ibm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 343/502] s390/cert_store: Fix potential use-after-free in invalidate_keyring_keys()
-Date: Thu, 10 Dec 2026 14:38:11 +0100
-Message-ID: <20261210134032.266481274@linuxfoundation.org>
+Subject: [PATCH 6.6 344/502] s390/cert_store: Unlink before invalidate in invalidate_keyring_keys()
+Date: Thu, 10 Dec 2026 14:38:12 +0100
+Message-ID: <20261210134032.290651344@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -71,12 +71,16 @@ Content-Transfer-Encoding: 8bit
 
 From: Heiko Carstens <hca@linux.ibm.com>
 
-[ Upstream commit 69e0c49331475082e0b92cbf320e3e5a1deb889e ]
+[ Upstream commit a1e3a45cac3d847e8ae81cc7e9db1b7b2c547a0e ]
 
-Drop the refcount of current_key behind all users of current_key which
-dereference it, like e.g. error logging.
+If a key is invalidated, the key garbage collector may remove its link
+from the keyring at any time. If that happens the subsequent key_unlink()
+fails.
 
-Fixes a potential use-after-free bug.
+invalidate_keyring_keys() would then incorrectly return an error, which
+would lead to unregistering the cert_store key type.
+
+Unlink the key first and invalidate it afterwards to avoid this race.
 
 Fixes: 8cf57d7217c3 ("s390: add support for user-defined certificates")
 Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
@@ -84,29 +88,25 @@ Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
 Signed-off-by: Alexander Gordeev <agordeev@linux.ibm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/s390/kernel/cert_store.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ arch/s390/kernel/cert_store.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/arch/s390/kernel/cert_store.c b/arch/s390/kernel/cert_store.c
-index 49bc4290bd773..175e38733ca48 100644
+index 175e38733ca48..8d9fa1e5babc5 100644
 --- a/arch/s390/kernel/cert_store.c
 +++ b/arch/s390/kernel/cert_store.c
-@@ -365,12 +365,12 @@ static int invalidate_keyring_keys(struct key *keyring)
+@@ -364,10 +364,10 @@ static int invalidate_keyring_keys(struct key *keyring)
+ 			continue;
  		pr_dbf_msg("Invalidating key %08x", current_key->serial);
  
- 		key_invalidate(current_key);
--		key_put(current_key);
+-		key_invalidate(current_key);
  		rc = key_unlink(keyring, current_key);
--		if (rc) {
-+		if (rc)
+ 		if (rc)
  			pr_dbf_msg("Couldn't unlink key %08x: %ld", current_key->serial, rc);
-+		key_put(current_key);
-+		if (rc)
++		key_invalidate(current_key);
+ 		key_put(current_key);
+ 		if (rc)
  			break;
--		}
- 	}
- out:
- 	kfree(key_array);
 -- 
 2.53.0
 
