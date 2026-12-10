@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916963;
-	b=VBn8gQSxttMB6YH5aYGYBe50MGgIKfAr8F/Sbietk8Kv71FkbtTfHMdPpi8Kw9sUMk99
-	 YmyJkojSxE2eYanxv5OmAxLnr5VjrnVR2fc30GUr8kfHnuB0N+s5vdE8WgCq4poyNMfZP
-	 UNpDPXU/U5X2VRPq7mmfUINfA1SlvFbEfQ2Y9RxFwOn2Q4lKXyqdGFJXXWd5s8DK5+JN2
-	 iyre6dUNN5iMnfO2b0qXIGhnMK7QrMddgd5TShC4OqhNXDzggfQ9VDsOAUFT7ca/2/uDo
-	 oA+o3S0qYhje+hGvIJXrgrlPIF6hRgG87Ea7ZPYh+r1juIIHBzDVUoOcHkZ6i/H2+cQ==
+	t=1796916965;
+	b=hwf6mHjcyxQ+RHwUgnb0hAvq4U0zUVQthzmOzb2nTp8rFEfO/1x91yoJ8Vitfdo3t8zv
+	 ZcP1ZlmyAhTL0fGw8hE1WuyEFu5/2q532fJ1Mse9CLxprkmwZAoaukc9qgruiBTPYVq+e
+	 R0jisrJd2ZgfYEm9iK59AU34mzLWelu695iOYuRsr9KadLMoIRsNuHzqrFweuMDlZ/ot5
+	 7EwVDSupF6CYxCh7A8VAgrYrMQTsX6WncNE29lc1eWxwIStdMQ1Nny/pzr7Sds9iFQ2Jf
+	 0VomnXZLzRuSfh643Wdk/5M6XE2tKEmQ5UPW9AKa2cUjWV+rjsNLwFreh031qaLLXGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916963;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916965;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=XPalHdlA2OOzb0Dxe6rhlkgeRUhsCQZp8GLxN3xpi4Y=;
-	b=b7Cgs9BHl0iKAFvw4+ngQvhDhSs/hgqoLP3p3RfQ6jYcEgIdxNJsU6w+4rxZFV3Z8/Hw
-	 G0hb6GzUt4G1Ce/wDt80A+LJOjmiBEIdQz67m0hpD16Wl01WLNpIL0iLtFwE3u2fEj9ls
-	 O0BCVmnz32UQgpwyfPzNj9OVLLtA6O1KnCi4FZl/e/4a5KFf3nCZemiX3A2fTfssVoVC5
-	 aaW8sDnQY7z1yp8R79g0O0n8UqCwUU8il7duyCKdW/0Hj/ZZ2naImZi0zCCeQlf3zE3H5
-	 qX70oHXQ2mj637UUMhAue4oLwW3tkDpOKq/RVPdlX4WY4mgCXFXkAUFOQWYPSXyC8jw==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=v0CI3AX1Lix1ADTCBOk6otVa9F1oRqd8xd8L0GmGTR8=;
+	b=NFNsXDfhea0BEN2dDWzlmuGYY+fWtnY81lt2wp33FXo+RgA1LWhcyPC0HNNdbbQcdhQj
+	 RQEehE2Wdk7Zri+T7Wt5oqiUG/hkiDvK3F1lgf+PhMsUazPb4dRFjFOpz2KLjgP+aHwKh
+	 swlo7zfdR7UgP0dVU9zQve1h9qgd+v3dBomOApHdjQimJkMMX070HDfhKyOy+7lSTdj36
+	 NxvwsfFsda6YZC+z3V64NCOlwkGxj/YgJSd9oWUDWyp5ZPoT16/xqwA4zvKkT/mGx1Qqh
+	 dSzWGFyXwbfg0QAQkENQtBaZmVCokxn+m5ISHJ6McqH3rpHHF5oPnvPIDq1+mKU84+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=X1ztjfGz;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TXmn06Do;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4806606A31A;
-	Thu, 10 Dec 2026 15:36:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3766606A31A;
+	Thu, 10 Dec 2026 15:36:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=X1ztjfGz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A5C61F0092B;
-	Thu, 10 Dec 2026 15:36:02 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TXmn06Do
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AF921F00936;
+	Thu, 10 Dec 2026 15:36:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916962;
-	bh=XPalHdlA2OOzb0Dxe6rhlkgeRUhsCQZp8GLxN3xpi4Y=;
+	s=korg; t=1796916965;
+	bh=v0CI3AX1Lix1ADTCBOk6otVa9F1oRqd8xd8L0GmGTR8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=X1ztjfGzM23MmJzTyeCdSw6AceAQaXzwE1+W1rwA+Xf57TjEIqgM6ikfk/O1mxS7O
-	 doG009B/eaz0v4kFpZgQUGJzJfz3S19TlMYsLzt9s2h+bqrm4shBKpqvKFiZx2yrlD
-	 vY1PmZdxjPnmeVlO21eDDc7xz09MbFto5dZyy/i0=
+	b=TXmn06DoApIfzjUy0Qu6RYx4U/0pqakfI4kl7xaRa8bNTknUoUY6XFrgToM/u9875
+	 ndFakTPM8OMdZsXeD6xlFjKIZZMG78c0S8vHRx8JUVIrd8FsQ23/4u3lGIt2EHll10
+	 vgdYzpN/ImD0sKsKIq8xJElJyaktkPII67h9Il98=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	syzbot+95416f957d84e858b377@syzkaller.appspotmail.com,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
-	Fei Yu <fei.yu@intel.com>,
+	Harry Wentland <harry.wentland@amd.com>,
+	Davey Hughes <davidralphhughes@gmail.com>,
+	Wayne Lin <Wayne.Lin@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 022/443] drm/syncobj: Limit the number of handles and use kvmalloc for user-sized arrays
-Date: Thu, 10 Dec 2026 14:33:45 +0100
-Message-ID: <20261210134020.418096802@linuxfoundation.org>
+Subject: [PATCH 6.1 023/443] drm/amd/display: Keep FreeSync flip timing across plane resets
+Date: Thu, 10 Dec 2026 14:33:46 +0100
+Message-ID: <20261210134020.444144662@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -63,220 +64,101 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.1-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Fei Yu <fei.yu@intel.com>
+From: Davey Hughes <davidralphhughes@gmail.com>
 
-[ Upstream commit 6ca87397aeebcfae3057653c3e7c008ccb0bb926 ]
+[ Upstream commit fff46a322847a54cf11d5af3d7fc7fa07bc71b29 ]
 
-The syncobj ioctls allocate several temporary arrays whose size is taken
-directly from the u32 count_handles provided by userspace:
+dm_update_plane_state() replaces the DC plane with a newly allocated one
+whenever the plane is reset. The new plane's flip timing is zero, and
+mod_freesync_handle_preflip() runs before DC stores the new plane's
+first flip timestamp, so FreeSync takes the 32-bit microsecond timestamp
+itself as the last render time: the monotonic clock modulo about 71.6
+minutes.
 
- - handles and syncobjs in drm_syncobj_array_find()
- - points and entries in drm_syncobj_array_wait_timeout()
- - points and chains in drm_syncobj_timeline_signal_ioctl()
+On a panel with below-the-range compensation (BTR), that engages BTR and
+pins the frame time at the BTR mid-point (13.447 ms on a 48-165 Hz
+panel). A panel without BTR (max refresh below twice the min) goes
+through the fixed refresh path instead and locks to its max refresh
+after six frames.
 
-These are kmalloc() allocations, so a count above KMALLOC_MAX_SIZE /
-element size trips the WARN_ON_ONCE_GFP() in ___kmalloc_large_node():
+It takes a reset on every flip to keep the panel there, and color
+management changes reset the plane. DRM sets color_mgmt_changed whenever
+a color property is given a different blob, even one with the same
+contents, and KWin 6.8.1 with HDR enabled and its color accuracy setting
+at "Prefer efficiency" sets a new GAMMA_LUT blob on every commit
+(current KWin master no longer does). Plane resets for CRTC color
+changes, added by
+commit 7316c4ad2996 ("drm/amd/display: Reset planes for color management
+changes"), and later for plane color properties and colorops, made this
+reachable on every flip.
 
-  WARNING: mm/slub.c:5459 at ___kmalloc_large_node+0x10c/0x170 mm/slub.c:5459
-  Call Trace:
-   __kmalloc_large_node_noprof+0x18/0x90 mm/slub.c:5502
-   __do_kmalloc_node mm/slub.c:5519 [inline]
-   __kmalloc_noprof+0x3f6/0x710 mm/slub.c:5556
-   _kmalloc_noprof include/linux/slab.h:995 [inline]
-   _kmalloc_array_noprof include/linux/slab.h:1211 [inline]
-   drm_syncobj_array_find+0x3a/0x440 drivers/gpu/drm/drm_syncobj.c:1241
-   drm_syncobj_timeline_wait_ioctl+0x18a/0x640 drivers/gpu/drm/drm_syncobj.c:1356
-   drm_ioctl_kernel+0x2df/0x3b0 drivers/gpu/drm/drm_ioctl.c:817
-   drm_ioctl+0x70e/0xba0 drivers/gpu/drm/drm_ioctl.c:914
+Copy the flip timing from the old DC plane into the new one when the
+plane stays on the same CRTC. Do it in amdgpu_dm_commit_planes() before
+the preflip, after drm_atomic_helper_wait_for_dependencies() has waited
+for the previous commit, so the copy holds that commit's flip and does
+not race with DC writing it. This covers both the BTR and the fixed
+refresh path. A plane that is newly enabled or moved to another CRTC
+still starts without history.
 
-The wait entries are 64 bytes each on 64-bit, so with a 4 MiB
-KMALLOC_MAX_SIZE a wait on more than about 64K handles already fails
-today, with a warning.
-
-Fix this in two parts:
-
- - Reject more than DRM_SYNCOBJ_MAX_HANDLES (1M) handles with -EINVAL in
-   drm_syncobj_array_find(), which every ioctl taking a handle array goes
-   through. The limit is a fixed number, so it is the same on all
-   architectures. It is above what these ioctls can handle today: with a
-   4 MiB KMALLOC_MAX_SIZE the 8-byte arrays already fail above 512K
-   handles on 64-bit, so no request that succeeds now is rejected. A
-   static_assert() makes sure that the largest per-handle allocation, the
-   wait entries, stays below the INT_MAX size limit of kvmalloc().
-
- - Switch the six allocations to kvmalloc(), so that handle counts up to
-   the limit (64 MiB of wait entries for 1M handles) no longer depend on
-   physically contiguous memory.
-
-Using kvmalloc() alone is not enough: the reproducer asks for more than
-INT_MAX bytes, which hits the WARN_ON_ONCE() in __kvmalloc_node_noprof()
-instead.
-
-Fixes: 3e6fb72d6cef ("drm/syncobj: Add a syncobj_array_find helper")
-Reported-by: syzbot+95416f957d84e858b377@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=95416f957d84e858b377
-Suggested-by: Christian König <christian.koenig@amd.com>
+Fixes: 180db303ff46 ("drm/amd/display: Add below the range support for FreeSync")
+Reviewed-by: Harry Wentland <harry.wentland@amd.com>
+Signed-off-by: Davey Hughes <davidralphhughes@gmail.com>
+Signed-off-by: Wayne Lin <Wayne.Lin@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit 4acf82d2a2dcca2d7df8649ecafb3da6c1245003)
 Cc: stable@vger.kernel.org
-Signed-off-by: Fei Yu <fei.yu@intel.com>
-Reviewed-by: Christian König <christian.koenig@amd.com>
-Signed-off-by: Christian König <christian.koenig@amd.com>
-Link: https://lore.kernel.org/r/20261109014852.2127723-1-fei.yu@intel.com
-[ sashal: Replaced the newer kmalloc_objs/kzalloc_objs/kvzalloc_objs helpers with the older kvmalloc_array/kvcalloc calls, with context adjusted accordingly. ]
+[ sashal: adapted to older tree: context differs (missing KUNIT helpers, drm_atomic_state instead of drm_atomic_commit, extra dc_state arg) and the gamma_correction pointer/color_mgmt condition differ. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/drm_syncobj.c | 45 +++++++++++++++++++++++------------
- 1 file changed, 30 insertions(+), 15 deletions(-)
+ .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c | 22 +++++++++++++++++++
+ 1 file changed, 22 insertions(+)
 
-diff --git a/drivers/gpu/drm/drm_syncobj.c b/drivers/gpu/drm/drm_syncobj.c
-index 8f2737075dc2f..10ffd03b9077a 100644
---- a/drivers/gpu/drm/drm_syncobj.c
-+++ b/drivers/gpu/drm/drm_syncobj.c
-@@ -188,6 +188,7 @@
- #include <linux/file.h>
- #include <linux/fs.h>
- #include <linux/sched/signal.h>
-+#include <linux/sizes.h>
- #include <linux/sync_file.h>
- #include <linux/uaccess.h>
- 
-@@ -209,6 +210,16 @@ struct syncobj_wait_entry {
- 	u64    point;
- };
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
+index 817cc28ced490..c441a0b17e8cb 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
+@@ -7888,6 +7888,25 @@ static inline uint32_t get_mem_type(struct drm_framebuffer *fb)
+ 	return abo->tbo.resource ? abo->tbo.resource->mem_type : 0;
+ }
  
 +/*
-+ * Upper limit for the number of handles passed to a single ioctl. This is a
-+ * fixed number so that the limit is the same on all architectures. The
-+ * largest per-handle allocation is the wait entry array, which must stay
-+ * below the INT_MAX size limit of kvmalloc().
++ * FreeSync times each frame from the plane's previous flip, and a plane
++ * reset gives the new DC plane zeroed flip timing, so copy it over. Do
++ * this at commit time, not in atomic check: by then the previous commit
++ * has finished writing it.
 + */
-+#define DRM_SYNCOBJ_MAX_HANDLES	SZ_1M
-+static_assert(DRM_SYNCOBJ_MAX_HANDLES <=
-+	      INT_MAX / sizeof(struct syncobj_wait_entry));
++static void
++dm_plane_inherit_flip_time(struct dc_plane_state *dc_plane_state,
++			   struct drm_plane_state *old_plane_state,
++			   struct drm_plane_state *new_plane_state)
++{
++	struct dc_plane_state *old_dc_plane_state =
++		to_dm_plane_state(old_plane_state)->dc_state;
 +
- static void syncobj_wait_syncobj_func(struct drm_syncobj *syncobj,
- 				      struct syncobj_wait_entry *wait);
- 
-@@ -984,7 +995,7 @@ static signed long drm_syncobj_array_wait_timeout(struct drm_syncobj **syncobjs,
- 		     DRM_SYNCOBJ_WAIT_FLAGS_WAIT_AVAILABLE))
- 		lockdep_assert_none_held_once();
- 
--	points = kmalloc_array(count, sizeof(*points), GFP_KERNEL);
-+	points = kvmalloc_array(count, sizeof(*points), GFP_KERNEL);
- 	if (points == NULL)
- 		return -ENOMEM;
- 
-@@ -997,7 +1008,7 @@ static signed long drm_syncobj_array_wait_timeout(struct drm_syncobj **syncobjs,
- 		goto err_free_points;
- 	}
- 
--	entries = kcalloc(count, sizeof(*entries), GFP_KERNEL);
-+	entries = kvcalloc(count, sizeof(*entries), GFP_KERNEL);
- 	if (!entries) {
- 		timeout = -ENOMEM;
- 		goto err_free_points;
-@@ -1109,10 +1120,10 @@ static signed long drm_syncobj_array_wait_timeout(struct drm_syncobj **syncobjs,
- 						  &entries[i].fence_cb);
- 		dma_fence_put(entries[i].fence);
- 	}
--	kfree(entries);
-+	kvfree(entries);
- 
- err_free_points:
--	kfree(points);
-+	kvfree(points);
- 
- 	return timeout;
- }
-@@ -1192,7 +1203,10 @@ static int drm_syncobj_array_find(struct drm_file *file_private,
- 	struct drm_syncobj **syncobjs;
- 	int ret;
- 
--	handles = kmalloc_array(count_handles, sizeof(*handles), GFP_KERNEL);
-+	if (count_handles > DRM_SYNCOBJ_MAX_HANDLES)
-+		return -EINVAL;
++	if (old_dc_plane_state && old_dc_plane_state != dc_plane_state &&
++	    old_plane_state->crtc == new_plane_state->crtc)
++		dc_plane_state->time = old_dc_plane_state->time;
++}
 +
-+	handles = kvmalloc_array(count_handles, sizeof(*handles), GFP_KERNEL);
- 	if (handles == NULL)
- 		return -ENOMEM;
+ static void amdgpu_dm_commit_planes(struct drm_atomic_state *state,
+ 				    struct dc_state *dc_state,
+ 				    struct drm_device *dev,
+@@ -7964,6 +7983,9 @@ static void amdgpu_dm_commit_planes(struct drm_atomic_state *state,
+ 		if (!dc_plane)
+ 			continue;
  
-@@ -1202,7 +1216,7 @@ static int drm_syncobj_array_find(struct drm_file *file_private,
- 		goto err_free_handles;
- 	}
- 
--	syncobjs = kmalloc_array(count_handles, sizeof(*syncobjs), GFP_KERNEL);
-+	syncobjs = kvmalloc_array(count_handles, sizeof(*syncobjs), GFP_KERNEL);
- 	if (syncobjs == NULL) {
- 		ret = -ENOMEM;
- 		goto err_free_handles;
-@@ -1216,16 +1230,16 @@ static int drm_syncobj_array_find(struct drm_file *file_private,
- 		}
- 	}
- 
--	kfree(handles);
-+	kvfree(handles);
- 	*syncobjs_out = syncobjs;
- 	return 0;
- 
- err_put_syncobjs:
- 	while (i-- > 0)
- 		drm_syncobj_put(syncobjs[i]);
--	kfree(syncobjs);
-+	kvfree(syncobjs);
- err_free_handles:
--	kfree(handles);
-+	kvfree(handles);
- 
- 	return ret;
- }
-@@ -1237,7 +1251,7 @@ static void drm_syncobj_array_free(struct drm_syncobj **syncobjs,
- 
- 	for (i = 0; i < count; i++)
- 		drm_syncobj_put(syncobjs[i]);
--	kfree(syncobjs);
-+	kvfree(syncobjs);
- }
- 
- int
-@@ -1404,8 +1418,8 @@ drm_syncobj_timeline_signal_ioctl(struct drm_device *dev, void *data,
- 	if (ret < 0)
- 		return ret;
- 
--	points = kmalloc_array(args->count_handles, sizeof(*points),
--			       GFP_KERNEL);
-+	points = kvmalloc_array(args->count_handles, sizeof(*points),
-+				GFP_KERNEL);
- 	if (!points) {
- 		ret = -ENOMEM;
- 		goto out;
-@@ -1418,7 +1432,8 @@ drm_syncobj_timeline_signal_ioctl(struct drm_device *dev, void *data,
- 		goto err_points;
- 	}
- 
--	chains = kmalloc_array(args->count_handles, sizeof(void *), GFP_KERNEL);
-+	chains = kvmalloc_array(args->count_handles, sizeof(void *),
-+			       GFP_KERNEL);
- 	if (!chains) {
- 		ret = -ENOMEM;
- 		goto err_points;
-@@ -1441,9 +1456,9 @@ drm_syncobj_timeline_signal_ioctl(struct drm_device *dev, void *data,
- 		dma_fence_put(fence);
- 	}
- err_chains:
--	kfree(chains);
-+	kvfree(chains);
- err_points:
--	kfree(points);
-+	kvfree(points);
- out:
- 	drm_syncobj_array_free(syncobjs, args->count_handles);
- 
++		dm_plane_inherit_flip_time(dc_plane, old_plane_state,
++					   new_plane_state);
++
+ 		bundle->surface_updates[planes_count].surface = dc_plane;
+ 		if (new_pcrtc_state->color_mgmt_changed) {
+ 			bundle->surface_updates[planes_count].gamma = dc_plane->gamma_correction;
 -- 
 2.53.0
 
