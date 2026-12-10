@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916237;
-	b=Rz1j253rc5KPkgIBf3u87j8Cr8SfnKRzPDsDI81y0FkoMT71HzRr3US5OEMY9pwWHmU+
-	 n6wLafTWDWPPIhO6x8U20BsWzauIxPTXy5ZyRDCVMskDbZSNNjQQ4MMfbEGhY/LBBjI9j
-	 oQTrPmBgaizGJ2usapa75GkVYrzkffOajMThtnPSEPKWD02SMIFgoddG7FFyrTJ8+YxdZ
-	 89GRGVq0HWMJu3n7l4Pt1HdK9LrQw8Cm3Gd5dw84CpgsTWZkSp7rsj+VkoYyzwa0v10GE
-	 +RhP1ujtP3NAu9txrqDz01Z2OcjD5AetVHOjfFnwnivRRRiAvWEJwereuTckYUNd3bg==
+	t=1796916240;
+	b=CE+O0McH0rxKRL26HDpeGSDUj62hRQ+KtZRil3x2OLJwMAectuAqXUbajEJHnqB78aGR
+	 mzpzVhSt9opUftTI4Rg3E0asZD/R1+jsdVQ3NSU3h0Ej3WuNuQZkrYOARn+pUlpsV1RO2
+	 h5YgNDhy9xXjuBpz3xd2RdkYRFwf1oy/wB2/kbOME7En/EHyNN35dnGZWWTL0mfSpUZaz
+	 WBsGjO+N++noCbCd/I04VQ9eLh4QbNRe/JDJqipBxjXDsaKbirMx4Zh+LfUbV3yqNQODa
+	 Q2nAfEFPHFPRvK3CniUmbWZgb9OnTi6g0mXNSxlJTBaNhtkoNsUOUgiKMdmZ8ZA/vAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916237;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916240;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=eidcO89lVWjhFQCeEWs1LRnPwkDHfGWP1++2PCgol58=;
-	b=bMi5HouYtUyXlp5vpLMXG8pHlspEMMMmA9vDEGO0IwVnG0puS3wyQD88dkfL5hvsM3x/
-	 osM1YLK00RZkPrXBsEyycJ3IxHmpvo2VufAbPS8AWK5lsjNeOEX3vO5iKnVjs9uv1dMjS
-	 ylk7WXrcwp8f6vpXcvH+hAQUQXqv3EgxgPEZnJ4p5E1/geqzMZ+j0SbzdZYLlZ1o74Y0O
-	 v2Le60obQcsGKacMfTcUh95HyyjG0Cx0r3L8SwsE7usQ7MZTaF72C3dQNQIHdJa6V3Gqt
-	 OI1rLli03y+lo5ihgJ0eG0QkeKJWFWvJKxftYlvtBBQK4TSqz34f/3xu714xQE9gAdA==
+	bh=qZ8qHCwOUbw0LPrsBpKYewrgCG8y5s1J16zarxXC7dc=;
+	b=e5YWZflWzG8DEze+7toG6bAd0gY9PjoGcLclr5KyqwmShoGBJau3WUEfJvnzTkCbwY92
+	 dEA3yowjb71/grY6HPFCVv6eePCioRyFV3ksPhmuZLEWUCilTH2aU9M5ierrngx1UQBKU
+	 zk8+xds+z2rSXK5AKa43DxnFEcxO3SRtpY+qGd9ZF8VPoLXFOviLjaxJmIDZd5ptW1xQe
+	 3jCIDZtGZ/vPOfZiEmXoCbBwtX5xB5dG/oujHHOcZg5ZbrYgdarWFshdsVmBuRVaKehUL
+	 VtcpzZHMp7zpQK8hy0ZtHOOagZ+ZBEoHTMC7zkPviR12jtxDvhrl6EhaBodicPeNnVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=x3e+Tir3;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YukkpdxX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F0B3606A31D;
-	Thu, 10 Dec 2026 15:23:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19FA8606A31A;
+	Thu, 10 Dec 2026 15:24:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=x3e+Tir3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 71CC71F0092B;
-	Thu, 10 Dec 2026 15:23:56 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YukkpdxX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6532A1F00936;
+	Thu, 10 Dec 2026 15:23:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916237;
-	bh=eidcO89lVWjhFQCeEWs1LRnPwkDHfGWP1++2PCgol58=;
+	s=korg; t=1796916239;
+	bh=qZ8qHCwOUbw0LPrsBpKYewrgCG8y5s1J16zarxXC7dc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=x3e+Tir3bhaUcpjF5bfGagU7nkFxrcZkCnMQrlMySX7MlC3jj/ySUFnvS0PSuJW8G
-	 P5EHUi/NgcTQRKcRfX1zzrddLfbkn0CXKt6Zb6RdiasabPjNl2F4PgacstkqAiM2fb
-	 tXdznPYhKHgWC58WhFFF7ZesWCjbc/OE3eWmN7u0=
+	b=YukkpdxXQBSSFmzzCK3vDTP0oghY/L6o8Mmw6dQQUu7vvNF+AuYlzQUxG5dIoSLBg
+	 bCTSRh7tW5qS/CRLhHBbPlaF5K/+YEDBloAEtqL7GDE5aflhcNRVNDCnR6wRZrN2Fl
+	 SFezbXHb3KzjLfPwp8CEswMPYVy154irOWrTnkmg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Yunye Zhao <yunye.zhao@linux.alibaba.com>,
-	Stefan Hajnoczi <stefanha@redhat.com>,
-	Jens Axboe <axboe@kernel.dk>,
+	Orgad Shaneh <orgads@gmail.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 270/502] virtio_blk: freeze the virtqueue layout at probe time
-Date: Thu, 10 Dec 2026 14:36:58 +0100
-Message-ID: <20261210134030.351420105@linuxfoundation.org>
+Subject: [PATCH 6.6 306/502] net: mana: fix XDP_REDIRECT of pre-allocated RX buffers
+Date: Thu, 10 Dec 2026 14:37:34 +0100
+Message-ID: <20261210134031.292688127@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -69,133 +68,142 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yunye Zhao <yunye.zhao@linux.alibaba.com>
+From: Orgad Shaneh <orgads@gmail.com>
 
-[ Upstream commit d53c1a12ff1cfdb12770ddcfdf5603915d0ba0d8 ]
+[ Upstream commit 67869597fab06abaa5b977cb7004532269fc960b ]
 
-init_vq() reads the writable num_request_queues and poll_queues module
-parameters both at probe and when recreating virtqueues after suspend
-or reset. However, virtio-blk does not update the blk-mq hardware queue
-count or queue maps on restore.
+mana_pre_alloc_rxbufs() fills the RX rings with plain pages from
+dev_alloc_pages() (from_pool == false), but the rxq is registered with
+MEM_TYPE_PAGE_POOL and mana_run_xdp() builds every xdp_buff with that
+rxq info. mana_rx_skb() frees a !from_pool buffer correctly on
+XDP_PASS, XDP_TX and XDP_DROP, but a redirected buffer is freed through
+its memory model: __xdp_return() hands the plain page to
+page_pool_put_full_netmem(). This triggers the WARN in
+include/net/page_pool/helpers.h, breaks the page refcount, RX refills
+fail and the queue stops receiving.
 
-Increasing poll_queues can therefore remove the completion callback
-from a virtqueue still used for interrupt-driven I/O, leaving requests
-uncompleted. Reducing the effective request queue count through
-num_request_queues can instead leave existing hardware contexts
-indexing beyond the reallocated vblk->vqs array.
+The pre-allocated buffers fill the whole ring of every rxq created by
+an MTU change, by ethtool -L / -G and, since
+commit 730ff06d3f5c ("net: mana: Use page pool fragments for RX buffers
+instead of full pages to improve memory efficiency."), by every XDP
+attach and detach. So on current kernels the first ring of redirected
+packets after attaching an XDP program always hits this.
 
-Determine the virtqueue count and the split between interrupt-driven
-and polling queues once at probe, and reuse this layout when
-recreating the virtqueues. Changes to these module parameters then
-affect only subsequently probed devices.
+Reproduced on 7.2.11, and on 6.12.113 after ethtool -L, on an Azure
+MANA VF: an XDP program that redirects UDP to an XSKMAP with an AF_XDP
+socket in copy mode gives WARNINGs at __xdp_return+0x249 (stack
+__xsk_map_redirect, xdp_do_redirect, mana_run_xdp, mana_poll), then
+the queue stops.
 
-Fixes: 0989c41bed96 ("virtio-blk: add num_request_queues module parameter")
-Signed-off-by: Yunye Zhao <yunye.zhao@linux.alibaba.com>
-Reviewed-by: Stefan Hajnoczi <stefanha@redhat.com>
-Link: https://patch.msgid.link/20261102133740.88919-1-yunye.zhao@linux.alibaba.com
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
-[ sashal: Replaced struct virtqueue_info with separate callback and name arrays in init_vq(). ]
+Give each rxq a second xdp_rxq_info registered with
+MEM_TYPE_PAGE_SHARED, the model these buffers had before the page pool
+was added, and use it for buffers that are not from the pool. Those
+buffers are already DMA-unmapped by mana_refill_rx_oob() before XDP
+runs, and page_frag_free() frees them whatever their order. Allocating
+the pre-allocated buffers from the page pool instead would need the
+pools to exist before the rxqs and to outlive them, a much larger
+change.
+
+Found, fixed and tested with an AI coding assistant (Claude Code).
+
+Fixes: b1d13f7a3b53 ("net: mana: Add page pool for RX buffers")
+Signed-off-by: Orgad Shaneh <orgads@gmail.com>
+Link: https://patch.msgid.link/20261102064324.806414-1-orgads@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+[ sashal: Adjusted the patch context to preserve the existing xdp_prepare_buff() arguments and place shared-memory registration immediately before napi_enable(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/block/virtio_blk.c | 61 ++++++++++++++++++++------------------
- 1 file changed, 32 insertions(+), 29 deletions(-)
+ drivers/net/ethernet/microsoft/mana/mana_bpf.c |  9 +++++++--
+ drivers/net/ethernet/microsoft/mana/mana_en.c  | 11 ++++++++++-
+ include/net/mana/mana.h                        |  5 ++++-
+ 3 files changed, 21 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/block/virtio_blk.c b/drivers/block/virtio_blk.c
-index ed0130513a6af..3cf5a887e110a 100644
---- a/drivers/block/virtio_blk.c
-+++ b/drivers/block/virtio_blk.c
-@@ -1028,37 +1028,11 @@ static int init_vq(struct virtio_blk *vblk)
- 	vq_callback_t **callbacks;
- 	const char **names;
- 	struct virtqueue **vqs;
--	unsigned short num_vqs;
--	unsigned short num_poll_vqs;
-+	unsigned short num_vqs = vblk->num_vqs;
-+	unsigned short num_poll_vqs = vblk->io_queues[HCTX_TYPE_POLL];
- 	struct virtio_device *vdev = vblk->vdev;
- 	struct irq_affinity desc = { 0, };
+diff --git a/drivers/net/ethernet/microsoft/mana/mana_bpf.c b/drivers/net/ethernet/microsoft/mana/mana_bpf.c
+index 23b1521c0df96..a5df96db37727 100644
+--- a/drivers/net/ethernet/microsoft/mana/mana_bpf.c
++++ b/drivers/net/ethernet/microsoft/mana/mana_bpf.c
+@@ -78,7 +78,8 @@ int mana_xdp_xmit(struct net_device *ndev, int n, struct xdp_frame **frames,
+ }
  
--	err = virtio_cread_feature(vdev, VIRTIO_BLK_F_MQ,
--				   struct virtio_blk_config, num_queues,
--				   &num_vqs);
--	if (err)
--		num_vqs = 1;
--
--	if (!err && !num_vqs) {
--		dev_err(&vdev->dev, "MQ advertised but zero queues reported\n");
--		return -EINVAL;
--	}
--
--	num_vqs = min_t(unsigned int,
--			min_not_zero(num_request_queues, nr_cpu_ids),
--			num_vqs);
--
--	num_poll_vqs = min_t(unsigned int, poll_queues, num_vqs - 1);
--
--	vblk->io_queues[HCTX_TYPE_DEFAULT] = num_vqs - num_poll_vqs;
--	vblk->io_queues[HCTX_TYPE_READ] = 0;
--	vblk->io_queues[HCTX_TYPE_POLL] = num_poll_vqs;
--
--	dev_info(&vdev->dev, "%d/%d/%d default/read/poll queues\n",
--				vblk->io_queues[HCTX_TYPE_DEFAULT],
--				vblk->io_queues[HCTX_TYPE_READ],
--				vblk->io_queues[HCTX_TYPE_POLL]);
--
- 	vblk->vqs = kmalloc_array(num_vqs, sizeof(*vblk->vqs), GFP_KERNEL);
- 	if (!vblk->vqs)
- 		return -ENOMEM;
-@@ -1116,7 +1090,6 @@ static int init_vq(struct virtio_blk *vblk)
- 		spin_lock_init(&vblk->vqs[i].lock);
- 		vblk->vqs[i].vq = vqs[i];
+ u32 mana_run_xdp(struct net_device *ndev, struct mana_rxq *rxq,
+-		 struct xdp_buff *xdp, void *buf_va, uint pkt_len)
++		 struct xdp_buff *xdp, void *buf_va, bool from_pool,
++		 uint pkt_len)
+ {
+ 	struct mana_stats_rx *rx_stats;
+ 	struct bpf_prog *prog;
+@@ -90,7 +91,11 @@ u32 mana_run_xdp(struct net_device *ndev, struct mana_rxq *rxq,
+ 	if (!prog)
+ 		goto out;
+ 
+-	xdp_init_buff(xdp, PAGE_SIZE, &rxq->xdp_rxq);
++	/* A redirected buffer is freed by its memory model, so a buffer not
++	 * from the page pool must not claim MEM_TYPE_PAGE_POOL.
++	 */
++	xdp_init_buff(xdp, PAGE_SIZE,
++		      from_pool ? &rxq->xdp_rxq : &rxq->xdp_rxq_shared);
+ 	xdp_prepare_buff(xdp, buf_va, XDP_PACKET_HEADROOM, pkt_len, false);
+ 
+ 	act = bpf_prog_run_xdp(prog, xdp);
+diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/net/ethernet/microsoft/mana/mana_en.c
+index befbc66e60e1b..944abb80cf639 100644
+--- a/drivers/net/ethernet/microsoft/mana/mana_en.c
++++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
+@@ -1532,7 +1532,7 @@ static void mana_rx_skb(void *buf_va, bool from_pool,
+ 		return;
  	}
--	vblk->num_vqs = num_vqs;
  
- out:
- 	kfree(vqs);
-@@ -1343,6 +1316,7 @@ static int virtblk_probe(struct virtio_device *vdev)
- 	u16 min_io_size;
- 	u8 physical_block_exp, alignment_offset;
- 	unsigned int queue_depth;
-+	unsigned short num_vqs, num_poll_vqs;
- 	size_t max_dma_size;
+-	act = mana_run_xdp(ndev, rxq, &xdp, buf_va, pkt_len);
++	act = mana_run_xdp(ndev, rxq, &xdp, buf_va, from_pool, pkt_len);
  
- 	if (!vdev->config->get) {
-@@ -1382,6 +1356,35 @@ static int virtblk_probe(struct virtio_device *vdev)
+ 	if (act == XDP_REDIRECT && !rxq->xdp_rc)
+ 		return;
+@@ -2053,6 +2053,9 @@ static void mana_destroy_rxq(struct mana_port_context *apc,
+ 	if (xdp_rxq_info_is_reg(&rxq->xdp_rxq))
+ 		xdp_rxq_info_unreg(&rxq->xdp_rxq);
  
- 	INIT_WORK(&vblk->config_work, virtblk_config_changed_work);
++	if (xdp_rxq_info_is_reg(&rxq->xdp_rxq_shared))
++		xdp_rxq_info_unreg(&rxq->xdp_rxq_shared);
++
+ 	if (rxq->rxobj != INVALID_MANA_HANDLE)
+ 		mana_destroy_wq_obj(apc, GDMA_RQ, rxq->rxobj);
  
-+	/* Keep the queue layout unchanged for the lifetime of the tag set. */
-+	err = virtio_cread_feature(vdev, VIRTIO_BLK_F_MQ,
-+				   struct virtio_blk_config, num_queues,
-+				   &num_vqs);
-+	if (err)
-+		num_vqs = 1;
+@@ -2309,6 +2312,12 @@ static struct mana_rxq *mana_create_rxq(struct mana_port_context *apc,
+ 	WARN_ON(xdp_rxq_info_reg_mem_model(&rxq->xdp_rxq, MEM_TYPE_PAGE_POOL,
+ 					   rxq->page_pool));
+ 
++	/* The pre-allocated buffers (mana_pre_alloc_rxbufs) are plain pages */
++	WARN_ON(xdp_rxq_info_reg(&rxq->xdp_rxq_shared, ndev, rxq_idx,
++				 cq->napi.napi_id));
++	WARN_ON(xdp_rxq_info_reg_mem_model(&rxq->xdp_rxq_shared,
++					   MEM_TYPE_PAGE_SHARED, NULL));
 +
-+	if (!err && !num_vqs) {
-+		dev_err(&vdev->dev, "MQ advertised but zero queues reported\n");
-+		err = -EINVAL;
-+		goto out_free_vblk;
-+	}
-+
-+	num_vqs = min_t(unsigned int,
-+			min_not_zero(num_request_queues, nr_cpu_ids),
-+			num_vqs);
-+
-+	num_poll_vqs = min_t(unsigned int, poll_queues, num_vqs - 1);
-+
-+	vblk->num_vqs = num_vqs;
-+	vblk->io_queues[HCTX_TYPE_DEFAULT] = num_vqs - num_poll_vqs;
-+	vblk->io_queues[HCTX_TYPE_READ] = 0;
-+	vblk->io_queues[HCTX_TYPE_POLL] = num_poll_vqs;
-+
-+	dev_info(&vdev->dev, "%d/%d/%d default/read/poll queues\n",
-+				vblk->io_queues[HCTX_TYPE_DEFAULT],
-+				vblk->io_queues[HCTX_TYPE_READ],
-+				vblk->io_queues[HCTX_TYPE_POLL]);
-+
- 	err = init_vq(vblk);
- 	if (err)
- 		goto out_free_vblk;
+ 	napi_enable(&cq->napi);
+ 
+ 	mana_gd_ring_cq(cq->gdma_cq, SET_ARM_BIT);
+diff --git a/include/net/mana/mana.h b/include/net/mana/mana.h
+index d716771a7262c..28344e2705a97 100644
+--- a/include/net/mana/mana.h
++++ b/include/net/mana/mana.h
+@@ -333,6 +333,8 @@ struct mana_rxq {
+ 
+ 	struct bpf_prog __rcu *bpf_prog;
+ 	struct xdp_rxq_info xdp_rxq;
++	/* For buffers not from the page pool (from_pool == false) */
++	struct xdp_rxq_info xdp_rxq_shared;
+ 	void *xdp_save_va; /* for reusing */
+ 	bool xdp_flush;
+ 	int xdp_rc; /* XDP redirect return code */
+@@ -450,7 +452,8 @@ void mana_xdp_tx(struct sk_buff *skb, struct net_device *ndev);
+ int mana_xdp_xmit(struct net_device *ndev, int n, struct xdp_frame **frames,
+ 		  u32 flags);
+ u32 mana_run_xdp(struct net_device *ndev, struct mana_rxq *rxq,
+-		 struct xdp_buff *xdp, void *buf_va, uint pkt_len);
++		 struct xdp_buff *xdp, void *buf_va, bool from_pool,
++		 uint pkt_len);
+ struct bpf_prog *mana_xdp_get(struct mana_port_context *apc);
+ void mana_chn_setxdp(struct mana_port_context *apc, struct bpf_prog *prog);
+ int mana_bpf(struct net_device *ndev, struct netdev_bpf *bpf);
 -- 
 2.53.0
 
