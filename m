@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910600;
-	b=EowHhceS5Zaz6HbJhmJ73pdBjlHVVNMBQttqY5gzEViXtFeUiZvnu0+X9FiAoqK1X8SH
-	 z2zsUCn76Ajry9tM+ZyR10YK44tcJqPHaONLICpq5pzDioFdck9KrGGi7sGl6wCyFhYO6
-	 n8FJL883p/LYsHTstchfw46RczC4QlUFdNJDX2EQE/rRfAiJDjAkx8ux93+AykA5jm8Jf
-	 2VCoixpESnazndjI6VqINQ0/og7kGKG3K7+8rRsDVUAeVLYVdMl2lBR3AYFh6/XbcVS7p
-	 Z4tTHZpx2nScjOU0Qt3jm/0gvlm5INCE7CNyblf7y2yukyVNkDIXzFxzXQP5WaTwetg==
+	t=1796910603;
+	b=qzH+i+ebsS/4XDn4SDm5zkRp/DwxQiO5ms1TNw+m29PcbEfnNn/A36WCHkJwKbMYFJBT
+	 cZH2N5Yzwoe5BCxrh6bhSPa46h2tZHOjaEKHTUJBgpSozjOKvWU9VSzPytF+MyLM8qjz7
+	 BLAqvjI7Roy5MLc1rK5a4fXWSZi8qwtj0T1LRJ77/058s4ejbz1u4Wo0tHv6Qvn4i4sS9
+	 3detyOrXeUnpMmO7OapZ8D4DlsgYO6737BahjXYxVjaONiUoPVk7TOVPQdnEWxbchQaZM
+	 5uHNkx+YA+AQY5j4jBODu2w+3Ni2eIMDqA/2nUUPn1oxek1q27Pqzr3DSLUPa3a6iVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910600;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910603;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=IRzxYQK+q/+CsmusgH3HU7x9k67mEo1Ha0uNlZEdAvw=;
-	b=dnZBKli0mfGZdkpEgFCIhW2qr0VmHy97bUwrug0Fp0MAWH5zBKYUfCODkhVWC6BowzRX
-	 pnyrF3nOTwZt/v3C/jGtzIbLsTRv/PYkKKiK4N8Gp64ovPnivL4az5tX/5a7O4PprPrUI
-	 sbMbNjhXo2/u0/9L8+YadrFSvRneFPw7vQ3B1QA5BkGM2ZgBRxGgAjMJAZftjadR4cPa/
-	 kCkjORN0UgZheRalUESBgXowN+ZiZcKHAAyAgwmXz89VIL0tsZi5OXpBhgQSv+M/H7T9b
-	 m7JkAM1zZoupJFow6n6ZRtkGt3M4BRGIrr+k31VnOfxSMXD/4yGDB6a1Tg1Imwd8keQ==
+	bh=4+2u/oYVRi9dNF8j9JCWkxkMIfZKqS1aFiuZGdAUNdQ=;
+	b=G3gNebym9Li8sjko8v05SIWfC7+KXWBc7gLZIIqQ3ewlunHjDj5lM6fm9fFzed0aPeFp
+	 eRFhRh8TNtuyxjZcnj5LAgOH/u64PY67sNEcFw2Rt0usK5/sg6SUTXVbmiJJpS66dDfI6
+	 IgQ6wlJJCougkAiLEPdFfQ0gUa8RhrGAPSOTMLuyaWZveReG1zhFR4zrM3FJWUc0HbNld
+	 wUYxyJLKF3FzK8+RnBdLk3fZfh79LPvObWXJOjnnBubGSm5PuUz8bpaS+iSue8jnWAET+
+	 eIjZxo97zHCk+v2wF3hSfAgXGH2CqrXhffWqYEQ5y390zKlqr0B0UM18s+kf761Plvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VpUMrKnb;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RKqrUGAn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C9A2606A325;
-	Thu, 10 Dec 2026 13:50:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63FCD606A31A;
+	Thu, 10 Dec 2026 13:50:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VpUMrKnb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BEC601F0092B;
-	Thu, 10 Dec 2026 13:49:59 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RKqrUGAn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 911DB1F00936;
+	Thu, 10 Dec 2026 13:50:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910600;
-	bh=IRzxYQK+q/+CsmusgH3HU7x9k67mEo1Ha0uNlZEdAvw=;
+	s=korg; t=1796910602;
+	bh=4+2u/oYVRi9dNF8j9JCWkxkMIfZKqS1aFiuZGdAUNdQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VpUMrKnbAmfYExAe7T92YymUc2XrG9HJA9/Bq/lVP6P4/Nw7soane8jrl9LKy4apY
-	 iwtYGX76bMw14ap9P3A5DNOo277JR/kj9nU79ZmkqCl+gBLzOJiEJM/hEtNmy5rgI1
-	 qF+PKihusHy5LovAXkCY86wMzuRAJihRpn8/Peuw=
+	b=RKqrUGAnPxXykr8E2W6lPpGjVOL271Eh2zrJVvvQtuPedJRxkFiWPaI42rcYO8iH3
+	 MwGLazHiKQjvKkQb5SZCoKpeuje2yNnIZZZ4lLcis0oxCYqhI17ycbsQ/WWFLIxOz6
+	 HP5LRl/ZO0VdhoFpMdjfccc6S2lxa6ROzLGY1z04=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Luca Leonardo Scorcia <l.scorcia@gmail.com>,
+	zoan37 <agentzoan@gmail.com>,
 	CK Hu <ck.hu@mediatek.com>,
 	Chun-Kuang Hu <chunkuang.hu@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 171/509] drm/mediatek: mtk_hdmi: Improve the secure output bit toggle
-Date: Thu, 10 Dec 2026 14:35:18 +0100
-Message-ID: <20261210134027.894068859@linuxfoundation.org>
+Subject: [PATCH 7.3 172/509] drm/mediatek: mtk_crtc: Look up connector routes in the CRTCs own mmsys
+Date: Thu, 10 Dec 2026 14:35:19 +0100
+Message-ID: <20261210134027.922358653@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -69,53 +69,75 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Luca Leonardo Scorcia <l.scorcia@gmail.com>
+From: zoan37 <agentzoan@gmail.com>
 
-[ Upstream commit 0a4563eb3437035095ab01f07dff1c1a7c553e85 ]
+[ Upstream commit a333fa9ddbfc1b716c84de448b0ad7abd32c7cc5 ]
 
-The secure output control bit toggle for mt2701/mt8167 currently sets
-bit 0 (DEEP_COLOR_EN), 1-2 (DEEP_COLOR_MODE), 15 (HDMI_PSECUR_EN) and 31
-(HDMI_PCLK_FREE_RUN_EN) in the same operation, but only bit 15 is actually
-controlling the HDMI_PSECUR_EN bit, the rest of them are already being set
-in separate operations later. Add a define for bit 15 and clean up the bit
-update operation.
+mtk_crtc_update_output() finds the private data of the display
+controller (mmsys) that a CRTC belongs to with
 
-Fixes: 0fc721b2968e ("drm/mediatek: add hdmi driver for MT2701 and MT7623")
-Signed-off-by: Luca Leonardo Scorcia <l.scorcia@gmail.com>
+  priv->all_drm_private[drm_crtc_index(crtc)]
+
+but all_drm_private[] has one entry per mmsys (mmsys_dev_num entries),
+not one per CRTC. mtk_crtc_create() gets the right entry from its
+priv_data_index argument, and the two only agree when every mmsys
+drives exactly one CRTC and the CRTCs are created in mmsys order.
+
+When a CRTC with connector routes sits on an mmsys that drives more
+than one CRTC, the lookup reads past the end of all_drm_private[] (or
+picks another mmsys' data), and the route component taken from that
+data's ddp_comp[] array is bogus. On an MT8189 board with connector
+routes on the external display path (CRTC 1 on the only mmsys), the
+first HDMI hotplug oopsed in the compositor's atomic commit.
+
+With the route tables currently in the tree (only MT8188 VDOSYS0, whose
+main path is always CRTC 0 and all_drm_private[0]) the two indices
+happen to match, so nothing in-tree hits this yet. It triggers as soon
+as routes are used on a path that is not the first CRTC of the first
+mmsys.
+
+Remember the mmsys private data mtk_crtc_create() used for the CRTC and
+use it in mtk_crtc_update_output().
+
+Fixes: 01389b324c97 ("drm/mediatek: Add connector dynamic selection capability")
+Signed-off-by: zoan37 <agentzoan@gmail.com>
 Reviewed-by: CK Hu <ck.hu@mediatek.com>
-Link: https://patchwork.kernel.org/project/linux-mediatek/patch/20261010115539.9237-7-l.scorcia@gmail.com/
+Link: https://patchwork.kernel.org/project/linux-mediatek/patch/20261011004248.1117649-2-agentzoan@gmail.com/
 Signed-off-by: Chun-Kuang Hu <chunkuang.hu@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/mediatek/mtk_hdmi.c      | 2 +-
- drivers/gpu/drm/mediatek/mtk_hdmi_regs.h | 1 +
- 2 files changed, 2 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/mediatek/mtk_crtc.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/mediatek/mtk_hdmi.c b/drivers/gpu/drm/mediatek/mtk_hdmi.c
-index 9896eaf81e7eb..781177a1f190f 100644
---- a/drivers/gpu/drm/mediatek/mtk_hdmi.c
-+++ b/drivers/gpu/drm/mediatek/mtk_hdmi.c
-@@ -63,7 +63,7 @@ static void mtk_hdmi_hw_make_reg_writable(struct mtk_hdmi *hdmi, bool enable)
- 	if (hdmi->conf && hdmi->conf->tz_disabled)
- 		regmap_update_bits(hdmi->sys_regmap,
- 				   hdmi->sys_offset + HDMI_SYS_CFG20,
--				   0x80008005, enable ? 0x80000005 : 0x8000);
-+				   HDMI_PSECUR_EN, enable ? 0 : HDMI_PSECUR_EN);
- 	else
- 		arm_smccc_smc(MTK_SIP_SET_AUTHORIZED_SECURE_REG, 0x14000904,
- 			      0x80000000, 0, 0, 0, 0, 0, &res);
-diff --git a/drivers/gpu/drm/mediatek/mtk_hdmi_regs.h b/drivers/gpu/drm/mediatek/mtk_hdmi_regs.h
-index 2050ba45b23aa..e0c35277c5534 100644
---- a/drivers/gpu/drm/mediatek/mtk_hdmi_regs.h
-+++ b/drivers/gpu/drm/mediatek/mtk_hdmi_regs.h
-@@ -219,6 +219,7 @@
- #define DEEP_COLOR_EN			BIT(0)
- #define HDMI_AUDIO_TEST_SEL		BIT(8)
- #define HDMI2P0_EN			BIT(11)
-+#define HDMI_PSECUR_EN			BIT(15)
- #define HDMI_OUT_FIFO_EN		BIT(16)
- #define HDMI_OUT_FIFO_CLK_INV		BIT(17)
- #define MHL_MODE_ON			BIT(28)
+diff --git a/drivers/gpu/drm/mediatek/mtk_crtc.c b/drivers/gpu/drm/mediatek/mtk_crtc.c
+index 97e3ff412e6ee..394622b695faf 100644
+--- a/drivers/gpu/drm/mediatek/mtk_crtc.c
++++ b/drivers/gpu/drm/mediatek/mtk_crtc.c
+@@ -59,6 +59,7 @@ struct mtk_crtc {
+ #endif
+ 
+ 	struct device			*mmsys_dev;
++	struct mtk_drm_private		*mmsys_priv;
+ 	struct device			*dma_dev;
+ 	struct mtk_mutex		*mutex;
+ 	unsigned int			ddp_comp_nr;
+@@ -698,7 +699,7 @@ static void mtk_crtc_update_output(struct drm_crtc *crtc,
+ 	if (!mtk_crtc->num_conn_routes)
+ 		return;
+ 
+-	priv = ((struct mtk_drm_private *)crtc->dev->dev_private)->all_drm_private[crtc_index];
++	priv = mtk_crtc->mmsys_priv;
+ 	dev = priv->dev;
+ 
+ 	dev_dbg(dev, "connector change:%d, encoder mask:0x%x for crtc:%d\n",
+@@ -1057,6 +1058,7 @@ int mtk_crtc_create(struct drm_device *drm_dev, const unsigned int *path,
+ 
+ 	mtk_crtc->ddp_comp_nr = path_len;
+ 	mtk_crtc->mmsys_dev = priv->mmsys_dev;
++	mtk_crtc->mmsys_priv = priv;
+ 
+ 	mtk_crtc->mutex = mtk_mutex_get(priv->mutex_dev);
+ 	if (IS_ERR(mtk_crtc->mutex)) {
 -- 
 2.53.0
 
