@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916988;
-	b=NL31Nwdf0Do5UiTtfalLzziZEiJeoy10lGKQTgNX1rCrgyUpJ4RsLhMWXESQ2O5YuOq6
-	 qJGoGqHH3wIYoove30b2ocpPvffVGmefWGUzZw6+lVWiOCVKnCrrKVxS6uWMjs9DCVLKj
-	 oCV+UgQwcyExAvOWYFq7opPcHSnhIJfN/pEcuwCp1ZuobQoa/eXgQVj4yGbOSLUmJKubA
-	 rH540OMA8KDIeNDdPf5+p5Rn/v2rMa1Eet97FA0NsJ1gveybo80+ADNM6doiZnuJCd04J
-	 i32bvKTUA/lIP4lyURDWgEguDGD0CqCj1gt5uVJUSSmZGtD95XyumVbTW3rI8hBIgUw==
+	t=1796916991;
+	b=blRbM1oDy3IA/c4hY+Aun+xz46Cb3yaSLFeeYJT2O+AYoH0MdDBsWQEmcweWsj58CIkL
+	 mvnlNZ4uqmHSW6yjZCh0H7kDXv4GnLPUI5uvV+cmWMSvimX627YFa82c+bUU3hjdUe3bk
+	 9TXdKL5oPvGqqIDzvXCj8LZfhIfhdLcjAwbauF/vmHhvJJvOfw0UxiAqZqt5usU89M30R
+	 MIZlOCxBSV/qeqhHYNrqPKzPlMlLIaX0UiO75vy+Gw+ChHmTladal1dcX8c2nPPDcdWVy
+	 qSwXa5QaPT1F+uGcTYbj+XiKVdHs6uPSR1SmOg43rzsd/856HH8kDjxsuoqyT6AWo+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916988;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916991;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=GP3nE3kpIQW4L/sxKDeCRu/oMyzy00bSULNZX2fXHv8=;
-	b=cf2b3DagqFp4U4HXDKT29tEurqJKZf48H8Gu3SRd0xp9QLYZM+phaHwgH84RjmMz0C5/
-	 37R0B6Zcp5pr4BRVtVBxde7pxCuYGMTHZPlywJwXx687T0WUDWBqRE822MCSzJoOaBdvb
-	 PcMrloPhISmiIY8Zpa3aAyT1+E8oZMC1Ix8ZvK/RCy59rM4mQUeyO354KN6ih4u6nQxMC
-	 KQuOa9mdtJKdU/lulKVP1jjglZWn8nCL//iwrfUhf+ZULdSo13wVHgLSopEehoARP7tT+
-	 8T+za6ZvD/cbOop3DWjM1fWEMgcgCj/vy+SFW0fs3vDHthGy209Ko4yKs8tCNLYV58Q==
+	bh=qEX033JtWs8Sueq/dTF8DHXXNjBbQnHe8FeUG1F1WoI=;
+	b=FP3Oo9nyvWMOVEqkIyopCRTKDzR37IMcgHs8XDdGI8VGuH3DE/ELW9AmOHEyiyKYftgV
+	 czRYDRUwi8hw1/pzQmWqvQzad/58joRQZfLZiFVjP6fmRqq3kYGgR+DxNERdRKWKjVQ2r
+	 f8V08kuM/XeVDSp1VxkgCmuB433L6tztwmJoGG2AgCDLm1mDpBezH5mKaDIbaP2Ue5CMn
+	 k1NFJhd0+qzPfPrHfANvW3xTBmPLYMQDfoT1yCleZRf7IIOGCQP4qqfYyGLTjVbYW8sOy
+	 6SLAMnB4bf3gQfloyg2/rQ10K5PvhhOrZztyCT+UC2XpTK/G61vv3XwqKJO9k6QRyZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=seGv0SNa;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WmZLgQzr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A6FC606A31D;
-	Thu, 10 Dec 2026 15:36:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E52AD606A31D;
+	Thu, 10 Dec 2026 15:36:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=seGv0SNa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 704841F0092B;
-	Thu, 10 Dec 2026 15:36:27 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WmZLgQzr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 432F21F00936;
+	Thu, 10 Dec 2026 15:36:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916988;
-	bh=GP3nE3kpIQW4L/sxKDeCRu/oMyzy00bSULNZX2fXHv8=;
+	s=korg; t=1796916990;
+	bh=qEX033JtWs8Sueq/dTF8DHXXNjBbQnHe8FeUG1F1WoI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=seGv0SNaKY8fxFVucP6+RY2JFZ/Km8EIJ1W3wwanH5AMzAKLASdotuyuYcJjtsz6h
-	 XuPI5D2eCfVkpuHhOKUP6DOx1M2fxxRKUh62CE1c9xrALFAcPydFoP0wDJ3yZtIk4r
-	 2n2AfisxKyoVWnH4/Fm4bbvdZgVaQ/AdJ34DCkF0=
+	b=WmZLgQzrNU37u93dz35V5wQKNuwROxgDxnrFkC+FEozINTrNTrxwyoJxYUXL9pPx7
+	 lnJiwr4XBjXtHNB8gNgAlQ5OK8mwOT+k7Ea7fwbRndK466aAiT7oxYL5prnrSbk4uH
+	 3lWXfvUCfwr9LBwszW6LEzXRQ9NaicxCFNkrK23o=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Yingjie Wang <1075151112@qq.com>,
-	Christoph Hellwig <hch@lst.de>,
-	Keith Busch <kbusch@kernel.org>,
+	Adam Kim <adamkim@microsoft.com>,
+	Siddharth Chintamaneni <sidchintamaneni@gmail.com>,
+	Paulo Alcantara <pc@manguebit.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 071/443] nvme: avoid wrapping admin_timeout and io_timeout
-Date: Thu, 10 Dec 2026 14:34:34 +0100
-Message-ID: <20261210134021.829447096@linuxfoundation.org>
+Subject: [PATCH 6.1 072/443] smb: client: fix busy dentry on unmount from persistent handle reopen
+Date: Thu, 10 Dec 2026 14:34:35 +0100
+Message-ID: <20261210134021.860739223@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -69,84 +69,95 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yingjie Wang <1075151112@qq.com>
+From: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
 
-[ Upstream commit 4a5aeebf1a00360bcc53c9e29fcd8d47aefa4c1d ]
+[ Upstream commit 340ca61e9d31c31403013dc9190550d615844828 ]
 
-NVME_ADMIN_TIMEOUT and NVME_IO_TIMEOUT multiply the admin_timeout and
-io_timeout module parameters by HZ in unsigned int arithmetic, and
-nvme_fw_act_work() does the same through secs_to_jiffies(). The parameters
-accept any unsigned int, so values above UINT_MAX / HZ wrap. With HZ=1000,
-io_timeout=4294968 becomes 704 jiffies, and a controller created afterwards
-times out I/O after 0.7 seconds instead of about 49.7 days. On 32-bit
-systems, results above MAX_JIFFY_OFFSET are also unsafe relative delays and
-can be treated as already expired.
+During unmount, cifs_kill_sb() waits on cifs_sb->outstanding_rreq for
+in-flight netfs I/O requests and oplock breaks to complete before
+flushing serverclose_wq and fileinfo_put_wq.
 
-These large values are used in practice. AWS documents
-nvme_core.io_timeout=4294967295 for EBS volumes and says Amazon Linux uses
-it by default. With HZ=1000, the current code happens to wrap this setting
-to 4294966296 jiffies, which still behaves as a long timeout on 64-bit
-systems.
+While cifs_kill_sb() is waiting on outstanding_rreq, any cifsFileInfo
+referenced by an in-flight request (req->cfile) remains on
+tcon->openFileList. On a mount using persistent handles, if a reconnect
+runs on cifsiod_wq during this window, smb2_reconnect_server() calls
+cifs_reopen_persistent_handles(), which walks tcon->openFileList and
+takes a new reference on open_file via cifsFileInfo_get() to reopen the
+handle over the network:
 
-Add nvme_timeout_to_jiffies(), which caps the seconds value so that the
-result fits the u32 timeout fields and stays within MAX_JIFFY_OFFSET for
-32-bit timers, and use it for both macros and for the firmware
-activation wait. On 64-bit kernels every timeout that did not wrap is
-unchanged. Larger values saturate instead of being rejected so that the
-documented setting keeps a long timeout.
+  Thread 1 (umount)      Thread 2 (cifsiod_wq)    Thread 3 (workers)
+  -----------------      ---------------------    ------------------
+  cifs_kill_sb()
+  wait(outstanding_rreq)
+    [blocks: rreq == 1]
+                         smb2_reconnect_server()
+                         cifs_reopen_persistent_handles()
+                           finds open_file on list
+                           cifsFileInfo_get(open_file)
+                           [cfile->count: 1 -> 2]
+                           cifs_reopen_file()
+                                                  cifs_free_request()
+                                                    cifsFileInfo_put()
+                                                    [cfile->count: 2 -> 1]
+                                                    dec(outstanding_rreq)
+    [wakes: rreq == 0]
+  flush(serverclose_wq)
+  flush(fileinfo_put_wq)
+  kill_anon_super(sb)
+    -> generic_shutdown_super()
+       BUG: Dentry still in use (1)
+       VFS: Busy inodes after unmount!
 
-Fixes: 8ae4e4477d8f ("nvme: update timeout module parameter type")
+Fix this by incrementing cifs_sb->outstanding_rreq when
+cifs_reopen_persistent_handles() takes a reference on open_file and
+decrementing it after cifsFileInfo_put(open_file), so wait_var_event()
+in cifs_kill_sb() waits for any in-progress persistent handle reopen to
+finish and queue its final put before draining fileinfo_put_wq.
+
+Fixes: 340cea84f691 ("cifs: open files should not hold ref on superblock")
 Cc: stable@vger.kernel.org
-Signed-off-by: Yingjie Wang <1075151112@qq.com>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Keith Busch <kbusch@kernel.org>
-[ sashal: nvme_fw_act_work() in this tree has msecs_to_jiffies(admin_timeout * 1000) where upstream has secs_to_jiffies(admin_timeout), because nvme's conversion to secs_to_jiffies() (6cf828d2fbeb) is not here; it is replaced with NVME_ADMIN_TIMEOUT the same way. ]
+Reported-by: Adam Kim <adamkim@microsoft.com>
+Signed-off-by: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
+Signed-off-by: Paulo Alcantara <pc@manguebit.org>
+[ sashal: adapted to older API: CIFS_SB(open_file->dentry->d_sb), outstanding_aio instead of outstanding_rreq, and the older cifs_reopen_persistent_handles/cifs_reopen_file signatures ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/nvme/host/core.c |  3 +--
- drivers/nvme/host/nvme.h | 13 +++++++++++--
- 2 files changed, 12 insertions(+), 4 deletions(-)
+ fs/smb/client/file.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
-index 2188472be3ac2..8243c82955796 100644
---- a/drivers/nvme/host/core.c
-+++ b/drivers/nvme/host/core.c
-@@ -4888,8 +4888,7 @@ static void nvme_fw_act_work(struct work_struct *work)
- 		fw_act_timeout = jiffies +
- 				msecs_to_jiffies(ctrl->mtfa * 100);
- 	else
--		fw_act_timeout = jiffies +
--				msecs_to_jiffies(admin_timeout * 1000);
-+		fw_act_timeout = jiffies + NVME_ADMIN_TIMEOUT;
+diff --git a/fs/smb/client/file.c b/fs/smb/client/file.c
+index 4e1c7b3f87fee..101013bac0668 100644
+--- a/fs/smb/client/file.c
++++ b/fs/smb/client/file.c
+@@ -1085,6 +1085,7 @@ void
+ cifs_reopen_persistent_handles(struct cifs_tcon *tcon)
+ {
+ 	struct cifsFileInfo *open_file, *tmp;
++	struct cifs_sb_info *cifs_sb;
+ 	struct list_head tmp_list;
  
- 	nvme_stop_queues(ctrl);
- 	while (nvme_ctrl_pp_status(ctrl)) {
-diff --git a/drivers/nvme/host/nvme.h b/drivers/nvme/host/nvme.h
-index 338f98b45c893..06d0d587194ae 100644
---- a/drivers/nvme/host/nvme.h
-+++ b/drivers/nvme/host/nvme.h
-@@ -19,11 +19,20 @@
+ 	if (!tcon->use_persistent || !tcon->need_reopen_files)
+@@ -1100,16 +1101,21 @@ cifs_reopen_persistent_handles(struct cifs_tcon *tcon)
+ 	list_for_each_entry(open_file, &tcon->openFileList, tlist) {
+ 		if (!open_file->invalidHandle)
+ 			continue;
++		cifs_sb = CIFS_SB(open_file->dentry->d_sb);
+ 		cifsFileInfo_get(open_file);
++		atomic_inc(&cifs_sb->outstanding_aio);
+ 		list_add_tail(&open_file->rlist, &tmp_list);
+ 	}
+ 	spin_unlock(&tcon->open_file_lock);
  
- #include <trace/events/block.h>
- 
-+/* Seconds to jiffies, capped for the u32 timeouts and timer delays */
-+static inline unsigned int nvme_timeout_to_jiffies(unsigned int timeout)
-+{
-+	unsigned long max_secs;
-+
-+	max_secs = min_t(unsigned long, UINT_MAX, MAX_JIFFY_OFFSET) / HZ;
-+	return min_t(unsigned long, timeout, max_secs) * HZ;
-+}
-+
- extern unsigned int nvme_io_timeout;
--#define NVME_IO_TIMEOUT	(nvme_io_timeout * HZ)
-+#define NVME_IO_TIMEOUT	nvme_timeout_to_jiffies(nvme_io_timeout)
- 
- extern unsigned int admin_timeout;
--#define NVME_ADMIN_TIMEOUT	(admin_timeout * HZ)
-+#define NVME_ADMIN_TIMEOUT	nvme_timeout_to_jiffies(admin_timeout)
- 
- #define NVME_DEFAULT_KATO	5
+ 	list_for_each_entry_safe(open_file, tmp, &tmp_list, rlist) {
++		cifs_sb = CIFS_SB(open_file->dentry->d_sb);
+ 		if (cifs_reopen_file(open_file, false /* do not flush */))
+ 			tcon->need_reopen_files = true;
+ 		list_del_init(&open_file->rlist);
+ 		cifsFileInfo_put(open_file);
++		if (atomic_dec_and_test(&cifs_sb->outstanding_aio))
++			wake_up_var(&cifs_sb->outstanding_aio);
+ 	}
+ }
  
 -- 
 2.53.0
