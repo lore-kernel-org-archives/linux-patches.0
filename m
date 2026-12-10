@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912094;
-	b=PQRsiRBm9TIhsl8EzMBeeHFBmUZK1r6PzhNV7T83JcMkETaFl++XqqUOlpttCa7AYxdk
-	 JsokPSLd4CmVXEqIbFEwHsmRRhCRDqvSwruyqnn/YF1FrxnvizrrSGRY0u45yTN25piet
-	 MRz+sGlGza0W7WesK101torvNCs+uhicehjjg6XQWM5+3iuZg5j6gAXBWRErrmUTKqw0z
-	 zysu1hB/33URkrKu7r5gK9dO2xPEdPyuY8cFNi3HXLFXyngqhG7/XTAmAjHuVwU51GdnJ
-	 xUZfOZbzSUl6/F4/MZE36W37oOTmnDY1b7JCJLkFm/hRvjqhUG/lJc+i9Eh7Zc2fGaQ==
+	t=1796912097;
+	b=trndsKU8riG7eeLJxQECysC6R8KImCG4rcV0VThVOhv+Uo3cwVaLPpchDse7hL/AhZoy
+	 HOj3fpbNrkxiaRpqzFlGP0E2bRAkNmQHgdcHRL/EML4X7C14Jdp7TBYMkJ01JC2ojbAJ3
+	 U1ctlEhEi/1F4zjiLQEiA/AFl6nCFNXpJjTfxnvnkYsw5xi3082ZXcpTo4lSxhxKkfSWy
+	 isS2Ajvxq4LJRDi0596JKDjHglBVdi4uTq7GqMCWu3vuHqqkzG6lJn4GZ4h0lj7UL1t98
+	 JaxxkKdEzbFgv0Vt28b+P/NOEYNmDdTsTbUvEfl3icUuTcfgU0c8zwZp6yQ2uz8MnUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912094;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912097;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=5uvBZ2G4JSDXe1OstD71AfgseGQnAv62jZppgHUtK+0=;
-	b=oTeQ3RnDQzr9LLVdioQF7gZvIWNfgKRcfKPar3/IJ639IoDH8prnu2HrnTdXzTzHVBM+
-	 tBgQuAyvK81p1bdDY1Oe0tq0A5OcLZMkzf3kvD7d0HiwsOaxmraymEkeZtz/ozXW10+A6
-	 4Tjd3m3MKsfi+IAvsAteu6NTebG2ZYX3fLzw2GNcyeDPkFpONi+cZZZojDuXlf54uuBzO
-	 CMkcOxlQB9YY7UjCnLcq0FlefwXt0W1oTllW52c5hNiZ0Ell5ReSLLTWIC5aJ2AAX8BTD
-	 HWktsr9cr4TV4xhLg1xm/JusZEUWubAR8m71r0KMX7iBkshSEXV8z4TaZo8gbKvRIsw==
+	bh=6tWj3Ef0/ZNUsocItn5CaDbRTcG5EUCYDLcq2hkkjuY=;
+	b=La5MZa7TFpniIgR+wLBdC20oKP8rKE8BbdWzBmtV0fQFWhA+vguW0hBCDnc3zJ9dKuEM
+	 drxFnXHE8nNBmcszSBZJMl59TsSPNobt6FlW4xvwdJrpYlDADtazcxuZP767W7jXhZQjf
+	 xDiopB7hylWUUcFuIdbpFodLIAO5/JfIyonIb22X3lBSsw8uWzCSzHvM+fcr2ZOTZ4aZk
+	 rIKsQiK2bW/Q8/Eziq1AcW0RlGyw+2xxp4pLSgL1R4LGQMRHsmMFTLrSphIvZff5yJ90O
+	 nuiQeJJRhD5d0rUqjq5wCQBz60G/8AsI6rRrx600ih4tizI7BGhH4fAm/A3P9eYAvdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Clyd1jb/";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ajqIMof7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B241606A331;
-	Thu, 10 Dec 2026 14:14:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EFA8606A325;
+	Thu, 10 Dec 2026 14:14:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Clyd1jb/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F01831F00936;
-	Thu, 10 Dec 2026 14:14:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ajqIMof7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C02FF1F00936;
+	Thu, 10 Dec 2026 14:14:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912094;
-	bh=5uvBZ2G4JSDXe1OstD71AfgseGQnAv62jZppgHUtK+0=;
+	s=korg; t=1796912097;
+	bh=6tWj3Ef0/ZNUsocItn5CaDbRTcG5EUCYDLcq2hkkjuY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Clyd1jb/BEaHo8NIretieCYCnKhooP25f1h820l4E06vhJdMUwOQmp7YG6rcsoCQq
-	 h8y3l6pIlBn0YTld6KrrI/IJYv1bDB5Gj2YwAgs/7OwHL/jSg5aVvxX4W08lw80g5L
-	 MYwcC4cVZ7GsQgvwHVOOAd335WI0yrzTHtLcJsMg=
+	b=ajqIMof7wKRo361qGxIzKoX6orRY+IiZtYH0IjaGI7lgycQAAZddRHuZPF83DRo2M
+	 fD4G16nF9mUl5nuuu1gp/QYsEa82PJCWJBiLCAL6rJ4fnhU4JqJ6xnuQgBbOlQkYfW
+	 5tfO7TfqaMgX5oleNNdF6PMyztGrsbZ4f9JZPImQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -45,9 +45,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Miquel Raynal <miquel.raynal@bootlin.com>,
 	Stefan Schmidt <stefan@datenfreihafen.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 193/588] mac802154: free a replaced child
-Date: Thu, 10 Dec 2026 14:34:25 +0100
-Message-ID: <20261210134037.085702731@linuxfoundation.org>
+Subject: [PATCH 6.18 194/588] mac802154: look up children by extended address
+Date: Thu, 10 Dec 2026 14:34:26 +0100
+Message-ID: <20261210134037.108649322@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -71,54 +71,51 @@ Content-Transfer-Encoding: 8bit
 
 From: Lee Keon-Hyeong <leegun25@proton.me>
 
-[ Upstream commit 4022afee311607fcc7b18baa30c5fc4b03802bf1 ]
+[ Upstream commit b6148aaa5eb5b9f5471cc215f37eafb1299afe1c ]
 
-When an associated child retransmits an ASSOC REQ, the coordinator
-removes the old entry from the list but never frees it.  It also
-increments wpan_dev->nchildren even though the number of children
-has not changed.
+The source address of an ASSOC REQ is always an extended address, but
+mac802154_process_association_req() builds the lookup key with the
+address mode chosen for the new child.  With alloc_addr=1 the new child
+has short-address mode, and cfg802154_pan_device_is_matching() rejects
+short-mode queries, so the lookup never matches.  Every retransmission
+is then appended as a new child, consuming an association slot and a
+short address.
 
-Free the old entry and increment nchildren only when adding a new child.
+Look up the existing child by its extended address.
 
-With alloc_addr=0 the lookup in cfg802154_device_is_child() matches:
-300 retransmissions from one peer leak 300 kmalloc-32 objects and make
-the association table look full.
+With max_associations=2, two association requests from the same peer
+exhaust all available slots and prevent another peer from associating.
 
 I found this during an LLM-assisted code review and reproduced it with
 mac802154_hwsim.
 
-After 501 retransmissions, the kmalloc-32 object count stayed at 840
-with the series applied.  On the unpatched kernel it rose from 780 to
-1260.  Kernel selftests were not run.
+In a separate mac802154_hwsim test, 64 requests from the same peer
+left 64 child entries on the unpatched kernel.  With both patches
+applied, the same test left one entry.  Kernel selftests were not run.
 
 Fixes: 601f160b61b2 ("mac802154: Handle association requests from peers")
 Signed-off-by: Lee Keon-Hyeong <leegun25@proton.me>
 Reviewed-by: Miquel Raynal <miquel.raynal@bootlin.com>
-Link: https://lore.kernel.org/20261124085905.710751-1-leegun25@proton.me
+Link: https://lore.kernel.org/20261124085905.710751-2-leegun25@proton.me
 Signed-off-by: Stefan Schmidt <stefan@datenfreihafen.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/mac802154/scan.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ net/mac802154/scan.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/net/mac802154/scan.c b/net/mac802154/scan.c
-index fb63a2e9068d6..ef41d246d5b4e 100644
+index ef41d246d5b4e..f3c6947fc257e 100644
 --- a/net/mac802154/scan.c
 +++ b/net/mac802154/scan.c
-@@ -888,10 +888,12 @@ int mac802154_process_association_req(struct ieee802154_sub_if_data *sdata,
- 		dev_dbg(&sdata->dev->dev,
- 			"Child %8phC was already known\n", &ceaddr);
- 		list_del(&exchild->node);
-+		kfree(exchild);
-+	} else {
-+		wpan_dev->nchildren++;
- 	}
- 
- 	list_add(&child->node, &wpan_dev->children);
--	wpan_dev->nchildren++;
- 
- unlock:
- 	mutex_unlock(&wpan_dev->association_lock);
+@@ -881,7 +881,7 @@ int mac802154_process_association_req(struct ieee802154_sub_if_data *sdata,
+ 	/* Ensure this child is not already associated (might happen due to
+ 	 * retransmissions), in this case drop the ex structure.
+ 	 */
+-	tmp.mode = child->mode;
++	tmp.mode = IEEE802154_EXTENDED_ADDRESSING;
+ 	tmp.extended_addr = child->extended_addr;
+ 	exchild = cfg802154_device_is_child(wpan_dev, &tmp);
+ 	if (exchild) {
 -- 
 2.53.0
 
