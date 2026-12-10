@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917075;
-	b=NDG3wXBpJ2C3LxTFL1ARxJTGQGAaMdZNic2FX49BJCcwnFsWm5KI1CcI+GKI2r4/Ry7g
-	 pP3o9QrVEe8mRVFgPcYab0+kpBC0sA8k2yavX5O5r0CCIgDEDgKZfJXtl2bj65jmuJln/
-	 xllGO/n3IFxAIZSAD2xM0TgqHJ6v5g9zVKL9em84RCbrtKg4mQ1sOTMF2B5HeuzkJUT/D
-	 HFh00eutoDmTosaZ1ie4dvUYXp495s897ku3juWyEuMzvYAxkQaTRbH+0ugDXD+NMxr0b
-	 xJc+AaPZX7sCGgYu8K1HTr8m9ns8mdWoHHOqMbTHI4J8JuX8fzJhDkPo2xwmSe7FMMg==
+	t=1796917077;
+	b=MYhY7CWJVcxqTbe1/Eld6su8nwKlxGMVhAtVOlNs4eTsXPpVgIw2285zSvcFLE3TDNBz
+	 14pWc+iSyZFmsLqYmsOkUtG/JtGmwywNnhxKq7W4SnMG0sv5NdvxvOBG/bl9dUnzeiMKS
+	 Kb40FOIzF/aGHFz5UUwRp3k5kekF2Far0mCX/BhxAZ31pDVOpvdZXsRoYKaTUcjnIIjSC
+	 XprrdoHwcMIL4FJ4TWDhXAWFl/J6+NIhhJkTnQBIttVEhqOERA065YSdeagmGc4LqxoG7
+	 RjNoMYga+txPRKVdzjyv8RiFrOqujba4O3/XwJnGmPcQpB5Tm61pIWJFcHacGMPQzSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917075;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917077;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=PRpK1Gvf1b/Zfus6qF/8NCHqXpz0G5b5/c5jTQKMwmA=;
-	b=4LPklIJLOiE0ZxWsyRWJwH4TGEq26J+wt0dfStQyCOG6WdPY67DQEDqiO61uhrIKjtDJ
-	 P1zP20HdCOS/qPaIJ7v1BzEIm9r/bMgdDUEkL/2/eH3wtc1VMy0zPmBtvB2g4SVNywhy5
-	 cMCGIiqHUZCCgfqh9iSiu1qGQR7wChFhQSVUsF1AUycSMpcAMhW8ZdUrpxsWvN1TEYFfX
-	 XhS+/InCuZKuoy4dCszVupU8VZ8tgRY0oq2P+GFNTJuL5QoG6dmc9bosys3k0t91IlltM
-	 eonwk5NgoQ58xDFnkVkjC4cWDHL1ERJZWWl5K2JXOG3R8m1Os4zA3aV2M+Hciw5pbjQ==
+	bh=F+RT3aYnjSeUgRMJHfsB7ndDJGN5DPGn49b61ZdRm4w=;
+	b=br4+y75EqL9zNqUWfRMgTM1PWwZjA/glPH85lYWnxRdrwMmdEaq44M8DF90SrE3kgmj8
+	 DLxDAWfuUORaHWyR+S6PqAvwfGhxndCBjTEfMqLxBMNXK3yOjS6dbjtIx9qa/YVlE5eI1
+	 G2WEen0TyRrabulbz+LuraZAiu4N8QS89t5r4X6LCtIA0Jl3+x+VwTLJ3YzRs85qAYE3q
+	 kfXv5YjlVPJzbMtpGFKiTaakWxBiEb4JJX3UsFYuSy85ojzl9nZjJy9s0aNnDQuaPA23J
+	 smY/IgdMgihty0FWCSKui2gykDpsacB4JDJdJtJqj7atx/exKD11VcskGhQNz0O/1ZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0A3ggiFo;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KjzicGCI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BF3A606A327;
-	Thu, 10 Dec 2026 15:37:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89953606A31A;
+	Thu, 10 Dec 2026 15:37:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0A3ggiFo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D3071F00936;
-	Thu, 10 Dec 2026 15:37:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KjzicGCI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDFFF1F0092B;
+	Thu, 10 Dec 2026 15:37:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917074;
-	bh=PRpK1Gvf1b/Zfus6qF/8NCHqXpz0G5b5/c5jTQKMwmA=;
+	s=korg; t=1796917077;
+	bh=F+RT3aYnjSeUgRMJHfsB7ndDJGN5DPGn49b61ZdRm4w=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=0A3ggiFogULhewcfCPoyn52jC6nuLOUCqeK7M6RB81Ek1/CxRE3G9pmi0LHW82Ptx
-	 3GkIfpjlNmYiR4oUcYrTPaxgVbm3gdCKbY9YtQoqD48VdjKxFGKvZuMgZRIYyTXjb3
-	 0bMucPbUIz+sbbvRP1vEEI6gV300SIEJy1ibEObA=
+	b=KjzicGCIBR+H6IOzBnqQiFiX3TnNugsBT47rEcPoQrtZaziX/zZZDCZyz1J1zxq8x
+	 iC2yMx3YrQYi9Cqi8+5HzkqOiMD9AogP6SRBVUk96R+34o3zdarYJA9uOvf2UoEApv
+	 RupK92NWROORF5dnRERwcaO2TJtbeTQijmH2hldU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	SeungJong Ha <engineer.jjhama@gmail.com>,
-	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH 6.1 099/443] net: release netpoll dev_lock when NETDEV_PRE_UP vetoes an open
-Date: Thu, 10 Dec 2026 14:35:02 +0100
-Message-ID: <20261210134022.599379282@linuxfoundation.org>
+	Boris Burkov <boris@bur.io>,
+	Filipe Manana <fdmanana@suse.com>,
+	David Sterba <dsterba@suse.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1 064/443] btrfs: fix barrier usage in btrfs_record_root_in_trans()
+Date: Thu, 10 Dec 2026 14:34:27 +0100
+Message-ID: <20261210134021.614372268@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -67,61 +69,66 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: SeungJong Ha <engineer.jjhama@gmail.com>
+From: Filipe Manana <fdmanana@suse.com>
 
-commit a233b32f1a124a0b878071aa75f3f85a6f1bccde upstream.
+[ Upstream commit 1b934cad5c0e025e85f76aafec6edf55795b5252 ]
 
-When netpoll is attached to a device, __dev_open() takes
-npinfo->dev_lock through netpoll_poll_disable() before calling the
-NETDEV_PRE_UP notifiers, but returns without releasing it when a
-notifier vetoes the open. The next attempt to open the device then
-sleeps in down() with RTNL held, and every other RTNL user blocks
-behind it.
+The barrier usage in btrfs_record_root_in_trans() is wrong, as the writer
+side, in record_root_in_trans(), sets BTRFS_ROOT_IN_TRANS_SETUP, does a
+write barrier and then sets the root's last transaction. This means the
+reader side must check the root's last transaction, issue a read barrier
+and then check for BTRFS_ROOT_IN_TRANS_SETUP. However, currently we issue
+a read barrier and then check the root's last transaction and the bit
+BTRFS_ROOT_IN_TRANS_SETUP, which can be problematic because the CPU is
+free to reorder the checks and the following can happen:
 
-For example, with netconsole on a wireless interface, cfg80211 vetoes
-the open while the wiphy is rfkill-blocked. Release the lock on that
-path, as the ndo_open() error path does.
+1) Before reading the root's last_trans, it checks that
+   BTRFS_ROOT_IN_TRANS_SETUP is not set.
 
-Found by an AI coding assistant reviewing __dev_open(). Reproduced in
-QEMU on an unmodified net tree with mac80211_hwsim built in and
-netconsole bound to wlan0:
+2) A writer sets BTRFS_ROOT_IN_TRANS_SETUP, does smp_wmb() and updates
+   the root's last_trans.
 
-  ip link set wlan0 down
-  echo 1 > /sys/class/ieee80211/phy0/rfkill0/soft
-  ip link set wlan0 up    # fails: RF-kill
-  echo 0 > /sys/class/ieee80211/phy0/rfkill0/soft
-  ip link set wlan0 up    # hangs in D state:
-    down
-    __dev_open
-    __dev_change_flags
-    netif_change_flags
-    do_setlink
+3) The reader then sees the root's last_trans matches the current
+   transaction and falsely concludes the root setup is completes and
+   returns without waiting for the writer task to complete the setup
+   (calling btrfs_init_reloc_root()).
 
-With this patch the last command succeeds. Selftests were not run.
+So fix the reading ordered as previously described: check the root's
+last_trans, issue read barrier and then check BTRFS_ROOT_IN_TRANS_SETUP
+(the reverse of what the writer side does).
 
-Fixes: ca99ca14c95a ("netpoll: protect napi_poll and poll_controller during dev_[open|close]")
-Cc: stable@vger.kernel.org
-Signed-off-by: SeungJong Ha <engineer.jjhama@gmail.com>
-Link: https://patch.msgid.link/20261118-netpoll-preup-veto-v1-1-7d3fdf101d3a@gmail.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Assisted-by: LLM
+Reviewed-by: Boris Burkov <boris@bur.io>
+Signed-off-by: Filipe Manana <fdmanana@suse.com>
+Signed-off-by: David Sterba <dsterba@suse.com>
+[ sashal: used READ_ONCE(root->last_trans) in place of the missing btrfs_get_root_last_trans() helper, since this tree has no such helper. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/core/dev.c |    4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ fs/btrfs/transaction.c | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
---- a/net/core/dev.c
-+++ b/net/core/dev.c
-@@ -1489,8 +1489,10 @@ static int __dev_open(struct net_device
- 
- 	ret = call_netdevice_notifiers_extack(NETDEV_PRE_UP, dev, extack);
- 	ret = notifier_to_errno(ret);
--	if (ret)
-+	if (ret) {
-+		netpoll_poll_enable(dev);
- 		return ret;
+diff --git a/fs/btrfs/transaction.c b/fs/btrfs/transaction.c
+index 245dc18e89470..d0c3202260ace 100644
+--- a/fs/btrfs/transaction.c
++++ b/fs/btrfs/transaction.c
+@@ -497,10 +497,11 @@ int btrfs_record_root_in_trans(struct btrfs_trans_handle *trans,
+ 	 * see record_root_in_trans for comments about IN_TRANS_SETUP usage
+ 	 * and barriers
+ 	 */
+-	smp_rmb();
+-	if (root->last_trans == trans->transid &&
+-	    !test_bit(BTRFS_ROOT_IN_TRANS_SETUP, &root->state))
+-		return 0;
++	if (READ_ONCE(root->last_trans) == trans->transid) {
++		smp_rmb();
++		if (!test_bit(BTRFS_ROOT_IN_TRANS_SETUP, &root->state))
++			return 0;
 +	}
  
- 	set_bit(__LINK_STATE_START, &dev->state);
- 
+ 	mutex_lock(&fs_info->reloc_mutex);
+ 	ret = record_root_in_trans(trans, root, 0);
+-- 
+2.53.0
+
 
 
