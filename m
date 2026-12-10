@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914177;
-	b=J2jaBlovKaQVL+97Cs9zZcx+v7bwiJ6Owfiimg5zswdPCT7sdD2b3s5qGFmB2rE0NsCh
-	 mQlBtkTJOURdOsAwK/I4V0bj6xyUOkgr4AND4rv/dW2Qaf5+ttRn4y6R71+dWbpft2QpF
-	 i96WiPoeCS1rNVGq/p/347vZ5dmeYrnIUxTnx79ImQZ8G2mP/yDDAlrn43wXhog+BSIds
-	 goFWv1ceRIpM1/VmRqsFCJ/71/RuwFpoB09y7cQpeVl/MEKGFnYKnGN/AV4mwWB6tiQfh
-	 bWtPSVfX7vPAYMnyVoYih+GTSxG0HLeVisxGSz2AtweZ0Bvyk2HSzgVrRT8MX3P7J8g==
+	t=1796914180;
+	b=Dxv2Ajqh7obusSZl1M4zbbbGdMuWokLIYuKv7q+t7NYadPn2/7eXitoywluVeQ0ibFPl
+	 T2vBaFICzpS5pUlZwIJiMn3zCDCq7WiDQpmEwoVX3/3A+78WifNVTKA3CJYYdirdG6pwb
+	 6uFZ941cVNZJkUlcHJU79uEoQuwah5KlOClXc3DPfVS8QC2rgDWe7IQlh3ZnbdtkeiDmp
+	 WBn0yli8GYB6ofjJpQ0MDVqhDX+a2wP35luGU+88BVp8tKaKyZocqXpZUvZygoW2WNN4E
+	 NEgOTpnGqRdmmwb9NDiRG1OqrPXToW8sre1rEaQ5JgQuozAwKo2ZxSQV3XjK7a2BGGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914177;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914180;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=3WFad6p+HBcKfKvYyJPGaEufTfjprn1Xghm45HOyi4c=;
-	b=4RnQf6SYPq4FV81L3CtIepqwPeG3sWpQEA7WCfvU1t20WEiLTy4DfPmTIo7YZ05aM22/
-	 VELTje32+GXB6cYrF6ax69kvWD7HjSON2SI+p7ui4hBsX77Qd8LCBrBYOZ6yx170U0Otd
-	 AFGYfbBYvwdcG82OD8A45qMZLttnOc0QezXIcrZs9GFB7vl9R/+1gkvp329hZV4pwK3fu
-	 gkbx96AOPPCpRGIv2NAPE5sMoQpGFJnqzVgIpdYMDHSb8kRlwL49QiqBQEw9joVFAMeyl
-	 CIG2hMPlKLUv7VWLitIPRB6tOGZAKM0PuSuTtSXzu+B+o/W6GfJVW8Rk1cGqtEncF5g==
+	bh=q1zZmIWnZsrnLBVH9iykrlOs0yZ165R+6LfaqEnOpos=;
+	b=Y7EwBSLkmD9QnRs6WNmunZot5J7war9S2fIJljc8dtqWZT/R97XazfP7BHvSPgbqZo/7
+	 IwZkC7bIYxamPMpPzqMzhbxskPjLK9jSbaM7zYlWI7anfI6HtSTtysXAtRJCmjmdd8MDE
+	 aNIubhQsKdv5AUSAEO0pxOa9Ef5/Znt9TbLJ5P0sVG2nVFdM98wQrcXgLKT1T8OQE18NP
+	 ivSbeKDKrM9d6LoJIivOUX4sHLyU/d/MWxGYgVC4LSHQUbJIPxqIuGsqdnplcIL+U2sIy
+	 /BPZ4N+vtThlX1/YT2gOHi7EMvht1jN2RQMPxw9R0rn17fuxGgdek5SjBeSmstKUJTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ileGnkOG;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IYwDDjim;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78AC2606A31D;
-	Thu, 10 Dec 2026 14:49:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D66FD606A31D;
+	Thu, 10 Dec 2026 14:49:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ileGnkOG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA0901F0092B;
-	Thu, 10 Dec 2026 14:49:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IYwDDjim
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 006811F00936;
+	Thu, 10 Dec 2026 14:49:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914177;
-	bh=3WFad6p+HBcKfKvYyJPGaEufTfjprn1Xghm45HOyi4c=;
+	s=korg; t=1796914180;
+	bh=q1zZmIWnZsrnLBVH9iykrlOs0yZ165R+6LfaqEnOpos=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ileGnkOGIx89pPTKPoS3s9FgvdpOh2ABOYBE/6evYkSkbjxViGpjkn6FMC6dQEj9w
-	 RKUzguno+7g8w1F3280NN9HdXhhhJPD/PwyMeI8Y6TEo/6B1oU7w/tEtTujBktVk7Y
-	 9d/5WpWoLNyMB0ZBI6E/7BklhCudB/jiW11YHCjM=
+	b=IYwDDjimFSvxPf5sBvw8TXvvSiAwQshup3AS+pse+xu1O1+1qqk5eP3V6GX2KkPEb
+	 tk9ENaZpOa8YY3iQuGXtIHsYg7roUjyoPOO9ArFB1w4+DCcPSoPvYYn6DFS7xno6n7
+	 SAm7L437QwL/7bQNxCxvPpluW/MuIVO91NpZrO7I=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Josef Bacik <josef@toxicpanda.com>,
-	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH 6.12 174/592] mptcp: pm: dont let listeners pin their netns
-Date: Thu, 10 Dec 2026 14:34:05 +0100
-Message-ID: <20261210134036.900976276@linuxfoundation.org>
+	Eduard Orehov <e.orehov@ideco.ru>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Paul Moore <paul@paul-moore.com>
+Subject: [PATCH 6.12 175/592] selinux: initialize sport/dport in __ad_net_init()
+Date: Thu, 10 Dec 2026 14:34:06 +0100
+Message-ID: <20261210134036.926169420@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -68,114 +68,67 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Josef Bacik <josef@toxicpanda.com>
+From: Eduard Orehov <e.orehov@ideco.ru>
 
-commit 724ee40d2dda521f5d558e8905d2a5d503042602 upstream.
+commit 930025b8606765079d168e3b2451151f03ed8e3e upstream.
 
-For a "signal" endpoint with a port, the in-kernel path manager creates a
-listening MPTCP socket with sock_create_kern(). This socket is released
-when the endpoint is deleted or, failing that, by pm_nl_exit_net() when the
-network namespace is dismantled.
+Since commit dd51fcd42fd6 ("selinux: introduce and use lsm_ad_net_init*()
+helpers") the struct lsm_network_audit used by the SELinux network hooks
+is no longer zeroed; __ad_net_init() sets only netif, sk and family.
+The addresses are always filled in by selinux_parse_skb(), but sport
+and dport are set by selinux_parse_skb_ipv4()/selinux_parse_skb_ipv6()
+only for TCP, UDP and SCTP. For any other protocol (e.g. a raw
+socket with IPPROTO_IGMP, UDP-Lite) and for non-first fragments they
+are left uninitialized.
 
-The MPTCP socket itself holds no reference on the namespace. But its first
-subflow is created by mptcp_subflow_create_socket(), which always calls
-sk_net_refcnt_upgrade(). So the namespace cannot be dismantled before
-the listener is released, and the listener is not released before the
-namespace is dismantled: unless somebody deletes the endpoint, both stay
-around for ever once the last process of the namespace is gone.
+When such a packet hits an AVC denial (e.g. with NetLabel or secmark
+peer labeling enabled), dump_common_audit_data() passes the garbage
+ports to print_ipv4_addr()/print_ipv6_addr(), which leaks up to four
+bytes of kernel stack into the audit log as "src=" / "dest=" and is
+reported by KMSAN:
 
-  unshare -Urn sh -c 'ip link set lo up;
-                      ip mptcp endpoint add 127.0.0.1 port 4321 signal'
+  BUG: KMSAN: uninit-value in common_lsm_audit+0x2196/0x2ff0
+   print_ipv6_addr security/lsm_audit.c:178 [inline]
+   dump_common_audit_data security/lsm_audit.c:373 [inline]
+   common_lsm_audit+0x2196/0x2ff0 security/lsm_audit.c:458
+   slow_avc_audit+0x17f/0x1d0 security/selinux/avc.c:773
+   avc_has_perm+0x2d6/0x360 security/selinux/avc.c:1191
+   selinux_inet_sys_rcv_skb+0x116/0x280 security/selinux/hooks.c:5326
+   selinux_socket_sock_rcv_skb+0xaae/0x1270 security/selinux/hooks.c:5408
+   security_sock_rcv_skb+0x79/0x120 security/security.c:4853
+   sk_filter_trim_cap+0x18b/0xa60 net/core/filter.c:151
+   sock_queue_rcv_skb_reason+0x46/0x1a0 net/core/sock.c:522
+   rawv6_rcv+0x1b17/0x1c20 net/ipv6/raw.c:371
+   ...
+  Local variable net created at:
+   selinux_socket_sock_rcv_skb+0x118/0x1270 security/selinux/hooks.c
 
-leaks a namespace, with everything it contains, each time it is run. It
-remains charged to the user's max_net_namespaces limit.
+Initialize sport and dport in __ad_net_init(). Zeroing only these two
+fields keeps the cost low, which was the point of dd51fcd42fd6.
 
-Only take the reference if the MPTCP socket has one. A listening TCP
-socket has no timer of its own, and request sockets of a dead namespace are
-taken care of by inet_twsk_purge().
+Found by Ideco on behalf of Linux Verification Center
+(linuxtesting.org) with Syzkaller.
 
-The sockets cloned from that listener for incoming MP_JOIN requests do
-need the reference, for their timers, but inherit sk_net_refcnt == 0. Take
-it when they are created, with __sk_net_refcnt_upgrade(), from the
-previous commit, as this is done in atomic context, and drop the
-connection request if the namespace is already going away.
-
-The TCP listener of such an endpoint is now a plain kernel socket, like
-the MPTCP socket it belongs to: it is not counted in "sockets: used" in
-/proc/net/sockstat any more, and its destruction is not broadcast to the
-listeners of the SKNLGRP_INET*_TCP_DESTROY sock_diag groups.
-
-This issue has been found with the help of an LLM, and reproduced in a
-VM, with the reproducer shared with the original version of this patch:
-the command above, run 1000 times by an unprivileged user. Without this
-patch, all the network namespaces were leaked:
-
-  result: 1000 network namespaces made, 0 taken down, 1000 are left
-
-Fixes: 1729cf186d8a ("mptcp: create the listening socket for new port")
 Cc: stable@vger.kernel.org
-Signed-off-by: Josef Bacik <josef@toxicpanda.com>
-[ Use __sk_net_refcnt_upgrade(), from the previous commit, instead of an
-  open-coded copy of sk_net_refcnt_upgrade(), with maybe_get_net() like
-  rds_tcp_tune(). Shorter comments, and describe the condition: any
-  kernel msk. Commit message: how the issue was found, and its
-  symptoms. ]
-Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Link: https://patch.msgid.link/20261123-net-mptcp-misc-fixes-7-4-rc5-v1-8-278042217e8d@kernel.org
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Fixes: dd51fcd42fd6 ("selinux: introduce and use lsm_ad_net_init*() helpers")
+Signed-off-by: Eduard Orehov <e.orehov@ideco.ru>
+Acked-by: Stephen Smalley <stephen.smalley.work@gmail.com>
+Signed-off-by: Paul Moore <paul@paul-moore.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/mptcp/subflow.c |   25 ++++++++++++++++++++++++-
- 1 file changed, 24 insertions(+), 1 deletion(-)
+ security/selinux/hooks.c |    2 ++
+ 1 file changed, 2 insertions(+)
 
---- a/net/mptcp/subflow.c
-+++ b/net/mptcp/subflow.c
-@@ -852,6 +852,22 @@ void __mptcp_subflow_fully_established(s
- 	WRITE_ONCE(msk->fully_established, true);
+--- a/security/selinux/hooks.c
++++ b/security/selinux/hooks.c
+@@ -237,6 +237,8 @@ static void __ad_net_init(struct common_
+ 	net->netif = ifindex;
+ 	net->sk = sk;
+ 	net->family = family;
++	net->sport = 0;
++	net->dport = 0;
  }
  
-+/* Children of a kernel listener need a netns ref for their timers */
-+static bool subflow_child_get_net(struct sock *child)
-+{
-+	struct net *net = sock_net(child);
-+
-+	if (likely(child->sk_net_refcnt))
-+		return true;
-+
-+	if (!maybe_get_net(net))
-+		return false;
-+
-+	__sk_net_refcnt_upgrade(child, GFP_ATOMIC);
-+	put_net(net);
-+	return true;
-+}
-+
- static struct sock *subflow_syn_recv_sock(const struct sock *sk,
- 					  struct sk_buff *skb,
- 					  struct request_sock *req,
-@@ -920,6 +936,11 @@ create_child:
- 
- 		tcp_rsk(req)->drop_req = false;
- 
-+		if (!subflow_child_get_net(child)) {
-+			subflow_add_reset_reason(skb, MPTCP_RST_EUNSPEC);
-+			goto dispose_child;
-+		}
-+
- 		/* we need to fallback on ctx allocation failure and on pre-reqs
- 		 * checking above. In the latter scenario we additionally need
- 		 * to reset the context to non MPTCP status.
-@@ -1825,8 +1846,10 @@ int mptcp_subflow_create_socket(struct s
- 	/* kernel sockets do not by default acquire net ref, but TCP timer
- 	 * needs it.
- 	 * Update ns_tracker to current stack trace and refcounted tracker.
-+	 * Not for a kernel msk, e.g. a PM listener: it would pin the netns.
- 	 */
--	sk_net_refcnt_upgrade(sf->sk);
-+	if (sk->sk_net_refcnt)
-+		sk_net_refcnt_upgrade(sf->sk);
- 	err = tcp_set_ulp(sf->sk, "mptcp");
- 	if (err)
- 		goto err_free;
+ static void ad_net_init_from_sk(struct common_audit_data *ad,
 
 
