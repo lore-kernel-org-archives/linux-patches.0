@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917122;
-	b=VxfV/BMSHCmylnDvTAA4yY4ENCkt8LnFo5zXlRonKoienZc2AeTwAYpjrPHH6LqKE9MT
-	 hH1hP7AlCuRC1P9Yf2SRB8T/2ZO3BchTinVhzeSfCTn9gtD2fyVm/JHkzqFQBdnOKfMFL
-	 7yobmrXhxI3G5qMGBboTGQc7ewvpqEad1kNB6tDztd4KwW7S6UWp8dV9GmyOICFLleN+R
-	 1M1PztC4vA6UYJtlkH2LT/rU33SnfiEgPiG8YyvF5FFsmRmkiSbTgAkVgKaIj12zk+3+o
-	 tKx3FVvvnqFFT1mA6xLJDQwj+jrm6QO7+aQCCG+8v052Gcu8xSap++kaSfjnlMvaP8w==
+	t=1796917125;
+	b=g478F+aUWtnew8whftBT3KaIxNx9mHsDdDwtOZuW4WRH+rjwp9RKsj22WljYJ1CFomNM
+	 ctkga3LCjunjurUoCPtzWrNuiIo1POGfARjKaM/uOXu5m++AqLcZnRTGl63JK/nTZZoYu
+	 a5vkFNvjFI8/ivLpTK4GH9Ubkp1Xa8nQpzZNlS/Ne8FkiCM5EjpY8u3PS0GHaxFzsoxIR
+	 i47yYWDQgi2AjaP9HRXdeTO5fZeyxXutRiYtD90uutkQ5kxW/40N9ImeBkRqKsR75sh6V
+	 Cj/G3vkzSxj9+RoE5qHTH0tfp1WJJQ5VZwipkLCog3MUGTypMB4qGZy3TBQtEJ+BFPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917122;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917125;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=SqGLYSLCHqPSxYZY8wcCBJ4tAmImo4E18zHrTo7ATWk=;
-	b=HhQdrFrsZQnqqUqD3Ja/hD0vF1UJJ4C4y2vjY7QKaGrcpkpncqHr/fMl0gdegcpy9ijP
-	 tRuqnxu02Dp/l8S4S5q3uY8Jd2ZVRdBPwd6um95zuRvNVAFLWpYnGbjkSskBYwJlJY2mQ
-	 BnBOPFy9FeFhOEICoS/QW3mOxyJ+Gw1cedN/1CWSOpLA2r/rwmre5fiYdA6tnF1+Zg1oN
-	 cFbghZmakYsFoDsj7Z+XBmxXsCie/O4z3X+oJ5dnAsxlYq26Zj2Y93OXavYrzDkVyZCyN
-	 ezKmwZM7HKYgui+0XOkUPiuG/mF8L9u23TkYeqrxKD5KK0ASLbg86uKXavmnd+tZPzA==
+	bh=fqea+RbSDDLYwxcCdwR+Zo+dmrfVPruC4ja8ASakraY=;
+	b=tZSvNppxGnqvh4fZkxmpcdaeeD6N/DoXv9/iIzDRtf4aJODwCLl/dV30xjvFu5W8q+oE
+	 9I7MoiI05rs9NevkguQFnqfUI9AyKmbtKsBHoLGocXnuhp+PceiajlKfPbcL+JwLW/RKI
+	 8vNfTqZNV3vhTG8bzX6X3Pj+eJcbExF7UIO5+o7S2T3BAONi/0MaWSjdtIJHf30WnI+/V
+	 wxCOB5mvjBWjro69E7ieOtIKaeanTts1uGht5GENcU2np5wNKsTRiARyq7Oa7Ca6Gn4y6
+	 Fa/QeEE0/QHXEllXtU/eABRkhjX8AltMVVE8TLTcbVmjTT+xE7kQYJDGqgtK2fnm4/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D8yfSSQH;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eHPIzA7O;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D872606A31D;
-	Thu, 10 Dec 2026 15:38:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53530606A33E;
+	Thu, 10 Dec 2026 15:38:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D8yfSSQH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E0DC21F00A07;
-	Thu, 10 Dec 2026 15:38:41 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eHPIzA7O
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9BA81F00936;
+	Thu, 10 Dec 2026 15:38:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917122;
-	bh=SqGLYSLCHqPSxYZY8wcCBJ4tAmImo4E18zHrTo7ATWk=;
+	s=korg; t=1796917125;
+	bh=fqea+RbSDDLYwxcCdwR+Zo+dmrfVPruC4ja8ASakraY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=D8yfSSQHtGnkyrkkJv6wL0fcTP1Im8h3KcUZBF7bBVIzHSlY10BBxAGm03Bep39fz
-	 AXysFWQa73yTzmkWoWCEUZP07uvviYqAT+KC/N1P8Kwqtc/63tQ+nXqYtdw588tVjf
-	 OUlYl1GpMoTGZ7IYVl1Fz41m01N+Aclv3vfGgGEU=
+	b=eHPIzA7OqrnqiIwvaPSpVdWuCrXcWQluBhUjpGiR+kSe/mPNenN5bu7AQp/nEgjEq
+	 uTF2pbmjBZBXVTEhuCrszv0AH3U8TqRY5hY2WFoHlP4VAIdZUQFsWi6FLorQ9Sq0w0
+	 U9hHhgqIax8BW7DJoOILfIH6HoXZhAuJzoqAfiYU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kyle Zeng <kylebot@openai.com>,
-	Steffen Klassert <steffen.klassert@secunet.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 119/443] xfrm: serialize SA activation with state deletion
-Date: Thu, 10 Dec 2026 14:35:22 +0100
-Message-ID: <20261210134023.189301067@linuxfoundation.org>
+	"Sashiko (gemini)" <sashiko-bot@kernel.org>,
+	Victor Nogueira <victor@mojatatu.com>,
+	Simon Horman <horms@kernel.org>,
+	Jamal Hadi Salim <jhs@mojatatu.com>,
+	Willem de Bruijn <willemb@google.com>
+Subject: [PATCH 6.1 102/443] net/sched: sch_teql: unshare the header before writing and fix retry strip
+Date: Thu, 10 Dec 2026 14:35:05 +0100
+Message-ID: <20261210134022.728134793@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -68,50 +70,188 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kyle Zeng <kylebot@openai.com>
+From: Jamal Hadi Salim <jhs@mojatatu.com>
 
-[ Upstream commit d393ddcdd7e9ee247718bce0e8530759a3b89c54 ]
+commit 5e3ff7927b61387cca90e4da7c5f63e3feddd8b8 upstream.
 
-xfrm_add_sa() publishes a newly constructed state and arms its lifetime
-timer before marking it VALID. The final VOID-to-VALID test and store
-are not serialized with state deletion. If hard expiry deletes the state
-between the test and the store, the store resurrects the unlinked state.
+This is a followup of commit dc4b95b8fee9 ("net/sched: sch_teql: restore
+skb->dev on the slave failure path") as reported by Sashiko.
 
-An input lookup which found the state before it was removed can then add
-it to the per-CPU cache after deletion has removed the cache entries.
-Once the remaining references are dropped, the cache points to freed
-memory.
+The issue:
+teql_master_xmit() writes the slave's link header into the skb in
+teql_resolve() and on retry pulls it back with __skb_pull().  Two bugs:
 
-Take x->lock around the conditional transition, with bottom halves
-disabled as in xfrm_state_delete(). This preserves DEAD if expiry won
-the race. The same protection covers UPDSA when it installs a replacement
-for an ACQ state.
+1. When the skb's header is cloned (e.g. a tc-mirred action on a
+   physical device's clsact egress redirects to the teql master), the
+   write corrupts the other clone.  Call skb_cow_head() first.
 
-Fixes: cc01572e2fb0 ("xfrm: Add SA to hardware at the end of xfrm_state_construct()")
-Signed-off-by: Kyle Zeng <kylebot@openai.com>
-Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+2. The pull always removes skb_network_offset() bytes.  For an
+   AF_PACKET/SOCK_RAW frame with no dst entry, teql_resolve() adds no
+   header, so the retry strips the user-supplied one.  Pull back only
+   the length this slave added.
+
+The Fix:
+Unshare the header before the neighbour is asked to send the skb, so the
+skb is private whether the neighbour writes the link header at once or
+parks it on its arp_queue and writes it when the entry resolves.  Start
+every attempt from the network header, as neigh_resolve_output() does,
+so an skb that arrives with link-layer bytes in front of its network
+header is given one link header rather than a second one.  Track the
+added length per iteration; an AF_PACKET frame retries with its header
+intact.
+
+Conditions to recreate the bug:
+CONFIG_NET_SCH_TEQL=y and CONFIG_VETH=y, run as root. A teql master with
+two veth slaves, the first slave returning NETDEV_TX_BUSY without
+consuming the skb so that teql retries the frame on the second one:
+
+  ip link add vethBAD type veth peer name vethBADp
+  ip link add vethGOOD type veth peer name vethGOODp
+  ip link set vethBAD up;  ip link set vethBADp up
+  ip link set vethGOOD up; ip link set vethGOODp up
+  tc qdisc add dev vethBAD root teql0
+  tc qdisc add dev vethGOOD root teql0
+  ip link set teql0 up
+
+Send a SOCK_RAW frame that carries its own link header on teql0 and
+capture it on the second slave's peer. A veth transmit does not return
+NETDEV_TX_BUSY on its own; to hold the skb pending this reproduction used
+a test-only IFF_DEBUG accelerator in veth_xmit(), which is not part of
+this patch and was applied to both the unfixed and the fixed build.
+
+On the unfixed tree the captured frame arrives with its header stripped
+(176 of the 208 bytes sent, starting at the payload) because the retry
+pulls skb_network_offset() bytes while this slave added none. With the
+patch the frame arrives intact.
+
+The shared headroom case needs a second reference to the skb to survive
+the transmit. A PF_PACKET tap on the master whose socket is never
+drained keeps one alive; a kprobe on eth_header then reports cloned=1
+without the patch and cloned=0 with it. The parked path needs the
+unshare before the queue: a tc-mirred mirror on a physical device's
+clsact egress parks the clone on the teql slave's unresolved neighbour,
+so hold the original frame in a netem delay on that device and then
+resolve the slave's neighbour through a changed lladdr. Without the
+unshare the arp-queue drain writes the new link header over the original
+frame's first bytes, and a listener on the peer sees a frame addressed
+to the new lladdr instead of to itself; with the patch the queued frame
+keeps its own destination address.
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Reported-by: Sashiko (gemini) <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/patchset/20260824115928.4099988-1-victor@mojatatu.com
+Reported-by: Sashiko (nipa) <sashiko-bot@kernel.org>
+Link: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/QDISC-6HS9.v4.r0.20261111094338-1%40mojatatu.com
+Link: https://lore.kernel.org/netdev/20260824115928.4099988-1-victor@mojatatu.com/
+Link: https://lore.kernel.org/netdev/20261110101908.2e64e8e9@kernel.org/
+Link: https://lore.kernel.org/netdev/DN09UU4NHKLV.29WR92GGDPBP5@gmail.com/
+Link: https://lore.kernel.org/netdev/179543888086.3135.17583427226707859195@kernel.org/
+Cc: stable@vger.kernel.org
+Reviewed-by: Victor Nogueira <victor@mojatatu.com>
+Reviewed-by: Simon Horman <horms@kernel.org>
+Signed-off-by: Jamal Hadi Salim <jhs@mojatatu.com>
+Link: https://patch.msgid.link/QDISC-6HS9.v7.r0.20261123194720-1@mojatatu.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/xfrm/xfrm_user.c | 2 ++
- 1 file changed, 2 insertions(+)
+ net/sched/sch_teql.c |   30 +++++++++++++++++++++++++-----
+ 1 file changed, 25 insertions(+), 5 deletions(-)
 
-diff --git a/net/xfrm/xfrm_user.c b/net/xfrm/xfrm_user.c
-index 9041a9885854f..a5623ec400a43 100644
---- a/net/xfrm/xfrm_user.c
-+++ b/net/xfrm/xfrm_user.c
-@@ -811,8 +811,10 @@ static int xfrm_add_sa(struct sk_buff *skb, struct nlmsghdr *nlh,
- 		goto out;
+--- a/net/sched/sch_teql.c
++++ b/net/sched/sch_teql.c
+@@ -260,7 +260,7 @@ static int teql_qdisc_init(struct Qdisc
+ static int
+ __teql_resolve(struct sk_buff *skb, struct sk_buff *skb_res,
+ 	       struct net_device *dev, struct netdev_queue *txq,
+-	       struct dst_entry *dst)
++	       struct dst_entry *dst, int *hlen)
+ {
+ 	struct neighbour *n;
+ 	int err = 0;
+@@ -279,6 +279,18 @@ __teql_resolve(struct sk_buff *skb, stru
+ 		n = mn;
  	}
  
-+	spin_lock_bh(&x->lock);
- 	if (x->km.state == XFRM_STATE_VOID)
- 		x->km.state = XFRM_STATE_VALID;
-+	spin_unlock_bh(&x->lock);
++	/* Unshare the head before the neighbour can write or queue it. */
++	if (skb_cow_head(skb, LL_RESERVED_SPACE(dev)) < 0) {
++		err = -ENOMEM;
++		goto out;
++	}
++
++	/* Each attempt starts from the network header, as
++	 * neigh_resolve_output() does.
++	 */
++	if (skb_network_offset(skb) > 0)
++		__skb_pull(skb, skb_network_offset(skb));
++
+ 	if (neigh_event_send(n, skb_res) == 0) {
+ 		char haddr[MAX_ADDR_LEN];
  
- 	c.seq = nlh->nlmsg_seq;
- 	c.portid = nlh->nlmsg_pid;
--- 
-2.53.0
-
+@@ -286,9 +298,12 @@ __teql_resolve(struct sk_buff *skb, stru
+ 		if (dev_hard_header(skb, dev, ntohs(skb_protocol(skb, false)),
+ 				    haddr, NULL, skb->len) < 0)
+ 			err = -EINVAL;
++		/* The bytes prepended above skb->data, pulled back on retry. */
++		*hlen = skb_network_offset(skb);
+ 	} else {
+ 		err = (skb_res == NULL) ? -EAGAIN : 1;
+ 	}
++out:
+ 	neigh_release(n);
+ 	return err;
+ }
+@@ -296,11 +311,13 @@ __teql_resolve(struct sk_buff *skb, stru
+ static inline int teql_resolve(struct sk_buff *skb,
+ 			       struct sk_buff *skb_res,
+ 			       struct net_device *dev,
+-			       struct netdev_queue *txq)
++			       struct netdev_queue *txq,
++			       int *hlen)
+ {
+ 	struct dst_entry *dst = skb_dst(skb);
+ 	int res;
+ 
++	*hlen = 0;
+ 	if (rcu_access_pointer(txq->qdisc) == &noop_qdisc)
+ 		return -ENODEV;
+ 
+@@ -308,7 +325,7 @@ static inline int teql_resolve(struct sk
+ 		return 0;
+ 
+ 	rcu_read_lock();
+-	res = __teql_resolve(skb, skb_res, dev, txq, dst);
++	res = __teql_resolve(skb, skb_res, dev, txq, dst, hlen);
+ 	rcu_read_unlock();
+ 
+ 	return res;
+@@ -322,6 +339,7 @@ static netdev_tx_t teql_master_xmit(stru
+ 	struct Qdisc *start, *q;
+ 	unsigned long flags;
+ 	int nores;
++	int hlen;
+ 	int busy;
+ 
+ restart:
+@@ -348,7 +366,7 @@ restart:
+ 			continue;
+ 		}
+ 
+-		switch (teql_resolve(skb, skb_res, slave, slave_txq)) {
++		switch (teql_resolve(skb, skb_res, slave, slave_txq, &hlen)) {
+ 		case 0:
+ 			if (__netif_tx_trylock(slave_txq)) {
+ 				unsigned int length = qdisc_pkt_len(skb);
+@@ -395,8 +413,10 @@ restart:
+ 			nores = 1;
+ 			break;
+ 		}
++		/* Pull back only the header this slave added. */
++		if (hlen > 0)
++			__skb_pull(skb, hlen);
+ 		skb->dev = dev;
+-		__skb_pull(skb, skb_network_offset(skb));
+ 	} while ((q = rcu_dereference(NEXT_SLAVE(q))) != start);
+ 
+ 	if (nores && skb_res == NULL) {
 
 
