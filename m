@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917749;
-	b=2lOxYzbheTZsLPGuQG53S2sjqhpsNnYVuTmhg6vo6PbXsQFfFYT7DbhBoK+pLpzp8jyh
-	 EoaAwUOY4CruLJzj/pTp39gynYqXQoJscZZl8mflaRkX34M8aiRqilfbjA/tfLmWpHYYk
-	 VP3KTr9a09p4B3rnLhrOyLvihOYUYLk1u2C/CDSWwVlZZnpCq0HgwhI9vzOwM7+LIqXAO
-	 hJvsFqJ+GPSYORTvAVF8fJJeygzDsXzhd28N5OAZb9KdJLg07tEGEv5H3tMo6YPR5Wdfb
-	 vVIS03K6jvgPlK4zL3bl7QbsFXqNEYFTlPL4EjPj+IHa+ozVHynN/KNt7vfQcriMwNA==
+	t=1796917752;
+	b=3ohnoozzC6xM4d7Bjo3GgwkKe8qzq+jr27yfU+lxMaNV3oKmq9TqUoXCkFD7Vwq45QEx
+	 ULSEBjouGXPbZQmOMnTmLoQc+Ndun31uPTsq2YPpqk/gtxgDtaip26fre1syTXWeTfSlu
+	 ONXGjI/P1jj5JhWL2M6qMJWs1Uhs0pEtLuw+OUnyilZzdAPpNHB1vIKIL2zKoDOMJ3L8p
+	 d3/A+sHDlBe+086iI4C4vpK9/fdBQ3l9ZArMMCSHtqC0en53ctfNgPxs09ygdwn6cq9FC
+	 6oltjQGQWvtPYRax3iBHuqH4Gl87thSVpQbgu2bN31xHxvF1/0tnyxm6I1anMitLDPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917749;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917752;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=YpbsEfgxfrxA7yd8zNNZycAJAMRG2SlbhlYSfxnceKA=;
-	b=CYbhp800zx4ZNM0bPZfklsVfqIDtVyAVhOMVS0u+cPFt8kELstxzWJsmfre1dqXHe4z0
-	 AdPpqaAlb4Vz3JrkVVrQUEg0gg1Xxf+P0InrUBUffOIBiNzFyPl3CQPoXVzgfv6VNVFGC
-	 sHunLcrbz34AH9AdU9leEopedXRK6JUjjks+BN90lQod/o181jnZ/2AYZH+T0Na9sIL1k
-	 W37hO/yQ8UPQNVNa4DCJsVPJAXewWZKXOMOaKrqiVPpROxAEdVznPHYUyiMtBUMn/irbK
-	 i+9YgPZ2Fkm2LvnkdcJTJ63CZMwW1qOWuLSTS016XTEmTJvVS4ZICMKnry+i086VWWg==
+	bh=wz3IysSvaoteojj9Kh3OLepk9GExpRhfGwhNQnM8dV4=;
+	b=TF1ihwSw2I9ZcAh3cHwcAiDD+plDv+Ilcoyc1kaC+FT6lb7whTHZvhXqmKpo91cygBMQ
+	 d6pv8mxP+W73G/lo1o3wZWmT96ofAbTff1PrIHsxAJPY9e94tVSBhX/hLW1q9fwokYvDp
+	 oli5Yk2WhLhOprWYvxYCt5XMkTrr8x/eEVmqNYmPTo/CHj1cEB443ZpNoc67PxXqfAPOE
+	 Fna1tGHGV3LH7nNW4dkbShBiufZQ8evucEkfvRLuwxb3AR9xc7wegKKbirBoAWFzV8fK/
+	 i82SXSJL7NdxhUafdeR/P9/NG277AeuGabDi2zqNEKW0RoMbuQ/eTV7v/gXWFcoO8ig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="WfPmzI/H";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GwXoRy3R;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84D60606A325;
-	Thu, 10 Dec 2026 15:49:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 538A7606A31A;
+	Thu, 10 Dec 2026 15:49:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WfPmzI/H
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C61DB1F0092B;
-	Thu, 10 Dec 2026 15:49:08 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GwXoRy3R
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1C2C1F00A04;
+	Thu, 10 Dec 2026 15:49:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917749;
-	bh=YpbsEfgxfrxA7yd8zNNZycAJAMRG2SlbhlYSfxnceKA=;
+	s=korg; t=1796917752;
+	bh=wz3IysSvaoteojj9Kh3OLepk9GExpRhfGwhNQnM8dV4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WfPmzI/HCz+8quG3Djz0EKSCxvfPs/E6USQXMb2e/FeE2f7ki5+d2ZNHq5XN/bPcK
-	 VuIsR0Z6A9QLdRxPGciWsWCacid0iEqb9QZb39FFnpmw46NMS/SuiKs+D7GwatNyYc
-	 mmVcjeUwE17VIZZLqEW6Ad3RnQVCvTiHItUXc/XY=
+	b=GwXoRy3RxDNDRwRk9Qa+QYVKTjD1osxB45p0YwXFb9Ip2waZXoYg+f0hVVeirwTWu
+	 GtrLy8kW7j9ADjQ8M/O98piVQj+z0tYhUjLXPvQcg/nUBon/YON92mKE7WWpDydFtU
+	 WNyTEKedNxjwVShrm6PYxZBX737rsiYDvrDiD/Kg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Breno Leitao <leitao@debian.org>,
-	Ard Biesheuvel <ardb@kernel.org>,
-	Dave Young <dyoung@redhat.com>,
-	Sasha Levin <sashal@kernel.org>,
-	Usama Arif <usamaarif642@gmail.com>
-Subject: [PATCH 6.1 313/443] x86/efi: skip memattr table on kexec boot
-Date: Thu, 10 Dec 2026 14:38:36 +0100
-Message-ID: <20261210134028.431378915@linuxfoundation.org>
+	Beata Michalska <beata.michalska@arm.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1 340/443] arm64: errata: Extend the workaround for broken AMEVCNTR01 counter
+Date: Thu, 10 Dec 2026 14:39:03 +0100
+Message-ID: <20261210134029.142246513@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -70,49 +68,138 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Dave Young <dyoung@redhat.com>
+From: Beata Michalska <beata.michalska@arm.com>
 
-[ Upstream commit 64b45dd46e154ee7641d7e0457f3fa266e57179f ]
+[ Upstream commit 139a9b7d5a07a570d5f636db02105025ece99e16 ]
 
-efi_memattr_init() added a sanity check to avoid firmware caused corruption.
-The check is based on efi memmap entry numbers, but kexec only takes the
-runtime related memmap entries thus this caused many false warnings, see
-below thread for details:
+The erratum causing significant inaccuracies in the AMU CNT_CYCLES
+counter due to WFI/WFE has been identified in additional
+microarchitectures.
+Extend the existing workaround to cover these implementations,
+which are affected by the following errata:
 
-https://lore.kernel.org/all/20250108215957.3437660-2-usamaarif642@gmail.com/
+ - ARM Cortex-A725 erratum 3821522 (SDEN-2832921)
+ - ARM Cortex-A720 erratum 4689339 (SDEN-2439421)
+ - ARM Cortex-A720AE erratum 4689340 (SDEN-3090091)
+ - ARM Neoverse N3 erratum 4689341 (SDEN-3050973)
+ - ARM C1-Pro erratum 4689344 (SDEN-3273080)
 
-Ard suggests to skip the efi memattr table in kexec, this makes sense because
-those memattr fixups are not critical.
-
-Fixes: 8fbe4c49c0cc ("efi/memattr: Ignore table if the size is clearly bogus")
-Cc: <stable@vger.kernel.org> # v6.13+
-Reported-by: Breno Leitao <leitao@debian.org>
-Reported-and-tested-by: Usama Arif <usamaarif642@gmail.com>
-Suggested-by: Ard Biesheuvel <ardb@kernel.org>
-Signed-off-by: Dave Young <dyoung@redhat.com>
-Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
-Stable-dep-of: 6863183e8b65 ("x86/efi: Disregard the INITRD and MEMATTR config tables after kexec")
+Cc: <stable@vger.kernel.org>
+Signed-off-by: Beata Michalska <beata.michalska@arm.com>
+Signed-off-by: Catalin Marinas <catalin.marinas@arm.com>
+[ sashal: Added the missing Cortex-A720AE and C1-Pro part numbers and MIDR definitions and adjusted the placement of the Neoverse N3 and C1-Pro errata entries to fit the existing rows. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/x86/platform/efi/quirks.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ Documentation/arm64/silicon-errata.rst |  8 ++++++++
+ arch/arm64/Kconfig                     | 12 +++++++++---
+ arch/arm64/include/asm/cputype.h       |  4 ++++
+ arch/arm64/kernel/cpu_errata.c         |  8 ++++++++
+ 4 files changed, 29 insertions(+), 3 deletions(-)
 
-diff --git a/arch/x86/platform/efi/quirks.c b/arch/x86/platform/efi/quirks.c
-index a29efaf6fe411..a808ca9079abf 100644
---- a/arch/x86/platform/efi/quirks.c
-+++ b/arch/x86/platform/efi/quirks.c
-@@ -610,6 +610,11 @@ int __init efi_reuse_config(u64 tables, int nr_tables)
+diff --git a/Documentation/arm64/silicon-errata.rst b/Documentation/arm64/silicon-errata.rst
+index f1066a8fbbe9e..c6994effe77ee 100644
+--- a/Documentation/arm64/silicon-errata.rst
++++ b/Documentation/arm64/silicon-errata.rst
+@@ -157,6 +157,10 @@ stable kernels.
+ +----------------+-----------------+-----------------+-----------------------------+
+ | ARM            | Cortex-A720     | #3456091        | ARM64_ERRATUM_3194386       |
+ +----------------+-----------------+-----------------+-----------------------------+
++| ARM            | Cortex-A720     | #4689339        | ARM64_ERRATUM_3821522       |
+++----------------+-----------------+-----------------+-----------------------------+
++| ARM            | Cortex-A720AE   | #4689340        | ARM64_ERRATUM_3821522       |
+++----------------+-----------------+-----------------+-----------------------------+
+ | ARM            | Cortex-A725     | #3456106        | ARM64_ERRATUM_3194386       |
+ +----------------+-----------------+-----------------+-----------------------------+
+ | ARM            | Cortex-A725     | #3821522        | ARM64_ERRATUM_3821522       |
+@@ -211,6 +215,8 @@ stable kernels.
+ +----------------+-----------------+-----------------+-----------------------------+
+ | ARM            | Neoverse-N3     | #3456111        | ARM64_ERRATUM_3194386       |
+ +----------------+-----------------+-----------------+-----------------------------+
++| ARM            | Neoverse-N3     | #4689341        | ARM64_ERRATUM_3821522       |
+++----------------+-----------------+-----------------+-----------------------------+
+ | ARM            | Neoverse-V1     | #3324341        | ARM64_ERRATUM_3194386       |
+ +----------------+-----------------+-----------------+-----------------------------+
+ | ARM            | Neoverse-V1     | #4193790        | ARM64_ERRATUM_4118414       |
+@@ -229,6 +235,8 @@ stable kernels.
+ +----------------+-----------------+-----------------+-----------------------------+
+ | ARM            | C1-Premium      | #4193780        | ARM64_ERRATUM_4118414       |
+ +----------------+-----------------+-----------------+-----------------------------+
++| ARM            | C1-Pro          | #4689344        | ARM64_ERRATUM_3821522       |
+++----------------+-----------------+-----------------+-----------------------------+
+ | ARM            | C1-Ultra        | #4193780        | ARM64_ERRATUM_4118414       |
+ +----------------+-----------------+-----------------+-----------------------------+
+ | ARM            | MMU-500         | #841119,826419  | N/A                         |
+diff --git a/arch/arm64/Kconfig b/arch/arm64/Kconfig
+index f3a8a4dd880a3..4312e0a673542 100644
+--- a/arch/arm64/Kconfig
++++ b/arch/arm64/Kconfig
+@@ -1024,14 +1024,20 @@ config ARM64_ERRATUM_2457168
+ 	  If unsure, say Y.
  
- 		if (!efi_guidcmp(guid, SMBIOS_TABLE_GUID))
- 			((efi_config_table_64_t *)p)->table = data->smbios;
+ config ARM64_ERRATUM_3821522
+-	bool "Cortex-A725: 3821522: workaround for possible CNT_CYCLES increment error due to WFE/WFI"
++	bool "Cortex-*/Neoverse-*/C1-*: workaround for possible CNT_CYCLES increment error due to WFE/WFI"
+ 	depends on ARM64_AMU_EXTN
+ 	select ARM64_WORKAROUND_BROKEN_AMU_CONSTCNT
+ 	default y
+ 	help
+-	  This option adds the workaround for ARM Cortex-A725 erratum 3821522.
++	  This option adds the workaround for the following errata:
 +
-+		/* Do not bother to play with mem attr table across kexec */
-+		if (!efi_guidcmp(guid, EFI_MEMORY_ATTRIBUTES_TABLE_GUID))
-+			((efi_config_table_64_t *)p)->table = EFI_INVALID_TABLE_ADDR;
-+
- 		p += sz;
- 	}
- 	early_memunmap(tablep, nr_tables * sz);
++	  * ARM Cortex-A725 erratum 3821522
++	  * ARM Cortex-A720 erratum 4689339
++	  * ARM Cortex-A720AE erratum 4689340
++	  * ARM Neoverse N3 erratum 4689341
++	  * ARM C1-Pro erratum 4689344
+ 
+-	  On affected A725 cores, the CNT_CYCLES event may incur a significant
++	  On affected cores, the CNT_CYCLES event may incur a significant
+ 	  increment error when entering and subsequently exiting WFx.
+ 	  As a result, the CNT_CYCLES may diverge from the system counter
+ 	  frequency at which it is expected to increment.
+diff --git a/arch/arm64/include/asm/cputype.h b/arch/arm64/include/asm/cputype.h
+index 9bd2dc8051b68..edab4f8257774 100644
+--- a/arch/arm64/include/asm/cputype.h
++++ b/arch/arm64/include/asm/cputype.h
+@@ -97,6 +97,8 @@
+ #define ARM_CPU_PART_NEOVERSE_V3	0xD84
+ #define ARM_CPU_PART_CORTEX_X925	0xD85
+ #define ARM_CPU_PART_CORTEX_A725	0xD87
++#define ARM_CPU_PART_CORTEX_A720AE	0xD89
++#define ARM_CPU_PART_C1_PRO		0xD8B
+ #define ARM_CPU_PART_C1_ULTRA		0xD8C
+ #define ARM_CPU_PART_NEOVERSE_N3	0xD8E
+ #define ARM_CPU_PART_C1_PREMIUM		0xD90
+@@ -181,6 +183,8 @@
+ #define MIDR_NEOVERSE_V3 MIDR_CPU_MODEL(ARM_CPU_IMP_ARM, ARM_CPU_PART_NEOVERSE_V3)
+ #define MIDR_CORTEX_X925 MIDR_CPU_MODEL(ARM_CPU_IMP_ARM, ARM_CPU_PART_CORTEX_X925)
+ #define MIDR_CORTEX_A725 MIDR_CPU_MODEL(ARM_CPU_IMP_ARM, ARM_CPU_PART_CORTEX_A725)
++#define MIDR_CORTEX_A720AE MIDR_CPU_MODEL(ARM_CPU_IMP_ARM, ARM_CPU_PART_CORTEX_A720AE)
++#define MIDR_C1_PRO MIDR_CPU_MODEL(ARM_CPU_IMP_ARM, ARM_CPU_PART_C1_PRO)
+ #define MIDR_C1_ULTRA MIDR_CPU_MODEL(ARM_CPU_IMP_ARM, ARM_CPU_PART_C1_ULTRA)
+ #define MIDR_NEOVERSE_N3 MIDR_CPU_MODEL(ARM_CPU_IMP_ARM, ARM_CPU_PART_NEOVERSE_N3)
+ #define MIDR_C1_PREMIUM MIDR_CPU_MODEL(ARM_CPU_IMP_ARM, ARM_CPU_PART_C1_PREMIUM)
+diff --git a/arch/arm64/kernel/cpu_errata.c b/arch/arm64/kernel/cpu_errata.c
+index 26e9ba2902155..057c890f2c180 100644
+--- a/arch/arm64/kernel/cpu_errata.c
++++ b/arch/arm64/kernel/cpu_errata.c
+@@ -282,8 +282,16 @@ static const struct midr_range workaround_amu_constcnt_list[] = {
+ 	MIDR_RANGE(MIDR_CORTEX_A510, 0, 0, 1, 1),
+ #endif
+ #ifdef CONFIG_ARM64_ERRATUM_3821522
++	/* Cortex-A720 r0p0 - r0p2 */
++	MIDR_RANGE(MIDR_CORTEX_A720, 0, 0, 0, 2),
++	/* Cortex-A720AE r0p0 - r0p1 */
++	MIDR_RANGE(MIDR_CORTEX_A720AE, 0, 0, 0, 1),
+ 	/* Cortex-A725 r0p0 - r0p2 */
+ 	MIDR_RANGE(MIDR_CORTEX_A725, 0, 0, 0, 2),
++	/* Neoverse N3 r0p0 - r0p1 */
++	MIDR_RANGE(MIDR_NEOVERSE_N3, 0, 0, 0, 1),
++	/* C1-Pro r0p0 - r1p3 */
++	MIDR_RANGE(MIDR_C1_PRO, 0, 0, 1, 3),
+ #endif
+ 	{}
+ };
 -- 
 2.53.0
 
