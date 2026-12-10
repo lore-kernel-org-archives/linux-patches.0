@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910745;
-	b=d6yFNfrX8HDOUfX9NKHRVILGIwy8/y4mK9qt1bPtprvZgSoYu8rVH3euhcq7/ImKNPjA
-	 6/169bGqdthuCQQYrp8op9h9qKKLOOnQYJKeQCLEfK35q3BWZOeaufJZL5IywP26TK3lh
-	 NrrXlHdsIWHhPhDn2FKo4uHC2CO42sH3joVCxqOeFGknKxEjn1G6yuN8Ioc7G9qzs8Czn
-	 8pAR8eNO9m0l1IJ3f+zEiI82uFXSMjUn9rq6b5Ulq442trxR7+DKk+nzWf4/ZC7mR6oB8
-	 J+wXJ69rkHGa1FqXQ8RH9OlogXlCRhk1HWFCdAcNaFIp4TGu4kx1Axrs0LVxTtWba4g==
+	t=1796910748;
+	b=rm+9isD3qzC2BgOKQgTNgChy5XHal2zF4Y76bsjxEOPs3/vUlf9y4jYHXilkGMVHtefk
+	 vylgOarTpT4pVO+RKUyYorBBiTOHzEzgaW5kNYOdelD0NJn8b00J5rG5AUSPfZXpscMLu
+	 DuqwAzflXomLOka8ch0vHzpHJOFrHghEHohHyxpDoq3fnUpPJ4BDSvlcuMGTdkwm2NM8D
+	 lmvzv0A95It9vKeRbB6n5nStgQpgjbWSIdhTEkUHrWoPEPW7z5rVQ84qhbLyViO5cTU4C
+	 2ftB8cqLV9grFVk44jgQedCeW8QswiAF3KybpXTM2zl29NJpTAv8X8R8/hS94GT880w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910745;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910748;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=MMJRey/GXfQ++W0mj7VJtL045OaF2jtn7hS15wGjHW4=;
-	b=c6WOwr96LrzrjyBB9dNdsv8boujkAW+W7bC5NQ4qFP//OJlkZMS9jup4gJ0ZTu0lYYT3
-	 Q6Fl2j7wnnryxkcq20bIwN5TQQPll2UpjmOnv52kJ+METlvd5+0+Hrzb3r37LCpl16/SN
-	 9PX0+eYrUXHuvGyLLCGZtr00qYyRk0++R+X52ncDZpNyBKDBtwVNrfXzd5MfCi+MPnTG6
-	 d7csYWLVYjFcusJ5wvJHNh31dY2xLpkidMOsLuB6oZg9ukbTADtq2obCQV0JNP++8gqvZ
-	 FKT6DKlRQyS0dS4u3MzHqEOQuhpQHXY00YlwhkvmIl6n6/jvTxI6LVky36pIbPLAVjg==
+	bh=srOncSQiNdzEdq02XwUV5BwL7b7QEvE2AEjJM1VpcMU=;
+	b=vUy366tFLAXT4xoWC+CVyrEoWLwb0o1uPZ8n1RbtVjXvAWvm4zd5XlDlvaylTf3jeSXG
+	 KWxXRDhTtOhSLEc35g3n+Kj0mYwElRjl80RsWiQxmY2wRh7KDFtNVGVa/3NT89gkWqRb1
+	 GmJNOot9v+4gxRfz6MpIB/XeuqNE2iLw4PflLjt75VLJx5pr9O0fVrv0joWcxxZYJZeWu
+	 h+ALkamYsnhX/waeiqjRbwTRPbH11VOjmKQ8MwHNNVXXRYmVx7/ZbxZztc0KmRssLLpfc
+	 5uqFYuRlukR2an99+aPAq5kSKj/ydBZgjtXEmXySSbLq5ZGqkwXmnNMjhv9415sG39A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PQcw7uQV;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="trXyE/Pf";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EF25606A31A;
-	Thu, 10 Dec 2026 13:52:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54DDC606A31A;
+	Thu, 10 Dec 2026 13:52:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PQcw7uQV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94A981F00936;
-	Thu, 10 Dec 2026 13:52:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=trXyE/Pf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FBD61F0092B;
+	Thu, 10 Dec 2026 13:52:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910745;
-	bh=MMJRey/GXfQ++W0mj7VJtL045OaF2jtn7hS15wGjHW4=;
+	s=korg; t=1796910748;
+	bh=srOncSQiNdzEdq02XwUV5BwL7b7QEvE2AEjJM1VpcMU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PQcw7uQVCgYpMQFpZbPT+aX5GJUWxikU+OrBP1GNJcXhFDTdBFKLBEAcLJrOS0feE
-	 GHgtH4loJZkqkrKW5Yhv48xOq3ADjx18GY/ceGdgf1SDSC89s1QNG3xwpSHdwcThIz
-	 ZsWTDs2zR2Shp2kATseUoTZYIVyVvrqtv40W/cIw=
+	b=trXyE/Pf8RIuKlXPxMN35nEmOB3/Kf09LbSgu8DJ2plLGaQTAwzmtLJ1u/Cp2gggr
+	 CmCmgjOJ8mW24RQvamYDHBZepuf++2GBhTbvFqOm7MUXQyN7pgkShlJNg/CYIdQBp0
+	 gnvNjOGnjX/LzuQ6yKx5cvJugsqj+THe29576onU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jan Kara <jack@suse.cz>,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 222/509] ext4: dont use the kiocb after a direct read was queued
-Date: Thu, 10 Dec 2026 14:36:09 +0100
-Message-ID: <20261210134029.258359320@linuxfoundation.org>
+Subject: [PATCH 7.3 223/509] pinctrl: qcom: sm8250: mark egpio as a GPIO pin function
+Date: Thu, 10 Dec 2026 14:36:10 +0100
+Message-ID: <20261210134029.283807223@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -68,94 +68,39 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Christian Brauner <brauner@kernel.org>
+From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 
-[ Upstream commit a63f17c4cacafcc9ff8c88651b42cd62b936d729 ]
+[ Upstream commit 0c77a239ed4f8853901d6627aa479ab52633b760 ]
 
-ext4_dio_read_iter() calls file_accessed(iocb->ki_filp) after it
-submitted the direct read. But once the read was queued the kiocb
-belongs to the completion handler. If the read completes before
-ext4_dio_read_iter() gets to file_accessed() and the completion handler
-frees the kiocb it reads freed memory.
+The egpio function in the sm8250 driver is registered as a strict pin
+function. With strict pinmux, a pin muxed to egpio cannot then be
+requested as a GPIO.
 
-aio and io_uring hold a reference to the kiocb until the submission
-returned so they don't have that problem. The fileio backend of the
-scsi target with fd_async_io=1 frees the kiocb in the completion
-handler:
+Use MSM_GPIO_PIN_FUNCTION() to tell the pinctrl core that this pin can
+be used as a GPIO.
 
-  BUG: KASAN: slab-use-after-free in ext4_dio_read_iter+0x5e1/0x690
-  Workqueue: target_submission target_queued_submit_work
-  Call Trace:
-   <TASK>
-   dump_stack_lvl+0x5d/0x80
-   print_report+0x14b/0x4b0
-   kasan_report+0x108/0x130
-   ext4_dio_read_iter+0x5e1/0x690
-   fd_execute_rw+0xd30/0x1700
-   __target_execute_cmd+0x53/0x190
-   transport_generic_new_cmd+0x65a/0xdb0
-   __target_submit+0x12c/0x380
-   target_queued_submit_work+0x73/0x270
-   process_one_work+0x946/0x1820
-   worker_thread+0x4f1/0xd60
-   kthread+0x364/0x460
-   ret_from_fork+0x525/0x770
-   ret_from_fork_asm+0x1a/0x30
-   </TASK>
-
-  Allocated by task 59:
-   __kmalloc_noprof+0x223/0x830
-   fd_execute_rw+0x766/0x1700
-   __target_execute_cmd+0x53/0x190
-   transport_generic_new_cmd+0x65a/0xdb0
-   __target_submit+0x12c/0x380
-   target_queued_submit_work+0x73/0x270
-
-  Freed by task 14:
-   kfree+0x267/0x6a0
-   blk_update_request+0x3f5/0x1260
-   blk_mq_end_request+0x59/0x450
-   blk_complete_reqs+0xb0/0x130
-   handle_softirqs+0x20c/0x860
-   run_ksoftirqd+0x31/0x60
-
-Remember the file before the read is submitted. xfs avoids the same
-problem by calling file_accessed() before it submits the read.
-
-Fixes: b1b4705d54ab ("ext4: introduce direct I/O read using iomap infrastructure")
-Link: https://patch.msgid.link/20261113-work-ext4-dio_read_kiocb-v1-1-172a88be803c@kernel.org
-Reviewed-by: Jan Kara <jack@suse.cz>
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Fixes: b39e9199fbe1 ("pinctrl: qcom: sm8250: Add egpio support")
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Link: https://patch.msgid.link/20261126-qcom-pinctrl-egpio-v2-1-521fb057d3bd@oss.qualcomm.com
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/ext4/file.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ drivers/pinctrl/qcom/pinctrl-sm8250.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/fs/ext4/file.c b/fs/ext4/file.c
-index 6750d46fe31c4..04c8f4ad25569 100644
---- a/fs/ext4/file.c
-+++ b/fs/ext4/file.c
-@@ -68,8 +68,9 @@ static bool ext4_should_use_dio(struct kiocb *iocb, struct iov_iter *iter)
- 
- static ssize_t ext4_dio_read_iter(struct kiocb *iocb, struct iov_iter *to)
- {
-+	struct file *file = iocb->ki_filp;
-+	struct inode *inode = file_inode(file);
- 	ssize_t ret;
--	struct inode *inode = file_inode(iocb->ki_filp);
- 
- 	if (iocb->ki_flags & IOCB_NOWAIT) {
- 		if (!inode_trylock_shared(inode))
-@@ -96,7 +97,8 @@ static ssize_t ext4_dio_read_iter(struct kiocb *iocb, struct iov_iter *to)
- 		ret = iomap_dio_rw(iocb, to, &ext4_iomap_ops, NULL, 0, NULL, 0);
- 	inode_unlock_shared(inode);
- 
--	file_accessed(iocb->ki_filp);
-+	/* The kiocb may be gone once the read was queued. */
-+	file_accessed(file);
- 	return ret;
- }
- 
+diff --git a/drivers/pinctrl/qcom/pinctrl-sm8250.c b/drivers/pinctrl/qcom/pinctrl-sm8250.c
+index abf5f68ef62f5..8791b4f0dde41 100644
+--- a/drivers/pinctrl/qcom/pinctrl-sm8250.c
++++ b/drivers/pinctrl/qcom/pinctrl-sm8250.c
+@@ -1026,7 +1026,7 @@ static const struct pinfunction sm8250_functions[] = {
+ 	MSM_PIN_FUNCTION(ddr_pxi3),
+ 	MSM_PIN_FUNCTION(dp_hot),
+ 	MSM_PIN_FUNCTION(dp_lcd),
+-	MSM_PIN_FUNCTION(egpio),
++	MSM_GPIO_PIN_FUNCTION(egpio),
+ 	MSM_PIN_FUNCTION(gcc_gp1),
+ 	MSM_PIN_FUNCTION(gcc_gp2),
+ 	MSM_PIN_FUNCTION(gcc_gp3),
 -- 
 2.53.0
 
