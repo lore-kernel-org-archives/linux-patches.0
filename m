@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912008;
-	b=kutvJH8X7DUJ94KIRd0Y4fFLZ/4SvrlXF4Ly4DdTMOJyESR2PFjZ3Pdpur02cSlgQ+LI
-	 6sVQ20/ACo4ETEyZ2mqMnvaXDmqBNg/2segBWswW5eCIkkyidMCL5VrLm1ItsQ+naTIwE
-	 7zGaOQkKGFhdam4qx+xULwpXqcJzdDwm/d/pt1rfvMT1oKC5zuvf1W/4hHWhRywk5MEyz
-	 plWU6xF+A4k1jn3cofEyeHdReCkIh+dDx0SFgYnLMlsQBNeWCC3RoIIiKS2/yteOn4+gH
-	 nSHFiQUajiNTCLpQJ+jExanVJ/g3gRt4WRv5QK/cq6bwGq9YFcQea+vEYwmbrh90BHQ==
+	t=1796912011;
+	b=zq5BKz4BplBPKi9UB5HUNT5n36bslgHDW/03JRJFlqtihntI2cYoVnq8fHQBawjUzdIU
+	 SgVP98s8w0rM5HgUSxMpXB63kt2UHIBid+hMRVeXkoX78RMdfzSc8NTMFSXxa6nKuaXgQ
+	 qXcSZW3a77Ymwc/6bdkLTNij1g98aGuVPhIGOlCNt3wZ6sevGKU40eDmi2EYg+AB5SUcu
+	 90dDGB7hKbuTgwmPIg69yRiwebOcmJwLd3PYm58oDIDWB9Tel1xqI9PzuUF5jCN3t6hl5
+	 k5tElUmDWtqetsKTSCxX+i+dUDCPyvCS5PQS/AkiG57H8GpX9ff6Sw54GNKGDNoWMHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912008;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912011;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=vcQ/9XEgYqarQ/GZ+7tPJulkTtKTNGNMHPWzaMJczq8=;
-	b=z/+WoKxzQulZkHXOyr96GN7QFWBvwGFeBGH+yI/jFcd2MafaAY9FPVZUvUgiuAXwTrLp
-	 gsYJ29AEzkc8Cm3cZNMShq57ztXeC3gbJW43D36bxRN6hOC83CZEkHFyIZYgTAvCi1tDa
-	 y83iVvBJ0J53kaLamD1L1cR8wvvDGFq5krTzuLxI2yoY7upHhmIfeJ9aTwYCjEPPi5F8S
-	 sH2LaFqYbEhgYISzP6N01R2/xcvsXWvkRPkKygoU/Z61d2r2zWj9iUG2c4a1KkyytczIa
-	 LIli5CObeMQ6m48laC8dIkmw/3fHeo3a50OvRdkJmhwM2TRf8nSadkIPW07r3mb/1PA==
+	bh=GMlESFob/La8ucR59Az5aFs4X/v++g9nbLYqVpCmfGs=;
+	b=eqzYliEsDvfr0+MnMY7SmOmrM7xFjjewXKhY7ucs/IkgBRPjEKn2ADb2982cR3US56yz
+	 Sj9QWEVwhmxuBU1Np4EAngCIg7nEXut2QKXkh2I+oHoji9zAa0wh+0EsnmCWJ7fyC5Km8
+	 /6Ez+bNjAE9Eaou6k3qyw7kxsQNwC+6HZmdo/0bInPKqDlcbq7l0CgmAFKZeKiLNRZNmH
+	 swcXqSe/bp3wxj3C09sZJS/1Exj1TQDsDr3T6Ip5ahsU48TvMwZ+hRH1IJd1aJmzDz0k9
+	 p1Iwd+7JDREyKJj5uxdQ4vmNta5Ez9FkY9g+MjQdgTNekxuS8NSk+D/yarj9axfLK6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=031p7KhA;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Jp7cHxUq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE35A606A327;
-	Thu, 10 Dec 2026 14:13:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F891606A31A;
+	Thu, 10 Dec 2026 14:13:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=031p7KhA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 270651F0092B;
-	Thu, 10 Dec 2026 14:13:27 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Jp7cHxUq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE2CD1F0092B;
+	Thu, 10 Dec 2026 14:13:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912008;
-	bh=vcQ/9XEgYqarQ/GZ+7tPJulkTtKTNGNMHPWzaMJczq8=;
+	s=korg; t=1796912011;
+	bh=GMlESFob/La8ucR59Az5aFs4X/v++g9nbLYqVpCmfGs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=031p7KhAdkXNrfAM8ia2xURcAd8s8DV04SLLblO2Y99gHrMTTh/bZAW1HssIiNHIR
-	 aygAWs14LfF1hrNWtwWlIF7eXHLSaH1qFnNa8cya2Hu0mol6GkXKKyo7kZaAfp2N1p
-	 UjZBgJuZDFTgT6uU13u9zACvsv0XMvrufRPcbMIo=
+	b=Jp7cHxUqcQkUuUqOLr0f+JjDBuIkiLIFm/PkNMUth8wFq0L0D9ZNmR+snKWZdMoN0
+	 mYDufYESuEbo+f07JJssGeeHHKF6YLVs7zfivFUYg9gXKxF0pj9bsWOxAbny6XFMyy
+	 u0N6tjTzdzsV+gUE5eCKhfmGzgBzTrXir5rZshNQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Christoph Hellwig <hch@lst.de>,
-	Nilay Shroff <nilay@linux.ibm.com>,
-	Chaitanya Kulkarni <kch@nvidia.com>,
-	John Garry <john.g.garry@oracle.com>,
+	Peng Fan <peng.fan@nxp.com>,
 	Keith Busch <kbusch@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 162/588] nvme-multipath: put module reference when delayed removal work is canceled
-Date: Thu, 10 Dec 2026 14:33:54 +0100
-Message-ID: <20261210134036.266450230@linuxfoundation.org>
+Subject: [PATCH 6.18 163/588] nvme: use assign_bit() where applicable
+Date: Thu, 10 Dec 2026 14:33:55 +0100
+Message-ID: <20261210134036.291715619@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -71,39 +69,37 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: John Garry <john.g.garry@oracle.com>
+From: Peng Fan <peng.fan@nxp.com>
 
-[ Upstream commit 3f150f0f010f234f34a67897344f18e68fe803f7 ]
+[ Upstream commit cf23a7bc34e46f4a58c077607bdb9c3c9a00baad ]
 
-The delayed disk removal work is canceled when a NS (re)appears. However,
-we do not put the module reference grabbed in nvme_mpath_remove_disk(), so
-fix that.
+Convert open-coded if/else with set_bit/clear_bit to the assign_bit API.
 
 Reviewed-by: Christoph Hellwig <hch@lst.de>
-Reviewed-by: Nilay Shroff <nilay@linux.ibm.com>
-Reviewed-by: Chaitanya Kulkarni <kch@nvidia.com>
-Signed-off-by: John Garry <john.g.garry@oracle.com>
+Signed-off-by: Peng Fan <peng.fan@nxp.com>
 Signed-off-by: Keith Busch <kbusch@kernel.org>
 Stable-dep-of: de11351db156 ("nvme-multipath: apply delayed_removal_secs changes to a pending removal")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/nvme/host/core.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/nvme/host/multipath.c | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
-index 16d415ccfed18..53ec30d18d828 100644
---- a/drivers/nvme/host/core.c
-+++ b/drivers/nvme/host/core.c
-@@ -4093,7 +4093,8 @@ static int nvme_init_ns_head(struct nvme_ns *ns, struct nvme_ns_info *info)
- 	mutex_unlock(&ctrl->subsys->lock);
+diff --git a/drivers/nvme/host/multipath.c b/drivers/nvme/host/multipath.c
+index b396e3c5cffe3..cdf42e4708d99 100644
+--- a/drivers/nvme/host/multipath.c
++++ b/drivers/nvme/host/multipath.c
+@@ -1166,10 +1166,7 @@ static ssize_t delayed_removal_secs_store(struct device *dev,
  
- #ifdef CONFIG_NVME_MULTIPATH
--	cancel_delayed_work(&head->remove_work);
-+	if (cancel_delayed_work(&head->remove_work))
-+		module_put(THIS_MODULE);
- #endif
- 	return 0;
- 
+ 	mutex_lock(&head->subsys->lock);
+ 	head->delayed_removal_secs = sec;
+-	if (sec)
+-		set_bit(NVME_NSHEAD_QUEUE_IF_NO_PATH, &head->flags);
+-	else
+-		clear_bit(NVME_NSHEAD_QUEUE_IF_NO_PATH, &head->flags);
++	assign_bit(NVME_NSHEAD_QUEUE_IF_NO_PATH, &head->flags, sec);
+ 	mutex_unlock(&head->subsys->lock);
+ 	/*
+ 	 * Ensure that update to NVME_NSHEAD_QUEUE_IF_NO_PATH is seen
 -- 
 2.53.0
 
