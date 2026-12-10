@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912611;
-	b=chglA6wRZKjNjahES+3oRQWkX2yS8qhz6pL23RLY4CI8V+cBXmXFOwJqST5wm2tY13lK
-	 V8JVMzTksy5Vt+7saZydxqGksf8BLsltU6hn7zg13bt+5VZ0TK04lvgAosVOUJBvX2YNn
-	 LVDZbghpeF4C3n+Im8Z7JhsU0CyzcgbI7U2DF+IWcHd3Hqq2fc0qt9pnVputxPDnQ636M
-	 m2UCwN0H2Z0/TzOnSkVCHKAjLw9kbUMDN7K7+Dp6MADb4Pa9on/WE0hHjx+oj9PrNe9+t
-	 6N2510wcV9z/OotNPbRtQ8sG26Vj8i01Gld3wjWFE19s36mzSXQOZ1JjaNAQP7W+uwg==
+	t=1796912614;
+	b=zw6EcMNVdS/u3tPWTpBYdjIXlNlwWo3ZyOWWuodZb2dVg9X6oRROCePUvfT3bWQiCIQ1
+	 pBEZQljlQ/YZNdzkUQYpQ49fyiRHHWJnwM7bPBLJsMJvsig/noTG/s66sgvcBqsdRTGhI
+	 XJRNPCuHZQx1fdbXsFF+2yWnPd9B6+qojhZG2LvUO8GDwKg0gIHXpHLTnOqOSkky66JiQ
+	 uEc3un3eUCH5u48eM3KWGHWFAGCpxMn7+vP2FU1TmuLPICzaSlwkI8iX/5llq2hKnsuUA
+	 OkhFUO3muFHBGQgZfwpqWRgXu859/NbE+6kD2rBLeRBV1DEkxY5hX2cw3ptO7yxiMtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912611;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912614;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=PebJ53FdWMJinkJTAThCEWj1DQQxEYgM36Yk2QaxgEI=;
-	b=bd2dvgmZZU2xNgvijuftDCSh29bckHX6tJnvKXZlWkYyUOBPBEaYfZKL3/9HB8XuEI5E
-	 JaLE69RC4IcKjbpsNZV26WeqJf3pf2zwyliLnpP0ZAzdOn3Yj1jTpFYqAKwdf/DhlPnXr
-	 ruVbErhXWCjtYK8QD6129NSPGzE05PJ9/32JhbvNv7sjVbkwhb0K1ekUlYRE0PYB41irX
-	 k9O4+hK77LvlvJMy0Nf6mK2TBoQl/4ymhrpEsL5OC2D1S2MaS+tIdZIQWtwMhEJvgBDAo
-	 HaXKQUgqpK1OYnN3/YnsSPaO5aPSVg1qIqYG1aNgpN3UTYxXqUp4VPH+Y42bNMcUDxg==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=2GBzyTUBfG9OACsWre8qIoPt6Qtvdx/SVDKdnPmAaCc=;
+	b=QpIBEJ4GI3CkqaWixq7WX6CIi8FjNq6Dwr0EQ+QyhNG2r8mQB/R/RN1UFiuEWfOSbrN6
+	 1JavY0J5abqlhMEke2nNwDHar9I28kS6uPjx4d2T9zWCYukCjhQLk5Y1oZK40cyr0UEQp
+	 qNBpvqdKDiwUOK7NgNstDbUhqRG2qlpgM4LsTT7n9WtQM1K3upzKFhWSdNIYvlogPkO25
+	 vYyIRba/dxPUkQ7y0Oxxi9hHH0dA6rVK2YHPkc370eLJ1OW92NQhovhJEIrsNH0JqaG1Q
+	 o6urF/YbPE2XBLXsm4K4v5CXqWCNzecpGeTiOXQmFt5KzyFJsLX7rg7FF5WkJjXprQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1F78H8mm;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=G3QF2Yka;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57EA3606A33F;
-	Thu, 10 Dec 2026 14:23:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23EAC606A339;
+	Thu, 10 Dec 2026 14:23:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1F78H8mm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A6FCE1F00A11;
-	Thu, 10 Dec 2026 14:23:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=G3QF2Yka
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 771A21F00A12;
+	Thu, 10 Dec 2026 14:23:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912611;
-	bh=PebJ53FdWMJinkJTAThCEWj1DQQxEYgM36Yk2QaxgEI=;
+	s=korg; t=1796912614;
+	bh=2GBzyTUBfG9OACsWre8qIoPt6Qtvdx/SVDKdnPmAaCc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=1F78H8mmh1rftiRlFslU2UGhL3GLJPmmaNvnpt09oXSIHFXpLnXW68szfE/nazasU
-	 YlmDDL7OTVtHHuFTsWoWbuW5m7NPuKfHoAqyyXQaDn+BVpWesmZMzdHppJhR7UgAV5
-	 LJW5WsrX+IqRaR5xrYSZ5TfJd1YUqISWIX333SDk=
+	b=G3QF2YkaC03jb9FA84WLT72ukfFqjPboyqzZU9nFLtMyHYlL+o07sWlshMdJFcdVX
+	 1PFI0EhCFpA03RTOaLsZD7H3NfAxrEblkz9QZObXuOIDy0yhn9pK/YSjiiTpydo9bX
+	 3HRBcIDPIwj/XSyd6GbZ/zZLOIu8s/i3cEF+a2DE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	David Howells <dhowells@redhat.com>,
-	Paulo Alcantara <pc@manguebit.org>,
+	stable <stable@kernel.org>,
+	=?UTF-8?q?Antonio=20V=C3=A1zquez=20Blanco?= <antoniovazquezblanco@gmail.com>,
+	Alexander Usyskin <alexander.usyskin@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 376/588] smb: client: retry writeback on interrupts and allocation failures
-Date: Thu, 10 Dec 2026 14:37:28 +0100
-Message-ID: <20261210134041.585569777@linuxfoundation.org>
+Subject: [PATCH 6.18 377/588] mei: me: add ice lake point LP iTouch DID
+Date: Thu, 10 Dec 2026 14:37:29 +0100
+Message-ID: <20261210134041.609345898@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -62,123 +63,83 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Paulo Alcantara <pc@manguebit.org>
+From: Antonio Vázquez Blanco <antoniovazquezblanco@gmail.com>
 
-[ Upstream commit fb39fbd782bcd2dccd05f633bc6ac348209dc272 ]
+[ Upstream commit 73383d06da9a1ded4c85845407cb4029aeecca39 ]
 
-Issuing writes from a worker only helps when the task is already dying
-at issue time.  A fatal signal can still arrive after that check and
-before __smb_send_rqst() checks again, or while waiting for a credit in
-cifs_call_async(), or in the middle of a send.  The write then fails
-with -ERESTARTSYS, which isn't a replayable error, so netfs marks the
-subrequest failed and drops its folios clean:
+Add the device ID for the Intel Precise Touch & Stylus (iTouch) function
+on Ice Lake Point LP. It appears as PCI device 8086:34e4, next to the
+regular MEI function at 8086:34e0, on Microsoft Surface Pro 7 and
+Surface Laptop 3.
 
-  netfs_sreq: R=000041f6[2] UPLD SUBMT ... s=400000 0/400000
-  smb3_write_err: R=000041f6[2] ... offset=0x400000 len=0x400000 rc=-512
-  netfs_failure: R=000041f6[2] UPLD ... upload e=-512
+Without this entry mei_me does not bind, the touch controller is
+unreachable, and neither the touchscreen nor the pen work. Users
+currently work around this by binding the device by hand at boot:
 
-losing 4MiB of a 64MiB file closed by a task killed meanwhile.  A failed
-memory allocation while building or sending a write drops its data the
-same way.
+  echo "8086 34e4 ffffffff ffffffff 0 0 9" > \
+          /sys/bus/pci/drivers/mei_me/new_id
 
-No server status maps to an interrupt error or to -ENOMEM, so for
-writeback such errors always mean the client gave up locally.  Mark the
-subrequest for retry, with backoff and giving up on umount -f, as cifs
-did with is_retryable_error() before switching to netfslib and as NFS
-does for these errors.  netfs collects writeback from a workqueue, so
-the retry gets prepared and issued with no signals pending.
+where the trailing 9 is the mei_me_cfgs[] index of MEI_ME_PCH12_CFG.
+That is fragile by construction, since the index is positional and any
+reordering of the config array silently changes which config the device
+gets.
 
-Only the SMB2 read and write paths sleep before replaying, so SMB1 would
-resend such writes right away.  Move the sleep to cifs_issue_read() and
-__cifs_issue_write().
+This ID was first reported in June 2020, together with Sunrise Point's
+0x9d3e, in "mei: me: Add itouch device IDs for SPT / ICP" [1]. That
+submission was declined over the server platform ID conflict, and the
+Sunrise Point half was subsequently added in commit 372a829862e5 ("mei:
+me: add MEI device for SPT with ITPS capability"). Ice Lake Point was
+never added.
 
-Fixes: 3ee1a1fc3981 ("cifs: Cut over to using netfslib")
-Reviewed-by: David Howells <dhowells@redhat.com>
-Signed-off-by: Paulo Alcantara <pc@manguebit.org>
-Cc: stable@vger.kernel.org
+Use MEI_ME_PCH12_SPS_ITOUCH_CFG, so that the device is reported with the
+correct kind and the SPS firmware exclusion applies. Note this is not the
+config the manual new_id workaround above selects: it reports kind
+"itouch" rather than "mei", and it does not set up a DMA ring.
+
+Link: https://lore.kernel.org/all/20200601155954.764558-1-dorian.stoll@tmsp.io/ [1]
+Cc: stable <stable@kernel.org>
+Signed-off-by: Antonio Vázquez Blanco <antoniovazquezblanco@gmail.com>
+Acked-by: Alexander Usyskin <alexander.usyskin@intel.com>
+Link: https://patch.msgid.link/20261029084859.4537-1-antoniovazquezblanco@gmail.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+[ sashal: Added the new PCI ID table entry using this tree's no-space brace style ({PCI_DEVICE_DATA(...)},) instead of upstream's spaced style to resolve the context conflict. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/smb/client/file.c    | 14 ++++++++++++++
- fs/smb/client/smb2pdu.c | 12 ++----------
- 2 files changed, 16 insertions(+), 10 deletions(-)
+ drivers/misc/mei/hw-me-regs.h | 1 +
+ drivers/misc/mei/pci-me.c     | 1 +
+ 2 files changed, 2 insertions(+)
 
-diff --git a/fs/smb/client/file.c b/fs/smb/client/file.c
-index 19b7b6809e8c1..4db215cf64fb2 100644
---- a/fs/smb/client/file.c
-+++ b/fs/smb/client/file.c
-@@ -213,6 +213,9 @@ static void __cifs_issue_write(struct netfs_io_subrequest *subreq)
- 	if (wdata->req->cfile->invalidHandle)
- 		goto fail;
+diff --git a/drivers/misc/mei/hw-me-regs.h b/drivers/misc/mei/hw-me-regs.h
+index 5967f95891a1f..dd44cadf6c346 100644
+--- a/drivers/misc/mei/hw-me-regs.h
++++ b/drivers/misc/mei/hw-me-regs.h
+@@ -92,6 +92,7 @@
+ #define PCI_DEVICE_ID_INTEL_MEI_CDF        0x18D3  /* Cedar Fork */
  
-+	if (wdata->replay && wdata->cur_sleep)
-+		msleep(wdata->cur_sleep);
-+
- 	wdata->server->ops->async_writev(wdata);
- out:
- 	return;
-@@ -353,6 +356,9 @@ static void cifs_issue_read(struct netfs_io_subrequest *subreq)
- 	    subreq->rreq->origin != NETFS_DIO_READ)
- 		__set_bit(NETFS_SREQ_CLEAR_TAIL, &subreq->flags);
+ #define PCI_DEVICE_ID_INTEL_MEI_ICP_LP     0x34E0  /* Ice Lake Point LP */
++#define PCI_DEVICE_ID_INTEL_MEI_ICP_LP_3   0x34E4  /* Ice Lake Point LP 3 (iTouch) */
+ #define PCI_DEVICE_ID_INTEL_MEI_ICP_N      0x38E0  /* Ice Lake Point N */
  
-+	if (rdata->replay && rdata->cur_sleep)
-+		msleep(rdata->cur_sleep);
-+
- 	trace_netfs_sreq(subreq, netfs_sreq_trace_submit);
- 	rc = rdata->server->ops->async_readv(rdata);
- 	if (rc)
-@@ -2691,6 +2697,14 @@ void cifs_write_subrequest_terminated(struct cifs_io_subrequest *wdata, ssize_t
- 			netfs_resize_file(ictx, wrend, true);
- 	}
+ #define PCI_DEVICE_ID_INTEL_MEI_JSP_N      0x4DE0  /* Jasper Lake Point N */
+diff --git a/drivers/misc/mei/pci-me.c b/drivers/misc/mei/pci-me.c
+index 5b6aaa4d3a1cb..2ec8f9fe88919 100644
+--- a/drivers/misc/mei/pci-me.c
++++ b/drivers/misc/mei/pci-me.c
+@@ -97,6 +97,7 @@ static const struct pci_device_id mei_me_pci_tbl[] = {
+ 	{PCI_DEVICE_DATA(INTEL, MEI_CMP_H_3, MEI_ME_PCH8_ITOUCH_CFG)},
  
-+	if ((is_interrupt_error(result) || result == -ENOMEM) &&
-+	    wreq->origin == NETFS_WRITEBACK && cifs_io_should_replay(wdata)) {
-+		wdata->replay = true;
-+		trace_netfs_sreq(&wdata->subreq,
-+				 netfs_sreq_trace_io_retry_needed);
-+		__set_bit(NETFS_SREQ_NEED_RETRY, &wdata->subreq.flags);
-+	}
-+
- 	netfs_write_subrequest_terminated(&wdata->subreq, result);
- }
+ 	{PCI_DEVICE_DATA(INTEL, MEI_ICP_LP, MEI_ME_PCH12_CFG)},
++	{PCI_DEVICE_DATA(INTEL, MEI_ICP_LP_3, MEI_ME_PCH12_SPS_ITOUCH_CFG)},
+ 	{PCI_DEVICE_DATA(INTEL, MEI_ICP_N, MEI_ME_PCH12_CFG)},
  
-diff --git a/fs/smb/client/smb2pdu.c b/fs/smb/client/smb2pdu.c
-index 8cecfb37c1196..1b7ee4cfdc15d 100644
---- a/fs/smb/client/smb2pdu.c
-+++ b/fs/smb/client/smb2pdu.c
-@@ -4844,12 +4844,8 @@ smb2_async_readv(struct cifs_io_subrequest *rdata)
- 
- 	shdr = (struct smb2_hdr *)buf;
- 
--	if (rdata->replay) {
--		/* Back-off before retry */
--		if (rdata->cur_sleep)
--			msleep(rdata->cur_sleep);
-+	if (rdata->replay)
- 		smb2_set_replay(server, &rqst);
--	}
- 
- 	if (rdata->credits.value > 0) {
- 		shdr->CreditCharge = cpu_to_le16(DIV_ROUND_UP(io_parms.length,
-@@ -5258,12 +5254,8 @@ smb2_async_writev(struct cifs_io_subrequest *wdata)
- 	}
- #endif
- 
--	if (wdata->replay) {
--		/* Back-off before retry */
--		if (wdata->cur_sleep)
--			msleep(wdata->cur_sleep);
-+	if (wdata->replay)
- 		smb2_set_replay(server, &rqst);
--	}
- 
- 	cifs_dbg(FYI, "async write at %llu %u bytes iter=%zx\n",
- 		 io_parms->offset, io_parms->length, iov_iter_count(&wdata->subreq.io_iter));
+ 	{PCI_DEVICE_DATA(INTEL, MEI_TGP_LP, MEI_ME_PCH15_CFG)},
 -- 
 2.53.0
 
