@@ -1,54 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911353;
-	b=rQ9GWoHxNwWwLdktn/0W7KRKMO9GEGuQiYXTMHjEWbY/CL//RAVTO+IlWwgCnmsDNcY1
-	 ayT9gQI/2ey4VU5bUL+qilVMPkemoKTQcHgD1ySsoVvn4uyS/vmAboWwew6Zkmku0dTFN
-	 SQrtYct56Tl/xkK/sJ5+z5e156AHQUhtDyKGgt7r7lHezdn7oQum7Cvy0J+Nhfbg1G9eE
-	 6mY+IREgiZiQpOXJUFsrGg4efkkTUl3/7oAprIQDA26NgGHWRSV9ahT1/bFojMyiXdKmi
-	 dZp+A0fHpvPRTwdt4hWJZZy6IgDoXF+kScv2kIqHmi1I3er86kk204/R1E1iYG3Ry2g==
+	t=1796911356;
+	b=zUbqiuGxzGEFflCWtIWCVwVT/0OwXEhMGZuWg/dz95lIPASLQVyOMUFeKH43ZVxE9/hq
+	 HnMPIOjRkji8K/w4+piDRccHWNFP31aBsHF6o17qp3jH7aRVbQZqZE0i3m5m0lxNWjU+D
+	 GoD0d77YfycqS5so+EdqsFiatFjCRQJudf3a3QjPnhTFiXP3wlNEIUX+gO0lNLj/XLNAF
+	 1EkCz0kvgUCVzuuGu92GEp6dSvPE6xl0xpuaNbn4JDUVwp1CTFcYrUxov95E8RFTg2UQZ
+	 gJZbqi5i3R4eGBgurqyrMR0/CDryFFEUs+72ZqlDFxuVx7MjmLPCRU/K/dWPaFivn2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911353;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911356;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=7+HCixxKHjH2zvqL8RQ4b2GuRFE20J5ZnkCyn9IZEk4=;
-	b=RI7xLsmF9VIEcQ1jcmQoXNB8Buoc+yHoIZxLTP3Rz9ozl/blKgQqCkR1+Y7xDYCAp13C
-	 fjjpmYbYrxAbKPmUSp35R25keIZIvalrnewc6jVaCGFz/eLQgCyIfhqgV3iaf89cgkR5p
-	 6pDp02tQuysARHmPspV2y+CxS3Ydj+/HlNs0/aDiyu8Tqerzw4adMUASZ05TXAVp7jdSL
-	 XENWxkApeX5k7dR9nP5KW8taQ+hug4gxCSf2xgkpNVyEes3MfHCDoeHkLAdiqgPzgpoEq
-	 r+uhw/EYvNupqee62VUpeJMIDCLncbk2CXLy5Dr6mx84TIKNF9cx9TTmmxLztEAIjBg==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=rvO3OumQm7BovEF3/4lY2xz3jUshx2ORda7w/LaDmRc=;
+	b=fQ9vWCGxse8j/5AjLMOEsjrY9oaI0w0dkUGtwZ9gmAe0QMZQlPUPW3s0N3XzESeddo+h
+	 zmZk0mKBji5PGWZM/xzSB2FQkoGw+bKaMbT4DUF/QUhAa5ll3sF934CfbijCSNvPVgZ9Q
+	 g1RLtrcaUS4EosTmpgcGs+E9MbEs9sRmcyOteJSRt9kiSeRiGXPl36cLRG69eDQ8J6iNQ
+	 ICRDDiGoO48HgLZknO367FB5IK2XqSgDPxe+6Pj5+HlaEMPXod/fUp4sca8AoVwEu9XY5
+	 NonCl3hcu4TRwmrTD9xuNd19ikfleazufH2ZNstphSZxeZ/9odM4YuNCpKx18v5yNKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UzHUmJeJ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Pu1mk0nI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9A3C606A31A;
-	Thu, 10 Dec 2026 14:02:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF9C8606A31A;
+	Thu, 10 Dec 2026 14:02:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UzHUmJeJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 350731F00936;
-	Thu, 10 Dec 2026 14:02:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Pu1mk0nI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C7FC1F0092B;
+	Thu, 10 Dec 2026 14:02:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911353;
-	bh=7+HCixxKHjH2zvqL8RQ4b2GuRFE20J5ZnkCyn9IZEk4=;
+	s=korg; t=1796911356;
+	bh=rvO3OumQm7BovEF3/4lY2xz3jUshx2ORda7w/LaDmRc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UzHUmJeJYtR/QhBXbrg4dnUyb7jVza0+axZqL37QebHDaPS4huYIqXddlC+e71URR
-	 pZ3Y63TQZQ23pAwJaIUueeh1fbnn4Zd8gEFS4NqZwY9uZwt8wGNVkIJkBuSSKjquWf
-	 7OjSacGqnAQ/OKuYAS6+T0AQSileKHDvlszf+ot0=
+	b=Pu1mk0nI71SZDMNf3XCHWVluBME0gzA67w2Ixldf2AXOJBtHoFJGaaWQ7SOtSesBK
+	 3wK7z/4ktk6Cu5hn75y6XWgORTEPAtz7b2lgfbZ8ja7tqwTvOMEufMlZejm8YeAb/g
+	 aicuhF/268TFXUDnlH0Uvz6oqTN6kOQhOAV6yScE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Shuangpeng Bai <shuangpeng.kernel@gmail.com>,
-	Chad Aldreda <ca@modelmiser.com>,
-	David Woodhouse <dwmw@amazon.co.uk>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 409/509] ptp: vmclock: keep the device state until the last file is closed
-Date: Thu, 10 Dec 2026 14:39:16 +0100
-Message-ID: <20261210134034.232375871@linuxfoundation.org>
+	=?UTF-8?q?J=C3=A9r=C3=A9my=20Jean?= <Jeremy.Jean@oss.cyber.gouv.fr>,
+	Steffen Klassert <steffen.klassert@secunet.com>
+Subject: [PATCH 7.3 436/509] xfrm: fix selector matching for IPv6 atomic fragments
+Date: Thu, 10 Dec 2026 14:39:43 +0100
+Message-ID: <20261210134034.913814955@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -64,210 +61,130 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Chad Aldreda <ca@modelmiser.com>
+From: Jérémy Jean <Jeremy.Jean@oss.cyber.gouv.fr>
 
-[ Upstream commit e6474ead54b8acecb8b0462dde2d77f46d2b7dc1 ]
+commit f0c21f107b22100840b176b244a54b21bdba8aa9 upstream.
 
-vmclock_probe() allocates struct vmclock_state with devm_kzalloc_obj()
-and maps the shared page with devm_memremap(), so both are released
-when the driver is unbound, but an open /dev/vmclockN keeps using them
-through its file state. After an unbind, read() runs on the freed
-struct and reads through the released mapping, and a poll() in
-progress sleeps on a wait queue in the freed struct. KASAN reports a
-slab-use-after-free in vmclock_miscdev_read(). In testing, the same
-read() faulted on the unmapped page once the device had been bound
-again.
+IPv6 atomic fragments contain a complete packet, but XFRM leaves the
+port, ICMPv6 and GRE selector fields unset. Plaintext can then miss a
+matching policy.
 
-Allocate the state with kzalloc_obj() and map the page with memremap(),
-and release both on the last reference: open() takes a reference and
-release() drops it, and a devm action drops the device's own reference
-after vmclock_remove() has called misc_deregister(). misc_open() calls
-open() with misc_mtx held, and misc_deregister() takes misc_mtx, so
-open() always runs while the device's reference is held.
+Have ipv6_find_hdr() mark non-atomic Fragment headers. Restore the fields
+only when every Fragment header is atomic. Use its offset when the
+transport header is before skb->data. Read with skb_header_pointer() so
+decoding does not pull or reallocate the skb.
 
-vmclock_remove() now marks the device as removed and wakes every waiter
-on the wait queue. A read() or mmap() on a file that is still open fails
-with -ENODEV once it sees the mark. On a device that supports
-notifications, poll() returns EPOLLHUP | EPOLLERR, including a poll()
-that was already waiting; it tests the mark after poll_wait(), so it
-cannot miss the wake-up. The wake-up uses wake_up_interruptible_all(),
-because no later notification will reach a waiter that the remove-time
-wake-up skips, such as a second epoll instance that registered the file
-with EPOLLEXCLUSIVE. Without notifications poll() already returns
-POLLHUP.
-
-Separately from the report below, the bug was also found by a
-Coccinelle script that reports device nodes in devm-allocated memory,
-posted at
-https://lore.kernel.org/r/20261106193517.3267013-2-ca@modelmiser.com,
-and reproduced in QEMU 10.2.4 with -device vmclock. There is no access
-to EC2 hardware with this device, so the fix has only been tested in
-QEMU. QEMU's device has no notifications, so the poll() path was tested
-with a local change that lets poll() wait without them.
-
-Fixes: 205032724226 ("ptp: Add support for the AMZNC10C 'vmclock' device")
-Reported-by: Shuangpeng Bai <shuangpeng.kernel@gmail.com>
-Closes: https://lore.kernel.org/all/178144969601.60470.14493569608271069160@gmail.com/
-Cc: stable@vger.kernel.org # 7.0+
-Signed-off-by: Chad Aldreda <ca@modelmiser.com>
-Reviewed-by: David Woodhouse <dwmw@amazon.co.uk>
-Link: https://patch.msgid.link/20261119061517.1142436-2-ca@modelmiser.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-[ sashal: Adjusted the allocation hunk in vmclock_probe() to match the existing devm_kzalloc() call. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: 7e3a42a12c4b ("xfrm6: handling fragment")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jérémy Jean <Jeremy.Jean@oss.cyber.gouv.fr>
+Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/ptp/ptp_vmclock.c |   63 ++++++++++++++++++++++++++++++++++++++++------
- 1 file changed, 55 insertions(+), 8 deletions(-)
+ include/net/ipv6.h      |    1 +
+ net/ipv6/exthdrs_core.c |   25 +++++++++++++------------
+ net/xfrm/xfrm_policy.c  |   19 ++++++++++++++++++-
+ 3 files changed, 32 insertions(+), 13 deletions(-)
 
---- a/drivers/ptp/ptp_vmclock.c
-+++ b/drivers/ptp/ptp_vmclock.c
-@@ -17,6 +17,7 @@
- #include <linux/io.h>
- #include <linux/interrupt.h>
- #include <linux/kernel.h>
-+#include <linux/kref.h>
- #include <linux/miscdevice.h>
- #include <linux/mm.h>
- #include <linux/module.h>
-@@ -51,6 +52,8 @@ struct vmclock_state {
- 	enum clocksource_ids cs_id, sys_cs_id;
- 	int index;
- 	char *name;
-+	struct kref kref;
-+	bool removed;
+--- a/include/net/ipv6.h
++++ b/include/net/ipv6.h
+@@ -1110,6 +1110,7 @@ enum {
+ 	IP6_FH_F_FRAG		= (1 << 0),
+ 	IP6_FH_F_AUTH		= (1 << 1),
+ 	IP6_FH_F_SKIP_RH	= (1 << 2),
++	IP6_FH_F_NON_ATOMIC	= (1 << 3),
  };
  
- #define VMCLOCK_MAX_WAIT ms_to_ktime(100)
-@@ -369,6 +372,9 @@ static int vmclock_miscdev_mmap(struct f
- 	struct vmclock_file_state *fst = fp->private_data;
- 	struct vmclock_state *st = fst->st;
- 
-+	if (READ_ONCE(st->removed))
-+		return -ENODEV;
-+
- 	if ((vma->vm_flags & (VM_READ|VM_WRITE)) != VM_READ)
- 		return -EROFS;
- 
-@@ -398,6 +404,9 @@ static ssize_t vmclock_miscdev_read(stru
- 	uint32_t seq, old_seq;
- 	size_t max_count;
- 
-+	if (READ_ONCE(st->removed))
-+		return -ENODEV;
-+
- 	if (*ppos >= PAGE_SIZE)
- 		return 0;
- 
-@@ -450,6 +459,10 @@ static __poll_t vmclock_miscdev_poll(str
- 
- 	poll_wait(fp, &st->disrupt_wait, wait);
- 
-+	/* After poll_wait(), so vmclock_remove()'s wake-up is not missed */
-+	if (READ_ONCE(st->removed))
-+		return EPOLLHUP | EPOLLERR;
-+
- 	seq = le32_to_cpu(st->clk->seq_count);
- 	if (atomic_read(&fst->seq) != seq)
- 		return POLLIN | POLLRDNORM;
-@@ -466,6 +479,12 @@ static int vmclock_miscdev_open(struct i
- 	if (!fst)
- 		return -ENOMEM;
- 
-+	/*
-+	 * misc_open() calls this with misc_mtx held, and vmclock_remove()
-+	 * calls misc_deregister(), which takes misc_mtx, before the device's
-+	 * own reference is dropped.
-+	 */
-+	kref_get(&st->kref);
- 	fst->st = st;
- 	atomic_set(&fst->seq, 0);
- 
-@@ -474,9 +493,22 @@ static int vmclock_miscdev_open(struct i
- 	return 0;
- }
- 
-+static void vmclock_free(struct kref *kref)
-+{
-+	struct vmclock_state *st =
-+		container_of(kref, struct vmclock_state, kref);
-+
-+	if (st->clk)
-+		memunmap(st->clk);
-+	kfree(st);
-+}
-+
- static int vmclock_miscdev_release(struct inode *inode, struct file *fp)
+ /* find specified header and get offset to it */
+--- a/net/ipv6/exthdrs_core.c
++++ b/net/ipv6/exthdrs_core.c
+@@ -184,7 +184,8 @@ EXPORT_SYMBOL_GPL(ipv6_find_tlv);
+  * isn't NULL.
+  *
+  * if flags is not NULL and it's a fragment, then the frag flag
+- * IP6_FH_F_FRAG will be set. If it's an AH header, the
++ * IP6_FH_F_FRAG will be set. IP6_FH_F_NON_ATOMIC will be set for a
++ * non-atomic Fragment header. If it's an AH header, the
+  * IP6_FH_F_AUTH flag is set and target < 0, then this function will
+  * stop at the AH header. If IP6_FH_F_SKIP_RH flag was passed, then this
+  * function will skip all those routing headers, where segements_left was 0.
+@@ -192,23 +193,20 @@ EXPORT_SYMBOL_GPL(ipv6_find_tlv);
+ int ipv6_find_hdr(const struct sk_buff *skb, unsigned int *offset,
+ 		  int target, unsigned short *fragoff, int *flags)
  {
--	kfree(fp->private_data);
-+	struct vmclock_file_state *fst = fp->private_data;
+-	unsigned int start = skb_network_offset(skb) + sizeof(struct ipv6hdr);
+-	u8 nexthdr = ipv6_hdr(skb)->nexthdr;
++	unsigned int start = *offset ?: skb_network_offset(skb);
++	struct ipv6hdr _ip6, *ip6;
+ 	int exthdr_cnt = 0;
++	u8 nexthdr;
+ 	bool found;
+ 
+ 	if (fragoff)
+ 		*fragoff = 0;
+ 
+-	if (*offset) {
+-		struct ipv6hdr _ip6, *ip6;
+-
+-		ip6 = skb_header_pointer(skb, *offset, sizeof(_ip6), &_ip6);
+-		if (!ip6 || (ip6->version != 6))
+-			return -EBADMSG;
+-		start = *offset + sizeof(struct ipv6hdr);
+-		nexthdr = ip6->nexthdr;
+-	}
++	ip6 = skb_header_pointer(skb, start, sizeof(_ip6), &_ip6);
++	if (!ip6 || (*offset && ip6->version != 6))
++		return -EBADMSG;
++	nexthdr = ip6->nexthdr;
++	start += sizeof(struct ipv6hdr);
+ 
+ 	do {
+ 		struct ipv6_opt_hdr _hdr, *hp;
+@@ -255,6 +253,9 @@ int ipv6_find_hdr(const struct sk_buff *
+ 			if (!fp)
+ 				return -EBADMSG;
+ 
++			if (flags && (*fp & htons(IP6_OFFSET | IP6_MF)))
++				*flags |= IP6_FH_F_NON_ATOMIC;
 +
-+	kref_put(&fst->st->kref, vmclock_free);
-+	kfree(fst);
- 	return 0;
- }
- 
-@@ -649,9 +681,20 @@ static void vmclock_remove(void *data)
- 	if (st->miscdev.minor != MISC_DYNAMIC_MINOR)
- 		misc_deregister(&st->miscdev);
- 
-+	/* Files still open now fail, and a poll() in progress returns */
-+	WRITE_ONCE(st->removed, true);
-+	wake_up_interruptible_all(&st->disrupt_wait);
+ 			_frag_off = ntohs(*fp) & ~0x7;
+ 			if (_frag_off) {
+ 				if (target < 0 &&
+--- a/net/xfrm/xfrm_policy.c
++++ b/net/xfrm/xfrm_policy.c
+@@ -3524,9 +3524,26 @@ int __xfrm_decode_session(struct net *ne
+ 		decode_session4(&flkeys, fl, reverse);
+ 		break;
+ #if IS_ENABLED(CONFIG_IPV6)
+-	case AF_INET6:
++	case AF_INET6: {
++		unsigned int offset = 0;
++		int thoff = flkeys.control.thoff;
++		int fh_flags = 0;
 +
- 	dev->driver_data = NULL;
- }
- 
-+static void vmclock_put(void *data)
-+{
-+	struct vmclock_state *st = data;
-+
-+	kref_put(&st->kref, vmclock_free);
-+}
-+
- static void vmclock_put_idx(void *data)
- {
- 	struct vmclock_state *st = data;
-@@ -665,9 +708,15 @@ static int vmclock_probe(struct platform
- 	struct vmclock_state *st;
- 	int ret;
- 
--	st = devm_kzalloc(dev, sizeof(*st), GFP_KERNEL);
-+	/* Open files can outlive the device, so st is not devm memory */
-+	st = kzalloc_obj(*st);
- 	if (!st)
- 		return -ENOMEM;
-+	kref_init(&st->kref);
-+
-+	ret = devm_add_action_or_reset(dev, vmclock_put, st);
-+	if (ret)
-+		return ret;
- 
- #if IS_ENABLED(CONFIG_ACPI)
- 	if (has_acpi_companion(dev))
-@@ -686,13 +735,11 @@ static int vmclock_probe(struct platform
- 			 resource_size(&st->res));
- 		return -EINVAL;
- 	}
--	st->clk = devm_memremap(dev, st->res.start, resource_size(&st->res),
--				MEMREMAP_WB | MEMREMAP_DEC);
--	if (IS_ERR(st->clk)) {
--		ret = PTR_ERR(st->clk);
-+	st->clk = memremap(st->res.start, resource_size(&st->res),
-+			   MEMREMAP_WB | MEMREMAP_DEC);
-+	if (!st->clk) {
- 		dev_info(dev, "failed to map shared memory\n");
--		st->clk = NULL;
--		return ret;
-+		return -ENXIO;
- 	}
- 
- 	if (le32_to_cpu(st->clk->magic) != VMCLOCK_MAGIC ||
++		if ((flkeys.control.flags & FLOW_DIS_IS_FRAGMENT) &&
++		    ipv6_find_hdr(skb, &offset, -1, NULL, &fh_flags) >= 0 &&
++		    (fh_flags & IP6_FH_F_FRAG) &&
++		    !(fh_flags & IP6_FH_F_NON_ATOMIC)) {
++			if (offset > U16_MAX)
++				thoff = (int)offset;
++			flkeys.control.flags &= ~FLOW_DIS_IS_FRAGMENT;
++			flkeys.ports.ports = skb_flow_get_ports(skb,
++								thoff,
++								flkeys.basic.ip_proto,
++								NULL, 0);
++		}
+ 		decode_session6(&flkeys, fl, reverse);
+ 		break;
++	}
+ #endif
+ 	default:
+ 		return -EAFNOSUPPORT;
 
 
