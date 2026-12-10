@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915475;
-	b=aHLcaMYpnaFrTJ6HDPIhhqbeTrL2/NCK2qwAI2q4D9YaUFhl3lBXq3Zmlwgo0Gi3Aqd0
-	 jOLfprQt8b1HcsP7QInweWmdzeSVwoo8E3vCyCBjJRFsNM85W5YKv5AGHF2wm4rGiE0aZ
-	 A7veDlnOueGsVg/BMao8mC4TjGsN2q1odzbUYAYahchH2YzSTO5JsHuKkHlNQu5V1b9q2
-	 7ChSND+sdQazb7F6hEN5xXJjJRzTO8LbyOTpTiMriMTpbeoKFebKJbxOuqYo4UfUNeLoC
-	 qBP30Npj4LosObPJl1WWYljhBhj/9yBZi3OoXn4vT9vO026mznCyUmgVJdQF8X8lqmQ==
+	t=1796915477;
+	b=lCwDOmbshElEdc37EvMbrC7NcmtdreP68m2xk+ja/p7/How3TlRhmA3lzpAuHD5wQTJ4
+	 8PR3WH0m8Jf4ifvuDJCMv1lmjYqa62Uccn+TPKmiVIG1oCVi5Q09Pj1gkZzJN7T/e+nR9
+	 6nNLxbqW5QZdMmBuSFFeT+hlVpOav9TWBd/MMtzFkJ6TPj0yijoTRCQdEzECxaROt7XZh
+	 3wxyUUVl6sH9+Cc5GWeD0TUFH6u+quEgukYOnspqUD2eEEHxVgwUiUzTHGw1g5RuCUf6G
+	 Ou8AgtqmN6CQTnX2wzslBDve1/OQIOAJDSzzR/Gpcbv0A84oNFDc/o8NF9z0bgpAI9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915475;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915477;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=cakKB2FqmWqZVrahx8THaU11p/p0Ivb2bW1a6NXWsqI=;
-	b=BBo47ObkWkT1tdzAAUXONNtyXoGuT6JGpEStHUvjsARVX1LPj/MsMVRENpRiQLBsE5vt
-	 ejmtpHDdGTVL+7QX+njfqEHVTrHMumXS+Z+PMOWBV8vG4pZNtOfTsJkV5D2jhliOoWKMA
-	 FsS0H8m9heudvaAQPtWZ4YvwH5OxuBImHTcyhLH4xj97ixPYoXgJTegUTHzC+mybPYKop
-	 moeT1Wp0h1cfveyKB2CczIkekh2tc4GeSs+hR0zRHUQ0Xo4tUsbPZGairrsHEBlpHsoI+
-	 MPVqaCtqbY0YBzwH/eiCo3mBxTk5+DDTuPTT5vUpHY8VqoYfc2N5FSbmPAOAZPs2nrQ==
+	bh=mYd1nyjz8I5VzvWXNkIxCZTphA82PlnlPlhZAuJbWIQ=;
+	b=S1c0qSW8oIrbGXf/BmQyWwKTAUMiHTx4dcYFb1c7TaQRZOU/5XydLekulpLQ0EAu1EpO
+	 cN41TAokfW9GPSAUCsPUrRc6FyYOKMmts3RGX0cj0UA/A9LSUuGEDq54AKpAr2VJgDZLN
+	 Z5WfLQ+f1cYQf7Q5smuDj7Gbu6Lx4L8FclmvBhymS/4ogo6/2U+kIjuczVqRmL8szjuUU
+	 SpY1cCk4tHsbVW734//YapTpdkuX5O9fbg2LhUQQ65WGoNFMoaLiZixU7bZt7EOJ1um+U
+	 XJh0pXeZkxQNMwj1pp6xc8QIiTHxkp0HEt4WicgUKNcra9rMUVQ0VZupJktUBdNR1gQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xSoLi+jN;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=asK4BtxJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7998606A31A;
-	Thu, 10 Dec 2026 15:11:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA15D606A31A;
+	Thu, 10 Dec 2026 15:11:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xSoLi+jN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 491081F00936;
-	Thu, 10 Dec 2026 15:11:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=asK4BtxJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B02D1F0092B;
+	Thu, 10 Dec 2026 15:11:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915474;
-	bh=cakKB2FqmWqZVrahx8THaU11p/p0Ivb2bW1a6NXWsqI=;
+	s=korg; t=1796915477;
+	bh=mYd1nyjz8I5VzvWXNkIxCZTphA82PlnlPlhZAuJbWIQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=xSoLi+jNZmcw10tnZ3QdKHcgYDCX1Ei2BgEy2HbyZz5WOL+yIUp8ZDiwqZbIVeKa6
-	 VI62gjE2+6LQUOOcrTyDFAzlFfUta3BGN40lOJmwAXowXnBSpoqAL7BXDkhNxApxW8
-	 XYg/bkE56Pp2Vn43eqOxxw9PW9oQQkLrzTU3aHTY=
+	b=asK4BtxJOXdfq/H2Ow/C99VroD8iZgijpDF0NurJGniU7e1kj3d3kPTGE6Lkx8lX0
+	 tcFETlKwRxS7FgS/xKKS3TeqOIZIzzormgAFiaTAcmaTRzRETnyPwS2qp8tx3zKVh9
+	 x5CZNnCodlv9U9jEqM+LxqZLC7Q89lRZar2b2vQQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Stefan Teodorescu <fane@google.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Sean Christopherson <seanjc@google.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
+	Aleksandr Loktionov <aleksandr.loktionov@intel.com>,
+	Alexander Nowlin <alexander.nowlin@intel.com>,
+	Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 019/502] KVM: x86: Disable hypervisor (VMX Preemption) timer if TSC deadline wraps
-Date: Thu, 10 Dec 2026 14:32:47 +0100
-Message-ID: <20261210134023.634489230@linuxfoundation.org>
+Subject: [PATCH 6.6 046/502] i40e: avoid resetting BQL state when freeing temporary Tx rings in set_ringparam
+Date: Thu, 10 Dec 2026 14:33:14 +0100
+Message-ID: <20261210134024.375945090@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -70,153 +70,97 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Sean Christopherson <seanjc@google.com>
+From: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
 
-[ Upstream commit 0b135caf3230bc4030c32bb7da5b8d4af64c379c ]
+[ Upstream commit e3916fa03f4d300be91468a7b7a608d38b6b3277 ]
 
-Disable the VMX Preemption Timer, by configuring the deadline to be '0',
-if converting from a one-shot/periodic expiry to a deadline would wrap the
-TSC, i.e. would result in a deadline that's far in the past, even though
-the expiry is firmly in the future.  Architecturally, delivering the APIC
-timer IRQ way too early is obviously wrong, but the bigger problem is what
-can happen if the APIC timer is in periodic mode.
+Temporary Tx rings built by i40e_set_ringparam() while resizing
+descriptor counts are shallow struct copies of the live vsi->tx_rings[]
+entries, so they retain the same ring->netdev and ring->queue_index as
+the live ring they are staged to replace.
 
-If the guest sets its TSC to a large value, but not _too_ large, puts it
-APIC timer into periodic mode, and then programs the maximal period, then
-KVM will compute a TSC deadline that is far "earlier" than the current TSC,
-but with plenty of headroom for guest TSC to continue counting without the
-TSC itself wrapping.  Even though the VMX side of things detects that the
-timer has already expired, KVM leaves the hypervisor timer armed so that it
-can compute the new deadline/expiry from the VM-Exit handler.  On the VMX
-side of things, KVM handles the "deadline in the past" by forcing the VMX
-Preemption Timer to '0', which generates an immediate VM-Exit.
+If an error path frees one of these clones with
+i40e_free_tx_resources() before i40e_down() has run - either the
+i40e_setup_tx_descriptors() failure unwind loop, or the free_tx: error
+label - i40e_clean_tx_ring() will call netdev_tx_reset_queue() on
+txring_txq(tx_ring), which resolves to the *same* netdev_queue as the
+live ring because netdev/queue_index alias. That call resets the
+queue's BQL/dql state (dql_reset(): num_queued = num_completed = 0)
+while the live ring is still actively transmitting and completing
+Tx on that same queue.
 
-All of that would be "fine", except that KVM handles VMX Preemption Timer
-exits in its fastpath, will recompute the same in-the-past deadline, and
-constantly re-enter the guest with a timer value of '0'.  Architecturally,
-the SDM states that such behavior can trigger a VM-Exit *without* fetching
-any instructions in the guest.
+The next time the live ring reports completions for bytes that were
+queued before the reset, dql_completed() can underflow its own
+sanity check and hit:
 
-  It is possible for the VMX-preemption timer to expire during VM entry
-  (e.g., if the value in the VMX-preemption timer-value field is zero). If
-  this happens (and if the VM entry was not to the wait-for-SIPI state), a
-  VM exit occurs with its normal priority after any event injection and
-  before execution of any instruction following VM entry.
+	BUG_ON(count > num_queued - dql->num_completed);
 
-Empirically, on bare metal, if the timer expires "during" VM-Entry, the CPU
-may or may not recognize IRQs (it's not clear exactly what conditions lead
-to IRQs being recognized or not).  In the worst case scenario, the host can
-experience hard lockups if the tight entry<=>exit loop never opens a window
-for host IRQs to be recognized.
+i.e. a guaranteed kernel panic, not just a warning, given a queue with
+outstanding (queued but not yet completed) Tx traffic at the moment
+the clone is freed.
 
-The problem is especially noticeable when running as a KVM guest, as KVM
-*never* opens a window for host (L1) IRQs, even with non-zero (but small)
-VMX Preemption Timer values, as KVM-as-L0 starts the timer fairly early in
-the nested VM-Enter flow and so the timer always expires before the nested
-VM-Enter gets to the point where it checks for L1 IRQs.
+Reproduced on real hardware by forcing i40e_setup_tx_descriptors() to
+fail partway through building tx_rings[] while flooding real Tx
+traffic on the affected queues:
 
-Opportunistically read TSC and ktime in close succession when computing the
-target expiration and the TSC deadline, to minimize the divergence between
-the two (though in practice, reading the values even a few hundred cycles
-apart is a complete non-issue.
+    kernel BUG at lib/dynamic_queue_limits.c:99!
+    RIP: 0010:dql_completed+0x285/0x2a0
+    Call Trace:
+     <IRQ>
+     i40e_napi_poll+0x74b/0x1700 [i40e]
+     __napi_poll+0x10a/0x200
+     net_rx_action+0x2f7/0x380
+     handle_softirqs+0xcc/0x270
 
-Fixes: 26efe2fd92e5 ("KVM: VMX: Handle preemption timer fastpath")
-Fixes: 8003c9ae204e ("KVM: LAPIC: add APIC Timer periodic/oneshot mode VMX preemption timer support")
-Reported-by: Stefan Teodorescu <fane@google.com>
-Cc: David Woodhouse <dwmw2@infradead.org>
+Confirmed the same trigger no longer panics with this fix applied,
+including repeated resize/traffic cycles.
+
+Clear the clone ring netdev before freeing it in both error paths, so
+i40e_clean_tx_ring()'s existing `if (!tx_ring->netdev) return;` guard
+skips the netdev_tx_reset_queue() call for the clone. This mirrors the
+same idiom i40e already uses for XDP Tx rings, which also have no
+netdev_queue of their own (ring->netdev = NULL in i40e_vsi_setup_tx()).
+Only the temporary, about-to-be-freed clone is touched; the live ring
+in vsi->tx_rings[] keeps its netdev.
+
+Fixes: 9f65e15b4f98 ("i40e: Move rings from pointer to array to array of pointers")
 Cc: stable@vger.kernel.org
-Signed-off-by: Sean Christopherson <seanjc@google.com>
-Link: https://patch.msgid.link/20261028183358.1798566-2-seanjc@google.com
-Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
-Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+Signed-off-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
+Tested-by: Alexander Nowlin <alexander.nowlin@intel.com>
+Signed-off-by: Tony Nguyen <anthony.l.nguyen@intel.com>
+Link: https://patch.msgid.link/20261113004602.129864-4-anthony.l.nguyen@intel.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/x86/kvm/lapic.c | 37 ++++++++++++++++++++++++-------------
- 1 file changed, 24 insertions(+), 13 deletions(-)
+ drivers/net/ethernet/intel/i40e/i40e_ethtool.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/arch/x86/kvm/lapic.c b/arch/x86/kvm/lapic.c
-index 346e6688109ae..1fdb3f396d72f 100644
---- a/arch/x86/kvm/lapic.c
-+++ b/arch/x86/kvm/lapic.c
-@@ -1977,6 +1977,26 @@ static inline u64 tmict_to_ns(struct kvm_lapic *apic, u32 tmict)
- 	return (u64)tmict * APIC_BUS_CYCLE_NS * (u64)apic->divide_count;
- }
- 
-+static u64 ns_to_tsc_deadline(struct kvm_lapic *apic, s64 delta)
-+{
-+	u64 tsc_now = rdtsc();
-+	u64 deadline;
-+
-+	/*
-+	 * Disable the hypervisor timer, which is deadline-based, if converting
-+	 * the one-shot/periodic expiry to a TSC deadline wraps the TSC, i.e.
-+	 * results in a deadline far in the past, even though the expiry itself
-+	 * is in the future.  Alternatively, KVM could track the deadline as a
-+	 * 128 bit value, but in practice the deadline will only wrap if the
-+	 * guest is doing weird things with TSC (which is writable via MSR).
-+	 */
-+	if (check_add_overflow(kvm_read_l1_tsc(apic->vcpu, tsc_now),
-+			       nsec_to_cycles(apic->vcpu, delta), &deadline))
-+		return 0;
-+
-+	return deadline;
-+}
-+
- static void update_target_expiration(struct kvm_lapic *apic, uint32_t old_divisor)
- {
- 	ktime_t now, remaining;
-@@ -1995,19 +2015,14 @@ static void update_target_expiration(struct kvm_lapic *apic, uint32_t old_diviso
- 	ns_remaining_new = mul_u64_u32_div(ns_remaining_old,
- 	                                   apic->divide_count, old_divisor);
- 
--	apic->lapic_timer.tscdeadline +=
--		nsec_to_cycles(apic->vcpu, ns_remaining_new) -
--		nsec_to_cycles(apic->vcpu, ns_remaining_old);
- 	apic->lapic_timer.target_expiration = ktime_add_ns(now, ns_remaining_new);
-+	apic->lapic_timer.tscdeadline = ns_to_tsc_deadline(apic, ns_remaining_new);
- }
- 
- static bool set_target_expiration(struct kvm_lapic *apic, u32 count_reg)
- {
--	ktime_t now;
--	u64 tscl = rdtsc();
- 	s64 deadline;
- 
--	now = ktime_get();
- 	apic->lapic_timer.period =
- 			tmict_to_ns(apic, kvm_lapic_get_reg(apic, APIC_TMICT));
- 
-@@ -2044,10 +2059,8 @@ static bool set_target_expiration(struct kvm_lapic *apic, u32 count_reg)
+diff --git a/drivers/net/ethernet/intel/i40e/i40e_ethtool.c b/drivers/net/ethernet/intel/i40e/i40e_ethtool.c
+index b1f8ee07ee2f3..618119130e95c 100644
+--- a/drivers/net/ethernet/intel/i40e/i40e_ethtool.c
++++ b/drivers/net/ethernet/intel/i40e/i40e_ethtool.c
+@@ -2158,6 +2158,8 @@ static int i40e_set_ringparam(struct net_device *netdev,
+ 					i--;
+ 					if (!i40e_active_tx_ring_index(vsi, i))
+ 						continue;
++					/* not live yet, skip its BQL reset on free */
++					tx_rings[i].netdev = NULL;
+ 					i40e_free_tx_resources(&tx_rings[i]);
+ 				}
+ 				kfree(tx_rings);
+@@ -2263,8 +2265,11 @@ static int i40e_set_ringparam(struct net_device *netdev,
+ 	/* error cleanup if the Rx allocations failed after getting Tx */
+ 	if (tx_rings) {
+ 		for (i = 0; i < tx_alloc_queue_pairs; i++) {
+-			if (i40e_active_tx_ring_index(vsi, i))
++			if (i40e_active_tx_ring_index(vsi, i)) {
++				/* not live yet, skip its BQL reset on free */
++				tx_rings[i].netdev = NULL;
+ 				i40e_free_tx_resources(&tx_rings[i]);
++			}
  		}
- 	}
- 
--	apic->lapic_timer.tscdeadline = kvm_read_l1_tsc(apic->vcpu, tscl) +
--		nsec_to_cycles(apic->vcpu, deadline);
--	apic->lapic_timer.target_expiration = ktime_add_ns(now, deadline);
--
-+	apic->lapic_timer.target_expiration = ktime_add_ns(ktime_get(), deadline);
-+	apic->lapic_timer.tscdeadline = ns_to_tsc_deadline(apic, deadline);
- 	return true;
- }
- 
-@@ -2055,7 +2068,6 @@ static void advance_periodic_target_expiration(struct kvm_lapic *apic)
- {
- 	struct kvm_timer *ktimer = &apic->lapic_timer;
- 	ktime_t now = ktime_get();
--	u64 tscl = rdtsc();
- 	ktime_t delta;
- 
- 	/*
-@@ -2086,8 +2098,7 @@ static void advance_periodic_target_expiration(struct kvm_lapic *apic)
- 	 * excessively large due to it an unsigned value.
- 	 */
- 	delta = ktime_sub(ktimer->target_expiration, now);
--	ktimer->tscdeadline = kvm_read_l1_tsc(apic->vcpu, tscl) +
--			      nsec_to_cycles(apic->vcpu, delta);
-+	ktimer->tscdeadline = ns_to_tsc_deadline(apic, ktime_to_ns(delta));
- }
- 
- static void start_sw_period(struct kvm_lapic *apic)
+ 		kfree(tx_rings);
+ 		tx_rings = NULL;
 -- 
 2.53.0
 
