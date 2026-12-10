@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911376;
-	b=XPySHaA4qMSTmg+Ir+aSY0rsVQo7KhdrpOBO4CEaywC2Pm6PignZHXM/tP+6SV0VgRM7
-	 j400L1LCRrVogbW4KyLh7uU7ybgNNTvVPh4TNOFgLoJLDVe0KcEHSw/I7/LckC1/KFN+3
-	 6AshShn0n4N6sYR32asIekkTUZGobtmyIVluhFfjsU697dZ6Nx8qWoJ1d683m0o7ww+UW
-	 vVsKW46fKywIuC0XvtHecV27Op4/hSpnVHy8iBNx/iX9blXjBMRLolZG0CsPgR68bKluJ
-	 74m6QHLm9MR7WYWYD9+tkVSQcPngua8slN941OgVEdbvJsX9xvPWkvSBGtsszZpoTtg==
+	t=1796911379;
+	b=R8mW22eR4k4pssIRyAnHDLHUnPTPxcIsLvlk/Ysv8SgPaWLbH18bh/zcMg/cbQrEPFo4
+	 26nuKJQe80Iq1goXDHydYFzBGiP/I0l4eGsw7xyBZWVd/ZlX/s6gqbVSvSd2esOu61EH6
+	 KLtPs6+TwOPtEmtoIgjO73GRgr6KMmHLLJAJ9YUlqkklW2fWVacQd4labcKvcldbNtv3/
+	 y4fEowaLy7fvDjc459cP9EJthzLSCNfef6RmvkK56gfRqegHXWi8st5Kg+yT9jzBxTOPC
+	 kgoxzThy/etxbpawmTlIMTY/woTH8HYw19oVb61q2sd4NOv4p3LDvOeik+W+2WaLArg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911376;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911379;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=772ElUaekZLPRnUO/jIgi9XT8cOatxflyrnmdFiAABc=;
-	b=aX+GROG9ggBQ/IZdPw3KHmntGMuUN3PoOqd4EsenGUROSDFnCKM9Mgz4Q3oGEiNFkVBd
-	 /s6Jo6dRT1eXpu0a+PrCIzUYGWlhwToSgTJLKNR/vSJfik98s9X3ZmEBadeyCuC+WcgSI
-	 etSXGjodNXeJ0Sd9ENkacvXk5VR9YEqbMcUQ6npaeR9YlRMWsdORnTG24MKVtgpdfJ0pB
-	 7W4tMrn6xwULOpo1WbENNQfIicSOsf/9GkCzC+B3wPq8GY+LCjckGUGaq+sCPrqCtVS7d
-	 rwhwx/7qyoP1avWuf3VHaByDalcW5vEQ8jIohpR1pHhrhg7Z2D+lv93DIvE3YeG0hpg==
+	bh=J/spEwMc9VkMM62sULQkLq5AFJtMBYMbr5F1z7EcAyo=;
+	b=zmbmFk5qK6tIukkfB3D6HoB16ekFSWau8irqeA6UGNtzc7pBfE8nKeTrO8ecub8w4cko
+	 wYt3ZxE50h4Qyv+Afsg6gYLdWzQnxXHem8EqOun4hGk4quvkxWCFLdrktFmcN0CqgCib/
+	 0Fw3XrbA4wxTL/yp9iLYbo0MZ3TJs7TqxPDr0T5Nm7xZmTDheIgi/iLi+FArozAHq4hMb
+	 6z8SWtU0lFNbDwWCoECOtGPYlRDEKPhIt9dYi2WmimxOg904BC8bEofU+1xCjTs6zrvhT
+	 +jX4NtQQ+8h93QhQThplpyNwuyZshhokhUm15R7GEGWPRt91JqjbtOyPWhYqKVo5EzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rnF1U2A2;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RPn7y06Z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6BF2606A33F;
-	Thu, 10 Dec 2026 14:02:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CAD0606A31D;
+	Thu, 10 Dec 2026 14:02:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rnF1U2A2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03B2B1F00936;
-	Thu, 10 Dec 2026 14:02:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RPn7y06Z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C11951F00A17;
+	Thu, 10 Dec 2026 14:02:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911376;
-	bh=772ElUaekZLPRnUO/jIgi9XT8cOatxflyrnmdFiAABc=;
+	s=korg; t=1796911379;
+	bh=J/spEwMc9VkMM62sULQkLq5AFJtMBYMbr5F1z7EcAyo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=rnF1U2A2xIEEpyKG+21i/9sjW2254eGftHKdWLjjERADHZGPRf/ZFde+EVvfkmsrS
-	 um8rWYhXHP7P1meqvfUSq1QfwoWDWThE/jXHyfQPNxcdeQFJ0X9cyrddxoekUIHmHr
-	 nzlOsFSeMuXTh/iQfXxmKvoIAFQR9osjezg9wpYw=
+	b=RPn7y06ZFqjwoi+P2YfKVfxG7H6nxdxMaPLHUEC0OoMTIc9M42TDdkDdfWtSdtG19
+	 SHHp03aTCnPMi/IfeWvrEgajD8oRf9NIT2PiB8SC7rD3egPQ8vGUYcPr6QjrUEi3c9
+	 bhjqi8Aa568+abDFwkhvKOgh4vHD/AElIhPiOf/A=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Chris Mason <mason@kernel.org>,
 	Alexei Starovoitov <ast@kernel.org>
-Subject: [PATCH 7.3 443/509] bpf: Dont use an unset inner transport header
-Date: Thu, 10 Dec 2026 14:39:50 +0100
-Message-ID: <20261210134035.085585437@linuxfoundation.org>
+Subject: [PATCH 7.3 444/509] bpf: Keep skb->transport_header for ESP offload
+Date: Thu, 10 Dec 2026 14:39:51 +0100
+Message-ID: <20261210134035.112318986@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -69,52 +69,53 @@ Content-Transfer-Encoding: 8bit
 
 From: Chris Mason <mason@kernel.org>
 
-commit 90224f13bdc7046a0ae1ead05253bc096c13ef10 upstream.
+commit b9402346df887f453f5d2f3993a8addfe5b6c0db upstream.
 
-A decap with bpf_skb_adjust_room() corrupts skb->transport_header if an
-unset skb->inner_transport_header has wrapped around.
+A decap with bpf_skb_adjust_room() corrupts a non-GSO packet if ESP still
+has to encrypt it.
 
-An unset inner transport header is in front of skb->data, so
-bpf_skb_net_hdr_pop() resets it. But its offset wraps around if the skb is
-copied to a buffer with less headroom:
+The transport header has to stay at the ESP header until esp_xmit() runs.
+bpf_skb_net_shrink() checks for ESP on GSO packets, but not on others:
 
-    tcp4_gro_complete()             /* fraglist: inner_transport_header
-                                       stays 0 */
-    skb_pp_cow_data()               /* 64 bytes less headroom */
-      skb_headers_offset_update()   /* inner_transport_header = 65472 */
-    bpf_skb_net_shrink()
-      bpf_skb_net_hdr_pop()         /* doesn't reset it */
-      bpf_skb_clear_encap()         /* copies it to transport_header */
-    qdisc_pkt_len_segs_init()       /* SKB_DROP_REASON_SKB_BAD_GSO */
+    sch_handle_egress()
+      bpf_skb_net_shrink()        /* decap of IP | IP | ESP | UDP */
+        bpf_skb_clear_encap()     /* transport_header: ESP -> UDP */
+    validate_xmit_xfrm()
+      esp_xmit()                  /* writes the SPI over the UDP header */
 
-The fix used here is to treat a wrapped offset as one in front of
-skb->data.
+The fix used here is to check for a pending ESP offload on non-GSO
+packets too.
 
+Fixes: ec20dee2f2c4 ("bpf: Clear decap state on skb_adjust_room shrink path")
 Fixes: 33be492c2e23 ("bpf: Use the inner transport header after a decap")
 Signed-off-by: Chris Mason <mason@kernel.org>
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
 Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/20261205012513.15379-2-mason@kernel.org
+Link: https://patch.msgid.link/20261205012513.15379-3-mason@kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/core/filter.c |    7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ net/core/filter.c |   12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
 --- a/net/core/filter.c
 +++ b/net/core/filter.c
-@@ -3467,9 +3467,12 @@ static int bpf_skb_net_hdr_pop(struct sk
- 			/* It was in the removed bytes or before skb->data. */
- 			skb_set_transport_header(skb, off);
- 		}
--		/* Do not leave the inner transport header in front of @off. */
+@@ -3891,9 +3891,15 @@ static int bpf_skb_net_shrink(struct sk_
+ 		shinfo->gso_type |= SKB_GSO_DODGY;
+ 		shinfo->gso_segs = 0;
+ 	} else {
+-		/* For non-GSO packets, clear encapsulation if decap flags are set */
+-		if (flags & (BPF_F_ADJ_ROOM_DECAP_L4_MASK |
+-			     BPF_F_ADJ_ROOM_DECAP_IPXIP_MASK))
++		struct xfrm_offload *xo = xfrm_offload(skb);
++
 +		/*
-+		 * Do not leave the inner transport header in front of @off. If
-+		 * nobody has set it, its offset can have wrapped.
++		 * For non-GSO packets, clear encapsulation if decap flags are
++		 * set, unless ESP still has to encrypt the packet.
 +		 */
- 		if (skb->encapsulation &&
--		    skb_inner_transport_offset(skb) < (int)off)
-+		    (s16)skb_inner_transport_offset(skb) < (int)off)
- 			skb_set_inner_transport_header(skb, off);
++		if ((flags & (BPF_F_ADJ_ROOM_DECAP_L4_MASK |
++			      BPF_F_ADJ_ROOM_DECAP_IPXIP_MASK)) &&
++		    (!xo || (xo->flags & CRYPTO_DONE)))
+ 			bpf_skb_clear_encap(skb, off);
  	}
  
 
