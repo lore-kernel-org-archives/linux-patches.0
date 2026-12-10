@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910263;
-	b=z1x5U+tRm4pxoeNcG5h6bPN4RILkAc/0+x5sxJiiJ/9ImVPRKYyKIWRSUdDb45OxjS++
-	 PUR6JKbIfuwGAZvnerbjDYr+Ij6mwZvaGy6a8RdVlzo+bzs9WBQY0+TIkYGye5Hgs7N/x
-	 TRlrNCNmEjOj0TyPC5Be1ytbZoUGZhbSVrj7j0DEYqmMd9Df3+hpSyZ5Xt4vEgRXiSiCJ
-	 BK34nJGxnPrX7txzNjVxjgZtqPkCYtaWOpDeit9i1S1Gc+8G+veA9tdW0bMZcGdJ/NLR1
-	 Flz7wBgDRlOnAY89pdNMGjAuF7NbEIUA3vpBJSVQ/3DrkpHkYzhgbuOjWmU33cFGMZQ==
+	t=1796910265;
+	b=v5Jn7LGcVmMS4a8S0YKquXmp20oOnVQDqJhOqDG+qteweRoKyzullEj7Ji1nApdRNfRu
+	 r7mv5UcZzE9FPhA5qZnBGPOe+MpDQix9BxEXrVj/D+2iRGjtbcEjvRWTgbzZHHikohn8+
+	 o4OelEBo/7j0tbOXgVBz69YW32dhtAI6VaTjbqCGzVm32ywxIr36+otDJE2e0hfTRzwwu
+	 9KkdpU+0eTeV9Am2wTatG92a2Q6JnhYjnFS3iexaBoa6yDOoMU3chOFSq9jkRIdYs6WMa
+	 R5bztBsgx1ig6QWDv7cZRYtaV+KJq8IoY4FN6e0rmldOf6WXdniXZDG3qLyz8omS8zw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910263;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910265;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Jegt77/d0UOeg32IXWd6FMSjZPG0FAAvFhXSHnkqGGw=;
-	b=DtgySKnwarGQvuNUdnzjuHCA/ChnlbBke1IGFctOaNYEsc9E72eSu1Ia4iNoRLSFLnYu
-	 UQdQSJkWI2ZkH/ayd6uanAXAoAm2dRklBUrzEgJx6gbR+nJPCrPQG0fTcK0/UuGnjUvin
-	 YfqM3yYJpGvLzCqloDxgDdUaSVl3Wx8j/4vT+AqysS2lSj5bTVbDH3Gz83/JOMGutObuF
-	 tVR+oz2WOkGqESizx1uB3tyBLDdtHeFtoXOrBXbNcsiNGCw4QAyWK00HBMUP7FFut/uIs
-	 d/UE2ThJ65eUQWEAwzwANiYKau+chyPhCLToEJee91HwFWilZdLoGiJYatARodz5D4g==
+	bh=M3LX1fNSMOWtrzVV+QJZVqklokWcbEC6B16cRiMKBRU=;
+	b=rIS2js1eAH8aIg3sVgJmJHIsTiKODVAYgnj9c1waaxssf2uFx/tt8f3JsIKh5OYCRwfO
+	 gFbpkKirCE/XTU7VWr/odqNoStDOhwxzeJkNfWtY/9+HlPJpS6QsuC9D8VdaYipg4D3mL
+	 QJHbL0DDFADAUsfhEhGAho2EqffZkKB2zdTq8muOVmZdga9G7yaSL3jgRK9bpEr0yTwNZ
+	 9E+nKFWyW/Pi1hSynsnZv2GBk6Szpzz15C3oEDbaGhmYUM20jvY/1fD4Z5BxEx4y+LvFx
+	 YSnYBvv73MIGfv8BzvoFISfq/kQe2z7fiJtlUdb8NpyYOFVlWP8Sas59/lvAz6jf+6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=j+5gHuFv;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YrSN3qYT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3482606A339;
-	Thu, 10 Dec 2026 13:44:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61DBD606A31A;
+	Thu, 10 Dec 2026 13:44:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=j+5gHuFv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF0DE1F0092B;
-	Thu, 10 Dec 2026 13:44:21 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YrSN3qYT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF8B91F0092B;
+	Thu, 10 Dec 2026 13:44:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910262;
-	bh=Jegt77/d0UOeg32IXWd6FMSjZPG0FAAvFhXSHnkqGGw=;
+	s=korg; t=1796910265;
+	bh=M3LX1fNSMOWtrzVV+QJZVqklokWcbEC6B16cRiMKBRU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=j+5gHuFvb+oNXP9tm0uHLOHYsrk9sHxovnQwBiYCGUUUv9uH69Z5J2U6mGTSepNWw
-	 4hVL+j/Lz7GVW0bduJ6OiHvD4SfOxV/EeT885pwiZH614mmbOpKCaniprh2Ajidm0a
-	 AyOrQbzjnNGIZnuJbgcPGh1O7K2FhFbP3yjdsvAQ=
+	b=YrSN3qYTH8CFlj2WL5Z+c7n7YeUSZhjeIel3NVop4wlyTB3DrBFb70RZ9DYvLIgeT
+	 +IMM/y8hCJurWYwwDe75bhq2JaRWdh/HZqvX8vhZDoTg5RABGOukFduwG1Bk5UazHm
+	 yA2ZSZyL4x2nK6z9IvlblR/VPCPFruT9nTyvSZaA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Hengyu Liang <hengyul@cs.unc.edu>,
-	"Jori Koolstra (CIQ)" <jkoolstra@xs4all.nl>,
-	Jens Axboe <axboe@kernel.dk>
-Subject: [PATCH 7.3 033/509] io_uring/openclose: allow an empty path with O_EMPTYPATH
-Date: Thu, 10 Dec 2026 14:33:00 +0100
-Message-ID: <20261210134024.150735323@linuxfoundation.org>
+	Eddy Tsalolikhin <eddsterxyz@gmail.com>,
+	Kyle Zeng <kylebot@openai.com>,
+	Juan Agustin Niccolini <juanagusnicco@gmail.com>,
+	Willem de Bruijn <willemb@google.com>
+Subject: [PATCH 7.3 051/509] tls: set the copy cursor before cloning plaintext
+Date: Thu, 10 Dec 2026 14:33:18 +0100
+Message-ID: <20261210134024.643619466@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -68,59 +69,78 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Hengyu Liang <hengyul@cs.unc.edu>
+From: Juan Agustin Niccolini <juanagusnicco@gmail.com>
 
-Commit 080434cbb0e9bf03e83f35ebc1cb339546ff6e1a upstream.
+commit 80a141905909ae1f46938180e7fb8c7291363c9a upstream.
 
-Commit 31cf44efa6df ("vfs: add O_EMPTYPATH to openat(2)/openat2(2)")
-made build_open_flags() accept O_EMPTYPATH and turn it into
-LOOKUP_EMPTY, so that openat(fd, "", O_EMPTYPATH) reopens the file
-behind fd.
+tls_sw_sendmsg_locked() copies into the open record by cloning space
+with tls_clone_plaintext_msg() and filling it with
+sk_msg_memcopy_from_iter(), which starts at sg.curr and sg.copybreak
+as left by whatever last added to the record. The copy trusts other
+paths to leave that cursor in the right state, and they have not.
 
-However, io_uring also uses build_open_flags(), but __io_openat_prep()
-still copies the name with delayed_getname(), which rejects an empty
-name with -ENOENT. As of now, IORING_OP_OPENAT and IORING_OP_OPENAT2
-accept O_EMPTYPATH, but fail on the empty path this flag is meant for.
+Since commit d829e9c4112b ("tls: convert to generic sk_msg interface"),
+the path that adds the caller's own pages (sendpage, later splice) did
+not move sg.curr, so the next copy wrote into those pages. Commit
+c5a595000e26 ("net: tls, update curr on splice as well") fixed that by
+making the splice path leave sg.curr at sg.end with copybreak 0. That
+is only correct if the clone adds a new element. sk_msg_clone() instead
+grows the last element when the cloned range is contiguous with it, so
+sg.end does not move, and the copy starts at an unused slot, wraps
+around the ring and writes from sg.start, into the spliced pages again.
 
-Before 31cf44efa6df, both calls fail: it prints "openat: -1" and
-"IORING_OP_OPENAT: -2". After that commit (v7.2), the result is:
+The spliced pages can be page cache pages of a file the caller opened
+read-only, so an unprivileged user can change the cached contents of a
+file it cannot write.
 
-    openat: 4
-    IORING_OP_OPENAT: -2
+The copy path always appends after the data already in the record, so
+set the cursor there before cloning: on the last element with copybreak
+at its length, or at sg.start when the record is empty, as
+sk_msg_reset_curr() does. That holds whether the clone grows the last
+element or adds a new one, and it covers every path that adds to the
+record, whatever state it left the cursor in.
 
-Copy the name with delayed_getname_uflags() and AT_EMPTY_PATH when
-O_EMPTYPATH is set, as io_uring's statx already does for AT_EMPTY_PATH.
+This is where the cursor should have been set all along. With it set
+here, the copy never depended on the splice path moving sg.curr, so
+neither the original bug nor the one introduced by its fix would
+have existed.
 
-Fixes: 31cf44efa6df ("vfs: add O_EMPTYPATH to openat(2)/openat2(2)")
-Signed-off-by: Hengyu Liang <hengyul@cs.unc.edu>
-Link: https://patch.msgid.link/20261125180817.3682397-1-hengyul@cs.unc.edu
-Reviewed-by: Jori Koolstra (CIQ) <jkoolstra@xs4all.nl>
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
+I found this bug during an LLM-based audit. Kyle Zeng and Eddy
+Tsalolikhin independently reported it before and are credited below.
+
+Fixes: d829e9c4112b ("tls: convert to generic sk_msg interface")
+Fixes: c5a595000e26 ("net: tls, update curr on splice as well")
+Reported-by: Eddy Tsalolikhin <eddsterxyz@gmail.com>
+Reported-by: Kyle Zeng <kylebot@openai.com>
+Closes: https://lore.kernel.org/all/20261030042138.73739-1-kylebot@openai.com/
+Cc: stable@vger.kernel.org
+Signed-off-by: Juan Agustin Niccolini <juanagusnicco@gmail.com>
+Link: https://patch.msgid.link/20261123063842.64536-1-juanagusnicco@gmail.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- io_uring/openclose.c |    5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ net/tls/tls_sw.c |   11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
---- a/io_uring/openclose.c
-+++ b/io_uring/openclose.c
-@@ -54,6 +54,7 @@ static int __io_openat_prep(struct io_ki
- {
- 	struct io_open *open = io_kiocb_to_cmd(req, struct io_open);
- 	const char __user *fname;
-+	int uflags = 0;
- 	int ret;
+--- a/net/tls/tls_sw.c
++++ b/net/tls/tls_sw.c
+@@ -349,6 +349,17 @@ static int tls_clone_plaintext_msg(struc
+ 	 */
+ 	skip = prot->prepend_size + msg_pl->sg.size;
  
- 	if (unlikely(sqe->buf_index))
-@@ -67,7 +68,9 @@ static int __io_openat_prep(struct io_ki
++	if (msg_pl->sg.size) {
++		u32 i = msg_pl->sg.end;
++
++		sk_msg_iter_var_prev(i);
++		msg_pl->sg.curr = i;
++		msg_pl->sg.copybreak = msg_pl->sg.data[i].length;
++	} else {
++		msg_pl->sg.curr = msg_pl->sg.start;
++		msg_pl->sg.copybreak = 0;
++	}
++
+ 	return sk_msg_clone(sk, msg_pl, msg_en, skip, len);
+ }
  
- 	open->dfd = READ_ONCE(sqe->fd);
- 	fname = u64_to_user_ptr(READ_ONCE(sqe->addr));
--	ret = delayed_getname(&open->filename, fname);
-+	if (open->how.flags & O_EMPTYPATH)
-+		uflags = AT_EMPTY_PATH;
-+	ret = delayed_getname_uflags(&open->filename, fname, uflags);
- 	if (unlikely(ret))
- 		return ret;
- 	req->flags |= REQ_F_NEED_CLEANUP;
 
 
