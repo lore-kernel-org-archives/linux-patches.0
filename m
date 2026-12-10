@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910898;
-	b=b2E4jsRm6nVys4ivtngLAfVTdJEA3luxQPdBELIHnl+xkvh4Ynf8DrzFdyoizWP+sIyy
-	 LX0MiZc2tmzRg+9prLgZUJknIyab2F2lmEZm2HIMMHs8zwHSvWXXdcZN5dAO74I4KOttL
-	 953d10wT2e9YL9pqbMGWOxtvPwGJ5cHupFeIg2wHVDGNQ6Ja9suPsizm/fuhtW/DLKC56
-	 O85yWaOajh2/wXADWhNFxGZ2/qDcvhq9qbgQwT3tSNJeK6AOmG06rPjolt9eMHRmJ9TJ9
-	 tvL53UcelFtDfSVVbMDNiUJpJ6K8MF4WBtvLA7yLTix+VZ/8NJwgfBf6Se6AmrVVOGQ==
+	t=1796910901;
+	b=z8IMBIVm0CkXf58UVoWNgeoFB0X94JhQ+6W8ffzrxGqkJPC3GQS3H/wQa77hGZN3Heuj
+	 SROR41ogPRXDFIDmZYyBxAGuVnd8J94TKsBClsYn53gM2sPARmZbMAy9k+sTpd42V6nOx
+	 ONnNqKDJB/jV7HzkR7q3Dy0hfNj1jLYxDGYzB2SzqHZC6eYjYtG4STnyEwzxCW0t2eCey
+	 cBJChTl9kTJksvDc98tvcDpXxzuZoML78WyP3ex+h0t3hQtSN0BHdFP9nQp03jsUPy6cH
+	 QuF7KVhTlao8Nf8SN9dZF2lJ/xKtDblZ6OrzuSogwi3Hy9Qe3pd1CVhrUsyyLvRh3EA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910898;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910901;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=E4r5c1ZOOdwxxFQ4SI0N3TJzol/vqtaLieXxdwhV7hE=;
-	b=npjh0lpa7zC3mwmRz45xT3Mb0mupTq0wSfkutFoRSa+psDYH5EfB/R6pGZZCqrzf/LQM
-	 M98cjIyoot8vR4L58BmhbU7s/l81vdhuQWI9vd1fHA35IUP+YwqrN3SzA+qHd0LeE5tBM
-	 9uOaCvuc6MSCmhVHWvlPUR4SDPD/v8HM+GBInemyfdI/bguVGXPSs+SppP3Jeep+LYfMc
-	 fvVgF0eeqsMeEFRo3EnVY1tu1gLo1SoZ+tHNwn0SGdXfQ/F+0x7hWTpBincbZ317AuEhB
-	 HDNBLdJaulE4Qlp/lmgjc0JjxbxeN6xvpKNOCcMgQCRGsF2Z4Nscd/k3pht8ElzV6sQ==
+	bh=YqaI/Og7TMcrkWjgG6GvdVpsOY2MpRSFAf3LHWdv6XI=;
+	b=o43m34Fyck0hpSkzyms0GcIumnU4ym0B80+Li27i97Uz4WiL3CBqK6LYEe9jnVgnDn5S
+	 5/COfbNQLJQg3ydytp/vuSk7u4OYb98RPOJQGmGw8FaPbAv6hWFwch3tnfwmUe+Hus5gX
+	 ooEsj+xxWKCVQW+R/IjcoSr9nOaqxO4czL38ARZNG0G/TR8T+nQFF7DN+QnLgbELqKz+b
+	 IpQ2C9Yc1PiUHZSczccv/C04pkGwjTIOUZ6V7Fd4Z0+oN7CWECjX08Xga0kiMexovVYxr
+	 OzCjubbt2EnxuO2p5R6rjQoUuWKmHJbD1+0eWuJISVhJPd6WlTtLC1KSXiR4l9GfLIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=a0GF5cc+;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MPauCgoK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0469606A31A;
-	Thu, 10 Dec 2026 13:54:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F008606A327;
+	Thu, 10 Dec 2026 13:55:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=a0GF5cc+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D5831F00A04;
-	Thu, 10 Dec 2026 13:54:58 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MPauCgoK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1EF21F00A04;
+	Thu, 10 Dec 2026 13:55:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910898;
-	bh=E4r5c1ZOOdwxxFQ4SI0N3TJzol/vqtaLieXxdwhV7hE=;
+	s=korg; t=1796910901;
+	bh=YqaI/Og7TMcrkWjgG6GvdVpsOY2MpRSFAf3LHWdv6XI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=a0GF5cc+qCngfEjW76Hjc5XoxnUXC1sPbwSbrv7TKSAx/tD5zPjZLkBDFKkc7i5dw
-	 8IAEfeeLggxc5ExPt5zw88hTDGUvpHoKrvh9UQPeac2LsO5SseBN88EYfv3f9OPGa1
-	 AhKIoA23DApT8hbaT3mCoNX3jjdXw216fmFjifl8=
+	b=MPauCgoKSOYgbSH4+t0agEtMBDTFiPwOsxCK9/1FiXhxy1BkWVZijYoXzNdCuJYjW
+	 qKjkSo3Hy0Ervs4m+ZZf1qJFgs1WXBnvuKP1gfFfEoGb4A6D6fIWyWRopHit4pqBCs
+	 OgUdObBSukGdp92+xqkItDSFjxdKhTMyhdGg5vVM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ma Xinmeng <1564938642@qq.com>,
-	Xuanqiang Luo <luoxuanqiang@kylinos.cn>,
-	Pablo Neira Ayuso <pablo@netfilter.org>,
+	Ian Rogers <irogers@google.com>,
+	Guenter Roeck <linux@roeck-us.net>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 275/509] netfilter: nf_tables: only disable tables on a dormant transition
-Date: Thu, 10 Dec 2026 14:37:02 +0100
-Message-ID: <20261210134030.641028296@linuxfoundation.org>
+Subject: [PATCH 7.3 276/509] watchdog: arm_smc_wdt: Set .owner = THIS_MODULE in watchdog_ops
+Date: Thu, 10 Dec 2026 14:37:03 +0100
+Message-ID: <20261210134030.665415645@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -69,50 +68,49 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ma Xinmeng <1564938642@qq.com>
+From: Ian Rogers <irogers@google.com>
 
-[ Upstream commit ee5c04c7d9d5cefd08ca7eb6e9bf434fecf44f92 ]
+[ Upstream commit 8cc8b1b3b062ad9031f1cb444763666f349c9eaf ]
 
-nf_tables_commit() calls nf_tables_table_disable() for every NEWTABLE
-transaction that has NFT_TABLE_F_DORMANT set and __NFT_TABLE_F_UPDATE.
-Since table adoption introduced __NFT_TABLE_F_WAS_ORPHAN, UPDATE no
-longer implies a dormant state change: re-owning an already dormant
-PERSIST orphan sets UPDATE because of the adoption, even though the
-table never left the dormant state. The commit then clears DORMANT,
-walks the basechains, and unregisters a hook that was never registered,
-which triggers WARN_ONCE("hook not found") in __nf_unregister_net_hook().
+watchdog_open() calls try_module_get(wdd->ops->owner) to prevent the
+watchdog driver module from being unloaded while /dev/watchdog is open,
+and watchdog_release() calls module_put(wdd->ops->owner). Because
+try_module_get(NULL) succeeds without incrementing any module reference
+count, omitting .owner = THIS_MODULE allows the module to be unloaded
+while the watchdog character device is open.
 
-Note that NAT hook refcount corruption is also possible along with
-WARN_ON(users == 0) since NAT hook unregistration follows a different
-path.
+Set .owner = THIS_MODULE in smcwd_ops and smcwd_timeleft_ops, found with
+Clang's require_explicit_initialization attribute.
 
-Use __NFT_TABLE_F_WAS_AWAKEN, which records an awake-to-dormant
-transition, instead of the current DORMANT flag. This skips the disable
-for an already dormant adopted table while preserving the genuine
-awake-to-dormant path.
-
-Fixes: 31bf508be656 ("netfilter: nf_tables: Implement table adoption support")
-Signed-off-by: Ma Xinmeng <1564938642@qq.com>
-Reviewed-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
-Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Fixes: 72a9e7fea586 ("watchdog: Add new arm_smc_wdt watchdog driver")
+Signed-off-by: Ian Rogers <irogers@google.com>
+Link: https://patch.msgid.link/20261130225410.98349-2-irogers@google.com
+Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/netfilter/nf_tables_api.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/watchdog/arm_smc_wdt.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/net/netfilter/nf_tables_api.c b/net/netfilter/nf_tables_api.c
-index 1322f37b96359..fd62d020ba456 100644
---- a/net/netfilter/nf_tables_api.c
-+++ b/net/netfilter/nf_tables_api.c
-@@ -11044,7 +11044,7 @@ static int nf_tables_commit(struct net *net, struct sk_buff *skb)
- 					nft_trans_destroy(trans);
- 					break;
- 				}
--				if (table->flags & NFT_TABLE_F_DORMANT)
-+				if (table->flags & __NFT_TABLE_F_WAS_AWAKEN)
- 					nf_tables_table_disable(net, table);
+diff --git a/drivers/watchdog/arm_smc_wdt.c b/drivers/watchdog/arm_smc_wdt.c
+index bbba23ace7b85..77036c4ad772e 100644
+--- a/drivers/watchdog/arm_smc_wdt.c
++++ b/drivers/watchdog/arm_smc_wdt.c
+@@ -96,6 +96,7 @@ static const struct watchdog_info smcwd_info = {
+ };
  
- 				table->flags &= ~__NFT_TABLE_F_UPDATE;
+ static const struct watchdog_ops smcwd_ops = {
++	.owner		= THIS_MODULE,
+ 	.start		= smcwd_start,
+ 	.stop		= smcwd_stop,
+ 	.ping		= smcwd_ping,
+@@ -103,6 +104,7 @@ static const struct watchdog_ops smcwd_ops = {
+ };
+ 
+ static const struct watchdog_ops smcwd_timeleft_ops = {
++	.owner		= THIS_MODULE,
+ 	.start		= smcwd_start,
+ 	.stop		= smcwd_stop,
+ 	.ping		= smcwd_ping,
 -- 
 2.53.0
 
