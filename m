@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915818;
-	b=SgIA9p6dWm1pIf8ix+aZ5i98IMcH/mhLyXDj+8DrR5CgZMF7jxaX8gCPxCyw0QsM2hpX
-	 HYWnMmbJPDHhFLNHcm9zTmujOH4qlZGSiE9v824gTqaEX72ya2Es/zcsd9G1JBR2HP+fu
-	 1L4jVNIdYsD2gecauwxAJGnhwPWSRu1sKgBkPR9aVS63Eu0SJ+pD7x67ovyYx1/Thm4Yv
-	 h3Bp+eW2/XHA5b6luH1EHKXFdzcdDGXK9aaiUzsPvq7vxVIkUiF7Uc5HYPrU4qC7rp9Cl
-	 lYGoGpYejoC7zk2G4Y05DTSFy4LSeDjPVEWOpzvGWIu/uLsPOHXXmdVn0aCDDUdiQjg==
+	t=1796915820;
+	b=V7CPDEMPBknGV2DhWOgK5aYNuSD5eRdcBgm+aAwXRNByS4QramHSHd239OkA4YSNd5xo
+	 IPZz5p+7AY8adkPcWIH2XuRXbOgae2kjKUw5Dyb9g1CB8QfmhK2NvH5XZ4c+hNVtRxtmu
+	 PC9FSyl8iIEekcpSUWJCmvuXFGIi3AsQ6jqxjAryAdOmXHbvDgJrZ62FINmqC19vYqsbP
+	 DGaAvcgaNOwYgfRHH/Lg3V55wlZ+vvx+OFl4InDt5y0QOcGG6BhuWF+byXpd9km907Kzd
+	 JRq9YZLsNTkGC4aJLCt3DuWv68Hakl31xwWa49bguTouQ9Oq2jKVJQ6Cn47PMD/rOjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915818;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915820;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=S4h5B2Cpqgx3HhZa8/+srbMEfyvOcEEm650pibkU7jI=;
-	b=sS0mBkxPmFqMsfsNcZzFB2tGTalWwkBcsgXvSSPo4pBt9mrp+w109jSMi7nNpgNoK5lO
-	 mbI+M0M7cTBvbOTG345NJic6KkKK/EIa+qst3Pe9B/wBPAxD2arpQVEyXHUIYi/xKEH+C
-	 eY2+j3mxbV2vSv35D9w5uW/xFshjyR7wsZ+WO6K4wdygBgq7JlUIjofEwXhosNYd6wrVB
-	 jRdNiLPUlPm6k8h+oxh6/r4XKh9nga18e29pdZ8T0KXW/ubel1o1BW5L+P450PGiO2PKo
-	 AwqhvNqWHWegmBZCm6YUzmNMBQGA0CFFwB6jr7SFBu07lZI8lnJLPWdxJP7nlkE1kWQ==
+	bh=Ebqkk5xA4xndrLqVPUrBemgcLe4J8InW4Qq9RVb9tts=;
+	b=P+cTYSPeROwXIhCeiy/XZCIw9wcsprR9Ud7fRfpaD/zhn+OgexVYu4UaQqHepKUtcbCQ
+	 aBjzYvwdwvPrQEYBzvVpH15rep5LCC+uBDob66VXQwmeJ1wxFliOZN+d9Av94EsJFjfr4
+	 cX6wcdONGew8I77WBjwUOqVgCqgeblq2R3O9pNrCmydlQ5N5LYZE9AbRQqdPloyW+QUoZ
+	 MRFW2dfZRQpRXNJbNAR/XDvyLy1jTESbtV2+TsGc3QPDuHdJ8jtDGJqQmO3DLu3vHs/kV
+	 cQ0VYPZxgRvkkrkTrsPLynbbZLeJDRagkBbBNSKxboFvwPGwrsFRHMiKWh2sPCcu8WA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=C8MwtQnk;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TjhZu6Va;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13821606A32F;
-	Thu, 10 Dec 2026 15:16:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9B1E606A31D;
+	Thu, 10 Dec 2026 15:17:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=C8MwtQnk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56A7F1F00936;
-	Thu, 10 Dec 2026 15:16:57 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TjhZu6Va
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3913E1F00936;
+	Thu, 10 Dec 2026 15:17:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915817;
-	bh=S4h5B2Cpqgx3HhZa8/+srbMEfyvOcEEm650pibkU7jI=;
+	s=korg; t=1796915820;
+	bh=Ebqkk5xA4xndrLqVPUrBemgcLe4J8InW4Qq9RVb9tts=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=C8MwtQnk1B68m3SQDZk9kwYn6dzV8vY3RgYUqMYqf94GnftrSUpSezZsiJSAL8dYg
-	 RM7ipXKc30enekHybhQvHZnV1ihhRc+TTDjPx89uRv7wYumSi9LWr1fXYAmlL/JIda
-	 Vu79X2b6IitBCwT+ayh+r8Uo2DiBQBwafsNnxsok=
+	b=TjhZu6VaKU4n1xGwy8L61S0kMG+ZmF4DM/EFQ1hjxfg2eFfgwxTnQ5h17rL17HBZC
+	 mohWVqV8hHvMUv13swjNmpneIb0vWvFMrr/hvFwx5zThcOXgwZBjxvPmh2UtLf30Da
+	 NJNzciuJXGR+GijR7sp+oiZTED2bi5rZR6WyNEsA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Luca Leonardo Scorcia <l.scorcia@gmail.com>,
-	CK Hu <ck.hu@mediatek.com>,
-	Chun-Kuang Hu <chunkuang.hu@kernel.org>,
+	Michal Dzik <michal.dzik@streamunlimited.com>,
+	Simon Mikuda <simon.mikuda@streamunlimited.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 165/502] drm/mediatek: mtk_hdmi: Improve the secure output bit toggle
-Date: Thu, 10 Dec 2026 14:35:13 +0100
-Message-ID: <20261210134027.577431272@linuxfoundation.org>
+Subject: [PATCH 6.6 166/502] Bluetooth: hci_sync: Dont make a periodic advertising set connectable
+Date: Thu, 10 Dec 2026 14:35:14 +0100
+Message-ID: <20261210134027.605564201@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -69,53 +69,53 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Luca Leonardo Scorcia <l.scorcia@gmail.com>
+From: Michal Dzik <michal.dzik@streamunlimited.com>
 
-[ Upstream commit 0a4563eb3437035095ab01f07dff1c1a7c553e85 ]
+[ Upstream commit 592031ccf61e07ffbaae4c3d477f1ec9773b6909 ]
 
-The secure output control bit toggle for mt2701/mt8167 currently sets
-bit 0 (DEEP_COLOR_EN), 1-2 (DEEP_COLOR_MODE), 15 (HDMI_PSECUR_EN) and 31
-(HDMI_PCLK_FREE_RUN_EN) in the same operation, but only bit 15 is actually
-controlling the HDMI_PSECUR_EN bit, the rest of them are already being set
-in separate operations later. Add a define for bit 15 and clean up the bit
-update operation.
+An advertising instance without MGMT_ADV_FLAG_CONNECTABLE follows the
+global connectable setting, and so does the instance of a broadcast
+source, which create_big_sync() starts with no flag but
+MGMT_ADV_FLAG_SEC_2M. Whenever the adapter is connectable, e.g. while it
+is discoverable, the set is configured as connectable extended
+advertising, and the controller rejects enabling periodic advertising on
+it with Command Disallowed ([Vol 4] Part E, Section 7.8.63), so the
+broadcast source fails to start:
 
-Fixes: 0fc721b2968e ("drm/mediatek: add hdmi driver for MT2701 and MT7623")
-Signed-off-by: Luca Leonardo Scorcia <l.scorcia@gmail.com>
-Reviewed-by: CK Hu <ck.hu@mediatek.com>
-Link: https://patchwork.kernel.org/project/linux-mediatek/patch/20261010115539.9237-7-l.scorcia@gmail.com/
-Signed-off-by: Chun-Kuang Hu <chunkuang.hu@kernel.org>
+  Bluetooth: hci0: Opcode 0x2040 failed: -16
+  Bluetooth: hci0: Unable to create BIG: -16
+
+Don't let the global connectable setting make an instance with periodic
+advertising connectable.
+
+Fixes: eca0ae4aea66 ("Bluetooth: Add initial implementation of BIS connections")
+Signed-off-by: Michal Dzik <michal.dzik@streamunlimited.com>
+Signed-off-by: Simon Mikuda <simon.mikuda@streamunlimited.com>
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/mediatek/mtk_hdmi.c      | 2 +-
- drivers/gpu/drm/mediatek/mtk_hdmi_regs.h | 1 +
- 2 files changed, 2 insertions(+), 1 deletion(-)
+ net/bluetooth/hci_sync.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/mediatek/mtk_hdmi.c b/drivers/gpu/drm/mediatek/mtk_hdmi.c
-index 68d0b65ef783a..e55ffa418e933 100644
---- a/drivers/gpu/drm/mediatek/mtk_hdmi.c
-+++ b/drivers/gpu/drm/mediatek/mtk_hdmi.c
-@@ -247,7 +247,7 @@ static void mtk_hdmi_hw_make_reg_writable(struct mtk_hdmi *hdmi, bool enable)
- 	if (hdmi->conf && hdmi->conf->tz_disabled)
- 		regmap_update_bits(hdmi->sys_regmap,
- 				   hdmi->sys_offset + HDMI_SYS_CFG20,
--				   0x80008005, enable ? 0x80000005 : 0x8000);
-+				   HDMI_PSECUR_EN, enable ? 0 : HDMI_PSECUR_EN);
- 	else
- 		arm_smccc_smc(MTK_SIP_SET_AUTHORIZED_SECURE_REG, 0x14000904,
- 			      0x80000000, 0, 0, 0, 0, 0, &res);
-diff --git a/drivers/gpu/drm/mediatek/mtk_hdmi_regs.h b/drivers/gpu/drm/mediatek/mtk_hdmi_regs.h
-index 2050ba45b23aa..e0c35277c5534 100644
---- a/drivers/gpu/drm/mediatek/mtk_hdmi_regs.h
-+++ b/drivers/gpu/drm/mediatek/mtk_hdmi_regs.h
-@@ -219,6 +219,7 @@
- #define DEEP_COLOR_EN			BIT(0)
- #define HDMI_AUDIO_TEST_SEL		BIT(8)
- #define HDMI2P0_EN			BIT(11)
-+#define HDMI_PSECUR_EN			BIT(15)
- #define HDMI_OUT_FIFO_EN		BIT(16)
- #define HDMI_OUT_FIFO_CLK_INV		BIT(17)
- #define MHL_MODE_ON			BIT(28)
+diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
+index 829c154b735d2..1a0e2443b19f5 100644
+--- a/net/bluetooth/hci_sync.c
++++ b/net/bluetooth/hci_sync.c
+@@ -1469,10 +1469,12 @@ int hci_setup_ext_adv_instance_sync(struct hci_dev *hdev, u8 instance)
+ 	flags = hci_adv_instance_flags(hdev, instance);
+ 
+ 	/* If the "connectable" instance flag was not set, then choose between
+-	 * ADV_IND and ADV_NONCONN_IND based on the global connectable setting.
++	 * ADV_IND and ADV_NONCONN_IND based on the global connectable setting,
++	 * unless the instance carries periodic advertising, which can only be
++	 * enabled on a non-connectable advertising set.
+ 	 */
+ 	connectable = (flags & MGMT_ADV_FLAG_CONNECTABLE) ||
+-		      mgmt_get_connectable(hdev);
++		      (mgmt_get_connectable(hdev) && !(adv && adv->periodic));
+ 
+ 	if (!is_advertising_allowed(hdev, connectable)) {
+ 		if (instance)
 -- 
 2.53.0
 
