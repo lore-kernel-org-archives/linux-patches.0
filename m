@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911627;
-	b=OsOoVhMj5fyAoR4fSGGfr4Y48+DXuUtQsGLtsZucLnryw+1uCxK8GEmho9Al0a6VvSM5
-	 tBw99+QiQkUHDTDH54MOT1egjZFxz4TGBWEWxebHbXn3ZrFZ61Hw6uofM4aFTV7i3chB/
-	 DrrEfX6p6klUPMw+I/SJr9FnFyCmLtqb0RYDletrmDGiUuYD4bn82mdhj7mAfNKTr8nv6
-	 N5rEjN7jZttPt9UdL057oVcCYLjwzdTCn7T4TMRr4+4IXCybA/OrMe6CqxOQzFG9gjUQC
-	 1INDKGewQZTxu8y48wdguU9jECYnWnr05WjcESwjtLzHbODCPX8ExOuxmqYX3SoMXWQ==
+	t=1796911630;
+	b=VKf4aFi8BxXEsNUJmptiNQCTHwhAWnsOIfYW1SDWqz+awRGW3a9mFuuG7n9ttlgRNaYS
+	 rrI1hyBYD4hoDx24crHi8nPu1OTvEGCkBv2IOvqMv1jfGAiLX5WwXAdvcbeqkFDw/Xx4w
+	 rz7p5XHSyvtemW8pm4BKw3bKBSJgFYt66lKlhkQZ7LYd26eaiJn73VQjx2jsiNCHxpR5X
+	 W1Sr6TFEk9gvtny4fcvJUYG2Zbqj+qfNnS70iPP7U/2wlkSfeI99XJiOIqbtErA/NSlH+
+	 mhgWXXaQjsdHvTpskwY1Wbc2M+V4FEkMY0o7o2SFd28eOgMkm1362RpqlYzi+QnJv5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911627;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911630;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=IddvSXpbTJB5peWa4sN9L8SwjfpZbmqyJoUskJt7m1g=;
-	b=W3+koQgXaK+SZG7oTPhs9ZzQ6TVFtXDtpddKmEPVSfPp20IBv6fDSc2yOCuByeAiiGaR
-	 EaFKwBpFRg+tUQhcizx4O5Cfb5Wh3t+ccxYBliYyulgL9RvPAerbPaDdJm0UEWbR1AKcp
-	 g+NY10M/QKKjMlAvl2+d4EBIr/vtSrP9JYN9+O8yHDN9F/kC09e0jxng2fDTXOEv4IdhG
-	 /xZ/U7Hwo85aqIBBSiLEp3+HpkAVuIf1WmOJQMdfeXT7FdrG6gCIcGCeinRFXB6BXqvb2
-	 sQeETMCOZhTWHXPxaCE4jdJz9OCm4GDICmEqcCWsg2eqCeHRDaUkejvKvt2CUYe80og==
+	bh=EUFj2ec3n0y2US/uk4KntkgoxwDuNsz/tG8KZIA954U=;
+	b=LoTgAINIBubn+ZeMUocbyh4uIywDNgMUECxCaoBaAtjrGOvGy89HBOi63lKBnucUeGFT
+	 JRNKjSE0jiy71tqcA/yzGTK77F9lZZF9VO77YOMd/g1YadHTNllyFjpjpL6H8M8U1LmDh
+	 +45Fn8CJ1d2CQHOiqz9MLqI4AC5c4iYokhKxYcIRPFD1xPLEYroTpHOKFx5VvvteuWf22
+	 NVlZSQGRbJyjgnQn+sps7vNxvhKdjYzxmuqn3ZHHUhiHOwFd+1W7F8Y7Ox63o4GYC+ccB
+	 +okxzQFRnEudYMNAXP+iTFMKQ51jWJ2zJMsZdwqtib8JFlLuMTkmdssBU903FyAckUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JU43UA8l;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="imWxe/FM";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47869606A31D;
-	Thu, 10 Dec 2026 14:07:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 110A8606A31D;
+	Thu, 10 Dec 2026 14:07:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JU43UA8l
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99DCE1F0092B;
-	Thu, 10 Dec 2026 14:07:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=imWxe/FM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 643AE1F00A04;
+	Thu, 10 Dec 2026 14:07:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911627;
-	bh=IddvSXpbTJB5peWa4sN9L8SwjfpZbmqyJoUskJt7m1g=;
+	s=korg; t=1796911629;
+	bh=EUFj2ec3n0y2US/uk4KntkgoxwDuNsz/tG8KZIA954U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JU43UA8lAYLhhhajLiJ4/Ht27P6jIB/QuA84+dR1D3ITxi50dMvzSOpHH1U8iu3Ij
-	 bLFDn3FhADeF7b3jlGbyHUG+3dF7Y3tTXPoonYww0yGQXk1hhMIp8jsK9OVlv2s4G/
-	 T1kn1nXlzUg6Fpg0SFmjjw1MadC9woWkrI6m8aT8=
+	b=imWxe/FMRupDvjbqNeom+NLSFs9l4HAT7BgyMVAyGmkCmmjH3GB4AFq6OWIekbyns
+	 7nb+cSEowVK2SEagl59rU7GNMcxzqIKhnt65rf/Qan9BCCU4adpH+8MPxyVRgwIL5Y
+	 aIW92PNmz1m80BsHJgmo1M653KeeUOB10vlaNykc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Bernard Pidoux <bernard.f6bvp@gmail.com>,
-	Tanuj Sharma <ertanuj96@gmail.com>,
-	Sasha Levin <sashal@kernel.org>,
-	"Claude Opus 4.6" <noreply@anthropic.com>
-Subject: [PATCH 6.18 027/588] net: rose: fix OOB read in CCITT facility parsing
-Date: Thu, 10 Dec 2026 14:31:39 +0100
-Message-ID: <20261210134032.703711358@linuxfoundation.org>
+	Diego Oliva <diego@bynar.io>,
+	David Howells <dhowells@redhat.com>,
+	Paulo Alcantara <pc@manguebit.org>,
+	Dickson Wu <dickson.wu@certik.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18 028/588] smb: client: reject short or out-of-range FIND response parameters
+Date: Thu, 10 Dec 2026 14:31:40 +0100
+Message-ID: <20261210134032.728386458@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -69,55 +70,166 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Tanuj Sharma <ertanuj96@gmail.com>
+From: Diego Oliva <diego@bynar.io>
 
-In rose_parse_ccitt(), the 0xC0 (variable-length) case validates that
-len >= 2 and that the length field l is in range [10, 20], but does not
-check that the remaining buffer can actually hold l + 2 bytes before
-performing memcpy operations at offsets p+7 and p+12.
+commit 531aa4239b0d80d7146b102b98f7aa7da989ccdd upstream.
 
-With a short facilities field (e.g. 2 bytes) and l=10, the memcpy calls
-read up to 15 bytes past the buffer into adjacent heap memory. The
-overread itself does not reach userspace: rose_parse_facilities()
-catches the overshoot with WARN_ON(len >= facilities_len) and returns 0,
-so the facilities struct (a local variable) is dropped before
-getsockname()/getpeername() can see it. However, any ROSE neighbour can
-trigger the WARN remotely (over the air or via AXUDP) with a crafted
-CALL REQUEST, which causes a reboot on systems with panic_on_warn set.
+CIFSFindFirst() and CIFSFindNext() read the SearchHandle, SearchCount,
+EndofSearch and LastNameOffset of a TRANS2_FIND_FIRST2 or
+TRANS2_FIND_NEXT2 response at ParameterOffset. validate_t2() bounds
+the offset at 1024 and ParameterCount below 512, and nothing compares
+them with the number of bytes SendReceive() copied into the buffer or
+with the size of the response parameters. smb_init() places the
+request and the response in the same cifs_request allocation and
+cifs_buf_get() clears only the start of it, so a short response with a
+ParameterOffset past its end has the search handle, the entry count,
+the end-of-search flag and the last-entry offset read out of the
+request that was just sent, or out of whatever the allocation held
+before, and a ParameterCount smaller than the parameters has them read
+past the end of the parameter block. The reads stay inside the
+allocation, but what they return is not part of the response, and
+CIFSFindFirst() then hands back a search handle the server never sent.
+That handle is sent back to the server in the next FIND_NEXT2 or
+FIND_CLOSE2, so two bytes of the buffer leak at an offset the server
+picks.
 
-Add the same bounds check that rose_parse_national() already uses for
-its own 0xC0 case: if (len < 2 + l) return -1.
+SMB1 is not negotiated by default; reaching this code requires an
+explicit vers=1.0 mount.
 
-Found by manual code inspection during a security audit of bounds
-checking patterns in facility parsing. Confirmed with a userspace ASan
-reproduction of the same code path.
+Reject a response whose parameter area is smaller than the response
+parameters or extends past the received length, returning smb_EIO2()
+with a new smb_eio_traces value for each of the two responses, like
+the other response checks this file gained since v6.19. Backports to
+trees before v6.19 need smb_EIO2() replaced with -EINVAL and the
+trace.h hunk dropped.
+
+A conforming server is not affected. The parameter block of a
+transaction response is part of the SMB, so ParameterOffset +
+ParameterCount cannot exceed the smbCalcSize() bytes that
+SendReceive() copies, and the response parameters are 10 bytes for
+FIND_FIRST2 and 8 bytes for FIND_NEXT2, which is what
+T2_FFIRST_RSP_PARMS and T2_FNEXT_RSP_PARMS hold.
+
+This patch depends on "smb: client: reject FIND data areas that run
+past the received response", whose declarations it extends.
 
 Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
-Reviewed-by: Bernard Pidoux <bernard.f6bvp@gmail.com>
-Signed-off-by: Tanuj Sharma <ertanuj96@gmail.com>
-
-Co-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>
-Signed-off-by: Bernard Pidoux <bernard.f6bvp@gmail.com>
-(cherry picked from commit 781bf5939b1a3203916f43e8240af20f0fd56c15)
+Cc: stable@vger.kernel.org # 6.19.x
+Assisted-by: Bynario AI
+Signed-off-by: Diego Oliva <diego@bynar.io>
+Reviewed-by: David Howells <dhowells@redhat.com>
+Signed-off-by: Paulo Alcantara <pc@manguebit.org>
+[ adapted to 6.18.y: CIFSFindFirst(), CIFSFindNext() locals and BCC bound ]
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/rose/rose_subr.c | 2 ++
- 1 file changed, 2 insertions(+)
+ fs/smb/client/cifssmb.c | 40 ++++++++++++++++++++++++++++++++++------
+ fs/smb/client/trace.h   |  2 ++
+ 2 files changed, 36 insertions(+), 6 deletions(-)
 
-diff --git a/net/rose/rose_subr.c b/net/rose/rose_subr.c
-index 3f5effe7977f0..cd9201eeaee0e 100644
---- a/net/rose/rose_subr.c
-+++ b/net/rose/rose_subr.c
-@@ -369,6 +369,8 @@ static int rose_parse_ccitt(unsigned char *p, struct rose_facilities_struct *fac
- 			/* Prevent overflows*/
- 			if (l < 10 || l > 20)
- 				return -1;
-+			if (len < 2 + l)
-+				return -1;
+diff --git a/fs/smb/client/cifssmb.c b/fs/smb/client/cifssmb.c
+index 320274e7f7051..b401f84a0ac6c 100644
+--- a/fs/smb/client/cifssmb.c
++++ b/fs/smb/client/cifssmb.c
+@@ -4323,9 +4323,10 @@ CIFSFindFirst(const unsigned int xid, struct cifs_tcon *tcon,
+ 	      struct cifs_search_info *psrch_inf, bool msearch)
+ {
+ /* level 257 SMB_ */
++	unsigned int parm_off, parm_count, data_off, data_count;
++	unsigned int rsp_len;
+ 	TRANSACTION2_FFIRST_REQ *pSMB = NULL;
+ 	TRANSACTION2_FFIRST_RSP *pSMBr = NULL;
+-	unsigned int data_off, data_count;
+ 	struct nls_table *nls_codepage;
+ 	T2_FFIRST_RSP_PARMS *parms;
+ 	unsigned int lnoff;
+@@ -4446,6 +4447,20 @@ CIFSFindFirst(const unsigned int xid, struct cifs_tcon *tcon,
+ 		return rc;
+ 	}
  
- 			if (*p == FAC_CCITT_DEST_NSAP) {
- 				memcpy(&facilities->source_addr, p + 7, ROSE_ADDR_LEN);
++	rsp_len = min_t(unsigned int, bytes_returned,
++			smbCalcSize(&pSMBr->hdr) - offsetof(struct smb_hdr, Protocol));
++	parm_off = le16_to_cpu(pSMBr->t2.ParameterOffset);
++	parm_count = le16_to_cpu(pSMBr->t2.ParameterCount);
++	if (parm_count < sizeof(*parms) ||
++	    parm_off + parm_count > rsp_len) {
++		cifs_dbg(FYI, "%s: bad parameter area offset %u count %u for response of %u\n",
++			 __func__, parm_off, parm_count, rsp_len);
++		rc = smb_EIO2(smb_eio_trace_ffirst_param_area,
++			      parm_off, parm_count);
++		cifs_buf_release(pSMB);
++		return rc;
++	}
++
+ 	data_off = le16_to_cpu(pSMBr->t2.DataOffset);
+ 	data_count = le16_to_cpu(pSMBr->t2.DataCount);
+ 	if (data_off + data_count > (unsigned int)bytes_returned) {
+@@ -4460,8 +4475,7 @@ CIFSFindFirst(const unsigned int xid, struct cifs_tcon *tcon,
+ 	psrch_inf->smallBuf = false;
+ 	psrch_inf->srch_entries_start = (char *)&pSMBr->hdr.Protocol + data_off;
+ 
+-	parms = (T2_FFIRST_RSP_PARMS *)((char *)&pSMBr->hdr.Protocol +
+-					le16_to_cpu(pSMBr->t2.ParameterOffset));
++	parms = (T2_FFIRST_RSP_PARMS *)((char *)&pSMBr->hdr.Protocol + parm_off);
+ 	psrch_inf->endOfSearch = !!parms->EndofSearch;
+ 
+ 	psrch_inf->entries_in_buffer = le16_to_cpu(parms->SearchCount);
+@@ -4489,9 +4503,10 @@ int CIFSFindNext(const unsigned int xid, struct cifs_tcon *tcon,
+ 		 __u16 searchHandle, __u16 search_flags,
+ 		 struct cifs_search_info *psrch_inf)
+ {
++	unsigned int parm_off, parm_count, data_off, data_count;
++	unsigned int rsp_len;
+ 	TRANSACTION2_FNEXT_REQ *pSMB = NULL;
+ 	TRANSACTION2_FNEXT_RSP *pSMBr = NULL;
+-	unsigned int data_off, data_count;
+ 	unsigned int name_len;
+ 	T2_FNEXT_RSP_PARMS *parms;
+ 	unsigned int lnoff;
+@@ -4577,6 +4592,20 @@ int CIFSFindNext(const unsigned int xid, struct cifs_tcon *tcon,
+ 		return rc;
+ 	}
+ 
++	rsp_len = min_t(unsigned int, bytes_returned,
++			smbCalcSize(&pSMBr->hdr) - offsetof(struct smb_hdr, Protocol));
++	parm_off = le16_to_cpu(pSMBr->t2.ParameterOffset);
++	parm_count = le16_to_cpu(pSMBr->t2.ParameterCount);
++	if (parm_count < sizeof(*parms) ||
++	    parm_off + parm_count > rsp_len) {
++		cifs_dbg(FYI, "%s: bad parameter area offset %u count %u for response of %u\n",
++			 __func__, parm_off, parm_count, rsp_len);
++		rc = smb_EIO2(smb_eio_trace_fnext_param_area,
++			      parm_off, parm_count);
++		cifs_buf_release(pSMB);
++		return rc;
++	}
++
+ 	data_off = le16_to_cpu(pSMBr->t2.DataOffset);
+ 	data_count = le16_to_cpu(pSMBr->t2.DataCount);
+ 	if (data_off + data_count > (unsigned int)bytes_returned) {
+@@ -4588,8 +4617,7 @@ int CIFSFindNext(const unsigned int xid, struct cifs_tcon *tcon,
+ 
+ 	/* BB fixme add lock for file (srch_info) struct here */
+ 	psrch_inf->unicode = !!(pSMBr->hdr.Flags2 & SMBFLG2_UNICODE);
+-	response_data = (char *)&pSMBr->hdr.Protocol +
+-		le16_to_cpu(pSMBr->t2.ParameterOffset);
++	response_data = (char *)&pSMBr->hdr.Protocol + parm_off;
+ 	parms = (T2_FNEXT_RSP_PARMS *)response_data;
+ 	response_data = (char *)&pSMBr->hdr.Protocol + data_off;
+ 
+diff --git a/fs/smb/client/trace.h b/fs/smb/client/trace.h
+index 39b5ffe902510..6552058c3f393 100644
+--- a/fs/smb/client/trace.h
++++ b/fs/smb/client/trace.h
+@@ -30,6 +30,8 @@
+ 	EM(smb_eio_trace_ea_next_offset,		"ea_next_offset") \
+ 	EM(smb_eio_trace_ea_overrun,			"ea_overrun") \
+ 	EM(smb_eio_trace_extract_will_pin,		"extract_will_pin") \
++	EM(smb_eio_trace_ffirst_param_area,		"ffirst_param_area") \
++	EM(smb_eio_trace_fnext_param_area,		"fnext_param_area") \
+ 	EM(smb_eio_trace_forced_shutdown,		"forced_shutdown") \
+ 	EM(smb_eio_trace_getacl_bcc_too_small,		"getacl_bcc_too_small") \
+ 	EM(smb_eio_trace_getcifsacl_param_count,	"getcifsacl_param_count") \
 -- 
 2.53.0
 
