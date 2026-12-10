@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911385;
-	b=EuhvDbLdiTiwXvKH8/36HBSIKdAcsfsPwdqLy7+/ezsYwcHEdURUgSJfR2aOnSYZ3gP5
-	 1QjwIAfCjTzNl1W8KgkUo7LdqBQ2mHYxibmXh166D+HrMPPKKVCvwEt9ZbRJk3aUfVV5E
-	 QsyGKIYDYw82EnPs207PYjPe8iEqMsx2V3+qC84zIyyiu9jsyJwsCfJ7l18pLJZNHxEmh
-	 cdzkabtdoBvbWhrLVOdfEPVZaPHpao/V/mTOB1ONG3Y4vIm00Fb2JsjKiF6QodnVdpNpJ
-	 RniWXFuWqSEXGznacxUSQAFn9rgDC63VE5thk9/eje/hs7uUDeAzxYOeVh25wHV8PRA==
+	t=1796911387;
+	b=eS8SPhfFlZVR5dvlUFdVNNgriDYLkZKd6yVUTGZdp8rkNBLM6UVfT5VU8XAdVRePBMmp
+	 8jog5KfYfa7HnwD/DEKJwpMeD2oycDAoKsW23UVCiV1mFQDkTxDtdRDdFWmJMSHLWZA6k
+	 Q3vLwAzXmR5jQ7L9k/oMD66eiAcx7+sw3mZW+E+Sf93qT44r9YuxOXk/MqaoiNcw7D00O
+	 geJtdwEGG1NZeQJeIyiuvSarO7WM6dtGaCadvk3OwuD6ZCQsSfrO8xwIPz7CSxSXtyxup
+	 omjiA8diQjpK25fU1pbXXslJVWI34pcskhdMyDQAlj2I+hAgsG8JNSvTRZjaoyE0DLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911385;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911387;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=25IqwOqeQFDoQzJIi2H9OoIjq+ZQP8cqnP5KQJx/Oqk=;
-	b=vhAODWoSCTH+JFFRFitkA3uGw4HaUy01/LGzmb2UqIwAlcaBoF28ekQygVi0pb6650LZ
-	 w2IK7m56O0/dz5MwJvflY2thrWNRTXInmRXvxss7d9Lq5YPDM0RVZtbXaWiJD7Dwd/Oww
-	 v7xRVHfjEJNmouwyn76YJjXCKnDRKG58U56Ms2EazeIElKJwZuHtQ2Yivs9mxv5oj8GIa
-	 iCF6fokJv1RfwKIzJZDAgEI+8htdcEDy3mUEu1NLG3uVO9JhzWEVa9BaPQAvunGFYFBf1
-	 oHyCEGq55Fv79Oowd7xZbJWFl3S+0ng7FKCghY0rET9o953zpc0ZyQ79VgSoSth8/xA==
+	bh=50gonPx7r4aH/b1pz5mR9Gf9jFNNE9cRU9AwY1BrJ1s=;
+	b=CF3MefafVuOuit8iSt+098/adotVzp09uRs4KE5HRQCyq6oZPA4jklvKHlejrJEOeKQf
+	 32BRHW9ZTuZb0swwVamEIuX06NHBpuGwHxRw7PI2vKPf7DDdrBWl80o4jI+6hwMIbI8Cn
+	 ogZr1nfhQc9YGql+sqhIIt0ACI1TfcUjkQ9+1MFx7CYL/p3pPDjIe62OfoEGprmQbu07p
+	 +YrsuUUSogX5FuNkFu++QvTX9mNg4j9BHLSh9nWxPDr3AaQhJZ++oeWzwAVhcvIfwjW+g
+	 Vir62UzsrP59TP3A0f2P1tiRBbd4zvMbly+00r4yHdhDo5XmYf9x/f+VS11EYq3zvkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TBK0ZD63;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0ca0nIOa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0BDA606A329;
-	Thu, 10 Dec 2026 14:03:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4C02606A339;
+	Thu, 10 Dec 2026 14:03:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TBK0ZD63
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 514C11F00A13;
-	Thu, 10 Dec 2026 14:03:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0ca0nIOa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1609B1F00A1C;
+	Thu, 10 Dec 2026 14:03:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911384;
-	bh=25IqwOqeQFDoQzJIi2H9OoIjq+ZQP8cqnP5KQJx/Oqk=;
+	s=korg; t=1796911387;
+	bh=50gonPx7r4aH/b1pz5mR9Gf9jFNNE9cRU9AwY1BrJ1s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TBK0ZD63d+mYUYQB6TZ7rCfSukQq6ZB88ub+xHN+40uoacfaeHZ9yoOgL8WbNaniV
-	 veo+x5qvcTjViVaEOYFz7VMDOMwVsP3ALMXyZY8u9Cm/thU1fYGWgrOTLFR/84BYlf
-	 RliJeW0jD2wwPnlWyuzvlf2bfRfOqJYNkW92q0lY=
+	b=0ca0nIOaic7TfVgP5KomSx8FLvBEmlo+RMhc/vsK9cxrj6zYdii/kfsQvLWbwwUGL
+	 wwGLpuimZBLxHX2V80jtDZ5y+lBtLRDvqGyBsVtQd9Qp6J4/HwnLEFp3/e/aMKZgMr
+	 eqTtrz8co1HpZxGqvSJVSr5Gwae8FlyPp8kEr4Eo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 410/509] tools/bootconfig: Consolidate xbc_init() to error message wrapper
-Date: Thu, 10 Dec 2026 14:39:17 +0100
-Message-ID: <20261210134034.258583250@linuxfoundation.org>
+	Chris Mason <mason@kernel.org>,
+	Tejun Heo <tj@kernel.org>
+Subject: [PATCH 7.3 446/509] sched_ext: Dont skip NONE tasks in sched_ext_dead()
+Date: Thu, 10 Dec 2026 14:39:53 +0100
+Message-ID: <20261210134035.162297787@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -67,170 +67,114 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+From: Chris Mason <mason@kernel.org>
 
-[ Upstream commit 78715511921cc8f331a2de79655f9850a71ae48c ]
+commit e43576b42064a7ba6e706027ce08840ce1851df1 upstream.
 
-Use init_xbc_with_error() for all bootconfig initialization in the
-bootconfig tool instead of showing errors in different way.
+sched_ext_dead() leaves p->scx.sched set if the task was punted by
+scx_fail_parent(), which leads to a use-after-free of the parent sched.
 
-This simplifies the code logic and make it easy to maintain.
+Tasks hold no reference on their sched, so p->scx.sched has to be
+cleared before the sched is freed. sched_ext_dead() doesn't do that
+for a task at SCX_TASK_NONE, and scx_punt_task() leaves a live task at
+NONE with p->scx.sched set:
 
-Link: https://lore.kernel.org/all/178913599508.248794.10388592925402087434.stgit@devnote2/
+    scx_sub_disable(sub)
+      __scx_init_task(parent) fails
+      scx_fail_parent()
+        scx_punt_task(parent, p)      NONE, p->scx.sched = parent
+    sched_ext_dead(p)
+      list_del_init()                 p is off scx_tasks
+      state is NONE                   p->scx.sched stays
+    scx_root_disable(parent)
+      scx_task_iter_next_locked()     doesn't visit p
+    scx_sched_free_rcu_work()
+      kfree(parent)
+    scx_bpf_select_cpu_and(p)         a new root has a sub-sched
+      scx_error(p->scx.sched)
 
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-Stable-dep-of: a89ca0d6e5c0 ("bootconfig: Exclude alignment padding from bootconfig max size")
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+sched_ext_dead() also reads the state without the rq lock, so it can
+race with scx_rehome_task(), which transiently goes through NONE:
+
+    scx_sub_disable(sub)              sched_ext_dead(p)
+    ====================              =================
+    task_rq_lock(p)
+    scx_rehome_task(parent, p)
+      scx_disable_and_exit_task()
+        state = NONE
+                                      state is NONE, skip
+      p->scx.sched = parent
+
+The fix used here is to drop the skip, so that every dead task is taken
+off its sched and marked SCX_TASK_DEAD. The fast path for SCX_DISABLED
+is from Andrea Righi.
+
+Fixes: 337ec00b1d9c ("sched_ext: Implement cgroup sub-sched enabling and disabling")
+Cc: stable@vger.kernel.org # v7.1+
+Signed-off-by: Chris Mason <mason@kernel.org>
+[tj: Converted the rq locking to scoped_guard(task_rq_lock).]
+Signed-off-by: Tejun Heo <tj@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- tools/bootconfig/main.c |  100 ++++++++++++++++++++----------------------------
- 1 file changed, 43 insertions(+), 57 deletions(-)
+ kernel/sched/ext/ext.c |   26 +++++++++++++++-----------
+ 1 file changed, 15 insertions(+), 11 deletions(-)
 
---- a/tools/bootconfig/main.c
-+++ b/tools/bootconfig/main.c
-@@ -21,6 +21,39 @@
- #define BOOTCONFIG_FOOTER_SIZE	\
- 	(sizeof(uint32_t) * 2 + BOOTCONFIG_MAGIC_LEN)
- 
-+static void show_xbc_error(const char *data, const char *msg, int pos)
-+{
-+	int lin = 1, col, i;
+--- a/kernel/sched/ext/ext.c
++++ b/kernel/sched/ext/ext.c
+@@ -915,8 +915,9 @@ struct task_struct *scx_task_iter_next_l
+ 		 * cgroup_task_dead() removes the dead tasks from cset->tasks
+ 		 * after sched_ext_dead() and cgroup iteration may see tasks
+ 		 * which already finished sched_ext_dead(). %SCX_TASK_DEAD is
+-		 * set by sched_ext_dead() under @p's rq lock. Test it to
+-		 * avoid visiting tasks which are already dead from SCX POV.
++		 * set by sched_ext_dead() under @p's rq lock, or under
++		 * scx_tasks_lock while disabled. Test it to avoid visiting
++		 * tasks which are already dead from SCX POV.
+ 		 */
+ 		if (scx_get_task_state(p) == SCX_TASK_DEAD) {
+ 			__scx_task_iter_rq_unlock(iter);
+@@ -4457,6 +4458,16 @@ void sched_ext_dead(struct task_struct *
+ 			rhashtable_remove_fast(&scx_tid_hash,
+ 					       &p->scx.tid_hash_node,
+ 					       scx_tid_hash_params);
 +
-+	if (pos < 0) {
-+		pr_err("Error: %s.\n", msg);
-+		return;
-+	}
-+
-+	/* Note that pos starts from 0 but lin and col should start from 1. */
-+	col = pos + 1;
-+	for (i = 0; i < pos; i++) {
-+		if (data[i] == '\n') {
-+			lin++;
-+			col = pos - i;
++		/*
++		 * If disabled, @p is %NONE with no sched and, being off
++		 * scx_tasks, can't be picked up by a racing root enable. Skip
++		 * the rq lock.
++		 */
++		if (scx_enable_state() == SCX_DISABLED) {
++			scx_set_task_state(p, SCX_TASK_DEAD);
++			return;
 +		}
-+	}
-+	pr_err("Parse Error: %s at %d:%d\n", msg, lin, col);
-+
-+}
-+
-+static int init_xbc_with_error(char *buf, int len)
-+{
-+	const char *msg;
-+	int ret, pos;
-+
-+	ret = xbc_init(buf, len, &msg, &pos);
-+	if (ret < 0)
-+		show_xbc_error(buf, msg, pos);
-+
-+	return ret;
-+}
-+
- static int xbc_show_value(struct xbc_node *node, bool semicolon)
- {
- 	const char *val, *eol;
-@@ -216,7 +249,6 @@ static int load_xbc_from_initrd(int fd,
- 	int ret;
- 	uint32_t size = 0, csum = 0, rcsum;
- 	char magic[BOOTCONFIG_MAGIC_LEN];
--	const char *msg;
- 
- 	ret = fstat(fd, &stat);
- 	if (ret < 0)
-@@ -268,52 +300,9 @@ static int load_xbc_from_initrd(int fd,
- 		return -EINVAL;
  	}
  
--	ret = xbc_init(*buf, size, &msg, NULL);
--	/* Wrong data */
--	if (ret < 0) {
--		pr_err("parse error: %s.\n", msg);
--		return ret;
--	}
-+	ret = init_xbc_with_error(*buf, size);
- 
--	return size;
--}
+ 	/*
+@@ -4464,23 +4475,16 @@ void sched_ext_dead(struct task_struct *
+ 	 * ENABLED transitions can't race us. Disable ops for @p.
+ 	 *
+ 	 * %SCX_TASK_DEAD synchronizes against cgroup task iteration - see
+-	 * scx_task_iter_next_locked(). NONE tasks need no marking: cgroup
+-	 * iteration is only used from sub-sched paths, which require root
+-	 * enabled. Root enable transitions every live task to at least READY.
++	 * scx_task_iter_next_locked().
+ 	 *
+ 	 * %INIT_BEGIN means ops.init_task() is running for @p. Don't call
+ 	 * into ops; transition to %DEAD so the post-init recheck unwinds
+ 	 * via scx_sub_init_cancel_task().
+ 	 */
+-	if (scx_get_task_state(p) != SCX_TASK_NONE) {
+-		struct rq_flags rf;
+-		struct rq *rq;
 -
--static void show_xbc_error(const char *data, const char *msg, int pos)
--{
--	int lin = 1, col, i;
--
--	if (pos < 0) {
--		pr_err("Error: %s.\n", msg);
--		return;
--	}
--
--	/* Note that pos starts from 0 but lin and col should start from 1. */
--	col = pos + 1;
--	for (i = 0; i < pos; i++) {
--		if (data[i] == '\n') {
--			lin++;
--			col = pos - i;
--		}
--	}
--	pr_err("Parse Error: %s at %d:%d\n", msg, lin, col);
--
--}
--
--static int init_xbc_with_error(char *buf, int len)
--{
--	char *copy = strdup(buf);
--	const char *msg;
--	int ret, pos;
--
--	if (!copy)
--		return -ENOMEM;
--
--	ret = xbc_init(buf, len, &msg, &pos);
--	if (ret < 0)
--		show_xbc_error(copy, msg, pos);
--	free(copy);
--
--	return ret;
-+	return ret < 0 ? ret : size;
+-		rq = task_rq_lock(p, &rf);
++	scoped_guard(task_rq_lock, p) {
+ 		if (scx_get_task_state(p) != SCX_TASK_INIT_BEGIN)
+ 			scx_disable_and_exit_task(scx_task_sched(p), p);
+ 		scx_set_task_state(p, SCX_TASK_DEAD);
+-		task_rq_unlock(rq, p, &rf);
+ 	}
  }
  
- static int show_xbc_kernel_cmdline(void)
-@@ -442,9 +431,8 @@ static int apply_xbc(const char *path, c
- 	char *buf, *data;
- 	size_t total_size;
- 	struct stat stat;
--	const char *msg;
- 	uint32_t size, csum;
--	int pos, pad;
-+	int pad;
- 	int ret, fd;
- 
- 	ret = load_xbc_file(xbc_path, &buf);
-@@ -455,6 +443,13 @@ static int apply_xbc(const char *path, c
- 	size = strlen(buf) + 1;
- 	csum = xbc_calc_checksum(buf, size);
- 
-+	/* Verify the data format */
-+	ret = init_xbc_with_error(buf, size);
-+	if (ret < 0) {
-+		free(buf);
-+		return ret;
-+	}
-+
- 	/* Backup the bootconfig data */
- 	data = calloc(size + BOOTCONFIG_ALIGN + BOOTCONFIG_FOOTER_SIZE, 1);
- 	if (!data) {
-@@ -463,15 +458,6 @@ static int apply_xbc(const char *path, c
- 	}
- 	memcpy(data, buf, size);
- 
--	/* Check the data format */
--	ret = xbc_init(buf, size, &msg, &pos);
--	if (ret < 0) {
--		show_xbc_error(data, msg, pos);
--		free(data);
--		free(buf);
--
--		return ret;
--	}
- 	printf("Apply %s to %s\n", xbc_path, path);
- 	xbc_get_info(&ret, NULL);
- 	printf("\tNumber of nodes: %d\n", ret);
 
 
