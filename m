@@ -1,58 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911939;
-	b=tngoKvvnGR1UOSJUvzLVoo615mcCTfluC6LUoxzEfIkmQ/x/0bY+jZSe84/Rg4pbroZG
-	 0OWX5QKrMJNGI4DNeicW64z0ItwYu98c7HyRv1xeyn/WW3KlDBrn5bjOIS5hCC8GLsYUF
-	 6SaK7ckiA5QOwBF6R7VJu2tVKiOAHkCRkGI4aK4uaQvZX+OGqvtIJokuLLBMSmSOmXQIy
-	 DJe+7OH9tJt6uvyJ07jhpnMjdOIwHzvxAfUpE5javhEOLPXuTDA9Lw05CGH+FM2w0BUkw
-	 nCBk3hmZgh7NSv7tDDSQzqtF63GLuwoNQ7WpjxeGNFQXAI91MUtE5kgot54J0RIo3ZA==
+	t=1796911941;
+	b=u54BFxqB/UWE8e8XN+YFnPz5taEAwN4do+/nw5QvMeyA7p1HxQSKdr58HfFiI/lr7vou
+	 J1VlOavD+FALieBuh3nZ3ggfGzoymhdzlVJf/EiBO3DgCdTQg6RCkwVeb1mvE8da55Qmv
+	 nORh2N/Hge2sG0Sr+YymO0WJoy8ntmxFU/1Tn+ElBJ8imUEEbK6sBoctTA4Y9VgCTfL43
+	 5gzVT36HSVr5RYk9gZJ5peUEReXNBoR7el4oSF928PVMDeUgtnWm0wdG1jXkYWK2lHh+z
+	 Fvk57vvowdq0+x2Fl31dwVS6qucTD5ZknoeFN3zYtYF7P2pBHQjgXM58Kvi6CD9y/UA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911939;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=sB92KpvcdOKDHu0iludqerH/BgFuTMYLllVZ8JtHMHg=;
-	b=K5uNGyIRUIswCTnlp7P62MM+N8tPDdTI8fwL3lqzUjrP6WFHU4QA8M5dgKrHIVpNglKL
-	 9P/uoEZMDevu+nia/IxsQSVmIxj4lBRHN/TbRwTR+j5i2ssM34rUPF6XHDRuTjfuz02KK
-	 54Bw1g91TOXVLu1mIbhmUz1ZZqMgKatThCOECh2lUh4noNQL07CkRr1HDftGs1geogd97
-	 jFLb3M3jbk3WyFVqww2sLYyRfOnyucVEk7hgq5lc5kEhNiBUMYTk6/iner5Zb+F+I8YcL
-	 hFA5wQJvQjvt4CftmqpuwlhdRqPFBau7+sr77OOYOW30mHiNCc1H/xj5EoVf/Ylf4sQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911941;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
+	 UI-OutboundReport;
+	bh=SSebE+ST6hsckt7BsoZWaCrfWED87E2Ve65oZGO3YSg=;
+	b=Bxtk0nwoL6NthoUlPhACxmHC3IlYjmoHJzPaMS6qF+BgxMJ9CmU7lfvGb9gIRAZZ0IOn
+	 vhpy1dHwGwwQHWwGXQrzlHa8U4kYHtTbwe/ivedKkLINEw0TGGQVRzycEsS5VdFBc7VQy
+	 gPhC5JwImbRlR/oOcc0/9g8pVw4k/N9gcHlXyjPQ52dehyM0m27Rn6kL4PztNttuZ31Ty
+	 9UwHDaHeA7K3fGdBvFIn7kAQ0hOJqniv+vQhx1nEngXgXNSBCFhAPo4vXBL5mlyX7613R
+	 17RTwvh8FGsmDAD19DZE+TWvdwQIQ88C078zrmeiaQNthOKogyqTAotvJ/L/LyxtFFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QL4orMwZ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=gmx.de;
+	spf=pass smtp.mailfrom=gmx.de;
+	dkim=pass header.d=gmx.de header.i=rwarsow@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=W7Jo0cOP;
+	arc=none smtp.remote-ip=212.227.17.21
+Received: from mout.gmx.net (mout.gmx.net [212.227.17.21])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50959606A31A;
-	Thu, 10 Dec 2026 14:12:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9877606A31A
+	for <patches@lists.linux.dev>; Thu, 10 Dec 2026 14:12:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9877606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QL4orMwZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A58201F0092B;
-	Thu, 10 Dec 2026 14:12:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911939;
-	bh=sB92KpvcdOKDHu0iludqerH/BgFuTMYLllVZ8JtHMHg=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QL4orMwZ5kUJYNqxAKit7a6oG26FZEYYTQvstyXX0m4tm+QNXve5cKn6p96lDYumx
-	 e+eB/mSjy/dCczw4wa/apXav2t2tecDZxtYOt+W75jWoGTr9SeQYm4Ho8TKx2GLxDI
-	 gZJFL4QwMP/bqtkOkwaupp8GOgbgtOEYvUuzHAgs=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Cen Zhang <zzzccc427@gmail.com>,
-	Steffen Klassert <steffen.klassert@secunet.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 136/588] xfrm: keep the mode module pinned until destroy_state returns
-Date: Thu, 10 Dec 2026 14:33:28 +0100
-Message-ID: <20261210134035.575963790@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
-References: <20261210134031.977578958@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	dkim=pass (2048-bit key, unprotected) header.d=gmx.de header.i=rwarsow@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=W7Jo0cOP
+DKIM2-Signature:  i=1; m=1; t=1796911937;
+ mf=PHJ3YXJzb3dAZ214LmRlPg==;
+ rt=PHBhdGNoZXNAbGlzdHMubGludXguZGV2Pg==;
+ d=gmx.de;
+ s=s31663417:rsa-sha256:TA8gEt3xpFVIAfWkODK4yoAjYLAt
+   aPMQqRIjtEa9BwmC5qGlU/V8WGcztXPVpABR6yRl6LKvdjcZsmaw3E7pAH0bM8UEpxAYDx0hh0K
+   KPB8B/daw3ueg0brduTj0WzFVkhyFNAMXwSpcm158uYAAN2u+Q26o83FtawSruFe2BGCUpe7ZWy
+   2ZrRDzCGjTWfizQFat/u1cbC953Fnykg8lHRI5CmtBzrVc1z1zT3uwrSixKzOMEkPdNdBx3aAOQ
+   CYsGzNXyssyTOmpBfLRpjlJMyG2/PevtFQcbGq8cUizmhsHe7yXhfIbEBRLkyxhSRwrQ1fYwRXx
+   B0+F31WN4DNbIw==;
+Message-Instance:  m=1;
+ h=sha256:
+   gEo2Yd+iJrNhLIJicHo0LGkRxDaW3Z8/XNygKWUPpSQ=:
+   SSebE+ST6hsckt7BsoZWaCrfWED87E2Ve65oZGO3YSg=,
+  sha512:
+   bY5ZoJDdcJMxF1IdISKHx1sqt9eO1xSxbKsXXDHfZOwI1EGTXdAo0uKOanIrNuy4IYxY7jig58AKoVC3UXfiPw==:
+   2YrOd1GYvt7+qDNxT9rOtjMhT8UwUkOGaWX6YqIHrGD/2kzn7ayaDsVYdwseAafAO2j2jUkaM3NAZ3khe4EZsw==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
+	s=s31663417; t=1796911917; x=1797516717; i=rwarsow@gmx.de;
+	bh=SSebE+ST6hsckt7BsoZWaCrfWED87E2Ve65oZGO3YSg=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:cc:content-transfer-encoding:
+	 content-type:date:from:message-id:mime-version:reply-to:subject:
+	 to;
+	b=W7Jo0cOPgRcVk5Xzon2FrHTBupDUE4ruxPErr80k40Fg0E4gpCtwGFbZtvdj9UDx
+	 CdsRWRsPIGJc4KxjtJMNqz5JtMh1txMh6akbW3aFqYJGZ30KYkq6/ZApWxdARB8qB
+	 TymfokvXyCFibGJ4eJP6sfLMQT7JCE5jYeWLo1MPXLvcGhErU4xvugbU22mzolvqw
+	 eEj2ySpjypLpE+nn+gzCQ60toWDWtXbikQRlJJzh4RVOnDxQJYOaTX2DmjjPrtNlG
+	 uVIzdA5oabR3NyDy6aoOyJMtPMzMQzA3mpJpz+hJjJqYAJtHK4B1BxGI4oBxLFe6w
+	 KtTPTqmLn2AtLlnDEQ==
+X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
+Received: from client.hidden.invalid by mail.gmx.net (mrgmx104
+ [212.227.17.168]) with ESMTPSA (Nemesis) id 1MkHQX-1yHZBt1bwH-00kfjp; Thu, 10
+ Dec 2026 15:11:56 +0100
+Message-ID: <dd5b1e22-583b-48c0-b55f-f2b360fcf4c6@gmx.de>
+Date: Thu, 10 Dec 2026 15:11:53 +0100
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -62,154 +81,134 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 7.3 000/509] 7.3.9-rc1 review
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
+Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
+ torvalds@linux-foundation.org, akpm@linux-foundation.org,
+ linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
+ lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
+ f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, conor@kernel.org,
+ hargar@microsoft.com, broonie@kernel.org, achill@achill.org,
+ sr@sladewatkins.com
+References: <20261210134023.226654407@linuxfoundation.org>
+From: Ronald Warsow <rwarsow@gmx.de>
+Content-Language: de-DE, en-US
+In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Provags-ID: V03:K1:qOM0O8J5Mz7fvq6d/FiCX6pjJuJUU/LALFoAR8B6hUuZ254zwHm
+ 00oTW72xlgLhR486RIpuw3oo1f03MUhgXLXDt2LS1ewDo0pgX+OcaDhbKDVp0yN7wg9pUH7
+ wIiWgfU/ERFLKz1+Vlpteip9vV9RBCTZuy1IJmz/pLJbHFShplePDdLr+gY8n/AWnC/CiS+
+ avI0vpCLmuay1cB3JQoTQ==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:jHRLE0Nv5mA=;A3qY0sEGXFIv3vWatwks61wq2IE
+ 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
+ 1eK8K6TD64V+KnZctUG7+0rk5V9TSQ=
 
-6.18-stable review patch.  If anyone has any objections, please let me know.
+Hi
 
-------------------
+kernel build / boot test on x86_64 (Intel).
 
-From: Cen Zhang <zzzccc427@gmail.com>
+No regressions here.
 
-[ Upstream commit 2f3afcc47c3c702ba7a556b3ee8567f2b95ef5fd ]
+Thanks
 
-An IPTFS state keeps its mode module referenced while mode_data exists.
-However, iptfs_destroy_state() drops that reference before returning to
-xfrm_state_gc_destroy(), which has no reference covering the callback's
-return path.
-
-With CONFIG_XFRM_IPTFS=m and module unloading enabled, deleting the last
-IPTFS SA can overlap with ordinary module removal in this order:
-
-  XFRM GC worker                      rmmod xfrm_iptfs
-  iptfs_destroy_state()
-    free mode_data
-    module_put(owner)
-    <preempted>
-                                      delete_module()
-                                        xfrm_iptfs_fini()
-                                          unregister mode callbacks
-                                        free_module()
-    resume in freed module text
-
-An unload started after the put can finish before the callback resumes.
-GC invokes the callback outside an RCU read-side critical section, after
-its grace period. The RCU waits in mode unregistration and module
-freeing therefore do not protect the callback. The GC mutex only
-serializes GC with device state flushes. Resuming the callback can cause
-an instruction-fetch fault in the freed module text.
-
-The Oops below was observed on an earlier kernel with scheduling probes
-holding the worker in module_put() after the decrement until ordinary
-rmmod completed. The fixture created and deleted the SA over
-NETLINK_XFRM.
-
-Take an additional reference to the already pinned owner before calling
-destroy_state(), and release it in XFRM core after the callback returns.
-Cache the owner before the call so releasing the extra reference does
-not need to access the callback table after the callback has finished.
-
-Oops report as below:
-    BUG: unable to handle page fault for address: ffffffffc0407455
-    #PF: supervisor instruction fetch in kernel mode
-    #PF: error_code(0x0010) - not-present page
-    PGD 80a9067 P4D 80a9067 PUD 80ab067 PMD 0
-    Oops: Oops: 0010 [#1] SMP KASAN NOPTI
-    CPU: 3 UID: 0 PID: 53 Comm: kworker/3:1 Not tainted 7.2.0-rc5-pmb-xfrm-functional-v1+ #11 PREEMPT(lazy)
-    Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-    Workqueue: events xfrm_state_gc_task
-    RIP: 0010:0xffffffffc0407455
-    Code: Unable to access opcode bytes at 0xffffffffc040742b.
-    RSP: 0018:ffff8881013e7aa0 EFLAGS: 00010282
-    RAX: 0000000000000000 RBX: ffffffffc02199c0 RCX: ffffffff816fc84e
-    RDX: ffff8881013c0000 RSI: 0000000000000000 RDI: ffffffff86338344
-    RBP: ffff8881013e7ba8 R08: 0000000000000001 R09: 0000000000000001
-    R10: ffffffff893e0257 R11: ffff8881013c0000 R12: ffff888107e9ec00
-    R13: ffff888102b07980 R14: ffff888107412ec0 R15: ffff8881013e7ae0
-    FS:  0000000000000000(0000) GS:ffff8881fd929000(0000) knlGS:0000000000000000
-    CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-    CR2: ffffffffc040742b CR3: 00000000080a6006 CR4: 0000000000770ef0
-    PKRU: 55555554
-    Call Trace:
-     <TASK>
-     ? pmbd_gate_maybe+0x47/0x60
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? lock_is_held_type+0x8f/0x100
-     xfrm_state_gc_task+0x17e/0x790
-     ? lock_acquire+0x17b/0x2f0
-     ? __pfx_xfrm_state_gc_task+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? lock_release+0xc8/0x280
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     process_one_work+0x908/0x19c0
-     ? __pfx_process_one_work+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? lock_is_held_type+0x8f/0x100
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     worker_thread+0x65c/0xe40
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __kthread_parkme+0x175/0x220
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __pfx_worker_thread+0x10/0x10
-     kthread+0x34f/0x460
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __pfx_kthread+0x10/0x10
-     ret_from_fork+0x659/0x940
-     ? __pfx_ret_from_fork+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __switch_to+0x74f/0xf80
-     ? __pfx_kthread+0x10/0x10
-     ret_from_fork_asm+0x1a/0x30
-     </TASK>
-    Modules linked in: [last unloaded: xfrm_iptfs]
-    CR2: ffffffffc0407455
-    ---[ end trace 0000000000000000 ]---
-    RIP: 0010:0xffffffffc0407455
-    Code: Unable to access opcode bytes at 0xffffffffc040742b.
-    RSP: 0018:ffff8881013e7aa0 EFLAGS: 00010282
-    RAX: 0000000000000000 RBX: ffffffffc02199c0 RCX: ffffffff816fc84e
-    RDX: ffff8881013c0000 RSI: 0000000000000000 RDI: ffffffff86338344
-    RBP: ffff8881013e7ba8 R08: 0000000000000001 R09: 0000000000000001
-    R10: ffffffff893e0257 R11: ffff8881013c0000 R12: ffff888107e9ec00
-    R13: ffff888102b07980 R14: ffff888107412ec0 R15: ffff8881013e7ae0
-    FS:  0000000000000000(0000) GS:ffff8881fd929000(0000) knlGS:0000000000000000
-    CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-    CR2: ffffffffc040742b CR3: 00000000080a6006 CR4: 0000000000770ef0
-    PKRU: 55555554
-    Kernel panic - not syncing: Fatal exception
-    Kernel Offset: disabled
-
-Fixes: 4b3faf610cc6 ("xfrm: iptfs: add new iptfs xfrm mode impl")
-Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
-Assisted-by: LLM
-Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- net/xfrm/xfrm_state.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
-
-diff --git a/net/xfrm/xfrm_state.c b/net/xfrm/xfrm_state.c
-index f0dd25bdd5d09..f8e1715a03098 100644
---- a/net/xfrm/xfrm_state.c
-+++ b/net/xfrm/xfrm_state.c
-@@ -596,8 +596,14 @@ EXPORT_SYMBOL(xfrm_state_free);
- static void xfrm_state_delete_tunnel(struct xfrm_state *x);
- static void xfrm_state_gc_destroy(struct xfrm_state *x)
- {
--	if (x->mode_cbs && x->mode_cbs->destroy_state)
-+	if (x->mode_cbs && x->mode_cbs->destroy_state) {
-+		struct module *owner = x->mode_cbs->owner;
-+
-+		/* The callback may drop the last module reference. */
-+		__module_get(owner);
- 		x->mode_cbs->destroy_state(x);
-+		module_put(owner);
-+	}
- 	hrtimer_cancel(&x->mtimer);
- 	timer_delete_sync(&x->rtimer);
- 	kfree_sensitive(x->aead);
--- 
-2.53.0
-
-
-
+Tested-by: Ronald Warsow <rwarsow@gmx.de>
