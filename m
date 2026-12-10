@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910678;
-	b=cM5NqAA8NzKNg119pIiWGRMv6t0Zj5MAJi6vPmZBA2Ii6NGFNI6lxECIAXC7J8e2ZzOt
-	 koBi2CMgs++wVh8lUOhFQ+6OkfB3EVvmXEi3FL5VviNH85FVgsi30ZKt23Cn30OFSi614
-	 MzJWW5+e6jAMkC2FZenuxqqNb1mQ+c55u1fAhhOWJ4sNiVlEcm6NlnlQEcuiK+O0jCmOx
-	 BQ2A2zu1hv9KXeJ83SHgbWHhtNqAhA7nhsSSOdOPcmlKpkB9+IkI1WZ9hKrOsQyuf9Haq
-	 AhabiD/SkVzigkA1a/b/E509BmVAHc9ZiZZX7uqljqQfDSMquf3ijQ9A3ZQkZWRVMcg==
+	t=1796910681;
+	b=CLCUpZQ7zQMlnVF8LuMaaLLh3WBJGrCBaV7PwHtgkBipm3lf3WB39hN1m0dbzKWkjoMC
+	 q7zJgDM8pCq5OGFJe5Dw+5aN1/ZsJ4XUT5Om5lDMq2OqGgv9Tc0QvvvvMzXPsc3g2LOrt
+	 hXHY2ywIE5yV9BOwrNEXNMqFBy/ZUbZG7UKbSas57BLhKUt7ovmLyDJzBuDABe9+SngtJ
+	 1DWtb2m26Zg/Z53VeOHulqfZ/zaIfud+7JDd3wwpqEt1KPHbFnzIpMVc1CbpRoFs2F/G0
+	 fCrVWi8sc3Zs9XwvOXqT4JxmTlU6CUkS2S7gW3+0g8WaA/SunL8efmuFftWQJlbK+2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910678;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910681;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=9+bnktdAarA/sFXIhRWaXl4cr+iT44/UR3nPeDpaU1g=;
-	b=z/I4a9mdEdPjNJxDOSTXb2hNQfxFDMHN08rV1nleWVo0E2XPNjlZ1GJmAUrB3c7r4UP3
-	 NSQ+VNeUo4lAbdhYPr9Gm5+04IUL1z+RoAJTf6LJP+DHti03NVzhfwoYlDsWwmyl9SfcF
-	 iG8K/BNOYL+1Pk93jNHqB3KzzNJBVokJ4tegjdWz3p42Ofwmr+fPcqnabCmK8aYWipSSR
-	 5dyxhnzcBAYzPBlK/YmjJkVuHyJSEYpn6iusgW1LUpH4V9lnjNHWs/CcyukNmOcxNQ0J9
-	 cqPldaK4MWQNUqoNeI1a9ZYUdRwKjWAXs1gINdGektZWsq01RAqYQYcLScwG7hTQnwQ==
+	bh=qULsc9pqggzKd+vfa8tUma4pVOJdwHXM4WC5/hnENqM=;
+	b=jNBj57oinbkZk7eQAylBvatr9nOoNYiAN1Q8y/eXnkEo38lZEiunKfg+78BQDerd1q05
+	 BJvlSXVfhF9sPcaB2OQUZx4TPBAENNI4M4Y296yKy8nbEpx7Vaa1SbHRGt8BNx972h4fa
+	 NqLc1xbC6zcZYSp6S+JP+1GN/5GoV/O++k7FwgVaERR/5V2K6hdXpiuG9VlM4c+Akcn6p
+	 S3xZKly4UX8AerzrVNTzid83/Lt+mnd1u4OrRoVWZ4hXuLbAQCIz8vhC3kMoHDEbndfHW
+	 uAX1Ic4cY9anb6CzeEKGTHJBDh0u1qq+jZoujE02hiqfPp0i5yEE3Dd0LXdTUiBEfOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iNL67Xbn;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JBxV61sa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BAD9606A31A;
-	Thu, 10 Dec 2026 13:51:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1493F606A327;
+	Thu, 10 Dec 2026 13:51:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iNL67Xbn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D6641F00936;
-	Thu, 10 Dec 2026 13:51:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JBxV61sa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A3CA1F00936;
+	Thu, 10 Dec 2026 13:51:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910678;
-	bh=9+bnktdAarA/sFXIhRWaXl4cr+iT44/UR3nPeDpaU1g=;
+	s=korg; t=1796910680;
+	bh=qULsc9pqggzKd+vfa8tUma4pVOJdwHXM4WC5/hnENqM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iNL67XbntF1tDEV7D0Dh467MtisJX3LQqyYlQrK4Sbbup+TooyHv3XXH+JBR7ao5J
-	 ZKqlFSlLlCmDGxusmtGJTR7nYHQWmGPLQ6znaP8x8kO/X2I5Jq2IzaLA7Aaue3Khil
-	 pCYA0mVzXOtnjfq1Zcnx4ipOsWnx6IuCEirsC8kQ=
+	b=JBxV61saB9WuMtD0Nskq96Up/dtSkPJ3cjjW9vodTIe/LWzY9HLKDn9vs0IeCknnD
+	 bkkq2+yEfTg57vRQG3mHImW3dLN5It7eFBmK9tewlt9683iPikdGWxsbbvgqeS5K7O
+	 81xcLqPGOyDug8kaDW3g4M10H2t4hZUPPQSGlVhA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Michal Dzik <michal.dzik@streamunlimited.com>,
-	Simon Mikuda <simon.mikuda@streamunlimited.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Yuho Choi <oss.patchbox@gmail.com>,
+	"David Hildenbrand (Arm)" <david@kernel.org>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 196/509] Bluetooth: hci_conn: Terminate a BIG before its periodic advertising
-Date: Thu, 10 Dec 2026 14:35:43 +0100
-Message-ID: <20261210134028.567338858@linuxfoundation.org>
+Subject: [PATCH 7.3 160/509] virtio-mem: only mark the device ready in kdump mode with vmcore support
+Date: Thu, 10 Dec 2026 14:35:07 +0100
+Message-ID: <20261210134027.604201801@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -69,150 +69,52 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Michal Dzik <michal.dzik@streamunlimited.com>
+From: Yuho Choi <oss.patchbox@gmail.com>
 
-[ Upstream commit 8b55108e8ebf0c8b670035066afc42f70e9543e0 ]
+[ Upstream commit d2fd2fa64ed41fd752973fed1013e26e3d196f34 ]
 
-terminate_big_sync() disables the periodic advertising of a broadcast
-source and removes its advertising set first, and only then terminates
-the BIG: the same order in which they are created rather than the
-reverse. Every BIG has an associated periodic advertising train, which
-carries its BIGInfo ([Vol 6] Part B, Section 4.4.6.9), and the BIG
-exists until the controller reports HCI_LE_Terminate_BIG_Complete
-([Vol 4] Part E, Section 7.8.105), so removing the set first leaves a
-BIG without its train.
+virtio_mem_init_kdump() marks the device DRIVER_OK before it checks for
+CONFIG_PROC_VMCORE. Without vmcore support it then fails with -EBUSY,
+and virtio_mem_probe() deletes the virtqueue on that error path without
+resetting the device first. The device is left with DRIVER_OK set and a
+queue that points at freed memory. Nothing has been queued at that
+point, so the device has nothing to process, but the driver should not
+leave a device it is giving up on marked ready.
 
-Steps to reproduce, with btmon running: open an ISO socket for a BIS
-with BT_ISO_QOS and BT_ISO_BASE, connect() it, which creates a BIG
-with that one BIS, and close() it 3 s later.
+Before commit a9403425b3cf ("virtio-mem: mark device ready before
+registering callbacks in kdump mode"), virtio_mem_probe() called
+virtio_device_ready() only after virtio_mem_init() had succeeded, so this
+path never exposed a ready device.
 
-A Synaptics SYN43756 controller, with a 6.18.2 based vendor kernel,
-answers LE Terminate BIG with a Command Status, then sends 2690 vendor
-events instead of LE Terminate BIG Complete and answers no command
-after that, in 5 of 5 runs:
+Move virtio_device_ready() into the CONFIG_PROC_VMCORE branch, right
+before the vmcore callbacks that need it are registered, so the -EBUSY
+path never sets DRIVER_OK.
 
-  < HCI Command: LE Set Periodic Advertising Enable (0x08|0x0040)
-          Periodic advertising: Disabled (0x00)
-  > HCI Event: Command Complete (0x0e) plen 4
-          Status: Success (0x00)
-  < HCI Command: LE Set Extended Advertising Enable (0x08|0x0039)
-          Extended advertising: Disabled (0x00)
-  > HCI Event: Command Complete (0x0e) plen 4
-          Status: Success (0x00)
-  < HCI Command: LE Remove Advertising Set (0x08|0x003c)
-  > HCI Event: Command Complete (0x0e) plen 4
-          Status: Success (0x00)
-  < HCI Command: LE Terminate Broadcast Isochronous Group (0x08|0x006a)
-          BIG Handle: 0x01
-  > HCI Event: Command Status (0x0f) plen 4
-          Status: Success (0x00)
-  > HCI Event: Vendor (0xff) plen 244
-
-The Zephyr controller (on an nRF54L15), with a 7.3-rc2 based kernel,
-does not remove the advertising set of a BIG, in 5 of 5 runs:
-
-  < HCI Command: LE Remove Advertising Set (0x08|0x003c)
-  > HCI Event: Command Complete (0x0e) plen 4
-          Status: Command Disallowed (0x0c)
-  < HCI Command: LE Terminate Broadcast Isochronous Group (0x08|0x006a)
-
-  Bluetooth: hci1: Opcode 0x203c failed: -16
-
-It terminates the BIG, but the advertising set stays in the controller
-and as an advertising instance in the host.
-
-Terminate the BIG first, and make hci_le_terminate_big_sync() wait for
-HCI_LE_Terminate_BIG_Complete, as hci_disconnect_sync() waits for
-HCI_Disconnection_Complete, before the advertising is disabled and
-removed. A controller that does not send the event delays the teardown
-by HCI_CMD_TIMEOUT, after which the advertising is disabled and removed
-as before. hci_iso_term_big_sync(), which terminates a BIG created after
-its BISes were closed, waits for the event too. The wait is in the
-cmd_sync work, so the teardown of one BIG cannot interleave with the
-creation of the next one on the same advertising set.
-
-With that, both controllers send LE Terminate BIG Complete, and the
-periodic advertising is disabled, the advertising disabled and the set
-removed after it, all with Success, in 5 of 5 runs with each.
-
-Fixes: eca0ae4aea66 ("Bluetooth: Add initial implementation of BIS connections")
-Signed-off-by: Michal Dzik <michal.dzik@streamunlimited.com>
-Signed-off-by: Simon Mikuda <simon.mikuda@streamunlimited.com>
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Fixes: a9403425b3cf ("virtio-mem: mark device ready before registering callbacks in kdump mode")
+Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
+Acked-by: David Hildenbrand (Arm) <david@kernel.org>
+Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+Message-ID: <20261102203518.436327-2-oss.patchbox@gmail.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/net/bluetooth/hci.h |  2 ++
- net/bluetooth/hci_conn.c    | 17 +++++++++++------
- net/bluetooth/hci_sync.c    |  9 +++++++--
- 3 files changed, 20 insertions(+), 8 deletions(-)
+ drivers/virtio/virtio_mem.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/include/net/bluetooth/hci.h b/include/net/bluetooth/hci.h
-index 9dc714d9145ee..25b541acef48e 100644
---- a/include/net/bluetooth/hci.h
-+++ b/include/net/bluetooth/hci.h
-@@ -3176,6 +3176,8 @@ struct hci_evt_le_create_big_complete {
- 	__le16  bis_handle[];
- } __packed;
+diff --git a/drivers/virtio/virtio_mem.c b/drivers/virtio/virtio_mem.c
+index e18dd736f2ece..b28d2da7d5b61 100644
+--- a/drivers/virtio/virtio_mem.c
++++ b/drivers/virtio/virtio_mem.c
+@@ -2817,9 +2817,9 @@ static int virtio_mem_vmcore_get_device_ram(struct vmcore_cb *cb,
  
-+#define HCI_EVT_LE_TERM_BIG_COMPLETE	0x1c
-+
- #define HCI_EVT_LE_BIG_SYNC_ESTABLISHED 0x1d
- struct hci_evt_le_big_sync_established {
- 	__u8    status;
-diff --git a/net/bluetooth/hci_conn.c b/net/bluetooth/hci_conn.c
-index 240431de093bc..d0729dcc703ce 100644
---- a/net/bluetooth/hci_conn.c
-+++ b/net/bluetooth/hci_conn.c
-@@ -787,18 +787,23 @@ static void bis_list(struct hci_conn *conn, void *data)
- static int terminate_big_sync(struct hci_dev *hdev, void *data)
+ static int virtio_mem_init_kdump(struct virtio_mem *vm)
  {
- 	struct iso_list_data *d = data;
-+	int err = 0;
- 
- 	bt_dev_dbg(hdev, "big 0x%2.2x bis 0x%2.2x", d->big, d->bis);
- 
-+	/* Only terminate BIG if it has been created. Terminate it before the
-+	 * periodic advertising that carries its BIGInfo, in the reverse order
-+	 * of creating them: some controllers fail to terminate a BIG whose
-+	 * advertising set has already been removed.
-+	 */
-+	if (d->big_term)
-+		err = hci_le_terminate_big_sync(hdev, d->big,
-+						HCI_ERROR_LOCAL_HOST_TERM);
-+
- 	hci_disable_per_advertising_sync(hdev, d->bis);
- 	hci_remove_ext_adv_instance_sync(hdev, d->bis, NULL);
- 
--	/* Only terminate BIG if it has been created */
--	if (!d->big_term)
--		return 0;
--
--	return hci_le_terminate_big_sync(hdev, d->big,
--					 HCI_ERROR_LOCAL_HOST_TERM);
-+	return err;
- }
- 
- static void terminate_big_destroy(struct hci_dev *hdev, void *data, int err)
-diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
-index 50e265ed47b64..e78fb4b861ac0 100644
---- a/net/bluetooth/hci_sync.c
-+++ b/net/bluetooth/hci_sync.c
-@@ -2242,8 +2242,13 @@ int hci_le_terminate_big_sync(struct hci_dev *hdev, u8 handle, u8 reason)
- 	cp.handle = handle;
- 	cp.reason = reason;
- 
--	return __hci_cmd_sync_status(hdev, HCI_OP_LE_TERM_BIG,
--				     sizeof(cp), &cp, HCI_CMD_TIMEOUT);
-+	/* Wait for HCI_LE_Terminate_BIG_Complete, so the periodic advertising
-+	 * of the BIG is not disabled while the BIG is still being terminated.
-+	 */
-+	return __hci_cmd_sync_status_sk(hdev, HCI_OP_LE_TERM_BIG,
-+					sizeof(cp), &cp,
-+					HCI_EVT_LE_TERM_BIG_COMPLETE,
-+					HCI_CMD_TIMEOUT, NULL);
- }
- 
- int hci_schedule_adv_instance_sync(struct hci_dev *hdev, u8 instance,
++#ifdef CONFIG_PROC_VMCORE
+ 	/* We must be prepared to receive a callback immediately. */
+ 	virtio_device_ready(vm->vdev);
+-#ifdef CONFIG_PROC_VMCORE
+ 	dev_info(&vm->vdev->dev, "memory hot(un)plug disabled in kdump kernel\n");
+ 	vm->vmcore_cb.pfn_is_ram = virtio_mem_vmcore_pfn_is_ram;
+ #ifdef CONFIG_PROC_VMCORE_DEVICE_RAM
 -- 
 2.53.0
 
