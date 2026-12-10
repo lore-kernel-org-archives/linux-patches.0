@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914218;
-	b=Y5OcsGVJ15MLULcmbWE1lY1Ziy3P61xoStUfHm9A5b5CGwogDHhZ+ONngXIn1gvTHfKW
-	 lL5/dlogMFeApQTYpHP3QPqGnF5DR88qk/Lzr+pUbpuLze3HCxkH802NXbk1BfZgu1BeZ
-	 F/xNMft+4feFuJwG/x+xTRGiUsBVSqV4T/mzf8lOYagabS88UZv0fe6uiFkjrDOmONMA7
-	 G5sMMjERg3C/LWwtsiS2O6MJvnr1sRMV9xnj7qYwJpksQ7nPuSr6pYAGJ5rV3OUJtnCMD
-	 QiePoCGqOalJKzs8Laa9o4GrhpSSBK8fC6OwtVZe0PEeA+gmwUdWvBFiU45JCkCT2IA==
+	t=1796914221;
+	b=4WlC2KVtAFm++NcnO1veP7qA//CrQvQd6KOTLHW4cK1yhxmUhDhOKwD9tz3+6yvJ2PCX
+	 KuyE6QLQg08CkSofRJsgzvRUdjlEuqTTQ8JhF/bc968McY0tDPTGnnmoWmf78bCTX12Sg
+	 5XTY+qi+GuJmZIEl4RNkVQ2MiHHj6wuC673JmYs4GHvpw1v5+u1YbV1FvvsVvh9OG8y6a
+	 EhifEztxDoi1X1/YNOamhM9kixvMOj6HKoEd6JqoHpJKc8CabCOyOxhRLUth7tmTpSN7O
+	 m6h/+6n1x7Ns/xZkIxKn+FzdJSV+Q8vY+2jLq8QBgeb2JvHwhUXe2UGAuSqfjHvhU+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914218;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914221;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=pDP/saXrOnKfOdZ2A2xqHLzE1GIiXqbixJ7gj/4ibvs=;
-	b=C1eh2Mj0dx5mC9usO/eOIHiK+XpUzsV9gVVtyaq+ozutwmy9AAdUyqze7jVv+LSM0Ozo
-	 md0vrPpM0jKSgnjkhR8UD6Xj2Xvq5e0WOsj92qGvl+heWvEHjdSD9ajgvvDVCk6OtADgx
-	 Tg/j9WJjn5mchZr1kFd8phqUlsJYOFSXG4qsg9u0G+CPGqOdShCgSFVpDc3kU5xuifHui
-	 wBNq9QrpHCAXSOopsMAfvomXpB8Vqo+7N2fsUdH6VSOS6zSaklDrNIrvfZ2Z3OkE/NpQe
-	 jfO54s4bm5zC8V93XLnXuiwKb75LoZyiWzetXNLBjBIxvhnu2g9lPkemKTjdki9gC+g==
+	bh=jFhIAwThNipoulbrVfh9VldkAm5CCGPwZTZVV+yyU44=;
+	b=4NSXBUi4i2R+lr3oULvj8QstetzWdG6WWB33l+glI7RjOfBYbwNOEVf9ApLVFidKBtsm
+	 f7bwusfxvLy3pYVt6AFGGY6RE6Zorrs7xXxZmus/EOGes39S58XlIuxcuBNGOyvo7Qos9
+	 XIlumpbfIoMvtG3TliJP+B7Vp3jAkCN9JJLh+spi7aRR3otYnu1/b0lKJ929O2q3L0DOP
+	 6D62jieGvs03todYjjPDDLndoLXkNSVX761KT5QjafleaqHYPqHXRS5EcUe8iGJnQBx1C
+	 0IIdg8kVS7nQ+KFRnd/gbE+wZecpQKIyLWQhJoDlWrsQ6OyVsQ8juJZZIpFQpKgWEww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ikDN8S54;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BUZtmmAL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F31C606A31A;
-	Thu, 10 Dec 2026 14:50:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 140A4606A31A;
+	Thu, 10 Dec 2026 14:50:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ikDN8S54
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1CAC1F0092B;
-	Thu, 10 Dec 2026 14:50:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BUZtmmAL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A7411F0092B;
+	Thu, 10 Dec 2026 14:50:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914218;
-	bh=pDP/saXrOnKfOdZ2A2xqHLzE1GIiXqbixJ7gj/4ibvs=;
+	s=korg; t=1796914220;
+	bh=jFhIAwThNipoulbrVfh9VldkAm5CCGPwZTZVV+yyU44=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ikDN8S54G4qAui2I4Mb7qTDKyx4U+q3rnTuqcEtTp2zRwn13PPCUGrDbTy351Q+q2
-	 Lr3x2lnCd9ezrfxY7uewPvIu0XVRMNCmgT7lpm+V2PLfEl4xl3UYrWKlj+up6mAWFU
-	 QgUIYCzbozY8egm6URVu3Or2V6l3TUsB3s32Bcbo=
+	b=BUZtmmALn7jvb/QYoQ9z8fSYANI+iW5MAWi6zFn75uMHrqsn4u0SsLnBEhdHt49aE
+	 xsvrVrPUzxazfaGBPWO6O83fptFZUhugsXwXCJQ+6hh/ANpJI8VpzP5dP/8ucl7S0F
+	 S7lSlvPt86ixeCrv6ZEBXocbsPg20qT2DHUbXu9A=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	syzbot+0f659760bac1ecb01812@syzkaller.appspotmail.com,
-	Mingbing Zhai <zhaimingbing@cmss.chinamobile.com>,
-	"Michael S. Tsirkin" <mst@redhat.com>,
+	kevinshq <kevinshq@163.com>,
+	Shuai Liu <847807867@qq.com>,
+	Miquel Raynal <miquel.raynal@bootlin.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 190/592] virtio_balloon: drain update works on probe error paths
-Date: Thu, 10 Dec 2026 14:34:21 +0100
-Message-ID: <20261210134037.326247292@linuxfoundation.org>
+Subject: [PATCH 6.12 191/592] mtd: rawnand: samsung: fix pages_per_eraseblock calculation
+Date: Thu, 10 Dec 2026 14:34:22 +0100
+Message-ID: <20261210134037.354337882@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -69,107 +69,57 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Mingbing Zhai <zhaimingbing@cmss.chinamobile.com>
+From: Shuai Liu <847807867@qq.com>
 
-[ Upstream commit f92b9970303096810744aa4b59f14a98339a09fd ]
+[ Upstream commit 50ac56fbcb843c706265b2bd82db5842e304e190 ]
 
-init_vqs() arms the stats virtqueue callback, so an update work can
-already be queued on the system freezable workqueue while
-virtballoon_probe() is still running.  If a later probe step fails, the
-error unwind deletes the virtqueues and frees vb without stopping the
-works, and the queued work runs after the balloon struct is gone:
+In samsung_nand_decode_id(), the division by memorg->pagesize binds
+tighter than the left shift due to C operator precedence, so the
+expression is evaluated as:
 
-  BUG: KFENCE: use-after-free read in virtqueue_get_buf_ctx
-   update_balloon_stats_func+0x121/0x300
-   Workqueue: events_freezable update_balloon_stats_func
+    (128 * 1024) << (shift / pagesize)
 
-remove() already handles this via virtballoon_quiesce().  Factor the
-stopping of the update works out of it and run it on the probe error
-path as well, before the queues and vb go away.
+The shift amount is at most 7 while pagesize is at least 2048, so the
+integer division always yields 0 and pages_per_eraseblock ends up
+being 131072 regardless of the actual chip geometry.
 
-The same hole exists when init_vqs() itself fails after
-virtio_find_vqs() succeeded: the stats priming can fail with the queues
-up and the callback armed, yet probe jumps straight to out_free_vb and
-leaks the virtqueues while the queued work still references vb.  Unwind
-inside init_vqs() in that case, stopping the works before the queues
-are deleted.
+nanddev_init() later computes mtd->erasesize as
+pagesize * pages_per_eraseblock, overwriting the correct value set in
+this function with an astronomic value (e.g. 0x20000000, 512 MiB, for
+a chip with 4096-byte pages).  MTD then rejects partitions not
+starting on such an eraseblock boundary and forces them read-only,
+breaking the rootfs on affected boards.
 
-Also reset the device before del_vqs() on these paths, like
-remove_common() and the virtio_net/virtio_scsi error unwinds do:
-without the reset the queues stay enabled on the device and the next
-probe fails in setup_vq() with -ENOENT.
+Add parentheses around the shift expression so that the eraseblock
+size is computed before being divided by the page size.
 
-The drained work takes vb->wakeup_lock in process_wakeup_event() and
-finish_wakeup_event(), so this depends on "virtio_balloon: initialize
-wakeup_lock before virtqueues are set up", which moves that
-spin_lock_init() to the top of probe.
-
-Fixes: fad7b7b27b6a ("virtio_balloon: Use a workqueue instead of "vballoon" kthread")
-Fixes: 74cf5b169c4c ("virtio-balloon: remove BUG() in init_vqs")
-Reported-by: syzbot+0f659760bac1ecb01812@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=0f659760bac1ecb01812
-Signed-off-by: Mingbing Zhai <zhaimingbing@cmss.chinamobile.com>
-Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
-Message-ID: <20261109072651.1410-1-zhaimingbing@cmss.chinamobile.com>
+Reported-by: kevinshq <kevinshq@163.com>
+Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222140
+Fixes: 629a442cad5f ("mtd: rawnand: Fill memorg during detection")
+Signed-off-by: Shuai Liu <847807867@qq.com>
+Signed-off-by: Miquel Raynal <miquel.raynal@bootlin.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/virtio/virtio_balloon.c | 22 +++++++++++++++++-----
- 1 file changed, 17 insertions(+), 5 deletions(-)
+ drivers/mtd/nand/raw/nand_samsung.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/virtio/virtio_balloon.c b/drivers/virtio/virtio_balloon.c
-index 14443e66d118a..90c59176843dd 100644
---- a/drivers/virtio/virtio_balloon.c
-+++ b/drivers/virtio/virtio_balloon.c
-@@ -553,6 +553,17 @@ static void update_balloon_stats_func(struct work_struct *work)
- 	finish_wakeup_event(vb);
- }
+diff --git a/drivers/mtd/nand/raw/nand_samsung.c b/drivers/mtd/nand/raw/nand_samsung.c
+index 0be6b75638058..765c0a7d8b573 100644
+--- a/drivers/mtd/nand/raw/nand_samsung.c
++++ b/drivers/mtd/nand/raw/nand_samsung.c
+@@ -63,9 +63,9 @@ static void samsung_nand_decode_id(struct nand_chip *chip)
  
-+/* Stop queueing of and drain any pending balloon update works. */
-+static void virtballoon_stop_updates(struct virtio_balloon *vb)
-+{
-+	spin_lock_irq(&vb->stop_update_lock);
-+	vb->stop_update = true;
-+	spin_unlock_irq(&vb->stop_update_lock);
-+
-+	cancel_work_sync(&vb->update_balloon_size_work);
-+	cancel_work_sync(&vb->update_balloon_stats_work);
-+}
-+
- static void update_balloon_size_func(struct work_struct *work)
- {
- 	struct virtio_balloon *vb;
-@@ -632,6 +643,9 @@ static int init_vqs(struct virtio_balloon *vb)
- 		if (err) {
- 			dev_warn(&vb->vdev->dev, "%s: add stat_vq failed\n",
- 				 __func__);
-+			virtballoon_stop_updates(vb);
-+			virtio_reset_device(vb->vdev);
-+			vb->vdev->config->del_vqs(vb->vdev);
- 			return err;
- 		}
- 		virtqueue_kick(vb->stats_vq);
-@@ -1096,6 +1110,8 @@ static int virtballoon_probe(struct virtio_device *vdev)
- 	if (virtio_has_feature(vdev, VIRTIO_BALLOON_F_FREE_PAGE_HINT))
- 		destroy_workqueue(vb->balloon_wq);
- out_del_vqs:
-+	virtballoon_stop_updates(vb);
-+	virtio_reset_device(vdev);
- 	vdev->config->del_vqs(vdev);
- out_free_vb:
- 	kfree(vb);
-@@ -1135,11 +1151,7 @@ static void virtballoon_quiesce(struct virtio_balloon *vb)
- 	if (virtio_has_feature(vdev, VIRTIO_BALLOON_F_FREE_PAGE_HINT))
- 		virtio_balloon_unregister_shrinker(vb);
- 
--	spin_lock_irq(&vb->stop_update_lock);
--	vb->stop_update = true;
--	spin_unlock_irq(&vb->stop_update_lock);
--	cancel_work_sync(&vb->update_balloon_size_work);
--	cancel_work_sync(&vb->update_balloon_stats_work);
-+	virtballoon_stop_updates(vb);
- 
- 	if (virtio_has_feature(vdev, VIRTIO_BALLOON_F_FREE_PAGE_HINT))
- 		cancel_work_sync(&vb->report_free_page_work);
+ 		/* Get blocksize */
+ 		extid >>= 2;
+-		memorg->pages_per_eraseblock = (128 * 1024) <<
+-					       (((extid >> 1) & 0x04) |
+-						(extid & 0x03)) /
++		memorg->pages_per_eraseblock = ((128 * 1024) <<
++						(((extid >> 1) & 0x04) |
++						 (extid & 0x03))) /
+ 					       memorg->pagesize;
+ 		mtd->erasesize = (128 * 1024) <<
+ 				 (((extid >> 1) & 0x04) | (extid & 0x03));
 -- 
 2.53.0
 
