@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917447;
-	b=axlDsY3z+xliHgfEXlhM8PP1hCdJKqManURr+egi17fQmYLnD95/ILmZVPftO95NJHbw
-	 XRjmbg9VpHDOTMREcsK8lkkh7YBljhYd0/bvKtReK4dLkVEKUffLpIgNapSkeNJGEXOIX
-	 pw2QFISRexgepndR/FC3ijJABbhPQpfdANAmy1RHgj3pCREpeDcda1hivT8A6WGmRcvc6
-	 dUn6fP7D4CT3GXPlksgUYzRyqcMIabuz3hH0Uv9CwLjWcnEOpX6oNnbs9uK81mh5jdLkI
-	 J4HYgXWeSRg9Z5C88hDmn8Rm4opFIbM3oiErZfpwkMgDEEN7/7z3Kv+aPQuf/paUYSw==
+	t=1796917450;
+	b=UlFIsQGICKyJm6stwsY78tJ1US8Eh8xCkWw38/uRhX4b35EJTaECVpSrbln1OYaw+j+7
+	 b9/gZIzeWyv5nk0njl0jbsBbgUkVT2GTtdOdaJ752buGWdBd1PYSzgBAFKZplCmVNec2D
+	 ema06Ps3U9g6frQzoIe39EhQ81BdpiSgQQpNdAJyFP9OWm83OClh/e5yfb94Ngtt0M0nS
+	 +6jZTMqbkGonsYk0ZYvPdXS4YZlT+LB46vhSVRJd2NOil7KtoUrZY1QNKPGH2TWCQPe2+
+	 t00c4lLX6A5iplAaZdihjCm/ngTONNcTvrwXnqYBBN7ruCy6TQmC1nZ/acaUHYFTnsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917447;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917450;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=tjAKfA3fzoIwGx+bHqdYc09DM3fb1S8z4TWDlqe1drQ=;
-	b=JYZ5WmKIP2zjutJMblhJrdCG7S0rTD31O/omxJT6ENbR4puZ2ozDHATDHUDsE4ILWG4O
-	 Q5KOGochegyFrWdsNyEFyn+bZWYM/eeOMMAs4C4OabAMCMvDhARjcRtHVyL2ttpsThY9Y
-	 wbX4qKhGH4cn5S/XvYGlUzVRZvAqGZpVTrsV5HDwrcRodtBR6UqiqK1R1Qmzz6z0KAlXi
-	 EqdX4ZqCgZyqQkTjbztFLX/kl0YLy7Y5anAw6C8J00TzsM/aS/BqZHXlqm5muI3xkUmLt
-	 t0xPpN31zdcv3557LfxSyEGYviXhw2+CGEekbCPCbKfVOhhDiqfJ4zyySnoS4n0xFIw==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=0NgnOWRSBt64dFxbn+WMW7mZfgygSXPvXrM+U38qbIo=;
+	b=xCN9+nvhcm1d78uz6M6diYHxO1D9jlzVSHMRhZuZ4AzW6ONXWjBPnVLCpr9gSFqC6Vae
+	 mET+vT3+hM6ZH8+3uj7irOZlvw/p6i0Eb2mdLZfDX3VIOPZoJraXzW8VwCFzlZelfI+r7
+	 b5wCOxBfTECgjlRguLdEkxUE/JoI6mR6xFkLsRpuRB+D0/EYlZLjhDBn0YxgNJkpHbFXW
+	 Ds2FvUHmqGmZElBL03I1DljwOmgFYi0zzABH8EKiO6FirYxd9IZLx2PrvB2jNlxEf2sFr
+	 HlxwKI8rpjU4XuWXmXdKvVHjKZHmajbEVOIFB/Arf5Oz6eFvV+FC39IcpthGQ8RRdPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=crHOWVz4;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QlzqjxD9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92ED0606A325;
-	Thu, 10 Dec 2026 15:44:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5727E606A325;
+	Thu, 10 Dec 2026 15:44:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=crHOWVz4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5D591F00936;
-	Thu, 10 Dec 2026 15:44:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QlzqjxD9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC6991F0092B;
+	Thu, 10 Dec 2026 15:44:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917447;
-	bh=tjAKfA3fzoIwGx+bHqdYc09DM3fb1S8z4TWDlqe1drQ=;
+	s=korg; t=1796917450;
+	bh=0NgnOWRSBt64dFxbn+WMW7mZfgygSXPvXrM+U38qbIo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=crHOWVz423+uyhQ5wNVGzlPgzoA6O9YgLZxojgQoNgTC90SjnumRrHaeZGYKAavgJ
-	 wy4yrGEdjg/y97AuMyKgfBqV7FiSLirlIzSlB8hKHaA9DooipmRi+8arD9lEvX+JUJ
-	 0am5iRQJRrVlUvYZn/7KeKNkRSSgrjwHLvAv8tm0=
+	b=QlzqjxD9vTROIDmSrJWH9bBiVmCGhVU/2rVV3Qc61D2VRo2gqdwc1Tkij2wa/NIdK
+	 BRmGugJ/Vv4NT3k2Bo9wj8WxGPWzWhW4qA1ra2j597tpLaLHZ/cqdm8pCXPbUncfkK
+	 0/cMOH+Wmw475+rXnBHvRCP4olPZ5lINRmxl9RZM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Alice Mikityanska <alice.kernel@fastmail.im>,
-	Paolo Abeni <pabeni@redhat.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Chen-Yu Tsai <wenst@chromium.org>,
+	Alexandre Mergnat <amergnat@baylibre.com>,
+	CK Hu <ck.hu@mediatek.com>,
+	Chun-Kuang Hu <chunkuang.hu@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 193/443] bpf: Use the checked TCP header length in the syncookie helpers
-Date: Thu, 10 Dec 2026 14:36:36 +0100
-Message-ID: <20261210134025.252058757@linuxfoundation.org>
+Subject: [PATCH 6.1 184/443] drm/mediatek: dp: Add .wait_hpd_asserted() for AUX bus
+Date: Thu, 10 Dec 2026 14:36:27 +0100
+Message-ID: <20261210134024.986708480@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -64,205 +65,131 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.1-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Björn Töpel <bjorn@kernel.org>
+From: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
 
-[ Upstream commit a4a304f126da4e4bc8122b6cedce4f28b4868e25 ]
+[ Upstream commit 7eacba9a083be65c0f251c19380ec01147c01ebc ]
 
-Each call to bpf_tcp_gen_syncookie(), bpf_tcp_raw_gen_syncookie_ipv4()
-or bpf_tcp_raw_gen_syncookie_ipv6() reads th->doff twice. The helper
-first checks that th->doff matches th_len, the header length that the
-verifier allowed. tcp_parse_mss_option(), called directly or through
-tcp_get_syncookie_mss(), then reads th->doff again to find the end of
-the options.
+In order to support usecases in which the panel regulator can be
+switched on and off to save power, and usecases in which the panel
+regulator is off at boot, add a .wait_hpd_asserted() callback for
+the AUX bus: this will make sure to wait until the panel is fully
+ready after power-on before trying to communicate with it.
 
-The header can change between the two reads when userspace can write
-the memory it lives in. That is the case for packets in the UMEM of an
-AF_XDP zero-copy socket, and for values of a BPF_F_MMAPABLE array map.
-If th->doff grows from 5 to 15 in between, the option walk reads 40
-bytes past the header that the verifier allowed, and faults when the
-header ends a mapping.
+Also, parse the eDP display capabilities in that callback, so that
+we can also avoid using the .get_edid() callback from this bridge.
 
-Pass the checked length to tcp_parse_mss_option(), so that each call
-reads th->doff once.
+Since at this point the hpd machinery is performed in the new hpd
+callback and the detection and edid reading are done outside of
+this driver, assign the DRM_BRIDGE_OP_{DETECT, EDID, HPD} ops and
+register the bridge unconditionally at probe time only if we are
+probing full DisplayPort and not eDP while, for the latter, we
+register the bridge in the .done_probing() callback and only if
+the panel was found and triggered HPD.
 
-A header that changes during the call can still give another MSS or
-cookie, as any rewritten packet would, but the walk stays within
-th_len. The helpers that check cookies read no length from the header
-and stay as they are. The functions that take the new argument have no
-other callers.
-
-Overhead; This costs nothing measurable. A BPF_PROG_TEST_RUN loop that
-calls bpf_tcp_raw_gen_syncookie_ipv4() on a 40-byte header takes 136
-ns per run with and without this patch.
-
-Found by an AI code review agent, and reproduced in QEMU without
-kernel changes. An XDP program on an igb zero-copy queue calls the raw
-IPv4 helper on a header in the last 20 bytes of the UMEM, while a
-userspace thread flips th->doff between 5 and 15. The kernel oopses in
-tcp_parse_mss_option() on the guard page after the UMEM within
-seconds. A BPF_PROG_TEST_RUN program with the header at the end of an
-mmap()ed array map value oopses the same way. With this patch, neither
-oopses, and the test_progs tests xdp_synproxy, btf_skc_cls_ingress,
-tcp_custom_syncookie and cls_redirect pass.
-
-Fixes: 70d66244317e ("bpf: add bpf_tcp_gen_syncookie helper")
-Fixes: 33bf9885040c ("bpf: Add helpers to issue and check SYN cookies in XDP")
-Signed-off-by: Björn Töpel <bjorn@kernel.org>
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Acked-by: Alice Mikityanska <alice.kernel@fastmail.im>
-Acked-by: Paolo Abeni <pabeni@redhat.com>
-Link: https://patch.msgid.link/20261201091755.1130605-1-bjorn@kernel.org
+Signed-off-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Tested-by: Chen-Yu Tsai <wenst@chromium.org>
+Reviewed-by: Alexandre Mergnat <amergnat@baylibre.com>
+Reviewed-by: CK Hu <ck.hu@mediatek.com>
+Link: https://patchwork.kernel.org/project/dri-devel/patch/20230725073234.55892-11-angelogioacchino.delregno@collabora.com/
+Signed-off-by: Chun-Kuang Hu <chunkuang.hu@kernel.org>
+Stable-dep-of: 3b6ff7b91e9a ("drm/mediatek: dp: Unregister child devices on probe failure")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/net/tcp.h    | 8 ++++----
- net/core/filter.c    | 8 ++++----
- net/ipv4/tcp_input.c | 8 ++++----
- net/ipv4/tcp_ipv4.c  | 4 ++--
- net/ipv6/tcp_ipv6.c  | 4 ++--
- 5 files changed, 16 insertions(+), 16 deletions(-)
+ drivers/gpu/drm/mediatek/mtk_dp.c | 45 ++++++++++++++++++++++++++-----
+ 1 file changed, 38 insertions(+), 7 deletions(-)
 
-diff --git a/include/net/tcp.h b/include/net/tcp.h
-index 24d4906c2de7e..4cb90a020a69f 100644
---- a/include/net/tcp.h
-+++ b/include/net/tcp.h
-@@ -445,13 +445,13 @@ const u8 *tcp_parse_md5sig_option(const struct tcphdr *th);
-  *	BPF SKB-less helpers
-  */
- u16 tcp_v4_get_syncookie(struct sock *sk, struct iphdr *iph,
--			 struct tcphdr *th, u32 *cookie);
-+			 struct tcphdr *th, u32 th_len, u32 *cookie);
- u16 tcp_v6_get_syncookie(struct sock *sk, struct ipv6hdr *iph,
--			 struct tcphdr *th, u32 *cookie);
--u16 tcp_parse_mss_option(const struct tcphdr *th, u16 user_mss);
-+			 struct tcphdr *th, u32 th_len, u32 *cookie);
-+u16 tcp_parse_mss_option(const struct tcphdr *th, u32 th_len, u16 user_mss);
- u16 tcp_get_syncookie_mss(struct request_sock_ops *rsk_ops,
- 			  const struct tcp_request_sock_ops *af_ops,
--			  struct sock *sk, struct tcphdr *th);
-+			  struct sock *sk, struct tcphdr *th, u32 th_len);
- /*
-  *	TCP v4 functions exported for the inet6 API
-  */
-diff --git a/net/core/filter.c b/net/core/filter.c
-index 22a94e1c76970..78a17955e0503 100644
---- a/net/core/filter.c
-+++ b/net/core/filter.c
-@@ -7517,7 +7517,7 @@ BPF_CALL_5(bpf_tcp_gen_syncookie, struct sock *, sk, void *, iph, u32, iph_len,
- 		if (sk->sk_family == AF_INET6 && ipv6_only_sock(sk))
- 			return -EINVAL;
+diff --git a/drivers/gpu/drm/mediatek/mtk_dp.c b/drivers/gpu/drm/mediatek/mtk_dp.c
+index 73006dbf16309..263961e988f26 100644
+--- a/drivers/gpu/drm/mediatek/mtk_dp.c
++++ b/drivers/gpu/drm/mediatek/mtk_dp.c
+@@ -1898,6 +1898,31 @@ static irqreturn_t mtk_dp_hpd_event(int hpd, void *dev)
+ 	return IRQ_WAKE_THREAD;
+ }
  
--		mss = tcp_v4_get_syncookie(sk, iph, th, &cookie);
-+		mss = tcp_v4_get_syncookie(sk, iph, th, th_len, &cookie);
- 		break;
- 
- #if IS_BUILTIN(CONFIG_IPV6)
-@@ -7528,7 +7528,7 @@ BPF_CALL_5(bpf_tcp_gen_syncookie, struct sock *, sk, void *, iph, u32, iph_len,
- 		if (sk->sk_family != AF_INET6)
- 			return -EINVAL;
- 
--		mss = tcp_v6_get_syncookie(sk, iph, th, &cookie);
-+		mss = tcp_v6_get_syncookie(sk, iph, th, th_len, &cookie);
- 		break;
- #endif /* CONFIG_IPV6 */
- 
-@@ -7861,7 +7861,7 @@ BPF_CALL_3(bpf_tcp_raw_gen_syncookie_ipv4, struct iphdr *, iph,
- 	if (unlikely(th_len < sizeof(*th) || th_len != th->doff * 4))
- 		return -EINVAL;
- 
--	mss = tcp_parse_mss_option(th, 0) ?: TCP_MSS_DEFAULT;
-+	mss = tcp_parse_mss_option(th, th_len, 0) ?: TCP_MSS_DEFAULT;
- 	cookie = __cookie_v4_init_sequence(iph, th, &mss);
- 
- 	return cookie | ((u64)mss << 32);
-@@ -7890,7 +7890,7 @@ BPF_CALL_3(bpf_tcp_raw_gen_syncookie_ipv6, struct ipv6hdr *, iph,
- 	if (unlikely(th_len < sizeof(*th) || th_len != th->doff * 4))
- 		return -EINVAL;
- 
--	mss = tcp_parse_mss_option(th, 0) ?: mss_clamp;
-+	mss = tcp_parse_mss_option(th, th_len, 0) ?: mss_clamp;
- 	cookie = __cookie_v6_init_sequence(iph, th, &mss);
- 
- 	return cookie | ((u64)mss << 32);
-diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
-index a68e38c2aad6d..baee15fa28214 100644
---- a/net/ipv4/tcp_input.c
-+++ b/net/ipv4/tcp_input.c
-@@ -4113,10 +4113,10 @@ static bool smc_parse_options(const struct tcphdr *th,
- /* Try to parse the MSS option from the TCP header. Return 0 on failure, clamped
-  * value on success.
-  */
--u16 tcp_parse_mss_option(const struct tcphdr *th, u16 user_mss)
-+u16 tcp_parse_mss_option(const struct tcphdr *th, u32 th_len, u16 user_mss)
++static int mtk_dp_wait_hpd_asserted(struct drm_dp_aux *mtk_aux, unsigned long wait_us)
++{
++	struct mtk_dp *mtk_dp = container_of(mtk_aux, struct mtk_dp, aux);
++	u32 val;
++	int ret;
++
++	ret = regmap_read_poll_timeout(mtk_dp->regs, MTK_DP_TRANS_P0_3414,
++				       val, !!(val & HPD_DB_DP_TRANS_P0_MASK),
++				       wait_us / 100, wait_us);
++	if (ret) {
++		mtk_dp->train_info.cable_plugged_in = false;
++		return ret;
++	}
++
++	mtk_dp->train_info.cable_plugged_in = true;
++
++	ret = mtk_dp_parse_capabilities(mtk_dp);
++	if (ret) {
++		drm_err(mtk_dp->drm_dev, "Can't parse capabilities\n");
++		return ret;
++	}
++
++	return 0;
++}
++
+ static int mtk_dp_dt_parse(struct mtk_dp *mtk_dp,
+ 			   struct platform_device *pdev)
  {
- 	const unsigned char *ptr = (const unsigned char *)(th + 1);
--	int length = (th->doff * 4) - sizeof(struct tcphdr);
-+	int length = th_len - sizeof(struct tcphdr);
- 	u16 mss = 0;
+@@ -2553,6 +2578,12 @@ static int mtk_dp_edp_link_panel(struct drm_dp_aux *mtk_aux)
+ 		mtk_dp->next_bridge = NULL;
+ 		return ret;
+ 	}
++
++	/* For eDP, we add the bridge only if the panel was found */
++	ret = devm_drm_bridge_add(dev, &mtk_dp->bridge);
++	if (ret)
++		return ret;
++
+ 	return 0;
+ }
  
- 	while (length > 0) {
-@@ -7036,7 +7036,7 @@ static void tcp_reqsk_record_syn(const struct sock *sk,
-  */
- u16 tcp_get_syncookie_mss(struct request_sock_ops *rsk_ops,
- 			  const struct tcp_request_sock_ops *af_ops,
--			  struct sock *sk, struct tcphdr *th)
-+			  struct sock *sk, struct tcphdr *th, u32 th_len)
- {
- 	struct tcp_sock *tp = tcp_sk(sk);
- 	u16 mss;
-@@ -7053,7 +7053,7 @@ u16 tcp_get_syncookie_mss(struct request_sock_ops *rsk_ops,
- 		return 0;
+@@ -2581,6 +2612,7 @@ static int mtk_dp_probe(struct platform_device *pdev)
+ 	mtk_dp->aux.name = "aux_mtk_dp";
+ 	mtk_dp->aux.dev = dev;
+ 	mtk_dp->aux.transfer = mtk_dp_aux_transfer;
++	mtk_dp->aux.wait_hpd_asserted = mtk_dp_wait_hpd_asserted;
+ 	drm_dp_aux_init(&mtk_dp->aux);
+ 
+ 	spin_lock_init(&mtk_dp->irq_thread_lock);
+@@ -2612,15 +2644,8 @@ static int mtk_dp_probe(struct platform_device *pdev)
+ 
+ 	mtk_dp->bridge.funcs = &mtk_dp_bridge_funcs;
+ 	mtk_dp->bridge.of_node = dev->of_node;
+-
+-	mtk_dp->bridge.ops =
+-		DRM_BRIDGE_OP_DETECT | DRM_BRIDGE_OP_EDID | DRM_BRIDGE_OP_HPD;
+ 	mtk_dp->bridge.type = mtk_dp->data->bridge_type;
+ 
+-	ret = devm_drm_bridge_add(dev, &mtk_dp->bridge);
+-	if (ret)
+-		return dev_err_probe(dev, ret, "Failed to add bridge\n");
+-
+ 	mtk_dp->need_debounce = true;
+ 	timer_setup(&mtk_dp->debounce_timer, mtk_dp_debounce_timer, 0);
+ 
+@@ -2659,6 +2684,12 @@ static int mtk_dp_probe(struct platform_device *pdev)
+ 				return ret;
+ 			}
+ 		}
++	} else {
++		mtk_dp->bridge.ops = DRM_BRIDGE_OP_DETECT |
++				     DRM_BRIDGE_OP_EDID | DRM_BRIDGE_OP_HPD;
++		ret = devm_drm_bridge_add(dev, &mtk_dp->bridge);
++		if (ret)
++			return dev_err_probe(dev, ret, "Failed to add bridge\n");
  	}
  
--	mss = tcp_parse_mss_option(th, READ_ONCE(tp->rx_opt.user_mss));
-+	mss = tcp_parse_mss_option(th, th_len, READ_ONCE(tp->rx_opt.user_mss));
- 	if (!mss)
- 		mss = af_ops->mss_clamp;
- 
-diff --git a/net/ipv4/tcp_ipv4.c b/net/ipv4/tcp_ipv4.c
-index 6061a553b99eb..59d87a314296e 100644
---- a/net/ipv4/tcp_ipv4.c
-+++ b/net/ipv4/tcp_ipv4.c
-@@ -1645,12 +1645,12 @@ static struct sock *tcp_v4_cookie_check(struct sock *sk, struct sk_buff *skb)
- }
- 
- u16 tcp_v4_get_syncookie(struct sock *sk, struct iphdr *iph,
--			 struct tcphdr *th, u32 *cookie)
-+			 struct tcphdr *th, u32 th_len, u32 *cookie)
- {
- 	u16 mss = 0;
- #ifdef CONFIG_SYN_COOKIES
- 	mss = tcp_get_syncookie_mss(&tcp_request_sock_ops,
--				    &tcp_request_sock_ipv4_ops, sk, th);
-+				    &tcp_request_sock_ipv4_ops, sk, th, th_len);
- 	if (mss) {
- 		*cookie = __cookie_v4_init_sequence(iph, th, &mss);
- 		tcp_synq_overflow(sk);
-diff --git a/net/ipv6/tcp_ipv6.c b/net/ipv6/tcp_ipv6.c
-index 479a4a74d1d17..44f2a32e23a18 100644
---- a/net/ipv6/tcp_ipv6.c
-+++ b/net/ipv6/tcp_ipv6.c
-@@ -1143,12 +1143,12 @@ static struct sock *tcp_v6_cookie_check(struct sock *sk, struct sk_buff *skb)
- }
- 
- u16 tcp_v6_get_syncookie(struct sock *sk, struct ipv6hdr *iph,
--			 struct tcphdr *th, u32 *cookie)
-+			 struct tcphdr *th, u32 th_len, u32 *cookie)
- {
- 	u16 mss = 0;
- #ifdef CONFIG_SYN_COOKIES
- 	mss = tcp_get_syncookie_mss(&tcp6_request_sock_ops,
--				    &tcp_request_sock_ipv6_ops, sk, th);
-+				    &tcp_request_sock_ipv6_ops, sk, th, th_len);
- 	if (mss) {
- 		*cookie = __cookie_v6_init_sequence(iph, th, &mss);
- 		tcp_synq_overflow(sk);
+ 	pm_runtime_enable(dev);
 -- 
 2.53.0
 
