@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914906;
-	b=c/h/jL2W1ipi51D6c/vMUv4xmTnVSXC5k/aEJk8CXn6VLFhN5cixFUJ8Q0S4O5r9ZMix
-	 qTzINgFJpty91vAFx8W1Yo8qPV464ie5BV7gGRVual3CaxS7WZodx3skQD+vNXOevyGg2
-	 P2H3FOLKvoyPg3yf3a+GPfIntxKrpqDmV2hlcmjFHkUeoZbjOzzMNBI9pt42pLmaLmS+A
-	 j+rQ8SSccLEV1zscdHkYIg/5ggKRrZSHj0mJWwKrMHaBpjybjtqGvtCPa6/ebRUFCxlaw
-	 EUPTmvmvEvBfPPxZmx/xFq4Vqrh7hMuiw/khe1O47FbilB+73zc2feuwNwNdB9I3vGw==
+	t=1796914909;
+	b=YLzmSFjBwjk2Fxv0wijIsO3svT3BM6Mpdh+a4FAI3vJtKlF88orp42jTD/C9Jh0IIbTq
+	 wZxUL19OuLiCKd0MYEQwgZqM3iNgLE7tDB0bLaQziB57b1+xO1wfBQmFGQ30DVilSwkpA
+	 uWGbgXFxh7Cp54rqQ2hFt9+e9MaJ6x87hOIGs4PM6UTIO3LN6v3KQdX4GESJ15s9WEQbX
+	 THAu5dHINknrojDYeax1TEAKjC8m83mazLSuc/1m+EJGLasG2Emh3J5ihN90SIARE7Jbu
+	 rTPrk8hl4s0L20FP1b6GXEpTlSa/ZnywlRuT8Xy64bsuj/m6O/Dlg+/RBgrDaRmiT1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914906;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914909;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=MZGNlMQNDWi9nBP8ukm+q/xN0n8MwsfIbFPgcBSR1bg=;
-	b=NiQz7kReDIT0ZbSMGJMowWaaTSnz/gq/qOWq+ha8l+IqhVolAjOdfp6pDfbW6QIWAdya
-	 JjClWp62aNFcj3wxQk6P3pdSY1SOpll8E55pNoNHKBf27wyS9wxYLXB/PJoglbB65NTCd
-	 mJG+0JW0BeD0/Wve9eL49Gv9Jew590i/3fL4I5XXsya6sO4Uqm6oFij/jgR6ehsFKkf8y
-	 Rkji1oYwL87W2anWRqWVkQJfyq8eKmLk5yqfcesAI0CuugGdf/KBXT89h+nFJPsr3SYzZ
-	 TMJ4qtEUk8JlDUU8KfSb5GAiO2p2LAS0N1h6tLKBpGPCEj1qgmrCEwCdVEUbPuCBgqA==
+	bh=CGkRngywxQcDSqf868Xlo+fn1jPNpfO91OqMGaGcod0=;
+	b=LlxzuYPk+V6ogAnFHRSP5Lu6DYPefbmBd3bH7vPgPCixMZ2XjWm+V6D/beXDiqc+NPPa
+	 5CgojI/Iocsmoz47WTSnV0nR/K3XakqtsasEOq7xAX4+LEpqRzcH5JdCCJ1U6ThEzt+tA
+	 xM/H4Y94Z30NP6GIzmqZSjraOuA+GFtHkLjtn4vTly2NKpxJjpHvmcLMDhAXrTV6a850M
+	 9o8I2g69VUHXr3ZZUAE02D5GIjMGf7KzWO+U6DvSy2sbhDv8fFsZJVMR4+NrcIiO5mSBx
+	 4+h3ATBFjgVpYnxwjLmjk4lWUdvqCECxS96l8BVAw7lcRsEEZ3wLHJaFKtG/FQ+7ZNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Z1Y0hsQY;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HlPMnps2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9891D606A6AE;
-	Thu, 10 Dec 2026 15:01:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD50D60A260D;
+	Thu, 10 Dec 2026 15:01:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Z1Y0hsQY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDEB11F0092B;
-	Thu, 10 Dec 2026 15:01:45 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HlPMnps2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE4A41F00A04;
+	Thu, 10 Dec 2026 15:01:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914906;
-	bh=MZGNlMQNDWi9nBP8ukm+q/xN0n8MwsfIbFPgcBSR1bg=;
+	s=korg; t=1796914909;
+	bh=CGkRngywxQcDSqf868Xlo+fn1jPNpfO91OqMGaGcod0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Z1Y0hsQYtjctxqNzDle73ld5Wt+sx36A/ek6xzpG+I02aeQEwI+BO1C/pa6pUB8l5
-	 PRBCGdCalLmAB+JgyXJwdpQZ5nDSzKD3ESsa7Abn8lEuej6Y2tbmfWgqizX8BY+iH8
-	 D6Su9tcWHsgji+kwLu+zbhrqvMVQE3puBsp44RNc=
+	b=HlPMnps2P+bJfynMFETTw4Iwfa5G7Gd4lCXnlwsk0HPu0WUN2kqslNkUkXdEi6vKo
+	 /6d1ZjEwBor82AIMCWnet5cu5BpDonvSIB/GjuQhCzNrCnDpOSsdNnqZbaMRewS/V6
+	 L6RJABXlPLj1KcVmByWm0oR8vv3pq+gMdec3qOD8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Daniel Charles <daniel.charles@intel.com>,
-	Matt Roper <matthew.d.roper@intel.com>,
-	Matthew Brost <matthew.brost@intel.com>,
+	Tao Cui <cuitao@kylinos.cn>,
+	Tejun Heo <tj@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 395/592] drm/xe/pm: Apply tile workarounds after PCODE initialization
-Date: Thu, 10 Dec 2026 14:37:46 +0100
-Message-ID: <20261210134042.322791963@linuxfoundation.org>
+Subject: [PATCH 6.12 396/592] sched_ext: Reject DSQ iterator kfuncs in tracing programs
+Date: Thu, 10 Dec 2026 14:37:47 +0100
+Message-ID: <20261210134042.346650658@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -69,70 +68,88 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Daniel Charles <daniel.charles@intel.com>
+From: Tao Cui <cuitao@kylinos.cn>
 
-[ Upstream commit a17c5ed0dc715d2e39d00e33372cb094209ac8ef ]
+[ Upstream commit 700a332c3fe33014bbd5ae852d71ba679fc29e0a ]
 
-Tile workarounds program SoC registers through MMIO. Wait for PCODE
-initialization to complete before applying them during system resume,
-since MMIO access may be blocked until SoC initialization completes.
+bpf_iter_scx_dsq_next() and bpf_iter_scx_dsq_destroy() take the target
+user DSQ's raw spinlock, but they are in scx_kfunc_ids_any, which is
+also registered for BPF_PROG_TYPE_TRACING.
 
-Also apply tile workarounds after PCODE initialization on D3cold runtime
-resume, so their register settings are restored after power loss. Keep
-both paths ordered before early GT resume.
+For an active root scheduler without ops.sub_attach, the compatibility
+path in scx_prog_sched() lets an unassociated tracing program resolve to
+that scheduler. The tracing program can then call the iterator kfuncs
+while the target DSQ lock is already held.
 
-Fixes: 0d0534750f9d ("drm/xe/wa: Apply tile workarounds at probe/resume")
-Signed-off-by: Daniel Charles <daniel.charles@intel.com>
-Reviewed-by: Matt Roper <matthew.d.roper@intel.com>
-Link: https://patch.msgid.link/20261103021418.654723-2-daniel.charles@intel.com
-Signed-off-by: Matt Roper <matthew.d.roper@intel.com>
-(cherry picked from commit 641ffb2132839242e49a158d2aea579a75fa2e8e)
-Signed-off-by: Matthew Brost <matthew.brost@intel.com>
-[ sashal: Kept GT C6 disabling outside the D3cold block so it still runs on every runtime resume. ]
+For example, a scheduler which mixes FIFO and priority-queue insertions
+into a user DSQ triggers scx_error() from scx_dispatch_enqueue() while
+holding that DSQ's lock. scx_claim_exit() emits sched_ext_exit before
+the lock is released:
+
+  scx_dispatch_enqueue()
+    raw_spin_lock(&dsq->lock)
+    scx_error()
+      scx_claim_exit()
+        trace_sched_ext_exit()
+          tracing BPF program
+            bpf_iter_scx_dsq_new(dsq_id)
+            bpf_for_each(scx_dsq, p, dsq_id, 0)
+              bpf_iter_scx_dsq_next(it)
+                raw_spin_lock_irqsave(&dsq->lock)
+
+The tracing program recursively acquires the same raw spinlock and locks
+up the CPU. Because the tracepoint runs before scx_finish_exit(),
+disable_irq_work is not queued and the scheduler cannot enter its normal
+disable path.
+
+Reject the two iterator kfuncs from tracing programs at verification
+time. The kfuncs remain available to SCX struct_ops and syscall
+programs. bpf_iter_scx_dsq_destroy() has no independent live
+reproduction: its cursor only links into the DSQ after at least one
+successful next(), which deadlocks in the same window first. It is
+included for symmetry.
+
+This extends the coverage of commit b07a7450f6ef ("sched_ext: Reject
+rq-lock-taking kfuncs in tracing programs") and commit 4c2e0751d5e6
+("sched_ext: Reject scx_bpf_destroy_dsq() in tracing programs").
+
+Fixes: 650ba21b131e ("sched_ext: Implement DSQ iterator")
+Signed-off-by: Tao Cui <cuitao@kylinos.cn>
+Signed-off-by: Tejun Heo <tj@kernel.org>
+[ sashal: Used scx_kfunc_ids_unlocked instead of scx_kfunc_ids_no_tracing for the two iterator registrations. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/xe/xe_pm.c | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ kernel/sched/ext.c | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/gpu/drm/xe/xe_pm.c b/drivers/gpu/drm/xe/xe_pm.c
-index bf2b2436c0917..97e1ba6a69d16 100644
---- a/drivers/gpu/drm/xe/xe_pm.c
-+++ b/drivers/gpu/drm/xe/xe_pm.c
-@@ -167,13 +167,13 @@ int xe_pm_resume(struct xe_device *xe)
- 	drm_dbg(&xe->drm, "Resuming device\n");
- 	trace_xe_pm_resume(xe, __builtin_return_address(0));
+diff --git a/kernel/sched/ext.c b/kernel/sched/ext.c
+index 53862dca26e00..16b006111b296 100644
+--- a/kernel/sched/ext.c
++++ b/kernel/sched/ext.c
+@@ -6803,8 +6803,13 @@ __bpf_kfunc_end_defs();
  
--	for_each_tile(tile, xe, id)
--		xe_wa_apply_tile_workarounds(tile);
--
- 	err = xe_pcode_ready(xe, true);
- 	if (err)
- 		return err;
- 
-+	for_each_tile(tile, xe, id)
-+		xe_wa_apply_tile_workarounds(tile);
-+
- 	for_each_gt(gt, xe, id)
- 		xe_gt_idle_disable_c6(gt);
- 
-@@ -452,6 +452,7 @@ int xe_pm_runtime_suspend(struct xe_device *xe)
-  */
- int xe_pm_runtime_resume(struct xe_device *xe)
- {
-+	struct xe_tile *tile;
- 	struct xe_gt *gt;
- 	u8 id;
- 	int err = 0;
-@@ -466,6 +467,9 @@ int xe_pm_runtime_resume(struct xe_device *xe)
- 		err = xe_pcode_ready(xe, true);
- 		if (err)
- 			goto out;
-+
-+		for_each_tile(tile, xe, id)
-+			xe_wa_apply_tile_workarounds(tile);
- 	}
- 
- 	for_each_gt(gt, xe, id)
+ BTF_KFUNCS_START(scx_kfunc_ids_unlocked)
+ BTF_ID_FLAGS(func, scx_bpf_create_dsq, KF_SLEEPABLE)
+-/* A tracing program could already hold the target user DSQ's lock. */
++/*
++ * A tracing program could already hold the target user DSQ's lock.
++ * Iterator destruction takes the lock only after next() links the cursor.
++ */
+ BTF_ID_FLAGS(func, scx_bpf_destroy_dsq)
++BTF_ID_FLAGS(func, bpf_iter_scx_dsq_next, KF_ITER_NEXT | KF_RET_NULL)
++BTF_ID_FLAGS(func, bpf_iter_scx_dsq_destroy, KF_ITER_DESTROY)
+ BTF_ID_FLAGS(func, scx_bpf_dispatch_from_dsq_set_slice, KF_RCU)
+ BTF_ID_FLAGS(func, scx_bpf_dispatch_from_dsq_set_vtime, KF_RCU)
+ BTF_ID_FLAGS(func, scx_bpf_dispatch_from_dsq, KF_RCU)
+@@ -7509,8 +7514,6 @@ BTF_KFUNCS_START(scx_kfunc_ids_any)
+ BTF_ID_FLAGS(func, scx_bpf_kick_cpu)
+ BTF_ID_FLAGS(func, scx_bpf_dsq_nr_queued)
+ BTF_ID_FLAGS(func, bpf_iter_scx_dsq_new, KF_ITER_NEW | KF_RCU_PROTECTED)
+-BTF_ID_FLAGS(func, bpf_iter_scx_dsq_next, KF_ITER_NEXT | KF_RET_NULL)
+-BTF_ID_FLAGS(func, bpf_iter_scx_dsq_destroy, KF_ITER_DESTROY)
+ BTF_ID_FLAGS(func, scx_bpf_exit_bstr, KF_TRUSTED_ARGS)
+ BTF_ID_FLAGS(func, scx_bpf_error_bstr, KF_TRUSTED_ARGS)
+ BTF_ID_FLAGS(func, scx_bpf_dump_bstr, KF_TRUSTED_ARGS)
 -- 
 2.53.0
 
