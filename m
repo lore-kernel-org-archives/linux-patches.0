@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913954;
-	b=ES7Ao9cCHdncrOcJxCcqZsidb13pVadRrEjto3Jrq/1zGUR3o+xUxSCIHUSlWnPvbubF
-	 O6FBzlT0oNBYzfGJOJoRGpTZjII3CvPqR8b31CgVG3IuwKSxiJQtkHDh1+J/Ic+Ygi2Qq
-	 1wktUf5h9fJWIGNUn/0/2A+a6c1dy2Qz7f5WWXtm31dpbnNVaWmp62oaWKrsLlMYEe82g
-	 Fp1avvAwhUK0SXXlA+5+aKZ79/gJeaAsEr0JmpHuChFWcRt/wqSmB7TM+ihXMBAWoGqTo
-	 AbJYqroiRqVji9CJjBssrcML3D1nQocODro+xma10VS06L0J8c7IBhn6iBuhBBLfwUA==
+	t=1796913957;
+	b=kMkoprG36oGsX6TU7BeB6342DLfxSKoTwD5t5fQ4WIbmYPo+hr+5tGdbvRQ6yZVaT16w
+	 YazoAiiOMIjO9yuaNh0agQsWqkGJ2xL3TnZpfm7LbK2qyo3A/IBHnsKFKmIPjEdY3i5sE
+	 aWFHyngN+0vzFZOL9EnUhCgXsplcPeT6eIsKuyGXRP3+eYq7WevU2ol9gbbMDBr9T5rjX
+	 hpRRc4ESBKPE3e6V8pneXUGGrUnrXFjumxsyykdxGQ/IRbom8ummpNPBGB93nR3OiQsM4
+	 zCugmGsWgMNsfXpHTvby3i0F32R4P6FVuQNzFjhCB+ogC/yDaUgh2YC8wIP5yxg4JLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913954;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913957;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=u5nigQPuJ/VlyFDXC4O8Nu/EOgyVOklAhvnkcdneOhA=;
-	b=aqh8xXsSCtwN+Rwnl6fzl7RSAtsww5+hJdVna3JK8gt5uy3AHFSkW42hdn6iWX5K0h6a
-	 EOahimqOdC+A6ImnUNKpeXShK9JoFGqajFKwXGikSK1+Cqk5UiMcBpBurPNrD2tVcAbKD
-	 hpzMfm4Vg62wRN9erPAgUuygEYgFpWwY/tTblxpMOpqpzGKB4llCmiz0R/WQZRC5e2aag
-	 SuXZrQpA10tL9449O9IVSvykC/hBGfPXPBThoXclCbvvZUbUwLjRS0O9wKXoa9kVqwNae
-	 tXWIptPd5wYGBLspMUqdW8nVmZU/DPuEbWpbLNn/zuBQ2AopIqtRIMiwGNe2Cq1vREA==
+	bh=7ieQnu1/jOc9qskP6n04GNkbVIXUhcDxgPaRyrUAE+Q=;
+	b=nfkKayYphtxPuh18CrUQqLKQDxHWtsOfHscyl8reSniSkS8BUUdzj0+gFfLjqzLSqwMw
+	 eM7tfg+z9w/VupM++0lXhXkNKVxOilDKE2nOg/N43fHTcdsM8ms7aOdY7w03ZxCOGzcBO
+	 C8pfPuzPveJLZsYLtv1gzH6t58AW/KiilQI6GU+hmJppWhj/o9aVZRPkJ8PZJtRzU7tI6
+	 xnUvGisSRqmC7H9j+XszVW7gUoaNSTwlWB4X+F9xfJBj6wjxyWcTE/fa/jM4v8YC9sCu0
+	 As2bUzhm7AhjLtaqUO0DFBbdyBYYjTvVsBOniIJmODYhI0jJLkZoK3jJS9ghrr/ERIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aG19AvuO;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Nj4xnF6w;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACB41606A338;
-	Thu, 10 Dec 2026 14:45:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B032606A31A;
+	Thu, 10 Dec 2026 14:45:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aG19AvuO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9D111F0092B;
-	Thu, 10 Dec 2026 14:45:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Nj4xnF6w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98BC01F0092B;
+	Thu, 10 Dec 2026 14:45:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913954;
-	bh=u5nigQPuJ/VlyFDXC4O8Nu/EOgyVOklAhvnkcdneOhA=;
+	s=korg; t=1796913957;
+	bh=7ieQnu1/jOc9qskP6n04GNkbVIXUhcDxgPaRyrUAE+Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aG19AvuOHP1V8PAgD49kvNJGUGLF/XpVvgFBjIcWmxVdAlrmu/p9CX+JiL3ngCB38
-	 U31HbBewys9lhog9VPOZIJPT5JhP3RtWWLmB0hE3Ir+vxIH6CRHMoJhRs0igPDZ5Vw
-	 ZOKBQ8wEcQ+rg8vVQZxBSnoiSKk0a8j4wCZQlPl0=
+	b=Nj4xnF6wuzVTJNg9G0RpNXle6qDaKtSCdEx8gPjbDsbTgcyJNTdO8RzLZsFdABJ+R
+	 j1AY7WjCmrnWj/yME8dtxA1IUiTfZO3dvuIfj8gvIJOKmQgdSBoZ+JkvbA2yRGtqCb
+	 LfKFw7dA9Eave7jtOFBPemt5QoW7J0knipvrW1o8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Chen, Junjia" <junjia.chen@intel.com>,
-	Matthew Brost <matthew.brost@intel.com>,
-	Dave Airlie <airlied@redhat.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 094/592] drm/xe: Unwrap sync fences before adding them as job dependencies
-Date: Thu, 10 Dec 2026 14:32:45 +0100
-Message-ID: <20261210134034.782644835@linuxfoundation.org>
+	Zack Rusin <zack.rusin@broadcom.com>,
+	Ian Forbes <ian.forbes@broadcom.com>,
+	Sasha Levin <sashal@kernel.org>,
+	Zero Day Initiative <zdi-disclosures@trendmicro.com>
+Subject: [PATCH 6.12 059/592] drm/vmwgfx: validate backup buffer size in command buffer processing
+Date: Thu, 10 Dec 2026 14:32:10 +0100
+Message-ID: <20261210134033.860400740@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -69,98 +69,92 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chen, Junjia <junjia.chen@intel.com>
+From: Zack Rusin <zack.rusin@broadcom.com>
 
-[ Upstream commit e2cdad51ec53dd0f48e7f767cc1390dec69d54d4 ]
+[ Upstream commit c1e6267b9dd3e04f9dc29e500414cc4fc237dec1 ]
 
-A timeline syncobj point is a dma_fence_chain node that carries its own
-fence context, separate from the contexts of the fences it wraps.
-xe_sync_entry_add_deps() passed that container straight to
-drm_sched_job_add_dependency().
+vmw_cmd_res_switch_backup lets userspace bind an arbitrary MOB to a
+resource without checking that the MOB is large enough for the resource's
+guest_memory_size. The dirty-tracking bitmap is allocated based on the
+MOB size, but later accessed using the (larger) surface size, causing an
+out-of-bounds write in the bitmap that corrupts adjacent slab memory.
 
-drm_sched_entity_add_dependency_cb() only drops a dependency when the
-fence context is one of the entity's own (fence_context or
-fence_context + 1). A chain node never matches, so a wait on a point
-whose inner fence is the finished fence of an earlier job on the same
-exec queue is treated like a cross-queue dependency: the job is held
-until the previous job has completed on the GPU. Every job queued
-behind it waits too, and the ring drains before the next batch of jobs
-is released.
+Add a check that backup_offset + res->guest_memory_size does not exceed
+the buffer size before allowing the backup switch.
 
-Unwrap the fence with dma_fence_unwrap_for_each() and add each
-unsignaled underlying fence as a dependency, so drm_sched sees the real
-fence contexts and ignores same-entity fences. Dependencies on other
-exec queues still wait for completion. drm_sched_job_add_dependency()
-keeps only the latest fence per context, so the dependency array does
-not grow with the length of the chain.
+DX shaders and stream outputs never set guest_memory_size, and both were
+allocated with kmalloc(), so the check would read uninitialized memory for
+SVGA_3D_CMD_DX_BIND_SHADER and SVGA_3D_CMD_DX_BIND_STREAMOUTPUT and could
+reject valid binds. Allocate both with kzalloc() so their
+guest_memory_size is 0 and the check only bounds the offset.
 
-Fixes: dd08ebf6c352 ("drm/xe: Introduce a new DRM driver for Intel GPUs")
+Fixes: a97e21923b42 ("drm/vmwgfx: Hook up guest-backed surfaces")
 Cc: stable@vger.kernel.org
-Signed-off-by: Chen, Junjia <junjia.chen@intel.com>
-Reviewed-by: Matthew Brost <matthew.brost@intel.com>
-Signed-off-by: Matthew Brost <matthew.brost@intel.com>
-Link: https://lore.kernel.org/intel-xe/20261028161358.1917359-1-junjia.chen@intel.com/
-(cherry picked from commit 3b8860fe2581a8db796150728687ba1c6b78ddab)
-Signed-off-by: Matthew Brost <matthew.brost@intel.com>
-Signed-off-by: Dave Airlie <airlied@redhat.com>
-[ sashal: Dropped the error-injection include and context lines (ALLOW_ERROR_INJECTION) that don't exist in this tree, so the hunk context differs while the unwrap change is the same. ]
+Reported-by: Zero Day Initiative <zdi-disclosures@trendmicro.com> # ZDI-CAN-34068
+Closes: https://lore.kernel.org/all/BYAPR01MB38301CFC012E873340F77E3D80662@BYAPR01MB3830.prod.exchangelabs.com/
+Signed-off-by: Zack Rusin <zack.rusin@broadcom.com>
+Reviewed-by: Ian Forbes <ian.forbes@broadcom.com>
+Link: https://patch.msgid.link/20261027031533.2241918-1-zack.rusin@broadcom.com
+[ sashal: adapted kmalloc_obj()/kzalloc_obj() allocation helpers to the older kmalloc()/kzalloc() with sizeof and GFP_KERNEL in the shader and streamoutput hunks. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/xe/xe_sync.c | 33 +++++++++++++++++++++++++++++----
- 1 file changed, 29 insertions(+), 4 deletions(-)
+ drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c      | 8 ++++++++
+ drivers/gpu/drm/vmwgfx/vmwgfx_shader.c       | 2 +-
+ drivers/gpu/drm/vmwgfx/vmwgfx_streamoutput.c | 2 +-
+ 3 files changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/xe/xe_sync.c b/drivers/gpu/drm/xe/xe_sync.c
-index 6affdd0a80958..5f88230541f77 100644
---- a/drivers/gpu/drm/xe/xe_sync.c
-+++ b/drivers/gpu/drm/xe/xe_sync.c
-@@ -6,6 +6,7 @@
- #include "xe_sync.h"
- 
- #include <linux/dma-fence-array.h>
-+#include <linux/dma-fence-unwrap.h>
- #include <linux/kthread.h>
- #include <linux/sched/mm.h>
- #include <linux/uaccess.h>
-@@ -221,11 +222,35 @@ int xe_sync_entry_parse(struct xe_device *xe, struct xe_file *xef,
- 
- int xe_sync_entry_add_deps(struct xe_sync_entry *sync, struct xe_sched_job *job)
+diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c b/drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c
+index 139efb1a3d898..5a462f52cd659 100644
+--- a/drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c
++++ b/drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c
+@@ -1812,6 +1812,7 @@ static int vmw_cmd_res_switch_backup(struct vmw_private *dev_priv,
  {
--	if (sync->fence)
--		return  drm_sched_job_add_dependency(&job->drm,
--						     dma_fence_get(sync->fence));
-+	struct dma_fence_unwrap iter;
-+	struct dma_fence *fence;
-+	int err = 0;
+ 	struct vmw_bo *vbo;
+ 	void *info;
++	u64 end;
+ 	int ret;
  
--	return 0;
-+	if (!sync->fence)
-+		return 0;
-+
-+	/*
-+	 * Unwrap fence containers (e.g. dma_fence_chain from a timeline
-+	 * syncobj) so the scheduler sees the underlying fences. That lets it
-+	 * drop dependencies on jobs from the same entity and only wait for
-+	 * jobs on the same scheduler to be scheduled, rather than waiting for
-+	 * the container, which forces a full GPU completion wait and drains
-+	 * the queue.
-+	 */
-+	dma_fence_unwrap_for_each(fence, &iter, sync->fence) {
-+		/*
-+		 * There is no dma_fence_unwrap_stop() helper to drop the
-+		 * reference the iterator holds, so keep iterating without
-+		 * doing anything once an error has occurred.
-+		 */
-+		if (err || dma_fence_is_signaled(fence))
-+			continue;
-+
-+		err = drm_sched_job_add_dependency(&job->drm,
-+						   dma_fence_get(fence));
+ 	info = vmw_execbuf_info_from_res(sw_context, res);
+@@ -1822,6 +1823,13 @@ static int vmw_cmd_res_switch_backup(struct vmw_private *dev_priv,
+ 	if (ret)
+ 		return ret;
+ 
++	if (check_add_overflow((u64)backup_offset,
++			       (u64)res->guest_memory_size, &end) ||
++	    end > vbo->tbo.base.size) {
++		VMW_DEBUG_USER("Backup buffer too small for resource.\n");
++		return -EINVAL;
 +	}
 +
-+	return err;
- }
+ 	vmw_validation_res_switch_backup(sw_context->ctx, info, vbo,
+ 					 backup_offset);
+ 	return 0;
+diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_shader.c b/drivers/gpu/drm/vmwgfx/vmwgfx_shader.c
+index bc89a137ab6d9..b53b8e43fa6de 100644
+--- a/drivers/gpu/drm/vmwgfx/vmwgfx_shader.c
++++ b/drivers/gpu/drm/vmwgfx/vmwgfx_shader.c
+@@ -597,7 +597,7 @@ int vmw_dx_shader_add(struct vmw_cmdbuf_res_manager *man,
+ 	if (!vmw_shader_id_ok(user_key, shader_type))
+ 		return -EINVAL;
  
- void xe_sync_entry_signal(struct xe_sync_entry *sync, struct dma_fence *fence)
+-	shader = kmalloc(sizeof(*shader), GFP_KERNEL);
++	shader = kzalloc(sizeof(*shader), GFP_KERNEL);
+ 	if (!shader) {
+ 		return -ENOMEM;
+ 	}
+diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_streamoutput.c b/drivers/gpu/drm/vmwgfx/vmwgfx_streamoutput.c
+index edcc406590385..7a4bd668ff0d8 100644
+--- a/drivers/gpu/drm/vmwgfx/vmwgfx_streamoutput.c
++++ b/drivers/gpu/drm/vmwgfx/vmwgfx_streamoutput.c
+@@ -284,7 +284,7 @@ int vmw_dx_streamoutput_add(struct vmw_cmdbuf_res_manager *man,
+ 	struct vmw_private *dev_priv = ctx->dev_priv;
+ 	int ret;
+ 
+-	so = kmalloc(sizeof(*so), GFP_KERNEL);
++	so = kzalloc(sizeof(*so), GFP_KERNEL);
+ 	if (!so) {
+ 		return -ENOMEM;
+ 	}
 -- 
 2.53.0
 
