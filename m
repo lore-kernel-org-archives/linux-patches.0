@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917450;
-	b=UlFIsQGICKyJm6stwsY78tJ1US8Eh8xCkWw38/uRhX4b35EJTaECVpSrbln1OYaw+j+7
-	 b9/gZIzeWyv5nk0njl0jbsBbgUkVT2GTtdOdaJ752buGWdBd1PYSzgBAFKZplCmVNec2D
-	 ema06Ps3U9g6frQzoIe39EhQ81BdpiSgQQpNdAJyFP9OWm83OClh/e5yfb94Ngtt0M0nS
-	 +6jZTMqbkGonsYk0ZYvPdXS4YZlT+LB46vhSVRJd2NOil7KtoUrZY1QNKPGH2TWCQPe2+
-	 t00c4lLX6A5iplAaZdihjCm/ngTONNcTvrwXnqYBBN7ruCy6TQmC1nZ/acaUHYFTnsQ==
+	t=1796917453;
+	b=flwI/W/U0bUe684AjHKJ5EdqCpsswi82Sr+236ib02hFKDghunCZerzXW+QDy534v9lM
+	 aM7sOGbgItS1lEyg5YHlp2f3mknrVekM8oPUkzjTHvMo5N3RnmjxaJWgW5GPY1PL/SNrU
+	 yyvHvCEejYwY4LeKeKpnvUaR394TXN3aBx89wrR9H4BADvfqaoM+XkeMH0vpPWT6olC6W
+	 ND3+ggrxYvyrFndp2K7GTgVQTuN0WU56Qnz37F/XATFMTW93sS1H47AUDovZ1FLZpaPmI
+	 CU8Q0178wwbY1gQhVsEKd1nuVnX9fIJWk31kgybDhywVImw8++j3ODbQfgjo0Pgg0Bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917450;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917453;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=0NgnOWRSBt64dFxbn+WMW7mZfgygSXPvXrM+U38qbIo=;
-	b=xCN9+nvhcm1d78uz6M6diYHxO1D9jlzVSHMRhZuZ4AzW6ONXWjBPnVLCpr9gSFqC6Vae
-	 mET+vT3+hM6ZH8+3uj7irOZlvw/p6i0Eb2mdLZfDX3VIOPZoJraXzW8VwCFzlZelfI+r7
-	 b5wCOxBfTECgjlRguLdEkxUE/JoI6mR6xFkLsRpuRB+D0/EYlZLjhDBn0YxgNJkpHbFXW
-	 Ds2FvUHmqGmZElBL03I1DljwOmgFYi0zzABH8EKiO6FirYxd9IZLx2PrvB2jNlxEf2sFr
-	 HlxwKI8rpjU4XuWXmXdKvVHjKZHmajbEVOIFB/Arf5Oz6eFvV+FC39IcpthGQ8RRdPA==
+	bh=tyJSx4stgB2XFAXSKlL/nKyRy7CHL79TmHFdAAZ4C6U=;
+	b=yyoiuTfej8gRXVRsvxFflOZrXH+vxYZGO8pRzwetc/olFDSemIDnLWZG71DICpgko64n
+	 Jdw02+MKAp640tvYZ+PlKhgaQr30MCzTGRODSG7InNQpA2CmJjuMGeTKEj0LDMon1x1jC
+	 oTC0Oc+KAza3T7k+bPO7JtC2Xd+gWumz/+Ppgsx/odiiBG5rlSKt7hKHhYN8ywcF7P/qg
+	 5wPfgAdnq1+exhzmETDqf80B+hHBYOC4/i7Z6b+jGl0aeb2Tyw8fIcWC49Mrj6uV7ie02
+	 5seIPP5TvxB+js5pnza5xOhdN9sy5KLEB0F05nVETLAix8RJi1iN2JH5JddgEAnjrEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QlzqjxD9;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GYNzmpYW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5727E606A325;
-	Thu, 10 Dec 2026 15:44:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36AA6606A31A;
+	Thu, 10 Dec 2026 15:44:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QlzqjxD9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC6991F0092B;
-	Thu, 10 Dec 2026 15:44:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GYNzmpYW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8536D1F0092B;
+	Thu, 10 Dec 2026 15:44:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917450;
-	bh=0NgnOWRSBt64dFxbn+WMW7mZfgygSXPvXrM+U38qbIo=;
+	s=korg; t=1796917453;
+	bh=tyJSx4stgB2XFAXSKlL/nKyRy7CHL79TmHFdAAZ4C6U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QlzqjxD9vTROIDmSrJWH9bBiVmCGhVU/2rVV3Qc61D2VRo2gqdwc1Tkij2wa/NIdK
-	 BRmGugJ/Vv4NT3k2Bo9wj8WxGPWzWhW4qA1ra2j597tpLaLHZ/cqdm8pCXPbUncfkK
-	 0/cMOH+Wmw475+rXnBHvRCP4olPZ5lINRmxl9RZM=
+	b=GYNzmpYW90CIFAb6QN+sEMGFM7ZBexp79T+agCcckNRUY+Stb2BdBrVJRPOyDnMha
+	 ZAzZee7MXWXhw9uxmODpo3rgiAWGGYerwAnLNco22IdJvK5NtrOpW7CKxYys2lv0/J
+	 9UyRZEKGP86ICW2Lh4Nlh/eMlD9oz/c+ruDpLwWM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Chen-Yu Tsai <wenst@chromium.org>,
-	Alexandre Mergnat <amergnat@baylibre.com>,
-	CK Hu <ck.hu@mediatek.com>,
-	Chun-Kuang Hu <chunkuang.hu@kernel.org>,
+	Yunye Zhao <yunye.zhao@linux.alibaba.com>,
+	Stefan Hajnoczi <stefanha@redhat.com>,
+	Jens Axboe <axboe@kernel.dk>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 184/443] drm/mediatek: dp: Add .wait_hpd_asserted() for AUX bus
-Date: Thu, 10 Dec 2026 14:36:27 +0100
-Message-ID: <20261210134024.986708480@linuxfoundation.org>
+Subject: [PATCH 6.1 228/443] virtio_blk: freeze the virtqueue layout at probe time
+Date: Thu, 10 Dec 2026 14:37:11 +0100
+Message-ID: <20261210134026.201174178@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -71,125 +69,112 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+From: Yunye Zhao <yunye.zhao@linux.alibaba.com>
 
-[ Upstream commit 7eacba9a083be65c0f251c19380ec01147c01ebc ]
+[ Upstream commit d53c1a12ff1cfdb12770ddcfdf5603915d0ba0d8 ]
 
-In order to support usecases in which the panel regulator can be
-switched on and off to save power, and usecases in which the panel
-regulator is off at boot, add a .wait_hpd_asserted() callback for
-the AUX bus: this will make sure to wait until the panel is fully
-ready after power-on before trying to communicate with it.
+init_vq() reads the writable num_request_queues and poll_queues module
+parameters both at probe and when recreating virtqueues after suspend
+or reset. However, virtio-blk does not update the blk-mq hardware queue
+count or queue maps on restore.
 
-Also, parse the eDP display capabilities in that callback, so that
-we can also avoid using the .get_edid() callback from this bridge.
+Increasing poll_queues can therefore remove the completion callback
+from a virtqueue still used for interrupt-driven I/O, leaving requests
+uncompleted. Reducing the effective request queue count through
+num_request_queues can instead leave existing hardware contexts
+indexing beyond the reallocated vblk->vqs array.
 
-Since at this point the hpd machinery is performed in the new hpd
-callback and the detection and edid reading are done outside of
-this driver, assign the DRM_BRIDGE_OP_{DETECT, EDID, HPD} ops and
-register the bridge unconditionally at probe time only if we are
-probing full DisplayPort and not eDP while, for the latter, we
-register the bridge in the .done_probing() callback and only if
-the panel was found and triggered HPD.
+Determine the virtqueue count and the split between interrupt-driven
+and polling queues once at probe, and reuse this layout when
+recreating the virtqueues. Changes to these module parameters then
+affect only subsequently probed devices.
 
-Signed-off-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Tested-by: Chen-Yu Tsai <wenst@chromium.org>
-Reviewed-by: Alexandre Mergnat <amergnat@baylibre.com>
-Reviewed-by: CK Hu <ck.hu@mediatek.com>
-Link: https://patchwork.kernel.org/project/dri-devel/patch/20230725073234.55892-11-angelogioacchino.delregno@collabora.com/
-Signed-off-by: Chun-Kuang Hu <chunkuang.hu@kernel.org>
-Stable-dep-of: 3b6ff7b91e9a ("drm/mediatek: dp: Unregister child devices on probe failure")
+Fixes: 0989c41bed96 ("virtio-blk: add num_request_queues module parameter")
+Signed-off-by: Yunye Zhao <yunye.zhao@linux.alibaba.com>
+Reviewed-by: Stefan Hajnoczi <stefanha@redhat.com>
+Link: https://patch.msgid.link/20261102133740.88919-1-yunye.zhao@linux.alibaba.com
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
+[ sashal: Split the layout code out of init_vq() into a new virtblk_init_queue_layout() called from probe; the older callbacks/names and kmalloc_array() code in init_vq() stays as is. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/mediatek/mtk_dp.c | 45 ++++++++++++++++++++++++++-----
- 1 file changed, 38 insertions(+), 7 deletions(-)
+ drivers/block/virtio_blk.c | 33 ++++++++++++++++++++++++---------
+ 1 file changed, 24 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/gpu/drm/mediatek/mtk_dp.c b/drivers/gpu/drm/mediatek/mtk_dp.c
-index 73006dbf16309..263961e988f26 100644
---- a/drivers/gpu/drm/mediatek/mtk_dp.c
-+++ b/drivers/gpu/drm/mediatek/mtk_dp.c
-@@ -1898,6 +1898,31 @@ static irqreturn_t mtk_dp_hpd_event(int hpd, void *dev)
- 	return IRQ_WAKE_THREAD;
+diff --git a/drivers/block/virtio_blk.c b/drivers/block/virtio_blk.c
+index 7a543b675936f..f7dc70bba4d70 100644
+--- a/drivers/block/virtio_blk.c
++++ b/drivers/block/virtio_blk.c
+@@ -602,17 +602,13 @@ static void virtblk_config_changed(struct virtio_device *vdev)
+ 	queue_work(virtblk_wq, &vblk->config_work);
  }
  
-+static int mtk_dp_wait_hpd_asserted(struct drm_dp_aux *mtk_aux, unsigned long wait_us)
-+{
-+	struct mtk_dp *mtk_dp = container_of(mtk_aux, struct mtk_dp, aux);
-+	u32 val;
-+	int ret;
-+
-+	ret = regmap_read_poll_timeout(mtk_dp->regs, MTK_DP_TRANS_P0_3414,
-+				       val, !!(val & HPD_DB_DP_TRANS_P0_MASK),
-+				       wait_us / 100, wait_us);
-+	if (ret) {
-+		mtk_dp->train_info.cable_plugged_in = false;
-+		return ret;
-+	}
-+
-+	mtk_dp->train_info.cable_plugged_in = true;
-+
-+	ret = mtk_dp_parse_capabilities(mtk_dp);
-+	if (ret) {
-+		drm_err(mtk_dp->drm_dev, "Can't parse capabilities\n");
-+		return ret;
-+	}
-+
+-static int init_vq(struct virtio_blk *vblk)
++/* Keep the queue layout unchanged for the lifetime of the tag set. */
++static int virtblk_init_queue_layout(struct virtio_blk *vblk)
+ {
+-	int err;
+-	unsigned short i;
+-	vq_callback_t **callbacks;
+-	const char **names;
+-	struct virtqueue **vqs;
++	struct virtio_device *vdev = vblk->vdev;
+ 	unsigned short num_vqs;
+ 	unsigned short num_poll_vqs;
+-	struct virtio_device *vdev = vblk->vdev;
+-	struct irq_affinity desc = { 0, };
++	int err;
+ 
+ 	err = virtio_cread_feature(vdev, VIRTIO_BLK_F_MQ,
+ 				   struct virtio_blk_config, num_queues,
+@@ -631,6 +627,7 @@ static int init_vq(struct virtio_blk *vblk)
+ 
+ 	num_poll_vqs = min_t(unsigned int, poll_queues, num_vqs - 1);
+ 
++	vblk->num_vqs = num_vqs;
+ 	vblk->io_queues[HCTX_TYPE_DEFAULT] = num_vqs - num_poll_vqs;
+ 	vblk->io_queues[HCTX_TYPE_READ] = 0;
+ 	vblk->io_queues[HCTX_TYPE_POLL] = num_poll_vqs;
+@@ -640,6 +637,21 @@ static int init_vq(struct virtio_blk *vblk)
+ 				vblk->io_queues[HCTX_TYPE_READ],
+ 				vblk->io_queues[HCTX_TYPE_POLL]);
+ 
 +	return 0;
 +}
 +
- static int mtk_dp_dt_parse(struct mtk_dp *mtk_dp,
- 			   struct platform_device *pdev)
- {
-@@ -2553,6 +2578,12 @@ static int mtk_dp_edp_link_panel(struct drm_dp_aux *mtk_aux)
- 		mtk_dp->next_bridge = NULL;
- 		return ret;
- 	}
++static int init_vq(struct virtio_blk *vblk)
++{
++	int err;
++	unsigned short i;
++	vq_callback_t **callbacks;
++	const char **names;
++	struct virtqueue **vqs;
++	unsigned short num_vqs = vblk->num_vqs;
++	unsigned short num_poll_vqs = vblk->io_queues[HCTX_TYPE_POLL];
++	struct virtio_device *vdev = vblk->vdev;
++	struct irq_affinity desc = { 0, };
 +
-+	/* For eDP, we add the bridge only if the panel was found */
-+	ret = devm_drm_bridge_add(dev, &mtk_dp->bridge);
-+	if (ret)
-+		return ret;
-+
- 	return 0;
- }
- 
-@@ -2581,6 +2612,7 @@ static int mtk_dp_probe(struct platform_device *pdev)
- 	mtk_dp->aux.name = "aux_mtk_dp";
- 	mtk_dp->aux.dev = dev;
- 	mtk_dp->aux.transfer = mtk_dp_aux_transfer;
-+	mtk_dp->aux.wait_hpd_asserted = mtk_dp_wait_hpd_asserted;
- 	drm_dp_aux_init(&mtk_dp->aux);
- 
- 	spin_lock_init(&mtk_dp->irq_thread_lock);
-@@ -2612,15 +2644,8 @@ static int mtk_dp_probe(struct platform_device *pdev)
- 
- 	mtk_dp->bridge.funcs = &mtk_dp_bridge_funcs;
- 	mtk_dp->bridge.of_node = dev->of_node;
--
--	mtk_dp->bridge.ops =
--		DRM_BRIDGE_OP_DETECT | DRM_BRIDGE_OP_EDID | DRM_BRIDGE_OP_HPD;
- 	mtk_dp->bridge.type = mtk_dp->data->bridge_type;
- 
--	ret = devm_drm_bridge_add(dev, &mtk_dp->bridge);
--	if (ret)
--		return dev_err_probe(dev, ret, "Failed to add bridge\n");
--
- 	mtk_dp->need_debounce = true;
- 	timer_setup(&mtk_dp->debounce_timer, mtk_dp_debounce_timer, 0);
- 
-@@ -2659,6 +2684,12 @@ static int mtk_dp_probe(struct platform_device *pdev)
- 				return ret;
- 			}
- 		}
-+	} else {
-+		mtk_dp->bridge.ops = DRM_BRIDGE_OP_DETECT |
-+				     DRM_BRIDGE_OP_EDID | DRM_BRIDGE_OP_HPD;
-+		ret = devm_drm_bridge_add(dev, &mtk_dp->bridge);
-+		if (ret)
-+			return dev_err_probe(dev, ret, "Failed to add bridge\n");
+ 	vblk->vqs = kmalloc_array(num_vqs, sizeof(*vblk->vqs), GFP_KERNEL);
+ 	if (!vblk->vqs)
+ 		return -ENOMEM;
+@@ -697,7 +709,6 @@ static int init_vq(struct virtio_blk *vblk)
+ 		spin_lock_init(&vblk->vqs[i].lock);
+ 		vblk->vqs[i].vq = vqs[i];
  	}
+-	vblk->num_vqs = num_vqs;
  
- 	pm_runtime_enable(dev);
+ out:
+ 	kfree(vqs);
+@@ -961,6 +972,10 @@ static int virtblk_probe(struct virtio_device *vdev)
+ 
+ 	INIT_WORK(&vblk->config_work, virtblk_config_changed_work);
+ 
++	err = virtblk_init_queue_layout(vblk);
++	if (err)
++		goto out_free_vblk;
++
+ 	err = init_vq(vblk);
+ 	if (err)
+ 		goto out_free_vblk;
 -- 
 2.53.0
 
