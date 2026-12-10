@@ -1,53 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917543;
-	b=hMKZ9gppHzolpnZ8PwZedsjPWIDw75DSR/WxcNP901WgQMompq07+GkhwhH7nlHn8X6p
-	 UW7I6qX6EavT0/AtULiE9wDFN01iGqyKZ7YAa/iud+WxB7q9EY4sGEj38cl4O8YCoG+mE
-	 rAuajlgpXDpiJhCuuZGfemKNlFEFpZ3Mea+BVmMa4ElhNlNjzLJMzNVEW8tG7neq/klHR
-	 6gj6rsTYI22sFZvB8P+lipSOMjdz/VTbn/CV7Tm0VP4U9V269sD1f5odg4y/xDNK421x5
-	 9JG4v0O3xfzHcghDBTRbE2wYP/rnJzFw/GYeZxgiwfO6rCpORdnBMfS3ZUgnCr6zoxw==
+	t=1796917545;
+	b=eXHz88LvmrQBlrEya7ot1CrMZQhrYfFv5q/+zMjidmdfAGmdXCOLHocQu62dxsQ1zCOU
+	 4ARX11Tqhkx/xIz7BcAIxOqPDhkJMNIgzOIA7Jg+g9uDO/jLCg5y/kXGXtV0wRFAOHpmH
+	 OHLH6sOWFt7SqmSlARjhs+IVXmEKS3xcnDb8zR8ro7ZacpJH9ge3UGGuztHy0rvzHsr22
+	 21aq57+e7iX2VRRXWNG9aJyZmi26dDa86dDLmV328kSCzt7SIdLOKEmKZEVsVqH1RXOH0
+	 yPirpl7IzmRIJkdliTWY3RuHkh6ygFr6u5/u9RfysrB9BVUbv37U3WvFRkYL4WvUYYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917543;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917545;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=zbZ7nn5ICr8FZ3emaFgW5f1WP63+d+1BQotv7l/BPFo=;
-	b=SsYExhNUiaJ5Gu7ll9gITa4KnrO9Ll5c1z/GQXZOPSLwJJAfBd/gyAuFvm1EAyk1fW4O
-	 8faIUOBNnrJpRBSfXUsbrQ8HmSbPb1NrGDujFLT6GDyS/HB0fPL/uU+VNdEUW5Do+Il+N
-	 VIV88A7EYHXXzrmKEiHJkA+DmWDkjrpfo0sAmA3+EXLgozVAhG9jMS019/ord2Dx/TrIJ
-	 YXlZgY3WedhPOSoL51WyjV7a0GDcMTTSzFz2jszIUmHfSkKFJ3l4FIV4HA1B6XKU6tdvl
-	 QLTM2BU7hOmK3Zy/doT2etigaCs7GqMTaopLKy8cgTl9+D8+NuTxidhgsIXrj0QbGMw==
+	bh=00WTVRjdCwgq5N5gl58cFpsNc8iS5SYGAzQFa54DQ8o=;
+	b=vi4dQ+Ob3aQt2GuprlovLhSJymfHDGM3nSbbuY7xlotE20ln3bpvcT9YcR95s/MhOywZ
+	 Vf7Ejd48kngBXpoFBPLuNpM+xptgQXdsCV5NqqDNDg2z5BDegOBddj9fSD7aZqTE0riSN
+	 SHcLt4ilmZDANS6Zf+vhXKutlfirydrvhWrXoiPdrnVO3ZbraD+LbTJ5MnlIYxs8+XHYB
+	 5u9AnlEyB6ZZ5AEpmifvujcEONgL+5BmtuX1RTIVXC5LxlFoO+oFSj5p166PCEKhJwvNU
+	 G7NWgWM2h0yZwGN/jy5TDVyprVYbwHE4SwmaXjQb/2H6ik7WHLg5u8Cr0pnyBNl4peg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eVTM+qud;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KR65ApT+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E323C606A31D;
-	Thu, 10 Dec 2026 15:45:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B755E606A32D;
+	Thu, 10 Dec 2026 15:45:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eVTM+qud
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 421831F0092B;
-	Thu, 10 Dec 2026 15:45:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KR65ApT+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18A6A1F0092B;
+	Thu, 10 Dec 2026 15:45:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917542;
-	bh=zbZ7nn5ICr8FZ3emaFgW5f1WP63+d+1BQotv7l/BPFo=;
+	s=korg; t=1796917545;
+	bh=00WTVRjdCwgq5N5gl58cFpsNc8iS5SYGAzQFa54DQ8o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=eVTM+qudpf/9Mj+JKwcdo7HLnkMDSmkGWvKmJELQ5SoQxRa3JTJ3B5Bni2sv/iF9h
-	 EPkFtIBK9w+qCPtUkyxxu0U/D3IoNfrcdsIFCXeKH7kemxf+dQ87eK1XXnZbeUTwvK
-	 vYWbMlc5QPDm3aXffBd6/OchkT1tzRd31nNiWQgI=
+	b=KR65ApT+2eQW24b2JYQmym4PQe8jp7ujFtDHHkURVcFxHpBAenA/vmG81BYIay0+1
+	 fvQE7sp6wfp+vBcm+d/Cq/KAFW/owrj1QeEEp+LlHQuCgOwAqUAkMb0nVPTMCL3o+t
+	 JRf5JaVoqYR20HS8k2XmQ96fvDl7rOhxkozP/bRw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	sashiko-bot <sashiko-bot@kernel.org>,
-	Chuck Lever <cel@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Hannes Reinecke <hare@suse.de>,
+	Christoph Hellwig <hch@lst.de>,
+	Sagi Grimberg <sagi@grimberg.me>,
+	Chaitanya Kulkarni <kch@nvidia.com>,
+	Hannes Reinecke <hare@kernel.org>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Jens Axboe <axboe@kernel.dk>,
+	Keith Busch <kbusch@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 266/443] tls: Break the connection after a burst of empty data records
-Date: Thu, 10 Dec 2026 14:37:49 +0100
-Message-ID: <20261210134027.185389665@linuxfoundation.org>
+Subject: [PATCH 6.1 231/443] nvmet-auth: keep the old keys if the new ones fail
+Date: Thu, 10 Dec 2026 14:37:14 +0100
+Message-ID: <20261210134026.278248689@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -69,151 +74,134 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jakub Kicinski <kuba@kernel.org>
+From: Josef Bacik <josef@toxicpanda.com>
 
-[ Upstream commit 201f0531e413d6cdd9673a77bea340839e1713ae ]
+[ Upstream commit 41ad4af45ac90259c652135b24539a08a92a7491 ]
 
-TLS permits zero-length application_data records, and RFC 8446
-suggests them for generating cover traffic. Nothing bounds how many of
-them a reader processes back to back, though. They advance neither
-loop bound in tls_sw_recvmsg() and tls_sw_read_sock(), so a peer
-streaming them faster than the reader decrypts them keeps it in the
-kernel for as long as they arrive. recvmsg() does not check for signals
-while records are ready, and its peek and async paths queue every empty
-record on rx_list. read_sock consumers like nvme-tcp hold the socket
-lock throughout and never get control back.
+AUTH_Negotiate on the admin queue has nvmet_setup_auth() reload the
+host's keys, and it frees the old host key first. If decoding the new
+secret fails, or an allocation does, the controller is left without a
+host key, which means no authentication at all: nvmet_check_auth_status()
+passes everything and I/O queue Connects no longer ask for it. configfs
+accepts any string starting with "DHHC-1:" and a digit, so one typo
+while changing a secret opens the namespaces to any connected admin
+queue.
 
-Break the connection once a reader decrypts more than 128 consecutive
-empty data records without sleeping or returning to its caller in
-between, treating the burst as a protocol violation like a malformed
-record header. A stream of empty records which the reader keeps up with
-costs no more than any other traffic, so the count starts over on every
-read and whenever the reader waits for the next record. The strparser
-is stopped before it parses the next record, so the reader gets the
-error from tls_rx_rec_wait() and no later record is delivered.
-Returning to the caller and keeping the connection alive would need a
-way to wake read_sock consumers which installed their own sk_data_ready
-after the handshake, a lot of code for a peer that is either broken or
-malicious.
+Decode the new keys first and only then replace the old ones.
 
-Consume empty records in recvmsg() rather than queuing them on rx_list,
-so that repeated MSG_PEEK cannot pile them up past the per-read count.
-Decrypt them synchronously, too. Once a recvmsg() call has decrypted a
-record asynchronously, recv_end replaces the error with the result of
-process_rx_list(), so a call that saw only empty records returns 0, a
-false EOF, instead of the error or -EAGAIN.
-
-Reported-by: sashiko-bot <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/patchset/20260720-tcp-read-sock-v2-0-29545d034f3c@kernel.org?part=1
-Closes: https://sashiko.dev/#/patchset/20260630191551.875664-1-cel@kernel.org?part=1
-Link: https://lore.kernel.org/all/20261019-tls-follow-on-v6-0-ab01c4ecca0c@kernel.org/
-Fixes: c46234ebb4d1 ("tls: RX path for ktls")
-Fixes: 3be28e2c9cd0 ("net/tls: Consume empty data records in tls_sw_read_sock()")
-Reviewed-by: Chuck Lever <cel@kernel.org>
-Link: https://patch.msgid.link/20261111185522.2859004-2-kuba@kernel.org
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ sashal: Adjusted context for 6.1: no rekey support so the function ends with return 0, tls_rx_rec_wait() has a different signature, and the darg.async condition keeps !bpf_strp_enabled. ]
+Fixes: db1312dd9548 ("nvmet: implement basic In-Band Authentication")
+Cc: Hannes Reinecke <hare@suse.de>
+Cc: Christoph Hellwig <hch@lst.de>
+Cc: Sagi Grimberg <sagi@grimberg.me>
+Cc: Chaitanya Kulkarni <kch@nvidia.com>
+Reviewed-by: Hannes Reinecke <hare@kernel.org>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Josef Bacik <josef@toxicpanda.com>
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Keith Busch <kbusch@kernel.org>
+[ sashal: Adapted the hunk to the older nvmet_setup_auth(ctrl) signature, keeping the per-key dhchap_key_offset prefix handling and unconditional pr_debug instead of upstream's + 10 and #ifdef. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/net/tls.h |  1 +
- net/tls/tls_sw.c  | 29 +++++++++++++++++++++++++----
- 2 files changed, 26 insertions(+), 4 deletions(-)
+ drivers/nvme/target/auth.c | 73 ++++++++++++++++----------------------
+ 1 file changed, 30 insertions(+), 43 deletions(-)
 
-diff --git a/include/net/tls.h b/include/net/tls.h
-index 56604e75c8ae4..2182283d7b035 100644
---- a/include/net/tls.h
-+++ b/include/net/tls.h
-@@ -131,6 +131,7 @@ struct tls_sw_context_rx {
- 	u8 async_capable:1;
- 	u8 zc_capable:1;
- 	u8 reader_contended:1;
-+	u8 empty_run;
+diff --git a/drivers/nvme/target/auth.c b/drivers/nvme/target/auth.c
+index 87dbbdee7f054..f7fcd5177ed9f 100644
+--- a/drivers/nvme/target/auth.c
++++ b/drivers/nvme/target/auth.c
+@@ -136,6 +136,7 @@ u8 nvmet_setup_auth(struct nvmet_ctrl *ctrl)
+ 	int ret = 0;
+ 	struct nvmet_host_link *p;
+ 	struct nvmet_host *host = NULL;
++	struct nvme_dhchap_key *host_key, *ctrl_key = NULL;
  
- 	struct tls_strparser strp;
- 
-diff --git a/net/tls/tls_sw.c b/net/tls/tls_sw.c
-index eb4e75712680a..f474a471c1f25 100644
---- a/net/tls/tls_sw.c
-+++ b/net/tls/tls_sw.c
-@@ -1513,6 +1513,7 @@ tls_rx_rec_wait(struct sock *sk, struct sk_psock *psock, bool nonblock,
- 		if (!timeo)
- 			return -EAGAIN;
- 
-+		ctx->empty_run = 0;
- 		released = true;
- 		add_wait_queue(sk_sleep(sk), &wait);
- 		sk_set_bit(SOCKWQ_ASYNC_WAITDATA, sk);
-@@ -1901,6 +1902,7 @@ static int tls_rx_one_record(struct sock *sk, struct msghdr *msg,
- 			     struct tls_decrypt_arg *darg)
- {
- 	struct tls_context *tls_ctx = tls_get_ctx(sk);
-+	struct tls_sw_context_rx *ctx = tls_sw_ctx_rx(tls_ctx);
- 	struct tls_prot_info *prot = &tls_ctx->prot_info;
- 	struct strp_msg *rxm;
- 	int err;
-@@ -1916,6 +1918,19 @@ static int tls_rx_one_record(struct sock *sk, struct msghdr *msg,
- 	rxm->full_len -= prot->overhead_size;
- 	tls_advance_record_sn(sk, prot, &tls_ctx->rx);
- 
-+	/* A peer may send empty data records, e.g. as cover traffic, but
-+	 * a burst of them traps the reader in the kernel. Treat more than
-+	 * 128 in a row, without the reader sleeping or returning to the
-+	 * caller in between, as a protocol violation. Stop the strparser
-+	 * before the next record gets parsed, so the reader finds the
-+	 * error in tls_rx_rec_wait().
-+	 */
-+	if (rxm->full_len ||
-+	    tls_msg(darg->skb)->control != TLS_RECORD_TYPE_DATA)
-+		ctx->empty_run = 0;
-+	else if (unlikely(++ctx->empty_run > 128))
-+		tls_strp_abort_strp(&ctx->strp, -EBADMSG);
-+
- 	return 0;
- }
- 
-@@ -2091,6 +2106,7 @@ static int tls_rx_reader_acquire(struct sock *sk, struct tls_sw_context_rx *ctx,
+ 	down_read(&nvmet_config_sem);
+ 	if (nvmet_is_disc_subsys(ctrl->subsys))
+@@ -169,55 +170,41 @@ u8 nvmet_setup_auth(struct nvmet_ctrl *ctrl)
+ 		goto out_unlock;
  	}
  
- 	WRITE_ONCE(ctx->reader_present, 1);
-+	ctx->empty_run = 0;
+-	if (host->dhchap_hash_id == ctrl->shash_id) {
+-		pr_debug("Re-use existing hash ID %d\n",
+-			 ctrl->shash_id);
+-	} else {
+-		ctrl->shash_id = host->dhchap_hash_id;
+-	}
+-
+-	/* Skip the 'DHHC-1:XX:' prefix */
+-	nvme_auth_free_key(ctrl->host_key);
+-	ctrl->host_key = nvme_auth_extract_key(host->dhchap_secret +
+-					       host->dhchap_key_offset,
+-					       host->dhchap_key_hash);
+-	if (IS_ERR(ctrl->host_key)) {
++	/*
++	 * Skip the 'DHHC-1:XX:' prefix. Keep the old keys until the new ones
++	 * are there: a controller without a host key needs no authentication.
++	 */
++	host_key = nvme_auth_extract_key(host->dhchap_secret +
++					 host->dhchap_key_offset,
++					 host->dhchap_key_hash);
++	if (IS_ERR(host_key)) {
+ 		ret = NVME_AUTH_DHCHAP_FAILURE_NOT_USABLE;
+-		ctrl->host_key = NULL;
+-		goto out_free_hash;
++		goto out_unlock;
+ 	}
++	if (host->dhchap_ctrl_secret) {
++		ctrl_key = nvme_auth_extract_key(host->dhchap_ctrl_secret +
++						 host->dhchap_ctrl_key_offset,
++						 host->dhchap_ctrl_key_hash);
++		if (IS_ERR(ctrl_key)) {
++			nvme_auth_free_key(host_key);
++			ret = NVME_AUTH_DHCHAP_FAILURE_NOT_USABLE;
++			goto out_unlock;
++		}
++	}
++	nvme_auth_free_key(ctrl->host_key);
++	ctrl->host_key = host_key;
++	nvme_auth_free_key(ctrl->ctrl_key);
++	ctrl->ctrl_key = ctrl_key;
++	ctrl->shash_id = host->dhchap_hash_id;
+ 	pr_debug("%s: using hash %s key %*ph\n", __func__,
+ 		 ctrl->host_key->hash > 0 ?
+ 		 nvme_auth_hmac_name(ctrl->host_key->hash) : "none",
+ 		 (int)ctrl->host_key->len, ctrl->host_key->key);
+-
+-	nvme_auth_free_key(ctrl->ctrl_key);
+-	if (!host->dhchap_ctrl_secret) {
+-		ctrl->ctrl_key = NULL;
+-		goto out_unlock;
+-	}
+-
+-	ctrl->ctrl_key = nvme_auth_extract_key(host->dhchap_ctrl_secret +
+-					       host->dhchap_ctrl_key_offset,
+-					       host->dhchap_ctrl_key_hash);
+-	if (IS_ERR(ctrl->ctrl_key)) {
+-		ret = NVME_AUTH_DHCHAP_FAILURE_NOT_USABLE;
+-		ctrl->ctrl_key = NULL;
+-		goto out_free_hash;
+-	}
+-	pr_debug("%s: using ctrl hash %s key %*ph\n", __func__,
+-		 ctrl->ctrl_key->hash > 0 ?
+-		 nvme_auth_hmac_name(ctrl->ctrl_key->hash) : "none",
+-		 (int)ctrl->ctrl_key->len, ctrl->ctrl_key->key);
+-
+-out_free_hash:
+-	if (ret) {
+-		if (ctrl->host_key) {
+-			nvme_auth_free_key(ctrl->host_key);
+-			ctrl->host_key = NULL;
+-		}
+-		ctrl->shash_id = 0;
+-	}
++	if (ctrl->ctrl_key)
++		pr_debug("%s: using ctrl hash %s key %*ph\n", __func__,
++			 ctrl->ctrl_key->hash > 0 ?
++			 nvme_auth_hmac_name(ctrl->ctrl_key->hash) : "none",
++			 (int)ctrl->ctrl_key->len, ctrl->ctrl_key->key);
+ out_unlock:
+ 	up_read(&nvmet_config_sem);
  
- 	return 0;
- }
-@@ -2214,9 +2230,11 @@ int tls_sw_recvmsg(struct sock *sk,
- 		    tlm->control == TLS_RECORD_TYPE_DATA)
- 			darg.zc = true;
- 
--		/* Do not use async mode if record is non-data */
-+		/* Do not use async mode if record is non-data or empty,
-+		 * recv_end would report an error after empty records as EOF.
-+		 */
- 		if (tlm->control == TLS_RECORD_TYPE_DATA && !bpf_strp_enabled)
--			darg.async = ctx->async_capable;
-+			darg.async = ctx->async_capable && to_decrypt;
- 		else
- 			darg.async = false;
- 
-@@ -2260,7 +2278,10 @@ int tls_sw_recvmsg(struct sock *sk,
- 
- 			DEBUG_NET_WARN_ON_ONCE(darg.skb == ctx->strp.anchor);
- 
--			if (async) {
-+			/* Consume empty records, even when peeking, so that
-+			 * they cannot pile up on rx_list.
-+			 */
-+			if (async && chunk) {
- 				/* TLS 1.2-only, to_decrypt must be text len */
- 				chunk = min_t(int, to_decrypt, len);
- 				async_copy_bytes += chunk;
-@@ -2293,7 +2314,7 @@ int tls_sw_recvmsg(struct sock *sk,
- 			if (err < 0)
- 				goto put_on_rx_list_err;
- 
--			if (is_peek) {
-+			if (is_peek && chunk) {
- 				peeked += chunk;
- 				goto put_on_rx_list;
- 			}
 -- 
 2.53.0
 
