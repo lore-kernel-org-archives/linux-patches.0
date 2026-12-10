@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912187;
-	b=vbgtzfBD2ypX0GkBQ7SboHfPuhaxBJIFzJ2kNp0EBrJJOFSBCSuHqn+6hG0zGdm9i9bW
-	 bhF0U9+obK+rKjyqcQXYAGLZjoK4jjMt9wIlXgCP+vo/mRE8iBaQJHwk6qYMupXh2L6ro
-	 HvmeVWP4es4LoFqFNAQ8cIDLochpi6tO5ybQT6mPe+ZR5lvVFDb5E2T91sPqYNf+kEMS9
-	 n08ruVhHdpOrTPic1wE6wrxKS8picfDoECuxLseU/9vx9CneCK6VYpg94J5ygPGG2qUQV
-	 4EtvQHocm1WesBbTVtWkZ5YRAlsOTmEzRTKASNnYqYciLzDZuxR7Pp750jMape0yEdQ==
+	t=1796912189;
+	b=CuZbUZfWDOGNaMtLPcaotmsI9FxHjoIidEmZ3U+QbukS6vv996wIqKRDpuwAgaa7yXgK
+	 vRbfGczVGiXLBEXlAjrMIFXxUJ5YW8PQnMuTf+dCBfRY72GNKS4mwKxsSEhz9nGY8so64
+	 hUIVMcrJa8KXNSnbHQVIe2LI+Wtt+tajm8AxNLcJH1kkXyyhhYjjm6kB+SFDkyI0W8RDm
+	 E+qExPhLCM0CjGWZ5Ndi8dos+EYwVhzR/XYHxwwV4A7DHZVVajoHpfhJPNFGd88WEK9WM
+	 Pt25nv5MTvjFpFDNVbRb3dJkgQu9y/XbIyHgdt3Ubx3kX29ggburZ8TE7zhIyN6UuOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912187;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912189;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ItBj5zS3RoBFdHLYo+nqfv5jEygycR/mqmunkGhHUVc=;
-	b=KxWDlE5xAqQBbFXTYAg7RjAqPiI7BZTfrafA2iE4xTajalDE4xtYGVPKZ+gBaZl2eLBX
-	 6lAGjVlyxB2Q315rlAvgTuPGgUlSMHd/6GGvsXW/gXIPL5wrBMblPbfKjws5oQAgGogBu
-	 RNwm5Rd1OqLLEF5cxUV/0t9TDzw7ZVkTh6nOUF+GcZoDDxykw5Z40T/G+h8bYC3YjxH1T
-	 VxZVzn2bpZhNPshDGzensji/FnVY07PbfdXXbHlAqLZFIotTyq9uC2b1cQF2lyn0UjaFe
-	 yBlRyRZn9AKJDXwj0UT+JgZDtBIF8TklN1a06L3iz6ia89DdE6XGG2aVGnh29OdEBQQ==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=GEF1nsB7MY4vpdBMxb8fKYzMavdFnVtsC8hhYtEY7n0=;
+	b=pcywTIzKSdM4SC111h2Dee2hvGlIA+5eSnVsYWJWe9XzpHw/OUFn1KlpQHxqtEIzFTQ1
+	 FSFBSKQVHfE8LxfW801Mkhr2w++1x8t1faIAjXqy/ciQU2g6lwE5b3O24/ehUu1bXKOsP
+	 A324oWWZCq8dxiO8bYfoPSiu73bY4NjzhtLKTkwTXt8Mo8ykFyd4srs2HdNoCIr0CEsSU
+	 NrPTx8ItvDJsOVZ4wcXGO/TPzxAYUkc+PkvM8nWjJHTDOkea85eFuBFtzPt87wNvSvbbs
+	 JGkSl/kpxMeBkH2ozrfvXQpsy7/N/gmH8ebyIA5/CCOZuy5BO11Cyx0XiUkzeN1Xcjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ao9flE+9;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="U5s8/YW+";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F180D606A31A;
-	Thu, 10 Dec 2026 14:16:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88117606A31D;
+	Thu, 10 Dec 2026 14:16:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ao9flE+9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DA8B1F0092B;
-	Thu, 10 Dec 2026 14:16:25 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=U5s8/YW+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D74201F0092B;
+	Thu, 10 Dec 2026 14:16:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912186;
-	bh=ItBj5zS3RoBFdHLYo+nqfv5jEygycR/mqmunkGhHUVc=;
+	s=korg; t=1796912189;
+	bh=GEF1nsB7MY4vpdBMxb8fKYzMavdFnVtsC8hhYtEY7n0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ao9flE+9hQfnlM3CZDZjC5i4dz663uOVW9pAk4g6LhBx8DwHIPQTYPy3F3+FGMgEl
-	 nKpgZ7IzSCeljaFc7KaymIN3Z3uGbV5veNVkPwgquLCrEz4/Q5vl5nPDluy0yO5lW3
-	 I6fyRLlp1adL1dWoTWfZNYKF2dbny5y5YV6MC2iA=
+	b=U5s8/YW+YI6I6QbcgdQ1wzsSJGMHh0SAabwYg3fftbaZt8MzJFle2DB1Jf4Vi7bgD
+	 P7KYXYGoT5xjzePDhxtSZiw/PXiOKRYznaEk5kwWkz9zavMWvkngrfoH0uOKhUYbCN
+	 gZJsr8AK4NxPd6K5rHexTPtu56vaIg5C7nANFogM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	FUJITA Tomonori <fujita.tomonori@gmail.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Willem de Bruijn <willemb@google.com>,
+	=?UTF-8?q?Cl=C3=A9ment=20Le=20Goffic?= <clegoffic@baylibre.com>,
+	Cristian Marussi <cristian.marussi@arm.com>,
+	Linus Walleij <linusw@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 223/588] net: tn40xx: terminate the PHY software node property array
-Date: Thu, 10 Dec 2026 14:34:55 +0100
-Message-ID: <20261210134037.830408793@linuxfoundation.org>
+Subject: [PATCH 6.18 187/588] pinctrl: scmi: send the drive strength in microamperes
+Date: Thu, 10 Dec 2026 14:34:19 +0100
+Message-ID: <20261210134036.927393460@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -63,99 +63,128 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: FUJITA Tomonori <fujita.tomonori@gmail.com>
+From: Clément Le Goffic <clegoffic@baylibre.com>
 
-[ Upstream commit 274e154322b0c09a986a20f5932151be15c90702 ]
+[ Upstream commit cc2f90768e971bcc3a3445201cf6a55d761c8e09 ]
 
-The PHY software node uses phy_props[] as its property array. The array
-has three entries and no empty entry at the end. Property lookups walk
-the array until they find an entry with a NULL name, so they read past
-the end of phy_props[].
+SCMI gives the drive strength in microamperes, but
+PIN_CONFIG_DRIVE_STRENGTH is in milliamperes and was sent unchanged.
+Convert it on set and on get. It is the only unit that differs: the
+debounce is in microseconds and the pull resistances in ohms on both
+sides, and every other value is a flag or implementation defined.
 
-This happens on every probe of a TN9510 card. When the AQR105 PHY is
-registered, mdio_device_register_reset() looks up "reset-gpios" and
-"reset-assert-us", and the PHY node has neither of them.
-
-On 32-bit kernels, the walk reads napi.weight in struct tn40_priv as a
-name pointer. napi.weight is 64 at this point, so strcmp()
-dereferences address 0x40 and the kernel crashes.
-
-On 64-bit kernels, there is no crash only because of the struct
-layout: the NULL entry at the end of group[] happens to be at the
-offset of a name field, so the walk stops there.
-
-All the properties are constant. Define them in a static const array
-with an empty entry at the end, which is the usual way to define
-software node properties.
-
-Found by code inspection. The 32-bit crash was reproduced in QEMU with
-a test module that sets up the software nodes in struct tn40_priv in
-the same way as the driver. The fix was tested on a TN9510 card on
-x86_64.
-
-Fixes: 25b6a6d29d40 ("net: tn40xx: create swnode for mdio and aqr105 phy and add to mdiobus")
-Signed-off-by: FUJITA Tomonori <fujita.tomonori@gmail.com>
-Reviewed-by: Andrew Lunn <andrew@lunn.ch>
-Link: https://patch.msgid.link/20261124072646.3438910-1-tomo@flapping.org
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Fixes: eb524cb651b7 ("pinctrl: Implementation of the generic scmi-pinctrl driver")
+Signed-off-by: Clément Le Goffic <clegoffic@baylibre.com>
+Reviewed-by: Cristian Marussi <cristian.marussi@arm.com>
+Signed-off-by: Linus Walleij <linusw@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/tehuti/tn40.h      |  1 -
- drivers/net/ethernet/tehuti/tn40_mdio.c | 14 ++++++++------
- 2 files changed, 8 insertions(+), 7 deletions(-)
+ drivers/pinctrl/pinctrl-scmi.c | 29 +++++++++++++++++++++++------
+ 1 file changed, 23 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/net/ethernet/tehuti/tn40.h b/drivers/net/ethernet/tehuti/tn40.h
-index 25da8686d4691..73c81cb3e23e8 100644
---- a/drivers/net/ethernet/tehuti/tn40.h
-+++ b/drivers/net/ethernet/tehuti/tn40.h
-@@ -127,7 +127,6 @@ enum tn40_swnodes {
- struct tn40_nodes {
- 	char phy_name[32];
- 	char mdio_name[32];
--	struct property_entry phy_props[3];
- 	struct software_node swnodes[SWNODE_MAX];
- 	const struct software_node *group[SWNODE_MAX + 1];
- };
-diff --git a/drivers/net/ethernet/tehuti/tn40_mdio.c b/drivers/net/ethernet/tehuti/tn40_mdio.c
-index fb1a4a2e4dbc5..c6139f92c23e2 100644
---- a/drivers/net/ethernet/tehuti/tn40_mdio.c
-+++ b/drivers/net/ethernet/tehuti/tn40_mdio.c
-@@ -113,6 +113,13 @@ static int tn40_mdio_write_c45(struct mii_bus *mii_bus, int addr, int devnum,
- 	return  tn40_mdio_write(mii_bus->priv, addr, devnum, regnum, val);
+diff --git a/drivers/pinctrl/pinctrl-scmi.c b/drivers/pinctrl/pinctrl-scmi.c
+index a98ebf9ed10bd..e22fdb50d445d 100644
+--- a/drivers/pinctrl/pinctrl-scmi.c
++++ b/drivers/pinctrl/pinctrl-scmi.c
+@@ -15,6 +15,7 @@
+ #include <linux/scmi_protocol.h>
+ #include <linux/slab.h>
+ #include <linux/types.h>
++#include <linux/units.h>
+ 
+ #include <linux/pinctrl/machine.h>
+ #include <linux/pinctrl/pinconf.h>
+@@ -275,6 +276,15 @@ static int pinctrl_scmi_map_pinconf_type(enum pin_config_param param,
+ 	return 0;
  }
  
-+static const struct property_entry tn40_phy_props[] = {
-+	PROPERTY_ENTRY_STRING("compatible", "ethernet-phy-id03a1.b4a3"),
-+	PROPERTY_ENTRY_U32("reg", 1),
-+	PROPERTY_ENTRY_STRING("firmware-name", AQR105_FIRMWARE),
-+	{ }
-+};
++static u32 pinctrl_scmi_map_pinconf_arg_get(enum pin_config_param param,
++					    u32 value)
++{
++	if (param == PIN_CONFIG_DRIVE_STRENGTH)
++		return value / MILLI;
 +
- /* registers an mdio node and an aqr105 PHY at address 1
-  * tn40_mdio-%id {
-  *	ethernet-phy@1 {
-@@ -139,14 +146,9 @@ static int tn40_swnodes_register(struct tn40_priv *priv)
++	return value;
++}
++
+ static int pinctrl_scmi_map_pinconf_type_get(enum pin_config_param param,
+ 					     enum scmi_pinctrl_conf_type *type)
+ {
+@@ -287,13 +297,17 @@ static int pinctrl_scmi_map_pinconf_type_get(enum pin_config_param param,
+ }
  
- 	swnodes[SWNODE_MDIO] = NODE_PROP(nodes->mdio_name, NULL);
+ static int pinctrl_scmi_map_pinconf_type_set(enum pin_config_param param,
+-					     enum scmi_pinctrl_conf_type *type)
++					     enum scmi_pinctrl_conf_type *type,
++					     u32 *arg)
+ {
+ 	if (param == PIN_CONFIG_LEVEL) {
+ 		*type = SCMI_PIN_OUTPUT_VALUE;
+ 		return 0;
+ 	}
  
--	nodes->phy_props[0] = PROPERTY_ENTRY_STRING("compatible",
--						    "ethernet-phy-id03a1.b4a3");
--	nodes->phy_props[1] = PROPERTY_ENTRY_U32("reg", 1);
--	nodes->phy_props[2] = PROPERTY_ENTRY_STRING("firmware-name",
--						    AQR105_FIRMWARE);
- 	swnodes[SWNODE_PHY] = NODE_PAR_PROP(nodes->phy_name,
- 					    &swnodes[SWNODE_MDIO],
--					    nodes->phy_props);
-+					    tn40_phy_props);
++	if (param == PIN_CONFIG_DRIVE_STRENGTH)
++		*arg *= MILLI;
++
+ 	return pinctrl_scmi_map_pinconf_type(param, type);
+ }
  
- 	nodes->group[SWNODE_PHY] = &swnodes[SWNODE_PHY];
- 	nodes->group[SWNODE_MDIO] = &swnodes[SWNODE_MDIO];
+@@ -323,6 +337,7 @@ static int pinctrl_scmi_pinconf_get(struct pinctrl_dev *pctldev,
+ 	if (ret)
+ 		return ret;
+ 
++	config_value = pinctrl_scmi_map_pinconf_arg_get(config_type, config_value);
+ 	*config = pinconf_to_config_packed(config_type, config_value);
+ 
+ 	return 0;
+@@ -387,12 +402,13 @@ static int pinctrl_scmi_pinconf_set(struct pinctrl_dev *pctldev,
+ 		param = pinconf_to_config_param(configs[i]);
+ 		if (param == PIN_CONFIG_PERSIST_STATE)
+ 			continue;
+-		ret = pinctrl_scmi_map_pinconf_type_set(param, &p_config_type[cnt]);
++		p_config_value[cnt] = pinconf_to_config_argument(configs[i]);
++		ret = pinctrl_scmi_map_pinconf_type_set(param, &p_config_type[cnt],
++							&p_config_value[cnt]);
+ 		if (ret) {
+ 			dev_err(pmx->dev, "Error map pinconf_type %d\n", ret);
+ 			goto free_config;
+ 		}
+-		p_config_value[cnt] = pinconf_to_config_argument(configs[i]);
+ 		cnt++;
+ 	}
+ 
+@@ -430,13 +446,13 @@ static int pinctrl_scmi_pinconf_group_set(struct pinctrl_dev *pctldev,
+ 
+ 	for (i = 0; i < num_configs; i++) {
+ 		param = pinconf_to_config_param(configs[i]);
+-		ret = pinctrl_scmi_map_pinconf_type_set(param, &p_config_type[i]);
++		p_config_value[i] = pinconf_to_config_argument(configs[i]);
++		ret = pinctrl_scmi_map_pinconf_type_set(param, &p_config_type[i],
++							&p_config_value[i]);
+ 		if (ret) {
+ 			dev_err(pmx->dev, "Error map pinconf_type %d\n", ret);
+ 			goto free_config;
+ 		}
+-
+-		p_config_value[i] = pinconf_to_config_argument(configs[i]);
+ 	}
+ 
+ 	ret = pinctrl_ops->settings_conf(pmx->ph, group, GROUP_TYPE,
+@@ -479,6 +495,7 @@ static int pinctrl_scmi_pinconf_group_get(struct pinctrl_dev *pctldev,
+ 	if (ret)
+ 		return ret;
+ 
++	config_value = pinctrl_scmi_map_pinconf_arg_get(config_type, config_value);
+ 	*config = pinconf_to_config_packed(config_type, config_value);
+ 
+ 	return 0;
 -- 
 2.53.0
 
