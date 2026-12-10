@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912080;
-	b=LH2IxHpF32ygL7lfmaqL+lVVzMSqUdKL+KmNPwGRRp/tQORyuoDf5SiQ3dcmfA5cQN6W
-	 7ja9G5LzyAsqrdiL0BzriaLMZg5kPKGhYtLugNTqb2+J4K3nvds+5O+4JA9AdBFHo74Xk
-	 VPXECvRD8DSpdByBX/ZVQPxiMAM85KQo+rNSBLyfCCSU9akYjTgvx+g0gQi5+NJ1tKWso
-	 6BzpiwdaOVgJflWuoKRrtmhQs9a2Py6siw5AJ5U5rAMq1vKPi7Ik/tx6WWDYrWG947G2I
-	 kLQ9AKULi8XRKUjTAdGCEigAreIlbWSA8/2SRI303fQUcDIC8FvmN9TI12sIjX64Vog==
+	t=1796912083;
+	b=lxHwrNKENRs7r1mIW8iF4SrK0sHJwvJqui4W/wvwWFBzvG0VFTJK9OXet9anZH7e0H1P
+	 0oIDvEKVtterfbHyhf6mVCh9KfOah9ArOEPQOdG1nCK9BkMln48angVEROyWU+dkN6j0V
+	 dVaPl9pCRacjrvqOM6K0PYW/uu7cQu3TihlbkiTzHbz+YxeclEZzBLOrnCeeryCpedGj3
+	 8wZkOTAUWwk3DJ6AvPDYeaZ1U6rf74SNYHfOnUO8WDQbGsGW53r16eokMkdT08vdTy1Xd
+	 WLQceaKy2jMQ4TxXyVpFQ8tl++ulwbonYKDr7s1QDcEpkxp0TJsvHqN4NuXnP2dp0Xw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912080;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912083;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=P7FbQFEnzEGud0/UDx6lpCsl0HuX22T8Nyrzpiox85g=;
-	b=AMb/rxOKcfKnOF0hS+uPJD3uKHoSOm6scMTQDTE2BPocTrAY+XHgOsBoEM0tS44wIPV0
-	 4fFUDaUTMRYtbmd7BmRak2U5FuLB0KmilklHoBvNZNi357vhMzE3AJEPIhbbTIVTjnvwO
-	 Go7pCU2XhQenbu8pStgL+uUFCewgZ6z6dpSBY2HcctgD2foDZriH/lHTTk8jyHwUOlMcT
-	 3yKXlSougUSSct768hDS6k/vCdwe3U6FlXrYZQzINT6gBYlcr890KP0i159fsa5MTkCqB
-	 u3VdG+9lobkrYsmFxXAngR2ZXUtj2VZqY1AIobHbdFLbHiqxHCVhYz+E9wmwKgh24rQ==
+	bh=PIUvfbm9biATvmdc4UVxo5miBfHTpaQX5NWJd1XpPEY=;
+	b=PW/Gus7v8yC1uXwQ44dKP3LRpNi46WRwB+mM4cRhSt4bKyVBFDKK5o9gwL9GDZ92aYku
+	 z5Vc1UZli/guiNYRozbWjfr+ZqQcQ7VDHB1TY5EJkeK4rHUdQVFKmMJNOkk8TUoP2WhJg
+	 w+zvHqXNIzQUAzNz6swrsRJIp/rMoeK0XH+994ZPJOpnrSFcFnxSVJugiwDGarJvt1x92
+	 j0KaaqtXu+18Te5H82JHbagmIMfFCAGEDCd5bnGB5i/qahjv2ziRloKnwtrV+Fl7KMp6z
+	 jYQOmw+qAc/62EH8ceQ0ZY6X51tBqmFHc8BbNpJxg9VaVpFmZx/zhFGQkDQDdBcQG0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jq6OMsGZ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rTadDW+3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E7AE606A31A;
-	Thu, 10 Dec 2026 14:14:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91E2E606A31D;
+	Thu, 10 Dec 2026 14:14:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jq6OMsGZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0F231F0092B;
-	Thu, 10 Dec 2026 14:14:39 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rTadDW+3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A39BC1F00936;
+	Thu, 10 Dec 2026 14:14:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912080;
-	bh=P7FbQFEnzEGud0/UDx6lpCsl0HuX22T8Nyrzpiox85g=;
+	s=korg; t=1796912083;
+	bh=PIUvfbm9biATvmdc4UVxo5miBfHTpaQX5NWJd1XpPEY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jq6OMsGZhZy/wem+2wrF9VP5x41HUpiCoQne7VYGFY4T5YBix1RyO19ze8Kxu7iEn
-	 +83Wj97A6KRTM6GN33m4vppVUFCx4Mhm4i7v7Rkmhm6ttdHPQnRghWXpwH4ne/CuAX
-	 ncLk04ETInnwQBO6FyznP4tLwPOZvUte9yiYIS+Q=
+	b=rTadDW+3L5rLCM7jGbkqIPxZ1j3HgF2pj3Z2U4dTdc1TvcXJOyIUp3gxmDWA20kR7
+	 8MMct481dIWIlljCtTWZ2ZRPzS5BpPiQ3XFMc22rGWPR+LUQoXI6AchIKio2VYvbP+
+	 X0wX9b9s9oW4b+Z0AKztkQ4t/wvwuylh9/cRWQTw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Baek Kyu, Kim" <pocj8ur4in@gmail.com>,
+	syzbot+622de7e1f18a30fc404a@syzkaller.appspotmail.com,
+	Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>,
 	Steffen Klassert <steffen.klassert@secunet.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 148/588] xfrm: espintcp: read the socket error queue for MSG_ERRQUEUE
-Date: Thu, 10 Dec 2026 14:33:40 +0100
-Message-ID: <20261210134035.901183749@linuxfoundation.org>
+Subject: [PATCH 6.18 149/588] xfrm: iptfs: force a dst reference before queueing an skb
+Date: Thu, 10 Dec 2026 14:33:41 +0100
+Message-ID: <20261210134035.927365040@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -68,41 +69,64 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Baek Kyu, Kim <pocj8ur4in@gmail.com>
+From: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
 
-[ Upstream commit d60bd31718cd22e24c1deb9666adaef3343bdb9f ]
+[ Upstream commit b88c75488ecc768acadb14e980bbfa087b1dbf38 ]
 
-An ESP-in-TCP socket can have a TX timestamp queued and report POLLERR,
-but recvmsg(MSG_ERRQUEUE) returns EAGAIN because espintcp_recvmsg()
-reads the IKE queue instead. If an IKE message is pending, the same call
-consumes that message as though it were an error-queue result.
+iptfs_output_collect() is the dst->output hook and runs under the
+caller's RCU read lock. It queues the skb and sends it later from the
+iptfs hrtimer. The skb may still carry a noref dst, e.g. one set by
+__ip_queue_xmit() via skb_dst_set_noref(). Once the RCU section ends,
+nothing keeps that dst alive.
 
-Handle MSG_ERRQUEUE through inet_recv_error() before reading the IKE
-queue. This exposes queued error metadata and leaves IKE messages for
-normal receive calls.
+When the timer fires, xfrm_output_one() calls skb_dst_force() outside
+any RCU section:
 
-Fixes: e27cca96cd68 ("xfrm: add espintcp (RFC 8229)")
-Signed-off-by: Baek Kyu, Kim <pocj8ur4in@gmail.com>
+  WARNING: include/net/dst.h:326 at xfrm_output_resume+0x41d9/0x64e0
+  Call Trace:
+   xfrm_output_one net/xfrm/xfrm_output.c:549 [inline]
+   xfrm_output_resume+0x41d9/0x64e0 net/xfrm/xfrm_output.c:597
+   iptfs_output_queued net/xfrm/xfrm_iptfs.c:2325 [inline]
+   iptfs_delay_timer+0x3803/0x4310 net/xfrm/xfrm_iptfs.c:2362
+   __run_hrtimer kernel/time/hrtimer.c [inline]
+   __hrtimer_run_queues+0x3bc/0xa10 kernel/time/hrtimer.c
+   hrtimer_run_softirq+0x1e3/0x2e0 kernel/time/hrtimer.c:2153
+   handle_softirqs+0x265/0x8d0 kernel/softirq.c:669
+
+The warning also means the queued skb may point to a dst that has
+already been freed.
+
+Take a reference with skb_dst_force() while still under RCU, as other
+deferred xmit paths do, and drop the skb if its dst is already gone.
+
+Fixes: 0e4fbf013fa5 ("xfrm: iptfs: add user packet (tunnel ingress) handling")
+Reported-by: syzbot+622de7e1f18a30fc404a@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=622de7e1f18a30fc404a
+Signed-off-by: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
 Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/xfrm/espintcp.c | 3 +++
- 1 file changed, 3 insertions(+)
+ net/xfrm/xfrm_iptfs.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/net/xfrm/espintcp.c b/net/xfrm/espintcp.c
-index e36a637b4ce76..29bd555b0e5e4 100644
---- a/net/xfrm/espintcp.c
-+++ b/net/xfrm/espintcp.c
-@@ -151,6 +151,9 @@ static int espintcp_recvmsg(struct sock *sk, struct msghdr *msg, size_t len,
- 	int copied;
- 	int off = 0;
+diff --git a/net/xfrm/xfrm_iptfs.c b/net/xfrm/xfrm_iptfs.c
+index 9a539618cb8fd..53a0c680e7085 100644
+--- a/net/xfrm/xfrm_iptfs.c
++++ b/net/xfrm/xfrm_iptfs.c
+@@ -1915,6 +1915,13 @@ static int iptfs_output_collect(struct net *net, struct sock *sk, struct sk_buff
+ 			continue;
+ 		}
  
-+	if (unlikely(flags & MSG_ERRQUEUE))
-+		return inet_recv_error(sk, msg, len);
++		/* The queued skb outlives our RCU section, so pin its dst. */
++		if (!skb_dst_force(skb)) {
++			XFRM_INC_STATS(net, LINUX_MIB_XFRMOUTERROR);
++			kfree_skb(skb);
++			continue;
++		}
 +
- 	skb = __skb_recv_datagram(sk, &ctx->ike_queue, flags, &off, &err);
- 	if (!skb) {
- 		if (err == -EAGAIN && sk->sk_shutdown & RCV_SHUTDOWN)
+ 		/* Enqueue to send in tunnel */
+ 		ok = iptfs_enqueue(xtfs, skb);
+ 		if (!ok)
 -- 
 2.53.0
 
