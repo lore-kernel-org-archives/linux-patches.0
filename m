@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915074;
-	b=nsiV/PLTynykmYEEZEOI8p2APF5m9vUyF17ENenVuKmnrJOHoWPaFLMisJWJMICRw6M2
-	 GaRirQ5xY1XUKDzDUv6eEyrwH4T1ccK8FG9Y5ohYGrx1qMgAJOuh9dJn4LGpUgHCLt6Xu
-	 5Tl5tcKBBoQNKgsErV/B36ae1TZYiJGsOMeKzOEddzXjWdKJ5292D5XnnFXaqeMNo3gTV
-	 Y+3d2h8GY5NVif/6pMSvxoLPCj2UvCE+LOFnpKcADDInhLRsq1v+VL2rrNHG7xr8NGHES
-	 9+5aPyc6VqKYvk/pOUkPLo0AWF089dSgxGI6XXyr9r3Qhf/IgJKaQGEs41e9jX/wdrQ==
+	t=1796915077;
+	b=wzo0d+miilu2Ev+7Dft57/d2j+JQVzVDLnywxJhKDqRqnRqI2loyzI18dlKGldesbwVf
+	 aMRndo73z12GMTgWnQTA88CIJigqnySJ6OxcnyK4gJsWWgUnrv8vlhkBYFcYpzjYJqKrM
+	 sNqW7o7fzug3kp6vCz4Iu/k7psw1E6RdvHDcsTwzhmUS8nT3zZy5SYz0hLXhs+5ns5CYk
+	 rxfxUE2dxHSqdnIFz+d+yLaz8qRGiBxIEI7YUgusoSEZ2AK9eZ5hqNz8k9jfJh7uKnmUs
+	 nsM2TQRYd7rLJ81N1EqS/icHQwavXsNbmK+NTI/yWRxdIN2yngwZay0cIoYTqYI9BBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915074;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915077;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=1Wuft7dbkVVWO3JM2YF93lP38QPp8OcViHGS044uleA=;
-	b=YP08GfWnCqxIf4fJdLApPHPlrKYM/W2xtdHQsUzKop5K8Idr0VpowgYUv3SUEgYk7NdP
-	 YCFi51keTNLTR6nXjA7JCXL9ahe995ufeRuMJSNgSujoheuohAVaQ58249I9AAgcpv+A+
-	 50n7Ip2aa0gGEcLEBG2N0KH6YJUhgdBtxW5G0jOZsfhgtsOwzzxpnh3UaLaL71kiaCTrL
-	 2a0pgpo0E94w99ZL7jnAeTFaPAVWEM9fjJFHdCrGaIPGlnA7rZny1YkuTtXkAyP3duMrU
-	 SDS/pw4K/jR2NMBklvzJwDFAQAHV8W/PvG7BBehzBzmbWq/y4GpCV3EWLeO2TStWemw==
+	bh=5gNzGcmhWnIYCRaoebQ5/hr/ISI5sqJ6kPwTFl4pCmk=;
+	b=M48TZeThsIaFHoMFSdOI6hxw9wYP+gmb//xYaAskfRcXa4bh+OFZEa+vnDoQd+/JdCZf
+	 G+EB4f75DoRoRYPfIgF4VEaIm7WRARd33ONXL3fYUrjlq0mE0I6hrmdVuR9IhTA+aT6ji
+	 ZnrnAvIVNuoNxKbLcVvL3AonGkaUe8fOJqqarzw4KJDYVfQCo3cuCRl0LQeaeGBjfDrEj
+	 h/5gcLorM3cDWrCJSCHG6c2EPb+eLGfRvYH076Er6fKDhkQZ/Mom4H8yni2XEz+i4eH8w
+	 9NHmOmc0l9rL+M53ZNHZAOjh7tPNz7cQpnj6QNsOx57TqrXJvr28O7DkSyKNmj3lVHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=roX272JM;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Jyp4N5t1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 833E0606A31A;
-	Thu, 10 Dec 2026 15:04:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62DE7606A31A;
+	Thu, 10 Dec 2026 15:04:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=roX272JM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1C121F0092B;
-	Thu, 10 Dec 2026 15:04:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Jyp4N5t1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AEDDB1F0092B;
+	Thu, 10 Dec 2026 15:04:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915074;
-	bh=1Wuft7dbkVVWO3JM2YF93lP38QPp8OcViHGS044uleA=;
+	s=korg; t=1796915077;
+	bh=5gNzGcmhWnIYCRaoebQ5/hr/ISI5sqJ6kPwTFl4pCmk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=roX272JMnIpAOLapLeXSfRf+69KohB0phfDiJAyaI5CLWCRcnr8oKdXJhK1PfUY0I
-	 QX83ObS7kIoQYyzv8qHbLywnS+jkc1BaYoLHkLmzulo6nGMF3LD0xJ808RpLBoC2+2
-	 RddUC8xF4pviJ59HFirfMzB23bcaNSqWpb55JzK4=
+	b=Jyp4N5t1dgNndFFv+7W6DzFMbOavFcZyR3GW77qw6cihr9GEBNZw2qMSNuE3MQrPi
+	 UAQ0SrpTlL24YHNSqW5Sy7ulWGbbljsON6ssQUhEWIJkJoFMy7IzI91sqMuWOgiHVW
+	 Vmzj7WtAQ4mSy9iN/e/x5N89okGtUruTJn5SP5Vs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Andrey Misiurov <andrey.misyrov@gmail.com>,
+	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 494/592] Input: elan_i2c - release firmware on the too-small error path
-Date: Thu, 10 Dec 2026 14:39:25 +0100
-Message-ID: <20261210134044.780729425@linuxfoundation.org>
+Subject: [PATCH 6.12 495/592] usb: gadget: f_tcm: Track BOT command kref
+Date: Thu, 10 Dec 2026 14:39:26 +0100
+Message-ID: <20261210134044.803746439@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -67,53 +67,44 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Andrey Misiurov <andrey.misyrov@gmail.com>
+From: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
 
-The 6.12.y backport of upstream 76b0d0baa9ae, commit 3b37190ad3de
-("Input: elan_i2c - validate firmware size before use"), returns
--EBADF when the firmware file is too small. Upstream that is fine: fw
-is declared with __free(firmware), so it is released on every exit.
-On 6.12.y fw is a plain pointer, released only at out_release_fw, so
-each write to update_fw with a too-small firmware file leaks the
-struct firmware and its data buffer:
+[ Upstream commit de92fb3fc2bd20ac9ad267af4dfb075b8e792fbc ]
 
-  __kmem_cache_alloc_node+0x367/0x5e0
-  kmalloc_trace+0x36/0xa0
-  _request_firmware+0x2ad/0xa90
-  request_firmware+0x41/0x70
-  elan_sysfs_update_fw.cold+0x35/0xbf8 [elan_i2c]
-  dev_attr_store+0x42/0x90
-  sysfs_kf_write+0x114/0x180
-  kernfs_fop_write_iter+0x337/0x530
-  vfs_write+0x54e/0xbe0
-  ksys_write+0x116/0x270
-  do_syscall_64+0x88/0x160
-  entry_SYSCALL_64_after_hwframe+0x6e/0xd8
+Set TARGET_SCF_ACK_KREF flag and allow f_tcm to take the BOT command
+reference. A usb request may be canceled, the f_tcm knows this. Let it
+decides if the command should be freed. This is the same as how the UAS
+interface is done.
 
-Go to out_release_fw, like the other error paths after
-request_firmware().
-
-Fixes: 3b37190ad3de ("Input: elan_i2c - validate firmware size before use")
-Signed-off-by: Andrey Misiurov <andrey.misyrov@gmail.com>
+Signed-off-by: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
+Link: https://lore.kernel.org/r/e791c639e91b5d91a8787f5d6902e8c58f1dc172.1733876548.git.Thinh.Nguyen@synopsys.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/input/mouse/elan_i2c_core.c | 3 ++-
+ drivers/usb/gadget/function/f_tcm.c | 3 ++-
  1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/input/mouse/elan_i2c_core.c b/drivers/input/mouse/elan_i2c_core.c
-index 57132c2e4877e..34693dcb84b58 100644
---- a/drivers/input/mouse/elan_i2c_core.c
-+++ b/drivers/input/mouse/elan_i2c_core.c
-@@ -664,7 +664,8 @@ static ssize_t elan_sysfs_update_fw(struct device *dev,
+diff --git a/drivers/usb/gadget/function/f_tcm.c b/drivers/usb/gadget/function/f_tcm.c
+index 87860f6bbc043..3ab985a29f843 100644
+--- a/drivers/usb/gadget/function/f_tcm.c
++++ b/drivers/usb/gadget/function/f_tcm.c
+@@ -1162,6 +1162,7 @@ static void bot_cmd_work(struct work_struct *work)
+ 	struct se_cmd *se_cmd;
+ 	struct tcm_usbg_nexus *tv_nexus;
+ 	struct usbg_tpg *tpg;
++	int flags = TARGET_SCF_ACK_KREF;
+ 	int dir;
  
- 	if (fw->size < data->fw_signature_address + sizeof(signature)) {
- 		dev_err(dev, "firmware file too small\n");
--		return -EBADF;
-+		error = -EBADF;
-+		goto out_release_fw;
- 	}
+ 	se_cmd = &cmd->se_cmd;
+@@ -1186,7 +1187,7 @@ static void bot_cmd_work(struct work_struct *work)
  
- 	/* Firmware file must match signature data */
+ 	target_submit_cmd(se_cmd, tv_nexus->tvn_se_sess,
+ 			  cmd->cmd_buf, cmd->sense_iu.sense, cmd->unpacked_lun,
+-			  cmd->data_len, cmd->prio_attr, dir, 0);
++			  cmd->data_len, cmd->prio_attr, dir, flags);
+ 	return;
+ 
+ out:
 -- 
 2.53.0
 
