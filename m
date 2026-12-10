@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910400;
-	b=paq/qEfWSw6oPih772lWgn/G54/Ii4mbdzjNQtKO840wJPWMikuyjB4fIf2ObGp7TNLZ
-	 xT781C5YKq2dEpNK+8I+HOIZa+YI4eLkQAuJj4qrkYO7rLEf9m6ymJVep1Zhg/myr2ScJ
-	 yMzGmYdQX+7L+DOdgSHmDloqRO1Hj+mBj2QqoST0sHw5WJh97IR6qWwaRtia8wvG49rHm
-	 cjtylvsjtslNXItw9d+f4SHUQ1gjsboHbTCbJNJDGgjHql6lEv3zEa6xVq0QW9sJgU6Po
-	 Wg/9vD/Q0RyYElUsOzCtJwfU4JPpaXoQJG4ySiwRy1TO1aoFAX2FyN3kFYZaoZU/dpg==
+	t=1796910402;
+	b=l2GPuPOmBrYKJXpId8mm+y5TuOu2s5Hj7rZcQY8xi3POy9oRhAWGltpCqR9EhZviK1kK
+	 sZ9gIkiZEsHinh5N/+Z01Z/wL6ltouOmHlXhtVWvBG+eqb0AHYs/BvT7QWSRK+Js8K92G
+	 xY1nHgebFCjPkyYzSL7gNVv651O7EDRr6H10GvrfmvFqyVEKCaC1Z0IPrEgoKdSAsRHfx
+	 h+z9SC+SaY9bG4D1QklyMBthDzemBzbERo5escHBIEEN5YX8I+v2W3syY3M5vgFbbXKxn
+	 jYkKrklnrWW7KqzNQsSb6qU/FE98KIQ9TGAJOfLkuwA84Lk738851Us39JfR4wkLcyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910400;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910402;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=DaPlmNf/jKRSNyqcjq4PBhsos5dWed9BZB8OSLNdnJU=;
-	b=2fEkpB2aLUIGukB50L+SwOmw2oxZ+A9CKgKH95X1oCUZJHrIzaM/mUal+rCYlzQt0MWK
-	 LOvZc/tP76X2z/7DzKr/Z9w7gYscXgzkSO/KK9UJdKR4w7Su17CsGbciKm5woyJhroj4A
-	 gpI64LYe1Huc/IdzcNIBwTcV4qEO8Rmz6DyPLWEDrjegdnftzW+xR65UdE79y1IxF1VLr
-	 aZWRJBFVIRgvTvwBRiDsUDyNHyB48Dgw+JI9hnRHgyRw6PwoptmdMZE8JV+k9B5hw337P
-	 MMIgh8f60lK6CQvJ8fkzykJKsls6DqpluhxVVcj61KwlSNEhoBLPRly/iPFdRXJH86A==
+	bh=/6P5th8XK5bimBjfRb9t1LcHiGPth0a3jxhbwgXOiYA=;
+	b=GzKhUhsYFDf/UTqd+5dH8hD03y9vyd0m4phSrnurpcl4I3VXNOclzSAdueksbRTuvG4S
+	 OZsRH6DCx1ibpN0hffN/eGT3EsrFZE2NysySUMVvv5ek4Gpld4ChTVxXFO0Fwgr3tPCe+
+	 fasMBC9Ev+6ENqU3boJ2G3N2VG/JvE6VeAIoDe7K+OK+EfyoaSiJ9XB8M8MJOIteuUTS2
+	 JGyKSS04E5YkJZP5Bi0EgxjbPC/3IergGvOH6dl/dJnP/JdDJNM4zvLxetexbD8Kd2p2w
+	 LtvGEwim+yo+DcSy+iS1Cf7lNTaFuo+DsjMCaY8AMBvINtmhpOQcPrpknb+iUwtq6tA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bBixnNjS;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H5qTQahx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 196D4606A31A;
-	Thu, 10 Dec 2026 13:46:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1E4E606A31D;
+	Thu, 10 Dec 2026 13:46:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bBixnNjS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52BEA1F0092B;
-	Thu, 10 Dec 2026 13:46:39 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H5qTQahx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 22C0E1F0092B;
+	Thu, 10 Dec 2026 13:46:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910399;
-	bh=DaPlmNf/jKRSNyqcjq4PBhsos5dWed9BZB8OSLNdnJU=;
+	s=korg; t=1796910402;
+	bh=/6P5th8XK5bimBjfRb9t1LcHiGPth0a3jxhbwgXOiYA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bBixnNjSkkALHr0g4hAa7nhgbqzFqkFPZGEU91aKliAOm0H5MIBX4QlFb8+S5ro31
-	 kf2/128FtHXt0TiMZTRjH7okKUl/DFrugDGAIUzd4SVmp9GWh5qkOD8c/I02nWQ1rn
-	 irSYqKjiPC971o9iPwzj/nOO87fmHFpTL0yAPKn8=
+	b=H5qTQahx2vvCPNwnhHPas/ptD0r26zScds5qoZ1IxXkel9p8jcP4/Q9X8ViIREgI/
+	 YNbMdQEJ1oi2XJOMzfqwWBJloslU5HRH9hyu+WsGk36eM+M7r6gE9LH3AhV2CupNEy
+	 /WGJwAFc3xfwO7cjdnOjwUzg4wvEwS4TGaJzoBIw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Mason <mason@kernel.org>,
-	"Gregory Price (Meta)" <gourry@gourry.net>,
+	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
 	Zi Yan <ziy@nvidia.com>,
-	Chris Down <chris@chrisdown.name>,
+	"Kiryl Shutsemau (Meta)" <kas@kernel.org>,
 	"David Hildenbrand (Arm)" <david@kernel.org>
-Subject: [PATCH 7.3 099/509] mm/migrate: allocate destination folios before locking a batch
-Date: Thu, 10 Dec 2026 14:34:06 +0100
-Message-ID: <20261210134025.999029053@linuxfoundation.org>
+Subject: [PATCH 7.3 100/509] mm/mmu_gather: delay rmap removal on UP as well
+Date: Thu, 10 Dec 2026 14:34:07 +0100
+Message-ID: <20261210134026.023902957@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -72,302 +71,87 @@ Content-Transfer-Encoding: 8bit
 
 From: David Hildenbrand (Arm) <david@kernel.org>
 
-commit 51fdc28d34659c9a956ecdcc3554213d0ca34f99 upstream.
+commit 7260adf3a1225a9476f65b50162f0a37fd0831ae upstream.
 
-Allocating memory while holding folio locks is problematic, as we
-would require a NOFS scope to avoid deadlocks.
+Commit 5df397dec7c4 ("mm: delay page_remove_rmap() until after the TLB
+has been flushed") introduced delayed rmap removal of dirty pages until
+after the TLB flush, so writeback cannot clean a page that is still
+writable through a stale TLB entry.
 
-Migration locks folios and can end up triggering direct reclaim or
-compaction with __GFP_FS. For example, reclaim can evict an inode
-through the dcache shrinker, and wait in truncate_inode_pages_final()
-for a folio that we hold locked:
+It skips this on UP, because on UP there are no remote TLBs (single CPU)
+and because the PTL prevents preemption.
 
-    migrate_pages_batch()
-      migrate_folio_unmap(A)
-        folio_trylock(A)
-      migrate_folio_unmap(B)
-        get_new_folio()
-          try_to_free_pages()
-            super_cache_scan()
-              prune_dcache_sb()
-                iput_final()
-                  evict()
-                    truncate_inode_pages_final()
-                      folio_lock(A)
+The PTL prevents preemption while removing the rmap, but the local TLB
+flush is usually only performed after dropping the PTL.
 
-This example requires that nothing else holds a reference on the inode,
-and can be triggered most easily with FUSE, which evicts inodes on the
-last reference.
+Consequently, after dropping the PTL we could reschedule to another
+thread of the same mm, which does not flush the TLB. A kworker could
+then run into the original race with writeback: it cleans the folio,
+but the other thread can still modify it through the stale TLB entries,
+and these writes get lost.
 
-Allocating in a NOFS scope would be one option, but it would have rather
-bad side effects, such as direct compaction not migrating file folios
-and the OOM killer not being invoked.
+Fix it by simply not special-casing UP. Now, only architectures that
+select MMU_GATHER_NO_GATHER (s390) will skip delay_rmap handling.
 
-So let's fix it by allocating all destination folios of a batch before
-locking any source folio. Now, we no longer allocate destination folios
-while holding folio locks, which also avoids holding these locks during
-direct reclaim or compaction for these allocations: an improvement on
-its own.
-
-We keep the destination folio of a folio that we have to retry, instead
-of freeing it and allocating a new one. If we would have to allocate
-while already holding folio locks, which can happen when retrying a
-failed split for longterm pinning, we leave the folio to the synchronous
-fallback in migrate_pages_sync() instead, which migrates folios one by
-one.
-
-Note that nfs_migrate_folio() still writes back the folio while holding
-its lock in MIGRATE_SYNC mode, which allocates memory. This must be
-sorted out in NFS code independently.
-
-This has medium urgency.
-
-Fixes: 5dfab109d519 ("migrate_pages: batch _unmap and _move")
+Fixes: 5df397dec7c4 ("mm: delay page_remove_rmap() until after the TLB has been flushed")
 Cc: stable@vger.kernel.org
-Reported-by: Chris Mason <mason@kernel.org>
-Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
-Reviewed-by: Zi Yan <ziy@nvidia.com>
-Reviewed-by: Chris Down <chris@chrisdown.name>
-Link: https://patch.msgid.link/20261124-migrate_reclaim_deadlock-v2-2-03cc147e1e36@kernel.org
+Reported-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Closes: https://lore.kernel.org/r/avrxOt_GyXLXNqtR@gremlin
+Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Acked-by: Zi Yan <ziy@nvidia.com>
+Acked-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
+Link: https://patch.msgid.link/20261116-dirty_file_pmd-v2-1-571883053174@kernel.org
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- mm/migrate.c |  133 ++++++++++++++++++++++++++++++++++++++++++-----------------
- 1 file changed, 96 insertions(+), 37 deletions(-)
+ include/asm-generic/tlb.h |    6 +-----
+ mm/mmu_gather.c           |    2 --
+ 2 files changed, 1 insertion(+), 7 deletions(-)
 
---- a/mm/migrate.c
-+++ b/mm/migrate.c
-@@ -1231,25 +1231,15 @@ static void migrate_folio_done(struct fo
- }
+--- a/include/asm-generic/tlb.h
++++ b/include/asm-generic/tlb.h
+@@ -295,23 +295,19 @@ extern bool __tlb_remove_page_size(struc
+ bool __tlb_remove_folio_pages(struct mmu_gather *tlb, struct page *page,
+ 		unsigned int nr_pages, bool delay_rmap);
  
- /* Obtain the lock on page, remove all ptes. */
--static int migrate_folio_unmap(new_folio_t get_new_folio,
--		free_folio_t put_new_folio, unsigned long private,
--		struct folio *src, struct folio **dstp, enum migrate_mode mode,
--		struct list_head *ret)
-+static int migrate_folio_unmap(struct folio *src, struct folio *dst,
-+		enum migrate_mode mode, struct list_head *ret)
- {
--	struct folio *dst;
- 	int rc = -EAGAIN;
- 	int old_folio_state = 0;
- 	struct anon_vma *anon_vma = NULL;
- 	bool locked = false;
- 	bool dst_locked = false;
- 
--	dst = get_new_folio(src, private);
--	if (!dst)
--		return -ENOMEM;
--	*dstp = dst;
--
--	dst->migrate_info = 0;
--
- 	if (!folio_trylock(src)) {
- 		if (mode == MIGRATE_ASYNC)
- 			goto out;
-@@ -1375,7 +1365,8 @@ out:
- 
- 	migrate_folio_undo_src(src, old_folio_state & FOLIO_WAS_MAPPED,
- 			       anon_vma, locked, ret);
--	migrate_folio_undo_dst(dst, dst_locked, put_new_folio, private);
-+	if (dst_locked)
-+		folio_unlock(dst);
- 
- 	return rc;
- }
-@@ -1820,6 +1811,25 @@ static void migrate_folios_undo(struct l
- 	}
- }
- 
-+static void migrate_folio_free_dst(struct folio *dst,
-+		free_folio_t put_new_folio, unsigned long private)
-+{
-+	list_del(&dst->lru);
-+	dst->private = NULL;
-+	migrate_folio_undo_dst(dst, false, put_new_folio, private);
-+}
-+
-+static void migrate_folios_undo_unused(struct list_head *pending_folios,
-+		struct list_head *new_folios, free_folio_t put_new_folio,
-+		unsigned long private, struct list_head *from)
-+{
-+	struct folio *dst, *tmp;
-+
-+	list_for_each_entry_safe(dst, tmp, new_folios, lru)
-+		migrate_folio_free_dst(dst, put_new_folio, private);
-+	list_splice(pending_folios, from);
-+}
-+
+-#ifdef CONFIG_SMP
  /*
-  * migrate_pages_batch() first unmaps folios in the from list as many as
-  * possible, then move the unmapped folios.
-@@ -1842,8 +1852,10 @@ static int migrate_pages_batch(struct li
- 	int pass = 0;
- 	bool is_thp = false;
- 	bool is_large = false;
--	struct folio *folio, *folio2, *dst = NULL;
-+	struct folio *folio, *dst, *tmp;
- 	int rc, rc_saved = 0, nr_pages;
-+	LIST_HEAD(pending_folios);
-+	LIST_HEAD(new_folios);
- 	LIST_HEAD(unmap_folios);
- 	LIST_HEAD(dst_folios);
- 	bool nosplit = (reason == MR_NUMA_MISPLACED);
-@@ -1856,7 +1868,13 @@ static int migrate_pages_batch(struct li
- 		thp_retry = 0;
- 		nr_retry_pages = 0;
+  * This both sets 'delayed_rmap', and returns true. It would be an inline
+  * function, except we define it before the 'struct mmu_gather'.
+  */
+ #define tlb_delay_rmap(tlb) (((tlb)->delayed_rmap = 1), true)
+ extern void tlb_flush_rmaps(struct mmu_gather *tlb, struct vm_area_struct *vma);
+-#endif
  
--		list_for_each_entry_safe(folio, folio2, from, lru) {
-+		/*
-+		 * Prepare the source folios, and allocate the destination
-+		 * folios before locking any source folio. We must be careful
-+		 * when allocating memory while holding folio locks, so just
-+		 * avoid it.
-+		 */
-+		list_for_each_entry_safe(folio, tmp, from, lru) {
- 			is_large = folio_test_large(folio);
- 			is_thp = folio_test_pmd_mappable(folio);
- 			nr_pages = folio_nr_pages(folio);
-@@ -1936,21 +1954,24 @@ static int migrate_pages_batch(struct li
- 				continue;
- 			}
+ #endif
  
--			rc = migrate_folio_unmap(get_new_folio, put_new_folio,
--					private, folio, &dst, mode, ret_folios);
- 			/*
--			 * The rules are:
--			 *	0: folio will be put on unmap_folios list,
--			 *	   dst folio put on dst_folios list
--			 *	-EAGAIN: stay on the from list
--			 *	-ENOMEM: stay on the from list
--			 *	Other errno: put on ret_folios list
-+			 * Don't allocate while holding folio locks, but leave
-+			 * the folio to the one-by-one fallback in
-+			 * migrate_pages_sync().
- 			 */
--			switch(rc) {
--			case -ENOMEM:
-+			if (!list_empty(&unmap_folios)) {
-+				retry++;
-+				thp_retry += is_thp;
-+				nr_retry_pages += nr_pages;
-+				continue;
-+			}
-+
-+			dst = get_new_folio(folio, private);
-+			if (!dst) {
- 				/*
- 				 * When memory is low, don't bother to try to migrate
--				 * other folios, move unmapped folios, then exit.
-+				 * other folios, migrate the folios that we have
-+				 * destination folios for, then exit.
- 				 */
- 				nr_failed++;
- 				stats->nr_thp_failed += is_thp;
-@@ -1961,7 +1982,7 @@ static int migrate_pages_batch(struct li
- 					if (!ret) {
- 						stats->nr_thp_split += is_thp;
- 						stats->nr_split++;
--						break;
-+						continue;
- 					} else if (reason == MR_LONGTERM_PIN &&
- 						   ret == -EAGAIN) {
- 						/*
-@@ -1974,18 +1995,42 @@ static int migrate_pages_batch(struct li
- 						/* Undo duplicated failure counting. */
- 						nr_failed--;
- 						stats->nr_thp_failed -= is_thp;
--						break;
-+						continue;
- 					}
- 				}
- 
--				stats->nr_failed_pages += nr_pages + nr_retry_pages;
--				/* nr_failed isn't updated for not used */
--				stats->nr_thp_failed += thp_retry;
--				rc_saved = rc;
--				if (list_empty(&unmap_folios))
--					goto out;
--				else
--					goto move;
-+				stats->nr_failed_pages += nr_pages;
-+				rc_saved = -ENOMEM;
-+				break;
-+			}
-+			/* Remember the source folio until we unmap it. */
-+			dst->private = folio;
-+			list_move_tail(&folio->lru, &pending_folios);
-+			list_add_tail(&dst->lru, &new_folios);
-+		}
-+
-+		/*
-+		 * Lock and unmap the source folios. Each destination folio
-+		 * remembers its source folio in ->private, so walk the
-+		 * destination folios.
-+		 */
-+		list_for_each_entry_safe(dst, tmp, &new_folios, lru) {
-+			folio = dst->private;
-+			is_thp = folio_test_pmd_mappable(folio);
-+			nr_pages = folio_nr_pages(folio);
-+
-+			cond_resched_tasks_rcu_qs();
-+
-+			rc = migrate_folio_unmap(folio, dst, mode, ret_folios);
-+			/*
-+			 * The rules are:
-+			 *	0: folio will be put on unmap_folios list,
-+			 *	   dst folio put on dst_folios list
-+			 *	-EAGAIN: stay on the pending_folios list,
-+			 *		 keep dst
-+			 *	Other errno: put on ret_folios list, free dst
-+			 */
-+			switch (rc) {
- 			case -EAGAIN:
- 				retry++;
- 				thp_retry += is_thp;
-@@ -1993,7 +2038,7 @@ static int migrate_pages_batch(struct li
- 				break;
- 			case 0:
- 				list_move_tail(&folio->lru, &unmap_folios);
--				list_add_tail(&dst->lru, &dst_folios);
-+				list_move_tail(&dst->lru, &dst_folios);
- 				break;
- 			default:
- 				/*
-@@ -2002,12 +2047,24 @@ static int migrate_pages_batch(struct li
- 				 * removed from migration folio list and not
- 				 * retried in the next outer loop.
- 				 */
-+				migrate_folio_free_dst(dst, put_new_folio,
-+						       private);
- 				nr_failed++;
- 				stats->nr_thp_failed += is_thp;
- 				stats->nr_failed_pages += nr_pages;
- 				break;
- 			}
- 		}
-+
-+		if (rc_saved) {
-+			stats->nr_failed_pages += nr_retry_pages;
-+			/* We return rc_saved, so don't update nr_failed. */
-+			stats->nr_thp_failed += thp_retry;
-+			rc = rc_saved;
-+			if (list_empty(&unmap_folios))
-+				goto out;
-+			goto move;
-+		}
- 	}
- 	nr_failed += retry;
- 	stats->nr_thp_failed += thp_retry;
-@@ -2037,6 +2094,8 @@ out:
- 	/* Cleanup remaining folios */
- 	migrate_folios_undo(&unmap_folios, &dst_folios,
- 			put_new_folio, private, ret_folios);
-+	migrate_folios_undo_unused(&pending_folios, &new_folios, put_new_folio,
-+				   private, from);
- 
- 	return rc;
+ /*
+  * We have a no-op version of the rmap removal that doesn't
+  * delay anything. That is used on S390, which flushes remote
+- * TLBs synchronously, and on UP, which doesn't have any
+- * remote TLBs to flush and is not preemptible due to this
+- * all happening under the page table lock.
++ * TLBs synchronously.
+  */
+ #ifndef tlb_delay_rmap
+ #define tlb_delay_rmap(tlb) (false)
+--- a/mm/mmu_gather.c
++++ b/mm/mmu_gather.c
+@@ -49,7 +49,6 @@ static bool tlb_next_batch(struct mmu_ga
+ 	return true;
  }
+ 
+-#ifdef CONFIG_SMP
+ static void tlb_flush_rmap_batch(struct mmu_gather_batch *batch, struct vm_area_struct *vma)
+ {
+ 	struct encoded_page **pages = batch->encoded_pages;
+@@ -91,7 +90,6 @@ void tlb_flush_rmaps(struct mmu_gather *
+ 		tlb_flush_rmap_batch(tlb->active, vma);
+ 	tlb->delayed_rmap = 0;
+ }
+-#endif
+ 
+ /*
+  * We might end up freeing a lot of pages. Reschedule on a regular
 
 
