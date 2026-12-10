@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910466;
-	b=jry+V7FP/I5pShh52UKZTmC/2Ee53+oe7APZTZ4ODW/S7eHUzGH1yDBZWW7H41suJYvL
-	 ItyHh89V+MTNaCOAd5+hvf4FAQS8F0WWGXbQaEqPn7p/peTBnhYE98JSnQssccoAnGaYC
-	 dZYtcXkIW85EmeZ7H8RxX/04bBIvIrPuiOOgFpDiWhCa4fvQGoh6XmwsgorZU4x1HBxdE
-	 G16zyGMnM0xyvl1SOdfVf6fI6GgaVaADwhH9k3pqE4Kf6X6f0mciBXzWgyx6KP2XrEGPQ
-	 RQ/JgcYiV+Pw38hAzjD4S8mzUhvTfglBzy8M6qMDlJVoAs8wtbVgp2vnn1idjB3E9RQ==
+	t=1796910469;
+	b=I9w2D+G2KXfbTo7N+gcuplOvMOaex9xMocgUU0cnTpsQ9sC4fxF164RWS9YzvlRxnGZN
+	 W8YKqP21k1lLSE02uD6l1RyivBrLfgVY1JrqMRrl/fwNLDNtfeTch5EhL2LOosOSiPHUu
+	 +wP17Q70ha4yQ9rkbWS6R4BdA61NwO3SLTUMP56b3sK7/8xjhpoDb4X4ma4Lz91lM8bXa
+	 RpZW6W0Bb0e6kOFCB7sv9l7ulAE4I9utrlBSd7SyJ32ABUaNWmkHP8cc7/jRqtOL5g2bf
+	 CRCVF8a6SFzX+J1Rfak+Nrre4/WGZyKUGFCdD0Vd6sw3gj6gFdf4cqZv2XsJpvKtHMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910466;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910469;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=zmHwCjziD+pUwIdkreawtPDxFSTdt8m4NxwjpIzg6OU=;
-	b=GUcsS4we2vGF4/TlBlVTGdLet+p8Zd3erej64TUMtOs0Nzdq3wGUWL6UPi+WEU7y0Y9i
-	 BADF6QV8cs/AIYqIOVq5I1Wu5/fHoajYU6S0BfWjS0yfGKoXvt0IvJWh3y7ovBVzzmxAi
-	 heVbxWq0jBoh1K7elsgrRem3c9AWbQGPr0b4MiaGfhrMZrNXH3wiwqYQuHOQmONNuv2JZ
-	 H36L+1/AZ3kU+0ZfL21IpHYUQ8Q4AMbzZEiREpX6UzON6/Y7YK2lhwFMsyhU54aim2Pec
-	 UCQKg3G9WVOr9Eop3noOfM5QjpHHRiLCfk0XcpnC1J26uZv360pRvj/zMjwOsslcYlw==
+	bh=d0khs3fcRV3nSWFA26+O65irhD4TONBYUBdJjo3BRcI=;
+	b=RNvItUhAnpn4pwXP4l5KhSNhReZfkn2dKiPzDiVSSMnIItcPJyfoOa4Pn45K5AV1o2ph
+	 fpoyKmpoFIvy+FWwntvxrPnMK0oePmks/BmNxssvagx+1YT7FPM35sQI+DdetfS5nGdoN
+	 FAAYXKiGshmYAvsVMb8AUW4SkZPEinaF/kL1tprcBkQGevBsoxUQO70QWO/nTRnyZLXp9
+	 n87yPaUtCZTFx0x9iip1a7sinp8dpuHRcClP+wKYZahr7fhE3yfKw8Nq8GnMTLgy8/uPO
+	 RcRFzavVzqqzg7+v8NQJioUUDSFDbB4StzcmJaBjnbxH5yBFq/MY04Q/dWMUH8ICgGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=B5AalNQK;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HGRbMQv9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FFA5606A325;
-	Thu, 10 Dec 2026 13:47:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E5AF606A325;
+	Thu, 10 Dec 2026 13:47:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=B5AalNQK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E63891F00A10;
-	Thu, 10 Dec 2026 13:47:45 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HGRbMQv9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B607B1F00A07;
+	Thu, 10 Dec 2026 13:47:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910466;
-	bh=zmHwCjziD+pUwIdkreawtPDxFSTdt8m4NxwjpIzg6OU=;
+	s=korg; t=1796910469;
+	bh=d0khs3fcRV3nSWFA26+O65irhD4TONBYUBdJjo3BRcI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=B5AalNQKbQ9RSMbL7hB/qtm5wRXCsqfvZ284a1aFw0DblwbssuVCwC4hhlORy5iKJ
-	 mK77MgQOrQSWc/Xg4koTrCq9ScBIJv9r07Eua0Wy0fungf++E+mEWEU2ASJPpDZw95
-	 VVGYGD6SlmRbVNiuMbwlkRPUv9ZURBMgbT3LM+2c=
+	b=HGRbMQv9iJds1O6movZDmxRAYftaWlxj7AlKsB/sQHY045dfAoLx/PbJ16IgX6B4D
+	 7quFDsHj4/8efXPYXdpJhU5b/cOCDu7v+FaCGpQgMDsTaOkEx/8t5/tpR/MvjbvXQa
+	 De07AvHLAxK/28LFxMYzbmamHMONYckiIHTvNwys=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Tejun Heo <tj@kernel.org>,
-	Fan Wu <fanwu01@zju.edu.cn>,
-	Andrew Morton <akpm@linux-foundation.org>,
+	Forest Huang <foresthuang3@gmail.com>,
+	Serge Hallyn <serge@hallyn.com>,
 	"Christian Brauner (Amutable)" <brauner@kernel.org>
-Subject: [PATCH 7.3 124/509] kernfs: recheck of->released after acquiring the active reference
-Date: Thu, 10 Dec 2026 14:34:31 +0100
-Message-ID: <20261210134026.656056452@linuxfoundation.org>
+Subject: [PATCH 7.3 125/509] mount: dont let an empty mount namespace undo a chroot
+Date: Thu, 10 Dec 2026 14:34:32 +0100
+Message-ID: <20261210134026.681549339@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -69,86 +68,49 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Fan Wu <fanwu01@zju.edu.cn>
+From: Christian Brauner <brauner@kernel.org>
 
-commit 8996b7c8174a28ea4a490833c04b99bb08c3f84f upstream.
+commit c58455f2c6583be779a92d4e041c598783c53dcd upstream.
 
-kernfs_get_active_of(), added by commit 3c9ba2777d6c ("kernfs: Fix UAF
-in polling when open file is released"), tests @of->released before
-acquiring the active reference on @of->kn. A hide/drain/show cycle can
-run between the two steps: the drain path releases the open file, and
-the reactivation lets kernfs_get_active() succeed again, so a file
-operation can run on an already released open file. On the cgroup
-pressure files, the poll callback dereferences of->priv while forming
-&ctx->psi.trigger and can hit either stale, freed memory or NULL.
+CLONE_EMPTY_MNTNS resets root and pwd to the root of the new mount
+namespace. For a chrooted caller that means leaving the chroot. setns()
+requires CAP_SYS_CHROOT for that but here CAP_SYS_ADMIN was enough.
 
-Re-check @of->released after the successful acquisition and drop the
-active reference again if it has been set. No lock is needed:
-@of->released is only ever set to true, the drain which sets it
-precedes the reactivation under kernfs_rwsem, and the fully-ordered
-RMW on @kn->active in kernfs_get_active() then orders the read after
-that reactivation.
+The new root is an empty nullfs so no files become reachable. But the
+caller isn't chrooted anymore and can create user namespaces again. The
+same goes for a task rooted in failfs.
 
-To allow the lockless reads to use READ_ONCE(), drop the :1 storage
-from @released and store it with WRITE_ONCE() to match.
+Require CAP_SYS_CHROOT if the caller is chrooted.
 
-This issue was found by an in-house static analysis tool.
-
-Fixes: 3c9ba2777d6c ("kernfs: Fix UAF in polling when open file is released")
-Cc: stable@vger.kernel.org
-Suggested-by: Tejun Heo <tj@kernel.org>
-Acked-by: Tejun Heo <tj@kernel.org>
-Signed-off-by: Fan Wu <fanwu01@zju.edu.cn>
-Link: https://patch.msgid.link/20260828040348.1809278-1-fanwu01@zju.edu.cn
-Tested-by: Andrew Morton <akpm@linux-foundation.org>
+Fixes: 9d4e752a24f7 ("namespace: allow creating empty mount namespaces")
+Cc: stable@vger.kernel.org # v7.1+
+Reported-by: Forest Huang <foresthuang3@gmail.com>
+Closes: https://lore.kernel.org/CA+_=DuRsVXZuvxJuGBmLX-9=p-K9wa0k+4EW9F_hOJU_ATbCQQ@mail.gmail.com
+Link: https://patch.msgid.link/20261201-work-mount-empty_mntns_chroot-v1-2-070c96c234bc@kernel.org
+Reviewed-by: Serge Hallyn <serge@hallyn.com>
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/kernfs/file.c       |   10 ++++++++--
- include/linux/kernfs.h |    2 +-
- 2 files changed, 9 insertions(+), 3 deletions(-)
+ fs/namespace.c |    9 +++++++++
+ 1 file changed, 9 insertions(+)
 
---- a/fs/kernfs/file.c
-+++ b/fs/kernfs/file.c
-@@ -67,12 +67,18 @@ static struct kernfs_open_node *of_on(st
- static struct kernfs_open_file *kernfs_get_active_of(struct kernfs_open_file *of)
- {
- 	/* Skip if file was already released */
--	if (unlikely(of->released))
-+	if (unlikely(READ_ONCE(of->released)))
- 		return NULL;
- 
- 	if (!kernfs_get_active(of->kn))
- 		return NULL;
- 
-+	/* @of may have been drained in between: recheck. */
-+	if (unlikely(READ_ONCE(of->released))) {
-+		kernfs_put_active(of->kn);
-+		return NULL;
-+	}
-+
- 	return of;
- }
- 
-@@ -755,7 +761,7 @@ static void kernfs_release_file(struct k
- 		 * and being drained.  Don't use kernfs_ops().
- 		 */
- 		kn->attr.ops->release(of);
--		of->released = true;
-+		WRITE_ONCE(of->released, true);
- 		of_on(of)->nr_to_release--;
+--- a/fs/namespace.c
++++ b/fs/namespace.c
+@@ -4438,6 +4438,15 @@ struct mnt_namespace *copy_mnt_ns(u64 fl
+ 		return ns;
  	}
- }
---- a/include/linux/kernfs.h
-+++ b/include/linux/kernfs.h
-@@ -273,7 +273,7 @@ struct kernfs_open_file {
  
- 	size_t			atomic_write_len;
- 	bool			mmapped:1;
--	bool			released:1;
-+	bool			released;
- 	const struct vm_operations_struct *vm_ops;
- };
++	/*
++	 * An empty mount namespace resets root and pwd, which takes a
++	 * chrooted caller out of its chroot. Ask for CAP_SYS_CHROOT then,
++	 * like setns() does.
++	 */
++	if ((flags & CLONE_EMPTY_MNTNS) && current_chrooted() &&
++	    !ns_capable(user_ns, CAP_SYS_CHROOT))
++		return ERR_PTR(-EPERM);
++
+ 	old = ns->root;
  
+ 	new_ns = alloc_mnt_ns(user_ns, false);
 
 
