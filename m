@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911294;
-	b=5pxr/un/z/tOYY59JzXOfCHHOZFoM3kbeOZCSfzQoqBCLQhmtdlq29AG49/WgoVTiCcg
-	 2EtbUHQMzVQg1zoVed9N7B0LFGxR0sGqU1DjWx1Sm1PIwPHpQ5d6yKHSptcDPHUd7AbUp
-	 whKYYquUrsjuZQKCc/jDaiOn+xYM7qijCVwmcgZLeK7dGqIJQ4W6fYZqWadFX6leOwgyi
-	 s4ezXwVrmD4C8jX2IDhxrYD0q7DuQHLTCgkqf3YkVot36WhQQ1xnwjDKhMF9KCBr+QptT
-	 QfWydRDvO249c5Z3ue/OsTqJ4Fp+bePQ5KkFKPQMhJ2KcAnx3zg77/ci54tsh+TRgng==
+	t=1796911298;
+	b=rToT3NVYlNreXemuDmBCRGQJXb2+8KmsNtxdp4krXaKQ3lzieYVmfeGPxLwoXfHe4eRi
+	 +PPgVJF/q8qb2H+K0AS22GOW34jpZdx7YJK9HJN6c/Xh7sipETvCKsgnx+x6+EgzkgMiO
+	 nCgZH8HrnaLsC63wM+UkJhKbEqYrysTewDM5rhs+xPuQSi+clul9zLeKL2KXpnVeLmMWw
+	 hvCxm1cRZFtbuM3JQ6Y+UZfHth2yzThCRmlsnvxisnX6f+MwKulLIpPerP2teTCn8ZvV8
+	 Qkxq4tPzFhPj+5ZDgE9zUG8ZQorVxecu9+xRZ9iDd8DDRWVpk5Yuh7vGxk47+SiULHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911294;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911298;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=0upnFnp+OtF6WXGXOM7AXhcQy+AWq0VFPOai4LNA+XA=;
-	b=RWiJSJ1guPLpp42cLi/LdreMcB3DDT4VCziTbpbZJlQxwjhBZFGQW/WTAgMJB1n6pLua
-	 kdxCpKUBnCsFBHX/RQ0JuDHgTyqUDjD6HXM/w4qDiRlpWtrvlC0wITBG4fEOl7BVLp3dM
-	 aXF0p3Ez/HtXODRUAYdVrrtkas62EXshjvzF4xsYagpWDWfHMiVUs3Ii3SmPIYJgG9QJW
-	 EK99PxH9rDyemHkFp9qxneOvCSD+NucGPPhJJshbUZ30ZWNiYDmltbZnZdxjkEwLrVvB8
-	 mZQ1Mq4Z9p9eDA7RGY+zA2gek6vlLW7nJCb8gp6qr8EB1dQnlhqONbSUi44cDY+/sew==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=0T+yo3Pc9jWxOpzZ7mHIXf/WUB+I0xp23GT7W3CL8p0=;
+	b=0jKICZWRWFrSW1OtY+oEXg7iX7MmWDFhPb9SEK0HUSJPgflUSR9tIe97Uy5l19BeVyqX
+	 rEOqltrAD/BtzGe8PqHdUQbpy4gxopo0tRVgo1UlvT4wAF3ha1VfytzxJdLOx1IrdbDyq
+	 Uu6vbP4pAU8yc+5367v/A3hHIpt2gT1I69m7/pQfyl4IUa10zLL+CBpsllkJsaruocdLA
+	 4zbm46j3ze9TTv/PSTSfzgtDpMUsBjzem+T8Z6oH+pgbXUnLnKri65SMWYtSrxL6m8wyc
+	 lxSV7Ap1b3td43jxC2bAh+QdhMH23+Vqi4DFslDU5uozR7zgHBazqf516LTBFffyBjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VCy85LbD;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=n2lkiXgO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB02A606A31D;
-	Thu, 10 Dec 2026 14:01:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CC54606A32D;
+	Thu, 10 Dec 2026 14:01:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VCy85LbD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CEBC1F0092B;
-	Thu, 10 Dec 2026 14:01:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=n2lkiXgO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 153B31F0092B;
+	Thu, 10 Dec 2026 14:01:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911294;
-	bh=0upnFnp+OtF6WXGXOM7AXhcQy+AWq0VFPOai4LNA+XA=;
+	s=korg; t=1796911297;
+	bh=0T+yo3Pc9jWxOpzZ7mHIXf/WUB+I0xp23GT7W3CL8p0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VCy85LbDTZQIdk/GQCrCbCaKyGjKWdTPzLrtiHybB3fBLS0iWSzPB7a0cJN9unSOk
-	 rLpmXKgz4TrgOJK0eUb5hRpahX98IbgO+ReqbgB8Dze9gI1WagTE2Sy3StGjKxMws7
-	 tTTzHlyQKQ5yQacDaiLSnHXitdlBUzTtxEAn9070=
+	b=n2lkiXgOW/S2vDxeeLDNAkaJC7xCsYLk+oTtIhaL12EwpnZVTgsShD3YymPlZbGkY
+	 n+DikGebculG0PVEaduKkvilX1cbt0fKg9Go7FF17zqBUKnzy4JPV3V97Cqo1mBaFR
+	 zRrkieLZR2mRIBqrL9Sq2TeqpT4TJURTY6pr9jik=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Mason <mason@kernel.org>,
-	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>,
-	"Gregory Price (Meta)" <gourry@gourry.net>,
+	Kemeng Shi <shikemeng@huaweicloud.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Baoquan He <baoquan.he@linux.dev>,
 	Barry Song <baohua@kernel.org>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Zi Yan <ziy@nvidia.com>,
-	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
-	Chris Down <chris@chrisdown.name>,
-	"David Hildenbrand (Arm)" <david@kernel.org>,
+	Chris Li <chrisl@kernel.org>,
+	Nhat Pham <nphamcs@gmail.com>,
+	Kairui Song <kasong@tencent.com>,
+	Luiz Capitulino <luizcap@redhat.com>,
+	Youngjun Park <youngjun.park@lge.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 416/509] mm/huge_memory: use NOFS when allocating while splitting folios
-Date: Thu, 10 Dec 2026 14:39:23 +0100
-Message-ID: <20261210134034.413008401@linuxfoundation.org>
+Subject: [PATCH 7.3 417/509] mm, swap: fix potential NULL dereference when trying a sleep table allocation
+Date: Thu, 10 Dec 2026 14:39:24 +0100
+Message-ID: <20261210134034.438401440@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -69,111 +69,169 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: "David Hildenbrand (Arm)" <david@kernel.org>
+From: Kemeng Shi <shikemeng@huaweicloud.com>
 
-[ Upstream commit b4f63023d7cc2cd824f982a6f76ceb462b51fed7 ]
+[ Upstream commit 103e9222968e9fefcdf8c4be0c60c647e0577e29 ]
 
-Splitting a file folio might allocate memory for the xarray and call
-filemap_release_folio(). If either ends up in direct reclaim or
-compaction with __GFP_FS, we can deadlock on the folio lock.
+Patch series "mm, swap: some random fixes and cleanups", v3.
 
-For example, when reclaim evicts the inode through the dcache shrinker
-it can wait in truncate_inode_pages_final() for the folio that we hold
-locked:
+This series contains some random fixes and cleanups.  More details can be
+found in respective patches.
 
-    try_split_folio()
-      folio_lock(A)
-      split_folio_to_list(A)
-        xas_split_alloc()
-          try_to_free_pages()
-            super_cache_scan()
-              prune_dcache_sb()
-                iput_final()
-                  evict()
-                    truncate_inode_pages_final()
-                      folio_lock(A)
+This patch (of 4):
 
-This example requires that nothing else holds a reference on the inode,
-and can be triggered most easily with FUSE, which evicts inodes on the
-last reference.
+The root cause of this issue is because multi-tables are updated in non
+atomic context.  To be more specific, the issue could be triggerred as
+following:
 
-We really must not allocate with __GFP_FS while holding a folio lock. As
-Willy explains [1], direct compaction can also trigger deadlocks.
+swap_alloc_fast         swap_cluster_populate()
+                         /* Try a sleep allocation */
+                         spin_unlock(&ci->lock);
+                         swap_cluster_alloc_table()
+                          rcu_assign_pointer(ci->table, table);
 
-Further, xas_split_alloc() charges the XArray nodes to the memcg, and on
-cgroup v1, memcg reclaim waits for file folios under writeback if
-__GFP_FS is set. That can deadlock if writeback waits for a folio lock
-that we hold, for example with ext4.
+ ci = swap_cluster_lock(si, offset)
+ cluster_is_usable(ci, order）
+  if (!cluster_table_is_alloced(ci)) // ok
+ alloc_swap_scan_cluster()
+  cluster_scan_range()
+   __swap_table_get()
 
-Let's fix it by splitting folios in a NOFS scope, so callers don't have
-to care. A NOFS scope also covers allocations that filesystems make with
-their own gfp flags, for example in filemap_release_folio().
+                          /* free table when more table allocation fails */
+                          ci->memcg_table = kzalloc_obj(*ci->memcg_table,
+                                                        gfp);
+                          if (!ci->memcg_table)
+                           swap_cluster_free_table()
+                            rcu_assign_pointer(ci->table, NULL);
 
-On NFS, splitting folios with pending writes or ongoing writes to
-fscache might now fail slightly more often, until these writes have
-completed. On netfs, only folios that are being written to fscache are
-affected. All fairly irrelevant.
+    table = rcu_dereference_check(ci->table, lockdep_is_held(&ci->lock));
+     atomic_long_read(&table[off]); // NULL dereference
 
-This has medium urgency.
+Since memory order guarantee between ci->table, as well as between
+ci->table and ci->zero_bitmap, fix the issue by making tables visible at
+the end of swap_cluster_populate().
 
-Fixes: 6b24ca4a1a8d ("mm: Use multi-index entries in the page cache")
-Fixes: eef88fe45ac9 ("s390/uv: Split large folios in gmap_make_secure()")
-Fixes: 789763523fb4 ("xarray: honor XA_FLAGS_ACCOUNT in xas_split_alloc()")
-Cc: stable@vger.kernel.org
-Reported-by: Chris Mason <mason@kernel.org>
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
-Reviewed-by: Barry Song <baohua@kernel.org>
-Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
-Reviewed-by: Zi Yan <ziy@nvidia.com>
-Acked-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Reviewed-by: Chris Down <chris@chrisdown.name>
-Link: https://lore.kernel.org/r/awSgk1VTUsiVQOAT@casper.infradead.org [1]
-Link: https://patch.msgid.link/20261124-migrate_reclaim_deadlock-v2-1-03cc147e1e36@kernel.org
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-[ sashal: Declared nofs_flags immediately before ret in __folio_split() to preserve the existing nr_shmem_dropped, ttu_flags, and end declarations. ]
+Current memory order guarantee is as following: On write side:
+rcu_assign_pointer(ci->table, table) will offer release to ensure
+zero_bitmap and memcg_table visible before ci->table.
+
+On read side:
+folio_alloc_swap
+ swap_alloc_fast/swap_alloc_slow
+  /* ci->table: protected by cluster lock */
+  swap_cluster_lock
+  cluster_is_usable
+  ...
+  __swap_table_set
+  ...
+  swap_cluster_unlock
+
+ mem_cgroup_try_charge_swap
+  ...
+  /* memcg_table: protected by cluster lock */
+  swap_cluster_get_and_lock
+  __swap_cgroup_set
+  swap_cluster_unlock
+
+swap_writeout
+ swap_zeromap_folio_set
+  /* zero_bitmap: protected by cluster lock */
+  swap_cluster_get_and_lock
+  __swap_table_set_zero
+  swap_cluster_unlock
+
+Link: https://lore.kernel.org/20260907091356.53026-1-shikemeng@huaweicloud.com
+Link: https://lore.kernel.org/20260907091356.53026-2-shikemeng@huaweicloud.com
+Fixes: b197d41462c2 ("mm/memcg, swap: store cgroup id in cluster table directly")
+Signed-off-by: Kemeng Shi <shikemeng@huaweicloud.com>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Cc: Baoquan He <baoquan.he@linux.dev>
+Cc: Barry Song <baohua@kernel.org>
+Cc: Chris Li <chrisl@kernel.org>
+Cc: Nhat Pham <nphamcs@gmail.com>
+Cc: Kairui Song <kasong@tencent.com>
+Cc: Luiz Capitulino <luizcap@redhat.com>
+Cc: Youngjun Park <youngjun.park@lge.com>
+Stable-dep-of: afc0507d6e15 ("mm/swap: publish cluster tables after reacquiring allocator locks")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- mm/huge_memory.c |   10 ++++++++++
- 1 file changed, 10 insertions(+)
+ mm/swapfile.c |   30 ++++++++++++++++++++----------
+ 1 file changed, 20 insertions(+), 10 deletions(-)
 
---- a/mm/huge_memory.c
-+++ b/mm/huge_memory.c
-@@ -4280,11 +4280,20 @@ static int __folio_split(struct folio *f
- 	int nr_shmem_dropped = 0;
- 	enum ttu_flags ttu_flags = 0;
- 	pgoff_t end = 0;
-+	unsigned int nofs_flags;
- 	int ret;
+--- a/mm/swapfile.c
++++ b/mm/swapfile.c
+@@ -418,6 +418,17 @@ static void swap_cluster_free_table_foli
+ 	folio_put(folio);
+ }
  
- 	VM_WARN_ON_ONCE_FOLIO(!folio_test_locked(folio), folio);
- 	VM_WARN_ON_ONCE_FOLIO(!folio_test_large(folio), folio);
- 
-+	/*
-+	 * We might allocate memory while holding the folio lock. Direct
-+	 * reclaim or compaction could try evicting the inode, isolating and
-+	 * locking our folio, or wait for writeback on cgroup v1, to then
-+	 * deadlock on folio locks.
-+	 */
-+	nofs_flags = memalloc_nofs_save();
++static void swap_cluster_free_count_table(struct swap_table *table)
++{
++	if (!SWP_TABLE_USE_PAGE) {
++		kmem_cache_free(swap_table_cachep, table);
++		return;
++	}
 +
- 	if (folio != page_folio(split_at) || folio != page_folio(lock_at)) {
- 		ret = -EINVAL;
- 		goto out_no_memcg;
-@@ -4458,6 +4467,7 @@ out_no_memcg:
- 	if (is_pmd_order(old_order))
- 		count_vm_event(!ret ? THP_SPLIT_PAGE : THP_SPLIT_PAGE_FAILED);
- 	count_mthp_stat(old_order, !ret ? MTHP_STAT_SPLIT : MTHP_STAT_SPLIT_FAILED);
-+	memalloc_nofs_restore(nofs_flags);
- 	return ret;
++	call_rcu(&(folio_page(virt_to_folio(table), 0)->rcu_head),
++		 swap_cluster_free_table_folio_rcu_cb);
++}
++
+ static void swap_cluster_free_table(struct swap_cluster_info *ci)
+ {
+ 	struct swap_table *table;
+@@ -437,13 +448,7 @@ static void swap_cluster_free_table(stru
+ 		return;
+ 
+ 	rcu_assign_pointer(ci->table, NULL);
+-	if (!SWP_TABLE_USE_PAGE) {
+-		kmem_cache_free(swap_table_cachep, table);
+-		return;
+-	}
+-
+-	call_rcu(&(folio_page(virt_to_folio(table), 0)->rcu_head),
+-		 swap_cluster_free_table_folio_rcu_cb);
++	swap_cluster_free_count_table(table);
+ }
+ 
+ static int swap_cluster_alloc_table(struct swap_cluster_info *ci, gfp_t gfp)
+@@ -466,14 +471,12 @@ static int swap_cluster_alloc_table(stru
+ 	if (!table)
+ 		return -ENOMEM;
+ 
+-	rcu_assign_pointer(ci->table, table);
+-
+ #ifdef CONFIG_MEMCG
+ 	if (!mem_cgroup_disabled()) {
+ 		VM_WARN_ON_ONCE(ci->memcg_table);
+ 		ci->memcg_table = kzalloc_obj(*ci->memcg_table, gfp);
+ 		if (!ci->memcg_table) {
+-			swap_cluster_free_table(ci);
++			swap_cluster_free_count_table(table);
+ 			return -ENOMEM;
+ 		}
+ 	}
+@@ -484,9 +487,16 @@ static int swap_cluster_alloc_table(stru
+ 	ci->zero_bitmap = bitmap_zalloc(SWAPFILE_CLUSTER, gfp);
+ 	if (!ci->zero_bitmap) {
+ 		swap_cluster_free_table(ci);
++		swap_cluster_free_count_table(table);
+ 		return -ENOMEM;
+ 	}
+ #endif
++
++	/*
++	 * Make tables visible to cluster_is_usable() after everything is
++	 * ready.
++	 */
++	rcu_assign_pointer(ci->table, table);
+ 	return 0;
  }
  
 
