@@ -1,54 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913394;
-	b=YkQ9p/Ctbrp/wCwTxIhDF5zQn6HZY55BYSdQH+1PFMraeB3II7QojFaRNeU9ibhUKqIM
-	 PpF7pTOzpajSH3ExI7FLKzP8xY32OKHhwYIzs6PoC4tE1xC+2yP/nrheerHr/Ah9o2wM2
-	 JHHgrzVc+uLluqsUAAMk/2+eTxNX30RniDLSbTcMM2KDbqalzcEGSPzsIdMgbssWGZz+0
-	 EQ2ZsSBA2GqlxsdCqPWHUlXI0ClUOCC9UhU+XH5hFgICFhEVx5+A52Ly6EXz8JaDDHLzL
-	 fo2gYjbCha/72/gEJwPdulG3m7rReqUWldF6vnmnkfbjJ90fepUjUrGDCTCypnkw2dw==
+	t=1796913397;
+	b=asXXzQBDfG4G8UKmrxjKC+u+xcHGtDU5Ql57UwKbCuuYhg/pB3/ZbemTaoRnGmauYb3p
+	 j1jUIr3xhhQGGACgunRbjM6XvMsYFoZGtGx2m9SVSLbcpKppfKJBHRzElIK4mg0J+Baph
+	 y3ZCL+rZN5j8SW34nxVz+3AXLcyWq0n3EfKynAH2KIlKIyTj8Me+bv2TgMTrKMc+MkW5J
+	 P+J2xoIi/bE3RTTiG0/9AXUm1pl0nbnSupAvzzOQ6OaU5rRgsTkyxcvja84BJFjuGd31h
+	 TsCxbyizbRO+XF5I/zG17GfNkwIzsAlLdWvjKje22qh1CzqvaKengLNUjLIHOF69Ufg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913394;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913397;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=nc46wI+t4xy2oMvL27uXACvkThMQ8PeI3f/uDuYZoKk=;
-	b=bGSxFf73KASFowMMts2Sg3aM1sjTA56M7dj92qMBAdl8QXVWEJr2TcmIHLCMPimDEgR5
-	 7uJlkM5hCc5NfLrLPZsQ5CslWoyHlX1Xlme67xXPn5DHb6HdHHtk5khyIjnH/MjnzKstX
-	 CcYckXMZ9LvXcr8+tGg0oGcHP+yjUeuKoOq1DmefqhATM5ujSec0fSt2p6pqIqNXeR8+1
-	 bPtQo6EE2E6CeGX9LLLtzeg2Y52ANrW5ppFxBjzROJ2Ci+vAfb3CPUqb2Kdl0H5XgWWZm
-	 tJXPAPYdS3OzRKYcxDj9A0qPtDLRX9pVGGsQaet8Ag7uPcPJCNcySEaA1G6sX23qe/g==
+	bh=fe2P9DEvzsqev3fPNMVDyQQfsoHmuT15DHzovlCyy8A=;
+	b=M8wwEnqAHpZsPdqy5G8Jj0nWJQgFxKLQjtHeHLHrJYB48NL+zmDFSEpRMI3K41evAz7J
+	 z+Ct6fqwe5AMuNjWysH8EleyQqZPfSPoPt3wOWi7xph8LbPsFGDMXvp4waMy3f20vl6Wt
+	 UE+7JSzr50Yb4OCh7Hw6j4SmwwfbkTkBfrVMkoarUzkwwh7qKZzQ8nhzFneKx4Sn7k+9w
+	 X5UjmzR7aLGo8+s+1u1FYMhjxQzC0/WXf1cQDC1YyaLaH3bEFElHXbeqSpmEU5EuMJIr1
+	 iMvUG0J8dmAmlsWKMZUoSadqavs22DPADEHM1p+VL8Px6RTi/9jmBGQy1GrCb7E51gQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Wo08ZQV3;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FORm7zL3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E915606A31A;
-	Thu, 10 Dec 2026 14:36:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31B42606A31A;
+	Thu, 10 Dec 2026 14:36:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Wo08ZQV3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BBE8F1F0092B;
-	Thu, 10 Dec 2026 14:36:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FORm7zL3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 878FF1F0092B;
+	Thu, 10 Dec 2026 14:36:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913394;
-	bh=nc46wI+t4xy2oMvL27uXACvkThMQ8PeI3f/uDuYZoKk=;
+	s=korg; t=1796913397;
+	bh=fe2P9DEvzsqev3fPNMVDyQQfsoHmuT15DHzovlCyy8A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Wo08ZQV3ZW0wiAZE/foZBN+0lNzn1rxzP71q/IhP7p8BnlMdl3trWCBU6WBasIIM1
-	 kiWtp+0miSECByoyPi6IVFss49wZHbhIKpUR4OU3/pht6pSd6MrKJLs5/TSYvjtO19
-	 ikFu8GinvlR0N1cgzMxeYiRLPif6Ux+nIHXOVAL0=
+	b=FORm7zL3qAfNeCGg/6lXw4ENDMuOyg7Aj72N27RiLQUMbcbtlYqT2lzGXJ6pVIvR6
+	 GaK1sYeUGhNk9veOigPbcLe4DrtAFQkQBv5gvSZFwGbVrdpz9vAgBtML145rghC9BJ
+	 OGC2EOxV9HKc98e1IyGKzGo8EjeRCn+ObNf2qiew=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Seohyeon Maeng <bioloidgp@gmail.com>,
-	minki@morningstarsec.dev,
-	Jason Wang <jasowangio@gmail.com>,
-	"Michael S. Tsirkin" <mst@redhat.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 432/588] vhost: split out-of-order used ring batches at every wrap
-Date: Thu, 10 Dec 2026 14:38:24 +0100
-Message-ID: <20261210134042.925387302@linuxfoundation.org>
+	sashiko-bot@kernel.org,
+	Steven Rostedt <rostedt@goodmis.org>
+Subject: [PATCH 6.18 475/588] tracing: Fix crash on lseek of recursed_functions file in WRONLY mode
+Date: Thu, 10 Dec 2026 14:39:07 +0100
+Message-ID: <20261210134044.003052871@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -70,68 +67,77 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Michael S. Tsirkin <mst@redhat.com>
+From: Steven Rostedt <rostedt@goodmis.org>
 
-[ Upstream commit 5570a998b884c988dbe105430d7e2d8e9411e37e ]
+commit 498a0cd25dc6beb2df2872dc72c082ff6b4813a8 upstream.
 
-When a completion batch larger than the remaining space in the used
-ring is added without VIRTIO_F_IN_ORDER, vhost_add_used_n_ooo() splits
-it at the ring boundary only once. vhost-net can batch up to
-VHOST_NET_BATCH TX completions, so with a queue smaller than half the
-batch the tail of the second chunk runs past the end of the used ring
-and into whatever follows it in the vhost owner's address space: with
-a 32 entry queue, last_used_idx % 32 == 3 and a 64 entry batch, three
-used entries are written past the ring.
+The lseek method for the "recursed_functions" file only handles
+seq_lseek() which is for when the file is opened for reading. If the file
+is opened for WRONLY, it will cause a NULL pointer dereferenced:
 
-To fix, keep splitting the remaining batch at each wrap until it is
-exhausted.
+Oops: general protection fault, probably for non-canonical address 0xdffffc0000000012: 0000 [#1] SMP KASAN PTI
+ KASAN: null-ptr-deref in range [0x0000000000000090-0x0000000000000097]
+ CPU: 5 UID: 0 PID: 1100 Comm: lseek Not tainted 7.4.0-rc4-test-00006-g4dca8a8ee893 #36 PREEMPT(lazy)
+ Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.17.0-debian-1.17.0-1 04/01/2014
+ RIP: 0010:__mutex_lock+0x162/0x2550
+ Code: 08 84 d2 0f 85 a1 1c 00 00 44 8b 0d 38 cb df 03 45 85 c9 75 29 48 b8 00 00 00 00 00 fc ff df 48 8d 7b 58 48 89 fa 48 c1 ea 03 <80> 3c 02 00 0f 85 a6 1c 00 00 48 3b 5b 58 0f 85 3f 0e 00 00 bf 01
+ RSP: 0018:ffff8881211afd10 EFLAGS: 00010206
+ RAX: dffffc0000000000 RBX: 0000000000000038 RCX: 8000000000000000
+ RDX: 0000000000000012 RSI: ffffffff8588bdfb RDI: 0000000000000090
+ RBP: ffff8881211afe70 R08: 0000000000000001 R09: 0000000000000000
+ R10: ffff8881083f8000 R11: ffffed10247ebc54 R12: 0000000000000000
+ R13: 0000000000000000 R14: dffffc0000000000 R15: 1ffff11024235fac
+ FS:  00007fb27d236780(0000) GS:ffff8882b4581000(0000) knlGS:0000000000000000
+ CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+ CR2: 000055fb6eb6e008 CR3: 000000011d26e006 CR4: 0000000000172ef0
+ Call Trace:
+  <TASK>
+  ? seq_lseek+0x60/0x3d0
+  ? kmem_cache_free+0x14b/0x610
+  ? __pfx___mutex_lock+0x10/0x10
+  ? do_sys_openat2+0xd8/0x180
+  ? seq_lseek+0x60/0x3d0
+  seq_lseek+0x60/0x3d0
+  ? __pfx___x64_sys_openat+0x10/0x10
+  ksys_lseek+0x3c/0xb0
+  do_syscall_64+0xcd/0x6f0
+  entry_SYSCALL_64_after_hwframe+0x76/0x7e
+ RIP: 0033:0x7fb27d33fa17
+ Code: 8b 05 fd 03 0e 00 64 c7 00 0d 00 00 00 eb b2 e8 ef 98 01 00 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 b8 08 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 01 c3 48 8b 15 c9 03 0e 00 f7 d8 64 89 02 48
+ RSP: 002b:00007ffd486d0258 EFLAGS: 00000202 ORIG_RAX: 0000000000000008
+ RAX: ffffffffffffffda RBX: 0000000000000000 RCX: 00007fb27d33fa17
+ RDX: 0000000000000002 RSI: 0000000000000000 RDI: 0000000000000003
+ RBP: 00007ffd486d0280 R08: 0000000000000000 R09: 0000000000000000
+ R10: 0000000000000000 R11: 0000000000000202 R12: 0000000000000002
+ R13: 00007fb27d482000 R14: 00007ffd486d03b0 R15: 000055fb6eb6cdd8
+  </TASK>
+ Modules linked in:
+ ---[ end trace 0000000000000000 ]---
+
+A helper function "tracing_lseek()" already exists for this use case. Have
+the file_operations for the recursed_functions file use that.
 
 Cc: stable@vger.kernel.org
-Reported-by: Seohyeon Maeng <bioloidgp@gmail.com>
-Cc: minki@morningstarsec.dev
-Fixes: 2b3b35eb989 ("vhost_net: batch used ring update in rx")
-Fixes: 4afb52c2af44 ("vhost_net: batch update used ring for datacopy TX")
-Cc: Jason Wang <jasowangio@gmail.com>
-Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Link: https://patch.msgid.link/20261125162834.2df4c684@gandalf.local.home
+Fixes: 773c16705058e ("ftrace: Add recording of functions that caused recursion")
+Reported-by: sashiko-bot@kernel.org
+Closes: https://sashiko.dev/?list=org.kernel.vger.linux-trace-kernel#/patchset/20260502174741.39636-1-yashsuthar983%40gmail.com
+Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/vhost/vhost.c | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+ kernel/trace/trace_recursion_record.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/vhost/vhost.c b/drivers/vhost/vhost.c
-index ae2ac36ce3d7d..da64eafa88887 100644
---- a/drivers/vhost/vhost.c
-+++ b/drivers/vhost/vhost.c
-@@ -3110,18 +3110,21 @@ static int vhost_add_used_n_ooo(struct vhost_virtqueue *vq,
- 				struct vring_used_elem *heads,
- 				unsigned count)
- {
--	int start, n, r;
-+	unsigned int n;
-+	int r;
+--- a/kernel/trace/trace_recursion_record.c
++++ b/kernel/trace/trace_recursion_record.c
+@@ -219,7 +219,7 @@ static const struct file_operations recu
+ 	.open           = recursed_function_open,
+ 	.write		= recursed_function_write,
+ 	.read           = seq_read,
+-	.llseek         = seq_lseek,
++	.llseek         = tracing_lseek,
+ 	.release        = recursed_function_release,
+ };
  
--	start = vq->last_used_idx & (vq->num - 1);
--	n = vq->num - start;
--	if (n < count) {
-+	do {
-+		unsigned int start = vq->last_used_idx & (vq->num - 1);
-+
-+		n = min(vq->num - start, count);
- 		r = __vhost_add_used_n(vq, heads, n);
- 		if (r < 0)
- 			return r;
- 		heads += n;
- 		count -= n;
--	}
--	return __vhost_add_used_n(vq, heads, count);
-+	} while (count);
-+
-+	return 0;
- }
- 
- static int vhost_add_used_n_in_order(struct vhost_virtqueue *vq,
--- 
-2.53.0
-
 
 
