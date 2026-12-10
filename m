@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913150;
-	b=OMXMkC6VVkg0uTCqTN7Q8/fckiv0vbdvwAGSeEyVsF5OILXNXQqUtfR9On5tbgv4wMDz
-	 fs4nRE00578RnAOv+5ws6rGxCgNsl/b/1Axd94wCSl+Hjt551MEhaRwdCf9tZ8UDBHSQL
-	 LJcbuTC31YnNBZlIJvYh0I9Ekwi54y8gJF8Bw3v8ra4vIOOtlF7lXHwibKIDhJVwFyQ1A
-	 jMJKCaLAkorRP53DM//Ji90OqD5TCxqyQVs0Hy/HfAUm9HxY2uJyDEPviMDt/OZnSRlfU
-	 faDFT4I3/S+9rs+Ov0ZQffTD+5lqP0BcL/Sk0ClD07WQdI+zsPq+ryTHQ1ObW6vxFGQ==
+	t=1796913152;
+	b=tzyO5BZIMjtJo+nybxCj0CgGw05IoI/GsrM95+Mh4rrCDqFNlR8bXy1vJJCIErJGz6LE
+	 tHzrVE7/Eco0xnNu6vx0j/VEU8nPefMvhmqbgsSisZ8lCWuOHAmcXt5XY5LLLGMPSaGE5
+	 7QCO0oBdD4S5nADJbOhorNXGMmotKAlIsXDSLJciITHvRd9I8qr5eqmqU5snHy+rsjihr
+	 slbft5IDFQnB2VG7IPhkC6txNaCwE3VltL7bUEPouyrx3FqGcUMhyRFepKVe2DJcSGmGS
+	 +U9+dNNHn7BhNxW9q8SNHsCzmiCIbFPJqUQC0Sya6cD1ZCG5g+CwegTnSoWoTppt3rA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913150;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913152;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ISgzpcYgkpiowoS0lHfMKxAeOzeXBNY1ir+yEHBkaSY=;
-	b=jRhQXAdINPDRdEoJDzEJ8p684PQUQMTs+ghXCPMWngkb8x6513piYyftQmTaTc1ZZhTz
-	 ia+lgkkUxSFP7WAGZfPDMcWv//NOEf4hExqsgpyiZvB+fxSPWp6fKjJrTqZ1PEfmO9B1m
-	 RGknhuduzbWlH2zKmHryNFPkG1DECFk2llXaW7NtQpfb9w+AthT73bnSkuSq+JioweKc/
-	 6lldtwkAvAkH4FDv42Kb8mDHemXLec/ESay1c7X+k3Clw7+P0zHaAU72O+83P54V7OG/2
-	 JYUqgbzsUiIDYEbljSVYkoG5GSD2iYD58++k50oL7ymxQJLrfYUS7lJI3pZEQNgwYGw==
+	bh=Xg+ZtSkPWgK4Br/kKz9NYSUihmF2VQBskgmMnNKkrpg=;
+	b=1T64Y84PD9Rf1t8A9BnmXUDkYXUSvSbQtZ19I7SpXeEPzWWxpkp4YDKAkpvI9lvVA7w3
+	 Zhf/9Ciq06enCDIP11kDv86nKMEeCOnSca4l4iZBUTssdIjnZVoL3RY1PVwKsZDe0G4KK
+	 +7vVrPQoenS39qYZOhvwWbhvIxJ97ey1XpX1Jx1j6rmzzTvQ9bZlgujIkASMZxpjS9DAK
+	 Sswe6DU2BaYD0H7BI7EgkWQOmnEyZarW/A3Bu8K8z3um5QH0UTTQ0EFh9OjOCz1sa7Xn+
+	 AXM6VzMxzIfEqAWvpWfnE2A009iC1CtCI3Ogu6HW+usWfPFcwt4kjRb1obyIMrif3Gg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TMGnaAvk;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0lFi36BZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC0AC606A31D;
-	Thu, 10 Dec 2026 14:32:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF5A5606A31D;
+	Thu, 10 Dec 2026 14:32:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TMGnaAvk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 486BB1F00936;
-	Thu, 10 Dec 2026 14:32:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0lFi36BZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C9681F0092B;
+	Thu, 10 Dec 2026 14:32:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913149;
-	bh=ISgzpcYgkpiowoS0lHfMKxAeOzeXBNY1ir+yEHBkaSY=;
+	s=korg; t=1796913152;
+	bh=Xg+ZtSkPWgK4Br/kKz9NYSUihmF2VQBskgmMnNKkrpg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TMGnaAvkz8V1m3FwEv3JV5rxHq9z6FWUnwu1R8lZBKqSlWj0sobxwHHGVBRcwd7Oy
-	 NsZ2U0LY0tuMSMhfyb1M8NG9iLo1MdzCQxwsCb22pzb3yn0MGtoGSXK/xcwzrWNRdd
-	 s6vNw14NcR+0+6k8yIr4cDw/KBpgnlKHGlT4Xy8o=
+	b=0lFi36BZ/it7kOJwT2yRsgVFWPB6MVMBosrjpb+1YO/PbieEOL3ZrVudHPjsV/7aS
+	 Jwacpg7B7WfsMkMIfCWKLU+UT1LnWlcuohlLbfiGl5NfannTrGimW0GX8Lyh7bWRJ3
+	 prCYgRsPjwkkjKkQdisMMihbpP7LZ8ONa1uA5S4U=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 411/588] bpf: Require CAP_PERFMON for the dump of all storages of sockets
-Date: Thu, 10 Dec 2026 14:38:03 +0100
-Message-ID: <20261210134042.422228275@linuxfoundation.org>
+Subject: [PATCH 6.18 412/588] bpf, arm64: Restore the shadow call stack pointer after an exception
+Date: Thu, 10 Dec 2026 14:38:04 +0100
+Message-ID: <20261210134042.446847150@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -69,39 +69,67 @@ Content-Transfer-Encoding: 8bit
 
 From: Alexei Starovoitov <ast@kernel.org>
 
-[ Upstream commit f9e4fda5eb350f4a310eb266cad83d55c14b3e1c ]
+[ Upstream commit 918bea2c6b682405b20cde0f44e76b0161dde912 ]
 
-inet_diag dumps values of all sk_storage maps when the request names no
-map. It takes CAP_BPF and no fd. These are data of other programs, and
-tracing programs keep addresses and memory of the kernel there.
+bpf_throw() does not return, its return address stays on the shadow
+call stack. The caller of the program takes it for its own.
+test_progs -t exceptions crashes the kernel with
+CONFIG_SHADOW_CALL_STACK:
 
-Ask for CAP_PERFMON. "ss --bpf-maps" needs it then. A request with fds of
-maps works as before.
+  Internal error: Oops - FPAC: 0000000072000000 [#1]  SMP
+  pc : bpf_test_run+0x410/0x968
 
-Fixes: 2c78ee898d8f ("bpf: Implement CAP_BPF")
+JITed code puts nothing on the shadow call stack, and bpf_throw() skips
+only frames of JITed code. So that address is the only entry that is
+left behind. Pop it in the prologue of the exception callback.
+
+Fixes: 22fc0e80aeb5 ("bpf, arm64: support exceptions")
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261125032938.670542-34-alexei.starovoitov@gmail.com
-[ sashal: Adjusted context because this tree allocates with kzalloc(struct_size(...), GFP_KERNEL) instead of kzalloc_flex(), so the CAP_PERFMON check was inserted before that call. ]
+Link: https://patch.msgid.link/20261125032938.670542-38-alexei.starovoitov@gmail.com
+[ sashal: Adapted the bpf_exception_cb() call context in bpf_throw() to this tree's call without stack_arg_sp_adjust, then added the upstream comment above it. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/core/bpf_sk_storage.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ arch/arm64/net/bpf_jit_comp.c | 7 +++++++
+ kernel/bpf/helpers.c          | 1 +
+ 2 files changed, 8 insertions(+)
 
-diff --git a/net/core/bpf_sk_storage.c b/net/core/bpf_sk_storage.c
-index 2696699608299..1cd35e973d27f 100644
---- a/net/core/bpf_sk_storage.c
-+++ b/net/core/bpf_sk_storage.c
-@@ -496,6 +496,10 @@ bpf_sk_storage_diag_alloc(const struct nlattr *nla_stgs)
- 		nr_maps++;
- 	}
+diff --git a/arch/arm64/net/bpf_jit_comp.c b/arch/arm64/net/bpf_jit_comp.c
+index f2ed5e511acb9..f16b623144069 100644
+--- a/arch/arm64/net/bpf_jit_comp.c
++++ b/arch/arm64/net/bpf_jit_comp.c
+@@ -14,6 +14,7 @@
+ #include <linux/filter.h>
+ #include <linux/memory.h>
+ #include <linux/printk.h>
++#include <linux/scs.h>
+ #include <linux/slab.h>
  
-+	/* It's a dump of all maps, see bpf_sk_storage_diag_put() */
-+	if (!nr_maps && !perfmon_capable())
-+		return ERR_PTR(-EPERM);
-+
- 	diag = kzalloc(struct_size(diag, maps, nr_maps), GFP_KERNEL);
- 	if (!diag)
- 		return ERR_PTR(-ENOMEM);
+ #include <asm/asm-extable.h>
+@@ -591,6 +592,12 @@ static int build_prologue(struct jit_ctx *ctx, bool ebpf_from_cbpf)
+ 		 * 12 registers are on the stack
+ 		 */
+ 		emit(A64_SUB_I(1, A64_SP, A64_FP, 96), ctx);
++		/*
++		 * Pop the return address of bpf_throw() from the shadow call
++		 * stack. The frames of the JIT put nothing there.
++		 */
++		if (scs_is_enabled())
++			emit(A64_SUB_I(1, A64_R(18), A64_R(18), 8), ctx);
+ 		/* The callback may use its own BPF stack, set up fp for it. */
+ 		ctx->fp_used = true;
+ 	}
+diff --git a/kernel/bpf/helpers.c b/kernel/bpf/helpers.c
+index 67139aa831723..1fc94928ca2a6 100644
+--- a/kernel/bpf/helpers.c
++++ b/kernel/bpf/helpers.c
+@@ -3081,6 +3081,7 @@ __bpf_kfunc notrace __no_sanitize_address void bpf_throw(u64 cookie)
+ 		WARN_ON_ONCE(!ctx.aux->exception_boundary);
+ 	WARN_ON_ONCE(!ctx.bp);
+ 	WARN_ON_ONCE(!ctx.cnt);
++	/* arm64 drops one entry of the shadow call stack, don't move the call to a callee */
+ 	ctx.aux->bpf_exception_cb(cookie, ctx.sp, ctx.bp, 0, 0);
+ 	WARN(1, "A call to BPF exception callback should never return\n");
+ }
 -- 
 2.53.0
 
