@@ -1,111 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911012;
-	b=u/Tk1dxs2yPt3vDDTHkk/A3avV/Cr/2qlQUL3nLf4bMr4SEasuoTj6f2Qz+2pwUgZnsJ
-	 AHVp61UmKYJlBLuugg6q8SuMw4Mf1Cg8s5+3jK5JZ/LoDUFCo5GIU85ujAvtcDs1Purvi
-	 1UNk5qXcbyTaOXNMyKVnXP1ODIAoUBcCzaF1vRm26Ya3xTFOX4B476yJ/lVfFFWzptwTY
-	 +dV6Ni6KEaYRb4zD97Se1bxzl3Daff0L2S2tDK0Ppa4NSgJ2H2NOD1xKLj2VNAdvo37vq
-	 DwXq7SSF/2AD6WD8Y2FY/IhAfVjSM+HYQgQn+kCulR8kN9rVYA/IsK1DQlC5PXABg2A==
+	t=1796911015;
+	b=At009I1slPUJw801WENbjeUfxR7tn4P9aBpaSU8Cgk8VPFoWN0ZygZh2UsQgrvHw8KB1
+	 5mzRMJan9gE0aK4i+XJbbkI2oY55BSlfW94bm+xOHJVyU6JyS+ft4vYWvIGRZkx8X3nBg
+	 AzmCQJ3CuU1uFyUXt8D33y2rtDj/feZM24wguK1KvuFVQzaFqXXUGw1n4fMCajjvXn5yN
+	 Pt4qBy5pMCvLMO4Vc1RxgtXPw1xSKLFQBu/Rml4eqIV67tum2IONBrK2EojQy8CHZbWtU
+	 GVHNTtUp/TzGEzthQ2oPYrH+A+T53W2PoIY/GhnThrwNHyNChmu4YgZljEUMMrT7I0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911012;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911015;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Kpm88Il2ZLEZciP/sQ5pwrBJGQgyd/r6ZQYMw+5KxZg=;
-	b=IKsX4ggrXrMogJa0bhO+o6g2YFH12k0Dl5vO69JkB4ep122KIMcMr97A9n6q1QOjatsG
-	 /Sr3bO1oMq1Kqmzr/FhwOR3RFsUuOuZZsvL0nKXVnFfm5QR2PvfzjRMf1wbsQxkQMhY1y
-	 gcfHmcf6fJhZUiBL5zgGvME4o197A5SUPmtyxWUtPPc3VIvXPvXkPZ4qIfzebQx2c9gFi
-	 oQbnhXvskYd4NxOhxIT5YqWiRUBgykRxq/5jWV3rE7V1K39oSmtJG1kC3KaFHogcbW3cH
-	 WEJi+Urj+T68UfBjCfNdmKUUAMaW8nMEBlkdztzt0NWe5NsjUv9nJHas7o4t742tKIw==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=Ra2LOlk4sepZ8hUdHZASvno35XpIMANcgf09Z0iRqCY=;
+	b=tHjlkhV13v9E69M0YsDHdPt2jxbMoVowD8teBMfKD8Dq2/bIip1kqrm61c+N15/gcT0J
+	 yB8wNH3cu5ysmmDJZL1e0ScAsYEIhVHTlKwjH9BxXt7V0XoFEh2tx7QUPMWEBm4XWnu8i
+	 wyOfJWbswLICSQwLsvzFqOtb6RfpV+3X7TXjE1/oxjzOU6UwfpOaI/tIXvTdy5eJxWOky
+	 akcys4JdcHKGPAAhOmcnNOr81ds1lB1RqmpoTtXu78u371ZIQANX99gckXcOWr07DbilB
+	 9aMMs3a3Tch+X7rV7tQYGSMDEHOF0D5ofIp1LmVWNxDpRi+5l5HDV214RwGSBf6pPlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oTXFpkiM;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eNkNsK6o;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AD00606A31A;
-	Thu, 10 Dec 2026 13:56:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57A39606A31D;
+	Thu, 10 Dec 2026 13:56:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oTXFpkiM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F6021F0092B;
-	Thu, 10 Dec 2026 13:56:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eNkNsK6o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD9011F0092B;
+	Thu, 10 Dec 2026 13:56:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911012;
-	bh=Kpm88Il2ZLEZciP/sQ5pwrBJGQgyd/r6ZQYMw+5KxZg=;
+	s=korg; t=1796911015;
+	bh=Ra2LOlk4sepZ8hUdHZASvno35XpIMANcgf09Z0iRqCY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oTXFpkiMjMtG6PyClADYghFRHah4oC0a3DKGPb7f/J3Az+NdonFuUEd9eoi6V/LIr
-	 6w4vLbj7glqrdVlZgzXo17gFvDg/budA+zdg2Hx8GWzAT2t/fXhkBWcQXJfBwKDXCt
-	 yCFth/oA0DfzWIeFk1jp8XaP5lz1gO9oPZI+R19M=
+	b=eNkNsK6o1Dc23hEY8CgNQzJOcNAmE3SZJkRbgsixDdqgPvAM2IXEjL9Kjoy98zBAi
+	 aqNoyI0TkBSB6C/vt0swKM+wFNSiRlmRiKISczsZYFg8f7azrwml7kYVZA3Ff7XDm2
+	 LRA07WHbwdjr8WuBgAWcwfnJJMFDU+OhVn3kMQQk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"David Hildenbrand (Arm)" <david@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Chris Mason <mason@kernel.org>,
-	Michal Hocko <mhocko@suse.com>,
-	Hongfu Li <lihongfu@kylinos.cn>,
-	"Muchun Song (ByteDance)" <muchun.song@linux.dev>,
-	"Oscar Salvador (SUSE)" <osalvador@kernel.org>,
-	Oscar Salvador <osalvador@suse.de>,
-	Jinmeng Zhou <jinmengzhou22@gmail.com>,
-	Andrea Arcangeli <aarcange@redhat.com>,
-	Naoya Horiguchi <nao.horiguchi@gmail.com>,
-	Hugh Dickins <hughd@google.com>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Dave Airlie <airlied@redhat.com>,
-	Vivek Kasireddy <vivek.kasireddy@intel.com>,
-	Gerd Hoffmann <kraxel@redhat.com>,
-	Mike Rapoport <rppt@kernel.org>,
-	Mel Gorman <mel@csn.ul.ie>,
-	Dave McCracken <dave.mccracken@oracle.com>,
-	Andy Whitcroft <apw@shadowen.org>,
-	Adam Litke <agl@us.ibm.com>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Rik van Riel <riel@surriel.com>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Harry Yoo <harry@kernel.org>,
-	Jann Horn <jannh@google.com>,
-	Lance Yang <lance.yang@linux.dev>,
-	James Houghton <jthoughton@google.com>,
-	Yang Shi <shy828301@gmail.com>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Pedro Falcato <pfalcato@suse.de>,
-	Gregory Price <gourry@gourry.net>,
-	Zi Yan <ziy@nvidia.com>,
-	Joshua Hahn <joshua.hahnjy@gmail.com>,
-	Rakie Kim <rakie.kim@sk.com>,
-	Ying Huang <ying.huang@linux.alibaba.com>,
-	Matthew Brost <matthew.brost@intel.com>,
-	Byungchul Park <byungchul@sk.com>,
-	Alistair Popple <apopple@nvidia.com>,
-	Wanpeng Li <liwanp@linux.vnet.ibm.com>,
-	Andi Kleen <ak@linux.intel.com>,
-	Kenneth W Chen <kenneth.w.chen@intel.com>,
-	David Rientjes <rientjes@google.com>,
-	Joern Engel <joern@logfs.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Michal Hocko <mhocko@suse.cz>,
-	"Aneesh Kumar K.V" <aneesh.kumar@linux.vnet.ibm.com>,
-	KAMEZAWA Hiroyuki <kamezawa.hiroyu@jp.fujitsu.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Sasha Levin <sasha.levin@oracle.com>,
-	Guillaume Morin <guillaume@morinfr.org>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	luojiajun <luojiajun3@huawei.com>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Daehyeon Ko <4ncienth@gmail.com>,
-	Ackerley Tng <ackerleytng@google.com>,
-	Jiaqi Yan <jiaqiyan@google.com>,
+	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
+	Usama Arif <usama.arif@linux.dev>,
+	Michael Chan <michael.chan@broadcom.com>,
+	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 315/509] mm/hugetlb: charge the copy made at fork to the parent
-Date: Thu, 10 Dec 2026 14:37:42 +0100
-Message-ID: <20261210134031.704037545@linuxfoundation.org>
+Subject: [PATCH 7.3 316/509] eth: bnxt: fix the agg page pool recycle ring size
+Date: Thu, 10 Dec 2026 14:37:43 +0100
+Message-ID: <20261210134031.731589993@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -121,158 +64,73 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: David Hildenbrand (Arm) <david@kernel.org>
+From: Usama Arif <usama.arif@linux.dev>
 
-[ Upstream commit 858187069c7923cadd022db0fdbc563a57720287 ]
+[ Upstream commit 28cfc94e29f5cc1b57a5af7a06b1702419732b5b ]
 
-When copying page tables during fork(), the child is not yet assigned to
-the right memcg.  When copying possibly pinned anon hugetlb folios, we
-must charge them to the parent's memcg, otherwise we can end up allocating
-more hugetlb folios than allowed.
+Commit f7dbedba6312 ("eth: bnxt: take page size into account for page
+pool recycling rings") sized the recycle ring of the agg page pool in
+pages, dividing the agg ring size by the number of agg buffers per page.
+Commit c55bf90a2112 ("eth: bnxt: adjust the fill level of agg queues
+with larger buffers") changed the divisor to rx_page_size /
+BNXT_RX_PAGE_SIZE, which is wrong in two cases:
 
-Let's fix it by charging the copy to the parent's mm, like we do when
-copying small folios in copy_present_page(), introducing a new helper
-function alloc_hugetlb_folio_for_fork().
+- On 64K-page kernels rx_page_size can only be 32K, so the divisor is
+  1, although each 64K page holds two agg buffers. With 1024 RX
+  descriptors the agg ring posts 2048 buffers in 1024 pages, while the
+  recycle ring can cache 2048 pages, or 128 MiB per RX queue.
 
-Link: https://lore.kernel.org/20261125-hugetlb_fixes_2-v1-0-db27fd2f71a8@kernel.org
-Link: https://patch.msgid.link/20261125-hugetlb_fixes_2-v1-1-db27fd2f71a8@kernel.org
-Fixes: c2deb1356d82 ("mm/hugetlb: charge folios to the target mm's memcg")
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Chris Mason <mason@kernel.org>
-Acked-by: Michal Hocko <mhocko@suse.com>
-Tested-by: Hongfu Li <lihongfu@kylinos.cn>
-  Link: https://lore.kernel.org/5dc5ea66-ba09-48d3-8c72-bcc5c141b6d9@kylinos.cn
-Reviewed-by: Hongfu Li <lihongfu@kylinos.cn>
-Reviewed-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
-Acked-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
-Cc: Oscar Salvador <osalvador@suse.de>
-Cc: Jinmeng Zhou <jinmengzhou22@gmail.com>
-Cc: Andrea Arcangeli <aarcange@redhat.com>
-Cc: Naoya Horiguchi <nao.horiguchi@gmail.com>
-Cc: Hugh Dickins <hughd@google.com>
-Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
-Cc: Dave Airlie <airlied@redhat.com>
-Cc: Vivek Kasireddy <vivek.kasireddy@intel.com>
-Cc: Gerd Hoffmann <kraxel@redhat.com>
-Cc: Mike Rapoport <rppt@kernel.org>
-Cc: Mel Gorman <mel@csn.ul.ie>
-Cc: Dave McCracken <dave.mccracken@oracle.com>
-Cc: Andy Whitcroft <apw@shadowen.org>
-Cc: Adam Litke <agl@us.ibm.com>
-Cc: Lorenzo Stoakes <ljs@kernel.org>
-Cc: Rik van Riel <riel@surriel.com>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: Harry Yoo <harry@kernel.org>
-Cc: Jann Horn <jannh@google.com>
-Cc: Lance Yang <lance.yang@linux.dev>
-Cc: James Houghton <jthoughton@google.com>
-Cc: Yang Shi <shy828301@gmail.com>
-Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Pedro Falcato <pfalcato@suse.de>
-Cc: Gregory Price <gourry@gourry.net>
-Cc: Zi Yan <ziy@nvidia.com>
-Cc: Joshua Hahn <joshua.hahnjy@gmail.com>
-Cc: Rakie Kim <rakie.kim@sk.com>
-Cc: Ying Huang <ying.huang@linux.alibaba.com>
-Cc: Matthew Brost <matthew.brost@intel.com>
-Cc: Byungchul Park <byungchul@sk.com>
-Cc: Alistair Popple <apopple@nvidia.com>
-Cc: Wanpeng Li <liwanp@linux.vnet.ibm.com>
-Cc: Andi Kleen <ak@linux.intel.com>
-Cc: Kenneth W Chen <kenneth.w.chen@intel.com>
-Cc: David Rientjes <rientjes@google.com>
-Cc: Joern Engel <joern@logfs.org>
-Cc: Jonathan Corbet <corbet@lwn.net>
-Cc: Shuah Khan <skhan@linuxfoundation.org>
-Cc: Randy Dunlap <rdunlap@infradead.org>
-Cc: Michal Hocko <mhocko@suse.cz>
-Cc: Aneesh Kumar K.V <aneesh.kumar@linux.vnet.ibm.com>
-Cc: KAMEZAWA Hiroyuki <kamezawa.hiroyu@jp.fujitsu.com>
-Cc: Kiryl Shutsemau <kas@kernel.org>
-Cc: Sasha Levin <sasha.levin@oracle.com>
-Cc: Guillaume Morin <guillaume@morinfr.org>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>
-Cc: luojiajun <luojiajun3@huawei.com>
-Cc: Josef Bacik <josef@toxicpanda.com>
-Cc: Daehyeon Ko <4ncienth@gmail.com>
-Cc: Ackerley Tng <ackerleytng@google.com>
-Cc: Jiaqi Yan <jiaqiyan@google.com>
+- When a memory provider sets rx_page_size above PAGE_SIZE, each buffer
+  is its own allocation and the fill level is already divided by
+  rx_page_size / BNXT_RX_PAGE_SIZE. Dividing again gives a 4K kernel
+  with 16K buffers a 256-entry ring for 1024 posted buffers.
 
- mm/hugetlb.c |   26 ++++++++++++++++++++++----
- 1 file changed, 22 insertions(+), 4 deletions(-)
+Divide the fill level by the number of buffers per allocation,
+max(PAGE_SIZE, rx_page_size) / rx_page_size. Nothing changes for
+kernels with pages of 32K or less that use the default buffer size.
 
+On a 64K arm64 host with a BCM57508 (32 queues, 1024 RX descriptors), a
+TCP receiver that drained its sockets every 1.5 s left about 1.8 GiB
+less memory in the agg page pools after the fix, 64 MiB per busy queue.
+This NIC's firmware lacks the VNIC RE_FLUSH capability bnxt needs for
+the queue API, so memory providers could not be bound. Instead, a
+test-only patch forcing rx_page_size to 16K and 32K on one queue of a
+4K kernel showed the ring going from 256 and 64 entries to 1024 and
+512, matching the buffers posted.
+
+Fixes: c55bf90a2112 ("eth: bnxt: adjust the fill level of agg queues with larger buffers")
+Suggested-by: Björn Töpel <bjorn@kernel.org>
+Signed-off-by: Usama Arif <usama.arif@linux.dev>
+Reviewed-by: Björn Töpel <bjorn@kernel.org>
+Reviewed-by: Michael Chan <michael.chan@broadcom.com>
+Link: https://patch.msgid.link/20261126182520.3301627-1-usama.arif@linux.dev
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- mm/hugetlb.c | 26 ++++++++++++++++++++++----
- 1 file changed, 22 insertions(+), 4 deletions(-)
+ drivers/net/ethernet/broadcom/bnxt/bnxt.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/mm/hugetlb.c b/mm/hugetlb.c
-index 85513fede68e8..4d17e0b177d5e 100644
---- a/mm/hugetlb.c
-+++ b/mm/hugetlb.c
-@@ -2976,8 +2976,9 @@ typedef enum {
-  * allocation).  New call sites should (probably) never set it to true!!
-  * When it's set, the allocation will bypass all vma level reservations.
-  */
--struct folio *alloc_hugetlb_folio(struct vm_area_struct *vma,
--				    unsigned long addr, bool cow_from_owner)
-+static struct folio *__alloc_hugetlb_folio(struct vm_area_struct *vma,
-+		unsigned long addr, bool cow_from_owner,
-+		struct mm_struct *memcg_mm)
+diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
+index 85563a90ecdfe..df8d8292b8142 100644
+--- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
++++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
+@@ -3948,7 +3948,8 @@ static int bnxt_alloc_rx_page_pool(struct bnxt *bp,
+ 				   struct bnxt_rx_ring_info *rxr,
+ 				   int numa_node)
  {
- 	struct hugepage_subpool *spool = subpool_vma(vma);
- 	struct hstate *h = hstate_vma(vma);
-@@ -3060,7 +3061,7 @@ struct folio *alloc_hugetlb_folio(struct vm_area_struct *vma,
- 		.nodemask = nodemask,
- 	};
- 
--	folio = hugetlb_alloc_folio(h, &mpoli, vma->vm_mm, alloc_flags);
-+	folio = hugetlb_alloc_folio(h, &mpoli, memcg_mm, alloc_flags);
- 
- 	mpol_cond_put(mpol);
- 
-@@ -3114,6 +3115,23 @@ struct folio *alloc_hugetlb_folio(struct vm_area_struct *vma,
- 	return ERR_PTR(ret);
- }
- 
-+struct folio *alloc_hugetlb_folio(struct vm_area_struct *vma,
-+		unsigned long addr, bool cow_from_owner)
-+{
-+	return __alloc_hugetlb_folio(vma, addr, cow_from_owner, vma->vm_mm);
-+}
-+
-+/*
-+ * Allocate a folio for a copy in the child VMA during fork(), charged to the
-+ * parent's mm: the child is not in its memory cgroup yet.
-+ */
-+static struct folio *alloc_hugetlb_folio_for_fork(struct vm_area_struct *dst_vma,
-+		unsigned long addr, struct mm_struct *src_mm)
-+{
-+	return __alloc_hugetlb_folio(dst_vma, addr, /* cow_from_owner = */ false,
-+				     src_mm);
-+}
-+
- static __init void *alloc_bootmem(struct hstate *h, int nid, bool node_exact)
- {
- 	if (hugetlb_early_cma(h))
-@@ -5043,7 +5061,7 @@ int copy_hugetlb_page_range(struct mm_struct *dst, struct mm_struct *src,
- 				spin_unlock(src_ptl);
- 				spin_unlock(dst_ptl);
- 				/* Do not use reserve as it's private owned */
--				new_folio = alloc_hugetlb_folio(dst_vma, addr, false);
-+				new_folio = alloc_hugetlb_folio_for_fork(dst_vma, addr, src);
- 				if (IS_ERR(new_folio)) {
- 					folio_put(pte_folio);
- 					ret = PTR_ERR(new_folio);
+-	unsigned int agg_size_fac = rxr->rx_page_size / BNXT_RX_PAGE_SIZE;
++	unsigned int agg_size_fac = max(PAGE_SIZE, rxr->rx_page_size) /
++				    rxr->rx_page_size;
+ 	const unsigned int rx_size_fac = PAGE_SIZE / SZ_4K;
+ 	struct page_pool_params pp = { 0 };
+ 	struct page_pool *pool;
 -- 
 2.53.0
 
