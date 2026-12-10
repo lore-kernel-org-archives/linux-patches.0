@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914638;
-	b=OV6mirY5XnLffc4pDFAXQ2BPxsqqYvzy9Ooli3Emfyksw/sBP3uJalUb/GpvFw8vEM2f
-	 YKYKrdKG689OSc5XmtSGkYPOaoO9BOCbdu95+/5Nu4x4GC6AjQVyZHfD4YyhMwpO/3NyC
-	 gj49lp8OieJW3Aw3P1uxm9tfDBLWDtDUwkFMeH+GDHtEosJ49agHOeYjTcazCkP0MhJx/
-	 fa5gQCOsqSc6EqhtVZuGytCrqXesIdOUUvfQgykOwzqBHEqlq0PFiWfdcfJrYbQAkUsuz
-	 yNlf1+pPfbrvBpHRf3Prfizi6Y454YoGRYsWfd0RX3Gyh7Bxt3V7mORZpDzEYjJN21Q==
+	t=1796914641;
+	b=Sc4XumbQKGC7CmymN/7L1s7SO5w5GrnXrd+6AeSmh2o7wKT0qAwwdoqqdry5lv+0LfaK
+	 4i4iSLbYmH7c7OuiecL6F6MKc3LzBY6fgvos3zROv/R/Nx9iznNcGVWdcSUm9cS4BlQM1
+	 c9/Un5ymLkgCeWlIjrn5BIDM0IfkcqMYpu1MXebRKAfYheD5MxZeKfErvM6YxbMtNP+Pz
+	 JV+/9XTgPtumvrxgeERjp/XDlW8wJER5z7M1ccdoDARSKwYSqCLpDP3XcT5b85BS4eSF1
+	 7xFmLsHL+UbSOU78seFBpI9tVKtix/MW1aQHOcWeMCDEi6umxAQNjUZVwKhL4jzuodw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914638;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914641;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=+66VQNw4V5PT01xFqqWLfgqQXMZm/phhYtPrVvh5SUY=;
-	b=xqwin9kndn10FyWQCPh59uJkaor9CgWUTZNn6CFSjC7T8wfSgPxRm6kzmxZv27J3p5qH
-	 q81eo/9JH4IRbWgyl5dORlYXu/pud6cx8uV3IqX8pB1Hgi1W+YTIZxMWqBsN7B1pyfMBT
-	 xegQLTGuh/3aCC/FV0dLECT05K2h+Q8TAGD2dIf8UEVc3Tck8B9xHGuenOb479Landd/o
-	 WQiVSwv52rmFfreQ8+X6shsF7DxHda0effDlwU9kX+EYHytiDtuVwvwz8/SUtbNJL/GfM
-	 hLsltWTTK74WkdA9Q5ab/QNHeuL797E4ar6ISvkSotmmDP1NPijaOgohSO+f83wEJkg==
+	bh=8Pi332GWAR50VgdA6twvau8iU2lpVQn3DaT4LP66gzQ=;
+	b=JepH3K7PzbBZR4+5BpPWWEkeywYWnBnr5awLbxcofcsHHddyhTwNHUnsGhstB/C5MQjE
+	 O9xOAl0dp4OhKlf5YFYF5EhhCGII4yxy0LihKBtbBJc2xhlsrq58T3ESqnrHMYyE3tNcG
+	 lveARCsI5gyPpQak5eSsUyVpKFMfJjpmGOO+3NM/utTbvIXBlsU80+c1e0YP8HYqZ7nax
+	 DpKqRJHuYtGKJJsCLX1Ie0qv5vBNTdQuRhI4t65hP/IRa3OL1j5jsqAM+zfNWKchSDsUy
+	 xeH2qXWhDE4LR3ar2VqxqTV+cPtAFlhXQ071QEljMFTgrhMgc/sSH72EP2G/xlXbeEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CH5QVh4U;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QQHql+1J;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CA56606A31A;
-	Thu, 10 Dec 2026 14:57:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28ADF606A330;
+	Thu, 10 Dec 2026 14:57:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CH5QVh4U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8556B1F0092B;
-	Thu, 10 Dec 2026 14:57:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QQHql+1J
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67B8E1F00936;
+	Thu, 10 Dec 2026 14:57:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914638;
-	bh=+66VQNw4V5PT01xFqqWLfgqQXMZm/phhYtPrVvh5SUY=;
+	s=korg; t=1796914641;
+	bh=8Pi332GWAR50VgdA6twvau8iU2lpVQn3DaT4LP66gzQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CH5QVh4UfmKqxr08U3YkxX34mMxGibHq4Yy0I+QJRlJ92FxuN5bPktOv9VMTLykzR
-	 RLVAlVpgoNRMzDUGavNQW2Tm+nblcmjZAS0iNL69UPdWudOg6cTII9XNe7EpjiSoh9
-	 2rgQPT57Eo8wX0qD2bPJNMUKhUXipkx1suA+XnDI=
+	b=QQHql+1JzasVAS5+bJkapV5fg7lGRxsgGBt/Yo6mzJXl6RrHB+XrOUmKQ0Q7lsGax
+	 V9QS3Wqgu4C3SLUK5XG6uiVNqsjCihL5KHXrPvFbKI5ya6zsnyMTgT8SdkLal8dLrS
+	 FV+msF/zjb+qS3c2hneb8u9QsZWDHFOuqxuQMV34=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jia Jia <physicalmtea@gmail.com>,
 	"Michael S. Tsirkin" <mst@redhat.com>,
+	sungbyeongchan <tjdqudcks0424@naver.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 338/592] vhost-scsi: do not count PI bytes in the data length
-Date: Thu, 10 Dec 2026 14:36:49 +0100
-Message-ID: <20261210134040.970233411@linuxfoundation.org>
+Subject: [PATCH 6.12 339/592] virtio_ring: use shadow flags when detaching split descriptors
+Date: Thu, 10 Dec 2026 14:36:50 +0100
+Message-ID: <20261210134040.993857094@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -68,80 +68,61 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jia Jia <physicalmtea@gmail.com>
+From: sungbyeongchan <tjdqudcks0424@naver.com>
 
-[ Upstream commit 1f5bc40e33d8b3e5e3b89047956099b0c19f1d3d ]
+[ Upstream commit e498eb93f961db1a1dfdabd373500f0d4019c9a4 ]
 
-vhost_scsi_handle_vq() moves pi_bytesout or pi_bytesin into the
-protection sgl and subtracts those bytes from exp_data_len.  The length
-passed to TCM is still exp_data_len + prot_bytes.
+Split virtqueues save descriptor flags and next indexes in desc_extra
+before publishing descriptors to the device. The detach path uses the
+shadow next index, but decides whether to continue by rereading the NEXT
+flag from the shared descriptor.
 
-prot_bytes comes from virtio_scsi_cmd_req_pi.  With
-VIRTIO_SCSI_F_T10_PI negotiated, vhost reads that header and does not
-check that the CDB is a READ or WRITE.  sbc_check_prot() replaces
-data_length from the CDB only when the protect field is non-zero.
-target_cmd_size_check() leaves a write's data_length unchanged when the
-CDB size is smaller, so a command that does not get that replacement
-keeps a data_length larger than the data sgl.
+Use the shadow flags for the continuation decision as well. This keeps
+all detach metadata in the same driver-owned snapshot and avoids an
+unnecessary shared-ring read.
 
-The KASAN report is a MODE SELECT whose header had pi_bytesout set.
-The data sgl held only the parameter list.  spc_emulate_modeselect()
-walked data_length and read the next physical page.
-
-Pass the data sgl length.  Protected READ and WRITE still take their
-length from the CDB in sbc_check_prot().
-
-KASAN reports:
-
-  BUG: KASAN: use-after-free in spc_emulate_modeselect+0x145/0x380 [target_core_mod]
-  Read of size 1
-
-  spc_emulate_modeselect
-  __target_execute_cmd
-  target_execute_cmd
-  vhost_scsi_write_pending
-  transport_generic_new_cmd
-  __target_submit
-  target_queued_submit_work
-  process_one_work
-  worker_thread
-  kthread
-  ret_from_fork
-  ret_from_fork_asm
-
-Fixes: 9f977ef7b671 ("vhost-scsi: Include prot_bytes into expected data transfer length")
-Signed-off-by: Jia Jia <physicalmtea@gmail.com>
+Fixes: 72b5e8958738 ("virtio-ring: store DMA metadata in desc_extra for split virtqueue")
+Acked-by: Michael S. Tsirkin <mst@redhat.com>
+Assisted-by: LLM
+Signed-off-by: sungbyeongchan <tjdqudcks0424@naver.com>
 Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
-Message-ID: <20261012103954.136698-1-physicalmtea@gmail.com>
+Message-ID: <20261008050423.32221-1-tjdqudcks0424@naver.com>
+[ sashal: Also cleared the shadow NEXT flag on the tail descriptor of every direct chain in virtqueue_add_split(), since this tree's add path sets NEXT on all descriptors and the new detach loop reads that shadow flag. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/vhost/scsi.c | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ drivers/virtio/virtio_ring.c | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/vhost/scsi.c b/drivers/vhost/scsi.c
-index fd9b4f2845244..b8ab7f6642da1 100644
---- a/drivers/vhost/scsi.c
-+++ b/drivers/vhost/scsi.c
-@@ -1293,9 +1293,17 @@ vhost_scsi_handle_vq(struct vhost_scsi *vs, struct vhost_virtqueue *vq)
- 		 * vhost_scsi_queue_data_in() and vhost_scsi_queue_status()
- 		 */
- 		cmd->tvc_vq_desc = vc.head;
-+		/*
-+		 * vhost_scsi_mapal() maps the PI bytes into cmd->prot_table.
-+		 * It maps the remaining exp_data_len bytes into cmd->table,
-+		 * which is the data SGL passed to the target core.  Its
-+		 * expected length must therefore exclude prot_bytes.
-+		 *
-+		 * sbc_check_prot() derives the data length for protected READ
-+		 * and WRITE commands from the CDB.
-+		 */
- 		vhost_scsi_target_queue_cmd(nexus, cmd, cdb, lun, task_attr,
--					    data_direction,
--					    exp_data_len + prot_bytes);
-+					    data_direction, exp_data_len);
- 		ret = 0;
- err:
- 		/*
+diff --git a/drivers/virtio/virtio_ring.c b/drivers/virtio/virtio_ring.c
+index a1caec073e0b0..cadbc9445c816 100644
+--- a/drivers/virtio/virtio_ring.c
++++ b/drivers/virtio/virtio_ring.c
+@@ -643,7 +643,7 @@ static inline int virtqueue_add_split(struct virtqueue *_vq,
+ 	}
+ 	/* Last one doesn't continue. */
+ 	desc[prev].flags &= cpu_to_virtio16(_vq->vdev, ~VRING_DESC_F_NEXT);
+-	if (!indirect && vq->do_unmap)
++	if (!indirect)
+ 		vq->split.desc_extra[prev & (vq->split.vring.num - 1)].flags &=
+ 			~VRING_DESC_F_NEXT;
+ 
+@@ -766,7 +766,6 @@ static void detach_buf_split(struct vring_virtqueue *vq, unsigned int head,
+ 			     void **ctx)
+ {
+ 	unsigned int i, j;
+-	__virtio16 nextflag = cpu_to_virtio16(vq->vq.vdev, VRING_DESC_F_NEXT);
+ 
+ 	/* Clear data ptr. */
+ 	vq->split.desc_state[head].data = NULL;
+@@ -774,7 +773,7 @@ static void detach_buf_split(struct vring_virtqueue *vq, unsigned int head,
+ 	/* Put back on free list: unmap first-level descriptors and find end */
+ 	i = head;
+ 
+-	while (vq->split.vring.desc[i].flags & nextflag) {
++	while (vq->split.desc_extra[i].flags & VRING_DESC_F_NEXT) {
+ 		vring_unmap_one_split(vq, i);
+ 		i = vq->split.desc_extra[i].next;
+ 		vq->vq.num_free++;
 -- 
 2.53.0
 
