@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911320;
-	b=yqWjwurrSWDjFfulQY7nQV7czJWqhw5wjJhYBEezXXDphsLz/u9IlG1qHimZ2yE8eEPQ
-	 dh8ldBsq6g1oBX6nsJeaD9FfKVW9Zi6f6FXQSF8klX6FdA2kygsZZ1D9XhhMqT8SgyeaK
-	 3JiPaysJxWAPRzHbTapaJQuRjEWKSDpGRCKi8wxQcRcKlXUKzL7l0mYabSbc5la3AUDmD
-	 mZ20H7wXy3Y1aptW/FtsgnIN//t19uJqm/fG7N7yYyHfStofeT1ePf5tn8Gxh/JKhglCK
-	 aROwsFvxrFvATIknYllZcpBjt3NmfxbOYeo5QwM6zTi5J5rxs7EsyWdi4e8a/Uuz9Rg==
+	t=1796911323;
+	b=ryYAA2g24uFnB22mfEbyhyNNjjAsLGAZjwKs1XkvgxraEHnJlYPrTwuxN5xk2PNsZGA7
+	 RM4PdoEPgPPXtSEINqnZPaaCzqpGqgpvy8eF4Tg7oFAkB3EVs3VibcogDxMQsQwyyinSo
+	 fcmyj2X8aUJMY5Xh86PNGLbNv4kR/kpz487YlWEJt4pQdh7HIIJSsi3D7Z59lsNJnWjOu
+	 RfFoHP7AOc4NVvX9+cTMpYya2H5YQfN9UDwvq9DHSygfRlctyurw3CM/jmmF6zrXdFN6v
+	 KRWqAk7G4VBGCoRyMZ7QlezRpqRSo6iS8Q4vbPV4DUjgX7kfpadO0360XkiQFjq82JQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911320;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911323;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=aC9yQJyCUm56FHn71bw0MmI2WTOuMBMARmk8COB/QKc=;
-	b=GkZ4WJ/3uNHg45L7/gouQ35bWMgaH2YHEkTnPraf9ctBHZMq1zB0z8MzC5RDY4zh1MVf
-	 cgIODfBQfYHcAsrdXoLKUoVvFLtbNbcpT8W7jT2WMo6ww9tMYjn+IASdmRo3CjzWAdp5L
-	 JFifVatPiOzEDU7j2rvckaOMj7fyDT8i6x5aQXiSzZEoASfWyPGXL2IARPUCkev4IiNSc
-	 feaPmoOxemGOx2tSTawvFk2lZqqADtWLQ6IWcjcWUQIHFEOpxiw8XOLFcgb4DEjJKUzRT
-	 Dw71P8GoPZmagchPteFl+PsW7wQM9pultxCmoH5T4hsW+4DpCsv8TrrFy954YoaQB4A==
+	bh=VZSA4iBGqUrzMaikhgryIpanpFNkL/O8cfp0j/qwdgI=;
+	b=uJRVtGhDAJ8J2Sg1z35uhBkm9J4FfUJxAqkXWc3CGK7jsqicLFZBcQZZxGpKsWcWOZCD
+	 wOjiQRvw0gkJJos/rdVH6O8kMQvAvMsPvGoNjh1zEyasvI6bPb3HuKNk8+UyGvpo+gAil
+	 vYotSRkq7csFbvZyX38auRzv5KPEpMOJAA92BHZUcDnTCFz05ZJnKRi0qw2C30+HGs0wv
+	 mAIOfDOQMUX6cFiChP8IsqB3kJE5jcpeDmv5ccm2xdzcEagsBf6XYMWl8aN7wB31bnwiE
+	 v944aVMuSDiOzcUB8O4ifr1NUfFCUoVN1T2M5oFe0PQccSOnvZ30RBus17zQQs7/E2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GxiWdTXs;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oPlJ1X4s;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57F41606A32F;
-	Thu, 10 Dec 2026 14:02:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E193B606A684;
+	Thu, 10 Dec 2026 14:02:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GxiWdTXs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6BFFE1F0092B;
-	Thu, 10 Dec 2026 14:01:59 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oPlJ1X4s
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E5131F00936;
+	Thu, 10 Dec 2026 14:02:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911319;
-	bh=aC9yQJyCUm56FHn71bw0MmI2WTOuMBMARmk8COB/QKc=;
+	s=korg; t=1796911322;
+	bh=VZSA4iBGqUrzMaikhgryIpanpFNkL/O8cfp0j/qwdgI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GxiWdTXsI28mGulYjNCJqdSjv5OewedszoLFMYlgnF4pAzz2WV2Mb6uSBcw+SB9Ut
-	 2UjJ/IAUOWuvr8KV1imZbfqAjscM0spDLd79CXOo4oTpcRI6ZSCQgvovchJylIGoSi
-	 V6fFiq/7tFUZQi2avcqAxu6Uo6PDJDjSIc9yy3BY=
+	b=oPlJ1X4s6cc1dPCu12d4i1bIBvde6yXQ0jRqKnz0RCjjUZGDnPCQ6WGb3WR4xuq6f
+	 FEOzEUiQGq2H3MtDCApv23Yvofd9IelJgzWcJn2I6nwDRvWlHw3M840yai3nq2eG9v
+	 lO/nrFmsQEfCqNAIyPcggt7UfdHHmBCNQ4TPTmho=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Pasha Tatashin <pasha.tatashin@soleen.com>,
-	Chris Down <chris@chrisdown.name>,
-	"Mike Rapoport (Microsoft)" <rppt@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 425/509] kho: dont release incoming bootmem areas when kho_init() fails
-Date: Thu, 10 Dec 2026 14:39:32 +0100
-Message-ID: <20261210134034.641865995@linuxfoundation.org>
+	James Sawyer <jamessawyer@outlook.com>,
+	syzbot+f16c1b285c9f63994eec@syzkaller.appspotmail.com,
+	Jason Xing <kerneljasonxing@gmail.com>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	Willem de Bruijn <willemb@google.com>
+Subject: [PATCH 7.3 408/509] xsk: set network header on skb at generic transmit
+Date: Thu, 10 Dec 2026 14:39:15 +0100
+Message-ID: <20261210134034.207427257@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -69,81 +70,70 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chris Down <chris@chrisdown.name>
+From: Jason Xing <kerneljasonxing@gmail.com>
 
-[ Upstream commit 0e88c65680e2d0afd0abc557d138aed52ed43593 ]
+commit ef7bf0628915c18d9391fb0c1fa78b581ab2c4be upstream.
 
-On a non-KHO boot, kho_reserve_bootmem() reserves the bootmem areas in
-memblock, and they stay reserved until kho_init() releases them as CMA.
+When constructing an skb in the XSK generic transmit path, neither
+xsk_build_skb() nor xsk_build_skb_zerocopy() calls
+skb_reset_network_header(). After __finalize_skb_around(), the
+network_header offset defaults to 0 (pointing to skb->head). The
+subsequent skb_reserve(skb, hr) moves skb->data forward by hr bytes,
+but leaves network_header still at 0. This makes skb_network_offset()
+return a negative value (-hr).
 
-On a KHO boot, the bootmem areas are inherited from the previous kernel.
-kexec loads the new kernel into them. kho_populate() adds them to
-memblock as free memory, because early allocations are made from them.
-Whatever is still free afterwards goes to the buddy allocator like any
-other memory.
+When such an skb reaches a tunnel driver like ipgre_xmit(), the call
+chain pskb_inet_may_pull() -> pskb_network_may_pull_reason() computes:
 
-Unfortunately however, if kho_init() fails, err_free_bootmem currently
-frees every area with free_reserved_area() on both kinds of boot. On a
-KHO boot this frees pages that are still in use, the kernel image among
-them, and frees buddy pages a second time.
+    pskb_may_pull_reason(skb, skb_network_offset(skb) + nhlen)
 
-With CONFIG_KEXEC_HANDOVER_DEBUGFS=y, kho_init() fails if debugfs is
-disabled, so a KHO kexec into a kernel with debugfs=off added to its
-command line is enough to hit this. In a VM, the new kernel then oopses
-in kho_init() and panics.
+The negative int from skb_network_offset() is implicitly promoted to
+unsigned int, wrapping around to a huge value. This triggers the
+DEBUG_NET_WARN_ON_ONCE(len > INT_MAX) in pskb_may_pull_reason().
 
-    BUG: kernel NULL pointer dereference, address: 0000000000000008
-    RIP: 0010:free_pcppages_bulk+0x10f/0x280
-    Call Trace:
-     free_frozen_page_commit+0x1fa/0x430
-     __free_frozen_pages+0x205/0x600
-     __free_reserved_area+0x7b/0x120
-     free_reserved_area+0x89/0xe0
-     kho_init+0x301/0x3e0
-     do_one_initcall+0x89/0x260
-     kernel_init_freeable+0x1e0/0x250
-     kernel_init+0x1f/0x140
-    Kernel panic - not syncing: Attempted to kill init! exitcode=0x00000009
+Call trace from syzkaller:
+  ipgre_xmit+0x958/0xcd0 net/ipv4/ip_gre.c:658
+  __netdev_start_xmit include/linux/netdevice.h:5400
+  netdev_start_xmit include/linux/netdevice.h:5409
+  __dev_direct_xmit+0x4b6/0x730 net/core/dev.c:4942
+  __xsk_generic_xmit net/xdp/xsk.c:1079
+  xsk_generic_xmit+0x277a/0x40a0 net/xdp/xsk.c:1120
 
-To fix this, let's only free the areas when this isn't a KHO boot,
-because that's when kho_reserve_bootmem() reserved them.
+Reset the network header so skb_network_offset() is valid (0). For the
+non-CHECKSUM_PARTIAL case, unlike AF_PACKET, AF_XDP does not need to
+locate the real L2/L3 boundary: an AF_XDP frame is always a complete,
+opaque blob from userspace. So resetting the network header is enough
+to restore the invariant and avoid the crash.
 
-With this applied, kho_init() still fails after the same kexec, but the
-kernel boots and the bootmem areas are left alone. A non-KHO boot with
-debugfs=off still frees the areas it reserved.
+Note this is not sufficient for CHECKSUM_PARTIAL skbs, where drivers
+derive the L2/L3 split from the header offsets for checksum offload;
+that will be handled separately after this patch.
 
-Fixes: c609c144b0e8 ("kexec: add KHO parsing support")
+Fixes: 3914d88f7608 ("xsk: Respect device's headroom and tailroom on generic xmit path")
 Cc: stable@vger.kernel.org
-Reviewed-by: Pasha Tatashin <pasha.tatashin@soleen.com>
-Signed-off-by: Chris Down <chris@chrisdown.name>
-Link: https://patch.msgid.link/c9c7b0465b1b27312eaa170692836dd30541bba0.1795835884.git.chris@chrisdown.name
-Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
-[ sashal: Adapted upstream bootmem references to the existing kho_scratch identifiers and err_free_scratch label. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Reported-by: James Sawyer <jamessawyer@outlook.com>
+Reported-by: syzbot+f16c1b285c9f63994eec@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=f16c1b285c9f63994eec
+Signed-off-by: Jason Xing <kerneljasonxing@gmail.com>
+Tested-by: James Sawyer <jamessawyer@outlook.com>
+Reviewed-by: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
+Link: https://patch.msgid.link/20261120073917.63158-1-kerneljasonxing@gmail.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/liveupdate/kexec_handover.c |   10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ net/xdp/xsk.c |    2 ++
+ 1 file changed, 2 insertions(+)
 
---- a/kernel/liveupdate/kexec_handover.c
-+++ b/kernel/liveupdate/kexec_handover.c
-@@ -1882,11 +1882,13 @@ err_free_kho_radix_tree:
- 	kho_radix_destroy_tree(tree);
- err_free_scratch:
- 	kho_out.fdt = NULL;
--	for (int i = 0; i < kho_scratch_cnt; i++) {
--		void *start = __va(kho_scratch[i].addr);
--		void *end = start + kho_scratch[i].size;
-+	if (!is_kho_boot()) {
-+		for (int i = 0; i < kho_scratch_cnt; i++) {
-+			void *start = __va(kho_scratch[i].addr);
-+			void *end = start + kho_scratch[i].size;
+--- a/net/xdp/xsk.c
++++ b/net/xdp/xsk.c
+@@ -930,6 +930,8 @@ static int xsk_skb_init_misc(struct sk_b
+ {
+ 	int err;
  
--		free_reserved_area(start, end, -1, "");
-+			free_reserved_area(start, end, -1, "");
-+		}
- 	}
- 	kho_enable = false;
- 	return err;
++	skb_reset_network_header(skb);
++
+ 	err = xsk_skb_destructor_set_addr(skb, addr);
+ 	if (unlikely(err))
+ 		return err;
 
 
