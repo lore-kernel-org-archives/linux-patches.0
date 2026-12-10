@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910689;
-	b=1gUlI0zwe+/3kUsM3lf2WbQgDUIgdUr4AryXzMjXCNj3pP8hPOai69UZfdXT7FnUQk/H
-	 R3UW7mQFGaLVdgVxOxO9+jya6u8SNzD2d1NFZM97+Vn6BXtlGtCpekPix3YOd2ATSLkFZ
-	 Coj476gfWacFc2ZJp3k9hiyZC006wd60dfhr2k7SdiyODW8zJJGgyawmtuwDNm4igU7GW
-	 FgysmrJb5fWU3pv5pPSPr7vzudspNPdi8HToLYV+2rjhh1x5E1l+nbZt96EaGiDaDi+V3
-	 d+kp6oZ3Ppme673EawFEbjtkVgJXG3OzJfdBXB07w3LaKO+8SUPyldlarUhp2KZ+Fmg==
+	t=1796910692;
+	b=ftpre6iFBYEUf19Cmmq5XEtdoXJ20INm1OwnCRZjinNnimFRSFPvvnv1kokp6uWPuE//
+	 bAVskkFUhdFQaOQMOBDsLi949OGdKah7EgIycuay0e/8+c1YJiK8MYRDB0TvNdaVlkxHK
+	 mXnp6d/+vRNiLON5IVYLDm5dlGV5H2TB4aonkSRwxSB9Xh5oALlR+acjfIGOrPL43W+rT
+	 VafQLZ7Op6JJpJ3mJFh1IPTgXyb1RRFlZXpFU3FrMBMxTwxGJVsioX/vzCXBFtJ54i/P2
+	 YqTLmFliFYTFipxpjFK17MVqAlg7e6q4SQj1MlqFQe7eXphAGLU0DII0t+98MG1bFOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910689;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910692;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=CJpOJT7mfFrYlPZRPORYsrFVqOYShIoPS27CiCeEARA=;
-	b=oZfDmMaHagAExuUTjI/KkexoI6d59I/9COQBvzCUvL0dPPhVRmfLhFMUjZvYr0RUGMVL
-	 fRR3YZO0a330P3tj7pB7EY/4r5CqeR2O6tyvEb9vTxCvSZVrpJGJqPqY0/9PuHlrMFzyX
-	 SY3Ry4m249Ixy+cQ7yXKrvoWIb5cUbgO22WRjQdEGPkrHIKz/iLkQn0H/I0uiXQ6tB6qc
-	 yiTZ5O32OYbO99wggZ9vslnMt6pu4B9aPv6e/GA+Q+6E1YtCvkFKz9+0uGWOB5zl+xI06
-	 jtkEXtk7PrvgmIDTayTv+baGQ1/LGKLReibLnOrpHPhDrNoNAE0z6OVzQJzZq7iux1g==
+	bh=5V4MUK3BkEicFR4LCrDnY0+FRGfFWIJ9rfSFuwVI5GY=;
+	b=dcgkAqK1QDoGSv07X25rJLpgLCR+K7xcrFMu8/sbIdSN40Vioxk/4RXuw+7eWwfdC3qa
+	 2+kuP1iFpyGrqZ/BEE62VlnpbFWTF7aFaUxqXckMsdtfLKByggXqcB50gQM3sVXig479E
+	 qJxC5LYczD/Vmirw7kA2ysi6rEJ56Cq6Rdin/934YI6A98D3pZgRQ+TU/c2vXphwdhGg7
+	 3zwIEg0AS9tFyReyt+ZapH3nrz0Qraqbtj524Q44zbnnL59jRYOTc6ZQ8OAnQf2YZjMot
+	 ytsueNUFDYLkYthifPrK6ntU+4kWaU0pPGpH10cX3ltBevqdkKe4aiDEmXmGRJIEtLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0E0WdsNN;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UFTFrcWJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F6C1606A6B3;
-	Thu, 10 Dec 2026 13:51:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74A6D606A687;
+	Thu, 10 Dec 2026 13:51:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0E0WdsNN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC5191F00A12;
-	Thu, 10 Dec 2026 13:51:28 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UFTFrcWJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A66661F00A04;
+	Thu, 10 Dec 2026 13:51:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910689;
-	bh=CJpOJT7mfFrYlPZRPORYsrFVqOYShIoPS27CiCeEARA=;
+	s=korg; t=1796910692;
+	bh=5V4MUK3BkEicFR4LCrDnY0+FRGfFWIJ9rfSFuwVI5GY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=0E0WdsNNbNXpgYP5th6NexEdZRWe+3jZQI6wHxUOUikpvvwOeh4AwXnqsl9WPa1w3
-	 qNyFiumix6lypnQVKQzre/2tsbCHLX237wpOKcvXIrjTY91qQ7RUdsFST7Brc4Xwpx
-	 AA0G9z4WwEr+B5XIrb73Vdyr5JcM+72az7VHQXtg=
+	b=UFTFrcWJbHNFRCe1JqrPh0kWsDl/enbWdBZS4LXxfiGZSgKHsLlqbsejqL1UXR71c
+	 Jn5O9hTFFRtXZGlqwyEv9SvH+eEbT9ig5tA1a2mvVZ88jz04Sb5zdfZ5qdEVWeiLAs
+	 bAcFL0//UvVz99jfVl5esGNDJxbKV8rw9PMPl0/A=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Yaohan Li <shunsheng1218@gmail.com>,
+	syzbot+0f659760bac1ecb01812@syzkaller.appspotmail.com,
+	Mingbing Zhai <zhaimingbing@cmss.chinamobile.com>,
 	"Michael S. Tsirkin" <mst@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 163/509] virtio_console: defer HVC polling out of the virtqueue callback
-Date: Thu, 10 Dec 2026 14:35:10 +0100
-Message-ID: <20261210134027.682151135@linuxfoundation.org>
+Subject: [PATCH 7.3 164/509] virtio_balloon: drain update works on probe error paths
+Date: Thu, 10 Dec 2026 14:35:11 +0100
+Message-ID: <20261210134027.709158509@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -68,76 +69,107 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yaohan Li <shunsheng1218@gmail.com>
+From: Mingbing Zhai <zhaimingbing@cmss.chinamobile.com>
 
-[ Upstream commit bf04ebd04ece76f4d1f52ea45b518e0da9fde1aa ]
+[ Upstream commit f92b9970303096810744aa4b59f14a98339a09fd ]
 
-The input virtqueue callback calls hvc_poll() on port->cons.hvc
-without any synchronization against HVC adapter removal.  A port
-removed via a VIRTIO_CONSOLE_PORT_REMOVE control message runs
-unplug_port() -> hvc_remove(), which drops the adapter's last
-tty_port reference and frees it, while the callback may still be
-about to dereference the freed adapter:
+init_vqs() arms the stats virtqueue callback, so an update work can
+already be queued on the system freezable workqueue while
+virtballoon_probe() is still running.  If a later probe step fails, the
+error unwind deletes the virtqueues and frees vb without stopping the
+works, and the queued work runs after the balloon struct is gone:
 
-    BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave
-    BUG: KASAN: slab-use-after-free in __hvc_poll
+  BUG: KFENCE: use-after-free read in virtqueue_get_buf_ctx
+   update_balloon_stats_func+0x121/0x300
+   Workqueue: events_freezable update_balloon_stats_func
 
-Both sides hold only the port kref; nothing protects
-struct hvc_struct between the callback's pointer read and its use.
+remove() already handles this via virtballoon_quiesce().  Factor the
+stopping of the update works out of it and run it on the probe error
+path as well, before the queues and vb go away.
 
-Do not touch the adapter from hard IRQ context at all.  Only wake
-the HVC worker with hvc_kick(): khvcd polls registered adapters
-while holding hvc_structs_mutex, which also serializes
-hvc_port_destruct() before it removes the adapter from the list
-and frees it, so the worker can never poll a removed adapter.  The
-callback now only reads the adapter pointer value (never
-dereferences it) to decide whether to kick; a stale value can cause
-at most a harmless extra kick.  The IS_ERR_OR_NULL() check also
-avoids waking the worker for a port whose hvc_alloc() failed.
+The same hole exists when init_vqs() itself fails after
+virtio_find_vqs() succeeded: the stats priming can fail with the queues
+up and the callback armed, yet probe jumps straight to out_free_vb and
+leaks the virtqueues while the queued work still references vb.  Unwind
+inside init_vqs() in that case, stopping the works before the queues
+are deleted.
 
-The price is one extra scheduling latency for console input
-delivery.  A 64-byte echo benchmark over a virtio console port
-shows no significant difference (RTT p50 0.089 ms vs 0.083 ms,
-855 vs 767 msg/s).
+Also reset the device before del_vqs() on these paths, like
+remove_common() and the virtio_net/virtio_scsi error unwinds do:
+without the reset the queues stay enabled on the device and the next
+probe fails in setup_vq() with -ENOENT.
 
-The race and the fix were verified with an injection-assisted QEMU
-setup: stalling the callback between the waitqueue wakeup and the
-adapter access while a QMP device_del removes the port produces six
-slab-use-after-free reports per run on the unpatched kernel and
-zero reports with this change.
+The drained work takes vb->wakeup_lock in process_wakeup_event() and
+finish_wakeup_event(), so this depends on "virtio_balloon: initialize
+wakeup_lock before virtqueues are set up", which moves that
+spin_lock_init() to the top of probe.
 
-This issue was investigated and the fix was developed with AI
-assistance (ZCode/GLM-4).
-
-Fixes: 203baab8ba319 ("virtio: console: Introduce function to hand off data from host to readers")
-Signed-off-by: Yaohan Li <shunsheng1218@gmail.com>
+Fixes: fad7b7b27b6a ("virtio_balloon: Use a workqueue instead of "vballoon" kthread")
+Fixes: 74cf5b169c4c ("virtio-balloon: remove BUG() in init_vqs")
+Reported-by: syzbot+0f659760bac1ecb01812@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=0f659760bac1ecb01812
+Signed-off-by: Mingbing Zhai <zhaimingbing@cmss.chinamobile.com>
 Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
-Message-ID: <20261105114450.971521-1-shunsheng1218@gmail.com>
+Message-ID: <20261109072651.1410-1-zhaimingbing@cmss.chinamobile.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/char/virtio_console.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ drivers/virtio/virtio_balloon.c | 22 +++++++++++++++++-----
+ 1 file changed, 17 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/char/virtio_console.c b/drivers/char/virtio_console.c
-index 019bcae81af5c..c5b3a6c0ff3d7 100644
---- a/drivers/char/virtio_console.c
-+++ b/drivers/char/virtio_console.c
-@@ -1820,7 +1820,14 @@ static void in_intr(struct virtqueue *vq)
+diff --git a/drivers/virtio/virtio_balloon.c b/drivers/virtio/virtio_balloon.c
+index 8c1b47ec17a29..b30a0ca262926 100644
+--- a/drivers/virtio/virtio_balloon.c
++++ b/drivers/virtio/virtio_balloon.c
+@@ -554,6 +554,17 @@ static void update_balloon_stats_func(struct work_struct *work)
+ 	finish_wakeup_event(vb);
+ }
  
- 	wake_up_interruptible(&port->waitqueue);
++/* Stop queueing of and drain any pending balloon update works. */
++static void virtballoon_stop_updates(struct virtio_balloon *vb)
++{
++	spin_lock_irq(&vb->stop_update_lock);
++	vb->stop_update = true;
++	spin_unlock_irq(&vb->stop_update_lock);
++
++	cancel_work_sync(&vb->update_balloon_size_work);
++	cancel_work_sync(&vb->update_balloon_stats_work);
++}
++
+ static void update_balloon_size_func(struct work_struct *work)
+ {
+ 	struct virtio_balloon *vb;
+@@ -633,6 +644,9 @@ static int init_vqs(struct virtio_balloon *vb)
+ 		if (err) {
+ 			dev_warn(&vb->vdev->dev, "%s: add stat_vq failed\n",
+ 				 __func__);
++			virtballoon_stop_updates(vb);
++			virtio_reset_device(vb->vdev);
++			vb->vdev->config->del_vqs(vb->vdev);
+ 			return err;
+ 		}
+ 		virtqueue_kick(vb->stats_vq);
+@@ -1075,6 +1089,8 @@ static int virtballoon_probe(struct virtio_device *vdev)
+ 	if (virtio_has_feature(vdev, VIRTIO_BALLOON_F_FREE_PAGE_HINT))
+ 		destroy_workqueue(vb->balloon_wq);
+ out_del_vqs:
++	virtballoon_stop_updates(vb);
++	virtio_reset_device(vdev);
+ 	vdev->config->del_vqs(vdev);
+ out_free_vb:
+ 	mutex_destroy(&vb->balloon_lock);
+@@ -1115,11 +1131,7 @@ static void virtballoon_quiesce(struct virtio_balloon *vb)
+ 	if (virtio_has_feature(vdev, VIRTIO_BALLOON_F_FREE_PAGE_HINT))
+ 		virtio_balloon_unregister_shrinker(vb);
  
--	if (is_console_port(port) && hvc_poll(port->cons.hvc))
-+	/*
-+	 * Leave HVC polling to the khvcd thread: it walks its adapter list
-+	 * under hvc_structs_mutex, which also serializes adapter
-+	 * destruction, so it cannot poll a removed adapter.  Do not touch
-+	 * the adapter here: hvc_remove() can free it concurrently during
-+	 * port unplug and this callback holds no reference to it.
-+	 */
-+	if (!IS_ERR_OR_NULL(READ_ONCE(port->cons.hvc)))
- 		hvc_kick();
+-	spin_lock_irq(&vb->stop_update_lock);
+-	vb->stop_update = true;
+-	spin_unlock_irq(&vb->stop_update_lock);
+-	cancel_work_sync(&vb->update_balloon_size_work);
+-	cancel_work_sync(&vb->update_balloon_stats_work);
++	virtballoon_stop_updates(vb);
  
- 	kref_put(&port->kref, remove_port);
+ 	if (virtio_has_feature(vdev, VIRTIO_BALLOON_F_FREE_PAGE_HINT))
+ 		cancel_work_sync(&vb->report_free_page_work);
 -- 
 2.53.0
 
