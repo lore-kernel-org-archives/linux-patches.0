@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910555;
-	b=zHufC1VFNu8pu/cw8KVMNCrR0WMTe9tmPPQsxte8Sp6zaQBmkLq/L5i2la1xeWQ8EOxL
-	 Ei9iJSyEbDjUhE78xR4Jc2lHZ40jXUnnOJWeBPAoVaS84lhiqQQvQNSbLz3dDiPLCEKWc
-	 3KgAUC3x2V8Qv4y/y0a7I6snJoiGIen83qnQUxnAs2QS4/0732shh6mMz/WhhXs3GITbS
-	 GaUbJlsQGdgpsbmWCZ6eHhMeBNDV9Q8gvCenb0Nz/1OcUDHZGWVaWVPErH4g2FsGRLwnv
-	 FHp8T6yLhPcYxgZ0emOTyzDseNWYib7b6FLkPo12ETVGy2FCWuEWOG6BxgrqLxW1nqQ==
+	t=1796910558;
+	b=ChBjIQ8lojL/MEXxkH14QGnUyb/wtRNtd8IfrBF+hxX/ilmSQ3rnjbpMLJmnUBrEwYY2
+	 MGFggDvcMyCPvRPH1lIEYdDI0BVrCselBwOIaAlIcELpzIMjUOJC2nM3k6AbAbKo3SY+/
+	 0Ddadzk2xypy9NBywgSaq1dgDYsvM2e+gEtW+5ZRZWoNvWx5VwRVwuOVJDg4T9EC9ojOX
+	 oNVXwG9dqjO7VjtMVMdplubZ7HuGg9ELs/ewX51CZhNvB5gl/NaibS6NWM8SScOSXw/6M
+	 tYJUDxuIJmdXBrqzuA9WvFVIbhhMlN0R2uKdp5tQWjbl89pP7PUe+5IkJlty3EMrAJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910555;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910558;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=boJiKeVCQdAhjmRo7K4a6sOO0GrWgN3jaAGm5N2om3k=;
-	b=WKgM1WNK/nAU/ouFo1Yxx0kn519M7jeMfuW+zpSFDlxFjqD4T3fWTKIqVKbotPcgp2XS
-	 dB4Xnx4+vs5ya7sPhqdRqwaHfKRVhTkXCqlrY4Nf3Zzo1CAJpSxhjC4eC8aI10N3h+ysG
-	 3wh86KfpiWjnDfWD8Pt056x/6X5l7oV7uNVDWHPAHClMad7stJMID6MsuOrgWbcch9ISf
-	 ZXJZgDUKQevcAXZDKeS85aRbpU16HTlGXBoiDrpPGXvDrR1NzCmpEzzhLUAlKgyGEUcMo
-	 gDHdty8sRb3hufqSRHyK4/rzBXRKPGHZq2U/19PHlI6xNOuvu9XKzkSI9keUsBULM8Q==
+	bh=SmWukmmaiyyhaKv6egswDq2CA3CuU7Ez4TERggBDu5I=;
+	b=GdwZKz0fsnkymknx5ieNuEh9pxiYq/IL73QgkCBQlZId9kGkxBJRyOIf6BH1oBMeEe3+
+	 RV8O4Ktv8zi3k5wCxqcsxMYokMky5HgXJzwhAMKY7Mlus0zZXi8w5XEn2GmQ6ds7/2PIA
+	 WZKWASl0mY8sXRXdcHJ4gOLMzclzza48zEcSlMIYfehXzHJwvp84ma+8oSBZOQQwuOA3o
+	 fpPqKHnFkEqOuQjujCSQUsSggvVFh+LHh62eGR+kx/aOoi4Wqd6ByCO6rKL/U3r0ipI64
+	 L2dPzTBoeWOAtNlN2cPFq/U6kegGZJyb2b28+aEJ4tru1ncFHm1O3Hs+Bk0X9jrYVpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gywGWZyI;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PNYnLAnC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71316606A31A;
-	Thu, 10 Dec 2026 13:49:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5636E606A31A;
+	Thu, 10 Dec 2026 13:49:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gywGWZyI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE6141F0092B;
-	Thu, 10 Dec 2026 13:49:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PNYnLAnC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A537B1F0092B;
+	Thu, 10 Dec 2026 13:49:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910555;
-	bh=boJiKeVCQdAhjmRo7K4a6sOO0GrWgN3jaAGm5N2om3k=;
+	s=korg; t=1796910558;
+	bh=SmWukmmaiyyhaKv6egswDq2CA3CuU7Ez4TERggBDu5I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gywGWZyIOA1aklI+wDRwAev5RirjIu669lGaiiwNRJbxybmI8TThkfzJLWRS6C+vq
-	 9HxazQIXSBOgl65m/w6g5tzCMB7HrhJGnSvthDkNRYHvDOqDEx69V8PgDU2zWwR6t1
-	 b6BKN3xqnBWqwK0Ks3CnRRIzAC7TMXP9F2GLRf8A=
+	b=PNYnLAnCoXfQ8ExCHRvY+0n7ii1nJYnV6YilWoe8AkGphuzJFgxQwBKxm0hKOSaS+
+	 Yp6ibOnhFTQ+2383aLVz8ZBRFYS4L5/IKay8SUBQ2aBfO4pHFpLLKa9hzFVwmurjqP
+	 a3qz6aj2VimJFIkvRPo9kl2AYKdhIaSEq7/rFSDs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Taniya Das <taniya.das@oss.qualcomm.com>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Abel Vesa <abel.vesa@oss.qualcomm.com>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 153/509] clk: qcom: gcc-glymur: use collapse-voting for PCIe GDSCs
-Date: Thu, 10 Dec 2026 14:35:00 +0100
-Message-ID: <20261210134027.423417706@linuxfoundation.org>
+	stable <stable@kernel.org>,
+	"William A. Kennington III" <william@wkennington.com>,
+	Oliver Neukum <oneukum@suse.com>
+Subject: [PATCH 7.3 118/509] USB: cdc-acm: refuse writes after disconnect
+Date: Thu, 10 Dec 2026 14:34:25 +0100
+Message-ID: <20261210134026.499794420@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -70,153 +68,107 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Taniya Das <taniya.das@oss.qualcomm.com>
+From: William A. Kennington III <william@wkennington.com>
 
-[ Upstream commit 60521e4ff9e7f1b41758f387842d73667a7f0410 ]
+commit b92566b2648c5661a571f693336dba7a32d5dc3b upstream.
 
-The PCIe GDSCs can be shared with other masters and should use the APCS
-collapse-vote register when updating the power state.
+Commit 7fb57a019f94 ("USB: cdc-acm: Fix potential deadlock (lockdep
+warning)") stopped clearing acm->dev in acm_disconnect() and replaced
+ACM_READY() with acm->disconnected, but left the write path checking
+!acm->dev and dropped the disconnect check from acm_tty_write_room().
+Because acm_disconnect() frees the write buffers with
+usb_free_coherent() and acm_probe() only pins acm->control, a late
+acm_tty_write() call dereferences freed memory.
 
-This is also needed to disable power domains that boot firmware enabled
-through the vote register.
+This can happen when a CDC-ACM device disconnects while a file
+descriptor remains open with a line discipline such as mctp-serial
+attached. Hangup closes the line discipline, but a subsequent reopen of
+the hung-up TTY calls tty_reopen() -> tty_ldisc_reinit() from the saved
+c_line before acm_tty_open() fails with -ENODEV. Because the original
+descriptor keeps tty->count non-zero, the reinitialized mctp-serial
+instance stays attached and faults in memcpy() inside acm_tty_write() on
+the freed wb->buf when transmitting.
 
-Describe the collapse-vote register and mask for every PCIe and PCIe PHY
-GDSC.
+Pin acm->data alongside acm->control until acm_port_destruct() so the
+unlocked dev_vdbg() in acm_tty_write() stays valid across disconnect,
+check acm->disconnected at the start of the write_lock critical section,
+report zero room in acm_tty_write_room() once disconnected, and set
+acm->disconnected under write_lock in acm_disconnect() so any concurrent
+writer finishes before the URBs are poisoned and the buffers are freed.
 
-Fixes: efe504300a17 ("clk: qcom: gcc: Add support for Global Clock Controller")
-Signed-off-by: Taniya Das <taniya.das@oss.qualcomm.com>
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
-Link: https://patch.msgid.link/20261028-gcc_glymur_pcie-v1-1-a2163e1d2b9b@oss.qualcomm.com
-Signed-off-by: Bjorn Andersson <andersson@kernel.org>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: 7fb57a019f94 ("USB: cdc-acm: Fix potential deadlock (lockdep warning)")
+Cc: stable <stable@kernel.org>
+Signed-off-by: William A. Kennington III <william@wkennington.com>
+Acked-by: Oliver Neukum <oneukum@suse.com>
+Link: https://patch.msgid.link/20261120070353.956978-1-william@wkennington.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/clk/qcom/gcc-glymur.c | 26 ++++++++++++++++++++++++++
- 1 file changed, 26 insertions(+)
+ drivers/usb/class/cdc-acm.c |   18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/clk/qcom/gcc-glymur.c b/drivers/clk/qcom/gcc-glymur.c
-index a47a2c6b961ba..7195d37bd7703 100644
---- a/drivers/clk/qcom/gcc-glymur.c
-+++ b/drivers/clk/qcom/gcc-glymur.c
-@@ -7581,6 +7581,8 @@ static struct gdsc gcc_pcie_0_tunnel_gdsc = {
- 	.en_rest_wait_val = 0x2,
- 	.en_few_wait_val = 0x2,
- 	.clk_dis_wait_val = 0xf,
-+	.collapse_ctrl = 0x6214c,
-+	.collapse_mask = BIT(2),
- 	.pd = {
- 		.name = "gcc_pcie_0_tunnel_gdsc",
- 	},
-@@ -7593,6 +7595,8 @@ static struct gdsc gcc_pcie_1_tunnel_gdsc = {
- 	.en_rest_wait_val = 0x2,
- 	.en_few_wait_val = 0x2,
- 	.clk_dis_wait_val = 0xf,
-+	.collapse_ctrl = 0x6214c,
-+	.collapse_mask = BIT(1),
- 	.pd = {
- 		.name = "gcc_pcie_1_tunnel_gdsc",
- 	},
-@@ -7605,6 +7609,8 @@ static struct gdsc gcc_pcie_2_tunnel_gdsc = {
- 	.en_rest_wait_val = 0x2,
- 	.en_few_wait_val = 0x2,
- 	.clk_dis_wait_val = 0xf,
-+	.collapse_ctrl = 0x6214c,
-+	.collapse_mask = BIT(3),
- 	.pd = {
- 		.name = "gcc_pcie_2_tunnel_gdsc",
- 	},
-@@ -7617,6 +7623,8 @@ static struct gdsc gcc_pcie_3a_gdsc = {
- 	.en_rest_wait_val = 0x2,
- 	.en_few_wait_val = 0x2,
- 	.clk_dis_wait_val = 0xf,
-+	.collapse_ctrl = 0x6214c,
-+	.collapse_mask = BIT(4),
- 	.pd = {
- 		.name = "gcc_pcie_3a_gdsc",
- 	},
-@@ -7629,6 +7637,8 @@ static struct gdsc gcc_pcie_3a_phy_gdsc = {
- 	.en_rest_wait_val = 0x2,
- 	.en_few_wait_val = 0x2,
- 	.clk_dis_wait_val = 0x2,
-+	.collapse_ctrl = 0x6214c,
-+	.collapse_mask = BIT(5),
- 	.pd = {
- 		.name = "gcc_pcie_3a_phy_gdsc",
- 	},
-@@ -7641,6 +7651,8 @@ static struct gdsc gcc_pcie_3b_gdsc = {
- 	.en_rest_wait_val = 0x2,
- 	.en_few_wait_val = 0x2,
- 	.clk_dis_wait_val = 0xf,
-+	.collapse_ctrl = 0x6214c,
-+	.collapse_mask = BIT(6),
- 	.pd = {
- 		.name = "gcc_pcie_3b_gdsc",
- 	},
-@@ -7653,6 +7665,8 @@ static struct gdsc gcc_pcie_3b_phy_gdsc = {
- 	.en_rest_wait_val = 0x2,
- 	.en_few_wait_val = 0x2,
- 	.clk_dis_wait_val = 0x2,
-+	.collapse_ctrl = 0x6214c,
-+	.collapse_mask = BIT(7),
- 	.pd = {
- 		.name = "gcc_pcie_3b_phy_gdsc",
- 	},
-@@ -7665,6 +7679,8 @@ static struct gdsc gcc_pcie_4_gdsc = {
- 	.en_rest_wait_val = 0x2,
- 	.en_few_wait_val = 0x2,
- 	.clk_dis_wait_val = 0xf,
-+	.collapse_ctrl = 0x6214c,
-+	.collapse_mask = BIT(10),
- 	.pd = {
- 		.name = "gcc_pcie_4_gdsc",
- 	},
-@@ -7677,6 +7693,8 @@ static struct gdsc gcc_pcie_4_phy_gdsc = {
- 	.en_rest_wait_val = 0x2,
- 	.en_few_wait_val = 0x2,
- 	.clk_dis_wait_val = 0x2,
-+	.collapse_ctrl = 0x6214c,
-+	.collapse_mask = BIT(11),
- 	.pd = {
- 		.name = "gcc_pcie_4_phy_gdsc",
- 	},
-@@ -7689,6 +7707,8 @@ static struct gdsc gcc_pcie_5_gdsc = {
- 	.en_rest_wait_val = 0x2,
- 	.en_few_wait_val = 0x2,
- 	.clk_dis_wait_val = 0xf,
-+	.collapse_ctrl = 0x6214c,
-+	.collapse_mask = BIT(8),
- 	.pd = {
- 		.name = "gcc_pcie_5_gdsc",
- 	},
-@@ -7701,6 +7721,8 @@ static struct gdsc gcc_pcie_5_phy_gdsc = {
- 	.en_rest_wait_val = 0x2,
- 	.en_few_wait_val = 0x2,
- 	.clk_dis_wait_val = 0x2,
-+	.collapse_ctrl = 0x6214c,
-+	.collapse_mask = BIT(9),
- 	.pd = {
- 		.name = "gcc_pcie_5_phy_gdsc",
- 	},
-@@ -7713,6 +7735,8 @@ static struct gdsc gcc_pcie_6_gdsc = {
- 	.en_rest_wait_val = 0x2,
- 	.en_few_wait_val = 0x2,
- 	.clk_dis_wait_val = 0xf,
-+	.collapse_ctrl = 0x6214c,
-+	.collapse_mask = BIT(12),
- 	.pd = {
- 		.name = "gcc_pcie_6_gdsc",
- 	},
-@@ -7725,6 +7749,8 @@ static struct gdsc gcc_pcie_6_phy_gdsc = {
- 	.en_rest_wait_val = 0x2,
- 	.en_few_wait_val = 0x2,
- 	.clk_dis_wait_val = 0x2,
-+	.collapse_ctrl = 0x6214c,
-+	.collapse_mask = BIT(13),
- 	.pd = {
- 		.name = "gcc_pcie_6_phy_gdsc",
- 	},
--- 
-2.53.0
-
+--- a/drivers/usb/class/cdc-acm.c
++++ b/drivers/usb/class/cdc-acm.c
+@@ -762,6 +762,7 @@ static void acm_port_destruct(struct tty
+ 	if (acm->minor != ACM_MINOR_INVALID)
+ 		acm_release_minor(acm);
+ 	usb_put_intf(acm->control);
++	usb_put_intf(acm->data);
+ 	kfree(acm->country_codes);
+ 	kfree(acm);
+ }
+@@ -848,6 +849,11 @@ static ssize_t acm_tty_write(struct tty_
+ 	dev_vdbg(&acm->data->dev, "%zu bytes from tty layer\n", count);
+ 
+ 	spin_lock_irqsave(&acm->write_lock, flags);
++	if (acm->disconnected) {
++		spin_unlock_irqrestore(&acm->write_lock, flags);
++		return -ENODEV;
++	}
++
+ 	wbn = acm_wb_alloc(acm);
+ 	if (wbn < 0) {
+ 		spin_unlock_irqrestore(&acm->write_lock, flags);
+@@ -855,12 +861,6 @@ static ssize_t acm_tty_write(struct tty_
+ 	}
+ 	wb = &acm->wb[wbn];
+ 
+-	if (!acm->dev) {
+-		wb->use = false;
+-		spin_unlock_irqrestore(&acm->write_lock, flags);
+-		return -ENODEV;
+-	}
+-
+ 	count = (count > acm->writesize) ? acm->writesize : count;
+ 	dev_vdbg(&acm->data->dev, "writing %zu bytes\n", count);
+ 	memcpy(wb->buf, buf, count);
+@@ -890,6 +890,9 @@ static ssize_t acm_tty_write(struct tty_
+ static unsigned int acm_tty_write_room(struct tty_struct *tty)
+ {
+ 	struct acm *acm = tty->driver_data;
++
++	if (acm->disconnected)
++		return 0;
+ 	/*
+ 	 * Do not let the line discipline to know that we have a reserve,
+ 	 * or it might get too enthusiastic.
+@@ -1400,6 +1403,7 @@ made_compressed_probe:
+ 	acm->data = data_interface;
+ 
+ 	usb_get_intf(acm->control); /* undone in destruct() */
++	usb_get_intf(acm->data);
+ 
+ 	minor = acm_alloc_minor(acm);
+ 	if (minor < 0) {
+@@ -1627,7 +1631,9 @@ static void acm_disconnect(struct usb_in
+ 	if (!acm)
+ 		return;
+ 
++	spin_lock_irq(&acm->write_lock);
+ 	acm->disconnected = true;
++	spin_unlock_irq(&acm->write_lock);
+ 	/*
+ 	 * there is a circular dependency. acm_softint() can resubmit
+ 	 * the URBs in error handling so we need to block any
 
 
