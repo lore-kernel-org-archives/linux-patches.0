@@ -1,55 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917847;
-	b=kMJl3lBKpHbAP56cmMC2+tF0bFm9D8GLiQIOJTW9UIZ8Kh191edSwlj6FmN+t7g0oQzQ
-	 9aEWASF/xtXPaugQYpAamoIn6qYgS/IJNL6H+475rsNLI/cHLgZdgAlDZ4kG6sMO0t4A1
-	 SpnVMM9GgdMkqNuQiBxr4GXOyG7xgkHPJx8R7CHlw8b1Na/Hh8Dk/JDSeXjJNyMc1bwZk
-	 vkmrrzLe6Fcf38Oq5L+esstmdIDXkp8DVF4v2p8ig56GOS1lUeKUUmAZKDbi6ZweC9ev6
-	 LCjrrudbxWUWFJZayYLvksu/vDlT7gFxBz9J+SIS8YGmXjEyEPlcKKED0tGspEX3XAA==
+	t=1796917850;
+	b=T6UN8XAGmjRD21fFbNy9h18iz2ZiZWwiymHCaNjc9K7zDkIwhacd4r+f3b8BW/lptDkN
+	 IfREWSi5MRR+V7cLXu0xoASiAfCLpKrNFFIGiDk5swa5z8VaUT16/LFKWKrbmCgmkydEM
+	 ZFlIRfinAIeSc4OK5lGCtyKGnBLJkNtXMTT3GZ/22wNq5GrKPgmRY+gWiDpBSNPgKLDwe
+	 SiXT4IGS20ZDQyoObDUrQ0/A/Xpj+IHmCxCAIfDFLoGbLc2tCJwW4u2S7GnEePD7bGgUU
+	 Ntp8dwqIKYxCSUcinBxhyKHMHNyk3N00xkHrbMMRb69xnJVOAJUz+xNerrOm5gq3r4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917847;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917850;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=AUNtPmUJgdv0mnu9lqzhdjoBOD5gow4w/EEWptioobI=;
-	b=l7sjbKeqgBnoKbtIgdx0hzRpXIDDoc1xmMoHvj0qp4HA3R8cAcJs3udVH5pb6r4P55sR
-	 88yVRmixZ2RKa8du14w+KFugjO9gn2xRUuO0gwXrJQ5BoLZX+AWjtvFadkkCJtZrkuZJZ
-	 bcjdXAvjHYHwdDBVbpHT0mEM9WbMKSzTQoFFOpj7CzRbqBp28BJtAdevl9nqsGX1rZJ4t
-	 CvqtggEkWrP1Nqqu3/eNCBAgc6V4xSPdpAs8yj0oV6FYy+3k8SkWO98HPMyOOYxnmBsr7
-	 vOA1t6KGA2XPQNVn6Te1SMAw0sYGL5EchEtUqXdTTo6vZ4AnqjXA+Zf2mplCKRNNCfA==
+	bh=105HsxHLxNjaar6HS1wf7vWofT0qICTkNgITLJMNFX4=;
+	b=RgV3FPvgpAETNyEZN7htPRy89PDV9qalE4p6u1yBprprw0HSmqWDj5ZHpNu8e4IIlz+U
+	 o0eGnikkoDWOUntfv7jO+X32agPmjdxoCpyi4D9iwCREcZZn08sGDW6QEUBkds4rVlOK5
+	 hMrRLbzofj14cSOzrpU8ykNEppQXn93qxu7Ophfyt6dZgltxDQ6zN/5CIRfeLdnvKCZEv
+	 nFTeR2PU9YsWMQmSv/gyCQfgJixdc755J5eZeLKpp3NbARqar5+zOtcvu09JN6/b3L0B7
+	 xxNBCFBZ0/1vQwnZN/fXIFBLL7xvU6x4/46SSTfdtuuTdLuk/k2THKtXvQ0kQRM+P4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QjHXLPMe;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UZxG1o1R;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7844E606A31A;
-	Thu, 10 Dec 2026 15:50:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4145F606A31A;
+	Thu, 10 Dec 2026 15:50:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QjHXLPMe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1E551F0092B;
-	Thu, 10 Dec 2026 15:50:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UZxG1o1R
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 960B51F00936;
+	Thu, 10 Dec 2026 15:50:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917847;
-	bh=AUNtPmUJgdv0mnu9lqzhdjoBOD5gow4w/EEWptioobI=;
+	s=korg; t=1796917850;
+	bh=105HsxHLxNjaar6HS1wf7vWofT0qICTkNgITLJMNFX4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QjHXLPMe+UUV/cIYrUcKWT1G+kL28dpp+ZairVOa1BNzJIH1y29wOUUzxBpg8c5qN
-	 vFVB2skUdPOsjbkAp1i6hT61IyWziw3ZmmqGs3a9ha1BS2U02YpvJTazLml9m5I9Ob
-	 WGTYopjqbHW0iyhMOXcxhBZ/gbGcq/gUdOOCNEo8=
+	b=UZxG1o1Re1LFWa5s7gUP3aA7jHI3c+dp304bwQAcIto4nqJzy8aWBRSjjCRACZ4MD
+	 fyIfOfKQIc02YBXlKv22rotoSg1sjrpcbKHQAFRMW9m+Lcrvvmo53026Igc7ADu0DV
+	 WBHXgR8Qzm1qwXnR4iL8Vs5KYYiqQ3bq4Giow7TY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Vega <vega@nebusec.ai>,
-	Luxing Yin <root@tr0jan.top>,
-	Zihan Xi <zihanx@nebusec.ai>,
-	Julian Anastasov <ja@ssi.bg>,
-	Pablo Neira Ayuso <pablo@netfilter.org>,
+	Shung-Hsi Yu <shung-hsi.yu@suse.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 375/443] ipvs: avoid stack overflow from recursive connection expiration
-Date: Thu, 10 Dec 2026 14:39:38 +0100
-Message-ID: <20261210134030.059845796@linuxfoundation.org>
+Subject: [PATCH 6.1 376/443] Revert "selftests/bpf: Update tests for new ct zone opts for nf_conntrack kfuncs"
+Date: Thu, 10 Dec 2026 14:39:39 +0100
+Message-ID: <20261210134030.085046224@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -71,103 +67,224 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Zihan Xi <zihanx@nebusec.ai>
+From: Shung-Hsi Yu <shung-hsi.yu@suse.com>
 
-[ Upstream commit d4e4cd04de2c47ed05f837a26edd20c56be3f097 ]
+Since 6.1.192, bpf_nf/xdp-ct and bpf_nf/tc-bpf-ct fail because
+test_bpf_nf.bpf.o can no longer be loaded:
 
-When a controlled IPVS connection expires, its controller may be expired
-synchronously if it has no remaining controlled connections. A chain of
-controlled connections can then recurse through ip_vs_conn_expire() and
-exhaust the kernel stack during namespace cleanup.
+  failed to resolve CO-RE relocation <byte_off> [138] struct bpf_ct_opts___new.ct_zone_id (0:4 @ offset 10)
+  libbpf: prog 'nf_xdp_ct_test': failed to load: -22
 
-Continue expiration with the controller after the current connection has
-been fully cleaned up instead of calling ip_vs_conn_del() recursively. Keep
-the expiration walk under RCU, preserve the immediate-drop timeout for a
-controller with its own controller, and switch to deletion mode before the
-next iteration.
+Upstream commit a87f34e742d2 ("selftests/bpf: Update tests for new ct
+zone opts for nf_conntrack kfuncs") was backported to both branches as a
+Stable-dep-of 5e8c349bc8d7 ("selftests/bpf: Fix flaky bpf_nf test when
+random NAT port is 0"), but the kernel feature it exercises,
+ece4b2969041 ("net: netfilter: Make ct zone opts configurable for bpf ct
+helpers"), only exists since v6.10.
 
-This keeps controlled-connection cleanup synchronous while using one stack
-frame for the whole chain. The timer callback race during connection
-deletion is handled by the preceding connection-deletion fix.
+Reverts 6.1.y commit 2af4d8146c6702f579178094ba44e160790438d7 to fix the
+failure.
 
-This patch depends on "ipvs: fix problems during connection deletion" to
-protect the iterative controller cleanup from the timer callback race.
-
-Fixes: f9200a52eedf ("ipvs: avoid expiring many connections from timer")
-Cc: stable@vger.kernel.org
-Reported-by: Vega <vega@nebusec.ai>
-Co-developed-by: Luxing Yin <root@tr0jan.top>
-Signed-off-by: Luxing Yin <root@tr0jan.top>
-Signed-off-by: Zihan Xi <zihanx@nebusec.ai>
-Signed-off-by: Julian Anastasov <ja@ssi.bg>
-Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
-[ sashal: Inlined the timer-reference check at the controller call site using del_timer() in place of timer_delete(). ]
+Signed-off-by: Shung-Hsi Yu <shung-hsi.yu@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/netfilter/ipvs/ip_vs_conn.c | 19 +++++++++++++++----
- 1 file changed, 15 insertions(+), 4 deletions(-)
+ tools/testing/selftests/bpf/config            |   1 -
+ .../testing/selftests/bpf/prog_tests/bpf_nf.c |   7 --
+ .../testing/selftests/bpf/progs/test_bpf_nf.c | 108 ------------------
+ 3 files changed, 116 deletions(-)
 
-diff --git a/net/netfilter/ipvs/ip_vs_conn.c b/net/netfilter/ipvs/ip_vs_conn.c
-index 4b823968ae0f1..57739fe160e59 100644
---- a/net/netfilter/ipvs/ip_vs_conn.c
-+++ b/net/netfilter/ipvs/ip_vs_conn.c
-@@ -853,6 +853,9 @@ static void ip_vs_conn_expire(struct timer_list *t)
- 	struct ip_vs_conn *cp = from_timer(cp, t, timer);
- 	struct netns_ipvs *ipvs = cp->ipvs;
+diff --git a/tools/testing/selftests/bpf/config b/tools/testing/selftests/bpf/config
+index 93cd02c417fc2..59cec4244b3a7 100644
+--- a/tools/testing/selftests/bpf/config
++++ b/tools/testing/selftests/bpf/config
+@@ -62,7 +62,6 @@ CONFIG_NETFILTER_XT_MATCH_STATE=y
+ CONFIG_NETFILTER_XT_TARGET_CT=y
+ CONFIG_NF_CONNTRACK=y
+ CONFIG_NF_CONNTRACK_MARK=y
+-CONFIG_NF_CONNTRACK_ZONES=y
+ CONFIG_NF_DEFRAG_IPV4=y
+ CONFIG_NF_DEFRAG_IPV6=y
+ CONFIG_NF_NAT=y
+diff --git a/tools/testing/selftests/bpf/prog_tests/bpf_nf.c b/tools/testing/selftests/bpf/prog_tests/bpf_nf.c
+index fad98f01e2c06..f80660c00a1a7 100644
+--- a/tools/testing/selftests/bpf/prog_tests/bpf_nf.c
++++ b/tools/testing/selftests/bpf/prog_tests/bpf_nf.c
+@@ -110,7 +110,6 @@ static void test_bpf_nf_ct(int mode)
  
-+	rcu_read_lock();
-+
-+repeat:
- 	/*
- 	 *	do I control anybody?
- 	 */
-@@ -862,19 +865,20 @@ static void ip_vs_conn_expire(struct timer_list *t)
- 	/* Unlink conn if not referenced anymore */
- 	if (likely(ip_vs_conn_unlink(cp))) {
- 		struct ip_vs_conn *ct = cp->control;
-+		bool next = false;
+ 	ASSERT_EQ(skel->bss->test_einval_bpf_tuple, -EINVAL, "Test EINVAL for NULL bpf_tuple");
+ 	ASSERT_EQ(skel->bss->test_einval_reserved, -EINVAL, "Test EINVAL for reserved not set to 0");
+-	ASSERT_EQ(skel->bss->test_einval_reserved_new, -EINVAL, "Test EINVAL for reserved in new struct not set to 0");
+ 	ASSERT_EQ(skel->bss->test_einval_netns_id, -EINVAL, "Test EINVAL for netns_id < -1");
+ 	ASSERT_EQ(skel->bss->test_einval_len_opts, -EINVAL, "Test EINVAL for len__opts != NF_BPF_CT_OPTS_SZ");
+ 	ASSERT_EQ(skel->bss->test_eproto_l4proto, -EPROTO, "Test EPROTO for l4proto != TCP or UDP");
+@@ -129,12 +128,6 @@ static void test_bpf_nf_ct(int mode)
+ 	ASSERT_EQ(skel->bss->test_exist_lookup_mark, 43, "Test existing connection lookup ctmark");
+ 	ASSERT_EQ(skel->data->test_snat_addr, 0, "Test for source natting");
+ 	ASSERT_EQ(skel->data->test_dnat_addr, 0, "Test for destination natting");
+-	ASSERT_EQ(skel->data->test_ct_zone_id_alloc_entry, 0, "Test for alloc new entry in specified ct zone");
+-	ASSERT_EQ(skel->data->test_ct_zone_id_insert_entry, 0, "Test for insert new entry in specified ct zone");
+-	ASSERT_EQ(skel->data->test_ct_zone_id_succ_lookup, 0, "Test for successful lookup in specified ct_zone");
+-	ASSERT_EQ(skel->bss->test_ct_zone_dir_enoent_lookup, -ENOENT, "Test ENOENT for lookup with wrong ct zone dir");
+-	ASSERT_EQ(skel->bss->test_ct_zone_id_enoent_lookup, -ENOENT, "Test ENOENT for lookup in wrong ct zone");
+-
+ end:
+ 	if (client_fd != -1)
+ 		close(client_fd);
+diff --git a/tools/testing/selftests/bpf/progs/test_bpf_nf.c b/tools/testing/selftests/bpf/progs/test_bpf_nf.c
+index 2dc3ee964ee87..917234b35c685 100644
+--- a/tools/testing/selftests/bpf/progs/test_bpf_nf.c
++++ b/tools/testing/selftests/bpf/progs/test_bpf_nf.c
+@@ -9,14 +9,10 @@
+ #define EINVAL 22
+ #define ENOENT 2
  
- 		/* does anybody control me? */
- 		if (ct) {
--			rcu_read_lock();
- 			ip_vs_control_del(cp);
- 			/* Drop CTL or non-assured TPL if not used anymore */
- 			if (!cp->timeout && !atomic_read(&ct->n_control) &&
- 			    (!(ct->flags & IP_VS_CONN_F_TEMPLATE) ||
- 			     !(ct->state & IP_VS_CTPL_S_ASSURED))) {
- 				IP_VS_DBG(4, "drop controlling connection\n");
--				ip_vs_conn_del(ct);
-+				next = timer_delete(&ct->timer);
-+				if (next && ct->control)
-+					ct->timeout = 0;
- 			}
--			rcu_read_unlock();
- 		}
+-#define NF_CT_ZONE_DIR_ORIG (1 << IP_CT_DIR_ORIGINAL)
+-#define NF_CT_ZONE_DIR_REPL (1 << IP_CT_DIR_REPLY)
+-
+ extern unsigned long CONFIG_HZ __kconfig;
  
- 		if ((cp->flags & IP_VS_CONN_F_NFCT) &&
-@@ -898,7 +902,11 @@ static void ip_vs_conn_expire(struct timer_list *t)
- 		else
- 			call_rcu(&cp->rcu_head, ip_vs_conn_rcu_free);
- 		atomic_dec(&ipvs->conn_count);
--		return;
-+		if (next) {
-+			cp = ct;
-+			goto repeat;
-+		}
-+		goto out;
+ int test_einval_bpf_tuple = 0;
+ int test_einval_reserved = 0;
+-int test_einval_reserved_new = 0;
+ int test_einval_netns_id = 0;
+ int test_einval_len_opts = 0;
+ int test_eproto_l4proto = 0;
+@@ -26,11 +22,6 @@ int test_eafnosupport = 0;
+ int test_alloc_entry = -EINVAL;
+ int test_insert_entry = -EAFNOSUPPORT;
+ int test_succ_lookup = -ENOENT;
+-int test_ct_zone_id_alloc_entry = -EINVAL;
+-int test_ct_zone_id_insert_entry = -EAFNOSUPPORT;
+-int test_ct_zone_id_succ_lookup = -ENOENT;
+-int test_ct_zone_dir_enoent_lookup = 0;
+-int test_ct_zone_id_enoent_lookup = 0;
+ u32 test_delta_timeout = 0;
+ u32 test_status = 0;
+ u32 test_insert_lookup_mark = 0;
+@@ -54,17 +45,6 @@ struct bpf_ct_opts___local {
+ 	s32 netns_id;
+ 	s32 error;
+ 	u8 l4proto;
+-	u8 dir;
+-	u8 reserved[2];
+-};
+-
+-struct bpf_ct_opts___new {
+-	s32 netns_id;
+-	s32 error;
+-	u8 l4proto;
+-	u8 dir;
+-	u16 ct_zone_id;
+-	u8 ct_zone_dir;
+ 	u8 reserved[3];
+ } __attribute__((preserve_access_index));
+ 
+@@ -241,97 +221,10 @@ nf_ct_test(struct nf_conn *(*lookup_fn)(void *, struct bpf_sock_tuple *, u32,
  	}
- 
-   expire_later:
-@@ -913,6 +921,9 @@ static void ip_vs_conn_expire(struct timer_list *t)
- 		ip_vs_sync_conn(ipvs, cp, sysctl_sync_threshold(ipvs));
- 
- 	__ip_vs_conn_put_timer(cp);
-+
-+out:
-+	rcu_read_unlock();
  }
  
- /* Modify timer, so that it expires as soon as possible.
+-static __always_inline void
+-nf_ct_opts_new_test(struct nf_conn *(*lookup_fn)(void *, struct bpf_sock_tuple *, u32,
+-						 struct bpf_ct_opts___new *, u32),
+-		    struct nf_conn *(*alloc_fn)(void *, struct bpf_sock_tuple *, u32,
+-						struct bpf_ct_opts___new *, u32),
+-		    void *ctx)
+-{
+-	struct bpf_ct_opts___new opts_def = { .l4proto = IPPROTO_TCP, .netns_id = -1 };
+-	struct bpf_sock_tuple bpf_tuple;
+-	struct nf_conn *ct;
+-
+-	__builtin_memset(&bpf_tuple, 0, sizeof(bpf_tuple.ipv4));
+-
+-	opts_def.reserved[0] = 1;
+-	ct = lookup_fn(ctx, &bpf_tuple, sizeof(bpf_tuple.ipv4), &opts_def,
+-		       sizeof(opts_def));
+-	opts_def.reserved[0] = 0;
+-	if (ct)
+-		bpf_ct_release(ct);
+-	else
+-		test_einval_reserved_new = opts_def.error;
+-
+-	bpf_tuple.ipv4.saddr = bpf_get_prandom_u32(); /* src IP */
+-	bpf_tuple.ipv4.daddr = bpf_get_prandom_u32(); /* dst IP */
+-	bpf_tuple.ipv4.sport = bpf_get_prandom_u32(); /* src port */
+-	bpf_tuple.ipv4.dport = bpf_get_prandom_u32(); /* dst port */
+-
+-	/* use non-default ct zone */
+-	opts_def.ct_zone_id = 10;
+-	opts_def.ct_zone_dir = NF_CT_ZONE_DIR_ORIG;
+-	ct = alloc_fn(ctx, &bpf_tuple, sizeof(bpf_tuple.ipv4), &opts_def,
+-		      sizeof(opts_def));
+-	if (ct) {
+-		__u16 sport = bpf_get_prandom_u32() % 65535 + 1;
+-		__u16 dport = bpf_get_prandom_u32() % 65535 + 1;
+-		union nf_inet_addr saddr = {};
+-		union nf_inet_addr daddr = {};
+-		struct nf_conn *ct_ins;
+-
+-		bpf_ct_set_timeout(ct, 10000);
+-
+-		/* snat */
+-		saddr.ip = bpf_get_prandom_u32();
+-		bpf_ct_set_nat_info(ct, &saddr, sport, NF_NAT_MANIP_SRC___local);
+-		/* dnat */
+-		daddr.ip = bpf_get_prandom_u32();
+-		bpf_ct_set_nat_info(ct, &daddr, dport, NF_NAT_MANIP_DST___local);
+-
+-		ct_ins = bpf_ct_insert_entry(ct);
+-		if (ct_ins) {
+-			struct nf_conn *ct_lk;
+-
+-			/* entry should exist in same ct zone we inserted it */
+-			ct_lk = lookup_fn(ctx, &bpf_tuple, sizeof(bpf_tuple.ipv4),
+-					  &opts_def, sizeof(opts_def));
+-			if (ct_lk) {
+-				bpf_ct_release(ct_lk);
+-				test_ct_zone_id_succ_lookup = 0;
+-			}
+-
+-			/* entry should not exist with wrong direction */
+-			opts_def.ct_zone_dir = NF_CT_ZONE_DIR_REPL;
+-			ct_lk = lookup_fn(ctx, &bpf_tuple, sizeof(bpf_tuple.ipv4),
+-					  &opts_def, sizeof(opts_def));
+-			opts_def.ct_zone_dir = NF_CT_ZONE_DIR_ORIG;
+-			if (ct_lk)
+-				bpf_ct_release(ct_lk);
+-			else
+-				test_ct_zone_dir_enoent_lookup = opts_def.error;
+-
+-			/* entry should not exist in default ct zone */
+-			opts_def.ct_zone_id = 0;
+-			ct_lk = lookup_fn(ctx, &bpf_tuple, sizeof(bpf_tuple.ipv4),
+-					  &opts_def, sizeof(opts_def));
+-			if (ct_lk)
+-				bpf_ct_release(ct_lk);
+-			else
+-				test_ct_zone_id_enoent_lookup = opts_def.error;
+-
+-			bpf_ct_release(ct_ins);
+-			test_ct_zone_id_insert_entry = 0;
+-		}
+-		test_ct_zone_id_alloc_entry = 0;
+-	}
+-}
+-
+ SEC("xdp")
+ int nf_xdp_ct_test(struct xdp_md *ctx)
+ {
+ 	nf_ct_test((void *)bpf_xdp_ct_lookup, (void *)bpf_xdp_ct_alloc, ctx);
+-	nf_ct_opts_new_test((void *)bpf_xdp_ct_lookup, (void *)bpf_xdp_ct_alloc, ctx);
+ 	return 0;
+ }
+ 
+@@ -339,7 +232,6 @@ SEC("tc")
+ int nf_skb_ct_test(struct __sk_buff *ctx)
+ {
+ 	nf_ct_test((void *)bpf_skb_ct_lookup, (void *)bpf_skb_ct_alloc, ctx);
+-	nf_ct_opts_new_test((void *)bpf_skb_ct_lookup, (void *)bpf_skb_ct_alloc, ctx);
+ 	return 0;
+ }
+ 
 -- 
 2.53.0
 
