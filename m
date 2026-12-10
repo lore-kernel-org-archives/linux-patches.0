@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910706;
-	b=3sjSZ+vYUb3SlmS6YOsbHmDQdfygDRacer00gmecCU5d/hdKRlYMRb+55pZ4IEHlFvsx
-	 ZU/phdCV0gINt3gC4vD8Tq6kfflyWI2z9biCGzd1lW//PWyRAzIsm0NXMWbeo1146iKI9
-	 dDJ2FFQvTbzyHtOmqXbNt4sgzkiJdE0nsCA5GmuwwlClMnpTHJfyYB3pf5eyoFadX8vFR
-	 crqYQs4MMLVWahfTj8fZPA2gc/nckIBY+q2wde8DScBkpN9GCSYITzA2Mpkth4rBHMksR
-	 K/q0Lvy4jUMxMIVZ34Js2hQml3owbgyPs6MQ8+grTufW/ssP63ZbWVov/+OqOhzMbSg==
+	t=1796910709;
+	b=rT3lAE9kGbsqE+VN9NAFIamJnBHCkHNuYeIUB/h1TXCqz4Qyxb1i+t10l+XBxt/6Tc0k
+	 hGe0T0JwqXO9xa4PkW/laytv60xDOUu8NCyJ69zf71HulvxxrDSuS//nAOSrP1CC7Hb30
+	 9i78Sz4pHkgbAItbPCbJN1K7/AvMbv5leqpObweYjyxNBoTETWnm5R8mWet543z3ksD/x
+	 Lb3r6lregWgP4NM+Jd3txocZL9Ur1Kx/Em5oUm64a4FyehUJY0H379B2UUa+QJrC9Tr3X
+	 D8RvriEJF1g2E2DyT8N4nLEg4zHC6llrQNSBHMGthU2c00KLxfEjh0eJGD4fE31N9WQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910706;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910709;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=5v/+y8LyAHxwhL09D5MUy2OTj48QdI66ZVKbz47KbcQ=;
-	b=U2sC8GhDhYg/zFSOX6F85q0uIQKeZ11kKVIXUf+0D4BchB4OjPYErrZHHqdb2SERZ0Vg
-	 6xn0qIB6bQAG9Ng87rTEYQUFnefSX6ikgaZ9phuNeTPmw9Cxtrac8jRQHMciONXg+Hwvq
-	 CLSCVQDCaeDmtDCS7ksZ1Cr/vTbZmO9EPb6Kq6Xp2mnWVAv3WvRB5mLFsEn7io6BoAe3z
-	 U/zrdKlGgPqd4n3N9fKySEMYd8MyFI/ZcKD0RFtf/q+3YVZO2HqOuxlAs2DShO5c1XfGc
-	 DGd1CX9RIpbB7fX1RVlC9DvigWDTWkLBBcAXD8a38FqLNvDSqN4AjQVYWMuyHGdczWA==
+	bh=gyv7ksMo38YIn7ZL1Q9ZZnCN4a9NedBCTa0vNYFtprA=;
+	b=ec5s+I2pJHAMk+UiFxenqFMRVBuihmtADPcPAhdAt3VeY/oN4i05Goxfi9IxC5pxZ3cd
+	 FGRBfoRAdTf/8+Tu8KEJeEj+fh5Tq+M9WXFSj11ifDclaB2Sq1HK8G8pY2LD+SGR0oCw6
+	 Q1oHic4Uh36syoF/gviNVkFf4TPHA40FkcKY0UGaTS4vlkzDhcPzuQyevK1/TylAh3qtd
+	 5JzFWClguAH4aFCl2jpXvD5dVlUEZfNGcemkvjkFBNqCr3XdkTTgj9ZEWXYM62/DMsAjN
+	 2tUmMvE0OrtiUZpUHf0j0w3wLp+vveztnvAUC2orLmuJgaTk+L6ajuVH2MTWVMyuLhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WcgnnmQF;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W65KintP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5301A606A32E;
-	Thu, 10 Dec 2026 13:51:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FACC606A329;
+	Thu, 10 Dec 2026 13:51:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WcgnnmQF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7FE01F00936;
-	Thu, 10 Dec 2026 13:51:45 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W65KintP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6BF721F0092B;
+	Thu, 10 Dec 2026 13:51:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910706;
-	bh=5v/+y8LyAHxwhL09D5MUy2OTj48QdI66ZVKbz47KbcQ=;
+	s=korg; t=1796910708;
+	bh=gyv7ksMo38YIn7ZL1Q9ZZnCN4a9NedBCTa0vNYFtprA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WcgnnmQFB5lI953MrK3eSkE7XDqNtMzCw9OWdsLzYZTYmsy/CQ8QFELPYPNqvJxk5
-	 pPaf7K8QZt89LuCnFdab47sGp8YLZ9W3cUZ+AAVfoseGjCmjYYWnEgtVFCj/vGHENq
-	 Er8J/NLt37mshQvmoP+5nlkgHMKsUzLkWp4MI50I=
+	b=W65KintPsK3zAPXNSLLVb4/GV2f64noLhOW5ccVcHeibkc4IYB6YC0gZS4rNpzwPz
+	 ENvtq1Ju2y6AJ6ardVD902W17P5vmonGtNkP0fKhBT2WHP0qX45VmQja1Ti5IqfXXj
+	 YqkHwEFbmIjiPMBNGo6DJi21Blq1yUnhZJRqY9Zs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Filipe Manana <fdmanana@suse.com>,
-	Qu Wenruo <wqu@suse.com>,
+	Johannes Thumshirn <johannes.thumshirn@wdc.com>,
+	Mark Korenberg <socketpair@gmail.com>,
 	David Sterba <dsterba@suse.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 209/509] btrfs: fix double free of anon_dev in btrfs_get_root_ref() on -EEXIST
-Date: Thu, 10 Dec 2026 14:35:56 +0100
-Message-ID: <20261210134028.910765838@linuxfoundation.org>
+Subject: [PATCH 7.3 210/509] btrfs: zoned: finish the zones of a relocated block group
+Date: Thu, 10 Dec 2026 14:35:57 +0100
+Message-ID: <20261210134028.937062937@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -69,65 +69,119 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Qu Wenruo <wqu@suse.com>
+From: Mark Korenberg <socketpair@gmail.com>
 
-[ Upstream commit 0dc26e19f41e292fb97b171e4e93ff112a1e3ab6 ]
+[ Upstream commit 8c3d1c20617ed449290075db7ad09bde0059b80c ]
 
-[BUG]
-If btrfs_get_root_ref() is given a preallocated anon_dev and loses the
-race to insert the new root, the preallocated ID is freed twice.
+btrfs_relocate_block_group() ignores -EAGAIN from btrfs_zone_finish().
+A metadata or system block group with tree blocks not written yet, or
+the data relocation block group, is then relocated and removed with its
+zone still active: it stays on zone_active_bgs and its share of
+reserved_active_zones is never given back. Repeated balances drive the
+reservation negative, which ends in -ENOSPC and lost data in writeback
+(see the next patch).
 
-[CAUSE]
-The offending call trace looks like the following:
+Finish the zone in btrfs_relocate_chunk_finish() before removing the
+block group. Nothing is left to write in it by then: it is read-only
+and empty, and relocate_block_group() has committed the transaction.
+So only wait for extent buffer writeback and finish it as fully
+written. Taking it read-only again, as btrfs_zone_finish() does, can
+allocate a system chunk under ro_block_group_mutex for a system block
+group and take the mutex again to finish another block group. If
+finishing fails, warn and remove the block group as before.
 
- btrfs_get_root_ref(*anon_dev = X)
- |- btrfs_init_fs_root()
- |  \- root->anon_dev = X
- |- btrfs_insert_fs_root() returns -EEXIST
- |- btrfs_put_root(root)
- |  \- free_anon_bdev(root->anon_dev)
- |     ^^^ ID X is freed here.
- |
- \- again:
-    \- btrfs_lookup_fs_root() finds the existing root
-       \- free_anon_bdev(*anon_dev)
-          ^^^ ID X is freed again.
-
-[FIX]
-Clear root->anon_dev before putting the unpublished root, the same as
-the fail: label does, so the ID stays owned by the caller.
-
-The next retry either got the existing root and free the anon_dev, or
-win the race (the root is removed by someone else) and reuse the
-preallocated anon_dev.
-
-Assisted-by: LLM (exposing the bug)
-Fixes: 2dfb1e43f57d ("btrfs: preallocate anon block device at first phase of snapshot creation")
-Reviewed-by: Filipe Manana <fdmanana@suse.com>
-Signed-off-by: Qu Wenruo <wqu@suse.com>
+Fixes: 7ae9bd18032e ("btrfs: zoned: finish relocating block group")
+Reviewed-by: Johannes Thumshirn <johannes.thumshirn@wdc.com>
+Signed-off-by: Mark Korenberg <socketpair@gmail.com>
 Signed-off-by: David Sterba <dsterba@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/btrfs/disk-io.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ fs/btrfs/volumes.c |  1 +
+ fs/btrfs/zoned.c   | 37 +++++++++++++++++++++++++++++++++++++
+ fs/btrfs/zoned.h   |  3 +++
+ 3 files changed, 41 insertions(+)
 
-diff --git a/fs/btrfs/disk-io.c b/fs/btrfs/disk-io.c
-index b7cb097f3679a..9d92f105b215e 100644
---- a/fs/btrfs/disk-io.c
-+++ b/fs/btrfs/disk-io.c
-@@ -1367,6 +1367,12 @@ static struct btrfs_root *btrfs_get_root_ref(struct btrfs_fs_info *fs_info,
- 	ret = btrfs_insert_fs_root(fs_info, root);
- 	if (ret) {
- 		if (ret == -EEXIST) {
-+			/*
-+			 * The preallocated anon_dev is still owned by the
-+			 * caller, don't let btrfs_put_root() free it.
-+			 */
-+			if (anon_dev && *anon_dev)
-+				root->anon_dev = 0;
- 			btrfs_put_root(root);
- 			goto again;
- 		}
+diff --git a/fs/btrfs/volumes.c b/fs/btrfs/volumes.c
+index fa39d1b34f145..868016975738d 100644
+--- a/fs/btrfs/volumes.c
++++ b/fs/btrfs/volumes.c
+@@ -3708,6 +3708,7 @@ static int btrfs_relocate_chunk_finish(struct btrfs_fs_info *fs_info,
+ 
+ 	btrfs_discard_cancel_work(&fs_info->discard_ctl, bg);
+ 	length = bg->length;
++	btrfs_zone_finish_relocated(bg);
+ 	btrfs_put_block_group(bg);
+ 
+ 	/*
+diff --git a/fs/btrfs/zoned.c b/fs/btrfs/zoned.c
+index 40eb564993467..5070e6e34478c 100644
+--- a/fs/btrfs/zoned.c
++++ b/fs/btrfs/zoned.c
+@@ -2681,6 +2681,43 @@ int btrfs_zone_finish(struct btrfs_block_group *block_group)
+ 	return do_zone_finish(block_group, false);
+ }
+ 
++/*
++ * Finish the zones of a block group emptied by relocation, before removing it.
++ *
++ * btrfs_relocate_block_group() tries this before relocating, but gets -EAGAIN
++ * while tree blocks allocated in the block group are not written yet, and for
++ * the data relocation block group. If the block group is then removed with its
++ * zones still active, it stays on fs_info->zone_active_bgs and, for metadata
++ * and system, its share of reserved_active_zones is never given back. After a
++ * few balances the reservation is negative and data writeback fails with
++ * -ENOSPC.
++ *
++ * Here nothing is left to write: the block group is read-only and empty,
++ * relocation waited for its reservations and ordered extents, and
++ * relocate_block_group() committed the transaction. So only wait for extent
++ * buffer writeback and finish it as fully written. do_zone_finish(bg, false)
++ * would take it read-only again, which for a system block group can allocate
++ * a system chunk under ro_block_group_mutex and finish another block group to
++ * activate it, taking the mutex again.
++ */
++void btrfs_zone_finish_relocated(struct btrfs_block_group *block_group)
++{
++	struct btrfs_fs_info *fs_info = block_group->fs_info;
++	int ret;
++
++	if (!btrfs_is_zoned(fs_info))
++		return;
++
++	if (block_group->flags & (BTRFS_BLOCK_GROUP_METADATA | BTRFS_BLOCK_GROUP_SYSTEM))
++		wait_eb_writebacks(block_group);
++
++	ret = do_zone_finish(block_group, true);
++	if (ret)
++		btrfs_warn(fs_info,
++			   "failed to finish zones of relocated block group %llu: %d",
++			   block_group->start, ret);
++}
++
+ bool btrfs_can_activate_zone(struct btrfs_fs_devices *fs_devices, u64 flags)
+ {
+ 	struct btrfs_fs_info *fs_info = fs_devices->fs_info;
+diff --git a/fs/btrfs/zoned.h b/fs/btrfs/zoned.h
+index 8e21a836f8585..510e9d118c7c8 100644
+--- a/fs/btrfs/zoned.h
++++ b/fs/btrfs/zoned.h
+@@ -82,6 +82,7 @@ int btrfs_sync_zone_write_pointer(struct btrfs_device *tgt_dev, u64 logical,
+ 				  u64 physical_start, u64 physical_pos);
+ bool btrfs_zone_activate(struct btrfs_block_group *block_group);
+ int btrfs_zone_finish(struct btrfs_block_group *block_group);
++void btrfs_zone_finish_relocated(struct btrfs_block_group *block_group);
+ bool btrfs_can_activate_zone(struct btrfs_fs_devices *fs_devices, u64 flags);
+ int btrfs_zone_finish_endio(struct btrfs_fs_info *fs_info, u64 logical,
+ 			     u64 length);
+@@ -238,6 +239,8 @@ static inline int btrfs_zone_finish(struct btrfs_block_group *block_group)
+ 	return 0;
+ }
+ 
++static inline void btrfs_zone_finish_relocated(struct btrfs_block_group *block_group) { }
++
+ static inline bool btrfs_can_activate_zone(struct btrfs_fs_devices *fs_devices,
+ 					   u64 flags)
+ {
 -- 
 2.53.0
 
