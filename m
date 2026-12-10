@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914965;
-	b=Q8LQBszqxBwJqGB0t+bVAX/EkX+vDL2n+0MPHNUCx5JhLR976qWeh1Cb0bdE3LX2Z2TS
-	 S3H51F7eX/5FCRstXt8edVUCdsrkhgxxDvxed2yzUqWS0bH0jZA9FUFZCe31dZBHOhEoF
-	 C/dM5hRYxdNCy5WiIabnajj4oGK7KAtl4ixrMTK4llmW7GbIAoDczqOkcUFxmPcyPjEkg
-	 K+7p6cmXBZj7iX7n8tEtHy1xdcPvJTbpDaA4EhRzNxLN3mLd+iIfh0gAtG5ncpSxrbmlD
-	 qsERR5nMBvwkkpv/UGnYhGCFy6iSXDcmdMr78ktUUDQECZv7SviFjD8sxUk4TPldAoQ==
+	t=1796914968;
+	b=us0C3MX2ABrIWqtO9kHn6aZ8UQIn8d8Xzj1gxf0guYnwKeD3IsWcSsC8PZ+lcnRfoiTm
+	 Zf6aoNFsSiW8gHT6+ruVj79bGgBzRSbIuPpA/r5xKPwqyF8AnscmHulRoVSDOZIy2diC6
+	 Hy6E+H0LnysM+I3y/g/hEwT5Qc5fzwziYsPRz6/DqaCBfMsUUr5QM9MjaPUDF3slGCWTe
+	 99nCDcQkAW9PXTc9UaWgqPXkz+olA3Cx191uCvIcQlLmIxsuOLIdeh+HS01qLJGXmMQYF
+	 x4ho2e5sRRd7FOLCy5MrfSFDoEHKAEVXxhAs+5R0qn4noFV5NSEo+VcNUJz20h+EU4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914965;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914968;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=at0/O5LPBXpmBUWqogT9Jfsxc1aMlQRmVQHhaGkYa9Q=;
-	b=Nm3RcOyW2b9kYXMk9rb5911ILRYDPrU4uM846ZszPml6/JQeGgrSlQBSRWunOBZs4KTT
-	 pL5aMLqrpecyMax/MR6cKtq70HRTR2A/haXSFPdVPsF6uznlhg0dWRMJzNpKydUtlzCjR
-	 AAis2YQ1n4/Wz1nmvliTa+MI/qG4VcVBt3m/IcoBSn5fMvNZneQmcRTSea3e0larEflzS
-	 NICinqqN6P9N4wyu/B6DY3RnXnLd4+Xb3A4cO1ppllhY1BhmBrY10BB2YexHZgp1RVSTd
-	 7wFDxj8BAfq7l3/2bhodjo7Oz3b/ainWJxD6LoMwiOKqWubOetP8y6mE2O+sRP7mD1w==
+	bh=93/ph2NLjTKPeuSfSG2gGOHGVg63neVR6dRa83S7dpI=;
+	b=GZmTCfJfwSAXwP5dBaXZQQEVxwSy87NQddT4BrrAPfsmWcLvQXk+6WxY6cw52wDhUFsh
+	 ylhAj0jXoyPX9TRTgXcWIHq1g2uDgfQ5D8H7ikQZ+WgECiYRZdRnvqXHAmNI5Ey5PV3k/
+	 BIHqc3ofX6Q1YmEhfihkAlzyBORexSjRhfBKltOIWU+isN5zCrwSv9F1NEafwp/SOfV0m
+	 Lr1qptmGcJ5jC+Qmy7exS/V5yqN75JwyqzdaiLHOmlDA7S5RZHQMtHDw57EKrzbegEbRp
+	 orN0Uyp7cSJuC/ohblA3i/BYkKsh7Wti1kOSOVTywnsSTUq34AxCdSHiKn7xNPjzGOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="roCL/Nor";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sdXZxdqD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28307606A31A;
-	Thu, 10 Dec 2026 15:02:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2997606A31A;
+	Thu, 10 Dec 2026 15:02:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=roCL/Nor
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79C0B1F0092B;
-	Thu, 10 Dec 2026 15:02:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sdXZxdqD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 465671F00936;
+	Thu, 10 Dec 2026 15:02:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914965;
-	bh=at0/O5LPBXpmBUWqogT9Jfsxc1aMlQRmVQHhaGkYa9Q=;
+	s=korg; t=1796914967;
+	bh=93/ph2NLjTKPeuSfSG2gGOHGVg63neVR6dRa83S7dpI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=roCL/Nor9MfA6UUiiqsmHYN02KAr/Ts+JVQJArzWKXnn3RqGC7MwbNgSnauLRLk3r
-	 AXY3yoyWZadvV221aaPJgz54ld0F9A8maZkUJvrb9ou8YCEGwCPqLzfhR8esrVFgNw
-	 nsFoqP2ktNP4Osd0x5uueWqgTwRLS57rqawnCgLQ=
+	b=sdXZxdqD4cjg1ykmCqDgSE3ULBkLgp6cqQQHWcRVJCsjprAQZHztBK0iFpX0pF84C
+	 OuJbhlgNSGo+Pif02Ijb7JiviKRx/MRics4HZxrfDuo+dgnBSOH6cWYrMk8ahXHW4e
+	 Ci7TGM6Ow2XBYggpXZStqYVTJT5qNuBGcLf3BmSU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Anton Protopopov <aspsk@isovalent.com>,
 	Andrii Nakryiko <andrii@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 455/592] bpf: Add a __btf_get_by_fd helper
-Date: Thu, 10 Dec 2026 14:38:46 +0100
-Message-ID: <20261210134043.795325463@linuxfoundation.org>
+Subject: [PATCH 6.12 456/592] bpf: Refactor check_pseudo_btf_id
+Date: Thu, 10 Dec 2026 14:38:47 +0100
+Message-ID: <20261210134043.822178867@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -70,81 +70,219 @@ Content-Transfer-Encoding: 8bit
 
 From: Anton Protopopov <aspsk@isovalent.com>
 
-[ Upstream commit 4e885fab7164689f031a6c73522a3d91674c5bdc ]
+[ Upstream commit 76145f7255326761dafb76721a785799d8a00d5f ]
 
-Add a new helper to get a pointer to a struct btf from a file
-descriptor. This helper doesn't increase a refcnt. Add a comment
-explaining this and pointing to a corresponding function which
-does take a reference.
+Introduce a helper to add btfs to the env->used_maps array. Use it
+to simplify the check_pseudo_btf_id() function. This new helper will
+also be re-used in a consequent patch.
 
 Signed-off-by: Anton Protopopov <aspsk@isovalent.com>
 Signed-off-by: Andrii Nakryiko <andrii@kernel.org>
 Acked-by: Andrii Nakryiko <andrii@kernel.org>
-Link: https://lore.kernel.org/bpf/20241213130934.1087929-2-aspsk@isovalent.com
+Link: https://lore.kernel.org/bpf/20241213130934.1087929-4-aspsk@isovalent.com
 Stable-dep-of: 419c69483a62 ("bpf: Limit reads of variables of the kernel")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/linux/bpf.h | 17 +++++++++++++++++
- kernel/bpf/btf.c    | 11 +++--------
- 2 files changed, 20 insertions(+), 8 deletions(-)
+ kernel/bpf/verifier.c | 132 ++++++++++++++++++++++++------------------
+ 1 file changed, 76 insertions(+), 56 deletions(-)
 
-diff --git a/include/linux/bpf.h b/include/linux/bpf.h
-index 34a0e4c0ec60d..0066e0984c5dd 100644
---- a/include/linux/bpf.h
-+++ b/include/linux/bpf.h
-@@ -2317,6 +2317,14 @@ void __bpf_obj_drop_impl(void *p, const struct btf_record *rec, bool percpu);
- struct bpf_map *bpf_map_get(u32 ufd);
- struct bpf_map *bpf_map_get_with_uref(u32 ufd);
+diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
+index 31d086cea6d66..b8beb8fb2631f 100644
+--- a/kernel/bpf/verifier.c
++++ b/kernel/bpf/verifier.c
+@@ -19401,50 +19401,68 @@ static int find_btf_percpu_datasec(struct btf *btf)
+ 	return -ENOENT;
+ }
  
 +/*
-+ * The __bpf_map_get() and __btf_get_by_fd() functions parse a file
-+ * descriptor and return a corresponding map or btf object.
-+ * Their names are double underscored to emphasize the fact that they
-+ * do not increase refcnt. To also increase refcnt use corresponding
-+ * bpf_map_get() and btf_get_by_fd() functions.
++ * Add btf to the used_btfs array and return the index. (If the btf was
++ * already added, then just return the index.) Upon successful insertion
++ * increase btf refcnt, and, if present, also refcount the corresponding
++ * kernel module.
 + */
-+
- static inline struct bpf_map *__bpf_map_get(struct fd f)
- {
- 	if (fd_empty(f))
-@@ -2326,6 +2334,15 @@ static inline struct bpf_map *__bpf_map_get(struct fd f)
- 	return fd_file(f)->private_data;
- }
- 
-+static inline struct btf *__btf_get_by_fd(struct fd f)
++static int __add_used_btf(struct bpf_verifier_env *env, struct btf *btf)
 +{
-+	if (fd_empty(f))
-+		return ERR_PTR(-EBADF);
-+	if (unlikely(fd_file(f)->f_op != &btf_fops))
-+		return ERR_PTR(-EINVAL);
-+	return fd_file(f)->private_data;
++	struct btf_mod_pair *btf_mod;
++	int i;
++
++	/* check whether we recorded this BTF (and maybe module) already */
++	for (i = 0; i < env->used_btf_cnt; i++)
++		if (env->used_btfs[i].btf == btf)
++			return i;
++
++	if (env->used_btf_cnt >= MAX_USED_BTFS)
++		return -E2BIG;
++
++	btf_get(btf);
++
++	btf_mod = &env->used_btfs[env->used_btf_cnt];
++	btf_mod->btf = btf;
++	btf_mod->module = NULL;
++
++	/* if we reference variables from kernel module, bump its refcount */
++	if (btf_is_module(btf)) {
++		btf_mod->module = btf_try_get_module(btf);
++		if (!btf_mod->module) {
++			btf_put(btf);
++			return -ENXIO;
++		}
++	}
++
++	return env->used_btf_cnt++;
 +}
 +
- void bpf_map_inc(struct bpf_map *map);
- void bpf_map_inc_with_uref(struct bpf_map *map);
- struct bpf_map *__bpf_map_inc_not_zero(struct bpf_map *map, bool uref);
-diff --git a/kernel/bpf/btf.c b/kernel/bpf/btf.c
-index 94ad886503643..1f6d4827ad39a 100644
---- a/kernel/bpf/btf.c
-+++ b/kernel/bpf/btf.c
-@@ -7993,14 +7993,9 @@ struct btf *btf_get_by_fd(int fd)
- 	struct btf *btf;
- 	CLASS(fd, f)(fd);
- 
--	if (fd_empty(f))
--		return ERR_PTR(-EBADF);
+ /* replace pseudo btf_id with kernel symbol address */
+-static int check_pseudo_btf_id(struct bpf_verifier_env *env,
+-			       struct bpf_insn *insn,
+-			       struct bpf_insn_aux_data *aux)
++static int __check_pseudo_btf_id(struct bpf_verifier_env *env,
++				 struct bpf_insn *insn,
++				 struct bpf_insn_aux_data *aux,
++				 struct btf *btf)
+ {
+ 	const struct btf_var_secinfo *vsi;
+ 	const struct btf_type *datasec;
+-	struct btf_mod_pair *btf_mod;
+ 	const struct btf_type *t;
+ 	const char *sym_name;
+ 	bool percpu = false;
+ 	u32 type, id = insn->imm;
+-	struct btf *btf;
+ 	s32 datasec_id;
+ 	u64 addr;
+-	int i, btf_fd, err;
 -
--	if (fd_file(f)->f_op != &btf_fops)
--		return ERR_PTR(-EINVAL);
--
--	btf = fd_file(f)->private_data;
--	refcount_inc(&btf->refcnt);
-+	btf = __btf_get_by_fd(f);
-+	if (!IS_ERR(btf))
-+		refcount_inc(&btf->refcnt);
+-	btf_fd = insn[1].imm;
+-	if (btf_fd) {
+-		btf = btf_get_by_fd(btf_fd);
+-		if (IS_ERR(btf)) {
+-			verbose(env, "invalid module BTF object FD specified.\n");
+-			return -EINVAL;
+-		}
+-	} else {
+-		if (!btf_vmlinux) {
+-			verbose(env, "kernel is missing BTF, make sure CONFIG_DEBUG_INFO_BTF=y is specified in Kconfig.\n");
+-			return -EINVAL;
+-		}
+-		btf = btf_vmlinux;
+-		btf_get(btf);
+-	}
++	int i;
  
- 	return btf;
+ 	t = btf_type_by_id(btf, id);
+ 	if (!t) {
+ 		verbose(env, "ldimm64 insn specifies invalid btf_id %d.\n", id);
+-		err = -ENOENT;
+-		goto err_put;
++		return -ENOENT;
+ 	}
+ 
+ 	if (!btf_type_is_var(t) && !btf_type_is_func(t)) {
+ 		verbose(env, "pseudo btf_id %d in ldimm64 isn't KIND_VAR or KIND_FUNC\n", id);
+-		err = -EINVAL;
+-		goto err_put;
++		return -EINVAL;
+ 	}
+ 
+ 	sym_name = btf_name_by_offset(btf, t->name_off);
+@@ -19452,8 +19470,7 @@ static int check_pseudo_btf_id(struct bpf_verifier_env *env,
+ 	if (!addr) {
+ 		verbose(env, "ldimm64 failed to find the address for kernel symbol '%s'.\n",
+ 			sym_name);
+-		err = -ENOENT;
+-		goto err_put;
++		return -ENOENT;
+ 	}
+ 	insn[0].imm = (u32)addr;
+ 	insn[1].imm = addr >> 32;
+@@ -19461,7 +19478,7 @@ static int check_pseudo_btf_id(struct bpf_verifier_env *env,
+ 	if (btf_type_is_func(t)) {
+ 		aux->btf_var.reg_type = PTR_TO_MEM | MEM_RDONLY;
+ 		aux->btf_var.mem_size = 0;
+-		goto check_btf;
++		return 0;
+ 	}
+ 
+ 	datasec_id = find_btf_percpu_datasec(btf);
+@@ -19492,8 +19509,7 @@ static int check_pseudo_btf_id(struct bpf_verifier_env *env,
+ 			tname = btf_name_by_offset(btf, t->name_off);
+ 			verbose(env, "ldimm64 unable to resolve the size of type '%s': %ld\n",
+ 				tname, PTR_ERR(ret));
+-			err = -EINVAL;
+-			goto err_put;
++			return -EINVAL;
+ 		}
+ 		aux->btf_var.reg_type = PTR_TO_MEM | MEM_RDONLY;
+ 		aux->btf_var.mem_size = tsize;
+@@ -19502,39 +19518,43 @@ static int check_pseudo_btf_id(struct bpf_verifier_env *env,
+ 		aux->btf_var.btf = btf;
+ 		aux->btf_var.btf_id = type;
+ 	}
+-check_btf:
+-	/* check whether we recorded this BTF (and maybe module) already */
+-	for (i = 0; i < env->used_btf_cnt; i++) {
+-		if (env->used_btfs[i].btf == btf) {
+-			btf_put(btf);
+-			return 0;
+-		}
+-	}
+ 
+-	if (env->used_btf_cnt >= MAX_USED_BTFS) {
+-		err = -E2BIG;
+-		goto err_put;
+-	}
++	return 0;
++}
+ 
+-	btf_mod = &env->used_btfs[env->used_btf_cnt];
+-	btf_mod->btf = btf;
+-	btf_mod->module = NULL;
++static int check_pseudo_btf_id(struct bpf_verifier_env *env,
++			       struct bpf_insn *insn,
++			       struct bpf_insn_aux_data *aux)
++{
++	struct btf *btf;
++	int btf_fd;
++	int err;
+ 
+-	/* if we reference variables from kernel module, bump its refcount */
+-	if (btf_is_module(btf)) {
+-		btf_mod->module = btf_try_get_module(btf);
+-		if (!btf_mod->module) {
+-			err = -ENXIO;
+-			goto err_put;
++	btf_fd = insn[1].imm;
++	if (btf_fd) {
++		CLASS(fd, f)(btf_fd);
++
++		btf = __btf_get_by_fd(f);
++		if (IS_ERR(btf)) {
++			verbose(env, "invalid module BTF object FD specified.\n");
++			return -EINVAL;
+ 		}
++	} else {
++		if (!btf_vmlinux) {
++			verbose(env, "kernel is missing BTF, make sure CONFIG_DEBUG_INFO_BTF=y is specified in Kconfig.\n");
++			return -EINVAL;
++		}
++		btf = btf_vmlinux;
+ 	}
+ 
+-	env->used_btf_cnt++;
++	err = __check_pseudo_btf_id(env, insn, aux, btf);
++	if (err)
++		return err;
+ 
++	err = __add_used_btf(env, btf);
++	if (err < 0)
++		return err;
+ 	return 0;
+-err_put:
+-	btf_put(btf);
+-	return err;
  }
+ 
+ static bool is_tracing_prog_type(enum bpf_prog_type type)
 -- 
 2.53.0
 
