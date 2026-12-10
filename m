@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914814;
-	b=cv+LBL+VJy6pD+McxvfGVRQQrFF9jE/P99WclP1IggsBkMSQviw/lKOAcqum5QcZJjC7
-	 yAVkEjCrWoitYlqpqwT55M4O2YRn+mST0C6oG71s6U9z6buGZSxn/A57rrMn5wKUkVq4H
-	 dUxkJ18gJ7ZcU4/KURW1Lc5f8KHBmp0wJqxDE8oFVb5EF9zrQnOn51FgbGidaIbhRsAZZ
-	 d7ietN6n5sLVX9VlnnbF/2sJAh5Nds+UNjid2gJEk7XXFVtocdEhlOqM3hX490SjppmcU
-	 J9X35sVS8PKvcnModM4CJsu/HhaCYzaDtThT/ZUelxiSMa3QkaOxc6KkMxq4vInIf9Q==
+	t=1796914817;
+	b=3ilGsZQ+BYfYKVSCx58qTCX2uoLZcktaaTWE7YMj1gNidsxELk9BBl6W/uADjHLvhmof
+	 s6WIp1YZuoGoSE26HuMIEyRrfoqjbXhj8MlckuKsg3vIkot7rWFG5TZqu985ztgM6s8Rt
+	 BA+mbknTQeF7aPfwnWCl+yLG1G5sqwWUhYtxB2Z3Z0yWK3YfDO96Ayc1HQuY7jOZxQLya
+	 lYKeq7cy0v29X8Agmr/IIo3YbhsW8D91bi8q5jRPUXqQ1wAjHmbaXHozRBjsMd/xnwcXD
+	 7/XUXidpuPqWasliZ59ipGORr2BOjc56gUHKEHD88B8s2ZihRQ7l8QI7ccLjisM3i0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914814;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914817;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Lt/3XGf5f/dMA+piM+s0+6W+iXUVegYdWzay3T18D9Q=;
-	b=FM1vVGUX+xFHs2l2G6vYyqAPMJ9e9XL22c7zrIvrSYcJKwmnbAW9zfL2ZqYvvTquopnC
-	 AwpgHRaFdxE8KFdvRsTjgo+gdovX0+kmiQFSDT/NLufHwrEaljc3oEFVb5YBx3amNPLh5
-	 XMFdotox2pvuYwiTCPBVBqspUfnK2hSgIDS8WYVtpJMFKNhL+Z6YAQR6FAmysE3IygR3C
-	 pnB2Dz9wd/Q8KPCbShLAHcYbRnIKdei3A1nti9mihHW9aNF1Sznk1mYww6DIyJFFBkZEk
-	 bDdaC6xaIF5A8QfDz3d1KoepAuZPX1S3l88MN2b9jjmV86VBdzoWcWGAPXizaBUk3uw==
+	bh=dn0l4joCa3z7IHlqi49Sr6cejH0bI8m16Czus/wI5/w=;
+	b=BIGnyxvsia/NrgMrxfL3JZEpqJG8u7Wg31x3I8+gWFQx4CbpNFChRA8YOVNTWdg2XXU3
+	 Q+WXADoYFEI4ESDVIrbnThKjsIz2pL95BmMfj2zo+B8bs4qqQxLRSiMsyP4TCm55NzBzD
+	 WwN1Ft57fcOjdtohYJ/wZqvqbWdVulBxKSZD60xLG1IRT2M56gnlsq0VZkD7q7AqjHYD1
+	 CIQonBy7umszmFometQ86KIty0LDuHqrfbbnIoQ43sCZ3V2+S6sqBKAOCr/Uzz7hvF4pe
+	 KDKHMAf2bH19Gz8A2RMxA32xDC59slrCYhtXBi039bK18QtllVUoXcysm8c2CoQ+XYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FZ9yhtmn;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TM5ykhlX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4F0C60A5BC0;
-	Thu, 10 Dec 2026 15:00:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BA8660A381A;
+	Thu, 10 Dec 2026 15:00:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FZ9yhtmn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E9B891F0092B;
-	Thu, 10 Dec 2026 15:00:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TM5ykhlX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C0AC81F00A06;
+	Thu, 10 Dec 2026 15:00:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914814;
-	bh=Lt/3XGf5f/dMA+piM+s0+6W+iXUVegYdWzay3T18D9Q=;
+	s=korg; t=1796914817;
+	bh=dn0l4joCa3z7IHlqi49Sr6cejH0bI8m16Czus/wI5/w=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FZ9yhtmnKYxMxg6JlDQveYR6s/IENwWM0Bf3ZctnChgQfl+0PJvk3mxzKNtkL+PlF
-	 tCZQU8vIBoeFX4kzViUHInVGSfxX/7UHS0HboxdfH6Cf8glq2FwSCdwWvcRVtLQ75D
-	 v3YZfX9GyiWQ/g/99FIhTDb60Gc6eUdZPNjqLljE=
+	b=TM5ykhlXFUlBtiGYZ4od7q/Lhbc7hIFXkeiHxM0vhdkkPTPmIbQyzQ6XI9bbQp3bm
+	 3RBwXOY0guFqAtdr1DUZyK6+0vd9t+pOixW9Umy5jtWkQVoonhmolidz/71Q3A0Ks4
+	 IImjp2R+F1jgLgX6rxd9sfQxS8AJ9ncnPA5Q2c+U=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Johannes Thumshirn <johannes.thumshirn@wdc.com>,
+	Qu Wenruo <wqu@suse.com>,
+	Filipe Manana <fdmanana@suse.com>,
 	David Sterba <dsterba@suse.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 402/592] btrfs: use BTRFS_PATH_AUTO_FREE in btrfs_lookup_bio_sums()
-Date: Thu, 10 Dec 2026 14:37:53 +0100
-Message-ID: <20261210134042.494906863@linuxfoundation.org>
+Subject: [PATCH 6.12 403/592] btrfs: avoid unnecessary bio dereference at run_one_async_done()
+Date: Thu, 10 Dec 2026 14:37:54 +0100
+Message-ID: <20261210134042.520334397@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -68,53 +69,37 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: David Sterba <dsterba@suse.com>
+From: Filipe Manana <fdmanana@suse.com>
 
-[ Upstream commit 3349ae34b75c790cf78aed64893599d0bec0e8ec ]
+[ Upstream commit 9024b744e716819b0130673b9ae242e46b00b6cb ]
 
-This is the trivial pattern for path auto free, initialize at the
-beginning and free at the end.
+We have dereferenced the async_submit_bio structure and extracted the bio
+pointer into a local variable, so there's no need to dereference it again
+when calling btrfs_bio_end_io(). Just use "bio->bi_status" instead of the
+longer expression "async->bbio->bio.bi_status".
 
-Reviewed-by: Johannes Thumshirn <johannes.thumshirn@wdc.com>
+Reviewed-by: Qu Wenruo <wqu@suse.com>
+Signed-off-by: Filipe Manana <fdmanana@suse.com>
+Reviewed-by: David Sterba <dsterba@suse.com>
 Signed-off-by: David Sterba <dsterba@suse.com>
 Stable-dep-of: d27d0039bc13 ("btrfs: fix bio counter and bioc leak when async checksumming fails")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/btrfs/file-item.c | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ fs/btrfs/bio.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/fs/btrfs/file-item.c b/fs/btrfs/file-item.c
-index 886749b396728..bebf11078880d 100644
---- a/fs/btrfs/file-item.c
-+++ b/fs/btrfs/file-item.c
-@@ -343,7 +343,7 @@ blk_status_t btrfs_lookup_bio_sums(struct btrfs_bio *bbio)
- 	struct btrfs_inode *inode = bbio->inode;
- 	struct btrfs_fs_info *fs_info = inode->root->fs_info;
- 	struct bio *bio = &bbio->bio;
--	struct btrfs_path *path;
-+	BTRFS_PATH_AUTO_FREE(path);
- 	const u32 sectorsize = fs_info->sectorsize;
- 	const u32 csum_size = fs_info->csum_size;
- 	u32 orig_len = bio->bi_iter.bi_size;
-@@ -375,10 +375,8 @@ blk_status_t btrfs_lookup_bio_sums(struct btrfs_bio *bbio)
+diff --git a/fs/btrfs/bio.c b/fs/btrfs/bio.c
+index 6225f9d045efe..47ea3ee169ffa 100644
+--- a/fs/btrfs/bio.c
++++ b/fs/btrfs/bio.c
+@@ -573,7 +573,7 @@ static void run_one_async_done(struct btrfs_work *work, bool do_free)
  
- 	if (nblocks * csum_size > BTRFS_BIO_INLINE_CSUM_SIZE) {
- 		bbio->csum = kmalloc_array(nblocks, csum_size, GFP_NOFS);
--		if (!bbio->csum) {
--			btrfs_free_path(path);
-+		if (!bbio->csum)
- 			return BLK_STS_RESOURCE;
--		}
- 	} else {
- 		bbio->csum = bbio->csum_inline;
+ 	/* If an error occurred we just want to clean up the bio and move on. */
+ 	if (bio->bi_status) {
+-		btrfs_bio_end_io(async->bbio, async->bbio->bio.bi_status);
++		btrfs_bio_end_io(async->bbio, bio->bi_status);
+ 		return;
  	}
-@@ -446,7 +444,6 @@ blk_status_t btrfs_lookup_bio_sums(struct btrfs_bio *bbio)
- 		bio_offset += count * sectorsize;
- 	}
- 
--	btrfs_free_path(path);
- 	return ret;
- }
  
 -- 
 2.53.0
