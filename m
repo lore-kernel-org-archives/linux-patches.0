@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913513;
-	b=T7RdKaYFquvJh3nRieWrZ/feX+9MQ5fhUBcP+zup+R6mh4V1uEbs90Poxdmp1PHJWU8c
-	 2preEW8LAcvg3SADmjt9gIJIYwAGjx958UR1NzhtkXiN+G6dEOAMXpv332XKvC+uXKzDN
-	 JueXHMsU8GV5r5hlm2HQX0NvrgR0IywXBDRqG52EHVSZtw7YCArYWyGCsF6/OjbRCRXaw
-	 pA8Dr3JJEY9DfrXx6RMoLildD1+3gaqDU02CP8EUHbTHCJNafVemC+hZrdAGg3aIQMfhv
-	 A2cEi8eFPJNcunvWQfc9rQn9K8Muhx4DQU7rey+9ONmAgMNfY6a27ILQoT7A30xpTMg==
+	t=1796913516;
+	b=PkJ0sFnmIoVmrIo4xnXphcfd9Woax2Dn4a5CTMQ6/V3X6vHCEnvisQOao9OFQiJ/HxFi
+	 zwbSgaKVQ42PpSMHFKj82Rm9iEwOoWfTeiDX9oGRwb40eKxJiXm5WL1NH9PhzJEjAkgRC
+	 S4eksNTqWE55NdwadpBQOX1dJW4n+WbBcBtE3WpD0MDRCrXnVTUmKVy5OnSaU24dNVZRy
+	 al7XDUurrTRSkVyIrmLc+2sCzI9/c6XROi4ViE5FEWHD2iVqX7Xin18aaRBm4Fxvn0ti3
+	 e/pSwgRvnp/fcdXuUoap26+TpAAKGibHj3o1uMy7sgkRwxxvXi7NzKRSecPEeol12wg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913513;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913516;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=YhOswEJUvysmBebIH9WgL4+t/5Vk6aIUbn9kOSnTUlo=;
-	b=Ww3ycyVwyItxBVCCRxs3XRcrrTP50Lf7RgJD6IqOz439dDxC4Ne6f57HtSoSbQt4fW5h
-	 /h41AtaNuVgzFjqAYim3rv3JzUgSo85whW4XuQqiaIvRdjY3+RD7k2CgkX6JUM33pWDUm
-	 2Nyx6Q9fdPmlYafP2ldq4Itr9qonhWvPZnzACWEMFS/nqstEO8GhXm/SWbbxz7PQw859f
-	 DJzHMDv3KhQOqQjTW5nSY2EmtV1ntTeYfQFgc1a9k0DeCty7KOcfST+l7xf+4zPFEoXhn
-	 9AcSDWmrpfY4/I+GHn0vCBDJ/FcU4dwSfbyq3FcYNcF4G3kwxhEVQ+C+beR0MrJaAkg==
+	bh=tnv5kJZ3B+Pg6TOd4xc43d2AxZBp3kROir4RJ5EwuBw=;
+	b=FEVYgdgpVhvOILy4wD+YtDWytgjNe9nAVOi2VlwhoSnkl9Vw0CeVDXNQEMz4BhDPH4Iq
+	 SH+EmyVeTPUnIxuKL1I7odyS9VHJwPeEYW1nJRwVxxdTc+kRByYObQ3Lf4coT7Z93HF2x
+	 nEEQJkTUfZssgBS6aaUNCDo4XeamsTqWpWAl/YKp0Q2/Hb5OJhr55e4LLc4bVqv471CiM
+	 Zkcexe3V/ANQ0uPArqU3qrBSBKE2lrrScu/5dtjZZlm8YAXX1zyiFMEp8q5yQWn4EqFRY
+	 DumYDLNzdFoksFmAzloxG0+NuAo6ukqoOa305ApFN+PC3s/6t8JvMmz0E23Lw0SdUhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kazyV8uC;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sdQUhZ+Z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93E07606A31D;
-	Thu, 10 Dec 2026 14:38:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50299606A329;
+	Thu, 10 Dec 2026 14:38:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kazyV8uC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E92911F00A04;
-	Thu, 10 Dec 2026 14:38:32 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sdQUhZ+Z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE0061F00936;
+	Thu, 10 Dec 2026 14:38:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913513;
-	bh=YhOswEJUvysmBebIH9WgL4+t/5Vk6aIUbn9kOSnTUlo=;
+	s=korg; t=1796913516;
+	bh=tnv5kJZ3B+Pg6TOd4xc43d2AxZBp3kROir4RJ5EwuBw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kazyV8uCw0XHfm7t2i0BgAchRlehOWiULwLzIBlw1vtedOo9leZta4UDoI2NkrohB
-	 WnCwu/LJRt15eTuOgsNwceFw3eQXmyDYWMszU1HXDoQWpIz+pzffBJYI4nxyiAh2JK
-	 3GXmJF0Bs2RHAoV9+WSpF3pEVHlm2GJbIWEu/Nu0=
+	b=sdQUhZ+ZVb2Z8NhIC9hGPDwJ/EDx+Pc8at8/ej08Qt7jSRH8ebMogcjYR7cuaCOdL
+	 QiriItt21ugxYb7H4dK7bC++VtZuCAH/bQ26neZRwgpv3mgoJCBR2/5UZM/ptBSRTy
+	 49VTfz4ArVNnxDiy/QLlUbM060Hi+QMStuF0bz2U=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	VEGA <vega@nebusec.ai>,
 	Sashiko <sashiko-bot@kernel.org>,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 517/588] net: dont leak pidfds through a short SO_PEERPIDFD optlen
-Date: Thu, 10 Dec 2026 14:39:49 +0100
-Message-ID: <20261210134045.067822181@linuxfoundation.org>
+	Luxiao Xu <rakukuip@gmail.com>,
+	Ren Wei <weir@nebusec.ai>,
+	Florian Westphal <fw@strlen.de>,
+	Pablo Neira Ayuso <pablo@netfilter.org>
+Subject: [PATCH 6.18 526/588] netfilter: bridge: detach conntrack template on invalid IP frames
+Date: Thu, 10 Dec 2026 14:39:58 +0100
+Message-ID: <20261210134045.284237278@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -71,63 +71,94 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Christian Brauner <brauner@kernel.org>
+From: Luxiao Xu <rakukuip@gmail.com>
 
-[ Upstream commit fa827805a62967723f5a962da1849c627f8ad509 ]
+commit 75dc1bad7897766e722e1552e5408e2497d6be36 upstream.
 
-sk_getsockopt_peerpidfd() caps the caller's optlen at sizeof(int) but
-never checks that it is at least that large. sk_getsockopt() only
-rejects a negative optlen. So with an optlen of 0 to 3 we still
-allocate a pidfd via pidfd_prepare(), copy zero to three bytes of the
-fd number to userspace, write the short optlen back and then
-fd_install() the pidfd anyway.
+A bridge rule such as nftables `ct zone set` can attach a conntrack
+template with IP_CT_NEW to an skb before nf_ct_bridge_pre() runs. When
+a frame has an ETH_P_IP or ETH_P_IPV6 protocol, nf_ct_bridge_pre()
+performs header pull, length trimming, and nf_ct_br_ip_check() /
+nf_ct_br_ipv6_check() validation before invoking defragmentation and
+nf_conntrack_in().
 
-getsockopt() reports success but the caller only got part of the fd
-number or none of it at all. It has no sane way to find out which fd it
-has to close and the pidfd stays in its file descriptor table until the
-process exits. Calling it in a loop fills up the table.
+If any of those six checks fails, nf_ct_bridge_pre() returns NF_ACCEPT
+immediately without passing the skb to nf_conntrack_in(), which would
+normally clear skb->_nfct and drop the template reference on parse
+failure. Because nft_ct_get_eval() evaluates NFT_CT_STATE from ct and
+ctinfo before rejecting template objects, the retained template causes
+malformed, truncated, or wrong-version IP frames to match `ct state new`
+instead of `ct state invalid`.
 
-scm_pidfd_recv() deals with the same problem for SCM_PIDFD. Since
-put_cmsg() doesn't fail on truncation it checks the size of the control
-buffer itself and sets MSG_CTRUNC before it allocates a pidfd.
+Jump to a shared error path that calls nf_reset_ct(skb) before returning
+NF_ACCEPT on all IPv4 and IPv6 header/length rejection paths so the
+template reference is released and the frame is treated as invalid,
+even on kernels without downstream template filtering in ct readers.
 
-There's no point in handing out part of a file descriptor number. So
-fail with EINVAL if optlen is smaller than sizeof(int) before we
-prepare a pidfd. Since commit e10899b2a098 ("net: add
-SO_PEERPIDFD_THREAD to get a thread-specific pidfd") SO_PEERPIDFD and
-SO_PEERPIDFD_THREAD share the helper and the latter inherited the bug,
-so this fixes both.
+[ While at it, drop packet if pskb_trim_rcsum() fails, when memory is
+  exhausted. --pablo ]
 
-Fixes: 7b26952a91cf ("net: core: add getsockopt SO_PEERPIDFD")
+Fixes: 3c171f496ef5 ("netfilter: bridge: add connection tracking system")
 Cc: stable@vger.kernel.org
+Reported-by: VEGA <vega@nebusec.ai>
 Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/all/sashiko-outbox-205984@kernel.org
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
-Reviewed-by: Alexander Mikhalitsyn <alex@amutable.com>
-Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
-Link: https://patch.msgid.link/20261117-work-net-peerpidfd_short_optlen-v1-1-a93f56288501@kernel.org
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ sashal: Moved the length check from sk_getsockopt_peerpidfd() into the SO_PEERPIDFD case in sk_getsockopt(). ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Closes: https://sashiko.dev/#/patchset/3cf187b612fd78f8835fa9dad870326ce380f82f.1785479514.git.zhilinz@nebusec.ai
+Signed-off-by: Luxiao Xu <rakukuip@gmail.com>
+Signed-off-by: Ren Wei <weir@nebusec.ai>
+Acked-by: Florian Westphal <fw@strlen.de>
+Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/core/sock.c |    6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ net/bridge/netfilter/nf_conntrack_bridge.c |   16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
---- a/net/core/sock.c
-+++ b/net/core/sock.c
-@@ -1907,8 +1907,10 @@ int sk_getsockopt(struct sock *sk, int l
- 		unsigned int flags = 0;
- 		int pidfd;
+--- a/net/bridge/netfilter/nf_conntrack_bridge.c
++++ b/net/bridge/netfilter/nf_conntrack_bridge.c
+@@ -258,28 +258,28 @@ static unsigned int nf_ct_bridge_pre(voi
+ 	switch (skb->protocol) {
+ 	case htons(ETH_P_IP):
+ 		if (!pskb_may_pull(skb, sizeof(struct iphdr)))
+-			return NF_ACCEPT;
++			goto invalid;
  
--		if (len > sizeof(pidfd))
--			len = sizeof(pidfd);
-+		/* Userspace can't close a pidfd whose number it didn't get. */
-+		if (len < sizeof(pidfd))
-+			return -EINVAL;
-+		len = sizeof(pidfd);
+ 		len = skb_ip_totlen(skb);
+ 		if (pskb_trim_rcsum(skb, len))
+-			return NF_ACCEPT;
++			return NF_DROP;
  
- 		spin_lock(&sk->sk_peer_lock);
- 		peer_pid = get_pid(sk->sk_peer_pid);
+ 		if (nf_ct_br_ip_check(skb))
+-			return NF_ACCEPT;
++			goto invalid;
+ 
+ 		bridge_state.pf = NFPROTO_IPV4;
+ 		ret = nf_ct_br_defrag4(skb, &bridge_state);
+ 		break;
+ 	case htons(ETH_P_IPV6):
+ 		if (!pskb_may_pull(skb, sizeof(struct ipv6hdr)))
+-			return NF_ACCEPT;
++			goto invalid;
+ 
+ 		len = sizeof(struct ipv6hdr) + skb_ipv6_payload_len(skb);
+ 		if (pskb_trim_rcsum(skb, len))
+-			return NF_ACCEPT;
++			return NF_DROP;
+ 
+ 		if (nf_ct_br_ipv6_check(skb))
+-			return NF_ACCEPT;
++			goto invalid;
+ 
+ 		bridge_state.pf = NFPROTO_IPV6;
+ 		ret = nf_ct_br_defrag6(skb, &bridge_state);
+@@ -294,6 +294,10 @@ static unsigned int nf_ct_bridge_pre(voi
+ 		return ret;
+ 
+ 	return nf_conntrack_in(skb, &bridge_state);
++
++invalid:
++	nf_reset_ct(skb);
++	return NF_ACCEPT;
+ }
+ 
+ static unsigned int nf_ct_bridge_in(void *priv, struct sk_buff *skb,
 
 
