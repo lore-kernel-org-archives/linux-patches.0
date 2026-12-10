@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917153;
-	b=temMoEJid/dXoOBhUFAYga3sC8DplZN81II8CRVG7FO7rIASIiB25VLkdp3CgbVXJAN0
-	 TWCRZOl/6E/u3rl6lyhkkRsgGE1k/VNQUe7Z+LsNQQ+MOAVCTXxGMX7EwcTUD9HxnVHi1
-	 hWmlSmu56LHyIKIPbMn0U4zIsmm9gImnfQJvADp7/QXKn/crXQlyjLdQ51J+3XtfDMqKQ
-	 jfziAf3NwxWYM3p7IZTv1Z9N5sLxOQlZEJzIuWRYyqBjRGT5Q0J6stNG40odjCKsAjsqO
-	 sWMkI7zPX/kD5tANjRC46HKG4DnCFK4ZqON/RULBE8tGRuUAnXmh0fs2Hw74vDOtgUw==
+	t=1796917156;
+	b=Bk6+rgtxiWLrGn5K1NApzARw7AVSFOFmJTAhiF8uYFdghy4PVYGDdlHHyuulYqfWW+EL
+	 hXYZ4dy8ChhWhKe9KOhKXtNKenHkvMjdnJ7xbQ5IWcBJYzcel43z37dc6EDChxh2eaNNt
+	 NyOx0+Mdzi3DJrSBJMVG/1QAk27/PSalRnAL263M4NvBrorP8Yi/onH1Vq1b1pS5BK54S
+	 6DenuaK0T7FF9OgwHlJCBYkPwVPRF17mC6nfp9lcqqzPpAJFu5EOWi+u1Ae/8bkSuMZU1
+	 bYjCRAdESUhx4E8XVRSSNcrcHMAU1qwX0Hiby/IXFagRPmzzl5E2SG7QsGa/aqw18RA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917153;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917156;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=vEPJZIa7MlhIeCdO9g60ExU8uMbyyJd02wNatxEs4kA=;
-	b=GqlggwZV4iMQ60flg7uDRBLPL7bGUa2o6/l12kjK/hLQPj8DVHqXsfyEcZRA4g45jZqe
-	 KWHQGxd7lRQtzQK/fb13iaUoiyxKAHJT6uu4jATvxG8LNFzQm5a+8P7QvbM45P+GgZQqb
-	 BeRfo6OUnRFkRz4KIGTuFIB4vby8Crt6OQNJ1vwSqYA9S3wunovlOjFP4wtjWUNoWDc9w
-	 yIdkOhLEv/zEDDVbONo7RYLP9oKmoBbCbn+OZd7gFr986BMbWLkBF0vzKQxflPGVM+leR
-	 2UutBQ1Um0MVuoF/7EqmECIWeAadP9PwQynD88PXrTXzAOJrz11kgR7V0YbngBxXw0Q==
+	bh=OXLZD8/lj1Qc8XmVhr8cMNENfLhgINhC9FDR2uEblMo=;
+	b=M83GeEdUGpxw+flTteqoHufSX6Tq86VEE+7WPMnAvBRfBN301CmVSjGsnme9tt71VYIa
+	 BGTpT9Lcrok8j4pH7QjaYpMLuHf0jJFjazr2kmgnKoqnIaiVbsww8GgcjhOVw1n1WH00h
+	 +4eOEbonfQoSL71LqxfRgxa2dg8AiFrSNdfnj4O7WHLQHHJ1FocWvy5zbmhjewtCOyT/B
+	 61DxkPBtKnvDZw7KwQJEWQmqfQq+lkmgJnLSZXSqtYFIwd9xpu1Z+QvTyZZ/QmFEbIoPP
+	 J9tCA8Yt9V693MJkkUiMbNR+KSvgnlj7+SzF69FJo6SPSvSWfVXM2WXU8Rw/M7Xfjgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XIWHeRBn;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=U30xdsw3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D172B606A6BD;
-	Thu, 10 Dec 2026 15:39:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4B51606A31A;
+	Thu, 10 Dec 2026 15:39:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XIWHeRBn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 274B01F00A1E;
-	Thu, 10 Dec 2026 15:39:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=U30xdsw3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03C451F00A13;
+	Thu, 10 Dec 2026 15:39:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917153;
-	bh=vEPJZIa7MlhIeCdO9g60ExU8uMbyyJd02wNatxEs4kA=;
+	s=korg; t=1796917156;
+	bh=OXLZD8/lj1Qc8XmVhr8cMNENfLhgINhC9FDR2uEblMo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XIWHeRBnCIkQvqSkrNnxLvm6iOHChto6o7peOqg1SDmyZ9OfOQOuvZiWyIfxeo0e+
-	 aeJNXtUt7YO9MEFoVRdNEXVxz9sgnVj7TjaTZhVebGz3QqgBnvR4PQO1yDGkA/Rmac
-	 3e3cubsSGRCGo9/8ZIp6++VfIa8VRsyhlCagt09s=
+	b=U30xdsw3/rQGnEyAAuDPgPVtCdi1KMwonY1mURBozIiveiMhws+FouihLxOa1rVVO
+	 mxGOLaeCZut5+O/2YQNTX/pj4XjcSqhdleIfiQuXEzATm3A+3MNIXCz4PB6Rzt5pyT
+	 kZPEIHADv6gOy165jZG3njxPGrrmEFuGWm+tBIO8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Xie Renfeng <xierenfeng@huawei.com>,
-	Hou Tao <houtao1@huawei.com>,
-	Christoph Hellwig <hch@lst.de>,
-	Keith Busch <kbusch@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 129/443] nvme-pci: handle the missed doorbell write due to passthrough req
-Date: Thu, 10 Dec 2026 14:35:32 +0100
-Message-ID: <20261210134023.468280070@linuxfoundation.org>
+	stable@kernel.org,
+	TencentOS Corvus AI <corvus@tencent.com>,
+	Jun Yang <junvyyang@tencent.com>,
+	Paolo Abeni <pabeni@redhat.com>
+Subject: [PATCH 6.1 103/443] net/sched: act_csum: reject over-long packets before adding the offset
+Date: Thu, 10 Dec 2026 14:35:06 +0100
+Message-ID: <20261210134022.756212618@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -70,52 +69,72 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Hou Tao <houtao1@huawei.com>
+From: Jun Yang <junvyyang@tencent.com>
 
-[ Upstream commit 4af3ea9d8049d883a912a5fab5eeb483982ad9a9 ]
+commit f544de87c3ee77f84e857c269ed6ee99226fe66e upstream.
 
-Commit 1cc4cdae2a3b ("nvme-pci: fix missed admin queue sq doorbell
-write") lets blk-mq invoke ->commit_rqs when nvme_queue_rq returns
-failure or there are still pending requests in the dispatch list.
-However, it doesn't handle the case when only passthrough reqs are
-queued after the req initiated from nvme_init_ctrl_finish().
-nvme_queue_rq() will return BLK_STS_OK for these passthrough reqs due to
-REQ_FAILFAST_DRIVER flag, and the controller reset will fail.
+tcf_csum_skb_nextlayer() validates the claimed packet length @ipl by
+calling pskb_may_pull(skb, ipl + ntkoff), where @ntkoff is the offset of
+the network header from skb->data and @ipl is taken from the packet
+itself.
 
-Fix it by invoking nvme_commit_rqs when nvme_queue_rq() returns
-BLK_STS_OK and bd->last is true.
+For IPv6 the action honours the jumbo payload option, so @ipl is derived
+from an attacker controlled 32-bit value and can be made to wrap when
+@ntkoff is added:
 
-Fixes: 1cc4cdae2a3b ("nvme-pci: fix missed admin queue sq doorbell write")
-Reported-by: Xie Renfeng <xierenfeng@huawei.com>
-Signed-off-by: Hou Tao <houtao1@huawei.com>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Keith Busch <kbusch@kernel.org>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+  ipl = 0xFFFFFFF2, ntkoff = 14  ->  ipl + ntkoff = 0
+
+pskb_may_pull(skb, 0) then succeeds and the ipl < hl check is also
+defeated, so tcf_csum_ipv6_udp() hands the packet's own (u16) UDPLITE
+length to csum_partial(), which reads up to 65535 bytes from an skb that
+is only a few dozen bytes long.  The ICMPv6, TCP and SCTP branches pass
+ipl - ihl, which is negative as an int, so they do not read.
+
+Reject any @ipl that does not fit in the skb before adding @ntkoff.
+
+BUG: KASAN: slab-use-after-free in do_csum (lib/checksum.c:64)
+Read of size 4 at addr ffff88803506ed88 by task act_csum/9648
+
+Call Trace:
+ do_csum (lib/checksum.c:64)
+ csum_partial (lib/checksum.c:119)
+ tcf_csum_ipv6_udp (net/sched/act_csum.c:346)
+ tcf_csum_act (net/sched/act_csum.c:601)
+ tcf_action_exec (net/sched/act_api.c:1149)
+ mall_classify (net/sched/cls_matchall.c:42)
+ tcf_classify (net/sched/cls_api.c:1875)
+ tc_run (net/core/dev.c:4635)
+ __dev_queue_xmit (net/core/dev.c:5034)
+
+Fixes: eb4d40654505 ("net/sched: add ACT_CSUM action to update packets checksums")
+Cc: stable@kernel.org
+Reported-by: TencentOS Corvus AI <corvus@tencent.com>
+Signed-off-by: Jun Yang <junvyyang@tencent.com>
+Link: https://patch.msgid.link/20261125071432.53293-1-juny24602@gmail.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/nvme/host/pci.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ net/sched/act_csum.c |   10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/nvme/host/pci.c b/drivers/nvme/host/pci.c
-index 37d00f577f7f4..88339211c0798 100644
---- a/drivers/nvme/host/pci.c
-+++ b/drivers/nvme/host/pci.c
-@@ -937,8 +937,12 @@ static blk_status_t nvme_queue_rq(struct blk_mq_hw_ctx *hctx,
- 	if (unlikely(!test_bit(NVMEQ_ENABLED, &nvmeq->flags)))
- 		return BLK_STS_IOERR;
+--- a/net/sched/act_csum.c
++++ b/net/sched/act_csum.c
+@@ -133,8 +133,14 @@ static void *tcf_csum_skb_nextlayer(stru
+ 				    unsigned int ihl, unsigned int ipl,
+ 				    unsigned int jhl)
+ {
+-	int ntkoff = skb_network_offset(skb);
+-	int hl = ihl + jhl;
++	unsigned int ntkoff = skb_network_offset(skb);
++	unsigned int hl = ihl + jhl;
++
++	/* @ipl comes from the packet and may exceed the skb; reject it before
++	 * adding @ntkoff, which would otherwise wrap.
++	 */
++	if (ntkoff > skb->len || ipl > skb->len - ntkoff)
++		return NULL;
  
--	if (unlikely(!nvme_check_ready(&dev->ctrl, req, true)))
--		return nvme_fail_nonready_command(&dev->ctrl, req);
-+	if (unlikely(!nvme_check_ready(&dev->ctrl, req, true))) {
-+		ret = nvme_fail_nonready_command(&dev->ctrl, req);
-+		if (ret == BLK_STS_OK && bd->last)
-+			nvme_commit_rqs(hctx);
-+		return ret;
-+	}
- 
- 	ret = nvme_prep_rq(dev, req);
- 	if (unlikely(ret))
--- 
-2.53.0
-
+ 	if (!pskb_may_pull(skb, ipl + ntkoff) || (ipl < hl) ||
+ 	    skb_try_make_writable(skb, hl + ntkoff))
 
 
