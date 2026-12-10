@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913937;
-	b=h6vRFezxIbMir8c1T7++KMxhYd6615XwxilM6RtiM46vH9YfH/S/HXTXdfj4eUtw+Vq7
-	 SUw2oPBWx7smF413m410VgoAWfD1i9d6n03zfswDjG+SVSBTL3uaPaKwpZr04HAo8/PhW
-	 4as4grKax13hHF0/mqtEgwcXJvMSoG8cmlcy9um/mhADhahQkcniz/tsMA8gz8B01G7AE
-	 RAqv3sK3QjwMpO2bBIoe/51caj2dYeRxHEJnb7dBg/nM5cAgYoFzl37kYNGJuZ2h+nUGS
-	 pAmLKgfeGEQGxn5pBDFQcnH8/0fvBw+KYHxFSKwF68z5zgA9jmKt+qSQtPtq0gyrOnw==
+	t=1796913940;
+	b=DY0sGM6v80+xCPeJhu0jMzssw+u0rs9bDymIgiiFrOFpm6znsYEi1WbGvBnlkoKHnAgg
+	 swyQyh2S5GQXkm+ZSQMKgGT4iH5rY6Ct4SJOTd6QBHAz8xuG5R9+9VvKbA1zPpqbDYgtQ
+	 MVygYv6k/2dyC26TB7Oh4nmTdjPOo9T0WhohA160s9eFAgPNrGEbzVQdo+NC8KSZi5xox
+	 n8KEHSXnOOQE2oUR/JFvp9I2Y52VdOhFgAk7WZVrsYV7luJW0y5dF5FxTL/cBPQajfl8l
+	 9gAjHHFIZcMfkMOkqbLML0pnsTPmCT8M3uXl89gD6BVEohOnMCBSb3KSGreZBLeB8Qw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913937;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913940;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=aRjP38pujZCEl63AD/A7o6ZRGamGu/A6SL5qBT2+vj4=;
-	b=3MmrCorVl1YkqQ2S69Tm387UqXVrL6tqwNXvxO/quDlz5RKJ8DpNC74Dzw1wCdR9XDjM
-	 6ddXS8RDjqUR3Xkj2acWi4NvPd9+QP/WUs2tKi9Kz9q9FSMVP7EtkCq5smYVVxpPi8muH
-	 66tLM78lE7bOBs+1pB4wG5stQ69DZxN1+jGVJOwW+4WBz6wA1kLxV4LlAID/UIP8ZGg7G
-	 jfh4VLELW2mkNpeyQ7WNyQyubvprLXuO/FyOBfIiF22FOiH9nGEZer37y+K0QmxqKCWPy
-	 CiQJ0jZXKumMbBrBdtXhSazbaaxHaZYvOnv/lWWRqpqDufiCd3f4iLLelk5neqxNFyg==
+	bh=0/Vuug+1SbxZ4qSbkKr+WUnh7q93QoIk5AcD/KpWexo=;
+	b=NLRpVeXZ1Qd+TTY8tgHL8/LKLAsYhSpuvqc3vV/4GEKWS6Zbnf5/QmL7aGa6t4cl23Ig
+	 ay08ylxexT6+a/+KBwMGMaUxcbW3i7kH1DTWFhQndk0fDg8AGfWtaomA5v3mK4MwWxE35
+	 d+eMjAeZWLGNc6Id/7VLnwMfau92smbsw2Ypq7AjAJZ00P9vnrzTu5JSACCeJ4NFyocSN
+	 Tp0IXxLL9brkrm0S4q0ZUjkxHFg2suCtYLzHhMntiDqptbRTXtIe6UsjOX2Ri+YyC7fMl
+	 WIbntrr/zHNf8hT2zmgowfmi9tG7V7N2SMfNoz+mmNhLS0NCzkBNM8KzuNAtGYvDkzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ze3nlTR+;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=akkuhbk2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CE1D606A31A;
-	Thu, 10 Dec 2026 14:45:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7C75606A31A;
+	Thu, 10 Dec 2026 14:45:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ze3nlTR+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 000591F0092B;
-	Thu, 10 Dec 2026 14:45:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=akkuhbk2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B38C31F00936;
+	Thu, 10 Dec 2026 14:45:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913937;
-	bh=aRjP38pujZCEl63AD/A7o6ZRGamGu/A6SL5qBT2+vj4=;
+	s=korg; t=1796913940;
+	bh=0/Vuug+1SbxZ4qSbkKr+WUnh7q93QoIk5AcD/KpWexo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ze3nlTR+BWHOgA0z3+RX3esfrZ5c5nMyw5HCv+UqNXoZOQ+rsBbkW85wQHbb+h0IV
-	 tQLVqo/MVZHsTaF/LruAkx2Kn1YP3kccbx3vRAiPKK+UT9Z/Kopb+6FsylpXhfqYkn
-	 PapMV/F9LJepw0sxdN8reinkrrBrZtl4K6SSH2Hg=
+	b=akkuhbk2iE2BfXNzLM+PXvlE3LrziIb9iSbBDMP5HARDT8Jsq3MpMkin9pZdyDTwW
+	 mcndMV9quojpzIrVa11zramyQkDKl3XoeohIx/TpW7Az0x/56ERZJkTnPTM03on4sW
+	 ck4uF5Y8z1BzbUEHqekQDmL2yF9azmh8L+ur8k1E=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Andrea Parri <parri.andrea@gmail.com>,
-	Jens Axboe <axboe@kernel.dk>,
+	0xkato <0xkkato@gmail.com>,
+	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 088/592] io_uring/cancel: arm local work wakeups only for submitter
-Date: Thu, 10 Dec 2026 14:32:39 +0100
-Message-ID: <20261210134034.636105247@linuxfoundation.org>
+Subject: [PATCH 6.12 089/592] ntfs3: fix OOB write in attr_wof_frame_info()
+Date: Thu, 10 Dec 2026 14:32:40 +0100
+Message-ID: <20261210134034.661884502@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -68,79 +68,54 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Andrea Parri <parri.andrea@gmail.com>
+From: 0xkato <0xkkato@gmail.com>
 
-Commit 709d9af776febf3a0773727939742460a55e14e2 upstream.
+[ Upstream commit 859d777646b56dd878b136392f3d03fb8153b559 ]
 
-io_uring_try_cancel_requests() arms cq_wait_nr on every DEFER_TASKRUN
-ring it visits, so that io_req_local_work_add() wakes the caller.  The
-wakeup goes to submitter_task, which need not be the caller.  A
-cancelling task can visit a ring whose local work belongs to another
-task, and ring release and io_ring_exit_work() call in as well.
+In attr_wof_frame_info(), the offset-table read range for a nonresident
+WofCompressedData stream is:
 
-A cancelling task can also visit a ring that is still disabled, where
-submitter_task is NULL.  A later ZCRX event then passes it to
-wake_up_state():
+    u64 from = vbo[i] & ~(u64)(PAGE_SIZE - 1);
+    u64 to   = min(from + PAGE_SIZE, wof_size);
+    ...
+    ntfs_read_run(sbi, run, addr, from, to - from);
 
-  BUG: kernel NULL pointer dereference, address: 00000000000008e4
-  RIP: 0010:_raw_spin_lock_irqsave+0x1b/0x50
-  Call Trace:
-   try_to_wake_up+0x51/0x790
-   io_req_local_work_add+0xbb/0x1b0
-   zcrx_send_notif+0xf9/0x120
+A crafted image sets WofCompressedData.nres.data_size to 0xfff while the
+file is large enough to request frame 1024 (offset 0x400000). This gives
+from=0x1000, to=0xfff. The unsigned (to - from) wraps to 0xffffffffffffffff
+and ntfs_read_write_run() overflows the single-page offs_folio via memcpy.
 
-On an enabled ring, the same arm can replace the submitter's cq_wait_nr
-batch threshold and cause an early wakeup.  If the submitter is not
-waiting on the ring, a later local work add can still find the count
-armed and wake the submitter from an unrelated interruptible sleep.
+Triggered by pread() on a mounted NTFS image. Depending on adjacent
+memory layout at the time of the overflow, KASAN reports this as
+slab-out-of-bounds, use-after-free, or slab-use-after-free all at
+ntfs_read_write_run(). Secondary corruption/panic paths were also observed.
 
-Arm cq_wait_nr only when the caller is allowed to run the ring's local
-work.  The submitter-only rearm before cancellation sleeps already uses
-the same ownership check.
+Reject the read when the offset-table page is outside the stream.
 
-ZCRX could skip disabled rings, as msg_ring does, but that leaves the
-wrong arm on enabled rings.  Work that ZCRX queues on a disabled ring
-waits there until the ring is enabled, or until io_ring_exit_work()
-drains it.
-
-ZCRX events are the only local work a disabled ring can receive, so the
-NULL pointer dereference needs commit 0719e10d826a ("io_uring/zcrx:
-notify user when out of buffers").  Older kernels only see the early
-wakeups.
-
-Tested in a 2-vCPU x86-64 KVM guest with a reproducer that execs with
-an io_uring request pending while ZCRX copy events target a disabled
-DEFER_TASKRUN ring.  v7.4-rc5 hit the NULL pointer dereference above.
-With this patch, 1000 runs completed.
-
-The bug was found with the help of an LLM, which was also used to write
-the fix, the changelog and the tests.
-
-Fixes: 360cd42c4e95 ("io_uring: optimise io_req_local_work_add")
-Cc: stable@vger.kernel.org
-Signed-off-by: Andrea Parri <parri.andrea@gmail.com>
-Link: https://patch.msgid.link/20261204184949.185716-1-parri.andrea@gmail.com
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
-[axboe: 6.12 has io_uring_try_cancel_requests() in io_uring.c]
+Signed-off-by: 0xkato <0xkkato@gmail.com>
+Signed-off-by: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- io_uring/io_uring.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ fs/ntfs3/attrib.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/io_uring/io_uring.c b/io_uring/io_uring.c
-index 1f67e0596faf5..c27b0b3c4e7cd 100644
---- a/io_uring/io_uring.c
-+++ b/io_uring/io_uring.c
-@@ -3189,7 +3189,8 @@ static __cold bool io_uring_try_cancel_requests(struct io_ring_ctx *ctx,
- 	bool ret = false;
+diff --git a/fs/ntfs3/attrib.c b/fs/ntfs3/attrib.c
+index 5821f43ec040e..471887fb9a862 100644
+--- a/fs/ntfs3/attrib.c
++++ b/fs/ntfs3/attrib.c
+@@ -1485,6 +1485,12 @@ int attr_wof_frame_info(struct ntfs_inode *ni, struct ATTRIB *attr,
+ 			u64 from = vbo[i] & ~(u64)(PAGE_SIZE - 1);
+ 			u64 to = min(from + PAGE_SIZE, wof_size);
  
- 	/* set it so io_req_local_work_add() would wake us up */
--	if (ctx->flags & IORING_SETUP_DEFER_TASKRUN) {
-+	if ((ctx->flags & IORING_SETUP_DEFER_TASKRUN) &&
-+	    io_allowed_defer_tw_run(ctx)) {
- 		atomic_set(&ctx->cq_wait_nr, 1);
- 		smp_mb();
- 	}
++			if (from >= wof_size) {
++				_ntfs_bad_inode(&ni->vfs_inode);
++				err = -EINVAL;
++				goto out1;
++			}
++
+ 			err = attr_load_runs_range(ni, ATTR_DATA, WOF_NAME,
+ 						   ARRAY_SIZE(WOF_NAME), run,
+ 						   from, to);
 -- 
 2.53.0
 
