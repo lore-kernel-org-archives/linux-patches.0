@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913488;
-	b=YzwSMgUSA/iBvoFNzX8EDf6N4Y4G6O5bmPKVR7ojLOo8ZaQTXvYSnrMX9I+wSeosEzjc
-	 kLlBWtWgIR89/ZHGsA1F09QJBHG0bZ43n2XUdRACaveCu+dgkqSvHKAO2wlqPpJCdqEkj
-	 LfN+bxOFFzrEuxK5y9IweDQGjHTbEJc8K4skCemwO8Al2+04BxsvNS/PotbmHZMkbRK3R
-	 6MBeksBXILNpRt9kPPp7LD7fDs3TV13WVlzc3eGFJT8dqRWWI9h0pFAbyz37GyS2+D/3a
-	 ++bdffVcyL00K/cGSeVrBEEUiQ+7xxq9qHkXw6qrrcXaA7oNh1wklTW/G2cVjoC5zTA==
+	t=1796913491;
+	b=lwPG5kEh+W6M9aKrs4ks2F734Lzdc8Y84K8jtNFQlwycBvDEbJublQv0w6ncDpL9xIBg
+	 3zvg2i8lntccJlcJgorvTAkOLRxMNRZpBIK3KsSN7tbrwVzARwgiBRI8cS6ymL80JDeRP
+	 4z1/rgE15AVPyAWKT3b5x37PmRM08Vu+UuSgWK8tqIvLs7vznlsAcYeH+ow0btV1FmxMx
+	 3LAaMIcxpH9wTBFrULPm5OVEgDU3lv8EPcW3cSHh67MCwDNwJw5L/pacqAihaf3QcBnyo
+	 FORRtcP3xZg8xCp50WLOOMHHix2F8lsbCtETXsqKDnx6XHLceIyuZjNGuchz/HRgSnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913488;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913491;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=qI26u+SfJm2K9gWy4eKwILxkwR0Twn581CC2TF+oSEQ=;
-	b=b1WA15Fxr5lDJxVxnuI51dhZuirnuPzqz3N2HaBt+uw3LX5/booNe3JjBzVUoGK+Mrne
-	 wJ3lFAyTDBiPCSc0FHOnhmECwmA0t9n/XA1WxMEYrAvuSaDKisprVMFs4gE929bML10dq
-	 jgZhyQ1DdH2CYRgHr3J7oumJo4QsERMhyfdsZpiYhPNrxaYMwcov2HzIjE5qVMmvozET3
-	 TwnFy9JPCdqCV26OejwmF1lSWAqzhQH3UDUcoI6EmzUT6qVYPoGne/DL56FbvnwLkdU/T
-	 izwCo2aJwGhamauTSJ+EV3MFsFBeLpBdcVOWzpqpoqwjEOVxdlsEjAOZ9i8JmVJZaMQ==
+	bh=r5GUKj5jFNYdZoGPqxYTsCNWzsJCfch8c5vqC90CCeA=;
+	b=pGc6qmGbhrZ5ZSy3FewYJVGrmvA7fISypHT8PZlgXvzYVf0PA59vyIZNsJ04mis7Iy34
+	 NkC/c6hDuW2+/enoz941EhbJbxTRalhqPbIPX8dx1sFR4G7EGZ05BRaSPO1qymrSwvm/d
+	 PR5LFGk3y9T6abBu7akSiVnT/jkrPngjBUWL+cR5eX7H1RoGkyo1Z7EFzWMYj9wN0rbaG
+	 cHhKpIc0XtqfUMcIETY5Q2me0VnqMNUrSN+Hio83mnkalrB9BzZ/rHK0TX4FB43+H/QC0
+	 od5KXZHQ1o3IWXXwZzSu4lZ3tXIIJuA4Q11Z9oBzGEDKxX5VvS72IF2nVHBpaVyPc8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=f+o7HJfy;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Xjy1MpCC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CC4B606A325;
-	Thu, 10 Dec 2026 14:38:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 665F9606A31A;
+	Thu, 10 Dec 2026 14:38:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=f+o7HJfy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD6C31F00936;
-	Thu, 10 Dec 2026 14:38:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Xjy1MpCC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B62A31F00A04;
+	Thu, 10 Dec 2026 14:38:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913488;
-	bh=qI26u+SfJm2K9gWy4eKwILxkwR0Twn581CC2TF+oSEQ=;
+	s=korg; t=1796913491;
+	bh=r5GUKj5jFNYdZoGPqxYTsCNWzsJCfch8c5vqC90CCeA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=f+o7HJfy5M0pR4ZlqwWBzXRIIDAUmATM402etLHG/LV3LVyysw9cFLK0MBxlbEPIQ
-	 O/Nmr+MOFU5iUO9IPjDffnLl/qhheoO+uYMTOp5tJk9d1PySymiZSPMsoT+psBnEmA
-	 6WJplcROw6ByMynXzYULU/6AFj4JiPEuJOeDnNcA=
+	b=Xjy1MpCCtillhjwObhcgBxyq76MmvKP4XZb0plUVFmIpbXXpTe8XmHqmICyC1QMaU
+	 lt2bwe/+ZaQ1bqAhIDzNHejRJ4ZZQPiM4iGEKUAAg3mwwERRDX6iwQumBApywpOCPT
+	 +HWZIBW80JDFqwpSLnY7ObcPiFHyaGzc5oe6fWMg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Guannan Wang <wgnbuaa@gmail.com>,
-	Mykyta Yatsenko <yatsenko@meta.com>,
-	Alexei Starovoitov <ast@kernel.org>
-Subject: [PATCH 6.18 478/588] bpf: Use array_map_meta_equal for percpu array inner map replacement
-Date: Thu, 10 Dec 2026 14:39:10 +0100
-Message-ID: <20261210134044.080536521@linuxfoundation.org>
+	Pedro Falcato <pfalcato@suse.de>,
+	"David Hildenbrand (Arm)" <david@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18 514/588] net: skbuff: limit folio refcount when copying skb frag references
+Date: Thu, 10 Dec 2026 14:39:46 +0100
+Message-ID: <20261210134045.000237096@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -68,105 +69,206 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Guannan Wang <wgnbuaa@gmail.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
 
-commit 593980175389a05793f6060aa20e626330960395 upstream.
+[ Upstream commit ee5c8fcd02634e5a694f7fdcd352a0b0eb90de6a ]
 
-percpu_array_map_ops.map_meta_equal points to the generic
-bpf_map_meta_equal(), which does not compare max_entries.  When a
-percpu array serves as an inner map, replacing it with one that has
-fewer max_entries bypasses the check.  Since percpu_array_map_gen_lookup()
-inlines the original template's index_mask as a JIT immediate, a lookup
-on the replacement map can access pptrs[] out of bounds.
+Various networking features copy frag references of an skb, for example
+when unsharing a cloned skb (AF_PACKET trimming a clone), when copying an
+skb (nft dup) or when building NFQUEUE messages. This is an effective
+way for multiplying folio references held by an skb, allowing for
+exceeding folio refcount limits.
 
-Point percpu_array_map_ops.map_meta_equal to array_map_meta_equal(),
-which already enforces the max_entries equality check.
+This is not specific to large pagecache folios, but with them it is a
+lot easier to reach the refcount limit, as page table mappings can cheaply
+create many references.
 
-Add a selftest to verify that replacing a percpu array inner map with
-a differently-sized one is rejected.
+Let's introduce skb_frag_try_ref() and skb_frags_try_ref(), which use
+try_get_page(), and use them in pskb_expand_head(), __pskb_copy_fclone(),
+skb_zerocopy() and pskb_carve_inside_*(). All of these can already fail,
+and their callers handle that.
 
-Fixes: db69718b8efa ("bpf: inline bpf_map_lookup_elem() for PERCPU_ARRAY maps")
-Signed-off-by: Guannan Wang <wgnbuaa@gmail.com>
-Acked-by: Mykyta Yatsenko <yatsenko@meta.com>
-Link: https://lore.kernel.org/r/20260514074454.77491-1-wgnbuaa@gmail.com
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Fixes: 800d8c63b2e9 ("shmem: add huge pages support")
+Fixes: 99cb0dbd47a1 ("mm,thp: add read-only THP support for (non-shmem) FS")
+Fixes: 793917d997df ("mm/readahead: Add large folio readahead")
+Cc: stable@vger.kernel.org
+Acked-by: Pedro Falcato <pfalcato@suse.de>
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Link: https://patch.msgid.link/20261126-skb_refcount_overflow-v2-1-a6f600a5634a@kernel.org
+Reviewed-by: Willem de Bruijn <willemb@google.com>
+Signed-off-by: Willem de Bruijn <willemb@google.com>
+[ sashal: Used try_get_page() for page-backed fragments while retaining get_netmem() for device-memory fragments. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/bpf/arraymap.c                                           |    2 
- tools/testing/selftests/bpf/prog_tests/percpu_array_inner_map.c |   57 ++++++++++
- 2 files changed, 58 insertions(+), 1 deletion(-)
- create mode 100644 tools/testing/selftests/bpf/prog_tests/percpu_array_inner_map.c
+ include/linux/skbuff_ref.h |   50 +++++++++++++++++++++++++++++++++++++++++++++
+ net/core/skbuff.c          |   35 ++++++++++++++++++++-----------
+ 2 files changed, 73 insertions(+), 12 deletions(-)
 
---- a/kernel/bpf/arraymap.c
-+++ b/kernel/bpf/arraymap.c
-@@ -817,7 +817,7 @@ const struct bpf_map_ops array_map_ops =
- };
+--- a/include/linux/skbuff_ref.h
++++ b/include/linux/skbuff_ref.h
+@@ -32,6 +32,29 @@ static inline void skb_frag_ref(struct s
+ 	__skb_frag_ref(&skb_shinfo(skb)->frags[f]);
+ }
  
- const struct bpf_map_ops percpu_array_map_ops = {
--	.map_meta_equal = bpf_map_meta_equal,
-+	.map_meta_equal = array_map_meta_equal,
- 	.map_alloc_check = array_map_alloc_check,
- 	.map_alloc = array_map_alloc,
- 	.map_free = array_map_free,
---- /dev/null
-+++ b/tools/testing/selftests/bpf/prog_tests/percpu_array_inner_map.c
-@@ -0,0 +1,57 @@
-+// SPDX-License-Identifier: GPL-2.0
-+#include <test_progs.h>
-+
-+/*
-+ * Test that replacing an inner percpu array map with one that has different
-+ * max_entries is rejected.  percpu_array_map_gen_lookup() inlines the
-+ * template's index_mask, so allowing a smaller replacement would cause OOB.
++/**
++ * skb_frag_try_ref - try to acquire a reference on a paged fragment of an skb
++ * @skb: the buffer
++ * @f: the fragment offset
++ *
++ * Like skb_frag_ref(), but acquires page references using
++ * try_get_page(), refusing additional references to a page whose refcount is
++ * at its limit.
++ *
++ * Return: True if a reference was acquired, otherwise false.
 + */
-+void test_percpu_array_inner_map(void)
++static __always_inline __must_check bool skb_frag_try_ref(struct sk_buff *skb,
++							  int f)
 +{
-+	LIBBPF_OPTS(bpf_map_create_opts, opts);
-+	int outer_fd, tmpl_fd, good_fd, bad_fd, err;
-+	int zero = 0;
++	netmem_ref netmem = skb_frag_netmem(&skb_shinfo(skb)->frags[f]);
 +
-+	/* Create template: percpu array with 8 entries */
-+	tmpl_fd = bpf_map_create(BPF_MAP_TYPE_PERCPU_ARRAY, "tmpl",
-+				 sizeof(int), sizeof(long), 8, NULL);
-+	if (!ASSERT_OK_FD(tmpl_fd, "create_tmpl"))
-+		return;
-+
-+	/* Create outer array-of-maps using template */
-+	opts.inner_map_fd = tmpl_fd;
-+	outer_fd = bpf_map_create(BPF_MAP_TYPE_ARRAY_OF_MAPS, "outer",
-+				  sizeof(int), sizeof(int), 1, &opts);
-+	if (!ASSERT_OK_FD(outer_fd, "create_outer"))
-+		goto close_tmpl;
-+
-+	/* Insert template as initial inner map */
-+	err = bpf_map_update_elem(outer_fd, &zero, &tmpl_fd, 0);
-+	if (!ASSERT_OK(err, "insert_tmpl"))
-+		goto close_outer;
-+
-+	/* Replacement with same max_entries should succeed */
-+	good_fd = bpf_map_create(BPF_MAP_TYPE_PERCPU_ARRAY, "good",
-+				 sizeof(int), sizeof(long), 8, NULL);
-+	if (!ASSERT_OK_FD(good_fd, "create_good"))
-+		goto close_outer;
-+
-+	err = bpf_map_update_elem(outer_fd, &zero, &good_fd, 0);
-+	ASSERT_OK(err, "replace_same_max_entries");
-+	close(good_fd);
-+
-+	/* Replacement with fewer max_entries must fail */
-+	bad_fd = bpf_map_create(BPF_MAP_TYPE_PERCPU_ARRAY, "bad",
-+				sizeof(int), sizeof(long), 2, NULL);
-+	if (!ASSERT_OK_FD(bad_fd, "create_bad"))
-+		goto close_outer;
-+
-+	err = bpf_map_update_elem(outer_fd, &zero, &bad_fd, 0);
-+	ASSERT_ERR(err, "replace_smaller_max_entries");
-+	close(bad_fd);
-+
-+close_outer:
-+	close(outer_fd);
-+close_tmpl:
-+	close(tmpl_fd);
++	if (netmem_is_net_iov(netmem)) {
++		get_netmem(netmem);
++		return true;
++	}
++	return try_get_page(netmem_to_page(netmem));
 +}
++
+ bool napi_pp_put_page(netmem_ref netmem);
+ 
+ static inline void skb_page_unref(netmem_ref netmem, bool recycle)
+@@ -71,4 +94,31 @@ static inline void skb_frag_unref(struct
+ 		__skb_frag_unref(&shinfo->frags[f], skb->pp_recycle);
+ }
+ 
++/**
++ * skb_frags_try_ref - try to acquire references on all paged fragments
++ * @skb: the buffer
++ *
++ * Try to acquire a reference on each paged fragment of @skb using
++ * skb_frag_try_ref(). On failure, acquired references are dropped.
++ *
++ * Must not be used on skbs with managed frag references.
++ *
++ * Return: True if all references were acquired, otherwise false.
++ */
++static inline __must_check bool skb_frags_try_ref(struct sk_buff *skb)
++{
++	int i;
++
++	DEBUG_NET_WARN_ON_ONCE(skb_zcopy_managed(skb));
++	for (i = 0; i < skb_shinfo(skb)->nr_frags; i++) {
++		if (unlikely(!skb_frag_try_ref(skb, i))) {
++			/* The extra references do not own page-pool recycling. */
++			while (i--)
++				__skb_frag_unref(&skb_shinfo(skb)->frags[i], false);
++			return false;
++		}
++	}
++	return true;
++}
++
+ #endif	/* _LINUX_SKBUFF_REF_H */
+--- a/net/core/skbuff.c
++++ b/net/core/skbuff.c
+@@ -2206,7 +2206,13 @@ struct sk_buff *__pskb_copy_fclone(struc
+ 		}
+ 		for (i = 0; i < skb_shinfo(skb)->nr_frags; i++) {
+ 			skb_shinfo(n)->frags[i] = skb_shinfo(skb)->frags[i];
+-			skb_frag_ref(skb, i);
++			if (!skb_frag_try_ref(n, i)) {
++				/* Drop the references acquired so far. */
++				skb_shinfo(n)->nr_frags = i;
++				kfree_skb(n);
++				n = NULL;
++				goto out;
++			}
+ 		}
+ 		skb_shinfo(n)->nr_frags = i;
+ 		skb_shinfo(n)->flags |= skb_shinfo(skb)->flags & SKBFL_SHARED_FRAG;
+@@ -2246,7 +2252,6 @@ int pskb_expand_head(struct sk_buff *skb
+ 	unsigned int size = osize + nhead + ntail;
+ 	long off;
+ 	u8 *data;
+-	int i;
+ 
+ 	BUG_ON(nhead < 0);
+ 
+@@ -2277,12 +2282,10 @@ int pskb_expand_head(struct sk_buff *skb
+ 	 * be since all we did is relocate the values
+ 	 */
+ 	if (skb_cloned(skb)) {
+-		if (skb_orphan_frags(skb, gfp_mask))
++		if (skb_orphan_frags(skb, gfp_mask) || !skb_frags_try_ref(skb))
+ 			goto nofrags;
+ 		if (skb_zcopy(skb))
+ 			refcount_inc(&skb_uarg(skb)->refcnt);
+-		for (i = 0; i < skb_shinfo(skb)->nr_frags; i++)
+-			skb_frag_ref(skb, i);
+ 
+ 		if (skb_has_frag_list(skb))
+ 			skb_clone_fraglist(skb);
+@@ -3845,7 +3848,8 @@ EXPORT_SYMBOL_GPL(skb_zerocopy_headlen);
+  *
+  *	Return value:
+  *	0: everything is OK
+- *	-ENOMEM: couldn't orphan frags of @from due to lack of memory
++ *	-ENOMEM: couldn't orphan frags of @from due to lack of memory, or
++ *	couldn't take additional references to the frags of @from
+  *	-EFAULT: skb_copy_bits() found some problem with skb geometry
+  */
+ int
+@@ -3898,7 +3902,11 @@ skb_zerocopy(struct sk_buff *to, struct
+ 					len);
+ 		skb_frag_size_set(&skb_shinfo(to)->frags[j], size);
+ 		len -= size;
+-		skb_frag_ref(to, j);
++		if (!skb_frag_try_ref(to, j)) {
++			/* The caller frees @to, dropping the acquired refs. */
++			skb_shinfo(to)->nr_frags = j;
++			return -ENOMEM;
++		}
+ 		j++;
+ 	}
+ 	skb_shinfo(to)->nr_frags = j;
+@@ -6868,7 +6876,6 @@ static void skb_carve_reset_headers(stru
+ static int pskb_carve_inside_header(struct sk_buff *skb, const u32 off,
+ 				    const int headlen, gfp_t gfp_mask)
+ {
+-	int i;
+ 	unsigned int size = skb_end_offset(skb);
+ 	int new_hlen = headlen - off;
+ 	u8 *data;
+@@ -6896,14 +6903,12 @@ static int pskb_carve_inside_header(stru
+ 			frags[skb_shinfo(skb)->nr_frags]));
+ 	if (skb_cloned(skb)) {
+ 		/* drop the old head gracefully */
+-		if (skb_orphan_frags(skb, gfp_mask)) {
++		if (skb_orphan_frags(skb, gfp_mask) || !skb_frags_try_ref(skb)) {
+ 			skb_kfree_head(data, size);
+ 			return -ENOMEM;
+ 		}
+ 		if (skb_zcopy(skb))
+ 			net_zcopy_get(skb_zcopy(skb));
+-		for (i = 0; i < skb_shinfo(skb)->nr_frags; i++)
+-			skb_frag_ref(skb, i);
+ 		if (skb_has_frag_list(skb))
+ 			skb_clone_fraglist(skb);
+ 		skb_release_data(skb, SKB_CONSUMED);
+@@ -7033,7 +7038,13 @@ static int pskb_carve_inside_nonlinear(s
+ 				skb_frag_off_add(&shinfo->frags[0], off - pos);
+ 				skb_frag_size_sub(&shinfo->frags[0], off - pos);
+ 			}
+-			skb_frag_ref(skb, i);
++			if (!skb_frag_try_ref(skb, i)) {
++				/* We referenced frags i - k ... i - 1 so far. */
++				while (k--)
++					__skb_frag_unref(&skb_shinfo(skb)->frags[--i], false);
++				skb_kfree_head(data, size);
++				return -ENOMEM;
++			}
+ 			k++;
+ 		}
+ 		pos += fsize;
 
 
