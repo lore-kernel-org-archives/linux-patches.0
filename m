@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911967;
-	b=TAVmvEz6h5wh9TULwo7unB0mP3HUxqDs2+Pw/999WXEnZr8Xl3GBcKXhZwrc+CGU4Dme
-	 KjWFE5jmU/2hvb5aLcygHliuOZ6ktwsRggkzNU5R+RRMUMHfquB+1cWbCYjFjGJUbe6Jp
-	 8a4VI/U/IPeNheueguts8/HCU7wMaJmvaFRsT3P57XtQsNJ57aEvy9ty0HxLeGhC3xOfA
-	 QlVxGLZnXBQzPKywqqBjxxHRCpBSBAsRTP19k/HydoWJ06zdSoaQoLrRjZykftU0XYN7P
-	 MhKrWhukIxP2z+UkMtMkei6kQZoBsxD77BqIQgbrPVBDSkqyuQ54AMInj11glRbyKoQ==
+	t=1796911969;
+	b=FmaPy0Gq1Dgmhv1anfl3Px0Ba1wYUXXqeWDouGvdvHa0LJI76Hlt1Ze9/CFdcHI5fK3A
+	 uvbbRI9Kjo01WqGeOPZSBYqzefzR3IYeuHvV+afl9vO7WYfHmurbcghzfuntCZblDF5Gy
+	 qIN+nmYltA2xq0AIMcakUQwiXTEdzEdGBEJEDTY2yc4c7ONMg2ELhIFZgt2cq6VgBNpcm
+	 zT63T1xUr13MIGJ5VYmW89+FMVQgzRdwtS0f7h4JNHX5d8+ndNofJZVHNU8RRkyFrswQs
+	 gXbcFuZiX7j8OvI/HBGFbs3n7QQVuN+pxXLRPAsI9cNl+TH1FLsDWVqhSPwL4BTFzrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911967;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911969;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=7TpgtzlqS/q3V9XAszYFNkHUU8wprsT1GFHX46OBSuk=;
-	b=P+hlqvG/5Ykr+zL/8FTJZ1Jh1JPve/EiaOXOvkXkp8HWpygwkvXAiTZk8hj0j3Pcc4+7
-	 6nJ3cj4imrzEvH5aAYt+QT9gWI6R2c4SUkilfnZd0mG4jpinC/6yQvxjP6q8nSyXyWl9f
-	 pu24nCRTxEvGyptTSuxRndOuiw0P5vuF/Y3aH/eY/C0UGgoEo7yrUkIARZjuiXGkfC23+
-	 G65oQgkwIUoxxj0Ta7F9xdjPnAIlq0cazXTsddRt/dLKkFk43dZaGBIK7FXB0JbXLMcTX
-	 zYSqwrA3jfCS+ZAGzWN9qcb1RuuAGgSNKVlMNLprCTLRihatvCbqGiEaHV4EsajZVIQ==
+	bh=8gQvOFmKZWgbKq97CsVU7xZ4pTP1rCwhFsIXi6tZYLo=;
+	b=QLCFkrrS+BI2M25kVn3StcGAHeH6iH7RtDHdGHkHl4w/92vWvnkctow6wpp1lTmcygD8
+	 k0BppSXaHeryEkJ8gQDt+RJilbD3zHPjtUyXaSpdgflUa2IqD+BhCUSqvP9hGB22/rgl0
+	 gNZ/qIoNvgEKc8bjFhcvp2d8D/cIDnnXX+r/2TYF07Yz52djxnG9QMUSvuMq9eILt0I+G
+	 gBFjfXP3VFfxaZW3dOUY2ULt5L9vdWzJDRwZ9EhWGyK3MR3tV7CufoFazip1TzPQYOW2h
+	 masbubWQVstNQQs1b2+seqDhM3OQMqf9KqPcVKvxL07DX+FXUWNEmrM2jrbe/AzH+fQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wB7LOgrc;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kgtdX0JR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13B30606A33A;
-	Thu, 10 Dec 2026 14:12:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD063606A684;
+	Thu, 10 Dec 2026 14:12:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wB7LOgrc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 69FEE1F00936;
-	Thu, 10 Dec 2026 14:12:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kgtdX0JR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B7291F00936;
+	Thu, 10 Dec 2026 14:12:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911966;
-	bh=7TpgtzlqS/q3V9XAszYFNkHUU8wprsT1GFHX46OBSuk=;
+	s=korg; t=1796911969;
+	bh=8gQvOFmKZWgbKq97CsVU7xZ4pTP1rCwhFsIXi6tZYLo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=wB7LOgrcd7uDNsS5ZtvRDxtRWBiBZ7+MEz1Uqq14N6Pn0S0lwn/JNE9UzBDP34o/0
-	 mGa8O0fY5+jRVgG0SdLvxNYJJllc5CWB84cYyEdBzcHL6LFMHBJx+SF2IzZyFQ7VjE
-	 d3vlpysdINgQbWk3InblzZfknb0C0dI0i4hOfZJI=
+	b=kgtdX0JRIM1ieCilSabCGxPMvgsNcOKm90brn7Sq8rc72W7sjxE2QzgBXypJKZrLC
+	 0o5aL6cjMttp1YpsiyFiNReZKPI+5QVUo1Snt9Us8B35x9FZy8w+Rv87GgQg7pkxp3
+	 5A1JJmXfLSVvYrJ94BMbKmOSNHmlEqthxMscls9E=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Victor Nogueira <victor@mojatatu.com>,
-	Jamal Hadi Salim <jhs@mojatatu.com>,
-	Eyal Birger <eyal.birger@gmail.com>,
-	Steffen Klassert <steffen.klassert@secunet.com>
-Subject: [PATCH 6.18 098/588] net: xfrm: interface: restore dst_orig on every xfrm interface
-Date: Thu, 10 Dec 2026 14:32:50 +0100
-Message-ID: <20261210134034.600857214@linuxfoundation.org>
+	Yasuaki Torimaru <yasuakitorimaru@gmail.com>,
+	Steffen Klassert <steffen.klassert@secunet.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18 141/588] xfrm: account XFRMA_MARK in xfrm_sa_len()
+Date: Thu, 10 Dec 2026 14:33:33 +0100
+Message-ID: <20261210134035.711682139@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -69,182 +68,64 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jamal Hadi Salim <jhs@mojatatu.com>
+From: Yasuaki Torimaru <yasuakitorimaru@gmail.com>
 
-commit 552253ba07f65a23689423aabede8e56bf1b64c0 upstream.
+[ Upstream commit c5236b0f752149e2a537f4a1ca81e8f2043399f9 ]
 
-Found while auditing the xfrm metadata consumers of a steered packet. One
-of them is an xfrm interface, which restores the original route before the
-xfrm lookup; the swap warned on the metadata dst still installed in the
-skb, and only the collect_md arm restored the route at all.
+xfrm_notify_sa() sizes its netlink message with xfrm_sa_len(), while
+copy_to_user_state_extra() appends XFRMA_MARK whenever the state carries
+a mark.  xfrm_sa_len() does not count that attribute.  Only the
+XFRM_MSG_DELSA path adds it to the length separately, so for a marked
+state the XFRM_MSG_NEWSA and XFRM_MSG_UPDSA messages are sized short by
+nla_total_size(sizeof(struct xfrm_mark)), 12 bytes.  The other length
+calculations in this file already account for the mark; xfrm_sa_len() is
+the only one that does not.
 
-The issue:
-An xfrm interface takes the if_id and the underlying device either from its
-configuration or, in collect_md mode, from the xfrm metadata on the skb.
-When that metadata also carries the route the packet arrived through,
-xfrmi_xmit2() puts the route back on the skb, because the xfrm lookup takes
-the address family from it. skb_dst_set() expects the dst slot to be empty
-for a reference counted dst and warns when it is not, so the route landed
-over a metadata dst that was still there; a kernel built with
-CONFIG_DEBUG_NET=y panics on the first packet that takes this path when
-panic_on_warn is set.
+Instrumenting xfrm_notify_sa() on an x86-64 KASAN build under qemu to
+print the accounted length while adding a marked state confirms the gap:
+accounting the mark raises the computed length by exactly 12 bytes
+(348 -> 360), matching nla_total_size(sizeof(struct xfrm_mark)).
 
-Two more defects sit in the same place. An interface with a configured
-if_id never restores the route: it takes the metadata dst as it is, whose
-address family is AF_UNSPEC, so the lookup finds no policy and the packet
-is dropped as a link failure instead of being transformed. And the restore
-moved the route out of the metadata dst, which a clone of the skb shares,
-so the clone that reached the interface first left the original packet with
-nothing to restore.
+Whether the shortfall is reached depends on the skb allocation, which is
+rounded up: xfrm_notify_sa() fails with -EMSGSIZE only when that slack is
+exhausted.  km_state_notify() discards the return value, so such a
+failure would be silent.  This was not reproduced.
 
-The same slot overwrite is in the unstable helper a tc-bpf program uses to
-attach that metadata: bpf_skb_set_xfrm_info() records the route as dst_orig
-and installs a per-cpu metadata dst over it. The per-cpu dst is shared by
-every invocation of the program, so the restore cannot keep anything in it.
+Count the mark in xfrm_sa_len() for every event and drop the now
+redundant addition in the DELSA path.  The message content is unchanged;
+only the computed length changes.
 
-The Fix:
-Restore dst_orig in both arms of xfrmi_xmit2(), taking a reference with
-dst_clone() so the metadata dst keeps its own, and empty the counted slot
-with skb_dst_drop() before the route is installed. The helper allocates a
-metadata dst per skb instead of a per-cpu one, so the route it records
-belongs to that skb and is released with it; the per-cpu allocation is no
-longer used and goes away.
-
-Conditions to recreate the bug:
-A tc-bpf program that records the route as dst_orig with
-bpf_skb_set_xfrm_info() is self-contained: the overwrite is in the helper,
-so the first packet that calls it panics inside bpf_skb_set_xfrm_info() on
-a CONFIG_DEBUG_NET=y build with panic_on_warn=1.
-
-An interface with a configured if_id shows its own defect without any
-other patch: it drops the packet as a link failure without consulting the
-outbound policy. And a clone made after the metadata was attached consumes
-the route before the original packet arrives.
-
-Fixes: 94151f5aa966 ("xfrm: interface: Add unstable helpers for setting/getting XFRM metadata from TC-BPF")
-Link: https://lore.kernel.org/netdev/DMZJS8O5A4YX.9T2P4DT0DAB7@gmail.com/
-Cc: stable@vger.kernel.org
-Reviewed-by: Victor Nogueira <victor@mojatatu.com>
-Signed-off-by: Jamal Hadi Salim <jhs@mojatatu.com>
-Reviewed-by: Eyal Birger <eyal.birger@gmail.com>
+Fixes: 6f26b61e177e ("xfrm: Allow user space config of SAD mark")
+Signed-off-by: Yasuaki Torimaru <yasuakitorimaru@gmail.com>
 Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/net/xfrm.h             |    2 --
- net/core/filter.c              |    8 --------
- net/xfrm/xfrm_interface_bpf.c  |   19 ++++++++-----------
- net/xfrm/xfrm_interface_core.c |   22 ++++++++++++----------
- 4 files changed, 20 insertions(+), 31 deletions(-)
+ net/xfrm/xfrm_user.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
---- a/include/net/xfrm.h
-+++ b/include/net/xfrm.h
-@@ -2315,8 +2315,6 @@ static inline bool xfrm6_local_dontfrag(
- #if (IS_BUILTIN(CONFIG_XFRM_INTERFACE) && IS_ENABLED(CONFIG_DEBUG_INFO_BTF)) || \
-     (IS_MODULE(CONFIG_XFRM_INTERFACE) && IS_ENABLED(CONFIG_DEBUG_INFO_BTF_MODULES))
- 
--extern struct metadata_dst __percpu *xfrm_bpf_md_dst;
--
- int register_xfrm_interface_bpf(void);
- 
- #else
---- a/net/core/filter.c
-+++ b/net/core/filter.c
-@@ -6089,14 +6089,6 @@ static const struct bpf_func_proto bpf_b
- 
- #ifdef CONFIG_XFRM
- 
--#if (IS_BUILTIN(CONFIG_XFRM_INTERFACE) && IS_ENABLED(CONFIG_DEBUG_INFO_BTF)) || \
--    (IS_MODULE(CONFIG_XFRM_INTERFACE) && IS_ENABLED(CONFIG_DEBUG_INFO_BTF_MODULES))
--
--struct metadata_dst __percpu *xfrm_bpf_md_dst;
--EXPORT_SYMBOL_GPL(xfrm_bpf_md_dst);
--
--#endif
--
- BPF_CALL_5(bpf_skb_get_xfrm_state, struct sk_buff *, skb, u32, index,
- 	   struct bpf_xfrm_state *, to, u32, size, u64, flags)
- {
---- a/net/xfrm/xfrm_interface_bpf.c
-+++ b/net/xfrm/xfrm_interface_bpf.c
-@@ -68,16 +68,9 @@ __bpf_kfunc int bpf_skb_set_xfrm_info(st
- 	if (unlikely(skb_metadata_dst(skb)))
- 		return -EINVAL;
- 
--	if (!xfrm_bpf_md_dst) {
--		struct metadata_dst __percpu *tmp;
--
--		tmp = metadata_dst_alloc_percpu(0, METADATA_XFRM, GFP_ATOMIC);
--		if (!tmp)
--			return -ENOMEM;
--		if (cmpxchg(&xfrm_bpf_md_dst, NULL, tmp))
--			metadata_dst_free_percpu(tmp);
--	}
--	md_dst = this_cpu_ptr(xfrm_bpf_md_dst);
-+	md_dst = metadata_dst_alloc(0, METADATA_XFRM, GFP_ATOMIC);
-+	if (unlikely(!md_dst))
-+		return -ENOMEM;
- 
- 	info = &md_dst->u.xfrm_info;
- 
-@@ -86,7 +79,11 @@ __bpf_kfunc int bpf_skb_set_xfrm_info(st
- 	skb_dst_force(skb);
- 	info->dst_orig = skb_dst(skb);
- 
--	dst_hold((struct dst_entry *)md_dst);
-+	/* The metadata dst releases dst_orig when it is freed, so the
-+	 * reference the skb held is stolen rather than dropped. The dst
-+	 * allocated above is handed to the skb with its single reference.
-+	 */
-+	skb_dstref_steal(skb);
- 	skb_dst_set(skb, (struct dst_entry *)md_dst);
- 	return 0;
- }
---- a/net/xfrm/xfrm_interface_core.c
-+++ b/net/xfrm/xfrm_interface_core.c
-@@ -423,6 +423,7 @@ static int xfrmi_rcv_cb(struct sk_buff *
- static int
- xfrmi_xmit2(struct sk_buff *skb, struct net_device *dev, struct flowi *fl)
- {
-+	struct xfrm_md_info *md_info = skb_xfrm_md_info(skb);
- 	struct xfrm_if *xi = netdev_priv(dev);
- 	struct dst_entry *dst = skb_dst(skb);
- 	unsigned int length = skb->len;
-@@ -433,25 +434,26 @@ xfrmi_xmit2(struct sk_buff *skb, struct
- 	int mtu;
- 
- 	if (xi->p.collect_md) {
--		struct xfrm_md_info *md_info = skb_xfrm_md_info(skb);
--
- 		if (unlikely(!md_info))
- 			return -EINVAL;
- 
- 		if_id = md_info->if_id;
- 		fl->flowi_oif = md_info->link;
--		if (md_info->dst_orig) {
--			struct dst_entry *tmp_dst = dst;
--
--			dst = md_info->dst_orig;
--			skb_dst_set(skb, dst);
--			md_info->dst_orig = NULL;
--			dst_release(tmp_dst);
--		}
- 	} else {
- 		if_id = xi->p.if_id;
+diff --git a/net/xfrm/xfrm_user.c b/net/xfrm/xfrm_user.c
+index 5926f2aa196a6..2646ac6e7a1db 100644
+--- a/net/xfrm/xfrm_user.c
++++ b/net/xfrm/xfrm_user.c
+@@ -3661,6 +3661,8 @@ static inline unsigned int xfrm_sa_len(struct xfrm_state *x)
+ 		l += nla_total_size(sizeof(*x->encap));
+ 	if (x->tfcpad)
+ 		l += nla_total_size(sizeof(x->tfcpad));
++	if (x->mark.v | x->mark.m)
++		l += nla_total_size(sizeof(struct xfrm_mark));
+ 	if (x->replay_esn)
+ 		l += nla_total_size(xfrm_replay_state_esn_len(x->replay_esn));
+ 	else
+@@ -3716,7 +3718,6 @@ static int xfrm_notify_sa(struct xfrm_state *x, const struct km_event *c)
+ 	if (c->event == XFRM_MSG_DELSA) {
+ 		len += nla_total_size(headlen);
+ 		headlen = sizeof(*id);
+-		len += nla_total_size(sizeof(struct xfrm_mark));
  	}
+ 	len += NLMSG_ALIGN(headlen);
  
-+	/* The metadata dst carries the route the packet is still to be
-+	 * transformed for, and the lookup below takes the address family from
-+	 * the dst it is given. Put that route back, taking our own reference:
-+	 * the metadata dst keeps its own, as a clone of this skb shares it.
-+	 */
-+	if (md_info && md_info->dst_orig) {
-+		dst = dst_clone(md_info->dst_orig);
-+		skb_dst_drop(skb);
-+		skb_dst_set(skb, dst);
-+	}
-+
- 	dst_hold(dst);
- 	dst = xfrm_lookup_with_ifid(xi->net, dst, fl, NULL, 0, if_id);
- 	if (IS_ERR(dst)) {
+-- 
+2.53.0
+
 
 
