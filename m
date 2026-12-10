@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917659;
-	b=1Fplns9wc6FdRCKcpLo4ULMpcj3Uqrn4sguc+zAU5tO5XguoENqt7iQZqjjGtDeEPyVe
-	 jlrbeUMJawHahJKPIXwUrBcTwBcNdpMGny/WdvwMJ23hroNyjxhS6Gc1X1v4sxPwiuj+q
-	 qxmn+hlp2/xwlw+7okEH60DSHxqPu6Q6IM9E7RX1GxDx+quu34uHymZakeBUOmAQRTL1j
-	 Vdt2fBXh7k1faGYNhXvUKTL/dz2KX4x8XYUcSiV2J+cJ7fW67RXMvPMbPv4IOkvdVk+ha
-	 uPpiJBOyOAB2h+lON+gTxyn68pTlWt4fFKILpqqYK+ijvibPsVOlBW8czg6zuYq2UMA==
+	t=1796917662;
+	b=P3IuCzn88Cvdxi9UJEd09tmcs315EYIjaWeykrTkrEtRILeUHup6cEofgJBxg6rkeWHS
+	 4WMDYza4GCQd9FZx7WaogV86BOtU5dz66k4kNRE2CD2PAaODKucowpCrWqJFEbDbYWQS4
+	 GZoetR/QXc9GSk47t2Uu+yPRrL4xK0b0tQHxCPurqmTwijB43/1ENPo6r68n0fbTCZJvM
+	 R/Wz1V35wQaoTS8QSEKBswukjUF2IyLQqjdW8684wBk4hL/rPWdE9C6B+ggPm/hUhcNys
+	 1AqSAXxbDsF6B6GA3pVw+kcZ9GhOLNUlh4LQc4cMJ1khO1V2PfoFZtdgzd9su7pSPMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917659;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917662;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=EFh6/MeSyHG4+xeZgj6aGwhAFKsK4OJe06EjkWVZHmI=;
-	b=yomA8cuKhQGFs+hREQOiOn/R6xkkZZnvVQhT3VUpUaaiobrHE/G7fKo+gfIR5ANKOHFc
-	 cNS1FmU3bCxwu9N6EEFluRqfytXjS+v0eDbJXUIzpr76Ou9ox26IWXOo0QpJGOTHTSDsJ
-	 EmbDHSCxCi5GLNSRSYDEyOqe1fLnHGe64bQ5Sr73+MG8iszpekMZcpx1V9ZKJd7mToUit
-	 ntv9ftpN2n5je8/mGIWOap36r+9Nj2aHlMtuL0CwFF+v7wa4EoiQ1ho0K0GAEX0jjMAdU
-	 kyf78Q80uc5MFloCwDliPTNO6tXpLa9vSkCl/Qx4qZLGHAlkrdwIcFEyx6xhZhnO4cQ==
+	bh=i8nnTD9VDqTesn779HFUkjGCotPi8NVNH/SScz/7XEI=;
+	b=yAO8Sm19Ug/ewpIK9R1V9C/gSpbMLc5FQH6yKNlvf9qCrd5moPZl1P3d6DSmv3fVwOK+
+	 oudNRLhaTIESvKq7JLfucGMfsYQYkXm8WMQGO46cjeeXdJXYeqg9y40jtjPJrb2acXwLV
+	 6hSSivhVpuPz3gdLH2ukZN/ll7vGK0qvt0OBji13SY/qNO4HvMzjJNqCMRfKbZfVUOkSg
+	 Wmqy2hUUCkq7CViGQM9Z8yEHr69zOPJVzy30GDNSLFtbaQIKtdKeO4mO+CxzQ79D/xCr4
+	 zAqiTZjtFqW+XJRYnSuEgOVZX7ffeEvGmbXH6uvf1hBwlOIsMFA2kGWJhISVfo9bG5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cI+JGA9V;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jSuyIFRS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7135F606A681;
-	Thu, 10 Dec 2026 15:47:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4869E606A327;
+	Thu, 10 Dec 2026 15:47:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cI+JGA9V
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F77C1F0092B;
-	Thu, 10 Dec 2026 15:47:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jSuyIFRS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F01F1F00A04;
+	Thu, 10 Dec 2026 15:47:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917659;
-	bh=EFh6/MeSyHG4+xeZgj6aGwhAFKsK4OJe06EjkWVZHmI=;
+	s=korg; t=1796917661;
+	bh=i8nnTD9VDqTesn779HFUkjGCotPi8NVNH/SScz/7XEI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cI+JGA9VYfATtv2UCNAfxU7EDErc9MaX7OZoGPc6V8nyUy5Gqe3HhDgmPbr/C4wHE
-	 Zmiq6mtSIqz+9Ke8uSJxMdl6s11YxuFU0ZfN8+0Zdhyk28QKtBmTX94W9DBjKIhw5R
-	 kUDHMwch+IEb7dZdcKZvpRHetyEytiA5B1OwGb74=
+	b=jSuyIFRSTsIvVuh0Swb47BdG+8Id8NOw64P3M6xQfco0X3YwO+d2GZYgOxhdSksDs
+	 eduscj8QJRKdOWntOn/pOzTUEz0qaRsl/YETSZ1aGILWf8fvoEnSAfnTARsfBNrzXl
+	 raVMlsSow4vjxh/SlK5w3hP/V14vR72LcyyINfKs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Qu Wenruo <wqu@suse.com>,
-	Filipe Manana <fdmanana@suse.com>,
-	David Sterba <dsterba@suse.com>,
+	Mahanta Jambigi <mjambigi@linux.ibm.com>,
+	Sidraya Jayagond <sidraya@linux.ibm.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 307/443] btrfs: zstd: fix UAF due to race between putting workspace and reclaim
-Date: Thu, 10 Dec 2026 14:38:30 +0100
-Message-ID: <20261210134028.270676166@linuxfoundation.org>
+Subject: [PATCH 6.1 272/443] net/smc: fix lgr/lnk lifetime vs diag reader race
+Date: Thu, 10 Dec 2026 14:37:55 +0100
+Message-ID: <20261210134027.345162616@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -69,75 +69,264 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Filipe Manana <fdmanana@suse.com>
+From: Mahanta Jambigi <mjambigi@linux.ibm.com>
 
-[ Upstream commit 2d8b3d9b210a388129e41757372d70c66ae20a5b ]
+[ Upstream commit d7900fa51642fbc2a5a03354238e71050a7d391d ]
 
-When we put a workspace with a level matching the requested level, we add
-it back to the lru list of the workspace manager and set the timer to
-run the reclaim function (zstd_reclaim_timer_fn()). If that workspace than
-gets used by some other task, obtained with zstd_find_workspace(), for
-some compression level lower than the workspace's level, we set the
-workspace's req_level field to the requested level (done in
-zstd_find_workspace()) and leave it in the lru list without updating the
-last_used field of the workspace. Once the last_used field ages past the
-ZSTD_BTRFS_RECLAIM_JIFFIES value, when zstd_put_workspace() is called it
-skips the lru update branch because the workspace's req_level does not
-match its level, and then it sets its req_level to 0 before releasing
-the workspace manager's lock - and after that and before
-zstd_put_workspace() does:
+The diag dump walks the socket hash table under a read_lock and
+dereferences conn->lgr and conn->lnk. Several paths expose a window
+where a hashed socket has freed or partially freed conn/lgr/lnk state.
 
-  if (workspace->level == clip_level(ZSTD_BTRFS_MAX_LEVEL))
-       cond_wake_up(&zwsm->wait);
+First, smc_conn_abort() calls smc_conn_free() during early handshake
+aborts while the socket is still hashed in SMC_INIT, synchronously
+freeing the lgr on the smc_lgr_cleanup_early() path without holding the
+hash write_lock. A concurrent diag reader can load a non-NULL conn->lgr
+and dereference it after the kfree. Skip the connection, link group and
+DMB attributes in __smc_diag_dump() for sockets in SMC_INIT or
+SMC_CLOSED or fallen back to TCP, and take diag_mode from an is_smcd
+flag cached at connection creation.
 
-the reclaim function, zstd_reclaim_timer_fn(), can run, see the workspace
-in the lru list and see that it has a req_level of 0 and an expired
-last_used time, and therefore call zstd_free_workspace() to free the
-workspace, right before the task that is putting the workspace executes
-the code above to read its level.
+The state filter alone does not close the race. A connection aborted by
+a failed handshake can keep its alert token, because smc_conn_free()
+skips the unregister when smc_lgr_terminate_sched() has emptied
+lgr->list; close_work may also have been queued before the abort, as the
+CDC receive path is not excluded by the handshake's socket lock.
+smc_close_passive_work() would then move the hashed socket from SMC_INIT
+to SMC_APPCLOSEWAIT1 or SMC_PROCESSABORT, states the filter does not
+cover, and later run a passive-closing sock_put() that
+smc_connect_decline_fallback() dropped already. Return early from
+smc_close_passive_work() when the connection was freed; the check holds
+the socket lock that every smc_conn_free() caller holds as well, so a
+hashed socket with a freed connection stays in SMC_INIT or SMC_CLOSED
+until release.
 
-Fix this by reading the workspace's level before unlocking the workspace
-manager in zstd_put_workspace().
+This changes the sock_diag output for such sockets: the connection, link
+group and DMB attributes are omitted, which smcss does not read for
+sockets in these states, while SMC_DIAG_FALLBACK is still reported and
+an SMC-D socket in SMC_INIT or SMC_CLOSED still reports
+SMC_DIAG_MODE_SMCD from the cached flag. A fallback socket is a plain
+TCP socket with no SMC connection state to report; the stale conn fields
+left behind by smc_conn_abort() must not be read.
 
-Link: https://sashiko.dev/#/bug/linux-92b08485-a86c-4bb5-9138-fa80c84389f0
-Fixes: 3f93aef535c8 ("btrfs: add zstd compression level support")
-Reviewed-by: Qu Wenruo <wqu@suse.com>
-Signed-off-by: Filipe Manana <fdmanana@suse.com>
-Reviewed-by: David Sterba <dsterba@suse.com>
-Signed-off-by: David Sterba <dsterba@suse.com>
-[ sashal: Moved the level check in zstd_put_workspace() before the unlock, using the older global wsm and plain ZSTD_BTRFS_MAX_LEVEL instead of zwsm and clip_level(). ]
+Second, in smc_conn_kill() on SMC-D with dmb_nocopy, smcd_buf_detach()
+NULLs and frees conn->sndbuf_desc while the socket is still hashed. A
+concurrent diag reader entering the CONNINFO block can dereference the
+freed descriptor. Unhash the socket right before smcd_buf_detach(). As a
+result, killed ACTIVE and APPCLOSEWAIT sockets that are still open are
+no longer visible to smcss on loopback-ism devices.
+
+Third, in the terminal teardown branches of smc_close_active_abort()
+(PEERCLOSEWAIT and PROCESSABORT groups) and in smc_close_passive_work(),
+smc_conn_free() drops lgr and lnk references while the socket is still
+hashed. Unhash immediately before each smc_conn_free() call at those
+sites. Sockets killed in those close states are therefore unhashed, and
+their inuse accounting dropped, before close(), even if the fd is still
+open.
+
+Fourth, use smp_load_acquire() / smp_store_release() on sk_state to
+order these checks on weakly ordered CPUs. A reader that observes
+SMC_ACTIVE is guaranteed to see the connection setup that preceded the
+store; a reader that observes SMC_CLOSED from smc_listen_out_err() skips
+the connection fields in any case, so that particular store is hardening
+kept for uniformity, not a required ordering.
+
+Additionally, in __smc_diag_dump(), use the cached link->ibname instead
+of link->smcibdev->ibdev->name, avoiding a NULL pointer dereference or
+use-after-free of the IB device when __smcr_link_clear() zeroes the link
+during concurrent SMC-R link failover. The link data is still read
+without conns_lock or send_lock, so a dump racing a failover may
+transiently report zeroed or mixed link fields; this does not affect
+memory safety and the next dump reports the new link. Like the SMC
+netlink link dump and the tracepoints, the name is the one cached at
+link creation time.
+
+Fixes: f16a7dd5cf27 ("smc: netlink interface for SMC sockets")
+Fixes: 2a0674fffb6b ("net/smc: improve abnormal termination of link groups")
+Fixes: 46c28dbd4c23 ("net/smc: no socket state changes in tasklet context")
+Fixes: 9dbe086c69b8 ("net/smc: fix invalid link access in dumping SMC-R connections")
+Fixes: ae2be35cbed2 ("net/smc: {at|de}tach sndbuf to peer DMB if supported")
+Cc: stable@vger.kernel.org
+Signed-off-by: Mahanta Jambigi <mjambigi@linux.ibm.com>
+Reviewed-by: Sidraya Jayagond <sidraya@linux.ibm.com>
+Link: https://patch.msgid.link/20261102083122.1098393-1-mjambigi@linux.ibm.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+[ sashal: Dropped the smc_conn_kill() unhash hunk because this tree lacks the smcd_buf_detach()/DMB nocopy code it guards; all other hunks match upstream. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/btrfs/zstd.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ net/smc/af_smc.c    | 10 +++++-----
+ net/smc/smc.h       |  1 +
+ net/smc/smc_close.c | 14 ++++++++++++++
+ net/smc/smc_core.c  |  4 ++++
+ net/smc/smc_diag.c  | 12 ++++++++----
+ 5 files changed, 32 insertions(+), 9 deletions(-)
 
-diff --git a/fs/btrfs/zstd.c b/fs/btrfs/zstd.c
-index dacbd8dbf73d9..e1926f91d0f97 100644
---- a/fs/btrfs/zstd.c
-+++ b/fs/btrfs/zstd.c
-@@ -308,6 +308,7 @@ struct list_head *zstd_get_workspace(unsigned int level)
- void zstd_put_workspace(struct list_head *ws)
- {
- 	struct workspace *workspace = list_to_workspace(ws);
-+	bool wakeup;
- 
- 	spin_lock_bh(&wsm.lock);
- 
-@@ -330,9 +331,14 @@ void zstd_put_workspace(struct list_head *ws)
- 	list_add(&workspace->list, &wsm.idle_ws[workspace->level - 1]);
- 	workspace->req_level = 0;
- 
-+	/*
-+	 * Check if we should wakeup before releasing the lock because after
-+	 * that the reclaim function can run and free the workspace.
-+	 */
-+	wakeup = (workspace->level == ZSTD_BTRFS_MAX_LEVEL);
- 	spin_unlock_bh(&wsm.lock);
- 
--	if (workspace->level == ZSTD_BTRFS_MAX_LEVEL)
-+	if (wakeup)
- 		cond_wake_up(&wsm.wait);
+diff --git a/net/smc/af_smc.c b/net/smc/af_smc.c
+index 4c158cde1f504..8e60fd5843dbb 100644
+--- a/net/smc/af_smc.c
++++ b/net/smc/af_smc.c
+@@ -938,7 +938,7 @@ static int smc_connect_fallback(struct smc_sock *smc, int reason_code)
+ 	smc_copy_sock_settings_to_clc(smc);
+ 	smc->connect_nonblock = 0;
+ 	if (smc->sk.sk_state == SMC_INIT)
+-		smc->sk.sk_state = SMC_ACTIVE;
++		smp_store_release(&smc->sk.sk_state, SMC_ACTIVE);
+ 	return 0;
  }
+ 
+@@ -1329,7 +1329,7 @@ static int smc_connect_rdma(struct smc_sock *smc,
+ 	smc_copy_sock_settings_to_clc(smc);
+ 	smc->connect_nonblock = 0;
+ 	if (smc->sk.sk_state == SMC_INIT)
+-		smc->sk.sk_state = SMC_ACTIVE;
++		smp_store_release(&smc->sk.sk_state, SMC_ACTIVE);
+ 
+ 	return 0;
+ connect_abort:
+@@ -1416,7 +1416,7 @@ static int smc_connect_ism(struct smc_sock *smc,
+ 	smc_copy_sock_settings_to_clc(smc);
+ 	smc->connect_nonblock = 0;
+ 	if (smc->sk.sk_state == SMC_INIT)
+-		smc->sk.sk_state = SMC_ACTIVE;
++		smp_store_release(&smc->sk.sk_state, SMC_ACTIVE);
+ 
+ 	return 0;
+ connect_abort:
+@@ -1895,7 +1895,7 @@ static void smc_listen_out_connected(struct smc_sock *new_smc)
+ 	struct sock *newsmcsk = &new_smc->sk;
+ 
+ 	if (newsmcsk->sk_state == SMC_INIT)
+-		newsmcsk->sk_state = SMC_ACTIVE;
++		smp_store_release(&newsmcsk->sk_state, SMC_ACTIVE);
+ 
+ 	smc_listen_out(new_smc);
+ }
+@@ -1909,7 +1909,7 @@ static void smc_listen_out_err(struct smc_sock *new_smc)
+ 	this_cpu_inc(net->smc.smc_stats->srv_hshake_err_cnt);
+ 	if (newsmcsk->sk_state == SMC_INIT)
+ 		sock_put(&new_smc->sk); /* passive closing */
+-	newsmcsk->sk_state = SMC_CLOSED;
++	smp_store_release(&newsmcsk->sk_state, SMC_CLOSED);
+ 
+ 	smc_listen_out(new_smc);
+ }
+diff --git a/net/smc/smc.h b/net/smc/smc.h
+index 8ad6ff655f913..832711df4e573 100644
+--- a/net/smc/smc.h
++++ b/net/smc/smc.h
+@@ -151,6 +151,7 @@ struct smc_connection {
+ 	struct rb_node		alert_node;
+ 	struct smc_link_group	*lgr;		/* link group of connection */
+ 	struct smc_link		*lnk;		/* assigned SMC-R link */
++	bool			is_smcd;	/* SMC-R or SMC-D connection */
+ 	u32			alert_token_local; /* unique conn. id */
+ 	u8			peer_rmbe_idx;	/* from tcp handshake */
+ 	int			peer_rmbe_size;	/* size of peer rx buffer */
+diff --git a/net/smc/smc_close.c b/net/smc/smc_close.c
+index bb0313ef5f7c1..cbe1cdf01aed1 100644
+--- a/net/smc/smc_close.c
++++ b/net/smc/smc_close.c
+@@ -154,6 +154,7 @@ void smc_close_active_abort(struct smc_sock *smc)
+ 		if (sk->sk_state != SMC_PEERABORTWAIT)
+ 			break;
+ 		sk->sk_state = SMC_CLOSED;
++		sk->sk_prot->unhash(sk);
+ 		smc_conn_free(&smc->conn);
+ 		release_clcsock = true;
+ 		sock_put(sk); /* passive closing */
+@@ -165,6 +166,7 @@ void smc_close_active_abort(struct smc_sock *smc)
+ 		if (sk->sk_state != SMC_PEERABORTWAIT)
+ 			break;
+ 		sk->sk_state = SMC_CLOSED;
++		sk->sk_prot->unhash(sk);
+ 		smc_conn_free(&smc->conn);
+ 		release_clcsock = true;
+ 		break;
+@@ -367,6 +369,17 @@ static void smc_close_passive_work(struct work_struct *work)
+ 	lock_sock(sk);
+ 	old_state = sk->sk_state;
+ 
++	if (conn->freed) {
++		/* conn->freed is set under the socket lock, which is
++		 * held here as well, so this cannot race with the free; the
++		 * state machine and its postponed sock_put() are not owed
++		 * anymore
++		 */
++		release_sock(sk);
++		sock_put(sk); /* sock_hold done by schedulers of close_work */
++		return;
++	}
++
+ 	rxflags = &conn->local_rx_ctrl.conn_state_flags;
+ 	if (rxflags->peer_conn_abort) {
+ 		/* peer has not received all data */
+@@ -433,6 +446,7 @@ static void smc_close_passive_work(struct work_struct *work)
+ 		sk->sk_state_change(sk);
+ 		if ((sk->sk_state == SMC_CLOSED) &&
+ 		    (sock_flag(sk, SOCK_DEAD) || !sk->sk_socket)) {
++			sk->sk_prot->unhash(sk);
+ 			smc_conn_free(conn);
+ 			if (smc->clcsock)
+ 				release_clcsock = true;
+diff --git a/net/smc/smc_core.c b/net/smc/smc_core.c
+index 5d188222807a8..95e08930a512f 100644
+--- a/net/smc/smc_core.c
++++ b/net/smc/smc_core.c
+@@ -1930,6 +1930,10 @@ int smc_conn_create(struct smc_sock *smc, struct smc_init_info *ini)
+ 			goto out;
+ 		}
+ 	}
++	/* cache the connection type: smc_diag reads it after
++	 * smc_conn_free() dropped the link group reference
++	 */
++	conn->is_smcd = conn->lgr->is_smcd;
+ 	smc_lgr_hold(conn->lgr); /* lgr_put in smc_conn_free() */
+ 	if (!conn->lgr->is_smcd)
+ 		smcr_link_hold(conn->lnk); /* link_put in smc_conn_free() */
+diff --git a/net/smc/smc_diag.c b/net/smc/smc_diag.c
+index 2d1cd033398b6..c9bdad2b1552d 100644
+--- a/net/smc/smc_diag.c
++++ b/net/smc/smc_diag.c
+@@ -86,10 +86,10 @@ static int __smc_diag_dump(struct sock *sk, struct sk_buff *skb,
+ 
+ 	r = nlmsg_data(nlh);
+ 	smc_diag_msg_common_fill(r, sk);
+-	r->diag_state = sk->sk_state;
++	r->diag_state = smp_load_acquire(&sk->sk_state);
+ 	if (smc->use_fallback)
+ 		r->diag_mode = SMC_DIAG_MODE_FALLBACK_TCP;
+-	else if (smc_conn_lgr_valid(&smc->conn) && smc->conn.lgr->is_smcd)
++	else if (smc->conn.is_smcd)
+ 		r->diag_mode = SMC_DIAG_MODE_SMCD;
+ 	else
+ 		r->diag_mode = SMC_DIAG_MODE_SMCR;
+@@ -102,6 +102,10 @@ static int __smc_diag_dump(struct sock *sk, struct sk_buff *skb,
+ 	if (nla_put(skb, SMC_DIAG_FALLBACK, sizeof(fallback), &fallback) < 0)
+ 		goto errout;
+ 
++	if (r->diag_state == SMC_INIT || r->diag_state == SMC_CLOSED ||
++	    smc->use_fallback)
++		goto out;
++
+ 	if ((req->diag_ext & (1 << (SMC_DIAG_CONNINFO - 1))) &&
+ 	    smc->conn.alert_token_local) {
+ 		struct smc_connection *conn = &smc->conn;
+@@ -153,8 +157,7 @@ static int __smc_diag_dump(struct sock *sk, struct sk_buff *skb,
+ 			.lnk[0].link_id = link->link_id,
+ 		};
+ 
+-		memcpy(linfo.lnk[0].ibname, link->smcibdev->ibdev->name,
+-		       sizeof(link->smcibdev->ibdev->name));
++		memcpy(linfo.lnk[0].ibname, link->ibname, sizeof(link->ibname));
+ 		smc_gid_be16_convert(linfo.lnk[0].gid, link->gid);
+ 		smc_gid_be16_convert(linfo.lnk[0].peer_gid, link->peer_gid);
+ 
+@@ -179,6 +182,7 @@ static int __smc_diag_dump(struct sock *sk, struct sk_buff *skb,
+ 			goto errout;
+ 	}
+ 
++out:
+ 	nlmsg_end(skb, nlh);
+ 	return 0;
  
 -- 
 2.53.0
