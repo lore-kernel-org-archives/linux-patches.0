@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917306;
-	b=1jL8eNSfSfRkpR5aQYtMI3Mp4FJG2E7nBo9sgTUT097rs7/GbL6Os/yQT7oVZwjRlnmP
-	 i5SW+V3Ga8M0K68gQ2jFSjKm19Nk5pnrRAiP3bJfBJ9XFLqNUjSwtOAJa9hACNWukeNE3
-	 h90/1YNhwWe48oDLOJ0QMFPzDpUlbOiolpTB0gvP0GzC2z1ZMZyHa+SBUCIe8amMZNw8e
-	 P89zD5in6wr/OG+BqKfzFWmxlp0Oh+Qx4TPnuRP/1PP34KumL/IVPgPApasVwN0dy0iVU
-	 MF0LmoW/Gfo+cwMXRqrVY8UEMTesONhNS0XER4jpAkNb/PNsfEZu6kM8LsWBkCh+Flg==
+	t=1796917309;
+	b=2c6g8KX9pgU5IfW/auEZCVXcPCidoDTo4iKLzbO0HbOQGM8rgzhakXxtsatFK8lk5qGC
+	 g9Os5UOrfDJSfKDGMy2oZoP99oRVQF+y53UQzbLL1P4xujBAzmeFN7t36JPtrOGbVL8hU
+	 oA3wR11AFLF+a4rbCGGKFN8FpKldy+V3qATszlMFBOswsIZnXAo6k/KU6Nx3Jz3sFsPeu
+	 Rk/8MEexADCIGIug6crMrJb2TRm2mVjXs4kKnyddT+jw6XmtGfFv9pWqMdeohdKQg+xTz
+	 aWQ8+h+kDRKmgeNvTqzc7emswCT59skzwT5ILWh/oSCGPzVPJPXuZuyvzXepzvwDMpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917306;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917309;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=17Sb3Kct5+veslQG8x8oX1fFpjolp5NfOGeUniiR7Uo=;
-	b=zdocsbmSx65+hoHcwth5jyUGDgk2S2k9fYilsdNyyNsAk97SCvOCifQpIHoUa0bxqq8d
-	 q4NiqHHYJLF0P2C7hW2kal6mjTsRLmRih18XjeI7eQhO4RJSZq7oXjvVJ3vGr4uUyM3Rf
-	 qtA7zk7IKhffDlCJMTD0O041EL6yP969F4gFTj7j7cqFMjP7nxq+ZLsK84c+Zjx8EjvcW
-	 6d5pbzn4TNm7rIWKiTfhsrK1GzatSZBW7Z3VQ0wEilqsTKeP8Itx0IOjiW+Nt+86eYmcr
-	 siJalA2QeiOvFN2cEtRYxO5fg5CVtrxPGYS+k1E4dQJApeJSShTXLHpVqU1W367reLQ==
+	bh=QbLynBoPIehhbMRM4mqY0eJdIReL/VnvHpPMn8azhJg=;
+	b=EeHOn5s8ihXOU6LqiLU+OnxLMByl2z+CUjVTfX6qsL1uTxip0XGMnqbExsyH35V4WQKe
+	 U1VJ1pV5JYQvQYY6fsenyCWtfVH9vL1/MzqfVg5zVAzLtQ+Fg0Izv65ilBeA4x5hEjMf1
+	 3AxwTBn5K+EPRU4/YtJll/E8CP5DPZ4Z8zDybgFAweyK4G/XncGDxJGd9AqbUs7CoTkdx
+	 qcAFdMgyPLBtnxOdqp12/CScvIiFavzShmsZtjA9wmBNJypQxP00/dlHpS35UiI4ijvwX
+	 b+fvHH2dtuU3P4TAG+FbQAVRQjQwb/fy1H6qh+JcfFbqWb9fTjvQ5dZZ7okRMre0qjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=g4mx+oSE;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Uay8reJm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B02DA606A31A;
-	Thu, 10 Dec 2026 15:41:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D895E606A31D;
+	Thu, 10 Dec 2026 15:41:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=g4mx+oSE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B6E81F0092B;
-	Thu, 10 Dec 2026 15:41:45 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Uay8reJm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7C481F00936;
+	Thu, 10 Dec 2026 15:41:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917306;
-	bh=17Sb3Kct5+veslQG8x8oX1fFpjolp5NfOGeUniiR7Uo=;
+	s=korg; t=1796917309;
+	bh=QbLynBoPIehhbMRM4mqY0eJdIReL/VnvHpPMn8azhJg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=g4mx+oSEQ19YvTE5FSldH13a1pWV0YLof19bxxKx6pKD13Z3bfs3Xm7BACwKhCGmS
-	 thl+9v8+tCPQfnwq/HOKmjUdm/ZZdX0ayFj9QJfNS0iKdYxWvD8X01ugRpaD6chn0u
-	 Hhdsjkt4wLmFVcObmDpswjf5bEKn3/Tg2w0CQVN4=
+	b=Uay8reJmBO4I8DG1LV7TfSKYcXjCKEeHMXnbcUnXxXJYiYR0mSHiX0n/thrJFBDvj
+	 bo6oR0FfFGo0Sd7HSbQxIvgeIfXFGCtf08jZS3pORLAa88Nkvk9LqVbLHFRazc+Ro3
+	 0kq1JAgedH29+l9QH7uTTTbYk7mmzyLLSHBiHoBY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ryan Prinz <rc4d5a@protonmail.com>,
-	Alexander Aring <aahringo@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
+	Zi-Hao Huang <zi-hao.huang@mediatek.com>,
+	CK Hu <ck.hu@mediatek.com>,
+	Chun-Kuang Hu <chunkuang.hu@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 146/443] ieee802154: 6lowpan: validate fragment offset against datagram size
-Date: Thu, 10 Dec 2026 14:35:49 +0100
-Message-ID: <20261210134023.936097697@linuxfoundation.org>
+Subject: [PATCH 6.1 182/443] drm/mediatek: dsi: Dont let a signal cut the IRQ wait short
+Date: Thu, 10 Dec 2026 14:36:25 +0100
+Message-ID: <20261210134024.931286128@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -69,52 +69,68 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ryan Prinz <rc4d5a@protonmail.com>
+From: Zi-Hao Huang <zi-hao.huang@mediatek.com>
 
-[ Upstream commit 9e16b3557ceded4a21ceee30ab8d39cefed3ee6b ]
+[ Upstream commit fae85bb910f1c5c70d49d7d72e699ee1783902eb ]
 
-A 6LoWPAN fragment carries the datagram's total size (d_size) and its
-own offset within it. lowpan_frag_queue() never checks that the
-offset, or offset plus length, fits inside d_size, and never rejects
-an empty fragment.
+mtk_dsi_wait_for_irq_done() waits for the DSI IRQ with
+wait_event_interruptible_timeout(). If it returns early, for example
+with -ERESTARTSYS when a signal is pending, both callers still treat the
+command as done, because they only handle a return value of 0 as a
+failure.
 
-A datagram is considered complete once enough bytes have been counted
-(fq->q.meat) toward d_size, regardless of whether those bytes actually
-form a contiguous range. So an out-of-range or empty fragment's length
-still counts toward completion, even though it doesn't belong anywhere
-in the datagram.
+On an MT8196 board this led to a hard lockup during shutdown. The wait
+returned before the IRQ arrived, the panel disable sequence went on and
+restarted video mode, and the late CMD_DONE interrupt was then handled
+by mtk_dsi_irq(). The handler writes RACK and loops until DSI_BUSY
+clears, but DSI_BUSY stays set while video mode is running, so the CPU
+never leaves the handler until the watchdog fires. Forcing the wait to
+return early reproduces the lockup every time, and it no longer
+happens once the wait cannot return early.
 
-IPv6's ip6_frag_queue() already bounds each fragment's end against
-IPV6_MAXPLEN and rejects zero-length fragments; 6LoWPAN had no
-equivalent checks.
+The wait synchronises the driver with the hardware, and it is bounded by
+its timeout. Use wait_event_timeout() so that it only ends on the IRQ or
+the timeout.
 
-Fixed by rejecting any fragment that is empty, or whose offset (or
-offset + length) exceeds d_size.
+wake_up_interruptible() cannot wake a task in uninterruptible sleep, so
+switch mtk_dsi_irq() to wake_up(). Without it every wait would last
+until its timeout.
 
-Fixes: 7240cdec60b1 ("6lowpan: handling 6lowpan fragmentation via inet_frag api")
-Signed-off-by: Ryan Prinz <rc4d5a@protonmail.com>
-Acked-by: Alexander Aring <aahringo@redhat.com>
-Link: https://patch.msgid.link/20261124074531.1701179-1-rc4d5a@protonmail.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Fixes: dd5080a54df8 ("drm/mediatek: add dsi interrupt control")
+Signed-off-by: Zi-Hao Huang <zi-hao.huang@mediatek.com>
+Reviewed-by: CK Hu <ck.hu@mediatek.com>
+Link: https://patchwork.kernel.org/project/linux-mediatek/patch/20261118-mtk-dsi-irq-wait-v2-1-8bda52993c6f@mediatek.com/
+Signed-off-by: Chun-Kuang Hu <chunkuang.hu@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ieee802154/6lowpan/reassembly.c | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/gpu/drm/mediatek/mtk_dsi.c | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/net/ieee802154/6lowpan/reassembly.c b/net/ieee802154/6lowpan/reassembly.c
-index a91283d1e5bfc..6fc6368034461 100644
---- a/net/ieee802154/6lowpan/reassembly.c
-+++ b/net/ieee802154/6lowpan/reassembly.c
-@@ -100,6 +100,9 @@ static int lowpan_frag_queue(struct lowpan_frag_queue *fq,
- 	offset = lowpan_802154_cb(skb)->d_offset << 3;
- 	end = lowpan_802154_cb(skb)->d_size;
+diff --git a/drivers/gpu/drm/mediatek/mtk_dsi.c b/drivers/gpu/drm/mediatek/mtk_dsi.c
+index 0acfda47f002f..efb57457a054c 100644
+--- a/drivers/gpu/drm/mediatek/mtk_dsi.c
++++ b/drivers/gpu/drm/mediatek/mtk_dsi.c
+@@ -559,9 +559,8 @@ static s32 mtk_dsi_wait_for_irq_done(struct mtk_dsi *dsi, u32 irq_flag,
+ 	s32 ret = 0;
+ 	unsigned long jiffies = msecs_to_jiffies(timeout);
  
-+	if (!skb->len || offset > end || skb->len > end - offset)
-+		goto err;
-+
- 	/* Is this the final fragment? */
- 	if (offset + skb->len == end) {
- 		/* If we already have some bits beyond end
+-	ret = wait_event_interruptible_timeout(dsi->irq_wait_queue,
+-					       dsi->irq_data & irq_flag,
+-					       jiffies);
++	ret = wait_event_timeout(dsi->irq_wait_queue,
++				 dsi->irq_data & irq_flag, jiffies);
+ 	if (ret == 0) {
+ 		DRM_WARN("Wait DSI IRQ(0x%08x) Timeout\n", irq_flag);
+ 
+@@ -588,7 +587,7 @@ static irqreturn_t mtk_dsi_irq(int irq, void *dev_id)
+ 
+ 		mtk_dsi_mask(dsi, DSI_INTSTA, status, 0);
+ 		mtk_dsi_irq_data_set(dsi, status);
+-		wake_up_interruptible(&dsi->irq_wait_queue);
++		wake_up(&dsi->irq_wait_queue);
+ 	}
+ 
+ 	return IRQ_HANDLED;
 -- 
 2.53.0
 
