@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914331;
-	b=wVqQuYsPE36c+UR963MYWcK3syS+znZmzJCBGldSGAbHbTX2Cg5FChIhfWI+LxjJ+WtC
-	 8wqHYYAtU1qe3nBa3VJSY/peTsu0OuqEcZjT8PVfORmnkfP3AUtT6qS9uJAT0351SwwVJ
-	 /uSpUxm0KROErVIjq16AUVVwMa0jcXmFV8j33YezL0WRwsp3kn76pJ+bV85K4Tt/Punji
-	 3Vt21kpfb2/hoEOqsFGOYOrVXf42zoJtWp377Nvdae4dh9AvE7vBIL0u3xpIctw5VQEik
-	 HfL+/Qbke7FTaTrli/WkkGwKdbgLsrweFFNLzAsBfXMS/SZK9ndVLPmTQfJ+ujapWKQ==
+	t=1796914335;
+	b=peR9Q+Bt4H/sl8Y9n+avHKjVaU04UvHcnvL5FsGkF5x/wNDKiZgItI6BAXhCjpIPgVrX
+	 PHcKGI4IB8FEYPtdVbJ9F3d8WAM3iNDR0EsYzeEfKu/XjFOSGsI53lIQRpvUdnclyejqc
+	 7XTTc13vNL64sJ8eAnUL7HUJFB5QYKncZmzhK/ehzSLUWxOzINsha+WnBfgLitBFVec6z
+	 0TSdQq2xXTrJ/obZQ7z7Y6DrY72t0rK0u7qicd2Lrcg7cRmNDP/2Rf9gWblQJcZmIey8N
+	 /vJl3PcDVfrKV9DnSU/ejAtu74IjFZy6BeQVA2pjBRjH4Hz7dSM5ZRB/wJXlCNBXqUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914331;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914335;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=KzHPbJwlyAHmGC2mj449bedsRs514LTwBUBY+aMSca4=;
-	b=LEksPWBVrVsnSrQY8DKQlAdAEZ3Su07aq+jkAJYbMTpXYMo7O/XwP6QFpzoCZg5tPWVL
-	 cjpumkfzJun90OA172qTPGeWwAvzW/1+a7JgqluKs68RuuCmlkSNhDwo/58yFrbg6ISHu
-	 I0fV3wATqSdHA3iwf7wgie+IDnqsMJqbi9gb2nogNcEuJibK0H3Pgn+NiLT7qMMUQT70s
-	 /UcTIb0gcOCEgXDcTBsE0q50BWuTu5LIpk7h90sun+T4/S9obbGHFDOCQVVpWpa/0B+PV
-	 ru6GFhbeLF1s8U95of2hT1cHVuO0TIgktOg//jpZPGTJIidUuwtU1i3iwFU+pIdypZw==
+	bh=aR+4j4gfiYWhSiimq9YAHJk/RrBQk55C4+IzT8qNhaE=;
+	b=kgqPrna1bcRDlEppp8gUDN8CXDzcsyQRyFz+p+6Hm1D7VBQJ8iCHD33taGvOcHwKSPlP
+	 iajo5BvhjMN1rwrZrl/ZG/Hghv/Tpth3G6c08NBLaK38FlKwG66lMAJYNpvdeU9BbUATp
+	 z63OTceWONRVnY0yMWzGai+0QLCM60rZDWEeEmuJcdcZqyklTbAWLagYPrVWRl4KxdRtw
+	 xSBfr6ntAuJGZVRFpcYbK4LuNfvumukbhjRpylCKh8pWWvz/KigzzPoR/9c/ym/MXYa3F
+	 oOOLA4H5v+78O141ldy2AMy1fxh8kwDcZXvpfoO/5hAxdon73q+5m6GOxJUd/lCbtRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wRtCPt2V;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=i3UUlhLT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C239D606A32F;
-	Thu, 10 Dec 2026 14:52:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F33CE606A31A;
+	Thu, 10 Dec 2026 14:52:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wRtCPt2V
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C2CC1F0092B;
-	Thu, 10 Dec 2026 14:52:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=i3UUlhLT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F26A21F0092B;
+	Thu, 10 Dec 2026 14:52:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914331;
-	bh=KzHPbJwlyAHmGC2mj449bedsRs514LTwBUBY+aMSca4=;
+	s=korg; t=1796914334;
+	bh=aR+4j4gfiYWhSiimq9YAHJk/RrBQk55C4+IzT8qNhaE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=wRtCPt2VciQGva95HSWHYMQClR7eyCYlYRKr6kyaOchgTpoNa48nBcjVVRDuGMQ7s
-	 kW6CtsBcEqFdq2b8u4BAcn6LMx9sctfeUwn+2A077uacybtKjs8GIRwJELfeChuQbM
-	 +vmjjaqHey/u/KSDI8tT9rEveKOBpmqmcbf/yj3w=
+	b=i3UUlhLTBVGTlSJ2pPK9NRlBQBAfUnQpsE+bFKKsnJiH07RHqoHwWofZ7pRbIcORx
+	 hPWf/SAVzS5HBCYOgn1fvlu5KzXTD8+mL73xhqywxv+kmPl47fgBfjNnaJVuqUa1tg
+	 72udvpssfq9/a9XlwrXtkbA5OdavU8KgoeM35QWs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Muhammad Zuhayr al-Tayyar <mzuhayr@earthlink.iq>,
-	Tariq Toukan <tariqt@nvidia.com>,
-	Cosmin Ratiu <cratiu@nvidia.com>,
-	Daniel Machon <daniel.machon@microchip.com>,
+	FUJITA Tomonori <fujita.tomonori@gmail.com>,
+	Andrew Lunn <andrew@lunn.ch>,
 	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 231/592] net/mlx5: E-Switch, Fix offloaded nf flowtable rules never being hit
-Date: Thu, 10 Dec 2026 14:35:02 +0100
-Message-ID: <20261210134038.334863725@linuxfoundation.org>
+Subject: [PATCH 6.12 232/592] net: tn40xx: terminate the PHY software node property array
+Date: Thu, 10 Dec 2026 14:35:03 +0100
+Message-ID: <20261210134038.360272133@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -71,75 +69,93 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Tariq Toukan <tariqt@nvidia.com>
+From: FUJITA Tomonori <fujita.tomonori@gmail.com>
 
-[ Upstream commit a00e4afd118e30ecc1bae127e1eadafd8391c427 ]
+[ Upstream commit 274e154322b0c09a986a20f5932151be15c90702 ]
 
-In switchdev mode, nf flowtable entries offloaded to the FDB are
-installed but never hit, and the traffic keeps going through the slow
-path.
+The PHY software node uses phy_props[] as its property array. The array
+has three entries and no empty entry at the end. Property lookups walk
+the array until they find an entry with a NULL name, so they read past
+the end of phy_props[].
 
-esw_chains_create() opens the nf flowtable chain, then the root table
-(chain 0, prio 1), and only then sets the nf flowtable table as the end
-table of the chains. mlx5_chains_create_prio() takes the miss
-destination of a new prio from the end table when the prio is created,
-which for the root is still the default table, i.e. the slow path. So
-the root misses to the slow path, and the nf flowtable chain is never
-reached.
+This happens on every probe of a TN9510 card. When the AQR105 PHY is
+registered, mdio_device_register_reset() looks up "reset-gpios" and
+"reset-assert-us", and the PHY node has neither of them.
 
-Another chain 0 prio, e.g. of a tc rule, hides the issue: the root's
-miss is rewired to it, and its own miss goes to the nf flowtable chain.
-This stays so after that prio is destroyed, until the eswitch is set up
-again. Setups that always have such a prio, like OVS, don't hit it.
+On 32-bit kernels, the walk reads napi.weight in struct tn40_priv as a
+name pointer. napi.weight is 64 at this point, so strcmp()
+dereferences address 0x40 and the kernel crashes.
 
-Set the end table before opening the root, as it was before the
-offending commit.
+On 64-bit kernels, there is no crash only because of the struct
+layout: the NULL entry at the end of group[] happens to be at the
+offset of a name field, so the walk stops there.
 
-Tested on ConnectX-6 Dx in switchdev mode, with two VFs routed through
-their representors and an nftables flowtable with offload on them.
-Without this patch, the connections are HW_OFFLOAD but 99% of their
-packets go through the representors until a chain 0 prio 2 tc rule is
-added; with it, they are forwarded by the eswitch from the start, in
-both SMFS and DMFS.
+All the properties are constant. Define them in a static const array
+with an empty entry at the end, which is the usual way to define
+software node properties.
 
-Fixes: ae430332557a ("net/mlx5: Refactor multi chains and prios support")
-Reported-by: Muhammad Zuhayr al-Tayyar <mzuhayr@earthlink.iq>
-Closes: https://lore.kernel.org/netdev/AM0PR02MB4307F6D53A2B0AD628D91C81C6682@AM0PR02MB4307.eurprd02.prod.outlook.com/
-Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
-Reviewed-by: Cosmin Ratiu <cratiu@nvidia.com>
-Reviewed-by: Daniel Machon <daniel.machon@microchip.com>
-Link: https://patch.msgid.link/20261125115815.87909-1-tariqt@nvidia.com
+Found by code inspection. The 32-bit crash was reproduced in QEMU with
+a test module that sets up the software nodes in struct tn40_priv in
+the same way as the driver. The fix was tested on a TN9510 card on
+x86_64.
+
+Fixes: 25b6a6d29d40 ("net: tn40xx: create swnode for mdio and aqr105 phy and add to mdiobus")
+Signed-off-by: FUJITA Tomonori <fujita.tomonori@gmail.com>
+Reviewed-by: Andrew Lunn <andrew@lunn.ch>
+Link: https://patch.msgid.link/20261124072646.3438910-1-tomo@flapping.org
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/mellanox/mlx5/core/eswitch_offloads.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ drivers/net/ethernet/tehuti/tn40.h      |  1 -
+ drivers/net/ethernet/tehuti/tn40_mdio.c | 14 ++++++++------
+ 2 files changed, 8 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/eswitch_offloads.c b/drivers/net/ethernet/mellanox/mlx5/core/eswitch_offloads.c
-index 39b8b272f4b1c..c50573f5cd233 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/eswitch_offloads.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/eswitch_offloads.c
-@@ -1591,6 +1591,11 @@ esw_chains_create(struct mlx5_eswitch *esw, struct mlx5_flow_table *miss_fdb)
- 		goto nf_ft_err;
- 	}
+diff --git a/drivers/net/ethernet/tehuti/tn40.h b/drivers/net/ethernet/tehuti/tn40.h
+index 25da8686d4691..73c81cb3e23e8 100644
+--- a/drivers/net/ethernet/tehuti/tn40.h
++++ b/drivers/net/ethernet/tehuti/tn40.h
+@@ -127,7 +127,6 @@ enum tn40_swnodes {
+ struct tn40_nodes {
+ 	char phy_name[32];
+ 	char mdio_name[32];
+-	struct property_entry phy_props[3];
+ 	struct software_node swnodes[SWNODE_MAX];
+ 	const struct software_node *group[SWNODE_MAX + 1];
+ };
+diff --git a/drivers/net/ethernet/tehuti/tn40_mdio.c b/drivers/net/ethernet/tehuti/tn40_mdio.c
+index 5bb0cbc87d064..a0a2b8424b415 100644
+--- a/drivers/net/ethernet/tehuti/tn40_mdio.c
++++ b/drivers/net/ethernet/tehuti/tn40_mdio.c
+@@ -113,6 +113,13 @@ static int tn40_mdio_write_c45(struct mii_bus *mii_bus, int addr, int devnum,
+ 	return  tn40_mdio_write(mii_bus->priv, addr, devnum, regnum, val);
+ }
  
-+	/* Set the end table before opening the root, so that the root's
-+	 * miss rule goes to the nf flowtable chain, not to the slow path.
-+	 */
-+	mlx5_chains_set_end_ft(chains, nf_ft);
++static const struct property_entry tn40_phy_props[] = {
++	PROPERTY_ENTRY_STRING("compatible", "ethernet-phy-id03a1.b4a3"),
++	PROPERTY_ENTRY_U32("reg", 1),
++	PROPERTY_ENTRY_STRING("firmware-name", AQR105_FIRMWARE),
++	{ }
++};
 +
- 	/* Always open the root for fast path */
- 	ft = mlx5_chains_get_table(chains, 0, 1, 0);
- 	if (IS_ERR(ft)) {
-@@ -1605,8 +1610,6 @@ esw_chains_create(struct mlx5_eswitch *esw, struct mlx5_flow_table *miss_fdb)
- 			goto level_1_err;
- 	}
+ /* registers an mdio node and an aqr105 PHY at address 1
+  * tn40_mdio-%id {
+  *	ethernet-phy@1 {
+@@ -139,14 +146,9 @@ static int tn40_swnodes_register(struct tn40_priv *priv)
  
--	mlx5_chains_set_end_ft(chains, nf_ft);
--
- 	return 0;
+ 	swnodes[SWNODE_MDIO] = NODE_PROP(nodes->mdio_name, NULL);
  
- level_1_err:
+-	nodes->phy_props[0] = PROPERTY_ENTRY_STRING("compatible",
+-						    "ethernet-phy-id03a1.b4a3");
+-	nodes->phy_props[1] = PROPERTY_ENTRY_U32("reg", 1);
+-	nodes->phy_props[2] = PROPERTY_ENTRY_STRING("firmware-name",
+-						    AQR105_FIRMWARE);
+ 	swnodes[SWNODE_PHY] = NODE_PAR_PROP(nodes->phy_name,
+ 					    &swnodes[SWNODE_MDIO],
+-					    nodes->phy_props);
++					    tn40_phy_props);
+ 
+ 	nodes->group[SWNODE_PHY] = &swnodes[SWNODE_PHY];
+ 	nodes->group[SWNODE_MDIO] = &swnodes[SWNODE_MDIO];
 -- 
 2.53.0
 
