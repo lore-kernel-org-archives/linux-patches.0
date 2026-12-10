@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913907;
-	b=QPqqTHyfKWhLxFMw5XUKOMbR5GJYVjMkL1mzuwVDiQ8PQF2Ku0tgZALi7jeoOGY9EtQq
-	 jbGRhmH9Es6M3+Zcw/22Fbbm0E/QAZ22iuOyoBarBvE0ZcI1JbkYUpmrXe52AK0yQ33eQ
-	 UEY4sfFgUtc7NMCWgZKGI8o+nCXQwJsDqHuD5nNaZYyKOcm4GM5tPHeBiZiEUMtZwZ4yF
-	 wNyblFTD0P4VQiaf/0zdnG23+zLkHfSC5IasC3UieFu4Q3Gun908WSRR/FZKdpZTMyRd2
-	 q7Uv/MrFQY70i/Ni5ZAAoc5ZhCkbev6cYClba0bnccCelnUR2/P8GMoNy/yIWARS4Hg==
+	t=1796913910;
+	b=IONdJ2EHlkGmJhRMrt33jvzELqtOcXvpiZllnoIDE3bJlI957qta6BJ8dlvFaGdYxtTx
+	 yFe8fANlio02E5VYSBq4FIWY0q/glnDVr2iJMBCrq0J1QHKZQ/t67dNPrgbADX+a+sV0O
+	 VUmFelMoa/Ff1CNaOLeNTPujYQQb306ojklSHlodNiO8bWds7+O5A/HZFh3vlh0knliv9
+	 RwbdJSGWvqwuwONT9sLmfy98oXI7EpDlYeCatgUCFSR1sHemU4Om61DHFn5AycYDvaLVK
+	 7h3bkzgZVDxnQC6FFhNzbP4TG4/mQmt7ZVRSiQk1M+AnZAUSuVfrROeXauMUkRpks8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913907;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913910;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=GiXdcHN4906z+wNBTtX1NTEIbku6qggmuAXydKcBX/U=;
-	b=dLO4KotqwJV4K1AldO6vjY2jMR15YZ2tDrpzrPxS9B8Q6Txf7WgHr+Aycy/XM82xXOoo
-	 eJ8toPi6J0RJG+33KsceCN21oxKKinut6r34tR/x/blZGn+0JiyMXF1js3miI0dKhDZtm
-	 PBnoaixOUqW6yPVsqAISqUcoxn3j9o5UWWmEI95ndlM00cyU+0FaT1ZtUOkq/fXm3HU44
-	 2L4w7GBFBck3zh2//UG8B6LeqQ5BvhNapZuLPmCM2fpEE2yqdPXhnwor23FijEc+FOiWZ
-	 udV3ZoRGXx1mHSijFIWySYB9F2I+evu6fyhPgWBEu7aF+VACifmI0prZrkWakPJAkpQ==
+	bh=feYnTSPZK7Rk/MQuAuEXwjcGE0uy8r0iC7qmtkKj7ok=;
+	b=XjxeOeOry95cqYZjdMXS93RjyFAArTsW4ePDvWr2o5uujzEIG4CrTz2HGa00gCYkvHKe
+	 1K/RWQpk7OAhvCTjRXtUVCVLjonAR/gVyJXfUbEYizslycg0nHT2bfJXqBvH0sdkoa5Lg
+	 ZDxsljDXNWbKGzprJ3gtoNw0Q9/q06Rf61TFDlftaQbBaCfv4ZLpbaqmhShxLpfpKgggQ
+	 SQ1SRe1l/fJQ/LDy2NKdnKeWBiRtvGbvAVjouZGDMe0p5K1eE3p+KODgCUd/Ryq3dPcG1
+	 qVOIKMq9UOS2u4P81jcuPMwrcC2zpIU62hmdenrilgvf19OJI1ME+E0TdsP8Eb350ig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XvzqwB8h;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Q+wg8OId;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F909606A329;
-	Thu, 10 Dec 2026 14:45:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E01B1606A327;
+	Thu, 10 Dec 2026 14:45:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XvzqwB8h
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 876AD1F0092B;
-	Thu, 10 Dec 2026 14:45:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Q+wg8OId
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 411D21F00936;
+	Thu, 10 Dec 2026 14:45:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913907;
-	bh=GiXdcHN4906z+wNBTtX1NTEIbku6qggmuAXydKcBX/U=;
+	s=korg; t=1796913909;
+	bh=feYnTSPZK7Rk/MQuAuEXwjcGE0uy8r0iC7qmtkKj7ok=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XvzqwB8hzluuGcSkrmfxXatdhZdZXVKTwyDiSS0kxrUkVmgd0rwj9Eos2LfoABbKc
-	 QbBU/G9JhYuVZTxP2y21AA52T/uRG3yNgxy410C9eK6ZgR5FXfNUcIiJFSN2yc3Cwt
-	 gyyqrS/SYGUnALaFsAEqvNysderi9XM90G3BXpFE=
+	b=Q+wg8OIdJOxHJ9FQVqwTGW5e7amXJkD1TbIbXv0CqipHbQgc9JKweK3usatvlUgKu
+	 F/hpB68dxmdklfkXxD+CRRFOBEPU2IwiHRxABOQdJMjiB8WeC1lTZVKWQ4hd5QDd8B
+	 B50jHSvJhbbXeCjeQL/sA+4ZW/M5mPANFj1SLzpI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Chris Mason <mason@kernel.org>,
 	Jens Axboe <axboe@kernel.dk>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 078/592] io_uring: free the task context after a grace period
-Date: Thu, 10 Dec 2026 14:32:29 +0100
-Message-ID: <20261210134034.379324277@linuxfoundation.org>
+Subject: [PATCH 6.12 079/592] io_uring: free the ring after a grace period
+Date: Thu, 10 Dec 2026 14:32:30 +0100
+Message-ID: <20261210134034.403838074@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -70,80 +70,94 @@ Content-Transfer-Encoding: 8bit
 
 From: Chris Mason <mason@kernel.org>
 
-Commit 9f5315d3f4368590c9fe06d4313b7247470bcf15 upstream.
+Commit 0e433c705aff3846356f402e8b054d6e4ebbdbe0 upstream.
 
-A task other than the owner can free a request, io_ring_exit_work()
-running the local task_work of a DEFER_TASKRUN ring for example, or
-io_do_iopoll() reaping completions. io_put_task() then takes the else
-branch:
+On !PREEMPT_RT, a task that removes its tctx node on exit or exec can
+race with the exit work of a closed ring and cause a use-after-free of
+the io_ring_ctx.
 
-    percpu_counter_sub(&tctx->inflight, 1);
-    if (unlikely(atomic_read(&tctx->in_cancel)))
-            wake_up(&tctx->wait);
-    put_task_struct(tctx->task);
+A mutex has to stay allocated until mutex_unlock() has returned. But
+io_uring_del_tctx_node() holds no reference on the ring, only its node
+on ->tctx_list keeps it, and io_ring_exit_work() frees the ring once it
+has tctx_lock and finds the list empty. If the exit work has queued as
+a waiter, it can get there while the unlock still needs the mutex:
 
-The first line is what lets the owner leave io_uring_cancel_generic(),
-and on exec it frees the tctx right after. Nothing holds that off for
-the remaining three lines, the task reference only covers a tctx freed
-along with the task_struct. It used to work out because
-io_uring_del_tctx_node() took the uring_lock that the freeing side holds
-across io_put_task(), until that moved to tctx_lock.
+    io_uring_del_tctx_node()        io_ring_exit_work()
+    ========================        ===================
+    mutex_lock(tctx_lock)
+    list_del()
+                                    mutex_lock(tctx_lock)
+                                      lock wait_lock
+                                      set MUTEX_FLAG_WAITERS
+    mutex_unlock(tctx_lock)
+      clear the owner
+                                      __mutex_trylock() succeeds
+                                      unlock wait_lock
+                                    list_empty() is true
+                                    mutex_unlock(tctx_lock)
+                                    io_ring_ctx_free()
+                                      kfree(ctx)
+      lock wait_lock
+      waiter = lock->first_waiter
 
-Free the tctx with kfree_rcu(), and enter an RCU read section in
-io_put_task() before the count is dropped.
+Each node used to hold a file reference that was dropped after the
+unlock. Commit eebd2e37e662 ("io_uring: don't take task ring-file
+notes") removed it, and relies on the exit work to wait for the nodes.
 
-Fixes: 5623eb1ed035 ("io_uring/tctx: add separate lock for list of tctx's in ctx")
+The fix used here is to do the unlock inside an RCU read section, and to
+free the io_ring_ctx only after a grace period.
+
+Fixes: eebd2e37e662 ("io_uring: don't take task ring-file notes")
 Signed-off-by: Chris Mason <mason@kernel.org>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
-[axboe: 6.12 drops the count in io_put_task_remote(), enter the RCU read
-section there]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/linux/io_uring_types.h | 3 +++
- io_uring/io_uring.c            | 2 ++
- io_uring/tctx.c                | 2 +-
+ include/linux/io_uring_types.h | 2 ++
+ io_uring/io_uring.c            | 2 +-
+ io_uring/tctx.c                | 3 +++
  3 files changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/include/linux/io_uring_types.h b/include/linux/io_uring_types.h
-index ecf6b8e15fe74..3fa179dd10b45 100644
+index 3fa179dd10b45..a06b756302222 100644
 --- a/include/linux/io_uring_types.h
 +++ b/include/linux/io_uring_types.h
-@@ -103,6 +103,9 @@ struct io_uring_task {
- 	atomic_t			inflight_tracked;
- 	struct percpu_counter		inflight;
- 
-+	/* the tctx is freed after a grace period, see io_put_task() */
+@@ -406,6 +406,8 @@ struct io_ring_ctx {
+ 	struct llist_head		fallback_llist;
+ 	struct delayed_work		fallback_work;
+ 	struct work_struct		exit_work;
++	/* the ctx is freed after a grace period, see io_uring_del_tctx_node() */
 +	struct rcu_head			rcu;
-+
- 	struct { /* task_work */
- 		struct llist_head	task_list;
- 		struct callback_head	task_work;
+ 	struct completion		ref_comp;
+ 
+ 	/* io-wq management, e.g. thread count */
 diff --git a/io_uring/io_uring.c b/io_uring/io_uring.c
-index de46d9e21140b..3e5201e19bb48 100644
+index 3e5201e19bb48..e61d1a124a27f 100644
 --- a/io_uring/io_uring.c
 +++ b/io_uring/io_uring.c
-@@ -685,6 +685,8 @@ static void io_put_task_remote(struct task_struct *task)
- {
- 	struct io_uring_task *tctx = task->io_uring;
- 
-+	guard(rcu)();
-+
- 	percpu_counter_sub(&tctx->inflight, 1);
- 	if (unlikely(atomic_read(&tctx->in_cancel)))
- 		wake_up(&tctx->wait);
-diff --git a/io_uring/tctx.c b/io_uring/tctx.c
-index 1ff01d73e9ddf..63c97eec3038d 100644
---- a/io_uring/tctx.c
-+++ b/io_uring/tctx.c
-@@ -65,7 +65,7 @@ void __io_uring_free(struct task_struct *tsk)
- 	WARN_ON_ONCE(tctx->cached_refs);
- 
- 	percpu_counter_destroy(&tctx->inflight);
--	kfree(tctx);
-+	kfree_rcu(tctx, rcu);
- 	tsk->io_uring = NULL;
+@@ -2865,7 +2865,7 @@ static __cold void io_ring_ctx_free(struct io_ring_ctx *ctx)
+ 	kfree(ctx->cancel_table_locked.hbs);
+ 	xa_destroy(&ctx->io_bl_xa);
+ 	xa_destroy(&ctx->personalities);
+-	kfree(ctx);
++	kfree_rcu(ctx, rcu);
  }
  
+ static __cold void io_activate_pollwq_cb(struct callback_head *cb)
+diff --git a/io_uring/tctx.c b/io_uring/tctx.c
+index 63c97eec3038d..9845bbd7551be 100644
+--- a/io_uring/tctx.c
++++ b/io_uring/tctx.c
+@@ -180,7 +180,10 @@ __cold void io_uring_del_tctx_node(unsigned long index)
+ 
+ 	mutex_lock(&node->ctx->tctx_lock);
+ 	list_del(&node->ctx_node);
++	/* keeps the ctx until the unlock is done, see io_ring_ctx_free() */
++	rcu_read_lock();
+ 	mutex_unlock(&node->ctx->tctx_lock);
++	rcu_read_unlock();
+ 
+ 	if (tctx->last == node->ctx)
+ 		tctx->last = NULL;
 -- 
 2.53.0
 
