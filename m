@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917363;
-	b=IKPRWtC5pg09JXDYWNiH9Ddacd9yFrtH4NBRzAC8JAvfwu6UjKyDI29MBCwwly1Qizgl
-	 wYwBKA3SXEIFTchT0TddA7K7X+iAHHl3mUUT7wi1Wxr7AUe4dhYskyPqFhBFclVdP2DUQ
-	 JWRvC4kr+lFpTFCWzqXnBM4iw2mwnrf+Ba2A5rf4mtsUe3Jxfkm2tMrhIoYJgXomaieh6
-	 45dMFsqdsH7VGB+13x5k9mMt2/voX9+6KVeNGb8HDnQKpEY2ebd75m+hDu1PqMjDFj5rc
-	 GA9NBUw0fyV8/crvqdnE88DT8PAJ/Fw4+is0ztI5NZnwqyDOzc5wWQVnrd2AIsKhqkw==
+	t=1796917366;
+	b=LLdOaIRrZ9AUZmzcrFdz9ckmAkY2JamCxl2FoexfvjQgZ03W2SwRqIqk0A/dOhAjyrjA
+	 8ucE3i3Rf5YK5ZR5ZT6BZ6NJzs8W0Ii4mqagyz29YXPnDaJxMsV7/ByVGnJvfkRo+SAnf
+	 7yfbK+bNxy5kzki9uEoXUhQ3+du+S6uHyFo/+uokHXUstSQMvkA4RGBVmPRGuIEsMGLHx
+	 1QEa4b+/+V6biAOhA22Z+oenXgHVTUUlP2liB3LfgmkLpQIDp1OvLVTIEbCsbCGjo/sOj
+	 IuRVmJ9ahiX8C4qTisl0qzKekcMGqzLf0bzgU1zSFclfBmrQhw4WkBve1j5XjxQrIAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917363;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917366;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=CS1lFdE7YgWOWN+ogWOXYVKWvkZD/V2tC7Q3dB01TL4=;
-	b=DLJZUZMYUNltPL3G0xOzJVgQREasqAT9xvKVq8nyw6GbBNkCLJEROQ6aF06q6TVt25kU
-	 9bCw+7Dt7BVN9jy80soYTiBItBPYMyfND+Chaw4hczgilf6AyFeE4Cd30YhRfZtpTvyt8
-	 s0qLSzR0YOp8JthK6nKa1Ae7Yx3jkUYJQczhTrGMpkpg9Abee710wSQ81GuZLQIHmTNLZ
-	 PsYGYVR46v115REKdUn70EJgTMO7PdXAEwlYLBWSJEdMbpf0MEgqCuj9NOKHr7whhg+r+
-	 SqFwtjehBjvdcn1/YYsvDPrPF7gJ5xE4qwZJyISw6/6cruhN1twnpSPoZAWimN/Nppg==
+	bh=zMOzjIGemLaIIWlebonsRdlRzBGiP1GUiX1xcU5WNjY=;
+	b=Bu0K28gO5M5agZVZjXfiUGKHDiOwTHbrkJxY4RH0ow+fEggtEymdaeNcRbfUySBNezgm
+	 fh2tNKel0kqsYEQMex9UlWFiRxdnbpbgSE97tPJXkaccVz09ZdeTU76Wp9xn2DhEF3PWI
+	 STgzONYFWPGd8iKtegs7c7ky7SeRtdFuat0IHVTLSTzVMzMpMv9dUGfKV8rK5SCi5Iu36
+	 4jkQtXlMtyL0/WUV1ezBriaxQa06j7nKaBBokLXVKCftDKUglvW3qinXn8ikqLWKHzULL
+	 C51P41P4w0bO6rmETikopqdJwjBFYGMdkarTTvPQdquaIf041t/vN+UfCsFyTiFtxdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gaewv1GZ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QaIOwFRU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 207B2606A33E;
-	Thu, 10 Dec 2026 15:42:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4428606A325;
+	Thu, 10 Dec 2026 15:42:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gaewv1GZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B0291F0092B;
-	Thu, 10 Dec 2026 15:42:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QaIOwFRU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C1231F0092B;
+	Thu, 10 Dec 2026 15:42:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917362;
-	bh=CS1lFdE7YgWOWN+ogWOXYVKWvkZD/V2tC7Q3dB01TL4=;
+	s=korg; t=1796917365;
+	bh=zMOzjIGemLaIIWlebonsRdlRzBGiP1GUiX1xcU5WNjY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gaewv1GZZ7hJkxdFUenbsJav5gUqDYVtMR0giRudAua5qeqayZZx048sJ1XG5rrsL
-	 Mkn1SVNOh/ICSZTunQuYzVQtHbIeEjEg3Ir8vLvju0Ims8MRpYAYqwghtzsWjER+zH
-	 eg/1AacRA8pNLron/6CKudfxftASgEuX4HhGFrv0=
+	b=QaIOwFRUSa/QNWb8bdqbr18aphVi732ZduBd2ctewwkBsodKLIk8XGWGuBzni1UgR
+	 1L2LtnP2HVl5Jt4ohVcY9V7YbtMGQWCCxmnSQsMpi4Q9FL2uSMCcyWdSZowLibLCo1
+	 h93AJ7NVsOKWLDUlhJwHyNixrkuEaeRb5kTjtw0M=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ilia Snezhkov <iasnezhkov@gmail.com>,
-	CK Hu <ck.hu@mediatek.com>,
-	Chun-Kuang Hu <chunkuang.hu@kernel.org>,
+	Chris Mason <mason@kernel.org>,
+	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 186/443] drm/mediatek: dsi: return tx_len for write transfers in mtk_dsi_host_transfer()
-Date: Thu, 10 Dec 2026 14:36:29 +0100
-Message-ID: <20261210134025.054768528@linuxfoundation.org>
+Subject: [PATCH 6.1 204/443] bpf: Require prog fd or capability for cgroup detach
+Date: Thu, 10 Dec 2026 14:36:47 +0100
+Message-ID: <20261210134025.559780916@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -69,46 +68,57 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ilia Snezhkov <iasnezhkov@gmail.com>
+From: Chris Mason <mason@kernel.org>
 
-[ Upstream commit 9f2c6b69cb73d3317f89b53a62dd0a9d7414be4f ]
+[ Upstream commit 2962329f7c86fc51c177d4049c0f15a95ebd270c ]
 
-Per struct mipi_dsi_host_ops .transfer() documentation in
-include/drm/drm_mipi_dsi.h, on success .transfer() must return the
-number of bytes transmitted for write packets or the number of bytes
-received for read packets.
+Since the commit below a cgroup prog detach does not require CAP_NET_ADMIN.
+The fd of the attached prog gives the permission instead. But the detach
+requires this fd only with BPF_F_ALLOW_MULTI. Without this flag a cgroup
+has only one prog per attach type. Then find_detach_entry() returns this
+prog and does not compare it with the prog of the caller. Thus the kernel
+detaches this prog for a caller with neither the fd nor a capability.
 
-mtk_dsi_host_transfer() currently sets recv_cnt = 0 for non-read
-messages, returning 0 instead of msg->tx_len. Callers checking for short
-writes against msg->tx_len observe a spurious 0-byte transfer.
+Compare the two progs. If they are different, require CAP_NET_ADMIN or
+CAP_SYS_ADMIN in the initial user namespace. The error is -EPERM. A detach
+from tcx or netkit without a prog fd already requires these capabilities.
+With BPF_F_ALLOW_MULTI nothing changes.
 
-Return msg->tx_len on successful write transfers.
+Without these capabilities, a caller of bpf_prog_detach() of libbpf must
+now use bpf_prog_detach2() with the fd of the attached prog.
 
-Found and drafted with an AI coding assistant.
-
-Fixes: 21898816831f ("drm/mediatek: add dsi transfer function")
-Signed-off-by: Ilia Snezhkov <iasnezhkov@gmail.com>
-Reviewed-by: CK Hu <ck.hu@mediatek.com>
-Link: https://patchwork.kernel.org/project/linux-mediatek/patch/20261126003311.49008-1-iasnezhkov@gmail.com/
-Signed-off-by: Chun-Kuang Hu <chunkuang.hu@kernel.org>
+Fixes: 2c78ee898d8f ("bpf: Implement CAP_BPF")
+Signed-off-by: Chris Mason <mason@kernel.org>
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://patch.msgid.link/20261101190535.1454146-14-alexei.starovoitov@gmail.com
+[ sashal: Replaced the missing bpf_net_capable() helper with an inline !capable(CAP_NET_ADMIN) && !capable(CAP_SYS_ADMIN) check in find_detach_entry(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/mediatek/mtk_dsi.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ kernel/bpf/cgroup.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/mediatek/mtk_dsi.c b/drivers/gpu/drm/mediatek/mtk_dsi.c
-index efb57457a054c..c030efc7d7359 100644
---- a/drivers/gpu/drm/mediatek/mtk_dsi.c
-+++ b/drivers/gpu/drm/mediatek/mtk_dsi.c
-@@ -1039,7 +1039,7 @@ static ssize_t mtk_dsi_host_transfer(struct mipi_dsi_host *host,
- 		goto restore_dsi_mode;
+diff --git a/kernel/bpf/cgroup.c b/kernel/bpf/cgroup.c
+index 3140fb0950771..2d3c7bb369a10 100644
+--- a/kernel/bpf/cgroup.c
++++ b/kernel/bpf/cgroup.c
+@@ -900,9 +900,15 @@ static struct bpf_prog_list *find_detach_entry(struct hlist_head *progs,
+ 			return ERR_PTR(-ENOENT);
  
- 	if (!MTK_DSI_HOST_IS_READ(msg->type)) {
--		recv_cnt = 0;
-+		recv_cnt = msg->tx_len;
- 		goto restore_dsi_mode;
+ 		/* to maintain backward compatibility NONE and OVERRIDE cgroups
+-		 * allow detaching with invalid FD (prog==NULL) in legacy mode
++		 * allow detaching with invalid FD (prog==NULL) in legacy mode.
++		 * Without the FD of the attached program the caller needs
++		 * CAP_NET_ADMIN or CAP_SYS_ADMIN in the initial user namespace.
+ 		 */
+-		return hlist_entry(progs->first, typeof(*pl), node);
++		pl = hlist_entry(progs->first, typeof(*pl), node);
++		if (pl->prog != prog &&
++		    !capable(CAP_NET_ADMIN) && !capable(CAP_SYS_ADMIN))
++			return ERR_PTR(-EPERM);
++		return pl;
  	}
  
+ 	if (!prog && !link)
 -- 
 2.53.0
 
