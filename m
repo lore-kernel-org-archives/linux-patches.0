@@ -1,52 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911303;
-	b=ToPBFZq1lrE/szQkfuxaDjXXqYrnNA/24KXNxw/j3REVm+CO3pgBKJNDDGdce5jrKPOO
-	 1tJFEJg6xjnGdtwTdHlUBAvT9DqxmlU9xvdrmY5Z0PKGoqd8sk4hncHmPw1Uuhq10jQUj
-	 gJOAf+dkvFW/vd0Iep7L1SFMQAdrZ4SG2Lmucken7d4Qe//ZoI9lMkZ8SRj63VWX7WFU/
-	 /2EUDc+9zszgPW/NfP4RPyKS12Hxz8aTlt+eKeJ1pzFbDz+Xs/rNOSddV4MwVHyH4IRVt
-	 m7ZWjCiyYid5/H6RKbKQwBsxIY0qWMRhk5mz8UBcruXr0eQKDPL4nLxqRF/W8NSofoQ==
+	t=1796911306;
+	b=qI05tpqvNFHOGN6ZkMQunp7z50CtP9UVqDjUbJbt3umyKTZcdiCty7P3LJ/4gvE8ufpQ
+	 xMLogxjKSLB9o39w7nHdLEk7TFphI0PDIfvqhPaw/ae669PginTyXGgTdPa3Om3JlFHo8
+	 YadmCeKVwgtHKHGB2bv+fq4Bl1yeaTRsqpSFY6XGGW9cjWsJ/cgDOI0KJMB50ZtfXHh9d
+	 deOxkNNbhRTJL4stHjoGMPZmmH69LQnrqw8ZX879jXhnlD3als7FO41Rx1miG7uy8r8WM
+	 kAujnmBKE39NHCGeWwcH40bKdakbdlCl3Yat1UDooFDNFxbEJA7ep0zZ2n7KWuDP4Xg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911303;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911306;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=CY5cvu1I6rh46uLVUkyLKcL7AQ4hkRGEOHzMdqB6N20=;
-	b=t30wG5OWaBfIBpr1FMTFvEkWL0mDl95kfPLfNYZJShZkI31SeJWXE7Ceb0QAuCN5ZeAz
-	 ekTnCuEc7rSSjnZK5Bj89zXZeTg1BCbzt7U5BUA8QvxNupgBrDg8QJeB1fLcxbEHEIrlx
-	 Q934q96jECfgto3lzwPDfEFdkjifjAbdIM3X8pojIAXuS356yYpbrdqV0SBxsfZY37Fcr
-	 uPl/IF8OL++J+rcyblBd55FPxKk2CUtsDyg1zOGFhSIxl9lhqdULycmTYFCT+KPG6LHSE
-	 3fsw+kPNwwuwU3TXD9JOVDTJylyQQev4thYjTgNRUHDqK0+M9fZT6eFZ+jOK/C6uP9g==
+	bh=6b3W4NeERaRnJjPHqjCQN3Z/I3uVc7sGJd2C01KGgBA=;
+	b=xv8aTd6NTH7R0Xro7lGM7Zw9pVUy35/LRQJZzvP44/Y2kXzEqRdjpiF0pfmwFtkVGVI+
+	 A6Z8B+EAEn0p48cGAqsdkpnBKeu+yHh4vbtfqQCGrst3F346tSdo9vaRSWisPwkR2GjID
+	 NsGFTgN9/8vnAz2f4KSa/Sa1QaPq1KvV0vgWO98i9h/TqQea68kF/1JH3sbdOKNR630WS
+	 o9WQcPP40fPjH+7+GxF3xzsk/y8j4mNz/P2Ch9HQbKgtbK8sdAnd2J7QJRXYmLwmm2aOD
+	 4+WLdR/9HI3jWDMCyl8uD8XGDHfwA4o7lAxyG7Nza4KYrUVnlM5xiqwqXHPpG1PY4gQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wS+Z4b0U;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=te2Lthl+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AD6B606A329;
-	Thu, 10 Dec 2026 14:01:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26092606A327;
+	Thu, 10 Dec 2026 14:01:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wS+Z4b0U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3AFC1F00936;
-	Thu, 10 Dec 2026 14:01:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=te2Lthl+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E6F11F00A1B;
+	Thu, 10 Dec 2026 14:01:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911303;
-	bh=CY5cvu1I6rh46uLVUkyLKcL7AQ4hkRGEOHzMdqB6N20=;
+	s=korg; t=1796911306;
+	bh=6b3W4NeERaRnJjPHqjCQN3Z/I3uVc7sGJd2C01KGgBA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=wS+Z4b0U5+8qJDRRZr633OIKk3/rOc2BHKDfNEOPoHdqnjCKbMKdzBOOtEP1w/3eV
-	 It9LuvSR8UxmjJmbFBB79pWO7JEsRK2aOrfR4bJHy4yddCdYKzfztDOOUTkU325rmB
-	 ES3moLJDu62VI4lzo2nKeJtDn+i5fLezDnYzpIck=
+	b=te2Lthl+X3Vc9wv8N+anWJ1smXSvGMsrm4cKW1lzh2Hhs3KyvgUYdebwRssh/89+l
+	 i4ijzeszkvYEgjd3fA8+lxV5IRd9ss7DoAzRKQNfF3E4/TeMytgyAsUv0w3dDP6BY6
+	 JgXfysVpN9Kn2PrPq7dF0Wx10Fs2Ss3fA6QWxOmA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Zhijian Han <hanzhijian1991@gmail.com>,
+	Mani Tofigh <mt4022@columbia.edu>,
 	Andrew Morton <akpm@linux-foundation.org>,
+	Nhat Pham <nphamcs@gmail.com>,
+	"David Hildenbrand (Arm)" <david@kernel.org>,
+	Kairui Song <kasong@tencent.com>,
+	Chris Li <chrisl@kernel.org>,
+	Kemeng Shi <shikemeng@huaweicloud.com>,
+	Baoquan He <baoquan.he@linux.dev>,
+	Barry Song <baohua@kernel.org>,
+	Youngjun Park <youngjun.park@lge.com>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>,
+	Tal Zussman <tz2294@columbia.edu>,
+	Kairui Song <ryncsn@gmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 419/509] mm: fix typos in various comments
-Date: Thu, 10 Dec 2026 14:39:26 +0100
-Message-ID: <20261210134034.488624961@linuxfoundation.org>
+Subject: [PATCH 7.3 420/509] mm/swapfile: drop a large unmapped swap-in folio in unuse_pte()
+Date: Thu, 10 Dec 2026 14:39:27 +0100
+Message-ID: <20261210134034.513478346@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -68,212 +84,145 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Zhijian Han <hanzhijian1991@gmail.com>
+From: Mani Tofigh <mt4022@columbia.edu>
 
-[ Upstream commit c2d4ccfbba3fab536d7fccd8d96675d325bb4bc5 ]
+[ Upstream commit 65f208e1e60850d6cb812661289d67ac12da37cd ]
 
-Fix spelling errors found by codespell in several mm source files:
+Since commit f1879e8a0c60 ("mm, swap: never bypass the swap cache even for
+SWP_SYNCHRONOUS_IO"), a fault can read a swapped-out mTHP range into one
+large folio in the swap cache.  The folio only becomes anon once
+do_swap_page() maps all of it, so if the faulting PTE changes in the
+meantime the folio stays in the swap cache while not being mapped or anon:
 
-- "aray" -> "array" in include/linux/mm.h
-- "indiciate" -> "indicate" in include/linux/mm_types.h
-- "aggresive" -> "aggressive" in include/linux/mm_types.h
-- "progated" -> "propagated" in mm/huge_memory.c
-- "Pressumably" -> "Presumably" in mm/hugetlb.c
-- "fime" -> "time" in mm/hugetlb.c
-- "farest" -> "farthest" in mm/list_lru.c
-- "trivally" -> "trivially" in mm/madvise.c
-- "atmost" -> "at most" in mm/memcontrol.c
-- "splited" -> "split" in mm/memory-failure.c
-- "appliable" -> "applicable" in mm/memory.c
-- "incase" -> "in case" in mm/page_io.c
-- "contigous" -> "contiguous" in mm/vmalloc.c
-- "probablity" -> "probability" in mm/kfence/core.c
-- "possesss" -> "possesses" in mm/util.c
+  Task A (fault)                       Task B
+  do_swap_page()
+    /* swaps in large folio F */
+                                       madvise(MADV_DONTNEED)
+                                         /* zaps the faulting PTE */
+    /* PTE changed (F not mapped) */
 
-No functional changes.
+swapoff then maps it, which marks all of its pages as mapped and
+exclusive, and the next fault on one of the other PTEs crashes in
+do_swap_page():
 
-Link: https://lore.kernel.org/20260922031843.2857104-1-hanzhijian1991@gmail.com
-Signed-off-by: Zhijian Han <hanzhijian1991@gmail.com>
+  [    6.424485] kernel BUG at mm/memory.c:5195!
+  [    6.424503] Oops: invalid opcode: 0000 [#1] SMP KASAN NOPTI
+  [    6.427654] CPU: 0 UID: 0 PID: 67 Comm: swapmthp Tainted: G        W            7.3.0-17087-gd865f2677c44 #1 PREEMPT
+  [    6.432665] RIP: 0010:do_swap_page+0x24eb/0x2fa0
+  [    6.451035] Call Trace:
+  [    6.451567]  <TASK>
+  [    6.453841]  __handle_mm_fault+0x13b5/0x3b40
+  [    6.458525]  handle_mm_fault+0x16f/0x480
+  [    6.461143]  do_user_addr_fault+0x312/0xa30
+  [    6.462044]  exc_page_fault+0x66/0xc0
+  [    6.462846]  asm_exc_page_fault+0x26/0x30
+  [    6.476708]  </TASK>
+
+do_swap_page() already drops such a folio from the swap cache when it
+can't map all of it.  We move that check into a helper and use it in
+unuse_pte() too, so swapoff drops the folio and swaps the entries in again
+as small folios.  With the fix, the next fault doesn't crash anymore.
+
+This bug was identified and confirmed with the help of a deterministic
+hypervisor currently under development.  The C reproducer below however
+hits it within about 1s.
+
+Link: https://patch.msgid.link/20261105-swapin-large-unmapped-v3-1-d5906e4cf18d@columbia.edu
+Fixes: f1879e8a0c60 ("mm, swap: never bypass the swap cache even for SWP_SYNCHRONOUS_IO")
+Signed-off-by: Mani Tofigh <mt4022@columbia.edu>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Stable-dep-of: 65f208e1e608 ("mm/swapfile: drop a large unmapped swap-in folio in unuse_pte()")
+Reviewed-by: Nhat Pham <nphamcs@gmail.com>
+Acked-by: David Hildenbrand (Arm) <david@kernel.org>
+Acked-by: Kairui Song <kasong@tencent.com>
+Cc: Chris Li <chrisl@kernel.org>
+Cc: Kemeng Shi <shikemeng@huaweicloud.com>
+Cc: Baoquan He <baoquan.he@linux.dev>
+Cc: Barry Song <baohua@kernel.org>
+Cc: Youngjun Park <youngjun.park@lge.com>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Suren Baghdasaryan <surenb@google.com>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: Tal Zussman <tz2294@columbia.edu>
+Cc: Kairui Song <ryncsn@gmail.com>
+Cc: <stable@vger.kernel.org>
+
+ mm/memory.c   |   13 ++++---------
+ mm/swap.h     |   10 ++++++++++
+ mm/swapfile.c |    9 +++++++++
+ 3 files changed, 23 insertions(+), 9 deletions(-)
+
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- include/linux/mm.h       |    2 +-
- include/linux/mm_types.h |    4 ++--
- mm/huge_memory.c         |    2 +-
- mm/hugetlb.c             |    4 ++--
- mm/kfence/core.c         |    2 +-
- mm/list_lru.c            |    2 +-
- mm/madvise.c             |    2 +-
- mm/memcontrol.c          |    2 +-
- mm/memory-failure.c      |    2 +-
- mm/memory.c              |    2 +-
- mm/page_io.c             |    2 +-
- mm/util.c                |    2 +-
- mm/vmalloc.c             |    2 +-
- 13 files changed, 15 insertions(+), 15 deletions(-)
+ mm/memory.c   |   13 ++++---------
+ mm/swap.h     |   10 ++++++++++
+ mm/swapfile.c |    9 +++++++++
+ 3 files changed, 23 insertions(+), 9 deletions(-)
 
---- a/include/linux/mm.h
-+++ b/include/linux/mm.h
-@@ -4687,7 +4687,7 @@ static inline void mmap_action_simple_io
-  * @desc: The VMA descriptor for the VMA requiring kernel pags to be mapped.
-  * @start: The virtual address from which to map them.
-  * @pages: An array of struct page pointers describing the memory to map.
-- * @nr_pages: The number of entries in the @pages aray.
-+ * @nr_pages: The number of entries in the @pages array.
-  */
- static inline void mmap_action_map_kernel_pages(struct vm_area_desc *desc,
- 		unsigned long start, struct page **pages,
---- a/include/linux/mm_types.h
-+++ b/include/linux/mm_types.h
-@@ -759,7 +759,7 @@ static inline struct anon_vma_name *anon
- /*
-  * While __vma_enter_locked() is working to ensure are no read-locks held on a
-  * VMA (either while acquiring a VMA write lock or marking a VMA detached) we
-- * set the VM_REFCNT_EXCLUDE_READERS_FLAG in vma->vm_refcnt to indiciate to
-+ * set the VM_REFCNT_EXCLUDE_READERS_FLAG in vma->vm_refcnt to indicate to
-  * vma_start_read() that the reference count should be left alone.
-  *
-  * See the comment describing vm_refcnt in vm_area_struct for details as to
-@@ -1979,7 +1979,7 @@ enum {
- /*
-  * MMF_HAS_PINNED: Whether this mm has pinned any pages.  This can be either
-  * replaced in the future by mm.pinned_vm when it becomes stable, or grow into
-- * a counter on its own. We're aggresive on this bit for now: even if the
-+ * a counter on its own. We're aggressive on this bit for now: even if the
-  * pinned pages were unpinned later on, we'll still keep this bit set for the
-  * lifecycle of this mm, just for simplicity.
-  */
---- a/mm/huge_memory.c
-+++ b/mm/huge_memory.c
-@@ -3471,7 +3471,7 @@ static void __split_huge_pmd_locked(stru
- 				swp_entry = make_readable_device_private_entry(
- 							page_to_pfn(page + i));
- 			/*
--			 * Young and dirty bits are not progated via swp_entry
-+			 * Young and dirty bits are not propagated via swp_entry
- 			 */
- 			entry = swp_entry_to_pte(swp_entry);
- 			if (soft_dirty)
---- a/mm/hugetlb.c
-+++ b/mm/hugetlb.c
-@@ -5414,7 +5414,7 @@ static void hugetlb_unmap_range(struct m
- 			int rc = vma_needs_reservation(h, vma, address);
- 
- 			if (rc < 0)
--				/* Pressumably allocate_file_region_entries failed
-+				/* Presumably allocate_file_region_entries failed
- 				 * to allocate a file_region struct. Clear
- 				 * hugetlb_restore_reserve so that global reserve
- 				 * count will not be incremented by free_huge_folio.
-@@ -5645,7 +5645,7 @@ retry_avoidcopy:
- 	 * In order to determine where this is a COW on a MAP_PRIVATE mapping it
- 	 * is enough to check whether the old_folio is anonymous. This means that
- 	 * the reserve for this address was consumed. If reserves were used, a
--	 * partial faulted mapping at the fime of fork() could consume its reserves
-+	 * partial faulted mapping at the time of fork() could consume its reserves
- 	 * on COW instead of the full address range.
- 	 */
- 	if (is_vma_resv_set(vma, HPAGE_RESV_OWNER) &&
---- a/mm/kfence/core.c
-+++ b/mm/kfence/core.c
-@@ -156,7 +156,7 @@ atomic_t kfence_allocation_gate = ATOMIC
-  * allocations of the same source filling up the pool.
-  *
-  * Assuming a range of 15%-85% unique allocations in the pool at any point in
-- * time, the below parameters provide a probablity of 0.02-0.33 for false
-+ * time, the below parameters provide a probability of 0.02-0.33 for false
-  * positive hits respectively:
-  *
-  *	P(alloc_traces) = (1 - e^(-HNUM * (alloc_traces / SIZE)) ^ HNUM
---- a/mm/list_lru.c
-+++ b/mm/list_lru.c
-@@ -587,7 +587,7 @@ static int __memcg_list_lru_alloc(struct
- 	 */
- 	do {
- 		/*
--		 * Keep finding the farest parent that wasn't populated
-+		 * Keep finding the farthest parent that wasn't populated
- 		 * until found memcg itself.
- 		 */
- 		pos = memcg;
---- a/mm/madvise.c
-+++ b/mm/madvise.c
-@@ -1307,7 +1307,7 @@ static bool is_discard(int behavior)
-  * We are restricted from madvise()'ing mseal()'d VMAs only in very particular
-  * circumstances - discarding of data from read-only anonymous SEALED mappings.
-  *
-- * This is because users cannot trivally discard data from these VMAs, and may
-+ * This is because users cannot trivially discard data from these VMAs, and may
-  * only do so via an appropriate madvise() call.
-  */
- static bool can_madvise_modify(struct madvise_behavior *madv_behavior)
---- a/mm/memcontrol.c
-+++ b/mm/memcontrol.c
-@@ -713,7 +713,7 @@ struct memcg_vmstats {
-  *
-  * 2) Flush the stats synchronously on reader side only when there are more than
-  *    (MEMCG_CHARGE_BATCH * nr_cpus) update events. Though this optimization
-- *    will let stats be out of sync by atmost (MEMCG_CHARGE_BATCH * nr_cpus) but
-+ *    will let stats be out of sync by at most (MEMCG_CHARGE_BATCH * nr_cpus) but
-  *    only for 2 seconds due to (1).
-  */
- static void flush_memcg_stats_dwork(struct work_struct *w);
---- a/mm/memory-failure.c
-+++ b/mm/memory-failure.c
-@@ -2539,7 +2539,7 @@ try_again:
- 	/*
- 	 * We're only intended to deal with the non-Compound page here.
- 	 * The page cannot become compound pages again as folio has been
--	 * splited and extra refcnt is held.
-+	 * split and extra refcnt is held.
- 	 */
- 	WARN_ON(folio_test_large(folio));
- 
 --- a/mm/memory.c
 +++ b/mm/memory.c
-@@ -5156,7 +5156,7 @@ check_folio:
- 	 * have changed, so sub pages might got charged to the wrong cgroup,
- 	 * or even should be shmem. So we have to free it and fallback.
+@@ -5153,18 +5153,13 @@ check_folio:
+ 	 * If a large folio already belongs to anon mapping, then we
+ 	 * can just go on and map it partially.
+ 	 * If not, with the large swapin check above failing, the page table
+-	 * have changed, so sub pages might got charged to the wrong cgroup,
+-	 * or even should be shmem. So we have to free it and fallback.
++	 * have changed, so some folio pages might be charged to the wrong
++	 * cgroup, or even should be shmem. So we have to free it and fallback.
  	 * Nothing should have touched it, both anon and shmem checks if a
--	 * large folio is fully appliable before use.
-+	 * large folio is fully applicable before use.
- 	 *
- 	 * This will be removed once we unify folio allocation in the swap cache
- 	 * layer, where allocation of a folio stabilizes the swap entries.
---- a/mm/page_io.c
-+++ b/mm/page_io.c
-@@ -135,7 +135,7 @@ static bool is_folio_zero_filled(struct
- 	for (i = 0; i < folio_nr_pages(folio); i++) {
- 		data = kmap_local_folio(folio, i * PAGE_SIZE);
- 		/*
--		 * Check last word first, incase the page is zero-filled at
-+		 * Check last word first, in case the page is zero-filled at
- 		 * the start and has non-zero data at the end, which is common
- 		 * in real-world workloads.
- 		 */
---- a/mm/util.c
-+++ b/mm/util.c
-@@ -1253,7 +1253,7 @@ EXPORT_SYMBOL(__compat_vma_mmap);
- /**
-  * compat_vma_mmap() - Apply the file's .mmap_prepare() hook to an
-  * existing VMA and execute any requested actions.
-- * @file: The file which possesss an f_op->mmap_prepare() hook.
-+ * @file: The file which possesses an f_op->mmap_prepare() hook.
-  * @vma: The VMA to apply the .mmap_prepare() hook to.
-  *
-  * Ordinarily, .mmap_prepare() is invoked directly upon mmap(). However, certain
---- a/mm/vmalloc.c
-+++ b/mm/vmalloc.c
-@@ -3681,7 +3681,7 @@ vm_area_alloc_pages(gfp_t gfp, int nid,
- 	/*
- 	 * Initially, attempt to have the page allocator give us large order
- 	 * pages. Do not attempt allocating smaller than order chunks since
--	 * __vmap_pages_range() expects physically contigous pages of exactly
-+	 * __vmap_pages_range() expects physically contiguous pages of exactly
- 	 * order long chunks.
+ 	 * large folio is fully applicable before use.
+-	 *
+-	 * This will be removed once we unify folio allocation in the swap cache
+-	 * layer, where allocation of a folio stabilizes the swap entries.
  	 */
- 	while (large_order > order && nr_remaining) {
+-	if (!folio_test_anon(folio) && folio_test_large(folio) &&
+-	    nr_pages != folio_nr_pages(folio)) {
+-		if (!WARN_ON_ONCE(folio_test_dirty(folio)))
+-			swap_cache_del_folio(folio);
++	if (!swap_cache_folio_mappable(folio, nr_pages)) {
++		swap_cache_del_folio(folio);
+ 		goto out_nomap;
+ 	}
+ 
+--- a/mm/swap.h
++++ b/mm/swap.h
+@@ -465,6 +465,16 @@ static inline void __swap_cache_replace_
+ }
+ #endif /* CONFIG_SWAP */
+ 
++static inline bool swap_cache_folio_mappable(struct folio *folio,
++		unsigned int nr_pages)
++{
++	if (folio_test_anon(folio) || !folio_test_large(folio) ||
++	    nr_pages == folio_nr_pages(folio))
++		return true;
++	VM_WARN_ON_ONCE_FOLIO(folio_test_dirty(folio), folio);
++	return false;
++}
++
+ extern const struct swap_ops swap_bdev_ops;
+ 
+ int shmem_writeout(struct swap_io_ctx *ctx, struct folio *folio,
+--- a/mm/swapfile.c
++++ b/mm/swapfile.c
+@@ -2497,6 +2497,15 @@ static int unuse_pte(struct vm_area_stru
+ 	if (!folio_matches_swap_entry(folio, entry))
+ 		return 0;
+ 
++	/*
++	 * A large folio that a fault didn't map can't be mapped one PTE at a
++	 * time here, so drop it and swap in small folios instead.
++	 */
++	if (unlikely(!swap_cache_folio_mappable(folio, 1))) {
++		swap_cache_del_folio(folio);
++		return 0;
++	}
++
+ 	swapcache = folio;
+ 	folio = ksm_might_need_to_copy(folio,
+ 				       folio_file_page(folio, swp_offset(entry)), vma, addr);
 
 
