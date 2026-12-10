@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914605;
-	b=5Vgq8tbZUAcBbW83EKVnBAxnVmCBknyaIIIAe5EcSrPAEE24HRD8v28f5qRUksAfj8PB
-	 2cvLjX7oEtzUEqWYtOIvjOKOp7iDlLhXS3kXkfonD83xhsah4lWjnfX2tNhteHV5v4s97
-	 BKGnrrYd6OprB0aLKjb8tahTIJTV2wR3sja/qS2QCtZtNydQBjyegK0wO+BQGzDLJGyNA
-	 F+eD+wg6Q8rPFv66fsxyoCkucoa7srbpAKlOZsM169eP9st3KcsyBGv4C0UA3kjuIRPZq
-	 2Zvhzd/LZfy2RgN4ta/LHTiPFb4CSysaFWc4UKh9IjJGH6wJflbecpqKOlVxda2KcQA==
+	t=1796914607;
+	b=dyg0mOcNpbCvegjAp3RVa3vmMQCayCUcHK80/k0njonLQEHqKrjgEFChE6YkElVMYAoG
+	 QKDiBhPvSsJhWL3xO/dZBENkyXq7VuPxC+aDzD4eflFFTI7YS27+56rgyFYx3YO3mucN8
+	 g6WPDL2+qotQSVzTtYs06Ap6DyAc8QgorpZUk02my0Fcts2p+Ru4wuKdbMQpNOrchoD+X
+	 0JRCjLsjKmjdWEdfiFn4WOuItPuxXiXEDuLzYOCvESVo6O8XS3HpydVZJDasQdWi/Q8GA
+	 uXpuf8kscEXgOJ9OUFZpfOPQVW1dyQ+EGx/nSm7mXBrOf/1xB3fI3yEoFq2EeUBPMhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914605;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914607;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=OxDs6VJSh14+m93Ho4/AYD7XtxqgmRu26Ymmns3mt3Y=;
-	b=a235C0yeLL0xEYJB0skejVPDNJpQTGLea6r4uDKTToazzBn50oZuYHnGHzXTGfhmvsgo
-	 AIvyZ6603arE/ukk22i3y2JwEP7YhCZv2ABf6Ksi2D5vfdg/crOaKX+eud3ZxRxsfprV+
-	 MLSAhNde08PkjhiH0+SqEaP2TIC4jw6F9Dp+5fLt3Cjj+jip5YBltA/5/IwBoC/P0YDGW
-	 KfSFvdSb2+EPk9zYSexXfOeWbzmq0wdQKnKe0/bMTyxbfCPO2Zx2oa0vDL7XKwrYK/dQO
-	 lTFiOTB6VfPWUm/qXFesrjnx2lIBPQGEOzAmrZc7xdjWphch0hfKTCRKsHn11oWvi4w==
+	bh=4eOVcZPLZPQEREz+iSx7hH3MUj+U6NfTxiVgpg+fcj4=;
+	b=gbNDgj2zQkUCJ0IugVq7BFLQerImbdN6K86T2/SzMUJNFvqsN54C4gL4u5ntAMdF8H58
+	 Vz+D3E9RWtccmsV8b97/MueulJGEmAwmYz4GpMJolCpJRBJDa6EsSTV3MEd7BiPtshPrd
+	 Ler+ghwK8cudy6qzbN1ttkuxHKMlMTMfdqlkz/+NG1zxVkYr1ZHxsOdR4c1TrUrUqRfrp
+	 +9THuAkpkdqHAH3awknCLcmkQxJCiCwJObMIe+WKB2/8sxtbNI2HTIQvSrIg10H8odYfm
+	 NtRKxs1qKch/ap3HsL/PzmVmxAHacxjbosx0pfzjGDeh+fd6aolOrkYH3HKzCrM3RnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oW8u2Ypw;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XqYwXNaN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2361F606A329;
-	Thu, 10 Dec 2026 14:56:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9B83606A31A;
+	Thu, 10 Dec 2026 14:56:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oW8u2Ypw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 37B631F0092B;
-	Thu, 10 Dec 2026 14:56:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XqYwXNaN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03B321F0092B;
+	Thu, 10 Dec 2026 14:56:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914604;
-	bh=OxDs6VJSh14+m93Ho4/AYD7XtxqgmRu26Ymmns3mt3Y=;
+	s=korg; t=1796914607;
+	bh=4eOVcZPLZPQEREz+iSx7hH3MUj+U6NfTxiVgpg+fcj4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oW8u2YpwxdqLpesb3ses7mTJo0Di0QMS+HMiPE3HZhf3N25pfKyOyZC/eCcqdaTJZ
-	 FBCkw/SywmLIAuEKP1EwLEd4da+7TSvA43/TaR9PfKUKJK2P4Ixd2h1CZN9XrAWGQI
-	 4R6SdcS/KoKd99lDQUdC5iJVWCiGnti4xZQ7sHbM=
+	b=XqYwXNaNSAXgFpapLuv6RDWZ8gzZhOZe6sGYhz63JD1qt/hYDGQyXtTIgVlEcVvRy
+	 /ii5qaH0HFQnB1pbnMhylCfWIaBGcQuDShJDFnKCxMlxspKRTS9O4FO5mQXnvmuqfI
+	 VRuPfZdudhO9OzYvYvR+oYnteGQYTq8W64AnybTs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	James Calligeros <jcalligeros99@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
+	James Hilliard <james.hilliard1@gmail.com>,
+	Nicolai Buchwitz <nb@tipi-net.de>,
+	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 327/592] ASoC: tas2770: Configure transmit clock edge when setting DAI format
-Date: Thu, 10 Dec 2026 14:36:38 +0100
-Message-ID: <20261210134040.704743752@linuxfoundation.org>
+Subject: [PATCH 6.12 328/592] net: stmmac: take ownership of saved RX state at poll entry
+Date: Thu, 10 Dec 2026 14:36:39 +0100
+Message-ID: <20261210134040.730779609@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -68,93 +70,247 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: James Calligeros <jcalligeros99@gmail.com>
+From: James Hilliard <james.hilliard1@gmail.com>
 
-[ Upstream commit 72da22e9cc380ecda175983d2a17b4494a4b9d15 ]
+[ Upstream commit 26219e9402c22181f021034f127a8e278d40545f ]
 
-On reset, TAS2770 is configured to transmit on the falling edge
-of the I2S clock. If BCLK is inverted, we are also receiving on the
-falling edge. This can cause data leaving the codec to be corrupted.
-Transmit should happen on the rising edge of the clock when receiving
-on the falling edge, and vice versa.
+When a saved partial packet completes with a poll budget of one, the
+old loop can leave state_saved and state.skb pointing at an skb that
+has already been delivered or freed. The next poll then reuses that
+pointer, causing a use-after-free or double free.
 
-Fix up tas2770_set_fmt to take into account the BLCK polarity and
-always transmit on the correct edge of the clock. This fixes
-corrupted VISENSE data on Apple Silicon platforms at sample rates
-above 48 kHz.
+Take the saved state at poll entry and clear the stored ownership
+immediately. Save it again only if the packet remains incomplete,
+including when the next descriptor is still DMA-owned.
 
-Fixes: 1a476abc723e ("tas2770: add tas2770 smart PA kernel driver")
-Signed-off-by: James Calligeros <jcalligeros99@gmail.com>
-Link: https://patch.msgid.link/20261031-tas2770-sdout-clkedge-v2-1-afeeba781cbb@gmail.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
-[ sashal: Added the missing TDM Configuration Reg4 register defines to tas2770.h, since the tree lacks that block, so the context differs, while the .c change is unchanged. ]
+Track the frame-in-progress flag independently of the status read from
+the next descriptor. The old code keyed the save on the status of the
+last descriptor looked at, so a loop stopped at a DMA-owned descriptor
+(rx status not yet valid) could drop the saved error/length bookkeeping
+in stmmac_rx_zc().
+
+Drop the saved state both when the queue parameters are reset and when
+the ring is destroyed. stmmac_reset_rx_queue() is reached from
+__stmmac_open(), stmmac_xdp_open(), stmmac_resume() and
+stmmac_enable_rx_queue(); without draining it there, a partial frame
+saved before suspend (or before a queue is disabled and re-enabled)
+survives while cur_rx and dirty_rx are rewound to zero. On the resume
+path the ring is only re-armed in place: stmmac_clear_descriptors()
+sets the ownership bits and stmmac_init_dma_engine() restores the tail
+pointer, but the RX buffer addresses are not reprogrammed. The first
+poll would then resume the stale skb against a ring position that no
+longer matches the descriptors it was built from.
+__free_dma_rx_desc_resources() releases it on teardown.
+
+Apply the same state handling to stmmac_rx_zc(), which also leaves
+state_saved set when a saved frame finishes at the budget boundary.
+That path saves only error and length bookkeeping, not an skb pointer.
+
+Fixes: ec222003bd94 ("net: stmmac: Prepare to add Split Header support")
+Fixes: bba2556efad6 ("net: stmmac: Enable RX via AF_XDP zero-copy")
+Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+Reviewed-by: Nicolai Buchwitz <nb@tipi-net.de>
+Co-developed-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+Signed-off-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+Link: https://patch.msgid.link/20261027-stmmac-xdp-fixes-v2-1-10eae8a093a8@oss.qualcomm.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+[ sashal: Dropped the upstream "Remove FCS if needed" pskb_trim block from the tail of stmmac_rx(), since this tree strips FCS earlier and keeps its local if (!skb) { count++; continue; }. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/soc/codecs/tas2770.c |  9 +++++++++
- sound/soc/codecs/tas2770.h | 10 ++++++++++
- 2 files changed, 19 insertions(+)
+ .../net/ethernet/stmicro/stmmac/stmmac_main.c | 68 +++++++++++--------
+ 1 file changed, 41 insertions(+), 27 deletions(-)
 
-diff --git a/sound/soc/codecs/tas2770.c b/sound/soc/codecs/tas2770.c
-index 0931b6109755f..6665b7e473fac 100644
---- a/sound/soc/codecs/tas2770.c
-+++ b/sound/soc/codecs/tas2770.c
-@@ -333,6 +333,7 @@ static int tas2770_set_fmt(struct snd_soc_dai *dai, unsigned int fmt)
- 	struct tas2770_priv *tas2770 =
- 			snd_soc_component_get_drvdata(component);
- 	u8 tdm_rx_start_slot = 0, invert_fpol = 0, fpol_preinv = 0, asi_cfg_1 = 0;
-+	u8 tx_edge;
- 	int ret;
+diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+index 71a0ee249d176..81c98780ac321 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
++++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+@@ -1925,6 +1925,9 @@ static void __free_dma_rx_desc_resources(struct stmmac_priv *priv,
+ 	else
+ 		dma_free_rx_skbufs(priv, dma_conf, queue);
  
- 	switch (fmt & SND_SOC_DAIFMT_CLOCK_PROVIDER_MASK) {
-@@ -349,12 +350,14 @@ static int tas2770_set_fmt(struct snd_soc_dai *dai, unsigned int fmt)
- 		fallthrough;
- 	case SND_SOC_DAIFMT_NB_NF:
- 		asi_cfg_1 |= TAS2770_TDM_CFG_REG1_RX_RSING;
-+		tx_edge = TAS2770_TDM_CFG_REG4_TX_FALING;
- 		break;
- 	case SND_SOC_DAIFMT_IB_IF:
- 		invert_fpol = 1;
- 		fallthrough;
- 	case SND_SOC_DAIFMT_IB_NF:
- 		asi_cfg_1 |= TAS2770_TDM_CFG_REG1_RX_FALING;
-+		tx_edge = TAS2770_TDM_CFG_REG4_TX_RISING;
- 		break;
- 	default:
- 		dev_err(tas2770->dev, "ASI format Inverse is not found\n");
-@@ -367,6 +370,12 @@ static int tas2770_set_fmt(struct snd_soc_dai *dai, unsigned int fmt)
- 	if (ret < 0)
- 		return ret;
++	dev_kfree_skb_any(rx_q->state.skb);
++	rx_q->state.skb = NULL;
++	rx_q->state_saved = false;
+ 	rx_q->buf_alloc_num = 0;
+ 	rx_q->xsk_pool = NULL;
  
-+	ret = snd_soc_component_update_bits(component, TAS2770_TDM_CFG_REG4,
-+					    TAS2770_TDM_CFG_REG4_TX_EDGE,
-+					    tx_edge);
-+	if (ret < 0)
-+		return ret;
+@@ -5294,12 +5297,12 @@ static int stmmac_rx_zc(struct stmmac_priv *priv, int limit, u32 queue)
+ 	unsigned int count = 0, error = 0, len = 0;
+ 	int dirty = stmmac_rx_dirty(priv, queue);
+ 	unsigned int next_entry = rx_q->cur_rx;
++	bool in_progress = rx_q->state_saved;
+ 	u32 rx_errors = 0, rx_dropped = 0;
+ 	unsigned int desc_size;
+ 	struct bpf_prog *prog;
+ 	bool failure = false;
+ 	int xdp_status = 0;
+-	int status = 0;
+ 
+ 	if (netif_msg_rx_status(priv)) {
+ 		void *rx_head;
+@@ -5316,23 +5319,25 @@ static int stmmac_rx_zc(struct stmmac_priv *priv, int limit, u32 queue)
+ 		stmmac_display_ring(priv, rx_head, priv->dma_conf.dma_rx_size, true,
+ 				    rx_q->dma_rx_phy, desc_size);
+ 	}
 +
- 	switch (fmt & SND_SOC_DAIFMT_FORMAT_MASK) {
- 	case SND_SOC_DAIFMT_I2S:
- 		tdm_rx_start_slot = 1;
-diff --git a/sound/soc/codecs/tas2770.h b/sound/soc/codecs/tas2770.h
-index f75f40781ab13..781f6783bf1fa 100644
---- a/sound/soc/codecs/tas2770.h
-+++ b/sound/soc/codecs/tas2770.h
-@@ -67,6 +67,16 @@
- #define TAS2770_TDM_CFG_REG3_RXS_SHIFT 0x4
- #define TAS2770_TDM_CFG_REG3_30_MASK  GENMASK(3, 0)
- #define TAS2770_TDM_CFG_REG3_30_SHIFT 0
-+    /* TDM Configuration Reg4 */
-+#define TAS2770_TDM_CFG_REG4  TAS2770_REG(0X0, 0x0E)
-+#define TAS2770_TDM_CFG_REG4_TX_LSB_CFG BIT(7)
-+#define TAS2770_TDM_CFG_REG4_TX_KEEPER_CFG BIT(6)
-+#define TAS2770_TDM_CFG_REG4_TX_KEEPER BIT(5)
-+#define TAS2770_TDM_CFG_REG4_TX_FILL BIT(4)
-+#define TAS2770_TDM_CFG_REG4_TX_OFFSET_MASK GENMASK(3, 1)
-+#define TAS2770_TDM_CFG_REG4_TX_EDGE	BIT(0)
-+#define TAS2770_TDM_CFG_REG4_TX_RISING	0x0
-+#define TAS2770_TDM_CFG_REG4_TX_FALING	0x1
-     /* TDM Configuration Reg5 */
- #define TAS2770_TDM_CFG_REG5  TAS2770_REG(0X0, 0x0F)
- #define TAS2770_TDM_CFG_REG5_VSNS_MASK  BIT(6)
++	if (rx_q->state_saved) {
++		error = rx_q->state.error;
++		len = rx_q->state.len;
++		rx_q->state_saved = false;
++	}
++
+ 	while (count < limit) {
+ 		struct stmmac_rx_buffer *buf;
+ 		struct stmmac_xdp_buff *ctx;
+ 		unsigned int buf1_len = 0;
+ 		struct dma_desc *np, *p;
+-		int entry;
++		int entry, status;
+ 		int res;
+ 
+-		if (!count && rx_q->state_saved) {
+-			error = rx_q->state.error;
+-			len = rx_q->state.len;
+-		} else {
+-			rx_q->state_saved = false;
++		if (!in_progress) {
+ 			error = 0;
+ 			len = 0;
+ 		}
+-
+ read_again:
+ 		if (count >= limit)
+ 			break;
+@@ -5377,6 +5382,8 @@ static int stmmac_rx_zc(struct stmmac_priv *priv, int limit, u32 queue)
+ 		if (!buf->xdp)
+ 			break;
+ 
++		in_progress = status & rx_not_ls;
++
+ 		if (priv->extend_desc) {
+ 			/* Read the extended status after the own bit */
+ 			dma_rmb();
+@@ -5458,7 +5465,7 @@ static int stmmac_rx_zc(struct stmmac_priv *priv, int limit, u32 queue)
+ 		count++;
+ 	}
+ 
+-	if (status & rx_not_ls) {
++	if (in_progress) {
+ 		rx_q->state_saved = true;
+ 		rx_q->state.error = error;
+ 		rx_q->state.len = len;
+@@ -5500,9 +5507,10 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
+ 	struct stmmac_rx_queue *rx_q = &priv->dma_conf.rx_queue[queue];
+ 	struct stmmac_channel *ch = &priv->channel[queue];
+ 	unsigned int count = 0, error = 0, len = 0;
+-	int status = 0, coe = priv->hw->rx_csum;
+ 	unsigned int next_entry = rx_q->cur_rx;
++	bool in_progress = rx_q->state_saved;
+ 	enum dma_data_direction dma_dir;
++	int coe = priv->hw->rx_csum;
+ 	unsigned int desc_size;
+ 	struct sk_buff *skb = NULL;
+ 	struct stmmac_xdp_buff ctx;
+@@ -5527,25 +5535,28 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
+ 		stmmac_display_ring(priv, rx_head, priv->dma_conf.dma_rx_size, true,
+ 				    rx_q->dma_rx_phy, desc_size);
+ 	}
++
++	if (rx_q->state_saved) {
++		skb = rx_q->state.skb;
++		error = rx_q->state.error;
++		len = rx_q->state.len;
++		rx_q->state.skb = NULL;
++		rx_q->state_saved = false;
++	}
++
+ 	while (count < limit) {
+ 		unsigned int buf1_len = 0, buf2_len = 0;
+ 		enum pkt_hash_types hash_type;
+ 		struct stmmac_rx_buffer *buf;
+ 		struct dma_desc *np, *p;
+-		int entry;
++		int entry, status;
+ 		u32 hash;
+ 
+-		if (!count && rx_q->state_saved) {
+-			skb = rx_q->state.skb;
+-			error = rx_q->state.error;
+-			len = rx_q->state.len;
+-		} else {
+-			rx_q->state_saved = false;
++		if (!in_progress) {
+ 			skb = NULL;
+ 			error = 0;
+ 			len = 0;
+ 		}
+-
+ read_again:
+ 		if (count >= limit)
+ 			break;
+@@ -5580,6 +5591,8 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
+ 
+ 		prefetch(np);
+ 
++		in_progress = status & rx_not_ls;
++
+ 		if (priv->extend_desc) {
+ 			/* Read the extended status after the own bit */
+ 			dma_rmb();
+@@ -5598,11 +5611,10 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
+ 
+ 		if (unlikely(error && (status & rx_not_ls)))
+ 			goto read_again;
++
+ 		if (unlikely(error)) {
+ 			dev_kfree_skb(skb);
+-			skb = NULL;
+-			count++;
+-			continue;
++			goto next;
+ 		}
+ 
+ 		/* Buffer is good. Go on. */
+@@ -5677,9 +5689,7 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
+ 						      STMMAC_XDP_REDIRECT)) {
+ 					xdp_status |= xdp_res;
+ 					buf->page = NULL;
+-					skb = NULL;
+-					count++;
+-					continue;
++					goto next;
+ 				}
+ 			}
+ 		}
+@@ -5758,14 +5768,15 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
+ 
+ 		skb_record_rx_queue(skb, queue);
+ 		napi_gro_receive(&ch->rx_napi, skb);
+-		skb = NULL;
+-
+ 		rx_packets++;
+ 		rx_bytes += len;
++next:
++		in_progress = false;
++		skb = NULL;
+ 		count++;
+ 	}
+ 
+-	if (status & rx_not_ls || skb) {
++	if (in_progress || skb) {
+ 		rx_q->state_saved = true;
+ 		rx_q->state.skb = skb;
+ 		rx_q->state.error = error;
+@@ -8053,6 +8064,9 @@ static void stmmac_reset_rx_queue(struct stmmac_priv *priv, u32 queue)
+ {
+ 	struct stmmac_rx_queue *rx_q = &priv->dma_conf.rx_queue[queue];
+ 
++	dev_kfree_skb_any(rx_q->state.skb);
++	rx_q->state.skb = NULL;
++	rx_q->state_saved = false;
+ 	rx_q->cur_rx = 0;
+ 	rx_q->dirty_rx = 0;
+ }
 -- 
 2.53.0
 
