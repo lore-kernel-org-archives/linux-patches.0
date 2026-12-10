@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916196;
-	b=bJMLsxTUpRXRKD43VmRetiReBkGpHlPWDDcE5tQVw3fjX9Katpt3CG+gCi6yxDIgofPF
-	 rlME4zaQqid2kLhyfrGweI/Joqsns4pfV6b2jGcCG8ktmyDaccoP0XmOc3MGaPhRmnjnI
-	 2EL+5de5TyjvuH2fAwPW/yjd7Lo5zcq3plFq4FAzX6UF6+lhjJP7PQ+BtzhbrEYJtE2Mf
-	 VRdatZMDK5AXoMsznLV8RLXdl5n5OePZl9SF3fDd5Qrk3fTidpuhwSONarOeE5X0uJMLu
-	 gYNjdIKPvXnlsm8WTpyEgwIzAEVKpFYb+MEkotjyE/VGNRBaM/m1jQgJtEKfw9KTNwA==
+	t=1796916199;
+	b=tFW2ecpvAAQJtevatIW2SqPaloI1GKO3jiYFvttLfAFYMEBDYRt2g4FosXiNaZraay22
+	 fJ+wnERRcMacPXhBR1d5F7DhgeMSGn7GZPCVXUFW38MRZxZ8Ib84rPimZkPTcrt5rfg5f
+	 Lprw+GSThVHpUEXoqgJFfCqpUL20cNuuvs2SAMvWloCRWyRuTQo448bx9xQG+fp65OneA
+	 ROxq+qDIT/PQz506urLZGW8xVNObaK9OxZZXQzpwkUncAtW4EPAmpoMC4B44w5ucBvCCH
+	 1VqN1uBqTmF88kHY/VXgRGwrtxwFg7VzKGYh+J8VWggCf+P1d8GWmzvvpD4Hpvfz1pg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916196;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916199;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=qbT1yBqVU4z12hc2xXul7M/Qr0LtyfTIutDvlW5INps=;
-	b=P7jUCaanIRM1dXKhr8kEKZbG4SCYS6F3TUgN8CuEUy1W0FNcawrAL7N4aeAjSQ165sJx
-	 sSJFr1cg4tRG88m0kEayKE+g+eKFVUfsq3/zQ/NX3lcw0iG0R9eAeZ2az5pjQ60BbwpO/
-	 XFnxcABJYEaqDV2MLtkrri8DXjTekzZq4IFbQN8REGpF6wHoUamuW4Fu3vmdC1KjkBG0k
-	 UgBT2rfYj/BOLIj89qJOlkkSgU4HSu7UlNEzuKJ901zcKcjqDaX7HCevWflQgWLP6bsnQ
-	 H2nNlrz2mA1b4OwTvAaSiFGDYoAYwyCX1nJp4tihbdAmOMx0gKc1uitdHoENn2M9cIQ==
+	bh=yTk98c+wQk3SLCCBkKY/votBzpeQUq1tJRchMB5xoYY=;
+	b=PjNrFZD9FzO+swN6eP1M5IbjdZ8LniUm3hyHMUe9rhyX1caMM+1m33+ZrCnV4yGHhUDY
+	 oJGNeo+ZAQSgLM71FcJkGtxf5IIvDaFzHF0xJkz+xKINU0mCqTf389V4Sz22kerhAWjNH
+	 JXKFFpPjlGhr1L65sF1PQjbW6FML2vjU/CSkDyJgIX1H6XXqYOMNqOQjlJI46wjJVsl0s
+	 uvSL2lmqPD3p6trlfiz/OsdBUAXVjFjA5xckxtqM/a9K/xqzFsgPd09IHulqK59ZJpx4P
+	 zGwXs72umXzj9o3x0LKtQq0DsJkb67aldOvPl9e5VfGYWXepzIBkDYejHhAAFs2FBdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IOQTdi6v;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hXrxJHdV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4ECBC606A31A;
-	Thu, 10 Dec 2026 15:23:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E1B6606A31D;
+	Thu, 10 Dec 2026 15:23:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IOQTdi6v
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1F6D1F0092B;
-	Thu, 10 Dec 2026 15:23:15 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hXrxJHdV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9267E1F0092B;
+	Thu, 10 Dec 2026 15:23:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916196;
-	bh=qbT1yBqVU4z12hc2xXul7M/Qr0LtyfTIutDvlW5INps=;
+	s=korg; t=1796916199;
+	bh=yTk98c+wQk3SLCCBkKY/votBzpeQUq1tJRchMB5xoYY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IOQTdi6vsYcKZAU+ttPFl/iNwvwFj+hwAWu24vgifuHOb6LMauXzTr0x+9kT9DNp2
-	 +PWNABiq3MSX17vxB8O6ISPiUqBrzdDI9GatLONiCPkKGlncR6yDzBDC9x4rBz271E
-	 9jybIY8AMDyoXEbSLjOW1CFQ4JZNWzCpdJOmEQnU=
+	b=hXrxJHdV8p2v0jWl1o7shcJh/GabaS3CFfC8o5/DjK4hiC8ejH7eeu+Si8euRfCZV
+	 AtE69TqVLS/L4vXNlSUlgW83dSAEnV4GCBgPGUpFhja2+a9527g25VUIqBy7R8OVnA
+	 EaP7JMLM2d2pq3GWfX1aCOEhtu0OQUOrdfQPYCMk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -45,9 +45,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Johannes Thumshirn <johannes.thumshirn@wdc.com>,
 	David Sterba <dsterba@suse.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 293/502] btrfs: zoned: only change active zone counter on successful (de)activation
-Date: Thu, 10 Dec 2026 14:37:21 +0100
-Message-ID: <20261210134030.938443984@linuxfoundation.org>
+Subject: [PATCH 6.6 294/502] btrfs: zoned: fix possible UAF in wait_eb_writebacks()
+Date: Thu, 10 Dec 2026 14:37:22 +0100
+Message-ID: <20261210134030.968595567@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -71,126 +71,55 @@ Content-Transfer-Encoding: 8bit
 
 From: Johannes Thumshirn <johannes.thumshirn@wdc.com>
 
-[ Upstream commit 5e79f39fbeea78703ac389c67a810406fa09bc94 ]
+[ Upstream commit 8ca411c7ad2c02ae65ae208a3f7483d6e0159c4f ]
 
-btrfs_zone_activate() unconditionally decrements the reserved_active_zones
-counter regardless if btrfs_dev_set_active_zone() fails to set the zone
-active, i.e. because it raced with another call that already set the bit
-in the bitmask, or not.
+wait_eb_writebacks() iterates the fs_info->buffer_tree xarray and waits
+for the writeback of these extent-buffers. Waiting for writeback needs
+to be done without the rcu_read_lock() held (because it can sleep) and
+thus the loop drops the rcu_read_lock() before calling into
+wait_on_extent_buffer_writeback(). But extent_buffers are freed through
+RCU, so if btrfs_release_extent_buffer_rcu() is scheduled while we're
+still waiting on the writeback, the extent_buffer will be freed causing
+a use-after-free.
 
-This can lead to a double decrement of the counter in case the bit has
-already been set.
+Similar to what is done in find_extent_buffer_nolock(), get a reference
+to the extent_buffer before calling into
+wait_on_extent_buffer_writeback() so a successful writeback does not
+free the extent_buffer while we still have a reference to it.
 
-Only decrement the counter *iff* btrfs_dev_set_active_zone() successfully
-marked the zone in the bitmap.
-
-Mirror this behaviour when clearing the bit again.
-
-Fixes: a7e1ac7bdc5a ("btrfs: zoned: reserve zones for an active metadata/system block group")
+Fixes: 2dd7e7bc0282 ("btrfs: zoned: wait for extent buffer IOs before finishing a zone")
 Reviewed-by: Daniel Vacek <neelx@suse.com>
 Signed-off-by: Johannes Thumshirn <johannes.thumshirn@wdc.com>
 Signed-off-by: David Sterba <dsterba@suse.com>
-[ sashal: Applied the call_zone_finish() changes inside the existing per-stripe loop in do_zone_finish(). ]
+[ sashal: Adapted the XArray walk to the existing radix-tree loop using atomic_inc_not_zero() on the buffer's atomic_t reference count. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/btrfs/zoned.c | 26 ++++++++++++++++++--------
- 1 file changed, 18 insertions(+), 8 deletions(-)
+ fs/btrfs/zoned.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/fs/btrfs/zoned.c b/fs/btrfs/zoned.c
-index a8eab4a60027b..7aaa14751108e 100644
+index 7aaa14751108e..26bc1da6e4ed6 100644
 --- a/fs/btrfs/zoned.c
 +++ b/fs/btrfs/zoned.c
-@@ -1109,11 +1109,13 @@ u64 btrfs_find_allocatable_zones(struct btrfs_device *device, u64 hole_start,
- 	return pos;
- }
- 
--static bool btrfs_dev_set_active_zone(struct btrfs_device *device, u64 pos)
-+static bool btrfs_dev_set_active_zone(struct btrfs_device *device, u64 pos, bool *new)
- {
- 	struct btrfs_zoned_device_info *zone_info = device->zone_info;
- 	unsigned int zno = (pos >> zone_info->zone_size_shift);
- 
-+	*new = false;
-+
- 	/* We can use any number of zones */
- 	if (zone_info->max_active_zones == 0)
- 		return true;
-@@ -1125,23 +1127,29 @@ static bool btrfs_dev_set_active_zone(struct btrfs_device *device, u64 pos)
- 		if (test_and_set_bit(zno, zone_info->active_zones)) {
- 			/* Someone already set the bit */
- 			atomic_inc(&zone_info->active_zones_left);
-+		} else {
-+			*new = true;
- 		}
- 	}
- 
- 	return true;
- }
- 
--static void btrfs_dev_clear_active_zone(struct btrfs_device *device, u64 pos)
-+static bool btrfs_dev_clear_active_zone(struct btrfs_device *device, u64 pos)
- {
- 	struct btrfs_zoned_device_info *zone_info = device->zone_info;
- 	unsigned int zno = (pos >> zone_info->zone_size_shift);
- 
- 	/* We can use any number of zones */
- 	if (zone_info->max_active_zones == 0)
--		return;
-+		return false;
- 
--	if (test_and_clear_bit(zno, zone_info->active_zones))
-+	if (test_and_clear_bit(zno, zone_info->active_zones)) {
- 		atomic_inc(&zone_info->active_zones_left);
-+		return true;
-+	}
-+
-+	return false;
- }
- 
- int btrfs_reset_device_zone(struct btrfs_device *device, u64 physical,
-@@ -1993,6 +2001,7 @@ bool btrfs_zone_activate(struct btrfs_block_group *block_group)
- 	u64 physical;
- 	const bool is_data = (block_group->flags & BTRFS_BLOCK_GROUP_DATA);
- 	bool ret;
-+	bool new;
- 	int i;
- 
- 	if (!btrfs_is_zoned(block_group->fs_info))
-@@ -2044,12 +2053,12 @@ bool btrfs_zone_activate(struct btrfs_block_group *block_group)
- 			goto out_unlock;
- 		}
- 
--		if (!btrfs_dev_set_active_zone(device, physical)) {
-+		if (!btrfs_dev_set_active_zone(device, physical, &new)) {
- 			/* Cannot activate the zone */
- 			ret = false;
- 			goto out_unlock;
- 		}
--		if (!is_data)
-+		if (!is_data && new)
- 			zinfo->reserved_active_zones--;
- 	}
- 
-@@ -2188,6 +2197,7 @@ static int do_zone_finish(struct btrfs_block_group *block_group, bool fully_writ
- 		struct btrfs_device *device = map->stripes[i].dev;
- 		const u64 physical = map->stripes[i].physical;
- 		struct btrfs_zoned_device_info *zinfo = device->zone_info;
-+		bool cleared;
- 
- 		if (!device->bdev)
+@@ -2102,10 +2102,18 @@ static void wait_eb_writebacks(struct btrfs_block_group *block_group)
  			continue;
-@@ -2203,9 +2213,9 @@ static int do_zone_finish(struct btrfs_block_group *block_group, bool fully_writ
- 		if (ret)
+ 		if (eb->start >= end)
  			break;
++		/*
++		 * Skip if we can't get the refcount for the extent buffer,
++		 * i.e. because it was already written back. Otherwise an eb
++		 * disappearing underneath us can cause a use-after-free.
++		 */
++		if (!atomic_inc_not_zero(&eb->refs))
++			continue;
  
--		if (!(block_group->flags & BTRFS_BLOCK_GROUP_DATA))
-+		cleared = btrfs_dev_clear_active_zone(device, physical);
-+		if (!(block_group->flags & BTRFS_BLOCK_GROUP_DATA) && cleared)
- 			zinfo->reserved_active_zones++;
--		btrfs_dev_clear_active_zone(device, physical);
+ 		slot = radix_tree_iter_resume(slot, &iter);
+ 		rcu_read_unlock();
+ 		wait_on_extent_buffer_writeback(eb);
++		free_extent_buffer(eb);
+ 		rcu_read_lock();
  	}
- 
- 	if (!ret && !fully_written)
+ 	rcu_read_unlock();
 -- 
 2.53.0
 
