@@ -1,51 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913167;
-	b=ZNdB959M9zNEjAkuuIAMAJHjUKJl+UlxE7qk3eUs+6y/zVYRu1kI/+LO5cpXPd0LKs0m
-	 aLEhlNiHvEcWTEfJSAAJdb5ZeHscb4i0dMag0zelMtbKbnlhKEN7NmGONZO/EcW0iKSAP
-	 LXvnA6jbTK2uimU9EFzJXzGnBsJye3xHsuBlRJP4l0ow0rnKbHdfXDRBUaR+mjR7GqtQc
-	 IzESXXlLUpasdvXqJJHRTLTWbwQPRTxqEW/zWvrI9FNQWW7nsP9Gsa0u/Zh+3oRCkZnBu
-	 lcaUqEg67eDhV27Jv59OTiEmrqR89yjen/wzMBZ8uhNzXrQ0DU8qOEXZXnY+f3CqI0w==
+	t=1796913169;
+	b=2gCh8otcjaZJmUPh6bLGAy4hExFgU4c+7zFg4FBlaLKVi80UJXMCuwe/R51XMJ5RZvrM
+	 Ze6TpGPTdcy8b3kWmAD36Qh2IgSapiCuilFsGf1Ex2Ki4Bf13bwOyzO4orT7qu/N/SLKl
+	 PMFtmwUr3UBsBe0trslA/f6YlriLHAX0IPlL5ViS0Ljc13Vkp3JCCs8fD8e7RuNyYWW4t
+	 gGbdJd4bZhs0jh6CRl1FnSMzLRiLEeNe2t8dV85knxX945DP0mSRbTq0pp4Wwhk8ACgjX
+	 LND5Y7sBqpWJpmQ8lbBaf8ZREXKY0l5N7HoT94JHGIeNfbBt2vPkdQrMZv6rGEYc4Ow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913167;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913169;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=QkYHcCMDjE+PE+s2SnV1DDkP581jJ6TiN83sdYLp1dI=;
-	b=ptstKSXBj21DIjvlehzqxb5vY5VNGORyfqbOfRuTsAT7aM14fOkB8hgMbc16Gz9oRdr0
-	 7td8e4+zSv8b5gSdoBkY0OWEVdU2GV3+Tvvai9GwZMClYnlHPUYAf+3ngaALjutt/DEQt
-	 Ow2mJ5LbNnl/Aa2GdIYV6uHP+D4+QHyyqmewqh0rzrs2diGz1mKu+KYXgCyUj6trouaFc
-	 Y9WtKJViexGDuH1HfnJeGup1Eu0P/VFXoMwAcNN34BeT+eGXLMD7s+vYta6nUmwmhsue+
-	 ImjZL0kGje13AZfMDgITiASnpGW6AUyy6q0Tl3dQ00f5C3BxUcUYLcM2FHNGFsSkBWg==
+	bh=fWA3ucxHOsxqW8tmUREkriEGSKRvx9U2olDgZzYFZAU=;
+	b=AQZzdaXo5kuYNnSDw9HGBr7lr/+3kGZ69HqUJtfsQxxdAhu+Vg6SMKl2/Iw93iH5KIpz
+	 82Pz0VbYDvU8Wuy6NtGuJqd8qlS7u/mueUfzVLT+lbYtEZKlNaAhzWnh8AeqKWKgDiCtq
+	 qfxTHWSDEL5aAMZ/Cl6+FyIA4Eb11ZqR+Jnufd/CkT1Zi1F0bH8N4PNkzdBF+I5KmpyBD
+	 AfgLEGI6A9fjHwhDOIJWR2fbApZ6WSPci/Z8BdbIFXz2dUjuDK7ZE7NWiy108nWKM19XZ
+	 p2ozzgRWkLWxAahEILtCJ8/kohZt+fQ5LNMfS3LY9RVLXvBF7YyhVuuXB0PU7PCCbQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KMmmuBCe;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NeoDmtJr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F12AD606A31D;
-	Thu, 10 Dec 2026 14:32:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5831606A31A;
+	Thu, 10 Dec 2026 14:32:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KMmmuBCe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5073E1F0092B;
-	Thu, 10 Dec 2026 14:32:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NeoDmtJr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 14B671F00936;
+	Thu, 10 Dec 2026 14:32:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913166;
-	bh=QkYHcCMDjE+PE+s2SnV1DDkP581jJ6TiN83sdYLp1dI=;
+	s=korg; t=1796913169;
+	bh=fWA3ucxHOsxqW8tmUREkriEGSKRvx9U2olDgZzYFZAU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KMmmuBCejTTOISWkLFcwiWzJh3H7sE1yHjZxvqduq7uFK4OJDky7wEXrHP4zgkrfl
-	 OKpUGp77dmvKf8iN40XwAhgltZyitZONq6ZoeM2dnSuqBvX8MYWQ82Dts10qQOGLw2
-	 CChnSafg/CiAf7eunzqf/b9atGs2jNFi+YwXayMk=
+	b=NeoDmtJrIUexaEOmVseGZ3dGh5rMbou52Ks9Q2oIuGs35EZD525N44uHANuqM20P9
+	 Ybpg41b0gIOwEZ/Ers8slGNUY6MwMkGKskX8pNWwmbhNeHLSTQ8awig8aGVcweCdK1
+	 xE6/X2WSPoEOFVO4xfnWw0xJ3SLdxQhoOyOuMsug=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alexei Starovoitov <ast@kernel.org>,
+	Felipe Pereira Stival <v0idpwn@gmail.com>,
+	Simon Horman <horms@kernel.org>,
+	Sabrina Dubroca <sd@queasysnail.net>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 417/588] bpf: Check the type of R0 at the exit of a struct_ops program
-Date: Thu, 10 Dec 2026 14:38:09 +0100
-Message-ID: <20261210134042.566756534@linuxfoundation.org>
+Subject: [PATCH 6.18 418/588] tls: dont hide a queued KeyUpdate from poll()
+Date: Thu, 10 Dec 2026 14:38:10 +0100
+Message-ID: <20261210134042.589343808@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -67,38 +70,78 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Alexei Starovoitov <ast@kernel.org>
+From: Felipe Pereira Stival <v0idpwn@gmail.com>
 
-[ Upstream commit 65e362827a6edf078ef8f5d34fbaea2ccb6b7879 ]
+[ Upstream commit 285ca329ad4bfc32d0f383340c40a40c8157ac7c ]
 
-check_return_code() takes reg->btf for valid when it is not NULL. The
-field is in a union, so for other types of registers it holds something
-else, and the verifier follows that as a struct btf.
+When application data and a KeyUpdate are both queued, the recv() for
+the data can also decrypt the KeyUpdate. That makes a rekey pending,
+and the KeyUpdate is left on rx_list because its record type differs.
+tls_sk_poll() reports no read events while a rekey is pending, so the
+socket doesn't poll readable although a recvmsg() would return the
+KeyUpdate. A reader that waits for a read event before each recv()
+never reads it, never provides the new key and receives nothing more.
 
-Look at it only when the register is PTR_TO_BTF_ID.
+Report read events for records on rx_list while a rekey is pending,
+since they are already decrypted. Keep ignoring the records still in
+the strparser, so once the KeyUpdate has been read there are no read
+events until the new key is provided, as before. Update the
+documentation to say so.
 
-Fixes: 8d9f547f74c7 ("bpf: Allow struct_ops prog to return referenced kptr")
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261125032938.670542-48-alexei.starovoitov@gmail.com
+Found with a level-triggered epoll reader that does one recv() per
+read event. Without this patch it gets the data and then no read event
+for the KeyUpdate; with it, the KeyUpdate is reported and the rekey
+completes.
+
+Fixes: 47069594e67e ("tls: implement rekey for TLS1.3")
+Signed-off-by: Felipe Pereira Stival <v0idpwn@gmail.com>
+Reviewed-by: Simon Horman <horms@kernel.org>
+Reviewed-by: Sabrina Dubroca <sd@queasysnail.net>
+Link: https://patch.msgid.link/20261118-v0idpwn-tls-poll-parked-keyupdate-v1-1-8e25101e7be6@gmail.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+[ sashal: adapted tls_sk_poll() hunk to keep the existing psock queue check alongside the strparser check, since the context here includes psock handling that upstream's lacks. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/bpf/verifier.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ Documentation/networking/tls.rst | 7 ++++---
+ net/tls/tls_main.c               | 7 +++----
+ 2 files changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-index 38a178ae2211b..a7fef5fec5ecb 100644
---- a/kernel/bpf/verifier.c
-+++ b/kernel/bpf/verifier.c
-@@ -17806,7 +17806,8 @@ static int check_return_code(struct bpf_verifier_env *env, int regno, const char
- 		 * matches the operator's return type and is in its unmodified
- 		 * form. A scalar zero (i.e., a null pointer) is also allowed.
- 		 */
--		reg_type = reg->btf ? btf_type_by_id(reg->btf, reg->btf_id) : NULL;
-+		reg_type = base_type(reg->type) == PTR_TO_BTF_ID ?
-+			   btf_type_by_id(reg->btf, reg->btf_id) : NULL;
- 		ret_type = btf_type_resolve_ptr(prog->aux->attach_btf,
- 						prog->aux->attach_func_proto->type,
- 						NULL);
+diff --git a/Documentation/networking/tls.rst b/Documentation/networking/tls.rst
+index 36cc7afc2527d..12478b37aeef4 100644
+--- a/Documentation/networking/tls.rst
++++ b/Documentation/networking/tls.rst
+@@ -215,9 +215,10 @@ To prevent attempting to decrypt incoming records using the wrong key,
+ decryption will be paused when a KeyUpdate message is received by the
+ kernel, until the new key has been provided using the TLS_RX socket
+ option. Any read occurring after the KeyUpdate has been read and
+-before the new key is provided will fail with EKEYEXPIRED. poll() will
+-not report any read events from the socket until the new key is
+-provided. There is no pausing on the transmit side.
++before the new key is provided will fail with EKEYEXPIRED. Once the
++KeyUpdate has been read, poll() will not report any read events from
++the socket until the new key is provided. There is no pausing on the
++transmit side.
+ 
+ Userspace should make sure that the crypto_info provided has been set
+ properly. In particular, the kernel will not check for key/nonce
+diff --git a/net/tls/tls_main.c b/net/tls/tls_main.c
+index cdbf43e2556a3..7799ecafcf545 100644
+--- a/net/tls/tls_main.c
++++ b/net/tls/tls_main.c
+@@ -420,10 +420,9 @@ static __poll_t tls_sk_poll(struct file *file, struct socket *sock,
+ 	ctx = tls_sw_ctx_rx(tls_ctx);
+ 	psock = sk_psock_get(sk);
+ 
+-	if ((skb_queue_empty_lockless(&ctx->rx_list) &&
+-	     !tls_strp_msg_ready(ctx) &&
+-	     sk_psock_queue_empty(psock)) ||
+-	    READ_ONCE(ctx->key_update_pending))
++	if (skb_queue_empty_lockless(&ctx->rx_list) &&
++	    ((!tls_strp_msg_ready(ctx) && sk_psock_queue_empty(psock)) ||
++	     READ_ONCE(ctx->key_update_pending)))
+ 		mask &= ~(EPOLLIN | EPOLLRDNORM);
+ 
+ 	if (psock)
 -- 
 2.53.0
 
