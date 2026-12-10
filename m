@@ -1,60 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.128.211.58
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916296;
-	b=10euAYM21nHUGAzCU0wJ4dxu4IH5l7Be7fQSMZ2NSWRxoeZXfXCK6oBkrlbxB3mkxkxD
-	 KsMJl+isPhz9wgYhiNFBhgzHaxOKJDdFds+gTNQs4ur9bdA6wqYURuIk6xJLhvYTCJWzd
-	 N87C4+2ZpuDr+GX4gdbTUA859N43ZQYwgwMhhhde5C9Ih51yB0EDvkLwIDIBThN2YcAFi
-	 oZDxrm3RUGtpbAtJxDhty6eRCi+Lm/j5+mlQ/wVZsq0sYQq12/X+fHzWiddC7KoIzc/5E
-	 4pC+ty1jn0rdgGKJaKzeRf1GIa3+LAkywzBsuO2WT8WuNaAFXsb+A//FA0Le6AjCgsQ==
+	t=1796916297;
+	b=ngpFj9g1HsXQnuSbh9kGxu1FfH2Qwsdo5W+xk41tz5agvTgXsuucHvnwrsIcKJslkPai
+	 SgnbiTkPj/ZigfIiuOD0pyTWjjEzNJsPisBrjnH28+8EPHSKSVM/jYPEZBbJ9WUerktKg
+	 LVfkCp+/DAnE33RV4wQ8Y0PKHtcOJxrGsNcXpKiD4PVHfCI1RoipAL/nQqjp90kCbbzqY
+	 iMQWSXvXzW6DCkWSry/jTVojeDMYXMIM412Wboy5/HP4vGgdgV+zD/wzYZklSPy97jbag
+	 5rDJWqE9bfoktNzGg5xWPOgTSqBqEyr2kdftdbeRXD8V54xoyyzsUd2Izo6WCHhaKsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916296;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=cugYReDg/vpjxmzDeUTT5IqadzQpqdDT824cT5yTSuI=;
-	b=cZow/TyJgFrJwgn93q1xKzsCANxzXbCiyddBAwLoK3WMx4s53rMl/nkLNTzC4ncXT1pX
-	 aKAOYdKZ77SQNChowsw9TY+Ekdtusq975DopQzseWfKP1zUE/0OkLB2BHV8/uYGSSP1Wx
-	 QBFGNQNarsBfr0eFezAkJniBnf4li1ywvN6hf8vdZaGrR8j9GIbXVAUTnzgFZh6WkylqD
-	 64DuvsP2qnqTTLpcy0r3BeJwzNLOI4OvAURdc23PaC1rYgKlhCC4WcaTp2fjLZkegO5qD
-	 htli29BNC1cShhEKR5NY1ftWhN2gPzTc4KstSw+spewYjwhyoC/34qf5nvCNpmhvygQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916297;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=TnPAWA0DCN6vUtSsMPqYBZl63Ri5yseJxjBno0NG9Ro=;
+	b=3zPZRPr/b8zfFB3gphSX+5F5iCTCbpRcS4leh5l0PFANFuRCNAShmuxSIfApjrlyzmQO
+	 H7NwU5NcVZTyeiT3cKRN06HcOR1Z8skeT47Tmv654opiw85ktSIQ4E8KRBLoug4HSwJQj
+	 RE+cHR7VhdFRZCvAHYnoCFT9E8jLxmAg2hXYJWL3mrqtjL/sVTq3yxTMzHIPl+4yxsL1H
+	 50zTi64FX6/uAivkTnnty7Kf/soz8vbioZZBn0LDmxO+VDG+4eyT6nl44nVhdu1St2quZ
+	 3jyr8/ZimiDrltoj7B0PvmDc/XUwmcHvYaHg1pqkDwkajkpR8MKIlPoKX85iTnCUDiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=K4raiRzv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=librecast.net;
+	spf=pass smtp.mailfrom=librecast.net;
+	dkim=pass header.d=librecast.net header.i=@librecast.net header.a=rsa-sha256 header.s=2026110900 header.b="lpoEV/IC";
+	arc=none smtp.remote-ip=185.128.211.58
+Received: from bregans-1.gladserv.net (bregans-1.gladserv.net [185.128.211.58])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6440E606A325;
-	Thu, 10 Dec 2026 15:24:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E242606A325;
+	Thu, 10 Dec 2026 15:24:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E242606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=librecast.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=librecast.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=K4raiRzv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 69EFC1F00A11;
-	Thu, 10 Dec 2026 15:24:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916296;
-	bh=cugYReDg/vpjxmzDeUTT5IqadzQpqdDT824cT5yTSuI=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=K4raiRzvxexfdGomlLtdovu1Rxj76KIlAkDuUgCSbvXeTLI9VdU3WonsCYklNVPb+
-	 h2HXYT2kE+FMQL8GiVcclPkE8O8YnIeJv3a/to+HdlYDR23f+WnMxsFRatSf3aRepZ
-	 VfCOEAZPDOykkbJBkhXwJ8nCnAqbAnYGE8tmfjA8=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	dkim=pass (2048-bit key, unprotected) header.d=librecast.net header.i=@librecast.net header.a=rsa-sha256 header.s=2026110900 header.b=lpoEV/IC
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=librecast.net; s=2026110900; h=Content-Transfer-Encoding:Content-Type:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=TnPAWA0DCN6vUtSsMPqYBZl63Ri5yseJxjBno0NG9Ro=; t=1796916297; x=1797780297; 
+	b=lpoEV/ICL+WCfu76Wv4mZL4H2Vce7qg/9sLXVDocWj9yLV+++jK0wm92uCmZZ98xi55dQDG8n0/
+	+uBWRxyr1RXIWATikB6X6F2BPoG5qmrn34EjXX9IMwrqBR3K1f0ruEZmZA53+qk0un24XbbCehnut
+	NG1ZBhwRtuP3hJcXbUR/ukYEkJyK05ICol8AMpNnAHiJ9el7PDUBB6Tg6UpByINr3ApLWxRsCV2ca
+	J378deZoEwOM1q6WBnEfyS5Q4sLfS329RFyN+IXe4v7Cv6mJ2qurgaOuZhTFWIAk8bGaD2/369iFR
+	4JPS0qh062c4w2nXYKTkpN9iVJJKMohMEZZQ==;
+From: Brett A C Sheffield <bacs@librecast.net>
+To: gregkh@linuxfoundation.org
+Cc: stable@vger.kernel.org,
 	patches@lists.linux.dev,
-	Kyle Zeng <kylebot@openai.com>,
-	Chris Mason <mason@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 310/502] net: skbuff: uncharge trimmed zerocopy frags on error
-Date: Thu, 10 Dec 2026 14:37:38 +0100
-Message-ID: <20261210134031.400098858@linuxfoundation.org>
+	linux-kernel@vger.kernel.org,
+	torvalds@linux-foundation.org,
+	akpm@linux-foundation.org,
+	linux@roeck-us.net,
+	shuah@kernel.org,
+	patches@kernelci.org,
+	lkft-triage@lists.linaro.org,
+	pavel@nabladev.com,
+	jonathanh@nvidia.com,
+	f.fainelli@gmail.com,
+	sudipm.mukherjee@gmail.com,
+	rwarsow@gmx.de,
+	conor@kernel.org,
+	hargar@microsoft.com,
+	broonie@kernel.org,
+	achill@achill.org,
+	sr@sladewatkins.com
+Subject: Re: [PATCH 6.18 000/588] 6.18.68-rc1 review
+Date: Thu, 10 Dec 2026 15:24:41 +0000
+Message-ID: <20261210152451.50026-1-bacs@librecast.net>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
-References: <20261210134023.102649807@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
+References: <20261210134031.977578958@linuxfoundation.org>
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -64,82 +81,40 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=8bit
 Content-Transfer-Encoding: 8bit
 
-6.6-stable review patch.  If anyone has any objections, please let me know.
+Build failure:
 
-------------------
-
-From: Chris Mason <mason@kernel.org>
-
-[ Upstream commit 8b67debdfbf6b370312ebec5c9e0a1c39b5c7733 ]
-
-__zerocopy_sg_from_iter() accounts for the frags that it adds even when
-it returns an error: it adds the growth of skb->truesize to
-sk_wmem_queued and, unless the skb is pure zerocopy, charges it to the
-socket.
-
-On error, skb_zerocopy_iter_stream() cannot free the skb, as it may hold
-data from an earlier send. It trims the new frags, but leaves
-skb->truesize and their accounting in place.
-
-Repeated failed sends to the same skb accumulate this stale accounting.
-This can inflate TCP memory accounting past tcp_mem, and can wrap
-skb->truesize, leading to a use-after-free of the socket.
-
-Undo the accounting after the trim. If the trim fails, the frags and
-their accounting remain. The trim only fails if the skb is cloned,
-which is not expected for the unsent skb at the TCP write queue tail.
-
-The issue was found by an LLM.
-
-Fixes: 52267790ef52 ("sock: add MSG_ZEROCOPY")
-Reported-by: Kyle Zeng <kylebot@openai.com>
-Signed-off-by: Chris Mason <mason@kernel.org>
-[willemb: revised commit message]
-Signed-off-by: Willem de Bruijn <willemb@google.com>
-Link: https://patch.msgid.link/20261105223512.3647504-1-willemdebruijn.kernel@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ sashal: Adjusted the patch context in skb_zerocopy_iter_stream() for the older zerocopy buffer check and the missing device-memory binding argument. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- net/core/skbuff.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
-
-diff --git a/net/core/skbuff.c b/net/core/skbuff.c
-index 31e58c67587e1..457485cdaff07 100644
---- a/net/core/skbuff.c
-+++ b/net/core/skbuff.c
-@@ -1731,6 +1731,7 @@ int skb_zerocopy_iter_stream(struct sock *sk, struct sk_buff *skb,
- 			     struct ubuf_info *uarg)
- {
- 	struct ubuf_info *orig_uarg = skb_zcopy(skb);
-+	unsigned int orig_truesize = skb->truesize;
- 	int err, orig_len = skb->len;
- 
- 	/* An skb can only point to one uarg. This edge case happens when
-@@ -1741,12 +1742,18 @@ int skb_zerocopy_iter_stream(struct sock *sk, struct sk_buff *skb,
- 
- 	err = __zerocopy_sg_from_iter(msg, sk, skb, &msg->msg_iter, len);
- 	if (err == -EFAULT || (err == -EMSGSIZE && skb->len == orig_len)) {
-+		u32 delta_truesize = skb->truesize - orig_truesize;
- 		struct sock *save_sk = skb->sk;
- 
- 		/* Streams do not free skb on error. Reset to prev state. */
- 		iov_iter_revert(&msg->msg_iter, skb->len - orig_len);
- 		skb->sk = sk;
--		___pskb_trim(skb, orig_len);
-+		if (!___pskb_trim(skb, orig_len)) {
-+			skb->truesize -= delta_truesize;
-+			sk_wmem_queued_add(sk, -delta_truesize);
-+			if (!skb_zcopy_pure(skb))
-+				sk_mem_uncharge(sk, delta_truesize);
-+		}
- 		skb->sk = save_sk;
- 		return err;
- 	}
--- 
-2.53.0
-
-
+  CALL    scripts/checksyscalls.sh
+  DESCEND objtool
+  INSTALL libsubcmd_headers
+  CC      fs/nfs/nfs4proc.o
+fs/nfs/nfs4proc.c: In function ‘nfs4_proc_unlck’:
+fs/nfs/nfs4proc.c:7333:24: error: variable ‘cbnl’ has initializer but incomplete type
+ 7333 |                 struct cb_notify_lock_args cbnl = { .cbnl_valid = false };
+      |                        ^~~~~~~~~~~~~~~~~~~
+fs/nfs/nfs4proc.c:7333:54: error: ‘struct cb_notify_lock_args’ has no member named ‘cbnl_valid’
+ 7333 |                 struct cb_notify_lock_args cbnl = { .cbnl_valid = false };
+      |                                                      ^~~~~~~~~~
+fs/nfs/nfs4proc.c:7333:67: error: excess elements in struct initializer [-Werror]
+ 7333 |                 struct cb_notify_lock_args cbnl = { .cbnl_valid = false };
+      |                                                                   ^~~~~
+fs/nfs/nfs4proc.c:7333:67: note: (near initialization for ‘cbnl’)
+fs/nfs/nfs4proc.c:7333:44: error: storage size of ‘cbnl’ isn’t known
+ 7333 |                 struct cb_notify_lock_args cbnl = { .cbnl_valid = false };
+      |                                            ^~~~
+fs/nfs/nfs4proc.c:7337:33: error: ‘struct nfs_client’ has no member named ‘cl_lock_waitq’; did you mean ‘cl_rpcwaitq’?
+ 7337 |                 __wake_up(&clp->cl_lock_waitq, TASK_NORMAL, 0, &cbnl);
+      |                                 ^~~~~~~~~~~~~
+      |                                 cl_rpcwaitq
+fs/nfs/nfs4proc.c:7333:44: error: unused variable ‘cbnl’ [-Werror=unused-variable]
+ 7333 |                 struct cb_notify_lock_args cbnl = { .cbnl_valid = false };
+      |                                            ^~~~
+cc1: all warnings being treated as errors
+make[4]: *** [scripts/Makefile.build:287: fs/nfs/nfs4proc.o] Error 1
+make[3]: *** [scripts/Makefile.build:544: fs/nfs] Error 2
+make[2]: *** [scripts/Makefile.build:544: fs] Error 2
+make[1]: *** [/usr/src/linux-stable-rc/Makefile:2051: .] Error 2
+make: *** [Makefile:248: __sub-make] Error 2
 
