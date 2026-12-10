@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910868;
-	b=iceXMzh9kNFnHAhCDZfrM4LGDhzAD0PA+016NAA2Qm6BAVMEjTnRjAOj/pXh+DgSisbM
-	 T3vcmh7EU3QCBC8YYscwQDlqGk+8phpnWdj1/fE+UJyjaxUdb+aZJhrWtjgl+SltHtIQk
-	 MnC/92vcp7vV5KWHKyMjh7afvdpgzF0dXykevPkDYEYvLxIi6BJEXRgIQvsuPhPK0VOPk
-	 yecQPoWoYgPtObWPYHHKdK+z81lE+kCEV3Yc25st9YBuDMKEQ5YXIqx7l2+TBV2u6EHKd
-	 DBfw4egz//bPSK2a/5joeVP6cbQJnwKc2gj2Y2L+/n+MA3CEKMtuMWR7MPmx7hQFdUg==
+	t=1796910871;
+	b=BTc+jq8XjgqGnGdfHALFMWgWcdVarHf/kHwYK37pxtj74xycVsTC8I1IWWM4mY5QeAk0
+	 Vefk/R0cnXlUOPDD2iQfz6DSR5qqY1b4w734DejH2OfuuzJp3zfwZgZbeo0Sqf/c3yPXa
+	 5gA+noOC2oc0H2pTZ0XFNjurQLWeifHmYH2ArBJ+x2MKQC5WSi2aiew1sAlbxwbYxCLy1
+	 FGK5JsecUaRY8BAxvScgR36tKsprDkgcCJSUyQ3vJxF5XuwW9j//ob0eTxhJ9VbB4vvEH
+	 nXhHO/AFy0115iNhL8JrUfLbTGnsBqTiISkrS3W8ewpouzxrrDfo7eDqBHRiviUk46g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910868;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910871;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Ms8k44h8wIh/a4Iy5QdnQ4eFC0I+MsZPoGXBvITx2Bw=;
-	b=ml3ZexVGaZyvOKV0NOD5KV9d2sfOZmDdKCyWlHk8LZUUDQvxbI4rAgQKDZs/A8lsPMo2
-	 7uEBrI3n1RyJGsrWU6cO18ERBWhOeAr810WFlT2J4JZeNzeDosOZtvhRY7E0xk0bzZIXN
-	 D6VS+PHYf8p+iBhxA0lbdcXVFwVbzL3XEgd6QRBEmQxPCI3hkazuUYZ9sLaoYtfD23dym
-	 de6pEqB3qnsi4JMLkm0kCM1iJQzOiNuoV0d4syrMnSihnqPLwanVpWbsXHexl3g0mYGsk
-	 sVSzRPw7tmQ2qxOBgu4/W3KM7+Rn2X6sarcCuwjWBeIpF5sZ8hLbTlBGF0+xN++/vOQ==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=h7ImqNNbeLCIFhwIw2tZHwcRmtojj+0agW/AWLf4xEk=;
+	b=QiBiBB5jqdhrAvjF1WT6IhYmLsHT+Ru8FwV/ors+JNx4kW1QVVIg9B8IJxUhVNl7EWpq
+	 YVwlDoAv+WeQR8czv0K9T6F6cF7p2brQ6unTohPa6srEqV4T6rtBFnz+A9TSZs8hrxm6D
+	 s+O3ejRsuc/bqQx78YI55vS+yunvwr/Njn1LFmwSb1uVnZzeTgOimq9XXkvslbU70C0mD
+	 Z3p3sOho4IDnx0FXGX1p3lrts55DW9sASbby93r90GLdefG1IHSlvNd8e5B36lma2MtTN
+	 vtko9hsMS0fSVGGgMpdSSvDP98slhx6H3L8qCzFpgN9riezgjLoHFLQF5DZTan6ioMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ww3Fmsdb;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=13idU7ss;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30904606A31A;
-	Thu, 10 Dec 2026 13:54:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6527606A31D;
+	Thu, 10 Dec 2026 13:54:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ww3Fmsdb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E7761F0092B;
-	Thu, 10 Dec 2026 13:54:27 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=13idU7ss
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 487001F0092B;
+	Thu, 10 Dec 2026 13:54:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910868;
-	bh=Ms8k44h8wIh/a4Iy5QdnQ4eFC0I+MsZPoGXBvITx2Bw=;
+	s=korg; t=1796910870;
+	bh=h7ImqNNbeLCIFhwIw2tZHwcRmtojj+0agW/AWLf4xEk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Ww3FmsdbGvJzjeLDWGjBdZqLf4KdFBsv8HRJXxSXk+U6+mWwY9L0ocPv/VzI+ahCy
-	 3PsQ27DDlHCJOoaR7n9pU7mdxa37eywd5tiKJwpwvuuCwnbc2HRNtLueJnMiuxvWth
-	 G+AWILt1lWnjYkmNzSS9t0ITTmD2uCfaA5ipBDao=
+	b=13idU7ssfRcPWqgDzQBLO9XS9498fj4mYoFDQ+IybcufvqrenWC/f/oLUuiBVtkP5
+	 sBUY5uVQ3tTggG4MOBp3u0J7ubbpQKeKLmRgAAYVqI1HD/IIuj2V7GDYFfvCBTC+in
+	 vUqY5aZ38ibFhEw4g6yag+17MbOkyC3024CfbV90=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Stjepan Poljak <stjepan.poljak@gmail.com>,
-	Francesco Valla <francesco@valla.it>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	"Michael S. Tsirkin" <mst@redhat.com>,
+	Bin Luo <luob87709@gmail.com>,
+	Christoph Hellwig <hch@lst.de>,
+	Keith Busch <kbusch@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 265/509] virtio_ring: reject a split ring size that is not a power of two again
-Date: Thu, 10 Dec 2026 14:36:52 +0100
-Message-ID: <20261210134030.388883271@linuxfoundation.org>
+Subject: [PATCH 7.3 266/509] nvmet-fc: put queue ref after FCP IOD cleanup
+Date: Thu, 10 Dec 2026 14:36:53 +0100
+Message-ID: <20261210134030.414200167@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -64,61 +63,84 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Stjepan Poljak <stjepan.poljak@gmail.com>
+From: Bin Luo <luob87709@gmail.com>
 
-[ Upstream commit 2449b912a6d200ec09c25dc597ec42d22d2eea56 ]
+[ Upstream commit 6d92304f976ec23a7bfcefd505f0993ab5056ef8 ]
 
-The split ring indexes its avail and used rings with num - 1 as a mask,
-so its size must be a power of two. Commit 2a2d1382fe9d ("virtio: Add
-improved queue allocation API") moved that check from
-vring_new_virtqueue() into the new allocation path, which
-vring_new_virtqueue() does not use.
+In nvmet_fc_free_fcp_iod(), the completing IO's queue lookup reference
+is dropped before locking queue->qlock, checking queue->pending_cmd_list,
+returning or reusing the embedded fod, and queuing defer_work on
+queue->work_q.
 
-remoteproc calls vring_new_virtqueue() with a ring size from the
-firmware, checked only to be non-zero. With 100 entries, for example,
-the driver would put buffers 4 and 8 in avail slot 0. The device would
-look for them at slots 4 and 8, possibly reading the wrong data.
+Because nvmet_req_complete() releases the nvme_sq percpu reference as
+soon as queue_response() submits the asynchronous LLDD fcp_op() for
+READDATA or RSP, association teardown in nvmet_fc_delete_target_queue()
+can drop the queue owner reference before the LLDD completion reaches
+nvmet_fc_free_fcp_iod(). In that case, dropping the completing IO's
+reference early frees the queue (and its embedded fod array) before the
+subsequent queue->qlock and list accesses, causing a use-after-free.
 
-Put the check back for the split ring; the packed ring has no such
-restriction.
+Move nvmet_fc_tgt_q_put(queue) to the end of nvmet_fc_free_fcp_iod() so
+both the fod-return and deferred-IO reuse paths finish all queue and fod
+accesses before dropping the completing IO's queue reference. On the
+deferred-IO reuse path, the deferred request's own lookup reference
+taken in nvmet_fc_rcv_fcp_req() remains with the recycled fod.
 
-Fixes: 2a2d1382fe9d ("virtio: Add improved queue allocation API")
-Signed-off-by: Stjepan Poljak <stjepan.poljak@gmail.com>
-Reviewed-by: Francesco Valla <francesco@valla.it>
-Tested-by: Francesco Valla <francesco@valla.it> # AM67A, rpmsg with R5F
-Acked-by: Eugenio Pérez <eperezma@redhat.com>
-Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
-Message-ID: <20261112154927.4004184-2-stjepan.poljak@gmail.com>
+Fixes: 619c62dcc62b ("nvmet-fc: correct ref counting error when deferred rcv used")
+Signed-off-by: Bin Luo <luob87709@gmail.com>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Keith Busch <kbusch@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/virtio/virtio_ring.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ drivers/nvme/target/fc.c | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/virtio/virtio_ring.c b/drivers/virtio/virtio_ring.c
-index bec008123ce89..122babb5b9868 100644
---- a/drivers/virtio/virtio_ring.c
-+++ b/drivers/virtio/virtio_ring.c
-@@ -3508,6 +3508,13 @@ struct virtqueue *vring_new_virtqueue(unsigned int index,
- 						    name, map);
+diff --git a/drivers/nvme/target/fc.c b/drivers/nvme/target/fc.c
+index e14d35b975575..41ac5ce32cdb7 100644
+--- a/drivers/nvme/target/fc.c
++++ b/drivers/nvme/target/fc.c
+@@ -738,16 +738,13 @@ nvmet_fc_free_fcp_iod(struct nvmet_fc_tgt_queue *queue,
+ 
+ 	tgtport->ops->fcp_req_release(&tgtport->fc_target_port, fcpreq);
+ 
+-	/* release the queue lookup reference on the completed IO */
+-	nvmet_fc_tgt_q_put(queue);
+-
+ 	spin_lock_irqsave(&queue->qlock, flags);
+ 	deferfcp = list_first_entry_or_null(&queue->pending_cmd_list,
+ 				struct nvmet_fc_defer_fcp_req, req_list);
+ 	if (!deferfcp) {
+ 		list_add_tail(&fod->fcp_list, &fod->queue->fod_list);
+ 		spin_unlock_irqrestore(&queue->qlock, flags);
+-		return;
++		goto out_put_queue;
  	}
  
-+	/* The split ring indexes its rings with num - 1 as a mask. */
-+	if (!is_power_of_2(num)) {
-+		dev_err(&vdev->dev,
-+			"Bad virtqueue length %u (not a power of two)\n", num);
-+		return NULL;
-+	}
+ 	/* Re-use the fod for the next pending cmd that was deferred */
+@@ -774,11 +771,14 @@ nvmet_fc_free_fcp_iod(struct nvmet_fc_tgt_queue *queue,
+ 	tgtport->ops->defer_rcv(&tgtport->fc_target_port, fcpreq);
+ 
+ 	/*
+-	 * Leave the queue lookup get reference taken when
+-	 * fod was originally allocated.
++	 * Leave the queue lookup reference taken when the deferred IO was
++	 * received for the recycled fod.
+ 	 */
+-
+ 	queue_work(queue->work_q, &fod->defer_work);
 +
- 	vring_init(&vring_split.vring, num, pages, vring_align);
- 	return __vring_new_virtqueue_split(index, &vring_split, vdev, weak_barriers,
- 				     context, notify, callback, name,
++out_put_queue:
++	/* release the queue lookup reference on the completed IO */
++	nvmet_fc_tgt_q_put(queue);
+ }
+ 
+ static struct nvmet_fc_tgt_queue *
 -- 
 2.53.0
 
