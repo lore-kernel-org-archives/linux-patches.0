@@ -1,71 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910405;
-	b=VGDHgjkJiwv3cdGaOE5Mjt/j5lIYpC3XSXr2p5I+l5IN923XHgbq9xYFN5Sm+a4SnZZa
-	 QzAd+nf1tMYy2hh2eoWJyHw9XWFkfQoyzNBdInoEtPXrhcsQjNL3VaUwJgT9xpCpoPRIY
-	 jCjNv8meBN2I+WEU6NKLlRTkKQJvA5/dHPPAH9fBGMHpDYs3Pf5okIdqxn+wII0tZaAY0
-	 E2yx/5pCq5SjlEL1DrJYInZe/0fsoV9mBwGwhxBJTLDE5B4j+BhYX7golIz3hdY2K1/Ea
-	 K9tfhtV5MyohJel9s35X08gpBBAsqeZ/mMEz9iF+HbdQ92pjDOgeC+UldFiYhvPlrWA==
+	t=1796910408;
+	b=Lf6VIaT1V1n600kLkRKBTWzXU21Y7s0tSpthXzqGqLlhER5o0crG84rDW0ApVy7lo0Ix
+	 iQ4tF5xnXUy6Urm3kDyVL1fYNRw/hoiwg1SwBiC4iiX0go4x4kcaA4oNfmdYGcWJhHWVP
+	 ormc2Ks0MYo58iKD0D8o1eYkY/xcsPL2/H6AoB3zJaYI6Xct+/qY9w6rp3WtKPjgDOW5k
+	 XNaBPY9fG60+kB4tHVmXYyHqPv2sVjjGr+OlRAMTzJx7qEQMN78cG77D1gAWTxMogcS4T
+	 tC+/k7w39XLZzAGfxBFRbgDV+DS5nKhMyMYjcsz41iydswN4F3q7obod0ffbH9MYUiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910405;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910408;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=As7ZhybUeKd9Tp9lt6+LQzGyOT+fqNOFK3vItH8+BTs=;
-	b=vnCtEzEpf6nGpPQwQ3lqj4gwi1zMoK75rRYqK8X7TJlaALHTZLXxjqW1mdqvvvxJ/RNt
-	 romMXl6GD1e9w+bagd4/bvwLAa1ezel1kmHB2wl+WtM8DCr2chX/eLX8J3qfdNsIUGcjI
-	 P+IDMtWkxuF41F49NJYIvWHV/tGANmcKMzPT8bXWY7cSd7Nf+Ed0svgZfLhmsT6WenLu6
-	 N6ThuoXOOeHfsM1vYhmmqgFSLNyeOmMBykACFDKx83+fwcHcTGGAp+qkkSXiaKu1e8NOs
-	 peTm5V1k9mb0fvX9c3xbFUtz9IVlGtdRDnycmhymHh4bEPrMpFIOtOe+mIBJVFlM0mA==
+	bh=Ro4JBtxznrD/t8o6qfeLQfIRVPJBXMhMB+79RDfMBvA=;
+	b=yRi6h9YrBCWqqw3ju3qPg67VwloyqZrCQvGKDykNVQ/j0w9cvI4tvCLe8L/m+GuQly89
+	 ONnZq8mtlC/1ajGLmHw57Pn/uYHVfDTqDN7U0JCwtolEJMg1swAzMoJEsze9YrkJ4foeG
+	 W30gZTW8ZZj9Ecntw3fKlViw9FE8nIXnNQ8TyGAAv6Za0nKFjXsp8aCftAMZ5+pQcnqZ0
+	 lRtk/4JZ2hFuuY96i9GlC/HH2XL8QQHVQcyTmW7gLAZ00dInCTi1HlVCnaMg9daQFpmg/
+	 Viu6xGM3rqm0Fggj7DqhyNcpfXVcrhNXH9G39JqxDklmkCIIitKh+6XbzsnnyJrFp+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=STALnIEK;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="he4z/yXZ";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F409606A31A;
-	Thu, 10 Dec 2026 13:46:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3536C606A31A;
+	Thu, 10 Dec 2026 13:46:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=STALnIEK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B76531F0092B;
-	Thu, 10 Dec 2026 13:46:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=he4z/yXZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85CC41F0092B;
+	Thu, 10 Dec 2026 13:46:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910405;
-	bh=As7ZhybUeKd9Tp9lt6+LQzGyOT+fqNOFK3vItH8+BTs=;
+	s=korg; t=1796910408;
+	bh=Ro4JBtxznrD/t8o6qfeLQfIRVPJBXMhMB+79RDfMBvA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=STALnIEKPsxByI24LtQtqQoqDr9YHnhsbLLLWzfVxrgvnYC+kvrvSXKL3jHUaiiL/
-	 5+9PsgMOjYSX2wTwvB885eXMfS+tr3WMXLEY5OVz0mIeYkbM4mkykBY9OdXCQRpAYR
-	 pC6xYR1kTiHyCXTEH7bXgGCaTfbfdfsQZ3NiOYDo=
+	b=he4z/yXZSTzqRR5O734mdYwep+QyunrZrU58kxsW5Uw+DfsJjJIijMsVLs8PiRUt2
+	 8jqZyeAUqQtKBQuj77e5p/awwl26kyIAyCpLcqM9DjCk72NO3Ec/YaTNi/ZTPSqUlV
+	 h/lPsLVjkTi9b3rYseJPtF10QAstQScBJKKw/rcI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Nhat Pham <nphamcs@gmail.com>,
+	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
 	Andrew Morton <akpm@linux-foundation.org>,
-	Sashiko <sashiko-bot@kernel.org>,
-	Kairui Song <kasong@tencent.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
+	Chris Mason <mason@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Pedro Falcato <pfalcato@suse.de>,
+	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
+	"Liam R. Howlett (Google)" <liam@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Benjamin Segall <bsegall@google.com>,
+	Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	Kees Cook <kees@kernel.org>,
 	David Hildenbrand <david@kernel.org>,
-	Michal Hocko <mhocko@kernel.org>,
-	Qi Zheng <qi.zheng@linux.dev>,
+	Mike Rapoport <rppt@kernel.org>,
+	Michal Hocko <mhocko@suse.com>,
 	Shakeel Butt <shakeel.butt@linux.dev>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Barry Song <baohua@kernel.org>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Yuanchu Xie <yuanchu@google.com>,
-	Wei Xu <weixugc@google.com>,
-	Baoquan He <baoquan.he@linux.dev>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
-	Christian Brauner <brauner@kernel.org>,
-	Christopher Li <chrisl@kernel.org>,
-	Kemeng Shi <shikemeng@huaweicloud.com>,
-	Youngjun Park <youngjun.park@lge.com>,
-	ryncsn@gmail.com
-Subject: [PATCH 7.3 101/509] mm/swap: skip relocation of tableless clusters
-Date: Thu, 10 Dec 2026 14:34:08 +0100
-Message-ID: <20261210134026.052463880@linuxfoundation.org>
+	Jann Horn <jannh@google.com>,
+	Puranjay Mohan <puranjay@kernel.org>,
+	Alexei Starovoitov <ast@kernel.org>
+Subject: [PATCH 7.3 102/509] mm/vma: drop mm asynchronously in vma_start_read()
+Date: Thu, 10 Dec 2026 14:34:09 +0100
+Message-ID: <20261210134026.080067685@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -87,95 +90,198 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Nhat Pham <nphamcs@gmail.com>
+From: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 
-commit f6f10d976c8ad7c96c33eb90ef071e15f79010b6 upstream.
+commit 44926897b6c21a5fc2ab034bf0b72d358309655c upstream.
 
-A stale reclaimer can reach relocate_cluster() after another allocator
-re-isolates an emptied cluster and drops its locks to populate the table.
-The cluster has zero count, CLUSTER_FLAG_NONE and no table, so relocation
-can free it again and dereference NULL in the DEBUG_VM empty check.
+Commit bee9ef4a40a2 ("bpf: switch task_vma iterator from mmap_lock to
+per-VMA locks") open-codes a lock_next_vma() implementation that does
+roughly the same thing in bpf_iter_task_vma_find_next(), only without
+fallback to an mmap_lock.
 
-    CPU0                                    CPU1
-    Reclaimer                               Allocator
-    alloc_swap_scan_cluster()
-      cluster_reclaim_range()
-        spin_unlock(&ci->lock)
-        __try_to_reclaim_swap()
-          swap_cache_del_folio()
-            __swap_cache_del_folio()
-              __swap_cache_do_del_folio()
-                __swap_cluster_free_entries()
-                  free_cluster()
-                    __free_cluster()
-                      swap_cluster_free_table()
-            swap_cluster_unlock(ci)
-                                            isolate_lock_cluster()
-                                              swap_cluster_populate()
-                                                drop ci and outer locks
-                                                swap_cluster_alloc_table()
-        spin_lock(&ci->lock)
-      relocate_cluster()
-        free_cluster()
-          __free_cluster()
-            swap_cluster_assert_empty()
-              __swap_table_get()  /* NULL table */
+This is because bpf_iter_task_vma_find_next() can be called from
+non-sleepable contexts.
 
-Leave tableless clusters to the allocator under ci->lock. This also stops
-a stale reclaimer from returning a cluster to the free list while table
-population is pending, avoiding the resulting FREE-to-NONE state cycle.
-The existing cluster lock serializes the table check and relocation with
-population.
+However, lock_vma_under_rcu() gave no guarantee as to which contexts it is
+safe to be called from, and indeed it turns out this assumption is unsafe.
 
-Link: https://patch.msgid.link/20261110151407.789960-4-nphamcs@gmail.com
-Fixes: 07adc4cf1ecd ("mm, swap: implement dynamic allocation of swap table")
-Signed-off-by: Nhat Pham <nphamcs@gmail.com>
+Since commit 9bbffee67ffd ("mm: fix a UAF when vma->mm is freed after
+vma->vm_refcnt got dropped"), this call chain is possible on x86:
+
+lock_vma_under_rcu()
+  -> vma_start_read()
+    -> mmdrop()
+      -> __mmdrop()
+        -> mm_free_pgd()
+          -> pgd_free()
+            -> pgd_dtor()
+              -> spin_lock(&pgd_lock)
+
+Thus, a plain spin_lock() can occur when lock_vma_under_rcu() is
+called. Since bpf_iter_task_vma_find_next() can be called in softirq
+context, this can deadlock, for example:
+
+pgd_alloc()
+  -> spin_lock(&pgd_lock)
+    <softirq>
+    bpf_iter_task_vma_next()
+      -> lock_vma_under_rcu()
+        ...
+	  -> spin_lock(&pgd_lock) [ DEADLOCK ]
+
+Alexei Starovoitov also pointed out that a BPF program attached to
+trace_contention_end() can similarly cause a deadlock:
+
+  pgd_alloc()
+    spin_lock(&pgd_lock)
+      queued_spin_lock_slowpath()
+        trace_contention_end()          <- pgd_lock is held
+          tp_btf/contention_end prog
+            bpf_iter_task_vma_next()
+              lock_vma_under_rcu()
+                vma_start_read()
+                  mmdrop(other_mm)      <- last put takes pgd_lock again
+
+Resolve the issue by having vma_start_read() use mmdrop_async() instead of
+mmdrop() so the work is deferred to a work queue.
+
+Make mmdrop_async() an internal mm function, defined in mm/internal.h, to
+avoid abuse elsewhere (kernel/fork.c includes this header, so still retains
+access).
+
+Commit 0b16f8bed19c ("mm: change vma_start_read() to drop RCU lock on
+failure") accounted for the fact that the RCU lock had to be dropped for
+this operation, which is no longer applicable.
+
+For the sake of a backported fix, retain this behaviour, however drop the
+RCU lock last and remove the now irrelevant comment.
+
+[akpm@linux-foundation.org: tweak comment, per Lorenzo]
+  Link: https://lore.kernel.org/awXHR007d8MlhJUC@gremlin
+[akpm@linux-foundation.org: comment fixup, per Suren]
+  Link: https://lore.kernel.org/CAJuCfpEmFEX5iqLw_c94a97rVrC+xBWpKnO4rVpeDgkUfAPq7Q@mail.gmail.com
+Link: https://patch.msgid.link/20261124-vma-read-lock-mmdrop-async-v1-1-257f99f551de@kernel.org
+Link: https://lore.kernel.org/all/DN267JUKDRNS.2VMV07CQ58R4X@gmail.com/
+Fixes: bee9ef4a40a2 ("bpf: switch task_vma iterator from mmap_lock to per-VMA locks")
+Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/all/sashiko-outbox-203018@kernel.org/
-Acked-by: Kairui Song <kasong@tencent.com>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
+Reported-by: Chris Mason <mason@kernel.org>
+Reviewed-by: Suren Baghdasaryan <surenb@google.com>
+Acked-by: Pedro Falcato <pfalcato@suse.de>
+Reviewed-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
+Reviewed-by: Liam R. Howlett (Google) <liam@infradead.org>
+Cc: Ingo Molnar <mingo@redhat.com>
+Cc: Peter Zijlstra <peterz@infradead.org>
+Cc: Juri Lelli <juri.lelli@redhat.com>
+Cc: Vincent Guittot <vincent.guittot@linaro.org>
+Cc: Dietmar Eggemann <dietmar.eggemann@arm.com>
+Cc: Steven Rostedt <rostedt@goodmis.org>
+Cc: Benjamin Segall <bsegall@google.com>
+Cc: Mel Gorman <mgorman@suse.de>
+Cc: Valentin Schneider <vschneid@redhat.com>
+Cc: K Prateek Nayak <kprateek.nayak@amd.com>
+Cc: Kees Cook <kees@kernel.org>
 Cc: David Hildenbrand <david@kernel.org>
-Cc: Michal Hocko <mhocko@kernel.org>
-Cc: Qi Zheng <qi.zheng@linux.dev>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Michal Hocko <mhocko@suse.com>
 Cc: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Lorenzo Stoakes <ljs@kernel.org>
-Cc: Barry Song <baohua@kernel.org>
-Cc: Axel Rasmussen <axelrasmussen@google.com>
-Cc: Yuanchu Xie <yuanchu@google.com>
-Cc: Wei Xu <weixugc@google.com>
-Cc: Baoquan He <baoquan.he@linux.dev>
-Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
-Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
-Cc: Christian Brauner <brauner@kernel.org>
-Cc: Christopher Li <chrisl@kernel.org>
-Cc: Kemeng Shi <shikemeng@huaweicloud.com>
-Cc: Youngjun Park <youngjun.park@lge.com>
-Cc: <ryncsn@gmail.com>
+Cc: Jann Horn <jannh@google.com>
+Cc: Puranjay Mohan <puranjay@kernel.org>
+Cc: Alexei Starovoitov <ast@kernel.org>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 
- mm/swapfile.c |    7 +++++++
- 1 file changed, 7 insertions(+)
+ kernel/fork.c  |   16 ----------------
+ mm/internal.h  |    3 +++
+ mm/mmap_lock.c |   25 ++++++++++++++++++++-----
+ 3 files changed, 23 insertions(+), 21 deletions(-)
 ---
- mm/swapfile.c |    7 +++++++
- 1 file changed, 7 insertions(+)
+ kernel/fork.c  |   16 ----------------
+ mm/internal.h  |    3 +++
+ mm/mmap_lock.c |   25 ++++++++++++++++++++-----
+ 3 files changed, 23 insertions(+), 21 deletions(-)
 
---- a/mm/swapfile.c
-+++ b/mm/swapfile.c
-@@ -770,6 +770,13 @@ static void relocate_cluster(struct swap
- 	if (cluster_is_discard(ci))
- 		return;
+--- a/kernel/fork.c
++++ b/kernel/fork.c
+@@ -744,22 +744,6 @@ void __mmdrop(struct mm_struct *mm)
+ }
+ EXPORT_SYMBOL_GPL(__mmdrop);
  
-+	/*
-+	 * An allocator may still be preparing the table.
-+	 * Leave the cluster to it.
-+	 */
-+	if (!cluster_table_is_alloced(ci))
-+		return;
+-static void mmdrop_async_fn(struct work_struct *work)
+-{
+-	struct mm_struct *mm;
+-
+-	mm = container_of(work, struct mm_struct, async_put_work);
+-	__mmdrop(mm);
+-}
+-
+-static void mmdrop_async(struct mm_struct *mm)
+-{
+-	if (unlikely(atomic_dec_and_test(&mm->mm_count))) {
+-		INIT_WORK(&mm->async_put_work, mmdrop_async_fn);
+-		schedule_work(&mm->async_put_work);
+-	}
+-}
+-
+ static inline void free_signal_struct(struct signal_struct *sig)
+ {
+ 	taskstats_tgid_free(sig);
+--- a/mm/internal.h
++++ b/mm/internal.h
+@@ -1687,4 +1687,7 @@ static inline bool can_spin_trylock(void
+ 	return true;
+ }
+ 
++/* mmap_lock.c */
++void mmdrop_async(struct mm_struct *mm);
 +
- 	if (!ci->count) {
- 		if (ci->flags != CLUSTER_FLAG_FREE)
- 			free_cluster(si, ci);
+ #endif	/* __MM_INTERNAL_H */
+--- a/mm/mmap_lock.c
++++ b/mm/mmap_lock.c
+@@ -303,17 +303,16 @@ err:
+ err_unstable:
+ 	/*
+ 	 * If vma got attached to another mm from under us, that mm is not
+-	 * stable and can be freed in the narrow window after vma->vm_refcnt
++	 * stable and can be reused in the narrow window after vma->vm_refcnt
+ 	 * is dropped and before rcuwait_wake_up(mm) is called. Grab it before
+ 	 * releasing vma->vm_refcnt.
+ 	 */
+-	other_mm = vma->vm_mm; /* use a copy as vma can be freed after we drop vm_refcnt */
++	other_mm = vma->vm_mm; /* use a copy as vma can be reused after we drop vm_refcnt */
+ 
+-	/* __mmdrop() is a heavy operation, do it after dropping RCU lock. */
+-	rcu_read_unlock();
+ 	mmgrab(other_mm);
+ 	vma_refcount_put(vma);
+-	mmdrop(other_mm);
++	mmdrop_async(other_mm);
++	rcu_read_unlock();
+ 
+ 	return NULL;
+ }
+@@ -527,6 +526,22 @@ void __mm_reset_vma_seqcounts(struct mm_
+ EXPORT_SYMBOL(__mm_reset_vma_seqcounts);
+ #endif /* CONFIG_PER_VMA_LOCK */
+ 
++static void mmdrop_async_fn(struct work_struct *work)
++{
++	struct mm_struct *mm;
++
++	mm = container_of(work, struct mm_struct, async_put_work);
++	__mmdrop(mm);
++}
++
++void mmdrop_async(struct mm_struct *mm)
++{
++	if (unlikely(atomic_dec_and_test(&mm->mm_count))) {
++		INIT_WORK(&mm->async_put_work, mmdrop_async_fn);
++		schedule_work(&mm->async_put_work);
++	}
++}
++
+ #ifdef CONFIG_LOCK_MM_AND_FIND_VMA
+ #include <linux/extable.h>
+ 
 
 
