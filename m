@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916284;
-	b=EkPMoOxjxQr84Z5Yd1QpM0U+9L9A4gpErRgGiiTBx7gEsGCz4VWt+9N+3ce5/yNbmbm8
-	 oLgN3OiZTkN3DHNBwDa98oyc5jrLDYZp9cF/gUibTvC2JMKUWsrmUyZowNuDkxJEMjvWY
-	 /m0U6o7yPlwCSXb1yKd19kgco2a+zhucg741ur5gwI9RacKkh5pioLW1dLqlN0JGfZTSa
-	 3PEPSYYvWX8Oyod7HnCv5Ana9ABiKYJvrVLIUODK4HyeAvBq2UUOIcMVKKSWvG+Spbj7c
-	 3u8Zz3HJDkFqHBZbU8H0vjWx6csOHLqpcus2H+XP1yzF4bzb1q5HvOFVWTM8rXOyo2w==
+	t=1796916287;
+	b=MY6FLaRbF+Qr76cxXGy4Ur0GzCScJ42kKm4xQ6n1zFfF/oVlLJSAhmSmUOt1j/hvqfVc
+	 ibCKG/Ffn1+EqUXCoe0fIjmlmg4Tg/8vt28YV1/6xoBD5z5alDQQgTCV832OUMWUP9hkV
+	 cNO4kutodjDppJ3PL2BSR97wnEoB+oWD7vn8XtvE7J9CB+ywAfnB9tnpKWvC3msRFMysT
+	 0Q8od7jUC3tG/2RyZGQuscJwxWx/ijZP8OlqdloKFxbM0AWPVVpoEN9Y5T/rjA1WTLZd1
+	 PoBe06Rv6H4nqxd3ZJfefXRlR6Y9naeWOA0nC3m2qWKqVBm2H+clT5myzWXxZX3ekgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916284;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916287;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=RXgrTcBtdor9lmVTByISWXN8wl7nvl8Ek0bvM9MLKuw=;
-	b=DwmF5Yc0KIT7Wj/6SNrScfKcRzF+gfhDHiOY89jXhbqkk7aT+Q41tKpL6qt1lfkMX0m8
-	 +8L1atvEaPzl3Xl2NlskmdVvKi1+8yJ7xLVOgEvTLryKa38AKWhEiqxVTuc/4oPg3fBQM
-	 lJ62eN0bPFD7AXIBDsgBSkiG4H8ZTBQzLYeKeMEZgunZJ39tokmU0rr72D22W9xGc2PW0
-	 uwnl/BKgd9KBTw6FyLyXtiBpvpL5K/PeLZNl37GFZGWQod4Gx0jB/DgrjH8x7+clCIczh
-	 XnxRRkTY+zZYKSR6n3L3mVLM1Ger/nJk0N9+2L7E15443n3U2JpK/n3+242fjTqN5Eg==
+	bh=yORgz+WALuBI6terxPET3w9YLCGXqriEiy9FMO9v9ps=;
+	b=scnXJ/G0nAt9vF2yiEV4p+pvgvlTWIjaeHyJlHYFOk7ZuFvMPtaraga+p0rQBh1doXa3
+	 3dtPlxu4r0usLCDLX1dlaSOdrabfUCWsAfK5lwD3KQ+5+SmF13sKX4dYfVa9psP/miiG1
+	 l4Vqww71t7JdqHsdJIni4OF05BSqNcl0uef/jNA6Gx8h7QWCz11HxV1BGIRDUu3ngS9lp
+	 Xcoboq6VornrGx3EH4z06kkt2OjFz6yPLqcbu4Tin+hFFj51PPLpoZii3RAC2FyOnzet3
+	 T32qxULZWlzFGur615mUosJGta5eT9lA4arbX7mVmKxWTI7RKF84MZgqgTKhWoPopUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=K0TBCqRv;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uCWf8j5m;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 488CC606A31A;
-	Thu, 10 Dec 2026 15:24:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48E4F606A31A;
+	Thu, 10 Dec 2026 15:24:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=K0TBCqRv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 77E701F0092B;
-	Thu, 10 Dec 2026 15:24:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uCWf8j5m
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 927F91F00A11;
+	Thu, 10 Dec 2026 15:24:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916284;
-	bh=RXgrTcBtdor9lmVTByISWXN8wl7nvl8Ek0bvM9MLKuw=;
+	s=korg; t=1796916287;
+	bh=yORgz+WALuBI6terxPET3w9YLCGXqriEiy9FMO9v9ps=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=K0TBCqRvBOQwSd8qMT01L2w3kTTkdZN9X+zNV4Q/mwycAerKntNugo6TYi2Gjb+P4
-	 pQQV5qlCGbQQly/csOL37lL1lWqqJXAWLu18WZNmHflmg60/4mFLQ4j/IFCXNmm8lA
-	 JRs2MKODMr9/WghbX2LZVjKeUDglB8Z8B5tK1Vu0=
+	b=uCWf8j5mnnL6pBEoOTT2CczBhTm0YnZd+4IFo3mKWL35h3V0hcxYGa5ZeD09T5uSz
+	 qsrZby6n5B6kALXK00gKwF9OVvBk3GR5IAJGzHeIHir/PVVyQSoaMwBucS4+MbdhnG
+	 Th1GTg49MTMySxcnUVO1duwcUJ8lW0TrtSz3G3K0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Qu Wenruo <wqu@suse.com>,
-	Mani Tofigh <mt4022@columbia.edu>,
-	David Sterba <dsterba@suse.com>,
+	stable@kernel.org,
+	Kyle Zeng <kylebot@openai.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 324/502] btrfs: fix bio counter and bioc leak when async checksumming fails
-Date: Thu, 10 Dec 2026 14:37:52 +0100
-Message-ID: <20261210134031.772730462@linuxfoundation.org>
+Subject: [PATCH 6.6 325/502] net: gro: avoid parsing headers from shared fragments
+Date: Thu, 10 Dec 2026 14:37:53 +0100
+Message-ID: <20261210134031.798808438@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -69,69 +69,67 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Mani Tofigh <mt4022@columbia.edu>
+From: Kyle Zeng <kylebot@openai.com>
 
-[ Upstream commit d27d0039bc1334be8a72c769e14c0b0c3efc317d ]
+[ Upstream commit 44818c9a826d766dc0e21179dc76f229334f1dda ]
 
-A single failed checksum allocation can make a later device replace
-hang forever.  btrfs_submit_chunk() takes a dev-replace bio counter
-reference and a bioc before it hands a write to the checksum worker.
-If the checksum fails there (e.g., its allocation fails),
-run_one_async_done() ends the bio but drops neither.  The counter then
-never gets back to zero and the next replace waits for it:
+When an skb has an empty linear head, skb_gro_reset_offset() can expose
+the first page fragment directly to GRO header parsers. For an
+SKBFL_SHARED_FRAG skb, those bytes may still be writable through a file
+mapping. Headers validated during receive can therefore differ from the
+headers later copied into the linear head and used during completion.
 
-  [ 8.369] BTRFS info (device ram0): dev_replace from /dev/ram0 (devid 1) to /dev/ram1 finished
-  [41.534] INFO: task btrfscsum:80 blocked for more than 20 seconds.
-  [41.534]  btrfs_rm_dev_replace_blocked+0x135/0x180
-  [41.534]  btrfs_dev_replace_finishing+0xefe/0x13b0
+For example, changing an IPv6 destination-options length between the
+short and full header fetches in ipv6_gro_pull_exthdrs() can make
+ipv6_gro_complete() pass an out-of-bounds offset to udp6_gro_complete().
+A userspace reproducer triggered a KASAN slab-out-of-bounds read there
+on an unmodified kernel as UID 1000. The same completion path can write
+the UDP checksum and length through the invalid offset. The packet has
+trusted TCP GSO metadata and spliced file data, so it reaches completion
+without an skb zerocopy destructor or a second GRO packet.
 
-The worker is only used when CONFIG_BTRFS_EXPERIMENTAL is off and the
-checksum isn't a fast one, e.g., sha256.  We hit it on a sha256
-filesystem.
+Disable the direct-fragment fast path for skbs with externally writable
+fragments. With an empty linear head, frag0_len remains zero, so
+skb_gro_header_slow() pulls each required header into the linear head
+before it is inspected. Subsequent pulls preserve the validated prefix.
+This covers both gro_receive_skb() and napi_gro_frags(), including other
+protocols using the same helpers. Linear headers and private fragments
+retain their existing fast paths.
 
-We put the bioc and drop the counter in that error branch.  We also
-put the bioc on the synchronous error path and on the btrfs_split_bio()
-error path, which both only drop the counter.  With the fix, the
-replace doesn't hang anymore.
+Codex assisted with review of the supplied report, reproducer and draft
+fix, related-path analysis, and this changelog. The patched
+net/core/gro.o builds with W=1 using the supplied x86-64 configuration,
+allyesconfig and allmodconfig. The fix was checked by code-path analysis;
+the reproducer and kernel selftests have not been run on a booted
+patched kernel.
 
-This bug was identified and confirmed with the help of fault-injection
-testing on a deterministic hypervisor currently under development.  Our
-C reproducer however hits it within about 35s.
+The issue was found by an LLM.
 
-Fixes: f8a53bb58ec7 ("btrfs: handle checksum generation in the storage layer")
-Fixes: c7c97ceff98c ("btrfs: handle bio_split() errors")
-CC: stable@vger.kernel.org # 6.6+
-Reviewed-by: Qu Wenruo <wqu@suse.com>
-Signed-off-by: Mani Tofigh <mt4022@columbia.edu>
-Reviewed-by: David Sterba <dsterba@suse.com>
-Signed-off-by: David Sterba <dsterba@suse.com>
-[ sashal: omitted mapping cleanup for the error-pointer case because btrfs_split_bio() cannot return an error pointer here ]
+Fixes: dff0b0161ad5 ("net: gro: parse ipv6 ext headers without frag0 invalidation")
+Cc: stable@kernel.org
+Signed-off-by: Kyle Zeng <kylebot@openai.com>
+Link: https://patch.msgid.link/20261031050752.31869-1-kylebot@openai.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+[ sashal: Inverted the upstream early-return check to use !skb_has_shared_frag(skb) in the existing condition that sets frag0. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/btrfs/bio.c | 3 +++
- 1 file changed, 3 insertions(+)
+ net/core/gro.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/fs/btrfs/bio.c b/fs/btrfs/bio.c
-index 578391215c89f..a7f3ee4f7dd8e 100644
---- a/fs/btrfs/bio.c
-+++ b/fs/btrfs/bio.c
-@@ -581,6 +581,8 @@ static void run_one_async_done(struct btrfs_work *work)
+diff --git a/net/core/gro.c b/net/core/gro.c
+index 4a5822591a7de..b5017d3387657 100644
+--- a/net/core/gro.c
++++ b/net/core/gro.c
+@@ -423,7 +423,9 @@ static inline void skb_gro_reset_offset(struct sk_buff *skb, u32 nhoff)
+ 	NAPI_GRO_CB(skb)->frag0 = NULL;
+ 	NAPI_GRO_CB(skb)->frag0_len = 0;
  
- 	/* If an error occurred we just want to clean up the bio and move on. */
- 	if (bio->bi_status) {
-+		btrfs_put_bioc(async->bioc);
-+		btrfs_bio_counter_dec(async->bbio->fs_info);
- 		btrfs_bio_end_io(async->bbio, async->bbio->bio.bi_status);
- 		return;
- 	}
-@@ -734,6 +736,7 @@ static bool btrfs_submit_chunk(struct btrfs_bio *bbio, int mirror_num)
- 	return map_length == length;
- 
- fail:
-+	btrfs_put_bioc(bioc);
- 	btrfs_bio_counter_dec(fs_info);
- 	/*
- 	 * We have split the original bbio, now we have to end both the current
++	/* Shared fragments must be pulled into the linear head before parsing. */
+ 	if (!skb_headlen(skb) && pinfo->nr_frags &&
++	    !skb_has_shared_frag(skb) &&
+ 	    !PageHighMem(skb_frag_page(frag0)) &&
+ 	    (!NET_IP_ALIGN || !((skb_frag_off(frag0) + nhoff) & 3))) {
+ 		NAPI_GRO_CB(skb)->frag0 = skb_frag_address(frag0);
 -- 
 2.53.0
 
