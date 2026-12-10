@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912122;
-	b=IRse7N8qACHnpmbqo/R/4x7awMwd9yXiO9k3Z6mJFWm5ZPyVUu6J+PEiTqQrRDry+i3K
-	 5YIyDtoqhrGfElybP84IL0wcenyhAvyLMCQ1DOk8D5awuotM3rkQIBfMit0FZ655DXZvZ
-	 dZrKWtskdjAZdfACq/t8Sk0NlS8tp9yiREvO+qtR7PfOyj9eMqlPOiUABq5oRJhCXHxxg
-	 j/WVMs/eIzgHb4w5JLg/OOF6trOgMSwT7wykqM/C6BAbrJtYrBogzyL7vLSVwHgjSDWHT
-	 388lsBSL1BnUtxIAwTT4JjQtclEn3fxJ2EVox48BgwdosYfKfY8L48LJZkLWQxhpzFw==
+	t=1796912126;
+	b=Jaf/WcwBFYkgtuTJGRiLYFWO3XpDKyM5Jj7iwKJsE2doJT3+Inf5f9nCaucJDsvxqXgu
+	 Lmw4VdIxoCbdnTXWCwY8tzITlMWvsYV7gDcrMVYtOYb5bjLIzNJhtkJ0sVntlNAWkbQu1
+	 BBgn/TyTas4I4OrhatadDEGZPFfPbmCQHKbZX5TIax2CRq+RkinajHKJJiuZtobHE04G0
+	 N1wdgEflNoVt7O4daqnQ7cySwxwbNfObIio75Kmn+2ZJYpue9eN83P3i19njoe9T36p+G
+	 u16gOWcPPmlZD6T6CLOeOxWkIPCk5E3drM9tFmhIiLtYuMFt9dw6MD0NwPXslW/BgPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912122;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912126;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=3lRFBkkX6Rs0aKPKSiz0cJ0GMlhwOz84RnbrPx2FVF8=;
-	b=fW200GTjPCogo067AhldRg8JaWm+Gq04W8oLnxHHYtuTSootlGpR6ghUx/Js6mgFkTCm
-	 owMaSq4DMR69hHa+/4/cdPakFpvzbsh9krakIv7EWqXaPG+Iw8oHMyAUjohXCMs+m8xd7
-	 TSlVClDn6PvHEs2AA3nBSLII1Mczu1d4HAO6ePMagT4mLNJUB7WwcdEtADP2NSj3Cp3IG
-	 ovACviTFhakra0ozrnuTWb+eOVEUbnndBCIjswawAv6cBADGnJ1JdW1hSk5tA5vYUUQ9M
-	 Z3VD1ZC4xGhwuP5lcQU4LPTnllescYJGaU2aht/UiKzKKLIaYGh36hT9rwh1SXC4frA==
+	bh=aW+OodYEz8475Dx+QvnC6OydEEmjTTRuabtuuqOeHQ0=;
+	b=16hHlK7Jcj7dASxIieX3TF3tph21x2e6yBLR2nQHIm+Vg10DQWSZf/hycho7c8eSYwEc
+	 tX6zVr4N9b6oVSBHEiJcSTwPdat7r3XvBNuZLWtnvngwXRTPUxam0xeo8ot+p0mvkcKWp
+	 sXww/J3wTs82vSwXnJ6bZP0tXWzSQQHexwfQ606eh8Pn9TpkchZpfNPkoG8pH7osC2J0C
+	 ascpCQ3rR4EpyEwnO7mllhcST7S629NHgmVt+X/A5dPILfSkVwbeqzO98aH3pUFYnFO8d
+	 u4pz86DPHwwO6Gq3PccvyzNsMIaQcKS942RDDPyLhxv/+B/5RiFK/R0Lvnb9PFGHUpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=m0wBHUqx;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gVhc3STm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 937B2606A329;
-	Thu, 10 Dec 2026 14:15:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFF4F606A329;
+	Thu, 10 Dec 2026 14:15:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=m0wBHUqx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E7F321F0092B;
-	Thu, 10 Dec 2026 14:15:21 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gVhc3STm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CEB0B1F0092B;
+	Thu, 10 Dec 2026 14:15:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912122;
-	bh=3lRFBkkX6Rs0aKPKSiz0cJ0GMlhwOz84RnbrPx2FVF8=;
+	s=korg; t=1796912125;
+	bh=aW+OodYEz8475Dx+QvnC6OydEEmjTTRuabtuuqOeHQ0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=m0wBHUqx7XWr4csS60NGgjJoK/dHTvYhwSRuCo8dRFIGWzAlQFfNwbqU/eTe5+Jae
-	 G1Rfn2wYXdXgbFSgyM4GlDlFPQqvcCl3hf2h65HWxZEQ0mtffmjb41Kr4zLhSV8epI
-	 mkKwIpu2gn3toR8ic5cZLkbuao3qxfp3lnvlEdSA=
+	b=gVhc3STmq0WqXb109wJR7GMvUWypuhRLT+O6wtOrp38iEfNZ8IZCFV3WekflVM1vF
+	 Ku4yQaWqJDjGiRjpQjfrDyQGXiJHvyWSi2c4u+evb0hmPZjkCk+naaMQp23aNEaX41
+	 79eAeanReXGTthn/xys1t15B//zyJMp6rTJrjRgY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Nickolai Zeldovich <nickolai@csail.mit.edu>,
-	Oleg Nesterov <oleg@redhat.com>,
+	Avi Weiss <thnkslprpt@gmail.com>,
+	Jan Kara <jack@suse.cz>,
 	"Christian Brauner (Amutable)" <brauner@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 202/588] signal: fix lockup in complete_signal() racing with mt exec
-Date: Thu, 10 Dec 2026 14:34:34 +0100
-Message-ID: <20261210134037.326816502@linuxfoundation.org>
+Subject: [PATCH 6.18 203/588] fs/stat: reject invalid flags for empty paths
+Date: Thu, 10 Dec 2026 14:34:35 +0100
+Message-ID: <20261210134037.353213178@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -69,61 +69,58 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Oleg Nesterov <oleg@redhat.com>
+From: Avi Weiss <thnkslprpt@gmail.com>
 
-[ Upstream commit bcf94025ade670a86ed9876d61fb0864a1aaa9fc ]
+[ Upstream commit 675308db518e207f9b13c120ae4a3a121c8ba981 ]
 
-Nickolai Zeldovich says:
+vfs_fstatat() and statx() take the file descriptor fast path for empty
+paths when AT_EMPTY_PATH is set. These paths bypass the flag validation
+in vfs_statx(), allowing unsupported flags such as AT_RECURSIVE to
+succeed.
 
-    kill(2) of a process while a non-leader thread of it is in execve()
-    can lock up the machine: complete_signal() loops forever with siglock
-    held and interrupts off, and de_thread() then spins on siglock in
-    release_task() with tasklist_lock held.
+Return -EINVAL for unsupported flags in the vfs_fstatat() fast path,
+and validate flags in vfs_statx_fd() as is already done in vfs_statx().
 
-    The curr_target walk uses next_thread(), which wraps from the last
-    thread to ->group_leader on the assumption that the leader is first
-    on signal->thread_head. de_thread() makes the exec'ing thread, the
-    last one, the leader before release_task() unlinks the old leader,
-    so a walk that starts at the old leader stays on the new one if
-    that thread blocks the signal, and never gets back to curr_target.
-
-Change complete_signal() to use list_next_entry_circular() instead
-of next_thread().
-
-Other users of next_thread/while_each_thread/for_other_threads look safe,
-so this patch only changes complete_signal() to make a simple fix for
--stable. However, in the longer term we should update next_thread()
-or add another helper, but this needs more work; next_thread() should
-work even when signal->thread_head is empty.
-
-Fixes: d639cf4abb4d ("change next_thread() to use __next_thread() ?: group_leader")
-Reported-by: Nickolai Zeldovich <nickolai@csail.mit.edu>
-Link: https://lore.kernel.org/all/CADGQE7EusFrrSoBnhXhdE20tZJrp1EDe=2623mS8vEMY9hn53A@mail.gmail.com/
-Originally-by: Nickolai Zeldovich <nickolai@csail.mit.edu>
-Signed-off-by: Oleg Nesterov <oleg@redhat.com>
-Link: https://patch.msgid.link/auXxUSMHCh4vA3yV@redhat.com
-Tested-by: Nickolai Zeldovich <nickolai@csail.mit.edu>
-Reviewed-by: Nickolai Zeldovich <nickolai@csail.mit.edu>
+Fixes: e896474fe485 ("getname_maybe_null() - the third variant of pathname copy-in")
+Signed-off-by: Avi Weiss <thnkslprpt@gmail.com>
+Link: https://patch.msgid.link/20261108125617.2383285-2-thnkslprpt@gmail.com
+Reviewed-by: Jan Kara <jack@suse.cz>
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/signal.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ fs/stat.c | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/kernel/signal.c b/kernel/signal.c
-index 8fb8e03f39557..b0293062c422e 100644
---- a/kernel/signal.c
-+++ b/kernel/signal.c
-@@ -1009,7 +1009,8 @@ static void complete_signal(int sig, struct task_struct *p, enum pid_type type)
- 		 */
- 		t = signal->curr_target;
- 		while (!wants_signal(sig, t)) {
--			t = next_thread(t);
-+			t = list_next_entry_circular(t, &signal->thread_head,
-+							thread_node);
- 			if (t == signal->curr_target)
- 				/*
- 				 * No thread needs to be woken.
+diff --git a/fs/stat.c b/fs/stat.c
+index 484b61ccc1152..5c4f73f693cef 100644
+--- a/fs/stat.c
++++ b/fs/stat.c
+@@ -322,6 +322,11 @@ static int vfs_statx_fd(int fd, int flags, struct kstat *stat,
+ 			  u32 request_mask)
+ {
+ 	CLASS(fd_raw, f)(fd);
++
++	if (flags & ~(AT_SYMLINK_NOFOLLOW | AT_NO_AUTOMOUNT |
++		      AT_EMPTY_PATH | AT_STATX_SYNC_TYPE))
++		return -EINVAL;
++
+ 	if (fd_empty(f))
+ 		return -EBADF;
+ 	return vfs_statx_path(&fd_file(f)->f_path, flags, stat, request_mask);
+@@ -373,8 +378,12 @@ int vfs_fstatat(int dfd, const char __user *filename,
+ 	int statx_flags = flags | AT_NO_AUTOMOUNT;
+ 	struct filename *name = getname_maybe_null(filename, flags);
+ 
+-	if (!name && dfd >= 0)
++	if (!name && dfd >= 0) {
++		if (flags & ~(AT_SYMLINK_NOFOLLOW | AT_NO_AUTOMOUNT |
++			      AT_EMPTY_PATH | AT_STATX_SYNC_TYPE))
++			return -EINVAL;
+ 		return vfs_fstat(dfd, stat);
++	}
+ 
+ 	ret = vfs_statx(dfd, name, statx_flags, stat, STATX_BASIC_STATS);
+ 	putname(name);
 -- 
 2.53.0
 
