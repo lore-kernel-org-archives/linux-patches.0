@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915606;
-	b=1S7A0qzH97PkWBa3+UqRfJlBvxnqQjhu8apGSFwPmKuZg/hyygUp9eN4zLlVj+EAaf/r
-	 4ACMDVbLlW6qf+DLytytllyEYoQv8vjNi9WRg2HOxfb1mud3goij5YpwoMOJzvF9vdvX7
-	 Up5SbUEVCrfsMoVD5bNiUV2bucP4vaSinWqge5HwI3hdw8qo6XIwHLCn6nuZ7M2wot2by
-	 hNfsbnwtmUse/vy+xAcvKLxO5OcJQgntci6x+S+MnsVmBW1hgHOdctiqL5vpp2p0d1ADU
-	 Hhk8imwDVpcuUZM8RysFOnoGTbqAF8uZmSHLvuIhlymDLhhfUuxr8g+ic+xjbC78ALQ==
+	t=1796915609;
+	b=WCAAZYpsKWBP+NoVx2l5228MOnT8jldtSHxGSYm7bvDcUHsrJ5kY6DsYaroTxnPsgr+h
+	 624WwHlplRXD8j/IY2Zs+ONlf3enUsKI5+xFvoHVu+eDg76r61PnagF4iXBTGxjs4MaiJ
+	 Y2hyLLdTTgxuUm36296yD2mTPRyhNOnmFQkCycvQxIDkR9D15yiRFFF713LrFGIFjxmw4
+	 cr7k6QnhsY5922EeZrloNi2x7GHGpc0t4jtM72vlJuGhXrDG0l9iF1YPX6wIC4MSP7ncu
+	 OWVH/Q7eyx2+7uscoZvi/t9lVKs7qyS5LahsNXVEGsoVZY56XgQe211TWNMKYYrWR8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915606;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915609;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=KVZgRDjIjvx9z4J+Jf2S/i/agJ6fuam6XKHdXZXYTI0=;
-	b=Avn1DWQXUTrKa/KbEO7hHYQZ2yKK3nIWgkrZdiKbehzWXuuLW8MlF6QpEtu1HogN17He
-	 AA6QIOTV/xJf6qesV8+WctTc8Ym61G25poAXzat6Yu22Q2fAApUpLCD4OazgcjEG/YXCs
-	 5r70jJm7jaMh5oTGUQGrC487aqW1Nlg+xYnhM7SHndBuWkDzbhN8LsY9ckGCSWVQ1llVX
-	 /0hH9ZaErwXqV3BgX2XFAymRXWCI5g8CqZRpc9MU0ndMiB2jZdyEZHnTXliNUt+wA5t3u
-	 u5xAZAp1o7MxuJsusRQinEKdif/Wht8G+ypHwVoDB6/O4JvQozVYs9rH5KnpXSoxf8w==
+	bh=P7/nmZ45xaCA3kuhW+5L9LgwAmhDnEBiUQHkr8CrC6E=;
+	b=TWtU9uVJwmIfOoI3FUXHH28NjbtgkkdB/wL0pA198Srtlh4AAhJcJYs6y67AmXI9Wcm4
+	 /CCP/BnZyX5uQZsIWzhf7+tUMCxAJVc6Af4sE8muT/heuzMODaFlr1JC/P91Z03AS5UGJ
+	 o9ktp4HnZCEKe0Xm/sBpk04nEOVVxaqIraLt1cJIPqKPRDIRV31hf7xaJxbocodvs9aGz
+	 53qxvomHqRpH0dE8iEXH1tW1nbQGSmmrc23v4wVAlydChGG5aI4Bg60HGr/v/j/MNGt5i
+	 yEwHdAAd33xC566kRVTFVxrBI8Mp2fA7fW1zFvkMLopL4FcnZEWLNdWEtXZ3SwriaTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=r9b6s+qr;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qSIFr7nt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CCA9606A31A;
-	Thu, 10 Dec 2026 15:13:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B789606A32F;
+	Thu, 10 Dec 2026 15:13:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=r9b6s+qr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 90BB01F0092B;
-	Thu, 10 Dec 2026 15:13:25 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qSIFr7nt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 768EE1F0092B;
+	Thu, 10 Dec 2026 15:13:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915606;
-	bh=KVZgRDjIjvx9z4J+Jf2S/i/agJ6fuam6XKHdXZXYTI0=;
+	s=korg; t=1796915609;
+	bh=P7/nmZ45xaCA3kuhW+5L9LgwAmhDnEBiUQHkr8CrC6E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=r9b6s+qrrUWAA991WH8oj0Q7CB1gSSoBmExfddIWtv9EWqHU9ZJl9J7v4Y1S6swNa
-	 bR3GKDd0SFnE0nmAi+qhawA/+8by1J9goSqxUgK28IqWD7UfeLF9gJxwX8hl6npZnR
-	 9MFBMx11azSQKfVd9vaDdpAgWjUIr3dsF6FtrRw0=
+	b=qSIFr7ntAk84YE+79xO92L10HA8zsi/YINw2yRq83gdk7Bnj6NBZDCkzgwFcXsPq0
+	 Vt0VV6BtNb8oc5XtGsG3W9QT/yr/EXyfEnPmKISorkxqAop5R286tXPsRNLpNTWAAM
+	 jGPcd0MNan1AYCfKBoHjK4z63PPMRGXaBCIcQXKs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Yingjie Wang <1075151112@qq.com>,
-	Christoph Hellwig <hch@lst.de>,
-	Keith Busch <kbusch@kernel.org>,
+	Christian Schmidbauer <opensource@grische.xyz>,
+	Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 092/502] nvme: avoid wrapping admin_timeout and io_timeout
-Date: Thu, 10 Dec 2026 14:34:00 +0100
-Message-ID: <20261210134025.642192759@linuxfoundation.org>
+Subject: [PATCH 6.6 093/502] net: stmmac: dwmac1000: stop hardware from dropping checksum-error packets
+Date: Thu, 10 Dec 2026 14:34:01 +0100
+Message-ID: <20261210134025.668674354@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -69,83 +69,87 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yingjie Wang <1075151112@qq.com>
+From: Christian Schmidbauer <opensource@grische.xyz>
 
-[ Upstream commit 4a5aeebf1a00360bcc53c9e29fcd8d47aefa4c1d ]
+[ Upstream commit 2dd48c4615a67ebb1762c2b0d79801be1949fcfb ]
 
-NVME_ADMIN_TIMEOUT and NVME_IO_TIMEOUT multiply the admin_timeout and
-io_timeout module parameters by HZ in unsigned int arithmetic, and
-nvme_fw_act_work() does the same through secs_to_jiffies(). The parameters
-accept any unsigned int, so values above UINT_MAX / HZ wrap. With HZ=1000,
-io_timeout=4294968 becomes 704 jiffies, and a controller created afterwards
-times out I/O after 0.7 seconds instead of about 49.7 days. On 32-bit
-systems, results above MAX_JIFFY_OFFSET are also unsafe relative delays and
-can be treated as already expired.
+When the checksum offload engine (CoE) is enabled, the dwmac1000 MAC
+silently drops any frame for which the engine detects a checksum error,
+before the driver sees it.
 
-These large values are used in practice. AWS documents
-nvme_core.io_timeout=4294967295 for EBS volumes and says Amazon Linux uses
-it by default. With HZ=1000, the current code happens to wrap this setting
-to 4294966296 jiffies, which still behaves as a long timeout on 64-bit
-systems.
+This breaks VXLAN over IPv6 with zero UDP checksums, which RFC 6935 and
+RFC 6936 allow for tunnels.
 
-Add nvme_timeout_to_jiffies(), which caps the seconds value so that the
-result fits the u32 timeout fields and stays within MAX_JIFFY_OFFSET for
-32-bit timers, and use it for both macros and for the firmware
-activation wait. On 64-bit kernels every timeout that did not wrap is
-unchanged. Larger values saturate instead of being rejected so that the
-documented setting keeps a long timeout.
+Set DMA_CONTROL_DT so that such frames are delivered instead of dropped,
+as commit fe4042797651 ("net: stmmac: dwmac4: stop hardware from
+dropping checksum-error packets") did for dwmac4. CoE remains enabled,
+so the driver still sees the error status and marks the skb
+CHECKSUM_NONE for the stack to verify.
 
-Fixes: 8ae4e4477d8f ("nvme: update timeout module parameter type")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yingjie Wang <1075151112@qq.com>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Keith Busch <kbusch@kernel.org>
+Set the bit only with enhanced descriptors. The normal descriptor parser
+does not report a checksum-only error to the stack, so cores that use
+it keep dropping such frames in hardware anyway.
+
+Tested on an Aruba AP-325 (ipq806x-gmac-dwmac) with Rx checksum offload
+on.
+
+Link: https://lore.kernel.org/all/20250625132117.1b3264e8@kernel.org/
+Link: https://github.com/freifunk-gluon/gluon/issues/3783
+Fixes: 47dd7a540b8a ("net: add support for STMicroelectronics Ethernet controllers.")
+Cc: <stable@vger.kernel.org> # 6.6.x: ee0aace5f844: net: stmmac: Correctly handle Rx checksum offload errors
+Cc: <stable@vger.kernel.org> # 6.6.x
+Signed-off-by: Christian Schmidbauer <opensource@grische.xyz>
+Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Tested-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Link: https://patch.msgid.link/20261114133640.3285413-4-opensource@grische.xyz
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+[ sashal: adapted to the older tree: DMA_CONTROL_DT is already defined here, so the header hunk replaces the define and its comment with upstream's single line instead of adding it. The context differs too: asm/io.h, the single DMA_CONTROL register instead of DMA_CHAN_CONTROL(channel), and RSF without DFF in the rx operation mode setup. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/nvme/host/core.c |  2 +-
- drivers/nvme/host/nvme.h | 13 +++++++++++--
- 2 files changed, 12 insertions(+), 3 deletions(-)
+ drivers/net/ethernet/stmicro/stmmac/dwmac1000.h     | 3 +--
+ drivers/net/ethernet/stmicro/stmmac/dwmac1000_dma.c | 8 ++++++++
+ 2 files changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
-index 601426116f23e..8784878a1ab27 100644
---- a/drivers/nvme/host/core.c
-+++ b/drivers/nvme/host/core.c
-@@ -4193,7 +4193,7 @@ static void nvme_fw_act_work(struct work_struct *work)
- 	if (ctrl->mtfa)
- 		fw_act_timeout = jiffies + msecs_to_jiffies(ctrl->mtfa * 100);
- 	else
--		fw_act_timeout = jiffies + secs_to_jiffies(admin_timeout);
-+		fw_act_timeout = jiffies + NVME_ADMIN_TIMEOUT;
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac1000.h b/drivers/net/ethernet/stmicro/stmmac/dwmac1000.h
+index 4296ddda8aaa6..02d545ac7b125 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac1000.h
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac1000.h
+@@ -226,8 +226,7 @@ enum rx_tx_priority_ratio {
+ #define DMA_BUS_FB	  	  0x00010000	/* Fixed Burst */
  
- 	nvme_quiesce_io_queues(ctrl);
- 	while (nvme_ctrl_pp_status(ctrl)) {
-diff --git a/drivers/nvme/host/nvme.h b/drivers/nvme/host/nvme.h
-index 3fe62836b7f2b..c04784ff9b98e 100644
---- a/drivers/nvme/host/nvme.h
-+++ b/drivers/nvme/host/nvme.h
-@@ -21,11 +21,20 @@
+ /* DMA operation mode defines (start/stop tx/rx are placed in common header)*/
+-/* Disable Drop TCP/IP csum error */
+-#define DMA_CONTROL_DT		0x04000000
++#define DMA_CONTROL_DT		0x04000000	/* Disable Drop of TCP/IP csum errors */
+ #define DMA_CONTROL_RSF		0x02000000	/* Receive Store and Forward */
+ #define DMA_CONTROL_DFF		0x01000000	/* Disaable flushing */
+ /* Threshold for Activating the FC */
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac1000_dma.c b/drivers/net/ethernet/stmicro/stmmac/dwmac1000_dma.c
+index daf79cdbd3ecf..ed9acf3514de7 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac1000_dma.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac1000_dma.c
+@@ -15,6 +15,7 @@
+ #include <asm/io.h>
+ #include "dwmac1000.h"
+ #include "dwmac_dma.h"
++#include "stmmac.h"
  
- extern const struct pr_ops nvme_pr_ops;
+ static void dwmac1000_dma_axi(void __iomem *ioaddr, struct stmmac_axi *axi)
+ {
+@@ -155,6 +156,13 @@ static void dwmac1000_dma_operation_mode_rx(struct stmmac_priv *priv,
+ {
+ 	u32 csr6 = readl(ioaddr + DMA_CONTROL);
  
-+/* Seconds to jiffies, capped for the u32 timeouts and timer delays */
-+static inline unsigned int nvme_timeout_to_jiffies(unsigned int timeout)
-+{
-+	unsigned long max_secs;
++	/* Deliver checksum-error frames only with enhanced
++	 * descriptors, because the normal descriptor parser does not
++	 * report a checksum-only error.
++	 */
++	if (priv->plat->enh_desc)
++		csr6 |= DMA_CONTROL_DT;
 +
-+	max_secs = min_t(unsigned long, UINT_MAX, MAX_JIFFY_OFFSET) / HZ;
-+	return min_t(unsigned long, timeout, max_secs) * HZ;
-+}
-+
- extern unsigned int nvme_io_timeout;
--#define NVME_IO_TIMEOUT	(nvme_io_timeout * HZ)
-+#define NVME_IO_TIMEOUT	nvme_timeout_to_jiffies(nvme_io_timeout)
- 
- extern unsigned int admin_timeout;
--#define NVME_ADMIN_TIMEOUT	(admin_timeout * HZ)
-+#define NVME_ADMIN_TIMEOUT	nvme_timeout_to_jiffies(admin_timeout)
- 
- #define NVME_DEFAULT_KATO	5
- 
+ 	if (mode == SF_DMA_MODE) {
+ 		pr_debug("GMAC: enable RX store and forward mode\n");
+ 		csr6 |= DMA_CONTROL_RSF;
 -- 
 2.53.0
 
