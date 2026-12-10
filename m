@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913524;
-	b=5CAHe5PUsv8H6DXYODFrDL0r4R9gkNzSxFEmK65hHaVstlk3LMU6Bpy8abSzUJIF7Brg
-	 NBSVZdFf1VVXBrPaf260v29hqlW4x9w0qEj6VXj2k8in8S4Zku7HNNYnXTUavh2ALnxJI
-	 rHXIYOiznChC7B3hcVlUoQOzZNBw5sxMinxPtPxvjHUrZhsxF1HGf6yPBAErmatuDutoA
-	 dsd1jCxdzxBnHhE1eCm44Ra2j9Hub6pAsG26lrLTB8Dy0lg+Viwk1+kkCb3yiK9S/9lb8
-	 N+aEUAZAlo1oIRv3bCGSsQVvoCXMMFK+37/sUuXD4y4OOjwIIxtWyzLPBL3tNy2HemA==
+	t=1796913527;
+	b=AeoKVZ6ct3jlOxJFUNDqv/rxoq2Z5Z6KaZXTBFoKJIssIIt3yucgDPOWWgcHVY8VEtiD
+	 3USPKK+Eo0R46AZ6rH/ajpl8wuWcYcFjUw1uBSp97pRCA+Yl4kd1p+J92ZNldnXApGSKr
+	 gEfLJfN2KwF5GoilPOImDGAp/Hd8Ow15s13kknCdSpDUWH9Vsf6psJ4bAKFUzxbb5mJlm
+	 pTDJkP4Cqu5j4CpfbzC8hC9j9DW2b/GyEWu96BGiAPr5RhFZ5QdLNhcgu4hv7WlUvxuhc
+	 liQmtJQhFn8TFuODB5pUxhccZ+cKCiYQFa+aqujOVBTo4Pefla9CThwuqU09R06mPcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913524;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913527;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=XvFQpc40oCLa84bW/NA9cXazn9LrxEMSPbc5g0Gl7SU=;
-	b=Z9ql0Jfa6Rj5mmAbvHMe4xUQYuiAXyfd9KWqiD/Bq/7uILKWTGxCshgIgUSACXPBGYeh
-	 vC4NkgjE5k8WdZOMJV49r99Ar8lnXC4HQLiUwPtLk/oEm7ZVGH2tVFON6W+ybmaH9+37g
-	 4UvBjYwGuZMBEqeSwasO889GJQgrao00ByeJ2a+9gvJ0EF2pCaao3QGTQGSTDozyvAkO4
-	 PhO4zMey0kmstIFf5HQ32pIUDgFenoRHYYjqlsTH37Nozp3Cqmj3SjadvnN6Sp/x0R6/+
-	 1opyu57zax7wK6Qnzn+DMq19mDwcXS+BPfXMx0TRsgnxVcpVyAITwozeeJduupD13pg==
+	bh=zfaaEp2gv04wZCIkY29BdKSbh5WkZYa78PNdwmhfl/o=;
+	b=OyTn5L/xgfUt+a+7qhB0O/RXSftbjnF3Xgku+J+0VxdmaquVFAnrew7NvHiZqwrxWp93
+	 KiHINMRqFtbkWiJWMnioNYYVExupsK3PLqXuuOfOMRXwdi2dBz/yGJa2U6CgR29E+X9me
+	 z8PuCZp+mQz00Ftf8OW3gvF2f5MFTXSJUTA38aDFYQGf7/12PbLJNlODzpWXLO39yLHvN
+	 caG4pf81rrZ8ADnzCmPbHd1/tavTHj/Xnp60RYzmldX4ONZenPPnLJW4EDoFGpRVDh+NA
+	 4cH77H/fUm/wtPXWcIpa0a0ZrBot26a/83O6MHBgQ3LjSCUtkSlsCflzl8acTfJopbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=K9k5ndW8;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="k/T2HvD0";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6AD1606A31A;
-	Thu, 10 Dec 2026 14:38:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D14C606A31A;
+	Thu, 10 Dec 2026 14:38:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=K9k5ndW8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2842E1F00A13;
-	Thu, 10 Dec 2026 14:38:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=k/T2HvD0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E22E01F00A10;
+	Thu, 10 Dec 2026 14:38:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913524;
-	bh=XvFQpc40oCLa84bW/NA9cXazn9LrxEMSPbc5g0Gl7SU=;
+	s=korg; t=1796913527;
+	bh=zfaaEp2gv04wZCIkY29BdKSbh5WkZYa78PNdwmhfl/o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=K9k5ndW8gmwwsJChMQfmX0OFGj1xvrvsc9tSSF/fe2adMecl41j68zAH2jsSN2U/X
-	 EytIagHn93Gy5PPzHweXmurHNjj0r6QahetGI4CRQY/TvflevNtJqMl93ipputtL2E
-	 5Vn2txP8ha/h56AOOOJ1kOehVwzu2iOomHsqEdO4=
+	b=k/T2HvD0Eb39MNK8QgQOpDl8glR+NqMWpvwHiwRzO3I5MyE6isVctTbuv4atx6Gda
+	 c/SGxqb+oazKYKd7MhhOxSVHd/01Kj6a/C+pTGVWzfBLvy3vWghrmpZ0ELerOCJq+7
+	 kCdWC1USDd7pKOZHglbV7dn0tjmSqbYgtIrN4eBg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	=?UTF-8?q?J=C3=A9r=C3=A9my=20Jean?= <Jeremy.Jean@oss.cyber.gouv.fr>,
 	Steffen Klassert <steffen.klassert@secunet.com>
-Subject: [PATCH 6.18 529/588] xfrm: fix selector matching for IPv6 atomic fragments
-Date: Thu, 10 Dec 2026 14:40:01 +0100
-Message-ID: <20261210134045.355735588@linuxfoundation.org>
+Subject: [PATCH 6.18 530/588] xfrm: fix IPv6 first-fragment protocol decode
+Date: Thu, 10 Dec 2026 14:40:02 +0100
+Message-ID: <20261210134045.381136562@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -70,121 +70,89 @@ Content-Transfer-Encoding: 8bit
 
 From: Jérémy Jean <Jeremy.Jean@oss.cyber.gouv.fr>
 
-commit f0c21f107b22100840b176b244a54b21bdba8aa9 upstream.
+commit a1fcc50e87dc2d42f8b11059f875ed99d1ee250b upstream.
 
-IPv6 atomic fragments contain a complete packet, but XFRM leaves the
-port, ICMPv6 and GRE selector fields unset. Plaintext can then miss a
-matching policy.
+Commit 7a0207094f1b ("xfrm: policy: replace session decode with flow
+dissector") replaced XFRM session decoding with the flow dissector.
+While the old IPv6 decoder kept walking past an IPv6 Fragment
+extension header, the flow dissector stops unless the caller sets
+FLOW_DISSECTOR_F_PARSE_1ST_FRAG. For an atomic fragment followed by
+extension headers, inbound policy lookup can therefore see the header
+after Fragment instead of the actual upper-layer protocol and miss
+protocol selectors.
 
-Have ipv6_find_hdr() mark non-atomic Fragment headers. Restore the fields
-only when every Fragment header is atomic. Use its offset when the
-transport header is before skb->data. Read with skb_header_pointer() so
-decoding does not pull or reallocate the skb.
+Make the dissector continue through first IPv6 fragments. Keep the port,
+ICMPv6 and GRE selector fields zero for all fragments, as the old decoder
+did. This also keeps the result the same when a BPF flow dissector fills
+ports for a first fragment.
 
-Fixes: 7e3a42a12c4b ("xfrm6: handling fragment")
+Fixes: 7a0207094f1b ("xfrm: policy: replace session decode with flow dissector")
 Cc: stable@vger.kernel.org
 Signed-off-by: Jérémy Jean <Jeremy.Jean@oss.cyber.gouv.fr>
 Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- include/net/ipv6.h      |    1 +
- net/ipv6/exthdrs_core.c |   25 +++++++++++++------------
- net/xfrm/xfrm_policy.c  |   19 ++++++++++++++++++-
- 3 files changed, 32 insertions(+), 13 deletions(-)
+ net/xfrm/xfrm_policy.c |   35 ++++++++++++++++++++++-------------
+ 1 file changed, 22 insertions(+), 13 deletions(-)
 
---- a/include/net/ipv6.h
-+++ b/include/net/ipv6.h
-@@ -1086,6 +1086,7 @@ enum {
- 	IP6_FH_F_FRAG		= (1 << 0),
- 	IP6_FH_F_AUTH		= (1 << 1),
- 	IP6_FH_F_SKIP_RH	= (1 << 2),
-+	IP6_FH_F_NON_ATOMIC	= (1 << 3),
- };
- 
- /* find specified header and get offset to it */
---- a/net/ipv6/exthdrs_core.c
-+++ b/net/ipv6/exthdrs_core.c
-@@ -184,7 +184,8 @@ EXPORT_SYMBOL_GPL(ipv6_find_tlv);
-  * isn't NULL.
-  *
-  * if flags is not NULL and it's a fragment, then the frag flag
-- * IP6_FH_F_FRAG will be set. If it's an AH header, the
-+ * IP6_FH_F_FRAG will be set. IP6_FH_F_NON_ATOMIC will be set for a
-+ * non-atomic Fragment header. If it's an AH header, the
-  * IP6_FH_F_AUTH flag is set and target < 0, then this function will
-  * stop at the AH header. If IP6_FH_F_SKIP_RH flag was passed, then this
-  * function will skip all those routing headers, where segements_left was 0.
-@@ -192,23 +193,20 @@ EXPORT_SYMBOL_GPL(ipv6_find_tlv);
- int ipv6_find_hdr(const struct sk_buff *skb, unsigned int *offset,
- 		  int target, unsigned short *fragoff, int *flags)
- {
--	unsigned int start = skb_network_offset(skb) + sizeof(struct ipv6hdr);
--	u8 nexthdr = ipv6_hdr(skb)->nexthdr;
-+	unsigned int start = *offset ?: skb_network_offset(skb);
-+	struct ipv6hdr _ip6, *ip6;
- 	int exthdr_cnt = 0;
-+	u8 nexthdr;
- 	bool found;
- 
- 	if (fragoff)
- 		*fragoff = 0;
- 
--	if (*offset) {
--		struct ipv6hdr _ip6, *ip6;
--
--		ip6 = skb_header_pointer(skb, *offset, sizeof(_ip6), &_ip6);
--		if (!ip6 || (ip6->version != 6))
--			return -EBADMSG;
--		start = *offset + sizeof(struct ipv6hdr);
--		nexthdr = ip6->nexthdr;
--	}
-+	ip6 = skb_header_pointer(skb, start, sizeof(_ip6), &_ip6);
-+	if (!ip6 || (*offset && ip6->version != 6))
-+		return -EBADMSG;
-+	nexthdr = ip6->nexthdr;
-+	start += sizeof(struct ipv6hdr);
- 
- 	do {
- 		struct ipv6_opt_hdr _hdr, *hp;
-@@ -255,6 +253,9 @@ int ipv6_find_hdr(const struct sk_buff *
- 			if (!fp)
- 				return -EBADMSG;
- 
-+			if (flags && (*fp & htons(IP6_OFFSET | IP6_MF)))
-+				*flags |= IP6_FH_F_NON_ATOMIC;
-+
- 			_frag_off = ntohs(*fp) & ~0x7;
- 			if (_frag_off) {
- 				if (target < 0 &&
 --- a/net/xfrm/xfrm_policy.c
 +++ b/net/xfrm/xfrm_policy.c
-@@ -3524,9 +3524,26 @@ int __xfrm_decode_session(struct net *ne
- 		decode_session4(&flkeys, fl, reverse);
- 		break;
- #if IS_ENABLED(CONFIG_IPV6)
--	case AF_INET6:
-+	case AF_INET6: {
-+		unsigned int offset = 0;
-+		int thoff = flkeys.control.thoff;
-+		int fh_flags = 0;
-+
-+		if ((flkeys.control.flags & FLOW_DIS_IS_FRAGMENT) &&
-+		    ipv6_find_hdr(skb, &offset, -1, NULL, &fh_flags) >= 0 &&
-+		    (fh_flags & IP6_FH_F_FRAG) &&
-+		    !(fh_flags & IP6_FH_F_NON_ATOMIC)) {
-+			if (offset > U16_MAX)
-+				thoff = (int)offset;
-+			flkeys.control.flags &= ~FLOW_DIS_IS_FRAGMENT;
-+			flkeys.ports.ports = skb_flow_get_ports(skb,
-+								thoff,
-+								flkeys.basic.ip_proto,
-+								NULL, 0);
+@@ -3487,23 +3487,29 @@ decode_session6(const struct xfrm_flow_k
+ 	if (reverse) {
+ 		fl6->saddr = flkeys->addrs.ipv6.dst;
+ 		fl6->daddr = flkeys->addrs.ipv6.src;
+-		fl6->fl6_sport = flkeys->ports.dst;
+-		fl6->fl6_dport = flkeys->ports.src;
+ 	} else {
+ 		fl6->saddr = flkeys->addrs.ipv6.src;
+ 		fl6->daddr = flkeys->addrs.ipv6.dst;
+-		fl6->fl6_sport = flkeys->ports.src;
+-		fl6->fl6_dport = flkeys->ports.dst;
+ 	}
+ 
+-	switch (flkeys->basic.ip_proto) {
+-	case IPPROTO_GRE:
+-		fl6->fl6_gre_key = flkeys->gre.keyid;
+-		break;
+-	case IPPROTO_ICMPV6:
+-		fl6->fl6_icmp_type = flkeys->icmp.type;
+-		fl6->fl6_icmp_code = flkeys->icmp.code;
+-		break;
++	if (!(flkeys->control.flags & FLOW_DIS_IS_FRAGMENT)) {
++		if (reverse) {
++			fl6->fl6_sport = flkeys->ports.dst;
++			fl6->fl6_dport = flkeys->ports.src;
++		} else {
++			fl6->fl6_sport = flkeys->ports.src;
++			fl6->fl6_dport = flkeys->ports.dst;
 +		}
- 		decode_session6(&flkeys, fl, reverse);
- 		break;
-+	}
- #endif
- 	default:
- 		return -EAFNOSUPPORT;
++
++		switch (flkeys->basic.ip_proto) {
++		case IPPROTO_GRE:
++			fl6->fl6_gre_key = flkeys->gre.keyid;
++			break;
++		case IPPROTO_ICMPV6:
++			fl6->fl6_icmp_type = flkeys->icmp.type;
++			fl6->fl6_icmp_code = flkeys->icmp.code;
++			break;
++		}
+ 	}
+ 
+ 	fl6->flowi6_proto = flkeys->basic.ip_proto;
+@@ -3514,10 +3520,13 @@ int __xfrm_decode_session(struct net *ne
+ 			  unsigned int family, int reverse)
+ {
+ 	struct xfrm_flow_keys flkeys;
++	unsigned int flags = FLOW_DISSECTOR_F_STOP_AT_ENCAP;
+ 
+ 	memset(&flkeys, 0, sizeof(flkeys));
++	if (family == AF_INET6)
++		flags |= FLOW_DISSECTOR_F_PARSE_1ST_FRAG;
+ 	__skb_flow_dissect(net, skb, &xfrm_session_dissector, &flkeys,
+-			   NULL, 0, 0, 0, FLOW_DISSECTOR_F_STOP_AT_ENCAP);
++			   NULL, 0, 0, 0, flags);
+ 
+ 	switch (family) {
+ 	case AF_INET:
 
 
