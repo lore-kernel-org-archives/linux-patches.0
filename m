@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910215;
-	b=V2k7NLi27XEwhYtV8+JTvWd6FtzMA6roc3IvrDXiOt86E7kgjLlyrKTfTTDlmJWoZinZ
-	 O8mtwXGn++i8NUNxzjp3XyviWzef+9YXxho7PlBGDLF6sBy5Z7ZJEZSvsDZ5lqGjyrmWh
-	 8WXFb15+6oC2UO0QDdW6muhSxLh6SXRTrDe2ZzBHtcpEUY8tmtNZzqr6HZu6TNCkE6Glt
-	 YTP8ngPvoknfnDN5II3n17GE3LscZM/EJ9xrj91niJUuhcLeIJrBfe6EDnTYgBk0M+/ts
-	 DhY7yj7SVqU0VS4fUfleyqw5R77Pjfnu44Wz9alFYdJJFraZc+sVx/VHk5GiMvzhuFg==
+	t=1796910218;
+	b=12f8EDxx1VPAMy9xULih9Bw++9/3GG+awU52pzhHjlJn3woM+LZI+VZkWU5Pkiw4lLyh
+	 Vh0MQRr6rYEAJYXQOsyUKuQX1wG1p3UN5UKkPA0JQSfKD/qrLT6C4lfbB/BuMuCNBNuw5
+	 I8EExJyc9zSatz5wjtWgDEKBDhy8a0wdbRgsT8/dKsoGj8y+eZiP58ISAWUdT+MfA15N2
+	 yIHnwJ3j7vVfPF8BryYkB33E+qw02DpIrm245DOcTKakhiS/ry4h42hHx8bQ7tTOAqD9t
+	 wWtyiXx40cVQurePCql5soSh+uAJJtU18akukGQ+CeZBaoAvA87qneybSAQlRmDrw7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910215;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910218;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=llAtiqnJFNqDoM5wtB3Ma3p8QSB2gwdXeSwNUVpLK+s=;
-	b=W5Xx3FYWy9UIQ9PMz+9EwsR5IlW5EkLRvTYbG8mCUqj2zxP/eGwAOvce8htZ2Ghjs9RY
-	 /iOCAogU0QlXc8qZxz9jChB9AtwlLtbk/o/dCpkWC2OPjj0Y0eQ1kqTIu0bVahindvVbs
-	 nMMityYeAQuxGgIBb+UykD7BPz3RVnKwdhoa5kvGjLX/AGFwHQYc+igxi3ujsIgWsrNT2
-	 cPy6FORstU+yfn++xwhH+9sBL+Rdt1nH2dUSnAnhDIERXknn8BqQwwADUoqphz42W2E8q
-	 Xcm66X81+ecX8PoBuaGxMIM9SuF1cdl5xqDR6OWFrP1JJBjQtwikj744QrVTvTJY1lQ==
+	bh=qvNgMOzjW9M+0LBBDrUMhmJFFN+RhU2yxY3ses4hJ4k=;
+	b=i6xoRJC1vZ/Xhf7DcgvBFHQONEDk5JX3ZxNsvLnYvlc2mDhPDR/ecHAqV3mUCgOE/JmO
+	 7y2tC3uZpMpimaJeFEcvZiX/wf+kXBXn2vCm52lmmOxM/+UEQfaBcL9wMty3xvP1CNrPr
+	 xGPrXErzFqvVKp+rXukxlwFni4IULqdDLb7aPWqHpbjrYIX0gN/YTNUjUqeeuKK7U6QPk
+	 thzc3WrGp5gVEdLHQ7agFwfN1XHoMBoZFNxKhaC7OyFdEimYjBod3/SKCd+mF9w8Coafv
+	 k3qESS12fhaZHVcaR7oCkLSx4/KEv/GgwTiqO5ZAIOniwqejXDBeoM83472qQVVecIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hduee+gf;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fg5Q1dzR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DFD7606A681;
-	Thu, 10 Dec 2026 13:43:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10D89606A31A;
+	Thu, 10 Dec 2026 13:43:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hduee+gf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 692DC1F00A04;
-	Thu, 10 Dec 2026 13:43:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fg5Q1dzR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CA351F00A06;
+	Thu, 10 Dec 2026 13:43:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910215;
-	bh=llAtiqnJFNqDoM5wtB3Ma3p8QSB2gwdXeSwNUVpLK+s=;
+	s=korg; t=1796910217;
+	bh=qvNgMOzjW9M+0LBBDrUMhmJFFN+RhU2yxY3ses4hJ4k=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hduee+gfMquRVpA4EFIAaggO1l9+2rw+cUCbCZ2sBH+mqtNP9lzKFsUCaV/6sPSu3
-	 u9XhYWzGs9qQK3fc5F94BvnA5vymWw2gBO315kohoxkYLizkkBNSmyLLTE12oHioMa
-	 PElaS4pWsGYTm7dxZko/C1B7hQQzUZl8pGraDExg=
+	b=fg5Q1dzRxqERnkQFj4qHSVguCrzg8pKRmWHTZMZkQiuFmfruuACPuc1dNLmVr8KlT
+	 m1r8Iv7QhxUcQoOG8wuo0EFl8l/nC77+BQjBfND0ax0a7uL55+DM7JeuG5btvzPLDi
+	 or6Ygly2Wja1+Gw+5lY8MaBj+3Uc8xJzIh+eYTOg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Stefan Teodorescu <fane@google.com>,
-	David Woodhouse <dwmw2@infradead.org>,
+	Kyle Zeng <kylebot@openai.com>,
 	Sean Christopherson <seanjc@google.com>,
 	Paolo Bonzini <pbonzini@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 008/509] KVM: x86: Reset local APIC timer metadata on RESET, INIT, and KVM_SET_LAPIC
-Date: Thu, 10 Dec 2026 14:32:35 +0100
-Message-ID: <20261210134023.471260452@linuxfoundation.org>
+Subject: [PATCH 7.3 009/509] RISC-V: KVM: Flush TLBs *before* dropping mmu_lock, e.g. when yielding
+Date: Thu, 10 Dec 2026 14:32:36 +0100
+Message-ID: <20261210134023.500226677@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -70,138 +69,70 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Sean Christopherson <seanjc@google.com>
+From: Kyle Zeng <kylebot@openai.com>
 
-[ Upstream commit c876175f4bb87e3e19c6ecdf9b67beb895fe8bda ]
+[ Upstream commit 20bca73f7af4c9eae0e3a0c52a45549c9c910523 ]
 
-Reset all of the local APIC timer's metadata that's tied to the current
-state of the timer on INIT (and RESET) and KVM_SET_LAPIC, *except* for the
-TSC deadline when doing KVM_SET_LAPIC, as kvm_timer.tscdeadline subtly
-holds/tracks the value of MSR_IA32_TSC_DEADLINE and isn't computed by
-__start_apic_timer().  In particular, leaving the target expiration as-is
-allows a misbehaving guest to induce a divide error by overflowing a u64.
+When unmapping a GPA range, flush TLBs for the processed GPA range *before*
+dropping mmu_lock.  The ENTIRE point of holding mmu_lock is to ensure other
+MMU operations will either see the present stage-2 PTEs, or can rely on any
+references to the old PTEs being fully zapped.
 
-After INIT (or RESET), the divide count register is '0', which translates
-to an actual divisor of '2'.  The other divisors are 1, 4, 8, 16, 32, 64,
-and 128, so the guest can scale the target_expiration from 2x-64x after
-every INIT (or cut it in half, but that's uninteresting).  After enough
-multiplications, things go kablooie.  E.g. setting the target_expiration
-to -1u (TMICT is a 32-bit value) and then scaling by 64x via a divisor
-of 128 generates a #DE after 6 rounds of INIT:
+E.g. if a MMU notifier invalidation event runs while the zapping task has
+dropped mmu_lock and yielded, then the MMU notifier task observe the
+missing PTE and return without issuing its own TLB flush, resulting in a
+use-after-free (if the to-be-invalidated page was freed or moved).
 
-  Oops: divide error: 0000 [#1] SMP
-  CPU: 0 UID: 1000 PID: 604 Comm: div_error Not tainted 7.3.0-rc7-e86da2bfcc430-sink-all #7307 PREEMPTLAZY
-  Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 0.0.0 02/06/2015
-  RIP: 0010:kvm_lapic_reg_write+0x364/0x7d0 [kvm]
-   <TASK>
-   kvm_set_msr_common+0x649/0x1540 [kvm]
-   vmx_set_msr+0xdb5/0x13a0 [kvm_intel]
-   __kvm_set_msr+0xc4/0x2a0 [kvm]
-   kvm_set_msr_ignored_check+0x1d/0x140 [kvm]
-   __kvm_emulate_wrmsr+0x36/0x170 [kvm]
-   vt_handle_exit+0x1e/0x50 [kvm_intel]
-   kvm_arch_vcpu_ioctl_run+0x972/0x21c0 [kvm]
-   kvm_vcpu_ioctl+0x2c7/0x960 [kvm]
-   __x64_sys_ioctl+0x90/0xd0
-   do_syscall_64+0x9c/0x4d0
-   entry_SYSCALL_64_after_hwframe+0x4b/0x53
-  RIP: 0033:0x421d1b
-   </TASK>
-  Modules linked in: kvm_intel kvm irqbypass
-
-Opportunistically purge the target_expiration and expired_tscdeadline when
-the timer mode changes to/from deadline mode, even though that path should
-be fine (it doesn't interact with the divide count).
-
-Fixes: c301b909e4b9 ("KVM: LAPIC: Apply change to TDCR right away to the timer")
-Reported-by: Stefan Teodorescu <fane@google.com>
-Cc: David Woodhouse <dwmw2@infradead.org>
+Fixes: 60aa6734f542 ("RISC-V: KVM: Batch stage-2 TLB flushes")
 Cc: stable@vger.kernel.org
+Signed-off-by: Kyle Zeng <kylebot@openai.com>
+[sean: rewrite changelog and drop the comment]
 Signed-off-by: Sean Christopherson <seanjc@google.com>
-Link: https://patch.msgid.link/20261028183358.1798566-3-seanjc@google.com
+Link: https://patch.msgid.link/20261119172647.64295-2-seanjc@google.com
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/x86/kvm/lapic.c | 30 ++++++++++++++++++++++--------
- 1 file changed, 22 insertions(+), 8 deletions(-)
+ arch/riscv/kvm/gstage.c | 9 ++++++++-
+ arch/riscv/kvm/mmu.c    | 2 +-
+ 2 files changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/arch/x86/kvm/lapic.c b/arch/x86/kvm/lapic.c
-index 3fbb9a6cf989c..cd7743e8ec42d 100644
---- a/arch/x86/kvm/lapic.c
-+++ b/arch/x86/kvm/lapic.c
-@@ -1905,6 +1905,23 @@ static void cancel_apic_timer(struct kvm_lapic *apic)
- 	atomic_set(&apic->lapic_timer.pending, 0);
+diff --git a/arch/riscv/kvm/gstage.c b/arch/riscv/kvm/gstage.c
+index e5002cb9cbef1..30acca91bdbe8 100644
+--- a/arch/riscv/kvm/gstage.c
++++ b/arch/riscv/kvm/gstage.c
+@@ -449,8 +449,15 @@ bool kvm_riscv_gstage_unmap_range(struct kvm_gstage *gstage,
+ 		 * If the range is too large, release the kvm->mmu_lock
+ 		 * to prevent starvation and lockup detector warnings.
+ 		 */
+-		if (!(gstage->flags & KVM_GSTAGE_FLAGS_LOCAL) && may_block && addr < end)
++		if (!(gstage->flags & KVM_GSTAGE_FLAGS_LOCAL) && may_block && addr < end &&
++		    (need_resched() || rwlock_needbreak(&gstage->kvm->mmu_lock))) {
++			if (flush) {
++				kvm_flush_remote_tlbs_range(gstage->kvm, start >> PAGE_SHIFT,
++							    (addr - start) >> PAGE_SHIFT);
++				flush = false;
++			}
+ 			cond_resched_rwlock_write(&gstage->kvm->mmu_lock);
++		}
+ 	}
+ 
+ 	return flush;
+diff --git a/arch/riscv/kvm/mmu.c b/arch/riscv/kvm/mmu.c
+index 3e955d808743b..2b6befea5a5ae 100644
+--- a/arch/riscv/kvm/mmu.c
++++ b/arch/riscv/kvm/mmu.c
+@@ -211,10 +211,10 @@ void kvm_arch_flush_shadow_memslot(struct kvm *kvm,
+ 
+ 	write_lock(&kvm->mmu_lock);
+ 	flush = kvm_riscv_gstage_unmap_range(&gstage, gpa, size, false);
+-	write_unlock(&kvm->mmu_lock);
+ 	if (flush)
+ 		kvm_flush_remote_tlbs_range(kvm, gpa >> PAGE_SHIFT,
+ 					    size >> PAGE_SHIFT);
++	write_unlock(&kvm->mmu_lock);
  }
  
-+static void __kvm_lapic_reset_timer(struct kvm_lapic *apic)
-+{
-+	struct kvm_timer *ktimer = &apic->lapic_timer;
-+
-+	cancel_apic_timer(apic);
-+
-+	ktimer->period = 0;
-+	ktimer->target_expiration = 0;
-+	ktimer->expired_tscdeadline = 0;
-+}
-+
-+static void kvm_lapic_reset_timer(struct kvm_lapic *apic)
-+{
-+	__kvm_lapic_reset_timer(apic);
-+	apic->lapic_timer.tscdeadline = 0;
-+}
-+
- static void apic_update_lvtt(struct kvm_lapic *apic)
- {
- 	u32 timer_mode = kvm_lapic_get_reg(apic, APIC_LVTT) &
-@@ -1913,10 +1930,8 @@ static void apic_update_lvtt(struct kvm_lapic *apic)
- 	if (apic->lapic_timer.timer_mode != timer_mode) {
- 		if (apic_lvtt_tscdeadline(apic) != (timer_mode ==
- 				APIC_LVT_TIMER_TSCDEADLINE)) {
--			cancel_apic_timer(apic);
-+			kvm_lapic_reset_timer(apic);
- 			kvm_lapic_set_reg(apic, APIC_TMICT, 0);
--			apic->lapic_timer.period = 0;
--			apic->lapic_timer.tscdeadline = 0;
- 		}
- 		apic->lapic_timer.timer_mode = timer_mode;
- 		limit_periodic_timer_frequency(apic);
-@@ -2999,8 +3014,7 @@ void kvm_lapic_reset(struct kvm_vcpu *vcpu, bool init_event)
- 	if (!apic)
- 		return;
- 
--	/* Stop the timer in case it's a reset to an active apic */
--	hrtimer_cancel(&apic->lapic_timer.timer);
-+	kvm_lapic_reset_timer(apic);
- 
- 	/* The xAPIC ID is set at RESET even if the APIC was already enabled. */
- 	if (!init_event)
-@@ -3037,7 +3051,6 @@ void kvm_lapic_reset(struct kvm_vcpu *vcpu, bool init_event)
- 	}
- 	kvm_apic_update_apicv(vcpu);
- 	update_divide_count(apic);
--	atomic_set(&apic->lapic_timer.pending, 0);
- 
- 	vcpu->arch.pv_eoi.msr_val = 0;
- 	apic_update_ppr(apic);
-@@ -3338,6 +3351,9 @@ int kvm_apic_set_state(struct kvm_vcpu *vcpu, struct kvm_lapic_state *s)
- 		kvm_recalculate_apic_map(vcpu->kvm);
- 		return r;
- 	}
-+
-+	__kvm_lapic_reset_timer(apic);
-+
- 	memcpy(vcpu->arch.apic->regs, s->regs, sizeof(*s));
- 
- 	atomic_set_release(&apic->vcpu->kvm->arch.apic_map_dirty, DIRTY);
-@@ -3345,8 +3361,6 @@ int kvm_apic_set_state(struct kvm_vcpu *vcpu, struct kvm_lapic_state *s)
- 	kvm_apic_set_version(vcpu);
- 
- 	apic_update_ppr(apic);
--	cancel_apic_timer(apic);
--	apic->lapic_timer.expired_tscdeadline = 0;
- 	apic_update_lvtt(apic);
- 	apic_manage_nmi_watchdog(apic, kvm_lapic_get_reg(apic, APIC_LVT0));
- 	update_divide_count(apic);
+ static void mmu_split_memory_region(struct kvm *kvm, int slot)
 -- 
 2.53.0
 
