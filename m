@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915798;
-	b=q72B0/OLMrcoVK63i+0LgUKGL1+1s2FTCeJANOM1wmvN7BG5E3e4j3KykmNZJYdw13ka
-	 FL6/+K5WeeBvCQxlEtDRNvUGv9IgQOu48eBqkbUzsEhnqmOGzVs2+WS4hnjrCTiSZcD2/
-	 vP9z0vN5zXSTWelhWs4OwNWHB72m2NKFXHoeHLy6ikkN7RfgrcY4UbSr+4/eg+YC8XgSW
-	 Se9PpJtM0CgNOGuTTlPKAdv83Vgl6+q28QbNCWV1G7qUPRJWzzY7vMiUrpjv7QhXxxlWG
-	 jmMd30JGBdSwJEy8+pUqXCToyjjimLM14DDWm1qy0/8e3QzO6T5YD0ntSSeM0rFZ9qw==
+	t=1796915801;
+	b=z+YXIy6MrEK0A4xHQqXA3MPNxStGX8QA949vxm04oYmA+9KRCvSHdEA6NVkhXUB2om1p
+	 2qoAbO0IipQJ3juBb4I0mLYEgRmDZUPrMEph+1Gnk0CLrvuO0brt2d8gi1vfLOGMNYqHj
+	 SvnKkWgIhoHFpOk+9H9Rlj9MxZl2qFsp6ei8MkIZvVhxifQX1pL0U4iC1cHVkQpf84os+
+	 Df2xRMh8YjoMcsbGUFocyRQvyypB/VR9UK0vEsw1Xc6CCsqNRq6B2f5lE042pJrh4PiHO
+	 9qPYKxP9Lg1tRQlM8zvZBPHV7GTkGCPwYcMohB3TozmoE2Zhcc1/k4OrYOKhyUPcmIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915798;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915801;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=dSX3neh3igamnhc+GoB4hi1pISD5Gdjb6taWGK6xTPw=;
-	b=mCWTEBaiRXLm5ot+BgvuwdVV0uw2tdQrWdJcKMI99RKXFtVkDGYQcWfFCSgie0n7vQuX
-	 gwBiqQ2DDMAc4MoMFu/a1uTRv/71LBlMDO02QD7qBF479rgGRRLVrPIskyQ9u1smNxdoW
-	 Vm+JWYeniwJg0zTk3p7QWa92mxYous1072/KF6os7wxsQ3pFZqCMR64sGKeoZLPAEzv0o
-	 HgSQ48tqxMj3ZhCqD1LuA8Pdm6GSQ1oPO2R1FK2kgxD9+smyGnkd5D4iWD5DGam76hhR0
-	 UjlQ13ZS1WmBhuvRkag01C43K7c2FZxRgODYlEoIBnupp9t6tEzkbvoeTxGzknQ3Hhg==
+	bh=ENortKjaoaN6MHueJBS4fMtGagARC8pn2KanpXd5FIs=;
+	b=foh8Ie7u44i8AG+NLASrpz5Vx1jKKnPyRFRjCQUoAS8Yqn0RJb5FGeyJUnDSHuOqucjT
+	 yIvuSREApMi44TL8ogEE3RKasdP7miK75T68vL0y46VCYaC5U34ihxGAezfnL/zZUWqg+
+	 0f5Rt7zqlR8NjsUYlalQF0jxjew1n5dQEkUWuW4HcgzSCBUG8wCLceFmaqcKcXNTRkJz7
+	 okhQvU0K9kHBbzYhf4QiLw+7ux6LX/F9iovVmf3zWYkhJQoE0mtATAe2Uy+NCOx9rXVO5
+	 Xoro1Xpa7zZthos7R8J02Cpnu/w1ThBOoO0rYdN0Vsj/bUibWAILQJubqJTHnO0gtHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hNHOeiwe;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sUw2lV7T;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02393606A325;
-	Thu, 10 Dec 2026 15:16:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E29D3606A31A;
+	Thu, 10 Dec 2026 15:16:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hNHOeiwe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5779D1F0092B;
-	Thu, 10 Dec 2026 15:16:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sUw2lV7T
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 415CC1F0092B;
+	Thu, 10 Dec 2026 15:16:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915797;
-	bh=dSX3neh3igamnhc+GoB4hi1pISD5Gdjb6taWGK6xTPw=;
+	s=korg; t=1796915800;
+	bh=ENortKjaoaN6MHueJBS4fMtGagARC8pn2KanpXd5FIs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hNHOeiweCUPNgF2wILDqJ8vLKcSb6NtX6djdXAO7NUX6h3fqsHCsv3oc7RAMysstQ
-	 38MuGpBDdY7nsv6Q2ihNp0L+crnbalVQfHIWaBh5BnTpf8fruwg/+7iWmU8z0zGsp1
-	 7tVbmHZdGiToktOBS4i9TVCF/bVoYKMmho+7P0z4=
+	b=sUw2lV7TrHZfknYgnX1MiYzuIJU1p09kIjnzGvS8A00GaCAYDAIXJC+KZgYk6OThP
+	 tYMbaIaQmXwohAl23dBVM1T7rKEZz2MWSeYO/YsbrwkB/4wkEsPwYNX5VW4ktvJUap
+	 TLBcMNcERIqUYXJeOlw4FZqI+bZdtYG757Pw3m3c=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Gu Bin <gubin@cmss.chinamobile.com>,
+	Yaohan Li <shunsheng1218@gmail.com>,
 	"Michael S. Tsirkin" <mst@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 159/502] tools/virtio/virtio_test: advance next_reset by reset_n, not completed
-Date: Thu, 10 Dec 2026 14:35:07 +0100
-Message-ID: <20261210134027.422416534@linuxfoundation.org>
+Subject: [PATCH 6.6 160/502] virtio_console: defer HVC polling out of the virtqueue callback
+Date: Thu, 10 Dec 2026 14:35:08 +0100
+Message-ID: <20261210134027.447741545@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -68,46 +68,76 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Gu Bin <gubin@cmss.chinamobile.com>
+From: Yaohan Li <shunsheng1218@gmail.com>
 
-[ Upstream commit 8f5c79a95d007c7577201e1b6066f58770fe8f9a ]
+[ Upstream commit bf04ebd04ece76f4d1f52ea45b518e0da9fde1aa ]
 
-run_test() arms the next device reset with
+The input virtqueue callback calls hvc_poll() on port->cons.hvc
+without any synchronization against HVC adapter removal.  A port
+removed via a VIRTIO_CONSOLE_PORT_REMOVE control message runs
+unplug_port() -> hvc_remove(), which drops the adapter's last
+tty_port reference and frees it, while the callback may still be
+about to dereference the freed adapter:
 
-	while (completed > next_reset)
-		next_reset += completed;
+    BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave
+    BUG: KASAN: slab-use-after-free in __hvc_poll
 
-next_reset starts at reset_n, but each rearm advances the threshold by
-the absolute completion count instead of the configured interval, so
-the reset cadence stretches after every reset: with reset_n == 16 the
-resets fire at completions 17, 34, 68, 136, ... instead of every 16
-completions, and only a handful of resets happen over the whole run.
+Both sides hold only the port kref; nothing protects
+struct hvc_struct between the callback's pointer read and its use.
 
-Advance next_reset by reset_n so resets stay evenly spaced, matching
-the --reset=<n> option meaning.
+Do not touch the adapter from hard IRQ context at all.  Only wake
+the HVC worker with hvc_kick(): khvcd polls registered adapters
+while holding hvc_structs_mutex, which also serializes
+hvc_port_destruct() before it removes the adapter from the list
+and frees it, so the worker can never poll a removed adapter.  The
+callback now only reads the adapter pointer value (never
+dereferences it) to decide whether to kick; a stale value can cause
+at most a harmless extra kick.  The IS_ERR_OR_NULL() check also
+avoids waking the worker for a port whose hvc_alloc() failed.
 
-Fixes: 264ee5aa81ec ("tools/virtio: Add --reset")
-Signed-off-by: Gu Bin <gubin@cmss.chinamobile.com>
+The price is one extra scheduling latency for console input
+delivery.  A 64-byte echo benchmark over a virtio console port
+shows no significant difference (RTT p50 0.089 ms vs 0.083 ms,
+855 vs 767 msg/s).
+
+The race and the fix were verified with an injection-assisted QEMU
+setup: stalling the callback between the waitqueue wakeup and the
+adapter access while a QMP device_del removes the port produces six
+slab-use-after-free reports per run on the unpatched kernel and
+zero reports with this change.
+
+This issue was investigated and the fix was developed with AI
+assistance (ZCode/GLM-4).
+
+Fixes: 203baab8ba319 ("virtio: console: Introduce function to hand off data from host to readers")
+Signed-off-by: Yaohan Li <shunsheng1218@gmail.com>
 Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
-Message-ID: <20261105074741.2177-1-gubin@cmss.chinamobile.com>
+Message-ID: <20261105114450.971521-1-shunsheng1218@gmail.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- tools/virtio/virtio_test.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/char/virtio_console.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/tools/virtio/virtio_test.c b/tools/virtio/virtio_test.c
-index 028f54e6854a8..b8deca893f122 100644
---- a/tools/virtio/virtio_test.c
-+++ b/tools/virtio/virtio_test.c
-@@ -250,7 +250,7 @@ static void run_test(struct vdev_info *dev, struct vq_info *vq,
+diff --git a/drivers/char/virtio_console.c b/drivers/char/virtio_console.c
+index 02a5bb356418a..1fdc8b073ef25 100644
+--- a/drivers/char/virtio_console.c
++++ b/drivers/char/virtio_console.c
+@@ -1794,7 +1794,14 @@ static void in_intr(struct virtqueue *vq)
  
- 				started = completed;
- 				while (completed > next_reset)
--					next_reset += completed;
-+					next_reset += reset_n;
- 			}
- 		} while (r == 0);
- 		if (completed == completed_before && started == started_before)
+ 	wake_up_interruptible(&port->waitqueue);
+ 
+-	if (is_console_port(port) && hvc_poll(port->cons.hvc))
++	/*
++	 * Leave HVC polling to the khvcd thread: it walks its adapter list
++	 * under hvc_structs_mutex, which also serializes adapter
++	 * destruction, so it cannot poll a removed adapter.  Do not touch
++	 * the adapter here: hvc_remove() can free it concurrently during
++	 * port unplug and this callback holds no reference to it.
++	 */
++	if (!IS_ERR_OR_NULL(READ_ONCE(port->cons.hvc)))
+ 		hvc_kick();
+ 
+ 	kref_put(&port->kref, remove_port);
 -- 
 2.53.0
 
