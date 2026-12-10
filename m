@@ -1,54 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913608;
-	b=BV74RLRQZWhcVGp/V14QEMzgvY6P/vrDr8ETfVE//hT1QRR1pzyYDF07iU/ttVmr2lWT
-	 FC+/xEcsOdqz7hO1YJQNWc1s8f7VeAm4+iA7eHg+INPWEnpV0MXnm/12qMvl2k+XASdlK
-	 r8vLGxrokaWqN4F5iqvOSrLX++Wrrf9fTDptsSf6U5PjyH0Tbue/1P7Lhh+H+BGfN+SHO
-	 zOeJfPF8FPin1iA638ihxBdlm6JL1jZaMPp2rA5EA2Mz9LoiZjPyN5rJ6SuSV5B1EmfOs
-	 wwYMiBZqHO7j5jfTLqjGDNj4xRhkF5A2WVAFUVsioCmWnnQTJuPn8m/5W3svTKoDUGw==
+	t=1796913610;
+	b=kykP5xvWiABXvl3A5DTwK2wT8FxqgrWqe/xTOorovGjOmKqSZmBezcHKXLJCge1LT9NO
+	 7v/XWN7VwSzmql6SfU/yNEXbHUJxLv5sllPvGyquKFcgwhyQFXgwR275V0d31lkRakJML
+	 mOh5X4PAXQMkffK/Or8YwgXc/KXN8B7sYFo6PfpIyjmOU4WzL708VBHLk+Hf+1MeZUUpG
+	 NPmRyWCZbYxU/PtJlvCIy+1ijpL1FsnyOSBwCnkEVsfKbCvNYj1ldjJwPyI/RRJXUbvrQ
+	 rjqVzAUyYLAwCsrerjaHZrvSJRkSuM88LiYcBrRafCWpNdvYBEAiLZ7M4Ou8uaEn2mA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913608;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913610;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ytL/DITTFhIG3Y/WXKqUkBw6ZJ1JKGLYbrfXnwWRhz8=;
-	b=WGhTPW6NsWpj+nv8M8DGfbg85j2yAG0FzepdsO2ypCGt3PFEZzHb917NbUwwiqLRvt7X
-	 BqjFNXZkTCYPOVGLYQWFinKTsjSAzmFcx0X8SO3TgCX0WdVrrMBeP/qPJEQkblT+skSH1
-	 GysHt1ECX8i7rJoXgolKHVbfveVbThPTHHbcDf/ARlmHj/Oe575ImpsWLG6WAwGyyB3wS
-	 dTiolISsk6tFqpZ2NvuQCDV1d89DY6pvyVc+nZ9hDc6zgIY/n9VonEEBmX+TgxsEMNnVL
-	 KA8YljDuEH2msD+KF7IVYKqATAcvGoJLFUA2eTpb2Teg4SW2HbFRYJgY0CcP+z+t/Yw==
+	bh=1vavRO9zLAqYl8QLswetli9He2Eg+A+mhU2n+YumTmA=;
+	b=AMYtshN/L8BIUVIxhkMuJOE1N2DMdP3jwDYERRmVC3pKDHnOuymHRmGaCBS+LlByoLLS
+	 m0zUz9gsBdtjI6OdFlzFlB73kq/6/Ecs/TbZtGzEOiJfg+AvRYdFjrgkXz1mRBV0RMa5U
+	 MksYQNxhbe5+5Ka50oMMzAMcO/nLQq3OCdavl+IN55GV+4j7C43P+UhsOdykdZVimvNPp
+	 59wezPXAu+rP8PAoPnuQ+xF6bbd3pnAaD88UXAVIjvtP4A3UA0pKuIxsKx4skc7H3ps9I
+	 4RIzeXWX0yUksFmw6yrA+2mYJL24OBqFOX4aNwMiR9GjUPJDarYRFucagyE0Gup5RdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OtloU02v;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0bkiaOy4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8190F606A31A;
-	Thu, 10 Dec 2026 14:40:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D96BB606A31A;
+	Thu, 10 Dec 2026 14:40:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OtloU02v
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A8391F0092B;
-	Thu, 10 Dec 2026 14:40:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0bkiaOy4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3811D1F00936;
+	Thu, 10 Dec 2026 14:40:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913607;
-	bh=ytL/DITTFhIG3Y/WXKqUkBw6ZJ1JKGLYbrfXnwWRhz8=;
+	s=korg; t=1796913610;
+	bh=1vavRO9zLAqYl8QLswetli9He2Eg+A+mhU2n+YumTmA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OtloU02vTPtZ63YPOCsf0LpVXwOjK8M1ELxfRp1m1UoOOndXepsLcRSJKX7LnHCEi
-	 uz1vgie5LBPpUiRO5w3CKscxcnKcJRfKrlOYv+OYafJSrcte4g6NQhqsmzUAu6p1KR
-	 vilTfFckw2w8omIIdLo0FAq+08EvYLR7Vt3lhT50=
+	b=0bkiaOy4BQTqGav/X7ZCHR9rHuQuc8c1J+pO7LGPBXd8frmdJWGliTVBB1qV0cJGW
+	 FB0bSDDgP98cNcOxT6GY3x4d+dlb8IDzRXSnjWMx59qH62uAfvTeoHxKEVxn3KLAIP
+	 VTXb82rheG6c0tGZiUloCM8dsiTPVgEjVcKdz1jo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Borislav Petkov <bp@alien8.de>,
-	Vineet Gupta <vineet.gupta@linux.dev>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 520/588] kbuild: move gccs -Wconstant-logical-operand to W=2
-Date: Thu, 10 Dec 2026 14:39:52 +0100
-Message-ID: <20261210134045.138194684@linuxfoundation.org>
+	Lee Jones <lee@kernel.org>,
+	Guenter Roeck <linux@roeck-us.net>
+Subject: [PATCH 6.18 556/588] watchdog: sbsa: Evaluate MediaTek WS0 workaround after IRQ fallback
+Date: Thu, 10 Dec 2026 14:40:28 +0100
+Message-ID: <20261210134046.008051011@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -70,54 +67,76 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Vineet Gupta <vineet.gupta@linux.dev>
+From: Lee Jones <lee@kernel.org>
 
-[ Upstream commit 4d8996081dd19c177c44a83e74715ddf220e3452 ]
+commit f4bad0cee5aeeff5bfc515d8973d06279d050a82 upstream.
 
-GCC 17 adds -Wconstant-logical-operand to -Wall. It warns when an operand
-of && or || folds to a constant other than 0 or 1. Unlike clang's version,
-it also checks constant left operands and operators that come from a
-macro expansion. With CONFIG_WERROR=y, an x86 defconfig build fails in
-prepare0:
+sbsa_gwdt_probe() calls sbsa_gwdt_get_version() and applies the
+MediaTek WS0 race workaround before attempting to request the WS0
+interrupt.  If platform_get_irq() or devm_request_irq() fails and the
+driver falls back to single-stage mode (action = 0), neither
+need_ws0_race_workaround nor wdd->min_timeout is updated, leaving
+MediaTek rev 0 hardware without the workaround.
 
-  arch/x86/include/asm/cpufeature.h:72:36: error: use of logical '&&' with constant operand '4194304' [-Werror=constant-logical-operand]
+Move sbsa_gwdt_get_version(), max_hw_heartbeat_ms initialisation, and the
+need_ws0_race_workaround check after the IRQ setup block.
 
-The warning is meant to catch && written for &. Kernel history has no
-such catch. Of the 13 earlier kernel fixes for clang's version, only
-commit dd7fe5d9fd6a ("rtc: max31335: Fix comparison in
-max31335_volatile_reg()") fixed a bug that the warning found. Commit
-394b52462020 ("drm/i915/gem: fix bitwise and logical AND mixup") fixed a
-& written for &&, which the warning cannot see. The other fixes rewrote
-correct code. In GCC's own tree, the warning found two sites since it
-was added, and both were false positives.
-
-Disable the warning for GCC unless W=2 is given. Keep clang's version,
-which skips macros and constant left operands.
-
-Suggested-by: Borislav Petkov <bp@alien8.de>
-Link: https://lore.kernel.org/all/20261104160722.1637541-1-vineet.gupta@linux.dev/
-Signed-off-by: Vineet Gupta <vineet.gupta@linux.dev>
+Fixes: 48defdf6b083 ("watchdog: sbsa: Adjust keepalive timeout to avoid MediaTek WS0 race condition")
+Closes: https://sashiko.dev/#/bug/linux-01e7e345-bbe4-47e2-a2be-00d65eb15869
 Cc: stable@vger.kernel.org
-Acked-by: Nick Desaulniers <ndesaulniers@google.com>
-Reviewed-by: Nathan Chancellor <nathan@kernel.org>
-Link: https://patch.msgid.link/20261105175748.3057520-1-vineet.gupta@linux.dev
-Signed-off-by: Nathan Chancellor <nathan@kernel.org>
-[ sashal: Replaced the separate Kconfig probe with an inline cc-option check in the existing GCC-only warning block. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Signed-off-by: Lee Jones <lee@kernel.org>
+Link: https://patch.msgid.link/20261203173039.1142495-5-lee@kernel.org
+Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- scripts/Makefile.extrawarn |    1 +
- 1 file changed, 1 insertion(+)
+ drivers/watchdog/sbsa_gwdt.c |   30 ++++++++++++++++--------------
+ 1 file changed, 16 insertions(+), 14 deletions(-)
 
---- a/scripts/Makefile.extrawarn
-+++ b/scripts/Makefile.extrawarn
-@@ -181,6 +181,7 @@ endif
+--- a/drivers/watchdog/sbsa_gwdt.c
++++ b/drivers/watchdog/sbsa_gwdt.c
+@@ -328,20 +328,6 @@ static int sbsa_gwdt_probe(struct platfo
+ 	wdd->timeout = DEFAULT_TIMEOUT;
+ 	watchdog_set_drvdata(wdd, gwdt);
+ 	watchdog_set_nowayout(wdd, nowayout);
+-	sbsa_gwdt_get_version(wdd);
+-	if (gwdt->version == 0)
+-		wdd->max_hw_heartbeat_ms = U32_MAX / gwdt->clk * 1000;
+-	else
+-		wdd->max_hw_heartbeat_ms = GENMASK_ULL(47, 0) / gwdt->clk * 1000;
+-
+-	if (gwdt->need_ws0_race_workaround) {
+-		/*
+-		 * A timeout of 3 seconds means that WOR will be set to 1.5
+-		 * seconds and the heartbeat will be scheduled every 2.5
+-		 * seconds.
+-		 */
+-		wdd->min_timeout = 3;
+-	}
  
- ifdef CONFIG_CC_IS_GCC
- KBUILD_CFLAGS += -Wno-maybe-uninitialized
-+KBUILD_CFLAGS += $(call cc-option, -Wno-constant-logical-operand)
- endif
- 
- endif
+ 	status = readl(cf_base + SBSA_GWDT_WCS);
+ 	if (status & SBSA_GWDT_WCS_WS1) {
+@@ -372,6 +358,22 @@ static int sbsa_gwdt_probe(struct platfo
+ 		if (!action)
+ 			dev_warn(dev, "falling back to single stage mode.\n");
+ 	}
++
++	sbsa_gwdt_get_version(wdd);
++	if (gwdt->version == 0)
++		wdd->max_hw_heartbeat_ms = U32_MAX / gwdt->clk * 1000;
++	else
++		wdd->max_hw_heartbeat_ms = GENMASK_ULL(47, 0) / gwdt->clk * 1000;
++
++	if (gwdt->need_ws0_race_workaround) {
++		/*
++		 * A timeout of 3 seconds means that WOR will be set to 1.5
++		 * seconds and the heartbeat will be scheduled every 2.5
++		 * seconds.
++		 */
++		wdd->min_timeout = 3;
++	}
++
+ 	/*
+ 	 * In the single stage mode, The first signal (WS0) is ignored,
+ 	 * the timeout is (WOR * 2), so the maximum timeout should be doubled.
 
 
