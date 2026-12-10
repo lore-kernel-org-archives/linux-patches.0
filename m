@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911211;
-	b=ltVls7Cy5+IvSer3TvwMojIXQuqa7+bjSFYH9A1VmgakS/mDfaIRPMZ/xH8UIK/5egRK
-	 JxKt++fun2xdTTulwsHAk0ubFvC1E/iK2p/lLre/40rwlymeJJWp8yHHPwC50yJ8oTX4e
-	 jfsPUHF16BbcV9fXSRKrHNBQuOBxvYrQ8AYg9W0YCO8JUEBRy3L2K74k/VSmzthfzkmfD
-	 bTywlcOmxfUWMgWJJTYIbmTz49/QRxyJwdFZayO3/G4aBvtKK7GZK2jL2EvOK4LnYMxRZ
-	 AtPZb0evLNUZt7HLIVPyTbUHGFAB6jD4ZloSiWEHO0fnJxdYeR+wZmYTKPS6s0tMHwQ==
+	t=1796911213;
+	b=PghP36pQej/CPOFOoMWhyeCMQdTLOPZlzkNNDoi/prKToJWt4fG0UyZDsppC24ySU0KP
+	 geX9lJ74KudZ9rHc/0Z5qbO8PzFT/4/1EcP38y2/KR1jAU97n5BtQhJjt++3IDJkUI6A9
+	 s7ZmbxNx7g65t2w9B8CZiPGnpGdDgAg4Czv+DtQtwsZnXd89pSh26R/CeTUwRBdowUB3H
+	 qzIzyceN+JheTbqWOq9EGuueNnRvEpIhKqUI56ifLr6htlj6ao/fgi13Z8bC0E2A4KvJ6
+	 8fRIhC045S5H6I6P6I1DhvyDYebJoHFSDk0z3RsI4o1+8mBWcaQuYM/l4yOQnChFuJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911211;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911213;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=s7DMUyCv4bXCJY3YhGkrfwnB3sUH+DBjBy7SJMvK4c0=;
-	b=Ye+FpuavbbChlev9bzthxUFwrUntGdn5HAfYIgcJndqydIlzBvU8/jFQH37FpnmNPYrM
-	 8i/scay/dk6CYLagbG2PqpswPuBxDjv27kp4MTsi6AF9S+oJoROL/F5I4zSU2RVfqzTtH
-	 dIGcqPjtwqyrWBPCq/mdvySRCAR0qmm0BXLyOHVd68Dz7rFmyxBl0Ve89pjrwndwSiQpv
-	 oDUhpg7pJ+JXXG1B6PvGSyDaA2LaUHNlzyVJRlHctXO37c28WKRBYUQy5b9ajU/ko9l2Z
-	 gWYBorYZscgqt7/9Cg6AjgojZvR32BxzCEtJqXonK/gJdlWb33I2sovUvGsNiesVWIw==
+	bh=851vwZyQLpGEuMhNyJe6f/aS2P6L7/XDTi0htv/T9d8=;
+	b=pMAb4ULazq+iotnAV8ooG8hVs7KoFrGkmmcj2fiLHwb2IOKbO7aFFx1NWT2f0FWH35is
+	 eudEpXUv+X3WiC+bRHLTfUG9hJImLLyRMQpnKRe9KlWawI7RAz9UNS3M5D4qpTx2c3Pss
+	 YuOlDs4N/Q1QXw/UXUZ6kDUadn1e7NtXrqUGf7CjjlshTrJy4pe8Aib+XFusdNoe6e5I2
+	 0vB/ubt8iv/TzzZLEE/btB8beEFt9K3gvIgaOD/fj89J6WFq8xuxZPoloNvd+3qAi32OJ
+	 fxllY8/SrwDhTwDt2kzPFh8PuUEJpnTGN/l9w2yO8P4S5mfCa2ZEVdXTJAwAl4hnjeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QcoHAIEM;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xVTZkBu2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AF2E606A6A1;
-	Thu, 10 Dec 2026 14:00:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCA4F606A68D;
+	Thu, 10 Dec 2026 14:00:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QcoHAIEM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 643411F00A10;
-	Thu, 10 Dec 2026 14:00:10 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xVTZkBu2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39C511F0092B;
+	Thu, 10 Dec 2026 14:00:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911211;
-	bh=s7DMUyCv4bXCJY3YhGkrfwnB3sUH+DBjBy7SJMvK4c0=;
+	s=korg; t=1796911213;
+	bh=851vwZyQLpGEuMhNyJe6f/aS2P6L7/XDTi0htv/T9d8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QcoHAIEMxs9uIWvoJ+1/J6eR2H3qP4uiXEVotLih/NP32qafpaICxYHzbsEl8SPOL
-	 Pq7w0Ig/FJKAOlpg7iN9RbaCYOssDnWnPg1xoRE3P+fPve6jR7May1Fk0wPPhDfQ8t
-	 mXV/AwZ9MHCaMzM5yGNnoQp2y2bjReH8Yok7I/gM=
+	b=xVTZkBu2RBTi6pNKzOt6MU8ALPAMlqWB2Hz0NcdyhW5eA38uZIW7AH2Zl0EUKrlY2
+	 efoxJ0rCkHwWXzDiQMvZ2RsRwg/rrWJqZ+yCThUOC3uTkT8sCue3MIiVvfdL9MM7XC
+	 x3m25seAnCDaWawUVBS1c99v5UM3t4wda5fpRY4M=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Yvan Janssens <yvanj@cyber.gent>,
-	Janosch Frank <frankja@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>
-Subject: [PATCH 7.3 385/509] KVM: s390: vsie: Rewind the PSW of ESA mode guests in the right format
-Date: Thu, 10 Dec 2026 14:38:52 +0100
-Message-ID: <20261210134033.561310345@linuxfoundation.org>
+	Steven Rostedt <rostedt@goodmis.org>,
+	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+Subject: [PATCH 7.3 386/509] tracing/probes: Zero out faulted dereferenced fields
+Date: Thu, 10 Dec 2026 14:38:53 +0100
+Message-ID: <20261210134033.589705707@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -68,75 +67,251 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yvan Janssens <yvanj@cyber.gent>
+From: Steven Rostedt <rostedt@goodmis.org>
 
-commit d3b0c4110059343eec3ec32468c085f4d8863c58 upstream.
+commit 23c8af89aac3feb3867c5eb47aca5b3a2dccb70e upstream.
 
-ESA-mode guests in vsie have existed since commit b0ad874d9852 ("KVM:
-s390: vsie: Allow non-zarch guests"); they use the 8-byte short PSW -
-the mask and instruction address share one doubleword.
+While looking at tasks global descriptor tables, I discovered the
+following anomaly:
 
-vsie's PSW rewind originally still changed the second doubleword, which
-is unused in ESA mode, so the instruction is skipped instead of
-repeated. One visible effect is that the first STFLE after entering SIE
-does nothing in a nested guest.
+~# echo 't:sched sched_switch prev=prev mm=(task_struct)prev->mm ppgd=(task_struct)prev->mm->pgd' > /sys/kernel/tracing/dynamic_events
 
-This patch adds a vsie-specific rewind function that handles both
-formats; no short-PSW type is introduced - for ESA guests mask and
-address are written into the mask field.
+The above creates a tprobe on the sched_switch tracepoint and records the
+previous task_struct pointer, it's mm_struct and the pgd the mm_struct
+points to.
 
-Fixes: b0ad874d9852 ("KVM: s390: vsie: Allow non-zarch guests")
-Cc: stable@vger.kernel.org # 7.1+
-Signed-off-by: Yvan Janssens <yvanj@cyber.gent>
-Reviewed-by: Janosch Frank <frankja@linux.ibm.com>
-Reviewed-by: Christian Borntraeger <borntraeger@linux.ibm.com>
-[frankja@de.ibm.com: Changed commit message as suggested by Christian]
-Signed-off-by: Janosch Frank <frankja@linux.ibm.com>
+~# trace-cmd start -e tracepoints:sched
+
+            bash-1050    [000] d..3.    90.829478: sched: (__probestub_sched_switch+0x0/0x10) prev=0xffff88d30b623600 mm=0xffff88d30108c600 ppgd=0xffff88d33352b000
+          <idle>-0       [002] d..3.    90.836024: sched: (__probestub_sched_switch+0x0/0x10) prev=0xffff88d301870000 mm=0x0 ppgd=0x0
+     rcu_preempt-15      [002] d..3.    90.836031: sched: (__probestub_sched_switch+0x0/0x10) prev=0xffff88d3013ad100 mm=0x0 ppgd=0xffff88d33352b000
+
+The first event has is a user task that has both a valid mm_struct and a pgd.
+The second event is a kernel task where the mm_struct is NULL and so is the
+dereferenced pgd pointer.
+
+The third event is where things looked strange. The mm_struct is NULL but
+the dereferenced pgd has a value! That is: NULL->pgd produced something
+other than zero.
+
+The reason for this is that the probe_mem_read() and probe_mem_read_user()
+do not write to the destination on failure. The process_fetch_insn_bottom()
+loop does not check the return value of the dereference (as it is the last
+one), and does not update the event. That leaves the value for that failed
+field to be whatever was in the ring buffer at that time.
+
+Have both probe_mem_read() and probe_mem_read_user() set the destination to
+zero on failure to read the address.
+
+Now all pgd are zero when mm is zero.
+
+Also update the stage 2 of process_fetch_insn_bottom() to not return on
+fault but to just set the value to zero and also do not even bother
+dereferencing the address if the value is already zero. This allows the
+code to continue and fill in the zero into the memory location on the
+ring buffer.
+
+Link: https://lore.kernel.org/all/20261124092447.4dbf5233@gandalf.local.home/
+
+Cc: stable@vger.kernel.org
+Fixes: 533059281ee59 ("tracing: probeevent: Introduce new argument fetching code")
+Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/s390/kvm/s390/vsie.c |   18 ++++++++++++++++--
- 1 file changed, 16 insertions(+), 2 deletions(-)
+ kernel/trace/trace_probe_tmpl.h |  103 ++++++++++++++++++++++++++++++++--------
+ 1 file changed, 83 insertions(+), 20 deletions(-)
 
---- a/arch/s390/kvm/s390/vsie.c
-+++ b/arch/s390/kvm/s390/vsie.c
-@@ -987,6 +987,20 @@ static inline void clear_vsie_icpt(struc
- 	vsie_page->scb_s.icptcode = 0;
+--- a/kernel/trace/trace_probe_tmpl.h
++++ b/kernel/trace/trace_probe_tmpl.h
+@@ -96,7 +96,8 @@ fetch_store_symstring(unsigned long addr
+ 		return -ENOMEM;
+ 
+ 	__dest = get_loc_data(dest, base);
+-	len = sprint_symbol(namebuf, addr);
++	/* Do not dereference NULL pointers */
++	len = addr ? sprint_symbol(namebuf, addr) : -1;
+ 	if (len < 0) {
+ 		*(u32 *)dest = make_data_loc(0, __dest - base);
+ 		return 0;
+@@ -133,13 +134,65 @@ process_common_fetch_insn(struct fetch_i
+ 	return 0;
  }
  
-+static void vsie_rewind_psw(struct kvm_s390_sie_block *scb, int ilen)
++/* On failure, zero out the destination */
++static nokprobe_inline int
++do_probe_mem_read_user(void *dest, void *src, size_t size)
 +{
-+	u64 addr_mask;
++	int ret;
 +
-+	if (atomic_read(&scb->cpuflags) & CPUSTAT_ZARCH) {
-+		scb->gpsw.addr = __rewind_psw(scb->gpsw, ilen);
-+		return;
-+	}
-+	/* ESA short PSW: mask and address both live in gpsw.mask */
-+	addr_mask = scb->gpsw.mask & PSW32_ADDR_AMODE ? PSW32_ADDR_INSN : 0x00ffffffUL;
-+	scb->gpsw.mask = (scb->gpsw.mask & ~PSW32_ADDR_INSN) |
-+			 ((scb->gpsw.mask - ilen) & addr_mask);
++	/* Do not dereference NULL pointers */
++	ret = src ? probe_mem_read_user(dest, src, size) : -1;
++	if (ret < 0)
++		memset(dest, 0, size);
++	return ret;
 +}
 +
- /* rewind the psw and clear the vsie icpt, so we can retry execution */
- static void retry_vsie_icpt(struct vsie_page *vsie_page)
++/* On failure, zero out the destination */
++static nokprobe_inline int
++do_probe_mem_read(void *dest, void *src, size_t size)
++{
++	int ret;
++
++	/* Do not dereference NULL pointers */
++	ret = src ? probe_mem_read(dest, src, size) : -1;
++	if (ret < 0)
++		memset(dest, 0, size);
++	return ret;
++}
++
++static nokprobe_inline int
++do_fetch_store_string(unsigned long addr, void *dest, void *base)
++{
++	/* NULL addr gets zero size string */
++	if (!addr) {
++		void *__dest = get_loc_data(dest, base);
++
++		*(u32 *)dest = make_data_loc(0, __dest - base);
++		return 0;
++	}
++	return fetch_store_string(addr, dest, base);
++}
++
++static nokprobe_inline int
++do_fetch_store_string_user(unsigned long addr, void *dest, void *base)
++{
++	/* NULL addr gets zero size string */
++	if (!addr) {
++		void *__dest = get_loc_data(dest, base);
++
++		*(u32 *)dest = make_data_loc(0, __dest - base);
++		return 0;
++	}
++	return fetch_store_string_user(addr, dest, base);
++}
++
+ /* From the 2nd stage, routine is same */
+ static nokprobe_inline int
+ process_fetch_insn_bottom(struct fetch_insn *code, unsigned long val,
+ 			   void *dest, void *base)
  {
-@@ -999,7 +1013,7 @@ static void retry_vsie_icpt(struct vsie_
- 		if (!ilen)
- 			ilen = 4;
- 	}
--	scb_s->gpsw.addr = __rewind_psw(scb_s->gpsw, ilen);
-+	vsie_rewind_psw(scb_s, ilen);
- 	clear_vsie_icpt(vsie_page);
- }
+ 	struct fetch_insn *s3 = NULL;
+-	int total = 0, ret = 0, i = 0;
++	int total = 0, ret = 0, i = 0, offset;
+ 	u32 loc = 0;
+ 	unsigned long lval, llval = val;
  
-@@ -1452,7 +1466,7 @@ static int vsie_run(struct kvm_vcpu *vcp
- 		scb_s->icptcode = ICPT_PROGI;
- 		scb_s->iprcc = PGM_ADDRESSING;
- 		scb_s->pgmilc = 4;
--		scb_s->gpsw.addr = __rewind_psw(scb_s->gpsw, 4);
-+		vsie_rewind_psw(scb_s, 4);
- 		rc = 1;
+@@ -147,25 +200,26 @@ stage2:
+ 	/* 2nd stage: dereference memory if needed */
+ 	do {
+ 		lval = val;
++		/* Prevent dereferencing NULL val pointer */
++		offset = val ? code->offset : 0;
+ 		switch (code->op) {
+ 		case FETCH_OP_DEREF:
+-			ret = probe_mem_read(&val, (void *)val + code->offset,
+-					     sizeof(val));
++			do_probe_mem_read(&val, (void *)val + offset,
++					  sizeof(val));
+ 			break;
+ 		case FETCH_OP_UDEREF:
+-			ret = probe_mem_read_user(&val,
+-				 (void *)val + code->offset, sizeof(val));
++			do_probe_mem_read_user(&val, (void *)val + offset,
++					       sizeof(val));
+ 			break;
+ 		case FETCH_OP_CPU_PTR:
+-			val = (unsigned long)this_cpu_ptr((void __percpu *)val);
+-			ret = 0;
++			/* Do not dereference NULL pointers */
++			if (val)
++				val = (unsigned long)this_cpu_ptr((void __percpu *)val);
+ 			break;
+ 		default:
+ 			lval = llval;
+ 			goto out;
+ 		}
+-		if (ret)
+-			return ret;
+ 		llval = lval;
+ 		code++;
+ 	} while (1);
+@@ -175,17 +229,18 @@ out:
+ stage3:
+ 	/* 3rd stage: store value to buffer */
+ 	if (unlikely(!dest)) {
++		offset = code->offset;
+ 		switch (code->op) {
+ 		case FETCH_OP_ST_STRING:
+-			ret = fetch_store_strlen(val + code->offset);
++			ret = val ? fetch_store_strlen(val + offset) : 0;
+ 			code++;
+ 			goto array;
+ 		case FETCH_OP_ST_USTRING:
+-			ret = fetch_store_strlen_user(val + code->offset);
++			ret = val ? fetch_store_strlen_user(val + offset) : 0;
+ 			code++;
+ 			goto array;
+ 		case FETCH_OP_ST_SYMSTR:
+-			ret = fetch_store_symstrlen(val + code->offset);
++			ret = val ? fetch_store_symstrlen(val + offset) : 0;
+ 			code++;
+ 			goto array;
+ 		default:
+@@ -193,27 +248,33 @@ stage3:
+ 		}
  	}
- 	return rc;
+ 
++	/*
++	 * Once val is zero, it is pointing to NULL. Any new dereference is
++	 * also treated as a NULL pointer.
++	 */
++	offset = val ? code->offset : 0;
++
+ 	switch (code->op) {
+ 	case FETCH_OP_ST_RAW:
+ 		fetch_store_raw(val, code, dest);
+ 		break;
+ 	case FETCH_OP_ST_MEM:
+-		probe_mem_read(dest, (void *)val + code->offset, code->size);
++		do_probe_mem_read(dest, (void *)val + offset, code->size);
+ 		break;
+ 	case FETCH_OP_ST_UMEM:
+-		probe_mem_read_user(dest, (void *)val + code->offset, code->size);
++		do_probe_mem_read_user(dest, (void *)val + offset, code->size);
+ 		break;
+ 	case FETCH_OP_ST_STRING:
+ 		loc = *(u32 *)dest;
+-		ret = fetch_store_string(val + code->offset, dest, base);
++		ret = do_fetch_store_string(val + offset, dest, base);
+ 		break;
+ 	case FETCH_OP_ST_USTRING:
+ 		loc = *(u32 *)dest;
+-		ret = fetch_store_string_user(val + code->offset, dest, base);
++		ret = do_fetch_store_string_user(val + offset, dest, base);
+ 		break;
+ 	case FETCH_OP_ST_SYMSTR:
+ 		loc = *(u32 *)dest;
+-		ret = fetch_store_symstring(val + code->offset, dest, base);
++		ret = fetch_store_symstring(val + offset, dest, base);
+ 		break;
+ 	default:
+ 		return -EILSEQ;
+@@ -237,11 +298,13 @@ array:
+ 			if (s3->op != FETCH_OP_ST_STRING &&
+ 			    s3->op != FETCH_OP_ST_USTRING) {
+ 				dest += s3->size;
+-				val += s3->size;
++				/* Only update a non NULL val */
++				if (val)
++					val += s3->size;
+ 				goto stage3;
+ 			}
+ 			code--;
+-			val = lval + sizeof(char *);
++			val = lval ? lval + sizeof(char *) : 0;
+ 			if (dest) {
+ 				dest += sizeof(u32);
+ 				*(u32 *)dest = update_data_loc(loc, ret);
 
 
