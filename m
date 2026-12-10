@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911535;
-	b=u56j4stjsldpZplIFuMunw7M6WN4+9OU96GQmXnYepsEXE+RTHe0A5AysGS3Lb0Ewksz
-	 AlY5V8EmWX35l1VGaw6ghop4G5DPLjLVSVl+jFsl9inxN8yyalWLZfHypT1Em8PlGa8XY
-	 /HB4DVWnsyWdcYAfiatJ+AUQKROoT+LI3Ez+Vj96O/4rld9l0L4TSNDpLwCWBb3SPz3on
-	 Eym0QkKyeKcFdorhb94jjBybZT0tE38rbpU2GVHYRert0hmrKt9mllHqCXnBRL4ai/DEA
-	 iZ2WUg79u0hsYJyZvXIQ8sGdZ9tLm4/UtygQFFcYm1m3dvh3Oj8Y9wmbbOdHSE16Jpg==
+	t=1796911538;
+	b=UrGjFBd2dIR1hIuWw5EzzbPym10UCwMNB1GnZkL3en0kJK+7YUT0Bjqfv4uFdPzQzY38
+	 VY6EXrQUNuWJgjeoyQmmf7P5ITwmYoytpQyefVFgHzKLYqqur95M7YASEa5ostKOlNMgs
+	 XehbQVfnbbIoF6C5RaWBnZB1imlcGQUfVWbWg2ELve7dig2KODV/TNyfkbCP/nKzC3Uxj
+	 KU3bL3AB47szxO55eqtAxalpXdXarvso3AgR4uczVbjPyWQekETNUadHQIRjjvXmlqA51
+	 Nf4ghctKcjxGVDOdIbZZyZGKv5V5mFZSNyD6rJ5GBVQ82+fEtzjfVMChHM/jy0jNzkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911535;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911538;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=6701usWBjBIAI8aeV45/GWP0U8tfOMhjKdtwZ1nv1dM=;
-	b=tDboMyMCFLRVwDL6zX8E+9DQDYFzTsclPSaye4uxxatFQMiS8PLDS6OOxk7/Bd9yPOmE
-	 xoU+xkjrtwuHGCOcluMIG8J02ugilwWScOLmEkYjaxsrC0gkG58SQPVNPpgteYehUUpOP
-	 AVTEly5c4cZZMH9YUbbdZLnqkbJKcpVBubtKtpDe8R6i+a//zM2SrvTWq1VSmdFaJB8ZX
-	 cx53T93UPXhAvBQBPMXtQO4bhDfpJMBvrHI7YPCqOfogKr+OyoXRqzUKtGuIRkOCdIWZq
-	 41D5YGy3T2E34P1Zpl+ofr+x1LdSDE+ZcC3SS4MbAID3CpJk+UEvwjDQI60Vjec1j0Q==
+	bh=1Q2VpAtaolckdb50/S8l2v+9rd5sXIOkgIcZBIt7fLU=;
+	b=p1v1o7OG/RqcSAUSZFazZcn+bsYXOxwqynSjFTfg0NG4mcndONQnyeTO/aDQQrYpUIm0
+	 f2RW0N5Yk65N/JyFPVIP2CaP0K6j23zQwUNo8T0q2+Vc/rnHhEw7oLs1/PfDSB1p7xANm
+	 FmhGcld7GXh6i6Vk3xjZygz9leBeasvhajnf9kiF7cUfzIsR8fGm59dll7cMIB9QECmml
+	 9zX5nzPlG+7zBmtk1K7zy31UwYi0iOiAxfth5Q+oZjpHrUbo8jtT40VxkphEF8ZERIoqF
+	 DkwwiqdgU0wG37vxW9YfhgZB+TdSB896+C3vSy4l3a4+pDO3V1uob9ngmsEZHNxjmOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fdFPqFHx;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CKl71Xiu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5132F606A686;
-	Thu, 10 Dec 2026 14:05:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1390C606A32F;
+	Thu, 10 Dec 2026 14:05:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fdFPqFHx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9AFFE1F00A2B;
-	Thu, 10 Dec 2026 14:05:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CKl71Xiu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 655661F00A14;
+	Thu, 10 Dec 2026 14:05:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911535;
-	bh=6701usWBjBIAI8aeV45/GWP0U8tfOMhjKdtwZ1nv1dM=;
+	s=korg; t=1796911537;
+	bh=1Q2VpAtaolckdb50/S8l2v+9rd5sXIOkgIcZBIt7fLU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fdFPqFHxi7M/B+HdxUtP9wF6jjFe10xmcccck05RCaK0sA8amG0yqMJsuiPSntR17
-	 Qdr6gmCmb7HuGnTkWFgPTHhABf1wC2oHRTEecagIdiJTsI61EopuRB3fCTvog8Axe1
-	 EAQvWgdzSVt2F37aPmu0ZNR5ow82fhLoYs/zhfH0=
+	b=CKl71XiuNRtgqm6vI5GMDsqBZ0e/o6uIcdYQaCX+SA5SeeGBjdRU7n/lzlTFEC6pJ
+	 tCw6EK17Cf/aUdxP6TwlXZ+qqK322zbrCZFdT+eSZku5SgbX5EQYcq0CQNafiLsys9
+	 BzIZtrFIBTJ6aKECh2CdbeEZx+S9sOWNRnupD6dQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	stable <stable@kernel.org>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Rui Miguel Silva <rui.silva@linaro.org>
-Subject: [PATCH 7.3 501/509] usb: isp1760: wait for the TT clear in endpoint_disable
-Date: Thu, 10 Dec 2026 14:40:48 +0100
-Message-ID: <20261210134036.637118114@linuxfoundation.org>
+	Josef Bacik <josef@toxicpanda.com>
+Subject: [PATCH 7.3 502/509] usb: renesas_usbhs: link URBs with interrupts disabled
+Date: Thu, 10 Dec 2026 14:40:49 +0100
+Message-ID: <20261210134036.664113805@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -70,64 +69,76 @@ Content-Transfer-Encoding: 8bit
 
 From: Josef Bacik <josef@toxicpanda.com>
 
-commit 49d3668edddfb442836558963de2797ab5ee076e upstream.
+commit 7b7f7dd39b967156dfbd49631a8ca3ff641b3653 upstream.
 
-The driver sets qh->tt_buffer_dirty and calls usb_hub_clear_tt_buffer()
-when a transfer to a full or low speed device fails or is unlinked while
-it is running. The hub driver stores urb->ep in its list and
-hub_tt_work() hands it back to isp1760_clear_tt_buffer_complete() after
-the CLEAR_TT_BUFFER request to the hub.
+usb_hcd_link_urb_to_ep() and usb_hcd_unlink_urb_from_ep() are to be
+called under the lock of the host controller driver, with interrupts
+disabled. They take hcd_urb_list_lock with a plain spin_lock().
 
-Nothing keeps the endpoint until then. isp1760_endpoint_disable() frees
-the QH at once. If the device is unplugged, the unlink of a running URB
-queues such a request, and usb_disconnect() goes on to free the
-usb_device and its configurations, which hold the struct
-usb_host_endpoint. The callback then reads ep->hcpriv from freed memory
-and, if it is not NULL, writes to whatever it points to. A change of the
-configuration or altsetting only frees the QH, under a callback which
-has loaded ep->hcpriv without the lock.
+usbhsh_urb_enqueue() calls the first one without any lock, with
+interrupts enabled if the URB was submitted from process context.
+usbhsh_queue_done() calls the second one, mostly from the interrupt
+handler of the controller.
 
-The HCD has to wait, like ehci_endpoint_disable(),
-xhci_endpoint_disable() and fotg210_endpoint_disable() do. hub_tt_work()
-calls the callback for every entry, also if the request failed, and
-hub_quiesce() flushes the work, so the wait ends.
+The host mode is used on a uniprocessor board, where the spinlock is
+nothing. There the interrupt for a finished URB can come in the middle of
+the list_add_tail() for the next URB of the same endpoint, and its
+list_del_init() leaves the list of the endpoint corrupted. On an SMP
+kernel the CPU would wait for itself instead.
 
-Fixes: 74ad60292bf0 ("usb/isp1760: Clear TT buffer on interrupted low & full speed transfers")
+usbhsh_queue_done() is also called from usbhsh_urb_dequeue() with
+interrupts enabled.
+
+Take the lock of the driver around both calls.
+
+Fixes: 034d7c13a79c ("usb: gadget: renesas_usbhs: add mod_host support")
 Cc: stable <stable@kernel.org>
 Signed-off-by: Josef Bacik <josef@toxicpanda.com>
-Acked-by: Rui Miguel Silva <rui.silva@linaro.org>
-Link: https://patch.msgid.link/20261027-llm-usb-v1-18-b9751ddb9c7c@linuxfoundation.org
+Link: https://patch.msgid.link/20261027-llm-usb-v1-16-b9751ddb9c7c@linuxfoundation.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/isp1760/isp1760-hcd.c |   11 +++++++++++
- 1 file changed, 11 insertions(+)
+ drivers/usb/renesas_usbhs/mod_host.c |    7 +++++++
+ 1 file changed, 7 insertions(+)
 
---- a/drivers/usb/isp1760/isp1760-hcd.c
-+++ b/drivers/usb/isp1760/isp1760-hcd.c
-@@ -2071,12 +2071,23 @@ static void isp1760_endpoint_disable(str
- 	struct isp1760_qh *qh, *qh_iter;
- 	int i;
+--- a/drivers/usb/renesas_usbhs/mod_host.c
++++ b/drivers/usb/renesas_usbhs/mod_host.c
+@@ -633,6 +633,7 @@ static void usbhsh_queue_done(struct usb
+ 	struct usb_hcd *hcd = usbhsh_hpriv_to_hcd(hpriv);
+ 	struct urb *urb = ureq->urb;
+ 	struct device *dev = usbhs_priv_to_dev(priv);
++	unsigned long flags;
+ 	int status = 0;
  
-+rescan:
- 	spin_lock_irqsave(&priv->lock, spinflags);
+ 	dev_dbg(dev, "%s\n", __func__);
+@@ -652,7 +653,10 @@ static void usbhsh_queue_done(struct usb
  
- 	qh = ep->hcpriv;
- 	if (!qh)
- 		goto out;
+ 	usbhsh_pipe_detach(hpriv, usbhsh_ep_to_uep(urb->ep));
  
-+	/*
-+	 * The hub driver still has a pointer to the endpoint. Wait until it
-+	 * has called isp1760_clear_tt_buffer_complete().
-+	 */
-+	if (qh->tt_buffer_dirty) {
-+		spin_unlock_irqrestore(&priv->lock, spinflags);
-+		schedule_timeout_uninterruptible(1);
-+		goto rescan;
-+	}
++	usbhs_lock(priv, flags);
+ 	usb_hcd_unlink_urb_from_ep(hcd, urb);
++	usbhs_unlock(priv, flags);
 +
- 	WARN_ON(!list_empty(&qh->qtd_list));
+ 	usb_hcd_giveback_urb(hcd, urb, status);
+ }
  
- 	for (i = 0; i < QH_END; i++)
+@@ -955,6 +959,7 @@ static int usbhsh_urb_enqueue(struct usb
+ 	struct usb_host_endpoint *ep = urb->ep;
+ 	struct usbhsh_device *new_udev = NULL;
+ 	int is_dir_in = usb_pipein(urb->pipe);
++	unsigned long flags;
+ 	int ret;
+ 
+ 	dev_dbg(dev, "%s (%s)\n", __func__, is_dir_in ? "in" : "out");
+@@ -965,7 +970,9 @@ static int usbhsh_urb_enqueue(struct usb
+ 		goto usbhsh_urb_enqueue_error_not_linked;
+ 	}
+ 
++	usbhs_lock(priv, flags);
+ 	ret = usb_hcd_link_urb_to_ep(hcd, urb);
++	usbhs_unlock(priv, flags);
+ 	if (ret) {
+ 		dev_err(dev, "urb link failed\n");
+ 		goto usbhsh_urb_enqueue_error_not_linked;
 
 
