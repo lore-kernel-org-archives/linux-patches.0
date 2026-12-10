@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915505;
-	b=vjmwW3hpYnnvUlpn4wWx/ZMEoDldENinPz+XtwVNVXuLrLwypLtmqhCUuBtQV51+KuK9
-	 1jKX5qqh22VLXLKvmE7F9BDPTB7FK11DfVfdmMngeCHX1lazMidpFIxDZcTGjTl+rpwL6
-	 SvRcNrjjZRovABOTLy3KYflxxr4ZO2xIhuw7HM25RWfS3DmTZQOT/gZElIWYQtiRgXRG7
-	 yVlsz6i5bIXtDCuQHoIKrkbGHnCUq9gKWW8vcgN6VZkCzDnA5qxHmgk8eVtBQOaDwCoW+
-	 QUXwfHslqdPPcMDoApXjJ5DfiTsPnLGKG/BB7NIEusrEXC+Ee6bu6bmsXxAyCxOy9lw==
+	t=1796915508;
+	b=GdQavM34KYor5WLqzugaw59u0+CJay4rJod5NQAlZZ7lbdltP8j6nKVkUPcTzTzAGqZZ
+	 l8xc7v9+0K4CKfJYdad378fxYwo5epx87BZvVtdNHOxEa2ceswfg9jUPzYMwSNlEkrfcH
+	 ntgucsHhbD5luEMCpbpMHDYTleS+racl4vvrJTzbJT0YAW/nRvjBmK9R/kdBhCaAR0zLl
+	 ZRCwR3hZnjRqlYKhBhxcO1cBz+K8aUlLLe5W2lyMd/SIVAT5Dbmvm7mL5q1cplGdCJ/Cr
+	 p4bvg5+CjKI7kuBCnhSG5pRM6Q6hLPAwsGwoVfF6N7kXnikX5lJE5+u/v6a5xx40atg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915505;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915508;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=8o3vpZLrLzkNALfJHSPRu4T6cr5ZGCS1h4TzEcxqAXo=;
-	b=oBv1wGu2uJEuDqhJ0Mq93tYmJzlrOfjffKYxxb8txeBCZbst7yxfLLjQTtRtbpVt61kQ
-	 +lScGaYoHVIsxhca00XDNA8XUL9uOheUESTgSUC4h/BBxr5oQ/EY5wicFvEJOXyRSihOK
-	 DpYS5dMD/ZP9c3YPh0UUz4OFP+cAJm0MgKzzqZcqZbsRMlxlygeubhHedF6EwLsnFU+UQ
-	 mO36/ndG1jnRlq00/kil/kv/2rslbfPrr/ioZKp3Jroqzsl2nfMRsIJfLkn0gqTJ9RVM/
-	 txDsn+D+k8G+g5LiPkKcZZJdQZ96RO1q7qcbp94Zx+/CMcFk5ByZZAOJ553ukw04oGA==
+	bh=OgTxJIoHCEa9dqWC49i0Cu34Gx7UE0zcedV9w0UEPzQ=;
+	b=plbfCDb+oQ0bmqnrTB0vLMofmWba0sWDDbpYjSs3KZyZPP3NNEIC02QOIDq8UCOLSsU3
+	 n6T7rCvV4twwIpW+cebaAi195sT67uSKWi7djs+qJ02v/hBsBQ89xKK5EgRtpkuJEYT7u
+	 XjBp2rdz5JmLyS5GbJheMbwqYEN7CLHxfQaHWm6NuEmh0R8q4bE1Z9ZoUA1qtQWJAhdNL
+	 icRVNoQZQlJIppk85tdPd2fLkEh+voBt6u1Cjo+iJo0Zznzm0/8FmmFMdpQ8rAXP+LynI
+	 V8TV4AmQoAUX+vPg/zg0CSCwp/r9S02YoxN0W+TDi5uUmwQGsekkarEOdSjxF/zNVoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1Kw2ka5y;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WR7xhfXS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE467606A325;
-	Thu, 10 Dec 2026 15:11:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71B78606A31A;
+	Thu, 10 Dec 2026 15:11:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1Kw2ka5y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BC451F0092B;
-	Thu, 10 Dec 2026 15:11:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WR7xhfXS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5FC71F00936;
+	Thu, 10 Dec 2026 15:11:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915505;
-	bh=8o3vpZLrLzkNALfJHSPRu4T6cr5ZGCS1h4TzEcxqAXo=;
+	s=korg; t=1796915508;
+	bh=OgTxJIoHCEa9dqWC49i0Cu34Gx7UE0zcedV9w0UEPzQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=1Kw2ka5yviaKwxPwxhyZaO0WCWdjjOPM1oRaXiDqXDQaWNwdc5j2v6UBS7SlXlfLs
-	 Z6otq2THqN9grNvlx0xGpVV6ihhSF/ozSkmZg6e7yvkujwSjEGUk2Nj6hrBa77Pfxx
-	 /crq73HZ8y9l7RiPyE1RpmIHMc+GRpUbHgYCRaOo=
+	b=WR7xhfXSTzlVZ9YxCggtqAJ1mp+ESZbsGT36sG5by/rABc26yvXAYddDkKaxy22bi
+	 pTvQ8YnJYWwX7R7aoilAhaGk/tHDc4mcgEUpTJ9NmYdUzYF2tOMilwD/FvNIlPF1Pu
+	 mndpQQ4UyaLsEN/M/CpQ3DSb06guVDo4A4BvQC7c=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Stefan Teodorescu <fane@google.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Sean Christopherson <seanjc@google.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
+	Daniel Birtwhistle <daniel.birtwhistle@gehealthcare.com>,
+	Kaixuan Li <kaixuan.li@ntu.edu.sg>,
+	Suyuan Wang <stevewong@hust.edu.cn>,
+	Paulo Alcantara <pc@manguebit.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 020/502] KVM: x86: Reset local APIC timer metadata on RESET, INIT, and KVM_SET_LAPIC
-Date: Thu, 10 Dec 2026 14:32:48 +0100
-Message-ID: <20261210134023.660705726@linuxfoundation.org>
+Subject: [PATCH 6.6 056/502] smb: client: fail SMB2 responses with a bad signature
+Date: Thu, 10 Dec 2026 14:33:24 +0100
+Message-ID: <20261210134024.648024245@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -70,139 +70,98 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Sean Christopherson <seanjc@google.com>
+From: Suyuan Wang <stevewong@hust.edu.cn>
 
-[ Upstream commit c876175f4bb87e3e19c6ecdf9b67beb895fe8bda ]
+[ Upstream commit 2a5bd7a2bbb787483cd69ecf099e2b591e3633b2 ]
 
-Reset all of the local APIC timer's metadata that's tied to the current
-state of the timer on INIT (and RESET) and KVM_SET_LAPIC, *except* for the
-TSC deadline when doing KVM_SET_LAPIC, as kvm_timer.tscdeadline subtly
-holds/tracks the value of MSR_IA32_TSC_DEADLINE and isn't computed by
-__start_apic_timer().  In particular, leaving the target expiration as-is
-allows a misbehaving guest to induce a divide error by overflowing a u64.
+smb2_check_receive() checks the response signature when signing is on,
+but a failed check is only logged:
 
-After INIT (or RESET), the divide count register is '0', which translates
-to an actual divisor of '2'.  The other divisors are 1, 4, 8, 16, 32, 64,
-and 128, so the guest can scale the target_expiration from 2x-64x after
-every INIT (or cut it in half, but that's uninteresting).  After enough
-multiplications, things go kablooie.  E.g. setting the target_expiration
-to -1u (TMICT is a 32-bit value) and then scaling by 64x via a divisor
-of 128 generates a #DE after 6 rounds of INIT:
+    rc = smb2_verify_signature(&rqst, server);
+    if (rc)
+            cifs_server_dbg(VFS, "SMB signature verification returned ...",
+                            rc);
+    ...
+    return map_smb2_to_linux_error(mid->resp_buf, log_error);
 
-  Oops: divide error: 0000 [#1] SMP
-  CPU: 0 UID: 1000 PID: 604 Comm: div_error Not tainted 7.3.0-rc7-e86da2bfcc430-sink-all #7307 PREEMPTLAZY
-  Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 0.0.0 02/06/2015
-  RIP: 0010:kvm_lapic_reg_write+0x364/0x7d0 [kvm]
-   <TASK>
-   kvm_set_msr_common+0x649/0x1540 [kvm]
-   vmx_set_msr+0xdb5/0x13a0 [kvm_intel]
-   __kvm_set_msr+0xc4/0x2a0 [kvm]
-   kvm_set_msr_ignored_check+0x1d/0x140 [kvm]
-   __kvm_emulate_wrmsr+0x36/0x170 [kvm]
-   vt_handle_exit+0x1e/0x50 [kvm_intel]
-   kvm_arch_vcpu_ioctl_run+0x972/0x21c0 [kvm]
-   kvm_vcpu_ioctl+0x2c7/0x960 [kvm]
-   __x64_sys_ioctl+0x90/0xd0
-   do_syscall_64+0x9c/0x4d0
-   entry_SYSCALL_64_after_hwframe+0x4b/0x53
-  RIP: 0033:0x421d1b
-   </TASK>
-  Modules linked in: kvm_intel kvm irqbypass
+The status from the response is returned as usual, and the caller goes
+on to use a response whose signature is wrong. This is the path for
+synchronous and compound requests and for smb2_writev_callback(). On a
+signed but unencrypted connection, anyone who can modify the traffic
+can change e.g. a directory listing or file attributes, and the client
+accepts it.
 
-Opportunistically purge the target_expiration and expired_tscdeadline when
-the timer mode changes to/from deadline mode, even though that path should
-be fine (it doesn't interact with the divide count).
+Return the verification error instead. That alone is not enough for
+compound_send_recv(), which still hands the response buffer to the
+caller after check_receive() fails. smb2_compound_op() then maps the
+status from that buffer again and copies the payload out, and other
+callers look at the buffer on error too, e.g. smb2_open_file() parses
+a symlink target out of a STATUS_STOPPED_ON_SYMLINK response. So also
+mark the mid MID_RESPONSE_MALFORMED, and have compound_send_recv() handle
+it like a mid in a bad state: mark the earlier mids cancelled, so that a
+CREATE which did succeed gets its handle closed, and don't pass any
+response on.
 
-Fixes: c301b909e4b9 ("KVM: LAPIC: Apply change to TDCR right away to the timer")
-Reported-by: Stefan Teodorescu <fane@google.com>
-Cc: David Woodhouse <dwmw2@infradead.org>
+Unlike the SMB1 fix in commit dc96f01d54cc ("smb: client: terminate
+session upon failed client required signing"), don't reconnect: this
+runs in the thread that sent the request, and only cifsd should call
+cifs_reconnect(). And fail the request whichever side required signing,
+since a response with a bad signature can't be trusted either way.
+
+Found with a static analysis tool and checked by hand.
+
+Reported-by: Daniel Birtwhistle <daniel.birtwhistle@gehealthcare.com>
+Closes: https://lore.kernel.org/linux-cifs/SN4PR22MB28883DAF57E0B4D4BFB1C22AEEC42@SN4PR22MB2888.namprd22.prod.outlook.com/
+Fixes: 3c1bf7e48e9e ("CIFS: Enable signing in SMB2")
 Cc: stable@vger.kernel.org
-Signed-off-by: Sean Christopherson <seanjc@google.com>
-Link: https://patch.msgid.link/20261028183358.1798566-3-seanjc@google.com
-Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
-Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+Signed-off-by: Paulo Alcantara <pc@manguebit.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/x86/kvm/lapic.c | 30 ++++++++++++++++++++++--------
- 1 file changed, 22 insertions(+), 8 deletions(-)
+ fs/smb/client/smb2transport.c | 7 +++++--
+ fs/smb/client/transport.c     | 8 ++++++++
+ 2 files changed, 13 insertions(+), 2 deletions(-)
 
-diff --git a/arch/x86/kvm/lapic.c b/arch/x86/kvm/lapic.c
-index 1fdb3f396d72f..61d70cf48bf0f 100644
---- a/arch/x86/kvm/lapic.c
-+++ b/arch/x86/kvm/lapic.c
-@@ -1763,6 +1763,23 @@ static void cancel_apic_timer(struct kvm_lapic *apic)
- 	atomic_set(&apic->lapic_timer.pending, 0);
- }
+diff --git a/fs/smb/client/smb2transport.c b/fs/smb/client/smb2transport.c
+index e90d934e1460f..49f4bbf1b72d6 100644
+--- a/fs/smb/client/smb2transport.c
++++ b/fs/smb/client/smb2transport.c
+@@ -887,9 +887,12 @@ smb2_check_receive(struct mid_q_entry *mid, struct TCP_Server_Info *server,
+ 		int rc;
  
-+static void __kvm_lapic_reset_timer(struct kvm_lapic *apic)
-+{
-+	struct kvm_timer *ktimer = &apic->lapic_timer;
-+
-+	cancel_apic_timer(apic);
-+
-+	ktimer->period = 0;
-+	ktimer->target_expiration = 0;
-+	ktimer->expired_tscdeadline = 0;
-+}
-+
-+static void kvm_lapic_reset_timer(struct kvm_lapic *apic)
-+{
-+	__kvm_lapic_reset_timer(apic);
-+	apic->lapic_timer.tscdeadline = 0;
-+}
-+
- static void apic_update_lvtt(struct kvm_lapic *apic)
- {
- 	u32 timer_mode = kvm_lapic_get_reg(apic, APIC_LVTT) &
-@@ -1771,10 +1788,8 @@ static void apic_update_lvtt(struct kvm_lapic *apic)
- 	if (apic->lapic_timer.timer_mode != timer_mode) {
- 		if (apic_lvtt_tscdeadline(apic) != (timer_mode ==
- 				APIC_LVT_TIMER_TSCDEADLINE)) {
--			cancel_apic_timer(apic);
-+			kvm_lapic_reset_timer(apic);
- 			kvm_lapic_set_reg(apic, APIC_TMICT, 0);
--			apic->lapic_timer.period = 0;
--			apic->lapic_timer.tscdeadline = 0;
- 		}
- 		apic->lapic_timer.timer_mode = timer_mode;
- 		limit_periodic_timer_frequency(apic);
-@@ -2769,8 +2784,7 @@ void kvm_lapic_reset(struct kvm_vcpu *vcpu, bool init_event)
- 	if (!apic)
- 		return;
- 
--	/* Stop the timer in case it's a reset to an active apic */
--	hrtimer_cancel(&apic->lapic_timer.timer);
-+	kvm_lapic_reset_timer(apic);
- 
- 	/* The xAPIC ID is set at RESET even if the APIC was already enabled. */
- 	if (!init_event)
-@@ -2807,7 +2821,6 @@ void kvm_lapic_reset(struct kvm_vcpu *vcpu, bool init_event)
+ 		rc = smb2_verify_signature(&rqst, server);
+-		if (rc)
++		if (rc) {
+ 			cifs_server_dbg(VFS, "SMB signature verification returned error = %d\n",
+-				 rc);
++					rc);
++			mid->mid_state = MID_RESPONSE_MALFORMED;
++			return rc;
++		}
  	}
- 	kvm_apic_update_apicv(vcpu);
- 	update_divide_count(apic);
--	atomic_set(&apic->lapic_timer.pending, 0);
  
- 	vcpu->arch.pv_eoi.msr_val = 0;
- 	apic_update_ppr(apic);
-@@ -3096,6 +3109,9 @@ int kvm_apic_set_state(struct kvm_vcpu *vcpu, struct kvm_lapic_state *s)
- 		kvm_recalculate_apic_map(vcpu->kvm);
- 		return r;
+ 	return map_smb2_to_linux_error(mid->resp_buf, log_error);
+diff --git a/fs/smb/client/transport.c b/fs/smb/client/transport.c
+index bba259cebc4ca..c5156c1796aec 100644
+--- a/fs/smb/client/transport.c
++++ b/fs/smb/client/transport.c
+@@ -1290,6 +1290,14 @@ compound_send_recv(const unsigned int xid, struct cifs_ses *ses,
+ 
+ 		rc = server->ops->check_receive(midQ[i], server,
+ 						     flags & CIFS_LOG_ERROR);
++		if (midQ[i]->mid_state != MID_RESPONSE_READY) {
++			spin_lock(&server->mid_lock);
++			for (j = 0; j < i; j++)
++				midQ[j]->mid_flags |= MID_WAIT_CANCELLED;
++			spin_unlock(&server->mid_lock);
++			num_processed = 0;
++			goto out;
++		}
+ 		num_processed = i + 1;
  	}
-+
-+	__kvm_lapic_reset_timer(apic);
-+
- 	memcpy(vcpu->arch.apic->regs, s->regs, sizeof(*s));
  
- 	atomic_set_release(&apic->vcpu->kvm->arch.apic_map_dirty, DIRTY);
-@@ -3103,8 +3119,6 @@ int kvm_apic_set_state(struct kvm_vcpu *vcpu, struct kvm_lapic_state *s)
- 	kvm_apic_set_version(vcpu);
- 
- 	apic_update_ppr(apic);
--	cancel_apic_timer(apic);
--	apic->lapic_timer.expired_tscdeadline = 0;
- 	apic_update_lvtt(apic);
- 	apic_manage_nmi_watchdog(apic, kvm_lapic_get_reg(apic, APIC_LVT0));
- 	update_divide_count(apic);
 -- 
 2.53.0
 
