@@ -1,56 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913212;
-	b=IUBKQIOm1DjJboT44t3vitIV9Xfa4Jsh9NOh28ZWuXGZChnuAK93wmzH2U5sWKXFfJ6H
-	 azbYTaJQ90X3gr34QK4ICQ7iMX3HuDyxo0TyOd+gbp2taR53ctOIpSoZLiDHNdz/C3bnS
-	 wUscysf0Kjhl6NULdUtquZYDhy6+YBsByXaTPUvcbI+JnUtr0kbmuauTY/tply+8uvkwZ
-	 qdnv36jop1VS7SfFn1RZ7mVESUQRGVCRjULng813YLpKALL/NDPnOtQIZzBrfcRHaP9jJ
-	 AMz9QOh79K2SVX+pkDr0h/A7Sh7OLBIFMGoMc9jPZQ/UG5cHJhz+1RHWKHJnQgaIa2w==
+	t=1796913214;
+	b=Ni9dcRxFpjq4ROMF6hBhiPs8Q6NvxAvN51PMO+rZLbTHIb38o6K1pDGxPNUuuexMkL/r
+	 2c/XhMmePon+aAhjqLBx4hUYYTINu53CaolD56VeSQnw58fNzvoHvrRFV/xJU+d8ordEo
+	 ERcQ5+yUSKOsPUgNj02KbkRYN+7OTwabHA3jOGw403D/sV8R58V6YF4xpWF8rJObRDPBN
+	 MrdQYJ2+5qLbvYfAEe6xMtza8O7VEZ+cH4G6BgaiL+MQ6iEHzyQVDO4TRmauMuwaewhY4
+	 dtn8+gF/xZz8lmNFd+hJeIGGK3L7RjZ3BteBTJ/tmc30WJzIEJuLM8frikdtD9QvsQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913212;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913214;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=I0mInW++WFyg1ZAKn1HHb4UtKQhJG63FXj8P8ENgUDM=;
-	b=X1TaG+8sS7kK3tzLA3scDRE2oEPh0ir2dQb3fRB69dNNv9TtKavpK2HMG02mfT9H1q6q
-	 Aybl+5Sj16Zvq80alm24b3PXs9kxPJtabPB3djiEts/m5iUyWOKlYb3uBSLRn9W6pNBdE
-	 E/qGRiyuhyiOwWJJFi8vDMf5BWw6NWDC/LFsXMDYvTAiQXLuNmLNv9rOEXbt/IwqlxKmi
-	 CZzbIw6PDhOgoApOwYBH9rtmQRVZzfmSd6OL3kOfkCGkXTurq+EjiavN0Vm2CQNpqXtG+
-	 P1TQQCMt+QSMax3+KUyjYOqJlw++K9SyVlCb2kIRq377RrUrgbCDluabiu4Fv9i2ZSw==
+	bh=R5wFFrU72ApYCQ1G/VetbBxTgUl0PaNHrqe8hF9jYmE=;
+	b=wMvmc8jTE5Cx44TQCI47vGBJwz6JU9XjcD2ohqw90HNgNs3EDYb2QG48HStiMnrBVDXd
+	 nil/ZFc6h2OCTjIbhdF6W908JN1dDJxGSKukudvUjInhvdJYX9xI0emmG8g9jTjb9iq0M
+	 RowRTX8p2o9LTnQbg0WGInhdRP9sf0MOiXHLMFlbtwYUwPBx4qNV+0tFltoH1lWA2zm0C
+	 pt+M/0o+KmZD08XRQxN8R2pIFlNmy44nKCjXEvF+Ac6cV/fROUH4iYmzYrurx7oZewPGQ
+	 IAfqsMQFWESwEs//Uh2ibHVQcfYpyOu/e5VJSV3iDFVCdWdlnq2yZYeKYz0UdLUYoNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NutlPFYi;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=u9s5GxWE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7E68606A31A;
-	Thu, 10 Dec 2026 14:33:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF1B9606A31A;
+	Thu, 10 Dec 2026 14:33:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NutlPFYi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4FED31F0092B;
-	Thu, 10 Dec 2026 14:33:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=u9s5GxWE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0DFC21F0092B;
+	Thu, 10 Dec 2026 14:33:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913211;
-	bh=I0mInW++WFyg1ZAKn1HHb4UtKQhJG63FXj8P8ENgUDM=;
+	s=korg; t=1796913214;
+	bh=R5wFFrU72ApYCQ1G/VetbBxTgUl0PaNHrqe8hF9jYmE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NutlPFYi/1LAwxvPr69ta7Eesyd9rPhNY4sbTUaAgkOjnL2mrXIjjuhbFF4URO2lG
-	 bhlNux/wUpd7R8Ljv0aYOqscAPzeeupclP3rr/VOI0lOib6+ey3LQsKTtYuCpoTs9I
-	 KCeTKsRNCtRWZCE2uMzDF21fal53oPL/lAekFGcg=
+	b=u9s5GxWEe8o7vCmIbDfVfAdq0DnPSzx69eo62neYkVjBjQecXtE5jIYvRi8Lev+pB
+	 Xi66cwJaf/qWY0fEyGvILIaS8TpPcG4ragYSW2/Rvv2E0B6WLmVDLAevNF712rJZzH
+	 1Akjn9V1JdydC3FBBx8fN1ZwcpI/yqFh6DD2rJqY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Vega <vega@nebusec.ai>,
-	Darong Lu <zzyy19904204639@163.com>,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
-	Ren Wei <weir@nebusec.ai>,
-	Julian Anastasov <ja@ssi.bg>,
-	Pablo Neira Ayuso <pablo@netfilter.org>,
+	Alexander Duyck <alexanderduyck@fb.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 431/588] ipvs: wait grace period before reusing destinations
-Date: Thu, 10 Dec 2026 14:38:23 +0100
-Message-ID: <20261210134042.901120640@linuxfoundation.org>
+Subject: [PATCH 6.18 395/588] fbnic: Initialize and reset the HW stats before they can be read
+Date: Thu, 10 Dec 2026 14:37:47 +0100
+Message-ID: <20261210134042.035439480@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -72,311 +68,139 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Darong Lu <zzyy19904204639@163.com>
+From: Alexander Duyck <alexanderduyck@fb.com>
 
-[ Upstream commit 5367e14e92bbb0779612d36cce7c6e95d3bc5e68 ]
+[ Upstream commit 4b5153b389627d81f80eef49a5f27032c36378f6 ]
 
-An IPVS destination can be removed from a service and immediately reused
-from dest_trash before an RCU grace period has elapsed. Reusing its n_list
-or d_list can make existing readers follow links into another service or
-real-server hash chain.
+The HW stats are kept as running totals that advance by the difference
+between each counter and the value last read, so the last values have
+to be captured before the first read, and rebased whenever the hardware
+counters are reset. Three paths get the ordering wrong.
 
-The grace-period cookie is also saved when a live destination is unhashed
-for an edit and consumed when it is rehashed. Describe rcu_state as the
-cookie for an unlink, covering both trash and rehash cases.
+The fbnic_probe function creates the debugfs directory, including the
+pcie_stats file, before it calls the fbnic_init_hw_stats function. A
+read in that window takes the stats lock before it has been initialized,
+and accumulates deltas against baselines that have not been captured.
 
-When a destination is retrieved from dest_trash, ip_vs_add_dest() currently
-restarts its estimator before waiting for the grace period.
-If the estimator was on a tick chain, ip_vs_stop_estimator() removed
-est->list with hlist_del_rcu(), so an estimator kthread can still be
-traversing that node.
-ip_vs_start_estimator() rewrites the node on its temporary list on success,
-or initializes it on failure, before the current wait. A reader can then
-follow the changed link or stop traversing the chain early.
+On resume, the __fbnic_pm_attach function rebases the stats only after
+it has returned early for a device in init failure mode, though such a
+device still exposes the PCIe stats through debugfs. And during PCI
+error recovery it runs from the resume callback, after the
+__fbnic_pm_resume function has already restored MMIO access from the
+slot_reset callback, so a debugfs read in between takes its delta
+against the values from before the reset and the totals jump by close
+to the full width of each counter.
 
-Wait immediately after retrieving the destination, before starting its
-estimator. The conditional grace-period wait then covers the destination
-list, real-server hash and estimator list on both estimator success and
-failure paths.
+Initialize the stats before the debugfs directory and the devlink
+instance are registered. Rebase them in the __fbnic_pm_resume function,
+in the same stats lock section that restores MMIO access, so no read can
+see the reset counters first, ahead of its init failure check.
 
-Fixes: bcbde4c0a755 ("ipvs: make the service replacement more robust")
-Cc: stable@vger.kernel.org
-Reported-by: Vega <vega@nebusec.ai>
-Reported-by: Darong Lu <zzyy19904204639@163.com>
-Co-developed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-Signed-off-by: Darong Lu <zzyy19904204639@163.com>
-Signed-off-by: Ren Wei <weir@nebusec.ai>
-Signed-off-by: Julian Anastasov <ja@ssi.bg>
-Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
-[ sashal: Added a dest_trash list parameter through the delete helpers and read ipvs into a local before unlinking, because this tree's older dual-hash-table layout and missing helpers differ from upstream. ]
+The issue was found by code review, and the recovery case confirmed by
+hardware testing with forced AER/DPC recovery.
+
+Fixes: 25ba596d137d ("eth: fbnic: add PCIe hardware statistics")
+Fixes: 9f61eb2d185b ("eth: fbnic: add locking support for hw stats")
+Fixes: 05ec5504ff69 ("fbnic: Fix service task races with ndo_stop and PM suspend")
+Signed-off-by: Alexander Duyck <alexanderduyck@fb.com>
+Link: https://patch.msgid.link/179460251204.8819.12233374584808838528.stgit@ahduyck-xeon-server.home.arpa
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/net/ip_vs.h            |   4 +-
- net/netfilter/ipvs/ip_vs_ctl.c | 111 ++++++++++++++++++++++++++-------
- 2 files changed, 92 insertions(+), 23 deletions(-)
+ drivers/net/ethernet/meta/fbnic/fbnic_hw_stats.c | 11 +++++++++--
+ drivers/net/ethernet/meta/fbnic/fbnic_hw_stats.h |  1 +
+ drivers/net/ethernet/meta/fbnic/fbnic_pci.c      | 16 ++++++++++------
+ 3 files changed, 20 insertions(+), 8 deletions(-)
 
-diff --git a/include/net/ip_vs.h b/include/net/ip_vs.h
-index 03279a0b1c1a8..1c389aec14566 100644
---- a/include/net/ip_vs.h
-+++ b/include/net/ip_vs.h
-@@ -770,7 +770,9 @@ struct ip_vs_dest {
- 
- 	struct rcu_head		rcu_head;
- 	struct list_head	t_list;		/* in dest_trash */
--	unsigned int		in_rs_table:1;	/* we are in rs_table */
-+	unsigned long		rcu_state;	/* GP cookie on unlink (trash or rehash) */
-+	unsigned int		in_rs_table:1,	/* we are in rs_table */
-+				need_gp:1;	/* Need GP on rehash */
- };
- 
- /* The scheduler object */
-diff --git a/net/netfilter/ipvs/ip_vs_ctl.c b/net/netfilter/ipvs/ip_vs_ctl.c
-index 5bf70b991cbae..0c2625e055610 100644
---- a/net/netfilter/ipvs/ip_vs_ctl.c
-+++ b/net/netfilter/ipvs/ip_vs_ctl.c
-@@ -64,7 +64,8 @@ int ip_vs_get_debug_level(void)
- 
- 
- /*  Protos */
--static void __ip_vs_del_service(struct ip_vs_service *svc, bool cleanup);
-+static void __ip_vs_del_service(struct ip_vs_service *svc,
-+				struct list_head *dest_trash, bool cleanup);
- 
- 
- #ifdef CONFIG_IP_VS_IPV6
-@@ -591,6 +592,11 @@ static void ip_vs_rs_hash(struct netns_ipvs *ipvs, struct ip_vs_dest *dest)
- 	 */
- 	hash = ip_vs_rs_hashkey(dest->af, &dest->addr, port);
- 
-+	/* Need RCU grace period when rehashing */
-+	if (dest->need_gp) {
-+		cond_synchronize_rcu(dest->rcu_state);
-+		dest->need_gp = 0;
-+	}
- 	hlist_add_head_rcu(&dest->d_list, &ipvs->rs_table[hash]);
- 	dest->in_rs_table = 1;
- }
-@@ -817,6 +823,47 @@ ip_vs_trash_get_dest(struct ip_vs_service *svc, int dest_af,
- 	return dest;
+diff --git a/drivers/net/ethernet/meta/fbnic/fbnic_hw_stats.c b/drivers/net/ethernet/meta/fbnic/fbnic_hw_stats.c
+index c3b9e8fae396f..076bfcac47d67 100644
+--- a/drivers/net/ethernet/meta/fbnic/fbnic_hw_stats.c
++++ b/drivers/net/ethernet/meta/fbnic/fbnic_hw_stats.c
+@@ -539,9 +539,10 @@ static void fbnic_reset_hw_mac_stats(struct fbnic_dev *fbd,
+ 	mac->get_rmon_stats(fbd, true, &mac_stats->rmon);
  }
  
-+/* Add destination in temp list for trash */
-+static void ip_vs_trash_add_dest(struct netns_ipvs *ipvs,
-+				 struct ip_vs_dest *dest, unsigned long istart,
-+				 struct list_head *dest_trash)
-+{
-+	IP_VS_DBG_BUF(3, "Moving dest %s:%u into trash, dest->refcnt=%d\n",
-+		      IP_VS_DBG_ADDR(dest->af, &dest->addr), ntohs(dest->port),
-+		      refcount_read(&dest->refcnt));
-+	/* dest lives in trash with reference */
-+	list_add(&dest->t_list, dest_trash);
-+	dest->idle_start = istart;
+-void fbnic_reset_hw_stats(struct fbnic_dev *fbd)
++void __fbnic_reset_hw_stats(struct fbnic_dev *fbd)
+ {
+-	spin_lock(&fbd->hw_stats.lock);
++	lockdep_assert_held(&fbd->hw_stats.lock);
++
+ 	fbnic_reset_phy_stats(fbd, &fbd->hw_stats.phy);
+ 	fbnic_reset_tmi_stats(fbd, &fbd->hw_stats.tmi);
+ 	fbnic_reset_tti_stats(fbd, &fbd->hw_stats.tti);
+@@ -550,6 +551,12 @@ void fbnic_reset_hw_stats(struct fbnic_dev *fbd)
+ 	fbnic_reset_hw_rxq_stats(fbd, fbd->hw_stats.hw_q);
+ 	fbnic_reset_pcie_stats_asic(fbd, &fbd->hw_stats.pcie);
+ 	fbnic_reset_hw_mac_stats(fbd, &fbd->hw_stats.mac);
 +}
 +
-+/* Put destinations in trash */
-+static void ip_vs_trash_put_dests(struct netns_ipvs *ipvs,
-+				  struct list_head *dest_trash, bool cleanup)
++void fbnic_reset_hw_stats(struct fbnic_dev *fbd)
 +{
-+	spin_lock_bh(&ipvs->dest_trash_lock);
-+	if (list_empty(&ipvs->dest_trash) && !cleanup)
-+		mod_timer(&ipvs->dest_trash_timer,
-+			  jiffies + (IP_VS_DEST_TRASH_PERIOD >> 1));
-+	list_splice(dest_trash, &ipvs->dest_trash);
-+	spin_unlock_bh(&ipvs->dest_trash_lock);
-+}
-+
-+/* Put destinations in trash and save the RCU state */
-+static void ip_vs_trash_save_dests(struct netns_ipvs *ipvs,
-+				   struct list_head *dest_trash, bool cleanup)
-+{
-+	struct ip_vs_dest *dest;
-+	unsigned long rcu_state;
-+
-+	if (!list_empty(dest_trash)) {
-+		/* Remember when dests were removed and added to dest_trash */
-+		rcu_state = get_state_synchronize_rcu();
-+		list_for_each_entry(dest, dest_trash, t_list)
-+			dest->rcu_state = rcu_state;
-+		ip_vs_trash_put_dests(ipvs, dest_trash, cleanup);
-+	}
-+}
-+
- static void ip_vs_dest_rcu_free(struct rcu_head *head)
- {
- 	struct ip_vs_dest *dest;
-@@ -1033,8 +1080,16 @@ __ip_vs_update_dest(struct ip_vs_service *svc, struct ip_vs_dest *dest,
- 	if ((udest->conn_flags & IP_VS_CONN_F_FWD_MASK) !=
- 	    IP_VS_DFWD_METHOD(dest) ||
- 	    udest->tun_type != dest->tun_type ||
--	    udest->tun_port != dest->tun_port)
-+	    udest->tun_port != dest->tun_port) {
-+		bool unlinked = dest->in_rs_table;
-+
- 		ip_vs_rs_unhash(dest);
-+		if (unlinked) {
-+			dest->rcu_state = get_state_synchronize_rcu();
-+			/* Need grace period in this or next dest update */
-+			dest->need_gp = 1;
-+		}
-+	}
- 
- 	/* set the tunnel info */
- 	dest->tun_type = udest->tun_type;
-@@ -1218,6 +1273,11 @@ ip_vs_add_dest(struct ip_vs_service *svc, struct ip_vs_dest_user_kern *udest)
- 	dest = ip_vs_trash_get_dest(svc, udest->af, &daddr, dport);
- 
- 	if (dest != NULL) {
-+		/* Readers may still follow the n_list, d_list or estimator list
-+		 * links. Wait before reusing any of them.
-+		 */
-+		cond_synchronize_rcu(dest->rcu_state);
-+
- 		IP_VS_DBG_BUF(3, "Get destination %s:%u from trash, "
- 			      "dest->refcnt=%d, service %u/%s:%u\n",
- 			      IP_VS_DBG_ADDR(udest->af, &daddr), ntohs(dport),
-@@ -1229,6 +1289,10 @@ ip_vs_add_dest(struct ip_vs_service *svc, struct ip_vs_dest_user_kern *udest)
- 		ret = ip_vs_start_estimator(svc->ipvs, &dest->stats);
- 		if (ret < 0)
- 			return ret;
-+
-+		/* need_gp matters only on dest edit, reinit it */
-+		dest->need_gp = 0;
-+
- 		__ip_vs_update_dest(svc, dest, udest, 1);
- 	} else {
- 		/*
-@@ -1293,7 +1357,7 @@ ip_vs_edit_dest(struct ip_vs_service *svc, struct ip_vs_dest_user_kern *udest)
-  *	Delete a destination (must be already unlinked from the service)
-  */
- static void __ip_vs_del_dest(struct netns_ipvs *ipvs, struct ip_vs_dest *dest,
--			     bool cleanup)
-+			     struct list_head *dest_trash, bool cleanup)
- {
- 	ip_vs_stop_estimator(ipvs, &dest->stats);
- 
-@@ -1302,17 +1366,7 @@ static void __ip_vs_del_dest(struct netns_ipvs *ipvs, struct ip_vs_dest *dest,
- 	 */
- 	ip_vs_rs_unhash(dest);
- 
--	spin_lock_bh(&ipvs->dest_trash_lock);
--	IP_VS_DBG_BUF(3, "Moving dest %s:%u into trash, dest->refcnt=%d\n",
--		      IP_VS_DBG_ADDR(dest->af, &dest->addr), ntohs(dest->port),
--		      refcount_read(&dest->refcnt));
--	if (list_empty(&ipvs->dest_trash) && !cleanup)
--		mod_timer(&ipvs->dest_trash_timer,
--			  jiffies + (IP_VS_DEST_TRASH_PERIOD >> 1));
--	/* dest lives in trash with reference */
--	list_add(&dest->t_list, &ipvs->dest_trash);
--	dest->idle_start = 0;
--	spin_unlock_bh(&ipvs->dest_trash_lock);
-+	ip_vs_trash_add_dest(ipvs, dest, 0, dest_trash);
- 
- 	/* Queue up delayed work to expire all no destination connections.
- 	 * No-op when CONFIG_SYSCTL is disabled.
-@@ -1358,6 +1412,7 @@ ip_vs_del_dest(struct ip_vs_service *svc, struct ip_vs_dest_user_kern *udest)
- {
- 	struct ip_vs_dest *dest;
- 	__be16 dport = udest->port;
-+	LIST_HEAD(dest_trash);
- 
- 	/* We use function that requires RCU lock */
- 	rcu_read_lock();
-@@ -1377,7 +1432,9 @@ ip_vs_del_dest(struct ip_vs_service *svc, struct ip_vs_dest_user_kern *udest)
- 	/*
- 	 *	Delete the destination
- 	 */
--	__ip_vs_del_dest(svc->ipvs, dest, false);
-+	__ip_vs_del_dest(svc->ipvs, dest, &dest_trash, false);
-+
-+	ip_vs_trash_save_dests(svc->ipvs, &dest_trash, false);
- 
- 	return 0;
- }
-@@ -1660,7 +1717,8 @@ ip_vs_edit_service(struct ip_vs_service *svc, struct ip_vs_service_user_kern *u)
-  *	- The service must be unlinked, unlocked and not referenced!
-  *	- We are called under _bh lock
-  */
--static void __ip_vs_del_service(struct ip_vs_service *svc, bool cleanup)
-+static void __ip_vs_del_service(struct ip_vs_service *svc,
-+				struct list_head *dest_trash, bool cleanup)
- {
- 	struct ip_vs_dest *dest, *nxt;
- 	struct ip_vs_scheduler *old_sched;
-@@ -1695,7 +1753,7 @@ static void __ip_vs_del_service(struct ip_vs_service *svc, bool cleanup)
- 	 */
- 	list_for_each_entry_safe(dest, nxt, &svc->destinations, n_list) {
- 		__ip_vs_unlink_dest(svc, dest, 0);
--		__ip_vs_del_dest(svc->ipvs, dest, cleanup);
-+		__ip_vs_del_dest(svc->ipvs, dest, dest_trash, cleanup);
- 	}
- 
- 	/*
-@@ -1718,7 +1776,8 @@ static void __ip_vs_del_service(struct ip_vs_service *svc, bool cleanup)
- /*
-  * Unlink a service from list and try to delete it if its refcnt reached 0
-  */
--static void ip_vs_unlink_service(struct ip_vs_service *svc, bool cleanup)
-+static void ip_vs_unlink_service(struct ip_vs_service *svc,
-+				 struct list_head *dest_trash, bool cleanup)
- {
- 	ip_vs_unregister_conntrack(svc);
- 	/* Hold svc to avoid double release from dest_trash */
-@@ -1728,7 +1787,7 @@ static void ip_vs_unlink_service(struct ip_vs_service *svc, bool cleanup)
- 	 */
- 	ip_vs_svc_unhash(svc);
- 
--	__ip_vs_del_service(svc, cleanup);
-+	__ip_vs_del_service(svc, dest_trash, cleanup);
++	spin_lock(&fbd->hw_stats.lock);
++	__fbnic_reset_hw_stats(fbd);
+ 	spin_unlock(&fbd->hw_stats.lock);
  }
  
- /*
-@@ -1736,9 +1795,14 @@ static void ip_vs_unlink_service(struct ip_vs_service *svc, bool cleanup)
-  */
- static int ip_vs_del_service(struct ip_vs_service *svc)
- {
-+	struct netns_ipvs *ipvs;
-+	LIST_HEAD(dest_trash);
+diff --git a/drivers/net/ethernet/meta/fbnic/fbnic_hw_stats.h b/drivers/net/ethernet/meta/fbnic/fbnic_hw_stats.h
+index aa3f429a9aeda..9d160208e4675 100644
+--- a/drivers/net/ethernet/meta/fbnic/fbnic_hw_stats.h
++++ b/drivers/net/ethernet/meta/fbnic/fbnic_hw_stats.h
+@@ -153,6 +153,7 @@ struct fbnic_hw_stats {
+ 
+ u64 fbnic_stat_rd64(struct fbnic_dev *fbd, u32 reg, u32 offset);
+ 
++void __fbnic_reset_hw_stats(struct fbnic_dev *fbd);
+ void fbnic_reset_hw_stats(struct fbnic_dev *fbd);
+ void fbnic_init_hw_stats(struct fbnic_dev *fbd);
+ void fbnic_get_hw_q_stats(struct fbnic_dev *fbd,
+diff --git a/drivers/net/ethernet/meta/fbnic/fbnic_pci.c b/drivers/net/ethernet/meta/fbnic/fbnic_pci.c
+index caa7cc1ddb6bd..3c914f0217692 100644
+--- a/drivers/net/ethernet/meta/fbnic/fbnic_pci.c
++++ b/drivers/net/ethernet/meta/fbnic/fbnic_pci.c
+@@ -338,13 +338,13 @@ static int fbnic_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 	 */
+ 	fbnic_fw_log_enable(fbd, true);
+ 
++	/* Capture snapshot of hardware stats so netdev can calculate delta */
++	fbnic_init_hw_stats(fbd);
 +
- 	if (svc == NULL)
- 		return -EEXIST;
--	ip_vs_unlink_service(svc, false);
-+	ipvs = svc->ipvs;
-+	ip_vs_unlink_service(svc, &dest_trash, false);
-+	ip_vs_trash_save_dests(ipvs, &dest_trash, false);
+ 	fbnic_devlink_register(fbd);
+ 	fbnic_devlink_otp_check(fbd, "error detected during probe");
+ 	fbnic_dbg_fbd_init(fbd);
  
- 	return 0;
- }
-@@ -1752,6 +1816,7 @@ static int ip_vs_flush(struct netns_ipvs *ipvs, bool cleanup)
- 	int idx;
- 	struct ip_vs_service *svc;
- 	struct hlist_node *n;
-+	LIST_HEAD(dest_trash);
+-	/* Capture snapshot of hardware stats so netdev can calculate delta */
+-	fbnic_init_hw_stats(fbd);
+-
+ 	fbnic_hwmon_register(fbd);
  
- 	/*
- 	 * Flush the service table hashed by <netns,protocol,addr,port>
-@@ -1760,7 +1825,7 @@ static int ip_vs_flush(struct netns_ipvs *ipvs, bool cleanup)
- 		hlist_for_each_entry_safe(svc, n, &ip_vs_svc_table[idx],
- 					  s_list) {
- 			if (svc->ipvs == ipvs)
--				ip_vs_unlink_service(svc, cleanup);
-+				ip_vs_unlink_service(svc, &dest_trash, cleanup);
- 		}
- 	}
+ 	if (!fbd->dsn) {
+@@ -483,10 +483,16 @@ static int __fbnic_pm_resume(struct device *dev)
+ 	struct fbnic_net *fbn;
+ 	int err;
  
-@@ -1771,10 +1836,12 @@ static int ip_vs_flush(struct netns_ipvs *ipvs, bool cleanup)
- 		hlist_for_each_entry_safe(svc, n, &ip_vs_svc_fwm_table[idx],
- 					  f_list) {
- 			if (svc->ipvs == ipvs)
--				ip_vs_unlink_service(svc, cleanup);
-+				ip_vs_unlink_service(svc, &dest_trash, cleanup);
- 		}
- 	}
+-	/* Restore MMIO access */
++	/* Restore MMIO access and rebase the HW stats in one step, so that
++	 * no stats read can take its delta from counters the reset cleared
++	 * against the values read before it.
++	 */
+ 	iomap_table = pcim_iomap_table(to_pci_dev(dev));
++	spin_lock(&fbd->hw_stats.lock);
+ 	fbd->uc_addr0 = iomap_table[0];
+ 	fbd->uc_addr4 = iomap_table[4];
++	__fbnic_reset_hw_stats(fbd);
++	spin_unlock(&fbd->hw_stats.lock);
  
-+	ip_vs_trash_save_dests(ipvs, &dest_trash, cleanup);
-+
- 	return 0;
- }
+ 	/* Rerequest the IRQs */
+ 	err = fbnic_alloc_irqs(fbd);
+@@ -567,8 +573,6 @@ static void __fbnic_pm_attach(struct device *dev)
+ 	rtnl_lock();
+ 	netdev_lock(netdev);
+ 
+-	fbnic_reset_hw_stats(fbd);
+-
+ 	if (netif_running(netdev))
+ 		fbnic_up(fbn);
  
 -- 
 2.53.0
