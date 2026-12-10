@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913923;
-	b=JwXoWEiAG2yLNChAPatl5P096QyFcqbmqj7RWDxxp4F9ILDKqMkjPYjpI7so2bNWHtcg
-	 JMGBcFaEwRWlbZaavR89yutKWknsyZtol//QMMs3elfsb86bhjcL3jBak/OOG5H0AcuNq
-	 j+liXWdDBMwQDmmk9NbMqcDVBOuDNHCaSu8RJCJplD7tKzo/CaHiI6dCfI3ur8kBF5W3W
-	 K0DysIIo9cBazFyr8cetdq4EybZHewENudipl2IRgQmoAZK0wFxiX8onPFB4n6WiWh2Xw
-	 MmZz14Hxbgt2MWdK3epTbaULLNLMufNBpNIo/ZbxEUaMJccZJN5b/MCjicdaD3Mn8Hg==
+	t=1796913926;
+	b=NpkrmryZLsQGFnfLyAXnmR0vldmAOY5K9jmS9a3CDhesiyVi8EayR2NlMsLFhbUJwexL
+	 QXxp8zlBffKMe4ROeVi19nVFwRwwmMs5gloQurkBnCAXboy+zNQ4/SCAX3z8cWVgtHEfJ
+	 SCZ2/LRxRU4QIGJamEvK7HtOZtPvtreU6VGkc/1T4NZGQoWur9NiFdP4Cj0AlsHsmHPAa
+	 NgLr9Iy5FBE5cgs9+CQmaY0/0GfxUkQbf7EfqCnptLjeoDbPCoAbqlNLaP26PcT82QkS0
+	 MxtvceWmlVRn/hr5P0MEr1dAwWAhjANOBesJJgeCKvXp6R3wGC5hGoev4zuGi41FMXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913923;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913926;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=P2jX6YVpRj27XBtl66MAjcoXMb4cdUYfGzBaRScUDiI=;
-	b=15UJ0RfjaPVYAy0up1AMRCD2U1hjRD1DwBKbmBV1bHaFPZJ/VJJJWd2u5gpLrHVuU7om
-	 4pftw+530l/+cjExjknZ/z8oR7UZUk9/T+2BUcvspySO8Swo0DldNqI4qCn5KpPTqXxk3
-	 LqjUmUs5WuYius3kne3dj7uNvfqb0nxnZe7CWS8ssacG8HJT1kT2uwt3yszVlswN7cPkE
-	 /GL3e/xPwTIyu/5Bg2xZB5L+hwmEsrpX9U76dWzWb9z/c5rLrokf7TbZYJKaa3wlKFOpg
-	 WIMkPRmvAQ2wlqH1lDcqmTn/Pj7cCNh6O/pywNMTSfBOCK/89FNIlJJDajxhUnLf3Fw==
+	bh=mjxHRrJYDBv6EgbJtEny0SUBaRpNBgtbY52yfm7qYxE=;
+	b=RnpJyHdDYQLRPUQm0xMneoN57Jk+yYlthxKQ3XMQLMg4k/CQj0Xk3iE5yJ0HyiNPLX9/
+	 Lji+ZK7PydfkkG3OJkTJVOYwN7c5JzNBE7KBV/tCWRLSo8IdD6GJs+rGqKRBtZaNxzmhj
+	 jUMl35375003B6bSaPCQghgG7huCEq9l0I1zyeUVHCgNR+4CYsK9vm5Lgwam1ciFyGULW
+	 xgFmy5uIdBOsojUhG9Jjo4XMBUsnYC9lAddmijNv+uI/fVdYOTXaiCrftjuv/HT6tjSrP
+	 d0t6ex9wdTI/Q6aNMZaDs8JSNFEQ5skYTZMxtD89/RVhgl3w3lnVy8nTCQ9B662dWEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iZSCtKdl;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZMBYKM2r;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3129606A329;
-	Thu, 10 Dec 2026 14:45:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1DDC606A329;
+	Thu, 10 Dec 2026 14:45:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iZSCtKdl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 141281F00936;
-	Thu, 10 Dec 2026 14:45:22 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZMBYKM2r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C764D1F00A06;
+	Thu, 10 Dec 2026 14:45:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913923;
-	bh=P2jX6YVpRj27XBtl66MAjcoXMb4cdUYfGzBaRScUDiI=;
+	s=korg; t=1796913926;
+	bh=mjxHRrJYDBv6EgbJtEny0SUBaRpNBgtbY52yfm7qYxE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iZSCtKdl3XzmTDYilvBl9vfBx+lCB7Ab93z2KRWGhnz887BDmVyyMDQBR1V51dIbW
-	 20+QuGJYzDZc0m6KlonUfiJerf8ZKhvR5O+OyUxEf1La+TXwK03+OryTfrIatSsek3
-	 nwpzNCLFlAJbx+u1F80x39ljZ7DEPlKbRN48h2VM=
+	b=ZMBYKM2renk4ib7jKKCPiYsQYPPiBmYVwbNcnFTl+31C0D18+ZJtIxGf6lDrR7WwK
+	 BGZ82EitPcyGh2yqmmsMUzfmTgPU2sGC+yIz6S1zPy4yt1NLPu8ql364AtJ+wjtjRI
+	 if6PmT+GHx6p7oBfIk7+IILHUWKdGJwSdhSJ4KI4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Mason <mason@kernel.org>,
-	Jens Axboe <axboe@kernel.dk>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 084/592] io_uring/net: dont count the buffers of a send bundle
-Date: Thu, 10 Dec 2026 14:32:35 +0100
-Message-ID: <20261210134034.532684285@linuxfoundation.org>
+	Bernard Pidoux <bernard.f6bvp@gmail.com>,
+	Tanuj Sharma <ertanuj96@gmail.com>,
+	Sasha Levin <sashal@kernel.org>,
+	"Claude Opus 4.6" <noreply@anthropic.com>
+Subject: [PATCH 6.12 058/592] net: rose: fix OOB read in CCITT facility parsing
+Date: Thu, 10 Dec 2026 14:32:09 +0100
+Message-ID: <20261210134033.832876315@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -68,64 +69,55 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chris Mason <mason@kernel.org>
+From: Tanuj Sharma <ertanuj96@gmail.com>
 
-Commit 449c7dc8502404b3a95ffa75cf5b54be5350fc49 upstream.
+In rose_parse_ccitt(), the 0xC0 (variable-length) case validates that
+len >= 2 and that the length field l is in range [10, 20], but does not
+check that the remaining buffer can actually hold l + 2 bytes before
+performing memcpy operations at offsets p+7 and p+12.
 
-A bundle send on a packet socket with a TX ring can cause a
-slab-out-of-bounds read, if the frames in the ring hold more bytes than
-the iovecs of the send.
+With a short facilities field (e.g. 2 bytes) and l=10, the memcpy calls
+read up to 15 bytes past the buffer into adjacent heap memory. The
+overread itself does not reach userspace: rose_parse_facilities()
+catches the overshoot with WARN_ON(len >= facilities_len) and returns 0,
+so the facilities struct (a local variable) is dropped before
+getsockname()/getpeername() can see it. However, any ROSE neighbour can
+trigger the WARN remotely (over the air or via AXUDP) with a crafted
+CALL REQUEST, which causes a reboot on systems with panic_on_warn set.
 
-io_send_finish() hands the result of the send to io_bundle_nbufs(),
-which walks the iovec array and subtracts each iov_len from the result.
-The walk only stops at zero, so the iovecs have to cover the result. But
-io_send() only tests if the result is below the count of the iter, and
-tpacket_snd() ignores msg_iter and returns the length of the frames that
-it took from the TX ring:
+Add the same bounds check that rose_parse_national() already uses for
+its own 0xC0 case: if (len < 2 + l) return -1.
 
-    iovecs                 = 2, of 1 byte each
-    frames in the TX ring  = 1, of 64 bytes
-    sock_sendmsg()         = 64
-    64 - iov[0].iov_len    = 63
-    63 - iov[1].iov_len    = 62
-    62 - iov[2].iov_len      is out of bounds
+Found by manual code inspection during a security audit of bounds
+checking patterns in facility parsing. Confirmed with a userspace ASan
+reproduction of the same code path.
 
-The send side doesn't use the number of buffers: io_buffers_select()
-commits them at selection, so at completion io_kbuf_commit() returns
-before it reads the number.
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Cc: stable@vger.kernel.org
+Reviewed-by: Bernard Pidoux <bernard.f6bvp@gmail.com>
+Signed-off-by: Tanuj Sharma <ertanuj96@gmail.com>
 
-The fix used here is to put the buffers of a send bundle without
-counting them, so that nothing walks the iovecs with the result of the
-send.
-
-Fixes: a05d1f625c7a ("io_uring/net: support bundles for send")
-Signed-off-by: Chris Mason <mason@kernel.org>
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Co-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>
+Signed-off-by: Bernard Pidoux <bernard.f6bvp@gmail.com>
+(cherry picked from commit 781bf5939b1a3203916f43e8240af20f0fd56c15)
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- io_uring/net.c | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+ net/rose/rose_subr.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/io_uring/net.c b/io_uring/net.c
-index cc92e892fb53f..01a3ad67474b4 100644
---- a/io_uring/net.c
-+++ b/io_uring/net.c
-@@ -535,12 +535,10 @@ static inline bool io_send_finish(struct io_kiocb *req,
- 	bool bundle_finished = sel->val <= 0;
- 	unsigned int cflags;
+diff --git a/net/rose/rose_subr.c b/net/rose/rose_subr.c
+index 3f5effe7977f0..cd9201eeaee0e 100644
+--- a/net/rose/rose_subr.c
++++ b/net/rose/rose_subr.c
+@@ -369,6 +369,8 @@ static int rose_parse_ccitt(unsigned char *p, struct rose_facilities_struct *fac
+ 			/* Prevent overflows*/
+ 			if (l < 10 || l > 20)
+ 				return -1;
++			if (len < 2 + l)
++				return -1;
  
--	if (!(sr->flags & IORING_RECVSEND_BUNDLE)) {
--		cflags = io_put_kbuf(req, sel->val, sel->buf_list);
-+	/* Committed at selection time, so a bundle needs no buffer count */
-+	cflags = io_put_kbuf(req, sel->val, sel->buf_list);
-+	if (!(sr->flags & IORING_RECVSEND_BUNDLE))
- 		goto finish;
--	}
--
--	cflags = io_put_kbufs(req, sel->val, sel->buf_list, io_bundle_nbufs(kmsg, sel->val));
- 
- 	/*
- 	 * Don't start new bundles if the buffer list is empty, or if the
+ 			if (*p == FAC_CCITT_DEST_NSAP) {
+ 				memcpy(&facilities->source_addr, p + 7, ROSE_ADDR_LEN);
 -- 
 2.53.0
 
