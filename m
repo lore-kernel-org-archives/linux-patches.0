@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915675;
-	b=Z6WNQ4dunrOr40ychQ2H0MY6OlrK84Zze2BzKV94U//f0YTThrm5Sn3Ar2Yhq7JY8b3y
-	 7tchshm7W8X33rJ7Ombpi0dZFP1adBEro4ArZllsrQ5FeUrq6ZFpNdjGvTnmeYRhjBQlI
-	 Ye/7EnoG5sYzgwZYGTN5/ZLddtVmWIO2H+KjdY6GJU2xE77FCS1vZGAD6iKAWSXYItH8p
-	 odj8NJupbHtx2G4hZoLaxR292tK2dbryrlWW0pXlaJb3xARf5KfTT298Gou/nEUX2CYXj
-	 xInYwgeJFfd4FPOyo2BRJVdA73onGq63kmZAbWiPeKBqn6w0S2sdWdC7tsrqpnD2D+Q==
+	t=1796915678;
+	b=NW5nzkXe54yKcCDcude1SJwPBpKdptTO6MYUTYcHLJaSZBCYIJQm3L0CCxGNbDgGBYa1
+	 qYt3mcvLFDEqChgsoy/mcWJa1qc0F7QIGwk8GbI1Sk7WBkXp736A1ODMb1E/2JHpzQ1qG
+	 fge4bIBPK59Shm+ZgJK0NqtPRA6ugQvPHEN9BbdW4ZcEQ4ZOc/Bg41hV3oAixVT8iD4ho
+	 hzjo2JJOpGmRs+WNwfTge71v0zjGiN2Invzpt5rXs9UlE3Gf9ZzUxn+cYIGMWcSoRHvke
+	 E0RtC3FARxWN+qZLeBXeXBWjkGn2+7/fGrOLCBTRYpRB335f6dLT9WvaHQUlsIEtyKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915675;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915678;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=6J88efaVtJqueFZRKbiTpijm5OPvM9J2LH2eDBWNgXw=;
-	b=jlhFvE47Ia2wrtLMfhYN3bkzqFOtIncdmuwddWXAMbJPBvKtK8NcfYPMn9x+CF0aTcZW
-	 Wwlg4CWZUjiEq3pEL0fRHMKVAXqh4WvPHZw6DBxgLJykX9kKxTAW+8LC41yisi5P7A+IS
-	 7281PaL+jEXgab8BezrNh+p0NvIK/TscdfmrIBKtw/vxsl55wu58LkPxlE0vOoGuJmIQz
-	 5p7EuQPbGIVTgFC72rge4o8U27vi4Ji0+x352IXXP3JSza0GY9ZfYjnS/FJSI0YUwdFo0
-	 4v5W+VWSVaklyHK66QFn2RnpYikjCibr571ilDwYF51tSpKhoCYloReHoicl+NIGr7A==
+	bh=imjE/PQBuqpwYBk39YyffRea/2VY7znhvLni/rqKSzc=;
+	b=ldd3bq1+kKCyaoAhdDYpfAFZ1uw34drQYVZxmxoMqk7EL5J5EPTNpTnx/cXNowhOjFrJ
+	 Kb+tdpPhLlfp/Kevje5KAaVYzAeBN3f51J+qjvZqe5PYhJYx7Vo8qkVqQ+5yEZlP7lF6a
+	 nNN2510JDjuOu/2u9N5nFEQz37DQH+1jCVY43oiiPjghEJjqOZ8KKn82SJI14oX98oSF3
+	 C4CuGnSX56tZ4MOTxJN9m5BDo+XAabEDpFyLzw6X6VEcFrDDpe9+DiWbpF8c9rY+0JgBT
+	 O/T/FQGIrRWw8HqI4zMl4OxhKhqAVoMINoC4AzaJg2QNdrzJQKu7FMxKiiRDs+Tjvkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=O39+QRsN;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D9ywh7Eu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3002606A31A;
-	Thu, 10 Dec 2026 15:14:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CE93606A31D;
+	Thu, 10 Dec 2026 15:14:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=O39+QRsN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDF021F0092B;
-	Thu, 10 Dec 2026 15:14:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D9ywh7Eu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C42C61F0092B;
+	Thu, 10 Dec 2026 15:14:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915675;
-	bh=6J88efaVtJqueFZRKbiTpijm5OPvM9J2LH2eDBWNgXw=;
+	s=korg; t=1796915678;
+	bh=imjE/PQBuqpwYBk39YyffRea/2VY7znhvLni/rqKSzc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=O39+QRsNWpsfontVc3K6UtGlAcNVm8RLi6z79QjVMizT15yogaXo0brfXpJfi7/9s
-	 DiXYPhwUY4U6/EdCiFsAsqIqAl1/SUsLvOaT7+xqeYqthFc/bO2ZfLi4QkIK3AyoRy
-	 w1Wnvjq8R3EIxH7ms+NHWtXcA/gqKh+t+JwqK8Rk=
+	b=D9ywh7Euk9pc+wk3hbqvLQwMk/mspkDXqjwKEEdgJ48/Bzvq8aR6vcilXQv0RsyXk
+	 oBo9wsRrQp0hJAoxVi5MF1D5QLfdNtGh8djdKQjwsP18dI4y7r0G5sSVzh4AKDVn/P
+	 jbJnqYtO5e4OBcfv7CVSN32KBCL1hCRwDbbYTqYU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	co+018500376d4b835e@bugs.sh,
-	Weiming Shi <bestswngs@gmail.com>,
-	Christoph Hellwig <hch@lst.de>,
-	Keith Busch <kbusch@kernel.org>
-Subject: [PATCH 6.6 118/502] nvmet-tcp: reserve connect header digest and align PDUs
-Date: Thu, 10 Dec 2026 14:34:26 +0100
-Message-ID: <20261210134026.336192802@linuxfoundation.org>
+	Arun Iyengar <aiyengar1990@gmail.com>,
+	Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.6 101/502] net: stmmac: drop the rest of the frame when napi_build_skb() fails
+Date: Thu, 10 Dec 2026 14:34:09 +0100
+Message-ID: <20261210134025.885941322@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -69,108 +69,64 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Weiming Shi <bestswngs@gmail.com>
+From: Arun Iyengar <aiyengar1990@gmail.com>
 
-commit 04dcdfc5a636ae63f5674dc03703c2bf7b8b027d upstream.
+[ Upstream commit ece404eac250fc4be7aa4cec82e8c248cca83c28 ]
 
-With CONFIG_NVME_TARGET and CONFIG_NVME_TARGET_TCP enabled and a listening
-TCP target port configured by an administrator via configfs,
-nvmet_tcp_alloc_queue() calls nvmet_tcp_alloc_cmd(queue, &queue->connect)
-on accept before any socket read. At that point queue->hdr_digest is
-false and nvmet_tcp_hdgst_len() returns 0, so the response, data, and
-R2T PDU buffers on queue->connect are allocated at 24 bytes each.
+If napi_build_skb() fails on the first buffer of a frame that spans
+several descriptors, stmmac_rx() drops that buffer but goes on with the
+next descriptor of the same frame as if a new frame started there. The
+rest of the frame is then passed up the stack as a frame of its own. A
+frame spans several descriptors when it does not fit in the RX buffers
+of one descriptor.
 
-When a remote peer enables NVME_TCP_HDR_DIGEST_ENABLE in ICReq,
-nvmet_tcp_handle_icreq() sets queue->hdr_digest to true without resizing
-queue->connect. Subsequent commands handled on queue->connect, including
-Connect itself, then write 4 digest bytes past the 24-byte allocation in
-nvmet_setup_response_pdu() or nvmet_setup_r2t_pdu(), and
-nvmet_try_send_response() or nvmet_try_send_r2t() sends 28 bytes.
-Because nvmet_tcp_alloc_cmd() carves PDUs from queue->pf_cache using
-page_frag_alloc(), those 4 bytes overwrite the next fragment without
-triggering KASAN. Replacing those allocations with kmalloc() exposes the
-overflow:
+Mark the frame as errored instead, so that its remaining descriptors are
+discarded like those of a frame with a receive error. The frame is
+counted once in rx_dropped and once against the NAPI budget.
 
-  BUG: KASAN: slab-out-of-bounds in nvmet_setup_response_pdu (./include/linux/unaligned.h:38 drivers/nvme/target/tcp.c:341 drivers/nvme/target/tcp.c:604)
-  Write of size 4 at addr ffff8880230f2818 by task kworker/1:0H/26
-  Workqueue: nvmet_tcp_wq nvmet_tcp_io_work
-  Call Trace:
-   kasan_report (mm/kasan/report.c:595)
-   nvmet_setup_response_pdu (./include/linux/unaligned.h:38 drivers/nvme/target/tcp.c:341 drivers/nvme/target/tcp.c:604)
-   nvmet_tcp_io_work (drivers/nvme/target/tcp.c:641 drivers/nvme/target/tcp.c:866 drivers/nvme/target/tcp.c:914 drivers/nvme/target/tcp.c:1519)
-   process_one_work (kernel/workqueue.c:3495)
-   worker_thread (kernel/workqueue.c:3578 kernel/workqueue.c:3659)
-  Allocated by task 51:
-   __kmalloc_noprof (./include/linux/kasan.h:267 mm/slub.c:5531 mm/slub.c:5556)
-   nvmet_tcp_alloc_cmd (./include/linux/slab.h:995 drivers/nvme/target/tcp.c:1549)
-   nvmet_tcp_accept_work (drivers/nvme/target/tcp.c:2023 drivers/nvme/target/tcp.c:2105)
-  The buggy address is located 0 bytes to the right of
-   allocated 24-byte region [ffff8880230f2800, ffff8880230f2818)
+Found while working on the sun8i EMAC jumbo frame series, where frames
+over 2032 bytes span several descriptors. Tested on an Orange Pi Zero2
+(dwmac-sun8i, MTU 4070), w/ jumbo series and error injection.
 
-Reserve NVME_TCP_DIGEST_LENGTH for queue->connect and keep using
-nvmet_tcp_hdgst_len(queue) for queue->cmds, which are allocated after
-ICReq. Drop the unused digest space from c->cmd_pdu, which only receives
-copied commands via memcpy() and never holds a header digest. Round
-every page_frag_alloc() size up with ALIGN(..., 8) so 28-byte PDUs do
-not misalign following rsp_pdu->cqe or cmd_pdu->cmd allocations that
-contain 64-bit fields. Using page_frag_alloc() with aligned sizes avoids
-page_frag_alloc_align(), whose fourth argument changed from align_mask
-to align in v6.9 and which did not exist before v5.12.
-
-Fixes: 872d26a391da ("nvmet-tcp: add NVMe over TCP target driver")
-Reported-by: co+018500376d4b835e@bugs.sh
-Assisted-by: LLM
+Fixes: ec222003bd94 ("net: stmmac: Prepare to add Split Header support")
 Cc: stable@vger.kernel.org
-Signed-off-by: Weiming Shi <bestswngs@gmail.com>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Keith Busch <kbusch@kernel.org>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Link: https://patch.msgid.link/20261113-stmmac-rx-skb-fail-v1-1-fcaae89f2d2c@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+[ sashal: Context differs because this tree uses napi_alloc_skb() rather than napi_build_skb(), and with no next: label, goto next became count++; continue; in the !skb branch after drain_data. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/nvme/target/tcp.c |   15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+ drivers/net/ethernet/stmicro/stmmac/stmmac_main.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
---- a/drivers/nvme/target/tcp.c
-+++ b/drivers/nvme/target/tcp.c
-@@ -1473,30 +1473,35 @@ static void nvmet_tcp_io_work(struct wor
- static int nvmet_tcp_alloc_cmd(struct nvmet_tcp_queue *queue,
- 		struct nvmet_tcp_cmd *c)
- {
--	u8 hdgst = nvmet_tcp_hdgst_len(queue);
-+	u8 hdgst = (c == &queue->connect) ?
-+		NVME_TCP_DIGEST_LENGTH : nvmet_tcp_hdgst_len(queue);
+diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+index 052de50863bff..b7e1a4123d7b0 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
++++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+@@ -5509,7 +5509,7 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
+ 			skb = napi_alloc_skb(&ch->rx_napi, buf1_len);
+ 			if (!skb) {
+ 				rx_dropped++;
+-				count++;
++				error = 1;
+ 				goto drain_data;
+ 			}
  
- 	c->queue = queue;
- 	c->req.port = queue->nport;
+@@ -5547,8 +5547,10 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
+ drain_data:
+ 		if (likely(status & rx_not_ls))
+ 			goto read_again;
+-		if (!skb)
++		if (!skb) {
++			count++;
+ 			continue;
++		}
  
- 	c->cmd_pdu = page_frag_alloc(&queue->pf_cache,
--			sizeof(*c->cmd_pdu) + hdgst, GFP_KERNEL | __GFP_ZERO);
-+			ALIGN(sizeof(*c->cmd_pdu), 8),
-+			GFP_KERNEL | __GFP_ZERO);
- 	if (!c->cmd_pdu)
- 		return -ENOMEM;
- 	c->req.cmd = &c->cmd_pdu->cmd;
+ 		/* Got entire packet into SKB. Finish it. */
  
- 	c->rsp_pdu = page_frag_alloc(&queue->pf_cache,
--			sizeof(*c->rsp_pdu) + hdgst, GFP_KERNEL | __GFP_ZERO);
-+			ALIGN(sizeof(*c->rsp_pdu) + hdgst, 8),
-+			GFP_KERNEL | __GFP_ZERO);
- 	if (!c->rsp_pdu)
- 		goto out_free_cmd;
- 	c->req.cqe = &c->rsp_pdu->cqe;
- 
- 	c->data_pdu = page_frag_alloc(&queue->pf_cache,
--			sizeof(*c->data_pdu) + hdgst, GFP_KERNEL | __GFP_ZERO);
-+			ALIGN(sizeof(*c->data_pdu) + hdgst, 8),
-+			GFP_KERNEL | __GFP_ZERO);
- 	if (!c->data_pdu)
- 		goto out_free_rsp;
- 
- 	c->r2t_pdu = page_frag_alloc(&queue->pf_cache,
--			sizeof(*c->r2t_pdu) + hdgst, GFP_KERNEL | __GFP_ZERO);
-+			ALIGN(sizeof(*c->r2t_pdu) + hdgst, 8),
-+			GFP_KERNEL | __GFP_ZERO);
- 	if (!c->r2t_pdu)
- 		goto out_free_data;
- 
+-- 
+2.53.0
+
 
 
