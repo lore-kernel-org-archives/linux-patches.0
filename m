@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910285;
-	b=oB8iGVp/q7APnYfQpyOrI4cllFL8imKt5JpdsJF2SDAi6sJJEvbIbcX/Pmn4zn9Epyv9
-	 ObMTVPh2AR7qdQFay/w3ziwpXF/TxzvG73MYX3AvZ04JsyMscaqR1Vydp8qqIJcLlz7UD
-	 3KhJPmKVUzFI5Fa5kFf/smjweoEZ13naFEbDo3uPsRioqGSCjZBUovmQux776aqxO/Acz
-	 7k25VG4GcvE9yTjODzX7af0Ryzf7eDV7LvEdpVzEQkyAVHqRxhOHhwEq3fMRvvGyUAGQC
-	 fT5MPceuobyjHlsVnSBqUM/2ymm+/CSv24QbD03FD4+MMa9CROVd65p8sJfLfKGrsAA==
+	t=1796910288;
+	b=AZZh2GimYbfyKLGbSr/PiJXXGqMcB0v6rIt4ou24UIZrcNzenqvkL8OQLBsLotFLW0ZN
+	 jurAO1Nm6690LTq8sVbbjlankqgBfMJqSS4K2tynrlAUI8rRVCCSdGPuuHtsc/yE5kouU
+	 S8Vn0Kcr/3jTdAEsM1/vbEGSwXYK9bfB2FEbKR8DlcS8Q1IQytyb+ApvcZc4dFfvgmVH6
+	 ijTdF0VLwPCugGSlMBGR/vTj2y1/4wz1xCPtnwOD+OHzlpXIt2Bykmhr5gMf/mhhWvdr6
+	 2LJqIDRH/UbZvjkG8kbnHT1o3JNWro2hnjimorUGTTHXB2Aov4e5H0Gu2rpATeWawDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910285;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910288;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=iJX14pn3Yal8gyXaxvnQYh9RS5NHB5aNwVQZ0mqYM48=;
-	b=L+rsO39E/1mDIWOOxL3xsygf1l8/a0C7LSbqgzVROyWkQscSycOCxLXzZDXM0DDvJMXq
-	 x68dbZC72gUGCBaw8tvnu44U9atR5DaNxnI48zNys1HR1daEB3DvWNjdZ70tPPIVPZ2Zs
-	 us8CKh5vgtdTqUq9V3GUkh+2MMe2DT1+BB02671KzWaTKUpjhb0RaHFiDjnE316Di3E5r
-	 qR1xZzdfv4MM6Mj94wSsUiJsUT8lFfKHBmO7KI2zb2INTTQVcssO69ODilFajaApTM6J8
-	 69DcNbNw5xMFNQJFTkC9T/S2LoBmvvySEblve+0gi1vRej1rY/XQe3axHEStgON2InA==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=K5kuc16OkhI2pJjWORXxL5+nz57PeG/GFhctTbsuMw8=;
+	b=2AL3tRBPdckVznIJ1K1EGJPfmOLVgxlmp0J5w8VJBtlY8iLNmiMzhv45q0+D2xu0d/TX
+	 YgU80q5+FUvHkua+XVV72hsRDI0MzUiIyJVKaPsEKkyakc5qUnxgNQBUwL4bOVJIFSQ1w
+	 w4U2I9u6VlTnplXLPxFKKGllEjiJZY7yX9haTUSfJtuVWtM+KXuNBdbCJZEjAL7FPW/bN
+	 hWlMmtzQ1sxigQ+7wPNJD4s3YwADDD4kL1Bkyi/P+/l03sztXBmlQjVHpo5Ro6qXU617+
+	 f+VioQ91nXZQyd1VhdU9rfDrlHvWptIsoiXjUoZQuT20h9mzPuXdU4PvM4jcnVbuwcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DA9fx9zM;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aSngiXeB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A4C3606A31A;
-	Thu, 10 Dec 2026 13:44:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50772606A31A;
+	Thu, 10 Dec 2026 13:44:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DA9fx9zM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E7D01F0092B;
-	Thu, 10 Dec 2026 13:44:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aSngiXeB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5087D1F00936;
+	Thu, 10 Dec 2026 13:44:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910285;
-	bh=iJX14pn3Yal8gyXaxvnQYh9RS5NHB5aNwVQZ0mqYM48=;
+	s=korg; t=1796910287;
+	bh=K5kuc16OkhI2pJjWORXxL5+nz57PeG/GFhctTbsuMw8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DA9fx9zMvxIO0HwGHhddAGXixMR9UgmwPYwSnQpRdUAabaQXWUA/MQJzTYFlMq/tz
-	 VRL0ojMd/KNElT5zQ8A7qWcrdfb3brUrO4GEytXX0iIVoBPSgMXpawyQFFFZREvXfk
-	 6xJBEqYjn6fn2p/ZeUmjAONmMtMEnkqdybfmGcJU=
+	b=aSngiXeB4vyAEl3bSjW2pK6kVtQdgZ1GeqQY1rfKU4Ekir2aPUy8Tz3SV/38lavPE
+	 m6f6N0ADQUtaqqv8d9JTBMxQzm+dgmX+2/ijLlm0neI4CoDRsSM5C8duynfOpzOJ21
+	 k0ndu7wnCQHqEqo9+siHnOhfop9IAdvXO+pk4JTM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Elkin Cruz <elkin@google.com>,
-	=?UTF-8?q?R=C3=A9mi=20Denis-Courmont?= <courmisch@gmail.com>,
-	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH 7.3 058/509] phonet: fix use-after-free in can_respond()
-Date: Thu, 10 Dec 2026 14:33:25 +0100
-Message-ID: <20261210134024.851921102@linuxfoundation.org>
+	Alex Deucher <alexander.deucher@amd.com>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Mario Limonciello <mario.limonciello@amd.com>
+Subject: [PATCH 7.3 059/509] PCI: Cache bridge firmware secondary bus number
+Date: Thu, 10 Dec 2026 14:33:26 +0100
+Message-ID: <20261210134024.884456947@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -62,56 +62,63 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Elkin Cruz <elkin@google.com>
+From: Mario Limonciello <mario.limonciello@amd.com>
 
-commit 250b42eb17b7986e9a2cf7f1de6142aced72b64f upstream.
+commit c5f687cb477cb7c541d2421592470392874c14be upstream.
 
-In can_respond(), ph is cached before pskb_may_pull(skb, 5). When
-ph->pn_res == PN_PREFIX and pskb_may_pull() reallocates skb->head,
-the check `if (ph->pn_res == PN_COMMGR)` dereferences the dangling ph
-pointer before the code re-acquires ph = pn_hdr(skb).
+Drivers such as amdgpu and radeon need the bus number firmware assigned
+to a device to match it against firmware tables like VFCT. The PCI core
+may renumber buses (e.g. with pci=realloc), after which the runtime
+number no longer reflects what firmware programmed.
 
-Check for PN_COMMGR before calling pskb_may_pull() to avoid accessing
-the potentially invalidated header pointer.
+Record the bridge's secondary bus number in its struct pci_dev when
+pci_read_bridge_windows() reads the bus number register. This happens
+once, when the bridge is first enumerated and before any renumbering,
+so the value is what firmware left at FW/OS handoff. Devices behind the
+bridge can then retrieve their firmware bus number via their upstream
+bridge.
 
-This issue was found while trying out new Clang static analysis checks for
-kernel bug classes. The finding was triaged and fixed, and this commit
-description was drafted with the help of AI, then verified by code
-inspection and compile-tested against linux-next (not reproduced and not
-runtime-tested on hardware).
-
-Fixes: c3a90c788b74 ("Phonet: do not reply to indication reset packets")
+Fixes: 11c141672045 ("drm/amdgpu: Fix VFCT bus number matching with soft filter")
+Fixes: 4059e2f02c8a ("drm/radeon: Fix VFCT bus number matching with soft filter")
+Acked-by: Alex Deucher <alexander.deucher@amd.com>
+Acked-by: Bjorn Helgaas <bhelgaas@google.com>
+Link: https://patch.msgid.link/20261119-vfct-regression-v8-v8-1-12463194e457@amd.com
+Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit 03b711fae4ea6071baf96506f56f78c98fbc045d)
 Cc: stable@vger.kernel.org
-Signed-off-by: Elkin Cruz <elkin@google.com>
-Acked-by: Rémi Denis-Courmont <courmisch@gmail.com>
-Link: https://patch.msgid.link/20261125221627.1419412-1-elkin@google.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/phonet/af_phonet.c |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/pci/probe.c |    1 +
+ include/linux/pci.h |    2 ++
+ 2 files changed, 3 insertions(+)
 
---- a/net/phonet/af_phonet.c
-+++ b/net/phonet/af_phonet.c
-@@ -294,10 +294,10 @@ static inline int can_respond(struct sk_
- 		return 0;
+--- a/drivers/pci/probe.c
++++ b/drivers/pci/probe.c
+@@ -513,6 +513,7 @@ static void pci_read_bridge_windows(stru
+ 	res.flags = IORESOURCE_BUS;
+ 	res.start = FIELD_GET(PCI_SECONDARY_BUS_MASK, buses);
+ 	res.end = FIELD_GET(PCI_SUBORDINATE_BUS_MASK, buses);
++	bridge->fw_sec_busnr = res.start;
+ 	pci_info(bridge, "PCI bridge to %pR%s\n", &res,
+ 		 bridge->transparent ? " (subtractive decode)" : "");
  
- 	ph = pn_hdr(skb);
--	if (ph->pn_res == PN_PREFIX && !pskb_may_pull(skb, 5))
--		return 0;
- 	if (ph->pn_res == PN_COMMGR) /* indications */
- 		return 0;
-+	if (ph->pn_res == PN_PREFIX && !pskb_may_pull(skb, 5))
-+		return 0;
+--- a/include/linux/pci.h
++++ b/include/linux/pci.h
+@@ -363,6 +363,8 @@ struct pci_dev {
+ 	struct pci_slot	*slot;		/* Physical slot this device is in */
  
- 	ph = pn_hdr(skb); /* re-acquires the pointer */
- 	pm = pn_msg(skb);
+ 	unsigned int	devfn;		/* Encoded device & function index */
++	/* Bridge secondary bus number at FW/OS handoff */
++	unsigned char	fw_sec_busnr;
+ 	unsigned short	vendor;
+ 	unsigned short	device;
+ 	unsigned short	subsystem_vendor;
 
 
