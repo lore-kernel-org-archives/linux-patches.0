@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914309;
-	b=wAkJJfFp3Hu7izDJVlHbESL1wxzNMnTYJHvXPP1xue0aUklHQKe/WJsDtXuIySLFgyqx
-	 uUN1Ss0VVGmHYjqSTPURVIAZsiFdWCkv1UYZYT2JDN6P3EITrP0c1W0Q12nfZK4F1ZhPo
-	 iiCCjJ6eiCtdjE8jG5KkKfCxPlr5o02D8lhPdrCXQMU3VIn1KPqIjkXDeYHLQLqVtyXLC
-	 jQzbr8l2I88etwhPXeZBFsC9drxD1q8j1cbi6/s7dzsu9KCJCjH+FNi7VQkYkRQoi1zje
-	 idrz717PLASHfsovnHyBVL/d3f9BRhgVYFxX1BmoRcwg0HRPjs958pIu1ItUQ4MJQOA==
+	t=1796914312;
+	b=FOixg03IqfaRFx8d2HxBg+RL4JrMJ051plUj9sjlpCWs0dvOSdr/cc/4fAUq8oTpQ5IH
+	 UwQFmA564YU7nhVSjUHAkThNAiMUkBGV57MTuKmLmqutCqSif6GOZbIi1zQ0uVDdwvI7o
+	 f4HMB0xIKKZZSZW/1Zw/g87ElA1KZe7ZMDGYbQ8V02wvN+ksl6BA1GvVj14wQfnCgEwwg
+	 sYkM75NXD87DYAs+biuZQYXukf7h32iZvs/V/2dbXJsUfCQwNapb1+fN2yJhi52qdKMyn
+	 oE1peOK6Tp9+qW14V+hrFUVClqePL4knfFBo6/fBZo1M1UaedLKNBSjb3YXGFhM9ElQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914309;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914312;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=/OnI3YV782KuIdO7xMh4KUq2BQvx3EN9r6kr6qAZUYw=;
-	b=eNXyz7u0kuyiHRO/mmD6Vhac8WT+YXl6+frzvhlYoQ2Zql67GBFdfU20t3b/2r/oIN/G
-	 L8T6LeXfrWyb6sYiD+pZI3oYsZqvqD3n4iwQMNa0mtplTBuuZIsahD4VJOaBwPgfgDv0H
-	 BsH4B5DmcIfeARxStgQZxB1YXV+4UoLJuNsZJ0kBDa7DKB4Vp+n+wEjemiLzFq9gy7Nyj
-	 KFY6CsWz4z+D40nZXTbwUbjppmitliEoTHYwKmdxYvOAqoEqEyP4raC2tqUGakfqALSMX
-	 fTisEHGwXe/9IatprVt+tKhwKN8zfNnoe3Pz7eilmJSOopVDnvcUi9U3HFS4nEQ2+mg==
+	bh=ErkGiI6bxb0gcUM1lDKbuWvpvyZDaUyV2/tPIG1E2VM=;
+	b=GCCmLJW1whOk6zXyocx8Fa+DubcTr3FN5+JqwvXVY3n/86waVadakcm2Sb4iRUjVetdQ
+	 +nhqOEITbhnxoXY2QfLDnRtM9uI/Nw8h8lcsNPKbD63ygVL0QC4JVMY77LzPdRf/tRZdV
+	 L3/POFE4vluHiRzG6JPaUGaTV4YIP1hD45jurwPH6/VhUph7fHvdXh2rQ8+2L9gYB/tFE
+	 TRoKG5U4sGsxLjWMDksA32ktZQK9zLuLP6OROqNw7xwND5xDY0yF7ELZkvxmMBRRSeES8
+	 5uUsfIWq+CbsjbPMJdaQ+wN893rWWlb4v+Bdoi9hreCCOKW8K85TociazkKIVpTZzpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gluWrzD7;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PJEPmHgl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD22F606A31A;
-	Thu, 10 Dec 2026 14:51:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B9EB606A31A;
+	Thu, 10 Dec 2026 14:51:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gluWrzD7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1EFAD1F0092B;
-	Thu, 10 Dec 2026 14:51:48 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PJEPmHgl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE0A01F00936;
+	Thu, 10 Dec 2026 14:51:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914309;
-	bh=/OnI3YV782KuIdO7xMh4KUq2BQvx3EN9r6kr6qAZUYw=;
+	s=korg; t=1796914312;
+	bh=ErkGiI6bxb0gcUM1lDKbuWvpvyZDaUyV2/tPIG1E2VM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gluWrzD7gmeCgVJd0ftI12dWdesdtsK7+ltfSAV33cGty401gs3XXErNOxyMzhqVc
-	 T1nqTQ3eZYFKxpg2cLXeSvJ7E2UrkzUZFZY+AobM6A/qUYsZssr0fUtmUjEywhk0Gu
-	 LfL2Mooov+S/EQ+jWB5VAW/gFFIxfp8KVV9aExxA=
+	b=PJEPmHglJSLSFUX5d3TKpVEcnKe8i+2JpLklqlYZR46OTd/406P+zoofD+wkWWNRY
+	 //vCfUrtPomn/lTFLqUlADxnujBukpdj6rwQ5ze8eRnoctGqeYfLAf9MrwwEzWzbS8
+	 1SykID68th8nnlw8xoL12QyVaCxgg6chb4Pm3Ogs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Qu Wenruo <wqu@suse.com>,
-	Filipe Manana <fdmanana@suse.com>,
-	David Sterba <dsterba@suse.com>,
+	Karl Mehltretter <kmehltretter@gmail.com>,
+	Hans Verkuil <hverkuil+cisco@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 220/592] btrfs: fix return value to report partial success for direct IO writes
-Date: Thu, 10 Dec 2026 14:34:51 +0100
-Message-ID: <20261210134038.048676723@linuxfoundation.org>
+Subject: [PATCH 6.12 184/592] media: videobuf2: finish prepared buffers in VIDIOC_REMOVE_BUFS
+Date: Thu, 10 Dec 2026 14:34:15 +0100
+Message-ID: <20261210134037.159052109@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -69,88 +68,147 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Filipe Manana <fdmanana@suse.com>
+From: Karl Mehltretter <kmehltretter@gmail.com>
 
-[ Upstream commit d7e82cd9c99ecc0deedce8f90e2ecd558e3c3255 ]
+[ Upstream commit b1466305390c6368148cf456278139ef4deebe89 ]
 
-When a direct IO write in btrfs_direct_write() is only partially
-successful, the remaining data may trigger a page fault retry or a
-fallback to buffered I/O. If this subsequent operation encounters an
-error (for example -ENOSPC, -EFAULT, or -EAGAIN if we are in a NOWAIT
-context), the  current error handling logic drops the count of already
-successfully written bytes and returns the negative error code to
-user space:
+VIDIOC_PREPARE_BUF leaves a buffer DEQUEUED after calling buf_prepare()
+and the prepare() memory operation. VIDIOC_REMOVE_BUFS accepts that state
+but frees the buffer without calling the matching finish operations.
 
-    return ret < 0 ? ret : written;
+With VIDEO_ADV_DEBUG, vivid reports:
 
-This goes against the write(2) semantics, which dictate that if some data
-was successfully written before an error occurs, the system call should
-return the number of bytes written.
+  unbalanced counters for queue 000000009fa716f8, buffer 0:
+       buf_prepare: 1 buf_finish: 0
+       prepare: 1 finish: 0
 
-By returning the error code instead of the short write count, user space
-applications are misled into believing the entire write operation failed
-and that no data was persisted to disk. For append-only workloads that
-blindly retry the entire buffer upon receiving an error, this results in
-a silent data duplication and corruption, as the initial partially
-successful direct IO write is repeated.
+Factor the per-buffer cancellation tail out of __vb2_queue_cancel() into
+__vb2_buf_cancel() and call it from vb2_core_remove_bufs() after the
+range check, so prepared buffers are finished and reinitialized before
+being freed.
 
-Fix this by always returning the number of written bytes if we wrote
-anything, otherwise return an error.
-
-Fixes: 51bd9563b678 ("btrfs: fix deadlock due to page faults during direct IO reads and writes")
-Reviewed-by: Qu Wenruo <wqu@suse.com>
-Signed-off-by: Filipe Manana <fdmanana@suse.com>
-Signed-off-by: David Sterba <dsterba@suse.com>
+Fixes: a3293a85381e ("media: v4l2: Add REMOVE_BUFS ioctl")
+Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
+Signed-off-by: Hans Verkuil <hverkuil+cisco@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/btrfs/direct-io.c | 24 ++++++++++++++++++++----
- 1 file changed, 20 insertions(+), 4 deletions(-)
+ .../media/common/videobuf2/videobuf2-core.c   | 88 ++++++++++---------
+ 1 file changed, 47 insertions(+), 41 deletions(-)
 
-diff --git a/fs/btrfs/direct-io.c b/fs/btrfs/direct-io.c
-index 29b9a95423e2d..df664c41c2b73 100644
---- a/fs/btrfs/direct-io.c
-+++ b/fs/btrfs/direct-io.c
-@@ -1060,20 +1060,36 @@ ssize_t btrfs_direct_write(struct kiocb *iocb, struct iov_iter *from)
- 	/*
- 	 * Ensure all data is persisted. We want the next direct IO read to be
- 	 * able to read what was just written.
-+	 * On success btrfs_buffered_write() incremented iocb->ki_pos already.
- 	 */
- 	endbyte = pos + written_buffered - 1;
- 	ret = btrfs_fdatawrite_range(BTRFS_I(inode), pos, endbyte);
--	if (ret)
-+	if (ret) {
-+		iocb->ki_pos = pos;
- 		goto out;
-+	}
- 	ret = filemap_fdatawait_range(inode->i_mapping, pos, endbyte);
--	if (ret)
-+	if (ret) {
-+		iocb->ki_pos = pos;
- 		goto out;
-+	}
- 	written += written_buffered;
--	iocb->ki_pos = pos + written_buffered;
- 	invalidate_mapping_pages(file->f_mapping, pos >> PAGE_SHIFT,
- 				 endbyte >> PAGE_SHIFT);
- out:
--	return ret < 0 ? ret : written;
-+	if (ret == -EIOCBQUEUED)
-+		return ret;
+diff --git a/drivers/media/common/videobuf2/videobuf2-core.c b/drivers/media/common/videobuf2/videobuf2-core.c
+index 0feffc7807f07..bdf243d394572 100644
+--- a/drivers/media/common/videobuf2/videobuf2-core.c
++++ b/drivers/media/common/videobuf2/videobuf2-core.c
+@@ -1723,6 +1723,46 @@ int vb2_core_prepare_buf(struct vb2_queue *q, struct vb2_buffer *vb, void *pb)
+ }
+ EXPORT_SYMBOL_GPL(vb2_core_prepare_buf);
+ 
++static void __vb2_buf_cancel(struct vb2_buffer *vb)
++{
++	struct media_request *req = vb->req_obj.req;
++
 +	/*
-+	 * Always report partial writes if we wrote something, otherwise it
-+	 * could lead to silent corruption for some applications: for example
-+	 * if an application does writes to a file opened with append only mode,
-+	 * in case we succeed doing a part of the write and then fallback to
-+	 * buffered IO and that fails (or return -EAGAIN because we are in a
-+	 * NOWAIT context), we mislead the application into trying to write the
-+	 * whole buffer again, resulting in duplicating part of the data and
-+	 * therefore a corruption at the application level.
++	 * If a request is associated with this buffer, then
++	 * call buf_request_cancel() to give the driver to complete()
++	 * related request objects. Otherwise those objects would
++	 * never complete.
 +	 */
-+	return written > 0 ? written : ret;
++	if (req) {
++		enum media_request_state state;
++		unsigned long flags;
++
++		spin_lock_irqsave(&req->lock, flags);
++		state = req->state;
++		spin_unlock_irqrestore(&req->lock, flags);
++
++		if (state == MEDIA_REQUEST_STATE_QUEUED)
++			call_void_vb_qop(vb, buf_request_complete, vb);
++	}
++
++	__vb2_buf_mem_finish(vb);
++
++	if (vb->prepared) {
++		call_void_vb_qop(vb, buf_finish, vb);
++		vb->prepared = 0;
++	}
++	__vb2_dqbuf(vb);
++
++	if (vb->req_obj.req) {
++		media_request_object_unbind(&vb->req_obj);
++		media_request_object_put(&vb->req_obj);
++	}
++	if (vb->request)
++		media_request_put(vb->request);
++	vb->request = NULL;
++	vb->copied_timestamp = 0;
++}
++
+ int vb2_core_remove_bufs(struct vb2_queue *q, unsigned int start, unsigned int count)
+ {
+ 	unsigned int i, ret = 0;
+@@ -1752,6 +1792,10 @@ int vb2_core_remove_bufs(struct vb2_queue *q, unsigned int start, unsigned int c
+ 			goto unlock;
+ 		}
+ 	}
++
++	for (i = start; i < start + count; i++)
++		__vb2_buf_cancel(vb2_get_buffer(q, i));
++
+ 	__vb2_queue_free(q, start, count);
+ 	dprintk(q, 2, "%u buffers removed\n", count);
+ 
+@@ -2258,48 +2302,10 @@ static void __vb2_queue_cancel(struct vb2_queue *q)
+ 	 * be changed, so we can't move the buf_finish() to __vb2_dqbuf().
+ 	 */
+ 	for (i = 0; i < q->max_num_buffers; i++) {
+-		struct vb2_buffer *vb;
+-		struct media_request *req;
+-
+-		vb = vb2_get_buffer(q, i);
+-		if (!vb)
+-			continue;
+-
+-		req = vb->req_obj.req;
+-		/*
+-		 * If a request is associated with this buffer, then
+-		 * call buf_request_cancel() to give the driver to complete()
+-		 * related request objects. Otherwise those objects would
+-		 * never complete.
+-		 */
+-		if (req) {
+-			enum media_request_state state;
+-			unsigned long flags;
+-
+-			spin_lock_irqsave(&req->lock, flags);
+-			state = req->state;
+-			spin_unlock_irqrestore(&req->lock, flags);
+-
+-			if (state == MEDIA_REQUEST_STATE_QUEUED)
+-				call_void_vb_qop(vb, buf_request_complete, vb);
+-		}
+-
+-		__vb2_buf_mem_finish(vb);
+-
+-		if (vb->prepared) {
+-			call_void_vb_qop(vb, buf_finish, vb);
+-			vb->prepared = 0;
+-		}
+-		__vb2_dqbuf(vb);
++		struct vb2_buffer *vb = vb2_get_buffer(q, i);
+ 
+-		if (vb->req_obj.req) {
+-			media_request_object_unbind(&vb->req_obj);
+-			media_request_object_put(&vb->req_obj);
+-		}
+-		if (vb->request)
+-			media_request_put(vb->request);
+-		vb->request = NULL;
+-		vb->copied_timestamp = 0;
++		if (vb)
++			__vb2_buf_cancel(vb);
+ 	}
  }
  
- static int check_direct_read(struct btrfs_fs_info *fs_info,
 -- 
 2.53.0
 
