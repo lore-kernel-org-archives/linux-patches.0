@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915275;
-	b=I4tVRDCaZOUIWyNAtRlpr9x6WeyUQXiy4Jscq9YV6E+tdywSJYx/t/n1j8UtLN5b4B9M
-	 /OIGeSx3gXe+SeIDzYolnBqniYWLh3w11fN5t2Kus9qQUUSamsFSSqIWEcMlcNEDJ1qZj
-	 sM9ehHB1T2aBAlos4ueguc4jDfQuKkIY9CGko3S5VnNwVOiCz0KBDhbZd1Qcy6UZtw/F7
-	 znfFay2YanKDiJQJ0BoCJHUDaX2kSV3EVVXdnRLTl2IjU4AGBbO6nbU7XA1ZrJA4NU/ft
-	 LcN+pRDR7L+7r39ix7GFZ4wVMHYeW4dAX7/B62tZmgZEu4eG3y43czmsOjQy50J4Uew==
+	t=1796915278;
+	b=dDUM+JnJmAXL9LXd6fnzeL4MWXU9JwiuaU3guXqSTE+Lyb3lwEUxa31k6a70x5i87/tA
+	 R25kNmN6jq2g1TTgChU3qYZy5oZnSciEHW4oaSj4hfv6o2V6lvyIsAQ/Mw15aKEYodz2G
+	 xCa/Q+bvhASMOcPQeSWqAZIPLcIXnk83u9HyxNONMHl7mLLaDgrKFKFSPyMIu19KB+LAI
+	 oCQ16nnZFk2w2hYxsJ358Ef+X7Ksh099Q4WIqvOg9umi1nx2lhfLs0Yg8/vjw842hO+Iw
+	 qFpx26n11cSdhn6AFC3NENN/+Zl6JfBqhffvGgPsLT1UapPggEeMY6gsXhqq/saKLfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915275;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915278;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=8h1uYm5m+qvYvRuxF5CuMWPv+c1tE1H/WDrIhNLYUZE=;
-	b=R6dxmyOELTmqOZil7hJt4d8kJF1zMP7qUX8dh2hvGM4DPNKpHCJhPvoarUcSmmk94AMY
-	 PW49SJuTsHkieE1hHG6ftaZw1Y7bd3iY2wOT5VoJUTh2ypqOJuLWNgMklzYhi6AY78x6X
-	 oEoPXKBSPCt1aEd+XYB+32ofhfx/d0+AkrMZ/QxugSPeHIHcoxyf5lbxIjEL64qzXhYgY
-	 z3YioCLE1dd8CobIn1Xzc+X04Yj+c8QDHexMSDfuxRq2t7EqWZAwu1+6SZK/A7ZB1VxTS
-	 H/muSncjtpKrA9tLaVecGg4Yemzv6rpkgoXq9L5yCpk5KV3TxIhxHCXDI52dSeK770A==
+	bh=VJZCj5JRDCX3cPjEHyYhHFxU0AfCIFdZs7DhnodJx8k=;
+	b=0UmHBIW9/+R2A8lmC+T+bCpBT3l2cLflKEoJcpVVn7VEBFwg3tGuLv7uN0lPzkum1Ud6
+	 M+bag/qo7mwtVKqPOpJT3thU1U3biw5rFnFMKoszoc7vT8CxYVUqWgv1vd1PdyHsL3lnh
+	 bDG3JViXCFK9v7AmqBJ4YgxbVNTACcREthyRtLlG+rCmIggaPM8OaOjeGsdZH/VOD8rwk
+	 77ROpNsnKAb4o6F5iyYdhmJGHHAQH8mnxTge6W0Hv2TyjX2cwm8G2UJKZlfMDPOU1si37
+	 RXYjCRNxcfaTvn8LWlId8sTo795RUieMCGBs6IQ/Mu9WFr6U6AoBdxS3Be9DnQib//A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rS+ZNBn+;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="O+ek/oOM";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 036E6606A327;
-	Thu, 10 Dec 2026 15:07:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F062E606A32D;
+	Thu, 10 Dec 2026 15:07:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rS+ZNBn+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59D4E1F00A04;
-	Thu, 10 Dec 2026 15:07:54 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=O+ek/oOM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1ADC71F00A04;
+	Thu, 10 Dec 2026 15:07:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915274;
-	bh=8h1uYm5m+qvYvRuxF5CuMWPv+c1tE1H/WDrIhNLYUZE=;
+	s=korg; t=1796915277;
+	bh=VJZCj5JRDCX3cPjEHyYhHFxU0AfCIFdZs7DhnodJx8k=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=rS+ZNBn+g/h/oQ4r6uZR3zLCqv688EAS/z8syE+3MXpTycJ8TNbzCtrMY2TH/3pkQ
-	 mfCUymTnZ3X5VG1VysVwnU3OMFqLmuw9wFQ1dqeUcUwVtBGJEUls3T0OXJvwMv4pNI
-	 mEfJgM8+V0f/gXLgffWeJL3U1jDZLDpgjzb1m0NQ=
+	b=O+ek/oOMshRxqK4BaptIZzHbvyicva7TsF9n7coL/hqehJ/9tGI20O8N4wgGh26yq
+	 nnazVvM5hyat4grxF+6Gn5uPrp9qjfyAwFfOEEdPzF/7ce2UjvvZGSR9lA+e1svex4
+	 Cx06191EqSCFFCEx8ljon30kMXMgIbvk82TDGXdA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Yao Zi <me@ziyao.cc>,
-	Ulf Hansson <ulfh@kernel.org>
-Subject: [PATCH 6.12 566/592] pmdomain: rockchip: Only put clocks that have been successfully obtained
-Date: Thu, 10 Dec 2026 14:40:37 +0100
-Message-ID: <20261210134046.497961095@linuxfoundation.org>
+	Ivaylo Dimitrov <ivo.g.dimitrov.75@gmail.com>,
+	Kuen-Han Tsai <khtsai@google.com>,
+	Aldo Ariel Panzardo <qwe.aldo@gmail.com>
+Subject: [PATCH 6.12 567/592] usb: gadget: u_ether: Fix NULL pointer deref in debug logging
+Date: Thu, 10 Dec 2026 14:40:38 +0100
+Message-ID: <20261210134046.522685197@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -67,46 +68,264 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yao Zi <me@ziyao.cc>
+From: Kuen-Han Tsai <khtsai@google.com>
 
-commit c671660ea0afeada9b6694a5a25a276bbb81e2dc upstream.
+commit 018e3bf95e6360b7d528d3094b5302fb4e2fbed0 upstream.
 
-Since pd->num_clks represents the number of clocks described in
-devicetree, invoking clk_bulk_put() with it will put invalid pointers
-when some clocks cannot be obtained, triggering a warning in CCF like,
+Commit ec35c1969650 ("usb: gadget: f_ncm: Fix net_device lifecycle with
+device_move") and its counterparts reparent the net_device to
+/sys/devices/virtual during unbind and clear dev->gadget. However, the
+DBG(), VDBG(), ERROR(), and INFO() macros from <linux/usb/composite.h>
+dereference &dev->gadget->dev.
 
-  WARNING: drivers/clk/clk.c:4844 at __clk_put+0xf8/0x12c, CPU#0: swapper/0/1
+When dynamic debug or CONFIG_USB_GADGET_DEBUG is enabled, any logging on
+the surviving net_device after unbind causes a NULL pointer dereference,
+such as in eth_stop() during function instance teardown:
+
+  Unable to handle kernel NULL pointer dereference
   Call trace:
-    __clk_put+0xf8/0x12c (P)
-    clk_put+0x10/0x20
-    clk_bulk_put+0x38/0x60
-    rockchip_pm_add_one_domain+0x2b0/0x468
-    rockchip_pm_domain_probe+0xd4/0x2f0
-    platform_probe+0x80/0xac
-    ...
+   dev_driver_string from __dynamic_dev_dbg+0x8c/0x118
+   __dynamic_dev_dbg from eth_stop+0x70/0x134 [u_ether]
+   ...
+   unregister_netdev from gether_cleanup+0x14/0x28 [u_ether]
+   gether_cleanup [u_ether] from rndis_free_inst+0x2c/0x48 [usb_f_rndis]
 
-Invoke clk_bulk_put() with the counter used in the loop of obtaining
-clocks instead.
+Replace the composite.h logging macros in u_ether.c with the standard
+netdev_*() helpers. Because dev->net remains valid for the entire
+lifetime of struct eth_dev and netdev_printk() natively handles
+unparented network devices, messages are logged safely both when
+attached and when detached from the gadget.
 
-Fixes: d8b384777066 ("pmdomain: rockchip: fix clock leak on domain probe failure")
+Reported-by: Ivaylo Dimitrov <ivo.g.dimitrov.75@gmail.com>
+Closes: https://lore.kernel.org/all/89e19e6e-7ee7-4bb0-abd6-60971b7fd601@gmail.com/
+Fixes: ec35c1969650 ("usb: gadget: f_ncm: Fix net_device lifecycle with device_move")
 Cc: stable@vger.kernel.org
-Signed-off-by: Yao Zi <me@ziyao.cc>
-Signed-off-by: Ulf Hansson <ulfh@kernel.org>
+Assisted-by: LLM
+Signed-off-by: Kuen-Han Tsai <khtsai@google.com>
+Reviewed-by: Aldo Ariel Panzardo <qwe.aldo@gmail.com>
+Suggested-by: Ivaylo Dimitrov <ivo.g.dimitrov.75@gmail.com>
+Link: https://patch.msgid.link/20260923-u-ether-gadget-npe-v1-1-ff466c55ecc0@google.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/pmdomain/rockchip/pm-domains.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/usb/gadget/function/u_ether.c |   61 ++++++++++++++++------------------
+ 1 file changed, 30 insertions(+), 31 deletions(-)
 
---- a/drivers/pmdomain/rockchip/pm-domains.c
-+++ b/drivers/pmdomain/rockchip/pm-domains.c
-@@ -801,7 +801,7 @@ static int rockchip_pm_add_one_domain(st
- err_unprepare_clocks:
- 	clk_bulk_unprepare(pd->num_clks, pd->clks);
- err_put_clocks:
--	clk_bulk_put(pd->num_clks, pd->clks);
-+	clk_bulk_put(i, pd->clks);
- 	return error;
+--- a/drivers/usb/gadget/function/u_ether.c
++++ b/drivers/usb/gadget/function/u_ether.c
+@@ -134,9 +134,9 @@ static void defer_kevent(struct eth_dev
+ 	if (test_and_set_bit(flag, &dev->todo))
+ 		return;
+ 	if (!schedule_work(&dev->work))
+-		ERROR(dev, "kevent %d may have been dropped\n", flag);
++		netdev_err(dev->net, "kevent %d may have been dropped\n", flag);
+ 	else
+-		DBG(dev, "kevent %d scheduled\n", flag);
++		netdev_dbg(dev->net, "kevent %d scheduled\n", flag);
  }
  
+ static void rx_complete(struct usb_ep *ep, struct usb_request *req);
+@@ -189,7 +189,7 @@ rx_submit(struct eth_dev *dev, struct us
+ 
+ 	skb = __netdev_alloc_skb(dev->net, size + NET_IP_ALIGN, gfp_flags);
+ 	if (skb == NULL) {
+-		DBG(dev, "no rx skb\n");
++		netdev_dbg(dev->net, "no rx skb\n");
+ 		goto enomem;
+ 	}
+ 
+@@ -210,7 +210,7 @@ rx_submit(struct eth_dev *dev, struct us
+ enomem:
+ 		defer_kevent(dev, WORK_RX_MEMORY);
+ 	if (retval) {
+-		DBG(dev, "rx submit --> %d\n", retval);
++		netdev_dbg(dev->net, "rx submit --> %d\n", retval);
+ 		if (skb)
+ 			dev_kfree_skb_any(skb);
+ 		spin_lock_irqsave(&dev->req_lock, flags);
+@@ -257,7 +257,7 @@ static void rx_complete(struct usb_ep *e
+ 					|| skb2->len > GETHER_MAX_ETH_FRAME_LEN) {
+ 				dev->net->stats.rx_errors++;
+ 				dev->net->stats.rx_length_errors++;
+-				DBG(dev, "rx length %d\n", skb2->len);
++				netdev_dbg(dev->net, "rx length %d\n", skb2->len);
+ 				dev_kfree_skb_any(skb2);
+ 				goto next_frame;
+ 			}
+@@ -277,12 +277,12 @@ next_frame:
+ 	/* software-driven interface shutdown */
+ 	case -ECONNRESET:		/* unlink */
+ 	case -ESHUTDOWN:		/* disconnect etc */
+-		VDBG(dev, "rx shutdown, code %d\n", status);
++		netdev_vdbg(dev->net, "rx shutdown, code %d\n", status);
+ 		goto quiesce;
+ 
+ 	/* for hardware automagic (such as pxa) */
+ 	case -ECONNABORTED:		/* endpoint reset */
+-		DBG(dev, "rx %s reset\n", ep->name);
++		netdev_dbg(dev->net, "rx %s reset\n", ep->name);
+ 		defer_kevent(dev, WORK_RX_MEMORY);
+ quiesce:
+ 		dev_kfree_skb_any(skb);
+@@ -295,7 +295,7 @@ quiesce:
+ 
+ 	default:
+ 		dev->net->stats.rx_errors++;
+-		DBG(dev, "rx status %d\n", status);
++		netdev_dbg(dev->net, "rx status %d\n", status);
+ 		break;
+ 	}
+ 
+@@ -364,7 +364,7 @@ static int alloc_requests(struct eth_dev
+ 		goto fail;
+ 	goto done;
+ fail:
+-	DBG(dev, "can't alloc requests\n");
++	netdev_dbg(dev->net, "can't alloc requests\n");
+ done:
+ 	spin_unlock(&dev->req_lock);
+ 	return status;
+@@ -402,7 +402,7 @@ static void eth_work(struct work_struct
+ 	}
+ 
+ 	if (dev->todo)
+-		DBG(dev, "work done, flags = 0x%lx\n", dev->todo);
++		netdev_dbg(dev->net, "work done, flags = 0x%lx\n", dev->todo);
+ }
+ 
+ static void tx_complete(struct usb_ep *ep, struct usb_request *req)
+@@ -413,7 +413,7 @@ static void tx_complete(struct usb_ep *e
+ 	switch (req->status) {
+ 	default:
+ 		dev->net->stats.tx_errors++;
+-		VDBG(dev, "tx err %d\n", req->status);
++		netdev_vdbg(dev->net, "tx err %d\n", req->status);
+ 		fallthrough;
+ 	case -ECONNRESET:		/* unlink */
+ 	case -ESHUTDOWN:		/* disconnect etc */
+@@ -474,7 +474,7 @@ static netdev_tx_t eth_start_xmit(struct
+ 	}
+ 
+ 	if (dev->port_usb && dev->port_usb->is_suspend) {
+-		DBG(dev, "Port suspended. Triggering wakeup\n");
++		netdev_dbg(dev->net, "Port suspended. Triggering wakeup\n");
+ 		netif_stop_queue(net);
+ 		spin_unlock_irqrestore(&dev->lock, flags);
+ 		ether_wakeup_host(dev->port_usb);
+@@ -578,7 +578,7 @@ static netdev_tx_t eth_start_xmit(struct
+ 	retval = usb_ep_queue(in, req, GFP_ATOMIC);
+ 	switch (retval) {
+ 	default:
+-		DBG(dev, "tx queue err %d\n", retval);
++		netdev_dbg(dev->net, "tx queue err %d\n", retval);
+ 		break;
+ 	case 0:
+ 		netif_trans_update(net);
+@@ -603,7 +603,7 @@ multiframe:
+ 
+ static void eth_start(struct eth_dev *dev, gfp_t gfp_flags)
+ {
+-	DBG(dev, "%s\n", __func__);
++	netdev_dbg(dev->net, "%s\n", __func__);
+ 
+ 	/* fill the rx queue */
+ 	rx_fill(dev, gfp_flags);
+@@ -618,7 +618,7 @@ static int eth_open(struct net_device *n
+ 	struct eth_dev	*dev = netdev_priv(net);
+ 	struct gether	*link;
+ 
+-	DBG(dev, "%s\n", __func__);
++	netdev_dbg(dev->net, "%s\n", __func__);
+ 	if (netif_carrier_ok(dev->net))
+ 		eth_start(dev, GFP_KERNEL);
+ 
+@@ -636,13 +636,12 @@ static int eth_stop(struct net_device *n
+ 	struct eth_dev	*dev = netdev_priv(net);
+ 	unsigned long	flags;
+ 
+-	VDBG(dev, "%s\n", __func__);
++	netdev_vdbg(dev->net, "%s\n", __func__);
+ 	netif_stop_queue(net);
+ 
+-	DBG(dev, "stop stats: rx/tx %ld/%ld, errs %ld/%ld\n",
+-		dev->net->stats.rx_packets, dev->net->stats.tx_packets,
+-		dev->net->stats.rx_errors, dev->net->stats.tx_errors
+-		);
++	netdev_dbg(dev->net, "stop stats: rx/tx %ld/%ld, errs %ld/%ld\n",
++		   dev->net->stats.rx_packets, dev->net->stats.tx_packets,
++		   dev->net->stats.rx_errors, dev->net->stats.tx_errors);
+ 
+ 	/* ensure there are no more active requests */
+ 	spin_lock_irqsave(&dev->lock, flags);
+@@ -668,7 +667,7 @@ static int eth_stop(struct net_device *n
+ 		usb_ep_disable(link->in_ep);
+ 		usb_ep_disable(link->out_ep);
+ 		if (netif_carrier_ok(net)) {
+-			DBG(dev, "host still using in/out endpoints\n");
++			netdev_dbg(dev->net, "host still using in/out endpoints\n");
+ 			link->in_ep->desc = in;
+ 			link->out_ep->desc = out;
+ 			usb_ep_enable(link->in_ep);
+@@ -798,8 +797,8 @@ struct eth_dev *gether_setup_name(struct
+ 		free_netdev(net);
+ 		dev = ERR_PTR(status);
+ 	} else {
+-		INFO(dev, "MAC %pM\n", net->dev_addr);
+-		INFO(dev, "HOST MAC %pM\n", dev->host_mac);
++		netdev_info(net, "MAC %pM\n", net->dev_addr);
++		netdev_info(net, "HOST MAC %pM\n", dev->host_mac);
+ 
+ 		/*
+ 		 * two kinds of host-initiated state changes:
+@@ -874,8 +873,8 @@ int gether_register_netdev(struct net_de
+ 		dev_dbg(&g->dev, "register_netdev failed, %d\n", status);
+ 		return status;
+ 	} else {
+-		INFO(dev, "HOST MAC %pM\n", dev->host_mac);
+-		INFO(dev, "MAC %pM\n", dev->dev_mac);
++		netdev_info(net, "HOST MAC %pM\n", dev->host_mac);
++		netdev_info(net, "MAC %pM\n", dev->dev_mac);
+ 
+ 		/* two kinds of host-initiated state changes:
+ 		 *  - iff DATA transfer is active, carrier is "on"
+@@ -1146,16 +1145,16 @@ struct net_device *gether_connect(struct
+ 	link->in_ep->driver_data = dev;
+ 	result = usb_ep_enable(link->in_ep);
+ 	if (result != 0) {
+-		DBG(dev, "enable %s --> %d\n",
+-			link->in_ep->name, result);
++		netdev_dbg(dev->net, "enable %s --> %d\n",
++			   link->in_ep->name, result);
+ 		goto fail0;
+ 	}
+ 
+ 	link->out_ep->driver_data = dev;
+ 	result = usb_ep_enable(link->out_ep);
+ 	if (result != 0) {
+-		DBG(dev, "enable %s --> %d\n",
+-			link->out_ep->name, result);
++		netdev_dbg(dev->net, "enable %s --> %d\n",
++			   link->out_ep->name, result);
+ 		goto fail1;
+ 	}
+ 
+@@ -1166,7 +1165,7 @@ struct net_device *gether_connect(struct
+ 	if (result == 0) {
+ 		dev->zlp = link->is_zlp_ok;
+ 		dev->no_skb_reserve = gadget_avoids_skb_reserve(dev->gadget);
+-		DBG(dev, "qlen %d\n", qlen(dev->gadget, dev->qmult));
++		netdev_dbg(dev->net, "qlen %d\n", qlen(dev->gadget, dev->qmult));
+ 
+ 		dev->header_len = link->header_len;
+ 		dev->unwrap = link->unwrap;
+@@ -1222,7 +1221,7 @@ void gether_disconnect(struct gether *li
+ 	if (!dev)
+ 		return;
+ 
+-	DBG(dev, "%s\n", __func__);
++	netdev_dbg(dev->net, "%s\n", __func__);
+ 
+ 	spin_lock(&dev->lock);
+ 	dev->port_usb = NULL;
 
 
