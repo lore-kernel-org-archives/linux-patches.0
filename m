@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915480;
-	b=GzVyYcgVGathJzZtilVrRCu8808AV+JTqW9j0GSAvOwOexbx0bcaW5bFrD2W2pd0V26P
-	 TtlQtQyKK9lf5vrFbtHhnhZ0WhvpoNaggDh6zjcJ6UQsQ2C+U8rAdIKcmGcC7sfcMgj1o
-	 wzDxiUFsr7tOSb67x4zQa8jE1F0SwJuJmnQA2SjNLqlHh1NdwoOWSWzhABj6o5gUGM3WM
-	 RqpG22csyTBldrJ4sGfZb0+KaIvu+ut7WiRSpPbDuVHY0qo/5jrQXL+qi+Wt+zJsSXDL3
-	 Mz1n55ZiO47JBLRAu8r+13NV8eupYFHBbORlenx+EJqhMWuKUtgvre60JKNX7lYZTUw==
+	t=1796915483;
+	b=j84rtOqD3DyN/cu03a//jRPDugeX3sD4xcLkPqwSinnmEGDzelPmJXxN0lOPQJGRzD3v
+	 goPW3n+U8J2gGL5tn04d5dcs/N1PByAsgDBoIpuidjw0Bnv0vd4q7RkpEwAhfUFz+wGsz
+	 jnCTVyVc7KNdMpfeylMXpFGsCtBfruwyXO0qp7uIsFNKssOgfSZqaR38p4yB7xmGi8J3/
+	 CuY6sXpjjud2uDz7HDEtsDhShnelFjcjCaPyVzWCAUG92/wNSdvc3+ImZUVl9aOOAbrJN
+	 d888qsWxpnuTO1+0Lgich4cbEpnUk0ywxjU0DbV0IiVeXeq9/dLNoNRPcy34OSNnSSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915480;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915483;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=6rxqSZvdcnc/KKdZ31NoQ5hTWYSp7rqAwRUD0fHk0iw=;
-	b=EtvFgVFX9sFdfwZOkTJqOwQ9HBa+IJ/7QpbXPobKEx+aa8IXXRqHLwIzrg3fKULTYpmh
-	 5JNN0PzF/qYPbnqpiaTI4ofvadnZi3ig+nKjaksbnruJjeENUsNRvK01TZl3tzCRjobrh
-	 /u1UbcRPtsI38to6qqz6g39mmPcaWrtpG155zk2yWpKzV2yOeluvxmTkvhbldWwVo5T9P
-	 HfJD42E+GYuqYIGAObYphJSsP6Ha35ZlF3k1gTPMa68iPl690SvxQjvH47pM3OaSl30Fu
-	 x3w2695kkbSzSFKgtWxKnp7lOMRkEEC8Xnr1iVTZVgUnchfdOO/zw3BEh7/GxJhQaCg==
+	bh=PxRKx6Ey30krJ3ZZIHL6JB4gI48mPJZaiTQIMQNsoFg=;
+	b=NByga9dRuZbnSgJLdbBj1ulqFOSY8PZCpTWV+M2u1EnSs0Bl7QTXyxSIbNbam533QFMt
+	 0YBA5aWuAFQ2ouWqZnTTX9cHEhYyjvoiJeu7Y0x9QXYjBEGD97/vl2sV1OY5Rac28UL5c
+	 21kPfRMOzsfDmoOf1RcdZNgF6i0GcIuAeDBFB82I0cOq+3BGUJfnU4bAYNKdmxz9TghJd
+	 sKi7FngdBm2XhUTyqhJVGPwoWwg179LLSfZ7cuTZXiHYkqRTnKGJ3RW2g2RrnJQXsQ0HO
+	 xSYIJ0jSNTXicTRHiIPHuGvbjR3qdmoUfUP1bwmphYoyBZfHLXflO894R2qnv9zxipQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0F6oetrk;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ddkiagaw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C107606A31A;
-	Thu, 10 Dec 2026 15:11:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EA94606A31A;
+	Thu, 10 Dec 2026 15:11:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0F6oetrk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB56A1F00936;
-	Thu, 10 Dec 2026 15:11:19 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ddkiagaw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B19FC1F00936;
+	Thu, 10 Dec 2026 15:11:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915480;
-	bh=6rxqSZvdcnc/KKdZ31NoQ5hTWYSp7rqAwRUD0fHk0iw=;
+	s=korg; t=1796915483;
+	bh=PxRKx6Ey30krJ3ZZIHL6JB4gI48mPJZaiTQIMQNsoFg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=0F6oetrkmUExM/6ygs4PdbZC0G6SIW8PbUWRZTCDFr6wpg7Ot7aIc5IBGdn00Z64n
-	 iKo3Wy7Cep71dprrmXwvqgXRYVCJeIi5FpmH5YcOd1dXuwXSwBH5IVuxu1dCScB1Hr
-	 ak3gFvJxeiYlrQbQ+UKzvPwPbxP1DqF5ttD6khBc=
+	b=ddkiagawg8teiyG0SBR86PKmL7CbES0K2fJU5hpA7rXaq4akgm180aLy8KJC8eQqb
+	 ZlysdX0KwPKzXRasC+xpX26cSd5e1Eza/mLnliOmY5+h4DnXUvS70LkRToTIPnAVxH
+	 BoJ7wWF3SnMNW3wmViEaCi5TkCCLhk/Un9NfACis=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
-	Miklos Szeredi <mszeredi@redhat.com>,
+	Ian Forbes <ian.forbes@broadcom.com>,
+	Zack Rusin <zack.rusin@broadcom.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 047/502] virtiofs: fix use-after-free of fs->tag on device removal
-Date: Thu, 10 Dec 2026 14:33:15 +0100
-Message-ID: <20261210134024.400914764@linuxfoundation.org>
+Subject: [PATCH 6.6 048/502] drm/vmwgfx: Standardize use of kibibytes when logging
+Date: Thu, 10 Dec 2026 14:33:16 +0100
+Message-ID: <20261210134024.428435803@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -68,105 +68,99 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Miklos Szeredi <mszeredi@redhat.com>
+From: Ian Forbes <ian.forbes@broadcom.com>
 
-[ Upstream commit 6df984631391616dafd9b989a3505d93ca4fd235 ]
+[ Upstream commit a54a200f3dc710db0572aba45c5c06b12b74489a ]
 
-The virtio_fs object is refcounted via its kobject, so a mount can keep it
-alive well beyond the lifetime of the virtio device binding.  The tag
-string, however, was allocated with devm_kmalloc() and is therefore freed
-by devres_release_all() as soon as the device is unbound, i.e. right after
-virtio_fs_remove() returns (see device_unbind_cleanup() in
-drivers/base/dd.c).
+Use the same standard abbreviation KiB instead of incorrect variants.
 
-virtio_fs_get_tree() looks up the instance, takes a kobject reference and
-then drops virtio_fs_mutex before doing the sleepable part of the mount
-(allocations, fuse_conn_init(), sget_fc()).  A concurrent device removal
-can complete in that window:
-
-  CPU 0 (mount)                         CPU 1 (remove)
-  -------------                         --------------
-  virtio_fs_get_tree()
-    virtio_fs_find_instance()
-    // reference taken, mutex dropped
-                                        virtio_fs_remove()
-                                          list_del_init(&fs->list);
-                                        // driver core unbinds device
-                                        // devres frees fs->tag
-  virtio_fs_fill_super()
-    mutex_lock(&virtio_fs_mutex);
-    if (list_empty(&fs->list))
-            pr_info(... fs->tag);   <-- use-after-free
-
-The virtio_fs object itself is still valid here, only its tag has been
-freed behind its back.
-
-Fix the lifetime mismatch at the source: allocate the tag with kmalloc()
-and free it from virtio_fs_ktype_release(), so that it lives exactly as
-long as the object embedding it.  All probe error paths already drop the
-final kobject reference, so they are covered.  Merely dropping the tag
-from the error message would paper over this instance while leaving a
-devres pointer embedded in an object that routinely outlives its device.
-
-The other readers of fs->tag are unaffected: tag_show() is fenced off by
-the kobject_del() in virtio_fs_remove(), the automatic KOBJ_REMOVE uevent
-is emitted from __kobject_del() while the device is still bound, and both
-virtio_fs_add_instance() and virtio_fs_find_instance() only walk instances
-still on virtio_fs_instances.
-
-Fixes: a62a8ef9d97d ("virtio-fs: add virtiofs filesystem")
-Cc: <stable@vger.kernel.org>
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-0328b3a1-043b-468e-8425-6a613d91b5ef
-Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
-[ sashal: Switched devm_kmalloc() to kmalloc() for the tag and freed it in release_virtio_fs_obj() (kref-based) instead of the kobject release function, plus an added kfree(fs->tag) in the probe error path. ]
+Signed-off-by: Ian Forbes <ian.forbes@broadcom.com>
+Signed-off-by: Zack Rusin <zack.rusin@broadcom.com>
+Link: https://patchwork.freedesktop.org/patch/msgid/20240521184720.767-5-ian.forbes@broadcom.com
+Stable-dep-of: eee4285a8c3c ("drm/vmwgfx: log MOB limits outside the manager spinlock")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/fuse/virtio_fs.c | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/vmwgfx/vmwgfx_drv.c           | 12 ++++++------
+ drivers/gpu/drm/vmwgfx/vmwgfx_gmrid_manager.c |  4 ++--
+ 2 files changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/fs/fuse/virtio_fs.c b/fs/fuse/virtio_fs.c
-index d78ad4cc4fc94..b29512e330976 100644
---- a/fs/fuse/virtio_fs.c
-+++ b/fs/fuse/virtio_fs.c
-@@ -165,6 +165,7 @@ static void release_virtio_fs_obj(struct kref *ref)
- {
- 	struct virtio_fs *vfs = container_of(ref, struct virtio_fs, refcount);
+diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_drv.c b/drivers/gpu/drm/vmwgfx/vmwgfx_drv.c
+index 4655c266924fe..a6e7a35750a7f 100644
+--- a/drivers/gpu/drm/vmwgfx/vmwgfx_drv.c
++++ b/drivers/gpu/drm/vmwgfx/vmwgfx_drv.c
+@@ -741,7 +741,7 @@ static int vmw_setup_pci_resources(struct vmw_private *dev,
+ 		dev->vram_size = pci_resource_len(pdev, 2);
  
-+	kfree(vfs->tag);
- 	kfree(vfs->vqs);
- 	kfree(vfs);
- }
-@@ -299,7 +300,11 @@ static void virtio_fs_free_devs(struct virtio_fs *fs)
+ 		drm_info(&dev->drm,
+-			"Register MMIO at 0x%pa size is %llu kiB\n",
++			"Register MMIO at 0x%pa size is %llu KiB\n",
+ 			 &rmmio_start, (uint64_t)rmmio_size / 1024);
+ 		dev->rmmio = devm_ioremap(dev->drm.dev,
+ 					  rmmio_start,
+@@ -760,7 +760,7 @@ static int vmw_setup_pci_resources(struct vmw_private *dev,
+ 		fifo_size = pci_resource_len(pdev, 2);
+ 
+ 		drm_info(&dev->drm,
+-			 "FIFO at %pa size is %llu kiB\n",
++			 "FIFO at %pa size is %llu KiB\n",
+ 			 &fifo_start, (uint64_t)fifo_size / 1024);
+ 		dev->fifo_mem = devm_memremap(dev->drm.dev,
+ 					      fifo_start,
+@@ -785,7 +785,7 @@ static int vmw_setup_pci_resources(struct vmw_private *dev,
+ 	 * SVGA_REG_VRAM_SIZE.
+ 	 */
+ 	drm_info(&dev->drm,
+-		 "VRAM at %pa size is %llu kiB\n",
++		 "VRAM at %pa size is %llu KiB\n",
+ 		 &dev->vram_start, (uint64_t)dev->vram_size / 1024);
+ 
+ 	return 0;
+@@ -977,13 +977,13 @@ static int vmw_driver_load(struct vmw_private *dev_priv, u32 pci_id)
+ 		dev_priv->max_primary_mem = dev_priv->vram_size;
  	}
- }
+ 	drm_info(&dev_priv->drm,
+-		 "Legacy memory limits: VRAM = %llu kB, FIFO = %llu kB, surface = %u kB\n",
++		 "Legacy memory limits: VRAM = %llu KiB, FIFO = %llu KiB, surface = %u KiB\n",
+ 		 (u64)dev_priv->vram_size / 1024,
+ 		 (u64)dev_priv->fifo_mem_size / 1024,
+ 		 dev_priv->memory_size / 1024);
  
--/* Read filesystem name from virtio config into fs->tag (must kfree()). */
-+/*
-+ * Read filesystem name from virtio config into fs->tag.  Freed by
-+ * release_virtio_fs_obj() so that it stays valid for as long as the
-+ * virtio_fs object itself, which may outlive the virtio device.
-+ */
- static int virtio_fs_read_tag(struct virtio_device *vdev, struct virtio_fs *fs)
- {
- 	char tag_buf[sizeof_field(struct virtio_fs_config, tag)];
-@@ -315,7 +320,7 @@ static int virtio_fs_read_tag(struct virtio_device *vdev, struct virtio_fs *fs)
- 		end = &tag_buf[sizeof(tag_buf)];
+ 	drm_info(&dev_priv->drm,
+-		 "MOB limits: max mob size = %u kB, max mob pages = %u\n",
++		 "MOB limits: max mob size = %u KiB, max mob pages = %u\n",
+ 		 dev_priv->max_mob_size / 1024, dev_priv->max_mob_pages);
  
- 	len = end - tag_buf;
--	fs->tag = devm_kmalloc(&vdev->dev, len + 1, GFP_KERNEL);
-+	fs->tag = kmalloc(len + 1, GFP_KERNEL);
- 	if (!fs->tag)
- 		return -ENOMEM;
- 	memcpy(fs->tag, tag_buf, len);
-@@ -958,6 +963,7 @@ static int virtio_fs_probe(struct virtio_device *vdev)
+ 	ret = vmw_dma_masks(dev_priv);
+@@ -1001,7 +1001,7 @@ static int vmw_driver_load(struct vmw_private *dev_priv, u32 pci_id)
+ 			 (unsigned)dev_priv->max_gmr_pages);
+ 	}
+ 	drm_info(&dev_priv->drm,
+-		 "Maximum display memory size is %llu kiB\n",
++		 "Maximum display memory size is %llu KiB\n",
+ 		 (uint64_t)dev_priv->max_primary_mem / 1024);
  
- out:
- 	vdev->priv = NULL;
-+	kfree(fs->tag);
- 	kfree(fs);
- 	return ret;
- }
+ 	/* Need mmio memory to check for fifo pitchlock cap. */
+diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_gmrid_manager.c b/drivers/gpu/drm/vmwgfx/vmwgfx_gmrid_manager.c
+index a0b47c9b33f55..5bd967fbcf554 100644
+--- a/drivers/gpu/drm/vmwgfx/vmwgfx_gmrid_manager.c
++++ b/drivers/gpu/drm/vmwgfx/vmwgfx_gmrid_manager.c
+@@ -94,14 +94,14 @@ static int vmw_gmrid_man_get_node(struct ttm_resource_manager *man,
+ 			} else
+ 				new_max_pages = gman->max_gmr_pages * 2;
+ 			if (new_max_pages > gman->max_gmr_pages && new_max_pages >= gman->used_gmr_pages) {
+-				DRM_WARN("vmwgfx: increasing guest mob limits to %u kB.\n",
++				DRM_WARN("vmwgfx: increasing guest mob limits to %u KiB.\n",
+ 					 ((new_max_pages) << (PAGE_SHIFT - 10)));
+ 
+ 				gman->max_gmr_pages = new_max_pages;
+ 			} else {
+ 				char buf[256];
+ 				snprintf(buf, sizeof(buf),
+-					 "vmwgfx, error: guest graphics is out of memory (mob limit at: %ukB).\n",
++					 "vmwgfx, error: guest graphics is out of memory (mob limit at: %u KiB).\n",
+ 					 ((gman->max_gmr_pages) << (PAGE_SHIFT - 10)));
+ 				vmw_host_printf(buf);
+ 				DRM_WARN("%s", buf);
 -- 
 2.53.0
 
