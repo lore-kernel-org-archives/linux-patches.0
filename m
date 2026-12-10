@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911986;
-	b=tV95KO2MlbCy5/8LmUlh6lzNhJG2E6OkV8NsmbYJwsW0ii95l8a+g93i1qzXHxFhJOUw
-	 QJogKcyd1j/5/FdVq/B+TsMp8q2ekZtQekvJfdTjkR0Hx4+giZUdGrzMkASQ27Gj3cnnP
-	 jY5VzNTnls8lOI0S9r/8RPka/q6zsgn2tqUHDE/HL+/O7XkjS5FZ8udCsbvr0fg/qaIk6
-	 v5RbAs6FodBxJXs1AIBj5JkxqQKKwCGp5fQC11LdR7UVNpMyfj4VP56KFw/CMZdVGxdXV
-	 2UZMDyREmv4TwUGaHsMctqCGu/0hinBi19PBNPtdIXVHfRPmURYIyQ06ZXL0+4NDScw==
+	t=1796911989;
+	b=ccRpGWp5NXmbtCwGQRAzJXaFjY0tCMvgyLZrqXRbBPWrL+8RBgD4b6Ff1f4Lsd4UooVY
+	 QEA1r1yPlfrX2ZnHS/18IIc8G1miaZux3gHHboYwmbhAg/7DOmKATXgUJe0t282YxDp7Z
+	 +6QMd4IW7QO8sc8Dd2TFJmBAhcOb+zBymenKBTSfRAQDBuPf/A2o/8Ab++xQvgfBdsa7G
+	 Q95uoB7DzML31iyZ6bZyUPOs+J7FzPA5P3S4Q8sghEhoGPfSwDulEozCXJiSA7arXQ7DS
+	 7D9SsSFYFHQDrYI0ZqqvjBnOhI3kpWdetnmCRvnrWWvN1yLVRG0JyIxvjIZ5/EgSvhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911986;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911989;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=L1AZEbLj2LpcFHQ8LFVNP7ac+Ne80CS+Mq7qJK2IwAM=;
-	b=z4EZ0QPV/kQPdpWyp9e9hUN2y6y/hmi7xMYB6s0Od5AGk61LRegPf0LZddW6HantFbte
-	 /LlkkNUgOBDxwViyN1Vu+on90akv7Bt13qJXS53xHzohsgypu/CLE1yh/shNY6yhSnxJ4
-	 28TrfVGgWfNqk2h2M0OwCHbF2Ntf+kv6LVQuRxd1qnIEwiP5RACnmaBzSb7JNlt4Wyong
-	 bjzd1seoIZRpWPzJ674hBLEDh2vVv3wyuc0YV2gw3PTlz6zHJUFDcd5Ul2gSbYnSHtf1j
-	 47tp00VD7W1sDodlDU5+ZpCoI07f5fTqPulhQju0WGF8KI3Z3bcPqFTeycAuNXRKdTA==
+	bh=BS8QQpNYjdok66jAaZKnerfgtyB8VBEhldaQpYA39Tg=;
+	b=ylVfiXr98wfCNDcDYDhvaQ5Hiuco0lI1d0aNPxWPCniHz0wlgIjYxgeRL7CndgvwLi3k
+	 X8beXfG8qtTsY7nNTNc8M4SROJ/dzJuqiF7KUAlozcLjBnDuc8SZSI6CEOtGtXxLE/YO+
+	 GBr7NKcu2EK+tMWsBr0ZUyPWwqVHC2B5d1JxKknlVFUL6ea++UonIo/F4lgmZaXT0mmJv
+	 xunLaw6JBj74UIHVZaHNi0fFjINHOO/geDZGQhelkT/5uTU+MY2sdIbbb6j3dn1zdOYtf
+	 Pk5wYCqn/eWQYyLPHVMmGhqyF7UODNjsWfKtP3EnheaEemRxyb1yPW9qx8/kd6Hi4LA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zggwO9h1;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bfi4kfOx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8707606A31A;
-	Thu, 10 Dec 2026 14:13:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A7A2606A31A;
+	Thu, 10 Dec 2026 14:13:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zggwO9h1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E11341F0092B;
-	Thu, 10 Dec 2026 14:13:05 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bfi4kfOx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF1FA1F0092B;
+	Thu, 10 Dec 2026 14:13:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911986;
-	bh=L1AZEbLj2LpcFHQ8LFVNP7ac+Ne80CS+Mq7qJK2IwAM=;
+	s=korg; t=1796911989;
+	bh=BS8QQpNYjdok66jAaZKnerfgtyB8VBEhldaQpYA39Tg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=zggwO9h1lYmgFwUbFE8bYcW7PVE28wAihYbuI15m7dfcFyHamMaMflc9R1d6hQy8m
-	 N0uvrjSHMvMP5nsI/Y8fKvf1V1Jf1J2vofMxWRdmytCQkHpR3XLvALTJZfaHyE/a7r
-	 xfF66MSzM3RF63ojNVtY59WC2qtvcwKP8NGNUs2M=
+	b=bfi4kfOxJhZUqwztwXBzvccFeeVwnCFr7b4hV8kI1J2UCxihmD8pEsvpF/8Oorw6q
+	 zCV+f4UKpEURkpc0J4zvjsqcyVQ9S6oFyNfZmP4htGMJ6muNSXkw/nYHThfv/d4MN+
+	 glxk2qXFuzhWor86wCLpo7aYlVwW28ZCrGjGaiJI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -45,9 +45,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	CK Hu <ck.hu@mediatek.com>,
 	Chun-Kuang Hu <chunkuang.hu@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 155/588] drm/mediatek: mtk_hdmi: Set tz_disabled for mt8167
-Date: Thu, 10 Dec 2026 14:33:47 +0100
-Message-ID: <20261210134036.085434590@linuxfoundation.org>
+Subject: [PATCH 6.18 156/588] drm/mediatek: mtk_hdmi: Improve the secure output bit toggle
+Date: Thu, 10 Dec 2026 14:33:48 +0100
+Message-ID: <20261210134036.111081306@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -71,33 +71,51 @@ Content-Transfer-Encoding: 8bit
 
 From: Luca Leonardo Scorcia <l.scorcia@gmail.com>
 
-[ Upstream commit 1685620b70ec7a25b16602ae75faa2f1cd6c1760 ]
+[ Upstream commit 0a4563eb3437035095ab01f07dff1c1a7c553e85 ]
 
-Just like mt2701, MediaTek mt8167 does not require an ARM supervisor mode
-call to toggle HDMI output.
+The secure output control bit toggle for mt2701/mt8167 currently sets
+bit 0 (DEEP_COLOR_EN), 1-2 (DEEP_COLOR_MODE), 15 (HDMI_PSECUR_EN) and 31
+(HDMI_PCLK_FREE_RUN_EN) in the same operation, but only bit 15 is actually
+controlling the HDMI_PSECUR_EN bit, the rest of them are already being set
+in separate operations later. Add a define for bit 15 and clean up the bit
+update operation.
 
-Fixes: 511cf7d12331 ("drm/mediatek: hdmi: Add MT8167 configuration")
+Fixes: 0fc721b2968e ("drm/mediatek: add hdmi driver for MT2701 and MT7623")
 Signed-off-by: Luca Leonardo Scorcia <l.scorcia@gmail.com>
 Reviewed-by: CK Hu <ck.hu@mediatek.com>
-Link: https://patchwork.kernel.org/project/linux-mediatek/patch/20261010115539.9237-6-l.scorcia@gmail.com/
+Link: https://patchwork.kernel.org/project/linux-mediatek/patch/20261010115539.9237-7-l.scorcia@gmail.com/
 Signed-off-by: Chun-Kuang Hu <chunkuang.hu@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/mediatek/mtk_hdmi.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/gpu/drm/mediatek/mtk_hdmi.c      | 2 +-
+ drivers/gpu/drm/mediatek/mtk_hdmi_regs.h | 1 +
+ 2 files changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/gpu/drm/mediatek/mtk_hdmi.c b/drivers/gpu/drm/mediatek/mtk_hdmi.c
-index 190ff177465a7..26712f1cb249d 100644
+index 26712f1cb249d..9c76ba6649314 100644
 --- a/drivers/gpu/drm/mediatek/mtk_hdmi.c
 +++ b/drivers/gpu/drm/mediatek/mtk_hdmi.c
-@@ -1758,6 +1758,7 @@ static const struct mtk_hdmi_conf mtk_hdmi_conf_mt2701 = {
- };
- 
- static const struct mtk_hdmi_conf mtk_hdmi_conf_mt8167 = {
-+	.tz_disabled = true,
- 	.cea_modes_only = true,
- 	.max_mode_clock = 148500,
- 	.ver_conf = &mtk_hdmi_v1_ver_conf
+@@ -207,7 +207,7 @@ static void mtk_hdmi_hw_make_reg_writable(struct mtk_hdmi *hdmi, bool enable)
+ 	if (hdmi->conf && hdmi->conf->tz_disabled)
+ 		regmap_update_bits(hdmi->sys_regmap,
+ 				   hdmi->sys_offset + HDMI_SYS_CFG20,
+-				   0x80008005, enable ? 0x80000005 : 0x8000);
++				   HDMI_PSECUR_EN, enable ? 0 : HDMI_PSECUR_EN);
+ 	else
+ 		arm_smccc_smc(MTK_SIP_SET_AUTHORIZED_SECURE_REG, 0x14000904,
+ 			      0x80000000, 0, 0, 0, 0, 0, &res);
+diff --git a/drivers/gpu/drm/mediatek/mtk_hdmi_regs.h b/drivers/gpu/drm/mediatek/mtk_hdmi_regs.h
+index 2050ba45b23aa..e0c35277c5534 100644
+--- a/drivers/gpu/drm/mediatek/mtk_hdmi_regs.h
++++ b/drivers/gpu/drm/mediatek/mtk_hdmi_regs.h
+@@ -219,6 +219,7 @@
+ #define DEEP_COLOR_EN			BIT(0)
+ #define HDMI_AUDIO_TEST_SEL		BIT(8)
+ #define HDMI2P0_EN			BIT(11)
++#define HDMI_PSECUR_EN			BIT(15)
+ #define HDMI_OUT_FIFO_EN		BIT(16)
+ #define HDMI_OUT_FIFO_CLK_INV		BIT(17)
+ #define MHL_MODE_ON			BIT(28)
 -- 
 2.53.0
 
