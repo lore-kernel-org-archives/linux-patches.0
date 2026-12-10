@@ -1,54 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910229;
-	b=wffPuYL5RrrfDA7FrooCzUAvuC3DaMyfVUjgqSnnFJGNIftNSJd732KXrzQztGb9tkmB
-	 eD5ub9EUAvdN0rR/rBCggbNQyvTvxCEtWweLdReqtQJObdOt2TmuntC+I/Nej4IXZI4Lm
-	 m0wd6YNsH+b5yhNE8pP7diOMHHuDlR/cH42DsRVs6ZgeW3aaOjCHvsVeXckRvi7hdoWzc
-	 4CZywd01ytlAJl4OOxEIuhlekiizEXU+kyRonW1WPOCk0dqv56SwfEhFISETkztanqkH8
-	 of6Xr+hDPFpttPWFsBsCclNHKedcK/Rg8Shj+IMSzn5M/LInoqNDUiF8SpK6sjYWXIw==
+	t=1796910232;
+	b=C8HuMPUlLlciJBT0PM/l5ezjg5xGvka0WFbWDPTVcdtq0A9ANT/4sj0aTN+iPMhAgN3o
+	 J9JVdbgkm2Nc3R20TByu5BYfKN/eh9ssURQXZZkVtZRHiciejMD603NkBPN0WXwV6ASwL
+	 DlyGjUIj+Z8CQJuSnkJ4h+Zq59qKAp+SSvlxnN2XOp6/xuuqBPaGhtwz0mmlVidaqgBRs
+	 ++ElUEW3/T5dG//Q/J37aHgbkhk6Uijr1YD7pXxSlyu8kfFAI9h/3l9qXYUj9AhHecymR
+	 cFtFC7wQPtdczHFiX8dZZT7prQKI0Gfi9fhh5EM1mlKq1WsTZ/RPgUd+Wq62v9Drn3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910229;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910232;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=XcN/oY60npS4NEh7w886VhPMkukHbckmKquO9/kMO7M=;
-	b=bbtdgL89hQgOZ3qV9ITUQ4X/AB3oFopG6+yfCmaBvM0yVZ2PmHa2mnWWLtC2eS6gVS4x
-	 8BISHQey8aYa9KY8CjgfTsJ0EdQoUZ/MyR0qUuM3eY6FoyNRudl9a4atDf+sS+31XX+hi
-	 4Nr6gdQ0nSAU+PQXwjOaCCtLKlkMF9Z65onj4wm8IlSxXHF+P/45AXoLhfayB+M9bNWOu
-	 RVa4VwX+L8RbMY6YCgC+xFDlTfd+9jUf1QXvQ34FMWBml/ueWPKLeGgqeF0b4TKiO/Svd
-	 n6ZEm2HUo4j6h93Lmceo9+wr1KeqFglEOVfe/gYZNDFFekqwcQoCS7BvKtqCJZQlDOQ==
+	bh=/5VFhjisWXvsulqIwelRdkb1ERGoqWfh7GJ1ZCwOBOc=;
+	b=ffaIRZgQx9PbHuMoURSnYmFph5Yy+5rAelz056jxn5x4SYd/XiCvgnS907NP2jiuXFp3
+	 GTPXSO9p3v6FHriONC+N/R4n7+TjnKI2p+VsSz5tC3xxIRFl8NwgdsLS8mfl+pB0IkaWg
+	 FAdNteBOXzHy0f/cuxIInhX7Kz5c410TvYG7OA2FNV23ZcqYDVikaenaP6//OHUs7dso+
+	 iym9WfJ5HKcpoE/1BVmjlCDnf7oJBNrYDSPucjFUX/Pw09JTMmrtW98BylEDOyP+VW4Kc
+	 EpmwiK22nRgpIrSFLWoWEX1qyevBRLlzTSJZ+2F+hC1yc+VspBTObKaKHB1OSUNg7uA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="w6EG/mBP";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=drJQTZvH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36B3E606A31A;
-	Thu, 10 Dec 2026 13:43:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07314606A31A;
+	Thu, 10 Dec 2026 13:43:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=w6EG/mBP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8AE2E1F0092B;
-	Thu, 10 Dec 2026 13:43:48 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=drJQTZvH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 584291F00A04;
+	Thu, 10 Dec 2026 13:43:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910229;
-	bh=XcN/oY60npS4NEh7w886VhPMkukHbckmKquO9/kMO7M=;
+	s=korg; t=1796910231;
+	bh=/5VFhjisWXvsulqIwelRdkb1ERGoqWfh7GJ1ZCwOBOc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=w6EG/mBP/e0M9T3EKalCKJBN8U8+j3m3RlqjpLgGuA/243ZH2iMzULuMYQJbfIVdN
-	 MnPDAsxzlyn/MecqGzhPVzYK4hx61zEq9xG0agz32W1VSzUw27IFRYWipxiENUKbLt
-	 LGkfxYunFp6MdeIDw+2aP84IDbbjoqO2EV4yrWeo=
+	b=drJQTZvHqSphR397TVYTLar0n9LzFuxUZI/Jb2H+YV1Kvrp/RvQ/K8Rv4oJNIoK0S
+	 XxEKcmQCCMjOFNtZ4J3BKgO0G33kSfrZwl4HGFgOCLzpf1+HpsHgHy0jdmPxRr9zaS
+	 PV0ljZ+zdvC4dCMRGwg7tKyENh1WNC2Ssseu6kQM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ivan Lipski <ivan.lipski@amd.com>,
-	Hugo Sales <hugo@hsal.es>,
-	Wayne Lin <Wayne.Lin@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 003/509] drm/amd/display: Hold the VRR vblank reference only on active CRTCs
-Date: Thu, 10 Dec 2026 14:32:30 +0100
-Message-ID: <20261210134023.325882177@linuxfoundation.org>
+	Chris Mason <mason@kernel.org>,
+	Jens Axboe <axboe@kernel.dk>
+Subject: [PATCH 7.3 032/509] io_uring/net: restore the cmsg buffer on recvmsg retry
+Date: Thu, 10 Dec 2026 14:32:59 +0100
+Message-ID: <20261210134024.123993729@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -70,73 +67,87 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Hugo Sales <hugo@hsal.es>
+From: Chris Mason <mason@kernel.org>
 
-commit ad40065dc8bd5a5e16b13523d9fef6ac94cf2b66 upstream.
+Commit 437e79d6a2a7aba81d56c11198576a72574e6d52 upstream.
 
-amdgpu_dm_handle_vrr_transition() takes a vblank reference when a CRTC
-state turns VRR on and drops it when a later state turns it off. It only
-looks at freesync_config.state, and disabling a CRTC keeps that state,
-so a suspend or DPMS off with VRR active keeps the reference
+A single-shot IORING_OP_RECVMSG that is retried after -EAGAIN can report
+the control messages of the failed attempt, and hide those that came
+with the data. On an AF_UNIX stream socket with SO_PASSCRED, the caller
+gets SCM_CREDENTIALS with pid, uid and gid 0, and never sees the
+descriptors that an SCM_RIGHTS message installed.
 
-On resume, drm_atomic_helper_resume() first calls drm_mode_config_reset(),
-which swaps the CRTC state for a zeroed one. The restored state then goes
-from VRR_STATE_UNSUPPORTED to active and takes a second reference, and
-the first is never dropped. The vblank irq stays on for good, so the CRTC
-never idles and PSR is never entered
+io_recvmsg() passes the msghdr that was set up at prep to each attempt,
+so a failed ->recvmsg() has to leave msg_control and msg_controllen as
+they were. recvmsg(2) doesn't depend on that, since it copies the user's
+msghdr for each call. unix_stream_read_generic() calls scm_recv_unix()
+whatever its result is, with a zeroed scm_cookie if the queue was empty,
+and put_cmsg() advances the control buffer. ____sys_recvmsg() then
+counts the reported length from where its call started, but the caller
+reads from the head of its buffer:
 
-A VRR change on a disabled CRTC can't take the reference at all, since
-vblank is off there and drm_crtc_vblank_get() fails with a WARN
+    msg_control = C, msg_controllen = 64
 
-On a Cezanne laptop with VRR always on, each suspend added one to the
-eDP CRTC's vblank refcount, and it stayed at 1 rather than 0 after VRR
-was turned off again
+    first attempt, the queue is empty
+      put_cmsg(SCM_CREDENTIALS {0, 0, 0}) at C
+      msg_control = C + 32, msg_controllen = 32
+      return -EAGAIN
 
-Treat VRR as active for the reference only while the CRTC is active too.
-Disabling the CRTC then drops it and enabling it takes it again, which
-balances suspend, resume and DPMS, and the get only happens once
-manage_dm_interrupts() has turned vblank on
+    second attempt
+      cmsg_ptr = C + 32
+      put_cmsg(SCM_CREDENTIALS of the sender) at C + 32
+      msg_control = C + 64, msg_controllen = 0
+      put_user(msg_control - cmsg_ptr = 32, &umsg->msg_controllen)
 
-Fixes: 66b0c973d7f7 ("drm/amd/display: Prevent vblank irq disable while VRR is active. (v3)")
-Reviewed-by: Ivan Lipski <ivan.lipski@amd.com>
-Signed-off-by: Hugo Sales <hugo@hsal.es>
-Signed-off-by: Wayne Lin <Wayne.Lin@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 4232ec2333ab3ef16520b399b30d50f17ceb9c63)
-Cc: stable@vger.kernel.org
-[ Hugo: dropped the KUnit changes, since this tree doesn't export
-  amdgpu_dm_handle_vrr_transition() to the test module ]
-Signed-off-by: Hugo Sales <hugo@hsal.es>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+The fix used here is to save the control buffer before each attempt, and
+to restore it if the attempt fails with -EAGAIN and will be retried.
+
+The tradeoff: with MSG_WAITALL, a retry whose control buffer the failed
+attempts had used up went on after a short receive until the data buffer
+was full. It now completes short, as every recvmsg with a control buffer
+does since commit 78d0d2063bab ("io_uring/net: disable partial retries
+for recvmsg with cmsg").
+
+Fixes: e54937963fa2 ("net: remove cmsg restriction from io_uring based send/recvmsg calls")
+Signed-off-by: Chris Mason <mason@kernel.org>
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- .../drm/amd/display/amdgpu_dm/amdgpu_dm_freesync.c   | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ io_uring/net.c |   10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_freesync.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_freesync.c
-index a51cf46d0e448..d5c511e2a30b3 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_freesync.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_freesync.c
-@@ -338,8 +338,16 @@ void amdgpu_dm_handle_vrr_transition(struct amdgpu_display_manager *dm,
- 				     struct dm_crtc_state *new_state)
- {
- 	struct amdgpu_device *adev = dm->adev;
--	bool old_vrr_active = amdgpu_dm_crtc_vrr_active(old_state);
--	bool new_vrr_active = amdgpu_dm_crtc_vrr_active(new_state);
-+	/*
-+	 * A disabled CRTC keeps its freesync state, but drm_crtc_vblank_get()
-+	 * fails there because vblank is off. Hold the reference only while
-+	 * the CRTC is active as well, which also covers resume, where the
-+	 * reset state lost track of the reference taken before suspend
-+	 */
-+	bool old_vrr_active = old_state->base.active &&
-+			      amdgpu_dm_crtc_vrr_active(old_state);
-+	bool new_vrr_active = new_state->base.active &&
-+			      amdgpu_dm_crtc_vrr_active(new_state);
+--- a/io_uring/net.c
++++ b/io_uring/net.c
+@@ -1047,6 +1047,8 @@ int io_recvmsg(struct io_kiocb *req, uns
+ 	int ret, min_ret = 0;
+ 	bool force_nonblock = issue_flags & IO_URING_F_NONBLOCK;
+ 	bool mshot_finished = true;
++	void __user *control;
++	size_t controllen;
+ 	int consumed = 0;
+ 	size_t len;
  
- 	/* Only DCE gates vupdate on VRR, keep it enabled for DCN */
- 	bool vrr_gates_vupdate = amdgpu_ip_version(adev, DCE_HWIP, 0) == 0;
--- 
-2.53.0
-
+@@ -1084,6 +1086,8 @@ retry_multishot:
+ 
+ 	kmsg->msg.msg_get_inq = 1;
+ 	kmsg->msg.msg_inq = -1;
++	control = kmsg->msg.msg_control_user;
++	controllen = kmsg->msg.msg_controllen;
+ 	if (req->flags & REQ_F_APOLL_MULTISHOT) {
+ 		ret = io_recvmsg_multishot(sock, sr, kmsg, flags,
+ 					   &mshot_finished);
+@@ -1108,6 +1112,12 @@ retry_multishot:
+ 
+ 	if (ret < min_ret) {
+ 		if (ret == -EAGAIN && force_nonblock) {
++			/*
++			 * Don't depend on the control buffer being untouched, a
++			 * protocol may post a cmsg before it finds no data.
++			 */
++			kmsg->msg.msg_control_user = control;
++			kmsg->msg.msg_controllen = controllen;
+ 			io_kbuf_recycle(req, sel.buf_list, issue_flags);
+ 			return IOU_RETRY;
+ 		}
 
 
