@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915297;
-	b=2w08FWGM6lf26ON/wpx1a0LB7rA36cUKJmqbNOWmHgWqClaeBQddTgxCkbT3og5k5tiY
-	 d5PAKpUrvRW9puhQ5vo4qQ5BVChW7gIOC+GDRqj7MBR8KyF8ne/+XLeJIye8KrENL7Obl
-	 WoAbA6UuJ07zEozpsbODWGz6QeRIuzFAVrwDUSDeIJRC5rHzexfTayOi2zw/wQwtXjjyU
-	 WmR94Rg4o8LMdWQ1xLuiVvNH8Du9rVdPixp5BU/0Nu3Gnep5JIntEQy1CbwLOfZ4vDy9K
-	 7bC6jb0nwNLzG7UuGOf4C8ihsPZjwC01M2KBHKzAz8rK9Z3DQXH/WbBtYslFi9lVEfg==
+	t=1796915300;
+	b=LU6SdGgPKFAgz1CVXTOfAqzw84XO7+p9wg27MIGqKGNLO5//QWDOyLYc5CWNGSCgG9cT
+	 UufIOVAm4FGwdLmr9X5JKy2KDKa+uPoAqsh7yQGhzeXnq3zJeaa86Yf97T14vKcgPjdC4
+	 daDtLsRUfjaVlEB0ihCzCw+oLrEtcxKocGaKyz49bLhahPa1bcGow9UcUQ/BhvCPqcG8s
+	 wOGIKZ1ljOS6WfAmuXffV3OSTYAzeQQl48uH2Cn9YxoBe4Dlc5lAzptf2b7ox33PPw8m4
+	 O8TVD2fcq3IFBt0AzrBsCryhZLNld0ZLfq/n+6H8LHsLiF52cQnaGUPO9d/aJnuBR4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915297;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915300;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=B7XFVkZiLpD0s1F6BYR6btC3Eje0a+nm8jgWQfGgKsI=;
-	b=JJsz0AMZxKba9cBVq7flih7hywzbd3gDXZP28ZZqqhUJRZ4wK8nIImvAW076cIa6EfQ9
-	 Whlk8arf+ii1gI+cQ62dLJyCfYPK/WSL/raGA3clqPzYQS43hU8rO5SekxLbbVMoBebEI
-	 SbLniCUZy7UuClI2o6Ts0kWN+FdYdXoamHGXfUbC9gXKZ9u//jWQ7aIpzvvIy/dwDgfO2
-	 jiVjwkebIkueWuhQaXzx7+32h32W7mSpJNV2APtmOTza8W/FIa8PgHUAxx8I8XfishthY
-	 1vNY5ghn9Z1/yiXrVrrbr/qDFMhd/+oPrd/NIT/eObGCggn8uuEzmFpCq28mRuakeEQ==
+	bh=S2nlQE6bNpDZNVxclcEr61B4BkvP8pcTnDzRyVxJ20U=;
+	b=LBAci5SJhewcS2MyHe88jldjhrJOUKiong/rzLq2u9+xWEeiBwd+SVeFCUQSRI7SpR/H
+	 nPUe4Ei8pOrsJ3KuiJazbA47r4vMr0TiNz8/LYNwbbma9+Rm2NtjY0HM0D96BFSwcCQlY
+	 JyZR04h60CTRofabDqrpKcOAnMgH1i3dVIKO0tX3YQSJciD2nAONjxMNlwxj5K9eWeGzB
+	 qifyhUr8iEdvRYKbFxN/OZVt+ZPETejKCrd28YSMfuZKae6TlsRTZlYEmJC7w2K3PIeFC
+	 +HmmTFn9G9IlfzWMgJkGAO0ejcKQEPNofe0MaNZ2JsdfGxgrVsw+idrcgla0OM/IfbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kGukIz9A;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XzyJQZsm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CB1C606A31A;
-	Thu, 10 Dec 2026 15:08:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E667E606A31A;
+	Thu, 10 Dec 2026 15:08:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kGukIz9A
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A3851F00936;
-	Thu, 10 Dec 2026 15:08:16 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XzyJQZsm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 485151F0092B;
+	Thu, 10 Dec 2026 15:08:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915297;
-	bh=B7XFVkZiLpD0s1F6BYR6btC3Eje0a+nm8jgWQfGgKsI=;
+	s=korg; t=1796915299;
+	bh=S2nlQE6bNpDZNVxclcEr61B4BkvP8pcTnDzRyVxJ20U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kGukIz9Aj33oDGNGGXCwSqQZ+YTrXPvU+EyZIYulbEWqma8xRcoFmIKuW2lOcxO4v
-	 i7d7Z8Idmwgcl0EN6ZpyjdCyLItTSKMzESQa7dbASPpe6gr+rWST60CusbxgJF9Hz/
-	 wuzinzS/v0BbJsbA23t6UcztXwzG9YBkdDSYgQfU=
+	b=XzyJQZsmj3pfUuUlncOrmhyvtp2ZBzZ5R7mMtR+tTTKSPecCLZG8q+hIutV9YyI+L
+	 ZG4qW/ABdtLvtxgqn0VEVqcCYU8NICR3i1Jyejx4ZTpM0Vuqvycf/EsqWtjQxSxiU1
+	 uIEst+kLNqecV7wBo1nKynEGn3RfZwKM99x9tdy4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable@kernel.org,
-	Xu Yang <xu.yang_2@nxp.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Peter Chen <peter.chen@kernel.org>
-Subject: [PATCH 6.12 573/592] usb: cdns3: imx: fix kernel panic on remove due to kfree of static platform_data
-Date: Thu, 10 Dec 2026 14:40:44 +0100
-Message-ID: <20261210134046.660892063@linuxfoundation.org>
+	Hongyu Xie <xiehongyu1@kylinos.cn>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	stable <stable@kernel.org>
+Subject: [PATCH 6.12 574/592] usb-storage: add usb_stor_bulk_transfer_buf_timeout()
+Date: Thu, 10 Dec 2026 14:40:45 +0100
+Message-ID: <20261210134046.685933432@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -69,65 +68,97 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Xu Yang <xu.yang_2@nxp.com>
+From: Hongyu Xie <xiehongyu1@kylinos.cn>
 
-commit ce05cc49d8c4d41549f53c382a1588a43cb1c0be upstream.
+commit 5d6194c28dcdb736b64061c3ede5fe594bdd71db upstream.
 
-When cdns_imx_remove() calls of_platform_depopulate(), the child
-platform device is destroyed. platform_device_release() then calls
-kfree(pdev->dev.platform_data), but cdns3-imx assigns a pointer to
-a static global variable as platform_data, so kfree() on it triggers
-a kernel panic.
+usb_stor_bulk_transfer_buf() waits for URB completion without a timeout.
+That is correct for transfers belonging to a SCSI command, whose timeout
+and abort handling terminate the wait, but not for transfers issued
+outside a SCSI command.
 
-[   56.809541] Call trace:
-[   56.811982]  kfree+0x44/0x398 (P)
-[   56.815300]  platform_device_release+0x24/0x4c
-[   56.819747]  device_release+0x3c/0xa0
-[   56.823413]  kobject_put+0xa0/0x120
-[   56.826906]  klist_children_put+0x18/0x28
-[   56.830920]  klist_prev+0xb4/0x1c0
-[   56.834325]  device_for_each_child_reverse+0x7c/0xc8
-[   56.839294]  of_platform_depopulate+0x34/0x80
-[   56.843664]  cdns_imx_remove+0x34/0xcc [cdns3_imx]
+Add a variant which takes a timeout, in jiffies; zero means no limit.
+usb_stor_bulk_transfer_buf() becomes a wrapper with a zero timeout, so
+existing callers are unchanged.
 
-Fix this by iterating over child devices and clearing platform_data
-to NULL before of_platform_depopulate() is called, preventing the
-invalid kfree().
-
-Fixes: ff6d6e6c6778 ("usb: cdns3: imx: add glue layer runtime pm implementation")
-Cc: stable@kernel.org
-Signed-off-by: Xu Yang <xu.yang_2@nxp.com>
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Acked-by: Peter Chen <peter.chen@kernel.org>
-Link: https://patch.msgid.link/20261019084944.2051097-1-xu.yang_2@oss.nxp.com
+Signed-off-by: Hongyu Xie <xiehongyu1@kylinos.cn>
+Reviewed-by: Alan Stern <stern@rowland.harvard.edu>
+Cc: stable <stable@kernel.org>
+Link: https://patch.msgid.link/20261113073638.1225998-2-xiehongyu1@kylinos.cn
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/cdns3/cdns3-imx.c |    8 ++++++++
- 1 file changed, 8 insertions(+)
+ drivers/usb/storage/transport.c |   31 ++++++++++++++++++++++++-------
+ drivers/usb/storage/transport.h |    5 +++++
+ 2 files changed, 29 insertions(+), 7 deletions(-)
 
---- a/drivers/usb/cdns3/cdns3-imx.c
-+++ b/drivers/usb/cdns3/cdns3-imx.c
-@@ -218,12 +218,20 @@ err:
- 	return ret;
+--- a/drivers/usb/storage/transport.c
++++ b/drivers/usb/storage/transport.c
+@@ -378,12 +378,17 @@ static int usb_stor_intr_transfer(struct
  }
  
-+static int cdns_imx_reset_pdata(struct device *dev, void *data)
-+{
-+	if (device_is_compatible(dev, "cdns,usb3"))
-+		dev->platform_data = NULL;
-+	return 0;
-+}
-+
- static void cdns_imx_remove(struct platform_device *pdev)
+ /*
+- * Transfer one buffer via bulk pipe, without timeouts, but allowing early
+- * termination.  Return codes are USB_STOR_XFER_xxx.  If the bulk pipe
+- * stalls during the transfer, the halt is automatically cleared.
++ * Transfer one buffer via bulk pipe, allowing early termination.  Return
++ * codes are USB_STOR_XFER_xxx.  If the bulk pipe stalls during the
++ * transfer, the halt is automatically cleared.
++ *
++ * A nonzero @timeout bounds the wait for URB completion, in jiffies.  It
++ * must only be used for transfers which are not part of a SCSI command:
++ * those rely on the command's timeout and abort handling.
+  */
+-int usb_stor_bulk_transfer_buf(struct us_data *us, unsigned int pipe,
+-	void *buf, unsigned int length, unsigned int *act_len)
++int usb_stor_bulk_transfer_buf_timeout(struct us_data *us, unsigned int pipe,
++				       void *buf, unsigned int length,
++				       unsigned int *act_len, int timeout)
  {
- 	struct device *dev = &pdev->dev;
- 	struct cdns_imx *data = dev_get_drvdata(dev);
+ 	int result;
  
- 	pm_runtime_get_sync(dev);
-+	device_for_each_child(dev, NULL, cdns_imx_reset_pdata);
- 	of_platform_depopulate(dev);
- 	clk_bulk_disable_unprepare(data->num_clks, data->clks);
- 	pm_runtime_disable(dev);
+@@ -392,14 +397,26 @@ int usb_stor_bulk_transfer_buf(struct us
+ 	/* fill and submit the URB */
+ 	usb_fill_bulk_urb(us->current_urb, us->pusb_dev, pipe, buf, length,
+ 		      usb_stor_blocking_completion, NULL);
+-	result = usb_stor_msg_common(us, 0);
++	result = usb_stor_msg_common(us, timeout);
+ 
+ 	/* store the actual length of the data transferred */
+ 	if (act_len)
+ 		*act_len = us->current_urb->actual_length;
+-	return interpret_urb_result(us, pipe, length, result, 
++	return interpret_urb_result(us, pipe, length, result,
+ 			us->current_urb->actual_length);
+ }
++EXPORT_SYMBOL_GPL(usb_stor_bulk_transfer_buf_timeout);
++
++/*
++ * Same as usb_stor_bulk_transfer_buf_timeout() with an unbounded wait.
++ */
++int usb_stor_bulk_transfer_buf(struct us_data *us, unsigned int pipe,
++			       void *buf, unsigned int length,
++			       unsigned int *act_len)
++{
++	return usb_stor_bulk_transfer_buf_timeout(us, pipe, buf, length,
++			act_len, 0);
++}
+ EXPORT_SYMBOL_GPL(usb_stor_bulk_transfer_buf);
+ 
+ /*
+--- a/drivers/usb/storage/transport.h
++++ b/drivers/usb/storage/transport.h
+@@ -77,6 +77,11 @@ extern int usb_stor_clear_halt(struct us
+ extern int usb_stor_ctrl_transfer(struct us_data *us, unsigned int pipe,
+ 		u8 request, u8 requesttype, u16 value, u16 index,
+ 		void *data, u16 size);
++extern int usb_stor_bulk_transfer_buf_timeout(struct us_data *us,
++					      unsigned int pipe, void *buf,
++					      unsigned int length,
++					      unsigned int *act_len,
++					      int timeout);
+ extern int usb_stor_bulk_transfer_buf(struct us_data *us, unsigned int pipe,
+ 		void *buf, unsigned int length, unsigned int *act_len);
+ extern int usb_stor_bulk_transfer_sg(struct us_data *us, unsigned int pipe,
 
 
