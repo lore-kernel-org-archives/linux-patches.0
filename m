@@ -1,58 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914847;
-	b=SyKN79pEduRcWexjJMq28KB53/E7EUAwq3Ba0L9fZoYKe9cvm06Zm1Y9GN9sPH89+gSh
-	 OTNomBR3Gy5eUv7Re367eUtyUzK8ANCs2dd99D+wRHR1Blg91aCypdieY+iaHjyflLvIU
-	 CgAENkF8ZuXR35M9j5CgMo+TSYsdlGRcNRN2kh7Iv0etGwHCg5idQdMW2OLVMz5OwgAXF
-	 1gKpz5qbM6/97l5LaZXTXu3AC7vXx63GR0Wn/6Mv66aCcGk8yyYLatN+AnYNjaYY54OrO
-	 EAfQ6VasA4QdiCNf+EIExgHUrSw0Epw+yZBvDfQ43I6EtXJqctqCxFACyrRa9yCf8sQ==
+	t=1796914850;
+	b=1z7t3gR+RtSK0rcIxVM9GU3SMXTOfVFF46P8D3D7f77+0OqNB/eTlNmG1iKo9LbKiNCY
+	 AkR5vXYt3b/xLMrA9F/fMHLHwjnpxUVN2h8XRi/3S86E8sxAwMKs5Cv2HNybWIp7Q32Od
+	 /3I9N/9HIOJ0FaGvn0f6e5Dk2hQuGY3eHaX3SBh9AgXEiceIgC9Sl4s4n7ebKsnLVaHOA
+	 ahb1ykGdQeZ+39ouiGmBrCXvAKowYRm8iEpVCvLQpoNBr+0T9F7zLCqBi8ZqpQ2XxuYcj
+	 GqQMCv/Un/lkJFtey0AgTfB+rMm3u0zqBhJAWS/zzY0G7TJiGhe2wdaBXc83fR2RW2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914847;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914850;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=QU3n6LrKmW+ZDrtF8JGm00tWSfnpc8Wc/xswDJYzkuA=;
-	b=ULh8VvxfGSRUhr5oZTiT1ojcXFaFK2/fQvWem751G4seNYxY3ROzro3RdN47Ys2IbfdA
-	 pYu4gtADKshudGAtDt7sYVnGhqZOoL1Inc3Ys2sryPMvR4DOI45LNZcqa1ztqHni/2+ex
-	 BxMP324XzJ2C/B30C0WxvoKHMLgPht6ECp55uZg+uf1Ze5YT46DD1WFHm4pnX84c2c17J
-	 Zd4rhW5ULm+zkeiA/moQZisSfVbNbfa8qXFtvEn5X5Q2KDuWxL6cPkXd/Ns8Y6rZb39E4
-	 e1X+0Q/bZ9UvhiZs367liT7Wl55hnYZXu41yTMxi3nNzRwMYCf7dOHpd1pMCJs3a8Tw==
+	bh=FmMOhAS5c5A91ztEq3JvYyYZNaoFfBuJv1Lp8CmCyyA=;
+	b=RLpkF1Dd6bNieTTzTAqImqV7I9RuytDoZzelLki2HBAoqJbulKLvKUjiv8HlT7fONaQp
+	 y/nn0AwJwp/5wg13cgjXXIBFRoaXBWExy1h4eaYgz8x+uYNw/z++hgFkS3bS+sq9CqCMC
+	 h9xbbFRWVpPeBgB8JwVAsGfvxe+8UNIY+QlraC9EhhM1JLjmv7qK7XK9X/WD32YARQgem
+	 AA9uuyAz2zhEh+aLth6j04nwr04dv5EXAM50kpjAghjI6yFdW4vaFWRyZs1vV/ayu/ln8
+	 h9T4GNmHGCjHGb6HJ10M7NNeoUf+U34pzyILCue+ET/5yujnariRYzqPFi8DVBFBNgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oTAdz9aZ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FJGGwGXe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE9D8606A33B;
-	Thu, 10 Dec 2026 15:00:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA31F60A380E;
+	Thu, 10 Dec 2026 15:00:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oTAdz9aZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 438C31F00936;
-	Thu, 10 Dec 2026 15:00:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FJGGwGXe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 087121F00A1A;
+	Thu, 10 Dec 2026 15:00:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914847;
-	bh=QU3n6LrKmW+ZDrtF8JGm00tWSfnpc8Wc/xswDJYzkuA=;
+	s=korg; t=1796914850;
+	bh=FmMOhAS5c5A91ztEq3JvYyYZNaoFfBuJv1Lp8CmCyyA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oTAdz9aZjJ6m/1oBVfZGsCzfqvUI4rcHVCWqE1UgOpQxRGO6kMY6uB8uWuTkiNARX
-	 4G5Uz2uXU577vB3NeUEF6GfzFdj5NJn/VcWVACDRcyUHO+qmIYfFg8xNa8wCVZXqyb
-	 1BDo47NhKNGshN9I1iQ93PGVryZ7UKdHbNBA/c34=
+	b=FJGGwGXeIf1pqXvlFFKcKZXlV+JNZhOTys6o7jgQU7RaGBqyqBe6+q2IDBnl2AKE3
+	 auKriU3jHP6wzroELGhNKty6JyW+UZ3SWaNRXHkSZITK5CAccOL/G8bvkCQ14/Cn72
+	 CqzLexdfB5qwGt99XCfHkl/rTqffeFBF1nmNyX4E=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Qiqi Liu <liuqiqi@kylinos.cn>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
-	Brendan Jackman <brendan.jackman@linux.dev>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Hocko <mhocko@suse.com>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Zi Yan <ziy@nvidia.com>,
+	Kang Chen <k.chen@smail.nju.edu.cn>,
+	Tejun Heo <tj@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 413/592] mm/page_alloc: apply per-task GFP context in bulk allocator
-Date: Thu, 10 Dec 2026 14:38:04 +0100
-Message-ID: <20261210134042.753299302@linuxfoundation.org>
+Subject: [PATCH 6.12 414/592] sched_ext: make DSQ iterator stay drained after NULL
+Date: Thu, 10 Dec 2026 14:38:05 +0100
+Message-ID: <20261210134042.776972439@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -74,57 +68,74 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Qiqi Liu <liuqiqi@kylinos.cn>
+From: Kang Chen <k.chen@smail.nju.edu.cn>
 
-[ Upstream commit 1372648980b8524a5747a2732e90b20d3db10c3c ]
+[ Upstream commit fcbff7b56a881bbe041b6c5ba12831a3c1ac1bb4 ]
 
-alloc_pages_bulk_noprof() does not call current_gfp_context(), so per-task
-scoped allocation constraints (PF_MEMALLOC_NOIO, PF_MEMALLOC_NOFS,
-PF_MEMALLOC_PIN) are not applied on the bulk fast path.
+nldsq_cursor_next_task() unlinks the iteration cursor when it reaches the
+end of the DSQ.  A later call sees list_empty(&cursor->node), starts
+from the DSQ head again, and returns the first task of the same
+iteration.
 
-By ignoring PF_MEMALLOC_NOIO and PF_MEMALLOC_NOFS, the allocation can
-theoretically result in a deadlock.
+The verifier relies on the iterator contract that once next() returns
+NULL it keeps returning NULL: process_iter_next_call() marks the
+iterator DRAINED and treats the result of later next() calls as the
+constant zero.  A restarted DSQ iteration therefore hands the BPF
+program a task pointer while the verifier believes R0 == 0.
 
-Ignoring PF_MEMALLOC_PIN also has consequences: without clearing
-__GFP_MOVABLE, prepare_alloc_pages() selects MIGRATE_MOVABLE for the PCP
-list, and a task with PF_MEMALLOC_PIN set receives movable pages from the
-bulk allocator.  Once pinned, these pages can no longer be migrated but
-remain in MOVABLE pageblocks, violating the mobility contract.  This can
-increase fragmentation and interfere with compaction or contiguous-memory
-allocations, eventually surfacing as higher allocation latency or
-allocation failures under memory pressure.
+Remember the drained state in the cursor flags and return NULL on every
+later next() call.  The cursor has spare flag bits and the BPF-visible
+iterator layout is unchanged.
 
-Found via review of the bulk allocation tracepoint hooks [1].
-
-Link: https://sashiko.dev/#/patchset/20260907120949.418450-1-liuqiqi%40kylinos.cn
-Link: https://lore.kernel.org/all/20260907120949.418450-1-liuqiqi@kylinos.cn/ [1]
-Link: https://lore.kernel.org/20260915074928.327471-1-liuqiqi@kylinos.cn
-Fixes: 387ba26fb1cb ("mm/page_alloc: add a bulk page allocator")
-Signed-off-by: Qiqi Liu <liuqiqi@kylinos.cn>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
-Cc: Brendan Jackman <brendan.jackman@linux.dev>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Michal Hocko <mhocko@suse.com>
-Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: Zi Yan <ziy@nvidia.com>
+Fixes: 650ba21b131e ("sched_ext: Implement DSQ iterator")
+Signed-off-by: Kang Chen <k.chen@smail.nju.edu.cn>
+Signed-off-by: Tejun Heo <tj@kernel.org>
+[ sashal: Adapted the drained flag handling to the inline cursor walk in bpf_iter_scx_dsq_next(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- mm/page_alloc.c | 1 +
- 1 file changed, 1 insertion(+)
+ kernel/sched/ext.c | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index c7e4f88a1d0a5..0e3a35e09a7b9 100644
---- a/mm/page_alloc.c
-+++ b/mm/page_alloc.c
-@@ -4780,6 +4780,7 @@ unsigned long alloc_pages_bulk_noprof(gfp_t gfp, int preferred_nid,
+diff --git a/kernel/sched/ext.c b/kernel/sched/ext.c
+index 16b006111b296..fc2a77fc06b21 100644
+--- a/kernel/sched/ext.c
++++ b/kernel/sched/ext.c
+@@ -1265,11 +1265,13 @@ enum scx_dsq_iter_flags {
+ 	/* iterate in the reverse dispatch order */
+ 	SCX_DSQ_ITER_REV		= 1U << 16,
  
- 	/* May set ALLOC_NOFRAGMENT, fragmentation will return 1 page. */
- 	gfp &= gfp_allowed_mask;
-+	gfp = current_gfp_context(gfp);
- 	if (!prepare_alloc_pages(gfp, 0, preferred_nid, nodemask, &ac, &gfp, &alloc_flags))
- 		goto out;
++	__SCX_DSQ_ITER_DRAINED		= 1U << 28,
+ 	__SCX_DSQ_ITER_HAS_SLICE	= 1U << 30,
+ 	__SCX_DSQ_ITER_HAS_VTIME	= 1U << 31,
  
+ 	__SCX_DSQ_ITER_USER_FLAGS	= SCX_DSQ_ITER_REV,
+ 	__SCX_DSQ_ITER_ALL_FLAGS	= __SCX_DSQ_ITER_USER_FLAGS |
++					  __SCX_DSQ_ITER_DRAINED |
+ 					  __SCX_DSQ_ITER_HAS_SLICE |
+ 					  __SCX_DSQ_ITER_HAS_VTIME,
+ };
+@@ -6990,7 +6992,7 @@ __bpf_kfunc struct task_struct *bpf_iter_scx_dsq_next(struct bpf_iter_scx_dsq *i
+ 	struct task_struct *p;
+ 	unsigned long flags;
+ 
+-	if (!kit->dsq)
++	if (!kit->dsq || (kit->cursor.flags & __SCX_DSQ_ITER_DRAINED))
+ 		return NULL;
+ 
+ 	raw_spin_lock_irqsave(&kit->dsq->lock, flags);
+@@ -7016,6 +7018,12 @@ __bpf_kfunc struct task_struct *bpf_iter_scx_dsq_next(struct bpf_iter_scx_dsq *i
+ 			list_move(&kit->cursor.node, &p->scx.dsq_list.node);
+ 	} else {
+ 		list_del_init(&kit->cursor.node);
++		/*
++		 * An unlinked cursor starts from the DSQ head. The verifier
++		 * relies on an iterator which returned NULL to keep returning
++		 * NULL (see process_iter_next_call()), so remember this state.
++		 */
++		kit->cursor.flags |= __SCX_DSQ_ITER_DRAINED;
+ 	}
+ 
+ 	raw_spin_unlock_irqrestore(&kit->dsq->lock, flags);
 -- 
 2.53.0
 
