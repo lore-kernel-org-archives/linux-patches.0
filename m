@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912398;
-	b=3UhSFQwVdTVLBpt3/C+l8tKxcWHDk9+FmuiWzn4BHgR+iHHo8f173E9gbj9NY5ZX5xeS
-	 AS9Z/URWBp9rKQnHmN4u6mkNWEue2E4eB/0Sc/zESgGHvkr92tCdDhx0p38Z1D66ptbPD
-	 e33MnXFGwLwHxHmtgJd8LQ9LDj76gG9Ok7P4YLaj0npoPeTxBvtOifCDPiOtaMi7Dsgvh
-	 EAOgT1kRhjdq7gxKtUv45zvWtF3ML2F0t7sr/D9xJh9Ei1/WiPXU4N7xHX2SsK2VYG7B+
-	 KZhABSDlO5Z7KK99kSSocbuRqPPS09b6Vpwns/G+FlrBEy0OLo5WjwO6vN4IyfBGymw==
+	t=1796912401;
+	b=UR964LqPKfz7dSh4DPYg3iQaJdO90dcWMCBklsI5ildWsOg/9AtHCQNM2VI3FnilojfD
+	 5t5sS4w3TSRnu0WvOhXFgWIBY01Qd4yiE8u+/RwzYUckvr0bU6yVB9EzC+B456MxVR1J1
+	 PZ8uJio6zx5TEqTCkA04k6gFqv06eLgiAQIWjneXSOAJeQMlLp7zDzI78IiYVHVon6aSr
+	 4TdU3FNhwp8RE+yqwDy0A4Z46lOZ9MtbotNFoGCzbhOvd+3qBG2YLzvuGJgd0yqBZtmkx
+	 P87DL3mY2sn+6tKWChpjTLonNbbGq0UUAc/kLuvZB66dh5ef/y1wBX5teCnJGxWXqgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912398;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912401;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=wU3GN9iRbmjBBmI1DCclO4NT+2cPtOq/YfhhTA001UQ=;
-	b=QhU/cPedv3i6Npk9GIrBWio09nnA8VbNczmagZ/MJFWqYK9Q0upGAFRLnBDKRGSwntTH
-	 uoKgheQd7SMUEyQqjtnwk8Yc2MoPyt3PoeYs8L9zN3jqqHr00rP7DaSvUUOxEhO2fTEdF
-	 isy05AdMT7VyqnpIG0hAjsJNJjedl6C4zfmcVedYr4uvMCDJy3oU9NFnv5Nt+CD1BK7DV
-	 pYLt/5hZdnoIoJfg5pkVCH8HrkSvFs5NnW9j/QH+d0YCLvLKHQ5cHJGYUbvuxrut1jcWD
-	 2wMBtatNst6Tq1IwkkKm07Dcu5sU7FIF5Uzt6IRQPAnNtdFMlgJeQTEGLKPhg0GslRA==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=7d08MVJFngrY11Q0Fjx3H6YFesLOX1ZpHFPCq17Uzc4=;
+	b=o6mS+2WcFNqJ7Zsw04iSQ7hrG7+cLpsHxEZIqlluJ9QN7edoIhGskbwMdReDPcl8+v3Q
+	 JN9kdO68eQFzVZQ/6ZLfyzt3MZjbrJI8fDm9p6BGcIZ9EP9wyx0yKymH9u2x2fjBpVQTi
+	 BSeLEudumnKKyQWpB920Pa9uO9m5nJfqWLNLfRbcjbD2EjlPUrMS21lrN8IKr0Tdgj+2L
+	 KPdFyScBiBMusDL+6XpRHas25o5sBigSbGP4415vhF7DPzORqFRk1J2N5v5VIr3qCjeWc
+	 k4Gk6xbxbOVVbNoe94uo5bsQJt0PxPg2N9NUm7G0dwEUuo61kZjgSAXqnYoIPE1aKyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=t2qdT2M5;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0Qsm60qk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6C18606A31A;
-	Thu, 10 Dec 2026 14:19:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A51C6606A31A;
+	Thu, 10 Dec 2026 14:20:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=t2qdT2M5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DEEF1F0092B;
-	Thu, 10 Dec 2026 14:19:58 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0Qsm60qk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 032671F00936;
+	Thu, 10 Dec 2026 14:20:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912398;
-	bh=wU3GN9iRbmjBBmI1DCclO4NT+2cPtOq/YfhhTA001UQ=;
+	s=korg; t=1796912401;
+	bh=7d08MVJFngrY11Q0Fjx3H6YFesLOX1ZpHFPCq17Uzc4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=t2qdT2M5POM9XFJ6fpTWczJMuOWi3FhKyqaDaEAN+32lRndx1d+nLohH6vMmQ1/u9
-	 qYdWZdenXeNuz1o7ElU3+ZWTfxUoR1UqbJjQYl9/VBixR8DsfX5ED1ghB9E+3OZv+v
-	 N9dFddheJA2gbPvRHGP8XdARXWjGUiShKrAy06FU=
+	b=0Qsm60qk1JnfRf9R+ACSvRHpcABwTYbxnS1AVcTPvODE4FrjHqVD9RcXAjpVm5caP
+	 DAbo2j6guScC+CoBWpee51UpQS/z6bohfcASTvjDIMazMa6Fp6zDwykPITft74ejUn
+	 iRqc8yjoJx1SwAX8It0n/YEYIZUDfd27mgCd0jMo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ralf Lici <ralf@mandelbit.com>,
-	Xia Yan <yanxia@cmss.chinamobile.com>,
-	David Ahern <dsahern@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Willem de Bruijn <willemb@google.com>,
+	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Alice Mikityanska <alice.kernel@fastmail.im>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 299/588] ipv6: advance the serial after rebalancing in fib6_ifup and fib6_ifdown
-Date: Thu, 10 Dec 2026 14:36:11 +0100
-Message-ID: <20261210134039.727797317@linuxfoundation.org>
+Subject: [PATCH 6.18 300/588] bpf: Use the checked TCP header length in the syncookie helpers
+Date: Thu, 10 Dec 2026 14:36:12 +0100
+Message-ID: <20261210134039.752689354@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -65,82 +64,205 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Ralf Lici <ralf@mandelbit.com>
+From: Björn Töpel <bjorn@kernel.org>
 
-[ Upstream commit 2ff07dc136d6c9aed4fa63d7eeea9f51e187b623 ]
+[ Upstream commit a4a304f126da4e4bc8122b6cedce4f28b4868e25 ]
 
-fib6_ifup and fib6_ifdown update the node serial before calling
-rt6_multipath_rebalance. A lookup that runs between the two can select a
-nexthop using the old ECMP upper bounds and read the new serial as its
-cookie. The cached dst then passes dst_check although it was selected
-from the old state, until the next relevant change.
+Each call to bpf_tcp_gen_syncookie(), bpf_tcp_raw_gen_syncookie_ipv4()
+or bpf_tcp_raw_gen_syncookie_ipv6() reads th->doff twice. The helper
+first checks that th->doff matches th_len, the header length that the
+verifier allowed. tcp_parse_mss_option(), called directly or through
+tcp_get_syncookie_mss(), then reads th->doff again to find the end of
+the options.
 
-Update the serial after rt6_multipath_rebalance, so that it is published
-only after the routing state it describes. fib6_new_sernum allocates the
-serial with a fully ordered atomic_try_cmpxchg, which orders the
-rebalance before the serial update. The invalidation scope is unchanged:
-fib6_ifup still updates the node and its ancestors, fib6_ifdown only the
-node.
+The header can change between the two reads when userspace can write
+the memory it lives in. That is the case for packets in the UMEM of an
+AF_XDP zero-copy socket, and for values of a BPF_F_MMAPABLE array map.
+If th->doff grows from 5 to 15 in between, the option walk reads 40
+bytes past the header that the verifier allowed, and faults when the
+header ends a mapping.
 
-Validating dsts against the generation sampled before the lookup, as
-proposed in "ipv6: validate cached dsts against the netns route
-generation", relies on this order as well: a lookup that reads the new
-generation must also observe the routing change it describes.
+Pass the checked length to tcp_parse_mss_option(), so that each call
+reads th->doff once.
 
-Reported by Sashiko while reviewing an earlier version of this change.
+A header that changes during the call can still give another MSS or
+cookie, as any rewritten packet would, but the walk stays within
+th_len. The helpers that check cookies read no length from the header
+and stay as they are. The functions that take the new argument have no
+other callers.
 
-Fixes: d7dedee184e7 ("ipv6: Calculate hash thresholds for IPv6 nexthops")
-Fixes: 4bc852006b62 ("ipv6: update route serial number on NETDEV_CHANGE")
-Link: https://lore.kernel.org/netdev/cover.1795642432.git.dahern@nvidia.com/
-Signed-off-by: Ralf Lici <ralf@mandelbit.com>
-Reviewed-by: Xia Yan <yanxia@cmss.chinamobile.com>
-Reviewed-by: David Ahern <dsahern@kernel.org>
-Reviewed-by: Ido Schimmel <idosch@nvidia.com>
-Link: https://patch.msgid.link/20261126081353.55240-1-ralf@mandelbit.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Overhead; This costs nothing measurable. A BPF_PROG_TEST_RUN loop that
+calls bpf_tcp_raw_gen_syncookie_ipv4() on a 40-byte header takes 136
+ns per run with and without this patch.
+
+Found by an AI code review agent, and reproduced in QEMU without
+kernel changes. An XDP program on an igb zero-copy queue calls the raw
+IPv4 helper on a header in the last 20 bytes of the UMEM, while a
+userspace thread flips th->doff between 5 and 15. The kernel oopses in
+tcp_parse_mss_option() on the guard page after the UMEM within
+seconds. A BPF_PROG_TEST_RUN program with the header at the end of an
+mmap()ed array map value oopses the same way. With this patch, neither
+oopses, and the test_progs tests xdp_synproxy, btf_skc_cls_ingress,
+tcp_custom_syncookie and cls_redirect pass.
+
+Fixes: 70d66244317e ("bpf: add bpf_tcp_gen_syncookie helper")
+Fixes: 33bf9885040c ("bpf: Add helpers to issue and check SYN cookies in XDP")
+Signed-off-by: Björn Töpel <bjorn@kernel.org>
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Acked-by: Alice Mikityanska <alice.kernel@fastmail.im>
+Acked-by: Paolo Abeni <pabeni@redhat.com>
+Link: https://patch.msgid.link/20261201091755.1130605-1-bjorn@kernel.org
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv6/route.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ include/net/tcp.h    | 8 ++++----
+ net/core/filter.c    | 8 ++++----
+ net/ipv4/tcp_input.c | 8 ++++----
+ net/ipv4/tcp_ipv4.c  | 4 ++--
+ net/ipv6/tcp_ipv6.c  | 4 ++--
+ 5 files changed, 16 insertions(+), 16 deletions(-)
 
-diff --git a/net/ipv6/route.c b/net/ipv6/route.c
-index 26de3c09fd2ba..d781210633010 100644
---- a/net/ipv6/route.c
-+++ b/net/ipv6/route.c
-@@ -4870,8 +4870,8 @@ static int fib6_ifup(struct fib6_info *rt, void *p_arg)
- 	if (rt != net->ipv6.fib6_null_entry && !rt->nh &&
- 	    rt->fib6_nh->fib_nh_dev == arg->dev) {
- 		rt->fib6_nh->fib_nh_flags &= ~arg->nh_flags;
--		fib6_update_sernum_upto_root(net, rt);
- 		rt6_multipath_rebalance(rt);
-+		fib6_update_sernum_upto_root(net, rt);
- 	}
+diff --git a/include/net/tcp.h b/include/net/tcp.h
+index 3fb984a233e56..779aea49ca586 100644
+--- a/include/net/tcp.h
++++ b/include/net/tcp.h
+@@ -505,13 +505,13 @@ void tcp_parse_options(const struct net *net, const struct sk_buff *skb,
+  *	BPF SKB-less helpers
+  */
+ u16 tcp_v4_get_syncookie(struct sock *sk, struct iphdr *iph,
+-			 struct tcphdr *th, u32 *cookie);
++			 struct tcphdr *th, u32 th_len, u32 *cookie);
+ u16 tcp_v6_get_syncookie(struct sock *sk, struct ipv6hdr *iph,
+-			 struct tcphdr *th, u32 *cookie);
+-u16 tcp_parse_mss_option(const struct tcphdr *th, u16 user_mss);
++			 struct tcphdr *th, u32 th_len, u32 *cookie);
++u16 tcp_parse_mss_option(const struct tcphdr *th, u32 th_len, u16 user_mss);
+ u16 tcp_get_syncookie_mss(struct request_sock_ops *rsk_ops,
+ 			  const struct tcp_request_sock_ops *af_ops,
+-			  struct sock *sk, struct tcphdr *th);
++			  struct sock *sk, struct tcphdr *th, u32 th_len);
+ /*
+  *	TCP v4 functions exported for the inet6 API
+  */
+diff --git a/net/core/filter.c b/net/core/filter.c
+index 96e2f27cf3a48..7ba7bc29e4652 100644
+--- a/net/core/filter.c
++++ b/net/core/filter.c
+@@ -7740,7 +7740,7 @@ BPF_CALL_5(bpf_tcp_gen_syncookie, struct sock *, sk, void *, iph, u32, iph_len,
+ 		if (sk->sk_family == AF_INET6 && ipv6_only_sock(sk))
+ 			return -EINVAL;
  
- 	return 0;
-@@ -4974,8 +4974,8 @@ static int fib6_ifdown(struct fib6_info *rt, void *p_arg)
- 			}
- 			rt6_multipath_nh_flags_set(rt, dev, RTNH_F_DEAD |
- 						   RTNH_F_LINKDOWN);
--			fib6_update_sernum(net, rt);
- 			rt6_multipath_rebalance(rt);
-+			fib6_update_sernum(net, rt);
- 		}
- 		return -2;
- 	case NETDEV_CHANGE:
-@@ -4984,6 +4984,7 @@ static int fib6_ifdown(struct fib6_info *rt, void *p_arg)
- 			break;
- 		rt->fib6_nh->fib_nh_flags |= RTNH_F_LINKDOWN;
- 		rt6_multipath_rebalance(rt);
-+		fib6_update_sernum(net, rt);
+-		mss = tcp_v4_get_syncookie(sk, iph, th, &cookie);
++		mss = tcp_v4_get_syncookie(sk, iph, th, th_len, &cookie);
  		break;
+ 
+ #if IS_BUILTIN(CONFIG_IPV6)
+@@ -7751,7 +7751,7 @@ BPF_CALL_5(bpf_tcp_gen_syncookie, struct sock *, sk, void *, iph, u32, iph_len,
+ 		if (sk->sk_family != AF_INET6)
+ 			return -EINVAL;
+ 
+-		mss = tcp_v6_get_syncookie(sk, iph, th, &cookie);
++		mss = tcp_v6_get_syncookie(sk, iph, th, th_len, &cookie);
+ 		break;
+ #endif /* CONFIG_IPV6 */
+ 
+@@ -8089,7 +8089,7 @@ BPF_CALL_3(bpf_tcp_raw_gen_syncookie_ipv4, struct iphdr *, iph,
+ 	if (unlikely(th_len < sizeof(*th) || th_len != th->doff * 4))
+ 		return -EINVAL;
+ 
+-	mss = tcp_parse_mss_option(th, 0) ?: TCP_MSS_DEFAULT;
++	mss = tcp_parse_mss_option(th, th_len, 0) ?: TCP_MSS_DEFAULT;
+ 	cookie = __cookie_v4_init_sequence(iph, th, &mss);
+ 
+ 	return cookie | ((u64)mss << 32);
+@@ -8118,7 +8118,7 @@ BPF_CALL_3(bpf_tcp_raw_gen_syncookie_ipv6, struct ipv6hdr *, iph,
+ 	if (unlikely(th_len < sizeof(*th) || th_len != th->doff * 4))
+ 		return -EINVAL;
+ 
+-	mss = tcp_parse_mss_option(th, 0) ?: mss_clamp;
++	mss = tcp_parse_mss_option(th, th_len, 0) ?: mss_clamp;
+ 	cookie = __cookie_v6_init_sequence(iph, th, &mss);
+ 
+ 	return cookie | ((u64)mss << 32);
+diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
+index ec956f96b77eb..bfea9e42a1be1 100644
+--- a/net/ipv4/tcp_input.c
++++ b/net/ipv4/tcp_input.c
+@@ -4281,10 +4281,10 @@ static bool smc_parse_options(const struct tcphdr *th,
+ /* Try to parse the MSS option from the TCP header. Return 0 on failure, clamped
+  * value on success.
+  */
+-u16 tcp_parse_mss_option(const struct tcphdr *th, u16 user_mss)
++u16 tcp_parse_mss_option(const struct tcphdr *th, u32 th_len, u16 user_mss)
+ {
+ 	const unsigned char *ptr = (const unsigned char *)(th + 1);
+-	int length = (th->doff * 4) - sizeof(struct tcphdr);
++	int length = th_len - sizeof(struct tcphdr);
+ 	u16 mss = 0;
+ 
+ 	while (length > 0) {
+@@ -7464,7 +7464,7 @@ static void tcp_reqsk_record_syn(const struct sock *sk,
+  */
+ u16 tcp_get_syncookie_mss(struct request_sock_ops *rsk_ops,
+ 			  const struct tcp_request_sock_ops *af_ops,
+-			  struct sock *sk, struct tcphdr *th)
++			  struct sock *sk, struct tcphdr *th, u32 th_len)
+ {
+ 	struct tcp_sock *tp = tcp_sk(sk);
+ 	u16 mss;
+@@ -7481,7 +7481,7 @@ u16 tcp_get_syncookie_mss(struct request_sock_ops *rsk_ops,
+ 		return 0;
  	}
  
+-	mss = tcp_parse_mss_option(th, READ_ONCE(tp->rx_opt.user_mss));
++	mss = tcp_parse_mss_option(th, th_len, READ_ONCE(tp->rx_opt.user_mss));
+ 	if (!mss)
+ 		mss = af_ops->mss_clamp;
+ 
+diff --git a/net/ipv4/tcp_ipv4.c b/net/ipv4/tcp_ipv4.c
+index d0a2343c66e1b..1f748e068b366 100644
+--- a/net/ipv4/tcp_ipv4.c
++++ b/net/ipv4/tcp_ipv4.c
+@@ -1893,12 +1893,12 @@ static struct sock *tcp_v4_cookie_check(struct sock *sk, struct sk_buff *skb)
+ }
+ 
+ u16 tcp_v4_get_syncookie(struct sock *sk, struct iphdr *iph,
+-			 struct tcphdr *th, u32 *cookie)
++			 struct tcphdr *th, u32 th_len, u32 *cookie)
+ {
+ 	u16 mss = 0;
+ #ifdef CONFIG_SYN_COOKIES
+ 	mss = tcp_get_syncookie_mss(&tcp_request_sock_ops,
+-				    &tcp_request_sock_ipv4_ops, sk, th);
++				    &tcp_request_sock_ipv4_ops, sk, th, th_len);
+ 	if (mss) {
+ 		*cookie = __cookie_v4_init_sequence(iph, th, &mss);
+ 		tcp_synq_overflow(sk);
+diff --git a/net/ipv6/tcp_ipv6.c b/net/ipv6/tcp_ipv6.c
+index 490fc17a782c9..68f53250b224a 100644
+--- a/net/ipv6/tcp_ipv6.c
++++ b/net/ipv6/tcp_ipv6.c
+@@ -1317,12 +1317,12 @@ static struct sock *tcp_v6_cookie_check(struct sock *sk, struct sk_buff *skb)
+ }
+ 
+ u16 tcp_v6_get_syncookie(struct sock *sk, struct ipv6hdr *iph,
+-			 struct tcphdr *th, u32 *cookie)
++			 struct tcphdr *th, u32 th_len, u32 *cookie)
+ {
+ 	u16 mss = 0;
+ #ifdef CONFIG_SYN_COOKIES
+ 	mss = tcp_get_syncookie_mss(&tcp6_request_sock_ops,
+-				    &tcp_request_sock_ipv6_ops, sk, th);
++				    &tcp_request_sock_ipv6_ops, sk, th, th_len);
+ 	if (mss) {
+ 		*cookie = __cookie_v6_init_sequence(iph, th, &mss);
+ 		tcp_synq_overflow(sk);
 -- 
 2.53.0
 
