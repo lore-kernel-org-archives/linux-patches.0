@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910248;
-	b=YDSEGry3VZkJeaHUWj+nTAcekApY/4dS4z7LcL7YlvA7P7rUuM+1Yjrt4mV2+zAi+T68
-	 iwQZUBQjSaiKj9HsaYPc//+uuwaGwg0GLJTEfvPYOdblzlZNern7J9mEmUzu75qhdH+Jw
-	 5/ZiQv+8N59Cl0rI524MWGEdqPCIhJfu8cIZjXgndC9QZA7z6bo85RMzQH/atbZ2iyWj1
-	 HenScHvd2lmCdI+6iVFxqD1d+1uQKXGjaHTDKCuZJpGZX3fdvvg5jaXkLOmlTCZkbUHB+
-	 oeBeJos0ORrF7zgEa8XYDNZsyTUfD7JG8TZVUZA0POwmIaNaXkKmdrHIT5ubA07PsHg==
+	t=1796910251;
+	b=k2N6067VXmJcNnvzX3T1Zn5+LrrGLXywYDeLulw+B3vhob0Zo4Q7XrjuITmRo6VMNyhv
+	 Ut0BFxSjaKq3CsmxEFSgdkO/R49tIqsngXmx/CuoPSzMueoDZwogztUVN8iBbpAKwlIco
+	 zho/8/8j4Ncx9mLi+n5ZoES0fyOLq+RAcPjI4AnbLIXqzhBU2RNZMIFo7CynnL6D1lfKI
+	 6g39qu+LFWN+RSoOgOrsHDJp2FBSJHAgbWF9dEvUPexlTi35WQqepx2e/LhM+hbyWpEOD
+	 NQxOOL/dDNZasn+wYGiq7dYzWbev7c/zqRHjMU9umiaj0nujELv8Oqf9lgkWMKWApfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910248;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910251;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=fp+IQkxL8A+wxt4niw150QwX1Rf5+9pBDXrp3389JA8=;
-	b=cVMYWcxe0XBrQtFHgDfwDG5Mrbf9j79nphMDXtVaCXocv+EDGbehYu+nYzv+ElfWZrwN
-	 wsNV6Calo/aSLvhakjigoLm8FbpDJCmw55gFGdBd7cxzvIrGwueGgpNGDjBrTSiJ5jZZ2
-	 z8wrpm/C2NE+FumqMTKKSehmmTKlpvHLVj+jR3Oz0PXj7wNv3hvJcgsByJ5AjjXajqk6S
-	 UvrDGuVaNDxvKHN40jbDniS2+Tc+n7Vp9aDsOBw2/EynRO9Kci8nxalQWo1bwOBVvJZA6
-	 6UKz4fpx79LrL7FENK7O95O44iXyLlMpxPfDBfUO1RUdPmrP0GYQRf0r0nDZZDX/6vg==
+	bh=R+i+pqFxGQD8U1/sRGmkYrxuIs2YW/o5dNufki4PjgM=;
+	b=oqNAGdCIpwWvZLbcC7n7+q/PB/iLZrSQZ/Ezb+X/ItsNjyiWKLdLGQCGXD+krMEjkbrV
+	 5cbPKpK24T5jpWWIpmHMOnwF54TAGFpHfJuF+c19QHVwy1LJxGuqmPHqb/Rk6OhrQvG0J
+	 xhl03Ph9HENsuAsiOfnPLv1wJ7RT9p4Kuth7d4vbyDMWNX42I65J0HvYTWNHj/cVP28PJ
+	 VOJ9fRstQPagX+rWfzwx5DIr24rbrZvA/uy/3f5ZZXj5Esj/s2BCyVs1iLc1Tohak2jGQ
+	 GJggowrsichsu5LSBLMIy/Q+R6ZnAToOb/Zehj6LqPSSJF8PijBIx0rkCJtkvCx9vwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PGoeLpKK;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iUH8xySx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3D77606A325;
-	Thu, 10 Dec 2026 13:44:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C0A2606A688;
+	Thu, 10 Dec 2026 13:44:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PGoeLpKK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32F911F00936;
-	Thu, 10 Dec 2026 13:44:08 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iUH8xySx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03CF31F00A06;
+	Thu, 10 Dec 2026 13:44:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910248;
-	bh=fp+IQkxL8A+wxt4niw150QwX1Rf5+9pBDXrp3389JA8=;
+	s=korg; t=1796910251;
+	bh=R+i+pqFxGQD8U1/sRGmkYrxuIs2YW/o5dNufki4PjgM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PGoeLpKKXfN7W6/EVFkT5cQvpkc8nIqooP6Mib0XRpoWfDIJlcrghtL4ciuJOvIzX
-	 sA1ouVkdcJ8WGib5AHorgNscCw3EnK52Ao1AmWwN9AHsircFmPie3iw9gi6uunnO4b
-	 HRmypdhqBLvlBaSDvkOdPujO8nOjCa5A+OaBrvUg=
+	b=iUH8xySxiWnfNxfN+U2Il3Npi/nEjMGQ88ULKE/kOgwELgPJinAe05xf1HM7mc8pg
+	 YA5WJ+WX9MlMZdEq29cM8nydPal0T6Rr/nbAREj+a/j61a8gbJSZmHMK3by8J+kebx
+	 4A6vn0wXn29/J0ftsa4U9sOmLLFDu0oBagWiJmdg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-Subject: [PATCH 7.3 046/509] bootconfig: Fix xbc_node_compose_key_after() for value nodes
-Date: Thu, 10 Dec 2026 14:33:13 +0100
-Message-ID: <20261210134024.509743530@linuxfoundation.org>
+Subject: [PATCH 7.3 047/509] bootconfig: Fix xbc_verify_tree() to check subkeys of valued keys
+Date: Thu, 10 Dec 2026 14:33:14 +0100
+Message-ID: <20261210134024.536839450@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -68,54 +68,45 @@ Content-Transfer-Encoding: 8bit
 
 From: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
-commit 2913c7c94b786a7193faf67390a305895b8180ee upstream.
+commit 8e83fac77aa975cb0b2f2586d5072872a0147db6 upstream.
 
-Fix two issues in xbc_node_compose_key_after() when @node is a value node:
+When a key node has both a value and subkeys, the value node is always
+inserted as the first child of the key node (xbc_add_head_sibling()), and
+subkeys follow as next siblings of that value node.
 
-1. Since array values are chained via the child pointer in
-   xbc_parse_array(), the 2nd and subsequent value nodes of an array have
-   the preceding value node as their parent rather than the owning key
-   node. Climbing only one parent (if (xbc_node_is_value(node))) caused
-   preceding array value strings to be included in the composed key
-   (e.g. "foo.bar.val1" instead of "foo.bar").
+However, xbc_verify_tree() uses xbc_node_get_child(n) and checks
+xbc_node_is_key(m) to descend into subkeys. When a key node has a value,
+xbc_node_get_child(n) returns the value node, so xbc_node_is_key(m) is
+false and xbc_verify_tree() completely skips verifying all subkeys under
+that key. This allows subkeys under a valued key to bypass both the
+XBC_DEPTH_MAX (16) and XBC_KEYLEN_MAX (256) checks during xbc_init(),
+causing runtime -ERANGE failures in xbc_node_compose_key_after().
 
-2. Checking `if (!node || node == root)` before climbing to the owning
-   key node allowed a value node belonging to the subtree @root key node
-   itself (e.g. `foo = "val"` with `@root = xbc_find_node("foo")`) to
-   pass the check, climb to @root, skip the key-collection loop
-   (depth == 0), and return 0 without writing anything (not even a NUL
-   terminator) to @buf.
+Use xbc_node_get_subkey(n) so that subkeys of mixed value+subkey nodes
+are properly verified.
 
-Climb parent pointers in a loop while the node is a value node, and
-perform the `if (!node || node == root)` check afterward.
+Link: https://lore.kernel.org/all/179530929234.109991.150550090881188440.stgit@devnote2/
 
-Link: https://lore.kernel.org/all/179530930140.109991.1418783350874051238.stgit@devnote2/
-
-Fixes: ca24306d83a1 ("bootconfig: Change array value to use child node")
+Fixes: e5efaeb8a8f5 ("bootconfig: Support mixing a value and subkeys under a key")
 Cc: stable@vger.kernel.org
 Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- lib/bootconfig.c |    6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ lib/bootconfig.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 --- a/lib/bootconfig.c
 +++ b/lib/bootconfig.c
-@@ -424,12 +424,12 @@ int __init xbc_node_compose_key_after(st
- 	uint16_t keys[XBC_DEPTH_MAX];
- 	int depth = 0, ret = 0, total = 0;
+@@ -1047,8 +1047,8 @@ static int __init xbc_verify_tree(void)
+ 			return xbc_parse_error("Too long key length",
+ 				xbc_node_get_data(n));
  
-+	while (node && xbc_node_is_value(node))
-+		node = xbc_node_get_parent(node);
-+
- 	if (!node || node == root)
- 		return -EINVAL;
- 
--	if (xbc_node_is_value(node))
--		node = xbc_node_get_parent(node);
--
- 	while (node && node != root) {
- 		if (depth == XBC_DEPTH_MAX)
- 			return -ERANGE;
+-		m = xbc_node_get_child(n);
+-		if (m && xbc_node_is_key(m)) {
++		m = xbc_node_get_subkey(n);
++		if (m) {
+ 			n = m;
+ 			depth++;
+ 			if (depth > XBC_DEPTH_MAX)
 
 
