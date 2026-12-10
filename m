@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916181;
-	b=Z2P2ZxN9QhfTKVD287aUx+W8NC+E0b3S8kIJXoJRoCxI+CswqsPXUDvMfz+vuEk7cZr/
-	 YgEuYKUnCzbZd7EsLJshNmlrDzlg5V9HtcBOFRFgNAS+wS0Or7fpXz7JZv8YXVTfN4xZg
-	 iHWiaBxwQebGxGUtF9OkY4FY2KxXhU6s710rOLr2XeiAvpkHIQ7DDG/LsjGxDQyvFfAZn
-	 27njj5bbpM4BNyR130nYMxKd3kToxPXN9ogcFOdUnn9O3Crh6T7dmvY/asieUOmXOt86U
-	 /ctqVAPGujBzclXLonKyo11UGM5JbWjs2DDiBhI0vnLg1qfJKS1W+2lGj1psgEoEXlw==
+	t=1796916184;
+	b=scsCQnOhmDxEnFY9iE2oCCBzBAYW4siLWTzcdYVAfFSOOzHyYfIejiDXpIg6ISlWdS+P
+	 WzfZw2tchLVXL/LnRuhXN/VfMyiK8n6sQAQKvvk77ndEI37uix9xAq+VRKUdhtSWGw/53
+	 ASexfoltxXKG8AlTPO18xCsbQQW62XxVrPFeYbivXbdBGzFrs1mU+8Z3WfcBtTY88qPpr
+	 Bbt5q0GsJc4iLOfAu86f35+zf4FP9lJkkMZpJBe8ZFY52HWJ087vcrD9f9qbS63psR+ey
+	 OSnoTltqMd6+oP5D5JUrWAgmjSyhVFiGfzkRSSmnBpsJttsD+yj5P4GU2Y6n/KFdFDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916181;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916184;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Zc3OvDqiGRHen4T39FjOKN3X+WR1qveWrR7+9p3auLo=;
-	b=Jb9wpQuIaX+UsVMrSbWIqGFqs6rFYfv2V2liN7KuWj9mIJ6CYBaQZ8sWMM8qRSa2hDF9
-	 ena2QZ+aHLL7wJwLYQnMXRdkNMAM0SH2K72Vlt5EQAyIi95/oHPTDYSQLI2DzeiLQD2ZH
-	 0tHeoDClDfQa3y8+XmCqCBOiQjem9Vs4QSo3XU6TLgPzdUfi2BKUueL2qMyXTd9pxA1Y0
-	 4m+c24T2E5M0szz4GJvl25Oop/EaFdkZxUnsSPZGzW/pgvmZ8fJPQaInW3cxu8eCpMDId
-	 vHKnhh6b/N1u63zO4zwBfsbMHc7OglomMcyjlhe63LHhwobE966NzKr2RN0PU6PuBtA==
+	bh=NP+iPb6pkJX2ie6+5Qp71geWa4G/93Y3xC4ZqJ80IpQ=;
+	b=2E5kDa0rZu0XpfJQwJAnPHuTM1vio3abN5Bbcwl/MYZQXMR4nkpXBiez/eeeSQ64D50O
+	 78kKAT6xK/XV+FLXGVKRoDt5Xz2tbq8thwIjbLfXN/dHcclNI5LZNX0aiSWoBC79WAwn0
+	 OiSgWTHR0dzRy0s5I9mane01T8H4hMi4v1kDrKlf5xYhgH9ydV8mH05nuoZ303jW990KA
+	 tq5wGZEPBb1JKGQoQMxPSbc6QNijsd+jhzby7G0ya78JcMIu/XPkpnyDwEDa1CjU1egml
+	 +2DujF1qmjC30NItfgchUK6Ih8D1zUQNYhNNu7TfouMbRnJJx7wr937GtSeVH4n708g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=G6jcgEsU;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=w9wKyn0L;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B256606A31A;
-	Thu, 10 Dec 2026 15:23:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CA44606A31A;
+	Thu, 10 Dec 2026 15:23:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=G6jcgEsU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8AF501F0092B;
-	Thu, 10 Dec 2026 15:23:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=w9wKyn0L
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 62BF11F0092B;
+	Thu, 10 Dec 2026 15:23:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916181;
-	bh=Zc3OvDqiGRHen4T39FjOKN3X+WR1qveWrR7+9p3auLo=;
+	s=korg; t=1796916184;
+	bh=NP+iPb6pkJX2ie6+5Qp71geWa4G/93Y3xC4ZqJ80IpQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=G6jcgEsUFPKJItdU8vVZ2CO/7pOV2isa6gUz+40I8vGqkKfUF+kl7c7oF90rw0a1d
-	 fPZmmLM7nNfqofjzBSadVlTXH4MKkmHvH1fvgSNO5Q9ws3FtYb6it5nNBns8VqacQN
-	 GJBFY9bdWATFoPzXUZ/6bo0ehS0IyApBSwTpY47E=
+	b=w9wKyn0Lb5OZaTLoML8Ak2PbJ6HNhLzkwSfPqsqZwtrQjAO5T1fvo4CPcgw6Y1wEp
+	 0oaneQGnQBvQcCAKaR8jWzNRixLbeJJIohAJ8b5klxxP6bDSCFI6crTcgn+YNhq583
+	 OKL96+5FkZKrf+gmuywuGqdN1ntZZGIuM9HMhAg0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Siddharth Chintamaneni <sidchintamaneni@gmail.com>,
-	Jan Kara <jack@suse.cz>,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>,
+	Nickolai Zeldovich <nickolai@csail.mit.edu>,
+	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
+	Ingo Molnar <mingo@kernel.org>,
+	Juri Lelli <juri.lelli@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 288/502] fs: reject negative offsets for SEEK_DATA and SEEK_HOLE in default_llseek()
-Date: Thu, 10 Dec 2026 14:37:16 +0100
-Message-ID: <20261210134030.807611609@linuxfoundation.org>
+Subject: [PATCH 6.6 289/502] sched/deadline: Fix this_bw on class change of a dying task
+Date: Thu, 10 Dec 2026 14:37:17 +0100
+Message-ID: <20261210134030.834797257@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -69,88 +70,55 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
+From: Nickolai Zeldovich <nickolai@csail.mit.edu>
 
-[ Upstream commit 7a5783cfac71b3c12e7fb1c2894dd4538d57d513 ]
+[ Upstream commit 0c93e25ef11a9dee43f6076bd1f09771dc2b167e ]
 
-In default_llseek(), the range checks for SEEK_DATA and SEEK_HOLE compare
-the signed loff_t offset directly against inode->i_size:
+Moving a SCHED_DEADLINE task out of the class with sched_setscheduler(2)
+after it stored TASK_DEAD in do_task_dead(), but before __schedule()
+dequeued it, subtracts its bandwidth from the runqueue's this_bw twice.
+this_bw then stays short until reboot: __sub_rq_bw() warns about the
+underflow or about running_bw > this_bw, and GRUB reclaim for
+SCHED_FLAG_RECLAIM tasks on that CPU is miscomputed.
 
-	if (offset >= inode->i_size) {
-		retval = -ENXIO;
-		goto out;
-	}
+The class change dequeues the still queued task with DEQUEUE_SAVE, which
+removes its bandwidth from running_bw and this_bw. switched_from_dl()
+then calls task_non_contending(), which, if the 0-lag time has passed,
+removes it from this_bw again because the task is TASK_DEAD. That
+removal is meant for the dying task's own DEQUEUE_SLEEP dequeue, which
+has removed nothing before it.
 
-When a negative offset is supplied to SEEK_HOLE (e.g. lseek(fd, -10,
-SEEK_HOLE) on a sysctl file in /proc/sys), the signed comparison evaluates
-to false and execution proceeds to:
+Do the TASK_DEAD removal only on that dequeue path.
 
-	offset = inode->i_size;
+Reproduced under QEMU on x86_64 and riscv64 by moving exiting deadline
+tasks to SCHED_OTHER in a loop; with this patch there is no warning.
 
-This overwrites the negative offset with a non-negative value before the
-final `if (offset >= 0 || unsigned_offsets(file))` check, causing
-default_llseek() to update file->f_pos and return inode->i_size instead of
-failing with -ENXIO. Similarly, for SEEK_DATA on a file with
-FOP_UNSIGNED_OFFSET, a negative offset bypasses the range check and
-succeeds via unsigned_offsets(file).
-
-Read the inode size once via i_size_read(inode) after acquiring the inode
-lock and compare (unsigned long long)offset >= eof for both SEEK_DATA and
-SEEK_HOLE, matching must_set_pos().
-
-Fixes: 982d816581ee ("fs: add SEEK_HOLE and SEEK_DATA flags")
-Signed-off-by: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
-Link: https://patch.msgid.link/20261101060049.81441-2-sidchintamaneni@gmail.com
-Reviewed-by: Jan Kara <jack@suse.cz>
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
-[ sashal: Placed i_size_read(inode) after the existing inode_lock() call instead of inode_lock_killable(). ]
+Fixes: 8fd27231c330 ("sched/deadline: Track the "total rq utilization" too")
+Signed-off-by: Nickolai Zeldovich <nickolai@csail.mit.edu>
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Acked-by: Juri Lelli <juri.lelli@redhat.com>
+Tested-by: Juri Lelli <juri.lelli@redhat.com>
+Link: https://patch.msgid.link/20261025124657.836229-1-nickolai@csail.mit.edu
+[ sashal: Used dl_task(p) in the TASK_DEAD check in place of the upstream dl_task boolean argument. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/read_write.c | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ kernel/sched/deadline.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/fs/read_write.c b/fs/read_write.c
-index 7a9f4106068be..f8969809a90d6 100644
---- a/fs/read_write.c
-+++ b/fs/read_write.c
-@@ -231,11 +231,13 @@ loff_t default_llseek(struct file *file, loff_t offset, int whence)
- {
- 	struct inode *inode = file_inode(file);
- 	loff_t retval;
-+	loff_t eof;
+diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
+index 4546d15419c2b..a95d03def3502 100644
+--- a/kernel/sched/deadline.c
++++ b/kernel/sched/deadline.c
+@@ -432,7 +432,7 @@ static void task_non_contending(struct sched_dl_entity *dl_se)
+ 		if (!dl_task(p) || READ_ONCE(p->__state) == TASK_DEAD) {
+ 			struct dl_bw *dl_b = dl_bw_of(task_cpu(p));
  
- 	inode_lock(inode);
-+	eof = i_size_read(inode);
- 	switch (whence) {
- 		case SEEK_END:
--			offset += i_size_read(inode);
-+			offset += eof;
- 			break;
- 		case SEEK_CUR:
- 			if (offset == 0) {
-@@ -250,7 +252,7 @@ loff_t default_llseek(struct file *file, loff_t offset, int whence)
- 			 * long as offset isn't at the end of the file then the
- 			 * offset is data.
- 			 */
--			if (offset >= inode->i_size) {
-+			if ((unsigned long long)offset >= eof) {
- 				retval = -ENXIO;
- 				goto out;
- 			}
-@@ -261,11 +263,11 @@ loff_t default_llseek(struct file *file, loff_t offset, int whence)
- 			 * as long as offset isn't i_size or larger, return
- 			 * i_size.
- 			 */
--			if (offset >= inode->i_size) {
-+			if ((unsigned long long)offset >= eof) {
- 				retval = -ENXIO;
- 				goto out;
- 			}
--			offset = inode->i_size;
-+			offset = eof;
- 			break;
- 	}
- 	retval = -EINVAL;
+-			if (READ_ONCE(p->__state) == TASK_DEAD)
++			if (dl_task(p) && READ_ONCE(p->__state) == TASK_DEAD)
+ 				sub_rq_bw(dl_se, &rq->dl);
+ 			raw_spin_lock(&dl_b->lock);
+ 			__dl_sub(dl_b, dl_se->dl_bw, dl_bw_cpus(task_cpu(p)));
 -- 
 2.53.0
 
