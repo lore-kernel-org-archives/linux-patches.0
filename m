@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913305;
-	b=J7u516NvFvQLmDJ0tm5yu+ot/iZl3sV/xOWCQVPkjXJxX1ktYrBQr9q7fGm29fZtHekv
-	 FmX0ABGzVVBpqhIfQtmPD5zO26GImdX5WbNA+zNvUWiy5FOSs40Isgp6110z5wqnYboj9
-	 mV1/QsGfr0gqy3lPpA4V00J2OgB2kUnQzKg4zmFBQoUBa8viNV2IEYjQFXT4qSH4zLkGv
-	 zqtROegbBZfDYZmCSqT7L5d5CzEqpKuxLtx0KuY2k+Ki1OGUXL66zUR7zl5lRLD7F+zU3
-	 //c52OzSg86DhaPGxHsQuqr3TBshgHSQIHq16wlqdDj8pExkfdF4BML1LNp3aPz8fKQ==
+	t=1796913307;
+	b=1MGQrHPOoGKBf+LlC0P2118v/7VOhOyWLL9ha/+08lkePwx9ldpICAhgehNY7s6V9wQc
+	 6kWEhjwKoX3vT2Zj1q+LvjMP7PFgBMLPkCjCn4otEk2RKyN09BSDs01vxYq8YLcJh0q3l
+	 Av8HiFZAmIAAMj/if7EEkv9wO3xS+fj9p91oI2uegqsmooXSdW4+LZUHW/ob0WphAs2nm
+	 JUSf/8v0LcmtfKi0tFsr+K3i70xUiec/xI1OR7ImUdro8HZzq9QLNECNnVIs0M5eyqcMo
+	 uyFsm6qWbnSYDHXaEYM4tvuJo5TS4NKT2WzBDBb4IVz8J0kmzZaDLeH249w10A1bi1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913305;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913307;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=s2yDklzaQ0CH5b6twLSFpvp6JHj6PowV1GDarAmfJjQ=;
-	b=iDeIDZ9XJ5gNWvnrP2J1OmbsUayc3Y0polmon3AZbTgM9RmAvze7HApSn0/cBTBS1ogZ
-	 vRkelsGpEtlpNHQwGB3yZPBXcyKASk4oPIabNUds1kiekqWZjUGoLDcDPCSAyGw3Y8MyF
-	 zh2WW36pazaoAVy7JcEliakPNCBWDUCnXzHxuk1z9sx96BjnL4c5wkG8s9XqsIKHBJ2rG
-	 +l+JGCQqkG3B5KLZPDrnYfa8T3dvF6xWMFN7y7YHm0xZGDq01wlnNU8/c+Fu5kVQUS1VF
-	 p4KGEYx1XTwgtDrs0qz+qXIeokc0Pe63ZV9QPBqzbM2YE9jYiFIHVg0k0AMCYHs1h4w==
+	bh=chyS3KhfwYmaCFzPSlylNzL6SoxmjA+JbvkZzi5tyhs=;
+	b=bm/xKAH+Su7rdAKkiIphmuxvXhqmjXCYpsxqER3msevAS29eL2U+OWDJe6Blm8NPm2sJ
+	 MRWF5JGfzkWyZKD7r+yyJmk2stjA1ORv0vwTShXdWtvdq7nrs1/gHTtIK3vNnuMsMgU3s
+	 GjWIufECpmMz5uFLySPR7AZBEOx8tup6GOixE4aXByUEcsmQI/9uN63z1AcBGGMFJWb/D
+	 +UN6UcwJjqOoZwFsmX5c2i2viUEsqvpyq7kIKZYPOUWpfLEKXZd0YZ5XbklzM68u4Nfpy
+	 TuVYqjWNsprEDGkbpGCITy1nk/ioOYHZmKnUOiy3ULEAjkA2S9J3XcNnEA96NdkD2ng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DHP4CD0M;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=q5YgMP5x;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 755FB606A32E;
-	Thu, 10 Dec 2026 14:35:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF0B4606A31D;
+	Thu, 10 Dec 2026 14:35:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DHP4CD0M
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 788571F0092B;
-	Thu, 10 Dec 2026 14:35:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=q5YgMP5x
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 419F21F00936;
+	Thu, 10 Dec 2026 14:35:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913305;
-	bh=s2yDklzaQ0CH5b6twLSFpvp6JHj6PowV1GDarAmfJjQ=;
+	s=korg; t=1796913307;
+	bh=chyS3KhfwYmaCFzPSlylNzL6SoxmjA+JbvkZzi5tyhs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DHP4CD0MEBNh+PnQPa2IaXaW4QifOLza+vN8HzaOrTQ4TiASxIMkhiqnYcNCTEEbo
-	 9EU9eh0zSNNSzhwfRpH7RKL+zgxaMkofwSJlO2192gwP7QNDcJT+pAxxn2UpaiOkPc
-	 QdCIlfl9D9npiGdGWuKbFaU1re5MxUrPYlyRr4GQ=
+	b=q5YgMP5xru9Jc2zQnEgnLKV/kAenhdkEzoVaDq+vVIQnV8huOw91rajXB7BTqAv9N
+	 KZz1fOCJ6rJJ/BTxpa2lT+x/AHn5u4tS39mPqeVW6Jn4HFKaf9s2tzuOVXJqPMipLc
+	 x/4ccUX0A/55hkHHOZAhRALVF7ebdo/rPh5ynlDw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Mason <clm@meta.com>,
-	Tejun Heo <tj@kernel.org>,
 	Andrea Righi <arighi@nvidia.com>,
+	Tejun Heo <tj@kernel.org>,
 	Kuba Piecuch <jpiecuch@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 450/588] sched_ext: Save and restore scx_locked_rq across SCX_CALL_OP
-Date: Thu, 10 Dec 2026 14:38:42 +0100
-Message-ID: <20261210134043.364018862@linuxfoundation.org>
+Subject: [PATCH 6.18 451/588] sched_ext: Preserve rq tracking across local DSQ dispatch
+Date: Thu, 10 Dec 2026 14:38:43 +0100
+Message-ID: <20261210134043.388118189@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -70,144 +69,148 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Tejun Heo <tj@kernel.org>
+From: Andrea Righi <arighi@nvidia.com>
 
-[ Upstream commit 7fb39e4eb4c3db52e4707a6a1cd45362f7e803f5 ]
+[ Upstream commit 18d62044cda7a2b40f59d910659c0b0d6accad37 ]
 
-SCX_CALL_OP{,_RET}() unconditionally clears scx_locked_rq_state to NULL on
-exit. Correct at the top level, but ops can recurse via
-scx_bpf_sub_dispatch(): a parent's ops.dispatch calls the helper, which
-invokes the child's ops.dispatch under another SCX_CALL_OP. When the inner
-call returns, the NULL clobbers the outer's state. The parent's BPF then
-calls kfuncs like scx_bpf_cpuperf_set() which read scx_locked_rq()==NULL and
-re-acquire the already-held rq.
+dispatch_to_local_dsq() can run from scx_bpf_dsq_move_to_local() while
+ops.dispatch() has recorded the current rq. Moving a task to a local DSQ
+may switch to the source or destination rq before synchronously invoking
+ops.dequeue() through the following path:
 
-Snapshot scx_locked_rq_state on entry and restore on exit. Rename the rq
-parameter to locked_rq across all SCX_CALL_OP* macros so the snapshot local
-can be typed as 'struct rq *' without colliding with the parameter token in
-the expansion. SCX_CALL_OP_TASK{,_RET}() and SCX_CALL_OP_2TASKS_RET() funnel
-through the two base macros and inherit the fix.
+  SCX_CALL_OP(dispatch, rq)
+    ops.dispatch()
+      scx_bpf_dsq_move_to_local()
+        scx_flush_dispatch_buf()
+          finish_dispatch()
+            dispatch_to_local_dsq()
+              scx_dispatch_enqueue()
+                local_dsq_post_enq()
+                  call_task_dequeue()
+                    SCX_CALL_OP_TASK(dequeue, locked_rq, ...)
 
-Fixes: 4f8b122848db ("sched_ext: Add basic building blocks for nested sub-scheduler dispatching")
-Reported-by: Chris Mason <clm@meta.com>
+The nested callback saves the recorded rq and restores it on return. If
+the rq tracking does not follow the lock switch, update_locked_rq() can
+trigger the following lockdep assertion while restoring an rq which is
+no longer held:
+
+  WARNING: kernel/sched/sched.h:1641 at call_task_dequeue+0x160/0x170
+  Call Trace:
+    scx_dispatch_enqueue+0x2b0/0x460
+    dispatch_to_local_dsq+0x138/0x230
+    scx_flush_dispatch_buf+0x1af/0x220
+    scx_bpf_dsq_move_to_local___v2+0xe2/0x1c0
+    bpf__sched_ext_ops_dispatch+0x4b/0xa7
+    do_pick_task_scx+0x3b6/0x910
+    __pick_next_task+0x105/0x1f0
+    __schedule+0x3e7/0x1980
+
+Introduce switch_rq_lock() to update the tracking state together with
+each rq lock handoff. Use it in dispatch_to_local_dsq(),
+move_remote_task_to_local_dsq() and the in-balance paths of
+scx_dsq_move(), ensuring that scx_locked_rq() consistently refers to the
+rq whose lock is actually held throughout the lock dance.
+
+Fixes: 7fb39e4eb4c3 ("sched_ext: Save and restore scx_locked_rq across SCX_CALL_OP")
+Cc: stable@vger.kernel.org # 7.1+
+Signed-off-by: Andrea Righi <arighi@nvidia.com>
 Signed-off-by: Tejun Heo <tj@kernel.org>
-Reviewed-by: Andrea Righi <arighi@nvidia.com>
-[ jpiecuch: Needed on 6.18.y as a prerequisite for commit 3dd52416e44a
-  ("sched_ext: Fix this_rq() assumptions in dispatch kfuncs") because
-  ops.core_sched_before() can nest inside ops.dispatch() via
-  move_remote_task_to_local_dsq() -> activate_task() ->
-  sched_core_enqueue() -> scx_prio_less(). Adapted SCX_CALL_OP*() macros in
-  kernel/sched/ext.c while keeping the 6.18.y mask parameter and
-  scx_kf_allow()/scx_kf_disallow() checks, and updated the comment to cite
-  ops.core_sched_before() instead of scx_bpf_sub_dispatch(). ]
+[ jpiecuch: Adapted path to kernel/sched/ext.c and placed switch_rq_lock()
+  after update_locked_rq(). Needed on 6.18.y alongside commit 7fb39e4eb4c3
+  ("sched_ext: Save and restore scx_locked_rq across SCX_CALL_OP") so
+  restoring the saved rq on exit from nested ops.core_sched_before() does
+  not trigger lockdep_assert_rq_held() after a remote SCX_DSQ_LOCAL_ON
+  lock switch. ]
 
 Signed-off-by: Kuba Piecuch <jpiecuch@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/sched/ext.c | 44 ++++++++++++++++++++++++++++----------------
- 1 file changed, 28 insertions(+), 16 deletions(-)
+ kernel/sched/ext.c | 36 ++++++++++++++++++++----------------
+ 1 file changed, 20 insertions(+), 16 deletions(-)
 
 diff --git a/kernel/sched/ext.c b/kernel/sched/ext.c
-index 5856ae05d7322..1e4cbe9d82ad7 100644
+index 1e4cbe9d82ad7..031fa419ce4ba 100644
 --- a/kernel/sched/ext.c
 +++ b/kernel/sched/ext.c
-@@ -261,10 +261,19 @@ static inline void update_locked_rq(struct rq *rq)
+@@ -261,6 +261,18 @@ static inline void update_locked_rq(struct rq *rq)
  	__this_cpu_write(scx_locked_rq_state, rq);
  }
  
--#define SCX_CALL_OP(sch, mask, op, rq, args...)					\
-+/*
-+ * SCX ops can nest (e.g. ops.core_sched_before() via sched_core_enqueue()
-+ * during ops.dispatch()) - the inner call must not clobber the outer's
-+ * scx_locked_rq_state. Save it on entry, restore on exit.
-+ */
-+#define SCX_CALL_OP(sch, mask, op, locked_rq, args...)				\
- do {										\
--	if (rq)									\
--		update_locked_rq(rq);						\
-+	struct rq *__prev_locked_rq;						\
-+										\
-+	if (locked_rq) {							\
-+		__prev_locked_rq = scx_locked_rq();				\
-+		update_locked_rq(locked_rq);					\
-+	}									\
- 	if (mask) {								\
- 		scx_kf_allow(mask);						\
- 		(sch)->ops.op(args);						\
-@@ -272,16 +281,19 @@ do {										\
- 	} else {								\
- 		(sch)->ops.op(args);						\
- 	}									\
--	if (rq)									\
--		update_locked_rq(NULL);						\
-+	if (locked_rq)								\
-+		update_locked_rq(__prev_locked_rq);				\
- } while (0)
++static void switch_rq_lock(struct rq *from, struct rq *to)
++{
++	bool tracked = scx_locked_rq() == from;
++
++	if (tracked)
++		update_locked_rq(NULL);
++	raw_spin_rq_unlock(from);
++	raw_spin_rq_lock(to);
++	if (tracked)
++		update_locked_rq(to);
++}
++
+ /*
+  * SCX ops can nest (e.g. ops.core_sched_before() via sched_core_enqueue()
+  * during ops.dispatch()) - the inner call must not clobber the outer's
+@@ -1610,8 +1622,7 @@ static void move_remote_task_to_local_dsq(struct task_struct *p, u64 enq_flags,
+ 	set_task_cpu(p, cpu_of(dst_rq));
+ 	p->scx.sticky_cpu = cpu_of(dst_rq);
  
--#define SCX_CALL_OP_RET(sch, mask, op, rq, args...)				\
-+#define SCX_CALL_OP_RET(sch, mask, op, locked_rq, args...)			\
- ({										\
-+	struct rq *__prev_locked_rq;						\
- 	__typeof__((sch)->ops.op(args)) __ret;					\
- 										\
--	if (rq)									\
--		update_locked_rq(rq);						\
-+	if (locked_rq) {							\
-+		__prev_locked_rq = scx_locked_rq();				\
-+		update_locked_rq(locked_rq);					\
-+	}									\
- 	if (mask) {								\
- 		scx_kf_allow(mask);						\
- 		__ret = (sch)->ops.op(args);					\
-@@ -289,8 +301,8 @@ do {										\
- 	} else {								\
- 		__ret = (sch)->ops.op(args);					\
- 	}									\
--	if (rq)									\
--		update_locked_rq(NULL);						\
-+	if (locked_rq)								\
-+		update_locked_rq(__prev_locked_rq);				\
- 	__ret;									\
- })
+-	raw_spin_rq_unlock(src_rq);
+-	raw_spin_rq_lock(dst_rq);
++	switch_rq_lock(src_rq, dst_rq);
  
-@@ -305,31 +317,31 @@ do {										\
-  * scx_kf_allowed_on_arg_tasks() to test whether the invocation is allowed on
-  * the specific task.
-  */
--#define SCX_CALL_OP_TASK(sch, mask, op, rq, task, args...)			\
-+#define SCX_CALL_OP_TASK(sch, mask, op, locked_rq, task, args...)		\
- do {										\
- 	BUILD_BUG_ON((mask) & ~__SCX_KF_TERMINAL);				\
- 	current->scx.kf_tasks[0] = task;					\
--	SCX_CALL_OP((sch), mask, op, rq, task, ##args);				\
-+	SCX_CALL_OP((sch), mask, op, locked_rq, task, ##args);			\
- 	current->scx.kf_tasks[0] = NULL;					\
- } while (0)
+ 	/*
+ 	 * We want to pass scx-specific enq_flags but activate_task() will
+@@ -1967,9 +1978,8 @@ static void dispatch_to_local_dsq(struct scx_sched *sch, struct rq *rq,
  
--#define SCX_CALL_OP_TASK_RET(sch, mask, op, rq, task, args...)			\
-+#define SCX_CALL_OP_TASK_RET(sch, mask, op, locked_rq, task, args...)		\
- ({										\
- 	__typeof__((sch)->ops.op(task, ##args)) __ret;				\
- 	BUILD_BUG_ON((mask) & ~__SCX_KF_TERMINAL);				\
- 	current->scx.kf_tasks[0] = task;					\
--	__ret = SCX_CALL_OP_RET((sch), mask, op, rq, task, ##args);		\
-+	__ret = SCX_CALL_OP_RET((sch), mask, op, locked_rq, task, ##args);	\
- 	current->scx.kf_tasks[0] = NULL;					\
- 	__ret;									\
- })
+ 	/* switch to @src_rq lock */
+ 	if (locked_rq != src_rq) {
+-		raw_spin_rq_unlock(locked_rq);
++		switch_rq_lock(locked_rq, src_rq);
+ 		locked_rq = src_rq;
+-		raw_spin_rq_lock(src_rq);
+ 	}
  
--#define SCX_CALL_OP_2TASKS_RET(sch, mask, op, rq, task0, task1, args...)	\
-+#define SCX_CALL_OP_2TASKS_RET(sch, mask, op, locked_rq, task0, task1, args...)	\
- ({										\
- 	__typeof__((sch)->ops.op(task0, task1, ##args)) __ret;			\
- 	BUILD_BUG_ON((mask) & ~__SCX_KF_TERMINAL);				\
- 	current->scx.kf_tasks[0] = task0;					\
- 	current->scx.kf_tasks[1] = task1;					\
--	__ret = SCX_CALL_OP_RET((sch), mask, op, rq, task0, task1, ##args);	\
-+	__ret = SCX_CALL_OP_RET((sch), mask, op, locked_rq, task0, task1, ##args); \
- 	current->scx.kf_tasks[0] = NULL;					\
- 	current->scx.kf_tasks[1] = NULL;					\
- 	__ret;									\
+ 	/* task_rq couldn't have changed if we're still the holding cpu */
+@@ -1997,10 +2007,8 @@ static void dispatch_to_local_dsq(struct scx_sched *sch, struct rq *rq,
+ 	}
+ 
+ 	/* switch back to @rq lock */
+-	if (locked_rq != rq) {
+-		raw_spin_rq_unlock(locked_rq);
+-		raw_spin_rq_lock(rq);
+-	}
++	if (locked_rq != rq)
++		switch_rq_lock(locked_rq, rq);
+ }
+ 
+ /**
+@@ -5841,10 +5849,8 @@ static bool scx_dsq_move(struct bpf_iter_scx_dsq_kern *kit,
+ 	in_balance = this_rq->scx.flags & SCX_RQ_IN_BALANCE;
+ 
+ 	if (in_balance) {
+-		if (this_rq != src_rq) {
+-			raw_spin_rq_unlock(this_rq);
+-			raw_spin_rq_lock(src_rq);
+-		}
++		if (this_rq != src_rq)
++			switch_rq_lock(this_rq, src_rq);
+ 	} else {
+ 		raw_spin_rq_lock(src_rq);
+ 	}
+@@ -5889,10 +5895,8 @@ static bool scx_dsq_move(struct bpf_iter_scx_dsq_kern *kit,
+ 	dispatched = true;
+ out:
+ 	if (in_balance) {
+-		if (this_rq != locked_rq) {
+-			raw_spin_rq_unlock(locked_rq);
+-			raw_spin_rq_lock(this_rq);
+-		}
++		if (this_rq != locked_rq)
++			switch_rq_lock(locked_rq, this_rq);
+ 	} else {
+ 		raw_spin_rq_unlock_irqrestore(locked_rq, flags);
+ 	}
 -- 
 2.53.0
 
