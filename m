@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910893;
-	b=3mIAJnizFL/87Lz0nkcu1Dv7e8F+RTE5JP+/gUMF1Opyt5L9Qv7CIncZzVrYx6hqF2En
-	 xTxycva4ZQ1wPHystreV6Z35jw9nCmVXzY2CMfI+LB+yVbLE+iyWHqCnBwWOjmKx1dwR1
-	 4pu2b1r5KH/Ivr+PrLQivmyriB4Vylz0j6uioRBwlK8fgk7ALlWF2s+5DMap8qBdRuG3U
-	 jUislR2ah4oeONfcpB4b/6H1ui+zTOwCerrR6T4stfScrxXqoSHUCun/xfjasc3Tt9Z+Q
-	 Vqofkl44Az3gBxnS4EaaZKaqmIemd1Tw0+dEhxpymrpvCdbeEu6S52rEdmAeuSJS+Ag==
+	t=1796910896;
+	b=Yv5hSO3CdUJDNZ6nUf8qkSSmt8y4JBdJ3p5bkqITBqC6GeaiV6hUhl7pV7KAaLLfwRI9
+	 NLFpOxe+Btpa060VV+XWxWHER9NxPtvm8ViPEj/K/kpT6rWdINnT6hmtO3oSNDbCYuHiP
+	 gZGFA93FU/z1hFoi504R+cEZ0Cl9uH5CWeOJyr43zWqV3wG2MyvYNhfhhjcWSIfBON2En
+	 sDM6NGqJYSu3WaF7D6Ujl+p7v76TicediDqXzFrFSeTeP0nKp1ne4waSgjDxcpd/VW0Xx
+	 oopXUh1riPfw/ORf/okWdpKejaDJ0mhfuiyuFoz1KP6XehMe/YLP+dtottnZbYZJNug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910893;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910896;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=OL5OnQ4GrUZKzUmo9k08285LtXpzg0H1L5KcMaTiX7A=;
-	b=n3JkJ+Pg/AUOIm2373B9TYkx8BEI7TEegYJHFjqpQ4x1xbm6K8elCyUUDQyRvgHyYx0V
-	 J+omifiwBANshK80DVautHEkXLhPQS2nrQuHjdOvdRMSJArsdEFhvV9syTKEpmGlopBAa
-	 n+an+epSLXkT1+Fe2GT2MJTh6Q8+ezbs9JIu7oORoFyjyk5sbAxF259p4LapnYzvAUU7w
-	 KDrlr+8BME0jwwCn1+JyzTQqaVLGMi2PbldWlOp4bZsdP1dmZ87zGEutPXV+IkTvIDXl2
-	 TAAI6U65EWCSa7UyxH/DCAtkMPv9E4pG7VjDDA1l1/M09ufj8GaowSxa4Dyw4J//6Rw==
+	bh=6bqEyiQFOOakt4g34MaB4yqQ/NTxtnBCEzSY+PFbK/0=;
+	b=bDVLeRhzuy93c2qpkJCNss3GA2aRlLxAHMVdzo9IMwJSACaUOPKIGWpqrhJ6qadDSS+Z
+	 aGEjQCW/2VqkxgojdnGVrH+RgffOTV4KYma11n72DIGHxQa3JEiGJRrehNBUwDbm1ocVv
+	 aXzmgU3rZxNi0fSDSDcJgnbC2lrbYXIs7sUAOJ0WmSbxHMSoWYCvK8k0+l+h9xDXW2wzx
+	 dnmjok7PVc513zNREqro8asGvoqlJvqey4IcWkPIIP8BzQKUut2KEJAvwjySDie/ede1I
+	 XwokYp245NliPqhCh9o4I/M2lmkeV+M3ezED3IRDomMmL+UTbxTUJSy6j4rbWIe9XNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KoIpF7NW;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Yg+u1R1o;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A3F4606A31D;
-	Thu, 10 Dec 2026 13:54:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02232606A31D;
+	Thu, 10 Dec 2026 13:54:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KoIpF7NW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C5EC1F00936;
-	Thu, 10 Dec 2026 13:54:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Yg+u1R1o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5570D1F0092B;
+	Thu, 10 Dec 2026 13:54:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910893;
-	bh=OL5OnQ4GrUZKzUmo9k08285LtXpzg0H1L5KcMaTiX7A=;
+	s=korg; t=1796910895;
+	bh=6bqEyiQFOOakt4g34MaB4yqQ/NTxtnBCEzSY+PFbK/0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KoIpF7NWCtQfGcD2psHgNMZQQbVigameo4BmIEf3Zoy5SU3OyHvRXvT/tBaFtMef2
-	 BywvRXMFfdy4UbyKPClF09KnCRz/aQH0s3U4eoGdVRngBuV+uIPzgNCXc8GD8957EM
-	 y4TpmQ+aufI+bXUPzFcpSPELdsrFDLfHfjsoiOak=
+	b=Yg+u1R1oDmJkHusKW3oiPoDf1dD/e1vxYyeSlCvjyU83qIV7ParVVMESerq7069uP
+	 7n5jA/3LQ01B19CyO+t/4MGxEYdj/57N9VfvTjuBuaX5QuHJ7aUZ/JfoNXSbFbMcow
+	 sBFGWExw0izyokG8GW3Pva668pin8hlVCsxZvAXY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Daehyeon Ko <4ncienth@gmail.com>,
 	Florian Westphal <fw@strlen.de>,
 	Pablo Neira Ayuso <pablo@netfilter.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 273/509] netfilter: conntrack: limit master chain depth
-Date: Thu, 10 Dec 2026 14:37:00 +0100
-Message-ID: <20261210134030.591230425@linuxfoundation.org>
+	Sasha Levin <sashal@kernel.org>,
+	Dominik Shaim Ulrich <info@openservis.cz>
+Subject: [PATCH 7.3 274/509] netfilter: synproxy: fix double tsoff application in server ACK TSecr
+Date: Thu, 10 Dec 2026 14:37:01 +0100
+Message-ID: <20261210134030.616307881@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -71,179 +71,98 @@ Content-Transfer-Encoding: 8bit
 
 From: Florian Westphal <fw@strlen.de>
 
-[ Upstream commit fe32ee624fcc48f85bd798e37929ad110216ca71 ]
+[ Upstream commit 3b09b4aa5f5464748d1e6ff354cfe4c8296c223b ]
 
-A conntrack can point to a master conntrack, which itself may point to
-another master, and so on.  There is currently no bound on how deep this
-chain can grow.
+When SYNPROXY is active with timestamp options enabled, the handshake ACK
+sent to the backend carries a TSecr that is off by synproxy->tsoff.
 
-Force a max depth in nf_ct_expect_alloc(): walk the master chain and
-reject expectation allocation if it would exceed 8 levels of nesting.
+The code swaps tsval and tsecr before calling synproxy_send_server_ack().
+The ACK is built with the correct TSecr (the server's TSval), but it
+re-enters ipv4_synproxy_hook() on its way out, where
+synproxy_tstamp_adjust() adds tsoff to TSecr a second time.
 
-For too long chains, ctnetlink returns -ENOMEM when creating long master
-chains through expectations, this is misleading but adding ERR_PTR()
-would make this fix larger at this stage, this can be revisited later on
-if there is a use-case, but such scenario is unlikely in production.
+Since commit 3ba075278c11 ("tcp: be less liberal in TSEcr received while in
+SYN_RECV state") Linux TCP performs stricter validation and such backends
+will drops the ACK. This will delay connection establishment until the
+server SYN-ACK retransmit, which may take a few seconds.
 
-Add ctnetlink_find_get_master which validates the new maximum levels of
-nesting as well, ctnetlink create now returns -EMLINK in this case.
+Replace the swap() by explicit initialisation of tsval/tsecr for both
+the server and client ACKs.  Build the server ACK with TSecr
+pre-compensated (server TSval - tsoff), so that the adjustment on
+re-entry yields the server's actual TSval.
 
-This prevents unbounded ct->master->master->... chains.
-
-This also restricts the number of call forward/redirects that h323 and sip
-helpers will follow.
-
-Fixes: c1d10adb4a52 ("[NETFILTER]: Add ctnetlink port for nf_conntrack")
-Reported-by: Daehyeon Ko <4ncienth@gmail.com>
+Fixes: 48b1de4c110a ("netfilter: add SYNPROXY core/target")
+Reported-and-tested-by: Dominik Shaim Ulrich <info@openservis.cz>
+Closes: https://lore.kernel.org/netfilter-devel/CAFvzkdAXBNAWcHFNo6akAo63Wd8B_jvhkt=AEmuLR9fgPBEfGg@mail.gmail.com/
 Signed-off-by: Florian Westphal <fw@strlen.de>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/net/netfilter/nf_conntrack_helper.h | 15 +++++++++
- net/netfilter/nf_conntrack_expect.c         | 15 +++++++--
- net/netfilter/nf_conntrack_netlink.c        | 36 +++++++++++++++------
- 3 files changed, 53 insertions(+), 13 deletions(-)
+ net/netfilter/nf_synproxy_core.c | 20 ++++++++++++++++----
+ 1 file changed, 16 insertions(+), 4 deletions(-)
 
-diff --git a/include/net/netfilter/nf_conntrack_helper.h b/include/net/netfilter/nf_conntrack_helper.h
-index 335b8c43694f8..53a8eda848dc1 100644
---- a/include/net/netfilter/nf_conntrack_helper.h
-+++ b/include/net/netfilter/nf_conntrack_helper.h
-@@ -29,6 +29,8 @@ enum nf_ct_helper_flags {
+diff --git a/net/netfilter/nf_synproxy_core.c b/net/netfilter/nf_synproxy_core.c
+index 695c08705ae1c..556e493169d4a 100644
+--- a/net/netfilter/nf_synproxy_core.c
++++ b/net/netfilter/nf_synproxy_core.c
+@@ -661,6 +661,7 @@ ipv4_synproxy_hook(void *priv, struct sk_buff *skb,
+ 	const struct ip_ct_tcp *state;
+ 	struct tcphdr *th, _th;
+ 	unsigned int thoff;
++	u32 tsval, tsecr;
  
- #define NF_CT_HELPER_NAME_LEN	16
+ 	ct = nf_ct_get(skb, &ctinfo);
+ 	if (!ct)
+@@ -742,13 +743,18 @@ ipv4_synproxy_hook(void *priv, struct sk_buff *skb,
+ 				  NF_SYNPROXY_OPT_WSCALE |
+ 				  NF_SYNPROXY_OPT_SACK_PERM);
  
-+#define NF_CT_MAX_EXPECT_CHAIN_LEN	8
+-		swap(opts.tsval, opts.tsecr);
++		tsval = opts.tsval;
++		tsecr = opts.tsecr;
 +
- /* Must be kept in sync with the classes defined by helpers */
- #define NF_CT_MAX_EXPECT_CLASSES	4
++		opts.tsval = tsecr;
++		opts.tsecr = tsval - synproxy->tsoff;
+ 		synproxy_send_server_ack(net, state, skb, th, &opts);
  
-@@ -159,6 +161,19 @@ static inline void nf_ct_help_put(const struct nf_conn *ct)
- 		kfree_rcu(helper, rcu);
- }
+ 		nf_ct_seqadj_init(ct, ctinfo, synproxy->isn - ntohl(th->seq));
+ 		nf_conntrack_event_cache(IPCT_SEQADJ, ct);
  
-+static inline bool nf_ct_master_acceptable(const struct nf_conn *m)
-+{
-+	unsigned int depth = 0;
+-		swap(opts.tsval, opts.tsecr);
++		opts.tsecr = tsecr;
++		opts.tsval = tsval;
+ 		synproxy_send_client_ack(net, skb, th, &opts);
+ 
+ 		consume_skb(skb);
+@@ -1093,6 +1099,7 @@ ipv6_synproxy_hook(void *priv, struct sk_buff *skb,
+ 	struct synproxy_options opts = {};
+ 	const struct ip_ct_tcp *state;
+ 	struct tcphdr *th, _th;
++	u32 tsval, tsecr;
+ 	__be16 frag_off;
+ 	u8 nexthdr;
+ 	int thoff;
+@@ -1181,13 +1188,18 @@ ipv6_synproxy_hook(void *priv, struct sk_buff *skb,
+ 				  NF_SYNPROXY_OPT_WSCALE |
+ 				  NF_SYNPROXY_OPT_SACK_PERM);
+ 
+-		swap(opts.tsval, opts.tsecr);
++		tsval = opts.tsval;
++		tsecr = opts.tsecr;
 +
-+	while (m->master) {
-+		if (++depth >= NF_CT_MAX_EXPECT_CHAIN_LEN)
-+			return false;
-+		m = m->master;
-+	}
-+
-+	return true;
-+}
-+
- int nf_conntrack_helper_init(void);
- void nf_conntrack_helper_fini(void);
++		opts.tsval = tsecr;
++		opts.tsecr = tsval - synproxy->tsoff;
+ 		synproxy_send_server_ack_ipv6(net, state, skb, th, &opts);
  
-diff --git a/net/netfilter/nf_conntrack_expect.c b/net/netfilter/nf_conntrack_expect.c
-index 06242c86e1dc8..62e434cd57c9f 100644
---- a/net/netfilter/nf_conntrack_expect.c
-+++ b/net/netfilter/nf_conntrack_expect.c
-@@ -299,13 +299,22 @@ void nf_ct_unexpect_related(struct nf_conntrack_expect *exp)
- }
- EXPORT_SYMBOL_GPL(nf_ct_unexpect_related);
+ 		nf_ct_seqadj_init(ct, ctinfo, synproxy->isn - ntohl(th->seq));
+ 		nf_conntrack_event_cache(IPCT_SEQADJ, ct);
  
--/* We don't increase the master conntrack refcount for non-fulfilled
-- * conntracks. During the conntrack destruction, the expectations are
-- * always killed before the conntrack itself */
-+/**
-+ * nf_ct_expect_alloc - allocate a new conntrack expectation
-+ * @me: The conntrack to be used as master.
-+ *
-+ * The master conntrack refcount is not incremented; expectations
-+ * are always killed before the master conntrack is destroyed.
-+ *
-+ * Return: a new expectation on success or NULL on failure.
-+ */
- struct nf_conntrack_expect *nf_ct_expect_alloc(struct nf_conn *me)
- {
- 	struct nf_conntrack_expect *new;
+-		swap(opts.tsval, opts.tsecr);
++		opts.tsecr = tsecr;
++		opts.tsval = tsval;
+ 		synproxy_send_client_ack_ipv6(net, skb, th, &opts);
  
-+	if (!nf_ct_master_acceptable(me))
-+		return NULL;
-+
- 	new = kmem_cache_zalloc(nf_ct_expect_cachep, GFP_ATOMIC);
- 	if (!new)
- 		return NULL;
-diff --git a/net/netfilter/nf_conntrack_netlink.c b/net/netfilter/nf_conntrack_netlink.c
-index e8477f792c957..894fd6e34a380 100644
---- a/net/netfilter/nf_conntrack_netlink.c
-+++ b/net/netfilter/nf_conntrack_netlink.c
-@@ -2220,6 +2220,26 @@ ctnetlink_change_conntrack(struct nf_conn *ct,
- 	return 0;
- }
- 
-+static struct nf_conn *
-+ctnetlink_find_get_master(struct net *net, const struct nf_conntrack_zone *zone,
-+			  const struct nf_conntrack_tuple *tuple)
-+{
-+	struct nf_conntrack_tuple_hash *master_h;
-+	struct nf_conn *master_ct;
-+
-+	master_h = nf_conntrack_find_get(net, zone, tuple);
-+	if (!master_h)
-+		return ERR_PTR(-ENOENT);
-+
-+	master_ct = nf_ct_tuplehash_to_ctrack(master_h);
-+	if (!nf_ct_master_acceptable(master_ct)) {
-+		nf_ct_put(master_ct);
-+		return ERR_PTR(-EMLINK);
-+	}
-+
-+	return master_ct;
-+}
-+
- static struct nf_conn *
- ctnetlink_create_conntrack(struct net *net,
- 			   const struct nf_conntrack_zone *zone,
-@@ -2345,7 +2365,6 @@ ctnetlink_create_conntrack(struct net *net,
- 	/* setup master conntrack: this is a confirmed expectation */
- 	if (cda[CTA_TUPLE_MASTER]) {
- 		struct nf_conntrack_tuple master;
--		struct nf_conntrack_tuple_hash *master_h;
- 		struct nf_conn *master_ct;
- 
- 		err = ctnetlink_parse_tuple(cda, &master, CTA_TUPLE_MASTER,
-@@ -2353,12 +2372,11 @@ ctnetlink_create_conntrack(struct net *net,
- 		if (err < 0)
- 			goto err2;
- 
--		master_h = nf_conntrack_find_get(net, zone, &master);
--		if (master_h == NULL) {
--			err = -ENOENT;
-+		master_ct = ctnetlink_find_get_master(net, zone, &master);
-+		if (IS_ERR(master_ct)) {
-+			err = PTR_ERR(master_ct);
- 			goto err2;
- 		}
--		master_ct = nf_ct_tuplehash_to_ctrack(master_h);
- 		__set_bit(IPS_EXPECTED_BIT, &ct->status);
- 		ct->master = master_ct;
- 	}
-@@ -3602,7 +3620,6 @@ ctnetlink_create_expect(struct net *net,
- 			u_int8_t u3, u32 portid, int report)
- {
- 	struct nf_conntrack_tuple tuple, mask, master_tuple;
--	struct nf_conntrack_tuple_hash *h = NULL;
- 	struct nf_conntrack_expect *exp;
- 	struct nf_conn *ct;
- 	int err;
-@@ -3622,10 +3639,9 @@ ctnetlink_create_expect(struct net *net,
- 		return err;
- 
- 	/* Look for master conntrack of this expectation */
--	h = nf_conntrack_find_get(net, zone, &master_tuple);
--	if (!h)
--		return -ENOENT;
--	ct = nf_ct_tuplehash_to_ctrack(h);
-+	ct = ctnetlink_find_get_master(net, zone, &master_tuple);
-+	if (IS_ERR(ct))
-+		return PTR_ERR(ct);
- 
- 	rcu_read_lock();
- 	exp = ctnetlink_alloc_expect(cda, ct, NULL, &tuple, &mask);
+ 		consume_skb(skb);
 -- 
 2.53.0
 
