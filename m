@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913327;
-	b=zRWHljRBwY9qOhaW7/Ri50EOLsIfDU4lQsj6WBWCIGiTcZQqhqDtpDngBQ1lhCBwGeOW
-	 s43VEBUDwo187z1ZlLABDDAcalHDtyn5g3KP1gaeF9aIWgAoN2w71GDtHhPoir6N1bu0T
-	 EZRwYCaQN9k3646dia1tr8fGsEaIvIqT9WMwa/lg0nLdi3il4x4gpCw9H6s2Ss5K66C3l
-	 zF4J9fhZDly0ArlBZTO9LQcmVd0cqpO/2xDFl1qQ7kVmDFsAJo5OcDudKz8DB0OIIIVbb
-	 B8SHvxVClbzIXR6o2AK95fRvz2DcfHO0O9SfF59sHUUPI4fJ/UsIUsjaYYSCewLflmA==
+	t=1796913330;
+	b=cc31+tASKix2dab592CqVD8yRx7Vvzev1TxWI4R1li9zkgcRnrFQKrzga8kKhcGtqL2I
+	 e3idmzmgjbQAzEXFMZ78yc55Zb6jakm3uzGVIYh1XDHkuEboZZcSFARNpWmYmTf1XhxOF
+	 /0YX7XJ030W/oWTenmhopzn1gM9TDsVVQZwt/+ecNUt4jGRE/1uqgeNqXg+97yAVSQjuR
+	 rCLjTsQuOnvgmn1teEhi9Ed4sYLLiY6JGsHBbyDie9gz1xV9KtPo+G/GIq5QgHQKeYfh/
+	 R6rjeBqbbsa7VRG+HvoHsCc56qmzXWNx2rhAr3v+DULLdnx+nat6sNsvbw9Sn+MC8Qg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913327;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913330;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=wvXTaPqx6e+TKVY8Cy0N134xl0zto2DDrQlGKZyRMBU=;
-	b=ReiKxaZ0vZTCWI2kfJ//e+Uf+vPZ4rJcpjVCgrjxpKzbXjlFvA99c0CDpOJ49kpqMoBf
-	 Dclc3lgoGFbaAxD+wQxvyl97SEzmrAMXYqCckq82ucBvgzhRfkoNMOcuv1GDxdLI5phhE
-	 35rzizJEffx78Mf7Iv+cmWUSGkXRtMDf3ke6dfm4HAbFzzkTpxBr8MQWjKzw7g4O2PtXK
-	 dKu7j7E+X5FEaEjDwzkSq7R5ru7pqyLPN0c1v/uyji3329Ra7wKLmnt9rLyMyOX6n3xMi
-	 Yjsuy7srpLDchjLw13zC1ItupYfSLgQaG5w3EWZgmY20LNHXd8bCgIu3lfX6vNp6mdw==
+	bh=L3OTC+IlHw0d/Ow2D35sLHprfm7gby/KLODjPrV+0Hk=;
+	b=urI7nNTMsHIR29e/f1VRY+i6aOTRDmKFljVKLUgVxuUC7i1bJ5GtjsKxqqLR5+dfQ4p4
+	 znBk5L529G4TBZ4RjhCbgW/uYW2gLzq/Z3H/+hq2QkjfWfI2l6vAz+uO06qTfzdMyxE9D
+	 qTNj1IrqQqvL9oHqkUV/TJWdUBPWtSSEDSeCvBUId+RHmOVD7zuQg2lI+I5QLFSoA2pI4
+	 08TgiyYW9W6QHs7t1etVLYC56B95XCCI2mJ1HeTwirKqITlVoTM09k9sxgaZVPkG8pUpu
+	 SABTgbI36PlIkpmRCydjDQFCYBsRexBWtphWleKPG5jG4/wrRy4DlwFvhYYXVSk+n0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jLCjxgIY;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=q9CtfEOF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8CB1606A31D;
-	Thu, 10 Dec 2026 14:35:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1495606A31A;
+	Thu, 10 Dec 2026 14:35:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jLCjxgIY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F4831F0092B;
-	Thu, 10 Dec 2026 14:35:26 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=q9CtfEOF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E16F81F00936;
+	Thu, 10 Dec 2026 14:35:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913327;
-	bh=wvXTaPqx6e+TKVY8Cy0N134xl0zto2DDrQlGKZyRMBU=;
+	s=korg; t=1796913330;
+	bh=L3OTC+IlHw0d/Ow2D35sLHprfm7gby/KLODjPrV+0Hk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jLCjxgIY5dJeOM8keUqhD8EyGnyzf5v1XJdEKAzV3leXxqecGw0tIIR3GE7GKsBk4
-	 zaSFFIhN0BWBdQZU9hUrUnb0tGqTJJT0MUU2BNacVn3GJL52M/8GBzcjK8OYz1JQp8
-	 DcUCOKj0Gh6lSKYRz2ftEe5E98A/ZWV/bfV/zqSk=
+	b=q9CtfEOFTaF8QyIYPrIHspAo3RagD+Cyk9oRik7k4vaC8ubF6rVDgsMnG93XIQo36
+	 W9bfBuwwTKameVvfVI0MuJR9O83uEYeUlsku81gvAmf5I/Pi4lzVV8exI2dNlAnuE1
+	 kQfFSdK/lSFp4LWw68sEw+T+AFqv1ShC0jDc7WPQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -46,9 +46,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Eric Dumazet <edumazet@google.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 457/588] net/mlx4: Remove jumbo_remove step from TX path
-Date: Thu, 10 Dec 2026 14:38:49 +0100
-Message-ID: <20261210134043.542473779@linuxfoundation.org>
+Subject: [PATCH 6.18 458/588] ice: Remove jumbo_remove step from TX path
+Date: Thu, 10 Dec 2026 14:38:50 +0100
+Message-ID: <20261210134043.567567855@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -72,127 +72,36 @@ Content-Transfer-Encoding: 8bit
 
 From: Alice Mikityanska <alice@isovalent.com>
 
-[ Upstream commit 94379a588037de77b823c325d8848d3be7d801f6 ]
+[ Upstream commit 8b76102c5e00d1f090e0c31d17b060c76d8fa859 ]
 
 Now that the kernel doesn't insert HBH for BIG TCP IPv6 packets, remove
-unnecessary steps from the mlx4 TX path, that used to check and remove
+unnecessary steps from the ice TX path, that used to check and remove
 HBH.
 
 Signed-off-by: Alice Mikityanska <alice@isovalent.com>
 Acked-by: Paolo Abeni <pabeni@redhat.com>
 Reviewed-by: Eric Dumazet <edumazet@google.com>
-Link: https://patch.msgid.link/20260205133925.526371-7-alice.kernel@fastmail.im
+Link: https://patch.msgid.link/20260205133925.526371-8-alice.kernel@fastmail.im
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/mellanox/mlx4/en_tx.c | 42 +++++-----------------
- 1 file changed, 8 insertions(+), 34 deletions(-)
+ drivers/net/ethernet/intel/ice/ice_txrx.c | 3 ---
+ 1 file changed, 3 deletions(-)
 
-diff --git a/drivers/net/ethernet/mellanox/mlx4/en_tx.c b/drivers/net/ethernet/mellanox/mlx4/en_tx.c
-index 87f35bcbeff8f..c5d564e5a5814 100644
---- a/drivers/net/ethernet/mellanox/mlx4/en_tx.c
-+++ b/drivers/net/ethernet/mellanox/mlx4/en_tx.c
-@@ -636,28 +636,20 @@ static int get_real_size(const struct sk_buff *skb,
- 			 struct net_device *dev,
- 			 int *lso_header_size,
- 			 bool *inline_ok,
--			 void **pfrag,
--			 int *hopbyhop)
-+			 void **pfrag)
- {
- 	struct mlx4_en_priv *priv = netdev_priv(dev);
- 	int real_size;
+diff --git a/drivers/net/ethernet/intel/ice/ice_txrx.c b/drivers/net/ethernet/intel/ice/ice_txrx.c
+index 9752d61a0a5f1..6126db9351c0b 100644
+--- a/drivers/net/ethernet/intel/ice/ice_txrx.c
++++ b/drivers/net/ethernet/intel/ice/ice_txrx.c
+@@ -2115,9 +2115,6 @@ ice_xmit_frame_ring(struct sk_buff *skb, struct ice_tx_ring *tx_ring)
+ 	/* record the location of the first descriptor for this packet */
+ 	first = &tx_ring->tx_buf[tx_ring->next_to_use];
  
- 	if (shinfo->gso_size) {
- 		*inline_ok = false;
--		*hopbyhop = 0;
- 		if (skb->encapsulation) {
- 			*lso_header_size = skb_inner_tcp_all_headers(skb);
- 		} else {
--			/* Detects large IPV6 TCP packets and prepares for removal of
--			 * HBH header that has been pushed by ip6_xmit(),
--			 * mainly so that tcpdump can dissect them.
--			 */
--			if (ipv6_has_hopopt_jumbo(skb))
--				*hopbyhop = sizeof(struct hop_jumbo_hdr);
- 			*lso_header_size = skb_tcp_all_headers(skb);
- 		}
- 		real_size = CTRL_SIZE + shinfo->nr_frags * DS_SIZE +
--			ALIGN(*lso_header_size - *hopbyhop + 4, DS_SIZE);
-+			ALIGN(*lso_header_size + 4, DS_SIZE);
- 		if (unlikely(*lso_header_size != skb_headlen(skb))) {
- 			/* We add a segment for the skb linear buffer only if
- 			 * it contains data */
-@@ -884,7 +876,6 @@ netdev_tx_t mlx4_en_xmit(struct sk_buff *skb, struct net_device *dev)
- 	int desc_size;
- 	int real_size;
- 	u32 index, bf_index;
--	struct ipv6hdr *h6;
- 	__be32 op_own;
- 	int lso_header_size;
- 	void *fragptr = NULL;
-@@ -893,7 +884,6 @@ netdev_tx_t mlx4_en_xmit(struct sk_buff *skb, struct net_device *dev)
- 	bool stop_queue;
- 	bool inline_ok;
- 	u8 data_offset;
--	int hopbyhop;
- 	bool bf_ok;
- 
- 	tx_ind = skb_get_queue_mapping(skb);
-@@ -903,7 +893,7 @@ netdev_tx_t mlx4_en_xmit(struct sk_buff *skb, struct net_device *dev)
- 		goto tx_drop;
- 
- 	real_size = get_real_size(skb, shinfo, dev, &lso_header_size,
--				  &inline_ok, &fragptr, &hopbyhop);
-+				  &inline_ok, &fragptr);
- 	if (unlikely(!real_size))
- 		goto tx_drop_count;
- 
-@@ -956,7 +946,7 @@ netdev_tx_t mlx4_en_xmit(struct sk_buff *skb, struct net_device *dev)
- 		data = &tx_desc->data;
- 		data_offset = offsetof(struct mlx4_en_tx_desc, data);
- 	} else {
--		int lso_align = ALIGN(lso_header_size - hopbyhop + 4, DS_SIZE);
-+		int lso_align = ALIGN(lso_header_size + 4, DS_SIZE);
- 
- 		data = (void *)&tx_desc->lso + lso_align;
- 		data_offset = offsetof(struct mlx4_en_tx_desc, lso) + lso_align;
-@@ -1021,31 +1011,15 @@ netdev_tx_t mlx4_en_xmit(struct sk_buff *skb, struct net_device *dev)
- 			((ring->prod & ring->size) ?
- 				cpu_to_be32(MLX4_EN_BIT_DESC_OWN) : 0);
- 
--		lso_header_size -= hopbyhop;
- 		/* Fill in the LSO prefix */
- 		tx_desc->lso.mss_hdr_size = cpu_to_be32(
- 			shinfo->gso_size << 16 | lso_header_size);
- 
-+		/* Copy headers;
-+		 * note that we already verified that it is linear
-+		 */
-+		memcpy(tx_desc->lso.header, skb->data, lso_header_size);
- 
--		if (unlikely(hopbyhop)) {
--			/* remove the HBH header.
--			 * Layout: [Ethernet header][IPv6 header][HBH][TCP header]
--			 */
--			memcpy(tx_desc->lso.header, skb->data, ETH_HLEN + sizeof(*h6));
--			h6 = (struct ipv6hdr *)((char *)tx_desc->lso.header + ETH_HLEN);
--			h6->nexthdr = IPPROTO_TCP;
--			/* Copy the TCP header after the IPv6 one */
--			memcpy(h6 + 1,
--			       skb->data + ETH_HLEN + sizeof(*h6) +
--					sizeof(struct hop_jumbo_hdr),
--			       tcp_hdrlen(skb));
--			/* Leave ipv6 payload_len set to 0, as LSO v2 specs request. */
--		} else {
--			/* Copy headers;
--			 * note that we already verified that it is linear
--			 */
--			memcpy(tx_desc->lso.header, skb->data, lso_header_size);
--		}
- 		ring->tso_packets++;
- 
- 		i = shinfo->gso_segs;
+-	if (unlikely(ipv6_hopopt_jumbo_remove(skb)))
+-		goto out_drop;
+-
+ 	count = ice_xmit_desc_count(skb);
+ 	if (ice_chk_linearize(skb, count)) {
+ 		if (__skb_linearize(skb))
 -- 
 2.53.0
 
