@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917664;
-	b=L1/MUO3ZxHmHQ63LHQv6CW7OkG7xfupdHXePYOC0VBGUI4yZuZB1n9yFWi6RZwwbLT4B
-	 JTAVb7nzEM36s7nyXcsDhxqwsjJh/pGMhpB0WK77YD1YzmsH8jSBrMNmtfoZNb+Z0kjoU
-	 qOA17OCA2PcvJ218/c2DrDxqZ9h3+TGwLdfcuuScohsm3Qd69ycOpipjvz9InLiD75a1C
-	 QDp/xdfPn4gzNoggWqLEvu16RgnNO483cYek3pE9iCoMBHNYxdcfNXP/hfWVCrF8hXm+M
-	 TnmHtIDJkg0QoBHQXc3yKQYU+i7zNhLvXeb5UanBpjLy1Rb3QK3bFNF89p2CqOa+vvA==
+	t=1796917667;
+	b=z/jyMYxeZF9NT0IvVXbG3CEENMKyTobpuBZ1G46FKuGgrLvsq0yQeBoi8iUCLYAq+ALo
+	 4lFppMoY6SotXf6K7tOEFpRqVJI6jFVe/zTZ8bXwwJJOASTCmfxxcOZKJheMmA7/i08+i
+	 VEWzYOt30QzGv2np1DVaAnWmW6McODsgFRWe1yZhaZBFVCosfh0uH8S1AqxYOl6+4/5hM
+	 dEVZcaajixP2O7ion2nYEUcDsvAVgD0tPIl7w3oJpNu5c6y5v7xZwUD+8JPy5EE1dJhzB
+	 700w0mJVpSEV32TuHtzdJvHtnHbSo5ZX8jMoMMKE7gXCEcYiRfbL7C6rRSn6eLt8I0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917664;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917667;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=BkJ/aVfrdeuODKEkXUfui0S25SkMUj9HGCa9sN+O0l4=;
-	b=01Rni7kLOg7lRnM6FoU42CNtdSSB2gWkmAGEuhuXQcFsaiOWZckrfkjzceFNGrPC2psU
-	 15SCOX886+FbLJVvV27Zkdu1QuXfrThdCo6n9oTjQukf94H0SdavngKVP8rfI+bHrswfM
-	 YTWXLIuDmvxcTtxWqMfppFQOj6h1QmvjM5Rx8hmY/AxG3xRCjhxcw+Kl4FrOSw3niqKnM
-	 RXUCNa9nPYaE+/SwqNC9FTuIP6tQVcfh5qd9ogmWE0RKGMn0/Ecs8pUrUJTDcmZiyCcwJ
-	 eqwJBNIXT2aaljgFhuMi6vrCXA9NJmL2BAKxLAWHMQXgJ5ZZoE/IWYWR2OrvErCJpIA==
+	bh=HjU+xYad9c2LU2sbic6P4fwcX+IwXUfk8rEw46HhVEE=;
+	b=gCsJzVj7oOI7bsYlti4qHdlA5OZF5j1OtuDGJAYTrRYNgY5NxzIqpaRaKw4Ede8zxiHH
+	 x7uyY4frqxJw92cu5gQURpygSzXHH5/9tlPsi9E35YM1UK0aMcny91wc15FH0fGPbhgYX
+	 R9uAnm3Hv0Sdmq9PtZDyhciGwX6EiWv6eUHdn9R/8huhV9Hk2nyluhK4qDVxJfY/7lKto
+	 Fbw9mx900K01TjhoRKqNuVwGmvVJtOyurQ51QOB3ttUCua4BQaghOXWq3h1ObGHu0HwHJ
+	 R7CKBYr05LUsCLfgkyRWV1GRpPgTlA7AqS7+wEHEwPXJuxuXxXiMvy/atgcEgwv9xig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=F2fU2Ovx;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Tt1xJtyr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C32FF606A327;
-	Thu, 10 Dec 2026 15:47:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 866B7606A688;
+	Thu, 10 Dec 2026 15:47:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=F2fU2Ovx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 221BB1F00936;
-	Thu, 10 Dec 2026 15:47:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Tt1xJtyr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD2481F00936;
+	Thu, 10 Dec 2026 15:47:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917664;
-	bh=BkJ/aVfrdeuODKEkXUfui0S25SkMUj9HGCa9sN+O0l4=;
+	s=korg; t=1796917667;
+	bh=HjU+xYad9c2LU2sbic6P4fwcX+IwXUfk8rEw46HhVEE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=F2fU2Ovx1+bVhSTQjX564pnJoloqwV6+0tbbBoKxKEQTlcF7xStXdXyOYDPHZfEOr
-	 Uze4eKaX2VVYJtgwiIMpHI/tyZy/oUjEVEa+m9B5gyFQq0ROw+n/2yeYmGvtm2Idem
-	 rfjFeadI8axDZScQHnB1OPykiMHJANjpyORXOBcs=
+	b=Tt1xJtyr+MFB9PZ+72EI9zreAN6fJtGE/adXcCGHKYX4YEPJENE3F4Rj6+TixfWf/
+	 XuoSKsplJRd0OjnBirr+0IACeHGHO/TF+KhautOwt7IxzZDSgusuoZScHY7K2cjrSD
+	 jaPeF+1MxD4G85ZH4Qee//sTwrUipHFzDT5nfSZU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -45,9 +45,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Filipe Manana <fdmanana@suse.com>,
 	David Sterba <dsterba@suse.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 308/443] btrfs: fiemap: deal with inline extent in fiemap_find_last_extent_offset()
-Date: Thu, 10 Dec 2026 14:38:31 +0100
-Message-ID: <20261210134028.297892783@linuxfoundation.org>
+Subject: [PATCH 6.1 309/443] btrfs: fix double release of space when cloning compressed inline extent
+Date: Thu, 10 Dec 2026 14:38:32 +0100
+Message-ID: <20261210134028.322026464@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -71,40 +71,55 @@ Content-Transfer-Encoding: 8bit
 
 From: Filipe Manana <fdmanana@suse.com>
 
-[ Upstream commit fd573263740371f76cad610cbcc70629b27f6c0c ]
+[ Upstream commit ee020b5f0eb81a86533a16dcaafcee2b97a0f74d ]
 
-In the while loop that finds the first file extent item, counting from the
-end of the file, that is not a hole, we are accessing the disk_bytenr
-field of each file extent item, which is wrong in case we have an item
-that represents an inline extent. In that case the inline data starts at
-the disk_bytenr offset and therefore we are reading user data or in case
-the inline data is less than 8 bytes, we are accessing another region of
-the leaf or even beyond the leaf boundaries in case it's the last item.
+In copy_inline_to_page(), if we fail to decompress the inline extent, we
+jump to the out_unlock label and release the reserved data and metadata
+space with a call to btrfs_delalloc_release_space(). However we leave the
+range in the inode's io_tree marked as delalloc, which was set by
+btrfs_reset_extent_delalloc(), and that means when someone later clears
+the delalloc range, using EXTENT_DO_ACCOUNTING (like
+btrfs_reset_extent_delalloc() does), it will release again the space.
 
-This should be a very rare case, as it implies having an inline extent
-followed by a hole file extent item (the no-holes feature is not used).
+This does not happen for uncompressed inline extents, because after the
+call to btrfs_reset_extent_delalloc() we can't get any other errors.
 
-Fixes: ac3c0d36a2a2 ("btrfs: make fiemap more efficient and accurate reporting extent sharedness")
+Link: https://sashiko.dev/#/bug/linux-52478dd4-bd10-48de-baba-a527b38b64aa
+Fixes: 05a5a7621ce6 ("Btrfs: implement full reflink support for inline extents")
 Reviewed-by: Qu Wenruo <wqu@suse.com>
 Signed-off-by: Filipe Manana <fdmanana@suse.com>
 Signed-off-by: David Sterba <dsterba@suse.com>
-[ sashal: Applied the upstream inline-extent check by hand in extent_io.c, since the fiemap code had not yet been split out into fiemap.c. ]
+[ sashal: Renamed btrfs_clear_extent_bit() to the older clear_extent_bit() helper; the added hunk is otherwise identical to upstream. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/btrfs/extent_io.c | 2 ++
- 1 file changed, 2 insertions(+)
+ fs/btrfs/reflink.c | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
 
-diff --git a/fs/btrfs/extent_io.c b/fs/btrfs/extent_io.c
-index fb649eef94a3d..5050b8e3aa475 100644
---- a/fs/btrfs/extent_io.c
-+++ b/fs/btrfs/extent_io.c
-@@ -3987,6 +3987,8 @@ static int fiemap_find_last_extent_offset(struct btrfs_inode *inode,
- 		leaf = path->nodes[0];
- 		ei = btrfs_item_ptr(leaf, path->slots[0],
- 				    struct btrfs_file_extent_item);
-+		if (btrfs_file_extent_type(leaf, ei) == BTRFS_FILE_EXTENT_INLINE)
-+			break;
- 		disk_bytenr = btrfs_file_extent_disk_bytenr(leaf, ei);
+diff --git a/fs/btrfs/reflink.c b/fs/btrfs/reflink.c
+index 00abc300782ed..da8cf9acd55fe 100644
+--- a/fs/btrfs/reflink.c
++++ b/fs/btrfs/reflink.c
+@@ -114,8 +114,21 @@ static int copy_inline_to_page(struct btrfs_inode *inode,
+ 		ret = btrfs_decompress(comp_type, data_start, page,
+ 				       offset_in_page(file_offset),
+ 				       inline_size, datal);
+-		if (ret)
++		if (ret) {
++			/*
++			 * btrfs_reset_extent_delalloc() set the range as
++			 * delalloc, so clear it, otherwise we will free the
++			 * reserved data and metadata space twice, once below by
++			 * btrfs_delalloc_release_space() and once again when
++			 * someone else clears the delalloc range with
++			 * EXTENT_DO_ACCOUNTING (like
++			 * btrfs_reset_extent_delalloc() does).
++			 */
++			clear_extent_bit(&inode->io_tree, file_offset,
++					 range_end, EXTENT_DELALLOC |
++					 EXTENT_DELALLOC_NEW, NULL);
+ 			goto out_unlock;
++		}
+ 		flush_dcache_page(page);
  	}
  
 -- 
