@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916642;
-	b=KKUHRh+S798oarB7KHU/IL/1lq7OGzLfiy4qpdjipzautVS76nYqLxoQr09zU6fc/iaO
-	 MDMMUkL6NO+sr03xcAeBi84MGSskuwaEWz65Du31nLJhjlCmCfFvBzXiHLs5N7ko+B8xR
-	 pPLkk9FnDWQr/bfRVtzt6pQ+1YwCG/19Fj4oJ3G6d86szGesJzv6UmycVkUgJ2mir3a5e
-	 stT8vYQrm/QLzTc2tlwwuEcPNFDw0wfECmZ/AV1oOZ7UYbPQkmXM8Y4r0Pa7Pukrw5tP8
-	 70j4nLG8T59+cI1UJpyJPH3Up4d2cRrBfa9F97FbsN6PAGVSkPwWzd+gGyKYUehsmBA==
+	t=1796916644;
+	b=4NpwuEScaPJSgQif6gj2aCZWw9o8u6OIu7ZWj0mv3bUhkVu8mkZ9tkVgYzp793SR5mxI
+	 kzOn/Ag9WU7PIdL8eFHiwbuqnyWqOQk1zFKt7zkre5gjrUc+ozQ4o6inPc0gjCOXEspxl
+	 3RI0JzzPX3TYgCo2BBfCR3ULFcUL4FYB0w6Q7+X9XI/e7SYlHs0jwtdj7AzQjSemw9Zu1
+	 3vQJkiKP8B6PvS1x5OnNEkgWkV/eDRmvfG3JrXmUOqj3ts3DkutYAYnQVxIv9wQ8mH0f/
+	 j+X7dGh4YzIWrbfmm9u20F9tHLE7g18/GnFYsXqyLdf7W8DH7Fujuz4CvByB2McZGxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916642;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916644;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=XMRSuS5U9jlJmlMCbGuwWhn+2pTye4BGY1HXNfoQNEY=;
-	b=AMBF607vMDrA7IoYVD9A6nXp4yOM9fZ8vMRbRiHwHxyZGRlUChAhbfeWUiLG0Pr+hb4c
-	 dpNu3P1lR/OmMWMWeEj7UbiOgL5cG/wGaQGpRFGM0fwE56IbnqNf34oFmkoFlNzpV39by
-	 qwyUgOgiTmc4UG2XCo6ff/6lKIbYdEwZF7rHDMat+cwzGz77uKHAZuvkeTt04xwXcpnyC
-	 ovUwiLpFt6q0KhvaHxss8yQlYM+c6RK/B+DfBdKx3q6q2xpPgmktiEBA7Ju5XXVc1CtEu
-	 lE1h0bzu8LYjOsxzJ6FEzqrhu2aelU8X0+15rYeKR9uyAQTMTgv5okJZEa8duj6cicA==
+	bh=y1AiRrWDBaZqwJyi0ZFR+4vhCrYE4YH1GTASmp1pkz0=;
+	b=ULoBaTq6YHZS8AdYLuXykZzTW7SLDRjmNiRJiOvi6Zrwc3RZLUzcq4ptu4xWw47jt8mb
+	 HaXwTpt/++ykfWDVAMOMCjrXGFg9mQ9cTuS7TbxbPb5oW8MRZntSIR+oZ+JaddTS908/w
+	 sBjL1YSCCskRouGaC3irKFfG1SmAHGGU/Qulf5W3khm3kRxv3NmFuNM7tiTg2dBFm5sqX
+	 4hvuUgWQlMEAfFlr4lk5zl/sLKcjhJDtEkpedaXR+rMNEuTRAudWggUjttPQQtOeGPtqo
+	 52DJjN3ul5PjwKsQbDFksiiU5/nvSB8NBioYnFAcmdi7SgIkkjDkYXpuedaEL0OBAJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qV+Heqqz;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=017F+aZB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 260FF606A31D;
-	Thu, 10 Dec 2026 15:30:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EB85606A325;
+	Thu, 10 Dec 2026 15:30:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qV+Heqqz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3330A1F00936;
-	Thu, 10 Dec 2026 15:30:41 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=017F+aZB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F14A81F0092B;
+	Thu, 10 Dec 2026 15:30:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916641;
-	bh=XMRSuS5U9jlJmlMCbGuwWhn+2pTye4BGY1HXNfoQNEY=;
+	s=korg; t=1796916644;
+	bh=y1AiRrWDBaZqwJyi0ZFR+4vhCrYE4YH1GTASmp1pkz0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=qV+Heqqzl+6JiBKO69yC7/AGdbiF+4elQdsO7GaWcUWS7xs4L3qf1gDQjfirQYj52
-	 fm9Ga3+4Zj4EfIc+z2AQCVSGAPyHSk+xVcYNg5hndUp3R5MqNTUlqoU+AeblC0+7GE
-	 pA/masRrRk2iF/1w/FmS8uiDHtLHUDLotUIwYTI4=
+	b=017F+aZBRjhg2QZxvl0B/p544uxBZwXlrG+iuNEVOCknW8rPlGAP4dBt7F1A1yPdJ
+	 dQs/7mbxvsc/sbioxfPoMQlDXQnylegxC03/erqWXAbM917Zwmm8H2JnL5Vngz9lzh
+	 zclWQbFqPi8RLnDcTmO1cJ9+a/EDRyA3LCofOYis=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Yehyeong Lee <yhlee@isslab.korea.ac.kr>,
-	Juergen Gross <jgross@suse.com>,
-	Jan Beulich <jbeulich@suse.com>
-Subject: [PATCH 6.6 448/502] xen/pciback: fix config space access validation
-Date: Thu, 10 Dec 2026 14:39:56 +0100
-Message-ID: <20261210134034.995158459@linuxfoundation.org>
+	Jiwoo Kim <arpe1618@gmail.com>,
+	Juergen Gross <jgross@suse.com>
+Subject: [PATCH 6.6 449/502] xen-netback: serialise multicast filter list updates across queues
+Date: Thu, 10 Dec 2026 14:39:57 +0100
+Message-ID: <20261210134035.019126230@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -68,63 +67,98 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Juergen Gross <jgross@suse.com>
+From: Jiwoo Kim <arpe1618@gmail.com>
 
-commit dfcc1c2997bae07570f819a21d1a6cf4c904e955 upstream.
+commit eefd1a52182c4b44dfff3eaaf2b987bbf25ca23d upstream.
 
-The validation of config space accesses regarding especially the offset
-of the access is broken, as the offset should be within the config
-space page, but it is checked to only be properly aligned.
+The frontend adds and removes multicast filter addresses with
+XEN_NETIF_EXTRA_TYPE_MCAST_ADD/DEL extra info segments, which it can
+send on any of its transmit queues. xenvif_tx_build_gops() handles them
+by calling xenvif_mcast_add() and xenvif_mcast_del(). These update the
+per-vif fe_mcast_addr list and fe_mcast_count without a lock, based on
+the assumption that they "are only ever invoked from NAPI poll".
 
-This is XSA-545.
+With a multi-queue frontend, each queue has its own NAPI instance, and
+the polls of different queues can run at the same time on different
+CPUs. Two queues can then update the shared list concurrently: two
+deletions of the same address can both unlink the entry and queue it
+for kfree_rcu(), concurrent additions and deletions can corrupt the
+list, and several concurrent additions can all pass the
+XEN_NETBK_MCAST_MAX check.
 
-Fixes: 30edc14bf39a ("xen/pciback: xen pci backend driver.")
-Reported-by: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
-Signed-off-by: Juergen Gross <jgross@suse.com>
-Reviewed-by: Jan Beulich <jbeulich@suse.com>
+Serialise the updates with a per-vif spinlock. xenvif_mcast_match()
+still walks the list under RCU. Both update functions only run from
+NAPI poll, so a plain spin_lock() is sufficient.
+
+This is XSA-546.
+
+Fixes: 210c34dcd8d9 ("xen-netback: add support for multicast control")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jiwoo Kim <arpe1618@gmail.com>
+Reviewed-by: Juergen Gross <jgross@suse.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/xen/xen-pciback/conf_space.c |   15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+ drivers/net/xen-netback/common.h    |    1 +
+ drivers/net/xen-netback/interface.c |    1 +
+ drivers/net/xen-netback/netback.c   |   15 +++++++++++----
+ 3 files changed, 13 insertions(+), 4 deletions(-)
 
---- a/drivers/xen/xen-pciback/conf_space.c
-+++ b/drivers/xen/xen-pciback/conf_space.c
-@@ -104,12 +104,13 @@ static inline u32 get_mask(int size)
- 		return 0xffffffff;
+--- a/drivers/net/xen-netback/common.h
++++ b/drivers/net/xen-netback/common.h
+@@ -284,6 +284,7 @@ struct xenvif {
+ 	u8               fe_dev_addr[6];
+ 	struct list_head fe_mcast_addr;
+ 	unsigned int     fe_mcast_count;
++	spinlock_t       fe_mcast_lock; /* serialises list updates */
+ 
+ 	/* Frontend feature information. */
+ 	int gso_mask;
+--- a/drivers/net/xen-netback/interface.c
++++ b/drivers/net/xen-netback/interface.c
+@@ -520,6 +520,7 @@ struct xenvif *xenvif_alloc(struct devic
+ 
+ 	spin_lock_init(&vif->lock);
+ 	INIT_LIST_HEAD(&vif->fe_mcast_addr);
++	spin_lock_init(&vif->fe_mcast_lock);
+ 
+ 	dev->netdev_ops	= &xenvif_netdev_ops;
+ 	dev->hw_features = NETIF_F_SG |
+--- a/drivers/net/xen-netback/netback.c
++++ b/drivers/net/xen-netback/netback.c
+@@ -837,15 +837,20 @@ static bool tx_credit_exceeded(struct xe
+ 	return false;
  }
  
--static inline int valid_request(int offset, int size)
-+static inline bool valid_request(const struct pci_dev *dev, unsigned int offset,
-+				 unsigned int size)
+-/* No locking is required in xenvif_mcast_add/del() as they are
+- * only ever invoked from NAPI poll. An RCU list is used because
+- * xenvif_mcast_match() is called asynchronously, during start_xmit.
++/* xenvif_mcast_add/del() are invoked from NAPI poll of the queue the
++ * request arrived on. With multiple queues, the polls of different queues
++ * can run concurrently on different CPUs, so updates to the per-vif list
++ * and its count are serialised by fe_mcast_lock. An RCU list is used
++ * because xenvif_mcast_match() is called asynchronously, during
++ * start_xmit.
+  */
+ 
+ static int xenvif_mcast_add(struct xenvif *vif, const u8 *addr)
  {
--	/* Validate request (no un-aligned requests) */
--	if ((size == 1 || size == 2 || size == 4) && (offset % size) == 0)
--		return 1;
--	return 0;
-+	/* Validate request (no un-aligned requests, no out-of-bounds) */
-+	return (size == 1 || size == 2 || size == 4) &&
-+	       (offset % size) == 0 &&
-+	       offset < dev->cfg_size;
- }
+ 	struct xenvif_mcast_addr *mcast;
  
- static inline u32 merge_value(u32 val, u32 new_val, u32 new_val_mask,
-@@ -158,7 +159,7 @@ int xen_pcibk_config_read(struct pci_dev
++	guard(spinlock)(&vif->fe_mcast_lock);
++
+ 	if (vif->fe_mcast_count == XEN_NETBK_MCAST_MAX) {
+ 		if (net_ratelimit())
+ 			netdev_err(vif->dev,
+@@ -868,7 +873,9 @@ static void xenvif_mcast_del(struct xenv
+ {
+ 	struct xenvif_mcast_addr *mcast;
  
- 	dev_dbg(&dev->dev, "read %d bytes at 0x%x\n", size, offset);
- 
--	if (!valid_request(offset, size)) {
-+	if (!valid_request(dev, offset, size)) {
- 		err = XEN_PCI_ERR_invalid_offset;
- 		goto out;
- 	}
-@@ -213,7 +214,7 @@ int xen_pcibk_config_write(struct pci_de
- 	dev_dbg(&dev->dev, "write request %d bytes at 0x%x = %x\n",
- 		size, offset, value);
- 
--	if (!valid_request(offset, size))
-+	if (!valid_request(dev, offset, size))
- 		return XEN_PCI_ERR_invalid_offset;
- 
- 	list_for_each_entry(cfg_entry, &dev_data->config_fields, list) {
+-	list_for_each_entry_rcu(mcast, &vif->fe_mcast_addr, entry) {
++	guard(spinlock)(&vif->fe_mcast_lock);
++
++	list_for_each_entry(mcast, &vif->fe_mcast_addr, entry) {
+ 		if (ether_addr_equal(addr, mcast->addr)) {
+ 			--vif->fe_mcast_count;
+ 			list_del_rcu(&mcast->entry);
 
 
