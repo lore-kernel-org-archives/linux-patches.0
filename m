@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915483;
-	b=j84rtOqD3DyN/cu03a//jRPDugeX3sD4xcLkPqwSinnmEGDzelPmJXxN0lOPQJGRzD3v
-	 goPW3n+U8J2gGL5tn04d5dcs/N1PByAsgDBoIpuidjw0Bnv0vd4q7RkpEwAhfUFz+wGsz
-	 jnCTVyVc7KNdMpfeylMXpFGsCtBfruwyXO0qp7uIsFNKssOgfSZqaR38p4yB7xmGi8J3/
-	 CuY6sXpjjud2uDz7HDEtsDhShnelFjcjCaPyVzWCAUG92/wNSdvc3+ImZUVl9aOOAbrJN
-	 d888qsWxpnuTO1+0Lgich4cbEpnUk0ywxjU0DbV0IiVeXeq9/dLNoNRPcy34OSNnSSw==
+	t=1796915486;
+	b=PqSB/4LcgO7Fb1JA9rq4iBIubUOnYczLIW85eKKQRiJNKrncVEovkU63Nh9on4w4j9O/
+	 GyFTGwWp9xg2FdmSfheI3re/N4rGjlONKuzNziy8I7JP64O12xtrHc6U8hF1S8DhsYQtd
+	 EhKthy3YoYHl4V+m8yqSla3Mgfsm4h7EFZNJduOYo3KA0mEPfxp3D0cx0t6yG/2Ec/V+U
+	 r0ihVRsICwohhHyokj13OmFgLWqZmEwQIX7Jhqec/04ADnjOzOXapZcN0Kcn4pX0Td2Wg
+	 A0i6EnTiWw6CLl7qEXReXBHWJu05PJA42lg7ntPfipK5mIpIiEN+6VlnNlr9TbW5suA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915483;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915486;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=PxRKx6Ey30krJ3ZZIHL6JB4gI48mPJZaiTQIMQNsoFg=;
-	b=NByga9dRuZbnSgJLdbBj1ulqFOSY8PZCpTWV+M2u1EnSs0Bl7QTXyxSIbNbam533QFMt
-	 0YBA5aWuAFQ2ouWqZnTTX9cHEhYyjvoiJeu7Y0x9QXYjBEGD97/vl2sV1OY5Rac28UL5c
-	 21kPfRMOzsfDmoOf1RcdZNgF6i0GcIuAeDBFB82I0cOq+3BGUJfnU4bAYNKdmxz9TghJd
-	 sKi7FngdBm2XhUTyqhJVGPwoWwg179LLSfZ7cuTZXiHYkqRTnKGJ3RW2g2RrnJQXsQ0HO
-	 xSYIJ0jSNTXicTRHiIPHuGvbjR3qdmoUfUP1bwmphYoyBZfHLXflO894R2qnv9zxipQ==
+	bh=bcmnDyV5hvCFL6j7zicZvvdEeA9A7u7WNco43xpUa9I=;
+	b=evY3PbChfeV+vBudcy9cx4rGrtsh9Fl3rhkszSJFtmpLT1MQURFHUQMZP4EQllrBJLnp
+	 jrirTB78H+EF3Hm0zqpFAal+BLqcIe0Z4pzD1hNkQfOvcBbeiqGP7+peadbDrRrKeExi0
+	 ChYDV45CTiBwqoDJHKxYU5znJpsas1WTe4Aew4RnLCxLNMMsaWnVTn4OobT/ezZmA0sg9
+	 OE02iBtn8TmtwnWCHkSVMTwGqUIflZIoHabiR6lT0bnsIzraB9X8FKX6NUE1wUSptbuqt
+	 /3xYc934/r+jwp8JQ4J5j2AXxIBUG4KuC77hE79/JBVCvTnvgbeUO4Yx87AQXqYnMrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ddkiagaw;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="L9/7x+lR";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EA94606A31A;
-	Thu, 10 Dec 2026 15:11:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 342C9606A31D;
+	Thu, 10 Dec 2026 15:11:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ddkiagaw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B19FC1F00936;
-	Thu, 10 Dec 2026 15:11:22 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=L9/7x+lR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83F101F00A04;
+	Thu, 10 Dec 2026 15:11:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915483;
-	bh=PxRKx6Ey30krJ3ZZIHL6JB4gI48mPJZaiTQIMQNsoFg=;
+	s=korg; t=1796915486;
+	bh=bcmnDyV5hvCFL6j7zicZvvdEeA9A7u7WNco43xpUa9I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ddkiagawg8teiyG0SBR86PKmL7CbES0K2fJU5hpA7rXaq4akgm180aLy8KJC8eQqb
-	 ZlysdX0KwPKzXRasC+xpX26cSd5e1Eza/mLnliOmY5+h4DnXUvS70LkRToTIPnAVxH
-	 BoJ7wWF3SnMNW3wmViEaCi5TkCCLhk/Un9NfACis=
+	b=L9/7x+lRNTsmAlQcC4HC7CQYRce4PWBNFcEoW0C5kov1j+APw+Muhzyoslyrs6HV1
+	 zdIyLTJVIdVnVOIyHGJeSHvXKAzE7WUIBGJqiFhFkDc2kUh6k/Ae9VkLL3XVeh0RCe
+	 kRMCkRfS/2voXRjT1QHHu7l0dw831AsPdp3WkViA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ian Forbes <ian.forbes@broadcom.com>,
 	Zack Rusin <zack.rusin@broadcom.com>,
+	Maaz Mombasawala <maaz.mombasawala@broadcom.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 048/502] drm/vmwgfx: Standardize use of kibibytes when logging
-Date: Thu, 10 Dec 2026 14:33:16 +0100
-Message-ID: <20261210134024.428435803@linuxfoundation.org>
+Subject: [PATCH 6.6 049/502] drm/vmwgfx: log MOB limits outside the manager spinlock
+Date: Thu, 10 Dec 2026 14:33:17 +0100
+Message-ID: <20261210134024.452880019@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -68,99 +68,127 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ian Forbes <ian.forbes@broadcom.com>
+From: Zack Rusin <zack.rusin@broadcom.com>
 
-[ Upstream commit a54a200f3dc710db0572aba45c5c06b12b74489a ]
+[ Upstream commit eee4285a8c3c918bbd21791e17f2bb261a709792 ]
 
-Use the same standard abbreviation KiB instead of incorrect variants.
+vmw_gmrid_man_get_node reports MOB limit expansion and allocation
+failures through vmw_host_printf while holding gman->lock. The helper
+formats its messages with GFP_KERNEL allocations, which may sleep.
 
-Signed-off-by: Ian Forbes <ian.forbes@broadcom.com>
+KDE startup and desktop mode changes can reach this path, producing
+"BUG: sleeping function called from invalid context" from kvasprintf()
+while the manager spinlock is held. That's likely a separate bug
+because KDE shouldn't be using that much memory but to debug
+that properly stop filling kernel logs with warnings.
+
+Defer both host messages until after dropping the spinlock. Capture the
+failed allocation's page limit and roll back its accounting while locked,
+then report the error and free the resource after unlocking. Use
+drm_warn for the guest messages so they identify the device.
+
+Fixes: cfdc3458db8a ("drm/vmwgfx: Be a lot more flexible with MOB limits")
+Cc: stable@vger.kernel.org
+Assisted-by: LLM
 Signed-off-by: Zack Rusin <zack.rusin@broadcom.com>
-Link: https://patchwork.freedesktop.org/patch/msgid/20240521184720.767-5-ian.forbes@broadcom.com
-Stable-dep-of: eee4285a8c3c ("drm/vmwgfx: log MOB limits outside the manager spinlock")
+Reviewed-by: Maaz Mombasawala <maaz.mombasawala@broadcom.com>
+Link: https://patch.msgid.link/20261029215700.3009996-1-zack.rusin@broadcom.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/vmwgfx/vmwgfx_drv.c           | 12 ++++++------
- drivers/gpu/drm/vmwgfx/vmwgfx_gmrid_manager.c |  4 ++--
- 2 files changed, 8 insertions(+), 8 deletions(-)
+ drivers/gpu/drm/vmwgfx/vmwgfx_gmrid_manager.c | 55 ++++++++++++-------
+ 1 file changed, 34 insertions(+), 21 deletions(-)
 
-diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_drv.c b/drivers/gpu/drm/vmwgfx/vmwgfx_drv.c
-index 4655c266924fe..a6e7a35750a7f 100644
---- a/drivers/gpu/drm/vmwgfx/vmwgfx_drv.c
-+++ b/drivers/gpu/drm/vmwgfx/vmwgfx_drv.c
-@@ -741,7 +741,7 @@ static int vmw_setup_pci_resources(struct vmw_private *dev,
- 		dev->vram_size = pci_resource_len(pdev, 2);
- 
- 		drm_info(&dev->drm,
--			"Register MMIO at 0x%pa size is %llu kiB\n",
-+			"Register MMIO at 0x%pa size is %llu KiB\n",
- 			 &rmmio_start, (uint64_t)rmmio_size / 1024);
- 		dev->rmmio = devm_ioremap(dev->drm.dev,
- 					  rmmio_start,
-@@ -760,7 +760,7 @@ static int vmw_setup_pci_resources(struct vmw_private *dev,
- 		fifo_size = pci_resource_len(pdev, 2);
- 
- 		drm_info(&dev->drm,
--			 "FIFO at %pa size is %llu kiB\n",
-+			 "FIFO at %pa size is %llu KiB\n",
- 			 &fifo_start, (uint64_t)fifo_size / 1024);
- 		dev->fifo_mem = devm_memremap(dev->drm.dev,
- 					      fifo_start,
-@@ -785,7 +785,7 @@ static int vmw_setup_pci_resources(struct vmw_private *dev,
- 	 * SVGA_REG_VRAM_SIZE.
- 	 */
- 	drm_info(&dev->drm,
--		 "VRAM at %pa size is %llu kiB\n",
-+		 "VRAM at %pa size is %llu KiB\n",
- 		 &dev->vram_start, (uint64_t)dev->vram_size / 1024);
- 
- 	return 0;
-@@ -977,13 +977,13 @@ static int vmw_driver_load(struct vmw_private *dev_priv, u32 pci_id)
- 		dev_priv->max_primary_mem = dev_priv->vram_size;
- 	}
- 	drm_info(&dev_priv->drm,
--		 "Legacy memory limits: VRAM = %llu kB, FIFO = %llu kB, surface = %u kB\n",
-+		 "Legacy memory limits: VRAM = %llu KiB, FIFO = %llu KiB, surface = %u KiB\n",
- 		 (u64)dev_priv->vram_size / 1024,
- 		 (u64)dev_priv->fifo_mem_size / 1024,
- 		 dev_priv->memory_size / 1024);
- 
- 	drm_info(&dev_priv->drm,
--		 "MOB limits: max mob size = %u kB, max mob pages = %u\n",
-+		 "MOB limits: max mob size = %u KiB, max mob pages = %u\n",
- 		 dev_priv->max_mob_size / 1024, dev_priv->max_mob_pages);
- 
- 	ret = vmw_dma_masks(dev_priv);
-@@ -1001,7 +1001,7 @@ static int vmw_driver_load(struct vmw_private *dev_priv, u32 pci_id)
- 			 (unsigned)dev_priv->max_gmr_pages);
- 	}
- 	drm_info(&dev_priv->drm,
--		 "Maximum display memory size is %llu kiB\n",
-+		 "Maximum display memory size is %llu KiB\n",
- 		 (uint64_t)dev_priv->max_primary_mem / 1024);
- 
- 	/* Need mmio memory to check for fifo pitchlock cap. */
 diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_gmrid_manager.c b/drivers/gpu/drm/vmwgfx/vmwgfx_gmrid_manager.c
-index a0b47c9b33f55..5bd967fbcf554 100644
+index 5bd967fbcf554..04eddb19e6d9d 100644
 --- a/drivers/gpu/drm/vmwgfx/vmwgfx_gmrid_manager.c
 +++ b/drivers/gpu/drm/vmwgfx/vmwgfx_gmrid_manager.c
-@@ -94,14 +94,14 @@ static int vmw_gmrid_man_get_node(struct ttm_resource_manager *man,
+@@ -54,8 +54,11 @@ static int vmw_gmrid_man_get_node(struct ttm_resource_manager *man,
+ 				  const struct ttm_place *place,
+ 				  struct ttm_resource **res)
+ {
++	struct vmw_private *vmw = vmw_priv_from_ttm(bo->bdev);
+ 	struct vmwgfx_gmrid_man *gman = to_gmrid_manager(man);
+-	int id;
++	u32 max_gmr_pages = 0;
++	bool mob_overflow = false;
++	int id, ret = 0;
+ 
+ 	*res = kmalloc(sizeof(**res), GFP_KERNEL);
+ 	if (!*res)
+@@ -85,43 +88,53 @@ static int vmw_gmrid_man_get_node(struct ttm_resource_manager *man,
+ 			const unsigned long max_graphics_pages = totalram_pages() / 2;
+ 			uint32_t new_max_pages = 0;
+ 
+-			DRM_WARN("vmwgfx: mob memory overflow. Consider increasing guest RAM and graphicsMemory.\n");
+-			vmw_host_printf("vmwgfx, warning: mob memory overflow. Consider increasing guest RAM and graphicsMemory.\n");
++			mob_overflow = true;
++			drm_warn(&vmw->drm,
++				 "vmwgfx: mob memory overflow. Consider increasing guest RAM and graphicsMemory.\n");
+ 
+ 			if (gman->max_gmr_pages > (max_graphics_pages / 2)) {
+-				DRM_WARN("vmwgfx: guest requires more than half of RAM for graphics.\n");
++				drm_warn(&vmw->drm,
++					 "vmwgfx: guest requires more than half of RAM for graphics.\n");
+ 				new_max_pages = max_graphics_pages;
  			} else
  				new_max_pages = gman->max_gmr_pages * 2;
  			if (new_max_pages > gman->max_gmr_pages && new_max_pages >= gman->used_gmr_pages) {
--				DRM_WARN("vmwgfx: increasing guest mob limits to %u kB.\n",
-+				DRM_WARN("vmwgfx: increasing guest mob limits to %u KiB.\n",
- 					 ((new_max_pages) << (PAGE_SHIFT - 10)));
+-				DRM_WARN("vmwgfx: increasing guest mob limits to %u KiB.\n",
+-					 ((new_max_pages) << (PAGE_SHIFT - 10)));
++				drm_warn(&vmw->drm,
++					 "vmwgfx: increasing guest mob limits to %u KiB.\n",
++					 new_max_pages << (PAGE_SHIFT - 10));
  
  				gman->max_gmr_pages = new_max_pages;
  			} else {
- 				char buf[256];
- 				snprintf(buf, sizeof(buf),
--					 "vmwgfx, error: guest graphics is out of memory (mob limit at: %ukB).\n",
-+					 "vmwgfx, error: guest graphics is out of memory (mob limit at: %u KiB).\n",
- 					 ((gman->max_gmr_pages) << (PAGE_SHIFT - 10)));
- 				vmw_host_printf(buf);
- 				DRM_WARN("%s", buf);
+-				char buf[256];
+-				snprintf(buf, sizeof(buf),
+-					 "vmwgfx, error: guest graphics is out of memory (mob limit at: %u KiB).\n",
+-					 ((gman->max_gmr_pages) << (PAGE_SHIFT - 10)));
+-				vmw_host_printf(buf);
+-				DRM_WARN("%s", buf);
+-				goto nospace;
++				max_gmr_pages = gman->max_gmr_pages;
++				gman->used_gmr_pages -= PFN_UP((*res)->size);
++				ret = -ENOSPC;
++				goto out_unlock;
+ 			}
+ 		}
+ 	}
+ 
+ 	(*res)->start = id;
+ 
++out_unlock:
+ 	spin_unlock(&gman->lock);
+-	return 0;
+ 
+-nospace:
+-	gman->used_gmr_pages -= PFN_UP((*res)->size);
+-	spin_unlock(&gman->lock);
+-	ida_free(&gman->gmr_ida, id);
+-	ttm_resource_fini(man, *res);
+-	kfree(*res);
+-	return -ENOSPC;
++	/* Host logging allocates with GFP_KERNEL and must run unlocked. */
++	if (mob_overflow)
++		vmw_host_printf("%s",
++				"vmwgfx, warning: mob memory overflow. Consider increasing guest RAM and graphicsMemory.\n");
++	if (ret) {
++		char buf[256];
++
++		snprintf(buf, sizeof(buf),
++			 "vmwgfx, error: guest graphics is out of memory (mob limit at: %u KiB).\n",
++			 max_gmr_pages << (PAGE_SHIFT - 10));
++		vmw_host_printf("%s", buf);
++		drm_warn(&vmw->drm, "%s", buf);
++		ida_free(&gman->gmr_ida, id);
++		ttm_resource_fini(man, *res);
++		kfree(*res);
++	}
++	return ret;
+ }
+ 
+ static void vmw_gmrid_man_put_node(struct ttm_resource_manager *man,
 -- 
 2.53.0
 
