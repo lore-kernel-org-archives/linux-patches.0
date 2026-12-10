@@ -1,54 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913442;
-	b=JYYDrywdeosAzBfU2c6dKhEnGiz8bwURDH4ERApnOuATJJzgTE0ilPjwoXdkCYQK40vB
-	 +PiQfll0J1zOIW2PIdYXJ/+MM53NkEJ03f+q5FWqSv2I2/9inZYKPYp67ZvloLDu7sG8n
-	 toEIdkHWRqjEn4pGgcNNyVX0YPdIWSATzKz9nh31hrVEYAdO+nNl6sDf4Xc6sFrYBaD8C
-	 /Ba4JjasgpCPrkj25yzgIG3H1xJsE+W854g8a3HpfFNv1nDEpKZgcY7vTJi0qMUtfcGnN
-	 X54vF1NG43Rf+v22Gp5ygIBmtzZKrs3zSgBKoBm7p4pGlWVp4Kzh0hOzFOAMJRkm4Zg==
+	t=1796913444;
+	b=v5hg+95tfMsJFN8GcUK7wC/Zl+Akx2yjiQVRiBOihjHg6sDJ1dAOfjEyUTiczaofUKlR
+	 7nQKbqkKsgR8342RGePlpknILoW/wPWBs/qOKU0Nb/sICcIfWKRklcW875xUnSmW1ZAna
+	 cDE0Bvja3z/E+OHOgwshtNawhMPa1k8jg0upb84bN9W5ocm83lTY0JIlyChFWGprxc1ii
+	 I4UlWqsQ624rhINJxQbvkShMZPeWG7xMIJvI3DnbYz4UclHkNewS2lPJYY2eT/tvNS9lI
+	 q3QK7vDYODoWaRjlQCFT/7EQ0xzqhEM19Jpr3S5K5duBYyuCyHfkf5TQhAY2QV8ZLcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913442;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913444;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=eXHk4yjWN0Gfro3rZAbPO78JrkCnXh5iM1hC8wIKybg=;
-	b=zIA6zYvurTeqP95mh6V8DmcPSTn2vtcEmc8yIvJ60HXCejX6lkNO2axZJxi0ww0d0EAY
-	 g+FFqsktq44OqAaL3gn1UctHnQViBaVbQHy/F0A/ekTo8hOVDOa9NzPXM9hO2X7dSvZ9r
-	 usTa0oxVyIcy57w4mLxHbP9kQJUJ/roMdwoMUV8k1OC2pjelnTR5OsWklHIJtTsKyNRnn
-	 mtgqaPjMJaz7LWb1feS5IhuzjQnvSmXmEuJ9tuQRIQBHKK3Rwy2wjywf/yZ8LI58rXxy0
-	 PjxO/8sLR9fU/ZZeUyuCjem7gcrmncEsiJp06xQybDzM2u7XRWjX05aUw6IVdKFW/Fw==
+	bh=9gQ3/0eHvisvm0sq0CEBzVsVBMtdt10eBR9i5pACfW0=;
+	b=m22oxeJybeH3y5yjCDuMY9tbFpwGodLaoxWwr7hhJ46NLF6sq/4p+9npBTiKhbsf7qD+
+	 DqSQYAXtjRpEpjSd6CPGfvaUl+OXwJDd14VKJ5FGiseWuonwoVxigqXzBfryz3yR+KL13
+	 6Wfv71yH9AMjnbW1eOOdj1ZQl8RRYNEsrn3tCZhsTT90/4C+p6U6CM/RZTP6BRnNlwxqJ
+	 83TtyBdpnMJshjpAYZ1zx/uZKibWtxfwbpmySMMzayfnnFqPAkkfol2L34t7p381XrVql
+	 iwW4VMyTvWSwsiWe+4neBQq/2vn92S9fpWZPweygcnzFsSMO1IyS8CtCDCcTcZNJUkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="DJe/hBUI";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MbnVoJpH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AE97606A31A;
-	Thu, 10 Dec 2026 14:37:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEBC6606A31A;
+	Thu, 10 Dec 2026 14:37:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DJe/hBUI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D5891F00936;
-	Thu, 10 Dec 2026 14:37:21 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MbnVoJpH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21B721F00A04;
+	Thu, 10 Dec 2026 14:37:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913442;
-	bh=eXHk4yjWN0Gfro3rZAbPO78JrkCnXh5iM1hC8wIKybg=;
+	s=korg; t=1796913444;
+	bh=9gQ3/0eHvisvm0sq0CEBzVsVBMtdt10eBR9i5pACfW0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DJe/hBUIwIQdn9YnbmXhdVDcnNSl81O6w/RbhdDct7Qna4JN/SBtj73ENhoURQogI
-	 pWX7730ywan8HeTb5f+YL/QekoOjjbSFa/+omu5HesNLSkDnhmYjyZiE9fYn/c4G45
-	 JMg4g1yrBktslEvhTHk4b/3Lun3j728bhM1R6Vz4=
+	b=MbnVoJpH8bnM6KDaBKx8qt2btcoIyMZhA6dew9oPvy4bEQWUYvhmRwY2gDd+HwRLd
+	 uLGxzTY/dFqRUWbnp4/cPayyOYnQwbQsIwPZ1rgBQJM/dQA9JEJyxx1PoIO9Ya7OVG
+	 YOeglFIziNZW5WZcN9dp5zMFO0pEGlolg4Pkgn5g=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Henry Martin <bsdhenrymartin@gmail.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Chris Mason <mason@kernel.org>,
+	"Muchun Song (ByteDance)" <muchun.song@linux.dev>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	"Harry Yoo (Meta)" <harry@kernel.org>,
+	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
+	David Hildenbrand <david@kernel.org>,
+	Michal Hocko <mhocko@kernel.org>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 498/588] net: initialize sk_peer_lock in cloned sockets
-Date: Thu, 10 Dec 2026 14:39:30 +0100
-Message-ID: <20261210134044.613997764@linuxfoundation.org>
+Subject: [PATCH 6.18 499/588] memcg: flush nr_charged_bytes when the obj stock trylock fails
+Date: Thu, 10 Dec 2026 14:39:31 +0100
+Message-ID: <20261210134044.637104536@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -70,47 +76,59 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Henry Martin <bsdhenrymartin@gmail.com>
+From: Shakeel Butt <shakeel.butt@linux.dev>
 
-[ Upstream commit ff73a2bb558f1279aa7d9c83285f93d2d644e558 ]
+[ Upstream commit 391f7207cb876b1f68368f2f7aed5abfb242a5ea ]
 
-sock_copy() clones a struct sock with two memcpys that both include
-sk_peer_lock.  sk_clone() re-initializes sk_lock, but nothing resets
-sk_peer_lock, so a clone created while the parent's sk_peer_lock is held
-inherits the lock in the locked state.
+When interrupt code, such as an RCU callback in softirq, runs on top of a
+task that holds the obj stock lock, its trylock fails and the bytes go to
+objcg->nr_charged_bytes.  Nothing empties that counter while every CPU
+using the objcg keeps it in its stock, so it can grow without limit.
 
-The first getsockopt(SO_PEERCRED) on such a child spins forever in
-queued_spin_lock_slowpath().  spin_lock() disables preemption, so the
-task never schedules and its CPU stops reporting quiescent states; RCU
-grace periods then stop and callers of synchronize_rcu(), such as
-expand_files() from accept(), hang.
+Users see memory.current and the "kernel" field of memory.stat keep
+growing while the cgroup's real usage does not.  With memory.high or
+memory.max set, the cgroup is reclaimed, throttled or even OOM-killed for
+memory it does not use.  The counter is 32-bit, so after 4 GiB it wraps,
+and those 4 GiB stay charged to the cgroup and its ancestors until reboot,
+even after the cgroup is removed.
 
-Initialize sk_peer_lock explicitly for the clone.
+Fix it by uncharging the whole pages in nr_charged_bytes whenever the
+trylock fails.
 
-This issue was discovered by Tencent CodeBuddy Security.
+Link: https://patch.msgid.link/20261112013220.4064478-1-shakeel.butt@linux.dev
+Fixes: 200577f69f29 ("memcg: objcg stock trylock without irq disabling")
+Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reported-by: Chris Mason <mason@kernel.org>
+Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+Reviewed-by: Johannes Weiner <hannes@cmpxchg.org>
+Reviewed-by: Harry Yoo (Meta) <harry@kernel.org>
+Acked-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Michal Hocko <mhocko@kernel.org>
+Cc: Roman Gushchin <roman.gushchin@linux.dev>
+Cc: <stable@vger.kernel.org>
 
-Fixes: 35306eb23814 ("af_unix: fix races in sk_peer_pid and sk_peer_cred accesses")
-Cc: stable@vger.kernel.org
-Signed-off-by: Henry Martin <bsdhenrymartin@gmail.com>
-Reviewed-by: Eric Dumazet <edumazet@kernel.org>
-Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
-Link: https://patch.msgid.link/20261118101752.1989502-1-bsdhenrymartin@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+ mm/memcontrol.c |    2 ++
+ 1 file changed, 2 insertions(+)
+
+[ sashal: Moved the two added lines from the NULL-stock branch in __refill_obj_stock() to the trylock failure branch in refill_obj_stock(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/core/sock.c |    1 +
- 1 file changed, 1 insertion(+)
+ mm/memcontrol.c |    2 ++
+ 1 file changed, 2 insertions(+)
 
---- a/net/core/sock.c
-+++ b/net/core/sock.c
-@@ -2501,6 +2501,7 @@ struct sock *sk_clone(const struct sock
- 
- 	sk_node_init(&newsk->sk_node);
- 	sock_lock_init(newsk);
-+	spin_lock_init(&newsk->sk_peer_lock);
- 
- 	if (lock)
- 		bh_lock_sock(newsk);
+--- a/mm/memcontrol.c
++++ b/mm/memcontrol.c
+@@ -3069,6 +3069,8 @@ static void refill_obj_stock(struct obj_
+ 	if (!local_trylock(&obj_stock.lock)) {
+ 		if (pgdat)
+ 			mod_objcg_mlstate(objcg, pgdat, idx, nr_acct);
++		nr_bytes += atomic_read(&objcg->nr_charged_bytes)
++			? atomic_xchg(&objcg->nr_charged_bytes, 0) : 0;
+ 		nr_pages = nr_bytes >> PAGE_SHIFT;
+ 		nr_bytes = nr_bytes & (PAGE_SIZE - 1);
+ 		atomic_add(nr_bytes, &objcg->nr_charged_bytes);
 
 
