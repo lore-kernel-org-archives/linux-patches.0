@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915162;
-	b=esLwNG0QgNP2jlDjeUcOEF9oUgSby1Fy0IrvRuoygOj2oRmHXV8WE9pf68BaMZjZPlZN
-	 3zfDVC0hH3XkUIHY8QdZQUhY19w7VayLObtygZ8rex7vZ3t0JEo9FAfqJ4i7/7w1rvtWS
-	 jROslJFOt9V86YKrFO+lkPG4+S8T34PoUFWQlWLNEe/n0/8Fyt/yy1W+sriaEELYeb9zY
-	 Pttw8OXczYDL2U6uhjmElA0qjv0WgWqjdxQrunyRx+rEX9MaPtU/0MWXFP+TbtEsK0uZU
-	 1jKNGgSEHDCMGObXmkdCj771lbATgTRUZaWODFA7+7fd3rw+EwEqugt8RClJYAx7LAw==
+	t=1796915165;
+	b=G0x0SQVDC6t8MQV/yBQHmwI7IHvfjKhU+VDglgAeX4wSiLemsrny2huiUOSyzwsGom//
+	 MrVxCpwkrRy+9DX4UXZOfGSpGELBFilNg8JOIrOhar3RFhBJsQhnuq0oKBZbmMpmj7O0V
+	 tYInVBwF8lY97SVgChxVFtj8+Mdb3k7CofPAmUG9ZIrsmxQdSLxocCbYJGRfw7E7DvJ+W
+	 D9AK1GhXUzZXjyK+dW0Cj4P8qAh3DG6MmQ3PNZMrMmue+4xECtdvtRixPdBv2MIjj1yva
+	 n+5STdn00LqFtvEcq7JPgcy1K9ZXk9AXZ0/OXVQfa6ZHLkA8/DN8Xxvqou9fo/Z7dZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915162;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915165;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=+8LgnixjIGezbpx5GzPqCl3d++VwtQCP2jyoI4Z6qzk=;
-	b=dsDBnTOsqg9iFTsyxnm0GGY7e+oYO3mEO0rRAAS6HzA9J8bpiCTwQjzPZrsn8mmXpbK6
-	 TxdVfcNFJAUWnCMJBXBBh/IcLjYc/KfZ1JvPNQsWwEancYdMINLRlm4ZSgv+6fmtIZrVg
-	 XOTvX0wmxKq2ohVKcns9Jy9naOYF9xtZUe2ZySf5VR1uL4k785onQTzJuc6TdBY0pJ4ZU
-	 EnwmRlFyOukykyVdBtphpTpMnhBuSdVE3RkLdTjIhUdbY6JBMTxO0JDVq3y5ktXcH9c9T
-	 gKoS1gNBVOf0koNaATWE/A+CnLp0EtHsOJqUA7OR/zA52lEcwE+suPp/rD3k7ESU5Xg==
+	bh=03nHzWW2r/zo+5m2A5wHmLaS9Tx3Tg6j6FpqlvnH/bw=;
+	b=La3l5b51JQO7IC5v4bFoYI0eXKQxtkZF2lV9LN1D86x700z/xkCTacD4BNnk/vaGQHdv
+	 67ZNQnjGTKFezvLvRneJJeJ+23vmW7wJ3vTfyFbU+/2YS4yXQ4OkkdugyY7P4sqeODv76
+	 39FKS4Nuvne8Hd+3IryCvcJHqhZ6ga/xVhH4MBG9t4SK67FkhCvXucsJpxAWgZRi6xDr0
+	 X7NUw8l6bS/uU3QMhmiUKiCFNKg4mlTaM7XFn+S7+/vsbuQSuRg1W2nGu96ZHeypeoPts
+	 Y9egUjUhOsDrVwGFHGh/SbHCCjG6/sSQqoCyh5Yx5bpVe5PCsaw9PnOnLXucLaudSuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QrF9Nt7v;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iubOXokn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABB23606A32F;
-	Thu, 10 Dec 2026 15:06:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78D2E606A31D;
+	Thu, 10 Dec 2026 15:06:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QrF9Nt7v
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34BDA1F00936;
-	Thu, 10 Dec 2026 15:06:02 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iubOXokn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD4731F00A06;
+	Thu, 10 Dec 2026 15:06:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915162;
-	bh=+8LgnixjIGezbpx5GzPqCl3d++VwtQCP2jyoI4Z6qzk=;
+	s=korg; t=1796915165;
+	bh=03nHzWW2r/zo+5m2A5wHmLaS9Tx3Tg6j6FpqlvnH/bw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QrF9Nt7vvs3enKD8Nir5tds3RsJ+KmTUTDtDRSfhwJoerRiu4YxxROSVahK6MZWnn
-	 LFyUa08X3f2lClPmV3khX3kii1z8H+g0iTUcFkdeD4ioQXLQD+wbESwaarIII9Lg0d
-	 5CTJ/2nK0PDrMSJqjcUKskdNTIOXTgmqaldH0jBg=
+	b=iubOXokn5B2+e05rfGlf87wige6kzmBsITDBi3hh2M0angZSalg3e6jB6RdzSzdND
+	 52okGSYhR2/iPFAPC75U9P14QBj4xCJzDzjBpfSQggPEPtBZg8+Nhg+udxsJULF6RN
+	 MXDvfSOw508acMlemwLyKKMA1TbH46pTbFq57uAI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
+	sashiko-bot@kernel.org,
 	Steven Rostedt <rostedt@goodmis.org>
-Subject: [PATCH 6.12 526/592] tracing: Hold file reference in splice buffer_ref
-Date: Thu, 10 Dec 2026 14:39:57 +0100
-Message-ID: <20261210134045.550511181@linuxfoundation.org>
+Subject: [PATCH 6.12 527/592] tracing: Fix crash on lseek of recursed_functions file in WRONLY mode
+Date: Thu, 10 Dec 2026 14:39:58 +0100
+Message-ID: <20261210134045.574489662@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -67,72 +67,77 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+From: Steven Rostedt <rostedt@goodmis.org>
 
-commit b26dd76962f7f80947e7b346e2e479a3d7b2953d upstream.
+commit 498a0cd25dc6beb2df2872dc72c082ff6b4813a8 upstream.
 
-tracing_buffers_splice_read() stores a raw pointer to
-iter->array_buffer->buffer in each struct buffer_ref attached to the pipe
-buffers, and buffer_ref_release() later dereferences ref->buffer in
-ring_buffer_free_read_page() when the pipe drains or closes.
+The lseek method for the "recursed_functions" file only handles
+seq_lseek() which is for when the file is opened for reading. If the file
+is opened for WRONLY, it will cause a NULL pointer dereferenced:
 
-However, struct buffer_ref does not hold a reference to the source file
-(and thus the owning struct trace_array). If the trace_pipe_raw file
-descriptor is closed while spliced pages are still sitting in the pipe
-and the trace instance is then destroyed (via manual rmdir or backup
-instance autoremove), ring_buffer_free_read_page() dereferences the freed
-trace_buffer, causing a use-after-free.
+Oops: general protection fault, probably for non-canonical address 0xdffffc0000000012: 0000 [#1] SMP KASAN PTI
+ KASAN: null-ptr-deref in range [0x0000000000000090-0x0000000000000097]
+ CPU: 5 UID: 0 PID: 1100 Comm: lseek Not tainted 7.4.0-rc4-test-00006-g4dca8a8ee893 #36 PREEMPT(lazy)
+ Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.17.0-debian-1.17.0-1 04/01/2014
+ RIP: 0010:__mutex_lock+0x162/0x2550
+ Code: 08 84 d2 0f 85 a1 1c 00 00 44 8b 0d 38 cb df 03 45 85 c9 75 29 48 b8 00 00 00 00 00 fc ff df 48 8d 7b 58 48 89 fa 48 c1 ea 03 <80> 3c 02 00 0f 85 a6 1c 00 00 48 3b 5b 58 0f 85 3f 0e 00 00 bf 01
+ RSP: 0018:ffff8881211afd10 EFLAGS: 00010206
+ RAX: dffffc0000000000 RBX: 0000000000000038 RCX: 8000000000000000
+ RDX: 0000000000000012 RSI: ffffffff8588bdfb RDI: 0000000000000090
+ RBP: ffff8881211afe70 R08: 0000000000000001 R09: 0000000000000000
+ R10: ffff8881083f8000 R11: ffffed10247ebc54 R12: 0000000000000000
+ R13: 0000000000000000 R14: dffffc0000000000 R15: 1ffff11024235fac
+ FS:  00007fb27d236780(0000) GS:ffff8882b4581000(0000) knlGS:0000000000000000
+ CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+ CR2: 000055fb6eb6e008 CR3: 000000011d26e006 CR4: 0000000000172ef0
+ Call Trace:
+  <TASK>
+  ? seq_lseek+0x60/0x3d0
+  ? kmem_cache_free+0x14b/0x610
+  ? __pfx___mutex_lock+0x10/0x10
+  ? do_sys_openat2+0xd8/0x180
+  ? seq_lseek+0x60/0x3d0
+  seq_lseek+0x60/0x3d0
+  ? __pfx___x64_sys_openat+0x10/0x10
+  ksys_lseek+0x3c/0xb0
+  do_syscall_64+0xcd/0x6f0
+  entry_SYSCALL_64_after_hwframe+0x76/0x7e
+ RIP: 0033:0x7fb27d33fa17
+ Code: 8b 05 fd 03 0e 00 64 c7 00 0d 00 00 00 eb b2 e8 ef 98 01 00 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 b8 08 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 01 c3 48 8b 15 c9 03 0e 00 f7 d8 64 89 02 48
+ RSP: 002b:00007ffd486d0258 EFLAGS: 00000202 ORIG_RAX: 0000000000000008
+ RAX: ffffffffffffffda RBX: 0000000000000000 RCX: 00007fb27d33fa17
+ RDX: 0000000000000002 RSI: 0000000000000000 RDI: 0000000000000003
+ RBP: 00007ffd486d0280 R08: 0000000000000000 R09: 0000000000000000
+ R10: 0000000000000000 R11: 0000000000000202 R12: 0000000000000002
+ R13: 00007fb27d482000 R14: 00007ffd486d03b0 R15: 000055fb6eb6cdd8
+  </TASK>
+ Modules linked in:
+ ---[ end trace 0000000000000000 ]---
 
-Store a get_file(file) reference in struct buffer_ref for each spliced
-page and release it via fput() in buffer_ref_release() after
-ring_buffer_free_read_page(). Holding the file reference keeps the
-trace_array (including tr->trace_ref, so tracer switches and instance
-removal return -EBUSY until the pipe drains) and its ring buffer alive
-without taking trace_types_lock on the splice data path.
+A helper function "tracing_lseek()" already exists for this use case. Have
+the file_operations for the recursed_functions file use that.
 
 Cc: stable@vger.kernel.org
-Fixes: 73a757e63114 ("ring-buffer: Return reader page back into existing ring buffer")
-Link: https://patch.msgid.link/179636441309.1289712.3872630578310009929.stgit@mhiramat.c.googlers.com
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Link: https://patch.msgid.link/20261125162834.2df4c684@gandalf.local.home
+Fixes: 773c16705058e ("ftrace: Add recording of functions that caused recursion")
+Reported-by: sashiko-bot@kernel.org
+Closes: https://sashiko.dev/?list=org.kernel.vger.linux-trace-kernel#/patchset/20260502174741.39636-1-yashsuthar983%40gmail.com
 Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/trace/trace.c |    4 ++++
- 1 file changed, 4 insertions(+)
+ kernel/trace/trace_recursion_record.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/kernel/trace/trace.c
-+++ b/kernel/trace/trace.c
-@@ -41,6 +41,7 @@
- #include <linux/init.h>
- #include <linux/panic_notifier.h>
- #include <linux/poll.h>
-+#include <linux/file.h>
- #include <linux/nmi.h>
- #include <linux/fs.h>
- #include <linux/trace.h>
-@@ -7996,6 +7997,7 @@ static int tracing_buffers_release(struc
- }
+--- a/kernel/trace/trace_recursion_record.c
++++ b/kernel/trace/trace_recursion_record.c
+@@ -219,7 +219,7 @@ static const struct file_operations recu
+ 	.open           = recursed_function_open,
+ 	.write		= recursed_function_write,
+ 	.read           = seq_read,
+-	.llseek         = seq_lseek,
++	.llseek         = tracing_lseek,
+ 	.release        = recursed_function_release,
+ };
  
- struct buffer_ref {
-+	struct file			*file;
- 	struct trace_buffer		*buffer;
- 	struct buffer_data_read_page	*rpage;
- 	int				cpu;
-@@ -8007,6 +8009,7 @@ static void buffer_ref_release(struct bu
- 	if (!refcount_dec_and_test(&ref->refcount))
- 		return;
- 	ring_buffer_free_read_page(ref->buffer, ref->cpu, ref->rpage);
-+	fput(ref->file);
- 	kfree(ref);
- }
- 
-@@ -8128,6 +8131,7 @@ tracing_buffers_splice_read(struct file
- 			break;
- 		}
- 
-+		ref->file = get_file(file);
- 		page = virt_to_page(ring_buffer_read_page_data(ref->rpage));
- 
- 		spd.pages[i] = page;
 
 
