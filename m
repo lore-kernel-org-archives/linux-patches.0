@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796918056;
-	b=VSxOGx5FOfz1aDSwT9E54M6+ynnYTsedld5R03bNf1hAVODR2HOUv53KwYrsOwlfuQZw
-	 wOKnNoO3j0DGa5uIZgWw+OZ+Gpva4uU6yAaaMpsh0ObSwlRQjZnNkIUs4oRl77PTorq/S
-	 f7Idxl6eg9F7Q5BN4hf/eZg0DGdxejiZrOabJmiAAdVjF+HqVyIAbFyOavbmTa4Qj5fNA
-	 CVJANxLJ1Z8eU/4KK72gTF68enR086FSYggN8J7SxZWTOGJaYXAz5gqKnRvo3PyyR7txQ
-	 sCNCrISy+nk3CBvYF5OIfsQsexESLXB0f4e3sm1BJHCUJVjnt4dh+gqM292cky9Ci9w==
+	t=1796918059;
+	b=5B52tSczdR+lw2wEhTrJvgmG/vx1+IVCY5V3QWRMhXS51v0HzfXC3znvmUSLjCHLaB2S
+	 OLmbuY+Xq0WT9qhRd8nAXIC86Eb6D389BK97sdL9aZOsojZ+rwd1EG+KikqH7X8AdzdBO
+	 vLu5S5SWCTAUGwy7y3ZRJCoNM4ZyoaTkM8PNjUXU/fXj1UMoZ3mejxoDh+3iLsKKQMjrp
+	 riOKLHH3ux+iiF5LK6ZpM4MptQ/gEB87g1idrU2BuMJVj9Y1hzBFoygNdYQeYKaxkcNA/
+	 WsGBmnMj/BRyY1pgoGZLzbdbYOuUaDjyOLyCitkwZ2iEOE7HYFXdSVP/kezedad9qxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796918056;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796918059;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=nccftjwkGubWegeDubyD5IpRiKDglfGVtNeogTxhsPY=;
-	b=sbDfVrBX76cbXmO9lkC9DcNwrPyhwaAjRWQcG7BsiTI54+xIJ7phLIziEbIhuIpMg0bT
-	 Hu4doIxaVDe6VZrCdKJoIxnwE9AWGHnyKLhMbOziuJjCjM6UMLnVzq1fbsvIzjrFNXKPE
-	 pp1zuUmB0xjMScHD2ryCXyeNXHSRFT0BBrVjNQfdcqf8bGzyaX4bUGYC6ru+aYXaglarw
-	 9zQOaTwWEuNpSIfGhi02PNSKU/hJPlwJDC6sZfschBHgCYBV9hCGd+b3biLp5/c44uaeA
-	 HAlsJ89RcTPFR/HunbCMITmsWaabhpfTl1sa3F/huMnJJx28kXElZmjvTVg94y1G1lg==
+	bh=joylGFzkmrSGp9KInKKI9FkTnv+GTb75ylUAxeXJG+M=;
+	b=bc3HSSPJyn59pqVvrOVlpfgVFf9aF9i1C8BphwVuDwKqAr6amGX6NNWPhfts7Nd4BcWr
+	 +lPh+FLjBSAq61DKRH8jMj/E+Hqi55eQgC5y6+Op0uc47nGwD0BMYHVMLaN3oouyWZxC5
+	 D7KZWHEZeFS7njv0pXNbzhF3CCzvSpeJZMqNDsOHuJ3NpsKF5IaBiFAzcs6Wx9JuPHn55
+	 0KYInkctrfun5N5IYRG0TjjAXWZS5r0nYrmFX0w+qDReEbogD7Fz0WcmV/cLR3+7dqoGD
+	 frv0pa3NawlN/Y/jq/HKrwHA8MGU2Xmod7CBMdgjqMd2asz/uPdIF5TEdyiDY/Csx/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=krrEKWJv;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="A8pj4M/H";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F66B606A31A;
-	Thu, 10 Dec 2026 15:54:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E02C606A325;
+	Thu, 10 Dec 2026 15:54:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=krrEKWJv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C74171F00A04;
-	Thu, 10 Dec 2026 15:54:15 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=A8pj4M/H
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95C2D1F0092B;
+	Thu, 10 Dec 2026 15:54:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796918056;
-	bh=nccftjwkGubWegeDubyD5IpRiKDglfGVtNeogTxhsPY=;
+	s=korg; t=1796918059;
+	bh=joylGFzkmrSGp9KInKKI9FkTnv+GTb75ylUAxeXJG+M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=krrEKWJv5gsBqzuv5UaQxR8I4gNED9vAxeQts1VdkwAScrcx4KMNUKt5wSIrqICS6
-	 c6OW7WeirvR7Y0i6OBlCemfp1yAEDXTBTh0T/pCja0AzWz8IGznrwjEJveE6RCLOR8
-	 6mIBRtsZJar/OLDcN7WPrTOGwLACk8Me0AEFdHT8=
+	b=A8pj4M/HdKipVyz9/iwjvGsKm3WgTG3vQH/jbPuUhI+5EcS6rCzTh0hzHIquq5bl3
+	 SKxomBDwLzJb4ZVHztFppRAy4DbchR21J1rSrx7LRtcVBUQsPH6ir/kPOiwdZwcOW6
+	 uPhvOMsUx2pkgRnImzJprR3QHUrkO8837/Vf9nFk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Johan Hovold <johan@kernel.org>,
-	"William A. Kennington III" <william@wkennington.com>,
-	Oliver Neukum <oneukum@suse.com>
-Subject: [PATCH 6.1 442/443] Revert "USB: cdc-acm: refuse writes after disconnect"
-Date: Thu, 10 Dec 2026 14:40:45 +0100
-Message-ID: <20261210134031.819693504@linuxfoundation.org>
+	Douglas Anderson <dianders@chromium.org>,
+	CK Hu <ck.hu@mediatek.com>,
+	Chun-Kuang Hu <chunkuang.hu@kernel.org>
+Subject: [PATCH 6.1 443/443] drm/mediatek: dp: drm_err => dev_err in HPD path to avoid NULL ptr
+Date: Thu, 10 Dec 2026 14:40:46 +0100
+Message-ID: <20261210134031.845674208@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -68,86 +68,64 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+From: Douglas Anderson <dianders@chromium.org>
 
-commit 35b44c7f0c7ac06c53c8e7a70cb57a7ca000b88c upstream.
+commit 106a6de46cf4887d535018185ec528ce822d6d84 upstream.
 
-This reverts commit b92566b2648c5661a571f693336dba7a32d5dc3b.
+The function mtk_dp_wait_hpd_asserted() may be called before the
+`mtk_dp->drm_dev` pointer is assigned in mtk_dp_bridge_attach().
+Specifically it can be called via this callpath:
+ - mtk_edp_wait_hpd_asserted
+ - [panel probe]
+ - dp_aux_ep_probe
 
-It's not the correct fix.
+Using "drm" level prints anywhere in this callpath causes a NULL
+pointer dereference. Change the error message directly in
+mtk_dp_wait_hpd_asserted() to dev_err() to avoid this. Also change the
+error messages in mtk_dp_parse_capabilities(), which is called by
+mtk_dp_wait_hpd_asserted().
 
-Reported-by: Johan Hovold <johan@kernel.org>
-Link: https://lore.kernel.org/r/awAtdlEpSLc1ges1@hovoldconsulting.com
-Fixes: b92566b2648c ("USB: cdc-acm: refuse writes after disconnect")
-Cc: William A. Kennington III <william@wkennington.com>
-Cc: Oliver Neukum <oneukum@suse.com>
+While touching these prints, also add the error code to them to make
+future debugging easier.
+
+Fixes: 7eacba9a083b ("drm/mediatek: dp: Add .wait_hpd_asserted() for AUX bus")
+Signed-off-by: Douglas Anderson <dianders@chromium.org>
+Reviewed-by: CK Hu <ck.hu@mediatek.com>
+Link: https://patchwork.kernel.org/project/dri-devel/patch/20250116094249.1.I29b0b621abb613ddc70ab4996426a3909e1aa75f@changeid/
+Signed-off-by: Chun-Kuang Hu <chunkuang.hu@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/class/cdc-acm.c |   18 ++++++------------
- 1 file changed, 6 insertions(+), 12 deletions(-)
+ drivers/gpu/drm/mediatek/mtk_dp.c |    6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
---- a/drivers/usb/class/cdc-acm.c
-+++ b/drivers/usb/class/cdc-acm.c
-@@ -745,7 +745,6 @@ static void acm_port_destruct(struct tty
- 	if (acm->minor != ACM_MINOR_INVALID)
- 		acm_release_minor(acm);
- 	usb_put_intf(acm->control);
--	usb_put_intf(acm->data);
- 	kfree(acm->country_codes);
- 	kfree(acm);
- }
-@@ -831,11 +830,6 @@ static int acm_tty_write(struct tty_stru
- 	dev_vdbg(&acm->data->dev, "%d bytes from tty layer\n", count);
+--- a/drivers/gpu/drm/mediatek/mtk_dp.c
++++ b/drivers/gpu/drm/mediatek/mtk_dp.c
+@@ -1619,7 +1619,7 @@ static int mtk_dp_parse_capabilities(str
  
- 	spin_lock_irqsave(&acm->write_lock, flags);
--	if (acm->disconnected) {
--		spin_unlock_irqrestore(&acm->write_lock, flags);
--		return -ENODEV;
--	}
--
- 	wbn = acm_wb_alloc(acm);
- 	if (wbn < 0) {
- 		spin_unlock_irqrestore(&acm->write_lock, flags);
-@@ -843,6 +837,12 @@ static int acm_tty_write(struct tty_stru
+ 	ret = drm_dp_dpcd_readb(&mtk_dp->aux, DP_MSTM_CAP, &val);
+ 	if (ret < 1) {
+-		drm_err(mtk_dp->drm_dev, "Read mstm cap failed\n");
++		dev_err(mtk_dp->dev, "Read mstm cap failed: %zd\n", ret);
+ 		return ret == 0 ? -EIO : ret;
  	}
- 	wb = &acm->wb[wbn];
  
-+	if (!acm->dev) {
-+		wb->use = false;
-+		spin_unlock_irqrestore(&acm->write_lock, flags);
-+		return -ENODEV;
-+	}
-+
- 	count = (count > acm->writesize) ? acm->writesize : count;
- 	dev_vdbg(&acm->data->dev, "writing %d bytes\n", count);
- 	memcpy(wb->buf, buf, count);
-@@ -872,9 +872,6 @@ static int acm_tty_write(struct tty_stru
- static unsigned int acm_tty_write_room(struct tty_struct *tty)
- {
- 	struct acm *acm = tty->driver_data;
--
--	if (acm->disconnected)
--		return 0;
- 	/*
- 	 * Do not let the line discipline to know that we have a reserve,
- 	 * or it might get too enthusiastic.
-@@ -1372,7 +1369,6 @@ made_compressed_probe:
- 	acm->data = data_interface;
+@@ -1629,7 +1629,7 @@ static int mtk_dp_parse_capabilities(str
+ 					DP_DEVICE_SERVICE_IRQ_VECTOR_ESI0,
+ 					&val);
+ 		if (ret < 1) {
+-			drm_err(mtk_dp->drm_dev, "Read irq vector failed\n");
++			dev_err(mtk_dp->dev, "Read irq vector failed: %zd\n", ret);
+ 			return ret == 0 ? -EIO : ret;
+ 		}
  
- 	usb_get_intf(acm->control); /* undone in destruct() */
--	usb_get_intf(acm->data);
+@@ -1916,7 +1916,7 @@ static int mtk_dp_wait_hpd_asserted(stru
  
- 	minor = acm_alloc_minor(acm);
- 	if (minor < 0) {
-@@ -1600,9 +1596,7 @@ static void acm_disconnect(struct usb_in
- 	if (!acm)
- 		return;
+ 	ret = mtk_dp_parse_capabilities(mtk_dp);
+ 	if (ret) {
+-		drm_err(mtk_dp->drm_dev, "Can't parse capabilities\n");
++		dev_err(mtk_dp->dev, "Can't parse capabilities: %d\n", ret);
+ 		return ret;
+ 	}
  
--	spin_lock_irq(&acm->write_lock);
- 	acm->disconnected = true;
--	spin_unlock_irq(&acm->write_lock);
- 	/*
- 	 * there is a circular dependency. acm_softint() can resubmit
- 	 * the URBs in error handling so we need to block any
 
 
