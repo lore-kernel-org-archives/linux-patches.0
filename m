@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916355;
-	b=bIlhFOG/1VbBpg/4iVKCLm6tb9Ocs7Grj5BMk6fkgwogkZNPjK80BYF+CcvSWUw5cl/a
-	 SUEgUbtDob0D61bqvJQR2sHbL96niH60Sy6htTtp8T1LwX0Yt14sUYPqky/YBCQnZHHGd
-	 u0HMrPhFHQfd2U1Cr907NMwjaNZyHN1a4WMYmd5VbthxbakAef/QJaL1ji+RzFcEtyqaR
-	 wZERhMZ0e80Swvf5tgLAwjOqfk66r8FVvDS1ady4SOV4wUGXZf3TsZEmiyacfUIMUxukP
-	 cnOSZP03YTd8HHNtpKiqiVn9DAkjXabsVlnMDWA+nJo7sN7DW930Wk1zpyjoM9f70FA==
+	t=1796916358;
+	b=UYgvNjyZBaZESjDKEf1rznM6pvkpy/3jPo5wzA77KT9loMay41iR2zjSN3/4aA0xnd2L
+	 +LPDPQyxGcdF/v3zXPO2MH3JZetB84Tvz90Gam0uCrnbLkn1X9FvDwsWVyQFkqaIvWpF/
+	 wF6SW7WFWDLSSBAFdSkfChafNXdA7rgL3QgmTpF1sfhfY4U/8/v38HLEadfH/1PZz/ZTC
+	 cxgCwKgCqSKQ4HuN8MoVD4B8hN3yDUQbLvQZB9q8EM8HUcnxtkOSbP1ysiSjwrOLWsGk+
+	 3pBLH5psZzjvectkNrXPHJFL65THWLtDJ97eTf8977jtMNveohfLBnja9Pwhgkawofg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916355;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916358;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=929zHdDfgBxsamMsHXvSLJob/ylMxc1FQLU7xqFQI5A=;
-	b=alzx5xve5L2zxuPOEv1YveTVZ7fjzJKUfm0PZP2ujVWwkp6M3JisSTdPuVgfKHc5X4GL
-	 CSaOiqnH/2NqKjyJcN7Y+uxbpxdJVvn2wl6ecdXnFjuL9M9CAQntMPOFTFzRtWCviJMj+
-	 22yVQdwLrJmUWZgyWrY2bwdYXsUjLyKuK8Ktq/agWd/ns923pmZlWEtmzcYN8xxdBla6s
-	 AuIIji8OhpuxmOrUEmtD8GpD6CDQ2Lc2zPO96GdfVyyAOC3v909klC5Fe5Nf2NtKkeIqN
-	 OgTYqWbScsuPA1p/PkXqH0+SKolPV7xrvxRuLMuCYwTAtTY7V7yIddfK90Pv/eahXYw==
+	bh=vijzQuEyA2+sRIwWzH5EwLJ9B91iWuDS9RtC69GdeZM=;
+	b=gC9h65lHKEkOJz8he1CyyaY+h8JHJ/kUB7osZtCt3TixOledMnRE+95Eo6RhzB6WKdl9
+	 E+PvoMBlHQzwZD8IlUTrFOzwWjW8Mqh1UJ6uxLAUB9BQ4m2sRv9Pw1XDam5ZeaPBXC+mZ
+	 lFwFQkOYn9JMnsvWIKyfvBhBdJIUkLwDFjrCaYbK/vguURg5Igzvr5eILk46P1zaV9AR7
+	 T6NOgHDw7iIKDXrtlpvUvv4LJrtjfNH0+jZIz5GxJWMkIJ/WM6yPJECwsTfx44uiPq6k6
+	 G7hmIoGnkbU0ZTckaU8CtKuRJnCeR0daG9lmslstvdJ9SqwSxIv+KoxZQ4Wqrd0l3Hg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ntctSelp;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KKeO+DRW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CD09606A31A;
-	Thu, 10 Dec 2026 15:25:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3996D606A31D;
+	Thu, 10 Dec 2026 15:25:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ntctSelp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80E0F1F0092B;
-	Thu, 10 Dec 2026 15:25:54 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KKeO+DRW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D3911F0092B;
+	Thu, 10 Dec 2026 15:25:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916355;
-	bh=929zHdDfgBxsamMsHXvSLJob/ylMxc1FQLU7xqFQI5A=;
+	s=korg; t=1796916358;
+	bh=vijzQuEyA2+sRIwWzH5EwLJ9B91iWuDS9RtC69GdeZM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ntctSelpyOqFFjGaLUF640BUXeAk7rPtcFSIupeP+Abt+SqrdVnDX32/ijNOZOibn
-	 43nkcWVWIDcI/G9IY1sBf2RHu6fWAVWkHsrAAWyhHdACno132RVWGPQIuXn7HCpBtv
-	 MHXXLKTFgrKcrkCegC+8OpbSUG804QOcDDgNAcQs=
+	b=KKeO+DRWzAfw+zqUWQUkwyBZCaZDhsjoGTfMMkE4J62RUm8mIaIwe0txjYVX8x9h0
+	 4IERxXpAy4+7mFdXfHKBMVcGC/Skn7uMYY7kryfavgVnNYRwQsW9vBwJvMuBjH/wWU
+	 LKraTocbq2hbSNRfCfWqTySAMYRSe4Pcy+YVyGmk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
+	Cen Zhang <zzzccc427@gmail.com>,
 	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 346/502] Bluetooth: hci_debugfs: Fix racy toggling of debugfs controlled flags
-Date: Thu, 10 Dec 2026 14:38:14 +0100
-Message-ID: <20261210134032.342680058@linuxfoundation.org>
+Subject: [PATCH 6.6 347/502] Bluetooth: hci_sync: Fix remaining advertising instance UAFs
+Date: Thu, 10 Dec 2026 14:38:15 +0100
+Message-ID: <20261210134032.368503005@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -68,159 +68,669 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+From: Cen Zhang <zzzccc427@gmail.com>
 
-[ Upstream commit b49abf5f92ea0e03ebc0fe41ce4af87b094fe9b5 ]
+[ Upstream commit d7e77168da348d8ac0fdb3b3aa7ce1ccc83208a7 ]
 
-The debugfs writers checked the current state of the flag, then blindly
-inverted it with hci_dev_change_flag(). Two concurrent writers both pass
-the check and the second inversion undoes the first one, leaving the flag
-out of sync with the actual controller/SMP channel state (e.g. DUT mode
-flag vs controller, or the BR/EDR SMP channel being leaked or removed
-twice).
+hci_enable_ext_advertising_sync() looks up the advertising instance
+without hdev->lock and then reads it, while HCI event processing can
+free the instance under the lock:
 
-Set or clear the flag explicitly instead, redo the dut_mode check under
-hci_req_sync_lock() and serialize smp_force_bredr() with hdev->lock. The
-same applies to the quirk attributes.
+  Request work                    HCI event work
+  hci_enable_ext_advertising_sync()
+    adv = hci_find_adv_instance()
+                                  hci_cc_le_clear_adv_sets()
+                                    hci_dev_lock(hdev)
+                                    hci_remove_adv_instance()
+                                      kfree(adv)
+                                    hci_dev_unlock(hdev)
+    reads adv->enabled
 
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Link: https://sashiko.dev/#/bug/linux-442108d5-76ce-44a1-a84d-16b44d6a26a6
-Fixes: 4b4148e9acc1 ("Bluetooth: Add support for setting DUT mode")
-Fixes: b55d1abf568c ("Bluetooth: Expose quirks through debugfs")
-Assisted-by: OpenCode:claude-fable-5.2
+Since the conversion to hci_sync, the advertising request paths run
+without hdev->lock, and the periodic advertising, advertising timeout
+and mesh code added later does the same, while management commands and
+HCI event processing still add and free instances under the lock. The
+same unlocked use exists in:
+
+ - hci_set_adv_data_sync(), hci_disable_ext_adv_instance_sync(),
+   the periodic advertising enable
+   and disable helpers, hci_schedule_adv_instance_sync(),
+   adv_expire_sync() and set_advertising_complete()
+ - hci_enable_advertising_sync() and hci_start_per_adv_sync(), which
+   keep the instance across HCI commands
+ - hci_remove_advertising_sync() and hci_clear_adv_instance_sync(),
+   which keep the next instance as a pointer
+ - mesh_send_sync(), which adds the mesh instance
+ - the walks of hdev->adv_instances in hci_dev_open_sync(),
+   hci_dev_close_sync(), hci_resume_advertising_sync() and
+   hci_powered_update_adv_sync()
+
+Fix them as commit cdc36db204ff ("Bluetooth: hci_sync: Fix advertising
+data UAFs") does for the extended advertising data paths: look the
+instance up under hdev->lock, copy what is needed, and release the lock
+before a command is sent, since command completion handlers take it.
+Keep the next instance as an instance number. Walks that send no command
+hold the lock, as hci_clear_adv_sync() does. The resume and power on
+walks send a command per instance and cannot hold it, so they copy the
+instance numbers under the lock into a fixed stack array first. Instance
+identifiers are nonzero u8 values, so 255 bytes cover the whole
+namespace. This preserves list order without adding an allocation
+failure after the resume path consumes its pause state.
+
+Use a u32 for the timeout-to-milliseconds conversion before converting
+to the controller's 10 ms units, and clamp the result to U16_MAX. The
+old u16 intermediate wrapped timeouts longer than 65 seconds.
+
+KASAN report as below:
+
+    BUG: KASAN: slab-use-after-free in
+     hci_enable_ext_advertising_sync+0x2fd/0x330
+    Read of size 1 at addr ffff88811673b810 by task kworker/u17:0/492
+
+    Workqueue: hci0 hci_cmd_sync_work
+    Call Trace:
+     hci_enable_ext_advertising_sync+0x2fd/0x330
+     add_ext_adv_data_sync+0x1f8/0x250
+     hci_cmd_sync_work+0x1b3/0x450
+
+    Allocated by task 490:
+     hci_add_adv_instance+0x627/0x960
+     add_ext_adv_params+0x4d4/0xaf0
+     hci_sock_sendmsg+0x128b/0x22e0
+
+    Freed by task 495:
+     kfree+0x307/0x580
+     hci_remove_adv_instance+0x226/0x4f0
+     hci_cc_le_clear_adv_sets+0x2a5/0x400
+     hci_cmd_complete_evt+0x373/0xab0
+     hci_event_packet+0x4e8/0xc70
+     hci_rx_work+0x367/0xf00
+
+    The buggy address belongs to the object at ffff88811673b800
+     which belongs to the cache kmalloc-1k of size 1024
+    The buggy address is located 16 bytes inside of
+     freed 1024-byte region [ffff88811673b800, ffff88811673bc00)
+
+Fixes: cba6b758711c ("Bluetooth: hci_sync: Make use of hci_cmd_sync_queue set 2")
+Fixes: eca0ae4aea66 ("Bluetooth: Add initial implementation of BIS connections")
+Fixes: c249ea9b4309 ("Bluetooth: Move Adv Instance timer to hci_sync")
+Fixes: b338d91703fa ("Bluetooth: Implement support for Mesh")
+Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
 Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
-[ sashal: Changed the assign_bit() argument from hdev->quirk_flags to &hdev->quirks to match the single unsigned long field. ]
+[ sashal: Used the advertising instance number directly as the extended advertising handle and the periodic advertising lookup key. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/bluetooth/hci_debugfs.c | 32 +++++++++++++++++++++++++-------
- net/bluetooth/smp.c         | 25 +++++++++++++++++++------
- 2 files changed, 44 insertions(+), 13 deletions(-)
+ net/bluetooth/hci_sync.c | 230 ++++++++++++++++++++++++++++-----------
+ net/bluetooth/mgmt.c     |  29 +++--
+ 2 files changed, 189 insertions(+), 70 deletions(-)
 
-diff --git a/net/bluetooth/hci_debugfs.c b/net/bluetooth/hci_debugfs.c
-index dc846c37bf6cc..64870a3264e14 100644
---- a/net/bluetooth/hci_debugfs.c
-+++ b/net/bluetooth/hci_debugfs.c
-@@ -63,7 +63,7 @@ static ssize_t __name ## _write(struct file *file,			      \
- 	if (enable == test_bit(__quirk, &hdev->quirks))			      \
- 		return -EALREADY;					      \
- 									      \
--	change_bit(__quirk, &hdev->quirks);				      \
-+	assign_bit(__quirk, &hdev->quirks, enable);			      \
- 									      \
- 	return count;							      \
- }									      \
-@@ -781,7 +781,10 @@ static ssize_t force_static_address_write(struct file *file,
- 	if (enable == hci_dev_test_flag(hdev, HCI_FORCE_STATIC_ADDR))
- 		return -EALREADY;
- 
--	hci_dev_change_flag(hdev, HCI_FORCE_STATIC_ADDR);
-+	if (enable)
-+		hci_dev_set_flag(hdev, HCI_FORCE_STATIC_ADDR);
-+	else
-+		hci_dev_clear_flag(hdev, HCI_FORCE_STATIC_ADDR);
- 
- 	return count;
- }
-@@ -1185,7 +1188,10 @@ static ssize_t force_no_mitm_write(struct file *file,
- 	if (enable == hci_dev_test_flag(hdev, HCI_FORCE_NO_MITM))
- 		return -EALREADY;
- 
--	hci_dev_change_flag(hdev, HCI_FORCE_NO_MITM);
-+	if (enable)
-+		hci_dev_set_flag(hdev, HCI_FORCE_NO_MITM);
-+	else
-+		hci_dev_clear_flag(hdev, HCI_FORCE_NO_MITM);
- 
- 	return count;
- }
-@@ -1311,20 +1317,32 @@ static ssize_t dut_mode_write(struct file *file, const char __user *user_buf,
- 		return -EALREADY;
- 
- 	hci_req_sync_lock(hdev);
-+
-+	/* Check again now that concurrent writers are excluded */
-+	if (enable == hci_dev_test_flag(hdev, HCI_DUT_MODE)) {
-+		hci_req_sync_unlock(hdev);
-+		return -EALREADY;
-+	}
-+
- 	if (enable)
- 		skb = __hci_cmd_sync(hdev, HCI_OP_ENABLE_DUT_MODE, 0, NULL,
- 				     HCI_CMD_TIMEOUT);
- 	else
- 		skb = __hci_cmd_sync(hdev, HCI_OP_RESET, 0, NULL,
- 				     HCI_CMD_TIMEOUT);
--	hci_req_sync_unlock(hdev);
--
--	if (IS_ERR(skb))
-+	if (IS_ERR(skb)) {
-+		hci_req_sync_unlock(hdev);
- 		return PTR_ERR(skb);
-+	}
- 
- 	kfree_skb(skb);
- 
--	hci_dev_change_flag(hdev, HCI_DUT_MODE);
-+	if (enable)
-+		hci_dev_set_flag(hdev, HCI_DUT_MODE);
-+	else
-+		hci_dev_clear_flag(hdev, HCI_DUT_MODE);
-+
-+	hci_req_sync_unlock(hdev);
- 
- 	return count;
- }
-diff --git a/net/bluetooth/smp.c b/net/bluetooth/smp.c
-index e0f2a39f286c4..d9a03e45a876d 100644
---- a/net/bluetooth/smp.c
-+++ b/net/bluetooth/smp.c
-@@ -3405,8 +3405,14 @@ static void smp_del_chan(struct l2cap_chan *chan)
- 
- int smp_force_bredr(struct hci_dev *hdev, bool enable)
+diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
+index 8d39059e886e7..65633c9e910e6 100644
+--- a/net/bluetooth/hci_sync.c
++++ b/net/bluetooth/hci_sync.c
+@@ -573,7 +573,8 @@ static void cancel_adv_timeout(struct hci_dev *hdev)
+ int hci_clear_adv_instance_sync(struct hci_dev *hdev, struct sock *sk,
+ 				u8 instance, bool force)
  {
--	if (enable == hci_dev_test_flag(hdev, HCI_FORCE_BREDR_SMP))
--		return -EALREADY;
-+	int err = 0;
-+
+-	struct adv_info *adv_instance, *n, *next_instance = NULL;
++	struct adv_info *adv_instance, *n;
++	u8 next_instance = 0;
+ 	int err;
+ 	u8 rem_inst;
+ 
+@@ -581,12 +582,20 @@ int hci_clear_adv_instance_sync(struct hci_dev *hdev, struct sock *sk,
+ 	if (!instance || hdev->cur_adv_instance == instance)
+ 		cancel_adv_timeout(hdev);
+ 
++	/* This is safe as long as there is no command send while the
++	 * lock is held.
++	 */
 +	hci_dev_lock(hdev);
 +
-+	if (enable == hci_dev_test_flag(hdev, HCI_FORCE_BREDR_SMP)) {
-+		err = -EALREADY;
-+		goto unlock;
+ 	/* Get the next instance to advertise BEFORE we remove
+ 	 * the current one. This can be the same instance again
+ 	 * if there is only one instance.
+ 	 */
+-	if (instance && hdev->cur_adv_instance == instance)
+-		next_instance = hci_get_next_instance(hdev, instance);
++	if (instance && hdev->cur_adv_instance == instance) {
++		adv_instance = hci_get_next_instance(hdev, instance);
++		if (adv_instance)
++			next_instance = adv_instance->instance;
 +	}
  
- 	/* The channels are only registered while the controller is powered
- 	 * and LE capable. Otherwise just record the flag, smp_register() will
-@@ -3417,8 +3423,10 @@ int smp_force_bredr(struct hci_dev *hdev, bool enable)
+ 	if (instance == 0x00) {
+ 		list_for_each_entry_safe(adv_instance, n, &hdev->adv_instances,
+@@ -605,9 +614,8 @@ int hci_clear_adv_instance_sync(struct hci_dev *hdev, struct sock *sk,
+ 		if (force || (adv_instance && adv_instance->timeout &&
+ 			      !adv_instance->remaining_time)) {
+ 			/* Don't advertise a removed instance. */
+-			if (next_instance &&
+-			    next_instance->instance == instance)
+-				next_instance = NULL;
++			if (next_instance == instance)
++				next_instance = 0;
  
- 		if (hdev->smp_data && !hdev->smp_bredr_data) {
- 			chan = smp_add_cid(hdev, L2CAP_CID_SMP_BREDR);
--			if (IS_ERR(chan))
--				return PTR_ERR(chan);
-+			if (IS_ERR(chan)) {
-+				err = PTR_ERR(chan);
-+				goto unlock;
-+			}
- 
- 			hdev->smp_bredr_data = chan;
- 		}
-@@ -3432,9 +3440,14 @@ int smp_force_bredr(struct hci_dev *hdev, bool enable)
+ 			err = hci_remove_adv_instance(hdev, instance);
+ 			if (!err)
+@@ -615,12 +623,13 @@ int hci_clear_adv_instance_sync(struct hci_dev *hdev, struct sock *sk,
  		}
  	}
  
--	hci_dev_change_flag(hdev, HCI_FORCE_BREDR_SMP);
-+	if (enable)
-+		hci_dev_set_flag(hdev, HCI_FORCE_BREDR_SMP);
-+	else
-+		hci_dev_clear_flag(hdev, HCI_FORCE_BREDR_SMP);
++	hci_dev_unlock(hdev);
++
+ 	if (!hdev_is_powered(hdev) || hci_dev_test_flag(hdev, HCI_ADVERTISING))
+ 		return 0;
  
--	return 0;
+ 	if (next_instance && !ext_adv_capable(hdev))
+-		return hci_schedule_adv_instance_sync(hdev,
+-						      next_instance->instance,
++		return hci_schedule_adv_instance_sync(hdev, next_instance,
+ 						      false);
+ 
+ 	return 0;
+@@ -1428,8 +1437,14 @@ static int hci_set_adv_data_sync(struct hci_dev *hdev, u8 instance)
+ 
+ 	memset(&cp, 0, sizeof(cp));
+ 
++	if (instance)
++		hci_dev_lock(hdev);
++
+ 	len = eir_create_adv_data(hdev, instance, cp.data, sizeof(cp.data));
+ 
++	if (instance)
++		hci_dev_unlock(hdev);
++
+ 	/* There's nothing to do if the data hasn't changed */
+ 	if (hdev->adv_data_len == len &&
+ 	    memcmp(cp.data, hdev->adv_data, len) == 0)
+@@ -1716,17 +1731,30 @@ int hci_enable_ext_advertising_sync(struct hci_dev *hdev, u8 instance)
+ 	struct hci_cp_le_set_ext_adv_enable *cp;
+ 	struct hci_cp_ext_adv_set *set;
+ 	u8 data[sizeof(*cp) + sizeof(*set) * 1];
+-	struct adv_info *adv;
++	u32 duration = 0;
+ 
+ 	if (instance > 0) {
++		struct adv_info *adv;
++
++		hci_dev_lock(hdev);
+ 		adv = hci_find_adv_instance(hdev, instance);
+-		if (!adv)
++		if (!adv) {
++			hci_dev_unlock(hdev);
+ 			return -EINVAL;
++		}
+ 		/* If already enabled there is nothing to do */
+-		if (adv->enabled)
++		if (adv->enabled) {
++			hci_dev_unlock(hdev);
+ 			return 0;
+-	} else {
+-		adv = NULL;
++		}
++
++		/* Set duration per instance since controller is
++		 * responsible for scheduling it.
++		 */
++		if (adv->timeout)
++			duration = adv->mesh ? adv->timeout :
++					       adv->timeout * MSEC_PER_SEC;
++		hci_dev_unlock(hdev);
+ 	}
+ 
+ 	cp = (void *)data;
+@@ -1741,16 +1769,8 @@ int hci_enable_ext_advertising_sync(struct hci_dev *hdev, u8 instance)
+ 
+ 	set->handle = instance;
+ 
+-	/* Set duration per instance since controller is responsible for
+-	 * scheduling it.
+-	 */
+-	if (adv && adv->timeout) {
+-		u16 duration = adv->mesh ? adv->timeout :
+-					   adv->timeout * MSEC_PER_SEC;
+-
+-		/* Time = N * 10 ms */
+-		set->duration = cpu_to_le16(duration / 10);
+-	}
++	/* Time = N * 10 ms */
++	set->duration = cpu_to_le16(min_t(u32, duration / 10, U16_MAX));
+ 
+ 	return __hci_cmd_sync_status(hdev, HCI_OP_LE_SET_EXT_ADV_ENABLE,
+ 				     sizeof(*cp) +
+@@ -1776,11 +1796,15 @@ int hci_start_ext_adv_sync(struct hci_dev *hdev, u8 instance)
+ int hci_disable_per_advertising_sync(struct hci_dev *hdev, u8 instance)
+ {
+ 	struct hci_cp_le_set_per_adv_enable cp;
+-	struct adv_info *adv = NULL;
++	struct adv_info *adv;
++	bool enabled;
+ 
+ 	/* If periodic advertising already disabled there is nothing to do. */
++	hci_dev_lock(hdev);
+ 	adv = hci_find_adv_instance(hdev, instance);
+-	if (!adv || !adv->periodic_enabled)
++	enabled = adv && adv->periodic_enabled;
++	hci_dev_unlock(hdev);
++	if (!enabled)
+ 		return 0;
+ 
+ 	memset(&cp, 0, sizeof(cp));
+@@ -1852,11 +1876,15 @@ static int hci_set_per_adv_data_sync(struct hci_dev *hdev, u8 instance)
+ static int hci_enable_per_advertising_sync(struct hci_dev *hdev, u8 instance)
+ {
+ 	struct hci_cp_le_set_per_adv_enable cp;
+-	struct adv_info *adv = NULL;
++	struct adv_info *adv;
++	bool enabled;
+ 
+ 	/* If periodic advertising already enabled there is nothing to do. */
++	hci_dev_lock(hdev);
+ 	adv = hci_find_adv_instance(hdev, instance);
+-	if (adv && adv->periodic_enabled)
++	enabled = adv && adv->periodic_enabled;
++	hci_dev_unlock(hdev);
++	if (enabled)
+ 		return 0;
+ 
+ 	memset(&cp, 0, sizeof(cp));
+@@ -1871,25 +1899,36 @@ static int hci_enable_per_advertising_sync(struct hci_dev *hdev, u8 instance)
+ /* Checks if periodic advertising data contains a Basic Announcement and if it
+  * does generates a Broadcast ID and add Broadcast Announcement.
+  */
+-static int hci_adv_bcast_annoucement(struct hci_dev *hdev, struct adv_info *adv)
++static int hci_adv_bcast_annoucement(struct hci_dev *hdev, u8 instance)
+ {
++	struct adv_info *adv;
+ 	u8 bid[3];
+ 	u8 ad[HCI_MAX_EXT_AD_LENGTH];
+ 	u8 len;
++	int err = 0;
+ 
+-	/* Skip if NULL adv as instance 0x00 is used for general purpose
++	/* Skip if instance 0x00 as it is used for general purpose
+ 	 * advertising so it cannot used for the likes of Broadcast Announcement
+ 	 * as it can be overwritten at any point.
+ 	 */
+-	if (!adv)
++	if (!instance)
+ 		return 0;
+ 
++	hci_dev_lock(hdev);
++
++	/* The instance may have been removed while waiting for the
++	 * controller, in which case there is nothing to announce.
++	 */
++	adv = hci_find_adv_instance(hdev, instance);
++	if (!adv)
++		goto unlock;
++
+ 	/* Check if PA data doesn't contains a Basic Audio Announcement then
+ 	 * there is nothing to do.
+ 	 */
+ 	if (!eir_get_service_data(adv->per_adv_data, adv->per_adv_data_len,
+ 				  0x1851, NULL))
+-		return 0;
++		goto unlock;
+ 
+ 	/* Check if advertising data already has a Broadcast Announcement since
+ 	 * the process may want to control the Broadcast ID directly and in that
+@@ -1897,34 +1936,44 @@ static int hci_adv_bcast_annoucement(struct hci_dev *hdev, struct adv_info *adv)
+ 	 */
+ 	if (eir_get_service_data(adv->adv_data, adv->adv_data_len, 0x1852,
+ 				 NULL))
+-		return 0;
++		goto unlock;
+ 
+ 	/* Generate Broadcast ID */
+ 	get_random_bytes(bid, sizeof(bid));
+ 	len = eir_append_service_data(ad, 0, 0x1852, bid, sizeof(bid));
+ 	if (adv->adv_data_len > sizeof(ad) - len) {
+ 		bt_dev_err(hdev, "No room for Broadcast Announcement");
+-		return -EINVAL;
++		err = -EINVAL;
++		goto unlock;
+ 	}
+ 
+ 	memcpy(ad + len, adv->adv_data, adv->adv_data_len);
+-	hci_set_adv_instance_data(hdev, adv->instance, len + adv->adv_data_len,
++	hci_set_adv_instance_data(hdev, instance, len + adv->adv_data_len,
+ 				  ad, 0, NULL);
+ 
+-	return hci_update_adv_data_sync(hdev, adv->instance);
++	hci_dev_unlock(hdev);
++
++	return hci_update_adv_data_sync(hdev, instance);
++
 +unlock:
 +	hci_dev_unlock(hdev);
 +	return err;
  }
  
- int smp_register(struct hci_dev *hdev)
+ int hci_start_per_adv_sync(struct hci_dev *hdev, u8 instance, u8 data_len,
+ 			   u8 *data, u32 flags, u16 min_interval,
+ 			   u16 max_interval, u16 sync_interval)
+ {
+-	struct adv_info *adv = NULL;
++	struct adv_info *adv;
++	u8 bcast_instance = 0;
+ 	int err;
+ 	bool added = false;
+ 
+ 	hci_disable_per_advertising_sync(hdev, instance);
+ 
+ 	if (instance) {
++		hci_dev_lock(hdev);
++
+ 		adv = hci_find_adv_instance(hdev, instance);
+ 		if (adv) {
+ 			/* Turn it into periodic advertising */
+@@ -1939,11 +1988,17 @@ int hci_start_per_adv_sync(struct hci_dev *hdev, u8 instance, u8 data_len,
+ 						   data_len, data,
+ 						   sync_interval,
+ 						   sync_interval);
+-			if (IS_ERR(adv))
++			if (IS_ERR(adv)) {
++				hci_dev_unlock(hdev);
+ 				return PTR_ERR(adv);
++			}
+ 			adv->pending = false;
+ 			added = true;
+ 		}
++
++		bcast_instance = adv->instance;
++
++		hci_dev_unlock(hdev);
+ 	}
+ 
+ 	/* Start advertising */
+@@ -1951,7 +2006,7 @@ int hci_start_per_adv_sync(struct hci_dev *hdev, u8 instance, u8 data_len,
+ 	if (err < 0)
+ 		goto fail;
+ 
+-	err = hci_adv_bcast_annoucement(hdev, adv);
++	err = hci_adv_bcast_annoucement(hdev, bcast_instance);
+ 	if (err < 0)
+ 		goto fail;
+ 
+@@ -1971,8 +2026,11 @@ int hci_start_per_adv_sync(struct hci_dev *hdev, u8 instance, u8 data_len,
+ 	return 0;
+ 
+ fail:
+-	if (added)
++	if (added) {
++		hci_dev_lock(hdev);
+ 		hci_remove_adv_instance(hdev, instance);
++		hci_dev_unlock(hdev);
++	}
+ 
+ 	return err;
+ }
+@@ -2002,6 +2060,7 @@ int hci_enable_advertising_sync(struct hci_dev *hdev)
+ 	u8 own_addr_type, enable = 0x01;
+ 	bool connectable;
+ 	u16 adv_min_interval, adv_max_interval;
++	bool scannable;
+ 	u32 flags;
+ 	u8 status;
+ 
+@@ -2009,8 +2068,25 @@ int hci_enable_advertising_sync(struct hci_dev *hdev)
+ 		return hci_enable_ext_advertising_sync(hdev,
+ 						       hdev->cur_adv_instance);
+ 
++	/* Snapshot the instance under hdev->lock since it may be removed
++	 * while waiting for the commands below to complete.
++	 */
++	hci_dev_lock(hdev);
++
+ 	flags = hci_adv_instance_flags(hdev, hdev->cur_adv_instance);
++	scannable = hci_adv_instance_is_scannable(hdev,
++						  hdev->cur_adv_instance);
++
+ 	adv_instance = hci_find_adv_instance(hdev, hdev->cur_adv_instance);
++	if (adv_instance) {
++		adv_min_interval = adv_instance->min_interval;
++		adv_max_interval = adv_instance->max_interval;
++	} else {
++		adv_min_interval = hdev->le_adv_min_interval;
++		adv_max_interval = hdev->le_adv_max_interval;
++	}
++
++	hci_dev_unlock(hdev);
+ 
+ 	/* If the "connectable" instance flag was not set, then choose between
+ 	 * ADV_IND and ADV_NONCONN_IND based on the global connectable setting.
+@@ -2044,18 +2120,10 @@ int hci_enable_advertising_sync(struct hci_dev *hdev)
+ 
+ 	memset(&cp, 0, sizeof(cp));
+ 
+-	if (adv_instance) {
+-		adv_min_interval = adv_instance->min_interval;
+-		adv_max_interval = adv_instance->max_interval;
+-	} else {
+-		adv_min_interval = hdev->le_adv_min_interval;
+-		adv_max_interval = hdev->le_adv_max_interval;
+-	}
+-
+ 	if (connectable) {
+ 		cp.type = LE_ADV_IND;
+ 	} else {
+-		if (hci_adv_instance_is_scannable(hdev, hdev->cur_adv_instance))
++		if (scannable)
+ 			cp.type = LE_ADV_SCAN_IND;
+ 		else
+ 			cp.type = LE_ADV_NONCONN_IND;
+@@ -2299,7 +2367,7 @@ static int hci_remove_adv_sync(struct hci_dev *hdev, u8 instance,
+ int hci_remove_advertising_sync(struct hci_dev *hdev, struct sock *sk,
+ 				u8 instance, bool force)
+ {
+-	struct adv_info *next = NULL;
++	u8 next_instance = 0;
+ 	int err;
+ 
+ 	/* Cancel any timeout concerning the removed instance(s). */
+@@ -2310,20 +2378,34 @@ int hci_remove_advertising_sync(struct hci_dev *hdev, struct sock *sk,
+ 	 * the current one. This can be the same instance again
+ 	 * if there is only one instance.
+ 	 */
+-	if (hdev->cur_adv_instance == instance)
++	if (hdev->cur_adv_instance == instance) {
++		struct adv_info *next;
++
++		hci_dev_lock(hdev);
+ 		next = hci_get_next_instance(hdev, instance);
++		if (next)
++			next_instance = next->instance;
++		hci_dev_unlock(hdev);
++	}
+ 
+ 	if (!instance) {
+ 		err = hci_clear_adv_sync(hdev, sk, force);
+ 		if (err)
+ 			return err;
+ 	} else {
+-		struct adv_info *adv = hci_find_adv_instance(hdev, instance);
++		struct adv_info *adv;
++		bool remove;
++
++		hci_dev_lock(hdev);
++		adv = hci_find_adv_instance(hdev, instance);
++		remove = force ||
++			 (adv && adv->timeout && !adv->remaining_time);
++		hci_dev_unlock(hdev);
+ 
+-		if (force || (adv && adv->timeout && !adv->remaining_time)) {
++		if (remove) {
+ 			/* Don't advertise a removed instance. */
+-			if (next && next->instance == instance)
+-				next = NULL;
++			if (next_instance == instance)
++				next_instance = 0;
+ 
+ 			err = hci_remove_adv_sync(hdev, instance, sk);
+ 			if (err)
+@@ -2334,8 +2416,8 @@ int hci_remove_advertising_sync(struct hci_dev *hdev, struct sock *sk,
+ 	if (!hdev_is_powered(hdev) || hci_dev_test_flag(hdev, HCI_ADVERTISING))
+ 		return 0;
+ 
+-	if (next && !ext_adv_capable(hdev))
+-		hci_schedule_adv_instance_sync(hdev, next->instance, false);
++	if (next_instance && !ext_adv_capable(hdev))
++		hci_schedule_adv_instance_sync(hdev, next_instance, false);
+ 
+ 	return 0;
+ }
+@@ -2803,7 +2885,6 @@ static int hci_pause_advertising_sync(struct hci_dev *hdev)
+ /* This function enables all user advertising instances */
+ static int hci_resume_advertising_sync(struct hci_dev *hdev)
+ {
+-	struct adv_info *adv, *tmp;
+ 	int err = 0;
+ 
+ 	/* If advertising has not been paused there is nothing  to do. */
+@@ -2820,15 +2901,27 @@ static int hci_resume_advertising_sync(struct hci_dev *hdev)
+ 	bt_dev_dbg(hdev, "Resuming advertising instances");
+ 
+ 	if (ext_adv_capable(hdev)) {
++		struct adv_info *adv;
++		u8 ids[U8_MAX];
++		size_t i, n = 0;
++
++		/* Copy the identifiers in list order before waiting for commands.
++		 * There are at most U8_MAX instances, with identifiers 1..U8_MAX.
++		 */
++		hci_dev_lock(hdev);
++		list_for_each_entry(adv, &hdev->adv_instances, list)
++			ids[n++] = adv->instance;
++		hci_dev_unlock(hdev);
++
+ 		/* Call for each tracked instance to be re-enabled */
+-		list_for_each_entry_safe(adv, tmp, &hdev->adv_instances, list) {
++		for (i = 0; i < n; i++) {
+ 			err = hci_enable_ext_advertising_sync(hdev,
+-							      adv->instance);
++							      ids[i]);
+ 			if (!err)
+ 				continue;
+ 
+ 			/* If the instance cannot be resumed remove it */
+-			hci_remove_ext_adv_instance_sync(hdev, adv->instance,
++			hci_remove_ext_adv_instance_sync(hdev, ids[i],
+ 							 NULL);
+ 		}
+ 
+@@ -3567,7 +3660,9 @@ int hci_write_le_host_supported_sync(struct hci_dev *hdev, u8 le, u8 simul)
+ 
+ static int hci_powered_update_adv_sync(struct hci_dev *hdev)
+ {
+-	struct adv_info *adv, *tmp;
++	struct adv_info *adv;
++	u8 ids[U8_MAX];
++	size_t i, n = 0;
+ 	int err;
+ 
+ 	if (!hci_dev_test_flag(hdev, HCI_LE_ENABLED))
+@@ -3603,9 +3698,14 @@ static int hci_powered_update_adv_sync(struct hci_dev *hdev)
+ 			hci_enable_advertising_sync(hdev);
+ 	}
+ 
++	hci_dev_lock(hdev);
++	list_for_each_entry(adv, &hdev->adv_instances, list)
++		ids[n++] = adv->instance;
++	hci_dev_unlock(hdev);
++
+ 	/* Call for each tracked instance to be scheduled */
+-	list_for_each_entry_safe(adv, tmp, &hdev->adv_instances, list)
+-		hci_schedule_adv_instance_sync(hdev, adv->instance, true);
++	for (i = 0; i < n; i++)
++		hci_schedule_adv_instance_sync(hdev, ids[i], true);
+ 
+ 	return 0;
+ }
+@@ -5385,7 +5485,9 @@ int hci_dev_open_sync(struct hci_dev *hdev)
+ 	if (!ret) {
+ 		hci_dev_hold(hdev);
+ 		hci_dev_set_flag(hdev, HCI_RPA_EXPIRED);
++		hci_dev_lock(hdev);
+ 		hci_adv_instances_set_rpa_expired(hdev, true);
++		hci_dev_unlock(hdev);
+ 		set_bit(HCI_UP, &hdev->flags);
+ 		hci_sock_dev_event(hdev, HCI_DEV_UP);
+ 		hci_leds_update_powered(hdev, true);
+@@ -5539,8 +5641,10 @@ int hci_dev_close_sync(struct hci_dev *hdev)
+ 
+ 		cancel_delayed_work_sync(&hdev->rpa_expired);
+ 
++		hci_dev_lock(hdev);
+ 		list_for_each_entry(adv_instance, &hdev->adv_instances, list)
+ 			cancel_delayed_work_sync(&adv_instance->rpa_expired_cb);
++		hci_dev_unlock(hdev);
+ 	}
+ 
+ 	/* Avoid potential lockdep warnings from the *_flush() calls by
+diff --git a/net/bluetooth/mgmt.c b/net/bluetooth/mgmt.c
+index 35f5120a47a72..3d0a9b5bd7345 100644
+--- a/net/bluetooth/mgmt.c
++++ b/net/bluetooth/mgmt.c
+@@ -4080,22 +4080,34 @@ static int user_passkey_neg_reply(struct sock *sk, struct hci_dev *hdev,
+ static int adv_expire_sync(struct hci_dev *hdev, u32 flags)
+ {
+ 	struct adv_info *adv_instance;
++	u8 instance;
++
++	hci_dev_lock(hdev);
+ 
+ 	adv_instance = hci_find_adv_instance(hdev, hdev->cur_adv_instance);
+ 	if (!adv_instance)
+-		return 0;
++		goto unlock;
+ 
+ 	/* stop if current instance doesn't need to be changed */
+ 	if (!(adv_instance->flags & flags))
+-		return 0;
++		goto unlock;
+ 
+ 	cancel_adv_timeout(hdev);
+ 
+ 	adv_instance = hci_get_next_instance(hdev, adv_instance->instance);
+ 	if (!adv_instance)
+-		return 0;
++		goto unlock;
+ 
+-	hci_schedule_adv_instance_sync(hdev, adv_instance->instance, true);
++	instance = adv_instance->instance;
++
++	hci_dev_unlock(hdev);
++
++	hci_schedule_adv_instance_sync(hdev, instance, true);
++
++	return 0;
++
++unlock:
++	hci_dev_unlock(hdev);
+ 
+ 	return 0;
+ }
+@@ -6762,12 +6774,15 @@ static void set_advertising_complete(struct hci_dev *hdev, void *data, int err)
+ 
+ 	instance = hdev->cur_adv_instance;
+ 	if (!instance) {
++		hci_dev_lock(hdev);
+ 		adv_instance = list_first_entry_or_null(&hdev->adv_instances,
+ 							struct adv_info, list);
+-		if (!adv_instance)
+-			return;
++		if (adv_instance)
++			instance = adv_instance->instance;
++		hci_dev_unlock(hdev);
+ 
+-		instance = adv_instance->instance;
++		if (!instance)
++			return;
+ 	}
+ 
+ 	err = hci_schedule_adv_instance_sync(hdev, instance, true);
 -- 
 2.53.0
 
