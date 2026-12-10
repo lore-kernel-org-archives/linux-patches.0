@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913836;
-	b=nJ6W2VUSz7KCmUUgJBVUXE7g6WG+BVX4TR/GX7MFWP7+XLh/rxax0FsCx7g8Pvi0wdaS
-	 IEExUY0pJAVQ1zaaCM/9Y3yRxzWtl3A05VJewr8tYqJ+l+AaeaRVXIMQoni+dXVnKSUnO
-	 EaVZB1Bnyi4BWZAth4MplOQfQaqx3Wm+zDdorqlLANbTiDD17lcbGdW3hQhPoIxYyCkU1
-	 eBTM5W0Ik9cN73lQo7+Zhubi98dbAcvDMH7DvrDfEk+sGgZN6fY60XqIfLLScMRAZ/Lpd
-	 mfwhfP56DDALU9om19cnczKjIlsW1Z6quGMKK+SrlgCuIElhR9oughXIbeJixSPexlw==
+	t=1796913839;
+	b=wLNwGSAT0Ug2sqO+e1hdxdXaxbs6XOngcmkbjqOgLIUD/MaKzCJXdfOsZfzn/Nl+d0gI
+	 wbgUFx01wkpD9w/VHf5n9esd7cNB0gKUCmauptedm2ZSk+6BY/I77Fi0F36tBNHm3hCBj
+	 QPx7F7zTZJEIwY/r2eLlN3Kzk/5gFGOvf0DyuIQwr0IiVidWWJtD7jDI5p8JB2QUFPwJF
+	 8inTf17U15WMFnTD0rhhQYxtA9xv9o8Nototxoq/iB8wY7O/gZhynFv5V+DHE9/gP+i4D
+	 UDRplgCUD+03rwjqwmgolSMNH29+ex9roAjeGa22dIW14+chs2VSFmngfsrIbUP12uQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913836;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913839;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=JmkgAIAZzcppXd5YYbgR7kAbi6bhvXqu+cCUBH9KHec=;
-	b=oQmFpvpczecUvnJV/91YZCY0JBQrBXoxEZvRFzHcVTCR7w+ssxoXzg2wMrx3S3U8xVjC
-	 cX1nsASjCfZxpmkKMhLpglvn4v9Q3jLwJAnksHF3fEzWZMiDlOAShRzCCqF+px7CsI+jG
-	 7yP0z2I0unrhIgE7og4j6OB+Yy5qxOtFhchYCqRAZA6QN2yL6vOz4WOT2pc5hQkCmngLL
-	 h5p/X8+5ULLDn+ymnUBqDUfPo57SkfIHhF0ihMJ2mYxboT6d1Kkg+LPXumbm3/S6jnvZu
-	 jx3G53HXJEsknsPVT9iCfEy6TDvjwUxp5fzla4dL4aa8gHENVGy0eJ0ZMYpBG/0w4Rw==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=tpGZ2MKm+NcmKVGGyTIEJu/dnSU+ZSGrbrBHSNwBBuw=;
+	b=VQ1XQcQmj4hrVgKcaNw0f+cJa2t6JNb/9avwzW0w4SU2Du8kNvqvDx+7DbPo1uRj2oKj
+	 G163l+Ry9t8I1lmnwXNmSWUTk9NCuZmMtBAZLomrGFWcZxQIfHEm4w/uptC8jNwIY7k0D
+	 2WION7Rt8NleAONt8VoK7niXfwvhCV+wlZkTJNoVFeDQpxTO1iSTieLsqhBDH8R/mvFNb
+	 lD/XLIxAhFCSRvDW5iu8huaceok/DeE3MyPiHhWInQH0ePgDy4CJHILKUVkJdNQ2j5RVG
+	 VnJRrvtUa4Xohn2x5uNy81ZQO0Tg6ETKSLmhSQ0DRRfizvh8QN//zlrOKO0ZGA0n3JQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HnKbAAqW;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=h+wT07Iv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38B67606A31A;
-	Thu, 10 Dec 2026 14:43:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05F3E606A31A;
+	Thu, 10 Dec 2026 14:43:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HnKbAAqW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8CBB61F00A04;
-	Thu, 10 Dec 2026 14:43:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=h+wT07Iv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 597501F0092B;
+	Thu, 10 Dec 2026 14:43:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913836;
-	bh=JmkgAIAZzcppXd5YYbgR7kAbi6bhvXqu+cCUBH9KHec=;
+	s=korg; t=1796913838;
+	bh=tpGZ2MKm+NcmKVGGyTIEJu/dnSU+ZSGrbrBHSNwBBuw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HnKbAAqW1a7Vqjp2H8zrwnNTBzXioNqcBvU0biwMb5fsMGKJjQt2jWQJ/GHs5Qfdl
-	 c1sFxR4iMsZwvlTLO1+77BngSpOt1PQOb0CGFGiWjpLdAJWxWqDefkFfgdLrXNgcVG
-	 reYn9zPgc8jHDXi/QoBnHFiv1rFd9gW0dXzu5Dpg=
+	b=h+wT07IvVqT8SDmFxx6GrrN/axoEv/8U9J/dikSs9xeWvqdzd/uEUU8xRfnx/IxF2
+	 ICmPZBQK9BhCLe9TR/mfQFJ9o6t249saTpXa8k8sUE89WrHTbTJojvAKfxAdCnV9vD
+	 LVmZMNYvmBsjm+loL5DO6YqkurOmzCN2doDlyUE8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Iago Toral Quiroga <itoral@igalia.com>,
-	=?UTF-8?q?Ma=C3=ADra=20Canal?= <mcanal@igalia.com>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 052/592] drm/vc4: Drop BO usecnt before releasing the old FB
-Date: Thu, 10 Dec 2026 14:32:03 +0100
-Message-ID: <20261210134033.670272051@linuxfoundation.org>
+Subject: [PATCH 6.12 017/592] cpufreq: Skip inactive policies in cpufreq_driver_target()
+Date: Thu, 10 Dec 2026 14:31:28 +0100
+Message-ID: <20261210134032.731082826@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -62,157 +63,79 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.12-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Maíra Canal <mcanal@igalia.com>
+From: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
 
-[ Upstream commit 43b85636ea0d33152bf16816b7601e785723596d ]
+[ Upstream commit c5bdb87573726d3a10c58bb3ae09daf017be2297 ]
 
-The async page flip completion drops the old FB reference before
-decrementing its BO usecnt. If that was the last reference, the BO is
-already freed or recycled into the BO cache when vc4_bo_dec_usecnt()
-runs, leading to a use-after-free or a refcount underflow. For example,
-while running glmark2-es2-drm in the Raspberry Pi 3, the following
-warning appears:
+A policy obtained with cpufreq_cpu_get() may become inactive before
+cpufreq_driver_target() acquires its rwsem, which may lead to a NULL
+pointer dereference:
 
-[  459.078834] ------------[ cut here ]------------
-[  459.078855] refcount_t: underflow; use-after-free.
-[  459.078952] WARNING: lib/refcount.c:96 at refcount_dec_not_one+0xa0/0xa8, CPU#0: swapper/0/0
-<snip>
-[  459.079316] Call trace:
-[  459.079323]  refcount_dec_not_one+0xa0/0xa8 (P)
-[  459.079335]  vc4_bo_dec_usecnt+0x30/0x118 [vc4]
-[  459.079371]  vc4_async_page_flip_complete_with_cleanup+0xa0/0xc4 [vc4]
-[  459.079395]  dma_fence_signal_timestamp_locked+0xb0/0x12c
-[  459.079408]  dma_fence_signal+0x3c/0x6c
-[  459.079416]  vc4_irq_render_job_done+0x24/0xbc [vc4]
-[  459.079440]  vc4_irq+0x120/0x138 [vc4]
+  CPU X                      CPU Y (last CPU in policy)
+  cpufreq_cpu_get()
+                             cpufreq_offline()
+                               __cpufreq_offline()
+                                 ->exit()  /* frees freq_table */
+                                 policy->freq_table = NULL
+  cpufreq_driver_target()
+    __cpufreq_driver_target()
+      __target_index()
+        policy->freq_table[index]  /* NULL dereference */
 
-This could happen when userspace removes the old FB and closes its GEM
-handle while the flip is still pending.
+Before commit 2372784542cb ("cpufreq: Drop 'freq_table' argument of
+__target_index()"), __cpufreq_driver_target() returned an error if
+policy->freq_table was NULL. Since the offline path clears it under the
+policy rwsem, which cpufreq_driver_target() also holds, that check was
+sufficient to prevent the crash.
 
-Decrement the BO usecnt before releasing the old FB reference. Do this
-by unifying the two fence callbacks and only decrementing the BO usecnt
-in VC4_GEN_4.
+The race has been reachable in-tree since commit c210063b40ac
+("cpufreq: mediatek: Add opp notification support"), which added the
+first caller of cpufreq_driver_target() that can run concurrently with
+CPU offline.
 
-Cc: stable@vger.kernel.org
-Fixes: 4d12c36fb73b ("drm/vc4: crtc: Move the BO handling out of common page-flip callback")
-Reviewed-by: Iago Toral Quiroga <itoral@igalia.com>
-Link: https://patch.msgid.link/20261114-vc4-async-flip-fixes-v2-1-d33cbe99ed5d@igalia.com
-Signed-off-by: Maíra Canal <mcanal@igalia.com>
+Address this by making cpufreq_driver_target() return -EBUSY if the
+policy is inactive after acquiring its rwsem, in analogy with the checks
+in cpufreq_get(), refresh_frequency_limits() and the sysfs show() and
+store() callbacks.
+
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/patchset/20261104153042.3987338-1-zhongqiu.han%40oss.qualcomm.com
+Fixes: 2372784542cb ("cpufreq: Drop 'freq_table' argument of __target_index()")
+Fixes: c210063b40ac ("cpufreq: mediatek: Add opp notification support")
+Cc: 5.19+ <stable@vger.kernel.org> # v5.19+
+Signed-off-by: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
+Link: https://patch.msgid.link/20261110135814.621355-1-zhongqiu.han@oss.qualcomm.com
+Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/vc4/vc4_crtc.c | 60 ++++++++++++----------------------
- 1 file changed, 21 insertions(+), 39 deletions(-)
+ drivers/cpufreq/cpufreq.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/drivers/gpu/drm/vc4/vc4_crtc.c b/drivers/gpu/drm/vc4/vc4_crtc.c
-index a7795570ddc43..a616023319c4e 100644
---- a/drivers/gpu/drm/vc4/vc4_crtc.c
-+++ b/drivers/gpu/drm/vc4/vc4_crtc.c
-@@ -843,6 +843,7 @@ vc4_async_page_flip_complete(struct vc4_async_flip_state *flip_state)
+diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
+index 4649c6ec541fc..8dacb922e0bb4 100644
+--- a/drivers/cpufreq/cpufreq.c
++++ b/drivers/cpufreq/cpufreq.c
+@@ -2435,6 +2435,14 @@ int cpufreq_driver_target(struct cpufreq_policy *policy,
  {
- 	struct drm_crtc *crtc = flip_state->crtc;
- 	struct drm_device *dev = crtc->dev;
-+	struct vc4_dev *vc4 = to_vc4_dev(dev);
- 	struct drm_plane *plane = crtc->primary;
+ 	guard(cpufreq_policy_write)(policy);
  
- 	vc4_plane_async_set_fb(plane, flip_state->fb);
-@@ -857,39 +858,27 @@ vc4_async_page_flip_complete(struct vc4_async_flip_state *flip_state)
- 	drm_crtc_vblank_put(crtc);
- 	drm_framebuffer_put(flip_state->fb);
- 
--	if (flip_state->old_fb)
--		drm_framebuffer_put(flip_state->old_fb);
--
--	kfree(flip_state);
--}
-+	if (flip_state->old_fb) {
-+		/*
-+		 * Decrement the BO usecnt in order to keep the inc/dec
-+		 * calls balanced when the planes are updated through
-+		 * the async update path.
-+		 *
-+		 * FIXME: we should move to generic async-page-flip when
-+		 * it's available, so that we can get rid of this
-+		 * hand-made cleanup_fb() logic.
-+		 */
-+		if (vc4->gen == VC4_GEN_4) {
-+			struct drm_gem_dma_object *dma_bo =
-+				drm_fb_dma_get_gem_obj(flip_state->old_fb, 0);
- 
--static void vc4_async_page_flip_complete_with_cleanup(struct dma_fence *fence,
--						      struct dma_fence_cb *cb)
--{
--	struct vc4_async_flip_state *flip_state =
--		container_of(cb, struct vc4_async_flip_state, cb);
--	struct vc4_bo *bo = NULL;
-+			vc4_bo_dec_usecnt(to_vc4_bo(&dma_bo->base));
-+		}
- 
--	if (flip_state->old_fb) {
--		struct drm_gem_dma_object *dma_bo =
--			drm_fb_dma_get_gem_obj(flip_state->old_fb, 0);
--		bo = to_vc4_bo(&dma_bo->base);
-+		drm_framebuffer_put(flip_state->old_fb);
- 	}
- 
--	vc4_async_page_flip_complete(flip_state);
--	dma_fence_put(fence);
--
--	/*
--	 * Decrement the BO usecnt in order to keep the inc/dec
--	 * calls balanced when the planes are updated through
--	 * the async update path.
--	 *
--	 * FIXME: we should move to generic async-page-flip when
--	 * it's available, so that we can get rid of this
--	 * hand-made cleanup_fb() logic.
--	 */
--	if (bo)
--		vc4_bo_dec_usecnt(bo);
-+	kfree(flip_state);
++	/*
++	 * The last CPU in the policy may have gone offline after the caller
++	 * obtained it, in which case the policy is inactive and must not be
++	 * used for changing the frequency.
++	 */
++	if (unlikely(policy_is_inactive(policy)))
++		return -EBUSY;
++
+ 	return __cpufreq_driver_target(policy, target_freq, relation);
  }
- 
- static void vc4_async_page_flip_fence_complete(struct dma_fence *fence,
-@@ -907,30 +896,23 @@ static int vc4_async_set_fence_cb(struct drm_device *dev,
- {
- 	struct drm_framebuffer *fb = flip_state->fb;
- 	struct drm_gem_dma_object *dma_bo = drm_fb_dma_get_gem_obj(fb, 0);
--	dma_fence_func_t async_page_flip_complete_function;
--	struct vc4_dev *vc4 = to_vc4_dev(dev);
- 	struct dma_fence *fence;
- 	int ret;
- 
--	if (vc4->gen == VC4_GEN_4)
--		async_page_flip_complete_function = vc4_async_page_flip_complete_with_cleanup;
--	else
--		async_page_flip_complete_function = vc4_async_page_flip_fence_complete;
--
- 	ret = dma_resv_get_singleton(dma_bo->base.resv, DMA_RESV_USAGE_READ, &fence);
- 	if (ret)
- 		return ret;
- 
- 	/* If there's no fence, complete the page flip immediately */
- 	if (!fence) {
--		async_page_flip_complete_function(fence, &flip_state->cb);
-+		vc4_async_page_flip_fence_complete(fence, &flip_state->cb);
- 		return 0;
- 	}
- 
- 	/* If the fence has already been completed, complete the page flip */
- 	if (dma_fence_add_callback(fence, &flip_state->cb,
--				   async_page_flip_complete_function))
--		async_page_flip_complete_function(fence, &flip_state->cb);
-+				   vc4_async_page_flip_fence_complete))
-+		vc4_async_page_flip_fence_complete(fence, &flip_state->cb);
- 
- 	return 0;
- }
+ EXPORT_SYMBOL_GPL(cpufreq_driver_target);
 -- 
 2.53.0
 
