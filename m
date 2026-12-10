@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913616;
-	b=0c/utFE+MkYxffSMRRdoIAfhOHklS0uSmBBMQzc0uJIgGuBKBAIkl3oGMI50SpItpg2u
-	 Vp6q0z1YlFqD8Zy0PdnSI2fc29jq5KYpGoiDUJHf/IFV4L4vYVqQf2BYikC6E1X7FrbKv
-	 GWUpYzwINlOKyerBwnHA3UiNLAkwtKNvOpZ7I2oxKyGtlq2sscVfJ0M9rtUimLROz7sY6
-	 ksNfn0XyZqfwimnQ17dYD3DVn+KN+P/LfEcoEVMGXnO3gGxdsRCtWIfuBUpCDuR2Gqj6I
-	 lVFDUlIkCFTvZFnQq4o2qOD1PBu4APHEgC4RKcoWYJxyx1bsqLrsVkc7YENAQuBX6Bw==
+	t=1796913619;
+	b=aW2aY2bOXub8gn2EQGcagPRqnlnP6L8kOLOm36MZsZeHddTMgYEF8g9q3yLkr4tJKE7I
+	 U4WGmYmtH91ebeNg8IA4y1jS2lLlx1UyKSFQl1TJb7OZA3LHGmBaQb1tNmMsqNg1qj0+r
+	 l7GnWjZPQseOT3nUC5VgC12XMPuwgxF6rncnJXSx1eLOXbf4meV6gwtdR6Bml+2TLhMdI
+	 4LodCrp2dB+99xzWMJkXeE8VOAWsnWt+88TwVNIzbTyYPtsVA8qw4xrnNFpJgDD7oXVOg
+	 eenvU0kyb3bxgtfmArVjui+0bA+A45nsLeJZTLviuf/PUQqvmpf+eDGIjCk+nGG+XQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913616;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913619;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=h39A/Hvohc5uF21rN/ceCKvJPNHpwf2JNVu/MR5J3Cw=;
-	b=CZaUP5iXZncDRFQmdlTWRe4Yi+psOLnzbzmPPr9nHr6p3fr6saqK0YY8TFJmSat1pOO3
-	 Vh4oOZk870kN+xbjh99mP23LP2IBUv5MXdqQW/0PGZgdi5oIFuB0m/I72Cj4Z5L/73p6O
-	 0a7M737iRqqtU1NlukB3eXfZWQ1wi0gAkdleoxjkeoHHweonS1m8unh5kUwaWsOhCE239
-	 CL2MTiKePByS06wV/PCwklH9+2DT++0PHHGmkUgmbLVKuY5sOQ7DyzahKB2CSLQxgwsem
-	 rsQjjT14TzvDY8B3dofbTqFsk0fc8bjD00/4R316Gf2R8lCbd5xXjct8hY9qAcITXog==
+	bh=UsQoRNV6gnUkL+xKTeIzWDCzikiXF5VgedsFBu0h5L8=;
+	b=B+NnbzLPvfTMRgpHyY/nGGZ5q1/594m4q01rHivK0KQuddaZU5qLDPGdQVk5IyhXcddS
+	 44NhWlj94vrr4DFCMLHQ0kraxNEvSjmq0JXJEwH3QKeNGLW+nEFQGj4qqzJi/hTqQVWoN
+	 jgiFFIiXYp2tEAwCb1KF5bfFrzPTWYcBYsWF4iY+hY3x0XXPbS5SZu+uqArP93OpGrSzL
+	 5tnWbHOelW6MqKsrLfDRKz7K6t3pi9FMrXjNoArfUkN/y+1VJoXiz6HrLfSocbljW39li
+	 1fslxNHDgDnBU6YJj0u7oedwVDeEBA2gvTF4NmwU5mMoXbmiavwy318pbpcGoK9Ot2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="vwT/fmgT";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=U0Pu5RQ1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3F2A606A31D;
-	Thu, 10 Dec 2026 14:40:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84720606A31A;
+	Thu, 10 Dec 2026 14:40:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vwT/fmgT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B94BB1F0092B;
-	Thu, 10 Dec 2026 14:40:15 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=U0Pu5RQ1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 881C71F0092B;
+	Thu, 10 Dec 2026 14:40:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913616;
-	bh=h39A/Hvohc5uF21rN/ceCKvJPNHpwf2JNVu/MR5J3Cw=;
+	s=korg; t=1796913619;
+	bh=UsQoRNV6gnUkL+xKTeIzWDCzikiXF5VgedsFBu0h5L8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=vwT/fmgTTAa1GTHFHnghshyFZsFNBAS7wkNV6NIDKqVJ1sFl7BmoAmy0rQgeHLTzw
-	 oIDeQ3ryU8KgNU+/cxYEyVMfqiRrFFyP1Ltvtp6AX055/YyrLeEXlYzBmxzqjRQ1Rt
-	 jq8+8U3euDpZgRUI+qgL04ivlBCSVRrxmR6NpSVk=
+	b=U0Pu5RQ1hAsHcttrWKfJXPyUAYnRxg3S8KP1OSWlSghRapIkV+ALLzRE13ADfMPur
+	 lKY61dzw9vzvdThX32ffrGV1IcIZsScC7gpPgYdrwBCnrdD/M/MZFiB/Rjjqjgt5mv
+	 8kp5zr94bDHxvf+k8gqYW/tc5imnSQ0ZZb8WbZa8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Pasha Tatashin <pasha.tatashin@soleen.com>,
-	Chris Down <chris@chrisdown.name>,
-	"Mike Rapoport (Microsoft)" <rppt@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 521/588] kho: dont release incoming bootmem areas when kho_init() fails
-Date: Thu, 10 Dec 2026 14:39:53 +0100
-Message-ID: <20261210134045.164495239@linuxfoundation.org>
+	Vega <vega@nebusec.ai>,
+	Zhiling Zou <zhilinz@nebusec.ai>,
+	Pablo Neira Ayuso <pablo@netfilter.org>
+Subject: [PATCH 6.18 522/588] netfilter: xt_IDLETIMER: restrict to init_net
+Date: Thu, 10 Dec 2026 14:39:54 +0100
+Message-ID: <20261210134045.188843094@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -69,81 +68,58 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chris Down <chris@chrisdown.name>
+From: Zhiling Zou <zhilinz@nebusec.ai>
 
-[ Upstream commit 0e88c65680e2d0afd0abc557d138aed52ed43593 ]
+commit 9f841ee30156dbfa9c3f4430be49c0ec4a5da6b0 upstream.
 
-On a non-KHO boot, kho_reserve_bootmem() reserves the bootmem areas in
-memblock, and they stay reserved until kho_init() releases them as CMA.
+IDLETIMER keeps its timer registry, reference counts, and sysfs files in
+module-global state, while Xtables invokes checkentry and destroy for
+rules in individual network namespaces. A matching label from another
+namespace can therefore reuse and control an existing timer.
 
-On a KHO boot, the bootmem areas are inherited from the previous kernel.
-kexec loads the new kernel into them. kho_populate() adds them to
-memblock as free memory, because early allocations are made from them.
-Whatever is still free afterwards goes to the buddy allocator like any
-other memory.
+The sysfs interface is global and cannot represent per-namespace labels
+with the current target design. Reject IDLETIMER rules outside init_net
+so that global state stays in the namespace it was built for.
 
-Unfortunately however, if kho_init() fails, err_free_bootmem currently
-frees every area with free_reserved_area() on both kinds of boot. On a
-KHO boot this frees pages that are still in use, the kernel image among
-them, and frees buddy pages a second time.
-
-With CONFIG_KEXEC_HANDOVER_DEBUGFS=y, kho_init() fails if debugfs is
-disabled, so a KHO kexec into a kernel with debugfs=off added to its
-command line is enough to hit this. In a VM, the new kernel then oopses
-in kho_init() and panics.
-
-    BUG: kernel NULL pointer dereference, address: 0000000000000008
-    RIP: 0010:free_pcppages_bulk+0x10f/0x280
-    Call Trace:
-     free_frozen_page_commit+0x1fa/0x430
-     __free_frozen_pages+0x205/0x600
-     __free_reserved_area+0x7b/0x120
-     free_reserved_area+0x89/0xe0
-     kho_init+0x301/0x3e0
-     do_one_initcall+0x89/0x260
-     kernel_init_freeable+0x1e0/0x250
-     kernel_init+0x1f/0x140
-    Kernel panic - not syncing: Attempted to kill init! exitcode=0x00000009
-
-To fix this, let's only free the areas when this isn't a KHO boot,
-because that's when kho_reserve_bootmem() reserved them.
-
-With this applied, kho_init() still fails after the same kexec, but the
-kernel boots and the bootmem areas are left alone. A non-KHO boot with
-debugfs=off still frees the areas it reserved.
-
-Fixes: c609c144b0e8 ("kexec: add KHO parsing support")
+Fixes: 0902b469bd25 ("netfilter: xtables: idletimer target implementation")
 Cc: stable@vger.kernel.org
-Reviewed-by: Pasha Tatashin <pasha.tatashin@soleen.com>
-Signed-off-by: Chris Down <chris@chrisdown.name>
-Link: https://patch.msgid.link/c9c7b0465b1b27312eaa170692836dd30541bba0.1795835884.git.chris@chrisdown.name
-Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
-[ sashal: Adapted the guard to the existing kho_scratch cleanup loop at err_free_scratch. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Reported-by: Vega <vega@nebusec.ai>
+Signed-off-by: Zhiling Zou <zhilinz@nebusec.ai>
+Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/liveupdate/kexec_handover.c |   10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ net/netfilter/xt_IDLETIMER.c |    7 +++++++
+ 1 file changed, 7 insertions(+)
 
---- a/kernel/liveupdate/kexec_handover.c
-+++ b/kernel/liveupdate/kexec_handover.c
-@@ -1287,11 +1287,13 @@ err_free_fdt:
- 	put_page(kho_out.ser.fdt);
- 	kho_out.ser.fdt = NULL;
- err_free_scratch:
--	for (int i = 0; i < kho_scratch_cnt; i++) {
--		void *start = __va(kho_scratch[i].addr);
--		void *end = start + kho_scratch[i].size;
-+	if (!is_kho_boot()) {
-+		for (int i = 0; i < kho_scratch_cnt; i++) {
-+			void *start = __va(kho_scratch[i].addr);
-+			void *end = start + kho_scratch[i].size;
+--- a/net/netfilter/xt_IDLETIMER.c
++++ b/net/netfilter/xt_IDLETIMER.c
+@@ -28,6 +28,7 @@
+ #include <linux/kobject.h>
+ #include <linux/workqueue.h>
+ #include <linux/sysfs.h>
++#include <net/net_namespace.h>
  
--		free_reserved_area(start, end, -1, "");
-+			free_reserved_area(start, end, -1, "");
-+		}
- 	}
- 	kho_enable = false;
- 	return err;
+ struct idletimer_tg {
+ 	struct list_head entry;
+@@ -308,6 +309,9 @@ static int idletimer_tg_checkentry(const
+ 
+ 	pr_debug("checkentry targinfo%s\n", info->label);
+ 
++	if (!net_eq(par->net, &init_net))
++		return -EOPNOTSUPP;
++
+ 	ret = idletimer_tg_helper(info);
+ 	if(ret < 0)
+ 	{
+@@ -350,6 +354,9 @@ static int idletimer_tg_checkentry_v1(co
+ 
+ 	pr_debug("checkentry targinfo%s\n", info->label);
+ 
++	if (!net_eq(par->net, &init_net))
++		return -EOPNOTSUPP;
++
+ 	if (info->send_nl_msg)
+ 		return -EOPNOTSUPP;
+ 
 
 
