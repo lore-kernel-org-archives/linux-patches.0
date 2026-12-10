@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917486;
-	b=PXJ/0hRuZJXNcuFswAJ7wkbzZPAdnBjKF3po6Tw/Zim9ebccMSbwk7PgrdQenWJdMZJL
-	 UWGCw7ChGH0uPFoJFx3NhK7jIll1RpDSD6I3ecddJAuPP9OPvvBpHvMojW9Bln0qzHlFw
-	 ak4JMiTm9K5uYGh7SbtaxZvd9DJRr9IZNRrNPuwHOgCwBTYNb+f9yZw7l1NPD9D7J6xip
-	 lcy4vnytV0RZf8DyiIHAe6Zj3eUamhT46SYeyJKqjMj1szIO41yOYCOyf1cIVVhImnTgt
-	 1HVI5qQsvFLx5+4zb38K7DBd/yoaMjR3gtL6TeW6izr7wrm1FBuI3KnG++lMQI4tkqg==
+	t=1796917489;
+	b=a+sXL1ETSutvRULy53aFcLzmZyK2iKSrZrXYNEEy4hu57SuLkxleuCEpTN25dC0iJ6AO
+	 VLvspO2HM8ZcV6EXNrWblomlQGQTN0JDXMTSxhgWO8EmEo+BkkCcDM4kJWC6RXPUhK0x2
+	 NUCqYufxWioXcR0rXuLFrUUI0KOmZTYfFPQKfq6Luz0jINcSBzKUH0WEDbfeEC13Bq0Au
+	 69B47hDcxd4cp/W22YPM0ojtLzOuRrALO//JU0PPUHAtyMCNVIS13C+oz5Rtda4c0OtXA
+	 4ZqYlpQ9NG5wJg3v23XgqDhy77fgIFuvujG+fwgmJssRFCmkERLQL8Q3flVKg2CmVHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917486;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917489;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=bjxpL0gwdJg3b4vabVOOzneuEpnAzOcNQzcpJe29sM0=;
-	b=agJfAdOwUP3pKReIyomNUw09rmKshzMPofvpUaQF1GiQgfZeX7lesG+pb3NY/zRCMeqX
-	 Hx0unXClkLAdNjwTB1Zo+owiOI5oR7A9AUkVyGgc4h0IHzkfEy8U9QnMB6BGzMWrQKELf
-	 oKUzcRltMtteUcguB19cdj09QnzpltDBbOToVtdfVJrQWqUO9EPHIKfhJXcGBdFd63YDn
-	 3PQC/a4G0/CfTqsOFO/49TEgd+R8Eo2zSpeZJHvbh3kU+3HxxSY1QYIMsqPSUOunArJm8
-	 WEB19JUYQOdd/qKZJU3O4HehKzjQ/q2QPdOi+MGBJPXKPAHCAEWoVYhkFolwyZsPFzg==
+	bh=1ftX2TTEKdTUcac5iDQvNygA0REp4so7tw4s5zceF8E=;
+	b=2bd4ryKICREkyLesiYKPYBpSTmzoW8CXBrq/nZaoaYKZ/gjStjWRdFPAtPGN6s44vgI1
+	 sIaSQhpUrEEp9RikYUdtNwV8Si7NlBwuzFq65lVXggbn24cerCFFE6KILdppyUyra98YN
+	 2SQd58fnaDzTIBV/S6Sr3+5EdqkgM7+8EDFFBSS7wfG7fxRe0yws2OTM2NcFUBONElLet
+	 YlQFbXzy5CDn6rdf6XWPBJn/51aBy4N9lRIK3caxzoyLG+812gLiqACQw/pKf1MPCPg+T
+	 z4+W01Gilmjd3VMwP4JEjFqb9R53kL3kyNK9t7X9UpbQN5f9vSM0IC/BshBZ/jeipSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=f3EVQd3+;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dpoDXLkO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D938A606A31A;
-	Thu, 10 Dec 2026 15:44:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D35F606A31A;
+	Thu, 10 Dec 2026 15:44:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=f3EVQd3+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBCEB1F00936;
-	Thu, 10 Dec 2026 15:44:45 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dpoDXLkO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC9581F0092B;
+	Thu, 10 Dec 2026 15:44:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917486;
-	bh=bjxpL0gwdJg3b4vabVOOzneuEpnAzOcNQzcpJe29sM0=;
+	s=korg; t=1796917489;
+	bh=1ftX2TTEKdTUcac5iDQvNygA0REp4so7tw4s5zceF8E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=f3EVQd3+cspK9CQN2SUVwy5+Bo3wKeNPQ8ZWfSPRu0kLyUQVZGzRFFpyISNYMCDM2
-	 3j97mdvFAwpTcb/kWh7pKCDlxawjgsIWPiB+R+MQXpVDF7+u+A6Sn1BcEb/6jxVZLl
-	 HY6oHhs7zJwXzI8pw/fm2RqjeyCkfx6yC9G52hPQ=
+	b=dpoDXLkO2ps8QdUvootj1UH6v+0F55SbyozXmx5rUFH6OXFzAH5hADYNkcuneJyvk
+	 mruYGGx3Vzm13fdd2AvrohROtXFjhh4UPz7vJAfJ1kYFxcaPQgSEAqRXEnvMTKyDQR
+	 RVkUyifCkxujOAtwGNGG5emR7hUMO8VxsXpT/Ku8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Damien Le Moal <dlemoal@kernel.org>,
-	Niklas Cassel <cassel@kernel.org>,
+	Andy Shevchenko <andriy.shevchenko@intel.com>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 247/443] ata: libata-scsi: pass the whole mode page to the MODE SELECT handlers
-Date: Thu, 10 Dec 2026 14:37:30 +0100
-Message-ID: <20261210134026.691829983@linuxfoundation.org>
+Subject: [PATCH 6.1 248/443] gpiolib: fix GPIO descriptor leak in gpiod_get_array()
+Date: Thu, 10 Dec 2026 14:37:31 +0100
+Message-ID: <20261210134026.717066007@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -68,190 +69,135 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Niklas Cassel <cassel@kernel.org>
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 
-[ Upstream commit 0fdb8eef88a886751e33600d446a66c529384f11 ]
+[ Upstream commit b2a161687acdc297aa91fec7fa0966b5aecf0d16 ]
 
-ata_scsi_mode_select_xlat() strips the mode page header before calling
-the mode page handlers, which report the position of an invalid field
-as an offset relative to the mode page data. It then converts this
-offset into an offset in the parameter list by adding the length of the
-mode parameter header and of the block descriptors, but not the length
-of the mode page header. As a result, the FIELD POINTER of the INVALID
-FIELD IN PARAMETER LIST sense data points 2 bytes (page_0 format) or 4
-bytes (sub_page format) before the byte that is actually invalid. For
-example, changing byte 3 of the caching mode page in a MODE SELECT(10)
-parameter list without block descriptors reports byte 9 instead of
-byte 11.
+In gpiod_get_array(), descs->ndescs is used as the loop induction
+variable and is only incremented at the end of each iteration. When
+krealloc() fails on the first iteration (when index is 0),
+descs->desc[0] has already been acquired via gpiod_get_index(), but
+descs->ndescs is still 0. Consequently, gpiod_put_array() frees descs
+without releasing descs->desc[0], leaking the descriptor.
 
-Pass the whole mode page, starting with its mode page header, to the
-handlers instead, like the ata_msense_*() functions, which generate the
-whole mode page. Offsets in buf are then the byte numbers of the mode
-page, as used in the mode page definitions of SPC, SBC and SAT, the
-handlers can compare buf with the mode page generated by the matching
-ata_msense_*() function without adjusting offsets, and the conversion
-done by ata_scsi_mode_select_xlat() becomes correct. This also allows
-reporting an invalid PAGE LENGTH at the PAGE LENGTH field, which was not
-part of buf before. As ata_scsi_mode_select_xlat() rejects SUBPAGE CODE
-FFh and mode pages with a wrong SPF bit, each handler only gets its mode
-page in a single format, so the mode page header length is known.
+Fix this by using a dedicated loop induction variable and incrementing
+descs->ndescs immediately upon storing the retrieved descriptor.
+Additionally, since the fast-path array_info setup only executes for the
+first element (index 0), simplify the bitmap_set() calls to start at bit
+0 for count bits instead of calculating offsets from the loop index.
 
-Document what buf, len and fp are, and the return values, in kernel-doc
-comments for all the handlers.
-
-Fixes: 7780081c1f04 ("libata-scsi: Set information sense field for invalid parameter")
-Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
-Link: https://lore.kernel.org/r/20261103205448.931471-16-cassel@kernel.org
-Signed-off-by: Niklas Cassel <cassel@kernel.org>
-
-[ sashal: adjusted context: the 6.1 tree has no control sub-page 0 or ATA Feature Control handlers, so the same offset changes were applied to the single ata_mselect_control() handler. ]
-
+Fixes: bf9346f5d47b ("gpiolib: Identify arrays matching GPIO hardware")
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Link: https://patch.msgid.link/20261105-b4-gpiolib-free-v3-1-bb47ad58642d@gmail.com
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+[ sashal: Adapted the fix to the older gpiod_get_array() (gc/gpio_chip_hwgpio, kzalloc+memcpy) and reduced the memcpy size by one entry since ndescs is now incremented early. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/ata/libata-scsi.c | 71 +++++++++++++++++++--------------------
- 1 file changed, 35 insertions(+), 36 deletions(-)
+ drivers/gpio/gpiolib.c | 42 +++++++++++++++++-------------------------
+ 1 file changed, 17 insertions(+), 25 deletions(-)
 
-diff --git a/drivers/ata/libata-scsi.c b/drivers/ata/libata-scsi.c
-index eadbd177e4bfe..93706f5e9a51b 100644
---- a/drivers/ata/libata-scsi.c
-+++ b/drivers/ata/libata-scsi.c
-@@ -3731,14 +3731,22 @@ static unsigned int ata_scsi_zbc_out_xlat(struct ata_queued_cmd *qc)
- /**
-  *	ata_mselect_caching - Simulate MODE SELECT for caching info page
-  *	@qc: Storage for translated ATA taskfile
-- *	@buf: input buffer
-- *	@len: number of valid bytes in the input buffer
-- *	@fp: out parameter for the failed field on error
-+ *	@buf: Mode page, starting with the mode page header
-+ *	@len: Length of the mode page, including the mode page header
-+ *	@fp: Out parameter, offset in @buf of the first invalid byte on error
-  *
-  *	Prepare a taskfile to modify caching information for the device.
-  *
-+ *	The caller has stripped the mode parameter header and the block
-+ *	descriptors, so @buf points at the mode page header, like the buffer
-+ *	filled by the ata_msense_*() functions, and offsets in @buf, including
-+ *	the one returned in @fp, are the byte numbers of the mode page.
-+ *
-  *	LOCKING:
-  *	None.
-+ *
-+ *	RETURNS:
-+ *	0 if a taskfile was prepared, -EINVAL if the mode page is invalid.
-  */
- static int ata_mselect_caching(struct ata_queued_cmd *qc,
- 			       const u8 *buf, int len, u16 *fp)
-@@ -3749,26 +3757,19 @@ static int ata_mselect_caching(struct ata_queued_cmd *qc,
- 	u8 wce;
- 	int i;
+diff --git a/drivers/gpio/gpiolib.c b/drivers/gpio/gpiolib.c
+index 8e7cc12c55471..6fcce2c52d994 100644
+--- a/drivers/gpio/gpiolib.c
++++ b/drivers/gpio/gpiolib.c
+@@ -4263,21 +4263,21 @@ struct gpio_descs *__must_check gpiod_get_array(struct device *dev,
+ 	if (!descs)
+ 		return ERR_PTR(-ENOMEM);
  
--	/*
--	 * The first two bytes of def_cache_mpage are a header, so offsets
--	 * in mpage are off by 2 compared to buf.  Same for len.
--	 */
+-	for (descs->ndescs = 0; descs->ndescs < count; ) {
+-		desc = gpiod_get_index(dev, con_id, descs->ndescs, flags);
++	for (int i = 0; i < count; i++) {
++		desc = gpiod_get_index(dev, con_id, i, flags);
+ 		if (IS_ERR(desc)) {
+ 			gpiod_put_array(descs);
+ 			return ERR_CAST(desc);
+ 		}
+ 
+-		descs->desc[descs->ndescs] = desc;
++		descs->desc[descs->ndescs++] = desc;
+ 
+ 		gc = gpiod_to_chip(desc);
+ 		/*
+ 		 * If pin hardware number of array member 0 is also 0, select
+ 		 * its chip as a candidate for fast bitmap processing path.
+ 		 */
+-		if (descs->ndescs == 0 && gpio_chip_hwgpio(desc) == 0) {
++		if (i == 0 && gpio_chip_hwgpio(desc) == 0) {
+ 			struct gpio_descs *array;
+ 
+ 			bitmap_size = BITS_TO_LONGS(gc->ngpio > count ?
+@@ -4292,7 +4292,7 @@ struct gpio_descs *__must_check gpiod_get_array(struct device *dev,
+ 			}
+ 
+ 			memcpy(array, descs,
+-			       struct_size(descs, desc, descs->ndescs + 1));
++			       struct_size(descs, desc, descs->ndescs));
+ 			kfree(descs);
+ 
+ 			descs = array;
+@@ -4305,49 +4305,41 @@ struct gpio_descs *__must_check gpiod_get_array(struct device *dev,
+ 			array_info->desc = descs->desc;
+ 			array_info->size = count;
+ 			array_info->chip = gc;
+-			bitmap_set(array_info->get_mask, descs->ndescs,
+-				   count - descs->ndescs);
+-			bitmap_set(array_info->set_mask, descs->ndescs,
+-				   count - descs->ndescs);
++			bitmap_set(array_info->get_mask, 0, count);
++			bitmap_set(array_info->set_mask, 0, count);
+ 			descs->info = array_info;
+ 		}
+ 		/* Unmark array members which don't belong to the 'fast' chip */
+ 		if (array_info && array_info->chip != gc) {
+-			__clear_bit(descs->ndescs, array_info->get_mask);
+-			__clear_bit(descs->ndescs, array_info->set_mask);
++			__clear_bit(i, array_info->get_mask);
++			__clear_bit(i, array_info->set_mask);
+ 		}
+ 		/*
+ 		 * Detect array members which belong to the 'fast' chip
+ 		 * but their pins are not in hardware order.
+ 		 */
+ 		else if (array_info &&
+-			   gpio_chip_hwgpio(desc) != descs->ndescs) {
++			   gpio_chip_hwgpio(desc) != i) {
+ 			/*
+ 			 * Don't use fast path if all array members processed so
+ 			 * far belong to the same chip as this one but its pin
+ 			 * hardware number is different from its array index.
+ 			 */
+-			if (bitmap_full(array_info->get_mask, descs->ndescs)) {
++			if (bitmap_full(array_info->get_mask, i)) {
+ 				array_info = NULL;
+ 			} else {
+-				__clear_bit(descs->ndescs,
+-					    array_info->get_mask);
+-				__clear_bit(descs->ndescs,
+-					    array_info->set_mask);
++				__clear_bit(i, array_info->get_mask);
++				__clear_bit(i, array_info->set_mask);
+ 			}
+ 		} else if (array_info) {
+ 			/* Exclude open drain or open source from fast output */
+-			if (gpiochip_line_is_open_drain(gc, descs->ndescs) ||
+-			    gpiochip_line_is_open_source(gc, descs->ndescs))
+-				__clear_bit(descs->ndescs,
+-					    array_info->set_mask);
++			if (gpiochip_line_is_open_drain(gc, i) ||
++			    gpiochip_line_is_open_source(gc, i))
++				__clear_bit(i, array_info->set_mask);
+ 			/* Identify 'fast' pins which require invertion */
+ 			if (gpiod_is_active_low(desc))
+-				__set_bit(descs->ndescs,
+-					  array_info->invert_mask);
++				__set_bit(i, array_info->invert_mask);
+ 		}
 -
--	if (len != CACHE_MPAGE_LEN - 2) {
--		*fp = min(len, CACHE_MPAGE_LEN - 2);
-+	if (len != CACHE_MPAGE_LEN) {
-+		*fp = 1;
- 		return -EINVAL;
+-		descs->ndescs++;
  	}
- 
--	wce = buf[0] & (1 << 2);
-+	wce = buf[2] & (1 << 2);
- 
- 	/*
- 	 * Check that read-only bits are not modified.
- 	 */
- 	ata_msense_caching(dev->id, mpage, false);
--	for (i = 0; i < CACHE_MPAGE_LEN - 2; i++) {
--		if (i == 0)
--			continue;
--		if (mpage[i + 2] != buf[i]) {
-+	for (i = 3; i < CACHE_MPAGE_LEN; i++) {
-+		if (mpage[i] != buf[i]) {
- 			*fp = i;
- 			return -EINVAL;
- 		}
-@@ -3785,14 +3786,23 @@ static int ata_mselect_caching(struct ata_queued_cmd *qc,
- /**
-  *	ata_mselect_control - Simulate MODE SELECT for control page
-  *	@qc: Storage for translated ATA taskfile
-- *	@buf: input buffer
-- *	@len: number of valid bytes in the input buffer
-- *	@fp: out parameter for the failed field on error
-+ *	@buf: Mode page, starting with the mode page header
-+ *	@len: Length of the mode page, including the mode page header
-+ *	@fp: Out parameter, offset in @buf of the first invalid byte on error
-  *
-  *	Prepare a taskfile to modify caching information for the device.
-  *
-+ *	The caller has stripped the mode parameter header and the block
-+ *	descriptors, so @buf points at the mode page header, like the buffer
-+ *	filled by the ata_msense_*() functions, and offsets in @buf, including
-+ *	the one returned in @fp, are the byte numbers of the mode page.
-+ *
-  *	LOCKING:
-  *	None.
-+ *
-+ *	RETURNS:
-+ *	0, as no ATA command needs to be sent, or -EINVAL if the mode page is
-+ *	invalid.
-  */
- static int ata_mselect_control(struct ata_queued_cmd *qc,
- 			       const u8 *buf, int len, u16 *fp)
-@@ -3802,26 +3812,19 @@ static int ata_mselect_control(struct ata_queued_cmd *qc,
- 	u8 d_sense;
- 	int i;
- 
--	/*
--	 * The first two bytes of def_control_mpage are a header, so offsets
--	 * in mpage are off by 2 compared to buf.  Same for len.
--	 */
--
--	if (len != CONTROL_MPAGE_LEN - 2) {
--		*fp = min(len, CONTROL_MPAGE_LEN - 2);
-+	if (len != CONTROL_MPAGE_LEN) {
-+		*fp = 1;
- 		return -EINVAL;
- 	}
- 
--	d_sense = buf[0] & (1 << 2);
-+	d_sense = buf[2] & (1 << 2);
- 
- 	/*
- 	 * Check that read-only bits are not modified.
- 	 */
- 	ata_msense_control(dev, mpage, false);
--	for (i = 0; i < CONTROL_MPAGE_LEN - 2; i++) {
--		if (i == 0)
--			continue;
--		if (mpage[2 + i] != buf[i]) {
-+	for (i = 3; i < CONTROL_MPAGE_LEN; i++) {
-+		if (mpage[i] != buf[i]) {
- 			*fp = i;
- 			return -EINVAL;
- 		}
-@@ -3930,17 +3933,13 @@ static unsigned int ata_scsi_mode_select_xlat(struct ata_queued_cmd *qc)
- 			goto invalid_param;
- 		}
- 
--		pg_len = get_unaligned_be16(&p[2]);
--		p += 4;
--		len -= 4;
-+		pg_len = get_unaligned_be16(&p[2]) + 4;
- 	} else {
- 		if (len < 2)
- 			goto invalid_param_len;
- 
- 		spg = 0;
--		pg_len = p[1];
--		p += 2;
--		len -= 2;
-+		pg_len = p[1] + 2;
- 	}
- 
- 	/*
+ 	if (array_info)
+ 		dev_dbg(dev,
 -- 
 2.53.0
 
