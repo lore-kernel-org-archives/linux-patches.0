@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916855;
-	b=PcJ0r34V1GgITdbeynKG7R/ot+vtznESmsDYK649aJwHT2K0JIvy4Mhb/tkmq5VTFbmQ
-	 RPnjxDfQ110i/hNReNwzg0ETENSyeIZHWNg7uEuPNzQEYTnByH0W7/9IpsxYo9mJv9axx
-	 r3TmahkR1Nue2mz6AtW9bEihgtT9L4oNdqd91CIy30EfpkjjPUfD6ZBUquUmvG6oqq4Qn
-	 WtFUn8lL5Y5s9tC1oCsauXz4/BSmXo6+Gq5aF+dj+Ebu96qnuQe/M6+7bWsslNUmlE7kb
-	 NK5VBR0KDVWJoh4aozOX8MlP1YDYIptNIAObJDD2M1yhflYfDZqA0ZhhicWanawlvrg==
+	t=1796916857;
+	b=JcEADSx4ZQoBPxxU+I72fmF04dNYZprH/hyacHW5xKoEse1Xol8fesnHfqLD5MUsAHB7
+	 UCzH6+3nM+iFw7Y3B6HTRNc2oWUPswb7DR1LsmT7YmyjwETZRRbvTAEMuUsHJ5Q03o+DC
+	 nND+6f+17T4I+Hyx1h/FZG1U6tqZgeLyobdac3S7x3/qBXm/npm/SgQ4Sp+2ig6sNkSzi
+	 GHGnZBLWkacCxbBxV2T8YsQOv6RSGKmmgh4ffgocGOPVRYOMffTt5qkmdmiqTFIjlwb2D
+	 pQZ+IROFNV/m7oipb8NXBHye3PR7tIaMpoYSx5o3rdvUcB0YY587w6fKZUJe00hfvqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916855;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916857;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Bya986USkj8kY1WhNMdUjXvtuwCNvkH/UUTg/Icn+ZU=;
-	b=glHp01oVekzljCYUAT/uPayDVuz+OIMEE5Eiy8jKepjwMNgAd/F2/1iFadeQZHp/tWRj
-	 FJJ17t8XsoqquPCgJPvbdNUEUl5UYQvxqweR1IfDNtEmmwJpxQgvT+V/X7R3Al+0AnoJP
-	 kiBswW9eL7TvJwZGUQ/Cl0BYbMT8W6+nZ2k1qQNDbYwRUAUmsWllP4qCx0B5r5lHjpbsf
-	 pNSyi/WWX4JI1iO7CN4+JheeY5uyUgsaTlsFyo+OEsoAWpKgvGwRNYqQctTepSySGaHnv
-	 z+LQploPtzVglI7QEfb2IOg/tnO2xEB1IEbM3mWSFBJ5S6ekhjNsRqHgsnzHj6/cyZA==
+	bh=4ZPaD0k6s7bRTqjmxmxjYMKWZ4UXanlhmuridcP9fHM=;
+	b=VRrntmDL+oF16udQ0y4XA5mk+kei8H9XoiiFblyIADvVCNoWdeS0Ym1VWre/XydHp5OD
+	 2bgAf3i66zdMMqbvUYyIFXjIgLijEe4nTYMlXFkPqSlF9wpa0Jh0dCjsHKv/EqR/KnFF0
+	 zgleYBV6uEHMY+W/I/b8osoDZyoHPwIFlq7Zrl8zcjZr+Z2YrABJXTrpCEDg/PM//iiRj
+	 DtlqhoPMzFUzeDQj6ua0qn8K2XHl57zpD265zHCHry2MgfVsEc1F/v/Xk7mCiSd+Nxz24
+	 hqrqY1d4m8I75DKwxCm4xVwjzhWyWztWRHV6SUCZGflRHUmcwAE+SZXm1Pb9Ph3Tg9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tHwRJUq3;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xoahebUK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28DFC606A331;
-	Thu, 10 Dec 2026 15:34:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD13360A260A;
+	Thu, 10 Dec 2026 15:34:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tHwRJUq3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31F401F00A04;
-	Thu, 10 Dec 2026 15:34:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xoahebUK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 170CB1F00A18;
+	Thu, 10 Dec 2026 15:34:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916854;
-	bh=Bya986USkj8kY1WhNMdUjXvtuwCNvkH/UUTg/Icn+ZU=;
+	s=korg; t=1796916857;
+	bh=4ZPaD0k6s7bRTqjmxmxjYMKWZ4UXanlhmuridcP9fHM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=tHwRJUq3jDoGgytQvNpj9060BHRlzvpAoUYWeZhRDQaYaMLrTPsw4hyx7bP+MdVKO
-	 jPyd4ID1Ps+ed+9exjKhw+Qa5SES+6Estn4oACF5W8xsFNq/wK6ZVNH1BLesQmQFwW
-	 Wqg5KD8iPhhgszMCptuesKXM3Az+XgaEDJ6V8+ko=
+	b=xoahebUKV/aagQkXe7t1gTTMz6eZe/CzIenIbPjxMzsg2Kznks6ymN/k9x0Rbxpu0
+	 v5RG8CU2Y0L56jXMHqZO9yh2wsCTbXrljgDB2XsaeSiPu7BLTPIAWOnDZa0Ew6MpGk
+	 mAc+8NcwvzcHy4gBZZVY1769VagRMuxNH0yZVCZk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	Viresh Kumar <viresh.kumar@linaro.org>,
-	Mario Limonciello <mario.limonciello@amd.com>,
-	Sudeep Holla <sudeep.holla@arm.com>,
+	Shao Mingyin <shao.mingyin@zte.com.cn>,
+	Christoph Hellwig <hch@lst.de>,
+	Keith Busch <kbusch@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 012/443] cpufreq: Add and use cpufreq policy locking guards
-Date: Thu, 10 Dec 2026 14:33:35 +0100
-Message-ID: <20261210134020.166288870@linuxfoundation.org>
+Subject: [PATCH 6.1 003/443] nvmet-auth: store the DH-CHAP key offset instead of hardcoding it
+Date: Thu, 10 Dec 2026 14:33:26 +0100
+Message-ID: <20261210134019.939115763@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -70,276 +69,99 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+From: Shao Mingyin <shao.mingyin@zte.com.cn>
 
-[ Upstream commit 6fec833b9d70c54ceacbf7d07665215fbd0cddef ]
+commit 62dae895f986f7459fea1deebd89a0bce76a886f upstream.
 
-Introduce "read" and "write" locking guards for cpufreq policies and use
-them where applicable in the cpufreq core.
+nvmet_auth_set_key() accepts variable-width hash identifiers, but
+nvmet_setup_auth() always skips ten bytes before extracting the key.
+For "DHHC-1:1:" this starts one byte past the allocated string's NUL
+terminator, causing an out-of-bounds read in nvme_auth_extract_key().
+Other nonstandard prefix widths also select the wrong key bytes.
 
-No intentional functional impact.
+Use %n to validate the complete prefix and record its actual length
+for both host and controller secrets.  Keep the offsets as int, matching
+the scan result, so whitespace or leading zeroes in the hash identifier
+do not truncate the saved offset.
 
-Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
-Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
-Reviewed-by: Mario Limonciello <mario.limonciello@amd.com>
-Acked-by: Sudeep Holla <sudeep.holla@arm.com>
-Tested-by: Sudeep Holla <sudeep.holla@arm.com>
-Link: https://patch.msgid.link/8518682.T7Z3S40VBb@rjwysocki.net
-Stable-dep-of: c5bdb8757372 ("cpufreq: Skip inactive policies in cpufreq_driver_target()")
+This is a backport to 6.1.y.  nvmet_auth_set_key() in this tree has no
+empty-secret branch, so the offset reset that the upstream commit adds
+for a cleared key does not apply here.  The %n parsing, the offset
+storage and the nvmet_setup_auth() lookup are otherwise unchanged.
+
+Fixes: db1312dd9548 ("nvmet: implement basic In-Band Authentication")
+Cc: stable@vger.kernel.org
+Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Keith Busch <kbusch@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/cpufreq/cpufreq.c | 109 +++++++++++++++++---------------------
- include/linux/cpufreq.h   |   6 +++
- 2 files changed, 54 insertions(+), 61 deletions(-)
+ drivers/nvme/target/auth.c  | 12 +++++++++---
+ drivers/nvme/target/nvmet.h |  2 ++
+ 2 files changed, 11 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
-index b49d7bd3eeb83..8fda458d38bce 100644
---- a/drivers/cpufreq/cpufreq.c
-+++ b/drivers/cpufreq/cpufreq.c
-@@ -975,17 +975,16 @@ static ssize_t show(struct kobject *kobj, struct attribute *attr, char *buf)
+diff --git a/drivers/nvme/target/auth.c b/drivers/nvme/target/auth.c
+index 6ed832c4ec964..43e9555f66c5e 100644
+--- a/drivers/nvme/target/auth.c
++++ b/drivers/nvme/target/auth.c
+@@ -24,8 +24,10 @@ int nvmet_auth_set_key(struct nvmet_host *host, const char *secret,
  {
- 	struct cpufreq_policy *policy = to_policy(kobj);
- 	struct freq_attr *fattr = to_attr(attr);
--	ssize_t ret = -EBUSY;
+ 	unsigned char key_hash;
+ 	char *dhchap_secret;
++	int offset = 0;
  
- 	if (!fattr->show)
- 		return -EIO;
- 
--	down_read(&policy->rwsem);
-+	guard(cpufreq_policy_read)(policy);
-+
- 	if (likely(!policy_is_inactive(policy)))
--		ret = fattr->show(policy, buf);
--	up_read(&policy->rwsem);
-+		return fattr->show(policy, buf);
- 
--	return ret;
-+	return -EBUSY;
- }
- 
- static ssize_t store(struct kobject *kobj, struct attribute *attr,
-@@ -993,17 +992,16 @@ static ssize_t store(struct kobject *kobj, struct attribute *attr,
- {
- 	struct cpufreq_policy *policy = to_policy(kobj);
- 	struct freq_attr *fattr = to_attr(attr);
--	ssize_t ret = -EBUSY;
- 
- 	if (!fattr->store)
- 		return -EIO;
- 
--	down_write(&policy->rwsem);
-+	guard(cpufreq_policy_write)(policy);
-+
- 	if (likely(!policy_is_inactive(policy)))
--		ret = fattr->store(policy, buf, count);
--	up_write(&policy->rwsem);
-+		return fattr->store(policy, buf, count);
- 
--	return ret;
-+	return -EBUSY;
- }
- 
- static void cpufreq_sysfs_release(struct kobject *kobj)
-@@ -1134,7 +1132,8 @@ static int cpufreq_add_policy_cpu(struct cpufreq_policy *policy, unsigned int cp
- 	if (cpumask_test_cpu(cpu, policy->cpus))
- 		return 0;
- 
--	down_write(&policy->rwsem);
-+	guard(cpufreq_policy_write)(policy);
-+
- 	if (has_target())
- 		cpufreq_stop_governor(policy);
- 
-@@ -1145,7 +1144,7 @@ static int cpufreq_add_policy_cpu(struct cpufreq_policy *policy, unsigned int cp
- 		if (ret)
- 			pr_err("%s: Failed to start governor\n", __func__);
+-	if (sscanf(secret, "DHHC-1:%hhd:%*s", &key_hash) != 1)
++	if (sscanf(secret, "DHHC-1:%hhd:%n", &key_hash, &offset) != 1 ||
++	    !offset)
+ 		return -EINVAL;
+ 	if (key_hash > 3) {
+ 		pr_warn("Invalid DH-HMAC-CHAP hash id %d\n",
+@@ -48,10 +50,12 @@ int nvmet_auth_set_key(struct nvmet_host *host, const char *secret,
+ 		kfree(host->dhchap_ctrl_secret);
+ 		host->dhchap_ctrl_secret = strim(dhchap_secret);
+ 		host->dhchap_ctrl_key_hash = key_hash;
++		host->dhchap_ctrl_key_offset = offset;
+ 	} else {
+ 		kfree(host->dhchap_secret);
+ 		host->dhchap_secret = strim(dhchap_secret);
+ 		host->dhchap_key_hash = key_hash;
++		host->dhchap_key_offset = offset;
  	}
--	up_write(&policy->rwsem);
-+
- 	return ret;
- }
- 
-@@ -1165,9 +1164,10 @@ static void handle_update(struct work_struct *work)
- 		container_of(work, struct cpufreq_policy, update);
- 
- 	pr_debug("handle_update for cpu %u called\n", policy->cpu);
--	down_write(&policy->rwsem);
-+
-+	guard(cpufreq_policy_write)(policy);
-+
- 	refresh_frequency_limits(policy);
--	up_write(&policy->rwsem);
- }
- 
- static int cpufreq_notifier_min(struct notifier_block *nb, unsigned long freq,
-@@ -1193,11 +1193,11 @@ static void cpufreq_policy_put_kobj(struct cpufreq_policy *policy)
- 	struct kobject *kobj;
- 	struct completion *cmp;
- 
--	down_write(&policy->rwsem);
--	cpufreq_stats_free_table(policy);
--	kobj = &policy->kobj;
--	cmp = &policy->kobj_unregister;
--	up_write(&policy->rwsem);
-+	scoped_guard(cpufreq_policy_write, policy) {
-+		cpufreq_stats_free_table(policy);
-+		kobj = &policy->kobj;
-+		cmp = &policy->kobj_unregister;
-+	}
- 	kobject_put(kobj);
- 
- 	/*
-@@ -1349,7 +1349,7 @@ static int cpufreq_policy_online(struct cpufreq_policy *policy,
- 	unsigned int j;
- 	int ret;
- 
--	down_write(&policy->rwsem);
-+	guard(cpufreq_policy_write)(policy);
- 
- 	policy->cpu = cpu;
- 	policy->governor = NULL;
-@@ -1522,10 +1522,7 @@ static int cpufreq_policy_online(struct cpufreq_policy *policy,
- 		goto out_destroy_policy;
- 	}
- 
--out_unlock:
--	up_write(&policy->rwsem);
--
--	return ret;
-+	return 0;
- 
- out_destroy_policy:
- 	for_each_cpu(j, policy->real_cpus)
-@@ -1542,7 +1539,7 @@ static int cpufreq_policy_online(struct cpufreq_policy *policy,
- out_clear_policy:
- 	cpumask_clear(policy->cpus);
- 
--	goto out_unlock;
-+	return ret;
- }
- 
- static int cpufreq_online(unsigned int cpu)
-@@ -1677,11 +1674,10 @@ static int cpufreq_offline(unsigned int cpu)
- 		return 0;
- 	}
- 
--	down_write(&policy->rwsem);
-+	guard(cpufreq_policy_write)(policy);
- 
- 	__cpufreq_offline(cpu, policy);
- 
--	up_write(&policy->rwsem);
  	return 0;
  }
+@@ -172,7 +176,8 @@ u8 nvmet_setup_auth(struct nvmet_ctrl *ctrl)
  
-@@ -1698,33 +1694,29 @@ static void cpufreq_remove_dev(struct device *dev, struct subsys_interface *sif)
- 	if (!policy)
- 		return;
- 
--	down_write(&policy->rwsem);
-+	scoped_guard(cpufreq_policy_write, policy) {
-+		if (cpu_online(cpu))
-+			__cpufreq_offline(cpu, policy);
- 
--	if (cpu_online(cpu))
--		__cpufreq_offline(cpu, policy);
-+		remove_cpu_dev_symlink(policy, cpu, dev);
- 
--	remove_cpu_dev_symlink(policy, cpu, dev);
-+		if (!cpumask_empty(policy->real_cpus))
-+			return;
- 
--	if (!cpumask_empty(policy->real_cpus)) {
--		up_write(&policy->rwsem);
--		return;
--	}
-+		/*
-+		 * Unregister cpufreq cooling once all the CPUs of the policy
-+		 * are removed.
-+		 */
-+		if (cpufreq_thermal_control_enabled(cpufreq_driver)) {
-+			cpufreq_cooling_unregister(policy->cdev);
-+			policy->cdev = NULL;
-+		}
- 
--	/*
--	 * Unregister cpufreq cooling once all the CPUs of the policy are
--	 * removed.
--	 */
--	if (cpufreq_thermal_control_enabled(cpufreq_driver)) {
--		cpufreq_cooling_unregister(policy->cdev);
--		policy->cdev = NULL;
-+		/* We did light-weight exit earlier, do full tear down now */
-+		if (cpufreq_driver->offline && cpufreq_driver->exit)
-+			cpufreq_driver->exit(policy);
+ 	/* Skip the 'DHHC-1:XX:' prefix */
+ 	nvme_auth_free_key(ctrl->host_key);
+-	ctrl->host_key = nvme_auth_extract_key(host->dhchap_secret + 10,
++	ctrl->host_key = nvme_auth_extract_key(host->dhchap_secret +
++					       host->dhchap_key_offset,
+ 					       host->dhchap_key_hash);
+ 	if (IS_ERR(ctrl->host_key)) {
+ 		ret = NVME_AUTH_DHCHAP_FAILURE_NOT_USABLE;
+@@ -190,7 +195,8 @@ u8 nvmet_setup_auth(struct nvmet_ctrl *ctrl)
+ 		goto out_unlock;
  	}
  
--	/* We did light-weight exit earlier, do full tear down now */
--	if (cpufreq_driver->offline && cpufreq_driver->exit)
--		cpufreq_driver->exit(policy);
--
--	up_write(&policy->rwsem);
--
- 	cpufreq_policy_free(policy);
- }
- 
-@@ -1877,15 +1869,16 @@ unsigned int cpufreq_get(unsigned int cpu)
- 	struct cpufreq_policy *policy = cpufreq_cpu_get(cpu);
- 	unsigned int ret_freq = 0;
- 
--	if (policy) {
--		down_read(&policy->rwsem);
-+	if (!policy)
-+		return 0;
-+
-+	scoped_guard(cpufreq_policy_read, policy) {
- 		if (cpufreq_driver->get)
- 			ret_freq = __cpufreq_get(policy);
--		up_read(&policy->rwsem);
--
--		cpufreq_cpu_put(policy);
- 	}
- 
-+	cpufreq_cpu_put(policy);
-+
- 	return ret_freq;
- }
- EXPORT_SYMBOL(cpufreq_get);
-@@ -2400,15 +2393,9 @@ int cpufreq_driver_target(struct cpufreq_policy *policy,
- 			  unsigned int target_freq,
- 			  unsigned int relation)
- {
--	int ret;
-+	guard(cpufreq_policy_write)(policy);
- 
--	down_write(&policy->rwsem);
--
--	ret = __cpufreq_driver_target(policy, target_freq, relation);
--
--	up_write(&policy->rwsem);
--
--	return ret;
-+	return __cpufreq_driver_target(policy, target_freq, relation);
- }
- EXPORT_SYMBOL_GPL(cpufreq_driver_target);
- 
-diff --git a/include/linux/cpufreq.h b/include/linux/cpufreq.h
-index a6535f51f3681..7cf9b7db0abff 100644
---- a/include/linux/cpufreq.h
-+++ b/include/linux/cpufreq.h
-@@ -170,6 +170,12 @@ struct cpufreq_policy {
- 	struct notifier_block nb_max;
- };
- 
-+DEFINE_GUARD(cpufreq_policy_write, struct cpufreq_policy *,
-+	     down_write(&_T->rwsem), up_write(&_T->rwsem))
-+
-+DEFINE_GUARD(cpufreq_policy_read, struct cpufreq_policy *,
-+	     down_read(&_T->rwsem), up_read(&_T->rwsem))
-+
- /*
-  * Used for passing new cpufreq policy data to the cpufreq driver's ->verify()
-  * callback for sanitization.  That callback is only expected to modify the min
+-	ctrl->ctrl_key = nvme_auth_extract_key(host->dhchap_ctrl_secret + 10,
++	ctrl->ctrl_key = nvme_auth_extract_key(host->dhchap_ctrl_secret +
++					       host->dhchap_ctrl_key_offset,
+ 					       host->dhchap_ctrl_key_hash);
+ 	if (IS_ERR(ctrl->ctrl_key)) {
+ 		ret = NVME_AUTH_DHCHAP_FAILURE_NOT_USABLE;
+diff --git a/drivers/nvme/target/nvmet.h b/drivers/nvme/target/nvmet.h
+index be8affa1aab18..e04f913a2e3ef 100644
+--- a/drivers/nvme/target/nvmet.h
++++ b/drivers/nvme/target/nvmet.h
+@@ -298,6 +298,8 @@ struct nvmet_host {
+ 	struct config_group	group;
+ 	u8			*dhchap_secret;
+ 	u8			*dhchap_ctrl_secret;
++	int			dhchap_key_offset;
++	int			dhchap_ctrl_key_offset;
+ 	u8			dhchap_key_hash;
+ 	u8			dhchap_ctrl_key_hash;
+ 	u8			dhchap_hash_id;
 -- 
 2.53.0
 
