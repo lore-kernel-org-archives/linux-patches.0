@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917507;
-	b=Pr+Uu1v+yCkIbEMDfUd4hnAndnzqRMnFQZl2S50bpyhx4C/jSho8UwugAWFnwRLPtU6K
-	 AdgKcGU5ucdZj9/9t26jsXkJDbAeaPOqUOyH48UOHoU16KPnLDQNPbMqKvO84/FZYMd6L
-	 LMkhDv+5NIcjOpE9TRVztiMqzh7baUXkyyIK0g690fhBlu0wYiZKxzvQOX9OLLEC7y6Mp
-	 qrt7rCKeM2jLdhkfxJan7geu2VZSY4gIMBIkRbU+brwsaigYEIgyU4Q8BNtaFcmVlKsWt
-	 tgVTIw/5BtYLJhYs/ywH6XpAAmWKCmdGyj1sQnSjn04heqDHJLCpQdm5SClgmXTMKIg==
+	t=1796917509;
+	b=mt1n009fSWT9JSJVy4if2tZNgKfvqx4OQS1rcRQkUiwEubgTqojYGm2v0PUaApeM958t
+	 oD+zCT4GSF3NG/yYc6+dBE1C8sIQmRl0uAXWIczz3gnWWT5pL9guRiACwsBzkcdVN8TNQ
+	 cg2Zy6HhbhCuSiEpeZXJr9ujSdH5uOkteJ4H1SN0NijUPf33igJX69gWniHEehtMaGCu1
+	 k7PY/5ypdC6pa/kffgV8bOOiRs/8T44f7KXNDwnisZq437toI7x0619gTkPUCPJb7OEsC
+	 W3zx1IrwreWxE4a+zuXhnYZtHgoOYCsrCBKa2iw14UcGRdZLeWJ890PwMTQ30zFsqqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917507;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917509;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=+zrUzxP85EfIv3XwGMNhXC990eYEmZSb4pDnF+7i0NI=;
-	b=GujuAHXf7rvuHY9Ee1N1/On8Cb+4yw6MsF3hnHQ0VptrXB+LyGvghmyqWXoSR79Y5TjK
-	 NYDB1XJY5d5vhGyjFw2+c756dc7ytCCYUk9l+nwqER+IxEx5YYqRzcYY+X7fgnX9uAEpc
-	 KoF3e9XOG1lXRmm0LdLawJUQt+GEemknt8lMjRatosiLwFazenNQgvyzTJBn3GW77DZRo
-	 EsMkCcTXX2DG5VcEurMa1BkFwUR0erBmA/k1xK/mKQyus9h2P7Oykkb/1Lx/xcpf4dK59
-	 qHmTjZhy39UbZsKZSIHiE1Vh9M43P2F0z8pJcYTXZYHH/FBa2PAhUd2hLBsJhBbYdfQ==
+	bh=pXCFiOzl3Gv4UW1xhKTvLQdZBajGgH1i8iCbj2YBNcc=;
+	b=X3ChMo/ORGVGHoqesw8dqaqZz47uh2qQ/ivUXvsB4N9o33Dj3OgXYr1K6aL4MPdMUldo
+	 ObNNfgGHyZVKtiYRpzlqICD51AWObct+c5ow/XsbIUOqbzmJ0K5G4u2fTVab+deksX2ni
+	 nZoWMotCjZG35KmquyIEHU/S+OeFTi7IpE1oRKKW7kzpVpfPEIt4O440UtswSCcqCjnaO
+	 Vfk7ZcBJjkANf44D3pxh/wLMmAQ53i3CyAlu4mSu5u2p3WJIpE+dzjSp5208ZDS1addr5
+	 8pu/xOUBT6i8enTR0RhX0B8SU2Oen9v7+iN3GOqWPbciRqUgXyqJe+nlHKqxuAvuC7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=l9XCRvAW;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=On9f3A3H;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06A74606A331;
-	Thu, 10 Dec 2026 15:45:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85C4B606A32D;
+	Thu, 10 Dec 2026 15:45:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=l9XCRvAW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2138E1F00936;
-	Thu, 10 Dec 2026 15:45:05 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=On9f3A3H
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC5931F0092B;
+	Thu, 10 Dec 2026 15:45:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917506;
-	bh=+zrUzxP85EfIv3XwGMNhXC990eYEmZSb4pDnF+7i0NI=;
+	s=korg; t=1796917509;
+	bh=pXCFiOzl3Gv4UW1xhKTvLQdZBajGgH1i8iCbj2YBNcc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=l9XCRvAWqp54ognowZsFwimUCgyFGL0i2sP179HPt7MhbGZK+oAdFSFWYgPlh5M3T
-	 /qaxXNYmy32SxkF+wAFWhgIdu28LE5m5j/X+wTiWoZH/bh7Wx3CJI/XrFvytDJdoXs
-	 2LqC0i4cWH0/SDD9E4zl8uSVd84YxEJVsuJjsqqc=
+	b=On9f3A3HA8XuFnP7BGFFfrmuCPjQqiugVPtS7DlLzXIb/SZvkWSVeFFmDuQKLZ5EJ
+	 dh5lGS4AGbaIm73V+8KgrET8+LLtonFtqfOeQzDuHjoxEy/XNJKerGceSgk6OdItxE
+	 YOHj4idZ56iuzxYhdCNV/OY+1dvn3Gf8QlPKxyjs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Mark Korenberg <socketpair@gmail.com>,
-	Ming Lei <tom.leiming@gmail.com>,
-	Jens Axboe <axboe@kernel.dk>,
+	Kyle Zeng <kylebot@openai.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 254/443] ublk: publish a new device by its id only once it is set up
-Date: Thu, 10 Dec 2026 14:37:37 +0100
-Message-ID: <20261210134026.872227019@linuxfoundation.org>
+Subject: [PATCH 6.1 255/443] net: skbuff: preserve fclone lifetime when freeing stolen heads
+Date: Thu, 10 Dec 2026 14:37:38 +0100
+Message-ID: <20261210134026.897258840@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -69,88 +68,62 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Mark Korenberg <socketpair@gmail.com>
+From: Kyle Zeng <kylebot@openai.com>
 
-[ Upstream commit e5c463e5074a940c644d54d8fc29aba06709aab0 ]
+[ Upstream commit 86706ffa990ecd46a4326f8eecbccbbd60a6cb8d ]
 
-ADD_DEV stores the device in ublk_index_idr when it allocates the id,
-and control commands find it there as soon as ublk_add_chdev() has
-initialized its struct device, before the char device is added. If
-dev_set_name() or cdev_device_add() then fails, ublk_add_chdev() drops
-the initial reference to free the device. A DEL_DEV that found the
-device meanwhile waits for ublk_ctl_mutex, then calls ublk_remove():
-cdev_device_del() of a device that was never added, and a second put of
-the initial reference, which frees the device under the callers still
-holding references.
+skb_morph() can give an skb from skbuff_fclone_cache a page-fragment
+head without changing its fclone tag. IPv4 reassembly can produce such
+an skb, which can subsequently reach the GRO stolen-head path.
 
-Reserve the id with a NULL entry, which idr_find() and the idr iterators
-skip, and store the device once ublk_add_chdev() succeeded.
+napi_skb_free_stolen_head() puts the shell into the ordinary NAPI skb
+cache without dropping its fclone_ref. If the embedded companion is
+still live, KASAN poisons it along with the original, and later cache
+reuse or eviction can overwrite or free the allocation underneath it.
+A mirrored batman-adv DAT packet retained in a plug qdisc reproduces a
+KASAN use-after-free in plug_dequeue().
 
-Fixes: 71f28f3136af ("ublk_drv: add io_uring based userspace block driver")
-Signed-off-by: Mark Korenberg <socketpair@gmail.com>
-Reviewed-by: Ming Lei <tom.leiming@gmail.com>
-Link: https://patch.msgid.link/20261105-ublk-del-gendisk-hang-v1-1-913a91a4314d@gmail.com
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
-[ sashal: adapted hunks to the older driver's offsets and context, keeping the existing idr_alloc() range (0, 0) instead of UBLK_MAX_UBLKS, which this tree lacks. ]
+Use kfree_skbmem() for fclones in napi_skb_free_stolen_head(), retaining
+NAPI caching for ordinary skb heads. Also use kfree_skbmem() in
+kfree_skb_partial(), whose stolen-head branch has the same assumption
+about the allocation cache. This releases the shell according to its
+allocation kind and preserves any live companion without freeing the
+data that has been transferred to the receiving skb.
+
+Fixes: f450d539c05a ("skbuff: introduce {,__}napi_build_skb() which reuses NAPI cache heads")
+Signed-off-by: Kyle Zeng <kylebot@openai.com>
+Link: https://patch.msgid.link/20261030042329.74461-1-kylebot@openai.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+[ sashal: Replaced the context line's net_hotdata.skbuff_cache with this tree's skbuff_head_cache, so kfree_skb_partial() now calls kfree_skbmem(skb) as upstream does. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/block/ublk_drv.c | 23 +++++++++++++++++++++--
- 1 file changed, 21 insertions(+), 2 deletions(-)
+ net/core/skbuff.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/block/ublk_drv.c b/drivers/block/ublk_drv.c
-index 97afb83e973d6..1f17afb84bcf0 100644
---- a/drivers/block/ublk_drv.c
-+++ b/drivers/block/ublk_drv.c
-@@ -1454,14 +1454,18 @@ static int ublk_alloc_dev_number(struct ublk_device *ub, int idx)
- 	int i = idx;
- 	int err;
- 
-+	/*
-+	 * Only reserve the id: the device is published by
-+	 * ublk_publish_dev_number() once it is fully set up.
-+	 */
- 	spin_lock(&ublk_idr_lock);
- 	/* allocate id, if @id >= 0, we're requesting that specific id */
- 	if (i >= 0) {
--		err = idr_alloc(&ublk_index_idr, ub, i, i + 1, GFP_NOWAIT);
-+		err = idr_alloc(&ublk_index_idr, NULL, i, i + 1, GFP_NOWAIT);
- 		if (err == -ENOSPC)
- 			err = -EEXIST;
- 	} else {
--		err = idr_alloc(&ublk_index_idr, ub, 0, 0, GFP_NOWAIT);
-+		err = idr_alloc(&ublk_index_idr, NULL, 0, 0, GFP_NOWAIT);
+diff --git a/net/core/skbuff.c b/net/core/skbuff.c
+index 7a1dd29e80b8e..f082a390e7320 100644
+--- a/net/core/skbuff.c
++++ b/net/core/skbuff.c
+@@ -1088,6 +1088,10 @@ void napi_skb_free_stolen_head(struct sk_buff *skb)
+ 		skb_orphan(skb);
+ 		skb->slow_gro = 0;
  	}
- 	spin_unlock(&ublk_idr_lock);
- 
-@@ -1471,6 +1475,19 @@ static int ublk_alloc_dev_number(struct ublk_device *ub, int idx)
- 	return err;
++	if (skb->fclone != SKB_FCLONE_UNAVAILABLE) {
++		kfree_skbmem(skb);
++		return;
++	}
+ 	napi_skb_cache_put(skb);
  }
  
-+/*
-+ * Make the device visible to control commands by its id. Before its char
-+ * device is added, DEL_DEV could find it and remove a char device that was
-+ * never added, and drop the reference that ublk_add_chdev() drops on
-+ * failure.
-+ */
-+static void ublk_publish_dev_number(struct ublk_device *ub)
-+{
-+	spin_lock(&ublk_idr_lock);
-+	WARN_ON_ONCE(idr_replace(&ublk_index_idr, ub, ub->ub_number) != NULL);
-+	spin_unlock(&ublk_idr_lock);
-+}
-+
- static void ublk_free_dev_number(struct ublk_device *ub)
+@@ -5467,7 +5471,7 @@ void kfree_skb_partial(struct sk_buff *skb, bool head_stolen)
  {
- 	spin_lock(&ublk_idr_lock);
-@@ -1780,6 +1797,8 @@ static int ublk_ctrl_add_dev(struct io_uring_cmd *cmd)
- 	 * ublk_add_chdev() will cleanup everything if it fails.
- 	 */
- 	ret = ublk_add_chdev(ub);
-+	if (!ret)
-+		ublk_publish_dev_number(ub);
- 	goto out_unlock;
- 
- out_free_tag_set:
+ 	if (head_stolen) {
+ 		skb_release_head_state(skb);
+-		kmem_cache_free(skbuff_head_cache, skb);
++		kfree_skbmem(skb);
+ 	} else {
+ 		__kfree_skb(skb);
+ 	}
 -- 
 2.53.0
 
