@@ -1,58 +1,71 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914661;
-	b=G9BhW+PPbUlIJ1BNlk1SoNyvUfCfbnCaNNpQbv+1kOknPLjfjlSoAWtXf+zcjthYTFti
-	 yPqJDf27+GMbepmEjQsxKkn+kY7/HJMDpZG+Sad+2kSFVgLrlGd29SFCHLri5PexPHAO1
-	 paUieG7dxnWd5BZQMlghC41J0WM6Ua3ChNJesYS3xPKIoXBnnICPQxHVgRF0+Q6prHvXF
-	 YGYRGc1xNm945Rc7f0B85HTagj1s7Ix6lAPswI3YV90nD5Qkxz/lo+Doplz0Mb2A9J+kj
-	 TvE17vjq1SKpH3s7rlpNWA6XcpOde1iqX7lqgPHNC5SxqbEYwz7yN0p0r2S6ncjFlYw==
+	t=1796914664;
+	b=4hcht598KnBgh+fb9NnCwPAHkp8O2lx2Qgu183b4gNBqJuMoUJbmq4i2iwdo2NvCtxFL
+	 nldnUhmROx6tvOgoEJtv6yh6VPmn2RhDuX40uTZNr0brsiW3wQcWWdl6IXa3HxeRTwMvB
+	 m8snibFkja4ePsr3GOtdd+hUk5NiJnrHvB5zPCAQWJ7YjfmOA1XOIlCRsBITYhnJZCsx1
+	 MRWyGAI+MTPrAPbqdPDjhD6GP0qppNg1Y4rUaxzU3FG7xvMRl4SJQQcyz0QjUnjEYB82y
+	 O13IvJzgvWliXZFNfxwcjzfRTAufkKfSz8tHeR8fxk3WhkMLsDskxP0ESYEGxm1dCOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914661;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914664;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=kMl7h/sL8Ifa126vChN/dcMjfIVrN7NGWtdAcJNDJsA=;
-	b=PSYDw1JA/+C5Z8SyAuXMAeLDVQoaJri9h8XnIwOByw1+X1NW4CwXAeGeB1TYr/Sk2C1r
-	 2jC1DOLeHbQlHWmgN2NKJEff0Ef9dyynb8NqEgkXGfygA/b9zM4STHOI4tmTGg88HrVr7
-	 pAb8k0Vvopo9KwMQLnKVEqSvJCEt2/Qh4lEZJaiSPAJnLHK9x/GfZB1xD8Kg+kpoWakan
-	 UE1zitXSELxsevSrHiKMIPycp2EjA8waNuREJpgelm89Ip/X6gUc03Iss858XFJlFaw1R
-	 zR4o6W6DBcZs8YyA0nXmGfpbprz74X67GUAbbNOWKGZsDLbQQBhAgkFiOkgK3nFnWSQ==
+	bh=bj15qmFoTmUePOeEBjBKv4poCVpdFb5QQIQEgo82IZE=;
+	b=4Z/lSbSU2TfVv3rfqU8Tgtq9wuQf+hS/NT10FzNRsSxMjQm7uhg7Uqv1+l6U4X0yeY8J
+	 TXzANrU7jWQkmE45syqFbC/JIiw3zWjNMNgZ8Nnv0k661YRrYbLIm5h4x1oEv5udvLldg
+	 FPqL+KVOIq7beiKamIuzKuAjdyhcVOJcKF0VN2nwVgRbuea270nqiRx7IBoI2/KT9pR5v
+	 ySALhAfpCPveeO/3G9d/rbmCfXqBUcqWRYZMFNkwQQg9niUinZwVbxHayZjFF8yhs/72T
+	 TIHbznHsyTtGrQ28QgHi1KHHE8oEplkxeH7tTdkEsutqWhNaTXjAVfsf+mtjCNf8mdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=03aFdyLW;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=i6Vcsyfy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 396A8606A32F;
-	Thu, 10 Dec 2026 14:57:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09DD2606A31D;
+	Thu, 10 Dec 2026 14:57:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=03aFdyLW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60E401F0092B;
-	Thu, 10 Dec 2026 14:57:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=i6Vcsyfy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAFD91F00936;
+	Thu, 10 Dec 2026 14:57:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914660;
-	bh=kMl7h/sL8Ifa126vChN/dcMjfIVrN7NGWtdAcJNDJsA=;
+	s=korg; t=1796914663;
+	bh=bj15qmFoTmUePOeEBjBKv4poCVpdFb5QQIQEgo82IZE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=03aFdyLWYnkLEWzCMKm+2vEvOW0dh8G/5yG2bW3iJxCfERUItRWVKPlAe4EZ01t13
-	 gk25Tz3qmPOzim6jeZrByqMkdYBLp2NTNjVHQj8gqHzuwZlgJqjf27RFZSBDJJQjnC
-	 CCq0OHOXRS1z0A5ko0dQ9LBQXrz6YxBfuwVY1CuY=
+	b=i6VcsyfygVjO7St1VkmarRM4MkKrU+bR+Y3JNbJrEes1K7/g3ASUm5MX9lIgteI7H
+	 vVK3iYChMdeNN/1qcDSnBFQpyPLnGtzYJzevm3nKY0W2juVfcQ5Z8B4X7Fs9raWv7g
+	 uq2RNVk79YTMrjCKpaVP1laNK+tNID9GkaNxY0rY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Hannes Reinecke <hare@suse.de>,
-	Christoph Hellwig <hch@lst.de>,
-	Sagi Grimberg <sagi@grimberg.me>,
-	Chaitanya Kulkarni <kch@nvidia.com>,
-	Hannes Reinecke <hare@kernel.org>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Jens Axboe <axboe@kernel.dk>,
-	Keith Busch <kbusch@kernel.org>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Hao Luo <haoluo@google.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	KP Singh <kpsingh@kernel.org>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Matt Bobrowski <mattbobrowski@google.com>,
+	Song Liu <song@kernel.org>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	bpf@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
+	Petr Pavlu <petr.pavlu@suse.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 345/592] nvmet-auth: keep the old keys if the new ones fail
-Date: Thu, 10 Dec 2026 14:36:56 +0100
-Message-ID: <20261210134041.133577114@linuxfoundation.org>
+Subject: [PATCH 6.12 310/592] bpf: Use RCU in all users of __module_text_address().
+Date: Thu, 10 Dec 2026 14:36:21 +0100
+Message-ID: <20261210134040.284346065@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -74,134 +87,92 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Josef Bacik <josef@toxicpanda.com>
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 
-[ Upstream commit 41ad4af45ac90259c652135b24539a08a92a7491 ]
+[ Upstream commit 8c6eb7ca8600a2704b1fb7f1abe1f7c49a0d970a ]
 
-AUTH_Negotiate on the admin queue has nvmet_setup_auth() reload the
-host's keys, and it frees the old host key first. If decoding the new
-secret fails, or an allocation does, the controller is left without a
-host key, which means no authentication at all: nvmet_check_auth_status()
-passes everything and I/O queue Connects no longer ask for it. configfs
-accepts any string starting with "DHHC-1:" and a digit, so one typo
-while changing a secret opens the namespaces to any connected admin
-queue.
+__module_address() can be invoked within a RCU section, there is no
+requirement to have preemption disabled.
 
-Decode the new keys first and only then replace the old ones.
+Replace the preempt_disable() section around __module_address() with
+RCU.
 
-Fixes: db1312dd9548 ("nvmet: implement basic In-Band Authentication")
-Cc: Hannes Reinecke <hare@suse.de>
-Cc: Christoph Hellwig <hch@lst.de>
-Cc: Sagi Grimberg <sagi@grimberg.me>
-Cc: Chaitanya Kulkarni <kch@nvidia.com>
-Reviewed-by: Hannes Reinecke <hare@kernel.org>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Josef Bacik <josef@toxicpanda.com>
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
-Signed-off-by: Keith Busch <kbusch@kernel.org>
-[ sashal: Reordered nvmet_setup_auth() to decode keys into locals using this tree's stored key offsets and unconditional pr_debug, with no sq/reset arguments. ]
+Cc: Alexei Starovoitov <ast@kernel.org>
+Cc: Andrii Nakryiko <andrii@kernel.org>
+Cc: Daniel Borkmann <daniel@iogearbox.net>
+Cc: Eduard Zingerman <eddyz87@gmail.com>
+Cc: Hao Luo <haoluo@google.com>
+Cc: Jiri Olsa <jolsa@kernel.org>
+Cc: John Fastabend <john.fastabend@gmail.com>
+Cc: KP Singh <kpsingh@kernel.org>
+Cc: Martin KaFai Lau <martin.lau@linux.dev>
+Cc: Masami Hiramatsu <mhiramat@kernel.org>
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: Matt Bobrowski <mattbobrowski@google.com>
+Cc: Song Liu <song@kernel.org>
+Cc: Stanislav Fomichev <sdf@fomichev.me>
+Cc: Steven Rostedt <rostedt@goodmis.org>
+Cc: Yonghong Song <yonghong.song@linux.dev>
+Cc: bpf@vger.kernel.org
+Cc: linux-trace-kernel@vger.kernel.org
+Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+Acked-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Acked-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://lore.kernel.org/r/20250129084751.tH6iidUO@linutronix.de
+Signed-off-by: Petr Pavlu <petr.pavlu@suse.com>
+Stable-dep-of: 3d6bc938760f ("bpf: Reject kprobe_multi links on coming modules")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/nvme/target/auth.c | 73 ++++++++++++++++----------------------
- 1 file changed, 30 insertions(+), 43 deletions(-)
+ kernel/trace/bpf_trace.c | 24 +++++++++++++-----------
+ 1 file changed, 13 insertions(+), 11 deletions(-)
 
-diff --git a/drivers/nvme/target/auth.c b/drivers/nvme/target/auth.c
-index db8bc641ca903..6e059aaf24587 100644
---- a/drivers/nvme/target/auth.c
-+++ b/drivers/nvme/target/auth.c
-@@ -152,6 +152,7 @@ u8 nvmet_setup_auth(struct nvmet_ctrl *ctrl)
- 	int ret = 0;
- 	struct nvmet_host_link *p;
- 	struct nvmet_host *host = NULL;
-+	struct nvme_dhchap_key *host_key, *ctrl_key = NULL;
+diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
+index ac5799de7fc33..5de91891f8945 100644
+--- a/kernel/trace/bpf_trace.c
++++ b/kernel/trace/bpf_trace.c
+@@ -2338,10 +2338,9 @@ void bpf_put_raw_tracepoint(struct bpf_raw_event_map *btp)
+ {
+ 	struct module *mod;
  
- 	down_read(&nvmet_config_sem);
- 	if (nvmet_is_disc_subsys(ctrl->subsys))
-@@ -185,55 +186,41 @@ u8 nvmet_setup_auth(struct nvmet_ctrl *ctrl)
- 		goto out_unlock;
- 	}
+-	preempt_disable();
++	guard(rcu)();
+ 	mod = __module_address((unsigned long)btp);
+ 	module_put(mod);
+-	preempt_enable();
+ }
  
--	if (host->dhchap_hash_id == ctrl->shash_id) {
--		pr_debug("Re-use existing hash ID %d\n",
--			 ctrl->shash_id);
--	} else {
--		ctrl->shash_id = host->dhchap_hash_id;
--	}
--
--	/* Skip the 'DHHC-1:XX:' prefix */
--	nvme_auth_free_key(ctrl->host_key);
--	ctrl->host_key = nvme_auth_extract_key(host->dhchap_secret +
--					       host->dhchap_key_offset,
--					       host->dhchap_key_hash);
--	if (IS_ERR(ctrl->host_key)) {
-+	/*
-+	 * Skip the 'DHHC-1:XX:' prefix. Keep the old keys until the new ones
-+	 * are there: a controller without a host key needs no authentication.
-+	 */
-+	host_key = nvme_auth_extract_key(host->dhchap_secret +
-+					 host->dhchap_key_offset,
-+					 host->dhchap_key_hash);
-+	if (IS_ERR(host_key)) {
- 		ret = NVME_AUTH_DHCHAP_FAILURE_NOT_USABLE;
--		ctrl->host_key = NULL;
--		goto out_free_hash;
-+		goto out_unlock;
- 	}
-+	if (host->dhchap_ctrl_secret) {
-+		ctrl_key = nvme_auth_extract_key(host->dhchap_ctrl_secret +
-+						 host->dhchap_ctrl_key_offset,
-+						 host->dhchap_ctrl_key_hash);
-+		if (IS_ERR(ctrl_key)) {
-+			nvme_auth_free_key(host_key);
-+			ret = NVME_AUTH_DHCHAP_FAILURE_NOT_USABLE;
-+			goto out_unlock;
-+		}
-+	}
-+	nvme_auth_free_key(ctrl->host_key);
-+	ctrl->host_key = host_key;
-+	nvme_auth_free_key(ctrl->ctrl_key);
-+	ctrl->ctrl_key = ctrl_key;
-+	ctrl->shash_id = host->dhchap_hash_id;
- 	pr_debug("%s: using hash %s key %*ph\n", __func__,
- 		 ctrl->host_key->hash > 0 ?
- 		 nvme_auth_hmac_name(ctrl->host_key->hash) : "none",
- 		 (int)ctrl->host_key->len, ctrl->host_key->key);
--
--	nvme_auth_free_key(ctrl->ctrl_key);
--	if (!host->dhchap_ctrl_secret) {
--		ctrl->ctrl_key = NULL;
--		goto out_unlock;
--	}
--
--	ctrl->ctrl_key = nvme_auth_extract_key(host->dhchap_ctrl_secret +
--					       host->dhchap_ctrl_key_offset,
--					       host->dhchap_ctrl_key_hash);
--	if (IS_ERR(ctrl->ctrl_key)) {
--		ret = NVME_AUTH_DHCHAP_FAILURE_NOT_USABLE;
--		ctrl->ctrl_key = NULL;
--		goto out_free_hash;
--	}
--	pr_debug("%s: using ctrl hash %s key %*ph\n", __func__,
--		 ctrl->ctrl_key->hash > 0 ?
--		 nvme_auth_hmac_name(ctrl->ctrl_key->hash) : "none",
--		 (int)ctrl->ctrl_key->len, ctrl->ctrl_key->key);
--
--out_free_hash:
--	if (ret) {
--		if (ctrl->host_key) {
--			nvme_auth_free_key(ctrl->host_key);
--			ctrl->host_key = NULL;
--		}
--		ctrl->shash_id = 0;
--	}
-+	if (ctrl->ctrl_key)
-+		pr_debug("%s: using ctrl hash %s key %*ph\n", __func__,
-+			 ctrl->ctrl_key->hash > 0 ?
-+			 nvme_auth_hmac_name(ctrl->ctrl_key->hash) : "none",
-+			 (int)ctrl->ctrl_key->len, ctrl->ctrl_key->key);
- out_unlock:
- 	up_read(&nvmet_config_sem);
+ static __always_inline
+@@ -2926,18 +2925,21 @@ static int get_modules_for_addrs(struct module ***mods, unsigned long *addrs, u3
+ 	u32 i, err = 0;
  
+ 	for (i = 0; i < addrs_cnt; i++) {
++		bool skip_add = false;
+ 		struct module *mod;
+ 
+-		preempt_disable();
+-		mod = __module_address(addrs[i]);
+-		/* Either no module or we it's already stored  */
+-		if (!mod || has_module(&arr, mod)) {
+-			preempt_enable();
+-			continue;
++		scoped_guard(rcu) {
++			mod = __module_address(addrs[i]);
++			/* Either no module or it's already stored  */
++			if (!mod || has_module(&arr, mod)) {
++				skip_add = true;
++				break; /* scoped_guard */
++			}
++			if (!try_module_get(mod))
++				err = -EINVAL;
+ 		}
+-		if (!try_module_get(mod))
+-			err = -EINVAL;
+-		preempt_enable();
++		if (skip_add)
++			continue;
+ 		if (err)
+ 			break;
+ 		err = add_module(&arr, mod);
 -- 
 2.53.0
 
