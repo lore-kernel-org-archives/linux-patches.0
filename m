@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917072;
-	b=dVRX1uMciLFH7PMpnNKOI0SZj/FPZQXtVcDraXFsd+b8O6wOwSf3cbq6FNo+dmQhEb98
-	 Kg878PDUNV9L/okUamQ8ByR3KBHTQIpBmEeX7b7uM8cUTOhFoQkVtIKeOjlkfOE2ja+QK
-	 cIgzEyEOekJvSmVki/i5Aez0A1ey5fSEI10kcIRQBo4aWot9TEfJ1IKMvmAZEhGoUdjcl
-	 +9VdkwHLpF/QKp7ra9KTI6DoKAG0JTQI991mY1+0Ei9BT3uaCX7NDvHpWMc47QHXozdvt
-	 4ohs+36dDyTpb/7YJ+wlYfLqDhgRRmyJiHVY9mvTwdaP0domujcEzjfPgnFSqqZNBQg==
+	t=1796917075;
+	b=NDG3wXBpJ2C3LxTFL1ARxJTGQGAaMdZNic2FX49BJCcwnFsWm5KI1CcI+GKI2r4/Ry7g
+	 pP3o9QrVEe8mRVFgPcYab0+kpBC0sA8k2yavX5O5r0CCIgDEDgKZfJXtl2bj65jmuJln/
+	 xllGO/n3IFxAIZSAD2xM0TgqHJ6v5g9zVKL9em84RCbrtKg4mQ1sOTMF2B5HeuzkJUT/D
+	 HFh00eutoDmTosaZ1ie4dvUYXp495s897ku3juWyEuMzvYAxkQaTRbH+0ugDXD+NMxr0b
+	 xJc+AaPZX7sCGgYu8K1HTr8m9ns8mdWoHHOqMbTHI4J8JuX8fzJhDkPo2xwmSe7FMMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917072;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917075;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Gy72IimH70FF9n4MvBTcm28f81oADuApj9GU+6l+4FE=;
-	b=j6j1uafAAbUxjkXtURBqG5Y+/V8O+KyqmMzE5izkyK06HRrlE1LGJiAgIuPl5FWH2Vpv
-	 2qlEBeyyLTK/i70oQBEgRJNTbtcsGCF1iN+3U6+EK7ZQuo7twNnsPqywM7KdNEPR51MO1
-	 zi2Rv1kJOy02JGGhZffZbMKQ0dFNKAKLXGITulZ5gvdvhBbM9ZdUsuZ9kFT/Fkj/YTXIQ
-	 OqJ/jkkpk3sDFDjJJJ974ewvUJSn/CB07wF41anwjuUikSzmDbqwaasf7rxE+q4z41fSe
-	 XsAOrLpHdqeT6K3AZXRYRpseDlH5Jv7w4m4m3VVzPSuWkQqsGUPvsoikk6KopbJRHxg==
+	bh=PRpK1Gvf1b/Zfus6qF/8NCHqXpz0G5b5/c5jTQKMwmA=;
+	b=4LPklIJLOiE0ZxWsyRWJwH4TGEq26J+wt0dfStQyCOG6WdPY67DQEDqiO61uhrIKjtDJ
+	 P1zP20HdCOS/qPaIJ7v1BzEIm9r/bMgdDUEkL/2/eH3wtc1VMy0zPmBtvB2g4SVNywhy5
+	 cMCGIiqHUZCCgfqh9iSiu1qGQR7wChFhQSVUsF1AUycSMpcAMhW8ZdUrpxsWvN1TEYFfX
+	 XhS+/InCuZKuoy4dCszVupU8VZ8tgRY0oq2P+GFNTJuL5QoG6dmc9bosys3k0t91IlltM
+	 eonwk5NgoQ58xDFnkVkjC4cWDHL1ERJZWWl5K2JXOG3R8m1Os4zA3aV2M+Hciw5pbjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2g9Wq+14;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0A3ggiFo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7002606A31D;
-	Thu, 10 Dec 2026 15:37:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BF3A606A327;
+	Thu, 10 Dec 2026 15:37:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2g9Wq+14
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 456C11F0092B;
-	Thu, 10 Dec 2026 15:37:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0A3ggiFo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D3071F00936;
+	Thu, 10 Dec 2026 15:37:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917071;
-	bh=Gy72IimH70FF9n4MvBTcm28f81oADuApj9GU+6l+4FE=;
+	s=korg; t=1796917074;
+	bh=PRpK1Gvf1b/Zfus6qF/8NCHqXpz0G5b5/c5jTQKMwmA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=2g9Wq+14FJrYWsIYnAc+u0yh+B97Lh23ICyrLmIkorF6zPYma3Sf/7Cl75LaPDokC
-	 OIqobQRchD6H0HVAf+LfBIuW+7tG7fedG5GR/OUCxEqer9fikZSkOo4iVYviT1d+Wh
-	 /SjKU3WVDbgjBttDZCev9sSmGeQH0bA38R6Q85Js=
+	b=0A3ggiFogULhewcfCPoyn52jC6nuLOUCqeK7M6RB81Ek1/CxRE3G9pmi0LHW82Ptx
+	 3GkIfpjlNmYiR4oUcYrTPaxgVbm3gdCKbY9YtQoqD48VdjKxFGKvZuMgZRIYyTXjb3
+	 0bMucPbUIz+sbbvRP1vEEI6gV300SIEJy1ibEObA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	0xkato <0xkkato@gmail.com>,
-	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 063/443] ntfs3: fix OOB write in attr_wof_frame_info()
-Date: Thu, 10 Dec 2026 14:34:26 +0100
-Message-ID: <20261210134021.583439076@linuxfoundation.org>
+	SeungJong Ha <engineer.jjhama@gmail.com>,
+	Paolo Abeni <pabeni@redhat.com>
+Subject: [PATCH 6.1 099/443] net: release netpoll dev_lock when NETDEV_PRE_UP vetoes an open
+Date: Thu, 10 Dec 2026 14:35:02 +0100
+Message-ID: <20261210134022.599379282@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -68,56 +67,61 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: 0xkato <0xkkato@gmail.com>
+From: SeungJong Ha <engineer.jjhama@gmail.com>
 
-[ Upstream commit 859d777646b56dd878b136392f3d03fb8153b559 ]
+commit a233b32f1a124a0b878071aa75f3f85a6f1bccde upstream.
 
-In attr_wof_frame_info(), the offset-table read range for a nonresident
-WofCompressedData stream is:
+When netpoll is attached to a device, __dev_open() takes
+npinfo->dev_lock through netpoll_poll_disable() before calling the
+NETDEV_PRE_UP notifiers, but returns without releasing it when a
+notifier vetoes the open. The next attempt to open the device then
+sleeps in down() with RTNL held, and every other RTNL user blocks
+behind it.
 
-    u64 from = vbo[i] & ~(u64)(PAGE_SIZE - 1);
-    u64 to   = min(from + PAGE_SIZE, wof_size);
-    ...
-    ntfs_read_run(sbi, run, addr, from, to - from);
+For example, with netconsole on a wireless interface, cfg80211 vetoes
+the open while the wiphy is rfkill-blocked. Release the lock on that
+path, as the ndo_open() error path does.
 
-A crafted image sets WofCompressedData.nres.data_size to 0xfff while the
-file is large enough to request frame 1024 (offset 0x400000). This gives
-from=0x1000, to=0xfff. The unsigned (to - from) wraps to 0xffffffffffffffff
-and ntfs_read_write_run() overflows the single-page offs_folio via memcpy.
+Found by an AI coding assistant reviewing __dev_open(). Reproduced in
+QEMU on an unmodified net tree with mac80211_hwsim built in and
+netconsole bound to wlan0:
 
-Triggered by pread() on a mounted NTFS image. Depending on adjacent
-memory layout at the time of the overflow, KASAN reports this as
-slab-out-of-bounds, use-after-free, or slab-use-after-free all at
-ntfs_read_write_run(). Secondary corruption/panic paths were also observed.
+  ip link set wlan0 down
+  echo 1 > /sys/class/ieee80211/phy0/rfkill0/soft
+  ip link set wlan0 up    # fails: RF-kill
+  echo 0 > /sys/class/ieee80211/phy0/rfkill0/soft
+  ip link set wlan0 up    # hangs in D state:
+    down
+    __dev_open
+    __dev_change_flags
+    netif_change_flags
+    do_setlink
 
-Reject the read when the offset-table page is outside the stream.
+With this patch the last command succeeds. Selftests were not run.
 
-Signed-off-by: 0xkato <0xkkato@gmail.com>
-Signed-off-by: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: ca99ca14c95a ("netpoll: protect napi_poll and poll_controller during dev_[open|close]")
+Cc: stable@vger.kernel.org
+Signed-off-by: SeungJong Ha <engineer.jjhama@gmail.com>
+Link: https://patch.msgid.link/20261118-netpoll-preup-veto-v1-1-7d3fdf101d3a@gmail.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/ntfs3/attrib.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ net/core/dev.c |    4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/fs/ntfs3/attrib.c b/fs/ntfs3/attrib.c
-index 503b38bd350b7..5f630206cf94a 100644
---- a/fs/ntfs3/attrib.c
-+++ b/fs/ntfs3/attrib.c
-@@ -1470,6 +1470,12 @@ int attr_wof_frame_info(struct ntfs_inode *ni, struct ATTRIB *attr,
- 			u64 from = vbo[i] & ~(u64)(PAGE_SIZE - 1);
- 			u64 to = min(from + PAGE_SIZE, wof_size);
+--- a/net/core/dev.c
++++ b/net/core/dev.c
+@@ -1489,8 +1489,10 @@ static int __dev_open(struct net_device
  
-+			if (from >= wof_size) {
-+				_ntfs_bad_inode(&ni->vfs_inode);
-+				err = -EINVAL;
-+				goto out1;
-+			}
-+
- 			err = attr_load_runs_range(ni, ATTR_DATA, WOF_NAME,
- 						   ARRAY_SIZE(WOF_NAME), run,
- 						   from, to);
--- 
-2.53.0
-
+ 	ret = call_netdevice_notifiers_extack(NETDEV_PRE_UP, dev, extack);
+ 	ret = notifier_to_errno(ret);
+-	if (ret)
++	if (ret) {
++		netpoll_poll_enable(dev);
+ 		return ret;
++	}
+ 
+ 	set_bit(__LINK_STATE_START, &dev->state);
+ 
 
 
