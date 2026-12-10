@@ -1,59 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916880;
-	b=VFTQzC41rO1W3/M41W2w6GsHrNyP5ZwxyLfsxnPD2ze18Aug6XjAmMn09nlsNAwMML8e
-	 nbxSKHsxgAkjPTr8JRS1+ZkFXpy/MFf9PqCHgsYMZrfjkwOO3B91WhW09+ykkKrWe591y
-	 5LdFXADPLdiLNNPTi2SbB18ERwNLfxETH7nJ30YqKqvc4Hktte8V1dppDuppgPfU4fjt8
-	 0eG6N6sYDbFPSajXPB9AIOZCwtJjaiZeiohfKrkYyDVg2LywiZFZe2PpY9ypwP1fQ/IKD
-	 G35Vc3u84V/8aqWEoQwSuqutZIfobiJcw/laa/AxmE4QZ9e0ymp4+38OG9CIYdRkMMA==
+	t=1796916883;
+	b=i2BJ8FKPfGVWPVgoa7SPyKoWQw4e8953rPe3LK2ed2g/LRWNi5IEDVyvM6gMZck3dCmK
+	 hEvxMV1u4mfJSnQSpHYQDWku+5FSG0h6zOW2GF+h8RS9dw7+PjXn//kPTvNl9BeI38QoR
+	 1ezGLxDa0Z9u+PWg2SD5V6QG+lVUagutX3xKdDEKCQkICpyklv8k+hF2TnD5fykJHpLj6
+	 WkzOkC5WNZAGpcoMHu/ZklH3cT1hx6iTjLWdXZvRdZmt6siH2wjKhT/SWjjH4/dnmHoV7
+	 5SgA9BrZ9bw8Xlt+vrt/aRADrK4eIztvsjiuGYdOky+eORxTBH3hGl9NvS6+EcfZ3Vw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916880;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916883;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=tdEj1IKKzUPod2DG5+CkroXx1/yrRRWKDRlheiWYSoY=;
-	b=Q8k2/KTabbehpTtnqOS2weygm2rwmoHfXk+oztxXu/GbhvGYADAt2wEx3hooYlaSfY8f
-	 H4WzJmFC1E5hH+otPfyw5wQHvGApdL0Ho+HZK6Ih5mAXViWzHpCLPRzbyeuZshCuIsJnV
-	 nVUKE8biBUf0jJLp3su9H8YmpunZ5r4ZJeO3hGdJC7bT+NSuBH5hbgDLHg+seBInS5XOk
-	 LXSj6kgPmff3P4nGzQB0sI+AIyCLQi3BlgredgwBAhyclsT4mYpdeJ9nRORh+boK4scii
-	 30S1n3KKRd0MKXOaq85HJLLgif/WkWWzccYyfQ35Q+EJ8qZijZ/vA4ZOMXcuBO8P1sA==
+	bh=hZgPR4h65NIH/zdIoB5unN2WhOUVueS6hX/jqPWCqlU=;
+	b=cTOGEHOrF7QnYkvXdVwnhRiZ+y2KiPpD3wOc7xZbVK6PnlLX6ZogJ/ySTqv2Yihq9u6w
+	 9pDswcInrgS33BTgLGqQ81wZOlmuEwpTqFm7Vd2M6uCFkK23nOXbyccMXLzbh5T27nfG9
+	 mX9uf5NwQYrNSvYNyvlpUTDD94gWrCy7U5g7hrxDHGnIOSoJQB6CWOYpjA/D9eGmXr5gc
+	 GXm4onxdwC4IJS1JpDch4v315hOyH/a4au0wb5QEe22unbsEaj2CNBi91A/WGLCLqkzTs
+	 yU/RuVHw1rJ+gNFbIQavqGK2tgicRsRzc3o60FFHxFwwmjANlqPVDXEONrgOxP7/WTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TXnMlicI;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oRGV+hwZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B8DD606A338;
-	Thu, 10 Dec 2026 15:34:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 138A8606A325;
+	Thu, 10 Dec 2026 15:34:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TXnMlicI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 860301F0092B;
-	Thu, 10 Dec 2026 15:34:39 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oRGV+hwZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 636AD1F0092B;
+	Thu, 10 Dec 2026 15:34:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916880;
-	bh=tdEj1IKKzUPod2DG5+CkroXx1/yrRRWKDRlheiWYSoY=;
+	s=korg; t=1796916882;
+	bh=hZgPR4h65NIH/zdIoB5unN2WhOUVueS6hX/jqPWCqlU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TXnMlicIoEkpBkbxiYulWLjNUr5PW1fm88Y/2Rq5NCsXUNdNKA4ejp67Q5LUNjhH+
-	 o0W0Gzv97LqsyJdMihH0lwQF/6V1wWcJP+f+bXU8GbBa9tUOptu6gQk3UmYfPSRvO3
-	 kL+9Z/D3eprWlLp5G1HkwtMNxWGMdpd8Tocgzxrc=
+	b=oRGV+hwZi0KaDaW99jTvGXxj6VQpy0ox8gTyNfeL3dQI8Rj1pnzvnQxyQdfUSLvRn
+	 AKXWdd0AdOy4fY91DigHUlCjigIzkBGEABmKmHzydglXSY95lQQy5kxxyj2tBuqLoC
+	 qc+G576PoFM7ynRjOUrmQUWWFtGWaPgxFLqeDoPk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Daniel Bristot de Oliveira <bristot@redhat.com>,
-	Marcelo Tosatti <mtosatti@redhat.com>,
-	Leonardo Bras <leobras@redhat.com>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	"Steven Rostedt (Google)" <rostedt@goodmis.org>,
+	Kyle Zeng <kylebot@openai.com>,
+	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 033/443] tracing/filters: Dynamically allocate filter_pred.regex
-Date: Thu, 10 Dec 2026 14:33:56 +0100
-Message-ID: <20261210134020.700310655@linuxfoundation.org>
+Subject: [PATCH 6.1 034/443] tracing/filters: Treat zero-length dynamic strings as empty
+Date: Thu, 10 Dec 2026 14:33:57 +0100
+Message-ID: <20261210134020.728944195@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -75,222 +69,119 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Valentin Schneider <vschneid@redhat.com>
+From: Kyle Zeng <kylebot@openai.com>
 
-[ Upstream commit cfb58e278c6a6b167e24f5820fce9f63bf802b30 ]
+[ Upstream commit 97adb02064c6e3f378523b35563848cedbc23ec7 ]
 
-Every predicate allocation includes a MAX_FILTER_STR_VAL (256) char array
-in the regex field, even if the predicate function does not use the field.
+The regex callbacks use a length of zero for NUL-terminated strings of
+unknown size, such as the trailing buffer in a trace_marker record.
+However, filter_pred_strloc() and filter_pred_strrelloc() pass the length
+from a data locator directly to those callbacks. A zero-length locator
+has no data and need not point at a NUL byte.
 
-A later commit will introduce a dynamically allocated cpumask to struct
-filter_pred, which will require a dedicated freeing function. Bite the
-bullet and make filter_pred.regex dynamically allocated.
+In particular, syscall entry events can contain an empty captured array
+or a failed user-string copy. Matching such a field with an equality,
+prefix, or substring filter can read beyond the record. The per-CPU perf
+trace buffer is reused, so an unprivileged counting syscall event can
+disclose bytes left by a previous kernel tracepoint even when raw
+sampling is denied and exclude_kernel prevents counting that tracepoint.
 
-While at it, reorder the fields of filter_pred to fill in the byte
-holes. The struct now fits on a single cacheline.
+Handle both locator formats through a common helper. For a zero-length
+field, pass an empty string and its actual size to the regex callback.
+This gives all matching modes the empty-string semantics without reading
+the locator's target. Keep nonzero fields and the legacy trace_marker
+unknown-length convention unchanged.
 
-No change in behaviour intended.
-
-The kfree()'s were patched via Coccinelle:
-  @@
-  struct filter_pred *pred;
-  @@
-
-  -kfree(pred);
-  +free_predicate(pred);
-
-Link: https://lkml.kernel.org/r/20230707172155.70873-2-vschneid@redhat.com
-
-Cc: Masami Hiramatsu <mhiramat@kernel.org>
-Cc: Jonathan Corbet <corbet@lwn.net>
-Cc: Juri Lelli <juri.lelli@redhat.com>
-Cc: Daniel Bristot de Oliveira <bristot@redhat.com>
-Cc: Marcelo Tosatti <mtosatti@redhat.com>
-Cc: Leonardo Bras <leobras@redhat.com>
-Cc: Frederic Weisbecker <frederic@kernel.org>
-Signed-off-by: Valentin Schneider <vschneid@redhat.com>
-Signed-off-by: Steven Rostedt (Google) <rostedt@goodmis.org>
-Stable-dep-of: 97adb02064c6 ("tracing/filters: Treat zero-length dynamic strings as empty")
+Fixes: 10f20e9f9da9 ("tracing: Have zero size length in filter logic be full string")
+Cc: stable@vger.kernel.org
+Link: https://patch.msgid.link/20261006225642.58778-1-kylebot@openai.com
+Assisted-by: Codex:gpt-6-astra
+Signed-off-by: Kyle Zeng <kylebot@openai.com>
+Reviewed-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/trace/trace_events_filter.c | 62 ++++++++++++++++++------------
- 1 file changed, 38 insertions(+), 24 deletions(-)
+ kernel/trace/trace_events_filter.c | 38 +++++++++++++++++++-----------
+ 1 file changed, 24 insertions(+), 14 deletions(-)
 
 diff --git a/kernel/trace/trace_events_filter.c b/kernel/trace/trace_events_filter.c
-index a8ca12e447784..194116bf0c1ed 100644
+index 194116bf0c1ed..4ff941f309210 100644
 --- a/kernel/trace/trace_events_filter.c
 +++ b/kernel/trace/trace_events_filter.c
-@@ -69,14 +69,14 @@ enum filter_pred_fn {
- };
+@@ -806,6 +806,25 @@ static int filter_pred_pchar_user(struct filter_pred *pred, void *event)
+ 	return filter_pchar(pred, str);
+ }
  
- struct filter_pred {
--	enum filter_pred_fn 	fn_num;
--	u64 			val;
--	struct regex		regex;
-+	struct regex		*regex;
- 	unsigned short		*ops;
- 	struct ftrace_event_field *field;
--	int 			offset;
-+	u64			val;
-+	enum filter_pred_fn	fn_num;
-+	int			offset;
- 	int			not;
--	int 			op;
-+	int			op;
- };
- 
- /*
-@@ -183,6 +183,14 @@ enum {
- 	PROCESS_OR	= 4,
- };
- 
-+static void free_predicate(struct filter_pred *pred)
++static __always_inline int filter_dyn_string(struct filter_pred *pred,
++					     char *str, int len)
 +{
-+	if (pred) {
-+		kfree(pred->regex);
-+		kfree(pred);
++	int cmp;
++
++	/*
++	 * The regex callbacks use zero for an unknown-length, NUL-terminated
++	 * string. A zero-length data_loc or rel_loc field has no bytes at all.
++	 * Match an empty string instead of reading past the end of the field.
++	 */
++	if (!len) {
++		str = "";
++		len = 1;
 +	}
++
++	cmp = pred->regex->match(str, pred->regex, len);
++	return cmp ^ pred->not;
 +}
 +
  /*
-  * Without going into a formal proof, this explains the method that is used in
-  * parsing the logical expressions.
-@@ -626,7 +634,7 @@ predicate_parse(const char *str, int nr_parens, int nr_preds,
- 	kfree(inverts);
- 	if (prog_stack) {
- 		for (i = 0; prog_stack[i].pred; i++)
--			kfree(prog_stack[i].pred);
-+			free_predicate(prog_stack[i].pred);
- 		kfree(prog_stack);
- 	}
- 	return ERR_PTR(ret);
-@@ -753,7 +761,7 @@ static int filter_pred_string(struct filter_pred *pred, void *event)
- 	char *addr = (char *)(event + pred->offset);
- 	int cmp, match;
- 
--	cmp = pred->regex.match(addr, &pred->regex, pred->regex.field_len);
-+	cmp = pred->regex->match(addr, pred->regex, pred->regex->field_len);
- 
- 	match = cmp ^ pred->not;
- 
-@@ -766,7 +774,7 @@ static __always_inline int filter_pchar(struct filter_pred *pred, char *str)
- 	int len;
- 
- 	len = strlen(str) + 1;	/* including tailing '\0' */
--	cmp = pred->regex.match(str, &pred->regex, len);
-+	cmp = pred->regex->match(str, pred->regex, len);
- 
- 	match = cmp ^ pred->not;
- 
-@@ -816,7 +824,7 @@ static int filter_pred_strloc(struct filter_pred *pred, void *event)
+  * Filter predicate for dynamic sized arrays of characters.
+  * These are implemented through a list of strings at the end
+@@ -822,13 +841,8 @@ static int filter_pred_strloc(struct filter_pred *pred, void *event)
+ 	int str_loc = str_item & 0xffff;
+ 	int str_len = str_item >> 16;
  	char *addr = (char *)(event + str_loc);
- 	int cmp, match;
+-	int cmp, match;
+-
+-	cmp = pred->regex->match(addr, pred->regex, str_len);
  
--	cmp = pred->regex.match(addr, &pred->regex, str_len);
-+	cmp = pred->regex->match(addr, pred->regex, str_len);
+-	match = cmp ^ pred->not;
+-
+-	return match;
++	return filter_dyn_string(pred, addr, str_len);
+ }
  
- 	match = cmp ^ pred->not;
- 
-@@ -839,7 +847,7 @@ static int filter_pred_strrelloc(struct filter_pred *pred, void *event)
+ /*
+@@ -845,13 +859,8 @@ static int filter_pred_strrelloc(struct filter_pred *pred, void *event)
+ 	int str_loc = str_item & 0xffff;
+ 	int str_len = str_item >> 16;
  	char *addr = (char *)(&item[1]) + str_loc;
- 	int cmp, match;
+-	int cmp, match;
+-
+-	cmp = pred->regex->match(addr, pred->regex, str_len);
  
--	cmp = pred->regex.match(addr, &pred->regex, str_len);
-+	cmp = pred->regex->match(addr, pred->regex, str_len);
+-	match = cmp ^ pred->not;
+-
+-	return match;
++	return filter_dyn_string(pred, addr, str_len);
+ }
  
- 	match = cmp ^ pred->not;
+ /* Filter predicate for CPUs. */
+@@ -895,7 +904,8 @@ static int filter_pred_comm(struct filter_pred *pred, void *event)
+  *
+  * @str: the string to be searched
+  * @r:   the regex structure containing the pattern string
+- * @len: the length of the string to be searched (including '\0')
++ * @len: the length of the string to be searched (including '\0'), or zero
++ *       for a NUL-terminated string of unknown length
+  *
+  * Note:
+  * - @str might not be NULL-terminated if it's of type DYN_STRING
+@@ -904,7 +914,7 @@ static int filter_pred_comm(struct filter_pred *pred, void *event)
  
-@@ -877,7 +885,7 @@ static int filter_pred_comm(struct filter_pred *pred, void *event)
+ static int regex_match_full(char *str, struct regex *r, int len)
  {
- 	int cmp;
- 
--	cmp = pred->regex.match(current->comm, &pred->regex,
-+	cmp = pred->regex->match(current->comm, pred->regex,
- 				TASK_COMM_LEN);
- 	return cmp ^ pred->not;
- }
-@@ -997,7 +1005,7 @@ enum regex_type filter_parse_regex(char *buff, int len, char **search, int *not)
- 
- static void filter_build_regex(struct filter_pred *pred)
- {
--	struct regex *r = &pred->regex;
-+	struct regex *r = pred->regex;
- 	char *search;
- 	enum regex_type type = MATCH_FULL;
- 
-@@ -1162,7 +1170,7 @@ static void free_prog(struct event_filter *filter)
- 		return;
- 
- 	for (i = 0; prog[i].pred; i++)
--		kfree(prog[i].pred);
-+		free_predicate(prog[i].pred);
- 	kfree(prog);
- }
- 
-@@ -1474,9 +1482,12 @@ static int parse_pred(const char *str, void *data,
- 			goto err_free;
- 		}
- 
--		pred->regex.len = len;
--		strncpy(pred->regex.pattern, str + s, len);
--		pred->regex.pattern[len] = 0;
-+		pred->regex = kzalloc(sizeof(*pred->regex), GFP_KERNEL);
-+		if (!pred->regex)
-+			goto err_mem;
-+		pred->regex->len = len;
-+		strncpy(pred->regex->pattern, str + s, len);
-+		pred->regex->pattern[len] = 0;
- 
- 	/* This is either a string, or an integer */
- 	} else if (str[i] == '\'' || str[i] == '"') {
-@@ -1518,9 +1529,12 @@ static int parse_pred(const char *str, void *data,
- 			goto err_free;
- 		}
- 
--		pred->regex.len = len;
--		strncpy(pred->regex.pattern, str + s, len);
--		pred->regex.pattern[len] = 0;
-+		pred->regex = kzalloc(sizeof(*pred->regex), GFP_KERNEL);
-+		if (!pred->regex)
-+			goto err_mem;
-+		pred->regex->len = len;
-+		strncpy(pred->regex->pattern, str + s, len);
-+		pred->regex->pattern[len] = 0;
- 
- 		filter_build_regex(pred);
- 
-@@ -1529,7 +1543,7 @@ static int parse_pred(const char *str, void *data,
- 
- 		} else if (field->filter_type == FILTER_STATIC_STRING) {
- 			pred->fn_num = FILTER_PRED_FN_STRING;
--			pred->regex.field_len = field->size;
-+			pred->regex->field_len = field->size;
- 
- 		} else if (field->filter_type == FILTER_DYN_STRING) {
- 			pred->fn_num = FILTER_PRED_FN_STRLOC;
-@@ -1612,10 +1626,10 @@ static int parse_pred(const char *str, void *data,
- 	return i;
- 
- err_free:
--	kfree(pred);
-+	free_predicate(pred);
- 	return -EINVAL;
- err_mem:
--	kfree(pred);
-+	free_predicate(pred);
- 	return -ENOMEM;
- }
- 
-@@ -2211,8 +2225,8 @@ static int ftrace_function_set_filter_pred(struct filter_pred *pred,
- 		return ret;
- 
- 	return __ftrace_function_set_filter(pred->op == OP_EQ,
--					    pred->regex.pattern,
--					    pred->regex.len,
-+					    pred->regex->pattern,
-+					    pred->regex->len,
- 					    data);
- }
+-	/* len of zero means str is dynamic and ends with '\0' */
++	/* Zero is reserved for a NUL-terminated string of unknown length. */
+ 	if (!len)
+ 		return strcmp(str, r->pattern) == 0;
  
 -- 
 2.53.0
