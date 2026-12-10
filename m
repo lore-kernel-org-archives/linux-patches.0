@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910915;
-	b=BNzgRk8n5T/pHwao1hwCmY8OZDaTAFmzo4JnoMTKAJ74p2hkL/QgtakG9neWMojXRty6
-	 gDg8ciGZ+nuuZDqJ/4MlOHXXApRNMVRSCDJ9Ns7q1m8zlveqp0WVJczIOi0vN87YOXc6G
-	 /ojl+pAyEXeRANNVX1E3hbZC9yXQwiYSPY2M5gcCfWfKqpDl33huazFG6DbntSUUrA30W
-	 LtpoKV3n6IyUXiEsJDIhWZZyLEIb8tNZxRBJN+UmlgiYwNPDvqrLKzv0uG0IThrtcpPsy
-	 Gt9AYxZHPez+JxU8qn+TbtYR5E4/joUXhtfywXLstlqQKYGDYOwl1NFrIg+1iOMFBow==
+	t=1796910918;
+	b=pnS+FAc/5nW9ZccK/+HGjvkL66gi97s1PYqUixlFf/j5zsFdLhdSg0LG6I41dIL6G2ik
+	 YoXFFEm4Hp2GrKYJWOnq4zoVCPh9Zy0mMhcDcY1ENVfrZ2KHK6EdCoK9DVMADwtrB9SM9
+	 udMo4c6EDoKkaAWChXPbfCbuI8JUr8SHjmGqdFIoz4Ntkj4Cy372rCmCel7VLUM3JgcnX
+	 Am1ZzgJ4VbZuZijEnwqsB0D2VS+yNkJ4+MNXGZDMk5gPxAsDhxmxj0jfelAjTMrzmg+6Y
+	 4tJ4W9NG0Ru+8nTMIzwwcyfzjvGN8yVOaDtQ4FFPVohY6H1djHUjsQdW51O+1D51nCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910915;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910918;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=iMh5Np0nLR/OX4B2mrlQSR+v9fDoQp3WKp3o+2zal3I=;
-	b=O7KAngo3VzNubkc507p9MRfr4lM7yl/HwZj4Kbrv7lUqcmm8dB91+juqJlg17OJyg/hn
-	 29MwSpArPqiK9RcXYIxJax49EV513STX/9+lzXf1yn2PbnLhlytz7/l/es82oxlgM1seS
-	 bs53E1w5UFo1/SiWQfSL0opVmGvB9FDFDRvb1dooYLP2vU1sTXTD+u8g7DS6OzyB6E++5
-	 SyzRBjO29Qp06HjnAgj7omyFRgo4v1KQ3K3q+sPhqDQ0g5eiNv/VpBcmEoQ65Tgy2CL/9
-	 tOdtEAkUZRbx/41ZvOtSy9lX9SFl6hHVIpthSzmTN8gFSj90lOdFNH8dYoLaFZGSdfg==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=eKyzYUEZBKiQhKFOZ9Az6jMXoXbaMxsHam67C/WPlIE=;
+	b=RVcHVlilHoIYlKiFAJpwW/dpfLQ+T8GinbqndvnFURrZNsLl6qjQijYf0NrOUqg+xkF8
+	 o95u49pG6gGzKAnBkINtFUDrA87QdM8g2eZ99dkvBDauqeQqvp6klnn8c3/y6cz/0lRt+
+	 eBOQ4rnl/XBRjEKddL/u6ydJ47/Xu1rdLXwN+q7wT3YKrsfvVhEUEhz7w+BkI3FXtb5Tc
+	 ttIVFbb0ii4kQQO1Wc0LlbSNVXGnegZX3JKRbeCSNq7XK/KQMFi6Q5phqkpbDrtoGZaMZ
+	 jty4sqH8CKCfSVd/bJXkB4eEb298ScZ7UMuW1pFGgaAfg/sv9uKRnqM56jSEnndJX3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=coV1Yeu8;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=byI9RoPd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A5BF606A327;
-	Thu, 10 Dec 2026 13:55:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64535606A31A;
+	Thu, 10 Dec 2026 13:55:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=coV1Yeu8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E05401F0092B;
-	Thu, 10 Dec 2026 13:55:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=byI9RoPd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B493C1F0092B;
+	Thu, 10 Dec 2026 13:55:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910915;
-	bh=iMh5Np0nLR/OX4B2mrlQSR+v9fDoQp3WKp3o+2zal3I=;
+	s=korg; t=1796910918;
+	bh=eKyzYUEZBKiQhKFOZ9Az6jMXoXbaMxsHam67C/WPlIE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=coV1Yeu8Iae92rIctC99TQJQt5ySuV/O5T3Hat0asRzgFaaxEydLQJdc5sbCogR/q
-	 +/5yjgLyxb+xglD3NVlvnANFXGG3PnKerBf4kOGa92Yw8l9D8t3RP4Hw8/53VT5MXp
-	 5iowflp0mBMpqhSP2OQMQXDIUTt/TmExx9cdLjHQ=
+	b=byI9RoPdosHiXiRQ5YGwAbkgdQA5zByaQ6vUpLXpeq4dLcQpBFhyR6Ohnxw1L71QF
+	 5SBE2hZWTaA/FImyPqywyrC/w7l3nrbWNPOfLJHQqgI97i5ow+EdH27zlZckAPOmCz
+	 Fnt8yEht9sfAM27B9FtNQmm2Uagdcrn1MFNmHReg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ziheng Wei <zihengw03@163.com>,
-	Takashi Iwai <tiwai@suse.de>,
+	Kyuwon Cho <kyuwoncho18@gmail.com>,
+	=?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>,
+	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 280/509] ALSA: FCP: avoid leaking uninitialized heap memory in fcp_ioctl_cmd()
-Date: Thu, 10 Dec 2026 14:37:07 +0100
-Message-ID: <20261210134030.769007087@linuxfoundation.org>
+Subject: [PATCH 7.3 244/509] net/sched: sch_cake: use rcu_dereference_bh() in the cake_mq sync loop
+Date: Thu, 10 Dec 2026 14:36:31 +0100
+Message-ID: <20261210134029.836986056@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -62,62 +63,61 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Ziheng Wei <zihengw03@163.com>
+From: Kyuwon Cho <kyuwoncho18@gmail.com>
 
-[ Upstream commit 6649289ce691dfee787c3e5f3467f7cfd8bcec2b ]
+[ Upstream commit 8c9f86c2f55f9e33ba71abd9d73e84b88d2a1c00 ]
 
-fcp_ioctl_cmd() allocates the request/response buffer with kmalloc(). If
-userspace invokes FCP_IOCTL_CMD with opcode == FCP_USB_REBOOT,
-req_size == 0, and resp_size > 0 (up to 4096 bytes), fcp_usb() returns 0
-early on -ESHUTDOWN or -EPROTO without writing resp_data, and
-fcp_ioctl_cmd() copies uninitialized heap memory back to userspace.
+cake_dequeue() reads the other cake_mq sub-qdiscs with rcu_dereference(),
+but it runs from __qdisc_run() under rcu_read_lock_bh() or in softirq
+context, not under rcu_read_lock(), so lockdep warns:
 
-Allocate the buffer with kzalloc() and zero resp_data on the early-return
-path in fcp_usb().
+  WARNING: suspicious RCU usage
+  net/sched/sch_cake.c:2039 suspicious rcu_dereference_check() usage!
+  2 locks held by test/114:
+   #0: ffffffff88b2ca80 (rcu_read_lock_bh){....}-{1:3}, at: __dev_queue_xmit (net/core/dev.c:5014)
+   #1: ff11000013ec8170 (&sch->root_lock_key){+...}-{3:3}, at: __dev_queue_xmit (net/core/dev.c:5058)
+  Call Trace:
+   cake_dequeue (net/sched/sch_cake.c:2039)
+   __qdisc_run (net/sched/sch_generic.c:359)
+   __dev_queue_xmit (net/core/dev.c:4502)
+   packet_sendmsg (net/packet/af_packet.c:3157)
 
-Found by LLM-assisted static analysis and compile-tested on x86_64.
+A BH-disabled section is an RCU read-side critical section, so only the
+annotation is wrong. Use rcu_dereference_bh(), as cake_classify() does
+for the filter list.
 
-Fixes: 46757a3e7d50 ("ALSA: FCP: Add Focusrite Control Protocol driver")
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
-Link: https://patch.msgid.link/20261130103301.1383807-1-zihengw03@163.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Fixes: 1bddd758bac2 ("net/sched: sch_cake: share shaper state across sub-instances of cake_mq")
+Signed-off-by: Kyuwon Cho <kyuwoncho18@gmail.com>
+Acked-by: Toke Høiland-Jørgensen <toke@toke.dk>
+Link: https://patch.msgid.link/179549599115.54577.5943710312861930188@gmail.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/usb/fcp.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ net/sched/sch_cake.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/sound/usb/fcp.c b/sound/usb/fcp.c
-index 68bb7eabf1072..34a363d331038 100644
---- a/sound/usb/fcp.c
-+++ b/sound/usb/fcp.c
-@@ -248,8 +248,11 @@ static int fcp_usb(struct usb_mixer_interface *mixer, u32 opcode,
- 		 * reboot request
- 		 */
- 		if (opcode == FCP_USB_REBOOT &&
--		    (err == -ESHUTDOWN || err == -EPROTO))
-+		    (err == -ESHUTDOWN || err == -EPROTO)) {
-+			if (resp_data && resp_size > 0)
-+				memset(resp_data, 0, resp_size);
- 			return 0;
-+		}
+diff --git a/net/sched/sch_cake.c b/net/sched/sch_cake.c
+index dc93267029e70..bc26afdd9be2d 100644
+--- a/net/sched/sch_cake.c
++++ b/net/sched/sch_cake.c
+@@ -2028,7 +2028,9 @@ static struct sk_buff *cake_dequeue(struct Qdisc *sch)
+ 		unsigned int ntx;
  
- 		usb_audio_err(mixer->chip,
- 			      "FCP read response %08x failed: %d\n",
-@@ -585,7 +588,7 @@ static int fcp_ioctl_cmd(struct usb_mixer_interface *mixer,
- 	buf_size = max(cmd.req_size, cmd.resp_size);
+ 		for (ntx = 0; ntx < dev->num_tx_queues; ntx++) {
+-			other_sch = rcu_dereference(netdev_get_tx_queue(dev, ntx)->qdisc_sleeping);
++			struct netdev_queue *txq = netdev_get_tx_queue(dev, ntx);
++
++			other_sch = rcu_dereference_bh(txq->qdisc_sleeping);
+ 			other_priv = qdisc_priv(other_sch);
  
- 	if (buf_size > 0) {
--		data = kmalloc(buf_size, GFP_KERNEL);
-+		data = kzalloc(buf_size, GFP_KERNEL);
- 		if (!data)
- 			return -ENOMEM;
- 	}
+ 			if (other_priv == q)
 -- 
 2.53.0
 
