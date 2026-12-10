@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913369;
-	b=IP77jt4HOFVXlnInWNekbYDy6gFkpqWvBzWok3i6rQlu8SvUhH5ahDgR5YxI7kkMf1NI
-	 FckNebyqmMsw55t+CSWE/jrv7C4qGzgQraPbdcB5PCAl7+yQMrUAgnwgEvgZjnS5k3mYd
-	 B0L49l2Zg4hgoUAExgcnMnlswnK6YaxaKpiA1MjHlhabpHrZjtHq4OWHmE3SDwwdnSmL4
-	 RrRonfgyTHKL8T5OXt55ZO6uL5icjiQ5Geh1akgtT7M7Wf1MWwTKVYf6um+4AndGH/WHd
-	 C11XIkiexlhZ/tRsZ1pxM4AYlVNmYvpDReBC0czabZUh+ekHAt8x+sa3r0XPiWRyMVw==
+	t=1796913372;
+	b=eLJ1kAlPMofcbknjmriMDd0NeWGxpOFK/YkWDY0exFlYevuWp9uCjitPUmaNIAO7djaB
+	 65pSsiJiwGP9j7laUXB0SFvQeReN1d9lGFNVH68WvOhe6c5AAm4BYyYuR2epcgA5hw0K5
+	 rg3cP1+mWiI99xiSRsgxEupUGkUaZiPoKGI+wz5UIYNBlVENUrm2NStkII+k1BYTUMJAv
+	 xNp99vA1jNk4lrdmM5IaGL/NTckJYWfO5g2cltAp3qTia9tcGbrED0IW2GXTNf9L1YCJc
+	 S6IZ5MJFPKlhVY6Oe2drlVIhBhlGGI664+VAq/92PI2V/k/6W+SNqQOupmKJG+YsjDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913369;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913372;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=x2RKtLoGPUrmDRGh7chsk4TKsHIFpPsL+7X0WOFC/n4=;
-	b=bc20Kghgg5OtEFJ8urg8zEQvGhm/ud6gdQdcUyXIhdQQ/Kzovz6ntN4HW6rXr7MbDc+A
-	 b74Fl1xYfTWZ9i/KttmYZVwnk2Uvr7iuAmagTZIAjKz1+qxD6JTPIIx3Z9ek7CazKTPzG
-	 RibnVS3iAV5/QkBck/SgrOpwWHUqIsVr8khg+4LaR2cU77fexfYIzfJlk3PANcyeaXa1U
-	 gt6RK8ozuzap0m4Tku9+f6TapyQE01U7/WW/0n1lgRNuKTjMkktU03Q6i0pd4h3LBwG+C
-	 WgbddXgu9WMHGIe2u+eiXtohJum/x9ObIqBggXX/QndSOOnrFRd/pNn2JaxTxxpt8jg==
+	bh=lTi3zt306ptV313uiYbqoarhk04G9hO6SJg6XGBiFBk=;
+	b=IMvly+51DujVQQt/+iHJ0g7ZX5wuzpUZ+qay4oI6nCihvxkeeTIvl3MSXSoMMuHnMKjz
+	 d6rqAiuP5VVmxEeEBKBbweszXS6UqwwFV/QXjoVIndkcrieR5yVX6Al1t//y5oqbTNUA3
+	 7jZIDAo7RZqs8pEaRAO0xpyNoF9J0Q6qSUJrpNDfZHS7nKndJGY+OcP+pJ5fpHa1h+Ol6
+	 haPdmfAS4gbvsgp/k+DaOrjgAlNWfJtIkncYSiGo1KmwGl09lu/UQNMm3gh35JHlnBagh
+	 crOuJxGCgU8JnhaluMWE9ljYE8aDpeyhJCDA7rli6q5NwASR5QFqSUqkXrzRvSusg6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gDTzHT8C;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KgkmcnMs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61E3D606A327;
-	Thu, 10 Dec 2026 14:36:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42067606A32D;
+	Thu, 10 Dec 2026 14:36:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gDTzHT8C
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B63061F0092B;
-	Thu, 10 Dec 2026 14:36:08 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KgkmcnMs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B74D1F0092B;
+	Thu, 10 Dec 2026 14:36:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913369;
-	bh=x2RKtLoGPUrmDRGh7chsk4TKsHIFpPsL+7X0WOFC/n4=;
+	s=korg; t=1796913372;
+	bh=lTi3zt306ptV313uiYbqoarhk04G9hO6SJg6XGBiFBk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gDTzHT8CGQQuEYkgkdlcvW8B9J1f9/lD9l5FVGxvRl07dyZWsszJzZZ6h6a+boiI2
-	 e2w8lJ0sZIMBtoEXMNQD/4xYyxV0WytpQ2Vvh4kjXR06wfUPdLPgMhDfvgQV1695FY
-	 lg9BBm2/BJf7XqZhIPTtEDekJexkOpUbZZEZ86qk=
+	b=KgkmcnMsha9KO66DeTvr7yClYxgzs3ubJVB0PGXvGirFeiIi+TlTusONUDGMGRqFj
+	 FNU0A+Xxsh7FRPNPU6CEZEcjmjPRxcSiaKfEs+nNzffqwartWu7+cHv5t3/UNNRpSf
+	 Y/DAr0ITAsThhqYDYT5UM9mHibIP2hx62PgThU6w=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Mark Syms <mark.syms@citrix.com>,
-	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH 6.18 471/588] xen-netfront: unregister the XDP rxq before destroying its page_pool
-Date: Thu, 10 Dec 2026 14:39:03 +0100
-Message-ID: <20261210134043.906687541@linuxfoundation.org>
+	syzbot+9fe3b8d9f5c64ff410a7@syzkaller.appspotmail.com,
+	Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>,
+	Takashi Iwai <tiwai@suse.de>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18 436/588] ALSA: usb-audio: fix list_add double-add in push_back_to_ready_list
+Date: Thu, 10 Dec 2026 14:38:28 +0100
+Message-ID: <20261210134043.019095297@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -67,64 +69,73 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Mark Syms <mark.syms@citrix.com>
+From: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
 
-commit 98a283a1f3d66342eea6d766a836eaf23694e0a0 upstream.
+[ Upstream commit dbd9d1cbf9700528c8595ab1fa7ef832e79821fe ]
 
-Each receive queue registers its page_pool as the XDP memory model,
-which takes a second reference on the pool. On disconnect,
-xennet_disconnect_backend() calls page_pool_destroy() but never
-unregisters the rxq, so the pool's user count never reaches zero and
-the pool is never released, together with the receive buffers that
-xennet_release_rx_bufs() has just recycled into it. Every
-suspend/resume or backend reconnect therefore leaks one pool per
-receive queue. The pool never begins shutdown, so the page_pool stall
-warning does not fire and the leak is silent.
+stop_urbs() clears ep->ready_playback_urbs with a bare INIT_LIST_HEAD()
+instead of unlinking each queued snd_urb_ctx. If a URB survives past
+wait_clear_urbs()'s forced STOPPING->STOPPED timeout, its ctx is left
+looking "linked" (stale next/prev) even though the list head has
+forgotten it. When the endpoint later restarts and re-queues that same
+ctx onto the (now real) ready list, and the old URB's completion
+handler then calls push_back_to_ready_list() for it a second time, the
+ctx is still the list's own tail and list_add's double-add check trips:
 
-Unregister the rxq before destroying the pool, and clear the pointer
-so that a second disconnect without a reconnect is harmless.
+  kernel BUG at lib/list_debug.c:35 (list_add double add)
 
-The leak was observed in CI testing: in XenServer suspend/resume
-stress runs, HVM guests lost available memory on every cycle until
-they stalled. Over 100 suspend/resume cycles the loss scaled with the
-number of VIFs, on Debian 12 (6.1.0-50) and Ubuntu 26.04 (7.0.0-30)
-guests alike; the missing unregister was then found by code
-inspection. Reproducing it needs no kernel modification: suspend and
-resume a guest repeatedly and compare MemAvailable.
+Guard push_back_to_ready_list() with a list_empty() check so a
+still-linked ctx isn't re-added, and make stop_urbs() actually unlink
+each ctx via list_del_init() instead of only resetting the head, so a
+dropped ctx doesn't keep looking linked to that guard.
 
-Tested on Debian 12 HVM guests on XenServer 9 (Xen 4.21, AMD EPYC),
-running two builds of the same 6.1.192 source with and without this
-patch. Over 100 suspend/resume cycles the unpatched kernel lost
-1107 KiB per cycle with one VIF and 2279 KiB with two; the patched
-kernel lost 51 and 42 KiB. On current mainline the patch builds
-without warnings at W=1 but was not boot-tested, and kernel selftests
-were not run.
-
-An AI coding assistant (Claude Code) was used to locate the cause,
-write the fix and draft this changelog.
-
-Fixes: 6c5aa6fc4def ("xen networking: add basic XDP support for xen-netfront")
-Cc: stable@vger.kernel.org
-Signed-off-by: Mark Syms <mark.syms@citrix.com>
-Link: https://patch.msgid.link/20261124091806.2736453-1-mark.syms@citrix.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Reported-by: syzbot+9fe3b8d9f5c64ff410a7@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=9fe3b8d9f5c64ff410a7
+Signed-off-by: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
+Link: https://patch.msgid.link/20260915163110.58124-1-ngocthang2710.1999@gmail.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Stable-dep-of: 5a6fcabe156e ("ALSA: usb-audio: Don't queue playback URBs after stop")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/xen-netfront.c |    3 +++
- 1 file changed, 3 insertions(+)
+ sound/usb/endpoint.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
---- a/drivers/net/xen-netfront.c
-+++ b/drivers/net/xen-netfront.c
-@@ -1860,7 +1860,10 @@ static void xennet_disconnect_backend(st
- 		queue->tx.sring = NULL;
- 		queue->rx.sring = NULL;
- 
-+		if (xdp_rxq_info_is_reg(&queue->xdp_rxq))
-+			xdp_rxq_info_unreg(&queue->xdp_rxq);
- 		page_pool_destroy(queue->page_pool);
-+		queue->page_pool = NULL;
- 	}
+diff --git a/sound/usb/endpoint.c b/sound/usb/endpoint.c
+index b0202ae44b967..642463669a27d 100644
+--- a/sound/usb/endpoint.c
++++ b/sound/usb/endpoint.c
+@@ -446,7 +446,9 @@ static void push_back_to_ready_list(struct snd_usb_endpoint *ep,
+ 				    struct snd_urb_ctx *ctx)
+ {
+ 	guard(spinlock_irqsave)(&ep->lock);
+-	list_add_tail(&ctx->ready_list, &ep->ready_playback_urbs);
++	/* ctx may still be linked: a stale completion racing a stop/restart. */
++	if (list_empty(&ctx->ready_list))
++		list_add_tail(&ctx->ready_list, &ep->ready_playback_urbs);
  }
  
+ /*
+@@ -1033,6 +1035,7 @@ void snd_usb_endpoint_sync_pending_stop(struct snd_usb_endpoint *ep)
+  */
+ static int stop_urbs(struct snd_usb_endpoint *ep, bool force, bool keep_pending)
+ {
++	struct snd_urb_ctx *ctx, *n;
+ 	unsigned int i;
+ 
+ 	if (!force && atomic_read(&ep->running))
+@@ -1042,7 +1045,9 @@ static int stop_urbs(struct snd_usb_endpoint *ep, bool force, bool keep_pending)
+ 		return 0;
+ 
+ 	scoped_guard(spinlock_irqsave, &ep->lock) {
+-		INIT_LIST_HEAD(&ep->ready_playback_urbs);
++		/* Unlink each ctx; INIT_LIST_HEAD() alone would leave them looking linked. */
++		list_for_each_entry_safe(ctx, n, &ep->ready_playback_urbs, ready_list)
++			list_del_init(&ctx->ready_list);
+ 		ep->next_packet_head = 0;
+ 		ep->next_packet_queued = 0;
+ 	}
+-- 
+2.53.0
+
 
 
