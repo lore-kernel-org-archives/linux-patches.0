@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912318;
-	b=fRCXlouaMB//2pK93S3S59v+TlqWvafWSDvT3wlO9cbnGZ4vyPcE4QnA9m3u+pDCwk8j
-	 IiBSd2ePxjOXwKUxT3k18kT6M48xapI8g4DQQVS5Orb8sbgqoqvtkPjxQ7BaFVIfjxWsg
-	 h5QPJz709NzuTpB31DzcGgw9fcjzQWqlyUg4ePgEeSzqq+9vKaSoUTy5+kqEbwdNJno1r
-	 LYC0752KH8vctL6HradkhQQlIJgcEA7WKBomvTS36Zr1xXzRBB93WccRi6PTtX6PwI+Nv
-	 6RYj53ZHlg8/DJRGtW8907c++d3xszKNX1aOlXdA54bOzgTh3pFU3PZjkeBwoo9zDZQ==
+	t=1796912321;
+	b=I1k5RN+VWN8ZXPPJLLpw5gdLZvhNlh+up+mx6t6qw/+/525sr40djvftSV6+o4YWEF7C
+	 0/foxDZwBec0aZikdCvtX3Su/T0y9FC25KGpdYxAk1UAQT/e9cRNa02Lw5i072w6ut9sB
+	 SDI4mD3AY0ffNZXVCQnJ/yzzs0xvVLgwLj65Y+lglYkSDPQNjqdfV6a+Itb9RwGw22XAI
+	 tBZqvOxo0n3kxnl5xRLBTSorlVd5BEakV3tD2COjecusGiSxcLGx+Y2s++Bc/vC9L3B6L
+	 LlhkybICu36gxiI82G4ioVdr/rAzpirI6XKnwgoUGCKDzXi+S4kVrQOEdv/PclTm2kQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912318;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912321;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=hWQIvit83PT4q5N02F1/qWAXyP5hNAuHVd2VBpKXCN8=;
-	b=rtSuPwVcoKUEXeAzZpmYdCeYslQcvpF3rJfmRRRO8ZZd6hfoPlZNnrfAANzFvhmsFlqM
-	 YFEV9gSrc1FgGqr9rBkZ1b1t2OrsSVaAGdm4RH5j7B5VX8abzFqud++vFTbtQkQDfjOt/
-	 Z4dN+c4Jbqb2Fhbr23t3vaVXf1nGT81aNkQPbkykADH1/qRH+0EEvVnAOOzuQ7OzBLJLn
-	 Aq/zngquG2y1TMJctR5ceSyX8Jw4NGbuYTIbvZGcurSUMicH3oVKyUrHJXMw8I/4j4yPn
-	 MCc/u5kC1Hf6vpPikiwJzYRmW7OPGvqmRVDXSn03gc/yZyJOIzNcakgN2Hi46XEhTcw==
+	bh=bnXSTCLiJwoTCN/iykzLQ+4Ad84stv2V9P9Mqn0tT2o=;
+	b=IcwK1AXxHhelnVShucAP9pUJvdvXNy5jUu362/J2O/8Mc8Z/iuf5MmAozBcYP0fXwWke
+	 Ljb4C0hVRY28eJuv1tX8Xa+y+fCVG/5Sy/QivfU+pgs8k2Lp15aKo05+W7C9RXEMRj0ED
+	 8ZPe8FnT58evR1D759RszNAdMdyIoRBbYJn04aBm1DOg8vRRPuYNh8TOOd5Tg0CU6AV9F
+	 xOCBJJN2ZQZ0cZpYWy5x0E1bA/8Grjw/IH/Ic6h1bciqwU9XATOYocOZ2kWv1c5/9+tIP
+	 24uObG1zhd1i+Gqi2TPYFZ4g87SIm3R6xQbNLD73r/BDBHDJAR7UNTvkEB3Ba94Q3OA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xZW4liMy;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Cm7ZELy5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2650E606A31A;
-	Thu, 10 Dec 2026 14:18:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0147A606A31A;
+	Thu, 10 Dec 2026 14:18:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xZW4liMy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B2291F0092B;
-	Thu, 10 Dec 2026 14:18:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Cm7ZELy5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 507D31F00A07;
+	Thu, 10 Dec 2026 14:18:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912318;
-	bh=hWQIvit83PT4q5N02F1/qWAXyP5hNAuHVd2VBpKXCN8=;
+	s=korg; t=1796912320;
+	bh=bnXSTCLiJwoTCN/iykzLQ+4Ad84stv2V9P9Mqn0tT2o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=xZW4liMygeDAtryhswJrpgh5Cfzv2V6ftxYfLBHIotpml9C8dOuHq8EZ+Z5Y9QmtD
-	 /siZiFN1QUWB3Q9kBiILx5A3hVWv6JEb2dNxq9iUS0p7gJQaj4NgsrBiGNYysoVcpo
-	 0Kcr0kgpknDZyRyMKD2LZY6dpnXhdhc7Er2gvHXU=
+	b=Cm7ZELy5+5ymYbiGf4x8pmiehgSbBnqhYTHhWGfgk+0pQ9GkXX/AQgqKinT184vuX
+	 dTiaQbIqaoIKGuRnPTxx/5Tfy8oBgW+j9lFCVuNz5hnWU3ktMHxXyTtjzNR4MoXn6v
+	 hdQyQOPZ42130MtUMKkH7UTytD/JW0MBaRldwqFQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
+	Kyuwon Cho <kyuwoncho18@gmail.com>,
+	Ido Schimmel <idosch@nvidia.com>,
 	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 233/588] tcp: fix CA module refcount underflow in tcp_v4_syn_recv_sock()
-Date: Thu, 10 Dec 2026 14:35:05 +0100
-Message-ID: <20261210134038.077750300@linuxfoundation.org>
+Subject: [PATCH 6.18 224/588] ipv6: anycast: delete the anycast route under idev->lock
+Date: Thu, 10 Dec 2026 14:34:56 +0100
+Message-ID: <20261210134037.854841247@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -69,107 +69,49 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
+From: Kyuwon Cho <kyuwoncho18@gmail.com>
 
-[ Upstream commit 431f957cb67c29426cd056bb2f3bbcbedb01c314 ]
+[ Upstream commit b5275fd42e751f96bd6a233e97af9d3f037311d0 ]
 
-Issue found by sashiko [1].
+IPV6_LEAVE_ANYCAST no longer holds RTNL, so a join of the same address
+can run between the two halves of its last leave. __ipv6_dev_ac_dec()
+unlinks the aca from idev->ac_list under idev->lock but deletes its
+anycast route only after dropping the lock. A join in that window finds
+no aca and creates a new one, and its ip6_ins_rt() fails with -EEXIST
+because the old route is still in the table. __ipv6_dev_ac_inc()
+ignores that error, the leave then deletes the old route, and the
+address stays joined without an anycast route in the local table.
 
-tcp_v4_syn_recv_sock() creates the child with tcp_create_openreq_child(),
-which inherits icsk->icsk_ca_ops from the listener without taking a
-reference. The reference is only taken later in tcp_ca_openreq_child().
-If inet_csk_route_child_sock() fails in between, we go to put_and_exit
-and tcp_done() ends up in tcp_cleanup_congestion_control(), which puts
-the reference unconditionally. The one dropped belongs to the listener.
+Delete the route before dropping idev->lock.
 
-Seen with a listener using bbr (built as a module) and TCP_DEFER_ACCEPT:
-make the route to the client prohibited once the handshake is done, then
-let the client send data.
-
-  WARNING: kernel/module/main.c:969 at module_put.part.0+0x97/0x160, CPU#1: swapper/1/0
-  Modules linked in: tcp_bbr(OE)
-  RIP: 0010:module_put.part.0+0x97/0x160
-  Call Trace:
-   <IRQ>
-   module_put+0x13/0x30
-   tcp_cleanup_congestion_control+0xae/0xe0
-   tcp_v4_destroy_sock+0x103/0x360
-   inet_csk_destroy_sock+0xb7/0x1e0
-   tcp_done+0x146/0x1e0
-   tcp_v4_syn_recv_sock+0x73a/0x9f0
-   tcp_check_req+0x351/0x1130
-   tcp_v4_rcv+0xe82/0x22e0
-   ip_protocol_deliver_rcu+0x5f/0x340
-   ip_local_deliver_finish+0x19f/0x3a0
-   ip_local_deliver+0xc9/0xf0
-   ip_rcv+0x1b1/0x1c0
-   __netif_receive_skb_one_core+0xc4/0xe0
-   __netif_receive_skb+0x23/0xb0
-   process_backlog+0x27a/0x950
-   __napi_poll.constprop.0+0x61/0x2c0
-   net_rx_action+0x372/0x800
-   handle_softirqs+0x109/0x570
-   </IRQ>
-
-Options considered:
- 1. Take the reference in tcp_create_openreq_child(), see the diff below
-    the "---". It adds a get/put pair on the passive open path.
- 2. Point the child at tcp_reno (built in, no owner) on this error path,
-    so the put becomes a no-op. It works but looks odd.
-
-Instead, clear icsk_ca_ops on this error path and make
-tcp_cleanup_congestion_control() skip a socket without a CA.
-
-[1] https://sashiko.dev/#/message/20260606095014.2531B1F00893%40smtp.kernel.org
-
-Fixes: 81164413ad09 ("net: tcp: add per route congestion control")
-Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
-Link: https://patch.msgid.link/20261124062625.264148-1-jiayuan.chen@linux.dev
+Fixes: f7fdf13bf103 ("ipv6: anycast: Don't hold RTNL for IPV6_LEAVE_ANYCAST and IPV6_ADDRFORM.")
+Signed-off-by: Kyuwon Cho <kyuwoncho18@gmail.com>
+Reviewed-by: Ido Schimmel <idosch@nvidia.com>
+Link: https://patch.msgid.link/179552107133.1345245.9532670970901182620@gmail.com
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv4/tcp_cong.c | 3 +++
- net/ipv4/tcp_ipv4.c | 5 ++++-
- 2 files changed, 7 insertions(+), 1 deletion(-)
+ net/ipv6/anycast.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/net/ipv4/tcp_cong.c b/net/ipv4/tcp_cong.c
-index e3f462f161dd6..0f99405a78b11 100644
---- a/net/ipv4/tcp_cong.c
-+++ b/net/ipv4/tcp_cong.c
-@@ -271,6 +271,9 @@ void tcp_cleanup_congestion_control(struct sock *sk)
- {
- 	struct inet_connection_sock *icsk = inet_csk(sk);
+diff --git a/net/ipv6/anycast.c b/net/ipv6/anycast.c
+index 819c4ff10997e..6089827ab4559 100644
+--- a/net/ipv6/anycast.c
++++ b/net/ipv6/anycast.c
+@@ -415,12 +415,11 @@ int __ipv6_dev_ac_dec(struct inet6_dev *idev, const struct in6_addr *addr)
+ 		rcu_assign_pointer(prev_aca->aca_next, aca->aca_next);
+ 	else
+ 		rcu_assign_pointer(idev->ac_list, aca->aca_next);
++	ip6_del_rt(dev_net(idev->dev), aca->aca_rt, false);
+ 	write_unlock_bh(&idev->lock);
+ 	ipv6_del_acaddr_hash(aca);
+ 	addrconf_leave_solict(idev, &aca->aca_addr);
  
-+	if (!icsk->icsk_ca_ops)
-+		return;
-+
- 	if (icsk->icsk_ca_initialized && icsk->icsk_ca_ops->release)
- 		icsk->icsk_ca_ops->release(sk);
- 	icsk->icsk_ca_initialized = 0;
-diff --git a/net/ipv4/tcp_ipv4.c b/net/ipv4/tcp_ipv4.c
-index 09ef6012ab149..d0a2343c66e1b 100644
---- a/net/ipv4/tcp_ipv4.c
-+++ b/net/ipv4/tcp_ipv4.c
-@@ -1813,7 +1813,7 @@ struct sock *tcp_v4_syn_recv_sock(const struct sock *sk, struct sk_buff *skb,
- 	if (!dst) {
- 		dst = inet_csk_route_child_sock(sk, newsk, req);
- 		if (!dst)
--			goto put_and_exit;
-+			goto clear_ca_and_exit;
- 	} else {
- 		/* syncookie case : see end of cookie_v4_check() */
- 	}
-@@ -1870,6 +1870,9 @@ struct sock *tcp_v4_syn_recv_sock(const struct sock *sk, struct sk_buff *skb,
- exit:
- 	tcp_listendrop(sk);
- 	return NULL;
-+clear_ca_and_exit:
-+	/* newsk holds no reference on the inherited CA yet. */
-+	inet_csk(newsk)->icsk_ca_ops = NULL;
- put_and_exit:
- 	newinet->inet_opt = NULL;
- 	inet_csk_prepare_forced_close(newsk);
+-	ip6_del_rt(dev_net(idev->dev), aca->aca_rt, false);
+-
+ 	inet6_ifacaddr_notify(idev->dev, aca, RTM_DELANYCAST);
+ 
+ 	aca_put(aca);
 -- 
 2.53.0
 
