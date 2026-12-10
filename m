@@ -1,92 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911964;
-	b=b4EerSLRamKZwn4c8G6aQ3tCa0zOK27JtwaRF0fx5/YAF91ex6Px9LBJhQmGq2l2g7WE
-	 OqBaDplwVkAqAwRLL5Vk9fb1ULNUeqomx4PNmjY2pP0c47BzdKJQ2YoUzEM0oQWO85Js+
-	 xt9AQEvLZAgOUkIcJqyntawhk5ANLV4sCe0bWNdg7NWFd05srrfydGhp4deNtGCL2E2q3
-	 fjCQu8MVjrarekkoXt6EiGtRbTLJbUJhaa/Yb8p4mgfnpbENYYAUgJOiCFxyvLCwiEQRA
-	 OXU9kb/LqQgspkTRJCR4KUugDp/TsqI3YbWaNBbkttShUBymYiKoyHEMBF+MSDkURFA==
+	t=1796911967;
+	b=TAVmvEz6h5wh9TULwo7unB0mP3HUxqDs2+Pw/999WXEnZr8Xl3GBcKXhZwrc+CGU4Dme
+	 KjWFE5jmU/2hvb5aLcygHliuOZ6ktwsRggkzNU5R+RRMUMHfquB+1cWbCYjFjGJUbe6Jp
+	 8a4VI/U/IPeNheueguts8/HCU7wMaJmvaFRsT3P57XtQsNJ57aEvy9ty0HxLeGhC3xOfA
+	 QlVxGLZnXBQzPKywqqBjxxHRCpBSBAsRTP19k/HydoWJ06zdSoaQoLrRjZykftU0XYN7P
+	 MhKrWhukIxP2z+UkMtMkei6kQZoBsxD77BqIQgbrPVBDSkqyuQ54AMInj11glRbyKoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911964;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911967;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=UZRwuvmi8pBeJgByYt47ir2DLy8LvxPHK27yQqGKric=;
-	b=BF5APIUrFuDNidkkjFdqlkEWUBcfqyXD/ldMP/m2wm+ks7FNPiIYiKFdNmZ99o8xKt2t
-	 zHU2TvPpFZBgVB5VPqZKT7vKshDI9UwET381dc83cCCXyFIgBtI8ez7uD69jZHNf7ZFsJ
-	 yVJtsSBomJcjN2+jb2/mDn/o6KBdmsGnm+FxW840xtiPVxREwcIRO/2u+7CMhVgA5ux/J
-	 2ULiCOVXezNKoxov1MbwUUslp1ragbjzzV7QAPhdeHlRYNyLl7ku5s5t/8qkZsZKR/wjM
-	 nYAp2YL2jLzj5UA0luCChNC9iIzKpHkjaWE+vZGl9sCIwmwgFSQt4EX5L0f40HgABdw==
+	bh=7TpgtzlqS/q3V9XAszYFNkHUU8wprsT1GFHX46OBSuk=;
+	b=P+hlqvG/5Ykr+zL/8FTJZ1Jh1JPve/EiaOXOvkXkp8HWpygwkvXAiTZk8hj0j3Pcc4+7
+	 6nJ3cj4imrzEvH5aAYt+QT9gWI6R2c4SUkilfnZd0mG4jpinC/6yQvxjP6q8nSyXyWl9f
+	 pu24nCRTxEvGyptTSuxRndOuiw0P5vuF/Y3aH/eY/C0UGgoEo7yrUkIARZjuiXGkfC23+
+	 G65oQgkwIUoxxj0Ta7F9xdjPnAIlq0cazXTsddRt/dLKkFk43dZaGBIK7FXB0JbXLMcTX
+	 zYSqwrA3jfCS+ZAGzWN9qcb1RuuAGgSNKVlMNLprCTLRihatvCbqGiEaHV4EsajZVIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H36REzyT;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wB7LOgrc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DED9606A329;
-	Thu, 10 Dec 2026 14:12:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13B30606A33A;
+	Thu, 10 Dec 2026 14:12:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H36REzyT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 746E51F0092B;
-	Thu, 10 Dec 2026 14:12:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wB7LOgrc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 69FEE1F00936;
+	Thu, 10 Dec 2026 14:12:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911964;
-	bh=UZRwuvmi8pBeJgByYt47ir2DLy8LvxPHK27yQqGKric=;
+	s=korg; t=1796911966;
+	bh=7TpgtzlqS/q3V9XAszYFNkHUU8wprsT1GFHX46OBSuk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=H36REzyTtR7UqWqL3j5bwcVtfLpp+FPfodlO874D4vF0rwhLN2EjcupYW+oszwrxS
-	 jbOhP+ZLZivw3VxcYqQIQm9/NGZkQwWybq+HrJEE6woJshrRXsqxLtBujm3wv04vPB
-	 fhoheTnjct2+wDZNNyawFVnTl6b+C0DDmH29WoLU=
+	b=wB7LOgrcd7uDNsS5ZtvRDxtRWBiBZ7+MEz1Uqq14N6Pn0S0lwn/JNE9UzBDP34o/0
+	 mGa8O0fY5+jRVgG0SdLvxNYJJllc5CWB84cYyEdBzcHL6LFMHBJx+SF2IzZyFQ7VjE
+	 d3vlpysdINgQbWk3InblzZfknb0C0dI0i4hOfZJI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"David Hildenbrand (Arm)" <david@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Chris Mason <mason@kernel.org>,
-	Muchun Song <muchun.song@linux.dev>,
-	"Gregory Price (Meta)" <gourry@gourry.net>,
-	"Oscar Salvador (SUSE)" <osalvador@kernel.org>,
-	Oscar Salvador <osalvador@suse.de>,
-	Naoya Horiguchi <nao.horiguchi@gmail.com>,
-	Mel Gorman <mgorman@suse.de>,
-	Andy Whitcroft <apw@canonical.com>,
-	Miaohe Lin <linmiaohe@huawei.com>,
-	Michal Hocko <mhocko@suse.com>,
-	Rik van Riel <riel@surriel.com>,
-	Hugh Dickins <hughd@google.com>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Vivek Kasireddy <vivek.kasireddy@intel.com>,
-	Dave Airlie <airlied@redhat.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Peter Xu <peterx@redhat.com>,
-	Breno Leitao <leitao@debian.org>,
-	Will Deacon <will@kernel.org>,
-	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Gerd Hoffmann <kraxel@redhat.com>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Daehyeon Ko <4ncienth@gmail.com>,
-	luojiajun <luojiajun3@huawei.com>,
-	Ackerley Tng <ackerleytng@google.com>
-Subject: [PATCH 6.18 107/588] mm/hugetlb: fix mremap() racing with page migration
-Date: Thu, 10 Dec 2026 14:32:59 +0100
-Message-ID: <20261210134034.819835018@linuxfoundation.org>
+	Victor Nogueira <victor@mojatatu.com>,
+	Jamal Hadi Salim <jhs@mojatatu.com>,
+	Eyal Birger <eyal.birger@gmail.com>,
+	Steffen Klassert <steffen.klassert@secunet.com>
+Subject: [PATCH 6.18 098/588] net: xfrm: interface: restore dst_orig on every xfrm interface
+Date: Thu, 10 Dec 2026 14:32:50 +0100
+Message-ID: <20261210134034.600857214@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -108,148 +69,182 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: David Hildenbrand (Arm) <david@kernel.org>
+From: Jamal Hadi Salim <jhs@mojatatu.com>
 
-commit 39e0ae8bf7291d0ab46b2323acb927dd132ce6ca upstream.
+commit 552253ba07f65a23689423aabede8e56bf1b64c0 upstream.
 
-Migration of anon hugetlb folios walks the anon_vma, so the file's
-i_mmap_rwsem does not serialize it against move_hugetlb_page_tables().
+Found while auditing the xfrm metadata consumers of a steered packet. One
+of them is an xfrm interface, which restores the original route before the
+xfrm lookup; the swap warned on the metadata dst still installed in the
+skb, and only the collect_md arm restored the route at all.
 
-There are various issues with that. Most importantly, move_huge_pte()
-releases both page table locks before the TLB is flushed. Migration can
-then find the destination entry and finish migration, reusing the old
-folio while the TLB still has entries cached.
+The issue:
+An xfrm interface takes the if_id and the underlying device either from its
+configuration or, in collect_md mode, from the xfrm metadata on the skb.
+When that metadata also carries the route the packet arrived through,
+xfrmi_xmit2() puts the route back on the skb, because the xfrm lookup takes
+the address family from it. skb_dst_set() expects the dst slot to be empty
+for a reference counted dst and warns when it is not, so the route landed
+over a metadata dst that was still there; a kernel built with
+CONFIG_DEBUG_NET=y panics on the first packet that takes this path when
+panic_on_warn is set.
 
-Hold the anon_vma write lock across the move and the final TLB flush.
-This also prevents concurrent rmap walks from missing entries moved
-during rollback.
+Two more defects sit in the same place. An interface with a configured
+if_id never restores the route: it takes the metadata dst as it is, whose
+address family is AF_UNSPEC, so the lookup finds no policy and the packet
+is dropped as a link failure instead of being transformed. And the restore
+moved the route out of the metadata dst, which a clone of the skb shares,
+so the clone that reached the interface first left the original packet with
+nothing to restore.
 
-When we must allocate a destination page table, flush the TLB before
-dropping the anon_vma lock, then reacquire it after allocation.
+The same slot overwrite is in the unstable helper a tc-bpf program uses to
+attach that metadata: bpf_skb_set_xfrm_info() records the route as dst_orig
+and installs a per-cpu metadata dst over it. The per-cpu dst is shared by
+every invocation of the program, so the restore cannot keep anything in it.
 
-Dropping the lock only works around lockdep: hugetlb folios are not
-reclaimed or migrated by allocation compaction, but their anon_vmas
-share the lock class used by ordinary anonymous memory. Having a
-separate lock class for hugetlb's anon_vma (like already done for
-i_mmap_rwsem via hugetlbfs_i_mmap_rwsem_key) requires more thought.
+The Fix:
+Restore dst_orig in both arms of xfrmi_xmit2(), taking a reference with
+dst_clone() so the metadata dst keeps its own, and empty the counted slot
+with skb_dst_drop() before the route is installed. The helper allocates a
+metadata dst per skb instead of a per-cpu one, so the route it records
+belongs to that skb and is released with it; the per-cpu allocation is no
+longer used and goes away.
 
-There is a concern that this can block page migration of anonymous
-folios quite a while ... which is not really different to what happens
-to page-cache folios today. If ever a problem, we can temporarily
-release the lock.
+Conditions to recreate the bug:
+A tc-bpf program that records the route as dst_orig with
+bpf_skb_set_xfrm_info() is self-contained: the overwrite is in the helper,
+so the first packet that calls it panics inside bpf_skb_set_xfrm_info() on
+a CONFIG_DEBUG_NET=y build with panic_on_warn=1.
 
-So let's keep it simple for now.
+An interface with a configured if_id shows its own defect without any
+other patch: it drops the packet as a link failure without consulting the
+outbound policy. And a clone made after the metadata was attached consumes
+the route before the original packet arrives.
 
-It is a shame that hugetlb has to implement everything core-mm implements
-in a different way that just screams for problems.
-
-Link: https://patch.msgid.link/20261116-fixes_hugetlb-v2-6-4dd9e94ea9ac@kernel.org
-Fixes: 550a7d60bd5e ("mm, hugepages: add mremap() support for hugepage backed vma")
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Chris Mason <mason@kernel.org>
-Acked-by: Muchun Song <muchun.song@linux.dev>
-Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-  Link: https://lore.kernel.org/179490494079.482102.4618915344813254218.b4-reply@b4
-Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
-Acked-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
-Cc: Oscar Salvador <osalvador@suse.de>
-Cc: Naoya Horiguchi <nao.horiguchi@gmail.com>
-Cc: Mel Gorman <mgorman@suse.de>
-Cc: Andy Whitcroft <apw@canonical.com>
-Cc: Miaohe Lin <linmiaohe@huawei.com>
-Cc: Michal Hocko <mhocko@suse.com>
-Cc: Rik van Riel <riel@surriel.com>
-Cc: Hugh Dickins <hughd@google.com>
-Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
-Cc: Vivek Kasireddy <vivek.kasireddy@intel.com>
-Cc: Dave Airlie <airlied@redhat.com>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>
-Cc: Lorenzo Stoakes <ljs@kernel.org>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: Mike Rapoport <rppt@kernel.org>
-Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: Jonathan Corbet <corbet@lwn.net>
-Cc: Shuah Khan <skhan@linuxfoundation.org>
-Cc: Randy Dunlap <rdunlap@infradead.org>
-Cc: Peter Xu <peterx@redhat.com>
-Cc: Breno Leitao <leitao@debian.org>
-Cc: Will Deacon <will@kernel.org>
-Cc: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-Cc: Nicholas Piggin <npiggin@gmail.com>
-Cc: Peter Zijlstra <peterz@infradead.org>
-Cc: Heiko Carstens <hca@linux.ibm.com>
-Cc: Vasily Gorbik <gor@linux.ibm.com>
-Cc: Alexander Gordeev <agordeev@linux.ibm.com>
-Cc: Christian Borntraeger <borntraeger@linux.ibm.com>
-Cc: Sven Schnelle <svens@linux.ibm.com>
-Cc: Arnd Bergmann <arnd@arndb.de>
-Cc: Gerd Hoffmann <kraxel@redhat.com>
-Cc: Josef Bacik <josef@toxicpanda.com>
-Cc: Daehyeon Ko <4ncienth@gmail.com>
-Cc: luojiajun <luojiajun3@huawei.com>
-Cc: Ackerley Tng <ackerleytng@google.com>
-Cc: <stable@vger.kernel.org>
+Fixes: 94151f5aa966 ("xfrm: interface: Add unstable helpers for setting/getting XFRM metadata from TC-BPF")
+Link: https://lore.kernel.org/netdev/DMZJS8O5A4YX.9T2P4DT0DAB7@gmail.com/
+Cc: stable@vger.kernel.org
+Reviewed-by: Victor Nogueira <victor@mojatatu.com>
+Signed-off-by: Jamal Hadi Salim <jhs@mojatatu.com>
+Reviewed-by: Eyal Birger <eyal.birger@gmail.com>
+Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-
- mm/hugetlb.c |   21 ++++++++++++++++++++-
- 1 file changed, 20 insertions(+), 1 deletion(-)
 ---
- mm/hugetlb.c |   21 ++++++++++++++++++++-
- 1 file changed, 20 insertions(+), 1 deletion(-)
+ include/net/xfrm.h             |    2 --
+ net/core/filter.c              |    8 --------
+ net/xfrm/xfrm_interface_bpf.c  |   19 ++++++++-----------
+ net/xfrm/xfrm_interface_core.c |   22 ++++++++++++----------
+ 4 files changed, 20 insertions(+), 31 deletions(-)
 
---- a/mm/hugetlb.c
-+++ b/mm/hugetlb.c
-@@ -5842,6 +5842,7 @@ unsigned long move_hugetlb_page_tables(s
+--- a/include/net/xfrm.h
++++ b/include/net/xfrm.h
+@@ -2315,8 +2315,6 @@ static inline bool xfrm6_local_dontfrag(
+ #if (IS_BUILTIN(CONFIG_XFRM_INTERFACE) && IS_ENABLED(CONFIG_DEBUG_INFO_BTF)) || \
+     (IS_MODULE(CONFIG_XFRM_INTERFACE) && IS_ENABLED(CONFIG_DEBUG_INFO_BTF_MODULES))
+ 
+-extern struct metadata_dst __percpu *xfrm_bpf_md_dst;
+-
+ int register_xfrm_interface_bpf(void);
+ 
+ #else
+--- a/net/core/filter.c
++++ b/net/core/filter.c
+@@ -6089,14 +6089,6 @@ static const struct bpf_func_proto bpf_b
+ 
+ #ifdef CONFIG_XFRM
+ 
+-#if (IS_BUILTIN(CONFIG_XFRM_INTERFACE) && IS_ENABLED(CONFIG_DEBUG_INFO_BTF)) || \
+-    (IS_MODULE(CONFIG_XFRM_INTERFACE) && IS_ENABLED(CONFIG_DEBUG_INFO_BTF_MODULES))
+-
+-struct metadata_dst __percpu *xfrm_bpf_md_dst;
+-EXPORT_SYMBOL_GPL(xfrm_bpf_md_dst);
+-
+-#endif
+-
+ BPF_CALL_5(bpf_skb_get_xfrm_state, struct sk_buff *, skb, u32, index,
+ 	   struct bpf_xfrm_state *, to, u32, size, u64, flags)
  {
- 	struct hstate *h = hstate_vma(vma);
- 	struct address_space *mapping = vma->vm_file->f_mapping;
-+	struct anon_vma *anon_vma = vma->anon_vma;
- 	unsigned long sz = huge_page_size(h);
- 	struct mm_struct *mm = vma->vm_mm;
- 	unsigned long old_end = old_addr + len;
-@@ -5865,6 +5866,8 @@ unsigned long move_hugetlb_page_tables(s
- 	/* Prevent race with file truncation */
- 	hugetlb_vma_lock_write(vma);
- 	i_mmap_lock_write(mapping);
-+	if (anon_vma)
-+		anon_vma_lock_write(anon_vma);
- 	for (; old_addr < old_end; old_addr += sz, new_addr += sz) {
- 		const unsigned long offset_to_last_entry =
- 			(old_addr | last_addr_mask) - old_addr;
-@@ -5904,7 +5907,20 @@ unsigned long move_hugetlb_page_tables(s
- 			continue;
- 		}
+--- a/net/xfrm/xfrm_interface_bpf.c
++++ b/net/xfrm/xfrm_interface_bpf.c
+@@ -68,16 +68,9 @@ __bpf_kfunc int bpf_skb_set_xfrm_info(st
+ 	if (unlikely(skb_metadata_dst(skb)))
+ 		return -EINVAL;
  
--		dst_pte = huge_pte_alloc(mm, new_vma, new_addr, sz);
-+		dst_pte = hugetlb_walk(new_vma, new_addr, sz);
-+		if (!dst_pte) {
-+			/*
-+			 * We can allocate memory under anon_vma lock with hugetlb,
-+			 * but lockdep does not know about that. So for now we simply
-+			 * flush the TLB and temporarily drop the lock.
-+			 */
-+			tlb_flush_mmu_tlbonly(&tlb);
-+			if (anon_vma)
-+				anon_vma_unlock_write(anon_vma);
-+			dst_pte = huge_pte_alloc(mm, new_vma, new_addr, sz);
-+			if (anon_vma)
-+				anon_vma_lock_write(anon_vma);
-+		}
- 		if (!dst_pte)
- 			break;
+-	if (!xfrm_bpf_md_dst) {
+-		struct metadata_dst __percpu *tmp;
+-
+-		tmp = metadata_dst_alloc_percpu(0, METADATA_XFRM, GFP_ATOMIC);
+-		if (!tmp)
+-			return -ENOMEM;
+-		if (cmpxchg(&xfrm_bpf_md_dst, NULL, tmp))
+-			metadata_dst_free_percpu(tmp);
+-	}
+-	md_dst = this_cpu_ptr(xfrm_bpf_md_dst);
++	md_dst = metadata_dst_alloc(0, METADATA_XFRM, GFP_ATOMIC);
++	if (unlikely(!md_dst))
++		return -ENOMEM;
  
-@@ -5912,7 +5928,10 @@ unsigned long move_hugetlb_page_tables(s
- 		tlb_remove_huge_tlb_entry(h, &tlb, src_pte, old_addr);
+ 	info = &md_dst->u.xfrm_info;
+ 
+@@ -86,7 +79,11 @@ __bpf_kfunc int bpf_skb_set_xfrm_info(st
+ 	skb_dst_force(skb);
+ 	info->dst_orig = skb_dst(skb);
+ 
+-	dst_hold((struct dst_entry *)md_dst);
++	/* The metadata dst releases dst_orig when it is freed, so the
++	 * reference the skb held is stolen rather than dropped. The dst
++	 * allocated above is handed to the skb with its single reference.
++	 */
++	skb_dstref_steal(skb);
+ 	skb_dst_set(skb, (struct dst_entry *)md_dst);
+ 	return 0;
+ }
+--- a/net/xfrm/xfrm_interface_core.c
++++ b/net/xfrm/xfrm_interface_core.c
+@@ -423,6 +423,7 @@ static int xfrmi_rcv_cb(struct sk_buff *
+ static int
+ xfrmi_xmit2(struct sk_buff *skb, struct net_device *dev, struct flowi *fl)
+ {
++	struct xfrm_md_info *md_info = skb_xfrm_md_info(skb);
+ 	struct xfrm_if *xi = netdev_priv(dev);
+ 	struct dst_entry *dst = skb_dst(skb);
+ 	unsigned int length = skb->len;
+@@ -433,25 +434,26 @@ xfrmi_xmit2(struct sk_buff *skb, struct
+ 	int mtu;
+ 
+ 	if (xi->p.collect_md) {
+-		struct xfrm_md_info *md_info = skb_xfrm_md_info(skb);
+-
+ 		if (unlikely(!md_info))
+ 			return -EINVAL;
+ 
+ 		if_id = md_info->if_id;
+ 		fl->flowi_oif = md_info->link;
+-		if (md_info->dst_orig) {
+-			struct dst_entry *tmp_dst = dst;
+-
+-			dst = md_info->dst_orig;
+-			skb_dst_set(skb, dst);
+-			md_info->dst_orig = NULL;
+-			dst_release(tmp_dst);
+-		}
+ 	} else {
+ 		if_id = xi->p.if_id;
  	}
  
-+	/* Flush pending moves before allowing migration to walk the entries. */
- 	tlb_flush_mmu_tlbonly(&tlb);
-+	if (anon_vma)
-+		anon_vma_unlock_write(anon_vma);
- 	huge_pmd_unshare_flush(&tlb, vma);
- 
- 	mmu_notifier_invalidate_range_end(&range);
++	/* The metadata dst carries the route the packet is still to be
++	 * transformed for, and the lookup below takes the address family from
++	 * the dst it is given. Put that route back, taking our own reference:
++	 * the metadata dst keeps its own, as a clone of this skb shares it.
++	 */
++	if (md_info && md_info->dst_orig) {
++		dst = dst_clone(md_info->dst_orig);
++		skb_dst_drop(skb);
++		skb_dst_set(skb, dst);
++	}
++
+ 	dst_hold(dst);
+ 	dst = xfrm_lookup_with_ifid(xi->net, dst, fl, NULL, 0, if_id);
+ 	if (IS_ERR(dst)) {
 
 
