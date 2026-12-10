@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916745;
-	b=BaPwazRhou6wZxS3lAFZwPO7sNii9o4DUi/IfZ2GJfVGO8Z30NgkhOnGM38RjHSQtffl
-	 D60qI20ZmNHmpo5YksL9ORPULdS9urTQv2bxNZoRBxblRZyvx27YZxATUEoWCoDzuT3eh
-	 9v/8Yw0t3Q6xaI1/doOgGDirvVIoKMCCXboiG5pDcwIDmZRRpswxhnISAy+4H33MhRN3f
-	 BxBSKLvKBnw2tEZBk8X9YoBvvFU4Qqzh7rpDaQ09rsbsfTS4ThInIpCLeLAcbyg4rY60Z
-	 KMb/Ip3bPNKkvbVycNxp9M6O6HpaCCiF91H4SrVfwn9zGrDx/i/w+c2GjUXLKDoKeFA==
+	t=1796916748;
+	b=stM51L4Rsnuf4TgJnEZCYVmmPMWIBAqBaGFIl43nwzII/mAuBvuhNMqj5S6/r+hMZhY6
+	 JD0Pp8U8eEM4LQ9r6XXpbHhH8nTSRymm1NfPt/2U+o3z9bZWSOAmrfOxI4/hl+Z4Me9rU
+	 s/Bqq6UA3kFUWWvLkokXgXdDMCh/ErdIJi0ezP4wZR5VlRCvHc0FFw2WRg8/DwxLWyYe7
+	 xpV289j8nPryi7VL2DTrjRXZNQEkDisyVoSJGMT2IDFO/pEBxbPRfLdz+SwJp7W3Cv5/0
+	 Hy2yS0dNj2Uj6YY0myar188RDeCAOPWa3zdVZJk1gMb/yw6l9gzDatZDW5o/jOkah0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916745;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916748;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=P49eSpQAzB83xHo7P8bTKp3Nal/U+utGIRvVbEXqX3M=;
-	b=LrMV4cAEZ69nkG5C0+9kPVA/V027haA8ctiqGOp+2eEFrHijeg3S2CD69xX7z3heb4Jf
-	 IMsAHkX8iY57Sr+VTDp9+LBENoeXc4tTj7Dww/ToGEhftGoq5/rt7DVBa3tze3gGvnzwl
-	 m0+fa5YvPPYntYgfoLjiY5rdK5LAWHsH9R3MVuAfakMHIe+CCC7Pe6eWS5oc7zGM4wKfW
-	 DOEKkxF6gUYOjrHLPfLgPByXvHA3E4EDHyOrltGUgjVf3DoMZ+2As7/R5KemDhgbu/8Lo
-	 WEzbArvwKllIrzHQ7z0kFh4incVMLayLHqftxOSCskZVth5DJSnF4UJQojvHWStWekA==
+	bh=oXKRlq2q5b0+Dd3TThYYsI+LMHjKdFMexOd9BmVFNSw=;
+	b=TRa01jocwoOF6pwm4p690GpqESVZjhACNbAhLBpD0rsTyXISOl9bA1zwXutZPwHH0hiL
+	 NclEdcOSCn8Tr5b50159obNJlWDPH3wote4fCyiwoikvwkrXvIRyhBnTsFxRNP51U1q+p
+	 LQdeM9tijJAbu0rWOHybtemkrdc2oHda8kLVYn2y4GUOK95hcn6q9I60eg3FlWTHcBO+9
+	 rP0MI/XBdsiM3FX4VfoAZK725k+A3Tr3Coyzz/waax53DotqmYPQcu4hDT626m0yXrH/o
+	 NfpifixRy6Pcim+/O9o51WZJNq5pIbLBJM7iyBYOG4R8Rs4WoEmDLzx6JLYzYF5YR3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XCbjcN71;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="iIOJ/ocY";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64D49606A33B;
-	Thu, 10 Dec 2026 15:32:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29521606A33C;
+	Thu, 10 Dec 2026 15:32:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XCbjcN71
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5B211F00A12;
-	Thu, 10 Dec 2026 15:32:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iIOJ/ocY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C3F21F00A10;
+	Thu, 10 Dec 2026 15:32:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916745;
-	bh=P49eSpQAzB83xHo7P8bTKp3Nal/U+utGIRvVbEXqX3M=;
+	s=korg; t=1796916748;
+	bh=oXKRlq2q5b0+Dd3TThYYsI+LMHjKdFMexOd9BmVFNSw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XCbjcN71a9RtZx9CoyT1gG9va6CRbvI0iNDQhAgZfMszy6EmrGenpMn910cl1ouFj
-	 40g+Lmkl0XHwHDhV4nsEWhwRiNhxSZDlyHDJr39CSF+hLgqBuGeKWhj56wO2gqHqiD
-	 xVKw2Kmlvikzf2Ym7P3OWRK2oK8q//r6z586HTxI=
+	b=iIOJ/ocY7JJSH1V7CHB2IbM6KpU5xxy2DwyX208ZiDYFYCv7SDq67mE5lJDcxq5tf
+	 JUbG6P3WNMkpBpDl/dy2gVMZUahDsvFuSIhUUOapLBNuy1GYHSUvIdwWN4YvjFP4Tw
+	 EibUQD6Md8WdJI0+5vAt0rfDsHo02WYcbQGeJMEM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable@kernel.org,
-	Guanglei Zhu <zhugl3@xiaopeng.com>,
-	Fang Xieyan <fangxy@xiaopeng.com>,
-	Thinh Nguyen <Thinh.Nguyen@synopsys.com>
-Subject: [PATCH 6.6 485/502] usb: dwc2: gadget: fix off-by-one in ep_from_windex bounds check
-Date: Thu, 10 Dec 2026 14:40:33 +0100
-Message-ID: <20261210134035.978386160@linuxfoundation.org>
+	Faqiang Zhu <faqiang.zhu@nxp.com>,
+	Kuen-Han Tsai <khtsai@google.com>,
+	Aldo Ariel Panzardo <qwe.aldo@gmail.com>
+Subject: [PATCH 6.6 486/502] usb: gadget: u_ether: Protect dev->gadget access with dev->lock
+Date: Thu, 10 Dec 2026 14:40:34 +0100
+Message-ID: <20261210134036.003921386@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -69,43 +68,117 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Fang Xieyan <fangxy@xiaopeng.com>
+From: Kuen-Han Tsai <khtsai@google.com>
 
-commit 232ff0632f8ca3f212c3fa97521419a640f9c8f3 upstream.
+commit e6beabd9982c0e36a87d4741aa3b95acba3bc120 upstream.
 
-ep_from_windex() checks whether idx is greater than
-hsotg->num_of_eps. However, num_of_eps includes EP0, so valid
-endpoint indices are in the range [0, num_of_eps - 1].
+Commit e002e92e88e1 ("usb: gadget: u_ether: Fix NULL pointer deref in
+eth_get_drvinfo") added a NULL check for dev->gadget in
+eth_get_drvinfo(), but the check and subsequent dereferences are not
+serialized against gether_detach_gadget(). If unbind clears dev->gadget
+concurrently after the NULL check, eth_get_drvinfo() can still
+dereference a NULL or freed gadget pointer.
 
-When idx equals num_of_eps, index_to_ep() accesses the endpoint
-array beyond the configured range. This results in an out-of-bounds
-access when num_of_eps equals MAX_EPS_CHANNELS. Otherwise, the
-zero-initialized array entry is NULL and the request is rejected.
+Extend dev->lock to protect dev->gadget across gether_set_gadget(),
+gether_detach_gadget(), eth_get_drvinfo(), and rx_submit(). Also use
+gether_set_gadget() in gether_setup_name() for consistency.
 
-Reject indices greater than or equal to num_of_eps.
-
-Fixes: c6f5c050e2a7 ("usb: dwc2: gadget: add bi-directional endpoint support")
-Cc: stable@kernel.org
-Reviewed-by: Guanglei Zhu <zhugl3@xiaopeng.com>
-Signed-off-by: Fang Xieyan <fangxy@xiaopeng.com>
-Acked-by: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
-Link: https://patch.msgid.link/20261105034946.20566-1-fangxy@xiaopeng.com
+Reported-by: Faqiang Zhu <faqiang.zhu@nxp.com>
+Fixes: e002e92e88e1 ("usb: gadget: u_ether: Fix NULL pointer deref in eth_get_drvinfo")
+Fixes: ec35c1969650 ("usb: gadget: f_ncm: Fix net_device lifecycle with device_move")
+Cc: stable@vger.kernel.org
+Assisted-by: LLM
+Signed-off-by: Kuen-Han Tsai <khtsai@google.com>
+Reviewed-by: Aldo Ariel Panzardo <qwe.aldo@gmail.com>
+Link: https://patch.msgid.link/20260923-u-ether-gadget-npe-v1-2-ff466c55ecc0@google.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/dwc2/gadget.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/usb/gadget/function/u_ether.c |   23 ++++++++++++++---------
+ 1 file changed, 14 insertions(+), 9 deletions(-)
 
---- a/drivers/usb/dwc2/gadget.c
-+++ b/drivers/usb/dwc2/gadget.c
-@@ -1582,7 +1582,7 @@ static struct dwc2_hsotg_ep *ep_from_win
- 	if (windex >= 0x100)
- 		return NULL;
+--- a/drivers/usb/gadget/function/u_ether.c
++++ b/drivers/usb/gadget/function/u_ether.c
+@@ -13,6 +13,7 @@
+ #include <linux/module.h>
+ #include <linux/gfp.h>
+ #include <linux/device.h>
++#include <linux/cleanup.h>
+ #include <linux/ctype.h>
+ #include <linux/etherdevice.h>
+ #include <linux/ethtool.h>
+@@ -53,8 +54,7 @@
+ #define GETHER_MAX_ETH_FRAME_LEN (GETHER_MAX_MTU_SIZE + ETH_HLEN)
  
--	if (idx > hsotg->num_of_eps)
-+	if (idx >= hsotg->num_of_eps)
- 		return NULL;
+ struct eth_dev {
+-	/* lock is held while accessing port_usb
+-	 */
++	/* lock is held while accessing port_usb and gadget */
+ 	spinlock_t		lock;
+ 	struct gether		*port_usb;
  
- 	return index_to_ep(hsotg, idx, dir);
+@@ -112,6 +112,8 @@ static void eth_get_drvinfo(struct net_d
+ 
+ 	strscpy(p->driver, "g_ether", sizeof(p->driver));
+ 	strscpy(p->version, UETH__VERSION, sizeof(p->version));
++
++	guard(spinlock_irqsave)(&dev->lock);
+ 	if (dev->gadget) {
+ 		strscpy(p->fw_version, dev->gadget->name, sizeof(p->fw_version));
+ 		strscpy(p->bus_info, dev_name(&dev->gadget->dev), sizeof(p->bus_info));
+@@ -144,7 +146,7 @@ static void rx_complete(struct usb_ep *e
+ static int
+ rx_submit(struct eth_dev *dev, struct usb_request *req, gfp_t gfp_flags)
+ {
+-	struct usb_gadget *g = dev->gadget;
++	struct usb_gadget *g;
+ 	struct sk_buff	*skb;
+ 	int		retval = -ENOMEM;
+ 	size_t		size = 0;
+@@ -152,6 +154,7 @@ rx_submit(struct eth_dev *dev, struct us
+ 	unsigned long	flags;
+ 
+ 	spin_lock_irqsave(&dev->lock, flags);
++	g = dev->gadget;
+ 	if (dev->port_usb)
+ 		out = dev->port_usb->out_ep;
+ 	else
+@@ -787,8 +790,7 @@ struct eth_dev *gether_setup_name(struct
+ 	net->min_mtu = ETH_HLEN;
+ 	net->max_mtu = GETHER_MAX_MTU_SIZE;
+ 
+-	dev->gadget = g;
+-	SET_NETDEV_DEV(net, &g->dev);
++	gether_set_gadget(net, g);
+ 	SET_NETDEV_DEVTYPE(net, &gadget_type);
+ 
+ 	status = register_netdev(net);
+@@ -889,10 +891,11 @@ EXPORT_SYMBOL_GPL(gether_register_netdev
+ 
+ void gether_set_gadget(struct net_device *net, struct usb_gadget *g)
+ {
+-	struct eth_dev *dev;
++	struct eth_dev *dev = netdev_priv(net);
++
++	scoped_guard(spinlock_irqsave, &dev->lock)
++		dev->gadget = g;
+ 
+-	dev = netdev_priv(net);
+-	dev->gadget = g;
+ 	SET_NETDEV_DEV(net, &g->dev);
+ }
+ EXPORT_SYMBOL_GPL(gether_set_gadget);
+@@ -914,8 +917,10 @@ void gether_detach_gadget(struct net_dev
+ {
+ 	struct eth_dev *dev = netdev_priv(net);
+ 
++	scoped_guard(spinlock_irqsave, &dev->lock)
++		dev->gadget = NULL;
++
+ 	device_move(&net->dev, NULL, DPM_ORDER_NONE);
+-	dev->gadget = NULL;
+ }
+ EXPORT_SYMBOL_GPL(gether_detach_gadget);
+ 
 
 
