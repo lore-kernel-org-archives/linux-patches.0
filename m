@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914917;
-	b=myt6vCSegDgyC8RcuVW29VrYm5iwvzh3MBBDMCDOHOVFFIc05aes8UyyVfOO6150cwES
-	 Qh+3JPpJprxfbEyfkzbbYqTdaJG5yIKa/wDdBBMPVkLlrIbvoq4VJkxNEQTsn+Ujk9RSN
-	 BYOtZ6KJoc9Sz2XRk1SK0Y2UBGxRoVZjvLCZ+9kq7GzcI+/rOHT/TpNNVz8W8DqarBy/j
-	 fd6ocjAXrl+KprUsU/8yHJUX36GL1Z2uTw5kBxHARfUdic2oVX/zSJCx/K5nFEDKTvviY
-	 Ah7mgpfrA+FA0oXFR5EEB+VKKFbpILxwzWWAPf8nh8cdC5mcbsACZOWnf92Kzv9EdDw==
+	t=1796914920;
+	b=sFR/dpi5isuI8OIaVFIMBZtD5aopQRfUx821UF6CG+oIFXUVBR33NKvnCEz2cJD/hwoO
+	 Cs31ZqP8VCALYVSxHOv+8jMzf2RIwRbzFEGqe55tk38Ewkm+iYjoKjDO5DUPPIJIdrlwF
+	 vni1EVzkoHTeT/3otkS9qwDK86MbR2Kkb/dVlg1j0oLaAwjeyZy+dfdqFfFy5AKNtT+9L
+	 OVzBmdZcTWweW2xaxCJ91ZuvS0qjh8XMQgAQXlbRaEyzhz2qo4qenscmsRD9U6Awgo/LJ
+	 xQfXvhWbeMhSOXE20D7LZxMaZ4R/DBRAMZJQzvQ3XgR779+iAOT4zslvQXb1ANRGDiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914917;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914920;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Hyk/Lbd4Xibq/g4/TaKNOTdmBMuI8hyqssPATb15eHc=;
-	b=cFToiMyQjBLSuMek451XwLsfPn+VvlPjLaoaW1WgheQTzLbOw/YcOhx7eJ8Mptr932Ii
-	 +zOW21MnN31Wmh8PdXgUjgUnMqy3SozAvcLHFNoo+MgJLN8JIyN59qVgxNjGcrWvVr2LO
-	 7ko1r3ZQRhuKnteUbccaZhrRlmLQwuJKIBcNK/6JBK6xv8JiX9vfr2PAlmXew7GspJn7K
-	 61V0yfXSdmqW2dcitDRpcahl59yoRNjz8u76T7AN7Zb3hIUj+4GYuCFCso8fqijpOysHu
-	 8978eqUWgZKWjTEypaWKxTi1sfivThBAanYnLIXQeBSJfYeS5/dSaNhgAJvhTXpK55w==
+	bh=Pj1UPomtSwOEfL7E0CYJ3rUBYcIYA2bI/zAS6EMZNhA=;
+	b=Doe3aggkrTlJTyxOQLZqjbtasph0f87zflAA+wqbZl8lHv5ZIHPajlZl941X2VGysbFJ
+	 nUSWN+/q5Sx5+jOwJ1jRyzPyxsqKe7vBUjWb76eVqtHDF1NPiGqsHG6T14nVt4dwyfQ9Z
+	 P3DXBe4MlbEAPv33WLrRfQe9guY76QXQngui0q3RSpyx/tR8/Y28k0/dBIJ2v/qMIVOWW
+	 Ybt6T4dtqnTzxK1JMqb/6xUEQHpjg6j4RkjpM6NpXML/s1Rv5THo1SnUlkeg7jd/KyVNg
+	 KqwhbM01m2lYq7vh+ArnTOYRzHUDa5d3ZNK8IggTInENGcdUaRN/MOPQYN3jLO7POKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=k4TSQboX;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hAUiVAbA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9911606A32E;
-	Thu, 10 Dec 2026 15:01:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC5BB606A33A;
+	Thu, 10 Dec 2026 15:02:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=k4TSQboX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C6B51F00936;
-	Thu, 10 Dec 2026 15:01:57 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hAUiVAbA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B0F91F0092B;
+	Thu, 10 Dec 2026 15:01:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914917;
-	bh=Hyk/Lbd4Xibq/g4/TaKNOTdmBMuI8hyqssPATb15eHc=;
+	s=korg; t=1796914920;
+	bh=Pj1UPomtSwOEfL7E0CYJ3rUBYcIYA2bI/zAS6EMZNhA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=k4TSQboXL6vkieiweiBshRvhO7e8Vshy3+nn4L7qsnQ3H0LDx4lkFZShLqpOTtP39
-	 rLOOXHUvhy1+4o5XRC7mM+lVYWAZ70SxiW1yUhrVq29jJ+lQNjrP00gTxUZxdrKMpj
-	 q4TouwEMnOexwdboWSItLlH2mq2dl/j9RthpSlU8=
+	b=hAUiVAbAFmLCzU1gVaXCTR2bAQ/svxacojQWVcaUwNT/NiGHJNriQvWNpKA2ZK5oS
+	 L8GUqvzhCS6ycV1Xuc7ZLHR+gbzEPTVcRdwNMqulp3gMbHineq0FsWGJbltjpk3gS0
+	 0ZtDjGIE10swxJp16VQsQKpvQejVvc4L9IpLEVJM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ilias Apalodimas <ilias.apalodimas@linaro.org>,
 	"Jasmeet (Jazz) Bhatia" <jasmeet.bhatia.us@gmail.com>,
 	Ard Biesheuvel <ardb@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 439/592] x86/efi: Disregard the INITRD and MEMATTR config tables after kexec
-Date: Thu, 10 Dec 2026 14:38:30 +0100
-Message-ID: <20261210134043.388613610@linuxfoundation.org>
+Subject: [PATCH 6.12 440/592] efi/tpm: Allocate the event log from EFI loader data again
+Date: Thu, 10 Dec 2026 14:38:31 +0100
+Message-ID: <20261210134043.412138338@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -71,138 +70,88 @@ Content-Transfer-Encoding: 8bit
 
 From: Ard Biesheuvel <ardb@kernel.org>
 
-[ Upstream commit 6863183e8b65e833f8140e20d526282a725e040e ]
+[ Upstream commit cc919b0db7d322c65067801869bc6354669726dc ]
 
-When the EFI stub loads the initrd itself, it describes its location and
-size to the core kernel via a LINUX_EFI_INITRD_MEDIA_GUID configuration
-table, which is allocated from EFI loader data, just like the initrd.
-On x86, the stub passes the same information via boot_params as well,
-which takes precedence, but the core kernel will fall back to the INITRD
-config table if boot_params does not describe an initrd.
+The EFI stub currently allocates the TPM event log as
+EFI_ACPI_RECLAIM_MEMORY. On x86, this becomes an ACPI data entry
+in the E820 map.
 
-The EFI configuration table array is passed on to kexec'd kernels as-is,
-and so a kexec'd kernel that is booted without an initrd will pick up
-the INITRD config table that was installed during the original boot, and
-use the initrd it describes, which no longer exists at that point.
+On a Framework Laptop 16 (AMD Ryzen AI 300 Series), the EFI allocator
+can place this allocation at different physical addresses across boots.
+Since x86 hibernation validates architecture-specific data from
+the firmware E820 map, this causes an otherwise valid hibernation image
+to be rejected on resume with the following error:
 
-Commit 6e62d1c6f2c7 ("efi: Wipe INITRD config table from memory after
-consumption") mitigated this by wiping the base and size fields of the
-table once it has been consumed. However, the memory holding the table
-is released to the page allocator as well, and so it may have been
-reused by the time the kexec occurs, in which case the kexec'd kernel
-will interpret whatever happens to be stored there as the base and size
-of the initrd, e.g.,
+  Hibernate inconsistent memory map detected!
+  PM: hibernation: Image mismatch: architecture specific data
 
-  [    0.000000] efi: ... INITRD=0x7c41cc18 ...
-  [    0.000000] RAMDISK: [mem 0x9090909090909090-0xd1e7d1e68aaeafff]
-  [    0.000000] Kernel panic - not syncing: Cannot find place for new RAMDISK of size 4708303772963442675
+Allocating the event log as EFI_LOADER_DATA avoids changing the E820
+map, but doing that alone would regress the kexec corruption issue fixed
+by commit 77d48d39e991 ("efistub/tpm: Use ACPI reclaim memory for event
+log to avoid corruption"): the E820 map that kexec passes on to the next
+kernel describes EFI loader data as ordinary RAM, and so the event log
+may get clobbered before the next kernel gets around to reserving it.
 
-Crash kernels will find the stale table as well, and wipe it again, i.e.,
-write to the memory of the crashed kernel that they are supposed to
-capture.
+So use the x86 implementation of efi_config_table_is_usable() to
+disregard the TPM event log table after kexec, just like the INITRD
+table, and go back to allocating it as EFI_LOADER_DATA. This is simpler
+than preserving the event log across kexec, e.g., by installing the
+memreserve table on x86 and using efi_mem_reserve_persistent(), and the
+utility of the event log after kexec is questionable to begin with.
 
-Both kexec_file_load() and kexec-tools pass a SETUP_EFI setup_data entry
-to the next kernel when EFI is enabled, which the x86 EFI code already
-relies on to detect that it was booted via kexec. Such kernels are
-entered directly, bypassing the EFI stub, and so any INITRD config table
-they encounter is necessarily stale. So wire up
-efi_config_table_is_usable() for x86, and use it to disregard the INITRD
-config table when a SETUP_EFI setup_data entry is present.
+This also protects kexec'd kernels from a clobbered event log if the
+previous kernel predates the change above, and allocated the table from
+EFI loader data as well. The kexec issue was specific to x86, so other
+architectures can use EFI loader data as before.
 
-While at it, use the same mechanism to disregard the Memory Attributes
-table after kexec, which is currently achieved by overwriting its address
-in the firmware's config table array with EFI_INVALID_TABLE_ADDR in
-efi_reuse_config(). This only happens on 64-bit firmware, and only if
-the SETUP_EFI entry carries the address of an SMBIOS table, which
-kexec-tools does not provide on systems that only expose an SMBIOS3
-entry point. In that case, the kexec'd kernel will parse the table, which
-may be stale as well, given that EDK2 based firmware allocates it from
-EFI boot services data, which is released to the page allocator after
-boot too, e.g.,
-
-  [    0.000000] efi: memattr: Unexpected EFI Memory Attributes table version -1958647317
-
-Reviewed-by: Ilias Apalodimas <ilias.apalodimas@linaro.org>
 Tested-by: Jasmeet (Jazz) Bhatia <jasmeet.bhatia.us@gmail.com>
-Fixes: f4dc7fffa987 ("efi: libstub: unify initrd loading between architectures")
+Fixes: 77d48d39e991 ("efistub/tpm: Use ACPI reclaim memory for event log to avoid corruption")
 Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/x86/platform/efi/efi.c    | 26 ++++++++++++++++++++++++++
- arch/x86/platform/efi/quirks.c |  4 ----
- include/linux/efi.h            |  3 +++
- 3 files changed, 29 insertions(+), 4 deletions(-)
+ arch/x86/platform/efi/efi.c        | 8 ++++++++
+ drivers/firmware/efi/libstub/tpm.c | 2 +-
+ 2 files changed, 9 insertions(+), 1 deletion(-)
 
 diff --git a/arch/x86/platform/efi/efi.c b/arch/x86/platform/efi/efi.c
-index b74f7d510801e..08a771167bd86 100644
+index 08a771167bd86..c1e942752810f 100644
 --- a/arch/x86/platform/efi/efi.c
 +++ b/arch/x86/platform/efi/efi.c
-@@ -433,6 +433,32 @@ static int __init efi_systab_init(unsigned long phys)
- 	return 0;
+@@ -443,6 +443,13 @@ static int __init efi_systab_init(unsigned long phys)
+  *   data, which is released to the page allocator once the kernel is up and
+  *   running, and so the table is stale by the time kexec boots the next kernel.
+  *
++ * - The TPM event log table is installed by the EFI stub too. It is allocated
++ *   from EFI loader data rather than ACPI reclaim memory, as the latter would
++ *   create an E820 entry that may move around between boots, which breaks
++ *   resume from hibernation. It is reserved by the kernel, but the E820 map
++ *   that kexec passes on describes it as ordinary RAM, and so it may get
++ *   clobbered before the next kernel gets around to reserving it.
++ *
+  * - The Memory Attributes table may reside in EFI boot services data, which is
+  *   released to the page allocator as well. Even if it is still intact, the
+  *   sanity check in efi_memattr_init() may fail spuriously, given that only
+@@ -456,6 +463,7 @@ bool __init x86_efi_config_table_is_usable(const efi_guid_t *guid,
+ 		return true;
+ 
+ 	return efi_guidcmp(*guid, LINUX_EFI_INITRD_MEDIA_GUID) &&
++	       efi_guidcmp(*guid, LINUX_EFI_TPM_EVENT_LOG_GUID) &&
+ 	       efi_guidcmp(*guid, EFI_MEMORY_ATTRIBUTES_TABLE_GUID);
  }
  
-+/*
-+ * kexec passes the firmware's config table array on to the next kernel as-is,
-+ * but some of the tables it describes must be disregarded when booting via
-+ * kexec, which is indicated by the presence of a SETUP_EFI setup_data entry:
-+ *
-+ * - The INITRD table is installed by the EFI stub to describe the initrd that
-+ *   it loaded. Both the table and the initrd are allocated from EFI loader
-+ *   data, which is released to the page allocator once the kernel is up and
-+ *   running, and so the table is stale by the time kexec boots the next kernel.
-+ *
-+ * - The Memory Attributes table may reside in EFI boot services data, which is
-+ *   released to the page allocator as well. Even if it is still intact, the
-+ *   sanity check in efi_memattr_init() may fail spuriously, given that only
-+ *   the runtime regions of the EFI memory map are passed on via kexec. Applying
-+ *   the permissions it describes is not critical, so just ignore it.
-+ */
-+bool __init x86_efi_config_table_is_usable(const efi_guid_t *guid,
-+					   unsigned long table)
-+{
-+	if (!efi_setup)
-+		return true;
-+
-+	return efi_guidcmp(*guid, LINUX_EFI_INITRD_MEDIA_GUID) &&
-+	       efi_guidcmp(*guid, EFI_MEMORY_ATTRIBUTES_TABLE_GUID);
-+}
-+
- static int __init efi_config_init(const efi_config_table_type_t *arch_tables)
- {
- 	void *config_tables;
-diff --git a/arch/x86/platform/efi/quirks.c b/arch/x86/platform/efi/quirks.c
-index a808ca9079abf..bf62102dcfb9d 100644
---- a/arch/x86/platform/efi/quirks.c
-+++ b/arch/x86/platform/efi/quirks.c
-@@ -611,10 +611,6 @@ int __init efi_reuse_config(u64 tables, int nr_tables)
- 		if (!efi_guidcmp(guid, SMBIOS_TABLE_GUID))
- 			((efi_config_table_64_t *)p)->table = data->smbios;
- 
--		/* Do not bother to play with mem attr table across kexec */
--		if (!efi_guidcmp(guid, EFI_MEMORY_ATTRIBUTES_TABLE_GUID))
--			((efi_config_table_64_t *)p)->table = EFI_INVALID_TABLE_ADDR;
--
- 		p += sz;
+diff --git a/drivers/firmware/efi/libstub/tpm.c b/drivers/firmware/efi/libstub/tpm.c
+index bf5dcde25d82a..539f569733a40 100644
+--- a/drivers/firmware/efi/libstub/tpm.c
++++ b/drivers/firmware/efi/libstub/tpm.c
+@@ -96,7 +96,7 @@ static void efi_retrieve_tcg2_eventlog(int version, efi_physical_addr_t log_loca
  	}
- 	early_memunmap(tablep, nr_tables * sz);
-diff --git a/include/linux/efi.h b/include/linux/efi.h
-index 4456a9d51c0de..29e56fdd695e2 100644
---- a/include/linux/efi.h
-+++ b/include/linux/efi.h
-@@ -1333,10 +1333,13 @@ struct linux_efi_initrd {
- #define EFI_SECRET_TABLE_HEADER_GUID	EFI_GUID(0x1e74f542, 0x71dd, 0x4d66,  0x96, 0x3e, 0xef, 0x42, 0x87, 0xff, 0x17, 0x3b)
  
- bool xen_efi_config_table_is_usable(const efi_guid_t *guid, unsigned long table);
-+bool x86_efi_config_table_is_usable(const efi_guid_t *guid, unsigned long table);
+ 	/* Allocate space for the logs and copy them. */
+-	status = efi_bs_call(allocate_pool, EFI_ACPI_RECLAIM_MEMORY,
++	status = efi_bs_call(allocate_pool, EFI_LOADER_DATA,
+ 			     sizeof(*log_tbl) + log_size, (void **)&log_tbl);
  
- static inline
- bool efi_config_table_is_usable(const efi_guid_t *guid, unsigned long table)
- {
-+	if (IS_ENABLED(CONFIG_X86) && !x86_efi_config_table_is_usable(guid, table))
-+		return false;
- 	if (!IS_ENABLED(CONFIG_XEN_EFI))
- 		return true;
- 	return xen_efi_config_table_is_usable(guid, table);
+ 	if (status != EFI_SUCCESS) {
 -- 
 2.53.0
 
