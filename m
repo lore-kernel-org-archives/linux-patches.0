@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917752;
-	b=3ohnoozzC6xM4d7Bjo3GgwkKe8qzq+jr27yfU+lxMaNV3oKmq9TqUoXCkFD7Vwq45QEx
-	 ULSEBjouGXPbZQmOMnTmLoQc+Ndun31uPTsq2YPpqk/gtxgDtaip26fre1syTXWeTfSlu
-	 ONXGjI/P1jj5JhWL2M6qMJWs1Uhs0pEtLuw+OUnyilZzdAPpNHB1vIKIL2zKoDOMJ3L8p
-	 d3/A+sHDlBe+086iI4C4vpK9/fdBQ3l9ZArMMCSHtqC0en53ctfNgPxs09ygdwn6cq9FC
-	 6oltjQGQWvtPYRax3iBHuqH4Gl87thSVpQbgu2bN31xHxvF1/0tnyxm6I1anMitLDPg==
+	t=1796917755;
+	b=EFfTNFDNKS7SntLuUVuLv4ML56Yzo0E5X6dBAy9Pd6hGrrC8tfAUwDKORZhzPlo3VbXi
+	 4IoKF/A5zPQGCL9KBaW4thCbdftI4RBkUbBeezZsYbjoUIRxeUEDp0JSBVesuB4UvL17O
+	 aUplXOU50HpFjOKACCN8KhBj38/jCBEjz/sXe+8h7LoKtW4UtXibyRjPcNisT618TIKQu
+	 r0uVKu6KuUfZ+3Q1fHKtXZlyKY2SFpDb7sUgCchPDhmVfwtT60eBonqb5j/VnQ8YbZ72p
+	 tySykYHFPCm1YRsHarkXdCMJoCW73xboeS7S3gS63ffitDQJMAVyfDPmcq/+hIIam3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917752;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917755;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=wz3IysSvaoteojj9Kh3OLepk9GExpRhfGwhNQnM8dV4=;
-	b=TF1ihwSw2I9ZcAh3cHwcAiDD+plDv+Ilcoyc1kaC+FT6lb7whTHZvhXqmKpo91cygBMQ
-	 d6pv8mxP+W73G/lo1o3wZWmT96ofAbTff1PrIHsxAJPY9e94tVSBhX/hLW1q9fwokYvDp
-	 oli5Yk2WhLhOprWYvxYCt5XMkTrr8x/eEVmqNYmPTo/CHj1cEB443ZpNoc67PxXqfAPOE
-	 Fna1tGHGV3LH7nNW4dkbShBiufZQ8evucEkfvRLuwxb3AR9xc7wegKKbirBoAWFzV8fK/
-	 i82SXSJL7NdxhUafdeR/P9/NG277AeuGabDi2zqNEKW0RoMbuQ/eTV7v/gXWFcoO8ig==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=ajamOp9IRoUJPavtW0YlRf/88OPgY3Xv8UeJqnSBq8g=;
+	b=uOZw6G0KmduvyVFw9sQKcvWg+QFD4BoHJlI2v4uBnRnhKJAAN0adou5JRTt0TfNPD68n
+	 O7jcm1l2XUYqtUP1JEstwIf8DETPXA1EK85BzonKe2Wuvqq13rzKMUt7fseVlSJ2Fo+wU
+	 UGz4/unhJADW281aJI0+sbEBGOCbAPY+1Kebx0bUxMtn5ARasVJKH9uSipOb5uUC5YOGK
+	 Uajt2A7XWb5n81asBq/OJ27CgzeIXcWj3Qe17O/NjdvxggJwl29FWPt7rxMXDHDgDWQCD
+	 Ei4UpsBweKrwpFPwx0M9tl/KgeLmXSgxaSkh05UfjHmJ8yTzGMyeOy/HQhsj3O9TqkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GwXoRy3R;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W4OHtk8I;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 538A7606A31A;
-	Thu, 10 Dec 2026 15:49:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DCBC606A31D;
+	Thu, 10 Dec 2026 15:49:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GwXoRy3R
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1C2C1F00A04;
-	Thu, 10 Dec 2026 15:49:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W4OHtk8I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C4541F0092B;
+	Thu, 10 Dec 2026 15:49:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917752;
-	bh=wz3IysSvaoteojj9Kh3OLepk9GExpRhfGwhNQnM8dV4=;
+	s=korg; t=1796917755;
+	bh=ajamOp9IRoUJPavtW0YlRf/88OPgY3Xv8UeJqnSBq8g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GwXoRy3RxDNDRwRk9Qa+QYVKTjD1osxB45p0YwXFb9Ip2waZXoYg+f0hVVeirwTWu
-	 GtrLy8kW7j9ADjQ8M/O98piVQj+z0tYhUjLXPvQcg/nUBon/YON92mKE7WWpDydFtU
-	 WNyTEKedNxjwVShrm6PYxZBX737rsiYDvrDiD/Kg=
+	b=W4OHtk8I29Nx7wCs+Y+XRM39m4RBfdlp5YXG4xNdOlOhUfA4ztr00uWQzoNpxPIbq
+	 7FnADOPGZ6vCkmFzTg15IPf08jyl6ZXWdwJ75umVq47e3VFXbdemrJEBpZi1bmdLVK
+	 OOHDrfUr/VClBNjR8eB//mPZ1E9/tLmJiYAQxb0M=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Beata Michalska <beata.michalska@arm.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
+	Fredric Cover <fredric.cover.lkernel@gmail.com>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Paulo Alcantara <pc@manguebit.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 340/443] arm64: errata: Extend the workaround for broken AMEVCNTR01 counter
-Date: Thu, 10 Dec 2026 14:39:03 +0100
-Message-ID: <20261210134029.142246513@linuxfoundation.org>
+Subject: [PATCH 6.1 341/443] smb: client: fix double conversion of DFS path in setup_dfs_ref()
+Date: Thu, 10 Dec 2026 14:39:04 +0100
+Message-ID: <20261210134029.167957920@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -62,144 +63,146 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.1-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Beata Michalska <beata.michalska@arm.com>
+From: Fredric Cover <fredric.cover.lkernel@gmail.com>
 
-[ Upstream commit 139a9b7d5a07a570d5f636db02105025ece99e16 ]
+[ Upstream commit 92509ce64ffff02d05fe9f3c82b889e1cc500076 ]
 
-The erratum causing significant inaccuracies in the AMU CNT_CYCLES
-counter due to WFI/WFE has been identified in additional
-microarchitectures.
-Extend the existing workaround to cover these implementations,
-which are affected by the following errata:
+setup_dfs_ref() converts the path from the mount charset to the DFS
+cache charset (utf8) via dfs_get_path(), and then passes that already
+converted string to dfs_get_referral().  dfs_cache_find() converts its
+input again, assuming it is still in the mount charset.
 
- - ARM Cortex-A725 erratum 3821522 (SDEN-2832921)
- - ARM Cortex-A720 erratum 4689339 (SDEN-2439421)
- - ARM Cortex-A720AE erratum 4689340 (SDEN-3090091)
- - ARM Neoverse N3 erratum 4689341 (SDEN-3050973)
- - ARM C1-Pro erratum 4689344 (SDEN-3273080)
+When the mount charset is not utf8 (iocharset=iso8859-1, or a kernel
+built with a non-utf8 CONFIG_NLS_DEFAULT) and the DFS path contains
+non-ASCII characters, the utf8 bytes are interpreted as mount-charset
+characters and encoded a second time.  For example, "é" is sent as
+c3 83 c2 a9 instead of c3 a9.  The server then fails the second-level
+referral with STATUS_OBJECT_PATH_NOT_FOUND and the mount fails with
+-ENOENT, even though the path exists.
 
-Cc: <stable@vger.kernel.org>
-Signed-off-by: Beata Michalska <beata.michalska@arm.com>
-Signed-off-by: Catalin Marinas <catalin.marinas@arm.com>
-[ sashal: Added the missing Cortex-A720AE and C1-Pro part numbers and MIDR definitions and adjusted the placement of the Neoverse N3 and C1-Pro errata entries to fit the existing rows. ]
+Pass the unconverted path to dfs_get_referral() so that it is converted
+exactly once.
+
+Such mounts now get past the second-level referral and reach
+dfs_parse_target_referral(), which is why this change depends on
+"smb: client: fix out-of-bounds read in dfs_parse_target_referral()".
+
+Tested with a Samba DFS root containing a link named "café", mounted
+with iocharset=iso8859-1 and the single Latin-1 byte 0xe9 in the path:
+before, the mount failed with -ENOENT; with both patches applied, it
+succeeds.
+
+Signed-off-by: Fredric Cover <fredric.cover.lkernel@gmail.com>
+Cc: stable@vger.kernel.org
+Reviewed-by: Namjae Jeon <linkinjeon@kernel.org>
+Signed-off-by: Paulo Alcantara <pc@manguebit.org>
+[ sashal: Adapted the setup_dfs_ref() change to use full_path + 1 in the separate link referral lookup and the caller's canonical path in dfs_cache_update_tgthint(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- Documentation/arm64/silicon-errata.rst |  8 ++++++++
- arch/arm64/Kconfig                     | 12 +++++++++---
- arch/arm64/include/asm/cputype.h       |  4 ++++
- arch/arm64/kernel/cpu_errata.c         |  8 ++++++++
- 4 files changed, 29 insertions(+), 3 deletions(-)
+ fs/smb/client/connect.c   |  5 ++---
+ fs/smb/client/dfs_cache.c | 22 ++++++----------------
+ fs/smb/client/dfs_cache.h |  3 +--
+ 3 files changed, 9 insertions(+), 21 deletions(-)
 
-diff --git a/Documentation/arm64/silicon-errata.rst b/Documentation/arm64/silicon-errata.rst
-index f1066a8fbbe9e..c6994effe77ee 100644
---- a/Documentation/arm64/silicon-errata.rst
-+++ b/Documentation/arm64/silicon-errata.rst
-@@ -157,6 +157,10 @@ stable kernels.
- +----------------+-----------------+-----------------+-----------------------------+
- | ARM            | Cortex-A720     | #3456091        | ARM64_ERRATUM_3194386       |
- +----------------+-----------------+-----------------+-----------------------------+
-+| ARM            | Cortex-A720     | #4689339        | ARM64_ERRATUM_3821522       |
-++----------------+-----------------+-----------------+-----------------------------+
-+| ARM            | Cortex-A720AE   | #4689340        | ARM64_ERRATUM_3821522       |
-++----------------+-----------------+-----------------+-----------------------------+
- | ARM            | Cortex-A725     | #3456106        | ARM64_ERRATUM_3194386       |
- +----------------+-----------------+-----------------+-----------------------------+
- | ARM            | Cortex-A725     | #3821522        | ARM64_ERRATUM_3821522       |
-@@ -211,6 +215,8 @@ stable kernels.
- +----------------+-----------------+-----------------+-----------------------------+
- | ARM            | Neoverse-N3     | #3456111        | ARM64_ERRATUM_3194386       |
- +----------------+-----------------+-----------------+-----------------------------+
-+| ARM            | Neoverse-N3     | #4689341        | ARM64_ERRATUM_3821522       |
-++----------------+-----------------+-----------------+-----------------------------+
- | ARM            | Neoverse-V1     | #3324341        | ARM64_ERRATUM_3194386       |
- +----------------+-----------------+-----------------+-----------------------------+
- | ARM            | Neoverse-V1     | #4193790        | ARM64_ERRATUM_4118414       |
-@@ -229,6 +235,8 @@ stable kernels.
- +----------------+-----------------+-----------------+-----------------------------+
- | ARM            | C1-Premium      | #4193780        | ARM64_ERRATUM_4118414       |
- +----------------+-----------------+-----------------+-----------------------------+
-+| ARM            | C1-Pro          | #4689344        | ARM64_ERRATUM_3821522       |
-++----------------+-----------------+-----------------+-----------------------------+
- | ARM            | C1-Ultra        | #4193780        | ARM64_ERRATUM_4118414       |
- +----------------+-----------------+-----------------+-----------------------------+
- | ARM            | MMU-500         | #841119,826419  | N/A                         |
-diff --git a/arch/arm64/Kconfig b/arch/arm64/Kconfig
-index f3a8a4dd880a3..4312e0a673542 100644
---- a/arch/arm64/Kconfig
-+++ b/arch/arm64/Kconfig
-@@ -1024,14 +1024,20 @@ config ARM64_ERRATUM_2457168
- 	  If unsure, say Y.
+diff --git a/fs/smb/client/connect.c b/fs/smb/client/connect.c
+index 8d2a586f9631c..a04d502d454f5 100644
+--- a/fs/smb/client/connect.c
++++ b/fs/smb/client/connect.c
+@@ -3797,8 +3797,7 @@ static int connect_dfs_target(struct mount_ctx *mnt_ctx, const char *full_path,
+ 	if (!rc) {
+ 		if (cifs_is_referral_server(mnt_ctx->tcon, &ref))
+ 			set_root_ses(mnt_ctx);
+-		rc = dfs_cache_update_tgthint(mnt_ctx->xid, mnt_ctx->root_ses, cifs_sb->local_nls,
+-					      cifs_remap(cifs_sb), ref_path, tit);
++		rc = dfs_cache_update_tgthint(mnt_ctx->xid, mnt_ctx->root_ses, ref_path, tit);
+ 	}
  
- config ARM64_ERRATUM_3821522
--	bool "Cortex-A725: 3821522: workaround for possible CNT_CYCLES increment error due to WFE/WFI"
-+	bool "Cortex-*/Neoverse-*/C1-*: workaround for possible CNT_CYCLES increment error due to WFE/WFI"
- 	depends on ARM64_AMU_EXTN
- 	select ARM64_WORKAROUND_BROKEN_AMU_CONSTCNT
- 	default y
- 	help
--	  This option adds the workaround for ARM Cortex-A725 erratum 3821522.
-+	  This option adds the workaround for the following errata:
-+
-+	  * ARM Cortex-A725 erratum 3821522
-+	  * ARM Cortex-A720 erratum 4689339
-+	  * ARM Cortex-A720AE erratum 4689340
-+	  * ARM Neoverse N3 erratum 4689341
-+	  * ARM C1-Pro erratum 4689344
+ out:
+@@ -3875,7 +3874,7 @@ static int __follow_dfs_link(struct mount_ctx *mnt_ctx)
  
--	  On affected A725 cores, the CNT_CYCLES event may incur a significant
-+	  On affected cores, the CNT_CYCLES event may incur a significant
- 	  increment error when entering and subsequently exiting WFx.
- 	  As a result, the CNT_CYCLES may diverge from the system counter
- 	  frequency at which it is expected to increment.
-diff --git a/arch/arm64/include/asm/cputype.h b/arch/arm64/include/asm/cputype.h
-index 9bd2dc8051b68..edab4f8257774 100644
---- a/arch/arm64/include/asm/cputype.h
-+++ b/arch/arm64/include/asm/cputype.h
-@@ -97,6 +97,8 @@
- #define ARM_CPU_PART_NEOVERSE_V3	0xD84
- #define ARM_CPU_PART_CORTEX_X925	0xD85
- #define ARM_CPU_PART_CORTEX_A725	0xD87
-+#define ARM_CPU_PART_CORTEX_A720AE	0xD89
-+#define ARM_CPU_PART_C1_PRO		0xD8B
- #define ARM_CPU_PART_C1_ULTRA		0xD8C
- #define ARM_CPU_PART_NEOVERSE_N3	0xD8E
- #define ARM_CPU_PART_C1_PREMIUM		0xD90
-@@ -181,6 +183,8 @@
- #define MIDR_NEOVERSE_V3 MIDR_CPU_MODEL(ARM_CPU_IMP_ARM, ARM_CPU_PART_NEOVERSE_V3)
- #define MIDR_CORTEX_X925 MIDR_CPU_MODEL(ARM_CPU_IMP_ARM, ARM_CPU_PART_CORTEX_X925)
- #define MIDR_CORTEX_A725 MIDR_CPU_MODEL(ARM_CPU_IMP_ARM, ARM_CPU_PART_CORTEX_A725)
-+#define MIDR_CORTEX_A720AE MIDR_CPU_MODEL(ARM_CPU_IMP_ARM, ARM_CPU_PART_CORTEX_A720AE)
-+#define MIDR_C1_PRO MIDR_CPU_MODEL(ARM_CPU_IMP_ARM, ARM_CPU_PART_C1_PRO)
- #define MIDR_C1_ULTRA MIDR_CPU_MODEL(ARM_CPU_IMP_ARM, ARM_CPU_PART_C1_ULTRA)
- #define MIDR_NEOVERSE_N3 MIDR_CPU_MODEL(ARM_CPU_IMP_ARM, ARM_CPU_PART_NEOVERSE_N3)
- #define MIDR_C1_PREMIUM MIDR_CPU_MODEL(ARM_CPU_IMP_ARM, ARM_CPU_PART_C1_PREMIUM)
-diff --git a/arch/arm64/kernel/cpu_errata.c b/arch/arm64/kernel/cpu_errata.c
-index 26e9ba2902155..057c890f2c180 100644
---- a/arch/arm64/kernel/cpu_errata.c
-+++ b/arch/arm64/kernel/cpu_errata.c
-@@ -282,8 +282,16 @@ static const struct midr_range workaround_amu_constcnt_list[] = {
- 	MIDR_RANGE(MIDR_CORTEX_A510, 0, 0, 1, 1),
- #endif
- #ifdef CONFIG_ARM64_ERRATUM_3821522
-+	/* Cortex-A720 r0p0 - r0p2 */
-+	MIDR_RANGE(MIDR_CORTEX_A720, 0, 0, 0, 2),
-+	/* Cortex-A720AE r0p0 - r0p1 */
-+	MIDR_RANGE(MIDR_CORTEX_A720AE, 0, 0, 0, 1),
- 	/* Cortex-A725 r0p0 - r0p2 */
- 	MIDR_RANGE(MIDR_CORTEX_A725, 0, 0, 0, 2),
-+	/* Neoverse N3 r0p0 - r0p1 */
-+	MIDR_RANGE(MIDR_NEOVERSE_N3, 0, 0, 0, 1),
-+	/* C1-Pro r0p0 - r1p3 */
-+	MIDR_RANGE(MIDR_C1_PRO, 0, 0, 1, 3),
- #endif
- 	{}
- };
+ 	/* Get referral from dfs link */
+ 	rc = dfs_cache_find(mnt_ctx->xid, mnt_ctx->root_ses, cifs_sb->local_nls,
+-			    cifs_remap(cifs_sb), mnt_ctx->leaf_fullpath + 1, NULL, &tl);
++			    cifs_remap(cifs_sb), full_path + 1, NULL, &tl);
+ 	if (rc)
+ 		goto out;
+ 
+diff --git a/fs/smb/client/dfs_cache.c b/fs/smb/client/dfs_cache.c
+index f61ea70e81092..21c49b94c0d78 100644
+--- a/fs/smb/client/dfs_cache.c
++++ b/fs/smb/client/dfs_cache.c
+@@ -1057,35 +1057,27 @@ int dfs_cache_noreq_find(const char *path, struct dfs_info3_param *ref,
+  *
+  * @xid: syscall id
+  * @ses: smb session
+- * @cp: codepage
+- * @remap: type of character remapping for paths
+- * @path: path to lookup in DFS referral cache
++ * @path: canonical DFS path to lookup in DFS referral cache
+  * @it: DFS target iterator
+  *
+  * Return zero if the target hint was updated successfully, otherwise non-zero.
+  */
+ int dfs_cache_update_tgthint(const unsigned int xid, struct cifs_ses *ses,
+-			     const struct nls_table *cp, int remap, const char *path,
+-			     const struct dfs_cache_tgt_iterator *it)
++			     const char *path, const struct dfs_cache_tgt_iterator *it)
+ {
+ 	struct cache_dfs_tgt *t;
+ 	struct cache_entry *ce;
+-	const char *npath;
+ 	int rc = 0;
+ 
+-	npath = dfs_cache_canonical_path(path, cp, remap);
+-	if (IS_ERR(npath))
+-		return PTR_ERR(npath);
+-
+-	cifs_dbg(FYI, "%s: update target hint - path: %s\n", __func__, npath);
++	cifs_dbg(FYI, "%s: update target hint - path: %s\n", __func__, path);
+ 
+-	rc = cache_refresh_path(xid, ses, npath);
++	rc = cache_refresh_path(xid, ses, path);
+ 	if (rc)
+-		goto out_free_path;
++		return rc;
+ 
+ 	down_write(&htable_rw_lock);
+ 
+-	ce = lookup_cache_entry(npath);
++	ce = lookup_cache_entry(path);
+ 	if (IS_ERR(ce)) {
+ 		rc = PTR_ERR(ce);
+ 		goto out_unlock;
+@@ -1107,8 +1099,6 @@ int dfs_cache_update_tgthint(const unsigned int xid, struct cifs_ses *ses,
+ 
+ out_unlock:
+ 	up_write(&htable_rw_lock);
+-out_free_path:
+-	kfree(npath);
+ 	return rc;
+ }
+ 
+diff --git a/fs/smb/client/dfs_cache.h b/fs/smb/client/dfs_cache.h
+index 52070d1df1897..d94326091e078 100644
+--- a/fs/smb/client/dfs_cache.h
++++ b/fs/smb/client/dfs_cache.h
+@@ -36,8 +36,7 @@ int dfs_cache_find(const unsigned int xid, struct cifs_ses *ses, const struct nl
+ int dfs_cache_noreq_find(const char *path, struct dfs_info3_param *ref,
+ 			 struct dfs_cache_tgt_list *tgt_list);
+ int dfs_cache_update_tgthint(const unsigned int xid, struct cifs_ses *ses,
+-			     const struct nls_table *cp, int remap, const char *path,
+-			     const struct dfs_cache_tgt_iterator *it);
++			     const char *path, const struct dfs_cache_tgt_iterator *it);
+ int dfs_cache_noreq_update_tgthint(const char *path, const struct dfs_cache_tgt_iterator *it);
+ int dfs_cache_get_tgt_referral(const char *path, const struct dfs_cache_tgt_iterator *it,
+ 			       struct dfs_info3_param *ref);
 -- 
 2.53.0
 
