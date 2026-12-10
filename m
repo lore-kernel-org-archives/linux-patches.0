@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917312;
-	b=EB3hhGQRUEmc77qGf8nWMu6iOCqtHLD4dGx7zTbaruAFaQziGrYDn6kJGjwxkODjFEbD
-	 T5cIMvTAvs2XwKNJl3NzzvLJdsz5vYbmTGS/b5yKAQ8kqaiGEp4YUtDsOAW3mSEfii0A0
-	 1vgB543RqoRlauQIFVaCw/4VXH+T8+PGhz4Vu+MNj8GIBbjzu/9lYzifBR9GhVhnNM9kM
-	 ChQnd6nfKKk4bqOgf0/+oenBcIpYxADVksreLvZ0KgIhbyXCOzbUKVPrZccSeD0OAsrqm
-	 wxBPI36wC/CyZjU5ES7Cy9WcxpHxm/PHXirndSmCiotDgrclbyE444bzaHW16rufmYg==
+	t=1796917315;
+	b=uSKmWk68mVSd0WjIw5D2vHVRZlNRiS5Olzn90UdVRUJSNNHeLcZqJ55NAPOVSrrekoqf
+	 5oB5rq0kerDBlBuBUVT87B+fcuLI13WJ+YxZHdIHdqbKKP422xO1YXx0Gcj3L9EXZfQw5
+	 tGpRURjIl8/Lu8hTbrj3YkbyTMgM9inn0eucP3D0VBI+VskIapGbnvg4bW4Rw5CRu/7iw
+	 s/4xOA6WlNZFCyAW+odbugG7yRfug+QZDg5Typ4omNyEtY62HokytAANt3oQFp6YgisGv
+	 hUw/QEeBzkhm1Yq5vEwRR7n8r34GKk2alOoQ80Nqj+EfiIABirRCZQ/X0a3dF+3Hu/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917312;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917315;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=3DZut+0AUvs8Q7i9vf73I13ooHiZwFPN7oQxWKv9bV0=;
-	b=Y0L3UK5UfGn+9FPLki5rDZOEzQgqFVaibvGxkUdZ7gEmF5Vbt9oF62iq9ZWawDOjGew1
-	 KmwH/5303AhDNZgl1eYXG7p10uII81OAP3Eb7s0pIdd+/1K/k7j3E+OkqyBTMvtRwqO1M
-	 QHtB5HWpDur6suhbdg9smHdy6koCLkvx9uLckPROIt3J5zzsu0cFLVpEqsqjPfsUwg98a
-	 5UEPA7unibPa/Q6EnuehmuT8dK/a1ul+0MMqchuYERMFjxiODyxhCDtNP/zjZ+1evIxcn
-	 rhzjJFjvu62IV3LWYAWloJZPwa/MJuz0YsCqgzh9RIchxabczYo+6KP7olE6qyeM2Yw==
+	bh=XAPJszqoiIrgZxwMPy8F0iRiJEk39E1bVsFv2lc+16g=;
+	b=uy2k+CncZC4nBCB99lUWZM5ecZuty5m2QykuixS2VAEX9B4RjVJv80HvJjYY7MzLOJcx
+	 W99FKtoxLqqR1cMBer27QJhoKWpcqUf1lGCv/AmmtcZQy5EwHWHL2aMgkqAcBezJExnU4
+	 5Pm08CrmOxBe8Al62hdhm89c0g2HDIW1ezjNakI/qX+tPDSa9/0gpbJBOQq6LW7yYV7XZ
+	 p3k5r09LsuivGZ+PVCNasZkadfDLEIkEFFr7QrDA+BCMA2+JREZVSdFJAxc1bQOAQ09iu
+	 KK86esI0pR837y47Fin8AkEetbGOEjA4Pidit2x7fEXjv879rZev/4vCWmMr609UI8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N3fJd+ei;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Zs1sP1p+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51B42606A31A;
-	Thu, 10 Dec 2026 15:41:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 666D3606A31D;
+	Thu, 10 Dec 2026 15:41:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N3fJd+ei
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A93181F0092B;
-	Thu, 10 Dec 2026 15:41:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Zs1sP1p+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DE871F00936;
+	Thu, 10 Dec 2026 15:41:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917312;
-	bh=3DZut+0AUvs8Q7i9vf73I13ooHiZwFPN7oQxWKv9bV0=;
+	s=korg; t=1796917315;
+	bh=XAPJszqoiIrgZxwMPy8F0iRiJEk39E1bVsFv2lc+16g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=N3fJd+eiXbmANpVx3vDMvvD6monEnXfgFFI8All4fYLl05QWeotZ/YT+k0ogJQUSF
-	 Hbq40yldajqg9PVCRQSpAm54O+wkz2YRq/7z1gHWgtEfBKJnYTDmaKbcWHnVWAQZza
-	 fjLuH24N+urLClzaM4yc4V9mPSbPePe2uoLW7H/w=
+	b=Zs1sP1p+1n1PeyebuQGUERb61oMWOwaUHRT17wCRLUCpo/JvNjQYR4OSic2eb7/3e
+	 e3iBEFBMPynrrhWN9eos3r2qw6bV7CoQROsV7sr114al5RGnSLj4up1o+J946arp88
+	 hm9peiT588HjYePr5GbPNoHWZf91lMrqjic874WE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Chen-Yu Tsai <wenst@chromium.org>,
-	CK Hu <ck.hu@mediatek.com>,
-	Alexandre Mergnat <amergnat@baylibre.com>,
-	Chun-Kuang Hu <chunkuang.hu@kernel.org>,
+	Kyuwon Cho <kyuwoncho18@gmail.com>,
+	Tung Nguyen <tung.quang.nguyen@est.tech>,
+	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 183/443] drm/mediatek: dp: Use devm variant of drm_bridge_add()
-Date: Thu, 10 Dec 2026 14:36:26 +0100
-Message-ID: <20261210134024.959709493@linuxfoundation.org>
+Subject: [PATCH 6.1 147/443] tipc: compute the rekeying delay without wrapping
+Date: Thu, 10 Dec 2026 14:35:50 +0100
+Message-ID: <20261210134023.962555437@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -71,49 +69,51 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+From: Kyuwon Cho <kyuwoncho18@gmail.com>
 
-[ Upstream commit 214a0944e6641319dd0df9c9fe61755a908bfd4e ]
+[ Upstream commit e2fb9368a41662bc54624f9be87ea8989b109306 ]
 
-In preparation for adding support for aux-bus, which will add a code
-path that may fail after the drm_bridge_add() call, change that to
-devm_drm_bridge_add() to simplify failure paths later.
+tipc_crypto_rekeying_sched() converts the rekeying interval, given in
+minutes, to milliseconds in 32 bits:
 
-Signed-off-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Tested-by: Chen-Yu Tsai <wenst@chromium.org>
-Reviewed-by: CK Hu <ck.hu@mediatek.com>
-Reviewed-by: Alexandre Mergnat <amergnat@baylibre.com>
-Link: https://patchwork.kernel.org/project/dri-devel/patch/20230725073234.55892-5-angelogioacchino.delregno@collabora.com/
-Signed-off-by: Chun-Kuang Hu <chunkuang.hu@kernel.org>
-Stable-dep-of: 3b6ff7b91e9a ("drm/mediatek: dp: Unregister child devices on probe failure")
+	delay = (now) ? 0 : tx->rekeying_intv * 60 * 1000;
+
+TIPC_NLA_NODE_REKEYING accepts any u32, so intervals of 71583 minutes
+and more wrap. An interval of 134217728 minutes gives a delay of 0. The
+TX rekeying work then requeues itself without delay, and while its new
+key waits for a peer to take it, each run goes straight back to the
+requeue: a kworker spins until the key is flushed or the interval is
+changed.
+
+Compute the delay in jiffies in 64 bits and cap it at MAX_JIFFY_OFFSET,
+the largest delay msecs_to_jiffies() returns.
+
+Fixes: 23700da29b83 ("tipc: add automatic rekeying for encryption key")
+Signed-off-by: Kyuwon Cho <kyuwoncho18@gmail.com>
+Reviewed-by: Tung Nguyen <tung.quang.nguyen@est.tech>
+Link: https://patch.msgid.link/179552107131.1345245.11261172891282782083@gmail.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/mediatek/mtk_dp.c | 5 +++--
+ net/tipc/crypto.c | 5 +++--
  1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/mediatek/mtk_dp.c b/drivers/gpu/drm/mediatek/mtk_dp.c
-index 15dcc4a0d19ea..73006dbf16309 100644
---- a/drivers/gpu/drm/mediatek/mtk_dp.c
-+++ b/drivers/gpu/drm/mediatek/mtk_dp.c
-@@ -2617,7 +2617,9 @@ static int mtk_dp_probe(struct platform_device *pdev)
- 		DRM_BRIDGE_OP_DETECT | DRM_BRIDGE_OP_EDID | DRM_BRIDGE_OP_HPD;
- 	mtk_dp->bridge.type = mtk_dp->data->bridge_type;
+diff --git a/net/tipc/crypto.c b/net/tipc/crypto.c
+index dc2239b2cf852..47beca5b75b36 100644
+--- a/net/tipc/crypto.c
++++ b/net/tipc/crypto.c
+@@ -2426,8 +2426,9 @@ void tipc_crypto_rekeying_sched(struct tipc_crypto *tx, bool changed,
+ 	}
  
--	drm_bridge_add(&mtk_dp->bridge);
-+	ret = devm_drm_bridge_add(dev, &mtk_dp->bridge);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "Failed to add bridge\n");
+ 	if (tx->rekeying_intv || now) {
+-		delay = (now) ? 0 : tx->rekeying_intv * 60 * 1000;
+-		queue_delayed_work(tx->wq, &tx->work, msecs_to_jiffies(delay));
++		delay = now ? 0 : min_t(u64, (u64)tx->rekeying_intv * 60 * HZ,
++					MAX_JIFFY_OFFSET);
++		queue_delayed_work(tx->wq, &tx->work, delay);
+ 	}
+ }
  
- 	mtk_dp->need_debounce = true;
- 	timer_setup(&mtk_dp->debounce_timer, mtk_dp_debounce_timer, 0);
-@@ -2672,7 +2674,6 @@ static int mtk_dp_remove(struct platform_device *pdev)
- 	pm_runtime_put(&pdev->dev);
- 	pm_runtime_disable(&pdev->dev);
- 	del_timer_sync(&mtk_dp->debounce_timer);
--	drm_bridge_remove(&mtk_dp->bridge);
- 	platform_device_unregister(mtk_dp->phy_dev);
- 	if (mtk_dp->audio_pdev)
- 		platform_device_unregister(mtk_dp->audio_pdev);
 -- 
 2.53.0
 
