@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917631;
-	b=FWywj7zAJi+eQaqoDngJnx10VjCYsW/f2c7lf/rcarLJdwghawwFZgIgqSpQObhEup1r
-	 tfM0NueTy4pviEpZzxTOGjo6BlHMdr3b3d1dWmah+znbUCZfXsGRUMVa5N2mfNczYWcBF
-	 EuwwhBuXmaEh09zlRH2xaEdCXVc5Po14D4TMDQFVs29R7dFGYzT6eP6vzBZZwAfF+aJk4
-	 jAKO4oEcufGa5xOrc9ftFx/UnTfQmnT+jEiLEVCpMQUZwF6+2O5ealQv3cuf6FAg+1GKN
-	 xqb5sjLBnuX6jt2uB2ZzuzedwX6d2IrrBI68vvaGfZLib7057n+tg+4tBU7I8BJnwAw==
+	t=1796917634;
+	b=c7mnsUGiURYtt01g2MMcEdY4OVY7gWl0JmbMxfZv/nZo9xAuM+9FVM/6xuD6/MJBTLvQ
+	 4KNQXcgTtWj4LpdNnoWQTwdp3PFHwhIPGJiYhISkwX66PoqdLEIbNlnRmiWoflFSMWUfC
+	 NgEWvlExOxAAV0km7EZL610jva5Q4ZxovkK94dp/vYbGRG078cloTefoMF5YMpRrhtWUA
+	 WRWzk0RE2koG3QTWVIvWav7WnX8QhTxONicT4YjpS3TXu1tOls8O7tlwjAyZ0AcbxHoHJ
+	 aw+SS8qsFcFndxdDkQNoAMWd95LHKJmBmE22MIBnWP4jZBOuZuIXW3jH6yMxGnn+xrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917631;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917634;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=zT6e8/1EKu7hAQwu9kDdZIk4wIk546k4WeawbEv/5mQ=;
-	b=4/mII4KUWyIn/O85uv7scBnoKOjqHJSiq2nYeT+67m/t11jvWx4+EfwyZYcEZdsTQ3It
-	 WvCAcU5UM+bWQoj6EYW5P//QYqTlvYAvWhhfEcG9BQjAhu9t3p6Vw/+qM/HA1LV3EXDV2
-	 Odp/2QANDzTeZBq0bm2mF2CgWOAuuzBFOKGeF+M1m32FzQWBcpTEkITWZBzQr6IL+GTgN
-	 bysziMaH4nPP53KlodOSGxCnhY2IRL6Y1RR0pkDaE9Rf9hLfWkSsfOyBsgJvr7qjZnIBb
-	 8zqeWRWzbakEnsREgdx4yF6iAI2ATzOn55/8C22ilYLA8Ba+NWds3PPI9EnfFfXaRwA==
+	bh=AkSInwEtNJ9UDBSiHrFZYg2bqcx6car5QZjrztTxCJw=;
+	b=1cG0omSM8FNzp3KLLY7YnDdof+SxA0ZCkgC5WVcNbvJyPOGvd8GPARYzgZIYJPaeK9fU
+	 FIT4+B59rBcC4ApYjLI1cGgjI+1esW7/otwYktd9J3ylcoTvhF1U5STfNr3xDqzkKxeTF
+	 U7YPqjiFsGDC7todoUte/k/1R4YcbEvEp7mhsiWN7XAxopoAsl1SuCYo2clGSgvMmXY+N
+	 Z7XVTWUCl7QDiszEFXrf+lk2+MArJ/1PlZSt2CULcOgjPLmgG2tjMx5hjNPjxW9oebJVw
+	 l9woxd4Mr4QzTqf44FceTyXht2UqcGiH4Mxf0b+BunwxJDnlQOD1dyDr83cpY/518Xg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XFqlbvVc;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MRB0mlPB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32D23606A31A;
-	Thu, 10 Dec 2026 15:47:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53920606A33B;
+	Thu, 10 Dec 2026 15:47:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XFqlbvVc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 807631F00A07;
-	Thu, 10 Dec 2026 15:47:10 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MRB0mlPB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6527B1F00A1F;
+	Thu, 10 Dec 2026 15:47:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917631;
-	bh=zT6e8/1EKu7hAQwu9kDdZIk4wIk546k4WeawbEv/5mQ=;
+	s=korg; t=1796917633;
+	bh=AkSInwEtNJ9UDBSiHrFZYg2bqcx6car5QZjrztTxCJw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XFqlbvVcPlF2IlpK8+3t16bdymaY+5DUNcw+JyV77/q6Es72saf57XZlNYwH06Hf2
-	 YcTjgobIBBLt0i6B+vyiL0EkS3qlXpIvSFg/uzsUa26sT96QPaF0gWIiakAwoWXPAM
-	 cYLe+t+h0ZCRh9vIOFWJexsBc+77+Xo2VbdePd7Y=
+	b=MRB0mlPBki84lfKXFV+oBAZIlcnB4WBv07MtV7MCcRw3nuSgJE1raOzxOX2PliL73
+	 SQes3RiCp/s6kgKb3A48oC1VyuZk0egQNF+4lEe1bNtBJdllse6gavuidwmM4P6tTS
+	 dTjMkNpquebeD/oW/T7yUd/HxsGnpqz+fL545oXk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Gregory Price (Meta)" <gourry@gourry.net>,
-	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
-	Zi Yan <ziy@nvidia.com>,
+	Tariq Toukan <tariqt@nvidia.com>,
+	Gal Pressman <gal@nvidia.com>,
+	Cosmin Ratiu <cratiu@nvidia.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 271/443] mm/mmzone: read each zoneref slot once when filtering by nodemask
-Date: Thu, 10 Dec 2026 14:37:54 +0100
-Message-ID: <20261210134027.318195989@linuxfoundation.org>
+Subject: [PATCH 6.1 298/443] net/mlx5e: SHAMPO: Do not merge packets with different kTLS RX state
+Date: Thu, 10 Dec 2026 14:38:21 +0100
+Message-ID: <20261210134028.029255337@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -69,85 +70,92 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Gregory Price (Meta) <gourry@gourry.net>
+From: Tariq Toukan <tariqt@nvidia.com>
 
-[ Upstream commit e55119ab611a0e47595db7e1d2ac1e69f7a73ff0 ]
+[ Upstream commit e421df3c838692c0c3503768ec3c9183f6df77aa ]
 
-__next_zones_zonelist() tests a slot's zone for NULL, then reads the
-slot again to look up the zone's node. Offlining a zone's last block
-rebuilds the zonelists in place, so the second read can return the
-terminator:
+HW-GRO (SHAMPO) sessions are not terminated by HW when the kTLS RX
+offload indication in the CQE changes. The driver applies the offload
+metadata of the first packet in the session only, so ciphertext and
+plaintext can end up in the same skb under a single skb->decrypted
+indication, and resync requests carried by non-first packets are lost.
 
-  CPU 0                             CPU 1
-  __next_zones_zonelist(nodemask)
-    zonelist_zone(slot 1) = NORMAL
-                                    offline_pages()
-                                      build_all_zonelists()
-                                        [MOVABLE, NORMAL, NULL]
-                                        -> [NORMAL, NULL]
-    zref_in_nodemask(slot 1)
-      zone_to_nid(NULL)
+Do not merge a CQE whose decryption state differs from skb->decrypted,
+which the first packet of the session sets. Never merge a CQE that
+carries a resync request or a TLS error, so that each of them starts a
+session and is handled.
 
-Current GCC and clang merge the two reads, but nothing requires it.
-With mm/mmzone.o built with -fno-inline -fno-ipa-sra, holding a
-nodemask allocation between the reads while the node's last movable
-block goes offline oopses every time:
+The failure was reproduced on ConnectX-7 with HW GRO and kTLS RX offload
+on and 0.3% loss added by netem on the sender's egress: TlsDecryptError
+increased and the receiving sockets failed with EBADMSG. With this
+patch, TlsDecryptError stays 0.
 
-  BUG: kernel NULL pointer dereference, address: 0000000000000060
-  RIP: 0010:zone_to_nid+0x0/0x10
-  Call Trace:
-   zref_in_nodemask+0x9/0x20
-   __next_zones_zonelist+0x23/0x70
-   prepare_alloc_pages.constprop.0+0x16c/0x190
-   __alloc_frozen_pages_noprof+0xaf/0x330
-
-Read the slot once and test that zone. A NULL zone still ends the walk.
-To achieve that, rename zref_in_nodemask() to zone_in_nodemask() and
-pass a zone instead of zoneref pointer.
-
-Fixes: 11cd8638c37f ("mm, page_alloc: remove stop_machine from build_all_zonelists")
-Cc: stable@vger.kernel.org
-Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
-Reviewed-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
-Link: https://patch.msgid.link/20261101021340.2251928-8-gourry@gourry.net
-Reviewed-by: Zi Yan <ziy@nvidia.com>
-Signed-off-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
-[ sashal: Dropped const from the zone and nodes parameters of the renamed zone_in_nodemask() helper, because this tree's zone_to_nid() and __next_zones_zonelist() take non-const pointers. ]
+Fixes: 92552d3abd32 ("net/mlx5e: HW_GRO cqe handler implementation")
+Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
+Reviewed-by: Gal Pressman <gal@nvidia.com>
+Reviewed-by: Cosmin Ratiu <cratiu@nvidia.com>
+Link: https://patch.msgid.link/20261118144042.1916204-1-tariqt@nvidia.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+[ sashal: Adapted the merge check to the older condition by calling the kTLS helper directly in en_rx.c, dropping the PSP wrapper hunk, and using skb->decrypted instead of skb_is_decrypted(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- mm/mmzone.c | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ .../mellanox/mlx5/core/en_accel/ktls_txrx.h   | 21 +++++++++++++++++++
+ .../net/ethernet/mellanox/mlx5/core/en_rx.c   |  3 ++-
+ 2 files changed, 23 insertions(+), 1 deletion(-)
 
-diff --git a/mm/mmzone.c b/mm/mmzone.c
-index 9e268ee0a34db..34a1d89486752 100644
---- a/mm/mmzone.c
-+++ b/mm/mmzone.c
-@@ -43,12 +43,13 @@ struct zone *next_zone(struct zone *zone)
- 	return zone;
- }
- 
--static inline int zref_in_nodemask(struct zoneref *zref, nodemask_t *nodes)
-+/* A NULL zone terminates the zonelist, so it ends the search. */
-+static inline bool zone_in_nodemask(struct zone *zone, nodemask_t *nodes)
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_txrx.h b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_txrx.h
+index 2dd78dd4ad65b..530967b3c13a3 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_txrx.h
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_txrx.h
+@@ -60,6 +60,21 @@ mlx5e_ktls_handle_tx_wqe(struct mlx5_wqe_ctrl_seg *cseg,
  {
- #ifdef CONFIG_NUMA
--	return node_isset(zonelist_node_idx(zref), *nodes);
-+	return !zone || node_isset(zone_to_nid(zone), *nodes);
- #else
--	return 1;
-+	return true;
- #endif /* CONFIG_NUMA */
+ 	cseg->tis_tir_num = cpu_to_be32(state->tls_tisn << 8);
  }
++
++/* The first CQE of a HW-GRO session sets skb->decrypted. A resync request or
++ * a TLS error is handled on the first CQE only, so it starts a new session.
++ */
++static inline bool
++mlx5e_ktls_shampo_can_merge(struct sk_buff *skb, struct mlx5_cqe64 *cqe)
++{
++	u8 tls_offload = get_cqe_tls_offload(cqe);
++
++	if (unlikely(tls_offload > CQE_TLS_OFFLOAD_DECRYPTED))
++		return false;
++
++	return (tls_offload == CQE_TLS_OFFLOAD_DECRYPTED) ==
++	       skb->decrypted;
++}
+ #else
+ static inline bool
+ mlx5e_ktls_tx_try_handle_resync_dump_comp(struct mlx5e_txqsq *sq,
+@@ -93,6 +108,12 @@ static inline void mlx5e_ktls_handle_rx_skb(struct mlx5e_rq *rq,
+ 					    u32 *cqe_bcnt)
+ {
+ }
++
++static inline bool
++mlx5e_ktls_shampo_can_merge(struct sk_buff *skb, struct mlx5_cqe64 *cqe)
++{
++	return true;
++}
+ #endif /* CONFIG_MLX5_EN_TLS */
  
-@@ -66,7 +67,7 @@ struct zoneref *__next_zones_zonelist(struct zoneref *z,
- 			z++;
- 	else
- 		while (zonelist_zone_idx(z) > highest_zoneidx ||
--				(zonelist_zone(z) && !zref_in_nodemask(z, nodes)))
-+		       !zone_in_nodemask(zonelist_zone(z), nodes))
- 			z++;
+ #endif /* __MLX5E_TLS_TXRX_H__ */
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
+index 346db86c59483..62ee74de76b33 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
+@@ -2113,7 +2113,8 @@ static void mlx5e_handle_rx_cqe_mpwrq_shampo(struct mlx5e_rq *rq, struct mlx5_cq
  
- 	return z;
+ 	stats->gro_match_packets += match;
+ 
+-	if (*skb && (!match || !(mlx5e_hw_gro_skb_has_enough_space(*skb, data_bcnt)))) {
++	if (*skb && (!match || !(mlx5e_hw_gro_skb_has_enough_space(*skb, data_bcnt) &&
++				 mlx5e_ktls_shampo_can_merge(*skb, cqe)))) {
+ 		match = false;
+ 		mlx5e_shampo_flush_skb(rq, cqe, match);
+ 	}
 -- 
 2.53.0
 
