@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910884;
-	b=fay6mrpmvynIOlWI9OYUpXxkUH1spuXLrv+rrmLHNZ/h8M5myHOMtjYofDWrEx0P6H+c
-	 YCW5R2TfSmDjJHvwaV3VH7Wh3S0ZPDzBSvPVntEGZuGpj1Kmt7Qo8N+nX9HIGzsefKY4/
-	 gDU6+++iKVv4IWM4Zxf/1J0X9VnjRehO6ge3l9cT0DD0UWhm/xVlZxFURxxw4VK6cTZVl
-	 caOVEg77Ah36orzdFXDq3CbXHyorBwr+ZTm9xFXlVJs6FREjrHLo2EkUp14nxrAa5HBG0
-	 DuRRwu3fnfonf8jLjCbxOnsgEZJj79F2n4yx6knHwAU47/lxeJ5b+PydrA+yDQLGOZg==
+	t=1796910887;
+	b=nYm0rgDCUmPYerqsvTbbpj1fJDnv2bovQXwXn9ZcgsydmwzIzZkSfmAiWNlBBM4YR8F7
+	 deAP6te/NpxOrdG1tgJpxSOXr+HQDb9DUZ56SossPJcX4uFLNgTF0ngLGCFDL8eWJWrgk
+	 YVon9fMXDh5c08b9D4KITkPK7clAiXUdwFeJNkaSf6eN+/eVhnP2QfxBVy2QkJP6Buy55
+	 nRzLvEnMm8zoYlAKzvlSz1gIcP2KLoDqpaXJu4KRs1STfQyM3ai4lY9fXcUKROkg1H4t4
+	 oAHM4Lv6Q/egGQOvsvjD0Zqg2yvmPXpSGYuVPlXv2CwV//FyB18Vwlqv1Ad9OA4iGHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910884;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910887;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=LULsFTXXZmsYv5sylgsrKjb/G9+jTy11q+3wj8HoxmY=;
-	b=MFW48/IW4kWJ9osuQIdwkmYBAMr60pScXCsB/ULjU56oB2AQSVemg1M/l4lldoy9Pk04
-	 zj1jmqLcH5PqL70vusIvcN3ktgfGEFNuYRpADmumMnSAg5dpOj9D6y92AhaEsil2s+tSa
-	 Ty4r74WRDsYPJm5yKl2ZkvXKgG0reNqZzLsZSCnSQfBPW8/ftw9JcaFsav1lrYVxjfp1G
-	 QAwIMlXI5fc70gu7wW/f4FXJjCKOTFMDy7lpXKBnjuPzJ3cOE1Th6/lN/e/g12iMhZbfE
-	 UZHQvqivSQK++lJIKq93Wj0m/nBtYgyDSMEO6EwvCpx9CK9IwVRAKdUmjzJGycUiB2w==
+	bh=wDnQXk/QI89c2NInxI4vCrYPOkcjNlFFupf1nfglJ4s=;
+	b=QD6xp+bRQT2ErqeNHbEOrod1jmSuvPzFP+volEL9bizo3lCCu/HWWXbP4qgr+X4SN2At
+	 CbVIZA+3Ir2lD0FeI0SCBiRAddsEnacZdZLtIMBlWfPnAKE4u3V3/BJcKJWUyfuhrHAL3
+	 ASPNJSQO2mYD3AFqCS7AZcDnkMhjep4OLiKV5Ux+eCpimPxXY/yehUG51zGd/8mlC1Cfr
+	 E/xD8JC9T57Hkch/kFxmGPd0Lik0HV641vMt3ZhLk1n66hhB/8to4zpu1Lugqzx/phYv6
+	 3gXq8fPUiwq4ZRQsietuYZpMKam8jl6vwqDCRbJ1yM003ylgtihsbArtSH8SWc2UMNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=t95V39Ol;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KHxSZyef;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE88D606A325;
-	Thu, 10 Dec 2026 13:54:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 977F6606A329;
+	Thu, 10 Dec 2026 13:54:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=t95V39Ol
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E29A1F0092B;
-	Thu, 10 Dec 2026 13:54:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KHxSZyef
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E859F1F0092B;
+	Thu, 10 Dec 2026 13:54:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910884;
-	bh=LULsFTXXZmsYv5sylgsrKjb/G9+jTy11q+3wj8HoxmY=;
+	s=korg; t=1796910887;
+	bh=wDnQXk/QI89c2NInxI4vCrYPOkcjNlFFupf1nfglJ4s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=t95V39OlW1zdeLzysoQAtBn2U4wwcUOg2IpcYkPhBw35z71phX3FdaGa1nhwfYzB3
-	 b3KMDFgaV99G7jLsrOiAfvGwB4tBTD6qctbjwIKqwtavfvOlcBY6OlzHZv2hlEVXKq
-	 V3ZzZr+rHU3WzXEmiGG7gr/6rKTz4DW3HxLUKiwI=
+	b=KHxSZyefeZL5PWmqzemmgofkQ64hvH0My3CSciM8IlE2uanuiEvjxaMxRboBSDhmF
+	 V+AhCyGqgbKM8DFhMmiLNP8djbQ2T2opQbNFaQpTYiSyM+7kAFGT4ClSKYSxOEXHn2
+	 808ijL/x74gjbEDH+oN968ut7J2oxeeW+bAlLY3Q=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Andrew Stellman <astellman@stellman-greene.com>,
-	Keith Busch <kbusch@kernel.org>,
+	Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 270/509] nvme-fc: initialize result on transport failure
-Date: Thu, 10 Dec 2026 14:36:57 +0100
-Message-ID: <20261210134030.514871520@linuxfoundation.org>
+Subject: [PATCH 7.3 271/509] ASoC: dt-bindings: qcom,sm8250: add arduino,monza-sndcard compatible
+Date: Thu, 10 Dec 2026 14:36:58 +0100
+Message-ID: <20261210134030.541016032@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -68,42 +68,41 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Andrew Stellman <astellman@stellman-greene.com>
+From: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
 
-[ Upstream commit d6beb0073327394bce5777bcb6c7583f9e91714c ]
+[ Upstream commit bace70c91d6c6015036c574841bc569a13861fcc ]
 
-nvme_fc_fcpio_done() declares result without an initializer. When a
-command is aborted, it jumps to done without setting result and passes
-it to nvme_try_complete_req(). For a passthrough command, the ioctl
-then copies that uninitialized value to user space along with the host
-aborted status.
+Arduino VENTUNO Q (Monza) uses a board-specific MAX98091 analog audio
+topology that should not be tied to the generic "qcom,qcs8275-sndcard"
+compatible shared by other QCS8275 boards such as Monaco EVK.
 
-Initialize result to zero.
+Add "arduino,monza-sndcard" with "qcom,qcs8275-sndcard" as fallback so
+the Monza sound card can match its own board configuration while keeping
+forward and backward Device Tree compatibility.
 
-Found with Quality Playbook
-(https://github.com/andrewstellman/quality-playbook).
-
-Fixes: 27fa9bc54541 ("nvme: split nvme status from block req->errors")
-Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
-Signed-off-by: Keith Busch <kbusch@kernel.org>
+Fixes: 4ba2678ad03e ("ASoC: qcom: sc8280xp: add monaco/monza controls for qcs8275")
+Signed-off-by: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+Link: https://patch.msgid.link/20261130012014.181326-2-gianfranco.mariotti94@gmail.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/nvme/host/fc.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ Documentation/devicetree/bindings/sound/qcom,sm8250.yaml | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/nvme/host/fc.c b/drivers/nvme/host/fc.c
-index 3a4030bcfab7d..b96c369ac0ccd 100644
---- a/drivers/nvme/host/fc.c
-+++ b/drivers/nvme/host/fc.c
-@@ -1903,7 +1903,7 @@ nvme_fc_fcpio_done(struct nvmefc_fcp_req *req)
- 	struct nvme_completion *cqe = &op->rsp_iu.cqe;
- 	struct nvme_command *sqe = &op->cmd_iu.sqe;
- 	__le16 status = cpu_to_le16(NVME_SC_SUCCESS << 1);
--	union nvme_result result;
-+	union nvme_result result = {};
- 	bool terminate_assoc = true;
- 	int opstate;
- 
+diff --git a/Documentation/devicetree/bindings/sound/qcom,sm8250.yaml b/Documentation/devicetree/bindings/sound/qcom,sm8250.yaml
+index 1536fcd96d687..54168ef67d4b2 100644
+--- a/Documentation/devicetree/bindings/sound/qcom,sm8250.yaml
++++ b/Documentation/devicetree/bindings/sound/qcom,sm8250.yaml
+@@ -16,6 +16,9 @@ description:
+ properties:
+   compatible:
+     oneOf:
++      - items:
++          - const: arduino,monza-sndcard
++          - const: qcom,qcs8275-sndcard
+       - items:
+           - enum:
+               - lenovo,yoga-c630-sndcard
 -- 
 2.53.0
 
