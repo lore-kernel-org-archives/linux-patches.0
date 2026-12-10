@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910818;
-	b=nw01k7LrUiWSQubtFmUrhtMgmJdB8hxbHrI8ZDzPn7iCsJ5fIgDOOh3irwyHwA/YFjFc
-	 d+Xmue1mX50jcjsuw+e+yML5JOGEz7XXTe6ZFblyJBhjlZK3K0k2cOUTuV2wG1dySKcpt
-	 qgdXs2OFZQWJSGeNSlsqZFBs4Xy+ntMajPkPzSJmku45EcDW3sGQN2tdI00073KU73bnO
-	 wHAbqpdNSY7erXa7gktrEZuTn7ojR7XX0Mlr+FZP+DY4cwNxlxHlhyc1woQT+Ted7qffU
-	 7cBh4tcR+s/OIcv9vKSQ+RQ8XhJ0zoKQgiAalbfbnj7bPwVwRE7jyloB1rp99XwH7Ww==
+	t=1796910820;
+	b=oJINlpd6ofsJSCRQ2g5mSCgLLC3LxK3OpKnzowKvVqPurkvRVIC4ZkW0dMD6J3EEZctB
+	 I2cqh3XGAxKAztvyHC7GflZ2JJ3gHEMTu5hbegkC505FIb0RPKQnWUw28Fi+cXP+ScqPX
+	 dCYMYTdtzFOD91xdoJSD8T4s5NC4x777ri1JI+cP5VndqmwkiXX6WsvD7F0FWdx744hW3
+	 5BESe3In91EYMU4xHdyinjJhwS6Wmk3AeY64Lg2k/NDrivYzTuzw+tgaMucHAXvw3kfP2
+	 Lp2ZMNByh5WPZSA6SJlB53APDvXkNq/UoPPaG9V2+xwwwVAYZuDqqV6ILrSS7InOKBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910818;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910820;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=AK9SkZi6d/Ig/668+ZJAof0DBSefVg3JpYJbpb4wGHs=;
-	b=cl9XbNBoBayKQuXbCdRK8L/Ke1womWNJkmPmQEJYsTvk17PZ9PAQpA058F1B7bsp8Eda
-	 NC9jIaP4EGlp6K06TNnQA0PywxfgmWWEo34Xv8B7B4gs6u7cUdOSm4x1nD/xHxYHLBpyT
-	 wslU1OvJELKB54mJWK2JYvfMhGK9W7hVQR8q+of/rmEl72IQXoA4bBpLFfBWb8MPlclmX
-	 60TOG8QmNFtNILqbVdWgH51OnbiKxYCsd75y90cCgLwM1AHzQW1R6H11JLYvPdUFeUdgW
-	 dIY7+nxelPw4c5NhZArVQf3WOosJsNYwn9okB1lLDZucCeEzzpSb5tK695diP0+pENw==
+	bh=G9ggoeHsTqrZb6OdCU+jyQeqQmOZZnrAG0SkHj7jEcs=;
+	b=0tk5iLpeoU4X8RqxgJmPIdKDXVLu44ZyRL3hoFb+ZRl3itj3u7gxghEF3jJDcu0d0Hp3
+	 4BGELuevGIP0+ppbqpY53wgdXCJql9sgergxI8/WFQ2ITxv5lumGTIpNOE6KeMmB1YkNP
+	 vpJIzvgn+7geyWt0B4jsFiTvxR3kNRnckYC5iaQ4xrRJlB0jRS901/9DCvMUwE6+Denom
+	 HPuZVcFTReypSqag3OA2BbYfSfCzUO9yAUkgD4jdDGnEPVBOskem9J+jSTCjpul93Z0r8
+	 GT5GdTU4eq6m4O+BAcoRvXYR3pB6+CbuvTRIJBiPyqpoAyGM0TfhweMp1xeNZ0D1hEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mgLTe5FZ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xh7F3cy5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9200606A31A;
-	Thu, 10 Dec 2026 13:53:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D08A606A329;
+	Thu, 10 Dec 2026 13:53:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mgLTe5FZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0448B1F0092B;
-	Thu, 10 Dec 2026 13:53:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xh7F3cy5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D06551F0092B;
+	Thu, 10 Dec 2026 13:53:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910817;
-	bh=AK9SkZi6d/Ig/668+ZJAof0DBSefVg3JpYJbpb4wGHs=;
+	s=korg; t=1796910820;
+	bh=G9ggoeHsTqrZb6OdCU+jyQeqQmOZZnrAG0SkHj7jEcs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mgLTe5FZZF3x2hE9/+Qdh5zOL4VQKfKUZimcU/WxuF9FPDkAxUpoB25pkAnWxbHbf
-	 t7ke3yiIkZi8IZ0OZ7gWQbNdgxlUZ2Wo7HNhijQSRnExa3/YQUGIxhyP/WcNbTNBML
-	 /nqwIwPBzVCYBN8IpFWTBrU6Z6cE9cXD9RcrCxeU=
+	b=xh7F3cy54fZdbWdJ6rgo3Fpip2KiVWWdpXSNTT7CgUa3CVye66QHAkXMSZ+6FG6xu
+	 LrOZop7hpcz6R/9T8z3up4qYEtZodfdtVebQBZUxPwXfCVkNoc2wsyVAE3tlGhDS0s
+	 8rmV9K9tXKvE234L+ae9Hagy0rJhEa6iOTDwwUdg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jakub Kicinski <kuba@kernel.org>,
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
-	Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Kyuwon Cho <kyuwoncho18@gmail.com>,
+	Tung Nguyen <tung.quang.nguyen@est.tech>,
 	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 240/509] ice: dont unintentionally switch to symmetric RSS hash
-Date: Thu, 10 Dec 2026 14:36:27 +0100
-Message-ID: <20261210134029.734135136@linuxfoundation.org>
+Subject: [PATCH 7.3 249/509] tipc: compute the rekeying delay without wrapping
+Date: Thu, 10 Dec 2026 14:36:36 +0100
+Message-ID: <20261210134029.970873182@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -70,61 +69,51 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jakub Kicinski <kuba@kernel.org>
+From: Kyuwon Cho <kyuwoncho18@gmail.com>
 
-[ Upstream commit c559bc39238aa13b0722faf22518da862918cc2d ]
+[ Upstream commit e2fb9368a41662bc54624f9be87ea8989b109306 ]
 
-RXH_XFRM_NO_CHANGE is 0xff, ice looks at this field to check if
-RXH_XFRM_SYM_XOR bit is set, without first checking for the
-special NO_CHANGE value.
+tipc_crypto_rekeying_sched() converts the rekeying interval, given in
+minutes, to milliseconds in 32 bits:
 
-This causes any ethtool -X invocation without explicitly
-specifying input_xfrm to enable symmetric-hashing.
-NIPA HW tests catch this, and we have been carrying
-this fix in NIPA test branches for months.
+	delay = (now) ? 0 : tx->rekeying_intv * 60 * 1000;
 
-Fixes: 0dd415d15505 ("net: ethtool: add a NO_CHANGE uAPI for new RXFH's input_xfrm")
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-Acked-by: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
-Link: https://patch.msgid.link/20261123205600.1794292-2-kuba@kernel.org
-Acked-by: Tony Nguyen <anthony.l.nguyen@intel.com>
+TIPC_NLA_NODE_REKEYING accepts any u32, so intervals of 71583 minutes
+and more wrap. An interval of 134217728 minutes gives a delay of 0. The
+TX rekeying work then requeues itself without delay, and while its new
+key waits for a peer to take it, each run goes straight back to the
+requeue: a kworker spins until the key is flushed or the interval is
+changed.
+
+Compute the delay in jiffies in 64 bits and cap it at MAX_JIFFY_OFFSET,
+the largest delay msecs_to_jiffies() returns.
+
+Fixes: 23700da29b83 ("tipc: add automatic rekeying for encryption key")
+Signed-off-by: Kyuwon Cho <kyuwoncho18@gmail.com>
+Reviewed-by: Tung Nguyen <tung.quang.nguyen@est.tech>
+Link: https://patch.msgid.link/179552107131.1345245.11261172891282782083@gmail.com
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/intel/ice/ice_ethtool.c | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ net/tipc/crypto.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/ethernet/intel/ice/ice_ethtool.c b/drivers/net/ethernet/intel/ice/ice_ethtool.c
-index bf9a821c543b7..b74e08edbb896 100644
---- a/drivers/net/ethernet/intel/ice/ice_ethtool.c
-+++ b/drivers/net/ethernet/intel/ice/ice_ethtool.c
-@@ -3684,10 +3684,10 @@ ice_set_rxfh(struct net_device *netdev, struct ethtool_rxfh_param *rxfh,
- 	     struct netlink_ext_ack *extack)
- {
- 	struct ice_netdev_priv *np = netdev_priv(netdev);
--	u8 hfunc = ICE_AQ_VSI_Q_OPT_RSS_HASH_TPLZ;
- 	struct ice_vsi *vsi = np->vsi;
- 	struct ice_pf *pf = vsi->back;
- 	struct device *dev;
-+	u8 hfunc;
- 	int err;
- 
- 	dev = ice_pf_to_dev(pf);
-@@ -3706,9 +3706,12 @@ ice_set_rxfh(struct net_device *netdev, struct ethtool_rxfh_param *rxfh,
- 		return -EOPNOTSUPP;
+diff --git a/net/tipc/crypto.c b/net/tipc/crypto.c
+index 4409bdb70fe98..ef08524ce2ca4 100644
+--- a/net/tipc/crypto.c
++++ b/net/tipc/crypto.c
+@@ -2417,8 +2417,9 @@ void tipc_crypto_rekeying_sched(struct tipc_crypto *tx, bool changed,
  	}
  
--	/* Update the VSI's hash function */
--	if (rxfh->input_xfrm & RXH_XFRM_SYM_XOR)
-+	if (rxfh->input_xfrm == RXH_XFRM_NO_CHANGE)
-+		hfunc = vsi->rss_hfunc;
-+	else if (rxfh->input_xfrm & RXH_XFRM_SYM_XOR)
- 		hfunc = ICE_AQ_VSI_Q_OPT_RSS_HASH_SYM_TPLZ;
-+	else /* input_xfrm == 0; core rejects any other value */
-+		hfunc = ICE_AQ_VSI_Q_OPT_RSS_HASH_TPLZ;
+ 	if (tx->rekeying_intv || now) {
+-		delay = (now) ? 0 : tx->rekeying_intv * 60 * 1000;
+-		queue_delayed_work(tx->wq, &tx->work, msecs_to_jiffies(delay));
++		delay = now ? 0 : min_t(u64, (u64)tx->rekeying_intv * 60 * HZ,
++					MAX_JIFFY_OFFSET);
++		queue_delayed_work(tx->wq, &tx->work, delay);
+ 	}
+ }
  
- 	err = ice_set_rss_hfunc(vsi, hfunc);
- 	if (err)
 -- 
 2.53.0
 
