@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910845;
-	b=azLjtb273XVOVez99jRvkqcgROF09EgCskerrZE8I7pWtdc0BdRZmnFowCyn85OnNfc5
-	 7ciGhAr9OfXb/TW8W75DUHAIfl5aqdDmaNuifQocIHWvCf8d14OFovXO3cv7i3f0NvhQK
-	 5PjNZEHzr6NoiO//0jt6SymXU8rB4Yye8EZSrEB95erwC16gdf1AQOl4oGLHPNNAUR7KN
-	 HaE3DQxKDYQPF2Ofino7r5V+NO2U5K7tQBwMEJPkU9JJ2xGhJ4CIx48ncxgNn4qjU/G+3
-	 TNTTh1JFCYPHibD274K9y9ARzmELImchVf2kWRC4NS52NEHyELxcr3AvyQkIXMrIFmg==
+	t=1796910848;
+	b=1+EFVaQth1WfcM0YQLesyP4k4cI3kYKH/Smsb9Q81dZlg6HZfCnBX7Wifj/0NJS8xJ11
+	 8WTqIyakjPPtI/YFD7rd3aW7zIXBc7dRvD+4C5xkmAsMEK3qQfxpimeATvZWbBLLa2HkK
+	 pqdrfr6FMBvXVxnqsj64CR+UL8shBptwrqFf4r6PRfmYxY63ohv4aXNKUY00DbX1+WAln
+	 Ce6qK38xggp5sVelwbfOkB3l2+upEc7I3JICc/njVXit4wH5kGAMneM1CvWofo3PclArT
+	 YLdLdgp27MJ0U9ztJlEiTwjVW2U9wZLeOUMljHTiTjW7Q55NcIcLD6yhdTnNpJOwUzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910845;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910848;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=PT9PcyaMDmZO/miUnOrEh6kUEoQt9rpPjg8hfTzjT3c=;
-	b=Mg2sn5UWmLOAcRcVyhevEBu32O4qNs2cmz2EXsFYn+GOmYJy+HFZULcPkSRAiVpeBceD
-	 0kASpBs7HmFnHgfoZHi0zwok/T8hPXUlOW6z4woswDekDloUIVcgdte3JdfO30DxZ13lV
-	 SFYLyi/Tli4z+5JZshtP/eN9JIpbVMpXKnSRmZE62Ecvq00STicxKweBaJZAC4XX1SkbW
-	 K03kO/9aVh4YW8PpMKmTh9miu3FvHcCNPz448jVR+yvm309YiKg7zJOaMstMuqK5Ts9ou
-	 F2mWolHUdJ4i0UWZ5665WaESFJ/0tw820dv+WMNrGMOsB250NyFRc5u8x8qokAF0aSQ==
+	bh=S1Bi+KxHUxSUAeMMJoeI32fFELMuzQMoR+NbXI97ido=;
+	b=DJ63kNwraAiVcxSbUimiYCFyW0t3ZjG6R5S1x9KtByQI0X2I3QS+MRHyqqdPd3G5gikh
+	 JJgtVwGcQE5DXepwVg4HutG8CWsepvoJO/nvlyNr2pNJpG7ZAwFdxq9R0PUAvXajwX0ob
+	 TReyoKL0XEtjH9nsZRE7FMmmUSdOrKx2SKI8h+L732gEzd9s6OWez4lFhqV3Aq6Y6/Y0g
+	 iyu9pdVQxU5yzwoNykOPTL0wDWmJvi1DEDr//v5HUX2x3a0Sl6cSRSksVEt/cooVCCkCB
+	 g5xV6uek5/JdOwmpPYEKVPvpjDVpljV9alaAyqhC5IYcKBO0CYDc71dyGV52EV2TjSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=L4x05zAU;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0sZebjBv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDDC5606A325;
-	Thu, 10 Dec 2026 13:54:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5914F606A687;
+	Thu, 10 Dec 2026 13:54:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=L4x05zAU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5AFF1F00A04;
-	Thu, 10 Dec 2026 13:54:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0sZebjBv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B01201F00936;
+	Thu, 10 Dec 2026 13:54:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910845;
-	bh=PT9PcyaMDmZO/miUnOrEh6kUEoQt9rpPjg8hfTzjT3c=;
+	s=korg; t=1796910848;
+	bh=S1Bi+KxHUxSUAeMMJoeI32fFELMuzQMoR+NbXI97ido=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=L4x05zAUR1Fnx+qleC9tzSapgag2fZNk5du+8Da0i5SzJ9d87TD2tikKp7uzjS6Rr
-	 3fsgvbq9B9Sr4X2rt1BSCGpi6fxY5HJIvmJzLJEdrldXvrinN96Wf75IVE/iquftlA
-	 Q3oarl04qnlpF2W0pJD8cqRpHPIuJBNaDIFN4zpY=
+	b=0sZebjBvCg5TxhWyuCEd9r8+Zl4daRUb3auFSBuswIj9cI+HhuZHtovUvv3Wi+/JE
+	 wPljjb+K2B4qOD+ExXhr+BkWneztiVaa6Bt+4aJCr2FM5DFgUPi/HEEE7w9elCmXRX
+	 DQ79yXBICF8BOgZOPWwTG4zsP9fVxSWGjLD37JZE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jamal Hadi Salim <jhs@mojatatu.com>,
-	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	Tony Nguyen <anthony.l.nguyen@intel.com>,
 	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 258/509] net/sched: fq_pie: clear memory_usage and flow backlog in fq_pie_reset()
-Date: Thu, 10 Dec 2026 14:36:45 +0100
-Message-ID: <20261210134030.209894260@linuxfoundation.org>
+Subject: [PATCH 7.3 241/509] iavf: dont unintentionally switch to symmetric RSS hash
+Date: Thu, 10 Dec 2026 14:36:28 +0100
+Message-ID: <20261210134029.759125608@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -69,54 +70,47 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Eric Dumazet <edumazet@kernel.org>
+From: Jakub Kicinski <kuba@kernel.org>
 
-[ Upstream commit 911e929f07d35d4ec1727256c6b8b5ddeaf74a86 ]
+[ Upstream commit 16ba42d2265d2f26ad0402009cd1a63969278fee ]
 
-fq_pie_reset() frees all queued packets but does not update
-q->memory_usage, which is only decremented in fq_pie_qdisc_dequeue().
+RXH_XFRM_NO_CHANGE is 0xff, iavf looks at this field to check if
+RXH_XFRM_SYM_XOR bit is set, without first checking for the
+special NO_CHANGE value.
 
-After each reset of a non-empty qdisc (dev_deactivate(), parent purge),
-the memory_usage reported in tc statistics is too high, and once it
-exceeds memory_limit the overmemory counter is incremented for every
-enqueued packet.
+This causes any ethtool -X invocation without explicitly
+specifying input_xfrm to try to enable symmetric-hashing.
+On VFs without input_xfrm support, NO_CHANGE would have
+returned -EOPNOTSUPP.
 
-Clear q->memory_usage like fq_codel_reset() does.
+NIPA HW tests would catch this but there's no runner testing iavf.
+iavf was pointed out by an LLM, fix was compile-tested only.
 
-Also clear flow->backlog, as fq_pie_timer() keeps feeding it to
-pie_calculate_probability() for flows that no longer hold packets.
-
-Found by code inspection (AI review) while looking at an unrelated
-syzbot KCSAN report in fq_pie_reset(), not reproduced.
-
-Fixes: ec97ecf1ebe4 ("net: sched: add Flow Queue PIE packet scheduler")
-Cc: Jamal Hadi Salim <jhs@mojatatu.com>
-Signed-off-by: Eric Dumazet <edumazet@kernel.org>
-Reviewed-by: Jamal Hadi Salim <jhs@mojatatu.com>
-Link: https://patch.msgid.link/20261123184602.386372-1-edumazet@kernel.org
+Fixes: 0dd415d15505 ("net: ethtool: add a NO_CHANGE uAPI for new RXFH's input_xfrm")
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Acked-by: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
+Link: https://patch.msgid.link/20261123205600.1794292-3-kuba@kernel.org
+Acked-by: Tony Nguyen <anthony.l.nguyen@intel.com>
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/sched/sch_fq_pie.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/net/ethernet/intel/iavf/iavf_ethtool.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/net/sched/sch_fq_pie.c b/net/sched/sch_fq_pie.c
-index 5982847df8f85..a5e2a83efb679 100644
---- a/net/sched/sch_fq_pie.c
-+++ b/net/sched/sch_fq_pie.c
-@@ -547,10 +547,12 @@ static void fq_pie_reset(struct Qdisc *sch)
- 		/* Removes all packets from flow */
- 		rtnl_kfree_skbs(flow->head, flow->tail);
- 		flow->head = NULL;
-+		flow->backlog = 0;
+diff --git a/drivers/net/ethernet/intel/iavf/iavf_ethtool.c b/drivers/net/ethernet/intel/iavf/iavf_ethtool.c
+index e7cf12eaa2689..d81b2d6a68ac7 100644
+--- a/drivers/net/ethernet/intel/iavf/iavf_ethtool.c
++++ b/drivers/net/ethernet/intel/iavf/iavf_ethtool.c
+@@ -1824,7 +1824,8 @@ static int iavf_set_rxfh(struct net_device *netdev,
+ 	    rxfh->hfunc != ETH_RSS_HASH_TOP)
+ 		return -EOPNOTSUPP;
  
- 		INIT_LIST_HEAD(&flow->flowchain);
- 		pie_vars_init(&flow->vars);
- 	}
-+	q->memory_usage = 0;
- }
- 
- static void fq_pie_destroy(struct Qdisc *sch)
+-	if ((rxfh->input_xfrm & RXH_XFRM_SYM_XOR) &&
++	if (rxfh->input_xfrm != RXH_XFRM_NO_CHANGE &&
++	    (rxfh->input_xfrm & RXH_XFRM_SYM_XOR) &&
+ 	    adapter->hfunc != VIRTCHNL_RSS_ALG_TOEPLITZ_SYMMETRIC) {
+ 		if (!ADV_RSS_SUPPORT(adapter))
+ 			return -EOPNOTSUPP;
 -- 
 2.53.0
 
