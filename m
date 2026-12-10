@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915847;
-	b=WZ8QISOxI4rQ2kwbQzJA6zE27zBvcTXthdwrcmmSIorupiRA/sl4JMTLEcM1YfP9CK2h
-	 7xDXggulQhjBFS8rKn6Ir4EZJ/HfYFfB9UED/kDCCRgTERr2WtMoae4tJ6m3yXDM/f90J
-	 fVv0I8cxYT16fyeLnUO2qpfDzPBi6aOdKP21jleRAdP0zXl7p+bv5MOB4BldraiEsIs3R
-	 LwcHBukED4RfE9xymGXNCbMznQS8L5be/vrV3A6M6Vgq3/pw/xdZ/40jjRVhOi8EZanyV
-	 UXoBcbeXp3Y6jprMbDsLuTP5cDBGDI4kKOjyMfGXKIlGQwoSoCtrfutafrJuBvf4Q7w==
+	t=1796915850;
+	b=1OnM6xFeEdpp/jrPpb0ivNEJF6g23HVO18ZBDweV3z3eE9GUrX1JDQhjDCPx2j432PXC
+	 HR5T4kwmIjbVJARc2uvUurundOGgDaAp1Vq/ac7j2k8hSbPY4CMZE/aqT//Qs9aWoWr8E
+	 5gw5hWhT076V6vhuJJdyigTA7Zgz/BR8gbUL3riYnXq+9HhcHgvsu2thHszSzF5AkV8MQ
+	 9WqMQfWR7dSm9y/bFkaLwz+jJ9SQTTdx2mO/fGaZdN+XCau+FTF8UkSQ507IX+XLwOGSx
+	 0tttSdgTsTuSuDMWQxHIC/axwjV/tQIzD+TqZDcEdKrB1nXyXlLqhqi+7DA8ZvRQ0qg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915847;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915850;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ojnUA/T8Ec85dxAIl7x4Oi3yVsrRkxbEDMxp9KrHnBA=;
-	b=o+IaNvHqhSoLwKrAQnKTNhKWYfpupj5oGymlIi4BI5kA0e28W8EqrITfcVbsyp9OwOeH
-	 UuK7eIBxI7WvI3VU4te1Wrbk703ZiFmphaf3/NnthTBCQzPx1mwRyD4lE4rzXNs/CJalY
-	 75Fv3U6VoMhV0VlxtXnggEK75+dJeS2IZmlm2j78ONGFyv5XhohV+DjExUVVweN46AVKY
-	 h5fbUCf6kUFCZrDQPQPzdAd+CPpfoYBZ2+EJYSFTGEVN7GNcPvO45W1q7Xge1nO5YAW/h
-	 mhO+yeseaIi5jmhiY+cSZ5oQh0N1oiIeDY04tErgA2q7Z3F+g/KusIyMuMK6U7yWctA==
+	bh=UBlh4OeWId2dV8h3qcKWa1FnAUV9Qlh/c0frTJtpqK8=;
+	b=D+37A8kWSS2Vkxve7kVLHEyfhcEVW0XAJ6EhENk4wsnGDrzksQd0mw4MDioG3M2f/rZJ
+	 pNXaSoKX/CTLYJ/2y4ovX4jX9aa4WegAGttyNlLEV6GKw3SfMQDUZpBEacz/ZcDneIqPf
+	 cSVI2tvndE0Q14IfTy4l/tllZVTSR0nREdCQf2gv28zIcymKivxL448lwnqDykTtEYXm3
+	 LasAEMq2sn+WkBh6n7zcPxjT82mdoRI4D0Q40zcsF/okqog2Z/Vgnd6IezDpSpUnFSHLA
+	 +fpmSHZKESORkGHnOkp4LxsxNVDrNghUZAVdovs0PXHfY7cI9aCZ0L8WFV7TZa2TB5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kUteFVie;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KLKSE7Fm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76220606A682;
-	Thu, 10 Dec 2026 15:17:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7301606A68D;
+	Thu, 10 Dec 2026 15:17:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kUteFVie
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C75521F00A14;
-	Thu, 10 Dec 2026 15:17:26 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KLKSE7Fm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B45FE1F0092B;
+	Thu, 10 Dec 2026 15:17:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915847;
-	bh=ojnUA/T8Ec85dxAIl7x4Oi3yVsrRkxbEDMxp9KrHnBA=;
+	s=korg; t=1796915850;
+	bh=UBlh4OeWId2dV8h3qcKWa1FnAUV9Qlh/c0frTJtpqK8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kUteFVie4jtkdiUIZdv7hv5s7PREU2zq6UTrvN9/FLIFh2t3OY6cdGjnlWm6AAXki
-	 AcJtXpOCXWYdpI26qZbVXmdXw0PSKS2qxQck4kJwPC+4311iGSpy3d1QtCM/ErDcZh
-	 UC0tP6OJ66y8KN4A+9HE82qYatBoyKSFzL7xbLYM=
+	b=KLKSE7FmkjovoYntqVh6lgW6yg+nS7RRoK0Jh86M2qN92wA148LG69/MN6kTVVc2O
+	 44RIRz6XO7LW+cLja6qVnQWjLOCUixtplwiCjfBz218q2EMrirXo+W4sKgUhmle06B
+	 A4PVdGSRNXNXFKl+mYUAYOkS1j2KxpISfWEWtMio=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Simon Mikuda <simon.mikuda@streamunlimited.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	syzbot+19cbce4cc656ecd4febc@syzkaller.appspotmail.com,
+	Aryan Arora <aryanarora.w1@gmail.com>,
+	Miquel Raynal <miquel.raynal@bootlin.com>,
+	Stefan Schmidt <stefan@datenfreihafen.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 174/502] Bluetooth: hci_event: Terminate a PA sync nobody accepts
-Date: Thu, 10 Dec 2026 14:35:22 +0100
-Message-ID: <20261210134027.815905722@linuxfoundation.org>
+Subject: [PATCH 6.6 175/502] mac802154: Cancel scan work synchronously during hardware teardown
+Date: Thu, 10 Dec 2026 14:35:23 +0100
+Message-ID: <20261210134027.841671091@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -68,63 +70,42 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Simon Mikuda <simon.mikuda@streamunlimited.com>
+From: Aryan Arora <aryanarora.w1@gmail.com>
 
-[ Upstream commit 4d4a9dd600dfdb958465771cdcc6e470f7363c37 ]
+[ Upstream commit f89a03c1e1db40791665512cf0262fcae6f52560 ]
 
-The accept mask of hci_le_pa_sync_established_evt() starts from
-hdev->link_mode, which has HCI_LM_ACCEPT set by default, so a PA sync no
-ISO socket accepted is never terminated. This happens when the listening
-socket closes while the sync is pending. Every later sync to that source
-then fails until it stops advertising:
+Scan cleanup uses cancel_delayed_work(), which does not wait for a
+running scan worker. The worker can requeue itself after cancellation,
+leaving an active delayed-work timer when the PHY allocation is freed.
 
-    < LE Periodic Advertising Create Sync  50:1E:2D:A1:5F:1C
-      (listening socket closed)
-    > LE Periodic Advertising Sync Established  Status: Success
-      (no LE Periodic Advertising Terminate Sync)
-    < LE Periodic Advertising Create Sync  50:1E:2D:A1:5F:1C
-    > Command Status  ACL Connection Already Exists (0x0b)
+Cancel scan work synchronously before destroying the workqueue.
 
-Only ISO can accept a PA sync, so start from 0 and let
-hci_proto_connect_ind() decide. Terminate only an established sync. A
-failed sync has no handle, so the handle in its event means nothing and
-can be the handle of another sync. The NXP IW612 Bluetooth chip, for
-example, reports a cancelled create with handle 0.
-
-Fixes: eca0ae4aea66 ("Bluetooth: Add initial implementation of BIS connections")
-Signed-off-by: Simon Mikuda <simon.mikuda@streamunlimited.com>
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Fixes: 57588c71177f ("mac802154: Handle passive scanning")
+Reported-by: syzbot+19cbce4cc656ecd4febc@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=19cbce4cc656ecd4febc
+Tested-by: syzbot+19cbce4cc656ecd4febc@syzkaller.appspotmail.com
+Signed-off-by: Aryan Arora <aryanarora.w1@gmail.com>
+Reviewed-by: Miquel Raynal <miquel.raynal@bootlin.com>
+Link: https://lore.kernel.org/20261012120934.64632-1-aryanarora.w1@gmail.com
+Signed-off-by: Stefan Schmidt <stefan@datenfreihafen.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/bluetooth/hci_event.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ net/mac802154/main.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/net/bluetooth/hci_event.c b/net/bluetooth/hci_event.c
-index d73077d68bc28..6bfd795e2baf9 100644
---- a/net/bluetooth/hci_event.c
-+++ b/net/bluetooth/hci_event.c
-@@ -6456,7 +6456,7 @@ static void hci_le_pa_sync_estabilished_evt(struct hci_dev *hdev, void *data,
- 					    struct sk_buff *skb)
- {
- 	struct hci_ev_le_pa_sync_established *ev = data;
--	int mask = hdev->link_mode;
-+	int mask = 0;
- 	__u8 flags = 0;
- 	struct hci_conn *pa_sync;
+diff --git a/net/mac802154/main.c b/net/mac802154/main.c
+index 357ceb5f9ccd0..6fb2fd4d3aea6 100644
+--- a/net/mac802154/main.c
++++ b/net/mac802154/main.c
+@@ -282,6 +282,8 @@ void ieee802154_unregister_hw(struct ieee802154_hw *hw)
  
-@@ -6469,7 +6469,11 @@ static void hci_le_pa_sync_estabilished_evt(struct hci_dev *hdev, void *data,
+ 	rtnl_unlock();
  
- 	mask |= hci_proto_connect_ind(hdev, &ev->bdaddr, BIS_LINK, &flags);
- 	if (!(mask & HCI_LM_ACCEPT)) {
--		hci_le_pa_term_sync(hdev, ev->handle);
-+		/* A failed sync has no handle, the one in the event may be
-+		 * another sync's.
-+		 */
-+		if (!ev->status)
-+			hci_le_pa_term_sync(hdev, ev->handle);
- 		goto unlock;
- 	}
- 
++	cancel_delayed_work_sync(&local->scan_work);
++
+ 	destroy_workqueue(local->mac_wq);
+ 	destroy_workqueue(local->workqueue);
+ 	wpan_phy_unregister(local->phy);
 -- 
 2.53.0
 
