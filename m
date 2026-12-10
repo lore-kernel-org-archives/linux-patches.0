@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912086;
-	b=PJMhTMqLtpXbntwDvmGrYH0iQK6p2GwJ3F4djCFe5FBXsYmALEFVITW3h7Lb4r4P4v+J
-	 L8izh0nhdrak1TnHogOczG4s/evG3a8Pig0NFa+haabEiN86uaFoOt2OylDHn69Q/0P9v
-	 kCixeB/Y1UOTY3Fm37ELBKDjwa1XY9s5fl+qqhJmTRsuD76FTcsuHB+3gINcfDNIAHOwG
-	 LjWJqEZgeTbfXX96kapFP/rRssbPnIJBacnnGYIPh83kbJX4zrpiUJ/qRc1IWs9QUeNep
-	 TqSYBrdhubDZkjJMEJuUB88VCpzvu5IOKmXAfuw4Jztxp53RQpB9yyko4YPUi4PFE3w==
+	t=1796912089;
+	b=sOXJNI+BlhZCnnDLWzNoYFhc0ZQaiE1jIh69BYASZd1ggjaolXCFQvvv4fpDoKkKpE74
+	 4/n/B8c5uU5qF120zSZKQopy69wvthVlQAdE8i5q+Y69/ntsuSNSO+BSuvZtzK0f1HEYK
+	 ozUfebVMvaykXv2NZN/iX4K1TISQOQeeL/GO+t0oQuHkUMZFMMAACUmWHKTLpR/fM2ZSF
+	 Gsz/ZSymVQxCDOrAhIjRARiU7PPOtBdOYULpTaYLZLwbSs+zs8eHWnuHHWZKkNpnLgO0A
+	 kA3vJXRn6voD7E2iUCNEP+LrCW86SfpVZjlBD4dfP1wlH111olbWfiqCYdctCvZSOLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912086;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912089;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=WP0wGhmcmAqIE+uz38ZjUHZRCHD+xHvvz1QHJoi+nhY=;
-	b=MEv2Ol5HpBXWTcurDF9uQ/5hbhjLaccqgAfswo9PVvvTLzK969Gvp+WW3mk7k4HWd14P
-	 I4EJQpezm2+XhSinuJZkYDiEUSNE9N8LDje1N4r1S1yiKG9TLugN5B6+uNu5T4NkzTW9m
-	 cVjcGqE5a2aTI2QQEQG5S0F9YIIQlPjG7sqKWMs+2lW+CyjlnbwHhfZIsDgj4eaREbFz8
-	 h+NqxIL0F7XT4MnbSnPqUGlTY/bzkBDgXihScZlRLV6z5EbrZAhf3WBNLSmBthqb/EhxX
-	 jgghc0X1mZ52U1EAqRvFuNZ1fGCWMZNeHRDH79U16/vDuDu9U1VjU5VozwV3FUmwR9Q==
+	bh=qJp2tPwkRaXwU65fmbq1tGKQ4CYkgg4ZmWIrrEJTaSc=;
+	b=RjaCKakyUyZjnlinPm0/DXLIPRb1neMcE47UELCkDgQlKOSB343aMryEXqvmINjhAL6E
+	 hneCAF2komls3qZy03LcnMdKsH0sG7FXsS0naN3LQsIJwyOHJPKfAHpL8L2bdlZWy6sIV
+	 Dx43+vpifUBhD1RqINwUKtA6D1LeLgUSMB11YR06of3U1DB+UeHfvl38W5PsUqYpRqkZA
+	 TRo9TfrbPuQKW6oHT3dpQydnkENdGGeDWbm7wGKKlABpK0uqEVYOkByVLlGT7PKXqjL37
+	 jxsYaAApvvfvo7xScsrX4C8QclRJN2QWghD7XG2MH9rN8AQ6Y36u3/y4baZi2Z18YOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rmqcBELg;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AxaJq2lD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27769606A31A;
-	Thu, 10 Dec 2026 14:14:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEF50606A339;
+	Thu, 10 Dec 2026 14:14:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rmqcBELg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 78FCA1F00936;
-	Thu, 10 Dec 2026 14:14:45 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AxaJq2lD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D01C1F00936;
+	Thu, 10 Dec 2026 14:14:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912086;
-	bh=WP0wGhmcmAqIE+uz38ZjUHZRCHD+xHvvz1QHJoi+nhY=;
+	s=korg; t=1796912088;
+	bh=qJp2tPwkRaXwU65fmbq1tGKQ4CYkgg4ZmWIrrEJTaSc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=rmqcBELgH9FPGqgc3csoCOZUip83JuszAWE7edp0n9/XqjCVu24mikKntAQIm3QCB
-	 uwc5FOly+WdJwdlZiPGe5TtU1/XOpjIinw+DbWkkbNbyPNCGJFH+39oWowWE66CPMP
-	 HQfh3K9op+TTkjsuE3Ib1ZxmMAXPWkrubePdR+pM=
+	b=AxaJq2lD0WSN6dRwkfmsbL9UdEdfLSu9DIGVGOie7a8AGmD8v7L8SaZ6TXLTHhjhE
+	 151MLAZ6hkC4yhd0HBL2WOkm/pIt59Ev7huUXni9jWlDTluPthc9k+g4j5II8Afc3D
+	 AF74bc8Py21UQwMKIqQF+sm3pw98BnYqH/mNtIhs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Karl Mehltretter <kmehltretter@gmail.com>,
-	Hans Verkuil <hverkuil+cisco@kernel.org>,
+	Michal Dzik <michal.dzik@streamunlimited.com>,
+	Simon Mikuda <simon.mikuda@streamunlimited.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 140/588] media: videobuf2: finish prepared buffers in VIDIOC_REMOVE_BUFS
-Date: Thu, 10 Dec 2026 14:33:32 +0100
-Message-ID: <20261210134035.686117537@linuxfoundation.org>
+Subject: [PATCH 6.18 183/588] Bluetooth: hci_conn: Terminate a BIG before its periodic advertising
+Date: Thu, 10 Dec 2026 14:34:15 +0100
+Message-ID: <20261210134036.825790796@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -68,147 +69,150 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Karl Mehltretter <kmehltretter@gmail.com>
+From: Michal Dzik <michal.dzik@streamunlimited.com>
 
-[ Upstream commit b1466305390c6368148cf456278139ef4deebe89 ]
+[ Upstream commit 8b55108e8ebf0c8b670035066afc42f70e9543e0 ]
 
-VIDIOC_PREPARE_BUF leaves a buffer DEQUEUED after calling buf_prepare()
-and the prepare() memory operation. VIDIOC_REMOVE_BUFS accepts that state
-but frees the buffer without calling the matching finish operations.
+terminate_big_sync() disables the periodic advertising of a broadcast
+source and removes its advertising set first, and only then terminates
+the BIG: the same order in which they are created rather than the
+reverse. Every BIG has an associated periodic advertising train, which
+carries its BIGInfo ([Vol 6] Part B, Section 4.4.6.9), and the BIG
+exists until the controller reports HCI_LE_Terminate_BIG_Complete
+([Vol 4] Part E, Section 7.8.105), so removing the set first leaves a
+BIG without its train.
 
-With VIDEO_ADV_DEBUG, vivid reports:
+Steps to reproduce, with btmon running: open an ISO socket for a BIS
+with BT_ISO_QOS and BT_ISO_BASE, connect() it, which creates a BIG
+with that one BIS, and close() it 3 s later.
 
-  unbalanced counters for queue 000000009fa716f8, buffer 0:
-       buf_prepare: 1 buf_finish: 0
-       prepare: 1 finish: 0
+A Synaptics SYN43756 controller, with a 6.18.2 based vendor kernel,
+answers LE Terminate BIG with a Command Status, then sends 2690 vendor
+events instead of LE Terminate BIG Complete and answers no command
+after that, in 5 of 5 runs:
 
-Factor the per-buffer cancellation tail out of __vb2_queue_cancel() into
-__vb2_buf_cancel() and call it from vb2_core_remove_bufs() after the
-range check, so prepared buffers are finished and reinitialized before
-being freed.
+  < HCI Command: LE Set Periodic Advertising Enable (0x08|0x0040)
+          Periodic advertising: Disabled (0x00)
+  > HCI Event: Command Complete (0x0e) plen 4
+          Status: Success (0x00)
+  < HCI Command: LE Set Extended Advertising Enable (0x08|0x0039)
+          Extended advertising: Disabled (0x00)
+  > HCI Event: Command Complete (0x0e) plen 4
+          Status: Success (0x00)
+  < HCI Command: LE Remove Advertising Set (0x08|0x003c)
+  > HCI Event: Command Complete (0x0e) plen 4
+          Status: Success (0x00)
+  < HCI Command: LE Terminate Broadcast Isochronous Group (0x08|0x006a)
+          BIG Handle: 0x01
+  > HCI Event: Command Status (0x0f) plen 4
+          Status: Success (0x00)
+  > HCI Event: Vendor (0xff) plen 244
 
-Fixes: a3293a85381e ("media: v4l2: Add REMOVE_BUFS ioctl")
-Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
-Signed-off-by: Hans Verkuil <hverkuil+cisco@kernel.org>
+The Zephyr controller (on an nRF54L15), with a 7.3-rc2 based kernel,
+does not remove the advertising set of a BIG, in 5 of 5 runs:
+
+  < HCI Command: LE Remove Advertising Set (0x08|0x003c)
+  > HCI Event: Command Complete (0x0e) plen 4
+          Status: Command Disallowed (0x0c)
+  < HCI Command: LE Terminate Broadcast Isochronous Group (0x08|0x006a)
+
+  Bluetooth: hci1: Opcode 0x203c failed: -16
+
+It terminates the BIG, but the advertising set stays in the controller
+and as an advertising instance in the host.
+
+Terminate the BIG first, and make hci_le_terminate_big_sync() wait for
+HCI_LE_Terminate_BIG_Complete, as hci_disconnect_sync() waits for
+HCI_Disconnection_Complete, before the advertising is disabled and
+removed. A controller that does not send the event delays the teardown
+by HCI_CMD_TIMEOUT, after which the advertising is disabled and removed
+as before. hci_iso_term_big_sync(), which terminates a BIG created after
+its BISes were closed, waits for the event too. The wait is in the
+cmd_sync work, so the teardown of one BIG cannot interleave with the
+creation of the next one on the same advertising set.
+
+With that, both controllers send LE Terminate BIG Complete, and the
+periodic advertising is disabled, the advertising disabled and the set
+removed after it, all with Success, in 5 of 5 runs with each.
+
+Fixes: eca0ae4aea66 ("Bluetooth: Add initial implementation of BIS connections")
+Signed-off-by: Michal Dzik <michal.dzik@streamunlimited.com>
+Signed-off-by: Simon Mikuda <simon.mikuda@streamunlimited.com>
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- .../media/common/videobuf2/videobuf2-core.c   | 88 ++++++++++---------
- 1 file changed, 47 insertions(+), 41 deletions(-)
+ include/net/bluetooth/hci.h |  2 ++
+ net/bluetooth/hci_conn.c    | 17 +++++++++++------
+ net/bluetooth/hci_sync.c    |  9 +++++++--
+ 3 files changed, 20 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/media/common/videobuf2/videobuf2-core.c b/drivers/media/common/videobuf2/videobuf2-core.c
-index 28313e284bb7d..36b16f2db6836 100644
---- a/drivers/media/common/videobuf2/videobuf2-core.c
-+++ b/drivers/media/common/videobuf2/videobuf2-core.c
-@@ -1723,6 +1723,46 @@ int vb2_core_prepare_buf(struct vb2_queue *q, struct vb2_buffer *vb, void *pb)
- }
- EXPORT_SYMBOL_GPL(vb2_core_prepare_buf);
+diff --git a/include/net/bluetooth/hci.h b/include/net/bluetooth/hci.h
+index 87b3f99e6ebf1..029baf6f5e431 100644
+--- a/include/net/bluetooth/hci.h
++++ b/include/net/bluetooth/hci.h
+@@ -2899,6 +2899,8 @@ struct hci_evt_le_create_big_complete {
+ 	__le16  bis_handle[];
+ } __packed;
  
-+static void __vb2_buf_cancel(struct vb2_buffer *vb)
-+{
-+	struct media_request *req = vb->req_obj.req;
++#define HCI_EVT_LE_TERM_BIG_COMPLETE	0x1c
 +
-+	/*
-+	 * If a request is associated with this buffer, then
-+	 * call buf_request_cancel() to give the driver to complete()
-+	 * related request objects. Otherwise those objects would
-+	 * never complete.
-+	 */
-+	if (req) {
-+		enum media_request_state state;
-+		unsigned long flags;
-+
-+		spin_lock_irqsave(&req->lock, flags);
-+		state = req->state;
-+		spin_unlock_irqrestore(&req->lock, flags);
-+
-+		if (state == MEDIA_REQUEST_STATE_QUEUED)
-+			call_void_vb_qop(vb, buf_request_complete, vb);
-+	}
-+
-+	__vb2_buf_mem_finish(vb);
-+
-+	if (vb->prepared) {
-+		call_void_vb_qop(vb, buf_finish, vb);
-+		vb->prepared = 0;
-+	}
-+	__vb2_dqbuf(vb);
-+
-+	if (vb->req_obj.req) {
-+		media_request_object_unbind(&vb->req_obj);
-+		media_request_object_put(&vb->req_obj);
-+	}
-+	if (vb->request)
-+		media_request_put(vb->request);
-+	vb->request = NULL;
-+	vb->copied_timestamp = 0;
-+}
-+
- int vb2_core_remove_bufs(struct vb2_queue *q, unsigned int start, unsigned int count)
+ #define HCI_EVT_LE_BIG_SYNC_ESTABLISHED 0x1d
+ struct hci_evt_le_big_sync_established {
+ 	__u8    status;
+diff --git a/net/bluetooth/hci_conn.c b/net/bluetooth/hci_conn.c
+index 692b4b58d4797..6c7ca7415bfeb 100644
+--- a/net/bluetooth/hci_conn.c
++++ b/net/bluetooth/hci_conn.c
+@@ -790,18 +790,23 @@ static void bis_list(struct hci_conn *conn, void *data)
+ static int terminate_big_sync(struct hci_dev *hdev, void *data)
  {
- 	unsigned int i, ret = 0;
-@@ -1752,6 +1792,10 @@ int vb2_core_remove_bufs(struct vb2_queue *q, unsigned int start, unsigned int c
- 			goto unlock;
- 		}
- 	}
-+
-+	for (i = start; i < start + count; i++)
-+		__vb2_buf_cancel(vb2_get_buffer(q, i));
-+
- 	__vb2_queue_free(q, start, count);
- 	dprintk(q, 2, "%u buffers removed\n", count);
+ 	struct iso_list_data *d = data;
++	int err = 0;
  
-@@ -2265,48 +2309,10 @@ static void __vb2_queue_cancel(struct vb2_queue *q)
- 	 * be changed, so we can't move the buf_finish() to __vb2_dqbuf().
- 	 */
- 	for (i = 0; i < q->max_num_buffers; i++) {
--		struct vb2_buffer *vb;
--		struct media_request *req;
--
--		vb = vb2_get_buffer(q, i);
--		if (!vb)
--			continue;
--
--		req = vb->req_obj.req;
--		/*
--		 * If a request is associated with this buffer, then
--		 * call buf_request_cancel() to give the driver to complete()
--		 * related request objects. Otherwise those objects would
--		 * never complete.
--		 */
--		if (req) {
--			enum media_request_state state;
--			unsigned long flags;
--
--			spin_lock_irqsave(&req->lock, flags);
--			state = req->state;
--			spin_unlock_irqrestore(&req->lock, flags);
--
--			if (state == MEDIA_REQUEST_STATE_QUEUED)
--				call_void_vb_qop(vb, buf_request_complete, vb);
--		}
--
--		__vb2_buf_mem_finish(vb);
--
--		if (vb->prepared) {
--			call_void_vb_qop(vb, buf_finish, vb);
--			vb->prepared = 0;
--		}
--		__vb2_dqbuf(vb);
-+		struct vb2_buffer *vb = vb2_get_buffer(q, i);
+ 	bt_dev_dbg(hdev, "big 0x%2.2x bis 0x%2.2x", d->big, d->bis);
  
--		if (vb->req_obj.req) {
--			media_request_object_unbind(&vb->req_obj);
--			media_request_object_put(&vb->req_obj);
--		}
--		if (vb->request)
--			media_request_put(vb->request);
--		vb->request = NULL;
--		vb->copied_timestamp = 0;
-+		if (vb)
-+			__vb2_buf_cancel(vb);
- 	}
++	/* Only terminate BIG if it has been created. Terminate it before the
++	 * periodic advertising that carries its BIGInfo, in the reverse order
++	 * of creating them: some controllers fail to terminate a BIG whose
++	 * advertising set has already been removed.
++	 */
++	if (d->big_term)
++		err = hci_le_terminate_big_sync(hdev, d->big,
++						HCI_ERROR_LOCAL_HOST_TERM);
++
+ 	hci_disable_per_advertising_sync(hdev, d->bis);
+ 	hci_remove_ext_adv_instance_sync(hdev, d->bis, NULL);
+ 
+-	/* Only terminate BIG if it has been created */
+-	if (!d->big_term)
+-		return 0;
+-
+-	return hci_le_terminate_big_sync(hdev, d->big,
+-					 HCI_ERROR_LOCAL_HOST_TERM);
++	return err;
  }
  
+ static void terminate_big_destroy(struct hci_dev *hdev, void *data, int err)
+diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
+index 168fff8c6e21c..906b419e720b7 100644
+--- a/net/bluetooth/hci_sync.c
++++ b/net/bluetooth/hci_sync.c
+@@ -2140,8 +2140,13 @@ int hci_le_terminate_big_sync(struct hci_dev *hdev, u8 handle, u8 reason)
+ 	cp.handle = handle;
+ 	cp.reason = reason;
+ 
+-	return __hci_cmd_sync_status(hdev, HCI_OP_LE_TERM_BIG,
+-				     sizeof(cp), &cp, HCI_CMD_TIMEOUT);
++	/* Wait for HCI_LE_Terminate_BIG_Complete, so the periodic advertising
++	 * of the BIG is not disabled while the BIG is still being terminated.
++	 */
++	return __hci_cmd_sync_status_sk(hdev, HCI_OP_LE_TERM_BIG,
++					sizeof(cp), &cp,
++					HCI_EVT_LE_TERM_BIG_COMPLETE,
++					HCI_CMD_TIMEOUT, NULL);
+ }
+ 
+ int hci_schedule_adv_instance_sync(struct hci_dev *hdev, u8 instance,
 -- 
 2.53.0
 
