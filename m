@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916838;
-	b=HI6Oh85SLC0vI8dNt5xjLuUFcjptosP8IPLaUL7ZKImcwI1d+Z1DadEmu1InQ0El2/cp
-	 GHxmcXgCiLdcGHApNjpfu0F5vF4TOeFAqfp22/tNwZmJbb1abuwxXEwT7BVfdVtzMpyxW
-	 RPymPE63vgTWzM9Rr7CjXfu1Frxl9HCwU+c/C5soGsmmsJhD5FLanMif4F2dsZDMbneQO
-	 X3ur1J/OcckG0l4YJqEossbYXt1QdtNe4b8t4Zp9mv8cs1Hn6y692mitKprMc+ai1mswx
-	 BIh4ZsgFgzmEfF7PN/MRW6h0iruUwqNUwq3Pe+sxTOtglMtwprKn66bggtdEdaJOgSA==
+	t=1796916841;
+	b=CVnIi/YnxOUMka3lhhfRtk8gyAIBxHUbIfJkMU4dX43foH8fPVeh5QT6efJZhXqdT+bY
+	 8UHdMlryeZtdtchnwpZSrAi0gJ+dSRc0iLtHGdZ8Q8bnw4MUZB8vmB+t6ZrulEpB5F+w/
+	 Hzbcz1VvxeUHypwDh8O8YEfiw/jD7xYbfly6NiRPcRfQnl8hrPPTC7rZJ1xpCVwNXLV3y
+	 cEjVxP+35smFQX/8bSVBgdibLwCr8h39t8YopjYfe+0FWWltSIBBA5F4UNdRYm7a1ECpJ
+	 HUSuAnBfVYAaXp9d1AgbgVMT/sJFxeoeCiw7Q6vXxak9+pe5a3CGj5zpX5POeKxpxWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916838;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916841;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=FT2l5oBlsuSco2zZ4yYhxxrWYl4g1oHqfqz+8/jHU0E=;
-	b=BRRw0QuQn+ff0olwdYSCQAXcSWpRduK7OKH5iut5NafYBKIQvqGf7bF+JzZ28vPvQrXP
-	 9/M+SsFtI7up6Og8LrEZ94+SlOrazQdxVQqn6iG8kXTLxmWdHnBXe3WKrnpOzPR5dSLjh
-	 h1VCm+RUcAlYZx2cVYFkML0nV2htZCf63P69Dk4hcfKO4XZGL4q6f6MWcN0GZJDHG/CAE
-	 tWL5+5oB6g6bN2+GK9oJ0I0xfx1UPkqHJuEI1JNrVV2R6C3UG28dEnnf7ZSUDAXv/x0kq
-	 VE20wpI7PjHNyj3xFXLzXSrJ+WkIDWNjg+ckDgfv3KpQo7EXrreQOgSdW4jWY+yZuOw==
+	bh=wNBC2igManRHr/CTm89+a/fg24dPpTCLObIq8FL5qOU=;
+	b=sydeYJwmD95KrwvANhVz/y3c5mVNtcfpUaua2XUAtGNqPtw62FNsqvZMBB2ZPu8d16JP
+	 jyjhLBZqnhux/3JVJXRJZ6cctSF17Sau6VccmtIyFoGPhUYvX3BGhsBW3W11Vomp3QTbi
+	 7oksGE8jI5jpMz11SItMOx7NpzKty1x6Ycgz3nJLUeRDjONzVm00HL03VYf+VyXbDU94Y
+	 taYwJtY8kX50yN7fOrnqCM0/BunAh8suDT3uq73TlYZ01/D+FDqsbr74HMBrdh1K/G2MQ
+	 CQxUt0oeh+qdooBUC32NZNSgsGgtGSiHlz/tcKU67GfWE3Ce7+WgMmKOPb1+TNRpSVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lemvjHTg;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0eJbhz88;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C50F8606A690;
-	Thu, 10 Dec 2026 15:33:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AFD7606A331;
+	Thu, 10 Dec 2026 15:34:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lemvjHTg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A12B1F00A15;
-	Thu, 10 Dec 2026 15:33:57 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0eJbhz88
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 20F821F00A14;
+	Thu, 10 Dec 2026 15:33:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916837;
-	bh=FT2l5oBlsuSco2zZ4yYhxxrWYl4g1oHqfqz+8/jHU0E=;
+	s=korg; t=1796916840;
+	bh=wNBC2igManRHr/CTm89+a/fg24dPpTCLObIq8FL5qOU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lemvjHTg5e8UBpr875wks0wQlYNVl2t9nrLJmivdtxMCCPFvXQDwKv+hdmZu1zG3I
-	 FNdymgRTrH9bMzyCtPV2IrBJpbhrg1wTGRvn+SBTS5SJa/XO/uPU5wbFVhZS7h1U4Q
-	 8SX1Db+Auqoy50D+DP9cn/SWfGM986bc5yxIfT18=
+	b=0eJbhz885oHoWhzbHiR2xAPxzvuk1+5AG6lfp7H9KxfzLVn08d1xCZI8E242uCnCO
+	 ujdMyZww5lPMIxfJRVBIHW0ca4WFJOTMdVtekHsI8vJwrAYmchQ6eEVOUSk/eBt7g2
+	 7qFf+fY9nygMgqBlTQxrK9MdYmbOZPVX8fWW3qi4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sagi Grimberg <sagi@grimberg.me>,
-	Christoph Hellwig <hch@lst.de>,
-	Hannes Reinecke <hare@suse.de>,
-	Daniel Wagner <dwagner@suse.de>,
-	Keith Busch <kbusch@kernel.org>,
+	CKI Project <cki-project@redhat.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	James Morse <james.morse@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Ard Biesheuvel <ardb@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 006/443] nvmet: lock config semaphore when accessing DH-HMAC-CHAP key
-Date: Thu, 10 Dec 2026 14:33:29 +0100
-Message-ID: <20261210134020.015464409@linuxfoundation.org>
+Subject: [PATCH 6.1 007/443] arm64: avoid executing padding bytes during kexec / hibernation
+Date: Thu, 10 Dec 2026 14:33:30 +0100
+Message-ID: <20261210134020.041339874@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -71,88 +72,140 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Hannes Reinecke <hare@kernel.org>
+From: Mark Rutland <mark.rutland@arm.com>
 
-[ Upstream commit 213cbada7b07bf66409604e0d0dcd66a6a14891a ]
+[ Upstream commit dc4824faa265db1bc93449e8ec386a0245404fa6 ]
 
-When the DH-HMAC-CHAP key is accessed via configfs we need to take the
-config semaphore as a reconnect might be running at the same time.
+Currently we rely on the HIBERNATE_TEXT section starting with the entry
+point to swsusp_arch_suspend_exit, and the KEXEC_TEXT section starting
+with the entry point to arm64_relocate_new_kernel. In both cases we copy
+the entire section into a dynamically-allocated page, and then later
+branch to the start of this page.
 
-Reviewed-by: Sagi Grimberg <sagi@grimberg.me>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Hannes Reinecke <hare@suse.de>
-Signed-off-by: Daniel Wagner <dwagner@suse.de>
-Signed-off-by: Keith Busch <kbusch@kernel.org>
+SYM_FUNC_START() will align the function entry points to
+CONFIG_FUNCTION_ALIGNMENT, and when the linker later processes the
+assembled code it will place padding bytes before the function entry
+point if the location counter was not already sufficiently aligned. The
+linker happens to use the value zero for these padding bytes.
+
+This padding may end up being applied whenever CONFIG_FUNCTION_ALIGNMENT
+is greater than 4, which can be the case with
+CONFIG_DEBUG_FORCE_FUNCTION_ALIGN_64B=y or
+CONFIG_DYNAMIC_FTRACE_WITH_CALL_OPS=y.
+
+When such padding is applied, attempting to kexec or resume from
+hibernate will result ina crash: the kernel will branch to the padding
+bytes as the start of the dynamically-allocated page, and as those bytes
+are zero they will decode as UDF #0, which reliably triggers an
+UNDEFINED exception. For example:
+
+| # ./kexec --reuse-cmdline -f Image
+| [   46.965800] kexec_core: Starting new kernel
+| [   47.143641] psci: CPU1 killed (polled 0 ms)
+| [   47.233653] psci: CPU2 killed (polled 0 ms)
+| [   47.323465] psci: CPU3 killed (polled 0 ms)
+| [   47.324776] Bye!
+| [   47.327072] Internal error: Oops - Undefined instruction: 0000000002000000 [#1] SMP
+| [   47.328510] Modules linked in:
+| [   47.329086] CPU: 0 PID: 259 Comm: kexec Not tainted 6.2.0-rc5+ #3
+| [   47.330223] Hardware name: QEMU KVM Virtual Machine, BIOS 0.0.0 02/06/2015
+| [   47.331497] pstate: 604003c5 (nZCv DAIF +PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+| [   47.332782] pc : 0x43a95000
+| [   47.333338] lr : machine_kexec+0x190/0x1e0
+| [   47.334169] sp : ffff80000d293b70
+| [   47.334845] x29: ffff80000d293b70 x28: ffff000002cc0000 x27: 0000000000000000
+| [   47.336292] x26: 0000000000000000 x25: 0000000000000000 x24: 0000000000000000
+| [   47.337744] x23: ffff80000a837858 x22: 0000000048ec9000 x21: 0000000000000010
+| [   47.339192] x20: 00000000adc83000 x19: ffff000000827000 x18: 0000000000000006
+| [   47.340638] x17: ffff800075a61000 x16: ffff800008000000 x15: ffff80000d293658
+| [   47.342085] x14: 0000000000000000 x13: ffff80000d2937f7 x12: ffff80000a7ff6e0
+| [   47.343530] x11: 00000000ffffdfff x10: ffff80000a8ef8e0 x9 : ffff80000813ef00
+| [   47.344976] x8 : 000000000002ffe8 x7 : c0000000ffffdfff x6 : 00000000000affa8
+| [   47.346431] x5 : 0000000000001fff x4 : 0000000000000001 x3 : ffff80000a0a3008
+| [   47.347877] x2 : ffff80000a8220f8 x1 : 0000000043a95000 x0 : ffff000000827000
+| [   47.349334] Call trace:
+| [   47.349834]  0x43a95000
+| [   47.350338]  kernel_kexec+0x88/0x100
+| [   47.351070]  __do_sys_reboot+0x108/0x268
+| [   47.351873]  __arm64_sys_reboot+0x2c/0x40
+| [   47.352689]  invoke_syscall+0x78/0x108
+| [   47.353458]  el0_svc_common.constprop.0+0x4c/0x100
+| [   47.354426]  do_el0_svc+0x34/0x50
+| [   47.355102]  el0_svc+0x34/0x108
+| [   47.355747]  el0t_64_sync_handler+0xf4/0x120
+| [   47.356617]  el0t_64_sync+0x194/0x198
+| [   47.357374] Code: bad PC value
+| [   47.357999] ---[ end trace 0000000000000000 ]---
+| [   47.358937] Kernel panic - not syncing: Oops - Undefined instruction: Fatal exception
+| [   47.360515] Kernel Offset: disabled
+| [   47.361230] CPU features: 0x002000,00050108,c8004203
+| [   47.362232] Memory Limit: none
+
+Note: Unfortunately the code dump reports "bad PC value" as it attempts
+to dump some instructions prior to the UDF (i.e. before the start of the
+page), and terminates early upon a fault, obscuring the problem.
+
+This patch fixes this issue by aligning the section starter markes to
+CONFIG_FUNCTION_ALIGNMENT using the ALIGN_FUNCTION() helper, which
+ensures that the linker never needs to place padding bytes within the
+section. Assertions are added to verify each section begins with the
+function we expect, making our implicit requirement explicit.
+
+In future it might be nice to rework the kexec and hibernation code to
+decouple the section start from the entry point, but that involves much
+more significant changes that come with a higher risk of error, so I've
+tried to keep this fix as simple as possible for now.
+
+Fixes: 47a15aa54427 ("arm64: Extend support for CONFIG_FUNCTION_ALIGNMENT")
+Reported-by: CKI Project <cki-project@redhat.com>
+Link: https://lore.kernel.org/linux-arm-kernel/29992.123012504212600261@us-mta-139.us.mimecast.lan/
+Signed-off-by: Mark Rutland <mark.rutland@arm.com>
+Cc: James Morse <james.morse@arm.com>
+Cc: Will Deacon <will@kernel.org>
+Reviewed-by: Ard Biesheuvel <ardb@kernel.org>
+Signed-off-by: Catalin Marinas <catalin.marinas@arm.com>
+Stable-dep-of: b059e957d07b ("arm64: kexec: use a typed entry to fix kCFI oops")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/nvme/target/auth.c     |  2 ++
- drivers/nvme/target/configfs.c | 22 +++++++++++++++++-----
- 2 files changed, 19 insertions(+), 5 deletions(-)
+ arch/arm64/kernel/vmlinux.lds.S | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/drivers/nvme/target/auth.c b/drivers/nvme/target/auth.c
-index 43e9555f66c5e..87dbbdee7f054 100644
---- a/drivers/nvme/target/auth.c
-+++ b/drivers/nvme/target/auth.c
-@@ -46,6 +46,7 @@ int nvmet_auth_set_key(struct nvmet_host *host, const char *secret,
- 	dhchap_secret = kstrdup(secret, GFP_KERNEL);
- 	if (!dhchap_secret)
- 		return -ENOMEM;
-+	down_write(&nvmet_config_sem);
- 	if (set_ctrl) {
- 		kfree(host->dhchap_ctrl_secret);
- 		host->dhchap_ctrl_secret = strim(dhchap_secret);
-@@ -57,6 +58,7 @@ int nvmet_auth_set_key(struct nvmet_host *host, const char *secret,
- 		host->dhchap_key_hash = key_hash;
- 		host->dhchap_key_offset = offset;
- 	}
-+	up_write(&nvmet_config_sem);
- 	return 0;
- }
+diff --git a/arch/arm64/kernel/vmlinux.lds.S b/arch/arm64/kernel/vmlinux.lds.S
+index a2fb4241f5fbe..1eadea9aa758a 100644
+--- a/arch/arm64/kernel/vmlinux.lds.S
++++ b/arch/arm64/kernel/vmlinux.lds.S
+@@ -93,6 +93,7 @@ jiffies = jiffies_64;
  
-diff --git a/drivers/nvme/target/configfs.c b/drivers/nvme/target/configfs.c
-index f133c5ca3f456..ebbdde4de8918 100644
---- a/drivers/nvme/target/configfs.c
-+++ b/drivers/nvme/target/configfs.c
-@@ -1837,11 +1837,17 @@ static struct config_group nvmet_ports_group;
- static ssize_t nvmet_host_dhchap_key_show(struct config_item *item,
- 		char *page)
- {
--	u8 *dhchap_secret = to_host(item)->dhchap_secret;
-+	u8 *dhchap_secret;
-+	ssize_t ret;
+ #ifdef CONFIG_HIBERNATION
+ #define HIBERNATE_TEXT					\
++	ALIGN_FUNCTION();				\
+ 	__hibernate_exit_text_start = .;		\
+ 	*(.hibernate_exit.text)				\
+ 	__hibernate_exit_text_end = .;
+@@ -102,6 +103,7 @@ jiffies = jiffies_64;
  
-+	down_read(&nvmet_config_sem);
-+	dhchap_secret = to_host(item)->dhchap_secret;
- 	if (!dhchap_secret)
--		return sprintf(page, "\n");
--	return sprintf(page, "%s\n", dhchap_secret);
-+		ret = sprintf(page, "\n");
-+	else
-+		ret = sprintf(page, "%s\n", dhchap_secret);
-+	up_read(&nvmet_config_sem);
-+	return ret;
- }
- 
- static ssize_t nvmet_host_dhchap_key_store(struct config_item *item,
-@@ -1865,10 +1871,16 @@ static ssize_t nvmet_host_dhchap_ctrl_key_show(struct config_item *item,
- 		char *page)
- {
- 	u8 *dhchap_secret = to_host(item)->dhchap_ctrl_secret;
-+	ssize_t ret;
- 
-+	down_read(&nvmet_config_sem);
-+	dhchap_secret = to_host(item)->dhchap_ctrl_secret;
- 	if (!dhchap_secret)
--		return sprintf(page, "\n");
--	return sprintf(page, "%s\n", dhchap_secret);
-+		ret = sprintf(page, "\n");
-+	else
-+		ret = sprintf(page, "%s\n", dhchap_secret);
-+	up_read(&nvmet_config_sem);
-+	return ret;
- }
- 
- static ssize_t nvmet_host_dhchap_ctrl_key_store(struct config_item *item,
+ #ifdef CONFIG_KEXEC_CORE
+ #define KEXEC_TEXT					\
++	ALIGN_FUNCTION();				\
+ 	__relocate_new_kernel_start = .;		\
+ 	*(.kexec_relocate.text)				\
+ 	__relocate_new_kernel_end = .;
+@@ -343,6 +345,8 @@ ASSERT(__idmap_text_end - (__idmap_text_start & ~(SZ_4K - 1)) <= SZ_4K,
+ #ifdef CONFIG_HIBERNATION
+ ASSERT(__hibernate_exit_text_end - __hibernate_exit_text_start <= SZ_4K,
+        "Hibernate exit text is bigger than 4 KiB")
++ASSERT(__hibernate_exit_text_start == swsusp_arch_suspend_exit,
++       "Hibernate exit text does not start with swsusp_arch_suspend_exit")
+ #endif
+ #ifdef CONFIG_UNMAP_KERNEL_AT_EL0
+ ASSERT((__entry_tramp_text_end - __entry_tramp_text_start) <= 3*PAGE_SIZE,
+@@ -369,4 +373,6 @@ ASSERT(swapper_pg_dir - tramp_pg_dir == TRAMP_SWAPPER_OFFSET,
+ ASSERT(__relocate_new_kernel_end - __relocate_new_kernel_start <= SZ_4K,
+        "kexec relocation code is bigger than 4 KiB")
+ ASSERT(KEXEC_CONTROL_PAGE_SIZE >= SZ_4K, "KEXEC_CONTROL_PAGE_SIZE is broken")
++ASSERT(__relocate_new_kernel_start == arm64_relocate_new_kernel,
++       "kexec control page does not start with arm64_relocate_new_kernel")
+ #endif
 -- 
 2.53.0
 
