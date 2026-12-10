@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914444;
-	b=A5wsiqFNR9tNTNkne+rCj7ZmlMhBGuPEEyn9qkOOkgvdwjzDOQawDlj9huZ6LzOcr4Sv
-	 eq+A/7mv+hyLCo7bKe4P78F7IReJfIGm/E8SkFiL7vPEkfme1Vqwa6BSEgxrZVCaNFU/m
-	 Wf6Rch98lOAjSJMEsLXbN/BSsR+lCgigxG0actoBl8By9A3inUb1NG+27yiWoLmUsRxrh
-	 NzjgXYhPfzXzsHmA/Y5ifhcvIMQBEupFuJJX6kA3jZziEP7ioUzNyw7YIZV/ek1g/jrCj
-	 yczokjIJ53awlRhG+URu3DxYfXQVcXm/qXtcwWzGOn3KqnXwmeeniGsbXB+lFBDWEPw==
+	t=1796914447;
+	b=pVO1kUKG0CthCMhorbH1vMn+fUPsJWvzb5BehW74QXrQ5bAcqO1CFPoaGcWXaPtMcHpb
+	 JF8cwQbCdf3VVyIoJok6FVUSfF9ybIbFHyYx4gxgthA+jf97in7CV3sb1SPAukrhgflw8
+	 YijDq98VnsbekKdCuJLuU8bGiuw0aOon+OeuZpB6+7YbW5wRe3cekSd+nRULJljmZX0Ec
+	 trhQOKb7sX74OfTYChYAbHTGMGcEqFatN3IqZ81R/1zU8EdVr0ZUODBk182J1dPFbC0iz
+	 KC0PPewG1c5C7RHlkLiRqYpChET3p04tyB2i1n1/vAUPsv/tJK9k2JzsPaHTO4Dpdfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914444;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914447;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=smGqxeLUc0HOQR7dQgi0FkownPRSlgjqnqk+MKswimE=;
-	b=rKhe/NWUZxo1tOeqZ+Xqb4kBPifIYYzLE3ZOKZpbe1FJnTEVkoLPF2JfDK3EyEY93IqI
-	 xaSGxI424RsCmxpWSKeYKLLytyZBl0fTfad5W2PRmQLOzc52AZBy+ehoq5eVh1/YCcCsO
-	 cTc3L8yw/fsb0P27Z2tH3ScGYeAYb/1giEuHUplYtI53agY8+bVi3zG3ghTdXt0u73Wg0
-	 7OtSYJgHfdJ+W0oQ6DzMfxuf0NczFcqKhgn1IY47+DKbMdEbWrmxDn4wq+I/gs/K3znyb
-	 BPuZ8aXZyqk3TJqb9kuuChnrkqKFnWeHID/Sz+G1/7fFD1UOUj7pXHyQIxODxJE9kjQ==
+	bh=5BeBW+Bozf29xRVRnfrkTzzMItGwg9hRBnqpPcZrv5E=;
+	b=j+/AbAd3mpzvpn+7g42Z+naTME2iq8ozaf+I8wQzWA/MGFRGDhQ0aMjEUB9cblIpQsfg
+	 H5bSKdvm2dMykAB4/kvPQD+KvNyPVg2LyGZwkgp9x7WrKoMwsZ6rpK+5/h9mqj3YPMVoT
+	 IEAQ3N//uya3L9GYBHykuqtQvfUaZ4drm/XVkVtkvUqw9rhrkqx/LTE2SUgVpkBN4dbtq
+	 Q8sq9qiYtyeZ+K1fSHSaRVtiQugQ9N5NVs1jiDIFl8al/GBnS9DX/zlSmLkff2VMpKqAf
+	 YBPYzONJ9WdqyBp1G7mSx+5dVvdnqrjIy9rpbTWqW20MlNfql1/P+10fdNHXvsB/7wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=piMWSKDU;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zmbbVK8h;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D689606A31A;
-	Thu, 10 Dec 2026 14:54:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B1D2606A31A;
+	Thu, 10 Dec 2026 14:54:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=piMWSKDU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FB561F0092B;
-	Thu, 10 Dec 2026 14:54:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zmbbVK8h
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4989B1F0092B;
+	Thu, 10 Dec 2026 14:54:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914444;
-	bh=smGqxeLUc0HOQR7dQgi0FkownPRSlgjqnqk+MKswimE=;
+	s=korg; t=1796914446;
+	bh=5BeBW+Bozf29xRVRnfrkTzzMItGwg9hRBnqpPcZrv5E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=piMWSKDUgMxlCaawysJ8vx1/IbYOFQSb3XATxuwCHi+Qo6vEfXn7TSwwxkQeoc0yN
-	 b6vA8ldS/aiVFgwXdLsmc9SDMm+h6scYiVjDP3EtDe3rYhQHj1waMW9z+OLt0YGIWS
-	 gjUx28MQnCtq/NAOqBlY8QO3nktanLZw6687KAgY=
+	b=zmbbVK8hSAj/mfrgPI5kT5H2mPqSHMcQP2OjklTBWjzBp575gmSZNk6p4sRoVMLDH
+	 ZR1tBdZwg46rzZJsiRDXq7Y6VYN5C1JMicXv0dnjLlxnavyZ655i4mryTFsC5NrsIQ
+	 fhYpoYX9PT9y8paeVekKuGDjuSXXdMMbjSXQLn20=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Nickolai Zeldovich <nickolai@csail.mit.edu>,
-	Oleg Nesterov <oleg@redhat.com>,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Matti Vaittinen <mazziesaccount@gmail.com>,
+	Guenter Roeck <linux@roeck-us.net>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 221/592] signal: fix lockup in complete_signal() racing with mt exec
-Date: Thu, 10 Dec 2026 14:34:52 +0100
-Message-ID: <20261210134038.077289855@linuxfoundation.org>
+Subject: [PATCH 6.12 264/592] watchdog: bd96801_wdt: Set .owner = THIS_MODULE in watchdog_ops
+Date: Thu, 10 Dec 2026 14:35:35 +0100
+Message-ID: <20261210134039.184866615@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -69,61 +69,42 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Oleg Nesterov <oleg@redhat.com>
+From: Ian Rogers <irogers@google.com>
 
-[ Upstream commit bcf94025ade670a86ed9876d61fb0864a1aaa9fc ]
+[ Upstream commit cfd50f48288e3f4373ce3374e1febdeb63d81551 ]
 
-Nickolai Zeldovich says:
+watchdog_open() calls try_module_get(wdd->ops->owner) to prevent the
+watchdog driver module from being unloaded while /dev/watchdog is open,
+and watchdog_release() calls module_put(wdd->ops->owner). Because
+try_module_get(NULL) succeeds without incrementing any module reference
+count, omitting .owner = THIS_MODULE allows the module to be unloaded
+while the watchdog character device is open.
 
-    kill(2) of a process while a non-leader thread of it is in execve()
-    can lock up the machine: complete_signal() loops forever with siglock
-    held and interrupts off, and de_thread() then spins on siglock in
-    release_task() with tasklist_lock held.
+Set .owner = THIS_MODULE in bd96801_wdt_ops, found with Clang's
+require_explicit_initialization attribute.
 
-    The curr_target walk uses next_thread(), which wraps from the last
-    thread to ->group_leader on the assumption that the leader is first
-    on signal->thread_head. de_thread() makes the exec'ing thread, the
-    last one, the leader before release_task() unlinks the old leader,
-    so a walk that starts at the old leader stays on the new one if
-    that thread blocks the signal, and never gets back to curr_target.
-
-Change complete_signal() to use list_next_entry_circular() instead
-of next_thread().
-
-Other users of next_thread/while_each_thread/for_other_threads look safe,
-so this patch only changes complete_signal() to make a simple fix for
--stable. However, in the longer term we should update next_thread()
-or add another helper, but this needs more work; next_thread() should
-work even when signal->thread_head is empty.
-
-Fixes: d639cf4abb4d ("change next_thread() to use __next_thread() ?: group_leader")
-Reported-by: Nickolai Zeldovich <nickolai@csail.mit.edu>
-Link: https://lore.kernel.org/all/CADGQE7EusFrrSoBnhXhdE20tZJrp1EDe=2623mS8vEMY9hn53A@mail.gmail.com/
-Originally-by: Nickolai Zeldovich <nickolai@csail.mit.edu>
-Signed-off-by: Oleg Nesterov <oleg@redhat.com>
-Link: https://patch.msgid.link/auXxUSMHCh4vA3yV@redhat.com
-Tested-by: Nickolai Zeldovich <nickolai@csail.mit.edu>
-Reviewed-by: Nickolai Zeldovich <nickolai@csail.mit.edu>
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Fixes: 09dad69757b6 ("watchdog: ROHM BD96801 PMIC WDG driver")
+Signed-off-by: Ian Rogers <irogers@google.com>
+Reviewed-by: Matti Vaittinen <mazziesaccount@gmail.com>
+Link: https://patch.msgid.link/20261130225410.98349-3-irogers@google.com
+Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/signal.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/watchdog/bd96801_wdt.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/kernel/signal.c b/kernel/signal.c
-index b89ff1e615adc..4fb2a657835d4 100644
---- a/kernel/signal.c
-+++ b/kernel/signal.c
-@@ -1016,7 +1016,8 @@ static void complete_signal(int sig, struct task_struct *p, enum pid_type type)
- 		 */
- 		t = signal->curr_target;
- 		while (!wants_signal(sig, t)) {
--			t = next_thread(t);
-+			t = list_next_entry_circular(t, &signal->thread_head,
-+							thread_node);
- 			if (t == signal->curr_target)
- 				/*
- 				 * No thread needs to be woken.
+diff --git a/drivers/watchdog/bd96801_wdt.c b/drivers/watchdog/bd96801_wdt.c
+index a25b7cf1488b2..ce74089d792ed 100644
+--- a/drivers/watchdog/bd96801_wdt.c
++++ b/drivers/watchdog/bd96801_wdt.c
+@@ -94,6 +94,7 @@ static const struct watchdog_info bd96801_wdt_info = {
+ };
+ 
+ static const struct watchdog_ops bd96801_wdt_ops = {
++	.owner		= THIS_MODULE,
+ 	.start		= bd96801_wdt_start,
+ 	.stop		= bd96801_wdt_stop,
+ 	.ping		= bd96801_wdt_ping,
 -- 
 2.53.0
 
