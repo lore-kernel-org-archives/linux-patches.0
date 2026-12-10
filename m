@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917475;
-	b=B2/S/65zXGOfHcKNyzo+8uvveNu0P/nXwifROZCZfwBxa7NViOaQIV1k2oTok85gUaDp
-	 h2pA00AI4lebp0owHHIRhx9P4YM8p2GgtEYEC14mmFPR/McKBvwwQPlx6qKObCh8e4FF1
-	 DV80k7zEvqZ/JzKAe41VfJVVHsua3dhE+8wtXyE4C673imrMr0bHsmnemuJ9Q4sHv9emz
-	 mtETn7vdps96l4UKqHQsC//QVGVkvlmutoWLNl8KVBfkq9XQhbPk6IiqDc6G1v3XdtTiQ
-	 /0klefDspSGwJbfzfWT9jF8l7zOdydiWVgBfxryf69G7+BbWodep35415mpvUX56yNw==
+	t=1796917478;
+	b=LW5KtG/WzgidF1sFVXStnd8QTagMzt84dWMZUPmk0c7drgtec7ZY+p+a+TPpLh40jamS
+	 8dWfsxgL0JFVyrPzdd+hM6Xt9i0yAlvjV/Y6G9lpWJmk0QiosaKp13MwrLOAehSb+MpT4
+	 xHretYENV0z7x4QDeh84I40thFOuInYJSvPsMmNthZ9KYhcTxJfdhs5phBGFHswZZh6Qc
+	 8Jsh88B8RPlImrPDwTd3oG9zhxbmMAfXJ2UXo93f6RyxV+cq4TtEWwILssDAkN4oK7ZMr
+	 VhgpZBJfuJSoeVIy8uV1gZmqkxHBAmLyRij82S7lxUM/Px+5zoBAI7Cx5Km1kIFloyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917475;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917478;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=hBjP5iL9kDGHDWMizlCDCkg3YJIurdNe8+TbsR0tY8c=;
-	b=SUO6FaMMbNbxCjd/3zS/SkNSRV+Ll1DRYwGgkp94OhE7KyLf5A3RjnL9YaFfXnx6ezXX
-	 d1wydXr4mGZDH9L641qSfVB0AviEK1A9tsY/iR+sGgVaGLC0f86qXHfyB7BW+SCQPvt2W
-	 Esh0vZR/Aq1wXb0dRsIGZY8lQ/e42NX46FGhPCB5M+ymvrbbRd6QupsBZpsj49HcewVq/
-	 4R0q1YKT/HH+AtlqC5oSI6vabcWsPfwEv/4oFYXSfInzROS4GUtnlfqPcdwkylr2EGmLF
-	 qoUbDo6nwXQMfNdxPqAL9ov+3YBNouwg7q36NRQdYX171Zu/6jlCdbM8aTJCTXsXXAA==
+	bh=0P1xh2qRo7LH4IEdNnc5Jx1aQW0PtWq8yUVUV3Si3YE=;
+	b=fQ3CJCu810y0oefh3xnR7WKT+N3pqf+7PLHKO0c9kQGAKvXZb5lKu6lCYsFtEjmWJpWM
+	 Njwv1W7qnOR+rfz/gMaTqyHhTH5wFZDwMvtaIRZZ+7SryzuOa4YY7ucYFcXc1h5VIGiwe
+	 DxvOkVnL2VndJ8+33MjpRvHddVZ3N77JM0ye9/6HS1Ez+ooH1TFOXbzggOgPq4ybnAkpU
+	 uXb4ULPE7ZVdzo9I0KvvnVrLEI2SPvQJDEslh04fJ3T5jplreQY3+a8Q40W+ydraKCuwH
+	 sSv/ZOG79sHA/mtN2Y115h+GkslcMVKHUvZpZeik+lV3S0BblAMvwXIwqBote0BA32w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fI16e3VO;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QD8owCYe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A427606A31A;
-	Thu, 10 Dec 2026 15:44:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 382F0606A31A;
+	Thu, 10 Dec 2026 15:44:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fI16e3VO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD7A71F0092B;
-	Thu, 10 Dec 2026 15:44:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QD8owCYe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A6691F00936;
+	Thu, 10 Dec 2026 15:44:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917475;
-	bh=hBjP5iL9kDGHDWMizlCDCkg3YJIurdNe8+TbsR0tY8c=;
+	s=korg; t=1796917478;
+	bh=0P1xh2qRo7LH4IEdNnc5Jx1aQW0PtWq8yUVUV3Si3YE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fI16e3VO8gj8B2ErmxDSWQfzm3n80rXp1wZ6GLLENlzGE/E5JpK+an0vTC4QJ+JTb
-	 Ir60gWsocfM5TvucuMlSSMLyI4rxL1G0K9A55rWjB1ixrHOGV29x0gnD1rlB0yrwwB
-	 qY6wITPKsHo0XxmckysQQwp3U6aCVhNLuJum8IY4=
+	b=QD8owCYeoUSe8j/JAYrSfoeNJHz3p0fGyG0I7+G4POtlUq5fZ82VYgGr0PVdZ4tg5
+	 +DwmlXOjF+IYEraULLBiPA1CS+2/WPTxfAJPr+a8GsZbab7FYbceJC0BUAQvHUdjXZ
+	 DvOzJeuxgOgDeRBgGin4Q1sIeT8R/wIsIif9XDwA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
-	Ben Segall <bsegall@google.com>,
-	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
+	Damien Le Moal <dlemoal@kernel.org>,
+	Niklas Cassel <cassel@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 244/443] perf: Fix racy update of cpc->hrtimer_interval
-Date: Thu, 10 Dec 2026 14:37:27 +0100
-Message-ID: <20261210134026.615145966@linuxfoundation.org>
+Subject: [PATCH 6.1 245/443] ata: libata-scsi: do not accept subpage code FFh in MODE SELECT
+Date: Thu, 10 Dec 2026 14:37:28 +0100
+Message-ID: <20261210134026.641010341@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -69,67 +68,54 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Benjamin Segall <bsegall@google.com>
+From: Niklas Cassel <cassel@kernel.org>
 
-[ Upstream commit 3bbd85b2f67aff58f2cbec9a7fb705677b94473b ]
+[ Upstream commit b29c40dc150b0b4218c4d6844770892eb6b2f6b5 ]
 
-Updates to cpc->hrtimer_interval can race with reads either in the
-hrtimer itself, or other calls to perf_mux_hrtimer_restart. This is not
-exactly expected to be a common config change, but it's easy enough to
-fix.
+When the SUBPAGE CODE of the mode page in a MODE SELECT parameter list
+is FFh, ata_scsi_mode_select_xlat() rejects it for the control mode
+page, but accepts it for all other mode pages, i.e. for the caching
+mode page, the only other mode page that it supports.
 
-Since there's already an IPI to each cpu to restart the timer, and all
-reads are with irqs disabled, just move the update onto the target cpu.
+However, FFh is not the subpage code of an actual mode page: SPC-7
+(7.5.2) only defines it as the MODE SENSE request code for all
+subpages. SUBPAGE CODE FFh only means "all subpages" in requests, i.e.
+in the MODE SENSE CDB for mode pages and in the LOG SELECT CDB for log
+pages (see SPC-5, 6.8), while the SUBPAGE CODE of a mode page in a MODE
+SELECT parameter list identifies a specific mode page. Also, SAT-2 and
+later versions of SAT define the Caching mode page with the SPF bit set
+to zero (see SAT-6, 10.4.9), i.e. without a SUBPAGE CODE field.
 
-Fixes: 62b856397927 ("perf: Add sysfs entry to adjust multiplexing interval per PMU")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Signed-off-by: Ben Segall <bsegall@google.com>
-Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-Link: https://sashiko.dev/#/patchset/xm265wykhyrv.fsf%40google.com
-Link: https://patch.msgid.link/xm26se1ihlqb.fsf@google.com
-[ sashal: Replaced this_cpc() and cpc with this_cpu_ptr(pmu->pmu_cpu_context) and struct perf_cpu_context, and renamed the existing restart IPI function to the new interval IPI function. ]
+Remove the ALL_SUB_MPAGES case, so that SUBPAGE CODE FFh is rejected
+like any other unsupported subpage.
+
+Fixes: 1b26d29ccd59 ("[libata] scsi: implement MODE SELECT command")
+Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
+Link: https://lore.kernel.org/r/20261103205448.931471-12-cassel@kernel.org
+Signed-off-by: Niklas Cassel <cassel@kernel.org>
+[ sashal: Dropped the ALL_SUB_MPAGES exemption from the subpage check (no subpage switch exists in this tree) and changed the comment to "No mode subpages are supported. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/events/core.c | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+ drivers/ata/libata-scsi.c | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/kernel/events/core.c b/kernel/events/core.c
-index 135cddab253ec..412a8b68f8bdd 100644
---- a/kernel/events/core.c
-+++ b/kernel/events/core.c
-@@ -1138,9 +1138,14 @@ static int perf_mux_hrtimer_restart(struct perf_cpu_context *cpuctx)
- 	return 0;
- }
+diff --git a/drivers/ata/libata-scsi.c b/drivers/ata/libata-scsi.c
+index 8e8a3e8b92641..f94dbc60210dc 100644
+--- a/drivers/ata/libata-scsi.c
++++ b/drivers/ata/libata-scsi.c
+@@ -3944,10 +3944,9 @@ static unsigned int ata_scsi_mode_select_xlat(struct ata_queued_cmd *qc)
+ 	}
  
--static int perf_mux_hrtimer_restart_ipi(void *arg)
-+static int perf_mux_hrtimer_interval_ipi(void *arg)
- {
--	return perf_mux_hrtimer_restart(arg);
-+	struct pmu *pmu = arg;
-+	struct perf_cpu_context *cpuctx = this_cpu_ptr(pmu->pmu_cpu_context);
-+	int ms = pmu->hrtimer_interval_ms;
-+
-+	cpuctx->hrtimer_interval = ns_to_ktime(NSEC_PER_MSEC * ms);
-+	return perf_mux_hrtimer_restart(cpuctx);
- }
- 
- void perf_pmu_disable(struct pmu *pmu)
-@@ -11301,13 +11306,8 @@ perf_event_mux_interval_ms_store(struct device *dev,
- 
- 	/* update all cpuctx for this PMU */
- 	cpus_read_lock();
--	for_each_online_cpu(cpu) {
--		struct perf_cpu_context *cpuctx;
--		cpuctx = per_cpu_ptr(pmu->pmu_cpu_context, cpu);
--		cpuctx->hrtimer_interval = ns_to_ktime(NSEC_PER_MSEC * timer);
--
--		cpu_function_call(cpu, perf_mux_hrtimer_restart_ipi, cpuctx);
--	}
-+	for_each_online_cpu(cpu)
-+		cpu_function_call(cpu, perf_mux_hrtimer_interval_ipi, pmu);
- 	cpus_read_unlock();
- 	mutex_unlock(&mux_interval_mutex);
- 
+ 	/*
+-	 * No mode subpages supported (yet) but asking for _all_
+-	 * subpages may be valid
++	 * No mode subpages are supported.
+ 	 */
+-	if (spg && (spg != ALL_SUB_MPAGES)) {
++	if (spg) {
+ 		fp = (p[0] & 0x40) ? 1 : 0;
+ 		fp += hdr_len + bd_len;
+ 		goto invalid_param;
 -- 
 2.53.0
 
