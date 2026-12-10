@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910622;
-	b=X9cvfydf5JAMSru2qxom53dWk9JLHNh9nW3GZ/oZCNiLHg3AvE8ZhbaDWtUx3wVLTVjR
-	 1ibSJpstPR6gww1mpt079+irLkZc7C+aPZKzPXROeoy6ImKNxkb5bh/FOTyfhZzJjVKYn
-	 opvUvxY7I+s1sT8c8Kcg8AlQhPXVNQFU0kLp6B1Eke4CKXt+u/53tw76InIbVmVRIGISZ
-	 44zy/ZJij+5zX9T63DzNOXjUFAXMk1lKa+YsjHWd3X4J1zmq0+02FAtd/H+6HYHviNaup
-	 GkHeP9qezlFbg4vwZ/TCvRyPEUJ2m+TCv/f3yGzEHmfkvCz/Q2zSLcCYFp3DfY49/NQ==
+	t=1796910625;
+	b=WoaVHMjrJpndEAcGLWp9INBSoZcCv+Sjlqm034m8Pcx6aA+ZvgLV16BfFRu9E8JVf1K1
+	 IbXp9/TqVkLrQU+eMOw2BMy573srjKB/LhSzELUo1Fku3I1u5oEx3BoSASosCy/NOZzYT
+	 z4gUrd4bBBOCYTUl3BMfK7+0mGE5iNjaf/bXDqfkP0NUZY7Qeo0gR9JiKxHO2y6vVWCA2
+	 q4AxYusopqxp3bzyT/fICBgV+zXaAfvSzucLPb8gdsSKGBmJB0OHs+vttRA9ZZ/NjHHrI
+	 TPebMhy6e5jtcZorcWiIg+2NnsEMIiPPHooUnSnZ5FlcJqyRcjzCQLYE4N7wlsYixFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910622;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910625;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=So7Ypc3PxichsSf7r6mW7rbiwm3M62+obI9yeuiS778=;
-	b=v/9YEYEZ7neulz40k6JNq83CcCX0u7Zhf1h5X+qFf73Blmt3L4N9cVdWD9tHTm83VGfJ
-	 Ohh10CsfGsvU5AYrPYbqYNQankSi9zXhw7u3I/gUTAB5QD26rJB3Oy1Iy2M69DraK+YxP
-	 hPnMAa/HPjtYaadDDSF3Bc5NsY45g3/JVngw6BBbz7dJIh5PQu7RyVDR9+Kwf71o6SDe/
-	 y2GEhqk6QjEak1KNDNhnCk3EPFFJhaFS0sLwLVJMl1tsQEqiarOyRmfwBdr8cfyWBsLv8
-	 5KVgic+a99wnSU3bpTc1+75avR72gNID9Gh6U8bvD8y99dNTmVKDzfStPUGsFhKUlcA==
+	bh=Np26My6rjzQaI0J3SgwAKRjFTLprWuTpTgKDhUDgIrU=;
+	b=zWVCwAWWV88bxiMtNHIN+cTC53Y+Xr3kArlipsA0ad6fXHdz452QeAWlkTdIhwHz7/qL
+	 oWX+PRhbH//Ckvnng70SW+taaR8BfFJPENm64QmSmdcePj2/s4xan3i2IG4sC+H3vaX3U
+	 uDl5qdyU/T5+UljE3V0HZUHxRYRtbpW2lb3hKh90sFpU9VTdWLD0M5bHoCW284oW+qJl3
+	 VHf0aIbhrIl1f7wiKmgCUmwozxeKc88gyWZcxDL2XklerF27iI9TLJXKmaGNv2Fp9Zdpr
+	 pRi55I4SQimJH6EivI203WM/O7v5SV9Aey1kBUXl33Wx3surOwpV+o4X8MICrvpl1PQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="TAoW/REH";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZKTfCcEh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79F05606A31A;
-	Thu, 10 Dec 2026 13:50:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38260606A31A;
+	Thu, 10 Dec 2026 13:50:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TAoW/REH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CDBE91F00936;
-	Thu, 10 Dec 2026 13:50:21 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZKTfCcEh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8EA221F0092B;
+	Thu, 10 Dec 2026 13:50:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910622;
-	bh=So7Ypc3PxichsSf7r6mW7rbiwm3M62+obI9yeuiS778=;
+	s=korg; t=1796910625;
+	bh=Np26My6rjzQaI0J3SgwAKRjFTLprWuTpTgKDhUDgIrU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TAoW/REHXnoliG1A6MHNkpjOgF1eQZ6d4KtXmk8Jg/UsZAvE2OnHOgNzKGVf3nwsg
-	 jqxMP500l663JFne1i7eNcqzwSeqNJIIJXm1w27JhfcyN0rXmqIpcsRbJW/hTMZpuh
-	 tgYc+TqG9FiCf1Qb0L9L8plRuNtu9AE63fAP8660=
+	b=ZKTfCcEhMF060TCg3q1HVTHW8J1SDY54ETu1lmTJCLtcBUI/dnvet8UrYOKO1H+eN
+	 y/qiV9x9lbzrFb6yLoY5HBenFrXQbfH2XbN70bGUjixzzZ+Aw8A5BY59sMhVggI7Q/
+	 z3jihtMvRZCakVoR01F/xlNndYPfXEBSpekLHQY0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Nilay Shroff <nilay@linux.ibm.com>,
-	Qiliang Yuan <qiliang.yuan@linux.dev>,
-	Keith Busch <kbusch@kernel.org>,
+	Simon Mikuda <simon.mikuda@streamunlimited.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 178/509] nvme-multipath: apply delayed_removal_secs changes to a pending removal
-Date: Thu, 10 Dec 2026 14:35:25 +0100
-Message-ID: <20261210134028.080162964@linuxfoundation.org>
+Subject: [PATCH 7.3 179/509] Bluetooth: hci_conn: Terminate a PA sync while other PA syncs are open
+Date: Thu, 10 Dec 2026 14:35:26 +0100
+Message-ID: <20261210134028.106301485@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -69,110 +68,73 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Qiliang Yuan <qiliang.yuan@linux.dev>
+From: Simon Mikuda <simon.mikuda@streamunlimited.com>
 
-[ Upstream commit de11351db15666ac50f498f59851d65a2d409232 ]
+[ Upstream commit 28c476588666636008cf27af4f6a3df2c3b9cff5 ]
 
-With delayed_removal_secs set, removing the last path of a namespace
-head doesn't delete the head right away. nvme_mpath_remove_disk()
-queues remove_work with the configured delay, and bios submitted in the
-meantime wait on head->requeue_list in case a path comes back.
+hci_le_big_terminate() keeps a PA sync while another connection with
+HCI_CONN_PA_SYNC has the same BIG. The PA syncs a scan makes to read each
+BASE all have the same unset BIG, so one closed while another is open is
+never terminated:
 
-A write to delayed_removal_secs only takes effect for removals that
-start later. A removal that is already pending keeps the old delay, so
-clearing the attribute leaves the queued bios waiting until that delay
-expires instead of failing them, and lowering or raising it doesn't
-move the pending removal either. When paths remain but none of them is
-usable, for example because they are ANA inaccessible, nothing
-resubmits the queued bios after the attribute is cleared at all.
+    < LE Periodic Advertising Create Sync  50:1E:2D:9E:E7:92
+    > LE Periodic Advertising Sync Established  Sync handle: 40
+    < LE Periodic Advertising Create Sync  5C:B4:7E:26:20:81
+    > LE Periodic Advertising Sync Established  Sync handle: 41
+      (both sync sockets closed)
+    < LE Periodic Advertising Terminate Sync  Sync handle: 0x0029
 
-Requeue a pending remove_work with the new delay when the attribute is
-written, cancelling it first so that the module reference taken for it
-carries over. Have nvme_init_ns_head() cancel the pending removal
-before it drops subsys->lock rather than after, so that a write to the
-attribute cannot requeue the removal once a path is back. When the
-attribute is cleared, kick requeue_work, so that the queued bios fail
-right away if there is still no usable path.
+A later join to the first broadcaster then fails and the BIG sync never
+starts:
 
-With delayed_removal_secs set and no path left, the attribute is
-changed two seconds later and the head is removed after (mean of two
-runs, min-max in parentheses):
+    < LE Periodic Advertising Create Sync  50:1E:2D:9E:E7:92
+    > Command Status  ACL Connection Already Exists (0x0b)
 
-  delay (s)  before (ms)            after (ms)             change
-  30 -> 0    26311 (26103-26518)      8.5 (8-9)            -99.97%
-  30 -> 5    28281 (28037-28525)     5293 (5198-5388)      -81%
-  10 -> 30    8110 (8097-8122)      30094 (30057-30130)    +271%
+    bluetoothd: iso_do_big_sync() bt_io_bcast_accept: bind: File
+    descriptor in bad state (77)
 
-A direct read queued before the 30 -> 0 write fails this long after
-the write, with no path left and with the only path ANA inaccessible
-("> 15000" means it was still queued 15 s later):
+Count only the connections of the same BIG that have the same sync handle.
 
-  paths         before (ms)            after (ms)   change
-  none          26261 (26071-26451)    4.5 (4-5)    -99.98%
-  inaccessible  > 15000                4.5 (4-5)    < -99.97%
-
-Fixes: 62188639ec160 ("nvme-multipath: introduce delayed removal of the multipath head node")
-Suggested-by: Nilay Shroff <nilay@linux.ibm.com>
-Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
-Reviewed-by: Nilay Shroff <nilay@linux.ibm.com>
-Signed-off-by: Keith Busch <kbusch@kernel.org>
+Fixes: fcb89f120376 ("Bluetooth: ISO: Fix bcast listener cleanup")
+Signed-off-by: Simon Mikuda <simon.mikuda@streamunlimited.com>
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/nvme/host/core.c      |  7 +++++--
- drivers/nvme/host/multipath.c | 11 +++++++++++
- 2 files changed, 16 insertions(+), 2 deletions(-)
+ net/bluetooth/hci_conn.c | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
-index 00ff9bd54d466..e8b6634384a40 100644
---- a/drivers/nvme/host/core.c
-+++ b/drivers/nvme/host/core.c
-@@ -4221,12 +4221,15 @@ static int nvme_init_ns_head(struct nvme_ns *ns, struct nvme_ns_info *info)
- 
- 	list_add_tail_rcu(&ns->siblings, &head->list);
- 	ns->head = head;
--	mutex_unlock(&ctrl->subsys->lock);
--
- #ifdef CONFIG_NVME_MULTIPATH
-+	/*
-+	 * Cancel a pending head removal under subsys->lock, so that
-+	 * delayed_removal_secs_store() never requeues it once a path is back.
-+	 */
- 	if (cancel_delayed_work(&head->remove_work))
- 		module_put(THIS_MODULE);
- #endif
-+	mutex_unlock(&ctrl->subsys->lock);
- 	return 0;
- 
- out_put_ns_head:
-diff --git a/drivers/nvme/host/multipath.c b/drivers/nvme/host/multipath.c
-index 05b248e97e071..cb8eb4ed2e1ce 100644
---- a/drivers/nvme/host/multipath.c
-+++ b/drivers/nvme/host/multipath.c
-@@ -1172,6 +1172,13 @@ static ssize_t delayed_removal_secs_store(struct device *dev,
- 	mutex_lock(&head->subsys->lock);
- 	head->delayed_removal_secs = sec;
- 	assign_bit(NVME_NSHEAD_QUEUE_IF_NO_PATH, &head->flags, sec);
-+	/*
-+	 * Apply the new delay to a removal that is still pending. The module
-+	 * reference taken for it carries over to the requeued work.
-+	 */
-+	if (cancel_delayed_work(&head->remove_work))
-+		queue_delayed_work(nvme_wq, &head->remove_work,
-+				   nvme_delayed_removal_jiffies(sec));
- 	mutex_unlock(&head->subsys->lock);
- 	/*
- 	 * Ensure that update to NVME_NSHEAD_QUEUE_IF_NO_PATH is seen
-@@ -1179,6 +1186,10 @@ static ssize_t delayed_removal_secs_store(struct device *dev,
- 	 */
- 	synchronize_srcu(&head->srcu);
- 
-+	/* Resubmit queued bios, so that they fail without a usable path */
-+	if (!sec)
-+		kblockd_schedule_work(&head->requeue_work);
-+
- 	return count;
+diff --git a/net/bluetooth/hci_conn.c b/net/bluetooth/hci_conn.c
+index eebd73988bf66..513505e456277 100644
+--- a/net/bluetooth/hci_conn.c
++++ b/net/bluetooth/hci_conn.c
+@@ -857,6 +857,18 @@ static void find_bis(struct hci_conn *conn, void *data)
+ 	d->count++;
  }
  
++static void find_pa_sync(struct hci_conn *conn, void *data)
++{
++	struct iso_list_data *d = data;
++
++	/* Ignore if BIG or PA sync doesn't match */
++	if (d->big != conn->iso_qos.bcast.big ||
++	    d->sync_handle != conn->sync_handle)
++		return;
++
++	d->count++;
++}
++
+ static int hci_le_big_terminate(struct hci_dev *hdev, struct hci_conn *conn)
+ {
+ 	struct iso_list_data *d;
+@@ -874,7 +886,7 @@ static int hci_le_big_terminate(struct hci_dev *hdev, struct hci_conn *conn)
+ 
+ 	if (conn->type == PA_LINK &&
+ 	    test_and_clear_bit(HCI_CONN_PA_SYNC, conn->flags)) {
+-		hci_conn_hash_list_flag(hdev, find_bis, PA_LINK,
++		hci_conn_hash_list_flag(hdev, find_pa_sync, PA_LINK,
+ 					HCI_CONN_PA_SYNC, d);
+ 
+ 		if (!d->count)
 -- 
 2.53.0
 
