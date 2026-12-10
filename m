@@ -1,32 +1,52 @@
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796916949;
+	b=LeSMyt9WkCHe1BL3QO71NLG75+Jqf6aFcfFnIvhMVoTMHoVyG3622jlQqL4+sHaIjnWx
+	 4v7BAj82tIric3/kCs5OvyMXij65Dq5XtN2dWkntQhh2kR19WW8JyAg795Kdl2skwzEW9
+	 65RISSDWgaIJCHNpu4s4xi6ulZDKMkyg7Qbh1yM5LIAdlb84qTETs3SimriyEyoCi0o8J
+	 xvl/uZHLmr+ZX0Y4KmOdIf/GrvVw68lvUJL9MYMNAeZfD6OGXoMu1KIauBvTH/tDx9oWD
+	 NpMtAB/W5q48KEGVJ27SQlOiZvzaomvk9KHcwGeXzHUTQ9NYTJJT+F6w8MDijkwsC1A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916949;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=aQBUMfN7JSyPRbqGjQcia/Ft6Q70yqvr0fB2Knv2Mts=;
+	b=wHN9nNMXxOe9bTTaGP9nwqRDwTD9kFXaskGrHRGxMFPIleTAByfRuJIf+NYGIaFRK4HF
+	 ugl18p8AFDe/WLuyZel4o7QseyeBHCJZtquICOG7t3DxN3JK5NqI9UhCzISahCk0dWPGD
+	 PTnHOJxebIqbcISxwkS7HE0SxmFFcALMH2rYvbS6cL71z8EID4/o9Lb0ydnhk9qCnc1P7
+	 A0Gq7IruS76/2r16Xh6pr7hlVHVHy+mQ79TLHu6takE7E7N09RBcxnCSdg7mdfT1YTHYE
+	 RPqwQrV/KA2ZskjlCT14SL9U5WR9tnNcpqCo5gV3JBzdaWa6IQpBTEwDNmWlIieVoMQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UxUeHgpO;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DC67606A31D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EF00606A31A;
 	Thu, 10 Dec 2026 15:35:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GkSCtwmo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 654CC1F00A04;
-	Thu, 10 Dec 2026 15:35:18 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UxUeHgpO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54E2C1F0092B;
+	Thu, 10 Dec 2026 15:35:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916919;
-	bh=cV96NZlBZZJCMsd0Buh7nugvhj0UhXazs9FVWxc/Oc8=;
+	s=korg; t=1796916948;
+	bh=aQBUMfN7JSyPRbqGjQcia/Ft6Q70yqvr0fB2Knv2Mts=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GkSCtwmom1QHK3q96ZqgujXBfay278AewaSSTUb8xHahCaAvV4r0n+wh4ZjKnwz57
-	 yJ7YsaHU1m+O/smtkm4/J3vD1Cz40oa1ZDVsGswgWcMbwNEojs8vWz0FD784+rbIa0
-	 zFKtc24doG2HtkknaMjPfBiIcw8bkbb/mAnwdKss=
+	b=UxUeHgpOqYoQqKkxQ7bVrPWOukmdsGprRJ6gsaNJinpug2gW/oOtjwBZr6RYp3Cz8
+	 Fum7iUWWu4+88VBWVlRuAue9oEMfhuIEMpYCKvffS7r8NPe3ez/zxcq9PeZwjcXVpu
+	 pextZZNNrKORnru01Ftteais3fKJeFl1XaaOVb3g=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Tony Battersby <tonyb@cybernetics.com>,
-	Moshe Shemesh <moshe@nvidia.com>,
-	Edward Srouji <edwards@nvidia.com>,
-	Leon Romanovsky <leon@kernel.org>,
+	syzbot+b0e3b77ffaa8a4067ce5@syzkaller.appspotmail.com,
+	Jens Axboe <axboe@kernel.dk>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 046/443] RDMA/mlx5: Skip vport context query on FW without ib_virt support
-Date: Thu, 10 Dec 2026 14:34:09 +0100
-Message-ID: <20261210134021.044405290@linuxfoundation.org>
+Subject: [PATCH 6.1 055/443] io_uring/tctx: add separate lock for list of tctxs in ctx
+Date: Thu, 10 Dec 2026 14:34:18 +0100
+Message-ID: <20261210134021.357821843@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -48,64 +68,311 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Moshe Shemesh <moshe@nvidia.com>
+From: Jens Axboe <axboe@kernel.dk>
 
-[ Upstream commit e7732ec135b501e87ab060d992b3b5f2ec4396c9 ]
+Commit 5623eb1ed035f01dfa620366a82b667545b10c82 upstream.
 
-Since commit b02289b3d60f ("RDMA: Validate grh_required when handling
-AVs"), mlx5_port_immutable() unconditionally issues
-QUERY_HCA_VPORT_CONTEXT on InfiniBand ports to read grh_required.
-Devices that do not support the InfiniBand virtualization interface
-(ib_virt cleared) are not guaranteed to implement this command. For
-example, Connect-IB with FW 10.10.5020 rejects it and mlx5_ib fails to
-probe:
+ctx->tcxt_list holds the tasks using this ring, and it's currently
+protected by the normal ctx->uring_lock. However, this can cause a
+circular locking issue, as reported by syzbot, where cancelations off
+exec end up needing to remove an entry from this list:
 
-  mlx5_core 0000:01:00.0: mlx5_cmd_out_err:810:(pid 731): QUERY_HCA_VPORT_CONTEXT(0x762) op_mod(0x0) failed, status bad operation(0x2), syndrome (0x3590f5), err(-22)
-  infiniband mlx5_0: Couldn't create per-port data
-  mlx5_ib.rdma: probe of mlx5_core.rdma.0 failed with error -12
+======================================================
+WARNING: possible circular locking dependency detected
+syzkaller #0 Tainted: G             L
+------------------------------------------------------
+syz.0.9999/12287 is trying to acquire lock:
+ffff88805851c0a8 (&ctx->uring_lock){+.+.}-{4:4}, at: io_uring_del_tctx_node+0xf0/0x2c0 io_uring/tctx.c:179
 
-All other HCA vport context users in mlx5_ib are already gated on
-ib_virt, either directly, as in set_has_smi_cap(),
-mlx5_ib_get_plane_num() and mlx5_ib_modify_port(), or via
-mlx5_use_mad_ifc(), which selects MAD_IFC for port queries when
-ib_virt is not supported.
+but task is already holding lock:
+ffff88802db5a2e0 (&sig->cred_guard_mutex){+.+.}-{4:4}, at: prepare_bprm_creds fs/exec.c:1360 [inline]
+ffff88802db5a2e0 (&sig->cred_guard_mutex){+.+.}-{4:4}, at: bprm_execve+0xb9/0x1400 fs/exec.c:1733
 
-Skipping the query loses nothing. grh_required indicates a GID-based
-vport, which only exists with InfiniBand virtualization. Without
-ib_virt the port is always LID-based and the field is zero, even on
-firmware that accepts the command. This also matches the behavior
-before b02289b3d60f, when grh_required was filled in only by
-mlx5_query_hca_port() and was never set on the MAD_IFC path.
+which lock already depends on the new lock.
 
-Fixes: b02289b3d60f ("RDMA: Validate grh_required when handling AVs")
-Cc: stable@vger.kernel.org
-Reported-by: Tony Battersby <tonyb@cybernetics.com>
-Closes: https://lore.kernel.org/all/064dfa67-8fd4-40f0-b925-6d1e0cd42e6a@cybernetics.com/
-Tested-by: Tony Battersby <tonyb@cybernetics.com>
-Signed-off-by: Moshe Shemesh <moshe@nvidia.com>
-Signed-off-by: Edward Srouji <edwards@nvidia.com>
-Link: https://patch.msgid.link/20261112-moshe-ib-virt-guard-v1-1-6d2caf8bdb1b@nvidia.com
-Signed-off-by: Leon Romanovsky <leon@kernel.org>
-[ sashal: Context lines adjusted: the backport's surrounding code calls mlx5_query_hca_vport_context() directly, without the upstream smi_to_native_portnum() port translation. ]
+the existing dependency chain (in reverse order) is:
+
+-> #2 (&sig->cred_guard_mutex){+.+.}-{4:4}:
+       __mutex_lock_common kernel/locking/mutex.c:614 [inline]
+       __mutex_lock+0x187/0x1350 kernel/locking/mutex.c:776
+       proc_pid_attr_write+0x547/0x630 fs/proc/base.c:2837
+       vfs_write+0x27e/0xb30 fs/read_write.c:684
+       ksys_write+0x145/0x250 fs/read_write.c:738
+       do_syscall_x64 arch/x86/entry/syscall_64.c:63 [inline]
+       do_syscall_64+0xec/0xf80 arch/x86/entry/syscall_64.c:94
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+-> #1 (sb_writers#3){.+.+}-{0:0}:
+       percpu_down_read_internal include/linux/percpu-rwsem.h:53 [inline]
+       percpu_down_read_freezable include/linux/percpu-rwsem.h:83 [inline]
+       __sb_start_write include/linux/fs/super.h:19 [inline]
+       sb_start_write+0x4d/0x1c0 include/linux/fs/super.h:125
+       mnt_want_write+0x41/0x90 fs/namespace.c:499
+       open_last_lookups fs/namei.c:4529 [inline]
+       path_openat+0xadd/0x3dd0 fs/namei.c:4784
+       do_filp_open+0x1fa/0x410 fs/namei.c:4814
+       io_openat2+0x3e0/0x5c0 io_uring/openclose.c:143
+       __io_issue_sqe+0x181/0x4b0 io_uring/io_uring.c:1792
+       io_issue_sqe+0x165/0x1060 io_uring/io_uring.c:1815
+       io_queue_sqe io_uring/io_uring.c:2042 [inline]
+       io_submit_sqe io_uring/io_uring.c:2320 [inline]
+       io_submit_sqes+0xbf4/0x2140 io_uring/io_uring.c:2434
+       __do_sys_io_uring_enter io_uring/io_uring.c:3280 [inline]
+       __se_sys_io_uring_enter+0x2e0/0x2b60 io_uring/io_uring.c:3219
+       do_syscall_x64 arch/x86/entry/syscall_64.c:63 [inline]
+       do_syscall_64+0xec/0xf80 arch/x86/entry/syscall_64.c:94
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+-> #0 (&ctx->uring_lock){+.+.}-{4:4}:
+       check_prev_add kernel/locking/lockdep.c:3165 [inline]
+       check_prevs_add kernel/locking/lockdep.c:3284 [inline]
+       validate_chain kernel/locking/lockdep.c:3908 [inline]
+       __lock_acquire+0x15a6/0x2cf0 kernel/locking/lockdep.c:5237
+       lock_acquire+0x107/0x340 kernel/locking/lockdep.c:5868
+       __mutex_lock_common kernel/locking/mutex.c:614 [inline]
+       __mutex_lock+0x187/0x1350 kernel/locking/mutex.c:776
+       io_uring_del_tctx_node+0xf0/0x2c0 io_uring/tctx.c:179
+       io_uring_clean_tctx+0xd4/0x1a0 io_uring/tctx.c:195
+       io_uring_cancel_generic+0x6ca/0x7d0 io_uring/cancel.c:646
+       io_uring_task_cancel include/linux/io_uring.h:24 [inline]
+       begin_new_exec+0x10ed/0x2440 fs/exec.c:1131
+       load_elf_binary+0x9f8/0x2d70 fs/binfmt_elf.c:1010
+       search_binary_handler fs/exec.c:1669 [inline]
+       exec_binprm fs/exec.c:1701 [inline]
+       bprm_execve+0x92e/0x1400 fs/exec.c:1753
+       do_execveat_common+0x510/0x6a0 fs/exec.c:1859
+       do_execve fs/exec.c:1933 [inline]
+       __do_sys_execve fs/exec.c:2009 [inline]
+       __se_sys_execve fs/exec.c:2004 [inline]
+       __x64_sys_execve+0x94/0xb0 fs/exec.c:2004
+       do_syscall_x64 arch/x86/entry/syscall_64.c:63 [inline]
+       do_syscall_64+0xec/0xf80 arch/x86/entry/syscall_64.c:94
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+other info that might help us debug this:
+
+Chain exists of:
+  &ctx->uring_lock --> sb_writers#3 --> &sig->cred_guard_mutex
+
+ Possible unsafe locking scenario:
+
+       CPU0                    CPU1
+       ----                    ----
+  lock(&sig->cred_guard_mutex);
+                               lock(sb_writers#3);
+                               lock(&sig->cred_guard_mutex);
+  lock(&ctx->uring_lock);
+
+ *** DEADLOCK ***
+
+1 lock held by syz.0.9999/12287:
+ #0: ffff88802db5a2e0 (&sig->cred_guard_mutex){+.+.}-{4:4}, at: prepare_bprm_creds fs/exec.c:1360 [inline]
+ #0: ffff88802db5a2e0 (&sig->cred_guard_mutex){+.+.}-{4:4}, at: bprm_execve+0xb9/0x1400 fs/exec.c:1733
+
+stack backtrace:
+CPU: 0 UID: 0 PID: 12287 Comm: syz.0.9999 Tainted: G             L      syzkaller #0 PREEMPT(full)
+Tainted: [L]=SOFTLOCKUP
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 10/25/2025
+Call Trace:
+ <TASK>
+ dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
+ print_circular_bug+0x2e2/0x300 kernel/locking/lockdep.c:2043
+ check_noncircular+0x12e/0x150 kernel/locking/lockdep.c:2175
+ check_prev_add kernel/locking/lockdep.c:3165 [inline]
+ check_prevs_add kernel/locking/lockdep.c:3284 [inline]
+ validate_chain kernel/locking/lockdep.c:3908 [inline]
+ __lock_acquire+0x15a6/0x2cf0 kernel/locking/lockdep.c:5237
+ lock_acquire+0x107/0x340 kernel/locking/lockdep.c:5868
+ __mutex_lock_common kernel/locking/mutex.c:614 [inline]
+ __mutex_lock+0x187/0x1350 kernel/locking/mutex.c:776
+ io_uring_del_tctx_node+0xf0/0x2c0 io_uring/tctx.c:179
+ io_uring_clean_tctx+0xd4/0x1a0 io_uring/tctx.c:195
+ io_uring_cancel_generic+0x6ca/0x7d0 io_uring/cancel.c:646
+ io_uring_task_cancel include/linux/io_uring.h:24 [inline]
+ begin_new_exec+0x10ed/0x2440 fs/exec.c:1131
+ load_elf_binary+0x9f8/0x2d70 fs/binfmt_elf.c:1010
+ search_binary_handler fs/exec.c:1669 [inline]
+ exec_binprm fs/exec.c:1701 [inline]
+ bprm_execve+0x92e/0x1400 fs/exec.c:1753
+ do_execveat_common+0x510/0x6a0 fs/exec.c:1859
+ do_execve fs/exec.c:1933 [inline]
+ __do_sys_execve fs/exec.c:2009 [inline]
+ __se_sys_execve fs/exec.c:2004 [inline]
+ __x64_sys_execve+0x94/0xb0 fs/exec.c:2004
+ do_syscall_x64 arch/x86/entry/syscall_64.c:63 [inline]
+ do_syscall_64+0xec/0xf80 arch/x86/entry/syscall_64.c:94
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7ff3a8b8f749
+Code: ff ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 40 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 a8 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007ff3a9a97038 EFLAGS: 00000246 ORIG_RAX: 000000000000003b
+RAX: ffffffffffffffda RBX: 00007ff3a8de5fa0 RCX: 00007ff3a8b8f749
+RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000200000000400
+RBP: 00007ff3a8c13f91 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
+R13: 00007ff3a8de6038 R14: 00007ff3a8de5fa0 R15: 00007ff3a8f0fa28
+ </TASK>
+
+Add a separate lock just for the tctx_list, tctx_lock. This can nest
+under ->uring_lock, where necessary, and be used separately for list
+manipulation. For the cancelation off exec side, this removes the
+need to grab ->uring_lock, hence fixing the circular locking
+dependency.
+
+Reported-by: syzbot+b0e3b77ffaa8a4067ce5@syzkaller.appspotmail.com
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
+[axboe: 6.1 has io_uring_try_cancel_iowq() and
+io_register_iowq_max_workers() in io_uring.c]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/infiniband/hw/mlx5/main.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ include/linux/io_uring_types.h | 8 +++++++-
+ io_uring/cancel.c              | 3 +++
+ io_uring/io_uring.c            | 9 +++++++++
+ io_uring/tctx.c                | 8 ++++----
+ 4 files changed, 23 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/infiniband/hw/mlx5/main.c b/drivers/infiniband/hw/mlx5/main.c
-index a1a6aca8aff1b..598f356623648 100644
---- a/drivers/infiniband/hw/mlx5/main.c
-+++ b/drivers/infiniband/hw/mlx5/main.c
-@@ -2928,7 +2928,8 @@ static int mlx5_port_immutable(struct ib_device *ibdev, u32 port_num,
- 	if (err)
- 		return err;
+diff --git a/include/linux/io_uring_types.h b/include/linux/io_uring_types.h
+index 2bd01109e0ec9..13def71c956fe 100644
+--- a/include/linux/io_uring_types.h
++++ b/include/linux/io_uring_types.h
+@@ -337,11 +337,17 @@ struct io_ring_ctx {
+ 	struct user_struct		*user;
+ 	struct mm_struct		*mm_account;
  
--	if (ll == IB_LINK_LAYER_INFINIBAND) {
-+	if (ll == IB_LINK_LAYER_INFINIBAND &&
-+	    MLX5_CAP_GEN(dev->mdev, ib_virt)) {
- 		err = mlx5_query_hca_vport_context(dev->mdev, 0, port_num, 0,
- 						   &rep);
- 		if (err)
++	/*
++	 * List of tctx nodes for this ctx, protected by tctx_lock. For
++	 * cancelation purposes, nests under uring_lock.
++	 */
++	struct list_head		tctx_list;
++	struct mutex			tctx_lock;
++
+ 	/* ctx exit and cancelation */
+ 	struct llist_head		fallback_llist;
+ 	struct delayed_work		fallback_work;
+ 	struct work_struct		exit_work;
+-	struct list_head		tctx_list;
+ 	struct completion		ref_comp;
+ 
+ 	/* io-wq management, e.g. thread count */
+diff --git a/io_uring/cancel.c b/io_uring/cancel.c
+index 6b82f485b39d8..696cff58c4192 100644
+--- a/io_uring/cancel.c
++++ b/io_uring/cancel.c
+@@ -185,7 +185,9 @@ static int __io_async_cancel(struct io_cancel_data *cd,
+ 	} while (1);
+ 
+ 	/* slow path, try all io-wq's */
++	__set_current_state(TASK_RUNNING);
+ 	io_ring_submit_lock(ctx, issue_flags);
++	mutex_lock(&ctx->tctx_lock);
+ 	ret = -ENOENT;
+ 	list_for_each_entry(node, &ctx->tctx_list, ctx_node) {
+ 		/* has been done above, don't count what is running there */
+@@ -198,6 +200,7 @@ static int __io_async_cancel(struct io_cancel_data *cd,
+ 			nr++;
+ 		}
+ 	}
++	mutex_unlock(&ctx->tctx_lock);
+ 	io_ring_submit_unlock(ctx, issue_flags);
+ 	if (all)
+ 		return nr;
+diff --git a/io_uring/io_uring.c b/io_uring/io_uring.c
+index cedb21c1295ef..1434e3a3d658e 100644
+--- a/io_uring/io_uring.c
++++ b/io_uring/io_uring.c
+@@ -316,6 +316,7 @@ static __cold struct io_ring_ctx *io_ring_ctx_alloc(struct io_uring_params *p)
+ 	init_llist_head(&ctx->rsrc_put_llist);
+ 	init_llist_head(&ctx->work_llist);
+ 	INIT_LIST_HEAD(&ctx->tctx_list);
++	mutex_init(&ctx->tctx_lock);
+ 	ctx->submit_state.free_list.next = NULL;
+ 	INIT_WQ_LIST(&ctx->locked_free_list);
+ 	INIT_DELAYED_WORK(&ctx->fallback_work, io_fallback_req_func);
+@@ -2942,6 +2943,7 @@ static __cold void io_ring_exit_work(struct work_struct *work)
+ 	exit.ctx = ctx;
+ 
+ 	mutex_lock(&ctx->uring_lock);
++	mutex_lock(&ctx->tctx_lock);
+ 	while (!list_empty(&ctx->tctx_list)) {
+ 		WARN_ON_ONCE(time_after(jiffies, timeout));
+ 
+@@ -2953,6 +2955,7 @@ static __cold void io_ring_exit_work(struct work_struct *work)
+ 		if (WARN_ON_ONCE(ret))
+ 			continue;
+ 
++		mutex_unlock(&ctx->tctx_lock);
+ 		mutex_unlock(&ctx->uring_lock);
+ 		/*
+ 		 * See comment above for
+@@ -2969,7 +2972,9 @@ static __cold void io_ring_exit_work(struct work_struct *work)
+ 		if (exit.in_cancel)
+ 			schedule_timeout_idle(HZ / 20);
+ 		mutex_lock(&ctx->uring_lock);
++		mutex_lock(&ctx->tctx_lock);
+ 	}
++	mutex_unlock(&ctx->tctx_lock);
+ 	mutex_unlock(&ctx->uring_lock);
+ 	spin_lock(&ctx->completion_lock);
+ 	spin_unlock(&ctx->completion_lock);
+@@ -3065,6 +3070,7 @@ static __cold bool io_uring_try_cancel_iowq(struct io_ring_ctx *ctx)
+ 	bool ret = false;
+ 
+ 	mutex_lock(&ctx->uring_lock);
++	mutex_lock(&ctx->tctx_lock);
+ 	list_for_each_entry(node, &ctx->tctx_list, ctx_node) {
+ 		struct io_uring_task *tctx = node->task->io_uring;
+ 
+@@ -3077,6 +3083,7 @@ static __cold bool io_uring_try_cancel_iowq(struct io_ring_ctx *ctx)
+ 		cret = io_wq_cancel_cb(tctx->io_wq, io_cancel_ctx_cb, ctx, true);
+ 		ret |= (cret != IO_WQ_CANCEL_NOTFOUND);
+ 	}
++	mutex_unlock(&ctx->tctx_lock);
+ 	mutex_unlock(&ctx->uring_lock);
+ 
+ 	return ret;
+@@ -4121,6 +4128,7 @@ static __cold int io_register_iowq_max_workers(struct io_ring_ctx *ctx,
+ 		return 0;
+ 
+ 	/* now propagate the restriction to all registered users */
++	mutex_lock(&ctx->tctx_lock);
+ 	list_for_each_entry(node, &ctx->tctx_list, ctx_node) {
+ 		struct io_uring_task *tctx = node->task->io_uring;
+ 
+@@ -4132,6 +4140,7 @@ static __cold int io_register_iowq_max_workers(struct io_ring_ctx *ctx,
+ 		/* ignore errors, it always returns zero anyway */
+ 		(void)io_wq_max_workers(tctx->io_wq, new_count);
+ 	}
++	mutex_unlock(&ctx->tctx_lock);
+ 	return 0;
+ err:
+ 	if (sqd) {
+diff --git a/io_uring/tctx.c b/io_uring/tctx.c
+index f94ff56fe8742..eb4f4ec2f7a34 100644
+--- a/io_uring/tctx.c
++++ b/io_uring/tctx.c
+@@ -138,9 +138,9 @@ int __io_uring_add_tctx_node(struct io_ring_ctx *ctx)
+ 			return ret;
+ 		}
+ 
+-		mutex_lock(&ctx->uring_lock);
++		mutex_lock(&ctx->tctx_lock);
+ 		list_add(&node->ctx_node, &ctx->tctx_list);
+-		mutex_unlock(&ctx->uring_lock);
++		mutex_unlock(&ctx->tctx_lock);
+ 	}
+ 	return 0;
+ }
+@@ -178,9 +178,9 @@ __cold void io_uring_del_tctx_node(unsigned long index)
+ 	WARN_ON_ONCE(current != node->task);
+ 	WARN_ON_ONCE(list_empty(&node->ctx_node));
+ 
+-	mutex_lock(&node->ctx->uring_lock);
++	mutex_lock(&node->ctx->tctx_lock);
+ 	list_del(&node->ctx_node);
+-	mutex_unlock(&node->ctx->uring_lock);
++	mutex_unlock(&node->ctx->tctx_lock);
+ 
+ 	if (tctx->last == node->ctx)
+ 		tctx->last = NULL;
 -- 
 2.53.0
 
