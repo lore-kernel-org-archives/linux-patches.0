@@ -1,52 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915752;
-	b=RvnGf7BawCg0ZewNkGlONdo7dKpLFaCEfAec3RFx9RgpDS0AGRsCt2w0N2/Jl2LQX7md
-	 /WhJPx7frogSTCmpIcTi31N+LAoru6ENZ87XS4rZi9XD2yGVn0ey7qLJc3UvyD11ZOhzJ
-	 BjfhQViyXs7BkMYxTy8UNEwJ1ErvN1X8OtEXpdeHMTkmnPb5fXrGLRtxWC8f3XxhJspOE
-	 jnxw4nbwv2QMjsz9/RWOtBUb8pCScV+wD8enANqhUC67BQuodsRiaGT7vEX1bVufDdj8/
-	 YazAwY9c5CLtyc3IAL9HVjFIy39xc18R6MNBfHuq649y+RHe/Ibi4hdQoPzXM59RLhw==
+	t=1796915755;
+	b=u6azHfBsy4yEQpih39YIcjZSARphCPmWzyhhRN7oqO3WQxALrfpFxew9akcr1IlVfe0p
+	 ++bDeGZsV65u17i/YZ3XubSXvZ5pBZGZXVr9hXNHwRpUbLzGYkGQe0MWOezxV1ZrY/xMd
+	 2LEvaKmSuHZpulYVQWTX1Zl+IT/ZFYXWoR6AH/pTbcl6LVKGf8NUMdm+UkCNRB1TM7YDc
+	 /FKx/gmfcbveVgntrzer9zBF5Oq9PQY8nStC9ubZrerYGOJZ35b/8In5/rpZrsvy4w6WC
+	 W1vL9A3NrljMZpz5lKk8eT3YPoycO+2la5cdwBuRdK4qT17oym1vwVR+2/fyPAmlj3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915752;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915755;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=iVj6EvCxBC3yOU7bjzILE6sE+VHXLnZE+t/iQEx5Rxs=;
-	b=oj0q31VXjmu4Z2NlE9pDGJi8+VNgEOQUaj/a7YyUxp6zdIZGKkW7Gf9udkkeAwVDiv+n
-	 U8+JoqUWjfION+iE3LWQ3DOOihuaekP/1vb+TFjxQGf0Ul7z7CVKIqCnNmHeOGCsOwGUH
-	 iiKX7SYUo91nNaPPsJyph9Y9D0uZlb8Uje+S3+FSoLGuyok8HdzkUDvWhrizosEzufEKI
-	 XAqx5myZMyqslDf59IifiLcxW6h0nYj2XNPIdB9O+8PYYf3NbwW0wf3gd5mu3mYGUj/OE
-	 ddYgs0X2zEm6rLZWK7cTBEI4rC4S9GLUBHQ5c1tVJ3HWB5lx6iYdVHLRt8Bbc1h5MCA==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=kKmW1Uc0VkkL4/PggdNzEcgdwCm+lmILGiC91fgYZeM=;
+	b=cGXyL1hV5PFF0tCEeANwTTbKYRP5UjeTrAADKbip958Zf2QcUjwmds4MDTPjC6jM949O
+	 lK3rkKwRbJUya0F2qe/FDzEcIECQhVVdp8S+m6H6fYy+bOsxGx33VH+aoTjL+zFtZQ6mp
+	 +WsOImH1LXwwDxEVe6ESmBsoEZ3TWn1IaSrrpSDGZqTDOB8vlHMyhgyCKcm3H6y7zzfo1
+	 cNsP1s21Y7ZVBHKwyhLTY31xjpIHCveAyOhngosYO52TGYqVqw9/OLKrKLoB3q110Ed1q
+	 gYS2saxTRPVw2G9BJ700STEUgck3DDsnIph3jNBvsI98iig54CUEihKR2IaSw0Mul9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EkLgbzjr;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H2tm6Jd0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B46A606A31A;
-	Thu, 10 Dec 2026 15:15:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 136A9606A31A;
+	Thu, 10 Dec 2026 15:15:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EkLgbzjr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 874D91F0092B;
-	Thu, 10 Dec 2026 15:15:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H2tm6Jd0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C9171F0092B;
+	Thu, 10 Dec 2026 15:15:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915752;
-	bh=iVj6EvCxBC3yOU7bjzILE6sE+VHXLnZE+t/iQEx5Rxs=;
+	s=korg; t=1796915754;
+	bh=kKmW1Uc0VkkL4/PggdNzEcgdwCm+lmILGiC91fgYZeM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EkLgbzjr9CB8P/BX129Voauss+vDHLS/uzw7T5gwQnmE2rpjHC7u89JRRPyIm25n2
-	 +18xUGZ2UTQvrdmYv4tNumNUk823WhtIgUn9eCsgEJkOJ6TrqpcLmRCvLKBT3PZkK0
-	 FOJoknPARcPaW4657IsOEHeXvNMLD/5DGqsBF+RQ=
+	b=H2tm6Jd0oULqKZ4Qaz816w+HHSIiAznrHwaSzvcS2BpiAm6UCoi8eNsaOzSeqbhep
+	 Eda0XI36Ozn6KSvqDAaLN2QshLBuC8Y+dxQBiPoah/oY8egLBub02BrRt31fDPUG5U
+	 EUBTuaci40mlIcCqNKYaSDAi4wM8KPeM88Lw+MQ8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable <stable@kernel.org>,
-	"William A. Kennington III" <william@wkennington.com>,
-	Oliver Neukum <oneukum@suse.com>
-Subject: [PATCH 6.6 140/502] USB: cdc-acm: refuse writes after disconnect
-Date: Thu, 10 Dec 2026 14:34:48 +0100
-Message-ID: <20261210134026.919673731@linuxfoundation.org>
+	Seohyeon Maeng <bioloidgp@gmail.com>,
+	minki@morningstarsec.dev,
+	YanXin Li <fadouse@pm.me>,
+	Jason Wang <jasowangio@gmail.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.6 104/502] vhost: reject used ring batches larger than the ring
+Date: Thu, 10 Dec 2026 14:34:12 +0100
+Message-ID: <20261210134025.968104447@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -62,113 +66,59 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.6-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: William A. Kennington III <william@wkennington.com>
+From: Michael S. Tsirkin <mst@redhat.com>
 
-commit b92566b2648c5661a571f693336dba7a32d5dc3b upstream.
+[ Upstream commit 700737df3b825a1b9d0724acfc62b177f1e723df ]
 
-Commit 7fb57a019f94 ("USB: cdc-acm: Fix potential deadlock (lockdep
-warning)") stopped clearing acm->dev in acm_disconnect() and replaced
-ACM_READY() with acm->disconnected, but left the write path checking
-!acm->dev and dropped the disconnect check from acm_tty_write_room().
-Because acm_disconnect() frees the write buffers with
-usb_free_coherent() and acm_probe() only pins acm->control, a late
-acm_tty_write() call dereferences freed memory.
+A compliant driver never has more than vq->num buffers in flight at
+once, so a batch accumulated before used->idx advances never exceeds
+vq->num.
 
-This can happen when a CDC-ACM device disconnects while a file
-descriptor remains open with a line discipline such as mctp-serial
-attached. Hangup closes the line discipline, but a subsequent reopen of
-the hung-up TTY calls tty_reopen() -> tty_ldisc_reinit() from the saved
-c_line before acm_tty_open() fails with -ENODEV. Because the original
-descriptor keeps tty->count non-zero, the reinitialized mctp-serial
-instance stays attached and faults in memcpy() inside acm_tty_write() on
-the freed wb->buf when transmitting.
+Reject used count > vq->num in
+vhost_add_used_n()/vhost_add_used_n_in_order().
 
-Pin acm->data alongside acm->control until acm_port_destruct() so the
-unlocked dev_vdbg() in acm_tty_write() stays valid across disconnect,
-check acm->disconnected at the start of the write_lock critical section,
-report zero room in acm_tty_write_room() once disconnected, and set
-acm->disconnected under write_lock in acm_disconnect() so any concurrent
-writer finishes before the URBs are poisoned and the buffers are freed.
-
-Fixes: 7fb57a019f94 ("USB: cdc-acm: Fix potential deadlock (lockdep warning)")
-Cc: stable <stable@kernel.org>
-Signed-off-by: William A. Kennington III <william@wkennington.com>
-Acked-by: Oliver Neukum <oneukum@suse.com>
-Link: https://patch.msgid.link/20261120070353.956978-1-william@wkennington.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: stable@vger.kernel.org
+Reported-by: Seohyeon Maeng <bioloidgp@gmail.com>
+Reported-by: minki@morningstarsec.dev
+Reported-by: YanXin Li <fadouse@pm.me>
+Fixes: e2b3b35eb989 ("vhost_net: batch used ring update in rx")
+Fixes: 4afb52c2af44 ("vhost_net: batch update used ring for datacopy TX")
+Fixes: bfcde6b64769 ("vhost: fix dirty logging for in-order used ring entries")
+Cc: Jason Wang <jasowangio@gmail.com>
+Cc: Eugenio Pérez <eperezma@redhat.com>
+Message-ID: <66327153423e98bd10778bac1f29c26ba633e02a.1796163071.git.mst@redhat.com>
+Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+[ sashal: Dropped the vhost_add_used_n_in_order() hunk since that function doesn't exist here, keeping only the count > vq->num check in the older vhost_add_used_n(). ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/usb/class/cdc-acm.c |   18 ++++++++++++------
- 1 file changed, 12 insertions(+), 6 deletions(-)
+ drivers/vhost/vhost.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
---- a/drivers/usb/class/cdc-acm.c
-+++ b/drivers/usb/class/cdc-acm.c
-@@ -762,6 +762,7 @@ static void acm_port_destruct(struct tty
- 	if (acm->minor != ACM_MINOR_INVALID)
- 		acm_release_minor(acm);
- 	usb_put_intf(acm->control);
-+	usb_put_intf(acm->data);
- 	kfree(acm->country_codes);
- 	kfree(acm);
- }
-@@ -848,6 +849,11 @@ static ssize_t acm_tty_write(struct tty_
- 	dev_vdbg(&acm->data->dev, "%zu bytes from tty layer\n", count);
+diff --git a/drivers/vhost/vhost.c b/drivers/vhost/vhost.c
+index 8fc9bf3783c8b..86a00a4b960df 100644
+--- a/drivers/vhost/vhost.c
++++ b/drivers/vhost/vhost.c
+@@ -2839,6 +2839,11 @@ int vhost_add_used_n(struct vhost_virtqueue *vq, struct vring_used_elem *heads,
+ {
+ 	int start, n, r;
  
- 	spin_lock_irqsave(&acm->write_lock, flags);
-+	if (acm->disconnected) {
-+		spin_unlock_irqrestore(&acm->write_lock, flags);
-+		return -ENODEV;
++	if (unlikely(count > vq->num)) {
++		vq_err(vq, "Added %u > %u used entries\n", count, vq->num);
++		return -EINVAL;
 +	}
 +
- 	wbn = acm_wb_alloc(acm);
- 	if (wbn < 0) {
- 		spin_unlock_irqrestore(&acm->write_lock, flags);
-@@ -855,12 +861,6 @@ static ssize_t acm_tty_write(struct tty_
- 	}
- 	wb = &acm->wb[wbn];
- 
--	if (!acm->dev) {
--		wb->use = false;
--		spin_unlock_irqrestore(&acm->write_lock, flags);
--		return -ENODEV;
--	}
--
- 	count = (count > acm->writesize) ? acm->writesize : count;
- 	dev_vdbg(&acm->data->dev, "writing %zu bytes\n", count);
- 	memcpy(wb->buf, buf, count);
-@@ -890,6 +890,9 @@ static ssize_t acm_tty_write(struct tty_
- static unsigned int acm_tty_write_room(struct tty_struct *tty)
- {
- 	struct acm *acm = tty->driver_data;
-+
-+	if (acm->disconnected)
-+		return 0;
- 	/*
- 	 * Do not let the line discipline to know that we have a reserve,
- 	 * or it might get too enthusiastic.
-@@ -1400,6 +1403,7 @@ made_compressed_probe:
- 	acm->data = data_interface;
- 
- 	usb_get_intf(acm->control); /* undone in destruct() */
-+	usb_get_intf(acm->data);
- 
- 	minor = acm_alloc_minor(acm);
- 	if (minor < 0) {
-@@ -1627,7 +1631,9 @@ static void acm_disconnect(struct usb_in
- 	if (!acm)
- 		return;
- 
-+	spin_lock_irq(&acm->write_lock);
- 	acm->disconnected = true;
-+	spin_unlock_irq(&acm->write_lock);
- 	/*
- 	 * there is a circular dependency. acm_softint() can resubmit
- 	 * the URBs in error handling so we need to block any
+ 	start = vq->last_used_idx & (vq->num - 1);
+ 	n = vq->num - start;
+ 	if (n < count) {
+-- 
+2.53.0
+
 
 
