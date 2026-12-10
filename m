@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915760;
-	b=M8RYiF0pZoA3yM9H7pG60okozrypur9Dd9rgicjS1kJknmS83qeP/HNqEybRrO+py8K7
-	 Axpi2kN6A4Ewb5gWu80Jsjek+X7Y7d0Lra9mgPS5ND7qBGQk0N2fkFJxJP4dXvHfLuhN5
-	 raPDmaWriIGYvA3EM/Jhc1oyveUTfPMhG4fZg8SG73Zy8K79hvkw0abNQo/Ebc11Da6Xu
-	 weopnP2wH/uLOOfDUqxiHhY2LIT9MHReH0ZVm9b76RAnShnHGJlrhi5J09nZlE3ytx/H1
-	 JLPxIvU6mdIM0J5IQvQorWN2B8af/6KsKe/39NDYCmh5AlKtbZF+s1gXitkeNIO9zhA==
+	t=1796915763;
+	b=5SzdaQJbIr/xvmqhCOUOXMM4ospL70auQtZmD57+fYhZ9Ml0GKifxGN1oEOrTkfddy4h
+	 UjrSSP5dFx0r8tXHc0lq5QvcuHpv0FWxT8muv0L7us7Q2JPHM/vbUVHS0wa+1JhESs6P4
+	 Nf1p0cj3Fxi4SN1ItezI6nRXPnEt3YrMgpfBlb1ipa7rCNaoTwRGmFcRUbhrqUqwCEimu
+	 pUYgfdXkzDx92rmyX4x0nVT98hcbtDvpwaj5ihJsfOG42XyEeWaO5qTD6pJe5BUmcU5Ic
+	 g5PinDEqaQ86qorD4qGMdv1enb8dFLqtAZUHrB5O8RqOEIXUM3f8qLVbW88uckTHsqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915760;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915763;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Ny+Tj8/OfTe0/9HBemI4loerZUXWdE/eD2CaN/SRH9o=;
-	b=sG4GsBJmmgdbr0mOsxSOffHytnZ0m3nU7q8t/M84drz6tt+8ad2bmp//cdPMOHZU/jfo
-	 hSrN4VmlGwRecuXI6JGnSTsHbfd0ls39rwyNjh7LlC+OA/uvb+s+Zt9e64d/8bUBAg2me
-	 +wRqPAsZY+QNH6l601e/pIJ7I30zLEuRsIjM71zsJ3Jl/ZVZfe1IZ/ddiO/g4AvNShZaY
-	 5qDZ1wsKWaR6FhUSK56kT0jtdavZCpwK60Yz+hDk744Bgj2csqX4yLya+oPkhe/h6cV/9
-	 5NZBXPOyGu/7v9aRx3m2mxeyg+ftjgGgBXSn9g28X4l//7a8BBz8NqcSKdiEjHcmPYg==
+	bh=zq8VZAQ3T3zH9k1iDjfhABDc1uU5CgllH0/MUdPvErA=;
+	b=uEU74rh0+TrpqM33vWv0a/Uwc7+4qcx6cJZ1f2REjjuNJSyWK9GHgxFwxo66oBYEA6UB
+	 VLdtwzD8RwxU8x3wayqLi+mzNJeidPQJX5wbK5S09gzCTE64MKafwhkwEJLYQPiHzvHSL
+	 00EquTCig9NBYFiz+tQSbo24OjleoUkc9PvQnO2MlumPepEBxT0PSxnmOnfBucA9P8XiW
+	 b6OpYcIhdFc0kV7LkYldhXdstvA/q3KR3K0lBwaeqo7iIATvHchNEesZ9e4ujqKl6oPdd
+	 vYLCFr+DDo0be9b1LMXtkf5qL+9GMYItm1MKcnBy3gjqepYO1MGcRmqikpY/nVrkwzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xj3Fqu+X;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LsOc4spl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C86EA606A31A;
-	Thu, 10 Dec 2026 15:16:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7068E606A31A;
+	Thu, 10 Dec 2026 15:16:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xj3Fqu+X
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 267EF1F0092B;
-	Thu, 10 Dec 2026 15:15:59 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LsOc4spl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0C8B1F00936;
+	Thu, 10 Dec 2026 15:16:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915760;
-	bh=Ny+Tj8/OfTe0/9HBemI4loerZUXWdE/eD2CaN/SRH9o=;
+	s=korg; t=1796915763;
+	bh=zq8VZAQ3T3zH9k1iDjfhABDc1uU5CgllH0/MUdPvErA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=xj3Fqu+Xc2imXKJfgzHkhgL5GGQBoYuNm/H6x0B4I3u2OIc49t7ahY+6LLCpLB4rs
-	 9IrEJ5Hvtz0nQAU/6uCPJrrbEyIjJryyfP+K3buzQ5WFnox5X21EbzbT7ykcLAxpAe
-	 S6o1u0FiUgyAWIafa4l4EZcq2x1fddrQG504U6FE=
+	b=LsOc4splrlwZgZpcjDhGwgrEmZF6dlwBUVewEX/80xnhCq8MkdHr6DhA1L0e690zF
+	 K3u5aOyDcOeDqYQHZjSYr3pxMTEqSfi6g/927ssQF4wYtkN22BxlYRPQUwK40Ulno/
+	 FSRkE+t36xM8ptN6gsQf0mJTxYzVYM7p7ADYdxWQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-Subject: [PATCH 6.6 106/502] bootconfig: Avoid out-of-bounds pointer arithmetic in xbc_snprint_cmdline_filter()
-Date: Thu, 10 Dec 2026 14:34:14 +0100
-Message-ID: <20261210134026.021695277@linuxfoundation.org>
+Subject: [PATCH 6.6 107/502] bootconfig: Fix xbc_node_compose_key_after() for value nodes
+Date: Thu, 10 Dec 2026 14:34:15 +0100
+Message-ID: <20261210134026.048581994@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -68,50 +68,54 @@ Content-Transfer-Encoding: 8bit
 
 From: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
-commit 919165d94fb4aeb2e41b6d0a60118750b1f75f26 upstream.
+commit 2913c7c94b786a7193faf67390a305895b8180ee upstream.
 
-xbc_snprint_cmdline_filter() passes `buf ? buf + len : NULL` to
-snprintf(). While this avoids NULL pointer arithmetic when @buf is NULL,
-if @buf is non-NULL and the rendered output exceeds @size (len > size),
-evaluating `buf + len` forms a pointer past the end of the @buf
-allocation, which is undefined behavior in C even though rest(len, size)
-is 0.
+Fix two issues in xbc_node_compose_key_after() when @node is a value node:
 
-Pass `buf && len < size ? buf + len : NULL` so that snprintf() receives
-NULL whenever the remaining buffer capacity is 0.
+1. Since array values are chained via the child pointer in
+   xbc_parse_array(), the 2nd and subsequent value nodes of an array have
+   the preceding value node as their parent rather than the owning key
+   node. Climbing only one parent (if (xbc_node_is_value(node))) caused
+   preceding array value strings to be included in the composed key
+   (e.g. "foo.bar.val1" instead of "foo.bar").
 
-Link: https://lore.kernel.org/all/179530931041.109991.12049130742435464205.stgit@devnote2/
+2. Checking `if (!node || node == root)` before climbing to the owning
+   key node allowed a value node belonging to the subtree @root key node
+   itself (e.g. `foo = "val"` with `@root = xbc_find_node("foo")`) to
+   pass the check, climb to @root, skip the key-collection loop
+   (depth == 0), and return 0 without writing anything (not even a NUL
+   terminator) to @buf.
 
-Fixes: dec4d8118c17 ("bootconfig: fix NULL-pointer arithmetic in xbc_snprint_cmdline()")
+Climb parent pointers in a loop while the node is a value node, and
+perform the `if (!node || node == root)` check afterward.
+
+Link: https://lore.kernel.org/all/179530930140.109991.1418783350874051238.stgit@devnote2/
+
+Fixes: ca24306d83a1 ("bootconfig: Change array value to use child node")
 Cc: stable@vger.kernel.org
 Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- lib/bootconfig.c |    7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ lib/bootconfig.c |    6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 --- a/lib/bootconfig.c
 +++ b/lib/bootconfig.c
-@@ -446,8 +446,8 @@ int __init xbc_snprint_cmdline(char *buf
+@@ -297,12 +297,12 @@ int __init xbc_node_compose_key_after(st
+ 	uint16_t keys[XBC_DEPTH_MAX];
+ 	int depth = 0, ret = 0, total = 0;
  
- 		vnode = xbc_node_get_child(knode);
- 		if (!vnode) {
--			ret = snprintf(buf ? buf + len : NULL, rest(len, size),
--				       "%s ", xbc_namebuf);
-+			ret = snprintf(buf && len < size ? buf + len : NULL,
-+				       rest(len, size), "%s ", xbc_namebuf);
- 			if (ret < 0)
- 				return ret;
- 			len += ret;
-@@ -460,7 +460,8 @@ int __init xbc_snprint_cmdline(char *buf
- 			 * whitespace.
- 			 */
- 			q = strpbrk(val, " \t\r\n") ? "\"" : "";
--			ret = snprintf(buf ? buf + len : NULL, rest(len, size),
-+			ret = snprintf(buf && len < size ? buf + len : NULL,
-+				       rest(len, size),
- 				       "%s=%s%s%s ", xbc_namebuf, q, val, q);
- 			if (ret < 0)
- 				return ret;
++	while (node && xbc_node_is_value(node))
++		node = xbc_node_get_parent(node);
++
+ 	if (!node || node == root)
+ 		return -EINVAL;
+ 
+-	if (xbc_node_is_value(node))
+-		node = xbc_node_get_parent(node);
+-
+ 	while (node && node != root) {
+ 		if (depth == XBC_DEPTH_MAX)
+ 			return -ERANGE;
 
 
