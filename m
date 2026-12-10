@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916482;
-	b=fJatRRfDgCSWDdMsboG0ODs/YcEaUcXgClzXkrkleQ32Q96XDdSZVhsNse2u1nI5Jn2w
-	 2xLXjHXXEvDayirtcpti0HPKXPThHQGW4BpmRMH3bM5XYBU8xBqKNk7wM/q84PkSlIgkF
-	 lrvkt2HmSIoDusuVU+Fwxxzo3iubtsyxVD133/PTYozKMkowzSNplUxCE5/k4BQByO5pL
-	 ggYAEiUFwzHT7nGUUPHXTyBqo65LwnV0l1E9gFTWdUICtCbwDqKiOOZb7GVQJdd0DQABj
-	 z7RLmBOGO1QiMLbM3WpnwVrPNXddQZpJQSIMKr4rT9TuGMRLIUBr5zX6o64JJ0URA/g==
+	t=1796916485;
+	b=d6jLZ87g9XjOd3L6/mC/H581O81cgdA+wiEQFUB4KxFISgRbOGpG3oc88x3kreb5wW9N
+	 0zdtmK+Ayzv82DoZL9SH5cA3uPfhmJ8DquEznoqZTgDDOI2CGARx7ld0entISi+Ib4p24
+	 QDqgSd4A+SlZijVw7oCb4Y1ptls569eNoTplc8wa2QLUlODFDt+mzeD5SfESMxqHgRz7X
+	 j7Ml+MLm4d/Qf0qXQx4itMYBMn8+wAch+XxKyKIPA6BXBzPaEOIVOtUHuUR9dPsVqLBt2
+	 nRiflDRiyqkzDaMzN58rjD9JGaxXCFqUsd5JpOLGbffpe3WzJa0p+TlvMBno9Whd7Yw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916482;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916485;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=iX7gZI6GeyGXhvWu11P8L7UmsS2InlOEBJsQNlnEorI=;
-	b=aqc++3HQB8G5iNKnQHkZXn6bergqRCkTxdWA/OfrvPvDAgMTnOwJb8q6LKtugfwRpGk3
-	 IoJ081uTat51OJwkxtf+ygU5991knUS4eGUWRQXu4CzkkQmlQu0krcOPY/Ma7qhEmkxbx
-	 BHaSclVwG7RjHcuSJ7F5sY30wS04ZYGDXQrbEBhhZ6fnSY8xTs/iNQyUAuwRph5b9CAPW
-	 AbeAGMzXjW/pytKkgUiOWHFDFLmn7EaUtk8WVCtNjruvuRb72l+pPqZV+KgBe9ZwdLpH/
-	 yePwuYtHXORuNpcJRD3ihX7AC9t/pLtfaf4ZJvPJ2kfm1qQ5J32THStjSiuaiVXrXHw==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Yw3+CearAcIP/tCJ+h3BRMzjBp9sCXE3iLKaJEtR+Zc=;
+	b=UHtncyqpAhnfRuEMFY81NfPHcQlm5kDR/nJUX5E0xoc9fV931px4MlZfxmA6OPNFBrtH
+	 9OCGbOB6RaIJjXE2vniT+DVguPGyPrta03NWabfkMuUbN38w9jrawmdHOE8j5lBnXy8Do
+	 EseIX28EmNTxkuKywx/mgYRyQV0ch8Snsp26priEytOupsD1pSkZAHIPBYnGDwzXhe5ip
+	 BO8RqLz1py/zI5bx9pmo9IPw2BTKqgx8+17vQj7FL+WlMujq8IZfq4Pkh1F2ZKj/0tUBH
+	 Ha50Q27zJMAELI4E2zO6Mvw1c67pNODN50Hn59FXUAll6qwoWooD6KMR2MTVDQQgcDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="xr7E/wTU";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KMrrfHeB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74A06606A31D;
-	Thu, 10 Dec 2026 15:28:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4944D606A327;
+	Thu, 10 Dec 2026 15:28:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xr7E/wTU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C0A321F00A07;
-	Thu, 10 Dec 2026 15:28:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KMrrfHeB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98C421F00A04;
+	Thu, 10 Dec 2026 15:28:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916482;
-	bh=iX7gZI6GeyGXhvWu11P8L7UmsS2InlOEBJsQNlnEorI=;
+	s=korg; t=1796916485;
+	bh=Yw3+CearAcIP/tCJ+h3BRMzjBp9sCXE3iLKaJEtR+Zc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=xr7E/wTUFFh8Fb5DDPwYu/XHAIHpkQ2Ct8Cnp8qbIqClASSXtgtDiW/Ml4DcdKvSJ
-	 mFL5NmhXwaPyxeVVUFMzi4u4M417+xJGhUW/MEVZuoMYUu0B1Ffxa7lMMPQaZ8GqDk
-	 7t1G0y67VL4L/VGJ9Me6v25lvQweZnGxrsq1u+/o=
+	b=KMrrfHeBYa6Cl6jKXF7Q0fD521v4M/bA/SGwO0CzXW4JSWwrLVLFoN31gz6kwyBnL
+	 pJvM8vYl69CU90HR0XGRrrXWFgKFJHsfSAe74m6S1KSz1UED2dv6AxY70nDvyzxlsJ
+	 D+P2ALSLhLtc9Q8qeTCXfXW9dhbY73+/dj0QsvRM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	=?UTF-8?q?Jouni=20H=C3=B6gander?= <jouni.hogander@intel.com>,
-	Mika Kahola <mika.kahola@intel.com>,
-	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
+	Jesse Zhang <Jesse.Zhang@amd.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 389/502] drm/i915/psr: Clear CFF state on flip flush
-Date: Thu, 10 Dec 2026 14:38:57 +0100
-Message-ID: <20261210134033.474189080@linuxfoundation.org>
+Subject: [PATCH 6.6 390/502] drm/amdgpu: release the IMU firmware with the other GFX microcode
+Date: Thu, 10 Dec 2026 14:38:58 +0100
+Message-ID: <20261210134033.501724767@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -63,104 +62,58 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.6-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Jouni Högander <jouni.hogander@intel.com>
+From: Jesse Zhang <Jesse.Zhang@amd.com>
 
-[ Upstream commit 9bf9ced37e60a6c947a481385cd9ed919f14cf36 ]
+[ Upstream commit 85bea8c788852be6fd262381006dabd90946bda4 ]
 
-An ORIGIN_FLIP flush can clear the last busy frontbuffer bits without
-running _psr_flush_handle(), leaving the CFF state flag set.
+The IMU firmware of GFX11 and GFX12 is only released when loading the
+microcode fails. Every unload or unbind of such a device leaks it. On
+navi31, binding and unbinding the device leaves:
 
-Clear CFF state when no frontbuffer bits remain busy, and queue PSR
-work only when inactive and not paused.
+  unreferenced object 0xffff88810dd6cd80 (size 32):
+    comm "modprobe", pid 2891, jiffies 4294943088
+    backtrace:
+      _request_firmware+0x207/0xad0
+      request_firmware+0x3b/0x60
+      amdgpu_ucode_request+0x150/0x330 [amdgpu]
+      amdgpu_device_init+0x2d70/0xa650 [amdgpu]
+      amdgpu_driver_load_kms+0x1e/0x140 [amdgpu]
 
-Fixes: 805f04d42a6b ("drm/i915/display/psr: Use continuos full frame to handle frontbuffer invalidations")
-Cc: <stable@vger.kernel.org> # v5.19+
-Signed-off-by: Jouni Högander <jouni.hogander@intel.com>
-Reviewed-by: Mika Kahola <mika.kahola@intel.com>
-Link: https://patch.msgid.link/20261102100051.272137-4-jouni.hogander@intel.com
-(cherry picked from commit 233e3453eb705c0434f6f8467f211f0250c5832b)
-Signed-off-by: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
-[ sashal: Adapted the rearm path to use the existing psr.paused flag and dev_priv->unordered_wq. ]
+a struct firmware of 132352 bytes, the size of gc_11_0_0_imu.bin.
+Release it in the free_microcode() functions; with that it's gone.
+
+Fixes: 289bcffb9d76 ("drm/amdgpu: support imu for gfx11")
+Fixes: 32d163768989 ("drm/amd/amdgpu: imu fw loading support")
+Fixes: a0f8297068cf ("drm/amdgpu: add imu support for gc 12_1")
+Reviewed-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Jesse Zhang <Jesse.Zhang@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit ae8aff53de906d98982e3dc3c691a72eb81c844b)
+Cc: stable@vger.kernel.org
+[ sashal: Omitted the two GFX12 hunks because their drivers are absent. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/i915/display/intel_psr.c | 30 ++++++++++++++----------
- 1 file changed, 17 insertions(+), 13 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/gpu/drm/i915/display/intel_psr.c b/drivers/gpu/drm/i915/display/intel_psr.c
-index c1be091928c14..85c161df5dc5c 100644
---- a/drivers/gpu/drm/i915/display/intel_psr.c
-+++ b/drivers/gpu/drm/i915/display/intel_psr.c
-@@ -2636,7 +2636,6 @@ static void _psr_flush_handle(struct intel_dp *intel_dp)
+diff --git a/drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c b/drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c
+index c3b92ba3f8213..5698a7c08cc63 100644
+--- a/drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c
++++ b/drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c
+@@ -444,6 +444,7 @@ static void gfx_v11_0_free_microcode(struct amdgpu_device *adev)
+ 	amdgpu_ucode_release(&adev->gfx.me_fw);
+ 	amdgpu_ucode_release(&adev->gfx.rlc_fw);
+ 	amdgpu_ucode_release(&adev->gfx.mec_fw);
++	amdgpu_ucode_release(&adev->gfx.imu_fw);
  
- 	if (intel_dp->psr.psr2_sel_fetch_enabled) {
- 		if (intel_dp->psr.psr2_sel_fetch_cff_enabled) {
--			/* can we turn CFF off? */
- 			if (intel_dp->psr.busy_frontbuffer_bits == 0) {
- 				u32 val = man_trk_ctl_enable_bit_get(dev_priv) |
- 					man_trk_ctl_partial_frame_bit_get(dev_priv) |
-@@ -2644,15 +2643,13 @@ static void _psr_flush_handle(struct intel_dp *intel_dp)
- 					man_trk_ctl_continuos_full_frame(dev_priv);
- 
- 				/*
--				 * Set psr2_sel_fetch_cff_enabled as false to allow selective
--				 * updates. Still keep cff bit enabled as we don't have proper
--				 * SU configuration in case update is sent for any reason after
-+				 * Still keep cff bit enabled as we don't have proper SU
-+				 * configuration in case update is sent for any reason after
- 				 * sff bit gets cleared by the HW on next vblank.
- 				 */
- 				intel_de_write(dev_priv, PSR2_MAN_TRK_CTL(cpu_transcoder),
- 					       val);
- 				intel_de_write(dev_priv, CURSURFLIVE(intel_dp->psr.pipe), 0);
--				intel_dp->psr.psr2_sel_fetch_cff_enabled = false;
- 			}
- 		} else {
- 			/*
-@@ -2702,13 +2699,8 @@ void intel_psr_flush(struct drm_i915_private *dev_priv,
- 
- 		intel_dp->psr.busy_frontbuffer_bits &= ~pipe_frontbuffer_bits;
- 
--		/*
--		 * If the PSR is paused by an explicit intel_psr_paused() call,
--		 * we have to ensure that the PSR is not activated until
--		 * intel_psr_resume() is called.
--		 */
- 		if (intel_dp->psr.paused)
--			goto unlock;
-+			goto rearm;
- 
- 		if (origin == ORIGIN_FLIP ||
- 		    (origin == ORIGIN_CURSOR_UPDATE &&
-@@ -2721,8 +2713,20 @@ void intel_psr_flush(struct drm_i915_private *dev_priv,
- 		_psr_flush_handle(intel_dp);
- 
- rearm:
--		if (!intel_dp->psr.active && !intel_dp->psr.busy_frontbuffer_bits)
--			queue_work(dev_priv->unordered_wq, &intel_dp->psr.work);
-+		if (!intel_dp->psr.busy_frontbuffer_bits) {
-+			if (intel_dp->psr.psr2_sel_fetch_cff_enabled)
-+				intel_dp->psr.psr2_sel_fetch_cff_enabled = false;
-+
-+			/*
-+			 * If the PSR is paused by an explicit
-+			 * intel_psr_paused() call, we have to ensure that the
-+			 * PSR is not activated until intel_psr_resume() is
-+			 * called.
-+			 */
-+			if (!intel_dp->psr.active && !intel_dp->psr.paused)
-+				queue_work(dev_priv->unordered_wq, &intel_dp->psr.work);
-+		}
-+
- unlock:
- 		mutex_unlock(&intel_dp->psr.lock);
- 	}
+ 	kfree(adev->gfx.rlc.register_list_format);
+ }
 -- 
 2.53.0
 
