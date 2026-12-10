@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913119;
-	b=Rgk5TefVB5VEWDwa0KfPIqfzyZCB1xLk6OTWFuhGKUamVUUDoyJOeGZ1ZDOMuelGh3Kf
-	 y25ueRM+k72f9jwjW8tBpeIptfTBlxLmdcB0+m6bDhEQ7UA1ojQrJVj3evBepoOoc8U1o
-	 5ppaM665HTukA+D8k4fHcjD1ZBjCgWtSiKLTGFWjz+4GxD2O8sfO95QbqDQkYNm54XCBn
-	 XO+YowehnYgTKOcVhW2UPGnuycfljEMtiXtTdUTsLP+fM+1XVFBtLZ58oBpSzmn417/ii
-	 wmeg6/X0wPpKkXx0yY/S0D4eu0gPP50YfMckbnd7u3dLKzZ6xvko2NftcRMF4dxrFdQ==
+	t=1796913121;
+	b=B2c8XYdlzado3d+DeA55XOOlljcbImSoRTmHmndt8+K3qeZ2yTl6UJJHGSM/q/AifeyV
+	 Jg2FlhMIwsZheHUdWkzGoL4DXgJbzuHMlqyKwMER//TGHx1fsKvGEB0UcUsC05zdxgHK3
+	 3TRT08Gi05CmEji75YmML7uJ4hyPVJqeVGUZlxOskS6mjxjRYYwYMCaebbzJdcPR1D6YC
+	 +X0Ei9pBUhq34mEiw9+C6l5/50DCKTk7eIU8DomrJd8t2wJUgb+h90K2nXiOj5LZTkLEq
+	 fQ1x4zqczHHPhR0o7NelpIkoyfqD1DhwTyfCpac9/Do1Ag4wPHzrdQvTonF+JNOM3PA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913119;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913121;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=GM7oqPzlUxmfXcfV/D8QIXymXxuamHj0olxruCVdILg=;
-	b=RowUvosDK8XeT7YP9REKPgeUfOw8rUFsrs2aEXZViBi4NQmwEnHb1IpwpSGFlSFMdPwZ
-	 9EI0EdzxIBbGPsNoHsJ4SUi6aHhbm+sgjfIA6G8ifcVBpFGZ2UU4LwRTn2LF55w391eEA
-	 LMOssyfe4KXuLa3HaOwvPJ7dYIP8opGIFQa+NsI6RuVy5f5/znzLIo/FhsXvocWttE08y
-	 QukbuInzFmb5eEhlRNt55awVzq3jz1xgtbVsjkeGhHmOfgIJSxixwPC1gzpSNGlPFelof
-	 IIEmR+SxShLsME8Q9hkhA1PXM5X1ccV/uav2MH1HiBQP62W68YOQd4vt+tG4AIJfgKQ==
+	bh=Pq3ClIvKXXq5XcAPlYQRIBYT9Ke3YQ5x/2JIhg0tUhY=;
+	b=w70vlnyaTIOnL8qdbjYc1QI7YqKBsK1VfNj0nwmAoDZsgNosWvHC7O+afyUM4c0i94zY
+	 73VXa8f2rlkTHpmA5M16HxWtMm9CT5x+S1tC8WsuNUVp2Cce6u76iJAV0oIbZxauECNU5
+	 EPZwvONKnqCSBslcjFqRyyt1NaOSRGnGknpgc7uBALpj3iwQQU4TErkQWjc1vJLOae0qA
+	 5HIp4lo8lVhqiU8fqIQO4+GSuvsEwexYjrUS2uOl+7lzN4GujmIn/1EDwubUbm8DJOvWV
+	 ZP/s0DBv8lrdi67INL9Sw5syeAIotZoUpj+os/KFsqcfJsD+jtl6fd8uZOjFUGPMa0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aLMSZ5mG;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BRzYDj81;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2B86606A31A;
-	Thu, 10 Dec 2026 14:31:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D10BF606A31A;
+	Thu, 10 Dec 2026 14:32:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aLMSZ5mG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51C6E1F0092B;
-	Thu, 10 Dec 2026 14:31:58 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BRzYDj81
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E4781F0092B;
+	Thu, 10 Dec 2026 14:32:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913118;
-	bh=GM7oqPzlUxmfXcfV/D8QIXymXxuamHj0olxruCVdILg=;
+	s=korg; t=1796913121;
+	bh=Pq3ClIvKXXq5XcAPlYQRIBYT9Ke3YQ5x/2JIhg0tUhY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aLMSZ5mGq/fJLVAG3TnT4eI6SQBhBBf7+N6iH0spjKAiRtp568x5lLECoy35pe5yv
-	 6O2VVG6hT11J/H2t4hfdi5SqAPv3o9hJhOPn7MkyKU1bF9VSmc1zGeorT3y0QY1+Z9
-	 gnauoQ9E57zIDIR6ln2ePwafAc+0WlYVk/lwEvaE=
+	b=BRzYDj81dFzgJeiGjTQj7YfBEUpXq+Ut6Cu+36daTO20TPtBM4RAPgwKmzyUeNieD
+	 bZt0w5qzmlOdFI5lh1TOrfLU4iY5XAYm+XXb90Y1BbXxbUePxnlCO6ZsbUUz0xiVuR
+	 QtEUUUDya6ncbWf/YgnP/WP6gh8wYMMzGqVE04wU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Stefan Ghetu <stefan.ghetu@nxp.com>,
-	Shengjiu Wang <shengjiu.wang@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
+	Waiman Long <longman@redhat.com>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	Ridong Chen <ridong.chen@linux.dev>,
+	Guopeng Zhang <zhangguopeng@kylinos.cn>,
+	Tejun Heo <tj@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 401/588] ASoC: fsl_asrc_dma: release DMA channels on repeated hw_params
-Date: Thu, 10 Dec 2026 14:37:53 +0100
-Message-ID: <20261210134042.182414186@linuxfoundation.org>
+Subject: [PATCH 6.18 402/588] tick/sched: Make tick_nohz_full_mask and HK_TYPE_KERNEL_NOISE cpumask consistent
+Date: Thu, 10 Dec 2026 14:37:54 +0100
+Message-ID: <20261210134042.206119494@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -69,89 +71,126 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Stefan Ghetu <stefan.ghetu@nxp.com>
+From: Waiman Long <longman@redhat.com>
 
-[ Upstream commit 0d02516a94b47637acaad8e7a83c3a810402e70a ]
+[ Upstream commit 884e88175b95a03ea9f4dc8c89acca5d5b33cbd2 ]
 
-fsl_asrc_dma_hw_params() requests new DMA channels on every call and
-overwrites the previous ones, which are leaked when hw_params() is
-called again without hw_free(). Its Back-End error path also releases a
-channel without clearing the pointer, so the following hw_free()
-releases it a second time.
+When the nohz_full boot parameter is first set, the cpu list parameter is
+passed directly to tick_nohz_full_setup() to set up tick_nohz_full_mask
+cpumask. Then the HK_TYPE_KERNEL_NOISE cpumask will be set up as the
+inverse of given cpu list parameter. Some of the timer code and RCU
+uses tick_nohz_full_mask directly while other timer code, scheduler
+and other subsystems use the HK_TYPE_KERNEL_NOISE cpumask.
 
-Release the channels of a previous call first, and clear the pointer in
-the error path.
+With CONFIG_PM_SLEEP_SMP && !CONFIG_PM_SLEEP_SMP_NONZERO_CPU config
+options, the boot CPU will be cleared from tick_nohz_full_mask if set
+while the corresponding HK_TYPE_KERNEL_NOISE cpumask isn't touched.
+The nohz_full entry in kernel-parameters.txt does state that the boot
+CPU will be forced outside the range to maintain the timekeeping. So it
+makes sense that the HK_TYPE_KERNEL_NOISE should be modified accordingly.
 
-Fixes: 3117bb3109dc ("ASoC: fsl_asrc: Add ASRC ASoC CPU DAI and platform drivers")
-Fixes: 36124fb19f1a ("ASoC: fsl_asrc_dma: Fix dma_chan leak when config DMA channel failed")
-Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
-Reviewed-by: Shengjiu Wang <shengjiu.wang@gmail.com>
-Link: https://patch.msgid.link/20261116093751.138455-4-stefan.ghetu@nxp.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Fix this inconsistency problem by adding a new cpumask_set_cpu() init
+function to be called by tick_nohz_init() when the boot CPU is cleared
+from tick_nohz_full_mask.
+
+In the special case that "nohz_full=0" and CPU 0 is cleared in
+tick_nohz_init(), tick_nohz_full_running will be set to false. However,
+housekeeping_enabled(HK_TYPE_KERNEL_NOISE) will stil be true with
+housekeeping_cpumask(HK_TYPE_KERNEL_NOISE) equal to cpu_possible_mask.
+So some unneeded code paths will be activated, but no harm will be done
+other than wasting some CPU cycles.
+
+Another problem that needs further thought but is not handled in
+this patch is when arch_irq_work_has_interrupt() turns out to be
+false. When this happens, tick_nohz_full_mask will be cleared and
+tick_nohz_full_running will be set back to false in tick_nohz_init().
+
+PM_SLEEP_SMP_NONZERO_CPU depends on ARCH_SUSPEND_NONZERO_CPU which can
+only be set for the PowerPC architecture. Moreover CONFIG_PM_SLEEP_SMP is
+on by default, it means most kernels will not allow CPU 0 to be set in
+the tick_nohz_full_mask and hence should be set in HK_TYPE_KERNEL_NOISE
+cpumask.
+
+Fixes: 6f1982fedd59 ("sched/isolation: Handle the nohz_full= parameter")
+Signed-off-by: Waiman Long <longman@redhat.com>
+Reviewed-by: Frederic Weisbecker <frederic@kernel.org>
+Reviewed-by: Ridong Chen <ridong.chen@linux.dev>
+Acked-by: Guopeng Zhang <zhangguopeng@kylinos.cn>
+Tested-by: Guopeng Zhang <zhangguopeng@kylinos.cn>
+Signed-off-by: Tejun Heo <tj@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/soc/fsl/fsl_asrc_dma.c | 27 ++++++++++++++++++---------
- 1 file changed, 18 insertions(+), 9 deletions(-)
+ include/linux/sched/isolation.h |  2 ++
+ kernel/sched/isolation.c        | 11 +++++++++++
+ kernel/time/tick-sched.c        |  6 ++++++
+ 3 files changed, 19 insertions(+)
 
-diff --git a/sound/soc/fsl/fsl_asrc_dma.c b/sound/soc/fsl/fsl_asrc_dma.c
-index bc4fcbd2c290b..d070b8018e46c 100644
---- a/sound/soc/fsl/fsl_asrc_dma.c
-+++ b/sound/soc/fsl/fsl_asrc_dma.c
-@@ -124,6 +124,19 @@ static int fsl_asrc_dma_trigger(struct snd_soc_component *component,
- 	return 0;
+diff --git a/include/linux/sched/isolation.h b/include/linux/sched/isolation.h
+index d8501f4709b58..39f2539d27aed 100644
+--- a/include/linux/sched/isolation.h
++++ b/include/linux/sched/isolation.h
+@@ -31,6 +31,7 @@ extern const struct cpumask *housekeeping_cpumask(enum hk_type type);
+ extern bool housekeeping_enabled(enum hk_type type);
+ extern void housekeeping_affine(struct task_struct *t, enum hk_type type);
+ extern bool housekeeping_test_cpu(int cpu, enum hk_type type);
++extern void __init housekeeping_set_cpu(int cpu, enum hk_type type);
+ extern void __init housekeeping_init(void);
+ 
+ #else
+@@ -58,6 +59,7 @@ static inline bool housekeeping_test_cpu(int cpu, enum hk_type type)
+ 	return true;
  }
  
-+static void fsl_asrc_dma_release_chans(struct fsl_asrc_pair *pair, u8 dir)
++static inline void housekeeping_set_cpu(int cpu, enum hk_type type) { }
+ static inline void housekeeping_init(void) { }
+ #endif /* CONFIG_CPU_ISOLATION */
+ 
+diff --git a/kernel/sched/isolation.c b/kernel/sched/isolation.c
+index a4cf17b1fab06..e2e58114812a5 100644
+--- a/kernel/sched/isolation.c
++++ b/kernel/sched/isolation.c
+@@ -84,6 +84,17 @@ bool housekeeping_test_cpu(int cpu, enum hk_type type)
+ }
+ EXPORT_SYMBOL_GPL(housekeeping_test_cpu);
+ 
++void __init housekeeping_set_cpu(int cpu, enum hk_type type)
 +{
-+	if (pair->dma_chan[!dir])
-+		dma_release_channel(pair->dma_chan[!dir]);
++	/* Only CPU setting of HK_TYPE_KERNEL_NOISE is currently supported */
++	if (type != HK_TYPE_KERNEL_NOISE)
++		return;
 +
-+	/* release dev_to_dev chan if we aren't reusing the Back-End one */
-+	if (pair->dma_chan[dir] && pair->req_dma_chan)
-+		dma_release_channel(pair->dma_chan[dir]);
-+
-+	pair->dma_chan[!dir] = NULL;
-+	pair->dma_chan[dir] = NULL;
++	if (static_branch_unlikely(&housekeeping_overridden) &&
++	    (housekeeping.flags & BIT(type)))
++		cpumask_set_cpu(cpu, housekeeping.cpumasks[type]);
 +}
 +
- static int fsl_asrc_dma_hw_params(struct snd_soc_component *component,
- 				  struct snd_pcm_substream *substream,
- 				  struct snd_pcm_hw_params *params)
-@@ -190,6 +203,9 @@ static int fsl_asrc_dma_hw_params(struct snd_soc_component *component,
- 	dma_params_fe->addr = asrc->paddr + asrc->get_fifo_addr(!dir, index);
- 	dma_params_fe->maxburst = dma_params_be->maxburst;
- 
-+	/* hw_params() may be called again without hw_free() in between */
-+	fsl_asrc_dma_release_chans(pair, dir);
-+
- 	tmp_chan = asrc->get_dma_channel(pair, !dir);
- 	if (IS_ERR(tmp_chan)) {
- 		dev_err(dev, "failed to request DMA channel\n");
-@@ -340,6 +356,7 @@ static int fsl_asrc_dma_hw_params(struct snd_soc_component *component,
- 		dev_err(dev, "failed to config DMA channel for Back-End\n");
- 		if (pair->req_dma_chan)
- 			dma_release_channel(pair->dma_chan[dir]);
-+		pair->dma_chan[dir] = NULL;
- 		return ret;
+ void __init housekeeping_init(void)
+ {
+ 	enum hk_type type;
+diff --git a/kernel/time/tick-sched.c b/kernel/time/tick-sched.c
+index ea0e7354930a4..04fde266218d6 100644
+--- a/kernel/time/tick-sched.c
++++ b/kernel/time/tick-sched.c
+@@ -22,6 +22,7 @@
+ #include <linux/sched/stat.h>
+ #include <linux/sched/nohz.h>
+ #include <linux/sched/loadavg.h>
++#include <linux/sched/isolation.h>
+ #include <linux/module.h>
+ #include <linux/irq_work.h>
+ #include <linux/posix-timers.h>
+@@ -660,6 +661,11 @@ void __init tick_nohz_init(void)
+ 			pr_warn("NO_HZ: Clearing %d from nohz_full range "
+ 				"for timekeeping\n", cpu);
+ 			cpumask_clear_cpu(cpu, tick_nohz_full_mask);
++			housekeeping_set_cpu(cpu, HK_TYPE_KERNEL_NOISE);
++			if (cpumask_empty(tick_nohz_full_mask)) {
++				tick_nohz_full_running = false;
++				return;
++			}
+ 		}
  	}
  
-@@ -354,15 +371,7 @@ static int fsl_asrc_dma_hw_free(struct snd_soc_component *component,
- 	struct fsl_asrc_pair *pair = runtime->private_data;
- 	u8 dir = tx ? OUT : IN;
- 
--	if (pair->dma_chan[!dir])
--		dma_release_channel(pair->dma_chan[!dir]);
--
--	/* release dev_to_dev chan if we aren't reusing the Back-End one */
--	if (pair->dma_chan[dir] && pair->req_dma_chan)
--		dma_release_channel(pair->dma_chan[dir]);
--
--	pair->dma_chan[!dir] = NULL;
--	pair->dma_chan[dir] = NULL;
-+	fsl_asrc_dma_release_chans(pair, dir);
- 
- 	return 0;
- }
 -- 
 2.53.0
 
