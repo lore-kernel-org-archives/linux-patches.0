@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916157;
-	b=bIB4vjm+/R3wbZgoTOCM8I1aX+Yx0curLSGAsgRNHhLWPfi03c8mkxLFFl5Aw/Exd8Ia
-	 u/050q1qtVSBIQeMwiAH7cHze8YP5PjeoSXNNz32i8k0hN8bxIF/oCK0m20mU7sYU3Rmm
-	 CYWruoDLtzRuf4jIkkRL5lsxvxo1chP9FRQxSN9Lv9NbhePrLRFjd5WNZzCd3OqI+dm2x
-	 j4HuvGP5MjTEUiYt5OeQQ9WrFo/I3oTfuVZiYA3MPSPIJKrY8ULyYh1mxBCnT5YOqkn4u
-	 5cn2DPSX9NTBWRDtK4zjU/5MgXuc26lWCy7oTo/FLAHnypxmM/7+pXOY5W3C6CbEMdQ==
+	t=1796916160;
+	b=Ng6XwBqB4tHYAavMEqYFkTvTXP/ISll7ixGjVaCu4hd3hkU6k3f579j79cQdw9f7lEPz
+	 FNoBfgih4wxTni/dwi0UPi5At4nAa16rBJ3Y9MMotpVEBYQ7wybCCG8Nb3Z5JCT6Aq2kv
+	 P+rz5s6e/xjcitb8F5JqXflJKit+gkZjss86Lp0lSqCrdijLmv7utyW+FywyZkGR4QIM/
+	 8rZhusclXm/4eS32EcNSjqkJ06DR2oCXy5tuiF5KEhoU0BbAvIsqpUDs+a8oRnwX0GsXB
+	 bHC+2T5buspGOsS0qiGfy158iDEgt09EcOcvvbvnB2KvVU8oV5DspOqkOnA8XJ/l+cw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916157;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916160;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=MY3v9cTyPG6zWXdFMFQMCt3CnO6Epe2Dzi+kzbGEjho=;
-	b=J3KTi+BkAgiZwmKEQI8911gQVqiExQtt0FA1Dhp1ABacdikqs+F966XDVeWsxzCstcy6
-	 VuxpICKoeOA9DdsadDNxLXvbtGBxbCXvoDuvMqs4VFej66Dv0KYnA0vbxdd5/KLoKv/ZZ
-	 uCnDnAXEhe9AhwZh/owu5fc3JiMNYazQilQk0WmOpqwSKf9VgtYDg7WWL+bqjTHD9ogJu
-	 TjhGdDnC00xNm4p7HeCas4IPioW22LU1Oqwx2sQ6wHQDYzZpmv7H4q37hiMzeHsTzczGG
-	 Q1d5p7hXCzrFJZ5WLUL5D9hVXEH0F5yibWqMaEfI3/DcUEM0gJhOtV/I1mIHsOBAVtw==
+	bh=DX5mEGjvhTjolliLTTbaElLTSWUfStk82KzgYXlQtjI=;
+	b=gjASHuygcTrLOkkNYpNRDd2QsuiHFV9dsOXHW8uvmBYsijzO2He7eHAwQkGNGWZth+oF
+	 QU+hUWG+mL5N9KF45uo2c3GGh0N1kcqCADb+kt0fcjJOeZTgfslVIQIZtZdGlqxAmf+Gy
+	 NPAdXSsFo6ZqhRw4jR0sdRArDzqg+J9EnB5/zV/dY1CgOh8jJPr1UzgHHucnNBDpZCXVU
+	 DPE5Ic4y3MCe7dYU90eIklFTJ5FsL5wCpAk9SKVQ+TpLqbRAcd6cs6Txo3TSSZC9EvQq5
+	 0GFN1yTHrk/ThRDjSD5V5A5YhLT+KIxfYdUOJksSCSHWCJPuNwjTZNE232n2BBJIZrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="okMDUh/l";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IEEh3RWt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 920EA606A329;
-	Thu, 10 Dec 2026 15:22:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F0F7606A31D;
+	Thu, 10 Dec 2026 15:22:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=okMDUh/l
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E7AE51F0092B;
-	Thu, 10 Dec 2026 15:22:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IEEh3RWt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDFB81F0092B;
+	Thu, 10 Dec 2026 15:22:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916157;
-	bh=MY3v9cTyPG6zWXdFMFQMCt3CnO6Epe2Dzi+kzbGEjho=;
+	s=korg; t=1796916160;
+	bh=DX5mEGjvhTjolliLTTbaElLTSWUfStk82KzgYXlQtjI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=okMDUh/lQxoiscEiXA8hBwgrHJflZ5HHiVye4o1yu9GEOWjfWYFDUhnvTqM4BrJt0
-	 fh94NiA6AUD/6dhyxQ4FnT8gQbivwaf9NgUoHL0QVPQq4f1jwpPWy1bz6oziqcKrMq
-	 dE5aXD2HAX3BaY3x1r+cF93LtaXxGTRh7fXPXp4s=
+	b=IEEh3RWthA5vcuZN6Sl4XNSEP/KIBxrNHHcvZ/pz4xbjfkwC5YdiMjntYM5GiXIpw
+	 mOIGeX/UzRluqKlUU7g0zvhBSWXkTolP/ejHqf6nvxQZ3VA55blBjnyTlbUSu51uD6
+	 JflIA3BKiLPeNuGBOn0sO3IIJfdQoQKjT14wkg8Q=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Shivam Madlani <shivammadlani5@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>,
+	Timur Stukan <timur.stukan.linux@gmail.com>,
+	Hangbin Liu <liuhangbin@kylinos.cn>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 281/502] ALSA: hda/realtek: Fix mute and mic-mute LEDs for HP OmniBook 7
-Date: Thu, 10 Dec 2026 14:37:09 +0100
-Message-ID: <20261210134030.630070259@linuxfoundation.org>
+Subject: [PATCH 6.6 282/502] bonding: fix missing down path on speed/duplex failure after FAIL->UP
+Date: Thu, 10 Dec 2026 14:37:10 +0100
+Message-ID: <20261210134030.655166370@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -68,65 +69,132 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Shivam Madlani <shivammadlani5@gmail.com>
+From: Timur Stukan <timur.stukan.linux@gmail.com>
 
-[ Upstream commit 5cdee541b37c6d29a6e05cb2a875a365cfbcf520 ]
+[ Upstream commit a76ab5e733b41dede6f238a691eefb4374f99f79 ]
 
-The HP OmniBook 7 Laptop 14-fr0xxx (PCI SSID 103c:8e3b) uses an ALC245
-codec with CS35L41 amplifiers. The existing quirk
-ALC287_FIXUP_CS35L41_I2C_2 does not configure the speaker mute or
-mic-mute LEDs, leaving them non-functional.
+In bond_miimon_commit(), when a slave is proposed as BOND_LINK_UP but
+bond_update_speed_duplex() fails in bonding mode that needs speed/duplex
+(802.3ad, tlb, alb), the slave is set to BOND_LINK_DOWN directly. This
+bypasses bond_set_slave_link_state(), bond_miimon_link_change() and
+failover.
 
-Switch to ALC245_FIXUP_CS35L41_I2C_2_MUTE_MICMUTE_LED, which controls
-the speaker mute LED via COEF index 0x0b, the mic-mute LED via GPIO
-0x04, and chains to the CS35L41 amplifier setup. Also update the model
-name from the internal board codename ("HP Agusta") to the retail
-product name.
+This is fine for slave that coming from BOND_LINK_BACK, which was never
+brought up and is not in use. But since commit 1899bb325149 ("bonding:
+fix state transition issue in link monitoring") the commit phase also
+handles BOND_LINK_FAIL -> BOND_LINK_UP which means a slave that is still
+in use and may be curr_active_slave.
 
-Fixes: 7150d57c370f ("ALSA: hda/realtek: Add support for HP Agusta using CS35L41 HDA")
-Signed-off-by: Shivam Madlani <shivammadlani5@gmail.com>
-Link: https://patch.msgid.link/20261101143818.17714-1-shivammadlani5@gmail.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
-[ sashal: Adapted the quirk to the monolithic Realtek driver by chaining existing LED and amplifier handlers into the missing combined fixup. ]
+If the link recovers within downdelay and goes down again before the
+commit phase reads speed/duplex, the slave is silently marked down while
+remaining the active slave in worst cases. In alb/tlb the bond MAC stays
+on the dead port, no failover happens and TLB/RLB state is not cleaned,
+so the bond stops passing traffic until that link comes back even though
+other slaves are up. A non-active slave is affected too, in alb, RLB
+clients assigned to it are not reassigned and become unreachable.
+
+Reproduced in tlb and alb mode with miimon=100 and downdelay=10000 by
+flapping a slave within downdelay and dropping it again before commit
+(a longer delay was added between inspect and commit to make window
+wider and easier to test):
+  bond0: (slave enp0s3): link status down for interface, disabling it in 10000 ms
+  bond0: (slave enp0s3): link status up again after 3400 ms
+  bond0: (slave enp0s3): failed to get link speed/duplex
+
+procfs then shows the active slave with "MII Status: down" and "Link
+Failure Count: 0", and all traffic is lost.
+
+Fix this by dropping the loop in bond_mii_monitor() that applied all
+proposed link states before bond_miimon_commit(). bond_miimon_commit()
+now applies each state itself: UP after the speed/duplex check, as it
+already did, DOWN in the down path, and FAIL/BACK directly. So when the
+speed/duplex check runs, slave->link still holds the previous state. If
+the check fails for a slave that is FAIL or UP, take it through the
+regular down path, including failover. DOWN and BACK slaves were
+never brought up and are still just reverted to DOWN. The down path is
+moved into bond_miimon_slave_down() so both callers share it.
+
+After the fix:
+  bond0: (slave enp0s3): failed to get link speed/duplex
+  bond0: (slave enp0s3): link status definitely down, disabling slave
+  bond0: (slave enp0s4): making interface the new active one
+
+Fixes: 1899bb325149 ("bonding: fix state transition issue in link monitoring")
+Signed-off-by: Timur Stukan <timur.stukan.linux@gmail.com>
+Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
+Link: https://patch.msgid.link/20261101150240.66292-1-timur.stukan.linux@gmail.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+[ sashal: Used a local link_down label to reuse the existing DOWN case in bond_miimon_commit(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/pci/hda/patch_realtek.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ drivers/net/bonding/bond_main.c | 22 +++++++++++++---------
+ 1 file changed, 13 insertions(+), 9 deletions(-)
 
-diff --git a/sound/pci/hda/patch_realtek.c b/sound/pci/hda/patch_realtek.c
-index f3b15987abcce..adfa7168ea494 100644
---- a/sound/pci/hda/patch_realtek.c
-+++ b/sound/pci/hda/patch_realtek.c
-@@ -7673,6 +7673,7 @@ enum {
- 	ALC2XX_FIXUP_HEADSET_MIC,
- 	ALC289_FIXUP_DELL_CS35L41_SPI_2,
- 	ALC294_FIXUP_CS35L41_I2C_2,
-+	ALC245_FIXUP_CS35L41_I2C_2_MUTE_MICMUTE_LED,
- };
+diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
+index 32b3de334ec27..b428c59e885f7 100644
+--- a/drivers/net/bonding/bond_main.c
++++ b/drivers/net/bonding/bond_main.c
+@@ -2783,10 +2783,19 @@ static void bond_miimon_commit(struct bonding *bond)
+ 		case BOND_LINK_UP:
+ 			if (bond_update_speed_duplex(slave) &&
+ 			    bond_needs_speed_duplex(bond)) {
+-				slave->link = BOND_LINK_DOWN;
+ 				if (net_ratelimit())
+ 					slave_warn(bond->dev, slave->dev,
+ 						   "failed to get link speed/duplex\n");
++				/* Coming from FAIL/UP, the slave may still be
++				 * in use and may be curr_active_slave, so take
++				 * it through the full down path. Coming from
++				 * DOWN/BACK, it was never brought up, so just
++				 * revert it to DOWN.
++				 */
++				if (slave->link == BOND_LINK_FAIL ||
++				    slave->link == BOND_LINK_UP)
++					goto link_down;
++				slave->link = BOND_LINK_DOWN;
+ 				continue;
+ 			}
+ 			bond_set_slave_link_state(slave, BOND_LINK_UP,
+@@ -2815,6 +2824,7 @@ static void bond_miimon_commit(struct bonding *bond)
+ 			continue;
  
- /* A special fixup for Lenovo C940 and Yoga Duet 7;
-@@ -9977,6 +9978,12 @@ static const struct hda_fixup alc269_fixups[] = {
- 		.type = HDA_FIXUP_FUNC,
- 		.v.func = cs35l41_fixup_i2c_two,
- 	},
-+	[ALC245_FIXUP_CS35L41_I2C_2_MUTE_MICMUTE_LED] = {
-+		.type = HDA_FIXUP_FUNC,
-+		.v.func = cs35l41_fixup_i2c_two,
-+		.chained_before = true,
-+		.chain_id = ALC245_FIXUP_HP_X360_MUTE_LEDS,
-+	},
- };
+ 		case BOND_LINK_DOWN:
++link_down:
+ 			if (slave->link_failure_count < UINT_MAX)
+ 				slave->link_failure_count++;
  
- static const struct hda_quirk alc269_fixup_tbl[] = {
-@@ -10382,7 +10389,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x103c, 0x8e1a, "HP ZBook Firefly 14 G12A", ALC285_FIXUP_HP_GPIO_LED),
- 	SND_PCI_QUIRK(0x103c, 0x8e1d, "HP ZBook X Gli 16 G12", ALC236_FIXUP_HP_GPIO_LED),
- 	SND_PCI_QUIRK(0x103c, 0x8e3a, "HP Agusta", ALC287_FIXUP_CS35L41_I2C_2),
--	SND_PCI_QUIRK(0x103c, 0x8e3b, "HP Agusta", ALC287_FIXUP_CS35L41_I2C_2),
-+	SND_PCI_QUIRK(0x103c, 0x8e3b, "HP OmniBook 7", ALC245_FIXUP_CS35L41_I2C_2_MUTE_MICMUTE_LED),
- 	SND_PCI_QUIRK(0x1043, 0x103e, "ASUS X540SA", ALC256_FIXUP_ASUS_MIC),
- 	SND_PCI_QUIRK(0x1043, 0x103f, "ASUS TX300", ALC282_FIXUP_ASUS_TX300),
- 	SND_PCI_QUIRK(0x1043, 0x1054, "ASUS G614FH/FM/FP", ALC287_FIXUP_CS35L41_I2C_2),
+@@ -2837,6 +2847,7 @@ static void bond_miimon_commit(struct bonding *bond)
+ 
+ 		case BOND_LINK_FAIL:
+ 		case BOND_LINK_BACK:
++			bond_commit_link_state(slave, BOND_SLAVE_NOTIFY_LATER);
+ 			slave_dbg(bond->dev, slave->dev, "link_new_state %d on slave\n",
+ 				  slave->link_new_state);
+ 			continue;
+@@ -2873,8 +2884,6 @@ static void bond_mii_monitor(struct work_struct *work)
+ 	bool should_notify_peers;
+ 	bool commit;
+ 	unsigned long delay;
+-	struct slave *slave;
+-	struct list_head *iter;
+ 
+ 	delay = msecs_to_jiffies(bond->params.miimon);
+ 
+@@ -2895,13 +2904,8 @@ static void bond_mii_monitor(struct work_struct *work)
+ 			goto re_arm;
+ 		}
+ 
+-		if (commit) {
+-			bond_for_each_slave(bond, slave, iter) {
+-				bond_commit_link_state(slave,
+-						       BOND_SLAVE_NOTIFY_LATER);
+-			}
++		if (commit)
+ 			bond_miimon_commit(bond);
+-		}
+ 
+ 		if (bond->send_peer_notif) {
+ 			bond->send_peer_notif--;
 -- 
 2.53.0
 
