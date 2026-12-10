@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914021;
-	b=e7AdCd403KdUYaRjHxMvOcTrfHFPv4tVuoo/TLQh7PsT0ztaF+Yh7+fs3HwOiQvhQlcS
-	 4aQlHLV8DVMuzYEGklKs5Cf291Gy4DaJyrjAbzChan/7biw7M0wC4bcJVpZpzdvEZg+91
-	 hZrKRA09FR3Rnz43lKOdkeE8MrXfGVJBRZnzlJ9v5jA74ZHX+/Q6YoqJhmQLOHCdH/0Bo
-	 G69JiKOt73hQGlqZh696eNIEsLZDu00L1LMMLkK2q3UcFBXXRQi0JNW72TuwR3seuobHq
-	 Oy+yrzZuF+aJnCi2t6GirX9iT47JYhQXRlj0zXbUxkYLm0v5Y8/qfi3OSwIW9SJaeGA==
+	t=1796914023;
+	b=ldViYJ83NkI59E8OZ8+ao5bItATca5XLFWNuq5JOwQ2gbVxzQ3SSDWdYyuON8jZ8Yli7
+	 bYcWmMfJNwP6SE+XJ5w41Zpc8bMzb9eBK9D6Q2leN1GFMc32poN+iTCBwWuoGFJSGEZ81
+	 52nGL6/TEz0epZpma4sOTK2LIVEbvNxnGdSwXXUIaXwLuI0vL1RrOigW2cwPkmAd2A3oz
+	 vZJaAqEmOhWZK2sB1/ugFJ/n/t3MLmNwM7f3wl1Od7DLdkragqVuEUJ8J4zcq2Li7GRFP
+	 /JnHiS8/1OBOgTvU+k1kF+pwHmHzM+yqfdp77x5TVSQVoAAN0hHFY5YHDnHnXWsgd2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914021;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914023;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=rODIk7B4PSFQ+N5C88Rm1tdmAyPoh6EIZzjFOAeI5O4=;
-	b=A+8ZfqLzdXbFKjOMvRonIis5w1aUr6psZ2qQsqJSVfW90v7AYRuxiX5ptS8fcI7SyC8o
-	 flKx1VmGckYs7r/t6zNqSeIzZ5HlyLA1svNwsAKwmgxFAB23vL27WhYiKHBztwTW237Bk
-	 /ILEPLDZVHCYLnqdNNEC8oq9QmflU7Jn8Ymm7Qx7hV28zdcQMtYKUgRtyBW+WsM8+0AFu
-	 S4DGZSEjxtkaVNdP5QxckTMjDDFyCnVHsSy8qR5C8oUzMwTEw+aXdOH7uRTdvlN8ZaaSO
-	 7nuZWuyUp5JE9BCySRW8UIiEQ5Yix3ORgpfSzbrMzpH7D9wKn9xXhLHUfzLPKSGcarg==
+	bh=PjrPNrTqvCP2jIScLLDdAIm0I/ypUtAV9JSBALkBw10=;
+	b=Ye2UmB1SDKP5rquJvyJbo+5TUHixhUGzMFSmZ9u3jvj/0Ew8F5LApRDwvtnmIDd8cQ4O
+	 RkhcK2tx9ASK3nHEZHVvLus4qNw5X5/qtu4HM7sIxewYWTcGfX1PeHFRk8DYllD0GOpG3
+	 9QezC2xBXCvrryi+Thc/GKBo4B0I7oKQiWZ9/ZZY1Z9qywx45PKDnxAHm0MZe0DDdoYoY
+	 4wWCM2uRJvBXdtZzcocYNsztiE+LJGtdiSUeTuWfyadQaaD1rYb1wfBgn+EfvAqzkHEqp
+	 H24YtQfwlfPQXhk9dwzMUK9cI46r/3SXMs7z+BBhfWtfiJ+AUol/UbBeN/U/T/avJTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WcfCtDFQ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oa3RlxYz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23723606A327;
-	Thu, 10 Dec 2026 14:47:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE328606A685;
+	Thu, 10 Dec 2026 14:47:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WcfCtDFQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99C421F0092B;
-	Thu, 10 Dec 2026 14:47:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oa3RlxYz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 496DE1F00A04;
+	Thu, 10 Dec 2026 14:47:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914021;
-	bh=rODIk7B4PSFQ+N5C88Rm1tdmAyPoh6EIZzjFOAeI5O4=;
+	s=korg; t=1796914023;
+	bh=PjrPNrTqvCP2jIScLLDdAIm0I/ypUtAV9JSBALkBw10=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WcfCtDFQX90wuSR+zeJ6f7dsK7eQn+hdnI2Uae3hxawLynXx8ghD5xmDAsj6cDpcK
-	 NebYqubNx1eCVS4WcZYf4ZtVgbeEqlqu+n3bHBSNt8+VBhjHPMjUynjnk4RYHZFxPj
-	 lDh6tuXUaD96++gwoqsYyKmKpMbG6beitmf4TTfc=
+	b=oa3RlxYzPSTkHOkMolDMWtw0Kuem0Q51ycnzjnWUFowoyQjfBS76/F9zS4H5Jxdij
+	 mf8ZOeO3EKq91Qrj//JXOGRn7y7yi48O2xFV4PndkKTK25hOl2k+ILh5DvnAtQuUrX
+	 4eDhpwOipyUAk3R/mKQG0r5yIcjfBUhl8mkIYZv4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Arun Iyengar <aiyengar1990@gmail.com>,
-	Maxime Chevallier <maxime.chevallier@bootlin.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Hengyu Liang <hengyul@cs.unc.edu>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 119/592] net: stmmac: drop the rest of the frame when napi_build_skb() fails
-Date: Thu, 10 Dec 2026 14:33:10 +0100
-Message-ID: <20261210134035.445556896@linuxfoundation.org>
+Subject: [PATCH 6.12 120/592] ALSA: pcm: oss: Refine slave hw_params after setting format
+Date: Thu, 10 Dec 2026 14:33:11 +0100
+Message-ID: <20261210134035.470068458@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -69,61 +68,80 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Arun Iyengar <aiyengar1990@gmail.com>
+From: Hengyu Liang <hengyul@cs.unc.edu>
 
-[ Upstream commit ece404eac250fc4be7aa4cec82e8c248cca83c28 ]
+[ Upstream commit ddea524e437eae0d5581482a90565b4c1e6d4b24 ]
 
-If napi_build_skb() fails on the first buffer of a frame that spans
-several descriptors, stmmac_rx() drops that buffer but goes on with the
-next descriptor of the same frame as if a new frame started there. The
-rest of the frame is then passed up the stack as a frame of its own. A
-frame spans several descriptors when it does not fit in the RX buffers
-of one descriptor.
+Commit 93d7d38fa61d ("ALSA: aloop: add DSD formats") added DSD_U8 to
+the formats of snd-aloop. Before that, its narrowest format had 16 bits.
 
-Mark the frame as errored instead, so that its remaining descriptors are
-discarded like those of a frame with a receive error. The frame is
-counted once in rx_dropped and once against the NAPI budget.
+However, snd_pcm_oss_change_params_locked() sets the slave format with
+_snd_pcm_hw_param_set(), which does not refine the parameters, while
+the access, rate and channels before it are set with refining helpers.
+snd_pcm_oss_period_size() then reads a buffer size maximum that is
+still computed for the narrowest format, now DSD_U8, so the OSS period
+doubles. With the default U8 client format, the doubled period no
+longer fits in the format plugin, and snd_pcm_plugin_alloc() returns
+-ENOMEM. As of now, an OSS program that asks snd-aloop for 8 channels
+at 192 kHz gets ENOMEM from SNDCTL_DSP_SPEED and from every later
+ioctl on the same file.
 
-Found while working on the sun8i EMAC jumbo frame series, where frames
-over 2032 bytes span several descriptors. Tested on an Orange Pi Zero2
-(dwmac-sun8i, MTU 4070), w/ jumbo series and error injection.
+The issue can be reproduced with this program, where card 1 is
+snd-aloop:
 
-Fixes: ec222003bd94 ("net: stmmac: Prepare to add Split Header support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
-Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Link: https://patch.msgid.link/20261113-stmmac-rx-skb-fail-v1-1-fcaae89f2d2c@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ sashal: Adapted the allocation-failure path to this tree's napi_alloc_skb() code, and replaced upstream's goto next with an inline count++ and continue because there is no next: label. ]
+    #include <fcntl.h>
+    #include <stdio.h>
+    #include <sys/ioctl.h>
+    #include <sys/soundcard.h>
+
+    int main(void)
+    {
+            int fd = open("/dev/dsp1", O_WRONLY | O_NONBLOCK);
+            int ch = 8, rate = 192000, blk = 0;
+
+            ioctl(fd, SNDCTL_DSP_CHANNELS, &ch);
+            if (ioctl(fd, SNDCTL_DSP_SPEED, &rate) < 0)
+                    perror("SNDCTL_DSP_SPEED");
+            if (ioctl(fd, SNDCTL_DSP_GETBLKSIZE, &blk) < 0)
+                    perror("SNDCTL_DSP_GETBLKSIZE");
+            printf("block size %d\n", blk);
+            return 0;
+    }
+
+Before that commit, it prints "block size 65536". After that commit,
+the result is:
+
+    SNDCTL_DSP_SPEED: Cannot allocate memory
+    SNDCTL_DSP_GETBLKSIZE: Cannot allocate memory
+    block size 0
+
+This patch will set the format with snd_pcm_hw_param_set(), which
+refines the parameters, as is done for the channels just before.
+
+Fixes: 93d7d38fa61d ("ALSA: aloop: add DSD formats")
+Cc: <stable@vger.kernel.org>
+Signed-off-by: Hengyu Liang <hengyul@cs.unc.edu>
+Link: https://patch.msgid.link/20261125181005.3683575-1-hengyul@cs.unc.edu
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
+[ sashal: kept the (__force int) cast on sformat, since 01edf81ac857 ("ALSA: oss: Drop __force casts") is not in this tree ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/stmicro/stmmac/stmmac_main.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ sound/core/oss/pcm_oss.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-index 378824a166ecb..c3274f755e8e5 100644
---- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-@@ -5691,7 +5691,7 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
- 			skb = napi_alloc_skb(&ch->rx_napi, buf1_len);
- 			if (!skb) {
- 				rx_dropped++;
--				count++;
-+				error = 1;
- 				goto drain_data;
- 			}
- 
-@@ -5729,8 +5729,10 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
- drain_data:
- 		if (likely(status & rx_not_ls))
- 			goto read_again;
--		if (!skb)
-+		if (!skb) {
-+			count++;
- 			continue;
-+		}
- 
- 		/* Got entire packet into SKB. Finish it. */
+diff --git a/sound/core/oss/pcm_oss.c b/sound/core/oss/pcm_oss.c
+index 381df3bda3c90..d5504a860b470 100644
+--- a/sound/core/oss/pcm_oss.c
++++ b/sound/core/oss/pcm_oss.c
+@@ -919,7 +919,8 @@ static int snd_pcm_oss_change_params_locked(struct snd_pcm_substream *substream)
+ 		goto failure;
+ 	}
+  format_found:
+-	err = _snd_pcm_hw_param_set(sparams, SNDRV_PCM_HW_PARAM_FORMAT, (__force int)sformat, 0);
++	err = snd_pcm_hw_param_set(substream, sparams,
++				   SNDRV_PCM_HW_PARAM_FORMAT, (__force int)sformat, 0);
+ 	if (err < 0)
+ 		goto failure;
  
 -- 
 2.53.0
