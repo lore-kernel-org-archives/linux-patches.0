@@ -1,51 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911261;
-	b=O8Uff6G8wvFyvtBW8Q9WJduA83tgFfxaTnor4DqOaVn3fMfAO34N7IhMKwR01/8f9YEr
-	 sHEPXBVL6RDcznwBwJw1rR+kHwaFBAlop1zShepuHm/KTFLyBZvHI6HJOUjoICRl2CE37
-	 BDKhtRC+xC7qRAtWeeuCTe7iGX/9y03nLOfqeE+03Bc46BdEGmhJKmcgqWO4bDKmCTw/3
-	 aJDlOp55LvzUR89lPgAHzeYT+C+fiEg0V52YUXpWX+kdzUr6VcESisQ8XzYnK7ozJbYjf
-	 YOtdYHApcqEX34S8hjUmO8Nz/A+3zR3LdWqBwWnGyy1hWJeAxpeOvSgEeF7i8ECLRsg==
+	t=1796911264;
+	b=jozLfi+ix3iT+vxBKPKLR3iXH1WvPYsW6Vh3RuUYQPoqIFl/OYFkqfqDcaDB0gqzZmUf
+	 qCpGE4atzF5qpC9fmC/1BwFSK/yPjo/nVW9OLB/mFT/CC9zOb2sPTlt1zKhupfcDpBHRE
+	 yD4fhpiPUWsqATtsPq/NRmiD3fmPgr472uuNlRmmOobVfVzmPQBnlVrhD4wjLHRudXypF
+	 /AnVZXCONApsinYNgl3K+dubwrKdnMfWgPpQEOkPjWe/vvKbJjN/hsONp4X1hSvt8XSOM
+	 faKkdvWMKqy/5uy7Q35rRqIzTJG5Kg3q2VMKkMyN3PMdpWH7js44jVcukM0grRCneYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911261;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911264;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=cI3zxkDqrdbC6EGr/SKs9MLzGD0amD9JM060wFr9EJI=;
-	b=GW/C1NOiRO/a17k6EwqL1YFwptaRlOL/KXoJbUGi1PI+6BxqGq14NLSq51o6SL8tLYk2
-	 wX9dbKk4AMO25VxwxALoqcgGOyMRg9NRhhuGudBav98hJE06Yv2XmLKgZlb07WQCVwVIP
-	 hGuLBQZzEA2Eofgy+znuQgyr7U7EQ/Z7Cfrg5cI/PFN0JGZqIKrbIuPLJPcYJQ+Ybfc25
-	 8YYfqvG2iNvPEsQ08cFm03OP2UlZ8poddn6uLZiDtTz+9CotmBR+Bp1l8aOSH59vGrEDx
-	 xvAdxB8g7/zs23oddvhV8Z7kdO94uP8aGCNiicczkqYsS3i33wNUt1NCfRn50WodGfQ==
+	bh=W8M+fbF8xkBCkwsxISDPRd06vMX3rEvbqnMdyCi6Yes=;
+	b=d4dYMFB9GKhc0l/ZgrUxV2ptAy/ZJ0EduuRKdcOLAp8w/zqaGubGWKVGQX6W3ymgYYCK
+	 m87wx44ALt6ADtNd205wuP9ZYgWn8+U+PSioPPD+fnOSJBSnUNcUiGqQMOIHQfCjkPHwT
+	 ZvJ5csF6ejs+k4iXJ3iV+lXgAr5uqQGzGcIvpmMg1cLneouZJGtmSSLVMH9zteyt72ypM
+	 TW7MKlC7del+NEsD/MRDDBzH2n4XswJoCRDHmq5AYVkc474TdxUl1GPk9KVVw8gQVxFZJ
+	 pFcjHbrHpcl2RNBaqAPLwAtbHXY4lut3UzKMPU+Li4mG0UoKb72RWXQaU5ariL/mWtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Q/ZvcXkY";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H2g4JLgl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D3FA606A31D;
-	Thu, 10 Dec 2026 14:01:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41795606A336;
+	Thu, 10 Dec 2026 14:01:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Q/ZvcXkY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0B971F00A04;
-	Thu, 10 Dec 2026 14:01:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H2g4JLgl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 636A61F00A10;
+	Thu, 10 Dec 2026 14:01:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911261;
-	bh=cI3zxkDqrdbC6EGr/SKs9MLzGD0amD9JM060wFr9EJI=;
+	s=korg; t=1796911263;
+	bh=W8M+fbF8xkBCkwsxISDPRd06vMX3rEvbqnMdyCi6Yes=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Q/ZvcXkY/eX/mw7EbrVeRSVLNyE5Fvbf73F/pKXK0GOsI/5gMqpMx4v60gTdeFIaG
-	 DkBnJGT4D77VzGL0JFn59NGmM7EG4JcY4AfJeB5OFiys0XvrBPGgnqWfpg4RjZFAKC
-	 5KVqXMK3iS5i0V7lRnjohbP1EOWl6Gi1xxF/5GEs=
+	b=H2g4JLgl8C2dN0x686d6DCklKiMcJnusz07TymYcNEEnCQDrhuVdMswkV3Zg2JR6T
+	 wsCObntsDfSCPZJwTcd2JOD5OaHXP9qGsqGU04C3Lld3Aq+xpZjv+MBPZjgyQCJOuv
+	 ejNSkxmbMQAaSIVYlJW82wjH6rm16EkLYOyJ4F/A=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Laurence Oberman <loberman@redhat.com>,
-	"Martin K. Petersen (Oracle)" <mkp@kernel.org>
-Subject: [PATCH 7.3 402/509] scsi: mpt3sas: Fix off-by-one in NVMe PRP list transfer size limit
-Date: Thu, 10 Dec 2026 14:39:09 +0100
-Message-ID: <20261210134034.035061415@linuxfoundation.org>
+	stable <stable@kernel.org>,
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>,
+	YuanZhe Liu <25031212351@stu.xidian.edu.cn>,
+	Alan Stern <stern@rowland.harvard.edu>
+Subject: [PATCH 7.3 403/509] usb: storage: shuttle_usbat: set the ATA sector size at device init
+Date: Thu, 10 Dec 2026 14:39:10 +0100
+Message-ID: <20261210134034.067589115@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -67,118 +70,67 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Laurence Oberman <loberman@redhat.com>
+From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
 
-commit dd6ff53a2706628cdd08edb202e36153de22fec9 upstream.
+commit 39cbb13df4c3eebd3285407ea3c6df0ad7f22136 upstream.
 
-Commit 04631f55afc5 ("scsi: mpt3sas: Limit NVMe request size to 2 MiB")
-capped max_hw_sectors at 2 MiB on the basis that the 4 KiB PRP list buffer
-holds 512 entries. That does not account for how base_make_prp_nvme() fills
-the buffer:
+usbat_flash_read_data() and usbat_flash_write_data() divide the transfer
+length by info->ssize to turn it into an ATA sector count.  info->ssize is
+only assigned in the READ CAPACITY handler, so it is still zero when a
+read request arrives earlier.
 
- - PRP1 is placed in the main message frame and covers the first, possibly
-   partial, page of the transfer.
+Such a request is sent during device scan: sd_probe() starts with
+media_present set and usb-storage sets read_before_ms for every device, so
+sd_revalidate_disk() calls sd_read_block_zero() right after
+sd_read_capacity(), even when READ CAPACITY failed, because
+read_capacity_error() deliberately keeps media_present set for drives that
+fail it with media loaded.  A CompactFlash reader that does not complete
+the READ CAPACITY sequence, for example because a register access is
+stalled, therefore reaches usbat_flash_read_data() with info->ssize == 0:
 
- - When the list reaches the last 8-byte slot of the page, that slot is
-   used for a chain pointer, so only 511 data PRPs fit.
+  Oops: divide error
+  RIP: 0010:usbat_flash_read_data+0x2a4/0x5c0
 
-A transfer of length L starting at page offset O needs DIV_ROUND_UP(L -
-(4096 - O), 4096) list entries. A page aligned 2 MiB transfer needs 511 and
-fits. A transfer that starts at a non-zero page offset, which O_DIRECT
-permits with 512 byte logical blocks, can need 512: the chain pointer is
-written to slot 511 and the next PRP to slot 512, one entry past the end of
-the per-command PCIe SGL buffer. This is not limited to exactly 2 MiB;
-under the 2 MiB cap, any transfer of 2 MiB - 3 KiB or more starting at
-offset 3584 overruns, and likewise for other offsets.
+The ATA sector size of these readers is fixed at 512 bytes, so record it
+when the USBAT flash transport is selected, instead of waiting for a READ
+CAPACITY command to succeed.  The datafab and jumpshot drivers, which
+share this code, already set it during device identification for the same
+reason.
 
-This was hit with the 2 MiB cap applied, on a Grace (arm64, SMMUv3 in
-translated mode) system with a SAS3816 and an NVMe drive, running
-xfs_repair from fstests on a KASAN kernel:
-
-  sd 0:2:0:0: [sda] tag#2682 page boundary curr_buff: 0x00000000e986a684
-  BUG: KASAN: vmalloc-out-of-bounds in _base_build_sg_scmd_ieee+0x115c/0x1508 [mpt3sas]
-  Write of size 8 at addr ffff80008cc8a000 by task xfs_repair/210713
-  ...
-  The buggy address belongs to a 0-page vmalloc region starting at
-  0xffff80008cc89000 allocated at dma_common_pages_remap+0x30/0x88
-  ...
-  Unable to handle kernel paging request at virtual address ffff80008cc8a000
-  Internal error: Oops: 0000000096000047 [#1]  SMP
-  pc : _base_build_sg_scmd_ieee+0x380/0x1508 [mpt3sas]
-  Call trace:
-   _base_build_sg_scmd_ieee+0x380/0x1508 [mpt3sas] (P)
-   scsih_qcmd+0xdc8/0x15c8 [mpt3sas]
-   scsi_dispatch_cmd+0x1f8/0x578
-   scsi_queue_rq+0x528/0x12f0
-   ...
-   __blkdev_direct_IO+0x760/0xd40
-   blkdev_direct_IO+0x338/0x4a0
-   blkdev_read_iter+0x1e4/0x370
-
-With the IOMMU remapping the coherent pool page, the overrun faults on the
-guard page. Without that remap it silently corrupts 8 bytes of the adjacent
-physical page.
-
-Limit the transfer to 511 NVMe pages (2 MiB - 4 KiB), which fits the PRP
-list for any starting offset. With this limit the list never reaches the
-last slot of the page, so the "page boundary curr_buff" message, which is
-only printed on the overrun path, can no longer trigger.
-
-Fixes: 04631f55afc5 ("scsi: mpt3sas: Limit NVMe request size to 2 MiB")
-Cc: stable@vger.kernel.org
-Tested-by: Laurence Oberman <loberman@redhat.com>
-Signed-off-by: Laurence Oberman <loberman@redhat.com>
-Link: https://patch.msgid.link/20261113145047.623807-1-loberman@redhat.com
-Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Cc: stable <stable@kernel.org>
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+Acked-by: Alan Stern <stern@rowland.harvard.edu>
+Link: https://patch.msgid.link/20261117012707.5858-1-25031212351@stu.xidian.edu.cn
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/scsi/mpt3sas/mpt3sas_scsih.c |   26 +++++++++++++++++++++-----
- 1 file changed, 21 insertions(+), 5 deletions(-)
+ drivers/usb/storage/shuttle_usbat.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
---- a/drivers/scsi/mpt3sas/mpt3sas_scsih.c
-+++ b/drivers/scsi/mpt3sas/mpt3sas_scsih.c
-@@ -57,6 +57,14 @@
+--- a/drivers/usb/storage/shuttle_usbat.c
++++ b/drivers/usb/storage/shuttle_usbat.c
+@@ -1038,6 +1038,8 @@ static int usbat_set_transport(struct us
+ 		break;
  
- #include "mpt3sas_base.h"
+ 	case USBAT_DEV_FLASH:
++		/* The ATA sector size of these readers is fixed at 512 bytes */
++		info->ssize = 0x200;
+ 		us->transport = usbat_flash_transport;
+ 		break;
+ 	}
+@@ -1703,8 +1705,6 @@ static int usbat_flash_transport(struct
+ 		if (rc != USB_STOR_TRANSPORT_GOOD)
+ 			return rc;
  
-+/*
-+ * Largest NVMe transfer whose PRP list fits in one NVME_PRP_PAGE_SIZE
-+ * buffer (last entry reserved for the chain pointer) for any buffer
-+ * offset: (4096 / 8 - 1) * 4096 = 2 MiB - 4 KiB.
-+ */
-+#define MPT3SAS_NVME_MAX_XFER \
-+	((NVME_PRP_PAGE_SIZE / NVME_PRP_SIZE - 1) * NVME_PRP_PAGE_SIZE)
-+
- #define RAID_CHANNEL 1
+-		/* hard coded 512 byte sectors as per ATA spec */
+-		info->ssize = 0x200;
+ 		usb_stor_dbg(us, "READ_CAPACITY: %ld sectors, %ld bytes per sector\n",
+ 			     info->sectors, info->ssize);
  
- #define PCIE_CHANNEL 2
-@@ -2741,14 +2749,22 @@ scsih_sdev_configure(struct scsi_device
- 		/*
- 		 * The HBA firmware passes the NVMe drive's MDTS
- 		 * (Maximum Data Transfer Size) up to the driver. However,
--		 * the driver hardcodes a 4K buffer size for the PRP list,
--		 * accommodating at most 512 entries. This strictly limits
--		 * the maximum supported NVMe I/O transfer to 2 MiB.
-+		 * the driver hardcodes a 4K buffer size for the PRP list.
-+		 * base_make_prp_nvme() reserves the last slot of that page
-+		 * for a chain pointer, leaving 511 data PRP entries, and
-+		 * PRP1 in the main message frame covers the first, possibly
-+		 * partial, page.
-+		 *
-+		 * A transfer that is not page aligned spans one more page
-+		 * than its length implies, so a 2 MiB I/O starting at a
-+		 * non-zero page offset needs 512 list entries and overruns
-+		 * the PRP buffer by one. Limit transfers to 511 pages, which
-+		 * fits the PRP list for any starting offset.
- 		 *
- 		 * Cap max_hw_sectors to the smaller of the drive's reported
--		 * MDTS or the 2 MiB driver limit to prevent kernel oopses.
-+		 * MDTS or the driver limit to prevent kernel oopses.
- 		 */
--		lim->max_hw_sectors = SZ_2M >> SECTOR_SHIFT;
-+		lim->max_hw_sectors = MPT3SAS_NVME_MAX_XFER >> SECTOR_SHIFT;
- 		if (pcie_device->nvme_mdts)
- 			lim->max_hw_sectors = min(lim->max_hw_sectors,
- 					pcie_device->nvme_mdts >> SECTOR_SHIFT);
 
 
