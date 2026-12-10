@@ -1,56 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916210;
-	b=BZCYTzT3ll2xxZYtEfYHezSZOr5tttcZwN+pwN1fBk9fAaTIei5ZoXXt0atHT5aGedG4
-	 ZbOXhJHR2/TcwCOxUWZ32u2l1fOzv8C7cSbi/Qyme6SPluusOWfED68uhIt6fQfXxbVk5
-	 1fXRnPYZzaHwjp9+IB1sAuteWSCJKtwfwjaZOjJ7sHjmdoZXCTx19Au/D/VtHOks7BN+q
-	 3mn8QhlFXBZvHZSLLENYrgOOTRx6oRcbOH86YBbHAkEta0YUghdfFhIRycSFJu8vync3I
-	 pqEnk+u8LaHiRwSenbwaglly2TkKYnnOWBsbaenwB870QOHpnDtRhznAPw8uaqPXtzA==
+	t=1796916213;
+	b=y7LVysOLZTp57fw1hw7qnD+K1XsMXD2qepQcWyCJDirI2ss5mHkR/h9FL+aVc8hMwgKA
+	 oP92oCopmrxtXP+95j7mIr59tEW0erOSldEZv5PvQULfr3qv1JSopRJLLOzUoKYQ7GTSq
+	 oVr/VFHM0zIHYhcRKuAoJAp4LadBydKhOUHAAFTe3zVsf+ULAaJ8G5QJdDp0UTXcUnlY2
+	 pMORTSQGlfl/b7gT33bD9WGzIVTp6fAP2kroRMzbvT/0ckVWUqWeah6OBY7UIrmrk69id
+	 6BbpTAS47/2prlwHk44FAtDQv8bmrS5L15bs+0DrVFwNiwYH/oTSEbCMMh5W/G5eqhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916210;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916213;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Ic+6G92+fx4IzN70E9EIqB2WfdZij5vNXga+Nbu9UC4=;
-	b=iU+BMz3zt16Iiu+V/v1WFy4BeVBundXCCFHDgIkKKuoyCAPMv3YqJ/KZq0f4Sh/1j1PN
-	 o113r3oSs0haaFYMEKsBHKzczo96Y19M9TlvlzZZAfMFhpUKXXQ/Qz9IMarYBpLGOp+Un
-	 vzkxGsmPPueofXPFskmMqCx8q5A50Ai3zV+u0dueM0OQ4yZRo0SJkOrEgPAnr12CvjkKW
-	 BjWcP3NiKiMK41KvLAEfYaAozulHGhZDwHb6tP/0+ljwcWk1dtPpPDpv0DDwpEC16O4DN
-	 taNwXW9nhGqihxGowunCX5I4OSWCAwuWj2qDhipms5JaBLCBQDNSDksE+zTbLmIEhkA==
+	bh=v12DvJfgtPpN/B5rg+vp5kyxR/To+HhUbJ6+4zg1IfY=;
+	b=ER/OXdNkfIwQpLrItB4O/QH42qa00mcY+u4Oh9WmA/wIk+GmIeEWe80IHEbdvbdlN4z6
+	 tzK7ybQFroXw3Z7Qkue297aKT9eUVpCkH/grAp4bCY/Os+lNlcxeRcC7tJLk53UCECMqw
+	 48UZ5CdZ0BwfXLo3CjjQfCrPIBZ0nP4QwgXqR/pQXhPDXnRJAsboyRjUHq/EYXAT6w66p
+	 AM0Hvz6AUA00YufZCPZq0dPLoDOXpuoFWwJ4EPXaKGi35roW44Z1BZRp5UtVOj3k4bXLW
+	 Wm7LrrnDyVknzbvZs9DG4ws7xiFco3uXHMA6f0RsYsYqTmk54bSP/sEX+xsJg/B/45A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WaKKJpVx;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Aa0lBdRq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACB3C606A327;
-	Thu, 10 Dec 2026 15:23:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DC33606A325;
+	Thu, 10 Dec 2026 15:23:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WaKKJpVx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 083CA1F00A06;
-	Thu, 10 Dec 2026 15:23:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Aa0lBdRq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D462A1F0092B;
+	Thu, 10 Dec 2026 15:23:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916210;
-	bh=Ic+6G92+fx4IzN70E9EIqB2WfdZij5vNXga+Nbu9UC4=;
+	s=korg; t=1796916213;
+	bh=v12DvJfgtPpN/B5rg+vp5kyxR/To+HhUbJ6+4zg1IfY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WaKKJpVxdBAV5kjNo/8mKUGVMm0yIGQ9Ykd7CAJB3tYBUu1kmq5k3e+pYDYT3Tyr4
-	 mAVOkfWfwbftso0n/v4dpNzegE2YuiTVGUVw5mhAUdkWC2WSnQUPbnJrJWMJcDg1jc
-	 el9kZ2IMB2zdvQ5wnZjp/R/nDjWFIJd/SQv1KH74=
+	b=Aa0lBdRqecKfaGvqsr2/movAAQMJ173erZpIG4h6UYKF2lvE5gP1LmihWJeHw2PZU
+	 rjInLyc0X3Wt/kseExZFonEnZAdn4lKOIlNGm4UZIl5SeSwVKpgVdekqfP+3ERxHxG
+	 PUlHIhC+pbC+lDzDlKRrlBUmToZMQA0yLgx3I6hI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Mason <mason@kernel.org>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Neal Cardwell <ncardwell@google.com>,
+	Kyle Zeng <kylebot@openai.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 297/502] tcp: rate limit receive queue collapsing
-Date: Thu, 10 Dec 2026 14:37:25 +0100
-Message-ID: <20261210134031.051900348@linuxfoundation.org>
+Subject: [PATCH 6.6 298/502] net: skbuff: preserve fclone lifetime when freeing stolen heads
+Date: Thu, 10 Dec 2026 14:37:26 +0100
+Message-ID: <20261210134031.081087348@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -72,216 +68,62 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Eric Dumazet <edumazet@kernel.org>
+From: Kyle Zeng <kylebot@openai.com>
 
-[ Upstream commit c2213d9b61c1d6e99645a636630ee767c7542f78 ]
+[ Upstream commit 86706ffa990ecd46a4326f8eecbccbbd60a6cb8d ]
 
-When a socket is over its receive buffer limit and its sk_rcvbuf can
-not grow, every incoming segment that needs memory goes through
-tcp_prune_queue(), which runs tcp_collapse_ofo_queue() and tcp_collapse()
-on the receive queue. Both walk their whole queue, even when there is
-nothing left to collapse.
+skb_morph() can give an skb from skbuff_fclone_cache a page-fragment
+head without changing its fclone tag. IPv4 reassembly can produce such
+an skb, which can subsequently reach the GRO stolen-head path.
 
-A peer can trigger this walk per packet, without refilling memory:
+napi_skb_free_stolen_head() puts the shell into the ordinary NAPI skb
+cache without dropping its fclone_ref. If the embedded companion is
+still live, KASAN poisons it along with the original, and later cache
+reuse or eviction can overwrite or free the allocation underneath it.
+A mirrored batman-adv DAT packet retained in a plug qdisc reproduces a
+KASAN use-after-free in plug_dequeue().
 
-1) The segment lands last in the out-of-order queue. Since commit
-   b0e01253a764 ("tcp: refine tcp_prune_ofo_queue() logic"),
-   tcp_prune_ofo_queue() drops nothing, the segment is dropped and
-   the queues are unchanged. The peer can send it again forever.
+Use kfree_skbmem() for fclones in napi_skb_free_stolen_head(), retaining
+NAPI caching for ordinary skb heads. Also use kfree_skbmem() in
+kfree_skb_partial(), whose stolen-head branch has the same assumption
+about the allocation cache. This releases the shell according to its
+allocation kind and preserves any live companion without freeing the
+data that has been transferred to the receiving skb.
 
-2) The segment lands second to last: one skb is pruned, and one small
-   segment fills that space again.
-
-3) The out-of-order queue is empty and the receive queue alone is over
-   the limit (application not reading). Collapsing frees nothing,
-   the out-of-order segment is dropped, and the window is not closed.
-
-4) Collapsing frees just one skb, enough to queue the segment. The next
-   segment is over the limit again.
-
-Only allow a collapse if at least 1/8 of sk_rcvbuf of new memory was
-queued in the receive queues since the previous collapse. This restores
-the "12.5 % of the queue capacity" amortization of the 2018 SegmentSmack
-fixes (CVE-2018-5390), using the same unit as the sk_rcvbuf limit, so
-that peers sending small (bloated) segments are not penalized.
-
-The credit is the net growth of sk_rmem_alloc in tcp_queue_rcv() and
-tcp_data_queue_ofo(), so that:
-
-- Coalescing a segment into the tailroom of the previous skb charges no
-  memory, and earns no credit.
-- An out-of-order segment replacing or covering queued skbs only earns
-  the memory it adds.
-- Duplicates earn nothing.
-- Data moved from the out-of-order queue to the receive queue
-  (tcp_ofo_queue()) is not credited twice.
-
-In-order data is credited too, so that a receive queue filled by
-bloated in-order segments can still be collapsed when a hole appears.
-
-In-order segments are rate limited as well: a peer could otherwise send
-small in-order segments that each trigger a collapse freeing a single
-skb, enough to queue the segment, while the out-of-order queue holds
-many skbs that can not be collapsed.
-
-The credit is tracked in a new u32 tp->rcv_collapse_credit, placed in a
-hole of the tcp_sock_write_rx group: no other field moves, and tcp_sock
-size is unchanged. tcp_queue_rcv() now samples sk_rmem_alloc, and
-writes the credit until it saturates at sk_rcvbuf, so that the fast path
-stops writing it after a full buffer of new memory. Saturating at the
-goal would not work: sk_rcvbuf, and the goal with it, can grow later
-(for instance in tcp_clamp_window(), just before the goal is checked),
-and a socket over its limit can not earn more credit until the
-application reads.
-
-When collapsing is not allowed, tcp_prune_queue() goes directly to
-tcp_prune_ofo_queue(), which is cheap in the cases above.
-
-A regular flow can see a difference when it goes over its limit before
-1/8 of sk_rcvbuf of new memory was queued since the previous collapse:
-out-of-order skbs can be pruned (even for an in-order segment filling a
-hole), and an in-order segment that still does not fit is dropped,
-with a zero window advertised, where a collapse might have made room.
-
-Fixes: b0e01253a764 ("tcp: refine tcp_prune_ofo_queue() logic")
-Reported-by: Chris Mason <mason@kernel.org>
-Signed-off-by: Eric Dumazet <edumazet@kernel.org>
-Reviewed-by: Willem de Bruijn <willemb@google.com>
-Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
-Reviewed-by: Neal Cardwell <ncardwell@google.com>
-Link: https://patch.msgid.link/20261105124043.1543405-1-edumazet@kernel.org
+Fixes: f450d539c05a ("skbuff: introduce {,__}napi_build_skb() which reuses NAPI cache heads")
+Signed-off-by: Kyle Zeng <kylebot@openai.com>
+Link: https://patch.msgid.link/20261030042329.74461-1-kylebot@openai.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ sashal: Inlined the collapse-credit calculation in both existing receive paths to avoid adding a helper. ]
+[ sashal: Adjusted the kfree_skb_partial() hunk to match the older skbuff_cache name in place of net_hotdata.skbuff_cache. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/linux/tcp.h  |  1 +
- net/ipv4/tcp.c       |  1 +
- net/ipv4/tcp_input.c | 51 +++++++++++++++++++++++++++++++++-----------
- 3 files changed, 41 insertions(+), 12 deletions(-)
+ net/core/skbuff.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/include/linux/tcp.h b/include/linux/tcp.h
-index 5a470db0fc4f1..dc0aa1cce6c3f 100644
---- a/include/linux/tcp.h
-+++ b/include/linux/tcp.h
-@@ -418,6 +418,7 @@ struct tcp_sock {
- 
- /* Receiver side RTT estimation */
- 	u32 rcv_rtt_last_tsecr;
-+	u32 rcv_collapse_credit; /* memory queued since last collapse */
- 	struct {
- 		u32	rtt_us;
- 		u32	seq;
-diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
-index 1eb135a638a37..801d7d61251ae 100644
---- a/net/ipv4/tcp.c
-+++ b/net/ipv4/tcp.c
-@@ -3127,6 +3127,7 @@ int tcp_disconnect(struct sock *sk, int flags)
- 	tp->rx_opt.dsack = 0;
- 	tp->rx_opt.num_sacks = 0;
- 	tp->rcv_ooopack = 0;
-+	tp->rcv_collapse_credit = 0;
- 
- 
- 	/* Clean up fastopen related fields */
-diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
-index f0e177f4fab23..2de273802b433 100644
---- a/net/ipv4/tcp_input.c
-+++ b/net/ipv4/tcp_input.c
-@@ -4971,6 +4971,7 @@ static void tcp_data_queue_ofo(struct sock *sk, struct sk_buff *skb)
- 	struct sk_buff *skb1;
- 	u32 seq, end_seq;
- 	bool fragstolen;
-+	int rmem, delta;
- 
- 	tcp_ecn_check_ce(sk, skb);
- 
-@@ -4980,6 +4981,8 @@ static void tcp_data_queue_ofo(struct sock *sk, struct sk_buff *skb)
- 		tcp_drop_reason(sk, skb, SKB_DROP_REASON_PROTO_MEM);
- 		return;
+diff --git a/net/core/skbuff.c b/net/core/skbuff.c
+index c732edf871bc6..31e58c67587e1 100644
+--- a/net/core/skbuff.c
++++ b/net/core/skbuff.c
+@@ -1337,6 +1337,10 @@ void napi_skb_free_stolen_head(struct sk_buff *skb)
+ 		skb_orphan(skb);
+ 		skb->slow_gro = 0;
  	}
-+	/* Sampled after tcp_try_rmem_schedule(), which can prune. */
-+	rmem = atomic_read(&sk->sk_rmem_alloc);
- 
- 	tcp_measure_rcv_mss(sk, skb);
- 	/* Disable header prediction. */
-@@ -5109,22 +5112,36 @@ static void tcp_data_queue_ofo(struct sock *sk, struct sk_buff *skb)
- 		skb_condense(skb);
- 		skb_set_owner_r(skb, sk);
- 	}
-+	/* Net growth: coalescing can charge nothing, and covered skbs
-+	 * were freed.
-+	 */
-+	delta = atomic_read(&sk->sk_rmem_alloc) - rmem;
-+	if (delta > 0 && tp->rcv_collapse_credit < (u32)sk->sk_rcvbuf)
-+		tp->rcv_collapse_credit += delta;
- }
- 
- static int __must_check tcp_queue_rcv(struct sock *sk, struct sk_buff *skb,
- 				      bool *fragstolen)
- {
--	int eaten;
-+	int rmem = atomic_read(&sk->sk_rmem_alloc);
- 	struct sk_buff *tail = skb_peek_tail(&sk->sk_receive_queue);
-+	struct tcp_sock *tp = tcp_sk(sk);
-+	int eaten, delta;
- 
- 	eaten = (tail &&
- 		 tcp_try_coalesce(sk, tail,
- 				  skb, fragstolen)) ? 1 : 0;
--	tcp_rcv_nxt_update(tcp_sk(sk), TCP_SKB_CB(skb)->end_seq);
-+	tcp_rcv_nxt_update(tp, TCP_SKB_CB(skb)->end_seq);
- 	if (!eaten) {
- 		tcp_add_receive_queue(sk, skb);
- 		skb_set_owner_r(skb, sk);
- 	}
-+	/* Saturate at sk_rcvbuf: the goal in tcp_prune_queue() can grow
-+	 * later, for instance in tcp_clamp_window().
-+	 */
-+	delta = atomic_read(&sk->sk_rmem_alloc) - rmem;
-+	if (delta > 0 && tp->rcv_collapse_credit < (u32)sk->sk_rcvbuf)
-+		tp->rcv_collapse_credit += delta;
- 	return eaten;
- }
- 
-@@ -5597,18 +5614,28 @@ static int tcp_prune_queue(struct sock *sk, const struct sk_buff *in_skb)
- 	if (atomic_read(&sk->sk_rmem_alloc) <= sk->sk_rcvbuf)
- 		return 0;
- 
--	tcp_collapse_ofo_queue(sk);
--	if (!skb_queue_empty(&sk->sk_receive_queue))
--		tcp_collapse(sk, &sk->sk_receive_queue, NULL,
--			     skb_peek(&sk->sk_receive_queue),
--			     NULL,
--			     tp->copied_seq, tp->rcv_nxt);
-+	/* Collapsing walks both queues and is expensive, and can free
-+	 * almost nothing. Require at least 1/8 of sk_rcvbuf of new memory
-+	 * in the receive queues since the previous collapse, otherwise
-+	 * a stream of segments could trigger one collapse per packet.
-+	 */
-+	if (tp->rcv_collapse_credit >= (u32)sk->sk_rcvbuf >> 3) {
-+		tp->rcv_collapse_credit = 0;
- 
--	if (atomic_read(&sk->sk_rmem_alloc) <= sk->sk_rcvbuf)
--		return 0;
-+		tcp_collapse_ofo_queue(sk);
-+		if (!skb_queue_empty(&sk->sk_receive_queue))
-+			tcp_collapse(sk, &sk->sk_receive_queue, NULL,
-+				     skb_peek(&sk->sk_receive_queue),
-+				     NULL,
-+				     tp->copied_seq, tp->rcv_nxt);
- 
--	/* Collapsing did not help, destructive actions follow.
--	 * This must not ever occur. */
-+		if (atomic_read(&sk->sk_rmem_alloc) <= sk->sk_rcvbuf)
-+			return 0;
++	if (skb->fclone != SKB_FCLONE_UNAVAILABLE) {
++		kfree_skbmem(skb);
++		return;
 +	}
-+
-+	/* Collapsing did not help (or was not allowed),
-+	 * destructive actions follow.
-+	 */
+ 	napi_skb_cache_put(skb);
+ }
  
- 	tcp_prune_ofo_queue(sk, in_skb);
- 
+@@ -5784,7 +5788,7 @@ void kfree_skb_partial(struct sk_buff *skb, bool head_stolen)
+ {
+ 	if (head_stolen) {
+ 		skb_release_head_state(skb);
+-		kmem_cache_free(skbuff_cache, skb);
++		kfree_skbmem(skb);
+ 	} else {
+ 		__kfree_skb(skb);
+ 	}
 -- 
 2.53.0
 
